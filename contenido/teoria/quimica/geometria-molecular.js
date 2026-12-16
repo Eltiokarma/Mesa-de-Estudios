@@ -1548,8 +1548,18 @@
   // salen como en el dibujo de Lewis (en la hoja), juntas, o con una corrida (la que el alumno toca en la figura: cual), y bajan por la energía de repulsión del
   // modelo de nucleo/trepev3d.js hasta la forma de menor repulsión. El control t es el avance de ese reacomodo (se mueve
   // solo). Los retos miran la forma final (equilibrio), que no depende de t ni del arranque.
-  const regionesDe = v => R3.estado({ n: v.x, m: v.e, desde: v.desde, cual: v.cual || 0, t: v.t });
-  const finalDe = v => { const a = R3.ajustar(v.x, v.e); return R3.equilibrio(a.n, a.m); };
+  // Segunda vuelta (16 dic, pedido de Karma: más variedad): moléculas reales, con el color y el símbolo de cada elemento.
+  // Se eligieron las que tienen el ángulo fijado por su simetría (lineal, 120°, 90°): ahí el ángulo del modelo es el
+  // ideal y el de la molécula. Quedan fuera las que llevan H (su color de elemento, turquesa, choca con el del ángulo,
+  // c-i: ΔE00 ≈ 1) y las que tienen un ángulo cerrado por el par libre sin dato medido con fuente en el repo (NF₃,
+  // ClF₃, SF₄): el modelo no distingue átomos y daría el mismo número para todas. 'tu': la genérica, AXₙEₘ.
+  // Los elementos de cada una se separan entre sí y del turquesa del ángulo (ΔE00 ≥ 20 en claro y en oscuro); por eso
+  // SO₃ y no BF₃ (B y F: ΔE00 ≈ 8). El S tiene un violeta cercano al de los pares libres, pero en SO₃ y SF₆ no hay pares.
+  const REALES = ['CO2', 'SO3', 'PCl5', 'SF6', 'XeF4', 'XeF2'];
+  const realDe = k => { const x = M.molecula(k); return { x, n: x.vsepr.n, m: x.vsepr.m }; };
+  const nmDe = v => (REALES.includes(v.mol) ? realDe(v.mol) : R3.ajustar(v.x, v.e));
+  const regionesDe = v => { const q = nmDe(v); return R3.estado({ n: q.n, m: q.m, desde: v.desde, cual: v.cual || 0, t: v.t }); };
+  const finalDe = v => { const q = nmDe(v); return R3.equilibrio(q.n, q.m); };
   const gradosTxt = g => `${f(g, 1)}°`;
   // Lo que la mesa hace en la página (j.montar de app/teoria.js): al cambiar átomos, pares o el arranque (con − y +,
   // «Muéstrame» o un caso guardado) el reacomodo vuelve a empezar y la animación sigue; si la combinación no cabe (más
@@ -1559,7 +1569,8 @@
     const raiz = controles && controles.closest && controles.closest('.te-labo, .te-idea');
     if (!raiz || typeof window === 'undefined') return;
     const v = o.valores, quieto = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    let clave = `${v.x},${v.e},${v.desde}`;
+    const claveDe = () => `${v.mol},${v.x},${v.e},${v.desde}`;
+    let clave = claveDe(), molAntes = v.mol;
     const empezar = extra => {
       o.pintar(Object.assign({ t: quieto() ? 100 : 0 }, extra));
       const seguir = controles.querySelector('.te-play[aria-pressed="true"]');
@@ -1567,16 +1578,22 @@
     };
     const revisar = () => {
       if (!controles.isConnected) { soltar(); return; }
-      const a = R3.ajustar(v.x, v.e), k = `${v.x},${a.m},${v.desde}`;
-      if (k !== clave || a.m !== v.e) { clave = k; empezar(a.m !== v.e ? { e: a.m } : {}); }
+      // Elegir una molécula real pone sus átomos y pares en los controles; tocar átomos o pares la vuelve genérica.
+      const extra = {};
+      if (REALES.includes(v.mol) && v.mol !== molAntes) { const q = realDe(v.mol); extra.x = q.n; extra.e = q.m; }
+      else if (REALES.includes(v.mol)) { const q = realDe(v.mol); if (q.n !== v.x || q.m !== v.e) extra.mol = 'tu'; }
+      if (!REALES.includes(extra.mol || v.mol)) { const a = R3.ajustar(extra.x !== undefined ? extra.x : v.x, extra.e !== undefined ? extra.e : v.e); if (a.m !== (extra.e !== undefined ? extra.e : v.e)) extra.e = a.m; }
+      const cambia = Object.keys(extra).length > 0 || claveDe() !== clave;
+      if (cambia) { empezar(extra); clave = claveDe(); }
+      molAntes = v.mol;
     };
     const alCambiar = () => setTimeout(revisar, 0);
     const alTocar = ev => {
       if (!controles.isConnected) { soltar(); return; }
       const d = ev.detail || {};
       if (d.tipo !== 'par' && d.tipo !== 'atomo') return;
-      clave = `${v.x},${v.e},${d.tipo}`;
       empezar({ desde: d.tipo, cual: d.cual || 0 });
+      clave = claveDe();
     };
     function soltar() { raiz.removeEventListener('click', alCambiar); raiz.removeEventListener('input', alCambiar); raiz.removeEventListener('kit3d:toca', alTocar); }
     raiz.addEventListener('click', alCambiar); raiz.addEventListener('input', alCambiar); raiz.addEventListener('kit3d:toca', alTocar);
@@ -1661,17 +1678,23 @@
         id: 'arma-molecula', titulo: 'Arma la molécula', pieza: 'quim-regiones-3d',
         consigna: 'Empiezan como en el papel. Suma o quita átomos y pares libres, y mira cómo se acomodan. Toca una región para correrla; gira.',
         controles: [
+          { id: 'mol', etiqueta: 'Molécula', opciones: [{ valor: 'tu', texto: 'Tú la armas' }, ...REALES.map(k => ({ valor: k, texto: M.molecula(k).formula }))] },
           { id: 'x', etiqueta: 'Átomos unidos', min: 2, max: 6, paso: 1, inicio: 4, decimales: 0 },
           { id: 'e', etiqueta: 'Pares libres', color: 'c-f', min: 0, max: 3, paso: 1, inicio: 0, decimales: 0 },
           { id: 'desde', etiqueta: 'Empiezan', opciones: [{ valor: 'papel', texto: 'Como en el papel' }, { valor: 'juntas', texto: 'Todas juntas' }, { valor: 'par', texto: 'Un par corrido' }, { valor: 'atomo', texto: 'Un átomo corrido' }] },
           { id: 't', etiqueta: 'Reacomodo', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 25 } },
         ],
         dibujo: v => {
-          const s = regionesDe(v);
-          return { datos: { pares: s.pares, enlaces: s.enlaces, menor: s.menor, texto: gradosTxt(s.menor.grados), empujada: s.empujada,
-            alt: `${s.n} átomos unidos y ${s.m === 1 ? '1 par libre' : `${s.m} pares libres`} alrededor del átomo central: ${s.dominios} regiones (${s.regiones}); forma ${s.forma}. El ángulo menor entre dos enlaces mide ${gradosTxt(s.menor.grados)}${s.quieto ? '' : ' mientras se acomodan'}.` }, estado: {} };
+          const s = regionesDe(v), x = REALES.includes(v.mol) ? M.molecula(v.mol) : null;
+          const quim = x ? { central: x.central, ligandos: x.lewis.ligandos.map(l => l.simbolo), ordenes: x.lewis.ligandos.map(l => l.orden) } : {};
+          return { datos: { pares: s.pares, enlaces: s.enlaces, menor: s.menor, texto: gradosTxt(s.menor.grados), empujada: s.empujada, ...quim,
+            alt: `${x ? `${x.formula}: ` : ''}${s.n} átomos unidos y ${s.m === 1 ? '1 par libre' : `${s.m} pares libres`} alrededor del átomo central: ${s.dominios} regiones (${s.regiones}); forma ${s.forma}. El ángulo menor entre dos enlaces mide ${gradosTxt(s.menor.grados)}${s.quieto ? '' : ' mientras se acomodan'}.` }, estado: {} };
         },
-        lectura: v => { const s = regionesDe(v); return [`Regiones: ${s.regiones}. Forma: ${s.forma}. Ángulo `, An(gradosTxt(s.menor.grados))]; },
+        lectura: v => {
+          const s = regionesDe(v);
+          if (REALES.includes(v.mol)) return [`${M.molecula(v.mol).formula}: ${s.dominios} regiones, ${s.forma}. Ángulo `, An(gradosTxt(s.menor.grados))];
+          return [`Regiones: ${s.regiones}. Forma: ${s.forma}. Ángulo `, An(gradosTxt(s.menor.grados))];
+        },
         montar: montarArma,
         invitaciones: [
           { texto: 'Arma una molécula angular, doblada en V.', logrado: v => finalDe(v).forma === 'angular',
@@ -1684,7 +1707,9 @@
             bien: 'Vuelve solo: ahí la repulsión es la menor. Por eso la forma no se deshace.', pista: 'Suma un par libre y tócalo en la figura, sin arrastrar.' },
           { texto: 'Guarda dos casos con las mismas regiones y distinta forma.',
             logrado: (v, g) => g.some(a => g.some(b => finalDe(a).regiones === finalDe(b).regiones && finalDe(a).forma !== finalDe(b).forma)),
-            bien: 'Las regiones se ordenan igual; la forma se nombra solo por los átomos.', pista: 'Guarda 4 átomos sin pares; después, 3 átomos y 1 par.' },
+            bien: 'Las regiones se ordenan igual; la forma se nombra solo por los átomos.', pista: 'Prueba con dos moléculas reales de seis regiones: guarda las dos.' },
+          { texto: 'Elige una molécula real con sus pares libres en lados opuestos.', logrado: v => v.mol === 'XeF4',
+            bien: 'En el XeF₄ los dos pares se van arriba y abajo; los F forman un cuadrado.', pista: 'Busca la molécula real con seis regiones y dos pares libres.' },
         ],
       },
       {
