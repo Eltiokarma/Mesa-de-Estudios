@@ -146,7 +146,7 @@
       lado.normalize().multiplyScalar(0.12);
       bs.forEach((b, q) => { b.position.copy(w).multiplyScalar(L / 2).addScaledVector(lado, q - (bs.length - 1) / 2); b.quaternion.setFromUnitVectors(Y, w); });
       a.position.copy(w).multiplyScalar(L);
-      if (u.simbolos[i + 1]) h.moverEtiqueta(u.simbolos[i + 1], a.position);
+      if (u.simbolos[i + 1]) h.moverEtiqueta(u.simbolos[i + 1], a.position.clone().addScaledVector(u.haciaCam, 0.3));
     });
     d.pares.forEach((v, i) => {
       const w = new T.Vector3(...v).normalize(), p = u.pares[i];
@@ -175,7 +175,8 @@
   const SPEC = {
     plano: d => dibujar(d),
     vista: d => vistaDe(d),
-    clave: () => 'regiones',          // agregar o quitar regiones no mueve la cámara
+    // Agregar o quitar regiones no mueve la cámara; elegir otra molécula real sí (puede traer su propia vista).
+    clave: d => (real(d) ? `${d.central}${d.ligandos.join('')}${JSON.stringify(d.vista || null)}` : 'regiones'),
     forma: d => forma(d),
     mover(T, grupo, d, e, h) {
       const u = grupo.userData && grupo.userData.regiones;
@@ -215,9 +216,13 @@
       }
       // Los símbolos (texto real, en la serif de las ecuaciones, como en quim-molecula-3d), antes de ubicar: ubicar los
       // lleva con su átomo.
+      // Cada símbolo va en la cara del átomo que mira a la cámara en la vista de partida (si fuera en el centro, la base
+      // común lo atenuaría por quedar «detrás» de su propia esfera).
+      const v0 = vistaDe(d), q = new T.Quaternion().setFromEuler(new T.Euler(rad(v0.inclinacion), rad(v0.giro), 0, 'XYZ'));
+      u.haciaCam = new T.Vector3(0, 0, 1).applyQuaternion(q.invert());
       if (esReal) {
         const serif = el => { if (el && el.style && Kit.trazo) el.style.fontFamily = Kit.trazo.SERIF; return el; };
-        u.simbolos = [serif(h.etiqueta(new T.Vector3(0, 0, 0), d.central)), ...d.ligandos.map(t => serif(h.etiqueta(new T.Vector3(0, 0, 0), t)))];
+        u.simbolos = [serif(h.etiqueta(u.haciaCam.clone().multiplyScalar(0.38), d.central)), ...d.ligandos.map(t => serif(h.etiqueta(new T.Vector3(0, 0, 0), t)))];
       }
       ubicar(T, u, d, h);
       if (u.rotulo) u.rotulo.el = h.etiqueta(u.rotulo.base, textoDe(d), { color: 'c-i' });
