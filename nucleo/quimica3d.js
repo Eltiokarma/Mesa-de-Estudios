@@ -34,10 +34,15 @@
   'use strict';
   const SUBS = '₀₁₂₃₄₅₆₇₈₉';
   const bonita = t => String(t).replace(/([A-Za-z)])(\d+)/g, (x, a, d) => a + d.split('').map(c => SUBS[+c]).join(''));
-  const NOMBRES = { H2: 'hidrógeno', O2: 'oxígeno', N2: 'nitrógeno', H2O: 'agua', NH3: 'amoniaco' };
+  const NOMBRES = { H2: 'hidrógeno', O2: 'oxígeno', N2: 'nitrógeno', H2O: 'agua', NH3: 'amoniaco', CH4: 'metano', CO: 'monóxido de carbono',
+    CO2: 'dióxido de carbono', Cl2: 'cloro', HCl: 'cloruro de hidrógeno', Al: 'aluminio', AlCl3: 'cloruro de aluminio' };
 
   // ---------- Recetas: los coeficientes, del motor de balance ----------
-  const ECUACIONES = { h2o: 'H2 + O2 -> H2O', nh3: 'H2 + N2 -> NH3' };
+  // Segunda vuelta (16 dic, pedido de Karma: más variedad): metano que arde (dos productos), monóxido de carbono, cloruro
+  // de hidrógeno (1 : 1) y aluminio con cloro (2 : 3). El orden de cada una fija qué es el «reactivo 1» (control h) y el
+  // «reactivo 2» (control x); h2o y nh3 no cambian, para que los casos guardados sigan diciendo lo mismo.
+  const ECUACIONES = { h2o: 'H2 + O2 -> H2O', nh3: 'H2 + N2 -> NH3', ch4: 'CH4 + O2 -> CO2 + H2O', co: 'CO + O2 -> CO2',
+    hcl: 'H2 + Cl2 -> HCl', alcl3: 'Al + Cl2 -> AlCl3' };
   const cache = {};
   function receta(r) {
     if (cache[r]) return cache[r];
@@ -46,14 +51,16 @@
     const MB = motor(), e = MB.ecuacion(ec), cs = MB.balancear(ec).coefs;
     const esp = [...e.reactivos, ...e.productos].map((s, k) => ({ f: s.f, b: bonita(s.f), c: cs[k], nombre: NOMBRES[s.f] || s.f, atomos: MB.atomos(s.f) }));
     const pieza = s => `${s.c === 1 ? '' : `${s.c} `}${s.b}`;
-    const [h, x, p] = esp;
-    const mr = motorR().reaccion({ reactivos: [[h.c, h.f], [x.c, x.f]], productos: [[p.c, p.f]] });
-    cache[r] = { id: r, h, x, p, mr, ec: `${pieza(h)} + ${pieza(x)} → ${pieza(p)}` };
+    const [h, x, ...ps] = esp, pc = ps.reduce((a, q) => a + q.c, 0);
+    // Cada paquete deja sus productos en los lugares que dejan sus reactivos: no pueden ser más.
+    if (pc > h.c + x.c) throw new Error(`reactor: «${r}» forma más moléculas de las que gasta`);
+    const mr = motorR().reaccion({ reactivos: [[h.c, h.f], [x.c, x.f]], productos: ps.map(q => [q.c, q.f]) });
+    cache[r] = { id: r, h, x, p: ps[0], ps, pc, mr, ec: `${pieza(h)} + ${pieza(x)} → ${ps.map(pieza).join(' + ')}` };
     return cache[r];
   }
 
   // ---------- Forma de cada molécula (unidades de la escena; el primer átomo en el centro) ----------
-  const RADIO = { H: 0.16, N: 0.25, O: 0.24 };
+  const RADIO = { H: 0.16, N: 0.25, O: 0.24, C: 0.22, Cl: 0.24, Al: 0.24 };
   const enlace = (a, b) => 0.78 * (RADIO[a] + RADIO[b]);
   const rad = g => g * Math.PI / 180;
   const FORMAS = (() => {
@@ -64,6 +71,14 @@
       H2: di('H'), O2: di('O'), N2: di('N'),
       H2O: [['O', [0, 0.05, 0]], ['H', [-dOH * Math.sin(a), 0.05 - dOH * Math.cos(a), 0]], ['H', [dOH * Math.sin(a), 0.05 - dOH * Math.cos(a), 0]]],
       NH3: [['N', [0, 0.08, 0]], ...[0, 1, 2].map(k => ['H', [rho * Math.cos(2 * Math.PI * k / 3), 0.08 - hh, rho * Math.sin(2 * Math.PI * k / 3)]])],
+      // Metano: tetraedro (109,5°); CO₂: lineal; AlCl₃: triángulo plano (120°); Al suelto: un átomo.
+      CH4: [['C', [0, 0, 0]], ...[[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]].map(q => ['H', q.map(z => z * enlace('C', 'H') / Math.sqrt(3))])],
+      CO: [['C', [-enlace('C', 'O') / 2, 0, 0]], ['O', [enlace('C', 'O') / 2, 0, 0]]],
+      CO2: [['C', [0, 0, 0]], ['O', [-enlace('C', 'O'), 0, 0]], ['O', [enlace('C', 'O'), 0, 0]]],
+      Cl2: di('Cl'),
+      HCl: [['Cl', [-0.06, 0, 0]], ['H', [enlace('H', 'Cl') - 0.06, 0, 0]]],
+      Al: [['Al', [0, 0, 0]]],
+      AlCl3: [['Al', [0, 0, 0]], ...[0, 1, 2].map(k => ['Cl', [enlace('Al', 'Cl') * Math.cos(2 * Math.PI * k / 3), 0, enlace('Al', 'Cl') * Math.sin(2 * Math.PI * k / 3)]])],
     };
   })();
 
@@ -74,7 +89,7 @@
   const fr = (u, a, b) => Math.max(0, Math.min(1, (u - a) / (b - a)));
 
   // ---------- Lugares en la caja: red de 3 × 3 × 3 con un temblor fijo, recorrida en zigzag ----------
-  const LADO = 1.5, PASO = 0.82;
+  const LADO = 1.6, PASO = 0.82;
   function azar(s) {
     let q = (s * 2654435761 + 12345) >>> 0;
     return () => { q = (q + 0x6D2B79F5) >>> 0; let z = q; z = Math.imul(z ^ (z >>> 15), z | 1); z ^= z + Math.imul(z ^ (z >>> 7), z | 61); return ((z ^ (z >>> 14)) >>> 0) / 4294967296; };
@@ -97,7 +112,8 @@
   function cuentas(r, h, x) {
     const R = receta(r), vh = h / R.h.c, vx = x / R.x.c, veces = Math.floor(Math.min(vh, vx));
     const lim = vh === vx ? 'ambos' : vh < vx ? 'h' : 'x';
-    return { R, veces, lim, sobraH: h - veces * R.h.c, sobraX: x - veces * R.x.c, producto: veces * R.p.c };
+    return { R, veces, lim, sobraH: h - veces * R.h.c, sobraX: x - veces * R.x.c, producto: veces * R.pc,
+      productos: R.ps.map(q => ({ f: q.f, b: q.b, n: veces * q.c })) };
   }
 
   function reactor(v) {
@@ -119,7 +135,7 @@
     }
     for (let i = C.veces * R.h.c; i < h; i++) unidades.push([{ s: 'h', i, p: -1 }]);
     for (let i = C.veces * R.x.c; i < x; i++) unidades.push([{ s: 'x', i, p: -1 }]);
-    const rz = azar(97 + h * 13 + x * 7 + (r === 'nh3' ? 500 : 0));
+    const rz = azar(97 + h * 13 + x * 7 + (r === 'h2o' ? 0 : r === 'nh3' ? 500 : r.split('').reduce((a, c) => a * 7 + c.charCodeAt(0), 0)));
     for (let k = unidades.length - 1; k > 0; k--) { const j = Math.floor(rz() * (k + 1)); [unidades[k], unidades[j]] = [unidades[j], unidades[k]]; }
     const orden = unidades.flat(), n = orden.length, lugarDe = {};
     orden.forEach((m, k) => { lugarDe[`${m.s}${m.i}`] = LUGARES[Math.floor(k * LUGARES.length / Math.max(n, 1))]; });
@@ -149,17 +165,20 @@
       const u = fracc(p);
       if (u <= JUNTA) continue;
       const lugares = orden.filter(m => m.p === p).map(m => lugarDe[`${m.s}${m.i}`]), e = encuentro(p);
-      for (let k = 0; k < R.p.c; k++) {
-        const id = `p${p * R.p.c + k}`; destino[id] = lugares[k];
-        const nace = [e[0] + (k - (R.p.c - 1) / 2) * 0.55, e[1], e[2]];
+      const sale = R.ps.flatMap(q => Array(q.c).fill(q.f));
+      for (let k = 0; k < R.pc; k++) {
+        const id = `p${p * R.pc + k}`; destino[id] = lugares[k];
+        const nace = [e[0] + (k - (R.pc - 1) / 2) * 0.5, e[1], e[2]].map(z => Math.max(-PASO - 0.08, Math.min(PASO + 0.08, z)));   // sin salirse de la caja
         const q = temblor(id, mezcla(nace, lugares[k], suave(fr(u, SUELTA, 1))));
-        moleculas.push({ id, f: R.p.f, pos: q.pos, giro: q.giro, escala: u >= SUELTA ? 1 : fr(u, JUNTA, SUELTA), estado: u >= 1 ? 'producto' : 'nace' });
+        moleculas.push({ id, f: sale[k], pos: q.pos, giro: q.giro, escala: u >= SUELTA ? 1 : fr(u, JUNTA, SUELTA), estado: u >= 1 ? 'producto' : 'nace' });
       }
     }
 
-    const quedanH = h - hechos * R.h.c, quedanX = x - hechos * R.x.c, formado = hechos * R.p.c;
+    const quedanH = h - hechos * R.h.c, quedanX = x - hechos * R.x.c, formado = hechos * R.pc;
+    const formados = R.ps.map(q => ({ f: q.f, b: q.b, n: hechos * q.c }));
     // La balanza pesa lo que hay dentro en este instante (motor de Reactivo limitante con partículas), en u.
-    const masa = Math.round(motorR().masa(R.mr, { [R.h.f]: quedanH, [R.x.f]: quedanX, [R.p.f]: formado }) * 1e6) / 1e6;
+    const dentro = { [R.h.f]: quedanH, [R.x.f]: quedanX }; for (const q of formados) dentro[q.f] = q.n;
+    const masa = Math.round(motorR().masa(R.mr, dentro) * 1e6) / 1e6;
     const masaTxt = `${String(masa).replace('.', ',')} u`;
     // Rótulos: uno por sustancia a la vista, sobre una de sus moléculas (la que más tarda en irse); el que sobra lo dice.
     const rotulos = [];
@@ -170,18 +189,20 @@
     ancla(enteras.filter(m => m.id[0] === 'x').sort((a, b) => +a.id.slice(1) - +b.id.slice(1)), sobra('x') ? `${R.x.b} sobra` : R.x.b);
     // El del producto, sobre el que termina más adelante y arriba en la caja (a la vista desde la cámara de partida).
     const delante = id => { const q = destino[id]; return q[2] + 0.3 * q[1]; };
-    ancla(enteras.filter(m => m.id[0] === 'p').sort((a, b) => delante(a.id) - delante(b.id) || +b.id.slice(1) - +a.id.slice(1)), R.p.b);
+    for (const q of R.ps) ancla(enteras.filter(m => m.id[0] === 'p' && m.f === q.f).sort((a, b) => delante(a.id) - delante(b.id) || +b.id.slice(1) - +a.id.slice(1)), q.b);
 
     const limTxt = C.lim === 'ambos' ? 'se acaban los dos a la vez' : `limita el ${C.lim === 'h' ? R.h.b : R.x.b}`;
-    const alt = `Caja con ${h} moléculas de ${R.h.b} y ${x} de ${R.x.b}, que reaccionan según ${R.ec}, en cámara lenta. `
-      + `En este instante: ${quedanH} ${R.h.b}, ${quedanX} ${R.x.b} y ${formado} ${R.p.b}. `
-      + `Al final ${C.veces ? `se forman ${C.producto} ${R.p.b}` : `no se forma ${R.p.b}`}, ${limTxt}`
+    const lista = xs => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}` : xs.join(''));
+    const de = (n, q) => `${n} ${q.f === 'Al' ? (n === 1 ? 'átomo' : 'átomos') : (n === 1 ? 'molécula' : 'moléculas')} de ${q.b}`;
+    const alt = `Caja con ${lista([de(h, R.h), de(x, R.x)])}, que reaccionan según ${R.ec}, en cámara lenta. `
+      + `En este instante: ${lista([`${quedanH} ${R.h.b}`, `${quedanX} ${R.x.b}`, ...formados.map(q => `${q.n} ${q.b}`)])}. `
+      + `Al final ${C.veces ? `se forman ${C.productos.map(q => `${q.n} ${q.b}`).join(' y ')}` : `no se forma ${R.ps.map(q => q.b).join(' ni ')}`}, ${limTxt}`
       + `${C.sobraH || C.sobraX ? ` y sobran ${[C.sobraH ? `${C.sobraH} ${R.h.b}` : '', C.sobraX ? `${C.sobraX} ${R.x.b}` : ''].filter(Boolean).join(' y ')}` : ''}. La caja está cerrada sobre una balanza, que marca ${masaTxt} todo el tiempo. Las bolitas son un modelo: su tamaño no es real.`;
 
-    return Object.assign({ receta: R, h, x, t, hechos, quedanH, quedanX, formado, fin, masa }, C, {
-      datos: { r, h, x, caja: LADO, masa: masaTxt, formas: FORMAS, radios: RADIO, nombres: NOMBRES, moleculas, rotulos, ec: R.ec, alt },
+    return Object.assign({ receta: R, h, x, t, hechos, quedanH, quedanX, formado, formados, fin, masa }, C, {
+      datos: { r, h, x, caja: LADO, masa: masaTxt, especies: [R.h.f, R.x.f, ...R.ps.map(q => q.f)], formas: FORMAS, radios: RADIO, nombres: NOMBRES, moleculas, rotulos, ec: R.ec, alt },
     });
   }
 
-  return { reactor, receta, cuentas, FORMAS, RADIO, LUGARES, LADO, DURACION, T0, dur, bonita };
+  return { reactor, receta, cuentas, FORMAS, RADIO, LUGARES, LADO, DURACION, T0, dur, bonita, ECUACIONES: Object.keys(ECUACIONES) };
 });

@@ -38,7 +38,7 @@ test('los átomos van con la paleta de elementos, nunca con un color de variable
 });
 
 test('el alt dice la ecuación, lo que hay en el instante y lo que queda al final', () => {
-  assert.match(P.alt(caso({ r: 'h2o', h: 6, x: 2 }, 0)), /6 moléculas de H₂ y 2 de O₂.*2 H₂ \+ O₂ → 2 H₂O.*6 H₂, 2 O₂ y 0 H₂O.*se forman 4 H₂O, limita el O₂ y sobran 2 H₂/);
+  assert.match(P.alt(caso({ r: 'h2o', h: 6, x: 2 }, 0)), /6 moléculas de H₂ y 2 moléculas de O₂.*2 H₂ \+ O₂ → 2 H₂O.*6 H₂, 2 O₂ y 0 H₂O.*se forman 4 H₂O, limita el O₂ y sobran 2 H₂/);
   assert.match(P.alt(caso({ r: 'nh3', h: 9, x: 3 }, Q.DURACION)), /0 H₂, 0 N₂ y 6 NH₃.*se acaban los dos a la vez/);
   assert.match(P.alt(caso({ r: 'h2o', h: 1, x: 3 }, Q.DURACION)), /no se forma H₂O/);
   assert.match(P.alt(caso({ r: 'h2o', h: 4, x: 2 }, 0)), /modelo/);
@@ -84,3 +84,16 @@ test('la balanza bajo la caja marca lo mismo al empezar y al terminar (caja cerr
   assert.equal((P.dibujar(caso({ r: 'h2o', h: 6, x: 2 }, 0)).match(/class="kit-balanza"/g) || []).length, 1);
 });
 
+
+test('segunda vuelta: con dos productos y con átomos sueltos, un círculo por átomo y los colores de sus elementos', () => {
+  // CH₄ + 2 O₂ → CO₂ + 2 H₂O con 2 CH₄ y 4 O₂, al final: 2 CO₂ y 4 H₂O → 2 C, 8 O y 8 H (contados a mano).
+  const s = P.dibujar(caso({ r: 'ch4', h: 2, x: 4 }, Q.DURACION));
+  assert.equal((s.match(/kit-el-C"/g) || []).length, 2); assert.equal((s.match(/kit-el-O"/g) || []).length, 8); assert.equal((s.match(/kit-el-H"/g) || []).length, 8);
+  assert.match(s, />CO₂</); assert.match(s, />H₂O</);
+  // 2 Al + 3 Cl₂ → 2 AlCl₃ con 3 Al y 3 Cl₂, al final: 2 AlCl₃ y 1 Al que sobra → 3 Al y 6 Cl.
+  const a = P.dibujar(caso({ r: 'alcl3', h: 3, x: 3 }, Q.DURACION));
+  assert.equal((a.match(/kit-el-Al"/g) || []).length, 3); assert.equal((a.match(/kit-el-Cl"/g) || []).length, 6);
+  assert.match(a, />Al sobra</);
+  assert.match(P.alt(caso({ r: 'alcl3', h: 3, x: 3 }, 0)), /3 átomos de Al y 3 moléculas de Cl₂/);
+  assert.deepEqual(caso({ r: 'ch4', h: 2, x: 4 }, 0).especies, ['CH4', 'O2', 'CO2', 'H2O']);
+});
