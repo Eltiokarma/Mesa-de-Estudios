@@ -339,23 +339,48 @@
   }
 
   // ---------- Cortar esquinas (Mesa 1.0, dic 2026) ----------
-  // Cada corte es un semiespacio n·p ≤ d. El sólido cortado es la intersección: se recorta el sólido plano por plano
-  // (se quedan los vértices de adentro y se suman los puntos donde una arista cruza el plano) y se rehace el casco.
-  // Los puntos que caen en medio de una arista o de una cara (con q = 1/2 dos cortes se tocan) no son vértices: un
-  // vértice de verdad está en 3 caras o más.
-  function sinRepetir(ps) {
-    const r = [];
-    for (const p of ps) if (!r.some(q => largo(resta(p, q)) < 1e-7)) r.push(p);
-    return r;
-  }
-  function solidoDe(ps) {
-    let V = sinRepetir(ps), F = casco(V);
-    for (;;) {
-      const usa = V.map((p, k) => F.filter(f => f.includes(k)).length);
-      if (usa.every(n => n >= 3)) break;
-      V = V.filter((p, k) => usa[k] >= 3); F = casco(V);
+  // Cada corte es un semiespacio n·p ≤ d. El sólido cortado es la intersección: se recorta cara por cara (cada polígono
+  // con el semiespacio, Sutherland–Hodgman) y los puntos que quedan sobre el plano forman la tapa, la cara nueva. Así no
+  // se rehace el casco (con el dodecaedro, 20 cortes de un casco de hasta 60 puntos no alcanzaban para animar).
+  // Con q = 1/2 dos cortes se tocan: los puntos repetidos se juntan, las aristas de largo 0 desaparecen y un punto en
+  // medio de un lado (ángulo de 180°) deja de ser vértice.
+  const EPS = 1e-9;
+  const igual = (a, b) => largo(resta(a, b)) < 1e-7;
+  function limpiarPoligono(ps) {
+    let r = [];
+    for (const p of ps) if (!r.length || !igual(r[r.length - 1], p)) r.push(p);
+    while (r.length > 1 && igual(r[0], r[r.length - 1])) r.pop();
+    for (let cambio = true; cambio && r.length >= 3;) {              // puntos en medio de un lado: fuera
+      cambio = false;
+      for (let k = 0; k < r.length; k++) {
+        const a = r[(k + r.length - 1) % r.length], b = r[k], c = r[(k + 1) % r.length];
+        if (largo(cruz(resta(b, a), resta(c, b))) < 1e-9 * Math.max(1, largo(resta(c, a)))) { r.splice(k, 1); cambio = true; break; }
+      }
     }
-    return { vertices: V, caras: F };
+    return r.length >= 3 ? r : null;
+  }
+  function recortarCaras(caras, pl) {
+    const out = [], tapa = [];
+    for (const f of caras) {
+      const ps = f.p, sv = ps.map(p => punto(pl.n, p) - pl.d), r = [];
+      for (let k = 0; k < ps.length; k++) {
+        const P = ps[k], Q = ps[(k + 1) % ps.length], a = sv[k], b = sv[(k + 1) % ps.length];
+        if (a <= EPS) r.push(P);
+        if (Math.abs(a) <= EPS) tapa.push(P);
+        if ((a < -EPS && b > EPS) || (a > EPS && b < -EPS)) { const x = suma(P, por(resta(Q, P), a / (a - b))); r.push(x); tapa.push(x); }
+      }
+      const l = limpiarPoligono(r);
+      if (l) out.push({ p: l, nueva: f.nueva });
+    }
+    // La tapa: sus puntos, sin repetir, en orden alrededor de la normal (vista desde afuera, como las caras del casco).
+    const t = [];
+    for (const p of tapa) if (!t.some(q => igual(p, q))) t.push(p);
+    if (t.length >= 3) {
+      const c = centro(t), u = unit(resta(t[0], c)), w = cruz(pl.n, u), ang = p => Math.atan2(punto(resta(p, c), w), punto(resta(p, c), u));
+      const l = limpiarPoligono(t.sort((a, b) => ang(a) - ang(b)));
+      if (l) out.push({ p: l, nueva: true });
+    }
+    return out;
   }
   // Plano del corte del vértice i: por los puntos de sus aristas a la fracción q (Newell, con los puntos en orden
   // alrededor del vértice). La normal mira hacia el vértice, que queda afuera.
@@ -372,20 +397,11 @@
   }
   function cortar(poli, cortes) {
     const planos = Object.entries(cortes || {}).filter(([, q]) => q > 1e-9).map(([i, q]) => planoCorte(poli, +i, Math.min(0.5, q)));
-    let S = { vertices: poli.vertices, caras: poli.caras };
-    for (const pl of planos) {
-      const s = S.vertices.map(p => punto(pl.n, p) - pl.d), ps = S.vertices.filter((p, k) => s[k] <= 1e-9);
-      for (const [a, b] of aristas(S)) if ((s[a] > 1e-9 && s[b] < -1e-9) || (s[a] < -1e-9 && s[b] > 1e-9)) {
-        const t = s[a] / (s[a] - s[b]);
-        ps.push(suma(S.vertices[a], por(resta(S.vertices[b], S.vertices[a]), t)));
-      }
-      S = solidoDe(ps);
-    }
-    const V = S.vertices.map(p => p.map(limpio));
-    // Una cara es nueva si está en uno de los planos de corte.
-    const nuevas = S.caras.map(f => { const c = centro(f.map(k => V[k])), n = normalCara(V, f);
-      return planos.some(pl => punto(n, pl.n) > 1 - 1e-6 && Math.abs(punto(pl.n, c) - pl.d) < 1e-6); });
-    return { vertices: V, caras: S.caras, nuevas, planos };
+    let caras = poli.caras.map(f => ({ p: f.map(k => poli.vertices[k]), nueva: false }));
+    for (const pl of planos) caras = recortarCaras(caras, pl);
+    const V = [], idx = p => { let k = V.findIndex(q => igual(p, q)); if (k < 0) { k = V.length; V.push(p); } return k; };
+    const F = caras.map(f => f.p.map(idx));
+    return { vertices: V.map(p => p.map(limpio)), caras: F, nuevas: caras.map(f => f.nueva), planos };
   }
   // Orden de los cortes: primero los vértices que miran a la cámara en la vista de partida (adelante, arriba y a la
   // derecha); así el primer corte se ve. Empates, por índice.

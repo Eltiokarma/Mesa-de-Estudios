@@ -198,6 +198,44 @@ test('el tetraedro truncado del todo es un octaedro regular de arista la mitad',
   assert.ok(r.caras.every(f => f.length === 3));
 });
 
+// Sólidos de la segunda vuelta (Mesa 1.0, 16 dic). A mano: un vértice de grado g cortado sin tocar a otro da +1 cara,
+// +(g − 1) vértices y +g aristas; con q = 1/2, todos cortados, queda un vértice en la mitad de cada arista (V = A del
+// sólido), cada uno de grado 4 (A = 2V) y las caras son las de antes más una por vértice.
+test('cortar esquinas de los sólidos nuevos: conteos a mano', () => {
+  const casos = [
+    ['dodecaedro', 20, 0.3, [32, 60, 90]],   // 12 decágonos y 20 triángulos
+    ['dodecaedro', 20, 0.5, [32, 30, 60]],   // icosidodecaedro
+    ['icosaedro', 12, 0.3, [32, 60, 90]],    // icosaedro truncado: 12 pentágonos y 20 hexágonos (el balón)
+    ['icosaedro', 12, 0.5, [32, 30, 60]],    // también el icosidodecaedro
+    ['icosaedro', 1, 0.3, [21, 16, 35]],     // grado 5: +1, +4, +5
+    ['prisma-5', 10, 0.3, [17, 30, 45]],
+    ['prisma-5', 10, 0.5, [17, 15, 30]],
+    ['prisma-6', 12, 0.3, [20, 36, 54]],
+    ['prisma-6', 12, 0.5, [20, 18, 36]],
+    ['piramide-5', 6, 0.3, [12, 20, 30]],    // punta de grado 5 y 5 vértices de grado 3: V = 5 + 5 · 3
+    ['piramide-5', 6, 0.5, [12, 10, 20]],
+  ];
+  for (const [id, k, q, [C, V, A]] of casos) {
+    const r = S.recortar(id, k, q), c = r.conteo;
+    assert.deepEqual([c.C, c.V, c.A], [C, V, A], `${id} k=${k} q=${q}`);
+    assert.equal(r.nuevas.filter(Boolean).length, k, `${id}: caras nuevas`);
+  }
+});
+
+test('el sólido cortado: caras hacia afuera, cada vértice en 3 caras o más, y el icosaedro truncado con sus hexágonos', () => {
+  for (const id of ['cubo', 'tetraedro', 'octaedro', 'dodecaedro', 'icosaedro', 'prisma-3', 'prisma-5', 'prisma-6', 'piramide-4', 'piramide-5'])
+    for (const q of [0.2, 0.5]) for (const k of [1, 3, 20]) {
+      const r = S.recortar(id, k, q), g = centro(r.vertices);
+      for (const f of r.caras) {
+        const n = cruz(resta(r.vertices[f[1]], r.vertices[f[0]]), resta(r.vertices[f[2]], r.vertices[f[0]]));
+        assert.ok(punto(n, resta(centro(f.map(i => r.vertices[i])), g)) > 0, `${id} ${k} ${q}: cara al revés`);
+      }
+      r.vertices.forEach((p, i) => assert.ok(r.caras.filter(f => f.includes(i)).length >= 3, `${id} ${k} ${q}: vértice suelto`));
+    }
+  const b = S.recortar('icosaedro', 12, 0.3), lados = b.caras.map(f => f.length).sort((x, y) => x - y);
+  assert.deepEqual([lados.filter(n => n === 5).length, lados.filter(n => n === 6).length], [12, 20]);
+});
+
 test('el orden de las esquinas: primero la de adelante y arriba; recortar no corta más de las que hay', () => {
   const P = S.poliedro('cubo'), o = S.ordenEsquinas(P);
   assert.deepEqual(P.vertices[o[0]], [1, 1, 1]);
