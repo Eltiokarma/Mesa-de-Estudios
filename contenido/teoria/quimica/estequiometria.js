@@ -1641,12 +1641,14 @@
   const sobraSolo = R => (R.sobraH > 0 && !R.sobraX ? 'h' : R.sobraX > 0 && !R.sobraH ? 'x' : '');
   const lecturaReactor = v => {
     const R = reac(v), c = R.receta, b = s => (s === 'h' ? c.h.b : c.x.b);
-    if (!R.fin) return ['Quedan ', nC(`${R.quedanH} ${c.h.b}`), ' y ', nC(`${R.quedanX} ${c.x.b}`), '; hay ', nC(`${R.formado} ${c.p.b}`)];
+    // Los productos (uno o dos), cada uno con su número: «1 CO₂ y 2 H₂O».
+    const prods = qs => qs.flatMap((q, k) => [...(k ? [' y '] : []), nC(`${q.n} ${q.b}`)]);
+    if (!R.fin) return ['Quedan ', nC(`${R.quedanH} ${c.h.b}`), ' y ', nC(`${R.quedanX} ${c.x.b}`), '; hay ', ...prods(R.formados)];
     if (!R.veces) return [`No alcanza ni para una vez: falta ${b(R.lim)}`];
-    if (R.lim === 'ambos') return ['No sobra nada; se formaron ', nC(`${R.producto} ${c.p.b}`)];
-    // Con moléculas enteras, del limitante pueden quedar unas pocas que no completan otra vez la ecuación.
-    if (R.sobraH && R.sobraX) return ['Salen ', nC(`${R.producto} ${c.p.b}`), '; sobran ', nC(`${R.sobraH} ${c.h.b}`), ' y ', nC(`${R.sobraX} ${c.x.b}`), `: falta ${b(R.lim)}`];
-    return [`Limita el ${b(R.lim)}: sobran `, nC(`${R.lim === 'h' ? R.sobraX : R.sobraH} ${b(R.lim === 'h' ? 'x' : 'h')}`), ' y hay ', nC(`${R.producto} ${c.p.b}`)];
+    if (R.lim === 'ambos') return ['No sobra nada; se formaron ', ...prods(R.productos)];
+    // Con partículas enteras, del limitante pueden quedar unas pocas que no completan otra vez la ecuación.
+    if (R.sobraH && R.sobraX) return ['Sobran ', nC(`${R.sobraH} ${c.h.b}`), ' y ', nC(`${R.sobraX} ${c.x.b}`), `: falta ${b(R.lim)} para otra vez`];
+    return [`Limita el ${b(R.lim)}: sobran `, nC(`${R.lim === 'h' ? R.sobraX : R.sobraH} ${b(R.lim === 'h' ? 'x' : 'h')}`), '; salen ', ...prods(R.productos)];
   };
   // Mesa 1: dos ecuaciones con la misma lupa; cada bolita es 1 mol. Lo que sobra queda con aro (idea 3).
   const RECETAS = {
@@ -1753,11 +1755,14 @@
     laboratorio: [
       {
         id: 'caja-reactor', titulo: 'La caja donde reaccionan', pieza: 'quim-reactor-3d',
-        consigna: 'Gira la caja y elige cuántas moléculas hay. La reacción corre sola, en cámara lenta. Toca una molécula y te dice qué es.',
+        // Segunda vuelta (16 dic, pedido de Karma: más variedad): seis ecuaciones. Los controles h y x conservan su id
+        // (los casos guardados de h2o y nh3 siguen igual); ahora se llaman «reactivo 1» y «reactivo 2», en el orden de la
+        // ecuación elegida, y la lectura dice la fórmula de cada uno.
+        consigna: 'Gira la caja, elige la ecuación y cuántas partículas hay. La reacción corre sola, en cámara lenta. Toca una molécula y te dice qué es.',
         controles: [
-          { id: 'r', etiqueta: 'Ecuación', opciones: ['h2o', 'nh3'].map(valor => ({ valor, texto: Q3.receta(valor).ec })) },
-          { id: 'h', etiqueta: 'H₂', color: 'c-f', min: 1, max: 9, paso: 1, inicio: 6, unidad: 'moléculas', decimales: 0 },
-          { id: 'x', etiqueta: 'O₂ o N₂', color: 'c-f', min: 1, max: 9, paso: 1, inicio: 2, unidad: 'moléculas', decimales: 0 },
+          { id: 'r', etiqueta: 'Ecuación', opciones: Q3.ECUACIONES.map(valor => ({ valor, texto: Q3.receta(valor).ec })) },
+          { id: 'h', etiqueta: 'reactivo 1', color: 'c-f', min: 1, max: 9, paso: 1, inicio: 6, unidad: 'partículas', decimales: 0 },
+          { id: 'x', etiqueta: 'reactivo 2', color: 'c-f', min: 1, max: 9, paso: 1, inicio: 2, unidad: 'partículas', decimales: 0 },
           { id: 't', etiqueta: 'tiempo', min: 0, max: 12, paso: 0.5, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 1, modo: 'repite' } },
         ],
         dibujo: v => ({ datos: reac(v).datos, estado: {} }),
@@ -1778,6 +1783,9 @@
               && g.some(x => { const B = reac(x); return x.r === v.r && B.producto === A.producto && sobraSolo(B) !== '' && sobraSolo(B) !== sa; }); },
             testigo: [{ r: 'h2o', h: 4, x: 3, t: 0 }, { r: 'h2o', h: 6, x: 2, t: 0 }],
             bien: 'El producto lo decide el limitante; lo que sobra no suma.' },
+          { texto: 'Con el metano, consigue al menos 3 CO₂ sin que sobre nada.',
+            logrado: v => { const R = reac(v); return v.r === 'ch4' && !R.sobraH && !R.sobraX && R.productos[0].n >= 3; },
+            bien: 'Cada CH₄ pide dos O₂ y da un CO₂ y dos H₂O.' },
         ],
       },
       {
