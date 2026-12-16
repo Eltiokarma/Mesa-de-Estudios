@@ -433,6 +433,7 @@
   // detenerse), cruces (veces que cruza el tramo entero), para, xPara, duracion y en(t) → { fase, x, y, v, sentido, s,
   // Ep, Ec, Q }, con Ep + Ec + Q = E en todo instante (Q: el calor del rozamiento, μ·m·g·s).
   function pista(o) {
+    if (o.forma && o.forma !== 'lomas') return pistaForma(o);
     const g = o.g || G, m = positivo(o.m, 'masa'), h = positivo(o.h, 'altura'), mu = positivo(o.mu || 0, 'coeficiente de roce');
     const D = o.D === undefined ? 4 : positivo(o.D, 'largo del tramo áspero'), H = o.H === undefined ? 5 : positivo(o.H, 'altura de las rampas');
     if (!(h > 0)) throw new Error('la altura de partida debe ser mayor que cero');
@@ -468,7 +469,9 @@
     }
     const sTotal = mu > 0 ? h / mu : Infinity;
     const duracion = para ? t : Infinity;
-    const estado = (fase, x, y, v, sentido, sr) => ({ fase, x, y, v, sentido, s: sr, Ep: m * g * y, Ec: 0.5 * m * v * v, Q: aP * m * sr });
+    const angR = Math.atan(tg) * 180 / Math.PI;
+    const estado = (fase, x, y, v, sentido, sr) => ({ fase, x, y, z: 0, ang: x < -D / 2 - 1e-9 ? -angR : x > D / 2 + 1e-9 ? angR : 0, v, sentido, s: sr,
+      Ep: m * g * y, Ec: 0.5 * m * v * v, Q: aP * m * sr, Ee: 0 });
     function en(tt) {
       tt = Math.max(0, tt);
       let k = 0;
@@ -491,7 +494,199 @@
       return estado('rampa', q.lado * (D / 2 + y / tg), y, v, q.vb - aR * r >= 0 ? q.lado : -q.lado, q.s0);
     }
     const hDer = alturas.length > 1 ? alturas[1] : null;
-    return { E, vAbajo: Math.sqrt(2 * g * h), hDer, alturas, sTotal, cruces, para, xPara, duracion, D, H, tangente: tg, en };
+    const b = D / 2 + H / tg;
+    const geometria = { xmin: -b, xmax: b, macizos: [[[-b, H], [-D / 2, 0], [-b, 0]], [[D / 2, 0], [b, H], [b, 0]]],
+      asperos: [{ de: [-D / 2, 0], a: [D / 2, 0] }], cintas: [], paredes: [], rotulos: [] };
+    return { forma: 'lomas', E, vAbajo: Math.sqrt(2 * g * h), hDer, alturas, sTotal, cruces, para, xPara, duracion, D, H, tangente: tg, geometria, en };
+  }
+
+  // ---------- Más pistas (Mesa 1.0, segunda vuelta, 16 dic 2026) ----------
+  // Las mismas reglas que las dos lomas: el bloque se suelta desde el reposo a la altura h (en la primera bajada), todo es
+  // liso salvo los tramos planos ásperos (rozamiento μ, con N = m·g), y Ep + Ec + Q (+ la elástica del resorte) = m·g·h
+  // en todo instante. Cada forma es una línea de tramos rectos y arcos (x a la derecha, y arriba, z hacia el que mira):
+  //   u        medio tubo: dos cuartos de círculo de radio 5 m con un plano áspero de 2 m en medio
+  //   meseta   rampa de 53° (5 m), plano áspero de 3 m, subida de 37° a una meseta áspera a 3 m de alto, de 1,5 m y con
+  //            un tope al final (choque elástico)
+  //   rizo     rampa de 53° (5 m), plano liso, un rizo de radio 1,6 m (un bloque suelto, sin riel: se despega si la normal
+  //            se haría negativa y sigue en caída libre hasta tocar la pista), salida con 5 m ásperos y un tope
+  //   resorte  rampa de 53° (5 m), plano áspero de 3 m, 1 m liso y un resorte de k = 400 N/m y 1,5 m contra la pared
+  //   tobogan  tobogán curvo y = 5(1 − u)² de 5 m de largo, y 7 m ásperos con un tope al final
+  // El resumen (lo que piden los retos) sale en forma cerrada; en(t) integra el movimiento paso a paso (dt = 2 ms) solo
+  // cuando se pide, y la rapidez de cada instante sale del balance de energía, así que la suma es exacta.
+  const FORMAS = {
+    u: () => {
+      const L = [];
+      arco(L, [-1, 5], 5, Math.PI, 1.5 * Math.PI);
+      recta(L, [-1, 0], [1, 0], { aspero: true });
+      arco(L, [1, 5], 5, 1.5 * Math.PI, 2 * Math.PI);
+      return { linea: L, macizos: [curvaHasta(L, -6, -1, true), curvaHasta(L, 1, 6, false)], valle: { D: 2, x0: -1 } };
+    },
+    meseta: () => {
+      const L = [], t37 = 3 / 4;
+      recta(L, [-5.75, 5], [-2, 0]); recta(L, [-2, 0], [1, 0], { aspero: true });
+      recta(L, [1, 0], [1 + 3 / t37, 3]); recta(L, [5, 3], [6.5, 3], { aspero: true });
+      return { linea: L, macizos: [[[-5.75, 5], [-2, 0], [-5.75, 0]], [[1, 0], [5, 3], [6.5, 3], [6.5, 0]]], paredes: [{ x: 6.5, y: 3, alto: 1 }],
+        meseta: { D: 3, Hm: 3, Lm: 1.5 } };
+    },
+    rizo: () => {
+      const L = [], R = 1.6;
+      recta(L, [-6, 5], [-2.25, 0]); recta(L, [-2.25, 0], [0, 0]);
+      arco(L, [0, R], R, -0.5 * Math.PI, 1.5 * Math.PI, { lazo: true, z0: 0, z1: 0.9 });
+      recta(L, [0, 0, 0.9], [0.5, 0, 0.9]); recta(L, [0.5, 0, 0.9], [5.5, 0, 0.9], { aspero: true });
+      return { linea: L, macizos: [[[-6, 5], [-2.25, 0], [-6, 0]]], paredes: [{ x: 5.5, y: 0, alto: 1, z: 0.9 }], rizo: { R } };
+    },
+    resorte: () => {
+      const L = [];
+      recta(L, [-5.75, 5], [-2, 0]); recta(L, [-2, 0], [1, 0], { aspero: true }); recta(L, [1, 0], [2, 0]); recta(L, [2, 0], [3.5, 0]);
+      return { linea: L, macizos: [[[-5.75, 5], [-2, 0], [-5.75, 0]]], paredes: [{ x: 3.5, y: 0, alto: 1 }], resorte: { x0: 2, x1: 3.5, k: 400, D: 3 } };
+    },
+    tobogan: () => {
+      const L = [], n = 60;
+      for (let i = 0; i < n; i++) { const u0 = i / n, u1 = (i + 1) / n; recta(L, [-6 + 5 * u0, 5 * (1 - u0) ** 2], [-6 + 5 * u1, 5 * (1 - u1) ** 2]); }
+      recta(L, [-1, 0], [6, 0], { aspero: true });
+      return { linea: L, macizos: [curvaHasta(L, -6, -1, true)], paredes: [{ x: 6, y: 0, alto: 1 }], tobogan: { pie: -1 } };
+    },
+  };
+  // Tramos de la línea: { a: [x, y, z], b: [x, y, z], aspero, lazo: { c, R } }.
+  function recta(L, a, b, op) { L.push({ a: [a[0], a[1], a[2] || 0], b: [b[0], b[1], b[2] || 0], aspero: !!(op && op.aspero), lazo: null }); }
+  function arco(L, c, R, f0, f1, op) {
+    const n = Math.max(8, Math.ceil(Math.abs(f1 - f0) * R / 0.04)), z0 = (op && op.z0) || 0, z1 = op && op.z1 !== undefined ? op.z1 : z0;
+    for (let i = 0; i < n; i++) {
+      const p = f => [c[0] + R * Math.cos(f), c[1] + R * Math.sin(f)], fa = f0 + (f1 - f0) * i / n, fb = f0 + (f1 - f0) * (i + 1) / n;
+      const A = p(fa), B = p(fb);
+      L.push({ a: [A[0], A[1], z0 + (z1 - z0) * i / n], b: [B[0], B[1], z0 + (z1 - z0) * (i + 1) / n], aspero: false, lazo: op && op.lazo ? { c, R } : null });
+    }
+  }
+  // El macizo bajo una curva que llega al piso: sus puntos de xa a xb y la esquina del piso del lado alto.
+  function curvaHasta(L, xa, xb, altoIzq) {
+    const pts = [];
+    for (const q of L) if (q.a[0] >= xa - 1e-9 && q.b[0] <= xb + 1e-9 && !q.aspero) { if (!pts.length) pts.push([q.a[0], q.a[1]]); pts.push([q.b[0], q.b[1]]); }
+    pts.push(altoIzq ? [xa, 0] : [xb, 0]);
+    return pts;
+  }
+
+  function pistaForma(o) {
+    const g = o.g || G, m = positivo(o.m, 'masa'), h = positivo(o.h, 'altura'), mu = positivo(o.mu || 0, 'coeficiente de roce');
+    const def = FORMAS[o.forma];
+    if (!def) throw new Error(`forma de pista desconocida: ${o.forma}`);
+    if (!(h > 0)) throw new Error('la altura de partida debe ser mayor que cero');
+    if (h > 5 + EPS) throw new Error('la altura de partida no cabe en la rampa');
+    const F = def(), L = F.linea, E = m * g * h, aP = mu * g, hasta = o.hasta === undefined ? 30 : o.hasta;
+    // Largo acumulado de cada tramo.
+    const S = [0];
+    for (const q of L) S.push(S[S.length - 1] + Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]));
+    const Ltot = S[S.length - 1];
+    const tramo = s => { let lo = 0, hi = L.length - 1; while (lo < hi) { const md = (lo + hi + 1) >> 1; if (S[md] <= s) lo = md; else hi = md - 1; } return lo; };
+    const punto = s => {
+      const k = tramo(Math.max(0, Math.min(Ltot, s))), q = L[k], len = S[k + 1] - S[k], f = len > 0 ? (Math.max(0, Math.min(Ltot, s)) - S[k]) / len : 0;
+      return { k, x: q.a[0] + (q.b[0] - q.a[0]) * f, y: q.a[1] + (q.b[1] - q.a[1]) * f, z: q.a[2] + (q.b[2] - q.a[2]) * f,
+        ang: Math.atan2(q.b[1] - q.a[1], q.b[0] - q.a[0]) * 180 / Math.PI, pend: len > 0 ? (q.b[1] - q.a[1]) / len : 0 };
+    };
+    // Partida: el punto de la primera bajada que está a la altura h.
+    let s0 = 0;
+    for (let k = 0; k < L.length; k++) {
+      const q = L[k];
+      if (q.b[1] <= h + EPS) { const f = q.a[1] - q.b[1] > EPS ? (q.a[1] - h) / (q.a[1] - q.b[1]) : 0; s0 = S[k] + Math.max(0, Math.min(1, f)) * (S[k + 1] - S[k]); break; }
+    }
+    const R = F.resorte, sR = R ? Ltot - (R.x1 - R.x0) : Infinity, kR = R ? R.k : 0;
+    const Eel = s => (s > sR ? 0.5 * kR * (s - sR) ** 2 : 0);
+
+    // ----- Resumen en forma cerrada -----
+    const res = { forma: o.forma, E, vAbajo: Math.sqrt(2 * g * h), geometria: null };
+    if (F.valle) {                                   // medio tubo: como las dos lomas
+      const D = F.valle.D, sT = mu > 0 ? h / mu : Infinity;
+      res.hDer = mu > 0 && h - mu * D <= EPS ? null : h - mu * D;
+      res.sTotal = sT; res.para = mu > 0;
+      if (mu > 0) { const n = Math.floor(sT / D + 1e-9), r = sT - n * D; res.xPara = n % 2 === 0 ? F.valle.x0 + r : F.valle.x0 + D - r; }
+    }
+    if (F.meseta) {
+      const { D, Hm, Lm } = F.meseta, queda = h - mu * D;
+      res.alcanza = Math.min(queda, Hm); res.llega = queda > Hm + EPS;
+      res.quedaArriba = res.llega && mu > 0 && (queda - Hm) / mu < 2 * Lm - EPS;
+      if (res.quedaArriba) { const d = (queda - Hm) / mu; res.xPara = d <= Lm ? 5 + d : 5 + 2 * Lm - d; }
+    }
+    if (F.rizo) {
+      const Rr = F.rizo.R;
+      res.R = Rr; res.hMin = 2.5 * Rr; res.daVuelta = h >= 2.5 * Rr - EPS;
+      res.vArriba = res.daVuelta ? Math.sqrt(2 * g * (h - 2 * Rr)) : null;
+      res.ySuelta = h > Rr + EPS && !res.daVuelta ? (2 * h + Rr) / 3 : null;
+    }
+    if (R) {
+      const W = E - mu * m * g * R.D;
+      res.k = kR; res.x = W > EPS ? Math.sqrt(2 * W / kR) : 0; res.llegaResorte = W > EPS;
+    }
+    if (F.tobogan) { const d = mu > 0 ? h / mu : Infinity; res.dPara = d; res.para = d <= 7 + EPS; if (res.para) res.xPara = F.tobogan.pie + d; }
+    res.geometria = {
+      xmin: Math.min(...L.map(q => Math.min(q.a[0], q.b[0]))), xmax: Math.max(...L.map(q => Math.max(q.a[0], q.b[0]))),
+      macizos: F.macizos || [], paredes: F.paredes || [],
+      asperos: L.filter(q => q.aspero).map(q => ({ de: q.a, a: q.b })),
+      cintas: F.rizo ? [L.filter(q => q.lazo).map(q => q.a).concat([L.filter(q => q.lazo).slice(-1)[0].b])] : [],
+      resorte: R ? { x0: R.x0, x1: R.x1, y: 0 } : null,
+      rizo: F.rizo ? { c: [0, F.rizo.R], R: F.rizo.R } : null,
+    };
+
+    // ----- Movimiento paso a paso (perezoso) -----
+    const DT = 0.002;
+    let tabla = null;
+    function integrar() {
+      const N = Math.ceil(hasta / DT) + 1, T = { x: new Float64Array(N), y: new Float64Array(N), z: new Float64Array(N), ang: new Float64Array(N),
+        Q: new Float64Array(N), Ee: new Float64Array(N), fase: new Array(N), n: 0 };
+      let s = s0, v = 0, Qd = 0, fase = 'pista', vuelo = null, i = 0;
+      const guardar = (p, q, ee, fz) => { T.x[i] = p.x; T.y[i] = p.y; T.z[i] = p.z; T.ang[i] = p.ang; T.Q[i] = q; T.Ee[i] = ee; T.fase[i] = fz; i++; };
+      for (; i < N;) {
+        if (fase === 'detenido' || fase === 'cayo') { guardar(T._fin, aP * m * Qd, 0, fase); continue; }
+        if (vuelo) {
+          const tv = vuelo.t + DT, x = vuelo.x0 + vuelo.vx * tv, y = vuelo.y0 + vuelo.vy * tv - 0.5 * g * tv * tv;
+          const c = F.rizo, fuera = c && Math.hypot(x - 0, y - c.R) >= c.R && tv > 0.02;
+          if (y <= 0 || fuera) { fase = 'cayo'; T._fin = { x, y: Math.max(0, y), z: vuelo.z, ang: vuelo.ang }; continue; }
+          vuelo.t = tv; guardar({ x, y, z: vuelo.z, ang: vuelo.ang }, aP * m * Qd, 0, 'vuela'); continue;
+        }
+        const p = punto(s), q = L[p.k];
+        guardar(p, aP * m * Qd, Eel(s), fase);
+        // Bloque suelto en el rizo: se despega si la normal se haría negativa (N/m = v²/R + g·cos θ).
+        if (q.lazo) {
+          const v2 = 2 * (E - m * g * p.y - aP * m * Qd) / m, cos = -(p.y - q.lazo.c[1]) / q.lazo.R;
+          if (v2 / q.lazo.R + g * cos < -1e-9) {
+            const vv = Math.sqrt(Math.max(0, v2)), dir = Math.sign(v) || 1, ux = (q.b[0] - q.a[0]), uy = (q.b[1] - q.a[1]), ul = Math.hypot(ux, uy);
+            vuelo = { t: 0, x0: p.x, y0: p.y, z: p.z, ang: p.ang, vx: dir * vv * ux / ul, vy: dir * vv * uy / ul };
+            continue;
+          }
+        }
+        const acel = (ss, vv) => { const pp = punto(ss), qq = L[pp.k];
+          return -g * pp.pend - (ss > sR ? kR * (ss - sR) / m : 0) - (qq.aspero && vv !== 0 ? aP * Math.sign(vv) : 0); };
+        const a = acel(s, v);
+        // En un tramo plano áspero, si en este paso la rapidez llegaría a cero, se detiene donde la frena el rozamiento.
+        // La distancia de frenado sale de la energía que queda (no de la rapidez del paso), así el calor nunca pasa de E.
+        const dFreno = q.aspero && aP > 0 ? Math.max(0, E - m * g * p.y - aP * m * Qd - Eel(s)) / (aP * m) : Infinity;
+        if (q.aspero && aP > 0 && Math.abs(p.pend) < 1e-9 && !(s > sR)
+          && (v === 0 || Math.sign(v + a * DT) !== Math.sign(v) || Math.abs(v) * DT >= dFreno)) {
+          const dd = Math.min(dFreno, Math.sign(v) > 0 ? S[p.k + 1] - s : s - S[p.k]); s += (Math.sign(v) || 1) * dd; Qd += dd;
+          const pf = punto(s); Qd = (E - m * g * pf.y) / (aP * m);   // al quedar quieto, lo que no es potencial es calor
+          fase = 'detenido'; T._fin = pf; continue;
+        }
+        // Paso de punto medio (segundo orden).
+        const vm = v + a * DT / 2, sm = s + v * DT / 2, am = acel(sm, vm);
+        let v1 = v + am * DT;
+        let s1 = s + vm * DT;
+        if (s1 < 0) { s1 = -s1; v1 = -v1; }                       // topes: choque elástico
+        if (s1 > Ltot) { s1 = 2 * Ltot - s1; v1 = -v1; }
+        // Lo recorrido sobre los tramos ásperos (para el calor).
+        const k0 = tramo(Math.min(s, s1)), k1 = tramo(Math.max(s, s1));
+        for (let k = k0; k <= k1; k++) if (L[k].aspero) Qd += Math.max(0, Math.min(Math.max(s, s1), S[k + 1]) - Math.max(Math.min(s, s1), S[k]));
+        v = v1; s = s1;
+      }
+      T.n = i;
+      return T;
+    }
+    res.en = t => {
+      if (!tabla) tabla = integrar();
+      const T = tabla, j = Math.max(0, Math.min(T.n - 1, Math.round(Math.max(0, t) / DT)));
+      // El paso puede pasarse por décimas de milímetro de la altura que permite la energía: se recorta ahí.
+      const Q = T.Q[j], Ee = T.Ee[j], Ep = Math.min(m * g * T.y[j], E - Q - Ee), y = Ep / (m * g), Ec = E - Ep - Q - Ee;
+      return { fase: T.fase[j], x: T.x[j], y, z: T.z[j], ang: T.ang[j], v: Math.sqrt(2 * Ec / m), Ep, Ec, Q, Ee };
+    };
+    res.duracion = () => { if (!tabla) tabla = integrar(); for (let j = 0; j < tabla.n; j++) if (tabla.fase[j] === 'detenido' || tabla.fase[j] === 'cayo') return j * DT; return Infinity; };
+    return res;
   }
 
   // ---------- Escenas que se mueven (teoría de Trabajo y energía, escena 1.0, 15 dic 2026) ----------
@@ -570,5 +765,5 @@
 
   return { G, notable, perfil, rapidez, recorrido, rampaResorte, movimiento, energias, trabajos, trabajoArea, trabajoResorte, potencia, lanzamiento,
     validarGrafica, fuerzaEn, areaPartes, trabajoHasta, fuerzaVariable, recorridoFuerza, resorteArea,
-    jalon, empujon, deslizar, rampaRoce, subida, pista };
+    jalon, empujon, deslizar, rampaRoce, subida, pista, FORMAS: Object.keys(FORMAS) };
 });
