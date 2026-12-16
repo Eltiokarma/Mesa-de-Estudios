@@ -22,7 +22,8 @@ test('cubo con una esquina cortada: 7 caras (1 nueva), 10 vértices y Euler en e
 });
 
 test('el respaldo y el alt siguen al motor en todos los casos de la mesa', () => {
-  for (const solido of ['cubo', 'tetraedro', 'octaedro', 'prisma-3', 'piramide-4']) for (let k = 0; k <= 8; k++) for (const q of [0.1, 0.3, 0.5]) {
+  for (const solido of ['cubo', 'tetraedro', 'octaedro', 'dodecaedro', 'icosaedro', 'prisma-3', 'prisma-5', 'prisma-6', 'piramide-4', 'piramide-5'])
+    for (let k = 0; k <= S.poliedro(solido).vertices.length; k += solido === 'dodecaedro' ? 3 : 1) for (const q of [0.1, 0.3, 0.5]) {
     const d = { solido, k, q }, r = S.recortar(solido, k, q), s = P.dibujar(d);
     assert.equal(cuenta(s, /<polygon /g), r.conteo.C, `${solido} ${k} ${q}`);
     assert.equal(cuenta(s, /kit-cara-nueva/g), r.cortadas, `${solido} ${k} ${q}`);
@@ -31,6 +32,13 @@ test('el respaldo y el alt siguen al motor en todos los casos de la mesa', () =>
     assert.ok(P.alt(d).includes(`${r.conteo.C} + ${r.conteo.V} = ${r.conteo.A} + 2`));
     for (const [, x, y] of s.matchAll(/cx="([-\d.]+)" cy="([-\d.]+)"/g)) assert.ok(+x > 0 && +x < 320 && +y > 0 && +y < 260, `${solido} fuera del cuadro`);
   }
+});
+
+test('el icosaedro truncado: 32 caras, 12 de ellas nuevas (pentágonos)', () => {
+  const s = P.dibujar({ solido: 'icosaedro', k: 12, q: 0.3 });
+  assert.equal(cuenta(s, /<polygon /g), 32);
+  assert.equal(cuenta(s, /kit-cara-nueva/g), 12);
+  assert.match(P.alt({ solido: 'icosaedro', k: 12, q: 0.3 }), /con sus 12 esquinas cortadas al 30 % de la arista: 32 caras, 60 vértices y 90 aristas/);
 });
 
 test('el alt dice sin cortes, todas o cuántas', () => {

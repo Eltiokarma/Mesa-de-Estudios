@@ -26,7 +26,7 @@
   'use strict';
   const { resta, suma, por, punto, centro } = S.util;
   const vistaDe = d => d.vista || { giro: -38, inclinacion: 26 };
-  const POLIGONO = { 3: 'triángulo', 4: 'cuadrilátero', 5: 'pentágono', 6: 'hexágono', 7: 'heptágono', 8: 'octágono' };
+  const POLIGONO = { 3: 'triángulo', 4: 'cuadrilátero', 5: 'pentágono', 6: 'hexágono', 7: 'heptágono', 8: 'octágono', 9: 'eneágono', 10: 'decágono', 12: 'dodecágono' };
   const nombrePol = n => POLIGONO[n] || `polígono de ${n} lados`;
   const DUR = 520;
 
