@@ -90,6 +90,17 @@
 .kit-3d-inicio{min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--line,#efe3dc);background:var(--card,#fff);color:var(--ink,#2d2340);font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
 .kit-3d-inicio:focus-visible{outline:3px solid var(--brand,#7f5ae0);outline-offset:2px}
 .te-lupa-viva .kit-3d-pie{padding:0 12px 12px}
+/* Atmósfera de las mesas 3D (spec.ambiente, nucleo/kit/ambiente3d.js): el lienzo transparente se apoya en un fondo de
+   estudio con tonos de la cáscara (crema y ciruela, nunca un color de variable): un halo claro detrás de la figura y la
+   mesa un poco más oscura abajo, que hace de suelo. En oscuro, el halo es ciruela claro sobre ciruela profundo. Los
+   rótulos llevan su fondo sólido de siempre, así que su contraste no depende de este fondo. */
+.kit-3d-ambiente{--amb-halo:#fffefb;--amb-medio:#fbf2ea;--amb-borde:#eadbd2;--amb-mesa:rgba(92,62,98,.07)}
+:root[data-theme="dark"] .kit-3d-ambiente{--amb-halo:#443a54;--amb-medio:#2c2238;--amb-borde:#191220;--amb-mesa:rgba(0,0,0,.22)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kit-3d-ambiente{--amb-halo:#443a54;--amb-medio:#2c2238;--amb-borde:#191220;--amb-mesa:rgba(0,0,0,.22)}}
+.kit-3d-ambiente .kit-3d-lienzo{background:
+  linear-gradient(to bottom,transparent 58%,var(--amb-mesa) 74%,var(--amb-mesa)),
+  radial-gradient(115% 85% at 50% 40%,var(--amb-halo) 0%,var(--amb-medio) 52%,var(--amb-borde) 100%)}
+.kit-3d-ambiente .kit-3d-etq{box-shadow:0 0 0 1px var(--line,#efe3dc),0 2px 6px rgba(59,42,74,.16)}
 /* Rótulos HTML que siguen a un punto de la escena 3D (h.etiqueta en nucleo/kit/vivo3d.js). */
 .kit-3d-etiquetas{position:absolute;left:0;top:0;width:100%;height:0;pointer-events:none;overflow:visible}
 .kit-3d-etq{position:absolute;left:0;top:0;font-weight:700;font-size:15px;line-height:1.1;padding:2px 5px;border-radius:6px;background:var(--card,#fff);box-shadow:0 0 0 1px var(--line,#efe3dc);white-space:nowrap;will-change:transform;transition:opacity .12s}
