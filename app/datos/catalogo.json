@@ -223,7 +223,7 @@
        "encuentro": "Encuentros y alcances",
        "velocidad-relativa": "Velocidad relativa"
       },
-      "terminos": 30
+      "terminos": 31
      },
      "apertura": "/contenido/aperturas/fisica/movimiento-rectilineo.js"
     },
@@ -277,7 +277,7 @@
        "caida-reposo": "Caída libre desde el reposo",
        "caida-libre": "Lanzamiento vertical"
       },
-      "terminos": 43
+      "terminos": 44
      },
      "apertura": "/contenido/aperturas/fisica/mruv-y-caida-libre.js"
     },
@@ -639,7 +639,9 @@
       "archivo": "/contenido/teoria/fisica/impulso-y-choques.js",
       "requiere": [
        "/nucleo/kit/piezas/fis-estatica.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/ejes.js",
+       "/plantillas/choques/motor.js",
+       "/nucleo/kit/piezas/fis-mesa-aire-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -650,7 +652,7 @@
        "restitucion": "Coeficiente de restitución",
        "centro-masa": "Centro de masa"
       },
-      "terminos": 58
+      "terminos": 60
      },
      "apertura": "/contenido/aperturas/fisica/impulso-y-choques.js"
     },
