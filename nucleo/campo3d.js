@@ -311,9 +311,9 @@
       const L = 1.9 * cp.porLargo / M().cablesParalelos(10, 10, PAR.d / 100).porLargo, zF = 5.2, hacia = cp.tipo === 'atraccion' ? 1 : -1;
       if (ph.encendida) {
         const k = ph.enciende;
-        datos.flechas.push({ de: [x1, 0, zF], a: [x1 + hacia * L * k, 0, zF], color: 'c-h', rotulo: 'F', rotuloEn: [x1 - hacia * 0.9, 0, zF + 0.5], grosor: 1.3, crece: true });
-        datos.flechas.push({ de: [x2, 0, zF], a: [x2 - hacia * L * k, 0, zF], color: 'c-h', rotulo: 'F', rotuloEn: [x2 + hacia * 0.9, 0, zF + 0.5], grosor: 1.3, crece: true });
-        datos.rotulos.push({ en: [0, 0, zF + 1.5], texto: `${f(cp.porLargo * 1000, 2)} mN/m`, color: 'c-h' });
+        datos.flechas.push({ de: [x1, 0, zF], a: [x1 + hacia * L * k, 0, zF], color: 'c-h', rotulo: 'F', rotuloEn: [x1 + hacia * (L * k + 0.7), 0, zF - 0.6], grosor: 1.3, crece: true });
+        datos.flechas.push({ de: [x2, 0, zF], a: [x2 - hacia * L * k, 0, zF], color: 'c-h', rotulo: 'F', rotuloEn: [x2 - hacia * (L * k + 0.7), 0, zF - 0.6], grosor: 1.3, crece: true });
+        datos.rotulos.push({ en: [0, 0, zF + 1.9], texto: `${f(cp.porLargo * 1000, 2)} mN/m`, color: 'c-h' });
       }
       Object.assign(med, { porLargo: cp.porLargo, tipo: cp.tipo, iguales });
       datos.alt = `Dos cables paralelos a 4 cm, cada uno con ${f(I, 0)} A, ${iguales ? 'en el mismo sentido: se atraen' : 'en sentidos opuestos: se repelen'}. Cada cable siente F = ${f(cp.porLargo * 1000, 2)} mN por metro, la misma en los dos.`;
