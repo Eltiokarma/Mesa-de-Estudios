@@ -10,10 +10,11 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
-  const def = fabrica(nodo ? require('../../../nucleo/kit/kit.js') : root.Kit);
+  // nucleo/orbitas3d.js calcula la mesa 3D «Cinco órbitas de verdad» (Mesa 4, 17 dic); en la app llega por `requiere`.
+  const def = fabrica(nodo ? require('../../../nucleo/kit/kit.js') : root.Kit, () => (nodo ? require('../../../nucleo/orbitas3d.js') : root.Orbitas3D));
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, orbitas) {
   'use strict';
   // ---- En el mundo (Gerson, 28 nov; docs/teoria.md, 4k): un hecho real por idea, que explica la regla de esa idea ----
   // Contextos distintos entre sí, de la apertura (los astronautas que flotan en la estación espacial) y de los ejemplos
@@ -2273,7 +2274,7 @@ function construirGr6(Kit) {
   return { idea, glosario, letras };
 }
 
-function construirLaboratorioGr(Kit) {
+function construirLaboratorioGr(Kit, orbitas) {
   'use strict';
   // Un modelo didáctico único. El período, la posición y las flechas usan los
   // mismos GM y radio, sin integrar con el período redondeado de la lectura.
@@ -2347,13 +2348,91 @@ function construirLaboratorioGr(Kit) {
     ],
     verificacion: fisica,
   };
-  return [mesa];
+  // Mesa 4 (17 dic 2026): «Cinco órbitas de verdad», la mesa 3D (va primera). Cinco cuerpos reales que giran solos en
+  // cámara lenta: la Estación Espacial, un satélite geoestacionario, la Luna, la Tierra alrededor del Sol y el cometa
+  // Halley. Todo sale de nucleo/orbitas3d.js (datos medidos de NASA y JPL, con sus fuentes allí): la posición en cada
+  // instante (ecuación de Kepler), la rapidez (vis viva), la fuerza (ley de Newton) y los ocho tramos de igual tiempo
+  // que barren áreas iguales (segunda ley de Kepler). t corre en fracciones del período: una vuelta, diez segundos.
+  const O = () => orbitas();
+  const CASOS = [
+    { valor: 'luna', texto: 'La Luna y la Tierra', central: 'tierra', eje: 23.4, nombres: { central: 'Tierra', cuerpo: 'Luna' } },
+    { valor: 'iss', texto: 'Estación Espacial', central: 'tierra', eje: 51.6, nombres: { central: 'Tierra', cuerpo: 'Estación' } },
+    { valor: 'geo', texto: 'Satélite geoestacionario', central: 'tierra', eje: 0, nombres: { central: 'Tierra', cuerpo: 'Satélite' } },
+    { valor: 'tierra', texto: 'La Tierra y el Sol', central: 'sol', eje: 0, ejeCuerpo: 23.4, nombres: { central: 'Sol', cuerpo: 'Tierra' } },
+    { valor: 'halley', texto: 'Cometa Halley', central: 'sol', eje: 0, nombres: { central: 'Sol', cuerpo: 'Halley' } },
+  ];
+  const casoDe = id => CASOS.find(c => c.valor === id);
+  const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+  const cient = x => { const e = Math.floor(Math.log10(x) + 1e-12), m = x / 10 ** e; return e < 3 ? `${Kit.formatear(x, 0)}` : `${m.toFixed(1).replace('.', ',')} × 10${String(e).split('').map(c => SUP[c]).join('')}`; };
+  const cuatro = t => t.replace(/^(\d) (\d{3})(,|$)/, '$1$2$3');      // 4 cifras sin espacio (RAE)
+  const kmS = v => `${Kit.formatear(v / 1000, v < 9950 ? 2 : 1)} km/s`;
+  const distTxt = r => (r < 1e9 ? `${cuatro(Kit.formatear(Math.round(r / 1000), 0))} km` : `${cuatro(Kit.formatear(r / 1e9, r < 1e11 ? 1 : 0))} millones de km`);
+  const tiempoTxt = (s, c) => Kit.formatear(s / c.unidad.s, 1);
+  // La vuelta empieza a un cuarto de período del punto más cercano (FASE): así, al elegir un caso, t = 0 % no cae justo
+  // en el punto más cercano ni en el más lejano, y los retos de esos puntos piden pausar ahí. tTrans: el tiempo que pasó.
+  const FASE = 0.25;
+  const pctT = v => v.t / 100 + FASE;
+  const estadoDe = v => O().en(v.caso, pctT(v));
+  const tTrans = v => v.t / 100 * O().caso(v.caso).T;
+  function dibujoOrb(v) {
+    const c = O().caso(v.caso), s = O().escena(v.caso, pctT(v)), p = s.estado, k = casoDe(v.caso);
+    return { datos: Object.assign(s, {
+      central: k.central, cuerpo: v.caso, ejeCentral: k.eje, ejeCuerpo: k.ejeCuerpo || 0, nombres: k.nombres,
+      rotulos: { F: `F = ${cient(p.F)} N`, v: `v = ${kmS(p.v)}` },
+      alt: `${k.texto}: ${k.nombres.cuerpo} gira alrededor de ${k.nombres.central === 'Sol' ? 'el Sol' : 'la Tierra'}. Va en t = ${tiempoTxt(tTrans(v), c)} ${c.unidad.nombre} de una vuelta de T = ${tiempoTxt(c.T, c)} ${c.unidad.nombre}. `
+        + `Está a r = ${distTxt(p.r)} del centro, va a ${kmS(p.v)} y la fuerza gravitatoria es F = ${cient(p.F)} N. La órbita está partida en ocho tramos de igual tiempo, que tienen igual área.`
+        + `${s.agrandadoCuerpo || s.agrandadoCentral ? ' Los cuerpos que a escala serían un punto se dibujan agrandados.' : ''}`,
+    }) };
+  }
+  const mesaOrbitas = {
+    id: 'cinco-orbitas', titulo: 'Cinco órbitas de verdad', pieza: 'fis-orbita-3d',
+    consigna: 'Elige un cuerpo: gira solo, en cámara lenta. Mira cómo cambian F y v; cada tramo gris dura lo mismo. Gira la escena.',
+    controles: [
+      { id: 'caso', etiqueta: 'Órbita', opciones: CASOS.map(c => ({ valor: c.valor, texto: c.texto })), inicio: 'luna' },
+      { id: 't', etiqueta: 'Tiempo t, en % de una vuelta', color: 'c-d', min: 0, max: 100, paso: 1, inicio: 0, unidad: '%', decimales: 0,
+        auto: { velocidad: 10, modo: 'repite' } },
+    ],
+    dibujo: dibujoOrb,
+    lectura: v => {
+      const c = O().caso(v.caso), p = estadoDe(v), u = c.unidad.nombre;
+      return [{ v: 'c-i', t: `r = ${distTxt(p.r)}` }, ' · ', { v: 'c-d', t: `t = ${tiempoTxt(tTrans(v), c)}` }, ' de ', { v: 'c-d', t: `T = ${tiempoTxt(c.T, c)} ${u}` }];
+    },
+    invitaciones: [
+      { texto: 'Pausa el cometa Halley lo más cerca del Sol que puedas.',
+        logrado: v => v.caso === 'halley' && Math.abs(estadoDe(v).r - O().caso('halley').rp) < 1e-6 * O().caso('halley').rp,
+        bien: `Pasa a ${kmS(O().caso('halley').vp)}: ahí la fuerza es la mayor y lo acelera.`,
+        pista: 'Va más rápido ahí. Pausa cerca y ajusta t con − y +.',
+        testigo: [{ caso: 'halley', t: 75 }] },
+      { texto: 'Pausa el cometa Halley cuando vaya a menos de 1 km/s.',
+        logrado: v => v.caso === 'halley' && estadoDe(v).v < 1000,
+        bien: 'Lejos del Sol la fuerza es miles de veces menor y casi se detiene.',
+        pista: 'Búscalo en la punta más lejana de su órbita.' },
+      { texto: 'Guarda la Estación Espacial y el satélite geoestacionario. ¿Cuál va más rápido?',
+        logrado: (v, g) => g.some(a => a.caso === 'iss') && g.some(a => a.caso === 'geo'),
+        bien: `La Estación, más cerca: ${kmS(O().caso('iss').vp)} contra ${kmS(O().caso('geo').vp)}. Más lejos, más lento.`,
+        testigo: [{ caso: 'iss', t: 0 }, { caso: 'geo', t: 0 }] },
+      { texto: 'Busca la órbita que da una vuelta mientras la Tierra gira una vez.',
+        logrado: v => v.caso === 'geo',
+        bien: 'El satélite geoestacionario: tarda 23 h 56 min y se queda sobre el mismo punto.',
+        pista: 'Mira los continentes: en un caso, el satélite no se mueve sobre ellos.' },
+      { texto: 'Pausa la Luna cuando lleve unos 7 días de viaje.',
+        logrado: v => v.caso === 'luna' && Math.abs(tTrans(v) - 7 * 86400) <= 0.15 * 86400,
+        bien: 'En una semana da casi un cuarto de vuelta: de luna nueva a cuarto creciente.',
+        pista: 'Cada 1 % de la vuelta son unas 6,5 horas.' },
+      { texto: 'Pausa la Tierra cuando vaya más rápido alrededor del Sol.',
+        logrado: v => v.caso === 'tierra' && O().caso('tierra').vp - estadoDe(v).v < 5,
+        bien: `${kmS(O().caso('tierra').vp)} en enero, cerca del Sol: el verano del sur dura menos.`,
+        pista: 'Va más rápido donde la fuerza es mayor: lo más cerca del Sol.' },
+    ],
+    verificacion: v => ({ caso: O().caso(v.caso), estado: estadoDe(v) }),
+  };
+  return [mesaOrbitas, mesa];
 }
 
   const bloques = [construirGr1, construirGr2, construirGr3, construirGr4, construirGr5, construirGr6].map(crear => crear(Kit));
   return {
     unidad: 'fisica.gravitacion', version: '0.4.0', calidad: 2, estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/fis-gravitacion.js', '/nucleo/kit/piezas/fis-espacio-3d.js'],
+    requiere: ['/nucleo/kit/piezas/fis-gravitacion.js', '/nucleo/kit/piezas/fis-espacio-3d.js', '/nucleo/orbitas3d.js', '/nucleo/kit/piezas/fis-orbita-3d.js'],
     letras: Object.assign({}, ...bloques.map(b => b.letras), {
       G: 'constante de gravitación universal', M: 'masa de la fuente gravitatoria', m: 'masa del cuerpo estudiado',
       r: 'distancia al centro de la fuente', R: 'radio de la fuente esférica', h: 'altura sobre su superficie',
@@ -2368,8 +2447,8 @@ function construirLaboratorioGr(Kit) {
     }),
     glosario: bloques.flatMap(b => b.glosario),
     ideas: bloques.map(b => b.idea),
-    laboratorio: construirLaboratorioGr(Kit),
-    laboratorioIdeas: { 'orbita-plano-3d': ['orbita-circular'] },
+    laboratorio: construirLaboratorioGr(Kit, orbitas),
+    laboratorioIdeas: { 'cinco-orbitas': ['orbita-circular', 'leyes-de-kepler'], 'orbita-plano-3d': ['orbita-circular'] },
     historia: {
       texto: 'Kepler estudió los registros de Marte que había reunido Tycho Brahe. Publicó sus dos primeras leyes en 1609 y la tercera en 1619. Las leyes describían regularidades del movimiento. Después, Newton relacionó esas regularidades con la atracción gravitatoria.',
       pregunta: '¿Qué cambia cuando una relación observada también puede explicarse con una fuerza?',
