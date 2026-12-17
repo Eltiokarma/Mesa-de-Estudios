@@ -385,11 +385,12 @@
       { id: 't', etiqueta: 'Avance', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 12, modo: 'repite' } },
     ],
     dibujo: v => ({ datos: taller(v), estado: {} }),
+    // La lectura da el total (cuando A termina sus vueltas); los rótulos de la figura cuentan mientras giran.
     lectura: v => {
       const s = taller(v), a = s.ruedas.find(w => w.id === s.entrada), z = s.ruedas.find(w => w.id === s.salida);
       const A = { v: a.color, t: a.nombre }, Z = { v: z.color, t: z.nombre };
-      if (s.caso === 'bici') return [A, `: ${f(a.ahora, 1)} v · `, Z, `: ${f(z.ahora, 1)} v, avanza ${f(s.avanzaAhora / 100, 1)} m`];
-      return [A, `: ${f(a.ahora, 1)} v · `, Z, `: ${f(z.ahora, 1)} v, ${z.sentido > 0 ? 'gira como A' : 'gira al revés'}`];
+      if (s.caso === 'bici') return [A, `: ${f(a.vueltas, 2)} v → `, Z, `: ${f(z.vueltas, 2)} v, avanza ${f(s.avanza / 100, 1)} m`];
+      return [A, `: ${f(a.vueltas, 2)} v → `, Z, `: ${f(z.vueltas, 2)} v, ${z.sentido > 0 ? 'gira como A' : 'gira al revés'}`];
     },
     invitaciones: [
       { texto: 'En el tren de tres engranajes, haz que C dé 4 vueltas.',
