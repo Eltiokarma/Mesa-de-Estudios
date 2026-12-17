@@ -1210,7 +1210,9 @@
       "archivo": "/contenido/teoria/fisica/optica-geometrica.js",
       "requiere": [
        "/nucleo/kit/piezas/fis-interfaz.js",
-       "/nucleo/kit/piezas/fis-banco-optico.js"
+       "/nucleo/kit/piezas/fis-banco-optico.js",
+       "/nucleo/optica3d.js",
+       "/nucleo/kit/piezas/fis-optica-3d.js"
       ],
       "ideas": 6,
       "titulos": {

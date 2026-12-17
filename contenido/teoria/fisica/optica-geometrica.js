@@ -22,10 +22,12 @@
  *   Duda que resuelve: ¿dónde está la imagen, y por qué se puede ver aunque sea virtual?
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
-  if (typeof module === 'object' && module.exports) module.exports = def;
+  // nucleo/optica3d.js calcula la mesa 3D «La vela y sus imágenes» (Mesa 3.0, 17 dic).
+  const nodo = typeof module === 'object' && module.exports;
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/optica3d.js')) : fabrica(root.Kit, root.Optica3D);
+  if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, O3) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   const t1 = { sub: [{ v: 'c-o', t: 'θ' }, '1'] }, t2 = { sub: [{ v: 'c-i', t: 'θ' }, '2'] }, tc = { sub: [{ v: 'c-o', t: 'θ' }, 'c'] };
@@ -573,11 +575,70 @@
     return { datos, estado: {} };
   };
 
+  // Mesa 3.0 (17 dic 2026): «La vela y sus imágenes». Nueve casos con la misma vela: espejo plano, dos espejos en
+  // ángulo, espejo cóncavo (con la vela lejos y dentro del foco), retrovisor, lupa, proyector, lente divergente y pecera.
+  // Todo lo calcula nucleo/optica3d.js (1/f = 1/dₒ + 1/dᵢ, m = −dᵢ/dₒ; imágenes de dos espejos reflejando; Snell en el
+  // agua); el control t es el camino de la luz desde la llama (se mueve solo); los retos miran la imagen, no t.
+  const thS = { v: 'c-f', t: 'θ' };
+  const escDe = v => O3.escena({ caso: v.caso, o: v.o, f: v.f, th: Number(v.th) });
+  const cm = x => `${f(x, Math.abs(x - Math.round(x)) < 1e-9 ? 0 : 1)} cm`;
+  const vela = v => {
+    const e = escDe(v), g = e.img;
+    const rotulos = { dO: `dₒ = ${cm(e.o)}` };
+    if (e.elem === 'dos') Object.assign(rotulos, { th: `θ = ${e.th}°`, n: `${e.n} imágenes` });
+    else if (e.elem === 'agua') Object.assign(rotulos, { dI: `se ve a ${cm(-g.i)}`, img: 'aquí la ves' });
+    else if (!g.enFoco) Object.assign(rotulos, { dI: `dᵢ = ${cm(g.i)}`, img: g.real ? 'imagen real' : 'imagen virtual' });
+    if (O3.CURVOS.includes(e.elem)) rotulos.F = 'F';
+    if (!g.enFoco && !e.cabe) rotulos.lejos = 'La imagen queda muy lejos';
+    const lugar = e.elem === 'dos' ? `${e.n} imágenes, una en cada cuña de ${e.th}°` : e.elem === 'agua' ? `la moneda a ${cm(e.o)} de profundidad se ve a ${cm(-g.i)}`
+      : g.enFoco ? 'la vela está en el foco: los rayos salen paralelos y no hay imagen' : `la imagen queda a dᵢ = ${cm(g.i)}, ${e.texto}`;
+    return { datos: { esc: e, av: O3.avance(e, v.t), marco: O3.encuadre(e.caso), rotulos, t: v.t,
+      alt: `${e.nombre} en 3D, con la vela a ${cm(e.o)}${e.f ? ` y f = ${cm(e.f)}` : ''}: ${lugar}.` }, estado: {} };
+  };
+  const lecturaVela = v => {
+    const e = escDe(v), g = e.img;
+    if (e.elem === 'dos') return [thS, ` = ${e.th}°: 360/${e.th} − 1 = ${e.n} imágenes`];
+    if (e.elem === 'agua') return [`Se ve a ${cm(-g.i)} de profundidad, no a ${cm(e.o)}`];
+    if (g.enFoco) return ['En el foco: rayos paralelos, no hay imagen'];
+    if (e.elem === 'plano') return [dI, ` = ${cm(g.i)}: detrás, igual de lejos y de alto`];
+    return [dI, ` = ${cm(g.i)}, m = ${f(g.m, 2)}: ${g.real ? 'real' : 'virtual'}, ${g.derecha ? 'derecha' : 'invertida'}`];
+  };
+  const imgDe = v => escDe(v).img;
+  // Lo que la mesa hace en la página (j.montar de app/teoria.js): al elegir otro caso, dₒ, f y θ toman los valores de ese
+  // caso; al cambiar el caso, dₒ, f o θ, la luz vuelve a salir de la llama (t = 0) y la animación sigue. Con movimiento
+  // reducido, todo formado (t = 100).
+  function montarVela(controles, o) {
+    const raiz = controles && controles.closest && controles.closest('.te-labo, .te-idea');
+    if (!raiz || typeof window === 'undefined') return;
+    const v = o.valores, quieto = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const claveDe = () => `${v.caso},${v.o},${v.f},${v.th}`;
+    let clave = claveDe(), casoAntes = v.caso;
+    const empezar = extra => {
+      o.pintar(Object.assign({ t: quieto() ? 100 : 0 }, extra));
+      const seguir = controles.querySelector('.te-play[aria-pressed="true"]');
+      if (seguir && !quieto()) seguir.click();
+    };
+    const revisar = () => {
+      if (!controles.isConnected) { soltar(); return; }
+      const extra = {};
+      if (v.caso !== casoAntes) {
+        const c = O3.CASOS[v.caso];
+        extra.o = c.o; if (c.f) extra.f = c.f; if (c.th) extra.th = String(c.th);
+      }
+      casoAntes = v.caso;
+      if (Object.keys(extra).length || claveDe() !== clave) { empezar(extra); clave = claveDe(); }
+    };
+    const alCambiar = () => setTimeout(revisar, 0);
+    function soltar() { raiz.removeEventListener('click', alCambiar); raiz.removeEventListener('input', alCambiar); }
+    raiz.addEventListener('click', alCambiar); raiz.addEventListener('input', alCambiar);
+    if (quieto()) o.pintar({ t: 100 });
+  }
+
   return {
     unidad: 'fisica.optica-geometrica',
     version: '0.1.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/fis-interfaz.js', '/nucleo/kit/piezas/fis-banco-optico.js'],
+    requiere: ['/nucleo/kit/piezas/fis-interfaz.js', '/nucleo/kit/piezas/fis-banco-optico.js', '/nucleo/optica3d.js', '/nucleo/kit/piezas/fis-optica-3d.js'],
     // Glosario del tema (docs/teoria.md, 4d). Reflexión viene de ondas mecánicas; índice de refracción, de ondas
     // electromagnéticas. «Foco» no se define: en el curso también es la bombilla de los circuitos.
     glosario: [
@@ -621,6 +682,43 @@
     // Laboratorio: la frontera con los dos medios a elegir (entra, sale o queda atrapada en una sola mesa), el banco
     // con los cuatro elementos y el objeto que se arrastra en las dos direcciones, y el fabricante de la idea 6.
     laboratorio: [
+      {
+        // Mesa 3.0 (17 dic 2026): exploración libre, sin predicciones. Todo lo calcula nucleo/optica3d.js.
+        id: 'vela-imagenes', titulo: 'La vela y sus imágenes', pieza: 'fis-optica-3d',
+        consigna: 'Elige un caso y mira cómo viaja la luz de la vela. Acerca o aleja la vela; gira para ver los rayos.',
+        controles: [
+          { id: 'caso', etiqueta: 'Caso', inicio: 'proyector', opciones: O3.ORDEN.map(k => ({ valor: k, texto: O3.CASOS[k].nombre })) },
+          { id: 'o', etiqueta: 'dₒ', color: 'c-h', min: 5, max: 40, paso: 1, inicio: 15, unidad: 'cm', decimales: 0 },
+          { id: 'f', etiqueta: '|f|', color: 'c-i', min: 5, max: 20, paso: 5, inicio: 10, unidad: 'cm', decimales: 0 },
+          { id: 'th', etiqueta: 'θ entre espejos', color: 'c-f', inicio: '60', opciones: ['120', '90', '72', '60', '45', '30'].map(k => ({ valor: k, texto: `${k}°` })) },
+          { id: 't', etiqueta: 'Luz', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 20 } },
+        ],
+        dibujo: vela,
+        lectura: lecturaVela,
+        montar: montarVela,
+        invitaciones: [
+          { texto: 'Consigue una imagen real del mismo tamaño que la vela.', logrado: v => { const g = imgDe(v); return !g.enFoco && Math.abs(g.m + 1) < 1e-9; },
+            bien: 'La vela a 2f: la imagen también a 2f, invertida y del mismo alto.', pista: 'Con la lente convergente o el espejo cóncavo, pon dₒ en el doble de f.',
+            testigo: [{ caso: 'proyector', o: 20, f: 10, th: '60', t: 100 }] },
+          { texto: 'Proyecta en la pantalla una imagen al menos tres veces más alta que la vela.', logrado: v => { const e = escDe(v); return e.img.real && e.cabe && e.img.m <= -3 + 1e-9; },
+            bien: 'Cerca del foco, la imagen se va lejos y crece: así amplía un proyector.', pista: 'Usa una lente con f grande y acerca la vela al foco sin llegar.',
+            testigo: [{ caso: 'proyector', o: 20, f: 15, th: '60', t: 100 }] },
+          { texto: 'Pon la vela justo en el foco y mira los rayos salir paralelos.', logrado: v => imgDe(v).enFoco === true,
+            bien: 'Los rayos no se juntan ni parecen salir de un punto: no hay imagen.', pista: 'Pon dₒ igual a |f| con la lente convergente o el espejo cóncavo.',
+            testigo: [{ caso: 'concavo', o: 10, f: 10, th: '60', t: 100 }] },
+          { texto: 'Con dos espejos, consigue ver siete imágenes de la vela.', logrado: v => escDe(v).elem === 'dos' && escDe(v).n === 7,
+            bien: 'Con 45°, la vuelta tiene 8 cuñas: la vela y 7 imágenes.', pista: 'Elige «Dos espejos» y cierra el ángulo.',
+            testigo: [{ caso: 'dos', o: 12, f: 10, th: '45', t: 100 }] },
+          { texto: 'En la pecera, haz que la moneda parezca subir 8 cm o más.', logrado: v => { const e = escDe(v); return e.elem === 'agua' && e.o + e.img.i >= 8 - 1e-9; },
+            bien: 'Siempre se ve a 3/4 de su hondura: más honda, más sube.', pista: 'Elige la pecera y baja más la moneda.',
+            testigo: [{ caso: 'pecera', o: 33, f: 10, th: '60', t: 100 }] },
+          { texto: 'Guarda dos imágenes virtuales derechas: una más grande y otra más pequeña.',
+            logrado: (v, g) => { const tipoDe = x => { const i = imgDe(x); return i.enFoco || i.real ? '' : i.m > 1 + 1e-9 ? 'mayor' : i.m < 1 - 1e-9 ? 'menor' : ''; };
+              return g.some(a => tipoDe(a) === 'mayor') && g.some(b => tipoDe(b) === 'menor'); },
+            bien: 'La lupa agranda y el retrovisor achica: las dos son virtuales y derechas.', pista: 'Prueba la lupa y el retrovisor; guarda los dos.',
+            testigo: [{ caso: 'lupa', o: 6, f: 10, th: '60', t: 100 }, { caso: 'retrovisor', o: 20, f: 10, th: '60', t: 100 }] },
+        ],
+      },
       {
         id: 'frontera-libre', titulo: 'Dos medios a elección', pieza: 'fis-interfaz',
         consigna: 'El rayo gira solo. Elige el medio de arriba y el de abajo. ¿En qué casos queda atrapado?',
@@ -713,6 +811,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'vela-imagenes': ['espejo-plano', 'espejo-concavo', 'lente-delgada'],
       'frontera-libre': ['snell', 'reflexion-total'],
       'banco-libre': ['lente-delgada', 'espejo-concavo'],
       'fabricante': ['fabricante'],
