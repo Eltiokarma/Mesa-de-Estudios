@@ -47,7 +47,7 @@ test('dos capas: el hielo queda entre el aceite y el agua, mitad y mitad', () =>
     assert.equal(e.destino, 'entre');
     const agua = e.partes.find(p => p.capa === 'agua'), aceite = e.partes.find(p => p.capa === 'aceite');
     assert.ok(cerca(agua.alto, a / 2) && cerca(aceite.alto, a / 2));
-    assert.ok(cerca(e.z, 0.25 - a / 2));
+    assert.ok(cerca(e.z, F.TANQUE.liquido / 2 - a / 2));
     assert.ok(cerca(e.E, e.W) && cerca(e.fraccion, 1));
     assert.ok(cerca(agua.E, 1000 * 10 * a * a * a / 2));
   }
@@ -61,7 +61,7 @@ test('el empuje no crece al subir el cubo, y el equilibrio cumple E = W', () => 
   for (const c of F.CUERPOS) for (const l of F.LIQUIDOS) {
     const caso = { cuerpo: c.id, liquido: l.id, lado: 14 };
     let antes = Infinity;
-    for (let z = 0; z <= 0.6; z += 0.01) { const E = F.empujeEn(caso, z); assert.ok(E <= antes + 1e-9); antes = E; }
+    for (let z = 0; z <= F.TANQUE.alto; z += 0.01) { const E = F.empujeEn(caso, z); assert.ok(E <= antes + 1e-9); antes = E; }
     const e = F.equilibrio(caso);
     if (e.destino !== 'fondo') assert.ok(cerca(e.E, e.W), `${c.id} en ${l.id}`);
     else assert.ok(e.E < e.W);

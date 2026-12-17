@@ -4,10 +4,10 @@
  * calcula. Funciona en el navegador (window.Flotacion3D, con plantillas/fluidos/motor.js ya cargado por `requiere`) y en
  * Node.
  *
- * El tanque: base cuadrada de 0,6 m × 0,6 m, paredes de 0,6 m y 0,5 m de líquido. El líquido puede ser uno solo (aceite,
- * agua, agua de mar o mercurio) o dos capas que no se mezclan: 0,25 m de agua abajo y 0,25 m de aceite encima. El tanque
- * es ancho frente al cubo (de 10 a 20 cm de lado): se desprecia lo que sube el nivel al meterlo, como en los problemas
- * de academia.
+ * El tanque: base cuadrada de 0,4 m × 0,4 m, paredes de 0,45 m y 0,36 m de líquido. El líquido puede ser uno solo
+ * (aceite, agua, agua de mar o mercurio) o dos capas que no se mezclan: 0,18 m de agua abajo y 0,18 m de aceite encima.
+ * Se desprecia lo que sube el nivel al meter el cubo (de 10 a 20 cm de lado), como en los problemas de academia
+ * («un recipiente grande»).
  *
  * Empuje (principio de Arquímedes, capa por capa): E = Σ ρᵢ · g · Vᵢ, con Vᵢ el volumen del cubo que queda dentro de la
  * capa i. El peso es ρ_c · g · a³. E(z) baja (o se queda igual) al subir el cubo, así que el equilibrio sale exacto:
@@ -33,7 +33,7 @@
 })(typeof self !== 'undefined' ? self : this, function (motorFluidos) {
   'use strict';
   const G = 10, EPS = 1e-12;
-  const TANQUE = { base: 0.6, alto: 0.6, liquido: 0.5 };
+  const TANQUE = { base: 0.4, alto: 0.45, liquido: 0.36 };
   // Densidades de academia (kg/m³). El hielo va con 900, como en los problemas de examen (el medido es unos 917).
   const CUERPOS = [
     { id: 'corcho', nombre: 'corcho', rho: 250 },
