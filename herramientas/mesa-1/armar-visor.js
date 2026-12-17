@@ -24,7 +24,7 @@ const u = curso.unidades.find(x => x.id === unidad);
 if (!u.teoria) { console.error('La unidad no tiene teoría: ' + unidad); process.exit(1); }
 
 // Lo que app/teoria.js carga siempre (BASE y KIT_CSS) más lo que index.html de la app trae de entrada.
-const BASE = ['/nucleo/kit/kit.js', '/nucleo/kit/vivo3d.js', '/nucleo/geometria3d.js', '/nucleo/kit/trazo.js', '/nucleo/kit/linea-tiempo.js',
+const BASE = ['/nucleo/kit/kit.js', '/nucleo/kit/vivo3d.js', '/nucleo/kit/ambiente3d.js', '/nucleo/geometria3d.js', '/nucleo/kit/trazo.js', '/nucleo/kit/linea-tiempo.js',
   '/nucleo/ecuacion.js', '/nucleo/glosario.js', '/nucleo/teoria.js', '/nucleo/kit/kit.css'];
 const ENTRADA = ['/app/estilos.css', '/nucleo/mascota.css', '/nucleo/flechas-texto.js', '/nucleo/mapa.js', '/nucleo/mascota.js', '/app/teoria.js',
   '/app/vendor/three/three-mesa.min.js'];
