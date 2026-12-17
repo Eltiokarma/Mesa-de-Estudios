@@ -38,7 +38,7 @@
   'use strict';
   const GROSOR = 1;          // alto de las losas de los casos de área
   const HUECO = 1.2;         // separación entre piezas al desarmar (suma2)
-  const HUECO_CUBO = 1.4;    // la del cubo (la misma de la mesa «El cubo que se abre»)
+  const HUECO_CUBO = 2.4;    // la del cubo: más que en «El cubo que se abre», para que se vean las ocho piezas
   const SALE = 1.5;          // cuánto se alejan las piezas que se quitan
   const A_MAX = 6, B_MAX = 4; // los controles de la mesa
   const limpio = x => (Math.abs(x - Math.round(x)) < 1e-9 ? Math.round(x) + 0 : x + 0);
@@ -128,7 +128,7 @@
       rotulo('a2', 'a²', 'c-o', [-0.35, a + 0.35, 0]),
       rotulo('nucleo', '(a − b)²', null, [c / 2, b + c / 2, GROSOR], C > 0.5),
       rotulo('tira1', 'ab', 'c-f', [tira1.cx, tira1.cy, tira1.cz + GROSOR / 2]),
-      rotulo('tira2', 'ab', 'c-f', [tira2.cx, a / 2, dz + GROSOR], C > 0),
+      rotulo('tira2', 'ab', 'c-f', [tira2.cx, tira2.cy, dz + GROSOR], C > 0),
       rotulo('esq', 'b²', 'c-i', [esq.cx, esq.cy, esq.cz + GROSOR / 2], esq.escala > 0.5),
     ];
     return { bloques, rotulos };
@@ -152,7 +152,7 @@
       rotulo('a2', 'a²', 'c-o', [-0.35, a + 0.35, 0], !listo),
       rotulo('hueco', 'b²', 'c-i', [hueco.cx, hueco.cy, hueco.cz + GROSOR / 2]),
       rotulo('suma', 'a + b', 'c-f', [(a + b) / 2, a + 0.5, 0], listo),
-      rotulo('resta', 'a − b', 'c-f', [a + b + 0.5, a - (a - b) / 2, 0], listo),
+      rotulo('resta', 'a − b', 'c-f', [a + b + 1, b + (a - b) / 2, GROSOR], listo),
     ];
     return { bloques, rotulos };
   }
@@ -167,7 +167,8 @@
     // Un rótulo por tipo, en la pieza más cercana a la vista de partida (adelante, arriba, a la derecha).
     const cerca = q => 2 * q.cy + q.cz + 0.5 * q.cx, mejor = {};
     for (const q of bloques) if (!mejor[q.termino] || cerca(q) > cerca(mejor[q.termino])) mejor[q.termino] = q;
-    const rotulos = Object.keys(nombre).filter(k => mejor[k]).map(k => rotulo(k, nombre[k], COLOR[k] === 'ink' ? null : COLOR[k], [mejor[k].cx, mejor[k].cy, mejor[k].cz], s > 0.3));
+    // El rótulo va en la esquina de arriba y de adelante de su pieza (en el centro, la pieza lo taparía).
+    const rotulos = Object.keys(nombre).filter(k => mejor[k]).map(k => { const q = mejor[k]; return rotulo(k, nombre[k], COLOR[k] === 'ink' ? null : COLOR[k], [q.cx, q.cy + q.p / 2 + 0.1, q.cz + q.h / 2 + 0.1], s > 0.3); });
     return { bloques, rotulos };
   }
 
@@ -178,7 +179,8 @@
   function difcubos(a, b, u) {
     const c = a - b, A = fase(u, 0, 0.3), B = fase(u, 0.35, 1), G = 1;
     const marco = bloque({ id: 'marco', termino: 'a3', color: 'c-o', x: 0, y: 0, z: 0, w: a, p: a, h: a, fantasma: true });
-    const esq = bloque({ id: 'esq', termino: 'b3', color: 'c-i', x: c + (b + SALE) * A, y: c, z: c + 1.5 * A, w: b, p: b, h: b });
+    // La esquina b³ sube y se va hacia atrás, fuera del camino de las losas.
+    const esq = bloque({ id: 'esq', termino: 'b3', color: 'c-i', x: c, y: c - (a + SALE) * A, z: c + (b + 1) * A, w: b, p: b, h: b });
     const mezcla = (x0, x1) => x0 + (x1 - x0) * B;
     const losa1 = bloque({ id: 'losa1', termino: 'a2', color: 'c-o', x: 0, y: 0, z: 0, w: a, p: a, h: c });
     // Losa 2: de (c/2, a/2, c + b/2) a su sitio, a la derecha del piso; gira 90° alrededor de y (su grosor c queda de alto).
@@ -190,11 +192,11 @@
     const listo = B >= 1;
     const bloques = [marco, losa1, losa2, losa3, esq];
     const rotulos = [
-      rotulo('a3', 'a³', 'c-o', [-0.35, a + 0.35, a], !listo),
+      rotulo('a3', 'a³', 'c-o', [-0.35, a + 0.35, a], B < 0.3),
       rotulo('esq', 'b³', 'c-i', [esq.cx, esq.cy, esq.cz + b / 2]),
-      rotulo('losa1', 'a²', 'c-o', [a / 2, a / 2, c]),
-      rotulo('losa2', 'ab', 'c-f', [losa2.cx, losa2.cy, losa2.cz + (listo ? c / 2 : b / 2)]),
-      rotulo('losa3', 'b²', 'c-i', [losa3.cx, losa3.cy, losa3.cz + (listo ? c / 2 : b / 2)]),
+      rotulo('losa1', 'a²', 'c-o', [a / 2, a / 2, c], B >= 0.3),
+      rotulo('losa2', 'ab', 'c-f', [losa2.cx, losa2.cy, losa2.cz + (listo ? c / 2 : b / 2)], B >= 0.3),
+      rotulo('losa3', 'b²', 'c-i', [losa3.cx, losa3.cy, losa3.cz + (listo ? c / 2 : b / 2)], B >= 0.3),
       rotulo('alto', 'a − b', null, [-0.4, a + 0.4, c / 2], listo),
     ];
     return { bloques, rotulos };
