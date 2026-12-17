@@ -407,7 +407,7 @@ test('Red o moléculas: primera del laboratorio, tipo del motor y casos variados
   for (const s of ops) {
     const x = X.sustancia(s, 1), te = ME.tipoEnlace(...x.par), l = E.texto(mesa.lectura({ s, n: 1, t: 0 }));
     assert.ok(l.includes(te.porAtomos === 'covalente' ? te.tipo : te.porAtomos), `${s}: ${l}`);
-    assert.ok(l.includes(x.sueltas ? `${x.moleculas} moléculas sueltas` : '0 moléculas'), `${s}: ${l}`);
+    assert.ok(l.includes(x.sueltas ? `${x.moleculas} moléculas sueltas` : 'red continua, sin moléculas sueltas'), `${s}: ${l}`);
   }
   // La teoría no cambió: las cinco ideas siguen en su orden.
   assert.deepEqual(def.ideas.map(i => i.id), ['tres-enlaces', 'enlace-ionico', 'lewis-octeto', 'dativo-excepciones', 'resonancia']);

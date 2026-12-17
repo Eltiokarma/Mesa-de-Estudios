@@ -2073,7 +2073,7 @@
   function dibujoSolido(v) {
     const x = solidoDe(v), L = S3D.luz(x, v.t), [a, b] = x.par, c = x.atomos[x.centro];
     const rotulos = [{ texto: `ΔEN ${f(x.dEN)}: ${x.guia}`, donde: 'arriba', color: 'c-i' },
-      { texto: `${x.nombre}: ${molTxt(x.moleculas)}`, donde: 'muestra' }];
+      { texto: `${x.nombre}: ${x.sueltas ? molTxt(x.moleculas) : 'una sola red, sin moléculas'}`, donde: 'muestra' }];
     if (x.sueltas) rotulos.push({ texto: `1 molécula de ${x.formula}`, en: x.centro, lado: 'izq' });
     else {
       rotulos.push({ texto: x.completo ? `${conCarga(x, c.t)}: ${x.vecinos} vecinos` : conCarga(x, c.t), en: x.centro, lado: 'der' });
@@ -2106,7 +2106,7 @@
   }
   function lecturaSolido(v) {
     const x = solidoDe(v), [a, b] = x.par;
-    const resto = x.sueltas ? `${molTxt(x.moleculas)} sueltas` : `red, 0 moléculas${x.completo ? `, ${x.vecinos} vecinos` : ''}`;
+    const resto = x.sueltas ? `${molTxt(x.moleculas)} sueltas` : 'red continua, sin moléculas sueltas';
     if (x.enlace === 'metálico') return [`${a}–${b}: metálico; ${resto}`];
     return [`${a}–${b}: `, Ne(`ΔEN ${f(x.dEN)}`), `, ${x.guia}; ${resto}`];
   }
