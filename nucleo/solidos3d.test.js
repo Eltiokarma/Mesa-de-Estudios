@@ -154,3 +154,54 @@ test('tres pirámides llenan la caja: cada una abc/3, aunque tengan formas disti
   const t = S.poliedro('tetraedro'), a = largo(resta(t.vertices[0], t.vertices[1]));
   assert.ok(casi(S.volumen(t), a ** 3 / (6 * Math.SQRT2), 1e-9));
 });
+
+// Rectas y planos en el aula (mesa «Rectas y planos en el aula», geometria-del-espacio). Lo esperado sale de las
+// fórmulas de libro (Pitágoras y los triángulos notables) o de una búsqueda por fuerza bruta, no de posicionRectas.
+const deg = x => x * 180 / Math.PI;
+const minDist = (P, u, Q, v) => {                                   // fuerza bruta: la menor distancia entre dos rectas
+  let m = Infinity;
+  for (let s = -3; s <= 3; s += 0.01) for (let t = -3; t <= 3; t += 0.01) m = Math.min(m, largo(resta([P[0] + s * u[0], P[1] + s * u[1], P[2] + s * u[2]], [Q[0] + t * v[0], Q[1] + t * v[1], Q[2] + t * v[2]])));
+  return m;
+};
+
+test('posicionRectas: secantes, paralelas, cruzadas y la misma recta', () => {
+  assert.equal(S.posicionRectas([0, 0, 0], [1, 0, 0], [0, 0, 0], [0, 1, 0]).tipo, 'secantes');
+  const p = S.posicionRectas([0, 0, 0], [1, 0, 0], [0, 3, 4], [2, 0, 0]);
+  assert.equal(p.tipo, 'paralelas'); assert.ok(casi(p.distancia, 5));
+  assert.equal(S.posicionRectas([0, 0, 0], [1, 0, 0], [5, 0, 0], [-2, 0, 0]).tipo, 'coinciden');
+  const u = [1, 0, -1], v = [1, 0, 0], c = S.posicionRectas([0, 0, 0], u, [0, 2, 0], v);
+  assert.equal(c.tipo, 'cruzadas'); assert.ok(casi(c.angulo, 45)); assert.ok(casi(c.distancia, 2));
+  // Una cruzada sin ejes a la vista, contra la fuerza bruta.
+  const r = S.posicionRectas([1, 2, 0], [1, 1, 2], [0, -1, 3], [2, -1, 1]);
+  assert.ok(Math.abs(r.distancia - minDist([1, 2, 0], [1, 1, 2], [0, -1, 3], [2, -1, 1])) < 0.02);
+  assert.ok(casi(punto(resta(r.enS, r.enR), [1, 1, 2]), 0) && casi(punto(resta(r.enS, r.enR), [2, -1, 1]), 0));
+});
+
+test('aula: las siete situaciones con Pitágoras y los notables', () => {
+  for (const [a, b, c] of [[6, 4, 3], [4, 3, 5], [3, 3, 3], [8, 6, 2]]) {
+    const s = S.aula('secantes', a, b, c);
+    assert.equal(s.tipo, 'secantes');
+    assert.deepEqual(s.enR.map(x => +x.toFixed(9)), [a / 2, c / 2, -b / 2]);           // el centro del aula
+    // Ángulo entre las diagonales AG y CE con la ley del coseno en el triángulo A-centro-E.
+    const D = Math.hypot(a, b, c) / 2, ang = deg(Math.acos((2 * D * D - c * c) / (2 * D * D)));
+    assert.ok(casi(s.angulo, Math.min(ang, 180 - ang), 1e-7));
+    const p = S.aula('paralelas', a, b, c);
+    assert.equal(p.tipo, 'paralelas'); assert.ok(casi(p.distancia, Math.hypot(b, c)));
+    const x = S.aula('cruzadas', a, b, c);
+    assert.equal(x.tipo, 'cruzadas'); assert.ok(casi(x.distancia, c)); assert.ok(casi(x.angulo, deg(Math.atan(b / a))));
+    assert.deepEqual(x.enR, [0, 0, 0]); assert.deepEqual(x.enS, [0, c, 0]);              // la perpendicular común es AE
+    const q = S.aula('perpendicular', a, b, c);
+    assert.deepEqual(q.angulos, [90, 90, 90]); assert.equal(q.anguloPlano, 90); assert.equal(q.distancia, c);
+    const y = S.aula('proyeccion', a, b, c);
+    assert.ok(casi(y.sombra, Math.hypot(a, b)) && casi(y.altura, c) && casi(y.largo, Math.hypot(a, b, c)));
+    assert.ok(casi(y.angulo, deg(Math.atan(c / Math.hypot(a, b)))));
+    const t = S.aula('tres', a, b, c);
+    assert.deepEqual(t.pieRecta, [a, 0, 0]); assert.deepEqual(t.rectos, [90, 90, 90]); assert.ok(casi(t.distancia, Math.hypot(a, c)));
+    assert.ok(casi(S.aula('diedro', a, b, c).angulo, deg(Math.atan(c / b))));
+  }
+  // Los casos de examen: 3-4-5 da 45° en la proyección y 90° entre las diagonales; ancho igual a alto, diedro de 45°.
+  assert.ok(casi(S.aula('proyeccion', 3, 4, 5).angulo, 45)); assert.ok(casi(S.aula('secantes', 3, 4, 5).angulo, 90));
+  assert.ok(casi(S.aula('diedro', 6, 3, 3).angulo, 45)); assert.ok(casi(S.aula('cruzadas', 4, 4, 3).angulo, 45));
+  assert.ok(casi(S.aula('diedro', 6, 4, 3).angulo, 36.86989764584402, 1e-9));           // el de 37°
+  assert.throws(() => S.aula('otra', 1, 1, 1));
+});
