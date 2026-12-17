@@ -2311,7 +2311,7 @@
   };
   // Dónde está la sonda en t: recorre su línea a rapidez pareja, sin tocar las cargas.
   const sondaEn = (s, t) => {
-    const total = s.acum[s.acum.length - 1], meta = total * (0.06 + (s.fin === 'carga' ? 0.78 : 0.86) * (t / T3));
+    const total = s.acum[s.acum.length - 1], meta = total * (0.06 + (s.fin === 'carga' ? 0.6 : 0.86) * (t / T3));
     let k = 1; while (k < s.acum.length - 1 && s.acum[k] < meta) k++;
     const a = s.pts[k - 1], b = s.pts[k], w = (meta - s.acum[k - 1]) / Math.max(1e-9, s.acum[k] - s.acum[k - 1]);
     return a.map((v, i) => v + (b[i] - v) * w);
