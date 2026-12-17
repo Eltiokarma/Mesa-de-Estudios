@@ -192,6 +192,18 @@
   }
   const sinToque = m => { m.traverse(o => { o.raycast = () => {}; }); return m; };
 
+  // El lápiz (objeto dibujado por la sesión, de prueba): cuerpo hexagonal de madera clara, punta, casquillo y borrador.
+  function lapiz(T, h, oscuro) {
+    const g = new T.Group(), L = 1.2, r = 0.07, eje = new T.Group();
+    const pieza = (geo, color, x) => { const m = new T.Mesh(geo, h.material(color)); m.rotation.z = Math.PI / 2; m.position.x = x; eje.add(m); return m; };
+    pieza(new T.CylinderGeometry(r, r, L, 6), oscuro ? '#c9a27a' : '#dcb68c', 0);
+    pieza(new T.CylinderGeometry(0, r, 0.26, 6), oscuro ? '#e6cfb2' : '#f0dcc2', -L / 2 - 0.13).rotation.z = -Math.PI / 2;
+    pieza(new T.CylinderGeometry(0, r * 0.32, 0.08, 6), '#3b3640', -L / 2 - 0.22).rotation.z = -Math.PI / 2;
+    pieza(new T.CylinderGeometry(r * 1.02, r * 1.02, 0.14, 12), '#b9b4bd', L / 2 + 0.07);
+    pieza(new T.CylinderGeometry(r * 0.98, r * 0.98, 0.12, 12), oscuro ? '#d8cfc6' : '#ece4dc', L / 2 + 0.2);
+    eje.rotation.y = -0.5; g.add(eje);
+    return g;
+  }
   // Posiciones (triángulos) y bordes de las caras: armadas (t = 1) o a medio abrir.
   function mallas(caras, elegir) {
     const tri = [], lin = [];
@@ -213,7 +225,7 @@
     const marca = h.varCss('--brand', '#7f5ae0'), tx = texturas(T, oscuro);
     const g = figura(d), so = g.so, m = g.m, s = g.seccion, y0 = -so.h / 2, abrir = abiertoDe(d);
     const quieto = !!h.ahorro || sinMovimiento() || typeof requestAnimationFrame !== 'function';
-    const vivos = { h, T, quieto, so, m };
+    const vivos = { h, T, quieto, so, m, vista: vistaDe(Object.assign({}, d, { abrir: 1 })) };
     grupo.userData.vivos = vivos; est.grupo = grupo;
 
     // La mesa de madera y, encima, la base de corte cuadriculada (sus cuadros miden 1: se cuentan los lados).
@@ -232,13 +244,19 @@
     const esBase = k => k === 0 || k === so.arriba;
     const papel = (color, op) => new T.MeshPhongMaterial({ color: new T.Color(color), map: tx.papel, transparent: true, opacity: op, side: T.DoubleSide, depthWrite: false,
       shininess: h.ahorro ? 0 : 50, specular: new T.Color(oscuro ? '#55505e' : '#ffffff'), emissive: new T.Color(color), emissiveIntensity: oscuro ? 0.12 : 0.18 });
-    const opLat = abrir > 0 ? 0.92 : 0.32, opBase = abrir > 0 ? 0.95 : 0.4;
+    const opLat = 0.4, opBase = 0.46;                  // plegar las ajusta a lo abierto
     const geoLat = new T.BufferGeometry(), geoBas = new T.BufferGeometry(), geoBor = new T.BufferGeometry();
-    vivos.lat = new T.Mesh(geoLat, papel('#fffaf0', opLat)); vivos.bas = new T.Mesh(geoBas, papel(oscuro ? '#e2d3bd' : '#efe2cc', opBase));
+    vivos.lat = new T.Mesh(geoLat, papel('#fff6e6', opLat)); vivos.bas = new T.Mesh(geoBas, papel(oscuro ? '#e2d3bd' : '#efe2cc', opBase));
     vivos.bor = new T.LineSegments(geoBor, new T.LineBasicMaterial({ color: new T.Color(tinta), transparent: true, opacity: 0.9 }));
     vivos.lat.renderOrder = vivos.bas.renderOrder = 1;
     [vivos.lat, vivos.bas, vivos.bor].forEach(x => grupo.add(sinToque(x)));
     vivos.lat.userData.que = 'papel';
+    // Los dobleces de la maqueta armada, como tubos finos en tinta (con la maqueta quieta; al plegarse, líneas).
+    vivos.pliegues = new T.Group();
+    for (const [i, j] of aristasDe(so)) vivos.pliegues.add(h.barra(new T.Vector3(...so.vertices[i]), new T.Vector3(...so.vertices[j]), 0.014, tinta));
+    grupo.add(sinToque(vivos.pliegues));
+    // Un lápiz sobre la base de corte (de madera, con su punta de grafito): al desplegar, se aparta a una esquina.
+    vivos.lapiz = sinToque(lapiz(T, h, oscuro)); vivos.lapiz.position.y = yb + 0.075; grupo.add(vivos.lapiz);
 
     // Rótulos de la plantilla (área lateral y bases) y de la maqueta armada (la altura en la regla, la arista del oblicuo).
     const nLat = so.caras.length - (so.arriba >= 0 ? 2 : 1);
@@ -328,20 +346,22 @@
     const caras = des.caras.map(fc => fc.map(p => [p[0] + dx, p[1] + lev, p[2] + dz]));
     const lat = mallas(caras, k => !(k === 0 || k === v.so.arriba)), bas = mallas(caras, k => k === 0 || k === v.so.arriba);
     ponerPos(v.T, v.lat.geometry, lat.tri); ponerPos(v.T, v.bas.geometry, bas.tri); ponerPos(v.T, v.bor.geometry, lat.lin.concat(bas.lin));
-    const opLat = 0.32 + 0.6 * a, opBas = 0.4 + 0.55 * a;
+    const opLat = 0.4 + 0.52 * a, opBas = 0.46 + 0.49 * a;
+    if (v.lapiz) { const ex = Math.max(...v.so.vertices.map(p => Math.hypot(p[0], p[2]))), r = ex + 0.9 + (4.6 - ex) * a, th = (136 + 89 * a) * Math.PI / 180; v.lapiz.position.x = r * Math.cos(th); v.lapiz.position.z = r * Math.sin(th); }   // de adelante a la izquierda, a atrás
     v.lat.material.opacity = opLat; v.bas.material.opacity = opBas;
     v.sombra.material.opacity = v.sombraOp * (1 - a);                          // plana en la mesa, ya no hace sombra
     visibles(v, armada);
     const T = v.T, h = v.h, abierta = a >= 0.999 && !enMovimiento;
     // Rótulos de la plantilla: en la cara lateral más al frente y en la base de abajo, solo con la plantilla abierta.
-    const frente = caras.map((fc, k) => ({ k, c: centroDe(fc) })).filter(x => !(x.k === 0 || x.k === v.so.arriba)).sort((p, q) => q.c[2] + 0.3 * q.c[0] - (p.c[2] + 0.3 * p.c[0]))[0];
-    const raiz = centroDe(caras[0]);
+    // (la cara lateral que se ve más abajo en la vista de partida, lejos del rótulo de la base: no se enciman)
+    const raiz = centroDe(caras[0]), abajo = c => girar(c, v.vista.giro, v.vista.inclinacion)[1];
+    const frente = caras.map((fc, k) => ({ k, c: centroDe(fc) })).filter(x => !(x.k === 0 || x.k === v.so.arriba)).sort((p, q) => abajo(p.c) - abajo(q.c))[0];
     h.moverEtiqueta(v.etqLat, new T.Vector3(...frente.c));
     h.moverEtiqueta(v.etqBas, new T.Vector3(raiz[0], y0, raiz[2]));
     v.etqLat.style.visibility = v.etqBas.style.visibility = abierta ? '' : 'hidden';   // display lo maneja vivo3d
   }
   function visibles(v, si) {
-    for (const x of [v.regla, v.sec, v.lamina, v.arista]) if (x) x.visible = si;
+    for (const x of [v.regla, v.sec, v.lamina, v.arista, v.pliegues]) if (x) x.visible = si;
     for (const x of [v.etqH, v.etqS, v.etqA]) if (x) x.style.visibility = si ? '' : 'hidden';
   }
   // La sección cambió de forma: late (sin cambiar su tamaño medido: el latido es del marco, ×1,12 y vuelve) y la lámina
@@ -376,7 +396,7 @@
     // Otro sólido, o pasar de armado a plantilla: vuelve a la vista y al encuadre de partida.
     clave: d => JSON.stringify([d.caja || d.solido, abiertoDe(d) > 0, d.vista || null]),
     // Abierta, la plantilla ocupa más que el sólido: la cámara se aleja según lo que mide (el más ancho, el tronco).
-    distancia: d => (!esSolido(d) ? 8 : abiertoDe(d) > 0 ? Math.max(10, 3.3 * radioPlantilla(d.solido)) : Math.max(8.6, 3.8 * Math.hypot(...reglaEn(P.solido(d.solido))))), distMin: 4, distMax: 20,
+    distancia: d => (!esSolido(d) ? 8 : abiertoDe(d) > 0 ? Math.max(10, 3.6 * radioPlantilla(d.solido)) : Math.max(8.6, 3.8 * Math.hypot(...reglaEn(P.solido(d.solido))))), distMin: 4, distMax: 20,
     construir(T, grupo, d, e, h) {
       if (!esSolido(d)) return construirCaja(T, grupo, d, e, h);
       return construirSolido(T, grupo, d, e, h, this.est || (this.est = {}));
