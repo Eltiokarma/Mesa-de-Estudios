@@ -345,7 +345,8 @@
       h.moverEtiqueta(r.etTheta[i], V(mid[0] * k, mid[1] * k, 0.12));
     });
     // Rótulos de los lados.
-    h.moverEtiqueta(r.etCO, V(e.R[0] * k + (e.dep ? -0.38 : 0.42), (e.R[1] + e.top[1]) / 2 * k, 0.15), `${f(m.CO)} m`);
+    // En el faro, el rótulo de CO va al otro lado de la torre: con la lancha cerca, la visual casi vertical lo taparía.
+    h.moverEtiqueta(r.etCO, e.dep ? V((e.R[0] + 4.6) * k + 0.3, e.top[1] * 0.4 * k, 0.15) : V(e.R[0] * k + 0.42, (e.R[1] + e.top[1]) / 2 * k, 0.15), `${f(m.CO)} m`);
     h.moverEtiqueta(r.etCA, V((e.A[0] + e.R[0]) / 2 * k, e.dep ? 0.2 : Math.max(e.A[1] * k - 0.2, 0.08), 0.3), `${f(m.CA)} m`);
     const L = Math.hypot(e.top[0] - e.A[0], e.top[1] - e.A[1]), nx = -(e.top[1] - e.A[1]) / L, ny = (e.top[0] - e.A[0]) / L;
     h.moverEtiqueta(r.etH, V((e.A[0] + e.top[0]) / 2 * k + nx * 0.3, (e.A[1] + e.top[1]) / 2 * k + ny * 0.3, 0.15), `${m.objeto === 'cometa' ? 'pita' : 'visual'} ${f(m.H, 1)} m`);
