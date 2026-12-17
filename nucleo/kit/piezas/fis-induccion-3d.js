@@ -556,7 +556,7 @@
         for (let j = 1; j < 4; j++) rej.push(V([O.en[0] - w / 2, yP - 0.02, z0 - a / 2 + a * j / 4]), V([O.en[0] + w / 2, yP - 0.02, z0 - a / 2 + a * j / 4]));
         const gr = new T.BufferGeometry().setFromPoints(rej); grupo.add(sinToque(new T.LineSegments(gr, new T.LineBasicMaterial({ color: new T.Color(P.rejilla) }))));
         // La traza: una cinta (dos vértices por punto) para que tenga grosor en cualquier pantalla.
-        const pos = [], idx = [], ancho = 0.11;
+        const pos = [], idx = [], ancho = 0.16;
         O.puntos.forEach((p, i) => {
           const x = O.en[0] - w / 2 + 0.3 + p[0] * (w - 0.6), z = z0 + p[1] * (a / 2 - 0.4);
           const A1 = V([x, yP - 0.05, z - ancho]), A2 = V([x, yP - 0.05, z + ancho]); pos.push(...A1.toArray(), ...A2.toArray());

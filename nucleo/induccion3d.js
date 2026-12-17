@@ -208,7 +208,7 @@
       cables: [[[0.9, 4, GEN.z - 1.6], [3, 4, 0.6], [8, -2, 0.3], [9.4, -6, 0.9]], [[0.9, 5.2, GEN.z - 1.6], [4, 5.6, 0.6], [10, -1, 0.3], [10.6, -6, 0.9]], [[-8, -2, 2], [-6, 2, 0.4], [-1, 4.2, 0.4], [-0.9, 4, GEN.z - 1.6]]],
       escobillas: [4, 5.2].map(y => ({ de: [0, y, GEN.z - 0.9], a: [0.9, y, GEN.z - 1.6] })),
       foco: { en: [10, -6, 0], brillo: lim(Math.abs(me.fem) / 9.05, 0, 1) },
-      osci: { en: [-9.5, -5, 0], ancho: 7, alto: 4.6, puntos: pts, hasta: Math.round(lim(t / T_FIN, 0, 1) * n) },
+      osci: { en: [-8, -6, 0], ancho: 7, alto: 4.6, puntos: pts, hasta: Math.round(lim(t / T_FIN, 0, 1) * n) },
       flujo: [{ tipo: 'rect', grupo: 'espira', esquinas: cuadro.map(p => [p[0], p[1], p[2] - GEN.z]), k: lim(Math.abs(me.Phi) / (GEN.B * (GEN.lado / 100) ** 2), 0, 1) }],
       cargas,
       polos: [{ en: [-5, 0, GEN.z + 4.8], texto: 'N' }, { en: [5, 0, GEN.z + 4.8], texto: 'S' }],
