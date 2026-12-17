@@ -51,10 +51,13 @@
  * docs/etapa5/propuesta-fisica.md (parte B) y docs/clasificacion/compendio-movimiento-circunferencial.md.
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
-  if (typeof module === 'object' && module.exports) module.exports = def;
+  const nodo = typeof module === 'object' && module.exports;
+  // Las escenas 3D de la mesa «Cinco cosas que giran» (Mesa 4, 17 dic 2026) se piden al usarlas: en la app llegan por
+  // `requiere` (window.Circular3D, que usa window.MotorCircular).
+  const def = fabrica(nodo ? require('../../../nucleo/kit/kit.js') : root.Kit, () => (nodo ? require('../../../nucleo/circular3d.js') : root.Circular3D));
+  if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, circular3d) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   const PI = Math.PI;
@@ -2667,6 +2670,60 @@
       alt: `Una moto da vueltas en un círculo de ${f(val.r, 0)} m a ${f(val.v, 1)} m/s; su aceleración, de ${f(acDe(val))} m/s², apunta al centro.` };
   }
 
+  // Mesa «Cinco cosas que giran» (Mesa 4, 17 dic 2026; docs/3d.md): una rueda de bicicleta, una rueda de la fortuna, un
+  // carrusel, una honda que suelta la piedra y un taxi en una rotonda, en 3D y animados. Todo sale de nucleo/circular3d.js,
+  // que usa el motor de la plantilla movimiento-circular (mcu y vectorial). Exploración libre, sin predicciones. t es el
+  // tiempo en pantalla: cada caso va en cámara lenta o rápida para que, con ritmo ×1, una vuelta dure 4 s en pantalla.
+  const giro3d = v => circular3d().escena(v);
+  const mismo3d = (a, b) => a.caso === b.caso && a.p === b.p && a.ritmo === b.ritmo;
+  const guardado3d = (v, g) => g.some(x => mismo3d(x, v));
+  const GIRA_TESTIGO = { caso: 'bici', p: 100, ritmo: 1, t: 0 };
+  const decs = x => (x < 1 ? 2 : x < 100 ? 1 : 0);
+  const mesaGira3d = {
+    id: 'gira-3d', titulo: 'Cinco cosas que giran', pieza: 'fis-giro-3d',
+    consigna: ['Elige qué gira y sigue lo amarillo: su ', vVec, ' apunta adonde va; su ', { vec: [Mac] }, ', al centro. Cambia ritmo y distancia al eje.'],
+    voz: 'Bici y honda van en cámara lenta; fortuna, carrusel y auto, acelerados.',
+    controles: [
+      { id: 'caso', etiqueta: 'Qué gira', opciones: ['bici', 'fortuna', 'carrusel', 'honda', 'curva'].map(k => ({ valor: k, texto: { bici: 'Bicicleta', fortuna: 'Rueda de la fortuna', carrusel: 'Carrusel', honda: 'Honda', curva: 'Taxi en rotonda' }[k] })), inicio: 'bici' },
+      { id: 'p', etiqueta: 'Distancia al eje, r', min: 25, max: 100, paso: 25, inicio: 100, unidad: '% del radio', decimales: 0 },
+      { id: 'ritmo', etiqueta: 'Ritmo del giro, ω', color: 'c-o', min: 0.5, max: 2, paso: 0.5, inicio: 1, unidad: '×', decimales: 1 },
+      { id: 't', etiqueta: 'Tiempo en pantalla, t', color: 'c-i', min: 0, max: 8, paso: 0.1, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 1, modo: 'repite' } },
+    ],
+    dibujo: v => ({ pieza: 'fis-giro-3d', datos: giro3d(v).datos, estado: {} }),
+    lectura: v => {
+      const e = giro3d(v);
+      if (e.suelta) return ['Suelta: sigue derecho a ', pv(`${f(e.v, 1)} m/s`), ' · ', Mac, ' = ', pa('0')];
+      return [MT, ' = ', pt(`${f(e.T, 2)} s`), ' · ', Mv, ' = ', pv(`${f(e.v, decs(e.v))} m/s`), ' · ', Mac, ' = ', pa(`${f(e.ac, decs(e.ac))} m/s²`)];
+    },
+    invitaciones: [
+      { texto: 'En la honda, pausa cuando la piedra ya va suelta.',
+        logrado: v => v.caso === 'honda' && giro3d(v).suelta && !giro3d(v).fuera,
+        bien: 'Sin cuerda, nada la jala al centro: sigue derecho, tangente al círculo.',
+        pista: 'La piedra se suelta a los 6,5 s de pantalla; pausa justo después.',
+        testigo: [Object.assign({}, GIRA_TESTIGO, { caso: 'honda', t: 7 })] },
+      { texto: 'En la bicicleta, haz que el punto amarillo vaya a menos de 2 m/s.',
+        logrado: v => v.caso === 'bici' && giro3d(v).v < 2,
+        bien: 'Cerca del eje va lento, aunque la rueda gire igual: v = ω · r.',
+        pista: 'Acerca el punto al eje.' },
+      { texto: 'Haz que una vuelta del carrusel dure justo 6 s.',
+        logrado: v => v.caso === 'carrusel' && Math.abs(giro3d(v).T - 6) < 1e-9,
+        bien: 'Con el doble de ritmo, el período baja a la mitad y la frecuencia se duplica.',
+        pista: 'Con ritmo ×1, una vuelta del carrusel dura 12 s.' },
+      { texto: 'En la rueda de la fortuna, guarda dos puntos a distinta distancia del eje, igual ritmo.',
+        logrado: (v, g) => v.caso === 'fortuna' && guardado3d(v, g) && g.some(x => x.caso === 'fortuna' && x.ritmo === v.ritmo && x.p !== v.p),
+        bien: 'Igual ω: dan la vuelta en el mismo tiempo, pero el de afuera va más rápido.',
+        testigo: [Object.assign({}, GIRA_TESTIGO, { caso: 'fortuna', p: 50 }), Object.assign({}, GIRA_TESTIGO, { caso: 'fortuna' })] },
+      { texto: 'Guarda el mismo caso y el mismo punto con ritmo ×1 y con ritmo ×2.',
+        logrado: (v, g) => (v.ritmo === 1 || v.ritmo === 2) && guardado3d(v, g) && g.some(x => x.caso === v.caso && x.p === v.p && x.ritmo === 3 - v.ritmo),
+        bien: 'Doble ritmo: v se duplica y la aceleración centrípeta se cuadruplica.',
+        testigo: [Object.assign({}, GIRA_TESTIGO, { caso: 'carrusel' }), Object.assign({}, GIRA_TESTIGO, { caso: 'carrusel', ritmo: 2 })] },
+      { texto: 'En la rotonda, consigue una aceleración centrípeta de más de 5 m/s².',
+        logrado: v => v.caso === 'curva' && giro3d(v).ac > 5,
+        bien: 'Más ritmo pide mucha más aceleración hacia el centro: crece con ω².',
+        pista: 'Con ritmo ×1 en el borde son unos 3,3 m/s².' },
+    ],
+  };
+
   // Tabla de letras (propuesta §5): un solo significado en la unidad.
   const LETRAS = { s: 'arco que recorre un punto', 'θ': 'ángulo girado, en radianes', r: 'radio: del eje al punto', r_1: 'radio de la primera rueda', r_2: 'radio de la segunda rueda',
     r_B: 'distancia del punto B al eje', R: 'radio de la Tierra', N: 'número de vueltas', T: 'período', f: 'frecuencia', t: 'tiempo',
@@ -2685,7 +2742,7 @@
     // En una curva la velocidad es un vector: desde la idea B4 se escribe v⃗ (y a⃗, Δv⃗). v sin flecha es la rapidez.
     notacion: { vectores: true, motivo: 'En una curva la velocidad es un vector, v⃗, que gira con el cuerpo; v sin flecha es la rapidez, su largo.' },
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/fis-giro.js'],
+    requiere: ['/nucleo/kit/piezas/fis-giro.js', '/plantillas/movimiento-circular/motor.js', '/nucleo/circular3d.js', '/nucleo/kit/piezas/fis-giro-3d.js'],
     // Glosario del giro (docs/teoria.md, 4d): las once palabras que vinieron de «Movimiento parabólico y circular»
     // (partición partidoPC) y cuatro nuevas (arco, transmisión, cambio de velocidad y aceleración total). Velocidad,
     // rapidez y MRU vienen de Movimiento rectilíneo uniforme; aceleración y MRUV, de MRUV y caída libre; vector, de
@@ -2775,6 +2832,7 @@
     ],
     // Laboratorio: juego libre, sin preguntas.
     laboratorio: [
+      mesaGira3d,
       { id: 'rueda', titulo: 'El arco de la rueda', pieza: 'fis-giro',
         consigna: 'La rueda gira sola. Cambia el radio y mira el arco que recorre el punto del borde.',
         voz: 'Duplica el radio sin cambiar el ángulo. ¿Qué pasa con el arco?',
@@ -2822,6 +2880,7 @@
     ],
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov).
     laboratorioIdeas: {
+      'gira-3d': ['periodo-y-frecuencia', 'velocidad-tangencial', 'rapidez-constante-acelera'],
       'rueda': ['arco-y-radian'],
       'giro': ['rapidez-constante-acelera'],
     },

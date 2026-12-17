@@ -60,8 +60,9 @@ test('seis ideas en el orden de la propuesta; los ids publicados se conservan; c
   assert.deepEqual(def.ideas.map(i => i.id), ['arco-y-radian', 'periodo-y-frecuencia', 'velocidad-tangencial', 'rapidez-constante-acelera', 'mcuv', 'dos-aceleraciones']);
   assert.deepEqual(def.ideas.map(i => i.titulo), ['El ángulo girado y el arco', 'Período, frecuencia y velocidad angular', 'Velocidad tangencial y transmisión',
     'Aceleración centrípeta', 'MCUV: el giro que acelera', 'Aceleración tangencial y total']);
-  assert.deepEqual(def.laboratorio.map(m => m.id), ['rueda', 'giro']);
-  assert.deepEqual(def.laboratorioIdeas, { rueda: ['arco-y-radian'], giro: ['rapidez-constante-acelera'] });
+  // La mesa 3D «Cinco cosas que giran» (Mesa 4, 17 dic 2026) va primera; las dos de siempre conservan sus ids.
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['gira-3d', 'rueda', 'giro']);
+  assert.deepEqual(def.laboratorioIdeas, { 'gira-3d': ['periodo-y-frecuencia', 'velocidad-tangencial', 'rapidez-constante-acelera'], rueda: ['arco-y-radian'], giro: ['rapidez-constante-acelera'] });
   assert.equal(def.calidad, 2, 'cerrada el 19 nov tras el lector en frío y el auditor');
   for (const i of def.ideas) {
     for (const k of ['aprendizaje', 'actividad', 'pregunta', 'lee', 'resuelve']) assert.ok(i[k], `${i.id}: ${k}`);
@@ -90,8 +91,9 @@ test('lo que Avance.migrar trae de la unidad vieja existe aquí; la Predice de B
   assert.equal(est.teoria[N].ideas['rapidez-constante-acelera'].prediccion, 'cero');
   assert.deepEqual(idea('rapidez-constante-acelera').predice.opciones.map(o => o.id).sort(), ['adelante', 'afuera', 'c', 'cero']);
   // Las mesas conservan sus controles (un caso guardado sigue abriendo igual).
-  assert.deepEqual(def.laboratorio[0].controles.map(c => c.id), ['r', 'deg']);
-  assert.deepEqual(def.laboratorio[1].controles.map(c => c.id), ['v', 'r', 't']);
+  const mesa = id => def.laboratorio.find(m => m.id === id);
+  assert.deepEqual(mesa('rueda').controles.map(c => c.id), ['r', 'deg']);
+  assert.deepEqual(mesa('giro').controles.map(c => c.id), ['v', 'r', 't']);
 });
 
 // ---------- Colores y notación ----------
@@ -518,7 +520,7 @@ test('todas las figuras caben con 4 de margen y ningún rótulo pisa a otro ni a
       for (const o of g.objetos) assert.ok(o.x0 >= 2 && o.x1 <= 318 && o.y0 >= 2 && o.y1 <= g.H - 2, `${q}: ${o.nombre} se sale`);
     }
   }
-  for (const m of def.laboratorio) for (const v of Teoria.grilla(m.controles).filter((_, k) => k % 5 === 0)) {
+  for (const m of def.laboratorio.filter(x => x.pieza === 'fis-giro')) for (const v of Teoria.grilla(m.controles).filter((_, k) => k % 5 === 0)) {
     n++; const g = P.geometria(m.dibujo(v).datos);
     for (const r of g.rotulos) assert.ok(r.x0 >= 4 - 1e-9 && r.x1 <= 316 + 1e-9 && r.y0 >= 4 - 1e-9 && r.y1 <= g.H - 4 + 1e-9, `mesa ${m.id}: «${r.texto}» se sale`);
   }
