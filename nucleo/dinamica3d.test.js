@@ -9,11 +9,11 @@ const MS = [2, 3, 4, 5, 6, 7, 8], MUS = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0
 const fl = (r, id) => r.datos.flechas.find(x => x.id === id);
 const largo = x => Math.hypot(x.a[0] - x.de[0], x.a[1] - x.de[1], x.a[2] - x.de[2]);
 
-test('el cajón jalado con 20 N: a = (20 − μ·m·g) / m si 20 vence μ·m·g; si no, quieto con fₛ = 20 N', () => {
+test('el cajón jalado con 12 N: a = (12 − μ·m·g) / m si 12 vence μ·m·g; si no, quieto con fₛ = 12 N', () => {
   for (const m of MS) for (const mu of MUS) {
     const r = D.escena({ caso: 'jalado', m, mu, t: 0.5 }), fsMax = mu * m * 10;
-    if (20 > fsMax + 1e-9) { casi(r.a, (20 - fsMax) / m); casi(r.fuerzas.f, fsMax); casi(r.x, r.a * 0.125); assert.equal(r.quieto, false); }
-    else { casi(r.a, 0); casi(r.fuerzas.f, 20); assert.equal(r.quieto, true); assert.equal(r.tipoRoce, 'estatico'); }
+    if (12 > fsMax + 1e-9) { casi(r.a, (12 - fsMax) / m); casi(r.fuerzas.f, fsMax); casi(r.x, r.a * 0.125); assert.equal(r.quieto, false); }
+    else { casi(r.a, 0); casi(r.fuerzas.f, 12); assert.equal(r.quieto, true); assert.equal(r.tipoRoce, 'estatico'); }
     casi(r.neta, r.masa * r.a);                                  // ΣF = m · a con lo que dibuja la escena
     casi(r.fuerzas.N, m * 10); casi(r.fuerzas.P, m * 10);
   }
@@ -48,16 +48,16 @@ test('la polea: a = (10 − μ·m·g) / (m + 1) y T = 1·(10 − a); quietos si 
   }
 });
 
-test('la piedra que frena: a = −μ·g y se detiene a v₀² / (2·μ·g), sin importar la masa', () => {
+test('la piedra lanzada a 3 m/s frena con a = −μ·g y se detiene a v₀² / (2·μ·g), sin importar la masa', () => {
   for (const mu of MUS.slice(1)) for (const m of MS) {
     const r = D.escena({ caso: 'frena', m, mu, t: 1 });
-    casi(r.dParada, 16 / (20 * mu));
-    const tp = 4 / (10 * mu);
-    casi(r.x, tp <= 1 ? 16 / (20 * mu) : 4 - 5 * mu);
+    casi(r.dParada, 9 / (20 * mu));
+    const tp = 3 / (10 * mu);
+    casi(r.x, tp <= 1 ? 9 / (20 * mu) : 3 - 5 * mu);
     assert.equal(r.quieto, tp <= 1 + 1e-9);
   }
   const libre = D.escena({ caso: 'frena', m: 5, mu: 0, t: 1 });
-  assert.equal(libre.dParada, null); casi(libre.x, 4); casi(libre.v, 4); casi(libre.a, 0);
+  assert.equal(libre.dParada, null); casi(libre.x, 3); casi(libre.v, 3); casi(libre.a, 0);
 });
 
 test('las flechas miden lo que dice el motor y no cambian de número ni de orden en el tiempo (la escena no se rearma)', () => {
@@ -78,9 +78,9 @@ test('las flechas miden lo que dice el motor y no cambian de número ni de orden
 
 test('nada sale de su escenario: el cajón no choca el motor, la caja no pasa el pie de la rampa, el balde no atraviesa el piso', () => {
   for (const m of MS) for (const mu of MUS) {
-    const j = D.escena({ caso: 'jalado', m, mu, t: 1 }); assert.ok(j.datos.cuerpo.en[0] + D.lado(m) / 2 < 2.7);
-    const r = D.escena({ caso: 'rampa', m, mu, t: 1 }); assert.ok(r.x + 0.25 + D.lado(m) < 5);
+    const j = D.escena({ caso: 'jalado', m, mu, t: 1 }); assert.ok(j.datos.cuerpo.en[0] + D.lado(m) / 2 < 2.3);
+    const r = D.escena({ caso: 'rampa', m, mu, t: 1 }); assert.ok(r.x + 0.2 + D.lado(m) < 5);
     const p = D.escena({ caso: 'polea', m, mu, t: 1 }); assert.ok(p.balde[1] - 0.2 >= 0, `${m} ${mu}`); assert.ok(p.datos.cuerpo.en[0] + D.lado(m) / 2 < D.POLEA[0]);
-    const f = D.escena({ caso: 'frena', m, mu, t: 1 }); assert.ok(f.datos.cuerpo.en[0] < 3.2);
+    const f = D.escena({ caso: 'frena', m, mu, t: 1 }); assert.ok(f.datos.cuerpo.en[0] + f.datos.cuerpo.tam[0] / 2 < 2.8);
   }
 });

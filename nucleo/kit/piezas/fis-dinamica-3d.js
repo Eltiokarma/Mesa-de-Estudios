@@ -1,6 +1,6 @@
 /*
  * Pieza «fis-dinamica-3d» (Mesa 4, 17 dic 2026; docs/3d.md §2, §6 y §7): cinco cuerpos reales con su diagrama de fuerzas
- * en 3D, que se mueven solos. Un cajón de madera jalado por un motor, una caja de cartón en una rampa de madera, un costal
+ * en 3D, que se mueven solos. Un cajón de madera jalado por un motor, una caja de cartón en una rampa de concreto, un costal
  * sobre una balanza dentro de un ascensor de acero, un cajón en una mesa unido por una polea a un balde con agua y una
  * piedra de curling que frena. No calcula física (regla 1): dónde está cada cuerpo y cuánto mide cada flecha lo da
  * nucleo/dinamica3d.js con el motor de plantillas/dinamica/motor.js; aquí solo se arma y se mueve.
@@ -32,7 +32,7 @@
   // Colores de los objetos: madera, cartón, acero, arpillera, agua, granito. Ninguno se parece a un color de variable
   // (el naranja del jalón es oscuro y saturado; la madera, clara y apagada); la prueba lo comprueba.
   const OBJ = {
-    madera: '#c9a272', maderaOsc: '#5a4a3e', carton: '#d4b58a', cinta: '#efe6d2', piso: '#ddd6cc', pisoOsc: '#8f877e',
+    madera: '#c9a272', maderaOsc: '#5a4a3e', carton: '#d4b58a', cinta: '#efe6d2', rampa: '#c3beb7', piso: '#ddd6cc', pisoOsc: '#8f877e',
     acero: '#9aa4ae', aceroOsc: '#41474f', costal: '#dcc8a0', costalOsc: '#a58f63', balanza: '#f4f1ec', pantalla: '#2f343a',
     agua: '#4f93d1', granito: '#80838b', asa: '#e7c34a', hielo: '#e9f0f4', anillo: '#7fb0d8', cuerda: '#b89a70', pared: '#e7e0d6',
   };
@@ -52,28 +52,29 @@
 
   // ---------- Escenario fijo de cada caso (en metros), compartido por el plano y el 3D ----------
   // Cajas [centro, tamaño, material]; el ascensor sube con su cabina (los que dicen `cabina`).
-  const MESA = 2.4;
+  const MESA = 2.2;
   function escenario(d) {
     const c = d.caso, cajas = [];
-    if (c === 'jalado' || c === 'frena') cajas.push({ en: [0, -0.05, 0], tam: [6.8, 0.1, 2], mat: c === 'frena' ? 'hielo' : 'piso', aspero: true });
+    if (c === 'jalado' || c === 'frena') cajas.push({ en: [0.25, -0.05, 0], tam: [5.1, 0.1, 1.8], mat: c === 'frena' ? 'hielo' : 'piso', aspero: true });
     if (c === 'jalado') {
-      cajas.push({ en: [3.05, 0.05, 0], tam: [0.6, 0.1, 0.7], mat: 'aceroOsc' }, { en: [2.95, 0.22, 0.33], tam: [0.36, 0.42, 0.04], mat: 'acero' },
-        { en: [2.95, 0.22, -0.33], tam: [0.36, 0.42, 0.04], mat: 'acero' }, { en: [3.25, 0.3, 0], tam: [0.2, 0.4, 0.5], mat: 'aceroOsc' });
+      // El motor que jala: base, dos placas que sostienen el tambor y la caja del motor.
+      cajas.push({ en: [2.55, 0.05, 0], tam: [0.6, 0.1, 0.7], mat: 'aceroOsc' }, { en: [2.45, 0.22, 0.33], tam: [0.36, 0.42, 0.04], mat: 'acero' },
+        { en: [2.45, 0.22, -0.33], tam: [0.36, 0.42, 0.04], mat: 'acero' }, { en: [2.72, 0.3, 0], tam: [0.2, 0.4, 0.5], mat: 'aceroOsc' });
     }
-    if (c === 'rampa') cajas.push({ en: [0.3, -0.05, 0], tam: [5.4, 0.1, 2], mat: 'piso' });
+    if (c === 'rampa') cajas.push({ en: [0.3, -0.05, 0], tam: [5, 0.1, 1.8], mat: 'piso' });
     if (c === 'polea') {
-      cajas.push({ en: [-1, -0.05, 0], tam: [5.4, 0.1, 2], mat: 'piso' }, { en: [-1.175, MESA - 0.05, 0], tam: [3.85, 0.1, 1.4], mat: 'madera', aspero: true });
-      for (const x of [-2.95, 0.45]) for (const z of [-0.55, 0.55]) cajas.push({ en: [x, (MESA - 0.1) / 2, z], tam: [0.1, MESA - 0.1, 0.1], mat: 'maderaOsc' });
-      cajas.push({ en: [0.74, 2.42, 0], tam: [0.16, 0.06, 0.16], mat: 'aceroOsc' });
+      cajas.push({ en: [-0.5, -0.05, 0], tam: [3.8, 0.1, 1.8], mat: 'piso' }, { en: [-0.675, MESA - 0.05, 0], tam: [2.85, 0.1, 1.3], mat: 'madera', aspero: true });
+      for (const x of [-1.95, 0.6]) for (const z of [-0.5, 0.5]) cajas.push({ en: [x, (MESA - 0.1) / 2, z], tam: [0.1, MESA - 0.1, 0.1], mat: 'maderaOsc' });
+      cajas.push({ en: [0.74, 2.22, 0], tam: [0.16, 0.06, 0.16], mat: 'aceroOsc' });
     }
     if (c === 'ascensor') {
-      cajas.push({ en: [0, -0.05, 0], tam: [3, 0.1, 2], mat: 'piso' }, { en: [0, 5.15, 0], tam: [1.2, 0.3, 0.8], mat: 'aceroOsc' });
-      for (const x of [-0.95, 0.95]) cajas.push({ en: [x, 2.55, -0.5], tam: [0.06, 5.1, 0.06], mat: 'aceroOsc' });
-      // La cabina (sube con d.cabina): piso, techo, fondo y dos lados; el frente queda abierto.
-      cajas.push({ en: [0, 0.05, 0], tam: [1.6, 0.1, 1.3], mat: 'acero', cabina: true }, { en: [0, 2.45, 0], tam: [1.6, 0.1, 1.3], mat: 'acero', cabina: true },
-        { en: [0, 1.25, -0.62], tam: [1.6, 2.3, 0.05], mat: 'pared', cabina: true }, { en: [-0.78, 1.25, 0], tam: [0.05, 2.3, 1.3], mat: 'acero', cabina: true, translucida: true },
-        { en: [0.78, 1.25, 0], tam: [0.05, 2.3, 1.3], mat: 'acero', cabina: true, translucida: true },
-        { en: [0, 0.145, 0], tam: [0.5, 0.09, 0.42], mat: 'balanza', cabina: true }, { en: [0, 0.15, 0.2], tam: [0.16, 0.05, 0.03], mat: 'pantalla', cabina: true });
+      cajas.push({ en: [0.3, -0.05, 0], tam: [2.6, 0.1, 1.8], mat: 'piso' }, { en: [0, 3.75, 0], tam: [1.1, 0.3, 0.7], mat: 'aceroOsc' });
+      for (const x of [-0.8, 0.8]) cajas.push({ en: [x, 1.8, -0.5], tam: [0.06, 3.6, 0.06], mat: 'aceroOsc' });
+      // La cabina (sube con d.cabina): piso, techo, fondo y dos lados de vidrio; el frente queda abierto.
+      cajas.push({ en: [0, 0.05, 0], tam: [1.4, 0.1, 1.2], mat: 'acero', cabina: true }, { en: [0, 2.1, 0], tam: [1.4, 0.1, 1.2], mat: 'acero', cabina: true },
+        { en: [0, 1.075, -0.58], tam: [1.4, 1.95, 0.04], mat: 'pared', cabina: true }, { en: [-0.68, 1.075, 0], tam: [0.04, 1.95, 1.2], mat: 'acero', cabina: true, translucida: true },
+        { en: [0.68, 1.075, 0], tam: [0.04, 1.95, 1.2], mat: 'acero', cabina: true, translucida: true },
+        { en: [-0.15, 0.145, 0], tam: [0.55, 0.09, 0.45], mat: 'balanza', cabina: true }, { en: [-0.15, 0.15, 0.22], tam: [0.18, 0.05, 0.03], mat: 'pantalla', cabina: true });
     }
     return cajas;
   }
@@ -106,7 +107,7 @@
       return lo.slice(0, -1).concat(hi.slice(0, -1));
     };
     const cajas = escenario(d).map(c => ({ puntos: silueta(esquinas(c.cabina ? sube(c.en) : c.en, c.tam, 0)), mat: c.mat }));
-    if (d.caso === 'rampa') cajas.push({ puntos: silueta(RAMPA.flatMap(([x, y]) => [[x, y, -0.7], [x, y, 0.7]])), mat: 'madera' });
+    if (d.caso === 'rampa') cajas.push({ puntos: silueta(RAMPA.flatMap(([x, y]) => [[x, y, -0.7], [x, y, 0.7]])), mat: 'rampa' });
     const cu = d.cuerpo || { en: [0, 0, 0], tam: [0.5, 0.5, 0.5] };
     return {
       W, H, cajas,
@@ -168,30 +169,30 @@
       if (d.caso === 'rampa') {
         const sh = new T.Shape(); RAMPA.forEach(([x, y], i) => { const q = aEsc(d, [x, y, 0]); if (i) sh.lineTo(q[0], q[1]); else sh.moveTo(q[0], q[1]); });
         const geo = new T.ExtrudeGeometry(sh, { depth: 1.4 * k, bevelEnabled: false }); geo.translate(0, 0, -0.7 * k);
-        grupo.add(new T.Mesh(geo, mat(OBJ.madera)));
-        const cara = new T.Mesh(new T.BoxGeometry(5 * k, 0.03 * k, 1.42 * k), mat(tinte(OBJ.madera)));
+        grupo.add(new T.Mesh(geo, mat(OBJ.rampa)));
+        const cara = new T.Mesh(new T.BoxGeometry(5 * k, 0.03 * k, 1.42 * k), mat(tinte(OBJ.rampa)));
         cara.position.copy(V([0, 1.5, 0])); cara.rotation.z = -Math.atan2(3, 4); grupo.add(cara);
       }
       // Polea: la rueda de acero y su eje.
       if (d.caso === 'polea') {
         const rueda = new T.Mesh(new T.CylinderGeometry(0.15 * k, 0.15 * k, 0.07 * k, h.SEG), mat(OBJ.acero));
-        rueda.rotation.x = Math.PI / 2; rueda.position.copy(V([0.85, 2.45, 0])); grupo.add(rueda);
+        rueda.rotation.x = Math.PI / 2; rueda.position.copy(V([0.85, 2.25, 0])); grupo.add(rueda);
         const eje = new T.Mesh(new T.CylinderGeometry(0.03 * k, 0.03 * k, 0.16 * k, 10), mat(OBJ.aceroOsc));
-        eje.rotation.x = Math.PI / 2; eje.position.copy(V([0.85, 2.45, 0])); grupo.add(eje);
+        eje.rotation.x = Math.PI / 2; eje.position.copy(V([0.85, 2.25, 0])); grupo.add(eje);
       }
       // Motor del jalón: el tambor donde se enrolla la cuerda.
       if (d.caso === 'jalado') {
         const tambor = new T.Mesh(new T.CylinderGeometry(0.12 * k, 0.12 * k, 0.6 * k, h.SEG), mat(OBJ.acero));
-        tambor.rotation.x = Math.PI / 2; tambor.position.copy(V([2.84, 0.22, 0])); grupo.add(tambor);
+        tambor.rotation.x = Math.PI / 2; tambor.position.copy(V([2.45, 0.22, 0])); grupo.add(tambor);
       }
       // Hielo de curling: los anillos de la casa al fondo de la pista y una raya cada metro desde la salida.
       if (d.caso === 'frena') {
-        for (const [r, c] of [[0.9, OBJ.anillo], [0.55, '#ffffff'], [0.25, OBJ.anillo]]) {
+        for (const [r, c] of [[0.7, OBJ.anillo], [0.45, '#ffffff'], [0.2, OBJ.anillo]]) {
           const an = new T.Mesh(new T.CircleGeometry(r * k, h.SEG), mat(c)); an.rotation.x = -Math.PI / 2;
-          an.position.copy(V([2.55, 0.002 + (0.9 - r) * 0.004, 0])); grupo.add(an);
+          an.position.copy(V([2.05, 0.002 + (0.7 - r) * 0.004, 0])); grupo.add(an);
         }
         const rayas = [];
-        for (let x = 0; x <= 5; x++) { const xx = -2.9 + x + 0.17; rayas.push(V([xx, 0.004, -0.95]), V([xx, 0.004, 0.95])); }
+        for (let x = 0; x <= 4; x++) { const xx = -2.1 + x; rayas.push(V([xx, 0.004, -0.85]), V([xx, 0.004, 0.85])); }
         grupo.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(rayas), new T.LineBasicMaterial({ color: new T.Color(OBJ.anillo) })));
       }
       // El cuerpo: un grupo que late (afuera) con su forma escalada (adentro).
@@ -258,7 +259,7 @@
       const tubo = (m, a, b) => { const v = b.clone().sub(a), L = v.length(); m.visible = L > 1e-6; if (!m.visible) return; m.position.copy(a).addScaledVector(v, 0.5); m.quaternion.setFromUnitVectors(arriba, v.normalize()); m.scale.set(1, L, 1); };
       if (q.balde) { q.balde.position.copy(V(d.balde)); q.balde.userData.texto = `El balde de 1 kg con agua: lo jala la Tierra con 10 N y la cuerda lo sostiene en parte.`; }
       if (d.cuerda) q.tramos.forEach((m, i) => tubo(m, V(d.cuerda[i]), V(d.cuerda[i + 1])));
-      if (q.cable) tubo(q.cable, V([0, d.cabina + 2.5, 0]), V([0, 5.0, 0]));
+      if (q.cable) tubo(q.cable, V([0, d.cabina + 2.15, 0]), V([0, 3.6, 0]));
       lista(d.flechas).forEach((f, i) => {
         const w = q.flechas[i]; if (!w) return;
         const de = V(f.de), a = V(f.a), v = a.clone().sub(de), L = v.length(), ver = !f.oculta && L > 1e-6;
@@ -269,7 +270,7 @@
         if (n2 === 1) tubo(w.astas[0], de, de.clone().addScaledVector(u, cuerpo));
         else w.astas.forEach((m, j) => { const s0 = cuerpo * j / n2, s1 = cuerpo * (j + 0.6) / n2; tubo(m, de.clone().addScaledVector(u, s0), de.clone().addScaledVector(u, s1)); });
         w.cono.position.copy(de).addScaledVector(u, cuerpo + pt / 2); w.cono.quaternion.setFromUnitVectors(arriba, u); w.cono.scale.set(1, pt, 1);
-        if (w.el) h.moverEtiqueta(w.el, a.clone().addScaledVector(u, 0.22), f.rotulo);
+        if (w.el) h.moverEtiqueta(w.el, f.etq ? V([f.a[0] + f.etq[0], f.a[1] + f.etq[1], f.a[2] + f.etq[2]]) : a.clone().addScaledVector(u, 0.22), f.rotulo);
       });
       // Cuando el cuerpo se detiene o el ascensor llega, late una vez (señala el instante, no cambia ninguna medida).
       const quieto = !!d.quieto;

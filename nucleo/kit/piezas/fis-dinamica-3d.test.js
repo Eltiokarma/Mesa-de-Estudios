@@ -17,11 +17,11 @@ test('el respaldo es un SVG sano y puro en todos los casos, con cada flecha visi
 });
 
 test('el alt dice los números del motor', () => {
-  assert.match(P.alt(D.escena({ caso: 'jalado', m: 4, mu: 0.2, t: 0 }).datos), /8 N.*12 N.*3 m\/s²/);
+  assert.match(P.alt(D.escena({ caso: 'jalado', m: 4, mu: 0.2, t: 0 }).datos), /8 N.*4 N.*1 m\/s²/);
   assert.match(P.alt(D.escena({ caso: 'rampa', m: 4, mu: 0.8, t: 0 }).datos), /quieta.*24 N/);
   assert.match(P.alt(D.escena({ caso: 'ascensor', m: 4, mu: 0, t: 0.8 }).datos), /marca 20 N.*40 N/);
   assert.match(P.alt(D.escena({ caso: 'polea', m: 4, mu: 0, t: 0 }).datos), /2 m\/s².*8 N/);
-  assert.match(P.alt(D.escena({ caso: 'frena', m: 4, mu: 0.4, t: 0 }).datos), /2 m\./);
+  assert.match(P.alt(D.escena({ caso: 'frena', m: 4, mu: 0.3, t: 0 }).datos), /1,5 m\./);
 });
 
 test('girar solo cambia el punto de vista: la figura (distancias entre puntos) se conserva', () => {
