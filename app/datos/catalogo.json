@@ -160,7 +160,9 @@
        "/nucleo/kit/piezas/fis-fuerzas.js",
        "/plantillas/vectores/motor.js",
        "/nucleo/fisica3d.js",
-       "/nucleo/kit/piezas/fis-espacio-3d.js"
+       "/nucleo/kit/piezas/fis-espacio-3d.js",
+       "/nucleo/vectores3d.js",
+       "/nucleo/kit/piezas/fis-vectores-3d.js"
       ],
       "ideas": 4,
       "titulos": {

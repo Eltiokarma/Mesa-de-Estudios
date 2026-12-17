@@ -48,11 +48,13 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
-  // nucleo/fisica3d.js arma la mesa 3D «Flechas en el espacio» con el motor de plantillas/vectores (regla 1).
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/fisica3d.js')) : fabrica(root.Kit, root.Fisica3D);
+  // nucleo/fisica3d.js arma la mesa 3D «Flechas en el espacio» con el motor de plantillas/vectores (regla 1);
+  // nucleo/vectores3d.js, la mesa «Cinco lugares con flechas» (se pide al usarla: llega con `requiere`).
+  const v3d = () => (nodo ? require('../../../nucleo/vectores3d.js') : root.Vectores3D);
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/fisica3d.js'), v3d) : fabrica(root.Kit, root.Fisica3D, v3d);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, F3) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, F3, V3D) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   // Un color fijo por magnitud (cabecera): cada ficha dice su magnitud en m; lo comprueba vectores.test.js.
@@ -1911,6 +1913,66 @@
     ],
   };
 
+  // Mesa «Cinco lugares con flechas» (Mesa 6, 17 dic 2026; docs/3d.md): un salón, un dron, un poste con tres cables, un
+  // cajón jalado con dos sogas a 60° y un andamio cúbico. Las flechas llegan solas, cabeza con cola, y al final se forma
+  // R⃗; «Mirar» cambia a las componentes de R⃗ en su caja o a A⃗ · B⃗ y A⃗ × B⃗. Todo sale de nucleo/vectores3d.js, que usa
+  // el motor de plantillas/vectores (suma, cubo, escalar, vectorial, proyeccion). Exploración libre, sin predicciones.
+  const v3 = val => V3D().escena(val);
+  const vecVisible = (e, id) => { const x = e.datos.flechas.find(y => y.id === id); return !!x && x.visible !== false; };
+  const SITIOS_3D = { salon: 'Salón', dron: 'Dron', poste: 'Poste', fuerzas: 'Dos sogas', cubo: 'Andamio' };
+  const listo = val => v3(val).medidas.completa;
+  const mesaLugares = {
+    id: 'lugares-3d', titulo: 'Cinco lugares con flechas', pieza: 'fis-vectores-3d',
+    consigna: ['Elige un lugar: las flechas llegan cabeza con cola y al final se forma ', vR, '. Con «Mirar» ves su caja o los dos productos.'],
+    controles: [
+      { id: 'caso', etiqueta: 'Lugar', opciones: Object.keys(SITIOS_3D).map(k => ({ valor: k, texto: SITIOS_3D[k] })), inicio: 'salon' },
+      { id: 'mirar', etiqueta: 'Mirar', opciones: [{ valor: 'suma', texto: 'Suma' }, { valor: 'caja', texto: 'Componentes' }, { valor: 'productos', texto: 'A⃗ · B⃗ y A⃗ × B⃗' }], inicio: 'suma' },
+      { id: 't', etiqueta: 'Tiempo, t', min: 0, max: 7, paso: 0.1, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 1, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: v3(val).datos, estado: {} }),
+    lectura: val => {
+      const m = v3(val).medidas, u = m.unidad, F = x => Kit.formatear(x, Math.abs(x) >= 100 ? 0 : 2);
+      if (val.mirar === 'productos') return [vA, ' · ', vB, ` = ${F(m.punto)};   |`, vA, ' × ', vB, `| = ${F(m.area)} ${u}²`];
+      if (val.mirar === 'caja') {
+        const ya = m.completa ? m.R.filter(x => Math.abs(x) > 1e-9) : [];
+        return m.completa ? [R, ` = √(${ya.map(x => (x < 0 ? `(${F(x)})²` : `${F(x)}²`)).join(' + ')}) = ${F(m.modR)} ${u}`] : ['Llegan las componentes de ', vR, ' a su caja…'];
+      }
+      if (m.completa) return [R, ` = ${F(m.modR)} ${u}: de la primera cola a la última punta`];
+      return [`Van ${m.llegaron} de ${m.total} flechas; suma parcial: ${F(m.modParcial)} ${u}`];
+    },
+    invitaciones: [
+      { texto: 'En el salón, arma R⃗ con sus tres componentes y mira la diagonal completa.',
+        logrado: val => val.caso === 'salon' && val.mirar === 'caja' && listo(val),
+        bien: 'Pitágoras dos veces: √(7,5² + 5² + 3²) = 9,5 m, de rincón a rincón.',
+        pista: 'Elige Mirar: Componentes y deja que R⃗ termine de llegar.',
+        testigo: [{ caso: 'salon', mirar: 'caja', t: 6 }] },
+      { texto: 'Pausa el dron cuando ya hizo dos tramos y todavía no sube.',
+        logrado: val => { if (val.caso !== 'dron' || val.mirar !== 'suma') return false; const e = v3(val); return e.medidas.llegaron === 2 && !vecVisible(e, 'C'); },
+        bien: 'Voló 70 m, pero está a 67 m de donde salió: los largos no se suman.',
+        pista: 'El tercer tramo empieza a los 3,2 s: pausa antes y ajusta t con − y +.',
+        testigo: [{ caso: 'dron', mirar: 'suma', t: 3 }] },
+      { texto: 'Busca el lugar donde R⃗ no tiene sombra en el piso: solo apunta hacia abajo.',
+        logrado: val => { if (val.mirar !== 'caja') return false; const m = v3(val).medidas; return m.completa && m.R[0] === 0 && m.R[1] === 0 && m.R[2] < 0; },
+        bien: 'Lo que los cables jalan de costado se anula: quedan 1 200 N hacia abajo.',
+        pista: 'Mira las componentes de cada lugar: ¿en cuál solo aparece z?',
+        testigo: [{ caso: 'poste', mirar: 'caja', t: 6 }] },
+      { texto: 'Busca un lugar donde A⃗ × B⃗ apunte hacia abajo.',
+        logrado: val => { if (val.mirar !== 'productos') return false; const m = v3(val).medidas; return m.completa && m.cruz[2] < 0; },
+        bien: 'De A⃗ a B⃗ se gira como el reloj: el pulgar derecho apunta abajo.',
+        pista: 'En cada lugar, espera a que salga la flecha violeta de A⃗ × B⃗.',
+        testigo: [{ caso: 'dron', mirar: 'productos', t: 6 }] },
+      { texto: 'En el andamio, mira el ángulo entre dos diagonales de cara.',
+        logrado: val => val.caso === 'cubo' && val.mirar === 'productos',
+        bien: 'Son 60°: con la diagonal de la cara de al lado forman un triángulo equilátero.',
+        pista: 'Elige Andamio y Mirar: A⃗ · B⃗ y A⃗ × B⃗.' },
+      { texto: 'Guarda un lugar con R⃗ completa en Suma y también en Componentes.',
+        logrado: (val, gs) => ['suma', 'caja'].includes(val.mirar) && listo(val) && gs.some(g => g.caso === val.caso && g.mirar === val.mirar && listo(g))
+          && gs.some(g => g.caso === val.caso && g.mirar === (val.mirar === 'suma' ? 'caja' : 'suma') && listo(g)),
+        bien: 'Por el polígono o por la caja, R⃗ mide igual: dos caminos, una flecha.',
+        testigo: [{ caso: 'cubo', mirar: 'suma', t: 6 }, { caso: 'cubo', mirar: 'caja', t: 6 }] },
+    ],
+  };
+
   return {
     unidad: 'fisica.vectores',
     // Unidad nueva del 16 nov: sale de «Magnitudes y vectores» (Gerson eligió partirla).
@@ -1919,7 +1981,8 @@
     // Pasó por el contrato «se entiende sin profesor» (16 nov): misión, leyenda, aprendizaje, actividad, pregunta, palabras
     // del Resumen y 3 ejemplos por término; las cuatro ideas, con lector en frío (rutinas/frio/fisica.vectores.md).
     calidad: 2,
-    requiere: ['/nucleo/kit/piezas/fis-dron.js', '/nucleo/kit/piezas/flechas.js', '/nucleo/kit/piezas/fis-fuerzas.js', '/plantillas/vectores/motor.js', '/nucleo/fisica3d.js', '/nucleo/kit/piezas/fis-espacio-3d.js'],
+    requiere: ['/nucleo/kit/piezas/fis-dron.js', '/nucleo/kit/piezas/flechas.js', '/nucleo/kit/piezas/fis-fuerzas.js', '/plantillas/vectores/motor.js', '/nucleo/fisica3d.js', '/nucleo/kit/piezas/fis-espacio-3d.js',
+      '/nucleo/vectores3d.js', '/nucleo/kit/piezas/fis-vectores-3d.js'],
     glosario: [
       { termino: 'magnitud escalar', formas: ['magnitud escalar', 'magnitudes escalares', 'escalar', 'escalares'],
         simple: 'Queda dicha con un número y su unidad: 5 kg, 20 °C, 45 min.',
@@ -1956,6 +2019,7 @@
         ejemplos: ['A = 4 y B = 5 a 90°: |A⃗ × B⃗| = 20.', 'Dos flechas paralelas: |A⃗ × B⃗| = 0, no encierran área.', 'î × ĵ = k̂, que sale de la pantalla; ĵ × î = −k̂, que entra.'], ver: ['producto escalar'] },
     ],
     laboratorio: [
+      mesaLugares,
       mesaEspacio,
       {
         id: 'suma-libre', titulo: 'Dos flechas sin amarras', pieza: 'flechas',
@@ -2050,6 +2114,7 @@
       },
     ],
     laboratorioIdeas: {
+      'lugares-3d': ['resultante', 'componentes', 'productos'],
       'flechas-espacio': ['componentes', 'productos'],
       'suma-libre': ['resultante'],
       'componentes': ['componentes'],
