@@ -11,11 +11,13 @@
  *     estado,                                 llenadoHasta del motor en ese paso (configuración, último, desapareados)
  *     nucleones: [{ tipo: 'p' | 'n', pos }],  el núcleo, AMPLIADO (a escala no se vería): A esferas de radio rNucleon
  *     rNucleon,
- *     esferas:  [{ id, r, vis }],             orbitales s: una esfera tenue de radio r
- *     lobulos:  [{ id, centro, eje, largo, ancho, vis }],   lóbulos de los p y los d: elipsoides (semiejes largo y ancho)
- *     anillos:  [{ id, r, tubo, vis }],       el anillo del dz², en el plano xy
+ *     esferas:  [{ id, r, vis, activo }],     orbitales s: una esfera tenue de radio r; activo: es del subnivel que se
+ *                                             está llenando (o vaciando) en este momento
+ *     lobulos:  [{ id, centro, eje, largo, ancho, vis, activo }],   lóbulos de los p y los d: elipsoides (semiejes largo y ancho)
+ *     anillos:  [{ id, r, tubo, vis, activo }],       el anillo del dz², en el plano xy
  *     flechas:  [{ id, pos, ms, vis }],       cada electrón: una flecha ↑ (ms = +½) o ↓ (−½) junto a su orbital
  *     rotulos:  [{ texto, pos, vis }],        el nombre de cada subnivel (1s, 2p, 3d…)
+ *     alcance,                                el radio del orbital más lejano del caso (encuadre)
  *   }
  *   Posiciones en ejes de química (z hacia arriba), en unidades de la escena. vis va de 0 (no está) a 1 (está).
  *
@@ -54,7 +56,7 @@
     return c;
   }
 
-  const K = 0.62, R0 = 0.11;                         // distancia por √⟨r⟩; radio del núcleo por nucleón^(1/3)
+  const K = 0.62, R0 = 0.085;                         // distancia por √⟨r⟩; radio del núcleo por nucleón^(1/3)
   const radio = (n, l) => K * Math.sqrt(MA.radioMedio(n, l));
   const S2 = Math.SQRT1_2;
   const unit = a => { const m = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / m, a[1] / m, a[2] / m]; };
@@ -80,7 +82,7 @@
     const c = [-d[1], d[0], 0], m = Math.hypot(c[0], c[1]);
     return m < 1e-6 ? [1, 0, 0] : [c[0] / m, c[1] / m, 0];
   }
-  const SEP = 0.085;
+  const SEP = 0.1;
   const ease = u => u * u * (3 - 2 * u);
   const sat = x => Math.max(0, Math.min(1, x));
 
@@ -128,23 +130,28 @@
     });
     const visOrb = new Map(b.orbitales.map(o => [o.id, 0]));
     for (const q of ev) visOrb.set(q.e.orb, Math.max(visOrb.get(q.e.orb), q.vis));
+    // El subnivel que se está llenando (o vaciando): el del electrón que va en camino o, quieto, el del último paso.
+    const enCamino = ev.find(q => (q.llega > 0 && q.llega < 1) || (q.va > 0 && q.va < 1));
+    const activo = enCamino ? `${enCamino.e.n}${LETRA[enCamino.e.l]}` : estado.ultimo && paso < P ? estado.ultimo.subcapa : null;
     const esferas = [], lobulos = [], anillos = [], rotulos = [], hechos = new Set();
     for (const o of b.orbitales) {
       const g = ORB[`${o.l},${o.ml}`], vis = visOrb.get(o.id);
-      if (o.l === 0) esferas.push({ id: o.id, r: o.r, vis });
+      if (o.l === 0) esferas.push({ id: o.id, r: o.r, vis, activo: o.subcapa === activo });
       else for (const d of g.lob) {
         const u = unit(d);
-        lobulos.push({ id: o.id, centro: por(u, o.r * 0.52), eje: u, largo: o.r * (o.l === 1 ? 0.5 : 0.44), ancho: o.r * (o.l === 1 ? 0.2 : 0.16), vis });
+        lobulos.push({ id: o.id, centro: por(u, o.r * 0.52), eje: u, largo: o.r * (o.l === 1 ? 0.5 : 0.44), ancho: o.r * (o.l === 1 ? 0.2 : 0.16), vis, activo: o.subcapa === activo });
       }
-      if (g.anillo) anillos.push({ id: o.id, r: o.r * 0.42, tubo: o.r * 0.07, vis });
+      if (g.anillo) anillos.push({ id: o.id, r: o.r * 0.42, tubo: o.r * 0.07, vis, activo: o.subcapa === activo });
     }
     // Un rótulo por subnivel: junto a los electrones s, o al final del primer orbital del subnivel, por fuera.
     for (const o of b.orbitales) {
       if (hechos.has(o.subcapa)) continue;
       hechos.add(o.subcapa);
       const vis = Math.max(...b.orbitales.filter(q => q.subcapa === o.subcapa).map(q => visOrb.get(q.id)));
-      const a = unit(ORB[`${o.l},${o.ml}`].anc), lejos = o.l === 0 ? o.r + 0.28 : o.r + 0.34;
-      rotulos.push({ texto: o.subcapa, pos: por(a, lejos), vis: vis > 0.5 ? 1 : 0 });
+      // El de un s va al costado de sus flechas (afuera, en la misma diagonal, taparía al s de la capa siguiente).
+      const a = unit(ORB[`${o.l},${o.ml}`].anc), lado = costado(a);
+      const pos = o.l === 0 ? por(a, o.r).map((x, k) => x - lado[k] * 0.42) : por(a, o.r + 0.4);
+      rotulos.push({ texto: o.subcapa, pos, vis: vis > 0.5 ? 1 : 0 });
     }
     const flechas = ev.map(q => {
       const o = b.porId.get(q.e.orb), a = unit(ORB[`${o.l},${o.ml}`].anc), lado = costado(a);
@@ -156,6 +163,7 @@
     return {
       especie: b.c.especie, nombre: b.c.nombre, Z: b.Z, A: b.c.A, N: b.c.A - b.Z, carga: b.carga, pasos: P, paso, estado,
       nucleones: b.nucleones, rNucleon: b.rNucleon, esferas, lobulos, anillos, flechas, rotulos,
+      alcance: Math.max(...b.orbitales.map(o => o.r)),   // el orbital más lejano del caso (para el encuadre de la cámara)
     };
   }
 
