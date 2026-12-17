@@ -66,3 +66,15 @@ test('girar no cambia la figura; la forma solo cambia si cambian los objetos', (
   assert.equal(P.dibujar(a), P.dibujar(b));
   assert.equal(P.forma(uno(150)), P.forma(uno(400)));   // el reloj corre: solo mueve agujas y arco
 });
+
+test('vida: el camino corto de las agujas y el encuentro (θ bajo 3°) solo con el ángulo carmín', () => {
+  assert.equal(P.corto(354, 0), 360);          // del 59 al 0: sigue 6° hacia adelante, no da la vuelta
+  assert.equal(P.corto(0, 354), -6);
+  assert.equal(P.corto(10, 190), 190);         // media vuelta: va por un lado, sin saltos
+  assert.equal(P.corto(725, 5), 725);
+  const a = Motor.agujas(262);                 // 4:22, casi juntas (θ = 1°)
+  assert.equal(P.seJuntan({ arco: Object.assign(Motor.sectorMenor(a), { papel: 'angulo' }) }), true);
+  assert.equal(P.seJuntan({ arco: Object.assign(Motor.sectorMenor(Motor.agujas(261)), { papel: 'angulo' }) }), false);
+  assert.equal(P.seJuntan({ arco: { desde: 0, abre: 1, papel: 'tenue' } }), false);
+  assert.equal(P.seJuntan({}), false);
+});
