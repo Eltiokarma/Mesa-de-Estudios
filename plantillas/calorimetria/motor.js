@@ -103,7 +103,28 @@
  *   prediccionMezcla(hielo, agua, k) → { T, meseta, hielo, liquido, errores: 'Q7-olvida-calor-latente' =
  *     T con Lf = 0, 'Q4-promedio-simple' = (Th + Ta)/2, 'Q8-no-revisa-si-alcanza' = el régimen equivocado
  *     (si todo se funde, 0 °C; si no alcanza, la ecuación de siempre con todo líquido), 'ecuacion-de-siempre'
- *     = esa ecuación (todo líquido al final), 'funde-todo-justo' = 0 }.
+ *     = esa ecuación (todo líquido al final), 'funde-todo-justo' = 0 }. *
+ * ---- Desde la versión 0.3.0 (mesa 3D «El calor en marcha», 17 dic 2026) ----
+ * Ninguna función de arriba cambió. ESCENARIOS: los cinco casos de la mesa, con sus datos (gramos, °C, cal y s):
+ *   olla     agua (m g a 20 °C) en una olla sobre la hornilla, que le da P = 100 cal/s (unos 420 W);
+ *   hielo    hielo (m g a −10 °C) en la misma olla y la misma hornilla;
+ *   mezcla   un vaso con 200 g de agua a 80 °C dentro de una fuente con m g de agua a 20 °C; el calor cruza la
+ *            pared del vaso a razón de K · (T₁ − T₂), con K = 1 cal/(s·°C);
+ *   varilla  una varilla de fierro de 1 m (m g a 20 °C; c = 0,11 cal/(g·°C), α = 12 · 10⁻⁶ por °C) sobre un mechero
+ *            que le da P = 5 cal/s; crece Δℓ = α · ℓ₀ · ΔT;
+ *   metal    un bloque de aluminio (m g a 100 °C, recién sacado de agua que hierve; c = 0,22 cal/(g·°C)) que cae en
+ *            un calorímetro con 200 g de agua a 20 °C; K = 0,5 cal/(s·°C).
+ *   Datos con fuente (redondeados como en el examen y en la unidad): agua 1, hielo 0,5, fierro 0,11 y aluminio
+ *   0,22 cal/(g·°C); fusión 80 y vaporización 540 cal/g; α del fierro 12 · 10⁻⁶ por °C (Serway y Jewett, Física
+ *   para ciencias e ingeniería, tablas de calor específico, calor latente y expansión térmica: 4186, 2090, 448 y
+ *   900 J/(kg·°C); 3,33 · 10⁵ y 2,26 · 10⁶ J/kg; 11 a 12 · 10⁻⁶ por °C). P y K son supuestos del modelo, sin pérdidas.
+ * escenario({ caso, m, t }) (t en s) → { caso, t, Q (calor que entró o que pasó hasta t, cal), ritmo (cal/s en ese
+ *   instante), cuerpos: [{ id, nombre, sustancia, m, c, T, T0, hielo?, liquido?, vapor? }], fase ('calienta' |
+ *   'funde' | 'hierve' | 'pasa' | 'equilibrio'), Te? (la de equilibrio, en mezcla y metal), tau? (s), dl? (mm, en
+ *   varilla), hitos: [{ que, t }] (cuándo empieza y termina cada meseta, o cuándo falta 1 °C para el equilibrio) }.
+ *   Calentar (olla, hielo, varilla): Q = P · t y el estado sale de agregarCalor (las mesetas a 0 °C y 100 °C).
+ *   Dos cuerpos (mezcla, metal), ley de Newton entre ellos: la diferencia T₁ − T₂ baja como e^(−t/τ), con
+ *   τ = C₁ · C₂ / (K · (C₁ + C₂)); cada uno va hacia Te (la de equilibrio) y lo que cede uno lo gana el otro.
  */
 (function (root, fabrica) {
   const motor = fabrica();
@@ -544,10 +565,58 @@
         'Q8-no-revisa-si-alcanza': todoLiquido ? c.Tf : siempre, 'ecuacion-de-siempre': siempre, 'funde-todo-justo': c.Tf } };
   }
 
+  /* ================= 0.3.0: la mesa 3D «El calor en marcha» ================= */
+  const ESCENARIOS = Object.freeze({
+    olla: Object.freeze({ P: 100, T0: 20 }),
+    hielo: Object.freeze({ P: 100, T0: -10 }),
+    mezcla: Object.freeze({ K: 1, caliente: Object.freeze({ m: 200, T: 80 }), T0: 20 }),
+    varilla: Object.freeze({ P: 5, T0: 20, c: 0.11, alfa: 1.2e-5, largo: 1000 }),
+    metal: Object.freeze({ K: 0.5, c: 0.22, T0: 100, agua: Object.freeze({ m: 200, T: 20 }) }),
+  });
+  function escenario(o) {
+    const caso = o.caso, E = ESCENARIOS[caso], m = num(o.m, 'm'), t = Math.max(0, num(o.t, 't'));
+    if (!E) throw new Error(`caso desconocido "${caso}"`);
+    if (!(m > 0)) throw new Error('la masa debe ser positiva');
+    const k = kk();
+    if (caso === 'olla' || caso === 'hielo') {
+      const b = { id: caso, sustancia: 'agua', m, T: E.T0 }, Q = E.P * t, s = agregarCalor(b, Q);
+      const fase = s.hielo > EPS && s.liquido > EPS ? 'funde' : s.vapor > EPS && s.liquido > EPS ? 'hierve' : 'calienta';
+      // Hitos: el principio y el fin de cada meseta que cabe antes de que se vaya toda el agua.
+      const hitos = [], Qf = calorNecesario(b, k.Tf, 'hielo'), Qe = calorNecesario(b, k.Te, 'liquido');
+      if (caso === 'hielo') hitos.push({ que: 'empieza a fundirse', t: Qf / E.P }, { que: 'termina de fundirse', t: (Qf + m * k.Lf) / E.P });
+      hitos.push({ que: 'empieza a hervir', t: Qe / E.P }, { que: 'se fue toda el agua', t: (Qe + m * k.Lv) / E.P });
+      return { caso, t, Q, ritmo: E.P, fase, hitos,
+        cuerpos: [{ id: caso, nombre: caso === 'olla' ? 'agua' : 'hielo y agua', sustancia: 'agua', m, c: s.hielo > EPS ? k.cHielo : k.cAgua, T: s.T, T0: E.T0, hielo: s.hielo, liquido: s.liquido, vapor: s.vapor }] };
+    }
+    if (caso === 'varilla') {
+      const C = m * E.c, Q = E.P * t, T = E.T0 + Q / C;
+      const dl = dilatacion({ tipo: 'lineal', inicial: E.largo, alfa: E.alfa, dT: T - E.T0 }).delta;
+      return { caso, t, Q, ritmo: E.P, fase: 'calienta', dl, largo: E.largo, alfa: E.alfa, hitos: [],
+        cuerpos: [{ id: 'varilla', nombre: 'fierro', sustancia: 'fierro', m, c: E.c, T, T0: E.T0 }] };
+    }
+    // Dos cuerpos que se acercan a la temperatura de equilibrio (mezcla y metal).
+    const a = caso === 'mezcla'
+      ? { id: 'caliente', nombre: 'agua caliente', sustancia: 'agua', m: E.caliente.m, c: k.cAgua, T: E.caliente.T }
+      : { id: 'metal', nombre: 'aluminio', sustancia: 'aluminio', m, c: E.c, T: E.T0 };
+    const b = caso === 'mezcla'
+      ? { id: 'fria', nombre: 'agua fría', sustancia: 'agua', m, c: k.cAgua, T: E.T0 }
+      : { id: 'agua', nombre: 'agua', sustancia: 'agua', m: E.agua.m, c: k.cAgua, T: E.agua.T };
+    const aux = x => (x.sustancia === 'agua' ? { id: x.id, sustancia: 'agua', m: x.m, T: x.T } : { id: x.id, m: x.m, c: x.c, T: x.T });
+    const eq = equilibrio([aux(a), aux(b)]), Te = eq.T, Ca = a.m * a.c, Cb = b.m * b.c;
+    const tau = Ca * Cb / (E.K * (Ca + Cb)), f = Math.exp(-t / tau);
+    const Ta = Te + (a.T - Te) * f, Tb = Te + (b.T - Te) * f;
+    const Q = Ca * (a.T - Ta), dif = a.T - b.T;
+    // Hito: cuando la diferencia ya es de 1 °C (la mesa lo llama «casi en equilibrio»).
+    const hitos = [{ que: 'casi en equilibrio', t: tau * Math.log(Math.abs(dif) / 1) }];
+    return { caso, t, Q, ritmo: E.K * (Ta - Tb), Te, tau, Qtotal: Ca * (a.T - Te), hitos,
+      fase: Math.abs(Ta - Tb) < 1 ? 'equilibrio' : 'pasa',
+      cuerpos: [Object.assign({}, a, { T: Ta, T0: a.T }), Object.assign({}, b, { T: Tb, T0: b.T })] };
+  }
+
   return { CONSTANTES, EFUSIVIDAD, energia, agregarCalor, calorNecesario, equilibrio, tramos, curva,
     presionAltitud, ebullicion, contacto, flujoDesdeMano,
     MATERIALES, LIQUIDOS, SIGMA, DENSIDAD_HIELO, TEMPERATURA_MAXIMA_DENSIDAD,
     dilatacion, ajusteAnillo, agujero, bimetalica, densidadAgua, volumenAgua, maximoDensidad, densidadIgual, nivelFrasco, minimoFrasco, derrame,
     conduccion, serie, hieloSobre, enfriamiento, curvaEnfriamiento, tiempoHasta, conveccion, radiacion, razonRadiacion,
-    perdidaNocturna, prediccionMezcla };
+    perdidaNocturna, prediccionMezcla, ESCENARIOS, escenario };
 });
