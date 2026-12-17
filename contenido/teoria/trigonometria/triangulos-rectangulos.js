@@ -2678,48 +2678,58 @@
     angulos: [{ en: 'O', de: 'A', a: 'B', texto: 'φ', color: 'h', radio: 46 }],
   });
 
-  // ---------- La torre y dos miradas (laboratorio 3D, 15 nov: exploración libre, sin predicciones) ----------
-  // A está al sur del pie; B gira desde el sur hacia el este y el norte (φ, el ángulo en el pie). Elevaciones y AB
-  // las calcula el motor del campo (plantillas/trig-angulos-verticales/motor.js), el mismo que usa la pieza para
-  // dibujar: los retos miden lo que se ve (regla 1).
-  const campoDe = v => MC.campo({ h: v.h, obs: [{ id: 'A', az: 180, d: v.dA }, { id: 'B', az: 180 - v.phi, d: v.dB }] });
-  const eA = v => campoDe(v).obs[0].elev, eB = v => campoDe(v).obs[1].elev, AB = v => campoDe(v).pares[0].distancia;
+  // ---------- Cinco miradas (laboratorio 3D; Mesa 2.0, 17 dic 2026: exploración libre, sin predicciones) ----------
+  // La mesa 3D de la unidad (antes «La torre y dos miradas»; se conserva su id, torre-campo, por la colección). El alumno
+  // elige un objeto real (torre, poste, cometa, edificio, faro con su lancha) y cambia d: el triángulo de la mirada va
+  // amarrado al objeto y sen, cos y tan cambian en vivo. Catetos, visual, ángulo y razones los calcula el motor del campo
+  // (plantillas/trig-angulos-verticales/motor.js, miradaDe), el mismo que usa la pieza para dibujar: los retos miden lo
+  // que se ve (regla 1). Las alturas dejan catetos de 12, 6, 30, 36 y 24 m: con d entero salen 37°, 45° y 53°.
+  // Un caso guardado con la mesa anterior (h, dA, dB, φ) abre la torre a 16 m.
+  const casoDe = v => (MC.CASOS[v.caso] ? v.caso : 'torre');
+  const dDe = v => (Number.isFinite(v.d) ? v.d : 16);
+  const mir = v => MC.miradaDe(casoDe(v), dDe(v));
+  const esCaso = (v, c) => casoDe(v) === c && Number.isFinite(v.d);
   const mesaTorre = {
-    id: 'torre-campo', titulo: 'La torre y dos miradas', pieza: 'trig-campo-3d',
-    consigna: 'Gira el campo. Cambia la torre, las distancias y el ángulo en el pie: mira los triángulos de pie y el del piso.',
+    id: 'torre-campo', titulo: 'Cinco miradas, un triángulo', pieza: 'trig-campo-3d',
+    consigna: 'Elige qué miras y cambia d. Gira la escena: el triángulo va pegado al objeto. Mira cómo cambian sen, cos y tan.',
     controles: [
-      { id: 'h', etiqueta: 'h', color: 'c-o', min: 4, max: 20, paso: 2, inicio: 12, unidad: 'm', decimales: 0 },
-      { id: 'dA', etiqueta: 'A al pie', color: 'c-i', min: 2, max: 20, paso: 2, inicio: 16, unidad: 'm', decimales: 0 },
-      { id: 'dB', etiqueta: 'B al pie', color: 'c-i', min: 2, max: 20, paso: 2, inicio: 8, unidad: 'm', decimales: 0 },
-      { id: 'phi', etiqueta: 'ángulo en el pie', color: 'c-h', min: 0, max: 180, paso: 15, inicio: 90, unidad: '°', decimales: 0 },
+      { id: 'caso', etiqueta: 'Qué miras', opciones: [
+        { valor: 'torre', texto: 'Torre' }, { valor: 'poste', texto: 'Poste' }, { valor: 'cometa', texto: 'Cometa' },
+        { valor: 'edificio', texto: 'Edificio' }, { valor: 'faro', texto: 'Faro y lancha' }] },
+      { id: 'd', etiqueta: 'd, en horizontal', color: 'c-i', min: 2, max: 60, paso: 1, inicio: 16, unidad: 'm', decimales: 0 },
     ],
-    dibujo: v => ({ datos: { h: v.h, obs: [{ id: 'A', az: 180, d: v.dA, ang: 'α' }, { id: 'B', az: 180 - v.phi, d: v.dB, ang: 'β' }], par: true, pie: true }, estado: {} }),
-    lectura: v => [al, ` ≈ ${f(eA(v), 1)}°;   `, be, ` ≈ ${f(eB(v), 1)}°;   AB ≈ ${f(AB(v), 1)} m`],
+    dibujo: v => ({ datos: { mirada: { caso: casoDe(v), d: dDe(v) } }, estado: {} }),
+    // sen = CO/H, cos = CA/H, tan = CO/CA, con cada lado en su color (CO naranja, CA turquesa, H en tinta).
+    lectura: v => {
+      const m = mir(v), co = dO(f(m.CO, 1)), ca = dI(f(m.CA, 1)), hi = f(m.H, 1);
+      return jN([th, ` ≈ ${f(m.angulo, 1)}°;   sen\u00a0`, co, `/${hi};   cos\u00a0`, ca, `/${hi};   tan\u00a0`, co, '/', ca]);
+    },
     invitaciones: [
-      { texto: 'Haz que desde A la punta se vea a 45°.',
-        logrado: v => casi(eA(v), 45),
-        bien: 'A 45°, la torre mide lo mismo que tu distancia al pie.',
-        pista: 'Pon la distancia de A igual a la altura h.' },
-      { texto: 'Con 90° en el pie, deja a A y B a 20 m.',
-        logrado: v => v.phi === 90 && casi(AB(v), 20),
-        bien: 'En el piso hay otro triángulo rectángulo: 12, 16 y 20, como 3, 4 y 5.',
-        pista: 'Busca dos distancias al pie que con 20 formen un trío de Pitágoras.' },
-      { texto: 'Consigue la misma elevación desde A y desde B, en lugares distintos.',
-        logrado: v => casi(eA(v), eB(v)) && AB(v) > 0.5,
-        bien: 'Igual distancia al pie, igual elevación: el rumbo no cambia el ángulo.',
-        pista: 'Iguala las dos distancias al pie y abre el ángulo.' },
-      { texto: 'Logra que AB sea la suma de las dos distancias al pie.',
-        logrado: v => casi(AB(v), v.dA + v.dB),
-        bien: 'Solo en lados opuestos se suman. Si no, el piso arma un triángulo.',
-        pista: 'Lleva el ángulo en el pie hasta su tope.' },
-      { texto: 'Guarda dos casos con la torre al doble y las mismas elevaciones.',
-        logrado: (v, gs) => gs.some(p => gs.some(q => q.h === 2 * p.h && casi(eA(p), eA(q)) && casi(eB(p), eB(q)))),
-        testigo: [{ h: 6, dA: 8, dB: 4, phi: 90 }, { h: 12, dA: 16, dB: 8, phi: 90 }],
-        bien: 'Todo al doble y los mismos ángulos: la elevación fija la forma, no el tamaño.' },
+      { texto: 'En la torre, ponte donde la punta se vea a 45°.',
+        logrado: v => esCaso(v, 'torre') && casi(mir(v).angulo, 45),
+        bien: 'A 45°, tan vale 1: estás tan lejos como sube la torre sobre tus ojos.',
+        pista: 'Deja d igual a lo que la torre sube sobre tus ojos.' },
+      { texto: 'Con la cometa, suelta pita hasta que mida 50 m.',
+        logrado: v => esCaso(v, 'cometa') && casi(mir(v).H, 50),
+        bien: 'Pita 50, altura 30 y suelo 40: sen θ = 3/5, como en 37°.',
+        pista: 'La cometa sube 30 m sobre tu mano: busca el trío 30, 40 y 50.' },
+      { texto: 'Desde el faro, acerca la lancha hasta que tan θ valga 4/3.',
+        logrado: v => esCaso(v, 'faro') && casi(mir(v).tan, 4 / 3),
+        bien: 'A 18 m, la depresión mide unos 53°: desde la lancha, la elevación es igual.',
+        pista: 'tan θ = 24 ÷ d. ¿Qué d da 4/3?' },
+      { texto: 'Guarda el poste y el edificio vistos con el mismo ángulo.',
+        logrado: (v, gs) => gs.some(p => esCaso(p, 'poste') && gs.some(q => esCaso(q, 'edificio') && casi(mir(p).angulo, mir(q).angulo))),
+        testigo: [{ caso: 'poste', d: 8 }, { caso: 'edificio', d: 48 }],
+        bien: 'Mismo ángulo, mismas razones: edificio 6 veces más alto, tú 6 veces más lejos.',
+        pista: 'El edificio sube 6 veces lo que el poste: multiplica tu d por 6.' },
+      { texto: 'Guarda la torre vista a unos 37° y a unos 53°.',
+        logrado: (v, gs) => gs.some(p => esCaso(p, 'torre') && casi(mir(p).tan, 3 / 4)) && gs.some(q => esCaso(q, 'torre') && casi(mir(q).tan, 4 / 3)),
+        testigo: [{ caso: 'torre', d: 16 }, { caso: 'torre', d: 9 }],
+        bien: 'La misma altura, dos ángulos: de 16 m a 9 m te acercaste 7 m.',
+        pista: 'tan 37° ≈ 3/4 y tan 53° ≈ 4/3; la torre sube 12 m.' },
     ],
   };
   const LABORATORIO = [
-    mesaTorre,
       {
         id: 'instrumento', titulo: 'El ojo, sobre el suelo', pieza: 'triangulo',
         consigna: 'El ojo está a una altura a. Arrastra el ojo, el pie y la punta. La torre suma el tramo bajo el ojo.',
@@ -2869,9 +2879,9 @@
       d: 'una distancia por el suelo', a: 'un largo dado con letra', k: 'lo que mide una parte', v: 'la rapidez de un móvil', t: 'el tiempo', x: 'el largo pedido' },
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov): ninguna en «Más mesas del tema».
     laboratorioIdeas: { 'cometa-libre': ['un-lado-un-angulo'], instrumento: ['elevacion-depresion'], faro: ['elevacion-depresion'],
-      'torre-campo': ['dos-angulos'], 'letrero-cerca': ['angulo-observacion'] },
+      'torre-campo': ['elevacion-depresion', 'dos-angulos'], 'letrero-cerca': ['angulo-observacion'] },
     ideas: [unLado, catetoIdea, elevacion, dosAngulos, observacion],
     glosario: GLOSARIO,
-    laboratorio: LAB_NUEVAS.concat(LABORATORIO),
+    laboratorio: [mesaTorre].concat(LAB_NUEVAS, LABORATORIO),   // la mesa 3D va primera (docs/3d.md §3)
   };
 });
