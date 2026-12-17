@@ -19,6 +19,9 @@
  *     distancia?: 7.2 | (datos) → número   distancia de la cámara; como función, el encuadre sigue a los datos (un
  *                                          desarrollo abierto ocupa más que el sólido cerrado). distMin y distMax, en
  *     distMin?, distMax?                   proporción a ella si no se dan.
+ *     ambiente?: 'mesa' | { suelo, entrada, inercia, pulso, respiro }   atmósfera de las mesas (Mesa 1.0): luz de
+ *                                          estudio, sombra de contacto, fondo con viñeta, brillo y movimiento del marco
+ *                                          (nucleo/kit/ambiente3d.js; docs/3d.md, «Atmósfera de las mesas»). Opcional.
  *   }
  *   op = { alTocar?(objeto) }
  *   h  = { SEG, ahorro, oscuro, varCss(n, porDefecto), material(color, extra), barra(de, a, r, color), flecha(de, a, r, color),
@@ -132,7 +135,7 @@
     };
     // Con el lienzo más alto que ancho (la lupa en un celular vertical), la cámara se aleja en proporción: si no, la figura
     // se corta a los costados (pedido de aritmética y razonamiento matemático).
-    const dibujarYa = () => { camara.position.set(0, 0, dist / Math.min(1, camara.aspect || 1)); grupo.rotation.set(rad(inc), rad(giro), 0, 'XYZ'); renderer.render(escena, camara); ubicarEtiquetas(); };
+    const dibujarYa = () => { if (amb) amb.antesDeDibujar(grupo); camara.position.set(0, 0, dist / Math.min(1, camara.aspect || 1)); grupo.rotation.set(rad(inc), rad(giro), 0, 'XYZ'); renderer.render(escena, camara); ubicarEtiquetas(); };
     const pedir = () => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; dibujarYa(); }); };
     const acercar = f => { dist = Math.max(DMIN, Math.min(DMAX, dist / f)); pedir(); };
     const inicio = () => { giro = vista.giro; inc = vista.inclinacion; dist = D0; nota.textContent = ''; pedir(); };
@@ -142,9 +145,15 @@
       renderer.setSize(w, h, false); cv.style.height = `${h}px`; camara.aspect = w / h; camara.updateProjectionMatrix(); pedir();
     };
     const ro = new ResizeObserver(tamano); ro.observe(caja);
+    // Atmósfera opcional (spec.ambiente): cambia las luces, viste los materiales y mueve el marco (ambiente3d.js).
+    const amb = spec.ambiente && root.Kit && root.Kit.ambiente3d ? root.Kit.ambiente3d.crear(T, { escena, caja, cv, pie, ahorro: ah, oscuro,
+      leer: () => ({ giro, inc, dist }),
+      fijar: v => { if (v.giro !== undefined) giro = v.giro; if (v.inc !== undefined) inc = v.inc; if (v.dist !== undefined) dist = v.dist; pedir(); },
+      pedir }, spec) : null;
+    if (amb) spec = amb.envolver(spec);
 
     // Ayudas de dibujo comunes: material mate, barra (cilindro entre dos puntos) y flecha (asta y punta).
-    const material = (c, o) => new T.MeshLambertMaterial(Object.assign({ color: new T.Color(c) }, o || {}));
+    const material = (c, o) => amb ? amb.material(c, o) : new T.MeshLambertMaterial(Object.assign({ color: new T.Color(c) }, o || {}));
     const barra = (de, a, r, color) => {
       const v = new T.Vector3().subVectors(a, de), m = new T.Mesh(new T.CylinderGeometry(r, r, v.length(), Math.max(8, SEG / 2)), material(color));
       m.position.copy(de).addScaledVector(v, 0.5); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), v.clone().normalize());
@@ -250,7 +259,7 @@
       },
       acercar, inicio,
       soltar() {
-        ro.disconnect();
+        ro.disconnect(); if (amb) amb.soltar();
         try { limpiar(); renderer.dispose(); const x = renderer.getContext().getExtension('WEBGL_lose_context'); if (x && !renderer.getContext().isContextLost()) x.loseContext(); }
         catch (e) { /* el contexto ya estaba perdido */ }
       },
