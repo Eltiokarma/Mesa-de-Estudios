@@ -66,3 +66,26 @@ test('las mallas repetidas alcanzan para el sólido cortado más grande', () => 
     assert.ok(r.conteo.A <= +A && r.conteo.V <= +V, `${id}: ${r.conteo.A} aristas, ${r.conteo.V} vértices`);
   }
 });
+
+// Atmósfera (Mesa 1.0, vida): el taller usa neutros de la cáscara, no colores de variable (regla 4).
+test('la mesa usa la atmósfera común y su taller no usa colores de variable', () => {
+  const fs = require('fs'), path = require('path');
+  const src = fs.readFileSync(require.resolve('./geo-esquinas-3d.js'), 'utf8');
+  assert.match(src, /ambiente: 'mesa'/);
+  const css = fs.readFileSync(path.join(__dirname, '..', '..', '..', 'app', 'estilos.css'), 'utf8');
+  const variables = [...new Set([...css.matchAll(/--c-[a-z]+:(#[0-9a-f]{6})/gi)].map(m => m[1].toLowerCase()))];
+  const dec = c => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  const ok = h => {
+    const [r, g, b] = [0, 2, 4].map(i => dec(parseInt(h.slice(1 + i, 3 + i), 16) / 255));
+    const L = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), M = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), Sx = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [0.2104542553 * L + 0.7936177850 * M - 0.0040720468 * Sx, 1.9779984951 * L - 2.4285922050 * M + 0.4505937099 * Sx, 0.0259040371 * L + 0.7827717662 * M - 0.8086757660 * Sx];
+  };
+  // Tapete, hoja del cúter y caras de antes (claro y oscuro).
+  const propios = ['#3b3049', '#eee6e2', '#d9d4e2', '#8f8a9c', '#fbf6f1', '#463e5c'];
+  for (const c of propios) {
+    assert.ok(src.includes(`'${c}'`), `la pieza usa ${c}`);
+    const [, a, b] = ok(c);
+    assert.ok(Math.hypot(a, b) < 0.06, `${c} es casi neutro`);
+    for (const v of variables) assert.ok(Math.hypot(...ok(c).map((x, i) => x - ok(v)[i])) >= 0.1, `${c} se aleja de ${v}`);
+  }
+});
