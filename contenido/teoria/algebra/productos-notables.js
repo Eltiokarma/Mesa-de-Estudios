@@ -51,10 +51,13 @@
  * de una alternativa en negrita y en tinta. Cuentas rehechas aparte: scratchpad, pn-cor2/cuentas-ronda2.py.
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
-  if (typeof module === 'object' && module.exports) module.exports = def;
+  const nodo = typeof module === 'object' && module.exports;
+  // nucleo/notables3d.js arma los bloques de la mesa 3D «Arma y desarma» (Mesa 2.0, 17 dic); se busca al usarlo.
+  const N3 = nodo ? require('../../../nucleo/notables3d.js') : null;
+  const def = fabrica(nodo ? require('../../../nucleo/kit/kit.js') : root.Kit, () => N3 || root.Notables3D);
+  if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, Notables3D) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   function azar(s) {
@@ -2328,6 +2331,88 @@
     ],
   };
 
+  // Mesa 2.0 (17 dic 2026): «Arma y desarma». Cinco productos notables en 3D, cada término un bloque de su color:
+  // (a + b)² y (a − b)² con baldosas de alto 1, (a + b)(a − b) con la plancha y su esquina, (a + b)³ y a³ − b³. Los
+  // bloques se separan y se vuelven a armar solos (t, animación automática). Los bloques, su viaje y los números los
+  // calcula nucleo/notables3d.js (con pruebas: lo que miden los bloques es la identidad); la pieza alg-cubo-3d solo
+  // dibuja. Exploración libre: sin predicciones. Paleta de la unidad: a² y a³ naranja, b² y b³ turquesa, las piezas del
+  // medio violeta, ab² y (a − b)² en tinta.
+  const CASOS_3D = [
+    { valor: 'suma2', texto: '(a + b)²' }, { valor: 'resta2', texto: '(a − b)²' }, { valor: 'sxd', texto: '(a + b)(a − b)' },
+    { valor: 'cubo', texto: '(a + b)³' }, { valor: 'difcubos', texto: 'a³ − b³' },
+  ];
+  const val3 = v => Notables3D().valores(v.caso, v.a, v.b);
+  function lecturaArma(v) {
+    const x = val3(v), t = x.terminos;
+    switch (v.caso) {
+      case 'resta2': return [`(a − b)² = ${f(x.izq)} = `, T1(f(t.a2)), ' − ', PM(f(t.ab2)), ' + ', T2(f(t.b2))];
+      case 'sxd': return [LT(f(t.suma)), ' · ', LT(f(t.resta)), ` = ${f(x.izq)} = `, T1(f(t.a2)), ' − ', T2(f(t.b2))];
+      case 'cubo': return [`(a + b)³ = ${f(x.izq)} = `, T1(f(t.a3)), ' + ', PM(f(t.a2b3)), ` + ${f(t.ab23)} + `, T2(f(t.b3))];
+      case 'difcubos': return [T1(f(t.a3)), ' − ', T2(f(t.b3)), ` = ${f(x.izq)} = ${f(t.resta)} · (`, T1(f(t.a2)), ' + ', PM(f(t.ab)), ' + ', T2(f(t.b2)), ')'];
+      default: return [`(a + b)² = ${f(x.izq)} = `, T1(f(t.a2)), ' + ', PM(f(t.ab2)), ' + ', T2(f(t.b2))];
+    }
+  }
+  // En la página (j.montar de app/teoria.js): en los casos con resta, b baja a a − 1 si no es menor que a (el motor ya
+  // dibuja así; el control lo muestra). Al cambiar de producto, la animación vuelve a empezar desde el armado.
+  function montarArma(controles, o) {
+    const raiz = controles && controles.closest && controles.closest('.te-labo, .te-idea');
+    if (!raiz || typeof window === 'undefined') return;
+    const v = o.valores;
+    let antes = v.caso;
+    const revisar = () => {
+      if (!controles.isConnected) { soltar(); return; }
+      const extra = {}, aj = Notables3D().ajustar(v.caso, v.a, v.b);
+      if (aj.ajustado) extra.b = aj.b;
+      if (v.caso !== antes) { extra.t = 0; antes = v.caso; }
+      if (Object.keys(extra).length) o.pintar(extra);
+    };
+    const alCambiar = () => setTimeout(revisar, 0);
+    function soltar() { raiz.removeEventListener('click', alCambiar); raiz.removeEventListener('input', alCambiar); }
+    raiz.addEventListener('click', alCambiar); raiz.addEventListener('input', alCambiar);
+    revisar();
+  }
+  const mesaArma = {
+    id: 'arma-desarma', titulo: 'Arma y desarma', pieza: 'alg-cubo-3d',
+    consigna: 'Elige un producto: cada término es un bloque de su color. Míralo desarmarse y armarse solo; cambia a y b, y gíralo.',
+    controles: [
+      { id: 'caso', etiqueta: 'Producto', opciones: CASOS_3D },
+      { id: 'a', etiqueta: 'a', min: 2, max: 6, paso: 1, inicio: 4, decimales: 0, color: 'c-o' },
+      { id: 'b', etiqueta: 'b', min: 1, max: 4, paso: 1, inicio: 2, decimales: 0, color: 'c-i' },
+      { id: 't', etiqueta: 'Desarmado', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 20, modo: 'rebota' } },
+    ],
+    dibujo: v => ({ datos: { caso: v.caso, a: v.a, b: v.b, t: v.t / 100 }, estado: {} }),
+    lectura: lecturaArma,
+    montar: montarArma,
+    // Retos comprobados con el motor que dibuja (docs/teoria.md §4d): miden los términos de valores().
+    invitaciones: [
+      { texto: 'En (a + b)², logra que las franjas ab sumen igual que a² y b².',
+        logrado: v => { if (v.caso !== 'suma2') return false; const t = val3(v).terminos; return t.ab2 === t.a2 + t.b2; },
+        bien: 'Solo pasa con a = b. Si no, a² + b² gana por (a − b)².',
+        pista: 'Mueve a y b hasta que las cuatro baldosas se parezcan.' },
+      { texto: 'En (a − b)², deja un cuadrado final de área 9.',
+        logrado: v => v.caso === 'resta2' && val3(v).izq === 9,
+        bien: 'Lo que queda mide a − b = 3 de lado, con cualquier par de a y b.',
+        pista: 'El lado que queda es a − b. ¿Cuánto debe medir?' },
+      { texto: 'Con (a + b)(a − b), arma un tablero de área 21.',
+        logrado: v => v.caso === 'sxd' && val3(v).izq === 21,
+        bien: 'Es la plancha a² sin su esquina b²: 25 − 4 = 21.',
+        pista: 'Busca dos cuadrados que, restados, den 21.' },
+      { texto: 'Arma un cubo de 125 cuyas piezas a²b midan 18 cada una.',
+        logrado: v => { if (v.caso !== 'cubo') return false; const x = val3(v); return x.izq === 125 && x.terminos.a2b3 === 3 * 18; },
+        bien: 'a = 3 y b = 2: cada a²b es 3 · 3 · 2. La arista es a + b.',
+        pista: 'La arista es a + b = 5. Una pieza a²b mide a · a · b.' },
+      { texto: 'En a³ − b³, logra que las tres losas juntas midan 61.',
+        logrado: v => v.caso === 'difcubos' && val3(v).izq === 61,
+        bien: 'Losas de alto 1 que cubren 25, 20 y 16: 125 − 64 = 61.',
+        pista: 'Las losas tienen alto a − b. Prueba con a y b seguidos.' },
+      { texto: 'Guarda (a + b)² y (a − b)² con los mismos a y b. ¿Cuánto difieren?',
+        logrado: (v, g) => g.some(x => g.some(y => x.caso === 'suma2' && y.caso === 'resta2' && x.a === y.a && x.b === y.b
+          && !Notables3D().ajustar('resta2', y.a, y.b).ajustado && val3(x).izq - val3(y).izq === 4 * x.a * x.b)),
+        bien: 'Se llevan 4ab: dos franjas que se suman y dos que se restan.',
+        pista: 'Guarda uno, cambia solo el producto y guarda el otro.' },
+    ],
+  };
+
   return {
     unidad: 'algebra.productos-notables',
     version: '0.5.0',
@@ -2336,7 +2421,7 @@
     // Un color fijo por magnitud (cabecera); lo comprueba productos-notables.test.js.
     colores: COLORES,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/alg-objeto.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-baldosas.js', '/plantillas/cuadrado-crece/motor.js', '/nucleo/kit/piezas/alg-cubo-3d.js'],
+    requiere: ['/nucleo/kit/piezas/alg-objeto.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-baldosas.js', '/plantillas/cuadrado-crece/motor.js', '/nucleo/notables3d.js', '/nucleo/kit/piezas/alg-cubo-3d.js'],
     // Historia (18 nov): la de Descartes no se pudo comprobar en su fuente y salió. Esta sí está comprobada en el texto
     // completo (docs/investigacion/historia-ganchos.md, verificación del 8 nov: Rosen 1831, pp. 13-16; MacTutor, 1999).
     historia: {
@@ -2344,7 +2429,8 @@
       pregunta: '¿Qué pieza le faltaba para completar el cuadrado?',
       fuente: { titulo: 'Rosen (1831), The Algebra of Mohammed ben Musa, pp. 13-16', url: 'https://archive.org/details/algebraofmohamme00khuwuoft' },
     },
-    laboratorio: [mesaCubo, mesaRect],
+    // «Arma y desarma» (Mesa 2.0, 3D) va primera (docs/3d.md §3).
+    laboratorio: [mesaArma, mesaCubo, mesaRect],
     // «raíz» (de una ecuación) se define en Ecuaciones; aquí no se marca: la raíz de esta unidad es la raíz cuadrada.
     glosarioSin: ['raíz'],
     // Glosario por tema (docs/teoria.md §4d): las palabras que esta unidad estrena en álgebra, en el orden de sus ideas.
@@ -2404,6 +2490,7 @@
     ],
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea).
     laboratorioIdeas: {
+      'arma-desarma': ['cuadrado-suma', 'suma-por-diferencia', 'cubo-binomio'],
       'cubo-se-abre': ['cubo-binomio'],
       'rectangulo-x-p-q': ['suma-por-diferencia'],
     },

@@ -139,7 +139,7 @@ test('las piezas de cada objeto con su color: el terreno, el triplay, el taco y 
   for (const fg of figuras(idea('racionalizar')).filter(x => x[2] === 'alg-objeto')) assert.match(svgDe(fg), /data-objeto="cometa"/, fg[0]);
   // La primera pantalla de cada idea (Lee) es su objeto, y las mesas cuelgan de su idea.
   for (const id of IDEAS) assert.equal(idea(id).lee.tarjetas[0].pieza, 'alg-objeto', id);
-  assert.deepEqual(def.laboratorioIdeas, { 'cubo-se-abre': ['cubo-binomio'], 'rectangulo-x-p-q': ['suma-por-diferencia'] });
+  assert.deepEqual(def.laboratorioIdeas, { 'arma-desarma': ['cuadrado-suma', 'suma-por-diferencia', 'cubo-binomio'], 'cubo-se-abre': ['cubo-binomio'], 'rectangulo-x-p-q': ['suma-por-diferencia'] });
 });
 
 // ---------- Contrato ----------
