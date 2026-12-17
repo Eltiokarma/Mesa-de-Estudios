@@ -54,11 +54,12 @@
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
   // El motor de plantillas/atomo-y-tabla calcula la nube, los nodos y el r90 de la mesa 3D «La nube del orbital».
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/atomo-y-tabla/motor.js'))
-    : fabrica(root.Kit, root.MotorAtomo);
+  // nucleo/atomo3d.js ubica el núcleo, los orbitales y los electrones de la mesa 3D «El átomo por dentro» (Mesa 2.0, 17 dic).
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/atomo-y-tabla/motor.js'), require('../../../nucleo/atomo3d.js'))
+    : fabrica(root.Kit, root.MotorAtomo, root.Atomo3D);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, MA) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, MA, A3) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   // Un color fijo por magnitud en toda la unidad (molde §5b; propuesta §8, aprobada el 18 nov): Z y los protones naranja,
@@ -2852,6 +2853,21 @@
     i.resuelve.generar = s => arreglar(gr.call(i.resuelve, s));
   }
 
+  // Mesa 2.0 (17 dic 2026): «El átomo por dentro». Seis casos reales (¹H, ¹²C, ¹⁶O, ²³Na, ⁵⁶Fe y el Fe³⁺, con el núclido
+  // más abundante). El control t es el avance del llenado: los electrones llegan uno por uno, en el orden del motor de
+  // plantillas/atomo-y-tabla (llenado), y en el Fe³⁺ después salen tres. nucleo/atomo3d.js ubica cada cosa. Los retos miran
+  // el estado del motor en el paso del momento (llenadoHasta), lo mismo que dibuja la pieza quim-atomo-3d.
+  const escenaAtomo = v => {
+    const s = Object.assign(A3.escena(v.caso, v.t / 100), { simbolo: textoCaso(A3.caso(v.caso)) });
+    if (v.orb !== 0) return s;
+    const sin = l => l.map(x => Object.assign({}, x, { vis: 0 }));
+    return Object.assign({}, s, { esferas: sin(s.esferas), lobulos: sin(s.lobulos), anillos: sin(s.anillos) });
+  };
+  const estadoAtomo = v => A3.escena(v.caso, v.t / 100).estado;
+  const supConfig = t => t.replace(/([spdf])(\d+)/g, (m, l, k) => l + sup(k));
+  const MAX_SOLOS_3D = Math.max(...A3.CASOS.map(c => A3.escena(c.id, 1).estado.desapareados));
+  const textoCaso = c => { const sp = MA.especie(c.especie); return `${SIMB[sp.Z]}${carga(sp.carga)}`; };
+
   const def = {
     unidad: 'quimica.estructura-atomica',
     version: '0.3.3',
@@ -2859,7 +2875,8 @@
     colores: COLORES,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/quim-atomo.js', '/nucleo/kit/piezas/quim-cajas.js', '/nucleo/kit/piezas/quim-objeto.js', '/nucleo/kit/piezas/quim-hotel.js',
-      '/nucleo/kit/piezas/quim-lamina.js', '/plantillas/atomo-y-tabla/motor.js', '/nucleo/kit/piezas/quim-orbital-3d.js'],
+      '/nucleo/kit/piezas/quim-lamina.js', '/plantillas/atomo-y-tabla/motor.js', '/nucleo/kit/piezas/quim-orbital-3d.js',
+      '/nucleo/atomo3d.js', '/nucleo/kit/piezas/quim-atomo-3d.js'],
     historia: {
       texto: 'En 1808, John Dalton explicó las proporciones de combinación con átomos de masa propia, aunque algunas de sus fórmulas estaban equivocadas. En 1911, la dispersión de partículas alfa llevó a Rutherford al núcleo, y en 1913 Bohr propuso niveles de energía. El modelo actual no es una foto: es la descripción que mejor explica las evidencias que tenemos.',
       pregunta: '¿Cómo sabes qué hay dentro de algo que no puedes ver?',
@@ -2980,6 +2997,48 @@
     // lo que resulta, para que un caso guardado se lea solo.
     laboratorio: [
       {
+        // Mesa 2.0 (17 dic 2026): exploración libre en 3D, sin predicciones. El llenado lo calcula el motor de
+        // plantillas/atomo-y-tabla (llenado) y nucleo/atomo3d.js lo ubica; la pieza quim-atomo-3d solo dibuja.
+        id: 'atomo-dentro', titulo: 'El átomo por dentro', pieza: 'quim-atomo-3d',
+        consigna: 'Elige un átomo: sus electrones llegan uno por uno, en cámara lenta. Cada flecha es un electrón en su orbital. Gíralo y pausa.',
+        controles: [
+          { id: 'caso', etiqueta: 'Átomo', opciones: A3.CASOS.map(c => ({ valor: c.id, texto: textoCaso(c) })), inicio: 'C' },
+          { id: 'orb', etiqueta: 'Orbitales', opciones: [{ valor: 1, texto: 'A la vista' }, { valor: 0, texto: 'Ocultos' }] },
+          { id: 't', etiqueta: 'Llenado', min: 0, max: 100, paso: 1, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 10 } },
+        ],
+        dibujo: v => ({ datos: escenaAtomo(v), estado: {} }),
+        lectura: v => {
+          const s = A3.escena(v.caso, v.t / 100), ne = s.estado.electrones.length;
+          return [`${nuclido(s.Z, s.A, s.carga)}: `, Pz(`${s.Z} p⁺`), ', ', Nn(`${s.N} n⁰`), ', ', Ee(`${ne} e⁻`),
+            ne ? ` → ${supConfig(s.estado.abreviada)}` : ' todavía'];
+        },
+        // Retos comprobados con el motor que arma el átomo (docs/teoria.md §4d): el estado del llenado en ese paso.
+        invitaciones: [
+          { texto: 'Pausa el hierro justo cuando entra su primer electrón 3d.',
+            logrado: v => { const s = estadoAtomo(v), d = s.subcapas.find(x => x.nombre === '3d');
+              return (v.caso === 'Fe' || v.caso === 'Fe3+') && !!s.ultimo && s.ultimo.tipo === 'entra' && s.ultimo.subcapa === '3d' && !!d && d.e === 1; },
+            bien: 'Antes entraron los dos del 4s: ese subnivel se llena primero.',
+            pista: 'Elige Fe y pausa apenas aparezca el rótulo 3d.' },
+          { texto: 'Pausa justo cuando un electrón se aparea en un orbital p.',
+            logrado: v => { const u = estadoAtomo(v).ultimo; return !!u && u.tipo === 'entra' && u.l === 1 && u.ms < 0; },
+            bien: 'Antes de aparearse, cada orbital p recibió un electrón solo: así reparte Hund.',
+            pista: 'Elige el oxígeno y mira el cuarto electrón 2p.' },
+          { texto: 'Termina el llenado del caso con más electrones desapareados.',
+            logrado: v => v.t === 100 && estadoAtomo(v).desapareados === MAX_SOLOS_3D,
+            bien: 'Es el Fe³⁺: cinco electrones 3d, uno en cada orbital y todos con el mismo espín.',
+            pista: 'Compara el final del Fe y del Fe³⁺: cuenta las flechas solas.' },
+          { texto: 'Guarda el Fe y el Fe³⁺ terminados: ¿qué electrones perdió el ion?',
+            logrado: (v, guardados) => ['Fe', 'Fe3+'].every(k => guardados.some(a => a.caso === k && a.t === 100)),
+            testigo: [{ caso: 'Fe', orb: 1, t: 100 }, { caso: 'Fe3+', orb: 1, t: 100 }],
+            bien: 'Faltan los dos del 4s y uno del 3d: sale primero la capa de afuera.',
+            pista: 'Deja que termine el Fe y guárdalo; luego haz lo mismo con el Fe³⁺.' },
+          { texto: 'Busca un núcleo con más neutrones que protones.',
+            logrado: v => { const s = A3.escena(v.caso, 0); return s.N > s.Z; },
+            bien: 'El sodio y el hierro tienen neutrones de más; el elemento lo siguen diciendo los protones.',
+            pista: 'Cambia de átomo y compara los números naranja y turquesa de la lectura.' },
+        ],
+      },
+      {
         // Exploración libre en 3D (decisión de Gerson, 15 nov: sin predicciones; los retos son invitaciones).
         // La nube, los nodos y el r90 salen del motor de plantillas/atomo-y-tabla (orbital, nube): solo el hidrógeno.
         id: 'nube-orbital', titulo: 'La nube del orbital', pieza: 'quim-orbital-3d',
@@ -3084,6 +3143,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'atomo-dentro': ['configuracion-electronica', 'configuracion-iones', 'desapareados-isoelectronicos'],
       'nube-orbital': ['numeros-cuanticos'],
       'arma-ion': ['nucleo-identidad'],
       'cajas-ion': ['configuracion-iones', 'desapareados-isoelectronicos'],

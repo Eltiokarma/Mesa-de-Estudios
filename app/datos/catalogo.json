@@ -1445,7 +1445,9 @@
        "/nucleo/kit/piezas/quim-hotel.js",
        "/nucleo/kit/piezas/quim-lamina.js",
        "/plantillas/atomo-y-tabla/motor.js",
-       "/nucleo/kit/piezas/quim-orbital-3d.js"
+       "/nucleo/kit/piezas/quim-orbital-3d.js",
+       "/nucleo/atomo3d.js",
+       "/nucleo/kit/piezas/quim-atomo-3d.js"
       ],
       "ideas": 6,
       "titulos": {
