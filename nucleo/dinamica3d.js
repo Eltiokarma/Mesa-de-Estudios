@@ -33,7 +33,7 @@
   const F_JALON = 12, ANG_RAMPA = 37, M_BALDE = 1, V0_FRENA = 3;
   // Ascensor: arranca subiendo con +5 m/s² durante 0,3 s, sube parejo 0,4 s y frena con −5 m/s² otros 0,3 s.
   const A_ASC = 5, T_ASC = [0.3, 0.7, 1];
-  const K_F = { jalado: 0.025, rampa: 0.025, ascensor: 0.014, polea: 0.03, frena: 0.025 };
+  const K_F = { jalado: 0.025, rampa: 0.025, ascensor: 0.014, polea: 0.022, frena: 0.025 };
   const K_A = 0.3, K_V = 0.3;
   const SEN = 0.6, COS = 0.8;                    // 37°, como el motor (triángulo notable)
   const f = (x, d = 2) => {
@@ -54,8 +54,8 @@
   // P hacia abajo y N hacia arriba desde el centro, con sus rótulos fuera de las flechas.
   // Si las dos son verticales, se separan 7 cm a cada lado del centro para que no se tapen.
   const pesoNormal = (c, P, N, k, normal, etqP) => [
-    flecha('P', normal ? c : mas(c, [-0.07, 0, 0]), [0, -1, 0], P * k, 'c-h', `P = ${N_(P)}`, { etq: etqP || [0, -0.18, 0] }),
-    flecha('N', normal ? c : mas(c, [0.07, 0, 0]), normal || [0, 1, 0], N * k, 'c-f', `N = ${N_(N)}`, { etq: normal ? mas([0, 0, 0], normal, 0.22) : [0, 0.18, 0] }),
+    flecha('P', normal ? c : mas(c, [-0.07, 0, 0]), [0, -1, 0], P * k, 'c-h', `P = ${N_(P)}`, { etq: etqP || [0.35, -0.3, 0] }),
+    flecha('N', normal ? c : mas(c, [0.07, 0, 0]), normal || [0, 1, 0], N * k, 'c-f', `N = ${N_(N)}`, { etq: normal ? mas([0, 0, 0], normal, 0.22) : [-0.5, 0.1, 0] }),   // a la izquierda: v y a van a la derecha
   ];
   const nombreRoce = r => (r.tipoRoce === 'estatico' ? 'fₛ' : 'fₖ');
 
@@ -65,13 +65,13 @@
     const mv = mruv(r.a, 0, val.t, null), x = -2.1 + s / 2 + mv.x, c = [x, s / 2, 0];
     const f_ = Math.abs(r.roce), neta = F_JALON - f_;
     const flechas = pesoNormal(c, r.P, r.N, k).concat([
-      flecha('F', [x + s / 2, 0.22, 0], [1, 0, 0], F_JALON * k, 'c-o', `F = ${N_(F_JALON)}`, { etq: [0.15, 0.22, 0] }),
-      flecha('f', [x, 0.02, s / 2 + 0.04], [-1, 0, 0], f_ * k, 'c-i', `${nombreRoce(r)} = ${N_(f_)}`, { etq: [-0.1, 0.08, 0.4] }),
+      flecha('F', [x + s / 2, 0.22, 0], [1, 0, 0], F_JALON * k, 'c-o', `F = ${N_(F_JALON)}`, { etq: [0.35, 0.05, 0] }),
+      flecha('f', [x, 0.02, s / 2 + 0.04], [-1, 0, 0], f_ * k, 'c-i', `${nombreRoce(r)} = ${N_(f_)}`, { etq: [-0.55, -0.05, 0.4] }),
     ]);
     return {
       cuerpo: { tipo: 'cajon', en: c, giro: 0, tam: [s, s, s] }, cuerda: [[x + s / 2, 0.22, 0], [2.33, 0.22, 0]],
       flechas, dirMov: [1, 0, 0], a: r.a, v: mv.v, x: mv.x, neta, masa: val.m, quieto: r.sentido === 'quieto',
-      fuerzas: { P: r.P, N: r.N, F: F_JALON, f: f_ }, tipoRoce: r.tipoRoce, sobre: [x + s / 2 + 0.15, s + 0.3, 0],
+      fuerzas: { P: r.P, N: r.N, F: F_JALON, f: f_ }, tipoRoce: r.tipoRoce, sobre: [x + s / 2 + 0.4, s + 0.3, 0],
       alt: `Un cajón de ${val.m} kg jalado con ${F_JALON} N por un piso con μ = ${f(val.mu, 1)}: `
         + (r.sentido === 'quieto' ? `no se mueve, el rozamiento estático iguala los ${F_JALON} N.` : `${f_ > 0 ? `el rozamiento le quita ${N_(f_)}, ` : 'sin rozamiento, '}sobran ${N_(neta)} y acelera a ${A_(r.a)}.`),
     };
@@ -129,7 +129,7 @@
     const f_ = Math.abs(r.roce), P2 = M_BALDE * G;
     const flechas = pesoNormal(c, r.P1, r.N, k).concat([
       flecha('T', [x + s / 2, CUERDA_Y, 0], [1, 0, 0], r.T * k, 'c-o', `T = ${N_(r.T)}`, { etq: [0.05, 0.22, 0] }),
-      flecha('f', [x, MESA + 0.02, s / 2 + 0.04], [-1, 0, 0], f_ * k, 'c-i', `${nombreRoce(r)} = ${N_(f_)}`, { etq: [-0.1, 0.08, 0.35] }),
+      flecha('f', [x, MESA + 0.02, s / 2 + 0.04], [-1, 0, 0], f_ * k, 'c-i', `${nombreRoce(r)} = ${N_(f_)}`, { etq: [-0.45, 0.08, 0.35] }),
       flecha('P2', b, [0, -1, 0], P2 * k, 'c-h', `P = ${N_(P2)}`, { etq: [0, -0.18, 0] }),
       flecha('T2', [bx, asa, 0], [0, 1, 0], r.T * k, 'c-o', null),
     ]);
@@ -137,7 +137,7 @@
       cuerpo: { tipo: 'cajon', en: c, giro: 0, tam: [s, s, s] }, balde: b,
       cuerda: [[x + s / 2, CUERDA_Y, 0], [POLEA[0], CUERDA_Y, 0], [POLEA[0] + RP * 0.71, POLEA[1] + RP * 0.71, 0], [bx, POLEA[1], 0], [bx, asa, 0]],
       flechas, dirMov: [1, 0, 0], dirMov2: [0, -1, 0], a: r.a, v: mv.v, x: mv.x, neta: P2 - f_, masa: val.m + M_BALDE,
-      quieto: r.sentido === 'quieto', fuerzas: { P: r.P1, N: r.N, T: r.T, f: f_, P2 }, tipoRoce: r.tipoRoce, sobre: [x + s / 2 + 0.15, MESA + s + 0.3, 0],
+      quieto: r.sentido === 'quieto', fuerzas: { P: r.P1, N: r.N, T: r.T, f: f_, P2 }, tipoRoce: r.tipoRoce, sobre: [x + s / 2 + 0.4, MESA + s + 0.3, 0],
       alt: `Un cajón de ${val.m} kg en una mesa con μ = ${f(val.mu, 1)}, unido a un balde de ${M_BALDE} kg que cuelga de una polea: `
         + (r.sentido === 'quieto' ? `no se mueven, el rozamiento estático iguala los ${N_(P2)} del balde.` : `los dos aceleran a ${A_(r.a)} y la cuerda jala con ${N_(r.T)}.`),
     };
@@ -156,7 +156,7 @@
     return {
       cuerpo: { tipo: 'piedra', en: c, giro: 0, tam: [R * 2, alto, R * 2] }, flechas, dirMov: [1, 0, 0],
       a, v: mv.v, x: mv.x, neta: f_ > 0 ? -f_ : 0, masa: val.m, quieto: mv.quieto, dParada, tParada: r.tParada,
-      fuerzas: { P: r.P, N: r.N, f: f_ }, sobre: [x + R + 0.15, alto + 0.35, 0],
+      fuerzas: { P: r.P, N: r.N, f: f_ }, sobre: [x + R + 0.45, alto + 0.25, 0],
       alt: `Una piedra de curling de ${val.m} kg lanzada a ${V0_FRENA} m/s por un piso con μ = ${f(val.mu, 1)}: `
         + (dParada === null ? 'sin rozamiento no frena y sigue igual de rápido.' : `frena con ${A_(r.a)} y se detiene después de recorrer ${f(dParada)} m.`),
     };
@@ -178,8 +178,10 @@
     // balde. En el ascensor van al lado de la cabina, una junto a otra.
     const dir = r.dirMov, sobre = r.sobre, vertical = Math.abs(dir[1]) > 0.99;
     r.flechas.push(flecha('v', sobre, dir, r.v * K_V, 'tinta', 'v', { grosor: 0.7, etq: vertical ? [0.18, 0, 0] : [0.12, 0, 0] }));
-    r.flechas.push(flecha('a', mas(sobre, vertical ? [0.45, 0, 0] : [0, 0.32, 0]), dir, r.a * K_A, 'tinta', 'a', { punteada: true, grosor: 0.7, etq: vertical ? [0.18, 0, 0] : [0.12, 0, 0] }));
-    if (r.dirMov2) r.flechas.push(flecha('a2', [r.balde[0] + 0.42, r.balde[1] + 0.15, 0], r.dirMov2, r.a * K_A, 'tinta', 'a', { punteada: true, grosor: 0.7, etq: [0.15, 0, 0] }));
+    // Si frena (a contra el movimiento), la flecha de a arranca adelante y vuelve hacia el cuerpo: su rótulo no cae sobre N.
+    const baseA = mas(sobre, vertical ? [0.45, 0, 0] : [0, 0.5, 0]), atras = !vertical && r.a < 0;
+    r.flechas.push(flecha('a', atras ? mas(baseA, dir, -r.a * K_A) : baseA, dir, r.a * K_A, 'tinta', 'a', { punteada: true, grosor: 0.7, etq: vertical ? [0.18, 0, 0] : atras ? [0, 0.2, 0] : [0.12, 0, 0] }));
+    if (r.dirMov2) r.flechas.push(flecha('a2', [r.balde[0] + 0.6, r.balde[1] + 0.15, 0], r.dirMov2, r.a * K_A, 'tinta', 'a', { punteada: true, grosor: 0.7, etq: [0.15, 0, 0] }));
     const datos = {
       escena: caso, caso, vista: VISTA[caso], distancia: DIST[caso], centro: CENTRO[caso], aspero: val.mu,
       cuerpo: r.cuerpo, cuerda: r.cuerda || null, cabina: r.cabina === undefined ? null : r.cabina, balde: r.balde || null,
