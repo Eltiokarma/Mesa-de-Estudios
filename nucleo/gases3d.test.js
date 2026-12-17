@@ -76,7 +76,7 @@ test('una partícula cada 0,01 mol, siempre dentro del cilindro y bajo el émbol
       assert.ok(p.pos[1] >= G.R_AT - 1e-9 && p.pos[1] <= d.alto - G.R_AT + 1e-9, 'se sale por arriba o por abajo');
       assert.ok(p.choque >= 0 && p.choque <= 1 && p.escala > 0 && p.escala <= 1);
     }
-    cerca(d.alto, d.V * G.KH);
+    cerca(d.alto, d.V * G.kh(caso));
   }
 });
 
@@ -139,4 +139,23 @@ test('colores: las partículas se separan de las variables que salen con ellas (
   for (const v of Object.keys(V)) assert.ok(par('N', v) >= 20, `N contra ${v}`);
   for (const v of ['c-o', 'c-i', 'c-f']) assert.ok(par('He', v) >= 20, `He contra ${v}`);
   assert.ok(E.distancia('N', 'He') >= 20);
+});
+
+test('antes y después: el estado del inicio queda para comparar (émbolo, aguja y termómetro)', () => {
+  const d = G.escena(Object.assign({ caso: 'boyle', t: 6 }, BASE)), d0 = G.escena(Object.assign({ caso: 'boyle', t: 0 }, BASE));
+  cerca(d.inicio.alto, d0.alto); cerca(d.inicio.alto, 2 * d.alto);             // Boyle: el émbolo bajó a la mitad
+  cerca(d.inicio.angulo, d0.manometro.angulo); cerca(d.inicio.termometro, d0.termometro);
+});
+
+test('huella: termina donde está la molécula y es más larga cuanto más caliente (o más liviano)', () => {
+  const largo = r => r.puntos.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - r.puntos[i][0], p[1] - r.puntos[i][1], p[2] - r.puntos[i][2]), 0);
+  const fria = G.escena({ caso: 'gay', n: 0.2, V: 4, T: 200, t: 2 }), caliente = G.escena({ caso: 'gay', n: 0.2, V: 4, T: 500, t: 2 });
+  assert.deepEqual(fria.rastros[0].puntos[fria.rastros[0].puntos.length - 1], fria.particulas[0].pos);
+  assert.equal(fria.rastros[0].puntos.length, G.RASTRO.pasos + 1);
+  // La huella sigue el camino de rebotes: su largo crece con la rapidez (aquí, √(500/200) ≈ 1,58 veces; el vertical se
+  // dobla en el émbolo, así que se pide «más largo», no la razón exacta).
+  assert.ok(largo(caliente.rastros[0]) > 1.3 * largo(fria.rastros[0]));
+  const he = G.escena(Object.assign({ caso: 'dalton', t: 6 }, BASE));
+  assert.equal(he.rastros.length, 2);
+  assert.ok(largo(he.rastros[1]) > 1.8 * largo(he.rastros[0]));
 });

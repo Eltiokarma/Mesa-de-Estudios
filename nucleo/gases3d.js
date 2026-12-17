@@ -20,7 +20,8 @@
  *     Devuelve { caso, s, n, V, T, P, n0, V0, T0, P0, gases: [{ gas, n, P }], razon: { P, V, T } }.
  *
  *   escena(valores) → datos de la pieza: lo de estado más { alto (altura del gas en u), particulas, manometro, calor,
- *            termometro, alt }. Cada partícula: { gas, pos: [x, y, z], giro (rad), escala (0..1), choque (0..1) }.
+ *            termometro, inicio: { alto, angulo, termometro } (el estado de t = 0, para el antes y después),
+ *            rastros: [{ gas, puntos }] (huella de la primera molécula de cada gas en los últimos 0,84 s), alt }. Cada partícula: { gas, pos: [x, y, z], giro (rad), escala (0..1), choque (0..1) }.
  *
  * Partículas (modelo, no a escala): una cada 0,01 mol. Se mueven en línea recta y rebotan en las paredes, sin chocar
  * entre sí: en el plano del piso siguen un billar circular (cuerdas iguales, cada rebote gira la cuerda en 2β) y en la
@@ -43,9 +44,14 @@
     general: 'Se calienta y se aprieta', dalton: 'Entra helio' };
   const PERIODO = 12;                 // s: ida y vuelta del proceso
   const POR_PARTICULA = 0.01;         // mol por partícula
-  const RADIO = 1;                    // radio interior del cilindro (u de la escena)
-  const KH = 0.3;                     // u de altura por litro: 12 L llenan 3,6 u
-  const R_AT = 0.075;                 // radio de un átomo dibujado (N y He)
+  const RADIO = 0.85;                 // radio interior del cilindro (u de la escena)
+  // u de altura por litro. Con el émbolo libre (charles) el gas llega al doble del inicio: ahí cada litro mide la mitad,
+  // para que el cilindro sea el mismo y el gas no quede como una capa delgada en los otros casos. Dentro de un caso, la
+  // altura es proporcional al volumen (la regla turquesa lo muestra); el número va siempre en el rótulo.
+  const KH = { boyle: 0.6, charles: 0.3, gay: 0.6, general: 0.6, dalton: 0.6 };
+  const kh = caso => KH[caso];
+  const R_AT = 0.1;                   // radio de un átomo dibujado (N y He)
+  const RASTRO = { pasos: 14, dt: 0.06 };   // huella de una molécula: dónde estuvo en los últimos 0,84 s
   const HREF = 2;                     // altura de referencia para el vaivén vertical (u)
   const ESCALAS = [1, 2, 3, 5, 10, 20, 30, 50];   // fondo de escala del manómetro, atm
   const TMAX = 1000;                  // K: tope del termómetro
@@ -119,8 +125,34 @@
   const cerca = (fr, largo) => { const m = Math.min(fr, 1 - fr) * largo; return Math.max(0, 1 - m / BORDE); };
 
   function escena(v) {
-    const e = estado(v);
-    const alto = e.V * KH, ri = RADIO - R_AT * 1.9, hy = Math.max(0.01, alto - 2 * R_AT * 1.9);
+    const e = estado(v), d = ubicar(e);
+    // Antes y después: dónde estaba el émbolo, la aguja y el termómetro al empezar (t = 0), para comparar a la vista.
+    const e0 = estado(Object.assign({}, v, { t: 0 }));
+    // Huella de la primera molécula de cada gas: sus posiciones en los instantes anteriores (más larga si va más rápido).
+    const rastros = [];
+    for (const gas of e.caso === 'dalton' ? ['N2', 'He'] : ['N2']) {
+      const puntos = [];
+      if (gas === 'He' && !(e.gases[1].n > 0)) continue;
+      for (let i = RASTRO.pasos; i >= 0; i--) {
+        const ti = Math.max(0, e.t - i * RASTRO.dt);
+        if (gas === 'He' && estado(Object.assign({}, v, { t: ti })).gases[1].n < POR_PARTICULA) continue;
+        const p = ubicar(estado(Object.assign({}, v, { t: ti })), gas, 1).particulas;
+        if (p.length) puntos.push(p[0].pos);
+      }
+      rastros.push({ gas, puntos });
+    }
+    const pmax = presionMaxima(v), fondo = escalaManometro(pmax);
+    const ang = P => -135 + 270 * Math.min(1, P / fondo);
+    const manometro = { fondo, fraccion: Math.min(1, e.P / fondo), angulo: ang(e.P) };
+    const calor = e.caso === 'dalton' ? 0 : Math.max(0, Math.min(1, (e.T - 150) / (TMAX - 150)));
+    const termometro = Math.max(0, Math.min(1, e.T / TMAX));
+    const inicio = { alto: e0.V * kh(e.caso), angulo: ang(e0.P), termometro: Math.max(0, Math.min(1, e0.T / TMAX)) };
+    return Object.assign({}, e, { alto: d.alto, radio: RADIO, radioAtomo: R_AT, particulas: d.particulas, manometro, calor, termometro, inicio, rastros, alt: alt(e, fondo) });
+  }
+
+  // Las moléculas del instante del estado e (todas, o solo las primeras `cuantas` de un gas).
+  function ubicar(e, soloGas, cuantas) {
+    const alto = e.V * kh(e.caso), ri = RADIO - R_AT * 1.9, hy = Math.max(0.01, alto - 2 * R_AT * 1.9);
     const particulas = [];
     const poner = (gas, k, D, escala) => {
       const sd = semilla(gas, k), L = sd.f * D;
@@ -130,22 +162,19 @@
       const choque = Math.max(cerca(b.fr, b.c), cerca(fy, hy));
       particulas.push({ gas, pos: [b.x, y, b.z], giro: sd.g0 + L * sd.gv, escala, choque: Math.round(choque * 1000) / 1000 });
     };
+    const tope = (gas, N) => (soloGas === undefined ? N : soloGas === gas ? Math.min(N, cuantas) : 0);
     const DN = recorrido(e, 'N2');
-    for (let k = 0; k < ent(e.n0); k++) poner('N2', k, DN, 1);
+    for (let k = 0; k < tope('N2', ent(e.n0)); k++) poner('N2', k, DN, 1);
     if (e.caso === 'dalton') {
       const DH = recorrido(e, 'He'), N = ent(e.n0), visibles = ent(e.gases[1].n);
-      for (let k = 0; k < visibles; k++) {
+      for (let k = 0; k < tope('He', visibles); k++) {
         // Aparece cuando la fase pasa (k + 1)/N y se va al cruzarla de vuelta: crece y se encoge en CRECE s.
         const on = tDeFase((k + 1) / N - 1e-9), off = PERIODO - on;
         const esc = Math.max(0, Math.min(1, Math.min(e.t - on, off - e.t) / CRECE));
         poner('He', k, DH, Math.round(Math.max(0.15, esc) * 1000) / 1000);
       }
     }
-    const pmax = presionMaxima(v), fondo = escalaManometro(pmax);
-    const manometro = { fondo, fraccion: Math.min(1, e.P / fondo), angulo: -135 + 270 * Math.min(1, e.P / fondo) };
-    const calor = e.caso === 'dalton' ? 0 : Math.max(0, Math.min(1, (e.T - 150) / (TMAX - 150)));
-    const termometro = Math.max(0, Math.min(1, e.T / TMAX));
-    return Object.assign({}, e, { alto, radio: RADIO, radioAtomo: R_AT, particulas, manometro, calor, termometro, alt: alt(e, fondo) });
+    return { alto, particulas };
   }
 
   const f = (x, d = 2) => (Math.round(x * 10 ** d) / 10 ** d).toFixed(d).replace('.', ',');
@@ -157,6 +186,6 @@
     return `${base}${gas}. El manómetro va de 0 a ${fondo} atm.`;
   }
 
-  return { CASOS, NOMBRES, PERIODO, POR_PARTICULA, RADIO, KH, R_AT, TMAX, fase, tDeFase, estado, escena, presionMaxima,
+  return { CASOS, NOMBRES, PERIODO, POR_PARTICULA, RADIO, KH, kh, R_AT, RASTRO, TMAX, fase, tDeFase, estado, escena, presionMaxima,
     escalaManometro, rapidez, recorrido, billar, vaiven, semilla };
 });
