@@ -14,6 +14,8 @@
  *   5 `kirchhoff` «Las reglas de Kirchhoff» ............ un nudo de tres cables y una linterna con una pila al revés.
  *   6 `potencia-joule` «Potencia y efecto Joule» ....... dos focos con su placa y un hervidor.
  * Objetos y esquemas: pieza fis-electrico (nucleo/kit/piezas/fis-electrico.js), dibujos de prueba (data-prueba).
+ * Laboratorio: la mesa 3D «El tablero de los focos» (fis-tablero-3d, nucleo/circuitos3d.js con el motor de
+ *   plantillas/circuitos-cc; Mesa 6, 17 dic 2026) va primera; después, «Focos en serie o en paralelo».
  *
  * Letras (propuesta §5; campo `letras`): I la corriente; Q la carga que pasa (aviso en «Lee» 1: en Temperatura y calor,
  * Q era el calor); t el tiempo; V el voltaje entre dos puntos; ε la fem; R la resistencia (R_eq la equivalente, R_0 la
@@ -32,10 +34,13 @@
  *   son hipótesis de diseño (propuesta §4).
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
-  if (typeof module === 'object' && module.exports) module.exports = def;
+  const nodo = typeof module === 'object' && module.exports;
+  // nucleo/circuitos3d.js arma las escenas de la mesa 3D «El tablero de los focos» (Mesa 6) con el motor de circuitos;
+  // en la app llega por `requiere` (window.Circuitos3D, después de window.MotorCircuito).
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/circuitos3d.js')) : fabrica(root.Kit, root.Circuitos3D);
+  if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, C3) {
   'use strict';
   // Cuatro cifras van juntas (2000 W, como en los ejemplos escritos a mano); desde cinco, con espacio (18 000 C).
   const f = (n, d = 2) => Kit.formatear(n, d).replace(/^([−-]?\d)[\s\u00a0\u202f](\d{3})(?=,|$)/, '$1$2');
@@ -2372,7 +2377,61 @@
       ? FIG({ estilo: 'objeto', fuente, serie: Array.from({ length: val.n }, () => Object.assign(foco(), { rotulo: `${f(q.Vf)} V`, color: 'o' })), abajo: { tipo: 'A', lectura: `${f(q.I)} A` } })
       : FIG({ estilo: 'objeto', fuente: Object.assign(fuente, { corriente: `${f(q.I)} A` }), ramas: Array.from({ length: val.n }, () => Object.assign(foco(), { corriente: `${f(q.If)} A` })) }); };
   const labMismos = (g, val) => g.c === val.c && g.n === val.n && g.p === val.p;
+  // Mesa 3D «El tablero de los focos» (Mesa 6, 17 dic 2026; docs/3d.md §3, §6 y §7; pieza fis-tablero-3d): un tablero
+  // de circuitos sobre el banco del taller, con su portapilas, focos de 6 Ω, un amperímetro en el cable de vuelta y un
+  // voltímetro en el foco 1. Seis montajes: un foco, dos en serie, dos en paralelo, uno con dos en paralelo, las luces de
+  // Navidad (seis en serie) y una casa (tres en paralelo); se puede quemar el foco 1 o el 2. Todo número sale de
+  // nucleo/circuitos3d.js, que resuelve el circuito con MotorCircuito (plantillas/circuitos-cc/motor.js). t corre solo:
+  // las cargas avanzan, más rápido donde pasa más corriente.
+  const tab = val => C3.resolver(val);
+  const P_ = (val, n) => (tab(val).focos.find(x => x.n === n) || { P: 0 }).P;
+  const INI_T = { caso: 'serie', p: 4, q: 0, t: 0 };
+  const guardadoT = (val, gs) => gs.some(g => g.caso === val.caso && g.p === val.p && g.q === val.q);
+  const mesaTablero = {
+    id: 'tablero-focos', titulo: 'El tablero de los focos', pieza: 'fis-tablero-3d',
+    consigna: 'Elige un montaje, cuántas pilas y si se quema un foco. Las cargas corren más rápido donde pasa más corriente.',
+    controles: [
+      { id: 'caso', etiqueta: 'Montaje', opciones: C3.CASOS, inicio: 'serie' },
+      { id: 'p', etiqueta: 'Pilas de 1,5 V', color: 'c-o', min: 1, max: 4, paso: 1, inicio: 4, unidad: '', decimales: 0 },
+      { id: 'q', etiqueta: 'Foco quemado', opciones: C3.QUEMADOS, inicio: 0 },
+      { id: 't', etiqueta: 't', min: 0, max: C3.T_VUELTA, paso: 0.5, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 1, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: C3.escena(val).datos }),
+    lectura: val => {
+      const r = tab(val);
+      if (r.abierto) return [II, ' = 0 A: circuito abierto, ningún foco brilla'];
+      return [II, ` = ${f(r.I)} A · `, REQ, ` = ${f(r.Req)} Ω · `, sub(PP, '1'), ` = ${f(P_(val, 1))} W`];
+    },
+    invitaciones: [
+      { texto: 'Guarda dos en serie y dos en paralelo, con las mismas pilas. ¿Cuáles brillan más?',
+        logrado: (val, gs) => (val.caso === 'serie' || val.caso === 'paralelo') && val.q === 0 && guardadoT(val, gs)
+          && gs.some(g => g.caso !== val.caso && (g.caso === 'serie' || g.caso === 'paralelo') && g.p === val.p && g.q === 0),
+        bien: 'En paralelo, cada foco recibe toda la pila: da cuatro veces más que en serie.',
+        testigo: [INI_T, Object.assign({}, INI_T, { caso: 'paralelo' })] },
+      { texto: 'Quema un foco de las luces de Navidad y mira las cargas.',
+        logrado: val => val.caso === 'navidad' && val.q > 0,
+        bien: 'Es un solo camino: si se corta en un foco, la corriente se para en todos.',
+        pista: 'Elige «Luces de Navidad» y después un foco quemado.',
+        testigo: [Object.assign({}, INI_T, { caso: 'navidad', q: 2 })] },
+      { texto: 'En la casa, quema un foco y logra que salgan 2 A de la pila.',
+        logrado: val => val.caso === 'casa' && val.q > 0 && Math.abs(tab(val).I - 2) < 1e-9,
+        bien: 'Los otros dos cuartos siguen igual: cada uno tiene su propio camino.',
+        pista: 'Con todas las pilas, cada foco de la casa lleva 1 A.',
+        testigo: [Object.assign({}, INI_T, { caso: 'casa', q: 1 })] },
+      { texto: 'En «Uno y dos en paralelo», quema el foco 2. ¿Cómo cambia el 3?',
+        logrado: val => val.caso === 'mixto' && val.q === 2,
+        bien: 'Brilla más: queda en serie con el 1 y recibe la mitad de la pila.',
+        pista: 'Antes de quemarlo, mira cuánto vale P₃ en el rótulo.',
+        testigo: [Object.assign({}, INI_T, { caso: 'mixto', q: 2 })] },
+      { texto: 'Logra que salgan 3 A de la pila: las cargas más rápidas.',
+        logrado: val => Math.abs(tab(val).I - 3) < 1e-9,
+        bien: 'Tres caminos de 6 Ω con 6 V: 1 A por cada uno.',
+        pista: 'Más caminos en paralelo, más corriente.',
+        testigo: [Object.assign({}, INI_T, { caso: 'casa' })] },
+    ],
+  };
   const LABORATORIO = [
+    mesaTablero,
     {
       id: 'focos-libres', titulo: 'Focos en serie o en paralelo', pieza: 'fis-electrico',
       consigna: 'Focos iguales de 6 Ω y pilas de 1,5 V. Elige cómo conectarlos, cuántos focos y cuántas pilas.',
@@ -2405,7 +2464,7 @@
     calidad: 2,
     estado: 'completa',
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/fis-electrico.js'],
+    requiere: ['/nucleo/kit/piezas/fis-electrico.js', '/plantillas/circuitos-cc/motor.js', '/nucleo/circuitos3d.js', '/nucleo/kit/piezas/fis-tablero-3d.js'],
     glosario: GLOSARIO,
     historia: {
       texto: 'En 1800, Alessandro Volta apiló discos de cobre y de zinc separados por cartón mojado en agua con sal: la primera pila. Por primera vez había una corriente que duraba, y no solo una chispa. Con ella, Georg Ohm midió en 1827 cómo cambia la corriente con el largo del alambre, y Gustav Kirchhoff, a los 21 años, escribió en 1845 las reglas de los circuitos.',
@@ -2414,6 +2473,6 @@
     },
     ideas: IDEAS,
     laboratorio: LABORATORIO,
-    laboratorioIdeas: { 'focos-libres': ['serie-paralelo', 'potencia-joule'] },
+    laboratorioIdeas: { 'tablero-focos': ['serie-paralelo', 'potencia-joule'], 'focos-libres': ['serie-paralelo', 'potencia-joule'] },
   };
 });

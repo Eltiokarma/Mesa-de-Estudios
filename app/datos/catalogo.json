@@ -1018,7 +1018,10 @@
      "teoria": {
       "archivo": "/contenido/teoria/fisica/corriente-y-circuitos.js",
       "requiere": [
-       "/nucleo/kit/piezas/fis-electrico.js"
+       "/nucleo/kit/piezas/fis-electrico.js",
+       "/plantillas/circuitos-cc/motor.js",
+       "/nucleo/circuitos3d.js",
+       "/nucleo/kit/piezas/fis-tablero-3d.js"
       ],
       "ideas": 6,
       "titulos": {
