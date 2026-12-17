@@ -47,7 +47,7 @@ test('las seis ideas en el orden aprobado, con los id que guardan el avance', ()
   }
   assert.deepEqual(def.ideas.map(i => i.id), ['nucleo-identidad', 'modelos-atomicos', 'numeros-cuanticos', 'configuracion-electronica', 'configuracion-iones', 'desapareados-isoelectronicos']);
   assert.deepEqual(def.ideas.map(i => i.titulo), ['Partículas, isótopos e iones', 'Modelos atómicos', 'Niveles, subniveles y orbitales', 'Configuración electrónica', 'Configuración de los iones', 'Hund y el último electrón']);
-  assert.deepEqual(def.laboratorioIdeas, { 'nube-orbital': ['numeros-cuanticos'], 'arma-ion': ['nucleo-identidad'], 'cajas-ion': ['configuracion-iones', 'desapareados-isoelectronicos'] });
+  assert.deepEqual(def.laboratorioIdeas, { 'atomo-dentro': ['configuracion-electronica', 'configuracion-iones', 'desapareados-isoelectronicos'], 'nube-orbital': ['numeros-cuanticos'], 'arma-ion': ['nucleo-identidad'], 'cajas-ion': ['configuracion-iones', 'desapareados-isoelectronicos'] });
   assert.equal(def.calidad, 2);
 });
 
