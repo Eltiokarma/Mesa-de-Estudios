@@ -15,8 +15,9 @@
  *                            bisagra { en } · caballete { x, alto } · cable { de, a, grueso? } · tabla { de, a, material,
  *                            grueso, ancho } · viga { de, a, material } · asa { en, nx, ny } · carrito { en }
  *                            balde { en } · semaforo { en } · escalera { de, a, peldanos }
- *                            persona { pie, alto, polo: 'celeste' | 'mostaza' | 'mameluco', mira, sentado?, gorra?, balde? }
- *   flechas: [{ id, de, a, color, rotulo, fantasma? }]   rotulo: «N_A 120 N» (lo que sigue a «_» va como subíndice)
+ *                            persona { pie, alto, polo: 'celeste' | 'mostaza' | 'obrero' | 'pintor', mira, sentado?, gorra?, casco?, balde? }
+ *   flechas: [{ id, de, a, color, rotulo, fantasma?, lugar? }]   rotulo: «N_A 120 N» (lo que sigue a «_» va como subíndice);
+ *            lugar del rótulo: 'arriba' | 'abajo' | 'izq' (por defecto, pasando la punta, o al costado si apunta abajo)
  *   arcos:   [{ centro, r, sentido: 1 | −1, parte (de 0 a 1 de vuelta), rotulo }]
  *   rotulos: [{ en, texto, color? }], alt
  * }
@@ -40,7 +41,7 @@
     arena: '#e6d3a3', borde: '#a8875c', pasto: '#9dbb6e', amarillo: '#e2b227', madera: '#b98650', pino: '#d8b47c',
     cemento: '#c3bdb2', loseta: '#ddd2bf', junta: '#b9ad98', yeso: '#efe7da', zocalo: '#b9ad9c', pintura: '#f0e3a6',
     aluminio: '#bcc5ce', galvanizado: '#a3afb9', mezcla: '#8e8b84', piel: '#c99572', pelo: '#2d231e', jean: '#3f5876',
-    celeste: '#5f9fd6', mostaza: '#d9a52e', mameluco: '#eeeae0', gorra: '#e8e1cf',
+    celeste: '#5f9fd6', mostaza: '#d9a52e', obrero: '#2f5d8a', pintor: '#86a3bf', gorra: '#f4f1ea', casco: '#e9b824', pintado: '#f3e6b0',
   };
   const vistaDe = d => d.vista || { giro: -20, inclinacion: 12 };
   const lista = x => (Array.isArray(x) ? x : []);
@@ -62,7 +63,7 @@
   // Puntos de un arco de torque (en el plano de las fuerzas, un poco adelante): empieza arriba y avanza según el sentido.
   function arcoPts(a, n = 16) {
     const out = [], ang = 2 * Math.PI * Math.max(0, a.parte);
-    for (let i = 0; i <= n; i++) { const t = rad(90) + a.sentido * ang * i / n; out.push([a.centro[0] + a.r * Math.cos(t), a.centro[1] + a.r * Math.sin(t), (a.centro[2] || 0) + 0.45]); }
+    for (let i = 0; i <= n; i++) { const t = rad(90) + a.sentido * ang * i / n; out.push([a.centro[0] + a.r * Math.cos(t), a.centro[1] + a.r * Math.sin(t), (a.centro[2] || 0)]); }
     return out;
   }
 
@@ -97,7 +98,8 @@
       if (a.parte <= 0.005) continue;
       const ps = arcoPts(a).map(p2);
       partes.push(`<polyline class="kit-arco" points="${ps.map(p => `${n(p[0])},${n(p[1])}`).join(' ')}" fill="none" stroke="currentColor" stroke-width="2"/>`);
-      const e = ps[ps.length - 1]; partes.push(`<text x="${n(e[0] + 4)}" y="${n(e[1] - 4)}" fill="currentColor" font-size="11" font-weight="700">${esc(a.rotulo)}</text>`);
+      if (!a.rotulo) continue;
+      const e = p2([a.centro[0], a.centro[1] + a.r + 0.36, a.centro[2] || 0]); partes.push(`<text text-anchor="middle" x="${n(e[0])}" y="${n(e[1])}" fill="currentColor" font-size="11" font-weight="700">${esc(a.rotulo)}</text>`);
     }
     for (const f of lista(d.flechas)) {
       if (largo(f) < 1e-6) continue;
@@ -125,7 +127,7 @@
     plano: d => dibujar(d),
     vista: d => vistaDe(d),
     clave: d => JSON.stringify([d.caso || '', d.vista || null]),
-    distancia: d => d.distancia || 8, distMin: 4, distMax: 14,
+    distancia: d => d.distancia || 8, distMin: 3, distMax: 14,
     construir(T, grupo, d, e, h) {
       const tinta = h.varCss('--ink', '#2d2340');
       const color = c => (c && VAR[c] ? h.varCss(`--${c}`, VAR[c]) : tinta);
@@ -163,8 +165,10 @@
             add(new T.LineSegments(g, new T.LineBasicMaterial({ color: new T.Color(OBJ.junta) })));
           }
         },
-        muro(c) { add(caja(c.x1 - c.x0, 1.3, 0.12, OBJ.yeso, [(c.x0 + c.x1) / 2, 0.65, -1.4])); add(caja(c.x1 - c.x0, 1.1, 0.12, OBJ.pintura, [(c.x0 + c.x1) / 2 - 0.6, 1.85, -1.4])).scale.x = 0.7; },
-        pared(c) { add(caja(0.24, c.alto, 3.2, OBJ.yeso, [c.x - 0.12, c.alto / 2, 0])); add(caja(0.27, 0.22, 3.2, OBJ.zocalo, [c.x - 0.12, 0.11, 0])); },
+        // La pared que el pintor está pintando: yeso, con la franja ya pintada a la izquierda.
+        muro(c) { add(caja(c.x1 - c.x0, 2.8, 0.12, OBJ.yeso, [(c.x0 + c.x1) / 2, 1.4, -1.5])); add(caja((c.x1 - c.x0) * 0.45, 2.8, 0.02, OBJ.pintado, [c.x0 + (c.x1 - c.x0) * 0.225, 1.4, -1.43])); },
+        // La pared llega hasta z = 0,35: las flechas y los arcos (en z = 0,5) quedan delante.
+        pared(c) { add(caja(0.24, c.alto, 1.95, OBJ.yeso, [c.x - 0.12, c.alto / 2, -0.625])); add(caja(0.27, 0.22, 1.95, OBJ.zocalo, [c.x - 0.12, 0.11, -0.625])); },
         poste(c) {
           add(caja(0.5, 0.3, 0.5, OBJ.concreto, [c.x, 0.15, 0]));
           const p = add(palo(0.09, OBJ.acero)); estirar(p, [c.x, 0.2, 0], [c.x, c.alto, 0]);
@@ -219,13 +223,13 @@
         },
         persona(c) {
           const g = add(new T.Group()), H = c.alto, sent = !!c.sentado, polo = OBJ[c.polo] || OBJ.mostaza;
-          const piernas = new T.Mesh(new T.BoxGeometry(sent ? 0.42 * H : 0.2 * H / 1.2, sent ? 0.12 * H : 0.46 * H, 0.2 * H / 1.2), mat(c.polo === 'mameluco' ? OBJ.mameluco : OBJ.jean));
+          const piernas = new T.Mesh(new T.BoxGeometry(sent ? 0.42 * H : 0.2 * H / 1.2, sent ? 0.12 * H : 0.46 * H, 0.2 * H / 1.2), mat(c.polo === 'obrero' || c.polo === 'pintor' ? polo : OBJ.jean));
           piernas.position.set(sent ? 0.17 * H * (c.mira || 1) : 0, sent ? 0.06 * H : 0.23 * H, 0); g.add(piernas);
           const base = sent ? 0.04 * H : 0.46 * H;
           const torso = new T.Mesh(new T.CylinderGeometry(0.13 * H / 1.2, 0.12 * H / 1.2, 0.34 * H, SEG), mat(polo)); torso.position.y = base + 0.17 * H; g.add(torso);
           for (const z of [-1, 1]) { const b = new T.Mesh(new T.BoxGeometry(0.06 * H, 0.3 * H, 0.06 * H), mat(polo)); b.position.set(0.03 * H * (c.mira || 1), base + 0.2 * H, z * 0.15 * H); b.rotation.z = (c.mira || 1) * 0.35; g.add(b); }
           const cabeza = new T.Mesh(new T.SphereGeometry(0.075 * H, SEG, SEG / 2), mat(OBJ.piel)); cabeza.position.y = base + 0.42 * H; g.add(cabeza);
-          const pelo = new T.Mesh(new T.SphereGeometry(0.08 * H, SEG, SEG / 2, 0, Math.PI * 2, 0, Math.PI / 2), mat(c.gorra ? OBJ.gorra : OBJ.pelo)); pelo.position.y = base + 0.43 * H; g.add(pelo);
+          const pelo = new T.Mesh(new T.SphereGeometry((c.casco ? 0.092 : 0.08) * H, SEG, SEG / 2, 0, Math.PI * 2, 0, Math.PI / 2), mat(c.casco ? OBJ.casco : c.gorra ? OBJ.gorra : OBJ.pelo)); pelo.position.y = base + 0.43 * H; g.add(pelo);
           if (c.balde) { const b = new T.Mesh(new T.CylinderGeometry(0.07 * H, 0.06 * H, 0.12 * H, SEG), mat(OBJ.pintura)); b.position.set(0.12 * H * (c.mira || 1), base + 0.05 * H, 0.2 * H); g.add(b); }
           g.userData.dice = sent ? 'Un niño sentado: su peso hace girar la tabla alrededor del eje.' : 'La persona: su peso empuja hacia abajo donde está parada.';
           tocables.push(g);
@@ -239,8 +243,8 @@
       // Flechas: asta y punta de largo 1, que se estiran en mover.
       for (const f of lista(d.flechas)) {
         const op = f.fantasma ? { transparent: true, opacity: 0.28, depthWrite: false } : undefined;
-        const asta = add(new T.Mesh(new T.CylinderGeometry(0.045, 0.045, 1, Math.max(8, SEG / 2)), mat(color(f.color), op)));
-        const punta = add(new T.Mesh(new T.ConeGeometry(0.12, 1, Math.max(8, SEG / 2)), mat(color(f.color), op)));
+        const asta = add(new T.Mesh(new T.CylinderGeometry(0.055, 0.055, 1, Math.max(8, SEG / 2)), mat(color(f.color), op)));
+        const punta = add(new T.Mesh(new T.ConeGeometry(0.14, 1, Math.max(8, SEG / 2)), mat(color(f.color), op)));
         const el = f.rotulo ? h.etiqueta(V(f.a), '', { color: f.color }) : null;
         vivos.flechas.push({ asta, punta, el });
       }
@@ -276,7 +280,11 @@
         r.asta.position.copy(de).add(fin).multiplyScalar(0.5); r.asta.quaternion.setFromUnitVectors(arriba, u); r.asta.scale.set(1, Math.max(1e-3, L - pu), 1);
         r.punta.position.copy(fin).addScaledVector(u, pu / 2); r.punta.quaternion.setFromUnitVectors(arriba, u); r.punta.scale.set(1, pu, 1);
         if (r.el) {
-          const fuera = [f.a[0] + u.x * 0.3, f.a[1] + u.y * 0.3 + (u.y < -0.5 ? -0.1 : 0), f.a[2] || 0];
+          // Hacia arriba u horizontal: pasando la punta. Hacia abajo: al costado de la flecha (abajo suele estar el piso).
+          // f.lugar lo elige la escena cuando hay rótulos cerca: 'arriba' o 'abajo' de la mitad, 'izq' a su izquierda.
+          const mx = (f.de[0] + f.a[0]) / 2, my = (f.de[1] + f.a[1]) / 2, z = f.a[2] || 0;
+          const fuera = f.lugar === 'arriba' ? [mx, my + 0.32, z] : f.lugar === 'abajo' ? [mx, my - 0.3, z] : f.lugar === 'izq' ? [mx - 0.62, my, z]
+            : u.y < -0.7 ? [f.a[0] + 0.62, my, z] : [f.a[0] + u.x * 0.32, f.a[1] + u.y * 0.3, z];
           h.moverEtiqueta(r.el, V(fuera));
           if (r.el._t !== f.rotulo) { r.el._t = f.rotulo; r.el.innerHTML = conSub(f.rotulo); }
         }
@@ -289,15 +297,15 @@
           r.cuerpo.geometry.dispose(); r.cuerpo.geometry = new T.TorusGeometry(a.r, 0.025, 6, Math.max(6, Math.round(32 * parte * 1.2)), 2 * Math.PI * parte);
           r.parte = parte;
         }
-        const ang = 2 * Math.PI * parte, z = (a.centro[2] || 0) + 0.45;
+        const ang = 2 * Math.PI * parte, z = a.centro[2] || 0;
         r.cuerpo.position.set(a.centro[0], a.centro[1], z);
         r.cuerpo.rotation.set(0, 0, a.sentido > 0 ? Math.PI / 2 : Math.PI / 2 - ang);
         const fin = Math.PI / 2 + a.sentido * ang, pf = [a.centro[0] + a.r * Math.cos(fin), a.centro[1] + a.r * Math.sin(fin), z];
         r.punta.position.set(...pf);
         r.punta.quaternion.setFromUnitVectors(arriba, new T.Vector3(-Math.sin(fin) * a.sentido, Math.cos(fin) * a.sentido, 0));
-        const et = [a.centro[0] + (a.r + 0.32) * Math.cos(fin), a.centro[1] + (a.r + 0.32) * Math.sin(fin), z];
-        h.moverEtiqueta(r.el, V(et), a.rotulo);
-        r.el.style.visibility = ve ? '' : 'hidden';
+        // El rótulo va sobre la balanza de arcos (uno solo, con los dos números; el otro arco lo trae vacío).
+        h.moverEtiqueta(r.el, V([a.centro[0], a.centro[1] + a.r + 0.36, z]), a.rotulo);
+        r.el.style.visibility = a.rotulo ? '' : 'hidden';
       });
       lista(d.rotulos).forEach((r, i) => { const el = q.rotulos[i]; if (!el) return; h.moverEtiqueta(el, V(r.en), r.texto); el.style.visibility = r.texto ? '' : 'hidden'; });
       // Cuando cambia el estado (queda en equilibrio, resbala, se voltea), lo que se mueve late una vez.

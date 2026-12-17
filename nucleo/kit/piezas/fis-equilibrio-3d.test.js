@@ -31,7 +31,7 @@ test('el respaldo dibuja cada flecha con su color: tensión naranja, peso carmí
 test('los arcos de torque dicen los números del motor', () => {
   const s = P.dibujar(E.escena({ caso: 'balancin', m: 40, x: 3.5 }).datos);
   assert.equal((s.match(/class="kit-arco"/g) || []).length, 2);
-  assert.match(s, /↺ 600 N·m/); assert.match(s, /↻ 600 N·m/);
+  assert.match(s, /↺ 600 · ↻ 600 N·m/);
 });
 
 test('el alt cuenta lo que calcula el motor', () => {
