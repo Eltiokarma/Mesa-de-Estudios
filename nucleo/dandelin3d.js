@@ -23,10 +23,12 @@
  *                                                                en la directriz (parábola)
  *         medidas: { PF1, PF2?, PD?, PA1, PA2?, suma?, dif? },
  *         barras: { izq: [{ alto, color }], der: [{ alto, color }] },  dos columnas que siempre igualan
- *         ecuacion, alto: { arriba, abajo }, escala }             la ecuación en el plano; alto del cono dibujado
+ *         ecuacion, alto: { arriba, abajo }, encuadre }           la ecuación en el plano; alto del cono dibujado;
+ *                                                                encuadre(caso): la caja que centra la pieza
  *   punto(esc, u, v)             punto del plano de esa escena
  *   enPlano(esc, p) → { u, v }   coordenadas de un punto del plano
  *   dentro(esc, p) → true/false  si el punto está dentro del cono (la mancha de luz sobre el plano)
+ *   margen(esc, p)               cuánto adentro del cono está (radio a su altura − distancia al eje; < 0 afuera)
  */
 (function (root, fabrica) {
   const api = fabrica();
@@ -37,7 +39,7 @@
   const GR = Math.PI / 180, T = 1e-9;
   const G = 65;                                   // generatriz con la horizontal: un cono angosto, como el haz de una lámpara
   // Alto de la hoja de arriba: la hipérbola corta las dos hojas y necesita más; en los demás casos basta que se vea doble.
-  const arribaDe = fi => (fi > G ? 2.2 : 1.4);
+  const arribaDe = fi => (fi > G ? 1.6 : 0.9);
   const D = { min: 0.6, max: 1.2 };
   const CASOS = [
     { id: 'circunferencia', texto: 'Circunferencia', fi: 0 },
@@ -64,13 +66,16 @@
   const enPlano = (esc, p) => ({ u: (p[0] - esc.plano.origen[0]) * esc.plano.U[0] + (p[1] - esc.plano.origen[1]) * esc.plano.U[1], v: p[2] });
   // Dentro del cono doble (radio |y| / tan G): x² + z² ≤ y² / tan² G.
   const dentro = (esc, p) => p[0] * p[0] + p[2] * p[2] <= p[1] * p[1] / (Math.tan(esc.g * GR) ** 2) + 1e-12;
+  // Cuánto adentro del cono está un punto: el radio del cono a su altura menos su distancia al eje (negativo, afuera).
+  const margen = (esc, p) => Math.abs(p[1]) / Math.tan(esc.g * GR) - Math.hypot(p[0], p[2]);
 
-  // Hoja de abajo que hace falta dibujar: que entren la esfera grande y la curva cerrada (con d máximo para que el
-  // encuadre del caso no cambie al mover d).
+  // Hoja de abajo que hace falta dibujar: que entre la esfera grande (con d máximo, para que el cono del caso no cambie
+  // al mover d). En las curvas abiertas, hasta donde se recortan (1,9 bajo el vértice).
+  const ABIERTA = 1.9;
   function abajoDe(fi, d) {
     const cg = Math.cos(G * GR), cf = Math.cos(fi * GR);
-    if (fi < G - T) { const c2 = -d * cf / (cf - cg), r2 = Math.abs(c2) * cg; return Math.max(2.4, r2 - c2 + 0.15); }
-    return 2.6;
+    if (fi < G - T) { const c2 = -d * cf / (cf - cg), r2 = Math.abs(c2) * cg; return r2 - c2 + 0.1; }
+    return ABIERTA;
   }
 
   function escena(o) {
@@ -110,7 +115,7 @@
     esc.e = tipo === 'parabola' ? 1 : P.c / P.a;
 
     // Directrices: el plano de cada circunferencia de contacto (y fijo) corta al plano del corte en u = (y + d)/sen φ.
-    const V = 3.2;
+    const V = 1;
     esc.directrices = tipo === 'circunferencia' ? [] : esc.esferas.map(s => {
       const u = (s.contacto.y + d) / sf;
       return { u, de: punto(esc, u, -V), a: punto(esc, u, V) };
@@ -134,7 +139,12 @@
       curva.push(Array.from({ length: N + 1 }, (_, k) => enUV(k / N)));
       curva.push(Array.from({ length: N + 1 }, (_, k) => { const w = (2 * k / N - 1) * sArriba; return [P.u0 + P.a * Math.cosh(w), P.b * Math.sinh(w)]; }));
     }
-    esc.curva = curva.map(tr => tr.filter(([u]) => vale(u)).map(([u, v]) => punto(esc, u, v)));
+    const enUVs = curva.map(tr => tr.filter(([u]) => vale(u)));
+    esc.curva = enUVs.map(tr => tr.map(([u, v]) => punto(esc, u, v)));
+    // La pizarra: lo justo alrededor de la curva (y de la directriz de la parábola), con un margen.
+    const us = enUVs.flat().map(x => x[0]).concat(tipo === 'parabola' ? [P.uv + P.p] : []), vs = enUVs.flat().map(x => Math.abs(x[1]));
+    const ancho = Math.max(...us) - Math.min(...us), m = 0.18 * Math.max(ancho, 2 * Math.max(...vs)) + 0.12;
+    const uMin = Math.min(...us) - m, uMax = Math.max(...us) + m, vMax = Math.max(...vs) + m;
 
     // P, sus contactos por la generatriz (la recta del vértice por P) y las distancias.
     const [uP, vP] = enUV(t);
@@ -162,18 +172,30 @@
     // El centro de la curva (para el rótulo de la ecuación).
     esc.centro = tipo === 'parabola' ? punto(esc, P.uv, 0) : punto(esc, P.u0, 0);
 
-    // El plano, recortado a la caja del cono: u entre las alturas −abajo − 0,2 y arriba + 0,2; v en ±V (o el radio).
-    const R = abajo / tg + 0.5;
-    let u0, u1;
-    if (sf < T) { u0 = -R; u1 = R; } else { u0 = Math.max(-R / Math.max(cf, 0.2), (d - abajo - 0.2) / sf); u1 = Math.min(R / Math.max(cf, 0.2) + 2, (arriba + 0.2 + d) / sf); }
-    const VV = Math.min(V, R);
-    esc.plano.u = [u0, u1]; esc.plano.v = [-VV, VV];
-    esc.plano.esquinas = [[u0, -VV], [u1, -VV], [u1, VV], [u0, VV]].map(([u, v]) => punto(esc, u, v));
-
-    // Escala del caso: todo el alto del cono dibujado en unas 4,6 unidades de la escena (fija para cada caso).
-    esc.escala = 4.6 / (arriba + abajo);
+    esc.plano.u = [uMin, uMax]; esc.plano.v = [-vMax, vMax];
+    esc.plano.esquinas = [[uMin, -vMax], [uMax, -vMax], [uMax, vMax], [uMin, vMax]].map(([u, v]) => punto(esc, u, v));
+    for (const dr of esc.directrices) { dr.de = punto(esc, dr.u, -vMax); dr.a = punto(esc, dr.u, vMax); }
+    if (!o.sinEncuadre) esc.encuadre = encuadre(caso.id);
     return esc;
   }
 
-  return { CASOS, G, D, escena, punto, enPlano, dentro, f };
+  // Encuadre de un caso (con d máximo, igual para todo t y todo d): la caja de lo que importa (esferas, curva, pizarra)
+  // y, a su derecha, las dos columnas con su alto máximo. La pieza centra y escala la escena con esto.
+  const cache = {};
+  function encuadre(id) {
+    if (cache[id]) return cache[id];
+    const ts = Array.from({ length: 41 }, (_, k) => k / 40), es = ts.map(t => escena({ caso: id, d: D.max, t, sinEncuadre: true })), e = es[0];
+    const xs = [], ys = [];
+    for (const s of e.esferas) { xs.push(s.centro[0] - s.r, s.centro[0] + s.r); ys.push(s.centro[1] - s.r, s.centro[1] + s.r); }
+    for (const p of [...e.curva.flat(), ...e.plano.esquinas]) { xs.push(p[0]); ys.push(p[1]); }
+    const alto = l => l.reduce((x, b) => x + b.alto, 0);
+    const barras = Math.max(...es.map(x => Math.max(alto(x.barras.izq), alto(x.barras.der))));
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(y0 + barras, Math.max(...ys));
+    // medio: media anchura de lo que importa; tam: el lado del cuadro que lo contiene con las columnas al costado.
+    const medio = (x1 - x0) / 2;
+    cache[id] = { x0, x1, y0, y1, base: y0, barras, medio, centro: [(x0 + x1) / 2, (y0 + y1) / 2, 0], tam: Math.max(2 * medio * 1.55, y1 - y0) };
+    return cache[id];
+  }
+
+  return { CASOS, G, D, escena, encuadre, punto, enPlano, dentro, margen, f };
 });

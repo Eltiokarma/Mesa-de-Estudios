@@ -38,7 +38,8 @@ test('la curva está en el cono y en el plano; P también', () => {
     const e = D.escena({ caso: c.id, d: 1, t: 0.4 });
     assert.ok(e.curva.length >= 1 && e.curva.every(tr => tr.length > 20), c.id);
     for (const tr of e.curva) for (const p of tr) { cerca(enCono(p), 0, 1e-9, `${c.id} cono`); cerca(enPlano(c.fi, 1, p), 0, 1e-9, `${c.id} plano`); }
-    cerca(enCono(e.P), 0, 1e-9, 'P en el cono'); cerca(enPlano(c.fi, 1, e.P), 0, 1e-9, 'P en el plano');
+    cerca(enCono(e.P), 0, 1e-9, 'P en el cono'); cerca(D.margen(e, e.P), 0, 1e-9, 'P en el borde de la luz');
+    assert.equal(D.dentro(e, [0, -1, 0]), true); assert.ok(D.margen(e, [0, -1, 0]) > 0); assert.ok(D.margen(e, [5, -1, 0]) < 0); cerca(enPlano(c.fi, 1, e.P), 0, 1e-9, 'P en el plano');
   }
   assert.equal(D.escena({ caso: 'hiperbola', d: 1, t: 0 }).curva.length, 2, 'la hipérbola tiene dos ramas');
 });
@@ -113,7 +114,7 @@ test('bajar el plano agranda la curva sin cambiar su forma (e fija, medidas prop
     const a = D.escena({ caso: c.id, d: 0.6, t }), b = D.escena({ caso: c.id, d: 1.2, t });
     cerca(a.e, b.e, 1e-12, c.id);
     cerca(b.medidas.PF1 / a.medidas.PF1, 2, 1e-9, `${c.id} PF₁ escala con d`);
-    assert.equal(a.escala, b.escala, 'el encuadre del caso no cambia con d');
+    assert.deepEqual(a.encuadre, b.encuadre, 'el encuadre del caso no cambia con d');
   }
 });
 
