@@ -118,12 +118,12 @@
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(rayos, 3));
       add(new T.LineSegments(g, new T.LineBasicMaterial({ color: new T.Color(OBJ.acero) })), u.rotor);
       // Horquilla y manubrio (quietos): la rueda gira dentro de ellos.
-      const corona = [-0.32, RS + 0.42, 0];
+      const corona = [-0.3, RS + 0.32, 0];
       barra([0, 0, 0.13], [corona[0], corona[1], 0.11], 0.035, OBJ.marco); barra([0, 0, -0.13], [corona[0], corona[1], -0.11], 0.035, OBJ.marco);
-      barra(corona, [-0.42, RS + 0.8, 0], 0.05, OBJ.marco);
-      barra([-0.42, RS + 0.8, -0.42], [-0.42, RS + 0.8, 0.42], 0.035, OBJ.aceroOscuro);
-      barra([-0.42, RS + 0.8, 0.3], [-0.42, RS + 0.8, 0.46], 0.05, OBJ.caucho); barra([-0.42, RS + 0.8, -0.46], [-0.42, RS + 0.8, -0.3], 0.05, OBJ.caucho);
-      barra([-0.42, RS + 0.8, 0], [-1.5, RS + 0.62, 0], 0.045, OBJ.marco);                      // tubo superior
+      barra(corona, [-0.42, RS + 0.58, 0], 0.05, OBJ.marco);
+      barra([-0.42, RS + 0.58, -0.42], [-0.42, RS + 0.58, 0.42], 0.035, OBJ.aceroOscuro);
+      barra([-0.42, RS + 0.58, 0.3], [-0.42, RS + 0.58, 0.46], 0.05, OBJ.caucho); barra([-0.42, RS + 0.58, -0.46], [-0.42, RS + 0.58, -0.3], 0.05, OBJ.caucho);
+      barra([-0.42, RS + 0.58, 0], [-1.5, RS + 0.42, 0], 0.045, OBJ.marco);                      // tubo superior
       barra(corona, [-1.5, -0.1, 0], 0.05, OBJ.marco);                                          // tubo inferior
       malla(new T.BoxGeometry(4.6, 0.04, 1.3), OBJ.vereda).position.set(-0.4, -RS - 0.095, 0);
       nombra(llanta, 'La llanta: todos sus puntos dan la vuelta en el mismo tiempo.');
@@ -160,15 +160,19 @@
       const caballo = (r, a, color) => {
         const c = new T.Group(); c.position.set(r * Math.cos(a), 0, -r * Math.sin(a)); c.rotation.y = a;
         malla(new T.CylinderGeometry(0.02, 0.02, 1.2, 8), OBJ.dorado, c).position.y = 0.6;
-        const cuerpo = malla(new T.CylinderGeometry(0.085, 0.085, 0.34, S), color, c); cuerpo.rotation.x = Math.PI / 2; cuerpo.position.y = 0.45;
-        const cab = malla(new T.BoxGeometry(0.09, 0.2, 0.11), color, c); cab.position.set(0, 0.58, -0.2); cab.rotation.x = -0.4;
+        // Caballito de feria: cuerpo ovalado, cuello y cabeza, patas al galope y cola (mira hacia donde avanza, −z).
+        const cuerpo = malla(new T.SphereGeometry(1, S, S / 2), color, c); cuerpo.scale.set(0.1, 0.11, 0.22); cuerpo.position.y = 0.45;
+        const cab = malla(new T.BoxGeometry(0.08, 0.24, 0.12), color, c); cab.position.set(0, 0.6, -0.2); cab.rotation.x = -0.5;
+        const pd = malla(new T.BoxGeometry(0.1, 0.22, 0.04), color, c); pd.position.set(0, 0.32, -0.14); pd.rotation.x = 0.6;
+        const pt = malla(new T.BoxGeometry(0.1, 0.22, 0.04), color, c); pt.position.set(0, 0.32, 0.15); pt.rotation.x = -0.6;
+        const cola = malla(new T.ConeGeometry(0.035, 0.16, 8), OBJ.maderaOscura, c); cola.position.set(0, 0.46, 0.25); cola.rotation.x = 2.2;
         add(c, u.rotor); return c;
       };
       for (let k = 0; k < 6; k++) caballo(0.86 * RS, Math.PI / 6 + k * Math.PI / 3, OBJ.blanco);
       u.punto = caballo(rS, 0, OBJ.amarillo); u.giraConRotor = true;
       nombra(u.punto.children[1], 'El caballito amarillo: su v⃗ apunta adonde va; su a⃗c, al centro.');
     } else if (d.objeto === 'honda') {
-      const pasto = malla(new T.CircleGeometry(3.6, S * 2), OBJ.pasto); pasto.rotation.x = -Math.PI / 2; pasto.position.y = -1.15;
+      const pasto = malla(new T.CircleGeometry(2.4, S * 2), OBJ.pasto); pasto.rotation.x = -Math.PI / 2; pasto.position.y = -1.15;
       const mano = malla(new T.SphereGeometry(0.14, S, S / 2), OBJ.piel); mano.scale.set(1, 0.85, 1.1);
       barra([0, -0.05, 0], [-0.35, -0.85, 0.55], 0.075, OBJ.piel);
       barra([-0.3, -0.75, 0.47], [-0.5, -1.1, 0.8], 0.1, OBJ.manga);
@@ -211,7 +215,10 @@
     const tinta = h.varCss('--ink', '#2d2340'), cv = c => h.varCss(`--${c}`, VAR[c]);
     const camino = []; for (let k = 0; k <= 64; k++) { const a = 2 * Math.PI * k / 64; camino.push(V(d.plano === 'vertical' ? [rS * Math.cos(a), 0, rS * Math.sin(a)] : [rS * Math.cos(a), rS * Math.sin(a), 0])); }
     if (d.objeto !== 'curva') linea(camino, tinta, true, { transparent: true, opacity: 0.55 });
-    u.arco = linea(d.arco.map(V), cv('c-f'));
+    // El arco de la vuelta que va: un tubo violeta (se ve mejor que una línea de un píxel); mover lo rehace (49 puntos).
+    u.arco = malla(new T.BufferGeometry(), cv('c-f'));
+    u.tubo = pts => (pts.length > 1 && pts[0].distanceTo(pts[pts.length - 1]) + pts[0].distanceTo(pts[1]) > 1e-4
+      ? new T.TubeGeometry(new T.CatmullRomCurve3(pts), 48, 0.028, 6, false) : new T.BufferGeometry());
     u.radio = linea([V([0, 0, 0]), V(d.punto)], tinta, true);
     u.recta = linea([V([0, 0, 0]), V([0.01, 0, 0])], tinta, true);
     const flecha = (f, c) => {
@@ -230,7 +237,7 @@
     punta.position.set(0.06, -ra, 0); punta.rotation.z = -Math.PI / 2;   // al final del arco, en el sentido del giro
     if (d.sentido < 0) w.scale.y = -1;
     if (d.plano === 'vertical') w.position.z = 0.42;
-    else { w.rotation.x = -Math.PI / 2; w.position.y = d.objeto === 'carrusel' ? 1.15 : d.objeto === 'honda' ? 0.3 : 0.9; }
+    else { w.rotation.x = -Math.PI / 2; w.position.y = d.objeto === 'carrusel' ? 1.95 : d.objeto === 'honda' ? 0.3 : 0.9; }
     add(w);
     u.ew = h.etiqueta(new T.Vector3(...(d.plano === 'vertical' ? [-ra - 0.1, ra + 0.1, 0.42] : [-ra - 0.15, w.position.y + 0.05, 0])), 'ω', { color: 'c-o', letra: true });
     grupo.userData.giro3d = u;
@@ -257,11 +264,14 @@
       else { pts.forEach((p, i) => at.setXYZ(i, p.x, p.y, p.z)); at.needsUpdate = true; }
       l.geometry.computeBoundingSphere(); if (l.material.isLineDashedMaterial) l.computeLineDistances();
     };
-    pon(u.arco, d.arco.map(V));
+    u.arco.geometry.dispose(); u.arco.geometry = u.tubo(d.arco.map(V));
     u.radio.visible = !d.suelta; if (!d.suelta) pon(u.radio, [V([0, 0, 0]), V(d.punto)]);
     u.recta.visible = !!d.recta; if (d.recta) pon(u.recta, d.recta.map(V));
     const arriba = new T.Vector3(0, 1, 0);
-    const mover = (q, f, el) => {
+    // v se rotula pasada su punta; a_c, junto a su mitad y hacia adelante (del lado de v); r, a media distancia y hacia
+    // atrás: así los tres rótulos quedan en lados distintos y no se pisan.
+    const dv = V(d.v.a).sub(V(d.v.de)), adelante = dv.lengthSq() > 1e-9 ? dv.normalize() : new T.Vector3();
+    const mover = (q, f, el, junto) => {
       const de = V(f.de), a = V(f.a), v = a.clone().sub(de), largo = v.length(), ve = largo > 1e-4 && !d.fuera;
       q.g.visible = ve; if (el) el.style.visibility = ve ? '' : 'hidden';
       if (!ve) return;
@@ -270,13 +280,13 @@
       cuerpo.position.copy(de).add(fin).multiplyScalar(0.5); cuerpo.quaternion.setFromUnitVectors(arriba, uu);
       cuerpo.scale.set(1, Math.max(1e-4, (largo - punta) / q.cuerpo0), 1);
       cono.position.copy(fin).addScaledVector(uu, punta / 2); cono.quaternion.setFromUnitVectors(arriba, uu); cono.scale.set(1, punta / q.punta0, 1);
-      h.moverEtiqueta(el, a.clone().addScaledVector(uu, 0.2));
+      h.moverEtiqueta(el, junto ? de.clone().add(a).multiplyScalar(0.5).addScaledVector(adelante, 0.26) : a.clone().addScaledVector(uu, 0.2));
     };
-    mover(u.fv, d.v, u.ev); mover(u.fa, d.ac, u.ea);
+    mover(u.fv, d.v, u.ev); mover(u.fa, d.ac, u.ea, true);
     if (u.er) {
       u.er.style.visibility = d.suelta ? 'hidden' : '';
-      const mid = V(d.punto.map(x => x * 0.5)), lado = ejeV ? new T.Vector3(0, -0.2, 0) : new T.Vector3(0, 0, 0.22);
-      h.moverEtiqueta(u.er, mid.add(lado));
+      // A un tercio del radio, del lado contrario a v (para no pisar las flechas ni sus rótulos).
+      h.moverEtiqueta(u.er, V(d.punto.map(x => x * 0.5)).addScaledVector(adelante, -0.3));
     }
   }
 
@@ -304,8 +314,8 @@
   const montar = (el, op) => Kit.vivo3d.montar(el, SPEC, op);
 
   // Cuántas mallas arma cada objeto (presupuesto de docs/3d.md: 60). Lo usa la prueba.
-  const MALLAS = { bici: 3 + 8 + 1 + 1, fortuna: 4 + 1 + 4 + 1 + 16 + 1, carrusel: 4 + 1 + 6 * 3 + 3, honda: 1 + 1 + 2 + 1 + 1, curva: 2 + 1 + 2 + 2 + 4 + 1 };
-  const mallas = d => MALLAS[d.objeto] + 2 * 2 + 2;
+  const MALLAS = { bici: 3 + 8 + 1 + 1, fortuna: 4 + 1 + 4 + 1 + 16 + 1, carrusel: 5 + 7 * 6, honda: 1 + 1 + 2 + 1 + 1, curva: 2 + 1 + 2 + 2 + 4 + 1 };
+  const mallas = d => MALLAS[d.objeto] + 2 * 2 + 2 + 1;
 
   return { id: 'fis-giro-3d', dibujar, alt, montar, plano, girar, aTres, forma, mallas, spec: SPEC };
 });

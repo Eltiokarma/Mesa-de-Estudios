@@ -29,7 +29,7 @@ test('el respaldo dibuja v en naranja y a_c en fucsia, y el alt dice los número
 });
 
 test('la honda suelta: una sola flecha (v), la recta de salida y sin radio', () => {
-  const d = caso('honda', { t: 5.5 }), pl = P.plano(d), s = P.dibujar(d);
+  const d = caso('honda', { t: 7 }), pl = P.plano(d), s = P.dibujar(d);
   assert.equal((s.match(/class="kit-flecha"/g) || []).length, 1);
   assert.ok(pl.recta); assert.equal(pl.radio, null);
   assert.match(P.alt(d), /línea recta/);
