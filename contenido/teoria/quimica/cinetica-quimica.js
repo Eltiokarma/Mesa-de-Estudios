@@ -1396,13 +1396,16 @@
   const rapideces = val => { const izq = C3.referencia(val.caso, val); return { izq: C3.rapidez(izq), der: C3.rapidez(val) }; };
   const veces3 = val => { const r = rapideces(val); return r.der.v / r.izq.v; };
   const fracB = val => C3.fraccion(C3.ea(val.cat), val.T);
+  // La lectura dice por qué (la fracción con energía, los choques por segundo, la barrera) y lo que va pasando: cuántas
+  // reacciones lleva cada caja (izquierda y derecha) o cuántas partículas pasaron la cima, en el instante t.
   const lecturaChoques = val => {
-    const r = rapideces(val), x = Vf(`v ×${f(r.der.v / r.izq.v, 1)}`);
-    if (val.caso === 'temperatura') return [Th(`${val.T} °C`), `: ${pct(r.der.f)} de los choques con energía · `, x];
-    if (val.caso === 'concentracion') return [Co(`${val.n} + ${val.n}`), `: ${f(r.der.Z, 1)} choques por segundo · `, x];
-    if (val.caso === 'superficie') return [Sd(`superficie ×${C3.area(val.trozos)}`), `: ${f(r.der.Z, 0)} choques por segundo · `, x];
-    if (val.caso === 'catalizador') return [Ea_, ` = ${f(r.der.ea, 0)} kJ/mol: ${pct(r.der.f)} con energía · `, x];
-    return [Ea_, ` = ${f(C3.ea(val.cat), 0)} · `, Th(`RT = ${f(C3.R * (val.T + 273) / 1000, 1)}`), ` kJ/mol: pasa el ${pct(fracB(val))}`];
+    const r = rapideces(val), x = Vf(`v ×${f(r.der.v / r.izq.v, 1)}`), e = choques(val);
+    if (val.caso === 'barrera') return [Ea_, ` = ${f(C3.ea(val.cat), 0)} · `, Th(`RT = ${f(C3.R * (val.T + 273) / 1000, 1)}`), ` kJ/mol: pasan ${e.barrera.pasan} de ${e.barrera.lanzadas}`];
+    const lleva = ` · reacciones ${e.cajas[0].formados} y ${e.cajas[1].formados}`;
+    if (val.caso === 'temperatura') return [Th(`${val.T} °C`), `: ${pct(r.der.f)} con energía · `, x, lleva];
+    if (val.caso === 'concentracion') return [Co(`${val.n} + ${val.n}`), `: ${f(r.der.Z, 1)} choques/s · `, x, lleva];
+    if (val.caso === 'superficie') return [Sd(`superficie ×${C3.area(val.trozos)}`), `: ${f(r.der.Z, 0)} choques/s · `, x, lleva];
+    return [Ea_, ` = ${f(r.der.ea, 0)} kJ/mol · `, x, lleva];
   };
   const MESA_CHOQUES = {
     id: 'choques-3d', titulo: 'Choques que reaccionan', pieza: 'quim-choques-3d',
