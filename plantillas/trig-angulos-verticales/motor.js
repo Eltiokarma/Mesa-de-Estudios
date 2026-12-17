@@ -17,6 +17,15 @@
  *   campo({ h, ojo = 0, obs: [{ id, az, d }] }) →
  *     { h, ojo, obs: [{ id, az, d, este, norte, elev, visual, rumbo }],
  *       pares: [{ de, a, angulo, distancia, cosenos }] }      // distancia por coordenadas; cosenos, por la ley de cosenos
+ *
+ * Una mirada a un objeto real (Mesa 2.0, 17 dic 2026: la mesa 3D «Cinco miradas» de triangulos-rectangulos):
+ *   CASOS = { torre, poste, cometa, edificio, faro }: el objeto, su tipo de mirada y sus alturas (m). En la elevación,
+ *     `alto` es la punta que se mira y `ojo` la altura del ojo (o de la mano, en la cometa); en la depresión, `alto` es el
+ *     ojo arriba (en lo alto del faro) y `ojo` lo que se mira abajo (la lancha, en el agua).
+ *   mirada({ tipo, alto, ojo, d }) → { tipo, CO, CA, H, angulo, sen, cos, tan }
+ *     el triángulo rectángulo de la mirada: CO el cateto vertical (alto − ojo), CA la distancia horizontal d, H la visual
+ *     (o la pita); angulo es la elevación o la depresión (grados), medida desde la horizontal; sen, cos y tan, sus razones.
+ *   miradaDe(caso, d) → mirada({ ...CASOS[caso], d })
  */
 (function (root, fabrica) {
   const motor = fabrica();
@@ -64,5 +73,27 @@
     }
     return { h, ojo, obs, pares };
   }
-  return { rumbo, punto, separacion, elevacion, campo, EPS };
+  // Los cinco objetos de la mesa «Cinco miradas». Las alturas dejan catetos verticales de 12, 6, 30, 36 y 24 m: con d
+  // entero salen los ángulos del examen (37°, 45° y 53°, con 3-4-5) en todos los casos.
+  const CASOS = {
+    torre: { objeto: 'torre', tipo: 'elevacion', alto: 13.5, ojo: 1.5 },
+    poste: { objeto: 'poste', tipo: 'elevacion', alto: 7.5, ojo: 1.5 },
+    cometa: { objeto: 'cometa', tipo: 'elevacion', alto: 31, ojo: 1 },
+    edificio: { objeto: 'edificio', tipo: 'elevacion', alto: 37.5, ojo: 1.5 },
+    faro: { objeto: 'faro', tipo: 'depresion', alto: 24, ojo: 0 },
+  };
+  function mirada(o) {
+    const alto = Number(o.alto), ojo = Number(o.ojo || 0), d = Number(o.d);
+    if (!(d > 0)) throw new Error('la distancia horizontal debe ser positiva');
+    if (!(alto > ojo) || !(ojo >= 0)) throw new Error('lo alto va sobre lo bajo, y nada bajo el suelo');
+    const tipo = o.tipo === 'depresion' ? 'depresion' : 'elevacion';
+    const CO = alto - ojo, CA = d, H = Math.hypot(CO, CA);
+    return { tipo, CO, CA, H, angulo: Math.atan2(CO, CA) * GRA, sen: CO / H, cos: CA / H, tan: CO / CA };
+  }
+  function miradaDe(caso, d) {
+    const c = CASOS[caso];
+    if (!c) throw new Error(`caso desconocido: ${caso}`);
+    return Object.assign(mirada(Object.assign({}, c, { d })), { caso, objeto: c.objeto, alto: c.alto, ojo: c.ojo });
+  }
+  return { rumbo, punto, separacion, elevacion, campo, CASOS, mirada, miradaDe, EPS };
 });
