@@ -496,7 +496,7 @@
     const hDer = alturas.length > 1 ? alturas[1] : null;
     const b = D / 2 + H / tg;
     const geometria = { xmin: -b, xmax: b, macizos: [[[-b, H], [-D / 2, 0], [-b, 0]], [[D / 2, 0], [b, H], [b, 0]]],
-      asperos: [{ de: [-D / 2, 0], a: [D / 2, 0] }], cintas: [], paredes: [], rotulos: [] };
+      asperos: [{ de: [-D / 2, 0], a: [D / 2, 0] }], cintas: [], paredes: [], rotulos: [], piso: [{ de: [-D / 2, 0, 0], a: [D / 2, 0, 0] }] };
     return { forma: 'lomas', E, vAbajo: Math.sqrt(2 * g * h), hDer, alturas, sTotal, cruces, para, xPara, duracion, D, H, tangente: tg, geometria, en };
   }
 
@@ -636,6 +636,12 @@
       cintas: F.rizo ? [L.filter(q => q.lazo).map(q => q.a).concat([L.filter(q => q.lazo).slice(-1)[0].b])] : [],
       resorte: R ? { x0: R.x0, x1: R.x1, y: 0 } : null,
       rizo: F.rizo ? { c: [0, F.rizo.R], R: F.rizo.R } : null,
+      // Tramos de pista sobre el piso (y = 0), juntos si siguen a la misma profundidad: para dibujar la pista entera.
+      piso: L.filter(q => !q.lazo && Math.abs(q.a[1]) < EPS && Math.abs(q.b[1]) < EPS).reduce((acc, q) => {
+        const u = acc[acc.length - 1];
+        if (u && Math.abs(u.a[0] - q.a[0]) < EPS && Math.abs(u.a[2] - q.a[2]) < EPS) u.a = q.b.slice(); else acc.push({ de: q.a.slice(), a: q.b.slice() });
+        return acc;
+      }, []),
     };
 
     // ----- Movimiento paso a paso (perezoso) -----
