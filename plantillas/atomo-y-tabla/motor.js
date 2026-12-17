@@ -284,6 +284,43 @@
     else for (let q = desde; q > hasta; q--) r.push({ tipo: 'entra', ...electronQueEntra(Z, q) });
     return r;
   }
+  // ---------- Llenado electrón por electrón (Mesa 2.0, 17 dic 2026: mesa 3D «El átomo por dentro») ----------
+  // llenado(x, carga) → { Z, carga, especie, entran, salen, pasos }. 'entran': los electrones del átomo neutro, uno por
+  // uno, subcapa por subcapa en el orden en que se escribe la configuración (Möller, con la excepción declarada ya
+  // puesta), cada uno con sus números cuánticos según la convención de la cabecera (una ↑ en cada caja de −l a +l, luego
+  // las ↓). En un anión siguen los que entran (electronQueEntra). 'salen': en un catión, los que salen en orden
+  // (electronQueSale: primero la capa de mayor n). pasos = entran + salen.
+  function llenado(x, carga) {
+    const sp = typeof x === 'string' && /[+-]$/.test(x) ? especie(x) : { Z: zDe(x), carga: Number(carga) || 0 };
+    const { Z } = sp, q = sp.carga;
+    if (!Number.isInteger(q) || Z - q < 0) throw new Error(`carga inválida: ${carga}`);
+    const entran = [];
+    for (const s of neutro(Z)) for (let i = 1; i <= s.e; i++) entran.push({ subcapa: nombreSub(s), ...cuanticos(s, i) });
+    for (let k = 0; k > q; k--) { const e = electronQueEntra(Z, k); entran.push({ subcapa: e.subcapa, n: e.n, l: e.l, ml: e.ml, ms: e.ms }); }
+    const salen = [];
+    for (let k = 0; k < q; k++) { const e = electronQueSale(Z, k); salen.push({ subcapa: e.subcapa, n: e.n, l: e.l, ml: e.ml, ms: e.ms }); }
+    return { Z, carga: q, especie: nombreEspecie(Z, q), entran, salen, pasos: entran.length + salen.length };
+  }
+  // Lo que hay después de 'paso' pasos del llenado (0 a pasos): los electrones presentes { n, l, ml, ms, subcapa }, el
+  // último que entró o salió, la configuración (texto y abreviada) y los desapareados de lo que hay.
+  function llenadoHasta(x, carga, paso) {
+    const L = llenado(x, carga), k = Math.max(0, Math.min(L.pasos, Math.floor(Number(paso) || 0)));
+    const dentro = L.entran.slice(0, Math.min(k, L.entran.length)).map(e => ({ ...e }));
+    const fuera = L.salen.slice(0, Math.max(0, k - L.entran.length));
+    for (const e of fuera) {
+      const i = dentro.findIndex(d => d.n === e.n && d.l === e.l && d.ml === e.ml && d.ms === e.ms);
+      if (i < 0) throw new Error('sale un electrón que no está');
+      dentro.splice(i, 1);
+    }
+    const c = ordenarMoller(ORDEN.map(o => ({ n: o.n, l: o.l, e: dentro.filter(d => d.n === o.n && d.l === o.l).length })));
+    const ultimo = k === 0 ? null : k <= L.entran.length ? { tipo: 'entra', ...L.entran[k - 1] } : { tipo: 'sale', ...L.salen[k - L.entran.length - 1] };
+    return { paso: k, pasos: L.pasos, electrones: dentro, ultimo, subcapas: c.map(s => ({ n: s.n, l: s.l, e: s.e, nombre: nombreSub(s) })),
+      ...(dentro.length ? describir(c) : { texto: '', abreviada: '', nucleo: null, desapareados: 0, paramagnetico: false, igualA: null }) };
+  }
+  // Distancia media del electrón al núcleo en el hidrógeno, en a₀: ⟨r⟩ = (3n² − l(l + 1)) / 2. Ordena los subniveles
+  // en la mesa 3D (dentro de una capa, el d más cerca que el p y el p más cerca que el s); no es el tamaño de otro átomo.
+  const radioMedio = (n, l) => (3 * n * n - l * (l + 1)) / 2;
+
   // Tamaños para dibujar varias especies juntas (1 = la más grande). Con una sola tabla (radios atómicos de átomos
   // neutros, o radios iónicos de Shannon si todas están en ella) el dibujo va a escala ('aEscala'); si no, solo
   // respeta el orden que dan las reglas de compararRadio (cada una 0,8 de la anterior) y no es a escala.
@@ -553,6 +590,6 @@
 
   return { ORBITALES, orbital, psi, nube, radio90, dentroDe, mayorOrbital, lobulos,
     SIMBOLOS, NOMBRES, ZTABLA, EI, RADIO, EN, SUCESIVAS, RADIO_IONICO, EXCEPCIONES, elemento, especie, particulas,
-    configuracion, cajas, ultimoElectron, electronQueSale, electronQueEntra, secuencia, escalasDibujo, niveles, ubicacion, enCasilla, propiedad, ordenar, mapa, compararEI,
+    configuracion, cajas, ultimoElectron, electronQueSale, electronQueEntra, secuencia, llenado, llenadoHasta, radioMedio, escalasDibujo, niveles, ubicacion, enCasilla, propiedad, ordenar, mapa, compararEI,
     ionizacionesSucesivas, compararRadio, isoelectronicos, ordenarRadios };
 });
