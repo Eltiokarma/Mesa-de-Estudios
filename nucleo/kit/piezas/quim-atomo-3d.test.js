@@ -52,3 +52,17 @@ test('presupuesto de docs/3d.md: 60 mallas y 20 000 triángulos como máximo, ta
     assert.ok(p.mallas <= 60 && p.triangulos <= 20000, `${c.id}: ${p.triangulos} triángulos`);
   }
 });
+
+test('la nube azul de los orbitales no se confunde con ningún color de variable (ΔE00 ≥ 20, claro y oscuro)', () => {
+  const E = require('../../elementos.js');
+  const V = { 'c-o': ['#a95300', '#f0a04a'], 'c-i': ['#07746e', '#3dcdc3'], 'c-h': ['#c02a5c', '#f17384'], 'c-f': ['#6b3dbd', '#ab8cf2'] };
+  for (const c of [P.NUBE, P.PALIDO]) for (const [k, v] of Object.entries(V)) assert.ok(Math.min(E.deltaE00(c.claro, v[0]), E.deltaE00(c.oscuro, v[1])) >= 20, `${c.claro}: ${k}`);
+});
+
+test('el subnivel activo es el que se está llenando; al terminar no hay ninguno', () => {
+  const s = A3.escena('O', 6.5 / 8);
+  assert.ok(s.lobulos.filter(l => l.id.startsWith('2p')).every(l => l.activo));
+  assert.ok(s.esferas.every(e => !e.activo));
+  const f = A3.escena('O', 1);
+  assert.ok([...f.esferas, ...f.lobulos].every(o => !o.activo));
+});
