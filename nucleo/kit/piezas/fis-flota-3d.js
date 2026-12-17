@@ -268,7 +268,7 @@
     if (u.onda) {
       const p = u.extras ? ondaDe(d) : null;
       u.onda.visible = p !== null;
-      if (p !== null) { const r = 1 + p * 2.2; u.onda.scale.set(r, r, 1); u.onda.material.opacity = 0.75 * (1 - p); }
+      if (p !== null) { const r = 1 + p * 2.2; u.onda.scale.set(r, r, 1); u.onda.material.opacity = 0.95 * (1 - p); }
     }
     // El destello del volumen sumergido al llegar (una vez por llegada), con el reloj de la página.
     if (d.quieto && !u.llego && u.extras && h.pedir) {
@@ -383,7 +383,7 @@
       // La onda (solo con movimiento): un anillo en la superficie de arriba.
       if (extras && lista(d.capas).length) {
         const sup = d.capas[d.capas.length - 1].a;
-        u.onda = new T.Mesh(new T.RingGeometry(a * 0.55, a * 0.55 + 0.05, 40), new T.MeshBasicMaterial({ color: new T.Color(M.onda), transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide }));
+        u.onda = new T.Mesh(new T.RingGeometry(a * 0.55, a * 0.55 + 0.09, 40), new T.MeshBasicMaterial({ color: new T.Color(M.onda), transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide }));
         u.onda.rotation.x = -Math.PI / 2; u.onda.position.y = yDe(d, sup) + 0.01; u.onda.renderOrder = 4; u.onda.raycast = () => {};
         grupo.add(u.onda);
       }
