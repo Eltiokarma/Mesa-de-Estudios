@@ -81,7 +81,7 @@ test('las moléculas enteras a la vista son las que cuenta la lectura (fuera del
   assert.equal(R0.formado, 0); assert.ok(R0.datos.moleculas.every(m => m.estado === 'reactivo'));
   const R1 = Q.reactor({ r: 'h2o', h: 6, x: 2, t: Q.DURACION });
   assert.deepEqual(R1.datos.moleculas.filter(m => m.estado === 'sobra').map(m => m.f), ['H2', 'H2']);
-  assert.ok(R1.datos.rotulos.some(x => x.texto === 'H₂ sobra'));
+  assert.ok(R1.datos.rotulos.some(x => x.texto === '2 H₂ sobran'));
   assert.ok(!R1.datos.rotulos.some(x => x.texto.startsWith('O₂')), 'el O₂ se acabó: sin rótulo');
 });
 
@@ -138,6 +138,34 @@ test('cada ecuación saca por paquete a lo sumo tantas moléculas como gasta (lo
   const R = Q.reactor({ r: 'ch4', h: 2, x: 4, t: Q.DURACION });
   assert.equal(R.datos.moleculas.filter(m => m.f === 'CO2').length, 2);
   assert.equal(R.datos.moleculas.filter(m => m.f === 'H2O').length, 4);
-  assert.deepEqual(R.datos.rotulos.map(x => x.texto).sort(), ['CO₂', 'H₂O']);
+  assert.deepEqual(R.datos.rotulos.map(x => x.texto).sort(), ['2 CO₂', '4 H₂O']);
 });
 
+
+test('cada rótulo dice cuántas moléculas enteras hay de su sustancia: el mismo número que la lectura', () => {
+  for (const r of Q.ECUACIONES) for (const [h, x] of [[6, 2], [3, 5], [4, 4]]) for (let t = 0; t <= Q.DURACION; t += 0.5) {
+    const R = Q.reactor({ r, h, x, t }), d = R.datos, en = d.moleculas.filter(m => m.escala >= 1);
+    for (const ro of d.rotulos) {
+      const n = +ro.texto.split(' ')[0];
+      const cuenta = ro.clave === 'h' ? en.filter(m => m.id[0] === 'h').length : ro.clave === 'x' ? en.filter(m => m.id[0] === 'x').length
+        : en.filter(m => m.id[0] === 'p' && m.f === ro.clave).length;
+      assert.equal(n, cuenta, `${r} ${h} ${x} t=${t} ${ro.texto}`);
+      assert.ok(n > 0);
+    }
+    // Una clave por sustancia: la pieza reubica el rótulo sin rearmar la escena.
+    assert.equal(new Set(d.rotulos.map(ro => ro.clave)).size, d.rotulos.length);
+  }
+});
+
+test('destello: cada producto late una sola vez, al quedar entero, y solo los productos', () => {
+  const v = { r: 'h2o', h: 4, x: 2 }, vistos = {};
+  for (let t = 0; t <= Q.DURACION; t += 0.02) {
+    for (const m of Q.reactor(Object.assign({ t }, v)).datos.moleculas) {
+      if (m.id[0] !== 'p') { assert.ok(!m.destello, m.id); continue; }
+      assert.ok(m.destello >= 0 && m.destello <= 1);
+      if (m.destello > 0) { assert.equal(m.escala, 1); (vistos[m.id] = vistos[m.id] || []).push(t); }
+    }
+  }
+  assert.equal(Object.keys(vistos).length, 4);
+  for (const ts of Object.values(vistos)) assert.ok(ts[ts.length - 1] - ts[0] < 0.31, 'un solo latido corto');
+});

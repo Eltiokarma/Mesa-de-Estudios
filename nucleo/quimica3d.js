@@ -13,6 +13,8 @@
  *       masa    lo que marca la balanza en el instante t, en u: la suma de lo que hay dentro, pesada por el motor de
  *               Reactivo limitante con partículas (plantillas/limitante-particulas, masa). La caja está cerrada: no cambia.
  *       datos   lo que dibuja la pieza «quim-reactor-3d»: { formas, moleculas, caja, rotulos, masa, alt }.
+ *               rotulos: [{ clave, texto: '2 CH₄', de }]: cuántas enteras hay de cada sustancia (lo mismo que la lectura).
+ *               moleculas[].destello: 0..1 en los DESTELLO s después de que un producto queda entero (solo dibujo).
  *
  * Los coeficientes salen del motor de balance (plantillas/balance-reacciones/motor.js) y la composición de cada molécula
  * de su función atomos; aquí solo se cuentan paquetes y se ubican las moléculas en la caja.
@@ -60,7 +62,8 @@
   }
 
   // ---------- Forma de cada molécula (unidades de la escena; el primer átomo en el centro) ----------
-  const RADIO = { H: 0.16, N: 0.25, O: 0.24, C: 0.22, Cl: 0.24, Al: 0.24 };
+  // Tercera vuelta (17 dic): un 20 % más grandes que en la primera, para que el color de cada elemento se lea a 360 px.
+  const RADIO = { H: 0.19, N: 0.3, O: 0.29, C: 0.26, Cl: 0.29, Al: 0.29 };
   const enlace = (a, b) => 0.78 * (RADIO[a] + RADIO[b]);
   const rad = g => g * Math.PI / 180;
   const FORMAS = (() => {
@@ -83,13 +86,13 @@
   })();
 
   // ---------- Reloj ----------
-  const DURACION = 12, T0 = 1, JUNTA = 0.45, SUELTA = 0.55;
+  const DURACION = 12, T0 = 1, JUNTA = 0.45, SUELTA = 0.55, DESTELLO = 0.3;   // DESTELLO: s del reloj de la escena (≈ 300 ms a velocidad 1)
   const dur = veces => Math.min(2, 8 / Math.max(1, veces));
   const suave = u => u * u * (3 - 2 * u);
   const fr = (u, a, b) => Math.max(0, Math.min(1, (u - a) / (b - a)));
 
   // ---------- Lugares en la caja: red de 3 × 3 × 3 con un temblor fijo, recorrida en zigzag ----------
-  const LADO = 1.6, PASO = 0.82;
+  const LADO = 1.75, PASO = 0.86;           // tercera vuelta: la caja crece con las bolitas (antes 1,6 y 0,82)
   function azar(s) {
     let q = (s * 2654435761 + 12345) >>> 0;
     return () => { q = (q + 0x6D2B79F5) >>> 0; let z = q; z = Math.imul(z ^ (z >>> 15), z | 1); z ^= z + Math.imul(z ^ (z >>> 7), z | 61); return ((z ^ (z >>> 14)) >>> 0) / 4294967296; };
@@ -170,7 +173,10 @@
         const id = `p${p * R.pc + k}`; destino[id] = lugares[k];
         const nace = [e[0] + (k - (R.pc - 1) / 2) * 0.5, e[1], e[2]].map(z => Math.max(-PASO - 0.08, Math.min(PASO + 0.08, z)));   // sin salirse de la caja
         const q = temblor(id, mezcla(nace, lugares[k], suave(fr(u, SUELTA, 1))));
-        moleculas.push({ id, f: sale[k], pos: q.pos, giro: q.giro, escala: u >= SUELTA ? 1 : fr(u, JUNTA, SUELTA), estado: u >= 1 ? 'producto' : 'nace' });
+        // Destello: al quedar entero, el producto late una vez (0 → 1 → 0 en DESTELLO s del reloj de la escena). Es solo
+        // dibujo: no cambia ninguna cuenta.
+        const desde = (u - SUELTA) * D, destello = desde > 0 && desde < DESTELLO ? Math.sin(Math.PI * desde / DESTELLO) : 0;
+        moleculas.push({ id, f: sale[k], pos: q.pos, giro: q.giro, escala: u >= SUELTA ? 1 : fr(u, JUNTA, SUELTA), estado: u >= 1 ? 'producto' : 'nace', destello: Math.round(destello * 1000) / 1000 });
       }
     }
 
@@ -182,14 +188,15 @@
     const masaTxt = `${String(masa).replace('.', ',')} u`;
     // Rótulos: uno por sustancia a la vista, sobre una de sus moléculas (la que más tarda en irse); el que sobra lo dice.
     const rotulos = [];
-    const ancla = (lista, texto) => { if (lista.length) rotulos.push({ texto, de: lista[lista.length - 1].id }); };
+    // El rótulo lleva cuántas hay enteras (el mismo número y el mismo color que la lectura: «2 CH₄»); clave fija por sustancia.
+    const ancla = (lista, clave, b, cola) => { if (lista.length) rotulos.push({ clave, texto: `${lista.length} ${b}${cola ? (lista.length === 1 ? ' sobra' : ' sobran') : ''}`, de: lista[lista.length - 1].id }); };
     const enteras = moleculas.filter(m => m.escala >= 1);
     const sobra = s => fin && (s === 'h' ? C.sobraH : C.sobraX) > 0;
-    ancla(enteras.filter(m => m.id[0] === 'h').sort((a, b) => +a.id.slice(1) - +b.id.slice(1)), sobra('h') ? `${R.h.b} sobra` : R.h.b);
-    ancla(enteras.filter(m => m.id[0] === 'x').sort((a, b) => +a.id.slice(1) - +b.id.slice(1)), sobra('x') ? `${R.x.b} sobra` : R.x.b);
+    ancla(enteras.filter(m => m.id[0] === 'h').sort((a, b) => +a.id.slice(1) - +b.id.slice(1)), 'h', R.h.b, sobra('h'));
+    ancla(enteras.filter(m => m.id[0] === 'x').sort((a, b) => +a.id.slice(1) - +b.id.slice(1)), 'x', R.x.b, sobra('x'));
     // El del producto, sobre el que termina más adelante y arriba en la caja (a la vista desde la cámara de partida).
     const delante = id => { const q = destino[id]; return q[2] + 0.3 * q[1]; };
-    for (const q of R.ps) ancla(enteras.filter(m => m.id[0] === 'p' && m.f === q.f).sort((a, b) => delante(a.id) - delante(b.id) || +b.id.slice(1) - +a.id.slice(1)), q.b);
+    for (const q of R.ps) ancla(enteras.filter(m => m.id[0] === 'p' && m.f === q.f).sort((a, b) => delante(a.id) - delante(b.id) || +b.id.slice(1) - +a.id.slice(1)), q.f, q.b);
 
     const limTxt = C.lim === 'ambos' ? 'se acaban los dos a la vez' : `limita el ${C.lim === 'h' ? R.h.b : R.x.b}`;
     const lista = xs => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}` : xs.join(''));
