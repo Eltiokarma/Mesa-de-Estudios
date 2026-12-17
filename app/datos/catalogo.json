@@ -1054,7 +1054,9 @@
        "/nucleo/kit/piezas/fis-iman.js",
        "/plantillas/magnetismo/motor.js",
        "/nucleo/fisica3d.js",
-       "/nucleo/kit/piezas/fis-espacio-3d.js"
+       "/nucleo/kit/piezas/fis-espacio-3d.js",
+       "/nucleo/campo3d.js",
+       "/nucleo/kit/piezas/fis-campo-3d.js"
       ],
       "ideas": 6,
       "titulos": {

@@ -37,12 +37,13 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
-  // nucleo/fisica3d.js arma la mesa 3D «La mano derecha en 3D» con el mismo motor (regla 1).
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/magnetismo/motor.js'), require('../../../nucleo/fisica3d.js'))
-    : fabrica(root.Kit, root.MotorMagnetismo, root.Fisica3D);
+  // nucleo/fisica3d.js arma la mesa 3D «La mano derecha en 3D» con el mismo motor (regla 1), y nucleo/campo3d.js la mesa
+  // «Imanes, cables y cargas» (Mesa 3.0).
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/magnetismo/motor.js'), require('../../../nucleo/fisica3d.js'), require('../../../nucleo/campo3d.js'))
+    : fabrica(root.Kit, root.MotorMagnetismo, root.Fisica3D, root.Campo3D);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, M, F3) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, M, F3, C3) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   function azar(sm) {
@@ -2517,9 +2518,60 @@
         bien: 'Mucha corriente en los dos y poca separación.' },
     ],
   };
+  // Mesa 3.0 (17 dic 2026): «Imanes, cables y cargas». Siete situaciones sobre una mesa de laboratorio, en 3D: el campo de
+  // un cable recto (con brújulas, como Ørsted), de una espira, de un solenoide y de un imán de barra; un electrón entre
+  // dos bobinas (círculo, hélice o recta según el ángulo) y dos cables paralelos que se atraen o se repelen. Todo número y
+  // toda forma salen de nucleo/campo3d.js, que usa plantillas/magnetismo/motor.js (regla 1). El control t enciende la
+  // corriente y la deja correr (se mueve solo); los retos miran el estado final, que no depende de t.
+  const c3 = val => C3.escena(val);
+  const c3fin = val => C3.escena(Object.assign({}, val, { t: 100 })).medidas;
+  const lecturaC3 = val => {
+    const x = C3.lectura(c3(val), val.t);
+    if (typeof x === 'string') return [x];
+    return x.B ? [BB, ` = ${x.B}`] : [FF, ` = ${x.F}`];
+  };
+  const mesaCampo = {
+    id: 'imanes-cables-cargas', titulo: 'Imanes, cables y cargas', pieza: 'fis-campo-3d',
+    consigna: 'Elige una situación y mira cómo se enciende el campo. Cambia la corriente y su sentido; gira la mesa con el dedo.',
+    controles: [
+      { id: 'caso', etiqueta: 'Situación', opciones: C3.CASOS },
+      { id: 'I', etiqueta: 'Corriente', min: 2, max: 10, paso: 2, inicio: 6, unidad: 'A', decimales: 0 },
+      { id: 's', etiqueta: 'Sentido de la corriente', opciones: [{ valor: 1, texto: 'Así' }, { valor: -1, texto: 'Al revés' }] },
+      { id: 'th', etiqueta: 'Ángulo del electrón con B', min: 0, max: 90, paso: 15, inicio: 60, unidad: '°', decimales: 0 },
+      { id: 't', etiqueta: 'Avance', min: 0, max: 100, paso: 5, inicio: 100, unidad: '%', decimales: 0, auto: { velocidad: 8 } },
+    ],
+    dibujo: val => ({ datos: c3(val).datos, estado: {} }),
+    lectura: lecturaC3,
+    invitaciones: [
+      { texto: 'Con el cable recto, logra que el campo a 2 cm llegue a 100 μT.',
+        logrado: val => val.caso === 'cable' && c3fin(val).B >= 100e-6 - 1e-12,
+        bien: 'Es cuatro veces el campo de la Tierra: las brújulas casi siguen el círculo.',
+        pista: 'El campo del cable crece con la corriente.' },
+      { texto: 'Guarda la espira y el solenoide con la misma corriente, y compara su campo.',
+        logrado: (val, g) => g.some(a => a.caso === 'espira' && g.some(b => b.caso === 'solenoide' && b.I === a.I)),
+        bien: 'Con 20 vueltas juntas, el solenoide tiene 15 veces el campo de la espira.',
+        pista: 'Guarda un caso con la espira; cambia a solenoide sin tocar la corriente y guarda otro.' },
+      { texto: 'Haz que el electrón avance dando vueltas, en hélice.',
+        logrado: val => val.caso === 'carga' && c3fin(val).forma === 'hélice',
+        bien: 'La parte de v a lo largo de B no se desvía: gira y avanza.',
+        pista: 'Ni 0° ni 90°: un ángulo intermedio.' },
+      { texto: 'Haz que el electrón cruce el campo sin desviarse.',
+        logrado: val => val.caso === 'carga' && c3fin(val).F === 0,
+        bien: 'A lo largo del campo no hay fuerza: sen 0° = 0.',
+        pista: 'Lleva el ángulo entre v y B a un extremo.' },
+      { texto: 'Logra que el electrón gire en un círculo de menos de 1 cm de radio.',
+        logrado: val => val.caso === 'carga' && c3fin(val).forma === 'círculo' && c3fin(val).r < 0.01,
+        bien: 'Más corriente en las bobinas, más campo: el círculo se cierra.',
+        pista: 'Pon el electrón a 90° del campo y sube la corriente.' },
+      { texto: 'Haz que dos cables se alejen uno del otro con la mayor fuerza.',
+        logrado: val => val.caso === 'opuestos' && val.I === 10,
+        bien: 'Corrientes opuestas se repelen: al revés que las cargas eléctricas.',
+        pista: 'Mira el sentido de cada cable y la corriente.' },
+    ],
+  };
   const IDEAS = [imanBrujula, oersted, espiraSolenoide, fuerzaCarga, orbitaIdea, fuerzaCable];
-  const MESAS = [mesaMano, mesaCables];
-  const MESA_IDEAS = { 'mano-derecha-3d': ['fuerza-carga'], 'dos-cables': ['fuerza-cable'] };
+  const MESAS = [mesaCampo, mesaMano, mesaCables];
+  const MESA_IDEAS = { 'imanes-cables-cargas': ['iman-brujula', 'oersted', 'espira-solenoide', 'orbita', 'fuerza-cable'], 'mano-derecha-3d': ['fuerza-carga'], 'dos-cables': ['fuerza-cable'] };
 
   // ---------- Glosario de la unidad (de 2 a 4 términos por idea; cada uno en la primera idea que lo usa) ----------
   // Ningún `simple` ni ejemplo dice lo que responde una Predice (los dos polos de cada pedazo, el campo que se invierte con
@@ -2630,7 +2682,8 @@
     calidad: 2,
     estado: 'completa',
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/fis-iman.js', '/plantillas/magnetismo/motor.js', '/nucleo/fisica3d.js', '/nucleo/kit/piezas/fis-espacio-3d.js'],
+    requiere: ['/nucleo/kit/piezas/fis-iman.js', '/plantillas/magnetismo/motor.js', '/nucleo/fisica3d.js', '/nucleo/kit/piezas/fis-espacio-3d.js',
+      '/nucleo/campo3d.js', '/nucleo/kit/piezas/fis-campo-3d.js'],
     glosario: GLOSARIO,
     laboratorio: MESAS,
     laboratorioIdeas: MESA_IDEAS,
