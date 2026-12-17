@@ -300,12 +300,12 @@
       U.rot = {};
 
       // El banco: cubierta de madera con canto, y la pared de azulejos con su franja.
-      const cub = malla(new T.BoxGeometry(7.4, 0.22, 3.2), new T.MeshLambertMaterial(tx ? { color: '#ffffff', map: tx.veta([3, 1]) } : { color: OBJ.madera }), a.cx, -0.11, 0.2);
+      const cub = malla(new T.BoxGeometry(9.0, 0.22, 3.2), new T.MeshLambertMaterial(tx ? { color: '#ffffff', map: tx.veta([3, 1]) } : { color: OBJ.madera }), a.cx, -0.11, 0.2);
       sinToque(cub);
       if (tx) {
-        const pared = sinToque(malla(new T.PlaneGeometry(9.5, 5.2), new T.MeshLambertMaterial({ color: '#ffffff', map: tx.azulejos([9.5 / 1.2, 5.2 / 1.2]), emissive: new T.Color('#ffffff'), emissiveIntensity: oscuro ? 0.12 : 0.28, emissiveMap: tx.azulejos([9.5 / 1.2, 5.2 / 1.2]) }), a.cx, 2.4, -1.4));
+        const pared = sinToque(malla(new T.PlaneGeometry(13.2, 9.6), new T.MeshLambertMaterial({ color: '#ffffff', map: tx.azulejos([13.2 / 1.2, 9.6 / 1.2]), emissive: new T.Color('#ffffff'), emissiveIntensity: oscuro ? 0.12 : 0.28, emissiveMap: tx.azulejos([13.2 / 1.2, 9.6 / 1.2]) }), a.cx, 4.4, -1.4));
         pared.name = 'pared';
-        sinToque(malla(new T.PlaneGeometry(9.5, 0.6), new T.MeshLambertMaterial({ color: '#ffffff', map: tx.franja([9.5 / 1.2, 1]) }), a.cx, 1.5, -1.39));
+        sinToque(malla(new T.PlaneGeometry(13.2, 0.6), new T.MeshLambertMaterial({ color: '#ffffff', map: tx.franja([13.2 / 1.2, 1]) }), a.cx, 1.5, -1.39));
       }
       // Un frasco de reactivo ámbar al fondo (da lugar: es un laboratorio).
       const [bx, bz] = a.frasco;
