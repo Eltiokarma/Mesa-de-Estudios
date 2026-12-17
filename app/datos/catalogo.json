@@ -4202,7 +4202,9 @@
        "/nucleo/kit/piezas/arit-tabla.js",
        "/nucleo/kit/piezas/arit-tiras.js",
        "/plantillas/probabilidad-dados/motor.js",
-       "/nucleo/kit/piezas/ari-cubitos-3d.js"
+       "/nucleo/kit/piezas/ari-cubitos-3d.js",
+       "/nucleo/azar3d.js",
+       "/nucleo/kit/piezas/ari-mesa-azar-3d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -4212,7 +4214,7 @@
        "bayes": "De dónde viene un fallado",
        "esperanza": "El promedio a la larga"
       },
-      "terminos": 29
+      "terminos": 31
      }
     },
     {

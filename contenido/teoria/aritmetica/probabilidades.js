@@ -18,11 +18,12 @@
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
   // El motor de plantillas/probabilidad-dados cuenta los casos de la mesa 3D de los tres dados (regla 1).
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/probabilidad-dados/motor.js'))
-    : fabrica(root.Kit, root.MotorDados);
+  // nucleo/azar3d.js lanza las monedas, los dados y la urna de la mesa de juego (Mesa 2.0).
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/probabilidad-dados/motor.js'), require('../../../nucleo/azar3d.js'))
+    : fabrica(root.Kit, root.MotorDados, root.Azar3D);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, MDa) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, MDa, Az) {
   'use strict';
   const f = (x, d = 2) => Kit.formatear(x, d);
   const A = { v: 'c-o', t: 'A' }, B = { v: 'c-i', t: 'B' };
@@ -543,6 +544,57 @@
       alt: `${v.dados === 3 ? 'Caja de 6 por 6 por 6' : 'Capa de 6 por 6'}: ${r.total} resultados, ${r.favorables} con ${nombre} en verde; probabilidad ${r.p.texto}.`,
     };
   }
+  // Mesa 2.0 (17 dic 2026, docs/3d.md): la mesa de juego. Seis casos; cada tanda lanza 1, 10 o 100 veces y la pizarra
+  // de atrás dibuja la frecuencia relativa f, que se acerca a P. Cambia: el caso, las tandas y la serie · Permanece: P,
+  // la línea punteada · Progresa: la curva de f · Se reserva: la urna con y sin reposición, y una moneda contra dos
+  // · Debe verse: con pocos lanzamientos f salta; con miles, se pega a P. Todo lo cuenta Az (nucleo/azar3d.js).
+  const N_MAX = 50;
+  const frMesa = v => Az.frecuencia(v);
+  const lejosDeP = v => { const x = frMesa(v); return x.N ? Math.abs(x.f - Az.probabilidad(v.caso).valor) : null; };
+  const conMil = (gs, caso) => gs.some(g => g.caso === caso && frMesa(g).N >= 1000);
+  const mesaJuego = {
+    id: 'mesa-de-juego', titulo: 'La mesa de juego', pieza: 'ari-mesa-azar-3d',
+    consigna: 'Elige qué se lanza y mira caer cada tiro: la curva f busca la línea P. De a 100 verás miles. Gira la mesa.',
+    controles: [
+      { id: 'caso', etiqueta: 'Se lanza', opciones: Az.ORDEN.map(k => ({ valor: k, texto: Az.CASOS[k].nombre })) },
+      { id: 'de', etiqueta: 'Lanza de a', opciones: [1, 10, 100].map(k => ({ valor: k, texto: String(k) })) },
+      { id: 'n', etiqueta: 'tandas', color: 'c-o', min: 0, max: N_MAX, paso: 1, inicio: 0, decimales: 0,
+        auto: { velocidad: 0.9, modo: 'repite' } },
+      { id: 'serie', etiqueta: 'Serie', min: 1, max: 9, paso: 1, inicio: 1, decimales: 0 },
+    ],
+    dibujo: v => ({ datos: Az.escena(Object.assign({ nMax: N_MAX }, v)), estado: {} }),
+    lectura: v => {
+      const x = frMesa(v), q = Az.probabilidad(v.caso), p = `${q.favorables}/${q.total}`;   // los casos de la cuadrícula
+      if (!x.N) return ['Sin lanzar todavía: ', { v: 'c-f', t: `P = ${p}` }];
+      return [{ v: 'c-o', t: String(x.N) }, ' lanzamientos, ', { v: 'c-d', t: String(x.favor) }, ' a favor: ',
+        { v: 'c-i', t: `f = ${f(x.f)}` }, '; ', { v: 'c-f', t: `P = ${p}` }];
+    },
+    invitaciones: [
+      { texto: 'Con 1000 lanzamientos o más, deja f a menos de 0,02 de P.',
+        logrado: v => frMesa(v).N >= 1000 && lejosDeP(v) < 0.02,
+        bien: 'Con miles de tiros, la frecuencia se pega a la probabilidad.',
+        pista: 'Elige «Lanza de a 100» y espera 10 tandas o más.' },
+      { texto: 'Con 5 a 10 lanzamientos, consigue una f a 0,3 o más de P.',
+        logrado: v => frMesa(v).N >= 5 && frMesa(v).N <= 10 && lejosDeP(v) >= 0.3,
+        bien: 'Con pocos tiros, f salta mucho: diez tiros no bastan para ver P.',
+        pista: 'Lanza de a 1, pausa pronto y prueba otra serie.',
+        testigo: [{ caso: 'moneda', de: 1, n: 6, serie: 3 }] },
+      { texto: 'Con dos monedas, lanza 500 o más. ¿«Una cara y un sello» sale 1/3?',
+        logrado: v => v.caso === 'monedas' && frMesa(v).N >= 500,
+        bien: 'Sale cerca de 1/2: cara-sello y sello-cara son dos casos de cuatro.',
+        pista: 'Elige «Dos monedas» y «Lanza de a 10» o de a 100.' },
+      { texto: 'Guarda la urna con reposición y sin ella, con 1000 lanzamientos o más.',
+        logrado: (v, gs) => { const t = [v].concat(gs || []); return conMil(t, 'urnaCon') && conMil(t, 'urnaSin'); },
+        bien: 'Con reposición, P = 9/25 = 0,36; sin ella, 3/10: la segunda depende de la primera.',
+        pista: 'Lanza de a 100 cada urna y guarda los dos casos.',
+        testigo: [{ caso: 'urnaCon', de: 100, n: 10, serie: 1 }, { caso: 'urnaSin', de: 100, n: 10, serie: 1 }] },
+      { texto: 'Guarda «Un dado» y «Dos dados» con 1000 o más: ¿un 6 o suma 7?',
+        logrado: (v, gs) => { const t = [v].concat(gs || []); return conMil(t, 'dado') && conMil(t, 'dados'); },
+        bien: 'Empatan cerca de 1/6: 6 casos de 36 es lo mismo que 1 de 6.',
+        pista: 'Lanza de a 100 cada caso y guarda los dos.',
+        testigo: [{ caso: 'dado', de: 100, n: 10, serie: 1 }, { caso: 'dados', de: 100, n: 10, serie: 1 }] },
+    ],
+  };
   const mesaDados = {
     id: 'tres-dados', titulo: 'Tres dados en una caja', pieza: 'ari-cubitos-3d',
     consigna: 'Cada cubito es un resultado. Gira la caja con el dedo, cambia el evento y cuenta los verdes.',
@@ -581,7 +633,8 @@
     unidad: 'aritmetica.probabilidades',
     version: '0.2.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-tiras.js', '/plantillas/probabilidad-dados/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js'],
+    requiere: ['/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-tiras.js', '/plantillas/probabilidad-dados/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js',
+      '/nucleo/azar3d.js', '/nucleo/kit/piezas/ari-mesa-azar-3d.js'],
     // Glosario por tema (docs/teoria.md, 4d). Unión, complemento y universo vienen de conjuntos; frecuencia relativa,
     // de estadística; «independiente», de análisis combinatorio (etapas independientes).
     glosario: [
@@ -617,11 +670,15 @@
       { termino: 'esperanza', simbolo: 'E[X]', formas: ['esperanza', 'valor esperado'],
         def: 'Promedio a la larga de lo que vale una variable: la suma de cada valor por su probabilidad.',
         ejemplo: 'Dado común: (1 + 2 + 3 + 4 + 5 + 6) ÷ 6 = 3,5.', ver: ['variable aleatoria'] },
+      { termino: 'con reposición', formas: ['con reposición', 'sin reposición', 'reposición'],
+        def: 'Sacar algo y devolverlo antes de sacar otra vez. Si no se devuelve, lo que salió queda fuera.',
+        ejemplo: 'Urna de 3 blancas y 2 negras, dos blancas: con reposición 9/25; sin reposición 3/10.', ver: ['probabilidad', 'probabilidad condicional'] },
       // «denominador» se mudó a Números racionales (19 nov, etapa 8: se estrena ahí, en la rama de entrada).
     ],
     // Laboratorio: juego libre, sin preguntas. Los dados con condición juntan las ideas 1 y 3 (evento y universo a la
     // vez); la fábrica libre deja probar porcentajes de 0 a 50 y una máquina que no falla; la tercera es la ruleta.
     laboratorio: [
+      mesaJuego,
       mesaDados,
       {
         id: 'dados-condicion', titulo: 'Dos dados y lo que sabes', pieza: 'arit-tabla',
@@ -709,6 +766,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'mesa-de-juego': ['espacio'],
       'tres-dados': ['espacio'],
       'dados-condicion': ['condicional'],
       'fabrica-libre': ['bayes'],
