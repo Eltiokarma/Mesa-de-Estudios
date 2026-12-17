@@ -76,3 +76,17 @@ test('girar no cambia la figura; la forma solo cambia con el caso o la cantidad'
   assert.notEqual(P.forma(datos('varilla', 6, 0)), P.forma(datos('aro', 6, 0)));
   assert.equal(P.alt(a), 'falsa 9 5');
 });
+
+test('el arrastre de la mesa usa las mismas medidas que la pieza: la sierra sobre el corte k deja k cortes', () => {
+  const def = require('../../../contenido/teoria/razonamiento-matematico/cortes-y-pesadas.js');
+  const mesa = def.laboratorio.find(m => m.pieza === 'rm-balanza-3d'), mover = mesa.arrastres3d[0].mover, Md = P.MEDIDAS;
+  for (const n of [3, 6, 10]) for (let k = 1; k < n; k++) {
+    const t = mover({ x: -Md.varilla / 2 + Md.varilla * k / n, y: 0, z: 0 }, { s: 'varilla', n, t: 0 }).t;
+    assert.equal(M.escenaMesa({ caso: 'varilla', n, t }).hechos, k, `varilla ${k} de ${n}`);
+    const a = 2 * Math.PI * (k + 0.5) / n, ta = mover({ x: Md.aro * Math.cos(a), y: 0, z: Md.aroZ - Md.aro * Math.sin(a) }, { s: 'aro', n, t: 0 }).t;
+    assert.equal(M.escenaMesa({ caso: 'aro', n, t: ta }).hechos, k + 1, `aro ${k} de ${n}`);
+    const te = mover({ x: -Md.linea / 2 + Md.linea * k / n, y: 0, z: 1 }, { s: 'estacas', n, t: 0 }).t;
+    assert.equal(M.escenaMesa({ caso: 'estacas', n, t: te }).abierta.plantadas, k + 1, `estacas ${k} de ${n}`);
+  }
+  assert.deepEqual(mover({ x: 0, y: 0, z: 0 }, { s: 'falsa', n: 9, t: 0 }), {});
+});

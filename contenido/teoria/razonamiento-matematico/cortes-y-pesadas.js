@@ -2086,7 +2086,7 @@
   // arrastran. Lo calcula el motor de cortes y pesadas (escenaMesa, inclinacion, tDeAvance); la pieza dibuja.
   // Las demás mesas son los juegos de las seis ideas con el id de la idea (laboratorioJuegos), como antes de esta mesa:
   // los casos guardados y los retos logrados en ellas no se pierden.
-  const MED = { varilla: 3.6, aro: 1.2, aroZ: 0.15, linea: 3.4, ronda: 0.95 };   // las de rm-balanza-3d (su MEDIDAS)
+  const MED = { varilla: 3.2, aro: 1.2, aroZ: 0.15, linea: 3.4, ronda: 0.95 };   // las de rm-balanza-3d (su MEDIDAS)
   const CASOS = { varilla: 'varilla', aro: 'aro', estacas: 'estacas', falsa: 'falsa', pesas: 'pesas' };
   const escMesa = v => MC.escenaMesa({ caso: CASOS[v.s], n: v.n, t: v.t });
   const terminado = (v, e) => (e = e || escMesa(v), e.caso === 'falsa' ? e.fase === 'fin' : e.caso === 'pesas' ? e.puestas === e.orden.length
@@ -2104,7 +2104,7 @@
     const e = escMesa(v);
     if (e.caso === 'varilla') return [C, ` = ${e.hechos} de ${e.cortesTotal} ${e.cortesTotal === 1 ? 'corte' : 'cortes'} · ${e.piezas} ${e.piezas === 1 ? 'trozo' : 'trozos'}`, terminado(v, e) ? ' · trozos = cortes + 1' : ''];
     if (e.caso === 'aro') return [C, ` = ${e.hechos} de ${e.cortesTotal} ${e.cortesTotal === 1 ? 'corte' : 'cortes'} · ${e.entera ? 'aro entero' : `${e.piezas} ${e.piezas === 1 ? 'trozo' : 'trozos'}`}`, terminado(v, e) ? ' · en el aro, cortes = trozos' : ''];
-    if (e.caso === 'estacas') return [`${e.n} tramos · `, F(`línea ${e.abierta.plantadas} de ${e.abierta.total}`), ' · ', F(`cerco ${e.cerrada.plantadas} de ${e.cerrada.total}`)];
+    if (e.caso === 'estacas') return [F(`línea ${e.abierta.plantadas} de ${e.abierta.total}`), ' · ', F(`cerco ${e.cerrada.plantadas} de ${e.cerrada.total}`), ` · ${e.n} tramos`];
     if (e.caso === 'falsa') {
       if (e.fase === 'fin') { const k = e.pesadasTotal; return [NN, ` = ${e.n} · `, K, ` = ${k} ${k === 1 ? 'pesada' : 'pesadas'}: `, k > 1 ? `${POT3[k - 1]} < ${e.n} ≤ ${POT3[k]}` : `${e.n} ≤ 3`]; }
       return [NN, ` = ${e.n} · pesada ${e.pesada + 1} de ${e.pesadasTotal} · sospechosas: ${e.sospechosas.length}`];

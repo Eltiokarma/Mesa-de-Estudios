@@ -40,7 +40,7 @@
   const rad = g => g * Math.PI / 180;
   const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const n2 = x => Math.round(x * 100) / 100;
-  const MED = { varilla: 4.4, aro: 1.25, aroZ: 0.15, linea: 4, ronda: 1.0 };
+  const MED = { varilla: 3.2, aro: 1.2, aroZ: 0.15, linea: 3.4, ronda: 0.95 };
   const medidas = d => Object.assign({}, MED, d.medidas || {});
   const alt = d => d.alt || 'Mesa de trabajo de cortes y pesadas.';
   const VAR = { f: 'var(--c-f, #6b3dbd)', o: 'var(--c-o, #a95300)', i: 'var(--c-i, #07746e)', tenue: 'var(--tenue, #8a8296)' };
@@ -123,14 +123,14 @@
   // que la cámara (que mira al origen) lo vea de cerca. Una sola escena por lienzo: construir la fija.
   let Y0 = -1.2;
   const PIV = 0.95, BRAZO = 1.45, CUELGA = 1.05, RPLAT = 0.6;
-  const RMON = 0.13, HMON = 0.05;
+  const RMON = 0.15, HMON = 0.055;
   const BALANCEO = { rigidez: 55, amortiguacion: 3.6 };    // ζ ≈ 0,24: oscila unas veces y se asienta (≈ 2 s)
   const sinMovimiento = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const forma = d => JSON.stringify([d.caso, d.n]);
   // Dónde queda el platillo (centro de su fondo) con el brazo a «g» grados (positivo: baja la izquierda).
   const platillo = (lado, g) => { const a = rad(g); return { x: lado * BRAZO * Math.cos(a), y: PIV + lado * BRAZO * Math.sin(a) - CUELGA, xe: lado * BRAZO * Math.cos(a), ye: PIV + lado * BRAZO * Math.sin(a) }; };
   // Lugar k de una pila: centro y seis alrededor, en pisos.
-  const HEX = [[0, 0], ...Array.from({ length: 6 }, (_, k) => [0.29 * Math.cos(k * Math.PI / 3), 0.29 * Math.sin(k * Math.PI / 3)])];
+  const HEX = [[0, 0], ...Array.from({ length: 6 }, (_, k) => [0.32 * Math.cos(k * Math.PI / 3), 0.32 * Math.sin(k * Math.PI / 3)])];
   const enPila = k => ({ dx: HEX[k % 7][0], dz: HEX[k % 7][1], piso: Math.floor(k / 7) });
 
   function lienzo(w, h2, pinta) { const c = document.createElement('canvas'); c.width = w; c.height = h2; pinta(c.getContext('2d'), w, h2); return c; }
@@ -157,15 +157,15 @@
   const SPEC = {
     ambiente: 'mesa',
     plano: d => dibujar(d),
-    vista: d => (balanza(d) ? { giro: -14, inclinacion: 10 } : d.caso === 'estacas' ? { giro: -10, inclinacion: 34 } : { giro: -12, inclinacion: 30 }),
+    vista: d => (balanza(d) ? { giro: -14, inclinacion: 10 } : d.caso === 'estacas' ? { giro: -10, inclinacion: 36 } : { giro: -8, inclinacion: 38 }),
     clave: d => d.caso,
-    distancia: d => (balanza(d) ? 8.4 : d.caso === 'estacas' ? 7.6 : d.caso === 'aro' ? 6.8 : 6.9), distMin: 3.5, distMax: 15,
+    distancia: d => (balanza(d) ? 8.4 : d.caso === 'estacas' ? 7.4 : d.caso === 'aro' ? 6.6 : 7.0), distMin: 3.5, distMax: 15,
     forma,
     construir(T, grupo, d, e, h) {
       Y0 = balanza(d) ? -1.2 : -0.5;
       const oscuro = h.oscuro(), M = medidas(d), est = this.est || {};
       const col = { f: h.varCss('--c-f', '#6b3dbd'), o: h.varCss('--c-o', '#a95300'), i: h.varCss('--c-i', '#07746e'), tinta: h.varCss('--ink', '#2d2340') };
-      const gris = oscuro ? '#6f6680' : '#b7aec4', metal = oscuro ? '#9aa1ab' : '#aab2bb', laton = oscuro ? '#b59a5e' : '#c7a861';
+      const gris = oscuro ? '#5d556b' : '#8f879b', metal = oscuro ? '#9aa1ab' : '#aab2bb', laton = oscuro ? '#b59a5e' : '#c7a861';
       const tx = texturas(T, oscuro);
       const sinToque = m => { m.traverse(o => { o.raycast = () => {}; }); return m; };
       const vivos = { caso: d.caso, d, h, T, quieto: !!h.ahorro || sinMovimiento() || typeof requestAnimationFrame !== 'function', partes: [], col, gris };
@@ -260,13 +260,13 @@
   function armarPesas(T, grupo, d, h, vivos) {
     const c = vivos.col;
     // El saco: un torno con la boca atada (cordel en tinta). Su tamaño crece con la raíz cúbica de los kilos.
-    const k = 0.62 * Math.cbrt(d.n / 9) + 0.18, perfil = [];
-    for (let j = 0; j <= 10; j++) { const t = j / 10; perfil.push(new T.Vector2(0.001 + 0.42 * k * Math.sin(Math.PI * Math.min(1, t * 1.15)) * (1 - 0.35 * t), 0.75 * k * t)); }
-    perfil.push(new T.Vector2(0.06 * k, 0.82 * k)); perfil.push(new T.Vector2(0.11 * k, 0.9 * k)); perfil.push(new T.Vector2(0.001, 0.91 * k));
+    const k = 0.62 * Math.cbrt(d.n / 9) + 0.18;
+    const perfil = [[0.001, 0], [0.34, 0.01], [0.42, 0.1], [0.44, 0.32], [0.41, 0.52], [0.33, 0.68], [0.16, 0.79], [0.1, 0.83], [0.17, 0.95], [0.001, 0.97]]
+      .map(([r, y]) => new T.Vector2(r * k, y * k));
     const saco = new T.Mesh(new T.LatheGeometry(perfil, h.SEG), new T.MeshPhongMaterial({ color: new T.Color(c.o), shininess: h.ahorro ? 0 : 12 }));
-    const nudo = new T.Mesh(new T.TorusGeometry(0.075 * k, 0.018, 6, h.SEG), h.material(c.tinta)); nudo.rotation.x = Math.PI / 2; nudo.position.y = 0.78 * k; saco.add(nudo);
+    const nudo = new T.Mesh(new T.TorusGeometry(0.075 * k, 0.018, 6, h.SEG), h.material(c.tinta)); nudo.rotation.x = Math.PI / 2; nudo.position.y = 0.82 * k; saco.add(nudo);
     saco.userData.dice = `El saco pesa ${d.n} kg.`;
-    grupo.add(saco); vivos.saco = { m: saco, alto: 0.91 * k };
+    grupo.add(saco); vivos.saco = { m: saco, alto: 0.97 * k };
     vivos.etqSaco = h.etiqueta(new T.Vector3(0, 0, 0), `${d.n} kg`, { color: 'c-o' });
     const lat = new T.MeshPhongMaterial({ color: new T.Color(c.i), shininess: h.ahorro ? 0 : 70, specular: new T.Color('#e8fffb') });
     vivos.pesas = PESAS.map((v, j) => {
@@ -280,7 +280,7 @@
     });
     vivos.tocables = [saco, ...vivos.pesas.map(p => p.g)];
   }
-  const mesaPesa = j => ({ x: -0.7 + 0.7 * j, y: Y0, z: 1.15 });
+  const mesaPesa = j => ({ x: -0.95 + 0.95 * j, y: Y0, z: 1.15 });
 
   function armarVarilla(T, grupo, d, h, vivos, M, madera, metal, manijas) {
     const n = d.n, W = M.varilla, tr = W / n, yv = Y0 + 0.08, zv = 0.25;
@@ -325,7 +325,7 @@
   }
   function armarEstacas(T, grupo, d, h, vivos, M, madera, metal, manijas) {
     const n = d.n, W = M.linea, R = M.ronda, zl = 1.0, cz = -0.55;
-    const poste = () => new T.InstancedMesh(new T.CylinderGeometry(0.045, 0.05, 0.42, Math.max(6, h.SEG / 3)), madera([0.2, 0.6], { color: new T.Color('#b98a63') }), n + 1);
+    const poste = () => new T.InstancedMesh(new T.CylinderGeometry(0.06, 0.065, 0.42, Math.max(6, h.SEG / 3)), madera([0.2, 0.6], { color: new T.Color('#b98a63') }), n + 1);
     const cuerda = () => new T.InstancedMesh(new T.CylinderGeometry(0.012, 0.012, 1, 5), h.material(vivos.col.tinta), n + 1);
     // Un terreno de arena para cada cerca (marco neutro: no es color de variable).
     const arena = new T.MeshLambertMaterial({ color: new T.Color(vivos.h.oscuro() ? '#5c5040' : '#e6d3ae') });
@@ -415,7 +415,7 @@
       vivos.mon.forEach(mo => {
         const [l, k] = mo.lugar, p = enPila(k);
         if (l === 'iz' || l === 'de') { const q = pl[l === 'iz' ? 0 : 1]; mo.meta = { x: q.x + p.dx, y: q.y + 0.03 + HMON / 2 + p.piso * (HMON + 0.002), z: p.dz }; }
-        else if (l === 'ba') mo.meta = { x: -1.2 + (k % 9) * 0.3, y: Y0 + HMON / 2 + 0.002, z: 1.05 + 0.3 * Math.floor(k / 9) };
+        else if (l === 'ba') { const fila = Math.min(9, vivos.d.fuera.length - 9 * Math.floor(k / 9)); mo.meta = { x: ((k % 9) - (fila - 1) / 2) * 0.34, y: Y0 + HMON / 2 + 0.002, z: 1.0 + 0.34 * Math.floor(k / 9) }; }
         else if (l === 'hallada') mo.meta = { x: 0, y: Y0 + 0.28, z: 1.2 };
         else mo.meta = { x: 2.1 + p.dx, y: Y0 + HMON / 2 + p.piso * (HMON + 0.002), z: -0.95 + p.dz };
       });
@@ -434,7 +434,7 @@
       const pieza = k => cortes.filter(c => c * t.n <= k + 1e-6).length;   // los tramos de una misma pieza van juntos
       t.meta = t.x.map((_, k) => -t.W / 2 + (k + 0.5) * t.tr + gap * (pieza(k) - (d.piezas - 1) / 2));
       const xs = d.siguiente === null ? t.W / 2 + 0.55 : -t.W / 2 + t.W * d.siguiente;
-      vivos.herr.meta = { x: xs - 0.1, y: t.yv + 0.08, z: t.zv };
+      vivos.herr.meta = { x: xs, y: t.yv + 0.08, z: t.zv };
     }
     if (vivos.arcos) {
       const a = vivos.arcos, cortes = d.cortes, n = a.n;
@@ -542,7 +542,7 @@
       vivos.monedas.computeBoundingSphere && vivos.monedas.computeBoundingSphere();
       const fin = d.fase === 'fin', gx = vivos.g.x, pl = [platillo(-1, gx), platillo(1, gx)];
       const cuenta = [d.izquierda.length, d.derecha.length, d.fuera.length];
-      const sitios = [new T.Vector3(pl[0].x, pl[0].y + 0.42, 0), new T.Vector3(pl[1].x, pl[1].y + 0.42, 0), new T.Vector3(-0.0, Y0 + 0.3, 1.5)];
+      const sitios = [new T.Vector3(pl[0].x, pl[0].y + 0.42, 0), new T.Vector3(pl[1].x, pl[1].y + 0.42, 0), new T.Vector3(0, Y0 - 0.05, 1.75)];
       vivos.etqG.forEach((e, k) => { h.moverEtiqueta(e, sitios[k], fin ? '' : `${cuenta[k]} ${k === 2 ? 'afuera' : cuenta[k] === 1 ? 'moneda' : 'monedas'}`);
         e.style.visibility = fin || (k === 2 && !cuenta[2]) ? 'hidden' : ''; });
       h.moverEtiqueta(vivos.etqPesada, new T.Vector3(-1.9, PIV + 0.6, 0), fin ? `k = ${d.pesadasTotal} pesadas` : `pesada ${d.pesada + 1} de ${d.pesadasTotal}`);
@@ -569,7 +569,7 @@
       vivos.lapiz.instanceMatrix.needsUpdate = true; vivos.huella.instanceMatrix.needsUpdate = true;
       o.scale.setScalar(1);
       herramienta(vivos, -0.32);
-      h.moverEtiqueta(vivos.etqC, new T.Vector3(vivos.herr.x.x + 0.3, vivos.herr.x.y + 0.75, vivos.herr.x.z), `c = ${d.hechos} de ${d.cortesTotal} ${d.cortesTotal === 1 ? 'corte' : 'cortes'}`);
+      h.moverEtiqueta(vivos.etqC, new T.Vector3(vivos.herr.x.x, vivos.herr.x.y + 0.8, vivos.herr.x.z), `c = ${d.hechos} de ${d.cortesTotal} ${d.cortesTotal === 1 ? 'corte' : 'cortes'}`);
       h.moverEtiqueta(vivos.etqN, new T.Vector3(0, t.yv - 0.05, t.zv + 1.05), `${d.piezas} ${d.piezas === 1 ? 'trozo' : 'trozos'}`);
     }
     if (vivos.arcos) {
@@ -593,7 +593,7 @@
       o.rotation.set(0, 0, 0); o.scale.setScalar(1);
       const hz = vivos.herr; hz.g.position.set(hz.x.x, hz.x.y, hz.x.z); hz.g.rotation.y = (hz.meta.al || 0) + Math.PI;
       const abre = 0.35 * (1 - (hz.golpe || 0)); hz.hojas[0].rotation.y = abre; hz.hojas[1].rotation.y = -abre;
-      h.moverEtiqueta(vivos.etqC, new T.Vector3(hz.x.x, hz.x.y + 0.55, hz.x.z), `c = ${d.hechos} de ${d.cortesTotal} ${d.cortesTotal === 1 ? 'corte' : 'cortes'}`);
+      h.moverEtiqueta(vivos.etqC, new T.Vector3(hz.x.x, hz.x.y + 0.9, hz.x.z), `c = ${d.hechos} de ${d.cortesTotal} ${d.cortesTotal === 1 ? 'corte' : 'cortes'}`);
       const texto = d.entera ? '1 aro entero' : d.piezas === 1 ? '1 trozo: se abrió' : `${d.piezas} trozos`;
       h.moverEtiqueta(vivos.etqN, new T.Vector3(0, a.y + 0.1, a.cz), texto);
     }
@@ -610,7 +610,7 @@
         cc.cu.instanceMatrix.needsUpdate = true; o.scale.setScalar(1);
       }
       herramienta(vivos, 0);
-      h.moverEtiqueta(vivos.etqL, new T.Vector3(medidas(d).linea / 2 + 0.15, Y0 + 0.75, 1.25), `línea: ${d.abierta.plantadas} de ${d.abierta.total} estacas`);
+      h.moverEtiqueta(vivos.etqL, new T.Vector3(-medidas(d).linea / 4, Y0 + 0.05, 1.55), `línea: ${d.abierta.plantadas} de ${d.abierta.total} estacas`);
       h.moverEtiqueta(vivos.etqR, new T.Vector3(0, Y0 + 0.72, -0.55), `cerco: ${d.cerrada.plantadas} de ${d.cerrada.total} estacas`);
     }
     if (vivos.festejo) { festejar(vivos, vivos.festejo); vivos.festejo = null; }
@@ -618,7 +618,7 @@
   function herramienta(vivos, inclina) {
     const hz = vivos.herr; hz.g.position.set(hz.x.x, hz.x.y - 0.16 * (hz.golpe || 0), hz.x.z);
     if (vivos.cercas) hz.g.rotation.set(0, 0, -0.5 * (hz.golpe || 0) + 0.25);
-    else if (inclina) hz.g.rotation.set(0, -0.35, 0);
+    else if (inclina) hz.g.rotation.set(0, -Math.PI / 2 + 0.25, 0);
   }
   function festejar(vivos, que) {
     const A = Kit.ambiente3d;
