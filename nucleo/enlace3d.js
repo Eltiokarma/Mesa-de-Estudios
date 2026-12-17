@@ -24,10 +24,10 @@
   // clave: { formula, nombre (del día a día), par: [a, b] del enlace que se mide, estructura, red: cómo se arma, radios }
   const SUSTANCIAS = {
     NaCl: { formula: 'NaCl', nombre: 'sal de mesa', par: ['Na', 'Cl'], estructura: 'red iónica', red: 'sal', iones: { Na: '+', Cl: '−' }, r: { Na: 0.13, Cl: 0.19 } },
-    MgO: { formula: 'MgO', nombre: 'forro de hornos', par: ['Mg', 'O'], estructura: 'red iónica', red: 'sal', iones: { Mg: '2+', O: '2−' }, r: { Mg: 0.12, O: 0.17 } },
+    MgO: { formula: 'MgO', nombre: 'ladrillo de horno', par: ['Mg', 'O'], estructura: 'red iónica', red: 'sal', iones: { Mg: '2+', O: '2−' }, r: { Mg: 0.12, O: 0.17 } },
     CaF2: { formula: 'CaF₂', nombre: 'fluorita', par: ['Ca', 'F'], estructura: 'red iónica', red: 'fluorita', iones: { Ca: '2+', F: '−' }, r: { Ca: 0.13, F: 0.13 } },
     C: { formula: 'C', nombre: 'diamante', par: ['C', 'C'], estructura: 'red covalente', red: 'diamante', r: { C: 0.1 } },
-    SiO2: { formula: 'SiO₂', nombre: 'cuarzo, arena', par: ['Si', 'O'], estructura: 'red covalente', red: 'cristobalita', r: { Si: 0.085, O: 0.065 } },
+    SiO2: { formula: 'SiO₂', nombre: 'arena', par: ['Si', 'O'], estructura: 'red covalente', red: 'cristobalita', r: { Si: 0.085, O: 0.065 } },
     H2O: { formula: 'H₂O', nombre: 'hielo', par: ['O', 'H'], estructura: 'moléculas', molecula: 'H2O' },
     CO2: { formula: 'CO₂', nombre: 'hielo seco', par: ['C', 'O'], estructura: 'moléculas', molecula: 'CO2' },
     CH4: { formula: 'CH₄', nombre: 'metano', par: ['C', 'H'], estructura: 'moléculas', molecula: 'CH4' },
@@ -217,10 +217,10 @@
     while (cola.length) { const i = cola.shift(); for (const j of vec[i]) if (dist[j] === Infinity) { dist[j] = dist[i] + 1; cola.push(j); } }
     return { dist, max: Math.max(...dist.filter(Number.isFinite)) };
   }
-  // t de 0 a 100 (%): el frente llega al último átomo alcanzable al 80 % y se queda ahí hasta el 100 %.
+  // t de 0 a 100 (%): el frente pasa por el último átomo alcanzable antes del 80 %; después todo queda quieto y aclarado.
   // Por átomo: alcanzado (0 o 1) y frente (1 justo cuando llega la luz, baja a 0 en un enlace).
   function luz(x, t) {
-    const r = recorrido(x), f = Math.max(0, Math.min(1, (t || 0) / 80)) * (r.max + 0.5);
+    const r = recorrido(x), f = Math.max(0, Math.min(1, (t || 0) / 80)) * (r.max + 1.5);
     const atomos = r.dist.map(d => (d <= f ? { alcanzado: 1, frente: Math.max(0, 1 - (f - d)) } : { alcanzado: 0, frente: 0 }));
     const alcanzados = atomos.filter(a => a.alcanzado).length;
     return { atomos, alcanzados, alcanzables: r.dist.filter(Number.isFinite).length, total: x.atomos.length, todo: alcanzados === x.atomos.length };
