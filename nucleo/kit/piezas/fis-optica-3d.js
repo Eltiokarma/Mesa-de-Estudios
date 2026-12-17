@@ -48,7 +48,7 @@
   const S = 0.1;                                    // 1 cm = 0,1 de la escena
   const R_RAYO = 0.022, R_LUZ = 0.075;
   const VISTAS = {
-    curvo: { giro: -30, inclinacion: 14 }, plano: { giro: 24, inclinacion: 16 }, dos: { giro: 0, inclinacion: 55 }, agua: { giro: -20, inclinacion: 10 },
+    curvo: { giro: -24, inclinacion: 14 }, plano: { giro: 24, inclinacion: 16 }, dos: { giro: 0, inclinacion: 55 }, agua: { giro: -20, inclinacion: 10 },
   };
   const CURVOS = ['concavo', 'convexo', 'convergente', 'divergente'];
   const tipoDe = elem => (CURVOS.includes(elem) ? 'curvo' : elem);
