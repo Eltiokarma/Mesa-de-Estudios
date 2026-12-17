@@ -2203,6 +2203,60 @@
     ],
   };
 
+  // ---------- Rectas y planos en el aula (laboratorio 3D, Mesa 3.0: exploración libre, sin predicciones) ----------
+  // Siete situaciones de examen dentro de un aula ABCD-EFGH (E encima de A). Ángulos, distancias y posiciones los
+  // calcula nucleo/solidos3d.js (aula, posicionRectas); la pieza geo-espacio-3d dibuja lo mismo y los retos lo miden.
+  const aula3 = v => S3().aula(v.sit, v.a, v.b, v.c);
+  const grad = x => `${igual(x)}°`;
+  const LEE_AULA = {
+    secantes: g => ['AG y CE se cortan', SEP, dH(`φ ${grad(g.angulo)}`)],
+    paralelas: g => ['AB y HG son paralelas', SEP, dI(`AH ${igual(g.distancia)} m`)],
+    cruzadas: g => ['AC y EF se cruzan', SEP, dH(`φ ${grad(g.angulo)}`), SEP, dI(`AE ${igual(g.distancia)} m`)],
+    perpendicular: g => [dI('AE ⟂ piso'), SEP, `90° con AB, AC y AD`, SEP, dI(`AE ${igual(g.distancia)} m`)],
+    proyeccion: g => [dH(`θ ${grad(g.angulo)}`), SEP, `sombra AC ${igual(g.sombra)} m`, SEP, dI(`GC ${igual(g.altura)} m`)],
+    tres: g => ['EA ⟂ piso, AB ⟂ ℓ', SEP, dO(`EB ${igual(g.distancia)} m`)],
+    diedro: g => [dH(`α ${grad(g.angulo)}`), SEP, 'ángulo plano DAH'],
+  };
+  const mesaAula3d = {
+    id: 'rectas-aula-3d', titulo: 'Rectas y planos en el aula', pieza: 'geo-espacio-3d',
+    consigna: 'Elige una situación y gira el aula con el dedo. Cambia el largo, el ancho y el alto: mira qué medida cambia y cuál no.',
+    controles: [
+      { id: 'sit', etiqueta: 'Situación', opciones: [
+        { valor: 'secantes', texto: 'se cortan' }, { valor: 'paralelas', texto: 'paralelas' }, { valor: 'cruzadas', texto: 'se cruzan' },
+        { valor: 'perpendicular', texto: 'perpendicular al piso' }, { valor: 'proyeccion', texto: 'sombra en el piso' },
+        { valor: 'tres', texto: 'tres perpendiculares' }, { valor: 'diedro', texto: 'diedro' }] },
+      { id: 'a', etiqueta: 'largo AB', min: 3, max: 8, paso: 1, inicio: 6, unidad: 'm', decimales: 0 },
+      { id: 'b', etiqueta: 'ancho AD', min: 3, max: 6, paso: 1, inicio: 4, unidad: 'm', decimales: 0 },
+      { id: 'c', etiqueta: 'alto AE', min: 2, max: 6, paso: 1, inicio: 3, unidad: 'm', decimales: 0 },
+    ],
+    dibujo: v => ({ datos: { modo: 'aula', sit: v.sit, a: v.a, b: v.b, c: v.c }, estado: {} }),
+    lectura: v => LEE_AULA[v.sit](aula3(v)),
+    invitaciones: [
+      { texto: 'En «se cruzan», haz que AC y EF formen 45°.',
+        logrado: v => v.sit === 'cruzadas' && casi(aula3(v).angulo, 45, 1e-7),
+        bien: 'Piso cuadrado: AC va a 45° de AB, y AB es la copia de EF.',
+        pista: 'φ depende del largo y del ancho; el alto solo cambia AE.' },
+      { texto: 'En «sombra en el piso», deja la diagonal AG a 45° del piso.',
+        logrado: v => v.sit === 'proyeccion' && casi(aula3(v).angulo, 45, 1e-7),
+        bien: 'La altura GC mide lo mismo que la sombra AC: el triángulo ACG es isósceles.',
+        pista: 'Con largo 3 y ancho 4, la sombra AC mide 5. ¿Y el alto?' },
+      { texto: 'En «tres perpendiculares», lleva a 5 m la distancia EB de E a la recta ℓ.',
+        logrado: v => v.sit === 'tres' && casi(aula3(v).distancia, 5, 1e-9),
+        bien: 'EA y AB son los catetos: 3 y 4 dan 5. El ancho no cuenta.' },
+      { texto: 'Abre el diedro entre el piso y el plano ABGH hasta 45°.',
+        logrado: v => v.sit === 'diedro' && casi(aula3(v).angulo, 45, 1e-7),
+        bien: 'Alto igual al ancho: DAH es medio ángulo recto. El largo no cuenta.',
+        pista: 'El ángulo plano vive en la pared ADHE: mira el ancho AD y el alto AE.' },
+      { texto: 'En «se cortan», consigue que las diagonales AG y CE formen 90°.',
+        logrado: v => v.sit === 'secantes' && casi(aula3(v).angulo, 90, 1e-7),
+        bien: 'El rectángulo ACGE es un cuadrado: sus diagonales son perpendiculares.',
+        pista: 'Busca que el alto AE mida lo mismo que la diagonal AC del piso.' },
+      { texto: 'En «paralelas», separa AB y HG justo 5 m.',
+        logrado: v => v.sit === 'paralelas' && casi(aula3(v).distancia, 5, 1e-9),
+        bien: 'AH es la diagonal de la pared ADHE: ancho 3 y alto 4 dan 5.' },
+    ],
+  };
+
   return {
     unidad: 'geometria.geometria-del-espacio',
     version: '0.3.0',
@@ -2255,9 +2309,11 @@
         def: 'Figura plana que se obtiene al abrir las caras de un sólido o de un rincón sobre la mesa.',
         ejemplos: ['Una caja de cartón desarmada y aplanada.', 'Las tres caras de un rincón cortadas por una arista y abiertas.', 'El molde de papel con el que se arma un dado.'] },
     ],
-    // Laboratorio: las tres mesas libres son más ricas que sus ideas (rango completo, caso límite y un control más).
-    laboratorio: [mesaEspacio3d, mesaSombra, mesaTres, mesaDiedro],
+    // Laboratorio: primero el aula en 3D (siete situaciones, Mesa 3.0) y la varilla y el diedro; las tres mesas libres
+    // son más ricas que sus ideas (rango completo, caso límite y un control más).
+    laboratorio: [mesaAula3d, mesaEspacio3d, mesaSombra, mesaTres, mesaDiedro],
     laboratorioIdeas: {
+      'rectas-aula-3d': ['rectas-cruzadas', 'recta-perpendicular', 'proyeccion-y-angulo', 'tres-perpendiculares', 'diedro'],
       'varilla-diedro-3d': ['proyeccion-y-angulo', 'diedro'],
       'sombra-libre': ['proyeccion-y-angulo'],
       'tres-perpendiculares-libre': ['tres-perpendiculares'],
