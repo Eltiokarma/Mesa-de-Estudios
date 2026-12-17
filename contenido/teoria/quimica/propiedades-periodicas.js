@@ -29,10 +29,12 @@
  * Fuentes (no van al alumno): OpenStax Chemistry 2e §6.5; tabla periódica IUPAC; Shannon (1976), Acta Cryst. A32.
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
-  if (typeof module === 'object' && module.exports) module.exports = def;
+  const nodo = typeof module === 'object' && module.exports;
+  // nucleo/tendencias3d.js calcula la mesa 3D «La maqueta de las tendencias» (Mesa 6, 17 dic 2026).
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/tendencias3d.js')) : fabrica(root.Kit, root.Tendencias3D);
+  if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, TD) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   function azar(s) {
@@ -1553,6 +1555,62 @@
   const MENOR4 = Math.min(...TODOS.filter(z => lugar(z).periodo === 4).map(z => RADIO[z]));
   const SIMBV = z => (z >= 21 && z <= 30 ? `${SIMB[z]} (d)` : SIMB[z]);
 
+  // Mesa 6 (17 dic 2026): «La maqueta de las tendencias», la mesa 3D que va primera. La tabla como maqueta de museo: los
+  // 34 representativos de los periodos 1 a 5, cada uno con una columna tan alta como la propiedad elegida. Al cambiar de
+  // propiedad, las columnas suben en una ola que sigue la tendencia; un anillo de bronce cae sobre la más alta. Todo lo
+  // calcula nucleo/tendencias3d.js (valores, alturas, ola, foco, rótulos y excepciones); la pieza quim-relieve-3d solo
+  // dibuja. Colores: los del mapa de la unidad (radio c-i, energía c-h, EN c-f; el carácter metálico se lee con la EI).
+  const TD_MAG = { radio: 'radio', ei: 'energia', ae: 'energia', metal: 'energia', en: 'en' };
+  const TD_OP = [{ valor: 'radio', texto: 'Radio' }, { valor: 'ei', texto: 'Ionización' }, { valor: 'ae', texto: 'Afinidad' },
+    { valor: 'en', texto: 'Electronegatividad' }, { valor: 'metal', texto: 'Carácter metálico' }];
+  const tdF = (p, t) => ficha(TD_MAG[p])(t);
+  // sinUnidad: la unidad va solo en el último número de la lectura (tope de 12 palabras).
+  const tdNum = (p, z, sinUnidad) => tdF(p, `${TD.elemento(z).s} ${sinUnidad ? TD.numero(p, z).replace(/ (pm|kJ\/mol)$/, '') : TD.numero(p, z)}`);
+  const tdCorto = p => (p === 'metal' ? 'Metálico' : TD.PROPS[p].letra === 'r' ? 'Radio' : TD.PROPS[p].letra);
+  function lecturaMaqueta(v) {
+    const p = v.p, k = v.caso, c = TD.CASOS[k];
+    if (c.par) {
+      const [a, b] = c.par, g = TD.ganador(p, a, b);
+      // La AE se escribe negativa y el carácter metálico se lee con la EI: ahí se dice cuál columna es más alta.
+      if (p === 'metal' || p === 'ae') return [`${tdCorto(p)}: `, tdNum(p, a, true), ' · ', tdNum(p, b), ` · más alta: ${TD.elemento(g).s}`];
+      return [`${tdCorto(p)}: `, tdNum(p, a), ` ${g === null ? 'y' : g === a ? '>' : '<'} `, tdNum(p, b)];
+    }
+    if (k === 'excepciones') {
+      const d = TD.destacadas(p);
+      if (!d.length) return [`${tdCorto(p)}: ningún vecino va contra la tendencia`];
+      const sup = x => { const g = TD.ganador(p, x.a, x.b), o = g === x.a ? x.b : x.a; return `${TD.elemento(g).s} supera a ${TD.elemento(o).s}`; };
+      return ['Contra la tendencia: ', tdF(p, d.map(sup).join('; '))];
+    }
+    const [M, m] = k === 'toda' ? [TD.extremo(p, true), TD.extremo(p, false)] : TD.rotulados(p, k);
+    return [`${k === 'toda' ? tdCorto(p) : c.nombre}: más alta `, tdNum(p, M, true), ', más baja ', tdNum(p, m)];
+  }
+  const MESA_MAQUETA = {
+    // Exploración libre (decisión de Gerson, 15 nov: sin predicciones; los retos son invitaciones).
+    id: 'maqueta-tendencias', titulo: 'La maqueta de las tendencias', pieza: 'quim-relieve-3d',
+    consigna: 'Cada columna mide la propiedad de su elemento. Cambia de propiedad y mira hacia dónde sube la maqueta.',
+    controles: [
+      { id: 'p', etiqueta: 'Propiedad', opciones: TD_OP },
+      { id: 'caso', etiqueta: 'Mirar', opciones: TD.ORDEN_CASOS.map(k => ({ valor: k, texto: TD.CASOS[k].nombre })) },
+      { id: 'giro', etiqueta: 'Giro', min: -35, max: 35, paso: 5, inicio: 0, unidad: '°', decimales: 0, auto: { velocidad: 5, modo: 'rebota' } },
+    ],
+    dibujo: v => ({ pieza: 'quim-relieve-3d', datos: Object.assign(TD.escena({ p: v.p, caso: v.caso }), { giro: v.giro || 0 }), estado: {} }),
+    lectura: v => lecturaMaqueta(v),
+    invitaciones: [
+      { texto: 'Busca la propiedad en que la columna más alta es la de un gas noble.', logrado: v => TD.elemento(TD.extremo(v.p, true)).noble,
+        bien: `La ionización: el helio cuesta ${TD.numero('ei', 2)}, lo máximo de toda la tabla.`, pista: 'Mira dónde cae el anillo de bronce en cada propiedad.' },
+      { texto: 'Con la ionización, muestra las dos excepciones del periodo 2.', logrado: v => v.p === 'ei' && v.caso === 'excepciones',
+        bien: `N supera a O (${TD.valor('ei', 7)} contra ${TD.valor('ei', 8)}) y Be supera a B: van contra la tendencia.`, pista: 'Elige «Ionización» y «Excepciones».' },
+      { texto: 'En los halógenos, busca una propiedad que crece hacia arriba donde el cloro gana.',
+        logrado: v => v.caso === 'halogenos' && TD.crece(v.p).grupo === 'arriba' && TD.ganador(v.p, 9, 17) === 17,
+        bien: `La afinidad: el cloro libera ${TD.valor('ae', 17)} kJ/mol y el flúor, ${TD.valor('ae', 9)}.`, pista: 'Elige «Halógenos» y prueba las propiedades una por una.' },
+      { texto: 'Pon el flúor junto al yodo y busca una propiedad en que gane el yodo.', logrado: v => v.caso === 'f-i' && TD.ganador(v.p, 9, 53) === 53,
+        bien: 'El yodo, cuatro niveles más abajo, es más grande y más metálico.', pista: 'Elige «F y I»: el radio crece hacia abajo.' },
+      { texto: 'Guarda Na y Cl con el radio y otra vez con la ionización.',
+        logrado: (v, g) => g.some(a => a.caso === 'na-cl' && a.p === 'radio') && g.some(a => a.caso === 'na-cl' && a.p === 'ei'),
+        bien: `El sodio gana en radio (${TD.valor('radio', 11)} contra ${TD.valor('radio', 17)} pm) y el cloro, en ionización.`, pista: 'Elige «Na y Cl», guarda con el radio, cambia a ionización y guarda otra vez.' },
+    ],
+  };
+
   return {
     unidad: 'quimica.propiedades-periodicas',
     version: '0.3.0',
@@ -1560,7 +1618,8 @@
     calidad: 2,
     colores: COLORES,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/quim-tabla.js', '/nucleo/kit/piezas/quim-tira.js', '/nucleo/kit/piezas/quim-molecula.js'],
+    requiere: ['/nucleo/kit/piezas/quim-tabla.js', '/nucleo/kit/piezas/quim-tira.js', '/nucleo/kit/piezas/quim-molecula.js',
+      '/nucleo/tendencias3d.js', '/nucleo/kit/piezas/quim-relieve-3d.js'],
     // Tabla de letras (propuesta §7; regla letras-datos).
     letras: { Z: 'número atómico', r: 'radio (atómico o iónico)', X: 'un elemento sin nombre', Q: 'un elemento sin nombre', R: 'un elemento sin nombre', e: 'electrón', g: 'en estado gaseoso' },
     historia: {
@@ -1617,6 +1676,7 @@
     // Laboratorio (docs/teoria.md §4b): mesas sin preguntas. La primera da las tres propiedades de un elemento a la
     // vez, del H al Kr; la segunda pone dos elementos lado a lado, cada uno con su casilla arrastrable.
     laboratorio: [
+      MESA_MAQUETA,
       {
         id: 'tres-propiedades', titulo: 'Un elemento, tres propiedades', pieza: 'quim-tabla',
         consigna: 'La casilla recorre la tabla sola, también los de transición. Cambia la propiedad del fondo; pausa o arrastra la casilla para comparar vecinos.',
@@ -1669,6 +1729,7 @@
       },
     ],
     laboratorioIdeas: {
+      'maqueta-tendencias': ['radio-atomico-ionico', 'energia-ionizacion', 'electronegatividad'],
       'tres-propiedades': ['radio-atomico-ionico', 'energia-ionizacion', 'electronegatividad'],
       'dos-elementos': ['radio-atomico-ionico', 'energia-ionizacion', 'electronegatividad'],
     },

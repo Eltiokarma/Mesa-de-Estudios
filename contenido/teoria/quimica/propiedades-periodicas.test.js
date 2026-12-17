@@ -55,7 +55,7 @@ test('las cuatro ideas en el orden de la propuesta; pasaría el validador con ca
     ['energía de ionización', 'afinidad electrónica', 'energías de ionización sucesivas'],
     ['electronegatividad', 'par compartido', 'tendencia periódica'],
   ]);
-  assert.deepEqual(def.laboratorio.map(m => m.id), ['tres-propiedades', 'dos-elementos']);
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['maqueta-tendencias', 'tres-propiedades', 'dos-elementos']);   // Mesa 6: la maqueta 3D va primera
 });
 
 // Todo lo que se lee en una idea, y todas sus figuras.
