@@ -63,10 +63,12 @@
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
   // nucleo/fisica3d.js arma la mesa 3D «La pelota y sus dos sombras» con el motor de plantillas/tiro-parabolico (regla 1).
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/fisica3d.js')) : fabrica(root.Kit, root.Fisica3D);
+  // nucleo/tiro3d.js arma la mesa «El patio de los lanzamientos» con el mismo motor (Mesa 2.0); se lee al usarla.
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/fisica3d.js'), () => require('../../../nucleo/tiro3d.js'))
+    : fabrica(root.Kit, root.Fisica3D, () => root.Tiro3D);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, F3) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, F3, P3D) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   const G = 10; // convención del examen, declarada en la condición de cada regla y en los datos
@@ -2271,6 +2273,66 @@
     ],
   };
 
+  // El patio de los lanzamientos (Mesa 2.0, 17 dic 2026; docs/3d.md): un lanzapelotas en cinco escenarios (azotea con
+  // piscina, cancha, dos pelotas a ángulos complementarios, balcón y canasta). La pelota sale sola una y otra vez y deja
+  // sus dos sombras con una marca cada medio segundo (cada cuarto en la canasta). Exploración libre, sin predicciones.
+  // Todo número sale de nucleo/tiro3d.js, que usa el motor de plantillas/tiro-parabolico (regla 1).
+  const P3 = val => P3D().escena(val);
+  const SUELO = ['cancha', 'dos'];
+  const mesaPatio = {
+    id: 'patio-3d', titulo: 'El patio de los lanzamientos', pieza: 'fis-patio-3d',
+    consigna: 'Elige dónde lanzar, cambia la rapidez y el ángulo, y gira el patio. Mira las dos sombras de la pelota.',
+    controles: [
+      { id: 'caso', etiqueta: 'Situación', opciones: [['azotea', 'Azotea'], ['cancha', 'Cancha'], ['dos', 'Dos pelotas'], ['balcon', 'Balcón'], ['canasta', 'Canasta']]
+        .map(([valor, texto]) => ({ valor, texto })), inicio: 'cancha' },
+      { id: 'v0', etiqueta: 'v₀', color: 'c-o', min: 5, max: 20, paso: 1, inicio: 20, unidad: 'm/s', decimales: 0 },
+      { id: 'ang', etiqueta: 'Ángulo', opciones: [0, 15, 30, 37, 45, 53, 60, 75].map(a => ({ valor: a, texto: `${a}°` })), inicio: 30 },
+      // t corre solo, en tiempo real; al caer, la pelota espera en el piso hasta que t vuelve a 0.
+      { id: 't', etiqueta: 't', color: 'c-i', min: 0, max: 6, paso: 0.1, inicio: 0, unidad: 's', decimales: 1,
+        auto: { velocidad: 1, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: P3(val).datos, estado: {} }),
+    lectura: val => {
+      const r = P3(val);
+      if (!r.vuela) return ['A 0° desde el suelo no vuela: sube el ángulo.'];
+      // Al caer: dónde y cuándo (con dos pelotas, también la otra). En la cima: vy vale 0. En vuelo: x e y del momento.
+      if (!r.enAire) {
+        if (r.gemela) return ['Cayó a ', px(`${f(r.cae, 1)} m`), `; la de ${r.gemela.ang}°, a `, px(`${f(r.gemela.alcance, 1)} m`)];
+        return ['Cayó a ', px(`${f(r.cae, 1)} m`), ' tras ', pt(`${f(r.tVuelo, 2)} s`), r.acierta ? ': ¡adentro!' : ''];
+      }
+      if (r.enCima) return ['En la cima, a ', pt(`${f(r.t, 2)} s`), ': ', pv('vy = 0'), ', ', ph(`y = ${f(r.y, 1)} m`)];
+      return ['A los ', pt(`${f(r.t, 2)} s`), ': ', px(`x = ${f(r.x, 1)} m`), ', ', ph(`y = ${f(r.y, 1)} m`)];
+    },
+    invitaciones: [
+      { texto: 'Pausa la pelota justo en lo más alto de su camino.',
+        logrado: val => P3(val).enCima,
+        bien: 'En la cima, la sombra de la pared se detiene; la del piso sigue igual.',
+        pista: 'Pausa cerca de la cima; ajusta t hasta que desaparezca la flecha vy.',
+        testigo: [{ caso: 'cancha', v0: 20, ang: 30, t: 1 }] },
+      { texto: 'En la azotea, lanza de lado (0°) y haz caer la pelota en la piscina.',
+        logrado: val => val.caso === 'azotea' && val.ang === 0 && P3(val).acierta,
+        bien: 'De lado, cae en 2 s con cualquier rapidez: la rapidez solo cambia dónde cae.',
+        pista: 'Cae en 2 s. ¿Con qué rapidez avanza 20 m en 2 s?',
+        testigo: [{ caso: 'azotea', v0: 10, ang: 0, t: 0 }] },
+      { texto: 'Guarda dos tiros desde el suelo con la misma rapidez, distinto ángulo y el mismo alcance.',
+        logrado: (val, guardados) => guardados.some(p => guardados.some(q => SUELO.includes(p.caso) && SUELO.includes(q.caso) && p.v0 === q.v0
+          && p.ang !== q.ang && Math.abs(P3(p).alcance - P3(q).alcance) < 1e-9 && P3(p).vuela && P3(q).vuela)),
+        bien: 'Ángulos que suman 90° caen en el mismo sitio. Míralo en «Dos pelotas».',
+        pista: 'Guarda uno a 30°, cambia solo el ángulo a 60° y guarda otra vez.',
+        testigo: [{ caso: 'cancha', v0: 20, ang: 30, t: 0 }, { caso: 'cancha', v0: 20, ang: 60, t: 0 }] },
+      { texto: 'Desde el balcón, haz que la pelota esté justo 3 s en el aire.',
+        logrado: val => val.caso === 'balcon' && P3(val).vuela && Math.abs(P3(val).tVuelo - 3) < 1e-9,
+        bien: 'Sube 1 s hasta 20 m y baja esos 20 m en 2 s.',
+        pista: 'Debe salir subiendo a 10 m/s. Prueba con 30°.',
+        testigo: [{ caso: 'balcon', v0: 20, ang: 30, t: 0 }] },
+      { texto: 'En la canasta, encesta: la pelota debe entrar bajando por el aro.',
+        logrado: val => val.caso === 'canasta' && P3(val).acierta,
+        bien: 'Entra más de un tiro: la misma rapidez sirve con dos ángulos distintos.',
+        pista: 'Empieza con 9 m/s y prueba ángulos entre 37° y 60°.',
+        testigo: [{ caso: 'canasta', v0: 9, ang: 45, t: 0 }] },
+    ],
+  };
+
   // Un color fijo por magnitud (idea A1; las ideas que faltan lo siguen). Los mismos de MRU y de MRUV.
   const COLORES = { velocidad: 'o', tiempo: 'i', posición: 'f', altura: 'f', aceleración: 'h' };
 
@@ -2291,7 +2353,7 @@
       h: 'lo que ha caído, hacia abajo', H: 'altura máxima', R: 'alcance', d: 'distancia al origen', g: 'gravedad', a_y: 'aceleración vertical',
       'θ': 'ángulo con la horizontal' },
     requiere: ['/nucleo/kit/piezas/fis-tiro.js', '/nucleo/kit/piezas/ejes.js', '/plantillas/tiro-parabolico/motor.js', '/nucleo/fisica3d.js',
-      '/nucleo/kit/piezas/fis-espacio-3d.js'],
+      '/nucleo/kit/piezas/fis-espacio-3d.js', '/nucleo/tiro3d.js', '/nucleo/kit/piezas/fis-patio-3d.js'],
     // Glosario del tema (docs/teoria.md, 4d): las palabras que esta unidad estrena en el curso. Velocidad, rapidez y MRU
     // vienen de Movimiento rectilíneo uniforme; aceleración, caída libre, gravedad, parábola y altura máxima, de MRUV y
     // caída libre; componente, de Vectores: aquí no se definen y el lector las marca «se explica en…». Las once palabras
@@ -2378,6 +2440,7 @@
     // Laboratorio: juego libre, sin preguntas. El tiro libre abre el rango (5 a 30 m/s, 15° a 75°) para probar el caso
     // raro: ángulos que suman 90° llegan igual de lejos. La rueda y el giro se fueron con Movimiento circular.
     laboratorio: [
+      mesaPatio,
       mesaSombras,
       {
         id: 'tiro-libre', titulo: 'Tiro con cualquier ángulo', pieza: 'ejes',
@@ -2419,6 +2482,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov). Las dos son de lanzar con ángulo; en la fase 3,
     // `tiro-libre` pasa a «Altura máxima y alcance».
     laboratorioIdeas: {
+      'patio-3d': ['un-reloj-dos-ejes', 'tiro-oblicuo'],
       'dos-sombras-3d': ['tiro-oblicuo'],
       'tiro-libre': ['altura-y-alcance'],
     },
