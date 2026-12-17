@@ -17,7 +17,8 @@ test('se registra en el kit con su parte viva', () => {
 test('el respaldo plano dibuja cada región y el ángulo que da el motor', () => {
   const d = datos(3, 1, 100), s = P.dibujar(d);
   assert.match(s, /^<svg/);
-  assert.equal((s.match(/fill="var\(--muted/g) || []).length, 3);          // tres átomos unidos
+  assert.equal((s.match(/r="15" fill="#f2e9da"/g) || []).length, 3);       // tres átomos unidos, marfil (tercera vuelta)
+  assert.equal((s.match(/r="19" fill="#c98f2e"/g) || []).length, 1);       // el central, ámbar
   assert.equal((s.match(/fill-opacity="0.3"/g) || []).length, 1);          // un par libre
   assert.match(s, /var\(--c-i\)/);                                          // el arco del ángulo, turquesa
   assert.ok(s.includes(`${Kit.formatear(R.equilibrio(3, 1).menor, 1)}°`));
@@ -128,4 +129,58 @@ test('molécula real en vivo: mover lleva átomos, barras dobles y símbolos igu
     a.forEach((x, i) => assert.ok(x.p.distanceTo(b[i].p) < 1e-9));
     assert.equal(a[0].style.fontFamily, Kit.trazo.SERIF);
   }
+});
+
+// Tercera vuelta (17 dic): mundo y vida. El modelo genérico no usa colores de variable; el arco se dibuja entrando.
+test('modelo de bolas y varillas: ámbar y marfil lejos de los colores de variable, en claro y en oscuro', () => {
+  const dec = c => { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+  const ok = h => {
+    const [r, g, b] = [1, 3, 5].map(i => dec(parseInt(h.slice(i, i + 2), 16)));
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
+  };
+  const dE = (a, b) => Math.hypot(...ok(a).map((x, i) => x - ok(b)[i]));
+  const VAR = { claro: ['#a95300', '#07746e', '#6b3dbd', '#c02a5c', '#3d6b0c'], oscuro: ['#f0a04a', '#3dcdc3', '#ab8cf2', '#f17384', '#a3d65e'] };
+  for (const modo of ['claro', 'oscuro']) for (const k of ['central', 'atomo']) for (const v of VAR[modo]) {
+    assert.ok(dE(P.KIT[modo][k], v) >= 0.1, `${modo} ${k} contra ${v}: ${dE(P.KIT[modo][k], v).toFixed(3)}`);
+  }
+  // La nube del par libre es un tinte del mismo violeta (más claro, mismo matiz).
+  assert.equal(P.mezclar('#6b3dbd', '#ffffff', 0), '#6b3dbd');
+  assert.equal(P.mezclar('#6b3dbd', '#ffffff', 1), '#ffffff');
+  assert.deepEqual(P.spec.ambiente, { respiro: true, suelo: false });
+});
+
+test('vida: el arco se dibuja entrando (DUR.corto, llegar); el central late al llegar a la forma', () => {
+  require('../ambiente3d.js');
+  const A = Kit.ambiente3d;
+  const T = vm.runInNewContext(`${fs.readFileSync(path.join(__dirname, '../../../app/vendor/three/three-mesa.min.js'), 'utf8')};THREE`, {});
+  const h = { SEG: 8, material: c => new T.MeshPhongMaterial({ color: new T.Color(c) }), oscuro: () => false, varCss: (n, x) => x, etiqueta: () => ({}), moverEtiqueta: () => {} };
+  const reloj = performance.now, t0 = 1e6;
+  let ahora = t0;
+  performance.now = () => ahora;
+  try {
+    const g = new T.Group(), d = datos(3, 1, 100);
+    P.spec.construir(T, g, d, {}, h);
+    const u = g.userData.regiones, th = d.menor.grados * Math.PI / 180;
+    assert.equal(u.arco.userData.entra, t0);
+    const largo = () => { u.arco.onBeforeRender(); return u.arco.userData.dib; };
+    ahora = t0; assert.ok(largo() < 0.02, 'empieza sin largo');
+    ahora = t0 + A.DUR.corto / 2; assert.ok(Math.abs(largo() - th * A.curvas.llegar(0.5)) < 1e-6, 'a la mitad, con llegar');
+    ahora = t0 + A.DUR.corto + 1; assert.ok(Math.abs(largo() - th) < 1e-6, 'termina en el ángulo');
+    assert.equal(u.arco.userData.entra, 0);
+    // El rótulo del arco dice el ángulo final desde el principio (no se anima una medida).
+    assert.equal(u.arco.geometry.attributes.position.count, new T.TorusGeometry(0.62, 0.032, 6, 24, 1).attributes.position.count);
+    // Llegar a la forma: el central late una vez (sin pulso de ambiente en Node, solo se marca).
+    const g2 = new T.Group(), d2 = Object.assign(datos(3, 1, 10), { quieto: false });
+    P.spec.construir(T, g2, d2, {}, h);
+    assert.equal(g2.userData.regiones.llego, false);
+    P.spec.mover(T, g2, Object.assign(datos(3, 1, 90), { quieto: true }), {}, h);
+    assert.equal(g2.userData.regiones.llego, true);
+    // Con ahorro, el arco no entra (aparece entero) y no hay borde.
+    const g3 = new T.Group();
+    P.spec.construir(T, g3, d, {}, Object.assign({}, h, { ahorro: true }));
+    assert.equal(g3.userData.regiones.arco.userData.entra, 0);
+    assert.equal(g3.userData.regiones.central.children.length, 0);
+    assert.equal(u.central.children.length, 1);
+  } finally { performance.now = reloj; }
 });
