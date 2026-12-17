@@ -78,6 +78,12 @@
     if (pl.cara && pl.rotuloCara) x.push(`<text x="${n((pl.cara[0][0] + pl.cara[2][0]) / 2)}" y="${n((pl.cara[0][1] + pl.cara[2][1]) / 2)}" fill="${col('c-f')}" font-size="12" font-weight="700" text-anchor="middle">${esc(pl.rotuloCara)}</text>`);
     for (const t of pl.trazos) x.push(`<polyline points="${pts(t.puntos)}" fill="none" stroke="${t.color === 'tinta' ? 'currentColor' : col(t.color)}" stroke-width="1.5" stroke-dasharray="4 4" stroke-opacity="0.7"/>`);
     if (pl.arco) x.push(`<polyline points="${pts(pl.arco)}" fill="none" stroke="${col('c-h')}" stroke-width="2"/>`);
+    if (pl.arco && d.arco.rotulo) {
+      // θ, un poco más allá del medio del arco (lejos de la esquina donde salen A⃗ y B⃗).
+      const m = pl.arco[Math.floor(pl.arco.length / 2)], o = pl.arco[0], q = pl.arco[pl.arco.length - 1];
+      const cx = m[0] + (m[0] - (o[0] + q[0]) / 2) * 1.6, cy = m[1] + (m[1] - (o[1] + q[1]) / 2) * 1.6;
+      x.push(`<text x="${n(cx)}" y="${n(cy + 4)}" fill="${col('c-h')}" font-size="12" font-weight="700" text-anchor="middle">${esc(d.arco.rotulo)}</text>`);
+    }
     if (pl.movil) x.push(`<rect x="${n(pl.movil[0] - 8)}" y="${n(pl.movil[1] - 3)}" width="16" height="6" rx="2" fill="${OBJ.dron}"/>`);
     for (const f of pl.flechas) x.push(flechaSVG(f));
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${pl.W} ${pl.H}" width="${pl.W}" height="${pl.H}" role="img" aria-label="${esc(alt(d)).replace(/"/g, '&quot;')} Vista plana." class="kit-svg" font-family="inherit" data-prueba="1">${x.join('')}</svg>`;
@@ -148,29 +154,56 @@
       caja(65.6, 35.6, 22, 78.4, 46.4, 23, OBJ.techo);
       for (const z of [4, 9, 14, 19]) caja(67, 35.8, z, 77, 36, z + 2.4, OBJ.ventanas);
       caja(-10, 34, 0, 4, 46, 10, OBJ.fachada); caja(-10.3, 33.7, 10, 4.3, 46.3, 10.8, OBJ.techo);
-      arbol(20, -8, 9); arbol(36, -10, 8); arbol(52, 14, 10);
+      arbol(-6, 14, 9); arbol(30, 40, 8); arbol(62, -6, 10);
       return { arriba: 0.2 };
     }
     if (e.tipo === 'poste') {
-      const Hh = e.alto;
-      const suelo = add(new T.Mesh(new T.CylinderGeometry(8.2 * k, 8.4 * k, 0.5 * k, S * 2), M(OBJ.tierra)));
-      suelo.position.copy(V(0, 0, -0.25));
-      nombra(suelo, 'El suelo: los tres cables se anclan a 6 m del pie.');
-      const vereda = add(new T.Mesh(new T.CylinderGeometry(1.4 * k, 1.4 * k, 0.1 * k, S), M(OBJ.concreto)));
-      vereda.position.copy(V(0, 0, 0.05));
-      // Al fondo, un muro bajo de ladrillo con su coronación y una banca: el poste está en una esquina del barrio.
-      caja(-7, 6.4, 0, 7, 6.8, 1.8, OBJ.ladrillo); caja(-7.1, 6.3, 1.8, 7.1, 6.9, 1.95, OBJ.concreto);
-      caja(-4.6, 4.6, 0.45, -2.6, 5.1, 0.55, OBJ.madera); caja(-4.4, 4.7, 0, -4.2, 5, 0.45, OBJ.metal); caja(-3, 4.7, 0, -2.8, 5, 0.45, OBJ.metal);
+      // Una esquina del barrio: la vereda adoquinada (con su sardinel) donde está el poste, dos pistas con sus líneas
+      // y un paso de cebra, y al frente, cruzando la pista, una fila de casas. La luminaria mira a la esquina.
+      const Hh = e.alto, X1 = 7.5, Y1 = 7.5, P2 = 14.5;
+      caja(-13, -11, -0.6, 19, 19, -0.15, OBJ.asfalto);
+      nombra(caja(-13, -11, -0.6, X1, Y1, 0, OBJ.adoquin), 'La vereda de la esquina: los tres cables se anclan a 6 m del pie del poste.');
+      rejilla(-12, 7, -10, 7, 0.01, 1.5, OBJ.junta);
+      caja(X1 - 0.3, -11, -0.6, X1, Y1, 0.02, OBJ.concreto); caja(-13, Y1 - 0.3, -0.6, X1, Y1, 0.02, OBJ.concreto);
+      caja(-13, P2, -0.6, 19, 19, 0, OBJ.adoquin); caja(P2, -11, -0.6, 19, P2, 0, OBJ.adoquin);
+      // Pintura de la pista en una sola malla: líneas del medio, cortadas, y las franjas del paso de cebra.
+      const rect = [];
+      for (let x = -12; x < 6; x += 3.5) rect.push([x, 10.9, x + 1.8, 11.1]);
+      for (let y = -10; y < 6; y += 3.5) rect.push([10.9, y, 11.1, y + 1.8]);
+      for (let y = 8.1; y < 14; y += 1.1) rect.push([X1 + 0.8, y, X1 + 0.8 + 2.4, y + 0.55]);
+      const pts = [];
+      for (const [x0, y0, x1, y1] of rect) {
+        const q = [V(x0, y0, -0.14), V(x1, y0, -0.14), V(x1, y1, -0.14), V(x0, y1, -0.14)];
+        pts.push(q[0], q[1], q[2], q[0], q[2], q[3]);
+      }
+      const pg = new T.BufferGeometry().setFromPoints(pts); pg.computeVertexNormals();
+      add(new T.Mesh(pg, M(OBJ.blanco, { side: T.DoubleSide })));
+      // Las casas de enfrente, con sus ventanas.
+      [[-12, -4.5, 6.5, OBJ.fachada], [-4.5, 3, 8.5, OBJ.ladrillo], [3, 12, 6, OBJ.fachada]].forEach(([x0, x1, alto, color]) => {
+        caja(x0, P2 + 1.5, 0, x1 - 0.2, 19, alto, color);
+        caja(x0 - 0.1, P2 + 1.4, alto, x1 - 0.1, 19, alto + 0.35, OBJ.techo);
+      });
+      const vent = [];
+      for (const [x0, x1, alto] of [[-12, -4.5, 6.5], [-4.5, 3, 8.5], [3, 12, 6]]) {
+        for (let z = 1.2; z + 1.4 < alto; z += 2.8) for (let x = x0 + 1; x + 1.4 < x1; x += 2.4) {
+          const q = [V(x, P2 + 1.45, z), V(x + 1.3, P2 + 1.45, z), V(x + 1.3, P2 + 1.45, z + 1.4), V(x, P2 + 1.45, z + 1.4)];
+          vent.push(q[0], q[1], q[2], q[0], q[2], q[3]);
+        }
+      }
+      add(new T.Mesh(new T.BufferGeometry().setFromPoints(vent), M(OBJ.ventanas, { side: T.DoubleSide })));
+      arbol(-9, -7, 5.5);
 
-      const poste = add(new T.Mesh(new T.CylinderGeometry(0.14 * k * 1.6, 0.22 * k * 1.6, Hh * k, S), M(OBJ.concreto, d.mirar === 'productos' ? undefined : { transparent: true, opacity: 0.42 })));
+      const poste = add(new T.Mesh(new T.CylinderGeometry(0.12 * k * 1.6, 0.2 * k * 1.6, Hh * k, S), M(OBJ.concreto)));
       poste.position.copy(V(0, 0, Hh / 2));
       nombra(poste, 'El poste: los cables lo jalan hacia abajo, a lo largo de su eje.');
-      barra([0, 0, Hh - 0.2], [0, 2.2, Hh + 0.4], 0.025, OBJ.acero);
-      const lamp = add(new T.Mesh(new T.BoxGeometry(0.5 * k * 1.6, 0.12 * k * 1.6, 0.9 * k * 1.6), M(OBJ.foco, { emissive: new T.Color('#6b5a20') })));
-      lamp.position.copy(V(0, 2.4, Hh + 0.35));
+      // La luminaria: un brazo que sale hacia la esquina y su farola encendida.
+      barra([0, 0, Hh - 0.5], [1.7, 1.7, Hh + 0.1], 0.03, OBJ.acero);
+      const farola = add(new T.Mesh(new T.BoxGeometry(0.9 * k, 0.22 * k, 0.5 * k), M(OBJ.foco, { emissive: new T.Color('#6b5a20') })));
+      farola.position.copy(V(1.95, 1.95, Hh + 0.05)); farola.rotation.y = Math.PI / 4;
+      nombra(farola, 'La luminaria alumbra la esquina.');
       for (const [x, y] of e.anclas) {
-        barra([0, 0, Hh], [x, y, 0.2], 0.012, OBJ.cable);
-        caja(x - 0.4, y - 0.4, 0, x + 0.4, y + 0.4, 0.3, OBJ.concreto);
+        barra([0, 0, Hh], [x, y, 0.2], 0.01, OBJ.cable).raycast = () => {};   // un cable tan fino no tapa rótulos
+        caja(x - 0.35, y - 0.35, 0, x + 0.35, y + 0.35, 0.25, OBJ.concreto);
       }
       return { arriba: 0.25 };
     }
@@ -312,13 +345,19 @@
         // En una cadena, a media flecha; si salen del mismo punto, cerca de la punta (ahí se separan). R⃗, al 62 %.
         // Se corre hacia afuera del dibujo, de costado (nunca hacia abajo: quedaría bajo el piso), y un poco hacia arriba.
         const junto = d.mirar === 'productos' || (d.mirar === 'suma' && d.escenario.tipo !== 'salon' && d.escenario.tipo !== 'dron');
-        const pos = de.clone().addScaledVector(v, f.id === 'R' ? (d.escenario.tipo === 'poste' ? 0.45 : 0.62) : f.id === 'sombra' ? 0.85 : junto ? 0.8 : d.mirar === 'caja' ? 0.3 : 0.55);
+        const enPoste = d.escenario.tipo === 'poste' && d.mirar !== 'productos';
+        const pos = de.clone().addScaledVector(v, f.id === 'R' ? (enPoste ? 0.72 : 0.62) : enPoste ? 1 : f.id === 'sombra' ? 0.85 : junto ? 0.8 : d.mirar === 'caja' ? 0.3 : 0.55);
         // La sombra de B⃗ se rotula del lado de A⃗ contrario a B⃗ (del otro lado quedan θ y el paralelogramo).
         const lejosDe = f.id === 'sombra' ? V(d.flechas.find(x => x.id === 'B').a) : medio;
         const fuera = pos.clone().sub(lejosDe); fuera.addScaledVector(uu, -fuera.dot(uu)); if (f.id !== 'sombra') fuera.y = Math.max(0, fuera.y);
+        if (enPoste) {
+          // En el poste, cada rótulo se corre de costado, lejos del eje del poste: A⃗, B⃗ y C⃗ quedan a 120° y no se juntan.
+          const eje = V(d.escenario.origen); fuera.set(pos.x - eje.x, 0, pos.z - eje.z);
+        }
+        if (f.rotuloAtras) { fuera.set(-fuera.x, fuera.y, -fuera.z); }
         if (fuera.lengthSq() < 1e-6) fuera.set(0, 1, 0);
         const ke = (d.distancia || 7) / 7;   // el corrimiento crece con la escena, para que se vea igual en pantalla
-        pos.addScaledVector(fuera.normalize(), (f.id === 'sombra' ? 0.22 : junto ? (d.escenario.tipo === 'poste' ? 0.55 : 0.3) : 0.2) * ke).add(new T.Vector3(0, 0.08 * ke, 0));
+        pos.addScaledVector(fuera.normalize(), (f.id === 'sombra' ? 0.22 : enPoste ? 0.6 : junto ? 0.3 : 0.2) * ke).add(new T.Vector3(0, 0.08 * ke, 0));
         h.moverEtiqueta(el, pos);
       }
     }
