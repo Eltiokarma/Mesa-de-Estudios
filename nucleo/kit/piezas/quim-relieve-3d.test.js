@@ -38,6 +38,9 @@ test('el respaldo: una columna por valor, un aro por cada «sin valor», y los r
     assert.equal((s.match(/class="kit-columna kit-foco"/g) || []).length, d.columnas.filter(c => c.h !== null && c.foco).length);
     for (const r of d.rotulos) assert.ok(s.includes(`>${r.texto}<`), r.texto);
     assert.ok(s.includes(`>${d.placa}<`));
+    // El símbolo de cada elemento, impreso en su casilla.
+    assert.equal((s.match(/class="kit-simbolo"/g) || []).length, 34);
+    for (const c of d.columnas) assert.ok(s.includes(`class="kit-simbolo">${c.s}<`), c.s);
   }
   // La EN de los gases nobles no existe: cinco aros. La AE: también el Be, el N y el Mg.
   assert.equal((P.dibujar(datos('en', 'toda')).match(/kit-sin-valor/g) || []).length, 5);

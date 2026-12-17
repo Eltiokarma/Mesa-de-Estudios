@@ -33,8 +33,10 @@
   const OBJETO = { nogal: ['#5e3f2a', '#6e4b33'], arce: ['#cdb089', '#a98d68'], marfilS: ['#f3e7d2', '#d9ccb6'], marfilP: ['#ebe5dc', '#cfc8bd'],
     noble: ['#dcd5de', '#bdb5c0'], bronce: ['#b08a3e', '#c9a255'] };
   const COLOR = { 'c-i': ['#07746e', '#3dcdc3'], 'c-h': ['#c02a5c', '#f17384'], 'c-f': ['#6b3dbd', '#ab8cf2'] };
+  // ATRAS: la columna va un poco hacia el fondo de su casilla, y el símbolo, impreso en el borde de adelante (tinta sobre marfil).
+  const ATRAS = 0.16;
   const W = 8, PROF = 5 * 1.12;                 // ancho y fondo de la tabla (8 grupos × S, 5 periodos × SZ)
-  const vistaDe = () => ({ giro: -10, inclinacion: 46 });
+  const vistaDe = () => ({ giro: -8, inclinacion: 64 });
   const colorDe = (d, oscuro) => COLOR[d.prop.color][oscuro ? 1 : 0];
 
   function alt(d) { return d.alt; }
@@ -53,7 +55,7 @@
     const pl = plano(d), k = x => Math.round(x * 10) / 10, col = `var(--${d.prop.color}, ${COLOR[d.prop.color][0]})`;
     const casillas = [], barras = [];
     for (const { c, base, tope } of pl.cols) {
-      casillas.push(`<rect x="${k(base[0] - 12)}" y="${k(base[1] - 5)}" width="24" height="10" rx="2" fill="${c.noble ? OBJETO.noble[0] : c.bloque === 's' ? OBJETO.marfilS[0] : OBJETO.marfilP[0]}" stroke="currentColor" stroke-opacity="0.25"/>`);
+      casillas.push(`<rect x="${k(base[0] - 12)}" y="${k(base[1] - 5)}" width="24" height="10" rx="2" fill="${c.noble ? OBJETO.noble[0] : c.bloque === 's' ? OBJETO.marfilS[0] : OBJETO.marfilP[0]}" stroke="currentColor" stroke-opacity="0.25"/><text x="${k(base[0])}" y="${k(base[1] + 13)}" font-size="9" font-weight="700" fill="#2d2340" text-anchor="middle" class="kit-simbolo">${c.s}</text>`);
       if (tope === null) { barras.push(`<circle cx="${k(base[0])}" cy="${k(base[1])}" r="5" fill="none" stroke="currentColor" stroke-opacity="0.5" class="kit-sin-valor"/>`); continue; }
       const alto = Math.max(0.5, base[1] - tope[1]);
       barras.push(`<rect x="${k(base[0] - 8)}" y="${k(tope[1])}" width="16" height="${k(alto)}" fill="${col}" fill-opacity="${c.foco ? 0.92 : 0.25}" class="kit-columna${c.foco ? ' kit-foco' : ''}"/>`);
@@ -140,7 +142,7 @@
       const osc = h.oscuro() ? 1 : 0, c = n => OBJETO[n][osc];
       const mat = (color, extra) => h.material(color, Object.assign({ transparent: false }, extra || {}));
       const piv = new T.Group(); caja.add(piv); piv.rotation.y = rad(d.giro || 0);
-      const u = piv.userData = { pivote: true, cols: new Map(), cur: new Map(), meta: new Map(), flechas: [], rot: [], d, p: null, caida: 0, listo: false };
+      const u = piv.userData = { pivote: true, cols: new Map(), cur: new Map(), meta: new Map(), flechas: [], rot: [], simbolos: [], d, p: null, caida: 0, listo: false };
       // El pedestal de nogal, con su zócalo, y el tablero de arce encima (la tabla queda a y = 0).
       const zocalo = new T.Mesh(new T.BoxGeometry(W + 1.9, 0.22, PROF + 1.9), mat(c('nogal')));
       zocalo.position.y = -1.03; piv.add(zocalo);
@@ -173,9 +175,9 @@
       const tocables = [];
       d.columnas.forEach((col, i) => {
         const m = new T.Mesh(geo, h.material(color, { transparent: false, shininess: 50 }));
-        m.position.set(col.x, 0.06, col.z); m.scale.y = 0.001; piv.add(m);
+        m.position.set(col.x, 0.06, col.z - ATRAS); m.scale.y = 0.001; piv.add(m);
         m.userData.dice = () => { const x = u.d.columnas.find(cc => cc.Z === col.Z); return x ? `${x.nombre}: ${x.texto}` : ''; };
-        u.cols.set(col.Z, { m, i, x: col.x, z: col.z }); u.cur.set(col.Z, 0); tocables.push(m);
+        u.cols.set(col.Z, { m, i, x: col.x, z: col.z - ATRAS }); u.cur.set(col.Z, 0); tocables.push(m);
       });
       // El anillo de bronce que cae sobre la más alta.
       u.corona = new T.Mesh(new T.TorusGeometry(0.42, 0.07, 10, h.ahorro ? 18 : 32).rotateX(Math.PI / 2), mat(c('bronce'), { shininess: 80 }));
@@ -197,6 +199,16 @@
       };
       flecha('x', new T.Vector3(0, 0.04, PROF / 2 + 0.36));
       flecha('z', new T.Vector3(W / 2 + 0.36, 0.04, 0));
+      // El símbolo de cada elemento, impreso al frente de su casilla: texto real (rótulo HTML) en tinta oscura sobre el
+      // marfil, sin fondo propio, en los dos temas (la casilla es clara también en oscuro).
+      for (const col of d.columnas) {
+        const el = h.etiqueta(new T.Vector3(col.x, 0.1, col.z + 0.33), col.s);
+        // Siempre legible: si una columna de adelante lo tapa, se sigue leyendo (opacidad 1 y un halo de marfil).
+        Object.assign(el.style, { background: 'transparent', boxShadow: 'none', padding: '0', fontSize: '11px', color: '#2d2340', fontWeight: '700',
+          opacity: '1', textShadow: '0 0 2px #f3e7d2, 0 0 3px #f3e7d2' });
+        el.classList.add('kit-simbolo');
+        u.simbolos.push({ el, pos: new T.Vector3(col.x, 0.1, col.z + 0.33) });
+      }
       // Rótulos de las columnas (hasta cuatro): el número de la lectura sobre su columna.
       for (let i = 0; i < 4; i++) u.rot.push({ el: h.etiqueta(new T.Vector3(), '', { color: d.prop.color }) });
       SPEC.mover(T, caja, d, e, h);
@@ -231,13 +243,15 @@
     for (const f of u.flechas) {
       const vuelta = f.eje === 'x' ? (d.crece.periodo === 'derecha' ? 0 : Math.PI) : (d.crece.grupo === 'abajo' ? 0 : Math.PI);
       f.g.rotation.y = vuelta;
-      // «crece» va junto a la mitad de la flecha, por fuera del tablero (la punta ya dice hacia dónde).
-      const pos = f.pos.clone().add(f.eje === 'x' ? new T.Vector3(0, 0.2, -0.05) : new T.Vector3(0.95, 0.2, 0));
+      // «crece» va a la izquierda de la flecha, sobre el filete (la punta dice hacia dónde; así no tapa símbolos ni la placa).
+      const cola = f.eje === 'x' ? -(f.largo / 2 + 0.75) : 0;   // siempre a la izquierda: a la derecha pisa la placa
+      const pos = f.pos.clone().add(f.eje === 'x' ? new T.Vector3(cola, 0.2, 0.05) : new T.Vector3(0.95, 0.2, 0));
       if (!f.el) continue;
       f.el.style.visibility = f.g.scale.x > 0.6 ? '' : 'hidden';
       h.moverEtiqueta(f.el, pos.applyAxisAngle(Y, a));
     }
     h.moverEtiqueta(u.placa, u.placaPos.clone().applyAxisAngle(Y, a), d.placa);
+    for (const x of u.simbolos) h.moverEtiqueta(x.el, x.pos.clone().applyAxisAngle(Y, a));
     u.rot.forEach((r, i) => {
       const x = d.rotulos[i];
       r.el.style.visibility = x ? '' : 'hidden';
@@ -245,7 +259,7 @@
       // En un par de vecinos de la misma fila, cada rótulo se aparta hacia su lado y el segundo va más arriba.
       const vecinos = d.caso === 'excepciones' && d.rotulos.length === 2 && porZ.get(d.rotulos[0].Z).periodo === porZ.get(d.rotulos[1].Z).periodo;
       const lado = vecinos ? (i === 0 ? -0.75 : 0.75) : 0;
-      h.moverEtiqueta(r.el, cima(x.Z).add(new T.Vector3(lado, 0.42, 0)).applyAxisAngle(Y, a), x.texto);
+      h.moverEtiqueta(r.el, cima(x.Z).add(new T.Vector3(lado, x.Z === d.campeon ? 0.95 : 0.42, 0)).applyAxisAngle(Y, a), x.texto);
     });
   }
 
