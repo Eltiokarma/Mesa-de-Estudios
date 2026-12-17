@@ -2,7 +2,7 @@
   "plantilla": "choques",
   "unidades": "SI: kg, m, s, m/s, N, J y N·s (= kg·m/s); g = 10 m/s²; ángulos en grados desde el eje +x con los valores de academia sen 37° = 3/5 y cos 37° = 4/5 (53°, 16° y 74° igual)",
   "convencion": "Cada caso llama a la función 'fn' de motor.js con 'args' (una lista) y compara 'espera'. Los campos anidados van con punto (errores.conservaEc). Los números se comparan con la tolerancia; los textos y los booleanos, exactos; null, exacto. 'escenarioEstado' es escenario(o).estado(t) y 'explosionEstado' es explosion(o).estado(t, x1, x2). Signos: en una recta, velocidades, cantidades de movimiento e impulsos positivos hacia la derecha; el cuerpo 1 empieza a la izquierda del 2. En pared(), v es la rapidez de llegada, positiva hacia la pared: dp y Fpelota son sobre la pelota y Fpared es la fuerza media de la pelota sobre la pared. En choque(), e es el coeficiente de restitución: e = (v2f − v1f)/(v1 − v2).",
-  "verificacion": "Verificado a ciegas por un subagente (7 nov 2026), con Python y fracciones exactas, sin leer el motor ni casos.json: choques en el sistema del centro de masa (u' = −e·u) y Ec perdida como (1 − e²)·½μ·v_rel²; explosiones y péndulo con la energía en el centro de masa; áreas F-t por figuras y el medio seno por integral; choque en el plano con el triángulo de p. Coinciden todos los valores físicos de los 21 casos; las únicas diferencias fueron de convención (signos, tildes, ángulo real o de academia).",
+  "verificacion": "Verificado a ciegas por un subagente (7 nov 2026), con Python y fracciones exactas, sin leer el motor ni casos.json: choques en el sistema del centro de masa (u' = −e·u) y Ec perdida como (1 − e²)·½μ·v_rel²; explosiones y péndulo con la energía en el centro de masa; áreas F-t por figuras y el medio seno por integral; choque en el plano con el triángulo de p. Coinciden todos los valores físicos de los 21 casos; las únicas diferencias fueron de convención (signos, tildes, ángulo real o de academia). Los cinco casos de la mesa de aire (mesa y retroceso, 17 dic 2026) se calcularon aparte con Python: el contacto resolviendo |d + w·t| = r1 + r2 a mano, la normal por la geometría del billar (sen φ = 0,25/0,5) y las salidas por componentes normal y tangente; el borde, con la orilla del disco.",
   "tolerancia": 1e-9,
   "casos": [
     { "nombre": "Problema guiado (informe, caso «Plástico»): 2 kg a 6 m/s contra 1 kg en reposo, quedan juntos → v = 4 m/s; p = 12 antes y después; Ec de 36 J a 24 J (se pierde 1/3); conservar la Ec daría 2√6 ≈ 4,90 m/s y promediar sin masas, 3 m/s",
@@ -93,6 +93,21 @@
     { "nombre": "Ángulos de academia en cualquier cuadrante: 127° = 180° − 53° → sen 4/5 y cos −3/5; 233° → sen −4/5 y cos −3/5; −37° → sen −3/5 y cos 4/5",
       "fn": "trig", "args": [127],
       "espera": { "sen": 0.8, "cos": -0.6 },
-      "tambien": [ { "args": [233], "espera": { "sen": -0.8, "cos": -0.6 } }, { "args": [-37], "espera": { "sen": -0.6, "cos": 0.8 } } ] }
+      "tambien": [ { "args": [233], "espera": { "sen": -0.8, "cos": -0.6 } }, { "args": [-37], "espera": { "sen": -0.6, "cos": 0.8 } } ] },
+    { "nombre": "Mesa de aire, elástico con masas iguales: 2 kg a 2 m/s contra 2 kg quieto, radios 0,25 m y 2 m entre centros → se tocan a los 0,75 s; el 1 queda quieto y el 2 sale a 2 m/s; Ec 4 J antes y después; el 2 llega al borde (x = 2,75 m) a los 2,125 s",
+      "fn": "mesa", "args": [{"m1": 2, "m2": 2, "r1": 0.25, "r2": 0.25, "x1": -2, "x2": 0, "v1x": 2, "e": 1, "borde": {"xmin": -3, "xmax": 3, "ymin": -1.5, "ymax": 1.5}}],
+      "espera": {"chocan": true, "tChoque": 0.75, "v1fx": 0, "v2fx": 2, "pAntes.x": 4, "pDespues.x": 4, "EcAntes": 4, "EcDespues": 4, "EcPerdida": 0, "tFin": 2.125} },
+    { "nombre": "Mesa de aire, quedan pegados: 3 kg a 4 m/s contra 1 kg quieto → salen juntos a 3 m/s; Ec de 24 J a 18 J: se pierden 6 J, la cuarta parte (m2/(m1 + m2))",
+      "fn": "mesa", "args": [{"m1": 3, "m2": 1, "r1": 0.3, "r2": 0.2, "x1": -2, "x2": 0, "v1x": 4, "e": 0}],
+      "espera": {"chocan": true, "juntos": true, "tChoque": 0.375, "v1fx": 3, "v2fx": 3, "EcAntes": 24, "EcDespues": 18, "EcPerdida": 6, "fraccionPerdida": 0.25} },
+    { "nombre": "Mesa de aire, billar: 1 kg a 2 m/s pasa 0,25 m por debajo del centro de otro de 1 kg quieto (radios 0,25 m) → la línea de centros forma 30° con el avance; el 2 sale a √3 m/s a 30° y el 1 a 1 m/s a −60°: salen en ángulo recto y la Ec (2 J) se conserva",
+      "fn": "mesa", "args": [{"m1": 1, "m2": 1, "r1": 0.25, "r2": 0.25, "x1": -2, "y1": -0.25, "x2": 0, "y2": 0, "v1x": 2, "e": 1}],
+      "espera": {"chocan": true, "tChoque": 0.7834936490538904, "n.x": 0.8660254037844386, "n.y": 0.5, "v1fx": 0.5, "v1fy": -0.8660254037844386, "v2fx": 1.5, "v2fy": 0.8660254037844386, "v1f": 1, "v2f": 1.7320508075688772, "anguloSalida": 90, "pDespues.x": 2, "pDespues.y": 0, "EcDespues": 2, "partes.despues.0.x": 0.5, "partes.despues.1.y": 0.8660254037844386, "partes.antes.0.x": 2, "contacto.x": -0.21650635094610954, "contacto.y": -0.125} },
+    { "nombre": "Mesa de aire, se alejan: el 1 quieto y el 2 yéndose → no chocan, nada cambia",
+      "fn": "mesa", "args": [{"m1": 1, "m2": 1, "r1": 0.2, "r2": 0.2, "x1": -1, "x2": 0, "v2x": 1, "e": 1}],
+      "espera": {"chocan": false, "tChoque": null, "v1fx": 0, "v2fx": 1, "EcPerdida": 0} },
+    { "nombre": "Retroceso: cañón de 4 kg en reposo dispara una bala de 1 kg a 6 m/s en t = 0,5 s → retrocede a −1,5 m/s; p de 0 a 0 (−6 y +6 kg·m/s); aparecen 22,5 J (4,5 del cañón y 18 de la bala); con el cañón en x = 0 y la bala (r = 0,1 m) en 0,5 m, la bala toca el borde x = 3 a los 0,5 + 2,4/6 = 0,9 s",
+      "fn": "retroceso", "args": [{"m1": 4, "m2": 1, "v2": 6, "x1": 0, "x2": 0.5, "t0": 0.5, "r1": 0.3, "r2": 0.1, "borde": {"xmin": -3, "xmax": 3, "ymin": -1.5, "ymax": 1.5}}],
+      "espera": {"v1": -1.5, "p1": -6, "p2": 6, "pDespues.x": 0, "EcDespues": 22.5, "partes.despues.0.x": -6, "partes.despues.1.x": 6, "Ec1": 4.5, "Ec2": 18, "tFin": 0.9} }
   ]
 }
