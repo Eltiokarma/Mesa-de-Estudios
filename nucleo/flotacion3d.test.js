@@ -74,6 +74,8 @@ test('la bajada: empieza fuera del líquido y termina en el equilibrio, con el e
     const caso = { cuerpo: c.id, liquido: l.id, lado: 12 };
     const ini = F.estado(Object.assign({ t: 0 }, caso)), fin = F.estado(Object.assign({ t: 100 }, caso)), eq = F.equilibrio(caso);
     assert.equal(ini.E, 0); assert.equal(ini.Vs, 0);
+    const toca = F.estado(Object.assign({ t: ini.toque }, caso));
+    assert.ok(Math.abs(toca.z - F.TANQUE.liquido) < 1e-12 && ini.toque > 0 && ini.toque < 100);
     assert.ok(cerca(fin.z, eq.z) && cerca(fin.E, eq.E) && cerca(fin.N, eq.N));
     let antes = -1;
     for (let t = 0; t <= 100; t += 5) { const s = F.estado(Object.assign({ t }, caso)); assert.ok(s.E >= antes - 1e-9); assert.ok(s.E <= s.W + 1e-9); antes = s.E; if (t < 100) assert.equal(s.N, 0); }

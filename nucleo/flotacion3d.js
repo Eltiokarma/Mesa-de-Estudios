@@ -19,7 +19,8 @@
  * prueba lo comprueba.
  *
  * Animación: estado({ …, t }) baja el cubo en línea recta desde 4 cm sobre la superficie (t = 0) hasta su lugar de
- * equilibrio (t = 100), despacio, como si una mano lo soltara de a poco. En cada t da el empuje que lleva hasta ahí.
+ * equilibrio (t = 100), despacio, como si una mano lo soltara de a poco. En cada t da el empuje que lleva hasta ahí;
+ * `toque` es el t en que la base del cubo toca la superficie (ahí la pieza dibuja la onda).
  *
  * API: CUERPOS, LIQUIDOS, TANQUE, G, cuerpo(id), liquido(id), empujeEn(caso, z), equilibrio(caso), estado(caso)
  *   caso = { cuerpo: 'madera', liquido: 'agua', lado: 10 (cm), t: 0–100 }
@@ -111,7 +112,7 @@
     return {
       cuerpo: eq.cuerpo, nombreCuerpo: eq.nombreCuerpo, rhoC: eq.rhoC, liquido: eq.liquido, nombreLiquido: eq.nombreLiquido,
       capas: d.l.capas, lado: d.a, V: d.V, t, z, W: d.W, E: q.E, Vs: q.Vs, fraccion: q.Vs / d.V, partes: q.partes, zE: q.zE,
-      N: apoyado ? d.W - q.E : 0, quieto, final: eq,
+      N: apoyado ? d.W - q.E : 0, quieto, final: eq, toque: 100 * ARRIBA / (z0 - eq.z),
     };
   }
 
