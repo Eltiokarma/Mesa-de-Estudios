@@ -34,10 +34,13 @@
  * Molde: docs/teoria.md y docs/molde-unidad.md. Fuente: docs/teoria/matriz/fisica.json (unidad 4) y la propuesta.
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
-  if (typeof module === 'object' && module.exports) module.exports = def;
+  const nodo = typeof module === 'object' && module.exports;
+  // nucleo/estatica3d.js arma las escenas de la mesa 3D «Cinco cosas en equilibrio» (Mesa 4) con el motor de estática;
+  // en la app llega por `requiere` (window.Estatica3D, después de window.MotorEstatica).
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/estatica3d.js')) : fabrica(root.Kit, root.Estatica3D);
+  if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, E3) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   const G = 10;
@@ -2796,7 +2799,61 @@
   const MS_L = 0.5, MK_L = 0.3;
   const roceDe = val => { const Nv = val.m * G, desliza = val.F > MS_L * Nv + 1e-9; return { desliza, f: desliza ? MK_L * Nv : val.F }; };
   const tensionDe = val => val.P / (2 * SEN_(val.ang));
+  // Mesa «Cinco cosas en equilibrio» (Mesa 4, 17 dic 2026; pieza fis-equilibrio-3d): un semáforo entre dos postes, un sube
+  // y baja, un pescante con bisagra y cable, una escalera en una pared lisa y el tablón del pintor. Lo que pesa (de masa m)
+  // se corre solo por x, en cámara lenta, y las flechas y los dos arcos de torque cambian con él. Todo sale de
+  // nucleo/estatica3d.js, que usa el motor de plantillas/estatica (colgado, barra, bisagra, escalera y momentos2D).
+  const e3 = val => E3.escena(val);
+  const TQ = t => `${f(t, 0)}`, N0 = v => `${f(v, 0)} N`, R_ = pn('R');
+  const paso01 = x => Math.round((x + 0.1) * 10) / 10;
+  const guardado3 = (val, gs) => gs.some(gg => gg.caso === val.caso && gg.m === val.m && gg.x === val.x);
+  const mesaEquilibrio = {
+    id: 'equilibrio-3d', titulo: 'Cinco cosas en equilibrio', pieza: 'fis-equilibrio-3d',
+    consigna: 'Elige una cosa. Lo que pesa se corre solo: mira las flechas y los dos arcos de torque. Pausa cuando se igualen.',
+    controles: [
+      { id: 'caso', etiqueta: 'Cosa', opciones: E3.CASOS, inicio: 'balancin' },
+      { id: 'm', etiqueta: 'Masa de lo que se mueve, m', min: 10, max: 60, paso: 10, inicio: 40, unidad: 'kg', decimales: 0 },
+      { id: 'x', etiqueta: 'Posición, x', min: 0, max: 4, paso: 0.1, inicio: 0, unidad: 'm', decimales: 1, auto: { velocidad: 0.4, modo: 'rebota' } },
+    ],
+    dibujo: val => ({ datos: e3(val).datos }),
+    lectura: val => {
+      const q = e3(val).medidas;
+      if (val.caso === 'semaforo') return [{ sub: [T, '1'] }, ` = ${N0(q.T1)} · `, { sub: [T, '2'] }, ` = ${N0(q.T2)}`];
+      if (val.caso === 'balancin') return [`τ: ${TQ(q.tauAnti)} contra ${TQ(q.tauHor)} N·m, ${q.lado}`];
+      if (val.caso === 'bisagra') return [T, ` = ${N0(q.T)} · `, R_, ` = ${N0(q.R)}`];
+      if (val.caso === 'escalera') return [fr, ` = ${N0(q.resbala ? q.fMax : q.f)} de ${N0(q.fMax)}: ${q.resbala ? 'resbala' : 'no resbala'}`];
+      return [{ sub: [N, 'A'] }, ` = ${N0(q.NA)} · `, { sub: [N, 'B'] }, ` = ${N0(q.NB)}${q.vuelca ? ': se voltea' : ''}`];
+    },
+    invitaciones: [
+      { texto: 'Con 40 kg en el sube y baja, déjalo horizontal.',
+        logrado: val => val.caso === 'balancin' && val.m === 40 && e3(val).medidas.equilibrio,
+        bien: '40 kg a 1,5 m del eje igualan a 30 kg a 2 m.',
+        pista: 'Pausa cuando los dos arcos midan lo mismo y ajusta x con − y +.',
+        testigo: [{ caso: 'balancin', m: 40, x: 3.5 }] },
+      { texto: 'Guarda el semáforo en el centro y pegado a un poste, con la misma masa.',
+        logrado: (val, gs) => val.caso === 'semaforo' && guardado3(val, gs) && [0, 2, 4].includes(val.x)
+          && gs.some(gg => gg.caso === 'semaforo' && gg.m === val.m && gg.x !== val.x && [0, 2, 4].includes(gg.x) && (gg.x === 2) !== (val.x === 2)),
+        bien: 'En el centro jalan igual; junto al poste, el cable más parado jala más del doble.',
+        pista: 'Guarda con x = 2 m y con x = 0 m (o 4 m).',
+        testigo: [{ caso: 'semaforo', m: 30, x: 2 }, { caso: 'semaforo', m: 30, x: 0 }] },
+      { texto: 'En el pescante, haz que el cable jale justo 250 N.',
+        logrado: val => val.caso === 'bisagra' && Math.abs(e3(val).medidas.T - 250) < 1e-6,
+        bien: 'T · 0,6 · 4 = 100 · 2 + P · x, con m · x = 40. ¿Hallaste otra?',
+        pista: 'Torques respecto de la bisagra: el del cable iguala a los de los dos pesos.',
+        testigo: [{ caso: 'bisagra', m: 20, x: 2 }] },
+      { texto: 'Con 30 kg, sube lo más alto que puedas sin que la escalera resbale.',
+        logrado: val => val.caso === 'escalera' && val.m === 30 && !e3(val).medidas.resbala && e3(Object.assign({}, val, { x: paso01(val.x) })).medidas.resbala,
+        bien: 'Más arriba, la pared empuja más y el rozamiento del piso llega a su tope.',
+        pista: 'Mira la flecha turquesa: no puede pasar su sombra, que es el tope.',
+        testigo: [{ caso: 'escalera', m: 30, x: 2.8 }] },
+      { texto: 'Lleva al pintor de 60 kg lo más lejos posible sin que el tablón se voltee.',
+        logrado: val => val.caso === 'tablon' && val.m === 60 && !e3(val).medidas.vuelca && e3(Object.assign({}, val, { x: paso01(val.x) })).medidas.vuelca,
+        bien: 'Pasado el caballete B, solo el tablón contrapesa al pintor: A ya casi no empuja.',
+        pista: 'Mira la flecha violeta del caballete A: cuando llega a cero, el tablón gira.',
+        testigo: [{ caso: 'tablon', m: 60, x: 3.3 }] },
+    ] };
   const laboratorio = [
+    mesaEquilibrio,
     { id: 'palanca-libre', titulo: 'Palanca con los dos lados libres', pieza: 'fis-estatica',
       consigna: 'La masa de la derecha se corre sola por la barra. Pausa cuando quede horizontal, o elige las masas y sus distancias.',
       controles: PALANCA_LIBRE,
@@ -2850,7 +2907,7 @@
     colores: COLORES,
     notacion: { vectores: true, motivo: 'Las fuerzas son vectores: llevan flecha (F⃗, P⃗, N⃗) cuando se habla de la flecha; en las cuentas va su valor, sin flecha.' },
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/fis-estatica.js'],
+    requiere: ['/nucleo/kit/piezas/fis-estatica.js', '/plantillas/estatica/motor.js', '/nucleo/estatica3d.js', '/nucleo/kit/piezas/fis-equilibrio-3d.js'],
     glosario: [
       { termino: 'fuerza', simbolo: 'F', medida: 'N', formas: ['fuerza', 'fuerzas'],
         def: 'Empujón o jalón entre dos cuerpos. Es un vector: tiene valor, en newtons, y dirección.',
@@ -2955,6 +3012,11 @@
         simple: 'Donde parece estar todo el peso: una regla apoyada ahí no se cae.',
         ejemplos: ['El de una regla pareja está en su mitad.', 'El de un martillo está cerca de su cabeza.', 'Un objeto quieto sobre un solo apoyo lo tiene encima del apoyo.'],
         ver: ['cuerpo rígido'] },
+      { termino: 'pescante', formas: ['pescante', 'pescantes'],
+        def: 'Barra que sale de una pared, sujeta con una bisagra y un cable, para colgar o subir una carga.',
+        simple: 'Un brazo de fierro en la pared, sostenido por un cable, para colgar algo.',
+        ejemplos: ['El brazo de una obra que sube baldes de mezcla.', 'El soporte de un letrero que cuelga sobre la vereda.', 'El brazo de una polea en el techo de un almacén.'],
+        ver: ['tensión', 'reacción'] },
       { termino: 'reacción', simbolo: 'R', medida: 'N', formas: ['reacción', 'reacciones'],
         def: 'Fuerza con que un apoyo o una bisagra sostiene a un cuerpo.',
         simple: 'Lo que empuja un apoyo para sostener algo, como un caballete.',
@@ -2963,7 +3025,7 @@
     ],
     laboratorio,
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov).
-    laboratorioIdeas: { 'palanca-libre': ['torque-y-brazo'], 'caja-con-masa': ['rozamiento-se-ajusta'], 'nudo-libre': ['nudo-en-equilibrio'] },
+    laboratorioIdeas: { 'equilibrio-3d': ['torque-y-brazo', 'cuerpo-rigido', 'nudo-en-equilibrio'], 'palanca-libre': ['torque-y-brazo'], 'caja-con-masa': ['rozamiento-se-ajusta'], 'nudo-libre': ['nudo-en-equilibrio'] },
     historia: {
       texto: 'Equilibrar pesos fue un problema práctico mucho antes de la mecánica moderna. Arquímedes relacionó pesos y distancias en la palanca con argumentos geométricos. Siglos después, Stevin estudió cuerpos en planos inclinados. Hoy esas ideas se escriben como dos condiciones: que las fuerzas y los giros se cancelen.',
       pregunta: '¿Por qué una puerta se abre más fácil empujando lejos de las bisagras?',
