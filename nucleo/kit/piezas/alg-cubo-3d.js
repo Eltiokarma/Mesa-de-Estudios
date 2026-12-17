@@ -110,6 +110,9 @@
   const NOMBRE_T = { a2: 'a²', ab: 'ab', b2: 'b²', r: '(a − b)²', a3: 'a³', a2b: 'a²b', ab2: 'ab²', b3: 'b³' };
   const DICE_ID = { fija: 'Parte de a²', movil: 'Parte de a²: la tira que gira', hueco: 'Esquina b², la que se quita', esq: null, marco: null };
   const escenaDe = d => notables().escena(d.caso, d.a, d.b, d.t || 0);
+  // Encuadre de cada caso: distancia = base + factor · alcance (en la escena). Las losas de área se ven de arriba y caben
+  // más cerca; el cubo abierto necesita más aire; a³ − b³ es ancho pero bajo.
+  const CERCA = { suma2: [2, 1.2], resta2: [2, 1.2], sxd: [2, 1.2], cubo: [3, 1.65], difcubos: [2.5, 1.25] };
   const vistaCaso = d => d.vista || (notables().caso(d.caso).dim === 2 ? { giro: 20, inclinacion: 42 } : { giro: 35, inclinacion: 25 });
   const centroDe = e => [0, 1, 2].map(k => (e.caja.lo[k] + e.caja.hi[k]) / 2);
   // Motor (x, y hacia el frente, z arriba) → escena (x, alto, fondo hacia la cámara), centrada y a escala.
@@ -171,29 +174,71 @@
     });
     return true;
   }
+  // Madera con su cuadrícula (Mesa 2.0, nivel de la Mesa 1.0: objetos reconocibles). Una textura de lienzo de una
+  // unidad de largo, blanca con vetas suaves y el borde de la celda: se multiplica por el color del término, que no
+  // cambia (regla 4), y se repite una vez por unidad en cada cara. Así cada pieza es un taco o una baldosa de madera
+  // y se cuentan sus cuadraditos: el área a · b se ve. Se arma una sola vez (sin texturas de archivo).
+  let madera = null;
+  function texturaMadera(T) {
+    if (madera || typeof document === 'undefined') return madera;
+    const N = 128, cv = document.createElement('canvas'); cv.width = cv.height = N;
+    const g = cv.getContext('2d');
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, N, N);
+    // Vetas: curvas suaves casi horizontales, con semilla fija (la textura es siempre la misma).
+    let q = 7; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
+    for (let i = 0; i < 9; i++) {
+      const y0 = (i + 0.3 + r() * 0.4) * N / 9, a = 1.5 + r() * 2.5, fase = r() * 6.28;
+      g.strokeStyle = `rgba(120, 90, 60, ${0.10 + r() * 0.10})`; g.lineWidth = 1 + r() * 2.2;
+      g.beginPath();
+      for (let x = 0; x <= N; x += 4) { const y = y0 + a * Math.sin(x / N * 6.28 + fase); if (x) g.lineTo(x, y); else g.moveTo(x, y); }
+      g.stroke();
+    }
+    // Borde de la celda de una unidad: la junta entre cuadraditos.
+    g.strokeStyle = 'rgba(40, 30, 50, 0.45)'; g.lineWidth = 3; g.strokeRect(1.5, 1.5, N - 3, N - 3);
+    madera = new T.CanvasTexture(cv);
+    madera.colorSpace = T.SRGBColorSpace;
+    madera.wrapS = madera.wrapT = 1000;   // THREE.RepeatWrapping (una constante, no una clase)
+    return madera;
+  }
+  // Cada cara de BoxGeometry (+x, −x, +y, −y, +z, −z; 4 vértices) repite la textura una vez por unidad de largo.
+  function repetirPorUnidad(geo, q) {
+    const uv = geo.attributes.uv, lados = [[q.p, q.h], [q.p, q.h], [q.w, q.p], [q.w, q.p], [q.w, q.h], [q.w, q.h]];
+    for (let i = 0; i < uv.count; i++) { const L = lados[Math.floor(i / 4)]; uv.setXY(i, uv.getX(i) * L[0], uv.getY(i) * L[1]); }
+    uv.needsUpdate = true;
+  }
+  let casoAntes = null;
   function construirCaso(T, grupo, d, h) {
     const e = escenaDe(d), dos = notables().caso(d.caso).dim === 2, tinta = h.varCss('--ink', '#2d2340'), tocables = [], bloques = [];
+    const tex = h.ahorro ? null : texturaMadera(T);
+    // Una raíz por caso: late una vez al cambiar de caso (Kit.ambiente3d.pulso; los bloques se mueven dentro).
+    const raiz = new T.Group(); grupo.add(raiz);
     for (const q of e.bloques) {
       const g = new T.Group(), color = h.varCss(varDe(q.color), '#888');
       const geo = new T.BoxGeometry(q.w * E, q.h * E, q.p * E);
-      const m = new T.Mesh(geo, h.material(color, q.fantasma ? { transparent: true, opacity: 0.12, depthWrite: false } : {}));
+      if (tex && !q.fantasma) repetirPorUnidad(geo, q);
+      const m = new T.Mesh(geo, h.material(color, q.fantasma ? { transparent: true, opacity: 0.12, depthWrite: false } : tex ? { map: tex } : {}));
       const borde = new T.LineSegments(new T.EdgesGeometry(geo), new T.LineBasicMaterial({ color: new T.Color(q.fantasma ? color : tinta), transparent: q.fantasma, opacity: q.fantasma ? 0.9 : 1 }));
-      g.add(m); g.add(borde); grupo.add(g); bloques.push(g);
+      g.add(m); g.add(borde); raiz.add(g); bloques.push(g);
       if (!q.fantasma) { m.userData.dice = diceBloque(q, dos); tocables.push(m); }
     }
     const rotulos = e.rotulos.map(r => h.etiqueta(new T.Vector3(0, 0, 0), r.texto, { color: r.color, letra: true }));
     grupo.userData.caso = { bloques, rotulos };
     ubicarCaso(T, grupo, d, h);
+    if (casoAntes !== null && casoAntes !== d.caso && Kit.ambiente3d && Kit.ambiente3d.pulso) Kit.ambiente3d.pulso(raiz);
+    casoAntes = d.caso;
     return { tocables, aria: alt(d) };
   }
 
   // ---------- En vivo: la escena sobre la base común (nucleo/kit/vivo3d.js) ----------
   const SPEC = {
+    // Atmósfera de las mesas (Mesa 1.0, docs/3d.md §7): luz de estudio, sombra de contacto, brillo y movimiento del marco.
+    ambiente: 'mesa',
     plano: d => dibujar(d),
     vista: d => (d.caso ? vistaCaso(d) : vistaDe(d)),
     // Cambiar a, b o abrir no devuelve la cámara a su sitio; cambiar de caso, sí (con su propio encuadre).
     clave: d => JSON.stringify(d.vista || null) + (d.caso ? `|${d.caso}` : ''),
-    distancia: d => (d && d.caso ? 2.5 + 1.45 * notables().alcance(d.caso) * E : 9),
+    // Encuadre por caso: las losas de área se ven de arriba y caben más cerca; los cubos necesitan más aire.
+    distancia: d => (d && d.caso ? (CERCA[d.caso] || [2, 1.2])[0] + (CERCA[d.caso] || [2, 1.2])[1] * notables().alcance(d.caso) * E : 9),
     distMin: 4.5, distMax: 18,
     tocar: o => (o && o.userData && o.userData.dice) || '',
     // Animación (Mesa 2.0): mientras el caso, a y b no cambien, cada cuadro de t solo mueve los bloques.
