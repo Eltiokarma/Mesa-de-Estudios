@@ -18,11 +18,13 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
-  // nucleo/fisica3d.js arma la mesa 3D «La espira y su sombra» con el motor de plantillas/induccion (regla 1).
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/fisica3d.js')) : fabrica(root.Kit, root.Fisica3D);
+  // nucleo/fisica3d.js arma la mesa 3D «La espira y su sombra» con el motor de plantillas/induccion (regla 1); nucleo/induccion3d.js,
+  // la mesa 3D «Donde nace la corriente» (Mesa 6), con el mismo motor.
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/fisica3d.js'), require('../../../nucleo/induccion3d.js'))
+    : fabrica(root.Kit, root.Fisica3D, root.Induccion3D);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, F3) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, F3, I3) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   const B = { v: 'c-i', t: 'B' }, Phi = { v: 'c-d', t: 'Φ' }, eps = { v: 'c-h', t: 'ε' }, v = { v: 'c-o', t: 'v' };
@@ -645,12 +647,74 @@
     ],
   };
 
+  // ---------- Mesa 3D «Donde nace la corriente» (Mesa 6, 17 dic 2026; docs/3d.md §3, §6 y §7) ----------
+  // Seis montajes en el banco de un taller, en la pieza fis-induccion-3d. Todo número sale de nucleo/induccion3d.js, que
+  // usa el motor de plantillas/induccion (MotorInduccion, con sus casos): el imán que entra, se queda y sale de la bobina;
+  // la maqueta de una central (turbina, generador, osciloscopio); la varilla sobre rieles; la espira que cruza una región
+  // con campo; el transformador con la red y con una batería. t corre solo, en cámara lenta.
+  const m3 = val => I3.medidas(val);
+  const mWb = x => f(x * 1e3, Math.abs(x) < 1e-3 ? 3 : 2);
+  const INI6 = { caso: 'iman', v: 2, N: 200, t: 0 };
+  const lecturaTaller = val => {
+    const m = m3(val);
+    if (val.caso === 'trafo') return [eps, ` = Vs = ${f(m.Vs, 0)} V eficaz · Ns/Np = ${val.N}/200`];
+    if (val.caso === 'generador') return [eps, ` = ${f(m.fem, 2)} V · pico ${f(m.femPico, 2)} V · `, Phi, ` = ${mWb(m.Phi)} mWb`];
+    if (val.caso === 'barra') return [Phi, ` = ${f(m.Phi, 3)} Wb · `, eps, ` = ${f(m.fem, 2)} V`, m.quieto ? ' · se detuvo' : ''];
+    return [Phi, ` = ${mWb(m.Phi)} mWb · `, eps, ` = ${f(m.fem, val.caso === 'bateria' ? 1 : 2)} V`, m.quieto ? ' · Φ no cambia' : ''];
+  };
+  const mesaTaller = {
+    id: 'donde-nace-3d', titulo: 'Donde nace la corriente', pieza: 'fis-induccion-3d',
+    consigna: 'Elige un montaje; se mueve solo, en cámara lenta. Mira cuándo se enciende el foco o se mueve la aguja. Gira la escena.',
+    controles: [
+      { id: 'caso', etiqueta: 'Montaje', opciones: I3.CASOS, inicio: 'iman' },
+      { id: 'v', etiqueta: 'Rapidez, v', color: 'c-o', min: 1, max: 4, paso: 1, inicio: 2, unidad: 'm/s', decimales: 0 },
+      { id: 'N', etiqueta: 'Vueltas, N', min: 100, max: 400, paso: 100, inicio: 200, decimales: 0 },
+      { id: 't', etiqueta: 't', min: 0, max: 4, paso: 0.05, inicio: 0, unidad: 's', decimales: 2, auto: { velocidad: 1, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: I3.escena(val).datos }),
+    lectura: val => lecturaTaller(val),
+    invitaciones: [
+      { texto: 'Pausa con el imán quieto dentro de la bobina y mira el galvanómetro.',
+        logrado: val => val.caso === 'iman' && m3(val).dentro && m3(val).fem === 0,
+        bien: 'El campo adentro es grande, pero no cambia: Φ quieto, ε = 0.',
+        pista: 'Espera a que el imán entre del todo y pausa antes de que salga.',
+        testigo: [Object.assign({}, INI6, { t: 2 })] },
+      { texto: 'Guarda el imán entrando lento y rápido, con las mismas vueltas.',
+        logrado: (val, gs) => {
+          const mov = x => x.caso === 'iman' && m3(x).vd < 0 && Math.abs(m3(x).fem) > 0;
+          return mov(val) && gs.some(g => g.caso === val.caso && g.v === val.v && g.N === val.N && g.t === val.t)
+            && gs.some(g => mov(g) && g.N === val.N && g.v !== val.v);
+        },
+        bien: 'Más rápido, más ε: el mismo cambio de flujo en menos tiempo.',
+        testigo: [Object.assign({}, INI6, { v: 1, t: 0.9 }), Object.assign({}, INI6, { v: 4, t: 0.55 })] },
+      { texto: 'Con la turbina girando, pausa cuando el foco brilla más.',
+        logrado: val => val.caso === 'generador' && Math.abs(m3(val).fem) >= 0.98 * m3(val).femPico,
+        bien: 'La espira está paralela al campo: Φ = 0, pero cambia más rápido.',
+        pista: 'Mira la traza del osciloscopio: pausa en una cresta.',
+        testigo: [Object.assign({}, INI6, { caso: 'generador', t: 0.5 })] },
+      { texto: 'Logra ε = 0,45 V con la varilla sobre los rieles.',
+        logrado: val => val.caso === 'barra' && Math.abs(m3(val).fem - 0.45) < 1e-9,
+        bien: 'ε = B·L·v = 0,75 · 0,2 · 3: el área crece 0,6 m² por segundo.',
+        testigo: [Object.assign({}, INI6, { caso: 'barra', v: 3, t: 0.2 })] },
+      { texto: 'Arma un transformador que baje los 220 V a 110 V.',
+        logrado: val => val.caso === 'trafo' && Math.abs(m3(val).Vs - 110) < 1e-9,
+        bien: 'La secundaria tiene la mitad de vueltas: sale la mitad del voltaje.',
+        testigo: [Object.assign({}, INI6, { caso: 'trafo', N: 100 })] },
+      { texto: 'Con la batería, pausa justo cuando el foco destella.',
+        logrado: val => val.caso === 'bateria' && Math.abs(m3(val).fem) >= 1,
+        bien: 'Solo al conectar o desconectar cambia el flujo; con corriente fija, 0 V.',
+        pista: 'Mira el interruptor: el destello llega cuando se mueve.',
+        testigo: [Object.assign({}, INI6, { caso: 'bateria', t: 0.45 })] },
+    ],
+  };
+
   return {
     unidad: 'fisica.induccion-electromagnetica',
     version: '0.1.0',
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/flechas.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/fis-espira.js',
-      '/plantillas/induccion/motor.js', '/nucleo/fisica3d.js', '/nucleo/kit/piezas/fis-espacio-3d.js'],
+      '/plantillas/induccion/motor.js', '/nucleo/fisica3d.js', '/nucleo/kit/piezas/fis-espacio-3d.js',
+      '/nucleo/induccion3d.js', '/nucleo/kit/piezas/fis-induccion-3d.js'],
     // Glosario del tema (docs/teoria.md, 4d). Campo magnético, tesla, espira y solenoide vienen de magnetismo; voltaje y
     // fuerza electromotriz, de circuitos.
     glosario: [
@@ -678,10 +742,15 @@
         formas: ['generador', 'generadores'], ver: ['corriente alterna', 'inducción electromagnética'] },
       { termino: 'transformador', def: 'Dos bobinas sobre un mismo núcleo de hierro que suben o bajan el voltaje de una corriente alterna.',
         formas: ['transformador', 'transformadores'], ejemplo: 'Bobinas de 200 y 600 vueltas con 220 V de entrada: salen 660 V.', ver: ['bobina'] },
+      { termino: 'galvanómetro', def: 'Aparato con una aguja que marca si pasa corriente por un circuito, hacia qué lado y cuánta.',
+        formas: ['galvanómetro', 'galvanómetros'], ejemplo: 'La aguja va a un lado si el imán entra y al otro si sale.', ver: ['corriente inducida'] },
+      { termino: 'turbina', def: 'Rueda con paletas o cucharas que el agua o el vapor hacen girar; mueve el eje de un generador.',
+        formas: ['turbina', 'turbinas'], ejemplo: 'En una central de los Andes, un chorro de agua mueve una turbina Pelton.', ver: ['generador'] },
     ],
     // Laboratorio: la barra con todo suelto (también hacia atrás y con el campo al revés: el caso que la idea 4 no deja
     // probar, donde la corriente cambia de sentido), la espira que gira en B y la gráfica Φ–t de Faraday.
     laboratorio: [
+      mesaTaller,
       mesaSombra,
       {
         id: 'barra-libre', titulo: 'Rieles con todo suelto', pieza: 'fis-espira',
@@ -757,6 +826,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'donde-nace-3d': ['faraday', 'lenz', 'generador', 'transformador'],
       'espira-sombra-3d': ['flujo'],
       'barra-libre': ['barra-movil', 'lenz'],
       'espira-gira': ['flujo'],
