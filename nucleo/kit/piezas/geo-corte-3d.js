@@ -133,15 +133,15 @@
   }
 
   // ---------- En vivo, forma 2: el taller de maquetas ----------
-  const MESA = 11, BASE = 10;                                      // lado de la mesa de madera y de la base cuadriculada
+  const MESA = 13, BASE = 12;                                      // lado de la mesa de madera y de la base cuadriculada
   const sinMovimiento = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lienzo = (w, h2, pinta) => { const c = document.createElement('canvas'); c.width = w; c.height = h2; pinta(c.getContext('2d'), w, h2); return c; };
   let TEX = null;
   function texturas(T, oscuro) {
     if (TEX && TEX.oscuro === oscuro && TEX.T === T) return TEX;
     const C = oscuro
-      ? { madera: '#6f5246', veta: '#5a4038', luz: '#86675a', base: '#26232c', linea: '#4b4656', fuerte: '#6a6478' }
-      : { madera: '#9b6d52', veta: '#7a5240', luz: '#b48468', base: '#3f3c46', linea: '#6a6574', fuerte: '#8e889a' };
+      ? { madera: '#6f5246', veta: '#5a4038', luz: '#86675a', base: '#3a4256', linea: '#5d6782', fuerte: '#7a85a2' }
+      : { madera: '#9b6d52', veta: '#7a5240', luz: '#b48468', base: '#55607a', linea: '#8590ab', fuerte: '#a9b2c8' };
     const tex = (c, rep) => { const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; if (rep) { t.wrapS = t.wrapT = T.RepeatWrapping || 1000; t.repeat.set(rep, rep); } return t; };
     // Veta de madera: líneas onduladas a lo largo, con una luz suave.
     const veta = lienzo(256, 64, (g, w, h2) => {
@@ -153,10 +153,10 @@
       }
       g.globalAlpha = 1;
     });
-    // Base de corte: un cuadro de 1 por textura (se repite BASE veces), con la línea de cada 5 un poco más clara.
+    // Base de corte: un cuadro de 1 por textura (se repite BASE veces) y una línea tenue a la mitad (cada 0,5).
     const cuadro = lienzo(128, 128, (g, w) => {
       g.fillStyle = C.base; g.fillRect(0, 0, w, w);
-      g.strokeStyle = C.linea; g.lineWidth = 3; g.strokeRect(0, 0, w, w);
+      g.strokeStyle = C.fuerte; g.lineWidth = 4; g.strokeRect(0, 0, w, w);
       g.strokeStyle = C.linea; g.globalAlpha = 0.45; g.lineWidth = 1.5;
       g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, w); g.moveTo(0, w / 2); g.lineTo(w, w / 2); g.stroke(); g.globalAlpha = 1;
     });
@@ -177,8 +177,18 @@
       gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.4, 'rgba(255,255,255,0.7)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
       g.fillStyle = gr; g.fillRect(0, 0, w, w);
     });
-    TEX = { T, oscuro, veta: tex(veta), cuadro: tex(cuadro, BASE), papel: tex(papel, 2), sombra: tex(sombra), chispa: tex(chispa) };
+    const cuad = tex(cuadro, BASE); cuad.anisotropy = 8;
+    TEX = { T, oscuro, veta: tex(veta), cuadro: cuad, papel: tex(papel, 2), sombra: tex(sombra), chispa: tex(chispa) };
     return TEX;
+  }
+  // Dónde se para la regla: adelante, a la derecha del sólido.
+  const reglaEn = so => [Math.max(...so.vertices.map(p => p[0])) + 0.45, Math.max(...so.vertices.map(p => p[2])) + 0.35];
+  // Centro (x, z) de la caja de la plantilla abierta.
+  const CENTROS = {};
+  function centroPlantilla(id) {
+    if (CENTROS[id]) return CENTROS[id];
+    const ps = P.desarrollo(P.solido(id), 0).caras.flat(), xs = ps.map(p => p[0]), zs = ps.map(p => p[2]);
+    return (CENTROS[id] = [(Math.min(...xs) + Math.max(...xs)) / 2, 0, (Math.min(...zs) + Math.max(...zs)) / 2]);
   }
   const sinToque = m => { m.traverse(o => { o.raycast = () => {}; }); return m; };
 
@@ -216,7 +226,7 @@
     const ext = Math.max(...so.vertices.map(p => Math.hypot(p[0], p[2])));
     const so2 = sinToque(new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: tx.sombra, transparent: true, depthWrite: false, opacity: oscuro ? 0.8 : 0.6 })));
     so2.rotation.x = -Math.PI / 2; so2.scale.setScalar(2.6 * ext); so2.position.set(0.15, yb + 0.004, -0.1); grupo.add(so2);
-    vivos.sombra = so2;
+    vivos.sombra = so2; vivos.sombraOp = so2.material.opacity;
 
     // La maqueta de papel vegetal: las caras (bases un poco más oscuras que las laterales) y los dobleces en tinta.
     const esBase = k => k === 0 || k === so.arriba;
@@ -236,7 +246,7 @@
     vivos.etqBas = h.etiqueta(new T.Vector3(0, y0, 0), so.arriba >= 0 ? `2 bases: ${f(m.B + m.b)}` : `base: ${f(m.B)}`);
 
     // La regla: una tira de su color (c-h) parada junto al sólido, con marcas cada 0,5; la guía punteada llega a la punta.
-    const xr = Math.max(...so.vertices.map(p => p[0])) + 0.55, zr = 0.0;
+    const [xr, zr] = reglaEn(so);
     const regla = new T.Group(); regla.name = 'regla';
     const cuerpo = new T.Mesh(new T.BoxGeometry(0.16, so.h, 0.04), h.material(carmin));
     cuerpo.position.set(xr, 0, zr); regla.add(cuerpo);
@@ -259,7 +269,7 @@
     // El plano que corta: una lámina de luz tenue; y la sección en su color (c-o) con su nombre y su área.
     const n = new T.Vector3(...d.normal).normalize();
     if (e.plano !== false) {
-      const lado = 2.6 * Math.max(so.h, 2 * ext);
+      const lado = 1.45 * Math.max(so.h, 2 * ext);
       vivos.lamina = sinToque(new T.Mesh(new T.PlaneGeometry(lado, lado), new T.MeshBasicMaterial({ color: new T.Color(marca), transparent: true, opacity: 0.12, depthWrite: false, side: T.DoubleSide })));
       vivos.lamina.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), n); vivos.lamina.position.copy(n.clone().multiplyScalar(d.d));
       grupo.add(vivos.lamina);
@@ -285,40 +295,54 @@
       grupo.add(vivos.chispas);
     }
 
-    // Lo que cambió desde el cuadro anterior (mismo sólido): la plantilla se abre o se cierra; la sección cambia de forma.
-    const antes = est.antes && est.antes.solido === d.solido ? est.antes : null;
-    est.antes = { solido: d.solido, abrir, nombre: s.nombre, lados: s.lados };
-    const desde = antes && !quieto ? antes.abrir : abrir;
-    plegar(vivos, desde, abrir === 0 && desde === 0);
-    if (desde !== abrir) {
-      const A = Kit.ambiente3d, cerrar = abrir === 0;
-      if (cerrar) visibles(vivos, false);                       // el corte vuelve cuando la maqueta termina de armarse
-      if (est.corre) est.corre.parar();
-      est.corre = A.transicion({ a: desde }, { a: abrir }, A.DUR.paso, 'trasladar', x => { if (grupo.userData.vivos !== vivos) return; plegar(vivos, x.a, false); h.pedir(); },
-        () => { if (grupo.userData.vivos !== vivos) return; est.corre = null; plegar(vivos, abrir, cerrar); if (cerrar) { visibles(vivos, true); destello(vivos); } h.pedir(); });
-    } else if (antes && vivos.sec && (antes.nombre !== s.nombre || antes.lados !== s.lados)) destello(vivos);
+    // Lo que cambió desde lo que se ve (mismo sólido): la plantilla se abre o se cierra; la sección cambia de forma. El
+    // estado de lo que se ve vive en el montaje (est), no en la escena: la app puede rearmarla varias veces seguidas y la
+    // transición sigue con la escena nueva, desde donde iba.
+    const mismo = est.solido === d.solido;
+    const antes = mismo ? est.sec : null;
+    est.solido = d.solido; est.sec = { nombre: s.nombre, lados: s.lados };
+    const actual = mismo && !quieto && est.a !== undefined ? est.a : abrir, cerrar = abrir === 0;
+    if (actual !== abrir) {
+      plegar(vivos, actual, false, true);
+      if (!(est.corre && est.meta === abrir)) {
+        const A = Kit.ambiente3d;
+        if (est.corre) est.corre.parar();
+        est.meta = abrir;
+        est.corre = A.transicion({ a: actual }, { a: abrir }, A.DUR.paso * Math.max(0.4, Math.abs(abrir - actual)), 'trasladar',
+          x => { const v = est.grupo && est.grupo.userData.vivos; est.a = x.a; if (!v || v.soltado) return; plegar(v, x.a, false, true); v.h.pedir(); },
+          () => { const v = est.grupo && est.grupo.userData.vivos; est.corre = null; est.a = est.meta; if (!v || v.soltado) return; plegar(v, est.meta, est.meta === 0); if (est.meta === 0) destello(v); v.h.pedir(); });
+      }
+    } else {
+      if (est.corre) { est.corre.parar(); est.corre = null; }
+      est.a = abrir;
+      plegar(vivos, abrir, cerrar);
+      if (antes && vivos.sec && (antes.nombre !== s.nombre || antes.lados !== s.lados)) destello(vivos);
+    }
     return { tocables: [vivos.lat].concat(vivos.sec ? [vivos.sec] : []), aria: alt(d) };
   }
   // Pone la maqueta abierta en «a» (0 armada, 1 plantilla en la mesa). armada: con la regla y el corte a la vista.
-  function plegar(v, a, armada) {
+  // Mientras se abre, la plantilla se corre en la mesa hasta quedar centrada (abierta, su caja queda en el medio).
+  function plegar(v, a, armada, enMovimiento) {
     const des = P.desarrollo(v.so, 1 - a), y0 = -v.so.h / 2, lev = 0.004 * Math.min(1, a * 4);   // apenas sobre la base
-    const caras = des.caras.map(fc => fc.map(p => [p[0], p[1] + lev, p[2]]));
+    const c = centroPlantilla(v.so.id), dx = -a * c[0], dz = -a * c[2];
+    const caras = des.caras.map(fc => fc.map(p => [p[0] + dx, p[1] + lev, p[2] + dz]));
     const lat = mallas(caras, k => !(k === 0 || k === v.so.arriba)), bas = mallas(caras, k => k === 0 || k === v.so.arriba);
     ponerPos(v.T, v.lat.geometry, lat.tri); ponerPos(v.T, v.bas.geometry, bas.tri); ponerPos(v.T, v.bor.geometry, lat.lin.concat(bas.lin));
     const opLat = 0.32 + 0.6 * a, opBas = 0.4 + 0.55 * a;
     v.lat.material.opacity = opLat; v.bas.material.opacity = opBas;
+    v.sombra.material.opacity = v.sombraOp * (1 - a);                          // plana en la mesa, ya no hace sombra
     visibles(v, armada);
-    const T = v.T, h = v.h, abierta = a >= 0.999;
+    const T = v.T, h = v.h, abierta = a >= 0.999 && !enMovimiento;
     // Rótulos de la plantilla: en la cara lateral más al frente y en la base de abajo, solo con la plantilla abierta.
     const frente = caras.map((fc, k) => ({ k, c: centroDe(fc) })).filter(x => !(x.k === 0 || x.k === v.so.arriba)).sort((p, q) => q.c[2] + 0.3 * q.c[0] - (p.c[2] + 0.3 * p.c[0]))[0];
     const raiz = centroDe(caras[0]);
     h.moverEtiqueta(v.etqLat, new T.Vector3(...frente.c));
     h.moverEtiqueta(v.etqBas, new T.Vector3(raiz[0], y0, raiz[2]));
-    v.etqLat.style.display = v.etqBas.style.display = abierta ? '' : 'none';
+    v.etqLat.style.visibility = v.etqBas.style.visibility = abierta ? '' : 'hidden';   // display lo maneja vivo3d
   }
   function visibles(v, si) {
     for (const x of [v.regla, v.sec, v.lamina, v.arista]) if (x) x.visible = si;
-    for (const x of [v.etqH, v.etqS, v.etqA]) if (x) x.style.display = si ? '' : 'none';
+    for (const x of [v.etqH, v.etqS, v.etqA]) if (x) x.style.visibility = si ? '' : 'hidden';
   }
   // La sección cambió de forma: late (sin cambiar su tamaño medido: el latido es del marco, ×1,12 y vuelve) y la lámina
   // de luz destella una vez.
@@ -343,6 +367,7 @@
     }, () => { p.visible = false; v.h.pedir(); });
   }
 
+  const radioPlantilla = id => { const c = centroPlantilla(id); return Math.max(...P.desarrollo(P.solido(id), 0).caras.flat().map(p => Math.hypot(p[0] - c[0], p[2] - c[2]))); };
   const SPEC = {
     plano: d => dibujar(d),
     vista: d => vistaDe(d),
@@ -350,7 +375,8 @@
     ambiente: { suelo: false },
     // Otro sólido, o pasar de armado a plantilla: vuelve a la vista y al encuadre de partida.
     clave: d => JSON.stringify([d.caja || d.solido, abiertoDe(d) > 0, d.vista || null]),
-    distancia: d => (!esSolido(d) ? 8 : abiertoDe(d) > 0 ? 12.5 : 8.6), distMin: 4, distMax: 16,
+    // Abierta, la plantilla ocupa más que el sólido: la cámara se aleja según lo que mide (el más ancho, el tronco).
+    distancia: d => (!esSolido(d) ? 8 : abiertoDe(d) > 0 ? Math.max(10, 3.3 * radioPlantilla(d.solido)) : Math.max(8.6, 3.8 * Math.hypot(...reglaEn(P.solido(d.solido))))), distMin: 4, distMax: 20,
     construir(T, grupo, d, e, h) {
       if (!esSolido(d)) return construirCaja(T, grupo, d, e, h);
       return construirSolido(T, grupo, d, e, h, this.est || (this.est = {}));
@@ -371,7 +397,7 @@
       }
     }
     const mt = Kit.vivo3d.montar(el, spec, op), soltar = mt.soltar;
-    mt.soltar = function () { if (obs) obs.disconnect(); if (est.corre) est.corre.parar(); return soltar.apply(this, arguments); };
+    mt.soltar = function () { if (obs) obs.disconnect(); if (est.corre) est.corre.parar(); const v = est.grupo && est.grupo.userData.vivos; if (v) v.soltado = true; return soltar.apply(this, arguments); };
     return mt;
   }
 
