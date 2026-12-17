@@ -2858,7 +2858,7 @@
   // plantillas/atomo-y-tabla (llenado), y en el Fe³⁺ después salen tres. nucleo/atomo3d.js ubica cada cosa. Los retos miran
   // el estado del motor en el paso del momento (llenadoHasta), lo mismo que dibuja la pieza quim-atomo-3d.
   const escenaAtomo = v => {
-    const s = A3.escena(v.caso, v.t / 100);
+    const s = Object.assign(A3.escena(v.caso, v.t / 100), { simbolo: textoCaso(A3.caso(v.caso)) });
     if (v.orb !== 0) return s;
     const sin = l => l.map(x => Object.assign({}, x, { vis: 0 }));
     return Object.assign({}, s, { esferas: sin(s.esferas), lobulos: sin(s.lobulos), anillos: sin(s.anillos) });
