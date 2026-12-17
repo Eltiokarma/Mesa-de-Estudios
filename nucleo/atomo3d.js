@@ -148,9 +148,10 @@
       if (hechos.has(o.subcapa)) continue;
       hechos.add(o.subcapa);
       const vis = Math.max(...b.orbitales.filter(q => q.subcapa === o.subcapa).map(q => visOrb.get(q.id)));
-      // El de un s va al costado de sus flechas (afuera, en la misma diagonal, taparía al s de la capa siguiente).
-      const a = unit(ORB[`${o.l},${o.ml}`].anc), lado = costado(a);
-      const pos = o.l === 0 ? por(a, o.r).map((x, k) => x - lado[k] * 0.42) : por(a, o.r + 0.4);
+      // El de un s va al costado de sus flechas, un lado por capa (afuera, en la misma diagonal, o todos del mismo lado,
+      // se tapan entre sí). El 3p va abajo, por −z (el 2p, por x): en el mismo eje sus rótulos se tocan.
+      const a = o.l === 1 && o.n === 3 ? [0, 0, -1] : unit(ORB[`${o.l},${o.l === 1 ? -1 : o.ml}`].anc), lado = costado(a);
+      const pos = o.l === 0 ? por(a, o.r).map((x, k) => x + lado[k] * (o.n % 2 ? -0.45 : 0.55)) : por(a, o.r + 0.4);
       rotulos.push({ texto: o.subcapa, pos, vis: vis > 0.5 ? 1 : 0 });
     }
     const flechas = ev.map(q => {
