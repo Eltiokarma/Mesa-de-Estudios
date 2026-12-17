@@ -325,6 +325,8 @@
         } else { const a = d.atomos[r.en], P = aEscena(d, a.p); pos = new T.Vector3(P[0], P[1] + radio(d, a) + 0.2, P[2]); }
         const el = h.etiqueta(pos, r.texto, r.color ? { color: r.color } : undefined);
         if (el && el.style && r.serif && Kit.trazo) el.style.fontFamily = Kit.trazo.SERIF;
+        // El de la muestra puede ser largo («papel de aluminio: una sola red, sin moléculas»): parte en dos líneas a 360 px.
+        if (el && el.style && r.donde === 'muestra') Object.assign(el.style, { whiteSpace: 'normal', maxWidth: '12em', textAlign: 'center' });
       }
       return { tocables, aria: alt(d) };
     },
