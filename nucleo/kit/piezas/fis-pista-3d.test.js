@@ -85,3 +85,16 @@ test('arrastrar la caja: la altura del dedo sobre el plano de la pista, dentro d
 test('cada pista cabe en el presupuesto de docs/3d.md', () => {
   for (const pista of PISTAS) assert.ok(P.mallas(datos({ pista })) <= 60, pista);
 });
+
+test('el mundo (cielo, arena, pista, caja) no se parece a ningún color de variable, en claro ni en oscuro (regla 4)', () => {
+  const lin = h => [1, 3, 5].map(i => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+  const oklab = h => { const [r, g, b] = lin(h);
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s]; };
+  const dist = (a, b) => Math.hypot(...oklab(a).map((x, i) => x - oklab(b)[i]));
+  const VARS = { claro: ['#c02a5c', '#07746e', '#a95300', '#2d2340'], oscuro: ['#f17384', '#3dcdc3', '#f0a04a', '#f1ebf7'] };
+  for (const tema of ['claro', 'oscuro']) for (const que of ['pista', 'caja', 'cuerpo', 'arena']) for (const v of VARS[tema]) {
+    const c = P.MUNDO[tema][que];
+    assert.ok(dist(c, v) >= 0.1, `${tema}: ${que} ${c} queda a ${dist(c, v).toFixed(3)} de ${v}`);
+  }
+});

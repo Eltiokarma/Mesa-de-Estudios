@@ -109,7 +109,7 @@
     partes.push(`<line class="kit-nivel" x1="${n(pl.nivel[0][0])}" y1="${n(pl.nivel[0][1])}" x2="${n(pl.nivel[1][0])}" y2="${n(pl.nivel[1][1])}" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"/>`);
     partes.push(`<text x="${n(pl.nivel[0][0] + 4)}" y="${n(pl.nivel[0][1] + 14)}" fill="currentColor" font-size="12" font-weight="700">${esc(d.rotuloH || '')}</text>`);
     for (const r of pl.rotulos) partes.push(`<text x="${n(r.en[0])}" y="${n(r.en[1])}" fill="currentColor" font-size="12" font-weight="700" text-anchor="middle">${esc(r.texto)}</text>`);
-    partes.push(`<polygon class="kit-caja" data-prueba="1" points="${pts(pl.caja)}" fill="#6d6478" stroke="currentColor" stroke-width="1.5"/>`);
+    partes.push(`<polygon class="kit-caja" data-prueba="1" points="${pts(pl.caja)}" fill="#2f66b3" stroke="currentColor" stroke-width="1.5"/>`);
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${pl.W} ${pl.H}" width="${pl.W}" height="${pl.H}" role="img" aria-label="${esc(alt(d)).replace(/"/g, '&quot;')} Vista plana." class="kit-svg" font-family="inherit">${partes.join('')}</svg>`;
   }
 
@@ -119,10 +119,52 @@
   // Cuántas mallas arma la escena viva (presupuesto: 60 como máximo). Lo usa la prueba.
   const mallas = d => { const g = d.geo || {};
     return lista(g.macizos).length + lista(g.cintas).length + lista(g.asperos).length + lista(g.paredes).length + (g.resorte ? 2 : 0)
-      + 1 /* suelo */ + 2 /* caja y su zona de toque */ + lista(d.barras).length * 2 + 1 /* tablero */; };
+      + 1 /* pista */ + 1 /* suelo */ + 4 /* dos árboles */ + 2 /* caja y su zona de toque */ + lista(d.barras).length * 2 + 1 /* tablero */ + 1 /* chispas */; };
+
+  // ---------- Mundo (Mesa 1.0, tercera vuelta, 17 dic 2026) ----------
+  // Un parque al aire libre: cielo, arena, pista amarilla de tobogán y una caja azul de juguete. Los planos se separan por
+  // valor (cielo claro, arena, cuerpo de las pendientes un paso más oscuro, pista luminosa); ningún tono del mundo es un
+  // color de variable (regla 4; distancias OKLab medidas: pista y caja quedan a ≥ 0,13 de E_PG, E_C, calor y E_PE en los
+  // dos temas). De noche el cielo es de atardecer y la pista baja de luz para no confundirse con el naranja de E_PE.
+  const MUNDO = {
+    claro: { cielo: ['#a9d3f0', '#d7ebf8', '#f3f9fc'], nube: 'rgba(255,255,255,.75)', campo: '#dccaa2', arena: '#e9d8b4', cuerpo: '#b98b5e', pista: '#f2c12e',
+      pared: '#8d6a4a', caja: '#2f66b3', lija: '#8f8a80', tablero: '#f6efe4', copa: '#a9c79b', tronco: '#a07a58' },
+    oscuro: { cielo: ['#1c2440', '#2c3356', '#463f66'], nube: 'rgba(255,255,255,.08)', campo: '#3a3040', arena: '#5b4d3d', cuerpo: '#7a5a3c', pista: '#a8861f',
+      pared: '#5d4636', caja: '#6fa0ea', lija: '#6d675e', tablero: '#3c3448', copa: '#4f6a55', tronco: '#5d4636' },
+  };
+  const mundoDe = h => (h.oscuro() ? MUNDO.oscuro : MUNDO.claro);
+  const cieloCss = M => `radial-gradient(38% 16% at 22% 20%, ${M.nube}, transparent 70%), radial-gradient(30% 12% at 74% 13%, ${M.nube}, transparent 70%), `
+    + `linear-gradient(to bottom, ${M.cielo[0]} 0%, ${M.cielo[1]} 40%, ${M.cielo[2]} 58%, ${M.campo} 66%, ${M.campo} 100%)`;
+  // Bordes de pista de un macizo: los lados que no son verticales ni están en el piso.
+  const bordesPista = m => {
+    const out = [];
+    for (let i = 0; i < m.length; i++) {
+      const p = m[i], q = m[(i + 1) % m.length];
+      if (Math.abs(p[0] - q[0]) < 1e-9 || (Math.abs(p[1]) < 1e-9 && Math.abs(q[1]) < 1e-9)) continue;
+      out.push([[p[0], p[1], 0], [q[0], q[1], 0]]);
+    }
+    return out;
+  };
+  // Granos de lija para los tramos ásperos (textura de lienzo, sin archivos). Más granos cuanto más áspero.
+  function lija(T, aspero) {
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.fillRect(0, 0, 64, 64);
+    let s = 7; const az = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 90 + 260 * aspero; i++) { const v = az() < 0.5 ? 150 : 225; x.fillStyle = `rgb(${v},${v},${v})`; x.fillRect(az() * 64, az() * 64, 1.6, 1.6); }
+    const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = 1000; /* RepeatWrapping */ t.colorSpace = 'srgb';
+    return t;
+  }
+  // Movimiento de la escena: lo que se mueve solo entre dos estados (la caja que se asienta tras soltarla, las barras que
+  // pasan de un valor a otro) y la vida secundaria (chispas de calor donde roza, el golpe del rizo). La física sigue siendo
+  // la del motor: mientras corre t, la caja y las barras van exactamente donde dice el motor; el asentamiento solo une dos
+  // estados quietos (el dedo suelta y el control redondea al paso; un botón − o +).
+  const quieto = h => h.ahorro || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const ahoraMs = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  const CHISPAS = 36;
 
   // ---------- En vivo ----------
   const SPEC = {
+    ambiente: 'mesa',
     plano: d => dibujar(d),
     vista: d => vistaDe(d),
     clave: d => JSON.stringify([d.escena || '', d.vista || null]),
@@ -132,41 +174,57 @@
       grupo.userData.posH = posH;
       const tinta = h.varCss('--ink', '#2d2340');
       const color = c => (c && VAR[c] ? h.varCss(`--${c}`, VAR[c]) : tinta);
-      const k = d.escala || 0.4, V = (x, y, z) => new T.Vector3(...aTres(d, x, y, z)), g = d.geo;
-      const tierra = h.oscuro() ? '#6a6176' : '#d8cdc1', borde = h.oscuro() ? '#857a92' : '#b9ab9c';
-      // Macizos: cada polígono bajo la pista, extruido hacia el fondo.
+      const k = d.escala || 0.4, V = (x, y, z) => new T.Vector3(...aTres(d, x, y, z)), g = d.geo, M = mundoDe(h);
+      const ancho = (g.cintas && g.cintas.length ? CINTA * 1.6 : FONDO * 2);
+      // Cuerpo de las pendientes: cada polígono bajo la pista, extruido hacia el fondo, un paso más oscuro que la arena.
       for (const m of lista(g.macizos)) {
         const sh = new T.Shape();
         m.forEach((p, i) => { const q = aTres(d, p[0], p[1], 0); if (i) sh.lineTo(q[0], q[1] + BAJA); else sh.moveTo(q[0], q[1] + BAJA); });
         const geo = new T.ExtrudeGeometry(sh, { depth: FONDO * 2 * k, bevelEnabled: false });
         geo.translate(0, -BAJA, -FONDO * k);
-        grupo.add(new T.Mesh(geo, h.material(tierra)));
+        grupo.add(new T.Mesh(geo, h.material(M.cuerpo)));
       }
-      // Cintas (el rizo): una tira de 0,7 m de ancho que sigue la curva, con su leve corrimiento hacia el frente.
-      for (const c of lista(g.cintas)) {
-        const pos = [];
-        for (let i = 0; i + 1 < c.length; i++) {
-          const a0 = V(c[i][0], c[i][1], c[i][2] - CINTA / 2), a1 = V(c[i][0], c[i][1], c[i][2] + CINTA / 2);
-          const b0 = V(c[i + 1][0], c[i + 1][1], c[i + 1][2] - CINTA / 2), b1 = V(c[i + 1][0], c[i + 1][1], c[i + 1][2] + CINTA / 2);
-          pos.push(...a0.toArray(), ...b0.toArray(), ...b1.toArray(), ...a0.toArray(), ...b1.toArray(), ...a1.toArray());
-        }
+      // La pista: una sola malla de cintas amarillas sobre lo que recorre la caja (lomas, rampas, piso y rizo).
+      const pos = [];
+      const cinta = (a, b, w, alza) => {
+        const a0 = V(a[0], a[1], a[2] - w / 2), a1 = V(a[0], a[1], a[2] + w / 2), b0 = V(b[0], b[1], b[2] - w / 2), b1 = V(b[0], b[1], b[2] + w / 2);
+        for (const v of [a0, a1, b0, b1]) v.y += alza;
+        pos.push(...a0.toArray(), ...b0.toArray(), ...b1.toArray(), ...a0.toArray(), ...b1.toArray(), ...a1.toArray());
+      };
+      for (const m of lista(g.macizos)) for (const [a, b] of bordesPista(m)) cinta(a, b, FONDO * 2, 0.008);
+      for (const p of lista(g.piso)) cinta(p.de, p.a, ancho, 0.008);
+      for (const c of lista(g.cintas)) for (let i = 0; i + 1 < c.length; i++) cinta(c[i], c[i + 1], CINTA, 0);
+      if (pos.length) {
         const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.computeVertexNormals();
-        grupo.add(new T.Mesh(geo, h.material(borde, { side: T.DoubleSide })));
+        grupo.add(new T.Mesh(geo, h.material(M.pista, { side: T.DoubleSide })));
       }
-      // Tramos ásperos: una tabla teñida de turquesa, más cuanto más áspera.
-      const cAsp = new T.Color(tierra).lerp(new T.Color(color('c-i')), d.aspero > 0 ? 0.35 + 0.55 * d.aspero : 0);
-      for (const a of lista(g.asperos)) {
-        const largo = Math.hypot(a.a[0] - a.de[0], a.a[1] - a.de[1]) * k, ancho = (g.cintas && g.cintas.length ? CINTA * 1.6 : FONDO * 2) * k;
-        const t = new T.Mesh(new T.BoxGeometry(largo, 0.06, ancho), h.material(cAsp));
-        const m = V((a.de[0] + a.a[0]) / 2, (a.de[1] + a.a[1]) / 2, (a.de[2] + a.a[2]) / 2); m.y -= 0.015; t.position.copy(m);   // asoma 1,5 cm sobre la pista: sin parpadeo con la meseta grupo.add(t);
+      // Tramos ásperos: lija (granos de lienzo) teñida de turquesa, el color del calor que nace ahí; lisos, no se ven.
+      if (d.aspero > 0) {
+        const cAsp = new T.Color(M.lija).lerp(new T.Color(color('c-i')), (0.3 + 0.45 * d.aspero) * (h.oscuro() ? 0.6 : 1)), tex = typeof document !== 'undefined' ? lija(T, d.aspero) : null;
+        for (const a of lista(g.asperos)) {
+          const largo = Math.hypot(a.a[0] - a.de[0], a.a[1] - a.de[1]) * k;
+          const mat = h.material(cAsp, tex ? { map: tex.clone() } : {});
+          if (mat.map) { mat.map.needsUpdate = true; mat.map.repeat.set(largo / 0.35, ancho * k / 0.35); }
+          const t = new T.Mesh(new T.BoxGeometry(largo, 0.06, ancho * k), mat);
+          const m = V((a.de[0] + a.a[0]) / 2, (a.de[1] + a.a[1]) / 2, (a.de[2] + a.a[2]) / 2); m.y -= 0.012; t.position.copy(m);   // asoma sobre la pista
+          grupo.add(t);
+        }
       }
       for (const w of lista(g.paredes)) {
-        const p = new T.Mesh(new T.BoxGeometry(0.15 * k, w.alto * k, (g.cintas && g.cintas.length ? CINTA * 1.6 : FONDO * 2) * k), h.material(borde));
+        const p = new T.Mesh(new T.BoxGeometry(0.15 * k, w.alto * k, ancho * k), h.material(M.pared));
         p.position.copy(V(w.x + 0.075, w.y + w.alto / 2, w.z || 0)); grupo.add(p);
       }
-      const ancho = (g.xmax - g.xmin) * k + 0.3;
-      const suelo = new T.Mesh(new T.BoxGeometry(ancho, 0.08, (FONDO + ZB + 1) * k * 1.3), h.material(tierra));
+      const largoSuelo = (g.xmax - g.xmin) * k + 0.3;
+      const suelo = new T.Mesh(new T.BoxGeometry(largoSuelo, 0.08, (FONDO + ZB + 1) * k * 1.3), h.material(M.arena));
       suelo.position.set(0, -0.1 - BAJA, -(ZB - FONDO) * k * 0.5); grupo.add(suelo);
+      // Dos árboles al fondo, en las puntas: claros y poco saturados (lo lejano se aclara), no tapan barras ni pista.
+      for (const x of [g.xmin + 0.5, g.xmax - 0.5]) {
+        const tronco = new T.Mesh(new T.CylinderGeometry(0.08, 0.11, 1.1 * k * 2, 6), h.material(M.tronco));
+        const copa = new T.Mesh(new T.IcosahedronGeometry(0.5 * k * 2, 0), h.material(M.copa, { flatShading: true }));
+        tronco.position.copy(V(x, 1.1, -ZB - 1.3)); copa.position.copy(V(x, 2.5, -ZB - 1.3));
+        tronco.raycast = copa.raycast = () => {};
+        grupo.add(tronco); grupo.add(copa);
+      }
       // Resorte: la hélice y la placa del extremo libre (se mueven en mover).
       let resorte = null;
       if (g.resorte) {
@@ -178,24 +236,36 @@
       const nv = nivel(d);
       const linea = new T.Line(new T.BufferGeometry().setFromPoints(nv.map(p => V(...p))), new T.LineDashedMaterial({ color: new T.Color(tinta), dashSize: 0.12, gapSize: 0.09 }));
       linea.computeLineDistances(); grupo.add(linea);
-      // Caja (de prueba) y una zona de toque más grande, invisible, para arrastrarla con el dedo.
-      const caja = new T.Mesh(new T.BoxGeometry(1, 1, 1), h.material('#6d6478'));
+      // Caja (de prueba): un bloque azul de juguete, y una zona de toque más grande, invisible, para arrastrarla con el dedo.
+      const caja = new T.Mesh(new T.BoxGeometry(1, 1, 1), h.material(M.caja));
       const toque = new T.Mesh(new T.SphereGeometry(0.5, 12, 8), new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
       toque.userData.arrastre = true;
       grupo.add(caja); grupo.add(toque);
-      // Barras: un tubo claro hasta h0 (la energía de partida) y la barra de color dentro.
+      // Barras: un tubo claro hasta h0 (la energía de partida) y la barra de color dentro, sobre un tablero.
       const nb = lista(d.barras).length;
-      const tablero = new T.Mesh(new T.BoxGeometry((nb > 3 ? 9 : 7) * k, 0.05, 1.2 * k), h.material(h.oscuro() ? '#3c3448' : '#efe7dc'));
+      const tablero = new T.Mesh(new T.BoxGeometry((nb > 3 ? 9 : 7) * k, 0.05, 1.2 * k), h.material(M.tablero));
       tablero.position.set(0, -0.02 - BAJA, -ZB * k); grupo.add(tablero);
       const barras = lista(d.barras).map(b => {
         const tubo = new T.Mesh(new T.BoxGeometry(0.62 * k * 1.6, 1, 0.62 * k * 1.6), h.material(tinta, { transparent: true, opacity: 0.12, depthWrite: false }));
         const lleno = new T.Mesh(new T.BoxGeometry(0.62 * k * 1.4, 1, 0.62 * k * 1.4), h.material(color(b.color)));
         grupo.add(tubo); grupo.add(lleno);
-        return { tubo, lleno, el: h.etiqueta(V(0, d.h0, -ZB), '', b.color && VAR[b.color] ? { color: b.color } : {}) };
+        return { tubo, lleno, color: b.color, el: h.etiqueta(V(0, d.h0, -ZB), '', b.color && VAR[b.color] ? { color: b.color } : {}) };
       });
+      // Chispas de calor: puntos turquesa que nacen donde la caja roza (o donde choca) y suben un poco.
+      const chPos = new Float32Array(CHISPAS * 3).fill(-100);
+      const chGeo = new T.BufferGeometry(); chGeo.setAttribute('position', new T.Float32BufferAttribute(chPos, 3));
+      const chispas = new T.Points(chGeo, new T.PointsMaterial({ color: new T.Color(color('c-i')).lerp(new T.Color('#ffffff'), h.oscuro() ? 0.25 : 0.45), size: 0.11, transparent: true, opacity: 0.95, depthWrite: false }));
+      chispas.frustumCulled = false; chispas.raycast = () => {}; grupo.add(chispas);
+      const latido = new T.Object3D(); grupo.add(latido);           // pide cuadros mientras algo se mueve (Kit.ambiente3d.pulso)
       const rotH = h.etiqueta(posH(d), d.rotuloH || '', {});
       const rots = lista(d.rotulos).map(r => h.etiqueta(V(...r.en), r.texto, {}));
-      grupo.userData.vivos = { caja, toque, linea, barras, rotH, rots, resorte };
+      // El cielo: detrás del lienzo, quieto (está lejos: no gira con la escena).
+      const raiz = rotH && rotH.parentNode && rotH.parentNode.parentNode, lienzo = raiz && raiz.querySelector('canvas');
+      if (lienzo) lienzo.style.background = cieloCss(M);
+      grupo.userData.vivos = { caja, toque, linea, barras, rotH, rots, resorte, chispas, latido, lienzo,
+        vivo: { previo: null, caja: null, barras: null, chispas: Array.from({ length: CHISPAS }, () => ({ vida: 0 })), proxima: 0, destello: 0, ultimo: 0 } };
+      const esc = grupo.parent;
+      if (esc) { esc.userData.pistaGrupo = grupo; esc.onBeforeRender = () => { const gg = esc.userData.pistaGrupo; if (gg && gg.parent === esc) SPEC.paso(gg, h); }; }
       SPEC.mover(T, grupo, d, e, h);
       return { tocables: [toque], aria: alt(d) };
     },
@@ -204,10 +274,27 @@
     mover(T, grupo, d, e, h) {
       const q = grupo.userData.vivos;
       if (!q) return false;
-      const k = d.escala || 0.4, V = (x, y, z) => new T.Vector3(...aTres(d, x, y, z)), g = d.geo, posH = grupo.userData.posH;
+      const k = d.escala || 0.4, V = (x, y, z) => new T.Vector3(...aTres(d, x, y, z)), g = d.geo, posH = grupo.userData.posH, vv = q.vivo;
       const cj = cajaEn(d), tam = ((d.caja && d.caja.tam) || 0.6) * k;
-      q.caja.position.copy(V(cj.x, cj.y, cj.z)); q.caja.rotation.set(0, 0, rad(cj.giro)); q.caja.scale.set(tam, tam, tam);
-      q.toque.position.copy(q.caja.position); q.toque.scale.setScalar(Math.max(0.8, tam * 2.4));
+      const meta = { p: V(cj.x, cj.y, cj.z), giro: rad(cj.giro), tam };
+      const xb = xbDe(d), altos = lista(d.barras).map(b => Math.max(0, Math.min(d.h0, Math.max(0, b.alto))));
+      // ¿Corre el tiempo, se arrastra con el dedo o es un salto entre dos estados quietos?
+      const ant = vv.previo, arrastra = !!(q.lienzo && q.lienzo.classList.contains('arrastrando'));
+      const corre = ant && d.t !== undefined && ant.t !== undefined && d.t !== ant.t && !(d.t === 0 && ant.h0 !== d.h0);
+      const salto = ant && !corre && !arrastra && !quieto(h) && (ant.h0 !== d.h0 || ant.tam !== tam);
+      vv.previo = { t: d.t, h0: d.h0, tam, calor: d.calor || 0, golpe: d.golpe || 0 };
+      if (salto && vv.cajaVista) vv.caja = { de: vv.cajaVista, a: meta, s: { x: 0, v: 0 } };
+      else { vv.caja = null; SPEC.ponerCaja(q, meta); }
+      if (salto && vv.altosVista) vv.barras = { de: vv.altosVista.slice(), a: altos, t0: ahoraMs() };
+      else { vv.barras = null; SPEC.ponerBarras(q, d, altos); }
+      vv.d = d; vv.altos = altos;
+      // Calor: late cuando aparece (la caja empieza a rozar o choca); mientras roza con t corriendo, chispas donde roza.
+      if (ant && !quieto(h)) {
+        const iCalor = lista(d.barras).findIndex(b => b.color === 'c-i'), Q = d.calor || 0, golpe = d.golpe || 0;
+        const aparece = ant.calor < 1e-6 && Q > 1e-6, choca = golpe > ant.golpe + 1e-6;
+        if ((aparece || choca) && iCalor >= 0) SPEC.latirCalor(q, iCalor);
+        if (corre && Q > ant.calor + 1e-6) SPEC.chispear(q, meta.p, tam, choca ? 26 : Math.min(5, 2 + Math.round((Q - ant.calor) / Math.max(1, d.h0) * 2)));
+      }
       const nv = nivel(d), at = q.linea.geometry.getAttribute('position');
       nv.forEach((p, i) => at.setXYZ(i, ...aTres(d, ...p)));
       at.needsUpdate = true; q.linea.geometry.computeBoundingSphere(); q.linea.computeLineDistances();
@@ -219,17 +306,82 @@
         ar.needsUpdate = true; q.resorte.linea.geometry.computeBoundingSphere();
         q.resorte.placa.position.copy(V(hp[0][0], g.resorte.y + 0.3, 0));
       }
-      const xb = xbDe(d);
       lista(d.barras).forEach((b, i) => {
         const r = q.barras[i]; if (!r) return;
-        const base = V(xb[i] + centro(d), 0, -ZB);
-        const alto = Math.max(1e-3, d.h0 * k), lleno = Math.max(1e-3, Math.min(d.h0, Math.max(0, b.alto)) * k);
-        r.tubo.scale.y = alto; r.tubo.position.copy(base); r.tubo.position.y = alto / 2 - BAJA;
-        r.lleno.scale.y = lleno; r.lleno.position.copy(base); r.lleno.position.y = lleno / 2 - BAJA; r.lleno.visible = b.alto > 1e-6;
         h.moverEtiqueta(r.el, V(xb[i] + centro(d), d.h0 + (i % 2 === 1 ? 1.2 : 0.45), -ZB));   // las impares, más arriba: no chocan
         if (r.el._t !== `${b.nombre}|${b.sub}|${b.valor}`) { r.el._t = `${b.nombre}|${b.sub}|${b.valor}`; r.el.innerHTML = `${esc(b.nombre)}${b.sub ? `<sub>${esc(b.sub)}</sub>` : ''} ${esc(b.valor)}`; }
       });
+      if (vv.caja || vv.barras) SPEC.seguir(q);
       return true;
+    },
+    ponerCaja(q, c) {
+      q.caja.position.copy(c.p); q.caja.rotation.set(0, 0, c.giro); q.caja.scale.set(c.tam, c.tam, c.tam);
+      q.toque.position.copy(c.p); q.toque.scale.setScalar(Math.max(0.8, c.tam * 2.4));
+      q.vivo.cajaVista = { p: c.p.clone(), giro: c.giro, tam: c.tam };
+    },
+    ponerBarras(q, d, altos) {
+      const k = d.escala || 0.4, xb = xbDe(d), alto = Math.max(1e-3, d.h0 * k);
+      altos.forEach((a, i) => {
+        const r = q.barras[i]; if (!r) return;
+        const base = new r.tubo.position.constructor(...aTres(d, xb[i] + centro(d), 0, -ZB)), lleno = Math.max(1e-3, a * k);
+        r.tubo.scale.y = alto; r.tubo.position.copy(base); r.tubo.position.y = alto / 2 - BAJA;
+        r.lleno.scale.y = lleno; r.lleno.position.copy(base); r.lleno.position.y = lleno / 2 - BAJA; r.lleno.visible = a > 1e-6;
+      });
+      q.vivo.altosVista = altos.slice();
+    },
+    // Pide cuadros mientras haya algo en movimiento (el latido de un objeto vacío hace que la escena se redibuje).
+    seguir(q) { if (Kit.ambiente3d && Kit.ambiente3d.pulso) Kit.ambiente3d.pulso(q.latido); },
+    latirCalor(q, i) {
+      const r = q.barras[i]; if (!r) return;
+      q.vivo.destello = { i, t0: ahoraMs() };
+      if (r.el && r.el.animate) r.el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.22)', offset: 0.35 }, { transform: 'scale(1)' }], { duration: 480, easing: 'cubic-bezier(0, 0, 0.2, 1)', composite: 'add' });
+      SPEC.seguir(q);
+    },
+    chispear(q, p, tam, n) {
+      const v = q.vivo; let hechas = 0;
+      for (const c of v.chispas) {
+        if (hechas >= n) break; if (c.vida > 0) continue;
+        const a = Math.random() * Math.PI * 2, r = Math.random();
+        c.x = p.x + (Math.random() - 0.5) * tam; c.y = p.y - tam * 0.45; c.z = p.z + (Math.random() - 0.5) * tam;
+        c.vx = Math.cos(a) * 0.35 * r; c.vz = Math.sin(a) * 0.35 * r; c.vy = 0.35 + Math.random() * 0.45; c.vida = 0.55 + Math.random() * 0.25;
+        hechas++;
+      }
+      SPEC.seguir(q);
+    },
+    // Un cuadro: asentar la caja, llevar las barras, mover las chispas y apagar el destello del calor.
+    paso(grupo, h) {
+      const q = grupo.userData.vivos; if (!q) return;
+      const v = q.vivo, t1 = ahoraMs(), dt = Math.min(0.05, v.ultimo ? (t1 - v.ultimo) / 1000 : 0.016); v.ultimo = t1;
+      let sigue = false;
+      const A = Kit.ambiente3d;
+      if (v.caja && A) {
+        const s = A.resorte(v.caja.s, 1, dt, 'asentar'); v.caja.s = s;
+        const f = s.x, de = v.caja.de, a = v.caja.a;
+        SPEC.ponerCaja(q, { p: de.p.clone().lerp(a.p, f), giro: de.giro + (a.giro - de.giro) * f, tam: de.tam + (a.tam - de.tam) * f });
+        if (Math.abs(1 - s.x) < 2e-3 && Math.abs(s.v) < 2e-2) { SPEC.ponerCaja(q, a); v.caja = null; } else sigue = true;
+      }
+      if (v.barras) {
+        const f = Math.min(1, (t1 - v.barras.t0) / ((A && A.DUR.corto) || 200));     // lineal: son cantidades
+        SPEC.ponerBarras(q, v.d, v.barras.de.map((x, i) => x + (v.barras.a[i] - x) * f));
+        if (f >= 1) v.barras = null; else sigue = true;
+      }
+      if (v.destello) {
+        const r = q.barras[v.destello.i], f = (t1 - v.destello.t0) / 480;
+        if (r && r.lleno.material.emissive) r.lleno.material.emissive.copy(r.lleno.material.color).multiplyScalar(f < 1 ? 0.55 * (1 - f) : 0);
+        if (f >= 1) v.destello = 0; else sigue = true;
+      }
+      const at = q.chispas.geometry.getAttribute('position'); let vivas = 0;
+      v.chispas.forEach((c, i) => {
+        if (c.vida > 0) {
+          c.vida -= dt; c.vy -= 0.4 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.z += c.vz * dt;
+          if (c.vida > 0) { at.setXYZ(i, c.x, c.y, c.z); vivas++; return; }
+        }
+        at.setXYZ(i, 0, -100, 0);
+      });
+      at.needsUpdate = true;
+      if (vivas) sigue = true;
+      grupo.updateMatrixWorld(true);
+      if (sigue) SPEC.seguir(q);
     },
     // Arrastrar la caja: la altura del dedo sobre el plano de la pista, en metros (la mesa la ajusta al paso del control).
     arrastrar(obj, rayo, d) {
@@ -242,5 +394,5 @@
   };
   const montar = (el, op) => Kit.vivo3d.montar(el, SPEC, op);
 
-  return { id: 'fis-pista-3d', dibujar, alt, montar, plano, girar, forma, mallas, cajaEn, helice, arrastrar: SPEC.arrastrar };
+  return { id: 'fis-pista-3d', dibujar, alt, montar, plano, girar, forma, mallas, cajaEn, helice, arrastrar: SPEC.arrastrar, MUNDO };
 });

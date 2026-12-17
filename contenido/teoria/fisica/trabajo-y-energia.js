@@ -2971,7 +2971,7 @@
       return { datos: {
         escena: 'pista', vista: { giro: 12, inclinacion: 24 }, escala: 0.4, geo: g,
         aspero: val.mu / 0.5, h0: val.h, rotuloH: `h = ${f(val.h, 1)} m`, rotulos: rotulosPista(p, val),
-        caja: { x: e.x, y: e.y, z: e.z, ang: e.ang, tam },
+        caja: { x: e.x, y: e.y, z: e.z, ang: e.ang, tam }, t: val.t, calor: e.Q, golpe: e.golpe || 0,
         resorteX: conR ? Math.min(g.resorte.x1 - 0.2, Math.max(g.resorte.x0, e.x) + tam / 2) : undefined,
         barras,
         arrastre: { control: 'h', ademas: { t: 0 }, min: 1, max: 5 },
@@ -2981,7 +2981,10 @@
     },
     lectura: val => {
       const { p, e } = pistaDe(val);
-      if (e.fase === 'vuela' || e.fase === 'cayo') return [`Se despegó del rizo · altura ${M_(e.y)} · total ${J_(p.E)}`];
+      // En el rizo, si se despega: primero cae (en el aire); al chocar, el golpe se vuelve calor y sigue con el resto.
+      if (e.fase === 'vuela' && !(e.golpe > 0)) return [`Le faltó rapidez: se despegó del rizo y cae`];
+      if (e.golpe > 0) { const gj = Math.round(e.golpe); return [`El choque volvió calor ${J_(gj)}: sigue con ${J_(Math.round(p.E) - gj)}`]; }
+      if (e.fase === 'cayo') return [`Se despegó del rizo · altura ${M_(e.y)} · total ${J_(p.E)}`];
       return [`v = ${MS(e.v)} · altura ${M_(e.y)} · total ${J_(p.E)}`];
     },
     invitaciones: [
