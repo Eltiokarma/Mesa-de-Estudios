@@ -17,7 +17,7 @@
  * datos = { caso, vista, escala, centro: [x, y], distancia, cosas: [...], flechas: [...], arcos: [...], rotulos: [...], alt }
  *   cosas:   objetos armados con código, cada uno con su tipo y sus puntos (ver la pieza)
  *   flechas: [{ id, de, a, color, rotulo, fantasma? }]   largo proporcional a la fuerza (escala de cada caso, en m/N)
- *   arcos:   [{ centro, r, sentido: 1 (antihorario) | −1 (horario), parte (0…1 de vuelta), rotulo, lugar?: 'abajo' }]   la suma de los
+ *   arcos:   [{ centro, r, sentido: 1 (antihorario) | −1 (horario), parte (0…1 de vuelta), rotulo, lugar?: 'abajo' | 'der' }]   la suma de los
  *            torques de cada sentido respecto del punto que se elige en cada caso; en equilibrio, iguales
  *   rotulos: [{ en, texto, color? }]
  */
@@ -170,7 +170,7 @@
       persona([pt(x)[0] + 0.28, pt(x)[1], 0], 1.7, 'obrero', { mira: -1, casco: true }),
     ];
     const rotulos = [{ en: [pie[0] + 0.7, 2.1, 0.5], texto: r.resbala ? '¡Resbala!' : '', color: 'c-i' }];   // vacío: no se ve
-    return { datos: { cosas, flechas, arcos: arcos([pie[0], 0, 0], 0.8, t, 0.2), rotulos, vista: { giro: -26, inclinacion: 8 }, escala: 0.6, centro: [1.5, 2.0], distancia: 5.4,
+    return { datos: { cosas, flechas, arcos: arcos([pie[0], 0, 0], 0.6, t, 0.2, 'der'), rotulos, vista: { giro: -26, inclinacion: 8 }, escala: 0.6, centro: [1.5, 2.0], distancia: 5.4,
       alt: `Escalera de 4 m y 10 kg apoyada a 53° en una pared lisa; una persona de ${m} kg a ${f(x, 1)} m del pie. La pared empuja ${N_(r.Np)} y el piso ${N_(r.N)}. `
         + (r.resbala ? `El piso tendría que frenar ${N_(r.f)}, pero su tope es ${N_(r.fMax)}: la escalera resbala.` : `El rozamiento del piso vale ${N_(r.f)}, de un tope de ${N_(r.fMax)}: no resbala.`) },
     medidas: { Np: r.Np, N: r.N, f: r.f, fMax: r.fMax, resbala: r.resbala, dMax: r.dMax, tauAnti: t.anti, tauHor: t.hor, equilibrio: !r.resbala } };

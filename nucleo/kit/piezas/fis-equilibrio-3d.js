@@ -18,7 +18,7 @@
  *                            persona { pie, alto, polo: 'celeste' | 'mostaza' | 'obrero' | 'pintor', mira, sentado?, gorra?, casco?, balde? }
  *   flechas: [{ id, de, a, color, rotulo, fantasma?, lugar? }]   rotulo: «N_A 120 N» (lo que sigue a «_» va como subíndice);
  *            lugar del rótulo: 'arriba' | 'abajo' | 'izq' (por defecto, pasando la punta, o al costado si apunta abajo)
- *   arcos:   [{ centro, r, sentido: 1 | −1, parte (de 0 a 1 de vuelta), rotulo, lugar?: 'abajo' (rótulo bajo el centro) }]
+ *   arcos:   [{ centro, r, sentido: 1 | −1, parte (de 0 a 1 de vuelta), rotulo, lugar?: 'abajo' | 'der' (rótulo bajo el centro o a su derecha) }]
  *   rotulos: [{ en, texto, color? }], alt
  * }
  * Los objetos son de prueba (data-prueba en el respaldo), armados con código: Gerson decide después si se cambian.
@@ -99,7 +99,7 @@
       const ps = arcoPts(a).map(p2);
       partes.push(`<polyline class="kit-arco" points="${ps.map(p => `${n(p[0])},${n(p[1])}`).join(' ')}" fill="none" stroke="currentColor" stroke-width="2"/>`);
       if (!a.rotulo) continue;
-      const e = p2([a.centro[0], a.lugar === 'abajo' ? a.centro[1] - 0.5 : a.centro[1] + a.r + 0.36, a.centro[2] || 0]); partes.push(`<text text-anchor="middle" x="${n(e[0])}" y="${n(e[1])}" fill="currentColor" font-size="11" font-weight="700">${esc(a.rotulo)}</text>`);
+      const e = p2([a.lugar === 'der' ? a.centro[0] + a.r + 1.1 : a.centro[0], a.lugar === 'abajo' ? a.centro[1] - 0.5 : a.lugar === 'der' ? a.centro[1] + 0.3 : a.centro[1] + a.r + 0.36, a.centro[2] || 0]); partes.push(`<text text-anchor="middle" x="${n(e[0])}" y="${n(e[1])}" fill="currentColor" font-size="11" font-weight="700">${esc(a.rotulo)}</text>`);
     }
     for (const f of lista(d.flechas)) {
       if (largo(f) < 1e-6) continue;
@@ -304,7 +304,7 @@
         r.punta.position.set(...pf);
         r.punta.quaternion.setFromUnitVectors(arriba, new T.Vector3(-Math.sin(fin) * a.sentido, Math.cos(fin) * a.sentido, 0));
         // El rótulo va sobre la balanza de arcos (uno solo, con los dos números; el otro arco lo trae vacío).
-        h.moverEtiqueta(r.el, V([a.centro[0], a.lugar === 'abajo' ? a.centro[1] - 0.5 : a.centro[1] + a.r + 0.36, z]), a.rotulo);
+        h.moverEtiqueta(r.el, V([a.lugar === 'der' ? a.centro[0] + a.r + 1.1 : a.centro[0], a.lugar === 'abajo' ? a.centro[1] - 0.5 : a.lugar === 'der' ? a.centro[1] + 0.3 : a.centro[1] + a.r + 0.36, z]), a.rotulo);
         r.el.style.visibility = a.rotulo ? '' : 'hidden';
       });
       lista(d.rotulos).forEach((r, i) => { const el = q.rotulos[i]; if (!el) return; h.moverEtiqueta(el, V(r.en), r.texto); el.style.visibility = r.texto ? '' : 'hidden'; });
