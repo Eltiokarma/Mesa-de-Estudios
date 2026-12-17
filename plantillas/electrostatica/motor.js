@@ -42,6 +42,17 @@
  *   mapaCampo(cargas, caja, n)         flechitas del campo en una cuadrícula, con su dirección y su intensidad relativa
  *   curvaNivel(cargas, V0, caja, n)    tramos de la equipotencial V = V0 (cuadrados que marchan), para dibujarla
  *
+ * En el espacio (dic 2026, mesa 3D «Cargas en el espacio» de fisica.electrostatica). Una carga es { q, x, y, z }:
+ *   campo3d(cargas, punto)             campo E (vector de tres componentes) en un punto, por superposición
+ *   fuerzaSobre3d(cargas, i)           fuerza neta sobre la carga i, con la parte de cada una de las otras
+ *   lineaCampo3d(cargas, inicio, o)    una línea de campo desde un punto: sigue la dirección de E paso a paso (RK4) hasta
+ *                                      llegar a una carga que la recibe, salir de la caja, caer en un punto de campo nulo
+ *                                      o gastar sus pasos; o = { paso, caja, maxPasos, radio, sentido }
+ *   lineasCampo3d(cargas, o)           las líneas que salen de las cargas positivas (o llegan a las negativas, si no hay
+ *                                      positivas), tantas como la carga: o.porCarga para la mayor, repartidas en la esfera
+ *   placas(dV, d, q)                   condensador plano ideal: E = ΔV/d igual en todo el espacio entre las placas, y la
+ *                                      fuerza q·E sobre una carga puesta allí, esté donde esté
+ *
  * Cada resultado que alimenta una predicción trae un campo 'errores' con lo que dan los errores típicos.
  * Los errores con dato están en docs/investigacion/electromagnetismo-moderna-ideas-erroneas.md (EL1 a EL9).
  * Los que no son un valor del mismo tipo que la respuesta:
@@ -565,6 +576,135 @@
     return limpio(K * q * MICRO / V);
   }
 
+  // ---------- En el espacio (3D) ----------
+  // Mesa 3D «Cargas en el espacio» (fisica.electrostatica, dic 2026): lo mismo que en el plano, con z.
+  function carga3d(c, k) {
+    if (!c || typeof c !== 'object') throw new Error(`la carga ${k + 1} debe ser { q, x, y, z }`);
+    numero(c.q, `la carga ${k + 1} (q)`); numero(c.x, `la carga ${k + 1} (x)`); numero(c.y, `la carga ${k + 1} (y)`);
+    const z = c.z === undefined ? 0 : numero(c.z, `la carga ${k + 1} (z)`);
+    return { q: c.q, x: c.x, y: c.y, z };
+  }
+  function lista3d(cargas) {
+    if (!Array.isArray(cargas) || cargas.length === 0) throw new Error('hace falta una lista de cargas');
+    return cargas.map(carga3d);
+  }
+  function punto3d(p, que) {
+    let x, y, z;
+    if (Array.isArray(p)) { x = p[0]; y = p[1]; z = p[2]; } else if (p && typeof p === 'object') { x = p.x; y = p.y; z = p.z; }
+    if (z === undefined) z = 0;
+    numero(x, `${que || 'el punto'} (x)`); numero(y, `${que || 'el punto'} (y)`); numero(z, `${que || 'el punto'} (z)`);
+    return { x, y, z };
+  }
+  // Campo (N/C) de cada carga en el punto, sin limpiar (lo usan también las líneas, miles de veces).
+  function partes3d(cs, p) {
+    const out = [];
+    for (const c of cs) {
+      if (c.q === 0) continue;
+      const dx = p.x - c.x, dy = p.y - c.y, dz = p.z - c.z, r = Math.hypot(dx, dy, dz);
+      if (r < 1e-12) throw new Error('el punto no puede estar sobre una carga');
+      const s = K * c.q * MICRO / (r * r);
+      out.push({ x: s * dx / r, y: s * dy / r, z: s * dz / r, modulo: Math.abs(s), r });
+    }
+    return out;
+  }
+  function sumar3d(partes) {
+    let x = 0, y = 0, z = 0;
+    for (const p of partes) { x += p.x; y += p.y; z += p.z; }
+    const esc = Math.max(1e-300, ...partes.map(p => p.modulo));
+    if (Math.hypot(x, y, z) <= TOL * esc) { x = 0; y = 0; z = 0; }
+    return { x: limpio(x), y: limpio(y), z: limpio(z), modulo: limpio(Math.hypot(x, y, z)) };
+  }
+  const limpias = ps => ps.map(q => ({ x: limpio(q.x), y: limpio(q.y), z: limpio(q.z), modulo: limpio(q.modulo), r: limpio(q.r) }));
+  function campo3d(cargas, p) {
+    const cs = lista3d(cargas), pr = partes3d(cs, punto3d(p));
+    return { ...sumar3d(pr), partes: limpias(pr) };
+  }
+  function fuerzaSobre3d(cargas, i) {
+    const cs = lista3d(cargas);
+    if (!Number.isInteger(i) || i < 0 || i >= cs.length) throw new Error('el índice de la carga no está en la lista');
+    if (cs[i].q === 0) throw new Error('la carga elegida debe ser distinta de cero');
+    const partes = [];
+    cs.forEach((c, j) => {
+      if (j === i || c.q === 0) return;
+      const [e] = partes3d([c], cs[i]), s = cs[i].q * MICRO;     // F = q_i · E_j en el lugar de i
+      partes.push({ de: j, x: s * e.x, y: s * e.y, z: s * e.z, modulo: Math.abs(s) * e.modulo, r: e.r });
+    });
+    if (!partes.length) throw new Error('hace falta otra carga que ejerza fuerza');
+    return { ...sumar3d(partes), partes: limpias(partes).map((q, k) => ({ de: partes[k].de, ...q })), errores: erroresSuma(partes) };
+  }
+  // Una línea de campo: avanza en la dirección de E (sentido −1: en contra, para trazarla desde una carga negativa)
+  // con pasos de largo fijo (Runge-Kutta de orden 4 sobre la dirección). Termina al entrar a menos de `radio` de una
+  // carga que la recibe (la última punta es el centro de esa carga), al salir de la caja (esfera de radio `caja` en
+  // torno al centro de las cargas), si el campo se anula (entre dos cargas iguales) o al gastar `maxPasos`.
+  function lineaCampo3d(cargas, inicio, o) {
+    const cs = lista3d(cargas), P0 = punto3d(inicio, 'el inicio'), op = o || {};
+    const paso = positivo(op.paso === undefined ? 0.002 : op.paso, 'el paso'), maxPasos = op.maxPasos || 400;
+    const radio = op.radio === undefined ? 2 * paso : positivo(op.radio, 'el radio'), sentido = op.sentido === -1 ? -1 : 1;
+    const cen = { x: 0, y: 0, z: 0 };
+    for (const c of cs) { cen.x += c.x / cs.length; cen.y += c.y / cs.length; cen.z += c.z / cs.length; }
+    const caja = op.caja === undefined ? Infinity : positivo(op.caja, 'la caja');
+    const dir = p => {
+      let x = 0, y = 0, z = 0, esc = 0;
+      for (const e of partes3d(cs, p)) { x += e.x; y += e.y; z += e.z; esc = Math.max(esc, e.modulo); }
+      const m = Math.hypot(x, y, z);
+      return m <= 1e-6 * esc ? null : { x: sentido * x / m, y: sentido * y / m, z: sentido * z / m };
+    };
+    const mas = (p, d, h) => ({ x: p.x + d.x * h, y: p.y + d.y * h, z: p.z + d.z * h });
+    // la carga que la recibe: de signo contrario al sentido en que se avanza (negativa si se sigue a E)
+    const recibe = p => cs.findIndex(c => c.q * sentido < 0 && Math.hypot(p.x - c.x, p.y - c.y, p.z - c.z) < radio);
+    const puntos = [[P0.x, P0.y, P0.z]];
+    let p = P0, fin = 'largo', carga = -1;
+    for (let k = 0; k < maxPasos; k++) {
+      const k1 = dir(p); if (!k1) { fin = 'nulo'; break; }
+      const k2 = dir(mas(p, k1, paso / 2)); if (!k2) { fin = 'nulo'; break; }
+      const k3 = dir(mas(p, k2, paso / 2)); if (!k3) { fin = 'nulo'; break; }
+      const k4 = dir(mas(p, k3, paso)); if (!k4) { fin = 'nulo'; break; }
+      const d = { x: (k1.x + 2 * k2.x + 2 * k3.x + k4.x) / 6, y: (k1.y + 2 * k2.y + 2 * k3.y + k4.y) / 6, z: (k1.z + 2 * k2.z + 2 * k3.z + k4.z) / 6 };
+      const md = Math.hypot(d.x, d.y, d.z) || 1;
+      p = mas(p, { x: d.x / md, y: d.y / md, z: d.z / md }, paso);
+      const j = recibe(p);
+      if (j >= 0) { puntos.push([cs[j].x, cs[j].y, cs[j].z]); fin = 'carga'; carga = j; break; }
+      puntos.push([p.x, p.y, p.z]);
+      if (Math.hypot(p.x - cen.x, p.y - cen.y, p.z - cen.z) > caja) { fin = 'caja'; break; }
+    }
+    return { puntos, fin, carga };
+  }
+  // Direcciones repartidas parejo en la esfera (espiral de Fibonacci), con el polo en el eje z.
+  function direcciones(n) {
+    const out = [], oro = Math.PI * (3 - Math.sqrt(5));
+    for (let k = 0; k < n; k++) {
+      const z = 1 - (2 * k + 1) / n, s = Math.sqrt(1 - z * z), a = k * oro;
+      out.push([s * Math.cos(a), s * Math.sin(a), z]);
+    }
+    return out;
+  }
+  // Líneas de todas las cargas de un signo: de cada positiva salen round(porCarga · |q| / |q mayor|) líneas (al menos
+  // una); si no hay positivas, se trazan hacia atrás desde las negativas y se dan vuelta, así siempre corren como E.
+  function lineasCampo3d(cargas, o) {
+    const cs = lista3d(cargas), op = o || {}, porCarga = op.porCarga || 12;
+    const paso = op.paso === undefined ? 0.002 : op.paso, radio = op.radio === undefined ? 2 * paso : op.radio;
+    const hayPos = cs.some(c => c.q > 0), sentido = hayPos ? 1 : -1;
+    const qmax = Math.max(...cs.map(c => Math.abs(c.q)));
+    const lineas = [];
+    cs.forEach((c, i) => {
+      if (c.q * sentido <= 0) return;
+      const n = Math.max(1, Math.round(porCarga * Math.abs(c.q) / qmax));
+      for (const u of direcciones(n)) {
+        const l = lineaCampo3d(cs, [c.x + u[0] * radio, c.y + u[1] * radio, c.z + u[2] * radio], { ...op, paso, radio, sentido });
+        l.puntos.unshift([c.x, c.y, c.z]);
+        if (sentido < 0) l.puntos.reverse();
+        lineas.push({ desde: i, puntos: l.puntos, fin: l.fin, hasta: l.carga });
+      }
+    });
+    return lineas;
+  }
+  // Condensador plano ideal (sin bordes): ΔV en voltios, d en metros, q en µC. E en V/m (= N/C) y F en N.
+  function placas(dV, d, q) {
+    positivo(dV, 'el voltaje ΔV'); positivo(d, 'la separación d'); numero(q, 'la carga q');
+    const E = dV / d, F = q * MICRO * E;
+    return { E: limpio(E), F: limpio(Math.abs(F)), hacia: F > 0 ? 'negativa' : F < 0 ? 'positiva' : 'ninguna' };
+  }
+
   // Azar con semilla (pruebas).
   function azar(sem) { let s = (sem >>> 0) || 1; return () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296; }
 
@@ -574,5 +714,6 @@
     esferas, esferasColgadas, campoUniforme, trayectoriaUniforme,
     capacidad, cambioPlacas, serie, paralelo, energiaCondensador, dielectrico, contacto,
     mapaCampo, curvaNivel, radioEquipotencial, azar,
+    campo3d, fuerzaSobre3d, lineaCampo3d, lineasCampo3d, placas,
   };
 });

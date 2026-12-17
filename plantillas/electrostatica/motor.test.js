@@ -297,3 +297,66 @@ test('papel.json: entre 8 y 10 problemas, con respuesta, pasos y verificación',
 for (const p of (papel && papel.problemas) || []) test(`papel ${p.id}: la respuesta coincide con el motor`, () => {
   for (const v of p.verificar) comprobar(v.fn, v.args, v.espera, p.id);
 });
+
+// 5. En el espacio (mesa 3D «Cargas en el espacio», 17 dic 2026)
+function cargas3dAzar(n) {
+  const cs = [];
+  while (cs.length < n) {
+    const c = { q: qAzar(), x: al(-1, 1), y: al(-1, 1), z: al(-1, 1) };
+    if (cs.every(d => Math.hypot(d.x - c.x, d.y - c.y, d.z - c.z) > 0.1)) cs.push(c);
+  }
+  return cs;
+}
+test('en el espacio: con z = 0 da lo mismo que en el plano; F = q·E de las otras; las fuerzas internas suman cero', () => {
+  for (let k = 0; k < N; k++) {
+    const plano = cargasAzar(2 + Math.floor(rnd() * 3)), p = puntoLejos(plano);
+    const E2 = motor.campo(plano, p), E3 = motor.campo3d(plano.map(c => ({ ...c, z: 0 })), [p.x, p.y, 0]);
+    cerca(E3.x, E2.x, 'Ex', 1e-8); cerca(E3.y, E2.y, 'Ey', 1e-8); assert.equal(E3.z, 0);
+    cerca(motor.fuerzaSobre3d(plano, 0).modulo, motor.fuerzaSobre(plano, 0).modulo, 'F en el plano', 1e-8);
+    const cs = cargas3dAzar(2 + Math.floor(rnd() * 4));
+    let s = [0, 0, 0], esc = 0;
+    cs.forEach((c, i) => {
+      const F = motor.fuerzaSobre3d(cs, i), E = motor.campo3d(cs.filter((_, j) => j !== i), c);
+      for (const a of ['x', 'y', 'z']) cerca(F[a], c.q * 1e-6 * E[a], `F${a} = q·E${a}`, 1e-8);
+      s = [s[0] + F.x, s[1] + F.y, s[2] + F.z]; esc = Math.max(esc, ...F.partes.map(q => q.modulo));
+    });
+    assert.ok(s.every(v => Math.abs(v) <= 1e-8 * esc), `las fuerzas internas no suman cero: ${s}`);
+  }
+});
+test('líneas de campo: cada tramo va como E; las del dipolo nacen en la positiva y las que vuelven mueren en la negativa', () => {
+  const dip = [{ q: 0.004, x: -0.03, y: 0, z: 0 }, { q: -0.004, x: 0.03, y: 0, z: 0 }];
+  const ls = motor.lineasCampo3d(dip, { porCarga: 14, paso: 0.003, caja: 0.1 });
+  assert.equal(ls.length, 14);
+  for (const l of ls) {
+    assert.deepEqual(l.puntos[0], [-0.03, 0, 0], 'nace en la positiva');
+    assert.ok(l.fin === 'carga' || l.fin === 'caja', l.fin);
+    if (l.fin === 'carga') { assert.equal(l.hasta, 1); assert.deepEqual(l.puntos[l.puntos.length - 1], [0.03, 0, 0]); }
+    for (let k = 1; k + 2 < l.puntos.length; k++) {
+      const a = l.puntos[k], b = l.puntos[k + 1], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
+      const E = motor.campo3d(dip, m), d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], ld = Math.hypot(...d);
+      const cos = (E.x * d[0] + E.y * d[1] + E.z * d[2]) / (E.modulo * ld);
+      assert.ok(cos > 0.995, `tramo ${k}: no va como E (cos = ${cos})`);
+    }
+  }
+  assert.ok(ls.filter(l => l.fin === 'carga').length >= 6, 'la mayoría llega a la negativa');
+  // dos iguales: ninguna llega a la otra (se repelen); doble carga, doble de líneas
+  const igu = motor.lineasCampo3d([{ q: 0.004, x: -0.03, y: 0, z: 0 }, { q: 0.008, x: 0.03, y: 0, z: 0 }], { porCarga: 12, paso: 0.003, caja: 0.1 });
+  assert.equal(igu.filter(l => l.desde === 1).length, 12); assert.equal(igu.filter(l => l.desde === 0).length, 6);
+  assert.ok(igu.every(l => l.fin !== 'carga'));
+  // solo negativas: se trazan hacia atrás y se dan vuelta (terminan en la carga)
+  const neg = motor.lineasCampo3d([{ q: -1, x: 0, y: 0, z: 0 }], { porCarga: 6, paso: 0.01, caja: 0.2 });
+  assert.equal(neg.length, 6); for (const l of neg) assert.deepEqual(l.puntos[l.puntos.length - 1], [0, 0, 0]);
+  // campo nulo: la línea que sale justo hacia la otra carga igual se detiene en el medio
+  const nulo = motor.lineaCampo3d([{ q: 1, x: -0.05, y: 0, z: 0 }, { q: 1, x: 0.05, y: 0, z: 0 }], [-0.04, 0, 0], { paso: 0.001 });
+  assert.equal(nulo.fin, 'nulo'); assert.ok(Math.abs(nulo.puntos[nulo.puntos.length - 1][0]) < 0.002);
+});
+test('placas: E = ΔV/d no depende de la carga y F = |q|·E; errores de entrada en el espacio', () => {
+  for (let k = 0; k < N; k++) {
+    const dV = al(1, 1000), d = al(0.001, 0.2), q = qAzar(), r = motor.placas(dV, d, q);
+    cerca(r.E, dV / d, 'E'); cerca(r.F, Math.abs(q) * 1e-6 * dV / d, 'F'); assert.equal(r.hacia, q > 0 ? 'negativa' : 'positiva');
+  }
+  assert.throws(() => motor.placas(0, 0.1, 1)); assert.throws(() => motor.placas(10, 0, 1));
+  assert.throws(() => motor.campo3d([{ q: 1, x: 0, y: 0, z: 0 }], [0, 0, 0]));
+  assert.throws(() => motor.fuerzaSobre3d([{ q: 1, x: 0, y: 0, z: 0 }], 0));
+  assert.throws(() => motor.campo3d([{ q: 1, x: 0, y: 0, z: 'a' }], [1, 0, 0]));
+});
