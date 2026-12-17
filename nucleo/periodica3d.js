@@ -113,26 +113,27 @@
   };
 
   // ---------- Geometría de la escena (unidades de three.js; y hacia arriba) ----------
-  const S = 1.1, HMAX = 3.2;
-  const xDe = g => (g - 9.5) * S, zDe = per => (per - 2.5) * S;
+  // S: ancho de una casilla; SZ: fondo de una fila (más largo, para que las filas de atrás se vean entre las columnas).
+  const S = 1.1, SZ = 1.4, HMAX = 3.2;
+  const xDe = g => (g - 9.5) * S, zDe = per => (per - 2.5) * SZ;
   // El elemento bajo un punto del plano de la tabla (coordenadas del grupo), o null.
   function zEn(x, zc) {
-    const g = Math.round(x / S + 9.5), per = Math.round(zc / S + 2.5);
+    const g = Math.round(x / S + 9.5), per = Math.round(zc / SZ + 2.5);
     if (g < 1 || g > 18 || per < 1 || per > 4) return null;
     return enCasilla(per, g);
   }
   // El átomo flota sobre el hueco de la tabla (grupos 3 a 12 de los periodos 1 a 3). Modelo de capas: el radio de la
   // capa de afuera es proporcional al radio atómico (lo único a escala); las capas de adentro se reparten parejo.
   function atomo(z) {
-    const c = capas(z), P = c.niveles.length, rOut = 0.5 + 2.1 * R(z) / 243;
-    const centro = [xDe(7.5), rOut + 0.35, zDe(2)];
+    const c = capas(z), P = c.niveles.length, rOut = 0.8 + 2.7 * R(z) / 243;
+    const centro = [xDe(7.5), rOut + 0.9, zDe(1.5)];
     const anillos = c.niveles.map((k, i) => ({ n: i + 1, r: rOut * (i + 1) / P, electrones: k, valencia: i === P - 1 }));
     const electrones = [];
     for (const a of anillos) for (let j = 0; j < a.electrones; j++) {
       const ang = Math.PI / 2 + 2 * Math.PI * j / a.electrones + a.n * 0.35;
       electrones.push({ pos: [centro[0] + a.r * Math.cos(ang), centro[1] + a.r * Math.sin(ang), centro[2]], valencia: a.valencia, n: a.n });
     }
-    return { centro, rOut, nucleo: 0.2 + 0.1 * Math.cbrt(z / ZMAX), anillos, electrones, Z: z };
+    return { centro, rOut, nucleo: 0.32 + 0.16 * Math.cbrt(z / ZMAX), anillos, electrones, Z: z };
   }
   // Escalera: bordes entre un metal y un vecino que no lo es (sin el hidrógeno), en el plano de la tabla.
   function escalera() {
@@ -156,12 +157,12 @@
         alto: val === null ? 0 : Math.max(0.04, val / P.max) * HMAX, sinValor: val === null, excepcion: exc.has(z) });
     }
     const yo = celdas[sel - 1];
-    const izq = xDe(1) - 0.85 * S, der = xDe(18) + 0.85 * S, atras = zDe(1) - 0.85 * S, frente = zDe(4) + 0.85 * S;
+    const izq = xDe(1) - 0.85 * S, der = xDe(18) + 0.85 * S, atras = zDe(1) - 0.75 * SZ, frente = zDe(4) + 0.75 * SZ;
     // Flechas de la tendencia, en el suelo: la del periodo por delante de la tabla, la del grupo por su derecha.
     const fp = P.crece.periodo === 'derecha' ? [xDe(4), xDe(15)] : [xDe(15), xDe(4)];
     const fg = P.crece.grupo === 'abajo' ? [zDe(1), zDe(4)] : [zDe(4), zDe(1)];
     const flechas = [
-      { eje: 'periodo', de: [fp[0], 0.05, frente + 0.15], a: [fp[1], 0.05, frente + 0.15] },
+      { eje: 'periodo', de: [fp[0], 0.05, frente + 0.1], a: [fp[1], 0.05, frente + 0.1] },
       { eje: 'grupo', de: [der + 0.25, 0.05, fg[0]], a: [der + 0.25, 0.05, fg[1]] },
     ];
     const at = atomo(sel);
@@ -172,10 +173,9 @@
       rotulos: {
         valor: { pos: [yo.x, yo.alto + 0.55, yo.z], texto: `${L.s}: ${texto(p, sel)}` },
         z: { pos: [at.centro[0], at.centro[1] - at.rOut - 0.3, at.centro[2]], texto: `Z = ${sel}` },
-        periodo: { pos: [izq - 0.2, 0.1, zDe(L.periodo)], texto: `periodo ${L.periodo}: ${c.niveles.length} ${c.niveles.length === 1 ? 'capa' : 'capas'}` },
-        grupo: { pos: [xDe(L.grupo), 0.1, atras - 0.35], texto: `grupo ${L.grupo}` },
-        valencia: { pos: [at.centro[0] + at.rOut * 0.72, at.centro[1] + at.rOut * 0.72 + 0.25, at.centro[2]], texto: `${c.valencia} de valencia` },
-        crece: flechas.map(f => ({ pos: f.a, texto: 'crece' })),
+        periodo: { pos: [at.centro[0] - at.rOut - 1.1, at.centro[1], at.centro[2]], texto: `${c.niveles.length} ${c.niveles.length === 1 ? 'capa' : 'capas'}` },
+        grupo: { pos: [xDe(L.grupo), 0.1, frente + 0.75], texto: `grupo ${L.grupo}` },
+        valencia: { pos: [at.centro[0] + at.rOut * 0.78 + 0.6, at.centro[1] + at.rOut * 0.78 + 0.4, at.centro[2]], texto: `${c.valencia} de valencia` },
       },
     };
     datos.alt = alt(p, sel);
@@ -190,5 +190,5 @@
       + `${c.valencia} de valencia; solo el tamaño del átomo está a escala.`;
   }
 
-  return { ZMAX, PROPS, IDS, NOMBRES, AE, S, HMAX, clase, valor, texto, lugar, enCasilla, capas, excepciones, esExcepcion, extremo, zEn, atomo, escalera, escena, alt, coma };
+  return { ZMAX, PROPS, IDS, NOMBRES, AE, S, SZ, HMAX, clase, valor, texto, lugar, enCasilla, capas, excepciones, esExcepcion, extremo, zEn, atomo, escalera, escena, alt, coma };
 });

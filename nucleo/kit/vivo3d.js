@@ -17,7 +17,10 @@
  *                                          detail { id, punto: { x, y, z } (coordenadas del grupo), fin }. El juego
  *                                          (app/teoria.js) lo pasa a mover(punto, valores) del arrastre 3D de la mesa
  *                                          (arrastres3d), que da los controles nuevos: la pieza no calcula nada.
- *     tocar?(objeto) → texto               qué decir cuando el alumno toca un objeto sin arrastrar
+ *     tocar?(objeto, hit) → texto          qué decir cuando el alumno toca un objeto sin arrastrar (hit: el cruce del rayo;
+ *                                          con una InstancedMesh, hit.instanceId dice cuál de sus copias). Si el tocable
+ *                                          trae userData.toque = '<id>', el toque además avisa kit3d:arrastra con ese id y
+ *                                          el punto tocado (y fin): la mesa lo lee con su arrastres3d, como un arrastre.
  *     forma?(datos, estado) → texto        con mover: mientras la forma no cambie, cada cambio de datos (un cuadro de
  *     mover?(T, grupo, datos, estado, h)   la animación) mueve lo que ya está armado en vez de rearmar la escena
  *                                          (devuelve false para pedir que se rearme). Toda pieza animada lo necesita:
@@ -278,9 +281,13 @@
       const hit = ray.intersectObjects(tocables, true)[0];
       if (!hit) return;
       let o = hit.object; while (o && !tocables.includes(o)) o = o.parent;
-      const dice = spec.tocar ? spec.tocar(o || hit.object) : '';
+      const dice = spec.tocar ? spec.tocar(o || hit.object, hit) : '';   // hit.instanceId: qué copia de una InstancedMesh
       if (dice) nota.textContent = dice;
       if (op && op.alTocar) op.alTocar(o || hit.object);
+      // Toque que elige (Mesa 5, 17 dic): un tocable con userData.toque = '<id>' avisa el punto tocado como un arrastre 3D
+      // de un solo cuadro (kit3d:arrastra con ese id y fin), sin quitarle el giro al dedo que se arrastra.
+      const ud = (o || hit.object).userData;
+      if (ud && ud.toque) { const q = grupo.worldToLocal(hit.point.clone()); avisar(ud.toque, { x: q.x, y: q.y, z: q.z }, false); avisar(ud.toque, null, true); }
     };
     cv.addEventListener('pointerup', soltarDedo);
     cv.addEventListener('pointercancel', soltarDedo);

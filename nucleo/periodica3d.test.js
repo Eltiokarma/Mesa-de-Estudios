@@ -63,7 +63,7 @@ test('la escena: casillas, columna proporcional, átomo con sus capas y lo que d
   assert.equal(e.datos.atomo.electrones.filter(x => x.valencia).length, 1);
   assert.equal(e.datos.atomo.electrones.length, 11);
   assert.equal(e.datos.rotulos.valor.texto, 'Na: r = 190 pm');
-  assert.equal(e.datos.rotulos.periodo.texto, 'periodo 3: 3 capas');
+  assert.equal(e.datos.rotulos.periodo.texto, '3 capas');
   assert.equal(e.datos.rotulos.grupo.texto, 'grupo 1');
   assert.equal(e.datos.rotulos.z.texto, 'Z = 11');
   // El átomo más grande (radio a escala) es el del potasio; el más pequeño, el del helio.
