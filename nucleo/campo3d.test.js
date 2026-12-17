@@ -93,7 +93,7 @@ test('imán de barra: las líneas salen del norte y las brújulas siguen el camp
 });
 
 test('electrón: radio m·v·sen θ/(|q|B), hélice de paso v·cos θ·T, fuerza hacia el eje y perpendicular a v', () => {
-  const e = 1.6e-19, me = 9.1e-31, v = 1e7;
+  const e = 1.6e-19, me = 9.1e-31, v = 1.2e7;
   for (const I of [2, 6, 10]) for (const th of [0, 30, 60, 90]) for (const s of [1, -1]) {
     const r = C.escena({ caso: 'carga', I, s, th, t: 37 }), B = C.campoBobinas(I), m = r.medidas;
     const sen = Math.sin(th * Math.PI / 180), cos = Math.cos(th * Math.PI / 180);

@@ -54,7 +54,7 @@
   const SOL = { R: 1.5, largo: 8, N: 20, zc: 3.6 };
   const IMAN = { largo: 8, ancho: 1.4, zc: 2 };  
   const BOB = { R: 5, N: 50, z1: 1, z2: 6 };                              // separadas un radio: el campo del medio es casi parejo
-  const ELEC = { v: 1e7 };                                               // rapidez del electrón (m/s), la de una ampolla de laboratorio
+  const ELEC = { v: 1.2e7 };                                               // rapidez del electrón (m/s), la de una ampolla de laboratorio
   const PAR = { d: 4, alto: 8, carton: 3.2 };                            // dos cables a 4 cm
   // Avance de la animación: con la corriente apagada (t < 12) no hay campo; de 12 a 40 las líneas crecen y las brújulas
   // giran; después la corriente sigue (los puntos que avanzan por el cable) y todo queda quieto.
@@ -140,12 +140,16 @@
     if (caso === 'espira') {
       const al = [{ puntos: anillo([0, 0, ESPIRA.zc], ESPIRA.R, 'x', s), cerrado: true, I: 1 }];
       const campo = p => biotSavart(al, p), caja = [[-6.5, 6.5], [-5, 5], [0.3, 8.6]];
-      const R = ESPIRA.R, evitar = p => Math.abs(p[0]) < 0.25 && Math.abs(Math.hypot(p[1], p[2] - ESPIRA.zc) - R) < 0.25;
-      res = semillasEje([0, 0, ESPIRA.zc], [0.4 * R, 0.72 * R, -0.4 * R, -0.72 * R]).map(se => lineaCampo(campo, se, caja, { evitar }));
+      // En el plano vertical que contiene el eje: el eje, dos líneas que se abren lejos y dos que se cierran cerca del
+      // alambre; en el plano horizontal, dos más. Así se ve que todas pasan por dentro de la espira.
+      const R = ESPIRA.R, c = ESPIRA.zc;
+      const semillas = [[0, 0, c], [0, 0, c + 0.25 * R], [0, 0, c - 0.25 * R], [0, 0, c + 0.5 * R], [0, 0, c - 0.5 * R], [0, 0.4 * R, c], [0, -0.4 * R, c]];
+      res = semillas.map(se => lineaCampo(campo, se, caja, { paso: 0.06, max: 1200 }));
     } else if (caso === 'solenoide') {
       const al = [{ puntos: helice(s, 16), cerrado: false, I: 1 }];
       const campo = p => biotSavart(al, p), caja = [[-7.5, 7.5], [-4.5, 4.5], [0.3, 8]];
-      res = semillasEje([0, 0, SOL.zc], [0.55, 1.05, -0.55, -1.05]).map(se => lineaCampo(campo, se, caja, { paso: 0.1 }));
+      const c = SOL.zc, semillas = [[0, 0, c], [0, 0, c + 0.6], [0, 0, c - 0.6], [0, 0, c + 1.1], [0, 0, c - 1.1], [0, 0.85, c], [0, -0.85, c]];
+      res = semillas.map(se => lineaCampo(campo, se, caja, { paso: 0.1, max: 1200 }));
     } else if (caso === 'carga') {
       const al = bobinas(s, 1);
       const campo = p => biotSavart(al, p), caja = [[-7, 7], [-7, 7], [-0.4, 7.4]];
@@ -202,10 +206,10 @@
     const med = { caso, I, s };
     if (caso === 'cable') {
       const sube = s > 0, hilos = [{ I: sube ? I : -I, x: 0, y: 0 }];
-      datos.vista = { giro: 24, inclinacion: 34 }; datos.centro = [0, 0, 4]; datos.escala = 0.62;
+      datos.vista = { giro: 24, inclinacion: 26 }; datos.centro = [0, 0, 4.2]; datos.escala = 0.62;
       datos.cables.push({ puntos: recta(0, 0, 0, CABLE.alto, sube), rotulo: `I = ${f(I, 0)} A`, rotuloEn: [0.6, 0, CABLE.alto - 0.4] });
       datos.carton = { z: CABLE.carton, lado: 8.4 };
-      for (const [r, z] of [[1.1, CABLE.carton + 0.04], [3.1, CABLE.carton + 0.04], [1.5, 5.2], [2.6, 5.2], [1.8, 6.9]]) datos.lineas.push({ puntos: circulo(0, 0, r, z, sube), cerrada: true });
+      for (const [r, z] of [[1.1, CABLE.carton + 0.04], [3.1, CABLE.carton + 0.04], [1.6, 5.4], [2.4, 7]]) datos.lineas.push({ puntos: circulo(0, 0, r, z, sube), cerrada: true });
       const B = MM.campoHilo(I, CABLE.anillo / 100).B;
       for (let k = 0; k < 8; k++) {
         const a = 2 * Math.PI * k / 8 + Math.PI / 8, p = [CABLE.anillo * Math.cos(a), CABLE.anillo * Math.sin(a)];
@@ -214,7 +218,7 @@
       }
       // La brújula más alejada del rumbo norte: cuánto se aparta del círculo (sigue el círculo si está cerca de 0°).
       const desvio = Math.max(...datos.brujulas.map(b => { const tg = grados(Math.atan2(b.en[1], b.en[0])) + (sube ? 90 : -90); return Math.abs(((b.final - tg) % 360 + 540) % 360 - 180); }));
-      datos.norte = [0, 3.8, CABLE.carton + 0.05];
+      datos.norte = [-3.4, 1.6, CABLE.carton + 0.05];
       if (ph.encendida) datos.rotulos.push({ en: [-3.1 * Math.cos(rad(35)), -3.1 * Math.sin(rad(35)), CABLE.carton + 0.3], texto: `B = ${microT(B)}`, color: 'c-i' });
       Object.assign(med, { B, Btierra: TIERRA, razon: B / TIERRA, desvio });
       datos.alt = `Cable recto vertical con ${f(I, 0)} A hacia ${sube ? 'arriba' : 'abajo'}: su campo da vueltas alrededor del cable. A 2 cm vale ${microT(B)}; las ocho brújulas se desvían del norte y siguen casi el círculo.`;
@@ -230,11 +234,11 @@
     } else if (caso === 'solenoide') {
       const r = MM.solenoideNL(I, SOL.N, SOL.largo / 100);
       datos.vista = { giro: 30, inclinacion: 20 }; datos.centro = [0, 0, SOL.zc]; datos.escala = 0.55;
-      datos.cables.push({ puntos: helice(s, 18), rotulo: `I = ${f(I, 0)} A`, rotuloEn: [-SOL.largo / 2, 0, SOL.zc + SOL.R + 0.8], grosor: 0.13 });
+      datos.cables.push({ puntos: helice(s, 18), rotulo: `I = ${f(I, 0)} A`, rotuloEn: [-SOL.largo / 2, 0, SOL.zc + SOL.R + 0.8], grosor: 0.05 });
       datos.lineas = lineasDe('solenoide', s);
       datos.soportes = [[-SOL.largo / 2 + 0.6, SOL.zc - SOL.R], [SOL.largo / 2 - 0.6, SOL.zc - SOL.R]];
       datos.rotulos.push({ en: [SOL.largo / 2 - 1.2, 0, SOL.zc - SOL.R - 0.7], texto: `${SOL.N} vueltas en ${SOL.largo} cm`, color: null });
-      if (ph.encendida) datos.rotulos.push({ en: [0.4 * s, 0, SOL.zc + 0.35], texto: `B = ${miliT(r.B)}`, color: 'c-i' });
+      if (ph.encendida) datos.rotulos.push({ en: [s * (SOL.largo / 2 + 1.6), 0, SOL.zc + 0.5], texto: `B = ${miliT(r.B)}`, color: 'c-i' });
       Object.assign(med, { B: r.B, n: r.n });
       datos.alt = `Solenoide de ${SOL.N} vueltas en ${SOL.largo} cm con ${f(I, 0)} A: por dentro las líneas van casi paralelas (B = ${miliT(r.B)}) y por fuera vuelven abiertas, como en un imán de barra.`;
     } else if (caso === 'iman') {
@@ -252,12 +256,12 @@
       datos.alt = `Imán de barra con el norte a la ${s > 0 ? 'derecha' : 'izquierda'}: las líneas de campo salen del norte, dan la vuelta por fuera y entran por el sur, en todas direcciones alrededor del imán. Seis brújulas siguen las líneas.`;
     } else if (caso === 'carga') {
       const th = v.th === undefined ? 90 : v.th, B = campoBobinas(I), q = -MM.E_CARGA, m = MM.M_ELECTRON, Bz = s * B;
-      datos.vista = { giro: 28, inclinacion: 22 }; datos.centro = [0, 0, (BOB.z1 + BOB.z2) / 2 + 0.2]; datos.escala = 0.56;
+      datos.vista = { giro: 20, inclinacion: 12 }; datos.centro = [0, 0, (BOB.z1 + BOB.z2) / 2]; datos.escala = 0.56;
       for (const z of [BOB.z1, BOB.z2]) datos.cables.push({ puntos: anillo([0, 0, z], BOB.R, 'z', s, 64), cerrado: true, grosor: 0.32, bobina: true });
-      datos.cables[1].rotulo = `I = ${f(I, 0)} A`; datos.cables[1].rotuloEn = [BOB.R + 0.4, 0, BOB.z2 + 0.6];
+      datos.cables[1].rotulo = `I = ${f(I, 0)} A`; datos.cables[1].rotuloEn = [BOB.R * 0.7, BOB.R * 0.7, BOB.z2 + 0.7];
       datos.lineas = lineasDe('carga', s);
       datos.crecer = 1; datos.destello = false;
-      const zA = BOB.z1 + 0.5, zB = BOB.z2 - 0.5;
+      const zA = 2, zB = 5;
       let r = 0, paso = 0, pts = [], vp = 0, vl = ELEC.v, T = 0, pos, vel;
       if (th > 0) {
         const mc = MM.movimientoCircular(q, m, ELEC.v, B, th);
@@ -286,9 +290,8 @@
         const Fm = Math.hypot(Fv.F.x, Fv.F.y, Fv.F.z), Fd = [Fv.F.x / Fm, Fv.F.y / Fm, Fv.F.z / Fm];
         datos.flechas.push({ de: pos, a: pos.map((x, i) => x + LF * Fd[i]), color: 'c-h', rotulo: 'F', grosor: 0.9 });
       }
-      datos.cañon = { en: pts[0], dir: [vel0(en)[0], vel0(en)[1], vel0(en)[2]] };
-      datos.rotulos.push({ en: [-BOB.R * 0.72, -BOB.R * 0.72, (BOB.z1 + BOB.z2) / 2 + 0.9], texto: `B = ${miliT(B)}`, color: 'c-i' });
-      if (th > 0) datos.rotulos.push({ en: [0, 0, th === 90 ? z0 - 0.55 : zA - 0.6], texto: `r = ${f(r * 100, 2)} cm`, color: null });
+      datos.rotulos.push({ en: [-BOB.R * 0.75, -BOB.R * 0.75, BOB.z1 - 0.2], texto: `B = ${miliT(B)}`, color: 'c-i' });
+      if (th > 0) datos.rotulos.push({ en: [0, -r * 100 - 0.9, z0 - 0.7], texto: `r = ${f(r * 100, 2)} cm`, color: null });
       if (th > 0) datos.radio = { de: [0, 0, z0], a: pts[0] };
       const forma = th === 0 ? 'recta' : th === 90 ? 'círculo' : 'hélice';
       Object.assign(med, { th, B, r, paso, T, F: MM.fuerzaModulo(MM.E_CARGA, ELEC.v, B, th).F, forma, sentidoGiro: w > 0 ? 'horario' : 'antihorario' });
@@ -304,17 +307,19 @@
       datos.carton = { z: PAR.carton, lado: 9 };
       for (const [cx, sb] of [[x1, sube1], [x2, sube2]]) for (const [r, z] of [[0.8, PAR.carton + 0.04], [1.5, PAR.carton + 0.04], [1.1, 6.6]]) datos.lineas.push({ puntos: circulo(cx, 0, r, z, sb), cerrada: true });
       // Fuerza por metro sobre cada cable: la misma en los dos; hacia el otro si se atraen.
-      const L = 2.6 * cp.porLargo / M().cablesParalelos(10, 10, PAR.d / 100).porLargo, zF = 5.2, hacia = cp.tipo === 'atraccion' ? 1 : -1;
+      // Largo proporcional a la fuerza (con 10 A, 1,9 cm: las dos flechas no se cruzan entre los cables).
+      const L = 1.9 * cp.porLargo / M().cablesParalelos(10, 10, PAR.d / 100).porLargo, zF = 5.2, hacia = cp.tipo === 'atraccion' ? 1 : -1;
       if (ph.encendida) {
-        datos.flechas.push({ de: [x1, 0, zF], a: [x1 + hacia * L * ph.enciende, 0, zF], color: 'c-h', rotulo: 'F', grosor: 1.1, crece: true });
-        datos.flechas.push({ de: [x2, 0, zF], a: [x2 - hacia * L * ph.enciende, 0, zF], color: 'c-h', rotulo: `${f(cp.porLargo * 1000, 2)} mN/m`, grosor: 1.1, crece: true });
+        const k = ph.enciende;
+        datos.flechas.push({ de: [x1, 0, zF], a: [x1 + hacia * L * k, 0, zF], color: 'c-h', rotulo: 'F', rotuloEn: [x1 - hacia * 0.9, 0, zF + 0.5], grosor: 1.3, crece: true });
+        datos.flechas.push({ de: [x2, 0, zF], a: [x2 - hacia * L * k, 0, zF], color: 'c-h', rotulo: 'F', rotuloEn: [x2 + hacia * 0.9, 0, zF + 0.5], grosor: 1.3, crece: true });
+        datos.rotulos.push({ en: [0, 0, zF + 1.5], texto: `${f(cp.porLargo * 1000, 2)} mN/m`, color: 'c-h' });
       }
       Object.assign(med, { porLargo: cp.porLargo, tipo: cp.tipo, iguales });
       datos.alt = `Dos cables paralelos a 4 cm, cada uno con ${f(I, 0)} A, ${iguales ? 'en el mismo sentido: se atraen' : 'en sentidos opuestos: se repelen'}. Cada cable siente F = ${f(cp.porLargo * 1000, 2)} mN por metro, la misma en los dos.`;
     }
     return { datos, medidas: med };
   }
-  function vel0(en) { const u = en(0).u, m = Math.hypot(...u); return u.map(x => x / m); }
 
   // Lectura (12 palabras o menos): lo que la mesa mide en vivo.
   function lectura(r, t) {
