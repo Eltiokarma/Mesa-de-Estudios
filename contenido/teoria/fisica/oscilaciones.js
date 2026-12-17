@@ -33,10 +33,12 @@
  *   la regla 1; F06 (½ · k · x² es la elástica solo en el resorte acostado) en la condición de la regla 6.
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
-  if (typeof module === 'object' && module.exports) module.exports = def;
+  // nucleo/osciladores3d.js (con el motor de plantillas/mas) calcula los osciladores de la mesa 3D (Mesa 3.0, 17 dic).
+  const nodo = typeof module === 'object' && module.exports;
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/osciladores3d.js')) : fabrica(root.Kit, root.Osciladores3D);
+  if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, O3) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   const PI = Math.PI, G = 10;
@@ -2446,9 +2448,83 @@
     ],
   };
 
+  // Mesa 3.0 (17 dic 2026): «Seis osciladores en el laboratorio», en 3D. Exploración libre, sin predicciones. Cada caso
+  // lo arma nucleo/osciladores3d.js con el motor del MAS (plantillas/mas/motor.js); la pieza fis-oscilador-3d dibuja.
+  // El control t avanza solo (a la mitad de la velocidad real: cámara lenta). Los retos miran el período, que no depende
+  // de t, salvo el de la sombra, que pide pausar.
+  const BASE3 = { caso: 'acostado', lugar: 'lima', m: 0.5, k: 50, L: 1, A: 8, t: 0 };
+  const con3 = o => Object.assign({}, BASE3, o);
+  const T3 = v => O3.periodo(v);
+  function lectura3(v) {
+    const e = O3.escena(v), o = e.osc[0], r = e.osc[1], tt = (x, d = 2) => `${f(x, d)}\u00a0s`;
+    if (e.caso === 'colgado') return [DL, ` = ${f(o.deq * 100, 1)} cm; `, TT, ` ≈ ${tt(o.T)}, igual con otra g`];
+    if (e.caso === 'serie' || e.caso === 'paralelo') return [`${o.rotulo}: `, TT, ` ≈ ${tt(o.T)}; uno solo: ${tt(r.T)}`];
+    if (e.caso === 'pendulo') return r ? [`${o.rotulo}: `, TT, ` ≈ ${tt(o.T, 3)}; en Lima: ${tt(r.T, 3)}`]
+      : [`${o.rotulo}: `, TT, ` = 2π · √(${f(o.L)}/${f(o.g, 3)}) ≈ ${tt(o.T, 3)}`];
+    if (e.caso === 'sombra') return [`ω = ${f(o.omega)} rad/s: la sombra repite cada `, TT, ` ≈ ${tt(o.T)}`];
+    return [TT, ` = 2π · √(${f(o.m)}/${f(o.k, 0)}) ≈ ${tt(o.T)}`];
+  }
+  // Lo que la mesa hace en la página (j.montar de app/teoria.js): esconde los controles que el caso elegido no usa (el
+  // largo en un resorte, el lugar en un riel). No cambia ningún valor.
+  function montar3(controles, o) {
+    const raiz = controles && controles.closest && controles.closest('.te-labo, .te-idea');
+    if (!raiz || typeof window === 'undefined') return;
+    const v = o.valores;
+    const revisar = () => {
+      if (!controles.isConnected) { raiz.removeEventListener('click', alCambiar); raiz.removeEventListener('input', alCambiar); return; }
+      const usa = O3.usa(v.caso);
+      for (const id of ['lugar', 'm', 'k', 'L', 'A']) { const el = controles.querySelector(`.te-control[data-c="${id}"]`); if (el) el.hidden = !usa.includes(id); }
+    };
+    const alCambiar = () => setTimeout(revisar, 0);
+    raiz.addEventListener('click', alCambiar); raiz.addEventListener('input', alCambiar);
+    revisar();
+  }
+  const mesaOsciladores = {
+    id: 'osciladores-3d', titulo: 'Seis osciladores en el laboratorio', pieza: 'fis-oscilador-3d',
+    consigna: 'Elige un oscilador y cambia masa, resorte, largo o lugar. Va en cámara lenta: cada vuelta del cronómetro es un período.',
+    controles: [
+      { id: 'caso', etiqueta: 'Oscilador', opciones: O3.CASOS.map(q => ({ valor: q.id, texto: q.texto })), inicio: 'acostado' },
+      { id: 'lugar', etiqueta: 'Lugar', opciones: Object.values(O3.LUGARES).map(q => ({ valor: q.id, texto: q.nombre })), inicio: 'lima' },
+      { id: 'm', etiqueta: 'Masa, m', min: 0.25, max: 2, paso: 0.25, inicio: 0.5, unidad: 'kg', decimales: 2 },
+      { id: 'k', etiqueta: 'Resorte, k', min: 25, max: 200, paso: 25, inicio: 50, unidad: 'N/m', decimales: 0 },
+      { id: 'L', etiqueta: 'Largo, L', color: 'c-d', min: 0.25, max: 2, paso: 0.25, inicio: 1, unidad: 'm', decimales: 2 },
+      { id: 'A', etiqueta: 'Amplitud, A', color: 'c-i', min: 4, max: 12, paso: 4, inicio: 8, unidad: 'cm', decimales: 0 },
+      { id: 't', etiqueta: 't', min: 0, max: 20, paso: 0.01, inicio: 0, unidad: 's', decimales: 2, auto: { velocidad: 0.5, modo: 'repite' } },
+    ],
+    dibujo: v => ({ datos: O3.escena(v), estado: {} }),
+    lectura: lectura3,
+    montar: montar3,
+    invitaciones: [
+      { texto: 'Haz que el bloque acostado tarde 1 s o más en cada vaivén.',
+        logrado: v => v.caso === 'acostado' && T3(v) >= 1,
+        bien: 'Mucha masa y un resorte blando: el vaivén se vuelve lento.', pista: 'Prueba con más masa o con un resorte más blando.',
+        testigo: [con3({ m: 2 })] },
+      { texto: 'Guarda el mismo péndulo en Lima y en la Luna.',
+        logrado: (v, g) => g.some(a => a.caso === 'pendulo' && a.lugar === 'lima' && g.some(b => b.caso === 'pendulo' && b.lugar === 'luna' && b.L === a.L)),
+        bien: 'En la Luna tarda unas 2,5 veces más: allá g es seis veces menor.', pista: 'Elige el péndulo, guárdalo en Lima y después en la Luna.',
+        testigo: [con3({ caso: 'pendulo' }), con3({ caso: 'pendulo', lugar: 'luna' })] },
+      { texto: 'Guarda los resortes en serie y en paralelo, con la misma masa.',
+        logrado: (v, g) => g.some(a => a.caso === 'serie' && g.some(b => b.caso === 'paralelo' && b.m === a.m && b.k === a.k)),
+        bien: 'En serie tarda el doble: su k es la cuarta parte que en paralelo.', pista: 'Guarda «Dos en serie» y luego «Dos en paralelo», sin tocar m ni k.',
+        testigo: [con3({ caso: 'serie' }), con3({ caso: 'paralelo' })] },
+      { texto: 'Cuelga la misma pesa en Lima y en la Luna, y guarda las dos.',
+        logrado: (v, g) => g.some(a => a.caso === 'colgado' && a.lugar === 'lima' && g.some(b => b.caso === 'colgado' && b.lugar === 'luna' && b.m === a.m && b.k === a.k)),
+        bien: 'En la Luna se estira seis veces menos, pero tarda lo mismo.', pista: 'Elige el resorte colgado y cambia solo el lugar.',
+        testigo: [con3({ caso: 'colgado' }), con3({ caso: 'colgado', lugar: 'luna' })] },
+      { texto: 'Haz que el péndulo de Lima tarde casi 2 s por vaivén.',
+        logrado: v => v.caso === 'pendulo' && v.lugar === 'lima' && Math.abs(T3(v) - 2) < 0.05,
+        bien: 'Un metro de largo: el péndulo que bate segundos en los relojes antiguos.', pista: 'Cambia el largo y mira el cronómetro.',
+        testigo: [con3({ caso: 'pendulo', L: 1 })] },
+      { texto: 'Pausa cuando la sombra pase por el centro de la pantalla.',
+        logrado: v => { if (v.caso !== 'sombra' || !(v.t > 0)) return false; const o = O3.escena(v).osc[0]; return Math.abs(o.sombra) <= 0.1 * o.A; },
+        bien: 'En el centro la sombra va más rápido: la clavija cruza de frente.', pista: 'Pausa justo cuando la sombra cruce el medio.',
+        testigo: [con3({ caso: 'sombra', t: 0.16 })] },
+    ],
+  };
+
   const IDEAS = [centro, periodoResorte, vertical, graficas, pendulo, energia];
-  const MESAS = [mesaResorte, mesaPendulo];
-  const MESA_IDEAS = { 'resorte-vivo': ['periodo-resorte'], 'pendulo-libre': ['pendulo'] };
+  const MESAS = [mesaOsciladores, mesaResorte, mesaPendulo];
+  const MESA_IDEAS = { 'osciladores-3d': ['periodo-resorte', 'resorte-vertical', 'pendulo', 'graficas-mas'], 'resorte-vivo': ['periodo-resorte'], 'pendulo-libre': ['pendulo'] };
   const ids = new Set(IDEAS.map(i => i.id));
   const laboratorioIdeas = Object.fromEntries(Object.entries(MESA_IDEAS).map(([k, v]) => [k, v.filter(i => ids.has(i))]));
 
@@ -2458,7 +2534,7 @@
     calidad: 2,
     estado: 'completa',
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/fis-mas.js', '/nucleo/kit/piezas/ejes.js'],
+    requiere: ['/nucleo/kit/piezas/fis-mas.js', '/nucleo/kit/piezas/ejes.js', '/plantillas/mas/motor.js', '/nucleo/osciladores3d.js', '/nucleo/kit/piezas/fis-oscilador-3d.js'],
     glosario: GLOSARIO,
     laboratorio: MESAS,
     laboratorioIdeas,
