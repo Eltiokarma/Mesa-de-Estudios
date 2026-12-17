@@ -8,6 +8,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const P = require('../../../nucleo/kit/piezas/fis-electro.js');
 require('../../../nucleo/kit/piezas/fis-circuito.js');
+require('../../../nucleo/kit/piezas/fis-cargas-3d.js');
 const Teoria = require('../../../nucleo/teoria.js');
 const def = require('./electrostatica.js');
 

@@ -13,7 +13,8 @@
  *   4 `campo-potencial` «Potencial eléctrico» ........ la esfera y una sonda que marca voltios; dos placas con su fuente.
  *   5 `serie-paralelo` «Condensadores en serie y paralelo»  un condensador de aparato y el circuito con la pila.
  *   6 `energia-condensador` «Energía de un condensador»     dos placas paralelas con su fuente, a separación variable.
- * Objetos: pieza fis-electro (nucleo/kit/piezas/fis-electro.js), dibujos de prueba (data-prueba); los circuitos, fis-circuito.
+ * Objetos: pieza fis-electro (nucleo/kit/piezas/fis-electro.js), dibujos de prueba (data-prueba); los circuitos, fis-circuito;
+ * la mesa 3D «Cargas en el espacio», fis-cargas-3d con el motor de plantillas/electrostatica (17 dic 2026).
  *
  * Letras (propuesta §5; campo `letras`): q la carga de un cuerpo o de la sonda; Q la carga de la fuente o de un
  * condensador; e la carga elemental; n el número de electrones; k la constante de Coulomb; r la distancia entre centros;
@@ -30,10 +31,12 @@
  *   Maloney y otros 2001); los demás EL-* son hipótesis de diseño (docs/investigacion/etapa15/fisica.electrostatica.md §3).
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
-  if (typeof module === 'object' && module.exports) module.exports = def;
+  const nodo = typeof module === 'object' && module.exports;
+  // El motor de la plantilla (mesa 3D «Cargas en el espacio») se pide al usarlo: en la app llega por `requiere`.
+  const def = fabrica(nodo ? require('../../../nucleo/kit/kit.js') : root.Kit, () => (nodo ? require('../../../plantillas/electrostatica/motor.js') : root.MotorElectrostatica));
+  if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, motorElectro) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   function azar(sm) {
@@ -2269,8 +2272,182 @@
         bien: 'Con la misma carga, guarda más energía el que tiene más voltaje.' },
     ],
   };
-  const IDEAS = [electrizacion, coulomb, campo, potencial, seriePar, energia]; const MESAS = [mesaCoulomb, mesaPlacas];
-  const MESA_IDEAS = { 'coulomb-libre': ['coulomb'], 'placas-libre': ['energia-condensador'] };
+  // ---------- Mesa 3D «Cargas en el espacio» (Mesa 4, 17 dic 2026; docs/3d.md §3, §6 y §7) ----------
+  // Cinco montajes del banco de electrostática, en la pieza fis-cargas-3d. Todo número sale de MotorElectrostatica
+  // (plantillas/electrostatica/motor.js, con sus casos): las líneas de campo (lineasCampo3d), la fuerza neta
+  // (fuerzaSobre3d), el campo en la sonda (campo3d), las placas (placas) y los péndulos (esferasColgadas). La mesa usa
+  // nC y cm, como la unidad, y se los pasa al motor en µC y m. t corre solo: la sonda recorre una línea de campo; entre
+  // las placas, la gotita va de la positiva a la negativa (en cámara lenta); en los péndulos, la carga llega de a poco (del 30 % al total).
+  const CASOS3D = [{ valor: 'iguales', texto: 'Dos cargas iguales' }, { valor: 'dipolo', texto: 'Dos cargas opuestas' },
+    { valor: 'triangulo', texto: 'Tres cargas en triángulo' }, { valor: 'placas', texto: 'Placas paralelas' }, { valor: 'pendulos', texto: 'Péndulos' }];
+  const PISO3 = -8, LADO_PL = 9, DV_PL = 600, L_PEN = 10, M_PEN = 5e-5, ALTO_PEN = 9, T3 = 4;
+  const aMotor = cs => cs.map(x => ({ q: x.q * 1e-3, x: x.p[0] / 100, y: x.p[1] / 100, z: x.p[2] / 100 }));
+  const cargasDe = val => {
+    const q = val.q, r = val.r;
+    if (val.caso === 'iguales') return [{ q, p: [-r / 2, 0, 0] }, { q, p: [r / 2, 0, 0] }];
+    if (val.caso === 'dipolo') return [{ q, p: [-r / 2, 0, 0] }, { q: -q, p: [r / 2, 0, 0] }];
+    const h = r * Math.sqrt(3) / 6;                                            // el centro del triángulo, en el origen
+    return [{ q, p: [-r / 2, h, 0] }, { q: -q, p: [r / 2, h, 0] }, { q, p: [0, -2 * h, 0] }];
+  };
+  const cache3d = new Map();
+  // Líneas de campo y línea de la sonda (no dependen de t): una vez por caso, carga y distancia.
+  const campo3dDe = val => {
+    const clave = [val.caso, val.q, val.r].join('|');
+    let x = cache3d.get(clave);
+    if (x) return x;
+    if (cache3d.size > 300) cache3d.clear();
+    const M = motorElectro(), cs = cargasDe(val), cm = aMotor(cs);
+    const op = { porCarga: val.caso === 'triangulo' ? 9 : 12, paso: 0.004, caja: 0.08, maxPasos: 50 };
+    const lineas = M.lineasCampo3d(cm, op).map(l => l.puntos.map(p => p.map(v => v * 100)));
+    // La sonda sale de la primera carga hacia arriba y en diagonal, y sigue su línea de campo.
+    const ini = [cm[0].x, cm[0].y, cm[0].z], u = val.caso === 'iguales' ? [-0.5, 0, 0.866] : [0.5, 0, 0.866];
+    const ls = M.lineaCampo3d(cm, ini.map((v, k) => v + u[k] * 0.012), { paso: 0.002, caja: 0.1, maxPasos: 120 });
+    const pts = ls.puntos.map(p => p.map(v => v * 100)), acum = [0];
+    for (let k = 1; k < pts.length; k++) acum.push(acum[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1], pts[k][2] - pts[k - 1][2]));
+    const F = val.caso === 'triangulo' ? M.fuerzaSobre3d(cm, 2) : M.fuerzaSobre3d(cm, 0);
+    x = { cs, cm, lineas, sonda: { pts, acum, fin: ls.fin }, F };
+    cache3d.set(clave, x);
+    return x;
+  };
+  // Dónde está la sonda en t: recorre su línea a rapidez pareja, sin tocar las cargas.
+  const sondaEn = (s, t) => {
+    const total = s.acum[s.acum.length - 1], meta = total * (0.06 + (s.fin === 'carga' ? 0.78 : 0.86) * (t / T3));
+    let k = 1; while (k < s.acum.length - 1 && s.acum[k] < meta) k++;
+    const a = s.pts[k - 1], b = s.pts[k], w = (meta - s.acum[k - 1]) / Math.max(1e-9, s.acum[k] - s.acum[k - 1]);
+    return a.map((v, i) => v + (b[i] - v) * w);
+  };
+  const Esonda = val => { const x = campo3dDe(val), p = sondaEn(x.sonda, val.t); return { p, E: motorElectro().campo3d(x.cm, p.map(v => v / 100)) }; };
+  const Fpar = val => Math.abs(Fmu(val.q, val.q, val.r));                       // μN, lo mismo que el motor (prueba)
+  const Fneta3 = val => campo3dDe(val).F.modulo * 1e6;                         // μN
+  const placas3 = val => motorElectro().placas(DV_PL, val.r / 100, val.q * 1e-3);
+  const qPen = val => Math.round(val.q * (0.3 + 0.7 * Math.min(1, val.t / 2.5)) * 1e6) / 1e6;   // la carga que ya llegó (nC): del 30 % al total
+  const cachePen = new Map();
+  const pendulo = q => {
+    const k = String(q);
+    if (!cachePen.has(k)) { if (cachePen.size > 500) cachePen.clear(); cachePen.set(k, q > 0 ? motorElectro().esferasColgadas(q * 1e-3, q * 1e-3, M_PEN, M_PEN, L_PEN / 100) : { r: 0, F: 0, theta1: 0 }); }
+    return cachePen.get(k);
+  };
+  const rPen = q => pendulo(q).r * 100;                                        // cm
+  // Largo de una flecha de fuerza en cm: crece con F (raíz, para que quepa todo el rango) y nunca es cero.
+  const largoF = F => 1.2 + 3.2 * Math.sqrt(Math.min(1, F / 640));
+  const largoE = E => 0.9 + 2.6 * Math.sqrt(Math.min(1, E / 150));
+  const nCtxt = q => `${q < 0 ? '−' : '+'}${f(Math.abs(q), q % 1 ? 1 : 0)} nC`;
+  const suma = (a, b, k = 1) => a.map((v, i) => v + b[i] * k);
+  const unit = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
+  const ESC3 = { iguales: 0.24, dipolo: 0.24, triangulo: 0.22, placas: 0.23, pendulos: 0.24 };
+  const VISTA3 = { iguales: { giro: 14, inclinacion: 14 }, dipolo: { giro: 14, inclinacion: 14 }, triangulo: { giro: 8, inclinacion: 38 },
+    placas: { giro: 6, inclinacion: 22 }, pendulos: { giro: 10, inclinacion: 8 } };
+  const DIST3 = { iguales: 7.6, dipolo: 7.6, triangulo: 7.8, placas: 7.4, pendulos: 7.4 };
+  const escenaCargas = val => {
+    const base = { caso: val.caso, escala: ESC3[val.caso], vista: VISTA3[val.caso], distancia: DIST3[val.caso], piso: val.caso === 'placas' ? -6.5 : PISO3 };
+    const nombre = CASOS3D.find(x => x.valor === val.caso).texto.toLowerCase();
+    if (val.caso === 'placas') {
+      const d = val.r, P = placas3(val), x0 = -d / 2 + 0.7, x1 = d / 2 - 0.7, s = Math.pow(val.t / T3, 2), gx = x0 + (x1 - x0) * s;
+      const g = [gx, 0, 0], lF = largoF(P.F * 1e6);
+      const lineas = [];
+      for (const y of [-3.5, 0, 3.5]) for (const z of [-3.5, 0, 3.5]) lineas.push([[-d / 2, y, z], [0, y, z], [d / 2, y, z]]);
+      return Object.assign(base, {
+        lineas,
+        placas: [{ x: -d / 2, signo: 1, lado: LADO_PL, z: 0 }, { x: d / 2, signo: -1, lado: LADO_PL, z: 0 }],
+        fuente: { en: [0, -8, -6.5], rotulo: `ΔV = ${DV_PL} V`, cables: [[[-1, -8, -4.5], [-d / 2 - 1, -5, -5.5], [-d / 2, -1, -LADO_PL / 2 - 0.2]], [[1, -8, -4.5], [d / 2 + 1, -5, -5.5], [d / 2, -1, -LADO_PL / 2 - 0.2]]] },
+        esferas: [{ en: g, radio: 0.55, carga: val.q / 8, signo: 1, tipo: 'tecnopor', rotulo: nCtxt(val.q), rotuloEn: suma(g, [0, -LADO_PL / 2 - 1, 1.6]), dice: `Gotita con ${nCtxt(val.q)}.` }],
+        flechas: [{ de: suma(g, [1, 0, 0], 0.6), a: suma(g, [1, 0, 0], 0.6 + lF), color: 'c-h', rotulo: `F = ${f(P.F * 1e6, 1)} μN`, grosor: 1.2, rotuloEn: suma(g, [0.6 + lF / 2, -LADO_PL / 2 - 1, -1.2]) }],
+        tramos: [{ de: [-d / 2, 0, LADO_PL / 2 + 1], a: [d / 2, 0, LADO_PL / 2 + 1], color: 'c-i', rotulo: `d = ${d} cm`, rotuloEn: [0, 0, LADO_PL / 2 + 2.6] }],
+        rotulos: [{ en: [-d / 2 - 2.2, 0, LADO_PL / 2 - 0.8], texto: '+Q', color: 'c-o' }, { en: [d / 2 + 2.2, 0, LADO_PL / 2 - 0.8], texto: '−Q', color: 'c-o' }],
+        alt: `Placas paralelas a ${d} cm con ${DV_PL} V: el campo vale ${f(P.E / 1000, 1)} kN/C en todo el espacio entre ellas. Una gotita de ${nCtxt(val.q)} siente ${f(P.F * 1e6, 1)} μN hacia la placa negativa, esté donde esté.`,
+      });
+    }
+    if (val.caso === 'pendulos') {
+      const q = qPen(val), pe = pendulo(q), r = pe.r * 100, z0 = ALTO_PEN, zb = z0 - Math.sqrt(L_PEN * L_PEN - (r / 2) * (r / 2));
+      const A = [-r / 2, 0, zb], B = [r / 2, 0, zb], F = pe.F * 1e6, mg = M_PEN * 10 * 1e6, k = 6 / mg;   // 6 cm por cada m · g
+      return Object.assign(base, {
+        soporte: { base: [-7, 0], alto: z0, brazo: 0 },
+        hilos: [{ de: [0, 0, z0], a: A }, { de: [0, 0, z0], a: B }],
+        esferas: [{ en: A, radio: 0.5, carga: q / 8, signo: 1, tipo: 'tecnopor', rotulo: nCtxt(q), rotuloEn: suma(A, [-3, 0, 1.6]), dice: 'Bolita de tecnopor colgada de un hilo de seda.' },
+          { en: B, radio: 0.5, carga: q / 8, signo: 1, tipo: 'tecnopor', rotulo: nCtxt(q), rotuloEn: suma(B, [3, 0, 1.6]), dice: 'Bolita de tecnopor colgada de un hilo de seda.' }],
+        flechas: [{ de: suma(B, [1, 0, 0], 0.8), a: suma(B, [1, 0, 0], 0.8 + Math.max(0.05, F * k)), color: 'c-h', rotulo: `F = ${f(F, 0)} μN`, grosor: 1.2, rotuloEn: suma(B, [3.6, 0, -1.2]) },
+          { de: suma(A, [-1, 0, 0], 0.8), a: suma(A, [-1, 0, 0], 0.8 + Math.max(0.05, F * k)), color: 'c-h', grosor: 1.2 },
+          { de: suma(B, [0, 0, -1], 0.8), a: suma(B, [0, 0, -1], 0.8 + mg * k), color: 'tinta', rotulo: 'm · g' }],
+        tramos: [{ de: suma(A, [0, 0, -1], 2.2), a: suma(B, [0, 0, -1], 2.2), color: 'c-i', rotulo: `r = ${f(r, 1)} cm` }],
+        alt: `Dos bolitas de tecnopor de 0,05 g cuelgan de hilos de ${L_PEN} cm. Cada una tiene ${nCtxt(q)}: se repelen con ${f(F, 0)} μN y se separan ${f(r, 1)} cm, donde la fuerza, el peso y el hilo se equilibran.`,
+      });
+    }
+    // Iguales, dipolo y triángulo: esferas de metal sobre varillas, sus líneas de campo y la sonda.
+    const x = campo3dDe(val), { p, E } = Esonda(val), Ek = E.modulo / 1000, uE = unit([E.x, E.y, E.z]);
+    // Rótulos hacia afuera del centro de las cargas, para que no se pisen con cargas juntas.
+    const cen = x.cs.reduce((acc, c) => suma(acc, c.p, 1 / x.cs.length), [0, 0, 0]);
+    const afuera = (pt, k, dz) => { const u = unit([pt[0] - cen[0], pt[1] - cen[1], 0]); return [pt[0] + u[0] * k, pt[1] + u[1] * k, pt[2] + dz]; };
+    const esferas = x.cs.map(c => ({ en: c.p, radio: 1, carga: Math.abs(c.q) / 8, signo: Math.sign(c.q), tipo: 'metal', soporte: true, rotulo: nCtxt(c.q),
+      rotuloEn: val.caso === 'triangulo' ? (c.p[1] < 0 ? suma(c.p, [-3.4, -0.6, 0.6]) : afuera(c.p, 3, 0.8)) : afuera(c.p, 2.4, -1.8),
+      dice: c.q > 0 ? `Esfera de metal con ${nCtxt(c.q)}: le faltan electrones.` : `Esfera de metal con ${nCtxt(c.q)}: le sobran electrones.` }));
+    const flechas = [];
+    if (val.caso === 'triangulo') {
+      const c3 = x.cs[2].p, Fn = Fneta3(val), l = largoF(Fn);
+      for (const pa of x.F.partes) { const u = unit([pa.x, pa.y, pa.z]); flechas.push({ de: suma(c3, u, 1.2), a: suma(c3, u, 1.2 + l), color: 'c-h', grosor: 0.7 }); }
+      const un = unit([x.F.x, x.F.y, x.F.z]);
+      flechas.push({ de: suma(c3, un, 1.2), a: suma(c3, un, 1.2 + l), color: 'c-h', rotulo: `F neta = ${f(Fn, 1)} μN`, grosor: 1.4, rotuloEn: suma(c3, [1.2 + l + 1.4, -1.2, 0.6]) });
+    } else {
+      const F = Fpar(val), l = largoF(F), s = val.caso === 'iguales' ? 1 : -1;
+      flechas.push({ de: suma(x.cs[0].p, [-s, 0, 0], 1.2), a: suma(x.cs[0].p, [-s, 0, 0], 1.2 + l), color: 'c-h', rotulo: `F = ${f(F, 1)} μN`, grosor: 1.2, rotuloEn: afuera(x.cs[0].p, 1.6, 2.8) },
+        { de: suma(x.cs[1].p, [s, 0, 0], 1.2), a: suma(x.cs[1].p, [s, 0, 0], 1.2 + l), color: 'c-h', rotulo: `F = ${f(F, 1)} μN`, grosor: 1.2, rotuloEn: afuera(x.cs[1].p, 1.6, 2.8) });
+    }
+    flechas.push({ de: p, a: suma(p, uE, largoE(Ek)), color: 'tinta', rotulo: 'E' });
+    const tramos = val.caso === 'triangulo' ? [{ de: [-val.r / 2, x.cs[0].p[1] + 1.6, 0], a: [val.r / 2, x.cs[0].p[1] + 1.6, 0], color: 'c-i', rotulo: `r = ${val.r} cm`, rotuloEn: [0, x.cs[0].p[1] + 3.4, 0] }]
+      : [{ de: [-val.r / 2, 0, -3], a: [val.r / 2, 0, -3], color: 'c-i', rotulo: `r = ${val.r} cm`, rotuloEn: [0, 0, -4.4] }];
+    const quien = val.caso === 'iguales' ? 'se repelen' : val.caso === 'dipolo' ? 'se atraen' : 'empujan a la de adelante';
+    return Object.assign(base, {
+      esferas, lineas: x.lineas, flechas, tramos, sonda: { en: p },
+      alt: `${nombre[0].toUpperCase()}${nombre.slice(1)} a ${val.r} cm, con ${val.q} nC cada una: ${quien} con ${f(val.caso === 'triangulo' ? Fneta3(val) : Fpar(val), 1)} μN${val.caso === 'triangulo' ? ' de fuerza neta' : ''}. Las líneas de campo salen de las positivas; la sonda sigue una y siente ${f(Ek, 1)} kN/C.`,
+    });
+  };
+  const lecturaCargas = val => {
+    if (val.caso === 'placas') { const P = placas3(val); return ['E = ', `${f(P.E / 1000, 1)} kN/C · `, FF, ` = ${f(P.F * 1e6, 1)} μN en todo punto`]; }
+    if (val.caso === 'pendulos') { const q = qPen(val), pe = pendulo(q); return [qq, ` = ${f(q, 1)} nC · `, rr, ` = ${f(pe.r * 100, 1)} cm · `, FF, ` = ${f(pe.F * 1e6, 0)} μN`]; }
+    const Ek = Esonda(val).E.modulo / 1000;
+    if (val.caso === 'triangulo') return [FF, ` neta = ${f(Fneta3(val), 1)} μN · sonda: E = ${f(Ek, 1)} kN/C`];
+    return [FF, ` = ${f(Fpar(val), 1)} μN, se ${val.caso === 'iguales' ? 'repelen' : 'atraen'} · sonda: E = ${f(Ek, 1)} kN/C`];
+  };
+  const INI3 = { caso: 'iguales', q: 4, r: 8, t: 0 };
+  const mesaCargas3d = {
+    id: 'cargas-espacio', titulo: 'Cargas en el espacio', pieza: 'fis-cargas-3d',
+    consigna: 'Elige un montaje: se mueve solo, en cámara lenta. La sonda blanca sigue una línea de campo. Cambia la carga y la distancia.',
+    controles: [
+      { id: 'caso', etiqueta: 'Montaje', opciones: CASOS3D, inicio: 'iguales' },
+      { id: 'q', etiqueta: 'Carga, q', color: 'c-o', min: 2, max: 8, paso: 2, inicio: 4, unidad: 'nC', decimales: 0 },
+      { id: 'r', etiqueta: 'Distancia, r (o d)', color: 'c-i', min: 3, max: 12, paso: 1, inicio: 8, unidad: 'cm', decimales: 0 },
+      { id: 't', etiqueta: 't', min: 0, max: T3, paso: 0.1, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 0.5, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: escenaCargas(val) }),
+    lectura: val => lecturaCargas(val),
+    invitaciones: [
+      { texto: 'Con dos cargas iguales, logra que se repelan con 40 μN.',
+        logrado: val => val.caso === 'iguales' && Math.abs(Fpar(val) - 40) < 1e-9,
+        bien: 'Con 4 nC a 6 cm, o 2 nC a 3 cm: importa q / r.',
+        pista: 'Si duplicas la carga, duplica también la distancia.',
+        testigo: [Object.assign({}, INI3, { r: 6 })] },
+      { texto: 'Guarda las dos iguales y las dos opuestas con la misma q y r.',
+        logrado: (val, gs) => (val.caso === 'iguales' || val.caso === 'dipolo') && guardado(val, gs, ['caso', 'q', 'r'])
+          && gs.some(g => g.caso !== val.caso && (g.caso === 'iguales' || g.caso === 'dipolo') && g.q === val.q && g.r === val.r),
+        bien: 'La misma fuerza, en sentido contrario; las líneas cambian de forma.',
+        testigo: [INI3, Object.assign({}, INI3, { caso: 'dipolo' })] },
+      { texto: 'En el triángulo, logra 90 μN de fuerza neta sobre la carga de adelante.',
+        logrado: val => val.caso === 'triangulo' && Math.abs(Fneta3(val) - 90) < 1e-6,
+        bien: 'Las dos partes valen 90 μN y forman 120°: la neta vale lo mismo.',
+        pista: 'Cada parte es 90 · q² / r²: busca q igual a r.',
+        testigo: [Object.assign({}, INI3, { caso: 'triangulo', q: 6, r: 6 })] },
+      { texto: 'Entre las placas, logra una fuerza de 30 μN sobre la gotita.',
+        logrado: val => val.caso === 'placas' && Math.abs(placas3(val).F * 1e6 - 30) < 1e-6,
+        bien: 'F = q · E y E = ΔV / d: la flecha no cambia mientras la gotita cruza.',
+        pista: 'Con 600 V, E = 60 / d en kN/C.',
+        testigo: [Object.assign({}, INI3, { caso: 'placas', q: 4, r: 8 })] },
+      { texto: 'Carga los péndulos hasta que se separen 6 cm o más.',
+        logrado: val => val.caso === 'pendulos' && rPen(val.q) >= 6,
+        bien: 'Con más carga se empujan más y suben hasta que peso, hilo y fuerza se equilibran.',
+        testigo: [Object.assign({}, INI3, { caso: 'pendulos', q: 8, t: T3 })] },
+    ],
+  };
+  const IDEAS = [electrizacion, coulomb, campo, potencial, seriePar, energia]; const MESAS = [mesaCargas3d, mesaCoulomb, mesaPlacas];
+  const MESA_IDEAS = { 'cargas-espacio': ['coulomb', 'campo'], 'coulomb-libre': ['coulomb'], 'placas-libre': ['energia-condensador'] };
 
   // ---------- Glosario de la unidad (de 2 a 4 términos por idea; cada uno en la primera idea que lo usa) ----------
   // Ningún `simple` ni ejemplo dice lo que responde una Predice (el papel atraído que sigue neutro, la misma fuerza con
@@ -2387,7 +2564,7 @@
     calidad: 2,
     estado: 'completa',
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/fis-electro.js', '/nucleo/kit/piezas/fis-circuito.js'],
+    requiere: ['/nucleo/kit/piezas/fis-electro.js', '/nucleo/kit/piezas/fis-circuito.js', '/plantillas/electrostatica/motor.js', '/nucleo/kit/piezas/fis-cargas-3d.js'],
     glosario: GLOSARIO,
     laboratorio: MESAS,
     laboratorioIdeas: MESA_IDEAS,
