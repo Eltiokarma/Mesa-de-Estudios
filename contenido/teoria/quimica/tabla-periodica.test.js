@@ -50,7 +50,9 @@ test('las cuatro ideas en el orden de la propuesta; lo que se compara está en P
   assert.deepEqual(def.ideas.map(i => i.titulo), ['Ley periódica: periodos y grupos', 'Ubicación y notación de Lewis', 'Bloques y metales de transición', 'Metales, no metales y semimetales']);
   assert.deepEqual(props.ideas.map(i => i.id), ['radio-atomico-ionico', 'radio-ionico', 'energia-ionizacion', 'electronegatividad']);
   assert.deepEqual(props.laboratorio.map(m => m.id), ['tres-propiedades', 'dos-elementos']);
-  assert.equal(def.laboratorio, undefined);
+  // Mesa 5 (17 dic): una sola mesa 3D, y los juegos de las ideas siguen con su id (laboratorioJuegos).
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['tabla-en-columnas']);
+  assert.equal(def.laboratorioJuegos, 'id-de-idea');
   assert.equal(def.calidad, 2, 'cerrada el 19 nov tras el lector en frío y el auditor');
   const cat = require('../../../catalogo/cursos/quimica.json').unidades;
   const temas = id => cat.find(u => u.id === id).temas;
@@ -71,7 +73,8 @@ test('idea 1: cumple sola el contrato de calidad 2 y estrena sus palabras', () =
   const porIdea = Glosario.porIdea(def);
   assert.deepEqual(porIdea[0].filter(g => g.simple).map(g => g.termino), ['ley periódica', 'periodo', 'grupo', 'gas noble']);
   assert.deepEqual(porIdea[0].filter(g => !g.simple).map(g => g.termino).sort(), ['alcalinotérreo', 'anfígeno', 'halógeno', 'metal', 'metal alcalino', 'no metal']);
-  const sub = Object.assign({}, def, { calidad: 2, ideas: [I1], glosario: porIdea[0] });
+  // Sin el laboratorio (Mesa 5): su mesa practica también las ideas 2 y 4, que este recorte no trae.
+  const sub = Object.assign({}, def, { calidad: 2, ideas: [I1], glosario: porIdea[0], laboratorio: undefined, laboratorioIdeas: undefined, laboratorioJuegos: undefined });
   const p = Teoria.problemas(sub, { semillas: 60 });
   assert.deepEqual(p, [], p.join('\n'));
   // La primera pantalla es el objeto: el globo, el letrero y el foco (quim-tira, dibujo de prueba).
@@ -339,7 +342,8 @@ test('calidad 2 simulada: la unidad entera pasaría el validador con las reglas 
     ['bloque', 'metal de transición', 'transición interna'],
     ['semimetal', 'carácter metálico', 'maleable'],
   ]);
-  assert.deepEqual(def.requiere, ['/nucleo/kit/piezas/quim-tira.js', '/nucleo/kit/piezas/quim-molecula.js']);
+  // Mesa 5 (17 dic): el motor del átomo, la escena 3D y su pieza, en ese orden (el motor antes que la pieza).
+  assert.deepEqual(def.requiere, ['/nucleo/kit/piezas/quim-tira.js', '/nucleo/kit/piezas/quim-molecula.js', '/plantillas/atomo-y-tabla/motor.js', '/nucleo/periodica3d.js', '/nucleo/kit/piezas/quim-tabla-3d.js']);
 });
 
 test('ideas 2 a 4: la primera pantalla es un objeto, y la misión la cumple un solo caso, no al abrir', () => {

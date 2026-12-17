@@ -23,7 +23,7 @@ test('valores y textos con su fuente', () => {
   assert.equal(P.valor('ei', 2), 2372); assert.equal(P.texto('ei', 8), 'EI = 1314 kJ/mol');
   assert.equal(P.texto('en', 9), 'EN = 3,98'); assert.equal(P.valor('en', 10), null); assert.equal(P.texto('en', 10), 'EN: sin valor');
   assert.equal(P.texto('ae', 17), 'AE = −349 kJ/mol'); assert.equal(P.texto('ae', 9), 'AE = −328 kJ/mol');
-  assert.equal(P.texto('ae', 7), 'AE: no forma anión estable');
+  assert.equal(P.texto('ae', 7), 'AE: sin anión estable');
   for (const z of [2, 4, 7, 10, 12, 18, 25, 30, 36]) assert.equal(P.valor('ae', z), null, `AE de Z = ${z}`);
   // Afinidades que coinciden con quimica.propiedades-periodicas (en valor absoluto).
   for (const [z, v] of [[1, 73], [3, 60], [6, 122], [8, 141], [9, 328], [11, 53], [14, 134], [15, 72], [16, 200], [17, 349], [19, 48], [35, 325]]) assert.equal(P.valor('ae', z), v);

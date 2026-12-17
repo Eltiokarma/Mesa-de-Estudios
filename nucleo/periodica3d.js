@@ -73,7 +73,7 @@
   function texto(p, z) {
     const P = prop(p), v = valor(p, z);
     if (p === 'metal') return `EI = ${EI(z)} kJ/mol`;
-    if (v === null) return p === 'ae' ? 'AE: no forma anión estable' : `${P.letra}: sin valor`;
+    if (v === null) return p === 'ae' ? 'AE: sin anión estable' : `${P.letra}: sin valor`;
     if (p === 'ae') return `AE = −${v} kJ/mol`;
     return `${P.letra} = ${coma(v, P.dec)}${P.unidad ? ` ${P.unidad}` : ''}`;
   }
@@ -125,8 +125,8 @@
   // El átomo flota sobre el hueco de la tabla (grupos 3 a 12 de los periodos 1 a 3). Modelo de capas: el radio de la
   // capa de afuera es proporcional al radio atómico (lo único a escala); las capas de adentro se reparten parejo.
   function atomo(z) {
-    const c = capas(z), P = c.niveles.length, rOut = 0.8 + 2.7 * R(z) / 243;
-    const centro = [xDe(7.5), rOut + 0.9, zDe(1.5)];
+    const c = capas(z), P = c.niveles.length, rOut = 1.2 + 2.5 * R(z) / 243;
+    const centro = [xDe(7.5), rOut + 1.6, zDe(1.5)];
     const anillos = c.niveles.map((k, i) => ({ n: i + 1, r: rOut * (i + 1) / P, electrones: k, valencia: i === P - 1 }));
     const electrones = [];
     for (const a of anillos) for (let j = 0; j < a.electrones; j++) {
@@ -172,10 +172,11 @@
       flechas, escalera: p === 'metal' ? escalera() : [], atomo: at,
       rotulos: {
         valor: { pos: [yo.x, yo.alto + 0.55, yo.z], texto: `${L.s}: ${texto(p, sel)}` },
-        z: { pos: [at.centro[0], at.centro[1] - at.rOut - 0.3, at.centro[2]], texto: `Z = ${sel}` },
-        periodo: { pos: [at.centro[0] - at.rOut - 1.1, at.centro[1], at.centro[2]], texto: `${c.niveles.length} ${c.niveles.length === 1 ? 'capa' : 'capas'}` },
+        // Los tres rótulos del átomo, en el plano de sus capas (la pieza los inclina con él): debajo, a la izquierda y arriba.
+        z: { pos: [at.centro[0], at.centro[1] - at.rOut - 0.95, at.centro[2]], enAtomo: true, texto: `Z = ${sel}` },
+        periodo: { pos: [at.centro[0] - at.rOut - 1.5, at.centro[1], at.centro[2]], enAtomo: true, texto: `${c.niveles.length} ${c.niveles.length === 1 ? 'capa' : 'capas'}` },
         grupo: { pos: [xDe(L.grupo), 0.1, frente + 0.75], texto: `grupo ${L.grupo}` },
-        valencia: { pos: [at.centro[0] + at.rOut * 0.78 + 0.6, at.centro[1] + at.rOut * 0.78 + 0.4, at.centro[2]], texto: `${c.valencia} de valencia` },
+        valencia: { pos: [at.centro[0] + at.rOut * 0.75 + 1.4, at.centro[1] + at.rOut * 0.75 + 0.3, at.centro[2]], enAtomo: true, texto: `${c.valencia} de valencia` },
       },
     };
     datos.alt = alt(p, sel);

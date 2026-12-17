@@ -1497,7 +1497,10 @@
       "archivo": "/contenido/teoria/quimica/tabla-periodica.js",
       "requiere": [
        "/nucleo/kit/piezas/quim-tira.js",
-       "/nucleo/kit/piezas/quim-molecula.js"
+       "/nucleo/kit/piezas/quim-molecula.js",
+       "/plantillas/atomo-y-tabla/motor.js",
+       "/nucleo/periodica3d.js",
+       "/nucleo/kit/piezas/quim-tabla-3d.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -1506,7 +1509,7 @@
        "bloques-transicion": "Bloques y metales de transición",
        "metales-no-metales": "Metales, no metales y semimetales"
       },
-      "terminos": 44
+      "terminos": 49
      },
      "apertura": "/contenido/aperturas/quimica/tabla-periodica.js"
     },

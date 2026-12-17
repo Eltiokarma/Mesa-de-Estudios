@@ -36,10 +36,11 @@
  * Periodic Table»; Mendeléiev (1869).
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
+  // nucleo/periodica3d.js calcula la mesa «La tabla en columnas»; en el navegador llega por `requiere` (window.Periodica3D).
+  const def = typeof module === 'object' && module.exports ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/periodica3d.js')) : fabrica(root.Kit, null);
   if (typeof module === 'object' && module.exports) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, PT0) {
   'use strict';
   function azar(s) {
     let q = (s * 2654435761 + 12345) >>> 0;
@@ -1754,6 +1755,65 @@
     },
   };
 
+  // ====================================================================================================================
+  // ---------- Laboratorio: «La tabla en columnas» (Mesa 5, 17 dic 2026; docs/3d.md) ----------
+  // La tabla del H al Kr en 3D (quim-tabla-3d): sobre cada casilla, una columna tan alta como la propiedad elegida (cinco
+  // casos: radio, ionización, electronegatividad, afinidad y carácter metálico), flechas que dicen hacia dónde crece y
+  // anillos en las excepciones; sobre el hueco de la tabla, el átomo del elemento marcado con sus capas (tantas como su
+  // periodo) y sus electrones de valencia. La marca recorre la tabla sola (z en auto); tocar una casilla la marca. Todo lo
+  // calcula nucleo/periodica3d.js (con los datos del motor del átomo, plantillas/atomo-y-tabla/motor.js); la pieza dibuja.
+  // Colores: los de la unidad (Z naranja, periodo turquesa, grupo carmín, valencia violeta) y la propiedad en verde, que
+  // solo sale en esta mesa. Las demás mesas son los juegos de las cuatro ideas con el id de la idea (laboratorioJuegos):
+  // la unidad no tenía laboratorio y así no se pierde nada de lo guardado.
+  const PT = () => PT0 || (typeof self !== 'undefined' ? self : globalThis).Periodica3D;
+  const D3 = t => ({ v: 'c-d', t: String(t), m: 'propiedad' });
+  const zr = v => Math.max(1, Math.min(36, Math.round(v.z)));
+  const mesaColumnas = {
+    id: 'tabla-en-columnas', titulo: 'La tabla en columnas', pieza: 'quim-tabla-3d',
+    consigna: 'Elige una propiedad y gira la tabla: las flechas verdes dicen hacia dónde crece. Toca una casilla para ver su átomo.',
+    controles: [
+      { id: 'p', etiqueta: 'Propiedad', inicio: 'radio', opciones: [
+        { valor: 'radio', texto: 'Radio atómico' }, { valor: 'ei', texto: 'Ionización' }, { valor: 'en', texto: 'Electronegatividad' },
+        { valor: 'ae', texto: 'Afinidad electrónica' }, { valor: 'metal', texto: 'Carácter metálico' }] },
+      { id: 'z', etiqueta: 'Elemento (Z)', color: 'c-o', min: 1, max: 36, paso: 1, inicio: 1, decimales: 0, auto: { velocidad: 1, modo: 'repite' } },
+    ],
+    // Tocar una casilla (o una columna): el motor da el elemento bajo el punto tocado; fuera de la tabla, el mismo.
+    arrastres3d: [{ id: 'casilla', etiqueta: 'Casilla de un elemento: tócala para marcarlo', mover: (pt, v) => ({ z: PT().zEn(pt.x, pt.z) || zr(v) }) }],
+    dibujo: v => ({ pieza: 'quim-tabla-3d', datos: PT().escena({ p: v.p, z: zr(v) }).datos, estado: {} }),
+    lectura: v => {
+      const z = zr(v), L = PT().lugar(z);
+      // El grupo va en la figura (su rótulo y su franja carmín): en la lectura, a 360 px, no cabía junto al valor.
+      return [`${L.s} · `, Pe(`periodo ${L.periodo}`), ' · ', D3(PT().texto(v.p, z))];
+    },
+    invitaciones: [
+      { texto: 'Con el radio, busca el átomo más grande de la mesa.',
+        logrado: v => v.p === 'radio' && zr(v) === PT().extremo('radio', true),
+        bien: 'El potasio, abajo a la izquierda: 4 capas, y su electrón de afuera queda lejos.',
+        pista: 'Sigue las flechas verdes: el radio crece hacia la izquierda y hacia abajo.' },
+      { texto: 'Con la ionización, toca una casilla del periodo 2 con anillo negro.',
+        logrado: v => v.p === 'ei' && PT().lugar(zr(v)).periodo === 2 && PT().esExcepcion('ei', zr(v)),
+        bien: 'Rompe la tendencia: su electrón de afuera estrena el subnivel p o comparte orbital.',
+        pista: 'El anillo negro al pie de una columna marca una excepción a la tendencia.' },
+      { texto: 'Con la electronegatividad, encuentra el átomo que más jala los electrones.',
+        logrado: v => v.p === 'en' && zr(v) === PT().extremo('en', true),
+        bien: 'El flúor, arriba a la derecha: pocas capas y muchos protones jalando.',
+        pista: 'Crece hacia arriba y hacia la derecha; los gases nobles no tienen valor.' },
+      { texto: 'Con la afinidad, guarda el flúor y el cloro y compara sus columnas.',
+        logrado: (v, guardados) => [9, 17].every(z => (guardados || []).some(g => g.p === 'ae' && Math.round(g.z) === z)),
+        bien: 'El cloro libera más: el flúor es tan pequeño que sus electrones se estorban.',
+        pista: 'Toca el flúor (Z = 9) y guárdalo; después, el cloro (Z = 17).',
+        testigo: [{ p: 'ae', z: 9 }, { p: 'ae', z: 17 }] },
+      { texto: 'Con el carácter metálico, toca un semimetal, junto a la escalera.',
+        logrado: v => v.p === 'metal' && PT().clase(zr(v)) === 'semimetal',
+        bien: 'Está pegado a la escalera: a un lado, los metales; al otro, los no metales.',
+        pista: 'La escalera es la línea negra en escalones, a la derecha de la tabla.' },
+      { texto: 'Encuentra un elemento con 4 capas y 7 electrones de valencia.',
+        logrado: v => { const c = PT().capas(zr(v)); return c.niveles.length === 4 && c.valencia === 7; },
+        bien: 'El bromo: periodo 4 por sus 4 capas; grupo 17 por sus 7 de valencia.',
+        pista: 'Cuatro capas: la fila de adelante. Siete de valencia: a un paso del gas noble.' },
+    ],
+  };
+
   return {
     unidad: 'quimica.tabla-periodica',
     version: '0.4.0',
@@ -1763,7 +1823,7 @@
     // «en orden de Z» no es el «orden de reacción» de Cinética: aquí no se marca.
     glosarioSin: ['orden de reacción'],
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/quim-tira.js', '/nucleo/kit/piezas/quim-molecula.js'],
+    requiere: ['/nucleo/kit/piezas/quim-tira.js', '/nucleo/kit/piezas/quim-molecula.js', '/plantillas/atomo-y-tabla/motor.js', '/nucleo/periodica3d.js', '/nucleo/kit/piezas/quim-tabla-3d.js'],
     // Tabla de letras (propuesta §7; regla letras-datos): lo que significa cada letra de los Datos.
     letras: { Z: 'número atómico', n: 'número del nivel', X: 'un elemento sin nombre', Q: 'un elemento sin nombre', R: 'un elemento sin nombre' },
     historia: {
@@ -1834,5 +1894,8 @@
         ejemplos: ['El papel de aluminio.', 'Una lámina de cobre.', 'El pan de oro de un retablo.'], ver: ['metal'] },
     ],
     ideas: [ley, ubicacion, bloquesT, metales],
+    laboratorio: [mesaColumnas],
+    laboratorioIdeas: { 'tabla-en-columnas': ['periodos-grupos-bloques', 'ubicacion-lewis', 'metales-no-metales'] },
+    laboratorioJuegos: 'id-de-idea',
   };
 });

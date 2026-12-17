@@ -43,7 +43,7 @@
   const A = () => Kit.ambiente3d;
   // Tonos de la cáscara (docs/diseno.md): nada de esto es color de variable.
   const MUNDO = {
-    claro: { peana: '#efe6de', canto: '#4a3a57', ficha: '#fbf6f1', metal: '#b9aec0', semi: '#d9d0dc', nometal: '#fffdfb', noble: '#e9e3ef', tinta: '#3b2a4a', nube: '#d9cfe3' },
+    claro: { peana: '#ebdfe7', canto: '#4a3a57', ficha: '#fbf6f1', metal: '#b9aec0', semi: '#d9d0dc', nometal: '#fffdfb', noble: '#e9e3ef', tinta: '#3b2a4a', nube: '#d9cfe3' },
     oscuro: { peana: '#3a3048', canto: '#1c1526', ficha: '#4a3f5a', metal: '#6f6480', semi: '#5a4f6a', nometal: '#544a63', noble: '#463d55', tinta: '#e9e1f2', nube: '#6b5f80' },
   };
 
@@ -109,12 +109,13 @@
     u.eIn.computeBoundingSphere(); u.eVal.computeBoundingSphere();
     if (u.selAntes !== d.sel && !quieto && A()) A().pulso(u.nucleo);
     u.selAntes = d.sel;
-    const V = p => new T.Vector3(...p);
-    h.moverEtiqueta(u.rot.valor, V(R.valor.pos), R.valor.texto);
-    h.moverEtiqueta(u.rot.z, V(R.z.pos), R.z.texto);
-    h.moverEtiqueta(u.rot.periodo, V(R.periodo.pos), R.periodo.texto);
-    h.moverEtiqueta(u.rot.grupo, V(R.grupo.pos), R.grupo.texto);
-    h.moverEtiqueta(u.rot.valencia, V(R.valencia.pos), R.valencia.texto);
+    // Un rótulo del átomo va en el plano de sus capas: su desvío desde el centro se inclina como el átomo.
+    const V = r => (r.enAtomo ? new T.Vector3(...r.pos).sub(new T.Vector3(...a.centro)).applyEuler(u.atomo.rotation).add(new T.Vector3(...a.centro)) : new T.Vector3(...r.pos));
+    h.moverEtiqueta(u.rot.valor, V(R.valor), R.valor.texto);
+    h.moverEtiqueta(u.rot.z, V(R.z), R.z.texto);
+    h.moverEtiqueta(u.rot.periodo, V(R.periodo), R.periodo.texto);
+    h.moverEtiqueta(u.rot.grupo, V(R.grupo), R.grupo.texto);
+    h.moverEtiqueta(u.rot.valencia, V(R.valencia), R.valencia.texto);
     u.datos = d;
   }
   // Nota al tocar: qué es lo tocado.
