@@ -333,7 +333,10 @@
     const plaza = new T.Mesh(new T.CylinderGeometry(R + 0.25, R + 0.25, 0.03, h.SEG * 2), arena); plaza.position.set(0, Y0 + 0.015, cz); plaza.raycast = () => {}; grupo.add(plaza);
     const linea = { im: poste(), cu: cuerda(), total: n + 1, pos: Array.from({ length: n + 1 }, (_, k) => [-W / 2 + W * k / n, zl]) };
     const ronda = { im: poste(), cu: cuerda(), total: n, pos: Array.from({ length: n }, (_, k) => [R * Math.cos(2 * Math.PI * k / n), cz - R * Math.sin(2 * Math.PI * k / n)]) };
-    for (const c of [linea, ronda]) { grupo.add(c.im); grupo.add(c.cu); c.y = c.pos.map(() => 0.9); c.v = c.pos.map(() => 0); c.puesta = c.pos.map(() => false); }
+    // Las instancias de sobra (la ronda tiene n estacas y n cuerdas; la malla, n + 1) quedan en escala 0.
+    const cero = new T.Matrix4().makeScale(0, 0, 0);
+    for (const c of [linea, ronda]) { for (let k = 0; k <= n; k++) { c.im.setMatrixAt(k, cero); c.cu.setMatrixAt(k, cero); }
+      grupo.add(c.im); grupo.add(c.cu); c.y = c.pos.map(() => 0.9); c.v = c.pos.map(() => 0); c.puesta = c.pos.map(() => false); }
     vivos.cercas = { linea, ronda };
     // El mazo: mango y cabeza; golpea en cada estaca de la línea.
     const g = new T.Group();

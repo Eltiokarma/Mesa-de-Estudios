@@ -128,7 +128,7 @@
  *                               avance: su primera mitad es 'pesa' y la segunda 'descarta'. caso 'pesas': un saco de
  *                               n kg (1 a 30) con las pesas 1, 3 y 9 kg (pesar): { posible, junto, otro, fuera,
  *                               orden: las pesas que se usan, de mayor a menor (si no es posible, las tres al frente),
- *                               puestas: cuántas de 'orden' ya están en su platillo, enJunto, enOtro: las ya puestas,
+ *                               puestas: cuántas de 'orden' ya están en su platillo (⌊p·(L + 1)⌋, como mucho L), enJunto, enOtro: las ya puestas,
  *                               izquierdo, derecho, grados (equilibrio e inclinacion con las puestas) }.
  *   tDeAvance({ hechos, total, duracion })   el menor t, en décimas de segundo, en que ya van 'hechos' pasos de 'total'
  *                               (para arrastrar la herramienta hasta un corte): ⌈100·hechos/total⌉ · duracion/100.
@@ -512,7 +512,8 @@
       const lugar = {};
       if (r.posible) { for (const v of r.junto) lugar[v] = 'junto'; for (const v of r.otro) lugar[v] = 'otro'; }
       else for (const v of PESAS_MESA) lugar[v] = 'otro';
-      const orden = PESAS_MESA.filter(v => lugar[v]).sort((a, b) => b - a), puestas = hechosDe(p, orden.length);
+      // Las pesas llegan en tramos iguales del avance, la última a los L/(L + 1) (no al final: así se ve un rato quieta).
+      const orden = PESAS_MESA.filter(v => lugar[v]).sort((a, b) => b - a), puestas = Math.min(orden.length, hechosDe(p, orden.length + 1));
       const ya = orden.slice(0, puestas), enJunto = ya.filter(v => lugar[v] === 'junto'), enOtro = ya.filter(v => lugar[v] === 'otro');
       const e = equilibrio({ pesas: PESAS_MESA, masa: n, junto: enJunto, otro: enOtro });
       return { caso, n, avance: limpio(p), posible: r.posible, junto: r.posible ? r.junto : [], otro: r.posible ? r.otro : PESAS_MESA.slice(),
