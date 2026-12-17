@@ -41,7 +41,7 @@
   'use strict';
   const PI = Math.PI;
   // Colores reales de los objetos (no son colores de variable; la prueba lo comprueba).
-  const OBJ = { agua: '#3f8fd8', bolita: '#1f63b4', hielo: '#c4e4f6', bolitaHielo: '#8fc4e6', vapor: '#f4f7fa', vidrio: '#dce8ee',
+  const OBJ = { agua: '#3f8fd8', bolita: '#1f63b4', hielo: '#c4e4f6', bolitaHielo: '#8fc4e6', vapor: '#a9bccd', vidrio: '#dce8ee',
     acero: '#9aa3ab', hornilla: '#34353a', llama: '#7fb2ff', fierro: '#6c737b', aluminio: '#b9c1c9', tecnopor: '#f1ece2', madera: '#8c7360' };
   const GRAMOS = 5;                                                     // cada bolita de agua vale 5 g
   // Azar con semilla (la misma figura en cada cuadro).
