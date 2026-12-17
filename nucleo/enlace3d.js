@@ -206,5 +206,25 @@
     return new Set(x.atomos.map((_, i) => raiz(i))).size;
   }
 
-  return { SUSTANCIAS, CLAVES, sustancia, electrones, piezas, forma, fcc };
+  // ---------- La luz que recorre los enlaces ----------
+  // Sale del átomo señalado y avanza un enlace por paso: en una red llega a todo el trozo; en un sólido de moléculas
+  // no sale de su molécula, porque entre moléculas no hay enlace. dist: enlaces desde el señalado (Infinity: no llega).
+  function recorrido(x) {
+    const vec = x.atomos.map(() => []);
+    for (const [i, j] of x.enlaces) { vec[i].push(j); vec[j].push(i); }
+    const dist = x.atomos.map(() => Infinity), cola = [x.centro];
+    dist[x.centro] = 0;
+    while (cola.length) { const i = cola.shift(); for (const j of vec[i]) if (dist[j] === Infinity) { dist[j] = dist[i] + 1; cola.push(j); } }
+    return { dist, max: Math.max(...dist.filter(Number.isFinite)) };
+  }
+  // t de 0 a 100 (%): el frente llega al último átomo alcanzable al 80 % y se queda ahí hasta el 100 %.
+  // Por átomo: alcanzado (0 o 1) y frente (1 justo cuando llega la luz, baja a 0 en un enlace).
+  function luz(x, t) {
+    const r = recorrido(x), f = Math.max(0, Math.min(1, (t || 0) / 80)) * (r.max + 0.5);
+    const atomos = r.dist.map(d => (d <= f ? { alcanzado: 1, frente: Math.max(0, 1 - (f - d)) } : { alcanzado: 0, frente: 0 }));
+    const alcanzados = atomos.filter(a => a.alcanzado).length;
+    return { atomos, alcanzados, alcanzables: r.dist.filter(Number.isFinite).length, total: x.atomos.length, todo: alcanzados === x.atomos.length };
+  }
+
+  return { SUSTANCIAS, CLAVES, sustancia, electrones, piezas, forma, fcc, recorrido, luz };
 });

@@ -119,3 +119,20 @@ test('todo dentro del trozo, sin átomos encimados', () => {
 test('desconocida: avisa', () => {
   assert.throws(() => X.sustancia('Xx', 1), /desconocida/);
 });
+
+test('la luz recorre toda la red y no sale de su molécula', () => {
+  for (const k of X.CLAVES) for (const n of [1, 2]) {
+    const s = X.sustancia(k, n), fin = X.luz(s, 100), cero = X.luz(s, 0);
+    assert.strictEqual(cero.alcanzados, 1, `${k}: al empezar, solo el señalado`);
+    if (s.sueltas) {
+      const deSuMolecula = s.atomos.filter(a => a.mol === s.atomos[s.centro].mol).length;
+      assert.strictEqual(fin.alcanzados, deSuMolecula, k);
+      assert.strictEqual(fin.todo, false);
+    } else assert.strictEqual(fin.todo, true, `${k} ${n}`);
+    // nunca retrocede
+    let antes = 0;
+    for (let t = 0; t <= 100; t += 5) { const a = X.luz(s, t).alcanzados; assert.ok(a >= antes); antes = a; }
+    // al 80 % ya llegó a todo lo que puede
+    assert.strictEqual(X.luz(s, 80).alcanzados, fin.alcanzados);
+  }
+});
