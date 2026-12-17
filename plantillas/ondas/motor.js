@@ -54,6 +54,16 @@
  *   longitudinal({ A, f, v })              sonido en un tubo de aire: cada capa se corre s(x, t) = A·sen(kx − ωt)
  *                                          a lo largo de x, de ida y vuelta; posicion(x0, t) = x0 + s.
  *   logAcademia(x)                         logaritmo decimal con log 2 = 0,3 y log 3 = 0,48 si x = 2^a·3^b·10^c.
+ *   circular({ A, f, v, r0 })              ondas circulares de una fuente que sube y baja en el centro de un estanque:
+ *                                          y(r, t) = a(r)·sen(kr − ωt), con a(r) = A·√(r0/r) desde r0 (la energía de
+ *                                          cada anillo se reparte en una circunferencia mayor: I ∝ 1/r, a ∝ 1/√r) y A
+ *                                          dentro de r0. λ, k, ω, periodo, amplitud(r), crestas(t, hasta).
+ *   mesa3d({ caso, f, A, t })              la mesa 3D «Cinco ondas» de la unidad (Mesa 4, 17 dic 2026): cada caso es un
+ *                                          medio con su rapidez (MEDIOS3D) y la fuente da f y A. Devuelve las magnitudes
+ *                                          (v, λ, periodo; v2 y λ2 en la soga que cambia; n, nodos y vientres en la
+ *                                          cuerda fija) y la figura ya calculada en metros: perfil [[x, y]] (o [[r, y]] en el
+ *                                          estanque, o espiras [[x0, x]] en el resorte), la fuente, el punto P y las marcas
+ *                                          de λ [de, a]. La pieza fis-ondas-3d solo la dibuja.
  *
  * Cada resultado trae 'errores': los números que salen de las ideas erróneas del informe
  * (docs/investigacion/momento-gravitacion-ondas-ideas-erroneas.md, ON1 a ON10 y los errores de cálculo que suponemos).
@@ -350,6 +360,90 @@
       errores: { seVa: (x0, t) => x0 + v * t, subeYBaja: Math.abs(A) } };
   }
 
+
+  // ---------- Mesa 3D «Cinco ondas» (Mesa 4, 17 dic 2026) ----------
+  function circular(o) {
+    const A = num(o.A === undefined ? 1 : o.A, 'A'), f = pos(o.f, 'f'), v = pos(o.v, 'v');
+    const r0 = o.r0 === undefined ? 0.25 : pos(o.r0, 'r0');
+    const lambda = v / f, k = PI2 / lambda, w = PI2 * f;
+    const amplitud = r => Math.abs(A) * (r <= r0 ? 1 : Math.sqrt(r0 / r));
+    return { A, f, v, r0, lambda, k, w, periodo: 1 / f, amplitud,
+      y: (r, t) => Math.sign(A || 1) * amplitud(Math.abs(r)) * Math.sin(k * Math.abs(r) - w * t),
+      // Radios de las crestas (kr − ωt = π/2 + 2πm) entre 0 y hasta, de menor a mayor.
+      crestas: (t, hasta) => { const xs = []; let c = lambda / 4 + v * t; c -= Math.floor(c / lambda) * lambda; for (; c <= hasta + 1e-12; c += lambda) xs.push(c); return xs; } };
+  }
+
+  // Los cinco medios de la mesa: rapidez de la onda (m/s) y tamaño (m). La soga y la cuerda fija van a 3 m/s; el resorte
+  // largo y blando, a 2 m/s; el agua de la orilla, a 1 m/s; la soga que cambia pasa de 3 a 1,5 m/s en el nudo (x = 3 m).
+  const MEDIOS3D = {
+    soga: { v: 3, largo: 6, xP: 1.5 },
+    resorte: { v: 2, largo: 4, espiras: 40, xP: 1 },
+    estanque: { v: 1, radio: 2, r0: 0.25, xP: 1 },
+    fija: { v: 3, largo: 3 },
+    dos: { v: 3, v2: 1.5, largo: 6, union: 3, xP: 1.5 },
+  };
+  // Primera posición x ≥ x0 de la forma x0 + fase + m·λ (fase módulo λ).
+  const desde = (x0, fase, lambda) => x0 + (((fase % lambda) + lambda) % lambda);
+  function mesa3d(o) {
+    const caso = String(o.caso || 'soga'), M = MEDIOS3D[caso];
+    if (!M) throw new Error(`caso desconocido: ${o.caso}`);
+    const f = pos(o.f, 'f'), A = pos(o.A, 'A'), t = num(o.t || 0, 't'), N = o.muestras || 97;
+    const malla = (a, b, n) => Array.from({ length: n }, (_, i) => a + (b - a) * i / (n - 1));
+    const r = { caso, medio: M, f, A, t, v: M.v, lambda: M.v / f, periodo: 1 / f, marcas: [] };
+    if (caso === 'soga') {
+      const w = onda({ A, f, v: M.v });
+      r.perfil = malla(0, M.largo, N).map(x => [x, w.y(x, t)]);
+      r.fuente = w.y(0, t);
+      r.P = { x: M.xP, y: w.y(M.xP, t), amplitud: A };
+      const c = desde(0, w.lambda / 4 + M.v * t, w.lambda);
+      if (c + w.lambda <= M.largo + 1e-9) r.marcas.push({ de: c, a: c + w.lambda, alto: A });
+    } else if (caso === 'resorte') {
+      const w = longitudinal({ A, f, v: M.v });
+      r.espiras = malla(0, M.largo, M.espiras + 1).map(x0 => [x0, w.posicion(x0, t)]);
+      r.fuente = w.s(0, t);
+      r.P = { x0: M.xP, x: w.posicion(M.xP, t), amplitud: A };
+      // Centros de las compresiones (kx − ωt = π): ahí las espiras están más juntas.
+      const c = desde(0, w.lambda / 2 + M.v * t, w.lambda);
+      r.compresiones = []; for (let x = c; x <= M.largo + 1e-9; x += w.lambda) r.compresiones.push(x);
+      if (c + w.lambda <= M.largo + 1e-9) r.marcas.push({ de: c, a: c + w.lambda });
+    } else if (caso === 'estanque') {
+      const w = circular({ A, f, v: M.v, r0: M.r0 });
+      r.perfil = malla(0, M.radio, N).map(x => [x, w.y(x, t)]);
+      r.fuente = w.y(0, t);
+      r.P = { x: M.xP, y: w.y(M.xP, t), amplitud: w.amplitud(M.xP) };
+      const cs = w.crestas(t, M.radio).filter(x => x >= M.r0);
+      if (cs.length >= 2) r.marcas.push({ de: cs[0], a: cs[1], alto: w.amplitud(cs[0]) });
+      r.crestas = cs;
+    } else if (caso === 'fija') {
+      // Solo caben medias ondas: con f₁ = v/(2L), la cuerda vibra en el modo n = f/f₁ (la mesa da f en múltiplos de f₁).
+      const f1 = M.v / (2 * M.largo), n = Math.round(f / f1);
+      if (n < 1 || Math.abs(n * f1 - f) > 1e-9) throw new Error(`f = ${f} Hz no es un armónico de esta cuerda (f₁ = ${f1} Hz)`);
+      const e = estacionaria({ L: M.largo, v: M.v, n, A: A / 2 });
+      r.n = n; r.f1 = f1; r.nodos = e.nodos; r.vientres = e.vientres; r.lambda = e.lambda;
+      r.perfil = malla(0, M.largo, N).map(x => [x, e.y(x, t)]);
+      r.envolvente = malla(0, M.largo, N).map(x => [x, e.amplitud(x)]);
+      r.fuente = 0;
+      r.marcas.push(n >= 2 ? { de: e.nodos[0], a: e.nodos[2], alto: A } : { de: 0, a: M.largo, alto: A, media: true });
+    } else {
+      // Soga delgada (v) atada a una gruesa (v2) en x = union: la onda que llega sigue con la misma f, se refleja una
+      // parte (r) y pasa otra (t). Régimen estable: incidente + reflejada antes del nudo; transmitida después.
+      const cm = cambioMedio({ f, v1: M.v, v2: M.v2 }), U = M.union;
+      const w1 = onda({ A, f, v: M.v }), w2 = onda({ A: A * cm.t, f, v: M.v2 }), k1 = w1.k, om = w1.w;
+      const y = (x, tt) => (x <= U
+        ? A * Math.sin(k1 * (x - U) - om * tt) + cm.r * A * Math.sin(-k1 * (x - U) - om * tt)
+        : w2.y(x - U, tt));
+      r.v2 = M.v2; r.lambda2 = cm.lambda2; r.coefR = cm.r; r.coefT = cm.t; r.union = U;
+      r.perfil = malla(0, M.largo, N).map(x => [x, y(x, t)]);
+      r.fuente = y(0, t);
+      r.P = { x: M.xP, y: y(M.xP, t), amplitud: null };
+      r.amplitud2 = A * Math.abs(cm.t);
+      if (w1.lambda <= U + 1e-9) r.marcas.push({ de: (U - w1.lambda) / 2, a: (U + w1.lambda) / 2, alto: A * (1 + Math.abs(cm.r)), fija: true });
+      const c = desde(U, cm.lambda2 / 4 + M.v2 * t, cm.lambda2);
+      if (c + cm.lambda2 <= M.largo + 1e-9) r.marcas.push({ de: c, a: c + cm.lambda2, alto: A * Math.abs(cm.t), tramo: 2 });
+    }
+    return r;
+  }
   return { cuerda, onda, funcionOnda, mano, pulso, carrera, cuerdaConMano, cambioMedio, dosPulsos, estacionaria, modos,
-    tubo, sonidoAire, logAcademia, nivel, intensidad, sumarNiveles, distancia, doppler, longitudinal };
+    tubo, sonidoAire, logAcademia, nivel, intensidad, sumarNiveles, distancia, doppler, longitudinal,
+    circular, mesa3d, MEDIOS3D };
 });

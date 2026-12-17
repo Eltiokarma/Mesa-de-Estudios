@@ -111,6 +111,24 @@
       "espera": { "lambda": 2, "desplazamientoMaximo": 0.01, "errores.subeYBaja": 0.01 } },
     { "nombre": "Logaritmo de examen: log 6000 = 0,3 + 0,48 + 3 = 3,78",
       "fn": "logAcademia", "args": [6000],
-      "espera": 3.78 }
+      "espera": 3.78 },
+    { "nombre": "Mesa 3D, estanque: ondas circulares con A = 2 cm, f = 2 Hz y v = 1 m/s → λ = 1/2 = 0,5 m; a 1 m del centro la amplitud es 2·√(0,25/1) = 1 cm (a ∝ 1/√r); dentro de r0 = 0,25 m, 2 cm",
+      "fn": "circular", "args": [{"A": 0.02, "f": 2, "v": 1, "r0": 0.25}],
+      "espera": {"lambda": 0.5, "periodo": 0.5, "k": 12.566370614359172} },
+    { "nombre": "Mesa 3D, soga (v = 3 m/s): f = 1,5 Hz → λ = 3/1,5 = 2 m; con A = 4 cm, en t = 0,25 s el punto P (x = 1,5 m) está a 4·sen(1,5π − 0,75π) = 4·√2/2 ≈ 2,83 cm",
+      "fn": "mesa3d", "args": [{"caso": "soga", "f": 1.5, "A": 0.04, "t": 0.25}],
+      "espera": {"v": 3, "lambda": 2, "P.y": 0.028284271247461905, "P.x": 1.5} },
+    { "nombre": "Mesa 3D, resorte (v = 2 m/s): f = 0,5 Hz → λ = 4 m, todo el resorte; con A = 6 cm, en t = 0 la espira P (x0 = 1 m) se corrió 6·sen(2π·1/4) = 6 cm hacia adelante",
+      "fn": "mesa3d", "args": [{"caso": "resorte", "f": 0.5, "A": 0.06, "t": 0}],
+      "espera": {"lambda": 4, "P.x": 1.06} },
+    { "nombre": "Mesa 3D, estanque (v = 1 m/s): f = 1 Hz → λ = 1 m; con A = 2 cm, el corcho P a 1 m sube hasta 1 cm y en t = 0,75 s está arriba: 1·sen(2π − 1,5π) = 1 cm",
+      "fn": "mesa3d", "args": [{"caso": "estanque", "f": 1, "A": 0.02, "t": 0.75}],
+      "espera": {"lambda": 1, "P.amplitud": 0.01, "P.y": 0.01} },
+    { "nombre": "Mesa 3D, cuerda fija de 3 m a 3 m/s: f₁ = 3/6 = 0,5 Hz; f = 1,5 Hz es el modo 3: λ = 2·3/3 = 2 m, vientres en 0,5 m, 1,5 m y 2,5 m, nodo final en 3 m",
+      "fn": "mesa3d", "args": [{"caso": "fija", "f": 1.5, "A": 0.04, "t": 0}],
+      "espera": {"n": 3, "f1": 0.5, "lambda": 2, "vientres.0": 0.5, "vientres.2": 2.5, "nodos.3": 3} },
+    { "nombre": "Mesa 3D, soga que cambia en x = 3 m (3 m/s → 1,5 m/s): f = 1 Hz en los dos tramos; λ1 = 3 m y λ2 = 1,5 m; r = (1,5 − 3)/4,5 = −1/3 y t = 2·1,5/4,5 = 2/3",
+      "fn": "mesa3d", "args": [{"caso": "dos", "f": 1, "A": 0.03, "t": 0}],
+      "espera": {"lambda": 3, "lambda2": 1.5, "coefR": -0.3333333333333333, "coefT": 0.6666666666666666, "v2": 1.5} }
   ]
 }
