@@ -282,7 +282,7 @@
     for (const lx of [3, 9, 15, 21]) for (const ly of [-6, 0, 6]) lineas.push(recta([lx, ly, 0.2], [lx, ly, 11], 5));
     const xa = Math.max(x, ENT.xa), xb = Math.min(x + ENT.lado, ENT.xb);
     const datos = {
-      caso: 'entra', fondo: 'taller', escala: 0.135, centro: [8, 0, 3], vista: { giro: -12, inclinacion: 30 }, distancia: 8.8, pared: 16,
+      caso: 'entra', fondo: 'taller', escala: 0.118, centro: [11, 0, 3], vista: { giro: -12, inclinacion: 30 }, distancia: 8.8, pared: 16,
       grupos: { movil: { en: [x, 0, z] } },
       lineas: { puntos: lineas },
       region: { x0: ENT.xa, x1: ENT.xb, ancho: ENT.ancho },
