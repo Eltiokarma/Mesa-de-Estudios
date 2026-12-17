@@ -2437,11 +2437,11 @@
     controles: [
       { id: 'cuerpo', etiqueta: 'Cubo', opciones: FL.CUERPOS.map(c => ({ valor: c.id, texto: c.nombre })), inicio: 'madera' },
       { id: 'liquido', etiqueta: 'Líquido', opciones: FL.LIQUIDOS.map(l => ({ valor: l.id, texto: l.nombre })), inicio: 'agua' },
-      { id: 'lado', etiqueta: 'Lado del cubo', min: 10, max: 20, paso: 2, inicio: 14, unidad: 'cm', decimales: 0 },
+      { id: 'lado', etiqueta: 'Lado del cubo', min: 10, max: 20, paso: 2, inicio: 16, unidad: 'cm', decimales: 0 },
       { id: 't', etiqueta: 'Bajada', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 25 } },
     ],
     dibujo: v => flotaFig(v),
-    lectura: v => { const st = FL.estado(Object.assign(TANQUE(v), { t: v.t })); return [`${st.nombreCuerpo}: `, EE, ` = ${f(st.E, 1)} N; peso m · g = ${f(st.W, 1)} N`]; },
+    lectura: v => { const st = FL.estado(Object.assign(TANQUE(v), { t: v.t })); return [`${st.nombreCuerpo}: `, EE, ` = ${f(st.E, 1)} N; m · g = ${f(st.W, 1)} N`]; },
     invitaciones: [
       { texto: 'Haz que un cubo flote con más de la mitad fuera del líquido.',
         logrado: v => { const e = finalDe(v); return e.destino === 'flota' && e.fraccion < 0.5; },
