@@ -18,10 +18,12 @@
  *   Duda que resuelve: si la cresta avanza, ¿por qué la cuerda no se va con ella?
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
+  const nodo = typeof module === 'object' && module.exports;
+  // El motor de ondas (mesa 3D «Cinco ondas», Mesa 4) se pide al usarlo: en la app llega por `requiere` (window.MotorOndas).
+  const def = fabrica(nodo ? require('../../../nucleo/kit/kit.js') : root.Kit, () => (nodo ? require('../../../plantillas/ondas/motor.js') : root.MotorOndas));
   if (typeof module === 'object' && module.exports) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, motorOndas) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   const y = { v: 'c-i', t: 'y' }, v = { v: 'c-o', t: 'v' }, lam = { v: 'c-d', t: 'λ' }, fr = { v: 'c-h', t: 'f' }, t = { v: 'c-h', t: 't' };
@@ -567,11 +569,92 @@
   const nivelP = val => beta(val.N * Ir(val.r));
   const guardado = (val, gs, claves) => gs.some(g => claves.every(c => g[c] === val[c]));
 
+  // Mesa 3D «Cinco ondas» (Mesa 4, 17 dic 2026; pieza fis-ondas-3d): una soga, un resorte, un estanque, una cuerda fija y
+  // una soga que cambia de grosor, cada una con su rapidez. Todo sale de MotorOndas.mesa3d (plantillas/ondas/motor.js, con
+  // sus casos): la forma en cada t, P, las crestas, los nodos y las marcas de λ. La fuente da f y A; el medio, v. t corre
+  // en cámara lenta (velocidad 0,5) y a los 2 s todo se repite (f es múltiplo de 0,5 Hz), así el bucle no salta. Las
+  // alturas van aumentadas (ALTO), para que unos centímetros se vean sobre metros; el alt lo dice.
+  const ONDAS = [{ valor: 'soga', texto: 'Soga' }, { valor: 'resorte', texto: 'Resorte' }, { valor: 'estanque', texto: 'Estanque' },
+    { valor: 'fija', texto: 'Cuerda fija' }, { valor: 'dos', texto: 'Soga que cambia' }];
+  const ESCALA3D = { soga: 0.8, dos: 0.8, resorte: 1.15, estanque: 1.2, fija: 1.5 };
+  const ALTO3D = { soga: 4, dos: 4, resorte: 1, estanque: 4, fija: 4 };
+  const ondaDe = val => motorOndas().mesa3d({ caso: val.caso, f: val.f, A: val.A / 100, t: val.t });
+  const m_ = x => `${f(x, 2)}\u00a0m`;   // espacio duro: el número no se separa de su unidad
+  const cm_ = x => `${f(x * 100, 1)} cm`;
+  const ONDAS_TESTIGO = { caso: 'soga', f: 1, A: 6, t: 0 };
+  const mesaOndas = {
+    id: 'cinco-ondas', titulo: 'Cinco ondas', pieza: 'fis-ondas-3d',
+    consigna: 'Elige una onda: corre sola, en cámara lenta. Cambia f y A y mira λ (verde). Gira la escena.',
+    controles: [
+      { id: 'caso', etiqueta: 'Onda', opciones: ONDAS, inicio: 'soga' },
+      { id: 'f', etiqueta: 'Frecuencia, f', color: 'c-h', min: 0.5, max: 3, paso: 0.5, inicio: 1, unidad: 'Hz', decimales: 1 },
+      { id: 'A', etiqueta: 'Amplitud, A', min: 2, max: 10, paso: 2, inicio: 6, unidad: 'cm', decimales: 0 },
+      { id: 't', etiqueta: 't', color: 'c-h', min: 0, max: 4, paso: 0.05, inicio: 0, unidad: 's', decimales: 2, auto: { velocidad: 0.5, modo: 'repite' } },
+    ],
+    dibujo: val => {
+      const r = ondaDe(val), c = val.caso, dos = c === 'dos';
+      const marcas = r.marcas.map(m => Object.assign({}, m, {
+        texto: m.media ? `λ/2 = ${m_(m.a - m.de)}` : dos ? (m.tramo === 2 ? `λ₂ = ${m_(r.lambda2)}` : `λ₁ = ${m_(r.lambda)}`) : `λ = ${m_(r.lambda)}` }));
+      const rot = { f: c === 'fija' ? `f = ${f(val.f, 1)} Hz = ${r.n} · f₁` : `f = ${f(val.f, 1)} Hz`,
+        v: dos ? `v₁ = ${f(r.v)} m/s` : `v = ${f(r.v)} m/s`, v2: dos ? `v₂ = ${f(r.v2)} m/s` : undefined,
+        A: `A = ${f(val.A)} cm`, P: 'P', n: c === 'fija' ? `${r.n} ${r.n === 1 ? 'vientre' : 'vientres'}` : undefined };
+      const que = { soga: 'Una soga agitada por un mango', resorte: 'Un resorte largo empujado por una paleta', estanque: 'Un estanque con una boya en el centro',
+        fija: 'Una cuerda de acero fija en sus dos extremos', dos: 'Una soga delgada atada a una gruesa' }[c];
+      const alt = `${que}: f = ${f(val.f, 1)} Hz, A = ${f(val.A)} cm, v = ${f(r.v)} m/s y λ = ${m_(r.lambda)}`
+        + (dos ? `; en la gruesa, v = ${f(r.v2)} m/s y λ = ${m_(r.lambda2)}` : '')
+        + (c === 'fija' ? `; vibra en el modo ${r.n}, con ${r.n + 1} nodos` : '')
+        + (r.P && c !== 'resorte' ? `. El punto P está a ${cm_(r.P.y)} de su lugar` : '')
+        + `. Alturas aumentadas ${ALTO3D[c]} veces, en cámara lenta.`;
+      return { datos: {
+        caso: c, A: val.A / 100, escala: ESCALA3D[c], alto: ALTO3D[c], largo: r.medio.largo, radio: r.medio.radio,
+        perfil: r.perfil, espiras: r.espiras, envolvente: r.envolvente, nodos: r.nodos, union: r.union,
+        fuente: r.fuente, P: r.P, marcas, rot, alt,
+      } };
+    },
+    lectura: val => {
+      const r = ondaDe(val);
+      if (val.caso === 'dos') return ['Misma ', fr, ` = ${f(val.f, 1)}\u00a0Hz · `, lam, `₁ = ${m_(r.lambda)} · `, lam, `₂ = ${m_(r.lambda2)}`];
+      if (val.caso === 'fija') return [`${r.n} ${r.n === 1 ? 'vientre' : 'vientres'} · `, fr, ` = ${r.n} · 0,5 = ${f(val.f, 1)}\u00a0Hz · `, lam, ` = ${m_(r.lambda)}`];
+      return [v, ` = `, lam, ` · `, fr, `: ${f(r.v)}\u00a0m/s = ${m_(r.lambda)} · ${f(val.f, 1)}\u00a0Hz`];
+    },
+    invitaciones: [
+      { texto: 'En la soga, haz que λ mida justo 2 m.',
+        logrado: val => val.caso === 'soga' && Math.abs(ondaDe(val).lambda - 2) < 1e-9,
+        bien: 'λ = v / f = 3 / 1,5 = 2 m: la soga pone v y tú pusiste f.',
+        pista: 'La soga va a 3 m/s; busca la f que da λ = v / f = 2.',
+        testigo: [Object.assign({}, ONDAS_TESTIGO, { f: 1.5 })] },
+      { texto: 'Guarda la soga y el resorte con la misma f.',
+        logrado: (val, gs) => (val.caso === 'soga' || val.caso === 'resorte') && guardado(val, gs, ['caso', 'f', 'A'])
+          && gs.some(g => g.f === val.f && g.caso !== val.caso && (g.caso === 'soga' || g.caso === 'resorte')),
+        bien: 'Misma f, distinta λ: la soga corre más rápido que el resorte.',
+        testigo: [Object.assign({}, ONDAS_TESTIGO), Object.assign({}, ONDAS_TESTIGO, { caso: 'resorte' })] },
+      { texto: 'En la cuerda fija, haz que vibre con 4 vientres.',
+        logrado: val => val.caso === 'fija' && ondaDe(val).n === 4,
+        bien: 'f = 4 · 0,5 Hz = 2 Hz: solo caben medias ondas enteras.',
+        pista: 'Cada vientre es media onda; con uno, f₁ = 0,5 Hz.',
+        testigo: [Object.assign({}, ONDAS_TESTIGO, { caso: 'fija', f: 2 })] },
+      { texto: 'En el estanque, guarda la misma f con dos amplitudes distintas.',
+        logrado: (val, gs) => val.caso === 'estanque' && guardado(val, gs, ['caso', 'f', 'A'])
+          && gs.some(g => g.caso === 'estanque' && g.f === val.f && g.A !== val.A),
+        bien: 'λ no cambió: la amplitud no decide ni v ni λ.',
+        testigo: [Object.assign({}, ONDAS_TESTIGO, { caso: 'estanque', A: 2 }), Object.assign({}, ONDAS_TESTIGO, { caso: 'estanque', A: 10 })] },
+      { texto: 'En la soga que cambia, haz que λ₂ mida 1 m.',
+        logrado: val => val.caso === 'dos' && Math.abs(ondaDe(val).lambda2 - 1) < 1e-9,
+        bien: 'f no cambia en el nudo; en la soga gruesa, v y λ son la mitad.',
+        pista: 'En la gruesa, v₂ = 1,5 m/s: λ₂ = 1,5 / f.',
+        testigo: [Object.assign({}, ONDAS_TESTIGO, { caso: 'dos', f: 1.5 })] },
+      { texto: 'Pausa justo cuando el corcho P del estanque esté arriba.',
+        logrado: val => { if (val.caso !== 'estanque') return false; const P = ondaDe(val).P; return P.y >= 0.95 * P.amplitud; },
+        bien: 'P subió sin moverse de su lugar: la onda lleva energía, no agua.',
+        pista: 'Mira subir el corcho y pausa en lo alto; ajusta t con − y +.',
+        testigo: [Object.assign({}, ONDAS_TESTIGO, { caso: 'estanque', t: 0.75 })] },
+    ] };
+
   return {
     unidad: 'fisica.ondas-mecanicas',
     version: '0.2.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/ejes.js'],
+    requiere: ['/nucleo/kit/piezas/ejes.js', '/plantillas/ondas/motor.js', '/nucleo/kit/piezas/fis-ondas-3d.js'],
     // Glosario del tema (docs/teoria.md, 4d): las palabras que esta unidad estrena en el curso. «Medio» y «fase» a
     // secas no se definen (tienen otro sentido en otras unidades); «intensidad» va como «intensidad de la onda».
     glosario: [
@@ -611,9 +694,10 @@
       { termino: 'decibel', formas: ['decibel', 'decibeles'], simbolo: 'dB', def: 'Unidad del nivel sonoro: cada vez que la intensidad se multiplica por 10, el nivel sube 10.',
         ejemplo: 'De 60 dB, con el doble de intensidad, a unos 63 dB.', ver: ['nivel de intensidad sonora'] },
     ],
-    // Laboratorio: juego libre, sin preguntas. La guitarra junta las ideas 2 y 3 (tensión, cuerda y frecuencia); la
+    // Laboratorio: juego libre, sin preguntas. La mesa 3D «Cinco ondas» va primera (Mesa 4). La guitarra junta las ideas 2 y 3 (tensión, cuerda y frecuencia); la
     // cuerda fija suelta el largo y llega al modo 6; los parlantes prueban lo que la idea 5 solo pregunta.
     laboratorio: [
+      mesaOndas,
       {
         id: 'guitarra', titulo: 'Tensión, cuerda y frecuencia', pieza: 'ejes',
         consigna: 'La onda corre en cámara lenta (200 veces). Tensa la cuerda, elige su grosor y su frecuencia. ¿Qué cambia λ sin cambiar v?',
@@ -721,6 +805,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'cinco-ondas': ['la-cresta-avanza', 'funcion-de-onda', 'ondas-estacionarias'],
       'guitarra': ['rapidez-cuerda', 'funcion-de-onda'],
       'cuerda-fija': ['ondas-estacionarias'],
       'parlantes': ['intensidad-decibeles'],
