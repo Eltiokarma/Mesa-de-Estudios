@@ -268,8 +268,8 @@
     u.radio.visible = !d.suelta; if (!d.suelta) pon(u.radio, [V([0, 0, 0]), V(d.punto)]);
     u.recta.visible = !!d.recta; if (d.recta) pon(u.recta, d.recta.map(V));
     const arriba = new T.Vector3(0, 1, 0);
-    // v se rotula pasada su punta; a_c, junto a su mitad y hacia adelante (del lado de v); r, a media distancia y hacia
-    // atrás: así los tres rótulos quedan en lados distintos y no se pisan.
+    // v se rotula pasada su punta; a_c, junto a su mitad y hacia atrás (del lado contrario a v); r, a media distancia y
+    // hacia adelante: así los tres rótulos quedan en lados distintos y no se pisan.
     const dv = V(d.v.a).sub(V(d.v.de)), adelante = dv.lengthSq() > 1e-9 ? dv.normalize() : new T.Vector3();
     const mover = (q, f, el, junto) => {
       const de = V(f.de), a = V(f.a), v = a.clone().sub(de), largo = v.length(), ve = largo > 1e-4 && !d.fuera;
@@ -280,13 +280,13 @@
       cuerpo.position.copy(de).add(fin).multiplyScalar(0.5); cuerpo.quaternion.setFromUnitVectors(arriba, uu);
       cuerpo.scale.set(1, Math.max(1e-4, (largo - punta) / q.cuerpo0), 1);
       cono.position.copy(fin).addScaledVector(uu, punta / 2); cono.quaternion.setFromUnitVectors(arriba, uu); cono.scale.set(1, punta / q.punta0, 1);
-      h.moverEtiqueta(el, junto ? de.clone().add(a).multiplyScalar(0.5).addScaledVector(adelante, 0.26) : a.clone().addScaledVector(uu, 0.2));
+      h.moverEtiqueta(el, junto ? de.clone().add(a).multiplyScalar(0.5).addScaledVector(adelante, -0.28) : a.clone().addScaledVector(uu, 0.2));
     };
     mover(u.fv, d.v, u.ev); mover(u.fa, d.ac, u.ea, true);
     if (u.er) {
       u.er.style.visibility = d.suelta ? 'hidden' : '';
       // A un tercio del radio, del lado contrario a v (para no pisar las flechas ni sus rótulos).
-      h.moverEtiqueta(u.er, V(d.punto.map(x => x * 0.5)).addScaledVector(adelante, -0.3));
+      h.moverEtiqueta(u.er, V(d.punto.map(x => x * 0.5)).addScaledVector(adelante, 0.3));
     }
   }
 
