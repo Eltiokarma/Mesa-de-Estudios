@@ -16,7 +16,8 @@
  *   → { datos, caso, nombre, r, omega, T, f, v, ac, tReal, vueltas, suelta, fuera, factor }
  *
  * Coordenadas de física, z hacia arriba (la pieza las pasa a three.js). El eje de giro pasa por el origen: horizontal (y)
- * en las ruedas que giran de pie, vertical (z) en lo que gira acostado. El radio mayor de cada caso mide RS en la escena.
+ * en las ruedas que giran de pie, vertical (z) en lo que gira acostado. El radio mayor de cada caso mide rs en la escena (RS, salvo
+ * en la honda, más chica para que se vea volar la piedra).
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
@@ -28,22 +29,22 @@
   'use strict';
   const TAU = 2 * Math.PI;
   const VUELTA_PANTALLA = 4;          // s de pantalla por vuelta, con ritmo ×1
-  const SUELTA_PANTALLA = 5;          // la honda suelta la piedra a los 5 s de pantalla (1,25 vueltas con ritmo ×1)
-  const RS = 1.6;                     // radio mayor de cada caso en la escena
-  const L_FLECHA = 1.3;               // la flecha más larga de un caso (p = 100 %, ritmo ×2) mide esto en la escena
+  const SUELTA_PANTALLA = 6.5;        // la honda suelta la piedra a los 6,5 s de pantalla (1,625 vueltas con ritmo ×1)
+  const RS = 1.6;                     // radio mayor de cada caso en la escena (la honda, 1: su piedra vuela lejos)
+  const L_FLECHA = 1.5;               // la flecha más larga de un caso (p = 100 %, ritmo ×2) mide esto en la escena
   const LEJOS = 3.4;                  // la piedra suelta deja de verse más allá de esta distancia del eje (escena)
   // sentido: +1 contra las agujas del reloj, visto de frente (las de pie) o desde arriba (las acostadas); la bicicleta
   // avanza hacia +x, así que su rueda gira a favor de las agujas (−1). ang0: dónde arranca el punto (grados).
   const CASOS = {
-    bici: { nombre: 'Rueda de bicicleta', R: 0.35, T: 0.4, plano: 'vertical', sentido: -1, ang0: 90, distancia: 6.6,
+    bici: { nombre: 'Rueda de bicicleta', R: 0.35, T: 0.4, plano: 'vertical', sentido: -1, ang0: 90, distancia: 8,
       vista: { giro: 22, inclinacion: 12 } },
     fortuna: { nombre: 'Rueda de la fortuna', R: 8, T: 40, plano: 'vertical', sentido: 1, ang0: -90, distancia: 7.6,
       vista: { giro: 24, inclinacion: 10 } },
     carrusel: { nombre: 'Carrusel', R: 4, T: 12, plano: 'horizontal', sentido: 1, ang0: -90, distancia: 7.2,
       vista: { giro: 18, inclinacion: 34 } },
-    honda: { nombre: 'Honda', R: 0.8, T: 0.4, plano: 'horizontal', sentido: 1, ang0: -90, distancia: 8.6,
+    honda: { nombre: 'Honda', R: 0.8, T: 0.4, plano: 'horizontal', sentido: 1, ang0: -90, distancia: 8.4, rs: 1,
       vista: { giro: 10, inclinacion: 42 } },
-    curva: { nombre: 'Auto en una rotonda', R: 48, T: 24, plano: 'horizontal', sentido: 1, ang0: -90, distancia: 7.6,
+    curva: { nombre: 'Auto en una rotonda', R: 48, T: 24, plano: 'horizontal', sentido: 1, ang0: -90, distancia: 6.6,
       vista: { giro: 16, inclinacion: 38 } },
   };
   const ORDEN = ['bici', 'fortuna', 'carrusel', 'honda', 'curva'];
@@ -65,7 +66,7 @@
     const omega = c.sentido * m.omega;                            // con signo: + contra las agujas del reloj
     const factor = c.T / VUELTA_PANTALLA;                         // s reales por s de pantalla
     const tReal = t * factor;
-    const k = RS / c.R;                                           // escena por metro
+    const RSc = c.rs || RS, k = RSc / c.R;                                           // escena por metro
     const tS = o.caso === 'honda' ? SUELTA_PANTALLA * factor : Infinity;
     const suelta = tReal > tS + 1e-12;
     // Posición y velocidad del punto (el motor, forma vectorial del MCU; en la honda suelta, en el instante de soltar).
@@ -89,14 +90,14 @@
     const arco = [];
     for (let n = 0; n <= 48; n++) {
       const a = c.ang0 * Math.PI / 180 + Math.sign(omega) * enVuelta * n / 48;
-      arco.push(enPlano(c, p / 100 * RS * Math.cos(a), p / 100 * RS * Math.sin(a)));
+      arco.push(enPlano(c, p / 100 * RSc * Math.cos(a), p / 100 * RSc * Math.sin(a)));
     }
     const recta = suelta ? (() => {
       const S = [vec.p1.x * k, vec.p1.y * k];
       return [enPlano(c, S[0], S[1]), enPlano(c, S[0] + uv[0] * LEJOS * 1.6, S[1] + uv[1] * LEJOS * 1.6)];
     })() : null;
     const datos = {
-      escena: o.caso, objeto: o.caso, plano: c.plano, RS, rS: RS * p / 100, p, ang: angRotor, sentido: c.sentido,
+      escena: o.caso, objeto: o.caso, plano: c.plano, RS: RSc, rS: RSc * p / 100, p, ang: angRotor, sentido: c.sentido,
       vista: c.vista, distancia: c.distancia, punto, fuera, suelta,
       v: { de: punto, a: enPlano(c, Pe[0] + uv[0] * lv, Pe[1] + uv[1] * lv) },
       ac: { de: punto, a: enPlano(c, Pe[0] + ua[0] * la, Pe[1] + ua[1] * la) },

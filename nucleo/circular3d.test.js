@@ -39,7 +39,7 @@ test('misma rueda, mismo ritmo: igual ω, y v y a_c crecen con r (cuerpo rígido
 test('el punto está donde dice el MCU, con la flecha v tangente y la de a_c hacia el centro', () => {
   for (const caso of C.ORDEN) for (const t of [0, 0.7, 2.3, 3.9]) {
     const e = C.escena({ caso, p: 75, ritmo: 1.5, t }), c = C.CASOS[caso], d = e.datos;
-    const k = C.RS / c.R, w = c.sentido * 2 * PI * 1.5 / c.T, th = c.ang0 * PI / 180 + w * t * c.T / 4;
+    const k = (c.rs || C.RS) / c.R, w = c.sentido * 2 * PI * 1.5 / c.T, th = c.ang0 * PI / 180 + w * t * c.T / 4;
     const u = e.r * Math.cos(th) * k, v = e.r * Math.sin(th) * k;
     const esp = c.plano === 'vertical' ? [u, 0, v] : [u, v, 0];
     if (caso === 'honda' && e.suelta) continue;
@@ -59,17 +59,21 @@ test('el tiempo real: cámara lenta en la bici y la honda, rápida en la fortuna
 });
 
 test('la honda: antes de soltar gira; después sigue en línea recta, tangente, a la misma rapidez y sin a_c', () => {
-  const antes = C.escena({ caso: 'honda', p: 100, ritmo: 1, t: 5 }), despues = C.escena({ caso: 'honda', p: 100, ritmo: 1, t: 5.5 });
+  const antes = C.escena({ caso: 'honda', p: 100, ritmo: 1, t: 6.5 }), despues = C.escena({ caso: 'honda', p: 100, ritmo: 1, t: 7 });
   assert.equal(antes.suelta, false); assert.equal(despues.suelta, true);
   cerca(despues.v, antes.v); assert.equal(despues.ac, 0);
-  // A mano: suelta a los 5 · 0,4/4 = 0,5 s reales, después de 1,25 vueltas desde abajo (−90°): está en θ = −90° + 450° = 0°,
-  // en (0,8; 0) m, con v = 2π · 0,8 / 0,4 = 4π m/s hacia +y. 0,05 s después está 4π · 0,05 m más allá, en línea recta.
-  const k = C.RS / 0.8, dt = 0.5 * 0.4 / 4, vy = 4 * PI;
-  cerca(despues.datos.punto[0], 0.8 * k, 1e-7); cerca(despues.datos.punto[1], vy * dt * k, 1e-7);
+  // A mano: suelta a los 6,5 · 0,4/4 = 0,65 s reales, tras 1,625 vueltas desde abajo (−90°): θ = −90° + 585° = 495° = 135°,
+  // en 0,8 · (cos 135°, sen 135°) m, con v = 2π · 0,8 / 0,4 = 4π m/s hacia (−sen 135°, cos 135°). 0,05 s después está
+  // 4π · 0,05 m más allá, en línea recta.
+  const k = 1 / 0.8, dt = 0.5 * 0.4 / 4, vv = 4 * PI, a = 135 * PI / 180;
+  const x = 0.8 * Math.cos(a) - Math.sin(a) * vv * dt, y = 0.8 * Math.sin(a) + Math.cos(a) * vv * dt;
+  cerca(despues.datos.punto[0], x * k, 1e-7); cerca(despues.datos.punto[1], y * k, 1e-7);
   // La recta empieza donde se soltó y va en la dirección de v.
   const [S, Q] = despues.datos.recta;
-  cerca(S[0], 0.8 * k, 1e-7); cerca(S[1], 0, 1e-7); cerca(Q[0], 0.8 * k, 1e-7); assert.ok(Q[1] > 0);
-  assert.equal(C.escena({ caso: 'honda', p: 100, ritmo: 1, t: 8 }).fuera, true);
+  cerca(S[0], 0.8 * Math.cos(a) * k, 1e-7); cerca(S[1], 0.8 * Math.sin(a) * k, 1e-7);
+  cerca((Q[0] - S[0]) * Math.cos(a) + (Q[1] - S[1]) * Math.sin(a), 0, 1e-7);              // la recta es tangente
+  assert.equal(C.escena({ caso: 'honda', p: 100, ritmo: 2, t: 8 }).fuera, true);
+  assert.equal(C.escena({ caso: 'honda', p: 100, ritmo: 1, t: 7.3 }).fuera, false);       // se ve volar un rato
 });
 
 test('sin NaN en toda la grilla de la mesa', () => {
