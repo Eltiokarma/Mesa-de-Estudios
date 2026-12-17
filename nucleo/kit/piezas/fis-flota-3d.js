@@ -49,14 +49,14 @@
 })(typeof self !== 'undefined' ? self : this, function (Kit, root) {
   'use strict';
   const rad = g => g * Math.PI / 180;
-  const S = 5;                                     // unidades de la escena por metro
+  const S = 7.5;                                     // unidades de la escena por metro
   const VISTA = { giro: -24, inclinacion: 14 };
   const LARGO_W = 1.25;                            // largo de la flecha del peso (las otras, en proporción)
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c', 'c-d': '#3d6b0c', 'c-f': '#6b3dbd' };
   // Líquidos y cuerpos: color del material (no de variable), opacidad y brillo.
   const LIQ = {
-    agua: { claro: '#b3d1e3', oscuro: '#6f9bb4', op: 0.36 },
-    mar: { claro: '#9ab8c2', oscuro: '#6d8f99', op: 0.44 },
+    agua: { claro: '#b3d1e3', oscuro: '#6f9bb4', op: 0.46 },
+    mar: { claro: '#9ab8c2', oscuro: '#6d8f99', op: 0.52 },
     aceite: { claro: '#e6d79a', oscuro: '#b9a55a', op: 0.5 },
     mercurio: { claro: '#b4b8bf', oscuro: '#9aa0a8', op: 0.56, brillo: 120 },
   };
@@ -74,7 +74,8 @@
     oscuro: { meson: '#5a4638', veta: '#4a392d', sombra: '8,4,14', azulejo: '#33293f', junta: '#2a2234', arista: '#d8cfe4', aristaA: 0.45,
       vidrio: '#c9c2d6', vidrioA: 0.06, reflejoA: 0.35, regla: '#d8cfe4', onda: '#f1ebf7' },
   };
-  const DESTELLO = 600;                             // ms
+  const DESTELLO = 600;
+  const SEPARA = 0.46;                             // distancia mínima entre dos rótulos de la columna (u de la escena)                             // ms
   const vistaDe = d => d.vista || VISTA;
   const reducido = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lista = x => (Array.isArray(x) ? x : []);
@@ -84,9 +85,10 @@
     return [x, p[1] * Math.cos(b) - z * Math.sin(b), p[1] * Math.sin(b) + z * Math.cos(b)];
   }
   // Física (z hacia arriba, desde el fondo del tanque) → escena (y hacia arriba, centrada en el tanque).
-  const yDe = (d, z) => (z - d.tanque.alto / 2) * S;
+  const yDe = (d, z) => (z - d.tanque.alto * 0.56) * S;     // el centro, un poco arriba: ahí pasa lo importante
   const hundido = d => { const sup = lista(d.capas).length ? d.capas[d.capas.length - 1].a : 0; return Math.max(0, Math.min(d.z + d.lado, sup) - d.z); };
-  const largos = d => { const k = d.W > 0 ? LARGO_W / d.W : 0; return { E: d.E * k, W: d.W * k, N: d.N * k }; };
+  // El peso mide LARGO_W, o menos en un cubo chico: que su punta no pase mucho del fondo cuando el cubo se apoya ahí.
+  const largos = d => { const L = Math.min(LARGO_W, d.lado * S / 2 + 0.45), k = d.W > 0 ? L / d.W : 0; return { E: d.E * k, W: d.W * k, N: d.N * k }; };
   // La onda: de 0 a 1 en los 30 % de bajada que siguen al toque; null fuera de ese tramo.
   const ondaDe = d => { const p = (d.t - d.toque) / 30; return d.t < 100 && p >= 0 && p <= 1 ? p : null; };
 
@@ -106,7 +108,7 @@
       flechas: [
         { id: 'E', de: [X(0), Y(d.z + sube / 2)], a: [X(0), Y(d.z + sube / 2) - l.E * 60], color: 'c-f' },
         { id: 'W', de: [X(0), Y(d.z + d.lado / 2)], a: [X(0), Y(d.z + d.lado / 2) + l.W * 60], color: 'c-h' },
-        { id: 'N', de: [X(0), Y(0) + l.N * 60], a: [X(0), Y(0)], color: null },
+        { id: 'N', de: [X(d.lado * 0.36), Y(d.z)], a: [X(d.lado * 0.36), Y(d.z) - l.N * 60], color: null },
       ].filter(f => Math.abs(f.a[1] - f.de[1]) > 1),
     };
   }
@@ -228,17 +230,24 @@
       f.cono.scale.set(1, punta, 1); f.cono.position.copy(de).addScaledVector(dir, largo - punta / 2);
       f.cono.quaternion.setFromUnitVectors(arriba, dir);
     };
-    const deE = new T.Vector3(0, yb + sube / 2, 0), deW = new T.Vector3(0, yc, 0), aN = new T.Vector3(0, yDe(d, 0) - 0.06, 0);
+    // E y m · g, en el eje del cubo, apenas corridas a cada lado para que no se tapen entre sí.
+    const deE = new T.Vector3(-0.08, yb + sube / 2, 0), deW = new T.Vector3(0.08, yc, 0), deN = new T.Vector3(a * 0.36, yb, 0);
     poner(u.fE, deE, arriba, l.E);
     poner(u.fW, deW, abajo, l.W);
-    poner(u.fN, aN.clone().addScaledVector(abajo, l.N), arriba, l.N);
+    // La fuerza del fondo, desde la cara de abajo del cubo y hacia arriba (sobre el cubo, como en un diagrama de cuerpo libre).
+    poner(u.fN, deN, arriba, l.N);
     const T0 = d.textos || {}, lado = a / 2 + 0.34;
     const rot = (el, pos, texto, ver) => { if (!el) return; h.moverEtiqueta(el, pos, texto || ''); if (el.style) el.style.visibility = ver && texto ? '' : 'hidden'; };
-    rot(u.rE, new T.Vector3(-lado - 0.25, yb + sube / 2 + l.E * 0.75, 0), T0.E, l.E > 0.04);
-    rot(u.rW, new T.Vector3(lado + 0.3, yc - l.W * 0.75, 0), T0.W, true);
-    rot(u.rN, new T.Vector3(lado + 0.2, yDe(d, 0) - 0.06 - l.N * 0.6, 0), T0.N, l.N > 0.04);
-    rot(u.rV, new T.Vector3(a / 2 + 0.05, yb + sube / 2, a / 2 + 0.05), T0.V, sube > 1e-6);
-    rot(u.rC, new T.Vector3(0, yb + a + 0.28, 0), d.quieto && T0.final ? T0.final : T0.cuerpo, true);
+    // Los rótulos del cubo, en una columna a su derecha y en el orden de la figura (E arriba, Vₛ al medio, m · g abajo),
+    // separados lo justo para no pisarse; los de los líquidos y la fuerza del fondo, a la izquierda.
+    const yV = yb + sube / 2, yE = Math.max(yb + sube / 2 + l.E * 0.8, yV + SEPARA), yW = Math.min(yc - l.W * 0.8, yV - SEPARA);
+    const xd = lado + 0.3;
+    rot(u.rE, new T.Vector3(xd, yE, 0), T0.E, l.E > 0.04);
+    rot(u.rV, new T.Vector3(xd, yV, 0), T0.V, sube > 1e-6);
+    rot(u.rW, new T.Vector3(xd, yW, 0), T0.W, true);
+    rot(u.rN, new T.Vector3(-lado - 0.9, yDe(d, 0) - 0.3, 0), T0.N, l.N > 0.04);
+    // El cubo y lo que le pasó, arriba del tanque y quieto: no choca con los rótulos que se mueven con el cubo.
+    rot(u.rC, new T.Vector3(0, yDe(d, d.tanque.alto) + 0.75, 0), d.quieto && T0.final ? T0.final : T0.cuerpo, true);
     // La onda: un anillo que sale desde los bordes del cubo sobre la superficie, y se apaga.
     if (u.onda) {
       const p = u.extras ? ondaDe(d) : null;
@@ -273,7 +282,7 @@
       ubicar(T, u, d, h);
       return true;
     },
-    distancia: 9.6, distMin: 5, distMax: 15,
+    distancia: 8.6, distMin: 4.5, distMax: 15,
     // Atmósfera común: luz de estudio, brillo, entrada y giro con inercia. La sombra la trae el mesón, pintada.
     ambiente: { suelo: false },
     construir(T, grupo, d, e, h) {
@@ -316,7 +325,8 @@
         const sup = new T.Mesh(new T.PlaneGeometry(B - 2 * en, B - 2 * en), h.material(L[osc ? 'oscuro' : 'claro'], Object.assign({ transparent: true, opacity: Math.min(0.9, L.op + 0.18), depthWrite: false, side: T.DoubleSide }, h.ahorro ? {} : { shininess: 140 })));
         sup.rotation.x = -Math.PI / 2; sup.position.y = yDe(d, c.a) - 0.002; sup.renderOrder = 1; sup.raycast = () => {}; grupo.add(sup);
         const texto = lista(T0.capas)[i] || c.nombre;
-        h.etiqueta(new T.Vector3(B / 2 - 0.05, yDe(d, c.de) + Math.min(0.32, alto * 0.25), B / 2 - 0.05), texto);
+        // Fuera del tanque, a la izquierda: la base común lo deja dentro del lienzo, pegado al borde, lejos del cubo.
+        h.etiqueta(new T.Vector3(-B / 2 - 1.0, yDe(d, c.a) - Math.min(0.32, alto * 0.3), 0), texto);
       });
       // El cubo: su material, y la envoltura turquesa de la parte hundida (V_s).
       const m = CUERPO[d.cuerpo] || CUERPO.madera, a = d.lado * S;
@@ -336,7 +346,8 @@
       grupo.add(u.env, u.envA);
       // Flechas: asta y punta de largo 1, que ubicar estira. Encima de todo (como en el papel): el cubo no las tapa.
       const flecha = (c, r) => {
-        const mat = () => { const x = h.material(c); x.depthTest = false; return x; };
+        // Transparentes de opacidad 1 para dibujarse después de los líquidos (renderOrder 6), sin que ellos las laven.
+        const mat = () => { const x = h.material(c, { transparent: true, opacity: 1 }); x.depthTest = false; x.depthWrite = false; return x; };
         const g = new T.Group(), cuerpo = new T.Mesh(new T.CylinderGeometry(r, r, 1, Math.max(8, h.SEG / 2)), mat()), cono = new T.Mesh(new T.CylinderGeometry(0, r * 2.7, 1, Math.max(8, h.SEG / 2)), mat());
         cuerpo.renderOrder = cono.renderOrder = 6; g.add(cuerpo, cono); grupo.add(g);
         return { g, cuerpo, cono };
