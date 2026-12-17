@@ -23,16 +23,16 @@
   const S3 = Math.sqrt(3);
   // clave: { formula, nombre (del día a día), par: [a, b] del enlace que se mide, estructura, red: cómo se arma, radios }
   const SUSTANCIAS = {
-    NaCl: { formula: 'NaCl', nombre: 'sal de mesa', par: ['Na', 'Cl'], estructura: 'red iónica', red: 'sal', iones: { Na: '+', Cl: '−' }, r: { Na: 0.13, Cl: 0.19 } },
-    MgO: { formula: 'MgO', nombre: 'ladrillo de horno', par: ['Mg', 'O'], estructura: 'red iónica', red: 'sal', iones: { Mg: '2+', O: '2−' }, r: { Mg: 0.12, O: 0.17 } },
-    CaF2: { formula: 'CaF₂', nombre: 'fluorita', par: ['Ca', 'F'], estructura: 'red iónica', red: 'fluorita', iones: { Ca: '2+', F: '−' }, r: { Ca: 0.13, F: 0.13 } },
-    C: { formula: 'C', nombre: 'diamante', par: ['C', 'C'], estructura: 'red covalente', red: 'diamante', r: { C: 0.1 } },
+    NaCl: { formula: 'NaCl', nombre: 'sal de mesa', par: ['Na', 'Cl'], estructura: 'red iónica', red: 'sal', iones: { Na: '+', Cl: '−' }, r: { Na: 0.085, Cl: 0.125 } },
+    MgO: { formula: 'MgO', nombre: 'ladrillo de horno', par: ['Mg', 'O'], estructura: 'red iónica', red: 'sal', iones: { Mg: '2+', O: '2−' }, r: { Mg: 0.08, O: 0.115 } },
+    CaF2: { formula: 'CaF₂', nombre: 'fluorita', par: ['Ca', 'F'], estructura: 'red iónica', red: 'fluorita', iones: { Ca: '2+', F: '−' }, r: { Ca: 0.1, F: 0.09 } },
+    C: { formula: 'C', nombre: 'diamante', par: ['C', 'C'], estructura: 'red covalente', red: 'diamante', r: { C: 0.085 } },
     SiO2: { formula: 'SiO₂', nombre: 'arena', par: ['Si', 'O'], estructura: 'red covalente', red: 'cristobalita', r: { Si: 0.085, O: 0.065 } },
     H2O: { formula: 'H₂O', nombre: 'hielo', par: ['O', 'H'], estructura: 'moléculas', molecula: 'H2O' },
     CO2: { formula: 'CO₂', nombre: 'hielo seco', par: ['C', 'O'], estructura: 'moléculas', molecula: 'CO2' },
     CH4: { formula: 'CH₄', nombre: 'metano', par: ['C', 'H'], estructura: 'moléculas', molecula: 'CH4' },
     Cl2: { formula: 'Cl₂', nombre: 'cloro', par: ['Cl', 'Cl'], estructura: 'moléculas', molecula: 'Cl2' },
-    Al: { formula: 'Al', nombre: 'papel de aluminio', par: ['Al', 'Al'], estructura: 'red metálica', red: 'fcc', r: { Al: 0.15 } },
+    Al: { formula: 'Al', nombre: 'papel de aluminio', par: ['Al', 'Al'], estructura: 'red metálica', red: 'fcc', r: { Al: 0.12 } },
   };
   const CLAVES = Object.keys(SUSTANCIAS);
   const sust = k => { const s = SUSTANCIAS[k]; if (!s) throw new Error(`sustancia desconocida: ${k}`); return s; };
@@ -94,7 +94,7 @@
     return { central: x.central, atomos, enlaces: x.ligandos.map((_, i) => [0, i + 1, lw ? lw.ligandos[i].orden : 1]) };
   }
   function moleculas(s, n) {
-    const f = forma(s.molecula), m = n + 1, paso = n / m, L = 0.28 * paso;   // largo de enlace de dibujo
+    const f = forma(s.molecula), m = n + 1, paso = n / m, L = 0.3 * paso;   // largo de enlace de dibujo
     const atomos = [], enlaces = [], centros = [];
     let q = 0;
     for (let i = 0; i < m; i++) for (let j = 0; j < m; j++) for (let k = 0; k < m; k++) {
@@ -162,9 +162,10 @@
       const max = Math.max(...vec.map(v => v.length));
       atomos.forEach((x, i) => { if (vec[i].length === max && (centro < 0 || lejos(x.p) < lejos(atomos[centro].p) - 1e-9)) centro = i; });
     } else {
-      // En las moléculas, el central (o el primer átomo) de la molécula más cercana al frente del trozo.
+      // En las moléculas, el central (o el primer átomo) de la molécula de abajo, a la izquierda y al frente del trozo.
       let mejor = -1;
-      centros.forEach((c, q) => { if (mejor < 0 || c[0] + c[2] - c[1] > centros[mejor][0] + centros[mejor][2] - centros[mejor][1] + 1e-9) mejor = q; });
+      const fr = c => c[2] - c[0] - c[1];
+      centros.forEach((c, q) => { if (mejor < 0 || fr(c) > fr(centros[mejor]) + 1e-9) mejor = q; });
       centro = atomos.findIndex(x => x.mol === mejor);
     }
     // Cuántos de cada elemento por fórmula: de la fórmula, no de las esferas del trozo (que cortan la red en el borde).
@@ -178,7 +179,7 @@
       enlace: te.porAtomos,                               // iónico, covalente o metálico (por los átomos)
       guia: te.porAtomos === 'covalente' ? te.tipo : te.porAtomos,   // covalente polar o apolar, por la guía de ΔEN
       dEN: te.dEN, iones: s.iones || null,
-      atomos: atomos.map(x => ({ t: x.t, p: x.p, r: s.r ? s.r[x.t] : r6((x.t === 'H' ? 0.26 : 0.36) * 0.28 * n / (n + 1)), mol: x.mol })),
+      atomos: atomos.map(x => ({ t: x.t, p: x.p, r: s.r ? s.r[x.t] : r6((x.t === 'H' ? 0.32 : 0.48) * 0.3 * n / (n + 1)), mol: x.mol })),
       enlaces, vecinos: vec[centro] ? vec[centro].length : 0, centro,
       // ¿El señalado tiene todos sus vecinos dentro del trozo? (el de la esquina de una celda sola, no)
       completo: s.estructura === 'moléculas' || (vec[centro] || []).length === coordDe(s, atomos[centro] && atomos[centro].t), vecinosDe: vec[centro] || [], coordinacion: coord,
@@ -217,10 +218,11 @@
     while (cola.length) { const i = cola.shift(); for (const j of vec[i]) if (dist[j] === Infinity) { dist[j] = dist[i] + 1; cola.push(j); } }
     return { dist, max: Math.max(...dist.filter(Number.isFinite)) };
   }
-  // t de 0 a 100 (%): el frente pasa por el último átomo alcanzable antes del 80 %; después todo queda quieto y aclarado.
+  // t de 0 a 100 (%): el frente pasa por el último átomo alcanzable antes del 30 %; después todo queda quieto y encendido
+  // (la app hace durar cada pasada al menos 12 s: la luz corre unos 3,6 s y lo encendido se ve el resto).
   // Por átomo: alcanzado (0 o 1) y frente (1 justo cuando llega la luz, baja a 0 en un enlace).
   function luz(x, t) {
-    const r = recorrido(x), f = Math.max(0, Math.min(1, (t || 0) / 80)) * (r.max + 1.5);
+    const r = recorrido(x), f = Math.max(0, Math.min(1, (t || 0) / 30)) * (r.max + 1.5);
     const atomos = r.dist.map(d => (d <= f ? { alcanzado: 1, frente: Math.max(0, 1 - (f - d)) } : { alcanzado: 0, frente: 0 }));
     const alcanzados = atomos.filter(a => a.alcanzado).length;
     return { atomos, alcanzados, alcanzables: r.dist.filter(Number.isFinite).length, total: x.atomos.length, todo: alcanzados === x.atomos.length };

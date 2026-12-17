@@ -8,8 +8,9 @@
  * par compartido (covalente), líneas finas entre iones vecinos que se atraen (iónico) y, en el metal, solo los vecinos
  * del átomo señalado, con los electrones que se mueven entre todos (c-f, el color de los electrones en la unidad).
  * La luz (datos.luz, del motor) recorre los enlaces desde el átomo señalado: en una red llega a todo el trozo; en un
- * sólido de moléculas no sale de su molécula. La luz solo aclara y agranda un poco el átomo al que llega: no cambia
- * qué se ve ni cuántos hay. Girar no cambia nada.
+ * sólido de moléculas no sale de su molécula. Lo que la luz no alcanzó se ve apagado, hacia el fondo; al llegarle,
+ * el átomo toma su color de elemento y late una vez (crece 30 % y se aclara). No cambia qué se ve ni cuántos hay.
+ * Girar no cambia nada.
  *
  * datos = {
  *   clave, formula, nombre, muestra,          // muestra: 'sal' | 'ladrillo' | 'octaedro' | 'gema' | 'cuarzo' | 'hielo' |
@@ -19,7 +20,8 @@
  *   centro, vecinosDe: [i],                   // el átomo señalado y sus vecinos
  *   luz:     [{ alcanzado, frente }] | null,  // uno por átomo (nucleo/enlace3d.js, luz)
  *   electrones: [[x, y, z]] | null,           // mar de electrones (red metálica)
- *   rotulos: [{ texto, en?: i, donde?: 'arriba' | 'muestra', color? }],
+ *   rotulos: [{ texto, en?: i, lado?: 'der' | 'izq', donde?: 'arriba' | 'muestra', color? }],   // lado: el rótulo va
+ *                                             //   afuera del trozo, a ese costado, con una línea guía hasta su átomo
  *   vista, alt,
  * }
  *
@@ -56,7 +58,7 @@
   const NOMBRE = t => (El && El.COLORES && El.COLORES[t] ? El.COLORES[t].nombre : t);
   const reducido = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Vida: cuánto crece y se aclara el átomo justo cuando le llega la luz, y cuánto queda aclarado después.
-  const LATE = 0.28, BRILLA = 0.5, QUEDA = 0.18, EMISIVO = 0.15;
+  const LATE = 0.3, BRILLA = 0.35, APAGA = 0.5, EMISIVO = 0.15;
 
   // Segmentos de las esferas según cuántas hay: las caras totales no pasan de TOPE.
   const TOPE = 14000;
@@ -90,9 +92,9 @@
 
   // ---------- El mundo: vitrina, pedestal y muestra (tonos de la cáscara, sin color de variable ni de elemento) ----------
   const MUNDO = {
-    claro: { madera: '#7a5240', veta: '#5c3b2d', luz: '#8f6650', pano: '#3f3550', vidrio: '#eef3f7', blanco: '#f4f1ec', crema: '#e8dccb',
+    claro: { fondo: '#efe6de', madera: '#7a5240', veta: '#5c3b2d', luz: '#8f6650', pano: '#3f3550', vidrio: '#eef3f7', blanco: '#f4f1ec', crema: '#e8dccb',
       metal: '#c9c6cf', palito: '#6f6680', linea: '#5b4d68', cono: '#fff6e0', arista: '#5b4d68' },
-    oscuro: { madera: '#9a7462', veta: '#7c5a4b', luz: '#b08a76', pano: '#4a3f5c', vidrio: '#d8dee6', blanco: '#e6e2dc', crema: '#d6c8b4',
+    oscuro: { fondo: '#2c2238', madera: '#9a7462', veta: '#7c5a4b', luz: '#b08a76', pano: '#4a3f5c', vidrio: '#d8dee6', blanco: '#e6e2dc', crema: '#d6c8b4',
       metal: '#b8b4c2', palito: '#bdb3cc', linea: '#cfc5dc', cono: '#fff2d6', arista: '#d8cfe4' },
   };
   const lienzo = (w, h, pinta) => { const c = document.createElement('canvas'); c.width = w; c.height = h; pinta(c.getContext('2d'), w, h); return c; };
@@ -184,14 +186,14 @@
   }
 
   // ---------- En vivo ----------
-  const forma = d => JSON.stringify([d.clave, d.n, d.muestra, d.atomos.length, d.enlaces.length, d.uniones, !!d.electrones, (d.rotulos || []).map(r => [r.texto, r.en, r.donde, r.color])]);
+  const forma = d => JSON.stringify([d.clave, d.n, d.muestra, d.atomos.length, d.enlaces.length, d.uniones, !!d.electrones, (d.rotulos || []).map(r => [r.texto, r.en, r.lado, r.donde, r.color])]);
   const SPEC = {
     plano: d => dibujar(d),
     vista: d => vistaDe(d),
     clave: d => JSON.stringify([d.clave, d.n, d.vista || null]),
     forma,
     ambiente: { suelo: false },          // el pedestal trae su propia sombra
-    distancia: 9.6, distMin: 4.5, distMax: 15,
+    distancia: 9, distMin: 4.5, distMax: 15,
     tocar: o => {
       const u = o && o.userData;
       if (!u) return '';
@@ -209,7 +211,7 @@
           const L = d.luz ? d.luz[i] : { alcanzado: 0, frente: 0 }, late = extras ? L.frente : 0;
           p.set(...aEscena(d, d.atomos[i].p)); s.setScalar(radio(d, d.atomos[i]) * (1 + LATE * late)); m4.compose(p, q, s);
           im.setMatrixAt(k, m4);
-          c.copy(u.colores[el]); if (L.alcanzado) c.lerp(u.blanco, QUEDA + BRILLA * late);
+          c.copy(u.colores[el]); if (L.alcanzado) c.lerp(u.blanco, BRILLA * late); else c.lerp(u.fondo, APAGA);
           im.setColorAt(k, c);
         });
         im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true;
@@ -218,7 +220,7 @@
         u.pares.forEach(([i, j], k) => {
           const a = d.luz ? d.luz[i] : null, b = d.luz ? d.luz[j] : null;
           c.copy(u.colorUnion);
-          if (a && b && a.alcanzado && b.alcanzado) c.lerp(u.luzUnion, 0.55 + (extras ? 0.45 * Math.max(a.frente, b.frente) : 0));
+          if (!(a && b && a.alcanzado && b.alcanzado)) c.lerp(u.fondo, APAGA);
           u.uniones.setColorAt(k, c);
         });
         if (u.uniones.instanceColor) u.uniones.instanceColor.needsUpdate = true;
@@ -269,7 +271,7 @@
       // Uniones: palitos (par compartido), líneas finas entre iones (atracción, sin par) o los vecinos del señalado (metal).
       const pares = d.uniones === 'vecinos' ? d.vecinosDe.map(j => [d.centro, j]) : d.enlaces.map(([i, j]) => [i, j]);
       u.pares = pares;
-      u.colorUnion = new T.Color(d.uniones === 'palitos' ? M.palito : M.linea); u.luzUnion = new T.Color(M.cono);
+      u.colorUnion = new T.Color(d.uniones === 'palitos' ? M.palito : M.linea); u.fondo = new T.Color(M.fondo);
       if (pares.length) {
         const r = d.uniones === 'palitos' ? 0.045 * Math.min(1, 1.6 / d.n) : 0.014;
         const geo = new T.CylinderGeometry(r, r, 1, d.uniones === 'palitos' ? 8 : 5, 1, true);
@@ -295,9 +297,16 @@
       // al costado de la muestra.
       for (const r of d.rotulos || []) {
         let pos;
-        if (r.donde === 'arriba') pos = new T.Vector3(0, YT + LADO / 2 + 0.28, 0);
+        if (r.donde === 'arriba') pos = new T.Vector3(0, YT + LADO / 2 + 0.55, 0);
         else if (r.donde === 'muestra') pos = new T.Vector3(0, YP - 0.3, 1.0);
-        else { const a = d.atomos[r.en], P = aEscena(d, a.p); pos = new T.Vector3(P[0], P[1] + radio(d, a) + 0.2, P[2]); }
+        else if (r.lado) {
+          // Afuera del trozo, al costado, con una línea guía fina hasta el átomo: el rótulo no tapa la red.
+          const a = d.atomos[r.en], P = new T.Vector3(...aEscena(d, a.p)), x = (r.lado === 'izq' ? -1 : 1) * (LADO / 2 + 0.75);
+          pos = new T.Vector3(x, P.y, P.z);
+          const fin = P.clone().add(pos.clone().sub(P).setLength(radio(d, a) + 0.04)), gl = new T.BufferGeometry();
+          gl.setAttribute('position', new T.Float32BufferAttribute([...fin.toArray(), x - Math.sign(x) * 0.25, P.y, P.z], 3));
+          grupo.add(new T.LineSegments(gl, new T.LineBasicMaterial({ color: new T.Color(M.arista), transparent: true, opacity: 0.8 })));
+        } else { const a = d.atomos[r.en], P = aEscena(d, a.p); pos = new T.Vector3(P[0], P[1] + radio(d, a) + 0.2, P[2]); }
         const el = h.etiqueta(pos, r.texto, r.color ? { color: r.color } : undefined);
         if (el && el.style && r.serif && Kit.trazo) el.style.fontFamily = Kit.trazo.SERIF;
       }

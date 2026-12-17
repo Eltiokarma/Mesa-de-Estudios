@@ -40,7 +40,7 @@ test('presupuesto: las esferas no pasan de 14 000 caras en ningún caso', () => 
   }
 });
 
-test('en vivo: una malla por elemento, la luz aclara y agranda sin rearmar, a lo sumo 60 mallas y 20 000 caras', () => {
+test('en vivo: una malla por elemento, la luz enciende y hace latir sin rearmar, a lo sumo 60 mallas y 20 000 caras', () => {
   const fs = require('fs'), vm = require('vm'), path = require('path');
   const T = vm.runInNewContext(`${fs.readFileSync(path.join(__dirname, '../../../app/vendor/three/three-mesa.min.js'), 'utf8')};THREE`, {});
   const lienzo = () => ({ width: 0, height: 0, getContext: () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : (k.startsWith('create') ? () => ({ addColorStop() {} }) : () => {})), set: (o, k, v) => { o[k] = v; return true; } }) });
@@ -60,23 +60,24 @@ test('en vivo: una malla por elemento, la luz aclara y agranda sin rearmar, a lo
       assert.ok(mallas <= 60, `${s} ${n}: ${mallas} mallas`);
       assert.ok(caras <= 20000, `${s} ${n}: ${caras} caras`);
     }
-    // La luz: el átomo señalado empieza aclarado; un átomo lejano se aclara y crece cuando le llega el frente.
+    // La luz: un átomo lejano empieza apagado (hacia el fondo), late cuando le llega el frente y queda con su color.
     const h = hDe(false), g = new T.Group(), d0 = datos({ s: 'C', t: 0 });
     P.spec.construir(T, g, d0, {}, h);
     const im = g.userData.solido.atomos.C, ids = g.userData.solido.ids.C;
     const escala = k => { const m = new T.Matrix4(), s = new T.Vector3(); im.getMatrixAt(k, m); m.decompose(new T.Vector3(), new T.Quaternion(), s); return s.x; };
-    const luz = k => { const c = new T.Color(); im.getColorAt(k, c); return c.getHSL({}).l; };
+    const luz = k => { const c = new T.Color(); im.getColorAt(k, c); return c.getHex(); };
     const r = X.recorrido(X.sustancia('C', 1)), lejos = ids.findIndex(i => r.dist[i] === r.max);
     const l0 = luz(lejos), e0 = escala(lejos);
     let tFrente = null;
     for (let t = 0; t <= 100; t += 5) if (X.luz(X.sustancia('C', 1), t).atomos[ids[lejos]].frente > 0.7) { tFrente = t; break; }
     assert.ok(tFrente !== null);
     assert.ok(P.spec.mover(T, g, datos({ s: 'C', t: tFrente }), {}, h));
-    assert.ok(luz(lejos) > l0 + 0.1, 'se aclara');
+    assert.notStrictEqual(luz(lejos), l0, 'se enciende');
     assert.ok(escala(lejos) > e0 * 1.15, 'y crece al llegar la luz');
     P.spec.mover(T, g, datos({ s: 'C', t: 100 }), {}, h);
     assert.ok(Math.abs(escala(lejos) - e0) < 1e-6, 'y vuelve a su tamaño');
-    // En ahorro, la luz aclara pero no agranda.
+    assert.strictEqual(luz(lejos), new T.Color(require('../../elementos.js').color('C', 'claro')).getHex(), 'con su color de elemento');
+    // En ahorro, la luz enciende pero no agranda.
     const ha = hDe(true), ga = new T.Group();
     P.spec.construir(T, ga, d0, {}, ha);
     P.spec.mover(T, ga, datos({ s: 'C', t: tFrente }), {}, ha);

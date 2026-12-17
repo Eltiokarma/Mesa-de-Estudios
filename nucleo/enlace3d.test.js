@@ -132,7 +132,8 @@ test('la luz recorre toda la red y no sale de su molécula', () => {
     // nunca retrocede
     let antes = 0;
     for (let t = 0; t <= 100; t += 5) { const a = X.luz(s, t).alcanzados; assert.ok(a >= antes); antes = a; }
-    // al 80 % ya llegó a todo lo que puede
-    assert.strictEqual(X.luz(s, 80).alcanzados, fin.alcanzados);
+    // al 30 % ya llegó a todo lo que puede, y el frente ya pasó
+    assert.strictEqual(X.luz(s, 30).alcanzados, fin.alcanzados);
+    assert.ok(X.luz(s, 30).atomos.every(a => a.frente === 0));
   }
 });
