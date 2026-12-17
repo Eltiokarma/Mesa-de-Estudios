@@ -952,7 +952,9 @@
       "archivo": "/contenido/teoria/fisica/electrostatica.js",
       "requiere": [
        "/nucleo/kit/piezas/fis-electro.js",
-       "/nucleo/kit/piezas/fis-circuito.js"
+       "/nucleo/kit/piezas/fis-circuito.js",
+       "/plantillas/electrostatica/motor.js",
+       "/nucleo/kit/piezas/fis-cargas-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -963,7 +965,7 @@
        "serie-paralelo": "Condensadores en serie y paralelo",
        "energia-condensador": "Energía de un condensador"
       },
-      "terminos": 49
+      "terminos": 50
      }
     },
     {
@@ -1070,7 +1072,7 @@
        "orbita": "Carga que gira en el campo",
        "fuerza-cable": "Fuerza sobre un cable"
       },
-      "terminos": 49
+      "terminos": 50
      }
     },
     {
