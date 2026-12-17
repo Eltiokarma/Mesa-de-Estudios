@@ -36,10 +36,13 @@
  *   Duda que resuelve: «¿cuántos cortes son: tantos como trozos o uno menos?».
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
-  if (typeof module === 'object' && module.exports) module.exports = def;
+  const nodo = typeof module === 'object' && module.exports;
+  // El motor de cortes y pesadas (plantillas/cortes-pesadas/motor.js) calcula la mesa «La sierra y la balanza» (Mesa 5).
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/cortes-pesadas/motor.js'))
+    : fabrica(root.Kit, root.MotorCortes);
+  if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, MC) {
   'use strict';
   const PZ = 'rm-pesadas';
   const f0 = v => Kit.formatear(v, 0);
@@ -2069,8 +2072,107 @@
     { termino: 'tercio', def: 'Cada una de las tres partes iguales en que se divide algo.',
       formas: ['tercio', 'tercios'], simple: 'Una de tres partes iguales.',
       ejemplos: ['Un tercio de 12 es 4.', 'Tres tercios hacen el entero.', 'Si 30 canicas se reparten en tercios, son grupos de 10.'] },
+    { termino: 'estaca', def: 'Palo clavado en el suelo para sostener una cerca o marcar un punto.',
+      formas: ['estaca', 'estacas'], simple: 'Un palo clavado en el suelo.',
+      ejemplos: ['Una carpa se sujeta con estacas.', 'Entre dos estacas se tiende una cuerda.', 'En la chacra, las estacas marcan el borde del terreno.'] },
   ];
   const IDEAS = [cortes, apilar, sustituir, pesasDos, sacarUna, minimoPes];
+
+  // ====================================================================================================================
+  // ---------- Laboratorio: «La sierra y la balanza» (Mesa 5, 17 dic 2026) ----------
+  // Una mesa de trabajo en 3D (rm-balanza-3d) con cinco situaciones: la varilla que se corta, el aro que se corta, las
+  // estacas en línea y en cerco, la moneda falsa en una balanza de dos platillos y el saco con las pesas de 1, 3 y 9 kg.
+  // Todo avanza solo (t, en segundos: el trabajo dura 10 s y queda terminado 2 s); la sierra, la tijera y el mazo se
+  // arrastran. Lo calcula el motor de cortes y pesadas (escenaMesa, inclinacion, tDeAvance); la pieza dibuja.
+  // Las demás mesas son los juegos de las seis ideas con el id de la idea (laboratorioJuegos), como antes de esta mesa:
+  // los casos guardados y los retos logrados en ellas no se pierden.
+  const MED = { varilla: 3.6, aro: 1.2, aroZ: 0.15, linea: 3.4, ronda: 0.95 };   // las de rm-balanza-3d (su MEDIDAS)
+  const CASOS = { varilla: 'varilla', aro: 'aro', estacas: 'estacas', falsa: 'falsa', pesas: 'pesas' };
+  const escMesa = v => MC.escenaMesa({ caso: CASOS[v.s], n: v.n, t: v.t });
+  const terminado = (v, e) => (e = e || escMesa(v), e.caso === 'falsa' ? e.fase === 'fin' : e.caso === 'pesas' ? e.puestas === e.orden.length
+    : e.caso === 'estacas' ? e.abierta.plantadas === e.abierta.total : e.hechos === e.cortesTotal);
+  const POT3 = ['1', '3', '3²', '3³', '3⁴'];
+  function altMesa(e) {
+    if (e.caso === 'varilla') return `Una varilla marcada en ${e.n} tramos iguales: la sierra lleva ${e.hechos} de ${e.cortesTotal} ${e.cortesTotal === 1 ? 'corte' : 'cortes'} y hay ${e.piezas} ${e.piezas === 1 ? 'trozo' : 'trozos'}.`;
+    if (e.caso === 'aro') return `Un aro marcado en ${e.n} tramos iguales: la tijera lleva ${e.hechos} de ${e.cortesTotal} cortes; ${e.entera ? 'el aro sigue entero' : `hay ${e.piezas} ${e.piezas === 1 ? 'trozo, el aro abierto' : 'trozos'}`}.`;
+    if (e.caso === 'estacas') return `Dos cercas de ${e.n} tramos: la línea lleva ${e.abierta.plantadas} de ${e.abierta.total} estacas y el cerco cerrado ${e.cerrada.plantadas} de ${e.cerrada.total}.`;
+    if (e.caso === 'falsa') return e.fase === 'fin' ? `Entre ${e.n} monedas, la balanza encontró la más liviana, la n.º ${e.encontrada}, en ${e.pesadasTotal} pesadas.`
+      : `Pesada ${e.pesada + 1} de ${e.pesadasTotal} con ${e.n} monedas: ${e.izquierda.length} en cada platillo y ${e.fuera.length} afuera; ${e.grados === 0 ? 'la balanza queda pareja' : `baja la ${e.grados > 0 ? 'izquierda' : 'derecha'}`}; siguen ${e.sospechosas.length} sospechosas.`;
+    return `Un saco de ${e.n} kg en el platillo izquierdo${e.enJunto.length ? ` con las pesas ${e.enJunto.join(' y ')} kg` : ''}; al frente, ${e.enOtro.length ? `las pesas ${e.enOtro.join(', ')} kg` : 'nada'}: ${e.izquierdo} kg contra ${e.derecho} kg.`;
+  }
+  function lecturaMesa(v) {
+    const e = escMesa(v);
+    if (e.caso === 'varilla') return [C, ` = ${e.hechos} de ${e.cortesTotal} ${e.cortesTotal === 1 ? 'corte' : 'cortes'} · ${e.piezas} ${e.piezas === 1 ? 'trozo' : 'trozos'}`, terminado(v, e) ? ' · trozos = cortes + 1' : ''];
+    if (e.caso === 'aro') return [C, ` = ${e.hechos} de ${e.cortesTotal} ${e.cortesTotal === 1 ? 'corte' : 'cortes'} · ${e.entera ? 'aro entero' : `${e.piezas} ${e.piezas === 1 ? 'trozo' : 'trozos'}`}`, terminado(v, e) ? ' · en el aro, cortes = trozos' : ''];
+    if (e.caso === 'estacas') return [`${e.n} tramos · `, F(`línea ${e.abierta.plantadas} de ${e.abierta.total}`), ' · ', F(`cerco ${e.cerrada.plantadas} de ${e.cerrada.total}`)];
+    if (e.caso === 'falsa') {
+      if (e.fase === 'fin') { const k = e.pesadasTotal; return [NN, ` = ${e.n} · `, K, ` = ${k} ${k === 1 ? 'pesada' : 'pesadas'}: `, k > 1 ? `${POT3[k - 1]} < ${e.n} ≤ ${POT3[k]}` : `${e.n} ≤ 3`]; }
+      return [NN, ` = ${e.n} · pesada ${e.pesada + 1} de ${e.pesadasTotal} · sospechosas: ${e.sospechosas.length}`];
+    }
+    if (!e.posible && terminado(v, e)) return [O(`${e.n} kg`), ' no alcanza: ', I('1 + 3 + 9 = 13 kg')];
+    const junto = e.enJunto.length ? [' + ', I(e.enJunto.join(' + '))] : [];
+    const otro = e.enOtro.length ? I(`${e.enOtro.join(' + ')} kg`) : '0 kg';
+    return [O(`saco ${e.n} kg`), ...junto, e.grados === 0 ? ' = ' : e.grados > 0 ? ' > ' : ' < ', otro, ' al frente'];
+  }
+  // Arrastre de la herramienta: el dedo sobre el banco dice hasta qué corte o estaca llegó; el motor da el t de ese avance.
+  function moverHerramienta(p, v) {
+    const n = v.n, e = escMesa(v);
+    if (v.s === 'varilla') {
+      const fr = (p.x + MED.varilla / 2) / MED.varilla, k = Math.max(0, Math.min(n - 1, Math.floor(fr * n + 0.3)));
+      return { t: MC.tDeAvance({ hechos: k, total: n - 1 }) };
+    }
+    if (v.s === 'aro') {
+      let a = Math.atan2(-(p.z - MED.aroZ), p.x) / (2 * Math.PI); if (a < 0) a += 1;
+      const k = a < 0.025 ? (e.hechos >= n - 1 ? n : 0) : Math.min(n, Math.floor(a * n) + 1);
+      return { t: MC.tDeAvance({ hechos: k, total: n }) };
+    }
+    if (v.s === 'estacas') {
+      const fr = (p.x + MED.linea / 2) / MED.linea, k = fr < -0.05 ? 0 : Math.max(0, Math.min(n + 1, Math.floor(fr * n + 0.3) + 1));
+      return { t: MC.tDeAvance({ hechos: k, total: n + 1 }) };
+    }
+    return {};
+  }
+  const mesaSierra = {
+    id: 'sierra-y-balanza', titulo: 'La sierra y la balanza', pieza: 'rm-balanza-3d',
+    consigna: 'Elige una situación y cambia la cantidad. Gira la mesa y arrastra la sierra, la tijera o el mazo. Todo avanza solo.',
+    controles: [
+      { id: 's', etiqueta: 'Situación', inicio: 'falsa', opciones: [
+        { valor: 'falsa', texto: 'Moneda falsa' }, { valor: 'pesas', texto: 'Pesas' }, { valor: 'varilla', texto: 'Varilla' },
+        { valor: 'aro', texto: 'Aro' }, { valor: 'estacas', texto: 'Estacas' }] },
+      { id: 'n', etiqueta: 'Cantidad (monedas, kg o tramos)', min: 2, max: 27, paso: 1, inicio: 9, decimales: 0 },
+      { id: 't', etiqueta: 't', min: 0, max: 12, paso: 0.1, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 1, modo: 'repite' } },
+    ],
+    arrastres3d: [{ id: 'herramienta', etiqueta: 'La sierra, la tijera o el mazo', mover: moverHerramienta }],
+    dibujo: v => { const e = escMesa(v); return { pieza: 'rm-balanza-3d', datos: Object.assign(e, { alt: altMesa(e), medidas: MED }), estado: {} }; },
+    lectura: lecturaMesa,
+    invitaciones: [
+      { texto: 'Parte la varilla en 8 trozos y deja que la sierra termine.',
+        logrado: v => v.s === 'varilla' && v.n === 8 && terminado(v),
+        bien: 'La sierra hizo 7 cortes: el último corte ya suelta los dos últimos trozos.',
+        pista: 'Elige «Varilla», pon la cantidad en 8 y deja correr el tiempo.' },
+      { texto: 'Con el aro, haz un solo corte y mira cuántos trozos hay.',
+        logrado: v => v.s === 'aro' && escMesa(v).hechos === 1,
+        bien: 'Sigue en un trozo: el primer corte solo abre el aro.',
+        pista: 'Pausa apenas la tijera corte una vez, o arrástrala un poco.' },
+      { texto: 'Guarda la varilla y el aro con la misma cantidad, ya cortados, y compara los cortes.',
+        logrado: (v, guardados) => guardados.some(p => p.s === 'varilla' && terminado(p) && guardados.some(q => q.s === 'aro' && q.n === p.n && terminado(q))),
+        bien: 'El aro pide un corte más: en el aro, tantos cortes como trozos.',
+        pista: 'Guarda la varilla terminada; cambia a «Aro» sin tocar la cantidad y guarda otra vez.',
+        testigo: [{ s: 'varilla', n: 6, t: 12 }, { s: 'aro', n: 6, t: 12 }] },
+      { texto: 'Haz que el cerco lleve 12 estacas y mira cuántas lleva la línea.',
+        logrado: v => v.s === 'estacas' && v.n === 12 && terminado(v),
+        bien: 'La línea lleva 13: el cerco cerrado no necesita la estaca del final.',
+        pista: 'En «Estacas», la cantidad son los tramos: el cerco lleva una estaca por tramo.' },
+      { texto: 'Busca cuántas monedas, como máximo, resuelve la balanza en 2 pesadas.',
+        logrado: v => v.s === 'falsa' && v.n === 9 && terminado(v),
+        bien: 'Nueve: cada pesada deja un tercio, 9 → 3 → 1. Con 10 hacen falta 3.',
+        pista: 'Prueba 9 y 10 monedas y deja que la balanza termine.' },
+      { texto: 'Equilibra un saco de 5 kg con las pesas de 1, 3 y 9 kg.',
+        logrado: v => v.s === 'pesas' && v.n === 5 && terminado(v) && escMesa(v).grados === 0,
+        bien: '9 kg al frente y 3 + 1 junto al saco: 5 + 4 = 9.',
+        pista: 'Elige «Pesas», cantidad 5, y deja que las pesas lleguen a su platillo.' },
+    ],
+  };
 
   // ====================================================================================================================
   return {
@@ -2078,7 +2180,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-pesadas.js'],
+    requiere: ['/nucleo/kit/piezas/rm-pesadas.js', '/plantillas/cortes-pesadas/motor.js', '/nucleo/kit/piezas/rm-balanza-3d.js'],
     // Tabla de letras (molde §0.4): cada letra con un solo significado en la unidad.
     letras: {
       L: 'el largo de la soga o del aro',
@@ -2093,6 +2195,9 @@
       k: 'cuántas pesadas se hacen',
     },
     glosario: GLOSARIO,
+    laboratorio: [mesaSierra],
+    laboratorioIdeas: { 'sierra-y-balanza': ['cortes', 'pesas-en-dos-platillos', 'minimo-de-pesadas'] },
+    laboratorioJuegos: 'id-de-idea',
     historia: {
       texto: 'En 1612, Claude-Gaspard Bachet publicó en Francia un libro de problemas para entretenerse con números. Uno de ellos pregunta cuál es el menor número de pesas que basta para pesar en una balanza cualquier cantidad entera de libras. La clave está en contar qué hace cada pesa: puede sumar, restar o quedarse afuera.',
       pregunta: '¿Qué hace cada corte y cada pesada?',
