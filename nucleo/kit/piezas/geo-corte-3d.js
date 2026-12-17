@@ -320,19 +320,37 @@
     const antes = mismo ? est.sec : null;
     est.solido = d.solido; est.sec = { nombre: s.nombre, lados: s.lados };
     const actual = mismo && !quieto && est.a !== undefined ? est.a : abrir, cerrar = abrir === 0;
+    // El encuadre (inclinación y distancia de la cámara) acompaña a la plantilla: al abrir, la cámara se aleja un poco
+    // antes que el papel (no se corta); al cerrar, se acerca después. El giro es el del alumno. «Vista inicial» vuelve al
+    // encuadre nuevo. Sin animación (movimiento reducido, ahorro), salta al final.
+    const enc = h.encuadre, marcoAbierto = abrir > 0, meta = { inc: vistaDe(d).inclinacion, dist: SPEC.distancia(d) };
+    const cambiaMarco = enc && mismo && est.marcoAbierto !== undefined && est.marcoAbierto !== marcoAbierto;
+    est.marcoAbierto = marcoAbierto;
+    if (cambiaMarco) enc.partida(vistaDe(d), meta.dist);
     if (actual !== abrir) {
       plegar(vivos, actual, false, true);
       if (!(est.corre && est.meta === abrir)) {
         const A = Kit.ambiente3d;
         if (est.corre) est.corre.parar();
         est.meta = abrir;
+        const cam = enc && (cambiaMarco || est.cam) ? { de: enc.leer(), a: meta, abre: abrir > actual } : null;
+        est.cam = cam;
         est.corre = A.transicion({ a: actual }, { a: abrir }, A.DUR.paso * Math.max(0.4, Math.abs(abrir - actual)), 'trasladar',
-          x => { const v = est.grupo && est.grupo.userData.vivos; est.a = x.a; if (!v || v.soltado) return; plegar(v, x.a, false, true); v.h.pedir(); },
-          () => { const v = est.grupo && est.grupo.userData.vivos; est.corre = null; est.a = est.meta; if (!v || v.soltado) return; plegar(v, est.meta, est.meta === 0); if (est.meta === 0) destello(v); v.h.pedir(); });
+          x => {
+            const v = est.grupo && est.grupo.userData.vivos; est.a = x.a; if (!v || v.soltado) return;
+            plegar(v, x.a, false, true);
+            if (cam) { const k = Math.min(1, Math.abs(x.a - actual) / Math.abs(abrir - actual)), kc = cam.abre ? 1 - (1 - k) * (1 - k) : k * k;
+              enc.fijar({ inc: cam.de.inc + (cam.a.inc - cam.de.inc) * kc, dist: cam.de.dist + (cam.a.dist - cam.de.dist) * kc }); }
+            v.h.pedir();
+          },
+          () => { const v = est.grupo && est.grupo.userData.vivos; est.corre = null; est.cam = null; est.a = est.meta; if (!v || v.soltado) return;
+            if (cam) enc.fijar({ inc: cam.a.inc, dist: cam.a.dist });
+            plegar(v, est.meta, est.meta === 0); if (est.meta === 0) destello(v); v.h.pedir(); });
       }
     } else {
-      if (est.corre) { est.corre.parar(); est.corre = null; }
+      if (est.corre) { est.corre.parar(); est.corre = null; est.cam = null; }
       est.a = abrir;
+      if (cambiaMarco) enc.fijar({ inc: meta.inc, dist: meta.dist });
       plegar(vivos, abrir, cerrar);
       if (antes && vivos.sec && (antes.nombre !== s.nombre || antes.lados !== s.lados)) destello(vivos);
     }
@@ -393,8 +411,9 @@
     vista: d => vistaDe(d),
     // Atmósfera común (nucleo/kit/ambiente3d.js) sin la mancha del suelo: la maqueta trae su mesa y su sombra.
     ambiente: { suelo: false },
-    // Otro sólido, o pasar de armado a plantilla: vuelve a la vista y al encuadre de partida.
-    clave: d => JSON.stringify([d.caja || d.solido, abiertoDe(d) > 0, d.vista || null]),
+    // Otro sólido: vuelve a la vista y al encuadre de partida
+    // (abrir o cerrar la plantilla no cambia la clave: el encuadre lo acompaña la pieza, sin saltos)
+    clave: d => JSON.stringify([d.caja || d.solido, d.vista || null]),
     // Abierta, la plantilla ocupa más que el sólido: la cámara se aleja según lo que mide (el más ancho, el tronco).
     distancia: d => (!esSolido(d) ? 8 : abiertoDe(d) > 0 ? Math.max(10, 3.6 * radioPlantilla(d.solido)) : Math.max(8.6, 3.8 * Math.hypot(...reglaEn(P.solido(d.solido))))), distMin: 4, distMax: 20,
     construir(T, grupo, d, e, h) {

@@ -25,7 +25,8 @@
  *   op = { alTocar?(objeto) }
  *   h  = { SEG, ahorro, oscuro, varCss(n, porDefecto), material(color, extra), barra(de, a, r, color), flecha(de, a, r, color),
  *          etiqueta(pos, texto, { color?, letra? }) → el rótulo; h.moverEtiqueta(el, pos, texto?) lo mueve en mover,
- *          pedir() → pide un cuadro: para la transición propia de una pieza (geo-esquinas-3d anima cada corte) }
+ *          pedir() → pide un cuadro: para la transición propia de una pieza (geo-esquinas-3d anima cada corte),
+ *          encuadre: { leer(), fijar({ giro?, inc?, dist? }), partida(vista, distancia) } para un encuadre que acompaña una animación }
  *        etiqueta: un rótulo HTML que sigue a un punto de la escena (Vector3 en coordenadas del grupo). Es texto real, legible
  *        y del color de su variable (regla 4): color 'c-o' le pone la clase «var c-o» de la app; letra: true, en cursiva.
  *
@@ -177,7 +178,14 @@
       return el;
     };
     const moverEtiqueta = (el, pos, texto) => { const e = etiquetas.find(x => x.el === el); if (!e) return; e.pos.copy(pos); if (texto !== undefined && el.textContent !== texto) el.textContent = texto; };
-    const h = { SEG, ahorro: ah, oscuro, varCss, material, barra, flecha, etiqueta, moverEtiqueta, pedir };
+    // La cámara, para la pieza que mueve su encuadre con lo que anima (geo-corte-3d: la plantilla que se abre): leer y
+    // fijar giro, inc y dist; partida cambia la vista y la distancia a las que vuelve «Vista inicial».
+    const encuadre = {
+      leer: () => ({ giro, inc, dist }),
+      fijar: v => { if (v.giro !== undefined) giro = v.giro; if (v.inc !== undefined) inc = v.inc; if (v.dist !== undefined) dist = Math.max(DMIN, Math.min(DMAX, v.dist)); pedir(); },
+      partida: (v, d0) => { if (v) vista = { giro: v.giro, inclinacion: v.inclinacion }; if (d0 !== undefined) { D0 = d0; DMIN = spec.distMin || D0 * 0.5; DMAX = spec.distMax || D0 * 1.7; } },
+    };
+    const h = { SEG, ahorro: ah, oscuro, varCss, material, barra, flecha, etiqueta, moverEtiqueta, pedir, encuadre };
     function limpiar() {
       escena.remove(grupo);
       grupo.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
