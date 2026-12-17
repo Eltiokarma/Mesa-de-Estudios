@@ -1,95 +1,379 @@
 /*
- * Pieza «geo-corte-3d» (15 nov 2026, docs/dos-entradas.md): un prisma rectangular (cubo u ortoedro) cortado por un plano,
- * que se gira con el dedo. Segunda pieza viva del kit, sobre la base común nucleo/kit/vivo3d.js.
+ * Pieza «geo-corte-3d» (15 nov 2026, docs/dos-entradas.md): un prisma o una pirámide cortados por un plano, que se giran
+ * con el dedo. Segunda pieza viva del kit, sobre la base común nucleo/kit/vivo3d.js.
  *
- * Afirmación de la figura: la sección es el polígono donde el plano corta la caja; sus vértices, su nombre y su área los
- * calcula nucleo/geometria3d.js (seccion, con pruebas), no la pieza (regla 1). Girar la figura no cambia el corte.
+ * Dos formas de datos:
+ *   1. La caja de siempre (cubo u ortoedro): la sección la calcula nucleo/geometria3d.js (seccion).
+ *   2. Mesa 3.0 (17 dic 2026): un sólido del catálogo de nucleo/prismas3d.js (prismas de base triangular, cuadrada y
+ *      hexagonal, el oblicuo, pirámides y el tronco). Su sección, sus medidas y su plantilla las calcula ese motor.
+ * La pieza no calcula nada (regla 1). Girar la figura no cambia el corte.
  *
  * datos = {
- *   caja:   { a, b, c },                     // lados en x, y, z (caja centrada en el origen)
- *   normal: [x, y, z],                       // normal del plano (no hace falta que sea unitaria)
- *   d:      número,                          // el plano es n·p = d, con n unitaria
- *   vista:  { giro, inclinacion },           // opcional; sin ella, 30° y 20°
- *   alt,
+ *   caja:   { a, b, c }      // forma 1: lados en x, y, z (caja centrada en el origen)
+ *   solido: 'oblicuo' …      // forma 2: id del catálogo de Prismas3D
+ *   normal: [x, y, z],       // normal del plano (no hace falta que sea unitaria)
+ *   d:      número,          // el plano es n·p = d, con n unitaria
+ *   abrir:  0 a 1,           // forma 2: 0 armado (con el corte), 1 la plantilla abierta en la mesa (sin corte)
+ *   vista:  { giro, inclinacion },   alt,
  * }
- * estado = { plano: true|false }             // el plano tenue que corta (por defecto, a la vista)
+ * estado = { plano: true|false }   // el plano tenue que corta (por defecto, a la vista)
  *
- * Respaldo (dibujar): la caja y la sección proyectadas en el plano, vistas desde datos.vista. Se usa mientras carga
- * three.js, sin WebGL 2, en Node (pruebas) y en las miniaturas de la colección.
+ * Escenario (forma 2, tercera vuelta de la Mesa 1.0: «vida, atmósfera y color»): una maqueta de papel vegetal sobre una
+ * base de corte cuadriculada (cuadros de 1, para contar las medidas) en una mesa de madera. La altura se lee en una regla
+ * de su color (c-h) parada junto al sólido; la sección (c-o) lleva su nombre y su área. Al desplegar, el papel se abre
+ * por sus dobleces hasta quedar plano en la base, con el área lateral y la de las bases. Vida: la plantilla se abre y se
+ * cierra (no salta), la sección late cuando cambia de forma y la lámina de luz destella; al lograr un reto, chispas.
+ * Con movimiento reducido o en modo ahorro, nada de eso se mueve. Texturas de lienzo, sin archivos.
+ *
+ * Respaldo (dibujar): el sólido y la sección (o la plantilla) proyectados en el plano, vistos desde datos.vista. Se usa
+ * mientras carga three.js, sin WebGL 2, en Node (pruebas) y en las miniaturas de la colección.
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
   const Kit = nodo ? require('../kit.js') : root.Kit;
   if (nodo) require('../vivo3d.js');
   const G = nodo ? require('../../geometria3d.js') : root.Geo3D;
-  const api = fabrica(Kit, G);
+  // Prismas3D llega por `requiere` en la unidad que lo usa; sin él, la pieza dibuja solo cajas (forma 1).
+  // Se busca al usarlo (no al cargar), por si la pieza llegó antes que el motor.
+  const P = nodo ? require('../../prismas3d.js') : null;
+  const api = fabrica(Kit, G, new Proxy({}, { get: (o, k) => (P || root.Prismas3D)[k] }));
   Kit.registrar(api);
   if (nodo) module.exports = api;
-})(typeof self !== 'undefined' ? self : this, function (Kit, G) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, G, P) {
   'use strict';
   const rad = g => g * Math.PI / 180;
   const f = (n, d = 2) => Kit.formatear(n, d);
   const ARISTAS = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
-  const vistaDe = d => d.vista || { giro: 30, inclinacion: 20 };
+  const esSolido = d => !!d.solido;
+  const abiertoDe = d => (esSolido(d) ? Math.max(0, Math.min(1, d.abrir || 0)) : 0);
+  const vistaDe = d => d.vista || (esSolido(d) ? (abiertoDe(d) > 0 ? { giro: 30, inclinacion: 48 } : { giro: 30, inclinacion: 22 }) : { giro: 30, inclinacion: 20 });
   function girar(p, giro, inc) {
     const a = rad(giro || 0), b = rad(inc || 0);
     const x = p[0] * Math.cos(a) + p[2] * Math.sin(a), z = -p[0] * Math.sin(a) + p[2] * Math.cos(a);
     return [x, p[1] * Math.cos(b) - z * Math.sin(b), p[1] * Math.sin(b) + z * Math.cos(b)];
   }
-  const corte = d => G.seccion(d.caja, d.normal, d.d);
+  // El sólido de los datos: vértices, aristas y sección (del motor que corresponde). Con la plantilla abierta, sin corte.
+  const SIN = { puntos: [], lados: 0, nombre: 'sin corte', area: 0 };
+  function figura(d) {
+    if (!esSolido(d)) return { vertices: G.vertices(d.caja), aristas: ARISTAS, seccion: G.seccion(d.caja, d.normal, d.d) };
+    const so = P.solido(d.solido);
+    return { so, m: P.medidas(so), vertices: so.vertices, aristas: aristasDe(so), seccion: abiertoDe(d) > 0 ? SIN : P.seccion(so, d.normal, d.d) };
+  }
+  function aristasDe(so) {
+    const vistas = new Set(), lista = [];
+    for (const fc of so.caras) for (let k = 0; k < fc.length; k++) {
+      const a = fc[k], b = fc[(k + 1) % fc.length], c = a < b ? `${a}-${b}` : `${b}-${a}`;
+      if (!vistas.has(c)) { vistas.add(c); lista.push([a, b]); }
+    }
+    return lista;
+  }
+  const corte = d => figura(d).seccion;
 
   function alt(d) {
     if (d.alt) return d.alt;
-    const s = corte(d), cubo = d.caja.a === d.caja.b && d.caja.b === d.caja.c;
-    const caja = cubo ? `Cubo de arista ${f(d.caja.a)}` : `Prisma rectangular de ${f(d.caja.a)} por ${f(d.caja.b)} por ${f(d.caja.c)}`;
-    return s.lados >= 3 ? `${caja}, cortado por un plano: la sección es un ${s.nombre} de área ${f(s.area)}.` : `${caja}; el plano no lo corta.`;
+    const g = figura(d), s = g.seccion;
+    if (!esSolido(d)) {
+      const cubo = d.caja.a === d.caja.b && d.caja.b === d.caja.c;
+      const caja = cubo ? `Cubo de arista ${f(d.caja.a)}` : `Prisma rectangular de ${f(d.caja.a)} por ${f(d.caja.b)} por ${f(d.caja.c)}`;
+      return s.lados >= 3 ? `${caja}, cortado por un plano: la sección es un ${s.nombre} de área ${f(s.area)}.` : `${caja}; el plano no lo corta.`;
+    }
+    const que = `${g.so.nombre[0].toUpperCase()}${g.so.nombre.slice(1)} (${g.so.datos}), de volumen ${f(g.m.V)}`;
+    if (abiertoDe(d) > 0) return `${que}, ${abiertoDe(d) >= 1 ? 'desplegado' : 'a medio desplegar'}: su plantilla tiene área lateral ${f(g.m.AL)} y área total ${f(g.m.AT)}.`;
+    return s.lados >= 3 ? `${que}, cortado por un plano: la sección es un ${s.nombre} de área ${f(s.area)}.` : `${que}; el plano no lo corta.`;
   }
 
-  // ---------- Respaldo plano: proyección de la caja y la sección ----------
+  // ---------- Respaldo plano: proyección del sólido (o la plantilla) y la sección ----------
   function plano(d) {
-    const v = vistaDe(d), E = 46, W = 320, H = 240;
+    const v = vistaDe(d), E = esSolido(d) ? (abiertoDe(d) > 0 ? 24 : 40) : 46, W = 320, H = 240;
     const p2 = p => { const q = girar(p, v.giro, v.inclinacion); return [W / 2 + q[0] * E, H / 2 - q[1] * E]; };
-    const vs = G.vertices(d.caja).map(p2), s = corte(d);
-    return { aristas: ARISTAS.map(([i, j]) => [vs[i], vs[j]]), seccion: s.lados >= 3 ? s.puntos.map(p2) : [], W, H };
+    const g = figura(d), s = g.seccion;
+    if (esSolido(d) && abiertoDe(d) > 0) {
+      const des = P.desarrollo(g.so, 1 - abiertoDe(d));
+      return { aristas: [], caras: des.caras.map(c => c.map(p2)), seccion: [], W, H };
+    }
+    const vs = g.vertices.map(p2);
+    return { aristas: g.aristas.map(([i, j]) => [vs[i], vs[j]]), caras: [], seccion: s.lados >= 3 ? s.puntos.map(p2) : [], W, H };
   }
   function dibujar(d) {
     const pl = plano(d), n = x => Math.round(x * 100) / 100;
     const aristas = pl.aristas.map(([a, b]) => `<line x1="${n(a[0])}" y1="${n(a[1])}" x2="${n(b[0])}" y2="${n(b[1])}" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>`).join('');
+    const caras = pl.caras.map(c => `<polygon points="${c.map(p => `${n(p[0])},${n(p[1])}`).join(' ')}" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>`).join('');
     const sec = pl.seccion.length ? `<polygon points="${pl.seccion.map(p => `${n(p[0])},${n(p[1])}`).join(' ')}" fill="var(--c-o, #a95300)" fill-opacity="0.45" stroke="var(--c-o, #a95300)" stroke-width="2.4" stroke-linejoin="round"/>` : '';
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${pl.W} ${pl.H}" width="${pl.W}" height="${pl.H}" role="img" aria-label="${alt(d).replace(/"/g, '&quot;')} Vista plana." class="kit-svg" font-family="inherit"><g class="kit-caja">${aristas}</g><g class="kit-seccion">${sec}</g></svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${pl.W} ${pl.H}" width="${pl.W}" height="${pl.H}" role="img" aria-label="${alt(d).replace(/"/g, '&quot;')} Vista plana." class="kit-svg" font-family="inherit"><g class="kit-caja">${caras}${aristas}</g><g class="kit-seccion">${sec}</g></svg>`;
   }
 
-  // ---------- En vivo: la escena sobre la base común (nucleo/kit/vivo3d.js) ----------
+  // ---------- En vivo, forma 1: la caja de siempre ----------
+  function construirCaja(T, grupo, d, e, h) {
+    const tinta = h.varCss('--ink', '#2d2340'), naranja = h.varCss('--c-o', '#a95300'), marca = h.varCss('--brand', '#7f5ae0');
+    const caja = new T.BoxGeometry(d.caja.a, d.caja.b, d.caja.c);
+    grupo.add(new T.Mesh(caja, h.material(h.oscuro() ? '#3a2f48' : '#fffaf6', { transparent: true, opacity: 0.35, depthWrite: false })));
+    grupo.add(new T.LineSegments(new T.EdgesGeometry(caja), new T.LineBasicMaterial({ color: new T.Color(tinta) })));
+    const n = new T.Vector3(...d.normal).normalize(), s = corte(d);
+    if (e.plano !== false) {
+      const lado = 2.2 * Math.max(d.caja.a, d.caja.b, d.caja.c);
+      const pl = new T.Mesh(new T.BoxGeometry(lado, 0.002, lado), new T.MeshBasicMaterial({ color: new T.Color(marca), transparent: true, opacity: 0.12, depthWrite: false }));
+      pl.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), n); pl.position.copy(n.clone().multiplyScalar(d.d));
+      grupo.add(pl);
+    }
+    if (s.lados >= 3) {
+      grupo.add(new T.Mesh(abanico(T, s.puntos), h.material(naranja, { side: T.DoubleSide, transparent: true, opacity: 0.85 })));
+      const borde = new T.BufferGeometry(); borde.setAttribute('position', new T.Float32BufferAttribute(s.puntos.concat([s.puntos[0]]).flat(), 3));
+      grupo.add(new T.Line(borde, new T.LineBasicMaterial({ color: new T.Color(tinta) })));
+      h.etiqueta(new T.Vector3(...centroDe(s.puntos)), s.nombre, { color: 'c-o' });      // el nombre, sobre la sección y en su color
+    }
+    return { aria: alt(d) };
+  }
+  const centroDe = ps => ps.reduce((a, p) => [a[0] + p[0] / ps.length, a[1] + p[1] / ps.length, a[2] + p[2] / ps.length], [0, 0, 0]);
+  // Triángulos en abanico desde el centro de un polígono convexo.
+  function abanico(T, ps) {
+    const c = centroDe(ps), pos = [];
+    for (let k = 0; k < ps.length; k++) pos.push(...c, ...ps[k], ...ps[(k + 1) % ps.length]);
+    const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.computeVertexNormals();
+    return geo;
+  }
+
+  // ---------- En vivo, forma 2: el taller de maquetas ----------
+  const MESA = 11, BASE = 10;                                      // lado de la mesa de madera y de la base cuadriculada
+  const sinMovimiento = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lienzo = (w, h2, pinta) => { const c = document.createElement('canvas'); c.width = w; c.height = h2; pinta(c.getContext('2d'), w, h2); return c; };
+  let TEX = null;
+  function texturas(T, oscuro) {
+    if (TEX && TEX.oscuro === oscuro && TEX.T === T) return TEX;
+    const C = oscuro
+      ? { madera: '#6f5246', veta: '#5a4038', luz: '#86675a', base: '#26232c', linea: '#4b4656', fuerte: '#6a6478' }
+      : { madera: '#9b6d52', veta: '#7a5240', luz: '#b48468', base: '#3f3c46', linea: '#6a6574', fuerte: '#8e889a' };
+    const tex = (c, rep) => { const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; if (rep) { t.wrapS = t.wrapT = T.RepeatWrapping || 1000; t.repeat.set(rep, rep); } return t; };
+    // Veta de madera: líneas onduladas a lo largo, con una luz suave.
+    const veta = lienzo(256, 64, (g, w, h2) => {
+      g.fillStyle = C.madera; g.fillRect(0, 0, w, h2);
+      for (let k = 0; k < 16; k++) {
+        g.strokeStyle = k % 3 ? C.veta : C.luz; g.lineWidth = k % 3 ? 1.4 : 0.9; g.globalAlpha = 0.5; g.beginPath();
+        for (let x = 0; x <= w; x += 8) { const y = 2 + k * 3.9 + 1.5 * Math.sin(x / 27 + k * 1.3) + 0.7 * Math.sin(x / 9 + k); x ? g.lineTo(x, y) : g.moveTo(x, y); }
+        g.stroke();
+      }
+      g.globalAlpha = 1;
+    });
+    // Base de corte: un cuadro de 1 por textura (se repite BASE veces), con la línea de cada 5 un poco más clara.
+    const cuadro = lienzo(128, 128, (g, w) => {
+      g.fillStyle = C.base; g.fillRect(0, 0, w, w);
+      g.strokeStyle = C.linea; g.lineWidth = 3; g.strokeRect(0, 0, w, w);
+      g.strokeStyle = C.linea; g.globalAlpha = 0.45; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, w); g.moveTo(0, w / 2); g.lineTo(w, w / 2); g.stroke(); g.globalAlpha = 1;
+    });
+    // Fibras del papel vegetal: casi blanco, con hebras muy tenues.
+    const papel = lienzo(128, 128, (g, w) => {
+      g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, w);
+      g.strokeStyle = '#e9e1d6'; g.lineWidth = 0.8;
+      for (let k = 0; k < 70; k++) { const x = (k * 53) % w, y = (k * 97) % w, a = (k * 2.39) % Math.PI; g.globalAlpha = 0.35; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 9 * Math.cos(a), y + 9 * Math.sin(a)); g.stroke(); }
+      g.globalAlpha = 1;
+    });
+    const sombra = lienzo(128, 128, (g, w) => {
+      const gr = g.createRadialGradient(w / 2, w / 2, w * 0.1, w / 2, w / 2, w / 2), c = oscuro ? '0,0,0' : '20,12,24';
+      gr.addColorStop(0, `rgba(${c},0.55)`); gr.addColorStop(0.6, `rgba(${c},0.2)`); gr.addColorStop(1, `rgba(${c},0)`);
+      g.fillStyle = gr; g.fillRect(0, 0, w, w);
+    });
+    const chispa = lienzo(32, 32, (g, w) => {
+      const gr = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2);
+      gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.4, 'rgba(255,255,255,0.7)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, w, w);
+    });
+    TEX = { T, oscuro, veta: tex(veta), cuadro: tex(cuadro, BASE), papel: tex(papel, 2), sombra: tex(sombra), chispa: tex(chispa) };
+    return TEX;
+  }
+  const sinToque = m => { m.traverse(o => { o.raycast = () => {}; }); return m; };
+
+  // Posiciones (triángulos) y bordes de las caras: armadas (t = 1) o a medio abrir.
+  function mallas(caras, elegir) {
+    const tri = [], lin = [];
+    caras.forEach((fc, k) => {
+      if (!elegir(k)) return;
+      for (let q = 1; q + 1 < fc.length; q++) tri.push(...fc[0], ...fc[q], ...fc[q + 1]);
+      for (let q = 0; q < fc.length; q++) lin.push(...fc[q], ...fc[(q + 1) % fc.length]);
+    });
+    return { tri, lin };
+  }
+  function ponerPos(T, geo, arr) {
+    const a = geo.getAttribute('position');
+    if (a && a.array.length === arr.length) { a.array.set(arr); a.needsUpdate = true; } else geo.setAttribute('position', new T.Float32BufferAttribute(arr, 3));
+    geo.computeVertexNormals(); geo.computeBoundingSphere();
+  }
+
+  function construirSolido(T, grupo, d, e, h, est) {
+    const oscuro = h.oscuro(), tinta = h.varCss('--ink', '#2d2340'), naranja = h.varCss('--c-o', '#a95300'), carmin = h.varCss('--c-h', '#c02a5c');
+    const marca = h.varCss('--brand', '#7f5ae0'), tx = texturas(T, oscuro);
+    const g = figura(d), so = g.so, m = g.m, s = g.seccion, y0 = -so.h / 2, abrir = abiertoDe(d);
+    const quieto = !!h.ahorro || sinMovimiento() || typeof requestAnimationFrame !== 'function';
+    const vivos = { h, T, quieto, so, m };
+    grupo.userData.vivos = vivos; est.grupo = grupo;
+
+    // La mesa de madera y, encima, la base de corte cuadriculada (sus cuadros miden 1: se cuentan los lados).
+    const yb = y0 - 0.012;
+    const mesa = sinToque(new T.Mesh(new T.BoxGeometry(MESA, 0.3, MESA), new T.MeshPhongMaterial({ color: new T.Color('#ffffff'), map: tx.veta, shininess: h.ahorro ? 0 : 30, specular: new T.Color('#3a2a22') })));
+    mesa.position.y = yb - 0.03 - 0.15; grupo.add(mesa);
+    const base = sinToque(new T.Mesh(new T.BoxGeometry(BASE, 0.03, BASE), new T.MeshPhongMaterial({ color: new T.Color('#ffffff'), map: tx.cuadro, shininess: h.ahorro ? 0 : 12, specular: new T.Color('#222222') })));
+    base.position.y = yb - 0.015; grupo.add(base);
+    // Sombra suave del sólido sobre la base (una textura; sin sombras en tiempo real).
+    const ext = Math.max(...so.vertices.map(p => Math.hypot(p[0], p[2])));
+    const so2 = sinToque(new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: tx.sombra, transparent: true, depthWrite: false, opacity: oscuro ? 0.8 : 0.6 })));
+    so2.rotation.x = -Math.PI / 2; so2.scale.setScalar(2.6 * ext); so2.position.set(0.15, yb + 0.004, -0.1); grupo.add(so2);
+    vivos.sombra = so2;
+
+    // La maqueta de papel vegetal: las caras (bases un poco más oscuras que las laterales) y los dobleces en tinta.
+    const esBase = k => k === 0 || k === so.arriba;
+    const papel = (color, op) => new T.MeshPhongMaterial({ color: new T.Color(color), map: tx.papel, transparent: true, opacity: op, side: T.DoubleSide, depthWrite: false,
+      shininess: h.ahorro ? 0 : 50, specular: new T.Color(oscuro ? '#55505e' : '#ffffff'), emissive: new T.Color(color), emissiveIntensity: oscuro ? 0.12 : 0.18 });
+    const opLat = abrir > 0 ? 0.92 : 0.32, opBase = abrir > 0 ? 0.95 : 0.4;
+    const geoLat = new T.BufferGeometry(), geoBas = new T.BufferGeometry(), geoBor = new T.BufferGeometry();
+    vivos.lat = new T.Mesh(geoLat, papel('#fffaf0', opLat)); vivos.bas = new T.Mesh(geoBas, papel(oscuro ? '#e2d3bd' : '#efe2cc', opBase));
+    vivos.bor = new T.LineSegments(geoBor, new T.LineBasicMaterial({ color: new T.Color(tinta), transparent: true, opacity: 0.9 }));
+    vivos.lat.renderOrder = vivos.bas.renderOrder = 1;
+    [vivos.lat, vivos.bas, vivos.bor].forEach(x => grupo.add(sinToque(x)));
+    vivos.lat.userData.que = 'papel';
+
+    // Rótulos de la plantilla (área lateral y bases) y de la maqueta armada (la altura en la regla, la arista del oblicuo).
+    const nLat = so.caras.length - (so.arriba >= 0 ? 2 : 1);
+    vivos.etqLat = h.etiqueta(new T.Vector3(0, y0, 0), `${nLat} caras laterales: ${f(m.AL)}`);
+    vivos.etqBas = h.etiqueta(new T.Vector3(0, y0, 0), so.arriba >= 0 ? `2 bases: ${f(m.B + m.b)}` : `base: ${f(m.B)}`);
+
+    // La regla: una tira de su color (c-h) parada junto al sólido, con marcas cada 0,5; la guía punteada llega a la punta.
+    const xr = Math.max(...so.vertices.map(p => p[0])) + 0.55, zr = 0.0;
+    const regla = new T.Group(); regla.name = 'regla';
+    const cuerpo = new T.Mesh(new T.BoxGeometry(0.16, so.h, 0.04), h.material(carmin));
+    cuerpo.position.set(xr, 0, zr); regla.add(cuerpo);
+    const nm = Math.round(so.h / 0.5) + 1, marcas = new T.InstancedMesh(new T.BoxGeometry(0.08, 0.018, 0.012), h.material(oscuro ? '#ffffff' : '#fffaf2'), nm), o = new T.Object3D();
+    for (let k = 0; k < nm; k++) { o.position.set(xr - 0.04 + (k % 2 ? 0.02 : 0), y0 + k * 0.5, zr + 0.027); o.scale.set(k % 2 ? 0.5 : 1, 1, 1); o.updateMatrix(); marcas.setMatrixAt(k, o.matrix); }
+    regla.add(marcas);
+    const pie = new T.Mesh(new T.BoxGeometry(0.4, 0.05, 0.3), h.material(carmin)); pie.position.set(xr, y0 + 0.025, zr); regla.add(pie);
+    const punta = so.cuspide || centroDe(so.caras[so.arriba].map(q => so.vertices[q]));
+    const guia = new T.BufferGeometry(); guia.setAttribute('position', new T.Float32BufferAttribute([...punta, xr, so.h / 2, zr], 3));
+    const lg = new T.Line(guia, new T.LineDashedMaterial({ color: new T.Color(carmin), dashSize: 0.1, gapSize: 0.07 })); lg.computeLineDistances(); regla.add(lg);
+    grupo.add(sinToque(regla)); vivos.regla = regla;
+    vivos.etqH = h.etiqueta(new T.Vector3(xr + 0.12, 0.15, zr), `h = ${f(so.h)}`, { color: 'c-h' });
+    // El oblicuo: su arista lateral, más gruesa y rotulada: no es la altura.
+    if (!so.recto) {
+      const a0 = so.arista[0], a1 = so.arista[1];
+      vivos.arista = h.barra(new T.Vector3(...a0), new T.Vector3(...a1), 0.035, tinta); grupo.add(sinToque(vivos.arista));
+      vivos.etqA = h.etiqueta(new T.Vector3((a0[0] + a1[0]) / 2 - 0.25, (a0[1] + a1[1]) / 2, (a0[2] + a1[2]) / 2), `arista ${f(m.arista)}`);
+    }
+
+    // El plano que corta: una lámina de luz tenue; y la sección en su color (c-o) con su nombre y su área.
+    const n = new T.Vector3(...d.normal).normalize();
+    if (e.plano !== false) {
+      const lado = 2.6 * Math.max(so.h, 2 * ext);
+      vivos.lamina = sinToque(new T.Mesh(new T.PlaneGeometry(lado, lado), new T.MeshBasicMaterial({ color: new T.Color(marca), transparent: true, opacity: 0.12, depthWrite: false, side: T.DoubleSide })));
+      vivos.lamina.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), n); vivos.lamina.position.copy(n.clone().multiplyScalar(d.d));
+      grupo.add(vivos.lamina);
+    }
+    if (s.lados >= 3) {
+      vivos.sec = new T.Group();
+      const c = centroDe(s.puntos);
+      vivos.sec.add(new T.Mesh(abanico(T, s.puntos.map(p => p.map((x, i) => x - c[i]))), h.material(naranja, { side: T.DoubleSide, transparent: true, opacity: 0.88, polygonOffset: true, polygonOffsetFactor: -1 })));
+      const cerrado = s.puntos.concat([s.puntos[0]]);
+      for (let k = 0; k + 1 < cerrado.length; k++) vivos.sec.add(h.barra(new T.Vector3(...cerrado[k].map((x, i) => x - c[i])), new T.Vector3(...cerrado[k + 1].map((x, i) => x - c[i])), 0.022, naranja));
+      vivos.sec.position.set(...c); vivos.sec.userData.que = 'seccion';
+      grupo.add(vivos.sec);
+      vivos.etqS = h.etiqueta(new T.Vector3(...c), `${s.nombre} · ${f(s.area)}`, { color: 'c-o' });
+    }
+
+    // Chispas para el reto logrado (ocultas hasta entonces): en el morado de la marca, que no es color de variable aquí.
+    if (!quieto) {
+      const nc = 24, geo = new T.BufferGeometry();
+      geo.setAttribute('position', new T.Float32BufferAttribute(new Float32Array(nc * 3), 3));
+      vivos.chispas = sinToque(new T.Points(geo, new T.PointsMaterial({ map: tx.chispa, color: new T.Color(marca), size: 0.5, transparent: true, opacity: 0, depthWrite: false })));
+      vivos.chispas.visible = false; vivos.chispas.renderOrder = 3;
+      vivos.chispas.userData.dir = Array.from({ length: nc }, (_, k) => { const a = 2 * Math.PI * k / nc + 0.3 * Math.sin(7 * k); return [Math.cos(a), 0.6 + 0.6 * ((k * 37) % 11) / 11, Math.sin(a)]; });
+      grupo.add(vivos.chispas);
+    }
+
+    // Lo que cambió desde el cuadro anterior (mismo sólido): la plantilla se abre o se cierra; la sección cambia de forma.
+    const antes = est.antes && est.antes.solido === d.solido ? est.antes : null;
+    est.antes = { solido: d.solido, abrir, nombre: s.nombre, lados: s.lados };
+    const desde = antes && !quieto ? antes.abrir : abrir;
+    plegar(vivos, desde, abrir === 0 && desde === 0);
+    if (desde !== abrir) {
+      const A = Kit.ambiente3d, cerrar = abrir === 0;
+      if (cerrar) visibles(vivos, false);                       // el corte vuelve cuando la maqueta termina de armarse
+      if (est.corre) est.corre.parar();
+      est.corre = A.transicion({ a: desde }, { a: abrir }, A.DUR.paso, 'trasladar', x => { if (grupo.userData.vivos !== vivos) return; plegar(vivos, x.a, false); h.pedir(); },
+        () => { if (grupo.userData.vivos !== vivos) return; est.corre = null; plegar(vivos, abrir, cerrar); if (cerrar) { visibles(vivos, true); destello(vivos); } h.pedir(); });
+    } else if (antes && vivos.sec && (antes.nombre !== s.nombre || antes.lados !== s.lados)) destello(vivos);
+    return { tocables: [vivos.lat].concat(vivos.sec ? [vivos.sec] : []), aria: alt(d) };
+  }
+  // Pone la maqueta abierta en «a» (0 armada, 1 plantilla en la mesa). armada: con la regla y el corte a la vista.
+  function plegar(v, a, armada) {
+    const des = P.desarrollo(v.so, 1 - a), y0 = -v.so.h / 2, lev = 0.004 * Math.min(1, a * 4);   // apenas sobre la base
+    const caras = des.caras.map(fc => fc.map(p => [p[0], p[1] + lev, p[2]]));
+    const lat = mallas(caras, k => !(k === 0 || k === v.so.arriba)), bas = mallas(caras, k => k === 0 || k === v.so.arriba);
+    ponerPos(v.T, v.lat.geometry, lat.tri); ponerPos(v.T, v.bas.geometry, bas.tri); ponerPos(v.T, v.bor.geometry, lat.lin.concat(bas.lin));
+    const opLat = 0.32 + 0.6 * a, opBas = 0.4 + 0.55 * a;
+    v.lat.material.opacity = opLat; v.bas.material.opacity = opBas;
+    visibles(v, armada);
+    const T = v.T, h = v.h, abierta = a >= 0.999;
+    // Rótulos de la plantilla: en la cara lateral más al frente y en la base de abajo, solo con la plantilla abierta.
+    const frente = caras.map((fc, k) => ({ k, c: centroDe(fc) })).filter(x => !(x.k === 0 || x.k === v.so.arriba)).sort((p, q) => q.c[2] + 0.3 * q.c[0] - (p.c[2] + 0.3 * p.c[0]))[0];
+    const raiz = centroDe(caras[0]);
+    h.moverEtiqueta(v.etqLat, new T.Vector3(...frente.c));
+    h.moverEtiqueta(v.etqBas, new T.Vector3(raiz[0], y0, raiz[2]));
+    v.etqLat.style.display = v.etqBas.style.display = abierta ? '' : 'none';
+  }
+  function visibles(v, si) {
+    for (const x of [v.regla, v.sec, v.lamina, v.arista]) if (x) x.visible = si;
+    for (const x of [v.etqH, v.etqS, v.etqA]) if (x) x.style.display = si ? '' : 'none';
+  }
+  // La sección cambió de forma: late (sin cambiar su tamaño medido: el latido es del marco, ×1,12 y vuelve) y la lámina
+  // de luz destella una vez.
+  function destello(v) {
+    const A = Kit.ambiente3d;
+    if (v.quieto || !A) return;
+    if (v.sec) A.pulso(v.sec);
+    if (v.lamina) {
+      const mat = v.lamina.material;
+      A.transicion({ o: 0.34 }, { o: 0.12 }, A.DUR.largo, 'llegar', x => { mat.opacity = x.o; v.h.pedir(); }, () => { mat.opacity = 0.12; v.h.pedir(); });
+    }
+  }
+  // Reto logrado: chispas que suben desde la maqueta y se apagan en un «paso» (900 ms). Solo el marco; nada bloquea.
+  function chispas(v) {
+    const A = Kit.ambiente3d, p = v && v.chispas;
+    if (!p || v.quieto || !A) return;
+    const pos = p.geometry.attributes.position, dir = p.userData.dir, R = 1.2, y = v.so.h / 2;
+    p.visible = true;
+    A.transicion({ k: 0 }, { k: 1 }, A.DUR.paso, 'llegar', x => {
+      dir.forEach(([dx, up, dz], k) => { const r = R * (0.6 + 0.9 * x.k); pos.setXYZ(k, dx * r, y * 0.3 + up * 1.4 * x.k - 0.4 * x.k * x.k, dz * r); });
+      pos.needsUpdate = true; p.material.opacity = x.k < 0.2 ? x.k / 0.2 : 1 - (x.k - 0.2) / 0.8; v.h.pedir();
+    }, () => { p.visible = false; v.h.pedir(); });
+  }
+
   const SPEC = {
     plano: d => dibujar(d),
     vista: d => vistaDe(d),
-    clave: d => JSON.stringify([d.caja, d.vista || null]),
-    distancia: 8, distMin: 4, distMax: 14,
+    // Atmósfera común (nucleo/kit/ambiente3d.js) sin la mancha del suelo: la maqueta trae su mesa y su sombra.
+    ambiente: { suelo: false },
+    // Otro sólido, o pasar de armado a plantilla: vuelve a la vista y al encuadre de partida.
+    clave: d => JSON.stringify([d.caja || d.solido, abiertoDe(d) > 0, d.vista || null]),
+    distancia: d => (!esSolido(d) ? 8 : abiertoDe(d) > 0 ? 12.5 : 8.6), distMin: 4, distMax: 16,
     construir(T, grupo, d, e, h) {
-      const tinta = h.varCss('--ink', '#2d2340'), naranja = h.varCss('--c-o', '#a95300'), marca = h.varCss('--brand', '#7f5ae0');
-      const caja = new T.BoxGeometry(d.caja.a, d.caja.b, d.caja.c);
-      grupo.add(new T.Mesh(caja, h.material(h.oscuro() ? '#3a2f48' : '#fffaf6', { transparent: true, opacity: 0.35, depthWrite: false })));
-      grupo.add(new T.LineSegments(new T.EdgesGeometry(caja), new T.LineBasicMaterial({ color: new T.Color(tinta) })));
-      const n = new T.Vector3(...d.normal).normalize(), s = corte(d);
-      if (e.plano !== false) {
-        const lado = 2.2 * Math.max(d.caja.a, d.caja.b, d.caja.c);
-        const pl = new T.Mesh(new T.BoxGeometry(lado, 0.002, lado), new T.MeshBasicMaterial({ color: new T.Color(marca), transparent: true, opacity: 0.12, depthWrite: false }));
-        pl.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), n); pl.position.copy(n.clone().multiplyScalar(d.d));
-        grupo.add(pl);
-      }
-      if (s.lados >= 3) {
-        const c = s.puntos.reduce((a, p) => [a[0] + p[0] / s.lados, a[1] + p[1] / s.lados, a[2] + p[2] / s.lados], [0, 0, 0]), pos = [];
-        for (let k = 0; k < s.lados; k++) { const p = s.puntos[k], q = s.puntos[(k + 1) % s.lados]; pos.push(...c, ...p, ...q); }
-        const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.computeVertexNormals();
-        grupo.add(new T.Mesh(geo, h.material(naranja, { side: T.DoubleSide, transparent: true, opacity: 0.85 })));
-        const borde = new T.BufferGeometry(); borde.setAttribute('position', new T.Float32BufferAttribute(s.puntos.concat([s.puntos[0]]).flat(), 3));
-        grupo.add(new T.Line(borde, new T.LineBasicMaterial({ color: new T.Color(tinta) })));
-        h.etiqueta(new T.Vector3(...c), s.nombre, { color: 'c-o' });      // el nombre, sobre la sección y en su color
-      }
-      return { aria: alt(d) };
+      if (!esSolido(d)) return construirCaja(T, grupo, d, e, h);
+      return construirSolido(T, grupo, d, e, h, this.est || (this.est = {}));
     },
+    tocar: o => (o && o.userData.que === 'seccion' ? 'La sección: lo que deja el plano al pasar por el sólido.' : o && o.userData.que === 'papel' ? 'Papel vegetal: deja ver el corte por dentro.' : ''),
   };
-  const montar = (el, op) => Kit.vivo3d.montar(el, SPEC, op);
+  // Cada montaje lleva su estado (lo de antes, para animar el cambio) y, en el laboratorio, las chispas cuando aparece un
+  // reto logrado («.te-invita.logrado», app/teoria.js) junto a esta figura.
+  function montar(el, op) {
+    const est = {}, spec = Object.create(SPEC); spec.est = est;
+    let obs = null;
+    if (typeof MutationObserver === 'function') {
+      let zona = el; while (zona && !(zona.querySelector && zona.querySelector('.te-zona'))) zona = zona.parentElement;
+      zona = zona && zona.querySelector('.te-zona');
+      if (zona) {
+        obs = new MutationObserver(ms => { for (const mm of ms) for (const nn of mm.addedNodes) if (nn.nodeType === 1 && nn.matches('.te-invita.logrado')) { chispas(est.grupo && est.grupo.userData.vivos); return; } });
+        obs.observe(zona, { childList: true, subtree: true });
+      }
+    }
+    const mt = Kit.vivo3d.montar(el, spec, op), soltar = mt.soltar;
+    mt.soltar = function () { if (obs) obs.disconnect(); if (est.corre) est.corre.parar(); return soltar.apply(this, arguments); };
+    return mt;
+  }
 
-  return { id: 'geo-corte-3d', dibujar, alt, montar, plano, girar, corte };
+  return { id: 'geo-corte-3d', dibujar, alt, montar, plano, girar, corte, figura };
 });
