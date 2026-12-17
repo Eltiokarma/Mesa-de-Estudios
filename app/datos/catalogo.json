@@ -2166,7 +2166,10 @@
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/quim-particulas.js",
        "/nucleo/kit/piezas/recta.js",
-       "/nucleo/kit/piezas/quim-equilibrio.js"
+       "/nucleo/kit/piezas/quim-equilibrio.js",
+       "/nucleo/elementos.js",
+       "/nucleo/equilibrio3d.js",
+       "/nucleo/kit/piezas/quim-equilibrio-3d.js"
       ],
       "ideas": 6,
       "titulos": {
