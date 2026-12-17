@@ -60,6 +60,7 @@ test('escalera: con 30 kg, a 2,8 m no resbala y a 2,9 m sí (límite 26/9 m); el
   cerca(a.medidas.Np, (100 * 2 + 300 * 2.8) * 0.6 / 3.2);
   const fl = b.datos.flechas.find(q => q.id === 'f'); cerca(fl.F, 200);
   assert.ok(b.datos.rotulos.some(r => /Resbala/.test(r.texto)));
+  assert.ok(a.datos.rotulos.every(r => r.texto === ''));
 });
 
 test('tablón: el pintor de 60 kg llega a 3,3 m; a 3,4 m el tablón se voltea sobre el caballete B', () => {

@@ -13,6 +13,7 @@
  *   CASOS: la lista de casos con su nombre (para el control de la mesa).
  *
  * Coordenadas de física: x a la derecha, y hacia arriba, z hacia el que mira (en metros); el plano de las fuerzas es z = 0.
+ *   (un rótulo con texto vacío está armado pero no se ve: así la forma no cambia cuando aparece «¡Resbala!»)
  * datos = { caso, vista, escala, centro: [x, y], distancia, cosas: [...], flechas: [...], arcos: [...], rotulos: [...], alt }
  *   cosas:   objetos armados con código, cada uno con su tipo y sus puntos (ver la pieza)
  *   flechas: [{ id, de, a, color, rotulo, fantasma? }]   largo proporcional a la fuerza (escala de cada caso, en m/N)
@@ -154,7 +155,7 @@
       flecha('Pe', [pt(2)[0], pt(2)[1], 0.32], 0, -1, r.P, ESC.k, 'c-h', ''),
       flecha('P', [pt(x)[0] + 0.3, pt(x)[1] + 0.85, 0.3], 0, -1, r.F, ESC.k, 'c-h', `P ${N_(r.F)}`),
       flecha('N', [pie[0], 0, 0.32], 0, 1, r.N, ESC.k, 'c-f', `N ${N_(r.N)}`),
-      flecha('Np', [0, 3.2, 0], 1, 0, r.Np, ESC.k, 'c-f', `N ${N_(r.Np)}`),
+      flecha('Np', [0, 3.2, 0], 1, 0, r.Np, ESC.k, 'c-f', `N_p ${N_(r.Np)}`),
       flecha('fmax', [pie[0], 0.02, -0.32], -1, 0, r.fMax, ESC.k, 'c-i', '', { fantasma: true }),
       flecha('f', [pie[0], 0.02, -0.32], -1, 0, f_, ESC.k, 'c-i', `f ${N_(f_)}${r.resbala ? ' (tope)' : ''}`),
     ];
@@ -164,7 +165,7 @@
       { tipo: 'escalera', de: pie, a: tope, peldanos: 9 },
       persona([pt(x)[0] + 0.28, pt(x)[1], 0], 1.7, 'mameluco', { mira: -1, gorra: true }),
     ];
-    const rotulos = r.resbala ? [{ en: [pie[0] + 0.4, 0.5, 0.6], texto: '¡Resbala!', color: 'c-i' }] : [];
+    const rotulos = [{ en: [pie[0] + 0.4, 0.5, 0.6], texto: r.resbala ? '¡Resbala!' : '', color: 'c-i' }];   // vacío: no se ve
     return { datos: { cosas, flechas, arcos: arcos([pie[0], 0, 0], 0.45, t, 2600), rotulos, vista: { giro: -26, inclinacion: 10 }, escala: 0.6, centro: [1.6, 2.1], distancia: 7.8,
       alt: `Escalera de 4 m y 10 kg apoyada a 53° en una pared lisa; una persona de ${m} kg a ${f(x, 1)} m del pie. La pared empuja ${N_(r.Np)} y el piso ${N_(r.N)}. `
         + (r.resbala ? `El piso tendría que frenar ${N_(r.f)}, pero su tope es ${N_(r.fMax)}: la escalera resbala.` : `El rozamiento del piso vale ${N_(r.f)}, de un tope de ${N_(r.fMax)}: no resbala.`) },
@@ -194,7 +195,7 @@
       { tipo: 'tabla', de: en(0), a: en(TAB.L), material: 'tablon', grueso: 0.07, ancho: 0.4 },
       persona([pX[0] - s * 0.035, pX[1] + c * 0.035, 0], 1.7, 'mameluco', { mira: 1, gorra: true, balde: true }),
     ];
-    const rotulos = vuelca ? [{ en: [4.2, 0.4, 0.4], texto: '¡Se voltea!' }] : [];
+    const rotulos = [{ en: [4.2, 0.4, 0.4], texto: vuelca ? '¡Se voltea!' : '' }];   // vacío: no se ve
     return { datos: { cosas, flechas, arcos: arcos([TAB.B, TAB.y, 0], 0.42, t, 2800), rotulos, vista: { giro: -20, inclinacion: 12 }, escala: 0.6, centro: [2, 1.4], distancia: 7.6,
       alt: `Tablón de 4 m y 20 kg sobre dos caballetes, en la punta izquierda y a 3 m; un pintor de ${m} kg a ${f(x, 1)} m de la punta izquierda. `
         + (vuelca ? 'Pasó el caballete y su torque le gana al del tablón: el tablón se voltea.' : `El caballete A empuja ${N_(NA)} y el B, ${N_(NB)}.`) },
@@ -209,6 +210,8 @@
     if (!(m > 0) || !(x >= 0 && x <= 4)) throw new Error('m debe ser mayor que cero y x ir de 0 a 4');
     const r = fn(m, x);
     r.datos.caso = v.caso;
+    // El estado (para que la pieza haga latir lo que se mueve cuando cambia): equilibrio, hacia dónde gira, resbala o se voltea.
+    r.datos.estado = r.medidas.lado || (r.medidas.resbala ? 'resbala' : r.medidas.vuelca ? 'vuelca' : 'equilibrio');
     return r;
   }
   return { CASOS, escena, SEM, BAL, BIS, ESC, TAB };
