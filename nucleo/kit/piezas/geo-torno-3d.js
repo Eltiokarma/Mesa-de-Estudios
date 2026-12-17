@@ -30,11 +30,16 @@
   const K = 0.55;              // unidades del dibujo por unidad de medida (r hasta 3 y h hasta 6 caben en el encuadre)
   const Y0 = -1.55;            // altura del plato: la región se para ahí
   const PLATO = 2.05;          // radio del plato
-  const vistaDe = d => d.vista || { giro: 24, inclinacion: 24 };
+  // De partida, la región está atrás a la izquierda y barre pasando por delante del eje, hacia quien mira.
+  const vistaDe = d => d.vista || { giro: 150, inclinacion: 24 };
   const torno = d => M.torno(d.caso, d.r, d.h, d.grados);
   const girado = (x, y, phi) => [x * Math.cos(phi), y, -x * Math.sin(phi)];
   const aMundo = ([x, y]) => [x * K, Y0 + y * K];
-  const anillo = d => d.r * K + 0.2;   // radio del arco del ángulo y del tirador, junto a la huella del sólido
+  const anillo = d => d.r * K + 0.2;
+  // La probeta: un vaso graduado fuera del plato, que se llena con lo barrido. Lleno = el cilindro que envuelve al
+  // sólido (πr²h); sus marcas, en 1/3, 2/3 y 1. Queda a la derecha en la vista de partida (giro 150°: ángulo 210°).
+  const PROBETA = { a: 210, r: PLATO + 0.7, alto: 2.4, ancho: 0.34 };
+  const probetaEn = () => girado(PROBETA.r, Y0, rad(PROBETA.a));   // radio del arco del ángulo y del tirador, junto a la huella del sólido
   const enPi = k => M.enPi(k);
   const un = s => (/^esfera/.test(s) ? 'una' : 'un');
 
@@ -66,7 +71,8 @@
     const arco = R.grados > 0 ? Array.from({ length: pasos * 2 + 1 }, (_, k) => p2(girado(anillo(d), Y0 + 0.01, phi * k / (pasos * 2)))) : [];
     return { W, H, R, eje: [p2([0, Y0, 0]), p2([0, Y0 + 6 * K + 0.35, 0])], inicio: R.perfil.map(p => punto(p, 0)), fin: R.perfil.map(p => punto(p, phi)),
       meridianos, paralelos, plato, arco, radio: [p2([0, Y0, 0]), p2([d.r * K, Y0, 0])],
-      altura: [p2([d.r * K + 0.3, Y0, 0]), p2([d.r * K + 0.3, Y0 + d.h * K, 0])], tirador: p2(girado(anillo(d), Y0, phi)) };
+      altura: [p2([d.r * K + 0.3, Y0, 0]), p2([d.r * K + 0.3, Y0 + d.h * K, 0])], tirador: p2(girado(anillo(d), Y0, phi)),
+      probeta: (() => { const [x, , z] = probetaEn(); return { vacia: [p2([x, Y0, z]), p2([x, Y0 + PROBETA.alto, z])], nivel: p2([x, Y0 + R.parteG * PROBETA.alto, z]) }; })() };
   }
   function dibujar(d) {
     const pl = plano(d), n = x => Math.round(x * 100) / 100, pts = c => c.map(p => `${n(p[0])},${n(p[1])}`).join(' ');
@@ -81,6 +87,8 @@
       + `<polygon points="${pts(pl.inicio)}" fill="var(--card, #fff)" fill-opacity="0.6" stroke="${tinta}" stroke-width="1.6"/>`
       + seg(pl.radio, 'var(--c-o, #a95300)', 3.4) + seg(pl.altura, 'var(--c-i, #07746e)', 3.4)
       + (pl.arco.length ? linea(pl.arco, 'var(--c-h, #c02a5c)', 3.4) : '')
+ + `<g data-prueba="probeta">${seg(pl.probeta.vacia, tinta, 12, ' stroke-opacity="0.15"')}</g>`
+      + (pl.R.parteG > 0 ? seg([pl.probeta.vacia[0], pl.probeta.nivel], 'var(--c-f, #6b3dbd)', 9) : '')
       + `<circle cx="${n(pl.tirador[0])}" cy="${n(pl.tirador[1])}" r="5" fill="var(--c-h, #c02a5c)"/></svg>`;
   }
 
@@ -102,7 +110,7 @@
     plano: d => dibujar(d),
     vista: d => vistaDe(d),
     clave: d => JSON.stringify([d.vista || null]),
-    distancia: 9.4, distMin: 5, distMax: 15,
+    distancia: 10.4, distMin: 5.5, distMax: 16,
     forma: d => `${d.caso}|${d.r}|${d.h}`,
     construir(T, grupo, d, e, h) {
       const R = torno(d);
@@ -127,7 +135,7 @@
 
       // La superficie que barre cada tramo del borde (sin los que están sobre el eje): un torno por tramo, armado una vez
       // con la vuelta entera; en mover solo cambia cuánto se dibuja (drawRange), sin rearmar.
-      const n = SEG_GIRO(h), matSup = h.material(verde, { side: T.DoubleSide, transparent: true, opacity: 0.5, depthWrite: false });
+      const n = SEG_GIRO(h), matSup = h.material(verde, { side: T.DoubleSide, transparent: true, opacity: 0.56, depthWrite: false });   // bajo 0,6: no apaga los rótulos
       const superficies = R.borde.map(tramo => {
         const pts = tramo.map(p => new T.Vector2(Math.max(p[0] * K, 1e-4), Y0 + p[1] * K));
         const s = new T.Mesh(new T.LatheGeometry(pts, n, Math.PI / 2, 2 * Math.PI), matSup);
@@ -138,8 +146,9 @@
       const forma = new T.Shape(R.perfil.map(p => new T.Vector2(...aMundo(p))));
       const lamina = op => new T.Mesh(new T.ShapeGeometry(forma), h.material(osc ? '#efe6da' : '#fffaf2', { side: T.DoubleSide, transparent: true, opacity: op }));
       const contorno = () => new T.LineLoop(new T.BufferGeometry().setFromPoints(R.perfil.map(p => new T.Vector3(...aMundo(p), 0))), new T.LineBasicMaterial({ color: new T.Color(tinta) }));
-      const quieta = new T.Group(); quieta.add(lamina(0.35), contorno()); grupo.add(quieta);
-      const va = new T.Group(); va.add(lamina(0.88), contorno()); grupo.add(va);
+      // Bajo 0,6 de opacidad no tapa los rótulos (vivo3d.js); el borde de tinta la dibuja igual.
+      const quieta = new T.Group(); quieta.add(lamina(0.3), contorno()); grupo.add(quieta);
+      const va = new T.Group(); va.add(lamina(0.58), contorno()); grupo.add(va);
       // Cotas: r sobre el plato, del eje al borde (naranja); h al costado de la región (turquesa), en el plano de partida.
       const rx = d.r * K, hy = d.h * K;
       grupo.add(h.barra(new T.Vector3(0, Y0 + 0.03, 0.02), new T.Vector3(rx, Y0 + 0.03, 0.02), 0.04, nar));
@@ -157,16 +166,40 @@
         toque.userData.arrastre = cual; g.add(toque);
         grupo.add(g); return { g, toque };
       };
-      const mTh = manija(carmin, 0.13, 'th'), mR = manija(nar, 0.1, 'r'), mH = manija(turq, 0.1, 'h');
+      const mTh = manija(carmin, 0.16, 'th'), mR = manija(nar, 0.1, 'r'), mH = manija(turq, 0.1, 'h');
       mR.g.position.set(rx, Y0 + 0.03, 0.02); mH.g.position.set(xh, Y0 + hy, 0);
       const chis = h.ahorro ? null : chispas(T, d); if (chis) grupo.add(chis);
+      // El cilindro que envuelve al sólido (radio r, altura h): un fantasma punteado, para comparar con lo barrido.
+      const fantasma = new T.LineDashedMaterial({ color: new T.Color(tinta), dashSize: 0.1, gapSize: 0.08, transparent: true, opacity: 0.45 });
+      const aro = y => Array.from({ length: 73 }, (_, i) => new T.Vector3(...girado(rx, y, 2 * Math.PI * i / 72)));
+      for (const y of [Y0 + 0.01, Y0 + hy]) { const l = new T.Line(new T.BufferGeometry().setFromPoints(aro(y)), fantasma); l.computeLineDistances(); grupo.add(l); }
+      for (let i = 0; i < 4; i++) {
+        const a = Math.PI / 4 + Math.PI * i / 2, l = new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(...girado(rx, Y0, a)), new T.Vector3(...girado(rx, Y0 + hy, a))]), fantasma);
+        l.computeLineDistances(); grupo.add(l);
+      }
+      // La probeta: vidrio, base, marcas de 1/3, 2/3 y lleno, y el líquido violeta (V) que sube con lo barrido.
+      const [px, , pz] = probetaEn(), vaso = new T.Group(); vaso.position.set(px, Y0, pz);
+      const vidrio = new T.Mesh(new T.CylinderGeometry(PROBETA.ancho, PROBETA.ancho, PROBETA.alto, h.SEG, 1, true),
+        h.material(osc ? '#d9d2e6' : '#ffffff', { transparent: true, opacity: osc ? 0.16 : 0.3, side: T.DoubleSide, depthWrite: false }));
+      vidrio.position.y = PROBETA.alto / 2; vidrio.renderOrder = 2; vaso.add(vidrio);
+      const fondo = new T.Mesh(new T.CylinderGeometry(PROBETA.ancho + 0.1, PROBETA.ancho + 0.12, 0.08, h.SEG), h.material(osc ? '#5a5168' : '#6e6478'));
+      fondo.position.y = -0.04; vaso.add(fondo);
+      for (const k of [1 / 3, 2 / 3, 1]) {
+        const m = new T.Mesh(new T.TorusGeometry(PROBETA.ancho + 0.005, k === 1 ? 0.022 : 0.014, 6, h.SEG), h.material(tinta));
+        m.rotation.x = Math.PI / 2; m.position.y = k * PROBETA.alto; vaso.add(m);
+      }
+      const liquido = new T.Mesh(new T.CylinderGeometry(PROBETA.ancho - 0.04, PROBETA.ancho - 0.04, 1, h.SEG), h.material(h.varCss('--c-f', '#6b3dbd'), { transparent: true, opacity: 0.85 }));
+      vaso.add(liquido); grupo.add(vaso);
+      const etqLleno = h.etiqueta(new T.Vector3(px, Y0 + PROBETA.alto + 0.4, pz), 'cilindro πr²h', {});
       const etq = {
-        r: h.etiqueta(new T.Vector3(rx / 2, Y0 - 0.3, 0.3), `r = ${f(d.r)}`, { color: 'c-o' }),
+        r: h.etiqueta(new T.Vector3(rx / 2, Y0 + 0.24, 0.05), `r = ${f(d.r)}`, { color: 'c-o' }),   // sobre el plato: debajo lo tapaba
         h: h.etiqueta(new T.Vector3(xh + 0.45, Y0 + hy / 2, 0), `h = ${f(d.h)}`, { color: 'c-i' }),
         th: h.etiqueta(new T.Vector3(0, Y0, 0), '', { color: 'c-h' }),
         eje: h.etiqueta(new T.Vector3(0, Y0 + 6 * K + 0.6, 0), 'eje', {}),
+        V: h.etiqueta(new T.Vector3(px, Y0, pz), '', { color: 'c-f' }),
+        lleno: etqLleno,
       };
-      grupo.userData.torno = { rueda, superficies, va, arco, mTh, etq, chis, n, matSup, antes: null };
+      grupo.userData.torno = { rueda, superficies, va, arco, mTh, etq, chis, n, matSup, liquido, vaso: [px, pz], antes: null };
       SPEC.mover(T, grupo, d, e, h);
       return { tocables: [mTh.toque, mR.toque, mH.toque], aria: alt(d) };
     },
@@ -180,8 +213,13 @@
       q.va.rotation.y = phi; q.rueda.rotation.y = phi;
       const ra = anillo(d), [tx, , tz] = girado(ra, Y0, phi);
       q.mTh.g.position.set(tx, Y0 + 0.05, tz);
-      const [lx, , lz] = girado(ra + 0.42, Y0, phi);
-      h.moverEtiqueta(q.etq.th, new T.Vector3(lx, Y0 + 0.2, lz), `θ = ${f(R.grados, 0)}°`);
+      const [lx, , lz] = girado(ra + 0.55, Y0, phi);   // afuera del arco y un poco más arriba: no tapa el tirador
+      h.moverEtiqueta(q.etq.th, new T.Vector3(lx, Y0 + 0.22, lz), `θ = ${f(R.grados, 0)}°`);
+      // La probeta: el líquido sube parejo con el ángulo, hasta la parte del cilindro que ocupa el sólido.
+      const alto = Math.max(1e-3, R.parteG * PROBETA.alto);
+      q.liquido.scale.y = alto; q.liquido.position.y = alto / 2; q.liquido.visible = R.parteG > 1e-6;
+      const hacia = 1;   // el rótulo va sobre la probeta, a la altura del líquido (del lado del torno chocaba con θ)
+      h.moverEtiqueta(q.etq.V, new T.Vector3(q.vaso[0] * hacia, Y0 + Math.min(PROBETA.alto - 0.45, Math.max(0.2, alto)), q.vaso[1] * hacia), `V = ${M.fraccion(R.parteG)}`);
       // Vuelta entera: la superficie se enciende un momento y suben unas chispas (lo excepcional de la mesa).
       // Una sola vez por sólido armado: lo que deleita una vez estorba repetido en cada vuelta automática.
       const llego = R.entero && q.antes !== null && q.antes < 360 && !q.celebrado;
