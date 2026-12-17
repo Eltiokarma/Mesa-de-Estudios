@@ -110,3 +110,10 @@ test('enPi escribe k·π como en el examen', () => {
   assert.equal(T.enPi(16 / 3), '16π/3'); assert.equal(T.enPi(0.5), 'π/2'); assert.equal(T.enPi(7 / 12 * 4 * 3), '7π');
   assert.equal(T.enPi(3.5), '7π/2'); assert.equal(T.enPi(5 + 3 * Math.sqrt(10)), '≈ 14,49π');
 });
+
+test('parte del cilindro que lo envuelve: 1, 1/3, 2/3, 7/12 y 3/4, la misma para todo r y h', () => {
+  const esperado = { rectangulo: '1', triangulo: '1/3', semielipse: '2/3', trapecio: '7/12', anillo: '3/4' };
+  for (const caso of T.CASOS) for (const [r, h] of [[1, 2], [2.5, 5.5], [3, 1]]) assert.equal(T.fraccion(T.region(caso, r, h).parte), esperado[caso]);
+  assert.equal(T.fraccion(T.torno('triangulo', 2, 3, 120).parteG), '1/9');
+  assert.equal(T.fraccion(0), '0'); assert.equal(T.fraccion(0.2871), '≈ 0,29');
+});

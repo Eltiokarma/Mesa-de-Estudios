@@ -18,6 +18,9 @@
  *   torno(caso, r, h, grados) → la región y además { grados, entero, Vg, Ag }: lo barrido al girar ese ángulo, en
  *       múltiplos de π. Vg = Vpi · grados / 360 (Pappus: el centroide recorre un arco proporcional al ángulo) y
  *       Ag = Api · grados / 360 (la superficie que barre el borde, sin las dos caras planas de la región).
+ *   parte (en region) = Vpi / cilindro: qué parte del cilindro que lo envuelve ocupa el sólido (1, 1/3, 2/3, 7/12, 3/4);
+ *       en torno, parteG = Vg / cilindro, lo que lleva barrido.
+ *   fraccion(x) → «1/3», «7/12», «1», «0»; si no es una fracción de denominador 36 o menos, «≈ 0,29».
  *   enPi(k) → texto de k·π como en el examen: «12π», «16π/3», «π/2», «0»; si no es una fracción de denominador 12 o
  *       menos, el decimal aproximado («≈ 12,94π»). Lo usan la lectura de la mesa, el alt y los rótulos.
  *   anguloDe(x, z) → grados de 0 a 360 del punto (x, ·, z) alrededor del eje, con la convención de la pieza
@@ -42,6 +45,11 @@
   }
 
   function region(caso, r, h) {
+    const R = regionSola(caso, r, h);
+    R.parte = R.Vpi / R.cilindro;
+    return R;
+  }
+  function regionSola(caso, r, h) {
     if (!(r > 0) || !(h > 0)) throw new Error('r y h tienen que ser positivos');
     const r2h = r * r * h;
     switch (caso) {
@@ -79,7 +87,17 @@
 
   function torno(caso, r, h, grados) {
     const g = Math.max(0, Math.min(360, grados)), R = region(caso, r, h);
-    return Object.assign(R, { grados: g, entero: g >= 360, Vg: R.Vpi * g / 360, Ag: R.Api * g / 360 });
+    return Object.assign(R, { grados: g, entero: g >= 360, Vg: R.Vpi * g / 360, Ag: R.Api * g / 360, parteG: R.parte * g / 360 });
+  }
+
+  const mcd = (a, b) => (b ? mcd(b, a % b) : a);
+  function fraccion(x) {
+    if (Math.abs(x) < 1e-12) return '0';
+    for (let den = 1; den <= 36; den++) {
+      const num = Math.round(x * den);
+      if (Math.abs(x * den - num) < 1e-9) { const m = mcd(Math.abs(num), den); return den / m === 1 ? String(num / m) : `${num / m}/${den / m}`; }
+    }
+    return `≈ ${(Math.round(x * 100) / 100).toFixed(2).replace('.', ',')}`;
   }
 
   function enPi(k) {
@@ -99,5 +117,5 @@
     return a < 0 ? a + 360 : a;
   }
 
-  return { CASOS, region, torno, anguloDe, enPi, esferoidePi };
+  return { CASOS, region, torno, anguloDe, enPi, fraccion, esferoidePi };
 });
