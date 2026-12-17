@@ -26,7 +26,7 @@
  * }
  *
  * Vida y atmósfera (con los criterios de la tercera vuelta de la Mesa 1.0): luz de estudio, brillo y entrada de la base
- * (ambiente); una vitrina con su pedestal de madera, la muestra con vidrio o metal y un cono de luz suave, como de lupa,
+ * (ambiente); una sala de museo con piso de tablas, un pedestal de madera, la muestra con vidrio o metal y un cono de luz suave, como de lupa,
  * de la muestra al trozo; los átomos brillan con su propio color (emisivo al 15 %) y destellan cuando les llega la luz.
  * En ahorro o con movimiento reducido: sin destello (la luz solo aclara) y sin el cono.
  *
@@ -92,9 +92,9 @@
 
   // ---------- El mundo: vitrina, pedestal y muestra (tonos de la cáscara, sin color de variable ni de elemento) ----------
   const MUNDO = {
-    claro: { fondo: '#efe6de', madera: '#7a5240', veta: '#5c3b2d', luz: '#8f6650', pano: '#3f3550', vidrio: '#eef3f7', blanco: '#f4f1ec', crema: '#e8dccb',
+    claro: { piso: '#e6d6c6', tabla: '#d6c2ae', fondo: '#efe6de', madera: '#7a5240', veta: '#5c3b2d', luz: '#8f6650', pano: '#3f3550', vidrio: '#eef3f7', blanco: '#f4f1ec', crema: '#e8dccb',
       metal: '#c9c6cf', palito: '#6f6680', linea: '#5b4d68', cono: '#fff6e0', arista: '#5b4d68' },
-    oscuro: { fondo: '#2c2238', madera: '#9a7462', veta: '#7c5a4b', luz: '#b08a76', pano: '#4a3f5c', vidrio: '#d8dee6', blanco: '#e6e2dc', crema: '#d6c8b4',
+    oscuro: { piso: '#382d45', tabla: '#2b2236', fondo: '#2c2238', madera: '#9a7462', veta: '#7c5a4b', luz: '#b08a76', pano: '#4a3f5c', vidrio: '#d8dee6', blanco: '#e6e2dc', crema: '#d6c8b4',
       metal: '#b8b4c2', palito: '#bdb3cc', linea: '#cfc5dc', cono: '#fff2d6', arista: '#d8cfe4' },
   };
   const lienzo = (w, h, pinta) => { const c = document.createElement('canvas'); c.width = w; c.height = h; pinta(c.getContext('2d'), w, h); return c; };
@@ -120,7 +120,21 @@
       gr.addColorStop(0, `rgba(${c},0.5)`); gr.addColorStop(0.6, `rgba(${c},0.2)`); gr.addColorStop(1, `rgba(${c},0)`);
       g.fillStyle = gr; g.fillRect(0, 0, w, w);
     });
-    return { veta: tex(veta), cono: tex(cono), sombra: tex(sombra) };
+    // Piso de la sala: tablas de madera clara con sus juntas, que se pierden hacia el fondo (sin esquinas a la vista).
+    const piso = lienzo(512, 512, (g, n) => {
+      g.fillStyle = M.piso; g.fillRect(0, 0, n, n);
+      g.strokeStyle = M.tabla; g.lineWidth = 2;
+      const ancho = n / 12;
+      for (let k = 0; k <= 12; k++) {
+        const x = k * ancho; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, n); g.stroke();
+        for (let j = 0; j < 3; j++) { const y = ((k * 157 + j * 211) % n); g.beginPath(); g.moveTo(x, y); g.lineTo(x + ancho, y); g.stroke(); }
+      }
+      g.globalCompositeOperation = 'destination-in';
+      const a = g.createRadialGradient(n / 2, n / 2, n * 0.12, n / 2, n / 2, n / 2);
+      a.addColorStop(0, 'rgba(0,0,0,1)'); a.addColorStop(0.55, 'rgba(0,0,0,0.7)'); a.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = a; g.fillRect(0, 0, n, n);
+    });
+    return { veta: tex(veta), cono: tex(cono), sombra: tex(sombra), piso: tex(piso) };
   }
   // La muestra real, apoyada en el pedestal: vidrio, cristal, metal o papel, en tonos neutros.
   function muestra(T, d, M, h, fondo) {
@@ -241,6 +255,8 @@
       ped.position.y = YP - 0.3; grupo.add(ped);
       const pano = new T.Mesh(new T.CylinderGeometry(0.88, 0.88, 0.05, h.ahorro ? 20 : 36), h.material(M.pano));
       pano.position.y = YP - 0.02; grupo.add(pano);
+      const piso = new T.Mesh(new T.PlaneGeometry(10, 10), new T.MeshBasicMaterial({ map: X.piso, transparent: true, depthWrite: false }));
+      piso.rotation.x = -Math.PI / 2; piso.position.y = YP - 0.59; piso.renderOrder = -2; piso.raycast = () => {}; grupo.add(piso);
       const sombra = new T.Mesh(new T.PlaneGeometry(3.4, 3.4), new T.MeshBasicMaterial({ map: X.sombra, transparent: true, depthWrite: false }));
       sombra.rotation.x = -Math.PI / 2; sombra.position.y = YP - 0.58; sombra.raycast = () => {}; grupo.add(sombra);
       // La muestra real, sobre el paño.
