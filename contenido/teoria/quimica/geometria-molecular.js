@@ -1688,7 +1688,7 @@
           const s = regionesDe(v), x = REALES.includes(v.mol) ? M.molecula(v.mol) : null;
           const quim = x ? { central: x.central, ligandos: x.lewis.ligandos.map(l => l.simbolo), ordenes: x.lewis.ligandos.map(l => l.orden) } : {};
           if (v.mol === 'XeF4') quim.vista = { giro: 25, inclinacion: 50 };   // desde arriba, para que el cuadrado no se vea de canto
-          return { datos: { pares: s.pares, enlaces: s.enlaces, menor: s.menor, texto: gradosTxt(s.menor.grados), empujada: s.empujada, ...quim,
+          return { datos: { pares: s.pares, enlaces: s.enlaces, menor: s.menor, texto: gradosTxt(s.menor.grados), empujada: s.empujada, quieto: s.quieto, ...quim,
             alt: `${x ? `${x.formula}: ` : ''}${s.n} átomos unidos y ${s.m === 1 ? '1 par libre' : `${s.m} pares libres`} alrededor del átomo central: ${s.dominios} regiones (${s.regiones}); forma ${s.forma}. El ángulo menor entre dos enlaces mide ${gradosTxt(s.menor.grados)}${s.quieto ? '' : ' mientras se acomodan'}.` }, estado: {} };
         },
         lectura: v => {
