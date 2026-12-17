@@ -2245,7 +2245,9 @@
        "/nucleo/kit/piezas/recta.js",
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/quim-acidos.js",
-       "/nucleo/kit/piezas/quim-soluciones.js"
+       "/nucleo/kit/piezas/quim-soluciones.js",
+       "/nucleo/acidos3d.js",
+       "/nucleo/kit/piezas/quim-ph-3d.js"
       ],
       "ideas": 6,
       "titulos": {
