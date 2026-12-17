@@ -70,3 +70,32 @@ test('Laboratorio orbital: retos alcanzables y lecturas sin igualdades redondead
   assert.match(JSON.stringify(mesa.lectura(inicios)), /T ≈/);
   assert.match(JSON.stringify(mesa.lectura(inicios)), /v ≈/);
 });
+
+// Mesa 4 (17 dic 2026): «Cinco órbitas de verdad» va primera y dibuja lo que calcula nucleo/orbitas3d.js.
+test('Cinco órbitas de verdad: primera mesa, cinco casos reales, dibujo y lectura del motor, retos comprobados', () => {
+  const O = require('../../../nucleo/orbitas3d.js');
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['cinco-orbitas', 'orbita-plano-3d']);
+  const m5 = def.laboratorio[0], casos = m5.controles.find(c => c.id === 'caso').opciones.map(o => o.valor);
+  assert.deepEqual([...casos].sort(), [...O.IDS].sort());
+  for (const caso of casos) for (const t of [0, 13, 50, 99]) {
+    const v = { caso, t }, d = m5.dibujo(v).datos, s = O.escena(caso, t / 100 + 0.25);
+    assert.deepEqual(d.posicion, s.posicion);
+    assert.equal(d.cuerpo, caso);
+    const q = m5.verificacion(v).estado;
+    assert.match(d.rotulos.v, /^v = [\d,]+ km\/s$/); assert.match(d.rotulos.F, /^F = .* N$/);
+    assert.ok(Math.abs(parseFloat(d.rotulos.v.slice(4).replace(',', '.')) - q.v / 1000) < 0.06);
+    assert.match(d.alt, /r = .* km/);
+  }
+  // Los retos: el más cercano al Sol en t = 75 %, la Luna a los 7 días en t = 26 %, la Tierra más rápida en t = 75 %.
+  const [cerca0, lento, compara, geo, semana, rapida] = m5.invitaciones;
+  assert.equal(cerca0.logrado({ caso: 'halley', t: 75 }), true);
+  assert.equal(cerca0.logrado({ caso: 'halley', t: 74 }), false);
+  assert.equal(lento.logrado({ caso: 'halley', t: 25 }), true);
+  assert.equal(lento.logrado({ caso: 'halley', t: 0 }), false);
+  assert.equal(compara.logrado({ caso: 'geo', t: 3 }, [{ caso: 'iss', t: 0 }, { caso: 'geo', t: 3 }]), true);
+  assert.equal(geo.logrado({ caso: 'geo', t: 0 }), true);
+  assert.equal(semana.logrado({ caso: 'luna', t: 26 }), true);
+  assert.equal(rapida.logrado({ caso: 'tierra', t: 75 }), true);
+  assert.equal(rapida.logrado({ caso: 'tierra', t: 25 }), false);
+  assert.ok(compara.bien.includes('7,66 km/s') && compara.bien.includes('3,07 km/s'));
+});

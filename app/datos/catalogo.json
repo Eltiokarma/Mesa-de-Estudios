@@ -535,7 +535,9 @@
       "archivo": "/contenido/teoria/fisica/gravitacion.js",
       "requiere": [
        "/nucleo/kit/piezas/fis-gravitacion.js",
-       "/nucleo/kit/piezas/fis-espacio-3d.js"
+       "/nucleo/kit/piezas/fis-espacio-3d.js",
+       "/nucleo/orbitas3d.js",
+       "/nucleo/kit/piezas/fis-orbita-3d.js"
       ],
       "ideas": 6,
       "titulos": {
