@@ -793,11 +793,65 @@
     ],
   };
 
+  // ---------- El torno (Mesa 2.0, 17 dic 2026: exploración libre, sin predicciones) ----------
+  // Un torno de alfarero: la región gira con el plato y va dejando la superficie que barre; el ángulo avanza solo y se
+  // arrastra. Cinco regiones con las mismas medidas del sólido (r, el radio mayor; h, la altura). Volumen y área los
+  // calcula nucleo/torno3d.js, el mismo motor que dibuja la pieza geo-torno-3d (regla 1): los retos miden lo que se ve.
+  const TR = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/torno3d.js') : self.Torno3D);
+  const tor = v => TR().torno(v.caso, v.r, v.h, v.th);
+  const igual = (a, b) => Math.abs(a - b) < 1e-9;
+  const completo = (v, caso, solido) => v.caso === caso && v.th === 360 && (!solido || tor(v).solido === solido);
+  const mesaTorno = {
+    id: 'torno-3d', titulo: 'El torno', pieza: 'geo-torno-3d',
+    consigna: 'Mira cómo la región barre el sólido y llena la probeta. Cambia la región; arrastra r, h y el tirador rojo.',
+    controles: [
+      { id: 'caso', etiqueta: 'Región', opciones: [{ valor: 'rectangulo', texto: 'rectángulo' }, { valor: 'triangulo', texto: 'triángulo' },
+        { valor: 'semielipse', texto: 'media elipse' }, { valor: 'trapecio', texto: 'trapecio' }, { valor: 'anillo', texto: 'rectángulo apartado' }] },
+      { id: 'r', etiqueta: 'radio r', color: 'c-o', min: 0.5, max: 3, paso: 0.5, inicio: 2, unidad: '', decimales: 1 },
+      { id: 'h', etiqueta: 'altura h', color: 'c-i', min: 1, max: 6, paso: 0.5, inicio: 3, unidad: '', decimales: 1 },
+      { id: 'th', etiqueta: 'giro θ', color: 'c-h', min: 0, max: 360, paso: 15, inicio: 0, unidad: '°', decimales: 0,
+        auto: { velocidad: 30, modo: 'repite' } },
+    ],
+    dibujo: v => ({ datos: { caso: v.caso, r: v.r, h: v.h, grados: v.th }, estado: {} }),
+    lectura: v => {
+      const t = tor(v), P = k => { const x = TR().enPi(k); return x[0] === '≈' ? x : `= ${x}`; };
+      const V = { v: 'c-f', t: nb(`V ${P(t.Vg)}`) }, A = { v: 'c-d', t: nb(`A ${P(t.Ag)}`) };
+      // Vuelta entera: qué parte del cilindro que lo envuelve (πr²h) ocupa el sólido, como en la probeta.
+      if (t.entero) return [nb(t.solido), SEP, { v: 'c-f', t: nb(`V ${P(t.Vg)}: ${t.parte === 1 ? 'todo el' : `${TR().fraccion(t.parte)} del`} cilindro`) }, SEP, A];
+      return [{ v: 'c-h', t: nb(`θ = ${f(v.th, 0)}°`) }, SEP, V, SEP, A];
+    },
+    // Retos: cada uno se comprueba con tor (nucleo/torno3d.js), la misma cuenta de la lectura y de la pieza.
+    invitaciones: [
+      { texto: 'Haz que el torno engendre una esfera completa.',
+        logrado: v => completo(v, 'semielipse', 'esfera'),
+        bien: 'La media elipse es un semicírculo cuando h = 2r. V = 4πr³/3.',
+        pista: 'Elige la media elipse, haz h el doble de r y da la vuelta entera.' },
+      { texto: 'Con el rectángulo, detén el giro cuando haya barrido un cono de igual r y h.',
+        logrado: v => v.caso === 'rectangulo' && igual(tor(v).Vg, TR().region('triangulo', v.r, v.h).Vpi),
+        bien: 'A los 120°: un tercio de vuelta llena un tercio del cilindro, como el cono.',
+        pista: 'El cono es un tercio del cilindro. ¿Qué parte de la vuelta es eso?' },
+      { texto: 'Guarda una esfera y el cilindro que la envuelve, completos. ¿Qué parte ocupa la esfera?',
+        logrado: (v, guardados) => { const todos = guardados.concat([v]);
+          return todos.some(e => completo(e, 'semielipse', 'esfera') && todos.some(c => completo(c, 'rectangulo') && c.r === e.r && c.h === e.h)); },
+        bien: 'Dos tercios del cilindro, lo que Arquímedes pidió grabar en su tumba.',
+        testigo: [{ caso: 'semielipse', r: 1.5, h: 3, th: 360 }, { caso: 'rectangulo', r: 1.5, h: 3, th: 360 }] },
+      { texto: 'Arma un cono completo cuya área total sea 24π.',
+        logrado: v => completo(v, 'triangulo') && igual(tor(v).Api, 24),
+        bien: 'r = 3 y h = 4 dan g = 5: base 9π y lateral 15π.' },
+      { texto: 'Arma un tronco de cono completo de volumen 7π.',
+        logrado: v => completo(v, 'trapecio') && igual(tor(v).Vpi, 7),
+        bien: 'Radios 2 y 1, altura 3: V = π · 3/3 · (4 + 2 + 1) = 7π.' },
+      { texto: 'Arma un tubo completo de volumen 27π.',
+        logrado: v => completo(v, 'anillo') && igual(tor(v).Vpi, 27),
+        bien: 'Radios 3 y 1,5, altura 4: 36π de cilindro menos 9π de hueco.' },
+    ],
+  };
+
   return {
     unidad: 'geometria.solidos-de-revolucion',
     version: '0.2.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/solidos3d.js', '/nucleo/kit/piezas/geo-revolucion-3d.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/solidos3d.js', '/nucleo/kit/piezas/geo-revolucion-3d.js', '/nucleo/torno3d.js', '/nucleo/kit/piezas/geo-torno-3d.js'],
     historia: {
       texto: 'En Sobre la esfera y el cilindro, Arquímedes demostró que una esfera ocupa dos tercios del cilindro que la envuelve, y que su superficie equivale a cuatro círculos máximos. No lo sacó de mirar un dibujo: lo probó con argumentos geométricos. Pidió que en su tumba grabaran una esfera dentro de un cilindro.',
       pregunta: '¿Qué fracción del cilindro ocupa la esfera?',
@@ -843,11 +897,13 @@
       { termino: 'toro', def: 'Sólido con forma de rosquilla: lo engendra un círculo que gira alrededor de un eje que no lo corta.',
         ejemplo: 'Círculo de radio 1 a 3 del eje: V = π · 1² · 2π · 3 = 6π².', ver: ['Pappus-Guldin'] },
     ],
-    // Laboratorio: las tres mesas son más ricas que sus ideas (dos medidas libres, otra forma, el caso límite).
-    laboratorio: [mesaGira3d, mesaCono, mesaPappus, mesaZona],
+    // Laboratorio: primero el torno 3D (Mesa 2.0); las demás son más ricas que sus ideas (dos medidas libres, otra forma,
+    // el caso límite).
+    laboratorio: [mesaTorno, mesaGira3d, mesaCono, mesaPappus, mesaZona],
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'torno-3d': ['cilindro', 'cono', 'esfera'],
       'region-gira-3d': ['pappus'],
       'cono-libre': ['cono', 'desarrollo'],
       'pappus-libre': ['pappus'],
