@@ -662,8 +662,25 @@
     if (val.caso === 'barra') return [Phi, ` = ${f(m.Phi, 3)} Wb · `, eps, ` = ${f(m.fem, 2)} V`, m.quieto ? ' · se detuvo' : ''];
     return [Phi, ` = ${mWb(m.Phi)} mWb · `, eps, ` = ${f(m.fem, val.caso === 'bateria' ? 1 : 2)} V`, m.quieto ? ' · Φ no cambia' : ''];
   };
+  // En la página (j.montar de app/teoria.js, como «Arma y desarma» de productos notables): cada montaje muestra solo los
+  // controles que lo cambian. La rapidez no cuenta en los transformadores (la red y la batería no se mueven) ni las vueltas
+  // en la varilla (es una sola). No toca valores: «Muéstrame» y los casos guardados quedan como están.
+  const SIN_CONTROL = { v: ['trafo', 'bateria'], N: ['barra'] };
+  function montarTaller(controles, o) {
+    const raiz = controles && controles.closest && controles.closest('.te-labo, .te-idea');
+    if (!raiz || typeof window === 'undefined') return;
+    const v = o.valores;
+    const revisar = () => {
+      if (!controles.isConnected) { soltar(); return; }
+      for (const [id, casos] of Object.entries(SIN_CONTROL)) { const el = controles.querySelector(`[data-c="${id}"]`); if (el) el.hidden = casos.includes(v.caso); }
+    };
+    const alCambiar = () => setTimeout(revisar, 0);
+    function soltar() { raiz.removeEventListener('click', alCambiar); raiz.removeEventListener('input', alCambiar); }
+    raiz.addEventListener('click', alCambiar); raiz.addEventListener('input', alCambiar);
+    revisar();
+  }
   const mesaTaller = {
-    id: 'donde-nace-3d', titulo: 'Donde nace la corriente', pieza: 'fis-induccion-3d',
+    id: 'donde-nace-3d', montar: montarTaller, titulo: 'Donde nace la corriente', pieza: 'fis-induccion-3d',
     consigna: 'Elige un montaje; se mueve solo, en cámara lenta. Mira cuándo se enciende el foco o se mueve la aguja. Gira la escena.',
     controles: [
       { id: 'caso', etiqueta: 'Montaje', opciones: I3.CASOS, inicio: 'iman' },

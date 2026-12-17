@@ -303,6 +303,7 @@
     m += lista(d.cables).length + lista(d.cables2).length + lista(d.soportes).length;
     if (d.galva) m += 6;
     if (d.espira) m += 1;
+    m += lista(d.flujo).filter(f => f.tipo === 'disco').length;
     if (d.eje) m += 1;
     m += lista(d.anillos).length + lista(d.escobillas).length;
     if (d.rueda) m += 3;
@@ -407,7 +408,7 @@
       for (const b of lista(d.bobinas)) {
         grupo.add(dice(tubo(b.puntos.map(V), (b.r || 0.3) * k, cobre, false, b.puntos.length), 'Bobina: alambre de cobre esmaltado enrollado.'));
         if (b.nucleo) {
-          const nb = b.nucleo, m = new T.Mesh(new T.CylinderGeometry(nb.r * k, nb.r * k, (nb.a - nb.de) * k, h.SEG, 1, true), h.material(P.carton, { side: T.DoubleSide }));
+          const nb = b.nucleo, m = new T.Mesh(new T.CylinderGeometry(nb.r * k, nb.r * k, (nb.a - nb.de) * k, h.SEG, 1, true), h.material(P.carton, { side: T.DoubleSide, transparent: true, opacity: 0.4, depthWrite: false }));
           m.position.copy(V([(nb.de + nb.a) / 2, 0, nb.z])); m.rotation.z = Math.PI / 2; grupo.add(sinToque(m));
         }
       }
@@ -527,6 +528,13 @@
         geo.setIndex(idx);
         const m = new T.Mesh(geo, new T.MeshBasicMaterial({ color: new T.Color(colorVar('c-d')), transparent: true, opacity: 0.4, side: T.DoubleSide, depthWrite: false }));
         m.renderOrder = 1; m.raycast = () => {}; en(fl.grupo, m);
+        // El disco de la bobina va dentro de las vueltas: se dibuja «en rayos X» (sin prueba de profundidad) y con su
+        // borde verde, para que se vea entre el alambre aunque el flujo sea chico.
+        if (fl.tipo === 'disco') {
+          m.material.depthTest = false; m.renderOrder = 5;
+          const aro = new T.Mesh(new T.TorusGeometry(fl.r * k, 0.11 * k, 8, 40), new T.MeshBasicMaterial({ color: new T.Color(colorVar('c-d')), transparent: true, opacity: 0.9, depthTest: false, depthWrite: false }));
+          aro.renderOrder = 6; aro.position.copy(V(fl.centro)); aro.rotation.y = Math.PI / 2; grupo.add(sinToque(aro));
+        }
         return { m, tipo: fl.tipo, grupo: fl.grupo };
       });
 
@@ -614,7 +622,7 @@
       if (q.tipo === 'disco') {
         const c = fl.centro, P0 = V(c); pos.setXYZ(0, ...P0.toArray());
         for (let j = 0; j < 24; j++) { const a = j / 24 * 2 * Math.PI; pos.setXYZ(j + 1, ...V([c[0], c[1] + fl.r * Math.cos(a), c[2] + fl.r * Math.sin(a)]).toArray()); }
-        q.m.material.opacity = 0.08 + 0.55 * fl.k;
+        q.m.material.opacity = 0.15 + 0.4 * fl.k;
       } else {
         fl.esquinas.forEach((p, j) => pos.setXYZ(j, ...(q.grupo ? L(p) : V(p)).toArray()));
         q.m.material.opacity = 0.1 + 0.4 * fl.k;

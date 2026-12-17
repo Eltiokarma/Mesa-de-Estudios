@@ -57,7 +57,7 @@
   // ---------- Medidas de los montajes (cm salvo que se diga) ----------
   const IMAN = { d0: 0.10, tIn: 0.4, tOut: 2.4, R: 200, largo: 7, ancho: 1.6, z: 4 };   // d0 en m; R del galvanómetro (Ω)
   const BOB = { x0: -3, x1: 3, r: 2.3, z: 4, vueltas: 12 };                              // bobina del imán (vueltas del dibujo)
-  const GALV = { en: [-11, 3, 0], esc: 0.08 };                                           // escala del galvanómetro: ±80 mA
+  const GALV = { en: [-9.5, 3, 0], esc: 0.08 };                                           // escala del galvanómetro: ±80 mA
   // ω = 5π·v rad/s: en una turbina Pelton las cucharas van a la mitad de la rapidez del chorro, así el borde está a 1/(10π) m ≈ 3,2 cm.
   const GEN = { B: 0.1, lado: 6, z: 6, R: 10, rueda: 100 / (10 * Math.PI), yRueda: 10 };
   const BAR = { B: 0.75, L: 20, x0: 6, x1: 38, largo: 42, R: 1 };                       // L en cm (0,2 m)
@@ -150,12 +150,12 @@
     const G = GALV.en, borneA = [G[0] - 1, G[1] - 1.6, 2.2], borneB = [G[0] + 1, G[1] - 1.6, 2.2];
     const dentroX = xp + IMAN.largo / 2;                      // centro del imán
     const datos = {
-      caso: 'iman', fondo: 'taller', escala: 0.175, centro: [1, 2, 3.5], vista: { giro: -16, inclinacion: 20 }, distancia: 8.6, pared: 14,
+      caso: 'iman', fondo: 'taller', escala: 0.2, centro: [2.5, 1.5, 3.5], vista: { giro: -16, inclinacion: 18 }, distancia: 8, pared: 12,
       grupos: { iman: { en: [dentroX, 0, IMAN.z] } },
       lineas: { puntos: lineasIman(), grupo: 'iman' },
       iman: { grupo: 'iman', largo: IMAN.largo, ancho: IMAN.ancho, norte: -1 },
       bobinas: [{ puntos: bob, r: 0.2, nucleo: { eje: 'x', de: BOB.x0 - 0.6, a: BOB.x1 + 0.6, r: BOB.r - 0.45, z: BOB.z } }],
-      cables: [[[BOB.x0, 0.4, BOB.z - BOB.r], [BOB.x0 - 1.4, 0, 0.3], [-8, 0, 0.3], borneA], [[BOB.x1, 0.4, BOB.z - BOB.r], [BOB.x1 + 0.6, 2.4, 0.3], [-2, 3.6, 0.3], [-7, 2.6, 0.4], borneB]],
+      cables: [[[BOB.x0, 0.4, BOB.z - BOB.r], [BOB.x0 - 1.4, 0, 0.3], [-7, 0, 0.3], borneA], [[BOB.x1, 0.4, BOB.z - BOB.r], [BOB.x1 + 0.6, 2.4, 0.3], [-2, 3.6, 0.3], [-6.5, 2.4, 0.4], borneB]],
       soportes: [{ en: [-2, 0, 0], tam: [1.2, 4.4, BOB.z - BOB.r + 0.3] }, { en: [2, 0, 0], tam: [1.2, 4.4, BOB.z - BOB.r + 0.3] }],
       galva: { en: G, ang },
       flujo: [{ tipo: 'disco', centro: c, normal: [1, 0, 0], r: BOB.r - 0.5, k: lim(Math.abs(me.Phi) / M().IMAN.Phimax, 0, 1) }],
@@ -212,7 +212,8 @@
       flujo: [{ tipo: 'rect', grupo: 'espira', esquinas: cuadro.map(p => [p[0], p[1], p[2] - GEN.z]), k: lim(Math.abs(me.Phi) / (GEN.B * (GEN.lado / 100) ** 2), 0, 1) }],
       cargas,
       polos: [{ en: [-5, 0, GEN.z + 4.8], texto: 'N' }, { en: [5, 0, GEN.z + 4.8], texto: 'S' }],
-      flechas: [],
+      // v es la rapidez del chorro de agua (la flecha naranja va sobre el chorro).
+      flechas: [{ de: [-rR - 4, yR - 3, GEN.z + rR + 2.4], a: [-rR - 4 + 1.6 + 1.1 * v, yR - 3, GEN.z + rR + 2.4], color: 'c-o', rotulo: `v chorro = ${f(v, 0)} m/s` }],
       rotulos: [
         { en: [0, -s - 2.5, 1.2], texto: `Φ = ${f(me.Phi * 1e3, 2)} mWb`, color: 'c-d' },
         { en: [10, -6, 6.4], texto: `ε = ${f(me.fem, 2)} V`, color: 'c-h' },
