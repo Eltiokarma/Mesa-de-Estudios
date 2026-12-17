@@ -774,47 +774,73 @@
 
 
   // ---------- El prisma que se corta (laboratorio 3D, 15 nov: exploración libre, sin predicciones) ----------
-  // La sección la calcula nucleo/geometria3d.js (seccion) a través de la pieza geo-corte-3d: los retos miden lo mismo
-  // que se dibuja (regla 1). El plano se orienta con su inclinación desde el piso y su giro, y se sube o se baja.
+  // Mesa 3.0 (17 dic 2026, pedido de Karma: variedad, atmósfera y que se explique sola): ocho sólidos con medidas de examen
+  // (cubo, ladrillo, prismas regulares de base triangular y hexagonal, el prisma oblicuo de 53°, pirámides de base cuadrada
+  // y hexagonal, y el tronco del papiro de Moscú a la mitad) en un taller de maquetas. Su sección, sus áreas, su volumen y
+  // su plantilla los calcula nucleo/prismas3d.js a través de la pieza geo-corte-3d: los retos miden lo mismo que se dibuja
+  // (regla 1). El plano se orienta con su inclinación desde el piso y su giro, y se sube o se baja; «Desplegar» abre la
+  // maqueta en su plantilla (sin corte). El oblicuo y el cubo tienen la misma sección a toda altura: Cavalieri.
   const CAJAS = { cubo: { a: 2, b: 2, c: 2 }, ladrillo: { a: 3, b: 1.6, c: 2 } };
   const CORTE = () => Kit.piezas['geo-corte-3d'];
+  const PR = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/prismas3d.js') : self.Prismas3D);
+  const SOLIDOS = ['cubo', 'ladrillo', 'prisma-3', 'prisma-6', 'oblicuo', 'piramide-4', 'piramide-6', 'tronco'];
   const datosCorte = v => {
     const t = v.inc * Math.PI / 180, g = v.giro * Math.PI / 180;
-    return { caja: CAJAS[v.forma], normal: [Math.sin(t) * Math.sin(g), Math.cos(t), Math.sin(t) * Math.cos(g)], d: v.d };
+    return { solido: v.forma, normal: [Math.sin(t) * Math.sin(g), Math.cos(t), Math.sin(t) * Math.cos(g)], d: v.d, abrir: v.abrir / 100 };
   };
   const seccionDe = v => CORTE().corte(datosCorte(v));
+  const medidasDe = v => PR().medidas(PR().solido(v.forma));
+  const textoDe = v => PR().solido(v.forma).texto;
+  // Un corte horizontal (paralelo a la base) con la maqueta armada.
+  const horizontal = v => v.inc === 0 && v.abrir === 0 && seccionDe(v).lados >= 3;
   const mesaCorte = {
     id: 'prisma-corte', titulo: 'El prisma que se corta', pieza: 'geo-corte-3d',
-    consigna: 'Gira el prisma con el dedo. Inclina, gira y sube el plano: mira qué sección plana deja el corte.',
+    consigna: 'Elige un sólido y gíralo con el dedo. Inclina, gira y sube el plano para ver la sección plana; despliégalo para ver su plantilla.',
     controles: [
-      { id: 'forma', etiqueta: 'Prisma', opciones: [{ valor: 'cubo', texto: 'Cubo' }, { valor: 'ladrillo', texto: 'Ladrillo' }] },
+      { id: 'forma', etiqueta: 'Sólido', opciones: SOLIDOS.map(valor => ({ valor, texto: { cubo: 'Cubo', ladrillo: 'Ladrillo', 'prisma-3': 'Triangular', 'prisma-6': 'Hexagonal',
+        oblicuo: 'Oblicuo', 'piramide-4': 'Pirámide', 'piramide-6': 'Pirámide hexagonal', tronco: 'Tronco' }[valor] })) },
       { id: 'inc', etiqueta: 'Inclinación', color: 'c-i', min: 0, max: 80, paso: 5, inicio: 0, unidad: '°', decimales: 0 },
       { id: 'giro', etiqueta: 'Giro', color: 'c-d', min: 0, max: 90, paso: 5, inicio: 0, unidad: '°', decimales: 0 },
-      { id: 'd', etiqueta: 'Altura del plano', color: 'c-o', min: -1.8, max: 1.8, paso: 0.2, inicio: 0, decimales: 1 },
+      { id: 'd', etiqueta: 'Altura del plano', color: 'c-o', min: -2.2, max: 2.2, paso: 0.2, inicio: 0, decimales: 1 },
+      { id: 'abrir', etiqueta: 'Desplegar', min: 0, max: 100, paso: 25, inicio: 0, unidad: '%', decimales: 0 },
     ],
     dibujo: v => ({ datos: datosCorte(v), estado: { plano: true } }),
-    lectura: v => { const s = seccionDe(v); return [s.lados >= 3 ? `Sección: ${s.nombre} · área ${s.area < 0.005 ? 'casi 0' : f(s.area)}` : 'El plano no toca el prisma']; },
+    lectura: v => {
+      const m = medidasDe(v), s = seccionDe(v);
+      if (v.abrir > 0) return [`${textoDe(v)}: lateral ${f(m.AL)}`, SEP, `total ${f(m.AT)}`];
+      if (s.lados < 3) return [`${textoDe(v)}: V = ${f(m.V)}`, SEP, 'el plano no lo toca'];
+      return [`${textoDe(v)}: V = ${f(m.V)}`, SEP, { v: 'c-o', t: `sección ${f(s.area)}` }].concat(v.inc === 0 ? [SEP, `base ${f(m.B)}`] : []);
+    },
     invitaciones: [
+      { texto: 'Saca un hexágono del cubo.',
+        logrado: v => v.forma === 'cubo' && seccionDe(v).lados === 6,
+        testigo: [{ forma: 'cubo', inc: 55, giro: 45, d: 0, abrir: 0 }],
+        bien: 'Seis caras cortadas, seis lados. Ningún prisma de cuatro caras laterales da más.',
+        pista: 'Inclina unos 55°, gira 45° y deja la altura en 0.' },
       { texto: 'Consigue una sección triangular de área 0,5 o más.',
         logrado: v => seccionDe(v).lados === 3 && seccionDe(v).area >= 0.5,
         bien: 'El plano cortó solo tres caras: las de una esquina.',
         pista: 'Inclina el plano y súbelo hasta que pase cerca de una esquina.' },
-      { texto: 'Saca un hexágono del cubo.',
-        logrado: v => v.forma === 'cubo' && seccionDe(v).lados === 6,
-        bien: 'Seis caras cortadas, seis lados. Ningún prisma de cuatro caras laterales da más.',
-        pista: 'Inclina unos 55°, gira 45° y deja la altura en 0.' },
-      { texto: 'Busca una sección de cinco lados.',
-        logrado: v => seccionDe(v).lados === 5,
-        bien: 'Cinco lados: el plano corta cinco de las seis caras.',
-        pista: 'Parte de un hexágono y sube un poco el plano.' },
-      { texto: 'En el ladrillo, logra una sección que no sea rectángulo ni triángulo.',
-        logrado: v => v.forma === 'ladrillo' && seccionDe(v).lados >= 4 && !['rectángulo', 'cuadrado'].includes(seccionDe(v).nombre),
-        bien: 'Inclinado en dos direcciones, el corte deja de ser rectángulo.',
-        pista: 'Usa inclinación y giro a la vez; con uno solo sale un rectángulo.' },
-      { texto: 'Guarda dos cortes del cubo con los mismos lados y distinta área.',
-        logrado: (v, guardados) => guardados.some(a => guardados.some(b => a.forma === 'cubo' && b.forma === 'cubo'
-          && seccionDe(a).lados >= 3 && seccionDe(a).lados === seccionDe(b).lados && Math.abs(seccionDe(a).area - seccionDe(b).area) > 0.01)),
-        bien: 'La forma se repite, pero el tamaño depende de dónde cortas.' },
+      { texto: 'Corta en horizontal el cubo y el oblicuo a la misma altura. Guarda los dos.',
+        logrado: (v, guardados) => guardados.some(a => a.forma === 'cubo' && horizontal(a)
+          && guardados.some(b => b.forma === 'oblicuo' && horizontal(b) && Math.abs(b.d - a.d) < 1e-9 && Math.abs(seccionDe(a).area - seccionDe(b).area) < 1e-9)),
+        testigo: [{ forma: 'cubo', inc: 0, giro: 0, d: 0.4, abrir: 0 }, { forma: 'oblicuo', inc: 0, giro: 0, d: 0.4, abrir: 0 }],
+        bien: 'Misma sección a cada altura, misma altura: mismo volumen, 8. Es el principio de Cavalieri.',
+        pista: 'Deja la inclinación en 0°, guarda el cubo; elige Oblicuo y guarda otra vez.' },
+      { texto: 'En la pirámide, corta en horizontal justo a media altura.',
+        logrado: v => v.forma === 'piramide-4' && horizontal(v) && Math.abs(v.d) < 1e-9,
+        testigo: [{ forma: 'piramide-4', inc: 0, giro: 0, d: 0, abrir: 0 }],
+        bien: 'A media altura, cada lado es la mitad: sección 2,25, un cuarto de la base 9.',
+        pista: 'Inclinación 0° y altura del plano 0: la mitad entre la base y la punta.' },
+      { texto: 'Despliega del todo el prisma oblicuo y lee su área lateral.',
+        logrado: v => v.forma === 'oblicuo' && v.abrir === 100,
+        bien: 'Sus caras laterales son paralelogramos: suman 18, más que los 16 del cubo.',
+        pista: 'Elige Oblicuo y lleva «Desplegar» a 100 %.' },
+      { texto: 'En el tronco, saca un trapecio.',
+        logrado: v => v.forma === 'tronco' && seccionDe(v).nombre === 'trapecio',
+        testigo: [{ forma: 'tronco', inc: 75, giro: 0, d: 0, abrir: 0 }],
+        bien: 'Las dos bases del tronco son paralelas: el plano las corta en dos lados paralelos.',
+        pista: 'Inclina el plano casi de pie, sin girarlo, y déjalo a media altura.' },
     ],
   };
 
@@ -856,7 +882,7 @@
     unidad: 'geometria.prisma-y-piramide',
     version: '0.2.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-corte-3d.js', '/nucleo/solidos3d.js', '/nucleo/kit/piezas/geo-piramides-3d.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/solidos3d.js', '/nucleo/prismas3d.js', '/nucleo/kit/piezas/geo-corte-3d.js', '/nucleo/kit/piezas/geo-piramides-3d.js'],
     historia: {
       texto: 'El problema 14 del papiro de Moscú, escrito en Egipto hace más de 3800 años, calcula el volumen de un tronco de pirámide de bases cuadradas: lados 4 y 2, altura 6. El procedimiento da 56, igual que la fórmula exacta de hoy. El papiro no explica cómo se obtuvo la regla.',
       pregunta: '¿Por qué el volumen no es el promedio de las bases por la altura?',
@@ -899,8 +925,12 @@
       { termino: 'sólidos semejantes', formas: ['sólidos semejantes', 'sólidos son semejantes'],
         def: 'Uno es copia a escala del otro: todas sus longitudes se multiplican por un mismo número k.',
         ejemplo: 'Con k = 1/2, el volumen queda en (1/2)³ = 1/8.', ver: ['semejanza'] },
+      { termino: 'principio de Cavalieri', formas: ['principio de Cavalieri', 'Cavalieri'],
+        def: 'Si dos sólidos de la misma altura tienen secciones de igual área a cada altura, tienen el mismo volumen.',
+        ejemplo: 'Un prisma oblicuo y uno recto de igual base y altura: 2 · 2 · 2 = 8 los dos.', ver: ['prisma oblicuo', 'sección plana'] },
     ],
-    // Laboratorio: primero el prisma que se corta, en 3D (exploración libre). La pirámide en su prisma y el tronco libre
+    // Laboratorio: primero el prisma que se corta, en 3D (exploración libre; ocho sólidos desde la Mesa 3.0, con su
+    // plantilla y Cavalieri: practica el prisma oblicuo y la pirámide). La pirámide en su prisma y el tronco libre
     // son más ricas que sus ideas; la última mesa es el corte de la idea 6 con su gesto.
     // La mesa de la escala trae sus retos en el primer objeto; los cuenta k³, la misma razón de la lectura.
     laboratorio: [mesaCorte, mesaTres3d, mesaEnPrisma, mesaTronco, Object.assign({ id: 'escala', titulo: 'Escala al cubo', pieza: 'geo-figura', invitaciones: [
@@ -917,7 +947,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
-      'prisma-corte': [],
+      'prisma-corte': ['prisma', 'piramide'],
       'tres-piramides-3d': ['piramide'],
       'piramide-en-prisma': ['piramide', 'prisma'],
       'tronco-libre': ['tronco-de-piramide'],
