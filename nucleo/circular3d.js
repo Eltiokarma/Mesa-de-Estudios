@@ -32,7 +32,7 @@
   const RS = 1.6;                     // radio mayor de cada caso en la escena
   const L_FLECHA = 1.3;               // la flecha más larga de un caso (p = 100 %, ritmo ×2) mide esto en la escena
   const LEJOS = 3.4;                  // la piedra suelta deja de verse más allá de esta distancia del eje (escena)
-  // sentido: +1 contra las agujas del reloj, visto desde +y (las de pie) o desde arriba (las acostadas); la bicicleta
+  // sentido: +1 contra las agujas del reloj, visto de frente (las de pie) o desde arriba (las acostadas); la bicicleta
   // avanza hacia +x, así que su rueda gira a favor de las agujas (−1). ang0: dónde arranca el punto (grados).
   const CASOS = {
     bici: { nombre: 'Rueda de bicicleta', R: 0.35, T: 0.4, plano: 'vertical', sentido: -1, ang0: 90, distancia: 6.6,
