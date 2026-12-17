@@ -89,18 +89,19 @@
       recto.push({ en: V.A, a: dirU(V.A, V.E), b: dirU(V.A, V.C) }, { en: V.E, a: dirU(V.E, V.A), b: dirU(V.E, V.F) });
       angulo(V.A, dirU(T0, T1), dirU(V.A, V.C), `φ ${fmtG(g.angulo)}`, r, [0.1, 0.25, 0]);
       medidas.push({ p: suma(mitad(V.A, V.E), [-0.5, 0, 0]), texto: `AE ${igual(g.distancia)}`, color: 'c-i' });
-      medidas.push({ p: suma(por(suma(T0, por(T1, 3)), 1 / 4), [0, -0.3, 0.25]), texto: 'copia de EF', color: '' });
+      medidas.push({ p: suma(por(suma(T0, por(T1, 3)), 1 / 4), [0, -0.3, 0.25]), texto: 'copia de EF', color: '', sigue: true });
     } else if (d.sit === 'perpendicular') {
       segs.push(seg(V.A, V.E, 'c-i', { clave: true }), seg(V.A, V.B, 'tinta'), seg(V.A, V.C, 'tinta'), seg(V.A, V.D, 'tinta'));
       for (const q of ['B', 'C', 'D']) recto.push({ en: V.A, a: [0, 1, 0], b: dirU(V.A, V[q]) });
       medidas.push({ p: suma(mitad(V.A, V.E), [-0.5, 0, 0]), texto: `AE ${igual(g.distancia)}`, color: 'c-i' });
     } else if (d.sit === 'proyeccion') {
       const P = K(g.pie);
-      segs.push(seg(V.A, V.G, 'c-o'), seg(V.A, P, 'tinta'), seg(V.G, P, 'c-i', { grosor: 1, disc: true, clave: true }));
+      segs.push(seg(V.A, V.G, 'c-o'), seg(V.A, P, 'tinta'), seg(V.G, P, 'c-i', { clave: true }));
       recto.push({ en: P, a: [0, 1, 0], b: dirU(P, V.A) });
-      angulo(V.A, dirU(V.A, P), dirU(V.A, V.G), `θ ${fmtG(g.angulo)}`, r, [-0.75, 0.05, 0.2]);
+      angulo(V.A, dirU(V.A, P), dirU(V.A, V.G), `θ ${fmtG(g.angulo)}`, 1.1);
+      medidas[medidas.length - 1].p = suma(V.A, [-0.7, 0.75, 0.3]);         // a la izquierda de la varilla: no tapa el arco
       medidas.push({ p: suma(mitad(V.G, P), [0.42, 0, 0]), texto: `GC ${igual(g.altura)}`, color: 'c-i' });
-      medidas.push({ p: suma(suma(V.A, por(resta(P, V.A), 0.72)), [0.35, -0.3, 0.3]), texto: `sombra AC ${igual(g.sombra)}`, color: '' });
+      medidas.push({ p: suma(suma(V.A, por(resta(P, V.A), 0.5)), [0.75, -0.3, 0.35]), texto: `sombra AC ${igual(g.sombra)}`, color: '' });
     } else if (d.sit === 'tres') {
       const ext = por(dirU(V.B, V.C), 0.5);
       segs.push(seg(V.E, V.A, 'c-i'), seg(V.A, V.B, 'tinta'), seg(resta(V.B, ext), suma(V.C, ext), 'tinta'), seg(V.E, V.B, 'c-o', { clave: true }));
@@ -214,10 +215,12 @@
   // El mundo, en tonos de la cáscara (docs/diseno.md): madera clara, paredes crema, zócalo y pizarra ciruela. Ninguno
   // se acerca a un color de variable (naranja, turquesa, carmín): las rectas se leen encima de todo.
   const MUNDO = {
-    claro: { tabla: '#ead9c2', junta: '#d3bfa5', veta: '#dfcbb0', pared: '#f7efe6', raya: '#f1e6da', zocalo: '#b9a9b8',
-      pizarra: '#3d3546', marco: '#a88d78', tiza: 'rgba(250,246,240,0.75)', vidrio: '#e4e9f0', luz: '#fbfaf6', arista: '#5b4d68' },
-    oscuro: { tabla: '#5a4a46', junta: '#463936', veta: '#524340', pared: '#3a3047', raya: '#3f344d', zocalo: '#2c2437',
-      pizarra: '#211b29', marco: '#6e5a53', tiza: 'rgba(235,228,240,0.6)', vidrio: '#4a4760', luz: '#5a5670', arista: '#d8cfe4' },
+    claro: { tabla: '#f0dcbf', junta: '#d2b28c', veta: '#e6cdaa', pared: '#fbefe2', raya: '#f5e3d1', zocalo: '#d9bc9a', riel: '#b8936f',
+      pizarra: '#3d3546', marco: '#9a7559', tiza: 'rgba(250,246,240,0.8)', vidrio: '#e2e8ef', luz: '#fdfcf8', arista: '#5b4d68',
+      base: '#8a6a55' },
+    oscuro: { tabla: '#5e4c45', junta: '#45362f', veta: '#56453f', pared: '#3b3048', raya: '#41354f', zocalo: '#4a3c45', riel: '#5c4a4a',
+      pizarra: '#1f1927', marco: '#6e5a53', tiza: 'rgba(235,228,240,0.65)', vidrio: '#4a4760', luz: '#5d5973', arista: '#d8cfe4',
+      base: '#4a3a35' },
   };
   const lienzo = (w, alto, pinta) => { const c = document.createElement('canvas'); c.width = w; c.height = alto; pinta(c.getContext('2d'), w, alto); return c; };
   function texturasAula(T, M, a, b, c) {
@@ -244,10 +247,13 @@
     const pared = (largo, cual) => lienzo(512, Math.round(512 * c / largo), (g, w, al) => {
       g.fillStyle = M.pared; g.fillRect(0, 0, w, al);
       g.fillStyle = M.raya; for (let x = 8; x < w; x += 28) g.fillRect(x, 0, 8, al);
-      g.fillStyle = M.zocalo; g.fillRect(0, al * 0.93, w, al * 0.07);
+      // Friso de madera abajo (un tercio del alto, hasta 1 m) con su riel: dice «aula» sin tapar nada.
+      const fr = Math.min(al * 0.3, (al / c) * 1); g.fillStyle = M.zocalo; g.fillRect(0, al - fr, w, fr);
+      g.fillStyle = M.riel; g.fillRect(0, al - fr - 5, w, 7); g.fillRect(0, al - 8, w, 8);
+      g.strokeStyle = M.riel; g.lineWidth = 2; for (let x = 40; x < w; x += 80) { g.beginPath(); g.moveTo(x, al - fr + 8); g.lineTo(x, al - 10); g.stroke(); }
       const px = w / largo;                                         // píxeles por metro
       if (cual === 'fondo') {
-        const pw = Math.min(largo * 0.62, 4.2) * px, ph = Math.min(c * 0.36, 1.3) * px, x0 = (w - pw) / 2, y0 = al * 0.3;
+        const pw = Math.min(largo * 0.66, 4.6) * px, ph = Math.min(c * 0.36, 1.3) * px, x0 = (w - pw) / 2, y0 = al * 0.2;
         g.fillStyle = M.marco; g.fillRect(x0 - 6, y0 - 6, pw + 12, ph + 12);
         g.fillStyle = M.pizarra; g.fillRect(x0, y0, pw, ph);
         // Un cubo dibujado a tiza: el aula vista desde lejos.
@@ -290,13 +296,18 @@
     const V = p => new T.Vector3(...p), A = Kit.ambiente3d, quieto = h.ahorro || sinMovimiento() || !A;
     const tocables = [], claves = [];
     // El lugar: piso de madera y dos paredes al fondo (solo por dentro), con la pizarra y la ventana.
-    const tx = texturasAula(T, M, d.a, d.b, d.c), mate = (map, extra) => new T.MeshLambertMaterial(Object.assign({ map }, extra || {}));
+    // Las paredes y el piso se iluminan un poco solos (emisivo con su propia textura): de frente a la luz no quedan grises.
+    const tx = texturasAula(T, M, d.a, d.b, d.c), mate = (map, ei, extra) => new T.MeshLambertMaterial(Object.assign({ map, emissive: new T.Color('#ffffff'), emissiveMap: map, emissiveIntensity: ei }, extra || {}));
     const [pA, pB, pC, pD] = F.piso;
     // El lugar no tapa rótulos ni se toca: los rótulos se atenúan solo detrás de una recta.
-    const piso = quad(T, [pA, pB, pC, pD], [0, 1, 0], mate(tx.piso)); piso.renderOrder = -3; piso.raycast = () => {}; g.add(piso);
+    const piso = quad(T, [pA, pB, pC, pD], [0, 1, 0], mate(tx.piso, 0.08)); piso.renderOrder = -3; piso.raycast = () => {}; g.add(piso);
     for (const w of F.paredes) {
-      const m = quad(T, w.pts, w.dentro, mate(tx[w.cual], { transparent: true, opacity: 0.94, depthWrite: false })); m.renderOrder = -2; m.raycast = () => {}; g.add(m);
+      const m = quad(T, w.pts, w.dentro, mate(tx[w.cual], 0.3, { depthWrite: false })); m.renderOrder = -2; m.raycast = () => {}; g.add(m);
     }
+    // La base de la maqueta: una tabla gruesa bajo el piso, un poco más grande, que apoya el aula en la mesa.
+    const ancho = pB[0] - pA[0], fondo = pA[2] - pD[2], base = new T.Mesh(new T.BoxGeometry(ancho + 0.3, 0.14, fondo + 0.3),
+      h.material(M.base));                                // un solo material: vivo3d libera material.dispose()
+    base.position.set(ancho / 2, -0.075, -fondo / 2); base.raycast = () => {}; g.add(base);
     // Las aristas del aula, finas: el marco donde viven las rectas.
     const pts = []; for (const s of F.aristas) pts.push(...s.de, ...s.a);
     const ga = new T.BufferGeometry(); ga.setAttribute('position', new T.Float32BufferAttribute(pts, 3));
@@ -319,7 +330,7 @@
         if (s.clave) o = enCentro(T, o, por(suma(s.de, s.a), 0.5));
       } else if (s.fantasma) {
         // La copia trasladada: un hilo translúcido, más grueso que la arista sobre la que cae (se ve encima de ella).
-        const m = h.barra(V(s.de), V(s.a), 0.06, col(s.color)); m.material.transparent = true; m.material.opacity = 0.4; m.material.depthWrite = false;
+        const m = h.barra(V(s.de), V(s.a), 0.06, col(s.color)); m.material.transparent = true; m.material.opacity = 0.5; m.material.depthWrite = false;
         o = enCentro(T, m, por(suma(s.de, s.a), 0.5)); o.userData.dice = 'una copia de EF, trasladada hasta cortar a AC';
       } else {
         o = h.barra(V(s.de), V(s.a), s.grosor === 2 ? 0.045 : 0.028, col(s.color));
@@ -348,22 +359,44 @@
       const q = 0.26, Ap = V(r.en), u = V(r.a).multiplyScalar(q), w = V(r.b).multiplyScalar(q), esq = Ap.clone().add(u).add(w);
       g.add(h.barra(Ap.clone().add(u), esq, 0.013, col('tinta')), h.barra(Ap.clone().add(w), esq, 0.013, col('tinta')));
     }
-    for (const r of F.rotulos) h.etiqueta(V(r.p).add(c0), r.texto, { color: r.color || undefined, letra: r.letra });
+    let etqCopia = null;
+    for (const r of F.rotulos) {
+      const el = h.etiqueta(V(r.p).add(c0), r.texto, { color: r.color || undefined, letra: r.letra });
+      if (r.sigue) etqCopia = { el, p: V(r.p).add(c0) };
+    }
 
     // Lo que explica llega solo, una vez por situación (no al cambiar una medida): la copia de EF baja hasta A; los velos
     // aparecen; la medida late. Nada de eso cambia un número de la figura.
-    const nueva = est && est.sit !== d.sit; if (est) est.sit = d.sit;
-    if (nueva && !quieto) {
+    // La llegada corre con su propio reloj, que arranca después de los dos primeros cuadros (el primero, con la escena
+    // recién armada, puede tardar). Si la app rearma la escena mientras tanto, sigue desde donde iba.
+    if (est && est.sit !== d.sit) { est.sit = d.sit; est.desde = null; est.cuadros = 0; }
+    if (est && est.desde !== 'hecho' && !quieto && typeof requestAnimationFrame === 'function') {
+      const DUR = A.DUR.paso * 1.4, curva = A.curvas.trasladar, yo = {};
+      est.anim = yo;
+      let pon, alFin;
       if (copia) {
-        const p0 = copia.o.position.clone();
-        copia.o.position.y = p0.y + copia.sube[1];
-        for (const ar of arcos) ar.visible = false;
-        A.transicion({ k: 0 }, { k: 1 }, A.DUR.paso * 1.4, 'trasladar', x => { copia.o.position.y = p0.y + copia.sube[1] * (1 - x.k); h.pedir(); },
-          () => { for (const ar of arcos) { ar.visible = true; A.pulso(ar); } h.pedir(); });
+        const y0 = copia.o.position.y;
+        pon = k => {
+          copia.o.position.y = y0 + copia.sube[1] * (1 - k); for (const ar of arcos) ar.visible = k >= 1;
+          if (etqCopia) h.moverEtiqueta(etqCopia.el, etqCopia.p.clone().setY(etqCopia.p.y + copia.sube[1] * (1 - k)));   // el rótulo baja con ella
+        };
+        alFin = () => arcos.forEach(ar => A.pulso(ar));
+      } else {
+        // Los planos aparecen en la primera mitad; al llegar, la medida late una vez.
+        pon = k => { for (const v of velos) v.m.material.opacity = v.op * Math.min(1, 2 * k); };
+        alFin = () => claves.forEach(o => A.pulso(o));
       }
-      for (const v of velos) A.transicion({ k: 0 }, { k: 1 }, A.DUR.largo, 'llegar', x => { v.m.material.opacity = v.op * x.k; h.pedir(); });
-      if (!copia) setTimeout(() => { for (const o of claves) A.pulso(o); }, A.DUR.largo);
-    }
+      const paso = () => {
+        if (est.anim !== yo) return;
+        const t = performance.now();
+        if (est.desde === null || est.cuadros < 2) { est.desde = t; est.cuadros++; }
+        const x = Math.min(1, (t - est.desde) / DUR);
+        pon(curva(x)); h.pedir();
+        if (x < 1) requestAnimationFrame(paso); else { est.desde = 'hecho'; alFin(); }
+      };
+      pon(est.desde === null ? 0 : curva(Math.min(1, (performance.now() - est.desde) / DUR)));
+      requestAnimationFrame(paso);
+    } else if (est) est.anim = null;
     if (est) est.claves = claves;
     return { aria: alt(d), tocables };
   }
@@ -373,7 +406,7 @@
     plano: d => dibujar(d),
     vista: d => vistaDe(d),
     clave: d => JSON.stringify([d.modo, d.vista || null]),
-    distancia: d => (d.modo === 'aula' ? 8 : 7.5), distMin: 4, distMax: 14,
+    distancia: d => (d.modo === 'aula' ? 7.8 : 7.5), distMin: 4, distMax: 14,
     // Atmósfera común de las mesas (nucleo/kit/ambiente3d.js): luz de estudio, sombra de contacto, brillo y movimiento.
     ambiente: 'mesa',
     tocar: o => (o && o.userData && o.userData.dice) || '',
@@ -429,7 +462,7 @@
       }
     }
     const m = Kit.vivo3d.montar(el, spec, op), soltar = m.soltar;
-    m.soltar = function () { if (obs) obs.disconnect(); return soltar.apply(this, arguments); };
+    m.soltar = function () { if (obs) obs.disconnect(); est.anim = null; return soltar.apply(this, arguments); };
     return m;
   }
 
