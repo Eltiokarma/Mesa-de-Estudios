@@ -744,7 +744,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/fisica/ondas-mecanicas.js",
       "requiere": [
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/ejes.js",
+       "/plantillas/ondas/motor.js",
+       "/nucleo/kit/piezas/fis-ondas-3d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -754,7 +756,7 @@
        "ondas-estacionarias": "Solo caben medias ondas",
        "intensidad-decibeles": "Los decibeles no se suman"
       },
-      "terminos": 33
+      "terminos": 34
      }
     },
     {

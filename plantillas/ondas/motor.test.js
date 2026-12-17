@@ -162,6 +162,59 @@ test('Doppler: acercarse sube la frecuencia, alejarse la baja; sin movimiento no
 });
 
 // 3. Errores de entrada
+test('mesa 3D «Cinco ondas»: v = λ·f en cada medio; la amplitud no cambia λ; la figura es la del motor de cada onda', () => {
+  const casos = ['soga', 'resorte', 'estanque', 'fija', 'dos'];
+  for (const caso of casos) for (const f of [0.5, 1, 1.5, 2, 2.5, 3]) {
+    const a = motor.mesa3d({ caso, f, A: 0.02, t: 0.3 }), b = motor.mesa3d({ caso, f, A: 0.1, t: 0.3 });
+    cerca(a.lambda * f, a.v, `${caso}: λ·f = v`);
+    cerca(a.lambda, b.lambda, `${caso}: A no cambia λ`);
+    for (const m of a.marcas) assert.ok(m.a > m.de && m.a <= (a.medio.largo || a.medio.radio) + 1e-9, `${caso}: marca dentro del medio`);
+    // Al cabo de 2 s (un número entero de períodos para f múltiplo de 0,5 Hz) la figura se repite: el bucle no salta.
+    const c = motor.mesa3d({ caso, f, A: 0.02, t: 2.3 });
+    const forma = r => (r.perfil || r.espiras).map(p => p[1]);
+    forma(a).forEach((y, i) => cerca(forma(c)[i], y, `${caso}: periódica`, 1e-9));
+  }
+  // Soga: cada punto solo sube y baja (su x no cambia) y la cresta avanza v·Δt.
+  const s1 = motor.mesa3d({ caso: 'soga', f: 1, A: 0.05, t: 0.1 }), s2 = motor.mesa3d({ caso: 'soga', f: 1, A: 0.05, t: 0.2 });
+  assert.deepEqual(s1.perfil.map(p => p[0]), s2.perfil.map(p => p[0]));
+  cerca(s2.marcas[0].de - s1.marcas[0].de, 3 * 0.1, 'la cresta avanza v·Δt', 1e-9);
+  // Resorte: cada espira se corre a lo largo, como máximo A, y vuelve; las compresiones van a v.
+  for (const t of [0, 0.37, 1.1]) {
+    const r = motor.mesa3d({ caso: 'resorte', f: 1.5, A: 0.08, t });
+    for (const [x0, x] of r.espiras) assert.ok(Math.abs(x - x0) <= 0.08 + 1e-12);
+    // Ninguna espira pasa a la siguiente (A·k < 1 en toda la mesa: 0,1 · 2π/(2/3) ≈ 0,94).
+    for (let i = 1; i < r.espiras.length; i++) assert.ok(r.espiras[i][1] > r.espiras[i - 1][1]);
+    // En el centro de una compresión las espiras están más juntas que en reposo.
+    const c0 = r.compresiones.find(x => x > 0.3 && x < 3.7);
+    if (c0 !== undefined) { const L = motor.longitudinal({ A: 0.08, f: 1.5, v: 2 }); assert.ok(L.compresion(c0, t) > 0); cerca(L.compresion(c0, t), 0.08 * L.k, 'compresión máxima'); }
+  }
+  for (const f of [0.5, 1, 1.5, 2, 2.5, 3]) assert.ok(0.1 * 2 * Math.PI * f / 2 < 1, 'A·k < 1 en el resorte');
+  // Estanque: la amplitud baja como 1/√r (la energía de un anillo, ∝ a²·r, se conserva) y λ es la distancia entre crestas.
+  const e = motor.circular({ A: 0.04, f: 1, v: 1, r0: 0.25 });
+  for (const [r1, r2] of [[0.5, 2], [1, 1.5]]) cerca(e.amplitud(r1) ** 2 * r1, e.amplitud(r2) ** 2 * r2, 'a²·r constante');
+  const cs = e.crestas(0.4, 3);
+  for (let i = 1; i < cs.length; i++) cerca(cs[i] - cs[i - 1], 1, 'crestas a λ');
+  for (const r of cs) cerca(e.y(r, 0.4), e.amplitud(r), 'arriba en la cresta', 1e-9);
+  // Cuerda fija: solo los armónicos; nodos quietos; f = n·f₁.
+  for (const f of [0.5, 1, 1.5, 2, 2.5, 3]) {
+    const r = motor.mesa3d({ caso: 'fija', f, A: 0.06, t: 0 });
+    assert.equal(r.n, 2 * f); cerca(r.n * r.f1, f, 'f = n·f₁');
+    for (const x of r.nodos) for (const t of [0.13, 0.71]) cerca(motor.estacionaria({ L: 3, v: 3, n: r.n, A: 0.03 }).y(x, t), 0, 'nodo quieto', 1e-12);
+    for (const x of r.vientres) cerca(r.envolvente.reduce((m, p) => (Math.abs(p[0] - x) < 1e-9 ? p[1] : m), 0.06), 0.06, 'el vientre llega a A');
+  }
+  assert.throws(() => motor.mesa3d({ caso: 'fija', f: 0.75, A: 0.02 }), /armónico/);
+  // Soga que cambia: continua en el nudo, la misma f a los dos lados, y lo que pasa lleva la amplitud t·A.
+  for (const t of [0, 0.21, 0.6]) {
+    const r = motor.mesa3d({ caso: 'dos', f: 1, A: 0.03, t, muestras: 7 });   // x = 0, 1, 2, 3 (el nudo), 4, 5, 6
+    const izq = 0.03 * Math.sin(-2 * Math.PI * t) * (1 + r.coefR);
+    cerca(r.perfil[3][1], izq, 'continua en el nudo', 1e-12);
+    // Un período después, todo igual (la misma f a los dos lados).
+    const r2 = motor.mesa3d({ caso: 'dos', f: 1, A: 0.03, t: t + 1, muestras: 7 });
+    r.perfil.forEach((p, i) => cerca(r2.perfil[i][1], p[1], 'misma f', 1e-9));
+  }
+  cerca(motor.mesa3d({ caso: 'dos', f: 1, A: 0.03 }).amplitud2, 0.02, 't·A = 2/3 · 3 cm');
+  assert.throws(() => motor.mesa3d({ caso: 'tubo', f: 1, A: 0.02 }), /caso/);
+});
 test('errores de entrada', () => {
   assert.throws(() => motor.cuerda({ T: -1, mu: 0.01 }));
   assert.throws(() => motor.cuerda({ T: 100 }));
