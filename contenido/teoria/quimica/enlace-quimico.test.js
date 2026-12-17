@@ -395,3 +395,20 @@ test('redacción: el grano de sal del «Lee» no dice «billones»', () => {
   const lee = def.ideas.flatMap(i => (i.lee && i.lee.tarjetas) || []).map(t => plano(t.texto)).join(' ');
   assert.ok(/grano/.test(lee) && !/billones/.test(lee));
 });
+
+// Mesa 3.0 (17 dic): «Red o moléculas». Va primera, con id nuevo; las mesas que ya estaban siguen con su id. El tipo
+// de enlace de la lectura es el del motor de plantillas/enlace, y hay sólidos de las cuatro maneras de armarse.
+test('Red o moléculas: primera del laboratorio, tipo del motor y casos variados', () => {
+  const ME = require('../../../plantillas/enlace/motor.js'), X = require('../../../nucleo/enlace3d.js'), E = require('../../../nucleo/ecuacion.js');
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['red-o-moleculas', 'dos-atomos', 'resonancia-libre']);
+  const mesa = def.laboratorio[0], ops = mesa.controles.find(c => c.id === 's').opciones.map(o => o.valor);
+  assert.ok(ops.length >= 5);
+  assert.equal(new Set(ops.map(k => X.sustancia(k, 1).estructura)).size, 4);
+  for (const s of ops) {
+    const x = X.sustancia(s, 1), te = ME.tipoEnlace(...x.par), l = E.texto(mesa.lectura({ s, n: 1, t: 0 }));
+    assert.ok(l.includes(te.porAtomos === 'covalente' ? te.tipo : te.porAtomos), `${s}: ${l}`);
+    assert.ok(l.includes(x.sueltas ? `${x.moleculas} moléculas sueltas` : '0 moléculas'), `${s}: ${l}`);
+  }
+  // La teoría no cambió: las cinco ideas siguen en su orden.
+  assert.deepEqual(def.ideas.map(i => i.id), ['tres-enlaces', 'enlace-ionico', 'lewis-octeto', 'dativo-excepciones', 'resonancia']);
+});

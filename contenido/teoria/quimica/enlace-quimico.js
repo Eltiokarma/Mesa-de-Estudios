@@ -31,11 +31,12 @@
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
   // El motor de plantillas/enlace da los electrones de valencia, la ΔEN, el Lewis de átomo central y la resonancia.
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/enlace/motor.js'))
-    : fabrica(root.Kit, root.MotorEnlace);
+  // nucleo/enlace3d.js arma el trozo de sólido de la mesa 3D «Red o moléculas» (Mesa 3.0, 17 dic).
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/enlace/motor.js'), require('../../../nucleo/enlace3d.js'))
+    : fabrica(root.Kit, root.MotorEnlace, root.Enlace3D);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, M) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, M, S3D) {
   'use strict';
   const f = (x, d = 2) => Kit.formatear(x, d);
   function azar(s) {
@@ -2057,6 +2058,59 @@
   const dobleCerca = (dib, pt) => [0, 1, 2, 3].reduce((a, b) => { const pa = mitad(dib, a), pb = mitad(dib, b); return (pb.x - pt.x) ** 2 + (pb.y - pt.y) ** 2 < (pa.x - pt.x) ** 2 + (pa.y - pt.y) ** 2 ? b : a; });
 
   // ---------- Laboratorio ----------
+  // Mesa 3.0 (17 dic 2026): «Red o moléculas». El alumno elige un sólido real; el motor de plantillas/enlace dice el
+  // tipo de enlace (por los átomos, con la guía de ΔEN para lo polar) y nucleo/enlace3d.js arma el trozo: red iónica,
+  // red covalente, moléculas sueltas o red metálica. Una luz recorre los enlaces desde el átomo señalado (control t, se
+  // mueve solo): en una red llega a todo el trozo; en las moléculas no sale de la suya. Es la idea central de la mesa:
+  // la fórmula de una red da la proporción, no una molécula (EN1). Exploración libre: sin predicciones.
+  const SOLIDOS = ['NaCl', 'MgO', 'CaF2', 'C', 'SiO2', 'H2O', 'CO2', 'CH4', 'Cl2', 'Al'];
+  const MUESTRA = { NaCl: 'sal', MgO: 'ladrillo', CaF2: 'octaedro', C: 'gema', SiO2: 'cuarzo', H2O: 'hielo', CO2: 'hielo-seco', CH4: 'globo', Cl2: 'frasco', Al: 'papel' };
+  const ION_SUP = { '+': '⁺', '−': '⁻', '2+': '²⁺', '2−': '²⁻' };
+  const solidoDe = v => S3D.sustancia(v.s, v.n);
+  const luzDe = v => S3D.luz(solidoDe(v), v.t);
+  const conCarga = (x, t) => (x.iones ? `${t}${ION_SUP[x.iones[t]]}` : t);
+  const molTxt = k => (k === 1 ? '1 molécula' : `${k} moléculas`);
+  function dibujoSolido(v) {
+    const x = solidoDe(v), L = S3D.luz(x, v.t), [a, b] = x.par, c = x.atomos[x.centro];
+    const rotulos = [{ texto: `ΔEN ${f(x.dEN)}: ${x.guia}`, donde: 'arriba', color: 'c-i' },
+      { texto: `${x.nombre}: ${molTxt(x.moleculas)}`, donde: 'muestra' }];
+    if (x.sueltas) rotulos.push({ texto: `1 molécula de ${x.formula}`, en: x.centro, lado: 'izq' });
+    else {
+      rotulos.push({ texto: x.completo ? `${conCarga(x, c.t)}: ${x.vecinos} vecinos` : conCarga(x, c.t), en: x.centro, lado: 'der' });
+      // El otro elemento se rotula en el vecino más bajo, al otro costado: así no choca con el del señalado.
+      const otros = x.vecinosDe.filter(j => x.atomos[j].t !== c.t).sort((i, j) => x.atomos[i].p[1] - x.atomos[j].p[1] || i - j);
+      if (otros.length) rotulos.push({ texto: conCarga(x, x.atomos[otros[0]].t), en: otros[0], lado: 'izq' });
+    }
+    const como = { 'red iónica': 'iones de carga opuesta alternados', 'red covalente': 'átomos unidos por pares compartidos, todos enlazados', 'moléculas': `${molTxt(x.moleculas)} sueltas, sin enlace entre ellas`, 'red metálica': 'cationes en un mar de electrones' }[x.estructura];
+    return { datos: {
+      clave: x.clave, formula: x.formula, nombre: x.nombre, muestra: MUESTRA[x.clave], n: x.n, atomos: x.atomos, enlaces: x.enlaces, uniones: x.uniones,
+      centro: x.centro, vecinosDe: x.vecinosDe, luz: L.atomos, electrones: x.electrones ? S3D.electrones(x.n, 2 * v.t / 100) : null, rotulos,
+      alt: `${x.formula} (${x.nombre}), ${a}–${b}: ΔEN ${f(x.dEN)}, enlace ${x.guia}. Trozo de ${x.estructura}: ${como}. `
+        + `${x.sueltas ? `La luz recorre una molécula y no pasa a las otras` : `La luz llega por los enlaces a ${L.alcanzados} de ${L.total} átomos`}.` }, estado: {} };
+  }
+  // Lo que la mesa hace en la página (j.montar de app/teoria.js): al elegir otro sólido o cambiar las celdas, la luz
+  // vuelve a salir del átomo señalado. Con movimiento reducido la luz no corre sola: se muestra ya recorrida.
+  function montarSolido(controles, o) {
+    const raiz = controles && controles.closest && controles.closest('.te-labo, .te-idea');
+    if (!raiz || typeof window === 'undefined') return;
+    const v = o.valores, quieto = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    let clave = `${v.s},${v.n}`;
+    const revisar = () => {
+      if (!controles.isConnected) { soltar(); return; }
+      if (`${v.s},${v.n}` !== clave) { clave = `${v.s},${v.n}`; o.pintar({ t: quieto() ? 100 : 0 }); }
+    };
+    const alCambiar = () => setTimeout(revisar, 0);
+    function soltar() { raiz.removeEventListener('click', alCambiar); raiz.removeEventListener('input', alCambiar); }
+    raiz.addEventListener('click', alCambiar); raiz.addEventListener('input', alCambiar);
+    if (quieto()) o.pintar({ t: 100 });
+  }
+  function lecturaSolido(v) {
+    const x = solidoDe(v), [a, b] = x.par;
+    const resto = x.sueltas ? `${molTxt(x.moleculas)} sueltas` : `red, 0 moléculas${x.completo ? `, ${x.vecinos} vecinos` : ''}`;
+    if (x.enlace === 'metálico') return [`${a}–${b}: metálico; ${resto}`];
+    return [`${a}–${b}: `, Ne(`ΔEN ${f(x.dEN)}`), `, ${x.guia}; ${resto}`];
+  }
+
   // Mesa de la idea 1: dos átomos y el enlace que forman. El tipo por los elementos (metal con no metal, iónico) manda;
   // la ΔEN y la guía de 1,7 se muestran al lado, para ver dónde coinciden y dónde no (Mg–Br, Na–H).
   const MESA_A = ['Li', 'Na', 'K', 'Mg', 'Ca', 'H', 'C', 'N', 'Cl'], MESA_B = ['H', 'C', 'N', 'O', 'F', 'Cl', 'Br'];
@@ -2082,7 +2136,8 @@
     calidad: 2,
     colores: COLORES,
     estado: 'completa',
-    requiere: ['/nucleo/elementos.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/quim-molecula.js', '/nucleo/kit/piezas/quim-enlace.js', '/plantillas/enlace/motor.js'],
+    requiere: ['/nucleo/elementos.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/quim-molecula.js', '/nucleo/kit/piezas/quim-enlace.js', '/plantillas/enlace/motor.js',
+      '/nucleo/enlace3d.js', '/nucleo/kit/piezas/quim-red-3d.js', '/nucleo/kit/piezas/quim-solido-3d.js'],
     // Tabla de letras (propuesta §7; regla letras-datos).
     letras: { Z: 'número atómico', X: 'un elemento sin nombre', Q: 'un elemento sin nombre', R: 'un elemento sin nombre', e: 'electrón', 'δ': 'carga parcial' },
     glosarioSin: ['red cristalina'],
@@ -2170,6 +2225,38 @@
     ],
     laboratorio: [
       {
+        // Mesa 3.0 (17 dic 2026): exploración libre en 3D, sin predicciones. El trozo lo arma nucleo/enlace3d.js.
+        id: 'red-o-moleculas', titulo: 'Red o moléculas', pieza: 'quim-solido-3d',
+        consigna: 'Elige un sólido y mira por dónde corre la luz: por los enlaces llega a toda la red, pero no salta entre moléculas. Gira.',
+        controles: [
+          { id: 's', etiqueta: 'Sólido', opciones: SOLIDOS.map(k => ({ valor: k, texto: `${S3D.SUSTANCIAS[k].formula} (${S3D.SUSTANCIAS[k].nombre})` })) },
+          { id: 'n', etiqueta: 'Celdas por lado', min: 1, max: 2, paso: 1, inicio: 1, decimales: 0 },
+          { id: 't', etiqueta: 'Luz', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 20 } },
+        ],
+        dibujo: v => dibujoSolido(v),
+        lectura: v => lecturaSolido(v),
+        montar: montarSolido,
+        invitaciones: [
+          { texto: 'Agranda el trozo de sal y busca alguna molécula.', logrado: v => v.s === 'NaCl' && v.n === 2,
+            bien: 'Más de cien iones y ninguna molécula: cada ion queda rodeado de seis del otro signo.', pista: 'Con la sal elegida, sube las celdas por lado.' },
+          { texto: 'Deja que la luz recorra todo el diamante.', logrado: v => v.s === 'C' && luzDe(v).todo,
+            bien: 'Cada C se une a cuatro y todo queda enlazado: el diamante es una sola red.', pista: 'Elige el diamante y espera, o sube la luz con +.' },
+          { texto: 'Busca un sólido donde la luz no pueda pasar de una molécula a otra.',
+            logrado: v => { const x = solidoDe(v); return x.sueltas && luzDe(v).alcanzados === S3D.luz(x, 100).alcanzados; },
+            bien: 'Dentro de cada molécula hay enlaces; entre una y otra, solo una atracción débil.', pista: 'Prueba el hielo o el CO₂ y espera a que la luz se detenga.' },
+          { texto: 'Encuentra un covalente polar que forme red y no moléculas.',
+            logrado: v => { const x = solidoDe(v); return x.guia === 'covalente polar' && !x.sueltas; },
+            bien: 'En la arena, cada Si se une a cuatro O: enlace polar, pero en red.', pista: 'Mira la ΔEN de cada sólido sin moléculas.' },
+          { texto: 'Guarda dos sólidos con ΔEN 0 que se armen distinto.',
+            logrado: (v, g) => g.some(p => g.some(q => solidoDe(p).dEN === 0 && solidoDe(q).dEN === 0 && solidoDe(p).estructura !== solidoDe(q).estructura)),
+            bien: 'Cada Cl arma un enlace y queda en Cl₂; cada C arma cuatro: red.', pista: 'Prueba el cloro, el diamante y el aluminio.' },
+          { texto: 'Guarda dos sólidos iónicos con distinta proporción de iones.',
+            logrado: (v, g) => g.some(p => g.some(q => { const a = solidoDe(p), b = solidoDe(q), r = x => Object.values(x.razon).sort().join(':');
+              return a.enlace === 'iónico' && b.enlace === 'iónico' && r(a) !== r(b); })),
+            bien: 'CaF₂: dos F⁻ por cada Ca²⁺. El Ca²⁺ tiene 8 vecinos; el F⁻, 4.', pista: 'Compara la sal con la fluorita.' },
+        ],
+      },
+      {
         id: 'dos-atomos', titulo: 'Dos átomos, un enlace', pieza: 'quim-molecula',
         consigna: 'Elige dos átomos. Mira si quedan iones o comparten un par, y compara el tipo con lo que dice la guía de ΔEN.',
         controles: [
@@ -2204,7 +2291,7 @@
         ],
       },
     ],
-    laboratorioIdeas: { 'dos-atomos': ['tres-enlaces'], 'resonancia-libre': ['resonancia'] },
+    laboratorioIdeas: { 'red-o-moleculas': ['tres-enlaces', 'enlace-ionico'], 'dos-atomos': ['tres-enlaces'], 'resonancia-libre': ['resonancia'] },
     ideas: [tres, ionico, lewisIdea, excepciones, resonancia],
   };
 });
