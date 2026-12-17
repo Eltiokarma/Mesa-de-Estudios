@@ -272,16 +272,33 @@
       const atras = V(d.flechaV.de).sub(V(d.flechaV.a)); if (atras.length() > 1e-6) atras.normalize();
       const afuera = b.clone().sub(f); if (afuera.length() > 1e-6) afuera.normalize();
       const fuera = (p, otro) => (p.distanceTo(f) < d.rCentral * 1.08 ? otro : p);
-      h.moverEtiqueta(q.eV, lejos(d.flechaV, 0.3), r.v || '');
-      h.moverEtiqueta(q.eF, fuera(lejos(d.flechaF, 0.3), b.clone().addScaledVector(atras, 0.5).addScaledVector(afuera, -0.05)), r.F || '');
+      const pV = lejos(d.flechaV, 0.3), pF = fuera(lejos(d.flechaF, 0.3), b.clone().addScaledVector(atras, 0.5).addScaledVector(afuera, -0.05));
+      const sep = separar(pV.toArray(), pF.toArray(), vistaDe(d));
+      h.moverEtiqueta(q.eV, pV, r.v || '');
+      h.moverEtiqueta(q.eF, pF.add(new T.Vector3(...sep)), r.F || '');
       if (q.eR) h.moverEtiqueta(q.eR, fuera(f.clone().lerp(b, 0.42).addScaledVector(atras, -0.3), b.clone().addScaledVector(afuera, 0.42)), r.r || '');
       return true;
     },
   };
+  // Que el rótulo de F no pise al de v (17 dic, revisión de capturas): con la vista de partida se estima dónde cae cada
+  // uno en la pantalla (en unidades de la escena: un rótulo mide unas 1,9 de ancho y 0,4 de alto); si se pisan, el de F
+  // se corre en vertical en la pantalla lo justo para despegarse. Devuelve el corrimiento en coordenadas del grupo.
+  function separar(pV, pF, v) {
+    const a = girar(pV, v.giro, v.inclinacion), b = girar(pF, v.giro, v.inclinacion), dx = b[0] - a[0], dy = b[1] - a[1];
+    if (Math.abs(dx) >= 1.9 || Math.abs(dy) >= 0.48) return [0, 0, 0];
+    const falta = (dy >= 0 ? 1 : -1) * (0.48 - Math.abs(dy));
+    return desgirar([0, falta, 0], v.giro, v.inclinacion);
+  }
+  // Lo inverso de girar: de la pantalla al grupo.
+  function desgirar(p, giro, inc) {
+    const a = rad(giro || 0), b = rad(inc || 0);
+    const y = p[1] * Math.cos(b) + p[2] * Math.sin(b), z = -p[1] * Math.sin(b) + p[2] * Math.cos(b);
+    return [p[0] * Math.cos(a) - z * Math.sin(a), y, p[0] * Math.sin(a) + z * Math.cos(a)];
+  }
   // El tramo más cercano a quien mira (y física más negativa), para su rótulo.
   function delante(ts) { return ts.reduce((m, t) => (centro(t)[1] < centro(m)[1] ? t : m), ts[0]); }
   function centro(t) { const s = [0, 0, 0]; for (const p of t) { s[0] += p[0]; s[1] += p[1]; s[2] += p[2]; } return s.map(x => x / t.length); }
   const montar = (el, op) => Kit.vivo3d.montar(el, SPEC, op);
 
-  return { id: 'fis-orbita-3d', dibujar, alt, montar, plano, girar, aTres, mallas, forma, colorTierra, colorLuna, OBJ, VAR };
+  return { id: 'fis-orbita-3d', dibujar, alt, montar, plano, girar, desgirar, separar, aTres, mallas, forma, colorTierra, colorLuna, OBJ, VAR };
 });

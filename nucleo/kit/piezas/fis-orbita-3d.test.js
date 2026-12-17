@@ -60,3 +60,15 @@ test('los colores de los objetos se separan de los cinco colores de variable (Δ
   for (let la = -80; la <= 80; la += 10) for (let lo = -180; lo < 180; lo += 10) tonos.add(P.colorTierra(la * Math.PI / 180, lo * Math.PI / 180));
   assert.ok(tonos.has(P.OBJ.oceano) && tonos.has(P.OBJ.hielo) && [...tonos].length > 20);
 });
+
+test('los rótulos de F y v no se pisan en la vista de partida: separar los despega en la pantalla', () => {
+  for (const v of [{ giro: 20, inclinacion: 34 }, { giro: 35, inclinacion: 80 }, { giro: 20, inclinacion: 80 }]) {
+    for (let k = 0; k < 200; k++) {
+      const pV = [Math.sin(k) * 2, Math.cos(k * 1.3) * 2, Math.sin(k * 0.7)], pF = pV.map((x, i) => x + Math.sin(k * (i + 2)) * 0.6);
+      const s = P.separar(pV, pF, v), q = pF.map((x, i) => x + s[i]);
+      const a = P.girar(pV, v.giro, v.inclinacion), b = P.girar(q, v.giro, v.inclinacion);
+      assert.ok(Math.abs(b[0] - a[0]) >= 1.9 - 1e-9 || Math.abs(b[1] - a[1]) >= 0.48 - 1e-9, `vista ${JSON.stringify(v)}, caso ${k}`);
+      assert.ok(Math.abs(b[0] - a[0] - (P.girar(pF, v.giro, v.inclinacion)[0] - a[0])) < 1e-9, 'solo se corre en vertical');
+    }
+  }
+});
