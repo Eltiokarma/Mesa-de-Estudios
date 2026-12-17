@@ -34,11 +34,11 @@
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
   const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/cinetica/motor.js'),
-    require('../../../plantillas/cinetica-practica/motor.js'))
-    : fabrica(root.Kit, root.MotorCinetica, root.MotorCineticaPractica);
+    require('../../../plantillas/cinetica-practica/motor.js'), require('../../../nucleo/choques3d.js'))
+    : fabrica(root.Kit, root.MotorCinetica, root.MotorCineticaPractica, root.Choques3d);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, MC, MP) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, MC, MP, C3) {
   'use strict';
   const idx = (s, k) => ((s % k) + k) % k;
   const SEP = '   ·   ';
@@ -1386,7 +1386,63 @@
     if (val.cat === 'si') d.curvas.push({ puntos: muestra(formaPerfil(RL, RL + labEaCat(val), RL + val.dh), 0, 14, 84), discontinua: true, rotulo: 'con catalizador', en: [7.6, RL + labEaCat(val) + 4] });
     return d;
   };
+  // Mesa 3D (Mesa 5, 17 dic 2026): «Choques que reaccionan». Dos cajas de vidrio en cámara lenta, la de base a la izquierda
+  // y la del alumno a la derecha; o la barrera, un perfil de energía con partículas que suben. Todo lo calcula
+  // nucleo/choques3d.js (C3); la pieza quim-choques-3d solo dibuja. Rapidez v = Z · p · f: choques por segundo, fracción
+  // bien orientada y fracción con energía suficiente, e^(−Eₐ/RT).
+  const Sd = col('c-d', 'superficie');
+  const pct = x => `${f(100 * x, 0)} %`;
+  const choques = val => C3.escena(val);
+  const rapideces = val => { const izq = C3.referencia(val.caso, val); return { izq: C3.rapidez(izq), der: C3.rapidez(val) }; };
+  const veces3 = val => { const r = rapideces(val); return r.der.v / r.izq.v; };
+  const fracB = val => C3.fraccion(C3.ea(val.cat), val.T);
+  const lecturaChoques = val => {
+    const r = rapideces(val), x = Vf(`v ×${f(r.der.v / r.izq.v, 1)}`);
+    if (val.caso === 'temperatura') return [Th(`${val.T} °C`), `: ${pct(r.der.f)} de los choques con energía · `, x];
+    if (val.caso === 'concentracion') return [Co(`${val.n} + ${val.n}`), `: ${f(r.der.Z, 1)} choques por segundo · `, x];
+    if (val.caso === 'superficie') return [Sd(`superficie ×${C3.area(val.trozos)}`), `: ${f(r.der.Z, 0)} choques por segundo · `, x];
+    if (val.caso === 'catalizador') return [Ea_, ` = ${f(r.der.ea, 0)} kJ/mol: ${pct(r.der.f)} con energía · `, x];
+    return [Ea_, ` = ${f(C3.ea(val.cat), 0)} · `, Th(`RT = ${f(C3.R * (val.T + 273) / 1000, 1)}`), ` kJ/mol: pasa el ${pct(fracB(val))}`];
+  };
+  const MESA_CHOQUES = {
+    id: 'choques-3d', titulo: 'Choques que reaccionan', pieza: 'quim-choques-3d',
+    consigna: 'Gira las cajas, elige una situación y mueve su control. Compara derecha e izquierda: cada ficha violeta es una reacción. Va en cámara lenta.',
+    controles: [
+      { id: 'caso', etiqueta: 'Situación', opciones: [{ valor: 'temperatura', texto: 'Calentar' }, { valor: 'concentracion', texto: 'Concentrar' },
+        { valor: 'superficie', texto: 'Moler el sólido' }, { valor: 'catalizador', texto: 'Catalizador' }, { valor: 'barrera', texto: 'La barrera' }] },
+      { id: 'T', etiqueta: 'Temperatura', color: 'c-h', min: 0, max: 150, paso: 25, inicio: 75, unidad: '°C', decimales: 0 },
+      { id: 'n', etiqueta: 'Partículas de cada reactivo', color: 'c-o', min: 4, max: 12, paso: 2, inicio: 8, decimales: 0 },
+      { id: 'trozos', etiqueta: 'Trozos del sólido', opciones: [{ valor: 8, texto: '8 trozos' }, { valor: 1, texto: 'Entero' }, { valor: 27, texto: '27 trozos' }] },
+      { id: 'cat', etiqueta: 'Catalizador', opciones: [{ valor: 'no', texto: 'Sin' }, { valor: 'si', texto: 'Con (Eₐ a la mitad)' }] },
+      { id: 't', etiqueta: 'tiempo', min: 0, max: 12, paso: 0.5, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 1, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: choques(val), estado: {} }),
+    lectura: lecturaChoques,
+    invitaciones: [
+      { texto: 'Con «Calentar», haz que la derecha reaccione el doble de rápido que a 25 °C.',
+        logrado: val => val.caso === 'temperatura' && veces3(val) >= 2,
+        pista: 'Sube la temperatura con + y mira los destellos.', bien: 'Al calentar, muchos más choques traen la energía para pasar la barrera.' },
+      { texto: 'Con «Concentrar», haz que la derecha vaya 5 veces más rápido que con 4 + 4.',
+        logrado: val => val.caso === 'concentracion' && veces3(val) >= 5,
+        bien: 'Con más de cada reactivo, cada A tiene más B con quien chocar.' },
+      { texto: 'Con «Moler el sólido», deja expuesta el triple de superficie que el sólido entero.',
+        logrado: val => val.caso === 'superficie' && C3.area(val.trozos) === 3,
+        bien: '27 trozos tienen el triple de superficie: el triple de choques con B.' },
+      { texto: 'Con «Catalizador», haz que la derecha vaya 3 veces más rápido que la izquierda.',
+        logrado: val => val.caso === 'catalizador' && val.cat === 'si' && veces3(val) >= 3,
+        pista: 'Pon el catalizador y prueba otra temperatura.', bien: 'En frío el catalizador pesa más: con la barrera alta, casi nada pasaba.' },
+      { texto: 'En «La barrera», haz que pase al menos 1 de cada 4 partículas.',
+        logrado: val => val.caso === 'barrera' && fracB(val) >= 0.25,
+        pista: 'Calienta al máximo y mira: ¿alcanza? Prueba bajar la loma.', bien: 'Solo bajando la barrera: sin catalizador, ni a 150 °C pasa 1 de cada 4.' },
+      { texto: 'Guarda la barrera en frío y en caliente, igual catalizador, con el doble que pasa.',
+        logrado: (val, g) => val.caso === 'barrera' && g.some(x => x.caso === 'barrera' && x.T === val.T && x.cat === val.cat)
+          && g.some(x => x.caso === 'barrera' && x.cat === val.cat && (fracB(val) / fracB(x) >= 2 || fracB(x) / fracB(val) >= 2)),
+        testigo: [{ caso: 'barrera', T: 0, n: 8, trozos: 8, cat: 'no', t: 0 }, { caso: 'barrera', T: 150, n: 8, trozos: 8, cat: 'no', t: 0 }],
+        bien: 'La loma no cambió: cambió cuántas partículas traen la energía para subirla.' },
+    ],
+  };
   const LAB = [
+    MESA_CHOQUES,
     {
       id: 'curva-con-todo', titulo: 'La curva con todo', pieza: 'ejes',
       consigna: 'La reacción corre sola (12 min en 6 s). Elige el orden, k y [A]₀, y mira cuánto queda en cada instante.',
@@ -1469,12 +1525,13 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/plantillas/cinetica/motor.js', '/plantillas/cinetica-practica/motor.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/quim-cinetica.js'],
+    requiere: ['/plantillas/cinetica/motor.js', '/plantillas/cinetica-practica/motor.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/quim-cinetica.js',
+      '/nucleo/choques3d.js', '/nucleo/kit/piezas/quim-choques-3d.js'],
     letras: LETRAS_U,
     historia: HISTORIA,
     glosario: GLOSARIO,
     laboratorio: LAB,
-    laboratorioIdeas: { 'curva-con-todo': ['vida-media'], 'perfil-catalizador': ['perfil-energia', 'catalizador-mecanismo'] },
+    laboratorioIdeas: { 'choques-3d': ['factores-velocidad'], 'curva-con-todo': ['vida-media'], 'perfil-catalizador': ['perfil-energia', 'catalizador-mecanismo'] },
     ideas: [velocidad, perfilEnergia, factores, catalizador, orden, vidaMedia],
     _probar: PROBAR,
   };

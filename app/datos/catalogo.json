@@ -2112,7 +2112,9 @@
        "/plantillas/cinetica/motor.js",
        "/plantillas/cinetica-practica/motor.js",
        "/nucleo/kit/piezas/ejes.js",
-       "/nucleo/kit/piezas/quim-cinetica.js"
+       "/nucleo/kit/piezas/quim-cinetica.js",
+       "/nucleo/choques3d.js",
+       "/nucleo/kit/piezas/quim-choques-3d.js"
       ],
       "ideas": 6,
       "titulos": {
