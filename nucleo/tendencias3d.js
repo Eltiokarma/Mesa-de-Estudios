@@ -104,12 +104,13 @@
   const crece = p => prop(p).crece;
 
   // ---------- Alturas, extremos, tendencia y excepciones ----------
-  const HMAX = 3.0;
+  const HMAX = 2.4;
   const maximo = p => Math.max(...ZS.map(z => valor(p, z)).filter(v => v !== null));
   const alto = (p, Z) => { const v = valor(p, Z); return v === null ? null : HMAX * v / maximo(p); };
   function extremo(p, mayor) {
     let mejor = null;
-    for (const z of ZS) { const v = valor(p, z); if (v !== null && (mejor === null || (mayor ? v > valor(p, mejor) : v < valor(p, mejor)))) mejor = z; }
+    // En un empate, el mayor se queda con el de Z menor y el menor con el de Z mayor (la EN del K y del Rb: 0,82).
+    for (const z of ZS) { const v = valor(p, z); if (v !== null && (mejor === null || (mayor ? v > valor(p, mejor) : v <= valor(p, mejor)))) mejor = z; }
     return mejor;
   }
   const debajo = Z => { const e = elemento(Z); return ELEMENTOS.find(x => x.grupo === e.grupo && x.periodo === e.periodo + 1) || null; };
@@ -153,7 +154,7 @@
   const foco = (k, p) => caso(k).foco(p || 'radio');
   // Los dos extremos (con valor) de una lista: [el menor, el mayor].
   function extremosDe(p, zs) {
-    const con = zs.filter(z => valor(p, z) !== null).sort((a, b) => valor(p, a) - valor(p, b));
+    const con = zs.filter(z => valor(p, z) !== null).sort((a, b) => valor(p, a) - valor(p, b) || b - a);
     return con.length ? [con[0], con[con.length - 1]] : [];
   }
   // Quién gana en un par (el de mayor valor), o null si alguno no tiene valor.
@@ -167,19 +168,25 @@
   function rotulados(p, k) {
     const c = caso(k);
     if (c.par) return c.par.slice();
-    if (k === 'excepciones') return foco(k, p);
+    // Excepciones: el primer par (los dos vecinos de la cabeza de la lectura); el segundo se ve con su puente.
+    if (k === 'excepciones') { const d = destacadas(p); return d.length ? [d[0].a, d[0].b] : []; }
     return extremosDe(p, foco(k, p)).reverse();
   }
+
+  // Sobre qué columna cae el anillo: la más alta del foco (en toda la tabla, la más alta de las 34; en un par, la que gana).
+  function campeon(p, k) { const e = extremosDe(p, foco(k, p)); return e.length ? e[1] : extremo(p, true); }
 
   function escena(o) {
     const p = o.p || 'radio', k = o.caso || 'toda', P = prop(p), f = new Set(foco(k, p));
     const columnas = ELEMENTOS.map(e => ({ Z: e.Z, s: e.s, x: xDe(e.col), z: zDe(e.periodo), col: e.col, periodo: e.periodo, grupo: e.grupo,
-      h: alto(p, e.Z), foco: f.has(e.Z), ola: ola(p, e.Z), noble: e.noble, bloque: e.grupo <= 2 ? 's' : 'p' }));
-    const rot = rotulados(p, k).map(z => ({ Z: z, texto: texto(p, z) }));
+      h: alto(p, e.Z), texto: texto(p, e.Z), nombre: e.nombre, foco: f.has(e.Z), ola: ola(p, e.Z), noble: e.noble, bloque: e.grupo <= 2 ? 's' : 'p' }));
+    // En las excepciones van cuatro rótulos juntos: sin unidad, para que quepan.
+    const corto = z => `${elemento(z).s} ${numero(p, z).replace(/ (pm|kJ\/mol)$/, '')}`;
+    const rot = rotulados(p, k).map(z => ({ Z: z, texto: k === 'excepciones' ? corto(z) : texto(p, z) }));
     const pares = k === 'excepciones' ? destacadas(p) : [];
     return {
       prop: { id: p, nombre: P.nombre, letra: P.letra, unidad: P.unidad, color: P.color },
-      caso: k, columnas, rotulos: rot, pares, campeon: extremo(p, true), crece: crece(p), hmax: HMAX,
+      caso: k, columnas, rotulos: rot, pares, campeon: campeon(p, k), crece: crece(p), hmax: HMAX,
       placa: `${P.nombre}${P.unidad && p !== 'metal' ? ` (${P.unidad})` : ''}`,
       alt: alt(p, k),
     };
@@ -196,5 +203,5 @@
 
   return { ELEMENTOS, ZS, GRUPOS, PROPS, IDS, CASOS, ORDEN_CASOS, HMAX, S, SZ, EI_MAX, EI_MIN, DESTACADAS,
     elemento, prop, valor, numero, texto, crece, alto, extremo, excepciones, destacadas, ola, foco, extremosDe, ganador,
-    rotulados, escena, xDe, zDe };
+    rotulados, campeon, escena, xDe, zDe };
 });
