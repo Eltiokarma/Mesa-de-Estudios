@@ -1044,6 +1044,10 @@ body.con-lupa{overflow:hidden}
 .te-invita.visto{border-color:var(--line);background:var(--card)}
 @media (prefers-reduced-motion:no-preference){.te-invita.logrado{animation:te-logro .45s cubic-bezier(.2,.9,.3,1.2)}}
 @keyframes te-logro{from{transform:scale(.97)}to{transform:none}}
+/* Mesas con atmósfera 3D (Mesa 1.0): al lograr un reto, la lectura (la ecuación que el reto pedía mirar) late una vez,
+   en su sitio y con escala pareja (320 ms). Nunca con movimiento reducido ni en modo ahorro. */
+@media (prefers-reduced-motion:no-preference){:root:not([data-ahorro="1"]) .te-labo:has(.kit-3d-ambiente):has(.te-invita.logrado) .te-lectura{animation:te-lectura-late .32s linear}}
+@keyframes te-lectura-late{0%{transform:none}30%{transform:scale(1.1)}100%{transform:none}}
 /* Glosario: el término se subraya con puntos (no solo color) y abre una hoja abajo con su definición. */
 .te-term{font:inherit;color:inherit;background:none;border:0;padding:1px 0;margin:0;cursor:pointer;text-decoration:underline dotted 2px;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent);text-underline-offset:4px;border-radius:4px;display:inline}
 .te-term:hover{background:var(--brand-soft)}
