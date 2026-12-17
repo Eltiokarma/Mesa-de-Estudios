@@ -411,8 +411,10 @@
       r.perfil = malla(0, M.radio, N).map(x => [x, w.y(x, t)]);
       r.fuente = w.y(0, t);
       r.P = { x: M.xP, y: w.y(M.xP, t), amplitud: w.amplitud(M.xP) };
-      const cs = w.crestas(t, M.radio).filter(x => x >= M.r0);
+      // Marca de λ entre dos crestas seguidas: desde la primera fuera de la boya o, si la que sigue ya no cabe, la anterior.
+      const cs = w.crestas(t, M.radio).filter(x => x >= M.r0), todas = w.crestas(t, M.radio);
       if (cs.length >= 2) r.marcas.push({ de: cs[0], a: cs[1], alto: w.amplitud(cs[0]) });
+      else if (cs.length === 1 && todas.length >= 2) r.marcas.push({ de: cs[0] - w.lambda, a: cs[0], alto: w.amplitud(cs[0]) });
       r.crestas = cs;
     } else if (caso === 'fija') {
       // Solo caben medias ondas: con f₁ = v/(2L), la cuerda vibra en el modo n = f/f₁ (la mesa da f en múltiplos de f₁).
