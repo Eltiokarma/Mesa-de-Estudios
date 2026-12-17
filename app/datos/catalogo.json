@@ -430,7 +430,10 @@
      "teoria": {
       "archivo": "/contenido/teoria/fisica/estatica.js",
       "requiere": [
-       "/nucleo/kit/piezas/fis-estatica.js"
+       "/nucleo/kit/piezas/fis-estatica.js",
+       "/plantillas/estatica/motor.js",
+       "/nucleo/estatica3d.js",
+       "/nucleo/kit/piezas/fis-equilibrio-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -441,7 +444,7 @@
        "torque-y-brazo": "Torque: fuerza por brazo",
        "cuerpo-rigido": "Equilibrio del cuerpo rígido"
       },
-      "terminos": 49
+      "terminos": 52
      },
      "apertura": "/contenido/aperturas/fisica/estatica.js"
     },

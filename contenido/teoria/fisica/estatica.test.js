@@ -54,14 +54,15 @@ function resolver(fuerzas, ecs = ['x', 'y']) {
 const estirar = (Fz, k) => { let x = 0; while (k * x < Fz - 1e-9) x += 1e-4; return x; };
 
 // ---------- La forma ----------
-test('seis ideas en el orden de la propuesta; los ids publicados se conservan; tres mesas', () => {
+test('seis ideas en el orden de la propuesta; los ids publicados se conservan; cuatro mesas, la 3D primero', () => {
   assert.equal(def.calidad, 2, 'cerrada el 19 nov tras el lector en frío y el auditor');
   assert.equal(def.unidad, 'fisica.estatica');
   assert.deepEqual(def.ideas.map(i => i.id), ['diagrama-y-parejas', 'nudo-en-equilibrio', 'rozamiento-se-ajusta', 'resorte-proporcional', 'torque-y-brazo', 'cuerpo-rigido']);
-  assert.deepEqual(def.laboratorio.map(m => m.id), ['palanca-libre', 'caja-con-masa', 'nudo-libre']);
-  assert.deepEqual(def.laboratorio[0].controles.map(c => c.id), ['m1', 'd1', 'm2', 'd2']);
-  assert.deepEqual(def.laboratorio[1].controles.map(c => c.id), ['m', 'F']);
-  assert.deepEqual(def.laboratorio[2].controles.map(c => c.id), ['P', 'ang']);
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['equilibrio-3d', 'palanca-libre', 'caja-con-masa', 'nudo-libre']);
+  assert.deepEqual(def.laboratorio[0].controles.map(c => c.id), ['caso', 'm', 'x']);
+  assert.deepEqual(def.laboratorio[1].controles.map(c => c.id), ['m1', 'd1', 'm2', 'd2']);
+  assert.deepEqual(def.laboratorio[2].controles.map(c => c.id), ['m', 'F']);
+  assert.deepEqual(def.laboratorio[3].controles.map(c => c.id), ['P', 'ang']);
   for (const i of def.ideas) {
     for (const k of ['aprendizaje', 'actividad', 'pregunta', 'lee', 'resuelve']) assert.ok(i[k], `${i.id}: ${k}`);
     assert.ok(i.juega.mision && i.juega.leyenda && i.juega.resumen, i.id);
@@ -323,7 +324,11 @@ test('todas las figuras caben con 4 de margen y ningún rótulo pisa a otro', ()
     for (const [k, e] of i.ejemplos.entries()) revisar(`${i.id} ejemplo ${k + 1}`, e.figura);
     for (let s = 0; s < 40; s++) { const a = i.ahoraTu.generar(s), r = i.resuelve.generar(s); if (a.dibujo) revisar(`${i.id} ahora tú ${s}`, a.dibujo); if (r.dibujo) revisar(`${i.id} resuelve ${s}`, r.dibujo); }
   }
-  for (const m of def.laboratorio) for (const v of Teoria.grilla(m.controles).filter((_, k) => k % 5 === 0)) revisar(`mesa ${m.id}`, m.dibujo(v));
+  for (const m of def.laboratorio.filter(x => x.pieza === 'fis-estatica')) for (const v of Teoria.grilla(m.controles).filter((_, k) => k % 5 === 0)) revisar(`mesa ${m.id}`, m.dibujo(v));
+  // La mesa 3D (Mesa 4) dibuja con su propia pieza; aquí, solo que su respaldo plano no traiga NaN (lo demás, en su prueba).
+  const P3 = require('../../../nucleo/kit/piezas/fis-equilibrio-3d.js');
+  for (const m of def.laboratorio.filter(x => x.pieza === 'fis-equilibrio-3d')) for (const v of Teoria.grilla(m.controles).filter((_, k) => k % 7 === 0))
+    assert.ok(!/NaN|undefined|Infinity/.test(P3.dibujar(m.dibujo(v).datos)), `mesa ${m.id} ${JSON.stringify(v)}: NaN`);
 });
 
 // ---------- Validador ----------
