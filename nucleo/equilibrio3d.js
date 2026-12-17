@@ -64,7 +64,7 @@
   const SUBS = '₀₁₂₃₄₅₆₇₈₉';
   const bonita = t => String(t).replace(/([A-Za-z)])(\d+)/g, (x, a, d) => a + d.split('').map(c => SUBS[+c]).join(''));
   // Átomos de cada molécula en su marco propio (u de la escena) y radios: un modelo, no a escala.
-  const FORMAS = {
+  const FORMAS0 = {
     N2O4: [['N', [-0.17, 0, 0]], ['N', [0.17, 0, 0]], ['O', [-0.36, 0.21, 0]], ['O', [-0.36, -0.21, 0]], ['O', [0.36, 0.21, 0]], ['O', [0.36, -0.21, 0]]],
     NO2: [['N', [0, 0.06, 0]], ['O', [-0.24, -0.1, 0]], ['O', [0.24, -0.1, 0]]],
     N2: [['N', [-0.13, 0, 0]], ['N', [0.13, 0, 0]]],
@@ -73,7 +73,10 @@
     I2: [['I', [-0.22, 0, 0]], ['I', [0.22, 0, 0]]],
     HI: [['I', [0.06, 0, 0]], ['H', [-0.26, 0, 0]]],
   };
-  const RADIOS = { N: 0.17, O: 0.16, H: 0.11, I: 0.25 };
+  // A 0,8 de su tamaño de dibujo: así caben 15 moléculas de N₂O₄ en el recipiente sin amontonarse.
+  const ESC = 0.8;
+  const FORMAS = Object.fromEntries(Object.entries(FORMAS0).map(([f, as]) => [f, as.map(([e, q]) => [e, q.map(x => Math.round(x * ESC * 1000) / 1000)])]));
+  const RADIOS = { N: 0.14, O: 0.13, H: 0.09, I: 0.2 };
   const NOMBRES = { N2O4: 'tetróxido de dinitrógeno (sin color)', NO2: 'dióxido de nitrógeno (pardo)', N2: 'nitrógeno', H2: 'hidrógeno',
     NH3: 'amoniaco', I2: 'yodo (violeta)', HI: 'yoduro de hidrógeno' };
 
@@ -105,7 +108,8 @@
     const a = { V: R.V0, T: R.T0, K: R.K0, kd: R.kd * f };
     const b = Object.assign({}, a);
     if (c === 'comprime') b.V = R.V0 / 2;
-    if (c === 'calienta') { b.T = R.T0 + SUBE; b.K = KaT(R, b.T); }
+    // Al calentar, las dos reacciones van más rápido (en este modelo, el doble) y K cambia con van 't Hoff.
+    if (c === 'calienta') { b.T = R.T0 + SUBE; b.K = KaT(R, b.T); b.kd *= 2; }
     return [a, b];
   }
 
@@ -193,7 +197,12 @@
 
   // ---------- Las moléculas en el instante t ----------
   // Azar con semilla (para posiciones y direcciones): el mismo número da siempre lo mismo.
-  const hash = n => { let s = (n * 2654435761 + 1013904223) >>> 0; s ^= s >>> 15; s = Math.imul(s, 2246822519) >>> 0; s ^= s >>> 13; return (s >>> 0) / 4294967296; };
+  // (mulberry32 de un paso: números vecinos dan valores sin relación; con una mezcla lineal salían en fila).
+  const hash = n => {
+    let t = (Math.imul(n, 0x9E3779B1) + 0x6D2B79F5) >>> 0;
+    t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
   const dir = id => {
     const a = hash(id * 7 + 1) * 2 * Math.PI, z = hash(id * 7 + 2) * 2 - 1, q = Math.sqrt(1 - z * z);
     return [Math.cos(a) * q, z, Math.sin(a) * q];
@@ -247,12 +256,12 @@
   }
 
   // El recipiente: un cilindro de radio RADIO y alto ALTO (V0); comprimido, el émbolo baja hasta la mitad en BAJA s.
-  const RADIO = 1.25, ALTO = 2.6, BAJA = 0.6, PISO = 0;
+  const RADIO = 1.05, ALTO = 2.5, BAJA = 0.6, PISO = 0;
   const suave = x => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
   const altoEn = (P, t) => (P.c !== 'comprime' || t < TC ? ALTO : ALTO * (1 - 0.5 * suave((t - TC) / BAJA)));
   // Del cubo [−1, 1]³ al cilindro (x, z al disco; y entre el piso y el émbolo), con margen para que nada atraviese el vidrio.
   const alCilindro = (p, alto) => {
-    const r = RADIO - 0.38, x = p[0] * Math.sqrt(1 - p[2] * p[2] / 2), z = p[2] * Math.sqrt(1 - p[0] * p[0] / 2);
+    const r = RADIO - 0.24, x = p[0] * Math.sqrt(1 - p[2] * p[2] / 2), z = p[2] * Math.sqrt(1 - p[0] * p[0] / 2);
     return [x * r, PISO + 0.3 + (p[1] + 1) / 2 * (alto - 0.6), z * r];
   };
 
@@ -279,17 +288,23 @@
       mol.push({ id: m.id, f: m.sp, pos: alCilindro(p, alto), giro: [g * 0.7, g * 1.1, g * 0.4], escala, destello, gasta: gasta > 0 });
     }
     const conteo = Object.fromEntries(R._esp.map(x => [x.sp, mol.filter(m => m.f === x.sp && !m.gasta).length]));
+    // Un rótulo por sustancia de la gráfica, sobre una de sus moléculas (la de menor número que no se está gastando):
+    // cuántas moléculas enteras hay, para unir las bolitas con las curvas.
+    const rotulos = R.graf.map(sp => {
+      const m = mol.filter(x => x.f === sp && !x.gasta && x.escala > 0.9).sort((a, b) => a.id - b.id)[0];
+      return m ? { clave: sp, texto: `${conteo[sp]} ${bonita(sp)}`, de: m.id } : null;
+    }).filter(Boolean);
     const iT = indice(t);
     const curvas = R.graf.map(sp => ({ sp, b: bonita(sp), c: P.serie.conc.map(cc => cc[sp]), ahora: I.conc[sp], reactivo: R._reac.some(x => x.sp === sp) }));
     const fantasma = P.sin ? R.graf.map(sp => P.sin.conc.map(cc => cc[sp])) : null;
-    // Medidor: Q contra Kc en escala logarítmica, ±2 potencias de diez alrededor de Kc (de −1 a 1).
-    const aguja = I.Q === 0 ? -1 : Math.max(-1, Math.min(1, Math.log10(I.Q / I.K) / 2));
+    // Medidor: Q contra Kc en escala logarítmica, una potencia de diez a cada lado de Kc (de −1 a 1).
+    const aguja = I.Q === 0 ? -1 : Math.max(-1, Math.min(1, Math.log10(I.Q / I.K)));
     const tinte = R.tinte ? Math.min(1, I.conc[R.tinte.sp] / R.tinte.max) : 0;
     const calor = v.c === 'calienta' && t >= TC ? suave((t - TC) / 0.8) : 0;
     const datos = {
       r: v.r, c: v.c, t, tc: TC, tfin: TFIN, iT, muestra: MUESTRA,
       formas: FORMAS, radios: RADIOS, nombres: NOMBRES, especies: R._esp.map(x => x.sp),
-      radio: RADIO, alto, alto0: ALTO, moleculas: mol, conteo, hechas, tinte, calor, catalizador: v.c === 'cataliza',
+      radio: RADIO, alto, alto0: ALTO, moleculas: mol, conteo, rotulos, hechas, tinte, calor, catalizador: v.c === 'cataliza',
       curvas, fantasma, cmax: P.cmax, aguja, Q: cifras(I.Q), K: cifras(I.K), sentido: I.fase,
       V: cifras(I.V), T: Math.round(I.T - 273), cambio: v.c,
     };
