@@ -367,7 +367,7 @@
         u.espiras.setColorAt(i, c);
       });
       u.espiras.instanceMatrix.needsUpdate = true; if (u.espiras.instanceColor) u.espiras.instanceColor.needsUpdate = true; u.espiras.computeBoundingSphere();
-      const cx = lista(d.compresiones).find(x => x > 0.4 && x < (d.largo || 4) - 0.4);
+      const cx = lista(d.compresiones).find(x => x > 1 && x < (d.largo || 4) - 0.4);   // lejos de los rótulos de la paleta
       if (u.rot.comp) { u.rot.comp.style.visibility = cx === undefined ? 'hidden' : ''; if (cx !== undefined) h.moverEtiqueta(u.rot.comp, V([X(d, cx), 0.36, 0.25])); }
     }
     if (u.agua) {
@@ -388,7 +388,7 @@
     if (u.rot.f) h.moverEtiqueta(u.rot.f, V([d.caso === 'fija' ? X(d, (d.largo || 3) / 2) : fijo[0], techo(d) + 0.25, 0]), d.rot.f);
     if (u.rot.A) {
       const aEn = d.caso === 'fija' ? [X(d, lista(d.envolvente).reduce((m, p) => (p[1] > m[1] ? p : m), [0, -1])[0]), -Y(d, ALTO_MAX) - 0.2, 0.35]
-        : d.caso === 'resorte' ? [fijo[0], 0.5, 0] : d.caso === 'estanque' ? [-0.95, 0.35, -0.2] : [fijo[0] - 0.1, -0.18, 0.6];
+        : d.caso === 'resorte' ? [fijo[0], -0.55, 0.45] : d.caso === 'estanque' ? [-0.95, 0.35, -0.2] : [fijo[0] - 0.1, -0.18, 0.6];
       h.moverEtiqueta(u.rot.A, V(aEn), d.rot.A);
     }
     // P y su guía.
