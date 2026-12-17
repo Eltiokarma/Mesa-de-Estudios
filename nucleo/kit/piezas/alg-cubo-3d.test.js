@@ -65,3 +65,37 @@ test('una unidad puede dar su paleta: Productos notables pinta a²b violeta y ab
   assert.match(s, /var\(--c-f\)/);
   assert.match(s, /var\(--ink\)/);
 });
+
+// Mesa 2.0 (17 dic): con datos.caso, los bloques de nucleo/notables3d.js.
+const N = require('../../notables3d.js');
+test('con caso: un polígono por cara visible de cada bloque a la vista, en los colores de la unidad', () => {
+  for (const caso of N.CASOS) for (const t of [0, 0.5, 1]) {
+    const d = { caso, a: 4, b: 2, t }, s = P.dibujar(d), pl = P.planoCaso(d);
+    const vistos = N.escena(caso, 4, 2, t).bloques.filter(q => q.escala > 0);
+    assert.equal(pl.piezas.length, vistos.length, `${caso} t = ${t}`);
+    for (const p of pl.piezas) assert.ok(p.caras.length >= 1 && p.caras.length <= 3, `${caso} ${p.id}: ${p.caras.length} caras`);
+    assert.equal((s.match(/<polygon/g) || []).length, pl.piezas.reduce((x, p) => x + p.caras.length, 0));
+    assert.ok(!/var\(--c-[hd]\)/.test(s), `${caso}: sin carmín ni verde`);
+  }
+});
+
+test('con caso: el alt dice los términos con los números del motor', () => {
+  assert.match(P.alt({ caso: 'suma2', a: 4, b: 2, t: 0 }), /a² = 16, dos ab de 8 y b² = 4; suman 36\. Armado\./);
+  assert.match(P.alt({ caso: 'resta2', a: 5, b: 2, t: 1 }), /a² = 25 .* dos tiras ab de 10 .* b² = 4: queda 9\. Desarmado\./);
+  assert.match(P.alt({ caso: 'sxd', a: 5, b: 2, t: 0.5 }), /tablero de 7 por 3 = 21/);
+  assert.match(P.alt({ caso: 'cubo', a: 2, b: 1, t: 0 }), /a³ = 8, tres a²b de 4, tres ab² de 2 y b³ = 1; suman 27/);
+  assert.match(P.alt({ caso: 'difcubos', a: 5, b: 2, t: 1 }), /alto a − b = 3, con bases a² = 25, ab = 10 y b² = 4: 117/);
+  // b ≥ a en un caso con resta: el motor baja b y el alt lo dice.
+  assert.match(P.alt({ caso: 'resta2', a: 3, b: 4, t: 0 }), /a = 3 y b = 2/);
+});
+
+test('con caso: la forma no cambia con t (la animación mueve sin rearmar); girar no cambia los bloques', () => {
+  const S = P.spec;
+  assert.equal(S.forma({ caso: 'cubo', a: 3, b: 2, t: 0 }), S.forma({ caso: 'cubo', a: 3, b: 2, t: 0.7 }));
+  assert.notEqual(S.forma({ caso: 'cubo', a: 3, b: 2, t: 0 }), S.forma({ caso: 'cubo', a: 3, b: 1, t: 0 }));
+  assert.equal(S.forma({ a: 3, b: 2, abrir: 0 }), null);               // la mesa de siempre se rearma como antes
+  const d = { caso: 'difcubos', a: 5, b: 2, t: 1 }, g = { ...d, vista: { giro: 120, inclinacion: 10 } };
+  const area = pl => pl.piezas.map(p => p.id).sort().join(' ');
+  assert.equal(area(P.planoCaso(g)), area(P.planoCaso(d)));
+  assert.ok(S.distancia({ caso: 'difcubos' }) > S.distancia({ caso: 'suma2' }));
+});
