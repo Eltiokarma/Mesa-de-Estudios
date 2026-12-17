@@ -2684,21 +2684,38 @@
   // amarrado al objeto y sen, cos y tan cambian en vivo. Catetos, visual, ángulo y razones los calcula el motor del campo
   // (plantillas/trig-angulos-verticales/motor.js, miradaDe), el mismo que usa la pieza para dibujar: los retos miden lo
   // que se ve (regla 1). Las alturas dejan catetos de 12, 6, 30, 36 y 24 m: con d entero salen 37°, 45° y 53°.
-  // Un caso guardado con la mesa anterior (h, dA, dB, φ) abre la torre a 16 m.
+  // Un caso guardado con la mesa anterior (h, dA, dB, φ) abre la torre a 16 m. d avanza solo (te acercas y te alejas,
+  // docs/3d.md §6): θ y las razones cambian en vivo; al pausar, d queda en un metro entero y los retos lo ven limpio.
   const casoDe = v => (MC.CASOS[v.caso] ? v.caso : 'torre');
   const dDe = v => (Number.isFinite(v.d) ? v.d : 16);
   const mir = v => MC.miradaDe(casoDe(v), dDe(v));
   const esCaso = (v, c) => casoDe(v) === c && Number.isFinite(v.d);
+  // Lo que la mesa hace en la página (j.montar de app/teoria.js): «Muéstrame» y «Guardar este caso» pausan el paseo
+  // antes de actuar (en captura, antes que el laboratorio), para que el caso mostrado se quede quieto y el guardado
+  // lleve un d entero, como lo piden los retos.
+  function pausarAlMostrar(controles) {
+    const raiz = controles && controles.closest && controles.closest('.te-labo, .te-idea');
+    if (!raiz || typeof window === 'undefined') return;
+    const alClic = ev => {
+      if (!controles.isConnected) { raiz.removeEventListener('click', alClic, true); return; }
+      if (!ev.target.closest || !ev.target.closest('.te-muestra, .te-guardar')) return;
+      const corre = controles.querySelector('.te-play[aria-pressed="false"]');
+      if (corre) corre.click();
+    };
+    raiz.addEventListener('click', alClic, true);
+  }
   const mesaTorre = {
-    id: 'torre-campo', titulo: 'Cinco miradas, un triángulo', pieza: 'trig-campo-3d',
-    consigna: 'Elige qué miras y cambia d. Gira la escena: el triángulo va pegado al objeto. Mira cómo cambian sen, cos y tan.',
+    id: 'torre-campo', titulo: 'Cinco miradas, un triángulo', pieza: 'trig-mirada-3d',
+    consigna: 'Te acercas y te alejas solo: mira cómo θ sube al acercarte y cambian sen, cos y tan. Elige otro objeto, pausa y mueve d.',
     controles: [
       { id: 'caso', etiqueta: 'Qué miras', opciones: [
         { valor: 'torre', texto: 'Torre' }, { valor: 'poste', texto: 'Poste' }, { valor: 'cometa', texto: 'Cometa' },
         { valor: 'edificio', texto: 'Edificio' }, { valor: 'faro', texto: 'Faro y lancha' }] },
-      { id: 'd', etiqueta: 'd, en horizontal', color: 'c-i', min: 2, max: 60, paso: 1, inicio: 16, unidad: 'm', decimales: 0 },
+      { id: 'd', etiqueta: 'd, en horizontal', color: 'c-i', min: 2, max: 60, paso: 1, inicio: 16, unidad: 'm', decimales: 0,
+        auto: { velocidad: 4, modo: 'rebota' } },
     ],
-    dibujo: v => ({ datos: { mirada: { caso: casoDe(v), d: dDe(v) } }, estado: {} }),
+    dibujo: v => ({ datos: { caso: casoDe(v), d: dDe(v) }, estado: {} }),
+    montar: pausarAlMostrar,
     // sen = CO/H, cos = CA/H, tan = CO/CA, con cada lado en su color (CO naranja, CA turquesa, H en tinta).
     lectura: v => {
       const m = mir(v), co = dO(f(m.CO, 1)), ca = dI(f(m.CA, 1)), hi = f(m.H, 1);
