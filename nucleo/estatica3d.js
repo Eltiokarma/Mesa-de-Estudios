@@ -17,7 +17,7 @@
  * datos = { caso, vista, escala, centro: [x, y], distancia, cosas: [...], flechas: [...], arcos: [...], rotulos: [...], alt }
  *   cosas:   objetos armados con código, cada uno con su tipo y sus puntos (ver la pieza)
  *   flechas: [{ id, de, a, color, rotulo, fantasma? }]   largo proporcional a la fuerza (escala de cada caso, en m/N)
- *   arcos:   [{ centro, r, sentido: 1 (antihorario) | −1 (horario), parte (0…1 de vuelta), rotulo }]   la suma de los
+ *   arcos:   [{ centro, r, sentido: 1 (antihorario) | −1 (horario), parte (0…1 de vuelta), rotulo, lugar?: 'abajo' }]   la suma de los
  *            torques de cada sentido respecto del punto que se elige en cada caso; en equilibrio, iguales
  *   rotulos: [{ en, texto, color? }]
  */
@@ -53,8 +53,8 @@
   // Los dos arcos de torque alrededor de un punto, como una balanza: los dos salen de arriba, el antihorario hacia la
   // izquierda y el horario hacia la derecha; el mayor mide un cuarto de vuelta y el otro, en proporción. En equilibrio,
   // iguales. Un solo rótulo, sobre la balanza, con los dos números.
-  const arcos = (c, r, t, tope = 0.25) => { const M = Math.max(t.anti, t.hor, 1e-9); return [
-    { centro: [c[0], c[1], ZF], r, sentido: 1, parte: tope * t.anti / M, rotulo: `↺ ${f(t.anti)} · ↻ ${f(t.hor)} N·m` },
+  const arcos = (c, r, t, tope = 0.25, lugar) => { const M = Math.max(t.anti, t.hor, 1e-9); return [
+    { centro: [c[0], c[1], ZF], r, sentido: 1, parte: tope * t.anti / M, rotulo: `↺ ${f(t.anti)} · ↻ ${f(t.hor)} N·m`, lugar },
     { centro: [c[0], c[1], ZF], r, sentido: -1, parte: tope * t.hor / M, rotulo: '' },
   ]; };
   const persona = (pie, alto, polo, extra) => Object.assign({ tipo: 'persona', pie, alto, polo }, extra || {});
@@ -157,7 +157,7 @@
     const t = torques([{ x: pt(2)[0], y: pt(2)[1], Fx: 0, Fy: -r.P }, { x: pt(x)[0], y: pt(x)[1], Fx: 0, Fy: -r.F }, { x: 0, y: 3.2, Fx: r.Np, Fy: 0 }], { x: pie[0], y: 0 });
     const flechas = [
       flecha('Pe', [pt(2)[0], pt(2)[1], 0.32], 0, -1, r.P, ESC.k, 'c-h', ''),
-      flecha('P', [pt(x)[0] + 0.28, pt(x)[1] + 0.95, 0], 0, -1, r.F, ESC.k, 'c-h', `P ${N_(r.F)}`),
+      flecha('P', [pt(x)[0] + 0.28, pt(x)[1] + 0.95, 0], 0, -1, r.F, ESC.k, 'c-h', `P ${N_(r.F)}`, x < 2.5 ? { lugar: 'izq' } : {}),
       flecha('N', [pie[0], 0, 0.32], 0, 1, r.N, ESC.k, 'c-f', `N ${N_(r.N)}`),
       flecha('Np', [0, 3.2, 0], 1, 0, r.Np, ESC.k, 'c-f', `N_p ${N_(r.Np)}`, { lugar: 'arriba' }),
       flecha('fmax', [pie[0], 0.02, -0.32], -1, 0, r.fMax, ESC.k, 'c-i', '', { fantasma: true }),
@@ -200,7 +200,7 @@
       persona([pX[0] - s * 0.035, pX[1] + c * 0.035, 0], 1.7, 'pintor', { mira: 1, gorra: true, balde: true }),
     ];
     const rotulos = [{ en: [4.2, 0.4, 0.4], texto: vuelca ? '¡Se voltea!' : '' }];   // vacío: no se ve
-    return { datos: { cosas, flechas, arcos: arcos([TAB.B, TAB.y, 0], 0.42, t), rotulos, vista: { giro: -20, inclinacion: 10 }, escala: 0.6, centro: [2, 1.3], distancia: 5.6,
+    return { datos: { cosas, flechas, arcos: arcos([TAB.B, TAB.y, 0], 0.42, t, 0.25, 'abajo'), rotulos, vista: { giro: -20, inclinacion: 10 }, escala: 0.6, centro: [2, 1.3], distancia: 5.6,
       alt: `Tablón de 4 m y 20 kg sobre dos caballetes, en la punta izquierda y a 3 m; un pintor de ${m} kg a ${f(x, 1)} m de la punta izquierda. `
         + (vuelca ? 'Pasó el caballete y su torque le gana al del tablón: el tablón se voltea.' : `El caballete A empuja ${N_(NA)} y el B, ${N_(NB)}.`) },
     medidas: { NA, NB, vuelca, tauAnti: t.anti, tauHor: t.hor, equilibrio: !vuelca } };
