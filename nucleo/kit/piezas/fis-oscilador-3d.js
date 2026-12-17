@@ -46,10 +46,10 @@
   const ESC = { acostado: 6, serie: 6, paralelo: 6, sombra: 6, colgado: 2.4, pendulo: 1.55 };
   const L0 = { h: 0.2, v: 0.25 };
   const REPISA = 1.0;                        // altura de la repisa del riel de comparación
-  const X0S = { acostado: -1.6, serie: -2.1, paralelo: -1.45 };   // tope fijo de los rieles
+  const X0S = { acostado: -1.6, serie: -2.3, paralelo: -1.45 };   // tope fijo de los rieles
   const VISTAS = { acostado: { giro: -14, inclinacion: 16 }, serie: { giro: -10, inclinacion: 30 }, paralelo: { giro: -10, inclinacion: 30 },
     colgado: { giro: -20, inclinacion: 8 }, pendulo: { giro: -16, inclinacion: 8 }, sombra: { giro: -8, inclinacion: 26 } };
-  const DIST = { acostado: 5.6, serie: 7.6, paralelo: 6.8, colgado: 7.6, pendulo: 8.2, sombra: 6.6 };
+  const DIST = { acostado: 5.6, serie: 8.2, paralelo: 6.8, colgado: 7.6, pendulo: 8.2, sombra: 6.6 };
   const vistaDe = d => d.vista || VISTAS[d.caso] || VISTAS.acostado;
   // Lado de la pesa: hierro, el volumen crece con la masa (0,5 kg → 0,4 unidades).
   const lado = m => 0.4 * Math.cbrt(m / 0.5);
@@ -151,7 +151,7 @@
   const lienzo = (w, h2, pinta) => { const c = document.createElement('canvas'); c.width = w; c.height = h2; pinta(c.getContext('2d'), w, h2); return c; };
   function texturas(T, oscuro) {
     const P = oscuro
-      ? { azulejo: '#30273a', junta: '#2a2133', brillo: '#372d43', madera: '#9a7462', veta: '#7c5a4b', luz: '#b08a76', cara: '#322840', tinta: '#f1ebf7' }
+      ? { azulejo: '#3a3046', junta: '#322940', brillo: '#3f344c', madera: '#9a7462', veta: '#7c5a4b', luz: '#b08a76', cara: '#322840', tinta: '#f1ebf7' }
       : { azulejo: '#f7f0e7', junta: '#e3d6c7', brillo: '#fffaf4', madera: '#8a5d45', veta: '#6a4433', luz: '#a57a5f', cara: '#fffaf2', tinta: '#2d2340' };
     const tex = (c, rep) => { const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; if (rep) { t.wrapS = t.wrapT = T.RepeatWrapping || 1000; t.repeat.set(rep[0], rep[1]); } return t; };
     // Azulejos de laboratorio: cuadrados con junta y un brillo suave arriba a la izquierda de cada uno.
