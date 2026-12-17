@@ -105,7 +105,7 @@ test('saturar: lo que no cabe queda al fondo y se disuelve al calentar (tabla de
   // Más caliente, más bolitas sueltas (hasta que se disuelve todo).
   let antes = -1;
   for (let t = 0; t <= 10; t += 0.5) { const k = S.escena({ caso: 'saturar', m: 40, t }).particulas.length; assert.ok(k >= antes); antes = k; }
-  assert.equal(antes, 2 * Math.round(40 / 101 / 0.005));
+  assert.equal(antes, 2 * Math.round(40 / 101 / 0.01));
 });
 
 test('sal en un litro: %m/v = m / 1000 mL · 100', () => {

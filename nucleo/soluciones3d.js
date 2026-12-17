@@ -16,8 +16,10 @@
  *                                               en coordenadas del líquido de su recipiente: (x, z) dentro del círculo
  *                                               unidad (fracción del radio a esa altura) y w de 0 (fondo) a 1 (la
  *                                               superficie); carga ±1 y agua (0 a 1): el ion ya rodeado de agua
- *     montones: [{ rec | 'balanza', g, soluto }],  el sólido sin disolver (en el vidrio de reloj o en el fondo)
- *     balanza?: { g },  piseta?: { rec, activa },  chorro?: { de, a },  T?: °C (la plancha y el termómetro)
+ *     montones: [{ rec | 'vidrio', g, soluto }],    el sólido sin disolver (en el vidrio de reloj o en el fondo)
+ *     balanza?: { x, z, g }, vidrio?: { viaje, inclina, cae } (el vidrio de reloj va de la balanza al embudo), embudo?,
+ *     piseta?: { rec, pose, activa } (pose de 0, en la mesa, a 1, sobre la boca), chorro?: { de, a }, cuchara?,
+ *     T?: °C (la plancha y el termómetro),
  *     unidad: mol que vale cada bolita (cada pareja de iones o cada molécula),
  *     valores: lo que lee la mesa (n, V, C, %m/v, T…; ver cada caso)
  *   }
@@ -58,7 +60,7 @@
     { id: 'suero', nombre: 'Sal en un litro', soluto: 'NaCl' },
   ]);
   // Mol que vale cada bolita (pareja de iones o molécula), por caso.
-  const UNIDAD = Object.freeze({ matraz: 0.0025, diluir: 0.0025, mezclar: 0.0025, 'sal-azucar': 0.02, saturar: 0.005, suero: 0.02 });
+  const UNIDAD = Object.freeze({ matraz: 0.0025, diluir: 0.0025, mezclar: 0.0025, 'sal-azucar': 0.02, saturar: 0.01, suero: 0.02 });
   const MATRAZ = 250, V1 = 100, V2 = 500, VB = 200, CB = 0.1, AGUA_SAL = 200, AGUA_KNO3 = 50, JARRA = 1000;
   const IONES = Object.freeze({ CuSO4: ['Cu', 'SO4'], NaCl: ['Na', 'Cl'], KNO3: ['K', 'NO3'] });
 
@@ -114,16 +116,20 @@
   // ---------- Los seis casos ----------
   function matraz(m, t) {
     const u = UNIDAD.matraz, sol = MS.solucion({ soluto: 'CuSO4', g: m, mL: MATRAZ }), n = sol.n, K = parejas(n, u);
-    const pesa = suave(t / 2), echa = tramo(t, 2, 3.5), llena = tramo(t, 3.5, 8), d = suave((t - 3.7) / 4);
-    const gBal = m * pesa * (1 - echa), gDentro = m * echa, mL = MATRAZ * llena;
+    // El vidrio de reloj viaja de la balanza al embudo (2 a 2,5 s), se inclina y vacía (2,5 a 3,4 s) y vuelve (3,4 a 3,8 s).
+    const pesa = suave(t / 2), echa = tramo(t, 2.5, 3.4), llena = tramo(t, 3.5, 8), d = suave((t - 3.7) / 4);
+    const viaje = suave((t - 2) / 0.5) * (1 - suave((t - 3.4) / 0.4)), inclina = suave((t - 2.4) / 0.3) * (1 - suave((t - 3.3) / 0.2));
+    const gVidrio = m * pesa * (1 - echa), gBal = viaje > 0 ? 0 : gVidrio, gDentro = m * echa, mL = MATRAZ * llena;
     const fase = t < 2 ? 'pesar' : t < 3.5 ? 'verter' : t < 8 ? 'enrasar' : 'lista';
     const disuelto = mL > 0 ? n * d : 0, C = mL > 0 ? disuelto / (mL / 1000) : 0;
     const particulas = disolver([], { K, hechas: K * d, rec: 0, soluto: 'CuSO4', sem: 11, t });
     return { fase, unidad: u,
-      recipientes: [{ id: 'matraz', tipo: 'matraz', cap: MATRAZ, x: 0.75, z: 0.1, mL, tinte: Math.min(C, 1.2) }],
+      recipientes: [{ id: 'matraz', tipo: 'matraz', cap: MATRAZ, x: 0.55, z: 0.1, mL, tinte: Math.min(C, 1.2) }],
       particulas,
-      montones: [{ rec: 'balanza', g: gBal, soluto: 'CuSO4' }, { rec: 0, g: gDentro * (1 - d), soluto: 'CuSO4' }],
-      balanza: { x: -1.45, z: 0.25, g: gBal }, piseta: { rec: 0, activa: fase === 'enrasar' && llena < 1 },
+      montones: [{ rec: 'vidrio', g: gVidrio, soluto: 'CuSO4' }, { rec: 0, g: gDentro * (1 - d), soluto: 'CuSO4' }],
+      balanza: { x: -1.25, z: 0.25, g: gBal }, vidrio: { viaje, inclina, cae: inclina > 0.6 && echa > 0 && echa < 1 },
+      embudo: 1 - suave((t - 3.4) / 0.3),
+      piseta: { rec: 0, pose: suave((t - 3.2) / 0.3) * (1 - suave((t - 8) / 0.4)), activa: t >= 3.5 && llena < 1 },
       valores: { m, gBal, n, V: mL, C: sol.M, Cahora: C, M: MM('CuSO4') } };
   }
   function stock(m) { return MS.solucion({ soluto: 'CuSO4', g: m, mL: MATRAZ }); }
@@ -136,7 +142,7 @@
       recipientes: [{ id: 'matraz', tipo: 'matraz', cap: MATRAZ, x: -1.55, z: -0.35, mL: MATRAZ - V1, tinte: C1 },
         { id: 'vaso', tipo: 'vaso', cap: 600, x: 0.55, z: 0.15, mL: V, tinte: dil.M2 },
         { id: 'probeta', tipo: 'probeta', cap: 100, x: -0.55, z: 0.55, mL: 0, tinte: 0 }],
-      particulas, montones: [], piseta: { rec: 1, activa: V < V2 && t >= 0.5 },
+      particulas, montones: [], piseta: { rec: 1, pose: suave((t - 0.1) / 0.4) * (1 - suave((t - 7.5) / 0.4)), activa: V < V2 && t >= 0.5 },
       valores: { m, C1, V1, V, n: dil.n, C: dil.M2, agua: dil.agua } };
   }
   function mezclar(m, t) {
