@@ -8730,7 +8730,7 @@
    "titulo": "Temperatura y calor",
    "formato": "escena",
    "estado": "borrador",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "unidades": [
     "fisica.temperatura-y-calor"
    ],

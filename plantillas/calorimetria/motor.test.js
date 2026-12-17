@@ -406,3 +406,30 @@ test('predicciones: los distractores salen del motor y son distintos de la corre
   const hs = motor.hieloSobre('aluminio', 20);
   dist('aluminio', [hs.errores['Q2-madera-primero'], hs.errores['TC1-al-mismo-tiempo']], 'T1');
 });
+
+// 7. (0.3.0) La mesa 3D «El calor en marcha»: escenario({ caso, m, t }).
+test('escenario: lo que cede un cuerpo lo gana el otro, en todo instante, y los dos llegan a Te', () => {
+  for (const caso of ['mezcla', 'metal']) for (const m of [100, 300, 500]) for (const t of [0, 30, 90, 240, 600]) {
+    const r = motor.escenario({ caso, m, t }), [a, b] = r.cuerpos;
+    cerca(a.m * a.c * (a.T0 - a.T), b.m * b.c * (b.T - b.T0), `${caso} ${m} g a ${t} s: balance`, 1e-9);
+    cerca(r.Q, a.m * a.c * (a.T0 - a.T), `${caso}: Q`);
+    assert.ok(a.T >= r.Te - 1e-9 && b.T <= r.Te + 1e-9, `${caso}: nadie se pasa de Te`);
+  }
+  const lejos = motor.escenario({ caso: 'mezcla', m: 300, t: 1e5 });
+  cerca(lejos.cuerpos[0].T, 44, 'mezcla 300 g: Te = 44 °C'); assert.equal(lejos.fase, 'equilibrio');
+});
+test('escenario: en la olla y el hielo entra calor parejo y la temperatura se queda quieta en las mesetas', () => {
+  const funde = [70, 90, 150].map(t => motor.escenario({ caso: 'hielo', m: 200, t }));
+  for (const r of funde) { cerca(r.cuerpos[0].T, 0, 'fundiendo a 0 °C'); assert.equal(r.fase, 'funde'); }
+  assert.ok(funde[2].cuerpos[0].liquido > funde[0].cuerpos[0].liquido, 'cada vez más agua líquida');
+  const h = motor.escenario({ caso: 'hielo', m: 200, t: 0 }).hitos;
+  cerca(h[0].t, 10, 'empieza a fundirse a los 10 s'); cerca(h[1].t, 170, 'termina a los 170 s');
+  const o = motor.escenario({ caso: 'olla', m: 500, t: 0 }).hitos;
+  cerca(o[0].t, 400, 'la olla de 500 g hierve a los 400 s');
+  for (const m of [100, 200, 300, 400, 500]) assert.ok(motor.escenario({ caso: 'olla', m, t: 600 }).cuerpos[0].liquido > 0, `olla ${m} g: queda agua a los 10 min`);
+});
+test('escenario: la varilla crece α · ℓ₀ · ΔT, y con el doble de masa crece la mitad', () => {
+  const a = motor.escenario({ caso: 'varilla', m: 200, t: 600 }), b = motor.escenario({ caso: 'varilla', m: 400, t: 600 });
+  cerca(a.dl, 2 * b.dl, 'mitad'); cerca(a.dl, 1.2e-5 * 1000 * (a.cuerpos[0].T - 20), 'α · ℓ₀ · ΔT');
+  assert.throws(() => motor.escenario({ caso: 'sopa', m: 100, t: 0 }), /caso desconocido/);
+});
