@@ -610,6 +610,19 @@
       res.R = Rr; res.hMin = 2.5 * Rr; res.daVuelta = h >= 2.5 * Rr - EPS;
       res.vArriba = res.daVuelta ? Math.sqrt(2 * g * (h - 2 * Rr)) : null;
       res.ySuelta = h > Rr + EPS && !res.daVuelta ? (2 * h + Rr) / 3 : null;
+      // Si se despega, vuela como un proyectil hasta chocar otra vez con el rizo. En el choque se pierde la parte de la
+      // velocidad que va contra el rizo (la radial): esa energía es el golpe, y vuelve con lo demás.
+      res.golpe = null;
+      if (res.ySuelta !== null) {
+        const ys = res.ySuelta, vs = Math.sqrt(2 * g * (h - ys)), th = Math.acos((Rr - ys) / Rr);
+        const xs = Rr * Math.sin(th), vx = vs * Math.cos(th), vy = vs * Math.sin(th);
+        const fuera = t => Math.hypot(xs + vx * t, ys + vy * t - 0.5 * g * t * t - Rr) - Rr;
+        let a = 0.02, b = 0.02;
+        while (fuera(b) < 0) { a = b; b += 0.01; }
+        for (let k = 0; k < 60; k++) { const md = (a + b) / 2; if (fuera(md) < 0) a = md; else b = md; }
+        const X = xs + vx * b, Y = ys + vy * b - 0.5 * g * b * b, vn = (vx * X + (vy - g * b) * (Y - Rr)) / Rr;
+        res.golpe = 0.5 * m * vn * vn; res.choque = [X, Y];
+      }
     }
     if (R) {
       const W = E - mu * m * g * R.D;
@@ -630,25 +643,62 @@
     let tabla = null;
     function integrar() {
       const N = Math.ceil(hasta / DT) + 1, T = { x: new Float64Array(N), y: new Float64Array(N), z: new Float64Array(N), ang: new Float64Array(N),
-        Q: new Float64Array(N), Ee: new Float64Array(N), fase: new Array(N), n: 0 };
-      let s = s0, v = 0, Qd = 0, fase = 'pista', vuelo = null, i = 0;
-      const guardar = (p, q, ee, fz) => { T.x[i] = p.x; T.y[i] = p.y; T.z[i] = p.z; T.ang[i] = p.ang; T.Q[i] = q; T.Ee[i] = ee; T.fase[i] = fz; i++; };
+        Q: new Float64Array(N), Ee: new Float64Array(N), Qg: new Float64Array(N), fase: new Array(N), n: 0 };
+      let s = s0, v = 0, Qd = 0, Qg = 0, fase = 'pista', vuelo = null, i = 0;
+      const calor = () => aP * m * Qd + Qg;
+      const guardar = (p, q, ee, fz) => { T.x[i] = p.x; T.y[i] = p.y; T.z[i] = p.z; T.ang[i] = p.ang; T.Q[i] = q; T.Ee[i] = ee; T.fase[i] = fz; T.Qg[i] = Qg; i++; };
+      // Dónde vuelve a tocar la pista una caja que vuela: el punto más cercano del rizo (si choca con él) o del piso.
+      const posar = (x, y, enRizo) => {
+        let mejor = null;
+        for (let k = 0; k < L.length; k++) {
+          const q = L[k]; if (enRizo ? !q.lazo : q.lazo || Math.abs(q.a[1]) > EPS || Math.abs(q.b[1]) > EPS) continue;
+          const ux = q.b[0] - q.a[0], uy = q.b[1] - q.a[1], l2 = ux * ux + uy * uy;
+          const f = l2 > 0 ? Math.max(0, Math.min(1, ((x - q.a[0]) * ux + (y - q.a[1]) * uy) / l2)) : 0;
+          const d = Math.hypot(q.a[0] + ux * f - x, q.a[1] + uy * f - y);
+          if (!mejor || d < mejor.d - 1e-12) mejor = { d, s: S[k] + f * (S[k + 1] - S[k]), ux, uy, l: Math.sqrt(l2) };
+        }
+        return mejor;
+      };
+      // Vuelo libre desde (x0, y0) con (vx, vy): el instante y el punto en que vuelve a tocar el rizo o el piso.
+      const aterrizaje = vu => {
+        const c = F.rizo;
+        for (let tv = DT; tv < 10; tv += DT) {
+          const x = vu.x0 + vu.vx * tv, y = vu.y0 + vu.vy * tv - 0.5 * g * tv * tv;
+          const enRizo = c && Math.hypot(x, y - c.R) >= c.R && tv > 0.02;
+          if (y <= 0 || enRizo) return { t: tv, x, y: Math.max(0, y), vx: vu.vx, vy: vu.vy - g * tv, enRizo: !!enRizo };
+        }
+        return null;
+      };
       for (; i < N;) {
-        if (fase === 'detenido' || fase === 'cayo') { guardar(T._fin, aP * m * Qd, 0, fase); continue; }
+        if (fase === 'detenido' || fase === 'cayo') { guardar(T._fin, calor(), 0, fase); continue; }
         if (vuelo) {
-          const tv = vuelo.t + DT, x = vuelo.x0 + vuelo.vx * tv, y = vuelo.y0 + vuelo.vy * tv - 0.5 * g * tv * tv;
-          const c = F.rizo, fuera = c && Math.hypot(x - 0, y - c.R) >= c.R && tv > 0.02;
-          if (y <= 0 || fuera) { fase = 'cayo'; T._fin = { x, y: Math.max(0, y), z: vuelo.z, ang: vuelo.ang }; continue; }
-          vuelo.t = tv; guardar({ x, y, z: vuelo.z, ang: vuelo.ang }, aP * m * Qd, 0, 'vuela'); continue;
+          const tv = vuelo.t + DT;
+          if (tv >= vuelo.fin.t) {
+            // Choca con la pista: la parte de la velocidad que va contra la pista se pierde en el golpe (se vuelve calor
+            // y ruido) y sigue deslizando con la parte que va a lo largo de la pista.
+            const A = vuelo.fin, P = posar(A.x, A.y, A.enRizo);
+            if (!P) { fase = 'cayo'; T._fin = { x: A.x, y: A.y, z: vuelo.z1, ang: vuelo.ang }; continue; }
+            const vt = (A.vx * P.ux + A.vy * P.uy) / P.l;
+            Qg += 0.5 * m * (A.vx * A.vx + A.vy * A.vy - vt * vt);
+            s = P.s; v = vt; vuelo = null; continue;
+          }
+          const x = vuelo.x0 + vuelo.vx * tv, y = vuelo.y0 + vuelo.vy * tv - 0.5 * g * tv * tv;
+          vuelo.t = tv; const f = tv / vuelo.fin.t;
+          guardar({ x, y, z: vuelo.z + (vuelo.z1 - vuelo.z) * f, ang: vuelo.ang + vuelo.giro * f }, calor(), 0, 'vuela'); continue;
         }
         const p = punto(s), q = L[p.k];
-        guardar(p, aP * m * Qd, Eel(s), fase);
+        guardar(p, calor(), Eel(s), fase);
         // Bloque suelto en el rizo: se despega si la normal se haría negativa (N/m = v²/R + g·cos θ).
         if (q.lazo) {
-          const v2 = 2 * (E - m * g * p.y - aP * m * Qd) / m, cos = -(p.y - q.lazo.c[1]) / q.lazo.R;
+          const v2 = 2 * (E - m * g * p.y - calor()) / m, cos = -(p.y - q.lazo.c[1]) / q.lazo.R;
           if (v2 / q.lazo.R + g * cos < -1e-9) {
             const vv = Math.sqrt(Math.max(0, v2)), dir = Math.sign(v) || 1, ux = (q.b[0] - q.a[0]), uy = (q.b[1] - q.a[1]), ul = Math.hypot(ux, uy);
             vuelo = { t: 0, x0: p.x, y0: p.y, z: p.z, ang: p.ang, vx: dir * vv * ux / ul, vy: dir * vv * uy / ul };
+            vuelo.fin = aterrizaje(vuelo);
+            if (!vuelo.fin) { fase = 'cayo'; T._fin = p; vuelo = null; continue; }
+            const P = posar(vuelo.fin.x, vuelo.fin.y, vuelo.fin.enRizo);
+            const p1 = P ? punto(P.s) : p;
+            vuelo.z1 = p1.z; vuelo.giro = ((p1.ang - p.ang + 540) % 360) - 180;     // gira por el camino corto hasta posarse
             continue;
           }
         }
@@ -657,11 +707,11 @@
         const a = acel(s, v);
         // En un tramo plano áspero, si en este paso la rapidez llegaría a cero, se detiene donde la frena el rozamiento.
         // La distancia de frenado sale de la energía que queda (no de la rapidez del paso), así el calor nunca pasa de E.
-        const dFreno = q.aspero && aP > 0 ? Math.max(0, E - m * g * p.y - aP * m * Qd - Eel(s)) / (aP * m) : Infinity;
+        const dFreno = q.aspero && aP > 0 ? Math.max(0, E - m * g * p.y - calor() - Eel(s)) / (aP * m) : Infinity;
         if (q.aspero && aP > 0 && Math.abs(p.pend) < 1e-9 && !(s > sR)
           && (v === 0 || Math.sign(v + a * DT) !== Math.sign(v) || Math.abs(v) * DT >= dFreno)) {
           const dd = Math.min(dFreno, Math.sign(v) > 0 ? S[p.k + 1] - s : s - S[p.k]); s += (Math.sign(v) || 1) * dd; Qd += dd;
-          const pf = punto(s); Qd = (E - m * g * pf.y) / (aP * m);   // al quedar quieto, lo que no es potencial es calor
+          const pf = punto(s); Qd = (E - Qg - m * g * pf.y) / (aP * m);   // al quedar quieto, lo que no es potencial es calor
           fase = 'detenido'; T._fin = pf; continue;
         }
         // Paso de punto medio (segundo orden).
@@ -683,7 +733,7 @@
       const T = tabla, j = Math.max(0, Math.min(T.n - 1, Math.round(Math.max(0, t) / DT)));
       // El paso puede pasarse por décimas de milímetro de la altura que permite la energía: se recorta ahí.
       const Q = T.Q[j], Ee = T.Ee[j], Ep = Math.min(m * g * T.y[j], E - Q - Ee), y = Ep / (m * g), Ec = Math.max(0, E - Ep - Q - Ee);
-      return { fase: T.fase[j], x: T.x[j], y, z: T.z[j], ang: T.ang[j], v: Math.sqrt(2 * Ec / m), Ep, Ec, Q, Ee };
+      return { fase: T.fase[j], x: T.x[j], y, z: T.z[j], ang: T.ang[j], v: Math.sqrt(2 * Ec / m), Ep, Ec, Q, Ee, golpe: T.Qg[j] };
     };
     res.duracion = () => { if (!tabla) tabla = integrar(); for (let j = 0; j < tabla.n; j++) if (tabla.fase[j] === 'detenido' || tabla.fase[j] === 'cayo') return j * DT; return Infinity; };
     return res;

@@ -452,5 +452,12 @@ test('pistas nuevas: donde se detiene, cuánto se comprime y dónde se despega c
     for (let t = 0; t <= 4 && y === null; t += 0.002) if (r.en(t).fase === 'vuela') y = r.en(t - 0.002).y;
     assert.ok(y !== null && Math.abs(y - r.ySuelta) < 0.03, `rizo h ${h}: se despega a ${y}, se esperaba ${r.ySuelta}`);
   }
+  // Rizo: tras despegarse, vuela, choca con el rizo y sigue con lo que le queda; el golpe es calor y la suma no cambia.
+  for (const h of [2.5, 3, 3.4]) {
+    const r = motor.pista({ forma: 'rizo', m: 2, h, mu: 0, hasta: 12 }), fin = r.en(12);
+    assert.ok(Math.abs(fin.golpe - r.golpe) < 1, `rizo h ${h}: golpe ${fin.golpe} vs ${r.golpe}`);
+    assert.ok(Math.abs(fin.Ep + fin.Ec + fin.Q - r.E) < 1e-6, `rizo h ${h}: la suma cambió`);
+    assert.notEqual(fin.fase, 'cayo');
+  }
   assert.throws(() => motor.pista({ forma: 'espiral', m: 1, h: 2 }), /desconocida/);
 });
