@@ -114,8 +114,8 @@ test('pecera: Snell al salir del agua y la moneda se ve más arriba, a dₒ/1,33
       const [P, Q, F] = r.luz, a = resta(Q, P), b = resta(F, Q);
       const sa = Math.hypot(a[0], a[2]) / largo(a), sb = Math.hypot(b[0], b[2]) / largo(b);
       cerca(1.33 * sa, sb, 1e-4, 'Snell');
-      // La prolongación corta la vertical cerca de la profundidad aparente (rayos de 10°: a menos del 2 %).
-      cerca(r.virtual[1][1], -o / 1.33, 0.02 * o, 'corte');
+      // La prolongación corta la vertical cerca de la profundidad aparente (rayos de 14°: a menos del 3 %).
+      cerca(r.virtual[1][1], -o / 1.33, 0.03 * o, 'corte');
       assert.ok(r.virtual[1][1] > -o, 'más arriba que la moneda');
     }
   }

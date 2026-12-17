@@ -110,15 +110,16 @@
     const P = [-o, H, 0];
     const xi = g.enFoco ? null : (lente ? g.i : -g.i), Pi = g.enFoco ? null : [xi, g.m * H, 0];
     const xQ = (y, z) => (lente ? 0 : -(y * y + z * z) / (4 * f));
-    const X_FIN = lente ? Math.min(65, Math.max(28, (g.real ? xi : 0) + 12)) : -Math.min(65, Math.max(o, g.real ? -xi : 0) + 10);
+    // Hasta dónde se dibuja la luz que sale: 6 cm más allá de una imagen real; 14 cm del elemento si diverge.
+    const X_FIN = g.real ? (lente ? Math.min(65, xi + 6) : -Math.min(65, -xi + 6)) : (lente ? 14 : -14);
     // Dirección de salida desde Q (unitaria) y hasta dónde llega.
     function salida(Q) {
       let D;
       if (g.enFoco) D = unit(lente ? [o, -H, 0] : [-o, -H, 0]);     // paralelos al rayo del centro
       else D = unit(g.real ? resta(Pi, Q) : resta(Q, Pi));
-      let L = Math.abs(D[0]) > 1e-6 ? (X_FIN - Q[0]) / D[0] : 40;
+      let L = Math.abs(D[0]) > 1e-6 ? (X_FIN - Q[0]) / D[0] : 20;
       if (g.real && !g.enFoco) L = Math.max(L, largo(resta(Pi, Q)) + 4);
-      return suma(Q, D, Math.max(6, Math.min(90, L)));
+      return suma(Q, D, Math.max(6, Math.min(g.enFoco ? 30 : 80, L)));
     }
     const rayos = [];
     const agregar = (tipo, y, z) => {
@@ -135,11 +136,11 @@
     // El cono, fuera del plano de la figura: cuatro rayos hacia el borde.
     for (const a of [50, 130, 230, 310]) agregar('cono', 0.8 * A * Math.cos(a * Math.PI / 180), 0.8 * A * Math.sin(a * Math.PI / 180));
     // El ojo que mira una imagen virtual: recibe el rayo que pasa por la lente (o rebota en el espejo) 3 cm sobre el
-    // eje, 16 cm más allá. Ese rayo también parece salir de P'.
+    // eje, 12 cm más allá. Ese rayo también parece salir de P'.
     let ojo = null;
     if (!g.enFoco && !g.real) {
       const Q = [xQ(3, 0), 3, 0];
-      ojo = suma(Q, unit(resta(Q, Pi)), 16);
+      ojo = suma(Q, unit(resta(Q, Pi)), 12);
       rayos.push(rayo('ojo', [P, Q, ojo], [Q, Pi]));
     }
     const focos = lente ? [-Math.abs(f), Math.abs(f)].map(x => [x, 0, 0]) : [[-f, 0, 0]];
@@ -157,12 +158,12 @@
       if (!g.enFoco) {
         const xi = esLente(elem) ? g.i : -g.i;
         e.imagenEn = [xi, 0, 0]; e.altoImg = g.m * H;
-        e.cabe = Math.abs(xi) <= XMAX && Math.abs(g.m * H) <= HMAX;
-        if (g.real && e.cabe) e.pantalla = [xi, 0, 0];
+        e.cabe = Math.abs(xi) <= XMAX + 1e-6 && Math.abs(g.m * H) <= HMAX + 1e-6;
+        if (g.real && e.cabe && esLente(elem)) e.pantalla = [xi, 0, 0];   // la pantalla, solo tras una lente (frente a un espejo taparía la luz)
         if (!g.real && e.cabe && k.ojo) e.ojo = r4(k.ojo);
       } else e.cabe = false;
     } else if (elem === 'plano') {
-      const P = [-o, H, 0], Pi = [o, H, 0], E = [-Math.max(6, o * 0.45), H + 5, 16];
+      const P = [-o, H, 0], Pi = [o, H, 0], E = [-Math.max(5, o * 0.45), H + 4, -9];
       e.objeto = [-o, 0, 0]; e.punta = P; e.imagenEn = [o, 0, 0]; e.altoImg = H; e.cabe = true; e.ojo = r4(E);
       // Tres rayos al ojo (por el centro y los bordes de la pupila) y dos que van a otros lados: todos parecen salir de P'.
       for (const [dy, dz, tipo] of [[0, 0, 'ojo'], [0.7, 0, 'ojo'], [-0.7, 0, 'ojo'], [-4, -6, 'cono'], [3, -9, 'cono']]) {
@@ -174,16 +175,16 @@
       const th = v.th || c.th, k = dosEspejos(th, o);
       Object.assign(e, { th, objeto: [0, 0, o], punta: [0, H, o], imagenes: k.imagenes.map(x => Object.assign({}, x, { x: r4([x.x])[0], z: r4([x.z])[0] })), n: k.n, sectores: k.sectores, cabe: true });
     } else {
-      // Pecera: la moneda en el fondo; seis rayos en cono (10° desde la vertical) que se refractan al salir al aire.
-      const P = [0, -o, 0], ap = -o / N_AGUA, al = 10 * Math.PI / 180, be = Math.asin(N_AGUA * Math.sin(al));
-      e.objeto = P; e.punta = P; e.imagenEn = [0, ap, 0]; e.altoImg = 0; e.cabe = true; e.ojo = [0, 26, 0];
-      for (let q = 0; q < 6; q++) {
-        const az = q * Math.PI / 3 + Math.PI / 6, r = o * Math.tan(al), u = [Math.cos(az), 0, Math.sin(az)];
+      // Pecera: la moneda en el fondo; cuatro rayos en cono (14° desde la vertical) que se refractan al salir al aire.
+      const P = [0, -o, 0], ap = -o / N_AGUA, al = 14 * Math.PI / 180, be = Math.asin(N_AGUA * Math.sin(al));
+      e.objeto = P; e.punta = P; e.imagenEn = [0, ap, 0]; e.altoImg = 0; e.cabe = true; e.ojo = [0, 16, 0];
+      for (let q = 0; q < 4; q++) {
+        const az = q * Math.PI / 2 + Math.PI / 4, r = o * Math.tan(al), u = [Math.cos(az), 0, Math.sin(az)];
         const Q = [r * u[0], 0, r * u[2]], D = [Math.sin(be) * u[0], Math.cos(be), Math.sin(be) * u[2]];
         const corte = [0, -r / Math.tan(be), 0];     // donde la prolongación hacia abajo corta la vertical de la moneda
-        e.rayos.push(rayo('agua', [P, Q, suma(Q, D, 20)], [Q, corte]));
+        e.rayos.push(rayo('agua', [P, Q, suma(Q, D, 14)], [Q, corte]));
       }
-      e.rayos.push(rayo('agua', [P, [0, 0, 0], [0, 20, 0]], null));
+      e.rayos.push(rayo('agua', [P, [0, 0, 0], [0, 14, 0]], null));
       e.refractado = be * 180 / Math.PI;
     }
     // Hasta dónde viaja la luz (Lmax) y cuándo se forma la imagen (llegada): real, al llegar a P'; virtual, al salir
@@ -209,5 +210,22 @@
     return { s, formada, visibles };
   }
 
-  return { N_AGUA, H, A, XMAX, HMAX, CASOS, ORDEN, CURVOS, esLente, fDe, imagen, texto, dosEspejos, escena, avance };
+  // Encuadre de un caso con sus valores de partida: el centro y el tamaño (cm) de lo que importa ver (vela, elemento,
+  // imagen, ojo, focos, la mesa). La pieza lo usa para centrar la cámara; no cambia al mover dₒ dentro del caso.
+  const MESA = { curvo: -18, plano: 0, dos: 0, agua: -44 };
+  const mesaDe = elem => (CURVOS.includes(elem) ? MESA.curvo : MESA[elem]);
+  function encuadre(caso) {
+    const c = CASOS[caso], e = escena({ caso, o: c.o, f: c.f || 10, th: c.th });
+    const pts = [e.objeto, e.punta, [0, A, 0], [0, -A, 0], [0, mesaDe(e.elem), 0]];
+    if (e.cabe && e.imagenEn) pts.push(e.imagenEn, [e.imagenEn[0], e.altoImg, 0]);
+    if (e.ojo) pts.push(e.ojo);
+    if (e.pantalla) pts.push([e.pantalla[0] + 3, 0, 0]);
+    for (const F of e.focos) pts.push(F);
+    if (e.imagenes) for (const im of e.imagenes) pts.push([im.x, 0, im.z], [im.x, H, im.z]);
+    if (e.elem === 'agua') pts.push([-20, 0, 0], [20, 0, 0], [0, 20, 0]);
+    const lo = [0, 1, 2].map(k => Math.min(...pts.map(p => p[k]))), hi = [0, 1, 2].map(k => Math.max(...pts.map(p => p[k])));
+    return { centro: lo.map((x, k) => (x + hi[k]) / 2), tam: hi.map((x, k) => x - lo[k]), mesa: mesaDe(e.elem) };
+  }
+
+  return { N_AGUA, MESA, mesaDe, encuadre, H, A, XMAX, HMAX, CASOS, ORDEN, CURVOS, esLente, fDe, imagen, texto, dosEspejos, escena, avance };
 });
