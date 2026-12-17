@@ -92,7 +92,7 @@
       ruedas: [
         { id: 'A', tipo: 'polea', r: 12, color: 'c-o', rotulo: 90, capa: 1 },
         { id: 'B', tipo: 'polea', r: 4, color: 'c-i', rotulo: 90, capa: 1 },
-        { id: 'C', tipo: 'engranaje', z: 15, modulo: 0.5, color: 'c-d', rotulo: 180, capa: 0 },
+        { id: 'C', tipo: 'engranaje', z: 15, modulo: 0.5, color: 'c-d', rotulo: -150, capa: 0 },
         { id: 'D', tipo: 'engranaje', z: 45, modulo: 0.5, color: 'c-f', rotulo: -90, capa: 0 },
       ],
       uniones: [{ de: 'A', a: 'B', tipo: 'faja', dir: 0, dist: 32, rot: [150, 7] }, { de: 'B', a: 'C', tipo: 'eje' }, { de: 'C', a: 'D', tipo: 'contacto', dir: -50, rot: [-10, 9] }],
