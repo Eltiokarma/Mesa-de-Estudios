@@ -33,10 +33,12 @@
  *   base del aceite baja 4 cm); F10 en la condición de la regla 6 (misma altura y sin bomba) y en el ejemplo 6.15.
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
-  if (typeof module === 'object' && module.exports) module.exports = def;
+  // nucleo/flotacion3d.js calcula dónde queda el cubo de la mesa 3D «El cubo en el tanque» (Mesa 3.0, 17 dic).
+  const nodo = typeof module === 'object' && module.exports;
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/flotacion3d.js')) : fabrica(root.Kit, root.Flotacion3D);
+  if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, FL) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   const G = 10, PI = Math.PI;
@@ -2401,9 +2403,67 @@
     ],
   };
 
+  // Mesa 3.0 (17 dic 2026): «El cubo en el tanque», en 3D. Exploración libre, sin predicciones. Un cubo de corcho,
+  // madera, hielo, aluminio, hierro u oro baja despacio en un tanque de aceite, agua, agua de mar, mercurio o aceite sobre
+  // agua, hasta flotar, quedar entre los dos líquidos o irse al fondo. Dónde queda, cuánto se hunde y cuánto valen E, m · g
+  // y la fuerza del fondo los calcula nucleo/flotacion3d.js (regla 1). El control t es la bajada (se mueve sola); los retos
+  // miran el lugar final, que no depende de t.
+  const TANQUE = c => ({ cuerpo: c.cuerpo, liquido: c.liquido, lado: c.lado });
+  const finalDe = v => FL.equilibrio(TANQUE(v));
+  const kgm3 = x => `${f(x, 0)} kg/m³`;
+  const may = n => n.charAt(0).toUpperCase() + n.slice(1);
+  const FINAL = { flota: n => `${may(n)}: flota, E = m · g`, entre: n => `${may(n)}: entre los dos, E = m · g`, 'media agua': n => `${may(n)}: a media agua, E = m · g`,
+    fondo: n => `${may(n)}: al fondo, E < m · g` };
+  function flotaFig(v) {
+    const st = FL.estado(Object.assign(TANQUE(v), { t: v.t })), e = st.final;
+    const pct = f(100 * st.fraccion, 0);
+    const datos = {
+      tanque: { base: FL.TANQUE.base, alto: FL.TANQUE.alto }, capas: st.capas, cuerpo: st.cuerpo, lado: st.lado, z: st.z,
+      E: st.E, W: st.W, N: st.N, t: st.t, toque: st.toque, quieto: st.quieto,
+      textos: {
+        E: `E = ${f(st.E, 1)} N`, W: `m · g = ${f(st.W, 1)} N`, N: `fondo: ${f(st.N, 1)} N`, V: `Vₛ = ${f(1000 * st.Vs, 2)} L (${pct} %)`,
+        cuerpo: `Cubo de ${st.nombreCuerpo} · ${kgm3(st.rhoC)}`, capas: st.capas.map(k => `${k.nombre} · ${kgm3(k.rho)}`), final: FINAL[e.destino](st.nombreCuerpo),
+      },
+      alt: `Un cubo de ${st.nombreCuerpo} de ${f(100 * st.lado, 0)} cm de lado (${kgm3(st.rhoC)}) en un tanque de ${e.nombreLiquido}. `
+        + `${st.quieto ? FINAL[e.destino](st.nombreCuerpo).replace(/, E [=<] m · g/, '') : 'Va bajando'}; ${pct} % hundido, empuje ${f(st.E, 1)} N y peso ${f(st.W, 1)} N`
+        + `${st.N > 0 ? `; el fondo lo sostiene con ${f(st.N, 1)} N` : ''}.`,
+    };
+    return { datos, estado: {} };
+  }
+  const esCaso = (cu, li) => v => v.cuerpo === cu && v.liquido === li;
+  const mesaTanque = {
+    id: 'cubo-tanque', titulo: 'El cubo en el tanque', pieza: 'fis-flota-3d',
+    consigna: 'Elige el cubo y el líquido: el cubo baja despacio hasta quedar quieto. Mira cuánto se hunde y gira el tanque.',
+    controles: [
+      { id: 'cuerpo', etiqueta: 'Cubo', opciones: FL.CUERPOS.map(c => ({ valor: c.id, texto: c.nombre })), inicio: 'madera' },
+      { id: 'liquido', etiqueta: 'Líquido', opciones: FL.LIQUIDOS.map(l => ({ valor: l.id, texto: l.nombre })), inicio: 'agua' },
+      { id: 'lado', etiqueta: 'Lado del cubo', min: 10, max: 20, paso: 2, inicio: 14, unidad: 'cm', decimales: 0 },
+      { id: 't', etiqueta: 'Bajada', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 25 } },
+    ],
+    dibujo: v => flotaFig(v),
+    lectura: v => { const st = FL.estado(Object.assign(TANQUE(v), { t: v.t })); return [`${st.nombreCuerpo}: `, EE, ` = ${f(st.E, 1)} N; peso m · g = ${f(st.W, 1)} N`]; },
+    invitaciones: [
+      { texto: 'Haz que un cubo flote con más de la mitad fuera del líquido.',
+        logrado: v => { const e = finalDe(v); return e.destino === 'flota' && e.fraccion < 0.5; },
+        bien: 'Flota alto: su densidad es menos de la mitad de la del líquido.', pista: 'Busca un cubo mucho menos denso que el líquido.' },
+      { texto: 'Haz que el hierro flote.', logrado: v => v.cuerpo === 'hierro' && finalDe(v).destino === 'flota',
+        bien: 'En mercurio el hierro flota, con 7800 / 13 600 de su volumen hundido.', pista: 'Prueba con un líquido más denso que el hierro.' },
+      { texto: 'Deja un cubo quieto entre el aceite y el agua.', logrado: v => finalDe(v).destino === 'entre',
+        bien: 'El hielo queda mitad en aceite y mitad en agua: 900 está justo al medio.', pista: 'Elige aceite sobre agua y un cubo que se hunda en aceite, no en agua.' },
+      { texto: 'Haz que el hielo se vaya al fondo.', logrado: v => v.cuerpo === 'hielo' && finalDe(v).destino === 'fondo',
+        bien: 'En aceite el hielo se hunde: 900 kg/m³ es más que 800 kg/m³.', pista: 'Busca un líquido menos denso que el hielo.' },
+      { texto: 'Guarda el hielo en agua y en agua de mar. Compara cuánto se hunde.',
+        logrado: (v, g) => [v, ...g].some(esCaso('hielo', 'agua')) && [v, ...g].some(esCaso('hielo', 'mar')) && g.length > 0,
+        bien: 'En agua de mar se hunde menos: es más densa y empuja más por cada litro.', pista: 'Guarda el hielo en agua; después cambia a agua de mar.' },
+      { texto: 'Con un cubo en el fondo, consigue un empuje de 80 N o más.',
+        logrado: v => { const e = finalDe(v); return e.destino === 'fondo' && e.E >= 80 - 1e-9; },
+        bien: 'El empuje depende del volumen hundido y del líquido, no del peso del cubo.', pista: 'Un cubo más grande desaloja más líquido.' },
+    ],
+  };
+
   const IDEAS = [presion, hidrostatica, comunicantes, pascal, arquimedes, bernoulli];
-  const MESAS = [mesaBuzo, mesaBloque];
-  const MESA_IDEAS = { 'buzo-libre': ['presion-profundidad'], 'bloque-libre': ['empuje'] };
+  const MESAS = [mesaTanque, mesaBuzo, mesaBloque];
+  const MESA_IDEAS = { 'cubo-tanque': ['empuje'], 'buzo-libre': ['presion-profundidad'], 'bloque-libre': ['empuje'] };
 
   return {
     unidad: 'fisica.fluidos',
@@ -2411,7 +2471,7 @@
     calidad: 2,
     estado: 'completa',
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/fis-fluidos.js'],
+    requiere: ['/nucleo/kit/piezas/fis-fluidos.js', '/plantillas/fluidos/motor.js', '/nucleo/flotacion3d.js', '/nucleo/kit/piezas/fis-flota-3d.js'],
     glosario: GLOSARIO,
     laboratorio: MESAS,
     laboratorioIdeas: MESA_IDEAS,
