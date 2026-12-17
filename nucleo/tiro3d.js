@@ -34,18 +34,18 @@
   const N = 64;             // puntos del camino (siempre los mismos: la escena se mueve sin rearmarse)
   // Los cinco escenarios. caja: lo que cabe en el cuadro (m); pared: x de la pared de medir; dt: cada cuánto se marca.
   const CASOS = {
-    azotea: { nombre: 'Azotea', y0: 20, caja: { x: 40, y: 30 }, pared: -9, dt: 0.5,
+    azotea: { nombre: 'Azotea', y0: 20, caja: { x: 42, y: 34 }, pared: -9, dt: 0.5,
       blanco: { tipo: 'piscina', x: 20, medio: 2.5 }, texto: 'desde una azotea de 20 m' },
-    cancha: { nombre: 'Cancha', y0: 0, caja: { x: 64, y: 32 }, pared: -6, dt: 0.5, texto: 'desde el suelo de la cancha' },
-    dos: { nombre: 'Dos pelotas', y0: 0, caja: { x: 64, y: 32 }, pared: -6, dt: 0.5, gemela: true,
+    cancha: { nombre: 'Cancha', y0: 0, caja: { x: 42, y: 20 }, pared: -4, dt: 0.5, texto: 'desde el suelo de la cancha' },
+    dos: { nombre: 'Dos pelotas', y0: 0, caja: { x: 42, y: 20 }, pared: -4, dt: 0.5, gemela: true,
       texto: 'dos pelotas desde el suelo, a ángulos que suman 90°' },
-    balcon: { nombre: 'Balcón', y0: 15, caja: { x: 50, y: 36 }, pared: -8, dt: 0.5, texto: 'desde un balcón de 15 m' },
+    balcon: { nombre: 'Balcón', y0: 15, caja: { x: 48, y: 34 }, pared: -9, dt: 0.5, texto: 'desde un balcón de 15 m' },
     canasta: { nombre: 'Canasta', y0: 2, caja: { x: 10, y: 7.5 }, pared: -1.6, dt: 0.25,
       blanco: { tipo: 'aro', x: 7, y: 3.05, r: 0.2 }, texto: 'desde las manos, a 2 m, hacia el aro' },
   };
   const IDS = Object.keys(CASOS);
   const ANGULOS = [0, 15, 30, 37, 45, 53, 60, 75];
-  const KV = 0.09;          // m de flecha por cada m/s (de la caja de la cancha: 25 m/s → 2,25 m)
+  const KV = 0.25;          // m de flecha por cada m/s (en la cancha, 20 m/s → 5 m)
 
   // Un tiro, con lo que se sale del cuadro recortado. null si desde el suelo no vuela (ángulo 0).
   function tiro(c, v0, ang, t) {
@@ -69,7 +69,7 @@
     const v0 = Number(v.v0), ang = Number(v.ang), t = Math.max(0, Math.min(TMAX, Number(v.t) || 0));
     const r = tiro(c, v0, ang, t);
     const M = Math.round(TMAX / c.dt);
-    const datos = { escena: id, caso: Object.assign({ id }, c), v0, ang, vista: { giro: -24, inclinacion: 12 } };
+    const datos = { escena: id, caso: Object.assign({ id }, c), v0, ang, t, vista: { giro: -12, inclinacion: 16 } };
     datos.lanzador = { x: 0, y: c.y0, ang };
     datos.flechaV0 = { de: [0, c.y0], a: [v0 * KV * cosG(ang), c.y0 + v0 * KV * sinG(ang)] };
     if (!r) {
