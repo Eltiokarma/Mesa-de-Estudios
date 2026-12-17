@@ -45,57 +45,57 @@
   // Los mecanismos. Colores (regla 4, los de la unidad): A naranja (c-o), B turquesa (c-i), C verde (c-d), D violeta
   // (c-f); la faja o la cadena, rojo (c-h). dir: hacia dónde queda la rueda siguiente (grados, antihorario desde la
   // derecha); dist: distancia entre ejes de una faja o una cadena (cm); capa: 0 adelante, 1 detrás (ruedas en un eje).
-  // rotulo: de qué lado de la rueda va su rótulo (grados).
+  // rotulo: de qué lado de la rueda va su rótulo (grados); rot de una unión: [grados, cm], cuánto se corre su rótulo.
   const CASOS = [
-    { id: 'tren', titulo: 'Tren de tres engranajes', vista: { giro: 18, inclinacion: 14 },
+    { id: 'tren', titulo: 'Tren de tres engranajes', vista: { giro: 12, inclinacion: 12 },
       ruedas: [
         { id: 'A', tipo: 'engranaje', z: 24, modulo: 0.5, color: 'c-o', rotulo: 90 },
         { id: 'B', tipo: 'engranaje', z: 12, modulo: 0.5, color: 'c-i', rotulo: -90 },
         { id: 'C', tipo: 'engranaje', z: 36, modulo: 0.5, color: 'c-d', rotulo: 90 },
       ],
-      uniones: [{ de: 'A', a: 'B', tipo: 'contacto', dir: -14 }, { de: 'B', a: 'C', tipo: 'contacto', dir: 14 }],
+      uniones: [{ de: 'A', a: 'B', tipo: 'contacto', dir: -14, rot: [100, 4.2] }, { de: 'B', a: 'C', tipo: 'contacto', dir: 14, rot: [-25, 7] }],
       entrada: 'A', salida: 'C' },
-    { id: 'abierta', titulo: 'Poleas con faja abierta', vista: { giro: 20, inclinacion: 16 },
+    { id: 'abierta', titulo: 'Poleas con faja abierta', vista: { giro: 14, inclinacion: 14 },
       ruedas: [
         { id: 'A', tipo: 'polea', r: 10, color: 'c-o', rotulo: 90 },
         { id: 'B', tipo: 'polea', r: 4, color: 'c-i', rotulo: 90 },
       ],
-      uniones: [{ de: 'A', a: 'B', tipo: 'faja', dir: 0, dist: 28 }],
+      uniones: [{ de: 'A', a: 'B', tipo: 'faja', dir: 0, dist: 28, rot: [90, 3] }],
       entrada: 'A', salida: 'B' },
-    { id: 'cruzada', titulo: 'Poleas con faja cruzada', vista: { giro: 30, inclinacion: 22 },
+    { id: 'cruzada', titulo: 'Poleas con faja cruzada', vista: { giro: 22, inclinacion: 20 },
       ruedas: [
         { id: 'A', tipo: 'polea', r: 6, color: 'c-o', rotulo: 90 },
         { id: 'B', tipo: 'polea', r: 3, color: 'c-i', rotulo: 90 },
       ],
-      uniones: [{ de: 'A', a: 'B', tipo: 'cruzada', dir: 0, dist: 22 }],
+      uniones: [{ de: 'A', a: 'B', tipo: 'cruzada', dir: 0, dist: 22, rot: [90, 4.5] }],
       entrada: 'A', salida: 'B' },
-    { id: 'eje', titulo: 'Engranajes en un mismo eje', vista: { giro: 34, inclinacion: 16 },
+    { id: 'eje', titulo: 'Engranajes en un mismo eje', vista: { giro: 24, inclinacion: 14 },
       ruedas: [
-        { id: 'A', tipo: 'engranaje', z: 30, modulo: 0.5, color: 'c-o', rotulo: 90, capa: 0 },
+        { id: 'A', tipo: 'engranaje', z: 30, modulo: 0.5, color: 'c-o', rotulo: -90, capa: 0 },
         { id: 'B', tipo: 'engranaje', z: 10, modulo: 0.5, color: 'c-i', rotulo: -90, capa: 0 },
         { id: 'C', tipo: 'engranaje', z: 40, modulo: 0.5, color: 'c-d', rotulo: 90, capa: 1 },
-        { id: 'D', tipo: 'engranaje', z: 20, modulo: 0.5, color: 'c-f', rotulo: -90, capa: 1 },
+        { id: 'D', tipo: 'engranaje', z: 20, modulo: 0.5, color: 'c-f', rotulo: 90, capa: 1 },
       ],
-      uniones: [{ de: 'A', a: 'B', tipo: 'contacto', dir: 0 }, { de: 'B', a: 'C', tipo: 'eje' }, { de: 'C', a: 'D', tipo: 'contacto', dir: 0 }],
+      uniones: [{ de: 'A', a: 'B', tipo: 'contacto', dir: 0, rot: [90, 3] }, { de: 'B', a: 'C', tipo: 'eje' }, { de: 'C', a: 'D', tipo: 'contacto', dir: 0, rot: [-30, 11] }],
       entrada: 'A', salida: 'D' },
     // La bicicleta: plato de 48 dientes, piñón de 16 y rueda de 35 cm de radio (aro 26 con su llanta). La cadena tiene
     // eslabones de 1,27 cm (media pulgada): el módulo de un piñón de cadena es 1,27 / π cm.
-    { id: 'bici', titulo: 'Bicicleta', vista: { giro: 22, inclinacion: 10 },
+    { id: 'bici', titulo: 'Bicicleta', vista: { giro: 14, inclinacion: 10 },
       ruedas: [
-        { id: 'A', nombre: 'Plato', tipo: 'engranaje', z: 48, modulo: 1.27 / Math.PI, color: 'c-o', rotulo: 90, pedal: true },
+        { id: 'A', nombre: 'Plato', tipo: 'engranaje', z: 48, modulo: 1.27 / Math.PI, color: 'c-o', rotulo: -90, pedal: true },
         { id: 'B', nombre: 'Piñón', tipo: 'engranaje', z: 16, modulo: 1.27 / Math.PI, color: 'c-i', rotulo: -90, capa: 0 },
         { id: 'C', nombre: 'Rueda', tipo: 'rueda', r: 35, color: 'c-d', rotulo: 90, capa: 1 },
       ],
-      uniones: [{ de: 'A', a: 'B', tipo: 'cadena', dir: 180, dist: 42 }, { de: 'B', a: 'C', tipo: 'eje' }],
+      uniones: [{ de: 'A', a: 'B', tipo: 'cadena', dir: 180, dist: 42, rot: [90, 5] }, { de: 'B', a: 'C', tipo: 'eje' }],
       entrada: 'A', salida: 'C' },
-    { id: 'mixto', titulo: 'Faja y engranajes', vista: { giro: 28, inclinacion: 14 },
+    { id: 'mixto', titulo: 'Faja y engranajes', vista: { giro: 16, inclinacion: 12 },
       ruedas: [
-        { id: 'A', tipo: 'polea', r: 12, color: 'c-o', rotulo: -90, capa: 1 },
-        { id: 'B', tipo: 'polea', r: 4, color: 'c-i', rotulo: -90, capa: 1 },
-        { id: 'C', tipo: 'engranaje', z: 15, modulo: 0.5, color: 'c-d', rotulo: -30, capa: 0 },
-        { id: 'D', tipo: 'engranaje', z: 45, modulo: 0.5, color: 'c-f', rotulo: 90, capa: 0 },
+        { id: 'A', tipo: 'polea', r: 12, color: 'c-o', rotulo: 90, capa: 1 },
+        { id: 'B', tipo: 'polea', r: 4, color: 'c-i', rotulo: 90, capa: 1 },
+        { id: 'C', tipo: 'engranaje', z: 15, modulo: 0.5, color: 'c-d', rotulo: 180, capa: 0 },
+        { id: 'D', tipo: 'engranaje', z: 45, modulo: 0.5, color: 'c-f', rotulo: -90, capa: 0 },
       ],
-      uniones: [{ de: 'A', a: 'B', tipo: 'faja', dir: 0, dist: 32 }, { de: 'B', a: 'C', tipo: 'eje' }, { de: 'C', a: 'D', tipo: 'contacto', dir: 100 }],
+      uniones: [{ de: 'A', a: 'B', tipo: 'faja', dir: 0, dist: 32, rot: [150, 7] }, { de: 'B', a: 'C', tipo: 'eje' }, { de: 'C', a: 'D', tipo: 'contacto', dir: -50, rot: [-10, 9] }],
       entrada: 'A', salida: 'D' },
   ];
   const IDS = CASOS.map(c => c.id);
@@ -161,7 +161,9 @@
     }
     const acum = [0];
     for (let i = 1; i <= pts.length; i++) { const p = pts[i - 1], q = pts[i % pts.length]; acum.push(acum[i - 1] + Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2])); }
-    return { puntos: pts, acum, largo: acum[pts.length], recto: [P(c1, r1, phi + b), cruzada ? P(c2, r2, phi + b + Math.PI) : P(c2, r2, phi + b)] };
+    const rectos = cruzada ? [[P(c1, r1, phi + b), P(c2, r2, phi + b + Math.PI)], [P(c2, r2, phi - b + Math.PI), P(c1, r1, phi - b)]]
+      : [[P(c1, r1, phi + b), P(c2, r2, phi + b)], [P(c2, r2, phi - b), P(c1, r1, phi - b)]];
+    return { puntos: pts, acum, largo: acum[pts.length], rectos };
   }
   function puntoFaja(f, s) {
     const L = f.largo, x = ((s % L) + L) % L, n = f.puntos.length;
@@ -205,7 +207,13 @@
       let punto;
       if (u.tipo === 'contacto') { const k = p.r / (p.r + q.r); punto = [0, 1, 2].map(i => p.centro[i] + k * (q.centro[i] - p.centro[i])); punto[2] += grosor * 0.8; }
       else if (u.tipo === 'eje') punto = [p.centro[0], p.centro[1], Math.max(p.centro[2], q.centro[2]) + grosor * 1.2];
-      else { const f = fajas.find(x => x.de === u.de && x.a === u.a), m = [(f.recto[0][0] + f.recto[1][0]) / 2, (f.recto[0][1] + f.recto[1][1]) / 2]; punto = [m[0], m[1], p.centro[2] + grosor]; }
+      else {
+        // El tramo de arriba (el de mayor altura en su punto medio).
+        const f = fajas.find(x => x.de === u.de && x.a === u.a), ms = f.rectos.map(([a, b]) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]);
+        const m = ms[0][1] >= ms[1][1] ? ms[0] : ms[1];
+        punto = [m[0], m[1], p.centro[2] + grosor];
+      }
+      if (u.rot) { const a = u.rot[0] * Math.PI / 180; punto[0] += u.rot[1] * Math.cos(a); punto[1] += u.rot[1] * Math.sin(a); }
       return { de: u.de, a: u.a, tipo: u.tipo, punto };
     });
     const out = { id, titulo: c.titulo, vista: c.vista, ruedas, fajas, uniones, grosor, sepCapa, ext,
