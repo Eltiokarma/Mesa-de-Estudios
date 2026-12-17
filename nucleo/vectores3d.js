@@ -39,24 +39,24 @@
   const CASOS = {
     salon: { nombre: 'La diagonal del salón', unidad: 'm', metodo: 'cadena', k: 0.36,
       vectores: [[7.5, 0, 0], [0, 5, 0], [0, 0, 3]],
-      escenario: { tipo: 'salon', largo: 7.5, ancho: 5, alto: 3 }, origen: [0, 0, 0],
-      vista: { giro: -28, inclinacion: 20 }, distancia: 7 },
-    dron: { nombre: 'El vuelo del dron', unidad: 'm', metodo: 'cadena', k: 0.045,
+      escenario: { tipo: 'salon', largo: 7.5, ancho: 5, alto: 3 }, origen: [0, 0, 0], marco: [[-0.2, -0.6, 0], [7.7, 5.2, 3]],
+      vista: { giro: -28, inclinacion: 20 } },
+    dron: { nombre: 'El vuelo del dron', unidad: 'm', metodo: 'cadena', k: 0.055,
       vectores: [[40, 30, 0], [20, 0, 0], [0, 0, 20]],
-      escenario: { tipo: 'dron', altura0: 6 }, origen: [0, 0, 6],
-      vista: { giro: -24, inclinacion: 24 }, distancia: 7.2 },
-    poste: { nombre: 'El poste con tres cables', unidad: 'N', metodo: 'concurrente', k: 1 / 600,
+      escenario: { tipo: 'dron', altura0: 6 }, origen: [0, 0, 6], origenProductos: [0, 0, 28], marco: [[-6, -6, 0], [66, 36, 26]],
+      vista: { giro: -22, inclinacion: 22 }, vistaProductos: { giro: -12, inclinacion: 30 } },
+    poste: { nombre: 'El poste con tres cables', unidad: 'N', metodo: 'concurrente', k: 1 / 340,
       vectores: ANCLA.map(cable),
-      escenario: { tipo: 'poste', alto: 8, anclas: ANCLA, escala: 0.3 }, origen: [0, 0, 8],
-      vista: { giro: -18, inclinacion: 14 }, distancia: 7.4 },
+      escenario: { tipo: 'poste', alto: 8, anclas: ANCLA, escala: 0.46 }, origen: [0, 0, 8], marco: [[-4.5, -4.5, 0], [4.5, 4.5, 8.6]],
+      vista: { giro: 24, inclinacion: 26 } },
     fuerzas: { nombre: 'Dos fuerzas a 60°', unidad: 'N', metodo: 'paralelogramo', k: 1 / 25,
       vectores: [[50, 0, 0], [15, 15 * Math.sqrt(3), 0]],
-      escenario: { tipo: 'fuerzas', soga: 3.1 }, origen: [0, 0, 0],
-      vista: { giro: -14, inclinacion: 40 }, distancia: 7 },
+      escenario: { tipo: 'fuerzas', soga: 3.1, escala: 1 }, origen: [0, 0, 0.62], marco: [[-0.4, -0.4, 0], [3.3, 2.9, 1.1]],
+      vista: { giro: -14, inclinacion: 38 } },
     cubo: { nombre: 'Tres diagonales en un cubo', unidad: 'm', metodo: 'concurrente', k: 0.8, arista: 2,
-      pares: [['A', 'F'], ['A', 'H'], ['A', 'C']],
-      escenario: { tipo: 'cubo', arista: 2 }, origen: [0, 0, 0],
-      vista: { giro: -30, inclinacion: 18 }, distancia: 7.6 },
+      pares: [['A', 'F'], ['A', 'C'], ['A', 'H']],
+      escenario: { tipo: 'cubo', arista: 2 }, origen: [0, 0, 0], marco: [[0, 0, 0], [2, 2, 2]],
+      vista: { giro: -44, inclinacion: 20 } },
   };
   const ORDEN = ['salon', 'dron', 'poste', 'fuerzas', 'cubo'];
   const MIRAR = ['suma', 'caja', 'productos'];
@@ -98,13 +98,23 @@
     const A = vs[0], B = vs[1];
     const punto = V.escalar(A, B), cruzM = V.vectorial(A, B), cruz = limpio([cruzM.x, cruzM.y, cruzM.z]), area = cruzM.modulo;
     const theta = V.anguloEntre(A, B), pr = V.proyeccion(B, A);
-    const k = c.k, O = c.origen.map(x => x * (c.escenario.escala || c.k));
+    // En «productos», el dron dibuja A⃗ y B⃗ desde más alto: A⃗ × B⃗ apunta hacia abajo y no debe meterse bajo la plaza.
+    const k = c.k, O = ((mirar === 'productos' && c.origenProductos) || c.origen).map(x => x * (c.escenario.escala || c.k));
     const P = v => suma(O, por(v, k));                    // punta de una flecha física puesta desde el origen
 
+    // El ángulo θ entre A⃗ y B⃗ (arco de 16 tramos, a un tercio de la más corta).
+    function arcoEntre(a0, b0) {
+      const ra = Math.max(Math.min(largo(a0), largo(b0)) * 0.32, 0.5 / k), ua = por(a0, 1 / largo(a0));
+      const w = suma(b0, por(ua, -V.escalar(b0, ua))), uw = largo(w) > 1e-9 ? por(w, 1 / largo(w)) : [0, 0, 0];
+      const th = theta * Math.PI / 180, pts = [];
+      for (let j = 0; j <= 16; j++) { const g = th * j / 16; pts.push(P(suma(por(ua, ra * Math.cos(g)), por(uw, ra * Math.sin(g))))); }
+      return { puntos: pts, rotulo: `θ = ${fm(theta, theta % 1 ? 1 : 0)}°` };
+    }
     const flechas = [], trazos = [];
-    let cara = null, arco = null, movil = null, llegaron = 0, parcial = [0, 0, 0], completa = false, fase = '';
+    let puntaCruz = null, cara = null, arco = null, movil = null, llegaron = 0, parcial = [0, 0, 0], completa = false, fase = '';
     const flecha = (id, color, de, a, o2 = {}) => flechas.push(Object.assign({ id, color, de, a }, o2));
-    const rot = (nombre, v) => `${nombre} = ${fm(largo(v), 2)} ${u}`;
+    const dd = x => (Math.abs(x) >= 100 ? 0 : Math.abs(x) >= 10 ? 1 : 2);   // decimales de un rótulo: 1 299, 67,1, 2,83
+    const rot = (nombre, v) => `${nombre} = ${fm(largo(v), dd(largo(v)))} ${u}`;
     let tR;
     if (mirar === 'suma' || mirar === 'caja') {
       // Las flechas que se suman: en «caja», las tres componentes de R (las que no son cero), cabeza con cola.
@@ -121,7 +131,7 @@
           if (s >= 1) { llegaron++; parcial = suma(parcial, x.v); }
           flecha(x.nombre, x.color, P(cola), P(suma(cola, por(x.v, s))), {
             rotulo: comps ? `${x.nombre}: ${fm(x.comp, 2)} ${u}` : rot(x.nombre, x.v), visible: s > 0, grosor: x.fina ? 0.8 : 1 });
-          if (s > 0) movil = P(suma(cola, por(x.v, s)));               // el dron va en la punta de la flecha que crece
+          if (s > 0 && c.escenario.tipo === 'dron') movil = P(suma(cola, por(x.v, s)));   // el dron va en la punta de la flecha que crece
           cola = suma(cola, x.v);
         });
         tR = T0 + m * PASO;
@@ -144,11 +154,13 @@
         flecha('B2', lista[1].color, P(por(lista[0].v, s)), P(suma(por(lista[0].v, s), lista[1].v)), { copia: true, visible: s > 0 });
         flecha('A2', lista[0].color, P(por(lista[1].v, s)), P(suma(por(lista[1].v, s), lista[0].v)), { copia: true, visible: s > 0 });
         llegaron = s >= 1 ? 2 : 1; parcial = s >= 1 ? suma(lista[0].v, lista[1].v) : lista[0].v.slice();
+        arco = arcoEntre(A, B);
         tR = T0 + DUR + 0.6;
       }
       const sR = suave(avance(t, tR, DUR_R));
       completa = sR >= 1;
-      flecha('R', 'c-f', P([0, 0, 0]), P(por(R, sR)), { rotulo: `R = ${fm(modR, 2)} ${u}`, visible: sR > 0, grosor: 1.3, rotuloVisible: completa, late: completa });
+      flecha('R', 'c-f', P([0, 0, 0]), P(por(R, sR)), { rotulo: `R = ${fm(modR, 2)} ${u}`, visible: sR > 0, grosor: 1.3, rotuloVisible: completa, late: completa,
+        destello: avance(t, tR + DUR_R, 0.5) });
       if (c.escenario.tipo === 'dron' && mirar === 'caja') movil = P(R);
       if (c.escenario.tipo === 'dron' && !movil) movil = P([0, 0, 0]);
       if (mirar === 'caja') {
@@ -165,39 +177,41 @@
       fase = completa ? 'R' : `${llegaron}`;
     } else {
       // Productos: A⃗ y B⃗ desde el mismo punto; cae la sombra de B⃗ sobre A⃗, se pinta el paralelogramo y sale A⃗ × B⃗.
-      flecha('A', COLOR[0], P([0, 0, 0]), P(A), { rotulo: rot('A', A), visible: true });
-      flecha('B', COLOR[1], P([0, 0, 0]), P(B), { rotulo: rot('B', B), visible: true });
+      flecha('A', COLOR[0], P([0, 0, 0]), P(A), { rotulo: 'A⃗', visible: true });
+      flecha('B', COLOR[1], P([0, 0, 0]), P(B), { rotulo: 'B⃗', visible: true });
       const sS = suave(avance(t, T0, DUR)), sC = suave(avance(t, T0 + PASO, DUR)), sX = suave(avance(t, T0 + 2 * PASO, DUR));
       const pie = [pr.vector.x, pr.vector.y, pr.vector.z];
       // La sombra: una guía cae desde la punta de B⃗ hasta A⃗ y el tramo de sombra crece sobre A⃗ (color de B⃗).
       const caida = suma(B, por(suma(pie, por(B, -1)), sS));
       trazos.push({ puntos: [P(B), P(caida)], color: 'c-i', alfa: sS > 0 ? 1 : 0 });
-      flecha('sombra', 'c-i', P([0, 0, 0]), P(por(pie, sS)), { visible: sS > 0 && largo(pie) > 1e-9, grosor: 0.6, sinPunta: true,
-        rotulo: `B cos θ = ${fm(pr.escalar, 2)} ${u}`, rotuloVisible: sS >= 1 });
-      cara = { puntos: [P([0, 0, 0]), P(A), P(suma(A, B)), P(B)], alfa: 0.3 * sC, rotulo: `área = ${fm(area, 2)} ${u}²`, rotuloVisible: sC >= 1 && area > 1e-9 };
+      flecha('sombra', 'c-i', P([0, 0, 0]), P(por(pie, sS)), { visible: sS > 0 && largo(pie) > 1e-9, grosor: 0.6, sinPunta: true });
+      // (Sin rótulo: junto al origen ya están θ, A⃗, B⃗ y A⃗ × B⃗; la sombra se lee en el alt y en A⃗ · B⃗ = A · B cos θ.)
+      cara = { puntos: [P([0, 0, 0]), P(A), P(suma(A, B)), P(B)], alfa: 0.3 * sC, rotulo: `área = ${fm(area, dd(area))} ${u}²`, rotuloVisible: sC >= 1 && area > 1e-9 };
       trazos.push({ puntos: [P(A), P(suma(A, B))], color: 'c-f', alfa: sC }, { puntos: [P(B), P(suma(A, B))], color: 'c-f', alfa: sC });
       // A⃗ × B⃗: perpendicular a las dos, con el largo del área (escala propia: la más larga del caso).
       const kx = area > 1e-9 ? Math.min(largo(A), largo(B)) * 1.1 / area : 0;
       completa = sX >= 1;
-      flecha('AxB', 'c-f', P([0, 0, 0]), P(por(cruz, kx * sX)), { visible: sX > 0 && area > 1e-9, grosor: 1.2, rotulo: 'A⃗ × B⃗', rotuloVisible: completa, late: completa });
-      // El ángulo θ entre A⃗ y B⃗ (arco de 16 tramos, a un tercio de la más corta).
-      const ra = Math.min(largo(A), largo(B)) * 0.32, ua = por(A, 1 / largo(A));
-      const w = suma(B, por(ua, -V.escalar(B, ua))), uw = largo(w) > 1e-9 ? por(w, 1 / largo(w)) : [0, 0, 0];
-      const th = theta * Math.PI / 180, pts = [];
-      for (let j = 0; j <= 16; j++) { const a = th * j / 16; pts.push(P(suma(por(ua, ra * Math.cos(a)), por(uw, ra * Math.sin(a))))); }
-      arco = { puntos: pts, rotulo: `θ = ${fm(theta, theta % 1 ? 1 : 0)}°` };
+      puntaCruz = P(por(cruz, kx));
+      flecha('AxB', 'c-f', P([0, 0, 0]), P(por(cruz, kx * sX)), { visible: sX > 0 && area > 1e-9, grosor: 1.2, rotulo: 'A⃗ × B⃗', rotuloVisible: completa, late: completa,
+        destello: avance(t, T0 + 2 * PASO + DUR, 0.5) });
+      arco = arcoEntre(A, B);
       if (c.escenario.tipo === 'dron') movil = P([0, 0, 0]);
       llegaron = n; parcial = R.slice();
       fase = completa ? 'cruz' : sC >= 1 ? 'cara' : sS >= 1 ? 'sombra' : 'inicio';
     }
 
-    // Centro del caso: el medio de todo lo que se dibuja (las flechas finales y el escenario), para que la cámara lo mire.
-    const caja = [P([0, 0, 0]), P(R)].concat(vs.map(P));
-    if (c.escenario.tipo === 'poste') caja.push([0, 0, 0]);
-    if (c.escenario.tipo === 'salon') caja.push(P([7.5, 5, 3]));
-    if (c.escenario.tipo === 'cubo') caja.push(P([2, 2, 2]));
+    // Centro y encuadre: el medio de todo lo que se dibuja al final de la animación (las flechas, sus copias, la cara y el
+    // escenario principal), para que la cámara lo mire entero. No depende de t: la escena no salta mientras se anima.
+    const ke = c.escenario.escala || c.k;
+    const caja = [P([0, 0, 0])].concat(mirar === 'productos' ? [] : c.marco.map(p => por(p, ke)));
+    if (mirar === 'productos') caja.push(P(A), P(B), P(suma(A, B)), puntaCruz);
+    else {
+      caja.push(P(R), ...vs.map(P));
+      vs.reduce((a, v) => { const b = suma(a, v); caja.push(P(b)); return b; }, [0, 0, 0]);
+    }
     const mn = [0, 1, 2].map(j => Math.min(...caja.map(p => p[j]))), mx = [0, 1, 2].map(j => Math.max(...caja.map(p => p[j])));
     const centro = mn.map((x, j) => (x + mx[j]) / 2);
+    const distancia = Math.max(6.2, (mirar === 'productos' ? 4.2 : 3.5) * Math.hypot(...mx.map((x, j) => (x - mn[j]) / 2)));
     const mueve = p => [p[0] - centro[0], p[1] - centro[1], p[2] - centro[2]];
     flechas.forEach(fl => { fl.de = mueve(fl.de); fl.a = mueve(fl.a); });
     trazos.forEach(tr => { tr.puntos = tr.puntos.map(mueve); });
@@ -208,7 +222,7 @@
     const esc = Object.assign({}, c.escenario, { k: c.escenario.escala || c.k, centro, origen: mueve(O) });
     const datos = {
       escena: o.caso, mirar, escenario: esc, flechas, trazos, cara, arco, movil,
-      vista: c.vista, distancia: c.distancia, unidad: u,
+      vista: (mirar === 'productos' && c.vistaProductos) || c.vista, distancia, unidad: u,
     };
     const medidas = {
       R, modR, llegaron, total: n, parcial, modParcial: largo(parcial), completa, punto, theta, cruz, area,
@@ -226,7 +240,7 @@
     }
     if (mirar === 'caja') {
       return `${c.nombre}: R⃗ tiene componentes ${m.R.map(x => fm(x, 2)).join(', ')} ${u}; su largo, la diagonal de su caja, `
-        + `es √(${m.R.map(x => `${fm(x, 2)}²`).join(' + ')}) = ${fm(m.modR, 2)} ${u}.`;
+        + `es √(${m.R.map(x => (x < 0 ? `(${fm(x, 2)})²` : `${fm(x, 2)}²`)).join(' + ')}) = ${fm(m.modR, 2)} ${u}.`;
     }
     return `${c.nombre}: ${lis}. Puestas cabeza con cola, su resultante R⃗ mide ${fm(m.modR, 2)} ${u}.`;
   }

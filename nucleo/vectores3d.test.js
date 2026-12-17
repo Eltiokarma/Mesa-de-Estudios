@@ -12,7 +12,7 @@ test('cinco casos distintos y tres maneras de mirar', () => {
   assert.deepEqual(V3.ORDEN, ['salon', 'dron', 'poste', 'fuerzas', 'cubo']);
   assert.deepEqual(V3.MIRAR, ['suma', 'caja', 'productos']);
   assert.equal(new Set(V3.ORDEN.map(k => V3.CASOS[k].metodo)).size, 3);
-  assert.equal(new Set(V3.ORDEN.map(k => V3.CASOS[k].distancia)).size >= 4, true);
+  assert.equal(new Set(V3.ORDEN.map(k => fin(k).datos.distancia)).size >= 4, true);
 });
 
 test('resultantes, a mano', () => {
@@ -24,7 +24,7 @@ test('resultantes, a mano', () => {
   const p = fin('poste').medidas; cerca(p.R[0], 0); cerca(p.R[1], 0); cerca(p.R[2], -1200); cerca(p.modR, 1200);
   // Dos fuerzas de 50 N y 30 N a 60°: R² = 2500 + 900 + 2 · 50 · 30 · 1/2 = 4900, R = 70 N.
   const fz = fin('fuerzas').medidas; cerca(fz.modR, 70); cerca(fz.R[0], 65); cerca(fz.R[1], 15 * Math.sqrt(3));
-  // Cubo de 2 m: AF + AH + AC = (2, 0, 2) + (0, 2, 2) + (2, 2, 0) = (4, 4, 4), el doble de la diagonal: 4√3.
+  // Cubo de 2 m: AF + AC + AH = (2, 0, 2) + (2, 2, 0) + (0, 2, 2) = (4, 4, 4), el doble de la diagonal: 4√3.
   const c = fin('cubo').medidas; assert.deepEqual(c.R, [4, 4, 4]); cerca(c.modR, 4 * Math.sqrt(3));
 });
 
@@ -36,8 +36,8 @@ test('productos, a mano: escalar, ángulo, vectorial y área', () => {
   cerca(d.sombra, 16);                                             // la sombra de B sobre A: 800/50
   // Fuerzas: 50 · 30 · cos 60° = 750; |A × B| = 1500 · sen 60° ≈ 1299, hacia arriba.
   const fz = fin('fuerzas', 'productos').medidas; cerca(fz.punto, 750); cerca(fz.area, 750 * Math.sqrt(3)); assert.ok(fz.cruz[2] > 0);
-  // Cubo: dos diagonales de cara: (2, 0, 2) · (0, 2, 2) = 4; cos θ = 4/8 → 60°; A × B = (−4, −4, 4), mide 4√3.
-  const c = fin('cubo', 'productos').medidas; cerca(c.punto, 4); cerca(c.theta, 60); assert.deepEqual(c.cruz, [-4, -4, 4]); cerca(c.area, 4 * Math.sqrt(3));
+  // Cubo: dos diagonales de cara: (2, 0, 2) · (2, 2, 0) = 4; cos θ = 4/8 → 60°; A × B = (−4, 4, 4), mide 4√3.
+  const c = fin('cubo', 'productos').medidas; cerca(c.punto, 4); cerca(c.theta, 60); assert.deepEqual(c.cruz, [-4, 4, 4]); cerca(c.area, 4 * Math.sqrt(3));
   // Poste: dos cables vistos desde arriba forman 120°, pero en el espacio: 250 000 · (0,36 · (−1/2) + 0,64) = 115 000.
   const p = fin('poste', 'productos').medidas; cerca(p.punto, 115000); cerca(p.theta, Math.acos(0.46) * 180 / Math.PI);
 });
