@@ -38,10 +38,12 @@
  *   direcciones; 2α y 3α aproximados) en la regla 2.
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
+  const nodo = typeof module === 'object' && module.exports;
+  // El motor de la mesa 3D «El calor en marcha» (Mesa 4) se pide al usarlo: en la app llega por `requiere` (window.MotorCalor).
+  const def = fabrica(nodo ? require('../../../nucleo/kit/kit.js') : root.Kit, () => (nodo ? require('../../../plantillas/calorimetria/motor.js') : root.MotorCalor));
   if (typeof module === 'object' && module.exports) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, motorCalor) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   function azar(sm) {
@@ -2266,7 +2268,84 @@
         bien: 'Lo que cede una lo gana la otra: la de menos masa cambia más.' },
     ],
   };
-  const IDEAS = [escalas, dilatacion, especifico, fase, mezcla, transferencia]; const MESAS = [mesaRiel, mesaMezcla]; const MESA_IDEAS = { 'riel-libre': ['dilatacion'], 'mezcla-libre': ['equilibrio-mezcla'] };
+  // Mesa «El calor en marcha» (Mesa 4, 17 dic 2026; pieza fis-calor-3d): cinco casos donde el calor pasa mientras corre
+  // el tiempo (una olla, hielo que se funde, un vaso caliente en una fuente fría, una varilla de fierro y un bloque de
+  // aluminio en un calorímetro). Todo sale de MotorCalor.escenario (plantillas/calorimetria/motor.js, con sus casos):
+  // las temperaturas, los gramos de cada fase, el calor y lo que crece la varilla. t corre rápido: un minuto por segundo.
+  const CASOS_CALOR = [{ valor: 'olla', texto: 'Agua en la olla' }, { valor: 'hielo', texto: 'Hielo que se funde' },
+    { valor: 'mezcla', texto: 'Vaso caliente en agua fría' }, { valor: 'varilla', texto: 'Varilla de fierro' }, { valor: 'metal', texto: 'Metal en el calorímetro' }];
+  const cacheCalor = new Map();
+  const calorDe = val => {
+    const clave = [val.caso, val.m, val.t].join('|');
+    let r = cacheCalor.get(clave);
+    if (!r) { if (cacheCalor.size > 600) cacheCalor.clear(); r = motorCalor().escenario({ caso: val.caso, m: val.m, t: val.t * 60 }); cacheCalor.set(clave, r); }
+    return r;
+  };
+  const gr = x => `${f(x, 0)} g`, grC = x => `${f(x, 1)} °C`, cal = x => `${f(x, 0)} cal`;
+  const calorEnMarcha = val => {
+    const r = calorDe(val), c = r.cuerpos, b = c[0];
+    const T = c.map(x => `T = ${grC(x.T)}`);
+    let L = '';
+    if (r.fase === 'funde') L = 'L = 80 cal/g: se funde, T no sube';
+    if (r.fase === 'hierve') L = 'L = 540 cal/g: hierve, T no sube';
+    const r0 = val.caso === 'mezcla' || val.caso === 'metal' ? Math.abs(calorDe(Object.assign({}, val, { t: 0 })).ritmo) : 0;
+    const nombre = CASOS_CALOR.find(x => x.valor === val.caso).texto.toLowerCase();
+    let alt;
+    if (val.caso === 'olla' || val.caso === 'hielo') alt = `${nombre}: ${gr(b.m)} sobre la hornilla, que da 100 cal/s. A los ${f(val.t, 1)} min entraron ${cal(r.Q)}; el agua está a ${grC(b.T)}, con ${gr(b.hielo)} de hielo, ${gr(b.liquido)} de agua líquida y ${gr(b.vapor)} que se fueron como vapor.`;
+    else if (val.caso === 'varilla') alt = `Varilla de fierro de 1 m y ${gr(b.m)} sobre un mechero que da 5 cal/s. A los ${f(val.t, 1)} min entraron ${cal(r.Q)}; está a ${grC(b.T)} y creció ${f(r.dl, 2)} mm (en el dibujo, ${calorEnMarcha.EXAG} veces más).`;
+    else alt = `${nombre}: ${c[0].nombre} a ${grC(c[0].T)} y ${c[1].nombre} a ${grC(c[1].T)} a los ${f(val.t, 1)} min; pasaron ${cal(r.Q)} y los dos van hacia ${grC(r.Te)}.`;
+    return { datos: { caso: val.caso, m: val.m, t: val.t, cuerpos: c, ritmo: r.ritmo, ritmo0: r0, dl: r.dl, fase: r.fase,
+      rotulos: { T, Q: `Q = ${cal(r.Q)}`, L, dl: r.dl !== undefined ? `Δℓ = ${f(r.dl, 2)} mm (×100 en el dibujo)` : '' },
+      alt: `${alt} Las bolitas se agitan más mientras más caliente está su cuerpo (esquema).` } };
+  };
+  calorEnMarcha.EXAG = 100;   // el de la pieza fis-calor-3d (EXAG)
+  const CALOR_TESTIGO = { caso: 'olla', m: 200, t: 0 };
+  const mesaCalor = {
+    id: 'calor-en-marcha', titulo: 'El calor en marcha', pieza: 'fis-calor-3d',
+    consigna: 'Elige un caso. El tiempo corre rápido: un minuto por segundo. Mira el termómetro y cómo se agitan las bolitas; cambia la masa.',
+    controles: [
+      { id: 'caso', etiqueta: 'Caso', opciones: CASOS_CALOR, inicio: 'olla' },
+      { id: 'm', etiqueta: 'Masa, m', min: 100, max: 500, paso: 100, inicio: 200, unidad: 'g', decimales: 0 },
+      { id: 't', etiqueta: 't', color: 'c-h', min: 0, max: 10, paso: 0.1, inicio: 0, unidad: 'min', decimales: 1, auto: { velocidad: 1, modo: 'repite' } },
+    ],
+    dibujo: calorEnMarcha,
+    lectura: val => {
+      const r = calorDe(val), c = r.cuerpos, b = c[0];
+      if (val.caso === 'varilla') return [TT, ` = ${grC(b.T)}`, SEP, DL, ` = ${f(r.dl, 2)} mm`, SEP, QQ, ` = ${cal(r.Q)}`];
+      if (val.caso === 'mezcla' || val.caso === 'metal') return [`${val.caso === 'mezcla' ? 'Vaso' : 'Aluminio'} `, TT, ` = ${grC(c[0].T)}`, SEP, 'agua ', TT, ` = ${grC(c[1].T)}`, SEP, QQ, ` = ${cal(r.Q)}`];
+      const extra = r.fase === 'funde' ? `${gr(b.liquido)} ya fundidos` : r.fase === 'hierve' ? `${gr(b.vapor)} de vapor` : '';
+      return [QQ, ` = ${cal(r.Q)}`, SEP, TT, ` = ${grC(b.T)}`].concat(extra ? [SEP, extra] : []);
+    },
+    invitaciones: [
+      { texto: 'En el hielo, pausa cuando entra calor pero el termómetro sigue en 0 °C.',
+        logrado: val => val.caso === 'hielo' && calorDe(val).fase === 'funde',
+        bien: 'Mientras se funde, el calor deshace la red del hielo (Q = m · L): T no sube.',
+        pista: 'Mira el hielo de 200 g entre el primer y el tercer minuto.',
+        testigo: [Object.assign({}, CALOR_TESTIGO, { caso: 'hielo', t: 1 })] },
+      { texto: 'En la olla, pausa cuando ya se fueron 20 g de agua o más como vapor.',
+        logrado: val => val.caso === 'olla' && calorDe(val).cuerpos[0].vapor >= 20,
+        bien: 'Cada gramo que se va pide 540 cal, y el agua sigue en 100 °C.',
+        pista: 'Con menos agua, hierve antes: prueba 100 g.',
+        testigo: [Object.assign({}, CALOR_TESTIGO, { m: 100, t: 5 })] },
+      { texto: 'Guarda el vaso caliente con dos masas distintas de agua fría, ya en equilibrio.',
+        logrado: (val, gs) => val.caso === 'mezcla' && calorDe(val).fase === 'equilibrio' && guardado(val, gs, ['caso', 'm', 't'])
+          && gs.some(g => g.caso === 'mezcla' && g.m !== val.m && calorDe(g).fase === 'equilibrio'),
+        bien: 'Con más agua fría, el equilibrio queda más abajo: el calor se reparte entre más gramos.',
+        pista: 'Deja correr el tiempo hasta que los dos termómetros marquen casi lo mismo.',
+        testigo: [Object.assign({}, CALOR_TESTIGO, { caso: 'mezcla', m: 100, t: 5 }), Object.assign({}, CALOR_TESTIGO, { caso: 'mezcla', m: 500, t: 10 })] },
+      { texto: 'Guarda dos varillas de distinta masa al mismo minuto: ¿cuál creció más?',
+        logrado: (val, gs) => val.caso === 'varilla' && val.t > 0 && guardado(val, gs, ['caso', 'm', 't'])
+          && gs.some(g => g.caso === 'varilla' && g.t === val.t && g.m !== val.m),
+        bien: 'Con el mismo calor, la liviana se calienta más y crece más: Δℓ = α · ℓ₀ · ΔT.',
+        testigo: [Object.assign({}, CALOR_TESTIGO, { caso: 'varilla', m: 100, t: 5 }), Object.assign({}, CALOR_TESTIGO, { caso: 'varilla', m: 400, t: 5 })] },
+      { texto: 'Pausa el calorímetro cuando el metal y el agua difieran en menos de 1 °C.',
+        logrado: val => val.caso === 'metal' && Math.abs(calorDe(val).cuerpos[0].T - calorDe(val).cuerpos[1].T) < 1,
+        bien: 'El aluminio bajó mucho y el agua poco: cada gramo de agua pide más calor.',
+        pista: 'El bloque de 100 g se equilibra antes que el de 500 g.',
+        testigo: [Object.assign({}, CALOR_TESTIGO, { caso: 'metal', m: 100, t: 5 })] },
+    ],
+  };
+  const IDEAS = [escalas, dilatacion, especifico, fase, mezcla, transferencia]; const MESAS = [mesaCalor, mesaRiel, mesaMezcla]; const MESA_IDEAS = { 'calor-en-marcha': ['calor-especifico', 'cambio-de-fase', 'equilibrio-mezcla', 'dilatacion'], 'riel-libre': ['dilatacion'], 'mezcla-libre': ['equilibrio-mezcla'] };
 
   // ---------- Glosario de la unidad (de 2 a 4 términos por idea; cada uno en la primera idea que lo usa) ----------
   // Ningún `simple` ni ejemplo dice lo que responde una Predice (18 °F por 10 °C, el agujero que crece, la arena a 70 °C,
@@ -2391,7 +2470,7 @@
     calidad: 2,
     estado: 'completa',
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/fis-calor.js', '/nucleo/kit/piezas/ejes.js'],
+    requiere: ['/nucleo/kit/piezas/fis-calor.js', '/nucleo/kit/piezas/ejes.js', '/plantillas/calorimetria/motor.js', '/nucleo/kit/piezas/fis-calor-3d.js'],
     glosario: GLOSARIO,
     laboratorio: MESAS,
     laboratorioIdeas: MESA_IDEAS,

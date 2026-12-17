@@ -323,3 +323,23 @@ test('«Ahora tú»: cada opción incorrecta dice el valor exacto de su error, o
     }
   }
 });
+
+// ---------- Mesa 3D «El calor en marcha» (Mesa 4, 17 dic 2026) ----------
+test('la mesa 3D va primera, las dos de antes conservan su id y todo lo que dibuja sale del motor de calorimetría', () => {
+  const MC = require('../../../plantillas/calorimetria/motor.js'), P3 = require('../../../nucleo/kit/piezas/fis-calor-3d.js');
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['calor-en-marcha', 'riel-libre', 'mezcla-libre']);
+  assert.ok(def.requiere.includes('/plantillas/calorimetria/motor.js') && def.requiere.indexOf('/plantillas/calorimetria/motor.js') < def.requiere.indexOf('/nucleo/kit/piezas/fis-calor-3d.js'));
+  const m = def.laboratorio[0], casos = m.controles.find(c => c.id === 'caso').opciones.map(o => o.valor);
+  assert.equal(casos.length, 5);
+  assert.ok(m.controles.find(c => c.id === 't').auto, 't corre solo');
+  for (const caso of casos) for (const masa of [100, 300, 500]) for (const t of [0, 2.5, 10]) {
+    const v = { caso, m: masa, t }, d = m.dibujo(v).datos, r = MC.escenario({ caso, m: masa, t: t * 60 });
+    assert.deepEqual(d.cuerpos.map(c => c.T), r.cuerpos.map(c => c.T));
+    assert.equal(d.rotulos.T.length, d.cuerpos.length);
+    assert.match(d.rotulos.Q, /^Q = [\d\s]+ cal$/);
+    assert.ok(!/NaN|undefined/.test(JSON.stringify(m.lectura(v)) + d.alt), `${caso} ${masa} ${t}`);
+    assert.ok(!/NaN|undefined/.test(P3.dibujar(d)));
+  }
+  // Cada reto se cumple con su testigo (el último es el caso actual; todos cuentan como guardados).
+  for (const inv of m.invitaciones) { const ts = inv.testigo, act = ts[ts.length - 1]; assert.ok(inv.logrado(act, ts), inv.texto); }
+});

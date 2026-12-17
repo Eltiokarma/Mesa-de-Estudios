@@ -842,7 +842,9 @@
       "archivo": "/contenido/teoria/fisica/temperatura-y-calor.js",
       "requiere": [
        "/nucleo/kit/piezas/fis-calor.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/ejes.js",
+       "/plantillas/calorimetria/motor.js",
+       "/nucleo/kit/piezas/fis-calor-3d.js"
       ],
       "ideas": 6,
       "titulos": {
