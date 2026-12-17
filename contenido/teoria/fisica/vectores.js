@@ -1915,23 +1915,27 @@
 
   // Mesa «Cinco lugares con flechas» (Mesa 6, 17 dic 2026; docs/3d.md): un salón, un dron, un poste con tres cables, un
   // cajón jalado con dos sogas a 60° y un andamio cúbico. Las flechas llegan solas, cabeza con cola, y al final se forma
-  // R⃗; «Mirar» cambia a las componentes de R⃗ en su caja o a A⃗ · B⃗ y A⃗ × B⃗. Todo sale de nucleo/vectores3d.js, que usa
-  // el motor de plantillas/vectores (suma, cubo, escalar, vectorial, proyeccion). Exploración libre, sin predicciones.
+  // R⃗; «Mirar» cambia a las componentes de R⃗ en su caja o al ángulo y los productos (A⃗ · B⃗ y A⃗ × B⃗ solo en el salón,
+  // el dron y el andamio: en el poste y las sogas son fuerzas sobre un cuerpo y ahí se ve solo el ángulo, sin áreas en
+  // N²). Todo sale de nucleo/vectores3d.js, que usa el motor de plantillas/vectores (suma, cubo, escalar, vectorial,
+  // proyeccion). Exploración libre, sin predicciones.
   const v3 = val => V3D().escena(val);
   const vecVisible = (e, id) => { const x = e.datos.flechas.find(y => y.id === id); return !!x && x.visible !== false; };
   const SITIOS_3D = { salon: 'Salón', dron: 'Dron', poste: 'Poste', fuerzas: 'Dos sogas', cubo: 'Andamio' };
   const listo = val => v3(val).medidas.completa;
   const mesaLugares = {
     id: 'lugares-3d', titulo: 'Cinco lugares con flechas', pieza: 'fis-vectores-3d',
-    consigna: ['Elige un lugar: las flechas llegan cabeza con cola y al final se forma ', vR, '. Con «Mirar» ves su caja o los dos productos.'],
+    consigna: ['Elige un lugar: las flechas llegan cabeza con cola y se forma ', vR, '. «Mirar» muestra su caja, el ángulo o los productos.'],
     controles: [
       { id: 'caso', etiqueta: 'Lugar', opciones: Object.keys(SITIOS_3D).map(k => ({ valor: k, texto: SITIOS_3D[k] })), inicio: 'salon' },
-      { id: 'mirar', etiqueta: 'Mirar', opciones: [{ valor: 'suma', texto: 'Suma' }, { valor: 'caja', texto: 'Componentes' }, { valor: 'productos', texto: 'A⃗ · B⃗ y A⃗ × B⃗' }], inicio: 'suma' },
+      { id: 'mirar', etiqueta: 'Mirar', opciones: [{ valor: 'suma', texto: 'Suma' }, { valor: 'caja', texto: 'Componentes' }, { valor: 'productos', texto: 'Ángulo y productos' }], inicio: 'suma' },
       { id: 't', etiqueta: 'Tiempo, t', min: 0, max: 7, paso: 0.1, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 1, modo: 'repite' } },
     ],
     dibujo: val => ({ datos: v3(val).datos, estado: {} }),
     lectura: val => {
       const m = v3(val).medidas, u = m.unidad, F = x => Kit.formatear(x, Math.abs(x) >= 100 ? 0 : 2);
+      // En el poste y las sogas (fuerzas sobre un cuerpo) se mira solo el ángulo: sus productos no se dibujan.
+      if (val.mirar === 'productos' && !m.productos) return [vA, ' y ', vB, ` forman θ = ${Kit.formatear(m.theta, 1)}°: aquí solo cuenta el ángulo.`];
       if (val.mirar === 'productos') return [vA, ' · ', vB, ` = ${F(m.punto)};   |`, vA, ' × ', vB, `| = ${F(m.area)} ${u}²`];
       if (val.mirar === 'caja') {
         const ya = m.completa ? m.R.filter(x => Math.abs(x) > 1e-9) : [];
@@ -1957,14 +1961,14 @@
         pista: 'Mira las componentes de cada lugar: ¿en cuál solo aparece z?',
         testigo: [{ caso: 'poste', mirar: 'caja', t: 6 }] },
       { texto: 'Busca un lugar donde A⃗ × B⃗ apunte hacia abajo.',
-        logrado: val => { if (val.mirar !== 'productos') return false; const m = v3(val).medidas; return m.completa && m.cruz[2] < 0; },
+        logrado: val => { if (val.mirar !== 'productos') return false; const m = v3(val).medidas; return m.productos && m.completa && m.cruz[2] < 0; },
         bien: 'De A⃗ a B⃗ se gira como el reloj: el pulgar derecho apunta abajo.',
-        pista: 'En cada lugar, espera a que salga la flecha violeta de A⃗ × B⃗.',
+        pista: 'En Salón, Dron y Andamio, espera la flecha violeta de A⃗ × B⃗.',
         testigo: [{ caso: 'dron', mirar: 'productos', t: 6 }] },
       { texto: 'En el andamio, mira el ángulo entre dos diagonales de cara.',
         logrado: val => val.caso === 'cubo' && val.mirar === 'productos',
         bien: 'Son 60°: con la diagonal de la cara de al lado forman un triángulo equilátero.',
-        pista: 'Elige Andamio y Mirar: A⃗ · B⃗ y A⃗ × B⃗.' },
+        pista: 'Elige Andamio y Mirar: Ángulo y productos.' },
       { texto: 'Guarda un lugar con R⃗ completa en Suma y también en Componentes.',
         logrado: (val, gs) => ['suma', 'caja'].includes(val.mirar) && listo(val) && gs.some(g => g.caso === val.caso && g.mirar === val.mirar && listo(g))
           && gs.some(g => g.caso === val.caso && g.mirar === (val.mirar === 'suma' ? 'caja' : 'suma') && listo(g)),
