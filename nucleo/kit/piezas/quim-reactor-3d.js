@@ -15,18 +15,26 @@
  *   radios:    { H: 0.12, O: 0.18, … },
  *   nombres:   { H2O: 'agua', … },
  *   moleculas: [{ id, f: 'H2O', pos: [x, y, z], giro: [a, b, c] (rad, orden XYZ), escala: 0..1,
- *                 estado: 'reactivo' | 'reacciona' | 'nace' | 'producto' | 'sobra' }],
- *   rotulos:   [{ texto, de: id }],    // un rótulo por sustancia, sobre la molécula `de`
+ *                 estado: 'reactivo' | 'reacciona' | 'nace' | 'producto' | 'sobra', destello?: 0..1 }],
+ *   rotulos:   [{ clave, texto, de: id }],   // uno por sustancia («2 CH₄», «2 H₂ sobran»), sobre la molécula `de`
  *   especies:  ['CH4', 'O2', 'CO2', 'H2O'],  // las fórmulas de la ecuación: qué elementos lleva la escena
  *   masa:      '136 u',                // lo que marca la balanza bajo la caja (el motor: siempre lo mismo, caja cerrada)
  *   r, h, x,   // la ecuación y cuántas moléculas de cada reactivo (para saber cuándo rearmar)
  *   alt,
  * }
  * Colores: los átomos con la paleta de elementos (nucleo/elementos.js), nunca con un color de variable («un dibujo es de
- * partículas o de variables, nunca de los dos», docs/etapa2/decisiones.md); los rótulos y el halo, en tinta.
+ * partículas o de variables, nunca de los dos», docs/etapa2/decisiones.md); el halo y la balanza, en tinta. Los rótulos
+ * de las sustancias llevan el número de la lectura y su color (c-f, cantidad de partículas): son texto, no partículas.
  *
- * Presupuesto (docs/3d.md): una InstancedMesh por elemento y otra para los halos, más la caja y la balanza: 7 mallas; a lo sumo
- * unos 80 átomos de 168 triángulos (14 × 10 caras; 10 × 7 en modo ahorro).
+ * Vida y atmósfera (tercera vuelta, 17 dic, con los skills de color, motion y aprendizaje multimedia): la atmósfera común
+ * (ambiente: luz de estudio, brillo, entrada, inercia); un banco de laboratorio de azulejos con la sombra de la balanza
+ * pintada (CanvasTexture), que se funde con el fondo; vidrio con reflejo en los bordes de cada cara; átomos un 20 % más
+ * grandes con un emisivo del 15 % de su color; el producto recién formado destella (crece 30 % y se aclara, 0,3 s del
+ * reloj de la escena: lo calcula el motor) y el reactivo que se gasta se apaga hacia el fondo mientras se encoge. La
+ * balanza se queda quieta. En ahorro o con movimiento reducido: sin destello, sin desvanecido y sin reflejo (ahorro).
+ *
+ * Presupuesto (docs/3d.md): una InstancedMesh por elemento y otra para los halos, más la caja (aristas, vidrio y reflejo),
+ * la balanza y el banco: unas 10 mallas; a lo sumo 72 átomos a la vez, de 168 triángulos (12 × 8 caras; 10 × 7 en ahorro).
  * Animación (docs/3d.md §6): forma(datos) depende solo de la ecuación, de cuántas moléculas hay y de qué rótulos se
  * ven; mover reescribe las matrices de cada átomo y lleva los rótulos a su molécula, sin rearmar la escena.
  *
@@ -47,7 +55,57 @@
   const VISTA = { giro: 28, inclinacion: 18 };
   const SUBS = '₀₁₂₃₄₅₆₇₈₉';
   const bonita = t => String(t).replace(/([A-Za-z)])(\d+)/g, (x, a, d) => a + d.split('').map(c => SUBS[+c]).join(''));
-  const HALO = 0.56, SOBRE = 0.56;                      // radio del halo y altura del rótulo sobre su molécula
+  const HALO = 0.66, SOBRE = 0.66;                      // radio del halo y altura del rótulo sobre su molécula
+  // Vida (tercera vuelta, 17 dic): cuánto crece y se aclara el producto al destellar, cuánto se apaga el reactivo que se
+  // gasta y cuánto brilla cada átomo con su propio color.
+  const LATE = 0.3, BRILLA = 0.45, FUNDE = 0.6, EMISIVO = 0.15;
+  const reducido = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // El mundo, en tonos de la cáscara (docs/diseno.md); nada de esto es color de variable ni de elemento.
+  const MUNDO = {
+    claro: { fondo: '#f6efe9', azulejo: '#ece2d9', junta: '#dccfc3', sombra: '52,36,58', arista: '#5b4d68', aristaA: 0.55,
+      vidrio: '#e9eef3', vidrioA: 0.10, reflejoA: 0.85, plato: '#d8d2cd', pie: '#b9aea4' },
+    oscuro: { fondo: '#2c2238', azulejo: '#3a3048', junta: '#2a2235', sombra: '8,4,14', arista: '#d8cfe4', aristaA: 0.5,
+      vidrio: '#c9c2d6', vidrioA: 0.07, reflejoA: 0.4, plato: '#4d455c', pie: '#3a3347' },
+  };
+  const BANCO = 11;                                      // lado del banco (u de la escena); se desvanece antes del borde
+  // Banco: azulejos con junta, la sombra suave de la balanza al centro y un borde que se funde con el fondo. `mancha`:
+  // radio de la sombra, en fracción del lado.
+  function texturaBanco(T, M, mancha) {
+    const n = 512, cv = document.createElement('canvas'); cv.width = cv.height = n;
+    const g = cv.getContext('2d'), paso = n / 11;
+    g.fillStyle = M.azulejo; g.fillRect(0, 0, n, n);
+    g.strokeStyle = M.junta; g.lineWidth = 2;
+    for (let k = -5.5; k <= 5.5; k++) { const z = n / 2 + k * paso; g.beginPath(); g.moveTo(z, 0); g.lineTo(z, n); g.moveTo(0, z); g.lineTo(n, z); g.stroke(); }
+    const s = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n * mancha * 0.75);
+    s.addColorStop(0, `rgba(${M.sombra},0.32)`); s.addColorStop(0.55, `rgba(${M.sombra},0.16)`); s.addColorStop(1, `rgba(${M.sombra},0)`);
+    g.fillStyle = s; g.fillRect(0, 0, n, n);
+    // El borde se va: el banco no tiene esquinas a la vista (sería un objeto más que mirar).
+    g.globalCompositeOperation = 'destination-in';
+    const a = g.createRadialGradient(n / 2, n / 2, n * 0.16, n / 2, n / 2, n / 2);
+    a.addColorStop(0, 'rgba(0,0,0,1)'); a.addColorStop(0.6, 'rgba(0,0,0,0.75)'); a.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = a; g.fillRect(0, 0, n, n);
+    const tex = new T.CanvasTexture(cv); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 4;
+    return tex;
+  }
+  // Reflejo del vidrio: una franja ancha y suave y otra fina, cerca del borde izquierdo de cada cara, y un filo claro
+  // en el derecho. Van por fuera de la zona donde viven las moléculas (el centro de la cara), para no lavar su color.
+  let reflejoTex = null;
+  function texturaReflejo(T) {
+    if (reflejoTex) return reflejoTex;
+    const n = 256, cv = document.createElement('canvas'); cv.width = cv.height = n;
+    const g = cv.getContext('2d');
+    const franja = (x0, x1, inclina, a) => {
+      g.save(); g.beginPath(); g.moveTo(x0, n); g.lineTo(x0 + inclina, 0); g.lineTo(x1 + inclina, 0); g.lineTo(x1, n); g.closePath(); g.clip();
+      const gr = g.createLinearGradient(x0, 0, x1 + inclina, 0);
+      gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, `rgba(255,255,255,${a})`); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, n, n); g.restore();
+    };
+    franja(n * 0.015, n * 0.075, n * 0.04, 0.7);
+    franja(n * 0.09, n * 0.11, n * 0.04, 0.55);
+    franja(n * 0.93, n * 0.975, 0, 0.45);
+    reflejoTex = new T.CanvasTexture(cv); reflejoTex.colorSpace = T.SRGBColorSpace;
+    return reflejoTex;
+  }
 
   // Gira un vector como el grupo de three.js con rotation.set(a, b, c, 'XYZ'): primero z, después y, al final x.
   function euler(p, a, b, c) {
@@ -75,7 +133,7 @@
 
   // ---------- Respaldo plano ----------
   function plano(d) {
-    const W = 320, H = 300, E = 62, v = VISTA;
+    const W = 320, H = 300, E = Math.round(62 * 1.6 / d.caja), v = VISTA;    // la caja ocupa lo mismo aunque crezca
     const p2 = p => { const q = girar(p, v.giro, v.inclinacion); return [W / 2 + q[0] * E, H / 2 - q[1] * E, q[2]]; };
     const L = d.caja, vs = [-L, L], esquinas = [];
     for (const x of vs) for (const y of vs) for (const z of vs) esquinas.push([x, y, z]);
@@ -113,29 +171,37 @@
   // Escribe la matriz de cada átomo y de cada halo; guarda qué molécula es cada instancia (para tocar).
   function colocar(T, u, d, h) {
     const m4 = new T.Matrix4(), mol = new T.Matrix4(), off = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(), s = new T.Vector3(), p = new T.Vector3();
-    const usados = {};
+    const c = new T.Color(), usados = {};
+    const extras = !h.ahorro && !reducido();
     for (const k of Object.keys(u.atomos)) { usados[k] = 0; u.ids[k] = []; }
     u.ids.halo = []; let nh = 0;
     for (const m of d.moleculas) {
       if (m.escala <= 0.005) continue;
-      e.set(m.giro[0], m.giro[1], m.giro[2], 'XYZ'); q.setFromEuler(e); s.setScalar(m.escala); p.set(m.pos[0], m.pos[1], m.pos[2]);
+      // Destello (el producto recién entero late una vez) y desvanecido (el reactivo que se gasta se apaga hacia el
+      // fondo mientras se encoge): solo dibujo, sin cambiar qué se ve ni cuántas hay; ni en ahorro ni con movimiento reducido.
+      const late = extras ? (m.destello || 0) : 0, apaga = extras && m.estado === 'reacciona' && m.escala < 1 ? FUNDE * (1 - m.escala) : 0;
+      e.set(m.giro[0], m.giro[1], m.giro[2], 'XYZ'); q.setFromEuler(e); s.setScalar(m.escala * (1 + LATE * late)); p.set(m.pos[0], m.pos[1], m.pos[2]);
       mol.compose(p, q, s);
       for (const [el, o] of d.formas[m.f] || []) {
         const im = u.atomos[el]; if (!im || usados[el] >= im.instanceMatrix.count) continue;
         off.makeTranslation(o[0], o[1], o[2]); m4.multiplyMatrices(mol, off);
-        im.setMatrixAt(usados[el], m4); u.ids[el].push(m.id); usados[el]++;
+        im.setMatrixAt(usados[el], m4);
+        c.copy(u.colores[el]); if (apaga) c.lerp(u.fondo, apaga); if (late) c.lerp(u.blanco, BRILLA * late);
+        im.setColorAt(usados[el], c);
+        u.ids[el].push(m.id); usados[el]++;
       }
       if (m.estado === 'sobra' && nh < u.halo.instanceMatrix.count) { m4.makeTranslation(m.pos[0], m.pos[1], m.pos[2]); u.halo.setMatrixAt(nh, m4); u.ids.halo.push(m.id); nh++; }
     }
-    for (const [el, im] of Object.entries(u.atomos)) { im.count = usados[el]; im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere(); }
+    for (const [el, im] of Object.entries(u.atomos)) { im.count = usados[el]; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.computeBoundingSphere(); }
     u.halo.count = nh; u.halo.instanceMatrix.needsUpdate = true; u.halo.computeBoundingSphere();
     for (const r of u.rotulos) {
-      const x = d.rotulos.find(y => y.texto === r.texto), m = x && d.moleculas.find(y => y.id === x.de);
-      if (m) h.moverEtiqueta(r.el, new T.Vector3(m.pos[0], m.pos[1] + SOBRE, m.pos[2]));
+      const x = d.rotulos.find(y => y.clave === r.clave), m = x && d.moleculas.find(y => y.id === x.de);
+      if (m) h.moverEtiqueta(r.el, new T.Vector3(m.pos[0], m.pos[1] + SOBRE, m.pos[2]), x.texto);
     }
     u.datos = d;
   }
-  const forma = d => JSON.stringify([d.r, d.h, d.x, d.rotulos.map(r => r.texto)]);
+  // Los rótulos se rearman solo si aparece o se va una sustancia; su número cambia en mover (moverEtiqueta).
+  const forma = d => JSON.stringify([d.r, d.h, d.x, d.rotulos.map(r => r.clave || r.texto)]);
   const SPEC = {
     plano: d => dibujar(d),
     vista: () => VISTA,
@@ -147,7 +213,10 @@
       colocar(T, piv.userData, d, h);
       return true;
     },
-    distancia: 9.2, distMin: 4.5, distMax: 15,
+    distancia: 10.4, distMin: 4.5, distMax: 15,
+    // Atmósfera común (nucleo/kit/ambiente3d.js): luz de estudio, brillo, entrada y giro con inercia. Sin la sombra de
+    // contacto de la base: el banco de laboratorio trae la suya, pintada debajo de la balanza.
+    ambiente: { suelo: false },
     tocar(o, hit) {
       const u = o && o.userData && o.userData.dueno;
       if (!u || !hit || hit.instanceId === undefined) return '';
@@ -159,14 +228,28 @@
       const colorDe = el => { try { return El.color(el, h.oscuro() ? 'oscuro' : 'claro'); } catch (err) { return h.oscuro() ? '#c9bfd6' : '#6b5f78'; } };
       const piv = new T.Group(); grupo.add(piv);
       const u = piv.userData = { reactor: true, atomos: {}, ids: {}, rotulos: [], datos: d };
-      // La caja: aristas y un vidrio muy tenue.
-      const L = d.caja, caja = new T.BoxGeometry(2 * L, 2 * L, 2 * L);
-      piv.add(new T.LineSegments(new T.EdgesGeometry(caja), new T.LineBasicMaterial({ color: new T.Color(tinta), transparent: true, opacity: 0.5 })));
-      piv.add(new T.Mesh(caja, h.material(tinta, { transparent: true, opacity: 0.05, depthWrite: false, side: T.BackSide })));
-      // La balanza: un plato bajo la caja y su pie; el rótulo dice lo que marca (en tinta: es la lectura del aparato).
-      const plato = new T.Mesh(new T.BoxGeometry(2 * L + 0.5, 0.1, 2 * L + 0.5), h.material(h.oscuro() ? '#5a5066' : '#d9d0c7'));
+      const osc = h.oscuro(), M = MUNDO[osc ? 'oscuro' : 'claro'];
+      u.colores = {}; u.fondo = new T.Color(M.fondo); u.blanco = new T.Color('#ffffff');
+      // El mundo (tercera vuelta, 17 dic): un banco de laboratorio de azulejos que se pierde hacia el fondo, con la sombra
+      // de la balanza pintada. Tonos de la cáscara, sin color de variable ni de elemento: acompaña y no compite.
+      const L = d.caja, yBanco = -L - 0.45;
+      const banco = new T.Mesh(new T.PlaneGeometry(BANCO, BANCO), new T.MeshBasicMaterial({ map: texturaBanco(T, M, (2 * L + 0.9) / BANCO), transparent: true, depthWrite: false }));
+      banco.rotation.x = -Math.PI / 2; banco.position.y = yBanco; banco.renderOrder = -2; banco.raycast = () => {};
+      piv.add(banco);
+      // La caja: aristas, el vidrio por dentro (muy tenue) y por fuera un reflejo en diagonal, que dice «vidrio» sin tapar
+      // las moléculas (es casi transparente donde no hay reflejo).
+      const caja = new T.BoxGeometry(2 * L, 2 * L, 2 * L);
+      piv.add(new T.LineSegments(new T.EdgesGeometry(caja), new T.LineBasicMaterial({ color: new T.Color(M.arista), transparent: true, opacity: M.aristaA })));
+      piv.add(new T.Mesh(caja, h.material(M.vidrio, { transparent: true, opacity: M.vidrioA, depthWrite: false, side: T.BackSide })));
+      if (!h.ahorro) {
+        const reflejo = new T.Mesh(caja, new T.MeshBasicMaterial({ map: texturaReflejo(T), transparent: true, opacity: M.reflejoA, depthWrite: false }));
+        reflejo.renderOrder = 2; reflejo.raycast = () => {}; piv.add(reflejo);
+      }
+      // La balanza: un plato de metal bajo la caja y su pie; el rótulo dice lo que marca (en tinta: es la lectura del
+      // aparato). Se queda quieta: lo que marca no cambia, y nada en ella llama la atención.
+      const plato = new T.Mesh(new T.BoxGeometry(2 * L + 0.5, 0.1, 2 * L + 0.5), h.material(M.plato, h.ahorro ? {} : { shininess: 90 }));
       plato.position.y = -L - 0.08; piv.add(plato);
-      const pie = new T.Mesh(new T.BoxGeometry(1.4, 0.32, 1.4), h.material(h.oscuro() ? '#433a4f' : '#bdb2a7'));
+      const pie = new T.Mesh(new T.BoxGeometry(1.4, 0.32, 1.4), h.material(M.pie));
       pie.position.y = -L - 0.29; piv.add(pie);
       if (d.masa) u.masa = h.etiqueta(new T.Vector3(0, -L - 0.4, L + 0.25), `Balanza: ${d.masa}`);
       // Cuántos átomos de cada elemento pueden verse a la vez: todas las moléculas de reactivo y otras tantas de producto
@@ -176,17 +259,27 @@
       const usadas = d.especies || Object.keys(d.formas);
       for (const f of usadas) for (const [el] of d.formas[f]) cupo[el] = 0;
       for (const f of usadas) { const c = {}; for (const [el] of d.formas[f]) c[el] = (c[el] || 0) + 1; for (const el of Object.keys(c)) cupo[el] = Math.max(cupo[el], c[el]); }
-      const seg = h.ahorro ? 10 : 14, tocables = [];
+      const seg = h.ahorro ? 10 : 12, tocables = [];
       for (const el of Object.keys(cupo)) {
         if (!d.moleculas.length && !n) continue;
-        const im = new T.InstancedMesh(new T.SphereGeometry(d.radios[el] || 0.15, seg, Math.round(seg * 0.7)), h.material(colorDe(el)), Math.max(1, 2 * n * cupo[el]));
+        // El color va por átomo (instanceColor, para el destello y el desvanecido); el material es blanco y brilla un poco
+        // con su propio color (emisivo al 15 %), para que el elemento se lea también en la cara a la sombra.
+        u.colores[el] = new T.Color(colorDe(el));
+        const im = new T.InstancedMesh(new T.SphereGeometry(d.radios[el] || 0.15, seg, Math.round(seg * 0.7)),
+          h.material('#ffffff', { emissive: u.colores[el].clone().multiplyScalar(EMISIVO) }), Math.max(1, 2 * n * cupo[el]));
         im.frustumCulled = false; im.userData = { dueno: u, clave: el };
         piv.add(im); u.atomos[el] = im; tocables.push(im);
       }
       u.halo = new T.InstancedMesh(new T.SphereGeometry(HALO, seg, Math.round(seg * 0.7)), h.material(tinta, { transparent: true, opacity: 0.16, depthWrite: false }), Math.max(1, n));
       u.halo.frustumCulled = false; u.halo.userData = { dueno: u, clave: 'halo' };
       piv.add(u.halo); tocables.push(u.halo);
-      for (const r of d.rotulos) u.rotulos.push({ texto: r.texto, el: h.etiqueta(new T.Vector3(0, 0, 0), r.texto) });
+      // Rótulos con el número de la lectura y su color (c-f, cantidad de partículas): «2 CH₄» arriba y abajo es lo mismo.
+      // El tinte del fondo baja del 14 % (kit.css) al 8 %: en tema oscuro, con 14 %, el violeta quedaba en 4,49:1; con 8 %, 4,98:1.
+      for (const r of d.rotulos) {
+        const el = h.etiqueta(new T.Vector3(0, 0, 0), r.texto, { color: 'c-f' });
+        if (el && el.style) el.style.background = 'linear-gradient(color-mix(in srgb,currentColor 8%,transparent),color-mix(in srgb,currentColor 8%,transparent)),var(--card,#fff)';
+        u.rotulos.push({ clave: r.clave || r.texto, el });
+      }
       colocar(T, u, d, h);
       return { tocables, aria: alt(d) };
     },
