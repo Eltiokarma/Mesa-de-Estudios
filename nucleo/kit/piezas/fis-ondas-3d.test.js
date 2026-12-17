@@ -14,7 +14,7 @@ function datos(o) {
   const val = Object.assign({ caso: 'soga', f: 1, A: 6, t: 0 }, o), c = val.caso;
   const r = M.mesa3d({ caso: c, f: val.f, A: val.A / 100, t: val.t });
   return { caso: c, A: val.A / 100, escala: ESC[c], alto: ALTO[c], largo: r.medio.largo, radio: r.medio.radio,
-    perfil: r.perfil, espiras: r.espiras, envolvente: r.envolvente, nodos: r.nodos, union: r.union, fuente: r.fuente, P: r.P,
+    perfil: r.perfil, espiras: r.espiras, compresiones: r.compresiones, envolvente: r.envolvente, nodos: r.nodos, union: r.union, fuente: r.fuente, P: r.P,
     marcas: r.marcas.map(m => Object.assign({}, m, { texto: `λ = ${m_(m.a - m.de)}` })),
     rot: { f: `f = ${val.f} Hz`, v: `v = ${r.v} m/s`, v2: r.v2 ? `v₂ = ${r.v2} m/s` : undefined, A: `A = ${val.A} cm`, P: 'P',
       n: c === 'fija' ? `${r.n} vientres` : undefined },

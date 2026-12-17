@@ -20,6 +20,7 @@
  *   escala, alto,                 // unidades de escena por metro; aumento de las alturas (1 en el resorte)
  *   largo | radio,                // tamaño del medio (m)
  *   perfil: [[x, y]],             // m (en el estanque, [[r, y]]); espiras: [[x0, x]] en el resorte
+ *   compresiones: [x],            // resorte: centros de las compresiones (m)
  *   envolvente: [[x, a]], nodos: [x],      // cuerda fija
  *   union,                        // soga que cambia: dónde está el nudo (m)
  *   fuente,                       // la mano, la paleta o la boya: cuánto se corrió (m)
@@ -50,7 +51,7 @@
   const rad = g => g * Math.PI / 180;
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c', 'c-d': '#3d6b0c', 'c-f': '#6b3dbd' };
   // Colores de objeto (no son variables): comprobados lejos de los cinco de arriba (prueba de la pieza).
-  const OBJ = { soga: '#d9c7a3', sogaGruesa: '#8c6a45', madera: '#a8743f', maderaClara: '#d8bd92', acero: '#a9b2bc',
+  const OBJ = { soga: '#d9c7a3', sogaGruesa: '#8c6a45', madera: '#a8743f', maderaClara: '#d8bd92', acero: '#a9b2bc', aceroOscuro: '#5a6470', aceroClaro: '#d5dbe2',
     agua: '#3f7fc4', aguaClara: '#9cc7ee', aguaHonda: '#2c3f8c', fondoAgua: '#c9b48a', piedra: '#8f8a84', muro: '#cfc6b8', tinta: '#2d2340' };
   // Las cosas largas (sogas, resorte, cuerda) van en diagonal hacia el fondo: caben en el cuadro y se ven en 3D.
   const VISTAS = { soga: { giro: 34, inclinacion: 20 }, resorte: { giro: 32, inclinacion: 18 }, estanque: { giro: -10, inclinacion: 40 },
@@ -268,8 +269,11 @@
         if (d.rot && d.rot.n) u.rot.n = h.etiqueta(new T.Vector3(X(d, (d.largo || 3) / 2), yMin + 0.02, 0.55), d.rot.n, {});
       } else if (d.caso === 'resorte') {
         const nE = lista(d.espiras).length;
-        u.espiras = new T.InstancedMesh(new T.TorusGeometry(0.25, 0.018, 6, Math.max(14, h.SEG)), brillo(OBJ.acero, 90), nE);
+        u.espiras = new T.InstancedMesh(new T.TorusGeometry(0.25, 0.022, 6, Math.max(14, h.SEG)), brillo('#ffffff', 90), nE);
+        u.espiras.setColorAt(0, new T.Color(OBJ.acero));     // crea el color por espira (se pinta en mover)
+        u.tonos = [new T.Color(OBJ.aceroOscuro), new T.Color(OBJ.acero), new T.Color(OBJ.aceroClaro)];
         grupo.add(u.espiras);
+        u.rot.comp = h.etiqueta(new T.Vector3(0, -0.45, 0), 'compresión', {});
       } else if (d.caso === 'estanque') {
         const R = (d.radio || 2) * E(d), NR = lista(d.perfil).length - 1, NT = h.ahorro ? 32 : 56;
         const pos = new Float32Array((NR + 1) * NT * 3), idx = [];
@@ -352,8 +356,19 @@
     });
     if (u.espiras) {
       const M4 = new T.Matrix4(), Q = new T.Quaternion().setFromEuler(new T.Euler(0, Math.PI / 2, 0)), S = new T.Vector3(1, 1, 1);
-      lista(d.espiras).forEach(([, x], i) => { M4.compose(new T.Vector3(X(d, x), 0, 0), Q, S); u.espiras.setMatrixAt(i, M4); });
-      u.espiras.instanceMatrix.needsUpdate = true; u.espiras.computeBoundingSphere();
+      const es = lista(d.espiras), c = new T.Color();
+      es.forEach(([x0, x], i) => {
+        M4.compose(new T.Vector3(X(d, x), 0, 0), Q, S); u.espiras.setMatrixAt(i, M4);
+        // Tono del acero según lo juntas que quedaron (oscuro donde se aprietan, claro donde se abren): no es una variable,
+        // es la sombra que hacen las espiras apretadas. Sale de las posiciones del motor.
+        const a = es[Math.max(0, i - 1)], b = es[Math.min(es.length - 1, i + 1)], r = (b[1] - a[1]) / Math.max(1e-9, b[0] - a[0]);
+        const k = Math.max(-1, Math.min(1, (1 - r) / 0.22));
+        if (k >= 0) c.copy(u.tonos[1]).lerp(u.tonos[0], k); else c.copy(u.tonos[1]).lerp(u.tonos[2], -k);
+        u.espiras.setColorAt(i, c);
+      });
+      u.espiras.instanceMatrix.needsUpdate = true; if (u.espiras.instanceColor) u.espiras.instanceColor.needsUpdate = true; u.espiras.computeBoundingSphere();
+      const cx = lista(d.compresiones).find(x => x > 0.4 && x < (d.largo || 4) - 0.4);
+      if (u.rot.comp) { u.rot.comp.style.visibility = cx === undefined ? 'hidden' : ''; if (cx !== undefined) h.moverEtiqueta(u.rot.comp, V([X(d, cx), 0.36, 0.25])); }
     }
     if (u.agua) {
       const at = u.agua.geometry.getAttribute('position'), NT = u.nt;
@@ -373,7 +388,7 @@
     if (u.rot.f) h.moverEtiqueta(u.rot.f, V([d.caso === 'fija' ? X(d, (d.largo || 3) / 2) : fijo[0], techo(d) + 0.25, 0]), d.rot.f);
     if (u.rot.A) {
       const aEn = d.caso === 'fija' ? [X(d, lista(d.envolvente).reduce((m, p) => (p[1] > m[1] ? p : m), [0, -1])[0]), -Y(d, ALTO_MAX) - 0.2, 0.35]
-        : d.caso === 'resorte' ? [fijo[0], 0.5, 0] : d.caso === 'estanque' ? [-0.45, 0.4, -0.5] : [fijo[0] - 0.1, -0.18, 0.6];
+        : d.caso === 'resorte' ? [fijo[0], 0.5, 0] : d.caso === 'estanque' ? [-0.95, 0.35, -0.2] : [fijo[0] - 0.1, -0.18, 0.6];
       h.moverEtiqueta(u.rot.A, V(aEn), d.rot.A);
     }
     // P y su guía.

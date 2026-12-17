@@ -607,7 +607,7 @@
         + `. Alturas aumentadas ${ALTO3D[c]} veces, en cámara lenta.`;
       return { datos: {
         caso: c, A: val.A / 100, escala: ESCALA3D[c], alto: ALTO3D[c], largo: r.medio.largo, radio: r.medio.radio,
-        perfil: r.perfil, espiras: r.espiras, envolvente: r.envolvente, nodos: r.nodos, union: r.union,
+        perfil: r.perfil, espiras: r.espiras, compresiones: r.compresiones, envolvente: r.envolvente, nodos: r.nodos, union: r.union,
         fuente: r.fuente, P: r.P, marcas, rot, alt,
       } };
     },
