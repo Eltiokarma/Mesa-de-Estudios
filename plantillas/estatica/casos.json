@@ -2,7 +2,7 @@
   "plantilla": "estatica",
   "unidades": "SI: kg, N, m, N·m; g = 10 m/s²; ángulos en grados con los valores de academia sen 37° = 3/5 y cos 37° = 4/5 (53°, 16° y 74° igual)",
   "convencion": "Cada caso llama a la función 'fn' de motor.js con 'args' (una lista) y compara 'espera'. Los campos anidados van con punto (errores.igualarPesosLados, lamy.T1, reacciones.1.R); los números se comparan con la tolerancia relativa; los textos y los booleanos, exactos. En la barra, x se mide desde el extremo A (x = 0); las cargas F son positivas hacia abajo y las reacciones R positivas hacia arriba; los momentos τ son positivos en sentido antihorario. 'momentoNeto' es barra(o).momentos(xo). En el nudo, a1 es el ángulo con el techo de la cuerda de la izquierda (tensión T1) y a2 el de la derecha (T2). En planoRoce, F empuja hacia arriba del plano, paralela a él (en el piso, horizontal); 'roce' es el módulo del roce estático cuando el cuerpo no se mueve.",
-  "verificacion": "Verificado por un subagente independiente (7 nov 2026) sin leer el motor ni casos.json: aritmética exacta con fracciones en Python; momentos respecto a otro punto (extremo A o B) y suma de fuerzas, nudos por componentes y por Lamy, bate cónico por centroides de trapecio y láminas por resta de momentos de área y por franjas. Coinciden todos los valores; el signo de punta.tau del bate se corrigió a la convención antihoraria y la cabecera documenta que los suplementos de los ángulos notables (143°…) se toman como notables.",
+  "verificacion": "Verificado por un subagente independiente (7 nov 2026) sin leer el motor ni casos.json: aritmética exacta con fracciones en Python; momentos respecto a otro punto (extremo A o B) y suma de fuerzas, nudos por componentes y por Lamy, bate cónico por centroides de trapecio y láminas por resta de momentos de área y por franjas. Coinciden todos los valores; el signo de punta.tau del bate se corrigió a la convención antihoraria y la cabecera documenta que los suplementos de los ángulos notables (143°…) se toman como notables. Los tres casos de la Mesa 4 (colgado, bisagra, escalera; 17 dic 2026) se verificaron aparte resolviendo el equilibrio plano como sistema lineal (ΣFx, ΣFy y Στ respecto de un punto cualquiera) con fracciones en Python, y dMax por bisección.",
   "tolerancia": 1e-9,
   "casos": [
     { "nombre": "Informe, problema guiado de la Balanza: barra homogénea de 6 m y 30 kg con el apoyo a 2 m de A → en A se cuelgan 150 N y la reacción es 450 N. Distractores: 100 N (E1, el mismo peso a cada lado), 300 N (igualar pesos sin mirar distancias), 600 N (el peso de la barra en su extremo)",
@@ -98,6 +98,19 @@
                    { "args": [{ "m": 10, "angulo": 37, "mus": 0.25 }], "espera": { "quieto": false, "Fmin": 40, "Fmax": 80 } } ] },
     { "nombre": "Par de fuerzas (E4): 20 N opuestos en los extremos de una regla de 1 m y 0,6 kg → fuerza neta 0, momento 20 N·m respecto a cualquier punto, α = 400 rad/s²",
       "fn": "par", "args": [{ "F": 20, "L": 1, "m": 0.6 }],
-      "espera": { "resultante": 0, "tau": 20, "I": 0.05, "alfa": 400, "aCentro": 0, "errores.seCancelan": 0, "errores.unaSola": 10 } }
+      "espera": { "resultante": 0, "tau": 20, "I": 0.05, "alfa": 400, "aCentro": 0, "errores.seCancelan": 0, "errores.unaSola": 10 } },
+    { "nombre": "Mesa 4: semáforo de 30 kg colgado entre postes a 6 m, con el nudo 2,25 m bajo los amarres; en el centro los cables forman 37° con el techo y jalan 250 N cada uno",
+      "fn": "colgado", "args": [{ "m": 30, "x": 2, "x0": -1, "ancho": 6, "caida": 2.25 }],
+      "espera": { "T1": 250, "T2": 250, "masTensa": "iguales" },
+      "tambien": [ { "args": [{ "m": 30, "x": 0, "x0": -1, "ancho": 6, "caida": 2.25 }], "espera": { "T1": 273.5793833832251, "T2": 121.84284555256282, "masTensa": "cuerda 1" } },
+                   { "args": [{ "m": 60, "x": 4, "x0": -1, "ancho": 6, "caida": 2.25 }], "espera": { "T1": 243.68569110512564, "T2": 547.1587667664502 } } ] },
+    { "nombre": "Mesa 4: barra de 4 m y 10 kg con bisagra en la pared y cable en la punta a 37°; 20 kg colgados a 2 m → T = 250 N y la bisagra da 200 N hacia afuera y 150 N hacia arriba (sin el seno saldría 150 N)",
+      "fn": "bisagra", "args": [{ "L": 4, "m": 10, "cargas": [{ "x": 2, "m": 20 }], "cable": { "x": 4, "angulo": 37 } }],
+      "espera": { "T": 250, "Rx": 200, "Ry": 150, "R": 250, "errores.sinSeno": 150 },
+      "tambien": [ { "args": [{ "L": 4, "m": 10, "cargas": [{ "x": 4, "m": 60 }], "cable": { "x": 4, "angulo": 37 } }], "espera": { "T": 1083.3333333333333, "Rx": 866.6666666666666, "Ry": 50 } } ] },
+    { "nombre": "Mesa 4: escalera de 4 m y 10 kg a 53° del piso, pared lisa y μs = 0,5; una persona de 30 kg a 2,8 m del pie → la pared empuja 195 N, el piso 400 N y el roce necesario (195 N) no llega a su tope de 200 N; lo más alto sin resbalar es 26/9 m",
+      "fn": "escalera", "args": [{ "L": 4, "m": 10, "angulo": 53, "mus": 0.5, "carga": { "d": 2.8, "m": 30 } }],
+      "espera": { "Np": 195, "N": 400, "f": 195, "fMax": 200, "resbala": false, "muMin": 0.4875, "dMax": 2.888888888888889 },
+      "tambien": [ { "args": [{ "L": 4, "m": 10, "angulo": 53, "mus": 0.5, "carga": { "d": 2.9, "m": 30 } }], "espera": { "Np": 200.625, "resbala": true } } ] }
   ]
 }

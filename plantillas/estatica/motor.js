@@ -53,6 +53,19 @@
  *                                         piso, horizontal).
  *   par({ F, L, m })                      dos fuerzas iguales y opuestas, perpendiculares a una regla libre, en sus
  *                                         extremos: no hay fuerza neta, pero el momento F·L la hace girar.
+ *   colgado({ m | P, x, ancho, caida, x0 })  semáforo colgado de dos cables amarrados a dos postes (Mesa 4, 17 dic 2026):
+ *                                         los postes están en x0 y x0 + ancho; el nudo, en x y caida metros más abajo
+ *                                         que los amarres. Halla los ángulos con el techo (con el seno de verdad) y
+ *                                         llama a nudo: T1 es el cable de la izquierda.
+ *   bisagra({ L, m | P, cargas: [{ x, F | m }], cable: { x, angulo } })  barra horizontal con bisagra en la pared
+ *                                         (x = 0) y un cable que sube desde x hacia la pared formando 'angulo' con la
+ *                                         barra. Por momentos respecto de la bisagra: T·sen θ·x = suma de pesos por su
+ *                                         brazo. La bisagra da Rx (hacia afuera de la pared) y Ry (positiva hacia arriba).
+ *   escalera({ L, m | P, angulo, carga: { d, m | F }, mus })  escalera apoyada en una pared lisa y en un piso con
+ *                                         roce (angulo: con el piso); la carga está a d metros del pie, a lo largo de
+ *                                         ella. Np = (P·L/2 + F·d)·cos θ / (L·sen θ); el piso da N = P + F y el roce
+ *                                         necesario f = Np. Resbala si f > μs·N; dMax es lo más arriba que se sube sin
+ *                                         resbalar (null si no hay carga).
  *
  * Cada resultado trae 'errores': los números que salen de las ideas erróneas del informe
  * (docs/investigacion/estatica-energia-ideas-erroneas.md, E1 a E11). La escena los usa para las opciones incorrectas.
@@ -369,6 +382,59 @@
       errores: { seCancelan: 0, unaSola: F * L / 2 } };
   }
 
+  // ---------- Semáforo colgado entre dos postes (Mesa 4, 17 dic 2026) ----------
+  function colgado(o) {
+    const ancho = pos(o.ancho, 'distancia entre postes'), caida = pos(o.caida, 'caída del nudo');
+    const x0 = num(o.x0 || 0, 'poste izquierdo'), x = num(o.x, 'posición del nudo');
+    const dx1 = x - x0, dx2 = x0 + ancho - x;
+    if (!(dx1 > EPS && dx2 > EPS)) throw new Error('el nudo debe quedar entre los dos postes');
+    const a1 = Math.atan2(caida, dx1) * 180 / Math.PI, a2 = Math.atan2(caida, dx2) * 180 / Math.PI;
+    const r = nudo({ m: o.m, P: o.P, g: o.g, a1, a2, exacto: true });
+    return Object.assign(r, { a1, a2, x, amarres: [{ x: x0, y: caida }, { x: x0 + ancho, y: caida }] });
+  }
+
+  // ---------- Barra con bisagra y cable (Mesa 4) ----------
+  function bisagra(o) {
+    const g = gDe(o), L = pos(o.L, 'largo de la barra');
+    const P = o.P !== undefined ? noNeg(o.P, 'peso de la barra') : noNeg(o.m, 'masa de la barra') * g;
+    const cab = o.cable || {}, xc = num(cab.x, 'punto del cable'), th = num(cab.angulo, 'ángulo del cable');
+    if (!(xc > EPS && xc <= L + EPS)) throw new Error('el cable se amarra sobre la barra, lejos de la bisagra');
+    if (!(th > 0 && th < 90)) throw new Error('el ángulo del cable con la barra va de más de 0° a menos de 90°');
+    const t = trig(th, o.exacto);
+    const cargas = (o.cargas || []).map((c, i) => {
+      const x = num(c.x, `posición de la carga ${i + 1}`);
+      if (x < -EPS || x > L + EPS) throw new Error(`la carga ${i + 1} debe estar sobre la barra`);
+      return { x, F: c.F !== undefined ? num(c.F, 'fuerza') : noNeg(c.m, 'masa') * g };
+    });
+    const tauPesos = P * L / 2 + cargas.reduce((s, c) => s + c.F * c.x, 0);
+    const T = limpio(tauPesos / (t.sen * xc));
+    const suma = P + cargas.reduce((s, c) => s + c.F, 0);
+    const Rx = limpio(T * t.cos), Ry = limpio(suma - T * t.sen);
+    return { L, P, T, Tx: limpio(-T * t.cos), Ty: limpio(T * t.sen), Rx, Ry, R: limpio(Math.hypot(Rx, Ry)),
+      anguloR: limpio(Math.atan2(Ry, Rx) * 180 / Math.PI), tauPesos: limpio(tauPesos), tauCable: limpio(T * t.sen * xc),
+      errores: { sinSeno: limpio(tauPesos / xc), sinPesoBarra: limpio((tauPesos - P * L / 2) / (t.sen * xc)), conCoseno: limpio(tauPesos / (t.cos * xc)) } };
+  }
+
+  // ---------- Escalera apoyada en una pared lisa (Mesa 4) ----------
+  function escalera(o) {
+    const g = gDe(o), L = pos(o.L, 'largo de la escalera');
+    const P = o.P !== undefined ? noNeg(o.P, 'peso de la escalera') : noNeg(o.m, 'masa de la escalera') * g;
+    const th = num(o.angulo, 'ángulo con el piso');
+    if (!(th > 0 && th < 90)) throw new Error('el ángulo con el piso va de más de 0° a menos de 90°');
+    const c = o.carga || {}, d = c.d === undefined ? 0 : num(c.d, 'posición de la carga');
+    if (d < -EPS || d > L + EPS) throw new Error('la carga debe estar sobre la escalera');
+    const F = c.F !== undefined ? noNeg(c.F, 'fuerza') : noNeg(c.m || 0, 'masa') * g;
+    const mus = noNeg(o.mus, 'μs'), t = trig(th, o.exacto);
+    const Np = limpio((P * L / 2 + F * d) * t.cos / (L * t.sen));
+    const N = P + F, f = Np, fMax = limpio(mus * N);
+    const resbala = f > fMax + 1e-9;
+    let dMax = null;
+    if (F > EPS) dMax = limpio(Math.max(0, Math.min(L, (fMax * L * t.sen / t.cos - P * L / 2) / F)));
+    return { L, P, F, N, Np, f, fMax, resbala, muMin: N > 0 ? limpio(Np / N) : 0, dMax,
+      tauPared: limpio(Np * L * t.sen), tauPesos: limpio((P * L / 2 + F * d) * t.cos),
+      errores: { sinCoseno: limpio((P * L / 2 + F * d) / (L * t.sen)), roceMaximo: fMax, paredConPeso: N } };
+  }
+
   return { G, NOTABLES, trig, senSuma, barra, momentoNeto, momentos2D, momentoFuerza, centroGravedad, figuraCompuesta, bate,
-    nudo, polea, poleaFija, planoRoce, par };
+    nudo, polea, poleaFija, planoRoce, par, colgado, bisagra, escalera };
 });
