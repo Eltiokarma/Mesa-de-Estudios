@@ -1938,11 +1938,13 @@
       "archivo": "/contenido/teoria/quimica/gases.js",
       "requiere": [
        "/plantillas/gases/motor.js",
+       "/nucleo/gases3d.js",
        "/nucleo/elementos.js",
        "/nucleo/kit/piezas/quim-particulas.js",
        "/nucleo/kit/piezas/quim-gases.js",
        "/nucleo/kit/piezas/quim-cadena.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/ejes.js",
+       "/nucleo/kit/piezas/quim-cilindro-3d.js"
       ],
       "ideas": 6,
       "titulos": {

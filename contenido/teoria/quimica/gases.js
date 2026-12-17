@@ -41,10 +41,11 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/gases/motor.js')) : fabrica(root.Kit, root.MotorGas);
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/gases/motor.js'), require('../../../nucleo/gases3d.js'))
+    : fabrica(root.Kit, root.MotorGas, root.Gases3D);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, MG) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, MG, Cil3) {
   'use strict';
   function azar(s) {
     let q = (s * 2654435761 + 12345) >>> 0;
@@ -1605,7 +1606,54 @@
   const maxMez = () => { if (maxMez_ === null) { maxMez_ = 0; for (let j = 3; j <= 8; j++) maxMez_ = Math.max(maxMez_, pTot({ a: 10, b: 6, c: 6, v: j / 2 })); } return maxMez_; };
   const labMezcla = v => lupa([{ titulo: `Mezcla en ${f(v.v, 1)} L`, forma: 'cilindro', nivel: v.v / 4, particulas: [{ e: 'N2', n: v.a }, { e: 'O2', n: v.b }, { e: 'He', n: v.c }],
     cuenta: [['N2', v.a], ['O2', v.b], ['He', v.c]].filter(([, k]) => k > 0).map(([e, k]) => ({ e, texto: `${f(k * KPL / v.v)} atm` })) }], { alto: 170 });
+  // Mesa 3D (Mesa 2.0, 17 dic 2026, docs/3d.md): «El cilindro que respira». Cinco procesos que el tiempo hace ir y volver
+  // en cámara lenta, a partir del estado que eligen los controles; la presión, el volumen, la temperatura y las moléculas
+  // (con su rapidez) salen de nucleo/gases3d.js con el motor de Gases, y la figura, la lectura y los retos usan ese número.
+  const e3 = v => Cil3.estado({ caso: v.caso, n: v.n, V: v.vol, T: v.temp, t: v.t });
+  const porCil = x => `×${f(x)}`;
+  const lecturaCil = v => {
+    const e = e3(v), PV = e.P * e.V;
+    if (e.caso === 'boyle') return [atm(e.P), ' · ', litros(e.V, 1), igv(vis(e.P) * vis(e.V, 1), PV), `${f(PV)} atm·L, como al inicio`];
+    if (e.caso === 'charles') return [T_, ` ${porCil(e.razon.T)} → `, V_, ` ${porCil(e.razon.V)}: `, litros(e.V, 1), '; ', P_, ' igual'];
+    if (e.caso === 'gay') return [T_, ` ${porCil(e.razon.T)} → `, P_, ` ${porCil(e.razon.P)}: `, atm(e.P)];
+    if (e.caso === 'general') return [T_, ` ${porCil(e.razon.T)}, `, V_, ` ${porCil(e.razon.V)} → `, P_, ` ${porCil(e.razon.P)}: `, atm(e.P)];
+    const [N, He] = e.gases;
+    return ['N₂ ', atm(N.P), ' + He ', atm(He.P), igv(vis(N.P) + vis(He.P), e.P), atm(e.P)];
+  };
+  const LAB_CIL = {
+    id: 'cilindro-3d', titulo: 'El cilindro que respira', pieza: 'quim-cilindro-3d',
+    consigna: 'Elige un caso y el estado de partida. En cámara lenta, el gas cambia solo: gira el cilindro y toca el manómetro.',
+    controles: [
+      { id: 'caso', etiqueta: 'Caso', opciones: Cil3.CASOS.map(valor => ({ valor, texto: Cil3.NOMBRES[valor] })) },
+      { id: 'n', etiqueta: 'n', color: 'c-f', min: 0.1, max: 0.4, paso: 0.1, inicio: 0.2, unidad: 'mol', decimales: 1 },
+      { id: 'vol', etiqueta: 'V₀', color: 'c-i', min: 2, max: 5, paso: 1, inicio: 4, unidad: 'L', decimales: 0 },
+      { id: 'temp', etiqueta: 'T₀', color: 'c-h', min: 200, max: 500, paso: 100, inicio: 300, unidad: 'K', decimales: 0 },
+      { id: 't', etiqueta: 'tiempo', min: 0, max: 12, paso: 0.5, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 1, modo: 'repite' } },
+    ],
+    dibujo: v => ({ datos: Cil3.escena({ caso: v.caso, n: v.n, V: v.vol, T: v.temp, t: v.t }), estado: {} }),
+    lectura: lecturaCil,
+    invitaciones: [
+      { texto: 'En «Se aprieta», pausa cuando la presión sea el doble de la del inicio.',
+        logrado: v => v.caso === 'boyle' && Math.abs(e3(v).razon.P - 2) < 1e-9,
+        pista: 'Toca Pausa y mueve el tiempo con − y +.', bien: 'Mitad de volumen, doble presión: P·V no cambió.' },
+      { texto: 'Con el émbolo libre, haz que el gas llegue a 8 L o más.',
+        logrado: v => v.caso === 'charles' && e3(v).V >= 8 - 1e-9, bien: 'Más caliente, empuja más: el émbolo sube hasta que la presión es la de antes.' },
+      { texto: 'Con el émbolo trabado, haz que el manómetro marque más de 5 atm.',
+        logrado: v => v.caso === 'gay' && e3(v).P > 5, bien: 'Mismo volumen, más calor: choques más rápidos y más fuertes.' },
+      { texto: 'Calienta y aprieta a la vez hasta tener cuatro veces la presión del inicio.',
+        logrado: v => v.caso === 'general' && Math.abs(e3(v).razon.P - 4) < 1e-9, bien: 'Doble de T y mitad de V: dos veces el doble.' },
+      { texto: 'Haz que el helio empuje lo mismo que el N₂.',
+        logrado: v => { const e = e3(v); return v.caso === 'dalton' && Math.abs(e.gases[1].P - e.gases[0].P) < 1e-9; },
+        bien: 'Tantas partículas como de N₂, la misma presión, aunque el helio corra más.' },
+      { texto: 'Guarda dos casos con la misma presión, uno con el doble de gas.',
+        logrado: (v, g) => { const p = e3(v).P; return g.some(x => x.caso === v.caso && x.n === v.n && x.vol === v.vol && x.temp === v.temp && x.t === v.t)
+          && g.some(x => Math.abs(e3(x).P - p) < 1e-9 && (Math.abs(x.n - 2 * v.n) < 1e-9 || Math.abs(v.n - 2 * x.n) < 1e-9)); },
+        testigo: [{ caso: 'boyle', n: 0.2, vol: 2, temp: 300, t: 0 }, { caso: 'boyle', n: 0.4, vol: 4, temp: 300, t: 0 }],
+        bien: 'El doble de moléculas en el doble de volumen: los choques por pared son los mismos.' },
+    ],
+  };
   const LAB = [
+    LAB_CIL,
     {
       id: 'cilindro-completo', titulo: 'El cilindro con todo', pieza: 'quim-particulas',
       consigna: 'Cambia la cantidad de gas, el volumen y la temperatura; mira la presión. Empuja el émbolo para buscar extremos.',
@@ -1654,7 +1702,7 @@
       ],
     },
   ];
-  const LAB_IDEAS = { 'cilindro-completo': ['una-condicion', 'ecuacion-estado'], 'mezcla-embolo': ['presiones-parciales'] };
+  const LAB_IDEAS = { 'cilindro-3d': ['una-condicion', 'presion-temperatura'], 'cilindro-completo': ['una-condicion', 'ecuacion-estado'], 'mezcla-embolo': ['presiones-parciales'] };
   const GLOS_1 = [
     { termino: 'presión', simbolo: 'P', medida: 'atm', formas: ['presión', 'presiones'], simple: 'Cuánto empuja el gas sobre cada pedazo de pared.',
       def: 'El empuje de los choques de las partículas de un gas sobre cada unidad de área de sus paredes.',
@@ -1756,7 +1804,8 @@
     version: '0.2.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/plantillas/gases/motor.js', '/nucleo/elementos.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/quim-gases.js', '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/ejes.js'],
+    requiere: ['/plantillas/gases/motor.js', '/nucleo/gases3d.js', '/nucleo/elementos.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/quim-gases.js', '/nucleo/kit/piezas/quim-cadena.js',
+      '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/quim-cilindro-3d.js'],
     letras: LETRAS_U,
     historia: HISTORIA,
     glosario: GLOSARIO,
