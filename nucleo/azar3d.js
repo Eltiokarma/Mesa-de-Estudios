@@ -14,6 +14,7 @@
  *   serie(id, semilla, N) → { resultados, acumulado }   N lanzamientos (en caché); acumulado[k]: a favor en los k primeros
  *   frecuencia({ caso, de, n, serie }) → { N, favor, f }   lo que ya cayó cuando el control de tandas vale n
  *   escena({ caso, de, n, serie, nMax }) → todo lo que la pieza dibuja (objetos con su pose, bolillas, curva, rótulos)
+ *   cuadricula(id) → { filas, columnas, celdas: [{ f, c, resultado, cumple }] }   el espacio muestral en casillas
  *   caraArriba(tipo, quat) → la cara (1 a 6, 'cara' o 'sello') que mira hacia arriba con esa orientación
  *
  * Tiempo: el control n (tandas) avanza solo. Con n entero, el tiro n está quieto en la mesa; con n entre k y k + 1,
@@ -94,6 +95,21 @@
     return (cacheP[id] = { num, den, valor: fav / e.length, texto: den === 1 ? String(num) : `${num}/${den}`, favorables: fav, total: e.length });
   }
 
+  // El espacio muestral como cuadrícula (la pizarra lo muestra junto a la curva): una casilla por resultado igual de
+  // probable; las del evento, marcadas. Moneda 1 × 2, dado 2 × 3, dos monedas 2 × 2 (fila: la primera; columna: la
+  // segunda), dos dados 6 × 6, urnas 5 × 5 (sin reposición falta la diagonal: no sale dos veces la misma bolilla).
+  const FORMA_CUADRICULA = { moneda: [1, 2], dado: [2, 3], monedas: [2, 2], dados: [6, 6], urnaCon: [5, 5], urnaSin: [5, 5] };
+  function lugarDe(id, r) {
+    const c = caso(id), w = FORMA_CUADRICULA[id][1];
+    if (c.tipo === 'moneda') return c.cuantos === 1 ? [0, r[0] === 'cara' ? 0 : 1] : [r[0] === 'cara' ? 0 : 1, r[1] === 'cara' ? 0 : 1];
+    if (c.tipo === 'dado') return c.cuantos === 1 ? [Math.floor((r[0] - 1) / w), (r[0] - 1) % w] : [r[0] - 1, r[1] - 1];
+    return [r[0], r[1]];
+  }
+  function cuadricula(id) {
+    caso(id); const [filas, columnas] = FORMA_CUADRICULA[id];
+    return { filas, columnas, celdas: espacio(id).map(r => { const [f, c] = lugarDe(id, r); return { f, c, resultado: r, cumple: cumple(id, r) }; }) };
+  }
+
   // Un lanzamiento: lo que sale, con el generador de la serie.
   function lanzar(c, g) {
     if (c.tipo === 'moneda') return Array.from({ length: c.cuantos }, () => (g.moneda() ? 'cara' : 'sello'));
@@ -165,14 +181,14 @@
   }
 
   // ---------- Medidas de la escena ----------
-  const MEDIDAS = { dado: 0.46, monedaR: 0.3, monedaE: 0.06, bolillaR: 0.17, mesa: { ancho: 4.2, fondo: 2.6 },
-    urna: { x: -0.95, z: 0.05, r: 0.52, alto: 1.05 }, bandeja: [[0.45, 0.45], [1.15, 0.45]] };
+  const MEDIDAS = { dado: 0.56, monedaR: 0.38, monedaE: 0.07, bolillaR: 0.19, mesa: { ancho: 3.9, fondo: 2.4 },
+    urna: { x: -1.0, z: 0.45, r: 0.52, alto: 1.05 }, bandeja: [[0.4, 0.6], [1.1, 0.6]] };
   const alturaReposo = tipo => (tipo === 'dado' ? MEDIDAS.dado / 2 : MEDIDAS.monedaE / 2);
   // Dónde descansan las bolillas dentro de la urna: tres abajo y dos arriba.
   const NIDOS = (() => {
     const u = MEDIDAS.urna, r = MEDIDAS.bolillaR, out = [];
-    for (let k = 0; k < 3; k++) { const a = rad(90 + 120 * k); out.push([u.x + 0.24 * Math.cos(a), r + 0.02, u.z + 0.24 * Math.sin(a)]); }
-    for (let k = 0; k < 2; k++) { const a = rad(30 + 180 * k); out.push([u.x + 0.15 * Math.cos(a), r * 2.7 + 0.02, u.z + 0.15 * Math.sin(a)]); }
+    for (let k = 0; k < 3; k++) { const a = rad(90 + 120 * k); out.push([u.x + 0.24 * Math.cos(a), r + 0.07, u.z + 0.24 * Math.sin(a)]); }
+    for (let k = 0; k < 2; k++) { const a = rad(30 + 180 * k); out.push([u.x + 0.15 * Math.cos(a), r * 2.7 + 0.07, u.z + 0.15 * Math.sin(a)]); }
     return out;
   })();
 
@@ -192,9 +208,15 @@
   const suave = u => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
   const lerp = (a, b, t) => a + (b - a) * t;
   const lerp3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+  // Altura mínima del centro para que el objeto, inclinado así, no atraviese la mesa.
+  function apoyo(tipo, q) {
+    if (tipo === 'dado') return [[1, 0, 0], [0, 1, 0], [0, 0, 1]].reduce((t, n) => t + MEDIDAS.dado / 2 * Math.abs(rotar(q, n)[1]), 0);
+    const ay = Math.abs(rotar(q, [0, 1, 0])[1]);
+    return MEDIDAS.monedaE / 2 * ay + MEDIDAS.monedaR * Math.sqrt(Math.max(0, 1 - ay * ay));
+  }
   // Un objeto que se lanza: se levanta (anticipación), vuela dando vueltas, rebota y se asienta con la cara ya decidida.
   function vuelo(tipo, de, a, fase, g, j) {
-    const ALZA = 0.12, alto = 1.35 + 0.15 * j, vueltas = tipo === 'dado' ? 2 + Math.floor(3 * g.sig()) : 3 + Math.floor(3 * g.sig());
+    const ALZA = 0.12, alto = 0.8 + 0.1 * j, vueltas = tipo === 'dado' ? 2 + Math.floor(3 * g.sig()) : 3 + Math.floor(3 * g.sig());
     const ang = rad(360 * g.sig()), ejeV = tipo === 'dado' ? [Math.cos(ang), 0.35 * g.sig(), Math.sin(ang)] : [Math.cos(ang), 0, Math.sin(ang)];
     const l = Math.hypot(...ejeV), ejeU = ejeV.map(x => x / l);
     const arriba = [de.pos[0] * 0.6 - 0.3, alto, de.pos[2] * 0.4 - 0.35];
@@ -204,12 +226,13 @@
     }
     const u = Math.min(1, (fase - ALZA) / (ATERRIZA - ALZA));
     let y, h;
-    if (u < 0.7) { const s = u / 0.7; h = salir(s) * 0.93; y = lerp(alto, a.pos[1], s) + 4 * 0.45 * s * (1 - s); }
+    if (u < 0.7) { const s = u / 0.7; h = salir(s) * 0.93; y = lerp(alto, a.pos[1], s) + 4 * 0.3 * s * (1 - s); }
     else if (u < 0.88) { const s = (u - 0.7) / 0.18; h = 0.93 + 0.07 * salir(s); y = a.pos[1] + 4 * (tipo === 'dado' ? 0.16 : 0.1) * s * (1 - s); }
     else { h = 1; y = a.pos[1]; }
-    const pos = [lerp(arriba[0], a.pos[0], h), y, lerp(arriba[2], a.pos[2], h)];
-    const e = salir(Math.min(1, u / 0.88));
+    // Las vueltas terminan justo al tocar la mesa (u = 0,7); el rebote ya va con la cara decidida.
+    const e = salir(Math.min(1, u / 0.7));
     const quat = mult(eje(ejeU, 360 * vueltas * e), slerp(de.quat, a.quat, e));
+    const pos = [lerp(arriba[0], a.pos[0], h), Math.max(y, apoyo(tipo, quat)), lerp(arriba[2], a.pos[2], h)];
     return { pos, quat, enAire: u < 0.88 };
   }
 
@@ -264,7 +287,7 @@
       bol.push({ pos, blanca: blanca(b), sale });
     }
     // Con reposición, la primera deja una ficha de su color en la bandeja (lo anotado) cuando vuelve a la urna.
-    if (r && c.reposicion && fase >= 0.32) fichas.push({ pos: [MEDIDAS.bandeja[0][0], 0.02, MEDIDAS.bandeja[0][1]], blanca: blanca(r[0]) });
+    if (r && c.reposicion && fase >= 0.32) fichas.push({ pos: [MEDIDAS.bandeja[0][0], 0.065, MEDIDAS.bandeja[0][1]], blanca: blanca(r[0]) });
     return { bolillas: bol, fichas };
   }
 
@@ -284,9 +307,10 @@
     const r = i ? serie(c.id, sem, i).resultados[i - 1] : null;
     const cayo = !!r && m.fase >= ATERRIZA;
     const d = { caso: c.id, nombre: c.nombre, evento: c.evento, tipo: c.tipo, cuantos: c.cuantos, reposicion: !!c.reposicion,
-      fase: m.fase, tiro: i, de, nMax, N: fr.N, favor: fr.favor, f: fr.f, P: { num: P.num, den: P.den, valor: P.valor, texto: P.texto },
+      fase: m.fase, tiro: i, de, nMax, N: fr.N, favor: fr.favor, f: fr.f, P: { num: P.num, den: P.den, valor: P.valor, texto: P.texto, favorables: P.favorables, total: P.total },
       resultado: r ? { valores: r, texto: textoResultado(c.id, r), cumple: cumple(c.id, r), visible: cayo } : null,
-      objetos: [], bolillas: [], fichas: [], medidas: MEDIDAS };
+      objetos: [], bolillas: [], fichas: [], medidas: MEDIDAS, cuadricula: cuadricula(c.id),
+      casilla: cayo ? lugarDe(c.id, r) : null };
     if (c.tipo === 'urna') Object.assign(d, urnaPoses(c, sem, i, Math.max(0, i - de), r ? m.fase : 1));
     else {
       const antes = reposo(c.id, sem, i ? i - de : 0), ahora = reposo(c.id, sem, i);
@@ -304,5 +328,5 @@
   }
 
   return { CASOS, ORDEN, BLANCAS, BOLILLAS, ATERRIZA, MEDIDAS, NIDOS, espacio, cumple, probabilidad, crear, hash, serie, momento,
-    frecuencia, escena, reposo, caraArriba, textoResultado, cuaternion: { eje, mult, slerp, rotar } };
+    frecuencia, escena, reposo, apoyo, cuadricula, lugarDe, caraArriba, textoResultado, cuaternion: { eje, mult, slerp, rotar } };
 });

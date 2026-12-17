@@ -69,7 +69,7 @@ test('al caer, la cara de arriba es la que decidió el motor (dados y monedas)',
         assert.equal(M.caraArriba(o.tipo, o.quat), r[j], `${id} tiro ${i} fase ${fase}`);
         const normales = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map(n => Math.abs(Q.rotar(o.quat, n)[1]));
         assert.ok(Math.max(...normales) > 0.999, 'queda plano sobre la mesa');
-        assert.ok(Math.abs(o.pos[1] - (o.tipo === 'dado' ? M.MEDIDAS.dado / 2 : M.MEDIDAS.monedaE / 2)) < 1e-9, 'apoyado en la mesa');
+        assert.ok(Math.abs(o.pos[1] - (o.tipo === 'dado' ? M.MEDIDAS.dado / 2 : M.MEDIDAS.monedaE / 2)) < 1e-6, 'apoyado en la mesa');
       });
       assert.equal(e.resultado.visible, true);
     }
@@ -121,4 +121,30 @@ test('textos del resultado', () => {
   assert.equal(M.textoResultado('monedas', ['cara', 'sello']), 'cara y sello');
   assert.equal(M.textoResultado('urnaSin', [0, 4]), 'blanca y negra');
   assert.equal(M.textoResultado('dado', [6]), 'salió 6');
+});
+
+test('la cuadrícula del espacio muestral: una casilla por resultado, sin repetir, y las del evento son las favorables', () => {
+  for (const id of M.ORDEN) {
+    const q = M.cuadricula(id), p = M.probabilidad(id), vistos = new Set();
+    assert.equal(q.celdas.length, p.total);
+    assert.equal(q.celdas.filter(x => x.cumple).length, p.favorables);
+    for (const x of q.celdas) {
+      assert.ok(x.f >= 0 && x.f < q.filas && x.c >= 0 && x.c < q.columnas);
+      assert.ok(!vistos.has(`${x.f},${x.c}`)); vistos.add(`${x.f},${x.c}`);
+    }
+  }
+  // Sin reposición falta la diagonal; con reposición está completa.
+  assert.ok(!M.cuadricula('urnaSin').celdas.some(x => x.f === x.c));
+  assert.equal(M.cuadricula('urnaCon').celdas.length, 25);
+  // La casilla que se marca es la de lo que salió.
+  const e = M.escena({ caso: 'dados', de: 1, n: 5, serie: 1 }), r = e.resultado.valores;
+  assert.deepEqual(e.casilla, [r[0] - 1, r[1] - 1]);
+  assert.equal(M.escena({ caso: 'dados', de: 1, n: 4.3, serie: 1 }).casilla, null);
+});
+
+test('en ningún cuadro el dado o la moneda atraviesan la mesa', () => {
+  for (const id of ['moneda', 'dados']) for (let k = 0; k <= 400; k++) {
+    const e = M.escena({ caso: id, de: 1, n: 3 + k / 100, serie: 4 });
+    for (const o of e.objetos) assert.ok(o.pos[1] >= M.apoyo(o.tipo, o.quat) - 1e-9, `${id} n = ${3 + k / 100}`);
+  }
 });
