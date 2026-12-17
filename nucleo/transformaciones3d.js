@@ -17,7 +17,8 @@
  *        original al centro de su imagen: R^g(F^v(p)) + t (F: espejo c → −c; R: cuarto de vuelta horario)
  *   aplicar(pose, p) → el punto p (en el plano) movido por la pose
  *   mismas(a, b) → las dos listas tienen las mismas casillas (sin importar el orden)
- *   ficha(caso, val) → { celdas, meta, calza, marcada, metaMarcada, invertida, pose, original }   casos de ficha
+ *   ficha(caso, val) → { celdas, meta, calza, marcada, metaMarcada, invertida, pose, original, reflejo, reflejoEnMeta }
+ *   reflejo(celdas, k) → la imagen en un espejo de pie sobre la recta c = k
  *   palitos: transformarPalitos(ps, g, v), copa(val) → { a, b, quedan, mover, fuera, alReves }   caso de fósforos
  *   papel: huecos(val) → { muesca, huecos, meta, calza }                                         caso del papel doblado
  *   CASOS, PIEZAS, COPA, TABLERO, PAPEL
@@ -39,7 +40,7 @@
   // Los cinco casos de la mesa. En los de ficha, la meta es la imagen de la pieza con un movimiento fijo.
   const CASOS = {
     giro: { tipo: 'ficha', pieza: 'P', meta: { g: 90, v: 0, x: 5, y: 2 } },
-    espejo: { tipo: 'ficha', pieza: 'L', meta: { g: 0, v: 1, x: 6, y: 2 } },
+    espejo: { tipo: 'ficha', pieza: 'L', meta: { g: 0, v: 1, x: 6, y: 2 }, espejo: 4.5 },   // espejo de pie en c = 4,5
     dos: { tipo: 'ficha', pieza: 'F', meta: { g: 90, v: 1, x: 5, y: 2 } },
     fosforos: { tipo: 'palitos' },
     papel: { tipo: 'papel' },
@@ -65,13 +66,17 @@
   // Orientación: el sentido en que se recorre el borde. Un volteo la invierte; un giro, no.
   const invierte = v => !!v;
 
+  // Reflejo en un espejo de pie sobre la recta vertical c = k (k entero más 0,5): la casilla c pasa a 2k − 1 − c.
+  const reflejo = (celdas, k) => celdas.map(([c, f]) => [Math.round(2 * k - 1 - c), f]);
   function ficha(caso, val) {
     const C = CASOS[caso], P = PIEZAS[C.pieza], m = C.meta;
     const celdas = ubicar(P, val.g, val.v, val.x, val.y), meta = ubicar(P, m.g, m.v, m.x, m.y);
     const calza = mismas(celdas, meta);
     return { pieza: C.pieza, celdas, meta, calza, marcada: celdas[0], metaMarcada: meta[0], invertida: invierte(val.v),
       pose: pose(P, val.g, val.v, val.x, val.y), metaPose: pose(P, m.g, m.v, m.x, m.y),
-      original: ubicar(P, 0, 0, 0, 0), dentro: celdas.every(([c, f]) => c < TABLERO.columnas && f < TABLERO.filas) };
+      original: ubicar(P, 0, 0, 0, 0), dentro: celdas.every(([c, f]) => c < TABLERO.columnas && f < TABLERO.filas),
+      espejo: C.espejo, reflejo: C.espejo ? reflejo(celdas, C.espejo) : null,
+      reflejoEnMeta: C.espejo ? mismas(reflejo(celdas, C.espejo), meta) : false };
   }
 
   // ---------- Fósforos: la copa con la aceituna ----------
@@ -137,5 +142,5 @@
     return { muesca: m.celdas, mx: m.x, my: m.y, huecos: hs, meta, calza: mismas(hs, meta), piezas, casillas: hs.length };
   }
 
-  return { TABLERO, PIEZAS, CASOS, COPA, PAPEL, transformar, ubicar, pose, aplicar, mismas, ficha, transformarPalitos, copa, huecos, abrir, muescaEn, cuartos };
+  return { TABLERO, PIEZAS, CASOS, COPA, PAPEL, reflejo, transformar, ubicar, pose, aplicar, mismas, ficha, transformarPalitos, copa, huecos, abrir, muescaEn, cuartos };
 });

@@ -1,8 +1,8 @@
-// Pruebas de nucleo/transformaciones.js: casos verificados a mano (dibujados en papel cuadriculado).
+// Pruebas de nucleo/transformaciones3d.js: casos verificados a mano (dibujados en papel cuadriculado).
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const T = require('./transformaciones.js');
+const T = require('./transformaciones3d.js');
 
 const P = T.PIEZAS.P;   // ■■ / ■■ / ■ : la «P»
 const ordenadas = cs => cs.map(c => c.join(',')).sort();
@@ -57,6 +57,19 @@ test('cada caso de ficha calza en un solo movimiento de la mesa, y no al empezar
   for (const g of [0, 90, 180, 270]) for (let x = 0; x <= 6; x++) for (let y = 0; y <= 3; y++) assert.strictEqual(T.ficha('espejo', { g, v: 0, x, y }).calza, false);
   // La meta queda dentro del tablero.
   for (const caso of ['giro', 'espejo', 'dos']) assert.ok(T.ficha(caso, T.CASOS[caso].meta).dentro);
+});
+
+test('el espejo de pie en c = 4,5: la L en (1, 2) se refleja justo en la meta, que es la L volteada (a mano)', () => {
+  // L en (1, 2): (1,2), (1,3), (1,4), (2,4). Reflejo c → 8 − c: (7,2), (7,3), (7,4), (6,4) = la L volteada con esquina (6, 2).
+  const k = T.ficha('espejo', { g: 0, v: 0, x: 1, y: 2 });
+  assert.deepStrictEqual(ordenadas(k.reflejo), ordenadas([[7, 2], [7, 3], [7, 4], [6, 4]]));
+  assert.strictEqual(k.reflejoEnMeta, true); assert.strictEqual(k.calza, false);
+  // Un solo lugar de la mesa pone el reflejo en la meta.
+  let n = 0;
+  for (const g of [0, 90, 180, 270]) for (const v of [0, 1]) for (let x = 0; x <= 6; x++) for (let y = 0; y <= 3; y++) if (T.ficha('espejo', { g, v, x, y }).reflejoEnMeta) n++;
+  assert.strictEqual(n, 1);
+  // Reflejar dos veces devuelve la figura.
+  assert.deepStrictEqual(T.reflejo(T.reflejo(k.celdas, 4.5), 4.5), k.celdas);
 });
 
 test('la copa: girada media vuelta junto a la original, se mueven solo 2 fósforos (a mano)', () => {
