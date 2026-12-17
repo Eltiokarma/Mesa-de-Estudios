@@ -11,7 +11,9 @@ const fin = (caso, mirar = 'suma') => V3.escena({ caso, mirar, t: 8 });
 test('cinco casos distintos y tres maneras de mirar', () => {
   assert.deepEqual(V3.ORDEN, ['salon', 'dron', 'poste', 'fuerzas', 'cubo']);
   assert.deepEqual(V3.MIRAR, ['suma', 'caja', 'productos']);
-  assert.equal(new Set(V3.ORDEN.map(k => V3.CASOS[k].metodo)).size, 3);
+  assert.equal(new Set(V3.ORDEN.map(k => V3.CASOS[k].metodo)).size, 4);
+  // Los productos (área en unidades², A⃗ × B⃗) solo en los lugares geométricos; en el poste y las sogas, solo el ángulo.
+  assert.deepEqual(V3.ORDEN.filter(k => V3.CASOS[k].productos !== false), ['salon', 'dron', 'cubo']);
   assert.equal(new Set(V3.ORDEN.map(k => fin(k).datos.distancia)).size >= 4, true);
 });
 
@@ -40,6 +42,13 @@ test('productos, a mano: escalar, ángulo, vectorial y área', () => {
   const c = fin('cubo', 'productos').medidas; cerca(c.punto, 4); cerca(c.theta, 60); assert.deepEqual(c.cruz, [-4, 4, 4]); cerca(c.area, 4 * Math.sqrt(3));
   // Poste: dos cables vistos desde arriba forman 120°, pero en el espacio: 250 000 · (0,36 · (−1/2) + 0,64) = 115 000.
   const p = fin('poste', 'productos').medidas; cerca(p.punto, 115000); cerca(p.theta, Math.acos(0.46) * 180 / Math.PI);
+  // Poste y sogas: la escena de «productos» trae A⃗, B⃗ y el arco de θ; nada de cara ni de A⃗ × B⃗.
+  for (const k of ['poste', 'fuerzas']) {
+    const e = fin(k, 'productos');
+    assert.equal(e.medidas.productos, false); assert.equal(e.datos.cara, null);
+    assert.deepEqual(e.datos.flechas.map(x => x.id), ['A', 'B']); assert.ok(e.datos.arco);
+  }
+  assert.equal(fin('dron', 'productos').medidas.productos, true);
 });
 
 test('la línea de tiempo: las flechas llegan una por una y R⃗ se forma al final', () => {
@@ -49,8 +58,13 @@ test('la línea de tiempo: las flechas llegan una por una y R⃗ se forma al fin
   assert.equal(at('dron', 0).llegaron, 0);
   assert.equal(at('dron', 8).completa, true);
   // Poste (concurrente): la primera ya está; la última copia llega a los 2,8 s y R⃗ termina a los 4 s.
-  assert.equal(at('poste', 0).llegaron, 1); assert.equal(at('poste', 2.7).llegaron, 2); assert.equal(at('poste', 2.8).llegaron, 3);
-  assert.equal(at('poste', 3.9).completa, false); assert.equal(at('poste', 4).completa, true);
+  // Poste: las tres copias viajan al costado (llegan a 1,4, 2,8 y 4,2 s) y R⃗ baja entera hasta la vereda a 5,4 s.
+  assert.equal(at('poste', 1.3).llegaron, 0); assert.equal(at('poste', 1.4).llegaron, 1); assert.equal(at('poste', 2.8).llegaron, 2);
+  assert.equal(at('poste', 4.1).llegaron, 2); assert.equal(at('poste', 4.2).llegaron, 3);
+  assert.equal(at('poste', 5.3).completa, false); assert.equal(at('poste', 5.4).completa, true);
+  const pR = V3.escena({ caso: 'poste', mirar: 'suma', t: 6 }).datos, R = pR.flechas.find(x => x.id === 'R'), suelo = -pR.escenario.centro[2];
+  assert.ok(Math.abs(R.a[2] - suelo - 0.03) < 1e-9, 'R⃗ termina justo sobre la vereda');
+  assert.ok(Math.hypot(R.de[0] - pR.escenario.origen[0], R.de[1] - pR.escenario.origen[1]) > 1.2, 'R⃗ va al costado del poste');
   // Paralelogramo: las dos copias juntas; R⃗ después.
   assert.equal(at('fuerzas', 1).llegaron, 1); assert.equal(at('fuerzas', 1.6).llegaron, 2); assert.equal(at('fuerzas', 2.8).completa, true);
   // Productos: sombra, cara, cruz.

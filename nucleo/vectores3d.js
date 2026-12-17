@@ -8,7 +8,9 @@
  *
  *   CASOS    los cinco casos: nombre, unidad, las flechas A, B y C (componentes x, y, z), el método de la suma
  *            ('cadena': cabeza con cola desde el inicio; 'concurrente': salen del mismo punto y sus copias se deslizan
- *            hasta formar el polígono; 'paralelogramo': dos fuerzas en un punto), la escala y el encuadre.
+ *            hasta formar el polígono; 'diagrama': salen de un punto y sus copias arman el polígono a un costado;
+ *            'paralelogramo': dos fuerzas en un punto), la escala y el encuadre. productos: false en los lugares de
+ *            fuerzas (poste y sogas): ahí «productos» muestra solo el ángulo θ entre A⃗ y B⃗.
  *   escena({ caso, mirar, t })
  *     caso    'salon' | 'dron' | 'poste' | 'fuerzas' | 'cubo'
  *     mirar   'suma' (polígono o paralelogramo) | 'caja' (las componentes de R⃗ en su caja) | 'productos' (A⃗ · B⃗ y A⃗ × B⃗)
@@ -43,13 +45,15 @@
       vista: { giro: -28, inclinacion: 20 } },
     dron: { nombre: 'El vuelo del dron', unidad: 'm', metodo: 'cadena', k: 0.055,
       vectores: [[40, 30, 0], [20, 0, 0], [0, 0, 20]],
-      escenario: { tipo: 'dron', altura0: 6 }, origen: [0, 0, 6], origenProductos: [0, 0, 28], marco: [[-6, -6, 0], [66, 36, 26]],
-      vista: { giro: -22, inclinacion: 22 }, vistaProductos: { giro: -12, inclinacion: 30 } },
-    poste: { nombre: 'El poste con tres cables', unidad: 'N', metodo: 'concurrente', k: 1 / 340,
-      vectores: ANCLA.map(cable),
-      escenario: { tipo: 'poste', alto: 8, anclas: ANCLA, escala: 0.46 }, origen: [0, 0, 8], marco: [[-4.5, -4.5, 0], [4.5, 4.5, 8.6]],
-      vista: { giro: 24, inclinacion: 26 } },
-    fuerzas: { nombre: 'Dos fuerzas a 60°', unidad: 'N', metodo: 'paralelogramo', k: 1 / 25,
+      escenario: { tipo: 'dron', altura0: 6 }, origen: [0, 0, 6], origenProductos: [0, 0, 28], marco: [[-10, -10, 0], [80, 46, 8]], acerca: 0.86, mira: [0, 0, -9],
+      vista: { giro: -18, inclinacion: 32 }, vistaProductos: { giro: -12, inclinacion: 30 } },
+    // El poste: las fuerzas salen de la punta, a su propia escala y un poco por encima de cada cable; el polígono se arma
+    // al costado del poste (lado: dónde, en unidades de escena) y R⃗ baja desde ahí, entera, hasta la vereda.
+    poste: { nombre: 'El poste con tres cables', unidad: 'N', metodo: 'diagrama', k: 1 / 250, productos: false,
+      vectores: ANCLA.map(cable), lado: [1.5, -0.8], aparte: 0.2,
+      escenario: { tipo: 'poste', alto: 8, anclas: ANCLA, escala: 0.5 }, origen: [0, 0, 8], marco: [[-3, -3, 0], [3, 3, 8.4]],
+      vista: { giro: -8, inclinacion: 36 }, vistaProductos: { giro: -60, inclinacion: 18 } },
+    fuerzas: { nombre: 'Dos fuerzas a 60°', unidad: 'N', metodo: 'paralelogramo', k: 1 / 25, productos: false,
       vectores: [[50, 0, 0], [15, 15 * Math.sqrt(3), 0]],
       escenario: { tipo: 'fuerzas', soga: 3.1, escala: 1 }, origen: [0, 0, 0.62], marco: [[-0.4, -0.4, 0], [3.3, 2.9, 1.1]],
       vista: { giro: -14, inclinacion: 38 } },
@@ -101,6 +105,10 @@
     // En «productos», el dron dibuja A⃗ y B⃗ desde más alto: A⃗ × B⃗ apunta hacia abajo y no debe meterse bajo la plaza.
     const k = c.k, O = ((mirar === 'productos' && c.origenProductos) || c.origen).map(x => x * (c.escenario.escala || c.k));
     const P = v => suma(O, por(v, k));                    // punta de una flecha física puesta desde el origen
+    // Dónde se arma el polígono y nace R⃗ (en unidades del caso): en el origen, salvo el poste, que lo arma a su costado
+    // y deja que R⃗ termine justo sobre la vereda.
+    const base = c.lado ? [c.lado[0] / k, c.lado[1] / k, (modR * k + 0.03 - O[2]) / k] : [0, 0, 0];
+    const productos = c.productos !== false;
 
     // El ángulo θ entre A⃗ y B⃗ (arco de 16 tramos, a un tercio de la más corta).
     function arcoEntre(a0, b0) {
@@ -124,13 +132,15 @@
         : vs.map((v, j) => ({ v, color: COLOR[j], nombre: NOMBRE[j] }));
       const metodo = comps ? 'cadena' : c.metodo;
       const m = lista.length;
-      let cola = [0, 0, 0];
+      let cola = base.slice();
       if (metodo === 'cadena') {
         lista.forEach((x, j) => {
           const s = suave(avance(t, T0 + j * PASO, DUR));
           if (s >= 1) { llegaron++; parcial = suma(parcial, x.v); }
           flecha(x.nombre, x.color, P(cola), P(suma(cola, por(x.v, s))), {
-            rotulo: comps ? `${x.nombre}: ${fm(x.comp, 2)} ${u}` : rot(x.nombre, x.v), visible: s > 0, grosor: x.fina ? 0.8 : 1 });
+            rotulo: comps ? `${x.nombre}: ${fm(x.comp, 2)} ${u}` : rot(x.nombre, x.v), visible: s > 0, grosor: x.fina ? 0.8 : 1,
+            // En el dron, R⃗ pasa por delante y por encima de A⃗: su rótulo va del lado de atrás, donde no lo tapa.
+            rotuloAtras: !comps && j === 0 && c.escenario.tipo === 'dron' });
           if (s > 0 && c.escenario.tipo === 'dron') movil = P(suma(cola, por(x.v, s)));   // el dron va en la punta de la flecha que crece
           cola = suma(cola, x.v);
         });
@@ -147,6 +157,19 @@
           if (s >= 1) { llegaron++; parcial = suma(parcial, x.v); }
         });
         tR = T0 + (m - 1) * PASO;
+      } else if (metodo === 'diagrama') {
+        // Cada fuerza sale de la punta, un poco por encima de su cable (aparte, en escena), para que no se confundan; su
+        // copia viaja al costado y queda cabeza con cola con las anteriores.
+        lista.forEach((x, j) => {
+          const vu = por(x.v, 1 / largo(x.v)), w = suma([0, 0, 1], por(vu, -vu[2])), sube = por(w, c.aparte / k / largo(w));
+          flecha(x.nombre, x.color, P(sube), P(suma(sube, x.v)), { rotulo: rot(x.nombre, x.v), visible: true, grosor: 1.4 });
+          const s = suave(avance(t, T0 + j * PASO, DUR));
+          const destino = lista.slice(0, j).reduce((a, y) => suma(a, y.v), base);
+          const de = suma(por(sube, 1 - s), por(destino, s));
+          flecha(`${x.nombre}2`, x.color, P(de), P(suma(de, x.v)), { copia: true, visible: s > 0 });
+          if (s >= 1) { llegaron++; parcial = suma(parcial, x.v); }
+        });
+        tR = T0 + m * PASO;
       } else {
         // Paralelogramo: cada fuerza se copia sobre la punta de la otra, a la vez.
         lista.forEach(x => flecha(x.nombre, x.color, P([0, 0, 0]), P(x.v), { rotulo: rot(x.nombre, x.v), visible: true }));
@@ -159,7 +182,7 @@
       }
       const sR = suave(avance(t, tR, DUR_R));
       completa = sR >= 1;
-      flecha('R', 'c-f', P([0, 0, 0]), P(por(R, sR)), { rotulo: `R = ${fm(modR, 2)} ${u}`, visible: sR > 0, grosor: 1.3, rotuloVisible: completa, late: completa,
+      flecha('R', 'c-f', P(base), P(suma(base, por(R, sR))), { rotulo: `R = ${fm(modR, 2)} ${u}`, visible: sR > 0, grosor: 1.3, rotuloVisible: completa, late: completa,
         destello: avance(t, tR + DUR_R, 0.5) });
       if (c.escenario.tipo === 'dron' && mirar === 'caja') movil = P(R);
       if (c.escenario.tipo === 'dron' && !movil) movil = P([0, 0, 0]);
@@ -167,7 +190,7 @@
         // La caja de R: sus 12 aristas (las de largo cero no se dibujan), de a poco mientras llegan las componentes.
         const alfa = avance(t, T0, m * PASO);
         const X = [0, R[0]], Y = [0, R[1]], Z = [0, R[2]];
-        const esq = (a, b, cc) => P([X[a], Y[b], Z[cc]]);
+        const esq = (a, b, cc) => P(suma(base, [X[a], Y[b], Z[cc]]));
         const ar = [];
         for (const b of [0, 1]) for (const cc of [0, 1]) ar.push([esq(0, b, cc), esq(1, b, cc), R[0]]);
         for (const a of [0, 1]) for (const cc of [0, 1]) ar.push([esq(a, 0, cc), esq(a, 1, cc), R[1]]);
@@ -175,6 +198,13 @@
         ar.forEach(([p, q, l]) => trazos.push({ puntos: [p, q], color: 'tinta', alfa: Math.abs(l) > 1e-9 ? alfa : 0 }));
       }
       fase = completa ? 'R' : `${llegaron}`;
+    } else if (!productos) {
+      // Fuerzas reales sobre un cuerpo (el poste, el cajón): aquí solo se mira el ángulo entre A⃗ y B⃗. El área de un
+      // paralelogramo de fuerzas, en N², no se mide en ninguna parte; los productos quedan para los lugares geométricos.
+      flecha('A', COLOR[0], P([0, 0, 0]), P(A), { rotulo: 'A⃗', visible: true });
+      flecha('B', COLOR[1], P([0, 0, 0]), P(B), { rotulo: 'B⃗', visible: true });
+      arco = arcoEntre(A, B);
+      llegaron = n; parcial = R.slice(); completa = true; fase = 'angulo';
     } else {
       // Productos: A⃗ y B⃗ desde el mismo punto; cae la sombra de B⃗ sobre A⃗, se pinta el paralelogramo y sale A⃗ × B⃗.
       flecha('A', COLOR[0], P([0, 0, 0]), P(A), { rotulo: 'A⃗', visible: true });
@@ -204,14 +234,15 @@
     // escenario principal), para que la cámara lo mire entero. No depende de t: la escena no salta mientras se anima.
     const ke = c.escenario.escala || c.k;
     const caja = [P([0, 0, 0])].concat(mirar === 'productos' ? [] : c.marco.map(p => por(p, ke)));
-    if (mirar === 'productos') caja.push(P(A), P(B), P(suma(A, B)), puntaCruz);
+    if (mirar === 'productos') caja.push(P(A), P(B), ...(productos ? [P(suma(A, B)), puntaCruz] : []));
     else {
-      caja.push(P(R), ...vs.map(P));
-      vs.reduce((a, v) => { const b = suma(a, v); caja.push(P(b)); return b; }, [0, 0, 0]);
+      caja.push(P(base), P(suma(base, R)), ...vs.map(P));
+      vs.reduce((a, v) => { const b = suma(a, v); caja.push(P(b)); return b; }, base);
     }
     const mn = [0, 1, 2].map(j => Math.min(...caja.map(p => p[j]))), mx = [0, 1, 2].map(j => Math.max(...caja.map(p => p[j])));
-    const centro = mn.map((x, j) => (x + mx[j]) / 2);
-    const distancia = Math.max(6.2, (mirar === 'productos' ? 4.2 : 3.5) * Math.hypot(...mx.map((x, j) => (x - mn[j]) / 2)));
+    // mira: un ajuste del punto al que apunta la cámara (en metros del caso), para que no sobre cielo arriba.
+    const centro = mn.map((x, j) => (x + mx[j]) / 2 + (mirar !== 'productos' && c.mira ? c.mira[j] * ke : 0));
+    const distancia = Math.max(6.2, (mirar === 'productos' ? 4.2 : 3.5 * (c.acerca || 1)) * Math.hypot(...mx.map((x, j) => (x - mn[j]) / 2)));
     const mueve = p => [p[0] - centro[0], p[1] - centro[1], p[2] - centro[2]];
     flechas.forEach(fl => { fl.de = mueve(fl.de); fl.a = mueve(fl.a); });
     trazos.forEach(tr => { tr.puntos = tr.puntos.map(mueve); });
@@ -226,7 +257,7 @@
     };
     const medidas = {
       R, modR, llegaron, total: n, parcial, modParcial: largo(parcial), completa, punto, theta, cruz, area,
-      sombra: pr.escalar, fase, unidad: u,
+      sombra: pr.escalar, fase, unidad: u, productos,
     };
     datos.alt = altDe(c, mirar, medidas, vs);
     return { datos, medidas, caso: o.caso, nombre: c.nombre };
@@ -234,6 +265,9 @@
 
   function altDe(c, mirar, m, vs) {
     const u = c.unidad, lis = vs.map((v, j) => `${NOMBRE[j]} = ${fm(largo(v), 2)} ${u}`).join(', ');
+    if (mirar === 'productos' && !m.productos) {
+      return `${c.nombre}: A⃗ y B⃗ forman ${fm(m.theta, 1)}°. Son fuerzas sobre un cuerpo: aquí se mira solo el ángulo entre ellas.`;
+    }
     if (mirar === 'productos') {
       return `${c.nombre}: A⃗ y B⃗ forman ${fm(m.theta, 1)}°. A⃗ · B⃗ = ${fm(m.punto, 2)}; A⃗ × B⃗ mide ${fm(m.area, 2)}, `
         + `el área de su paralelogramo, y es perpendicular a las dos.`;
