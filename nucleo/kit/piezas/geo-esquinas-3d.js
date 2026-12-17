@@ -208,6 +208,8 @@
       for (const m of [u.matCara, u.matNueva, u.matFresca]) { const x = new T.Mesh(u.hojas.geometry, m); x.layers.set(1); fijo.add(x); }   // capa 1: ningún rayo la toca
       for (const o of [u.hojas, u.tapete]) fijo.add(o);
       u.etq = h.etiqueta(new T.Vector3(0, 0, 0), 'cara nueva', { color: 'c-o' });
+      // Fondo liso de la tarjeta: con el tinte común (14 % de naranja) el texto naranja queda en 4,3:1; liso, 5,2:1.
+      if (u.etq && u.etq.style) u.etq.style.background = 'var(--card, #fffaf6)';
       u.prof = profundidades(d);
       armar(T, grupo, d, u.prof, h, null);
       return { tocables: u.tocables, aria: alt(d) };
