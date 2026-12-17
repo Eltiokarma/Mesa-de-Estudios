@@ -2352,8 +2352,8 @@
         fuente: { en: [0, -8, -6.5], rotulo: `ΔV = ${DV_PL} V`, cables: [[[-1, -8, -4.5], [-d / 2 - 1, -5, -5.5], [-d / 2, -1, -LADO_PL / 2 - 0.2]], [[1, -8, -4.5], [d / 2 + 1, -5, -5.5], [d / 2, -1, -LADO_PL / 2 - 0.2]]] },
         esferas: [{ en: g, radio: 0.55, carga: val.q / 8, signo: 1, tipo: 'tecnopor', rotulo: nCtxt(val.q), rotuloEn: suma(g, [0, -LADO_PL / 2 - 1, 1.6]), dice: `Gotita con ${nCtxt(val.q)}.` }],
         flechas: [{ de: suma(g, [1, 0, 0], 0.6), a: suma(g, [1, 0, 0], 0.6 + lF), color: 'c-h', rotulo: `F = ${f(P.F * 1e6, 1)} μN`, grosor: 1.2, rotuloEn: suma(g, [0.6 + lF / 2, -LADO_PL / 2 - 1, -1.2]) }],
-        tramos: [{ de: [-d / 2, 0, LADO_PL / 2 + 1], a: [d / 2, 0, LADO_PL / 2 + 1], color: 'c-i', rotulo: `d = ${d} cm`, rotuloEn: [0, 0, LADO_PL / 2 + 2.6] }],
-        rotulos: [{ en: [-d / 2 - 2.2, 0, LADO_PL / 2 - 0.8], texto: '+Q', color: 'c-o' }, { en: [d / 2 + 2.2, 0, LADO_PL / 2 - 0.8], texto: '−Q', color: 'c-o' }],
+        tramos: [{ de: [-d / 2, 0, LADO_PL / 2 + 1], a: [d / 2, 0, LADO_PL / 2 + 1], color: 'c-i', rotulo: `d = ${d} cm`, rotuloEn: [0, 0, LADO_PL / 2 + 3.4] }],
+        rotulos: [{ en: [-d / 2 - 1.6, 0, LADO_PL / 2 + 1.4], texto: '+Q', color: 'c-o' }, { en: [d / 2 + 1.6, 0, LADO_PL / 2 + 1.4], texto: '−Q', color: 'c-o' }],
         alt: `Placas paralelas a ${d} cm con ${DV_PL} V: el campo vale ${f(P.E / 1000, 1)} kN/C en todo el espacio entre ellas. Una gotita de ${nCtxt(val.q)} siente ${f(P.F * 1e6, 1)} μN hacia la placa negativa, esté donde esté.`,
       });
     }
