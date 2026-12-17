@@ -72,6 +72,30 @@
     }
     return ps.map(p => ({ texto: `[${p.b}]`, pos: [Math.min(p.x + 0.5, GX + GW + 0.05), p.y, GZ + 0.05] }));
   }
+  // A qué molécula se pega el rótulo de cada sustancia. Solo dibujo: se conserva la de antes mientras siga entera y los
+  // dos rótulos estén a 0,75 o más; si no, se elige la molécula de esa sustancia más lejana del otro rótulo (así no se
+  // tapan, sobre todo con el émbolo abajo). `antes`: { sp: id } del cuadro anterior.
+  function anclas(d, antes) {
+    const sps = d.curvas.map(c => c.sp), ok = id => d.moleculas.find(m => m.id === id && !m.gasta && m.escala > 0.9);
+    const out = {};
+    const dist = (a, b) => Math.hypot(a.pos[0] - b.pos[0], (a.pos[1] - b.pos[1]) * 1.3, a.pos[2] - b.pos[2]);
+    for (const sp of sps) out[sp] = ok(antes[sp]) ? antes[sp] : null;
+    if (!out[sps[0]]) { const r = d.rotulos.find(x => x.clave === sps[0]); out[sps[0]] = r ? r.de : null; }
+    const a = ok(out[sps[0]]);
+    const b = ok(out[sps[1]]);
+    if (sps[1] && (!b || (a && dist(a, b) < 0.75))) {
+      const cand = d.moleculas.filter(m => m.f === sps[1] && !m.gasta && m.escala > 0.9);
+      cand.sort((x, y) => (a ? dist(a, y) - dist(a, x) : x.id - y.id));
+      out[sps[1]] = cand.length ? cand[0].id : null;
+    }
+    return out;
+  }
+  // Dónde va cada rótulo de molécula: sobre la más alta de las dos y bajo la otra (así se separan aunque estén cerca).
+  function lugaresMol(d, anc) {
+    const ms = d.curvas.map(cv => [cv.sp, d.moleculas.find(m => m.id === anc[cv.sp])]).filter(x => x[1]);
+    const alta = ms.length === 2 ? (ms[0][1].pos[1] >= ms[1][1].pos[1] ? 0 : 1) : 0;
+    return Object.fromEntries(ms.map(([sp, m], j) => [sp, [m.pos[0], m.pos[1] + (j === alta ? 0.34 : -0.34), m.pos[2]]]));
+  }
   const alt = d => d.alt || 'Recipiente con una reacción en equilibrio.';
   const nota = (d, m) => {
     if (!m) return '';
@@ -207,18 +231,19 @@
       }
     }
     for (const im of Object.values(u.atomos)) { im.count = usados[im.userData.clave]; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.computeBoundingSphere(); }
-    // Rótulos de las moléculas («7 N₂O₄», en tinta): siguen a una molécula de su sustancia; sin molécula, se esconden.
+    // Rótulos de las moléculas («7 N₂O₄», en tinta): cada uno sigue a una molécula entera de su sustancia (anclas()).
+    const anc = anclas(d, u.anclas || {}), lugares = lugaresMol(d, anc);
+    u.anclas = anc;
     for (const r of u.rMol) {
-      const x = d.rotulos.find(y => y.clave === r.clave), m = x && d.moleculas.find(y => y.id === x.de);
-      if (m) h.moverEtiqueta(r.el, en(T, CX + m.pos[0], m.pos[1] + 0.34, m.pos[2]), x.texto);
-      else h.moverEtiqueta(r.el, en(T, CX, -5, 0), '');
-      if (r.el && r.el.style) r.el.style.visibility = m ? '' : 'hidden';
+      const x = d.rotulos.find(y => y.clave === r.clave), q = lugares[r.clave];
+      if (q && x) h.moverEtiqueta(r.el, en(T, CX + q[0], q[1], q[2]), x.texto);
+      if (r.el && r.el.style) r.el.style.visibility = q && x ? '' : 'hidden';
     }
     // Émbolo, gas y placa.
     u.embolo.position.y = d.alto; u.vastago.position.y = d.alto + 0.55;
     u.gas.scale.y = Math.max(0.01, d.alto - 0.04); u.gas.material.opacity = 0.03 + 0.5 * d.tinte;
     u.brasa.material.opacity = 0.9 * d.calor; u.brasa.visible = d.calor > 0.01;
-    if (u.rV) h.moverEtiqueta(u.rV, en(T, CX + d.radio * 0.2, d.alto + 0.3, d.radio), `V = ${d.V} L`);
+    if (u.rV) h.moverEtiqueta(u.rV, en(T, CX + d.radio + 0.05, d.alto + 0.45, 0.2), `V = ${d.V} L`);
     if (u.rT) h.moverEtiqueta(u.rT, en(T, CX, -0.32, d.radio + 0.35), `T = ${d.T} °C`);
     // Curvas: se dibujan hasta t (la huella queda); el cursor y los puntos siguen a t.
     for (const cv of u.curvas) cv.geometry.setDrawRange(0, cv.userData.hasta[Math.min(d.iT, cv.userData.hasta.length - 1)]);
@@ -380,5 +405,5 @@
     return c;
   };
   void rad; void root;
-  return { id: 'quim-equilibrio-3d', dibujar, alt, montar, forma, nota, rotulosCurvas, xAguja, spec: SPEC };
+  return { id: 'quim-equilibrio-3d', dibujar, alt, montar, forma, nota, rotulosCurvas, xAguja, anclas, lugaresMol, spec: SPEC };
 });

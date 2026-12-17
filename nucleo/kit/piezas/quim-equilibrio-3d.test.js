@@ -86,3 +86,20 @@ test('tocar una molécula dice qué sustancia es', () => {
   assert.match(P.nota(d, d.moleculas.find(m => m.f === 'NO2')), /dióxido de nitrógeno/);
   assert.equal(P.nota(d, null), '');
 });
+
+test('los rótulos de las moléculas se pegan a moléculas enteras de su sustancia y no se enciman', () => {
+  for (const r of ['no2', 'nh3', 'hi']) for (const c of ['nada', 'comprime']) {
+    let antes = {};
+    for (let t = 0; t <= 24; t += 0.1) {
+      const d = datos({ r, c, t: Math.round(t * 10) / 10 }), a = P.anclas(d, antes), l = P.lugaresMol(d, a);
+      d.curvas.forEach(cv => { const m = d.moleculas.find(x => x.id === a[cv.sp]); if (m) assert.equal(m.f, cv.sp); });
+      const [p, q] = d.curvas.map(cv => l[cv.sp]);
+      if (p && q) {
+        // Un rótulo mide unas 0,7 de ancho y 0,3 de alto: basta con que se separen en alguna de las dos direcciones.
+        const sep = Math.abs(p[1] - q[1]) >= 0.3 || Math.hypot(p[0] - q[0], p[2] - q[2]) >= 0.75;
+        assert.ok(sep, `${r} ${c} t = ${t.toFixed(1)}`);
+      }
+      antes = a;
+    }
+  }
+});
