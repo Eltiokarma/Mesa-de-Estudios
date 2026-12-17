@@ -55,9 +55,9 @@
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c', 'c-d': '#3d6b0c', 'c-f': '#6b3dbd' };
   // Líquidos y cuerpos: color del material (no de variable), opacidad y brillo.
   const LIQ = {
-    agua: { claro: '#b3d1e3', oscuro: '#6f9bb4', op: 0.46 },
-    mar: { claro: '#9ab8c2', oscuro: '#6d8f99', op: 0.52 },
-    aceite: { claro: '#e6d79a', oscuro: '#b9a55a', op: 0.5 },
+    agua: { claro: '#86b8dc', oscuro: '#5f93b8', op: 0.5 },
+    mar: { claro: '#8db3c0', oscuro: '#628a99', op: 0.56 },
+    aceite: { claro: '#ecd27c', oscuro: '#b9a55a', op: 0.52 },
     mercurio: { claro: '#b4b8bf', oscuro: '#9aa0a8', op: 0.56, brillo: 120 },
   };
   const CUERPO = {
@@ -195,6 +195,22 @@
     reflejoTex = textura(T, cv);
     return reflejoTex;
   }
+  // Luz del agua en el fondo del tanque (cáusticas): una red de líneas claras y suaves, sobre transparente.
+  let causticaTex = null;
+  function texturaCaustica(T) {
+    if (causticaTex) return causticaTex;
+    const N = 256, [cv, g] = lienzo(N), r = azar(11);
+    g.lineCap = 'round';
+    for (let k = 0; k < 34; k++) {
+      let x = r() * N, y = r() * N; const a = r() * Math.PI * 2;
+      g.strokeStyle = `rgba(255,255,255,${0.25 + r() * 0.35})`; g.lineWidth = 1.5 + r() * 2.5;
+      g.beginPath(); g.moveTo(x, y);
+      for (let i = 0; i < 5; i++) { const c = a + (r() - 0.5) * 1.6; x += Math.cos(c) * 22; y += Math.sin(c) * 22; g.quadraticCurveTo(x - 6, y + 6, x, y); }
+      g.stroke();
+    }
+    causticaTex = textura(T, cv);
+    return causticaTex;
+  }
   // Material del cubo: vetas (madera) o granos (corcho), sobre el color del material.
   function texturaCuerpo(T, m) {
     const N = 128, [cv, g] = lienzo(N), r = azar(m.veta === 'vetas' ? 3 : 5);
@@ -261,7 +277,7 @@
         if (!u.env.parent) return;
         const k = ((typeof performance !== 'undefined' ? performance : Date).now() - t0) / DESTELLO;
         const b = k >= 1 ? 0 : Math.sin(Math.PI * k);
-        u.env.material.opacity = 0.24 + 0.34 * b;
+        u.env.material.opacity = 0.16 + 0.34 * b;
         u.env.material.emissive.copy(u.turquesa).multiplyScalar(0.6 * b);
         h.pedir();
         if (k < 1 && typeof requestAnimationFrame === 'function') requestAnimationFrame(paso);
@@ -324,6 +340,15 @@
         m.position.y = yDe(d, (c.de + c.a) / 2); m.renderOrder = 1; m.raycast = () => {}; grupo.add(m);
         const sup = new T.Mesh(new T.PlaneGeometry(B - 2 * en, B - 2 * en), h.material(L[osc ? 'oscuro' : 'claro'], Object.assign({ transparent: true, opacity: Math.min(0.9, L.op + 0.18), depthWrite: false, side: T.DoubleSide }, h.ahorro ? {} : { shininess: 140 })));
         sup.rotation.x = -Math.PI / 2; sup.position.y = yDe(d, c.a) - 0.002; sup.renderOrder = 1; sup.raycast = () => {}; grupo.add(sup);
+        // El borde de la superficie, claro: dice «aquí empieza el líquido» desde cualquier lado.
+        const yS = yDe(d, c.a), h2 = B / 2 - en;
+        grupo.add(new T.LineLoop(new T.BufferGeometry().setFromPoints([[-h2, -h2], [h2, -h2], [h2, h2], [-h2, h2]].map(([x, z]) => new T.Vector3(x, yS, z))),
+          new T.LineBasicMaterial({ color: new T.Color(M.onda), transparent: true, opacity: osc ? 0.5 : 0.85 })));
+        // Agua o agua de mar en el fondo: la luz que dibuja la superficie sobre el fondo del tanque.
+        if (i === 0 && (c.id === 'agua' || c.id === 'mar') && !h.ahorro) {
+          const cau = new T.Mesh(new T.PlaneGeometry(B - 2 * en, B - 2 * en), new T.MeshBasicMaterial({ map: texturaCaustica(T), transparent: true, opacity: osc ? 0.25 : 0.55, depthWrite: false }));
+          cau.rotation.x = -Math.PI / 2; cau.position.y = yF + 0.005; cau.renderOrder = 0; cau.raycast = () => {}; grupo.add(cau);
+        }
         const texto = lista(T0.capas)[i] || c.nombre;
         // Fuera del tanque, a la izquierda: la base común lo deja dentro del lienzo, pegado al borde, lejos del cubo.
         h.etiqueta(new T.Vector3(-B / 2 - 1.0, yDe(d, c.a) - Math.min(0.32, alto * 0.3), 0), texto);
@@ -340,7 +365,7 @@
       u.aristas = new T.LineSegments(new T.EdgesGeometry(u.cubo.geometry), new T.LineBasicMaterial({ color: new T.Color(tinta), transparent: true, opacity: 0.35 }));
       grupo.add(u.cubo, u.aristas);
       const uno = new T.BoxGeometry(1, 1, 1);
-      u.env = new T.Mesh(uno, h.material(u.turquesa.getStyle(), { transparent: true, opacity: 0.24, depthWrite: false, emissive: new T.Color(0, 0, 0) }));
+      u.env = new T.Mesh(uno, h.material(u.turquesa.getStyle(), { transparent: true, opacity: 0.16, depthWrite: false, emissive: new T.Color(0, 0, 0) }));
       u.env.renderOrder = 2; u.env.raycast = () => {};
       u.envA = new T.LineSegments(new T.EdgesGeometry(uno), new T.LineBasicMaterial({ color: u.turquesa.clone() }));
       grupo.add(u.env, u.envA);
