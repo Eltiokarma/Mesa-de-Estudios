@@ -39,7 +39,7 @@ test('partición: cada unidad con sus ideas, sus mesas y sus palabras, sin repet
   // Las tres ideas que vinieron de la unidad vieja, más las dos nuevas de la propuesta (fase 3, 18 nov), en su orden.
   assert.deepEqual(prod.ideas.map(i => i.id), ['cuadrado-suma', 'suma-por-diferencia', 'cubo-binomio', 'radicales-dobles', 'racionalizar']);
   assert.deepEqual(def.laboratorio.map(m => m.id).sort(), ['exponentes-con-signo', 'raiz-de-la-potencia']);
-  assert.deepEqual(prod.laboratorio.map(m => m.id).sort(), ['cubo-se-abre', 'rectangulo-x-p-q']);
+  assert.deepEqual(prod.laboratorio.map(m => m.id).sort(), ['arma-desarma', 'cubo-se-abre', 'rectangulo-x-p-q']);
   const t1 = new Set(def.glosario.map(g => Glosario.clave(g.termino)));
   for (const g of prod.glosario) assert.ok(!t1.has(Glosario.clave(g.termino)), `«${g.termino}» en las dos unidades`);
 });
@@ -70,12 +70,14 @@ test('partición: el catálogo pone «Productos notables» después de «Exponen
 // que nadie puede tener marcas viejas de ellas. («binomio» volvió a Binomio de Newton: ya no es de ninguna de las dos.)
 const NUEVAS = ['doble producto', 'suma de cubos', 'radical simple'];
 const IDEAS_NUEVAS = ['suma-por-diferencia', 'cubo-binomio'];
+// Mesas nuevas de Productos notables (Mesa 2.0, 17 dic: «Arma y desarma»): nadie las tiene guardadas en la unidad vieja.
+const MESAS_NUEVAS = ['arma-desarma'];
 test('partición: Avance.migrar pasa a la unidad nueva todo lo de sus ideas, mesas y palabras, y nada de lo que se queda', () => {
   const V = def.unidad, N = prod.unidad;
   const viejas = prod.ideas.filter(i => !IDEAS_NUEVAS.includes(i.id));
   const ideas = Object.fromEntries([...def.ideas, ...viejas].map((i, k) => [i.id, { casos: k + 1 }]));
   const est = { avanceV: 1, partidoV: 1, teoria: { [V]: { ideas: JSON.parse(JSON.stringify(ideas)) } },
-    coleccion: [...def.laboratorio, ...prod.laboratorio].map((m, k) => ({ id: `c${k}`, unidad: V, mesa: m.id })),
+    coleccion: [...def.laboratorio, ...prod.laboratorio.filter(m => !MESAS_NUEVAS.includes(m.id))].map((m, k) => ({ id: `c${k}`, unidad: V, mesa: m.id })),
     // Las palabras que la unidad vieja ya tenía (las nuevas de Productos notables no pueden tener marcas viejas).
     glosario: { [V]: Object.fromEntries([...def.glosario, ...prod.glosario.filter(g => !NUEVAS.includes(g.termino))].map(g => [Glosario.clave(g.termino), 'sabe'])) } };
   assert.equal(Avance.migrar(est), true);
