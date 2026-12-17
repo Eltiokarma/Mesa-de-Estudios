@@ -2001,7 +2001,9 @@
        "/nucleo/kit/piezas/quim-particulas.js",
        "/nucleo/kit/piezas/quim-liquidos.js",
        "/nucleo/kit/piezas/ejes.js",
-       "/nucleo/kit/piezas/quim-red-3d.js"
+       "/nucleo/kit/piezas/quim-red-3d.js",
+       "/nucleo/cristal3d.js",
+       "/nucleo/kit/piezas/quim-cristal-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -2012,7 +2014,7 @@
        "diagrama-fases": "El mapa de las fases",
        "gas-humedo": "Aire húmedo y gas sobre agua"
       },
-      "terminos": 55
+      "terminos": 56
      }
     },
     {

@@ -33,12 +33,14 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
+  // nucleo/cristal3d.js calcula los cristales de la mesa 3D «Cristales de verdad» (Mesa 4, 17 dic); nucleo/elementos.js
+  // da el color de cada elemento.
   const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/liquidos-y-solidos/motor.js'),
-    require('../../../plantillas/liquidos-practica/motor.js'))
-    : fabrica(root.Kit, root.MotorLiquidos, root.MotorLiquidosPractica);
+    require('../../../plantillas/liquidos-practica/motor.js'), require('../../../nucleo/cristal3d.js'), require('../../../nucleo/elementos.js'))
+    : fabrica(root.Kit, root.MotorLiquidos, root.MotorLiquidosPractica, root.Cristal3D, root.Elementos);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, ML, MP) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, ML, MP, X, EL) {
   'use strict';
   function azar(s) {
     let q = (s * 2654435761 + 12345) >>> 0;
@@ -1458,7 +1460,99 @@
     return minLiq_;
   };
   const sinLiquido = q => q === 'sólido' || q === 'gas';
+  // Mesa 4 (17 dic 2026): «Cristales de verdad», la mesa 3D que va primera. Cinco sólidos reales: el alumno ve el objeto
+  // de todos los días (grano de sal, clavo, bobina de cobre, diamante, hielo que flota), la cámara entra a su celda y se
+  // cuentan solos, uno por uno, los trozos que le tocan a la celda o los vecinos de un átomo. Todo lo calcula
+  // nucleo/cristal3d.js (partículas por celda, vecinos, densidad con ρ = Z·M / (N_A·a³), parte hundida del hielo y el
+  // avance del recorrido); la pieza quim-cristal-3d solo dibuja. Colores: partículas por celda c-i (como la idea 2),
+  // vecinos c-f (en esta unidad, c-f solo aparece en un ejemplo de la idea 6, con n), densidad en tinta.
+  const Vv = t => ({ v: 'c-f', t: String(t), m: 'vecinos' });
+  const CR_OBJ = { nacl: 'grano', fe: 'clavo', cu: 'bobina', diamante: 'gema', hielo: 'hielo' };
+  const CR_TXT = { nacl: 'Sal de mesa', fe: 'Hierro (clavo)', cu: 'Cobre (cable)', diamante: 'Diamante', hielo: 'Hielo' };
+  const CR_NOM = { nacl: { Na: 'Na⁺', Cl: 'Cl⁻' }, fe: { Fe: 'Fe' }, cu: { Cu: 'Cu' }, diamante: { C: 'C' }, hielo: { H2O: 'H₂O' } };
+  const CR_PART = { nacl: ['ion', 'iones'], fe: ['átomo', 'átomos'], cu: ['átomo', 'átomos'], diamante: ['átomo', 'átomos'], hielo: ['molécula', 'moléculas'] };
+  const crCache = {};
+  const crDe = k => crCache[k] || (crCache[k] = { c: X.cristal(k), b: X.bloque(k), o: X.ordenCelda(k) });
+  const densTxt = k => `${f(crDe(k).c.densidad, 2)} g/cm³`;
+  const crColores = k => { const r = {}; for (const e of crDe(k).c.especies) { const el = e === 'H2O' ? 'O' : e; r[e] = { claro: EL.color(el, 'claro'), oscuro: EL.color(el, 'oscuro') }; } return r; };
+  const crObjeto = k => (k === 'hielo' ? `hielo: ${f(crDe(k).c.hundido * 100, 0)} % bajo el agua` : { nacl: 'grano de sal', fe: 'clavo de hierro', cu: 'bobina de cobre', diamante: 'diamante tallado' }[k]);
+  const partTxt = (k, n) => `${f(n, 2)} ${CR_PART[k][n === 1 ? 0 : 1]}`;
+  function dibCristal(v) {
+    const k = v.cristal, q = crDe(k), vec = v.vista === 'vecinos', cu = X.conteo(k, v.vista, v.t), rec = X.recorrido(v.t, cu.total);
+    const base = { vista: v.vista, objeto: CR_OBJ[k], colores: crColores(k), nombres: CR_NOM[k], recorrido: rec, giro: v.giro || 0,
+      rotuloObjeto: crObjeto(k), hundido: q.c.hundido, vista3: { giro: 30, inclinacion: k === 'hielo' ? 14 : 22 } };
+    if (vec) {
+      const radios = {}; for (const e of q.c.especies) radios[e] = q.c.radios[e] * 0.5;
+      return { datos: Object.assign(base, { bloque: q.b, radios, cuenta: cu.contados ? `${cu.parcial} ${cu.parcial === 1 ? 'vecino' : 'vecinos'}` : '',
+        alt: `${q.c.corto}: un ${CR_PART[k][0]} del cristal y sus vecinos más cercanos; van ${cu.parcial} de ${q.c.coordinacion}. Densidad: ${densTxt(k)}.` }), estado: {} };
+    }
+    const sitios = q.c.sitios.map(s => Object.assign({}, s, { r: q.c.radios[s.especie] * 0.6 }));
+    return { datos: Object.assign(base, { sitios, orden: q.o, cuenta: cu.contados ? `= ${f(cu.parcial, 2)}` : '',
+      alt: `${q.c.corto}: celda ${q.c.red}, con esferas encogidas para ver adentro; de cada una cuenta el trozo de adentro. Van ${partTxt(k, cu.parcial)} de ${f(q.c.particulasPorCelda, 0)}. Densidad: ${densTxt(k)}.` }), estado: {} };
+  }
+  function lecturaCristal(v) {
+    const k = v.cristal, q = crDe(k), cu = X.conteo(k, v.vista, v.t), flota = q.c.flota ? ' · flota' : '';
+    if (!cu.contados) { const o = crObjeto(k); return [`${o[0].toUpperCase()}${o.slice(1)} · ${densTxt(k)}`]; }
+    if (v.vista === 'vecinos') return cu.completo ? [`${q.c.corto}: `, Vv(`${q.c.coordinacion} vecinos`), ` por ${CR_PART[k][0]} · ${densTxt(k)}${flota}`]
+      : [`${q.c.corto}, van: `, Vv(`${cu.parcial} ${cu.parcial === 1 ? 'vecino' : 'vecinos'}`)];
+    if (!cu.completo) return [`${q.c.corto}, van: `, Aa(partTxt(k, cu.parcial))];
+    if (k === 'nacl') return ['Sal: ', Aa('4 Na⁺ y 4 Cl⁻'), ` por celda · ${densTxt(k)}`];
+    return [`${q.c.corto}: `, Aa(partTxt(k, q.c.particulasPorCelda)), ` por celda · ${densTxt(k)}${flota}`];
+  }
+  // Al cambiar de cristal o de vista (con un control, «Muéstrame» o un caso guardado), el recorrido vuelve a empezar
+  // desde el objeto y sigue solo (como «Arma la molécula» de la Mesa 1.0). Con movimiento reducido, queda la cuenta completa.
+  function montarCristal(controles, o) {
+    const raiz = controles && controles.closest && controles.closest('.te-labo, .te-idea');
+    if (!raiz || typeof window === 'undefined') return;
+    const v = o.valores, quieto = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const claveDe = () => `${v.cristal},${v.vista}`;
+    let clave = claveDe();
+    const revisar = () => {
+      if (!controles.isConnected) { soltar(); return; }
+      if (claveDe() === clave) return;
+      clave = claveDe();
+      o.pintar({ t: quieto() ? 100 : 0 });
+      const seguir = controles.querySelector('.te-play[aria-pressed="true"]');
+      if (seguir && !quieto()) seguir.click();
+    };
+    const alCambiar = () => setTimeout(revisar, 0);
+    function soltar() { raiz.removeEventListener('click', alCambiar); raiz.removeEventListener('input', alCambiar); }
+    raiz.addEventListener('click', alCambiar); raiz.addEventListener('input', alCambiar);
+    if (quieto()) o.pintar({ t: 100 });
+  }
+  const completoEn = (v, vista) => v.vista === vista && X.conteo(v.cristal, vista, v.t).completo;
+  const MESA_CRISTAL = {
+    // Exploración libre (decisión de Gerson, 15 nov: sin predicciones; los retos son invitaciones).
+    id: 'cristal-real', titulo: 'Cristales de verdad', pieza: 'quim-cristal-3d',
+    consigna: 'Mira el objeto: la cámara entra a su celda y cuenta sola los trozos que le tocan. Cambia de cristal o cuenta vecinos.',
+    controles: [
+      { id: 'cristal', etiqueta: 'Cristal', opciones: X.ORDEN.map(k => ({ valor: k, texto: CR_TXT[k] })) },
+      { id: 'vista', etiqueta: 'Contar', opciones: [{ valor: 'celda', texto: 'Lo que le toca a la celda' }, { valor: 'vecinos', texto: 'Los vecinos de un átomo' }] },
+      { id: 't', etiqueta: 'Recorrido', min: 0, max: 100, paso: 2, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 8 } },
+      { id: 'giro', etiqueta: 'Giro', min: 0, max: 360, paso: 15, inicio: 0, unidad: '°', decimales: 0, auto: { velocidad: 12 } },
+    ],
+    dibujo: v => dibCristal(v),
+    lectura: v => lecturaCristal(v),
+    montar: montarCristal,
+    invitaciones: [
+      { texto: 'Busca el metal en que cada átomo toca a 12 vecinos.', logrado: v => v.vista === 'vecinos' && crDe(v.cristal).c.coordinacion === 12,
+        bien: 'El cobre: 12 vecinos, lo más que caben alrededor de una esfera igual.', pista: 'Elige «Los vecinos de un átomo» y prueba los dos metales.' },
+      { texto: 'Encuentra el sólido que flota en el agua.', logrado: v => crDe(v.cristal).c.flota,
+        bien: 'El hielo: cada molécula se une solo a 4 vecinas y deja huecos.', pista: 'El agua líquida tiene 1,00 g/cm³: busca un cristal con menos.' },
+      { texto: 'En el diamante, pausa cuando la cuenta de la celda ya terminó.', logrado: v => v.cristal === 'diamante' && completoEn(v, 'celda'),
+        bien: 'Son 8: 1 de los vértices, 3 de las caras y 4 enteros adentro.', pista: 'Elige el diamante y espera a que se cuente el último átomo de adentro.' },
+      { texto: 'En la sal, deja que se cuenten los Cl⁻ que rodean a un Na⁺.', logrado: v => v.cristal === 'nacl' && completoEn(v, 'vecinos'),
+        bien: 'Son 6, uno por cada cara: arriba, abajo y a los cuatro lados.', pista: 'Elige «Los vecinos de un átomo» con la sal y espera a que termine.' },
+      { texto: 'Guarda dos cristales con los mismos vecinos, uno más del triple de denso.',
+        logrado: (v, g) => g.some(a => g.some(b => crDe(a.cristal).c.coordinacion === crDe(b.cristal).c.coordinacion && crDe(a.cristal).c.densidad > 3 * crDe(b.cristal).c.densidad)),
+        bien: 'Diamante e hielo: misma red, pero la celda del hielo es casi seis veces mayor.', pista: 'Busca dos cristales con 4 vecinos y guarda los dos.' },
+      { texto: 'Guarda el hierro y el cobre. El de más vecinos, ¿es también el más denso?',
+        logrado: (v, g) => g.some(a => a.cristal === 'fe') && g.some(a => a.cristal === 'cu'),
+        bien: `Sí: el cobre (12 vecinos) tiene ${densTxt('cu')}; el hierro (8), ${densTxt('fe')}.`, pista: 'Guarda un caso con el hierro y otro con el cobre.' },
+    ],
+  };
   const LAB = [
+    MESA_CRISTAL,
     {
       id: 'celda-se-repite', titulo: 'La celda que se repite', pieza: 'quim-red-3d',
       consigna: 'La celda gira sola: de cada esfera solo cuenta el trozo de adentro. Pausa y gírala con el dedo; cambia de red.',
@@ -1529,7 +1623,7 @@
       ],
     },
   ];
-  const LAB_IDEAS = { 'celda-se-repite': ['cristales'], 'dos-liquidos': ['presion-vapor'], 'mapa-co2': ['diagrama-fases'] };
+  const LAB_IDEAS = { 'cristal-real': ['cristales'], 'celda-se-repite': ['cristales'], 'dos-liquidos': ['presion-vapor'], 'mapa-co2': ['diagrama-fases'] };
 
   // ---------- Glosario (2 a 4 palabras por idea, cada una en la primera idea que la usa) ----------
   const GLOS_1 = [
@@ -1619,7 +1713,8 @@
     calidad: 2,
     estado: 'completa',
     requiere: ['/plantillas/liquidos-y-solidos/motor.js', '/plantillas/liquidos-practica/motor.js', '/nucleo/elementos.js',
-      '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/quim-liquidos.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/quim-red-3d.js'],
+      '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/quim-liquidos.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/quim-red-3d.js',
+      '/nucleo/cristal3d.js', '/nucleo/kit/piezas/quim-cristal-3d.js'],
     letras: LETRAS_U,
     historia: HISTORIA,
     glosario: [...GLOS_1, ...GLOS_2, ...GLOS_3, ...GLOS_4, ...GLOS_5, ...GLOS_6],
