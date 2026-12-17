@@ -194,9 +194,9 @@
     const rotulos = [
       rotulo('a3', 'a³', 'c-o', [-0.35, a + 0.35, a], B < 0.3),
       rotulo('esq', 'b³', 'c-i', [esq.cx, esq.cy, esq.cz + b / 2]),
-      rotulo('losa1', 'a²', 'c-o', [a / 2, a / 2, c], B >= 0.3),
-      rotulo('losa2', 'ab', 'c-f', [losa2.cx, losa2.cy, losa2.cz + (listo ? c / 2 : b / 2)], B >= 0.3),
-      rotulo('losa3', 'b²', 'c-i', [losa3.cx, losa3.cy, losa3.cz + (listo ? c / 2 : b / 2)], B >= 0.3),
+      rotulo('losa1', 'a²', 'c-o', [a / 2, a / 2, c + 0.3], B >= 0.3),
+      rotulo('losa2', 'ab', 'c-f', [losa2.cx, losa2.cy, losa2.cz + (listo ? c / 2 : b / 2) + 0.3], B >= 0.3),
+      rotulo('losa3', 'b²', 'c-i', [losa3.cx, losa3.cy, losa3.cz + (listo ? c / 2 : b / 2) + 0.3], B >= 0.3),
       rotulo('alto', 'a − b', null, [-0.4, a + 0.4, c / 2], listo),
     ];
     return { bloques, rotulos };
