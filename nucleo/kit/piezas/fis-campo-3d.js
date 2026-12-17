@@ -117,9 +117,9 @@
   // ---------- Paletas del lugar (tonos neutros; ninguno cerca de los colores de variable) ----------
   const LUGAR = {
     claro: { madera: '#7a675c', veta: '#5f4d43', vetaLuz: '#938074', carton: '#e9dcc4', cartonBorde: '#cdbb9c', metal: '#c9c4d1', forro: '#4a4152',
-      fuente: '#e7e2ea', pantalla: '#2f3a3a', luz: '#f1eef7', norte: '#3a3044', sur: '#b9b2c4', base: '#fbf8f3', bobina: '#5b5066', vidrio: '#dfeaf0', punto: '#fff6dc', onda: '#ffffff', estela: '#3a3044' },
+      fuente: '#e7e2ea', pantalla: '#2f3a3a', luz: '#f1eef7', norte: '#3a3044', sur: '#b9b2c4', base: '#fbf8f3', bobina: '#5b5066', vidrio: '#dfeaf0', punto: '#fff6dc', onda: '#ffffff', estela: '#3a3044', azulejo: '#f1ece6', junta: '#ddd3c9' },
     oscuro: { madera: '#6d4d3b', veta: '#56392b', vetaLuz: '#82604c', carton: '#5f5447', cartonBorde: '#7b6d5c', metal: '#a9a3b4', forro: '#2b2432',
-      fuente: '#4a4354', pantalla: '#1c2424', luz: '#d9d3e6', norte: '#1f1828', sur: '#d4cedb', base: '#3b3346', bobina: '#7c7189', vidrio: '#9fb4c0', punto: '#fff1c8', onda: '#f3eefa', estela: '#ece6f3' },
+      fuente: '#4a4354', pantalla: '#1c2424', luz: '#d9d3e6', norte: '#1f1828', sur: '#d4cedb', base: '#3b3346', bobina: '#7c7189', vidrio: '#9fb4c0', punto: '#fff1c8', onda: '#f3eefa', estela: '#ece6f3', azulejo: '#3b3447', junta: '#2b2535' },
   };
   const sinMovimiento = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lienzo = (w, hh, pinta) => { const c = document.createElement('canvas'); c.width = w; c.height = hh; pinta(c.getContext('2d'), w, hh); return c; };
@@ -140,6 +140,28 @@
       g.fillStyle = a; g.fillRect(0, 0, N, N);
     });
     const t = new T.CanvasTexture(cv); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t;
+  }
+  // Pared de azulejos del laboratorio, detrás de la mesa, que también se funde con el fondo en sus bordes.
+  function texturaPared(T, P) {
+    const N = 512, cv = lienzo(N, N, g => {
+      g.fillStyle = P.azulejo; g.fillRect(0, 0, N, N);
+      const paso = N / 10;
+      for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) {
+        const gr = g.createLinearGradient(i * paso, j * paso, (i + 1) * paso, (j + 1) * paso);
+        gr.addColorStop(0, 'rgba(255,255,255,0.10)'); gr.addColorStop(1, 'rgba(0,0,0,0.04)');
+        g.fillStyle = gr; g.fillRect(i * paso + 2, j * paso + 2, paso - 4, paso - 4);
+      }
+      g.strokeStyle = P.junta; g.lineWidth = 3;
+      for (let k = 0; k <= 10; k++) { g.beginPath(); g.moveTo(k * paso, 0); g.lineTo(k * paso, N); g.moveTo(0, k * paso); g.lineTo(N, k * paso); g.stroke(); }
+      g.globalCompositeOperation = 'destination-in';
+      const a = g.createLinearGradient(0, 0, N, 0);
+      a.addColorStop(0, 'rgba(0,0,0,0)'); a.addColorStop(0.2, 'rgba(0,0,0,1)'); a.addColorStop(0.8, 'rgba(0,0,0,1)'); a.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = a; g.fillRect(0, 0, N, N);
+      const b = g.createLinearGradient(0, 0, 0, N);
+      b.addColorStop(0, 'rgba(0,0,0,0)'); b.addColorStop(0.35, 'rgba(0,0,0,1)'); b.addColorStop(1, 'rgba(0,0,0,1)');
+      g.fillStyle = b; g.fillRect(0, 0, N, N);
+    });
+    const t = new T.CanvasTexture(cv); t.colorSpace = T.SRGBColorSpace; return t;
   }
   // Brillo de vidrio (para la ampolla y la lámina): una franja clara, lejos del centro.
   function texturaReflejo(T) {
@@ -236,6 +258,9 @@
       const tablero = sinToque(new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshLambertMaterial({ map: texturaTablero(T, P), transparent: true, depthWrite: false })));
       tablero.rotation.x = -Math.PI / 2; tablero.scale.set(30 * k, 30 * k, 1); tablero.position.copy(V([0, 0, 0])); tablero.renderOrder = -2;
       grupo.add(tablero);
+      // La pared de azulejos, atrás.
+      const pared = sinToque(new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshLambertMaterial({ map: texturaPared(T, P), transparent: true, depthWrite: false })));
+      pared.scale.set(30 * k, 16 * k, 1); pared.position.copy(V([0, 11, 8])); pared.renderOrder = -3; grupo.add(pared);
       // Sombra suave bajo lo que está en el centro.
       const sombra = sinToque(new T.Mesh(new T.CircleGeometry(1, 40), new T.MeshBasicMaterial({ color: new T.Color(oscuro ? '#08040e' : '#3c2634'), transparent: true, opacity: oscuro ? 0.25 : 0.12, depthWrite: false })));
       sombra.rotation.x = -Math.PI / 2; sombra.scale.set(7 * k, 5 * k, 1); sombra.position.copy(V([0, 0, 0.02])); sombra.renderOrder = -1; grupo.add(sombra);
