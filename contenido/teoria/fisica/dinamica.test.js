@@ -26,13 +26,14 @@ const cerca = (a, b, tol = 0.006) => Math.abs(a - b) <= tol * Math.max(1, Math.a
 const G = 10;
 
 // ---------- La forma ----------
-test('seis ideas en el orden de la propuesta; los ids publicados se conservan; tres mesas', () => {
+test('seis ideas en el orden de la propuesta; los ids publicados se conservan; cuatro mesas, la 3D primero', () => {
   assert.equal(def.unidad, 'fisica.dinamica');
   assert.deepEqual(def.ideas.map(i => i.id), ['fuerza-neta-acelera', 'masa-y-peso', 'rozamiento-en-movimiento', 'plano-y-polea', 'ascensor-y-marcos', 'centripeta-es-resultante']);
-  assert.deepEqual(def.laboratorio.map(m => m.id), ['bloque-libre', 'ascensor-libre', 'loma']);
-  assert.deepEqual(def.laboratorio[0].controles.map(c => c.id), ['F', 'm', 'mu', 't']);
-  assert.deepEqual(def.laboratorio[1].controles.map(c => c.id), ['a', 't']);
-  assert.deepEqual(def.laboratorio[2].controles.map(c => c.id), ['v']);
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['fuerzas-3d', 'bloque-libre', 'ascensor-libre', 'loma']);
+  assert.deepEqual(def.laboratorio[0].controles.map(c => c.id), ['caso', 'm', 'mu', 't']);
+  assert.deepEqual(def.laboratorio[1].controles.map(c => c.id), ['F', 'm', 'mu', 't']);
+  assert.deepEqual(def.laboratorio[2].controles.map(c => c.id), ['a', 't']);
+  assert.deepEqual(def.laboratorio[3].controles.map(c => c.id), ['v']);
   for (const i of def.ideas) {
     for (const k of ['aprendizaje', 'actividad', 'pregunta', 'lee', 'resuelve']) assert.ok(i[k], `${i.id}: ${k}`);
     assert.ok(i.juega.mision && i.juega.leyenda && i.juega.resumen, i.id);
@@ -185,7 +186,7 @@ function figurasDe(i) {
 }
 const pisa = (a, b) => a.x0 < b.x1 - 0.5 && b.x0 < a.x1 - 0.5 && a.y0 < b.y1 - 0.5 && b.y0 < a.y1 - 0.5;
 test('todas las figuras caben con 4 de margen y ningún rótulo pisa a otro', () => {
-  const figs = [...def.ideas.flatMap(figurasDe), ...def.laboratorio.flatMap(m => Teoria.grilla(m.controles).slice(0, 80).map(v => m.dibujo(v)))];
+  const figs = [...def.ideas.flatMap(figurasDe), ...def.laboratorio.filter(m => m.pieza === 'fis-estatica').flatMap(m => Teoria.grilla(m.controles).slice(0, 80).map(v => m.dibujo(v)))];
   assert.ok(figs.length > 300);
   for (const fg of figs) {
     const g = P.geometria(fg.datos, fg.estado || {}), s = P.dibujar(fg.datos, fg.estado || {}), nom = P.alt(fg.datos);
@@ -259,7 +260,7 @@ test('auditoría M3: ningún subíndice escrito con «_» en el texto que la app
   assert.deepEqual(malos, []);
 });
 test('auditoría M4: con la rapidez en marcha, la lectura de la loma dice la normal de la rapidez que muestra', () => {
-  for (const [lectura, R] of [[def.ideas[5].juega.lectura, 20], [def.laboratorio[2].lectura, 10]]) for (let v = 0.01; v <= 10; v += 0.137) {
+  for (const [lectura, R] of [[def.ideas[5].juega.lectura, 20], [def.laboratorio[3].lectura, 10]]) for (let v = 0.01; v <= 10; v += 0.137) {
     const t = plano(lectura({ v })), [vv, Nv] = nums(t);
     if (/Quieto/.test(t)) continue;
     assert.ok(cerca(Nv, Math.max(0, 1000 * (G - vv * vv / R)), 1e-9), `«${t}»`);
@@ -298,4 +299,24 @@ test('verificación 26 nov: si un texto dice que g da los newtons de cada kilogr
   // la D del astronauta (VVF) dice que I es verdadera: la masa baja
   const ast = def.ideas[1].ejemplos.find(e => /astronauta/.test(e.titulo));
   assert.match(plano(ast.solucion[ast.solucion.length - 1].texto), /D, si crees que la masa baja/);
+});
+
+// ---------- Mesa 3D «Cinco cuerpos y sus fuerzas» (Mesa 4, 17 dic 2026) ----------
+test('mesa 3D: la lectura dice a = ΣF ÷ m con los números del motor, y cada reto se logra con el caso que dice', () => {
+  const mesa = def.laboratorio[0], D3 = require('../../../nucleo/dinamica3d.js');
+  for (const v of Teoria.grilla(mesa.controles.filter(c => c.id !== 't')).map(v => Object.assign({ t: 0.5 }, v))) {
+    const r = D3.escena(v), t = plano(mesa.lectura(v));
+    if (v.caso === 'ascensor') { assert.ok(t.includes(`${r.marca} N`), t); continue; }
+    if (v.caso === 'frena' || r.quieto) continue;
+    // a = ΣF ÷ m: el primer número es la fuerza que sobra (calculada aquí a mano) y el último la aceleración del motor.
+    const sobra = { jalado: 12 - v.mu * v.m * G, rampa: v.m * G * (0.6 - 0.8 * v.mu), polea: G - v.mu * v.m * G }[v.caso];
+    const ns = nums(t);
+    assert.ok(cerca(ns[0], sobra, 0.01) && cerca(ns[ns.length - 1], sobra / (v.caso === 'polea' ? v.m + 1 : v.m), 0.01), `${JSON.stringify(v)}: «${t}»`);
+  }
+  assert.ok(mesa.invitaciones[0].logrado({ caso: 'jalado', m: 4, mu: 0.1, t: 0 }));
+  assert.ok(mesa.invitaciones[2].logrado({ caso: 'rampa', m: 3, mu: 0.8, t: 0.4 }));
+  assert.ok(mesa.invitaciones[3].logrado({ caso: 'ascensor', m: 3, mu: 0, t: 0.8 }) && !mesa.invitaciones[3].logrado({ caso: 'ascensor', m: 3, mu: 0, t: 0.1 }));
+  assert.ok(mesa.invitaciones[5].logrado({ caso: 'frena', m: 7, mu: 0.3, t: 0 }));
+  const g = [{ caso: 'rampa', m: 2, mu: 0.3, t: 0 }, { caso: 'rampa', m: 7, mu: 0.3, t: 0 }];
+  assert.ok(mesa.invitaciones[1].logrado(g[1], g));
 });

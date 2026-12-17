@@ -38,10 +38,12 @@
  * Molde: docs/teoria.md y docs/molde-unidad.md. Fuente: docs/teoria/matriz/fisica.json (unidad 5) y la propuesta.
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
+  const nodo = typeof module === 'object' && module.exports;
+  // Las escenas de la mesa 3D (Mesa 4) se piden al usarlas: en la app llegan por `requiere` (window.Dinamica3D).
+  const def = fabrica(nodo ? require('../../../nucleo/kit/kit.js') : root.Kit, () => (nodo ? require('../../../nucleo/dinamica3d.js') : root.Dinamica3D));
   if (typeof module === 'object' && module.exports) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, dinamica3d) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   const G = 10;
@@ -2871,7 +2873,67 @@
       alt: `Un bloque de ${val.m} kg jalado con ${val.F} N por un piso con μk = ${f(val.mu)}.` }));
   };
   const ASC_M = 60;
+  // Mesa «Cinco cuerpos y sus fuerzas» (Mesa 4, 17 dic 2026; docs/3d.md): el diagrama de cuerpo libre en 3D, que se
+  // mueve solo en cámara lenta (t avanza a 0,25 s por segundo). Cinco cuerpos reales: un cajón jalado por un motor con
+  // 12 N, una caja en una rampa de 37°, un costal en la balanza de un ascensor que arranca, sube parejo y frena, un cajón
+  // en una mesa unido por una polea a un balde de 1 kg, y una piedra de curling lanzada a 3 m/s que frena sola. Todo sale
+  // de nucleo/dinamica3d.js con el motor de plantillas/dinamica (pieza fis-dinamica-3d): la figura, la lectura y los
+  // retos usan el mismo número. μ es a la vez el estático y el cinético.
+  const CUERPOS3 = [{ valor: 'jalado', texto: 'Cajón jalado' }, { valor: 'rampa', texto: 'Rampa' }, { valor: 'ascensor', texto: 'Ascensor' },
+    { valor: 'polea', texto: 'Polea y balde' }, { valor: 'frena', texto: 'Curling' }];
+  const d3 = val => dinamica3d().escena(val);
+  const mismo3 = (p, q) => p.caso === q.caso && p.m === q.m && Math.abs(p.mu - q.mu) < 1e-9;
+  const cerca3 = (x, y) => Math.abs(x - y) < 1e-6;
+  const mesaFuerzas3d = {
+    id: 'fuerzas-3d', titulo: 'Cinco cuerpos y sus fuerzas', pieza: 'fis-dinamica-3d',
+    consigna: 'Elige un cuerpo: se mueve solo, en cámara lenta. Mira sus fuerzas y cuánto sobra para acelerar. Cambia la masa y el rozamiento, y gira.',
+    controles: [
+      { id: 'caso', etiqueta: 'Cuerpo', opciones: CUERPOS3, inicio: 'jalado' },
+      { id: 'm', etiqueta: 'm', min: 2, max: 8, paso: 1, inicio: 4, unidad: 'kg', decimales: 0 },
+      { id: 'mu', etiqueta: 'μ', min: 0, max: 0.8, paso: 0.1, inicio: 0.2, decimales: 1 },
+      { id: 't', etiqueta: 't', min: 0, max: 1, paso: 0.05, inicio: 0, unidad: 's', decimales: 2, auto: { velocidad: 0.25, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: d3(val).datos, estado: {} }),
+    lectura: val => {
+      const r = d3(val);
+      if (r.caso === 'ascensor') return ['Balanza ', pn(N_(r.marca)), ', peso ', pp(N_(r.fuerzas.P)), `: a = ${f(Math.abs(r.a), 0)} m/s²${r.a > 0 ? ' ↑' : r.a < 0 ? ' ↓' : ''}`];
+      if (r.caso === 'frena') {
+        if (r.dParada === null) return [`Sin rozamiento, ΣF = 0: sigue a ${f(r.v)} m/s`];
+        if (r.quieto) return [`Se detuvo tras recorrer ${f(r.dParada)} m: ΣF = 0`];
+        return [`Frena con a = ${f(r.a)} m/s²; se detiene en ${f(r.dParada)} m`];
+      }
+      if (r.quieto) return [pr('fₛ'), ' iguala lo que jala: ΣF = 0, a = 0'];
+      return [`a = ${N_(r.neta)} ÷ ${r.caso === 'polea' ? `(${val.m} + 1)` : f(r.masa, 0)} kg = ${A_(r.a)}`];
+    },
+    invitaciones: [
+      { texto: 'Con el cajón jalado, consigue una aceleración de justo 2 m/s².',
+        logrado: val => val.caso === 'jalado' && cerca3(d3(val).a, 2),
+        bien: 'Sobran 2 N por cada kilogramo: ΣF = m · a. ¿Hay otra pareja de masa y μ?',
+        pista: 'Lo que sobra del jalón de 12 N, dividido entre la masa, tiene que dar 2.' },
+      { texto: 'En la rampa, guarda dos cajas de distinta masa con el mismo μ, deslizando.',
+        logrado: (val, gs) => val.caso === 'rampa' && !d3(val).quieto && gs.some(q => mismo3(q, val)) && gs.some(q => q.caso === 'rampa' && Math.abs(q.mu - val.mu) < 1e-9 && q.m !== val.m),
+        bien: 'Bajan igual: la masa más grande pesa más, pero también cuesta más acelerarla.',
+        pista: 'Guarda una caja, cambia solo la masa y guarda otra.' },
+      { texto: 'Haz que la caja se quede quieta en la rampa, sin que nada la sostenga.',
+        logrado: val => val.caso === 'rampa' && d3(val).quieto,
+        bien: 'El rozamiento estático iguala la parte del peso que la jala rampa abajo.',
+        pista: 'Sube μ hasta que el rozamiento alcance a la parte del peso que jala rampa abajo.' },
+      { texto: 'En el ascensor, pausa cuando la balanza marque menos que el peso.',
+        logrado: val => val.caso === 'ascensor' && d3(val).marca < d3(val).fuerzas.P - 1e-9,
+        bien: 'Al frenar mientras sube, la aceleración va hacia abajo: la normal queda menor que el peso.',
+        pista: 'Mira el final del viaje, cuando la cabina frena.' },
+      { texto: 'Con la polea, logra que el balde cuelgue sin que el cajón se mueva.',
+        logrado: val => val.caso === 'polea' && d3(val).quieto,
+        bien: 'El rozamiento estático de la mesa aguanta los 10 N del balde.',
+        pista: 'Más masa en la mesa o más μ: el rozamiento máximo es μ · m · g.' },
+      { texto: 'Haz que la piedra de curling se detenga justo a 1,5 m de la salida.',
+        logrado: val => val.caso === 'frena' && d3(val).dParada !== null && cerca3(d3(val).dParada, 1.5),
+        bien: 'Frena con μ · g, sin importar su masa: v₀² = 2 · a · d.',
+        pista: 'Cambia μ; la masa no cambia dónde se detiene.' },
+    ],
+  };
   const laboratorio = [
+    mesaFuerzas3d,
     { id: 'bloque-libre', titulo: 'Fuerza, masa y rozamiento', pieza: 'fis-estatica',
       consigna: 'Un bloque ya desliza, en cámara lenta. Cambia la fuerza, la masa y μk, y mira cuánto sobra para acelerar.',
       controles: BLOQUE_LIBRE,
@@ -3003,11 +3065,11 @@
     colores: COLORES,
     notacion: { vectores: true, motivo: 'Las fuerzas, la velocidad y la aceleración son vectores: llevan flecha (F⃗, a⃗) cuando se habla de la flecha; en las cuentas va su valor, sin flecha.' },
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/fis-estatica.js'],
+    requiere: ['/nucleo/kit/piezas/fis-estatica.js', '/plantillas/dinamica/motor.js', '/nucleo/dinamica3d.js', '/nucleo/kit/piezas/fis-dinamica-3d.js'],
     glosario: GLOSARIO,
     laboratorio,
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov).
-    laboratorioIdeas: { 'bloque-libre': ['rozamiento-en-movimiento'], 'ascensor-libre': ['ascensor-y-marcos'], loma: ['centripeta-es-resultante'] },
+    laboratorioIdeas: { 'fuerzas-3d': ['fuerza-neta-acelera', 'rozamiento-en-movimiento', 'plano-y-polea', 'ascensor-y-marcos'], 'bloque-libre': ['rozamiento-en-movimiento'], 'ascensor-libre': ['ascensor-y-marcos'], loma: ['centripeta-es-resultante'] },
     historia: {
       texto: 'En el siglo XVII, explicar el movimiento obligó a juntar choques, caídas y órbitas. Las conversaciones entre Halley, Hooke, Wren y Newton sobre las órbitas están en el origen de los Principia, de 1687. Newton escribió allí sus leyes del movimiento, aunque no con la fórmula escolar F = m · a: esa forma llegó después.',
       pregunta: '¿Qué dice una fuerza: hacia dónde vas o cómo cambias?',

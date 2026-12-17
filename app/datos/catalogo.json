@@ -486,7 +486,10 @@
      "teoria": {
       "archivo": "/contenido/teoria/fisica/dinamica.js",
       "requiere": [
-       "/nucleo/kit/piezas/fis-estatica.js"
+       "/nucleo/kit/piezas/fis-estatica.js",
+       "/plantillas/dinamica/motor.js",
+       "/nucleo/dinamica3d.js",
+       "/nucleo/kit/piezas/fis-dinamica-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -497,7 +500,7 @@
        "ascensor-y-marcos": "Peso aparente en el ascensor",
        "centripeta-es-resultante": "Dinámica circular"
       },
-      "terminos": 58
+      "terminos": 59
      },
      "apertura": "/contenido/aperturas/fisica/dinamica.js"
     },
