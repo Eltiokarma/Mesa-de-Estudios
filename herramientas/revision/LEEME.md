@@ -6,6 +6,11 @@ que haga un cambio que Gerson tenga que ver lo sube aquí, no solo al chat.
 
 - Artifact: **Mesa de revisión**, slug `e313c4e5-af5f-4290-980f-352c560c45ec`,
   https://claude.ai/artifact/V3M7w9d15gL5oxA2LCQkzF (privado de Gerson).
+- **Desde el 18 dic 2026 las tarjetas nuevas van a la Mesa de revisión 2**, slug `5adf9c58-6cbc-48cf-9b93-1a8df116b5c8`,
+  https://claude.ai/artifact/CDqwWVaYACq46aSFPohMYK. La primera llegó al tope de 512 archivos por versión (rondas hasta
+  la 19) y se queda como está: Gerson pidió no borrar nada. La 2 usa el mismo `index.html` (con su título y un enlace a
+  la primera) y la misma declaración `db`. Para que dure, junta las capturas de una tarjeta en una sola hoja: la
+  animación más una hoja son 2 archivos por tarjeta.
 - Código: `herramientas/revision/index.html`. Imágenes: `herramientas/revision/img/` (no se versiona; viven en el
   artifact).
 
