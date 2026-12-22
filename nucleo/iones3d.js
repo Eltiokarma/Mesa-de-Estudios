@@ -38,7 +38,7 @@
         cationes: fila(nc, b.zc), aniones: fila(na, -b.za), neutra, aparece: neutra && junta,
         rotulos: { cation: `${nc} ${b.cation}: ${sg(mas)}`, anion: `${na} ${b.anion}: ${sg(menos)}`, arriba: neutra ? `${formula}: ${b.nombre}` : `Suma ${sg(suma)}: no calza` },
         nombres: { cation: `${b.cation}: ${b.zc === 1 ? 'un perno' : `${b.zc} pernos`}, carga ${sg(b.zc)}.`, anion: `${b.anion}: ${b.za === -1 ? 'un hueco' : `${-b.za} huecos`}, carga ${sg(b.za)}.`, objeto: `${formula}, ${b.nombre}: ${OBJETO[caso]}.` },
-        alt: `${nc} ${b.cation} suman ${sg(mas)} y ${na} ${b.anion} suman ${sg(menos)}. ${neutra ? `Calzan: es ${formula}, ${b.nombre}, ${OBJETO[caso]}.` : `La suma es ${sg(suma)}: ${suma > 0 ? 'sobran pernos' : 'sobran huecos'}.`}`,
+        alt: `${nc} ${b.cation} ${nc === 1 ? 'suma' : 'suman'} ${sg(mas)} y ${na} ${b.anion} ${na === 1 ? 'suma' : 'suman'} ${sg(menos)}. ${neutra ? `Calzan: es ${formula}, ${b.nombre}, ${OBJETO[caso]}.` : `La suma es ${sg(suma)}: ${suma > 0 ? 'sobran pernos' : 'sobran huecos'}.`}`,
       },
     };
   }
