@@ -36,6 +36,10 @@ Las tres etapas se terminaron en paralelo, una sesión por etapa, con el mismo m
 - **Pendiente de la app:** «mol/L» se parte cuando «mol» es término del glosario.
 - **Siguiente:** la revisión de Gerson (`docs/revision-14-etapas.md`, más las decisiones de las etapas 15 a 17) y la Etapa 18 (filas en `docs/investigacion/etapas-17-20/`).
 
+## Al 22 dic, noche: «Juega» y «Mira» con el banco de trabajo, en `main` (app v332)
+
+Gerson dio el visto bueno a integrar la segunda etapa de la pantalla. «Juega» y «Mira» de cada idea usan el banco del laboratorio (847 de 847 ideas pasan el barrido, salvo «Mira» de Tangente del ángulo doble en 360×780); Lápiz y papel va en bloques y se arreglaron la cabecera y la píldora en celular. Suite entera en verde sobre `0e8430c` (16 995 pruebas, en tres trozos). Molde y números: `docs/laboratorio.md`. **Falta que Gerson elija** entre las ocho propuestas de las otras pestañas (`docs/pantallas.md`): solución plegada en Ejemplos, datos plegados en práctica y simulacro, alternativas plegadas en Lápiz y papel, ancho de Ideas y de Ejercicios en computadora, y el nombre de «Más mesas del tema».
+
 ## Al 22 dic: publicadas las 52 mesas de la Mesa 7 y la pantalla nueva del laboratorio
 
 - **En `main` (visto bueno de Gerson, 22 dic; app v331):** la pantalla nueva del laboratorio, las 52 mesas de la Mesa 7 con las correcciones de la auditoría (primero 28 y luego las otras 24) y la muestra 2D de MRU.
