@@ -564,10 +564,10 @@
   const completaSin = v => v.modo === 'sin' && r3(v).faltan === 0;
   const mesaHormiga = {
     id: 'hormiga-3d', titulo: 'La hormiga en las aristas', pieza: 'rm-trazo-3d',
-    consigna: 'El número de cada vértice dice cuántas aristas le llegan. Elige dónde empieza la hormiga y gira la figura para seguirla.',
+    consigna: 'Cada vértice dice cuántas aristas le llegan. Elige dónde empieza la hormiga y gira la figura.',
     controles: [
       { id: 'caso', etiqueta: 'Figura', inicio: 'dado', opciones: [{ valor: 'dado', texto: 'Dado' }, { valor: 'carpa', texto: 'Carpa' }, { valor: 'piramide', texto: 'Pirámide' }, { valor: 'farol', texto: 'Farol' }, { valor: 'adorno', texto: 'Adorno' }] },
-      { id: 'desde', etiqueta: 'Empieza en', inicio: 'A', opciones: ['A', 'B', 'C', 'D', 'E'].map(x => ({ valor: x, texto: x })) },
+      { id: 'desde', etiqueta: 'Empieza en (termina en cualquiera)', inicio: 'A', opciones: ['A', 'B', 'C', 'D', 'E'].map(x => ({ valor: x, texto: x })) },
       { id: 'modo', etiqueta: 'Repite aristas', inicio: 'sin', opciones: [{ valor: 'sin', texto: 'No' }, { valor: 'con', texto: 'Sí' }] },
       { id: 't', etiqueta: 'Avance', min: 0, max: 100, paso: 0.5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 5, modo: 'repite' } },
     ],
@@ -583,9 +583,12 @@
       { texto: 'En el farol, busca dónde empezar para recorrer las 9 aristas sin repetir.', logrado: v => v.caso === 'farol' && completaSin(v),
         bien: 'Solo se logra desde D o desde E. Compara sus números con los demás.',
         pista: 'Prueba también los vértices de arriba y de abajo.' },
-      { texto: 'Haz que recorra toda la pirámide y repita una sola arista.', logrado: v => v.caso === 'piramide' && v.modo === 'con' && r3(v).repetidas === 1,
-        bien: 'Desde la punta repetía dos. El punto de partida cambia el recorrido.',
-        pista: 'La hormiga puede empezar en la base.' },
+      // Pide la comparación de verdad: el caso desde la punta queda guardado, y recién entonces vale el de la base. Así no
+      // se cumple solo al venir del farol con D o E ya elegido.
+      { texto: 'Guarda la pirámide desde la punta A, repitiendo aristas. Después logra que repita una sola.',
+        logrado: (v, g) => v.caso === 'piramide' && v.modo === 'con' && r3(v).repetidas === 1 && g.some(x => x.caso === 'piramide' && x.modo === 'con' && x.desde === 'A'),
+        bien: 'Desde la punta A repite dos; desde la base, una. La partida cambia el recorrido.',
+        pista: 'Guarda el caso que empieza en A. Después empieza en un vértice de la base.' },
       { texto: 'Haz que la hormiga recorra entera una figura y repita dos aristas.', logrado: v => v.modo === 'con' && r3(v).repetidas === 2,
         bien: 'Gira la figura y busca en naranja las dos aristas repetidas.',
         pista: 'Deja que repita aristas y prueba la carpa.' },
