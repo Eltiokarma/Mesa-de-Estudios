@@ -2227,9 +2227,11 @@
       {
         // Mesa 3.0 (17 dic 2026): exploración libre en 3D, sin predicciones. El trozo lo arma nucleo/enlace3d.js.
         id: 'red-o-moleculas', titulo: 'Red o moléculas', pieza: 'quim-solido-3d',
-        consigna: 'Elige un sólido y mira por dónde corre la luz: por los enlaces llega a toda la red, pero no salta entre moléculas. Gira.',
+        consigna: 'Elige una sustancia y mira por dónde corre la luz: por los enlaces llega a toda la red, pero no salta entre moléculas. Gira.',
         controles: [
-          { id: 's', etiqueta: 'Sólido', opciones: SOLIDOS.map(k => ({ valor: k, texto: `${S3D.SUSTANCIAS[k].formula} (${S3D.SUSTANCIAS[k].nombre})` })) },
+          // Revisión del 22 dic: «Sustancia» y no «Sólido» (el metano y el cloro son gases a temperatura ambiente). Abre en el
+          // diamante y no en la sal: la sal por dentro es la respuesta de la Predice de la idea 1 (regla 3).
+          { id: 's', etiqueta: 'Sustancia', inicio: 'C', opciones: SOLIDOS.map(k => ({ valor: k, texto: `${S3D.SUSTANCIAS[k].formula} (${S3D.SUSTANCIAS[k].nombre})` })) },
           { id: 'n', etiqueta: 'Celdas por lado', min: 1, max: 2, paso: 1, inicio: 1, decimales: 0 },
           { id: 't', etiqueta: 'Luz', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 20 } },
         ],
@@ -2241,13 +2243,13 @@
             bien: 'Más de cien iones y ninguna molécula: cada ion queda rodeado de seis del otro signo.', pista: 'Con la sal elegida, sube las celdas por lado.' },
           { texto: 'Deja que la luz recorra todo el diamante.', logrado: v => v.s === 'C' && luzDe(v).todo,
             bien: 'Cada C se une a cuatro y todo queda enlazado: el diamante es una sola red.', pista: 'Elige el diamante y espera, o sube la luz con +.' },
-          { texto: 'Busca un sólido donde la luz no pueda pasar de una molécula a otra.',
+          { texto: 'Busca una sustancia donde la luz no pueda pasar de una molécula a otra.',
             logrado: v => { const x = solidoDe(v); return x.sueltas && luzDe(v).alcanzados === S3D.luz(x, 100).alcanzados; },
             bien: 'Dentro de cada molécula hay enlaces; entre una y otra, solo una atracción débil.', pista: 'Prueba el hielo o el CO₂ y espera a que la luz se detenga.' },
           { texto: 'Encuentra un covalente polar que forme red y no moléculas.',
             logrado: v => { const x = solidoDe(v); return x.guia === 'covalente polar' && !x.sueltas; },
-            bien: 'En la arena, cada Si se une a cuatro O: enlace polar, pero en red.', pista: 'Mira la ΔEN de cada sólido sin moléculas.' },
-          { texto: 'Guarda dos sólidos con ΔEN 0 que se armen distinto.',
+            bien: 'En la arena, cada Si se une a cuatro O: enlace polar, pero en red.', pista: 'Mira la ΔEN de cada sustancia sin moléculas.' },
+          { texto: 'Guarda dos sustancias con ΔEN 0 que se armen distinto.',
             logrado: (v, g) => g.some(p => g.some(q => solidoDe(p).dEN === 0 && solidoDe(q).dEN === 0 && solidoDe(p).estructura !== solidoDe(q).estructura)),
             bien: 'Cada Cl arma un enlace y queda en Cl₂; cada C arma cuatro: red.', pista: 'Prueba el cloro, el diamante y el aluminio.' },
           { texto: 'Guarda dos sólidos iónicos con distinta proporción de iones.',
