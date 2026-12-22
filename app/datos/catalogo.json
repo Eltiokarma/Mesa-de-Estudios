@@ -4026,7 +4026,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/porcentajes.js",
       "requiere": [
-       "/nucleo/kit/piezas/arit-porcentaje.js"
+       "/nucleo/kit/piezas/arit-porcentaje.js",
+       "/nucleo/porcentajes3d.js",
+       "/nucleo/kit/piezas/ari-porcentaje-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -4037,7 +4039,7 @@
        "grupos": "Porcentaje de grupos juntos",
        "igv": "El IGV y el precio final"
       },
-      "terminos": 39
+      "terminos": 42
      }
     },
     {
