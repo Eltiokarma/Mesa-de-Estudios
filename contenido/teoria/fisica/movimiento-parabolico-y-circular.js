@@ -2286,7 +2286,9 @@
       { id: 'caso', etiqueta: 'Situación', opciones: [['azotea', 'Azotea'], ['cancha', 'Cancha'], ['dos', 'Dos pelotas'], ['balcon', 'Balcón'], ['canasta', 'Canasta']]
         .map(([valor, texto]) => ({ valor, texto })), inicio: 'cancha' },
       { id: 'v0', etiqueta: 'v₀', color: 'c-o', min: 5, max: 20, paso: 1, inicio: 20, unidad: 'm/s', decimales: 0 },
-      { id: 'ang', etiqueta: 'Ángulo', opciones: [0, 15, 30, 37, 45, 53, 60, 75].map(a => ({ valor: a, texto: `${a}°` })), inicio: 30 },
+      // Abre a 37° y no a 30° (22 dic 2026): con 20 m/s y 30° la lectura decía «Cayó a 34,6 m» apenas se abría, y eso es
+      // cuatro veces los 8,66 m del dato de la Predice de «Altura máxima y alcance» (regla 3).
+      { id: 'ang', etiqueta: 'Ángulo', opciones: [0, 15, 30, 37, 45, 53, 60, 75].map(a => ({ valor: a, texto: `${a}°` })), inicio: 37 },
       // t corre solo, en tiempo real; al caer, la pelota espera en el piso hasta que t vuelve a 0.
       { id: 't', etiqueta: 't', color: 'c-i', min: 0, max: 6, paso: 0.1, inicio: 0, unidad: 's', decimales: 1,
         auto: { velocidad: 1, modo: 'repite' } },
@@ -2298,7 +2300,8 @@
       // Al caer: dónde y cuándo (con dos pelotas, también la otra). En la cima: vy vale 0. En vuelo: x e y del momento.
       if (!r.enAire) {
         if (r.gemela) return ['Cayó a ', px(`${f(r.cae, 1)} m`), `; la de ${r.gemela.ang}°, a `, px(`${f(r.gemela.alcance, 1)} m`)];
-        return ['Cayó a ', px(`${f(r.cae, 1)} m`), ' tras ', pt(`${f(r.tVuelo, 2)} s`), r.acierta ? ': ¡adentro!' : ''];
+        // Si cae más allá del patio, la pelota ya no se ve: la lectura lo dice.
+        return [r.sale ? 'Cayó fuera del patio, a ' : 'Cayó a ', px(`${f(r.cae, 1)} m`), ' tras ', pt(`${f(r.tVuelo, 2)} s`), r.acierta ? ': ¡adentro!' : ''];
       }
       if (r.enCima) return ['En la cima, a ', pt(`${f(r.t, 2)} s`), ': ', pv('vy = 0'), ', ', ph(`y = ${f(r.y, 1)} m`)];
       return ['A los ', pt(`${f(r.t, 2)} s`), ': ', px(`x = ${f(r.x, 1)} m`), ', ', ph(`y = ${f(r.y, 1)} m`)];
