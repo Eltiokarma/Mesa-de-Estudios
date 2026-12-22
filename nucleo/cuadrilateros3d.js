@@ -157,7 +157,7 @@
       cuerpos.push(caras('muros', 'adobe', [[A, D, C, B], [D, W[3], W[2], C], [W[3], W[0], W[1], W[2]], [W[0], A, B, W[1]]]), caras('cima', 'adobeClaro', [[B, C, W[2], W[1]]]),
         tramos('hiladas', 'adobeOsc', 0.014, adobes), tramos('borde', 'tinta', 0.045, anillo(V)), ...persona(0, ALTO_HUACA, 0, 'polo'));
       r.cima = largo(menos(C, B));
-      sectores(0.62); const m = medio(A, D), s = medio(B, C); arco(m, mas(m, [0, 1, 0]), s, 1.15); cota([-b / 2, 0.04, 2.45], [b / 2, 0.04, 2.45]);
+      sectores(0.62); const m = medio(A, D), s = medio(B, C); arco(m, mas(m, [0, 1, 0]), s, 0.8); cota([-b / 2, 0.04, 2.45], [b / 2, 0.04, 2.45]);
       rotulos.push(rot(`${num(r.cima)} m`, mas(s, [0, 0.12, 0.02]), 'c-i')); cuerpos.push({ id: 'cimaborde', tipo: 'tramos', color: 'c-i', r: 0.055, tramos: [[B, C]] });
       vista = { giro: 24, inclinacion: 24 }; centro = [0, 1.1, 0.2]; distancia = 5.9;
       alt = `Una huaca de paredes inclinadas ${gr(g)}: el frente mide ${num(b)} m abajo y ${num(r.cima)} m arriba. Sus esquinas miden ${lista}.`;
