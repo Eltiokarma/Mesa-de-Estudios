@@ -26,7 +26,7 @@
   'use strict';
   const CASOS = ['pedido', 'letras', 'producto', 'comparar', 'escala'];
   const Y = 3;                              // la segunda medida del caso «letras», fija (dm)
-  const T0 = 12, T1 = 88;
+  const T0 = 20, T1 = 80;
   const limita = (v, a, b) => Math.max(a, Math.min(b, v));
   const suave = u => u * u * (3 - 2 * u);
   const co = k => (k === 1 ? '' : String(k));
@@ -45,9 +45,9 @@
     const partes = [cubo(x), n * x * x, 3 * x, 2], volumen = partes.reduce((a, b) => a + b, 0);
     return {
       piezas: ps, poli: `x³ + ${co(n)}x² + 3x + 2`, partes, volumen, ancho: [0, xC + 1],
-      cotas: [cota('x', [0, 0.05, n + 0.6], [x, 0.05, n + 0.6], `x = ${x} dm`, [0, -0.2, 0.9], 'c-o'),
+      cotas: [cota('x', [0, 0.05, n + 0.6], [x, 0.05, n + 0.6], `x = ${x} dm`, [0, 0.35, 1.1], 'c-o'),
         cota('uno', [xL + x, x + 0.25, -1], [xL + x, x + 0.25, 0], '1 dm', [1.1, 0.5, 0], null, 'suelto')],
-      rotulos: [rot('cubo', `x³ = ${partes[0]}`, [x / 2, x + 0.8, -x / 2]), rot('losa', `${co(n)}x² = ${partes[1]}`, [xL + x / 2, x + 1.5, -n]),
+      rotulos: [rot('cubo', `x³ = ${partes[0]}`, [x * 0.3, x + 0.7, 0.1]), rot('losa', `${co(n)}x² = ${partes[1]}`, [xL + x / 2, x + 1.5, -n]),
         rot('barra', `3x = ${partes[2]}`, [xB + 2.3, 2.1, -x / 2]), rot('cubito', '2', [xC + 0.5, 1.9, -1.4]),
         rot('todo', `P(${x}) = ${volumen}`, [x / 2, Math.max(x + 2.2, 4), -x / 2], 'armado', 'c-f')],
       alt: `Un pedido de piezas de volumen con x = ${x} dm: un cubo, ${n} ${n === 1 ? 'losa' : 'losas'} de 1 dm de grosor, 3 barras y 2 cubitos. Ocupan ${partes.join(' + ')} = ${volumen} dm³.`,
@@ -68,10 +68,10 @@
     const partes = [n * x * x * Y, 2 * x * Y * Y], volumen = partes[0] + partes[1], xf = col[2] + x;
     return {
       piezas: ps, poli: `${co(n)}x²y + 2xy²`, partes, volumen, ancho: [0, xf],
-      cotas: [cota('x', [0, 0.05, 0.6], [x, 0.05, 0.6], `x = ${x} dm`, [0, -0.2, 0.9], 'c-o'),
+      cotas: [cota('x', [0, 0.05, 0.6], [x, 0.05, 0.6], `x = ${x} dm`, [0, 0.35, 1.1], 'c-o'),
         cota('y', [-0.5, 0, 0.1], [-0.5, Y, 0.1], `y = ${Y} dm`, [-1.4, 0.2, 0], 'c-i'),
-        cota('fa', [x + 0.35, 0.05, -x], [x + 0.35, 0.05, 0], 'x', [0.5, 0.2, 0], 'c-o', 'armado'),
-        cota('fb', [xf + 0.4, 0.05, -Y], [xf + 0.4, 0.05, 0], 'y', [0.7, 0.2, 0], 'c-i')],
+        cota('fa', [x + 0.35, 0.05, -x], [x + 0.35, 0.05, 0], 'x', [0.6, 0.35, 0], 'c-o', 'armado'),
+        cota('fb', [xf + 0.4, 0.05, -Y], [xf + 0.4, 0.05, 0], 'y', [0.7, 0.35, 0], 'c-i')],
       rotulos: [rot('a', 'x²y', [x / 2, Y + 0.9, -x / 2]), rot('b', 'xy²', [col[2] + x / 2, Y + 0.9, -Y / 2]),
         rot('ta', `${co(n)}x²y = ${partes[0]}`, [x / 2, n * Y + 1, -x / 2], 'armado'), rot('tb', `2xy² = ${partes[1]}`, [col[2] + x / 2, 2 * Y + 1, -Y / 2], 'armado')],
       alt: `Cajas del mismo frente, x = ${x} dm por y = ${Y} dm. ${n === 1 ? 'Una tiene' : `${n} tienen`} x de fondo y 2 tienen y de fondo: ${partes.join(' + ')} = ${volumen} dm³.`,
@@ -92,10 +92,10 @@
     const medidas = [x + 2, x + 1, x + n], volumen = medidas[0] * medidas[1] * medidas[2], c2 = n + 3, c1 = 3 * n + 2, c0 = 2 * n;
     return {
       piezas: ps, poli: `x³ + ${c2}x² + ${c1}x + ${c0}`, factores: `(x + 2)(x + 1)(x + ${n})`, medidas, partes: [cubo(x), c2 * x * x, c1 * x, c0], volumen, ancho: [0, x + 2 + g],
-      cotas: [cota('ancho', [0, 0.05, 0.5], [x + 2, 0.05, 0.5], `x + 2 = ${x + 2}`, [0, -0.3, 0.9], 'c-o', 'armado'),
+      cotas: [cota('ancho', [0, 0.05, 0.5], [x + 2, 0.05, 0.5], `x + 2 = ${x + 2}`, [0, 0.35, 1.1], 'c-o', 'armado'),
         cota('alto', [-0.4, 0, 0.1], [-0.4, x + 1, 0.1], `x + 1 = ${x + 1}`, [-1.6, 0.3, 0], 'c-i', 'armado'),
-        cota('fondo', [x + 2.5, 0.05, -x - n], [x + 2.5, 0.05, 0], `x + ${n} = ${x + n}`, [1.7, 0, 0], null, 'armado'),
-        cota('x', [0, 0.05, 0.5], [x, 0.05, 0.5], `x = ${x} dm`, [0, -0.3, 0.9], null, 'suelto')],
+        cota('fondo', [x + 2.5, 0.05, -x - n], [x + 2.5, 0.05, 0], `x + ${n} = ${x + n}`, [1.7, 0.35, 0], null, 'armado'),
+        cota('x', [0, 0.05, 0.5], [x, 0.05, 0.5], `x = ${x} dm`, [0, 0.35, 1.1], null, 'suelto')],
       rotulos: rs,
       alt: `Una caja de ${medidas.join(' × ')} dm partida en ocho bloques. Juntos ocupan ${volumen} dm³.`,
     };
@@ -108,9 +108,9 @@
     return {
       piezas: ps, poli: 'x³', poliQ: `${co(n)}x²`, partes, volumen: partes[0] + partes[1], ancho: [0, xL + x],
       contorno: { min: [xL, 0, -x], tam: [x, x, x] },
-      cotas: [cota('x', [0, 0.05, 0.6], [x, 0.05, 0.6], `x = ${x} dm`, [0, -0.2, 0.9]),
-        cota('fc', [x + 0.4, 0.05, -x], [x + 0.4, 0.05, 0], `${x} dm`, [0.8, 0.2, 0]),
-        cota('fl', [xL + x + 0.4, 0.05, -n], [xL + x + 0.4, 0.05, 0], `${n} dm`, [1.1, 0.1, 0], null, 'armado')],
+      cotas: [cota('x', [0, 0.05, 0.6], [x, 0.05, 0.6], `x = ${x} dm`, [0, 0.35, 1.1]),
+        cota('fc', [x + 0.4, 0.05, -x], [x + 0.4, 0.05, 0], `${x} dm`, [0.9, 0.35, 0], null, 'armado'),
+        cota('fl', [xL + x + 0.4, 0.05, -n], [xL + x + 0.4, 0.05, 0], `${n} dm`, [1.1, 0.35, 0], null, 'armado')],
       rotulos: [rot('p', `P = x³ = ${partes[0]}`, [x / 2, x + 0.9, -x / 2], 'siempre', 'c-o'), rot('q', `Q = ${co(n)}x² = ${partes[1]}`, [xL + x / 2, x + 0.9, -x / 2], 'siempre', 'c-i')],
       alt: `Un cubo de ${x} dm de lado, ${partes[0]} dm³, y ${n} ${n === 1 ? 'losa' : 'losas'} de ${x} × ${x} × 1 dm, ${partes[1]} dm³, junto al contorno de otro cubo igual.`,
     };
@@ -119,7 +119,7 @@
   function escala(x, n) {
     const L = n * x, s = 0.9, g = 1.6, G = 2.6, ps = [], Le = L + (n - 1) * s;      // con las copias separadas s
     const pon = (id, tono, nombre, tam, x0, x1, i, j, k) => ps.push(pieza(id, tono, nombre, tam,
-      [x0 + i * (tam[0] + s), j * (tam[1] + s), -tam[2] - k * (tam[2] + s)], [x1 + i * tam[0], j * tam[1], -tam[2] * (k + 1)]));
+      [x0 + i * (tam[0] + s), j * tam[1], -tam[2] - k * (tam[2] + s)], [x1 + i * tam[0], j * tam[1], -tam[2] * (k + 1)]));
     for (let k = 0; k < n; k++) for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) pon(`c${i}${j}${k}`, 0, 'Cubo', [x, x, x], 0, 0, i, j, k);
     const l0 = Le + G, l1 = L + g, b0 = l0 + Le + G, b1 = l1 + L + g, u0 = b0 + 1 + G, u1 = b1 + 1 + g;
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) pon(`l${i}${j}`, 1, 'Losa', [x, x, 1], l0, l1, i, j, 0);
@@ -128,12 +128,12 @@
     const partes = [cubo(L), L * L, L, 1], volumen = partes.reduce((a, b) => a + b, 0), cx = [cubo(n), n * n, n];
     return {
       piezas: ps, poli: 'x³ + x² + x + 1', lado: L, copias: cx, partes, volumen, ancho: [0, u0 + 1],
-      cotas: [cota('lado', [0, 0.05, 0.6], [L, 0.05, 0.6], n === 1 ? `x = ${x} dm` : `${n} · ${x} = ${L} dm`, [0, -0.3, 1.2], 'c-o', 'armado'),
-        cota('x', [0, 0.05, 0.6], [x, 0.05, 0.6], `x = ${x} dm`, [0, -0.3, 1.2], 'c-o', 'suelto')],
+      cotas: [cota('lado', [0, 0.05, 0.6], [L, 0.05, 0.6], n === 1 ? `x = ${x} dm` : `${n} · ${x} = ${L} dm`, [0, 0.45, 1.6], 'c-o', 'armado'),
+        cota('x', [0, 0.05, 0.6], [x, 0.05, 0.6], `x = ${x} dm`, [0, 0.45, 1.6], 'c-o', 'suelto')],
       rotulos: ['suelto', 'armado'].flatMap(v => {
-        const a = v === 'armado', X = a ? [0, l1, b1, u1] : [0, l0, b0, u0], H = a ? L : Le;
-        return [rot(`${v}c`, `${co(cx[0])}x³`, [X[0] + H / 2, H + 0.9, -H / 2], v), rot(`${v}l`, `${co(cx[1])}x²`, [X[1] + H / 2, H + 0.9, -0.5], v),
-          rot(`${v}b`, `${co(cx[2])}x`, [X[2] + 0.5, 2.1, -0.5], v), rot(`${v}u`, '1', [X[3] + 0.5, 2.1, -0.5], v)];
+        const a = v === 'armado', X = a ? [0, l1, b1, u1] : [0, l0, b0, u0], H = a ? L : Le, eq = (c, q) => `${co(cx[c])}${q} = ${partes[c]}`;
+        return [rot(`${v}c`, eq(0, 'x³'), [X[0] + H / 2, L + 0.9, -H / 2], v), rot(`${v}l`, eq(1, 'x²'), [X[1] + H / 2, L + 0.9, -0.5], v),
+          rot(`${v}b`, eq(2, 'x'), [X[2] + 0.5, 2.1, -0.5], v), rot(`${v}u`, '1', [X[3] + 0.5, 2.1, -0.5], v)];
       }),
       alt: `Un cubo, una losa, una barra y un cubito con ${L} dm en cada medida que lleva x: se arman con ${cx[0]} ${cx[0] === 1 ? 'cubo' : 'cubos'}, ${cx[1]} ${cx[1] === 1 ? 'losa' : 'losas'} y ${cx[2]} ${cx[2] === 1 ? 'barra' : 'barras'} de lado ${x} dm, y 1 cubito. Ocupan ${volumen} dm³.`,
     };

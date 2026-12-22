@@ -28,7 +28,7 @@
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-f': '#6b3dbd' };
   const MADERA = ['#ecd5ae', '#cda671', '#b9906b', '#dcc3a4'], VETA = '#5a4030';
   const OBJ = {
-    piso: '#cfcac3', zona: '#eadfa8', estante: '#7d8894', carton: '#d3bb98', cinta: '#efe6d2', pared: '#e4ddd3', cortina: '#aab4bd', ranura: '#8a959f', fierro: '#5f7ea3', rueda: '#454c55',
+    piso: '#cfcac3', zona: '#eadfa8', estante: '#7d8894', carton: '#d3bb98', cinta: '#efe6d2', pared: '#e4ddd3', cortina: '#aab4bd', ranura: '#8a959f', fierro: '#d8b85a', rueda: '#454c55',
     banco: '#b3aaa0', bancoOsc: '#93877b', acero: '#b4bcc4', mango: '#6e3b3b', cielo: '#cfe3ef', marco: '#f4f1ec', tapete: '#a9b6c2', maceta: '#c98f7c', hoja: '#93ac86',
     arena: '#d9cdb8', ladrillo: '#c98f7c', junta: '#e3d8cc', cono: '#e58a6a', franja: '#f7f3ec',
   };
@@ -63,8 +63,8 @@
       return l.concat(fondo(f));
     }
     if (d.caso === 'producto') return [piso('banco', 1.6), caja('bancoOsc', m, -1.2, (atras + frente) / 2, W + 2, 1.1, frente - atras - 1)].concat(fondo([
-      caja('pared', m, 5.6, z - 0.6, W + 3.2, 12, 0.3), caja('acero', m + 1, 9.6, z - 0.3, 4.6, 1, 0.15), caja('mango', m + 4, 9.6, z - 0.3, 1.4, 1.6, 0.35),
-      caja('mango', m - 3.6, 8.6, z - 0.3, 0.45, 3.4, 0.35), caja('acero', m - 3.6, 10.3, z - 0.25, 2, 0.8, 0.6),
+      caja('pared', m, 5.6, z - 0.6, W + 3.2, 12, 0.3), caja('acero', m + 1.2, 8, z - 0.3, 4.2, 1, 0.15), caja('mango', m + 3.9, 8, z - 0.3, 1.4, 1.6, 0.35),
+      caja('mango', m + 2.2, 4.4, z - 0.3, 0.45, 3, 0.35), caja('acero', m + 2.2, 6, z - 0.25, 2, 0.8, 0.6),
     ]));
     if (d.caso === 'comparar') return [piso('banco', 1.8), caja('tapete', x / 2, -0.02, (-x + 1.6) / 2, x + 1.4, 0.06, x + 2.4), caja('tapete', b - x / 2, -0.02, (-x + 6.4) / 2, x + 1.4, 0.06, x + 7.2)].concat(fondo([
       caja('pared', m, 5.4, z - 0.6, W + 3.6, 11.4, 0.3), caja('cielo', m, 6.6, z - 0.42, 7, 5.4, 0.1), caja('marco', m, 6.6, z - 0.35, 0.25, 5.4, 0.15), caja('marco', m, 9.4, z - 0.35, 7.6, 0.35, 0.25), caja('marco', m, 3.8, z - 0.2, 8, 0.35, 0.7),
