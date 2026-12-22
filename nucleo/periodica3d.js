@@ -169,18 +169,21 @@
       { eje: 'periodo', de: [fp[0], 0.05, frente + 0.1], a: [fp[1], 0.05, frente + 0.1] },
       { eje: 'grupo', de: [der + 0.25, 0.05, fg[0]], a: [der + 0.25, 0.05, fg[1]] },
     ];
-    const at = atomo(sel);
+    const at = atomo(sel), lado = at.centro[0] + (yo.x < at.centro[0] ? 1 : -1) * (at.rOut + 2.9);
     const datos = {
       prop: p, sel, celdas,
       franjas: { periodo: { de: [izq + 0.25, zDe(L.periodo)], a: [der - 0.25, zDe(L.periodo)] }, grupo: { de: [xDe(L.grupo), atras + 0.25], a: [xDe(L.grupo), frente - 0.25] } },
       flechas, escalera: p === 'metal' ? escalera() : [], atomo: at,
       rotulos: {
         valor: { pos: [yo.x, yo.alto + 0.55, yo.z], texto: `${L.s}: ${texto(p, sel)}` },
-        // Los tres rótulos del átomo, en el plano de sus capas (la pieza los inclina con él): debajo, a la izquierda y arriba.
-        z: { pos: [at.centro[0], at.centro[1] - at.rOut - 0.95, at.centro[2]], enAtomo: true, texto: `Z = ${sel}` },
-        periodo: { pos: [at.centro[0] - at.rOut - 1.5, at.centro[1], at.centro[2]], enAtomo: true, texto: `${c.niveles.length} ${c.niveles.length === 1 ? 'capa' : 'capas'}` },
+        // Los tres rótulos del átomo, en el plano de sus capas (la pieza los inclina con él). Ninguno comparte lugar, para
+        // que no se pisen ni en el átomo más chico (22 dic 2026: «1 capa» pisaba a «2 de valencia» en el helio, y «Z»,
+        // debajo del átomo, al valor de la columna marcada): los de valencia, arriba; Z y las capas, uno sobre otro al
+        // costado contrario al del elemento marcado, lejos de su valor.
+        z: { pos: [lado, at.centro[1] + 0.95, at.centro[2]], enAtomo: true, texto: `Z = ${sel}` },
+        periodo: { pos: [lado, at.centro[1] - 0.95, at.centro[2]], enAtomo: true, texto: `${c.niveles.length} ${c.niveles.length === 1 ? 'capa' : 'capas'}` },
         grupo: { pos: [xDe(L.grupo), 0.1, frente + 0.75], texto: `grupo ${L.grupo}` },
-        valencia: { pos: [at.centro[0] + at.rOut * 0.75 + 1.4, at.centro[1] + at.rOut * 0.75 + 0.3, at.centro[2]], enAtomo: true, texto: `${c.valencia} de valencia` },
+        valencia: { pos: [at.centro[0], at.centro[1] + at.rOut + 1.5, at.centro[2]], enAtomo: true, texto: `${c.valencia} de valencia` },
       },
     };
     datos.alt = alt(p, sel);

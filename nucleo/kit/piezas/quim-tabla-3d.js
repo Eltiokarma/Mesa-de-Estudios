@@ -47,7 +47,10 @@
   // flechas, 3:1 o más sobre la peana y sobre cualquier casilla (en oscuro, con algo más de luz propia).
   const MUNDO = {
     claro: { peana: '#ebdfe7', canto: '#4a3a57', ficha: '#fbf6f1', metal: '#b9aec0', semi: '#d9d0dc', nometal: '#fffdfb', noble: '#e9e3ef', tinta: '#3b2a4a', dato: '#5f5170', nube: '#d9cfe3' },
-    oscuro: { peana: '#3a3048', canto: '#1c1526', ficha: '#4a3f5a', metal: '#6f6480', semi: '#5a4f6a', nometal: '#544a63', noble: '#463d55', tinta: '#e9e1f2', dato: '#cbc0d8', nube: '#6b5f80' },
+    // En oscuro (22 dic 2026, «Carácter metálico» contrastaba poco): las cuatro clases se separan más en claridad (antes el
+    // semimetal y el no metal diferían 1,1:1) y ninguna ficha pasa de la claridad que deja a la columna 3:1 sobre ella
+    // (antes, 2,3:1 sobre la ficha de metal). Siguen siendo tonos de la cáscara: ningún color de variable.
+    oscuro: { peana: '#3a3048', canto: '#1c1526', ficha: '#4a3f5a', metal: '#544a66', semi: '#40364f', nometal: '#221b2c', noble: '#30283c', tinta: '#e9e1f2', dato: '#cbc0d8', nube: '#6b5f80' },
   };
 
   // ---------- Respaldo plano: la tabla vista desde arriba, con una barra por casilla ----------
@@ -140,7 +143,7 @@
     vista: () => VISTA,
     clave: () => 'tabla',
     forma,
-    distancia: 36, distMin: 12, distMax: 50,
+    distancia: 33, distMin: 12, distMax: 50,       // 22 dic 2026: de 36 a 33 (más cerca, al girar se cortan las esquinas); a 360 px la tabla ocupaba tres cuartos del ancho del marco
     ambiente: { suelo: false },
     mover(T, grupo, d, e, h) {
       const piv = grupo.children.find(o => o.userData && o.userData.tabla);
@@ -180,7 +183,8 @@
       // Columnas: una caja de alto 1 que se escala al alto de cada una; crecen en ola al armar.
       // El pie de cada columna, un poco más oscuro que la punta (colores por vértice): se lee el volumen y la altura.
       const caja = new T.BoxGeometry(S * 0.56, 1, S * 0.56), pos = caja.attributes.position, vc = [];
-      for (let i = 0; i < pos.count; i++) { const k = pos.getY(i) > 0 ? 1 : 0.62; vc.push(k, k, k); }
+      const pie = osc ? 0.74 : 0.62;                 // en oscuro, el pie menos apagado: el cuerpo de la columna no se funde con la ficha
+      for (let i = 0; i < pos.count; i++) { const k = pos.getY(i) > 0 ? 1 : pie; vc.push(k, k, k); }
       caja.setAttribute('color', new T.Float32BufferAttribute(vc, 3));
       const columnas = new T.InstancedMesh(caja, h.material('#ffffff', { vertexColors: true, shininess: 40, emissive: new T.Color(M.dato).multiplyScalar(osc ? 0.56 : 0.38) }), n);
       u.dato = new T.Color(M.dato); u.datoVivo = new T.Color(h.varCss('--ink', M.tinta));
