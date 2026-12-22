@@ -411,7 +411,7 @@ function vCurso(id) {
     <span class="barra" aria-hidden="true"><i style="width:${pc}%"></i></span>
     <div class="chips"><button class="chip${todas ? '' : ' on'}" data-todas="0">${esc(UNI_CORTA[est.uni] || 'Mi universidad')}</button><button class="chip${todas ? ' on' : ''}" data-todas="1">Todos los temas</button></div></header>
     ${sigue}
-    ${c.unidades.some(u => u.camino) ? puertaCamino(c.id, 'Casos mezclados de los temas que ya practicaste') : ''}
+    ${c.unidades.some(u => u.camino) ? puertaCamino(c.id, c.unidades.some(u => Object.values((est.camino || {})[u.id] || {}).some(f => f && f.mirada)) ? 'Casos mezclados de los temas que ya practicaste' : 'Practica qué ver primero. Empieza por el primer tema') : ''}
     <p class="mapa-guia">Cada rama va <b>de lo básico a lo complejo</b>: un tema se apoya en el que tiene arriba, unido por la línea. Un tema con candado <b>se abre</b> cuando estudias el de arriba o apruebas su prueba del tema. Lo que viene de otro curso es un consejo: no cierra nada.</p>
     <div class="mapa" style="${Ilus.tinte(c.id)}">${ramas}</div>
     ${PC || lec ? `<div class="pruebas-curso">${PC ? PC.tarjeta(ctxPrueba(), c.id) : ''}${lec ? tarjetaLectura(lec, c) : ''}</div>` : ''}`;
@@ -1426,7 +1426,7 @@ function render() {
   }
   if (ruta === 'camino') {
     $nav.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.ruta === 'cursos'));
-    return cuandoListo(modulo('camino'), () => CaminoVista.vista({ $app, cat, est, esc, guardar, registrar, marcarDia, script }, decodeURIComponent(arg || '')));
+    return cuandoListo(modulo('camino'), () => CaminoVista.vista({ $app, cat, est, esc, guardar, registrar, marcarDia, script, abierta: id => { const c = cursoDeUnidad(id); return !c || estadoUnidad(c, id).abierta; } }, decodeURIComponent(arg || '')));
   }
   if (ruta === 'lectura') {
     return cuandoListo(modulo('lectura'), () => LecturaVista.vista({ $app, cat, est, esc, guardar, registrar, marcarDia }, decodeURIComponent(arg || ''), decodeURIComponent(location.hash.split('/')[3] || '')));

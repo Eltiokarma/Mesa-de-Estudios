@@ -1465,8 +1465,9 @@ body[data-ruta="camino"] .ex-puntos{margin-top:16px}
 .ec-marca:has(>.ec-raiz){display:inline-block}
 .ec-marca.on{background:color-mix(in srgb,var(--c-h) 20%,transparent);box-shadow:0 0 0 2px var(--c-h)}
 .cm .alt:not(.mal).elegida{border-color:var(--c-h)}
-.cm .alt:not(.mal).elegida .letra{background:var(--c-h);border-color:var(--c-h);color:#fff}
-.cm .alts #cm-ok{margin:0 0 6px;scroll-margin-bottom:120px}.cm #cm-ok:disabled{display:none}
+.cm .alt:not(.mal).elegida .letra{background:var(--c-h);border-color:var(--c-h);color:var(--bg)}
+.cm .alts #cm-ok{margin:0 0 6px;scroll-margin-bottom:120px}.cm .alts #cm-ok,.cm .alts .cm-porque{grid-column:1/-1}
+.cm [tabindex="-1"]:focus{outline:none}.cm #cm-ok:disabled{display:none}
 .cm-paso-dice{display:flex;gap:10px;align-items:baseline;margin:8px 0}
 .cm-n{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:inline-grid;place-items:center;font-size:13px;font-weight:700}
 .cm-paso-dice.ok .cm-n{background:var(--ok);border-color:var(--ok);color:#fff}

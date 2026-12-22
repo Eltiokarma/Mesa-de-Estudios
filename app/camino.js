@@ -10,14 +10,25 @@
 const cargadas = {};
 const letra = k => 'ABCD'[k];
 const suave = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+// Cada repintado borra el botón que tenía el foco. Se lleva a lo nuevo (sin mover la página) para que el teclado siga
+// desde ahí y el lector de pantalla lo lea.
+const enfocar = e => { if (!e) return; if (!e.matches('button, a')) e.tabIndex = -1; e.focus({ preventScroll: true }); };
+// Trae un elemento a la vista entre el dibujo fijo de arriba y la barra de abajo: sin el margen, «a la vista» incluye
+// quedar debajo del dibujo (pasa en pantallas bajas, de 568 px).
+const aLaVista = e => { const l = document.querySelector('.cm-lienzo'); e.style.scrollMarginTop = `${(l ? l.offsetHeight : 0) + 20}px`; e.scrollIntoView({ behavior: suave(), block: 'nearest' }); };
+const FRENO = 600; // ms entre un paso del «Mira» y el siguiente: tres toques seguidos no lo pasan sin mirar
 
 async function vista(ctx, arg) {
-  const { $app, cat, est, esc, guardar, registrar, marcarDia, script } = ctx;
+  const { $app, cat, est, esc, guardar, registrar, marcarDia, script } = ctx, abierta = ctx.abierta || (() => true);
   const K = window.Camino, Ec = window.Ecuacion;
   const [idCurso, slug] = arg.split('.');
   const c = cat.cursos.find(x => x.id === idCurso);
-  const unidades = c ? c.unidades.filter(u => u.camino && (!slug || u.id === arg)) : [];
-  if (!unidades.length) { location.hash = '#/cursos'; return; }
+  // Sin camino: se reemplaza la entrada del historial, para que «atrás» no vuelva a caer aquí. Un tema con candado
+  // no se abre escribiendo la dirección: va a su página, que dice qué lo abre; la mezcla solo usa temas abiertos.
+  const conCamino = c ? c.unidades.filter(u => u.camino && (!slug || u.id === arg)) : [];
+  if (!conCamino.length) { location.replace('#/cursos'); return; }
+  const unidades = conCamino.filter(u => abierta(u.id));
+  if (!unidades.length) { location.replace(slug ? `#/unidad/${arg}` : `#/curso/${idCurso}`); return; }
   const nombreU = id => (c.unidades.find(u => u.id === id) || {}).nombre || '';
   const volver = slug ? `#/unidad/${esc(arg)}/ejercicios` : `#/curso/${esc(idCurso)}`;
   const cab = `<a class="volver" href="${volver}" aria-label="Volver">‹</a><p class="sub">${esc(slug ? `${c.nombre} · ${nombreU(arg)}` : c.nombre)}</p><h1>Ver el camino</h1>`;
@@ -41,7 +52,10 @@ async function vista(ctx, arg) {
 
   // Un caso de la familia que no haya salido en esta sesión.
   const nuevoCaso = it => { let k; for (let n = 0; n < 12; n++) { k = K.armar(it.fam, `${est.alumno}-${est.caminoN}-${serie++}`); if (!claves.has(it.fam.id + k.clave)) break; } claves.add(it.fam.id + k.clave); return k; };
-  const puntos = () => `<div class="ex-puntos" aria-hidden="true">${items.map((_, k) => `<span class="${k === i ? 'aqui' : ''}${k < i ? ' resp' : ''}"></span>`).join('')}</div>`;
+  // El total es el de la sesión (ocho). Una idea que vuelve tras fallar va aparte, como «Otra vez», y no lo mueve.
+  const propios = () => items.filter(x => !x.vuelve), numero = it => propios().indexOf(it) + 1;
+  const puntos = () => { const n = items.slice(0, i + 1).filter(x => !x.vuelve).length, v = items[i].vuelve;
+    return `<div class="ex-puntos" aria-hidden="true">${propios().map((_, k) => `<span class="${k === n - 1 && !v ? 'aqui' : ''}${k < n - (v ? 0 : 1) ? ' resp' : ''}"></span>`).join('')}</div>`; };
   const opcion = o => (o.ec ? `<span class="cm-op-ec">${K.expr(o.ec)}</span>` : `<span>${esc(o.texto)}</span>`);
   const dicho = (p, o) => `<span class="cm-que">${esc(p.pregunta)}</span>${opcion(o)}`;
   const regla = fam => (fam.regla ? `<p class="cm-regla">${K.expr(fam.regla)}</p>` : '');
@@ -67,17 +81,19 @@ async function vista(ctx, arg) {
       $('#cm-paso').textContent = fin ? 'Volver a ver' : paso ? 'Siguiente paso' : geo ? 'Ver el primer paso' : 'Ver qué trozo mirar';
       $('#cm-paso').className = `btn ${fin ? 'borde' : 'morado'}`; if (fin) vio = true; $('#cm-listo').hidden = !vio;
     };
-    $('#cm-paso').onclick = () => { paso = paso === k.pasos.length ? 0 : paso + 1; pintar(); };
+    let tPaso = 0;
+    $('#cm-paso').onclick = () => { const fin = paso === k.pasos.length; if (!fin && paso && Date.now() - tPaso < FRENO) return; tPaso = Date.now(); paso = fin ? 0 : paso + 1; pintar(); };
     $('#cm-otra').onclick = () => { k = nuevoCaso(it); paso = 0; pintar(); };
-    $('#cm-listo').onclick = () => { K.ficha(est, it.unidad, it.fam.id).mirada = true; guardar(); caso(it); };
-    pintar(); window.scrollTo(0, 0);
+    $('#cm-listo').onclick = () => { K.ficha(est, it.unidad, it.fam.id).mirada = true; guardar(); caso(it, true); };
+    pintar(); window.scrollTo(0, 0); enfocar($('.cm-nombre'));
   }
 
   // ---- Un caso: las decisiones una por una ----
-  function caso(it) {
+  // trasMira: el caso que sigue pegado al «Mira» de su familia (no suma a la racha: nucleo/camino.js, anotar).
+  function caso(it, trasMira = false) {
     const k = nuevoCaso(it), rapido = K.dominada(K.leer(est, it.unidad, it.fam.id)) && k.pasos.length > 1;
     const total = rapido ? 1 : k.pasos.length, tCaso = Date.now(), fallos = [];
-    $app.innerHTML = `${cab}${puntos()}<article class="card practica cm"><div class="etq-p">Caso ${i + 1} de ${items.length}${rapido ? ' · solo la primera decisión' : ''}</div>
+    $app.innerHTML = `${cab}${puntos()}<article class="card practica cm"><div class="etq-p">${it.vuelve ? 'Otra vez' : `Caso ${numero(it)} de ${propios().length}`}${rapido ? ' · solo la primera decisión' : ''}</div>
       <p class="enun">${esc(k.pide)}</p><div id="cm-lienzo" class="cm-lienzo"></div><div id="cm-hechos"></div><div id="cm-pregunta"></div><div id="cm-fin" role="status"></div></article>`;
     const $ = s => $app.querySelector(s);
     const pintar = (hechos, prueba) => { $('#cm-lienzo').innerHTML = K.lienzo(k, hechos, prueba);
@@ -97,36 +113,45 @@ async function vista(ctx, arg) {
           if (!nose && malas.size < p.opciones.length - 2) { // una oportunidad más, con el porqué delante
             const j = p.opciones.indexOf(o); malas.add(j); const b = $(`.alt[data-j="${j}"]`); b.disabled = true; b.classList.remove('elegida'); b.classList.add('mal');
             b.insertAdjacentHTML('afterend', `<p class="cm-porque" role="status">${esc(o.porque)}</p>`); elegida = null; if ($('#cm-ok')) $('#cm-ok').disabled = true;
-            b.nextElementSibling.scrollIntoView({ behavior: suave(), block: 'nearest' }); return;
+            pintar(paso); // el trazo rechazado sale del dibujo
+            aLaVista(b.nextElementSibling); enfocar(b.nextElementSibling); return;
           }
         }
-        const bien = p.opciones.find(x => x.bien), porque = !nose && !o.bien ? o.porque : '';
-        $('#cm-hechos').insertAdjacentHTML('beforeend', `${porque ? `<p class="cm-porque">${esc(porque)}</p>` : ''}<p class="cm-paso-dice${o === bien ? ' ok' : ''}"><span class="cm-n">${o === bien ? '✓' : paso + 1}</span><span>${dicho(p, bien)}</span></p>`);
+        // El ✓ verde es solo para el paso que salió a la primera; con un tropiezo antes, queda su número.
+        const bien = p.opciones.find(x => x.bien), porque = !nose && !o.bien ? o.porque : '', deUna = o === bien && !malas.size;
+        $('#cm-hechos').insertAdjacentHTML('beforeend', `${porque ? `<p class="cm-porque">${esc(porque)}</p>` : ''}<p class="cm-paso-dice${deUna ? ' ok' : ''}"><span class="cm-n">${deUna ? '✓' : paso + 1}</span><span>${dicho(p, bien)}</span></p>`);
         paso++; if (paso < total) preguntar(); else terminar();
       };
       $app.querySelectorAll('#cm-pregunta .alt').forEach(b => b.onclick = () => {
         if (b.disabled || Date.now() - tP < 350) return;
         if (b.dataset.nose) return resolver({}, true);
         const o = p.opciones[+b.dataset.j]; if (!conVista) return resolver(o, false);
-        elegida = o; pintar(paso, o); b.after($('#cm-ok')); $('#cm-ok').disabled = false;
+        elegida = o; pintar(paso, o);
+        // En una columna (celular) el botón va pegado a la opción elegida; en dos (computadora), debajo de todas, para
+        // que ninguna opción cambie de sitio bajo el puntero.
+        const ops = [...$app.querySelectorAll('#cm-pregunta .alt[data-j]')], dos = getComputedStyle(b.parentElement).gridTemplateColumns.split(' ').length > 1;
+        (dos ? ops[ops.length - 1] : b).after($('#cm-ok')); $('#cm-ok').disabled = false;
+        aLaVista($('#cm-ok')); // si no, en el celular queda bajo la barra de abajo
         $app.querySelectorAll('#cm-pregunta .alt[data-j]').forEach(x => { x.classList.toggle('elegida', x === b); x.setAttribute('aria-pressed', String(x === b)); });
       });
       if ($('#cm-ok')) $('#cm-ok').onclick = () => { if (elegida) resolver(elegida, false); };
+      enfocar($(paso ? '#cm-pregunta .preg' : '.cm .enun'));
     }
     function terminar() {
       const limpio = !fallos.length; if (limpio) limpios++;
-      const f = K.anotar(est, it.unidad, it.fam.id, limpio, hoy), ultimo = i === items.length - 1;
-      if (!limpio) { falladas.set(it.fam.id, it.fam); // vuelve en esta misma sesión, dos casos después
-        const ya = items.filter(x => x.vuelve).length; if (ya < 3 && !it.vuelve) items.splice(Math.min(i + 3, items.length), 0, { ...it, mira: false, vuelve: true }); }
+      const f = K.anotar(est, it.unidad, it.fam.id, limpio, hoy, !trasMira);
+      if (!limpio) { falladas.set(it.fam.id, it.fam); // vuelve en esta misma sesión, dos casos después y sin quedar pegada a sí misma
+        const ya = items.filter(x => x.vuelve).length; if (ya < 3 && !it.vuelve) items.splice(K.lugarDeVuelta(items, i, it.fam.id), 0, { ...it, mira: false, vuelve: true }); }
+      const ultimo = i === items.length - 1;
       guardar(); marcarDia();
       registrar({ tipo: 'camino-item', curso: idCurso, unidad: it.unidad, familia: it.fam.id, problema: k.clave, correcta: limpio, rapido, fallos: fallos.map(x => `${x.paso + 1}:${x.opcion || 'no lo ve'}`).join(' | '), ms: Date.now() - tCaso });
       pintar(k.pasos.length); $('#cm-pregunta').innerHTML = '';
       if (rapido) $('#cm-hechos').insertAdjacentHTML('beforeend', k.pasos.slice(1).map((p, j) => `<p class="cm-paso-dice"><span class="cm-n">${j + 2}</span><span>${dicho(p, p.opciones.find(o => o.bien))}</span></p>`).join(''));
       $('#cm-fin').innerHTML = `${cierre(k)}${limpio ? '' : senal(it.fam)}
-        <p class="sub">${limpio ? (K.dominada(f) ? `«${esc(it.fam.nombre)}»: ya la ves sola.` : `Viste el camino de «${esc(it.fam.nombre)}» sin fallar.`) : 'Te va a salir otro parecido en un momento.'}</p>
-        <button type="button" class="btn morado ancho" id="cm-sig">${ultimo && limpio ? 'Terminar' : 'Siguiente'}</button>`;
+        <p class="sub">${limpio ? (K.dominada(f) ? `«${esc(it.fam.nombre)}»: ya la ves sola.` : `Viste el camino de «${esc(it.fam.nombre)}» sin fallar.`) : items.slice(i + 1).some(x => x.fam.id === it.fam.id) ? 'Te va a salir otro parecido en un momento.' : 'Te va a salir otro parecido la próxima vez.'}</p>
+        <button type="button" class="btn morado ancho" id="cm-sig">${ultimo ? 'Terminar' : 'Siguiente'}</button>`;
       $('#cm-sig').onclick = () => { i++; seguir(); };
-      $('#cm-lienzo').scrollIntoView({ behavior: suave(), block: 'nearest' });
+      $('#cm-lienzo').scrollIntoView({ behavior: suave(), block: 'nearest' }); enfocar($('#cm-sig'));
     }
     preguntar(); window.scrollTo(0, 0);
   }
@@ -141,7 +166,7 @@ async function vista(ctx, arg) {
       ${falladas.size ? `<h2>Para mirar otra vez</h2>${[...falladas.values()].map(f => `<div class="card cm-otra-vez"><b>${esc(f.nombre)}</b>${senal(f)}</div>`).join('')}` : ''}
       <h2>Tus ideas</h2><ul class="card cm-lista">${filas}</ul>
       <div class="acciones-prueba"><button type="button" class="btn morado" id="cm-mas">Otros ocho casos</button><a class="btn borde" href="${volver}">Volver</a></div>`;
-    $app.querySelector('#cm-mas').onclick = () => vista(ctx, arg); window.scrollTo(0, 0);
+    $app.querySelector('#cm-mas').onclick = () => vista(ctx, arg); window.scrollTo(0, 0); enfocar($app.querySelector('.cm-nota'));
   }
   seguir();
 }
