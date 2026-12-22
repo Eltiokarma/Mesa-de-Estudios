@@ -20,10 +20,10 @@
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c' }, TINTA = '#2d2340';
   // a: la cara buena; b: el revés; canto: el grosor; otra: las piezas vecinas; piso: el fondo del hueco.
   const PIEL = {
-    vidrio: { a: '#e9c46a', b: '#e9c46a', canto: '#d3ad55', otra: '#8fbcd6', piso: '#fbfaf5', linea: '#a7b2bd', opaco: 0.62, vista: { giro: -30, inclinacion: 8 }, distancia: 9.4 },
-    mayolica: { a: '#f7f5ef', b: '#c98a68', canto: '#c98a68', otra: '#dfe5e6', piso: '#d8d3ca', linea: '#8f8a84', vista: { giro: -24, inclinacion: 46 }, distancia: 9 },
-    techo: { a: '#b5695a', b: '#e2cfae', canto: '#d3bd97', otra: '#b5695a', piso: '#fbf8f0', linea: '#a9a49c', vista: { giro: -32, inclinacion: 20 }, distancia: 9.8 },
-    tela: { a: '#e9b9c0', b: '#f6eeea', canto: '#eadcd8', otra: '#b9c6de', piso: '#fbf8f0', linea: '#a9a49c', vista: { giro: 24, inclinacion: 48 }, distancia: 9.2 },
+    vidrio: { a: '#e9c46a', b: '#e9c46a', canto: '#d3ad55', otra: '#8fbcd6', piso: '#fbfaf5', linea: '#a7b2bd', opaco: 0.62, vista: { giro: -28, inclinacion: 8 }, distancia: 8.8 },
+    mayolica: { a: '#f7f5ef', b: '#c98a68', canto: '#c98a68', otra: '#a9bdd6', piso: '#d8d3ca', linea: '#8f8a84', vista: { giro: -20, inclinacion: 50 }, distancia: 8.9 },
+    techo: { a: '#b5695a', b: '#e2cfae', canto: '#d3bd97', otra: '#b5695a', piso: '#fbf8f0', linea: '#a9a49c', vista: { giro: -50, inclinacion: 24 }, distancia: 9.9 },
+    tela: { a: '#e9b9c0', b: '#f6eeea', canto: '#eadcd8', otra: '#f0dcae', piso: '#fbf8f0', linea: '#a9a49c', vista: { giro: -18, inclinacion: 48 }, distancia: 8.5 },
   };
   const LUGAR = { vidrio: 'Un vitral en su atril, al que le falta un vidrio', mayolica: 'Un piso de mayólica al que le falta una pieza', techo: 'El techo de una maqueta al que le falta media cara', tela: 'Una colcha de retazos a la que le falta uno' };
   const piel = d => PIEL[d.escena] || PIEL.vidrio;
@@ -40,7 +40,8 @@
     const V = d.pieza.vertices, C = [0, 1, 2].map(i => (V[0][i] + V[1][i] + V[2][i]) / 3), H = d.marcos.hueco, out = [];
     [[0, 1, 'c-o'], [0, 2, 'c-i'], [1, 2, null]].forEach(([i, j, color], q) => {
       const m = [0, 1, 2].map(e => (V[i][e] + V[j][e]) / 2), l = Math.hypot(...m.map((x, e) => x - C[e])) || 1;
-      out.push({ en: aMundo(H, m.map((x, e) => x + (x - C[e]) / l * 0.3)), texto: medida(d.lados[q]), color });
+      const p = m.map((x, e) => x + (x - C[e]) / l * 0.3);
+      out.push({ en: aMundo(H, [p[0], p[1], Math.max(p[2], d.grosor + 0.14)]), texto: medida(d.lados[q]), color });
     });
     const G = d.gemela;
     [[1, 0, 2], [2, 0, 1]].forEach(([p, a, b], q) => {
@@ -79,7 +80,7 @@
     const cuad = d.cuadricula.map(([a, b]) => lin(aMundo(H3, a), aMundo(H3, b), P.linea, 0.7)).join('');
     const rot = rotulos(d).map(r => { const [x, y] = p2(r.en); return { r, x: Math.max(30, Math.min(W - 30, x)), y: Math.max(14, Math.min(H - 8, y)), w: r.texto.length * 7.5, h: 14 }; }), ys = separar(rot);
     const textos = rot.map((q, i) => `<text x="${n1(q.x)}" y="${n1(ys[i])}" text-anchor="middle" font-size="13" font-weight="700" fill="${q.r.color ? `var(--${q.r.color}, ${VAR[q.r.color]})` : 'currentColor'}">${esc(q.r.texto)}</text>`).join('');
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(alt(d))} Vista plana." class="kit-svg" font-family="inherit">${vecinas}${pol(hueco, P.piso)}${cuad}${pol(gem, P.a)}${bordes(gem, 3)}${pol(sue, d.pieza.cara === 'abajo' ? P.b : P.a, 0.85)}${bordes(sue, 3.5)}${textos}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(alt(d))} Vista plana." class="kit-svg" font-family="inherit">${vecinas}${pol(hueco, P.piso)}${cuad}${pol(gem, P.a)}${pol(sue, d.pieza.cara === 'abajo' ? P.b : P.a, 0.85)}${bordes(sue, 3.5)}${textos}</svg>`;
   }
 
   // ---------- En vivo ----------
@@ -131,13 +132,13 @@
       const H = plano(d.marcos.hueco), G = d.escena === 'techo' ? plano(d.marcos.gemela) : H;
 
       // El fondo del hueco, con sus cuadraditos de 1 cm.
-      lamina(H, [d.hueco], 0.004, P.piso);
+      const fondo = lamina(H, [d.hueco], 0.004, P.piso);
       const pts = []; d.cuadricula.forEach(([a, b]) => pts.push(...a, 0.009, ...b, 0.009));
       const gq = new T.BufferGeometry(); gq.setAttribute('position', new T.Float32BufferAttribute(pts, 3));
       H.add(new T.LineSegments(gq, new T.LineBasicMaterial({ color: new T.Color(P.linea) })));
       const orilla = bordes(H, d.hueco, t, 0.03);
       // La gemela, ya puesta, con los arcos de sus dos ángulos agudos.
-      tableta(G, d.gemela, t / 2, false); bordes(G, d.gemela, t, 0.035);
+      tableta(G, d.gemela, t / 2, false); 
       [[1, 0, 2], [2, 0, 1]].forEach(([p, a, b], q) => {
         const g = d.gemela, ang = r => Math.atan2(g[r][1] - g[p][1], g[r][0] - g[p][0]); let a0 = ang(a), dif = ang(b) - a0;
         while (dif > Math.PI) dif -= 2 * Math.PI; while (dif < -Math.PI) dif += 2 * Math.PI; if (dif < 0) { a0 += dif; dif = -dif; }
@@ -146,21 +147,19 @@
 
       // El lugar.
       const esq = [-1, 1].map(s => encoge([[s * m, M], [0, M], [s * m, 0]], 0.985)), marco = (a, b) => [caja(-m - b, -b, m + b, -a), caja(-m - b, M + a, m + b, M + b), caja(-m - b, -a, -m - a, M + a), caja(m + a, -a, m + b, M + a)];
-      const cosa = (cm, x, y, hacer) => { const r = cm * d.cm / 2; if (r <= 0.62) hacer(x + r, y, r); };          // un objeto de tamaño real, si cabe
       if (d.escena === 'tela') {
-        cubo(H, 0, M / 2, -0.24, 2 * m + 2.2, M + 1.9, 0.2, '#cfae85');
-        cubo(H, 0, M / 2, -0.07, 2 * m + 1.0, M + 1.0, 0.13, '#f1ece4');
+        cubo(H, 0, M / 2, -0.24, 2 * m + 1.5, M + 1.3, 0.2, '#cfae85');
+        cubo(H, 0, M / 2, -0.07, 2 * m + 0.92, M + 0.92, 0.13, '#f1ece4');
         losa(H, esq, 0, t, P.otra); losa(H, marco(0.02, 0.4), 0, t, '#8795b5');
         const punt = []; for (let x = -m; x < m; x += 0.2) punt.push(caja(x, -0.22, x + 0.11, -0.19), caja(x, M + 0.19, x + 0.11, M + 0.22)); for (let y = 0; y < M; y += 0.2) punt.push(caja(-m - 0.22, y, -m - 0.19, y + 0.11), caja(m + 0.19, y, m + 0.22, y + 0.11));
         lamina(H, punt, t + 0.006, '#f6f1e8');
-        cosa(1.2, -m - 0.95, -0.72, (x, y, r) => { for (const dx of [0, 2.4]) { const b = new T.Mesh(new T.CylinderGeometry(r, r, 0.07, h.SEG), h.material('#f4ead6')); b.rotation.x = Math.PI / 2; b.position.set(x + dx * r, y, -0.1); H.add(b); lamina(H, [[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([i, j]) => redondo(x + dx * r + i * r * 0.3, y + j * r * 0.3, r * 0.13, 10)), -0.06, '#6b5747'); } });
       } else if (d.escena === 'mayolica') {
-        cubo(H, 0, M / 2, -0.14, 2 * m + 2.4, M + 2.0, 0.26, '#a9a39b');
+        cubo(H, 0, M / 2, -0.14, 2 * m + 1.6, M + 1.6, 0.26, '#a9a39b');
         losa(H, esq, 0, t, P.otra);
-        const w = 0.8, g = 0.05, fila = []; for (const y of [-w - g, M + g]) { const n = Math.max(2, Math.round((2 * m + 2 * w) / 1.1)), a = (2 * m + 2 * w + 2 * g) / n; for (let i = 0; i < n; i++) fila.push(caja(-m - w - g + i * a + (i ? g / 2 : 0), y, -m - w - g + (i + 1) * a - g / 2, y + w)); }
+        const w = 0.62, g = 0.05, fila = []; for (const y of [-w - g, M + g]) { const n = Math.max(2, Math.round((2 * m + 2 * w) / 1.1)), a = (2 * m + 2 * w + 2 * g) / n; for (let i = 0; i < n; i++) fila.push(caja(-m - w - g + i * a + (i ? g / 2 : 0), y, -m - w - g + (i + 1) * a - g / 2, y + w)); }
         for (const x of [-m - w - g, m + g]) for (const i of [0, 1]) fila.push(caja(x, i * M / 2 + (i ? g / 2 : 0), x + w, (i + 1) * M / 2 - (i ? 0 : g / 2)));
         losa(H, fila, 0, t, '#f1ede4');
-        lamina(H, fila.map(q => { const cx = (q[0][0] + q[2][0]) / 2, cy = (q[0][1] + q[2][1]) / 2, r = 0.2; return [[cx - r, cy], [cx, cy - r], [cx + r, cy], [cx, cy + r]]; }), t + 0.005, '#9db4cf');
+        lamina(H, fila.map(q => { const cx = (q[0][0] + q[2][0]) / 2, cy = (q[0][1] + q[2][1]) / 2, r = 0.16; return [[cx - r, cy], [cx, cy - r], [cx + r, cy], [cx, cy + r]]; }), t + 0.005, '#9db4cf');
       } else if (d.escena === 'vidrio') {
         losa(H, [caja(-m - 0.3, -0.3, m + 0.3, M + 0.3)], -0.1, 0.1, '#fdfcf8');
         losa(H, esq, 0, t, P.otra, { transparent: true, opacity: 0.7, depthWrite: false }).renderOrder = 3;
@@ -186,17 +185,20 @@
       // La pieza suelta: afuera gira en el plano; adentro se voltea sobre su eje, paralelo al cateto mayor.
       const fuera = new T.Group(), dentro = new T.Group(); fuera.add(dentro); H.add(fuera);
       const R = d.pieza.rel.map(p => [p[0], p[1]]);
-      tableta(dentro, R, 0, true); bordes(dentro, R, 0, 0.062);
-      const eje = h.barra(V3([0, -M / 3 - 0.45, 0]), V3([0, 2 * M / 3 + 0.1, 0]), 0.018, '#716579'); dentro.add(eje);
+      tableta(dentro, R, 0, true); bordes(dentro, R, 0, 0.055);
+      const eje = h.barra(V3([0, -M / 3 - 0.45, 0]), V3([0, 2 * M / 3 + 0.1, 0]), 0.024, '#716579'); dentro.add(eje);
       const rs = rotulos(d).map(r => ({ pos: V3(r.en), el: h.etiqueta(V3(r.en), r.texto, r.color ? { color: r.color } : {}) }));
-      orilla[0].frustumCulled = false; const guia = eje; guia.frustumCulled = false;
+      const guia = fondo; guia.frustumCulled = false;
+      const nH = V3(d.marcos.hueco.n), oH = V3(d.marcos.hueco.o);
+      const deFrente = cam => grupo.localToWorld(oH.clone().add(nH)).sub(grupo.localToWorld(oH.clone())).dot(cam.position.clone().sub(grupo.localToWorld(oH.clone()))) > 0;
       guia.onBeforeRender = (r, es, camara) => {
         const W = r.domElement.clientWidth, A = r.domElement.clientHeight; if (!W || !A) return;
         const nd = [], cs = rs.map((q, i) => { const w = q.el.offsetWidth, a = q.el.offsetHeight, v = nd[i] = grupo.localToWorld(q.pos.clone()).project(camara);
           return { x: Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, (v.x + 1) / 2 * W)), y: Math.max(a / 2 + 2, Math.min(A - a / 2 - 2, (1 - v.y) / 2 * A)), w, h: a }; });
         separar(cs).forEach((y, i) => {
           if (Math.abs(y - cs[i].y) < 0.5) { h.moverEtiqueta(rs[i].el, rs[i].pos); return; }
-          nd[i].y = 1 - 2 * y / A; h.moverEtiqueta(rs[i].el, grupo.worldToLocal(nd[i].unproject(camara)));
+          nd[i].y = 1 - 2 * y / A; if (deFrente(camara)) nd[i].z = 0.9;   // corrido: por delante de la figura
+          h.moverEtiqueta(rs[i].el, grupo.worldToLocal(nd[i].unproject(camara)));
         });
       };
       grupo.userData.vivos = { fuera, dentro, orilla, rs, eje };
@@ -207,7 +209,7 @@
     mover(T, grupo, d) {
       const q = grupo.userData.vivos; if (!q) return false;
       q.fuera.position.set(...d.pieza.centro); q.fuera.rotation.z = d.giro * Math.PI / 180; q.dentro.rotation.y = d.volteo * Math.PI / 180;
-      q.orilla.forEach(o => { o.visible = !d.pieza.calza; });
+      q.orilla.forEach(o => { o.visible = !d.pieza.calza; }); q.eje.visible = !d.pieza.calza;
       rotulos(d).forEach((r, i) => q.rs[i].pos.set(...r.en));
       return true;
     },

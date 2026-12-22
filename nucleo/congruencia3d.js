@@ -15,7 +15,7 @@
   else root.Congruencia3D = api;
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const RAD = Math.PI / 180, T = 0.1;                      // T: grosor de las piezas en el dibujo
+  const RAD = Math.PI / 180, T = 0.1, AIRE = 0.35;         // grosor de las piezas y cuánto se sostiene la suelta sobre las demás
   // razon: cateto menor, cateto mayor e hipotenusa con k = 1 cm; M: el cateto mayor en el dibujo.
   const TIPOS = {
     '37-53': { escena: 'vidrio', razon: [3, 4, 5], angulos: [53, 37], M: 2.9, s: 1 },
@@ -33,12 +33,12 @@
   function marcos(tipo) {
     const t = tipoDe(tipo), { m, M } = catetos(tipo);
     if (t.escena === 'techo') {
-      const H = altoTecho(), y = -0.35;
+      const H = altoTecho(), y = -0.6;
       return { gemela: { o: [0, y, m], u: [1, 0, 0], v: [0, H / M, -m / M], n: [0, m / M, H / M] },
         hueco: { o: [m, y, 0], u: [0, 0, -1], v: [-m / M, H / M, 0], n: [H / M, m / M, 0] } };
     }
     const a = t.escena === 'vidrio' ? INCLINA * RAD : 0, v = [0, Math.sin(a), -Math.cos(a)], n = [0, Math.cos(a), Math.sin(a)];
-    const f = { o: v.map(x => -x * M / 2), u: [1, 0, 0], v, n };
+    const f = { o: v.map((x, i) => -x * M / 2 - (i === 1 && !a ? 0.4 : 0)), u: [1, 0, 0], v, n };
     return { gemela: f, hueco: f };
   }
   const aMundo = (f, p) => [0, 1, 2].map(i => f.o[i] + f.u[i] * p[0] + f.v[i] * p[1] + f.n[i] * (p[2] || 0));
@@ -59,8 +59,8 @@
     // Calza si, echada, cada punta cae sobre una punta distinta del hueco.
     const cae = mov.map(p => hueco.findIndex(q => Math.hypot(p[0] + h[0] - q[0], p[1] + h[1] - q[1]) < 1e-6));
     const calza = plana && cae.every(i => i >= 0) && new Set(cae).size === 3;
-    // Si calza, entra en el hueco; si no, queda encima de las piezas vecinas, y al voltearla se apoya en su punto más bajo.
-    const n = calza ? T / 2 : T + 0.02 + Math.abs(Math.cos(volteo * RAD)) * T / 2 - Math.min(...mov.map(p => p[2]));
+    // Si calza, entra en el hueco; si no, se sostiene un poco por encima de las demás, para ver las dos a la vez.
+    const n = calza ? T / 2 : T + AIRE + Math.abs(Math.cos(volteo * RAD)) * T / 2 - Math.min(...mov.map(p => p[2]));
     return { rel, centro: [h[0], h[1], n], vertices: mov.map(p => [p[0] + h[0], p[1] + h[1], p[2] + n]), calza, cae,
       cara: volteo < 90 ? 'arriba' : volteo > 90 ? 'abajo' : 'canto', plana };
   }
@@ -72,13 +72,12 @@
     for (let j = 0; j * cm < M - 1e-6; j++) out.push([[0, j * cm], [t.s * m * (1 - j * cm / M), j * cm]]);
     return out;
   }
-  const cm = (tipo, k) => { const t = tipoDe(tipo); return catetos(tipo).m / (t.razon[0] * k); };   // 1 cm, en el dibujo
 
   function escena(v) {
     const tipo = TIPOS[v.tipo] ? v.tipo : '37-53', k = v.k || 1, giro = v.giro || 0, volteo = v.volteo || 0;
     const t = tipoDe(tipo), F = marcos(tipo), p = pieza(tipo, giro, volteo);
     return { tipo, escena: t.escena, k, giro, volteo, s: t.s, grosor: T, marcos: F, lados: lados(tipo, k), angulos: t.angulos,
-      hueco: triangulo(tipo, t.s), gemela: triangulo(tipo, -t.s), pieza: p, cm: cm(tipo, k), cuadricula: cuadricula(tipo, k) };
+      hueco: triangulo(tipo, t.s), gemela: triangulo(tipo, -t.s), pieza: p, cuadricula: cuadricula(tipo, k) };
   }
-  return { TIPOS, T, INCLINA, lados, catetos, altoTecho, marcos, aMundo, triangulo, centroide, mover, pieza, calza, cuadricula, cm, escena };
+  return { TIPOS, T, INCLINA, lados, catetos, altoTecho, marcos, aMundo, triangulo, centroide, mover, pieza, calza, cuadricula, escena };
 });

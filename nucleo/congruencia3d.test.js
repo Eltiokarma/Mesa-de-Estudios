@@ -49,8 +49,6 @@ test('el techo: caras vecinas que comparten la arista, con la misma apotema; pla
 
 test('la cuadrícula: el hueco de 6 cm por 8 cm tiene 6 líneas de un lado y 8 del otro', () => {
   assert.equal(M.cuadricula('37-53', 2).length, 14);
-  // 1 cm en el dibujo: el cateto mayor, de 8 cm, se dibuja de 2,9.
-  cerca(M.cm('37-53', 2), 2.9 / 8);
   const q = M.cuadricula('37-53', 2);
   cerca(q[3][1][1], 2.9 / 2);                                   // a 3 cm de 6, la hipotenusa va a media altura
 });
