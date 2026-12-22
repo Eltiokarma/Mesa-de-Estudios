@@ -3259,7 +3259,9 @@
       "requiere": [
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/recta.js",
-       "/nucleo/kit/piezas/alg-tabla.js"
+       "/nucleo/kit/piezas/alg-tabla.js",
+       "/nucleo/recipientes3d.js",
+       "/nucleo/kit/piezas/alg-recipiente-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -3270,7 +3272,7 @@
        "traslaciones": "Restar adentro corre a la derecha",
        "polinomial": "Raíces y extremos de un polinomio"
       },
-      "terminos": 38
+      "terminos": 40
      }
     },
     {
