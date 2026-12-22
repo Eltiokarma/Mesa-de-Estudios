@@ -184,6 +184,17 @@ kbd{font:600 12px/1 var(--font);border:1.5px solid var(--line);border-bottom-wid
 details summary{cursor:pointer;font-weight:700;color:var(--brand)}
 details[open] summary{margin-bottom:8px}
 @media (min-width:900px){ .lista.papel{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start} }
+/* Lápiz y papel (22 dic 2026): el problema, sus datos y sus alternativas van en bloques; «Ver respuesta» mide 44 px. */
+.papel-enun{margin:8px 0 10px}
+.lista.papel .te-datos{margin:0 0 10px}
+.papel-alts{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px 10px}
+.papel-alts li{display:flex;align-items:baseline;gap:8px;min-width:0}
+.papel-alts b{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px}
+.papel-alts span{overflow-wrap:anywhere}
+.lista.papel details>summary{min-height:44px;display:flex;align-items:center;gap:8px}
+.lista.papel details>summary::before{content:'▸'}.lista.papel details[open]>summary::before{content:'▾'}
+.lista.papel details>summary::-webkit-details-marker{display:none}
+@media print{ .lista.papel details>summary{min-height:0} }
 .papel-texto{margin:0 0 14px;padding:12px 14px;border-left:4px solid var(--line);font-size:16px;line-height:1.55}
 .papel-texto h3{margin:0 0 8px;font-size:17px}
 .papel-texto p{margin:0 0 10px}
@@ -1461,3 +1472,9 @@ button.lab-elige{cursor:pointer}
   .te-idea.te-banco .te-control,.te-idea.te-banco .te-control :is(button,input){scroll-margin-top:12px;scroll-margin-bottom:12px}
   .te-idea.te-banco .te-paso{scroll-margin-top:12px}
 }
+
+/* ---------- Arreglos chicos de las otras pantallas (22 dic 2026, docs/pantallas.md) ---------- */
+/* Cabecera del tema en celular: el título ocupaba tres renglones (unos 110 px en cada pantalla). */
+@media (max-width:480px){ .unidad-cab{grid-template-columns:auto 44px minmax(0,1fr);gap:8px;padding:8px 12px;margin-bottom:12px} .unidad-cab h1{font-size:18px;line-height:1.2} }
+/* Ideas en celular: la píldora «Sigue aquí» o «Terminada» partía el título en tres renglones; ahora baja a su propio renglón. */
+@media (max-width:480px){ .te-fic-cab h3{flex-basis:calc(100% - 42px)} .te-fic-cab .te-fic-estado{margin-left:42px} }

@@ -417,6 +417,8 @@
     function pistaGlosario() {
       const prefs = ctx.est.prefs || {};
       if (prefs.pistaGlo || document.querySelector('.te-pista-glo')) return;
+      // Una vez por visita (22 dic 2026): antes reaparecía en cada momento hasta cerrarlo y empujaba el contenido.
+      try { if (sessionStorage.getItem('pista-glo-vista')) return; } catch (e) { /* sin almacenamiento, sale como antes */ }
       const idea = document.querySelector('.te-idea'), t = idea && idea.querySelector('.te-term');
       if (!t) return;
       const ol = idea.querySelector('.te-momentos');
@@ -424,6 +426,7 @@
       p.className = 'te-pista-glo';
       p.innerHTML = '<span class="te-pista-glo-m" aria-hidden="true">Aa</span><span>Las palabras con <u>puntos debajo</u> se tocan: te dicen qué significan.</span><button type="button" class="te-pista-glo-x" aria-label="Entendido, cerrar el aviso">✕</button>';
       (ol || idea.firstElementChild).insertAdjacentElement('afterend', p);
+      try { sessionStorage.setItem('pista-glo-vista', '1'); } catch (e) { /* nada */ }
       p.querySelector('button').onclick = () => quitarPistaGlo();
     }
     function quitarPistaGlo() {
