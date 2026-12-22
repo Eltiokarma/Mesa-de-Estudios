@@ -155,7 +155,7 @@ test('nunca «1π», ni π pegado a un número que no es exacto (más de 3 decim
   }
 });
 
-const grilla = (j, pred = () => true) => { const out = []; const rec = (k, v) => { if (k === j.controles.length) { if (pred(v)) out.push(v); return; } const c = j.controles[k]; for (let x = c.min; x <= c.max + 1e-9; x += c.paso) rec(k + 1, Object.assign({}, v, { [c.id]: +x.toFixed(4) })); }; rec(0, {}); return out; };
+const grilla = (j, pred = () => true) => { const out = []; const rec = (k, v) => { if (k === j.controles.length) { if (pred(v)) out.push(v); return; } const c = j.controles[k]; if (c.opciones) { for (const o of c.opciones) rec(k + 1, Object.assign({}, v, { [c.id]: o.valor })); return; } if (c.auto) { for (const q of [0, 0.25, 0.5, 0.75, 1]) rec(k + 1, Object.assign({}, v, { [c.id]: c.min + (c.max - c.min) * q })); return; } for (let x = c.min; x <= c.max + 1e-9; x += c.paso) rec(k + 1, Object.assign({}, v, { [c.id]: +x.toFixed(4) })); }; rec(0, {}); return out; };
 
 test('las misiones: sin cumplir al abrir; en su grilla se cumplen solo donde dice la propuesta', () => {
   for (const i of def.ideas) assert.ok(!i.juega.mision.logrado(Object.fromEntries(i.juega.controles.map(c => [c.id, c.inicio]))), `${i.id}: cumplida al abrir`);

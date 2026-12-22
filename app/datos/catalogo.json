@@ -5425,7 +5425,9 @@
       "archivo": "/contenido/teoria/geometria/longitud-y-areas-circulares.js",
       "requiere": [
        "/nucleo/kit/piezas/geo-figura.js",
-       "/nucleo/kit/piezas/geo-objeto.js"
+       "/nucleo/kit/piezas/geo-objeto.js",
+       "/nucleo/redondos3d.js",
+       "/nucleo/kit/piezas/geo-redondos-3d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -5435,7 +5437,7 @@
        "segmento-y-corona": "Corona y segmento circular",
        "trapecio-circular-y-lunulas": "Regiones con varias piezas"
       },
-      "terminos": 57
+      "terminos": 58
      }
     },
     {
