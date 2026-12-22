@@ -228,7 +228,7 @@
        "encuentro": "Encuentros y alcances",
        "velocidad-relativa": "Velocidad relativa"
       },
-      "terminos": 31
+      "terminos": 32
      },
      "apertura": "/contenido/aperturas/fisica/movimiento-rectilineo.js"
     },
@@ -395,7 +395,7 @@
        "mcuv": "MCUV: el giro que acelera",
        "dos-aceleraciones": "Aceleración tangencial y total"
       },
-      "terminos": 37
+      "terminos": 38
      },
      "apertura": "/contenido/aperturas/fisica/movimiento-circular.js"
     },
@@ -615,7 +615,7 @@
        "energia-y-rozamiento": "Energía con rozamiento",
        "potencia-y-eficiencia": "Potencia y eficiencia"
       },
-      "terminos": 64
+      "terminos": 65
      },
      "apertura": "/contenido/aperturas/fisica/trabajo-y-energia.js"
     },
@@ -670,7 +670,7 @@
        "restitucion": "Coeficiente de restitución",
        "centro-masa": "Centro de masa"
       },
-      "terminos": 60
+      "terminos": 61
      },
      "apertura": "/contenido/aperturas/fisica/impulso-y-choques.js"
     },
@@ -1145,7 +1145,9 @@
        "/nucleo/kit/piezas/fis-espira.js",
        "/plantillas/induccion/motor.js",
        "/nucleo/fisica3d.js",
-       "/nucleo/kit/piezas/fis-espacio-3d.js"
+       "/nucleo/kit/piezas/fis-espacio-3d.js",
+       "/nucleo/induccion3d.js",
+       "/nucleo/kit/piezas/fis-induccion-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -1156,7 +1158,7 @@
        "generador": "Alterna: pico y eficaz",
        "transformador": "Las vueltas fijan el voltaje"
       },
-      "terminos": 37
+      "terminos": 39
      }
     },
     {
