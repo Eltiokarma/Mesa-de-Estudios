@@ -100,7 +100,7 @@
       flechas.push({ id: 'w', de: pl(z, 0.08), a: pl(p, 0.08), color: 'c-i', rotulo: `w = ${texto(W)}`, oculta: k2 < 0.05 });
       flechas.push({ id: 's', de: [0, 0.12, 0], a: pl({ re: s.re * k3, im: s.im * k3 }, 0.12), color: 'c-f', rotulo: `z + w = ${texto(s)}`, oculta: k3 < 0.05 || ms === 0 });
       rotulos.push({ en: [5.5, 0.1, 0], texto: 'Re' }, { en: [0, 0.1, -4.2], texto: 'Im' });
-      vista = { giro: -20, inclinacion: 34 }; distancia = 9.4; centro = [0, 0.9, 0]; escala = 0.42;
+      vista = { giro: -14, inclinacion: 50 }; distancia = 9.2; centro = [0, 0.6, 0]; escala = 0.45;
       alt = `Una caminata en un patio: el tramo z = ${texto(z)} y el tramo w = ${texto(W)} terminan en ${texto(s)}, a ${men(ms)} del origen. El mástil mide lo mismo.`;
     } else {
       const L = z.im + 0.5, s = -L + 2 * L * t / T_MAX, q = { re: z.re, im: s };
@@ -114,7 +114,7 @@
       objetos.push({ tipo: 'esfera', en: [q.re, alto(s), -s], tam: [0.34, 0.34, 0.34], color: 'c-h', movil: true });
       objetos.push({ tipo: 'esfera', en: pl(z, 0), tam: [0.36, 0.36, 0.36], color: 'c-o', sobre: true }, { tipo: 'esfera', en: pl(c, 0), tam: [0.36, 0.36, 0.36], color: 'c-f', sobre: true });
       rotulos.push({ en: pl(z, 0.42), texto: texto(z), color: 'c-o' }, { en: pl(c, 0.42), texto: texto(c), color: 'c-f' }, { en: [5, 0.1, 0], texto: 'Re' }, { en: [0, 0.1, -4.1], texto: 'Im' });
-      vista = { giro: -38, inclinacion: 24 }; distancia = 9.4; centro = [0, 1, 0]; escala = 0.48;
+      vista = { giro: 50, inclinacion: 30 }; distancia = 9.4; centro = [0, 1, 0]; escala = 0.48;
       alt = `Un puente: el cable, sobre los x reales, no baja al agua; el arco perpendicular la toca en ${texto(z)} y en ${texto(c)}.`;
     }
     out.datos = { escena: caso, caso, forma: `${caso}|${val.a}|${val.b}`, vista, distancia, centro, escala, objetos, curvas, flechas, rotulos, alt };
