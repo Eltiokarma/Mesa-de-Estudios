@@ -36,6 +36,24 @@ Las tres etapas se terminaron en paralelo, una sesión por etapa, con el mismo m
 - **Pendiente de la app:** «mol/L» se parte cuando «mol» es término del glosario.
 - **Siguiente:** la revisión de Gerson (`docs/revision-14-etapas.md`, más las decisiones de las etapas 15 a 17) y la Etapa 18 (filas en `docs/investigacion/etapas-17-20/`).
 
+## Al 22 dic: «Ver el camino», 35 unidades con práctica de reconocimiento (revisado; espera el visto bueno de Gerson)
+
+Pedido de Gerson: practicar, a fuerza de repetir, qué recta trazar, qué figura está escondida y qué teorema o identidad usar. La guía es `docs/ver-el-camino.md`. Se hizo en `claude/quirky-goodall-768ko6`; la versión revisada y unida con `main` está en `claude/dreamy-goodall-72527n`.
+
+- **Hecho:** familias de casos en 35 unidades: 14 de geometría plana, 14 de trigonometría y 7 de polinomios en álgebra. Cada familia genera casos distintos, y el validador comprueba el resultado con otro cálculo.
+- **Se entra** desde los Ejercicios de la unidad; en la página del curso hay una mezcla de las unidades que el alumno ya empezó.
+- **Revisión (22 dic):** seis revisores independientes. Se corrigieron 14 familias donde una opción marcada como falsa valía lo mismo que la correcta, el botón de confirmar que quedaba tapado en el celular y lo demás que está en las tarjetas `vc-*` (ronda 21). El validador ahora rechaza esos casos.
+- **No va a `main` sin el visto bueno de Gerson.** Regla del 22 dic: cada cuenta trabaja lo suyo; al publicar se usa la versión libre que siga a la v333 de «Juega» y «Mira».
+- **Por decidir (Gerson):** si el «Mira» (un ejemplo resuelto que se pasa con un botón) cumple la Regla 3 o pide una excepción escrita en `CLAUDE.md`.
+- **Sin comprobar:** en un celular real y con alumnos.
+- **Fuera:** las cuatro unidades de sólidos, porque el pedido fue el plano, y las que no tienen nada que reconocer. Tampoco hay familia de Stewart ni de Ptolomeo.
+
+## Al 22 dic: Mesa 8, 22 mesas 3D nuevas (en `main`, app v332)
+
+- **Hecho:** 22 unidades que no tenían 3D. Las otras 34 sin 3D se quedan en 2D, con su motivo (`docs/mesa-8.md`; el encargo para los agentes, en `docs/metodo/mesa-8.md`; las capturas se sacan con `herramientas/mesa-8/`).
+- **Revisadas y mejoradas** una por una antes de entrar; la decisión y las mejoras de cada una están en su tarjeta `m8-*` (ronda 20). Las ramas `mesa8/*` se conservan.
+- **Pendiente de la cáscara:** en las unidades que estrenan laboratorio, los casos guardados antes quedan bajo un id viejo (`app/teoria.js`, «como lo dejaste»).
+
 ## Al 22 dic: publicadas las 52 mesas de la Mesa 7 y la pantalla nueva del laboratorio
 
 - **En `main` (visto bueno de Gerson, 22 dic; app v331):** la pantalla nueva del laboratorio, las 52 mesas de la Mesa 7 con las correcciones de la auditoría (primero 28 y luego las otras 24) y la muestra 2D de MRU.

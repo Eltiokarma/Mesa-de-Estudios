@@ -25,6 +25,9 @@ respuesta, sin `atendido`), Cerradas (con `atendido`).
 1. **Capturas**: `python3 herramientas/revision/imagen.py <captura.png> <nombre> …` deja `img/<nombre>.webp`.
 2. **Publicar las imágenes**: `list_files` del artifact y después `publish_files` en modo patch con `index.html` (si
    cambió) y las imágenes nuevas como `img/<nombre>.webp`. Las que ya estaban se quedan.
+   **Desde el 22 dic 2026 no entran más:** el artifact admite 512 archivos y tiene 509. Las imágenes nuevas van con
+   `upload_asset` (capacidad `assets`, ya declarada) y la tarjeta usa la `url` que devuelve: `src: '/_blob/<id>'`.
+   Si se vuelve a declarar algo, hay que mandar también `db` (con su regla), `user` y `assets`.
 3. **Tarjetas**: `db_write` con `set` en `items/<id>`; ids cortos con prefijo de unidad (`t-`, `q-`, `v-`, `f-`, `g-`
    general). Una tarjeta por decisión o por cosa que mirar, con lo que cambió, por qué y la captura. Si hay opciones,
    la primera suele ser la recomendada y se marca con `recomendada`.
