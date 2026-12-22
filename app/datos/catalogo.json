@@ -101,7 +101,9 @@
        "/nucleo/kit/piezas/fis-medida.js",
        "/nucleo/kit/piezas/fis-combi.js",
        "/nucleo/kit/piezas/fis-area.js",
-       "/nucleo/kit/piezas/fis-balanza-dim.js"
+       "/nucleo/kit/piezas/fis-balanza-dim.js",
+       "/nucleo/unidades3d.js",
+       "/nucleo/kit/piezas/fis-unidades-3d.js"
       ],
       "ideas": 3,
       "titulos": {
