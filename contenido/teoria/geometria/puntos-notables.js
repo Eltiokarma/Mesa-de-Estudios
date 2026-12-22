@@ -3047,7 +3047,7 @@
   const lograda3 = (val, caso) => val.caso === caso && l3(val).logrado;
   const mesaLugares3d = {
     id: 'lugares-3d', titulo: 'Cuatro lugares por encontrar', pieza: 'geo-puntosnotables-3d',
-    consigna: 'Elige un problema y mueve el objeto hasta dar con su lugar. Gira la escena. La placa cae en cámara lenta y la antena se ve más grande que en la realidad.',
+    consigna: 'Mueve el objeto hasta dar con su lugar y gira la escena. La placa cae en cámara lenta; la antena no está a escala.',
     controles: [
       { id: 'caso', etiqueta: 'Problema', opciones: [{ valor: 'placa', texto: 'Placa en un dedo' }, { valor: 'antena', texto: 'Antena' }, { valor: 'aspersor', texto: 'Aspersor' }, { valor: 'luces', texto: 'Tres luces' }], inicio: 'placa' },
       { id: 'forma', etiqueta: 'Triángulo', opciones: [{ valor: 'agudo', texto: 'acutángulo' }, { valor: 'recto', texto: 'rectángulo' }, { valor: 'obtuso', texto: 'obtusángulo' }], inicio: 'agudo' },
@@ -3083,10 +3083,11 @@
         pista: 'Primero ponla sobre una luz; después avanza por ella.' },
       { texto: 'En la plaza, busca un triángulo donde la estatua vaya justo en una esquina.',
         logrado: val => lograda3(val, 'luces') && (() => { const r = l3(val); return [r.A, r.B, r.C].some(Q => U.dist(Q, r.P) < 1e-9); })(),
-        bien: 'En el triángulo rectángulo, dos luces van por los bordes y se juntan en el ángulo recto.',
+        bien: 'En el rectángulo, dos luces van por los bordes y se juntan en el ángulo recto.',
         pista: 'Cambia de triángulo y mira por dónde corren las luces.' },
       { texto: 'Guarda dos triángulos distintos con la antena a igual distancia de los tres pueblos.',
         logrado: (val, guardados) => new Set(guardados.filter(g => lograda3(g, 'antena')).map(g => g.forma)).size >= 2,
+        testigo: [{ caso: 'antena', forma: 'agudo', x: 7.5, y: 3, t: 0 }, { caso: 'antena', forma: 'recto', x: 6, y: 4.5, t: 0 }],
         bien: 'Compara los dos lugares: ¿dónde quedó la antena respecto del triángulo?',
         pista: 'Resuelve uno, guárdalo, cambia de triángulo y vuelve a buscar.' },
     ],

@@ -8,6 +8,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const Kit = require('../../../nucleo/kit/kit.js');
 const Teoria = require('../../../nucleo/teoria.js');
+require('../../../nucleo/kit/piezas/geo-puntosnotables-3d.js');
 const def = require('./puntos-notables.js');
 
 const PO = Kit.piezas['geo-objeto'];
@@ -105,7 +106,7 @@ function rehacer(t) {
 const LUG = { dentro: /^Dentro/, fuera: /^Fuera/, lado: /punto medio|^En el punto medio/, vertice: /vértice/ };
 const esLa = (r, texto) => (typeof r === 'string' ? (LUG[r] ? LUG[r].test(texto) : texto.toLowerCase().includes(r)) : casi(nums(texto).pop(), r, 0.006));
 
-test('las seis ideas de la propuesta, en orden; las tres mesas de antes; la ficha pide Circunferencia y Proporcionalidad', () => {
+test('las seis ideas de la propuesta, en orden; la mesa 3D y las tres de antes; la ficha pide Circunferencia y Proporcionalidad', () => {
   assert.deepEqual(def.ideas.map(i => i.id), ['baricentro', 'circuncentro', 'incentro', 'ortocentro', 'excentro', 'euler']);
   assert.deepEqual(def.laboratorio.map(m => m.id), ['lugares-3d', 'cuatro-centros', 'euler-libre', 'seis-areas']);
   assert.deepEqual(FICHA.requiere, ['geometria.circunferencia', 'geometria.proporcionalidad-y-semejanza']);
