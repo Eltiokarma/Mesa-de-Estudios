@@ -136,7 +136,7 @@
     return Object.assign({}, m, { datos: {
       escena: caso, caso, h, atomos, enlaces, escala: esc, aroma,
       rotulos: [
-        { id: 'grupo', texto: `${m.visto} · ${m.nombreFamilia}`, color: 'c-i', en: [prom(0), Math.max(...gs.map(p => p[1])) + 0.55, prom(2)] },
+        { id: 'grupo', texto: `${m.visto} · ${m.nombreFamilia}`, color: 'c-i', en: caso === 'pescado' ? [prom(0) - 1.45, prom(1) + 0.4, prom(2)] : [prom(0), Math.max(...gs.map(p => p[1])) + 0.55, prom(2)] },
         { id: 'objeto', texto: m.objeto, en: [0, -2.12, 1.1] },
       ],
       vista: { giro: caso === 'pescado' ? -28 : -22, inclinacion: 14 },

@@ -24,7 +24,7 @@
   const COLOR_EL = { O: 'c-h', N: 'c-o' };                 // como en las figuras planas de la unidad
   const ATOMO = { C: '#6f6a76', H: '#f3f0ec', varilla: '#a7a1ab' };
   const OBJ = {
-    mesa: '#cfae84', canto: '#b08d63', pared: '#dfe3dc', junta: '#c6ccc3', vidrio: '#cfe3ee', tapa: '#f4f2ee', liquidoAlcohol: '#bcd9ef',
+    mesa: '#cfae84', canto: '#b08d63', pared: '#dfe3dc', junta: '#c6ccc3', vidrio: '#b4d3e4', tapa: '#f4f2ee', liquidoAlcohol: '#bcd9ef',
     etiqueta: '#fbfaf6', franja: '#5b8fd0', algodon: '#ffffff', vinagre: '#b98a4a', corcho: '#c9a071', lechuga: '#9ccb6a', tazon: '#eef0f2',
     acetona: '#f0bcd6', esmalte: '#e58fb4', tapaNegra: '#3a3640', platano: '#f2d350', punta: '#7a6238', plato: '#f3f4f6', borde: '#a9c3dc',
     pez: '#a9b9c6', vientre: '#dfe7ec', aleta: '#7f93a4', ojo: '#26242c', limon: '#dfe67a', naranja: '#f2a23a', pulpa: '#f9c46c', blanca: '#fdf1d8', hoja: '#7fb257',
@@ -81,7 +81,7 @@
     const cil = (r1, r2, a, c, p, o) => pon(new T.CylinderGeometry(r1, r2, a, S), c, p, o);
     const bola = (r, c, p, e) => { const m = pon(new T.SphereGeometry(r, S, S / 2), c, p); if (e) m.scale.set(...e); return m; };
     const torno = (perfil, c, p, o) => pon(new T.LatheGeometry(perfil.map(q => new T.Vector2(q[0], q[1])), S), c, p, o);
-    const vidrio = { transparent: true, opacity: 0.4 };
+    const vidrio = { transparent: true, opacity: 0.36 };
     if (d.caso === 'alcohol') {
       torno([[0, 0], [0.33, 0], [0.36, 0.04], [0.36, 0.72], [0.3, 0.84], [0.14, 0.9], [0.14, 1]], OBJ.vidrio, [-0.75, 0, 0], vidrio);
       cil(0.32, 0.32, 0.6, OBJ.liquidoAlcohol, [-0.75, 0.32, 0]);
@@ -174,7 +174,7 @@
       };
       const at = lista(d.atomos);
       for (const el of ['C', 'H', 'O', 'N']) bolas(at.filter(a => a.el === el), a => R[a.el], COLOR_EL[el] ? color(COLOR_EL[el]) : el === 'C' && oscuro ? '#8d8796' : ATOMO[el]);
-      const halo = bolas(at.filter(a => a.grupo), a => R[a.el] * 1.55, color('c-i'), { transparent: true, opacity: 0.32, depthWrite: false });
+      const halo = bolas(at.filter(a => a.grupo), a => R[a.el] * 1.55, color('c-i'), { transparent: true, opacity: 0.2, depthWrite: false });
       if (halo) halo.renderOrder = 5;
       // El doble enlace son dos varillas, separadas en el plano del grupo.
       const varillas = (l, c, r) => {
