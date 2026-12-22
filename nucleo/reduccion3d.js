@@ -26,7 +26,7 @@
   'use strict';
   const R = 10, LADO = 11, PISO = 3, CAPA = 0.06;   // radio, medio lado de la hoja, alto de un piso (m) y grosor de una capa
   const CASO = {
-    rampa: { base: 720, unidad: 'm', zona: 1, dos: false, vista: [-14, 37], distancia: 7.4, escala: 0.165, centro: [0, 0, 2.4] },
+    rampa: { base: 720, unidad: 'm', zona: 1, dos: false, vista: [35, 34], distancia: 7.4, escala: 0.165, centro: [0, 0, 2.4] },
     cuaderno: { base: 90, unidad: 'cm', zona: 2, dos: false, vista: [-16, 56], distancia: 7.4, escala: 0.19, centro: [0, 0, 1.6] },
     quiosco: { base: -90, unidad: 'dm', zona: 4, dos: false, vista: [-34, 12], distancia: 8, escala: 0.165, centro: [0, 0, 2] },
     mapa: { base: 180, unidad: 'cm', zona: 3, dos: true, vista: [-16, 56], distancia: 7.4, escala: 0.19, centro: [0, 0, 1.6] },
