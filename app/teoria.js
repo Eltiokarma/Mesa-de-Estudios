@@ -1150,10 +1150,20 @@
         // Pantalla ancha: desde donde empieza el banco (sin desplazar la página) hasta abajo. Celular: el dibujo fijo
         // arriba deja libre más de la mitad de la pantalla para los controles.
         const arriba = ancha ? vista.getBoundingClientRect().top + scrollY : 0;
+        const navB = document.querySelector('#nav'), rn = navB && navB.getBoundingClientRect();
+        const piso = rn && rn.top > innerHeight / 2 ? rn.top : innerHeight;
         let tope = ancha ? innerHeight - arriba - extra : Math.round(innerHeight * 0.42);
         if (ancha && tope < 220) tope = innerHeight - 24 - extra;      // pantalla muy baja: que entre al menos con el dibujo fijo arriba
-        const fig = `${Math.max(ancha ? 220 : 180, Math.round(tope))}px`;
-        if (raizL.style.getPropertyValue('--lab-fig') !== fig) { raizL.style.setProperty('--lab-fig', fig); dispatchEvent(new Event('kit3d:medir')); }
+        const poner = px => { const fig = `${Math.round(px)}px`;
+          if (raizL.style.getPropertyValue('--lab-fig') !== fig) { raizL.style.setProperty('--lab-fig', fig); dispatchEvent(new Event('kit3d:medir')); } };
+        poner(Math.max(ancha ? 220 : 200, tope));
+        // Celular: si con ese alto el primer control todavía no entra en la primera pantalla (un aviso de arrastre, una
+        // consigna larga), el dibujo cede lo que falta, hasta 200 px.
+        const primero = !ancha && zonaL.querySelector('.te-controles .te-control'), dib = figL.querySelector('svg, canvas');
+        if (primero && dib) {
+          const falta = primero.getBoundingClientRect().top + Math.min(primero.offsetHeight, 96) - raizL.getBoundingClientRect().top + 6 - piso;
+          if (falta > 0) poner(Math.max(200, dib.getBoundingClientRect().height - falta));
+        }
         raizL.style.setProperty('--lab-lec', `${lecMax}px`);
         raizL.style.setProperty('--lab-vista', `${Math.ceil(vista.getBoundingClientRect().height)}px`);
       };

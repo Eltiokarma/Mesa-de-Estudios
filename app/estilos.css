@@ -943,6 +943,7 @@ p:has(.ec-vec),li:has(.ec-vec),h3:has(.ec-vec){line-height:1.9}
 .te-manija.activa .te-manija-halo{fill:color-mix(in srgb,var(--manija,var(--brand)) 32%,transparent)}
 @media (prefers-reduced-motion:no-preference){.te-manija-halo{transition:fill .12s linear}}
 .te-pista{margin:0;font-size:15px;color:var(--muted);display:flex;align-items:center;gap:8px}
+p.te-pista{background:none;border:0}
 .te-pista-m{flex:none;width:16px;height:16px;border-radius:50%;border:3px solid var(--brand);background:var(--card)}
 /* Lupa */
 body.con-lupa{overflow:hidden}
@@ -1372,13 +1373,16 @@ button.lab-elige{cursor:pointer}
 .lab-vista{position:sticky;top:0;z-index:2;background:var(--card);margin:0 -18px;padding:4px 18px 8px;box-shadow:0 8px 8px -8px rgba(45,35,64,.18);
   display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"fig fig" "lec zoom";align-items:center;gap:4px 8px}
 .lab-vista .te-figcaja{display:contents}
-.lab-vista .te-fig{grid-area:fig;min-height:0;margin:0 -14px}
+.lab-vista .te-fig{grid-area:fig;min-height:0;margin:0 -14px;overflow:clip;overflow-clip-margin:24px}
 .lab-vista .te-fig svg{max-width:none;max-height:var(--lab-fig,42dvh)}
 .lab-vista .te-figbarra{grid-area:zoom;margin:0;height:auto}
 .lab-vista .te-lectura{grid-area:lec;min-height:var(--lab-lec,26px);text-wrap:balance}
 .lab-panel{min-width:0}
 .te-labo .te-zona{min-height:0}
-.te-labo .te-control{scroll-margin-top:calc(var(--lab-vista,0px) + 12px);scroll-margin-bottom:104px}
+/* Orden del panel: primero lo que se toca (aviso de arrastre y controles); después la leyenda de símbolos, el reto y guardar. */
+.te-labo .te-zona>.te-pista{order:1}.te-labo .te-zona>.te-controles{order:2}.te-labo .te-zona>.te-leyenda{order:3;margin:0}
+.te-labo .te-zona>.te-invita{order:4}.te-labo .te-zona>.te-labo-acc{order:5}.te-labo .te-zona>.te-guardado{order:6}
+.te-labo .te-control,.te-labo .te-control :is(button,input){scroll-margin-top:calc(var(--lab-vista,0px) + 12px);scroll-margin-bottom:104px}
 .te-labo-acc{align-items:center}
 .te-labo .te-play,.te-labo .te-ritmo{grid-row:3;grid-column:1/-1;margin:4px 0 0}
 .te-labo .te-ritmo{justify-self:end}
@@ -1418,9 +1422,10 @@ button.lab-elige{cursor:pointer}
 @media (min-width:1080px),(min-width:600px) and (max-height:520px){
   .lab-banco{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);grid-template-areas:"vista guia" "vista panel";grid-template-rows:auto minmax(0,1fr);gap:10px 24px;align-items:start}
   .lab-guia{grid-area:guia}.lab-panel{grid-area:panel}
+  .lab-guia,.lab-panel{position:relative;z-index:3}   /* lo que un dibujo deje salir de su marco no tapa los controles */
   .lab-vista{grid-area:vista;top:12px;margin:0;padding:0;box-shadow:none}
   .lab-vista .te-fig{margin:0}
-  .te-labo .te-control{scroll-margin-top:12px;scroll-margin-bottom:12px}
+  .te-labo .te-control,.te-labo .te-control :is(button,input){scroll-margin-top:12px;scroll-margin-bottom:12px}
   .lab-lista{right:auto;width:min(100%,560px)}
 }
 @media (min-width:900px){ body[data-ruta="unidad"] #app:has(>.te-labo)>*{max-width:1120px} }

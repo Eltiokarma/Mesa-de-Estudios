@@ -30,37 +30,49 @@ const medir = () => new Promise(fin => {
     return [[r.left + r.width / 2, r.top + 4], [r.left + r.width / 2, r.bottom - 4]].every(([x, y]) => { const t = document.elementFromPoint(x, y); return !!t && (el.contains(t) || t.contains(el)); }); };
   const fig = q('.te-fig'), lec = q('.te-lectura');
   const dibujo = fig.querySelector('svg, canvas') || fig;
-  const controles = [...lab.querySelectorAll('.te-controles .te-control')].filter(visible);
+  // Lo que se toca: cada deslizador con sus − y + (la fila entera) y cada botón de un grupo de opciones.
+  const controles = [...lab.querySelectorAll('.te-controles .te-control:not(.te-opc), .te-controles .te-opc button[data-v]')].filter(visible);
   const botones = [...lab.querySelectorAll('button')].filter(visible);
-  const r = { controles: controles.length, inactivos: lab.querySelectorAll('.te-controles .te-control.no-actua').length,
+  const r = { controles: lab.querySelectorAll('.te-controles .te-control').length, inactivos: lab.querySelectorAll('.te-controles .te-control.no-actua').length,
     botones: botones.length, principales: [...lab.querySelectorAll('.btn.morado')].filter(visible).length,
     manijas: fig.querySelectorAll('.te-manija').length, vivo: !!fig.querySelector('canvas'),
     figAlto: Math.round(dibujo.getBoundingClientRect().height), figAncho: Math.round(dibujo.getBoundingClientRect().width),
     lecAlto: Math.round(lec.getBoundingClientRect().height), limite: Math.round(limite), fallas: [] };
-  scrollTo(0, 0);
+  const entrada = window.__labEntrada || 0;
+  scrollTo(0, entrada);
   const paso = (k) => {
     if (k === 0) {   // primera pantalla: el dibujo entero y, si hay controles, el primero
       r.primera = dentro(dibujo) && (!controles.length || dentro(controles[0]));
       r.primeraFig = dentro(dibujo);
     }
-    if (k >= controles.length) { scrollTo(0, 0); return fin(r); }
+    if (k >= controles.length) { scrollTo(0, entrada); return fin(r); }
     const c = controles[k];
-    c.scrollIntoView({ block: 'center' });
-    requestAnimationFrame(() => {
+    // Como lo haría alguien: desplazar lo mínimo para ver el control; si así queda tapado o cortado, centrarlo.
+    const mirar = () => {
       const f = [];
       if (!dentro(dibujo)) f.push('dibujo fuera');
       else if (!destapado(dibujo)) f.push('dibujo tapado');
       if (lec.textContent.trim() && !dentro(lec)) f.push('lectura fuera');
       if (!dentro(c)) f.push('control fuera'); else if (!destapado(c)) f.push('control tapado');
-      if (f.length) r.fallas.push({ control: c.dataset.c, que: f });
-      paso(k + 1);
+      return f;
+    };
+    c.scrollIntoView({ block: 'nearest' });
+    requestAnimationFrame(() => {
+      let f = mirar();
+      if (!f.length) return paso(k + 1);
+      c.scrollIntoView({ block: 'center' });
+      requestAnimationFrame(() => {
+        f = mirar();
+        if (f.length) r.fallas.push({ control: c.dataset.c || `${c.closest('.te-control').dataset.c}=${c.dataset.v}`, que: f });
+        paso(k + 1);
+      });
     });
   };
   requestAnimationFrame(() => paso(0));
 });
 
 async function trabajador(nav, pantalla, cola, res) {
-  const pg = await L.pagina(nav, pantalla);
+  let pg = await L.pagina(nav, pantalla);
   for (let u; (u = cola.shift());) {
     try {
       const mesas = await L.abrirLab(pg, u.id);
@@ -69,10 +81,14 @@ async function trabajador(nav, pantalla, cola, res) {
         await pg.evaluate(id => { const b = document.querySelector(`.te-labo [data-mesa="${CSS.escape(id)}"]`); if (b && b.getAttribute('aria-pressed') !== 'true' && b.getAttribute('aria-current') !== 'true') b.click(); }, m);
         await pg.waitForTimeout(120);
         if (await pg.$('.te-labo .te-fig canvas')) await pg.waitForTimeout(250);
-        const r = await pg.evaluate(medir);
+        // Si la página se cuelga (un bucle de medidas, por ejemplo), no se espera para siempre: se anota y se sigue.
+        const r = await Promise.race([pg.evaluate(medir), new Promise((_, no) => setTimeout(() => no(new Error(`la mesa ${m} no respondió en 15 s`)), 15000))]);
         res.push(Object.assign({ unidad: u.id, mesa: m, pantalla }, r));
       }
-    } catch (e) { res.push({ unidad: u.id, pantalla, error: String(e).slice(0, 200) }); }
+    } catch (e) {
+      res.push({ unidad: u.id, pantalla, error: String(e).slice(0, 200) });
+      const errs = pg.errores; await pg.context().close().catch(() => {}); pg = await L.pagina(nav, pantalla); pg.errores.push(...errs);
+    }
     if (pg.errores.length) { res.push({ unidad: u.id, pantalla, error: 'JS: ' + pg.errores.join(' | ').slice(0, 300) }); pg.errores.length = 0; }
   }
   await pg.context().close();

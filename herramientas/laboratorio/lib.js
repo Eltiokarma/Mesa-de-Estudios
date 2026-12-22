@@ -49,8 +49,11 @@ async function pagina(nav, pantalla, { tema = 'light', reducido = true } = {}) {
 // Abre el laboratorio de una unidad y, si se pide, una mesa por su id. Devuelve los ids de las mesas.
 async function abrirLab(pg, unidad, mesa) {
   const url = `${BASE}/app/#/unidad/${unidad}/teoria/laboratorio`;
-  if (pg.url() !== url) { await pg.goto('about:blank'); await pg.goto(url); }
+  const nueva = pg.url() !== url;
+  if (nueva) { await pg.goto('about:blank'); await pg.goto(url); }
   await pg.waitForSelector('.te-labo .te-fig svg, .te-labo .te-fig canvas', { timeout: 20000 });
+  // Dónde deja la página el laboratorio al entrar (en el celular baja sola hasta la barra de la mesa): la «primera pantalla».
+  if (nueva) await pg.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => { window.__labEntrada = scrollY; r(); }))));
   if (mesa) {
     await pg.evaluate(id => { const b = document.querySelector(`.te-labo [data-mesa="${CSS.escape(id)}"]`); if (b) b.click(); }, mesa);
     await pg.waitForTimeout(60);
