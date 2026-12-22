@@ -2447,7 +2447,7 @@
       const r = p3(val), y = I(f2(r.y));
       if (r.caso === 'tanque') return [O(`${r.x} L/min`), ' × ', y, I(' min'), ' = ', K('600 L')];
       if (r.caso === 'engranajes') return [O(`${r.x} dientes`), ' × ', y, I(' vueltas'), ' = ', K('48')];
-      if (r.caso === 'muro') return [O(f0(r.x)), ' × ', { v: 'c-d', t: `${r.h} h` }, ' × ', y, I(' días'), ' = ', K('96')];
+      if (r.caso === 'muro') return [O(f0(r.x)), ' × ', { v: 'c-d', t: `${r.h} h` }, ' × ', y, I(' días'), entero(r.y * 100) ? ' = ' : ' ≈ ', K('96')];
       return [O(`${r.x}²`), ' × ', y, I(' rayos'), ' = ', K('36')];
     },
     invitaciones: [
