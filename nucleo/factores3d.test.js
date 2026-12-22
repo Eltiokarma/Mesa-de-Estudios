@@ -68,3 +68,18 @@ test('las piezas son rígidas en todo el recorrido', () => {
     assert.ok(Math.abs(d(0, 1) - p.tam[0]) < 1e-9 && Math.abs(d(0, 2) - p.tam[1]) < 1e-9 && Math.abs(d(0, 4) - p.tam[2]) < 1e-9);
   }
 });
+
+test('mientras viajan, las piezas casi no se atraviesan ni se hunden', () => {
+  const g = [-0.96, -0.6, -0.2, 0.2, 0.6, 0.96], puntos = g.flatMap(a => g.flatMap(b => g.map(c => [a, b, c])));
+  for (const v of TODOS) {
+    const r = M.escena({ ...v, t: 0 });
+    for (let t = M.T0; t <= M.T1; t += 2) for (const p of r.piezas) {
+      if (p.fija || t <= p.u0 || t >= p.u1) continue;
+      const P = M.pose(p, t), mal = puntos.filter(q => {
+        const w = M.rotar(q.map((c, i) => c * p.tam[i] / 2), P.eje, P.ang).map((c, i) => c + P.en[i]);
+        return w[1] < -0.05 || r.piezas.some(o => { if (o === p) return false; const O = M.pose(o, t); return M.rotar(w.map((c, i) => c - O.en[i]), O.eje, -O.ang).every((c, i) => Math.abs(c) < o.tam[i] / 2 - 0.05); });
+      }).length;
+      assert.ok(mal / puntos.length <= 0.05, `${JSON.stringify(v)} ${p.id} en t = ${t}: ${mal} de ${puntos.length}`);
+    }
+  }
+});

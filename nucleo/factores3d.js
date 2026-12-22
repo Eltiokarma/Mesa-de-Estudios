@@ -49,11 +49,15 @@
   }
   function caja(x, b) {
     const ps = [pieza('cubo', 0, [0, 0, 0], [x, x, x], null, null, 'x³'), pieza('lado', 1, [x + 1.3, 0, 0], [1, x, x], [x, 0, 0], null, 'x²')];
-    for (let i = 0; i < b; i++) ps.push(pieza(`tabla${i + 1}`, 1, [0, x + i, 0], [x, 1, x], [0, 0, x + i], 'x', i ? '' : b > 1 ? `${b} de x²` : 'x²'));
-    for (let i = 0; i < b; i++) ps.push(pieza(`liston${i + 1}`, 2, [x + 3.6, 0, x - 1 - i * 1.8], [1, x, 1], [x, 0, x + i], null, i ? '' : b > 1 ? `${b} de x` : 'x'));
+    for (let i = 0; i < b; i++) ps.push(pieza(`tabla${i + 1}`, 1, [0, x + i, 0], [x, 1, x], [0, 0, x + b - 1 - i], 'x', i ? '' : `${co(b)}x²`));
+    for (let i = 0; i < b; i++) ps.push(pieza(`liston${i + 1}`, 2, [x + 3.6, 0, x - 1 - i * 1.8], [1, x, 1], [x, 0, x + i], null, i ? '' : `${co(b)}x`));
+    // Las tablas de encima salen de arriba hacia abajo, hacia adelante; así ninguna atraviesa a otra.
+    const encima = ps.filter(p => p.id.startsWith('tabla')).reverse(); encima.forEach(p => { p.arco = [0, 1.5, 6]; });
+    const orden = [ps[1], ...encima, ...ps.filter(p => p.id.startsWith('liston'))];
+    orden.slice(b + 1).forEach(p => { p.arco = [0.6, 0, b + 2.5]; });
     const cb = b === 1 ? '(x + 1)²' : `(x + 1)(x + ${b})`;
     return {
-      piezas: ps, poli: `x³ + ${b + 1}x² + ${co(b)}x`, factores: `x${cb}`, partes: [x ** 3, (b + 1) * x * x, b * x], signos: ['+', '+'],
+      piezas: ps, orden, poli: `x³ + ${b + 1}x² + ${co(b)}x`, factores: `x${cb}`, partes: [x ** 3, (b + 1) * x * x, b * x], signos: ['+', '+'],
       medidas: [x, x + 1, x + b], producto: [[x, 'i'], [x + 1, 'f'], [x + b, 'f']],
       cotas: [cota([-0.6, 0, x + b], [-0.6, x, x + b], 'c-i', `x = ${x}`, [-1, 0, 0]),
         cota([0, x + 0.5, 0], [x + 1, x + 0.5, 0], 'c-f', `x + 1 = ${x + 1}`, [0, 0.8, 0]),
@@ -71,8 +75,8 @@
     return {
       piezas: ps, poli: `x³ − ${b ** 3}`, factores: `(x − ${b})(${area(x, b, '+')})`, partes: [x ** 3, b ** 3], signos: ['−'],
       medidas: null, producto: [[e, 'i'], [x * x + b * x + b * b, 'f']],
-      falta: { min: [e, e, e], tam: [b, b, b], texto: `falta ${b ** 3}` }, titulo: { en: [x * 0.3, x * 0.45, x], texto: 'x³' },
-      cotas: [cota([-0.7, 0, x], [-0.7, e, x], 'c-i', `x − ${b} = ${e}`, [0.6, 1.1, 0])],
+      falta: { min: [e, e, e], tam: [b, b, b], texto: `falta ${b ** 3}` }, titulo: { en: [x * 0.4, x * 0.25, x], texto: `x³ − ${b ** 3}` },
+      cotas: [cota([-0.7, 0, x], [-0.7, e, x], 'c-i', `x − ${b} = ${e}`, [-0.3, e / 2 + 0.9, 0])],
       contorno: { color: 'c-f', puntos: [[0, y, 0], [x + 2 * b, y, 0], [x + 2 * b, y, b], [x + b, y, b], [x + b, y, x], [0, y, x]] },
       areas: [{ en: [x / 2, y, x / 2], texto: 'x²' }, { en: [x + b / 2, y, x * 0.66], texto: `${co(b)}x` }, { en: [x + 1.5 * b, y, b / 2], texto: String(b * b) }],
       alt: [`Un cubo de ${x} dm al que le falta una esquina cúbica de ${b} dm, cortado en tres losas`, `echadas forman una capa de ${e} dm de espesor y ${x * x + b * x + b * b} dm² de área`],
@@ -98,23 +102,26 @@
       pieza('ancha', 0, [0, 0, 0], [x, x, e], null, null, ''),
       pieza('angosta', 1, [0, 0, e], [e, x, b], [x, 0, 0], 'y', ''),
     ];
+    ps[1].arco = [3, 0, 3];
     return {
       piezas: ps, poli: `x³ − ${co(b * b)}x`, factores: `x(x + ${b})(x − ${b})`, partes: [x ** 3, b * b * x], signos: ['−'],
       medidas: [x, L, e], producto: [[x, 'i'], [L, 'f'], [e, 'f']],
-      falta: { min: [e, 0, e], tam: [b, x, b], texto: `falta ${co(b * b)}x` }, titulo: { en: [e / 2, x * 0.5, x], texto: 'x³' },
+      falta: { min: [e, 0, e], tam: [b, x, b], texto: `falta ${co(b * b)}x` }, titulo: { en: [e / 2, x * 0.4, x], texto: `x³ − ${co(b * b)}x` },
       cotas: [cota([-0.6, 0, e], [-0.6, x, e], 'c-i', `x = ${x}`, [-0.9, 0, 0]),
         cota([0, 0.1, e + 0.7], [L, 0.1, e + 0.7], 'c-f', `x + ${b} = ${L}`, [0, 0, 1]),
-        cota([L + 0.6, x, 0], [L + 0.6, x, e], 'c-f', `x − ${b} = ${e}`, [0.7, 0.8, 0])],
+        cota([L + 0.6, x, 0], [L + 0.6, x, e], 'c-f', `x − ${b} = ${e}`, [0.5, 1.5, 0])],
       alt: [`Un cubo de ${x} dm con una muesca de ${b} × ${b} dm en toda su altura, cortado en dos`, `forma un bloque de ${x} × ${L} × ${e} dm`],
     };
   }
 
-  // Dónde está una pieza en t: centro, eje y ángulo (rad). Sube en arco para pasar sobre las demás y baja a su sitio.
+  // Dónde está una pieza en t: centro, eje y ángulo (rad). Va en arco (p.arco, dm) para no atravesar a las demás.
   function pose(p, t) {
     if (p.fija) return { en: p.de.slice(), eje: null, ang: 0, u: 1 };
-    const u = suave(limita((t - p.u0) / (p.u1 - p.u0), 0, 1));
+    // Primero se aparta (el arco), después viaja y gira, y al final baja a su sitio.
+    const s = limita((t - p.u0) / (p.u1 - p.u0), 0, 1), u = suave(limita((s - 0.2) / 0.6, 0, 1));
+    const lejos = suave(limita(s / 0.35, 0, 1)) * suave(limita((1 - s) / 0.35, 0, 1));
     const en = p.de.map((v, i) => v + (p.a[i] - v) * u);
-    en[1] += p.arco * Math.sin(Math.PI * u);
+    p.arco.forEach((v, i) => { en[i] += v * lejos; });
     return { en, eje: p.eje, ang: p.eje ? -Math.PI / 2 * u : 0, u };
   }
   const EJES = { x: [1, 2, 0], y: [2, 0, 1], z: [0, 1, 2] };
@@ -132,13 +139,13 @@
 
   const VISTA = { tablas: { giro: -28, inclinacion: 22 }, caja: { giro: -32, inclinacion: 26 }, esquina: { giro: -26, inclinacion: 34 }, banca: { giro: -36, inclinacion: 24 }, muesca: { giro: -28, inclinacion: 30 } };
   const CENTRO = { tablas: [4.6, 4.2, 2], caja: [4, 3.6, 3], esquina: [5.4, 2.6, 2.5], banca: [5.2, 2.9, 2.4], muesca: [4, 3, 2] };
-  const DIST = { tablas: 6.6, caja: 6.6, esquina: 6.4, banca: 6.6, muesca: 5.8 };
+  const DIST = { tablas: 7.3, caja: 6.8, esquina: 6.6, banca: 7.2, muesca: 6.2 };
 
   function escena(val) {
     const caso = CASOS.includes(val.caso) ? val.caso : 'tablas', x = Number(val.x), b = Number(val.b), t = limita(Number(val.t) || 0, 0, 100);
     const r = { tablas, caja, esquina, banca, muesca }[caso](x, b);
-    const mueve = r.piezas.filter(p => !p.fija), paso = (T1 - T0) / mueve.length;
-    mueve.forEach((p, i) => { p.u0 = T0 + i * paso; p.u1 = p.u0 + paso; p.arco = Math.max(p.de[1], p.a[1]) < x * 0.8 && p.eje === null ? 1.5 : 3; });
+    const mueve = r.orden || r.piezas.filter(p => !p.fija), paso = (T1 - T0) / mueve.length;
+    mueve.forEach((p, i) => { p.u0 = T0 + i * paso; p.u1 = p.u0 + paso; p.arco = p.arco || [0, p.eje ? x + 0.4 : 1.5, 0]; });
     r.volumen = r.piezas.reduce((s, p) => s + p.tam[0] * p.tam[1] * p.tam[2], 0);
     r.suelto = t <= T0; r.armado = t >= T1; r.caso = caso; r.x = x; r.b = b;
     r.datos = {
