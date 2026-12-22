@@ -23,7 +23,7 @@ fs.mkdirSync(dir, { recursive: true });
     const lejos = '2999-01-01', camino = Object.fromEntries(def.familias.filter(f => f !== fam).map(f => [f.id, { mirada: true, vistos: 5, bien: 5, racha: 5, plazo: 3, toca: lejos }]));
     await pg.addInitScript(s => { if (!localStorage.getItem('lab-v1')) localStorage.setItem('lab-v1', s); }, JSON.stringify({ alumno: 'captura', uni: 'unmsm', grado: '5', dias: [], vistas: {}, camino: { [unidad]: camino } }));
     // Una unidad nueva se puede mirar antes de correr npm run catalogo.
-    await cx.route('**/app/datos/catalogo.json', async r => { const res = await r.fetch(), cat = await res.json(); for (const c of cat.cursos) for (const u of c.unidades) if (u.id === unidad) u.camino = true; await r.fulfill({ response: res, json: cat }); });
+    await cx.route('**/app/datos/catalogo.json', async r => { const res = await r.fetch(), cat = await res.json(); for (const c of cat.cursos) for (const u of c.unidades) if (u.id === unidad) u.camino = `/contenido/camino/${unidad.replace('.', '/')}.js`; await r.fulfill({ response: res, json: cat }); });
     await pg.goto(`${base}/app/#/camino/${unidad}`); await pg.waitForSelector('.cm'); await pg.addStyleTag({ content: 'nav{display:none!important}.cm-lienzo{position:static!important}' });
     const tomas = [], toma = async n => { await pg.waitForTimeout(120); const f = path.join(dir, `.${fam.id}-${tomas.length}.png`); await pg.locator('.cm').screenshot({ path: f }); tomas.push(f); texto.push(`== ${fam.id} · ${n}\n${(await pg.locator('.cm').innerText()).replace(/\n+/g, '\n')}`); };
     const clic = s => pg.locator(s).first().click();

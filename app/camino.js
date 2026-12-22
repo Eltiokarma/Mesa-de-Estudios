@@ -90,7 +90,7 @@ async function vista(ctx, arg) {
       $('#cm-pregunta').innerHTML = `<p class="preg">${esc(p.pregunta)}</p><div class="alts" role="group" aria-label="Opciones">${p.opciones.map((o, j) =>
         `<button type="button" class="alt" data-j="${j}"${conVista ? ' aria-pressed="false"' : ''}><span class="letra">${letra(j)}</span>${opcion(o)}</button>`).join('')}
         <button type="button" class="alt nose" data-nose="1">No lo veo</button></div>
-        ${conVista ? `<button type="button" class="btn morado ancho" id="cm-ok" disabled>${k.figura ? 'Trazar esto' : 'Elegir esto'}</button>` : ''}`;
+        ${conVista ? `<button type="button" class="btn morado ancho" id="cm-ok" disabled>${p.opciones.some(o => (o.dibuja || []).some(e => e.seg || e.recta || e.circ || e.arco)) ? 'Trazar esto' : 'Elegir esto'}</button>` : ''}`;
       const resolver = (o, nose) => {
         if (nose || !o.bien) {
           fallos.push({ paso, opcion: nose ? '' : o.texto || Ec.texto(o.ec) });
