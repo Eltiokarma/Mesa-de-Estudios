@@ -25,7 +25,7 @@
     techo: { a: '#b5695a', b: '#e2cfae', canto: '#d3bd97', otra: '#b5695a', piso: '#fbf8f0', linea: '#a9a49c', vista: { giro: -50, inclinacion: 24 }, distancia: 9.9 },
     tela: { a: '#e9b9c0', b: '#f6eeea', canto: '#eadcd8', otra: '#f0dcae', piso: '#fbf8f0', linea: '#a9a49c', vista: { giro: -18, inclinacion: 48 }, distancia: 8.5 },
   };
-  const LUGAR = { vidrio: 'Un vitral en su atril, al que le falta un vidrio', mayolica: 'Un piso de mayólica al que le falta una pieza', techo: 'El techo de una maqueta al que le falta media cara', tela: 'Una colcha de retazos a la que le falta uno' };
+  const LUGAR = { vidrio: 'Un vitral en su atril, al que le falta un vidrio', mayolica: 'Un piso de mosaico al que le falta una pieza', techo: 'El techo de una maqueta al que le falta media cara', tela: 'Una colcha de retazos a la que le falta uno' };
   const piel = d => PIEL[d.escena] || PIEL.vidrio;
   const medida = x => (Math.abs(x - Math.round(x)) < 1e-9 ? `${Math.round(x)} cm` : `≈ ${Kit.formatear(x, 1)} cm`);
   const alt = d => d.alt || `${LUGAR[d.escena]}. La pieza suelta es igual a su vecina: mide ${d.lados.map(medida).join(', ')}; con giro de ${d.giro}° y volteo de ${d.volteo}°, ${d.pieza.calza ? 'calza en el hueco' : 'no calza en el hueco'}.`;
@@ -132,7 +132,7 @@
       const H = plano(d.marcos.hueco), G = d.escena === 'techo' ? plano(d.marcos.gemela) : H;
 
       // El fondo del hueco, con sus cuadraditos de 1 cm.
-      const fondo = lamina(H, [d.hueco], 0.004, P.piso);
+      const fondo = lamina(H, [d.hueco], 0.004, P.piso, d.escena === 'vidrio' ? { side: T.FrontSide } : undefined);
       const pts = []; d.cuadricula.forEach(([a, b]) => pts.push(...a, 0.009, ...b, 0.009));
       const gq = new T.BufferGeometry(); gq.setAttribute('position', new T.Float32BufferAttribute(pts, 3));
       H.add(new T.LineSegments(gq, new T.LineBasicMaterial({ color: new T.Color(P.linea) })));
@@ -161,7 +161,8 @@
         losa(H, fila, 0, t, '#f1ede4');
         lamina(H, fila.map(q => { const cx = (q[0][0] + q[2][0]) / 2, cy = (q[0][1] + q[2][1]) / 2, r = 0.16; return [[cx - r, cy], [cx, cy - r], [cx + r, cy], [cx, cy + r]]; }), t + 0.005, '#9db4cf');
       } else if (d.escena === 'vidrio') {
-        losa(H, [caja(-m - 0.3, -0.3, m + 0.3, M + 0.3)], -0.1, 0.1, '#fdfcf8');
+        // El respaldo claro y el fondo del hueco solo se pintan de frente: desde atrás, el vitral deja ver la pieza.
+        lamina(H, [caja(-m - 0.3, -0.3, m + 0.3, M + 0.3)], -0.004, '#fdfcf8', { side: T.FrontSide });
         losa(H, esq, 0, t, P.otra, { transparent: true, opacity: 0.7, depthWrite: false }).renderOrder = 3;
         losa(H, marco(0.02, 0.34), -0.12, 0.34, '#8a6a4f');
         // El atril: dos patas por detrás y la mesa.
