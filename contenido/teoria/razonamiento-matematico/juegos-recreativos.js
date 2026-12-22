@@ -1990,11 +1990,14 @@
   // ---------- Laboratorio: dados y cerillas en 3D (Mesa 7, 22 dic 2026) ----------
   // Todo sale de nucleo/recreativos3d.js: la figura, la lectura y los retos usan el mismo número. La torre es de cuatro
   // dados y el dado rueda en redondo: no son los casos de las Predice (pila de tres, fila de tres, nueve vuelcos en línea).
+  // «Cerillas» es otro acertijo (cuatro triángulos con 6 cerillas: el tetraedro del glosario), no el de la idea 6, que
+  // cuenta y rompe cuadrados de una cuadrícula: por eso la mesa no figura bajo esa idea (laboratorioIdeas), que conserva
+  // su propio juego en el laboratorio, y la consigna y el reto 6 dicen qué acertijo es.
   const motor3d = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/recreativos3d.js') : (typeof self !== 'undefined' ? self : globalThis).Recreativos3d);
   const e3 = val => motor3d().escena(val);
   const mesaRecreativos3d = {
     id: 'dados-y-cerillas-3d', titulo: 'Dados y cerillas en el espacio', pieza: 'rm-recreativos-3d',
-    consigna: 'Elige un juego y gira la figura. La torre y el rincón se abren y muestran sus caras tapadas. Cambia la cara de arriba.',
+    consigna: 'Elige un juego y gíralo. En los dados, cambia la cara de arriba. Las cerillas son otro acertijo: cuatro triángulos iguales con solo 6.',
     controles: [
       { id: 'caso', etiqueta: 'Juego', opciones: [{ valor: 'torre', texto: 'Torre de dados' }, { valor: 'rincon', texto: 'Dado en el rincón' }, { valor: 'rueda', texto: 'Dado que rueda' }, { valor: 'cerillas', texto: 'Cerillas' }], inicio: 'torre' },
       { id: 'n', etiqueta: 'Arriba', min: 1, max: 6, paso: 1, inicio: 5, decimales: 0 },
@@ -2061,7 +2064,7 @@
     },
     glosario: GLOSARIO,
     laboratorio: [mesaRecreativos3d],
-    laboratorioIdeas: { 'dados-y-cerillas-3d': ['dados', 'a-la-vista', 'dado-que-rueda', 'cerillas'] },
+    laboratorioIdeas: { 'dados-y-cerillas-3d': ['dados', 'a-la-vista', 'dado-que-rueda'] },
     historia: {
       texto: 'Henry Dudeney, un inglés que nunca fue a la universidad, publicó durante cuarenta años acertijos en diarios y revistas. Muchos usaban fichas de dominó, dados, cerillas y tableros. Su secreto para resolverlos era el de esta unidad: antes de contar, fijar bien qué cuenta como distinto y qué se ve.',
       pregunta: '¿Qué cuenta como distinto en cada juego?',
