@@ -36,8 +36,8 @@
             { ec: [`${ter(p, 'k')} − ${ter(q, `(${n} − k)`)}`], porque: `El segundo término aparece k veces, y ${A} aparece las otras ${n} − k.` }] },
           { pregunta: '¿Qué k deja el término sin x?', opciones: [
             { ec: [`${kk(q)} = 0;   k = ${k}`], bien: true },
-            { ec: [`k = 0`], porque: `Lo que vale 0 es el exponente de x. Con k = 0, ese exponente es ${p * n}.` },
-            { ec: [`k = ${n}`], porque: `Con k = ${n} queda el último término, que tiene x abajo: su exponente es ${n0(-q * n)}.` }] },
+            { ec: [`${ter(q, 'k')} = 0;   k = 0`], porque: `Lo que vale 0 es el exponente completo de x. Con k = 0, ese exponente es ${p * n}.` },
+            { ec: [`${ter(p, `(${n} − k)`)} = 0;   k = ${n}`], porque: `Con k = ${n} queda el último término, que tiene x abajo: su exponente es ${n0(-q * n)}.` }] },
           { pregunta: `Con k = ${k}, ¿cuál es el término?`, opciones: [
             c === 1 ? { ec: [C(n, k)], bien: true } : { ec: [`${C(n, k)} · `, eleva(par0(c), k)], bien: true },
             c === 1 ? { ec: [String(k)], porque: `k dice el lugar. El coeficiente de ese término es ${C(n, k)}.` } : { ec: [C(n, k)], porque: `El ${n0(c)} también se eleva: aparece ${k} veces en ese término.` },
@@ -77,7 +77,7 @@
           { pregunta: '¿Qué son todos esos números juntos?', opciones: [
             { texto: 'El desarrollo completo de un binomio', bien: true },
             { texto: 'Un solo término de un binomio', porque: `Hay un combinatorio para cada k, de 0 a ${n}: están todos los términos.` },
-            { texto: 'Una progresión aritmética', porque: `Los combinatorios no crecen lo mismo cada vez: ${comb(n, 0)}, ${comb(n, 1)}, ${comb(n, 2)}…` }] },
+            { texto: 'Una progresión aritmética, de razón fija', porque: `Los combinatorios no crecen lo mismo cada vez: ${comb(n, 0)}, ${comb(n, 1)}, ${comb(n, 2)}…` }] },
           { pregunta: '¿Qué binomio los produce?', opciones: [
             { ec: E(b), bien: true },
             b === 1 ? { ec: [eleva('(1 − 1)', n)], porque: 'Con una resta, los signos irían alternados. Aquí todos son +.' } : { ec: E(1), porque: b === -1 ? 'Ese da todos los signos +. Aquí van alternados.' : `Ese da los combinatorios solos. Aquí van con 1, ${b}, ${b * b}…, las potencias de ${b}.` },
@@ -103,7 +103,7 @@
           { pregunta: '¿Cómo se calcula?', opciones: [
             { ec: F(arr(n), aba), bien: true },
             { ec: [arr(n)], porque: `Así cuentas cada grupo varias veces, una por cada orden. Falta dividir entre ${aba}.` },
-            { ec: F(`${n}`, `${j}`), porque: `Arriba van ${j} factores que bajan desde ${n}, y abajo los que bajan desde ${j}.` }] }],
+            { ec: F(arr(n) + ` · ${n - j}`, `${j + 1} · ${aba}`), porque: `Sobra un factor arriba y otro abajo: van ${j} y ${j}, tantos como objetos dejas afuera.` }] }],
         cierre: { texto: `Elegir ${k} de ${n} es lo mismo que elegir los ${j} que se quedan.`, ec: [`${C(n, k)} = ${V}`] } };
     } };
 
@@ -167,7 +167,7 @@
             { ec: [`${(r - 1) ** i} = `, eleva(String(r - 1), i)], porque: `Ese queda más lejos de ${N} que ${r ** i}.` }] },
           { pregunta: `Saca el ${r ** i} de la raíz. ¿Qué queda?`, opciones: [
             { ec: [`${r} · `, R(co(1 + p))], bien: true },
-            { ec: [`${r} + `, R(`${abs(x)}`)], porque: `La raíz no se reparte en una ${x > 0 ? 'suma' : 'resta'}. Se saca ${r ** i} como factor.` },
+            { ec: [`${r} ${sg(x)} `, R(`${abs(x)}`)], porque: `La raíz no se reparte en una ${x > 0 ? 'suma' : 'resta'}. Se saca ${r ** i} como factor.` },
             { ec: [`${r ** i} · `, R(co(1 + p))], porque: `Al salir de la raíz, ${r ** i} se convierte en ${r}.` }], queda: { ec: [`${r} · `, R(co(1 + p))] } },
           { pregunta: `Esa raíz es elevar a 1/${i}. ¿Cuánto vale, casi?`, opciones: [
             { ec: [`1 ${S} ${co(abs(p) / i)}`], bien: true },
