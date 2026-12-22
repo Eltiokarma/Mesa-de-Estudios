@@ -618,17 +618,19 @@
       const seguir = controles.querySelector('.te-play[aria-pressed="true"]');
       if (seguir && !quieto()) seguir.click();
     };
-    const revisar = () => {
+    // deCaso: el toque fue en el control «Caso». «Muéstrame», «Volver al inicio» y un caso guardado traen sus propios
+    // dₒ, f y θ: ahí no se ponen los valores de partida del caso (si no, «Muéstrame» terminaba mostrando otra cosa).
+    const revisar = deCaso => {
       if (!controles.isConnected) { soltar(); return; }
       const extra = {};
-      if (v.caso !== casoAntes) {
+      if (v.caso !== casoAntes && deCaso) {
         const c = O3.CASOS[v.caso];
         extra.o = c.o; if (c.f) extra.f = c.f; if (c.th) extra.th = String(c.th);
       }
       casoAntes = v.caso;
       if (Object.keys(extra).length || claveDe() !== clave) { empezar(extra); clave = claveDe(); }
     };
-    const alCambiar = () => setTimeout(revisar, 0);
+    const alCambiar = ev => { const deCaso = !!(ev && ev.target && ev.target.closest && ev.target.closest('[data-c="caso"]')); setTimeout(() => revisar(deCaso), 0); };
     function soltar() { raiz.removeEventListener('click', alCambiar); raiz.removeEventListener('input', alCambiar); }
     raiz.addEventListener('click', alCambiar); raiz.addEventListener('input', alCambiar);
     if (quieto()) o.pintar({ t: 100 });

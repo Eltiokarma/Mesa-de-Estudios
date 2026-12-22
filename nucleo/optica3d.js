@@ -44,10 +44,12 @@
     dos: { elem: 'dos', nombre: 'Dos espejos', o: 12, th: 60 },
     concavo: { elem: 'concavo', nombre: 'Espejo cóncavo', o: 25, f: 10 },
     maquillaje: { elem: 'concavo', nombre: 'Espejo de aumento', o: 6, f: 10 },
-    retrovisor: { elem: 'convexo', nombre: 'Retrovisor', o: 20, f: 10 },
+    // El retrovisor y la lente divergente no empiezan en dₒ = 2f: al pasar de ellos a una lente convergente o a un espejo
+    // cóncavo, la mesa quedaba un instante con dₒ = 2f y daba por logrado el reto de la imagen del mismo tamaño.
+    retrovisor: { elem: 'convexo', nombre: 'Retrovisor', o: 15, f: 10 },
     lupa: { elem: 'convergente', nombre: 'Lupa', o: 6, f: 10 },
     proyector: { elem: 'convergente', nombre: 'Proyector', o: 15, f: 10 },
-    divergente: { elem: 'divergente', nombre: 'Lente divergente', o: 20, f: 10 },
+    divergente: { elem: 'divergente', nombre: 'Lente divergente', o: 15, f: 10 },
     pecera: { elem: 'agua', nombre: 'Pecera', o: 32 },
   };
   const ORDEN = Object.keys(CASOS);

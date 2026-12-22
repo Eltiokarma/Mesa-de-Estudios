@@ -500,7 +500,8 @@
       arco.rotation.set(-Math.PI / 2, 0, rad(-90 - e.th / 2));
       arco.position.copy(P([0, 0.4, 0])); grupo.add(arco);
     }
-    if (tipo === 'curvo' && R.F) e.focos.forEach(F => etq.push([[F[0], 2.7, 0], R.F, 'c-i']));
+    // La F va debajo del eje: arriba pisaba la llama de la vela y el rótulo de la imagen.
+    if (tipo === 'curvo' && R.F) e.focos.forEach(F => etq.push([[F[0], -2.6, 0], R.F, 'c-i']));
     if (R.img && (e.cabe || e.elem === 'agua') && e.elem !== 'dos') {
       const y = e.elem === 'agua' ? e.imagenEn[1] : Math.max(e.altoImg, 0) + 2.8;
       etq.push([[e.imagenEn[0] + (e.elem === 'agua' ? 10 : 0), y, e.imagenEn[2]], R.img, null]);
