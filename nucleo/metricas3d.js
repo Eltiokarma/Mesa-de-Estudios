@@ -141,7 +141,7 @@
     return {
       cajas: [], cilindros, bolas: [{ en: O, r, mat: 'mar', planeta: true }, { en: [0, -r * 0.115, 0], r: r * 0.16, mat: 'pasto' }], aros: [{ en: [0, T[1], 0], r: r * se, grosor: 0.006 * s, mat: 'espuma' }],
       lineas: [lin('PA', [-x, m, 0], [-x, 0, 0], 'c-o', 1.7), lin('PB', [x, m, 0], [x, -n, 0], 'c-i', 1.2), lin('PT', P, T, null, 1.4), lin('OT', O, T, 'c-gris', 0.6)],
-      rotulos: [rot([-0.05 * s, m * 0.5, 0], `PA = ${f(m)} m`, 'c-o'), rot([x, -n * 0.8, 0], `PB = ${f(PB)} m`, 'c-i'), rot(mez(P, T, 0.62), med('PT', PT))],
+      rotulos: [rot([-0.05 * s, m * 0.5, 0], `PA = ${f(m)} m`, 'c-o'), rot([x, -n - 0.08 * s, 0], `PB = ${f(PB)} m`, 'c-i'), rot(mez(P, T, 0.62), med('PT', PT))],
       centro: [0, (m - n) / 2, 0], radio: s / 2 * 1.12, vista: { giro: -12, inclinacion: 16 }, PT, PB, T, P, O, r,
       alt: `Un faro de ${f(m)} m en un mundo en miniatura de ${f(n)} m de diámetro. Desde arriba, la vista roza el mar en T: PT² = PA · PB = ${f(m)} · ${f(PB)} = ${f(m * PB)}, así que ${med('PT', PT)} en todas las direcciones.`,
     };
@@ -158,7 +158,7 @@
       bolas: [{ en: O, r: R, mat: 'vidrio', op: 0.2 }, { en: [0, 0, 0], r: 0.045 * R, mat: 'plomo' }].concat([[-m, 0, 0], [n, 0, 0], C, D].map(en => ({ en, r: 0.035 * R, mat: 'acero' }))),
       aros: [{ en: O, r: R, grosor: 0.008 * R, mat: 'acero' }],
       lineas: [lin('PA', [0, 0, 0], [-m, 0, 0], 'c-o', 1.6), lin('PB', [0, 0, 0], [n, 0, 0], 'c-i', 1.6), lin('PC', [0, 0, 0], C, null, 1.4), lin('PD', [0, 0, 0], D, 'c-gris', 1.4)],
-      rotulos: [rot([-m * 0.75, 0, 0], `PA = ${f(m)}`, 'c-o'), rot([n * 0.75, 0, 0], `PB = ${f(n)}`, 'c-i'), rot(C, `PC${ig(PC)}${f(PC)}`), rot(D, `PD${ig(PD)}${f(PD)}`)],
+      rotulos: [rot([-m * 0.75, 0, 0], `PA = ${f(m)}`, 'c-o'), rot([n * 0.75, 0, 0], `PB = ${f(n)}`, 'c-i'), rot(C.map(v => v * 1.14), `PC${ig(PC)}${f(PC)}`), rot(D.map(v => v * 1.14), `PD${ig(PD)}${f(PD)}`)],
       centro: [ox, -0.14 * R, 0], radio: 1.3 * R, vista: { giro: -22, inclinacion: 18 }, PC, PD, C, D, O, R,
       alt: `Una bola de vidrio con dos varillas que se cruzan en P. En una, ${f(m)} · ${f(n)} = ${f(m * n)}; en la otra, que gira, PC${ig(PC)}${f(PC)} m y PD${ig(PD)}${f(PD)} m: el producto también es ${f(m * n)}.`,
     };

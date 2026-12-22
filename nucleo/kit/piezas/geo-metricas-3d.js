@@ -120,7 +120,8 @@
       ancla.onBeforeRender = (r, esc3, camara) => {
         const W = r.domElement.clientWidth, H = r.domElement.clientHeight, nd = []; if (!W || !H) return;
         const cam = grupo.worldToLocal(camara.position.clone());
-        for (const w of q.tapas) w.m.material.visible = cam.clone().sub(w.en).dot(w.nor) < 0;
+        // Escondida, además es transparente: así vivo3d no atenúa los rótulos que quedan detrás de ella.
+        for (const w of q.tapas) { const ve = cam.clone().sub(w.en).dot(w.nor) < 0, mt = w.m.material; mt.visible = ve; mt.transparent = !ve; mt.opacity = ve ? 1 : 0; }
         const cs = q.rotulos.map((w, i) => {
           if (!w.w || w.medido !== w.texto.length) { w.w = w.el.offsetWidth; w.h = w.el.offsetHeight; w.medido = w.texto.length; }
           const v = nd[i] = grupo.localToWorld(w.pos.clone()).project(camara);
