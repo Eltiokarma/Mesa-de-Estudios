@@ -2330,6 +2330,57 @@
     },
   };
 
+  // ---------- Laboratorio ----------
+  // Mesa «La deuda en cubitos» (Mesa 8, 22 dic 2026; docs/3d.md): S/ 1000 son un bloque de 10 × 10 × 10 cubitos de S/ 1, y
+  // cada periodo de interés compuesto lo hace crecer por un lado nuevo. Las barras y la esquina (violeta) son el interés
+  // sobre el interés: en el simple no están. Todo sale de nucleo/interes3d.js. Tasas de 6 en 6: se reparten exactas en 2 y
+  // en 3 periodos, y ninguna es la de una Predice (20 % y 40 %).
+  const motor3 = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/interes3d.js') : self.Interes3D);
+  const cta3 = v => motor3().cuenta(v);
+  const casi = (a, b) => Math.abs(a - b) < 1e-6;
+  const lados3 = v => [0, 1, 2].map(k => f2(k < v.n ? 10 + v.r / 10 : 10)).join(' × ');
+  const mesaDeuda3d = {
+    id: 'deuda-3d', titulo: 'La deuda en cubitos', pieza: 'ari-interes-3d',
+    consigna: 'Cada cubito vale S/ 1: el capital mide 10\u00a0×\u00a010\u00a0×\u00a010. Cambia la tasa y los periodos, y gira para mirar por detrás.',
+    controles: [
+      { id: 'caso', etiqueta: 'Caso', opciones: [{ valor: 'prestamo', texto: 'Compuesto' }, { valor: 'contraste', texto: 'Comparar' }, { valor: 'seguido', texto: 'En un año' }, { valor: 'caja', texto: 'Simple' }], inicio: 'prestamo' },
+      { id: 'r', etiqueta: 'Tasa (r)', color: 'c-i', min: 6, max: 30, paso: 6, inicio: 12, unidad: '%', decimales: 0 },
+      { id: 'n', etiqueta: 'Periodos (n)', min: 1, max: 3, paso: 1, inicio: 2, decimales: 0 },
+      { id: 't', etiqueta: 'Separar', min: 0, max: 1, paso: 0.05, inicio: 0, decimales: 2, auto: { velocidad: 0.12, modo: 'rebota' } },
+    ],
+    dibujo: v => ({ datos: motor3().escena(v).datos, estado: {} }),
+    lectura: v => {
+      const q = cta3(v);
+      if (v.caso === 'prestamo') return [`Monto: ${lados3(v)} = ${sol(q.compuesto)}`];
+      if (v.caso === 'contraste') return v.n === 1 ? [`Con un periodo, los dos montos son ${sol(q.simple)}`] : ['Con el compuesto se deben ', F(sol(q.extra)), ' más que con el simple'];
+      if (v.caso === 'seguido') return v.n === 1 ? ['Los dos bloques capitalizan una sola vez al año'] : [`${v.n} veces al año: `, I(pct(v.r)), ` ÷ ${v.n} = `, I(pct(v.r / v.n)), ' cada vez'];
+      return ['Interés simple: ', O('10'), ' × ', I(v.r), ` × ${v.n} = ${sol(q.interes)}`];
+    },
+    invitaciones: [
+      { texto: 'En «Comparar», haz que con el compuesto se deban S/ 90 más que con el simple.',
+        logrado: v => v.caso === 'contraste' && casi(cta3(v).extra, 90),
+        bien: 'Es una sola barra de 10 × 3 × 3 cubitos: el interés que ganó el primer interés.',
+        pista: 'Con dos periodos, la diferencia es una sola barra. ¿Qué grosor le da 90 cubitos?' },
+      { texto: 'En «Simple», guarda dos cajas de forma distinta que den S/ 360 de interés.',
+        logrado: (v, gs) => v.caso === 'caja' && casi(cta3(v).interes, 360) && gs.some(g => g.caso === 'caja' && casi(cta3(g).interes, 360) && g.r !== v.r),
+        bien: 'Las dos cajas tienen 360 cubitos: a menor tasa, más periodos.',
+        pista: 'Son 10 billetes, así que la tasa por los periodos tiene que dar 36.' },
+      { texto: 'En «Compuesto», consigue que cada barra violeta valga S/ 32,40.',
+        logrado: v => v.caso === 'prestamo' && v.n > 1 && casi(v.r * v.r / 10, 32.4),
+        bien: 'La barra mide 10 × 1,8 × 1,8 cubitos: el 18 % de una losa de S/ 180.',
+        pista: 'Con dos periodos aparece una barra: mide 10 por el grosor por el grosor.' },
+      { texto: 'En «Compuesto», haz que la deuda pase del doble de lo prestado.',
+        logrado: v => v.caso === 'prestamo' && cta3(v).compuesto > 2000,
+        bien: 'El bloque mide 13 × 13 × 13 cubitos: S/ 2197. El capital es menos de la mitad.',
+        pista: 'El bloque necesita más de 2000 cubitos. Prueba a crecer por los tres lados.' },
+      { texto: 'En «En un año», haz que la deuda termine en S/ 1331.',
+        logrado: v => v.caso === 'seguido' && casi(cta3(v).compuesto, 1331),
+        bien: 'Son 11 × 11 × 11 cubitos: 10 % tres veces, y no 30 % una sola vez.',
+        pista: '1331 cubitos forman un cubo que mide 11 por cada lado.' },
+    ],
+  };
+  const laboratorio = [mesaDeuda3d];
+
   // ---------- Glosario ----------
   const GLOSARIO = [
     { termino: 'interés', formas: ['intereses', 'interés'], simbolo: 'I', def: 'Dinero que se paga por usar un dinero ajeno durante un tiempo: lo que se gana al prestar o depositar.',
@@ -2395,7 +2446,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/arit-interes.js'],
+    requiere: ['/nucleo/kit/piezas/arit-interes.js', '/nucleo/interes3d.js', '/nucleo/kit/piezas/ari-interes-3d.js'],
     letras: {
       C: 'el capital: el dinero del inicio',
       r: 'el número de la tasa de interés o de descuento (r %)',
@@ -2412,6 +2463,8 @@
       A: 'un capital que no se conoce', B: 'otro capital que no se conoce',
     },
     glosario: GLOSARIO,
+    laboratorio,
+    laboratorioIdeas: { 'deuda-3d': ['simple-compuesto', 'interes-simple', 'tasas'] },
     historia: {
       texto: 'En 1683, Jacob Bernoulli se preguntó qué pasa con un capital si el interés se suma cada vez más seguido. El monto crece, pero no sin límite: se acerca a un tope que hoy relacionamos con el número e. Él todavía no tenía la relación moderna entre exponenciales y logaritmos. La lección sigue viva: capital, tasa por periodo y número de periodos se fijan antes de calcular.',
       pregunta: '¿Ganarías más si te pagaran interés cada minuto?',

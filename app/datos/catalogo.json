@@ -4034,7 +4034,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/interes-y-descuento.js",
       "requiere": [
-       "/nucleo/kit/piezas/arit-interes.js"
+       "/nucleo/kit/piezas/arit-interes.js",
+       "/nucleo/interes3d.js",
+       "/nucleo/kit/piezas/ari-interes-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -4045,7 +4047,7 @@
        "descuento-racional": "Descuento racional",
        "vencimiento-comun": "Vencimiento común"
       },
-      "terminos": 41
+      "terminos": 42
      }
     },
     {
