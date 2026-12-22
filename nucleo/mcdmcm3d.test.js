@@ -46,7 +46,8 @@ test('faros cada 12, 8 y 6 s: juntos a los 24 y a los 48 s', () => {
   assert.equal(e('faros', 7, 11, 5, 24, 60).mcm, 385);
 });
 test('el tiempo arma la figura y no cambia la cuenta', () => {
-  assert.equal(lote(e('caja', 12, 8, 6, 2, 0), 'piezas').ver, 0);
+  assert.equal(lote(e('caja', 12, 8, 6, 2, 0), 'piezas').ver, 72);     // detenida al empezar: completa
+  assert.equal(lote(e('caja', 12, 8, 6, 2, 0.5), 'piezas').ver, 3);
   assert.equal(lote(e('caja', 12, 8, 6, 2, 6), 'piezas').ver, 36);
   assert.equal(lote(e('caja', 12, 8, 6, 2, 12), 'piezas').ver, 72);
   assert.equal(e('caja', 12, 8, 6, 2, 0).cantidad, 72);

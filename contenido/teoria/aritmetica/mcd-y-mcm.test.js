@@ -650,3 +650,19 @@ test('«En el mundo» (29 nov; docs/teoria.md, 4k): las seis ideas lo traen desp
     for (const x of fichas(I.mundo)) assert.equal(x.v, `c-${def.colores[x.m]}`, `${I.id}: ${JSON.stringify(x)}`);
   }
 });
+
+test('mesa «¿MCD o MCM? Cinco escenas» (Mesa 7): va primera, conserva el id y los controles de «La caja que se llena», y sus lecturas', () => {
+  const m = def.laboratorio[0], lee = v => plano(m.lectura(v));
+  assert.equal(m.id, 'caja-que-se-llena');
+  assert.deepEqual(m.controles.map(c => c.id), ['caso', 'a', 'b', 'c', 'm', 't']);
+  // Un caso guardado antes no trae `caso` ni `t`: abre la caja, y el reto de la caja lo sigue reconociendo.
+  const viejo = { a: 12, b: 8, c: 6, m: 2 };
+  assert.match(lee(viejo), /72, justo \(MCD\)/);
+  assert.equal(m.dibujo(viejo).datos.caso, 'caja');
+  assert.equal(m.invitaciones[0].logrado(viejo), true);
+  assert.match(lee({ caso: 'faros', a: 4, b: 6, c: 8, m: 24, t: 10 }), /24 s \(MCM\)/);
+  assert.match(lee({ caso: 'caja', a: 2, b: 2, c: 2, m: 9, t: 10 }), /no cabe ninguno/);
+  // Los retos que piden elegir la escena no se cumplen con la del otro tipo.
+  assert.equal(m.invitaciones[1].logrado({ caso: 'caja', a: 4, b: 6, c: 8, m: 2, t: 0 }), false);
+  assert.equal(m.invitaciones[2].logrado({ caso: 'ladrillos', a: 12, b: 9, c: 6, m: 36, t: 0 }), false);
+});

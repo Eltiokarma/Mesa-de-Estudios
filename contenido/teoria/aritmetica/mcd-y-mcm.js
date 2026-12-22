@@ -2685,6 +2685,8 @@
     dibujo: v => ({ datos: e3(v).datos, estado: {} }),
     lectura: v => {
       const r = e3(v), x = r.exacto, M = r.mejor, p = r.partes, s = `${r.sobra[0]}, ${r.sobra[1]} y ${r.sobra[2]}`;
+      if (r.caso === 'caja' && !r.cantidad) return [`Cubos de ${r.m} cm: `, sb('no cabe ninguno')];
+      if (r.caso === 'poza' && p.includes(0)) return [`Losetas de ${r.m} dm: `, sb('no caben enteras')];
       if (r.caso === 'caja') return x ? ['Cubos de ', dv(`${r.m} cm`), `: ${p.join(' × ')} = ${r.cantidad}, justo${M ? ' (MCD)' : ''}`] : [`Cubos de ${r.m} cm: sobran `, sb(`${s} cm`)];
       if (r.caso === 'poza') return x ? [`${r.cantidad} losetas de `, dv(`${r.m} dm`), `, justo${M ? ' (MCD)' : ''}`] : [`Losetas de ${r.m} dm: sobran `, sb(`${s} dm`)];
       if (r.caso === 'kits') return x ? [dv(plural(r.m, 'bandeja', 'bandejas')), `: ${p[0]}, ${p[1]} y ${p[2]} en cada una${M ? ' (MCD)' : ''}`] : [`${plural(r.m, 'bandeja', 'bandejas')}: sobran `, sb(s)];
@@ -2849,7 +2851,7 @@
 
   return {
     unidad: 'aritmetica.mcd-y-mcm',
-    version: '0.3.2',
+    version: '0.4.0',
     calidad: 2,
     estado: 'completa',
     colores: COLORES,

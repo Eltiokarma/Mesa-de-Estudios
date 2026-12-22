@@ -25,7 +25,7 @@
   const VAR = { 'c-i': '#07746e', 'c-f': '#6b3dbd', 'c-o': '#a95300' };
   const OBJ = {
     claro: '#e6ddd0', carton: '#d6b88e', cartonOsc: '#5e4a44', mesa: '#c3a184', cinta: '#efe6d2', pasto: '#a5b886', piedra: '#cfcac2', cemento: '#aeaaa3',
-    hoja: '#7f9a6c', maceta: '#c79a86', cerco: '#e9e2d6', cuaderno: '#8db4da', lapiz: '#e9c84f', borrador: '#eec0c6', pizarra: '#4d4a55', marco: '#c9ab8a',
+    hoja: '#7f9a6c', maceta: '#c79a86', cerco: '#f6f1e8', tierra: '#b59c84', cuaderno: '#8db4da', lapiz: '#e9c84f', borrador: '#eec0c6', pizarra: '#4d4a55', marco: '#c9ab8a',
     arcilla: '#cf9883', arena: '#e3d3a8', bolsa: '#dcd8d0', palo: '#cdb08c', suelo: '#d5cdc2',
     noche: '#26304a', mar: '#34486b', roca: '#8a8490', torre: '#f1ede6', banda: '#7f93ad', luz: '#ffe58a', apagada: '#8c8a80', luna: '#f6efd8', tablon: '#a88f74', bote: '#e8e2d8',
   };
@@ -45,10 +45,11 @@
       const s = Math.max(A, P) * 0.32;
       pon([0, -0.35, 0], [A + 2.6 * s, 0.5, P + 2.6 * s], 'mesa');
     } else if (d.caso === 'poza') {
-      const w = 0.6, g = 2.4, y = -0.12;                      // borde de piedra y pasto alrededor del hueco
+      const w = 0.6, g = 1.9, y = -0.12, t = -H / 2 - 0.35;    // borde de piedra, pasto y, debajo, la tierra que rodea el hueco
       for (const s of [-1, 1]) {
         pon([0, 0, s * (P / 2 + w / 2)], [A + 2 * w, 0.2, w], 'piedra'); pon([s * (A / 2 + w / 2), 0, 0], [w, 0.2, P], 'piedra');
         pon([0, y, s * (P / 2 + w + g / 2)], [A + 2 * (w + g), 0.2, g], 'pasto'); pon([s * (A / 2 + w + g / 2), y, 0], [g, 0.2, P + 2 * w], 'pasto');
+        pon([0, t, s * (P / 2 + (w + g) / 2 + 0.05)], [A + 2 * (w + g), H + 0.3, w + g - 0.1], 'tierra'); pon([s * (A / 2 + (w + g) / 2 + 0.05), t, 0], [w + g - 0.1, H + 0.3, P], 'tierra');
       }
       const n = 7, L = A + 2 * (w + g), z = -P / 2 - w - g + 0.15;
       for (let i = 0; i < n; i++) pon([-L / 2 + (i + 0.5) * L / n, 0.9, z], [L / n * 0.62, 1.9, 0.12], 'cerco');
@@ -61,7 +62,7 @@
       pon([0, -4.5 * h, 0], [u * 2, h * 2, u * 1.75], 'suelo');
       for (const z of [-0.45, -0.15, 0.15, 0.45]) pon([0, -h * 0.6, z * u], [u * 1.08, h * 1.1, u * 0.2], 'palo');
       for (const x of [-0.46, 0, 0.46]) pon([x * u, -h * 2.3, 0], [u * 0.12, h * 2.3, u * 1.06], 'palo');
-      for (let i = 0; i < 3; i++) pon([u * 0.8, -h * 3.5 + (i + 0.5) * u * 0.11, -u * 0.35], [u * 0.3, u * 0.1, u * 0.46], 'bolsa');
+      for (let i = 0; i < 3; i++) pon([u * 0.77, -h * 3.5 + (i + 0.5) * u * 0.11, -u * 0.35], [u * 0.3, u * 0.1, u * 0.46], 'bolsa');
     } else {
       pon([0, 0.06, 0.95], [6.5, 0.1, 1.5], 'tablon');
       for (let i = 0; i <= 6; i++) pon([i - 3, 0.115, 0.95], [0.03, 0.02, 1.5], 'torre');      // una raya cada 10 segundos
@@ -111,7 +112,7 @@
   // Lo que arma la escena: todo menos el tiempo (cuántas piezas se ven, qué faro destella y dónde va el bote).
   const forma = d => JSON.stringify([d.escena, d.exacto]);
   // Mallas y triángulos que arma la escena viva (presupuesto de docs/3d.md); lo usa la prueba.
-  const EXTRA = { caja: 7, poza: 13, kits: 0, ladrillos: 3, faros: 30 };
+  const EXTRA = { caja: 11, poza: 13, kits: 0, ladrillos: 3, faros: 30 };
   const mallas = d => new Set(escenario(d).map(c => c.mat)).size + lista(d.lotes).filter(l => l.cajas.length).length + EXTRA[d.caso];
   const triangulos = d => escenario(d).length * 12 + lista(d.lotes).reduce((s, l) => s + l.cajas.length * (l.cara ? 2 : l.forma === 'bola' ? 80 : 12), 0) + 2600;
 
@@ -149,18 +150,19 @@
         adentro('izq', [-A / 2 - g, H / 2, 0], P, H, 'carton'); adentro('der', [A / 2 + g, H / 2, 0], P, H, 'carton');
         const bordes = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry((A + 2 * g) * k, H * k, (P + 2 * g) * k)), new T.LineBasicMaterial({ color: new T.Color(OBJ.cartonOsc) }));
         bordes.position.copy(V([0, H / 2, 0])); grupo.add(bordes);
-        // Las cuatro solapas abiertas, caídas hacia afuera, y un rollo de cinta en la mesa.
-        const F = Math.min(A, P) * 0.3, y = H - F * 0.32, sol = [];
-        for (const s of [-1, 1]) sol.push([[0, y, s * (P / 2 + F * 0.42)], [A, 0.08, F], [s * 0.65, 0, 0]], [[s * (A / 2 + F * 0.42), y, 0], [F, 0.08, P], [0, 0, -s * 0.65]]);
-        const im = new T.InstancedMesh(cubo, h.material(OBJ.carton), 4); im.frustumCulled = false;
-        sol.forEach(([p, t, r], i) => im.setMatrixAt(i, m4.compose(V(p), new T.Quaternion().setFromEuler(new T.Euler(...r)), new T.Vector3(t[0] * k, t[1] * k, t[2] * k)))); grupo.add(im);
-        const s = Math.max(A, P), ro = malla(new T.TorusGeometry(s * 0.07 * k, s * 0.025 * k, 8, 20), 'cinta', [A / 2 + s * 0.28, -0.1 + s * 0.025, -P / 2 - s * 0.12]); ro.rotation.x = Math.PI / 2;
+        // Las cuatro solapas abiertas hacia arriba y afuera, vistas solo por dentro: la de adelante no tapa los cubos. Y un
+        // rollo de cinta en la mesa.
+        const F = Math.min(A, P) * 0.3, an = 0.75, sale = F / 2 * Math.sin(an), y = H + F / 2 * Math.cos(an);
+        for (const [c, w, x, z] of [['fondo', A, 0, -P / 2 - sale], ['frente', A, 0, P / 2 + sale], ['izq', P, -A / 2 - sale, 0], ['der', P, A / 2 + sale, 0]]) {
+          const m = new T.Mesh(new T.PlaneGeometry(w * k, F * k), h.material(OBJ.carton)); m.quaternion.copy(CARA[c]).multiply(eje(1, 0, 0, -an)); m.position.copy(V([x, y, z])); grupo.add(m);
+        }
+        const s = Math.max(A, P), ro = malla(new T.TorusGeometry(s * 0.07 * k, s * 0.025 * k, 8, 20), 'cinta', [A / 2 + s * 0.16, -0.1 + s * 0.025, P / 2 - s * 0.12]); ro.rotation.x = Math.PI / 2;
       }
       if (d.caso === 'poza') {
         const g = 0.05;
         adentro('piso', [0, -H - g, 0], A, P, 'cemento'); adentro('fondo', [0, -H / 2, -P / 2 - g], A, H, 'cemento'); adentro('frente', [0, -H / 2, P / 2 + g], A, H, 'cemento');
         adentro('izq', [-A / 2 - g, -H / 2, 0], P, H, 'cemento'); adentro('der', [A / 2 + g, -H / 2, 0], P, H, 'cemento');
-        for (const [x, z, s] of [[-A / 2 - 1.8, -P / 2 - 1.5, 1], [A / 2 + 1.8, -P / 2 - 1.4, 1.2]]) {
+        for (const [x, z, s] of [[-A / 2 - 1.5, -P / 2 - 1.3, 0.9], [A / 2 + 1.5, -P / 2 - 1.3, 1]]) {
           malla(new T.CylinderGeometry(0.62 * s * k, 0.45 * s * k, 0.9 * s * k, 16), 'maceta', [x, 0.45 * s, z]);
           malla(new T.IcosahedronGeometry(0.95 * s * k, 1), 'hoja', [x, 1.65 * s, z]); malla(new T.IcosahedronGeometry(0.6 * s * k, 1), 'hoja', [x + 0.4 * s, 2.5 * s, z]);
         }
@@ -168,7 +170,7 @@
       if (d.caso === 'ladrillos') {
         const u = Math.max(A, 4), al = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(A * k, A * k, A * k)), new T.LineBasicMaterial({ color: new T.Color(color(d.exacto ? 'c-f' : 'cartonOsc')) }));
         al.position.copy(V([0, A / 2, 0])); grupo.add(al);
-        malla(new T.ConeGeometry(u * 0.27 * k, u * 0.24 * k, h.SEG), 'arena', [-u * 0.78, -0.004 * u, -u * 0.45]);
+        malla(new T.ConeGeometry(u * 0.27 * k, u * 0.24 * k, h.SEG), 'arena', [-u * 0.76, -0.004 * u, u * 0.3]);
       }
       const faros = [];
       let bote = null;
@@ -204,7 +206,7 @@
       const bola = new T.IcosahedronGeometry(0.5, 1), hoja = new T.PlaneGeometry(1, 1), lotes = [];
       for (const l of d.lotes) {
         if (!l.cajas.length) { lotes.push(null); continue; }
-        const mat = l.forma === 'bola' ? new T.MeshBasicMaterial({ color: new T.Color(OBJ.luz) }) : h.material(color(l.color), l.vidrio ? { transparent: true, opacity: 0.38, depthWrite: false } : undefined);
+        const mat = l.forma === 'bola' ? new T.MeshBasicMaterial({ color: new T.Color(OBJ.luz) }) : h.material(color(l.color), l.vidrio ? { transparent: true, opacity: 0.3, depthWrite: false } : undefined);
         const im = instancias(l.forma === 'bola' ? bola : l.cara ? hoja : cubo, mat, l.cajas, l.cara);
         if (l.vidrio) im.renderOrder = 5;
         lotes.push(im);
