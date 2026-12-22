@@ -87,6 +87,8 @@
       caja([1.55, 1.2, 0.35], [0.6, 0.6, 0.7], 'maderaOsc'), cil([1.55, 1.2, 0.73], 0.13, 0.06, 'metal'), cil([1.55, 1.2, 0.9], 0.03, 0.3, 'metal'), cil([1.55, 1.2, 1.12], 0.24, 0.28, 'lampara', 0.14),
       caja([1.93, -0.9, 0.95], [0.08, 0.9, 1.9], 'maderaOsc'), esf([1.86, -1.2, 0.95], 0.05, 'metal'),
       caja([0.2, -0.7, 0.02], [1.9, 1.2, 0.04], 'colcha'),
+      caja([-1.7, -1.2, 0.4], [0.7, 0.9, 0.06], 'maderaOsc'), ...[[-2, -1.6], [-1.4, -1.6], [-2, -0.8], [-1.4, -0.8]].map(([x, y]) => caja([x, y, 0.19], [0.06, 0.06, 0.38], 'maderaOsc')),
+      cil([-1.7, -1.2, 0.53], 0.12, 0.2, 'adobe', 0.16), esf([-1.7, -1.2, 0.78], 0.22, 'copa'),
     ],
     libro: k => {
       const R2 = Math.SQRT1_2, L = 2.1, sep = [0.3 * k, 0.1 * k], u = [1 / Math.sqrt(10), -3 / Math.sqrt(10)];
@@ -96,6 +98,10 @@
         caja([sep[0] + u[0] * 1.1, sep[1] + u[1] * 1.1, 1.3], [1.8, 0.03, 2.45], 'papel', { giro: -71.5651 }),
         // Las hojas pegadas a cada tapa.
         caja([-R2 * 1.1 + 0.06, -R2 * 1.1 - 0.06, 1.3], [1.7, 0.12, 2.45], 'papel', { giro: 45 }), caja([R2 * 1.1 - 0.06, -R2 * 1.1 - 0.06, 1.3], [1.7, 0.12, 2.45], 'papel', { giro: -45 }),
+        // Renglones en la página izquierda y un dibujo con su pie en la derecha.
+        ...[2.2, 1.9, 1.6, 1.3, 1, 0.7].map((z, i) => caja([-R2 * 1.05 + R2 * 0.147, -R2 * 1.05 - R2 * 0.147, z], [i ? 1.3 : 0.7, 0.02, 0.07], 'cafe', { giro: 45 })),
+        caja([R2 * 1.15 - R2 * 0.147, -R2 * 1.15 - R2 * 0.147, 1.75], [1.2, 0.02, 0.9], 'vidrio', { giro: -45 }),
+        ...[1, 0.7].map(z => caja([R2 * 1.15 - R2 * 0.147, -R2 * 1.15 - R2 * 0.147, z], [1.2, 0.02, 0.07], 'cafe', { giro: -45 })),
         cil([2.25, -2, 0.33], 0.3, 0.66, 'loza', 0.34), cil([2.25, -2, 0.65], 0.29, 0.04, 'cafe'),
         caja([-1.7, -2.15, 0.04], [1.3, 0.09, 0.09], 'lapiz', { giro: 12 }), caja([-1.02, -2.005, 0.04], [0.14, 0.08, 0.08], 'maderaOsc', { giro: 12 }),
       ];
@@ -106,6 +112,12 @@
       for (const z of [1, 3]) for (const x of [-1, 1]) o.push(caja([x, 1.48, z + 0.1], [0.9, 0.06, 0.9], 'vidrio'));
       o.push(caja([-1, 0.5, 2.36], [1.2, 0.7, 0.08], 'maderaOsc'), caja([-1, 0.5, 2.18], [0.9, 0.5, 0.28], 'maderaOsc'), caja([-1, 0.6, 2.62], [0.5, 0.06, 0.4], 'negro'));
       o.push(cil([1.2, 0.7, 4.5], 0.5, 0.9, 'negro'), cil([1.2, 0.7, 5], 0.5, 0.16, 'negro', 0.2));
+      // Parapeto de la azotea, puerta de la calle, línea de la pista y dos macetas.
+      o.push(caja([0, 1.55, 4.2], [4.1, 0.1, 0.4], 'ladrillo'), caja([-1.95, 0, 4.2], [0.08, 2.9, 0.4], 'ladrillo'), caja([-0.1, 1.48, 0.75], [0.7, 0.06, 1.5], 'maderaOsc'));
+      for (const x of [-2, -0.6, 0.8, 2.2]) o.push(caja([x, -2.3, -0.23], [0.8, 0.09, 0.02], 'papel'));
+      for (const x of [-1.5, -0.9]) o.push(cil([x, -1.1, 2.18], 0.12, 0.3, 'adobe', 0.17), esf([x, -1.1, 2.45], 0.22, 'copa'));
+      // La fachada de atrás también tiene ventanas.
+      for (const z of [1, 3]) for (const x of [-1, 1]) o.push(caja([x, 1.62, z + 0.1], [0.9, 0.06, 0.9], 'vidrio'));
       // El montacargas lleva dos cajas: suben con el plano 3.
       o.push(caja([0.7, -0.2, k + 0.33], [0.7, 0.7, 0.6], 'carton'), caja([1.3, 0.1, k + 0.22], [0.42, 0.42, 0.4], 'carton'));
       o.push(cil([-2.75, -1.5, 0.3], 0.09, 1.1, 'maderaOsc'), esf([-2.75, -1.5, 1.2], 0.5, 'copa'));
@@ -120,13 +132,18 @@
         caja([0.55, 0.3, 0.12], [0.6, 1.7, 0.2], 'colcha'), caja([0.55, 0.95, 0.27], [0.45, 0.3, 0.12], 'almohada'), caja([-0.6, 0.7, 0.3], [0.5, 0.4, 0.6], 'mochila'),
         ...[0, 72, 144, 216, 288].map(g => esf([1.5 + 0.32 * Math.cos(g * Math.PI / 180), -2.35 + 0.32 * Math.sin(g * Math.PI / 180), -0.05], 0.13, 'asfalto')),
         cil([1.5, -2.35, 0.1], 0.18, 0.4, 'lampara', 0.01),
-        cil([-2.5, 1.5, 0.2], 0.1, 0.6, 'maderaOsc'), cil([-2.5, 1.5, 1], 0.6, 1.2, 'copa', 0.03), cil([-2.5, 1.5, 1.7], 0.42, 1, 'copa', 0.02),
+        // Bosque alrededor, para que se vea fondo desde cualquier lado.
+        ...[[-2.5, 1.5, 1], [2.55, 1.6, 0.8], [0.3, 2.75, 1], [-2.7, -0.9, 0.6]].flatMap(([x, y, e]) => [cil([x, y, 0.2 * e], 0.1 * e, 0.6 * e, 'maderaOsc'),
+          cil([x, y, e], 0.6 * e, 1.2 * e, 'pino', 0.03), cil([x, y, 1.7 * e], 0.42 * e, e, 'pino', 0.02)]),
       ];
     },
     panel: () => {
       const L = 2.6, b = 0.09, sobre = (x, y) => [x - b, y, 2 - x - b], o = [
         caja([0.15, 0, -0.95], [3.9, 3.6, 1.8], 'adobe'), caja([0.15, 0, -0.03], [4.3, 4, 0.12], 'concreto'), caja([0.15, 0, -1.9], [5.6, 5, 0.12], 'pasto'),
         caja([-0.8, -1.82, -1.2], [0.8, 0.08, 1.3], 'maderaOsc'), caja([1, -1.82, -0.8], [0.9, 0.08, 0.7], 'vidrio'),
+        // La parte de atrás: otra ventana y la batería que carga el panel; al costado, un cactus en su maceta.
+        caja([1, 1.82, -0.8], [0.9, 0.08, 0.7], 'vidrio'), caja([-0.9, 1.9, -1.1], [0.7, 0.3, 0.9], 'metal'), cil([-0.95, 1.9, -0.25], 0.04, 0.9, 'negro'),
+        cil([2.4, -1.5, -1.65], 0.2, 0.4, 'ladrillo', 0.28), cil([2.4, -1.5, -1.1], 0.14, 0.8, 'pino'), esf([2.4, -1.5, -0.7], 0.14, 'pino'),
         caja(sobre(0.15, 0), [L * 1.39, 3, 0.06], 'metal', { inclina: -45 }),
       ];
       for (const x of [-0.72, 0.15, 1.02]) for (const y of [-0.98, 0, 0.98]) o.push(caja([x - 0.05, y, 2 - x - 0.05], [1.12, 0.88, 0.05], 'celda', { inclina: -45 }));
@@ -139,13 +156,13 @@
     edificio: ['la azotea', 'el segundo piso', 'el montacargas'], carpa: ['la lona izquierda', 'la lona derecha', 'la estera'],
     panel: ['el marco', 'las celdas', 'el vidrio'],
   };
-  // Dónde va el rótulo de cada ecuación: un punto de su plano, lejos de los otros rótulos.
+  // Dónde va el rótulo de cada ecuación: un punto de su plano, elegido para que no se pise con los otros al girar.
   const ROTULO = {
-    cuarto: k => { const x = Math.max(-1.4, k - 3.8); return [[2, -1.5, 1.5], [-1.5, 2, 4.6], [x, -1.8, (6 + k - x) / 2]]; },
-    libro: k => [[-1.55, -1.55, 2.2], [1.6, -1.6, 0.6], [0.3 * k + 0.55, 0.1 * k - 1.65, 2.8]],
-    edificio: k => [[-2.1, -1.8, 4], [2.2, -1.8, 2], [0.2, -1.8, k]],
+    cuarto: k => [[2, -1.68, 0.25], [-2.16, 2, 3.63], [2.24, -1.68, (3.76 + k) / 2]],
+    libro: k => [[2.07, 2.07, 2.85], [-2.07, 2.07, 2.17], [0.69 + 0.3 * k, -2.07 + 0.1 * k, 2.85]],
+    edificio: k => [[-2.3, -1, 4], [-2.3, -1, 2], [2.3, -1.7, k]],
     carpa: k => [[-1.7, -1.9, 0.3], [1.7, -1.9, 0.3], [2.4, 1.5, k / 2]],
-    panel: k => [[-1.1, -1.5, 3.1], [0.4, 1.6, 1.6], [1.3, -1.5, 0.7 + k / 3]],
+    panel: k => [[-0.25, 0.94, 2.25], [1.46, 0.76, 0.54], [-1.16, 1.53, 3.16 + k / 3]],
   };
   const QUE = {
     punto: r => `Comparten un punto: (${r.punto.map(f).join('; ')})`, recta: () => 'Comparten una recta: infinitas soluciones',

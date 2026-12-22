@@ -28,7 +28,7 @@
   const OBJ = {
     madera: '#dcc7a6', maderaOsc: '#5a4a3e', vidrio: '#cfe4ea', tela: '#f3eee4', colcha: '#c9bfcf', almohada: '#fbf8f1', metal: '#a9afb6',
     lampara: '#f4d98c', mesa: '#c9a883', papel: '#f6f0e1', loza: '#ebe5da', cafe: '#54443b', lapiz: '#e7c34a', asfalto: '#97929a',
-    concreto: '#d3cdc3', ladrillo: '#d9ab92', negro: '#33373d', carton: '#d4b58a', copa: '#a8c294', pasto: '#c6d3a9', mochila: '#7f8894',
+    concreto: '#d3cdc3', ladrillo: '#d9ab92', negro: '#33373d', carton: '#d4b58a', copa: '#a8c294', pino: '#8fae85', pasto: '#c6d3a9', mochila: '#7f8894',
     adobe: '#e3c3a0', celda: '#3a4350',
   };
   const VISTA = {
@@ -125,7 +125,7 @@
       const color = i => (EC[i] ? h.varCss(`--${EC[i]}`, VAR[EC[i]]) : azul);
       const V = p => new T.Vector3(...escena(d, p)), tocables = [], SEG = h.SEG;
       // Las partes que son el plano mismo (tapas, lonas) llevan el color de su ecuación, aclarado.
-      const claro = c => `#${new T.Color(c).lerp(new T.Color('#fffaf0'), 0.45).getHexString()}`;
+      const claro = c => `#${new T.Color(c).lerp(new T.Color('#fffaf0'), 0.3).getHexString()}`;
       const mats = {};
       const mat = m => mats[m] || (mats[m] = h.material(/^ec/.test(m) ? claro(color(+m[2] - 1)) : OBJ[m] || OBJ.concreto));
       for (const o of d.objetos) {
