@@ -359,7 +359,7 @@ test('mesa 3D: la lectura reparte la energía como la cuenta a mano, y cada reto
   assert.equal(mesa.id, 'energia-3d');
   for (const E of [20, 30, 40, 50, 60]) for (const [gas, cv] of [['diatomico', 2.5], ['monoatomico', 1.5]]) for (const t of [0.25, 0.5, 1]) {
     // [entra, primera parte, segunda parte], con W = Q/(cv + 1) a presión fija y η = 1 − 300/600.
-    const q = E * t, esp = { libre: [q, q * cv / (cv + 1), q / (cv + 1)], trabado: [q, q, 0], bano: [q, 0, q], inflador: [0, q], motor: [q, q / 2, q / 2] };
+    const q = E * t, esp = { libre: [q, q * cv / (cv + 1), q / (cv + 1)], trabado: [q, q, 0], bano: [q, 0, q], inflador: [0, q], motor: [q / 2, q / 2] };
     for (const caso of Object.keys(esp)) {
       const ns = numeros(mesa.lectura({ caso, gas, E, t }));
       esp[caso].forEach((x, i) => assert.ok(Math.abs(ns[i] - x) <= 0.0501, `${caso} ${gas} ${E} ${t}: ${ns} ≠ ${esp[caso]}`));

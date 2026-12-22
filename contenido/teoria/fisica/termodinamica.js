@@ -2275,18 +2275,18 @@
   const cerca3 = (x, y) => Math.abs(x - y) < 1e-6;
   const mesaEnergia3d = {
     id: 'energia-3d', titulo: 'La misma energía, cinco destinos', pieza: 'fis-termo-3d',
-    consigna: 'Elige una máquina y mira, en las dos columnas, cuánta energía entra y a dónde va. El tiempo no está a escala. Gira la mesa con el dedo.',
+    consigna: 'Elige una máquina. Las dos columnas muestran cuánta energía entra y a dónde va. El tiempo no es el real. Gira la mesa.',
     controles: [
       { id: 'caso', etiqueta: 'Máquina', opciones: [{ valor: 'libre', texto: 'Pistón libre' }, { valor: 'trabado', texto: 'Pistón trabado' }, { valor: 'bano', texto: 'Baño de agua' },
         { valor: 'inflador', texto: 'Inflador' }, { valor: 'motor', texto: 'Motor' }], inicio: 'libre' },
       { id: 'gas', etiqueta: 'Gas', opciones: [{ valor: 'diatomico', texto: 'Aire' }, { valor: 'monoatomico', texto: 'Helio' }], inicio: 'diatomico' },
       { id: 'E', etiqueta: 'Energía que entra', min: 20, max: 60, paso: 10, inicio: 50, unidad: 'J', decimales: 0 },
-      { id: 't', etiqueta: 'Avance', min: 0, max: 1, paso: 0.05, inicio: 0, decimales: 2, auto: { velocidad: 0.2, modo: 'repite' } },
+      { id: 't', etiqueta: 'Avance', min: 0, max: 1, paso: 0.1, inicio: 0, decimales: 1, auto: { velocidad: 0.2, modo: 'repite' } },
     ],
     dibujo: val => ({ datos: t3(val).datos, estado: {} }),
     lectura: val => {
       const r = t3(val), J = x => `${f(x, 1)} J`;
-      if (r.caso === 'motor') return [QCAL, ' = W + ', QFRIO, ': ', pQ(J(r.Q)), ` = ${J(r.W)} + `, pQ(J(r.Qf))];
+      if (r.caso === 'motor') return [`W = ${J(r.W)} y `, QFRIO, ' = ', pQ(J(r.Qf)), ': la mitad'];
       if (r.caso === 'inflador') return [QQ, ' = ', pQ('0 J'), `: ΔU = −W = ${J(r.dU)}`];
       return [QQ, ' = ΔU + W: ', pQ(J(r.Q)), ` = ${J(r.dU)} + ${J(r.W)}`];
     },
@@ -2301,11 +2301,11 @@
         pista: 'Guarda uno, cambia solo la máquina y guarda el otro.' },
       { texto: 'Con el pistón libre, haz que el gas termine con 20 J de trabajo hecho.',
         logrado: val => val.caso === 'libre' && cerca3(fin3(val).W, 20),
-        bien: '50 J de calor en helio: 30 J suben su energía interna y 20 J levantan las pesas.',
+        bien: 'El helio guarda 30 J y usa los otros 20 J en levantar las pesas.',
         pista: 'Prueba con el helio: usa en trabajo una parte mayor del calor que el aire.' },
       { texto: 'Con el pistón trabado, haz que la presión termine en 240 kPa.',
         logrado: val => val.caso === 'trabado' && cerca3(fin3(val).P, 240),
-        bien: 'El gas subió de 300 K a 360 K. Hay otra manera: cambia el gas y busca su energía.',
+        bien: 'El gas llegó a 360 K. Hay otra manera: cambia el gas y la energía.',
         pista: 'A volumen fijo, la presión crece en proporción a la temperatura en kelvin.' },
       { texto: 'Pausa el inflador cuando el gas pase de 350 K, sin que haya entrado calor.',
         logrado: val => val.caso === 'inflador' && t3(val).T > 350,

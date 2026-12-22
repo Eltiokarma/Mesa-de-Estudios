@@ -81,8 +81,8 @@
     const r = motor().carnot({ Tc: T_CAL, Tf: T_FRIO, Qc: v.E }), Q = r.Qc * v.t, W = r.W * v.t, Qf = r.Qf * v.t;
     const giro = 2 * Math.PI * v.t;
     return {
-      Q, W, Qf, dU: 0, eta: r.eta, flujo: { Q: r.Qc, W: r.W, Qf: r.Qf }, entra: { id: 'Q', J: Q, rotulo: `Q_cal = ${f(Q)} J` },
-      sale: [{ id: 'Qf', J: Qf, rotulo: `Q_frío = ${f(Qf)} J` }, { id: 'W', J: W, rotulo: `W = ${f(W)} J` }],
+      Q, W, Qf, dU: 0, eta: r.eta, flujo: { Q: r.Qc, W: r.W, Qf: r.Qf }, entra: { id: 'Q', J: Q, rotulo: `Entra ${f(Q)} J` },
+      sale: [{ id: 'Qf', J: Qf, rotulo: `Echa ${f(Qf)} J` }, { id: 'W', J: W, rotulo: `W = ${f(W)} J` }],
       motor: { giro, sube: SUBE * v.t, masa: r.W / (G * SUBE), biela: BIELA, tambor: R_TAMBOR },
       particulas: [], rotulos: { Tcal: `${T_CAL} K`, Tfrio: `${T_FRIO} K` },
     };

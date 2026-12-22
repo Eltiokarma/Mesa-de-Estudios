@@ -25,12 +25,13 @@
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c', 'c-f': '#6b3dbd' };
   // Objetos del taller: maderas, aceros y vidrios apagados; ninguno se confunde con un color de variable (lo mira la prueba).
   const OBJ = {
-    madera: '#cba67a', maderaOsc: '#6e5140', panel: '#d9d3c5', acero: '#a3acb5', aceroOsc: '#454b53', plomo: '#6d737b', vidrio: '#dcebf2',
+    madera: '#cba67a', maderaOsc: '#5a4a3e', panel: '#efe9dc', acero: '#a3acb5', aceroOsc: '#454b53', plomo: '#80838b', vidrio: '#dcebf2',
     agua: '#7fb9e0', brasa: '#ff8f4f', ladrillo: '#c99a80', blanco: '#f7f4ee', jebe: '#33363b', gas: '#b9d3e2', tapa: '#e7c34a', cobre: '#d9a27c',
   };
-  const VISTA = { libre: [-24, 14], trabado: [-24, 14], bano: [-24, 18], inflador: [-24, 12], motor: [-20, 16] };
+  const VISTA = { libre: [-17, 14], trabado: [-17, 14], bano: [-17, 17], inflador: [-17, 12], motor: [-15, 15] };
+  const DIST = { libre: 5.1, trabado: 5.0, bano: 5.9, inflador: 5.3, motor: 5.7 };
   const vistaDe = d => { const v = VISTA[d.caso] || VISTA.libre; return { giro: v[0], inclinacion: v[1] }; };
-  const K = 3.3, CEN = [-0.02, 0.27, 0];
+  const K = 3.3, CEN = [0, 0.25, 0];
   const aEsc = p => [(p[0] - CEN[0]) * K, (p[1] - CEN[1]) * K, (p[2] - CEN[2]) * K];
   function girar(p, giro, inc) {
     const a = (giro || 0) * PI / 180, b = (inc || 0) * PI / 180;
@@ -38,7 +39,7 @@
     return [x, p[1] * Math.cos(b) - z * Math.sin(b), p[1] * Math.sin(b) + z * Math.cos(b)];
   }
   const alt = d => d.alt || 'Un gas en un cilindro de taller, con la energía que entra y a dónde va.';
-  const L_J = 0.0012;                              // flechas: metros por joule, la misma escala en los cinco casos
+  const L_J = 0.003;                              // flechas: metros por joule, la misma escala en los cinco casos
 
   function escenario(d) {
     const F = [], flechas = [], rot = [], R = d.rotulos || {};
@@ -50,8 +51,9 @@
     const rotulo = (id, en, texto, col) => rot.push({ id, en, texto, col });
 
     // ---- El taller: mesa de trabajo, tablero del fondo con herramientas y unas tuercas adelante ----
-    caja('mesa', [0, -0.02, 0], [1.04, 0.04, 0.46], 'madera'); caja('canto', [0, -0.055, 0.2], [1.0, 0.03, 0.03], 'maderaOsc');
-    caja('fondo', [0, 0.33, -0.225], [1.04, 0.66, 0.012], 'panel');
+    const an = d.caso === 'motor' ? 1.0 : 0.94, cx = d.caso === 'motor' ? -0.03 : -0.01;
+    caja('mesa', [cx, -0.02, 0], [an, 0.04, 0.46], 'madera'); caja('canto', [cx, -0.055, 0.2], [an - 0.04, 0.03, 0.03], 'maderaOsc');
+    caja('fondo', [cx, 0.31, -0.225], [an, 0.62, 0.012], 'panel');
     if (d.caso === 'inflador') {
       // La rueda de la bicicleta, apoyada en el fondo.
       const c = [0.03, 0.21, -0.17];
@@ -64,11 +66,11 @@
       caja('llave', [0.12, 0.45, z], [0.018, 0.17, 0.01], 'acero'); pon('boca', 'toro', [0.12, 0.555, z], [0.024, 0.024, 0.05], 'acero');
       cil('vastago', -0.07, 0.36, z, 0.005, 0.12, 'acero'); cil('puno', -0.07, 0.48, z, 0.014, 0.09, 'tapa');
     }
-    pon('tuerca1', 'toro', [-0.45, 0.006, 0.17], [0.012, 0.012, 0.05], 'aceroOsc', { rot: [PI / 2, 0, 0] });
-    pon('tuerca2', 'toro', [-0.4, 0.006, 0.19], [0.012, 0.012, 0.05], 'acero', { rot: [PI / 2, 0, 0] });
+    pon('tuerca1', 'toro', [-0.42, 0.006, 0.17], [0.012, 0.012, 0.05], 'aceroOsc', { rot: [PI / 2, 0, 0] });
+    pon('tuerca2', 'toro', [-0.38, 0.006, 0.19], [0.012, 0.012, 0.05], 'acero', { rot: [PI / 2, 0, 0] });
 
     // ---- Las dos columnas de energía: la que entró y a dónde fue ----
-    const c = d.columnas, xA = 0.21, xB = 0.32, zc = 0.06, a = 0.06;
+    const c = d.columnas, xA = d.caso === 'motor' ? 0.17 : 0.15, xB = xA + 0.095, zc = 0.06, a = 0.06;
     caja('baseCol', [(xA + xB) / 2, 0.006, zc], [0.22, 0.012, 0.1], 'aceroOsc');
     for (const [n, x] of [['A', xA], ['B', xB]]) caja(`tubo${n}`, [x, 0.012 + c.tope / 2, zc], [a + 0.012, c.tope, a + 0.012], 'vidrio', { op: 0.22 });
     const TINTE = { Q: ['c-f', 1], Qf: ['c-f', 0.55], W: ['tinta', 1], dU: ['tinta', 0.4] };
@@ -78,7 +80,8 @@
     rotulo(c.entra.id + '-entra', [xA - 0.02, 0.012 + c.tope + 0.035, zc], c.entra.rotulo, c.entra.id === 'Q' ? 'c-f' : null);
     let y = 0.012;
     // Los rótulos de lo que sale van a la derecha, siempre a la altura del bloque lleno y separados entre sí.
-    c.sale.forEach((s, i) => { bloque(s, xB, y); rotulo(s.id, [xB + 0.1, Math.max(0.03 + i * 0.075, Math.min(y + s.alto / 2, 0.4)), zc], s.rotulo, s.id === 'Qf' ? 'c-f' : null); y += s.alto; });
+    let yr = -1;
+    c.sale.forEach((s, i) => { bloque(s, xB, y); yr = Math.max(0.04, yr + 0.085, y + s.alto / 2); rotulo(s.id, [xB + 0.145, yr, zc], s.rotulo, s.id === 'Qf' ? 'c-f' : null); y += s.alto; });
 
     if (d.caso === 'motor') maquina(); else cilindro();
 
@@ -113,20 +116,20 @@
       barra('tuboM1', [x - r, y0 + 0.008, 0], [xm, y0 + 0.008, 0], 0.005, 'cobre'); barra('tuboM2', [xm, y0 + 0.008, 0], [xm, ym, 0], 0.005, 'cobre');
       pon('cajaM', 'cil', [xm, ym, zm - 0.012], [0.044, 0.02, 0.044], 'aceroOsc', { rot: [PI / 2, 0, 0] }); pon('caraM', 'cil', [xm, ym, zm], [0.038, 0.006, 0.038], 'blanco', { rot: [PI / 2, 0, 0], dice: 'El manómetro: mide la presión del gas.' });
       const ax = -Math.sin(ang), ay = Math.cos(ang); barra('aguja', [xm - ax * 0.008, ym - ay * 0.008, zm + 0.006], [xm + ax * 0.031, ym + ay * 0.031, zm + 0.006], 0.0035, null, { col: 'c-o' });
-      rotulo('P', [xm - 0.02, ym + 0.075, zm], R.P, 'c-o');
+      rotulo('P', [xm, ym + 0.095, zm], R.P, 'c-o');
       // Termómetro (200 a 500 K) y la regla del volumen, de la base al pistón, con una marca donde empezó.
       const xt = x + 0.062, zt = 0.045;
       cil('termo', xt, y0, zt, 0.008, 0.17, 'vidrio', { op: 0.4, orden: 7 }); cil('mercurio', xt, y0 + 0.004, zt, 0.0055, Math.max(0.001, (d.T - 200) / 300 * 0.16), null, { col: 'c-h', dice: 'El termómetro: mide la temperatura del gas.' });
-      rotulo('T', [xt + 0.055, y0 + 0.125, zt + 0.02], R.T, 'c-h');
+      rotulo('T', [xt + 0.1, y0 + (caso === 'bano' ? 0.185 : 0.15), zt], R.T, 'c-h');
       const xr = x - r - 0.012; caja('regla', [xr, y0 + h / 2, 0.03], [0.007, h, 0.007], null, { col: 'c-i' }); caja('marca', [xr, y0 + g.h0, 0.03], [0.03, 0.004, 0.01], null, { col: 'c-i' });
-      rotulo('V', [xr - 0.03, y0 + 0.05, 0.05], R.V, 'c-i');
-      // Calor: cuatro flechas iguales, por abajo o por los cuatro lados; largo proporcional al calor.
-      const q = d.flujo.Q;
-      if (caso === 'bano') { const l = q * L_J, d0 = r + 0.006 + l; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([i, k], n) => flecha(`Q${n}`, [x + i * d0, y0 + 0.09, k * d0], [-i, 0, -k], q, 'c-f')); }
+      rotulo('V', [xr - 0.13, y0 + (caso === 'bano' ? 0.09 : 0.055), 0.05], R.V, 'c-i');
+      // Calor: cuatro flechas iguales, por abajo o por los cuatro lados; cada una lleva la cuarta parte.
+      const q = d.flujo.Q / 4;
+      if (caso === 'bano') { const l = q * L_J, d0 = r + 0.006 + l; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([i, k], n) => flecha(`Q${n}`, [x + i * d0, y0 + 0.045, k * d0], [-i, 0, -k], q, 'c-f')); }
       else if (caso !== 'inflador') [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([i, k], n) => flecha(`Q${n}`, [x + i * 0.018, y0 - 0.006, k * 0.018], [0, 1, 0], q, 'c-f'));
       // Trabajo: hacia arriba si el gas empuja; hacia abajo si el brazo empuja al gas.
       const w = d.flujo.W;
-      if (caso === 'inflador') flecha('W', [x, yW + 0.03 - w * L_J, 0], [0, -1, 0], -w, 'tinta'); else flecha('W', [x + 0.105, yW, 0.03], [0, 1, 0], w, 'tinta');
+      if (caso === 'inflador') flecha('W', [x + 0.13, yW + 0.05, 0.02], [0, -1, 0], -w, 'tinta'); else flecha('W', [x + 0.105, yW, 0.03], [0, 1, 0], w, 'tinta');
       F.particulas = d.particulas.map(p => [x + p[0] * r, y0 + p[1] * h, p[2] * r]);
     }
 
@@ -135,8 +138,8 @@
       // Horno de ladrillo (foco caliente), tina de agua (foco frío) y las barras que llevan el calor.
       caja('horno', [-0.42, 0.1, z], [0.17, 0.2, 0.18], 'ladrillo', { dice: 'El horno a 600 K: el foco caliente.' }); caja('boca', [-0.42, 0.08, z + 0.09], [0.09, 0.08, 0.008], 'brasa', { luz: true });
       caja('chimenea', [-0.45, 0.28, z - 0.04], [0.05, 0.16, 0.05], 'aceroOsc');
-      caja('agua', [0.055, 0.06, z], [0.146, 0.1, 0.156], 'agua', { op: 0.75, orden: 2, dice: 'La tina de agua a 300 K: el foco frío.' }); caja('tina', [0.055, 0.07, z], [0.156, 0.14, 0.166], 'vidrio', { op: 0.3, orden: 5 });
-      barra('brazoC', [-0.335, 0.06, z], [x - 0.04, 0.06, z], 0.012, 'cobre'); barra('brazoF', [x + 0.04, 0.06, z], [0.0, 0.06, z], 0.012, 'cobre');
+      caja('agua', [0.03, 0.06, z], [0.146, 0.1, 0.156], 'agua', { op: 0.75, orden: 2, dice: 'La tina de agua a 300 K: el foco frío.' }); caja('tina', [0.03, 0.07, z], [0.156, 0.14, 0.166], 'vidrio', { op: 0.3, orden: 5 });
+      barra('brazoC', [-0.335, 0.06, z], [x - 0.04, 0.06, z], 0.012, 'cobre'); barra('brazoF', [x + 0.04, 0.06, z], [-0.04, 0.06, z], 0.012, 'cobre');
       // Cilindro, pistón, biela y volante (una vuelta completa en t = 1).
       const bx = x + m.biela * Math.sin(gi), by = yE - m.biela * Math.cos(gi), L = 0.26, yp = by - Math.sqrt(L * L - (bx - x) ** 2);
       cil('gas', x, 0.02, z, 0.039, yp - 0.02, 'gas', { op: 0.45, calor: 0.3, orden: 1, dice: d.alt }); cil('piston', x, yp, z, 0.039, 0.016, 'acero'); cil('pared', x, 0.012, z, 0.041, 0.25, 'vidrio', { op: 0.25, orden: 3 });
@@ -149,8 +152,9 @@
       pon('tambor', 'cil', [x, yE, 0.06], [m.tambor, 0.04, m.tambor], 'madera', { rot: [PI / 2, 0, 0] });
       const s = Math.cbrt(m.masa / 11340), xc = x + m.tambor, yc = 0.004 + m.sube;
       caja('carga', [xc, yc + s / 2, 0.06], [s, s, s], 'plomo', { dice: 'La carga: el motor la sube 30 cm en cada vuelta.' }); barra('cuerda', [xc, yc + s, 0.06], [xc, yE, 0.06], 0.003, 'jebe');
-      flecha('Q', [-0.325, 0.1, 0.0], [1, 0, 0], d.flujo.Q, 'c-f'); flecha('Qf', [-0.135, 0.1, 0.0], [1, 0, 0], d.flujo.Qf, 'c-f'); flecha('W', [xc + s / 2 + 0.03, yc + 0.03, 0.06], [0, 1, 0], d.flujo.W, 'tinta');
-      rotulo('Tcal', [-0.42, 0.235, z + 0.09], R.Tcal, 'c-h'); rotulo('Tfrio', [0.06, 0.17, z + 0.08], R.Tfrio, 'c-h');
+      [[0.095, 0], [0.145, 0], [0.095, -0.08], [0.145, -0.08]].forEach(([y, zq], n) => { flecha(`Q${n}`, [-0.315, y, zq], [1, 0, 0], d.flujo.Q / 4, 'c-f'); flecha(`Qf${n}`, [-0.13, y, zq], [1, 0, 0], d.flujo.Qf / 4, 'c-f'); });
+      flecha('W', [xc + s / 2 + 0.03, yc + 0.03, 0.06], [0, 1, 0], d.flujo.W, 'tinta');
+      rotulo('Tcal', [-0.42, 0.235, z + 0.09], R.Tcal, 'c-h'); rotulo('Tfrio', [0.03, 0.175, z + 0.08], R.Tfrio, 'c-h');
       F.particulas = [];
     }
     return { formas: F, flechas, rotulos: rot, particulas: F.particulas };
@@ -206,7 +210,7 @@
     plano: d => dibujar(d),
     vista: d => vistaDe(d),
     clave: d => JSON.stringify([d.escena || '']),
-    distancia: () => 6.1,
+    distancia: d => DIST[d.caso] || 5.3,
     construir(T, grupo, d, e, h) {
       const tinta = h.varCss('--ink', '#2d2340'), color = c => (VAR[c] ? h.varCss(`--${c}`, VAR[c]) : tinta), s = escenario(d);
       const geo = {
