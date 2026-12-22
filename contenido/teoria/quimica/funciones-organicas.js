@@ -372,12 +372,12 @@
         mover: (pt, val) => ({ k: cercana(Object.keys(CARB), v => enFigura(vista(v.k), oDe(v.k)), pt, val, 'k') }) }],
     },
     predice: {
-      pregunta: 'En un anillo de seis carbonos no hay extremos. Uno de esos carbonos lleva un C=O. ¿Qué es la molécula?',
+      pregunta: 'En un anillo de seis carbonos no hay extremos. Uno de esos carbonos está unido a un oxígeno con enlace doble, C=O. ¿A qué familia pertenece la molécula?',
       voz: 'Cuenta los vecinos del carbono del C=O.',
       opciones: [
         { id: 'c', texto: 'Una cetona: ese carbono tiene dos carbonos vecinos', correcta: true },
         { id: 'aldehido', texto: 'Un aldehído: tiene un C=O', error: 'QM-CARBONILO', siFuera: 'Sería aldehído si el carbono del C=O llevara un H. En el anillo tiene dos carbonos vecinos.' },
-        { id: 'alcohol', texto: 'Un alcohol: tiene oxígeno', error: 'QM-O-ALCOHOL', siFuera: 'Sería alcohol si el O llevara un H en enlace simple. Aquí es un doble C=O.' },
+        { id: 'alcohol', texto: 'Un alcohol: tiene oxígeno', error: 'QM-O-ALCOHOL', siFuera: 'Sería alcohol si el oxígeno estuviera unido al carbono con enlace simple y llevara un H: un OH. Aquí el enlace con el oxígeno es doble: C=O.' },
       ],
       dibujo: una(CICLOHEXANONA, null),
       revelar: una(CICLOHEXANONA, ['r3', 's3'], 'cetona'),

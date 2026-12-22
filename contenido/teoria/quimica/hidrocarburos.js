@@ -811,10 +811,11 @@
     titulo: 'Cis, trans y el espejo',
     temas: ['Isomería estructural y geométrica', 'Isomería óptica (solo San Marcos)'],
     pieza: 'quim-molecula',
-    // Lee (fase 2): qué significan cis y trans, y el espejo. No dice si el doble enlace deja girar (lo revela la predicción).
+    // Lee (fase 2): qué significan cis y trans, y el espejo. Dice que el enlace doble es rígido (lector en frío, 22 dic 2026:
+    // sin eso la predicción solo se adivinaba); no dice nada del enlace simple, que es lo que la predicción pregunta.
     lee: {
       tarjetas: [
-        { titulo: 'Arriba y abajo', texto: 'En el dibujo de un alqueno, cada carbono del doble enlace lleva dos grupos: uno arriba y otro abajo. Así se ve de qué lado queda cada grupo.' },
+        { titulo: 'Arriba y abajo', texto: 'En el dibujo de un alqueno, cada carbono del doble enlace lleva dos grupos: uno arriba y otro abajo. Así se ve de qué lado queda cada grupo. El enlace doble es rígido: un carbono no puede girar respecto del otro, y por eso cada grupo se queda de su lado.' },
         { titulo: 'Dos palabras del latín', texto: '«Cis» quiere decir «de este lado» y «trans», «al otro lado», como en «transandino», lo que cruza los Andes. En química dicen dónde quedan dos grupos iguales.' },
         { titulo: 'Tu mano en el espejo', texto: 'Tu mano izquierda es la imagen en el espejo de la derecha, y no encajan una sobre otra. Algunas moléculas son así: se llaman quirales.' },
         { titulo: 'Qué mirar al jugar', texto: 'El conteo revisa los dos grupos de cada carbono del doble. Fíjate si son distintos o iguales, y de qué lado quedan los CH₃.' },
@@ -837,10 +838,10 @@
     // comprobó aparte: la barrera de giro del C–C es de unos 12 a 20 kJ/mol y la del C=C, de unos 260 kJ/mol.
     predice: {
       pregunta: 'El 1,2-dicloroeteno, con enlace doble, tiene un isómero cis y otro trans. El 1,2-dicloroetano lleva los mismos dos cloros (Cl), pero con enlace simple entre sus carbonos. ¿Tiene también cis y trans?',
-      voz: 'Piensa en qué deja girar y qué no.',
+      voz: 'Compara el enlace entre los dos carbonos en cada molécula.',
       opciones: [
-        { id: 'c', texto: 'No: el enlace simple gira; es una sola molécula', correcta: true },
-        { id: 'lados', texto: 'Sí: los Cl quedan del mismo lado o en lados opuestos', error: 'QM-GIRO', siFuera: 'Serían dos isómeros si el enlace entre los carbonos no dejara girar. El simple gira y lleva de un dibujo al otro.' },
+        { id: 'c', texto: 'No: el enlace simple gira y los dos dibujos son la misma molécula', correcta: true },
+        { id: 'lados', texto: 'Sí: los Cl quedan del mismo lado o en lados opuestos', error: 'QM-GIRO', siFuera: 'Serían dos isómeros si el enlace entre los carbonos no dejara girar. El enlace simple sí gira y lleva de un dibujo al otro.' },
         { id: 'cloros', texto: 'Sí: con dos Cl siempre hay cis y trans', error: 'HC4', siFuera: 'Habría cis y trans si los dos carbonos estuvieran unidos por un enlace doble. Los Cl solos no lo deciden.' },
       ],
       dibujo: figura(DICLOROETANO, { escala: 30, alto: 170 }),
@@ -862,6 +863,7 @@
       pasos: [
         { estado: { corte: 1 }, texto: 'cis y trans: los mismos átomos y las mismas uniones.', ecuacion: ['C₄H₈'] },
         { estado: { corte: 2 }, texto: 'Cada C del doble lleva dos grupos distintos: CH₃ y H.', ecuacion: ['CH₃ ≠ H en los dos carbonos'] },
+        { estado: { corte: 2 }, texto: 'El enlace doble no deja girar un carbono respecto del otro: por eso cis y trans son dos moléculas distintas.' },
         { estado: { corte: 3 }, texto: 'Butan-2-ol: un C con cuatro grupos distintos, y su espejo.', ecuacion: ['H, OH, CH₃, CH₂CH₃'] },
         { estado: { corte: 3 }, texto: 'En el espacio, esas dos versiones no se superponen: isómeros ópticos.' },
       ],
@@ -869,7 +871,7 @@
     regla: {
       // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q24): dos grupos distintos en cada carbono
       // dan dos isómeros; los nombres cis y trans piden un grupo comparable en cada extremo (si no, se usa E/Z).
-      texto: 'Un doble enlace da dos isómeros si cada carbono lleva dos grupos distintos; se llaman cis y trans cuando cada extremo tiene un grupo comparable, como un H a cada lado (si no, se usa E/Z). Un carbono con cuatro grupos distintos suele dar dos isómeros ópticos, uno espejo del otro.',
+      texto: 'Un enlace doble no deja girar un carbono respecto del otro. Por eso da dos isómeros si cada carbono lleva dos grupos distintos; se llaman cis y trans cuando cada extremo tiene un grupo comparable, como un H (si no, se usa E/Z). Un carbono con cuatro grupos distintos suele dar dos isómeros ópticos, uno espejo del otro.',
       ecuacion: ['cis: mismo lado', '   ·   ', 'trans: lados opuestos'],
       condicion: '«cuatro grupos distintos» es una guía, no un criterio universal: decide que la molécula y su espejo no se superpongan.',
       voz: 'Revisa los dos grupos de cada carbono antes de decidir.',
