@@ -36,6 +36,16 @@ Las tres etapas se terminaron en paralelo, una sesión por etapa, con el mismo m
 - **Pendiente de la app:** «mol/L» se parte cuando «mol» es término del glosario.
 - **Siguiente:** la revisión de Gerson (`docs/revision-14-etapas.md`, más las decisiones de las etapas 15 a 17) y la Etapa 18 (filas en `docs/investigacion/etapas-17-20/`).
 
+## Al 22 dic: las 34 mesas 3D de Mesa 1 a Mesa 6, juntas (rama `integracion/mesas-1-a-6`, espera el visto bueno)
+
+- **Hecho:** las 34 ramas aprobadas (`mesa1/`, `mesa2/`, `mesa3/`, `mesa5/` y `mesa6/`) mezcladas sobre el `main` del 22 dic, con la pantalla nueva del laboratorio. App v331. Entran 33 mesas nuevas (electroquímica trae dos) y crecen «El prisma que se corta» y la mesa del sector; sale `caja-que-crece` (visto bueno de Gerson en la mesa de revisión).
+- **Un solo arrastre 3D:** `manijas` y el evento `kit3d:arrastra` (`docs/3d.md` §2; prueba `nucleo/kit/vivo3d-arrastre.test.js`). Las ramas traían cuatro variantes.
+- **Cambios pedidos:** la sombra de «La varilla y el diedro» ya no va en verde; A×B va en violeta en «Flechas en el espacio»; electroquímica se partió en «Pilas en el banco» y «Cubas en el banco» (vuelve a revisión); las columnas de la tabla periódica ya no van en verde.
+- **Datos periódicos:** `docs/investigacion/cotejo-datos-periodicos.md`. Los artículos originales no se pudieron abrir; se cotejó con compilaciones. Queda marcado lo que no se resolvió.
+- **Moneda falsa (Gerson, 22 dic: «iguala a la teoría»):** en «La sierra y la balanza» ahora pesa más. La escena vieja `plantillas/cortes-pesadas/index.html` y su papel siguen con una más liviana, dicho en su enunciado.
+- **Por decidir (Gerson):** la afinidad electrónica del galio, 41 kJ/mol (la que está, CRC 2014) o 29 (dato más nuevo, sin fuente original abierta).
+- **Para integrar:** mezclar la rama en `main` después del visto bueno. `main` se publica solo en Vercel.
+
 ## Al 22 dic: publicada la pantalla nueva del laboratorio con 28 mesas de la Mesa 7
 
 - **En `main` (visto bueno de Gerson, 22 dic):** la pantalla nueva del laboratorio, 28 de las 52 mesas de la Mesa 7 con las correcciones de la auditoría y la muestra 2D de MRU.

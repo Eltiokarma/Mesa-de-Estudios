@@ -1574,7 +1574,7 @@
     if (c.par) {
       const [a, b] = c.par, g = TD.ganador(p, a, b);
       // La AE se escribe negativa y el carácter metálico se lee con la EI: ahí se dice cuál columna es más alta.
-      if (p === 'metal' || p === 'ae') return [`${tdCorto(p)}: `, tdNum(p, a, true), ' · ', tdNum(p, b), ` · más alta: ${TD.elemento(g).s}`];
+      if (p === 'metal' || p === 'ae') return [`${tdCorto(p)}: `, tdNum(p, a, true), ' · ', tdNum(p, b), SEP, `más alta: ${TD.elemento(g).s}`];
       return [`${tdCorto(p)}: `, tdNum(p, a), ` ${g === null ? 'y' : g === a ? '>' : '<'} `, tdNum(p, b)];
     }
     if (k === 'excepciones') {
