@@ -165,7 +165,7 @@
             { ec: mal, vale: x => -val(x), porque: sen ? `En el seno del triple, el 3 va con más y el cubo con menos. ${w > 0 ? 'Aquí ya tienen esos signos.' : 'Aquí tienen los contrarios: sale un menos.'}` : `En el coseno del triple, el cubo va con más y el 3 con menos. ${w > 0 ? 'Aquí ya tienen esos signos.' : 'Aquí tienen los contrarios: sale un menos.'}` },
             { ec: (w > 0 ? mas : men)(`${no} ${T}`), vale: x => w * k * (sen ? c : s)(3 * b.v(x)), porque: `El desarrollo tiene solo ${sen ? 'senos' : 'cosenos'}, y es el de ${n} ${T}.` }],
           queda: { ec: bien, vale: val } }],
-        cierre: { texto: `Los dos términos eran el desarrollo de ${n} ${T}${VAL ? `, que vale ${VAL}` : ''}.` } };
+        cierre: { texto: `Los dos términos eran el desarrollo de ${n} ${T}${k === 1 && w > 0 ? '' : `, multiplicado por ${w < 0 ? '−' : ''}${k}`}.${VAL ? ` Y ${n} ${T} vale ${VAL}.` : ''}` } };
     } };
 
   const cotTan = { id: 'cotangente-y-tangente', nombre: 'Cotangente y tangente del mismo ángulo',
