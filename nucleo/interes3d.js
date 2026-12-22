@@ -94,8 +94,8 @@
       rot([X[1] + 5, cima(gb, n) + 3, 5], `${dos ? 'Compuesto' : veces(n)}: ${sol(q.compuesto)}`);
       if (n > 1) rot([X[1] + L + sep + gb, L + 0.6, L + sep + gb], `${sol(q.extra)} más`, 'c-f', [1, 0, 1]);
       medidas(X[0], g, na); if (!dos) medidas(X[1], gb, n);
-      if (!dos) { calendario(caja, 'a', X[0] + 1, 18, 1); calendario(caja, 'b', X[1] + 1, 18, n); }
-      vista = dos ? { giro: 152, inclinacion: 20 } : { giro: -22, inclinacion: 30 }; escala = dos ? 0.135 : 0.13; centro = [-0.5, dos ? 5 : 3.5, dos ? 7 : 10];
+      if (!dos) { calendario(caja, 'a', X[0] + 1, 18, 1); calendario(caja, 'b', X[1] + 1, 18, n); rot([X[0] + 5, 0.5, 25.4], '12 meses', undefined, [0, 0, 1]); }
+      vista = dos ? { giro: -35, inclinacion: 24 } : { giro: -22, inclinacion: 30 }; escala = dos ? 0.135 : 0.13; centro = [-0.5, dos ? 5 : 3.5, dos ? 7 : 10];
       alt = dos ? `Dos bloques con ${n > 1 ? `${n} periodos` : 'un periodo'}: a interés simple, ${sol(q.simple)}; a interés compuesto, ${sol(q.compuesto)}.`
         : `Dos bloques de un año: si la deuda capitaliza una vez, ${sol(q.simple)}; si capitaliza ${veces(n)}, ${sol(q.compuesto)}.`;
     } else {
