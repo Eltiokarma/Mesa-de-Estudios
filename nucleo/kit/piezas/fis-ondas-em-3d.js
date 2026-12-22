@@ -157,7 +157,7 @@
   };
   const escenario = d => (LUGARES[d.caso] || LUGARES.radio)();
   const TOCA = {
-    radio: ['La antena: sus electrones suben y bajan 100 millones de veces por segundo y de ahí sale la onda.', 'La radio: el campo E de la onda empuja los electrones de su antena.'],
+    radio: ['La antena: sus electrones suben y bajan 1,5 millones de veces por segundo y de ahí sale la onda.', 'La radio: el campo E de la onda empuja los electrones de su antena.'],
     horno: ['', 'La taza: el agua absorbe la energía de la onda y se calienta. En un horno real la onda rebota en las paredes; aquí se dibuja una sola pasada.'],
     remoto: ['El control remoto: su punta emite infrarrojo, que tus ojos no ven.', 'El televisor: un sensor recibe los destellos de infrarrojo.'],
     sol: ['El Sol: emite luz de muchas longitudes de onda y con E en todas las inclinaciones. Aquí se dibuja una sola onda.', 'El girasol: recibe luz que salió del Sol unos 8 minutos antes.'],
