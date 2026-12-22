@@ -2303,7 +2303,7 @@
       const r = c3(val), meta = `Meta: ${meta3(val)}. `;
       if (val.suerte === 'buena') return r.cumplida ? [meta, `Con suerte, ${f0(r.conSuerte)}: no es seguro`] : [meta, `Van ${f0(r.van)}`];
       if (r.cumplida) return [meta, 'Con ', F(f0(r.asegura)), ' es seguro'];
-      return [meta, 'Van ', O(f0(Math.min(r.van, r.sinCumplir))), val.caso === 'llaves' ? ' pruebas fallidas' : ' sin cumplir'];
+      return [meta, 'Van ', O(f0(Math.min(r.van, r.sinCumplir))), val.caso !== 'llaves' ? ' sin cumplir' : r.van === 1 ? ' prueba fallida' : ' pruebas fallidas'];
     },
     invitaciones: [
       { texto: 'En la urna, guarda el peor caso y una sacada con suerte, con las mismas bolas.',
