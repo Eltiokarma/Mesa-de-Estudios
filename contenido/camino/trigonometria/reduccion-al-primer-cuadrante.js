@@ -88,7 +88,7 @@
     } };
 
   const eje = { id: 'eje-vertical-u-horizontal', nombre: '¿Eje vertical u horizontal?',
-    senal: 'El ángulo está escrito como 90°, 180° o 270°, más o menos φ.',
+    senal: 'El ángulo está escrito como 90°, 180°, 270° o 360°, más o menos φ.',
     regla: ['sen(90° + φ) = cos φ', '   ·   ', 'sen(180° + φ) = −sen φ'],
     generar(rng) {
       const f = rng.elegir(['sen', 'cos', 'tan', 'cot']), c = CO[f], K = rng.elegir([90, 270]), H = rng.elegir([180, 360]), s = K === 90 ? 1 : rng.elegir([1, -1]), z = H === 360 ? -1 : rng.elegir([1, -1]);
