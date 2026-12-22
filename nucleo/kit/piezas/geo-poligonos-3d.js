@@ -5,7 +5,7 @@
  *
  * datos = {
  *   caso, escena, vista: { giro, inclinacion }, distancia, centro: [x, y, z], escala, alt
- *   solidos: [{ id, mat, anillos: [[[x, y, z]…]…], arista }]  anillos con la misma cantidad de puntos, unidos y tapados
+ *   solidos: [{ id, mat, anillos: [[[x, y, z]…]…], arista, fondo }]  anillos con la misma cantidad de puntos, unidos y tapados
  *   vars: [{ id, color, rotulo, de, a, etq }]   radio (c-o), apotema (c-i), lado (tinta); se ven a través de los objetos
  *   rejilla: { y, x: [min, max], z: [min, max] } | null (de 1 en 1)   camino: [p…] | null   rayos: [[p, q]…] | null
  *   fantasma: [[p, q]…] | null (las aristas del poliedro completo; vacío mientras no cierra)
@@ -107,7 +107,7 @@
       if (d.rayos) poner(segmentos(d.rayos.length, '#4a4658', 0.6), d.rayos);
       const fantasma = d.fantasma ? segmentos(40, osc ? '#f1ecff' : '#2d2340', 0.9) : null;
       const vars = lista(d.vars).map(x => {
-        const r = x.id === 'd' ? 0.018 : 0.036, m = new T.Mesh(new T.CylinderGeometry(r, r, 1, 10), h.material(color(x.color)));
+        const r = x.id === 'd' ? 0.018 : 0.045, m = new T.Mesh(new T.CylinderGeometry(r, r, 1, 10), h.material(color(x.color)));
         m.material.depthTest = false; m.material.transparent = true; m.renderOrder = x.id === 'd' ? 9 : 10; m.frustumCulled = false; grupo.add(m);
         const pos = new T.Vector3(...aEsc(d, x.etq));
         return { m, pos, el: x.rotulo ? h.etiqueta(pos, x.rotulo, x.color ? { color: x.color } : {}) : null };
@@ -116,6 +116,8 @@
       const rot = vars.filter(x => x.el);
       solidos[0].onBeforeRender = (r, esc3, camara) => {
         const W = r.domElement.clientWidth, H = r.domElement.clientHeight, nd = []; if (!W || !H) return;
+        const cam = grupo.worldToLocal(camara.position.clone());
+        lista(d.solidos).forEach((s, i) => { if (s.fondo) { const c = aEsc(d, s.anillos[0][0]); solidos[i].visible = (cam.x * c[0] + cam.z * c[2]) < 0.45 * Math.hypot(cam.x, cam.z) * Math.hypot(c[0], c[2]); } });
         const cs = rot.map((q, i) => {
           if (!q.w) { q.w = q.el.offsetWidth; q.h = q.el.offsetHeight; }
           const v = nd[i] = grupo.localToWorld(q.pos.clone()).project(camara);
