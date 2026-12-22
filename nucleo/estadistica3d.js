@@ -36,7 +36,7 @@
 
   function agua(xs, t) {
     const c = [], r = [], m = media(xs), s = suave((t - 0.15) / 0.55), listo = s >= 1, niveles = xs.map(x => x + (m - x) * s);
-    c.push({ id: 'mesada', tipo: 'caja', en: [0, -0.2, 0], tam: [10.4, 0.4, 10.4], mat: 'madera' },
+    c.push({ id: 'mesada', tipo: 'cil', en: [0, -0.2, 0], tam: [10.4, 0.4, 10.4], mat: 'madera' },
       { id: 'centro', tipo: 'cil', en: [0, 0.4, 0], tam: [1.3, 0.8, 1.3], mat: 'metal' },
       { id: 'llave', tipo: 'caja', en: [0, 1, 0], tam: [1.7, 0.25, 0.4], ry: s > 0 ? Math.PI / 2 : 0, mat: 'llave' });
     niveles.forEach((n, i) => {
@@ -67,7 +67,7 @@
     xs.forEach((x, i) => { const k = vistos[x] = (vistos[x] || 0) + 1, n = cuenta(xs, x); c.push({ id: `costal${i}`, tipo: 'esf', en: en(x, 0.6, (k - (n + 1) / 2) * 1.08), tam: [0.95, 1, 1.05], rz: ang, mat: 'costal' });
       if (k === 1) r.push({ en: en(x, 1.7, 0), texto: n > 1 ? `${x} (${n} costales)` : `${x}`, color: 'c-o' }); });
     r.push({ en: [p - 5, -0.3, 3.6], texto: `apoyo en ${f(p, 1)}`, color: 'c-d' });
-    return { c, r, p, angulo: ang, listo, vista: { giro: -24, inclinacion: 20 }, centro: [0, 1.8, 0], escala: 0.4,
+    return { c, r, p, angulo: ang, listo, vista: { giro: -7, inclinacion: 13 }, centro: [0, 1.8, 0], escala: 0.4,
       alt: `Cinco costales iguales en las marcas ${xs.join(', ')} de una tabla. Con el apoyo en ${f(p, 1)}, ${listo ? 'queda horizontal: es la media' : `baja el lado ${dif > 0 ? 'derecho' : 'izquierdo'}`}.` };
   }
   function plantas(xs, t) {
@@ -110,18 +110,18 @@
           { id: `cara${n}${i}`, tipo: 'esf', en: [X, 1.72, z], tam: [0.5, 0.56, 0.5], mat: 'piel' }, { id: `pelo${n}${i}`, tipo: 'esf', en: [X, 1.84, z - 0.05], tam: [0.53, 0.42, 0.52], mat: 'pelo' });
         if (x !== 10) { c.push({ id: `desvio${n}${i}`, tipo: 'caja', en: [X * s / 2, 0.08, z], tam: [Math.max(1e-3, Math.abs(X) * s), 0.08, 0.18], color: 'c-f', oculto: s <= 0 }); if (n === 'B' || i === 0 || i === 4) r.push({ en: [X, 2.5, z], texto: `${x}`, color: 'c-o' }); }
       });
-      r.push({ en: [n === 'A' ? -3.6 : 3.2, 0.1, z0 + (n === 'A' ? 1.6 : -1.9)], texto: listo ? `${n}: σ = ${f(sigma(xs))}` : `Salón ${n}`, color: listo ? 'c-f' : null });
+      r.push({ en: [n === 'A' ? -3.8 : 3.8, 0.1, z0 + (n === 'A' ? 0.9 : 1)], texto: listo ? `${n}: σ = ${f(sigma(xs))}` : `Salón ${n}`, color: listo ? 'c-f' : null });
     });
     c.push({ id: 'media', tipo: 'caja', en: [0, 0.06, 0], tam: [0.14, 0.06, 9.2], color: 'c-d' });
     r.push({ en: [0, 0.1, 4.8], texto: 'x̄ = 10', color: 'c-d' });
-    return { c, r, B, listo, vista: { giro: -18, inclinacion: 36 }, centro: [0, 0.5, 0], escala: 0.4,
+    return { c, r, B, listo, vista: { giro: -34, inclinacion: 42 }, centro: [0, 0.5, 0], escala: 0.4,
       alt: `Dos salones con media 10. Notas del A: ${SALON_A.join(', ')}; del B: ${B.join(', ')}. ${listo ? `σ vale ${f(sigma(SALON_A))} en A y ${f(sigma(B))} en B.` : 'Se miden las distancias a la media.'}` };
   }
   function escena({ caso, u, t = 0 }) {
     const c0 = CASOS.includes(caso) ? caso : 'agua', xs = c0 === 'salones' ? [10 - u, 10, 10, 10, 10 + u] : datosDe(u);
     const e = { agua, balancin, plantas, zapatos }[c0], q = c0 === 'salones' ? salones(u, t) : e(xs, t);
     return Object.assign({ caso: c0, xs, media: media(xs), mediana: mediana(xs), modas: modas(xs), sigma: sigma(xs), sigmaA: sigma(SALON_A) }, q,
-      { datos: { caso: c0, cuerpos: q.c, rotulos: q.r, vista: q.vista, centro: q.centro, escala: q.escala, distancia: 8.8, alt: q.alt } });
+      { datos: { caso: c0, cuerpos: q.c, rotulos: q.r, vista: q.vista, centro: q.centro, escala: q.escala, distancia: { agua: 9.6, balancin: 8.8, plantas: 8.8, zapatos: 8, salones: 9.2 }[c0], alt: q.alt } });
   }
   return { escena, CASOS, SALON_A, TALLA0, f, media, mediana, modas, sigma };
 });
