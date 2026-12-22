@@ -29,6 +29,7 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
+  if (nodo) require('../../../nucleo/kit/piezas/geo-metricas-3d.js');
   const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/kit/piezas/geo-figura.js'), require('../../../nucleo/kit/piezas/geo-objeto.js'))
     : fabrica(root.Kit, root.Kit.piezas['geo-figura'], root.Kit.piezas['geo-objeto']);
   if (nodo) module.exports = def;
@@ -2779,6 +2780,53 @@
   const BD_MAX = (() => { let m = 0; for (let i = 0; i < 60; i++) for (let j = 0; j < 50; j++) { const v = { dx: +(-1.5 + 0.1 * i).toFixed(1), dy: +(-4.4 + 0.1 * j).toFixed(1) }; if (sobreC(v)) m = Math.max(m, bdMesa(v)); } return m; })();
 
 
+  // Mesa «Cinco lugares y sus medidas» (Mesa 7, 22 dic 2026; docs/3d.md): cada relación de la unidad en un lugar en 3D. Todo
+  // sale de nucleo/metricas3d.js (pieza geo-metricas-3d): la figura, la lectura y los retos usan el mismo número. Los
+  // tramos llegan a 8 m: así la mesa no da las medidas de las predicciones (4 y 9; PA = 4 y AB = 12).
+  const m3 = v => (typeof module === 'object' && module.exports ? require('../../../nucleo/metricas3d.js') : self.Metricas3D).escena(v);
+  const mesaLugares = {
+    id: 'metricas-3d', titulo: 'Cinco lugares y sus medidas', pieza: 'geo-metricas-3d',
+    consigna: 'Elige un lugar y cambia los dos tramos. Gira la figura y mira qué cuenta los une. El faro está en un mundo en miniatura.',
+    controles: [
+      { id: 'caso', etiqueta: 'Lugar', opciones: [{ valor: 'pozas', texto: 'Tres pozas' }, { valor: 'techo', texto: 'Techo' }, { valor: 'cuarto', texto: 'Cuarto' }, { valor: 'faro', texto: 'Faro' }, { valor: 'bola', texto: 'Bola de vidrio' }], inicio: 'pozas' },
+      { id: 'm', etiqueta: 'Primer tramo', color: 'c-o', min: 1, max: 8, paso: 1, inicio: 3, unidad: 'm', decimales: 0 },
+      { id: 'n', etiqueta: 'Segundo tramo', color: 'c-i', min: 1, max: 8, paso: 1, inicio: 4, unidad: 'm', decimales: 0 },
+      { id: 't', etiqueta: 'Avance', min: 0, max: 1, paso: 0.01, inicio: 0, decimales: 2, auto: { velocidad: 0.12, modo: 'repite' } },
+    ],
+    dibujo: v => ({ datos: m3(v).datos, estado: {} }),
+    lectura: v => {
+      const r = m3(v), p = v.m * v.n;
+      if (r.caso === 'pozas') return ['b² = ', dO(f(v.m * v.m)), ' + ', dI(f(v.n * v.n)), ` = ${f(r.b * r.b)}: b${ig(r.b)}${m_(r.b)}`];
+      if (r.caso === 'techo') return ['h² = ', dO(f(v.m)), ' · ', dI(f(v.n)), ` = ${f(p)}: h${ig(r.h)}${m_(r.h)}`];
+      if (r.caso === 'cuarto') return ['d² = ', dO(f(v.m * v.m)), ' + ', dI(f(v.n * v.n)), ` + 9 = ${f(r.d * r.d)}: d${ig(r.d)}${m_(r.d)}`];
+      if (r.caso === 'faro') return ['PT² = ', dO(f(v.m)), ' · ', dI(f(r.PB)), ` = ${f(v.m * r.PB)}: PT${ig(r.PT)}${m_(r.PT)}`];
+      return ['PC · PD = ', dO(f(v.m)), ' · ', dI(f(v.n)), ` = ${f(p)}`];
+    },
+    // Retos comprobados con el motor. Con 1 a 8 m: 6 y 8 dan 10; 2 · 8 = 4 · 4 = 16; 4 + 36 + 9 = 49; 2 · (2 + 6) = 16.
+    invitaciones: [
+      { texto: 'En las tres pozas, consigue que la poza grande tenga 10 m de lado.',
+        logrado: v => v.caso === 'pozas' && casi(m3(v).b, 10),
+        bien: '36 + 64 = 100: el agua de las dos pozas llena la grande.',
+        pista: 'Los cuadrados de los dos tramos tienen que sumar 100.' },
+      { texto: 'En el techo, consigue un pendolón de justo 4 m con dos tramos distintos.',
+        logrado: v => v.caso === 'techo' && v.m !== v.n && casi(m3(v).h, 4),
+        bien: '2 · 8 = 16 = 4 · 4. El promedio, 5, no es la altura.',
+        pista: 'Busca dos números distintos que multiplicados den 16.' },
+      { texto: 'En el cuarto, consigue que la diagonal mida justo 7 m.',
+        logrado: v => v.caso === 'cuarto' && casi(m3(v).d, 7),
+        bien: '4 + 36 = 40 en el piso, y 40 + 9 = 49 = 7 · 7.',
+        pista: 'La pared ya pone 9. Los cuadrados de los dos tramos tienen que sumar 40.' },
+      { texto: 'En el faro, consigue que la vista hasta el mar mida justo 4 m.',
+        logrado: v => v.caso === 'faro' && casi(m3(v).PT, 4),
+        bien: 'PA · PB = 2 · 8 = 16. Gira la figura: en todas las direcciones mide lo mismo.',
+        pista: 'PB es el faro más el diámetro. Prueba con un faro de 2 m.' },
+      { texto: 'Guarda un techo y una bola de vidrio con los mismos dos tramos.',
+        logrado: (v, gs) => gs.some(a => a.caso === 'techo' && gs.some(b => b.caso === 'bola' && a.m === b.m && a.n === b.n)),
+        bien: 'El mismo producto: h² en el techo vale PC · PD en la bola.',
+        pista: 'Guarda el techo, cambia solo el lugar y guarda la bola.' },
+    ],
+  };
+
   // Toda figura de ejemplo con lo pedido («?») se dibuja con otras medidas que las del enunciado, y el enunciado lo dice
   // (lección 5 de la etapa 5); la prueba de la unidad mide que lo pedido no se lea en el dibujo.
   for (const EJ of [EJ1, EJ2, EJ3, EJ4, EJ5, EJ6]) for (const e of EJ) {
@@ -2787,10 +2835,10 @@
 
   return {
     unidad: 'geometria.relaciones-metricas',
-    version: '0.3.0',
+    version: '0.4.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/metricas3d.js', '/nucleo/kit/piezas/geo-metricas-3d.js'],
     historia: {
       texto: 'La tablilla babilónica YBC 7289, en Yale, dibuja un cuadrado con sus diagonales y anota una aproximación muy precisa de la raíz de dos. Muestra una práctica de cálculo anterior a los textos griegos, pero no una demostración general. Resolver un caso, tener una regla y justificarla para todos los triángulos rectángulos son tres cosas distintas.',
       pregunta: '¿Qué agrega una demostración a un cálculo que ya funciona?',
@@ -2872,10 +2920,10 @@
         ejemplos: ['Con AB = 7, BC = 24, CD = 20 y DA = 15, AC ÷ BD = 1,25.', 'En un rectángulo, el cociente vale 1.', 'Usa los lados que salen de los extremos de cada diagonal.'],
         ver: ['teorema de Ptolomeo'] },
     ],
-    // Laboratorio: las tres mesas son más ricas que sus ideas (P libre con tangente, A y C libres con el signo de 2am, y D
+    // Laboratorio: la mesa 3D va primera; las otras tres son más ricas que sus ideas (P libre con tangente, A y C libres con el signo de 2am, y D
     // suelto de la circunferencia).
-    laboratorio: [mesaPotencia, mesaEuclides, mesaPtolomeo],
-    laboratorioIdeas: { 'potencia-libre': ['potencia'], 'euclides-libre': ['euclides'], 'ptolomeo-libre': ['ptolomeo'] },
+    laboratorio: [mesaLugares, mesaPotencia, mesaEuclides, mesaPtolomeo],
+    laboratorioIdeas: { 'metricas-3d': ['triangulo-rectangulo', 'potencia'], 'potencia-libre': ['potencia'], 'euclides-libre': ['euclides'], 'ptolomeo-libre': ['ptolomeo'] },
     ideas: [ideaRec, ideaEu, ideaCev, ideaHer, ideaPot, ideaPto],
   };
 });
