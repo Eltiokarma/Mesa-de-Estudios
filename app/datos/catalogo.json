@@ -3409,7 +3409,10 @@
      "teoria": {
       "archivo": "/contenido/teoria/algebra/numeros-complejos.js",
       "requiere": [
-       "/nucleo/kit/piezas/alg-complejo.js"
+       "/nucleo/kit/piezas/alg-complejo.js",
+       "/plantillas/numeros-complejos/motor.js",
+       "/nucleo/complejos3d.js",
+       "/nucleo/kit/piezas/alg-complejos-3d.js"
       ],
       "ideas": 6,
       "titulos": {
