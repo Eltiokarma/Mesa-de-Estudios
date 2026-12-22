@@ -6345,6 +6345,8 @@
      "teoria": {
       "archivo": "/contenido/teoria/trigonometria/arcos-compuestos.js",
       "requiere": [
+       "/nucleo/mudanza3d.js",
+       "/nucleo/kit/piezas/trig-mudanza-3d.js",
        "/nucleo/kit/piezas/trig-plano.js",
        "/nucleo/kit/piezas/trig-pos.js",
        "/nucleo/kit/piezas/trig-ct.js",
