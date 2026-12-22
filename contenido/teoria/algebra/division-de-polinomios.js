@@ -2602,7 +2602,7 @@
       { id: 'caso', etiqueta: 'Lugar', opciones: [{ valor: 'torre', texto: 'Torre' }, { valor: 'vitrina', texto: 'Vitrina' }, { valor: 'torta', texto: 'Torta' }, { valor: 'camiones', texto: 'Camiones' }], inicio: 'torre' },
       { id: 'x', etiqueta: 'x', min: 2, max: 5, paso: 1, inicio: 3, decimales: 0 },
       { id: 'k', etiqueta: 'Cubos de más', min: 0, max: 4, paso: 1, inicio: 1, decimales: 0 },
-      { id: 't', etiqueta: 'Reparto', min: 0, max: 100, paso: 5, inicio: 100, unidad: '%', decimales: 0, auto: { velocidad: 12, modo: 'rebota' } },
+      { id: 't', etiqueta: 'Reparto', min: 0, max: 100, paso: 5, inicio: 100, unidad: '%', decimales: 0, auto: { velocidad: 10, modo: 'rebota' } },
     ],
     dibujo: v => ({ datos: e3(v).datos, estado: {} }),
     lectura: v => {
@@ -2613,11 +2613,11 @@
     invitaciones: [
       { texto: 'En la torre, haz que los cubos sueltos alcancen para otra capa completa.',
         logrado: v => v.caso === 'torre' && e3(v).resto >= e3(v).piso,
-        bien: 'Aun así son el resto: entre polinomios se compara el grado, no la cantidad.',
-        pista: 'Una capa lleva x² cubos: busca que sea chica y agrega cubos.' },
+        bien: 'Solo pasa con x = 2. Entre polinomios se compara el grado, no la cantidad.',
+        pista: 'Una capa lleva x² cubos: prueba con el x más chico y agrega cubos.' },
       { texto: 'Llena la vitrina con 5 capas, sin que sobre ningún cubo.',
         logrado: v => v.caso === 'vitrina' && e3(v).alto === 5 && e3(v).resto === 0,
-        bien: 'Son 105 = 21 · 5 cubos: el piso tiene escalones y la división igual es exacta.',
+        bien: 'Son 105 = 21 · 5 cubos: el piso tiene un escalón y la división igual es exacta.',
         pista: 'La altura es x + 1. Los cubos de más son los que sobran.' },
       { texto: 'Corta la torta en 7 tajadas.',
         logrado: v => v.caso === 'torta' && e3(v).piso === 7,
