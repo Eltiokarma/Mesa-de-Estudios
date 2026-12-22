@@ -44,3 +44,24 @@ test('si el dibujo falla al probar, el control cuenta como activo', () => {
 test('una mesa sin controles devuelve un objeto vacío', () => {
   assert.deepStrictEqual(T.actuan({ dibujo: () => ({ datos: {} }) }), {});
 });
+
+// Con contenido real: en «Cinco cosas en equilibrio» (Estática) y «Cuatro instalaciones por dentro» (Recursos naturales)
+// hay controles que no actúan en algunos casos; y el validador rechaza un `actua` que no sea función.
+const path = require('node:path');
+require('./kit/kit.js');
+const cargar = archivo => { const def = require(path.join('..', 'contenido', 'teoria', archivo)); for (const r of def.requiere || []) require(path.join(__dirname, '..', r)); return def; };
+
+test('mesas reales: los controles que no actúan cambian con el caso', () => {
+  const plantas = cargar('quimica/recursos-naturales.js').laboratorio.find(m => m.id === 'plantas-3d');
+  const casos = plantas.controles.find(c => c.id === 'caso').opciones.map(o => o.valor);
+  const porCaso = casos.map(caso => T.actuan(plantas, { caso }));
+  assert.ok(porCaso.every(a => a.caso === true), 'el selector de caso siempre actúa');
+  assert.ok(porCaso.some(a => a.T === true) && porCaso.some(a => a.T === false), 'T actúa en unos casos y en otros no');
+  assert.ok(porCaso.some(a => a.w === false) && porCaso.some(a => a.w === true), 'w actúa en unos casos y en otros no');
+});
+
+test('el validador rechaza un `actua` que no es función', () => {
+  const def = cargar('quimica/recursos-naturales.js');
+  const copia = Object.assign({}, def, { laboratorio: def.laboratorio.map((m, k) => (k ? m : Object.assign({}, m, { controles: m.controles.map((c, i) => (i ? c : Object.assign({}, c, { actua: 'siempre' }))) }))) });
+  assert.ok(T.problemas(copia, { sinReglas: true }).some(p => /actua es una función/.test(p)));
+});

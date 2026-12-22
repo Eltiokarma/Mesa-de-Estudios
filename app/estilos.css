@@ -1407,7 +1407,7 @@ button.lab-elige{cursor:pointer}
 .te-labo[data-var="c-d"] .te-fig :is([stroke="var(--c-d)"],[fill="var(--c-d)"]),
 .te-labo[data-var="c-f"] .te-fig :is([stroke="var(--c-f)"],[fill="var(--c-f)"]){filter:drop-shadow(0 0 1.5px var(--lab-var)) drop-shadow(0 0 4px var(--lab-var))}
 /* El cambio se nota donde ocurre: el trozo de la lectura que cambió lleva un borde que se apaga. */
-@keyframes te-cambio{from{box-shadow:0 0 0 3px color-mix(in srgb,currentColor 45%,transparent)}to{box-shadow:0 0 0 3px transparent}}
+@keyframes te-cambio{from{box-shadow:0 0 0 2px color-mix(in srgb,currentColor 40%,transparent)}to{box-shadow:0 0 0 2px transparent}}
 .te-lectura .te-cambio{border-radius:6px;animation:te-cambio .9s linear}
 /* Punto 3: un control que no actúa en el caso elegido queda en una línea, apagado y con su razón. */
 .te-control.no-actua{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"etq val";gap:2px 12px}

@@ -206,6 +206,7 @@
       if (!ctr.length && typeof j.montar !== 'function') mal(d, 'sin controles');
       for (const c of ctr) {
         if (!c.id || !c.etiqueta) mal(d, 'control sin id o etiqueta');
+        if (c.actua !== undefined && typeof c.actua !== 'function') mal(d, `control ${c.id}: actua es una función valores => boolean (docs/laboratorio.md)`);
         if (c.opciones) { if (!(c.opciones.length >= 2)) mal(d, `control ${c.id}: opciones de 2 o más`); continue; }
         if (!(c.max > c.min) || !(c.paso > 0)) mal(d, `control ${c.id}: min, max y paso`);
         else if (c.inicio < c.min || c.inicio > c.max) mal(d, `control ${c.id}: inicio fuera de rango`);
