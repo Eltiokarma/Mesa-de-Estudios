@@ -4570,7 +4570,9 @@
        "/nucleo/kit/piezas/arit-calculadora.js",
        "/nucleo/kit/piezas/arit-tabla.js",
        "/nucleo/kit/piezas/arit-tiras.js",
-       "/nucleo/kit/piezas/recta.js"
+       "/nucleo/kit/piezas/recta.js",
+       "/nucleo/fracciones3d.js",
+       "/nucleo/kit/piezas/ari-fracciones-3d.js"
       ],
       "ideas": 6,
       "titulos": {
