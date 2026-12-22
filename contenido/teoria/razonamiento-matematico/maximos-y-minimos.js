@@ -2168,7 +2168,7 @@
     ],
     dibujo: val => ({ datos: c3(val).datos, estado: {} }),
     lectura: val => { const r = c3(val), l = 18 - 2 * r.x;
-      return r.caso === 'caja' ? ['Volumen: ', `${f0(l)} × ${f0(l)} × `, I(f1(r.x)), ' = ', F(`${f1(r.valor)} cm³`)] : ['Camino: ', L, ' ≈ ', F(`${f2(r.valor)} ${r.caso === 'lata' ? 'cm' : 'm'}`)]; },
+      return r.caso === 'caja' ? ['Volumen: ', `${f0(l)} × ${f0(l)} × `, I(f1(r.x)), ' = ', F(`${f1(r.valor)} cm³`)] : ['Camino: ', L, Math.abs(r.valor - Math.round(r.valor * 100) / 100) < 1e-9 ? ' = ' : ' ≈ ', F(`${f2(r.valor)} ${r.caso === 'lata' ? 'cm' : 'm'}`)]; },
     invitaciones: [
       { texto: 'Encuentra el camino más corto de la araña a la mosca.', logrado: val => mejor3(val, 'cuarto'),
         bien: 'Mide 10 m. Con la pared tendida junto al piso, el camino es una sola recta.', pista: 'Pausa con el cuarto desplegado y mueve x hasta que el camino no se quiebre.' },
