@@ -2420,7 +2420,8 @@
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/arit-puesto.js', '/nucleo/kit/piezas/arit-talonario.js', '/nucleo/kit/piezas/arit-fichas.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-tiras.js', '/plantillas/numeracion/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js', '/nucleo/numeracion3d.js', '/nucleo/kit/piezas/ari-numeracion-3d.js'],
     // «muestra» es aquí el verbo («la tabla muestra»), no el término de Estadística del curso (lector en frío).
-    glosarioSin: ['muestra'],
+    // «base» suelta es aquí la de numeración: sin esto se marcaba con la definición de «base del porcentaje» (auditoría, 22 dic).
+    glosarioSin: ['muestra', 'base del porcentaje'],
     // Glosario: las palabras que esta unidad estrena en el curso (docs/teoria.md §4d).
     glosario: [
       { termino: 'sistema de numeración', def: 'Conjunto de símbolos y reglas para escribir y leer cualquier número.',
