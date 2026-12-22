@@ -4,6 +4,7 @@
 // respuesta; las figuras sin escala; las respuestas de «Ahora tú» y «Así se resuelve» rehechas leyendo el enunciado (con
 // coordenadas y fuerza bruta, sin las cuentas de la unidad); toda igualdad escrita es cierta; el glosario no delata.
 const test = require('node:test');
+require('../../../nucleo/kit/piezas/geo-circunferencia-3d.js');
 const assert = require('node:assert/strict');
 const Kit = require('../../../nucleo/kit/kit.js');
 const Teoria = require('../../../nucleo/teoria.js');
@@ -24,9 +25,9 @@ const pol = (g, r = 1, c = [0, 0]) => [c[0] + r * Math.cos(g * RAD), c[1] + r * 
 const ang = (V, A, B) => { const u = [A[0] - V[0], A[1] - V[1]], w = [B[0] - V[0], B[1] - V[1]]; return Math.acos(Math.max(-1, Math.min(1, (u[0] * w[0] + u[1] * w[1]) / (Math.hypot(...u) * Math.hypot(...w))))) / RAD; };
 const corte = (A, B, Cc, D) => { const r = [B[0] - A[0], B[1] - A[1]], s = [D[0] - Cc[0], D[1] - Cc[1]], den = r[0] * s[1] - r[1] * s[0], t = ((Cc[0] - A[0]) * s[1] - (Cc[1] - A[1]) * s[0]) / den; return [A[0] + r[0] * t, A[1] + r[1] * t]; };
 
-test('las seis ideas de la propuesta, en orden, con los seis id de antes; las tres mesas; la ficha pide Polígonos', () => {
+test('las seis ideas de la propuesta, en orden, con los seis id de antes; las cuatro mesas; la ficha pide Polígonos', () => {
   assert.deepEqual(def.ideas.map(i => i.id), ['tangentes', 'poncelet-pitot', 'posiciones', 'inscrito', 'interior-exterior', 'cuadrilatero-inscrito']);
-  assert.deepEqual(def.laboratorio.map(m => m.id), ['dos-libres', 'inscrito-libre', 'cuadrilatero-libre']);
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['circunferencia-3d', 'dos-libres', 'inscrito-libre', 'cuadrilatero-libre']);
   assert.ok(def.ideas.every(i => Teoria.palabras(i.titulo) <= 6));
   assert.deepEqual(FICHA.requiere, ['geometria.poligonos-y-cuadrilateros']);
   // geo-circunferencia-metrica sigue: también sirve a Relaciones métricas y su ficha cubre las dos unidades.
