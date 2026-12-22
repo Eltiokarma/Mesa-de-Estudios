@@ -2152,6 +2152,38 @@
   reflejo.ejemplos = EJEMPLOS_REF;
   juntar('reflejo', EJEMPLOS_REF, ['largo|120|30|60', 'punto|80|20|60']);
 
+  // ---------- Laboratorio (juego libre) ----------
+  // Mesa «El camino que se despliega» (Mesa 7, 22 dic 2026): tres situaciones en el espacio donde se elige x y se busca el
+  // menor camino o la mayor caja. Todo sale de nucleo/caminos3d.js: figura, lectura y retos usan el mismo número.
+  const caminos = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/caminos3d.js') : self.Caminos3d);
+  const c3 = val => caminos().escena(val);
+  const mejor3 = (val, caso) => val.caso === caso && c3(val).esOptimo;
+  const laboratorio = [{
+    id: 'despliegue-3d', titulo: 'El camino que se despliega', pieza: 'rm-despliegue-3d',
+    consigna: 'Elige un caso: se despliega y se arma solo. Cambia x, por dónde cruza el camino o cuánto se corta, y busca lo mejor.',
+    controles: [
+      { id: 'caso', etiqueta: 'Caso', opciones: [{ valor: 'cuarto', texto: 'Araña y mosca' }, { valor: 'lata', texto: 'Hormiga en la lata' }, { valor: 'caja', texto: 'Caja sin tapa' }], inicio: 'cuarto' },
+      { id: 'x', etiqueta: 'x', color: 'c-i', min: 0.5, max: 8, paso: 0.5, inicio: 6, decimales: 1 },
+      { id: 'u', etiqueta: 'Desplegado', min: 0, max: 1, paso: 0.05, inicio: 0, decimales: 2, auto: { velocidad: 0.2, modo: 'rebota' } },
+    ],
+    dibujo: val => ({ datos: c3(val).datos, estado: {} }),
+    lectura: val => { const r = c3(val), l = 18 - 2 * r.x;
+      return r.caso === 'caja' ? ['Volumen: ', `${f0(l)} × ${f0(l)} × `, I(f1(r.x)), ' = ', F(`${f1(r.valor)} cm³`)] : ['Camino: ', L, ' ≈ ', F(`${f2(r.valor)} ${r.caso === 'lata' ? 'cm' : 'm'}`)]; },
+    invitaciones: [
+      { texto: 'Encuentra el camino más corto de la araña a la mosca.', logrado: val => mejor3(val, 'cuarto'),
+        bien: 'Mide 10 m. Con la pared tendida junto al piso, el camino es una sola recta.', pista: 'Pausa con el cuarto desplegado y mueve x hasta que el camino no se quiebre.' },
+      { texto: 'Lleva a la hormiga hasta la miel por el camino más corto.', logrado: val => mejor3(val, 'lata'),
+        bien: 'Mide 15 cm. En la lata se ve curvo, pero en la etiqueta abierta es recto.', pista: 'Abre la etiqueta y busca que el camino quede recto.' },
+      { texto: 'Guarda dos caminos distintos de la hormiga que midan lo mismo.',
+        logrado: (val, gs) => val.caso === 'lata' && gs.some(q => q.caso === 'lata' && q.x === val.x) && gs.some(q => q.caso === 'lata' && q.x !== val.x && Math.abs(c3(q).valor - c3(val).valor) < 1e-9),
+        bien: 'Las dos alturas suman 9 cm: una queda tan lejos del punto medio como la otra.', pista: 'Guarda un camino que cruce bajo y busca otro que cruce alto.' },
+      { texto: 'Corta el cartón para armar la caja de mayor volumen.', logrado: val => mejor3(val, 'caja'),
+        bien: 'Son 432 cm³. Con menos corte queda muy baja; con más corte, muy angosta.', pista: 'Prueba cortes pequeños y mira cuándo el volumen deja de crecer.' },
+      { texto: 'Arma una caja de más de 400 cm³ que no sea la mayor.', logrado: val => val.caso === 'caja' && c3(val).valor > 400 && !c3(val).esOptimo,
+        bien: 'Cerca del máximo, el volumen cambia poco aunque cambie el corte.', pista: 'Prueba cortes un poco menores o un poco mayores que el mejor.' },
+    ],
+  }];
+
   // ---------- Glosario ----------
   // Las palabras que esta unidad estrena en el curso, de 2 a 3 por idea, con «simple» y tres ejemplos que no traen la
   // respuesta de ninguna predicción. «Cota», «producto», «perímetro» y «dominó» ya los define el curso.
@@ -2201,6 +2233,9 @@
     { termino: 'orilla', def: 'El borde de un río o de un lago, donde termina la tierra y empieza el agua.',
       formas: ['orilla', 'orillas'], simple: 'El borde donde empieza el agua.',
       ejemplos: ['Los botes de totora se amarran en la orilla del lago.', 'Un río tiene dos orillas, una a cada lado.', 'En la orilla se llena el balde de agua.'] },
+    { termino: 'desplegar', def: 'Abrir una superficie doblada o enrollada hasta dejarla plana, sin estirarla: las distancias sobre ella no cambian.',
+      formas: ['desplegar', 'desplegado', 'desplegada', 'despliega'], simple: 'Abrir algo doblado hasta dejarlo plano.',
+      ejemplos: ['Una caja de zapatos desarmada queda como un cartón plano.', 'La etiqueta de una lata, al despegarla, es un rectángulo.', 'Un mapa doblado se despliega sobre la mesa.'] },
   ];
   const IDEAS = [cotaYCaso, reparto, sumaFija, precio, encaje, reflejo];
 
@@ -2210,7 +2245,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-optimo.js'],
+    requiere: ['/nucleo/kit/piezas/rm-optimo.js', '/nucleo/caminos3d.js', '/nucleo/kit/piezas/rm-despliegue-3d.js'],
     // Tabla de letras (molde §0.4): cada letra con un solo significado en la unidad.
     letras: {
       N: 'lo que hay que llevar',
@@ -2238,5 +2273,7 @@
       fuente: { titulo: 'George Dantzig · entrevista de historia oral, INFORMS', url: 'https://www.informs.org/Explore/History-of-O.R.-Excellence/Oral-Histories/George-Dantzig' },
     },
     ideas: IDEAS,
+    laboratorio,
+    laboratorioIdeas: { 'despliegue-3d': ['reflejo', 'suma-fija'] },
   };
 });
