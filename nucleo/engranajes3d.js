@@ -57,8 +57,10 @@
       entrada: 'A', salida: 'C' },
     { id: 'abierta', titulo: 'Poleas con faja abierta', vista: { giro: 14, inclinacion: 14 },
       ruedas: [
-        { id: 'A', tipo: 'polea', r: 10, color: 'c-o', rotulo: 90 },
-        { id: 'B', tipo: 'polea', r: 4, color: 'c-i', rotulo: 90 },
+        // 9 cm y 6 cm, no 10 cm y 4 cm: esos son los datos de la «Predice» de la idea «faja», y con 2 vueltas de A la
+        // lectura daba su respuesta (regla 3).
+        { id: 'A', tipo: 'polea', r: 9, color: 'c-o', rotulo: 90 },
+        { id: 'B', tipo: 'polea', r: 6, color: 'c-i', rotulo: 90 },
       ],
       uniones: [{ de: 'A', a: 'B', tipo: 'faja', dir: 0, dist: 28, rot: [90, 3] }],
       entrada: 'A', salida: 'B' },
@@ -90,12 +92,12 @@
       entrada: 'A', salida: 'C' },
     { id: 'mixto', titulo: 'Faja y engranajes', vista: { giro: 16, inclinacion: 12 },
       ruedas: [
-        { id: 'A', tipo: 'polea', r: 12, color: 'c-o', rotulo: 90, capa: 1 },
+        { id: 'A', tipo: 'polea', r: 12, color: 'c-o', rotulo: -90, capa: 1 },   // abajo: arriba lo pisaba el rótulo de la faja
         { id: 'B', tipo: 'polea', r: 4, color: 'c-i', rotulo: 90, capa: 1 },
         { id: 'C', tipo: 'engranaje', z: 15, modulo: 0.5, color: 'c-d', rotulo: -150, capa: 0 },
         { id: 'D', tipo: 'engranaje', z: 45, modulo: 0.5, color: 'c-f', rotulo: -90, capa: 0 },
       ],
-      uniones: [{ de: 'A', a: 'B', tipo: 'faja', dir: 0, dist: 32, rot: [150, 7] }, { de: 'B', a: 'C', tipo: 'eje' }, { de: 'C', a: 'D', tipo: 'contacto', dir: -50, rot: [-10, 9] }],
+      uniones: [{ de: 'A', a: 'B', tipo: 'faja', dir: 0, dist: 32, rot: [150, 7] }, { de: 'B', a: 'C', tipo: 'eje' }, { de: 'C', a: 'D', tipo: 'contacto', dir: -50, rot: [-5, 13.5] }],
       entrada: 'A', salida: 'D' },
   ];
   const IDS = CASOS.map(c => c.id);

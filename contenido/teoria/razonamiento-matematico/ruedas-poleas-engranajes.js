@@ -404,7 +404,7 @@
         bien: 'Están pegadas al mismo eje: giran juntas, aunque una sea más grande.', pista: 'Gira la escena y busca dos ruedas en una misma barra.' },
       { texto: 'Con la bicicleta, haz que la rueda avance más de 20 m.',
         logrado: v => v.caso === 'bici' && final3d(v).avanza > 2000,
-        bien: 'La cadena pasa 48 dientes: el piñón y la rueda dan 3 vueltas, unos 6,6 m.', pista: 'Elige la bicicleta y suma vueltas al plato.' },
+        bien: 'Por vuelta del plato, la cadena pasa 48 dientes: piñón y rueda dan 3 vueltas.', pista: 'Elige la bicicleta y suma vueltas al plato.' },
       { texto: 'Guarda dos mecanismos distintos en que la última rueda dé 12 vueltas.',
         logrado: (v, g) => g.some(p => g.some(q => p.caso !== q.caso && Math.abs(salidaDe(p).vueltas - 12) < 1e-9 && Math.abs(salidaDe(q).vueltas - 12) < 1e-9)),
         bien: 'Caminos distintos, mismo resultado: cada unión multiplica o divide las vueltas.', pista: 'Prueba el mismo eje, la bicicleta y la faja cruzada.' },

@@ -10,7 +10,7 @@ test('vueltas y sentidos de cada mecanismo, contados a mano', () => {
   // [caso, n de A, { rueda: [vueltas, sentido] }] (+1 horario, −1 antihorario)
   const esperado = [
     ['tren', 3, { A: [3, 1], B: [24 * 3 / 12, -1], C: [24 * 3 / 36, 1] }],               // 72 dientes por cada contacto
-    ['abierta', 2, { A: [2, 1], B: [10 * 2 / 4, 1] }],                                    // 40π cm de faja
+    ['abierta', 2, { A: [2, 1], B: [9 * 2 / 6, 1] }],                                     // 36π cm de faja
     ['cruzada', 2, { A: [2, 1], B: [6 * 2 / 3, -1] }],
     ['eje', 2, { A: [2, 1], B: [6, -1], C: [6, -1], D: [40 * 6 / 20, 1] }],
     ['bici', 1, { A: [1, 1], B: [3, 1], C: [3, 1] }],                                     // 48 / 16 = 3
