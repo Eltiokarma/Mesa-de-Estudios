@@ -5061,7 +5061,9 @@
       "archivo": "/contenido/teoria/geometria/poligonos-y-cuadrilateros.js",
       "requiere": [
        "/nucleo/kit/piezas/geo-figura.js",
-       "/nucleo/kit/piezas/geo-objeto.js"
+       "/nucleo/kit/piezas/geo-objeto.js",
+       "/nucleo/cuadrilateros3d.js",
+       "/nucleo/kit/piezas/geo-cuadrilatero-3d.js"
       ],
       "ideas": 6,
       "titulos": {
