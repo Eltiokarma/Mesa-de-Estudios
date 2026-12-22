@@ -35,6 +35,8 @@
     puerta: '#8fa3b0', puertaOsc: '#7b8298', vidrio: '#cfe3ee', toldo: '#e8ddc6', tela: '#d8c3a5', mantel: '#f2ece0', olla: '#94969c', guiso: '#d8a55c', losa: '#a9b7c2', blanco: '#ffffff',
     maceta: '#b98a6c', hoja: '#9dbb93', maniqui: '#e4d3b8', caja: '#e9e2d6', anilloA: '#e3e6ea', anilloB: '#cdd3da',
   };
+  // En tema oscuro: pisos más bajos (para que no deslumbren) y maderas y fierros más claros (para que no se pierdan en el fondo).
+  const NOCHE = { piso: '#968d85', loseta: '#968d85', losa: '#7f8794', tela: '#ab9880', pared: '#c4bcb1', maderaOsc: '#a08468', aceroOsc: '#94969c', blanco: '#f0ece6' };
   const lista = x => (Array.isArray(x) ? x : []);
   const vistaDe = d => d.vista || { giro: -28, inclinacion: 18 };
   const K = d => d.escala || 1, cen = d => d.centro || [0, 0, 0];
@@ -117,6 +119,23 @@
     return k % 2 ? [[0, 0]].concat(e.slice(0, k - 1)) : e.slice(0, k);
   }
 
+  // Rótulos que se pisan al girar: cuánto sube cada uno (px) para quedar libre. Recibe cajas en pantalla { x, y, w, h, z }
+  // (z: distancia a la cámara; fijo: no se mueve). El de adelante se queda en su sitio y sube el de atrás.
+  function separar(cajas) {
+    const puestas = [], sube = cajas.map(() => 0);
+    const orden = cajas.map((c, i) => i).sort((a, b) => (cajas[b].fijo ? 1 : 0) - (cajas[a].fijo ? 1 : 0) || cajas[a].z - cajas[b].z);
+    for (const i of orden) {
+      const c = cajas[i];
+      if (!c.fijo) for (let v = 0; v <= cajas.length; v++) {
+        const choca = puestas.find(q => Math.abs(q.x - c.x) < (q.w + c.w) / 2 && Math.abs(q.y - (c.y - sube[i])) < (q.h + c.h) / 2 - 0.01);
+        if (!choca) break;
+        sube[i] = c.y - choca.y + (choca.h + c.h) / 2;
+      }
+      puestas.push({ x: c.x, y: c.y - sube[i], w: c.w, h: c.h });
+    }
+    return sube;
+  }
+
   const forma = d => JSON.stringify([d.escena || '', d.caso, d.n, d.r, lista(d.rotulos).map(r => [r.id, r.color])]);
   // Mallas que arma cada caso (la prueba compara con el presupuesto de 60).
   const mallas = d => 1 + (d.caso === 'ropero' ? 6 : 0) + lista(d.anillos).length + lista(d.personas).length;
@@ -181,20 +200,23 @@
     distancia: d => d.distancia || 8,
     construir(T, grupo, d, e, h) {
       const k = K(d), V = p => new T.Vector3(...aEsc(d, p)), color = c => h.varCss(`--${c}`, VAR[c]);
+      const O = h.oscuro() ? Object.assign({}, OBJ, NOCHE) : OBJ;
       const nuevo = () => taller(T, k), malla = (t, o) => new T.Mesh(t.geo(), h.material('#ffffff', Object.assign({ vertexColors: true }, o || {})));
       const fijo = nuevo(), base = new T.Group(), vivos = { personas: [], anillos: [], foco: null, ropa: null, rotulos: [], grupo: d.grupo };
       base.position.copy(V([0, 0, 0])); grupo.add(base);
-      for (const c of escenario(d)) fijo.caja(c.en, c.tam, OBJ[c.mat]);
+      for (const c of escenario(d)) fijo.caja(c.en, c.tam, O[c.mat]);
       const tocables = [];
       if (d.caso === 'ropero') {
         const m = d.mueble;
         for (const o of d.ropas) conjunto(fijo, o.en, { p: ROPA[o.p], q: PANTALON[o.q], z: ZAPATO[o.z] });
-        for (let z = 0; z < 2; z++) for (let q = 0; q < d.r; q++) { const en = d.ropas.find(o => o.q === q && o.z === z).en; fijo.cil([0, en[1] + 1.02, en[2]], 0.018, 0.018, m.der - m.izq, OBJ.acero, 8, [0, 0, Math.PI / 2]); }
-        for (const o of d.ropas) fijo.cil([o.en[0], o.en[1] + 0.98, o.en[2]], 0.008, 0.008, 0.09, OBJ.aceroOsc, 5);
+        for (let z = 0; z < 2; z++) for (let q = 0; q < d.r; q++) { const en = d.ropas.find(o => o.q === q && o.z === z).en; fijo.cil([0, en[1] + 1.02, en[2]], 0.018, 0.018, m.der - m.izq, O.acero, 8, [0, 0, Math.PI / 2]); }
+        for (const o of d.ropas) fijo.cil([o.en[0], o.en[1] + 0.98, o.en[2]], 0.008, 0.008, 0.09, O.aceroOsc, 5);
+        // Las tablas del respaldo del ropero, vistas desde atrás.
+        for (let x = m.izq + 0.3; x < m.der - 0.1; x += 0.45) fijo.caja([x, m.alto / 2 + 0.06, m.fondo - 0.065], [0.025, m.alto, 0.02], O.madera);
         // El maniquí, más grande y delante: se prueba el conjunto señalado.
-        const [mx, , mz] = d.maniqui; fijo.cil([mx, 0.03, mz], 0.36, 0.38, 0.06, OBJ.maderaOsc, 24);
-        const cu = nuevo(); cu.bola([0, 1.62, 0], 0.16, OBJ.maniqui, [0.92, 1.15, 0.95], 16); cu.cil([0, 1.4, 0], 0.055, 0.07, 0.16, OBJ.maniqui, 10);
-        for (const s of [-1, 1]) cu.cil([s * 0.32, 0.93, 0], 0.045, 0.036, 0.42, OBJ.maniqui, 8, [0, 0, s * 0.1]);
+        const [mx, , mz] = d.maniqui; fijo.cil([mx, 0.03, mz], 0.36, 0.38, 0.06, O.maderaOsc, 24);
+        const cu = nuevo(); cu.bola([0, 1.62, 0], 0.16, O.maniqui, [0.92, 1.15, 0.95], 16); cu.cil([0, 1.4, 0], 0.055, 0.07, 0.16, O.maniqui, 10);
+        for (const s of [-1, 1]) cu.cil([s * 0.32, 0.93, 0], 0.045, 0.036, 0.42, O.maniqui, 8, [0, 0, s * 0.1]);
         const po = nuevo(); po.cil([0, 1.07, 0], 0.22, 0.2, 0.52, '#ffffff', 18, null, [1, 1, 0.72]); po.bola([0, 1.32, 0], 0.22, '#ffffff', [1, 0.42, 0.72], 16);
         for (const s of [-1, 1]) po.cil([s * 0.27, 1.21, 0], 0.07, 0.078, 0.26, '#ffffff', 10, [0, 0, s * 0.25]);
         const pa = nuevo(); for (const s of [-1, 1]) pa.cil([s * 0.105, 0.48, 0], 0.1, 0.078, 0.72, '#ffffff', 12);
@@ -212,14 +234,19 @@
       if (d.caso === 'candado') {
         const w = d.r * 0.62 / 2 + 0.17, arr = 0.58;
         // Arco del candado, que pasa por la argolla de la puerta.
-        for (const s of [-1, 1]) fijo.cil([s * w, arr + 0.2, 0], 0.075, 0.075, 0.44, OBJ.acero, 14);
-        fijo.pon(new T.TorusGeometry(w, 0.075, 10, 28, Math.PI), OBJ.acero, [0, arr + 0.4, 0], null, [1, 0.62 / Math.max(0.62, w), 1]);
+        for (const s of [-1, 1]) fijo.cil([s * w, arr + 0.2, 0], 0.075, 0.075, 0.44, O.acero, 14);
+        fijo.pon(new T.TorusGeometry(w, 0.075, 10, 28, Math.PI), O.acero, [0, arr + 0.4, 0], null, [1, 0.62 / Math.max(0.62, w), 1]);
         const yA = arr + 0.4 + Math.min(w, 0.62) + 0.08;
-        fijo.pon(new T.TorusGeometry(0.24, 0.05, 8, 20), OBJ.aceroOsc, [0, yA - 0.02, -0.1], [0, Math.PI / 2, 0]);
-        fijo.cil([0, yA, -0.62], 0.05, 0.05, 0.62, OBJ.aceroOsc, 10, [Math.PI / 2, 0, 0]);
-        fijo.cil([0, 0, 0], 0.1, 0.1, w * 2, OBJ.aceroOsc, 12, [0, 0, Math.PI / 2]);
-        for (let i = -2; i <= 2; i++) fijo.caja([i * 0.92, 0.42, -0.965], [0.03, 3.3, 0.02], OBJ.puertaOsc);
-        for (const s of [-1, 1]) for (const y of [0.98, 1.66]) fijo.bola([s * 0.18, y, -0.91], 0.035, OBJ.aceroOsc, null, 8);
+        fijo.pon(new T.TorusGeometry(0.24, 0.05, 8, 20), O.aceroOsc, [0, yA - 0.02, -0.1], [0, Math.PI / 2, 0]);
+        fijo.cil([0, yA, -0.62], 0.05, 0.05, 0.62, O.aceroOsc, 10, [Math.PI / 2, 0, 0]);
+        fijo.cil([0, 0, 0], 0.1, 0.1, w * 2, O.aceroOsc, 12, [0, 0, Math.PI / 2]);
+        for (let i = -2; i <= 2; i++) fijo.caja([i * 0.92, 0.42, -0.965], [0.03, 3.3, 0.02], O.puertaOsc);
+        for (const s of [-1, 1]) for (const y of [0.98, 1.66]) fijo.bola([s * 0.18, y, -0.91], 0.035, O.aceroOsc, null, 8);
+        // El otro lado de la puerta: tablas, dos travesaños, una diagonal y la manija, para que al girar siga siendo una puerta.
+        for (let i = -2; i <= 2; i++) fijo.caja([i * 0.92, 0.42, -1.075], [0.03, 3.7, 0.02], O.puertaOsc);
+        for (const y of [-0.95, 1.8]) fijo.caja([0, y, -1.1], [4.4, 0.24, 0.07], O.puertaOsc);
+        fijo.caja([0, 0.42, -1.1], [4.5, 0.22, 0.06], O.puertaOsc, [0, 0, 0.5]);
+        fijo.cil([1.9, 0.42, -1.16], 0.13, 0.13, 0.08, O.laton, 18, [Math.PI / 2, 0, 0]); fijo.bola([1.9, 0.42, -1.26], 0.1, O.laton, null, 12);
         // La ventana de lectura, en verde: la clave es lo que queda dentro.
         const ap = R_ANILLO * Math.cos(Math.PI / d.n), an = d.r * 0.62 + 0.06, vd = color('c-d'), z = ap + 0.1;
         for (const s of [-1, 1]) { fijo.caja([0, s * 0.33, z], [an, 0.045, 0.045], vd); fijo.caja([s * an / 2, 0, z], [0.045, 0.7, 0.045], vd); }
@@ -227,7 +254,7 @@
         d.anillos.forEach((a, j) => {
           const t = nuevo(), giro = new T.Matrix4();
           const g = new T.CylinderGeometry(R_ANILLO, R_ANILLO, W_ANILLO, d.n).toNonIndexed(); g.rotateY(Math.PI / d.n); g.rotateZ(Math.PI / 2); g.computeVertexNormals();
-          t.pon(g, j % 2 ? OBJ.anilloB : OBJ.anilloA);
+          t.pon(g, j % 2 ? O.anilloB : O.anilloA);
           for (let c = 0; c < d.n; c++) {
             giro.makeRotationX(c * 2 * Math.PI / d.n);
             for (const [px, py] of puntos(c + 1)) t.pon(new T.CylinderGeometry(0.042, 0.042, 0.02, 12), '#23262b', [px * 0.14, py * u, ap + 0.004], [Math.PI / 2, 0, 0], null, giro);
@@ -236,35 +263,50 @@
         });
       }
       if (d.caso === 'cola') {
-        for (const p of d.marcas) { fijo.cil([p[0], 0.012, p[2]], 0.33, 0.33, 0.024, color('c-i'), 28); fijo.cil([p[0], 0.02, p[2]], 0.26, 0.26, 0.024, OBJ.blanco, 28); }
+        for (const p of d.marcas) { fijo.cil([p[0], 0.012, p[2]], 0.33, 0.33, 0.024, color('c-i'), 28); fijo.cil([p[0], 0.02, p[2]], 0.26, 0.26, 0.024, O.blanco, 28); }
         // Quien atiende, el vidrio de la ventanilla y las franjas del toldo.
         const q = nuevo(); persona(q, 5); const m = malla(q); m.position.set(0.75 * k, 0.12 * k, -2.2 * k); base.add(m);
-        fijo.caja([0.75, 0.06, -2.2], [1.6, 0.12, 0.6], OBJ.maderaOsc);
-        for (let i = 0; i < 5; i++) fijo.caja([-0.1 + i * 0.425, 2.05, -1.27], [0.21, 0.23, 0.02], OBJ.acero);
+        fijo.caja([0.75, 0.06, -2.2], [1.6, 0.12, 0.6], O.maderaOsc);
+        for (let i = 0; i < 5; i++) fijo.caja([-0.1 + i * 0.425, 2.05, -1.27], [0.21, 0.23, 0.02], O.acero);
         // Postes con cinta a un lado de la cola.
-        for (let i = 0; i < 3; i++) { const z = -0.85 + i * 1.05; fijo.cil([1.45, 0.42, z], 0.025, 0.025, 0.84, OBJ.aceroOsc, 8); fijo.cil([1.45, 0.02, z], 0.13, 0.13, 0.04, OBJ.aceroOsc, 14); fijo.bola([1.45, 0.86, z], 0.045, OBJ.laton, null, 8); }
-        fijo.caja([1.45, 0.74, 0.2], [0.015, 0.07, 2.1], OBJ.laton);
+        for (let i = 0; i < 3; i++) { const z = -0.85 + i * 1.05; fijo.cil([1.45, 0.42, z], 0.025, 0.025, 0.84, O.aceroOsc, 8); fijo.cil([1.45, 0.02, z], 0.13, 0.13, 0.04, O.aceroOsc, 14); fijo.bola([1.45, 0.86, z], 0.045, O.laton, null, 8); }
+        fijo.caja([1.45, 0.74, 0.2], [0.015, 0.07, 2.1], O.laton);
         planta(fijo, -0.75, -1.75);
       }
       if (d.caso === 'ronda') {
-        fijo.cil([0, -0.008, 0], 2, 2, 0.02, OBJ.tela, 40); fijo.cil([0, 0.74, 0], 0.8, 0.8, 0.06, OBJ.mantel, 40); fijo.cil([0, 0.69, 0], 0.76, 0.72, 0.05, OBJ.maderaOsc, 32);
-        fijo.cil([0, 0.36, 0], 0.07, 0.1, 0.66, OBJ.maderaOsc, 12); fijo.cil([0, 0.03, 0], 0.36, 0.4, 0.05, OBJ.maderaOsc, 24);
-        fijo.cil([0, 0.85, 0], 0.2, 0.17, 0.16, OBJ.olla, 24); fijo.cil([0, 0.935, 0], 0.175, 0.175, 0.01, OBJ.guiso, 24); for (const s of [-1, 1]) fijo.caja([s * 0.22, 0.88, 0], [0.09, 0.03, 0.08], OBJ.olla);
+        fijo.cil([0, -0.008, 0], 2, 2, 0.02, O.tela, 40); fijo.cil([0, 0.74, 0], 0.8, 0.8, 0.06, O.mantel, 40); fijo.cil([0, 0.69, 0], 0.76, 0.72, 0.05, O.maderaOsc, 32);
+        fijo.cil([0, 0.36, 0], 0.07, 0.1, 0.66, O.maderaOsc, 12); fijo.cil([0, 0.03, 0], 0.36, 0.4, 0.05, O.maderaOsc, 24);
+        fijo.cil([0, 0.85, 0], 0.2, 0.17, 0.16, O.olla, 24); fijo.cil([0, 0.935, 0], 0.175, 0.175, 0.01, O.guiso, 24); for (const s of [-1, 1]) fijo.caja([s * 0.22, 0.88, 0], [0.09, 0.03, 0.08], O.olla);
         for (const a of d.asientos) {
-          fijo.cil([a[0], 0.41, a[2]], 0.2, 0.2, 0.06, OBJ.madera, 20); fijo.cil([a[0], 0.2, a[2]], 0.045, 0.06, 0.38, OBJ.maderaOsc, 10); fijo.cil([a[0], 0.02, a[2]], 0.16, 0.18, 0.04, OBJ.maderaOsc, 16);
-          const q = 0.6 / Math.hypot(a[0], a[2]); fijo.cil([a[0] * q, 0.778, a[2] * q], 0.12, 0.09, 0.02, OBJ.blanco, 20); fijo.cil([a[0] * q, 0.79, a[2] * q], 0.07, 0.07, 0.012, OBJ.guiso, 14);
+          fijo.cil([a[0], 0.41, a[2]], 0.2, 0.2, 0.06, O.madera, 20); fijo.cil([a[0], 0.2, a[2]], 0.045, 0.06, 0.38, O.maderaOsc, 10); fijo.cil([a[0], 0.02, a[2]], 0.16, 0.18, 0.04, O.maderaOsc, 16);
+          const q = 0.6 / Math.hypot(a[0], a[2]); fijo.cil([a[0] * q, 0.778, a[2] * q], 0.12, 0.09, 0.02, O.blanco, 20); fijo.cil([a[0] * q, 0.79, a[2] * q], 0.07, 0.07, 0.012, O.guiso, 14);
         }
         // Referencias que no giran: una planta y una lámpara de pie. Contra ellas se nota que todos se corrieron.
         planta(fijo, -1.85, -1.85);
-        fijo.cil([1.85, 0.03, -1.85], 0.2, 0.22, 0.05, OBJ.aceroOsc, 18); fijo.cil([1.85, 0.95, -1.85], 0.022, 0.022, 1.85, OBJ.aceroOsc, 8); fijo.cil([1.85, 1.9, -1.85], 0.14, 0.27, 0.32, OBJ.toldo, 20);
+        fijo.cil([1.85, 0.03, -1.85], 0.2, 0.22, 0.05, O.aceroOsc, 18); fijo.cil([1.85, 0.95, -1.85], 0.022, 0.022, 1.85, O.aceroOsc, 8); fijo.cil([1.85, 1.9, -1.85], 0.14, 0.27, 0.32, O.toldo, 20);
       }
       if (d.caso === 'equipo') {
-        for (const p of d.marcas) { fijo.cil([p[0], 0.012, p[2]], 0.36, 0.36, 0.024, color('c-i'), 28); fijo.cil([p[0], 0.02, p[2]], 0.28, 0.28, 0.024, OBJ.losa, 28); }
-        for (let i = 1; i < 10; i++) fijo.caja([-1.25 + i * 0.25, 0.95, -1.74], [0.012, 1.85, 0.012], OBJ.caja);
-        for (let i = 1; i < 8; i++) fijo.caja([0, i * 0.235, -1.74], [2.5, 0.012, 0.012], OBJ.caja);
-        fijo.bola([1.6, 0.14, 1.75], 0.14, OBJ.blanco, null, 18); for (const [x, y, z] of [[0, 0.02, 0.135], [0.09, 0.09, 0.06], [-0.1, 0.06, 0.08], [0, 0.138, 0.02], [0.05, -0.08, 0.1]]) fijo.bola([1.6 + x, 0.14 + y, 1.75 + z], 0.034, '#26262b', null, 6);
+        for (const p of d.marcas) { fijo.cil([p[0], 0.012, p[2]], 0.36, 0.36, 0.024, color('c-i'), 28); fijo.cil([p[0], 0.02, p[2]], 0.28, 0.28, 0.024, O.losa, 28); }
+        for (let i = 1; i < 10; i++) fijo.caja([-1.25 + i * 0.25, 0.95, -1.74], [0.012, 1.85, 0.012], O.caja);
+        for (let i = 1; i < 8; i++) fijo.caja([0, i * 0.235, -1.74], [2.5, 0.012, 0.012], O.caja);
+        fijo.bola([1.6, 0.14, 1.75], 0.14, O.blanco, null, 18); for (const [x, y, z] of [[0, 0.02, 0.135], [0.09, 0.09, 0.06], [-0.1, 0.06, 0.08], [0, 0.138, 0.02], [0.05, -0.08, 0.1]]) fijo.bola([1.6 + x, 0.14 + y, 1.75 + z], 0.034, '#26262b', null, 6);
       }
-      base.add(malla(fijo));
+      const escena = malla(fijo); base.add(escena);
+      if (lista(d.personas).length) {
+        // Antes de cada cuadro (también mientras se gira con el dedo), las letras que se pisan se separan en la pantalla.
+        escena.frustumCulled = false;
+        escena.onBeforeRender = (renderer, _, camara) => {
+          const datos = vivos.datos; if (!datos) return;
+          const t = renderer.getSize(new T.Vector2()), px = p => { const v = p.clone().applyMatrix4(grupo.matrixWorld).project(camara); return { x: (v.x + 1) / 2 * t.x, y: (1 - v.y) / 2 * t.y, z: v.z }; };
+          const pos = datos.rotulos.map(q => V(q.en)), cajas = datos.rotulos.map((q, i) => Object.assign(px(pos[i]), { w: q.color ? 14 + 8 * q.texto.length : 23, h: 23, fijo: !!q.color }));
+          separar(cajas).forEach((sube, i) => {
+            if (cajas[i].fijo) return;
+            const porUnidad = cajas[i].y - px(pos[i].clone().add(new T.Vector3(0, 0.1, 0))).y;
+            if (porUnidad > 0.5) pos[i].y += sube * 0.1 / porUnidad;
+            h.moverEtiqueta(vivos.rotulos[i], pos[i]);
+          });
+        };
+      }
       for (const p of lista(d.personas)) {
         const t = nuevo(); persona(t, p.i, { sentada: d.sentados }); const m = malla(t); m.userData.dice = true; m.userData.i = p.i; base.add(m); vivos.personas.push(m); tocables.push(m);
       }
@@ -278,6 +320,7 @@
     mover(T, grupo, d, e, h) {
       const q = grupo.userData.vivos; if (!q) return false;
       const k = K(d), V = p => new T.Vector3(...aEsc(d, p));
+      q.datos = d;
       lista(d.personas).forEach((p, i) => {
         const m = q.personas[i]; if (!m) return;
         m.position.set(p.en[0] * k, p.en[1] * k, p.en[2] * k); m.rotation.y = p.mira; m.userData.texto = d.alt;
@@ -291,5 +334,5 @@
   };
   const montar = (el, op) => Kit.vivo3d.montar(el, SPEC, op);
 
-  return { id: 'ari-conteo-3d', dibujar, alt, montar, girar, forma, mallas, escenario, puntos, OBJ, VAR, ROPA, PANTALON };
+  return { id: 'ari-conteo-3d', dibujar, alt, montar, girar, forma, mallas, escenario, puntos, separar, OBJ, NOCHE, VAR, ROPA, PANTALON };
 });

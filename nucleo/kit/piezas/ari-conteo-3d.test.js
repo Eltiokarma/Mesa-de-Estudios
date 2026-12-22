@@ -47,6 +47,13 @@ test('los colores de los objetos no se confunden con los de las variables', () =
     const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
     return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
   };
-  const todos = Object.entries(P.OBJ).concat(Object.entries(P.ROPA), Object.entries(P.PANTALON));
+  const todos = Object.entries(P.OBJ).concat(Object.entries(P.NOCHE), Object.entries(P.ROPA), Object.entries(P.PANTALON));
   for (const [n, c] of todos) for (const [v, cv] of Object.entries(P.VAR)) { const a = ok(c), b = ok(cv), dE = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); assert.ok(dE > 0.12, `${n} (${c}) se parece a ${v}: ${dE.toFixed(3)}`); }
+});
+
+test('los rótulos que se pisan se separan: sube el de atrás y los fijos no se mueven', () => {
+  const caja = (x, y, z, fijo) => ({ x, y, z, w: 20, h: 20, fijo });
+  assert.deepEqual(P.separar([caja(0, 100, 1), caja(50, 100, 2)]), [0, 0]);
+  assert.deepEqual(P.separar([caja(0, 100, 2), caja(5, 95, 1)]), [25, 0]);           // el de atrás queda en y = 75
+  assert.deepEqual(P.separar([caja(0, 100, 3), caja(0, 100, 2), caja(0, 100, 9, true)]), [40, 20, 0]);
 });
