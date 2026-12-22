@@ -25,9 +25,9 @@
     papel: '#fffaf0', raya: '#cfc6b8', tinta: '#2d2340', rodillo: '#8a7f78', piso: '#d9d2c7',
     agua: '#5aa7de', arena: '#dcc9a0', pilote: '#5e4a3c', tabla: '#c2a27c', casco: '#f3f1ec', franja: '#e2645a', cabina: '#bfe0ee',
     corcho: '#f08a7c', llanta: '#33363c', aro: '#c4ccd4', acero: '#9aa4ae', aceroOsc: '#41474f', caja: '#e2645a', luz: '#ffd23f',
-    bloque: '#7f9fc4', resorte: '#aab4be', mastil: '#5b3a2a', traste: '#d8dde2', cuerpo: '#e0ac6a', boca: '#3a2a22', cuerda: '#f0d9a0', hueso: '#f6f0e0',
+    bloque: '#7f9fc4', resorte: '#aab4be', mastil: '#5b3a2a', traste: '#d8dde2', cuerpo: '#e0ac6a', boca: '#3a2a22', cuerda: '#f0d9a0', cuerdaOsc: '#b8924a', lamina: '#f2c97a', hueso: '#f6f0e0',
   };
-  const VISTA = { giro: 30, inclinacion: 15 }, K = 0.5, CEN = [-2.6, 3.1, -0.9];
+  const VISTA = { giro: 30, inclinacion: 15 }, K = 0.48, CEN = [-2.35, 3.3, -0.9];
   const vistaDe = d => d.vista || VISTA;
   const aEsc = p => [(p[0] - CEN[0]) * K, (p[1] - CEN[1]) * K, (p[2] - CEN[2]) * K];
   function girar(p, giro, inc) {
@@ -44,10 +44,10 @@
     const c = [{ en: [-L / 2, H / 2, z - 0.06], tam: [L, H, 0.06], mat: 'papel' }];
     const caja = (en, tam, mat) => c.push({ en, tam, mat });
     if (d.caso === 'marea') {
-      caja([0.7, -0.2, -0.1], [4.4, 0.4, 4.6], 'arena');
-      for (const x of [1.35, 2.5]) for (const zz of [-1.9, 0, 1.9]) caja([x, 3.3, zz], [0.24, 6.6, 0.24], 'pilote');
-      caja([1.92, 6.7, 0], [1.7, 0.2, 4.6], 'tabla');
-      caja([2.5, 7.5, -1.9], [0.1, 1.5, 0.1], 'aceroOsc');
+      caja([0.65, -0.2, -0.1], [3.1, 0.4, 4.6], 'arena');
+      for (const x of [1.15, 2]) for (const zz of [-1.9, 0, 1.9]) caja([x, 3.3, zz], [0.2, 6.6, 0.2], 'pilote');
+      caja([1.58, 6.7, 0], [1.3, 0.18, 4.6], 'tabla');
+      caja([2, 7.4, -1.9], [0.1, 1.3, 0.1], 'aceroOsc');
     } else if (d.caso === 'rueda') {
       caja([0.3, -0.12, -0.1], [3.6, 0.24, 5], 'piso');
       caja([0.75, d.D / 2, 0], [0.16, d.D, 0.24], 'aceroOsc'); caja([0.75, 0.08, 0], [0.7, 0.16, 2.4], 'aceroOsc');
@@ -58,10 +58,11 @@
       caja([0.75, 7.6, 0], [1.9, 0.16, 0.16], 'acero');
       for (let y = 1; y <= 6; y++) caja([1.45, y, 0], [0.24, 0.04, 0.24], 'aceroOsc');
     } else {
-      caja([0.9, -0.35, 0], [2.7, 0.7, 5], 'mastil');
-      caja([0.9, -0.95, 1.9], [3.4, 0.6, 1.9], 'cuerpo');
-      for (const zz of [-1.5, -0.6, 0.35, 1.35]) caja([0.9, 0.03, zz], [2.7, 0.08, 0.07], 'traste');
-      for (const zz of [-2.4, 2.4]) caja([0.9, d.D / 2, zz], [2.5, d.D, 0.16], 'hueso');
+      caja([0.8, -0.35, -1.2], [2.3, 0.7, 2.9], 'mastil');
+      c.push({ en: [0.8, -0.5, 1.2], tam: [3.8, 0.7, 3.8], mat: 'cuerpo', redondo: true }, { en: [0.8, -0.13, 1.1], tam: [1.5, 0.02, 1.5], mat: 'boca', redondo: true });
+      for (const zz of [-2.1, -1.5, -0.9, -0.3]) caja([0.8, 0.03, zz], [2.3, 0.08, 0.07], 'traste');
+      // Cada cuerda se apoya en dos postes: la cejilla, al fondo, y el puente, adelante.
+      for (const zz of [-2.4, 2.4]) for (const x of [0, 0.55, 1.1, 1.65]) caja([x, d.D / 2 - 0.05, zz], [0.12, d.D - 0.1, 0.12], 'hueso');
     }
     return c;
   }
@@ -92,7 +93,7 @@
     const esq = (en, tam) => { const o = []; for (const a of [-1, 1]) for (const b of [-1, 1]) for (const c of [-1, 1]) o.push([en[0] + a * tam[0] / 2, en[1] + b * tam[1] / 2, en[2] + c * tam[2] / 2]); return o; };
     const rueda = d.caso === 'rueda' ? Array.from({ length: 25 }, (_, k) => p2([0, d.D + R_RUEDA * Math.sin(rad(15 * k)), R_RUEDA * Math.cos(rad(15 * k))])) : null;
     return { W, H, cajas: escenario(d).map(c => ({ puntos: silueta(esq(c.en, c.tam)), mat: c.mat })), rueda,
-      agua: d.caso === 'marea' ? silueta(esq([0.7, d.y / 2, -0.1], [4.2, d.y, 4.4])) : null,
+      agua: d.caso === 'marea' ? silueta(esq([0.65, d.y / 2, -0.1], [2.9, d.y, 4.4])) : null,
       onda: d.puntos.map(p2), helice: d.helice.map(p2), cuerda: d.cuerdas.length ? d.cuerdas[0].map(p2) : null,
       foco: p2(d.foco), marca: p2(d.marca), medidas: medidas(d).map(m => Object.assign({}, m, { de: p2(m.de), a: p2(m.a), etq: p2(m.etq) })) };
   }
@@ -112,7 +113,7 @@
 
   // Mientras corre x solo se mueve; se rearma si cambia el lugar o uno de los números de la onda.
   const forma = d => JSON.stringify([d.caso, d.A, d.B, d.C, d.D]);
-  const PROPIAS = { marea: 9, rueda: 8, resorte: 5, cuerda: 5 };
+  const PROPIAS = { marea: 9, rueda: 8, resorte: 5, cuerda: 6 };
   const mallas = d => escenario(d).length + 2 + 1 + 3 * 3 + 2 + 1 + PROPIAS[d.caso];   // rodillos, curva, medidas, línea media y marca, punta
 
   // ---------- En vivo ----------
@@ -128,7 +129,11 @@
       const cub = (t, c, p, o, padre) => pon(new T.BoxGeometry(t[0] * K, t[1] * K, t[2] * K), c, p, o, padre);
       const cil = (r1, r2, l, c, p, padre, o) => pon(new T.CylinderGeometry(r1 * K, r2 * K, l * K, h.SEG), c, p, o, padre);
       const lineas = (a, c) => { const l = new T.LineSegments(new T.BufferGeometry().setFromPoints(a), new T.LineBasicMaterial({ color: new T.Color(c) })); l.frustumCulled = false; grupo.add(l); return l; };
-      for (const c of escenario(d)) cub(c.tam, OBJ[c.mat], c.en);
+      for (const c of escenario(d)) {
+        if (c.redondo) cil(c.tam[0] / 2, c.tam[0] / 2, c.tam[1], OBJ[c.mat], c.en);
+        else if (c.mat === 'papel') { const m = new T.Mesh(new T.BoxGeometry(c.tam[0] * K, c.tam[1] * K, c.tam[2] * K), new T.MeshBasicMaterial({ color: new T.Color(OBJ.papel) })); m.position.copy(V(c.en)); grupo.add(m); }
+        else cub(c.tam, OBJ[c.mat], c.en);
+      }
       const z = d.zPapel, L = d.largo, Hp = d.altoPapel, vivos = {};
       // El papel pasa entre dos rodillos; sus rayas de cada unidad de altura no se mueven, las de cada 90° de x, sí.
       for (const x of [0.08, -L - 0.08]) cil(0.13, 0.13, Hp + 0.5, OBJ.rodillo, [x, Hp / 2, z - 0.06]);
@@ -163,17 +168,17 @@
       // Lo que se mueve en cada lugar.
       const q = new T.Group(); grupo.add(q); vivos.q = q;
       if (d.caso === 'marea') {
-        vivos.agua = pon(new T.BoxGeometry(4.2 * K, K, 4.4 * K), OBJ.agua, null, { transparent: true, opacity: 0.62 });
+        vivos.agua = pon(new T.BoxGeometry(2.9 * K, K, 4.4 * K), OBJ.agua, null, { transparent: true, opacity: 0.62 });
         const casco = new T.Shape(); [[-1.05, 0.35], [1.35, 0.42], [0.85, -0.3], [-0.9, -0.3]].forEach(([a, b], i) => (i ? casco.lineTo(a * K, b * K) : casco.moveTo(a * K, b * K)));
         const g = new T.ExtrudeGeometry(casco, { depth: 0.9 * K, bevelEnabled: false });
-        const bote = new T.Group(); bote.position.set(-0.25 * K, 0.12 * K, 1.0 * K); q.add(bote);
+        const bote = new T.Group(); bote.position.set(-0.45 * K, 0.12 * K, 0.95 * K); bote.rotation.y = Math.PI / 2; q.add(bote);
         pon(g, OBJ.casco, null, null, bote);
         cub([2.1, 0.12, 0.94], OBJ.franja, [0.02, 0.24, 0.45], null, bote);
         cub([0.7, 0.55, 0.6], OBJ.cabina, [-0.35, 0.62, 0.45], null, bote);
         cub([0.85, 0.08, 0.75], OBJ.franja, [-0.35, 0.92, 0.45], null, bote);
         cil(0.3, 0.3, 0.3, OBJ.corcho, [0, 0.05, -1.2], q);                       // boya del mareógrafo
         cub([0.07, 0.07, 1.4], OBJ.aceroOsc, [0, 0, -1.95], null, q);             // su brazo, hasta el papel
-        pon(new T.SphereGeometry(0.2 * K, h.SEG, 12), OBJ.luz, [2.5, 8.3, -1.9]);
+        pon(new T.SphereGeometry(0.2 * K, h.SEG, 12), OBJ.luz, [2, 8.2, -1.9]);
       } else if (d.caso === 'rueda') {
         const r = new T.Group(); r.position.copy(V([0, d.D, 0])); grupo.add(r); vivos.rueda = r;
         for (const [R, g, c] of [[R_RUEDA - 0.1, 0.13, OBJ.llanta], [R_RUEDA - 0.27, 0.06, OBJ.aro]]) { const t = new T.Mesh(new T.TorusGeometry(R * K, g * K, 10, h.SEG * 2), h.material(c)); t.rotation.y = Math.PI / 2; r.add(t); }
@@ -191,10 +196,16 @@
         cil(0.05, 0.05, 0.4, OBJ.aceroOsc, [0, 0.5, 0], q);
         cub([0.07, 0.07, 2.2], OBJ.aceroOsc, [0, 0, -1.55], null, q);
       } else {
-        for (const x of [0.6, 1.2, 1.8]) { const c = cil(0.035, 0.035, 4.8, OBJ.cuerda, [x, d.D, 0]); c.rotation.x = Math.PI / 2; }
+        for (const x of [0.55, 1.1, 1.65]) { const c = cil(0.035, 0.035, 4.8, OBJ.cuerda, [x, d.D, 0]); c.rotation.x = Math.PI / 2; }
         vivos.cuerda = tubo(13, 0.06, OBJ.cuerda);
         vivos.haz = sobre(cub([0.04, 0.04, 1], OBJ.tinta, null, null));
-        vivos.fantasmas = lineas(Array.from({ length: 24 * 12 * 2 }, () => new T.Vector3()), h.oscuro() ? '#b79ad8' : '#8d7fa8');
+        // Lo que la cuerda dejó atrás: una lámina que guarda su forma en cada instante, con una raya cada 30°.
+        const g = new T.BufferGeometry(), idx = [];
+        g.setAttribute('position', new T.Float32BufferAttribute(new Float32Array(25 * 13 * 3), 3));
+        for (let i = 0; i < 24; i++) for (let j = 0; j < 12; j++) { const a = i * 13 + j; idx.push(a, a + 1, a + 13, a + 1, a + 14, a + 13); }
+        g.setIndex(idx);
+        vivos.lamina = new T.Mesh(g, h.material(OBJ.lamina, { side: T.DoubleSide, transparent: true, opacity: 0.5, depthWrite: false })); vivos.lamina.frustumCulled = false; grupo.add(vivos.lamina);
+        vivos.fantasmas = lineas(Array.from({ length: 12 * 12 * 2 }, () => new T.Vector3()), OBJ.cuerdaOsc);
       }
       q.userData.dice = true;
       grupo.userData.vivos = vivos;
@@ -225,21 +236,24 @@
       seg(v.pasan, R);
       v.marca.position.copy(V([d.marca[0], d.marca[1], z + 0.1])); seg(v.raya0, [[d.marca[0], 0, z + 0.03], [d.marca[0], d.altoPapel, z + 0.03]]);
       // El rótulo de C calla cerca de los bordes, donde pisaría los de y y A.
-      const lejos = d.x >= 75 && d.x <= 315;
+      const lejos = d.x >= 110 && d.x <= 320;
       v.eC.style.visibility = lejos ? '' : 'hidden';
       h.moverEtiqueta(v.eC, V([d.marca[0], d.altoPapel + 0.35, z]), d.textos.C);
       v.punta.position.copy(V([0, d.y, z + 0.1]));
       v.q.position.copy(new T.Vector3(...aEsc(d.foco))); v.q.userData.texto = alt(d);
-      h.moverEtiqueta(v.eY, V([0.3, d.caso === 'marea' || d.caso === 'resorte' ? d.y + 1 : d.y + 0.75, d.foco[2]]), d.textos.y);
-      if (v.agua) { v.agua.scale.y = d.y; v.agua.position.copy(V([0.7, d.y / 2, -0.1])); }
+      // El valor de y va junto al objeto; en la rueda, encima de ella, donde ningún rayo lo tapa.
+      h.moverEtiqueta(v.eY, V(d.caso === 'rueda' ? [0, d.D + R_RUEDA + 0.6, 0] : d.caso === 'marea' ? [0.2, d.y + 1.7, 0.9] : d.caso === 'resorte' ? [0.1, d.y - 0.85, 0.5] : [0.4, d.y + 0.7, 0]), d.textos.y);
+      if (v.agua) { v.agua.scale.y = d.y; v.agua.position.copy(V([0.65, d.y / 2, -0.1])); }
       if (v.rueda) v.rueda.rotation.x = -rad(d.giro);
       if (v.helice) llenar(v.helice, d.helice);
       if (v.haz) { const zf = d.foco[2]; v.haz.scale.z = Math.max(0.01, zf - z); v.haz.position.copy(V([0, d.y, (zf + z) / 2])); }
       if (v.resorte) { const y0 = d.y + 0.7; v.resorte.position.copy(V([0, y0, 0])); v.resorte.scale.y = (7.55 - y0) * K; }
       if (v.cuerda) {
         llenar(v.cuerda, d.cuerdas[0]);
-        const P = []; for (const fila of d.cuerdas.slice(1)) for (let j = 0; j < 12; j++) P.push(fila[j], fila[j + 1]);
+        const P = []; for (const fila of d.cuerdas.filter((_, k) => k && k % 2 === 0)) for (let j = 0; j < 12; j++) P.push(fila[j], fila[j + 1]);
         seg(v.fantasmas, P);
+        const a = v.lamina.geometry.attributes.position; d.cuerdas.forEach((fila, i) => fila.forEach((p, j) => { const w = aEsc(p); a.setXYZ(i * 13 + j, w[0], w[1], w[2]); }));
+        a.needsUpdate = true; v.lamina.geometry.computeVertexNormals();
       }
       return true;
     },

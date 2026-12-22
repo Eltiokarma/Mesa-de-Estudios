@@ -66,7 +66,7 @@
       foco: v.caso === 'rueda' ? [0, y, fondoEn(v, v.x)] : [0, y, 0], giro: v.B * v.x + v.C,
       puntos, helice, cuerdas, anchoT: T * LARGO / 360,
       marca: [-v.x * LARGO / 360, inicio, Z_PAPEL],        // el punto x = 0, donde C decide la altura
-      textos: { A: `A = ${f(v.A)} ${u}`, D: `D = ${f(v.D)} ${u}`, T: `T = ${f(T)}°`, C: `C = ${f(v.C)}°`, y: `y = ${f(y)} ${u}` },
+      textos: { A: `A = ${f(v.A)} ${u}`, D: `D = ${f(v.D)} ${u}`, T: `T = ${f(T)}°`, C: `x = 0: C = ${f(v.C)}°`, y: `y = ${f(y)} ${u}` },
       alt: `${L.nombre[0].toUpperCase()}${L.nombre.slice(1)}: la ${L.que} va de ${f(v.D - v.A)} a ${f(v.D + v.A)} ${u} y se repite ${periodo}. En x = ${f(v.x)}° está a ${f(y)} ${u}; detrás, un papel que avanza guarda la onda.`,
     };
     return { datos, caso: v.caso, y, alto: v.D + v.A, bajo: v.D - v.A, medio: v.D, T, inicio, real, periodo, unidad: u };
