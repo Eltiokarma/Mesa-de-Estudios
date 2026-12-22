@@ -5,7 +5,7 @@
 'use strict';
   // Datos y fórmulas del problema (contrato, punto 13): una lista va en el recuadro «Datos»; un texto, como antes.
   // «A_y» del texto de un generador se ve como A con subíndice y (no hay «y» subíndice en Unicode: «ᵧ» es una gamma).
-  const conSub = h => h.replace(/([A-Za-zÁÉÍÓÚáéíóúθρ\)])_((?:[0-9]{0,3}[A-Z][A-Z0-9]{0,13}|[0-9]{0,3}[a-z][a-z0-9]{0,13}|[0-9]{1,3})(?:,(?:[0-9]{0,3}[A-Z][A-Z0-9]{0,13}|[0-9]{0,3}[a-z][a-z0-9]{0,13}|[0-9]{1,3}))*(?:\([A-Za-z0-9]{1,3}\))?)/g, '$1<sub>$2</sub>');
+  const conSub = h => h.replace(/([A-Za-zÁÉÍÓÚáéíóúα-ωΑ-Ω\)])_((?:[0-9]{0,3}[A-Z][A-Z0-9]{0,13}|[0-9]{0,3}[a-z][a-z0-9]{0,13}|[0-9]{1,3})(?:,(?:[0-9]{0,3}[A-Z][A-Z0-9]{0,13}|[0-9]{0,3}[a-z][a-z0-9]{0,13}|[0-9]{1,3}))*(?:\([A-Za-z0-9]{1,3}\))?)/g, '$1<sub>$2</sub>');
   const cajaDatos = (d, esc) => (Array.isArray(d) ? (d.length ? `<div class="te-datos"><p class="te-datos-et">Datos</p><ul>${d.map(x => `<li>${conSub(esc(x))}</li>`).join('')}</ul></div>` : '') : d ? `<p class="sub">${esc(d)}</p>` : '');
 const $app = document.getElementById('app');
 const $nav = document.getElementById('nav');
@@ -1323,6 +1323,14 @@ function papelLectura(q) {
 }
 
 // Problemas para lápiz y papel (regla 6): sin escena, con la respuesta escondida hasta que el alumno la pida.
+// Un enunciado de papel trae todo en un párrafo: «… Datos: … Alternativas: A) … B) …». Para leerlo se parte en el
+// problema, sus datos (uno por renglón) y sus alternativas (una por renglón). Si no trae esas marcas, queda como está.
+function partirPapel(enunciado) {
+  const e = String(enunciado || ''), ka = e.indexOf(' Alternativas: '), sinAlt = ka >= 0 ? e.slice(0, ka) : e, kd = sinAlt.indexOf(' Datos: ');
+  const alts = ka >= 0 ? e.slice(ka + 15).split(/\s+(?=[A-E]\)\s)/).map(x => ({ letra: x[0], texto: x.slice(2).trim() })) : [];
+  const datos = kd >= 0 ? sinAlt.slice(kd + 8).split(/(?<=[.?!])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/).map(x => x.trim().replace(/\.$/, '')).filter(Boolean) : [];
+  return { texto: (kd >= 0 ? sinAlt.slice(0, kd) : sinAlt).trim(), datos, alts: alts.length >= 2 && alts.every(a => /^[A-E]$/.test(a.letra) && a.texto) ? alts : [] };
+}
 async function vPapel(id) {
   const p = cat.plantillas[id]; if (!p || !p.papel) return ir('#/cursos');
   const curso = cat.cursos.find(c => c.unidades.some(u => u.id === p.unidades[0]));
@@ -1337,7 +1345,9 @@ async function vPapel(id) {
     <p class="sub" style="margin-top:8px">${esc(d.indicacion)}</p>
     <div class="lista papel" style="margin-top:18px">${d.problemas.filter(q => !deUnidad || !Array.isArray(q.unidades) || q.unidades.includes(deUnidad)).map((q, k) => `<article class="card">
       <div class="etq-p">Problema ${k + 1}${q.nivel ? ` · ${esc(q.nivel)}` : ''}</div>
-      <p style="margin:8px 0 12px">${esc(q.enunciado)}</p>${q.texto ? papelLectura(q) : ''}
+      ${(() => { const x = partirPapel(q.enunciado);
+        return `<p class="papel-enun">${conSub(esc(x.alts.length || x.datos.length ? x.texto : q.enunciado))}</p>${cajaDatos(x.datos, esc)}
+          ${x.alts.length ? `<ul class="papel-alts" aria-label="Alternativas">${x.alts.map(a => `<li><b>${a.letra}</b><span>${conSub(esc(a.texto))}</span></li>`).join('')}</ul>` : ''}`; })()}${q.texto ? papelLectura(q) : ''}
       <details><summary>Ver respuesta</summary><p><b>${esc(q.respuesta)}</b></p><ol class="sol${q.texto ? ' sol-lectura' : ''}">${q.pasos.map(x => `<li>${conSub(esc(x))}</li>`).join('')}</ol></details>
     </article>`).join('')}</div>
     <p style="margin-top:18px"><button class="btn borde" onclick="print()">Imprimir</button></p>`;

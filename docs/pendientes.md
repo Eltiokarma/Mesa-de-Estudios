@@ -36,7 +36,21 @@ Las tres etapas se terminaron en paralelo, una sesión por etapa, con el mismo m
 - **Pendiente de la app:** «mol/L» se parte cuando «mol» es término del glosario.
 - **Siguiente:** la revisión de Gerson (`docs/revision-14-etapas.md`, más las decisiones de las etapas 15 a 17) y la Etapa 18 (filas en `docs/investigacion/etapas-17-20/`).
 
-## Al 22 dic: las 34 mesas 3D de Mesa 1 a Mesa 6, juntas (rama `integracion/mesas-1-a-6`, espera el visto bueno)
+## Al 22 dic, noche: «Juega» y «Mira» con el banco de trabajo, en `main` (app v333)
+
+Gerson dio el visto bueno a integrar la segunda etapa de la pantalla. «Juega» y «Mira» de cada idea usan el banco del laboratorio (847 de 847 ideas pasan el barrido, salvo «Mira» de Tangente del ángulo doble en 360×780); Lápiz y papel va en bloques y se arreglaron la cabecera y la píldora en celular. Suite entera en verde sobre `13d7e93`, ya con la Mesa 8 de `main` (17 292 pruebas, en tres trozos); barrido de control en 1366×768 y 360×780: laboratorio 828 de 828, «Juega» 847 de 847, «Mira» 847 y 846. Molde y números: `docs/laboratorio.md`. **Falta que Gerson elija** entre las ocho propuestas de las otras pestañas (`docs/pantallas.md`): solución plegada en Ejemplos, datos plegados en práctica y simulacro, alternativas plegadas en Lápiz y papel, ancho de Ideas y de Ejercicios en computadora, y el nombre de «Más mesas del tema».
+
+## Al 22 dic, noche: Mesas 1 a 6 revisadas, listas para `main` (rama `claude/confident-bohr-2ycbhy`, esperan el visto bueno)
+
+- **Qué es:** la revisión de las 34 mesas 3D de `integracion/mesas-1-a-6`, jugadas una por una en la app real (celular y computadora, claro y oscuro, giradas) con `herramientas/revision/jugar.js`. Informes por curso en `herramientas/revision/informes-mesas-1-a-6/`. La rama trae el `main` del 22 dic (Mesa 7, Mesa 8 y «Juega» y «Mira», v333) y sube la app a v334.
+- **Veredicto:** van las 34 (ninguna «no va»). Seis iban tal cual; el resto llevó mejoras, ya aplicadas y vueltas a jugar.
+- **Regla 3 (criterio de la Mesa 7):** ya no abren con el caso de una Predice ni escriben su regla: el patio (37°), los osciladores, «Red o moléculas» (diamante), el taller de ruedas (9 y 6 cm), el torno (reto 4), la sierra (reto 5), «Corta las esquinas» (tetraedro) y «Pilas en el banco» (Zn–Ag pasó a Zn–Ni, 0,51 V).
+- **Motores con el mismo nombre:** el de química pasó a `nucleo/disoluciones3d.js` (`Disoluciones3D`); `nucleo/soluciones3d.js` sigue siendo el de trigonometría (Mesa 8).
+- **Sin resolver, marcado:** la afinidad electrónica del galio sigue en 41 kJ/mol (CRC 2014); el artículo de la medida nueva no se pudo abrir desde la sesión.
+- **Por decidir (Gerson, en la Mesa de revisión):** mesas cuyo corazón coincide con una Predice (magnetismo, inducción, maqueta de tendencias, óptica idea 4, vectores idea 4, torno idea 4, sierra ideas 1 y 6): cambiar la Predice o aceptar. Candidatas a pasar a 2D: tablero de focos, mesa de aire, reloj de pared, noria y «La barrera» de choques.
+- **Para integrar:** mezclar esta rama en `main` después del visto bueno, con el `main` del momento y la suite en verde. `integracion/mesas-1-a-6` no se reescribe (de ella parte `historia/tabla-periodica`).
+
+## Al 22 dic: las 34 mesas 3D de Mesa 1 a Mesa 6, juntas (rama `integracion/mesas-1-a-6`; la revisó la rama de arriba)
 
 - **Hecho:** las 34 ramas aprobadas (`mesa1/`, `mesa2/`, `mesa3/`, `mesa5/` y `mesa6/`) mezcladas sobre el `main` del 22 dic, con la pantalla nueva del laboratorio. App v331. Entran 33 mesas nuevas (electroquímica trae dos) y crecen «El prisma que se corta» y la mesa del sector; sale `caja-que-crece` (visto bueno de Gerson en la mesa de revisión).
 - **Un solo arrastre 3D:** `manijas` y el evento `kit3d:arrastra` (`docs/3d.md` §2; prueba `nucleo/kit/vivo3d-arrastre.test.js`). Las ramas traían cuatro variantes.

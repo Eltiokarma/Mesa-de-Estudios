@@ -584,3 +584,31 @@ test('ejemplos y resueltos que el lector no siguió: datos que faltaban y cuenta
   // Sin «1b» ni «1a» en el sistema de idénticos.
   for (const c of tipo('igualdad', 3)) assert.ok(!/(^|[^\d])1[ab]\b/.test(plano(c.solucion.texto)), plano(c.solucion.texto));
 });
+
+// Mesa 3D «Términos con volumen» (revisión de la Mesa 8, 22 dic 2026): un reto no puede quedar logrado solo por cambiar
+// de caso. Se recorren los retos en orden, como el alumno: desde el inicio y desde cada estado que cumple el reto
+// anterior, elegir el caso del reto siguiente (sin mover x ni n, sin guardar nada nuevo) no lo cumple.
+test('mesa terminos-3d: ningún reto se cumple solo al elegir su caso, con los retos hechos en orden', () => {
+  const mesa = def.laboratorio.find(m => m.id === 'terminos-3d'), inv = mesa.invitaciones;
+  const CASO = ['pedido', 'letras', 'producto', 'comparar', 'escala'], inicio = { caso: 'pedido', x: 4, n: 2, t: 0 };
+  const todos = CASO.flatMap(caso => [2, 3, 4, 5].flatMap(x => [1, 2, 3].map(n => ({ caso, x, n, t: 0 }))));
+  assert.equal(inv.length, 5);
+  // A mano: (x + 2)(x + 1)(x + n) = 210 solo con x = 4, n = 3 (6 · 5 · 7); los otros once productos son 36, 48, 60, 80,
+  // 100, 120, 150, 180, 252, 294 y 336.
+  assert.deepEqual(todos.filter(v => inv[2].logrado(v, [])).map(v => [v.x, v.n]), [[4, 3]]);
+  assert.match(inv[2].bien, /6 · 5 · 7 = 210/);
+  let antes = [inicio];
+  inv.forEach((r, k) => {
+    for (const v of antes) assert.notEqual(r.logrado(Object.assign({}, v, { caso: CASO[k] }), []), true, `reto ${k + 1} desde ${JSON.stringify(v)}`);
+    assert.notEqual(r.logrado(Object.assign({}, inicio, { caso: CASO[k] }), []), true, `reto ${k + 1} desde el inicio`);
+    // Los estados en los que queda el alumno al cumplirlo: los que lo logran solos o el último que guardó.
+    const solos = todos.filter(v => v.caso === CASO[k] && r.logrado(v, []) === true);
+    antes = solos.length ? solos : todos.filter(v => v.caso === CASO[k]);
+  });
+  // Los retos con guardados se pueden cumplir, y solo con dos casos guardados.
+  const g = (caso, x, n) => ({ caso, x, n, t: 100 });
+  assert.equal(inv[3].logrado(g('comparar', 3, 3), [g('comparar', 2, 2), g('comparar', 3, 3)]), true);   // 8 = 2 · 4 y 27 = 3 · 9
+  assert.notEqual(inv[3].logrado(g('comparar', 3, 3), [g('comparar', 3, 3)]), true);
+  assert.equal(inv[4].logrado(g('escala', 5, 2), [g('escala', 5, 1), g('escala', 5, 2)]), true);          // 1000 = 8 · 125
+  assert.notEqual(inv[4].logrado(g('escala', 5, 2), [g('escala', 5, 2)]), true);
+});

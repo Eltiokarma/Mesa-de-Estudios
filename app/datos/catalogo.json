@@ -101,7 +101,9 @@
        "/nucleo/kit/piezas/fis-medida.js",
        "/nucleo/kit/piezas/fis-combi.js",
        "/nucleo/kit/piezas/fis-area.js",
-       "/nucleo/kit/piezas/fis-balanza-dim.js"
+       "/nucleo/kit/piezas/fis-balanza-dim.js",
+       "/nucleo/unidades3d.js",
+       "/nucleo/kit/piezas/fis-unidades-3d.js"
       ],
       "ideas": 3,
       "titulos": {
@@ -2140,7 +2142,7 @@
        "/nucleo/kit/piezas/quim-particulas.js",
        "/nucleo/kit/piezas/quim-soluciones.js",
        "/nucleo/kit/piezas/ejes.js",
-       "/nucleo/soluciones3d.js",
+       "/nucleo/disoluciones3d.js",
        "/nucleo/kit/piezas/quim-soluciones-3d.js"
       ],
       "ideas": 6,
@@ -2384,7 +2386,7 @@
        "electrolisis-faraday": "La carga decide la masa",
        "pourbaix": "El diagrama de Pourbaix"
       },
-      "terminos": 54
+      "terminos": 55
      }
     },
     {
@@ -3069,7 +3071,9 @@
       "requiere": [
        "/nucleo/kit/piezas/recta.js",
        "/nucleo/kit/piezas/ejes.js",
-       "/nucleo/kit/piezas/alg-absoluto.js"
+       "/nucleo/kit/piezas/alg-absoluto.js",
+       "/nucleo/alcance3d.js",
+       "/nucleo/kit/piezas/alg-alcance-3d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -3119,7 +3123,9 @@
       "requiere": [
        "/nucleo/kit/piezas/alg-tabla.js",
        "/nucleo/kit/piezas/ejes.js",
-       "/nucleo/kit/piezas/alg-losetas.js"
+       "/nucleo/kit/piezas/alg-losetas.js",
+       "/nucleo/polinomios3d.js",
+       "/nucleo/kit/piezas/alg-polinomio-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -3130,7 +3136,7 @@
        "igualdad": "Polinomios idénticos",
        "operaciones": "Multiplicar polinomios"
       },
-      "terminos": 46
+      "terminos": 48
      },
      "apertura": "/contenido/aperturas/algebra/polinomios.js"
     },
@@ -3173,7 +3179,9 @@
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/alg-losetas.js",
        "/nucleo/kit/piezas/alg-reparto.js",
-       "/nucleo/kit/piezas/arit-calculadora.js"
+       "/nucleo/kit/piezas/arit-calculadora.js",
+       "/nucleo/division3d.js",
+       "/nucleo/kit/piezas/alg-division-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -3290,7 +3298,9 @@
        "/nucleo/kit/piezas/alg-caja.js",
        "/nucleo/kit/piezas/alg-reparto.js",
        "/nucleo/kit/piezas/alg-objeto.js",
-       "/nucleo/kit/piezas/recta.js"
+       "/nucleo/kit/piezas/recta.js",
+       "/nucleo/raices3d.js",
+       "/nucleo/kit/piezas/alg-raices-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -3301,7 +3311,7 @@
        "cambio-de-variable": "Bicuadradas y recíprocas",
        "binomica": "Ecuaciones de dos términos"
       },
-      "terminos": 78
+      "terminos": 79
      },
      "apertura": "/contenido/aperturas/algebra/ecuaciones-polinomiales.js"
     },
@@ -3397,7 +3407,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/algebra/tipos-de-funciones-e-inversa.js",
       "requiere": [
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/ejes.js",
+       "/nucleo/laminas3d.js",
+       "/nucleo/kit/piezas/alg-lamina-3d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -3407,7 +3419,7 @@
        "inversa": "La inversa deshace",
        "modelacion": "Un modelo tiene su dominio"
       },
-      "terminos": 36
+      "terminos": 37
      }
     },
     {
@@ -3718,7 +3730,9 @@
       "archivo": "/contenido/teoria/algebra/sucesiones-y-series.js",
       "requiere": [
        "/nucleo/kit/piezas/ejes.js",
-       "/nucleo/kit/piezas/alg-tabla.js"
+       "/nucleo/kit/piezas/alg-tabla.js",
+       "/nucleo/series3d.js",
+       "/nucleo/kit/piezas/alg-series-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -3729,7 +3743,7 @@
        "telescopica": "Lo de en medio se cancela",
        "serie-geometrica": "La suma infinita es un límite"
       },
-      "terminos": 23
+      "terminos": 24
      }
     },
     {
@@ -3911,7 +3925,9 @@
       "archivo": "/contenido/teoria/aritmetica/conjuntos.js",
       "requiere": [
        "/nucleo/kit/piezas/arit-venn.js",
-       "/nucleo/kit/piezas/arit-tabla.js"
+       "/nucleo/kit/piezas/arit-tabla.js",
+       "/nucleo/conjuntos3d.js",
+       "/nucleo/kit/piezas/ari-conjuntos-3d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -3921,7 +3937,7 @@
        "potencia": "Cada elemento duplica los subconjuntos",
        "cartesiano": "Pares con orden"
       },
-      "terminos": 27
+      "terminos": 28
      }
     },
     {
@@ -3960,7 +3976,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/razones-y-proporciones.js",
       "requiere": [
-       "/nucleo/kit/piezas/arit-proporcion.js"
+       "/nucleo/kit/piezas/arit-proporcion.js",
+       "/nucleo/escalas3d.js",
+       "/nucleo/kit/piezas/ari-escala-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -4065,7 +4083,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/porcentajes.js",
       "requiere": [
-       "/nucleo/kit/piezas/arit-porcentaje.js"
+       "/nucleo/kit/piezas/arit-porcentaje.js",
+       "/nucleo/porcentajes3d.js",
+       "/nucleo/kit/piezas/ari-porcentaje-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -4076,7 +4096,7 @@
        "grupos": "Porcentaje de grupos juntos",
        "igv": "El IGV y el precio final"
       },
-      "terminos": 39
+      "terminos": 42
      }
     },
     {
@@ -4115,7 +4135,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/interes-y-descuento.js",
       "requiere": [
-       "/nucleo/kit/piezas/arit-interes.js"
+       "/nucleo/kit/piezas/arit-interes.js",
+       "/nucleo/interes3d.js",
+       "/nucleo/kit/piezas/ari-interes-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -4126,7 +4148,7 @@
        "descuento-racional": "Descuento racional",
        "vencimiento-comun": "Vencimiento común"
       },
-      "terminos": 41
+      "terminos": 42
      }
     },
     {
@@ -4497,12 +4519,14 @@
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/divisibilidad.js",
       "requiere": [
+       "/nucleo/divisibilidad3d.js",
        "/nucleo/kit/piezas/arit-puesto.js",
        "/nucleo/kit/piezas/arit-boletos.js",
        "/nucleo/kit/piezas/arit-boleto.js",
        "/nucleo/kit/piezas/arit-monedas.js",
        "/nucleo/kit/piezas/arit-fichas.js",
-       "/nucleo/kit/piezas/arit-tabla.js"
+       "/nucleo/kit/piezas/arit-tabla.js",
+       "/nucleo/kit/piezas/ari-divisibilidad-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -4513,7 +4537,7 @@
        "criterios-pesos": "Criterios del 11, 7 y 13",
        "diofanticas": "Dos clases de monedas, pago justo"
       },
-      "terminos": 47
+      "terminos": 48
      },
      "apertura": "/contenido/aperturas/aritmetica/divisibilidad.js"
     },
@@ -4941,7 +4965,9 @@
       "archivo": "/contenido/teoria/geometria/segmentos-y-angulos.js",
       "requiere": [
        "/nucleo/kit/piezas/geo-figura.js",
-       "/nucleo/kit/piezas/geo-objeto.js"
+       "/nucleo/kit/piezas/geo-objeto.js",
+       "/nucleo/angulos3d.js",
+       "/nucleo/kit/piezas/geo-angulo-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -4994,7 +5020,9 @@
       "archivo": "/contenido/teoria/geometria/triangulos.js",
       "requiere": [
        "/nucleo/kit/piezas/geo-figura.js",
-       "/nucleo/kit/piezas/geo-objeto.js"
+       "/nucleo/kit/piezas/geo-objeto.js",
+       "/nucleo/triangulos3d.js",
+       "/nucleo/kit/piezas/geo-triangulo-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -5005,7 +5033,7 @@
        "lineas-notables": "Líneas notables",
        "angulo-de-bisectrices": "Ángulos entre bisectrices"
       },
-      "terminos": 72
+      "terminos": 73
      },
      "apertura": "/contenido/aperturas/geometria/triangulos.js"
     },
@@ -5046,7 +5074,9 @@
       "archivo": "/contenido/teoria/geometria/congruencia.js",
       "requiere": [
        "/nucleo/kit/piezas/geo-figura.js",
-       "/nucleo/kit/piezas/geo-objeto.js"
+       "/nucleo/kit/piezas/geo-objeto.js",
+       "/nucleo/congruencia3d.js",
+       "/nucleo/kit/piezas/geo-congruencia-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -5057,7 +5087,7 @@
        "mediana-hipotenusa": "Mediana relativa a la hipotenusa",
        "notables": "Triángulos rectángulos notables"
       },
-      "terminos": 70
+      "terminos": 71
      },
      "apertura": "/contenido/aperturas/geometria/congruencia.js"
     },
@@ -5098,7 +5128,9 @@
       "archivo": "/contenido/teoria/geometria/poligonos-y-cuadrilateros.js",
       "requiere": [
        "/nucleo/kit/piezas/geo-figura.js",
-       "/nucleo/kit/piezas/geo-objeto.js"
+       "/nucleo/kit/piezas/geo-objeto.js",
+       "/nucleo/cuadrilateros3d.js",
+       "/nucleo/kit/piezas/geo-cuadrilatero-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -6244,7 +6276,9 @@
       "archivo": "/contenido/teoria/trigonometria/reduccion-al-primer-cuadrante.js",
       "requiere": [
        "/nucleo/kit/piezas/trig-plano.js",
-       "/nucleo/kit/piezas/trig-pos.js"
+       "/nucleo/kit/piezas/trig-pos.js",
+       "/nucleo/reduccion3d.js",
+       "/nucleo/kit/piezas/trig-reduccion-3d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -6254,7 +6288,7 @@
        "mayores-negativos": "Primero se quitan las vueltas",
        "cofuncion": "Con 90° y 270°, la cofunción"
       },
-      "terminos": 56
+      "terminos": 59
      },
      "apertura": "/contenido/aperturas/trigonometria/reduccion-al-primer-cuadrante.js"
     },
@@ -6404,6 +6438,8 @@
      "teoria": {
       "archivo": "/contenido/teoria/trigonometria/arcos-compuestos.js",
       "requiere": [
+       "/nucleo/mudanza3d.js",
+       "/nucleo/kit/piezas/trig-mudanza-3d.js",
        "/nucleo/kit/piezas/trig-plano.js",
        "/nucleo/kit/piezas/trig-pos.js",
        "/nucleo/kit/piezas/trig-ct.js",
@@ -6666,7 +6702,9 @@
        "/nucleo/kit/piezas/trig-plano.js",
        "/nucleo/kit/piezas/trig-pos.js",
        "/nucleo/kit/piezas/trig-ct.js",
-       "/nucleo/kit/piezas/trig-fn.js"
+       "/nucleo/kit/piezas/trig-fn.js",
+       "/nucleo/soluciones3d.js",
+       "/nucleo/kit/piezas/trig-solucion-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -6677,7 +6715,7 @@
        "argumento": "El ángulo de adentro: sen 2x",
        "factorizar": "Factorizar sin dividir"
       },
-      "terminos": 48
+      "terminos": 49
      }
     },
     {
@@ -6998,7 +7036,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/trazos-y-perimetros.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-plano.js"
+       "/nucleo/kit/piezas/rm-plano.js",
+       "/nucleo/trazos3d.js",
+       "/nucleo/kit/piezas/rm-trazo-3d.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -7007,7 +7047,7 @@
        "deslizar-lados": "Deslizar lados hasta el borde",
        "arcos-que-suman": "Los arcos chicos suman igual"
       },
-      "terminos": 33
+      "terminos": 35
      }
     },
     {
@@ -7167,7 +7207,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/arreglos-numericos.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-casillas.js"
+       "/nucleo/kit/piezas/rm-casillas.js",
+       "/nucleo/arreglos3d.js",
+       "/nucleo/kit/piezas/rm-arreglo-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -7178,7 +7220,7 @@
        "producto-magico": "Cuando las líneas multiplican",
        "piramide-de-sumas": "La pirámide de sumas"
       },
-      "terminos": 36
+      "terminos": 38
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/arreglos-numericos.js"
     },
@@ -7711,7 +7753,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/tablas-graficos-y-suficiencia.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-datos.js"
+       "/nucleo/kit/piezas/rm-datos.js",
+       "/nucleo/graficos3d.js",
+       "/nucleo/kit/piezas/rm-grafico-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -7722,7 +7766,7 @@
        "tabla-de-goles": "Cada gol se anota dos veces",
        "suficiencia": "Alcanza si la respuesta es única"
       },
-      "terminos": 53
+      "terminos": 54
      }
     },
     {

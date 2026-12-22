@@ -29,7 +29,7 @@
  * de diseño, rutinas/teoria-algebra.md; los nuevos de cada idea están en su comentario).
  * Práctica: plantillas/polinomios-practica/ (formato «predicciones», con los tipos de cada idea). La escena vieja
  * «La máquina de Ruffini» (plantillas/polinomios/) va a «Más mesas del tema» en esta unidad ("rehacer").
- * Laboratorio: las tres mesas de la ronda 2 (un cúbico que se arma y se evalúa, P contra Q en curvas y la cuadrícula del
+ * Laboratorio: la mesa 3D «Términos con volumen» (Mesa 8, 22 dic) y las tres mesas de la ronda 2 (un cúbico que se arma y se evalúa, P contra Q en curvas y la cuadrícula del
  * producto), con los colores de la unidad.
  */
 (function (root, fabrica) {
@@ -2780,13 +2780,68 @@
     ],
   };
 
+  // Mesa «Términos con volumen» (Mesa 8, 22 dic 2026; docs/3d.md): cada término es un grupo de piezas de volumen (x³, un
+  // cubo; x², una losa de 1 dm de grosor; x, una barra; 1, un cubito). De frente, piezas de distinto término se ven
+  // iguales: las distingue el fondo, que aparece al girar. Cinco casos: un pedido, dos letras (y = 3 dm), un producto de
+  // tres factores, dos pedidos que se comparan y las piezas de lado nx. Todo sale de nucleo/polinomios3d.js: figura,
+  // lectura y retos usan el mismo número. No abre con ninguna Predice ni escribe su respuesta (regla 3): no hay x = 1, ni
+  // cajas giradas, ni se nombra el grado de un producto.
+  const poli3d = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/polinomios3d.js') : (typeof self !== 'undefined' ? self : globalThis).Polinomios3D);
+  const v3 = v => poli3d().escena(v);
+  const mesaVolumen = {
+    id: 'terminos-3d', titulo: 'Términos con volumen', pieza: 'alg-polinomio-3d',
+    consigna: 'Cada término es un grupo de piezas. Gira la figura para ver su fondo y cambia x y n.',
+    controles: [
+      { id: 'caso', etiqueta: 'Caso', opciones: [{ valor: 'pedido', texto: 'Un pedido' }, { valor: 'letras', texto: 'Dos letras' }, { valor: 'producto', texto: 'Producto' },
+        { valor: 'comparar', texto: 'Dos pedidos' }, { valor: 'escala', texto: 'Lado nx' }], inicio: 'pedido' },
+      { id: 'x', etiqueta: 'x', min: 2, max: 5, paso: 1, inicio: 4, unidad: 'dm', decimales: 0 },
+      { id: 'n', etiqueta: 'n', min: 1, max: 3, paso: 1, inicio: 2, decimales: 0 },
+      { id: 't', etiqueta: 'Juntar', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 10, modo: 'rebota' } },
+    ],
+    dibujo: v => ({ datos: v3(v).datos, estado: {} }),
+    lectura: v => {
+      const r = v3(v), suma = r.partes.join(' + '), total = [ficha('resultado')(r.volumen), ' dm³'];
+      if (v.caso === 'pedido') return [`P(${v.x}) = ${suma} = `, ...total];
+      if (v.caso === 'letras') return [`${r.poli} = ${suma} = `, ...total];
+      // Los factores no se parten al cambiar de renglón (espacios duros y U+2060 entre paréntesis); n va como letra: es el control.
+      if (v.caso === 'producto') return r.suelto ? [`${r.poli} = `, ...total] : [`${r.factores.replace(/ /g, '\u00a0').replace(/\)\(/g, ')\u2060(')} = ${r.medidas.join('\u00a0·\u00a0')} = `, ...total];
+      if (v.caso === 'comparar') return [P, ` ocupa ${r.partes[0]} dm³ y `, Q, ` ocupa ${r.partes[1]} dm³`];
+      return [`Con lado ${r.lado}\u00a0dm: ${suma} = `, ...total];
+    },
+    // Retos comprobados (docs/teoria.md §4d): usan los volúmenes del mismo motor que dibuja.
+    invitaciones: [
+      { texto: 'En «Un pedido», haz que las losas ocupen más que el cubo.',
+        logrado: v => v.caso === 'pedido' && v3(v).partes[1] > v3(v).partes[0],
+        bien: 'Con x = 2, el cubo ocupa 8 dm³ y las tres losas ocupan 12 dm³.',
+        pista: 'El cubo crece en tres medidas; la losa, en dos. Baja x y pon más losas.' },
+      { texto: 'En «Dos letras», busca el x con el que todas las cajas miden lo mismo.',
+        logrado: v => v.caso === 'letras' && v.x === poli3d().Y,
+        bien: 'Con x = 3, los dos fondos, x e y, miden 3 dm.',
+        pista: 'Las cajas x²y tienen x de fondo y las cajas xy², y de fondo.' },
+      // 210 solo sale con x = 4 y n = 3: ni el inicio (4, 2) ni lo que dejan los retos 1 y 2 (3, 3) lo cumplen al elegir el caso.
+      { texto: 'En «Producto», arma una caja de 210 dm³.',
+        logrado: v => v.caso === 'producto' && v3(v).volumen === 210,
+        bien: 'La caja mide 6 · 5 · 7 = 210 dm³, lo mismo que suman sus ocho bloques.',
+        pista: 'Las medidas de la caja son x + 2, x + 1 y x + n.' },
+      { texto: 'En «Dos pedidos», guarda dos casos en los que P y Q ocupen lo mismo.',
+        logrado: (v, gs) => new Set(gs.filter(g => g.caso === 'comparar' && v3(g).partes[0] === v3(g).partes[1]).map(g => g.x)).size >= 2,
+        bien: 'En cada caso, las n losas llenan justo el contorno: 8 = 8 y 27 = 27.',
+        pista: 'Junta las losas y gira: su fondo tiene que llegar al fondo del contorno.' },
+      { texto: 'En «Lado nx», guarda dos casos con igual x: un cubo ocupa ocho veces el otro.',
+        logrado: (v, gs) => gs.some(a => a.caso === 'escala' && gs.some(b => b.caso === 'escala' && b.x === a.x && v3(b).partes[0] === 8 * v3(a).partes[0])),
+        bien: 'Se duplicaron las tres medidas del cubo: 2 · 2 · 2 = 8.',
+        pista: 'Guarda un caso, cambia solo n y guarda el otro.' },
+    ],
+  };
+
   return {
     unidad: 'algebra.polinomios',
     version: '0.4.0',
     // Pasó el lector en frío y el auditor (19 nov): calidad 2, y el validador común lo exige.
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-losetas.js'],
+    requiere: ['/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-losetas.js',
+      '/nucleo/polinomios3d.js', '/nucleo/kit/piezas/alg-polinomio-3d.js'],
     colores: COLORES,
     // Tabla de letras de la unidad (propuesta §5; docs/metodo/unidad/reglas-validador.md, letras-datos).
     letras: {
@@ -2796,7 +2851,7 @@
       m: 'número por hallar', n: 'número por hallar o un exponente cualquiera; en la idea 4, el grado', k: 'un número cualquiera; en P(k), el valor de x',
       h: 'el número que se suma a x en P(x + h)', p: 'un número de un enunciado', q: 'otro número de un enunciado', g: 'el grado de un término',
     },
-    laboratorio: [mesaCubica, mesaDos, mesaProducto],
+    laboratorio: [mesaVolumen, mesaCubica, mesaDos, mesaProducto],
     // Glosario por tema (docs/teoria.md §4d): las palabras que esta unidad estrena en álgebra.
     // Mesa (1 dic, delegado): «CO₂ equivalente» (En el mundo, idea 1) no es la equivalencia lógica del curso.
     glosarioSin: ['equivalencia'],
@@ -2873,6 +2928,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'terminos-3d': ['valor-numerico', 'terminos-semejantes', 'operaciones'],
       'curva-cubica': ['valor-numerico'],
       'dos-curvas': ['igualdad', 'valor-numerico'],
       'producto-libre': ['operaciones'],

@@ -39,7 +39,7 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/kit/piezas/trig-pos.js'), require('../../../nucleo/kit/piezas/trig-ct.js'), require('../../../nucleo/kit/piezas/trig-fn.js'))
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/kit/piezas/trig-pos.js'), require('../../../nucleo/kit/piezas/trig-ct.js'), require('../../../nucleo/kit/piezas/trig-fn.js'), require('../../../nucleo/kit/piezas/trig-solucion-3d.js'))
     : fabrica(root.Kit, root.Kit.piezas['trig-pos'], root.Kit.piezas['trig-ct'], root.Kit.piezas['trig-fn']);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
@@ -2044,7 +2044,7 @@
   ];
 
   // ---------- Laboratorio (sin preguntas; con los colores de la unidad) ----------
-  // Las tres mesas de antes conservan su id y la mayoría de sus retos (k pasa a llamarse u; θ pasa a x).
+  // La primera mesa es la 3D («plano-espiral»). Las tres mesas de antes conservan su id y la mayoría de sus retos (k pasa a llamarse u; θ pasa a x).
   // Mesa 1: seno, coseno o tangente con u de −2 a 2 en la rueda: cinta horizontal, vertical o la mancha de la lámpara.
   const VLAB = { x: [-2.3, 2.3], y: [-2.2, 2.2] };
   function mesaTres(fn, v) {
@@ -2108,7 +2108,48 @@
         bien: 'Dos ecuaciones distintas, la misma lista: el segundo factor no sumó nada nuevo.' },
     ],
   ];
+  // Mesa 3D (Mesa 8, 22 dic; pieza trig-solucion-3d con nucleo/soluciones3d.js): un plano corta una espiral de radio 1 y
+  // cada corte es una solución. Los valores de u no repiten los de ninguna Predice (sin ±1/2, 0 ni √3/3).
+  const S3 = () => (typeof require === 'function' && typeof module === 'object' ? require('../../../nucleo/soluciones3d.js') : self.Soluciones3D);
+  const s3 = v => S3().escena(v);
+  const deCaso = (v, caso) => v.caso === caso;
+  const mesaEspiral = {
+    id: 'plano-espiral', titulo: 'El plano que corta la espiral', pieza: 'trig-solucion-3d',
+    consigna: 'Cada corte del plano con la espiral es una solución. Mírala por el eje y de costado.',
+    controles: [
+      { id: 'caso', etiqueta: 'Objeto', opciones: [{ valor: 'resorte', texto: 'Resorte' }, { valor: 'tobogan', texto: 'Tobogán' }, { valor: 'escalera', texto: 'Escalera' }, { valor: 'carrete', texto: 'Carrete' }], inicio: 'resorte' },
+      { id: 'u', etiqueta: 'u', opciones: ['−1', '−√2/2', '√2/2', '1', '√3'].map(valor => ({ valor, texto: valor })), inicio: '√2/2' },
+      { id: 'b', etiqueta: 'b', color: 'c-h', min: 90, max: 720, paso: 90, inicio: 360, unidad: '°', decimales: 0 },
+      { id: 'mira', etiqueta: 'Mirar', opciones: [{ valor: 'libre', texto: 'En 3D' }, { valor: 'eje', texto: 'Por el eje' }, { valor: 'lado', texto: 'De costado' }], inicio: 'libre' },
+      { id: 't', etiqueta: 'Recorrido', min: 0, max: 1, paso: 0.02, inicio: 0, decimales: 2, auto: { velocidad: 0.1, modo: 'repite' } },
+    ],
+    dibujo: v => ({ datos: s3(v).datos, estado: {} }),
+    lectura: v => { const { datos: d, n } = s3(v); return [`${d.fn} ${d.m === 1 ? '' : d.m}`, X, ' = ', dU(d.fn, v.u), ` en [0°;\u00a0${GR(v.b)}]: ${n === 0 ? 'ninguna solución' : n === 1 ? '1 solución' : `${n} soluciones`}`]; },
+    invitaciones: [
+      { texto: 'Con el resorte, consigue tres soluciones.',
+        logrado: v => deCaso(v, 'resorte') && s3(v).n === 3,
+        bien: 'El intervalo terminó entre dos cortes: el gris que sigue ya no cuenta.',
+        pista: 'Deja u = √2/2 y mueve b hasta que el tramo carmín termine entre dos cortes.' },
+      { texto: 'Busca una pared que el tobogán no pueda tocar.',
+        logrado: v => deCaso(v, 'tobogan') && Math.abs(S3().VALOR[v.u]) > 1 + 1e-9,   // no basta n = 0: con b corto, una pared que sí toca también da cero
+        bien: 'La pared está a √3 del poste, más lejos que el radio, que mide 1.',
+        pista: 'Compara u con el radio de la espiral, que mide 1.' },
+      { texto: 'Haz que la pared solo roce el tobogán, sin partirlo en dos.',
+        logrado: v => deCaso(v, 'tobogan') && Math.abs(Math.abs(S3().VALOR[v.u]) - 1) < 1e-9,
+        bien: 'La pared está justo a un radio del poste. Míralo por el eje.',
+        pista: 'La pared debe quedar a la misma distancia del poste que la espiral.' },
+      { texto: 'Mira la escalera por el eje y consigue dos soluciones en la misma dirección.',
+        logrado: v => { const xs = s3(v).dentro; return deCaso(v, 'escalera') && v.mira === 'eje' && xs.some(a => xs.some(c => Math.abs(c - a - 360) < 1e-6)); },
+        bien: 'Ahora mírala de costado: están a distinta altura, con una vuelta entera entre ellas.',
+        pista: 'Alarga el intervalo hasta pasar de una vuelta.' },
+      { texto: 'Guarda el resorte y el carrete con iguales u y b, y compara sus cortes.',
+        logrado: (v, gs) => gs.some(p => deCaso(p, 'resorte') && s3(p).n > 0 && gs.some(q => deCaso(q, 'carrete') && q.u === p.u && q.b === p.b)),
+        bien: 'La ecuación del carrete pregunta por x, pero el hilo gira 2x.',
+        pista: 'Guarda el resorte, cambia solo el objeto y vuelve a guardar.' },
+    ],
+  };
   const LAB = [
+    mesaEspiral,
     {
       id: 'tres-funciones', titulo: 'Seno, coseno y tangente', pieza: 'trig-pos',
       consigna: 'Elige la función y mueve u entre −2 y 2. Cuenta los giros de la vuelta: la tangente se comporta distinto.',
@@ -2148,7 +2189,7 @@
     calidad: 2,
     estado: 'completa',
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js', '/nucleo/kit/piezas/trig-ct.js', '/nucleo/kit/piezas/trig-fn.js'],
+    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js', '/nucleo/kit/piezas/trig-ct.js', '/nucleo/kit/piezas/trig-fn.js', '/nucleo/soluciones3d.js', '/nucleo/kit/piezas/trig-solucion-3d.js'],
     glosario: GLOSARIO,
     laboratorio: LAB,
     historia: {
@@ -2157,7 +2198,7 @@
       fuente: { titulo: 'J. J. O’Connor y E. F. Robertson, «François Viète», MacTutor, University of St Andrews', url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Viete/' },
     },
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov).
-    laboratorioIdeas: { 'tres-funciones': ['coseno-tangente'], 'franja-libre': ['extremos'], 'factor-fuera': ['factorizar'] },
+    laboratorioIdeas: { 'plano-espiral': ['solucion-general', 'argumento'], 'tres-funciones': ['coseno-tangente'], 'franja-libre': ['extremos'], 'factor-fuera': ['factorizar'] },
     ideas: [senoDosGiros, cosenoTangente, solucionGeneral, extremos, argumento, factorizar],
   };
 });

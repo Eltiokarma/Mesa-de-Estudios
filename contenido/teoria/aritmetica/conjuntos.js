@@ -707,11 +707,71 @@
     return Object.assign({}, d, { filas: d.filas.map((f, i) => [f[0], ...LB.slice(0, 4).map((b, j) => (j < nb ? `(${b}, ${i + 1})` : ''))]) });
   };
 
+  // Mesa «Conjuntos en el espacio» (Mesa 8, 22 dic 2026; docs/3d.md). Cuatro lugares: subconjuntos en las esquinas de un cubo
+  // (idea 4), tríos de A × B × C en un edificio (idea 5), tres conjuntos como láminas que se separan por pisos (ideas 2 y 3)
+  // y cajas que son elementos de otra caja (idea 1). Todo sale de nucleo/conjuntos3d.js. La lectura no dice cuántos hay en
+  // la unión (Predice 3), ni una regla para contar subconjuntos (Predice 4), ni qué pasa si se cambia el orden (Predice 5).
+  // Los retos piden guardar: el recorrido corre solo y, sin eso, un reto podía cumplirse al tocar cualquier control justo
+  // cuando pasaba lo pedido. guardado3: el caso que está a la vista es uno de los que el alumno guardó (lo decide el motor).
+  const M3 = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/conjuntos3d.js') : self.Conjuntos3D);
+  const con3 = v => M3().escena(v), guardado3 = (v, gs) => (gs || []).some(g => M3().mismo(g, v));
+  const duro = t => t.replace(/ /g, '\u00a0');   // «n(A) = 2» no se parte al final del renglón
+  const verde = t => ({ v: 'c-d', t }), enLista = xs => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}` : xs[0]);
+  const mesaEspacio = {
+    id: 'espacio-3d', titulo: 'Conjuntos en el espacio', pieza: 'ari-conjuntos-3d',
+    consigna: 'Elige un lugar y cuántos conjuntos o elementos entran. Gira para ver lo que queda atrás.',
+    controles: [
+      { id: 'caso', etiqueta: 'Lugar', opciones: [{ valor: 'loncheras', texto: 'Loncheras' }, { valor: 'edificio', texto: 'Edificio' }, { valor: 'talleres', texto: 'Talleres' }, { valor: 'cajas', texto: 'Cajas' }], inicio: 'loncheras' },
+      { id: 'k', etiqueta: 'Cuántos entran', min: 1, max: 3, paso: 1, inicio: 3, decimales: 0 },
+      { id: 's', etiqueta: 'Separar', min: 0, max: 1, paso: 0.1, inicio: 0.5, decimales: 1 },
+      { id: 't', etiqueta: 'Recorrido', color: 'c-d', min: 0, max: 1, paso: 0.02, inicio: 0, decimales: 2, auto: { velocidad: 0.06, modo: 'repite' } },
+    ],
+    dibujo: v => ({ datos: con3(v).datos, estado: {} }),
+    lectura: v => {
+      const e = con3(v), va = `${e.i + 1} de ${e.total}: `;
+      if (e.caso === 'loncheras') return ['Lonchera ', va, verde(e.sel.nombre)];
+      if (e.caso === 'edificio') return e.k === 1 ? ['Piso ', verde(e.sel.nombre), ` de ${e.total}`] : ['Departamento ', va, verde(e.sel.nombre)];
+      // Las fichas de cada taller, con su letra y su color. No se escribe cuántos alumnos hay en total (Predice 3).
+      if (e.caso === 'talleres') return [verde(e.sel.nombre), e.sel.en.length === 3 ? ' está en los tres. ' : e.sel.en.length ? ` está en ${enLista(e.sel.en.map(j => 'ABC'[j]))}. ` : ' no está en ninguno. ',
+        ...e.n.flatMap((n, j) => [...(j ? [' · '] : []), { v: ['c-o', 'c-i', 'c-h'][j], t: duro(`${'ABC'[j]}: ${n}`) }])];
+      // Sin «·» entre los tramos: nucleo/ecuacion.js no deja partir el renglón junto a ese signo y a 360 px no cabía.
+      return [verde(e.sel.nombre), duro(` ∈ ${'ABC'[e.sel.padre]}`), ...(e.sel.padre ? [', pero ', verde(e.sel.nombre), duro(' ∉ A')] : []), '. ', duro(`n(A) = ${e.n[0]}`)];
+    },
+    invitaciones: [
+      { texto: 'Guarda la lonchera que lleva naranja y manzana, pero no agua.',
+        logrado: (v, gs) => { const e = con3(v); return e.caso === 'loncheras' && e.k === 3 && e.sel.m === 5 && guardado3(v, gs); },
+        testigo: [{ caso: 'loncheras', k: 3, s: 0.5, t: 0.64 }],
+        bien: 'Desde la lonchera vacía avanzaste en dos direcciones: naranja y manzana.',
+        pista: 'Sigue la varilla de la naranja y sube por la de la manzana. Guarda ahí.' },
+      { texto: 'Con tres elementos, guarda dos loncheras contrarias: lo que una lleva, a la otra le falta.',
+        logrado: (v, gs) => { const e = con3(v); return e.caso === 'loncheras' && e.k === 3 && guardado3(v, gs) && gs.some(g => { const o = con3(g); return o.caso === 'loncheras' && o.k === 3 && o.sel.m + e.sel.m === 7; }); },
+        testigo: [{ caso: 'loncheras', k: 3, s: 0.5, t: 0 }, { caso: 'loncheras', k: 3, s: 0.5, t: 0.9 }],
+        bien: 'Una es el complemento de la otra, y están en esquinas opuestas del cubo.',
+        pista: 'Guarda una lonchera y busca la que lleva justo lo que falta.' },
+      { texto: 'En el edificio, guarda el departamento que está justo detrás de (3, x, calle).',
+        logrado: (v, gs) => { const e = con3(v); return e.caso === 'edificio' && e.sel.nombre === '(3, x, jardín)' && guardado3(v, gs); },
+        testigo: [{ caso: 'edificio', k: 3, s: 0.5, t: 0.86 }],
+        bien: 'Es (3, x, jardín): el mismo piso y la misma columna, del otro lado.',
+        pista: 'Gira el edificio hasta ver la cara que da al jardín.' },
+      { texto: 'Junta las tres láminas en el piso y guarda a quien está en los tres talleres.',
+        logrado: (v, gs) => { const e = con3(v); return e.caso === 'talleres' && e.k === 3 && e.s === 0 && e.sel.en.length === 3 && guardado3(v, gs); },
+        testigo: [{ caso: 'talleres', k: 3, s: 0, t: 0.84 }],
+        bien: 'Mía está donde se cruzan los círculos. Separa las láminas y verás sus tres fichas.',
+        pista: 'Lleva «Separar» a 0 y mira desde arriba dónde se cruzan los círculos.' },
+      // Vale todo lo que no está directamente en A: el dado, el trompo y también la caja C (C ∈ B y C ∉ A).
+      { texto: 'En las cajas, guarda algo que no sea elemento de A.',
+        logrado: (v, gs) => { const e = con3(v); return e.caso === 'cajas' && e.sel.padre > 0 && guardado3(v, gs); },
+        testigo: [{ caso: 'cajas', k: 3, s: 0.5, t: 0.3 }],
+        bien: 'Es elemento de la caja que lo contiene, y esa caja también es un elemento.',
+        pista: 'Busca dentro de B o de C: la lectura dice de qué caja es elemento.' },
+    ],
+  };
+
   return {
     unidad: 'aritmetica.conjuntos',
     version: '0.2.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/arit-venn.js', '/nucleo/kit/piezas/arit-tabla.js'],
+    requiere: ['/nucleo/kit/piezas/arit-venn.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/conjuntos3d.js', '/nucleo/kit/piezas/ari-conjuntos-3d.js'],
     // Glosario del tema (docs/teoria.md, 4d). «elemento» se estrena en lógica proposicional; «múltiplo», en Las cuatro
     // operaciones (docs/etapa4/decisiones.md): el lector lo marca aquí como «Se explica en…».
     glosario: [
@@ -754,6 +814,7 @@
     // de la idea 2 solo tiene dos); «Conteo con universo» agrega a los que no están en ninguno y rangos amplios;
     // «Pares en los dos órdenes» compara A × B con B × A.
     laboratorio: [
+      mesaEspacio,
       {
         id: 'tres-conjuntos', titulo: 'Tres conjuntos', pieza: 'arit-venn',
         consigna: 'U = {1, …, 12}. A: pares; B: múltiplos de 3; C: menores que 7. Elige una operación y arrastra la sonda por las zonas.',
@@ -845,6 +906,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'espacio-3d': ['pertenencia', 'conteo', 'potencia', 'cartesiano'],
       'tres-conjuntos': ['operaciones'],
       'conteo-universo': ['conteo'],
       'pares-orden': ['cartesiano'],

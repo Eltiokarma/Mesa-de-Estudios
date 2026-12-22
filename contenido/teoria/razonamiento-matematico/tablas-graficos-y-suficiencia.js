@@ -1600,6 +1600,57 @@
     { termino: 'dato redundante', def: 'Dato que repite con otras palabras lo que otro dato ya decía: no descarta ningún caso nuevo.', formas: ['dato redundante', 'datos redundantes', 'redundante'], simple: 'Un dato que no dice nada nuevo.',
       ejemplos: ['«Suman 10» y «el doble de su suma es 20».', '«Tiene 3 más» y «el otro tiene 3 menos».', 'Dos datos así valen por uno solo.'] },
   ];
+  // ---------- Laboratorio ----------
+  // Mesa 3D «Gráficos con volumen» (Mesa 8, 22 dic 2026): el motor es nucleo/graficos3d.js. El gráfico engaña por la
+  // perspectiva o por crecer en tres medidas; el dato siempre está rotulado. «Lugar» mueve la figura y no cambia ningún
+  // número. No usa ejes cortados, porque eso lo pregunta la Predice de la idea 2.
+  const G3 = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/graficos3d.js') : self.Graficos3D);
+  const gra3 = v => G3().escena(v);
+  const unas = x => `${Math.abs(Math.round(x * 100) / 100 - x) > 1e-9 ? 'unas ' : ''}${G3().f(x)}`;
+  const vez = x => (x === 1 ? 'vez' : 'veces');
+  const mesaGraficos3d = {
+    id: 'graficos-3d', titulo: 'Gráficos con volumen', pieza: 'rm-grafico-3d',
+    consigna: 'Mueve tu dato y gira la figura. Lo lejano se ve más chico: cuenta las piezas, no el tamaño.',
+    controles: [
+      { id: 'caso', etiqueta: 'Gráfico', opciones: [{ valor: 'pilas', texto: 'Pilas' }, { valor: 'torta', texto: 'Torta' }, { valor: 'cajas', texto: 'Cajas' }, { valor: 'tabla', texto: 'Tabla' }], inicio: 'pilas' },
+      { id: 'u', etiqueta: 'Tu dato', color: 'c-o', min: 1, max: 8, paso: 1, inicio: 7, decimales: 0 },   // con 7 ningún reto se cumple solo al cambiar de gráfico
+      { id: 'p', etiqueta: 'Lugar', opciones: [{ valor: 'cerca', texto: 'Cerca' }, { valor: 'medio', texto: 'Al medio' }, { valor: 'lejos', texto: 'Lejos' }], inicio: 'lejos' },
+    ],
+    dibujo: v => ({ datos: gra3(v).datos, estado: {} }),
+    lectura: v => {
+      const e = gra3(v);
+      if (e.caso === 'pilas') return ['Tu pila tiene ', O(`${v.u} kg`), '; la de A, 3 kg'];
+      if (e.caso === 'torta') return ['Tu sabor: ', O(`${v.u}`), ' de ', I('24'), ' alumnos, ', CH(`${G3().f(e.grados)}°`), '. Fresa: 6'];
+      // El volumen es otra cantidad: va sin el color del dato. Por debajo del dato de antes, en fracción (0,02 mentiría: es 1/64).
+      if (e.caso === 'cajas' && e.veces < 1) return ['Dato: ', O(e.fraccion.join('/')), ' del de antes. Volumen: ', e.fraccionCaja.join('/'), ' del de antes'];
+      if (e.caso === 'cajas') return ['Dato: ', O(`${unas(e.veces)} ${vez(e.veces)}`), ' el de antes. Volumen: ', `${unas(e.vecesCaja)} ${vez(e.vecesCaja)}`];
+      return ['Mañana: ', I(`${e.porTurno[0]}`), '. Tarde: ', I(`${e.porTurno[1]}`), '. Total general: ', I(`${e.total}`)];
+    },
+    invitaciones: [
+      { texto: 'En las pilas, deja la tuya lejos y con los mismos kilos que la de A.',
+        logrado: v => v.caso === 'pilas' && v.p === 'lejos' && v.u === 3,
+        bien: 'Las dos tienen 3 paquetes. En la vista inicial la tuya, lejana, se ve más baja.',
+        pista: 'La pila de A tiene 3 paquetes de 1 kg. Míralas después de costado.' },
+      { texto: 'En la torta, pon tu tajada cerca e iguala su valor al de fresa.',
+        logrado: v => v.caso === 'torta' && v.p === 'cerca' && v.u === G3().FRESA,
+        bien: 'Las dos son de 6 alumnos. De costado, la tuya parece mayor; desde arriba, no.',
+        pista: 'Cuenta las bolitas de crema de la tajada de fresa: hay una por alumno.' },
+      { texto: 'En las cajas, haz que tu dato sea el doble del de antes.',
+        logrado: v => v.caso === 'cajas' && v.u === 2 * G3().ANTES,
+        bien: 'El dato se duplicó, pero en la caja nueva caben 8 de las antiguas.',
+        pista: 'Antes eran S/ 4 mil. Las líneas oscuras de la caja nueva marcan cada 4 cm.' },
+      { texto: 'En la tabla, haz que la mañana y la tarde tengan el mismo total.',
+        logrado: v => { const e = gra3(v); return e.caso === 'tabla' && e.porTurno[0] === e.porTurno[1]; },
+        bien: 'Cada turno suma 12: la mañana 4 + 5 + 3 y la tarde 5 + 4 + 3.',
+        pista: 'Las columnas turquesa de la fila «Total» son los totales de cada turno.' },
+      // Los dos tienen que estar guardados, y el de ahora es uno de ellos: no basta guardar uno y mover el lugar.
+      { texto: 'Guarda dos casos del mismo gráfico con el mismo dato: uno cerca y otro lejos.',
+        logrado: (v, gs) => { const hay = p => gs.some(g => g.caso === v.caso && g.u === v.u && g.p === p); return v.p !== 'medio' && hay('cerca') && hay('lejos'); },
+        bien: 'El dato no cambió: solo cambió el tamaño con que lo ves.',
+        pista: 'Guarda un caso, cambia solo el lugar y guarda el otro.' },
+    ],
+  };
+
   const IDEAS = [dobleEntrada, barrasYSectores, porcentajeYBase, partidosYPuntos, tablaDeGoles, suficiencia];
 
   // ====================================================================================================================
@@ -1608,7 +1659,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-datos.js'],
+    requiere: ['/nucleo/kit/piezas/rm-datos.js', '/nucleo/graficos3d.js', '/nucleo/kit/piezas/rm-grafico-3d.js'],
     // Tabla de letras (molde §0.4): cada letra o sigla con un solo significado en la unidad.
     letras: {
       n: 'el número de equipos de un torneo',
@@ -1620,6 +1671,9 @@
       pregunta: '¿Qué deja ver un gráfico que una lista de números esconde?',
       fuente: { titulo: 'William Playfair · Encyclopaedia Britannica', url: 'https://www.britannica.com/biography/William-Playfair' },
     },
+    laboratorio: [mesaGraficos3d],
+    // A qué idea pertenece cada mesa del laboratorio.
+    laboratorioIdeas: { 'graficos-3d': ['barras-y-sectores', 'doble-entrada'] },
     ideas: IDEAS,
   };
 });

@@ -2589,12 +2589,61 @@
     ],
   };
 
+  // Mesa «Reparte y mira qué sobra» (Mesa 8, 22 dic 2026; docs/3d.md): D(x) cubos que se reparten en partes iguales. En la
+  // torre y la vitrina, el divisor es el piso y el cociente, la altura; en la torta, el divisor es el largo y el cociente,
+  // la cara de una tajada; en los camiones, el divisor cuenta camiones y el cociente es la carga de uno. Todo sale de
+  // nucleo/division3d.js: la figura, la lectura y los retos usan el mismo número. Ningún caso es el de una Predice.
+  const division3d = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/division3d.js') : (typeof self !== 'undefined' ? self : globalThis).Division3D);
+  const e3 = v => division3d().escena(v);
+  const mesaReparto = {
+    id: 'reparte-3d', titulo: 'Reparte y mira qué sobra', pieza: 'alg-division-3d',
+    consigna: ['Se reparten D cubos: busca el divisor ', d_, ', el cociente ', q_, ' y el resto ', r_, ' en la figura. Cambia x y gírala.'],
+    controles: [
+      { id: 'caso', etiqueta: 'Lugar', opciones: [{ valor: 'torre', texto: 'Torre' }, { valor: 'vitrina', texto: 'Vitrina' }, { valor: 'torta', texto: 'Torta' }, { valor: 'camiones', texto: 'Camiones' }], inicio: 'torre' },
+      { id: 'x', etiqueta: 'x', min: 2, max: 5, paso: 1, inicio: 3, decimales: 0 },
+      { id: 'k', etiqueta: 'Cubos de más', min: 0, max: 4, paso: 1, inicio: 1, decimales: 0 },
+      { id: 't', etiqueta: 'Reparto', min: 0, max: 100, paso: 5, inicio: 100, unidad: '%', decimales: 0, auto: { velocidad: 10, modo: 'rebota' } },
+    ],
+    dibujo: v => ({ datos: e3(v).datos, estado: {} }),
+    lectura: v => {
+      const e = e3(v);
+      if (!e.lleno) return [`Van ${e.hechas} de ${e.partes} ${e.nombre}: ${e.hechas} · ${e.porParte} = ${e.hechas * e.porParte} cubos`];
+      return [`D = ${e.total} = `, DV(e.piso), ' · ', QC(e.alto), ' + ', RS(e.resto)];
+    },
+    invitaciones: [
+      { texto: 'En la torre, haz que los cubos sueltos alcancen para otra capa completa.',
+        logrado: v => v.caso === 'torre' && e3(v).resto >= e3(v).piso,
+        bien: 'Solo pasa con x = 2. Entre polinomios se compara el grado, no la cantidad.',
+        pista: 'Una capa lleva x² cubos: prueba con el x más chico y agrega cubos.' },
+      { texto: 'Llena la vitrina con 5 capas, sin que sobre ningún cubo.',
+        logrado: v => v.caso === 'vitrina' && e3(v).alto === 5 && e3(v).resto === 0,
+        bien: 'Son 105 = 21 · 5 cubos: el piso tiene un escalón y la división igual es exacta.',
+        pista: 'La altura es x + 1. Los cubos de más son los que sobran.' },
+      { texto: 'Corta la torta en 7 tajadas.',
+        logrado: v => v.caso === 'torta' && e3(v).piso === 7,
+        bien: 'El largo es el divisor, 7, y cada tajada lleva el cociente: x² + 1 = 26 cubos.',
+        pista: 'El largo es x + 2, y cada tajada mide 1.' },
+      { texto: 'Con los camiones, reparte 255 cubos sin que sobre ninguno.',
+        logrado: v => v.caso === 'camiones' && e3(v).total === 255,
+        bien: 'Son 3 camiones, y cada uno lleva 64 + 16 + 4 + 1 = 85 cubos.',
+        pista: 'El total es x⁴ − 1, más los cubos que agregues.' },
+      { texto: 'Guarda dos casos del mismo lugar, con distinto x y con el mismo resto.',
+        logrado: (v, gs) => gs.some((a, i) => gs.some((b, j) => j > i && a.caso === b.caso && a.x !== b.x && e3(a).resto === e3(b).resto)),
+        bien: 'Cambió el total de cubos, pero no lo que quedó suelto.',
+        pista: 'En la torta, cambia solo x y mira los cubos naranjas.' },
+      { texto: 'Con el mismo x, guarda la torre y la torta con la misma cantidad de cubos.',
+        logrado: (v, gs) => gs.some(a => a.caso === 'torre' && gs.some(b => b.caso === 'torta' && a.x === b.x && e3(a).total === e3(b).total)),
+        bien: 'Es el mismo dividendo con otro divisor: cambian el cociente y el resto.',
+        pista: 'Compara D en los dos lugares. ¿Cuántos cubos le faltan a la torre?' },
+    ],
+  };
+
   return {
     unidad: 'algebra.division-de-polinomios',
     version: '0.3.1',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-losetas.js', '/nucleo/kit/piezas/alg-reparto.js', '/nucleo/kit/piezas/arit-calculadora.js'],
+    requiere: ['/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-losetas.js', '/nucleo/kit/piezas/alg-reparto.js', '/nucleo/kit/piezas/arit-calculadora.js', '/nucleo/division3d.js', '/nucleo/kit/piezas/alg-division-3d.js'],
     colores: COLORES,
     // Tabla de letras de la unidad (propuesta §5; docs/metodo/unidad/reglas-validador.md, letras-datos).
     letras: {
@@ -2605,7 +2654,7 @@
       k: 'el lugar de un término del cociente notable', m: 'un número por hallar, o un exponente cualquiera en una ley de exponentes',
       s: 'un exponente por hallar', P: 'el nombre de un polinomio en un enunciado', V: 'el volumen de una caja', t_k: 'el término de lugar k',
     },
-    laboratorio: [mesaResto, mesaRuffini, mesaSigno],
+    laboratorio: [mesaReparto, mesaResto, mesaRuffini, mesaSigno],
     // Glosario por tema (docs/teoria.md §4d): las palabras que esta unidad estrena en álgebra, en la idea que las estrena.
     // Ninguna dice la respuesta de la predicción de su idea. «cociente» va como local: Inecuaciones lo define con otro
     // sentido (propuesta, decisión 8).
@@ -2670,6 +2719,7 @@
     },
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea).
     laboratorioIdeas: {
+      'reparte-3d': ['algoritmo', 'cocientes-notables'],
       'resto-libre': ['teorema-resto'],
       'ruffini-libre': ['ruffini', 'teorema-resto'],
       'notable-con-mas': ['cocientes-notables'],

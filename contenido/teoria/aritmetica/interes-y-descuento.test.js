@@ -310,3 +310,25 @@ test('ejemplos de nivel 3: ninguna alternativa incorrecta a menos del 2 % de la 
     for (const a of e.alternativas) if (a !== c) assert.ok(Math.abs(v(a) - v(c)) >= 0.02 * v(c), `${i.id} ejemplo ${k + 1}: ${a} junto a ${c}`);
   });
 });
+
+// ---------- Mesa 3D «La deuda en cubitos»: los retos, en orden ----------
+// Cada reto se puede lograr, y no queda logrado ni al abrir la mesa ni al tocar un caso con la tasa y los periodos que
+// dejó otro reto (el caso se elige con un botón: la tasa y los periodos se arrastran). Como guardados se pasan todos los
+// casos de la grilla: es lo peor que puede tener guardado un alumno.
+test('mesa deuda-3d: ningún reto se cumple solo al abrir ni al elegir su caso', () => {
+  const mesa = def.laboratorio.find(m => m.id === 'deuda-3d'), inv = mesa.invitaciones;
+  const CASOS = ['prestamo', 'contraste', 'seguido', 'caja'], TASAS = [6, 12, 18, 24, 30], PERIODOS = [1, 2, 3];
+  const todos = CASOS.flatMap(caso => TASAS.flatMap(r => PERIODOS.map(n => ({ caso, r, n, t: 0 }))));
+  const ok = (x, v) => x.logrado(v, todos, mesa) === true;
+  // Quién cumple cada reto, con la cuenta a mano:
+  // 1) 10 × 3 × 3 = 90 · 2) 10 × 12 × 3 = 10 × 18 × 2 = 360 · 3) 1000 × 1,12² = 1254,40 (24 % en dos veces)
+  // 4) 10 × 1,8 × 1,8 = 32,40, con tres barras · 5) 1000 × 1,3³ = 2197; con 24 %, 1000 × 1,24³ = 1906,62 no llega
+  const cumplen = inv.map(x => todos.filter(v => ok(x, v)).map(v => `${v.caso} ${v.r} ${v.n}`));
+  assert.deepEqual(cumplen, [['contraste 30 2'], ['caja 12 3', 'caja 18 2'], ['seguido 24 2'], ['prestamo 18 3'], ['prestamo 30 3']]);
+  // Al abrir (12 %, 2 periodos) y al pasar por los cuatro casos sin mover nada más, ninguno está logrado.
+  for (const caso of CASOS) inv.forEach((x, k) => assert.ok(!ok(x, { caso, r: 12, n: 2, t: 0 }), `el reto ${k + 1} se cumple al abrir «${caso}»`));
+  // Con lo que deja cualquier otro reto, tocar un caso no cumple ninguno más.
+  inv.forEach((a, j) => todos.filter(v => ok(a, v)).forEach(v => CASOS.forEach(caso => inv.forEach((b, k) => {
+    if (k !== j) assert.ok(!ok(b, Object.assign({}, v, { caso })), `el reto ${k + 1} se cumple solo al tocar «${caso}» después del reto ${j + 1} (${v.r} %, ${v.n})`);
+  }))));
+});

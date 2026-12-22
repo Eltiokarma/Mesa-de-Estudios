@@ -217,3 +217,40 @@ test('«Ahora tú» numérico (600 semillas): en cada tipo, la correcta no es la
     for (const [t, k] of Object.entries(cuenta)) if (k.n >= 50) { assert.ok(k.min / k.n <= 0.4, `${i.id} tipo ${t}: la menor ${k.min} de ${k.n}`); assert.ok(k.max / k.n <= 0.4, `${i.id} tipo ${t}: la mayor ${k.max} de ${k.n}`); }
   }
 });
+
+// ---------- Mesa 3D «Gráficos con volumen»: cuándo se cumple cada reto y qué dice la lectura ----------
+test('laboratorio: los retos de «Gráficos con volumen» se cumplen solo con lo que piden', () => {
+  const mesa = def.laboratorio.find(m => m.id === 'graficos-3d'), [pilas, torta, cajas, tabla, guarda] = mesa.invitaciones.map(i => i.logrado);
+  const casos = ['pilas', 'torta', 'cajas', 'tabla'], lugares = ['cerca', 'medio', 'lejos'], todos = [];
+  for (const caso of casos) for (let u = 1; u <= 8; u++) for (const p of lugares) todos.push({ caso, u, p });
+  const cumplen = f => todos.filter(v => f(v, [])).map(v => `${v.caso} ${v.u} ${v.p}`);
+  assert.deepEqual(cumplen(pilas), ['pilas 3 lejos']);                                  // A tiene 3 kg
+  assert.deepEqual(cumplen(torta), ['torta 6 cerca']);                                  // fresa: 6 alumnos
+  assert.deepEqual(cumplen(cajas), ['cajas 8 cerca', 'cajas 8 medio', 'cajas 8 lejos']); // 2 × 4 = 8
+  // Mañana 4 + u + 3 y tarde 5 + 4 + 3 = 12: iguales solo con u = 5. El `bien` escribe esas dos sumas.
+  assert.deepEqual(cumplen(tabla), ['tabla 5 cerca', 'tabla 5 medio', 'tabla 5 lejos']);
+  assert.match(mesa.invitaciones[3].bien, /12: la mañana 4 \+ 5 \+ 3 y la tarde 5 \+ 4 \+ 3/);
+  // Ningún reto de un gráfico se cumple en otro gráfico con el mismo dato y lugar (no se hereda al cambiar de gráfico).
+  for (const f of [pilas, torta, cajas, tabla]) for (const v of todos.filter(v => f(v, []))) for (const caso of casos) if (caso !== v.caso)
+    for (const g of [pilas, torta, cajas, tabla]) assert.ok(!g(Object.assign({}, v, { caso }), []), `${v.caso} ${v.u} ${v.p} → ${caso}`);
+  // El de guardar pide los dos guardados (cerca y lejos, mismo gráfico y mismo dato) y estar en uno de ellos.
+  const c = { caso: 'torta', u: 4, p: 'cerca' }, l = { caso: 'torta', u: 4, p: 'lejos' };
+  assert.ok(!cumplen(guarda).length);
+  assert.ok(!guarda(l, [c]));                                             // uno guardado y el otro solo en pantalla
+  assert.ok(guarda(l, [c, l])); assert.ok(guarda(c, [l, c]));
+  assert.ok(!guarda({ caso: 'torta', u: 4, p: 'medio' }, [c, l]));
+  assert.ok(!guarda({ caso: 'torta', u: 5, p: 'lejos' }, [c, l]));         // otro dato
+  assert.ok(!guarda({ caso: 'pilas', u: 4, p: 'lejos' }, [c, l]));         // otro gráfico
+  assert.ok(!guarda(l, [c, { caso: 'pilas', u: 4, p: 'lejos' }]));
+});
+test('laboratorio: la lectura de las cajas dice el dato y el volumen, en fracción por debajo del dato de antes', () => {
+  const mesa = def.laboratorio.find(m => m.id === 'graficos-3d');
+  const lee = u => mesa.lectura({ caso: 'cajas', u, p: 'medio' }).map(x => (typeof x === 'string' ? x : x.t)).join('');
+  assert.equal(lee(8), 'Dato: 2 veces el de antes. Volumen: 8 veces');        // 2³ = 8
+  assert.equal(lee(4), 'Dato: 1 vez el de antes. Volumen: 1 vez');
+  assert.equal(lee(6), 'Dato: 1,5 veces el de antes. Volumen: unas 3,38 veces');   // 1,5³ = 3,375
+  assert.equal(lee(1), 'Dato: 1/4 del de antes. Volumen: 1/64 del de antes');             // (1/4)³
+  assert.equal(lee(3), 'Dato: 3/4 del de antes. Volumen: 27/64 del de antes');            // 3³ = 27, 4³ = 64
+  // El volumen no lleva el color del dato.
+  assert.equal(mesa.lectura({ caso: 'cajas', u: 8, p: 'medio' }).filter(x => x && x.v === 'c-o').length, 1);
+});

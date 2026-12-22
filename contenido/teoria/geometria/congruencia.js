@@ -56,11 +56,11 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/kit/piezas/geo-figura.js'), require('../../../nucleo/kit/piezas/geo-objeto.js'))
-    : fabrica(root.Kit, root.Kit.piezas['geo-figura'], root.Kit.piezas['geo-objeto']);
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/kit/piezas/geo-figura.js'), require('../../../nucleo/kit/piezas/geo-objeto.js'), require('../../../nucleo/congruencia3d.js'), require('../../../nucleo/kit/piezas/geo-congruencia-3d.js'))
+    : fabrica(root.Kit, root.Kit.piezas['geo-figura'], root.Kit.piezas['geo-objeto'], root.Congruencia3D);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, G, PO) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, G, PO, C3) {
   'use strict';
   const U = G.util;
   const f = (n, d = 1) => Kit.formatear(n, d);
@@ -3722,21 +3722,42 @@
         logrado: (v, gs) => gs.some(c => medianaCM(c) < 5 - 1e-9) && gs.some(c => medianaCM(c) > 5 + 1e-9) && gs.some(c => c.cx === v.cx && c.cy === v.cy), bien: 'CM menor: ángulo obtuso; CM mayor: agudo. Solo con 90°, la mitad.' },
     ],
   };
-  // Mesa 6 (idea 6): las escuadras, con la de 45° también.
+  // Mesa 6 (idea 2; sus tres primeros retos son de la idea 6), en 3D desde la Mesa 8 (22 dic): conserva el id, el control `tipo` con sus tres valores, el tamaño
+  // k y los tres primeros retos de «Las escuadras que crecen», en su posición (los logros se guardan por posición). Cada
+  // triángulo es ahora una pieza que debe entrar en el hueco de su gemela reflejada (nucleo/congruencia3d.js). La regla:
+  // las de lados distintos calzan solo volteadas; el retazo de 45°, también girado.
+  const pz = v => C3.pieza(v.tipo, v.giro || 0, v.volteo || 0);
+  const COMO = {
+    '37-53': ['calza, con dos caras iguales', 'calza, con dos caras iguales'],
+    '30-60': ['calza, con el esmalte arriba', 'calza, con el esmalte abajo'],
+    techo: ['calza, con la pintura afuera', 'calza, con la pintura adentro'],
+    '45-45': ['calza, con el estampado arriba', 'calza, con el estampado abajo'],
+  };
+  const estadoPieza = v => { const q = pz(v); return q.calza ? COMO[v.tipo][q.cara === 'arriba' ? 0 : 1] : q.plana ? 'todavía no calza' : 'está a medio voltear'; };
+  const mesmo = (a, b) => ['tipo', 'k', 'giro', 'volteo'].every(x => a[x] === b[x]);
   const mesaEscuadras = {
-    id: 'escuadras', titulo: 'Las escuadras que crecen', pieza: GO,
-    consigna: 'Elige una de las tres escuadras y cambia su tamaño k. Mira sus bordes.',
+    id: 'escuadras', titulo: 'La pieza que debe calzar', pieza: 'geo-congruencia-3d',
+    consigna: 'Gira y voltea la pieza suelta hasta que entre en el hueco. Cada cuadradito del fondo mide 1 cm.',
     controles: [
-      { id: 'tipo', etiqueta: 'Escuadra', opciones: [{ valor: '45-45', texto: '45° y 45°' }, { valor: '30-60', texto: '30° y 60°' }, { valor: '37-53', texto: '37° y 53°' }], inicio: '45-45' },
-      { id: 'k', etiqueta: 'Tamaño k', min: 1, max: 6, paso: 1, inicio: 1, unidad: '', decimales: 0 },
+      { id: 'tipo', etiqueta: 'Pieza', opciones: [{ valor: '37-53', texto: 'Vidrio' }, { valor: '30-60', texto: 'Mosaico' }, { valor: 'techo', texto: 'Techo' }, { valor: '45-45', texto: 'Tela' }], inicio: '37-53' },
+      { id: 'giro', etiqueta: 'Giro, sin levantarla', min: 0, max: 330, paso: 30, inicio: 90, unidad: '°', decimales: 0 },
+      { id: 'volteo', etiqueta: 'Volteo', min: 0, max: 180, paso: 30, inicio: 0, unidad: '°', decimales: 0 },
+      { id: 'k', etiqueta: 'Tamaño k', min: 1, max: 6, paso: 1, inicio: 2, unidad: '', decimales: 0 },
     ],
-    dibujo: v => ({ datos: figJ6(v), estado: {} }),
-    lectura: v => notables.juega.lectura(v),
+    dibujo: v => ({ datos: C3.escena(v), estado: {} }),
+    // La tela da su borde largo en decimal, como el rótulo: escrito k√2 sería la regla que pide la Predice de la idea 6.
+    lectura: v => { const b = bordes(v.tipo === 'techo' ? '37-53' : v.tipo, v.k).map(x => x.replace(' cm', '')); if (v.tipo === '45-45') b[2] = `≈\u00a0${f(C3.lados(v.tipo, v.k)[2], 1)}`; return [dO(b[0]), ', ', dI(b[1]), ` y ${b[2]}\u00a0cm: ${estadoPieza(v)}`]; },
     invitaciones: [
-      { texto: 'Arma una escuadra de 45° con el borde largo de unos 7,1 cm.', logrado: v => v.tipo === '45-45' && v.k === 5, bien: '5√2 cm, unos 7,1 cm: los bordes cortos miden 5 cm.' },
-      { texto: 'Haz que un borde corto mida 9 cm.', logrado: v => v.tipo === '37-53' && v.k === 3, bien: 'Solo la de 37° y 53° lo logra aquí: 3k = 9 con k = 3.' },
-      { texto: 'Guarda dos escuadras distintas con el mismo borde largo de 10 cm.',
-        logrado: (v, gs) => gs.some(c => c.tipo === '30-60' && c.k === 5) && gs.some(c => c.tipo === '37-53' && c.k === 2) && gs.some(c => c.tipo === v.tipo && c.k === v.k), bien: 'Mismo borde largo, otros bordes cortos: los ángulos mandan.' },
+      // El reto 1 no usa los números de la Predice de la idea 6 (borde largo de 10 cm, bordes cortos de 5√2 cm): 6 × 1,4142 = 8,49.
+      { texto: 'Arma una pieza de tela, la de 45°, con el borde largo de unos 8,5 cm.', logrado: v => v.tipo === '45-45' && v.k === 6, bien: 'El borde largo mide unos 8,5 cm cuando los bordes cortos miden 6 cm.' },
+      { texto: 'Haz que un borde corto del vidrio o del techo mida 9 cm.', logrado: v => C3.lados(v.tipo, v.k).slice(0, 2).some(x => Math.abs(x - 9) < 1e-9), bien: 'Lo logran el vidrio y el techo, de 37° y 53°: 3k = 9 con k = 3.' },
+      { texto: 'Guarda dos piezas de distinta forma con el mismo borde largo de 10 cm.', testigo: [{ tipo: '37-53', giro: 90, volteo: 0, k: 2 }, { tipo: '30-60', giro: 90, volteo: 0, k: 5 }],
+        logrado: (v, gs) => gs.some(c => c.tipo === '30-60' && c.k === 5) && gs.some(c => (c.tipo === '37-53' || c.tipo === 'techo') && c.k === 2) && gs.some(c => c.tipo === v.tipo && c.k === v.k), bien: 'Mismo borde largo, otros bordes cortos: los ángulos mandan.' },
+      { texto: 'Haz que el vidrio, el mosaico o la pieza del techo entre en su hueco.', logrado: v => v.tipo !== '45-45' && pz(v).calza, bien: 'Entró volteada. Sin sacarla del plano, ningún giro la hace calzar.' },
+      { texto: 'Pon la tela en su hueco con el estampado hacia arriba.', logrado: v => v.tipo === '45-45' && pz(v).calza && pz(v).cara === 'arriba', bien: 'Tiene dos bordes iguales: por eso le basta con girar.' },
+      { texto: 'Guarda la misma pieza dos veces, con el mismo giro: una calza y la otra no.', testigo: [{ tipo: '37-53', giro: 0, volteo: 0, k: 2 }, { tipo: '37-53', giro: 0, volteo: 180, k: 2 }],
+        logrado: (v, gs) => gs.some(c => mesmo(c, v)) && gs.some(a => pz(a).calza && gs.some(b => a.tipo === b.tipo && a.k === b.k && a.giro === b.giro && b.volteo !== undefined && pz(b).plana && !pz(b).calza)),
+        bien: 'Mismo giro y mismas medidas: lo que cambió es la cara que miras.' },
     ],
   };
 
@@ -3746,7 +3767,7 @@
     // Pasó el lector en frío y el auditor (19 nov): calidad 2, y el validador común lo exige.
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/congruencia3d.js', '/nucleo/kit/piezas/geo-congruencia-3d.js'],
     historia: {
       texto: 'La proposición I.4 de los Elementos justifica el criterio lado, ángulo, lado superponiendo un triángulo sobre otro. Los comentarios modernos señalan que el texto no había declarado axiomas para ese movimiento. La pregunta sigue viva: qué datos garantizan una única forma y por qué el movimiento conserva lo necesario.',
       pregunta: '¿Qué datos bastan para que no haya dos triángulos distintos?',
@@ -3833,14 +3854,15 @@
         ejemplos: ['«Por dos puntos pasa una sola recta» es un axioma de Euclides.', 'Los axiomas no se demuestran: se aceptan.', 'De pocos axiomas sale toda la geometría del colegio.'] },
     ],
     // (Tope de 5 mesas: la de los banderines queda fuera; la idea 2 ya gira y voltea el banderín en su juego.)
-    laboratorio: [mesaLLA, mesaPozo, mesaBase, mesaSemi, mesaEscuadras],
-    // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea).
+    laboratorio: [mesaEscuadras, mesaLLA, mesaPozo, mesaBase, mesaSemi],
+    // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). La idea 6 queda
+    // sin mesa propia a propósito: así el laboratorio muestra su juego, la escuadra que crece con k.
     laboratorioIdeas: {
+      escuadras: ['partes-correspondientes'],
       'compas-lla': ['criterios'],
       pozo: ['mediatriz-bisectriz'],
       'base-libre': ['base-media'],
       'c-libre': ['mediana-hipotenusa'],
-      escuadras: ['notables'],
     },
     ideas: [criterios, correspondientes, lugares, baseMedia, medianaHip, notables],
   };

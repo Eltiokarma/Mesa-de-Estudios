@@ -52,11 +52,11 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/kit/piezas/geo-figura.js'), require('../../../nucleo/kit/piezas/geo-objeto.js'))
-    : fabrica(root.Kit, root.Kit.piezas['geo-figura'], root.Kit.piezas['geo-objeto']);
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/kit/piezas/geo-figura.js'), require('../../../nucleo/kit/piezas/geo-objeto.js'), require('../../../nucleo/angulos3d.js'))
+    : fabrica(root.Kit, root.Kit.piezas['geo-figura'], root.Kit.piezas['geo-objeto'], root.Angulos3D);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, G, PO) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, G, PO, A3) {
   'use strict';
   const U = G.util;
   const f = (n, d = 1) => Kit.formatear(n, d);
@@ -2731,6 +2731,57 @@
   };
 
   // ---------- Laboratorio: juego libre, sin preguntas ----------
+  // Mesa 3D (Mesa 8, 22 dic 2026; docs/3d.md): un ángulo que gira delante de una pared y la sombra que deja en ella. Los
+  // números de la lectura, de los rótulos y de los retos salen de nucleo/angulos3d.js. Colores de la unidad: el ángulo dado
+  // en carmín, el de su sombra en turquesa; el quiebre de la cinta, en naranja. Regla 3: la mesa no compara tamaños (idea
+  // 3) ni traza bisectrices (idea 4); en los letreros, el giro saca a uno del plano del otro, y por eso no contesta la
+  // predicción de la idea 5, donde el riel gira sin salir del piso.
+  const e3 = v => A3.escena(v), igual3 = (p, q) => ['caso', 'a', 'g'].every(c => p[c] === q[c]);
+  const mesaSombra = {
+    id: 'angulo-y-sombra', titulo: 'El ángulo y su sombra', pieza: 'geo-angulo-3d',
+    consigna: 'La luz va de frente a la pared. Cambia el giro y mueve la figura para ver el ángulo de frente.',
+    controles: [
+      { id: 'caso', etiqueta: 'Objeto', opciones: [{ valor: 'laptop', texto: 'Laptop' }, { valor: 'grua', texto: 'Grúa' }, { valor: 'letreros', texto: 'Letreros' }, { valor: 'mampara', texto: 'Mampara' }], inicio: 'laptop' },
+      { id: 'a', etiqueta: 'Ángulo', min: A3.A_MIN, max: A3.A_MAX, paso: 5, inicio: 120, unidad: '°', decimales: 0, color: 'c-h' },
+      { id: 'g', etiqueta: 'Giro o doblez', min: 0, max: A3.G_MAX, paso: 15, inicio: 60, unidad: '°', decimales: 0 },
+    ],
+    dibujo: v => ({ datos: e3(v), estado: {} }),
+    lectura: v => {
+      const r = e3(v), real = A3.grados(r.real), h = { v: 'c-h', t: real }, i = { v: 'c-i', t: A3.grados(r.sombra) };
+      if (v.caso === 'letreros') return ['Poste: ', h, ' y ', h, '. Sombra: ', { v: 'c-i', t: A3.grados(v.a) }, ' y ', i, r.paralelos ? '. Son paralelos.' : '. No son paralelos.'];
+      if (v.caso === 'mampara') return [r.real > 180 - 1e-6 ? 'Cinta recta: ' : 'Quiebre de la cinta: ', dO(real), '. En la sombra: ', i, '.'];
+      return [v.caso === 'laptop' ? 'Ángulo de la laptop: ' : 'Ángulo de la grúa: ', h, '. En la sombra: ', i, '.'];
+    },
+    invitaciones: [
+      { texto: 'Con la laptop abierta 60° o menos, logra una sombra de más de 75°.',
+        logrado: v => v.caso === 'laptop' && v.a <= 60 && e3(v).sombra > 75,
+        bien: 'La laptop sigue igual de cerrada. Mírala de frente y lee el ángulo en su transportador.',
+        pista: 'Elige la laptop, pon 60° y cambia solo el giro.' },
+      // El giro de 30° no es el de inicio (60°) ni el que dejan los retos 1 (75°) y 5 (45°): así no se cumple solo al
+      // llegar a la grúa con el ángulo de otro reto.
+      { texto: 'Gira la grúa 30° y busca el ángulo que mide lo mismo en su sombra.',
+        logrado: v => v.caso === 'grua' && v.g === 30 && Math.abs(e3(v).sombra - v.a) < 1e-6,
+        bien: 'Con la torre vertical y el brazo horizontal, la sombra marca 90° con cualquier giro.',
+        pista: 'Deja el giro en 30° y cambia el ángulo hasta que los dos números coincidan.' },
+      // Vale con cualquier ángulo menos 90° (ahí las dos sombras marcan 90°): no obliga a bajar el brazo de la grúa.
+      { texto: 'Guarda la laptop y la grúa con igual giro e igual ángulo, distinto de 90°.',
+        testigo: [{ caso: 'laptop', a: 120, g: 60 }, { caso: 'grua', a: 120, g: 60 }],
+        logrado: (v, gs) => v.g > 0 && v.a !== 90 && ['laptop', 'grua'].includes(v.caso) && ['laptop', 'grua'].every(c => gs.some(q => igual3(q, Object.assign({}, v, { caso: c })))),
+        bien: 'El ángulo es el mismo, pero una sombra sale más abierta y la otra, más cerrada.',
+        pista: 'Guarda la laptop con algún giro, cambia solo el objeto y vuelve a guardar.' },
+      { texto: 'Guarda los letreros dos veces con el mismo ángulo: una vez paralelos y otra no.',
+        testigo: [{ caso: 'letreros', a: 70, g: 0 }, { caso: 'letreros', a: 70, g: 60 }],
+        logrado: (v, gs) => v.caso === 'letreros' && gs.some(q => igual3(q, v)) && gs.some(q => q.caso === 'letreros' && q.a === v.a && e3(q).paralelos !== e3(v).paralelos),
+        bien: 'Con el poste miden lo mismo, pero ya no están en un mismo plano.',
+        pista: 'Cambia solo el giro entre un caso y el otro.' },
+      // 135° sale con la cinta a 90° y un doblez de 45°, que no es el giro de inicio ni el de otro reto (con 120° se
+      // cumplía solo al llegar de la grúa con 90° y 60°).
+      { texto: 'Dobla la mampara hasta un quiebre de 135° que en la sombra parezca una línea recta.',
+        logrado: v => { const r = e3(v); return v.caso === 'mampara' && Math.abs(r.real - 135) < 1e-6 && Math.abs(r.sombra - 180) < 1e-6; },
+        bien: 'La sombra no muestra el doblez: la cinta se dobla hacia la luz.',
+        pista: 'Busca primero el ángulo que da una sombra de 180° y después cambia el doblez.' },
+    ],
+  };
   // Mesa 1, más rica que la idea 5: además de inclinar la calle, se gira el riel de arriba. Deja probar lo que la idea
   // reserva para la predicción: qué pasa con los correspondientes y los conjugados cuando los rieles no son paralelos.
   // Colores: el ángulo de abajo (θ) en carmín; el de arriba, en carmín solo si mide lo mismo; el conjugado, turquesa.
@@ -2838,7 +2889,7 @@
     version: '0.4.0',
     estado: 'completa',
     calidad: 2,
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/angulos3d.js', '/nucleo/kit/piezas/geo-angulo-3d.js'],
     historia: {
       texto: 'Los Elementos de Euclides separan el objeto ideal de su dibujo: el punto no tiene tamaño y una marca de tinta solo lo representa. Una regla sirve para explorar una figura, pero su precisión no prueba una igualdad para todos los casos. Esta unidad hereda esa separación entre dibujar, medir y justificar.',
       pregunta: '¿Basta que dos líneas parezcan paralelas?',
@@ -2946,11 +2997,12 @@
         simple: 'Una línea de ayuda que trazas tú para ver la relación.',
         ejemplos: ['La paralela por V que parte el quiebre en dos.', 'Las paralelas por M y N en el serrucho.', 'Una raya punteada que no estaba en el problema.'] },
     ],
-    // Laboratorio: la secante con el riel que gira y B libre en el plano son más ricas que sus ideas; la tercera mesa es
+    // Laboratorio: primero, el ángulo que gira en 3D y su sombra; la secante con el riel que gira y B libre en el plano son más ricas que sus ideas; la tercera mesa es
     // el quiebre con sus dos manijas.
-    laboratorio: [mesaSecante, mesaPunto, mesaQuiebre],
+    laboratorio: [mesaSombra, mesaSecante, mesaPunto, mesaQuiebre],
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea).
     laboratorioIdeas: {
+      'angulo-y-sombra': ['abertura', 'paralelas'],
       'secante-y-giro': ['paralelas'],
       'punto-libre': ['suma-de-segmentos'],
       'quiebre': ['quiebre'],
