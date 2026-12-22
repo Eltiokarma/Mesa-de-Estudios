@@ -2800,7 +2800,7 @@
       if (r.caso === 'techo') return ['h² = ', dO(f(v.m)), ' · ', dI(f(v.n)), ` = ${f(p)}: h${ig(r.h)}${m_(r.h)}`];
       if (r.caso === 'cuarto') return ['d² = ', dO(f(v.m * v.m)), ' + ', dI(f(v.n * v.n)), ` + 9 = ${f(r.d * r.d)}: d${ig(r.d)}${m_(r.d)}`];
       if (r.caso === 'faro') return ['PT² = ', dO(f(v.m)), ' · ', dI(f(r.PB)), ` = ${f(v.m * r.PB)}: PT${ig(r.PT)}${m_(r.PT)}`];
-      return ['PC · PD = ', dO(f(v.m)), ' · ', dI(f(v.n)), ` = ${f(p)}`];
+      return ['PC · PD = PA · PB = ', dO(f(v.m)), ' · ', dI(f(v.n)), ` = ${f(p)}`];
     },
     // Retos comprobados con el motor. Con 1 a 8 m: 6 y 8 dan 10; 2 · 8 = 4 · 4 = 16; 4 + 36 + 9 = 49; 2 · (2 + 6) = 16.
     invitaciones: [
