@@ -4318,7 +4318,9 @@
        "/nucleo/kit/piezas/arit-tabla.js",
        "/nucleo/kit/piezas/arit-tiras.js",
        "/plantillas/numeracion/motor.js",
-       "/nucleo/kit/piezas/ari-cubitos-3d.js"
+       "/nucleo/kit/piezas/ari-cubitos-3d.js",
+       "/nucleo/numeracion3d.js",
+       "/nucleo/kit/piezas/ari-numeracion-3d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -4328,7 +4330,7 @@
        "base-desconocida": "La base que no se ve",
        "conteo-cifras": "Contar cifras por bloques"
       },
-      "terminos": 33
+      "terminos": 34
      },
      "apertura": "/contenido/aperturas/aritmetica/numeracion.js"
     },
