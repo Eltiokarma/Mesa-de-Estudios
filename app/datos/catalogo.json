@@ -4869,7 +4869,8 @@
       },
       "terminos": 51
      },
-     "apertura": "/contenido/aperturas/geometria/segmentos-y-angulos.js"
+     "apertura": "/contenido/aperturas/geometria/segmentos-y-angulos.js",
+     "camino": "/contenido/camino/geometria/segmentos-y-angulos.js"
     },
     {
      "id": "geometria.triangulos",
@@ -4922,7 +4923,8 @@
       },
       "terminos": 72
      },
-     "apertura": "/contenido/aperturas/geometria/triangulos.js"
+     "apertura": "/contenido/aperturas/geometria/triangulos.js",
+     "camino": "/contenido/camino/geometria/triangulos.js"
     },
     {
      "id": "geometria.congruencia",
@@ -4974,7 +4976,8 @@
       },
       "terminos": 70
      },
-     "apertura": "/contenido/aperturas/geometria/congruencia.js"
+     "apertura": "/contenido/aperturas/geometria/congruencia.js",
+     "camino": "/contenido/camino/geometria/congruencia.js"
     },
     {
      "id": "geometria.poligonos-y-cuadrilateros",
@@ -5026,7 +5029,8 @@
       },
       "terminos": 73
      },
-     "apertura": "/contenido/aperturas/geometria/poligonos-y-cuadrilateros.js"
+     "apertura": "/contenido/aperturas/geometria/poligonos-y-cuadrilateros.js",
+     "camino": "/contenido/camino/geometria/poligonos-y-cuadrilateros.js"
     },
     {
      "id": "geometria.circunferencia",
@@ -5136,7 +5140,8 @@
       },
       "terminos": 69
      },
-     "apertura": "/contenido/aperturas/geometria/proporcionalidad-y-semejanza.js"
+     "apertura": "/contenido/aperturas/geometria/proporcionalidad-y-semejanza.js",
+     "camino": "/contenido/camino/geometria/proporcionalidad-y-semejanza.js"
     },
     {
      "id": "geometria.puntos-notables",
@@ -5190,7 +5195,8 @@
       },
       "terminos": 82
      },
-     "apertura": "/contenido/aperturas/geometria/puntos-notables.js"
+     "apertura": "/contenido/aperturas/geometria/puntos-notables.js",
+     "camino": "/contenido/camino/geometria/puntos-notables.js"
     },
     {
      "id": "geometria.relaciones-metricas",
@@ -5344,7 +5350,8 @@
        "simetria-plano": "Reflejo en un plano"
       },
       "terminos": 63
-     }
+     },
+     "camino": "/contenido/camino/geometria/simetria.js"
     },
     {
      "id": "geometria.areas-poligonales",
@@ -5449,7 +5456,8 @@
        "trapecio-circular-y-lunulas": "Regiones con varias piezas"
       },
       "terminos": 58
-     }
+     },
+     "camino": "/contenido/camino/geometria/longitud-y-areas-circulares.js"
     },
     {
      "id": "geometria.geometria-del-espacio",
@@ -5716,7 +5724,8 @@
        "elipse": "La suma que no cambia"
       },
       "terminos": 37
-     }
+     },
+     "camino": "/contenido/camino/geometria/geometria-analitica.js"
     },
     {
      "id": "geometria.razonamiento-con-figuras",
@@ -5763,7 +5772,8 @@
        "cubos-ocultos": "Los cubitos que no se ven"
       },
       "terminos": 41
-     }
+     },
+     "camino": "/contenido/camino/geometria/razonamiento-con-figuras.js"
     }
    ]
   },
@@ -5965,7 +5975,8 @@
       },
       "terminos": 48
      },
-     "apertura": "/contenido/aperturas/trigonometria/razones-trigonometricas-agudas.js"
+     "apertura": "/contenido/aperturas/trigonometria/razones-trigonometricas-agudas.js",
+     "camino": "/contenido/camino/trigonometria/razones-trigonometricas-agudas.js"
     },
     {
      "id": "trigonometria.triangulos-rectangulos",
@@ -6158,7 +6169,8 @@
       },
       "terminos": 56
      },
-     "apertura": "/contenido/aperturas/trigonometria/reduccion-al-primer-cuadrante.js"
+     "apertura": "/contenido/aperturas/trigonometria/reduccion-al-primer-cuadrante.js",
+     "camino": "/contenido/camino/trigonometria/reduccion-al-primer-cuadrante.js"
     },
     {
      "id": "trigonometria.circunferencia-trigonometrica",
@@ -6319,7 +6331,8 @@
        "una-sola-onda": "Dos aportes, una sola diagonal"
       },
       "terminos": 56
-     }
+     },
+     "camino": "/contenido/camino/trigonometria/arcos-compuestos.js"
     },
     {
      "id": "trigonometria.arcos-multiples",
@@ -6369,7 +6382,8 @@
        "angulo-triple": "El triple y su cubo"
       },
       "terminos": 50
-     }
+     },
+     "camino": "/contenido/camino/trigonometria/arcos-multiples.js"
     },
     {
      "id": "trigonometria.transformaciones-trigonometricas",
@@ -6418,7 +6432,8 @@
        "doblar-y-doblar": "Productos que se doblan"
       },
       "terminos": 63
-     }
+     },
+     "camino": "/contenido/camino/trigonometria/transformaciones-trigonometricas.js"
     },
     {
      "id": "trigonometria.funciones-trigonometricas",
@@ -6526,7 +6541,8 @@
        "componer": "Componer sin cancelar a ciegas"
       },
       "terminos": 67
-     }
+     },
+     "camino": "/contenido/camino/trigonometria/funciones-trigonometricas-inversas.js"
     },
     {
      "id": "trigonometria.ecuaciones-trigonometricas",
@@ -6577,7 +6593,8 @@
        "factorizar": "Factorizar sin dividir"
       },
       "terminos": 47
-     }
+     },
+     "camino": "/contenido/camino/trigonometria/ecuaciones-trigonometricas.js"
     },
     {
      "id": "trigonometria.triangulos-oblicuangulos",

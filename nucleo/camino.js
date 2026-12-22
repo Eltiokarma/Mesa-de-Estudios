@@ -118,7 +118,7 @@
       } else if (e.poli) fondo.push(`<path class="cm-area ${clase}" d="M${e.poli.map(n => P(n).map(n1).join(' ')).join('L')}Z"/>`);
       else if (e.recto) {
         const [a, b, d] = e.recto.map(P), u = por(uni(resta(a, b)), 11), v = por(uni(resta(d, b)), 11), x = suma(b, u), y = suma(x, v), z = suma(b, v);
-        lineas.push(`<path class="cm-raya ${clase}" d="M${n1(x[0])} ${n1(x[1])}L${n1(y[0])} ${n1(y[1])}L${n1(z[0])} ${n1(z[1])}"/>`);
+        lineas.push(`<path class="cm-raya ${clase}" d="M${n1(x[0])} ${n1(x[1])}L${n1(y[0])} ${n1(y[1])}L${n1(z[0])} ${n1(z[1])}"/>`); tramos.push([x, y], [y, z]);
       } else if (e.ang) {
         const [a, b, d] = e.ang.map(P), u = uni(resta(a, b)), v = uni(resta(d, b)), g = angulo(a, b, d), corto = Math.min(dist(a, b), dist(d, b));
         const bis = g > 179 ? [-u[1], u[0]] : uni(suma(u, v)), giro = cruz(u, v) > 0 ? 1 : 0;
@@ -151,25 +151,39 @@
   // ---------- Casos ----------
   // Arma un caso de una familia con una semilla: opciones barajadas y figura encuadrada con todos sus trazos.
   function armar(fam, semilla) {
-    const rng = Azar.crear(`${fam.id}|${semilla}`), caso = fam.generar(rng);
-    caso.familia = fam.id; caso.pasos.forEach(p => { p.opciones = rng.barajar(p.opciones); });
-    if (caso.figura) {
+    const rng = Azar.crear(`${fam.id}|${semilla}`);
+    let primero = null;
+    // Si en alguna pantalla del caso dos rótulos se enciman, se prueba otra orientación y después otros números.
+    for (let i = 0; i < 6; i++) {
+      const caso = fam.generar(rng);
+      caso.familia = fam.id; caso.pasos.forEach(p => { p.opciones = rng.barajar(p.opciones); });
+      if (!caso.figura) return caso;
       const extra = caso.pasos.flatMap(p => [...p.opciones.flatMap(o => o.dibuja || []), ...((p.queda && p.queda.dibuja) || [])]);
-      caso.enc = encuadre(caso.figura, rng, extra);
+      for (let j = 0; j < 3; j++) { caso.enc = encuadre(caso.figura, rng, extra); if (!primero) primero = Object.assign({}, caso); if (!encimados(caso).length) return caso; }
     }
-    return caso;
+    return primero;
   }
+  const capasDe = (caso, hechos, prueba) => [{ clase: '', dibujo: caso.figura.dibujo }, ...caso.pasos.slice(0, hechos).filter(p => p.queda && p.queda.dibuja).map(p => ({ clase: 'nuevo', dibujo: p.queda.dibuja })),
+    ...(prueba && prueba.dibuja ? [{ clase: 'prueba', dibujo: prueba.dibuja }] : [])];
+  // Pantallas del caso con rótulos encimados o fuera del marco: la figura limpia, cada paso resuelto y cada trazo a prueba.
+  function encimados(caso) {
+    const malas = [], ver = (hechos, prueba, donde) => { const x = dibujar(caso.figura, caso.enc, capasDe(caso, hechos, prueba)).choques; if (x.length) malas.push(`${x.join(', ')} en ${donde}`); };
+    ver(0, null, 'la figura');
+    caso.pasos.forEach((p, k) => { p.opciones.forEach(o => { if (o.dibuja) ver(k, o, `el paso ${k + 1}, opción «${o.texto || ''}»`); }); if (p.queda && p.queda.dibuja) ver(k + 1, null, `el paso ${k + 1} resuelto`); });
+    return malas;
+  }
+  // Una expresión, sin que el renglón se parta entre la razón y su ángulo («cos» | «60°»).
+  const expr = ec => Ecuacion.html(ec).replace(/\b(sen|cos|tan|cot|sec|csc|log|ln|arcsen|arccos|arctan) (?=\S)/g, '$1\u00a0')
+    .replace(/((?:sen|cos|tan|cot|sec|csc)(?:<\/span>)?<sup[^>]*>[^<]*<\/sup>(?:<\/span>)?) (?=\S)/g, '$1\u00a0');
   // Lienzo del caso con `hechos` pasos resueltos y, si se da, una opción a prueba. → HTML
   function lienzo(caso, hechos = 0, prueba = null) {
     const quedas = caso.pasos.slice(0, hechos).map(p => p.queda || {});
     if (caso.figura) {
-      const capas = [{ clase: '', dibujo: caso.figura.dibujo }, ...quedas.filter(q => q.dibuja).map(q => ({ clase: 'nuevo', dibujo: q.dibuja }))];
-      if (prueba && prueba.dibuja) capas.push({ clase: 'prueba', dibujo: prueba.dibuja });
-      return dibujar(caso.figura, caso.enc, capas, `Figura del problema. ${caso.pide}`).svg;
+      return dibujar(caso.figura, caso.enc, capasDe(caso, hechos, prueba), `Figura del problema. ${caso.pide}`).svg;
     }
     const ec = quedas.reduce((e, q) => q.ec || e, caso.expresion);
-    const antes = ec === caso.expresion ? '' : `<div class="cm-antes">${Ecuacion.html(caso.expresion)}</div>`;
-    return `${antes}<div class="cm-expr"${prueba && prueba.marca ? ` data-marca="${esc(prueba.marca)}"` : ''}>${Ecuacion.html(ec)}</div>`;
+    const antes = ec === caso.expresion ? '' : `<div class="cm-antes">${expr(caso.expresion)}</div>`;
+    return `${antes}<div class="cm-expr"${prueba && prueba.marca ? ` data-marca="${esc(prueba.marca)}"` : ''}>${expr(ec)}</div>`;
   }
 
   // ---------- Avance de cada familia: est.camino[unidad][familia] ----------
@@ -329,10 +343,7 @@ const letras = caso.letras || letrasDe(ec);
         if (e.recto && Math.abs(angulo(...e.recto.map(x => ps[x])) - 90) > 0.6) mal(`${e.recto.join('')} lleva marca de ángulo recto y mide ${angulo(...e.recto.map(x => ps[x])).toFixed(1)}°`);
       }
       // Los rótulos tienen que caber sin encimarse, en la figura limpia, con cada opción a prueba y resuelta.
-      const base = [{ clase: '', dibujo: caso.figura.dibujo }];
-      const ver = (c, donde) => { const x = dibujar(caso.figura, caso.enc, c).choques; if (x.length) mal(`rótulos encimados (${x.join(', ')}) en ${donde}`); };
-      ver(base, 'la figura');
-      caso.pasos.forEach((p, i) => { ver([...base, ...capas.slice(1, i + 2).map(dibujo => ({ clase: 'nuevo', dibujo }))], `la figura tras el paso ${i + 1}`); });
+      encimados(caso).forEach(x => mal(`rótulos encimados: ${x}`));
     }
     return m;
   }
@@ -356,5 +367,5 @@ const letras = caso.letras || letrasDe(ec);
     return m;
   }
 
-  return { ANCHO, ALTO, SESION, RAPIDA, G, angulo, dibujar, encuadre, armar, lienzo, ficha, leer, anotar, dominada, sesion, evaluar, revisar, revisarCaso, TOPES };
+  return { ANCHO, ALTO, SESION, RAPIDA, G, angulo, dibujar, encuadre, armar, lienzo, expr, ficha, leer, anotar, dominada, sesion, evaluar, revisar, revisarCaso, TOPES };
 });

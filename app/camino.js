@@ -42,11 +42,11 @@ async function vista(ctx, arg) {
   // Un caso de la familia que no haya salido en esta sesión.
   const nuevoCaso = it => { let k; for (let n = 0; n < 12; n++) { k = K.armar(it.fam, `${est.alumno}-${est.caminoN}-${serie++}`); if (!claves.has(it.fam.id + k.clave)) break; } claves.add(it.fam.id + k.clave); return k; };
   const puntos = () => `<div class="ex-puntos" aria-hidden="true">${items.map((_, k) => `<span class="${k === i ? 'aqui' : ''}${k < i ? ' resp' : ''}"></span>`).join('')}</div>`;
-  const opcion = o => (o.ec ? `<span class="cm-op-ec">${Ec.html(o.ec)}</span>` : `<span>${esc(o.texto)}</span>`);
+  const opcion = o => (o.ec ? `<span class="cm-op-ec">${K.expr(o.ec)}</span>` : `<span>${esc(o.texto)}</span>`);
   const dicho = (p, o) => `<span class="cm-que">${esc(p.pregunta)}</span>${opcion(o)}`;
-  const regla = fam => (fam.regla ? `<p class="cm-regla">${Ec.html(fam.regla)}</p>` : '');
+  const regla = fam => (fam.regla ? `<p class="cm-regla">${K.expr(fam.regla)}</p>` : '');
   const senal = fam => `<div class="cm-senal"><p class="cm-senal-et">La señal</p><p>${esc(fam.senal)}</p>${regla(fam)}</div>`;
-  const cierre = k => `<p class="cm-cierre">${esc(k.cierre.texto)}</p>${k.cierre.ec ? `<p class="cm-cuenta">${Ec.html(k.cierre.ec)}</p>` : ''}`;
+  const cierre = k => `<p class="cm-cierre">${esc(k.cierre.texto)}</p>${k.cierre.ec ? `<p class="cm-cuenta">${K.expr(k.cierre.ec)}</p>` : ''}`;
 
   function seguir() { if (i >= items.length) return fin(); const it = items[i]; return it.mira ? mira(it) : caso(it); }
 
