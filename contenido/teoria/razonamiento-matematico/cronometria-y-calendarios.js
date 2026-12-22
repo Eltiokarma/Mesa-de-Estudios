@@ -1914,7 +1914,7 @@
     if (v.s === 'espejo') {
       const e = MR.agujas(MR.espejo(Math.round(v.t)).minutos), he = hora12(MR.espejo(Math.round(v.t)).minutos);
       return { escala: ESC2, relojes: [Object.assign(conArco(a), { x: -X2, manija: true, rotulo: 'el reloj' }), Object.assign(conArco(e), { x: X2, espejo: true, rotulo: 'en el espejo' })],
-        alt: `El reloj marca ${a.hora}; en su imagen en el espejo, el horario apunta a ${num(e.horario)}° y el minutero a ${num(e.minutero)}°, y se lee ${he}.` };
+        alt: `El reloj marca ${a.hora}; en su imagen en el espejo, el horario apunta a ${num(e.horario)}° y el minutero a ${num(e.minutero)}°: por su posición, parecen marcar las ${he}.` };
     }
     const m = marcado(v), b = MR.agujas(m.minutos), adel = v.s === 'adelanta', grados = 6 * m.A;
     const arco = { desde: adel ? a.minutero : b.minutero, abre: grados, papel: 'tenue', rot: `${adel ? '+' : '−'}${num(m.A)} min` };
@@ -1938,7 +1938,7 @@
     lectura: v => {
       const a = reloj(v.t), [h, m] = a.hora.split(':');
       if (v.s === 'reloj') return [I(h), ':', O(m), ' · ', I(`horario ${num(a.horario)}°`), ', ', O(`minutero ${num(a.minutero)}°`), ' · ', TH, ` = ${num(a.menor)}°`];
-      if (v.s === 'espejo') return ['el reloj marca ', I(h), ':', O(m), ` · en el espejo se lee ${hora12(MR.espejo(Math.round(v.t)).minutos)}`];
+      if (v.s === 'espejo') return ['el reloj marca ', I(h), ':', O(m), ` · en el espejo parece marcar ${hora12(MR.espejo(Math.round(v.t)).minutos)}`];
       const x = marcado(v);
       return [O(`real ${a.hora}`), ` · marca ${hora12(x.minutos)} · ${v.s === 'adelanta' ? 'adelanto' : 'atraso'} `, `A = ${num(x.A)} min`];
     },
@@ -1956,10 +1956,10 @@
         bien: 'Sus horas suman 12:00: una es la otra vista en un espejo.',
         pista: 'Guarda las 3:00 y busca otra hora con 90°.',
         testigo: [{ s: 'reloj', t: 180 }, { s: 'reloj', t: 540 }] },
-      { texto: 'Haz que en el espejo se lea las 4:00.',
+      { texto: 'Haz que en el espejo las agujas parezcan marcar las 4:00.',
         logrado: v => v.s === 'espejo' && MR.espejo(v.t).minutos === 240,
         bien: 'El reloj marca 8:00: la hora del reloj y la del espejo suman 12:00.',
-        pista: 'Mira el reloj del espejo y mueve el de la izquierda.' },
+        pista: 'Mira solo la posición de las agujas del espejo y mueve el reloj de la izquierda.' },
       { texto: 'Haz que el reloj que se adelanta vaya 20 minutos adelante.',
         logrado: v => v.s === 'adelanta' && Math.abs(marcado(v).A - 20) < 1e-9,
         bien: 'Pasaron 5 horas reales: 4 minutos por hora, 20 en total.',

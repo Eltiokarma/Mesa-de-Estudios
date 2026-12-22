@@ -95,9 +95,11 @@
   const enEsfera = (T, g, r, z) => new T.Vector3(r * Math.sin(rad(g)), r * Math.cos(rad(g)), z);
   // Rótulo del horario: junto a la aguja, del lado donde no está el arco (no tapa la aguja ni el rótulo de θ).
   const dondeH = (T, horario, a) => { const lado = a && Math.abs(a.desde - horario) < 0.5 ? -1 : 1;
-    return enEsfera(T, horario + lado * 38, 0.6, Z.horario + 0.05); };
+    return enEsfera(T, horario + lado * 38, 0.92, Z.horario + 0.05); };   // a 0,92: a 0,6 lo tapaba el rótulo de θ en el celular
   // El rótulo del arco va dentro; si el arco es angosto, al otro lado del centro, donde la esfera está libre.
-  const dondeArco = (T, a) => (a.abre >= 50 ? enEsfera(T, a.desde + a.abre / 2, 0.72, Z.sector) : enEsfera(T, a.desde + a.abre / 2 + 180, 0.5, Z.sector));
+  // El del adelanto o el atraso (arco tenue, relojes chicos) va arriba del reloj: dentro tapaba las agujas y los números.
+  const dondeArco = (T, a) => (a.papel === 'tenue' ? new T.Vector3(0, RE + 0.5, 0.1)
+    : a.abre >= 50 ? enEsfera(T, a.desde + a.abre / 2, 0.72, Z.sector) : enEsfera(T, a.desde + a.abre / 2 + 180, 0.6, Z.sector));
   function geoArco(T, a) {
     const abre = Math.max(a.abre, 0.2), segs = Math.max(4, Math.ceil(abre / 5));
     return { cara: new T.CircleGeometry(RS, segs, angTres(a.desde + abre), rad(abre)),
