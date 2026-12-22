@@ -708,7 +708,10 @@
       "archivo": "/contenido/teoria/fisica/oscilaciones.js",
       "requiere": [
        "/nucleo/kit/piezas/fis-mas.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/ejes.js",
+       "/plantillas/mas/motor.js",
+       "/nucleo/osciladores3d.js",
+       "/nucleo/kit/piezas/fis-oscilador-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -719,7 +722,7 @@
        "pendulo": "Péndulo simple",
        "energia-mas": "Energía en el MAS"
       },
-      "terminos": 61
+      "terminos": 63
      }
     },
     {
