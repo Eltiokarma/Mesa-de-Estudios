@@ -1851,7 +1851,7 @@
        "cambio-eo": "Electrones perdidos, electrones ganados",
        "ion-electron": "Ion-electrón: ácido y básico"
       },
-      "terminos": 53
+      "terminos": 54
      },
      "apertura": "/contenido/aperturas/quimica/reacciones-y-balance.js"
     },
@@ -1914,7 +1914,7 @@
        "pureza-rendimiento": "Pureza y rendimiento",
        "masa-equivalente": "Equivalente y masa equivalente"
       },
-      "terminos": 47
+      "terminos": 49
      }
     },
     {
@@ -1972,7 +1972,7 @@
        "graham": "El más liviano escapa primero",
        "gas-de-reaccion": "El gas de una reacción"
       },
-      "terminos": 41
+      "terminos": 42
      }
     },
     {
@@ -2524,7 +2524,9 @@
        "/nucleo/kit/piezas/recta.js",
        "/nucleo/kit/piezas/quim-cadena.js",
        "/nucleo/kit/piezas/quim-particulas.js",
-       "/nucleo/kit/piezas/quim-composicion.js"
+       "/nucleo/kit/piezas/quim-composicion.js",
+       "/nucleo/recursos3d.js",
+       "/nucleo/kit/piezas/quim-recursos-3d.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -2533,7 +2535,7 @@
        "combustion": "Con poco oxígeno sale CO",
        "mena-ley-metal": "La ley no es la pureza"
       },
-      "terminos": 37
+      "terminos": 43
      }
     },
     {
