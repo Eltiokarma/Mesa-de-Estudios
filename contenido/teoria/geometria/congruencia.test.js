@@ -26,8 +26,8 @@ test('las seis ideas de la propuesta, en orden; se conservan los id de antes, su
   assert.deepEqual(ctr('base-media'), ['ax', 'ay']);
   assert.deepEqual(ctr('mediana-hipotenusa'), ['fi']);
   assert.deepEqual(ctr('notables'), ['tipo', 'k']);
-  // Las tres mesas de antes conservan su id; dos nuevas (el pozo y las escuadras). Una por idea, salvo la idea 2.
-  assert.deepEqual(def.laboratorio.map(m => m.id), ['compas-lla', 'pozo', 'base-libre', 'c-libre', 'escuadras']);
+  // Las tres mesas de antes conservan su id; dos nuevas (el pozo y las escuadras). Las escuadras pasan a 3D y van primero (Mesa 8, 22 dic).
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['escuadras', 'compas-lla', 'pozo', 'base-libre', 'c-libre']);
   assert.ok(def.ideas.every(i => Teoria.palabras(i.titulo) <= 6));
   assert.equal(def.calidad, 2, 'cerrada el 19 nov tras el lector en frío y el auditor');
   const p = Teoria.problemas(def, { temas: TEMAS, semillas: SEMILLAS });
