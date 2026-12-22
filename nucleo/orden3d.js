@@ -68,7 +68,7 @@
     mesa: 'Una mesa redonda con cuatro sillas; todos miran al centro', calle: 'Una calle con las casas 1 y 3 en una acera y la 2 y la 4 en la otra' };
   const VISTA = { edificio: { giro: 28, inclinacion: 13 }, butacas: { giro: 156, inclinacion: 20 }, mesa: { giro: 18, inclinacion: 36 }, calle: { giro: 24, inclinacion: 34 } };
   const CENTRO = { edificio: [0, 1.9, 0], butacas: [0, 1.15, -0.2], mesa: [0, 0.95, 0], calle: [0, 1, 0] };
-  const DISTANCIA = { edificio: 10.5, butacas: 9, mesa: 9.2, calle: 10.5 };
+  const DISTANCIA = { edificio: 10.5, butacas: 9, mesa: 9.2, calle: 11.8 };
 
   function escena(val) {
     const caso = LUGARES[val.caso] ? val.caso : 'edificio', L = LUGARES[caso], sentados = {}, ocupado = {};

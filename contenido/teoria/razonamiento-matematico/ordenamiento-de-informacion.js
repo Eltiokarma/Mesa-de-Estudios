@@ -3009,14 +3009,16 @@
     lectura: v => {
       const r = o3(v);
       if (!r.completo) return [`${lista(r.espera)} ${r.espera.length > 1 ? 'esperan' : 'espera'}: ese puesto está ocupado`];
+      // En la mesa, los cuatro resultados son el mismo orden girado: no se cuentan como cuatro órdenes.
+      if (r.todas && r.caso === 'mesa') return ['Cumple todas las pistas. 1 orden, en 4 giros'];
       return r.todas ? ['Cumple todas las pistas. ', plural(r.posibles.length, 'orden posible', 'órdenes posibles')] : [`Cumple ${r.cumplidas} de ${r.estados.length} pistas`];
     },
     invitaciones: [
       { texto: 'En el edificio, cumple las tres pistas. Gíralo para ver el patio.', logrado: v => logra3(v, 'edificio'),
-        bien: 'Ana y Ciro van arriba. Ninguna pista dice quién de los dos da a la calle: hay dos órdenes.',
-        pista: 'Si Ana vive más arriba que Beto y solo hay dos pisos, ¿en cuál va cada uno?' },
+        bien: 'Ana y Ciro van arriba. No se sabe quién de los dos da a la calle.',
+        pista: 'Solo hay dos pisos. ¿En cuál tiene que vivir Ana para estar más arriba que Beto?' },
       { texto: 'En el cine, guarda dos órdenes distintos que cumplan todas las pistas.', logrado: (v, g) => dosOrdenes(g, 'butacas'),
-        bien: 'Lo seguro es lo que se repite en los dos: Ana en la 2 y Beto en la 3.',
+        bien: 'Lo seguro es lo que se repite: Ana en la 2 y Beto en la 3.',
         pista: 'Empieza por Dina: prueba un extremo, guarda y prueba el otro.',
         testigo: [{ caso: 'butacas', a: 2, b: 3, c: 1, d: 4 }, { caso: 'butacas', a: 2, b: 3, c: 4, d: 1 }] },
       { texto: 'En la mesa redonda, cumple las dos pistas y mira quién queda frente a Ana.', logrado: v => logra3(v, 'mesa'),

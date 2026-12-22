@@ -52,8 +52,8 @@
         if (y) s.push(caja([0, y + 0.3, z * 1.17], [2.3, 0.05, 0.05], 'baranda'));
       }
       s.push(cil([1.75, 0.45, 1.8], [0.07, 0.95], 'tronco'), bola([1.75, 1.2, 1.8], 0.45, 'hoja'));
-      for (const x of [-0.7, 1.9]) s.push(caja([x, 0.5, -2], [0.06, 1.1, 0.06], 'baranda'));
-      s.push(caja([0.6, 1, -2], [2.6, 0.02, 0.02], 'baranda'), caja([0.1, 0.77, -2], [0.45, 0.45, 0.02], 'ropaB'), caja([0.95, 0.72, -2], [0.6, 0.55, 0.02], 'plato'));
+      for (const x of [-2.2, -0.9]) s.push(caja([x, 0.5, -2], [0.06, 1.1, 0.06], 'baranda'));
+      s.push(caja([-1.55, 1, -2], [1.3, 0.02, 0.02], 'baranda'), caja([-1.85, 0.77, -2], [0.4, 0.45, 0.02], 'ropaB'), caja([-1.28, 0.72, -2], [0.5, 0.55, 0.02], 'plato'));
     } else if (caso === 'butacas') {
       s.push(caja([0, -0.05, -0.2], [5, 0.1, 3.4], 'alfombra'), caja([0, 0.06, 0.55], [4.4, 0.12, 1.1], 'maderaOsc'));
       for (const x of [-1.5, -0.5, 0.5, 1.5]) s.push(caja([x, 0.33, 0.42], [0.72, 0.2, 0.6], 'butaca'), caja([x, 0.7, 0.75], [0.72, 0.95, 0.14], 'butaca'));
@@ -120,7 +120,7 @@
   function separar(els, techo) {
     const cs = [];
     for (const el of els) {
-      if (el.style.display === 'none') continue;
+      if (el.style.display === 'none' || el.style.visibility === 'hidden') continue;
       const m = /translate\((-?[\d.]+)px, (-?[\d.]+)px\)/.exec(el.style.transform); if (!m) continue;
       cs.push({ el, x: +m[1], y: Math.max(+m[2], techo + el.offsetHeight / 2), w: el.offsetWidth, h: el.offsetHeight });
     }
@@ -141,7 +141,7 @@
       const V = p => new T.Vector3(...aEsc(d, p)), conLado = [];
       const osc = h.oscuro(), tono = m => (osc && ['piso', 'vereda', 'losa', 'pared', 'plato', 'pantalla'].includes(m) ? '#' + new T.Color(OBJ[m]).multiplyScalar(0.72).getHexString() : OBJ[m]);
       const geo = s => (s.g === 'caja' ? new T.BoxGeometry(...s.tam.map(x => x * K)) : s.g === 'bola' ? new T.SphereGeometry(s.tam[0] * K, 14, 10) : new T.CylinderGeometry(s.tam[0] * K, s.tam[0] * K, s.tam[1] * K, s.tam[0] > 0.5 ? 36 : 14));
-      for (const s of escenario(d.caso)) { const m = new T.Mesh(geo(s), h.material(tono(s.mat))); m.position.copy(V(s.en)); grupo.add(m); if (s.lado) conLado.push([m, s.lado]); }
+      for (const s of escenario(d.caso)) { const m = new T.Mesh(geo(s), h.material(tono(s.mat))); m.position.copy(V(s.en)); grupo.add(m); if (s.lado) { conLado.push([m, s.lado]); const rayo = m.raycast; m.raycast = function (...a) { if (this.visible) rayo.apply(this, a); }; } }   // lo escondido tampoco apaga rótulos
       const colAna = h.varCss('--c-o', VAR['c-o']), colDer = h.varCss('--c-i', VAR['c-i']);
       const personas = d.personas.map(q => {
         const g = new T.Group(), parte = (ge, c, x, y, z) => { const m = new T.Mesh(ge, h.material(c)); m.position.set(x * K, y * K, z * K); g.add(m); return m; };
@@ -167,10 +167,12 @@
       vigia.updateMatrixWorld = function (f) {
         const a = grupo.rotation.y, cx = -Math.sin(a), cz = Math.cos(a);
         for (const [m, l] of conLado) m.visible = l[0] * cx + l[1] * cz < 0.1;
+        // En el edificio, el rótulo de quien queda al otro lado se esconde: se lee al girar.
+        if (d.caso === 'edificio') rot.forEach((el, i) => { el.style.visibility = (i % 2 ? -cz : cz) > -0.15 ? '' : 'hidden'; });
         Promise.resolve().then(() => separar(els, lista.offsetHeight + 10));
         base.call(this, f);
       };
-      grupo.userData.vivos = { personas, rot, filas, todas: null, anim: null };
+      grupo.userData.vivos = { personas, rot, filas, vigia, todas: null, anim: null };
       SPEC.mover(T, grupo, d, e, h);
       return { tocables: personas.map(p => p.g), aria: alt(d) };
     },
@@ -192,13 +194,13 @@
           t.w.g.position.copy(V(t.w.en)); t.w.g.rotation.y = rad(t.w.giro);
           h.moverEtiqueta(t.w.el, V([t.w.en[0], t.w.en[1] + ALTO + 0.14, t.w.en[2]]));
         }
-        if (h.pedir) h.pedir();
       };
       const fin = () => { if (d.todas && q.todas === false && A && A.pulso) q.personas.forEach(p => A.pulso(p.g)); q.todas = !!d.todas; };
-      if (primera || !A || !h.pedir || tramos.every(t => t.L < 0.01)) { paso({ x: 1 }); fin(); }
-      else q.anim = A.transicion({ x: 0 }, { x: 1 }, A.DUR.largo, 'trasladar', paso, fin);
+      // El marco solo redibuja mientras algo late: un latido del vigía (vacío, no se ve) pide los cuadros del traslado.
+      if (primera || !A || h.ahorro || tramos.every(t => t.L < 0.01)) { paso({ x: 1 }); fin(); }
+      else { q.anim = A.transicion({ x: 0 }, { x: 1 }, A.DUR.medio - 60, 'trasladar', paso, fin); A.pulso(q.vigia); }
       d.puestos.forEach((p, i) => {
-        const el = q.rot[i]; h.moverEtiqueta(el, V([p.en[0], p.en[1] + (p.quien ? ALTO + 0.14 : 0.55), p.en[2]]), tarjeta(d, i));
+        const el = q.rot[i]; h.moverEtiqueta(el, d.caso === 'edificio' ? V([-0.72 * Math.sign(p.en[2]), p.en[1] + 0.75, 1.35 * Math.sign(p.en[2])]) : V([p.en[0], p.en[1] + (p.quien ? ALTO + 0.14 : 0.55), p.en[2]]), tarjeta(d, i));
         el.classList.toggle('var', p.quien === 'Ana'); el.classList.toggle('c-o', p.quien === 'Ana');
       });
       d.pistas.forEach((p, i) => { q.filas[i].textContent = `${MARCA(p.ok)} ${p.t}`; q.filas[i].style.opacity = p.ok === null ? 0.75 : 1; });
