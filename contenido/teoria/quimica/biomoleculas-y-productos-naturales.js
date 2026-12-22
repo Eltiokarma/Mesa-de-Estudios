@@ -858,7 +858,7 @@
   const pareja3 = (val, gs, x, y) => [x, y].includes(val.caso) && gs.some(g => g.caso === val.caso && g.n === val.n) && gs.some(g => g.caso === (val.caso === x ? y : x) && g.n === val.n);
   const mesaAlimentos = {
     id: 'alimento-3d', titulo: 'Del alimento a su molécula', pieza: 'quim-biomoleculas-3d',
-    consigna: 'Elige un alimento y gira una de sus moléculas. Se arma sola, en cámara lenta. Es una maqueta simplificada: no muestra todos los átomos, y la escala cambia en cada caso.',
+    consigna: 'Elige un alimento y gira una de sus moléculas. Son maquetas simplificadas, sin todos los átomos y cada una a su escala. Se arman solas.',
     controles: [
       { id: 'caso', etiqueta: 'Alimento', opciones: Object.keys(ALIM).map(k => ({ valor: k, texto: ALIM[k].boton })), inicio: 'almidon' },
       { id: 'n', etiqueta: 'n', color: 'c-i', min: 12, max: 20, paso: 2, inicio: 16, unidad: '', decimales: 0 },
