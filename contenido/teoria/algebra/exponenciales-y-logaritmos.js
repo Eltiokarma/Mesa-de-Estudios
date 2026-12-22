@@ -929,8 +929,8 @@
     dibujo: v => ({ datos: e3(v), estado: {} }),
     lectura: v => {
       const r = e3(v), n = { v: 'c-o', t: f(r.n) }, b = { v: 'c-d', t: f(r.b) }, sal = u => ({ v: 'c-i', t: f(r.y) + u });
-      if (r.caso === 'papel' || r.caso === 'tablero') return [{ sup: [b, n] }, ' = ', sal(''), r.caso === 'papel' ? ' capas' : ' granos', ', así que ', ...log(b, ' '), sal(''), ' = ', n];
-      return [`${r.inicial} · `, { sup: [b, n] }, ' = ', sal(r.caso === 'pelota' ? ' m' : ' °C'), r.caso === 'cafe' ? ' sobre el ambiente' : ' de altura'];
+      if (r.caso === 'papel' || r.caso === 'tablero') return [{ sup: [b, n] }, ' = ', sal(''), r.caso === 'papel' ? (r.y === 1 ? ' capa' : ' capas') : r.y === 1 ? ' grano' : ' granos', ', así que ', ...log(b, ' '), sal(''), ' = ', n];
+      return [`${r.inicial} · `, { sup: [b, n] }, Math.abs(r.y * 100 - Math.round(r.y * 100)) < 1e-9 ? ' = ' : ' ≈ ', sal(r.caso === 'pelota' ? ' m' : ' °C'), r.caso === 'cafe' ? ' sobre el ambiente' : ' de altura'];
     },
     invitaciones: [
       { texto: 'Dobla el papel hasta tener 64 capas. ¿Cuántos dobleces hicieron falta?',
