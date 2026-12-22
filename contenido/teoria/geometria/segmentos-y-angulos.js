@@ -2748,7 +2748,7 @@
     dibujo: v => ({ datos: e3(v), estado: {} }),
     lectura: v => {
       const r = e3(v), real = A3.grados(r.real), h = { v: 'c-h', t: real }, i = { v: 'c-i', t: A3.grados(r.sombra) };
-      if (v.caso === 'letreros') return ['Con el poste: ', h, ' y ', h, r.paralelos ? '. Los letreros son paralelos.' : '. Los letreros no son paralelos.'];
+      if (v.caso === 'letreros') return ['Poste: ', h, ' y ', h, '. Sombra: ', { v: 'c-i', t: A3.grados(v.a) }, ' y ', i, r.paralelos ? '. Son paralelos.' : '. No son paralelos.'];
       if (v.caso === 'mampara') return [r.real > 180 - 1e-6 ? 'Cinta recta: ' : 'Quiebre de la cinta: ', dO(real), '. En la sombra: ', i, '.'];
       return [v.caso === 'laptop' ? 'Ángulo de la laptop: ' : 'Ángulo de la grúa: ', h, '. En la sombra: ', i, '.'];
     },
@@ -2757,22 +2757,27 @@
         logrado: v => v.caso === 'laptop' && v.a <= 60 && e3(v).sombra > 75,
         bien: 'La laptop sigue igual de cerrada. Mírala de frente y lee el ángulo en su transportador.',
         pista: 'Elige la laptop, pon 60° y cambia solo el giro.' },
-      { texto: 'Gira la grúa sin que cambie la medida de su sombra. Busca con qué ángulo pasa.',
-        logrado: v => v.caso === 'grua' && v.g > 0 && Math.abs(e3(v).sombra - v.a) < 1e-6,
-        bien: 'Con la torre vertical y el brazo horizontal, la sombra siempre marca 90°.',
-        pista: 'Deja un giro fijo y cambia el ángulo hasta que los dos números coincidan.' },
-      { texto: 'Guarda la laptop y la grúa con el mismo ángulo agudo y el mismo giro.',
-        testigo: [{ caso: 'laptop', a: 50, g: 60 }, { caso: 'grua', a: 50, g: 60 }],
-        logrado: (v, gs) => v.g > 0 && v.a < 90 && ['laptop', 'grua'].includes(v.caso) && ['laptop', 'grua'].every(c => gs.some(q => igual3(q, Object.assign({}, v, { caso: c })))),
+      // El giro de 30° no es el de inicio (60°) ni el que dejan los retos 1 (75°) y 5 (45°): así no se cumple solo al
+      // llegar a la grúa con el ángulo de otro reto.
+      { texto: 'Gira la grúa 30° y busca el ángulo que mide lo mismo en su sombra.',
+        logrado: v => v.caso === 'grua' && v.g === 30 && Math.abs(e3(v).sombra - v.a) < 1e-6,
+        bien: 'Con la torre vertical y el brazo horizontal, la sombra marca 90° con cualquier giro.',
+        pista: 'Deja el giro en 30° y cambia el ángulo hasta que los dos números coincidan.' },
+      // Vale con cualquier ángulo menos 90° (ahí las dos sombras marcan 90°): no obliga a bajar el brazo de la grúa.
+      { texto: 'Guarda la laptop y la grúa con igual giro e igual ángulo, distinto de 90°.',
+        testigo: [{ caso: 'laptop', a: 120, g: 60 }, { caso: 'grua', a: 120, g: 60 }],
+        logrado: (v, gs) => v.g > 0 && v.a !== 90 && ['laptop', 'grua'].includes(v.caso) && ['laptop', 'grua'].every(c => gs.some(q => igual3(q, Object.assign({}, v, { caso: c })))),
         bien: 'El ángulo es el mismo, pero una sombra sale más abierta y la otra, más cerrada.',
-        pista: 'Guarda la laptop, cambia solo el objeto y vuelve a guardar.' },
+        pista: 'Guarda la laptop con algún giro, cambia solo el objeto y vuelve a guardar.' },
       { texto: 'Guarda los letreros dos veces con el mismo ángulo: una vez paralelos y otra no.',
         testigo: [{ caso: 'letreros', a: 70, g: 0 }, { caso: 'letreros', a: 70, g: 60 }],
         logrado: (v, gs) => v.caso === 'letreros' && gs.some(q => igual3(q, v)) && gs.some(q => q.caso === 'letreros' && q.a === v.a && e3(q).paralelos !== e3(v).paralelos),
-        bien: 'Con el poste miden lo mismo. Al girar, uno salió del plano del otro.',
+        bien: 'Con el poste miden lo mismo, pero ya no están en un mismo plano.',
         pista: 'Cambia solo el giro entre un caso y el otro.' },
-      { texto: 'Dobla la mampara hasta un quiebre de 120° que en la sombra parezca una línea recta.',
-        logrado: v => { const r = e3(v); return v.caso === 'mampara' && Math.abs(r.real - 120) < 1e-6 && Math.abs(r.sombra - 180) < 1e-6; },
+      // 135° sale con la cinta a 90° y un doblez de 45°, que no es el giro de inicio ni el de otro reto (con 120° se
+      // cumplía solo al llegar de la grúa con 90° y 60°).
+      { texto: 'Dobla la mampara hasta un quiebre de 135° que en la sombra parezca una línea recta.',
+        logrado: v => { const r = e3(v); return v.caso === 'mampara' && Math.abs(r.real - 135) < 1e-6 && Math.abs(r.sombra - 180) < 1e-6; },
         bien: 'La sombra no muestra el doblez: la cinta se dobla hacia la luz.',
         pista: 'Busca primero el ángulo que da una sombra de 180° y después cambia el doblez.' },
     ],
