@@ -2365,11 +2365,11 @@
       return [`x² + 2x = ${f(r.izq)}: `, r.cumple ? 'justo lo pedido' : `${r.dif < 0 ? 'faltan' : 'sobran'} ${q} m²`];
     },
     invitaciones: [
-      { texto: 'Con el chorro, guarda dos valores de x que pasen por el aro a la misma altura.',
+      { texto: 'Guarda dos valores de x en que el chorro cruce la misma cinta.',
         logrado: (v, gs) => v.caso === 'chorro' && e3(v).cumple && gs.some(g => mismo3(g, v)) && gs.some(g => g.caso === 'chorro' && g.N === v.N && g.x !== v.x && e3(g).cumple),
-        bien: 'El chorro cruza la cinta al subir y al bajar: la ecuación tiene dos raíces.', pista: 'Deja la cinta a 12 dm. Encuentra un x, guárdalo y busca el otro del lado opuesto.' },
-      { texto: 'Pon la cinta donde el chorro solo la toca, con el aro en ese punto.', logrado: v => v.caso === 'chorro' && e3(v).cumple && e3(v).delta === 0,
-        bien: 'En lo más alto del chorro, las dos raíces se juntan en una raíz doble: Δ = 0.', pista: 'Busca la altura máxima del chorro.' },
+        bien: 'El chorro cruza la cinta al subir y al bajar: hay dos raíces.', pista: 'Con la cinta a 12 dm, guarda un x y busca otro al lado opuesto.' },
+      { texto: 'Pon el aro donde el chorro solo toca la cinta.', logrado: v => v.caso === 'chorro' && e3(v).cumple && e3(v).delta === 0,
+        bien: 'En lo más alto, las dos raíces se juntan en una raíz doble: Δ = 0.', pista: 'Busca la altura máxima del chorro.' },
       { texto: 'Haz una bandeja que se llene justo hasta el borde, sin derramar.', logrado: v => v.caso === 'bandeja' && e3(v).cumple,
         bien: 'La otra raíz de esta ecuación no sirve: con ella no queda cartón para la base.', pista: 'La base mide x − 2 por lado, y la bandeja, 1 dm de alto.' },
       { texto: 'Equilibra la balanza.', logrado: v => v.caso === 'balanza' && e3(v).cumple,
