@@ -6048,7 +6048,9 @@
       "archivo": "/contenido/teoria/trigonometria/angulos-en-posicion-normal.js",
       "requiere": [
        "/nucleo/kit/piezas/trig-plano.js",
-       "/nucleo/kit/piezas/trig-pos.js"
+       "/nucleo/kit/piezas/trig-pos.js",
+       "/nucleo/posicion3d.js",
+       "/nucleo/kit/piezas/trig-posicion-3d.js"
       ],
       "ideas": 5,
       "titulos": {
