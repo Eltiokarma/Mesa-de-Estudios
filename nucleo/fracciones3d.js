@@ -77,8 +77,8 @@
       et('pq', [2.55, H * p * q + 0.5, 0], `${val.q} de ${val.p}: ${PQ}`, 'c-o', t >= 0.98);
       datos.vista = { giro: -18, inclinacion: 14 }; datos.distancia = 9.8; datos.centro = [0.75, 1.6, 0];
     }
-    datos.alt = { torta: `Una torta cortada en ${b} columnas y ${d} filas: ${r.trozos} trozos iguales. ${val.q} de ${val.p} son ${r.tomados} trozos, ${PQ} de la torta.`,
-      queso: `Un queso cortado en ${b} cuñas y ${d} capas: ${r.trozos} trozos iguales. ${val.q} de ${val.p} son ${r.tomados} trozos, ${PQ} del queso.`,
+    datos.alt = { torta: `Una torta cortada en ${b} columnas y ${d} filas: ${r.trozos} trozos iguales. ${val.q} de ${val.p} son ${r.tomados} ${r.tomados === 1 ? 'trozo' : 'trozos'}, ${PQ} de la torta.`,
+      queso: `Un queso cortado en ${b} cuñas y ${d} capas: ${r.trozos} trozos iguales. ${val.q} de ${val.p} son ${r.tomados} ${r.tomados === 1 ? 'trozo' : 'trozos'}, ${PQ} del queso.`,
       tanque: `Un tanque lleno hasta ${val.p}. Pasan ${val.q} de esa agua a otro tanque igual: ${PQ} del tanque. Quedan ${tx(r.queda)}.`,
       pelota: `Una pelota sube a ${val.p} de su altura inicial y después a ${val.q} de esa altura: ${PQ} de la altura inicial.` }[val.caso];
     return Object.assign(r, { datos, p, q });
