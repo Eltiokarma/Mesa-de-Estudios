@@ -707,15 +707,15 @@
     return Object.assign({}, d, { filas: d.filas.map((f, i) => [f[0], ...LB.slice(0, 4).map((b, j) => (j < nb ? `(${b}, ${i + 1})` : ''))]) });
   };
 
-  // Mesa «Una dirección más» (Mesa 8, 22 dic 2026; docs/3d.md). Cuatro lugares: subconjuntos en las esquinas de un cubo
+  // Mesa «Conjuntos en el espacio» (Mesa 8, 22 dic 2026; docs/3d.md). Cuatro lugares: subconjuntos en las esquinas de un cubo
   // (idea 4), tríos de A × B × C en un edificio (idea 5), tres conjuntos como láminas que se separan por pisos (ideas 2 y 3)
   // y cajas que son elementos de otra caja (idea 1). Todo sale de nucleo/conjuntos3d.js. La lectura no dice cuántos hay en
   // la unión (Predice 3), ni una regla para contar subconjuntos (Predice 4), ni qué pasa si se cambia el orden (Predice 5).
   const con3 = v => (typeof module === 'object' && module.exports ? require('../../../nucleo/conjuntos3d.js') : self.Conjuntos3D).escena(v);
   const verde = t => ({ v: 'c-d', t }), enLista = xs => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}` : xs[0]);
-  const mesaDirecciones = {
-    id: 'direcciones-3d', titulo: 'Una dirección más', pieza: 'ari-conjuntos-3d',
-    consigna: 'Elige un lugar y cuántos elementos o conjuntos entran. La marca verde los recorre sola: gira para ver los que quedan atrás.',
+  const mesaEspacio = {
+    id: 'espacio-3d', titulo: 'Conjuntos en el espacio', pieza: 'ari-conjuntos-3d',
+    consigna: 'Elige un lugar y cuántos conjuntos o elementos entran. Gira para ver lo que queda atrás.',
     controles: [
       { id: 'caso', etiqueta: 'Lugar', opciones: [{ valor: 'loncheras', texto: 'Loncheras' }, { valor: 'edificio', texto: 'Edificio' }, { valor: 'talleres', texto: 'Talleres' }, { valor: 'cajas', texto: 'Cajas' }], inicio: 'loncheras' },
       { id: 'k', etiqueta: 'Cuántos entran', min: 1, max: 3, paso: 1, inicio: 3, decimales: 0 },
@@ -801,7 +801,7 @@
     // de la idea 2 solo tiene dos); «Conteo con universo» agrega a los que no están en ninguno y rangos amplios;
     // «Pares en los dos órdenes» compara A × B con B × A.
     laboratorio: [
-      mesaDirecciones,
+      mesaEspacio,
       {
         id: 'tres-conjuntos', titulo: 'Tres conjuntos', pieza: 'arit-venn',
         consigna: 'U = {1, …, 12}. A: pares; B: múltiplos de 3; C: menores que 7. Elige una operación y arrastra la sonda por las zonas.',
@@ -893,7 +893,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
-      'direcciones-3d': ['pertenencia', 'conteo', 'potencia', 'cartesiano'],
+      'espacio-3d': ['pertenencia', 'conteo', 'potencia', 'cartesiano'],
       'tres-conjuntos': ['operaciones'],
       'conteo-universo': ['conteo'],
       'pares-orden': ['cartesiano'],

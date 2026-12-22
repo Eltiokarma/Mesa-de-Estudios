@@ -64,14 +64,14 @@
     const dx = mezcla(1.0, 1.75, s), dy = mezcla(1.55, 2.6, s), dz = mezcla(0.8, 1.75, s);
     const ent = [k > 0 ? dx : 0, k > 1 ? dz : 0], alto = k > 2 ? dy : 0;
     const lugar = m => [(m & 1 ? 1 : -1) * ent[0], (m & 2 ? -1 : 1) * ent[1], (m & 4 ? 1 : 0) * alto];
-    cs.push(caja('mesa', [0, -0.2, 0], [2 * 1.75 + 2, 0.16, (k > 1 ? 2 * 1.75 : 0) + 1.7], { mat: 'madera' }));
+    cs.push(caja('mesa', [0, -0.2, 0], [2 * dx + 1.8, 0.16, (k > 1 ? 2 * dz : 0) + 1.4], { mat: 'madera' }));
     for (const { m, xs } of subs) {
       const [x, z, y] = lugar(m), p = `l${m}`, marco = m === sel.m ? { color: 'c-d' } : { mat: 'lonchera' };
       cs.push(caja(`${p}-fondo`, [x, y + 0.04, z], [1.3, 0.08, 0.72], marco));
       cs.push(caja(`${p}-fr`, [x, y + 0.14, z + 0.34], [1.3, 0.2, 0.05], marco), caja(`${p}-at`, [x, y + 0.14, z - 0.34], [1.3, 0.2, 0.05], marco));
       for (const l of [-1, 1]) cs.push(caja(`${p}-l${l}`, [x + l * 0.63, y + 0.14, z], [0.05, 0.2, 0.72], marco));
       for (const l of [-1, 1]) cs.push(caja(`${p}-sep${l}`, [x + l * 0.21, y + 0.12, z], [0.03, 0.14, 0.64], { mat: 'loncheraClara' }));
-      cs.push(caja(`${p}-tapa`, [x, y + 0.5, z - 0.4], [1.3, 0.6, 0.06], marco), caja(`${p}-tapa2`, [x, y + 0.5, z - 0.365], [1.12, 0.44, 0.02], { mat: 'loncheraClara' }));
+      cs.push(caja(`${p}-tapa`, [x, y + 0.42, z - 0.4], [1.3, 0.42, 0.06], marco), caja(`${p}-tapa2`, [x, y + 0.42, z - 0.365], [1.14, 0.3, 0.02], { mat: 'loncheraClara' }));
       cs.push(caja(`${p}-asa`, [x, y + 0.12, z + 0.41], [0.42, 0.06, 0.09], { mat: 'oscuro' }));
       if (xs.includes('naranja')) cs.push(esf(`${p}-naranja`, [x - 0.42, y + 0.27, z], 0.38, { color: 'c-o' }), esf(`${p}-hojita`, [x - 0.42, y + 0.46, z], 0.08, { mat: 'hoja' }));
       if (xs.includes('agua')) cs.push(cil(`${p}-agua`, [x, y + 0.3, z], [0.25, 0.44, 0.25], { color: 'c-i' }), cil(`${p}-cuello`, [x, y + 0.56, z], [0.12, 0.1, 0.12], { color: 'c-i' }), cil(`${p}-tapita`, [x, y + 0.63, z], [0.16, 0.07, 0.16], { mat: 'blanco' }));
@@ -92,9 +92,9 @@
     if (k > 1) rs.push({ en: [o[0] - 0.35, 0.05, 0], texto: 'agua', color: COL[1] });
     if (k > 2) rs.push({ en: [o[0] - 0.3, dy / 2 + 0.35, o[1] - 0.2], texto: 'manzana', color: COL[2] });
     const l = lugar(sel.m);
-    rs.push({ en: [l[0], l[2] + 0.98, l[1] - 0.3], texto: llaves(sel.xs), color: 'c-d' });
+    rs.push({ en: [l[0], l[2] + 0.95, l[1] - 0.3], texto: llaves(sel.xs), color: 'c-d' });
     return { total: subs.length, sel: { m: sel.m, xs: sel.xs, nombre: llaves(sel.xs) }, cs, rs,
-      escala: mezcla(0.82, 0.63, s), centro: [0, k > 2 ? alto / 2 + 0.3 : 0.2, 0], vista: { giro: -28, inclinacion: 24 },
+      escala: mezcla(0.95, 0.72, s), centro: [0, k > 2 ? alto / 2 + 0.2 : 0.2, 0], vista: { giro: -28, inclinacion: 24 },
       alt: `Un estante de varillas con ${subs.length} loncheras: cada una lleva algunos elementos de ${llaves(LONCHERA.slice(0, k))}. La señalada lleva ${sel.xs.length ? llaves(sel.xs) : 'nada'}.` };
   }
 
@@ -128,8 +128,8 @@
 
   function escTalleres(k, s, i) {
     const q = talleres(k), sel = q.xs[i], cs = [], rs = [];
-    const H = j => 0.03 + j * 0.015 + s * (1.45 + 1.25 * j);
-    cs.push(caja('patio', [0, -0.08, -0.2], [6.2, 0.14, 6.2], { mat: 'patio' }));
+    const H = j => 0.03 + j * 0.015 + s * (1.75 + 1.2 * j);
+    cs.push(caja('patio', [0, -0.08, -0.2], [5.9, 0.14, 5.6], { mat: 'patio' }));
     for (let j = 0; j < k; j++) {
       const c = CIRC[j];
       cs.push(cil(`disco${j}`, [c.x, H(j), c.z], [2 * RADIO, 0.012, 2 * RADIO], { color: COL[j], opaco: 0.26 }));
@@ -139,14 +139,14 @@
     }
     q.xs.forEach((a, n) => {
       const es = n === i, tope = a.en.length ? H(a.en[a.en.length - 1]) : 0;
-      cs.push(cil(`a${n}-cuerpo`, [a.x, 0.22, a.z], [0.26, 0.38, 0.26], es ? { color: 'c-d' } : { mat: 'alumno' }), esf(`a${n}-cabeza`, [a.x, 0.52, a.z], 0.25, { mat: 'piel' }));
-      cs.push(Object.assign(esf(`a${n}-pelo`, [a.x, 0.58, a.z - 0.02], 0.25, { mat: 'pelo' }), { tam: [0.27, 0.18, 0.27] }));
+      cs.push(cil(`a${n}-cuerpo`, [a.x, 0.24, a.z], [0.32, 0.44, 0.32], es ? { color: 'c-d' } : { mat: 'alumno' }), esf(`a${n}-cabeza`, [a.x, 0.59, a.z], 0.3, { mat: 'piel' }));
+      cs.push(Object.assign(esf(`a${n}-pelo`, [a.x, 0.66, a.z - 0.02], 0.3, { mat: 'pelo' }), { tam: [0.32, 0.22, 0.32] }));
       cs.push(cil(`a${n}-hilo`, [a.x, tope / 2, a.z], [es ? 0.05 : 0.025, Math.max(0.01, tope), es ? 0.05 : 0.025], es ? { color: 'c-d' } : { mat: 'hilo' }));
       a.en.forEach(j => cs.push(cil(`a${n}-f${j}`, [a.x, H(j) + 0.04, a.z], [0.46, 0.08, 0.46], { color: COL[j] })));
     });
     rs.push({ en: [sel.x, 0.12, sel.z + 0.3], texto: sel.nombre, color: 'c-d' });
     return { total: q.xs.length, sel: { nombre: sel.nombre, en: sel.en }, n: q.n, fichas: q.fichas, conFicha: q.conFicha, cs, rs,
-      escala: mezcla(0.78, 0.6, s), centro: [0, H(k - 1) / 2, -0.1], vista: { giro: -24, inclinacion: 32 },
+      escala: mezcla(0.82, 0.62, s), centro: [0, H(k - 1) / 2 - 0.2, -0.2], vista: { giro: -24, inclinacion: 32 },
       alt: `Nueve alumnos en un patio y ${k === 1 ? 'una lámina redonda' : `${k} láminas redondas`}: ${['danza', 'fútbol', 'ajedrez'].slice(0, k).join(', ')}. Fichas en cada una: ${q.n.join(', ')}. ${sel.nombre} tiene ${sel.en.length}.` };
   }
 
@@ -162,7 +162,7 @@
   }
   function escCajas(k, s, i) {
     const q = cajas(k), sel = q.xs[i], M = medidasCajas(k, s), cs = [], rs = [];
-    cs.push(caja('mesa', [0, -0.12, 0], [6.2, 0.16, 4.4], { mat: 'madera' }), caja('pano', [0, -0.03, 0], [5.4, 0.03, 3.7], { mat: 'pano' }));
+    cs.push(caja('mesa', [0, -0.12, 0], [M.cajas[0].tam[0] + 1.3, 0.16, 4.1], { mat: 'madera' }), caja('pano', [0, -0.03, 0], [M.cajas[0].tam[0] + 0.7, 0.03, 3.5], { mat: 'pano' }));
     M.cajas.forEach((b, j) => {
       const [x, y, z] = b.en, [w, h, f] = b.tam, g = [0.075, 0.06, 0.05][j], es = sel.caja === j;
       cs.push(caja(`c${j}-vidrio`, [x, y + h / 2, z], [w, h, f], { color: COL[j], opaco: 0.09 }));
@@ -187,7 +187,7 @@
     const alto = { pelota: 0.95, dado: 0.85 + y0, trompo: 1.12 + yt }[sel.id];
     const b = sel.caja ? M.cajas[sel.caja] : null;
     rs.push({ en: b ? [b.en[0], 0.12, b.en[2] + b.tam[2] / 2] : [lugar[0], alto, lugar[2]], texto: b ? `caja ${sel.nombre}` : sel.nombre, color: 'c-d' });
-    return { total: q.xs.length, sel, n: q.n, cs, rs, escala: mezcla(0.95, 0.76, s), centro: [0, 0.95, 0], vista: { giro: -12, inclinacion: 14 },
+    return { total: q.xs.length, sel, n: q.n, cs, rs, escala: mezcla(0.92, 0.76, s), centro: [0, 0.9, 0], vista: { giro: -12, inclinacion: 14 },
       alt: `${k === 1 ? 'Una caja de vidrio' : `${k} cajas de vidrio, una dentro de otra`}, con una pelota, un dado y un trompo. La caja A tiene ${q.n[0]} elementos. Señalado: ${sel.nombre}, que es elemento de ${NOMBRES[sel.padre]}.` };
   }
 
