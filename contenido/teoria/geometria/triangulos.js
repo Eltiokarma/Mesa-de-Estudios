@@ -3203,7 +3203,7 @@
   const t3 = v => tri3d().escena(v);
   const mesaPapel3d = {
     id: 'papel-3d', titulo: 'Papel que se dobla y varillas', pieza: 'geo-triangulo-3d',
-    consigna: 'El papel se dobla solo y las varillas giran sobre BC. Cambia la distancia desde B y gira la escena. Cada cuadradito mide 1 cm.',
+    consigna: 'El papel se dobla solo y las varillas giran sobre BC. Cambia la distancia y gira la escena.',
     controles: [
       { id: 'caso', etiqueta: 'Caso', opciones: [{ valor: 'puntas', texto: 'Tres puntas' }, { valor: 'doblez', texto: 'Doblez por A' }, { valor: 'cajita', texto: 'Cajita' }, { valor: 'varillas', texto: 'Varillas' }], inicio: 'puntas' },
       { id: 'x', etiqueta: 'Distancia desde B', min: 2, max: 13, paso: 0.5, inicio: 5, unidad: 'cm', decimales: 1 },
