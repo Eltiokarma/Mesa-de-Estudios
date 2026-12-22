@@ -17,7 +17,7 @@
   const f = x => Kit.formatear(x, 0);
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e' };
   const COLOR = { u: 'c-o', v: 'c-i', w: null };
-  const OBJ = { mesa: '#b99a78', mesaOsc: '#75604d', pared: '#e6ddd3', paredOsc: '#574e60', cuboA: '#e8d3b0', cuboB: '#d6b98d', naipeA: '#fbf8f2', naipeB: '#a9b6cc',
+  const OBJ = { mesa: '#b99a78', mesaOsc: '#75604d', pared: '#e6ddd3', paredOsc: '#3d3547', cuboA: '#e8d3b0', cuboB: '#d6b98d', naipeA: '#fbf8f2', naipeB: '#a9b6cc',
     carton: '#cfab7c', cinta: '#efe6d2', bloque: '#b8a3cf', espejo: '#b9d4e2', marco: '#8a6f58', borde: '#4d4036', taza: '#8fa3b8', suelo: '#a9a39c', sueloOsc: '#625c68' };
   const vistaDe = d => d.vista || (d.caso === 'espejo' ? { giro: -18, inclinacion: 20 } : { giro: -28, inclinacion: 22 });
   const mas = (...ps) => [0, 1, 2].map(i => ps.reduce((s, p) => s + p[i], 0));
@@ -77,8 +77,8 @@
       // Escenario: tablero (o piso de almacén) y una pared de una sola cara, que no se dibuja vista desde atrás.
       const cx = d.centro[0], almacen = d.caso === 'carton', ancho = 5.2 / k, fondo = 3.6 / k;
       caja([cx, 1, -0.16], [ancho, fondo, 0.3], almacen ? (osc ? OBJ.sueloOsc : OBJ.suelo) : (osc ? OBJ.mesaOsc : OBJ.mesa));
-      const pared = new T.Mesh(new T.PlaneGeometry(5.2, 3.4), h.material(osc ? OBJ.paredOsc : OBJ.pared));
-      pared.position.copy(V([cx, 1 + fondo / 2, 0])); pared.position.y += 1.7; grupo.add(pared);
+      const pared = new T.Mesh(new T.PlaneGeometry(9, 5), new T.MeshBasicMaterial({ color: new T.Color(osc ? OBJ.paredOsc : OBJ.pared) }));
+      pared.position.copy(V([cx, 1 + fondo / 2, 0])); pared.position.y += 2.2; grupo.add(pared);
       // Sólido inclinado con las caras pedidas.
       const solido = (es, caras, c, o) => {
         const pos = []; for (const i of caras) for (const q of [0, 1, 2, 0, 2, 3]) pos.push(...aEsc(d, es[CARAS[i][q]]));
