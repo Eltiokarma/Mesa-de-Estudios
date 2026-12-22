@@ -210,7 +210,7 @@ test('ningún «_» ni «^» crudo, ni punto decimal, en lo que se lee', () => {
 });
 
 test('laboratorio: la lectura de la mesa sale de las reglas por otro camino (24 casos) y cada reto tiene un caso que lo cumple', () => {
-  const m = def.laboratorio[0];
+  const m = def.laboratorio.find(x => x.id === 'focos-libres');   // la mesa 3D va primera desde Mesa 6 (sus pruebas, en fis-tablero-3d.test.js)
   const num = s => parseFloat(String(s).replace(/\s/g, '').replace(',', '.'));
   for (const c of [1, 2]) for (let n = 1; n <= 3; n++) for (let p = 1; p <= 4; p++) {
     const val = { c, n, p }, V = 1.5 * p;
