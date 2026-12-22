@@ -2508,10 +2508,18 @@
   // Mesa 3D «Cubitos en grupos de d» (Mesa 8, 22 dic): todo sale de nucleo/divisibilidad3d.js.
   const e3 = v => motor3().escena(v);
   const conSigno = xs => xs.map((x, i) => (x < 0 ? (i ? ' − ' : '−') : i ? ' + ' : '') + Math.abs(x)).join('');
+  // La suma de los sueltos se cierra con el resto: 13 = 9 + 4 (un múltiplo de d y lo que sobra); −1 = −11 + 10.
+  function cierre(e) {
+    const k = (e.total - e.r) / e.d, T = conSigno([e.total]);
+    if (!k) return [` = `, e.r ? sob(e.r) : '0'];
+    return e.r ? [` = ${T} = ${conSigno([e.total - e.r])} + `, sob(e.r)] : k > 0 ? [` = ${T} = `, bas(e.d), ` × ${k}`] : [` = ${T} = ${T} + 0`];
+  }
   function lectura3(v) {
-    const e = e3(v), m = motor3().miles, cuenta = [`${v.caso === 'bloque' ? `${v.a} × ${v.b} × ${v.c} = ` : ''}${m(e.N)} = `, bas(e.d), ` × ${e.q}`].concat(e.r ? [' + ', sob(e.r)] : []);
-    return v.caso === 'cubo' ? cuenta.concat([`. Sueltos: ${conSigno(e.sueltos)} = ${conSigno([e.total])}`])
-      : v.caso === 'capas' ? cuenta.concat([`. Sueltos: ${conSigno(e.sueltos)} = ${e.total}`]) : cuenta;
+    const e = e3(v), m = motor3().miles;
+    // En el cubo no cabe la división entera (tope de 12 palabras): manda la unión de los sueltos con el resto.
+    if (v.caso === 'cubo') return [`${m(e.N)} entre `, bas(e.d), `. Sueltos: ${conSigno(e.sueltos)}`].concat(cierre(e));
+    const cuenta = [`${v.caso === 'bloque' ? `${v.a} × ${v.b} × ${v.c} = ` : ''}${m(e.N)} = `, bas(e.d), ` × ${e.q}`].concat(e.r ? [' + ', sob(e.r)] : []);
+    return v.caso === 'capas' ? cuenta.concat([`. Sueltos: ${conSigno(e.sueltos)}`], cierre(e)) : cuenta;
   }
   const mismas = (x, y) => [x.a, x.b, x.c].sort().join() === [y.a, y.b, y.c].sort().join();
 
@@ -2604,13 +2612,13 @@
     laboratorio: [
       {
         id: 'cubitos-3d', titulo: 'Cubitos en grupos de d', pieza: 'ari-divisibilidad-3d',
-        consigna: 'Con a, b y c cambias la cantidad de cubitos. Elige d, gira la figura y busca lo que queda suelto.',
+        consigna: 'Con a, b y c cambias la cantidad. Elige entre cuánto repartir, gira y busca lo naranja: lo que sobra.',
         controles: [
           { id: 'caso', etiqueta: 'Escena', opciones: [{ valor: 'cubo', texto: 'Cubo de 1 000' }, { valor: 'capas', texto: 'Por capas' }, { valor: 'juana', texto: 'Doña Juana' }, { valor: 'bloque', texto: 'Tres lados' }], inicio: 'cubo' },
-          { id: 'd', etiqueta: 'Grupos de d', color: 'c-i', opciones: [2, 3, 4, 8, 9, 11].map(x => ({ valor: x, texto: String(x) })), inicio: 9 },
-          { id: 'a', etiqueta: 'Cifra a', min: 1, max: 9, paso: 1, inicio: 3, decimales: 0 },
-          { id: 'b', etiqueta: 'Cifra b', min: 1, max: 9, paso: 1, inicio: 5, decimales: 0 },
-          { id: 'c', etiqueta: 'Cifra c', min: 1, max: 9, paso: 1, inicio: 4, decimales: 0 },
+          { id: 'd', etiqueta: 'Entre d', color: 'c-i', opciones: [2, 3, 4, 8, 9, 11].map(x => ({ valor: x, texto: String(x) })), inicio: 9 },
+          { id: 'a', etiqueta: 'a', min: 1, max: 9, paso: 1, inicio: 3, decimales: 0 },
+          { id: 'b', etiqueta: 'b', min: 1, max: 9, paso: 1, inicio: 5, decimales: 0 },
+          { id: 'c', etiqueta: 'c', min: 1, max: 9, paso: 1, inicio: 4, decimales: 0 },
           { id: 's', etiqueta: 'Separar', min: 0, max: 1, paso: 0.05, inicio: 1, decimales: 2, auto: { velocidad: 0.12, modo: 'rebota' } },
         ],
         dibujo: v => ({ datos: e3(v).datos, estado: {} }),
@@ -2618,7 +2626,7 @@
         invitaciones: [
           { texto: 'Busca un d que no deje nada del cubo, pero sí de cada placa.',
             logrado: v => v.caso === 'cubo' && e3(v).sueltos[0] === 0 && e3(v).sueltos[1] > 0,
-            bien: 'El cubo da 8 partes iguales. Cada placa llena 12 grupos y deja 4.',
+            bien: 'El cubo se reparte entre 8 sin que sobre nada. De cada placa sobran 4.',
             pista: 'Prueba los divisores que parten el cubo sin dejar nada.' },
           { texto: 'En «Cubo de 1 000», entre 9, haz que los sueltos llenen grupos justos.',
             logrado: v => v.caso === 'cubo' && v.d === 9 && e3(v).r === 0,
@@ -2635,7 +2643,7 @@
           { texto: 'En «Tres lados», arma un múltiplo de 8 sin que ningún lado sea múltiplo de 4.',
             logrado: v => v.caso === 'bloque' && v.d === 8 && e3(v).r === 0 && [v.a, v.b, v.c].every(x => x % 4 !== 0),
             bien: 'Cada lado se corta en 2, y 2 × 2 × 2 = 8 partes iguales.',
-            pista: 'Hace falta un corte a lo ancho, otro a lo alto y otro a lo hondo.' },
+            pista: 'Hace falta un corte por cada lado: ancho, alto y fondo.' },
           { texto: 'Entre 9, guarda dos cubos con las mismas cifras en otro orden y compara.',
             logrado: (v, g) => v.caso === 'cubo' && v.d === 9 && g.some(x => x.caso === 'cubo' && x.d === 9 && mismas(x, v) && (x.a !== v.a || x.b !== v.b)),
             testigo: [{ caso: 'cubo', d: 9, a: 3, b: 5, c: 4, s: 1 }, { caso: 'cubo', d: 9, a: 5, b: 3, c: 4, s: 1 }],
