@@ -2029,7 +2029,7 @@
       { id: 't', etiqueta: 'Avance del giro', min: 0, max: 1, paso: 0.05, inicio: 0, decimales: 2, auto: { velocidad: 0.16, modo: 'repite' } },
     ],
     dibujo: val => ({ datos: g3(val).datos, estado: {} }),
-    lectura: val => [...junto([th, ' = ', dH(gr(val.g)), ' = ', dF(`${piTxt(val.g)} rad`)]), `: ${g3(val).final}`],
+    lectura: val => [...junto([th, ' = ', dH(gr(val.g)), ' = ', dF(`${piTxt(val.g)} rad`)]), `: ${g3(val).final.replace(/ (?=mm?$)/, "\u00a0")}`],
     invitaciones: [
       { texto: 'Guarda dos giros distintos del mismo objeto que terminen en la misma dirección.',
         logrado: (val, gs) => gs.some(x => gs.some(y => x.caso === y.caso && x.g !== y.g && g3(x).direccion === g3(y).direccion)),
