@@ -2416,7 +2416,10 @@
      "teoria": {
       "archivo": "/contenido/teoria/quimica/funciones-organicas.js",
       "requiere": [
-       "/nucleo/kit/piezas/quim-molecula.js"
+       "/nucleo/kit/piezas/quim-molecula.js",
+       "/plantillas/funciones-organicas/motor.js",
+       "/nucleo/organica3d.js",
+       "/nucleo/kit/piezas/quim-organica-3d.js"
       ],
       "ideas": 6,
       "titulos": {
