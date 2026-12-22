@@ -113,12 +113,12 @@
     const vuelta = (u, s) => (w => [u, s * Math.cos(w), s * Math.sin(w)]);
     // Sin triángulo, cada varilla barre a 30° de la base, una hacia la otra: así se ve que tampoco se alcanzan.
     const i = 30 * RAD, gB = toca ? vuelta(px, r) : vuelta(AB * Math.cos(i), AB * Math.sin(i)), gC = toca ? gB : vuelta(o.x - AC * Math.cos(i), AC * Math.sin(i));
-    const pB = gB(a), pC = gC(a), mitad = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2 + 0.6];
+    const pB = gB(a), pC = gC(a), mitad = (p, q, k) => [(p[0] + q[0]) / 2 + k, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2 + 0.7];
     return cierre(Object.assign(o, { AB, AC, toca, r, puntaB: pB, puntaC: pC }), {
       varillas: [{ de: [0, 0, 0], a: pB, color: 'c-i' }, { de: [o.x, 0, 0], a: pC, color: null }, { de: [0, 0, 0], a: [o.x, 0, 0], color: 'c-o' }],
       domos: [{ en: [0, 0], r: AB, color: 'c-i' }, { en: C, r: AC, color: null }],
       aros: toca ? [Array.from({ length: 37 }, (_, j) => gB(j * 5 * RAD))] : [],
-      rotulos: [{ en: [-1, 0, 0.4], texto: 'B' }, { en: [o.x + 1, 0, 0.4], texto: 'C' }, { en: mitad([0, 0, 0], pB), texto: `AB = ${num(AB, 1)} cm`, color: 'c-i' }, { en: mitad([o.x, 0, 0], pC), texto: `AC = ${num(AC, 1)} cm` }, { en: [o.x / 2, -1.2, 0], texto: `BC = ${num(o.x, 1)} cm`, color: 'c-o' }],
+      rotulos: [{ en: [-1, 0, 0.4], texto: 'B' }, { en: [o.x + 1, 0, 0.4], texto: 'C' }, { en: mitad([0, 0, 0], pB, -1.8), texto: `${num(AB, 1)} cm`, color: 'c-i' }, { en: mitad([o.x, 0, 0], pC, 2.4), texto: `${num(AC, 1)} cm` }, { en: [o.x / 2, -1.6, 0], texto: `BC = ${num(o.x, 1)} cm`, color: 'c-o' }, ...(toca ? [{ en: [pB[0], pB[1], pB[2] + 1.5], texto: 'A' }] : [])],
       alt: `Dos varillas clavadas en B y en C, a ${num(o.x, 1)} cm una de otra: AB mide 7,7 cm y AC, 4,5 cm. Cada punta alcanza una media esfera. ${toca ? 'Las puntas se tocan a lo largo de un arco alrededor de BC.' : 'Las puntas no se tocan en ninguna posición.'}`,
     });
   }

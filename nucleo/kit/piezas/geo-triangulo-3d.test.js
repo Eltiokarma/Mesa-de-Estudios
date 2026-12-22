@@ -15,7 +15,7 @@ test('los rótulos dicen los números del motor', () => {
   const t = (c, x) => P.rotulos(datos(c, x, 40)).map(r => r.texto);
   assert.deepEqual(t('puntas', 5), ['A: 72°', 'B: 63°', 'C: 45°', 'BH = 5 cm', 'H']);
   assert.deepEqual(t('doblez', 6.5).slice(0, 2), ['29°', '29°']); assert.equal(t('doblez', 3.5)[2], '90°');
-  assert.deepEqual(t('varillas', 8), ['B', 'C', 'AB = 7,7 cm', 'AC = 4,5 cm', 'BC = 8 cm']);
+  assert.deepEqual(t('varillas', 8), ['B', 'C', '7,7 cm', '4,5 cm', 'BC = 8 cm', 'A']);
 });
 test('ni un rótulo ni el alt escriben la suma de los ángulos', () => todos(d => assert.ok(!/180|suma/.test(P.alt(d) + P.rotulos(d).map(r => r.texto).join()))));
 test('el avance no cambia la forma ni los rótulos', () => {

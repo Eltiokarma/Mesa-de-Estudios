@@ -19,16 +19,16 @@
   'use strict';
   const rad = g => g * Math.PI / 180;
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c' };
-  const OBJ = { plancha: '#a3b1c2', raya: '#c3ced9', papel: '#f6eedd', reves: '#c5cde2', borde: '#4a4252', regla: '#ead9b0', madera: '#d9b56a', punta: '#3a3340', goma: '#e9e4ee', varilla: '#3a3340', arco: '#fff3c9', clavo: '#6f6678' };
+  const OBJ = { plancha: '#a3b1c2', raya: '#c3ced9', papel: '#f6eedd', reves: '#c5cde2', borde: '#4a4252', regla: '#ead9b0', madera: '#d9b56a', punta: '#3a3340', goma: '#e9e4ee', varilla: '#3a3340', arco: '#f2b632', clavo: '#857b95' };
   const LISTA = {
-    puntas: { K: 0.285, c: [7.5, 3.6], vista: { giro: -20, inclinacion: 48 }, marco: [-3.4, 18.4, -4.2, 11.6] },
-    doblez: { K: 0.255, c: [6.5, 4.8], vista: { giro: -22, inclinacion: 46 }, marco: [-5, 18, -4.2, 14.2] },
-    cajita: { K: 0.31, c: [7.5, 2], vista: { giro: -26, inclinacion: 36 }, marco: [-2.6, 17.6, -4.2, 8.6] },
-    varillas: { K: 0.22, c: null, vista: { giro: -24, inclinacion: 24 }, marco: null },
+    puntas: { K: 0.43, c: [7.5, 3.4], vista: { giro: -12, inclinacion: 54 }, marco: [-1.3, 16.3, -3.4, 12] },
+    doblez: { K: 0.345, c: [4.6, 5.4], vista: { giro: -10, inclinacion: 58 }, marco: [-8.8, 16.3, -3.4, 15] },
+    cajita: { K: 0.4, c: [7.5, 1.8], vista: { giro: -20, inclinacion: 38 }, marco: [-1.3, 16.3, -3.4, 9.2] },
+    varillas: { K: 0.3, c: null, vista: { giro: -24, inclinacion: 24 }, marco: null },
   };
   const de = d => { const l = LISTA[d.caso]; if (l.c) return l; const m = (d.x - 3.2) / 2; return { K: l.K, vista: l.vista, c: [m, 0], marco: [m - 13, m + 13, -9, 9] }; };
   const Z0 = 0.1;                                      // el papel, apenas sobre la plancha
-  const aEsc = (d, p) => { const l = de(d); return [(p[0] - l.c[0]) * l.K, (p[2] || 0) * l.K - (d.caso === 'puntas' || d.caso === 'doblez' ? 0.2 : 0.55), -(p[1] - l.c[1]) * l.K]; };
+  const aEsc = (d, p) => { const l = de(d); return [(p[0] - l.c[0]) * l.K, (p[2] || 0) * l.K - (d.caso === 'puntas' || d.caso === 'doblez' ? 0.1 : d.caso === 'cajita' ? 0.5 : 0.9), -(p[1] - l.c[1]) * l.K]; };
   const alt = d => d.alt || 'Un triángulo de papel.';
   function girar(p, giro, inc) {
     const a = rad(giro || 0), b = rad(inc || 0), x = p[0] * Math.cos(a) + p[2] * Math.sin(a), z = -p[0] * Math.sin(a) + p[2] * Math.cos(a);
@@ -48,7 +48,11 @@
   const arcos = s => Array.from({ length: s.arcos }, (_, i) => { const w = s.r * 0.055, r = s.r * (0.97 - i * 0.17); return anillo(s, r - w, r); }).flat();
   // Los rótulos, siempre los mismos y en el mismo orden: [{ p: [x, y, z], texto, color }].
   function rotulos(d) {
-    const M = motor(), l = (d.sectores || []).map(s => { const p = pon(s, M.interior(s.en, s.de, s.a, s.r + (d.caso === 'doblez' ? 0.6 : 0.75)), 0, s.en); return { p: [p[0], p[1], p[2] + 0.5], texto: s.texto, color: 'c-h' }; });
+    const M = motor(), l = (d.sectores || []).map(s => { 
+      // En la cajita, por fuera de su punta, para no tapar la caja; en los demás, sobre el papel, más allá del sector.
+      if (d.caso === 'cajita') { const q = pon(s, s.en, 0, s.en), g = M.interior(s.en, s.de, s.a, -2.4); return { p: [q[0] + g[0] - s.en[0], q[1] + g[1] - s.en[1], q[2] + 0.9], texto: s.texto, color: 'c-h' }; }
+      const p = pon(s, M.interior(s.en, s.de, s.a, s.r + (d.caso === 'puntas' ? 2 : s.arcos === 1 ? 2.2 : 0.9)), 0, s.en); return { p: [p[0], p[1], p[2] + 0.3], texto: s.texto, color: 'c-h' };
+    });
     return l.concat(d.rotulos.map(r => { let p = r.en; if (r.eje) p = pon(r, r.de, 0, r.de); return { p: [p[0], p[1], (p[2] || 0) + (r.sube || 0.2)], texto: r.texto, color: r.color || null }; }));
   }
 
@@ -99,9 +103,9 @@
         // La regla, pegada a BC, con el cero en B; el lápiz y la goma, a un lado.
         caja(-0.4, 15.4, -1.35, -0.3, 0, 0.12, OBJ.regla);
         lineas(Array.from({ length: 31 }, (_, i) => [[i / 2, -0.32, 0.14], [i / 2, i % 2 ? -0.55 : i % 10 ? -0.75 : -1.05, 0.14]]).flat(), OBJ.borde);
-        const lx = m[1] - 1.2, ly = m[3] - 6.5, lap = tubo(0.24, OBJ.madera); lap.rotation.x = Math.PI / 2; lap.scale.y = 5 * K; lap.position.copy(V([lx, ly + 2.5, 0.25]));
-        const pu = add(new T.Mesh(new T.ConeGeometry(0.24 * K, 0.8 * K, 10), mat(OBJ.punta))); pu.rotation.x = Math.PI / 2; pu.position.copy(V([lx, ly - 0.4, 0.25]));
-        caja(lx - 0.5, lx + 0.5, ly - 3.2, ly - 1.7, 0, 0.5, OBJ.goma);
+        const ly = m[3] - 0.8, lap = tubo(0.24, OBJ.madera); lap.rotation.z = Math.PI / 2; lap.scale.y = 5 * K; lap.position.copy(V([11.5, ly, 0.25]));
+        const pu = add(new T.Mesh(new T.ConeGeometry(0.24 * K, 0.8 * K, 10), mat(OBJ.punta))); pu.rotation.z = Math.PI / 2; pu.position.copy(V([8.6, ly, 0.25]));
+        caja(5.6, 7.2, ly - 0.45, ly + 0.45, 0, 0.5, OBJ.goma);
         // Una hoja: puntos del papel que se vuelven a ubicar en cada cuadro con el mismo doblez del motor.
         const hoja = (z, planos, n, material, Clase) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(new Float32Array(planos.length * 3), 3)); const o = add(new (Clase || T.Mesh)(g, material)); o.frustumCulled = false; q.hojas.push({ o, z, planos, n }); };
         const orden = t => { const s = (t[1][0] - t[0][0]) * (t[2][1] - t[0][1]) - (t[1][1] - t[0][1]) * (t[2][0] - t[0][0]); return s < 0 ? [t[0], t[2], t[1]] : t; };
@@ -116,9 +120,9 @@
         if (d.punto) { const b = add(new T.Mesh(new T.SphereGeometry(0.2 * K, 14, 10), mat(OBJ.punta))); b.position.copy(V([...d.punto, Z0 + 0.05])); }
         if (d.aros) q.puntas = d.aros.map(() => add(new T.Mesh(new T.SphereGeometry(0.22 * K, 14, 10), mat(color('c-h')))));
       }
-      (d.aros || []).forEach(a => add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(a.map(p => V([p[0], p[1], p[2] + Z0]))), 48, (d.varillas ? 0.17 : 0.07) * K, 8, false), mat(d.varillas ? OBJ.arco : OBJ.clavo))));
+      (d.aros || []).forEach(a => add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(a.map(p => V([p[0], p[1], p[2] + Z0]))), 48, (d.varillas ? 0.24 : 0.07) * K, 8, false), mat(d.varillas ? OBJ.arco : OBJ.clavo))));
       (d.domos || []).forEach((k, i) => {
-        const g = new T.SphereGeometry(k.r * K, 40, 14, 0, Math.PI * 2, 0, Math.PI / 2), c = color(k.color), o = add(new T.Mesh(g, new T.MeshBasicMaterial({ color: new T.Color(c), transparent: true, opacity: 0.17, side: T.DoubleSide, depthWrite: false })));
+        const g = new T.SphereGeometry(k.r * K, 40, 14, 0, Math.PI * 2, 0, Math.PI / 2), c = color(k.color), o = add(new T.Mesh(g, new T.MeshBasicMaterial({ color: new T.Color(c), transparent: true, opacity: 0.13, side: T.DoubleSide, depthWrite: false })));
         o.position.copy(V([...k.en, 0.03])); o.renderOrder = 4 + i;
         const an = add(new T.Mesh(new T.TorusGeometry(k.r * K, 0.07 * K, 6, 64), mat(c))); an.rotation.x = Math.PI / 2; an.position.copy(o.position);
         for (const w of [0, Math.PI / 2]) { const me = add(new T.Mesh(new T.TorusGeometry(k.r * K, 0.03 * K, 5, 40, Math.PI), new T.MeshBasicMaterial({ color: new T.Color(c), transparent: true, opacity: 0.45 }))); me.rotation.y = w; me.position.copy(o.position); }
@@ -132,10 +136,11 @@
       // Antes de cada cuadro (también al girar con el dedo) se separan los rótulos que se pisan.
       plancha.onBeforeRender = (rd, es, cam) => {
         const W = rd.domElement.clientWidth || 1, H = rd.domElement.clientHeight || 1, inv = new T.Matrix4().copy(grupo.matrixWorld).invert();
-        const n = q.et.map(r => { const v = r.base.clone().applyMatrix4(grupo.matrixWorld).project(cam); return { r, z: v.z, x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H, w: r.el.offsetWidth || 24, h: r.el.offsetHeight || 18 }; });
+        const n = q.et.map(r => { const v = r.base.clone().applyMatrix4(grupo.matrixWorld).project(cam); return { r, x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H, w: r.el.offsetWidth || 24, h: r.el.offsetHeight || 18 }; });
         for (const o of n) { o.x = Math.max(o.w / 2 + 2, Math.min(W - o.w / 2 - 2, o.x)); o.y = Math.max(o.h / 2 + 2, Math.min(H - o.h / 2 - 2, o.y)); }
         separar(n, H);
-        for (const o of n) h.moverEtiqueta(o.r.el, new T.Vector3(o.x / W * 2 - 1, 1 - o.y / H * 2, o.z).unproject(cam).applyMatrix4(inv));
+        // Se ubican cerca de la cámara: ninguno queda tapado por el papel ni bajo la plancha.
+        for (const o of n) h.moverEtiqueta(o.r.el, new T.Vector3(o.x / W * 2 - 1, 1 - o.y / H * 2, 0).unproject(cam).applyMatrix4(inv));
       };
       grupo.userData.vivos = q; SPEC.mover(T, grupo, d, e, h);
       return { tocables: [], aria: alt(d) };
