@@ -35,10 +35,12 @@
  *   motor ideal; η ≤ techo) en la regla 6.
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
+  // Las escenas de la mesa 3D (Mesa 7) se piden al usarlas: en la app llegan por `requiere` (window.Termo3D).
+  const nodo = typeof module === 'object' && module.exports;
+  const def = fabrica(nodo ? require('../../../nucleo/kit/kit.js') : root.Kit, () => (nodo ? require('../../../nucleo/termo3d.js') : root.Termo3D));
   if (typeof module === 'object' && module.exports) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, termo3d) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   function azar(sm) {
@@ -2265,8 +2267,58 @@
         bien: 'Uno alto y angosto, otro bajo y ancho: la misma área, el mismo trabajo.' },
     ],
   };
-  const IDEAS = [gasIdeal, trabajo, primeraLey, procesos, ciclo, carnot]; const MESAS = [mesaGas, mesaCiclo];
-  const MESA_IDEAS = { 'gas-libre': ['gas-ideal'], 'ciclo-libre': ['ciclo'] };
+  // Mesa «La misma energía, cinco destinos» (Mesa 7, 22 dic 2026; docs/3d.md): entra la misma energía, E, en cinco
+  // máquinas de un taller y dos columnas muestran a dónde fue. Todo sale de nucleo/termo3d.js con el motor de
+  // plantillas/termodinamica (pieza fis-termo-3d): la figura, la lectura y los retos usan el mismo número. Los retos miran
+  // el final del proceso (t = 1), salvo el que pide pausar. W y ΔU van en tinta, como en toda la unidad.
+  const t3 = val => termo3d().escena(val), fin3 = val => termo3d().final(val);
+  const cerca3 = (x, y) => Math.abs(x - y) < 1e-6;
+  const mesaEnergia3d = {
+    id: 'energia-3d', titulo: 'La misma energía, cinco destinos', pieza: 'fis-termo-3d',
+    consigna: 'Elige una máquina. Las dos columnas muestran cuánta energía entra y a dónde va. El tiempo no es el real. Gira la mesa.',
+    controles: [
+      { id: 'caso', etiqueta: 'Máquina', opciones: [{ valor: 'libre', texto: 'Pistón libre' }, { valor: 'trabado', texto: 'Pistón trabado' }, { valor: 'bano', texto: 'Baño de agua' },
+        { valor: 'inflador', texto: 'Inflador' }, { valor: 'motor', texto: 'Motor' }], inicio: 'libre' },
+      { id: 'gas', etiqueta: 'Gas', opciones: [{ valor: 'diatomico', texto: 'Aire' }, { valor: 'monoatomico', texto: 'Helio' }], inicio: 'diatomico' },
+      { id: 'E', etiqueta: 'Energía que entra', min: 20, max: 60, paso: 10, inicio: 50, unidad: 'J', decimales: 0 },
+      { id: 't', etiqueta: 'Avance', min: 0, max: 1, paso: 0.1, inicio: 0, decimales: 1, auto: { velocidad: 0.2, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: t3(val).datos, estado: {} }),
+    lectura: val => {
+      const r = t3(val), J = x => `${f(x, 1)} J`;
+      if (r.caso === 'motor') return [`W = ${J(r.W)} y `, QFRIO, ' = ', pQ(J(r.Qf)), ': la mitad'];
+      if (r.caso === 'inflador') return [QQ, ' = ', pQ('0 J'), `: ΔU = −W = ${J(r.dU)}`];
+      return [QQ, ' = ΔU + W: ', pQ(J(r.Q)), ` = ${J(r.dU)} + ${J(r.W)}`];
+    },
+    invitaciones: [
+      { texto: 'Encuentra un cilindro donde todo el calor que entra termine como trabajo.',
+        logrado: val => val.caso === 'bano',
+        bien: 'En el baño de agua, la temperatura no cambia: ΔU = 0 y Q = W.',
+        pista: 'Busca el caso en que el termómetro no se mueve.' },
+      { texto: 'Guarda el pistón libre y el trabado, con el mismo gas y la misma energía.',
+        logrado: (val, gs) => ['libre', 'trabado'].every(cs => gs.some(g => g.caso === cs && g.gas === val.gas && g.E === val.E)),
+        bien: 'El trabado termina más caliente: no gasta nada de calor en levantar las pesas.',
+        pista: 'Guarda uno, cambia solo la máquina y guarda el otro.' },
+      { texto: 'Con el pistón libre, haz que el gas termine con 20 J de trabajo hecho.',
+        logrado: val => val.caso === 'libre' && cerca3(fin3(val).W, 20),
+        bien: 'El helio guarda 30 J y usa los otros 20 J en levantar las pesas.',
+        pista: 'Prueba con el helio: usa en trabajo una parte mayor del calor que el aire.' },
+      { texto: 'Con el pistón trabado, haz que la presión termine en 240 kPa.',
+        logrado: val => val.caso === 'trabado' && cerca3(fin3(val).P, 240),
+        bien: 'El gas llegó a 360 K. Hay otra manera: cambia el gas y la energía.',
+        pista: 'A volumen fijo, la presión crece en proporción a la temperatura en kelvin.' },
+      { texto: 'Pausa el inflador cuando el gas pase de 350 K, sin que haya entrado calor.',
+        logrado: val => val.caso === 'inflador' && t3(val).T > 350,
+        bien: 'El brazo hizo trabajo sobre el gas, y ese trabajo subió su energía interna.',
+        pista: 'Sube la energía que entra y pausa cerca del final.' },
+      { texto: 'Guarda el motor con aire y con helio, con la misma energía.',
+        logrado: (val, gs) => val.caso === 'motor' && ['diatomico', 'monoatomico'].every(q => gs.some(g => g.caso === 'motor' && g.gas === q && g.E === val.E)),
+        bien: 'Hacen el mismo trabajo: la eficiencia del motor ideal depende solo de los dos focos.',
+        pista: 'Guarda el motor, cambia solo el gas y guarda otra vez.' },
+    ],
+  };
+  const IDEAS = [gasIdeal, trabajo, primeraLey, procesos, ciclo, carnot]; const MESAS = [mesaEnergia3d, mesaGas, mesaCiclo];
+  const MESA_IDEAS = { 'energia-3d': ['primera-ley', 'cuatro-procesos', 'maquina-termica'], 'gas-libre': ['gas-ideal'], 'ciclo-libre': ['ciclo'] };
 
   // ---------- Glosario de la unidad (de 2 a 4 términos por idea; cada uno en la primera idea que lo usa) ----------
   // Ningún `simple` ni ejemplo dice lo que responde una Predice (la misma U en 2 L y en 6 L a la misma temperatura, el
@@ -2379,7 +2431,7 @@
     calidad: 2,
     estado: 'completa',
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/fis-termo.js'],
+    requiere: ['/nucleo/kit/piezas/fis-termo.js', '/plantillas/termodinamica/motor.js', '/nucleo/termo3d.js', '/nucleo/kit/piezas/fis-termo-3d.js'],
     glosario: GLOSARIO,
     glosarioSin: ['primera ley de Newton', 'segunda ley de Newton'],
     laboratorio: MESAS,
