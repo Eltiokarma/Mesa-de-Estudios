@@ -46,7 +46,7 @@
 
   // Lo que hay que encuadrar (ancho y alto en unidades del caso) y su centro.
   function cuadro(caso, base, alto) {
-    if (caso === 'techo') return { w: 2.05 * base + 0.9, h: alto + MURO + 0.3, c: [-0.2 * base, (alto + MURO) / 2, -0.8] };
+    if (caso === 'techo') return { w: 2.25 * base + 0.9, h: alto + MURO + 0.3, c: [-0.2 * base, (alto + MURO) / 2, -0.8] };
     if (caso === 'escalera') return { w: base + 1.6, h: alto + 0.9, c: [0.1, (alto + 0.5) / 2, 0] };
     if (caso === 'cometa') return { w: base + 1.6, h: alto + 1.4, c: [0, (alto + 0.4) / 2, 0] };
     if (caso === 'caja') return { w: base * 1.5 + 8, h: alto * 1.15 + 16, c: [0, alto / 2, 0] };

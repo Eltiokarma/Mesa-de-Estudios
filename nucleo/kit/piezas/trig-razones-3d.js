@@ -29,7 +29,7 @@
     cemento: '#c6c2bd', cementoOsc: '#a9a5a2', pasto: '#c3d3a4', tierra: '#a08f7c', hoja: '#a5c48c', tronco: '#978b81', ladrillo: '#dbb5a2', junta: '#f0e3d8',
     aluminio: '#a3adb8', piso: '#d9d2c8', muro: '#f0e4cf', teja: '#c99a8b', puerta: '#8b7a70', vidrio: '#a9d3e8', tabla: '#5f86c4', rueda: '#f3efe6',
     gato: '#4a4052', gatoClaro: '#efe9e2', paloma: '#b9c0d0', pico: '#f0c95a', cometa: '#f4cf57', cometa2: '#6fa8dc', papel: '#6fa8dc', piel: '#d9a98a', polo: '#6d8fd0', pantalon: '#6a6f9c',
-    carton: '#dcc09a', cartonOsc: '#b59a78', mesa: '#cdb8a0', cuenta: '#7a9fe0', lapiz: '#f0cf62', punta: '#4a4450',
+    carton: '#dcc09a', cartonOsc: '#b59a78', mesa: '#cdb8a0', nube: '#eef4fb', cuenta: '#7a9fe0', lapiz: '#f0cf62', punta: '#4a4450',
   };
   const lista = x => (Array.isArray(x) ? x : []);
   const aEsc = (d, p) => p.map((x, i) => (x - d.centro[i]) * d.escala);
@@ -49,26 +49,36 @@
     if (d.caso === 'rampa') {
       caja([0.1, -0.04, -0.5], [base + 2, 0.08, 3.6], 'cemento');
       caja([C[0] + 0.25, alto / 2, -FONDO_RAMPA / 2 - 0.02], [0.5, alto, FONDO_RAMPA], 'cementoOsc');   // la plataforma de arriba
+      const bx = base / 2 + 0.05;                                                         // una banca con un casco, delante
+      caja([bx, 0.4, 0.95], [0.8, 0.06, 0.3], 'mesa'); for (const s of [-0.3, 0.3]) caja([bx + s, 0.18, 0.95], [0.07, 0.37, 0.26], 'tronco');
     }
     if (d.caso === 'escalera') {
       const H = alto + 0.6, x = C[0] + 0.1;
       caja([0, -0.04, 0], [base + 1.6, 0.08, 2.4], 'piso');
       caja([x, H / 2, 0], [0.2, H, 2.2], 'ladrillo', { ladrillos: true });
       caja([x + 0.02, H + 0.04, 0], [0.32, 0.08, 2.3], 'junta');
+      if (alto > 1.1) { const y = alto * 0.62; caja([x - 0.1, y, -0.68], [0.06, 0.66, 0.56], 'junta'); caja([x - 0.12, y, -0.68], [0.05, 0.54, 0.44], 'vidrio'); }
+      caja([C[0] - 0.22, 0.14, 0.86], [0.28, 0.28, 0.28], 'teja');                        // la maceta
     }
     if (d.caso === 'techo') {
       caja([0, -0.04, -FONDO_CASA / 2], [2 * base + 1.4, 0.08, FONDO_CASA + 1.6], 'pasto');
       caja([0, A[1] / 2, -FONDO_CASA / 2 - 0.05], [2 * base - 0.3, A[1], FONDO_CASA - 0.2], 'muro');
       caja([0, 0.95, -0.13], [0.85, 1.9, 0.06], 'puerta');
+      caja([0, 0.01, 0.32], [0.8, 0.03, 0.9], 'cemento');                                 // la entrada
+      caja([base * 0.45, A[1] + alto * 0.55 + 0.25, -1.7], [0.36, alto * 0.3 + 0.9, 0.36], 'ladrillo');   // la chimenea
       if (base > 1.6) for (const s of [-1, 1]) caja([s * (0.45 + base) / 2, 1.3, -0.13], [0.6, 0.6, 0.06], 'vidrio');
     }
     if (d.caso === 'cometa') {
       caja([0, -0.05, 0], [base + 2, 0.1, 3.4], 'pasto');
-      caja([A[0], 0.12, 0], [0.09, 0.34, 0.09], 'tierra');                               // la estaca que sujeta el hilo
+      caja([A[0], 0.12, 0], [0.09, 0.34, 0.09], 'tierra');
+      for (const y of [0.25, 0.5]) caja([0, y, -1.55], [base + 1.7, 0.07, 0.04], 'junta');
+      for (let i = 0; i < 6; i++) caja([(i / 5 - 0.5) * (base + 1.6), 0.32, -1.55], [0.09, 0.64, 0.06], 'junta');   // una cerca al fondo
+      // La estaca (la primera caja chica) sujeta el hilo.
     }
     if (d.caso === 'caja') {
       const [w, h, f] = deCaja(d), e = 0.8;
       caja([0, -1.6, 0], [w + 26, 2, f + 24], 'mesa');
+      caja([w / 2 + 6.5, 0.6, f / 2 + 3], [9, 2.4, 13], 'tabla'); caja([w / 2 + 6.2, 2.7, f / 2 + 3.4], [8, 1.8, 11], 'lapiz');   // dos libros
       caja([0, -0.3, 0], [w, 0.6, f], 'cartonOsc');
       caja([0, h / 2, -f / 2], [w, h, e], 'carton', { trans: 0.5 }); caja([w / 2, h / 2, 0], [e, h, f], 'carton', { trans: 0.5 });
       caja([0, h / 2, f / 2], [w, h, e], 'vidrio', { trans: 0.16 }); caja([-w / 2, h / 2, 0], [e, h, f], 'vidrio', { trans: 0.16 });
@@ -78,6 +88,15 @@
   const arboles = d => (d.caso === 'rampa' ? [[-d.base / 2 - 0.2, -1.95, 1.7], [d.base / 2 + 0.6, -2.0, 2.2]]
     : d.caso === 'cometa' ? [[-d.base * 0.1, -1.3, 1.5], [d.base / 2 + 0.6, -1.1, 2.1]]
       : d.caso === 'techo' ? [[d.base + 0.3, 0.3, 1.6]] : []);
+  // Bolas del escenario [centro, radio, material]: casco, planta, arbustos y nubes.
+  const bolas = d => {
+    const { base, alto, C } = d;
+    if (d.caso === 'rampa') return [[[base / 2 + 0.15, 0.53, 0.95], 0.13, 'cometa']];
+    if (d.caso === 'escalera') return [[[C[0] - 0.22, 0.42, 0.86], 0.2, 'hoja'], [[C[0] - 0.3, 0.56, 0.8], 0.13, 'hoja'], [[C[0] - 0.12, 0.6, 0.92], 0.12, 'hoja']];
+    if (d.caso === 'techo') return [-0.75, 0.75, 1.1].map((x, i) => [[x, 0.2, 0.12], i === 2 ? 0.2 : 0.26, 'hoja']);
+    if (d.caso === 'cometa') { const n = d.h * 0.05, y = Math.max(alto * 1.02, 2.4), x = -base * 0.3; return [[[x, y, -1.9], n * 1.4, 'nube'], [[x - n * 1.5, y - n * 0.3, -1.9], n, 'nube'], [[x + n * 1.6, y - n * 0.3, -1.9], n * 1.1, 'nube']]; }
+    return [];
+  };
   const peldanos = d => Math.max(4, Math.min(12, Math.round(d.h / 0.32)));
 
   // ---------- Respaldo plano ----------
@@ -119,7 +138,7 @@
   const forma = d => JSON.stringify([d.caso, d.g, d.k, d.arriba]);
   // Mallas que arma la escena viva (presupuesto: 60). Lo usa la prueba.
   const PROPIAS = { rampa: 1 + 7, escalera: 2 + 7, techo: 3 + 5, cometa: 9 + 1, caja: 2 + 1 };
-  const mallas = d => escenario(d).length + arboles(d).length * 3 + PROPIAS[d.caso] + (d.caso === 'escalera' ? peldanos(d) : 0) + 1 + 3 + 6 + 2 + 1;
+  const mallas = d => escenario(d).length + arboles(d).length * 3 + bolas(d).length + PROPIAS[d.caso] + (d.caso === 'escalera' ? peldanos(d) : 0) + 1 + 3 + 3 + 6 + 2 + 1;
 
   // ---------- En vivo ----------
   const SPEC = {
@@ -130,7 +149,7 @@
     distancia: 6,
     construir(T, grupo, d, e, h) {
       const tinta = h.varCss('--ink', '#2d2340'), color = c => (c && VAR[c] ? h.varCss(`--${c}`, VAR[c]) : tinta);
-      const k = d.escala, V = p => new T.Vector3(...aEsc(d, p)), mat = (c, o) => h.material(OBJ[c] || c, o), arriba = new T.Vector3(0, 1, 0);
+      const k = d.escala, V = p => new T.Vector3(...aEsc(d, p)), noche = h.oscuro(), mat = (c, o) => h.material(OBJ[noche && c === 'gato' ? 'paloma' : c] || c, o), arriba = new T.Vector3(0, 1, 0);
       const pon = (geo, c, p, o, en) => { const m = new T.Mesh(geo, mat(c, o)); if (p) m.position.copy(p); (en || grupo).add(m); return m; };
       const tubo = (a, b, r, c, o, en) => { const v = b.clone().sub(a), L = v.length(), m = pon(new T.CylinderGeometry(r, r, L, 10), c, a.clone().addScaledVector(v, 0.5), o, en); m.quaternion.setFromUnitVectors(arriba, v.normalize()); return m; };
       const lineas = (pts, c, en) => (en || grupo).add(new T.LineSegments(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color: new T.Color(OBJ[c] || c) })));
@@ -155,6 +174,7 @@
         pon(new T.SphereGeometry(0.27 * alto * k, 14, 10), 'hoja', V([x, alto * 0.65, z]));
         pon(new T.SphereGeometry(0.2 * alto * k, 14, 10), 'hoja', V([x + 0.08 * alto, alto * 0.88, z]));
       }
+      for (const [en, r, c] of bolas(d)) pon(new T.SphereGeometry(r * k, 14, 10), c, V(en));
       if (d.caso === 'rampa') prisma([A, C, B], -FONDO_RAMPA, -0.02, 'cemento');
       if (d.caso === 'escalera') {
         const an = 0.28, m = peldanos(d);
@@ -191,7 +211,7 @@
         const [w, , f] = deCaja(d), y = -0.1, x0 = -w / 2 - 6, z0 = f / 2 + 7;       // un lápiz de 17 cm al lado, para comparar
         tubo(V([x0, y, z0]), V([x0 + 15, y, z0]), 0.45 * k, 'lapiz');
         const pu = pon(new T.ConeGeometry(0.45 * k, 2 * k, 10), 'punta', V([x0 + 16, y, z0])); pu.rotation.z = -Math.PI / 2;
-        const [ww, hh, ff] = deCaja(d), b = new T.EdgesGeometry(new T.BoxGeometry(ww * k, hh * k, ff * k)), ar = new T.LineSegments(b, new T.LineBasicMaterial({ color: new T.Color(OBJ.punta) }));
+        const [ww, hh, ff] = deCaja(d), b = new T.EdgesGeometry(new T.BoxGeometry(ww * k, hh * k, ff * k)), ar = new T.LineSegments(b, new T.LineBasicMaterial({ color: new T.Color(noche ? OBJ.junta : OBJ.punta) }));
         ar.position.copy(V([0, hh / 2, 0])); grupo.add(ar);
       }
 
@@ -201,6 +221,8 @@
       const cara = new T.Mesh(geoT, new T.MeshBasicMaterial({ color: new T.Color('#fffaf0'), side: T.DoubleSide, transparent: true, opacity: 0.42, depthTest: false }));
       cara.renderOrder = 8; grupo.add(cara);
       const tinte = c => (c === null ? tinta : color(c));
+      // En oscuro la tinta es clara: un borde oscuro separa cada lado de los objetos claros.
+      if (noche) for (const l of d.lados) sobre(tubo(V(l.de), V(l.a), 0.062, '#241b33'), 9);
       for (const l of d.lados) sobre(tubo(V(l.de), V(l.a), 0.038, tinte(l.color)));
       for (const p of [a3, b3, c3]) sobre(pon(new T.SphereGeometry(0.038, 10, 8), tinta, p), 11);
       // Esquina recta en C (en el plano del triángulo).
