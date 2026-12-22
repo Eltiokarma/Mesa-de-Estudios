@@ -23,7 +23,7 @@
  * Letras (letras): x, y, z, k, n, h, d, e, T, A, B, C, a, b, c. «×» y «÷», nunca «·».
  * Errores: AR6 y AR7 (documentados), AR8, AR9, AR10 (hipótesis) y MP-* (hipótesis de esta unidad), en
  * docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md, «Magnitudes proporcionales (3 dic)».
- * Sin laboratorio propio: cada idea aporta su juego.
+ * Laboratorio: la mesa 3D «Cuatro parejas que cambian juntas» (Mesa 7, 22 dic); las ideas sin mesa aportan su juego.
  *
  * Ficha de tarea (diseno-y-animacion), idea 1:
  *   Promesa: reconocer que dos magnitudes son DP porque su cociente no cambia, y que un cargo fijo lo rompe.
@@ -2426,24 +2426,72 @@
       ejemplos: ['S/ 2000 por 6 meses pesan 12000.', 'Quien entra después pesa menos meses.', 'El capital es el dinero que pone cada socio.'] },
   ];
 
+  // ======================= Laboratorio (juego libre, sin preguntas) =======================
+  // Mesa 3D (Mesa 7, 22 dic 2026; docs/3d.md): todo sale de nucleo/proporcion3d.js (pieza ari-proporcion-3d); la figura,
+  // la lectura y los retos usan el mismo número. El queso (proporcional al cubo) no va aquí: adelantaría la predicción de
+  // la idea 3; por lo mismo, la obra es de 96 horas-obrero y no la del muro que se predice en la idea 4.
+  const p3 = val => (typeof module === 'object' && module.exports ? require('../../../nucleo/proporcion3d.js') : self.Proporcion3D).escena(val);
+  const LUGARES3 = [{ valor: 'tanque', texto: 'Tanque y caños' }, { valor: 'engranajes', texto: 'Engranajes' },
+    { valor: 'muro', texto: 'Obreros y muro' }, { valor: 'linterna', texto: 'Linterna' }];
+  const mesaParejas3d = {
+    id: 'parejas-3d', titulo: 'Cuatro parejas que cambian juntas', pieza: 'ari-proporcion-3d',
+    consigna: 'Elige una escena y cambia n: caños, obreros, metros a la pared o grupos de 8 dientes. Las horas solo cuentan en el muro. El tiempo va acelerado.',
+    controles: [
+      { id: 'caso', etiqueta: 'Escena', opciones: LUGARES3, inicio: 'tanque' },
+      { id: 'n', etiqueta: 'n', color: 'c-o', min: 1, max: 6, paso: 1, inicio: 2, decimales: 0 },
+      { id: 'h', etiqueta: 'Horas al día', color: 'c-d', min: 4, max: 8, paso: 2, inicio: 8, unidad: 'h', decimales: 0 },
+      { id: 't', etiqueta: 'Avance', min: 0, max: 1, paso: 0.02, inicio: 0, decimales: 2, auto: { velocidad: 0.15, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: p3(val).datos, estado: {} }),
+    lectura: val => {
+      const r = p3(val), y = I(f2(r.y));
+      if (r.caso === 'tanque') return [O(`${r.x} L/min`), ' × ', y, I(' min'), ' = ', K('600 L')];
+      if (r.caso === 'engranajes') return [O(`${r.x} dientes`), ' × ', y, I(' vueltas'), ' = ', K('48')];
+      if (r.caso === 'muro') return [O(f0(r.x)), ' × ', { v: 'c-d', t: `${r.h} h` }, ' × ', y, I(' días'), ' = ', K('96')];
+      return [O(`${r.x}²`), ' × ', y, I(' rayos'), ' = ', K('36')];
+    },
+    invitaciones: [
+      { texto: 'Llena el tanque en justo 15 minutos.',
+        logrado: val => val.caso === 'tanque' && Math.abs(p3(val).y - 15) < 1e-9,
+        bien: 'Con 4 caños entran 40 L por minuto, y 40 × 15 = 600.',
+        pista: 'Busca cuántos litros por minuto, multiplicados por 15, dan 600.' },
+      { texto: 'Guarda dos tanques: uno con el doble de caños que el otro.',
+        logrado: (val, gs) => val.caso === 'tanque' && gs.some(q => q.caso === 'tanque' && q.n === val.n) && gs.some(q => q.caso === 'tanque' && (q.n === 2 * val.n || val.n === 2 * q.n)),
+        bien: 'Con el doble de caños, el tiempo queda en la mitad: caños y tiempo son inversamente proporcionales.',
+        pista: 'Guarda el tanque con 2 caños, cambia a 4 y guarda otra vez.' },
+      { texto: 'Haz que la rueda dorada dé justo 3 vueltas.',
+        logrado: val => val.caso === 'engranajes' && Math.abs(p3(val).y - 3) < 1e-9,
+        bien: 'Por el contacto pasan 48 dientes: una rueda de 16 da 3 vueltas.',
+        pista: 'Pasan 48 dientes. Busca la rueda cuyos dientes, por 3, dan 48.' },
+      { texto: 'Termina el muro en 4 días, sin pasar de 6 horas diarias.',
+        logrado: val => val.caso === 'muro' && val.h <= 6 && Math.abs(p3(val).y - 4) < 1e-9,
+        bien: 'El bloque cambia de forma, pero siempre tiene 96 cubos: obreros × horas × días.',
+        pista: 'Obreros por horas tiene que dar 24, porque 24 × 4 = 96.' },
+      { texto: 'Aleja la linterna hasta que cada cuadro reciba 4 rayos.',
+        logrado: val => val.caso === 'linterna' && Math.abs(p3(val).y - 4) < 1e-9,
+        bien: 'A 3 m, los 36 rayos se abren sobre 3 × 3 = 9 cuadros: la luz es inversamente proporcional al cuadrado de la distancia.',
+        pista: 'Los 36 rayos se reparten entre n × n cuadros.' },
+    ],
+  };
+
   return {
     unidad: 'aritmetica.magnitudes-proporcionales',
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/arit-magnitudes.js'],
+    requiere: ['/nucleo/kit/piezas/arit-magnitudes.js', '/nucleo/proporcion3d.js', '/nucleo/kit/piezas/ari-proporcion-3d.js'],
     letras: {
       x: 'la magnitud que se elige o se da primero',
       y: 'la magnitud que responde: la que se estudia',
       z: 'otra magnitud de la que depende y',
       k: 'la constante: el cociente, el producto o el número que no cambia; en el reparto, lo que toca a cada unidad de índice',
-      n: 'el número de obreros',
       h: 'las horas de trabajo por día',
       d: 'los días de trabajo',
       e: 'la eficiencia: lo que rinde un obrero comparado con otro',
       T: 'el total que se reparte',
       A: 'la parte del primero', B: 'la parte del segundo', C: 'la parte del tercero',
       a: 'el índice del primero', b: 'el índice del segundo', c: 'el índice del tercero',
+      n: 'el número de obreros; en la mesa 3D, la cantidad que se elige',
       m: 'un valor que falta en una tabla',
     },
     glosario: GLOSARIO,
@@ -2453,5 +2501,7 @@
       fuente: { titulo: 'O’Connor y Robertson, Fibonacci — MacTutor', url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Fibonacci/' },
     },
     ideas: IDEAS,
+    laboratorio: [mesaParejas3d],
+    laboratorioIdeas: { 'parejas-3d': ['inversa', 'varias', 'compuesta'] },
   };
 });

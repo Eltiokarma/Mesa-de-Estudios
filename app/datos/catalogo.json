@@ -3913,7 +3913,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/magnitudes-proporcionales.js",
       "requiere": [
-       "/nucleo/kit/piezas/arit-magnitudes.js"
+       "/nucleo/kit/piezas/arit-magnitudes.js",
+       "/nucleo/proporcion3d.js",
+       "/nucleo/kit/piezas/ari-proporcion-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -3924,7 +3926,7 @@
        "reparto": "Reparto directamente proporcional",
        "inverso-compuesto": "Reparto inverso y compuesto"
       },
-      "terminos": 43
+      "terminos": 45
      },
      "apertura": "/contenido/aperturas/aritmetica/magnitudes-proporcionales.js"
     },
