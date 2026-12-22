@@ -34,10 +34,10 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/materia-energia/motor.js')) : fabrica(root.Kit, root.MotorMateria);
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/materia-energia/motor.js'), () => require('../../../nucleo/materia3d.js')) : fabrica(root.Kit, root.MotorMateria, () => root.Materia3D);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, Motor) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, Motor, materia3d) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   // Un color fijo por magnitud en toda la unidad (molde §5b): la tabla de la unidad, la misma en la teoría y en la
@@ -3233,6 +3233,57 @@
   };
 
   // ---------- Laboratorio ----------
+  // Mesa «Separar o transformar» (Mesa 7, 22 dic 2026; docs/3d.md): cuatro separaciones y dos cambios, uno físico y uno
+  // químico, con las partículas a la vista. Todo sale de nucleo/materia3d.js: la figura, la lectura y los retos.
+  const m3 = val => materia3d().escena(val);
+  const g3 = x => vO(`${f(x, 1)} g`);
+  const terminado = q => m3(q).listo;
+  const mesaMateria3d = {
+    id: 'separar-3d', titulo: 'Separar o transformar', pieza: 'quim-materia-3d',
+    consigna: 'Elige un montaje: funciona solo, más rápido que en la realidad. Gíralo y sigue a las partículas, dibujadas enormes. Cambia la cantidad.',
+    controles: [
+      { id: 'caso', etiqueta: 'Montaje', inicio: 'filtrar', opciones: [{ valor: 'filtrar', texto: 'Filtrar arena' }, { valor: 'destilar', texto: 'Destilar agua con sal' }, { valor: 'iman', texto: 'Imán y limaduras' },
+        { valor: 'decantar', texto: 'Decantar aceite' }, { valor: 'yodo', texto: 'Calentar yodo' }, { valor: 'papel', texto: 'Quemar papel' }] },
+      { id: 'm', etiqueta: 'Cantidad', color: 'c-o', min: 10, max: 40, paso: 10, inicio: 20, unidad: 'g', decimales: 0 },
+      { id: 't', etiqueta: 'Avance', min: 0, max: 1, paso: 0.05, inicio: 0, decimales: 2, auto: { velocidad: 0.1, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: m3(val).datos, estado: {} }),
+    lectura: val => {
+      const q = m3(val).masas;
+      if (val.caso === 'filtrar') return ['En el papel, ', g3(q.solido), ' de arena; en el vaso, ', g3(q.pasa), ' de agua'];
+      if (val.caso === 'destilar') return ['En el matraz, ', g3(q.solido), ' de sal; en el vaso, ', g3(q.pasa), ' de agua'];
+      if (val.caso === 'iman') return ['En el imán, ', g3(q.pasa), ' de hierro; en la bandeja, ', g3(q.queda)];
+      if (val.caso === 'decantar') return ['Arriba, ', g3(q.solido), ' de aceite; en el vaso, ', g3(q.pasa), ' de agua'];
+      if (val.caso === 'yodo') return ['Yodo sólido: ', g3(q.queda), '; yodo gas: ', g3(q.pasa)];
+      return ['Papel: ', g3(q.queda), '; CO₂: ', g3(q.CO2), '; agua: ', g3(q.H2O)];
+    },
+    invitaciones: [
+      { texto: 'Guarda terminados el yodo que se calienta y el papel que se quema.',
+        logrado: (val, gs) => ['yodo', 'papel'].every(c => gs.some(q => q.caso === c && terminado(q))),
+        bien: 'El yodo sigue siendo I₂: cambio físico. Los átomos del papel formaron CO₂ y H₂O: cambio químico.',
+        pista: 'Lleva el avance hasta el final en cada uno y guárdalo.' },
+      { texto: 'Pausa el filtro cuando en el vaso haya entre 35 y 45 g de agua.',
+        logrado: val => val.caso === 'filtrar' && m3(val).masas.pasa >= 35 && m3(val).masas.pasa <= 45,
+        bien: 'El agua atraviesa el papel y la arena no: los granos son mucho más grandes que los huecos.',
+        pista: 'Mueve el avance cerca de la mitad.' },
+      { texto: 'Destila hasta que en el matraz queden solo 30 g de sal.',
+        logrado: val => val.caso === 'destilar' && val.m === 30 && terminado(val),
+        bien: 'El agua hierve y se va como vapor. La sal no hierve a esa temperatura y se queda.',
+        pista: 'Elige la cantidad de sal y lleva el avance hasta el final.' },
+      { texto: 'Pausa el imán cuando ya levantó parte del hierro, pero no todo.',
+        logrado: val => val.caso === 'iman' && m3(val).masas.pasa > 0 && !terminado(val),
+        bien: 'El imán atrae al hierro y no a la arena. Ninguno de los dos cambia de sustancia.',
+        pista: 'Detén el avance con el imán sobre la bandeja.' },
+      { texto: 'Con el embudo de llave, junta justo 80 g de agua sin una gota de aceite.',
+        logrado: val => val.caso === 'decantar' && m3(val).masas.pasa === 80,
+        bien: 'El aceite flota porque es menos denso: el agua sale primero y la llave se cierra a tiempo.',
+        pista: 'La mezcla pesa 100 g: ¿cuánto aceite debe tener?' },
+      { texto: 'Quema papel hasta formar más de 50 g de CO₂.',
+        logrado: val => val.caso === 'papel' && m3(val).masas.CO2 > 50,
+        bien: 'Sale más CO₂ que papel había: el resto de la masa la puso el oxígeno del frasco.',
+        pista: 'Con más papel se forma más CO₂.' },
+    ],
+  };
   // Mesa 1: 10 g de hielo desde la temperatura que se elija, al nivel del mar, hasta pasar los 100 °C: aparece la meseta
   // de hervir junto a la de fundir. En calorías, con valores de libro: hielo y vapor 0,5 cal/(g·°C), agua 1; fusión 80 y
   // ebullición 540 cal/g.
@@ -3269,7 +3320,8 @@
     estado: 'completa',
     // En orden: la paleta de elementos antes que quim-particulas (define las variables --el-*), el motor de la escena
     // antes que la unidad, y quim-particulas antes que quim-vasos (que dibuja sus especies).
-    requiere: ['/nucleo/elementos.js', '/plantillas/materia-energia/motor.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/quim-vasos.js', '/nucleo/kit/piezas/quim-cocina.js'],
+    requiere: ['/nucleo/elementos.js', '/plantillas/materia-energia/motor.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/quim-vasos.js', '/nucleo/kit/piezas/quim-cocina.js',
+      '/nucleo/materia3d.js', '/nucleo/kit/piezas/quim-materia-3d.js'],
     historia: {
       texto: 'En el siglo XVIII, para entender una combustión había que decidir qué pesar: solo el sólido o también el aire. Las mediciones de Lavoisier y de otros mostraron que una muestra puede ganar masa al tomar un gas, y por eso importa dónde termina el sistema que se estudia. La relación entre masa y energía llegó mucho después, con la física del siglo XX.',
       pregunta: '¿Qué pesarías para saber si algo pierde masa al quemarse?',
@@ -3310,6 +3362,14 @@
         simple: 'Una zona pareja con borde: el aceite sobre el agua forma una aparte.',
         ejemplos: ['Agua con aceite: dos fases, una sobre otra.', 'Agua con azúcar disuelto: una sola fase.',
           'Agua con arena en el fondo: dos fases, la del agua y la de la arena.'], ver: ['componente'] },
+      { termino: 'filtrar', formas: ['filtrar', 'filtra', 'papel filtro'], def: 'Separar un sólido de un líquido con un papel de huecos muy finos.',
+        ejemplos: ['El café pasado: el agua cruza el filtro y el café molido se queda.'], ver: ['mezcla heterogénea'] },
+      { termino: 'destilar', formas: ['destilar', 'destila', 'destilación'], def: 'Separar un líquido hirviéndolo y enfriando su vapor hasta que vuelva a ser líquido.',
+        ejemplos: ['Sacar agua pura del agua con sal.'], ver: ['mezcla homogénea'] },
+      { termino: 'decantar', formas: ['decantar', 'decanta', 'decantación'], def: 'Separar dos partes de una mezcla que se acomodan una sobre otra, dejando salir solo una.',
+        ejemplos: ['Dejar salir el agua que queda debajo del aceite.'], ver: ['mezcla heterogénea', 'densidad'] },
+      { termino: 'limaduras', formas: ['limaduras', 'limaduras de hierro'], def: 'Pedacitos muy finos de metal que saltan al limar una pieza.',
+        ejemplos: ['El polvo gris que queda al limar un clavo.'] },
       { termino: 'componente', formas: ['componente', 'componentes'], def: 'Cada sustancia distinta de un sistema o de una mezcla.',
         ejemplos: ['Agua con azúcar: dos componentes, el agua y el azúcar.', 'Agua con aceite y arena: tres componentes.',
           'El agua destilada: un solo componente.'], ver: ['fase', 'mezcla'] },
@@ -3420,6 +3480,7 @@
     // (fundir y hervir); la segunda llega a un gramo y lo traduce a balones de gas. Las lecturas dicen
     // entradas y resultado, para que un caso guardado se lea solo.
     laboratorio: [
+      mesaMateria3d,
       {
         id: 'hielo-a-vapor', titulo: 'Del hielo al vapor', pieza: 'quim-cocina',
         consigna: 'El calor entra solo y el punto recorre la curva. Compara el largo de las dos mesetas y elige a qué temperatura empieza el hielo.',
@@ -3472,6 +3533,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'separar-3d': ['sustancia-mezcla', 'fisico-quimico-nuclear'],
       'hielo-a-vapor': ['calor-sensible-latente'],
       'gramo-carbon': ['masa-energia'],
     },

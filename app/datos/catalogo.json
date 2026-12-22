@@ -1399,7 +1399,9 @@
        "/plantillas/materia-energia/motor.js",
        "/nucleo/kit/piezas/quim-particulas.js",
        "/nucleo/kit/piezas/quim-vasos.js",
-       "/nucleo/kit/piezas/quim-cocina.js"
+       "/nucleo/kit/piezas/quim-cocina.js",
+       "/nucleo/materia3d.js",
+       "/nucleo/kit/piezas/quim-materia-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -1410,7 +1412,7 @@
        "masa-energia": "Poca masa, muchísima energía",
        "vida-media": "La mitad cada cierto tiempo"
       },
-      "terminos": 55
+      "terminos": 59
      },
      "apertura": "/contenido/aperturas/quimica/materia-y-energia.js"
     },
@@ -1914,7 +1916,7 @@
        "pureza-rendimiento": "Pureza y rendimiento",
        "masa-equivalente": "Equivalente y masa equivalente"
       },
-      "terminos": 47
+      "terminos": 48
      }
     },
     {
@@ -2090,7 +2092,7 @@
        "diluir-y-retirar": "Diluir, retirar y mezclar",
        "estequiometria-solucion": "Reaccionar en solución"
       },
-      "terminos": 60
+      "terminos": 61
      }
     },
     {
@@ -2533,7 +2535,7 @@
        "combustion": "Con poco oxígeno sale CO",
        "mena-ley-metal": "La ley no es la pureza"
       },
-      "terminos": 37
+      "terminos": 38
      }
     },
     {
@@ -2589,7 +2591,7 @@
        "polimeros-adicion": "No toda unión suelta agua",
        "superficie-nano-corrosion": "Más pedazos, más superficie"
       },
-      "terminos": 49
+      "terminos": 50
      }
     }
    ]
