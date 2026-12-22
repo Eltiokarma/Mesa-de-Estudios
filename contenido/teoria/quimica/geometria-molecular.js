@@ -1693,8 +1693,13 @@
         },
         lectura: v => {
           const s = regionesDe(v);
-          if (REALES.includes(v.mol)) return [`${M.molecula(v.mol).formula}: ${s.dominios} regiones, ${s.forma}. Ángulo `, An(gradosTxt(s.menor.grados))];
-          return [`Regiones: ${s.regiones}. Forma: ${s.forma}. Ángulo `, An(gradosTxt(s.menor.grados))];
+          // Revisión del 22 dic: mientras las regiones se mueven no se nombra la forma final junto a un ángulo de paso
+          // («octaédrica. Ángulo 74,7°» se contradice). Con pares libres, el ángulo es el del modelo, y la lectura lo dice.
+          const quien = REALES.includes(v.mol) ? `${M.molecula(v.mol).formula}: ${s.dominios} regiones` : `Regiones: ${s.regiones}`;
+          if (!s.quieto) return [`${REALES.includes(v.mol) ? quien : s.dominios + ' regiones'}. Se acomodan: ángulo `, An(gradosTxt(s.menor.grados))];
+          const ang = s.m > 0 && Math.abs(s.menor.grados - s.ideal) > 0.05 ? 'Ángulo del modelo ' : 'Ángulo ';
+          if (REALES.includes(v.mol)) return [`${quien}, ${s.forma}. ${ang}`, An(gradosTxt(s.menor.grados))];
+          return [`${quien}. Forma: ${s.forma}. ${ang}`, An(gradosTxt(s.menor.grados))];
         },
         montar: montarArma,
         invitaciones: [
