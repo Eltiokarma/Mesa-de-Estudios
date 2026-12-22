@@ -2341,7 +2341,7 @@
   const lados3 = v => [0, 1, 2].map(k => f2(k < v.n ? 10 + v.r / 10 : 10)).join(' × ');
   const mesaDeuda3d = {
     id: 'deuda-3d', titulo: 'La deuda en cubitos', pieza: 'ari-interes-3d',
-    consigna: 'Cada cubito vale S/ 1: el capital mide 10\u00a0×\u00a010\u00a0×\u00a010. Cambia la tasa y los periodos, y gira para mirar por detrás.',
+    consigna: 'Cada cubito vale S/ 1. Cambia la tasa y los periodos, y gira para mirar por detrás.',
     controles: [
       { id: 'caso', etiqueta: 'Caso', opciones: [{ valor: 'prestamo', texto: 'Compuesto' }, { valor: 'contraste', texto: 'Comparar' }, { valor: 'seguido', texto: 'En un año' }, { valor: 'caja', texto: 'Simple' }], inicio: 'prestamo' },
       { id: 'r', etiqueta: 'Tasa (r)', color: 'c-i', min: 6, max: 30, paso: 6, inicio: 12, unidad: '%', decimales: 0 },
