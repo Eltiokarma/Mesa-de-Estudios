@@ -149,7 +149,8 @@
       lista(d.cuerpos).forEach((c, i) => {
         const m = q.mallas[i]; m.visible = !c.oculto;
         m.position.set(...aEsc(d, c.en)); m.rotation.set(c.rx || 0, 0, c.rz || 0);
-        if (c.tipo !== 'marco') m.scale.set(...c.tam.map(x => Math.max(1e-4, x * k)));
+        // Lo oculto se encoge del todo: una losa invisible con tamaño en dos ejes atenuaba el rótulo del volumen (vivo3d la cuenta como tapa).
+        if (c.tipo !== 'marco') m.scale.set(...c.tam.map(x => (c.oculto ? 1e-4 : Math.max(1e-4, x * k))));
       });
       lista(d.rotulos).forEach((r, i) => {
         const w = q.rotulos[i]; w.pos.set(...aEsc(d, r.en)); w.ver = !r.oculto; w.el.style.visibility = r.oculto ? 'hidden' : '';
