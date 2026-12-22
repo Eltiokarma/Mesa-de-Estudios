@@ -1,0 +1,46 @@
+// Teoria.actuan: qué controles actúan en el caso elegido de una mesa (docs/laboratorio.md, punto 3 del 22 dic 2026).
+const test = require('node:test');
+const assert = require('node:assert');
+const T = require('./teoria.js');
+
+// Una mesa con dos casos: en «resorte» la masa estira el resorte y el ángulo no pinta nada; en «plano» actúan los dos.
+const mesa = {
+  controles: [
+    { id: 'caso', etiqueta: 'Caso', opciones: [{ valor: 'resorte', texto: 'Resorte' }, { valor: 'plano', texto: 'Plano' }] },
+    { id: 'm', etiqueta: 'Masa', min: 1, max: 5, paso: 1, inicio: 2 },
+    { id: 'ang', etiqueta: 'Ángulo', min: 0, max: 60, paso: 15, inicio: 30 },
+    { id: 'f', etiqueta: 'Fuerza', min: 0, max: 10, paso: 5, inicio: 0 },
+  ],
+  dibujo: v => ({ datos: v.caso === 'resorte' ? { x: v.m * 2 } : { m: v.m, ang: v.ang, empuje: v.f * v.ang } }),
+  lectura: v => [`x = ${v.caso === 'resorte' ? v.m * 2 : v.m}`],
+};
+
+test('un control que no cambia nada en el caso elegido no actúa', () => {
+  assert.deepStrictEqual(T.actuan(mesa, { caso: 'resorte' }), { caso: true, m: true, ang: false, f: false });
+  assert.deepStrictEqual(T.actuan(mesa, { caso: 'plano' }), { caso: true, m: true, ang: true, f: true });
+});
+
+test('depende del caso (las opciones), no de dónde estén los deslizadores', () => {
+  // Con f = 0 el ángulo no cambia el empuje, pero sí cambia el dibujo; y con ang = 0 la fuerza se prueba en otros valores.
+  assert.strictEqual(T.actuan(mesa, { caso: 'plano', ang: 0, f: 0 }).f, true);
+  assert.deepStrictEqual(T.actuan(mesa, { caso: 'plano', m: 5 }), T.actuan(mesa, { caso: 'plano', m: 1 }));
+});
+
+test('sin valores usa el inicio de la mesa', () => {
+  assert.deepStrictEqual(T.actuan(mesa), T.actuan(mesa, { caso: 'resorte' }));
+});
+
+test('el control puede decirlo él mismo con `actua`, y manda sobre la prueba', () => {
+  const m2 = Object.assign({}, mesa, { controles: mesa.controles.map(c => (c.id === 'm' ? Object.assign({}, c, { actua: v => v.caso !== 'resorte' }) : c)) });
+  assert.strictEqual(T.actuan(m2, { caso: 'resorte' }).m, false);
+  assert.strictEqual(T.actuan(m2, { caso: 'plano' }).m, true);
+});
+
+test('si el dibujo falla al probar, el control cuenta como activo', () => {
+  const rota = { controles: [{ id: 'a', etiqueta: 'A', min: 0, max: 2, paso: 1, inicio: 1 }], dibujo: () => { throw new Error('x'); } };
+  assert.deepStrictEqual(T.actuan(rota), { a: true });
+});
+
+test('una mesa sin controles devuelve un objeto vacío', () => {
+  assert.deepStrictEqual(T.actuan({ dibujo: () => ({ datos: {} }) }), {});
+});

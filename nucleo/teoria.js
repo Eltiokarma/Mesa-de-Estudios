@@ -743,6 +743,43 @@
     return Math.round(r * 1e6) / 1e6;
   }
 
+  // Qué controles actúan en el caso elegido (22 dic 2026, docs/laboratorio.md): en una mesa con varios casos (un control
+  // de opciones que elige «semáforo», «sube y baja»…), algunos controles no cambian nada en ciertos casos y no deben
+  // verse como activos. Devuelve { idControl: true | false }. Un control actúa si, con las opciones como están, moverlo
+  // cambia el dibujo, la lectura o una manija; se prueba con los demás deslizadores en su inicio, su mínimo y su máximo,
+  // así el resultado depende solo del caso (las opciones) y no salta mientras se desliza. Un control puede decirlo él
+  // mismo con `actua: valores => boolean`, que manda sobre la prueba. Si algo falla al probar, el control cuenta como activo.
+  function actuan(juego, valores) {
+    const ctr = (juego && juego.controles) || [], arr = (juego && juego.arrastres) || [], out = {};
+    const firma = v => { try {
+      return JSON.stringify([juego.dibujo(v), juego.lectura ? juego.lectura(v) : '', arr.map(a => a.donde(v))], (k, x) => (typeof x === 'function' ? '' : x));
+    } catch (e) { return null; } };
+    const actual = Object.assign(inicio(juego), valores || {});
+    const bases = ['inicio', 'min', 'max'].map(cual => {
+      const b = {};
+      for (const c of ctr) b[c.id] = c.opciones ? actual[c.id] : c[cual];
+      return b;
+    });
+    for (const c of ctr) {
+      if (typeof c.actua === 'function') { let r = true; try { r = c.actua(Object.assign({}, actual)) !== false; } catch (e) { r = true; } out[c.id] = r; continue; }
+      const otros = c.opciones ? c.opciones.map(o => o.valor)
+        : [c.min, c.max, ajustar(c, (c.min + c.max) / 2), ajustar(c, c.inicio + c.paso), ajustar(c, c.inicio - c.paso)];
+      let actua = false;
+      for (const b of bases) {
+        const f0 = firma(b);
+        if (f0 === null) { actua = true; break; }
+        for (const x of otros) {
+          if (x === b[c.id]) continue;
+          const f = firma(Object.assign({}, b, { [c.id]: x }));
+          if (f === null || f !== f0) { actua = true; break; }
+        }
+        if (actua) break;
+      }
+      out[c.id] = actua;
+    }
+    return out;
+  }
+
   // La figura de «La regla» (Gerson, mesa del 18 nov): la regla puede traer su propio dibujo, `regla.dibujo` = { pieza?,
   // datos, estado? }, con las mismas letras de la regla. Si no lo trae, va la figura del último paso de «Mira», como
   // antes. La pieza, si el dibujo no la dice: la de la regla, la de «Mira» o la de la idea. Devuelve { pieza, datos, estado }.
@@ -778,6 +815,6 @@
 
   // Las faltas de una unidad con calidad 2 que una excepción con fecha deja pasar (la lista de pendientes de la unidad).
   const pendientes = (def, o = {}) => (def && def.calidad >= 2 && Reglas ? Reglas.aplicar(def, o, api).pendientes.map(h => `${h.donde}: [${h.regla}] ${h.que} (pendiente desde ${h.fecha}: ${h.motivo})`) : []);
-  const api = { unidad, unidades, problemas, pendientes, plano, inicio, ajustar, grilla, barajar, ordenAhoraTu, figuraRegla, ejemplosAbiertos, numerosDe, textoSVG, textoMundo, PERSONAJES, ACTUACION, PRESUPUESTO, MOMENTOS, momentosDe, PASOS_RESUELTO, palabras };
+  const api = { unidad, unidades, problemas, pendientes, plano, inicio, ajustar, grilla, actuan, barajar, ordenAhoraTu, figuraRegla, ejemplosAbiertos, numerosDe, textoSVG, textoMundo, PERSONAJES, ACTUACION, PRESUPUESTO, MOMENTOS, momentosDe, PASOS_RESUELTO, palabras };
   return api;
 });
