@@ -2459,9 +2459,6 @@
       { termino: 'glorieta', formas: ['glorieta', 'glorietas'], def: 'Construcción abierta de un parque, con techo sobre columnas y piso en forma de polígono.',
         simple: 'El quiosco con techo que hay en algunos parques.',
         ejemplos: ['La glorieta de la plaza tiene ocho columnas.', 'La banda toca en la glorieta los domingos.', 'Su piso suele ser un hexágono o un octógono regular.'] },
-      { termino: 'poliedro', formas: ['poliedro', 'poliedros'], def: 'Cuerpo cerrado cuyas caras son todas polígonos.',
-        simple: 'Un cuerpo de caras planas, sin partes curvas.',
-        ejemplos: ['Un dado es un poliedro de seis caras cuadradas.', 'Una pirámide es un poliedro.', 'Una lata no es un poliedro: su costado es curvo.'] },
       // Idea 3.
       { termino: 'polígono notable', formas: ['polígonos notables', 'polígono notable', 'notables', 'notable'], def: 'El triángulo, el cuadrado o el hexágono regular inscritos: su lado y su apotema salen del radio.',
         simple: 'Un inscrito cuyas medidas se sacan directo del radio.',
