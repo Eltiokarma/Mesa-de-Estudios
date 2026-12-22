@@ -6,7 +6,7 @@ Encargo de Gerson: avanzar todo el 3D que se pueda, sin tocar lo que corrige la 
 
 **La pregunta** es la de `docs/auditoria-laboratorio.md`: ¿qué se pierde si la mesa se mira desde una vista fija? Esta clasificación se hizo leyendo las ideas, las mesas y las Predice de cada unidad, antes de construir. Si al armar una mesa resulta que un caso se entiende igual en plano, se cambia ese caso y se anota abajo.
 
-## Ganan con volumen (20)
+## Ganan con volumen (22)
 
 | Lote | Unidad | Qué se ve solo al girar o al salir del plano |
 | --- | --- | --- |
@@ -18,20 +18,24 @@ Encargo de Gerson: avanzar todo el 3D que se pueda, sin tocar lo que corrige la 
 | 1 (lista) | aritmetica.divisibilidad | El cubo de 1000 se parte en 8, la placa de 100 en 4 |
 | 1 (lista) | aritmetica.razones-y-proporciones | Tres medidas con la misma razón: cambia el tamaño y no la forma |
 | 1 (lista) | geometria.triangulos | Los ángulos se juntan doblando el papel fuera del plano |
-| 2 | geometria.segmentos-y-angulos | Un ángulo se mide en su plano: visto de lado engaña. Rectas que no se cortan y no son paralelas |
-| 2 | geometria.poligonos-y-cuadrilateros | Un cuadrilátero que se dobla por su diagonal deja de ser plano |
-| 2 | algebra.ecuaciones-polinomiales | Las tres raíces como aristas de una caja: suma, caras y volumen son los coeficientes |
-| 2 | aritmetica.interes-y-descuento | Tres períodos de interés compuesto son tres direcciones de un bloque |
-| 2 | aritmetica.conjuntos | Los subconjuntos de tres elementos son los vértices de un cubo; A × B × C es una caja |
-| 2 | aritmetica.porcentajes | Largo, ancho y alto cambian cada uno en su porcentaje: ¿y el volumen? |
-| 2 | razonamiento-matematico.trazos-y-perimetros | Recorrer las aristas de un sólido de un solo trazo |
+| 2 (lista) | geometria.segmentos-y-angulos | Un ángulo se mide en su plano: su sombra en la pared da otro número |
+| 2 (lista) | geometria.poligonos-y-cuadrilateros | Un toldo de cuatro esquinas parece plano desde arriba, y sus ángulos no suman 360° |
+| 2 (lista) | algebra.ecuaciones-polinomiales | Dos raíces son dos bandejas distintas con el mismo volumen; otra raíz no cabe en el objeto |
+| 2 (lista) | aritmetica.interes-y-descuento | Tres períodos de interés compuesto son tres direcciones de un bloque |
+| 2 (lista) | aritmetica.conjuntos | Los subconjuntos de tres elementos son los vértices de un cubo; A × B × C es una caja |
+| 2 (lista) | aritmetica.porcentajes | Largo, ancho y alto cambian cada uno en su porcentaje: ¿y el volumen? |
+| 2 (lista) | razonamiento-matematico.trazos-y-perimetros | Recorrer las aristas de un sólido de un solo trazo |
 | 2 | razonamiento-matematico.arreglos-numericos | En un cubo cada vértice se cuenta en tres caras |
 | 3 | trigonometria.ecuaciones-trigonometricas | La hélice: desde arriba dos puntos, de costado infinitas soluciones |
 | 3 | trigonometria.reduccion-al-primer-cuadrante | Quitar vueltas es bajar pisos de una escalera de caracol |
 | 3 | algebra.tipos-de-funciones-e-inversa | Voltear una lámina transparente: f(−x) y la inversa se ven por detrás |
 | 3 | razonamiento-matematico.tablas-graficos-y-suficiencia | Un gráfico en perspectiva engaña: al girarlo, la misma barra parece otra |
+| 4 | algebra.valor-absoluto-y-radicales | El alcance de una antena es una esfera: la calle queda cubierta en un tramo, y la altura que lo acorta no se ve desde arriba |
+| 4 | trigonometria.arcos-compuestos | El fondo del ropero no se ve de frente, y decide si se puede parar bajo el techo |
 
-## Se quedan en 2D (19)
+Las dos del lote 4 estaban primero en 2D (22 dic). Al releer sus ideas apareció una escena donde sí se pierde algo en vista fija.
+
+## Se quedan en 2D (17)
 
 | Unidad | Motivo |
 | --- | --- |
@@ -39,7 +43,6 @@ Encargo de Gerson: avanzar todo el 3D que se pueda, sin tocar lo que corrige la 
 | algebra.inecuaciones | Signos sobre la recta |
 | algebra.logica-y-conjuntos | Tablas y diagramas de Venn. El cubo de subconjuntos va en aritmetica.conjuntos; aquí se repetiría |
 | algebra.numeros-reales | Intervalos en la recta |
-| algebra.valor-absoluto-y-radicales | Distancias en la recta y gráficas en el plano |
 | aritmetica.cuatro-operaciones | Cifras en columnas y bolsitas en fila; los bloques por orden ya están en numeración |
 | aritmetica.logica-proposicional | Tablas de verdad: filas y columnas |
 | aritmetica.razonamiento-numerico | Cuentas paso a paso, sin figura |
@@ -48,8 +51,7 @@ Encargo de Gerson: avanzar todo el 3D que se pueda, sin tocar lo que corrige la 
 | razonamiento-matematico.planteo-de-ecuaciones | Barras y repartos; un tanque en 3D sería adorno |
 | razonamiento-matematico.razonamiento-deductivo | Cuadro de doble entrada: en un cubo de casillas unas tapan a otras |
 | razonamiento-matematico.verdades-y-mentiras | Se comparan frases |
-| trigonometria.arcos-compuestos | Los dos giros van en el mismo plano |
-| trigonometria.arcos-multiples | Igual: un solo plano de giro |
+| trigonometria.arcos-multiples | Los giros van en un solo plano |
 | trigonometria.areas-y-lineas-notables | Triángulos y cuadriláteros planos: la perspectiva deforma justo lo que se mide |
 | trigonometria.funciones-trigonometricas-inversas | La rama que se elige se ve en la rueda y en la gráfica |
 | trigonometria.identidades-fundamentales | Triángulos en la circunferencia, un solo plano |
