@@ -106,15 +106,15 @@
       const L = z.im + 0.5, s = -L + 2 * L * t / T_MAX, q = { re: z.re, im: s };
       const c = op('conjugado', { z }), alto = im => (z.im * z.im - im * im) * ALTO;
       out.res = c; out.s = s; out.p = z.im * z.im - s * s;
-      objetos.push({ tipo: 'caja', en: [0, -0.02, 0], tam: [10, 0.04, 8], mat: 'agua', op: 0.55 });
-      const xm = 2.2, yT = (xm * xm + z.im * z.im) * ALTO, cable = [], arco = [];
-      for (const sg of [-1, 1]) objetos.push({ tipo: 'caja', en: [z.re + sg * xm, yT / 2, 0], tam: [0.26, yT + 0.2, 0.5], mat: 'torre' });
+      objetos.push({ tipo: 'caja', en: [0, -0.02, 0], tam: [11.4, 0.04, 8], mat: 'agua', op: 0.55 });
+      const xm = 2.5, yT = (xm * xm + z.im * z.im) * ALTO, cable = [], arco = [];
+      for (const sg of [-1, 1]) objetos.push({ tipo: 'caja', en: [z.re + sg * xm, yT / 2, 0], tam: [0.18, yT + 0.2, 0.36], mat: 'torre' });
       for (let k = 0; k <= 24; k++) { const x = -xm + 2 * xm * k / 24; cable.push([z.re + x, (x * x + z.im * z.im) * ALTO, 0]); const y = -L + 2 * L * k / 24; arco.push([z.re, alto(y), -y]); }
       curvas.push({ pts: cable, mat: 'acero', r: 0.06 }, { pts: arco, mat: 'arco', r: 0.17 }, ...[[[-4.9, 0.02, 0], [4.9, 0.02, 0]], [[0, 0.02, 3.9], [0, 0.02, -3.9]]].map(pts => ({ pts, mat: 'eje', r: 0.025 })));
       objetos.push({ tipo: 'esfera', en: [q.re, alto(s), -s], tam: [0.34, 0.34, 0.34], color: 'c-h', movil: true });
       objetos.push({ tipo: 'esfera', en: pl(z, 0), tam: [0.36, 0.36, 0.36], color: 'c-o', sobre: true }, { tipo: 'esfera', en: pl(c, 0), tam: [0.36, 0.36, 0.36], color: 'c-f', sobre: true });
       rotulos.push({ en: pl(z, 0.42), texto: texto(z), color: 'c-o' }, { en: pl(c, 0.42), texto: texto(c), color: 'c-f' }, { en: [5, 0.1, 0], texto: 'Re' }, { en: [0, 0.1, -4.1], texto: 'Im' });
-      vista = { giro: 50, inclinacion: 30 }; distancia = 9.4; centro = [0, 1, 0]; escala = 0.48;
+      vista = { giro: -32, inclinacion: 46 }; distancia = 9.4; centro = [0, 0.8, 0]; escala = 0.45;
       alt = `Un puente: el cable, sobre los x reales, no baja al agua; el arco perpendicular la toca en ${texto(z)} y en ${texto(c)}.`;
     }
     out.datos = { escena: caso, caso, forma: `${caso}|${val.a}|${val.b}`, vista, distancia, centro, escala, objetos, curvas, flechas, rotulos, alt };
