@@ -23,7 +23,8 @@
     antena: { R: 9, a: 8, u: 'm', cerca: 'hay señal', justo: 'justo llega', lejos: 'no llega' },
     dron: { R: 11, a: 7, u: 'm', cerca: 'hay señal', justo: 'justo llega', lejos: 'sin señal' },
     cable: { R: 9, a: 6, u: 'm', cerca: 'flojo', justo: 'tenso', lejos: 'no alcanza' },
-    sismo: { R: 10, a: 9, u: 'km', cerca: 'se siente', justo: 'apenas se siente', lejos: 'no se siente' },
+    // El borde exacto del sismo es un supuesto (uno real se siente cada vez menos): el estado y el rótulo de R lo avisan.
+    sismo: { R: 10, a: 9, u: 'km', cerca: 'se siente (modelo)', justo: 'apenas se siente (modelo)', lejos: 'no se siente (modelo)' },
   };
   const NOMBRES = Object.keys(CASOS);
   const red = (n, k) => Math.round(n * 10 ** k) / 10 ** k;
@@ -33,11 +34,14 @@
   function calcular({ caso, x: x0, d, h }) {
     const x = red(x0, 1);
     const c = CASOS[caso] || CASOS.antena, s = red(Math.abs(x - c.a), 1), D2 = s * s + d * d + h * h, D = Math.sqrt(D2), r2 = c.R * c.R - d * d - h * h;
-    // La comparación usa la distancia que se lee (dos decimales): nunca sale «9 > 9».
-    const Dl = red(D, 2), rel = Dl === c.R ? '=' : Dl < c.R ? '<' : '>';
+    // «Justo» solo con D² = R² exacto. Si la distancia se lee igual a R sin serlo (√81,09 = 9,005 → 9), `casi` dice de qué
+    // lado queda, y la lectura escribe «un poco más» o «un poco menos» en vez de «9 > 9».
+    const Dl = red(D, 2), rel = D2 === c.R * c.R ? '=' : D < c.R ? '<' : '>', casi = rel !== '=' && Dl === c.R ? (rel === '>' ? 'más' : 'menos') : null;
+    // En el cable, la estaca en el río (x ≤ 3) no sirve aunque la cuenta salga: el estado lo dice si el cable llega.
+    const enRio = caso === 'cable' && x <= RIO;
+    const estado = (rel === '=' ? c.justo : rel === '<' ? c.cerca : c.lejos) + (!enRio || rel === '>' ? '' : rel === '=' ? ', pero termina en el río' : '; termina en el río');
     const puntos = r2 < 0 ? [] : r2 === 0 ? [c.a] : [c.a - Math.sqrt(r2), c.a + Math.sqrt(r2)];
-    return { caso, x, d, h, a: c.a, R: c.R, u: c.u, s, D2, D, exacta: Math.abs(Dl - D) < 1e-9, r2, r: r2 < 0 ? null : Math.sqrt(r2), rel, puntos,
-      estado: rel === '=' ? c.justo : rel === '<' ? c.cerca : c.lejos,
+    return { caso, x, d, h, a: c.a, R: c.R, u: c.u, s, D2, D, exacta: Math.abs(Dl - D) < 1e-9, r2, r: r2 < 0 ? null : Math.sqrt(r2), rel, casi, enRio, puntos, estado,
       // En el cable, un punto sirve si cae en tierra firme, dentro de la línea.
       sirven: puntos.filter(p => p <= LARGO && (caso === 'cable' ? p > RIO : p >= 0)) };
   }
@@ -116,8 +120,8 @@
       for (const [i, sx, sz] of [[1, -1, -1], [2, 1, -1], [3, -1, 1], [4, 1, 1]]) C.push(cil(`poste${i}`, 'madera', [a + sx * 0.65, h + 0.8, -d + sz * 0.65], 0.14, 1.7));
       C.push(...arbol('t1', 12.6, -9.3, 1.1), ...arbol('t2', 15.6, -8.6, 1.2));
     } else {
-      // El subsuelo: capas que solo muestran sus caras del fondo, así nunca tapan.
-      [['capa1', 0, 2.6], ['capa2', 2.6, 6], ['capa3', 6, 10]].forEach(([id, y0, y1]) => C.push(caja(id, id, [mx, -(y0 + y1) / 2 - 0.4, mz], [lx, y1 - y0, lz], { dentro: true, tipo: id === 'capa3' ? 'caja' : 'marco' })));
+      // El subsuelo: capas sin tapas que solo muestran sus caras del fondo, así nunca tapan (tampoco vistas desde abajo).
+      [['capa1', 0, 2.6], ['capa2', 2.6, 6], ['capa3', 6, 10]].forEach(([id, y0, y1]) => C.push(caja(id, id, [mx, -(y0 + y1) / 2 - 0.4, mz], [lx, y1 - y0, lz], { dentro: true, tipo: 'marco' })));
       C.push({ id: 'foco', tipo: 'pico', mat: 'foco', en: S, tam: [1.5, 1.5, 1.5] }, cil('epicentro', 'oscuro', [a, 0.05, -d], 0.7, 0.1));
       C.push(...casa('c1', 1.6, -4.5, 'adobe'), ...casa('c2', 15, -7.4, 'muroB'), ...casa('c3', 12.4, -8.8, 'adobe'), ...arbol('t1', 3.8, -8.6));
     }
@@ -155,10 +159,11 @@
       { id: 's', en: [(a + x) / 2, 0.2, fila], texto: `|x − ${a}| = ${num(s)}`, color: 'c-i', oculto: s < 0.05 },
       { id: 'd', en: [a + lado * 1.6, 0, -d * 0.5], texto: `d = ${d}`, oculto: d === 0 },
       { id: 'cero', en: [0, 0.2, fila], texto: '0' },
-      { id: 'R', en: [a + R * (caso === 'cable' ? 0.94 : -0.94), S[1] + (sub ? 0 : 0.8), -d - R * 0.342], texto: `R = ${R} ${q.u}` },
+      { id: 'R', en: [a + R * (caso === 'cable' ? 0.94 : -0.94), S[1] + (sub ? 0 : 0.8), -d - R * 0.342], texto: `R = ${R} ${q.u}${sub ? ' (supuesto)' : ''}` },
     ];
     // Lo que ningún rótulo debe tapar: lo fijo y lo que está en x (ancho y alto, en unidades de la línea).
-    const libres = [{ en: [a, S[1] + (caso === 'cable' ? 0.7 : 0.3), -d], ancho: caso === 'dron' ? 4.6 : 2.4, alto: caso === 'cable' ? 2.6 : 1.8 }, { en: [x, sub ? 1 : caso === 'cable' ? 0.45 : 1.5, 0], ancho: sub ? 2.6 : 1.3, alto: sub ? 1.5 : caso === 'cable' ? 1 : 3 }];
+    // De la antena, el mástil entero (del suelo a la punta, h + 1,5), para que de costado ningún rótulo lo tape.
+    const libres = [caso === 'antena' ? { en: [a, (h + 1.5) / 2, -d], ancho: 2.4, alto: h + 1.7 } : { en: [a, S[1] + (caso === 'cable' ? 0.7 : 0.3), -d], ancho: caso === 'dron' ? 4.6 : 2.4, alto: caso === 'cable' ? 2.6 : 1.8 }, { en: [x, sub ? 1 : caso === 'cable' ? 0.45 : 1.5, 0], ancho: sub ? 2.6 : 1.3, alto: sub ? 1.5 : caso === 'cable' ? 1 : 3 }];
     const lados = q.r2 < 0 ? 'ningún punto' : q.r2 === 0 ? 'un solo punto' : 'dos puntos';
     const NOM = { antena: 'Una antena de wifi junto a una vereda', dron: 'Un dron de juguete cerca de un camino', cable: 'Una torre con un cable de largo fijo y una estaca en el sendero', sismo: 'El foco de un sismo debajo de una carretera' };
     return { calculo: q, datos: { caso, vista: { giro: caso === 'cable' ? 24 : -24, inclinacion: sub ? 24 : 27 }, distancia: sub ? 10.6 : 8.9, escala: 0.27, centro: sub ? [8, -4.2, -3.8] : [8, 3, -3.4],
