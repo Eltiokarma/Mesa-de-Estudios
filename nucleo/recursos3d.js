@@ -42,7 +42,7 @@
       bolas.push({ p: q < 0.6 ? [x0, 0.15 + (s.y - 0.15) * sub, z0] : mez([x0, s.y, z0], [s.dir[0] * 1.55, s.y, s.dir[1] * 1.55], sal), r: 0.085, mat: s.n });
     } });
     return { hierven: h, datos: { bolas, cajas: [], plato: yDe(v.T), activos: h,
-      rotulos: SALIDA.map(s => ({ en: [s.tanque[0], 0.95, s.tanque[2]], texto: s.n, fuerte: h.includes(s.n) })).concat({ en: [0, yDe(v.T), 0.75], texto: `${num(v.T, 0)} °C`, color: 'c-h' }),
+      rotulos: SALIDA.map(s => ({ en: [s.tanque[0], 0.95, s.tanque[2]], texto: s.n, fuerte: h.includes(s.n) })).concat({ en: [-1.25, yDe(v.T), 0.3], texto: `${num(v.T, 0)} °C`, color: 'c-h' }),
       alt: `Torre de destilación abierta por delante, caliente abajo y fría arriba. En el plato a ${num(v.T, 0)} °C hierven: ${h.join(' y ')}.` } };
   }
   function flotacion(v) {
@@ -59,7 +59,7 @@
       rotulos: [{ en: [2.15, s + 0.3, 0.3], texto: `espuma: ${num(c.sale)} kg`, color: 'c-d' }, { en: [-2.05, p + 0.3, 0.3], texto: `relaves: ${num(c.pierde)} kg` }, { en: [0, 2.6, 0], texto: `w = ${num(v.w)} %: ${num(c.roca)} kg de Cu`, color: 'c-o' }],
       alt: `Celda de flotación abierta por delante. De 1 000 kg de mena con ley ${num(v.w)} % (${num(c.roca)} kg de cobre), la espuma se lleva ${num(c.sale)} kg y en los relaves quedan ${num(c.pierde)} kg.` } });
   }
-  const E0 = 0.3, EC = 0.05, KE = 0.2 / 80;             // espesores: ánodo y cátodo al empezar; por kilo depositado
+  const E0 = 0.42, EC = 0.05, KE = 0.36 / 80;             // espesores: ánodo y cátodo al empezar; por kilo depositado
   const PARES = [-1.05, 0, 1.05];
   function refino(v) {
     const c = cobre(v.w, v.r), dep = c.sale * v.t, cajas = [], bolas = [];
@@ -83,11 +83,11 @@
     }
     const etapa = t < 0.45 ? 'sube' : t < 0.6 ? 'reacciona' : 'separa';
     return { etapa, fe: t >= 0.95 ? 2 : 0, datos: { bolas, cajas: [],
-      rotulos: [{ en: [0, etapa === 'separa' ? 0.42 : Y + 0.05, 0.9], texto: etapa === 'separa' ? '2 Fe' : 'Fe₂O₃' }, { en: [0.75, bolas[2].p[1] + 0.1, 0.4], texto: etapa === 'separa' ? '3 CO₂' : '3 CO' }],
+      rotulos: [{ en: [-1.15, etapa === 'separa' ? 0.5 : Y, 0.4], texto: etapa === 'separa' ? '2 Fe' : 'Fe₂O₃' }, { en: [1.25, bolas[2].p[1] + 0.1, 0.4], texto: etapa === 'separa' ? '3 CO₂' : '3 CO' }],
       alt: `Alto horno abierto por delante. ${etapa === 'sube' ? 'Suben tres CO hacia el óxido de hierro' : etapa === 'reacciona' ? 'Cada CO toma un oxígeno del Fe₂O₃' : 'Dos átomos de hierro bajan al crisol y tres CO₂ salen por arriba'}.` } };
   }
   const HACE = { torre, flotacion, refino, horno };
-  const VISTA = { torre: [-14, 14, 9.6, 2.1], flotacion: [-22, 24, 8.6, 1.1], refino: [-32, 22, 7.6, 1], horno: [-14, 12, 9.4, 2.1] };
+  const VISTA = { torre: [-14, 14, 7.6, 2.1], flotacion: [-22, 24, 7, 1.2], refino: [-32, 22, 5.7, 0.9], horno: [-14, 12, 7.2, 2.1] };
   function escena(val) {
     const v = Object.assign({ caso: 'torre', T: 200, w: 2, r: 90, t: 0 }, val), e = HACE[v.caso](v), [giro, inclinacion, distancia, cy] = VISTA[v.caso];
     Object.assign(e.datos, { escena: v.caso, caso: v.caso, vista: { giro, inclinacion }, distancia, centro: [0, cy, 0] });

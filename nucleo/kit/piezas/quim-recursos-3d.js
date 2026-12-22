@@ -26,7 +26,7 @@
   const OBJ = {
     acero: '#aab3bc', aceroOsc: '#59616b', piso: '#cfc8bd', ladrillo: '#b98a78', pasto: '#b9c0a4', cerro: '#a9a39c',
     gases: '#dfeaf2', gasolina: '#f2d877', queroseno: '#dcb35a', 'diésel': '#9a7b45', residuo: '#33302f',
-    mineral: '#e3bf3f', roca: '#8d8a88', burbuja: '#e8f4fb', pulpa: '#9fb0b8', espuma: '#efe9da', cobre: '#d98a62', anodo: '#9c6b57',
+    mineral: '#e3bf3f', roca: '#8d8a88', burbuja: '#e8f4fb', pulpa: '#9fb0b8', espuma: '#efe9da', cobre: '#d98a62', anodo: '#6e5248',
     ion: '#6fb1ea', bano: '#7db8e8', cable: '#3a3f46', bateria: '#4a5568', hierro: '#c9ced6', carbono: '#2b2b2f', oxigeno: '#ea6a5c',
     hematita: '#a8574a', coque: '#45413f', fundido: '#ffab4a', vidrio: '#d5e6ee',
   };
@@ -163,7 +163,7 @@
         if (o.hacia) m.quaternion.setFromUnitVectors(arriba, new T.Vector3(...o.hacia));
         if (o.incl) m.rotation.z = o.incl;
         if (o.giroY) m.rotation.y = o.giroY;
-        if (o.fondo) fondos.push(m);
+        if (o.fondo) { m.material.transparent = true; fondos.push(m); }   // transparente desde el inicio: se dibuja después del faro
         if (o.corte || o.medio) { m.material.transparent = true; cascos.push(m); }
         if (o.frac && !o.tr) { m.userData.frac = o.frac; fracs.push(m); }
         grupo.add(m);
@@ -181,7 +181,7 @@
       const faro = new T.Mesh(new T.BoxGeometry(1e-4, 1e-4, 1e-4), h.material(OBJ.piso)); faro.frustumCulled = false; grupo.add(faro);
       faro.onBeforeRender = (r, escena, cam) => {
         const c = grupo.worldToLocal(cam.position.clone()), atras = c.z < 0;
-        fondos.forEach(m => { m.material.transparent = true; m.material.opacity = atras ? 0 : 1; m.material.depthWrite = !atras; });
+        fondos.forEach(m => { m.material.opacity = atras ? 0 : 1; m.material.depthWrite = !atras; });
         cascos.forEach(m => { m.material.opacity = atras ? 0.22 : 1; m.material.depthWrite = !atras; });
         const W = r.domElement.clientWidth, H = r.domElement.clientHeight;
         if (!W || !H) return;
