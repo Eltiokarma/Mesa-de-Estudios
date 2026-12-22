@@ -128,7 +128,7 @@
     generar(rng) {
       const x = rng.entero(3, 14), pideBD = rng.moneda(), B = [0, 0], D = [x, 0], N = [2 * x, 0], C = [3 * x, 0], A = [x * rng.elegir([0.5, 0.8, 1.3, 1.7, 2.1]), x * rng.elegir([1.9, 2.2, 2.5])], M = G.entre(A, C), Q = G.entre(B, M);
       const p = { A, B, C, D, N, M, Q, R: [1.5 * x, 0] };
-      return { pide: `M es punto medio de AC y Q, de BM. ${pideBD ? `DC mide ${2 * x}. Halla BD.` : `BD mide ${x}. Halla DC.`}`, clave: `${x}-${pideBD}`,
+      return { pide: `M es punto medio de AC y Q, de BM. AD pasa por Q. ${pideBD ? `DC mide ${2 * x}. Halla BD.` : `BD mide ${x}. Halla DC.`}`, clave: `${x}-${pideBD}`,
         figura: { puntos: p, dibujo: [{ seg: ['A', 'B'] }, { seg: ['B', 'C'] }, { seg: ['A', 'M'], raya: 1 }, { seg: ['M', 'C'], raya: 1 }, { seg: ['A', 'D'] }, { seg: ['B', 'Q'], raya: 2 }, { seg: ['Q', 'M'], raya: 2 }] },
         pasos: [
           { pregunta: '¿Qué trazas primero?', opciones: [
