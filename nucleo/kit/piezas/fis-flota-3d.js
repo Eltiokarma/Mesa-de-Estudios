@@ -350,8 +350,9 @@
           cau.rotation.x = -Math.PI / 2; cau.position.y = yF + 0.005; cau.renderOrder = 0; cau.raycast = () => {}; grupo.add(cau);
         }
         const texto = lista(T0.capas)[i] || c.nombre;
-        // Fuera del tanque, a la izquierda: la base común lo deja dentro del lienzo, pegado al borde, lejos del cubo.
-        h.etiqueta(new T.Vector3(-B / 2 - 1.0, yDe(d, c.a) - Math.min(0.32, alto * 0.3), 0), texto);
+        // Fuera del tanque, a la izquierda y hacia el fondo de su capa (22 dic 2026): junto a la superficie chocaba con
+        // los rótulos del cubo que flota (Vₛ y m · g), sobre todo en el celular y al girar.
+        h.etiqueta(new T.Vector3(-B / 2 - 1.0, yDe(d, c.a) - alto * 0.72, 0), texto);
       });
       // El cubo: su material, y la envoltura turquesa de la parte hundida (V_s).
       const m = CUERPO[d.cuerpo] || CUERPO.madera, a = d.lado * S;
