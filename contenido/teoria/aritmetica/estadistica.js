@@ -889,20 +889,20 @@
       if (e.caso === 'balancin') return e.listo ? ['Horizontal: el apoyo está en ', xb, ` = ${fm(e.media)}`] : [`Apoyo en ${fm(e.p, 1)}: baja el lado ${e.p < e.media ? 'derecho' : 'izquierdo'}`];
       if (e.caso === 'plantas') return e.listo ? ['La tercera de las cinco: ', Me, ` = ${fm(e.mediana)} cm; `, xb, ` = ${fm(e.media)} cm`] : ['Se ordenan de la más baja a la más alta'];
       if (e.caso === 'zapatos') return e.listo ? [`Moda: talla ${e.modas.map(talla).join(' y ')}`] : [`Tu dato ${v.u} es la talla 30 + ${v.u} = ${talla(v.u)}`];
-      return [`B: 10 − ${v.u}, 10, 10, 10 y 10 + ${v.u}. `, xb, ` = 10 en los dos${e.listo ? `; σ de B = ${fm(e.sigma)}` : ''}`];
+      return e.listo ? ['En los dos ', xb, ` = 10; en B, σ = ${fm(e.sigma)}`] : [`En B, las notas extremas son ${10 - v.u} y ${10 + v.u}`];
     },
     invitaciones: [
       { texto: 'En los vasos, elige tu dato para que el agua se empareje justo en 5 cm.',
         logrado: v => v.caso === 'agua' && est3(v).listo && Math.abs(est3(v).media - 5) < 1e-9,
-        bien: 'Hay 25 cm de agua entre 5 vasos: a cada uno le tocan 5 cm. Eso es la media.',
+        bien: 'Son 25 cm entre 5 vasos: a cada uno le tocan 5 cm, la media.',
         pista: 'Entre los cinco vasos tiene que haber 5 · 5 = 25 cm de agua.' },
       { texto: 'En el balancín, pausa cuando la tabla quede horizontal.',
         logrado: v => v.caso === 'balancin' && est3(v).listo,
-        bien: 'El apoyo está en la media: las distancias de un lado compensan las del otro.',
-        pista: 'Suma los cinco datos, divide entre 5 y lleva el apoyo a ese número: Avance 0,5 lo pone en 5.' },
+        bien: 'Está en la media: las distancias de un lado compensan las del otro.',
+        pista: 'Suma los cinco datos, divide entre 5 y lleva el apoyo a ese número.' },
       { texto: 'Guarda dos filas de plantas, ya ordenadas, con la misma mediana y distinta media.',
         logrado: (v, gs) => v.caso === 'plantas' && est3(v).listo && gs.some(g => g.caso === 'plantas' && est3(g).listo && est3(g).mediana === est3(v).mediana && Math.abs(est3(g).media - est3(v).media) > 1e-9),
-        bien: 'Tu planta cambia de altura y la media cambia, pero la del centro sigue midiendo 4 cm.',
+        bien: 'La media cambia con tu planta; la del centro sigue midiendo 4 cm.',
         pista: 'Guarda una fila ordenada, cambia tu dato, espera a que se ordene y guarda la otra.' },
       { texto: 'En la zapatería, consigue que haya dos modas.',
         logrado: v => v.caso === 'zapatos' && est3(v).listo && est3(v).modas.length === 2,
@@ -910,7 +910,7 @@
         pista: 'Vende un segundo par de una talla que tenga uno solo.' },
       { texto: 'Haz que los dos salones tengan la misma desviación estándar.',
         logrado: v => v.caso === 'salones' && est3(v).listo && Math.abs(est3(v).sigma - est3(v).sigmaA) < 1e-9,
-        bien: 'Con las mismas distancias a la media, σ es igual. Aléjalas y σ crece, aunque la media siga en 10.',
+        bien: 'Las distancias a la media son iguales en los dos salones: σ también.',
         pista: 'En el salón A, las notas más alejadas están a 1 punto de la media.' },
     ],
   };
