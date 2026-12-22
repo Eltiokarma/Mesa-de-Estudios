@@ -1,12 +1,12 @@
 // Pruebas de la pieza «quim-soluciones-3d» (mesa «El banco del laboratorio»): lo que dibuja sale de
-// nucleo/soluciones3d.js; el nivel del líquido sale del volumen (la marca del matraz cae justo en 250 mL); cada bolita cae
+// nucleo/disoluciones3d.js; el nivel del líquido sale del volumen (la marca del matraz cae justo en 250 mL); cada bolita cae
 // dentro de su recipiente; el color se hace más hondo con la molaridad; los objetos no usan colores de variable; girar no
 // cambia la figura.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const Kit = require('../kit.js');
 const P = require('./quim-soluciones-3d.js');
-const S3 = require('../../soluciones3d.js');
+const S3 = require('../../disoluciones3d.js');
 const E = require('../../elementos.js');
 
 const datos = (caso, m, t, extra) => Object.assign({ caso, m, t, escena: S3.escena({ caso, m, t }),

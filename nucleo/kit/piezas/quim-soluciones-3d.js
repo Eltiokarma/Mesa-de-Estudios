@@ -10,11 +10,11 @@
  *   suero       una jarra de un litro con sal, una cuchara que revuelve y un salero.
  *
  * Afirmación de la figura: las bolitas, los montones, los volúmenes, el color y la temperatura salen de
- * nucleo/soluciones3d.js (escena), que usa el motor de plantillas/soluciones (regla 1); la pieza solo los dibuja. El
+ * nucleo/disoluciones3d.js (escena), que usa el motor de plantillas/soluciones (regla 1); la pieza solo los dibuja. El
  * tamaño de las bolitas está muy aumentado (esquema). El nivel del líquido sale del volumen: en el matraz, por el volumen
  * de su forma (bulbo y cuello), así que la marca del cuello está justo en 250 mL. Girar no cambia nada.
  *
- * datos = { caso, m, t, escena (la de Soluciones3D.escena), rotulos: [{ donde, texto, color? }], vista?, alt }
+ * datos = { caso, m, t, escena (la de Disoluciones3D.escena), rotulos: [{ donde, texto, color? }], vista?, alt }
  *   donde: 'balanza' (la pantalla), 'arriba0'… (sobre el recipiente k), 'nivel0'… (junto a su nivel), 'dentro0'… (al
  *   costado de sus bolitas), 'monton0'… (su montón del fondo), 'termo' (la punta del termómetro).
  * Colores (regla 4): los rótulos llevan el color de su variable (C y %m/v naranja c-o, n violeta c-f, V turquesa c-i,
@@ -473,7 +473,11 @@
         if (dnd === 'balanza') return V(b.x, 0.2, b.z + 0.62);
         if (dnd === 'termo') { const t = U.termo; return V(t.q.x + 0.38, t.q.y1 + 0.05, t.q.z); }
         const [R, H] = medidas(rec), alto = rec.tipo === 'matraz' ? MZ.alto + 0.4 : H + 0.32;
-        if (dnd.startsWith('arriba')) return V(...aEscena(q, e.piseta && e.piseta.rec === k && rec.tipo !== 'matraz' ? -R * 0.6 : 0, alto, 0));
+        // Con dos o tres vasos rotulados arriba, los rótulos se abren hacia afuera y el de la mezcla sube (22 dic 2026: a 360 px
+        // «0,68 mol de iones» tapaba «0,058 mol de azúcar» y «B: 0,1 M», la molaridad de la mezcla).
+        const abre = d.caso === 'sal-azucar' ? (k ? 0.55 : -0.55) : d.caso === 'mezclar' ? [-0.25, 0.4, 0][k] : 0;
+        const sube = d.caso === 'mezclar' && k === 2 ? 0.45 : 0;
+        if (dnd.startsWith('arriba')) return V(...aEscena(q, (e.piseta && e.piseta.rec === k && rec.tipo !== 'matraz' ? -R * 0.6 : 0) + abre, alto + sube, 0));
         if (dnd.startsWith('nivel')) return V(...aEscena(q, (rec.tipo === 'matraz' ? MZ.R : R) + 0.42, Math.max(0.2, nivel(rec, rec.mL)), 0));
         if (dnd.startsWith('dentro')) return V(...aEscena(q, -(rec.tipo === 'matraz' ? MZ.R : R) - 0.4, Math.max(0.25, nivel(rec, rec.mL) * 0.45), 0.2));
         if (dnd.startsWith('monton')) return V(...aEscena(q, 0, -0.18, R + 0.3));

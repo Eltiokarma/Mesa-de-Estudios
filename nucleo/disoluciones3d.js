@@ -2,7 +2,7 @@
  * El banco del laboratorio, en 3D (Mesa 6, 17 dic 2026): las cuentas de la pieza quim-soluciones-3d, la mesa «El banco
  * del laboratorio» de quimica.soluciones. Sin DOM ni three.js (regla 1): la química sale del motor de
  * plantillas/soluciones (masaMolar, solucion, diluir, mezclar, equilibrio, temperaturaSaturacion) y aquí solo se arma
- * cada caso en el tiempo y se ubica cada partícula. Funciona en el navegador (window.Soluciones3D, después de
+ * cada caso en el tiempo y se ubica cada partícula. Funciona en el navegador (window.Disoluciones3D, después de
  * window.MotorSolucion) y en Node.
  *
  *   CASOS → [{ id, nombre, soluto }]
@@ -47,7 +47,7 @@
   const MS = nodo ? require('../plantillas/soluciones/motor.js') : root.MotorSolucion;
   const api = fabrica(MS);
   if (nodo) module.exports = api;
-  else root.Soluciones3D = api;
+  else root.Disoluciones3D = api;
 })(typeof self !== 'undefined' ? self : this, function (MS) {
   'use strict';
   const TMAX = 10;

@@ -1,11 +1,11 @@
-// Pruebas de nucleo/soluciones3d.js (Mesa 6, 17 dic 2026): «El banco del laboratorio» de quimica.soluciones.
+// Pruebas de nucleo/disoluciones3d.js (Mesa 6, 17 dic 2026): «El banco del laboratorio» de quimica.soluciones.
 // Los valores esperados se escriben a mano, sin pasar por el motor: masas molares de academia (CuSO₄ = 63,5 + 32 + 4·16 =
 // 159,5; NaCl = 23 + 35,5 = 58,5; C₁₂H₂₂O₁₁ = 12·12 + 22 + 11·16 = 342; KNO₃ = 39 + 14 + 48 = 101), n = m / M, C = n / V
 // con V en litros, la dilución contando moles antes y después, la mezcla sumando moles y volúmenes, y la tabla de
 // solubilidad del KNO₃ de la cabecera del motor (20 °C: 31,6 g; 30 °C: 45,8 g por 100 g de agua).
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const S = require('./soluciones3d.js');
+const S = require('./disoluciones3d.js');
 
 const cerca = (a, b, tol = 1e-9) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(b));
 const cuenta = (e, rec, tipo) => e.particulas.filter(p => p.rec === rec && (!tipo || p.tipo === tipo)).length;

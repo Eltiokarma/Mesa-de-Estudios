@@ -33,8 +33,8 @@
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
   // El motor de la mesa 3D «El banco del laboratorio» (Mesa 6) se pide al usarlo: en la app llega por `requiere`
-  // (window.Soluciones3D, después de window.MotorSolucion).
-  const S3 = () => (nodo ? require('../../../nucleo/soluciones3d.js') : root.Soluciones3D);
+  // (window.Disoluciones3D, después de window.MotorSolucion).
+  const S3 = () => (nodo ? require('../../../nucleo/disoluciones3d.js') : root.Disoluciones3D);
   const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/soluciones/motor.js'),
     require('../../../plantillas/soluciones-practica/motor.js'), S3)
     : fabrica(root.Kit, root.MotorSolucion, root.MotorSolucionesPractica, S3);
@@ -1365,7 +1365,7 @@
   });
   // Mesa «El banco del laboratorio» (Mesa 6, 17 dic 2026; pieza quim-soluciones-3d): seis casos en un banco de
   // laboratorio de colegio, con lo que pasa adentro aumentado (cada bolita es una pareja de iones o una molécula). Todo
-  // sale de nucleo/soluciones3d.js (escena), que usa el motor de plantillas/soluciones: moles, volúmenes, molaridad, %m/v,
+  // sale de nucleo/disoluciones3d.js (escena), que usa el motor de plantillas/soluciones: moles, volúmenes, molaridad, %m/v,
   // lo que no cabe a cada temperatura y la cuenta de bolitas. t corre en cámara rápida.
   const CASOS_BANCO = [{ valor: 'matraz', texto: 'Preparar en el matraz' }, { valor: 'diluir', texto: 'Diluir con agua' },
     { valor: 'mezclar', texto: 'Mezclar dos soluciones' }, { valor: 'sal-azucar', texto: 'Sal frente a azúcar' },
@@ -1400,7 +1400,7 @@
   }
   function altBanco(v, e) {
     const x = e.valores, u = `Cada bolita es una pareja de iones o una molécula y vale ${f(e.unidad, 4)} mol (esquema, muy aumentado).`;
-    if (v.caso === 'matraz') return `Preparar en el matraz: ${v.m} g de sulfato de cobre (159,5 g/mol) son ${f(x.n, 4)} mol; con agua hasta la marca de 250 mL, ${f(x.C, 3)} M. Ahora hay ${f(x.V, 0)} mL. ${u}`;
+    if (v.caso === 'matraz') return `Preparar en el matraz: ${v.m} g de sulfato de cobre anhidro, CuSO₄ (159,5 g/mol), son ${f(x.n, 4)} mol; con agua hasta la marca de 250 mL, ${f(x.C, 3)} M. Ahora hay ${f(x.V, 0)} mL. ${u}`;
     if (v.caso === 'diluir') return `Diluir con agua: 100 mL de sulfato de cobre ${f(x.C1, 3)} M tienen ${f(x.n, 4)} mol; con agua hasta ${f(x.V, 0)} mL queda ${f(x.C, 4)} M, más claro. Los moles no cambian. ${u}`;
     if (v.caso === 'mezclar') return `Mezclar: 100 mL de ${f(x.C1, 3)} M y 200 mL de 0,1 M del mismo soluto suman ${f(x.nA + x.nB, 4)} mol en 300 mL: ${f(x.C, 4)} M. Ya hay ${f(x.V, 0)} mL en el vaso. ${u}`;
     if (v.caso === 'sal-azucar') return `Sal frente a azúcar: ${v.m} g de cada uno en 200 mL de agua. La sal da ${f(x.nIones, 3)} mol de iones, cada uno rodeado de agua; el azúcar, ${f(x.nAzucar, 4)} mol de moléculas enteras. ${u}`;
@@ -1440,7 +1440,7 @@
       { texto: 'Prepara en el matraz sulfato de cobre 0,50 M y espera a que quede enrasado.',
         logrado: v => v.caso === 'matraz' && banco(v).fase === 'lista' && Math.abs(banco(v).valores.C - 0.5) < 0.01,
         bien: '20 g son 0,125 mol; en 0,250 L de solución dan 0,50 M.',
-        pista: 'Masa = 0,50 · 0,250 · 159,5. Espera a que el agua llegue a la raya.',
+        pista: 'El CuSO₄ anhidro tiene 159,5 g/mol: masa = 0,50 · 0,250 · 159,5.',
         testigo: [{ caso: 'matraz', m: 20, t: 9 }] },
       { texto: 'Guarda dos matraces enrasados con distinta masa: ¿cuál quedó más azul?',
         logrado: (v, gs) => v.caso === 'matraz' && banco(v).fase === 'lista' && gs.some(g => igual(g, v))
@@ -1547,7 +1547,7 @@
     estado: 'completa',
     requiere: ['/plantillas/soluciones/motor.js', '/plantillas/soluciones-practica/motor.js', '/nucleo/elementos.js',
       '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/quim-soluciones.js', '/nucleo/kit/piezas/ejes.js',
-      '/nucleo/soluciones3d.js', '/nucleo/kit/piezas/quim-soluciones-3d.js'],
+      '/nucleo/disoluciones3d.js', '/nucleo/kit/piezas/quim-soluciones-3d.js'],
     letras: LETRAS_U,
     historia: HISTORIA,
     glosario: GLOSARIO,
