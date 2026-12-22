@@ -808,7 +808,10 @@
      "teoria": {
       "archivo": "/contenido/teoria/fisica/fluidos.js",
       "requiere": [
-       "/nucleo/kit/piezas/fis-fluidos.js"
+       "/nucleo/kit/piezas/fis-fluidos.js",
+       "/plantillas/fluidos/motor.js",
+       "/nucleo/flotacion3d.js",
+       "/nucleo/kit/piezas/fis-flota-3d.js"
       ],
       "ideas": 6,
       "titulos": {

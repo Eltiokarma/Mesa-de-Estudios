@@ -101,7 +101,8 @@ test('todas las figuras caben con 4 de margen y ningún rótulo pisa a otro', ()
     i.ejemplos.forEach((e, k) => agrega(e.figura, `${i.id} ejemplo ${k + 1}`));
     for (let s = 0; s < 60; s++) { const b = i.resuelve.generar(s); agrega(b.dibujo, `${i.id} resuelve ${s}`); }
   }
-  for (const m of def.laboratorio) { const c0 = m.controles; const v = Object.fromEntries(c0.map(c => [c.id, c.inicio])); agrega(m.dibujo(v), m.id);
+  // Las mesas en 2D (pieza fis-fluidos); la 3D «El cubo en el tanque» tiene su prueba aparte, al final.
+  for (const m of def.laboratorio.filter(x => x.pieza === 'fis-fluidos')) { const c0 = m.controles; const v = Object.fromEntries(c0.map(c => [c.id, c.inicio])); agrega(m.dibujo(v), m.id);
     for (const c of c0) for (const x of (c.opciones ? c.opciones.map(o => o.valor) : [c.min, c.max])) agrega(m.dibujo({ ...v, [c.id]: x }), `${m.id} ${c.id}=${x}`); }
   assert.ok(figs.length > 100);
   const { W, ALTO } = P.constantes;
@@ -185,4 +186,27 @@ test('ningún distractor a menos del 2 % de la correcta, en «Ahora tú» (400 s
       for (const x of e.alternativas.map(val)) if (x !== r) assert.ok(Math.abs(x - r) / r >= 0.02, `${i.id} ejemplo ${j + 1}: ${x} junto a ${r}`);
     });
   }
+});
+
+// Mesa 3.0 (17 dic): «El cubo en el tanque», en 3D. Primera del laboratorio; sus casos salen de nucleo/flotacion3d.js y son
+// distintos entre sí (flota, entre dos líquidos, al fondo); los rótulos llevan los números de la lectura.
+test('El cubo en el tanque: primera mesa, casos variados y rótulos con los números del motor', () => {
+  const FL = require('../../../nucleo/flotacion3d.js'), Kit = require('../../../nucleo/kit/kit.js');
+  const mesa = def.laboratorio[0];
+  assert.equal(mesa.id, 'cubo-tanque'); assert.equal(mesa.pieza, 'fis-flota-3d');
+  assert.ok(def.laboratorio.length <= 5);
+  assert.deepEqual(def.laboratorio.slice(1).map(m => m.id), ['buzo-libre', 'bloque-libre']);
+  assert.ok(def.requiere.includes('/nucleo/flotacion3d.js') && def.requiere.indexOf('/plantillas/fluidos/motor.js') < def.requiere.indexOf('/nucleo/flotacion3d.js'));
+  const ops = id => mesa.controles.find(c => c.id === id).opciones.map(o => o.valor);
+  const destinos = new Set();
+  for (const cuerpo of ops('cuerpo')) for (const liquido of ops('liquido')) {
+    const v = { cuerpo, liquido, lado: 14, t: 100 }, d = mesa.dibujo(v).datos, e = FL.equilibrio(v);
+    destinos.add(e.destino);
+    assert.ok(Math.abs(d.E - e.E) < 1e-9 && Math.abs(d.W - e.W) < 1e-9 && Math.abs(d.N - e.N) < 1e-9);
+    assert.ok(d.textos.E.includes(Kit.formatear(e.E, 1)) && mesa.lectura(v).join('').includes(Kit.formatear(e.E, 1)));
+    assert.ok(!/NaN|undefined|Infinity/.test(JSON.stringify(d.textos) + d.alt));
+  }
+  assert.deepEqual([...destinos].sort(), ['entre', 'flota', 'fondo']);
+  assert.ok(ops('cuerpo').length * ops('liquido').length >= 25);
+  assert.ok(mesa.invitaciones.length >= 3 && mesa.invitaciones.length <= 6);
 });
