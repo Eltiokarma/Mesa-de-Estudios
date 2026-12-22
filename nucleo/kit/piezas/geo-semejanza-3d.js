@@ -146,7 +146,7 @@
     const { chico: c, grande: g, rotulos: r, caso } = d, e = 1 / d.escala, med = (p, q) => p.map((x, i) => (x + q[i]) / 2);
     const S = {
       sombra: { bc: [-0.1, 0.05, 0.6], hc: [-0.38, 0, 0.1], bg: [0.1, 0.05, 0.5], hg: [-0.42, 0.2, 0] },
-      linterna: { bc: [-0.15, -0.26, 0], hc: [-0.6, 0.5, 0], bg: [0.45, -0.3, 0.35], hg: [-0.2, 0.55, 0.75] },
+      linterna: { bc: [0.12, -0.24, -0.25], hc: [-0.6, 0.5, 0], bg: [0.45, -0.3, 0.35], hg: [-0.2, 0.55, 0.75] },
       camara: { bc: [0.15, 0.62, 0], hc: [0.12, 0, -0.75], bg: [0.2, -0.3, 0.3], hg: [-0.2, 0.75, 0] },
       espejo: { bc: [-0.1, 0.05, 0.75], hc: [-0.4, 0, 0], bg: [0.1, 0.05, 0.75], hg: [-0.15, 0.2, 0.75] },
       maqueta: { bc: [0.15, 0.08, 0.55], hc: [-0.4, 0, 0.1], bg: [0.35, 0.08, 0.7], hg: [-0.38, 0.35, 0.1] },
@@ -214,18 +214,20 @@
         g.computeVertexNormals(); return new T.Mesh(g, m);
       };
       const liso = (c, op) => new T.MeshBasicMaterial({ color: new T.Color(c), side: T.DoubleSide, transparent: !!op, opacity: op || 1, depthWrite: !op });
+      // En tema oscuro el escenario se apaga: los colores de las variables son claros y se perderían sobre un piso claro.
+      const noche = h.oscuro(), tono = m => (noche ? '#' + new T.Color(OBJ[m]).lerp(new T.Color('#1d1830'), m === 'foco' ? 0.35 : 0.6).getHexString() : OBJ[m]);
       const tocables = [];
       for (const q of escenario(d)) {
         let o;
-        if (q.t === 'caja') { o = new T.Mesh(new T.BoxGeometry(...q.tam.map(x => x * k)), mat(OBJ[q.mat], q.op)); o.position.copy(V(q.en)); }
-        else if (q.t === 'tubo') o = cilindro(q.de, q.a, q.r * k, q.r2 * k, mat(OBJ[q.mat]), h.SEG);
-        else if (q.t === 'esfera') { o = new T.Mesh(new T.SphereGeometry(q.r * k, 16, 12), mat(OBJ[q.mat])); o.position.copy(V(q.en)); }
-        else o = poligono(q, liso(OBJ[q.mat], q.op));
+        if (q.t === 'caja') { o = new T.Mesh(new T.BoxGeometry(...q.tam.map(x => x * k)), mat(tono(q.mat), q.op)); o.position.copy(V(q.en)); }
+        else if (q.t === 'tubo') o = cilindro(q.de, q.a, q.r * k, q.r2 * k, mat(tono(q.mat)), h.SEG);
+        else if (q.t === 'esfera') { o = new T.Mesh(new T.SphereGeometry(q.r * k, 16, 12), mat(tono(q.mat))); o.position.copy(V(q.en)); }
+        else o = poligono(q, liso(tono(q.mat), q.op));
         grupo.add(o);
       }
       // Fachadas de la maqueta, una por una sobre el edificio.
       const paneles = lista(d.paneles).map(([x, y, a, al], i) => {
-        const o = new T.Mesh(new T.BoxGeometry(a * k - 0.025, al * k - 0.025, 0.02), mat(OBJ[i % 2 ? 'panel2' : 'panel'], 0.82));
+        const o = new T.Mesh(new T.BoxGeometry(a * k - 0.025, al * k - 0.025, 0.02), mat(tono(i % 2 ? 'panel2' : 'panel'), 0.82));
         o.position.copy(V([d.grande.B[0] + x + a / 2, y + al / 2, d.grande.B[2] + 0.04])); grupo.add(o); return o;
       });
       // Los triángulos se ven a través de los objetos: son la figura que se estudia.
