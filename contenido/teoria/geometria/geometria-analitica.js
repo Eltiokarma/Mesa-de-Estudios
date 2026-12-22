@@ -598,6 +598,48 @@
   };
 
   // ---------- Laboratorio: juego libre, sin preguntas ----------
+  // Mesa «Lugares en el plano cartesiano» (Mesa 7, 22 dic 2026; docs/3d.md): un punto Q mueve cinco lugares en 3D. Mirados
+  // de frente al plano, quedan como la figura del cuaderno. Todo sale de nucleo/analitica3d.js (pieza geo-analitica-3d).
+  const lugares3d = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/analitica3d.js') : self.Analitica3D);
+  const lugar = v => lugares3d().escena(v);
+  const enCruce = p => p.every(q => Math.abs(q - Math.round(q)) < 1e-9);
+  const mesaLugares = {
+    id: 'lugares-3d', titulo: 'Lugares en el plano cartesiano', pieza: 'geo-analitica-3d',
+    consigna: 'Elige un lugar y mueve el punto Q. Gira la escena o elige «De frente» para verla como en tu cuaderno.',
+    controles: [
+      { id: 'caso', etiqueta: 'Lugar', opciones: [{ valor: 'dron', texto: 'Dron' }, { valor: 'carretera', texto: 'Carretera' }, { valor: 'puente', texto: 'Puente' }, { valor: 'aspersor', texto: 'Aspersor' }, { valor: 'antena', texto: 'Antena' }], inicio: 'dron' },
+      { id: 'mira', etiqueta: 'Vista', opciones: [{ valor: 'escena', texto: 'El lugar' }, { valor: 'plano', texto: 'De frente' }], inicio: 'escena' },
+      { id: 'x', etiqueta: 'x de Q', min: 2, max: 6, paso: 1, inicio: 4, decimales: 0 },
+      { id: 'y', etiqueta: 'y de Q', min: 1, max: 4, paso: 1, inicio: 2, decimales: 0 },
+      { id: 't', etiqueta: 'avance', min: 0, max: 1, paso: 0.05, inicio: 0, decimales: 2, auto: { velocidad: 0.2, modo: 'repite' } },
+    ],
+    dibujo: v => ({ datos: lugar(v).datos, estado: {} }),
+    lectura: v => {
+      const r = lugar(v), L = lugares3d();
+      if (r.caso === 'dron') return [`d² = ${r.dx}² + ${r.dy}² = ${r.dx * r.dx + r.dy * r.dy}`, SEP, `d ${L.igual(r.d)}`];
+      if (r.caso === 'carretera') return [`m = Δy ÷ Δx = ${r.dy} ÷ ${r.dx} ${L.igual(r.m)}`];
+      if (r.caso === 'puente') return [`M = ${L.par(r.M)}: el promedio de A y Q`];
+      if (r.caso === 'aspersor') return [`${cuad('x', r.A[0])} + y² = ${r.r2}`, SEP, `r ${L.igual(r.r)}`];
+      return [`QF = QD ${L.igual(r.QF)}`, SEP, `foco a ${L.num(r.p)} del vértice`];
+    },
+    invitaciones: [
+      { texto: 'Haz que el dron vuele una distancia de justo 5 unidades.',
+        logrado: v => v.caso === 'dron' && Math.abs(lugar(v).d - 5) < 1e-9,
+        bien: 'Los catetos 3 y 4 dan una hipotenusa de 5. ¿Hay otro lugar para Q?', pista: 'Busca dos avances cuyos cuadrados sumen 25.' },
+      { texto: 'Haz que la carretera suba 1 por cada 2 que avanza.',
+        logrado: v => v.caso === 'carretera' && Math.abs(lugar(v).m - 0.5) < 1e-9,
+        bien: 'La pendiente es 1/2: Δy es la mitad de Δx.', pista: 'Δy tiene que ser la mitad de Δx.' },
+      { texto: 'Pon la torre del puente justo en un cruce de la cuadrícula.',
+        logrado: v => v.caso === 'puente' && enCruce(lugar(v).M),
+        bien: 'Las dos sumas de coordenadas son pares, y su mitad es entera.', pista: 'La suma de las x y la suma de las y deben ser pares.' },
+      { texto: 'Con el aspersor, guarda dos puntos Q distintos que tengan el mismo radio.',
+        logrado: (v, gs) => v.caso === 'aspersor' && gs.some(q => q.x === v.x && q.y === v.y && q.caso === v.caso) && gs.some(q => q.caso === 'aspersor' && (q.x !== v.x || q.y !== v.y) && lugar(q).r2 === lugar(v).r2),
+        bien: 'Los dos están a la misma distancia del centro: son de la misma circunferencia.', pista: 'Cuenta desde el centro: intercambia cuánto avanzas y cuánto subes.' },
+      { texto: 'Haz una antena con el foco a justo 1 unidad del vértice de la parábola.',
+        logrado: v => v.caso === 'antena' && Math.abs(lugar(v).p - 1) < 1e-9,
+        bien: 'La directriz queda a 1 unidad del vértice, al otro lado.', pista: 'Haz el plato más hondo y mira cómo baja el foco.' },
+    ],
+  };
   // Mesa 1, más rica que la idea 1: A y B se arrastran y la razón m : n es libre (de 1 a 5 cada parte), no solo
   // cinco razones fijas. Deja ver que P siempre queda del lado del extremo con el número más chico de su tramo.
   const repartoFig = (A, B, m, k) => divFig(A, B, m, k, { ta: `${m}`, tb: `${k}`, alt: `A${P(...A)} y B${P(...B)}; P divide AB en razón ${m} : ${k} y queda en ${P((k * A[0] + m * B[0]) / (m + k), (k * A[1] + m * B[1]) / (m + k))}` });
@@ -789,7 +831,7 @@
     unidad: 'geometria.geometria-analitica',
     version: '0.2.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/analitica3d.js', '/nucleo/kit/piezas/geo-analitica-3d.js'],
     historia: {
       texto: 'En 1637, René Descartes publicó La Géométrie, donde problemas de rectas y curvas se resolvían con operaciones algebraicas. Una condición sobre distancias o posiciones podía escribirse como ecuación y estudiarse con álgebra. Su notación era distinta de la escolar de hoy, pero la idea de unir figura y ecuación cambió la geometría.',
       pregunta: '¿Cómo se vuelve ecuación una condición sobre distancias?',
@@ -801,6 +843,8 @@
       { termino: 'plano cartesiano', formas: ['plano cartesiano', 'planos cartesianos'],
         def: 'Plano con dos rectas numeradas perpendiculares, los ejes x e y; cada punto queda nombrado por un par (x; y).',
         ejemplo: '(3; −2): 3 a la derecha del origen y 2 hacia abajo.', ver: ['coordenadas'] },
+      { termino: 'vértice de la parábola', def: 'Punto de la parábola más cercano a la directriz; está a mitad de camino entre ella y el foco.',
+        ejemplo: 'x² = 8y: vértice (0; 0).', ver: ['foco', 'directriz'] },
       { termino: 'pesos cruzados', def: 'Para dividir AB en razón m : n, A lleva el peso n y B el peso m.',
         ejemplo: 'A(1; 2), B(7; 8), razón 1 : 2: P = (2·A + 1·B)/3 = (3; 4).', ver: ['punto medio', 'razón'] },
       { termino: 'pendiente', simbolo: 'm', def: 'Cuánto sube una recta por cada unidad que avanza hacia la derecha: Δy entre Δx. La recta vertical no tiene.',
@@ -829,10 +873,11 @@
         ver: ['elipse', 'foco'] },
     ],
     // Laboratorio: el reparto libre, la recta con el punto y la elipse con semiejes libres son más ricos que sus ideas.
-    laboratorio: [mesaReparto, mesaRecta, mesaElipse],
+    laboratorio: [mesaLugares, mesaReparto, mesaRecta, mesaElipse],
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'lugares-3d': ['distancia-y-division', 'pendiente-y-recta', 'circunferencia', 'parabola'],
       'reparto-libre': ['distancia-y-division'],
       'recta-y-punto': ['distancia-punto-recta'],
       'elipse-libre': ['elipse'],
