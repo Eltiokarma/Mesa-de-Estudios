@@ -23,7 +23,7 @@
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c', 'c-d': '#3d6b0c', 'c-f': '#6b3dbd' };
   const OBJ = {
     papel: '#fffaf0', raya: '#cfc6b8', tinta: '#2d2340', rodillo: '#8a7f78', piso: '#d9d2c7',
-    agua: '#5aa7de', arena: '#dcc9a0', pilote: '#5e4a3c', tabla: '#c2a27c', casco: '#f3f1ec', franja: '#e2645a', cabina: '#bfe0ee',
+    agua: '#5aa7de', arena: '#dcc9a0', arenaSeca: '#eadcb9', taller: '#cfd3d6', mesada: '#e3c9a4', laton: '#d9b65c', vidrio: '#cfe6ec', liquido: '#7cc4dd', marco: '#4a7fd0', asiento: '#33363c', pilote: '#5e4a3c', tabla: '#c2a27c', casco: '#f3f1ec', franja: '#e2645a', cabina: '#bfe0ee',
     corcho: '#f08a7c', llanta: '#33363c', aro: '#c4ccd4', acero: '#9aa4ae', aceroOsc: '#41474f', caja: '#e2645a', luz: '#ffd23f',
     bloque: '#7f9fc4', resorte: '#aab4be', mastil: '#5b3a2a', traste: '#d8dde2', cuerpo: '#e0ac6a', boca: '#3a2a22', cuerda: '#f0d9a0', cuerdaOsc: '#b8924a', lamina: '#f2c97a', hueso: '#f6f0e0',
   };
@@ -43,15 +43,21 @@
     const L = d.largo, z = d.zPapel, H = d.altoPapel;
     const c = [{ en: [-L / 2, H / 2, z - 0.06], tam: [L, H, 0.06], mat: 'papel' }];
     const caja = (en, tam, mat) => c.push({ en, tam, mat });
+    // El suelo del lugar, bajo el objeto y el papel: arena, taller, mesada o mesa de madera.
+    const hondo = d.caso === 'cuerda' ? -1 : d.caso === 'marea' ? -0.5 : -0.34;
+    const ancho = d.caso === 'cuerda' ? 5.6 : 3.4;
+    caja([-2.75, hondo, ancho / 2 - 3.15], [10.2, 0.2, ancho], { marea: 'arenaSeca', rueda: 'taller', resorte: 'mesada', cuerda: 'mesada' }[d.caso]);
     if (d.caso === 'marea') {
       caja([0.65, -0.2, -0.1], [3.1, 0.4, 4.6], 'arena');
       for (const x of [1.15, 2]) for (const zz of [-1.9, 0, 1.9]) caja([x, 3.3, zz], [0.2, 6.6, 0.2], 'pilote');
       caja([1.58, 6.7, 0], [1.3, 0.18, 4.6], 'tabla');
       caja([2, 7.4, -1.9], [0.1, 1.3, 0.1], 'aceroOsc');
+      caja([1.65, 7.1, 0.9], [0.6, 0.6, 0.6], 'caja'); caja([1.75, 7.02, 1.75], [0.45, 0.45, 0.45], 'tabla');
+      for (const y of [1, 2, 3, 4, 5, 6]) caja([0.98, y, 1.9], [0.06, 0.07, 0.5], 'casco');   // regla de mareas: una marca por metro
     } else if (d.caso === 'rueda') {
       caja([0.6, -0.12, 0], [3, 0.24, 4.8], 'piso');
       caja([0.75, d.D / 2, 0], [0.16, d.D, 0.24], 'aceroOsc'); caja([0.75, 0.08, 0], [0.7, 0.16, 2.4], 'aceroOsc');
-      caja([1.5, 0.45, 1.7], [0.7, 0.7, 1.2], 'caja'); caja([1.5, 0.9, 1.7], [0.12, 0.12, 0.6], 'aceroOsc');
+      caja([1.6, 0.35, -1.3], [0.7, 0.7, 1.2], 'caja'); caja([1.6, 0.8, -1.3], [0.12, 0.12, 0.6], 'aceroOsc');
     } else if (d.caso === 'resorte') {
       caja([0.6, -0.12, 0], [3, 0.24, 4.8], 'tabla');
       caja([1.3, 0.1, 0], [1.2, 0.2, 2], 'aceroOsc'); caja([1.6, 3.9, 0], [0.16, 7.6, 0.16], 'acero');
@@ -67,12 +73,13 @@
     return c;
   }
   // Medidas fijas junto al borde izquierdo del papel, y las que dependen de los datos.
+  // Los rótulos de A y D van detrás del papel y el de T, delante: así no se tapan cuando la escena se mira de canto.
   function medidas(d) {
     const x = -d.largo - 0.35, z = d.zPapel + 0.1;
     return [
-      { id: 'D', de: [x, 0, z], a: [x, d.D, z], color: 'c-d', rotulo: d.textos.D, etq: [x, d.D * 0.4, z] },
-      { id: 'A', de: [x, d.D, z], a: [x, d.D + d.A, z], color: 'c-o', rotulo: d.textos.A, etq: [x, d.D + d.A / 2 + 0.1, z] },
-      { id: 'T', de: [-d.anchoT, 0.3, z], a: [0, 0.3, z], color: 'c-f', rotulo: d.textos.T, etq: [-Math.max(d.anchoT / 2, 2.1), -0.35, z] },
+      { id: 'D', de: [x, 0, z], a: [x, d.D, z], color: 'c-d', rotulo: d.textos.D, etq: [x, d.D * 0.4, z - 1.3] },
+      { id: 'A', de: [x, d.D, z], a: [x, d.D + d.A, z], color: 'c-o', rotulo: d.textos.A, etq: [x, d.D + d.A / 2 + 0.1, z - 1.3] },
+      { id: 'T', de: [-d.anchoT, 0.3, z], a: [0, 0.3, z], color: 'c-f', rotulo: d.textos.T, etq: [-Math.max(d.anchoT / 2, 2.1), 0.1, z + 1.8] },
     ];
   }
 
@@ -113,7 +120,7 @@
 
   // Mientras corre x solo se mueve; se rearma si cambia el lugar o uno de los números de la onda.
   const forma = d => JSON.stringify([d.caso, d.A, d.B, d.C, d.D]);
-  const PROPIAS = { marea: 9, rueda: 8, resorte: 5, cuerda: 6 };
+  const PROPIAS = { marea: 9, rueda: 15, resorte: 10, cuerda: 8 };
   const mallas = d => escenario(d).length + 2 + 1 + 3 * 3 + 2 + 1 + PROPIAS[d.caso];   // rodillos, curva, medidas, línea media y marca, punta
 
   // ---------- En vivo ----------
@@ -187,16 +194,25 @@
         cub([0.07, 0.1, d.A], color('c-o'), [0, 0, d.A / 2], null, r);            // el rayo hasta el foco mide A
         const eje = cil(0.16, 0.16, 0.9, OBJ.aceroOsc, [0.35, 0, 0], r); eje.rotation.z = Math.PI / 2;
         pon(new T.SphereGeometry(0.24 * K, h.SEG, 14), OBJ.luz, null, null, q);
+        // El cuadro de la bicicleta: vainas, tubo del asiento y tubo de arriba; el asiento, encima.
+        const E0 = [0.3, d.D, 0], P1 = [0.3, d.D - 0.5, 2.5], P2 = [0.3, d.D + 1.5, 2], P3 = [0.3, d.D + 1.1, 3.6];
+        for (const [a, b] of [[E0, P1], [E0, P2], [P1, P2], [P2, P3], [P1, P3]]) grupo.add(h.barra(V(a), V(b), 0.09 * K, OBJ.marco));
+        grupo.add(h.barra(V(P2), V([0.3, d.D + 2, 1.88]), 0.07 * K, OBJ.acero)); cub([0.5, 0.16, 1], OBJ.asiento, [0.3, d.D + 2.05, 1.95]);
         vivos.helice = tubo(d.helice.length, 0.05, OBJ.luz);
         vivos.haz = sobre(cub([0.04, 0.04, 1], OBJ.luz, null, null));
       } else if (d.caso === 'resorte') {
         const P = []; for (let i = 0; i <= 160; i++) { const a = rad(i * 18), en = i / 160, R = 0.36 * K * Math.min(1, en * 12, (1 - en) * 12); P.push(new T.Vector3(Math.cos(a) * R, en, Math.sin(a) * R)); }
         vivos.resorte = pon(new T.TubeGeometry(new T.CatmullRomCurve3(P), 200, 0.045 * K, 5, false), OBJ.resorte);
+        // En la mesada: un vaso con líquido y dos pesas de latón.
+        cil(0.36, 0.32, 0.7, OBJ.liquido, [0.4, 0.35, 1.7]); cil(0.4, 0.36, 1.1, OBJ.vidrio, [0.4, 0.55, 1.7], null, { transparent: true, opacity: 0.4 });
+        cil(0.28, 0.28, 0.5, OBJ.laton, [1.3, 0.25, 1.8]); cil(0.1, 0.1, 0.2, OBJ.laton, [1.3, 0.6, 1.8]); cil(0.2, 0.2, 0.35, OBJ.laton, [1.75, 0.17, 1.35]);
         cub([0.95, 0.8, 0.95], OBJ.bloque, [0, 0, 0], null, q);
         cil(0.05, 0.05, 0.4, OBJ.aceroOsc, [0, 0.5, 0], q);
         cub([0.07, 0.07, 2.2], OBJ.aceroOsc, [0, 0, -1.55], null, q);
       } else {
         for (const x of [0.55, 1.1, 1.65]) { const c = cil(0.035, 0.035, 4.8, OBJ.cuerda, [x, d.D, 0]); c.rotation.x = Math.PI / 2; }
+        const roseta = new T.Mesh(new T.TorusGeometry(0.88 * K, 0.05 * K, 6, h.SEG * 2), h.material(OBJ.hueso)); roseta.rotation.x = Math.PI / 2; roseta.position.copy(V([0.8, -0.13, 1.1])); grupo.add(roseta);
+        cub([2.1, 0.14, 0.3], OBJ.mastil, [0.83, -0.08, 2.4]);                   // el puente, donde se apoyan los postes de adelante
         vivos.cuerda = tubo(13, 0.06, OBJ.cuerda);
         vivos.haz = sobre(cub([0.04, 0.04, 1], OBJ.tinta, null, null));
         // Lo que la cuerda dejó atrás: una lámina que guarda su forma en cada instante, con una raya cada 30°.
@@ -238,11 +254,11 @@
       // El rótulo de C calla cerca de los bordes, donde pisaría los de y y A.
       const lejos = d.x >= 110 && d.x <= 300;
       v.eC.style.visibility = lejos ? '' : 'hidden';
-      h.moverEtiqueta(v.eC, V([d.marca[0], d.altoPapel + 0.35, z]), d.textos.C);
+      h.moverEtiqueta(v.eC, V([d.marca[0], d.altoPapel + 0.35, z - 1.3]), d.textos.C);
       v.punta.position.copy(V([0, d.y, z + 0.1]));
       v.q.position.copy(new T.Vector3(...aEsc(d.foco))); v.q.userData.texto = alt(d);
       // El valor de y va junto al objeto; en la rueda, encima de ella, donde ningún rayo lo tapa.
-      h.moverEtiqueta(v.eY, V(d.caso === 'rueda' ? [0, d.D + R_RUEDA + 0.6, 0] : d.caso === 'marea' ? [0.2, d.y + 1.7, 0.9] : d.caso === 'resorte' ? [0.1, d.y - 0.85, 0.5] : [0.4, d.y + 0.7, 0]), d.textos.y);
+      h.moverEtiqueta(v.eY, V(d.caso === 'rueda' ? [0, d.D + R_RUEDA + 0.6, 0.8] : d.caso === 'marea' ? [0.2, d.y + 1.7, 0.9] : d.caso === 'resorte' ? [0.1, d.y - 0.85, 0.5] : [0.4, d.y + 0.7, 0]), d.textos.y);
       if (v.agua) { v.agua.scale.y = d.y; v.agua.position.copy(V([0.65, d.y / 2, -0.1])); }
       if (v.rueda) v.rueda.rotation.x = -rad(d.giro);
       if (v.helice) llenar(v.helice, d.helice);
