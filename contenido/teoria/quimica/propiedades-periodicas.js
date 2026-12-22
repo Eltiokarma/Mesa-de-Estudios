@@ -22,7 +22,9 @@
  *   radio iónico: Shannon (1976), radios efectivos con número de coordinación 6, en pm; los átomos y los iones vienen
  *     de tablas distintas: la unidad compara ion con ion por sus números y el átomo con su ion solo por cuál es mayor;
  *   energía de ionización (y las sucesivas): NIST Atomic Spectra Database, redondeadas a kJ/mol;
- *   afinidad electrónica: OpenStax, Chemistry 2e, §6.5 (figura de afinidades), en kJ/mol, negativa si se libera;
+ *   afinidad electrónica: en kJ/mol, negativa si se libera; cotejada el 22 dic 2026 con el CRC Handbook 2014 (según el
+ *     paquete mendeleev 1.4.0) y con pymatgen-core 2026.12.15: las 12 coinciden (docs/investigacion/
+ *     cotejo-datos-periodicos.md). No son las de la figura de OpenStax §6.5, como decía aquí, que da F −322 y Si −120;
  *   electronegatividad: Pauling revisada por Allred (1961), tabla del CRC; los gases nobles, sin valor.
  * Errores: docs/investigacion/atomo-enlace-ideas-erroneas.md (TP4, TP6, TP7, TP8); los QM- son hipótesis nuevas.
  * Cuentas rehechas aparte en scratchpad (e5-quimica/cuentas-b.py), por otro camino que el de este archivo.

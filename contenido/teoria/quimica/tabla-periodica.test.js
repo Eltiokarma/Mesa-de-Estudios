@@ -49,7 +49,7 @@ test('las cuatro ideas en el orden de la propuesta; lo que se compara está en P
   assert.deepEqual(def.ideas.map(i => i.id), ['periodos-grupos-bloques', 'ubicacion-lewis', 'bloques-transicion', 'metales-no-metales']);
   assert.deepEqual(def.ideas.map(i => i.titulo), ['Ley periódica: periodos y grupos', 'Ubicación y notación de Lewis', 'Bloques y metales de transición', 'Metales, no metales y semimetales']);
   assert.deepEqual(props.ideas.map(i => i.id), ['radio-atomico-ionico', 'radio-ionico', 'energia-ionizacion', 'electronegatividad']);
-  assert.deepEqual(props.laboratorio.map(m => m.id), ['tres-propiedades', 'dos-elementos']);
+  assert.deepEqual(props.laboratorio.map(m => m.id), ['maqueta-tendencias', 'tres-propiedades', 'dos-elementos']);
   // Mesa 5 (17 dic): una sola mesa 3D, y los juegos de las ideas siguen con su id (laboratorioJuegos).
   assert.deepEqual(def.laboratorio.map(m => m.id), ['tabla-en-columnas']);
   assert.equal(def.laboratorioJuegos, 'id-de-idea');
