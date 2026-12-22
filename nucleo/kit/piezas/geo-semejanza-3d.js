@@ -26,7 +26,7 @@
   const OBJ = {
     pasto: '#c5d3a4', sombra: '#8f9779', tronco: '#5a4a3e', copa: '#8fb07c', copa2: '#a5c290', cerco: '#d9c9ae', camino: '#e3d8c4',
     piel: '#e2b48f', pelo: '#3f342e', polo: '#8fa6d6', pantalon: '#4c4668', piso: '#dbc8ac', pared: '#efe8dc', zocalo: '#c9b99f',
-    mueble: '#b99a78', linterna: '#41424c', foco: '#ffe9a0', gato: '#3a3542', manchaPared: '#8b8494', loma: '#b9ca95',
+    mueble: '#b99a78', linterna: '#41424c', foco: '#fff0bd', gato: '#3a3542', manchaPared: '#8b8494', loma: '#b9ca95',
     muro: '#f3e6cf', techo: '#b8a2c4', puerta: '#5c4a66', ventana: '#a9cbe6', caja: '#50465c', pantalla: '#fbf8f0',
     vereda: '#d8d3ca', pista: '#a3a4a9', edificio: '#d9d2df', edificioLado: '#b9b1c4', cornisa: '#9c94a8', espejo: '#cfe6f2', marco: '#50465c',
     panel: '#fff3cf', panel2: '#ecd9a2', luz: '#ffd94a',
@@ -80,7 +80,7 @@
       add(...persona(c.B, c.alto), ...cipres(g.B, g.alto));
     }
     if (caso === 'linterna') {
-      const xp = g.B[0], zf = 0.75 * k * d.alto + 0.35, hp = eje + g.alto + 0.35;
+      const xp = g.B[0], zf = 0.75 * k * d.alto + 0.35, hp = eje + 1.16 * g.alto + 0.05;
       add(caja([(xp - 0.7) / 2, -0.05, 0], [xp + 0.9, 0.1, 2 * zf], 'piso'), caja([xp + 0.06, hp / 2, 0], [0.1, hp, 2 * zf], 'pared'), caja([xp - 0.01, 0.07, 0], [0.04, 0.14, 2 * zf], 'zocalo'));
       // La linterna sobre una mesita; el foco está justo en el vértice.
       add(caja([-0.25, 0.86, 0], [0.55, 0.06, 0.5], 'mueble'));
@@ -88,7 +88,7 @@
       add(tubo([-0.5, eje, 0], [-0.13, eje, 0], 0.055, 'linterna'), tubo([-0.14, eje, 0], [-0.02, eje, 0], 0.055, 'linterna', 0.1), tubo([-0.02, eje, 0], [0, eje, 0], 0.085, 'foco'));
       // El gato de cartón en su soporte, y su sombra (la misma silueta, k veces más grande).
       add(caja([c.B[0], eje / 2, 0], [0.05, eje, 0.05], 'mueble'), caja([c.B[0], 0.03, 0], [0.4, 0.06, 0.4], 'mueble'));
-      const R = 1.25 * g.alto, foco = Array.from({ length: 28 }, (_, i) => [Math.max(-zf, Math.min(zf, R * Math.cos(i * Math.PI / 14))), Math.max(0.15 - eje, Math.min(hp - eje, R * Math.sin(i * Math.PI / 14)))]);
+      const R = 1.12 * g.alto, foco = Array.from({ length: 28 }, (_, i) => [Math.max(-zf, Math.min(zf, R * Math.cos(i * Math.PI / 14))), Math.max(0.15 - eje, Math.min(hp - eje, R * Math.sin(i * Math.PI / 14)))]);
       add(plana([xp - 0.002, eje, 0], Z, Y, foco, 'foco'));
       add(plana(c.B, [0, 0, d.alto], [0, d.alto, 0], GATO, 'gato'), plana([xp - 0.012, eje, 0], [0, 0, g.alto], [0, g.alto, 0], GATO, 'manchaPared'));
     }
@@ -146,8 +146,8 @@
     const { chico: c, grande: g, rotulos: r, caso } = d, e = 1 / d.escala, med = (p, q) => p.map((x, i) => (x + q[i]) / 2);
     const S = {
       sombra: { bc: [-0.1, 0.05, 0.6], hc: [-0.38, 0, 0.1], bg: [0.1, 0.05, 0.5], hg: [-0.42, 0.2, 0] },
-      linterna: { bc: [-0.15, -0.26, 0], hc: [-0.1, 0.62, 0], bg: [0.45, -0.3, 0.35], hg: [-0.2, 0.55, 0.75] },
-      camara: { bc: [0.15, 0.62, 0], hc: [0.42, -0.1, 0.25], bg: [0.2, -0.3, 0.3], hg: [-0.2, 0.75, 0] },
+      linterna: { bc: [-0.15, -0.26, 0], hc: [-0.6, 0.5, 0], bg: [0.45, -0.3, 0.35], hg: [-0.2, 0.55, 0.75] },
+      camara: { bc: [0.15, 0.62, 0], hc: [0.12, 0, -0.75], bg: [0.2, -0.3, 0.3], hg: [-0.2, 0.75, 0] },
       espejo: { bc: [-0.1, 0.05, 0.75], hc: [-0.4, 0, 0], bg: [0.1, 0.05, 0.75], hg: [-0.15, 0.2, 0.75] },
       maqueta: { bc: [0.15, 0.08, 0.55], hc: [-0.4, 0, 0.1], bg: [0.35, 0.08, 0.7], hg: [-0.38, 0.35, 0.1] },
     }[caso];

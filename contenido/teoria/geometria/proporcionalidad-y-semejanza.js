@@ -2659,7 +2659,7 @@ const D_THALES = ['Thales: paralelas que cortan una secante en A, B, C y otra en
   const ch3 = t => ({ v: 'c-o', t }), gr3 = t => ({ v: 'c-i', t });
   const mesaSemejanza3d = {
     id: 'semejanza-3d', titulo: 'Triángulos semejantes en el espacio', pieza: 'geo-semejanza-3d',
-    consigna: 'Elige un lugar y gira la escena. Cambia k y d, y compara los dos triángulos. En cámara lenta, la luz avanza y las fachadas se colocan.',
+    consigna: 'Elige un lugar y gira la escena. Cambia k y d, y compara los dos triángulos. La luz avanza en cámara lenta.',
     controles: [
       { id: 'caso', etiqueta: 'Lugar', opciones: [{ valor: 'sombra', texto: 'Sombras' }, { valor: 'linterna', texto: 'Linterna' }, { valor: 'camara', texto: 'Cámara oscura' },
         { valor: 'espejo', texto: 'Espejo' }, { valor: 'maqueta', texto: 'Maqueta' }], inicio: 'sombra' },

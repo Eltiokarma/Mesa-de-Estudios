@@ -44,14 +44,14 @@
   function marco(caso, k, d) {
     const H = ALTO[caso];
     if (caso === 'sombra') return { x: [-1, k * d + 0.3], y: [0, Math.max(1.8, k * H)] };
-    if (caso === 'linterna') return { x: [-0.6, k * d + 0.1], y: [0, EJE + k * H + 0.2] };
-    if (caso === 'camara') return { x: [-k * d - 0.5, d + 0.1], y: [0, EJE + k * H] };
+    if (caso === 'linterna') return { x: [-0.6, k * d + 0.1], y: [0, EJE + 1.16 * k * H] };
+    if (caso === 'camara') return { x: [-k * d - 0.5, d + 0.6], y: [0, EJE + k * H] };
     if (caso === 'espejo') return { x: [-d - 0.3, k * d + 1], y: [0, k * H] };
     return { x: [-1.7, k * d + 0.3], y: [0, k * H] };
   }
   const ancho = m => Math.max(m.x[1] - m.x[0], (m.y[1] - m.y[0]) * 1.1);
   const VISTA = {
-    sombra: { giro: -24, inclinacion: 20 }, linterna: { giro: 44, inclinacion: 12 }, camara: { giro: -36, inclinacion: 14 },
+    sombra: { giro: -24, inclinacion: 20 }, linterna: { giro: 44, inclinacion: 12 }, camara: { giro: -46, inclinacion: 14 },
     espejo: { giro: 30, inclinacion: 14 }, maqueta: { giro: -20, inclinacion: 16 },
   };
   // Un punto a la fracción s (0 a 1) del recorrido de una línea quebrada.
@@ -93,7 +93,7 @@
     const angulo = Math.atan2(H, d) * 180 / Math.PI;
     const datos = {
       escena: `semejanza-${caso}`, caso, k, d, alto: H, eje: EJE, chico, grande, vista: VISTA[caso],
-      escala: 4.7 / W, centro: [(m.x[0] + m.x[1]) / 2, (m.y[0] + m.y[1]) / 2, 0],
+      escala: ({ sombra: 4.35, maqueta: 4.2 }[caso] || 4.5) / W, centro: [(m.x[0] + m.x[1]) / 2, (m.y[0] + m.y[1]) / 2, 0],
       rayos, luces: rayos.map(r => sobreCamino(r, t)), paneles, puestos: Math.min(paneles.length, Math.floor(t * 1.25 * paneles.length + 1e-9)),
       rotulos: { baseCh: M_(chico.base), altoCh: M_(chico.alto), baseGr: M_(grande.base), altoGr: M_(grande.alto) },
       alt: `${QUE[caso](chico, grande)} Los dos triángulos son semejantes, con k = ${f(k)}.`,
