@@ -3722,7 +3722,7 @@
         logrado: (v, gs) => gs.some(c => medianaCM(c) < 5 - 1e-9) && gs.some(c => medianaCM(c) > 5 + 1e-9) && gs.some(c => c.cx === v.cx && c.cy === v.cy), bien: 'CM menor: ángulo obtuso; CM mayor: agudo. Solo con 90°, la mitad.' },
     ],
   };
-  // Mesa 6 (ideas 2 y 6), en 3D desde la Mesa 8 (22 dic): conserva el id, el control `tipo` con sus tres valores, el tamaño
+  // Mesa 6 (idea 2; sus tres primeros retos son de la idea 6), en 3D desde la Mesa 8 (22 dic): conserva el id, el control `tipo` con sus tres valores, el tamaño
   // k y los tres primeros retos de «Las escuadras que crecen», en su posición (los logros se guardan por posición). Cada
   // triángulo es ahora una pieza que debe entrar en el hueco de su gemela reflejada (nucleo/congruencia3d.js). La regla:
   // las de lados distintos calzan solo volteadas; el retazo de 45°, también girado.
@@ -3737,21 +3737,23 @@
   const mesmo = (a, b) => ['tipo', 'k', 'giro', 'volteo'].every(x => a[x] === b[x]);
   const mesaEscuadras = {
     id: 'escuadras', titulo: 'La pieza que debe calzar', pieza: 'geo-congruencia-3d',
-    consigna: 'Mueve la pieza suelta hasta que entre en el hueco. Cada cuadradito del fondo mide 1 cm.',
+    consigna: 'Gira y voltea la pieza suelta hasta que entre en el hueco. Cada cuadradito del fondo mide 1 cm.',
     controles: [
-      { id: 'tipo', etiqueta: 'Pieza', opciones: [{ valor: '37-53', texto: 'Vidrio' }, { valor: '30-60', texto: 'Mayólica' }, { valor: 'techo', texto: 'Techo' }, { valor: '45-45', texto: 'Tela' }], inicio: '37-53' },
+      { id: 'tipo', etiqueta: 'Pieza', opciones: [{ valor: '37-53', texto: 'Vidrio' }, { valor: '30-60', texto: 'Mosaico' }, { valor: 'techo', texto: 'Techo' }, { valor: '45-45', texto: 'Tela' }], inicio: '37-53' },
       { id: 'giro', etiqueta: 'Giro, sin levantarla', min: 0, max: 330, paso: 30, inicio: 90, unidad: '°', decimales: 0 },
       { id: 'volteo', etiqueta: 'Volteo', min: 0, max: 180, paso: 30, inicio: 0, unidad: '°', decimales: 0 },
       { id: 'k', etiqueta: 'Tamaño k', min: 1, max: 6, paso: 1, inicio: 2, unidad: '', decimales: 0 },
     ],
     dibujo: v => ({ datos: C3.escena(v), estado: {} }),
-    lectura: v => { const b = bordes(v.tipo === 'techo' ? '37-53' : v.tipo, v.k).map(x => x.replace(' cm', '')); return [dO(b[0]), ', ', dI(b[1]), ` y ${b[2]}\u00a0cm: ${estadoPieza(v)}`]; },
+    // La tela da su borde largo en decimal, como el rótulo: escrito k√2 sería la regla que pide la Predice de la idea 6.
+    lectura: v => { const b = bordes(v.tipo === 'techo' ? '37-53' : v.tipo, v.k).map(x => x.replace(' cm', '')); if (v.tipo === '45-45') b[2] = `≈\u00a0${f(C3.lados(v.tipo, v.k)[2], 1)}`; return [dO(b[0]), ', ', dI(b[1]), ` y ${b[2]}\u00a0cm: ${estadoPieza(v)}`]; },
     invitaciones: [
-      { texto: 'Arma una pieza de 45° con el borde largo de unos 7,1 cm.', logrado: v => v.tipo === '45-45' && v.k === 5, bien: '5√2 cm, unos 7,1 cm: los bordes cortos miden 5 cm.' },
-      { texto: 'Haz que un borde corto mida 9 cm.', logrado: v => C3.lados(v.tipo, v.k).slice(0, 2).some(x => Math.abs(x - 9) < 1e-9), bien: 'Lo logra la forma de 37° y 53°: 3k = 9 con k = 3.' },
+      // El reto 1 no usa los números de la Predice de la idea 6 (borde largo de 10 cm, bordes cortos de 5√2 cm): 6 × 1,4142 = 8,49.
+      { texto: 'Arma una pieza de tela, la de 45°, con el borde largo de unos 8,5 cm.', logrado: v => v.tipo === '45-45' && v.k === 6, bien: '6√2 cm, unos 8,5 cm: los bordes cortos miden 6 cm.' },
+      { texto: 'Haz que un borde corto del vidrio o del techo mida 9 cm.', logrado: v => C3.lados(v.tipo, v.k).slice(0, 2).some(x => Math.abs(x - 9) < 1e-9), bien: 'Lo logran el vidrio y el techo, de 37° y 53°: 3k = 9 con k = 3.' },
       { texto: 'Guarda dos piezas de distinta forma con el mismo borde largo de 10 cm.', testigo: [{ tipo: '37-53', giro: 90, volteo: 0, k: 2 }, { tipo: '30-60', giro: 90, volteo: 0, k: 5 }],
         logrado: (v, gs) => gs.some(c => c.tipo === '30-60' && c.k === 5) && gs.some(c => (c.tipo === '37-53' || c.tipo === 'techo') && c.k === 2) && gs.some(c => c.tipo === v.tipo && c.k === v.k), bien: 'Mismo borde largo, otros bordes cortos: los ángulos mandan.' },
-      { texto: 'Haz que el vidrio, la mayólica o la pieza del techo entre en su hueco.', logrado: v => v.tipo !== '45-45' && pz(v).calza, bien: 'Entró volteada. Sin sacarla del plano, ningún giro la hace calzar.' },
+      { texto: 'Haz que el vidrio, el mosaico o la pieza del techo entre en su hueco.', logrado: v => v.tipo !== '45-45' && pz(v).calza, bien: 'Entró volteada. Sin sacarla del plano, ningún giro la hace calzar.' },
       { texto: 'Pon la tela en su hueco con el estampado hacia arriba.', logrado: v => v.tipo === '45-45' && pz(v).calza && pz(v).cara === 'arriba', bien: 'Tiene dos bordes iguales: por eso le basta con girar.' },
       { texto: 'Guarda la misma pieza dos veces, con el mismo giro: una calza y la otra no.', testigo: [{ tipo: '37-53', giro: 0, volteo: 0, k: 2 }, { tipo: '37-53', giro: 0, volteo: 180, k: 2 }],
         logrado: (v, gs) => gs.some(c => mesmo(c, v)) && gs.some(a => pz(a).calza && gs.some(b => a.tipo === b.tipo && a.k === b.k && a.giro === b.giro && b.volteo !== undefined && pz(b).plana && !pz(b).calza)),
@@ -3853,9 +3855,10 @@
     ],
     // (Tope de 5 mesas: la de los banderines queda fuera; la idea 2 ya gira y voltea el banderín en su juego.)
     laboratorio: [mesaEscuadras, mesaLLA, mesaPozo, mesaBase, mesaSemi],
-    // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea).
+    // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). La idea 6 queda
+    // sin mesa propia a propósito: así el laboratorio muestra su juego, la escuadra que crece con k.
     laboratorioIdeas: {
-      escuadras: ['partes-correspondientes', 'notables'],
+      escuadras: ['partes-correspondientes'],
       'compas-lla': ['criterios'],
       pozo: ['mediatriz-bisectriz'],
       'base-libre': ['base-media'],
