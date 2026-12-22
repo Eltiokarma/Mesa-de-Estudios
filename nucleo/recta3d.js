@@ -146,11 +146,11 @@
     const rotulos = [];
     const pon = (id, p, texto, color) => rotulos.push({ id, en: p, texto, color });
     const mr = por(dy === 0 ? 0.5 : 0.62);
-    if (!punto) pon('m', [mr[0] - 0.45 * sg, mr[1] + 0.35, zf], rot(m, nom), 'c-o');
-    if (segunda && !punto) { const q = medio(segunda.de, segunda.a); pon('m2', caso === 'vigas' ? [q[0] + 0.5 * sg, q[1] + 0.2, zf] : [q[0] - 0.9 * sg, q[1] + 0.3, zf], rot(m2, 'm₂'), 'c-o'); }
-    pon('dy', [B[0] + 0.55, (A[1] + B[1]) / 2, zf], `Δy = ${f(subida)}${u}`, 'c-h');
-    pon('dx', [0, A[1] + (h >= 0 ? -0.3 : 0.3), zf], `Δx = ${f(avance)}${u}`, 'c-i');
-    if (theta) { const a = theta / 2 / GRA; pon('theta', [abajo[0] + 1.15 * Math.cos(a), abajo[1] + 1.15 * Math.sin(a), zf], `θ ${entero(theta) ? '=' : '≈'} ${f(theta, theta < 10 || theta > 170 ? 1 : 0)}°`, 'c-o'); }
+    if (!punto) pon('m', dx ? [mr[0] - 0.6 * sg, mr[1] + 0.5, zf] : [mr[0] - 1.3, mr[1], zf], rot(m, nom), 'c-o');
+    if (segunda && !punto) { const q = medio(segunda.de, segunda.a); pon('m2', caso === 'vigas' ? dx ? [q[0] + 0.75 * sg, q[1] + 0.45, zf] : [q[0], q[1] + 0.45, zf] : dx ? [q[0] - 1.1 * sg, q[1] + 0.45, zf] : [q[0] - 1, q[1] - 0.6, zf], rot(m2, 'm₂'), 'c-o'); }
+    pon('dy', [B[0] + (dx ? 0.7 : 1.3), (A[1] + B[1]) / 2 + (caso === 'vigas' && dx ? -0.35 : 0.2), zf], `Δy = ${f(subida)}${u}`, 'c-h');
+    pon('dx', [0, A[1] + (h >= 0 ? -0.4 : 0.4), zf], `Δx = ${f(avance)}${u}`, 'c-i');
+    if (theta) { const a = theta / 2 / GRA; pon('theta', [abajo[0] + 1.35 * Math.cos(a), abajo[1] + 1.1 * Math.sin(a), zf], `θ ${entero(theta) ? '=' : '≈'} ${f(theta, theta < 10 || theta > 170 ? 1 : 0)}°`, 'c-o'); }
     if (r.senal) pon('senal', r.senal, m === null ? '¿%?' : `${f(Math.abs(m) * 100, 0)} %`, null);
     const como = punto ? 'los dos extremos están en el mismo punto' : m === null ? `recta vertical: sube ${f(Math.abs(subida))} m sin avanzar y no tiene pendiente` : `avanza ${f(avance)} m y ${subida < 0 ? 'baja' : 'sube'} ${f(Math.abs(subida))} m; pendiente ${f(m)}, inclinación ${f(theta, 1)}°`;
     const alt = `${NOMBRE[caso]}: ${como}.${caso === 'vigas' && !punto ? ` La otra viga forma ángulo recto con ella${m2 === null ? ' y es vertical' : ` y tiene pendiente ${f(m2)}`}.` : caso === 'escalera' && m !== null ? ' El pasamanos es paralelo y tiene la misma pendiente.' : ''}`;
@@ -160,7 +160,7 @@
   const entero = x => Math.abs(x - Math.round(x)) < 1e-9;
   const NOMBRE = { teleferico: 'Cable de un teleférico', escalera: 'Escalera eléctrica', tobogan: 'Tobogán', carretera: 'Carretera', vigas: 'Viga de un techo' };
   const VISTA = { teleferico: { giro: -24, inclinacion: 12 }, escalera: { giro: -28, inclinacion: 14 }, tobogan: { giro: -26, inclinacion: 14 }, carretera: { giro: -14, inclinacion: 12 }, vigas: { giro: -26, inclinacion: 12 } };
-  const DIST = { teleferico: 8.2, escalera: 8, tobogan: 8, carretera: 7.4, vigas: 8.6 };
-  const CENTRO = { teleferico: 2.5, escalera: 2.1, tobogan: 2.1, carretera: 1.2, vigas: 2.9 };
+  const DIST = { teleferico: 6.9, escalera: 6.6, tobogan: 6.7, carretera: 6.6, vigas: 7 };
+  const CENTRO = { teleferico: 2.2, escalera: 1.8, tobogan: 1.8, carretera: 1.1, vigas: 2.7 };
   return { escena, CASOS, METROS, LARGO2, f };
 });

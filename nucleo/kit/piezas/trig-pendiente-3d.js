@@ -24,7 +24,7 @@
   const OBJ = {
     pasto: '#b5c79a', hoja: '#8fae78', tronco: '#857a70', cerro: '#a3aab5', nieve: '#f4f6f8', acero: '#b3bcc6', aceroOsc: '#454c57',
     cemento: '#cbc6bd', cabina: '#6f9bd1', vidrio: '#cfe3ee', piso: '#d9d2c7', goma: '#2b2f38', arena: '#e6d3a8', plastico: '#8db6e6', borde: '#5b7fb8',
-    madera: '#d3b184', maderaOsc: '#b89468', tierra: '#c4b59c', asfalto: '#6a6e77', raya: '#fbf7ea', senal: '#f3cf4a', ropa: '#5b7fb8', piel: '#dcb08c', pelo: '#40352f',
+    madera: '#d3b184', maderaOsc: '#b89468', tierra: '#c4b59c', asfalto: '#8a8a90', raya: '#fbf7ea', senal: '#f3cf4a', ropa: '#5b7fb8', piel: '#dcb08c', pelo: '#40352f',
   };
   const K = 0.52;
   const lista = x => (Array.isArray(x) ? x : []);

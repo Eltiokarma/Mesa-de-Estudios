@@ -1086,7 +1086,7 @@
   const r3 = v => recta3d().escena(v);
   const mesaPendiente3d = {
     id: 'pendiente-3d', titulo: 'La pendiente en cinco lugares', pieza: 'trig-pendiente-3d',
-    consigna: 'Elige un lugar, cambia Δx y Δy, y gira: la inclinación parece otra, pero m no cambia. En el teleférico cada paso vale 100 m; en la carretera, Δx va de 10 en 10 m. Todo se mueve a paso parejo.',
+    consigna: 'Elige un lugar, cambia Δx y Δy, y gira: m no cambia. En el teleférico, un paso vale 100 m; en la carretera, Δx va de 10 en 10 m. La cabina y el auto se ven agrandados.',
     controles: [
       { id: 'caso', etiqueta: 'Lugar', opciones: LUGARES, inicio: 'teleferico' },
       { id: 'dx', etiqueta: 'Δx', color: 'c-i', min: 0, max: 6, paso: 1, inicio: 5, decimales: 0 },
