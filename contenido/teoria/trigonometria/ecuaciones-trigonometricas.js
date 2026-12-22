@@ -2124,7 +2124,7 @@
       { id: 't', etiqueta: 'Recorrido', min: 0, max: 1, paso: 0.02, inicio: 0, decimales: 2, auto: { velocidad: 0.1, modo: 'repite' } },
     ],
     dibujo: v => ({ datos: s3(v).datos, estado: {} }),
-    lectura: v => { const { datos: d, n } = s3(v); return [`${d.fn} ${d.m === 1 ? '' : d.m}`, X, ' = ', dU(d.fn, v.u), ` en [0°; ${GR(v.b)}]: ${n === 0 ? 'ninguna solución' : n === 1 ? '1 solución' : `${n} soluciones`}`]; },
+    lectura: v => { const { datos: d, n } = s3(v); return [`${d.fn} ${d.m === 1 ? '' : d.m}`, X, ' = ', dU(d.fn, v.u), ` en [0°;\u00a0${GR(v.b)}]: ${n === 0 ? 'ninguna solución' : n === 1 ? '1 solución' : `${n} soluciones`}`]; },
     invitaciones: [
       { texto: 'Con el resorte, consigue tres soluciones.',
         logrado: v => deCaso(v, 'resorte') && s3(v).n === 3,
