@@ -1133,7 +1133,12 @@
             ${varias ? '<span class="lab-elige-v" aria-hidden="true">Cambiar</span>' : ''}
           </${varias ? 'button' : 'div'}>
           ${varias ? '<button type="button" class="lab-paso" data-paso-mesa="1" aria-label="Mesa siguiente">›</button>' : ''}`;
-        lista.innerHTML = ideas.map((i, n) => { const ms = orden.filter(m => ideasDe(m)[0] === n); if (!ms.length) return '';
+        lista.innerHTML = ideas.map((i, n) => { const ms = orden.filter(m => ideasDe(m)[0] === n);
+          // Una idea cuya mesa ya salió bajo otra idea no repite el botón: dice cuál es y dónde está.
+          const prestadas = ms.length ? [] : orden.filter(m => ideasDe(m).includes(n));
+          if (!ms.length && !prestadas.length) return '';
+          if (!ms.length) return `<div class="lab-lista-g"><p class="lab-lista-idea"><span class="te-mesas-n" aria-hidden="true">${n + 1}</span><span class="lector">Idea ${n + 1}: </span>${esc(i.titulo)}</p>
+            <p class="lab-lista-nota">Se juega en ${prestadas.map(m => `«${esc(tituloMesa(m))}» (idea ${ideasDe(m)[0] + 1})`).join(' y en ')}.</p></div>`;
           return `<div class="lab-lista-g"><p class="lab-lista-idea"><span class="te-mesas-n" aria-hidden="true">${n + 1}</span><span class="lector">Idea ${n + 1}: </span>${esc(i.titulo)}</p><div class="lab-lista-b">${ms.map(itemM).join('')}</div></div>`; }).join('')
           + (orden.some(m => !ideasDe(m).length) ? `<div class="lab-lista-g"><p class="lab-lista-idea">Más mesas del tema</p><div class="lab-lista-b">${orden.filter(m => !ideasDe(m).length).map(itemM).join('')}</div></div>` : '');
         lista.hidden = true;
@@ -1162,7 +1167,10 @@
         const primero = !ancha && zonaL.querySelector('.te-controles .te-control'), dib = figL.querySelector('svg, canvas');
         if (primero && dib) {
           const falta = primero.getBoundingClientRect().top + Math.min(primero.offsetHeight, 96) - raizL.getBoundingClientRect().top + 6 - piso;
-          if (falta > 0) poner(Math.max(200, dib.getBoundingClientRect().height - falta));
+          // Un dibujo plano no baja de 200 px ni pierde más de la cuarta parte de su alto; una escena 3D, de 220 px de lienzo (más su pie con «Vista inicial»).
+          const pie3d = figL.querySelector('.kit-3d-pie'), alto0 = (dib.tagName === 'CANVAS' ? figL : dib).getBoundingClientRect().height;
+          const minimo = dib.tagName === 'CANVAS' ? 220 + (pie3d ? pie3d.offsetHeight : 0) : Math.max(200, alto0 * 0.75);   // ni tan chico que no se lea
+          if (falta > 0) poner(Math.max(minimo, alto0 - falta));
         }
         raizL.style.setProperty('--lab-lec', `${lecMax}px`);
         raizL.style.setProperty('--lab-vista', `${Math.ceil(vista.getBoundingClientRect().height)}px`);
@@ -1364,7 +1372,7 @@
       z.innerHTML = `<h3 class="lector" tabindex="-1">Juega</h3>${slotC ? '' : `<p class="te-consigna">${consignaHTML}</p>`}
         ${slotC ? '' : misionHTML}${leyendaHTML}
         ${arr.length ? `<p class="te-pista"><span class="te-pista-m" aria-hidden="true"></span>Arrastra los círculos de la figura, o ${ctr.length && ctr.every(c => c.opciones) ? 'toca los botones de abajo' : 'usa − y +'}.</p>` : ''}
-        <div class="te-controles">${ctr.map(control).join('')}</div>
+        <div class="te-controles${ctr.filter(c => !c.opciones).length >= 5 ? ' muchos' : ''}">${ctr.map(control).join('')}</div>
         ${ctr.length ? '<button type="button" class="btn borde te-reinicio">Volver al inicio</button>' : ''}
         ${o.minimo ? '<p class="sub te-casos" aria-live="polite"></p>' : ''}`;
       if (mis) {

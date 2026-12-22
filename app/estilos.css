@@ -1364,6 +1364,7 @@ button.lab-elige{cursor:pointer}
 .lab-lista-g{display:flex;flex-direction:column;gap:6px}
 .lab-lista-idea{margin:0;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--muted)}
 .lab-lista-b{display:flex;flex-wrap:wrap;gap:8px}
+.lab-lista-nota{margin:0 0 0 30px;font-size:14px;color:var(--muted)}
 .lab-item{min-height:44px;padding:6px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font:inherit;font-weight:600;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;cursor:pointer}
 .lab-item small{font-size:12px;font-weight:600;color:var(--muted)}
 .lab-item[aria-current=true]{border-color:var(--brand);background:var(--brand-soft)}
@@ -1427,6 +1428,10 @@ button.lab-elige{cursor:pointer}
   .lab-vista .te-fig{margin:0}
   .te-labo .te-control,.te-labo .te-control :is(button,input){scroll-margin-top:12px;scroll-margin-bottom:12px}
   .lab-lista{right:auto;width:min(100%,560px)}
+  /* Mesas con cinco deslizadores o más: cada uno en un renglón (nombre, −, barra, +, valor) para que entren más a la vez. */
+  .te-labo .te-controles.muchos{gap:4px}
+  .te-labo .te-controles.muchos .te-control:not(.te-opc):not(.no-actua){grid-template-columns:minmax(64px,28%) 44px minmax(0,1fr) 44px minmax(48px,auto);grid-template-areas:"etq menos barra mas val";gap:0 6px}
+  .te-labo .te-controles.muchos .te-etq{font-size:14px;line-height:1.2}
 }
 @media (min-width:900px){ body[data-ruta="unidad"] #app:has(>.te-labo)>*{max-width:1120px} }
 @media (hover:hover) and (pointer:fine){ .lab-paso:hover,button.lab-elige:hover,.lab-item:hover{border-color:var(--brand)} }
