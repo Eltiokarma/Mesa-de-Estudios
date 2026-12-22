@@ -1,6 +1,6 @@
 /*
- * El banco de electroquímica, en 3D (Mesa 6, 17 dic 2026): las cuentas de la pieza quim-electro-3d, la mesa «Pilas y
- * cubas en el banco» de quimica.electroquimica. Sin DOM ni three.js (regla 1): la química sale del motor de
+ * El banco de electroquímica, en 3D (Mesa 6, 17 dic 2026): las cuentas de la pieza quim-electro-3d, las mesas
+ * «Pilas en el banco» y «Cubas en el banco» de quimica.electroquimica. Sin DOM ni three.js (regla 1): la química sale del motor de
  * plantillas/celda-galvanica (pila, celda, semirreaccion, faraday, electrolizar) y aquí solo se arma cada caso: quién es
  * ánodo y cátodo, cuánto gana o pierde cada electrodo y cuánto gas se junta al minuto t. Funciona en el navegador
  * (window.Electro3D, después de window.MotorCelda) y en Node.

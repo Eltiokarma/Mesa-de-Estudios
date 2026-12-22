@@ -210,3 +210,79 @@ test('lector en frío, ronda 1: una sola convención espacial y datos que no reg
   // Idea 5: la regla dice qué son m y M.
   assert.match(I('electrolisis-faraday').regla.texto, /m es la masa y M, la masa molar/);
 });
+
+// ---------- Las dos mesas 3D (22 dic 2026): «Pilas en el banco» y «Cubas en el banco» ----------
+const mesa = id => def.laboratorio.find(m => m.id === id);
+// Faraday a mano, con la tabla T de arriba: z electrones por unidad de producto.
+const gBanco = (x, i, min) => i * min * 60 / FAR / T[x][1] * T[x][2];
+const lBanco = (z, i, min) => i * min * 60 / FAR / z * 22.4;
+// Todos los casos de la grilla de un montaje: I de 1 a 10 A y t de 0 a 60 min.
+const grillaBanco = caso => Array.from({ length: 10 * 61 }, (_, k) => ({ caso, i: 1 + Math.floor(k / 61), t: k % 61 }));
+
+test('laboratorio: las pilas y las cubas van en mesas distintas, con la misma pieza y su idea', () => {
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['banco-pilas', 'banco-cubas', 'escala-completa', 'bano-libre', 'mapa-libre']);
+  const montajes = id => mesa(id).controles[0].opciones.map(o => o.valor);
+  assert.deepEqual(montajes('banco-pilas'), ['daniell', 'mg-cu', 'zn-ag']);
+  assert.deepEqual(montajes('banco-cubas'), ['agua', 'cobreado', 'refinacion', 'nacl']);
+  assert.deepEqual(def.laboratorioIdeas['banco-pilas'], ['pila-galvanica', 'potencial-fem']);
+  assert.deepEqual(def.laboratorioIdeas['banco-cubas'], ['celda-electrolitica', 'electrolisis-faraday']);
+  for (const id of ['banco-pilas', 'banco-cubas']) {
+    const m = mesa(id);
+    assert.equal(m.pieza, 'quim-electro-3d');
+    for (const caso of montajes(id)) {
+      // Los tres controles actúan en todos los montajes, y la lectura no pasa de 12 palabras.
+      const v = { caso, i: 4, t: 30 };
+      assert.ok(Object.values(Teoria.actuan(m, v)).every(Boolean), caso);
+      const l = plano(m.lectura({ caso, i: 10, t: 60 }));
+      assert.ok(l.split(/\s+/).filter(p => /[A-Za-zÁ-ú0-9]/.test(p)).length <= 12, l);
+    }
+  }
+});
+
+test('mesas 3D: los retos se cumplen justo donde lo dice Faraday, rehecho aquí', () => {
+  // Cada reto de un solo caso contra la cuenta a mano, en toda la grilla de su montaje.
+  const RETOS = [
+    ['banco-pilas', 1, ['daniell', 'zn-ag'], v => gBanco('Zn', v.i, v.t) >= 3],
+    ['banco-cubas', 0, ['agua'], v => lBanco(4, v.i, v.t) >= 1],
+    ['banco-cubas', 1, ['cobreado'], v => v.t <= 20 && gBanco('Cu', v.i, v.t) >= 3],
+    ['banco-cubas', 2, ['refinacion'], v => gBanco('Cu', v.i, v.t) >= 10],
+    ['banco-cubas', 4, ['nacl'], v => lBanco(2, v.i, v.t) >= 2],
+  ];
+  for (const [id, k, montajes, espera] of RETOS) {
+    const m = mesa(id), reto = m.invitaciones[k];
+    for (const { valor } of m.controles[0].opciones) for (const v of grillaBanco(valor))
+      assert.equal(reto.logrado(v, []), montajes.includes(valor) && espera(v), `${reto.texto} ${JSON.stringify(v)}`);
+  }
+  // Lo que dicen las pistas: 5 A y media hora de zinc; 10 A y menos de media hora de gas; 10 A y casi una hora de cobre.
+  assert.ok(gBanco('Zn', 5, 30) >= 3 && gBanco('Zn', 5, 29) < 3);
+  assert.ok(lBanco(4, 10, 29) >= 1 && lBanco(2, 10, 29) >= 2);
+  assert.ok(gBanco('Cu', 10, 51) >= 10 && gBanco('Cu', 10, 50) < 10);
+});
+
+test('mesas 3D: la pila que más marca y los retos que comparan dos casos guardados', () => {
+  const P = mesa('banco-pilas').invitaciones, C = mesa('banco-cubas').invitaciones;
+  const marca = { daniell: fem('Zn', 'Cu'), 'mg-cu': fem('Mg', 'Cu'), 'zn-ag': fem('Zn', 'Ag') };
+  assert.deepEqual(marca, { daniell: 1.1, 'mg-cu': 2.71, 'zn-ag': 1.56 });
+  for (const c of Object.keys(marca)) assert.equal(P[0].logrado({ caso: c, i: 4, t: 0 }, []), marca[c] === 2.71, c);
+  const v = (caso, i, t) => ({ caso, i, t });
+  // Misma pila, otra corriente, el mismo minuto; no vale otro minuto, otra pila ni sin guardar el de ahora.
+  const a = v('daniell', 4, 30), b = v('daniell', 8, 30);
+  assert.ok(P[2].logrado(b, [a, b]));
+  assert.ok(!P[2].logrado(b, [a])); assert.ok(!P[2].logrado(v('daniell', 8, 31), [a, v('daniell', 8, 31)]));
+  assert.ok(!P[2].logrado(v('zn-ag', 8, 30), [a, v('zn-ag', 8, 30)]));
+  // Dos montajes con iguales I y t.
+  for (const [reto, x, y] of [[P[3], 'daniell', 'zn-ag'], [C[3], 'cobreado', 'refinacion']]) {
+    assert.ok(reto.logrado(v(y, 4, 30), [v(x, 4, 30), v(y, 4, 30)])); assert.ok(reto.logrado(v(x, 4, 30), [v(y, 4, 30), v(x, 4, 30)]));
+    assert.ok(!reto.logrado(v(y, 4, 30), [v(x, 5, 30), v(y, 4, 30)])); assert.ok(!reto.logrado(v(y, 4, 30), [v(x, 4, 30)]));
+    assert.ok(!reto.logrado(v(y, 4, 0), [v(x, 4, 0), v(y, 4, 0)]));
+  }
+  // Lo que afirma cada «bien»: el zinc pierde lo mismo en las dos pilas y el cobre gana lo mismo en las dos cubas.
+  const dib = (id, w) => mesa(id).dibujo(w).datos, cerca = (p, q) => assert.ok(Math.abs(p - q) < 1e-9, `${p} ${q}`);
+  for (const c of ['daniell', 'zn-ag']) cerca(-dib('banco-pilas', v(c, 4, 30)).anodo.g, gBanco('Zn', 4, 30));
+  for (const c of ['cobreado', 'refinacion']) cerca(dib('banco-cubas', v(c, 4, 30)).catodo.g, gBanco('Cu', 4, 30));
+  assert.equal(dib('banco-pilas', a).fem, dib('banco-pilas', b).fem);
+  assert.ok(dib('banco-pilas', b).anodo.g < dib('banco-pilas', a).anodo.g);
+  // Agua, 2 : 1; NaCl, dos moles de sodio por uno de cloro.
+  const w = dib('banco-cubas', v('agua', 10, 30)), n = dib('banco-cubas', v('nacl', 10, 40));
+  cerca(w.catodo.L / w.anodo.L, 2); cerca(n.catodo.g / 23, 2 * n.anodo.L / 22.4);
+});

@@ -1,4 +1,4 @@
-// Pruebas de nucleo/electro3d.js (mesa «Pilas y cubas en el banco»): las cuentas se rehacen aparte, con los datos de
+// Pruebas de nucleo/electro3d.js (mesas «Pilas en el banco» y «Cubas en el banco»): las cuentas se rehacen aparte, con los datos de
 // academia escritos a mano (E° Mg −2,37; Zn −0,76; Cu +0,34; Ag +0,80 V; M Mg 24, Zn 65, Cu 63,5, Ag 108, Na 23 g/mol;
 // F = 96 500 C/mol; 22,4 L/mol), sin pasar por el motor de la celda.
 const test = require('node:test');

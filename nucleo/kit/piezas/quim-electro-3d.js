@@ -1,5 +1,6 @@
 /*
- * Pieza «quim-electro-3d» (Mesa 6, 17 dic 2026; docs/3d.md): «Pilas y cubas en el banco», la mesa 3D de Electroquímica.
+ * Pieza «quim-electro-3d» (Mesa 6, 17 dic 2026; docs/3d.md): la pieza de las dos mesas 3D de Electroquímica,
+ * «Pilas en el banco» y «Cubas en el banco».
  * Un banco del laboratorio del colegio (cubierta de madera y pared de azulejos) con siete montajes de examen, armados
  * con código:
  *   pila (daniell, mg-cu, zn-ag)  dos vasos con su placa y su disolución, el puente salino en U, un foco que se enciende
@@ -216,7 +217,7 @@
     return out;
   }
 
-  function alt(d) { return d.alt || 'Pilas y cubas en el banco.'; }
+  function alt(d) { return d.alt || 'Un montaje de electroquímica en el banco.'; }
 
   // ---------- Respaldo plano (de frente) ----------
   function dibujar(d) {
