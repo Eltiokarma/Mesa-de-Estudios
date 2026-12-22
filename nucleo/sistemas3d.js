@@ -141,7 +141,7 @@
   };
   // Dónde va el rótulo de cada ecuación: un punto de su plano, lejos de los otros rótulos.
   const ROTULO = {
-    cuarto: k => { const x = Math.max(-0.6, k - 3.8); return [[2, -1.5, 1.5], [-1.5, 2, 4.6], [x, -1.4, (6 + k - x) / 2]]; },
+    cuarto: k => { const x = Math.max(-1.4, k - 3.8); return [[2, -1.5, 1.5], [-1.5, 2, 4.6], [x, -1.8, (6 + k - x) / 2]]; },
     libro: k => [[-1.55, -1.55, 2.2], [1.6, -1.6, 0.6], [0.3 * k + 0.55, 0.1 * k - 1.65, 2.8]],
     edificio: k => [[-2.1, -1.8, 4], [2.2, -1.8, 2], [0.2, -1.8, k]],
     carpa: k => [[-1.7, -1.9, 0.3], [1.7, -1.9, 0.3], [2.4, 1.5, k / 2]],
