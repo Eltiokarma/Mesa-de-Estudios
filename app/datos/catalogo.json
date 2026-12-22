@@ -4069,7 +4069,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/mezclas-y-aleaciones.js",
       "requiere": [
-       "/nucleo/kit/piezas/arit-mezcla.js"
+       "/nucleo/kit/piezas/arit-mezcla.js",
+       "/nucleo/mezclas3d.js",
+       "/nucleo/kit/piezas/arit-mezclas-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -4080,7 +4082,7 @@
        "venta": "Vender la mezcla",
        "quilates": "Aleaciones: ley y quilates"
       },
-      "terminos": 37
+      "terminos": 38
      }
     },
     {

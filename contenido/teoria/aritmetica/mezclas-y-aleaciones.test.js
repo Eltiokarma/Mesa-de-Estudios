@@ -151,7 +151,7 @@ test('nada roto, ni bebidas, ni verde ni carmín, ni decimales con punto en lo q
     assert.ok(!/NaN|undefined|Infinity|\[object/.test(t), t.slice(0, 200));
     assert.ok(!/alcohol|licor|cerveza|pisco|\bvino\b|\bron\b/i.test(t), (t.match(/.{40}(alcohol|licor|cerveza|pisco|vino|ron).{20}/i) || [t.slice(0, 100)])[0]);
     assert.ok(!/"c-[dh]"/.test(t), 'verde o carmín');
-    assert.ok(!/\d\.\d/.test(t.replace(/"(tam|nivel|tono|_v|valor|total|puro|x|min|max)":-?[\d.]+/g, '').replace(/"version":"[\d.]+"/, '').replace(/https?:[^"]+/g, '')), (t.match(/.{30}\d\.\d.{20}/) || [''])[0]);
+    assert.ok(!/\d\.\d/.test(t.replace(/"(tam|nivel|tono|_v|valor|total|puro|x|min|max|paso|velocidad)":-?[\d.]+/g, '').replace(/"version":"[\d.]+"/, '').replace(/https?:[^"]+/g, '')), (t.match(/.{30}\d\.\d.{20}/) || [''])[0]);
     assert.ok(!/\b1 (quilates|kilos|litros|gramos|partes)\b/.test(t), (t.match(/.{30}\b1 (quilates|kilos|litros|gramos|partes).{10}/) || [''])[0]);
   }
 });
