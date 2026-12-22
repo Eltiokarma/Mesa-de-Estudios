@@ -126,9 +126,9 @@
 
   const suave = u => u * u * (3 - 2 * u);
   const miles = n => String(n).replace(/\B(?=(\d{3})+$)/g, ' ');
-  const VISTA = { cubo: { giro: -32, inclinacion: 30 }, capas: { giro: -34, inclinacion: 28 }, juana: { giro: -26, inclinacion: 20 }, bloque: { giro: -34, inclinacion: 26 } };
-  const CENTRO = { cubo: [0, 4, 0.5], capas: [0, 4.6, 0], juana: [0, 5.6, 0], bloque: [0, 3.8, 0.5] };
-  const ESCALA = { cubo: 0.15, capas: 0.235, juana: 0.21, bloque: 0.29 };
+  const VISTA = { cubo: { giro: -32, inclinacion: 36 }, capas: { giro: -34, inclinacion: 28 }, juana: { giro: -26, inclinacion: 20 }, bloque: { giro: -34, inclinacion: 26 } };
+  const CENTRO = { cubo: [0, 3.8, 0.5], capas: [0, 4.4, 0], juana: [0, 5, 0] };
+  const ESCALA = { cubo: 0.172, capas: 0.255, juana: 0.228 };
   const cuantos = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
   const resto = w => (w < 0 ? `falta${w < -1 ? 'n' : ''} ${-w}` : w ? `sobra${w > 1 ? 'n' : ''} ${w}` : 'no sobra');
   const tinte = w => (w < 0 ? 'c-f' : w ? 'c-o' : 'c-i');
@@ -139,7 +139,7 @@
     const s = Math.max(0, Math.min(1, val.s === undefined ? 1 : +val.s || 0)), u = suave(Math.max(0, Math.min(1, (s - 0.2) / 0.4)));
     const abc = 100 * a + 10 * b + c, N = caso === 'cubo' ? 1000 + abc : caso === 'bloque' ? a * b * c : abc;
     const q = Math.floor(N / d), r = N % d;
-    let prismas = [], rotulos = [], caramelos = 0, sueltos, alt, pila = null, partes = null;
+    let prismas = [], rotulos = [], caramelos = 0, sueltos, alt, pila = null, partes = null, lado = 0;
     if (caso === 'cubo') {
       sueltos = [deja(1000, d), a * deja(100, d), b * deja(10, d), c];
       prismas = mueve(cubo(d), -12, 0, -11);
@@ -149,8 +149,8 @@
       rotulos = [
         { en: [-7, 14.6, -6], texto: `1 cubo: ${resto(sueltos[0])}`, color: tinte(sueltos[0]) },
         { en: [7, a * 1.25 + 1.6, -6], texto: `${cuantos(a, 'placa', 'placas')}: ${resto(sueltos[1])}`, color: tinte(sueltos[1]) },
-        { en: [-7, 0, 4.2 + b * 1.12], texto: `${cuantos(b, 'barra', 'barras')}: ${resto(sueltos[2])}`, color: tinte(sueltos[2]) },
-        { en: [2 + c * 0.56, 0, 6.6], texto: cuantos(c, 'suelto', 'sueltos'), color: 'c-o' }];
+        { en: [-9.5, 0, 6 + b * 1.12], texto: `${cuantos(b, 'barra', 'barras')}: ${resto(sueltos[2])}`, color: tinte(sueltos[2]) },
+        { en: [14.4, 0, 6], texto: cuantos(c, 'suelto', 'sueltos'), color: 'c-o' }];
       alt = `${miles(N)} cubitos entre ${d}. Un cubo de 1 000: ${resto(sueltos[0])}. ${cuantos(a, 'placa', 'placas')} de 100: ${resto(sueltos[1])}. ${cuantos(b, 'barra', 'barras')} de 10: ${resto(sueltos[2])}. ${cuantos(c, 'cubito suelto', 'cubitos sueltos')}. Al juntarlo todo sobra${r === 1 ? '' : 'n'} ${r}.`;
     } else if (caso === 'capas') {
       const T = 10 * b + c, esq = 100 % d; sueltos = [a * esq, T % d];
@@ -167,18 +167,18 @@
       const alto = pila.capas * h;
       if (pila.capas) rotulos.push({ en: [-X - 0.6, Math.max(1.2, alto * 0.5), Z + 0.6], texto: cuantos(pila.capas, 'capa', 'capas') + ` de ${porCapa}`, color: 'c-i' });
       if (pila.encima || !pila.capas) rotulos.push({ en: [0, (alto + h) * 1.13 + 1.3, 0], texto: pila.capas ? `${pila.encima} encima` : cuantos(q, 'paquete', 'paquetes'), color: 'c-i' });
-      rotulos.push({ en: [6.5, -0.4, 9.2], texto: r ? resto(r) : 'no sobra', color: tinte(r) });
+      rotulos.push({ en: [6.2, 0.9, 11.6], texto: r ? resto(r) : 'no sobra', color: tinte(r) });
       alt = `El puesto de doña Juana: ${N} caramelos en paquetes de ${d}. Salen ${cuantos(q, 'paquete', 'paquetes')}: ${pila.capas ? `${cuantos(pila.capas, 'capa', 'capas')} de ${porCapa} y ${pila.encima} encima` : 'no llenan una capa'}. ${r ? `Sobra${r === 1 ? '' : 'n'} ${r}` : 'No sobra ninguno'}.`;
     } else {
-      const B = bloque([a, b, c], d); prismas = B.prismas; partes = B.cortes; sueltos = [r];
+      const B = bloque([a, b, c], d); prismas = B.prismas; partes = B.cortes; lado = Math.max(a, b, c); sueltos = [r];
       const m = partes || [1, 1, 1], x = a / 2 + (m[0] - 1) * 0.35, z = c / 2 + (m[2] - 1) * 0.35, y = b + (m[1] - 1) * 0.7;
-      rotulos = [{ en: [0, 0, z + 1.2], texto: `ancho a = ${a}` }, { en: [-x - 0.9, y / 2, z], texto: `alto b = ${b}` }, { en: [x + 1.2, 0, 0], texto: `fondo c = ${c}` },
+      rotulos = [{ en: [0, 0.13 * lado, z + 0.1 + lado * 0.24], texto: `ancho a = ${a}` }, { en: [-x - 0.3 - lado * 0.2, y / 2, z], texto: `alto b = ${b}` }, { en: [x + 0.4 + lado * 0.24, 0, 0], texto: `fondo c = ${c}` },
         { en: [0, y + (r ? 3 : 1.1), 0], texto: r ? resto(r) : `${d} partes de ${q}`, color: tinte(r) }];
       alt = `Un bloque de ${a} × ${b} × ${c} = ${N} cubitos. ` + (r ? `En grupos de ${d} se forman ${q} y sobra${r === 1 ? '' : 'n'} ${r}.` : `Se corta en ${d} partes iguales de ${q}: ${partes.map((k, i) => `${k} a lo ${['ancho', 'alto', 'fondo'][i]}`).join(', ')}.`);
     }
     // Lo que se dibuja ahora: cada prisma apartado según s, y su color, que aparece al separarse.
     prismas = prismas.map(p => ({ en: p.en.map((x, i) => x + p.ab[i] * u), tam: p.tam, tipo: p.tipo, g: p.g }));
-    const datos = { escena: `${caso}|${a}|${b}|${c}|${d}`, caso, N, d, vista: VISTA[caso], distancia: 9, centro: CENTRO[caso], escala: ESCALA[caso], junto: u, prismas, caramelos, rotulos, alt };
+    const datos = { escena: `${caso}|${a}|${b}|${c}|${d}`, caso, N, d, vista: VISTA[caso], distancia: 9, centro: CENTRO[caso] || [0, b * 0.45 + 0.3, 0.3], escala: ESCALA[caso] || 2.75 / (lado + 1.5), lado, junto: u, prismas, caramelos, rotulos, alt };
     return { datos, caso, a, b, c, d, N, q, r, sueltos, total: suma(sueltos), pila, partes };
   }
 

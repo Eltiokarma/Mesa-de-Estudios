@@ -56,9 +56,10 @@
       // Dos frascos de dulces, al fondo a la derecha.
       for (const [x, m] of [[6.6, 'dulce'], [10, 'dulce2']]) { pon('cil', [x, 1.9, -6.8], [2.8, 3.8, 2.8], m); pon('cil', [x, 4.1, -6.8], [2.4, 0.7, 2.4], 'metal'); }
     } else {
-      caja([0, -0.4, 0.5], [18, 0.8, 15.5], 'mesa'); caja([0, -1.7, 0.5], [16.5, 1.8, 14], 'oscura');
+      const L = d.lado || 9, e = L / 9, z = L * 0.5 + 3 * e + 0.3;      // el banco y el serrucho siguen el tamaño del bloque
+      caja([0, -0.4 * e, 0.5 * e], [18 * e, 0.8 * e, 17 * e], 'mesa'); caja([0, -1.7 * e, 0.5 * e], [16.5 * e, 1.8 * e, 15.5 * e], 'oscura');
       // Un serrucho apoyado en el banco, delante.
-      caja([-2.4, 0.12, 6.7], [7.6, 0.14, 1.5], 'metal'); caja([2.3, 0.3, 6.7], [2.2, 0.55, 2], 'sombrero'); caja([2.3, 0.33, 6.7], [1, 0.56, 0.9], 'mesa');
+      caja([-3.4 * e, 0.12 * e, z], [7.6 * e, 0.14 * e, 1.5 * e], 'metal'); caja([1.3 * e, 0.3 * e, z], [2.2 * e, 0.55 * e, 2 * e], 'sombrero'); caja([1.3 * e, 0.33 * e, z], [1 * e, 0.56 * e, 0.9 * e], 'mesa');
     }
     return o;
   }
@@ -90,8 +91,8 @@
     return y;
   }
   const mezcla = (a, b, t) => { const h = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), A = h(a), B = h(b); return '#' + A.map((x, i) => Math.round(x + (B[i] - x) * t).toString(16).padStart(2, '0')).join(''); };
-  // El color de un prisma: madera mientras todo está junto; al separarse, el de lo que es.
-  const tono = (p, junto, v) => mezcla(OBJ.cubito, p.tipo === 'sobra' ? v('c-o') : p.g ? mezcla(v('c-i'), '#ffffff', 0.5) : v('c-i'), junto);
+  // El color de un prisma: apagado, casi madera, mientras todo está junto; al separarse, el de lo que es.
+  const tono = (p, junto, v) => mezcla(OBJ.cubito, p.tipo === 'sobra' ? v('c-o') : p.g ? mezcla(v('c-i'), '#ffffff', 0.5) : v('c-i'), 0.35 + 0.65 * junto);
   const lugares = d => Array.from({ length: d.caramelos || 0 }, (_, i) => [2.2 + (i % 5) * 1.9, 0.75, 7.4 + Math.floor(i / 5) * 1.9]);
 
   // ---------- Respaldo plano ----------
@@ -140,13 +141,14 @@
     construir(T, grupo, d, e, h) {
       const k = d.escala, V = p => new T.Vector3(...aEsc(d, p));
       const seg = Math.min(24, h.SEG), GEO = { caja: () => new T.BoxGeometry(1, 1, 1), cil: () => new T.CylinderGeometry(0.5, 0.5, 1, seg), cono: () => new T.CylinderGeometry(0.12, 0.5, 1, seg), esf: () => new T.SphereGeometry(0.5, 14, 10) };
+      const q = { rayas: [], v: {}, fondo: [] };
       for (const c of escenario(d)) {
         const m = new T.Mesh(GEO[c.t](), h.material(OBJ[c.mat]));
-        m.position.copy(V(c.en)); m.scale.set(...c.tam.map(x => x * k)); m.rotation.z = c.rz; grupo.add(m);
+        m.position.copy(V(c.en)); m.scale.set(...c.tam.map(x => x * k)); m.rotation.z = c.rz; grupo.add(m); if (c.en[2] < -5) q.fondo.push(m);
       }
       const inst = (geo, mat, n) => { const m = new T.InstancedMesh(geo, mat, n); m.frustumCulled = false; grupo.add(m); return m; };
       const llenos = d.prismas.map((p, i) => i).filter(i => d.prismas[i].tipo !== 'falta'), huecos = d.prismas.map((p, i) => i).filter(i => d.prismas[i].tipo === 'falta');
-      const q = { llenos, huecos, rayas: [], v: {} };
+      Object.assign(q, { llenos, huecos });
       for (const c of Object.keys(VAR)) q.v[c] = '#' + new T.Color(h.varCss(`--${c}`, VAR[c])).getHexString();
       q.cuerpo = inst(new T.BoxGeometry(1, 1, 1), h.material('#ffffff'), Math.max(1, llenos.length)); q.cuerpo.count = llenos.length;
       if (huecos.length) q.vacio = inst(new T.BoxGeometry(1, 1, 1), h.material(q.v['c-f'], { transparent: true, opacity: 0.32, depthWrite: false }), huecos.length);
@@ -157,7 +159,7 @@
         const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(new Float32Array(segs.length * 6), 3));
         const l = new T.LineSegments(g, new T.LineBasicMaterial({ color: new T.Color(color), transparent: true, opacity: opacidad })); l.frustumCulled = false; grupo.add(l); q.rayas.push({ g, segs });
       };
-      linea(llenos, 'aristas', OBJ.raya, 0.85); if (d.caso !== 'juana') linea(llenos, 'celdas', OBJ.raya, 0.3); linea(huecos, 'aristas', q.v['c-f'], 1);
+      linea(llenos, 'aristas', OBJ.raya, 0.85); if (d.caso !== 'juana') linea(llenos, 'celdas', OBJ.raya, d.caso === 'cubo' ? 0.17 : 0.28); linea(huecos, 'aristas', q.v['c-f'], 1);
       if (d.caramelos) {
         // Un caramelo: la bolita y las dos puntas del papel.
         const ls = lugares(d), bola = inst(new T.SphereGeometry(0.62 * k, 10, 8), h.material(q.v['c-o']), ls.length), papel = inst(new T.CylinderGeometry(0.5 * k, 0.08 * k, 0.62 * k, 8), h.material(mezcla(q.v['c-o'], '#ffffff', 0.45)), ls.length * 2);
@@ -166,7 +168,11 @@
       }
       const rot = d.rotulos.map(r => ({ pos: V(r.en), el: h.etiqueta(V(r.en), r.texto, r.color ? { color: r.color } : {}) }));
       // Antes de cada cuadro, también al girar con el dedo, los rótulos que chocan se separan en la pantalla.
+      // Lo que va al fondo se esconde si la cámara pasa detrás: se dibuja después que los cubitos, así que alcanza con sacarlo
+      // de la capa que mira la cámara.
+      q.cuerpo.renderOrder = -1;
       q.cuerpo.onBeforeRender = (renderer, esc3, camara) => {
+        const atras = Math.cos(grupo.rotation.y) < 0.1; for (const m of q.fondo) m.layers.set(atras ? 1 : 0);
         const W = renderer.domElement.clientWidth, H = renderer.domElement.clientHeight; if (!W || !H) return;
         const nd = [], cs = rot.map((r, i) => {
           const w = r.el.offsetWidth, a = r.el.offsetHeight, v = nd[i] = grupo.localToWorld(r.pos.clone()).project(camara);

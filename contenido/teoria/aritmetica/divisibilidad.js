@@ -2604,9 +2604,9 @@
     laboratorio: [
       {
         id: 'cubitos-3d', titulo: 'Cubitos en grupos de d', pieza: 'ari-divisibilidad-3d',
-        consigna: 'Con a, b y c cambias el número; en «Bloque», los lados. Elige d, gira y busca qué queda suelto.',
+        consigna: 'Con a, b y c cambias el número; en «Tres lados», ancho, alto y fondo. Elige d, gira y busca qué queda suelto.',
         controles: [
-          { id: 'caso', etiqueta: 'Escena', opciones: [{ valor: 'cubo', texto: 'Cubo de 1 000' }, { valor: 'capas', texto: 'Por capas' }, { valor: 'juana', texto: 'Doña Juana' }, { valor: 'bloque', texto: 'Bloque' }], inicio: 'cubo' },
+          { id: 'caso', etiqueta: 'Escena', opciones: [{ valor: 'cubo', texto: 'Cubo de 1 000' }, { valor: 'capas', texto: 'Por capas' }, { valor: 'juana', texto: 'Doña Juana' }, { valor: 'bloque', texto: 'Tres lados' }], inicio: 'cubo' },
           { id: 'd', etiqueta: 'Grupos de d', color: 'c-i', opciones: [2, 3, 4, 8, 9, 11].map(x => ({ valor: x, texto: String(x) })), inicio: 9 },
           { id: 'a', etiqueta: 'Cifra a', min: 1, max: 9, paso: 1, inicio: 3, decimales: 0 },
           { id: 'b', etiqueta: 'Cifra b', min: 1, max: 9, paso: 1, inicio: 5, decimales: 0 },
@@ -2618,8 +2618,8 @@
         invitaciones: [
           { texto: 'Busca un d que no deje nada del cubo, pero sí de cada placa.',
             logrado: v => v.caso === 'cubo' && e3(v).sueltos[0] === 0 && e3(v).sueltos[1] > 0,
-            bien: 'El cubo da 8 bloques iguales. Cada placa llena 12 grupos y deja 4.',
-            pista: 'Prueba los divisores que parten el cubo en bloques iguales.' },
+            bien: 'El cubo da 8 partes iguales. Cada placa llena 12 grupos y deja 4.',
+            pista: 'Prueba los divisores que parten el cubo sin dejar nada.' },
           { texto: 'En «Cubo de 1 000», entre 9, haz que los sueltos llenen grupos justos.',
             logrado: v => v.caso === 'cubo' && v.d === 9 && e3(v).r === 0,
             bien: 'Los sueltos también se agrupan de 9 en 9: el número entero es múltiplo de 9.',
@@ -2632,7 +2632,7 @@
             logrado: v => v.caso === 'juana' && v.d === 9 && e3(v).r === 8,
             bien: 'Sobran 8. Con un caramelo más se llena otro paquete.',
             pista: 'Sube c de uno en uno y mira cuándo aparece un paquete nuevo.' },
-          { texto: 'Arma un bloque múltiplo de 8 sin que ningún lado sea múltiplo de 4.',
+          { texto: 'En «Tres lados», arma un múltiplo de 8 sin que ningún lado sea múltiplo de 4.',
             logrado: v => v.caso === 'bloque' && v.d === 8 && e3(v).r === 0 && [v.a, v.b, v.c].every(x => x % 4 !== 0),
             bien: 'Cada lado se corta en 2, y 2 × 2 × 2 = 8 partes iguales.',
             pista: 'Hace falta un corte a lo ancho, otro a lo alto y otro a lo hondo.' },
