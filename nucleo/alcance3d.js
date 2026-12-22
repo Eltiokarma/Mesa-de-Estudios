@@ -146,14 +146,15 @@
     vivo.push(Object.assign(barra('mD', null, S, llega, 0.1), { color: 'c-o' }));
     vivo.push(Object.assign(barra('falta', null, llega, P, 0.06, { opaco: 0.35, oculto: D <= R + 1e-9 }), { color: 'c-o' }));
     const fila = 2.4, lado = x > a ? -1 : 1;   // d y h se rotulan del lado donde no está x
+    // El orden es la prioridad: si dos rótulos chocan, se aparta el que viene después.
     const rotulos = [
-      { id: 'cero', en: [0, 0.2, fila], texto: '0' },
-      { id: 'a', en: [a, 0, fila], texto: `a = ${a}`, color: 'c-o' },
       { id: 'x', en: [x, caso === 'cable' ? 1.4 : 3.5, 0], texto: `x = ${num(x, 1)}`, color: 'c-f' },
-      { id: 's', en: [(a + x) / 2, 0.2, fila], texto: `|x − ${a}| = ${num(s)}`, color: 'c-i', oculto: s < 0.05 },
-      { id: 'D', en: entre(S, P, 0.5), texto: `${num(D)} ${q.u}`, color: 'c-o' },
-      { id: 'd', en: [a + lado * 1.6, 0, -d * 0.5], texto: `d = ${d}`, oculto: d === 0 },
       { id: 'h', en: [a + lado * 1.6, S[1] * 0.55, -d], texto: `h = ${h}` },
+      { id: 'D', en: entre(S, P, 0.5), texto: `${num(D)} ${q.u}`, color: 'c-o' },
+      { id: 'a', en: [a, 0, fila], texto: `a = ${a}`, color: 'c-o' },
+      { id: 's', en: [(a + x) / 2, 0.2, fila], texto: `|x − ${a}| = ${num(s)}`, color: 'c-i', oculto: s < 0.05 },
+      { id: 'd', en: [a + lado * 1.6, 0, -d * 0.5], texto: `d = ${d}`, oculto: d === 0 },
+      { id: 'cero', en: [0, 0.2, fila], texto: '0' },
       { id: 'R', en: [a + R * (caso === 'cable' ? 0.94 : -0.94), S[1] + (sub ? 0 : 0.8), -d - R * 0.342], texto: `R = ${R} ${q.u}` },
     ];
     // Lo que ningún rótulo debe tapar: lo fijo y lo que está en x (ancho y alto, en unidades de la línea).
