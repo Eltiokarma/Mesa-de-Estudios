@@ -584,7 +584,7 @@
     dibujo: v => ({ datos: e3(v).datos, estado: {} }),
     lectura: v => {
       const x = e3(v);
-      if (v.caso === 'torre') return ['Plato a ', { v: 'c-h', t: `${f(v.T, 0)} °C` }, `: ${x.hierven.length > 1 ? 'hierven' : 'hierve'} ${x.hierven.join(' y ')}`];
+      if (v.caso === 'torre') return ['Plato a ', { v: 'c-h', t: `${f(v.T, 0)} °C` }, `: ${x.hierven.length > 1 || x.hierven[0] === 'gases' ? 'hierven' : 'hierve'} ${x.hierven.map(n => `${{ gases: 'los', gasolina: 'la' }[n] || 'el'} ${n}`).join(' y ')}`];
       if (v.caso === 'flotacion') return ['1 000 kg · ', w, ' · ', r, ` = ${f(x.sale, 0)} kg de cobre en la espuma`];
       if (v.caso === 'refino') return [`Cu²⁺ + 2e⁻ → Cu: van ${f(x.dep, 1)} de ${f(x.sale, 0)} kg`];
       return ['Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂'];
