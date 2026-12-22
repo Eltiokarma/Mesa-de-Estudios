@@ -2291,15 +2291,18 @@
   // Mesa 3D (Mesa 8; ideas 2 y 6): los números van en un cuerpo con volumen y parte de ellos, y de las sumas, queda detrás.
   // Todo lo calcula nucleo/arreglos3d.js. No escribe en cuántas líneas entra cada número (es lo que se descubre en Predice 2).
   const lecturaSolido = val => {
-    const r = A3.evaluar(val), f = A3.FIG[val.caso], rep = r.repetidos.length ? `; se repite el ${f0(r.repetidos[0])}` : '';
+    const r = A3.evaluar(val), f = A3.FIG[val.caso];
     if (r.metas) return [`Melones que suman sus tres de abajo: ${f0(r.iguales)} de ${f0(r.total)}`];
+    // Un número fuera del rango de la figura pesa más que uno repetido: se dice primero (tope de 12 palabras).
+    const sobra = r.fuera.length ? `el ${f0(r.fuera[0])} no va` : '', rep = sobra ? `; ${sobra}` : r.repetidos.length ? `; se repite el ${f0(r.repetidos[0])}` : '';
+    if (r.parejo && sobra) return [`Suman igual, pero ${sobra}: solo del 1 al ${f0(f.hasta)}`];
     if (r.parejo) return [S, ` = ${f0(r.S)} en ${f.fem ? 'las' : 'los'} ${f0(r.total)} ${f.plural}`, rep];
-    return [f.fem ? 'Caras que suman igual' : `${f.plural[0].toUpperCase()}${f.plural.slice(1)} que suman igual`, r.iguales > 1 ? `: ${f0(r.iguales)} de ${f0(r.total)}` : ': ninguno', rep];
+    return [f.fem ? 'Caras que suman igual' : `${f.plural[0].toUpperCase()}${f.plural.slice(1)} que suman igual`, r.iguales > 1 ? `: ${f0(r.iguales)} de ${f0(r.total)}` : f.fem ? ': ninguna' : ': ninguno', rep];
   };
   const resuelto = (val, caso) => val.caso === caso && A3.evaluar(val).listo;
   const mesaSolidos = {
     id: 'numeros-con-volumen', titulo: 'Números por todos lados', pieza: 'rm-arreglo-3d',
-    consigna: 'Busca A, B y C para que todas las sumas cuadren. Gira la figura, también desde abajo: hay números que no se ven de frente.',
+    consigna: 'Busca A, B y C para que las sumas cuadren. Gira la figura: hay números detrás y debajo.',
     controles: [
       { id: 'caso', etiqueta: 'Figura', opciones: [{ valor: 'cubo', texto: 'Cubo' }, { valor: 'pelota', texto: 'Pelota' }, { valor: 'yax', texto: 'Yax' }, { valor: 'melones', texto: 'Melones' }, { valor: 'farol', texto: 'Farol' }], inicio: 'cubo' },
       ...['A', 'B', 'C'].map((q, k) => ({ id: q, etiqueta: q, color: 'c-h', min: 1, max: 9, paso: 1, inicio: [8, 6, 3][k], decimales: 0 })),
@@ -2307,11 +2310,11 @@
     dibujo: val => ({ datos: A3.escena(val), estado: {} }),
     lectura: lecturaSolido,
     invitaciones: [
-      { texto: 'En el cubo, consigue que las seis caras sumen igual.', logrado: val => resuelto(val, 'cubo'), bien: 'Las seis caras suman 18, también las que no veías de frente.', pista: 'Una cara ya tiene sus cuatro números: búscala detrás.' },
+      { texto: 'Con los números del 1 al 8, haz que las seis caras del cubo sumen igual.', logrado: val => resuelto(val, 'cubo'), bien: 'Las seis caras suman 18, también las que no veías de frente.', pista: 'Una cara ya tiene sus cuatro números: búscala detrás.' },
       { texto: 'En la pelota, iguala los aros con los números del 1 al 6. Guarda dos maneras.', logrado: (val, g) => resuelto(val, 'pelota') && g.some(p => resuelto(p, 'pelota') && p.B !== val.B), bien: 'B y C se pueden cambiar de lugar, y los tres aros siguen iguales.', pista: 'Compara lo que suman dos números opuestos de la pelota.', testigo: [{ caso: 'pelota', A: 5, B: 3, C: 4 }, { caso: 'pelota', A: 5, B: 4, C: 3 }] },
-      { texto: 'Completa el yax con los números del 1 al 7 y sus ejes iguales.', logrado: val => resuelto(val, 'yax'), bien: 'Los tres ejes se cruzan en A y cada uno suma 14.', pista: 'Sin contar A, el eje del 6 y el 1 suma 7.' },
+      { texto: 'Completa el yax con los números del 1 al 7 y sus tres palos iguales.', logrado: val => resuelto(val, 'yax'), bien: 'Los tres palos se cruzan en A y cada uno suma 14.', pista: 'Sin contar A, el palo del 6 y el 1 suma 7.' },
       { texto: 'Haz que cada melón de arriba valga la suma de los tres que lo sostienen.', logrado: val => resuelto(val, 'melones'), bien: 'La pila cumple en sus dos pisos de arriba, por delante y por detrás.', pista: 'Empieza por el melón que ya muestra dos de sus tres números.' },
-      { texto: 'En el farol, consigue que las seis caras sumen igual.', logrado: val => resuelto(val, 'farol'), bien: 'Las seis caras suman 26 con los números del 1 al 12.', pista: 'Las caras de atrás y la de abajo ya están completas.' },
+      { texto: 'Con los números del 1 al 12, haz que las seis caras del farol sumen igual.', logrado: val => resuelto(val, 'farol'), bien: 'Las seis caras suman 26 con los números del 1 al 12.', pista: 'Las caras de atrás y la de abajo ya están completas.' },
     ],
   };
 
