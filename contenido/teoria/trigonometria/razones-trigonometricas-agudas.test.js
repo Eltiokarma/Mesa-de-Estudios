@@ -126,3 +126,26 @@ test('los datos de los ejemplos no traen la respuesta ni el paso hecho', () => {
     assert.equal(m, null, `${idea.id} «${e.titulo}»: ${m}`);
   }
 });
+
+// Regla 3 en el laboratorio (22 dic 2026, auditoría de la Mesa 7): la mesa «El triángulo escondido» no repite el caso de
+// la Predice de la idea 1 (la escalera mirada desde α: ¿cuál es el cateto opuesto?) ni escribe en el «bien» de un reto la
+// regla de las ideas 1 y 2 (qué lado queda enfrente; el cociente no cambia con el tamaño).
+test('la mesa «El triángulo escondido» no adelanta las Predice de las ideas 1 y 2', () => {
+  const mesa = def.laboratorio.find(m => m.id === 'triangulo-escondido-3d'), retos = mesa.invitaciones;
+  assert.equal(retos.length, 5);
+  const v0 = Object.fromEntries(mesa.controles.map(c => [c.id, c.inicio]));
+  assert.notEqual(v0.caso, 'escalera', 'la mesa no abre en la escalera de la Predice');
+  // El reto 2 sigue en su lugar (los logros se guardan por número) y ya no es el de la escalera.
+  assert.ok(!/escalera|piso|opuesto/i.test(retos[1].texto + retos[1].bien + retos[1].pista), retos[1].texto);
+  assert.equal(retos[1].logrado({ ...v0, caso: 'cometa', desde: 'arriba' }, []), true);
+  assert.equal(retos[1].logrado({ ...v0, caso: 'cometa', desde: 'abajo' }, []), false);
+  assert.equal(retos[1].logrado({ ...v0, caso: 'escalera', desde: 'arriba' }, []), false);
+  for (const [i, r] of retos.entries()) {
+    assert.ok(!/queda enfrente|qued[oó] igual|solo depende|no cambia|el mismo cociente/i.test(r.bien), `reto ${i + 1}: el «bien» escribe la regla: ${r.bien}`);
+    for (const k of ['texto', 'bien', 'pista']) assert.ok(Kit.palabras(r[k]) <= 16, `reto ${i + 1}, ${k}: ${r[k]}`);
+  }
+  // Los retos 1 y 5 se siguen logrando como antes (a mano: sen 40° no depende del tamaño ni del objeto).
+  const a = { ...v0, caso: 'rampa', g: 40, k: 1 }, b = { ...v0, caso: 'rampa', g: 40, k: 2 }, c = { ...v0, caso: 'techo', g: 40, k: 1 };
+  assert.equal(retos[0].logrado(a, [a, b]), true); assert.equal(retos[0].logrado(a, [a, c]), false);
+  assert.equal(retos[4].logrado(a, [a, c]), true); assert.equal(retos[4].logrado(a, [a, b]), false);
+});

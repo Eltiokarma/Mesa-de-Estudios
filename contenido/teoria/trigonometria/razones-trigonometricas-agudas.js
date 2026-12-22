@@ -2573,12 +2573,14 @@
     invitaciones: [
       { texto: 'Guarda el mismo objeto en dos tamaños, sin cambiar el ángulo. Compara sus senos.',
         logrado: (v, gs) => gs.some(a => gs.some(b => a.caso === b.caso && a.desde === b.desde && a.g === b.g && a.k !== b.k && casi(e3(a).sen, e3(b).sen))),
-        bien: 'Los tres lados crecieron las mismas veces: el cociente quedó igual.',
+        bien: 'Guardaste dos tamaños con el mismo ángulo. Compara el seno de cada uno.',
         pista: 'Guarda un caso, cambia solo el tamaño y guarda otro.' },
-      { texto: 'En la escalera, haz que el piso sea el cateto opuesto.',
-        logrado: v => v.caso === 'escalera' && v.desde === 'arriba',
-        bien: 'Desde α, el piso queda enfrente. La escalera sigue siendo la hipotenusa.',
-        pista: 'El opuesto es el que no toca al ángulo que miras: prueba con el otro ángulo.' },
+      // Reto 2 (22 dic, auditoría del laboratorio): antes pedía, en la escalera, lo mismo que la Predice de la idea 1 y su
+      // «bien» daba la respuesta. Ahora va en otro objeto y deja la comparación al alumno. Sigue en la posición 2.
+      { texto: 'En la cometa, mira el triángulo desde el ángulo de arriba, junto a la cometa.',
+        logrado: v => v.caso === 'cometa' && v.desde === 'arriba',
+        bien: 'Ahora miras desde α. Compara qué lado lleva el rótulo CO aquí y desde θ.',
+        pista: 'Elige la cometa y cambia el control «Ángulo que miras».' },
       { texto: 'Haz que el cateto opuesto mida justo la mitad de la hipotenusa.',
         logrado: v => casi(e3(v).sen, 0.5),
         bien: 'El seno vale 0,5. Cambia de objeto sin tocar el ángulo: ¿sigue valiendo lo mismo?',
@@ -2589,7 +2591,7 @@
         pista: 'Aumenta θ y gira la caja hasta ver el triángulo de frente.' },
       { texto: 'Guarda dos objetos distintos con el mismo seno.',
         logrado: (v, gs) => gs.some(a => gs.some(b => a.caso !== b.caso && casi(e3(a).sen, e3(b).sen))),
-        bien: 'Objetos distintos, mismo ángulo, mismo seno: la razón solo depende del ángulo.',
+        bien: 'Guardaste dos objetos con el mismo seno. Compara el ángulo de cada uno.',
         pista: 'Guarda un objeto y cambia a otro sin mover θ.' },
     ],
   };
