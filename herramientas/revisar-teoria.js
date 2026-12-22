@@ -57,8 +57,9 @@ fs.mkdirSync(salida, { recursive: true });
   for (const mesa of def.laboratorio || []) {
     await p.goto(`${base}/laboratorio`);
     await p.waitForTimeout(400);
-    const bt = await p.$(`[data-mesa="${mesa.id}"]`);
-    if (bt) { await bt.click(); await p.waitForTimeout(200); }
+    // La lista de mesas está plegada (docs/laboratorio.md): se abre con «Cambiar» y ahí se elige la mesa.
+    const elige = await p.$('button.lab-elige');
+    if (elige) { await elige.click(); const bt = await p.$(`.lab-lista [data-mesa="${mesa.id}"]`); if (bt) await bt.click(); await p.waitForTimeout(200); }
     log.push(...await arrastrar(`lab ${mesa.id}`));
     await p.click('.te-guardar');
     const mas = await p.$$('.te-controles button[data-paso="1"]');

@@ -140,10 +140,15 @@
     const inicio = () => { giro = vista.giro; inc = vista.inclinacion; dist = D0; nota.textContent = ''; pedir(); };
     const tamano = () => {
       const w = caja.clientWidth || 300, alto = caja.clientHeight - pie.offsetHeight;
-      const h = caja.closest('.te-lupa') ? Math.max(220, alto || w) : Math.max(220, Math.min(w, 340));
+      // En el laboratorio (.lab-vista, docs/laboratorio.md) el alto lo pone la pantalla: --lab-fig es lo que queda para
+      // que el dibujo, su lectura y los controles se vean juntos. Ahí puede pasar de 340 px si hay lugar, o bajar de 220.
+      const tope = caja.closest('.lab-vista') ? parseFloat(getComputedStyle(caja).getPropertyValue('--lab-fig')) : NaN;
+      const h = caja.closest('.te-lupa') ? Math.max(220, alto || w)
+        : tope > 0 ? Math.max(160, Math.min(w, 520, tope - pie.offsetHeight)) : Math.max(220, Math.min(w, 340));
       renderer.setSize(w, h, false); cv.style.height = `${h}px`; camara.aspect = w / h; camara.updateProjectionMatrix(); pedir();
     };
     const ro = new ResizeObserver(tamano); ro.observe(caja);
+    root.addEventListener && root.addEventListener('kit3d:medir', tamano);
     // Atmósfera opcional (spec.ambiente): cambia las luces, viste los materiales y mueve el marco (ambiente3d.js).
     const amb = spec.ambiente && root.Kit && root.Kit.ambiente3d ? root.Kit.ambiente3d.crear(T, { escena, caja, cv, pie, ahorro: ah, oscuro,
       leer: () => ({ giro, inc, dist }),
@@ -258,7 +263,7 @@
       },
       acercar, inicio,
       soltar() {
-        ro.disconnect(); if (amb) amb.soltar();
+        ro.disconnect(); root.removeEventListener && root.removeEventListener('kit3d:medir', tamano); if (amb) amb.soltar();
         try { limpiar(); renderer.dispose(); const x = renderer.getContext().getExtension('WEBGL_lose_context'); if (x && !renderer.getContext().isContextLost()) x.loseContext(); }
         catch (e) { /* el contexto ya estaba perdido */ }
       },

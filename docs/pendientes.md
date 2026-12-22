@@ -42,6 +42,10 @@ Las tres etapas se terminaron en paralelo, una sesión por etapa, con el mismo m
 - **Para Gerson:** las nueve preguntas abiertas, las mesas que dejan ver una Predice (Regla 3) y el orden propuesto para pasar mesas a 2D (secciones 2, 4 y 7 de ese documento).
 - **Siguiente:** con el visto bueno de la muestra, convertir en ese orden; antes de integrar, la suite entera.
 
+## Al 22 dic: pantalla del laboratorio rehecha (rama `claude/laboratorio-pantalla`, sin integrar)
+
+Gerson pidió rehacer la pestaña «Laboratorio» de la teoría: en computadora el dibujo se iba de la pantalla al mover los controles. Ahora es un banco de trabajo (dibujo y lectura fijos, barra de mesa, un solo botón principal, controles que no actúan apagados). El molde, la auditoría con sus números, lo que falta y la lista de fallas de las otras pestañas están en `docs/laboratorio.md`. App v330 en esa rama. Espera el visto bueno de Gerson para integrarse. Siguiente, cuando lo dé: llevar el mismo molde a «Juega» y «Mira» de cada idea, que tienen la misma falla.
+
 ## Cómo arrancar una sesión nueva
 
 ```bash

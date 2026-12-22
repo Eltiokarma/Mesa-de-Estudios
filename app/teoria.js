@@ -454,12 +454,24 @@
     if (ficha) { $app.innerHTML = cab + vistaFicha(); conectarLupas($app); conectarFicha(); vigilar($app.querySelector('.te-fichas')); return; }
     if (glosa) { $app.innerHTML = cab + vistaGlosario(); return conectarGlosario(); }
     if (ejem) return vistaEjemplos();
-    if (lab) { $app.innerHTML = cab + `<section class="card te-idea te-labo" aria-labelledby="te-titulo" data-m="juega">
-        <h2 id="te-titulo">Laboratorio</h2>
-        <p class="sub te-labo-sub">Juega libre: nada se califica. Guarda casos para compararlos.</p>
-        <nav class="te-mesas" aria-label="Mesas del laboratorio, por idea"></nav>
-        <p class="te-mesa-de"></p>
-        ${figuraHTML}<div class="te-lectura" aria-live="polite"></div><div class="te-zona"></div>
+    // Laboratorio (22 dic 2026, docs/laboratorio.md): un banco de trabajo. El dibujo y su lectura quedan fijos mientras
+    // se mueven los controles (al lado en pantalla ancha, debajo en el celular); la mesa se elige en una sola barra.
+    if (lab) { $app.innerHTML = cab + `<section class="card te-labo" aria-labelledby="te-titulo" data-m="juega">
+        <header class="lab-cab">
+          <h2 id="te-titulo" class="lector">Laboratorio</h2>
+          <div class="lab-mesa"></div>
+          <div class="lab-lista" id="lab-lista" role="group" aria-label="Mesas del laboratorio, por idea" hidden></div>
+        </header>
+        <div class="lab-banco">
+          <div class="lab-guia"><p class="te-consigna te-consigna-arriba" hidden></p></div>
+          <div class="lab-vista">
+            <div class="te-figcaja"><figure class="te-fig kit-figura" aria-describedby="te-alt"></figure>
+              <div class="te-figbarra"><button type="button" class="te-zoom" aria-label="Ampliar la figura">${ICONO_LUPA}</button></div></div>
+            <p class="lector" id="te-alt"></p>
+            <div class="te-lectura" aria-live="polite"></div>
+          </div>
+          <div class="lab-panel"><div class="te-zona"></div></div>
+        </div>
         <div class="te-registro" aria-label="Casos guardados"></div>${vozHTML}</section>`;
       return laboratorio();
     }
@@ -1076,7 +1088,7 @@
       const raizL = $app.querySelector('.te-labo');
       const q = s => raizL.querySelector(s);
       const mesas = mesasDe(def);
-      const nav = q('.te-mesas'), figL = q('.te-fig'), zonaL = q('.te-zona'), regL = q('.te-registro');
+      const figL = q('.te-fig'), zonaL = q('.te-zona'), regL = q('.te-registro');
       const mascL = q('[data-mascota]'), diceL = q('.te-dice span');
       try { if (window.Mascota) Mascota.pose('reposo'); } catch (e) { /* nada */ }
       mascL.dataset.expresion = 'E9';
@@ -1096,15 +1108,76 @@
       const deMesa = () => est.coleccion.filter(x => x.unidad === u.id && x.mesa === actual.id);
       const lecturaDe = v => { try { return actual.lectura ? E.html(actual.lectura(v)) : ''; } catch (e) { return ''; } };
       const dibujoDe = v => { const P = Kit.piezas[actual.pieza]; const d = actual.dibujo(v); return P.dibujar(d.datos, d.estado || {}); };
-      const boton = m => `<button type="button" class="te-ficha-op" data-mesa="${esc(m.id)}" aria-pressed="${m === actual}">${esc(m.titulo)}</button>`;
+      // Selector de mesas (22 dic 2026): una barra con la mesa en curso y su idea; «Cambiar» abre la lista, agrupada por
+      // idea como pidió Gerson el 16 nov, pero cada mesa sale una sola vez (bajo su primera idea, con las demás dichas al
+      // lado). Las flechas pasan a la mesa vecina sin abrir la lista.
+      const nIdea = id => ideas.findIndex(i => i.id === id);
+      const ideasDe = m => m.ideas.map(nIdea).filter(k => k >= 0).sort((a, b) => a - b);
+      const juntar = ns => (ns.length > 1 ? `${ns.slice(0, -1).join(', ')} y ${ns[ns.length - 1]}` : String(ns[0]));
+      const esJuego = m => !m.ideas.length ? false : (m.id === m.ideas[0] || m.id === `juego-${m.ideas[0]}`);
+      const tituloMesa = m => (esJuego(m) && /^El juego: /.test(m.titulo) ? 'El juego de esta idea' : m.titulo);
+      const ideaMesa = m => { const is = ideasDe(m); if (!is.length) return 'Mesa del tema';
+        return is.length > 1 ? `Ideas ${juntar(is.map(k => k + 1))}` : (ideas[is[0]].titulo === tituloMesa(m) ? `Idea ${is[0] + 1}` : `Idea ${is[0] + 1} · ${ideas[is[0]].titulo}`); };
+      const orden = ideas.flatMap((i, k) => mesas.filter(m => ideasDe(m)[0] === k)).concat(mesas.filter(m => !ideasDe(m).length));
+      const barraM = q('.lab-mesa'), lista = q('.lab-lista');
+      const itemM = m => { const is = ideasDe(m);
+        return `<button type="button" class="lab-item" data-mesa="${esc(m.id)}" aria-current="${m === actual}"><span>${esc(tituloMesa(m))}</span>${is.length > 1 ? `<small>también de ${is.length > 2 ? 'las ideas' : 'la idea'} ${juntar(is.slice(1).map(k => k + 1))}</small>` : ''}</button>`; };
+      const cerrarLista = foco => { if (lista.hidden) return; lista.hidden = true; const b = barraM.querySelector('.lab-elige'); if (b) { b.setAttribute('aria-expanded', 'false'); if (foco) b.focus({ preventScroll: true }); } };
+      const abrirLista = () => { lista.hidden = false; barraM.querySelector('.lab-elige').setAttribute('aria-expanded', 'true'); const b = lista.querySelector('[aria-current=true]') || lista.querySelector('button'); if (b) b.focus({ preventScroll: true }); };
       const pintarNav = () => {
-        const sueltas = mesas.filter(m => !m.ideas.length);
-        nav.innerHTML = ideas.map((i, k) => { const ms = mesas.filter(m => m.ideas.includes(i.id)); if (!ms.length) return '';
-          return `<div class="te-mesas-g"><p class="te-mesas-idea"><span class="te-mesas-n" aria-hidden="true">${k + 1}</span>${esc(i.titulo)}</p><div class="te-mesas-b">${ms.map(boton).join('')}</div></div>`; }).join('')
-          + (sueltas.length ? `<div class="te-mesas-g"><p class="te-mesas-idea">Más mesas del tema</p><div class="te-mesas-b">${sueltas.map(boton).join('')}</div></div>` : '');
-        const de = q('.te-mesa-de'), is = actual.ideas.map(id => ideas.findIndex(i => i.id === id)).filter(k => k >= 0);
-        if (de) de.textContent = is.length ? `${is.length > 1 ? 'De las ideas' : 'De la idea'} ${is.map(k => `${k + 1}: ${ideas[k].titulo}`).join(' · ')}` : '';
+        const k = orden.indexOf(actual), varias = orden.length > 1;
+        barraM.innerHTML = `<p class="lab-de">${varias ? `Mesa ${k + 1} de ${orden.length} · ` : ''}${esc(ideaMesa(actual))}</p>
+          ${varias ? '<button type="button" class="lab-paso" data-paso-mesa="-1" aria-label="Mesa anterior">‹</button>' : ''}
+          <${varias ? `button type="button" aria-label="Cambiar de mesa. Ahora: ${esc(tituloMesa(actual))}"` : 'div'} class="lab-elige"${varias ? ' aria-expanded="false" aria-controls="lab-lista"' : ''}>
+            <span class="lab-elige-t">${esc(tituloMesa(actual))}</span>
+            ${varias ? '<span class="lab-elige-v" aria-hidden="true">Cambiar</span>' : ''}
+          </${varias ? 'button' : 'div'}>
+          ${varias ? '<button type="button" class="lab-paso" data-paso-mesa="1" aria-label="Mesa siguiente">›</button>' : ''}`;
+        lista.innerHTML = ideas.map((i, n) => { const ms = orden.filter(m => ideasDe(m)[0] === n);
+          // Una idea cuya mesa ya salió bajo otra idea no repite el botón: dice cuál es y dónde está.
+          const prestadas = ms.length ? [] : orden.filter(m => ideasDe(m).includes(n));
+          if (!ms.length && !prestadas.length) return '';
+          if (!ms.length) return `<div class="lab-lista-g"><p class="lab-lista-idea"><span class="te-mesas-n" aria-hidden="true">${n + 1}</span><span class="lector">Idea ${n + 1}: </span>${esc(i.titulo)}</p>
+            <p class="lab-lista-nota">Se juega en ${prestadas.map(m => `«${esc(tituloMesa(m))}» (idea ${ideasDe(m)[0] + 1})`).join(' y en ')}.</p></div>`;
+          return `<div class="lab-lista-g"><p class="lab-lista-idea"><span class="te-mesas-n" aria-hidden="true">${n + 1}</span><span class="lector">Idea ${n + 1}: </span>${esc(i.titulo)}</p><div class="lab-lista-b">${ms.map(itemM).join('')}</div></div>`; }).join('')
+          + (orden.some(m => !ideasDe(m).length) ? `<div class="lab-lista-g"><p class="lab-lista-idea">Más mesas del tema</p><div class="lab-lista-b">${orden.filter(m => !ideasDe(m).length).map(itemM).join('')}</div></div>` : '');
+        lista.hidden = true;
       };
+      // El dibujo tiene que caber entero, con su lectura, en lo que queda de pantalla: su alto máximo se calcula al abrir
+      // la mesa y al cambiar el tamaño de la ventana. El alto reservado para la lectura solo crece (no baila al deslizar).
+      const vista = q('.lab-vista'), lecL = q('.te-lectura'), ANCHA_LAB = '(min-width:1080px),(min-width:600px) and (max-height:520px)';
+      let lecMax = 0;
+      const medirVista = () => {
+        if (!raizL.isConnected) return;
+        const ancha = matchMedia(ANCHA_LAB).matches;
+        lecMax = Math.max(lecMax, Math.ceil(lecL.getBoundingClientRect().height));
+        const extra = Math.max(lecMax, 44) + 28;
+        // Pantalla ancha: desde donde empieza el banco (sin desplazar la página) hasta abajo. Celular: el dibujo fijo
+        // arriba deja libre más de la mitad de la pantalla para los controles.
+        const arriba = ancha ? vista.getBoundingClientRect().top + scrollY : 0;
+        const navB = document.querySelector('#nav'), rn = navB && navB.getBoundingClientRect();
+        const piso = rn && rn.top > innerHeight / 2 ? rn.top : innerHeight;
+        let tope = ancha ? innerHeight - arriba - extra : Math.round(innerHeight * 0.42);
+        if (ancha && tope < 220) tope = innerHeight - 24 - extra;      // pantalla muy baja: que entre al menos con el dibujo fijo arriba
+        const poner = px => { const fig = `${Math.round(px)}px`;
+          if (raizL.style.getPropertyValue('--lab-fig') !== fig) { raizL.style.setProperty('--lab-fig', fig); dispatchEvent(new Event('kit3d:medir')); } };
+        poner(Math.max(ancha ? 220 : 200, tope));
+        // Celular: si con ese alto el primer control todavía no entra en la primera pantalla (un aviso de arrastre, una
+        // consigna larga), el dibujo cede lo que falta, hasta 200 px.
+        const primero = !ancha && zonaL.querySelector('.te-controles .te-control'), dib = figL.querySelector('svg, canvas');
+        if (primero && dib) {
+          const falta = primero.getBoundingClientRect().top + Math.min(primero.offsetHeight, 96) - raizL.getBoundingClientRect().top + 6 - piso;
+          // Un dibujo plano no baja de 200 px ni pierde más de la cuarta parte de su alto; una escena 3D, de 220 px de lienzo (más su pie con «Vista inicial»).
+          const pie3d = figL.querySelector('.kit-3d-pie'), alto0 = (dib.tagName === 'CANVAS' ? figL : dib).getBoundingClientRect().height;
+          const minimo = dib.tagName === 'CANVAS' ? 220 + (pie3d ? pie3d.offsetHeight : 0) : Math.max(200, alto0 * 0.75);   // ni tan chico que no se lea
+          if (falta > 0) poner(Math.max(minimo, alto0 - falta));
+        }
+        raizL.style.setProperty('--lab-lec', `${lecMax}px`);
+        raizL.style.setProperty('--lab-vista', `${Math.ceil(vista.getBoundingClientRect().height)}px`);
+      };
+      const roL = typeof ResizeObserver === 'function' ? new ResizeObserver(() => medirVista()) : null;
+      if (roL) { roL.observe(lecL); roL.observe(vista); }
+      addEventListener('resize', medirVista);
       // Invitaciones: un reto a la vez; su `logrado(valores, guardados)` lo comprueba el motor de la mesa (regla 1).
       const logradas = () => st.lab.logradas[actual.id] || (st.lab.logradas[actual.id] = []);
       // Ayuda del reto (15 nov, docs/dos-entradas.md: «pedir ayuda»): primero una pista; si no basta, «Muéstrame» pone un
@@ -1118,6 +1191,7 @@
       const cerrarSesion = () => {
         if (ses.cerrado) return;
         ses.cerrado = true; removeEventListener('hashchange', cerrarSesion); removeEventListener('pagehide', cerrarSesion);
+        removeEventListener('resize', medirVista); document.removeEventListener('pointerdown', fueraLista); if (roL) roL.disconnect();
         if (jg) ses.casos += jg.probados();
         ctx.registrar({ tipo: 'teoria', unidad: u.id, momento: 'explora', ms: Date.now() - t0L, casos: ses.casos, mesas: ses.mesas.size,
           guardados: ses.guardados, retos: ses.retos, ayudas: ses.ayudas });
@@ -1215,13 +1289,26 @@
         ses.mesas.add(m.id);
         actual = m; st.lab.mesa = m.id; ctx.guardar(); quitado = null; reemplazar = false;
         pintarNav();
-        jg = montarJuego(m, { fig: figL, zona: zonaL, lectura: q('.te-lectura'), alt: $app.querySelector('#te-alt'), piezaPorDefecto: m.pieza, alTocar: () => {}, valores, reiniciar: true,
-          alCambiar: v => comprobarInv(v) });
-        zonaL.insertAdjacentHTML('afterbegin', invitacion());
-        zonaL.insertAdjacentHTML('beforeend', '<div class="te-labo-acc"><button type="button" class="btn morado te-guardar">Guardar este caso</button></div><p class="sub te-guardado" role="status"></p>');
+        lecMax = 0; raizL.style.removeProperty('--lab-lec');
+        jg = montarJuego(m, { fig: figL, zona: zonaL, lectura: lecL, alt: $app.querySelector('#te-alt'), piezaPorDefecto: m.pieza, alTocar: () => {}, valores, reiniciar: true,
+          laboratorio: true, alCambiar: v => comprobarInv(v) });
+        // Un solo botón principal: «Guardar este caso». «Volver al inicio» queda a su lado, como acción secundaria.
+        // El reto va debajo de los controles: primero se juega; el reto invita, no manda (docs/dos-entradas.md).
+        zonaL.insertAdjacentHTML('beforeend', invitacion() + '<div class="te-labo-acc"><button type="button" class="btn morado te-guardar">Guardar este caso</button></div><p class="sub te-guardado" role="status"></p>');
+        const rei = zonaL.querySelector('.te-reinicio'); if (rei) zonaL.querySelector('.te-labo-acc').appendChild(rei);
         pintarRegistro();
+        medirVista();
       };
-      nav.addEventListener('click', e => { const b = e.target.closest('[data-mesa]'); if (b) abrir(mesas.find(m => m.id === b.dataset.mesa)); });
+      const fueraLista = e => { if (!lista.hidden && !e.target.closest('.lab-cab')) cerrarLista(false); };
+      document.addEventListener('pointerdown', fueraLista);
+      q('.lab-cab').addEventListener('keydown', e => { if (e.key === 'Escape' && !lista.hidden) { e.stopPropagation(); cerrarLista(true); } });
+      q('.lab-cab').addEventListener('click', e => {
+        const b = e.target.closest('[data-mesa]'), pm = e.target.closest('[data-paso-mesa]');
+        if (b) { abrir(mesas.find(m => m.id === b.dataset.mesa)); const el = barraM.querySelector('.lab-elige'); if (el && el.focus) el.focus({ preventScroll: true }); return; }
+        if (pm) { const k = orden.indexOf(actual); abrir(orden[(k + (+pm.dataset.pasoMesa) + orden.length) % orden.length]);
+          const f = barraM.querySelector(`[data-paso-mesa="${pm.dataset.pasoMesa}"]`); if (f) f.focus({ preventScroll: true }); return; }
+        if (e.target.closest('button.lab-elige')) { if (lista.hidden) abrirLista(); else cerrarLista(true); }
+      });
       zonaL.addEventListener('click', e => {
         if (e.target.closest('.te-pista')) { pedirAyuda(1); return; }
         if (e.target.closest('.te-muestra')) { pedirAyuda(2); return; }
@@ -1256,6 +1343,10 @@
         if (cs) { cs.nombre = r.value.trim().slice(0, 40) || cs.nombre; r.value = cs.nombre; ctx.guardar(); }
       });
       abrir(actual, casoPedido ? casoPedido.valores : undefined);
+      // En el celular y la tableta, la cabecera del tema y las pestañas se comen la primera pantalla: al entrar, la página
+      // baja hasta la barra de la mesa para que el dibujo y el primer control se vean sin desplazar nada.
+      requestAnimationFrame(() => { if (!raizL.isConnected || matchMedia(ANCHA_LAB).matches) return;
+        const y = raizL.getBoundingClientRect().top + scrollY - 6; if (y > 40) scrollTo(0, y); });
       if (casoPedido) diceL.textContent = `Tu caso «${casoPedido.nombre}» está como lo dejaste.`;
     }
 
@@ -1281,7 +1372,7 @@
       z.innerHTML = `<h3 class="lector" tabindex="-1">Juega</h3>${slotC ? '' : `<p class="te-consigna">${consignaHTML}</p>`}
         ${slotC ? '' : misionHTML}${leyendaHTML}
         ${arr.length ? `<p class="te-pista"><span class="te-pista-m" aria-hidden="true"></span>Arrastra los círculos de la figura, o ${ctr.length && ctr.every(c => c.opciones) ? 'toca los botones de abajo' : 'usa − y +'}.</p>` : ''}
-        <div class="te-controles">${ctr.map(control).join('')}</div>
+        <div class="te-controles${ctr.filter(c => !c.opciones).length >= 5 ? ' muchos' : ''}">${ctr.map(control).join('')}</div>
         ${ctr.length ? '<button type="button" class="btn borde te-reinicio">Volver al inicio</button>' : ''}
         ${o.minimo ? '<p class="sub te-casos" aria-live="polite"></p>' : ''}`;
       if (mis) {
@@ -1306,11 +1397,16 @@
         } else { soltarVivos(f); f.innerHTML = P.dibujar(dib.datos, dib.estado || {}); }
         if (o.alt) o.alt.textContent = P.alt(dib.datos);
         f.classList.toggle('con-manijas', arr.length > 0);
+        f.classList.toggle('sin-tocar', arr.length > 0 && !arrastrado);
         // Una figura muy alta no se queda fija al bajar: taparía la consigna y los controles.
         const caja = f.closest('.te-figcaja');
         if (caja) requestAnimationFrame(altura);
         ponerManijas();
-        if (j.lectura) lec.innerHTML = E.html(j.lectura(vals));
+        if (j.lectura) {
+          lec.innerHTML = E.html(j.lectura(vals));
+          if (o.laboratorio) marcarCambio();
+        }
+        if (o.laboratorio) marcarInactivos();
         if (contar) probados.add(JSON.stringify(vals));
         if (contar && o.alCambiar) o.alCambiar(Object.assign({}, vals));
         if (mis && contar && !misionHecha()) {   // el validador asegura que no está cumplida al abrir
@@ -1343,6 +1439,43 @@
           }
         }
       };
+      // Laboratorio (22 dic 2026, docs/laboratorio.md, puntos 3 y 4).
+      // El cambio se nota donde ocurre: los trozos de la lectura que cambiaron respecto de la pintada anterior se marcan
+      // un momento. No se marca lo que mueve la animación sola (cambiaría todo, todo el tiempo).
+      let lecAntes = null, deAnim = false;
+      function marcarCambio() {
+        const hojas = [];
+        const andar = n => { for (const h of n.childNodes) { if (h.nodeType === 3) { if (h.nodeValue.trim()) hojas.push(h); } else if (h.nodeType === 1) andar(h); } };
+        andar(lec);
+        const ahora = hojas.map(h => h.nodeValue);
+        if (!deAnim && lecAntes && lecAntes.length === ahora.length) hojas.forEach((h, k) => {
+          if (ahora[k] === lecAntes[k]) return;
+          if (h.parentNode !== lec) { h.parentNode.classList.add('te-cambio'); return; }
+          const sp = document.createElement('span'); sp.className = 'te-cambio'; h.replaceWith(sp); sp.appendChild(h);
+        });
+        if (!deAnim) lecAntes = ahora;
+      }
+      // Un control que no actúa en el caso elegido no se muestra como activo (Teoria.actuan): queda su nombre, apagado,
+      // con la razón al lado. Depende solo de las opciones elegidas, así que se calcula una vez por caso.
+      const memoAct = {};
+      function marcarInactivos() {
+        const clave = JSON.stringify(ctr.filter(c => c.opciones).map(c => vals[c.id]));
+        const act = memoAct[clave] || (memoAct[clave] = T.actuan(j, vals));
+        for (const c of ctr) {
+          const el = z.querySelector(`[data-c="${c.id}"]`); if (!el) continue;
+          const no = act[c.id] === false;
+          if (el.classList.contains('no-actua') === no) continue;
+          el.classList.toggle('no-actua', no);
+          el.querySelectorAll('input, button').forEach(b => { b.disabled = no; });
+          const nota = el.querySelector('.te-noactua'); if (nota) nota.hidden = !no;
+        }
+      }
+      // Mientras se usa un control con color, la figura resalta lo que lleva ese color (CSS: .te-labo[data-var]).
+      const raizJ = f.closest('.te-labo');
+      let tVar = 0;
+      const varOn = e => { const el = e.target.closest && e.target.closest('.te-control[data-color]'); if (!el || !raizJ) return; clearTimeout(tVar); raizJ.dataset.var = el.dataset.color; };
+      const varOff = () => { if (!raizJ) return; clearTimeout(tVar); tVar = setTimeout(() => { delete raizJ.dataset.var; }, 700); };
+      if (o.laboratorio) { z.addEventListener('pointerdown', varOn); z.addEventListener('focusin', varOn); z.addEventListener('pointerup', varOff); z.addEventListener('pointercancel', varOff); z.addEventListener('focusout', varOff); }
       // Manijas: un anillo visible de 18 px dentro de una zona de toque de 44 px, en coordenadas de la figura.
       function ponerManijas() {
         const svg = f.querySelector('svg');
@@ -1359,7 +1492,7 @@
           svg.appendChild(g);
         }
       }
-      let arrastrando = null;
+      let arrastrando = null, arrastrado = false;
       const punto = e => {
         const svg = f.querySelector('svg'), m = svg && svg.getScreenCTM();
         if (!m) return null;
@@ -1380,7 +1513,7 @@
         const g = e.target.closest && e.target.closest('.te-manija'); if (!g) return;
         const a = arr.find(x => x.id === g.getAttribute('data-a')); if (!a) return;
         e.preventDefault();
-        arrastrando = { a, id: e.pointerId };
+        arrastrando = { a, id: e.pointerId }; arrastrado = true;
         f.setPointerCapture(e.pointerId);
         f.classList.add('arrastrando');
         g.classList.add('activa');
@@ -1465,7 +1598,7 @@
             vals[c.id] = Math.round(v * 1e5) / 1e5;
           }
           if (tope) espera = ESPERA;
-          if (now - pintado > 33) { pintado = now; pintarJ(false); }        // ~30 cuadros por segundo: alcanza y ahorra
+          if (now - pintado > 33) { pintado = now; deAnim = true; pintarJ(false); deAnim = false; }        // ~30 cuadros por segundo: alcanza y ahorra
           raf = requestAnimationFrame(cuadro);
         };
         const arrancar = () => { if (!raf && corriendo && visible && !document.hidden) raf = requestAnimationFrame(cuadro); };
@@ -1518,20 +1651,23 @@
           if (misEl && misEl.parentNode !== z) misEl.remove();
           f.removeEventListener('pointerdown', abajo); f.removeEventListener('pointermove', mueve);
           f.removeEventListener('pointerup', arriba); f.removeEventListener('pointercancel', arriba);
-          f.removeEventListener('touchstart', sinScroll); f.removeEventListener('click', enToque); f.classList.remove('con-manijas', 'arrastrando');
+          f.removeEventListener('touchstart', sinScroll); f.removeEventListener('click', enToque); f.classList.remove('con-manijas', 'arrastrando', 'sin-tocar');
           z.removeEventListener('input', enInput); z.removeEventListener('click', enClick);
+          z.removeEventListener('pointerdown', varOn); z.removeEventListener('focusin', varOn); z.removeEventListener('pointerup', varOff);
+          z.removeEventListener('pointercancel', varOff); z.removeEventListener('focusout', varOff);
+          clearTimeout(tVar); if (raizJ) delete raizJ.dataset.var;
         },
       };
     }
     function control(c) {
       if (c.opciones) return `<div class="te-control te-opc" data-c="${esc(c.id)}" role="group" aria-label="${esc(c.etiqueta)}"><span class="te-etq">${esc(c.etiqueta)}</span>
-        ${c.opciones.map(o => `<button type="button" class="te-ficha-op" data-v="${esc(o.valor)}" aria-pressed="false">${esc(o.texto)}</button>`).join('')}</div>`;
-      return `<div class="te-control" data-c="${esc(c.id)}">
+        ${c.opciones.map(o => `<button type="button" class="te-ficha-op" data-v="${esc(o.valor)}" aria-pressed="false">${esc(o.texto)}</button>`).join('')}<span class="te-noactua" hidden>No cambia nada en este caso.</span></div>`;
+      return `<div class="te-control${c.color ? ' con-color' : ''}" data-c="${esc(c.id)}"${c.color ? ` data-color="${esc(c.color)}" style="--cv:var(--${esc(c.color)})"` : ''}>
         <label class="te-etq" for="te-c-${esc(c.id)}">${c.color ? `<span class="var ${esc(c.color)}">${esc(c.etiqueta)}</span>` : esc(c.etiqueta)}</label>
         <button type="button" class="te-mm" data-paso="-1" aria-label="Menos ${esc(c.etiqueta)}">−</button>
         <input id="te-c-${esc(c.id)}" type="range" min="${c.min}" max="${c.max}" step="${c.paso}" value="${c.inicio}">
         <button type="button" class="te-mm" data-paso="1" aria-label="Más ${esc(c.etiqueta)}">+</button>
-        <output for="te-c-${esc(c.id)}"></output></div>`;
+        <output for="te-c-${esc(c.id)}"></output><span class="te-noactua" hidden>No cambia nada en este caso.</span></div>`;
     }
     // Los símbolos de ángulo van pegados al número («60°», «45′», «100ᵍ»); las demás unidades, con su espacio («5 m»).
     // Declaración de función (no const): se llama al montar el juego, antes de que esta línea corra.
