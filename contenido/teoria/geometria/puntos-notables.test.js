@@ -107,7 +107,7 @@ const esLa = (r, texto) => (typeof r === 'string' ? (LUG[r] ? LUG[r].test(texto)
 
 test('las seis ideas de la propuesta, en orden; las tres mesas de antes; la ficha pide Circunferencia y Proporcionalidad', () => {
   assert.deepEqual(def.ideas.map(i => i.id), ['baricentro', 'circuncentro', 'incentro', 'ortocentro', 'excentro', 'euler']);
-  assert.deepEqual(def.laboratorio.map(m => m.id), ['cuatro-centros', 'euler-libre', 'seis-areas']);
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['lugares-3d', 'cuatro-centros', 'euler-libre', 'seis-areas']);
   assert.deepEqual(FICHA.requiere, ['geometria.circunferencia', 'geometria.proporcionalidad-y-semejanza']);
   assert.equal(FICHA.plantillas[0], 'geo-puntos-notables');
 });

@@ -3037,12 +3037,67 @@
     if (e.figura && /"texto":"[^"]*\?"/.test(JSON.stringify(e.figura)) && !/a escala/.test(e.enunciado) && !A_ESCALA.has(e.titulo)) e.enunciado += NO_ESC;
   }
 
+  // Mesa «Cuatro lugares por encontrar» (Mesa 7, 22 dic 2026; docs/3d.md): cada centro del triángulo resuelve un problema
+  // que se ve. La placa se sostiene en el baricentro, la antena queda a igual distancia de los pueblos en el circuncentro,
+  // el agua toca los tres muros desde el incentro y las tres luces se juntan en el ortocentro. Todo sale de
+  // nucleo/puntosnotables3d.js: la figura, la lectura y los retos usan el mismo número. Ni la consigna ni las pistas dicen
+  // qué centro es ni si queda fuera: eso lo preguntan las ideas 2 y 4.
+  const lugares3d = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/puntosnotables3d.js') : self.PuntosNotables3D);
+  const l3 = val => lugares3d().escena(val);
+  const lograda3 = (val, caso) => val.caso === caso && l3(val).logrado;
+  const mesaLugares3d = {
+    id: 'lugares-3d', titulo: 'Cuatro lugares por encontrar', pieza: 'geo-puntosnotables-3d',
+    consigna: 'Elige un problema y mueve el objeto hasta dar con su lugar. Gira la escena. La placa cae en cámara lenta y la antena se ve más grande que en la realidad.',
+    controles: [
+      { id: 'caso', etiqueta: 'Problema', opciones: [{ valor: 'placa', texto: 'Placa en un dedo' }, { valor: 'antena', texto: 'Antena' }, { valor: 'aspersor', texto: 'Aspersor' }, { valor: 'luces', texto: 'Tres luces' }], inicio: 'placa' },
+      { id: 'forma', etiqueta: 'Triángulo', opciones: [{ valor: 'agudo', texto: 'acutángulo' }, { valor: 'recto', texto: 'rectángulo' }, { valor: 'obtuso', texto: 'obtusángulo' }], inicio: 'agudo' },
+      { id: 'x', etiqueta: 'A lo ancho', min: 0, max: 15, paso: 0.5, inicio: 8, unidad: '', decimales: 1 },
+      { id: 'y', etiqueta: 'A lo largo', min: -3, max: 9, paso: 0.5, inicio: 4, unidad: '', decimales: 1 },
+      { id: 't', etiqueta: 'Avance', min: 0, max: 1, paso: 0.05, inicio: 0, unidad: '', decimales: 2, auto: { velocidad: 0.25, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: l3(val).datos, estado: {} }),
+    lectura: val => {
+      const r = l3(val), [a, b, c] = (r.valores || []).map(x => f(x, 1));
+      if (r.caso === 'placa') return [!r.dentro ? 'El dedo está fuera de la placa' : r.logrado ? 'La placa se sostiene sin inclinarse' : `Se inclina: el equilibrio está a ${f(r.falta, 1)} cm del dedo`];
+      if (r.caso === 'antena') return ['Hasta A, ', dO(`${a} km`), '; hasta B, ', dI(`${b} km`), '; hasta C, ', dH(`${c} km`)];
+      if (r.caso === 'aspersor') return r.dentro ? ['Hasta los muros: ', dO(`${a} m`), ', ', dI(`${b} m`), ' y ', dH(`${c} m`)] : ['El aspersor está fuera del jardín'];
+      return [`A la estatua le ${r.cuantas === 1 ? 'da 1 luz' : `dan ${r.cuantas} luces`} de 3`];
+    },
+    // Retos comprobados con escena(): el mismo cálculo que dibuja. El primero toca la idea central; el último compara.
+    invitaciones: [
+      { texto: 'Haz que la placa se sostenga en el dedo sin inclinarse.',
+        logrado: val => lograda3(val, 'placa'),
+        bien: 'El dedo está en el baricentro: ahí el peso queda parejo a todos lados.',
+        pista: 'Mira hacia dónde cae la placa y lleva el dedo hacia ese lado.' },
+      { texto: 'Ubica la antena para que su señal llegue a los tres pueblos a la vez.',
+        logrado: val => lograda3(val, 'antena'),
+        bien: 'Las tres distancias son iguales: la antena está en el circuncentro.',
+        pista: 'Aléjate del pueblo que recibe la señal primero.' },
+      { texto: 'Pon el aspersor donde el agua toque los tres muros sin pasarse.',
+        logrado: val => lograda3(val, 'aspersor'),
+        bien: 'Está a igual distancia de los tres muros: es el incentro.',
+        pista: 'El agua se detiene en el muro más cercano. Aléjate de él.' },
+      { texto: 'Lleva la estatua al punto donde le den las tres luces.',
+        logrado: val => lograda3(val, 'luces'),
+        bien: 'Cada luz sale perpendicular al borde de enfrente: sigue una altura. Es el ortocentro.',
+        pista: 'Primero ponla sobre una luz; después avanza por ella.' },
+      { texto: 'En la plaza, busca un triángulo donde la estatua vaya justo en una esquina.',
+        logrado: val => lograda3(val, 'luces') && (() => { const r = l3(val); return [r.A, r.B, r.C].some(Q => U.dist(Q, r.P) < 1e-9); })(),
+        bien: 'En el triángulo rectángulo, dos luces van por los bordes y se juntan en el ángulo recto.',
+        pista: 'Cambia de triángulo y mira por dónde corren las luces.' },
+      { texto: 'Guarda dos triángulos distintos con la antena a igual distancia de los tres pueblos.',
+        logrado: (val, guardados) => new Set(guardados.filter(g => lograda3(g, 'antena')).map(g => g.forma)).size >= 2,
+        bien: 'Compara los dos lugares: ¿dónde quedó la antena respecto del triángulo?',
+        pista: 'Resuelve uno, guárdalo, cambia de triángulo y vuelve a buscar.' },
+    ],
+  };
+
   return {
     unidad: 'geometria.puntos-notables',
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/puntosnotables3d.js', '/nucleo/kit/piezas/geo-puntosnotables-3d.js'],
     historia: {
       texto: 'Los puntos notables no llegaron como un solo descubrimiento. La circunferencia de nueve puntos es un ejemplo: Brianchon y Poncelet describieron sus propiedades en 1821, y Feuerbach publicó en 1822 su tangencia con la inscrita y las exinscritas. Cada afirmación (qué puntos están, dónde está el centro, con qué es tangente) necesita su propia justificación.',
       pregunta: '¿Qué tienen en común nueve puntos tan distintos?',
@@ -3132,9 +3187,9 @@
         ejemplos: ['Con R = 14 cm, su radio mide 7 cm.', 'Su centro es el punto medio de OH.', 'En la escuadra de hipotenusa 20 cm, su radio mide 5 cm.'],
         ver: ['recta de Euler'] },
     ],
-    laboratorio: [mesaCuatro, mesaEuler, mesaSeis],
+    laboratorio: [mesaLugares3d, mesaCuatro, mesaEuler, mesaSeis],
     // Laboratorio: los cuatro centros con A libre (ideas 2 y 4), Euler con los nueve puntos (idea 6) y las seis áreas (idea 1).
-    laboratorioIdeas: { 'cuatro-centros': ['circuncentro', 'ortocentro'], 'euler-libre': ['euler'], 'seis-areas': ['baricentro'] },
+    laboratorioIdeas: { 'lugares-3d': ['baricentro', 'circuncentro', 'incentro', 'ortocentro'], 'cuatro-centros': ['circuncentro', 'ortocentro'], 'euler-libre': ['euler'], 'seis-areas': ['baricentro'] },
     ideas: [ideaBaricentro, ideaCircuncentro, ideaIncentro, ideaOrtocentro, ideaExcentro, ideaEuler],
   };
 });
