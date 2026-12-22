@@ -8,8 +8,8 @@
  *   cuerpos: [{ id, tipo: 'caja' | 'cil' | 'esf' | 'pano' | 'arco', en, ejes: [x, y, z], tam: [x, y, z], mat | color, opaco, oculto, grados }]
  *   rotulos: [{ en, texto, color, oculto }]
  * }
- * Color (el de la unidad): carmín los ángulos, naranja lo que aporta un seno, turquesa lo que aporta un coseno, tinta las
- * medidas dadas. Los 'pano' (paredes) solo se ven de frente: si la cámara pasa detrás, no tapan. Los rótulos se separan
+ * Color (el de la unidad): carmín los ángulos, naranja lo que aporta un seno, turquesa lo que aporta un coseno, violeta la
+ * esquina que choca, tinta las medidas dadas. Los 'pano' (paredes) solo se ven de frente: si la cámara pasa detrás, no tapan. Los rótulos se separan
  * antes de cada cuadro, también al girar con el dedo. Los objetos son de prueba, armados con código.
  */
 (function (root, fabrica) {
@@ -21,7 +21,7 @@
   if (nodo) module.exports = api;
 })(typeof self !== 'undefined' ? self : this, function (Kit) {
   'use strict';
-  const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c' };
+  const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c', 'c-f': '#6b3dbd' };
   const OBJ = {
     madera: '#cdb08c', maderaOsc: '#77604e', tabla: '#e3cda6', parquet: '#c9ab88', loseta: '#d8d0c4', cemento: '#bdbab6', alfombra: '#a9b4c6', muro: '#ece2d2', muroBajo: '#c9bda9', blanco: '#f6f2ea',
     vigas: '#8c7c6e', metal: '#a9b2bb', metalOsc: '#5b6470', llanta: '#3b3b42', cabina: '#5f86b8', vidrio: '#bfdcea', luz: '#fff3c4', tolva: '#e6c35a', libroA: '#8a9cb5', libroB: '#c7a6a0', libroC: '#a8ac98',

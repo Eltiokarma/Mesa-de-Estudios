@@ -122,7 +122,7 @@
       linea('nivel2', p, [X, p[1], Z], 1, { mat: 'tinta' }), linea('alto1', [X, HOMBRO, Z], [X, E.o[1], Z], 3.4, { color: 'c-o' }),
       linea('alto2', [X, E.o[1], Z], [X, p[1], Z], 3.4, { color: 'c-o' }), cuerpo('caja', F0, 'marca', [X, E.o[1], Z], [9, 1.4, 5], 'tinta'));
     r.push({ en: [X + 6, HOMBRO + e1 / 2, Z], texto: `${f(e1, 1)} cm`, color: 'c-o', oculto: e1 < 0.05 }, { en: [X + 6, E.o[1] + e2 / 2, Z], texto: `${f(e2, 1)} cm`, color: 'c-o', oculto: e2 < 0.05 },
-      { en: pto(U, [BRAZO * 0.5, -17, 0]), texto: '80 cm' }, { en: pto(V, [ANTEBRAZO * 0.45, 17, 0]), texto: '60 cm' });
+      { en: [X + 4, HOMBRO - 8, Z], texto: 'nivel del hombro' }, { en: pto(U, [BRAZO * 0.5, -17, 0]), texto: 'brazo: 80 cm' }, { en: pto(V, [ANTEBRAZO * 0.45, 17, 0]), texto: 'antebrazo: 60 cm' });
     // De dónde sale β: la dirección que traía el brazo.
     c.push(linea('sigue', E.o, pto(E, [46, 0, 0]), 1.2, { mat: 'tinta' }), linea('suelo-alfa', [0, HOMBRO, 14], [52, HOMBRO, 14], 1.2, { mat: 'tinta' }));
     angulo(c, r, 'α', [0, HOMBRO, 14], EJES[0], EJES[1], 44, a, 1.3, [-30, HOMBRO + 14, 14]);
@@ -155,9 +155,10 @@
       cuerpo('esf', M, 'tirador1', [-0.07, L / 2, D / 2], [0.06, 0.12, 0.06], 'metal'), cuerpo('esf', M, 'tirador2', [0.07, L / 2, D / 2], [0.06, 0.12, 0.06], 'metal'), cuerpo('esf', M, 'tirador3', [0, 0.16, D / 2], [0.14, 0.05, 0.05], 'metal'));
     const z = w / 2, P = pto(G, [L, d, z]), Q = pto(G, [L, 0, z]), R = [2.42, 0, z];
     c.push(linea('nivelQ', Q, [R[0], Q[1], z], 0.02, { mat: 'tinta' }), linea('nivelP', P, [R[0], P[1], z], 0.02, { mat: 'tinta' }), cuerpo('esf', { o: P, e: EJES }, 'esquina', [0, 0, 0], [0.1, 0.1, 0.1], 'tinta'));
+    const medida = L * S(x) + d * C(x), cabe = medida <= T + 1e-9;
+    c.push(cuerpo('esf', { o: P, e: EJES }, 'choque', [0, 0, 0], [0.17, 0.17, 0.17], null, { color: 'c-f', oculto: cabe }));   // la esquina, en violeta cuando choca
     aportes(c, r, 'alto', R, [R[0], Q[1], z], [R[0], P[1], z], 0.07, [0.12, 0, 0], L * S(x), d * C(x));
-    const medida = L * S(x) + d * C(x), cabe = medida <= T;
-    r.push({ en: mas(P, [0, 0.14, 0]), texto: cabe ? 'P' : 'P choca' }, { en: [-1.1, T + 0.14, 1.44], texto: 'techo: 2,3 m' },
+    r.push({ en: mas(P, [0, 0.14, 0]), texto: 'P', oculto: !cabe }, { en: mas(P, [0, 0.14, 0]), texto: 'P choca', color: 'c-f', oculto: cabe }, { en: [-1.1, T + 0.14, 1.44], texto: 'techo: 2,3 m' },
       { en: pto(G, [L * 0.72, -0.05, z + 0.25]), texto: '2,1 m' }, { en: pto(G, [L * 0.93, d * 0.5, z + 0.05]), texto: frente ? '0,6 m' : '1,2 m' });
     dosGiros(c, r, [0, 0.01, z + 0.06], EJES[0], EJES[1], a, b, 0.62, 0.95, 0.022, [0.45, -0.16, 1.45]);
     return { c, r, partes: [L * S(x), d * C(x)], medida, leida: P[1], tope: T, cabe, unidad: 'm', vista: { giro: -26, inclinacion: 9 }, centro: [0.55, 1.18, 0], escala: 1.25, distancia: 8.8,
@@ -191,9 +192,11 @@
     c.push(linea('nivelQ', Q, [RX, y, Q[2]], 0.022, { mat: 'tinta' }), linea('nivelP', P, [RX, y, P[2]], 0.022, { mat: 'tinta' }), cuerpo('esf', { o: P, e: EJES }, 'esquina', [0, 0, 0], [0.1, 0.1, 0.1], 'tinta'));
     aportes(c, r, 'ancho', [RX, y, 0], [RX, y, Q[2]], [RX, y, P[2]], 0.07, [0.16, 0, 0], L * S(x), d * C(x));
     c.push(linea('pasadizo', [-1.45, y, 0], [-1.45, y, -W], 0.04, { mat: 'tinta' }));
-    const medida = L * S(x) + d * C(x), cabe = medida <= W, h = frente ? 0.61 : H + 0.02;                    // las marcas de los giros, sobre el sofá
+    const medida = L * S(x) + d * C(x), cabe = medida <= W + 1e-9, h = frente ? 0.61 : H + 0.02;                    // las marcas de los giros, sobre el sofá
     r.push({ en: [-1.45, y, -W / 2], texto: '1,5 m' }, { en: pto(G, [L * (frente ? 0.25 : 0.5), frente ? h : 0.25, 0.14]), texto: frente ? '2 m' : '0,9 m' }, { en: pto(G, [frente ? -0.1 : 0, h, -d * 0.6]), texto: frente ? '0,9 m' : '0,8 m' },
-      { en: mas(P, [0, 0.1, 0]), texto: cabe ? 'P' : 'P choca' });
+      // Si choca, P queda detrás de la pared: su aviso va delante de ella, a la altura de P.
+      { en: mas(P, [0, 0.1, 0]), texto: 'P', oculto: !cabe }, { en: [P[0], 1.05, -W + 0.04], texto: 'P choca', color: 'c-f', oculto: cabe });
+    c.push(cuerpo('esf', { o: P, e: EJES }, 'choque', [0, 0, 0], [0.17, 0.17, 0.17], null, { color: 'c-f', oculto: cabe }));
     dosGiros(c, r, [0, h, 0], EJES[0], hacia, a, b, 0.75, 1.05, 0.022, [1.15, h, 0.16]);
     return { c, r, partes: [L * S(x), d * C(x)], medida, leida: -P[2], tope: W, cabe, unidad: 'm', vista: { giro: -5, inclinacion: 50 }, centro: [0.55, 0.45, -0.8], escala: 1.25, distancia: 8.8,
       alt: `Un sofá ${frente ? 'sobre sus patas' : 'parado sobre su costado'}, girado ${x}° sobre el piso en dos giros. Ocupa ${f(medida)} m del ancho de un pasadizo de 1,5 m: ${cabe ? 'cabe' : 'choca con la pared'}.` };

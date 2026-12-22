@@ -51,3 +51,21 @@ test('nada pasa bajo el piso ni la tolva atraviesa la cabina', () => {
       assert.ok(bajo > -1e-6, `${caso} ${lado} ${a} ${b} ${c.id}: ${bajo}`);
     }
 });
+test('el choque se avisa en violeta y el aviso del sofá queda delante de la pared', () => {
+  const ver = (q, id) => q.datos.cuerpos.find(c => c.id === id), rot = (q, t) => q.datos.rotulos.find(r => r.texto === t);
+  for (const [caso, lado, a, b, choca] of [['ropero', 'costado', 20, 35, true], ['ropero', 'frente', 20, 35, false], ['sofa', 'frente', 15, 20, true], ['sofa', 'frente', 5, 10, false], ['sofa', 'costado', 20, 35, false]]) {
+    const q = e(caso, lado, a, b), donde = `${caso} ${lado} ${a} ${b}`;
+    assert.equal(q.cabe, !choca, donde);
+    assert.equal(ver(q, 'choque').color, 'c-f'); assert.equal(!ver(q, 'choque').oculto, choca, donde);
+    assert.equal(!rot(q, 'P choca').oculto, choca, donde); assert.equal(!rot(q, 'P').oculto, !choca, donde);
+    assert.equal(rot(q, 'P choca').color, 'c-f');
+  }
+  // Sofá de frente a 35°: P está a 1,88 m de la pared de este lado, detrás de la del fondo (a 1,5 m). El aviso va delante.
+  const s = e('sofa', 'frente', 15, 20);
+  assert.ok(s.medida > 1.5 && rot(s, 'P choca').en[2] > -M.SOFA.pasadizo);
+});
+test('robot: los largos llevan nombre y no se confunden con los aportes', () => {
+  const t = e('robot', 'frente', 40, 50).datos.rotulos.filter(r => !r.oculto).map(r => r.texto);   // 60 sen 90° = 60 cm de aporte
+  assert.deepEqual(t.filter(x => /60 cm/.test(x)).sort(), ['60 cm', 'antebrazo: 60 cm']);
+  assert.ok(t.includes('brazo: 80 cm') && t.includes('nivel del hombro'));
+});
