@@ -8,7 +8,7 @@ for (const r of fisica.requiere) require('..' + r);
 
 // La mesa «pista-libre» de la unidad de referencia, con otros retos.
 function conRetos(invitaciones, extra = {}) {
-  const mesa = Object.assign({}, fisica.laboratorio[0], extra, { invitaciones });
+  const mesa = Object.assign({}, fisica.laboratorio.find(m => m.id === 'pista-libre'), extra, { invitaciones });
   const def = Object.assign({}, fisica, { laboratorio: [mesa] });
   return T.problemas(def).filter(p => /invitación/.test(p));
 }

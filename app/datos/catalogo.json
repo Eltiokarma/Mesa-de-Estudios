@@ -266,7 +266,10 @@
        "/nucleo/kit/piezas/pista.js",
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/fis-combi.js",
-       "/nucleo/kit/piezas/fis-mruv.js"
+       "/nucleo/kit/piezas/fis-mruv.js",
+       "/plantillas/mruv/motor.js",
+       "/nucleo/mruv3d.js",
+       "/nucleo/kit/piezas/fis-mruv-3d.js"
       ],
       "ideas": 6,
       "titulos": {
