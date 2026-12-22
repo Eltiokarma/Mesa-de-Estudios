@@ -28,11 +28,12 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/kit/piezas/geo-figura.js'), require('../../../nucleo/kit/piezas/geo-objeto.js'))
-    : fabrica(root.Kit, root.Kit.piezas['geo-figura'], root.Kit.piezas['geo-objeto']);
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/kit/piezas/geo-figura.js'), require('../../../nucleo/kit/piezas/geo-objeto.js'), () => require('../../../nucleo/poligonos3d.js'))
+    : fabrica(root.Kit, root.Kit.piezas['geo-figura'], root.Kit.piezas['geo-objeto'], () => root.Poligonos3D);
+  if (nodo) require('../../../nucleo/kit/piezas/geo-poligonos-3d.js');
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, G, PO) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, G, PO, poligonos3d) {
   'use strict';
   const f = (x, d = 2) => Kit.formatear(x, d);
   const casi = (a, b, e = 1e-9) => Math.abs(a - b) < e;
@@ -2275,6 +2276,56 @@
   // perímetro entre el diámetro, que se acerca a π sin alcanzarlo (lo que buscaba Liu Hui).
   const regLibre = (n, R) => figPol(n, R, { radios: n <= 12 ? 'todos' : undefined, sinA: n > 16, recto: false, circ: true,
     vista: { x: [-4.5, 4.5], y: [-4.5, 4.5] }, alt: `Un polígono regular de ${n} lados con radio ${f(R, 1)}, inscrito en su circunferencia.` });
+  // Mesa «Cuatro objetos y su centro» (Mesa 7, 22 dic 2026; docs/3d.md): radio, apotema y lado en cuatro objetos que se
+  // mueven solos. Todo sale de nucleo/poligonos3d.js (pieza geo-poligonos-3d). k solo cambia las losetas.
+  const e3 = v => poligonos3d().escena(v);
+  const igual3 = (p, q) => p.caso === q.caso && p.n === q.n && casi(p.l, q.l);
+  const mesaObjetos3d = {
+    id: 'poligonos-3d', titulo: 'Cuatro objetos y su centro', pieza: 'geo-poligonos-3d',
+    consigna: 'Elige un objeto y cambia sus lados. Mira cuándo manda el radio y cuándo la apotema. Las losetas se cambian con k.',
+    controles: [
+      { id: 'caso', etiqueta: 'Objeto', opciones: [{ valor: 'lapiz', texto: 'Lápiz' }, { valor: 'tuerca', texto: 'Tuerca y llave' }, { valor: 'glorieta', texto: 'Glorieta' }, { valor: 'losetas', texto: 'Losetas' }], inicio: 'lapiz' },
+      { id: 'n', etiqueta: 'n', min: 3, max: 8, paso: 1, inicio: 6, unidad: 'lados', decimales: 0 },
+      { id: 'l', etiqueta: 'ℓ', min: 1, max: 3, paso: 0.5, inicio: 2, unidad: '', decimales: 1 },
+      { id: 'k', etiqueta: 'k', min: 3, max: 6, paso: 1, inicio: 3, unidad: 'losetas', decimales: 0 },
+      { id: 't', etiqueta: 'avance', min: 0, max: 1, paso: 0.02, inicio: 0, unidad: '', decimales: 2, auto: { velocidad: 0.14, modo: 'rebota' } },
+    ],
+    dibujo: v => ({ datos: e3(v).datos, estado: {} }),
+    lectura: v => {
+      const r = e3(v);
+      if (r.caso === 'lapiz') return [`Centro a ${f(r.altura)} cm del papel: entre `, dI('a'), ' y ', dO('R')];
+      if (r.caso === 'tuerca') return r.par ? ['La llave abre 2 · ', dI('a'), ig(2 * r.a), cm(2 * r.a)] : [`Con ${r.n} lados no hay caras paralelas: la llave se sale`];
+      if (r.caso === 'glorieta') return [`Hasta el centro: ${m_(r.distancia)}. Piso`, ig(r.area), m2(r.area)];
+      if (!r.cabe) return [`${r.k} · ${gr(r.interior)} pasa de 360°: solo caben ${r.puestas}`];
+      return r.cierra ? [`${r.k} · ${gr(r.interior)} = ${gr(r.suma)}: ${r.cerrado ? `nace un ${r.poliedro}` : `hueco de ${gr(r.hueco)}`}`] : [`${r.k} · ${gr(r.interior)} = 360°: encajan sin hueco`];
+    },
+    invitaciones: [
+      { texto: 'Con el lápiz, pausa cuando su centro esté a un radio del papel.',
+        logrado: v => v.caso === 'lapiz' && e3(v).altura > e3(v).R * 0.9995,
+        bien: 'Está parado sobre una arista: el centro queda a un radio, lo más alto que llega.',
+        pista: 'Busca el instante en que el lápiz se apoya en una sola arista.' },
+      { texto: 'Con igual ℓ, guarda dos lápices: uno que suba y baje mucho, y otro poco.',
+        logrado: (v, gs) => { const h = q => e3(q).R - e3(q).a; return v.caso === 'lapiz' && gs.some(q => igual3(q, v)) && gs.some(q => q.caso === 'lapiz' && casi(q.l, v.l) && Math.max(h(q), h(v)) >= 2 * Math.min(h(q), h(v))); },
+        bien: 'Con más lados, el radio y la apotema se parecen más: por eso rueda más parejo.',
+        pista: 'Deja ℓ como está, guarda uno de pocos lados y otro de muchos.' },
+      { texto: 'Consigue una tuerca que la llave no pueda apretar.',
+        logrado: v => v.caso === 'tuerca' && v.n % 2 === 1,
+        bien: 'Con un número impar de lados, frente a cada cara hay una esquina, no otra cara.',
+        pista: 'La llave necesita dos caras paralelas, una frente a la otra.' },
+      { texto: 'Arma una glorieta con un piso de más de 40 m².',
+        logrado: v => v.caso === 'glorieta' && e3(v).area > 40,
+        bien: 'Son n triángulos de base ℓ y altura a: crecen los tres a la vez.',
+        pista: 'Más lados y lados más largos: las dos cosas alejan el borde del centro.' },
+      { texto: 'Rodea un punto con losetas sin dejar hueco.',
+        logrado: v => v.caso === 'losetas' && e3(v).cabe && !e3(v).cierra,
+        bien: 'Sus ángulos interiores suman 360°: cubren el piso y no se pueden doblar.',
+        pista: 'Los ángulos que se juntan en el punto tienen que sumar una vuelta.' },
+      { texto: 'Haz que las losetas dobladas cierren la esquina de un poliedro.',
+        logrado: v => v.caso === 'losetas' && e3(v).cerrado,
+        bien: 'El hueco permite doblar: sin hueco no hay esquina. Las líneas completan el poliedro.',
+        pista: 'Deja un hueco en el piso y lleva el avance hasta 1.' },
+    ],
+  };
   const pSobreD = n => n * ladoDe(n, 1) / 2;
   const DIST_PI = (() => { let m = Infinity; for (let n = 3; n <= 24; n++) m = Math.min(m, Math.abs(pSobreD(n) - Math.PI)); return m; })();
   const mesaPoligono = {
@@ -2371,7 +2422,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/poligonos3d.js', '/nucleo/kit/piezas/geo-poligonos-3d.js'],
     historia: {
       texto: 'Los polígonos regulares juntan dos preguntas: medirlos y construirlos con regla y compás. Los Elementos de Euclides construyen el triángulo, el cuadrado, el pentágono y el hexágono inscritos. Siglos después, Gauss demostró que también se puede construir el de diecisiete lados. En China, Liu Hui duplicó lados hasta 3 072 para calcular π.',
       pregunta: '¿Por qué más lados acercan el polígono al círculo sin igualarlo?',
@@ -2404,6 +2455,13 @@
       { termino: 'surtidor', formas: ['surtidor'], def: 'Tubo por el que sale el chorro de agua en el centro de una pileta.',
         simple: 'Por donde sale el chorro de una pileta.',
         ejemplos: ['El surtidor de la pileta de la plaza está en el centro.', 'Del surtidor a cada esquina hay la misma distancia.', 'Del surtidor al medio de un borde hay menos.'] },
+      // Mesa 3D.
+      { termino: 'glorieta', formas: ['glorieta', 'glorietas'], def: 'Construcción abierta de un parque, con techo sobre columnas y piso en forma de polígono.',
+        simple: 'El quiosco con techo que hay en algunos parques.',
+        ejemplos: ['La glorieta de la plaza tiene ocho columnas.', 'La banda toca en la glorieta los domingos.', 'Su piso suele ser un hexágono o un octógono regular.'] },
+      { termino: 'poliedro', formas: ['poliedro', 'poliedros'], def: 'Cuerpo cerrado cuyas caras son todas polígonos.',
+        simple: 'Un cuerpo de caras planas, sin partes curvas.',
+        ejemplos: ['Un dado es un poliedro de seis caras cuadradas.', 'Una pirámide es un poliedro.', 'Una lata no es un poliedro: su costado es curvo.'] },
       // Idea 3.
       { termino: 'polígono notable', formas: ['polígonos notables', 'polígono notable', 'notables', 'notable'], def: 'El triángulo, el cuadrado o el hexágono regular inscritos: su lado y su apotema salen del radio.',
         simple: 'Un inscrito cuyas medidas se sacan directo del radio.',
@@ -2440,8 +2498,9 @@
     ],
     // Laboratorio: las tres mesas son más ricas que sus ideas (n hasta 24 con radio libre, inscritos con radio libre y el
     // corte en toda la wincha). Las ideas 1 y 2 aportan su juego.
-    laboratorio: [mesaPoligono, mesaInscritos, mesaCorte],
+    laboratorio: [mesaObjetos3d, mesaPoligono, mesaInscritos, mesaCorte],
     laboratorioIdeas: {
+      'poligonos-3d': ['central-y-apotema', 'apotema-y-area'],
       'poligono-libre': ['dos-n-lados'],
       'inscritos-con-radio': ['inscritos-notables'],
       'corte-libre': ['seccion-aurea'],
