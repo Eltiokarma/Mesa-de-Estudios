@@ -49,27 +49,44 @@
     } };
 
   const PARES = [['arcsen', 'arccos', 1], ['arccos', 'arcsen', 1], ['arcsen', 'arccos', 1], ['arctan', 'arccot', 2]];
+  // Números notables: su arco seno (s) y su arco coseno (c), en doceavos de π.
+  const NOT = [{ U: F(1, 2), t: '1/2', v: 1 / 2, s: 2, c: 4 }, { U: { frac: [[{ raiz: ['2'] }], '2'] }, t: '√2/2', v: Math.SQRT1_2, s: 3, c: 3 }, { U: { frac: [[{ raiz: ['3'] }], '2'] }, t: '√3/2', v: Math.sqrt(3) / 2, s: 4, c: 2 }];
   const complemento = { id: 'arcos-que-se-completan', nombre: 'Dos arcos que se completan',
-    senal: 'El mismo número está dentro de dos arcos que son cofunción: arcsen con arccos, o arctan con arccot.',
+    senal: 'El mismo número está dentro de un arcsen y un arccos, o de un arctan y un arccot. Si cambia, no se completan.',
     regla: ['arcsen u + arccos u = ', F('π', '2'), '   ·   ', 'arctan u + arccot u = ', F('π', '2')],
     generar(rng) {
-      const [A, B, tipo] = rng.elegir(PARES), k = rng.entero(2, 7), [n, d] = rng.elegir([[1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [2, 5], [2, 7], [3, 7], [3, 8], [5, 9]]), u = n / d;
-      const v = k * PI / 2, U = F(n, d), sq = tipo === 1 ? 'sen² θ + cos² θ' : 'tan θ · cot θ';
-      return { pide: 'Calcula el valor exacto, sin calculadora.', clave: `${A}${k}${n}/${d}`, vale: () => v,
+      // Uno de cada tres casos es una trampa: los números son distintos y los arcos no se completan.
+      const trampa = rng.entero(1, 3) === 1, k = trampa ? 1 : rng.entero(2, 7), // la trampa va sin número delante: con raíces no cabe en 360 px
+        [A, B, tipo] = rng.elegir(trampa ? PARES.slice(0, 2) : PARES);
+      const rac = ([n, d]) => ({ U: F(n, d), t: `${n}/${d}`, v: n / d }), R = rng.elegir([[1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [2, 5], [2, 7], [3, 7], [3, 8], [5, 9]]);
+      const [p, q] = trampa ? rng.barajar(NOT).slice(0, 2) : Array(2).fill(tipo === 1 && rng.entero(1, 4) === 1 ? NOT[0] : rac(R));
+      const x = A === 'arcsen' ? p.s : p.c, y = B === 'arcsen' ? q.s : q.c, v = trampa ? k * (x + y) * PI / 12 : k * PI / 2, sq = tipo === 1 ? 'sen² θ + cos² θ' : 'tan θ · cot θ';
+      const dosA = (i, j) => `${piT(i, 12)} y ${piT(j, 12)}`;
+      const primero = { pregunta: '¿Los dos arcos suman π/2?', opciones: [
+        { texto: 'Sí: llevan el mismo número', ...(trampa ? { porque: `Los números son distintos: ${p.t} y ${q.t}. Los dos arcos suman π/2 solo con el mismo número.` } : { bien: true }) },
+        { texto: 'No: los números son distintos', ...(trampa ? { bien: true } : { porque: `Es el mismo número, ${p.t}, en los dos arcos.` }) },
+        { texto: `Sí: ${A} y ${B} siempre suman π/2`, porque: 'Solo si llevan el mismo número adentro. Primero hay que mirarlo.' }] };
+      if (trampa) return { pide: 'Calcula el valor exacto, sin calculadora.', clave: `t${A}${k}${p.t}${q.t}`, vale: () => v,
+        expresion: [m('a', `${A}\u00a0`, p.U), ' + ', m('b', `${B}\u00a0`, q.U)],
+        pasos: [primero,
+          { pregunta: '¿Cuánto mide cada arco?', opciones: [
+            { texto: dosA(x, y), bien: true },
+            { texto: dosA(6 - x, 6 - y), porque: 'Cada ángulo quedó con el arco del otro. Revisa cuál es arcsen y cuál es arccos.' },
+            { texto: dosA(3, 3), porque: 'Los dos medirían π/4 solo si el número fuera √2/2 en ambos.' }],
+          queda: { ec: [...pi(x, 12), ' + ', ...pi(y, 12)], vale: () => v } }],
+        cierre: { texto: 'Con números distintos no hay atajo: cada arco se halla con su valor notable.', ec: [...pi(x, 12), ' + ', ...pi(y, 12), ' = ', ...pi(x + y, 12)] } };
+      const u = p.v;
+      return { pide: 'Calcula el valor exacto, sin calculadora.', clave: `${A}${k}${p.t}`, vale: () => v,
         ...(tipo === 2 ? { noSeLee: 'el lector del núcleo no tiene arccot' } : {}),
-        expresion: [m('a', `${k} ${A} `, U), ' + ', m('b', `${k} ${B} `, U)],
+        expresion: [m('a', `${k}\u00a0${A}\u00a0`, p.U), ' + ', m('b', `${k}\u00a0${B}\u00a0`, p.U)],
         pasos: [
-          { pregunta: '¿Qué haces primero?', opciones: [
-            { texto: `Sacar el ${k} y juntar los dos arcos`, bien: true },
-            { texto: 'Hallar cada ángulo por separado', porque: `${n}/${d} no es un valor notable: ninguno de los dos ángulos sale exacto.` },
-            { texto: `Sumar los números de adentro: ${fr(2 * n, d)}`, porque: 'Un arco no se reparte sobre una suma, y además son dos funciones distintas.' }],
-          queda: { ec: [`${k} (${A} `, U, ` + ${B} `, U, ')'], vale: () => k * (tipo === 1 ? Math.asin(u) + Math.acos(u) : Math.atan(u) + Math.atan(1 / u)) } },
+          { ...primero, queda: { ec: [`${k} (${A} `, p.U, ` + ${B} `, p.U, ')'], vale: () => k * (tipo === 1 ? Math.asin(u) + Math.acos(u) : Math.atan(u) + Math.atan(1 / u)) } },
           { pregunta: '¿Cuánto suman esos dos arcos?', opciones: [
             { ec: pi(1, 2), bien: true, vale: () => v },
             { ec: ['π'], vale: () => k * PI, porque: 'Son los dos ángulos agudos de un triángulo rectángulo. Entre los dos hacen un ángulo recto, no dos.' },
             { ec: ['1'], vale: () => k, porque: `${sq} sí da 1, pero aquí se suman ángulos, no razones.` }],
           queda: { ec: [`${k} · `, F('π', '2')], vale: () => v } }],
-        cierre: { texto: `No importa cuánto mide cada arco: juntos siempre hacen π/2.`, ec: [`${k} · `, F('π', '2'), ' = ', ...pi(k, 2)] } };
+        cierre: { texto: 'Con el mismo número no importa cuánto mide cada arco: juntos hacen π/2.', ec: [`${k} · `, F('π', '2'), ' = ', ...pi(k, 2)] } };
     } };
 
   const reciprocos = { id: 'arcotangentes-reciprocos', nombre: 'Dos recíprocos en un mismo triángulo',
@@ -111,7 +128,8 @@
       if (tipo !== 'resta' && rng.moneda()) [a, b, c, d] = [c, d, a, b];
       const mas = tipo !== 'resta', w = mas ? '+' : '−', o = mas ? '−' : '+', p = a / b, q = c / d, x = fr(a, b), y = fr(c, d), P = b === 1 ? x : F(a, b), Q = d === 1 ? y : F(c, d);
       const v = Math.atan(p) + (mas ? 1 : -1) * Math.atan(q), neg = tipo === 'grande', S = fr(a * d + (mas ? 1 : -1) * c * b, b * d);
-      const opT = (n, dn) => [{ frac: [`${x} ${w} ${y}`, dn] }];
+      const sg = mas ? 1 : -1, qf = (n, dn) => { const z = mcd(n, dn), t = Math.abs(n / z), e = dn / z; return [n < 0 ? '−' : '', e === 1 ? String(t) : F(t, e)].filter(Boolean); };
+      const opT = s2 => [{ frac: [[P, ` ${w} `, Q], [`1 ${s2} `, P, ' · ', Q]] }];
       return { pide: 'Calcula el valor exacto, sin calculadora.', clave: `${x}${w}${y}`, vale: () => v,
         expresion: ['arctan ', P, ` ${w} arctan `, Q],
         pasos: [
@@ -119,10 +137,10 @@
             { texto: `Hallar la tangente de toda la ${mas ? 'suma' : 'resta'}`, bien: true },
             { texto: `Juntar los números: arctan ${S.includes('/') ? `(${S})` : S}`.replace('arctan (', 'arctan('), vale: () => Math.atan(p + (mas ? q : -q)), porque: 'El arco tangente no se reparte: los ángulos se suman, los números de adentro no.' },
             { texto: 'Decir que vale π/2', vale: () => PI / 2, porque: mas ? `Eso pasa con dos recíprocos, y ${x} por ${y} no da 1.` : 'Eso pasa al sumar los arcos de dos recíprocos. Aquí se restan.' }] },
-          { pregunta: `¿Cuánto vale la tangente de toda la ${mas ? 'suma' : 'resta'}?`, opciones: [
-            { ec: opT(0, `1 ${o} ${x} · ${y}`), bien: true },
-            { ec: opT(0, `1 ${w} ${x} · ${y}`), porque: `El signo de abajo es contrario al de arriba: aquí abajo va un ${mas ? 'menos' : 'más'}.` },
-            { ec: [`${x} ${w} ${y}`], porque: 'Las tangentes no se suman ni se restan de frente: falta el denominador.' }] },
+          { pregunta: `Los números son las tangentes de cada arco. ¿Cuánto vale la de la ${mas ? 'suma' : 'resta'}?`, opciones: [
+            { ec: opT(o), bien: true },
+            { ec: opT(w), porque: `El signo de abajo es contrario al de arriba: aquí abajo va un ${mas ? 'menos' : 'más'}.` },
+            { ec: [P, ` ${w} `, Q], porque: 'Las tangentes no se suman ni se restan de frente: falta el denominador.' }] },
           { pregunta: `Esa tangente sale ${neg ? '−1' : '1'}. ¿Qué ángulo es?`, opciones: neg ? [
             { ec: pi(3, 4), bien: true, vale: () => 3 * PI / 4 },
             { ec: pi(-1, 4), vale: () => -PI / 4, porque: 'Los dos arcos son positivos, así que su suma no puede ser negativa.' },
@@ -131,7 +149,9 @@
             { ec: pi(5, 4), vale: () => 5 * PI / 4, porque: `Cada arco es menor que π/2, así que la ${mas ? 'suma' : 'resta'} no llega a π.` },
             { ec: ['1'], vale: () => 1, porque: 'Ese es el valor de la tangente. Se pide el ángulo.' }],
           queda: { ec: neg ? pi(3, 4) : pi(1, 4), vale: () => (neg ? 3 : 1) * PI / 4 } }],
-        cierre: { texto: neg ? 'La tangente sale −1 y la suma es positiva y menor que π: solo queda 3π/4.' : 'La tangente sale 1 y el ángulo es menor que π/2: solo queda π/4.' } };
+        // La cuenta que el paso 3 da por hecha: arriba y abajo sale el mismo número, salvo el signo.
+        cierre: { texto: neg ? 'Arriba y abajo sale el mismo número con signos contrarios: la tangente es −1. La suma es positiva y menor que π, así que es 3π/4.' : 'Arriba y abajo sale el mismo número: la tangente es 1. El ángulo es menor que π/2, así que es π/4.',
+          ec: [{ frac: [qf(a * d + sg * c * b, b * d), qf(b * d - sg * a * c, b * d)] }, ` = ${neg ? '−1' : '1'}`] } };
     } };
 
   const RAMA = { sen: 'de −π/2 a π/2', cos: 'de 0 a π', tan: 'de −π/2 a π/2, sin los bordes' };
@@ -167,7 +187,7 @@
       const iv = (x, y, A = ab, C = ce) => [A, ...pi(Math.min(x, y), 2), '; ', ...pi(Math.max(x, y), 2), C];
       const dentro = `${b}x\u00a0${c < 0 ? '−' : '+'}\u00a0${Math.abs(c)}`, S = [...pi(Math.abs(s), 2)], R = [k * lo + s, k * hi + s], A = ARC[f];
       return { pide: 'Halla el rango de la función.', clave: `${f}${k}${s}${b}${c}`,
-        expresion: [`y = ${k < 0 ? '−' : ''}${Math.abs(k)}\u00a0`, m('a', `${A}(`, m('b', dentro), ')'), s < 0 ? ' − ' : ' + ', m('c', ...S)],
+        expresion: [`y\u00a0=\u00a0${k < 0 ? '−' : ''}${Math.abs(k)}\u00a0`, m('a', `${A}(`, m('b', dentro), ')'), s < 0 ? ' − ' : ' + ', m('c', ...S)],
         pasos: [
           { pregunta: '¿Qué miras primero para hallar el rango?', opciones: [
             { texto: `Los ángulos que devuelve el ${A}`, marca: 'a', bien: true },

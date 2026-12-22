@@ -127,7 +127,7 @@
       const nombre = g === 45 ? 'del 1 de arriba' : 'de √3';
       const giro = rng.moneda() && w > 0; // En la suma, la tangente puede ir primero.
       const arriba = p => (giro ? [`tan ${B} + `, m('a', p)] : [m('a', p), ` ${S} tan ${B}`]);
-      return { pide: letra ? 'Reduce la expresión a una sola tangente.' : 'Escribe la expresión como una sola tangente.', clave: `${g}${w}${B}${giro}`, vale: val, valores: () => [[0.37], [1.13], [2.2]], ...(letra ? { letras: [l] } : {}),
+      return { pide: 'Reduce la expresión.', clave: `${g}${w}${B}${giro}`, vale: val, valores: () => [[0.37], [1.13], [2.2]], ...(letra ? { letras: [l] } : {}),
         expresion: [F(arriba(g === 45 ? '1' : rz(3)), g === 45 ? [`1 ${N} tan ${B}`] : [`1 ${N} `, m('a', rz(3)), ` tan ${B}`])],
         pasos: [
           { pregunta: `¿Qué escribes en lugar ${nombre}?`, opciones: [
@@ -229,7 +229,7 @@
             { texto: 'PH, perpendicular a la recta OA', bien: true, dibuja: [{ seg: ['P', 'H'] }, ...(tipo === 'encima' ? [{ seg: ['A', 'H'], punteado: true }] : [])] },
             { texto: 'AT, perpendicular a la recta PB', dibuja: [{ seg: ['A', 'T'] }], porque: 'AT queda inclinada, y los datos están sobre OA, QP y OQ. No sabes cuánto miden AT ni PT.' },
             { texto: 'La bisectriz PK de θ', dibuja: [{ seg: ['P', 'K'] }], porque: 'Parte θ en dos mitades, pero no forma un triángulo rectángulo con lados conocidos.' }],
-          queda: { dibuja: [{ seg: ['P', 'H'], largo: String(d) }, { recto: ['P', 'H', 'O'] }, ...(tipo === 'encima' ? [{ seg: ['A', 'H'], punteado: true }] : [])] } },
+          queda: { dibuja: [{ seg: ['P', 'H'], largo: String(d) }, { recto: ['P', 'H', 'O'] }, ...(tipo === 'encima' ? [{ seg: ['A', 'H'], punteado: true }] : []), { ang: ['A', 'P', 'H'], t: 'α' }, { ang: ['B', 'P', 'H'], t: 'β' }] } },
           { pregunta: 'Si α = ∠APH y β = ∠BPH, ¿cuánto es θ?', opciones: ['θ = α + β', 'θ = α − β', 'θ = β − α'].map(x => (x === bien ? { ec: [x], bien: true } : { ec: [x], porque: enc })),
             queda: { dibuja: [{ poli: ['P', 'H', tipo === 'encima' ? 'B' : 'A'] }] } },
           { pregunta: '¿Cómo hallas tan θ?', opciones: [

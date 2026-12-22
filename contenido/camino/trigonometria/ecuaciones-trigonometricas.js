@@ -72,10 +72,10 @@
     } };
 
   // Distractores al ordenar una cuadrática: el signo del término lineal y el número suelto.
-  const ordenar = (p, A, b, c, suelto, lineal) => ({ pregunta: '¿Cuál sale al ordenar todo a un lado?', opciones: [
+  const ordenar = (p, A, b, c, suelto, lineal, unSolo) => ({ pregunta: '¿Cuál sale al ordenar todo a un lado?', opciones: [
     { ec: cuadratica(p, A, b, c).ec, bien: true },
     { ec: cuadratica(p, A, -b, c).ec, porque: lineal || `Al pasar todo al otro lado cambian todos los signos, también el de ${p} x.` },
-    { ec: cuadratica(p, A, b, suelto).ec, porque: 'Falta juntar los dos números: el que salió de la identidad y el que ya estaba.' }],
+    { ec: cuadratica(p, A, b, suelto).ec, porque: unSolo ? 'Revisa el signo del número. Es el 1 que trae la identidad, con el signo que le queda al ordenar.' : 'Falta juntar los dos números: el que salió de la identidad y el que ya estaba.' }],
   queda: { ec: cuadratica(p, A, b, c).ec } });
 
   const unaRazon = { id: 'todo-a-una-razon', nombre: 'Todo a una sola razón',
@@ -185,7 +185,7 @@
           { pregunta: '¿Qué forma de cos 2x conviene?', opciones: [
             { ec: forma, bien: true }, { ec: mala, porque: mete }, { ec: [dos('cos'), ' x − ', dos('sen'), ' x'], porque: mete }],
           queda: { ec: e1.ec } },
-          ordenar(p, 2, b, c, c + 1 || 1, lineal)],
+          ordenar(p, 2, b, c, c + 1 || 1, lineal, c === -1)],
         cierre: cierreCuad(p, 2, b, c, sols),
         comprobar: () => mismas([e0, e1, e2], sols) };
     } };

@@ -54,40 +54,46 @@
         cierre: { texto: 'Primero se quitan las vueltas, después se halla el ángulo agudo y al final se pone el signo.' } };
     } };
 
-  const parejas = { id: 'parejas-que-se-anulan', nombre: 'Parejas que se anulan',
-    senal: 'En una suma de cosenos, senos o tangentes hay dos ángulos que suman 180° o 360°.',
-    regla: ['cos(180° − φ) = −cos φ', '   ·   ', 'sen(360° − φ) = −sen φ'],
+  const parejas = { id: 'parejas-que-se-anulan', nombre: 'Parejas que se anulan o se duplican',
+    senal: 'En una suma de senos, cosenos o tangentes, dos ángulos suman 180° o 360°: se anulan o se duplican.',
+    regla: ['cos(180° − φ) = −cos φ', '   ·   ', 'sen(180° − φ) = sen φ', '   ·   ', 'sen(360° − φ) = −sen φ', '   ·   ', 'cos(360° − φ) = cos φ'],
     generar(rng) {
-      const [f, K] = rng.elegir([['cos', 180], ['tan', 180], ['sen', 360], ['tan', 360]]), dos = rng.moneda();
+      // e: −1 si la pareja se anula, +1 si los dos términos son iguales y se duplican (uno de cada tres casos).
+      const [f, K, e] = rng.entero(1, 3) === 1 ? rng.elegir([['sen', 180, 1], ['cos', 360, 1]]) : rng.elegir([['cos', 180, -1], ['tan', 180, -1], ['sen', 360, -1], ['tan', 360, -1]]);
+      const dup = e > 0, dos = !dup && rng.moneda();
       const [a, b] = rng.barajar(AGUDOS).slice(0, 2).sort((x, y) => x - y);
       const suelto = !dos || rng.moneda() ? { cos: 60, sen: 30, tan: 45 }[f] : 0, vs = suelto ? (f === 'tan' ? '1' : { frac: ['1', '2'] }) : '0';
       const angs = [a, K - a, ...(dos ? [b, K - b] : []), ...(suelto ? [suelto] : [])].sort((x, y) => x - y), v = angs.reduce((t, x) => t + g(f, x), 0);
       const suma = l => l.map((x, i) => (i ? `${op('+')}${f}\u00a0${x}°` : `${f}\u00a0${x}°`)).join('');
-      const seVuelve = angs.map((x, i) => { const neg = x === K - a || (dos && x === K - b); return `${i ? (neg ? op('−') : op('+')) : neg ? '−' : ''}${f}\u00a0${neg ? K - x : x}°`; }).join('');
+      const seVuelve = angs.map((x, i) => { const par = x === K - a || (dos && x === K - b), neg = par && !dup; return `${i ? (neg ? op('−') : op('+')) : neg ? '−' : ''}${f}\u00a0${par ? K - x : x}°`; }).join('');
       const w1 = dos ? [a, b] : [a, suelto], w2 = dos ? [b, K - a] : [suelto, K - a], par = z => { const [x, y] = z.slice().sort((p, q) => p - q); return `${x}° y ${y}°`; };
-      const mal = z => `Suman ${z[0] + z[1]}°, y con esa suma no se anula nada. Busca dos que sumen media vuelta o una vuelta.`;
+      const mal = z => `Suman ${z[0] + z[1]}°, y con esa suma no hay una regla. Busca dos que sumen media vuelta o una vuelta.`;
       const resto = v - g(f, K - a), q = cuad(K - a);
       const doble = [`2 ${f} ${a}°`, ...(dos ? [` + 2 ${f} ${b}°`] : []), ...(suelto ? [' + ', vs] : [])], vsN = suelto ? g(f, suelto) : 0;
-      return { pide: 'Calcula el valor de la suma, sin calculadora.', clave: `${f}${angs.join('-')}`, vale: () => v,
+      const una = [`${f} ${a}°`, ' + ', vs], vDoble = 2 * g(f, a) + (dos ? 2 * g(f, b) : 0) + vsN;
+      return { pide: 'Reduce la suma, sin calculadora.', clave: `${f}${angs.join('-')}`, vale: () => v,
         expresion: [suma(angs)],
         pasos: [
           { pregunta: '¿Qué ángulos juntas?', opciones: [
             { texto: par([a, K - a]), bien: true }, { texto: par(w1), porque: mal(w1) }, { texto: par(w2), porque: mal(w2) }] },
           { pregunta: `¿A qué es igual ${f} ${K - a}°?`, opciones: [
-            { ec: [`−${f} ${a}°`], bien: true, vale: () => resto - g(f, a) },
-            { ec: [`${f} ${a}°`], vale: () => resto + g(f, a), porque: `${K - a}° termina en el cuadrante ${q}, y ahí ${esDe(f, -1)}.` },
-            { ec: [`−${CO[f]} ${a}°`], vale: () => resto - g(CO[f], a), porque: `Con ${K}° la razón se queda. Solo cambia con 90° y con 270°.` }],
+            { ec: [`${sg(e)}${f} ${a}°`], bien: true, vale: () => resto + e * g(f, a) },
+            { ec: [`${sg(-e)}${f} ${a}°`], vale: () => resto - e * g(f, a), porque: `${K - a}° termina en el cuadrante ${q}, y ahí ${esDe(f, e)}.` },
+            { ec: [`${sg(e)}${CO[f]} ${a}°`], vale: () => resto + e * g(CO[f], a), porque: `Con ${K}° la razón se queda. Solo cambia con 90° y con 270°.` }],
           queda: { ec: [seVuelve], vale: () => v } },
-          { pregunta: '¿Cuánto vale la suma?', opciones: [
+          { pregunta: '¿Qué queda de la suma?', opciones: dup ? [
+            { ec: doble, bien: true, vale: () => vDoble },
+            { ec: [vs], vale: () => vsN, porque: 'Los dos términos de la pareja tienen el mismo signo: se juntan en vez de anularse.' },
+            { ec: una, vale: () => g(f, a) + vsN, porque: `Hay dos términos iguales a ${f} ${a}°. Juntos dan el doble.` }] : [
             { ec: [vs], bien: true, vale: () => vsN },
-            { ec: doble, vale: () => 2 * g(f, a) + (dos ? 2 * g(f, b) : 0) + vsN, porque: 'Los dos términos de una pareja tienen signos contrarios: se anulan en vez de juntarse.' },
+            { ec: doble, vale: () => vDoble, porque: 'Los dos términos de una pareja tienen signos contrarios: se anulan en vez de juntarse.' },
             suelto ? { ec: ['0'], vale: () => 0, porque: `La pareja se anula, pero ${f} ${suelto}° no tiene con quién y sigue en la suma.` }
               : { ec: ['1'], vale: () => 1, porque: 'Un número menos él mismo da cero, no uno.' }],
-          queda: { ec: [vs], vale: () => vsN } }],
-        cierre: { texto: suelto ? `Lo que tiene pareja se anula y solo queda ${f} ${suelto}°, que es notable.` : 'Cada ángulo se anula con su pareja y no hace falta ningún valor.' } };
+          queda: { ec: dup ? doble : [vs], vale: () => (dup ? vDoble : vsN) } }],
+        cierre: { texto: dup ? `${K - a}° y ${a}° tienen ${f === 'sen' ? 'el mismo seno' : 'el mismo coseno'}: los dos términos se juntan en el doble.` : suelto ? `Lo que tiene pareja se anula y solo queda ${f} ${suelto}°, que es notable.` : 'Cada ángulo se anula con su pareja y no hace falta ningún valor.' } };
     } };
 
-  const eje = { id: 'eje-vertical-u-horizontal', nombre: '¿Eje vertical u horizontal?',
+  const eje = { id: 'eje-vertical-u-horizontal', nombre: '¿Eje x o eje y?',
     senal: 'El ángulo está escrito como 90°, 180°, 270° o 360°, más o menos φ.',
     regla: ['sen(90° + φ) = cos φ', '   ·   ', 'sen(180° + φ) = −sen φ'],
     generar(rng) {
@@ -102,17 +108,17 @@
         pasos: [
           { pregunta: '¿Dónde cambia la razón a su cofunción?', opciones: [
             { ec: ['En ', T1], marca: 'a', bien: true },
-            { ec: ['En ', T2], marca: 'b', porque: `${H}° está en el eje horizontal. Desde ahí la razón se queda.` },
-            { texto: 'En las dos', porque: `Solo cambia desde el eje vertical, con 90° o 270°. Aquí hay un ${H}°.` }] },
+            { ec: ['En ', T2], marca: 'b', porque: `${H}° está en el eje x. Desde ahí la razón se queda.` },
+            { texto: 'En las dos', porque: `Solo cambia desde el eje y, con 90° o 270°. Aquí hay un ${H}°.` }] },
           { pregunta: `¿A qué es igual ${T1}?`, opciones: [
             { ec: [`${sg(w1)}${c} ${l}`], bien: true, vale: x => val(w1 * R[c](x), B(x)) },
             { ec: [`${sg(-w1)}${c} ${l}`], vale: x => val(-w1 * R[c](x), B(x)), porque: `El ángulo termina en el cuadrante ${Q1}. Ahí ${esDe(f, w1)}: manda el signo de la razón original.` },
-            { ec: [`${sg(w1)}${f} ${l}`], vale: x => val(w1 * R[f](x), B(x)), porque: `Con ${K}° se mide desde el eje vertical, y la razón pasa a su cofunción.` }],
+            { ec: [`${sg(w1)}${f} ${l}`], vale: x => val(w1 * R[f](x), B(x)), porque: `Con ${K}° se mide desde el eje y, y la razón pasa a su cofunción.` }],
           queda: { ec: [frac(por(kA, w1, `${c} ${l}`), m('b', por(kB, 1, T2)))], vale: x => val(w1 * R[c](x), B(x)) } },
           { pregunta: `¿A qué es igual ${T2}?`, opciones: [
             { ec: [`${sg(w2)}${c} ${l}`], bien: true, vale: x => val(w1 * R[c](x), w2 * R[c](x)) },
             { ec: [`${sg(-w2)}${c} ${l}`], vale: x => val(w1 * R[c](x), -w2 * R[c](x)), porque: `El ángulo termina en el cuadrante ${Q2}, y ahí ${esDe(c, w2)}.` },
-            { ec: [`${sg(w2)}${f} ${l}`], vale: x => val(w1 * R[c](x), w2 * R[f](x)), porque: `Con ${H}° se mide desde el eje horizontal: la razón se queda.` }],
+            { ec: [`${sg(w2)}${f} ${l}`], vale: x => val(w1 * R[c](x), w2 * R[f](x)), porque: `Con ${H}° se mide desde el eje x: la razón se queda.` }],
           queda: { ec: [frac(por(kA, w1, `${c} ${l}`), por(kB, w2, `${c} ${l}`))], vale: x => val(w1 * R[c](x), w2 * R[c](x)) } }],
         cierre: { texto: `Arriba y abajo quedó ${EL[c]} de ${l}: se simplifica y queda el número con su signo.`, ec: [frac(por(kA, w1, `${c} ${l}`), por(kB, w2, `${c} ${l}`)), ` = ${sg(res)}${k}`] } };
     } };
@@ -150,7 +156,7 @@
     generar(rng) {
       const f = rng.elegir(['sen', 'cos', 'tan']), K = rng.elegir([90, 180, 270]), l = rng.elegir(['φ', 'α', 'θ']), k = rng.entero(1, 4), ag = 25;
       const par = f === 'cos' ? 1 : -1, h = K === 180 ? f : CO[f], w1 = signo(f, K - ag), w = par * w1, q = cuad(K - ag), v = x => k * R[f](x - K * RAD);
-      const dentro = `(${K}° − ${l})`, L = f === 'cos' ? 1 : 0, en = K === 180 ? 'horizontal' : 'vertical';
+      const dentro = `(${K}° − ${l})`, L = f === 'cos' ? 1 : 0, en = K === 180 ? 'x' : 'y';
       return { pide: `${l} es agudo. Reduce la expresión.`, clave: `${f}${K}${l}${k}`, vale: v, valores: () => [[0.31], [0.72], [1.24]],
         expresion: [kk(k), `${f}(${l} − ${K}°)`],
         pasos: [
