@@ -36,9 +36,8 @@
   function rotulos(d) {
     if (d.caso === 'escalera') { const q = d.ps[d.k]; return [[[q.x, q.y, escalon(q) + 0.62], `z${sup(q.k)}: ${f(q.largo)} y ${f(q.giro)}°`, null], [[1.95, 0, 0.05], '0°', null]]; }
     const g = d.caso === 'grua', u = g ? 10 : 1, uni = g ? 'm' : 'km';
-    const l = [[pol(d.r * 0.55, d.th, 0.05), `r = ${f(d.r * u)} ${uni}`, 'c-d'], [pol(1.05, d.th / 2, 0.05), `θ = ${f(d.th)}°`, 'c-o'], [[4.3, 0, 0.05], '0°', null]];
-    if (Math.abs(d.x) > 0.3 && Math.abs(d.y) > 0.3) l.push([[d.x / 2, 0, 0.05], `x = ${f(d.x * u, 1)}`, 'c-i'], [[d.x, d.y / 2, 0.05], `y = ${f(d.y * u, 1)}`, 'c-i']);
-    return l;
+    // x e y no llevan rótulo: sus tramos turquesa se leen en la lectura, y con cuatro rótulos se tapaba la figura.
+    return [[pol(d.r + 0.35, d.th, 0.75), `r = ${f(d.r * u)} ${uni}`, 'c-d'], [pol(1.5, -75, 0.05), `θ = ${f(d.th)}°`, 'c-o'], [[4.3, 0, 0.05], '0°', null]];
   }
   const sup = k => String(k).replace(/\d/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
 
@@ -84,7 +83,7 @@
 
   // ---------- En vivo ----------
   const SPEC = {
-    ambiente: 'mesa', plano: d => dibujar(d), vista: vistaDe, clave: d => d.caso, distancia: d => (d.caso === 'escalera' ? 7.4 : 8.6),
+    ambiente: 'mesa', plano: d => dibujar(d), vista: vistaDe, clave: d => d.caso, distancia: d => (d.caso === 'escalera' ? 6.8 : 7.4),
     construir(T, grupo, d, e, h) {
       const k = K(d), osc = h.oscuro(), V = p => new T.Vector3(...aEsc(d, p)), mat = (c, o) => h.material(c, o), cv = c => h.varCss(`--${c}`, VAR[c]), tinta = h.varCss('--ink', '#2d2340');
       const oscurece = c => (osc ? '#' + new T.Color(c).multiplyScalar(0.42).getHexString() : c);
