@@ -1778,6 +1778,13 @@
       { texto: 'Guarda dos casos con la misma venta de Juliaca que se vean muy distintos.',
         logrado: (val, guardados) => guardados.some(g => g.j === val.j && g.min !== val.min && Math.abs(seVeL(82, g.j, g.min) - seVeL(82, val.j, val.min)) >= 0.5),
         bien: 'Mismos datos, dos imágenes. Lo único que cambió fue dónde empieza el eje.' },
+      // Viene de «El gráfico de la cooperativa» (id «clave»), la mesa que salió de la lista (auditoría del 22 dic 2026):
+      // era el único matiz que esta mesa no pedía. Va al final porque los retos logrados se guardan por número. Con el
+      // eje desde 60 t, Juliaca se ve (j − 60) ÷ 22 veces Puno: más que j ÷ 82 y menos que (j − 80) ÷ 2, para toda venta
+      // de 83 t a 100 t.
+      { texto: 'Deja el eje a medio camino, desde 60 t: que exagere, pero menos.',
+        logrado: val => val.min === 60,
+        bien: 'Desde 60 t la diferencia se agranda, pero menos que desde 80 t.' },
     ],
   };
   const mesaBoletin = Object.assign({ id: 'texto-y-grafico', titulo: 'El boletín de la biblioteca', pieza: 'rv-soporte' }, sinMision(JUEGO_3), {
