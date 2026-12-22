@@ -18,10 +18,12 @@
   // De 0 (sin armar) a 1 (armada): se arma entre 0,3 s y 3,8 s y queda quieta hasta los 6 s.
   const armado = t => (t === undefined ? 1 : Math.max(0, Math.min(1, (t - 0.3) / 3.5)));
   // Hélice de n puntos con radio R·a. Al enrollarse se acorta, porque la distancia entre vecinos no cambia.
+  // Sentido (y sube, z hacia quien mira): la hélice α gira a la derecha (dextrógira); la de la amilosa, a la izquierda.
   function helice(tipo, n, a = 1) {
     const h = HELICE[tipo], sube = h.paso / h.porVuelta, g = 360 / h.porVuelta * G, cuerda = 2 * h.R * Math.sin(g / 2);
     const b2 = sube * sube + cuerda * cuerda, dy = Math.sqrt(b2 - cuerda * cuerda * a * a);
-    return Array.from({ length: n }, (_, i) => [h.R * a * Math.cos(g * i), dy * i, h.R * a * Math.sin(g * i)]);
+    const mano = tipo === 'almidon' ? 1 : -1;
+    return Array.from({ length: n }, (_, i) => [h.R * a * Math.cos(g * i), dy * i, mano * h.R * a * Math.sin(g * i)]);
   }
   // Cadena de carbonos en el plano (x, y), que baja desde el origen. Con el doble cis, las dos vueltas junto a él van al mismo lado.
   function cadena(n, cis) {
@@ -75,8 +77,9 @@
     } else if (caso === 'adn') {
       const giro = suave(a) * 360 / 10.5 * G, hebras = [[], []]; L = n * 0.34; vueltas = n / 10.5 * suave(a); alto = L; ancho = 2;
       for (let i = 0; i < n; i++) {
-        // Las dos hebras no quedan enfrentadas: 150° entre ellas dejan un surco ancho y uno angosto.
-        const y = i * 0.34, P = [0, 150].map(d => [Math.cos(giro * i + d * G), y, Math.sin(giro * i + d * G)]), b = SECUENCIA[i % 20], m = medio(P[0], P[1]);
+        // Las dos hebras no quedan enfrentadas: 150° entre ellas dejan un surco ancho y uno angosto. El ADN B es
+        // dextrógiro: al subir, la hebra gira de +x hacia −z (regla de la mano derecha sobre el eje y).
+        const y = i * 0.34, P = [0, 150].map(d => [Math.cos(giro * i + d * G), y, -Math.sin(giro * i + d * G)]), b = SECUENCIA[i % 20], m = medio(P[0], P[1]);
         P.forEach((q, j) => { hebras[j].push(q); bola(`f${j}_${i}`, q, 0.1, 'hebra'); });
         tubo(P[0], m, 0.07, `base${b}`); tubo(m, P[1], 0.07, `base${PAR[b]}`);
       }
