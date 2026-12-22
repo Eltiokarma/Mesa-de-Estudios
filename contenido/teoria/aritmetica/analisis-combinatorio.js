@@ -732,7 +732,7 @@
         logrado: v => v.caso === 'ronda' && c3(v).giro > 0,
         bien: 'Todos se corrieron, y cada uno conserva a sus dos vecinos: es la misma ronda.',
         pista: 'Mira el resultado 2: todos se corrieron un asiento.' },
-      { texto: 'Con r mayor que 1, guarda una cola y un equipo con los mismos n y r.',
+      { texto: 'Guarda una cola y un equipo con los mismos n y r (r mayor que 1).',
         logrado: (v, gs) => gs.some(a => a.caso === 'cola' && a.r > 1 && gs.some(b => b.caso === 'equipo' && b.n === a.n && b.r === a.r)),
         bien: 'Cada equipo sale r! veces entre las colas, una por cada orden.',
         pista: 'Guarda la cola, cambia solo el lugar a «Equipo» y guarda otra vez.' },
