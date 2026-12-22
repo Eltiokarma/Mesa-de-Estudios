@@ -23,6 +23,8 @@ test('cada vértice que se ve dice cuántas aristas le llegan, y siempre hay alg
   assert.equal(ve('dado'), 7);
   for (const c of M.CASOS) assert.ok(ve(c) < M.cuerpo(c).vertices.length, c);
   assert.match(P.dibujar(esc('dado', 'A', 'sin')), />A: 3</);
+  // Solo A–E llevan letra (son las partidas que se pueden elegir): en el dado, F, G y H muestran el número a secas.
+  assert.doesNotMatch(P.dibujar(esc('dado', 'A', 'sin')), />[F-H]: /); assert.match(P.dibujar(esc('dado', 'A', 'sin')), />3</);
   assert.match(P.dibujar(esc('farol', 'A', 'sin')), />D: 3</);
 });
 test('el alt dice el recorrido con sus números', () => {

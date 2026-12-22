@@ -51,10 +51,18 @@ test('el recorrido es continuo, sale de donde se pide y cada paso va por su aris
     });
   }
 });
-test('la hormiga sale del vértice, va por la mitad de una arista y descansa al final', () => {
+test('la hormiga sale del vértice, va por la mitad de una arista y llega al final con el avance completo', () => {
   const K = M.cuerpo('dado'), r = M.recorrido('dado', 'A', 'sin'), p0 = M.punto('dado', r, 0);
   assert.deepEqual(p0.en, [-1, -1, 1]);
-  // 9 pasos en 0,85 de avance: a 0,85 / 18 va por la mitad de la primera arista.
-  const m = M.punto('dado', r, 0.85 / 18); assert.equal(m.k, 0); assert.ok(Math.abs(m.f - 0.5) < 1e-9);
-  for (const t of [0.85, 0.9, 1]) assert.deepEqual(M.punto('dado', r, t).en, K.vertices[r.pasos[8].a]);
+  // 9 pasos en todo el avance (de 0 a 1): a 1 / 18 va por la mitad de la primera arista y a 17 / 18, por la mitad de la
+  // última (paso 8). Recién con el avance en 1 llega al último vértice: el deslizador no tiene tramo muerto.
+  const m = M.punto('dado', r, 1 / 18); assert.equal(m.k, 0); assert.ok(Math.abs(m.f - 0.5) < 1e-9);
+  const u = M.punto('dado', r, 17 / 18); assert.equal(u.k, 8); assert.ok(Math.abs(u.f - 0.5) < 1e-9);
+  assert.deepEqual(M.punto('dado', r, 1).en, K.vertices[r.pasos[8].a]);
+});
+test('el alt nombra con letra solo los vértices de partida', () => {
+  // Dado: 8 vértices, letras A–E (las de «Empieza en») y tres sin letra, todos con 3 aristas.
+  assert.match(M.escena({ caso: 'dado', desde: 'A', modo: 'sin', avance: 0 }).alt, /A, 3; B, 3; C, 3; D, 3; E, 3; los demás, sin letra: 3, 3, 3\./);
+  // Pirámide: 5 vértices, todos con letra.
+  assert.match(M.escena({ caso: 'piramide', desde: 'A', modo: 'sin', avance: 0 }).alt, /A, 4; B, 3; C, 3; D, 3; E, 3\. La hormiga/);
 });

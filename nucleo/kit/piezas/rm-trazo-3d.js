@@ -7,6 +7,7 @@
  * datos = Trazos3D.escena(...) → { caso, K: cuerpo, r: recorrido, inicio: índice, hormiga, alt }
  * Colores de la unidad (regla 4): vértice con número impar rojo (c-h), par verde (c-d), arista recorrida turquesa (c-i),
  * arista repetida naranja (c-o, y más gruesa). Sin recorrer, gris. El vértice de partida lleva la bola más grande.
+ * El adorno cuelga de un hilo; el farol se para sobre un pie y lleva tapa con asa, para que no se confundan.
  * Los objetos son de prueba, armados con código (data-prueba en el respaldo).
  */
 (function (root, fabrica) {
@@ -25,18 +26,22 @@
     dado: ['#f5f0e6', '#4a4553'], carpa: ['#cfd6e6', '#3f475c'], piramide: ['#ecdcb4', '#5a4d38'], farol: ['#f6dfd6', '#5c4450'], adorno: ['#d5e4ef', '#3d4d5e'],
     pinta: ['#4b4453', '#d9d2e0'], puerta: ['#6d7590', '#1f2433'], hueco: ['#8a7550', '#2b2418'], dibujo: ['#e3bdb0', '#7a5c6a'], destello: ['#b4cde0', '#58708a'],
     arista: ['#8f8896', '#8d8798'], mesa: ['#cdb08a', '#6b5844'], pasto: ['#b3cd98', '#4d6140'], arena: ['#e5d2a3', '#77684a'], hilo: ['#7d7484', '#b8b0c0'],
-    hormiga: ['#4a2f22', '#e0b08c'], lena: ['#8a6a4c', '#a88462'], piedra: ['#cdbb92', '#8c7c5c'], borrador: ['#d8a9b4', '#8f6570'], lapiz: ['#d9c26a', '#a8954c'],
+    hormiga: ['#4a2f22', '#e0b08c'], lena: ['#8a6a4c', '#a88462'], piedra: ['#cdbb92', '#8c7c5c'], borrador: ['#d8a9b4', '#8f6570'], lapiz: ['#d9c26a', '#a8954c'], metal: ['#5d5466', '#a79fb3'],
   };
   const suma = (a, b, k = 1) => a.map((x, i) => x + b[i] * k), resta = (a, b) => suma(a, b, -1), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   const unit = a => { const l = Math.hypot(...a) || 1; return a.map(x => x / l); };
   const cruz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   const alt = d => d.alt;
   const GROSOR = 0.045, colorV = (d, i) => (d.K.grados[i] % 2 ? 'c-h' : 'c-d');
-  const texto = (d, i) => `${d.K.letras[i]}: ${d.K.grados[i]}`;
-  const sinPiso = d => d.K.apoyo === 'hilo';
+  // Solo llevan letra los vértices desde donde se puede empezar (M.DESDE); los demás muestran su número a secas.
+  const texto = (d, i) => (i < M.DESDE.length ? `${d.K.letras[i]}: ` : '') + d.K.grados[i];
+  const sinPiso = d => d.K.apoyo === 'hilo' || d.K.apoyo === 'pie';
   const baja = d => Math.min(...d.K.vertices.map(p => p[1]));
-  // El rótulo va un poco hacia afuera del vértice; sobre el piso, solo hacia el costado.
-  const lugar = (d, i) => { const p = d.K.vertices[i], u = unit([p[0], sinPiso(d) || p[1] > 0 ? p[1] : 0, p[2]]); return suma(p, u, 0.36); };
+  // El rótulo va un poco hacia afuera del vértice; sobre el piso, solo hacia el costado. En el farol, las dos puntas
+  // tienen encima el asa y debajo el pie: su rótulo va al costado.
+  const lugar = (d, i) => { const p = d.K.vertices[i];
+    if (d.K.apoyo === 'pie' && Math.hypot(p[0], p[2]) < 1e-9) return suma(p, [0.42, Math.sign(p[1]) * 0.1, 0.2]);
+    return suma(p, unit([p[0], sinPiso(d) || p[1] > 0 ? p[1] : 0, p[2]]), 0.36); };
   const queCaras = K => K.caras.map(f => ({ f, n: M.normal(K, f) }));
 
   // ---------- Dibujos de cada cara (puntos del dado, puerta, adornos): polígonos planos pegados a la cara ----------
@@ -162,9 +167,17 @@
         if (d.caso === 'piramide') { [[1.65, 0.75, 0.32], [1.95, 0.35, 0.22], [-1.75, -0.6, 0.28]].forEach(([x, z, s]) => pieza(new T.BoxGeometry(s, s * 0.8, s), 'piedra', [x, y0 + s * 0.4, z], [0, x, 0])); }
       } else {
         const alto = Math.max(...K.vertices.map(p => p[1])), hondo = baja(d);
-        pieza(new T.CylinderGeometry(0.018, 0.018, 2.2, 6), 'hilo', [0, alto + 1.2, 0]);
-        if (d.caso === 'farol') { pieza(new T.CylinderGeometry(0.03, 0.11, 0.75, 10), 'dibujo', [0, hondo - 0.45, 0]); }
-        else pieza(new T.CylinderGeometry(0.11, 0.11, 0.14, 12), 'hilo', [0, alto + 0.12, 0]);
+        if (d.caso === 'farol') {
+          // El farol no cuelga: se para sobre un pie con base y arriba lleva una tapa con asa, para que no se confunda con el adorno.
+          pieza(new T.CylinderGeometry(0.05, 0.05, 0.5, 8), 'metal', [0, hondo - 0.25, 0]);
+          pieza(new T.CylinderGeometry(0.5, 0.58, 0.12, 24), 'metal', [0, hondo - 0.56, 0]);
+          pieza(new T.CylinderGeometry(0.05, 0.05, 0.42, 8), 'metal', [0, alto + 0.21, 0]);
+          pieza(new T.ConeGeometry(0.34, 0.2, 16), 'metal', [0, alto + 0.5, 0]);
+          pieza(new T.TorusGeometry(0.2, 0.035, 8, 20), 'metal', [0, alto + 0.8, 0]);
+        } else {
+          pieza(new T.CylinderGeometry(0.018, 0.018, 2.2, 6), 'hilo', [0, alto + 1.2, 0]);
+          pieza(new T.CylinderGeometry(0.11, 0.11, 0.14, 12), 'hilo', [0, alto + 0.12, 0]);
+        }
       }
       grupo.add(piso);
       // Ni la hormiga ni el lugar atenúan los rótulos (la base lo decide con un rayo); el piso solo, y mientras se ve.

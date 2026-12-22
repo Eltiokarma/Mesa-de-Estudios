@@ -11,8 +11,8 @@
  *     modo   'sin'  no pasa dos veces por ninguna arista: el camino más largo que se puede (búsqueda completa)
  *            'con'  pasa por todas y repite las menos posibles: empareja por el camino más corto los vértices que quedan
  *                   sin pareja y arma el recorrido. Puede terminar en cualquier vértice.
- *   punto(id, r, avance) → { en, de, a, k, f, arista, arriba }   dónde va la hormiga; avance de 0 a 1. El último
- *                   tramo del avance (de FIN a 1) la deja quieta al final, para mirar lo recorrido.
+ *   punto(id, r, avance) → { en, de, a, k, f, arista, arriba }   dónde va la hormiga; avance de 0 a 1. El recorrido
+ *                   usa todo el avance (FIN = 1): la pausa al final la pone la animación de la app.
  *   escena({ caso, desde, modo, avance }) → datos de la pieza
  */
 (function (root, fabrica) {
@@ -21,7 +21,7 @@
   else root.Trazos3D = api;
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const FIN = 0.85, R3 = Math.sqrt(3), R2 = Math.SQRT2, RT = 2 / R3, HT = Math.sqrt(4 - 4 / 3);
+  const FIN = 1, R3 = Math.sqrt(3), R2 = Math.SQRT2, RT = 2 / R3, HT = Math.sqrt(4 - 4 / 3);
   const CUERPOS = {
     dado: { nombre: 'dado', apoyo: 'mesa', vista: { giro: -28, inclinacion: 24 },
       vertices: [[-1, -1, 1], [1, -1, 1], [1, -1, -1], [-1, -1, -1], [-1, 1, 1], [1, 1, 1], [1, 1, -1], [-1, 1, -1]],
@@ -32,7 +32,7 @@
     piramide: { nombre: 'pirámide', apoyo: 'arena', vista: { giro: -25, inclinacion: 22 },
       vertices: [[0, R2 / 2, 0], [-1, -R2 / 2, 1], [1, -R2 / 2, 1], [1, -R2 / 2, -1], [-1, -R2 / 2, -1]],
       caras: [[1, 2, 0], [2, 3, 0], [3, 4, 0], [4, 1, 0], [4, 3, 2, 1]] },
-    farol: { nombre: 'farol', apoyo: 'hilo', vista: { giro: 18, inclinacion: 14 },
+    farol: { nombre: 'farol', apoyo: 'pie', vista: { giro: 18, inclinacion: 14 },
       vertices: [[-1, 0, RT / 2], [1, 0, RT / 2], [0, 0, -RT], [0, HT, 0], [0, -HT, 0]],
       caras: [[0, 1, 3], [1, 2, 3], [2, 0, 3], [1, 0, 4], [2, 1, 4], [0, 2, 4]] },
     adorno: { nombre: 'adorno', apoyo: 'hilo', vista: { giro: -25, inclinacion: 16 },
@@ -110,7 +110,7 @@
   }
   function escena(v) {
     const K = cuerpo(v.caso), r = recorrido(v.caso, v.desde, v.modo), h = punto(v.caso, r, v.avance);
-    const alt = `Un ${K.nombre}`.replace(/^Un (carpa|pirámide)/, 'Una $1') + ` de ${K.vertices.length} vértices y ${r.total} aristas. A cada vértice llegan: ${K.letras.map((l, i) => `${l}, ${K.grados[i]}`).join('; ')}. La hormiga sale de ${v.desde}, `
+    const alt = `Un ${K.nombre}`.replace(/^Un (carpa|pirámide)/, 'Una $1') + ` de ${K.vertices.length} vértices y ${r.total} aristas. A cada vértice llegan: ${K.letras.slice(0, DESDE.length).map((l, i) => `${l}, ${K.grados[i]}`).join('; ')}${K.grados.length > DESDE.length ? `; los demás, sin letra: ${K.grados.slice(DESDE.length).join(', ')}` : ''}. La hormiga sale de ${v.desde}, `
       + (v.modo === 'sin' ? `pasa por ${r.usadas} aristas sin repetir y ${r.faltan === 1 ? 'queda 1' : `quedan ${r.faltan}`} sin recorrer.` : `pasa por las ${r.total} aristas y repite ${r.repetidas}.`);
     return { caso: v.caso, K, r, inicio: K.letras.indexOf(v.desde), hormiga: h, alt };
   }
