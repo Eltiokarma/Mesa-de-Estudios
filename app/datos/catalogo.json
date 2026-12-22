@@ -1412,7 +1412,7 @@
        "masa-energia": "Poca masa, muchísima energía",
        "vida-media": "La mitad cada cierto tiempo"
       },
-      "terminos": 59
+      "terminos": 57
      },
      "apertura": "/contenido/aperturas/quimica/materia-y-energia.js"
     },
@@ -1916,7 +1916,7 @@
        "pureza-rendimiento": "Pureza y rendimiento",
        "masa-equivalente": "Equivalente y masa equivalente"
       },
-      "terminos": 48
+      "terminos": 47
      }
     },
     {
@@ -2092,7 +2092,7 @@
        "diluir-y-retirar": "Diluir, retirar y mezclar",
        "estequiometria-solucion": "Reaccionar en solución"
       },
-      "terminos": 61
+      "terminos": 60
      }
     },
     {
@@ -2591,7 +2591,7 @@
        "polimeros-adicion": "No toda unión suelta agua",
        "superficie-nano-corrosion": "Más pedazos, más superficie"
       },
-      "terminos": 50
+      "terminos": 49
      }
     }
    ]
