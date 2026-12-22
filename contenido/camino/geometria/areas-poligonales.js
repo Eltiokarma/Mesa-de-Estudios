@@ -25,13 +25,15 @@
     generar(rng) {
       const { p, q, u, v, S } = rng.elegir(CEVIANAS), arriba = rng.moneda(), L = u + v, g = Math.asin(2 * S / ((p + q) * L)) * 180 / Math.PI;
       const P = { D: O, B: [-p, 0], C: [q, 0], A: G.polar(O, L, rng.moneda() ? g : 180 - g) }; P.E = G.entre(P.A, O, u / L); P.H = [P.A[0], 0];
+      // La altura de A: si su pie cae fuera de BC, se prolonga el lado hasta ella.
+      const altura = [{ seg: ['A', 'H'], punteado: true }, ...(P.H[0] < -p ? [{ seg: ['B', 'H'], punteado: true }] : P.H[0] > q ? [{ seg: ['C', 'H'], punteado: true }] : []), { recto: ['A', 'H', P.H[0] > 0 ? 'B' : 'C'] }];
       const z = arriba ? ['A', 'B', 'E'] : ['B', 'E', 'D'], n = z.join(''), w = arriba ? u : v, [tr, ot] = arriba ? ['AE', 'ED'] : ['ED', 'AE'], abd = S * p / (p + q), x = abd * w / L;
       return { pide: `El área de ABC es ${S}. Halla el área sombreada x.`, clave: `${p}-${q}-${u}-${v}-${S}-${arriba}`,
         figura: { puntos: P, dibujo: [{ poli: z }, { seg: ['A', 'B'] }, { seg: ['A', 'C'] }, { seg: ['B', 'D'], largo: s(p) }, { seg: ['D', 'C'], largo: s(q) }, { seg: ['A', 'E'], largo: s(u) }, { seg: ['E', 'D'], largo: s(v) }, { seg: ['B', 'E'] }] },
         pasos: [
           { pregunta: '¿Qué triángulo comparas primero con ABC?', opciones: [
-            { texto: 'ABD, que tiene su misma altura', bien: true, dibuja: [{ seg: ['A', 'H'], punteado: true }, { poli: ['A', 'B', 'D'] }] },
-            { texto: 'ADC, que tiene su misma altura', dibuja: [{ seg: ['A', 'H'], punteado: true }, { poli: ['A', 'D', 'C'] }], porque: 'Tiene la misma altura que ABC, pero la región sombreada queda fuera de ADC.' },
+            { texto: 'ABD, que tiene su misma altura', bien: true, dibuja: [...altura, { poli: ['A', 'B', 'D'] }] },
+            { texto: 'ADC, que tiene su misma altura', dibuja: [...altura, { poli: ['A', 'D', 'C'] }], porque: 'Tiene la misma altura que ABC, pero la región sombreada queda fuera de ADC.' },
             { texto: `${n}, que es el sombreado`, dibuja: [{ poli: z }], porque: `${n} y ABC no tienen la misma base ni la misma altura. Hace falta un triángulo intermedio.` }],
           queda: { dibuja: [{ poli: ['A', 'B', 'D'] }] } },
           { pregunta: '¿Qué parte de ABC es ABD?', opciones: [
@@ -125,7 +127,7 @@
         { ec: [`AOB · AOB = ${S1} · ${S2}`], bien: true },
         { ec: ['AOB = ', { frac: [`${S1} + ${S2}`, '2'] }], porque: 'La mitad de la suma no guarda la razón: AOB es a BOC como AOD es a COD.' },
         { ec: [`AOB = ${S2} − ${S1}`], porque: 'Restar esas dos áreas no da un pedazo del dibujo: los triángulos no están uno dentro del otro.' }];
-      return { pide: `BC es paralela a AD. ${tipo === 'total' ? 'Halla el área x del trapecio.' : 'Los números son áreas. Halla el área x.'}`, clave: `${S1}-${S2}-${tipo}-${t}`,
+      return { pide: `BC es paralela a AD. Los números son áreas. Halla el área x${tipo === 'total' ? ' del trapecio' : ''}.`, clave: `${S1}-${S2}-${tipo}-${t}`,
         figura: { puntos: P, dibujo: [{ seg: ['A', 'B'] }, { seg: ['B', 'C'] }, { seg: ['C', 'D'] }, { seg: ['D', 'A'] }, { seg: ['A', 'C'] }, { seg: ['B', 'D'] }, { punto: 'O' }, { paralela: ['B', 'C'] }, { paralela: ['A', 'D'] },
           { texto: s(S1), en: 'U' }, { texto: tipo === 'base' ? 'x' : s(S2), en: 'V' }, ...(tipo === 'total' ? [] : [{ texto: tipo === 'costado' ? 'x' : s(L), en: 'W' }])] },
         pasos: [
@@ -176,12 +178,13 @@
         comprobar: () => casi(area(P.P, P.A, P.B) * esc, i) && casi(area(P.P, P.B, P.C) * esc, j) && casi(area(P.P, P.C, P.D) * esc, H - i) && casi(area(P.P, P.D, P.A) * esc, x) };
     } };
 
+  const agudo = (A, B, C) => Math.min(G.angulo(B, A, C), G.angulo(A, B, C), G.angulo(A, C, B));
   const restar = { id: 'quitar-las-esquinas', nombre: 'Quitar lo que sobra',
     senal: 'Un triángulo inclinado está dentro de un rectángulo y no se conoce su altura.',
     regla: ['sombreada = rectángulo − esquinas'],
     generar(rng) {
       let w, h, a, c, S1, S2, S3; do { w = rng.entero(6, 14); h = rng.entero(5, 12); a = rng.entero(2, h - 2); c = rng.entero(2, w - 2); S1 = w * a / 2; S2 = c * (h - a) / 2; S3 = h * (w - c) / 2; }
-      while (a * (h - a) === c * w || S1 % 1 || S2 % 1 || S3 % 1 || w * h - S1 - S2 - S3 < w * h * 0.22);
+      while (a * (h - a) === c * w || S1 % 1 || S2 % 1 || S3 % 1 || w * h - S1 - S2 - S3 < w * h * 0.22 || agudo([0, 0], [w, a], [w - c, h]) < 22); // sin triángulos tan finos que no se vea la región
       const P = { A: O, B: [w, 0], C: [w, h], D: [0, h], M: [w, a], N: [w - c, h] }; P.H = G.pie(O, P.M, P.N); const x = w * h - S1 - S2 - S3;
       return { pide: 'ABCD es un rectángulo. Halla el área sombreada x.', clave: `${w}-${h}-${a}-${c}`,
         figura: { puntos: P, dibujo: [{ poli: ['A', 'M', 'N'] }, { seg: ['A', 'B'], largo: s(w) }, { seg: ['B', 'M'], largo: s(a) }, { seg: ['M', 'C'], largo: s(h - a) }, { seg: ['C', 'N'], largo: s(c) }, { seg: ['N', 'D'], largo: s(w - c) }, { seg: ['D', 'A'] }, { seg: ['A', 'M'] }, { seg: ['M', 'N'] }, { seg: ['A', 'N'] }] },
