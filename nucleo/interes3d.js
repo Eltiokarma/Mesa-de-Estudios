@@ -57,7 +57,12 @@
 
   function escena(v) {
     const q = cuenta(v), { caso, r, n } = q, s = suave(v.t || 0), sep = HUECO * s, cuerpos = [], rotulos = [];
-    const rot = (en, texto, color) => rotulos.push({ en, texto, color });
+    // cara: hacia dónde mira el rótulo. Al girar, solo se ve si ese lado da a la cámara: así no tapa la cara contraria.
+    const rot = (en, texto, color, cara) => rotulos.push({ en, texto, color, cara });
+    // El lado del capital y el grosor, al pie del bloque: por delante y por detrás.
+    const medidas = (x0, g, k) => [[frente(g, k), [0, 0, 1]], [-1.4, [0, 0, -1]]].forEach(([z, cara]) => {
+      rot([x0 + L / 2, 0.6, z], med(L), 'c-o', cara); rot([x0 + L + sep + g / 2, 0.6, z], med(g), 'c-i', cara);
+    });
     const caja = (id, en, tam, mat, mas) => cuerpos.push(Object.assign({ id, en, tam, mat }, mas));
     const MAT = ['capital', 'interes', 'extra', 'extra'];
     const poner = (pre, ps, x0) => ps.forEach(p => caja(pre + p.id, [p.en[0] + x0, p.en[1], p.en[2]], p.tam, MAT[p.lados], { rejilla: true }));
@@ -69,44 +74,40 @@
 
     if (caso === 'prestamo') {
       const g = q.g, z = frente(g, n);
-      tablero(-11, 19, -4, 19);
+      tablero(-11, 17.5, -3, 17.5);
       utiles(caja);
       poner('a', bloque(g, n, true, sep), 0);
-      rot([-0.3, 7, 5], sol(L * L * L), 'c-o');
-      rot([L + sep + g + 0.3, 6, 3], `${n > 1 ? `${n} losas` : '1 losa'} de ${sol(L * L * g)}`);
-      if (n > 1) rot([L + sep + g, n > 2 ? 3 : 8, L + sep + g], `${n > 2 ? '3 barras' : '1 barra'} de ${sol(L * g * g)}`, 'c-f');
-      if (n > 2) rot([L + sep + g, L + sep + g + 0.6, L + sep + g], `1 esquina de ${sol(g * g * g)}`, 'c-f');
-      rot([L / 2, 0, z], med(L), 'c-o'); rot([L + sep + g / 2, 0, z], med(g), 'c-i');
-      vista = { giro: -35, inclinacion: 24 }; escala = 0.2; centro = [5, 6.4, 7];
+      if (n < 3) rot([3, L + 0.6, 3], sol(L * L * L), 'c-o'); else rot([-0.4, 5, -0.4], sol(L * L * L), 'c-o', [-1, 0, -1]);
+      rot([L + sep + g + 0.3, 5, 2], `${n > 1 ? `${n} losas` : '1 losa'} de ${sol(L * L * g)}`, undefined, [1, 0, 0]);
+      if (n > 1) rot([L + sep + g, n > 2 ? 3 : L + 1.4, L + sep + g], `${n > 2 ? '3 barras' : '1 barra'} de ${sol(L * g * g)}`, 'c-f', [1, 0, 1]);
+      if (n > 2) rot([L + sep + g, L + sep + g + 1.4, L + sep + g], `1 esquina de ${sol(g * g * g)}`, 'c-f', [1, 0, 1]);
+      medidas(0, g, n);
+      vista = { giro: -35, inclinacion: 24 }; escala = 0.18; centro = [4.5, 5, 7];
       alt = `Bloque de ${sol(1000)} que crece ${med(g)} cubitos por ${n > 1 ? `${n} lados` : 'un lado'}: en total, ${sol(q.compuesto)}; ${sol(q.extra)} son interés sobre el interés.`;
     } else if (caso === 'contraste' || caso === 'seguido') {
       const dos = caso === 'contraste', X = [-20, 4], g = q.g, gb = dos ? g : q.gn, na = dos ? n : 1;
-      tablero(-22, 21, -3, dos ? 18 : 26);
+      tablero(-22, 21, -3, dos ? 18 : 25);
       base('a', X[0], g, na); base('b', X[1], gb, n);
       poner('a', bloque(g, na, !dos, sep), X[0]); poner('b', bloque(gb, n, true, sep), X[1]);
       const veces = k => (k > 1 ? `${k} veces` : '1 vez');
       rot([X[0] + 5, cima(g, na) + 3, 5], `${dos ? 'Simple' : '1 vez'}: ${sol(q.simple)}`);
       rot([X[1] + 5, cima(gb, n) + 3, 5], `${dos ? 'Compuesto' : veces(n)}: ${sol(q.compuesto)}`);
-      if (n > 1) rot([X[1] + L + sep + gb, 6, L + sep + gb], `${sol(q.extra)} más`, 'c-f');
-      if (dos) {   // las medidas, en los dos bordes: se leen también desde atrás
-        rot([X[0] + L / 2, 0, -1.4], med(L), 'c-o'); rot([X[0] + L + sep + g / 2, 0, -1.4], med(g), 'c-i');
-      } else {
-        rot([X[0] + L / 2, 0, L + 1.2], med(L), 'c-o'); rot([X[0] + L + sep + g / 2, 0, L + 1.2], med(g), 'c-i');
-        rot([X[1] + L + sep + gb / 2, 0, frente(gb, n)], med(gb), 'c-i');
-        calendario(caja, 'a', X[0] + 1, 19, 1); calendario(caja, 'b', X[1] + 1, 19, n);
-      }
-      vista = dos ? { giro: 152, inclinacion: 20 } : { giro: -22, inclinacion: 30 }; escala = 0.125; centro = [-0.5, 6, dos ? 7 : 10];
+      if (n > 1) rot([X[1] + L + sep + gb, L + 0.6, L + sep + gb], `${sol(q.extra)} más`, 'c-f', [1, 0, 1]);
+      medidas(X[0], g, na); if (!dos) medidas(X[1], gb, n);
+      if (!dos) { calendario(caja, 'a', X[0] + 1, 18, 1); calendario(caja, 'b', X[1] + 1, 18, n); }
+      vista = dos ? { giro: 152, inclinacion: 20 } : { giro: -22, inclinacion: 30 }; escala = dos ? 0.135 : 0.13; centro = [-0.5, dos ? 5 : 3.5, dos ? 7 : 10];
       alt = dos ? `Dos bloques con ${n > 1 ? `${n} periodos` : 'un periodo'}: a interés simple, ${sol(q.simple)}; a interés compuesto, ${sol(q.compuesto)}.`
         : `Dos bloques de un año: si la deuda capitaliza una vez, ${sol(q.simple)}; si capitaliza ${veces(n)}, ${sol(q.compuesto)}.`;
     } else {
       const alto = k => k * (1 + 1.6 * s);
-      tablero(-11, 32, -4, 15);
-      for (let k = 0; k < L; k++) { caja(`b${k}`, [-4.6, 0.1, k + 0.5], [6.4, 0.2, 0.86], 'capital'); caja(`c${k}`, [-4.6, 0.14, k + 0.5], [1.1, 0.22, 0.6], 'papel'); }
+      tablero(-10, r + 3, -3, 14);
+      for (let k = 0; k < L; k++) { caja(`b${k}`, [-4.6, 0.1, k + 0.5], [6.4, 0.3, 0.7], 'capital'); caja(`c${k}`, [-4.6, 0.14, k + 0.5], [1.1, 0.3, 0.42], 'papel'); }
       for (let k = 0; k < n; k++) caja(`i${k}`, [r / 2, alto(k) + 0.5, 5], [r, 1, L], 'interes', { rejilla: true });
-      rot([-4.6, 0.4, -1.6], '10 billetes de S/ 100', 'c-o');
-      rot([r / 2, 0, 11.6], med(r), 'c-i'); rot([r + 1, 0.3, 5], med(L), 'c-o');
-      rot([r, alto(n - 1) + 1.6, 0], n > 1 ? `${n} capas de ${sol(q.porPeriodo)}` : `1 capa de ${sol(q.porPeriodo)}`);
-      vista = { giro: -24, inclinacion: 34 }; escala = 0.13; centro = [9, 2, 5];
+      rot([-4.6, 0.4, 11], '10 billetes de S/ 100', 'c-o', [0, 0, 1]); rot([-4.6, 0.4, -1], '10 billetes de S/ 100', 'c-o', [0, 0, -1]);
+      rot([r / 2, 0.6, 11.4], med(r), 'c-i', [0, 0, 1]); rot([r / 2, 0.6, -1.4], med(r), 'c-i', [0, 0, -1]); rot([r + 1.2, 0.3, 5], med(L), 'c-o', [1, 0, 0]);
+      rot([r / 2, alto(n - 1) + 2.4, 0], n > 1 ? `${n} capas de ${sol(q.porPeriodo)}` : `1 capa de ${sol(q.porPeriodo)}`);
+      // La caja va de 6 a 30 cubitos de largo: la vista se acerca o se aleja para que quepa, y la rejilla da la medida.
+      vista = { giro: -24, inclinacion: 34 }; escala = Math.min(0.21, 5.4 / (r + 13)); centro = [(r - 7) / 2, 1.6, 5.5];
       alt = `Caja de ${L} × ${r} × ${n} cubitos: ${sol(q.interes)} de interés simple por ${sol(1000)}.`;
     }
     return Object.assign(q, { datos: { caso, vista, escala, centro, cuerpos, rotulos, alt } });

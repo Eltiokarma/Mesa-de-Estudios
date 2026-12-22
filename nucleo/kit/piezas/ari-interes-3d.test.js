@@ -8,7 +8,7 @@ const cada = f => { for (const caso of M.CASOS) for (const r of [6, 12, 18, 24, 
 test('el respaldo es un SVG sano, con todos sus rótulos, y cabe en 60 mallas', () => cada((v, d) => {
   const s = P.dibujar(d), q = JSON.stringify(v);
   assert.ok(s.startsWith('<svg') && !/NaN|undefined|Infinity/.test(s), q);
-  for (const r of d.rotulos) assert.ok(s.includes(`>${r.texto}<`), `${q}: ${r.texto}`);
+  for (const r of d.rotulos.filter(x => !x.cara || P.girar(x.cara, d.vista.giro, d.vista.inclinacion)[2] > 0.05)) assert.ok(s.includes(`>${r.texto}<`), `${q}: ${r.texto}`);
   for (const c of d.cuerpos) assert.ok(P.VARIABLE[c.mat] || P.OBJ[c.mat], `${c.id} sin color`);
   assert.equal(new Set(d.cuerpos.map(c => c.id)).size, d.cuerpos.length, 'ids repetidos');
   assert.ok(d.cuerpos.length + d.cuerpos.filter(c => c.rejilla).length <= 60, `${q}: ${d.cuerpos.length}`);
