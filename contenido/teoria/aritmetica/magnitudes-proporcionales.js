@@ -2444,11 +2444,11 @@
     ],
     dibujo: val => ({ datos: p3(val).datos, estado: {} }),
     lectura: val => {
-      const r = p3(val), y = I(f2(r.y));
+      const r = p3(val), y = I(f2(r.y)), uno = Math.abs(r.y - 1) < 1e-9;
       if (r.caso === 'tanque') return [O(`${r.x} L/min`), ' × ', y, I(' min'), ' = ', K('600 L')];
-      if (r.caso === 'engranajes') return [O(`${r.x} dientes`), ' × ', y, I(' vueltas'), ' = ', K('48')];
+      if (r.caso === 'engranajes') return [O(`${r.x} dientes`), ' × ', y, I(uno ? ' vuelta' : ' vueltas'), ' = ', K('48')];
       if (r.caso === 'muro') return [O(f0(r.x)), ' × ', { v: 'c-d', t: `${r.h} h` }, ' × ', y, I(' días'), entero(r.y * 100) ? ' = ' : ' ≈ ', K('96')];
-      return [O(`${r.x}²`), ' × ', y, I(' rayos'), ' = ', K('36')];
+      return [O(`${r.x}²`), ' × ', y, I(uno ? ' rayo' : ' rayos'), ' = ', K('36')];
     },
     invitaciones: [
       { texto: 'Llena el tanque en justo 15 minutos.',
@@ -2459,10 +2459,11 @@
         logrado: (val, gs) => val.caso === 'tanque' && gs.some(q => q.caso === 'tanque' && q.n === val.n) && gs.some(q => q.caso === 'tanque' && (q.n === 2 * val.n || val.n === 2 * q.n)),
         bien: 'Con el doble de caños, el tiempo es la mitad: son magnitudes inversamente proporcionales.',
         pista: 'Guarda el tanque con 2 caños, cambia a 4 y guarda otra vez.' },
-      { texto: 'Haz que la rueda dorada dé justo 3 vueltas.',
-        logrado: val => val.caso === 'engranajes' && Math.abs(p3(val).y - 3) < 1e-9,
-        bien: 'Por el contacto pasan 48 dientes: una rueda de 16 da 3 vueltas.',
-        pista: 'Pasan 48 dientes. Busca la rueda cuyos dientes, por 3, dan 48.' },
+      // 6 vueltas y no 3: con n = 2, el valor de partida, la rueda ya da 3 y el reto se cumplía al entrar a la escena.
+      { texto: 'Haz que la rueda dorada dé justo 6 vueltas.',
+        logrado: val => val.caso === 'engranajes' && Math.abs(p3(val).y - 6) < 1e-9,
+        bien: 'Por el contacto pasan 48 dientes: una rueda de 8 da 6 vueltas.',
+        pista: 'Pasan 48 dientes. Busca la rueda cuyos dientes, por 6, dan 48.' },
       { texto: 'Termina el muro en 4 días, sin pasar de 6 horas diarias.',
         logrado: val => val.caso === 'muro' && val.h <= 6 && Math.abs(p3(val).y - 4) < 1e-9,
         bien: 'El bloque cambia de forma, pero siempre tiene 96 cubos: obreros × horas × días.',
