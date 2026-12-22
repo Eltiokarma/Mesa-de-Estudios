@@ -1762,15 +1762,14 @@
   // anillos en las excepciones; sobre el hueco de la tabla, el átomo del elemento marcado con sus capas (tantas como su
   // periodo) y sus electrones de valencia. La marca recorre la tabla sola (z en auto); tocar una casilla la marca. Todo lo
   // calcula nucleo/periodica3d.js (con los datos del motor del átomo, plantillas/atomo-y-tabla/motor.js); la pieza dibuja.
-  // Colores: los de la unidad (Z naranja, periodo turquesa, grupo carmín, valencia violeta) y la propiedad en verde, que
-  // solo sale en esta mesa. Las demás mesas son los juegos de las cuatro ideas con el id de la idea (laboratorioJuegos):
+  // Colores: los de la unidad (Z naranja, periodo turquesa, grupo carmín, valencia violeta), sin verde; la propiedad, que
+  // no es una de esas magnitudes, en tinta (las columnas y las flechas, en tinta suave). Las demás mesas son los juegos de las cuatro ideas con el id de la idea (laboratorioJuegos):
   // la unidad no tenía laboratorio y así no se pierde nada de lo guardado.
   const PT = () => PT0 || (typeof self !== 'undefined' ? self : globalThis).Periodica3D;
-  const D3 = t => ({ v: 'c-d', t: String(t), m: 'propiedad' });
   const zr = v => Math.max(1, Math.min(36, Math.round(v.z)));
   const mesaColumnas = {
     id: 'tabla-en-columnas', titulo: 'La tabla en columnas', pieza: 'quim-tabla-3d',
-    consigna: 'Elige una propiedad y gira la tabla: las flechas verdes dicen hacia dónde crece. Toca una casilla para ver su átomo.',
+    consigna: 'Elige una propiedad y gira la tabla: las flechas del suelo dicen hacia dónde crece. Toca una casilla para ver su átomo.',
     controles: [
       { id: 'p', etiqueta: 'Propiedad', inicio: 'radio', opciones: [
         { valor: 'radio', texto: 'Radio atómico' }, { valor: 'ei', texto: 'Ionización' }, { valor: 'en', texto: 'Electronegatividad' },
@@ -1783,13 +1782,13 @@
     lectura: v => {
       const z = zr(v), L = PT().lugar(z);
       // El grupo va en la figura (su rótulo y su franja carmín): en la lectura, a 360 px, no cabía junto al valor.
-      return [`${L.s} · `, Pe(`periodo ${L.periodo}`), ' · ', D3(PT().texto(v.p, z))];
+      return [`${L.s} · `, Pe(`periodo ${L.periodo}`), ' · ', PT().texto(v.p, z)];
     },
     invitaciones: [
       { texto: 'Con el radio, busca el átomo más grande de la mesa.',
         logrado: v => v.p === 'radio' && zr(v) === PT().extremo('radio', true),
         bien: 'El potasio, abajo a la izquierda: 4 capas, y su electrón de afuera queda lejos.',
-        pista: 'Sigue las flechas verdes: el radio crece hacia la izquierda y hacia abajo.' },
+        pista: 'Sigue las flechas del suelo: el radio crece hacia la izquierda y hacia abajo.' },
       { texto: 'Con la ionización, toca una casilla del periodo 2 con anillo negro.',
         logrado: v => v.p === 'ei' && PT().lugar(zr(v)).periodo === 2 && PT().esExcepcion('ei', zr(v)),
         bien: 'Rompe la tendencia: su electrón de afuera estrena el subnivel p o comparte orbital.',

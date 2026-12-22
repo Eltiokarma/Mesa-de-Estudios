@@ -14,9 +14,11 @@
  *   nucleo, anillos: [{ n, r, electrones, valencia }], electrones: [{ pos, valencia }] }, rotulos: { valor, z, periodo,
  *   grupo, valencia }, alt }
  *
- * Colores (regla 4; los de la unidad): la propiedad (la columna, su valor y las flechas) verde c-d; Z y el núcleo naranja
- * c-o; el periodo y las capas turquesa c-i; el grupo carmín c-h; los electrones de valencia violeta c-f. Lo demás (la
- * peana, las casillas, los electrones de adentro, la escalera y los anillos de excepción) en tonos de la cáscara.
+ * Colores (regla 4; los de la unidad, sin verde): Z y el núcleo naranja c-o; el periodo y las capas turquesa c-i; el
+ * grupo carmín c-h; los electrones de valencia violeta c-f. La propiedad no es una de esas cuatro magnitudes: va en tinta
+ * (su valor escrito en --ink; las columnas y las flechas en tinta suave, MUNDO.dato; la columna marcada, en --ink). Los
+ * anillos de excepción, en tinta plena, se separan de las columnas por su claridad (22 dic: antes la propiedad iba en
+ * verde c-d). Lo demás (la peana, las casillas, los electrones de adentro, la escalera) en tonos de la cáscara.
  *
  * Vida y atmósfera (con los skills de color, motion, diseño y aprendizaje multimedia): atmósfera común (luz de estudio,
  * brillo, entrada, inercia, latido al tocar); una peana de museo con canto oscuro y la tabla como un tablero de fichas;
@@ -41,10 +43,11 @@
   const VISTA = { giro: -6, inclinacion: 56 };
   const reducido = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const A = () => Kit.ambiente3d;
-  // Tonos de la cáscara (docs/diseno.md): nada de esto es color de variable.
+  // Tonos de la cáscara (docs/diseno.md): nada de esto es color de variable. dato: la tinta suave de las columnas y las
+  // flechas, 3:1 o más sobre la peana y sobre cualquier casilla (en oscuro, con algo más de luz propia).
   const MUNDO = {
-    claro: { peana: '#ebdfe7', canto: '#4a3a57', ficha: '#fbf6f1', metal: '#b9aec0', semi: '#d9d0dc', nometal: '#fffdfb', noble: '#e9e3ef', tinta: '#3b2a4a', nube: '#d9cfe3' },
-    oscuro: { peana: '#3a3048', canto: '#1c1526', ficha: '#4a3f5a', metal: '#6f6480', semi: '#5a4f6a', nometal: '#544a63', noble: '#463d55', tinta: '#e9e1f2', nube: '#6b5f80' },
+    claro: { peana: '#ebdfe7', canto: '#4a3a57', ficha: '#fbf6f1', metal: '#b9aec0', semi: '#d9d0dc', nometal: '#fffdfb', noble: '#e9e3ef', tinta: '#3b2a4a', dato: '#5f5170', nube: '#d9cfe3' },
+    oscuro: { peana: '#3a3048', canto: '#1c1526', ficha: '#4a3f5a', metal: '#6f6480', semi: '#5a4f6a', nometal: '#544a63', noble: '#463d55', tinta: '#e9e1f2', dato: '#cbc0d8', nube: '#6b5f80' },
   };
 
   // ---------- Respaldo plano: la tabla vista desde arriba, con una barra por casilla ----------
@@ -58,7 +61,7 @@
     for (const c of d.celdas) {
       const X = px(c.x), Y = pz(c.z), alto = c.alto / max * (C * 2.2);
       s += `<rect x="${k(X + 1)}" y="${k(Y + 1)}" width="${C - 2}" height="${C - 2}" rx="2" fill="var(--card,#fffaf6)" stroke="currentColor" stroke-opacity="${c.Z === d.sel ? 0.9 : 0.25}" stroke-width="${c.Z === d.sel ? 2 : 1}"/>`;
-      if (!c.sinValor) s += `<rect x="${k(X + C * 0.3)}" y="${k(Y + C * 0.5 - alto)}" width="${k(C * 0.4)}" height="${k(alto)}" fill="var(--c-d,#3d6b0c)" fill-opacity="${c.Z === d.sel ? 1 : 0.7}"/>`;
+      if (!c.sinValor) s += `<rect x="${k(X + C * 0.3)}" y="${k(Y + C * 0.5 - alto)}" width="${k(C * 0.4)}" height="${k(alto)}" class="kit-dato" fill="currentColor" fill-opacity="${c.Z === d.sel ? 1 : 0.75}"/>`;
       if (c.excepcion) s += `<circle cx="${k(X + C / 2)}" cy="${k(Y + C * 0.78)}" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/>`;
       s += `<text x="${k(X + C / 2)}" y="${k(Y + C - 3)}" font-size="7" text-anchor="middle" fill="currentColor">${c.s}</text>`;
     }
@@ -67,7 +70,7 @@
     for (const r of a.anillos) at += `<circle cx="${k(cx)}" cy="${cy}" r="${k(r.r * esc)}" fill="none" stroke="var(--c-i,#07746e)" stroke-width="1.4"/>`;
     for (const e of a.electrones) at += `<circle cx="${k(cx + (e.pos[0] - a.centro[0]) * esc)}" cy="${k(cy - (e.pos[1] - a.centro[1]) * esc)}" r="${e.valencia ? 3.2 : 2.4}" fill="${e.valencia ? 'var(--c-f,#6b3dbd)' : 'currentColor'}"/>`;
     const R = d.rotulos;
-    const txt = `<text x="8" y="16" font-size="13" font-weight="700" fill="var(--c-d,#3d6b0c)">${R.valor.texto}</text><text x="8" y="34" font-size="12" fill="var(--c-i,#07746e)">${R.periodo.texto}</text><text x="8" y="50" font-size="12" fill="var(--c-h,#c02a5c)">${R.grupo.texto}</text><text x="${k(cx)}" y="${cy + 58}" font-size="12" text-anchor="middle" fill="var(--c-o,#a95300)">${R.z.texto}</text>`;
+    const txt = `<text x="8" y="16" font-size="13" font-weight="700" fill="currentColor">${R.valor.texto}</text><text x="8" y="34" font-size="12" fill="var(--c-i,#07746e)">${R.periodo.texto}</text><text x="8" y="50" font-size="12" fill="var(--c-h,#c02a5c)">${R.grupo.texto}</text><text x="${k(cx)}" y="${cy + 58}" font-size="12" text-anchor="middle" fill="var(--c-o,#a95300)">${R.z.texto}</text>`;
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${alt(d).replace(/"/g, '&quot;')} Vista plana, desde arriba." class="kit-svg" font-family="inherit">${s}${at}${txt}</svg>`;
   }
 
@@ -86,8 +89,8 @@
       u.ida = A().transicion(de, meta, A().DUR.medio, 'trasladar', p => { u.pin.position.set(p.x, p.y, p.z); h.pedir(); });
     }
     u.halo.position.set(c.x, 0.135, c.z);
-    // Las columnas: la marcada, más clara (sin cambiar su color de variable: se aclara hacia el blanco un 22 %).
-    for (const x of d.celdas) u.columnas.setColorAt(x.Z - 1, x.Z === d.sel ? u.verdeVivo : u.verde);
+    // Las columnas: la marcada, en tinta plena; las demás, en tinta suave.
+    for (const x of d.celdas) u.columnas.setColorAt(x.Z - 1, x.Z === d.sel ? u.datoVivo : u.dato);
     u.columnas.instanceColor.needsUpdate = true;
     // Franjas del periodo (fila) y del grupo (columna).
     const fp = d.franjas.periodo, fg = d.franjas.grupo;
@@ -153,7 +156,7 @@
     },
     construir(T, grupo, d, e, h) {
       const osc = h.oscuro(), M = MUNDO[osc ? 'oscuro' : 'claro'];
-      const verde = h.varCss('--c-d', '#3d6b0c'), naranja = h.varCss('--c-o', '#a95300'), turquesa = h.varCss('--c-i', '#07746e'),
+      const naranja = h.varCss('--c-o', '#a95300'), turquesa = h.varCss('--c-i', '#07746e'),
         carmin = h.varCss('--c-h', '#c02a5c'), violeta = h.varCss('--c-f', '#6b3dbd');
       const piv = new T.Group(); grupo.add(piv);
       piv.position.y = -2.6;                          // la tabla abajo y el átomo arriba: el centro del cuadro, entre los dos
@@ -179,8 +182,8 @@
       const caja = new T.BoxGeometry(S * 0.56, 1, S * 0.56), pos = caja.attributes.position, vc = [];
       for (let i = 0; i < pos.count; i++) { const k = pos.getY(i) > 0 ? 1 : 0.62; vc.push(k, k, k); }
       caja.setAttribute('color', new T.Float32BufferAttribute(vc, 3));
-      const columnas = new T.InstancedMesh(caja, h.material('#ffffff', { vertexColors: true, shininess: 40, emissive: new T.Color(verde).multiplyScalar(osc ? 0.3 : 0.38) }), n);
-      u.verde = new T.Color(verde); u.verdeVivo = u.verde.clone().lerp(new T.Color('#ffffff'), osc ? 0.28 : 0.22);
+      const columnas = new T.InstancedMesh(caja, h.material('#ffffff', { vertexColors: true, shininess: 40, emissive: new T.Color(M.dato).multiplyScalar(osc ? 0.56 : 0.38) }), n);
+      u.dato = new T.Color(M.dato); u.datoVivo = new T.Color(h.varCss('--ink', M.tinta));
       const crecer = f => {
         d.celdas.forEach((c, i) => {
           const g = Math.max(0, Math.min(1, (f * (1 + 17 * 0.04) - (c.x / S + 8.5) * 0.04)));
@@ -191,7 +194,7 @@
         });
         columnas.instanceMatrix.needsUpdate = true; columnas.computeBoundingSphere();
       };
-      d.celdas.forEach((c, i) => columnas.setColorAt(i, u.verde));
+      d.celdas.forEach((c, i) => columnas.setColorAt(i, u.dato));
       columnas.userData = { que: 'casilla', toque: 'casilla' };
       piv.add(columnas); u.columnas = columnas;
       if (h.ahorro || reducido() || !A()) crecer(1);
@@ -231,8 +234,8 @@
           piv.add(sinTocar(m));
         }
       }
-      // Flechas de la tendencia, en el suelo, en el color de la propiedad.
-      for (const f of d.flechas) piv.add(sinTocar(h.flecha(new T.Vector3(...f.de), new T.Vector3(...f.a), 0.07, verde)));
+      // Flechas de la tendencia, en el suelo, en el tono de las columnas.
+      for (const f of d.flechas) piv.add(sinTocar(h.flecha(new T.Vector3(...f.de), new T.Vector3(...f.a), 0.07, M.dato)));
       // Franjas: la fila del periodo (turquesa) y la columna del grupo (carmín), translúcidas sobre las fichas.
       const franja = (c, w, dz) => { const m = new T.Mesh(new T.BoxGeometry(w, 0.02, dz), h.material(c, { transparent: true, opacity: 0.45, depthWrite: false })); return sinTocar(m); };
       u.fPer = franja(turquesa, 1, SZ * 0.98); u.fGru = franja(carmin, S * 0.98, 1);
@@ -259,7 +262,7 @@
       at.add(u.eIn, u.eVal);
       // Rótulos (texto real, del color de su variable).
       const V = p => new T.Vector3(...p), R = d.rotulos;
-      u.rot.valor = h.etiqueta(V(R.valor.pos), R.valor.texto, { color: 'c-d' });
+      u.rot.valor = h.etiqueta(V(R.valor.pos), R.valor.texto, {});
       u.rot.z = h.etiqueta(V(R.z.pos), R.z.texto, { color: 'c-o' });
       u.rot.periodo = h.etiqueta(V(R.periodo.pos), R.periodo.texto, { color: 'c-i' });
       u.rot.grupo = h.etiqueta(V(R.grupo.pos), R.grupo.texto, { color: 'c-h' });

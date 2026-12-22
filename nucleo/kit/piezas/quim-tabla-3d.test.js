@@ -30,9 +30,10 @@ test('el respaldo plano: 36 casillas, una barra por cada valor, el marcado y los
 
 test('la barra de cada casilla es proporcional a la columna del motor', () => {
   const e = P.escena({ p: 'radio', z: 1 }), s = Q.dibujar(e.datos);
-  const alturas = [...s.matchAll(/fill="var\(--c-d,#3d6b0c\)" fill-opacity="[^"]+"/g)].length;
+  const alturas = [...s.matchAll(/class="kit-dato"/g)].length;
   assert.equal(alturas, 36);
-  const h = [...s.matchAll(/width="7\.2" height="([\d.]+)" fill="var\(--c-d/g)].map(m => +m[1]);
+  assert.doesNotMatch(s, /--c-d/, 'la unidad va sin verde: la propiedad, en tinta');
+  const h = [...s.matchAll(/width="7\.2" height="([\d.]+)" class="kit-dato"/g)].map(m => +m[1]);
   // El potasio (243 pm) es la más alta; el helio (31 pm), la más baja.
   assert.equal(Math.max(...h), h[18]); assert.equal(Math.min(...h), h[1]);
   assert.ok(Math.abs(h[10] / h[18] - 190 / 243) < 0.01, 'sodio / potasio');
