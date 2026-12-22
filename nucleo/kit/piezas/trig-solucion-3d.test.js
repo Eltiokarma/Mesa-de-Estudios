@@ -34,6 +34,12 @@ test('acomodar: dos rótulos en el mismo sitio se separan y quedan dentro del cu
   assert.deepEqual(a, [22, 10]);
   assert.ok(Math.abs(a[0] - b[0]) >= 40 || Math.abs(a[1] - b[1]) >= 16);
 });
+test('la rayita de un rótulo sale de su borde y llega a su corte', () => {
+  // Rótulo de 40 × 16 en (0, 0) y corte en (0, 30): sale a 8 del centro y mide 22, hacia abajo (90°).
+  const g = P.guia(0, 0, 40, 16, [0, 30]);
+  assert.ok(Math.abs(g.desde - 8) < 1e-9 && Math.abs(g.largo - 22) < 1e-9 && Math.abs(g.giro - Math.PI / 2) < 1e-9);
+  assert.equal(P.guia(0, 0, 40, 16, [10, 3]).largo, 0);
+});
 test('el plano dibujado contiene los cortes, y u se mide desde el eje', () => {
   for (const caso of S.CASOS) for (const u of S.US) {
     const d = datos(caso, u, 720, 'libre'), p = P.plano3(d);

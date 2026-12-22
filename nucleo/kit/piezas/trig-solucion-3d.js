@@ -22,10 +22,11 @@
   const PI = Math.PI, rad = g => g * PI / 180;
   const VAR = { 'c-h': '#c02a5c', 'c-o': '#a95300', 'c-i': '#07746e' };
   const OBJ = {
-    acero: '#a3adb6', aceroOsc: '#5a4f56', vidrio: '#dcebf2', agua: '#58a4dc', madera: '#cfa873', maderaOsc: '#6b5646', pasto: '#a9c48a', arbol: '#7ea86a',
-    tobogan: '#ecc94b', poste: '#6d666c', piedra: '#cfc8be', piso: '#e4d8c8', luz: '#fff2c4', hilo: '#f3ead6', piel: '#c99a78', pelo: '#2b2422', polo: '#5f8fc4', pantalon: '#3b4a63',
+    acero: '#a3adb6', aceroOsc: '#5a4f56', vidrio: '#dcebf2', agua: '#58a4dc', madera: '#cfa873', maderaOsc: '#5e4638', pasto: '#a9c48a', arbol: '#7ea86a',
+    tobogan: '#ecc94b', poste: '#5a4d58', piedra: '#cfc8be', piso: '#e4d8c8', luz: '#fff2c4', hilo: '#f3ead6', piel: '#c99a78', pelo: '#2b2422', polo: '#5f8fc4', pantalon: '#3b4a63',
     fuera: '#8f8a92',
   };
+  const NOCHE = { aceroOsc: '#b3adb8', poste: '#aaa3ae', maderaOsc: '#b59a86' };
   const colorU = d => (d.fn === 'cos' ? 'c-i' : 'c-o');
   const alt = d => d.alt || 'Una espiral cortada por un plano: cada corte es una solución.';
   const TOPE = 1.75, LARGO = 2.15;                         // dónde va la medida de u en los ejes parados; medio largo del plano
@@ -40,7 +41,7 @@
     // De costado, la pared se ve de canto; la lámina de la escalera, de frente (de canto quedaría escondida tras el poste).
     return { eje: { giro: 0, inclinacion: 90 }, lado: { giro: d.fn === 'tan' ? -alfa(d) : 0, inclinacion: 3 }, libre: { giro: -28, inclinacion: 24 } }[d.mira];
   }
-  const distancia = d => (d.eje === 'x' ? { eje: 9, lado: 8.4, libre: 9 } : { eje: 9.6, lado: 8.6, libre: 9 })[d.mira];
+  const distancia = d => (d.eje === 'x' ? { eje: 9, lado: 8.6, libre: 9.8 } : { eje: 9.6, lado: 8.6, libre: 9.8 })[d.mira];
 
   // Las cuatro esquinas del plano y la medida de u (de, a), en la escena.
   function plano3(d) {
@@ -79,6 +80,22 @@
     return puestos.map(q => [q.x, q.y]);
   }
 
+  // La rayita que une un rótulo con su corte, desde el borde del rótulo: así se sabe de quién es aunque se haya corrido.
+  function guia(x, y, w, h, p) {
+    const dx = p[0] - x, dy = p[1] - y, L = Math.hypot(dx, dy); if (!L) return { desde: 0, largo: 0, giro: 0 };
+    const desde = Math.min(dx ? (w / 2) * L / Math.abs(dx) : Infinity, dy ? (h / 2) * L / Math.abs(dy) : Infinity);
+    return { desde, largo: Math.max(0, L - desde), giro: Math.atan2(dy, dx) };
+  }
+  function guiar(q, caja, x, y, p) {
+    if (!q.raya) {                                         // va debajo de todos los rótulos, para no tachar ninguno
+      q.raya = document.createElement('i');
+      q.raya.style.cssText = 'position:absolute;left:0;top:0;height:1.5px;background:var(--c-h);transform-origin:0 0;pointer-events:none';
+      q.el.parentNode.insertBefore(q.raya, q.el.parentNode.firstChild);
+    }
+    const g = guia(x, y, caja.w, caja.h, p);
+    q.raya.style.width = `${g.largo.toFixed(1)}px`; q.raya.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${g.giro.toFixed(3)}rad) translateX(${g.desde.toFixed(1)}px)`;
+  }
+
   // ---------- Respaldo plano: el plano, la espiral, su tramo y los cortes ----------
   const n1 = x => Math.round(x * 10) / 10, pts = l => l.map(p => `${n1(p[0])},${n1(p[1])}`).join(' ');
   const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -95,8 +112,12 @@
     o.push(linea(p.mide.map(p2), `stroke="${cU}" stroke-width="3"`));
     const puntos = d.cortes.map(c => p2(S().punto(d.caso, c.x)));
     d.cortes.forEach((c, i) => o.push(`<circle class="${c.dentro ? 'kit-corte' : 'kit-fuera'}" cx="${n1(puntos[i][0])}" cy="${n1(puntos[i][1])}" r="${c.dentro ? 5 : 3.5}" fill="${c.dentro ? cH : OBJ.fuera}"/>`));
-    const rs = rotulos(d).filter(r => !r.oculto), cajas = rs.map(r => { const q = p2(r.en); return { x: q[0], y: q[1], w: r.texto.length * 7 + 2, h: 14 }; });
-    acomodar(cajas, puntos, W, H).forEach(([x, y], i) => o.push(`<text x="${n1(x)}" y="${n1(y + 4)}" text-anchor="middle" font-size="12" font-weight="700" fill="${rs[i].color ? `var(--${rs[i].color}, ${VAR[rs[i].color]})` : 'currentColor'}">${esc(rs[i].texto)}</text>`));
+    const rs = rotulos(d).filter(r => !r.oculto), corte = r => d.cortes.findIndex(c => `x${c.x}` === r.id), cajas = rs.map(r => { const q = p2(r.en); return { x: q[0], y: q[1], w: r.texto.length * 7 + 2, h: 14 }; });
+    acomodar(cajas, puntos, W, H).forEach(([x, y], i) => {
+      const k = corte(rs[i]), g = k < 0 ? null : guia(x, y, cajas[i].w, cajas[i].h, puntos[k]), en = L => [x + L * Math.cos(g.giro), y + L * Math.sin(g.giro)];
+      if (g && g.largo > 6) o.push(linea([en(g.desde), en(g.desde + g.largo)], `stroke="${cH}" stroke-width="1"`));
+      o.push(`<text x="${n1(x)}" y="${n1(y + 4)}" text-anchor="middle" font-size="12" font-weight="700" fill="${rs[i].color ? `var(--${rs[i].color}, ${VAR[rs[i].color]})` : 'currentColor'}">${esc(rs[i].texto)}</text>`);
+    });
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(alt(d))} Vista plana." class="kit-svg" font-family="inherit">${o.join('')}</svg>`;
   }
   const forma = d => JSON.stringify([d.caso, d.uTxt, d.mira]);
@@ -109,6 +130,8 @@
     clave: d => JSON.stringify([d.caso, d.mira, d.fn === 'tan' && d.mira === 'lado' ? d.uTxt : '']),
     distancia,
     construir(T, grupo, d, e, h) {
+      // En tema oscuro, los postes y las maderas oscuras se aclaran para no perderse en el fondo.
+      const OB = h.oscuro() ? Object.assign({}, OBJ, NOCHE) : OBJ;
       const seg = h.SEG, tinta = h.varCss('--ink', '#2d2340'), CH = h.varCss('--c-h', VAR['c-h']), cu = colorU(d), CU = h.varCss(`--${cu}`, VAR[cu]);
       const V = p => new T.Vector3(...p), P = (x, r) => S().punto(d.caso, x, r), total = S().HASTA;
       const pon = (geo, col, pos, donde, o) => { const m = new T.Mesh(geo, h.material(col, o)); if (pos) m.position.set(...pos); (donde || grupo).add(m); return m; };
@@ -128,49 +151,49 @@
 
       if (d.caso === 'resorte') {
         // Una pecera sobre una mesa: el agua llega hasta la altura u. Una varilla sostiene el resorte por sus dos puntas.
-        caja([5.3, 0.14, 3.7], OBJ.madera, [0, -1.6, 0]);
+        caja([5.3, 0.14, 3.7], OB.madera, [0, -1.6, 0]);
         const alto = 3.45, base = -1.5;
-        vidrio(new T.BoxGeometry(2 * LARGO, alto, 3), OBJ.vidrio, 0.12, [0, base + alto / 2, 0], 1);
+        vidrio(new T.BoxGeometry(2 * LARGO, alto, 3), OB.vidrio, 0.12, [0, base + alto / 2, 0], 1);
         const l = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(2 * LARGO, alto, 3)), new T.LineBasicMaterial({ color: new T.Color(tinta), transparent: true, opacity: 0.55 })); l.position.y = base + alto / 2; grupo.add(l);
-        const w = d.u - base; vidrio(new T.BoxGeometry(2 * LARGO - 0.02, w, 2.98), OBJ.agua, 0.26, [0, base + w / 2, 0], 3);
-        nada(espiral(0.05, OBJ.acero)); nada(barra([-LARGO, 0, 0], [LARGO, 0, 0], 0.022, OBJ.aceroOsc));
-        for (const x of [0, total]) nada(barra([S().avance(d.caso, x), 0, 0], P(x), 0.03, OBJ.aceroOsc));
+        const w = d.u - base; vidrio(new T.BoxGeometry(2 * LARGO - 0.02, w, 2.98), OB.agua, 0.26, [0, base + w / 2, 0], 3);
+        nada(espiral(0.05, OB.acero)); nada(barra([-LARGO, 0, 0], [LARGO, 0, 0], 0.022, OB.aceroOsc));
+        for (const x of [0, total]) nada(barra([S().avance(d.caso, x), 0, 0], P(x), 0.03, OB.aceroOsc));
         // Lo que lo recorre: una cuenta blanca ensartada en el alambre.
         bola(0.095, '#ffffff', [0, 0, 0], viajero);
       } else if (d.caso === 'carrete') {
         // Carrete transparente sobre dos parantes; la polea grande de la manivela mueve la chica del carrete con una faja.
-        caja([5.3, 0.14, 3.9], OBJ.madera, [0, -1.6, 0]);
-        const tubo = vidrio(new T.CylinderGeometry(0.94, 0.94, 3.6, 32, 1, true), OBJ.vidrio, 0.3, [0, 0, 0], 1); tubo.rotation.z = PI / 2;
-        for (const s of [-1, 1]) { const a = pon(new T.TorusGeometry(1.14, 0.06, 8, 40), OBJ.maderaOsc, [s * 1.84, 0, 0]); a.rotation.y = PI / 2; nada(a); nada(caja([0.09, 1.6, 0.16], OBJ.maderaOsc, [s * 2, -0.78, 0])); }
-        nada(barra([-LARGO, 0, 0], [2.3, 0, 0], 0.03, OBJ.aceroOsc)); nada(espiral(0.05, OBJ.hilo));
-        const xe = 2.3, cz = 0.75, cy = -0.85, chica = cil(0.27, 0.27, 0.12, OBJ.maderaOsc, [xe, 0, 0]); chica.rotation.z = PI / 2;
+        caja([5.3, 0.14, 3.9], OB.madera, [0, -1.6, 0]);
+        const tubo = vidrio(new T.CylinderGeometry(0.94, 0.94, 3.6, 32, 1, true), OB.vidrio, 0.3, [0, 0, 0], 1); tubo.rotation.z = PI / 2;
+        for (const s of [-1, 1]) { const a = pon(new T.TorusGeometry(1.14, 0.06, 8, 40), OB.maderaOsc, [s * 1.84, 0, 0]); a.rotation.y = PI / 2; nada(a); nada(caja([0.09, 1.6, 0.16], OB.maderaOsc, [s * 2, -0.78, 0])); }
+        nada(barra([-LARGO, 0, 0], [2.3, 0, 0], 0.03, OB.aceroOsc)); nada(espiral(0.05, OB.hilo));
+        const xe = 2.3, cz = 0.75, cy = -0.85, chica = cil(0.27, 0.27, 0.12, OB.maderaOsc, [xe, 0, 0]); chica.rotation.z = PI / 2;
         manivela = new T.Group(); manivela.position.set(xe, cy, cz); grupo.add(manivela);
-        const gr = cil(0.54, 0.54, 0.12, OBJ.maderaOsc, null, manivela); gr.rotation.z = PI / 2;
-        barra([0.1, 0, 0], [0.1, 0, 0.46], 0.045, OBJ.acero, manivela); barra([0.1, 0, 0.46], [0.42, 0, 0.46], 0.06, OBJ.tobogan, manivela);
+        const gr = cil(0.54, 0.54, 0.12, OB.maderaOsc, null, manivela); gr.rotation.z = PI / 2;
+        barra([0.1, 0, 0], [0.1, 0, 0.46], 0.045, OB.acero, manivela); barra([0.1, 0, 0.46], [0.42, 0, 0.46], 0.06, OB.tobogan, manivela);
         // La faja: las dos tangentes exteriores a las poleas de radios 0,27 y 0,54.
         const D = Math.hypot(cy, cz), a0 = Math.atan2(cy, cz), g0 = Math.acos((0.27 - 0.54) / D);
-        for (const s of [-1, 1]) { const w = a0 + s * g0; barra([xe, 0.28 * Math.sin(w), 0.28 * Math.cos(w)], [xe, cy + 0.55 * Math.sin(w), cz + 0.55 * Math.cos(w)], 0.022, OBJ.aceroOsc); }
+        for (const s of [-1, 1]) { const w = a0 + s * g0; barra([xe, 0.28 * Math.sin(w), 0.28 * Math.cos(w)], [xe, cy + 0.55 * Math.sin(w), cz + 0.55 * Math.cos(w)], 0.022, OB.aceroOsc); }
         // El aparato que proyecta la lámina de luz, a la altura u.
-        cil(0.03, 0.03, 3.5, OBJ.aceroOsc, [-0.4, 0.2, -1.75], grupo, 8); caja([0.34, 0.2, 0.26], OBJ.poste, [-0.4, d.u, -1.72]);
+        cil(0.03, 0.03, 3.5, OB.aceroOsc, [-0.4, 0.2, -1.75], grupo, 8); caja([0.34, 0.2, 0.26], OB.poste, [-0.4, d.u, -1.72]);
         // La guía que pone el hilo.
-        const g = pon(new T.TorusGeometry(0.12, 0.035, 8, 18), OBJ.aceroOsc, null, viajero); g.rotation.y = PI / 2;
+        const g = pon(new T.TorusGeometry(0.12, 0.035, 8, 18), OB.aceroOsc, null, viajero); g.rotation.y = PI / 2;
       } else {
-        const suelo = -1.5, col = d.caso === 'tobogan' ? OBJ.pasto : OBJ.piso;
+        const suelo = -1.5, col = d.caso === 'tobogan' ? OB.pasto : OB.piso;
         cil(2.5, 2.5, 0.1, col, [0, suelo - 0.05, 0], grupo, 48);
-        cil(0.075, 0.075, TOPE - suelo, d.caso === 'tobogan' ? OBJ.poste : OBJ.aceroOsc, [0, (TOPE + suelo) / 2, 0]);
+        cil(0.075, 0.075, TOPE - suelo, d.caso === 'tobogan' ? OB.poste : OB.aceroOsc, [0, (TOPE + suelo) / 2, 0]);
         if (d.caso === 'tobogan') {
           // La canaleta: una tira curva de 0,3 a cada lado de la espiral. Unos tubos la cuelgan del poste.
           const N = 96, perfil = [[-0.26, 0.09], [-0.22, -0.02], [-0.1, -0.07], [0.1, -0.07], [0.22, -0.02], [0.26, 0.09]], pos = [], idx = [];
           for (let i = 0; i <= N; i++) { const x = total * i / N; for (const [dr, dy] of perfil) { const q = P(x, 1 + dr); pos.push(q[0], q[1] + dy, q[2]); } }
           for (let i = 0; i < N; i++) for (let j = 0; j < 5; j++) { const a = i * 6 + j; idx.push(a, a + 6, a + 1, a + 1, a + 6, a + 7); }
           const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
-          pon(g, OBJ.tobogan, null, grupo, { side: T.DoubleSide });
-          for (let x = 90; x < total; x += 180) { const q = P(x, 0.8); barra([0, q[1] - 0.1, 0], [q[0], q[1] - 0.06, q[2]], 0.03, OBJ.poste); }
+          pon(g, OB.tobogan, null, grupo, { side: T.DoubleSide });
+          for (let x = 90; x < total; x += 180) { const q = P(x, 0.8); barra([0, q[1] - 0.1, 0], [q[0], q[1] - 0.06, q[2]], 0.03, OB.poste); }
           // Arbolitos del parque, al borde.
-          for (const [a, r, s] of [[205, 2.15, 1], [160, 2.2, 0.75], [-70, 2.2, 0.6]]) { const q = [r * Math.cos(rad(a)), suelo, -r * Math.sin(rad(a))]; cil(0.05 * s, 0.06 * s, 0.4 * s, OBJ.maderaOsc, [q[0], suelo + 0.2 * s, q[2]], grupo, 8); pon(new T.ConeGeometry(0.32 * s, 0.85 * s, 12), OBJ.arbol, [q[0], suelo + 0.75 * s, q[2]]); }
+          for (const [a, r, s] of [[205, 2.15, 1], [160, 2.2, 0.75], [-70, 2.2, 0.6]]) { const q = [r * Math.cos(rad(a)), suelo, -r * Math.sin(rad(a))]; cil(0.05 * s, 0.06 * s, 0.4 * s, OB.maderaOsc, [q[0], suelo + 0.2 * s, q[2]], grupo, 8); pon(new T.ConeGeometry(0.32 * s, 0.85 * s, 12), OB.arbol, [q[0], suelo + 0.75 * s, q[2]]); }
           // Una niña que baja sentada, mirando hacia donde baja.
-          const y = 0.0; caja([0.17, 0.09, 0.36], OBJ.pantalon, [0, y, 0.1], viajero); cil(0.085, 0.1, 0.26, OBJ.polo, [0, y + 0.16, -0.02], viajero, 12);
-          bola(0.09, OBJ.piel, [0, y + 0.37, 0], viajero); bola(0.094, OBJ.pelo, [0, y + 0.395, -0.025], viajero);
+          const y = 0.0; caja([0.17, 0.09, 0.36], OB.pantalon, [0, y, 0.1], viajero); cil(0.085, 0.1, 0.26, OB.polo, [0, y + 0.16, -0.02], viajero, 12);
+          bola(0.09, OB.piel, [0, y + 0.37, 0], viajero); bola(0.094, OB.pelo, [0, y + 0.395, -0.025], viajero);
         } else {
           // Peldaños de 30° en una sola malla y barrotes hasta el pasamanos, que es la espiral.
           const v = [], baja = 0.42, dy = S().CASO.escalera.paso / 12;
@@ -180,14 +203,14 @@
             for (let j = 1; j < 4; j++) { v.push(A[0], A[j], A[j + 1]); v.push(B[0], B[j + 1], B[j]); }
             for (let j = 0; j < 5; j++) { const k = (j + 1) % 5; v.push(A[j], B[j], B[k], A[j], B[k], A[k]); }
           }
-          const g = new T.BufferGeometry().setFromPoints(v.map(V)); g.computeVertexNormals(); pon(g, OBJ.piedra, null, grupo, { side: T.DoubleSide });
-          nada(copias(new T.CylinderGeometry(0.014, 0.014, baja, 6), OBJ.aceroOsc, Array.from({ length: 48 }, (_, i) => { const q = P(7.5 + i * 15); return { en: [q[0], q[1] - baja / 2, q[2]] }; })));
-          nada(espiral(0.035, OBJ.aceroOsc));
+          const g = new T.BufferGeometry().setFromPoints(v.map(V)); g.computeVertexNormals(); pon(g, OB.piedra, null, grupo, { side: T.DoubleSide });
+          nada(copias(new T.CylinderGeometry(0.014, 0.014, baja, 6), OB.aceroOsc, Array.from({ length: 48 }, (_, i) => { const q = P(7.5 + i * 15); return { en: [q[0], q[1] - baja / 2, q[2]] }; })));
+          nada(espiral(0.035, OB.aceroOsc));
           // La lámpara de la lámina de luz, sobre el poste; y quien sube, junto al poste.
-          cil(0.13, 0.13, 0.16, OBJ.luz, [0, TOPE + 0.08, 0]).material.emissive = new T.Color('#5c4a1c');
+          cil(0.13, 0.13, 0.16, OB.luz, [0, TOPE + 0.08, 0]).material.emissive = new T.Color('#5c4a1c');
           const q = new T.Group(); q.position.set(-0.4, -baja, 0); viajero.add(q);
-          cil(0.045, 0.04, 0.34, OBJ.pantalon, [-0.05, 0.17, 0.05], q, 10); cil(0.045, 0.04, 0.34, OBJ.pantalon, [0.05, 0.17, -0.05], q, 10);
-          cil(0.1, 0.08, 0.3, OBJ.polo, [0, 0.47, 0], q, 14); bola(0.075, OBJ.piel, [0, 0.71, 0], q); bola(0.079, OBJ.pelo, [0, 0.73, 0.02], q);
+          cil(0.045, 0.04, 0.34, OB.pantalon, [-0.05, 0.17, 0.05], q, 10); cil(0.045, 0.04, 0.34, OB.pantalon, [0.05, 0.17, -0.05], q, 10);
+          cil(0.1, 0.08, 0.3, OB.polo, [0, 0.47, 0], q, 14); bola(0.075, OB.piel, [0, 0.71, 0], q); bola(0.079, OB.pelo, [0, 0.73, 0.02], q);
         }
       }
 
@@ -200,7 +223,7 @@
       const tramo = espiral(d.caso === 'tobogan' ? 0.045 : 0.062, CH), fin = nada(bola(0.075, CH));
       const cortes = d.cortes.map(c => { const g = new T.Group(); g.position.set(...P(c.x)); grupo.add(g); return { si: nada(bola(0.115, CH, null, g)), no: nada(bola(0.075, OBJ.fuera, null, g)), pos: V(P(c.x)) }; });
 
-      const rs = rotulos(d).map(r => ({ el: h.etiqueta(V(r.en), r.texto, r.color ? { color: r.color } : {}), pos: V(r.en), ver: true }));
+      const rs = rotulos(d).map(r => ({ id: r.id, el: h.etiqueta(V(r.en), r.texto, r.color ? { color: r.color } : {}), pos: V(r.en), ver: true }));
       // Antes de cada cuadro (también al girar con el dedo), los rótulos se separan en la pantalla.
       tramo.frustumCulled = false;
       tramo.onBeforeRender = (r, esc3, camara) => {
@@ -208,7 +231,11 @@
         const aPx = v => [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H], vis = rs.filter(q => q.ver), nd = vis.map(q => grupo.localToWorld(q.pos.clone()).project(camara));
         const puntos = cortes.filter(c => c.si.visible).map(c => aPx(grupo.localToWorld(c.pos.clone()).project(camara)));
         const cajas = vis.map((q, i) => { const [x, y] = aPx(nd[i]); return { x, y, w: q.el.offsetWidth, h: q.el.offsetHeight }; });
-        acomodar(cajas, puntos, W, H).forEach(([x, y], i) => { nd[i].x = 2 * x / W - 1; nd[i].y = 1 - 2 * y / H; h.moverEtiqueta(vis[i].el, grupo.worldToLocal(nd[i].unproject(camara))); });
+        acomodar(cajas, puntos, W, H).forEach(([x, y], i) => {
+          nd[i].x = 2 * x / W - 1; nd[i].y = 1 - 2 * y / H; h.moverEtiqueta(vis[i].el, grupo.worldToLocal(nd[i].unproject(camara)));
+          const k = d.cortes.findIndex(c => `x${c.x}` === vis[i].id);
+          if (k >= 0) guiar(vis[i], cajas[i], x, y, aPx(grupo.localToWorld(cortes[k].pos.clone()).project(camara)));
+        });
       };
       grupo.userData.vivos = { tramo, fin, cortes, rs, viajero, manivela };
       SPEC.mover(T, grupo, d, e, h);
@@ -224,10 +251,10 @@
       q.viajero.position.set(...P(d.xt));
       if (d.eje === 'y') q.viajero.rotation.y = rad(d.xt);
       if (q.manivela) q.manivela.rotation.x = -rad(d.xt);
-      rotulos(d).forEach((r, i) => { const w = q.rs[i]; w.pos.set(...r.en); w.ver = !r.oculto; w.el.style.visibility = r.oculto ? 'hidden' : ''; });
+      rotulos(d).forEach((r, i) => { const w = q.rs[i]; w.pos.set(...r.en); w.ver = !r.oculto; w.el.style.visibility = r.oculto ? 'hidden' : ''; if (w.raya) w.raya.style.visibility = w.el.style.visibility; });
       return true;
     },
   };
   const montar = (el, op) => Kit.vivo3d.montar(el, SPEC, op);
-  return { id: 'trig-solucion-3d', dibujar, alt, montar, girar, forma, acomodar, rotulos, plano3, OBJ, VAR, SPEC };
+  return { id: 'trig-solucion-3d', dibujar, alt, montar, girar, forma, acomodar, guia, rotulos, plano3, OBJ, VAR, SPEC };
 });
