@@ -68,5 +68,6 @@ Lo que no se probó en ninguna: un celular real, la lupa, «Muéstrame» y el mo
 ## Cómo integrar
 
 1. Se unen las ramas `mesa8/<unidad>` una por una. Los únicos choques son de `app/datos/`, que se genera solo: se acepta cualquiera de las dos versiones y al final se corre `npm run catalogo`.
-2. Falta subir `VERSION` en `app/sw.js` y correr la suite entera.
+2. El 22 dic se unieron las 22 ramas en un ensayo local, sin choques, y la suite entera pasó: 17 204 pruebas, 0 fallas. Si solo entran algunas mesas, hay que correrla de nuevo. Falta subir `VERSION` en `app/sw.js`.
+3. Qué mesa entra a main lo decide Gerson en una conversación aparte con Fable 5.2, a partir de las tarjetas de la mesa de revisión.
 3. `mesa8/congruencia` cambia una mesa que ya existía («Las escuadras que crecen»); las demás agregan una mesa.
