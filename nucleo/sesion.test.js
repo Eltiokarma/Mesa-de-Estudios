@@ -334,6 +334,21 @@ test('profesor y administrador: secciones, avance, reinicio y carga de la lista'
   } finally { await m.cerrar(); }
 });
 
+test('unirEst: «Ver el camino» se une por familia (más vistos; si empatan, el cliente) y mirada vale de un lado', () => {
+  const f = (vistos, racha, mirada = true) => ({ mirada, vistos, bien: vistos, racha, plazo: 0, toca: null });
+  const s = { camino: { u1: { a: f(5, 3), b: f(1, 1), 'solo-srv': f(2, 2) }, u2: { c: f(1, 1) } } };
+  const c = { camino: { u1: { a: f(2, 0), b: f(1, 0), nueva: f(0, 0, false) }, u3: { d: f(4, 2) } } };
+  const u = Sesion.unirEst(s, c).camino;
+  assert.equal(u.u1.a.vistos, 5); assert.equal(u.u1.a.racha, 3);
+  assert.equal(u.u1.b.racha, 0);
+  assert.deepEqual(u.u1['solo-srv'], s.camino.u1['solo-srv']); assert.deepEqual(u.u1.nueva, c.camino.u1.nueva);
+  assert.deepEqual(u.u2, s.camino.u2); assert.deepEqual(u.u3, c.camino.u3);
+  // Los mismos casos de servidor/pruebas/test_union.py: mirada de un lado, basura y sin camino.
+  assert.deepEqual(Sesion.unirEst({ camino: { u: { a: { mirada: true, vistos: 0 } } } }, { camino: { u: { a: { mirada: false, vistos: 0 }, rota: 7 } } }).camino.u, { a: { mirada: true, vistos: 0 } });
+  assert.deepEqual(Sesion.unirEst({ camino: 'x' }, { camino: { u: null } }).camino, { u: {} });
+  assert.equal(Sesion.unirEst({}, {}).camino, undefined);
+});
+
 test('unirEst: la cola de repaso se une por unidad (más hechos, después el último más reciente)', () => {
   const s = { repaso: { u1: { desde: '2026-11-02', paso: 2, toca: '2026-12-01', hechos: 2, aciertos: 2, ultimo: '2026-11-10' }, u2: { desde: '2026-11-03', hechos: 0, ultimo: null } } };
   const c = { repaso: { u1: { desde: '2026-11-01', paso: 0, toca: '2026-11-03', hechos: 0, aciertos: 0, ultimo: null }, u3: { desde: '2026-11-05', hechos: 0 } } };
