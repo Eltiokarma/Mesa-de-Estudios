@@ -205,8 +205,9 @@
     if (u.etq.T) h.moverEtiqueta(u.etq.T, V3(TERMO.x, TERMO.y0 + TERMO.alto + 0.4, 0), `T = ${f(d.T, 0)} K`);
     h.moverEtiqueta(u.etq.n, V3(0, -0.6, 1.25), d.caso === 'dalton' ? `n = ${f(d.n0)} + ${f(d.gases[1].n)} mol` : `n = ${f(d.n0)} mol`);
     if (u.etq.N2) {
-      h.moverEtiqueta(u.etq.N2, V3(-1.25, 3.0, 0), `N₂: ${f(d.gases[0].P)} atm`);
-      h.moverEtiqueta(u.etq.He, V3(-1.25, 2.45, 0), `He: ${f(d.gases[1].P)} atm`);
+      // Revisión del 22 dic: más arriba, para que «P total = …» (ancho, a la misma altura del manómetro) no los pise a 360 px.
+      h.moverEtiqueta(u.etq.N2, V3(-1.25, 3.75, 0), `N₂: ${f(d.gases[0].P)} atm`);
+      h.moverEtiqueta(u.etq.He, V3(-1.25, 3.18, 0), `He: ${f(d.gases[1].P)} atm`);
     }
     u.datos = d;
   }
