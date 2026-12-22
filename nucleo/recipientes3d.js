@@ -14,12 +14,12 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   const R = {
-    cilindro: { nombre: 'El vaso', alto: 15, area: () => 200, vol: z => 200 * z },
+    cilindro: { nombre: 'La jarra', alto: 15, area: () => 200, vol: z => 200 * z },
     cono: { nombre: 'El cono', alto: 24, area: z => 500 * (z / 24) ** 2, vol: z => 500 * z ** 3 / (3 * 576) },
     florero: { nombre: 'El florero', alto: 20, area: z => 100 + 1.5 * z * (20 - z), vol: z => 100 * z + 15 * z * z - 0.5 * z ** 3 },
     botella: { nombre: 'La botella', alto: 24, area: z => (z <= 12 ? 200 : z >= 16 ? 50 : 200 - 37.5 * (z - 12)),
       vol: z => (z <= 12 ? 200 * z : z <= 16 ? 2400 + 200 * (z - 12) - 18.75 * (z - 12) ** 2 : 2900 + 50 * (z - 16)) },
-    piscina: { nombre: 'La piscina', alto: 18, area: z => 10 * (15 + Math.min(z, 10)), vol: z => (z <= 10 ? 150 * z + 5 * z * z : 2000 + 250 * (z - 10)) },
+    piscina: { nombre: 'La maqueta de piscina', alto: 18, area: z => 10 * (15 + Math.min(z, 10)), vol: z => (z <= 10 ? 150 * z + 5 * z * z : 2000 + 250 * (z - 10)) },
   };
   const CASOS = Object.keys(R);
   const VMAX = 4.5; // hasta dónde llega el eje V de la pizarra

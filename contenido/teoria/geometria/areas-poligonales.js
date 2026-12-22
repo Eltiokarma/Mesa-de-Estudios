@@ -2292,8 +2292,10 @@
   // ======================= Laboratorio: juego libre, sin preguntas =======================
   // Mesa «Superficies que se cortan» (Mesa 7, 22 dic 2026; docs/3d.md): cinco superficies reales en su lugar, cada una en
   // su propio plano. Al ponerla de frente se ve su forma verdadera; el corte mueve piezas rígidas hasta armar un
-  // rectángulo de la misma área. Todo sale de nucleo/areas3d.js (pieza geo-areas-3d). La cometa no llega a las medidas de
-  // la Predice de la idea 4 (90 cm por 60 cm).
+  // rectángulo de la misma área. Todo sale de nucleo/areas3d.js (pieza geo-areas-3d). La cometa de la mesa es un rombo
+  // (auditoría del 22 dic 2026): sus varillas d₁ y d₂ se cruzan por el medio, que es la regla de la idea 3. La cometa de
+  // la Predice de la idea 4 no se cruza por el medio y aquí no se ve. Por eso d₁ y d₂ tienen sus controles, y b y h
+  // quedan apagados en la cometa (Teoria.actuan).
   const areas3d = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/areas3d.js') : self.Areas3d);
   const a3 = v => areas3d().escena(v);
   const entero3 = v => v.corte >= 0.85;
@@ -2305,12 +2307,15 @@
       { id: 'mira', etiqueta: 'Vista', opciones: [{ valor: 'lugar', texto: 'En su lugar' }, { valor: 'frente', texto: 'De frente' }], inicio: 'lugar' },
       { id: 'b', etiqueta: 'b', color: 'c-o', min: 3, max: 6, paso: 1, inicio: 4, unidad: '', decimales: 0 },
       { id: 'h', etiqueta: 'h', color: 'c-h', min: 3, max: 6, paso: 1, inicio: 4, unidad: '', decimales: 0 },
+      { id: 'd1', etiqueta: 'd₁', color: 'c-o', min: 3, max: 6, paso: 1, inicio: 6, unidad: '', decimales: 0 },
+      { id: 'd2', etiqueta: 'd₂', color: 'c-i', min: 3, max: 6, paso: 1, inicio: 4, unidad: '', decimales: 0 },
       { id: 'corte', etiqueta: 'Corte', min: 0, max: 1, paso: 0.05, inicio: 0, unidad: '', decimales: 2, auto: { velocidad: 0.2, modo: 'rebota' } },
     ],
     dibujo: v => ({ datos: a3(v).datos, estado: {} }),
     lectura: v => {
       const S = `${f(a3(v).S)} ${a3(v).unidad}`;
       if (v.caso === 'techo') return ['S = (', dI(f(v.b + 4)), ' + ', dO(f(v.b)), ') ÷ 2 · ', dH(f(v.h)), ` = ${S}`];
+      if (v.caso === 'cometa') return ['S = ', dO(f(a3(v).datos.b)), ' · ', dI(f(a3(v).datos.h)), ` ÷ 2 = ${S}`];
       return ['S = ', dO(f(v.b)), ' · ', dH(f(v.h)), v.caso === 'mural' ? ` = ${S}` : ` ÷ 2 = ${S}`];
     },
     invitaciones: [

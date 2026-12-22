@@ -2873,6 +2873,8 @@
       alt: `Un bloque de ${val.m} kg jalado con ${val.F} N por un piso con μk = ${f(val.mu)}.` }));
   };
   const ASC_M = 60;
+  // Velocidad del ascensor de la mesa «ascensor-libre», que parte del reposo: v = a · t (positiva hacia arriba), en m/s.
+  const velAscensor = val => { const v = val.a * (val.t || 0); return Math.abs(v) < 1e-9 ? 0 : v; };
   // Mesa «Cinco cuerpos y sus fuerzas» (Mesa 4, 17 dic 2026; docs/3d.md): el diagrama de cuerpo libre en 3D, que se
   // mueve solo en cámara lenta (t avanza a 0,25 s por segundo). Cinco cuerpos reales: un cajón jalado por un motor con
   // 12 N, una caja en una rampa de 37°, un costal en la balanza de un ascensor que arranca, sube parejo y frena, un cajón
@@ -2950,11 +2952,16 @@
           bien: 'El rozamiento le gana a tu jalón: la fuerza neta va hacia atrás y frena.' },
       ] },
     { id: 'ascensor-libre', titulo: 'Ascensor hasta la caída libre', pieza: 'fis-estatica',
-      consigna: 'Una persona de 60 kg está en la balanza. Lleva la aceleración de +6 a −10 m/s²: ¿y si se corta el cable?',
+      // El reloj t (22 dic): el ascensor parte del reposo y su velocidad es v = a · t, hacia arriba si a > 0 y hacia abajo si
+      // a < 0. La flecha v⃗ crece con t y la balanza no cambia: marca m (g + a) con cualquier velocidad. Antes t no movía nada.
+      consigna: 'El ascensor parte del reposo con una persona de 60 kg en la balanza. Cambia la aceleración: ¿y si se corta el cable?',
       controles: [{ id: 'a', etiqueta: 'a', min: -10, max: 6, paso: 2, inicio: 2, unidad: 'm/s²', decimales: 0 },
         { id: 't', etiqueta: 't', min: 0, max: 2, paso: 0.05, inicio: 0, unidad: 's', decimales: 2, auto: { velocidad: 0.5, modo: 'repite' } }],
-      dibujo: val => { const Nv = ASC_M * (G + val.a); return est(figAscensor({ lectura: N_(Nv), masa: '60 kg', fz: { P: 600, N: Nv, tP: 'P⃗', tN: 'N⃗', adir: Math.sign(val.a), avert: true },
-        textos: [{ x: 8, y: 228, texto: `a = ${f(val.a, 0)} m/s²`, ancla: 'start', peso: 400 }], alt: `La persona de 60 kg en un ascensor con a = ${f(val.a, 0)} m/s²: la balanza marca ${f(Nv)} N.` })); },
+      dibujo: val => { const Nv = ASC_M * (G + val.a), v = velAscensor(val), rap = f(Math.abs(v), 1);
+        return est(figAscensor({ lectura: N_(Nv), masa: '60 kg', v: Math.sign(v), largoV: Math.min(44, 14 + Math.abs(v) * 1.5), tv: `v = ${rap} m/s`,
+          fz: { P: 600, N: Nv, tP: 'P⃗', tN: 'N⃗', adir: Math.sign(val.a), avert: true },
+          textos: [{ x: 8, y: 228, texto: `a = ${f(val.a, 0)} m/s²`, ancla: 'start', peso: 400 }],
+          alt: `La persona de 60 kg en un ascensor con a = ${f(val.a, 0)} m/s², que ${v > 0 ? `sube a ${rap} m/s` : v < 0 ? `baja a ${rap} m/s` : 'está quieto'}: la balanza marca ${f(Nv)} N.` })); },
       lectura: val => ['a = ', f(val.a, 0), ' m/s²: la balanza marca ', pn(N_(ASC_M * (G + val.a)))],
       invitaciones: [
         { texto: 'Haz que la balanza marque justo el peso de la persona.', logrado: val => Math.abs(val.a) < 1e-9, bien: 'Con a = 0 marca el peso, suba o baje. ¿Importa la velocidad?' },

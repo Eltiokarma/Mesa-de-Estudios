@@ -73,3 +73,17 @@ test('al girar, los rótulos se separan: en 24 ángulos ninguno pisa a otro ni s
     });
   }
 });
+test('W y ΔU se separan por la forma: W macizo y ΔU hueco con rayas fijas, una cada 2 cm', () => {
+  const F = Object.fromEntries(P.escenario(D.escena({ caso: 'libre', gas: 'diatomico', E: 50, t: 1 }).datos).formas.map(f => [f.id, f]));
+  assert.equal(F['col-W'].col, 'tinta'); assert.equal(F['col-dU'].col, 'tinta'); assert.equal(F['col-Q'].col, 'c-f');
+  assert.equal(F['col-W'].op, 1); assert.ok(F['col-dU'].op < 0.2, 'ΔU va hueco en el respaldo plano');
+  // 35,7 J · 0,0055 m/J = 0,196 m de alto: diez rayas de 1 cm, de 0–1, 2–3, …, 18–19 cm.
+  const rs = P.rayas(F['col-dU'].tam[1]);
+  assert.equal(rs.length, 10);
+  rs.forEach(([a, b], i) => { assert.ok(Math.abs(a - i * 0.02) < 1e-9 && Math.abs(b - a - 0.01) < 1e-9, `raya ${i}: ${a}–${b}`); });
+  // Un bloque más bajo conserva las mismas rayas de abajo (no bailan al crecer) y la última se corta en su tope.
+  const ch = P.rayas(0.045);
+  assert.deepEqual(ch.map(r => r.map(x => Math.round(x * 1000) / 1000)), [[0, 0.01], [0.02, 0.03], [0.04, 0.045]]);
+  assert.equal(P.rayas(0).length, 0); assert.ok(P.rayas(60 * D.J_M).length <= 24);
+  assert.match(P.dibujar(D.escena({ caso: 'libre', gas: 'diatomico', E: 50, t: 1 }).datos), /stroke-opacity="1" stroke-width="1.6"/);
+});

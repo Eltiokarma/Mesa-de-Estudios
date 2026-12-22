@@ -19,6 +19,9 @@
  *   - turquesa (c-i): y (su eje, su columna, Δy);
  *   - violeta (c-f): z, la tercera incógnita;
  *   - tinta: las rectas, el cruce, Δ, los totales, k y los signos. Ni carmín ni verde.
+ *   - En las dos mesas 3D de la idea 5 («Tres planos en cinco lugares» y «Tres planos») el color nombra ecuaciones, no
+ *     incógnitas (corrección del 22 dic 2026): la ecuación 1 va en carmín, la 2 en verde y la 3 en tinta con el plano
+ *     rayado. Naranja, turquesa y violeta no se usan ahí, y no hay un sexto color: la tercera se distingue por el trazo.
  *
  * Errores: AL17 (la solución es un número y no un par, o aceptar un par que cumple una sola ecuación; parcial: Ochoviet
  * 2009) y AL18 (multiplicar o restar solo una parte de la ecuación; parcial: Agencia de Calidad de la Educación 2017,
@@ -2366,7 +2369,7 @@
     consigna: 'Cada ecuación es un plano. Elige un lugar, gíralo y busca qué comparten los tres. Luego sube el total de la ecuación 3.',
     controles: [
       { id: 'caso', etiqueta: 'Lugar', opciones: [{ valor: 'cuarto', texto: 'Cuarto' }, { valor: 'libro', texto: 'Libro' }, { valor: 'edificio', texto: 'Edificio' }, { valor: 'carpa', texto: 'Carpa' }, { valor: 'panel', texto: 'Panel solar' }], inicio: 'cuarto' },
-      { id: 'k', etiqueta: 'Sumar al total de la ec. 3', min: 0, max: 4, paso: 1, inicio: 0, decimales: 0 },
+      { id: 'k', etiqueta: 'Sumar al total de la ecuación 3', min: 0, max: 4, paso: 1, inicio: 0, decimales: 0 },
     ],
     dibujo: v => ({ datos: l3(v).datos, estado: {} }),
     lectura: v => { const e = l3(v); return [`${e.datos.planos[2].ec}: ${e.r.caso === 'punto' ? `un punto, (${e.r.punto.map(w => f(w)).join('; ')})` : QUE3[e.r.caso]}`]; },

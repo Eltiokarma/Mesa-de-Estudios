@@ -1086,7 +1086,9 @@
   const r3 = v => recta3d().escena(v);
   const mesaPendiente3d = {
     id: 'pendiente-3d', titulo: 'La pendiente en cinco lugares', pieza: 'trig-pendiente-3d',
-    consigna: 'Cambia Δx y Δy. Al girar, m no cambia. En el teleférico, un paso vale 100 m. La cabina y el auto se ven agrandados.',
+    // La consigna da la escala de los dos lugares donde un paso del control no vale 1 m (22 dic, auditoría del laboratorio).
+    // Que la cabina y el auto van agrandados lo dice la figura al tocarlos; el aviso de la vista desde atrás, la pieza.
+    consigna: 'Cambia Δx y Δy. Un paso vale 100 m en el teleférico; en la carretera, 10 m de avance y 1 m de subida.',
     controles: [
       { id: 'caso', etiqueta: 'Lugar', opciones: LUGARES, inicio: 'teleferico' },
       { id: 'dx', etiqueta: 'Δx', color: 'c-i', min: 0, max: 6, paso: 1, inicio: 5, decimales: 0 },
@@ -1097,11 +1099,13 @@
     lectura: v => {
       const r = r3(v);
       if (r.punto) return ['Sin avance ni subida no hay recta: es un punto'];
-      if (r.m === null) return [dx, ' = 0: vertical, ', th, ' = 90° y no hay pendiente'];
+      // La vertical se describe y no se resuelve: si hay o no pendiente lo pregunta la Predice de la idea «pendiente».
+      if (r.m === null) return [dx, ' = 0: la recta es vertical y ', th, ' = 90°'];
       if (r.caso === 'carretera') return [m, ` = ${f(r.subida)} ÷ ${f(r.avance)} ${casi(r.m * 1e4, Math.round(r.m * 1e4)) ? '=' : '≈'} ${f(r.m, 4)}: ${f(Math.abs(r.porcentaje), 0)} %${r.m < 0 ? ' de bajada' : r.m > 0 ? ' de subida' : ', plana'}`];
       if (r.caso === 'vigas') return r.m2 === null ? ['Una viga horizontal y otra vertical: 90° entre ellas'] : [sub(m, '1'), ' · ', sub(m, '2'), ` = ${fr(v.dy, v.dx)} · ${fr(-v.dx, v.dy).replace(/^(−.*)$/, '($1)')} = ${f(r.m * r.m2)}`];
       // En la escalera eléctrica la figura rotula m₁ (la escalera) y m₂ (el pasamanos): la lectura usa el mismo nombre.
-      return [r.caso === 'escalera' ? sub(m, '1') : m, ' = ', dy, ' ÷ ', dx, ` = ${fr(v.dy, v.dx)} ${casi(r.theta, Math.round(r.theta)) ? '=' : '≈'} tan ${f(r.theta, 0)}°`];
+      // En el teleférico la figura rotula en metros (un paso, 100 m): la lectura muestra esa misma división.
+      return [r.caso === 'escalera' ? sub(m, '1') : m, ' = ', dy, ' ÷ ', dx, ` = ${r.caso === 'teleferico' && v.dy ? `${f(r.subida)} ÷ ${f(r.avance)} = ` : ''}${fr(v.dy, v.dx)} ${casi(r.theta, Math.round(r.theta)) ? '=' : '≈'} tan ${f(r.theta, 0)}°`];
     },
     // Retos: m, m2 y porcentaje son los de nucleo/recta3d.js, los mismos que dibuja la pieza.
     invitaciones: [
@@ -1111,9 +1115,11 @@
       { texto: 'En el tobogán, consigue una pendiente de −0,5.',
         logrado: v => v.caso === 'tobogan' && r3(v).m !== null && casi(r3(v).m, -0.5),
         bien: 'Baja 1 por cada 2 que avanza: m es negativa y θ, obtuso.', pista: 'Δy tiene que ser negativa y medir la mitad que Δx.' },
-      { texto: 'En cualquier lugar, consigue una recta que no tenga pendiente.',
-        logrado: v => { const r = r3(v); return r.m === null && !r.punto; },
-        bien: 'Sube o baja sin avanzar: Δx = 0 y no se puede dividir entre 0.', pista: 'Ponla vertical.' },
+      // Reto 3 (22 dic): antes pedía «una recta que no tenga pendiente» y explicaba por qué: era la respuesta de la Predice
+      // de la idea «pendiente». Ahora pide armar la vertical donde es creíble y deja la división al alumno. Misma posición.
+      { texto: 'En las vigas del techo, pon la primera viga vertical, como un poste.',
+        logrado: v => { const r = r3(v); return v.caso === 'vigas' && r.m === null && !r.punto; },
+        bien: 'La viga sube sin avanzar. Intenta dividir Δy entre Δx con esos números.', pista: 'Lleva Δx a 0 y deja Δy distinta de 0.' },
       { texto: 'Haz que la señal de la carretera marque 10 %, de subida o de bajada.',
         logrado: v => v.caso === 'carretera' && r3(v).m !== null && casi(Math.abs(r3(v).m), 0.1),
         bien: 'La altura cambia 10 m por cada 100 m de avance.', pista: 'Cada paso de Δx son 10 m y cada paso de Δy, 1 m.' },
@@ -1129,18 +1135,19 @@
     mesaPendiente3d,
     {
       id: 'dos-puntos', titulo: 'Dos puntos en cualquier cuadrante', pieza: 'trig-plano',
-      consigna: 'Arrastra A y B por los cuatro cuadrantes. Pon los dos en la misma vertical y mira qué pasa con la pendiente.',
+      consigna: 'Arrastra A y B por los cuatro cuadrantes. Mira cómo cambian la distancia, la pendiente y el punto medio.',
       controles: [coord('x1', 'x de A', -3), coord('y1', 'y de A', -2), coord('x2', 'x de B', 3), coord('y2', 'y de B', 4)],
       dibujo: v => ({ datos: dosPuntos(v), estado: {} }),
       lectura: v => {
         const ax = v.x2 - v.x1, ay = v.y2 - v.y1;
-        return [d, ` ≈ ${f(distAB(v))} · `, m, ax ? ` = ${fr(ay, ax)}` : ': no hay (vertical)', ` · M = ${P((v.x1 + v.x2) / 2, (v.y1 + v.y2) / 2)}`];
+        // Con A y B en la misma vertical se muestra Δx = 0 y no se dice qué pasa con m (lo pregunta la Predice de «pendiente»).
+        return [d, ` ≈ ${f(distAB(v))} · `, ...(ax ? [m, ` = ${fr(ay, ax)}`] : [dx, ' = 0']), ` · M = ${P((v.x1 + v.x2) / 2, (v.y1 + v.y2) / 2)}`];
       },
       // Retos: distAB y pendAB son las cuentas de dosPuntos (el segmento verde y la recta naranja).
       invitaciones: [
-        { texto: 'Pon A y B en la misma vertical y mira qué pasa con la pendiente.',
-          logrado: v => v.x1 === v.x2 && v.y1 !== v.y2 && pendAB(v) === null,
-          bien: 'Sin avance no hay división: la recta vertical no tiene pendiente.' },
+        { texto: 'Pon A y B en la misma vertical, a 4 unidades de distancia.',
+          logrado: v => v.x1 === v.x2 && pendAB(v) === null && casi(distAB(v), 4),
+          bien: 'El avance Δx vale 0: la distancia es el tamaño de Δy.' },
         { texto: 'Deja A y B a distancia 5 exacta, sin alinearlos en la cuadrícula.',
           logrado: v => v.x1 !== v.x2 && v.y1 !== v.y2 && casi(distAB(v), 5),
           bien: 'Avance 3 y subida 4, o al revés: Pitágoras da 5 exactos.' },

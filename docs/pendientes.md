@@ -46,7 +46,8 @@ Las tres etapas se terminaron en paralelo, una sesión por etapa, con el mismo m
 
 - **Hecho:** las 52 mesas 3D de la Mesa 7 auditadas en el navegador (16 piden 3D, 16 piden 2D y 20 tienen casos de las dos clases), 57 problemas corregidos con un commit por unidad, un barrido ligero de las otras 782 mesas y la muestra 2D de MRU, «La pista y su gráfica», junto a la 3D. Todo está en `docs/auditoria-laboratorio.md`.
 - **Para Gerson:** las nueve preguntas abiertas, las mesas que dejan ver una Predice (Regla 3) y el orden propuesto para pasar mesas a 2D (secciones 2, 4 y 7 de ese documento).
-- **Siguiente:** con el visto bueno de la muestra, convertir en ese orden; antes de integrar, la suite entera.
+- **22 dic, tarde:** Gerson aprobó publicar las 28 listas y corregir las otras 24; ya están corregidas en la rama (sección 11 del documento: qué cambió, qué queda y siete decisiones para Gerson). Suite entera en verde (16 994 pruebas).
+- **Siguiente:** las siete decisiones de la sección 11 y, con el visto bueno de la muestra de MRU, pasar mesas a 2D en el orden de la sección 7.
 
 ## Al 22 dic: pantalla del laboratorio rehecha (rama `claude/laboratorio-pantalla`, sin integrar)
 

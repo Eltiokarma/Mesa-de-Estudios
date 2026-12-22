@@ -101,15 +101,17 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(alt(d)).replace(/"/g, '&quot;')} Vista plana." class="kit-svg" font-family="inherit">${partes.join('')}</svg>`;
   }
   // Rótulos que se pisan: de abajo hacia arriba, cada uno sube hasta quedar libre. Cajas { x, y, w, h } en píxeles, con (x, y)
-  // al centro; devuelve la y de cada una. Solo se mueve el rótulo, nunca un objeto.
+  // al centro; devuelve la y de cada una. Solo se mueve el rótulo, nunca un objeto. Entre dos rótulos quedan 6 px (22 dic
+  // 2026, auditoría del laboratorio): con 2 px, el borde de uno tocaba al otro y, girada la mesa, parecían pisarse.
+  const AIRE = 6;
   function separar(cajas) {
     const y = cajas.map(c => c.y), puestos = [];
     cajas.map((c, i) => i).sort((a, b) => cajas[b].y - cajas[a].y || a - b).forEach(i => {
       const c = cajas[i];
       for (let v = 0; v <= puestos.length; v++) {
-        const j = puestos.find(q => Math.abs(cajas[q].x - c.x) < (cajas[q].w + c.w) / 2 + 2 && Math.abs(y[q] - y[i]) < (cajas[q].h + c.h) / 2 + 1);
+        const j = puestos.find(q => Math.abs(cajas[q].x - c.x) < (cajas[q].w + c.w) / 2 + 2 && Math.abs(y[q] - y[i]) < (cajas[q].h + c.h) / 2 + AIRE - 1);
         if (j === undefined) break;
-        y[i] = y[j] - (cajas[j].h + c.h) / 2 - 2;
+        y[i] = y[j] - (cajas[j].h + c.h) / 2 - AIRE;
       }
       puestos.push(i);
     });

@@ -92,7 +92,8 @@
     if (caso === 'torre') {
       d.centro = [0.3, 2.9, 0]; d.distancia = 13;
       d.rotulos.push({ en: mas(r.dados[0].en, [0, 0.8, 0]), texto: `a = ${n}`, color: 'c-o' });
-      r.dados.forEach(q => d.rotulos.push({ en: mas(q.en, [1.35, 0, 0]), texto: q.tapadas.join(' y '), color: 'c-f', oculto: r.ab < 0.6 }));
+      // Las tapadas de cada dado van a su derecha; `lado` pide a la pieza viva mantenerlas a la derecha de la pantalla al girar.
+      r.dados.forEach(q => d.rotulos.push({ en: mas(q.en, [1.35, 0, 0]), lado: { de: q.en, r: 1.35 }, texto: q.tapadas.join(' y '), color: 'c-f', oculto: r.ab < 0.6 }));
       d.alt = `Torre de cuatro dados con el ${n} arriba: las caras tapadas suman ${r.T} puntos.`;
     } else if (caso === 'rincon') {
       d.centro = [1.3, 1.3, 1.2]; d.distancia = 9.5;

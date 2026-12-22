@@ -46,3 +46,7 @@ test('los colores de los objetos no se confunden con los de las variables', () =
     assert.ok(dE > 0.12, `${n} (${c}) se parece a ${v} (${cv}): ${dE.toFixed(3)}`);
   }
 });
+test('el aviso de la vista desde atrás es corto y no dice si la vertical tiene pendiente', () => {
+  assert.ok(P.ATRAS.split(/\s+/).length <= 12, P.ATRAS);
+  assert.match(P.ATRAS, /^Desde atrás, la recta se ve invertida; m no cambia\.$/);
+});

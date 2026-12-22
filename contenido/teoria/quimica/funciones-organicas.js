@@ -310,9 +310,18 @@
 
   // ---------- Idea 2: el carbonilo: aldehído o cetona ----------
   // Cambia: dónde está el C=O · Permanece: la cadena de carbonos · Progresa: del extremo (con H) al medio (con dos C)
-  // · Se reserva: el C=O en medio de una cadena larga · Debe verse: qué tiene el carbono del C=O además del O.
+  // · Se reserva: el C=O en un anillo, donde no hay extremo ni medio · Debe verse: qué tiene el carbono del C=O además del O.
   const CARB = { propanal: 'C=O en el extremo, con un H: aldehído (-al).', propanona: 'C=O en medio, entre dos carbonos: cetona (-ona).', butanal: 'C=O en el extremo de cuatro carbonos: aldehído.', butanona: 'C=O en el carbono 2: cetona.' };
   const oDe = k => MOL[k].g.find(x => x[0] === 'a');   // el O del C=O va arriba de su carbono
+  // Ciclohexanona (solo para «Predice», 22 dic 2026): anillo de seis carbonos con un C=O. Va fuera de MOL para no entrar
+  // en las listas de isómeros ni en «Ahora tú». La mesa 3D «Seis olores, seis grupos» rotula la acetona como cetona,
+  // así que la predicción ya no pregunta por un C=O en medio de una cadena, sino en un anillo, que ninguna mesa muestra.
+  const CICLOHEXANONA = (() => {
+    const m = anillo6(false, { 3: 'O' }, 'CH₂');
+    m.n[3].t = 'C';                                                       // el carbono del C=O no lleva H
+    Object.assign(m.e.find(x => x.b === 's3'), { orden: 2, color: 'h' });   // C=O, en el color del oxígeno
+    return m;
+  })();
   // Animación (ideas 2 y 3): el conteo mira el C=O, después lo demás que tiene su carbono, uno por uno.
   const QUE = v => (v.t === 'OH' ? 'un OH' : v.t === 'O' ? 'un O que sigue a otro C' : v.t === 'H' ? 'un H' : 'un carbono');
   function pasosCO(k, fin) {
@@ -340,7 +349,7 @@
     titulo: 'El C=O: extremo o medio',
     temas: ['Aldehídos y cetonas'],
     pieza: 'quim-molecula',
-    // Lee: el carbonilo, los sufijos y qué mirar. No dice qué familia da el C=O en medio (eso pregunta «Predice»).
+    // Lee: el carbonilo, los sufijos y qué mirar. No dice qué familia da un C=O en un anillo (eso pregunta «Predice»).
     lee: {
       tarjetas: [
         { titulo: 'El carbonilo', texto: 'Un carbono unido a un oxígeno con enlace doble, C=O, se llama carbonilo. Lo tiene la acetona del quitaesmalte y lo tienen muchas moléculas del olor de las frutas.',
@@ -363,17 +372,17 @@
         mover: (pt, val) => ({ k: cercana(Object.keys(CARB), v => enFigura(vista(v.k), oDe(v.k)), pt, val, 'k') }) }],
     },
     predice: {
-      pregunta: 'En una cadena de cinco carbonos, el C=O está en el carbono 3, justo en el medio. ¿Qué es?',
+      pregunta: 'En un anillo de seis carbonos no hay extremos. Uno de esos carbonos está unido a un oxígeno con enlace doble, C=O. ¿A qué familia pertenece la molécula?',
       voz: 'Cuenta los vecinos del carbono del C=O.',
       opciones: [
-        { id: 'c', texto: 'Una cetona: tiene dos carbonos vecinos', correcta: true },
-        { id: 'aldehido', texto: 'Un aldehído: tiene un C=O', error: 'QM-CARBONILO', siFuera: 'Sería aldehído si el carbono del C=O tuviera un H. En el medio tiene dos carbonos.' },
-        { id: 'alcohol', texto: 'Un alcohol: tiene oxígeno', error: 'QM-O-ALCOHOL', siFuera: 'Sería alcohol si el O llevara un H en enlace simple. Aquí es un doble C=O.' },
+        { id: 'c', texto: 'Una cetona: ese carbono tiene dos carbonos vecinos', correcta: true },
+        { id: 'aldehido', texto: 'Un aldehído: tiene un C=O', error: 'QM-CARBONILO', siFuera: 'Sería aldehído si el carbono del C=O llevara un H. En el anillo tiene dos carbonos vecinos.' },
+        { id: 'alcohol', texto: 'Un alcohol: tiene oxígeno', error: 'QM-O-ALCOHOL', siFuera: 'Sería alcohol si el oxígeno estuviera unido al carbono con enlace simple y llevara un H: un OH. Aquí el enlace con el oxígeno es doble: C=O.' },
       ],
-      dibujo: una(MOL['pentan-3-ona'].m, null, null, { escala: 38 }),
-      revelar: vista('pentan-3-ona', { escala: 38 }),
-      coincide: 'Coincide: pentan-3-ona, una cetona.',
-      noCoincide: 'Con dos carbonos vecinos, el C=O es de cetona: pentan-3-ona.',
+      dibujo: una(CICLOHEXANONA, null),
+      revelar: una(CICLOHEXANONA, ['r3', 's3'], 'cetona'),
+      coincide: 'Coincide: ciclohexanona, una cetona.',
+      noCoincide: 'Con dos carbonos vecinos, el C=O es de cetona: ciclohexanona.',
     },
     mira: {
       datos: figura([[MOL.propanal.m, 0, 0, 'a', { desde: 1 }], [MOL.propanona.m, 0.6, 3.0, 'b', { desde: 2 }]], {
@@ -994,13 +1003,15 @@
     invitaciones: [
       { texto: 'Busca un C=O que tenga un H en su mismo carbono.',
         logrado: val => o3(val).hEnCO,
-        bien: 'Está en el extremo de la cadena: es un aldehído, el octanal.',
+        bien: 'Es el octanal: ese H va en el último carbono de la cadena.',
         pista: 'Mira el extremo de la cadena más larga.' },
       { texto: 'Encuentra un grupo con dos oxígenos en el que ninguno lleve H.',
         logrado: val => o3(val).oxigenos === 2 && !o3(val).hEnO,
         bien: 'Es un éster: uno de sus oxígenos queda entre dos carbonos.',
         pista: 'Compara el vinagre con el plátano.' },
-      { texto: 'Gira hasta ver una pirámide: un átomo fuera del plano de sus vecinos.',
+      // 22 dic 2026: el reto decía «Gira hasta ver una pirámide», pero la mesa no informa del giro a `logrado`: se cumple
+      // al elegir la sustancia. Ahora pide lo que de verdad se comprueba; girar queda en la pista.
+      { texto: 'Encuentra la molécula que tiene un átomo fuera del plano de sus tres vecinos.',
         logrado: val => o3(val).forma === 'piramide',
         bien: 'El N queda fuera del plano de sus tres carbonos: forman una pirámide.',
         pista: 'Busca el nitrógeno y mira la molécula de costado.' },
@@ -1010,7 +1021,8 @@
         pista: 'Guarda una sustancia con OH, cambia y guarda la otra.' },
       { texto: 'Guarda dos sustancias: una con C=O en el extremo y otra en medio.',
         logrado: (val, gs) => { const dos = [val].concat(gs).map(g => o3(g).familia); return ['aldehido', 'cetona'].includes(o3(val).familia) && dos.includes('aldehido') && dos.includes('cetona'); },
-        bien: 'En el extremo es aldehído; entre dos carbonos, cetona.',
+        // 22 dic 2026 (regla 3): el `bien` no escribe la regla de la idea 2; manda a mirar el carbono de cada C=O.
+        bien: 'Ya tienes las dos: compara qué más lleva el carbono de cada C=O.',
         pista: 'Una está en la naranja; la otra, en el quitaesmalte.' },
     ],
   };

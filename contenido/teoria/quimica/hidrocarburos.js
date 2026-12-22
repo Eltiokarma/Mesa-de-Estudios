@@ -764,6 +764,13 @@
     const n = [['a', 'C', 0, 0], ['b', 'C', 1.3, 0], ['g0', g[0], -0.7, -0.85], ['g1', g[1], -0.7, 0.85], ['g2', g[2], 2.0, -0.85], ['g3', g[3], 2.0, 0.85]];
     return { n, e: [['a', 'b', 2, dobleColor], ['a', 'g0'], ['a', 'g1'], ['b', 'g2'], ['b', 'g3']] };
   }
+  // 1,2-dicloroetano en fórmula desarrollada (solo para «Predice», 22 dic 2026): C–C simple y tres grupos por carbono.
+  // g = [arriba-izq, abajo-izq, arriba-der, abajo-der]; el tercer grupo de cada carbono es un H hacia afuera.
+  function etanoCon(g) {
+    const n = [['a', 'C', 0, 0], ['b', 'C', 1.3, 0], ['g0', g[0], 0, -1.0], ['g1', g[1], 0, 1.0], ['g2', g[2], 1.3, -1.0], ['g3', g[3], 1.3, 1.0], ['h0', 'H', -1.0, 0], ['h1', 'H', 2.3, 0]];
+    return { n, e: [['a', 'b'], ['a', 'g0'], ['a', 'g1'], ['a', 'h0'], ['b', 'g2'], ['b', 'g3'], ['b', 'h1']] };
+  }
+  const DICLOROETANO = [mover(etanoCon(['Cl', 'H', 'Cl', 'H']), 0, 0, 'a'), mover(etanoCon(['Cl', 'H', 'H', 'Cl']), 4.9, 0, 'b')];
   const ALQ = {
     cis: { g: ['CH₃', 'H', 'CH₃', 'H'], lee: 'cis-but-2-eno: los dos CH₃ del mismo lado.', nombre: 'but-2-eno', tiene: true },
     trans: { g: ['CH₃', 'H', 'H', 'CH₃'], lee: 'trans-but-2-eno: los CH₃ en lados opuestos.', nombre: 'but-2-eno', tiene: true },
@@ -804,10 +811,11 @@
     titulo: 'Cis, trans y el espejo',
     temas: ['Isomería estructural y geométrica', 'Isomería óptica (solo San Marcos)'],
     pieza: 'quim-molecula',
-    // Lee (fase 2): qué significan cis y trans, y el espejo. No dice si el doble enlace deja girar (la predicción).
+    // Lee (fase 2): qué significan cis y trans, y el espejo. Dice que el enlace doble es rígido (lector en frío, 22 dic 2026:
+    // sin eso la predicción solo se adivinaba); no dice nada del enlace simple, que es lo que la predicción pregunta.
     lee: {
       tarjetas: [
-        { titulo: 'Arriba y abajo', texto: 'En el dibujo de un alqueno, cada carbono del doble enlace lleva dos grupos: uno arriba y otro abajo. Así se ve de qué lado queda cada grupo.' },
+        { titulo: 'Arriba y abajo', texto: 'En el dibujo de un alqueno, cada carbono del doble enlace lleva dos grupos: uno arriba y otro abajo. Así se ve de qué lado queda cada grupo. El enlace doble es rígido: un carbono no puede girar respecto del otro, y por eso cada grupo se queda de su lado.' },
         { titulo: 'Dos palabras del latín', texto: '«Cis» quiere decir «de este lado» y «trans», «al otro lado», como en «transandino», lo que cruza los Andes. En química dicen dónde quedan dos grupos iguales.' },
         { titulo: 'Tu mano en el espejo', texto: 'Tu mano izquierda es la imagen en el espejo de la derecha, y no encajan una sobre otra. Algunas moléculas son así: se llaman quirales.' },
         { titulo: 'Qué mirar al jugar', texto: 'El conteo revisa los dos grupos de cada carbono del doble. Fíjate si son distintos o iguales, y de qué lado quedan los CH₃.' },
@@ -821,20 +829,25 @@
       lectura: val => [vistaAlqViva(val).p.lee],
       minimo: 3,
       // Sin arrastre, a propósito: pasar un CH₃ de arriba abajo con el dedo actúa el giro alrededor del doble enlace,
-      // que la predicción enseña que no ocurre (QM-GIRO-DOBLE). Cis y trans se eligen como moléculas distintas.
+      // que no ocurre (QM-GIRO-DOBLE; lo dice la respuesta de la predicción). Cis y trans se eligen como moléculas distintas.
     },
+    // Predice (22 dic 2026, auditoría del laboratorio): antes preguntaba si el cis-but-2-eno se vuelve trans con girar.
+    // Las mesas 3D «Modelos sobre la mesada» y «El enlace que gira» muestran y dicen que el doble no gira: es su tema.
+    // Ahora pregunta la misma idea por el otro lado, en una molécula que ninguna mesa trae: con enlace simple, ¿hay cis
+    // y trans? Errores: QM-GIRO (un giro contado como isómero) y HC4 (cis-trans «por los halógenos»). La respuesta se
+    // comprobó aparte: la barrera de giro del C–C es de unos 12 a 20 kJ/mol y la del C=C, de unos 260 kJ/mol.
     predice: {
-      pregunta: 'A temperatura ambiente, ¿puede el cis-but-2-eno volverse trans solo con girar sus carbonos alrededor del doble enlace?',
-      voz: 'Piensa en qué deja girar y qué no.',
+      pregunta: 'El 1,2-dicloroeteno, con enlace doble, tiene un isómero cis y otro trans. El 1,2-dicloroetano lleva los mismos dos cloros (Cl), pero con enlace simple entre sus carbonos. ¿Tiene también cis y trans?',
+      voz: 'Compara el enlace entre los dos carbonos en cada molécula.',
       opciones: [
-        { id: 'c', texto: 'No: el doble enlace no deja girar; son dos isómeros', correcta: true },
-        { id: 'gira', texto: 'Sí: girar nunca crea isómeros', error: 'QM-GIRO-DOBLE', siFuera: 'Girar no crea isómeros en un enlace simple. El doble no gira sin romperse.' },
-        { id: 'dibujo', texto: 'Sí: cis y trans son el mismo dibujo volteado', error: 'QM-GIRO-DOBLE', siFuera: 'Voltear toda la molécula no cambia nada, cierto. Pero cis no se vuelve trans así.' },
+        { id: 'c', texto: 'No: el enlace simple gira y los dos dibujos son la misma molécula', correcta: true },
+        { id: 'lados', texto: 'Sí: los Cl quedan del mismo lado o en lados opuestos', error: 'QM-GIRO', siFuera: 'Serían dos isómeros si el enlace entre los carbonos no dejara girar. El enlace simple sí gira y lleva de un dibujo al otro.' },
+        { id: 'cloros', texto: 'Sí: con dos Cl siempre hay cis y trans', error: 'HC4', siFuera: 'Habría cis y trans si los dos carbonos estuvieran unidos por un enlace doble. Los Cl solos no lo deciden.' },
       ],
-      dibujo: figura([mover(alqueno(ALQ.cis.g), 0, 0, '')], { escala: 48, alto: 170 }),
-      revelar: figura([mover(alqueno(ALQ.cis.g), 0, 0, 'a'), mover(alqueno(ALQ.trans.g), 4.3, 0, 'b')], { escala: 30, alto: 170, textos: [{ x: 0.65, y: 1.5, t: 'cis' }, { x: 4.95, y: 1.5, t: 'trans' }, { x: 2.8, y: -1.35, t: 'el doble no gira', color: 'h' }] }),
-      coincide: 'Coincide: el doble enlace fija a los grupos en su lado.',
-      noCoincide: 'Para pasar de cis a trans habría que romper el doble enlace: no basta girar.',
+      dibujo: figura(DICLOROETANO, { escala: 30, alto: 170 }),
+      revelar: figura(DICLOROETANO, { escala: 30, alto: 170, textos: [{ x: 3.1, y: 1.9, t: 'el simple gira: una sola molécula', color: 'd' }] }),
+      coincide: 'Coincide: el enlace simple gira. El doble no gira, y por eso fija cis y trans.',
+      noCoincide: 'El enlace simple gira y lleva de un dibujo al otro. El doble no gira: por eso hay cis y trans.',
     },
     mira: {
       datos: figura([
@@ -850,6 +863,7 @@
       pasos: [
         { estado: { corte: 1 }, texto: 'cis y trans: los mismos átomos y las mismas uniones.', ecuacion: ['C₄H₈'] },
         { estado: { corte: 2 }, texto: 'Cada C del doble lleva dos grupos distintos: CH₃ y H.', ecuacion: ['CH₃ ≠ H en los dos carbonos'] },
+        { estado: { corte: 2 }, texto: 'El enlace doble no deja girar un carbono respecto del otro: por eso cis y trans son dos moléculas distintas.' },
         { estado: { corte: 3 }, texto: 'Butan-2-ol: un C con cuatro grupos distintos, y su espejo.', ecuacion: ['H, OH, CH₃, CH₂CH₃'] },
         { estado: { corte: 3 }, texto: 'En el espacio, esas dos versiones no se superponen: isómeros ópticos.' },
       ],
@@ -857,7 +871,7 @@
     regla: {
       // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q24): dos grupos distintos en cada carbono
       // dan dos isómeros; los nombres cis y trans piden un grupo comparable en cada extremo (si no, se usa E/Z).
-      texto: 'Un doble enlace da dos isómeros si cada carbono lleva dos grupos distintos; se llaman cis y trans cuando cada extremo tiene un grupo comparable, como un H a cada lado (si no, se usa E/Z). Un carbono con cuatro grupos distintos suele dar dos isómeros ópticos, uno espejo del otro.',
+      texto: 'Un enlace doble no deja girar un carbono respecto del otro. Por eso da dos isómeros si cada carbono lleva dos grupos distintos; se llaman cis y trans cuando cada extremo tiene un grupo comparable, como un H (si no, se usa E/Z). Un carbono con cuatro grupos distintos suele dar dos isómeros ópticos, uno espejo del otro.',
       ecuacion: ['cis: mismo lado', '   ·   ', 'trans: lados opuestos'],
       condicion: '«cuatro grupos distintos» es una guía, no un criterio universal: decide que la molécula y su espejo no se superpongan.',
       voz: 'Revisa los dos grupos de cada carbono antes de decidir.',
@@ -1235,7 +1249,9 @@
         pista: 'Elige «Dos anillos», pon la lámina y míralos de costado.' },
       { texto: 'Detén el etano con los H de arriba justo entre los de abajo.',
         logrado: v => { const e = m3(v); return e.caso === 'simple' && e.moleculas[0].forma === 'alternada'; },
-        bien: 'Quedó alternado, y sigue siendo etano: girar un enlace simple no crea otra molécula.',
+        // 22 dic 2026 (regla 3): el `bien` ya no dice que girar un enlace simple no crea otra molécula; eso pregunta
+        // ahora la Predice de la idea 5.
+        bien: 'Quedó alternado. Con 60° más, los H de arriba tapan a los de abajo.',
         pista: 'Pausa el giro y llévalo a 60°, 180° o 300°.' },
       { texto: 'Guarda dos parejas distintas en las que ambos modelos tengan la misma fórmula.',
         logrado: (v, guardados) => new Set(guardados.filter(g => m3(g).mismaFormula).map(g => g.caso)).size >= 2,

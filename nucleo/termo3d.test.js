@@ -35,3 +35,13 @@ test('la energía cuadra en cada instante y las columnas miden lo mismo: lo que 
 test('medidas reales: 0,5 L en un cilindro de 3,2 cm de radio son 15,5 cm, y las pesas de 100 kPa, unos 18 cm de plomo', () => {
   casi(D.altura(0.5, 0.032), 0.15542, 1e-4); casi(D.pesas(200, 0.032), 0.1843, 1e-3); casi(D.pesas(100, 0.032), 0);
 });
+test('el reloj a medio paso: las energías salen de t redondeado al centésimo y lo que se rotula cuadra', () => {
+  // Pistón libre, aire, 50 J, t = 0,1388 → 0,14: Q = 7 J, ΔU = 5/7 · 7 = 5 J, W = 2 J (antes: «6,9 J = 5 J + 2 J»).
+  const r = D.escena({ caso: 'libre', gas: 'diatomico', E: 50, t: 0.1388 });
+  casi(r.Q, 7); casi(r.dU, 5); casi(r.W, 2);
+  assert.deepEqual([r.entra.rotulo].concat(r.sale.map(s => s.rotulo)), ['Q = 7 J', 'ΔU = 5 J', 'W = 2 J']);
+  // Motor, 50 J, t = 0,7312 → 0,73: Qcal = 36,5 J; W = Qfrío = 18,25 J, con las letras de la unidad. El volante sigue a t.
+  const m = D.escena({ caso: 'motor', gas: 'diatomico', E: 50, t: 0.7312 });
+  casi(m.Q, 36.5); casi(m.W, 18.25); casi(m.Qf, 18.25); casi(m.motor.giro, 2 * Math.PI * 0.7312);
+  assert.deepEqual([m.entra.rotulo].concat(m.sale.map(s => s.rotulo)), ['Qcal = 36,5 J', 'Qfrío = 18,25 J', 'W = 18,25 J']);
+});

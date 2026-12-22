@@ -27,6 +27,7 @@
     madera: '#d3b184', maderaOsc: '#b89468', tierra: '#c4b59c', asfalto: '#8a8a90', raya: '#fbf7ea', senal: '#f3cf4a', ropa: '#5b7fb8', piel: '#dcb08c', pelo: '#40352f',
   };
   const K = 0.52;
+  const ATRAS = 'Desde atrás, la recta se ve invertida; m no cambia.';
   const lista = x => (Array.isArray(x) ? x : []);
   const vistaDe = d => d.vista || { giro: -24, inclinacion: 12 };
   const aEsc = (d, p) => { const c = d.centro || [0, 0, 0]; return [(p[0] - c[0]) * K, (p[1] - c[1]) * K, ((p[2] || 0) - c[2]) * K]; };
@@ -133,7 +134,7 @@
         return m;
       };
       lista(d.solidos).forEach(s => grupo.add(armar(s, V)));
-      const moviles = lista(d.moviles).map(q => { const g = new T.Group(); q.partes.forEach(s => g.add(armar(s, p => new T.Vector3(p[0] * K, p[1] * K, p[2] * K)))); grupo.add(g); return g; });
+      const moviles = lista(d.moviles).map(q => { const g = new T.Group(); q.partes.forEach(s => g.add(armar(s, p => new T.Vector3(p[0] * K, p[1] * K, p[2] * K)))); if (q.dice) g.userData.texto = q.dice; grupo.add(g); return g; });
       // La medida: se ve a través de los objetos.
       const sobre = (m, orden) => { m.material.depthTest = false; m.material.transparent = true; m.renderOrder = orden; grupo.add(m); return m; };
       const plana = c => new T.MeshBasicMaterial({ color: new T.Color(c) });
@@ -142,7 +143,13 @@
       lista(d.lineas).forEach((l, i) => raya(V(l.de), V(l.a), 0.034 * l.grosor, color(l.color), 10 + i));
       if (lista(d.arco).length > 1) sobre(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(d.arco.map(V)), 24, 0.018, 8), plana(color('c-o'))), 15);
       if (d.recto) d.recto.slice(1).forEach((p, i) => raya(V(d.recto[i]), V(p), 0.016, tinta, 16));
-      const rotulos = lista(d.rotulos).map(r => { const pos = V(r.en); return { pos, el: h.etiqueta(pos, r.texto, r.color ? { color: r.color } : {}) }; });
+      // Las medidas se ven a través de los objetos, y sus rótulos también: al girar quedaban detrás del vidrio o de la
+      // figura y el kit los atenuaba hasta no leerse (auditoría del 22 dic). Esta opacidad gana a la clase «tapado».
+      const claro = el => { if (el && el.style) el.style.opacity = '1'; return el; };
+      const rotulos = lista(d.rotulos).map(r => { const pos = V(r.en); return { pos, el: claro(h.etiqueta(pos, r.texto, r.color ? { color: r.color } : {})) }; });
+      // Aviso de la vista desde atrás: ahí la derecha y la izquierda se cruzan y una recta que sube parece bajar.
+      const aviso = claro(h.etiqueta(V([0, 0, 0]), ATRAS, {}));
+      if (aviso && aviso.style) aviso.style.visibility = 'hidden';
       // Antes de cada cuadro, también al girar con el dedo: se esconde el fondo si se mira desde atrás y se separan los
       // rótulos que se pisarían.
       const piso = grupo.children[0];
@@ -151,6 +158,8 @@
         const W = r.domElement.clientWidth, H = r.domElement.clientHeight; if (!W || !H) return;
         const deFrente = grupo.worldToLocal(camara.position.clone()).z > 0;
         deAtras.forEach(o => { o.visible = deFrente; });
+        // El aviso va arriba, al centro del cuadro, y solo se ve mirando desde atrás.
+        if (aviso && aviso.style) { aviso.style.visibility = deFrente ? 'hidden' : 'visible'; h.moverEtiqueta(aviso, grupo.worldToLocal(new T.Vector3(0, 0.84, 0.5).unproject(camara))); }
         const nd = [], cs = rotulos.map((q, i) => {
           if (!q.w) { q.w = q.el.offsetWidth; q.h = q.el.offsetHeight; }
           const v = nd[i] = grupo.localToWorld(q.pos.clone()).project(camara);
@@ -163,8 +172,9 @@
       };
       grupo.userData.vivos = { moviles };
       SPEC.mover(T, grupo, d);
-      return { tocables: [], aria: alt(d) };
+      return { tocables: moviles.filter(g => g.userData.texto), aria: alt(d) };
     },
+    tocar: o => (o && o.userData && o.userData.texto) || '',
     forma,
     mover(T, grupo, d) {
       const q = grupo.userData.vivos; if (!q) return false;
@@ -173,5 +183,5 @@
     },
   };
   const montar = (el, op) => Kit.vivo3d.montar(el, SPEC, op);
-  return { id: 'trig-pendiente-3d', dibujar, alt, montar, girar, forma, mallas, separar, OBJ, VAR };
+  return { id: 'trig-pendiente-3d', dibujar, alt, montar, girar, forma, mallas, separar, OBJ, VAR, ATRAS };
 });

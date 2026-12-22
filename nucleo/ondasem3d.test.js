@@ -7,9 +7,9 @@ const punto = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
 const ANGS = [0, 15, 30, 45, 60, 75, 90];
 
 test('λ, f y cuántas λ caben en cada lugar, contra la cuenta a mano', () => {
-  // [caso, f, λ, λ que caben]: 3e8/1e8 = 3 m, 3000/3 = 1000; 3e8/2,45e9 = 0,12245 m, 0,306/0,12245 = 2,499;
+  // [caso, f, λ, λ que caben]: 3e8/1,5e6 = 200 m, 3000/200 = 15; 3e8/2,45e9 = 0,12245 m, 0,306/0,12245 = 2,499;
   // 3e8/9,4e-7 = 3,1915e14, 3/9,4e-7 = 3,1915e6; 3e8/5,5e-7 = 5,4545e14, 1,5e11/5,5e-7 = 2,7273e17; 3e8/2e-11 = 1,5e19, 1/2e-11 = 5e10.
-  for (const [caso, f, l, n] of [['radio', 1e8, 3, 1000], ['horno', 2.45e9, 0.122449, 2.499], ['remoto', 3.191489e14, 9.4e-7, 3191489],
+  for (const [caso, f, l, n] of [['radio', 1.5e6, 200, 15], ['horno', 2.45e9, 0.122449, 2.499], ['remoto', 3.191489e14, 9.4e-7, 3191489],
     ['sol', 5.454545e14, 5.5e-7, 2.727273e17], ['placa', 1.5e19, 2e-11, 5e10]]) {
     const r = O.escena({ caso, ang: 0, t: 0 });
     cerca(r.f, f, 1e-5); cerca(r.lambda, l, 1e-5); cerca(r.caben, n, 1e-5);

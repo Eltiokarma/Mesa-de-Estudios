@@ -6,6 +6,9 @@
  *   corre  se traslada
  *   voltea da la vuelta como una hoja, alrededor de un eje horizontal, y se traslada
  * Proporciones exactas: en la carpa y el techo la cara, su altura vertical y su avance forman un triángulo 3-4-5.
+ * La cometa es un rombo (auditoría del 22 dic 2026): sus varillas son las diagonales d₁ y d₂, a escuadra y cruzadas por
+ * el medio de las dos. Llegan en val.d1 y val.d2 (un caso guardado antes trae b y h, y se leen de ahí). Así la mesa
+ * repite la regla del rombo (idea 3) y no resuelve la Predice de la idea 4, cuya cometa no se cruza por el medio.
  */
 (function (root, fabrica) {
   const api = fabrica();
@@ -21,6 +24,7 @@
   const areaDe = P => Math.abs(P.reduce((s, p, i) => { const q = P[(i + 1) % P.length]; return s + p[0] * q[1] - p[1] * q[0]; }, 0)) / 2;
 
   // La cara de cada caso: contorno, piezas del corte, resultado y dónde van la base y la altura (en el plano de la cara).
+  // En la cometa, b es la diagonal d₁ (la varilla larga, de punta a cola) y h, la diagonal d₂.
   function figura(caso, b, h) {
     if (caso === 'carpa') return {
       contorno: [[0, 0], [b, 0], [b / 2, h]], base: [[0, 0], [b, 0]], altura: [[b / 2, 0], [b / 2, h]],
@@ -37,7 +41,7 @@
       piezas: [{ puntos: [[1, 0], [B - 1, 0], [B - 1, h / 2], [B - 2, h], [2, h], [1, h / 2]] },
         { puntos: [[0, 0], [1, 0], [1, h / 2]], gira: [1, h / 2] }, { puntos: [[B - 1, 0], [B, 0], [B - 1, h / 2]], gira: [B - 1, h / 2] }],
       final: [[1, 0], [B - 1, 0], [B - 1, h], [1, h]] }; }
-    if (caso === 'cometa') { const c = 0.65 * b, m = h / 2; return {
+    if (caso === 'cometa') { const c = b / 2, m = h / 2; return { cruce: c,
       contorno: [[0, 0], [m, c], [0, b], [-m, c]], base: [[0, 0], [0, b]], altura: [[-m, c], [m, c]],
       piezas: [{ puntos: [[0, 0], [0, b], [-m, c]] }, { puntos: [[0, c], [m, c], [0, b]], voltea: (b + c) / 2, corre: [-m, 0] },
         { puntos: [[0, 0], [m, c], [0, c]], voltea: c / 2, corre: [-m, 0] }],
@@ -78,26 +82,29 @@
     carpa: (b, h, S) => `Carpa: una cara triangular de base ${num(b)} m y altura ${num(h)} m, medida sobre la tela. El mástil, vertical, mide ${num(0.8 * h)} m. Área de la cara: ${num(S)} m².`,
     techo: (b, h, S) => `Techo: una cara en trapecio, con bases de ${num(b + 4)} m y ${num(b)} m y altura ${num(h)} m, medida sobre el techo. Del alero a la cumbrera sube ${num(0.6 * h)} m. Área de la cara: ${num(S)} m².`,
     vela: (b, h, S) => `Vela triangular de base ${num(b)} m y altura ${num(h)} m. Área: ${num(S)} m².`,
-    cometa: (b, h, S) => `Cometa con varillas a escuadra de ${num(b)} dm y ${num(h)} dm. Área: ${num(S)} dm².`,
+    cometa: (b, h, S) => `Cometa en rombo: sus varillas, a escuadra y cruzadas por el medio, miden d₁ = ${num(b)} dm y d₂ = ${num(h)} dm. Área: ${num(S)} dm².`,
     mural: (b, h, S) => `Mural en paralelogramo junto a una escalera: el lado vertical mide ${num(b)} m y la distancia entre los lados verticales, ${num(h)} m. Área: ${num(S)} m².`,
   };
   function escena(val) {
-    const caso = CASOS.includes(val.caso) ? val.caso : 'carpa', b = val.b, h = val.h, F = figura(caso, b, h), M = marcoDe(caso, b, h, F.B);
-    const s = avance(val.corte || 0), S = areaDe(F.contorno), u = caso === 'cometa' ? 'dm' : 'm', E = p => enEspacio(M, p);
+    const caso = CASOS.includes(val.caso) ? val.caso : 'carpa', rombo = caso === 'cometa', de = (x, y) => (rombo && Number.isFinite(x) ? x : y);
+    const b = de(val.d1, val.b), h = de(val.d2, val.h), F = figura(caso, b, h), M = marcoDe(caso, b, h, F.B);
+    const s = avance(val.corte || 0), S = areaDe(F.contorno), u = rombo ? 'dm' : 'm', E = p => enEspacio(M, p), frente = val.mira === 'frente';
     const alto = 0.06, seg = (id, l, color, rotulo) => ({ id, de: E([...l[0], alto]), a: E([...l[1], alto]), color, rotulo });
-    const medidas = [seg('b', F.base, 'c-o', `b = ${num(b)} ${u}`), seg('h', F.altura, 'c-h', `h = ${num(h)} ${u}`)];
+    const medidas = rombo ? [seg('d1', F.base, 'c-o', `d₁ = ${num(b)} ${u}`), seg('d2', F.altura, 'c-i', `d₂ = ${num(h)} ${u}`)]
+      : [seg('b', F.base, 'c-o', `b = ${num(b)} ${u}`), seg('h', F.altura, 'c-h', `h = ${num(h)} ${u}`)];
     if (F.B) medidas.push(seg('B', F.baseMayor, 'c-i', `B = ${num(F.B)} m`));
-    // La altura vertical, que no es la de la cara: en tinta y punteada.
-    if (caso === 'carpa') medidas.push({ id: 'otra', de: [0, 0, 0], a: [0, 0.8 * h, 0], color: null, punteada: true, rotulo: `mástil ${num(0.8 * h)} m` });
-    if (caso === 'techo') medidas.push({ id: 'otra', de: [0, 2.4, 0], a: [0, 2.4 + 0.6 * h, 0], color: null, punteada: true, rotulo: `sube ${num(0.6 * h)} m` });
+    // La altura vertical, que no es la de la cara: en tinta y punteada. De frente no se dibuja: se proyecta justo sobre
+    // la altura de la cara y su rótulo parecería nombrarla (auditoría del 22 dic 2026).
+    if (caso === 'carpa' && !frente) medidas.push({ id: 'otra', de: [0, 0, 0], a: [0, 0.8 * h, 0], color: null, punteada: true, rotulo: `mástil ${num(0.8 * h)} m` });
+    if (caso === 'techo' && !frente) medidas.push({ id: 'otra', de: [0, 2.4, 0], a: [0, 2.4 + 0.6 * h, 0], color: null, punteada: true, rotulo: `sube ${num(0.6 * h)} m` });
     const pts = F.contorno.concat(F.final).map(p => E(p));
-    if (caso !== 'cometa') pts.push([0, 0, 0]);
+    if (!rombo) pts.push([0, 0, 0]);
     const lim = [0, 1, 2].map(i => [Math.min(...pts.map(p => p[i])), Math.max(...pts.map(p => p[i]))]);
-    const ancho = Math.max(...lim.map(l => l[1] - l[0])), frente = val.mira === 'frente';
+    const ancho = Math.max(...lim.map(l => l[1] - l[0]));
     return { caso, S, unidad: `${u}²`, frente, datos: {
-      caso, b, h, B: F.B || null, marco: M, contorno: F.contorno, final: F.final, avance: s,
+      caso, b, h, B: F.B || null, cruce: F.cruce || null, marco: M, contorno: F.contorno, final: F.final, avance: s,
       piezas: F.piezas.map(p => ({ puntos: p.puntos, pose: pose(p, s) })), medidas,
-      vista: frente ? deFrente(M.n) : VISTAS[caso], frente, centro: lim.map(l => (l[0] + l[1]) / 2), escala: 3.7 / Math.max(caso === 'cometa' ? 4.4 : 5, ancho), alt: DICE[caso](b, h, S) } };
+      vista: frente ? deFrente(M.n) : VISTAS[caso], frente, centro: lim.map(l => (l[0] + l[1]) / 2), escala: 3.7 / Math.max(rombo ? 4.4 : 5, ancho), alt: DICE[caso](b, h, S) } };
   }
   return { CASOS, figura, pose, llevar, avance, areaDe, enEspacio, deFrente, escena, num };
 });

@@ -344,7 +344,7 @@ test('«En el mundo»: hechos que la regla explica (sin historia de Cavalieri ni
 });
 
 test('mesa 3D «Superficies que se cortan»: va primera y cada reto se logra con lo pedido, no con el caso inicial', () => {
-  const m = def.laboratorio[0], ini = { caso: 'carpa', mira: 'lugar', b: 4, h: 4, corte: 0 }, v = x => Object.assign({}, ini, x);
+  const m = def.laboratorio[0], ini = { caso: 'carpa', mira: 'lugar', b: 4, h: 4, d1: 6, d2: 4, corte: 0 }, v = x => Object.assign({}, ini, x);
   assert.equal(m.id, 'superficies-3d');
   const ok = (i, x, gs = []) => !!m.invitaciones[i].logrado(x, gs);
   m.invitaciones.forEach((_, i) => assert.equal(ok(i, ini), false, `reto ${i + 1} ya logrado al abrir`));
@@ -352,7 +352,30 @@ test('mesa 3D «Superficies que se cortan»: va primera y cada reto se logra con
   assert.ok(ok(1, v({ caso: 'techo', corte: 1 }))); assert.ok(!ok(1, v({ caso: 'techo', corte: 0.5 })));
   const vela = v({ caso: 'vela' }), mural = v({ caso: 'mural' });
   assert.ok(ok(2, mural, [vela, mural])); assert.ok(ok(2, vela, [mural, vela])); assert.ok(!ok(2, mural, [vela])); assert.ok(!ok(2, v({ caso: 'mural', h: 5 }), [vela, v({ caso: 'mural', h: 5 })]));
-  assert.ok(ok(3, v({ caso: 'cometa', corte: 0.5 })));
+  assert.ok(ok(3, v({ caso: 'cometa', corte: 0.5 }))); assert.ok(!ok(3, v({ caso: 'cometa', corte: 1 }))); assert.ok(!ok(3, v({ caso: 'vela', corte: 0.5 })));
   const t1 = v({ caso: 'techo' }), t2 = v({ caso: 'techo', b: 6, h: 3 });   // (8 + 4)·4÷2 = 24 y (10 + 6)·3÷2 = 24
   assert.ok(ok(4, t2, [t1, t2])); assert.ok(!ok(4, t2, [t2]));
+});
+
+test('mesa 3D: la cometa es un rombo con d₁ y d₂, y no muestra la cometa de la Predice de la idea 4', () => {
+  const T = require('../../../nucleo/teoria.js'), m = def.laboratorio[0], ini = T.inicio(m), co = Object.assign({}, ini, { caso: 'cometa' });
+  assert.deepEqual([ini.d1, ini.d2], [6, 4]);
+  // 6 · 4 ÷ 2 = 12 dm²; con d₁ = 5 y d₂ = 3, 5 · 3 ÷ 2 = 7,5 dm².
+  assert.equal(plano(m.lectura(co)), 'S = 6 · 4 ÷ 2 = 12 dm²');
+  assert.equal(plano(m.lectura(Object.assign({}, co, { d1: 5, d2: 3 }))), 'S = 5 · 3 ÷ 2 = 7,5 dm²');
+  assert.deepEqual(m.lectura(co).filter(x => x.v).map(x => x.v), ['c-o', 'c-i']);
+  // En la cometa actúan d₁ y d₂ y se apagan b y h; en las otras caras, al revés.
+  const a = T.actuan(m, co), b = T.actuan(m, ini);
+  assert.deepEqual([a.b, a.h, a.d1, a.d2], [false, false, true, true]);
+  assert.deepEqual([b.b, b.h, b.d1, b.d2], [true, true, false, false]);
+  // Es rombo en todo el recorrido (el cruce parte las dos varillas por la mitad), y la Predice sigue preguntando por
+  // una cometa que no se cruza por el medio, con sus 90 cm y 60 cm fuera del alcance de la mesa (6 dm).
+  for (let d1 = 3; d1 <= 6; d1++) for (let d2 = 3; d2 <= 6; d2++) {
+    const d = m.dibujo(Object.assign({}, co, { d1, d2 })).datos;
+    assert.equal(d.cruce, d1 / 2); assert.deepEqual(d.contorno, [[0, 0], [d2 / 2, d1 / 2], [0, d1], [-d2 / 2, d1 / 2]]);
+    assert.ok(d.medidas.every(x => /^d[₁₂] = /.test(x.rotulo)));
+  }
+  const pr = def.ideas.find(i => i.id === 'trapecios-y-trapezoides').predice;
+  assert.match(plano(pr.pregunta), /Ninguna cruza por el medio de la otra/);
+  assert.ok(pr.opciones.some(o => /no es un rombo/.test(plano(o.texto))));
 });

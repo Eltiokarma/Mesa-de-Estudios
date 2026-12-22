@@ -6,7 +6,9 @@
  *
  *   escena({ caso, f, b, t }) → { datos, E, ... }
  *     caso  'tres'     una lámpara sobre tres placas: sodio, zinc y platino
- *           'rojo'     una placa de sodio con un reflector rojo (4,5 × 10¹⁴ Hz, brillo b) y una lamparita de frecuencia f
+ *           'reflector' una placa de sodio con un reflector verde (6 × 10¹⁴ Hz, brillo b) y una lamparita de frecuencia f: los dos
+ *                      arrancan electrones; el reflector, muchos y lentos. (Hasta el 22 dic era un reflector rojo bajo el umbral:
+ *                      era el caso de la Predice de la idea 1, y la mesa no lo muestra.)
  *           'zinc'     una placa de zinc sobre un electroscopio con carga negativa: si salen electrones, se cierra
  *           'freno'    un tubo de vidrio con placa de sodio y una pila de 1,5 V al revés, que frena a los electrones
  *           'sensor'   el sensor de una faja: un rayo de luz, una celda de cesio y una caja que lo corta al pasar
@@ -24,11 +26,11 @@
   else root.Fotoelectrico3D = api;
 })(typeof self !== 'undefined' ? self : this, function (motor) {
   'use strict';
-  const CASOS = ['tres', 'rojo', 'zinc', 'freno', 'sensor'];
+  const CASOS = ['tres', 'reflector', 'zinc', 'freno', 'sensor'];
   const PHI = { sodio: 2.3, zinc: 4.3, platino: 5.6, cesio: 2.1 };
   // Las constantes de contenido/teoria/fisica/fisica-moderna.js: así hf sale igual en todas las mesas de la unidad.
   const H = 6.63e-34, EV = 1.6e-19, C = 3e8;
-  const F_ROJO = 4.5, V_PILA = 1.5, T = 4, VIAJE = 0.7, VEL = 0.8, K_E = 0.3, MESA = -1.2;
+  const F_REFLECTOR = 6, V_PILA = 1.5, T = 4, VIAJE = 0.7, VEL = 0.8, K_E = 0.3, MESA = -1.2;
   const REPARTO = [1, 0.55, 0.8, 0.35];
   const CARGA = 12;                         // electrones de más que se dibujan en el electroscopio al empezar
   const ANG_LAMINAS = 38;                   // grados que abre cada laminilla con toda la carga
@@ -101,20 +103,22 @@
       alt: `Una lámpara con fotones de ${eV(L.E)} ilumina placas de sodio, zinc y platino: ${salen.length ? `salen electrones de ${salen.join(', ')}` : 'no salen electrones de ninguna'}.` } };
   }
 
-  // ---------- 2. Reflector rojo contra lamparita ----------
-  function rojo({ f, b, t }) {
-    const R = luz(F_ROJO), L = luz(f), fotones = [], electrones = [], c = [0, MESA + 0.32, 0.45], n = [0, 1, 0];
+  // ---------- 2. Reflector verde contra lamparita ----------
+  // Dos columnas con Kmáx: sus rótulos van separados y sin «eV», como en los tres metales, para que quepan a 360 px.
+  const kCorto = (c, d) => rotK(c, d).map(e => Object.assign(e, { texto: `Kmáx ${f_(c.k)}` }));
+  function reflector({ f, b, t }) {
+    const R = luz(F_REFLECTOR), L = luz(f), fotones = [], electrones = [], c = [0, MESA + 0.32, 0.45], n = [0, 1, 0];
     const deR = [-1.45, 0.95, 0.6], deL = [1.5, 0.75, 0.6];
     const placa = { en: c, tam: [2.6, 0.08, 1.1], rx: 0, metal: 'sodio' };
     const eR = chorro({ n: 6 * b, luz: R, de: deR, puntos: puntos([-0.6, c[1] + 0.05, 0.45], [0.55, 0, 0], [0, 0, 0.4]), phi: PHI.sodio, normal: n, tope: 1.5 }, t, fotones, electrones);
     const eL = chorro({ n: 3, luz: L, de: deL, puntos: puntos([0.7, c[1] + 0.05, 0.45], [0.35, 0, 0], [0, 0, 0.3]), phi: PHI.sodio, normal: n, tope: 1.5, desfase: 0.5 }, t, fotones, electrones);
     const c1 = columna('sodio', R.E, -0.75, -0.8), c2 = columna('sodio', L.E, 0.75, -0.8), k = c2.k;
-    return { E: L.E, Erojo: R.E, k, deRojo: eR, deLampara: eL, salen: sale(L.E, PHI.sodio) ? ['lamparita'] : [], datos: {
+    return { E: L.E, Ereflector: R.E, k, kReflector: c1.k, deReflector: eR, deLampara: eL, salen: sale(L.E, PHI.sodio) ? ['lamparita'] : [], datos: {
       placas: [placa], columnas: [c1, c2], fotones, electrones,
       lamparas: [{ en: deR, hacia: [-0.6, c[1], 0.45], r: 0.42, haz: 0.62, color: R.color, grande: true }, { en: deL, hacia: [0.7, c[1], 0.45], r: 0.17, haz: 0.4, color: L.color }],
-      etiquetas: [{ en: [-1.3, 1.65, 0.6], texto: `rojo: hf = ${eV(R.E)}`, color: 'c-h' }, { en: [1.4, 1.2, 0.6], texto: `hf = ${eV(L.E)}`, color: 'c-h' },
-        { en: [0, MESA - 0.02, 1.15], texto: 'sodio' }, rotPhi(c1, 'φ = 2,3 eV', [0, 0, 0.1])].concat(rotK(c2)),
-      alt: `Un reflector rojo de brillo ${b} (fotones de ${eV(R.E)}) y una lamparita (fotones de ${eV(L.E)}) iluminan una placa de sodio: el rojo no arranca ningún electrón; la lamparita ${k > 0 ? `sí, con Kmáx = ${eV(k)}` : 'tampoco'}.` } };
+      etiquetas: [{ en: [-1.3, 1.65, 0.6], texto: `verde: hf = ${eV(R.E)}`, color: 'c-h' }, { en: [1.4, 1.2, 0.6], texto: `hf = ${eV(L.E)}`, color: 'c-h' },
+        { en: [0, MESA - 0.02, 1.15], texto: 'sodio' }, rotPhi(c1, 'φ = 2,3 eV', [0, 0, 0.1])].concat(kCorto(c1, [-0.6, -0.1, 0]), kCorto(c2, [0.6, 0.3, 0])),
+      alt: `Un reflector verde de brillo ${b} (fotones de ${eV(R.E)}) y una lamparita (fotones de ${eV(L.E)}) iluminan una placa de sodio: el reflector arranca muchos electrones con Kmáx = ${eV(c1.k)}; la lamparita ${k > 0 ? `arranca pocos, con Kmáx = ${eV(k)}` : 'no arranca ninguno'}.` } };
   }
 
   // ---------- 3. La placa de zinc sobre el electroscopio ----------
@@ -162,13 +166,13 @@
       alt: `Un rayo de luz (fotones de ${eV(L.E)}) cruza una faja hasta una celda de cesio: ${!sirve ? 'la luz no arranca electrones y el sensor no funciona' : tapado ? 'la caja corta la luz y la corriente se detiene' : 'la luz llega, salen electrones y hay corriente'}.` } };
   }
 
-  const ARMAR = { tres, rojo, zinc, freno, sensor };
-  const VISTA = { tres: { giro: -14, inclinacion: 16 }, rojo: { giro: -18, inclinacion: 18 }, zinc: { giro: -14, inclinacion: 12 }, freno: { giro: 24, inclinacion: 14 }, sensor: { giro: -26, inclinacion: 24 } };
+  const ARMAR = { tres, reflector, zinc, freno, sensor };
+  const VISTA = { tres: { giro: -14, inclinacion: 16 }, reflector: { giro: -18, inclinacion: 18 }, zinc: { giro: -14, inclinacion: 12 }, freno: { giro: 24, inclinacion: 14 }, sensor: { giro: -26, inclinacion: 24 } };
   function escena(val) {
     const caso = CASOS.includes(val.caso) ? val.caso : 'tres', r = ARMAR[caso]({ f: val.f, b: val.b, t: val.t || 0 });
     r.caso = caso;
     Object.assign(r.datos, { escena: caso, caso, vista: VISTA[caso], distancia: caso === 'sensor' ? 8.8 : 8.5 });
     return r;
   }
-  return { escena, luz, corta, CASOS, PHI, F_ROJO, V_PILA, T, VIAJE, K_E, MESA, TUBO, CARGA, ANG_LAMINAS };
+  return { escena, luz, corta, CASOS, PHI, F_REFLECTOR, V_PILA, T, VIAJE, K_E, MESA, TUBO, CARGA, ANG_LAMINAS };
 });

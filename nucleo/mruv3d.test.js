@@ -28,6 +28,26 @@ test('las fotos van a intervalos iguales, sobre la trayectoria y apartadas segú
   for (let i = 1; i < q.length; i++) { ok(q[i].en[2] - q[i - 1].en[2], 0.2 * D.K_T); ok(q[i].en[0], q[0].en[0]); }
   ok(q[3].en[1], r.datos.en[1], 'la foto de ahora está a la altura del cuerpo');
 });
-test('la pelota no dibuja a (la pregunta la Predice) y los demás sí', () => {
-  for (const c of D.CASOS) assert.equal(e(c, 'b', 0.4).datos.flechas.some(x => x.id === 'a'), c !== 'pelota');
+test('la pelota y el auto no dibujan a (la preguntan dos Predice) y los demás sí', () => {
+  for (const c of D.CASOS) for (const t of [0, 0.4, 9]) assert.equal(e(c, 'b', t).datos.flechas.some(x => x.id === 'a'), c !== 'pelota' && c !== 'auto', `${c} ${t}`);
+  // Ningún rótulo del auto dice su aceleración, ni su signo.
+  for (const t of [0, 1, 9]) assert.ok(!/a = |−5|m\/s²/.test(JSON.stringify(e('auto', 'b', t).datos)), `auto ${t}`);
+});
+test('el instante se redondea al centésimo: lo que se lee sale de la t que se muestra', () => {
+  // Patio, 6 m/s, con el reloj en 0,9714 s: se muestra 0,97 s y 6 · 0,97 − 5 · 0,97² = 1,1155 m; v = 6 − 9,7 = −3,7 m/s.
+  const r = e('pelota', 'b', 0.9714);
+  ok(r.t, 0.97); ok(r.s, 1.1155); ok(r.v, -3.7);
+  assert.equal(r.datos.riel.rotulo, 't = 0,97 s');
+  // El final no se redondea: el pozo sin rapidez de salida termina en √2,4 s, con sus 12 m justos.
+  // (1,546 s se redondearía a 1,55 s, que ya pasa de √2,4 = 1,5492 s: se queda en el final).
+  const z = e('pozo', 'a', 1.546);
+  assert.ok(!z.quieto); ok(z.t, Math.sqrt(2.4)); ok(z.s, 12);
+  ok(e('pozo', 'a', 9).s, 12);
+});
+test('el riel del tiempo lleva una marca por foto, a la altura de su foto', () => {
+  for (const c of D.CASOS) for (const dt of [0.2, 0.3, 0.4]) {
+    const r = e(c, 'b', 0.5, dt), m = r.datos.riel.marcas;
+    assert.equal(m.length, r.fotos.length, `${c} ${dt}`);
+    m.forEach((p, i) => { ok(p[2], D.Z0 + i * dt * D.K_T, `${c} marca ${i}`); ok(p[0], r.datos.riel.de[0]); ok(p[1], r.datos.riel.de[1]); });
+  }
 });

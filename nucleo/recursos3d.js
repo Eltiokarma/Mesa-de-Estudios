@@ -1,7 +1,11 @@
 /*
  * Motor de la mesa «Cuatro instalaciones por dentro» (Mesa 7, 22 dic 2026; quimica.recursos-naturales). Sin DOM.
- * Calcula qué hierve a la temperatura de un plato, cuánto cobre queda en la espuma y en los relaves, cuánto cobre se ha
- * depositado y dónde está cada átomo en Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂; y ubica los objetos que se mueven.
+ * Calcula qué se recoge en un plato de la torre según su temperatura, cuánto cobre queda en la espuma y en los relaves,
+ * cuánto cobre se ha depositado y dónde está cada átomo en Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂; y ubica los objetos que se mueven.
+ * Torre: el crudo entra caliente y sube como vapor; en cada plato se condensa y se recoge la fracción cuyo intervalo de
+ * ebullición incluye la temperatura del plato (gasolina, queroseno, diésel). Los gases no se condensan en la torre:
+ * salen por arriba. El residuo no llega a evaporarse: sale líquido por el fondo. Por eso «hierven» (la propiedad de la
+ * idea 1) no es lo mismo que lo que pasa en el plato, que da enPlato(T).
  * Solo usa datos de la teoría de la unidad (intervalos de ebullición, m_metal = m_mena · w · r, Cu²⁺ + 2e⁻ → Cu).
  *   escena({ caso, T (°C), w (%), r (%), t (0 a 1) }) → { …números, datos (para la pieza quim-recursos-3d) }
  * Medidas de la figura en unidades propias: la altura de la torre va de 0 a 400 °C en escala pareja (así se ve el
@@ -25,9 +29,16 @@
   const mez = (a, b, s) => a.map((x, i) => x + (b[i] - x) * s);
   const suave = s => { s = lim(s); return s * s * (3 - 2 * s); };
   const hierven = T => FRAC.filter(x => (x.a === null || T >= x.a) && (x.b === null || T <= x.b)).map(x => x.n);
+  // Lo que pasa en un plato a T: se recogen las fracciones que se condensan ahí (las tres del medio); bajo 30 °C nada se
+  // condensa y los gases salen por arriba; sobre 350 °C solo queda el residuo, que sale líquido por el fondo.
+  const MEDIO = ['gasolina', 'queroseno', 'diésel'];
+  const enPlato = T => ({ recogen: hierven(T).filter(n => MEDIO.includes(n)), arriba: T < 30, fondo: T > 350 });
   const yDe = T => 4.1 - 3.6 * T / 400;                // altura en la torre: arriba, frío; abajo, caliente
+  // Hacia dónde sale cada fracción (grados; 0 es hacia el que mira): los cinco tanques quedan por delante y a los lados,
+  // ninguno detrás de la torre ni de otro tanque en la vista inicial. La pieza quim-recursos-3d usa los mismos.
+  const GRADOS = [35, 100, -80, 65, -35];
   const SALIDA = FRAC.map((x, i) => {                  // la salida, a la mitad del intervalo; su tanque, alrededor
-    const T = ((x.a === null ? 0 : x.a) + (x.b === null ? 400 : x.b)) / 2, g = [35, 100, -100, 65, -60][i] * Math.PI / 180, R = 1.9;
+    const T = ((x.a === null ? 0 : x.a) + (x.b === null ? 400 : x.b)) / 2, g = GRADOS[i] * Math.PI / 180, R = 1.9;
     return { n: x.n, T, y: yDe(T), dir: [Math.sin(g), Math.cos(g)], tanque: [R * Math.sin(g), 0, R * Math.cos(g)] };
   });
   // Metal de la mena y metal que se recupera, en kg.
@@ -35,15 +46,17 @@
   const lado = kg => 0.16 * Math.cbrt(kg);             // cubo de cobre: su volumen es proporcional a sus kilos
 
   function torre(v) {
-    const h = hierven(v.T), bolas = [];
+    const pl = enPlato(v.T), h = pl.arriba ? ['gases'] : pl.fondo ? ['residuo'] : pl.recogen, bolas = [];
+    const T = `${num(v.T, 0)} °C`;
     SALIDA.forEach((s, i) => { for (let k = 0; k < 2; k++) {
       const q = (v.t + i * 0.13 + k * 0.5) % 1, x0 = 0.22 * Math.cos(i * 2.4 + k), z0 = 0.22 * Math.sin(i * 2.4 + k);
       const sub = suave(q / 0.6), sal = suave((q - 0.6) / 0.4);
       bolas.push({ p: q < 0.6 ? [x0, 0.15 + (s.y - 0.15) * sub, z0] : mez([x0, s.y, z0], [s.dir[0] * 1.55, s.y, s.dir[1] * 1.55], sal), r: 0.085, mat: s.n });
     } });
-    return { hierven: h, datos: { bolas, cajas: [], plato: yDe(v.T), activos: h,
+    return { hierven: hierven(v.T), recogen: pl.recogen, arriba: pl.arriba, fondo: pl.fondo, datos: { bolas, cajas: [], plato: yDe(v.T), activos: h,
       rotulos: SALIDA.map(s => ({ en: [s.tanque[0], 0.95, s.tanque[2]], texto: s.n, fuerte: h.includes(s.n) })).concat({ en: [0.05, yDe(v.T) + 0.14, 0.78], texto: `${num(v.T, 0)} °C`, color: 'c-h' }),
-      alt: `Torre de destilación abierta por delante, caliente abajo y fría arriba. En el plato a ${num(v.T, 0)} °C ${h.length > 1 || h[0] === 'gases' ? 'hierven' : 'hierve'}: ${h.join(' y ')}.` } };
+      alt: `Torre de destilación abierta por delante, caliente abajo y fría arriba. ${pl.arriba ? `A ${T} nada se condensa: los gases salen por arriba`
+        : pl.fondo ? `A ${T} el residuo sigue líquido y sale por el fondo` : `En el plato a ${T} ${h.length > 1 ? 'se recogen' : 'se recoge'}: ${h.join(' y ')}`}.` } };
   }
   function flotacion(v) {
     const c = cobre(v.w, v.r), suben = Math.round(v.r / 10), bolas = [];
@@ -59,7 +72,7 @@
       rotulos: [{ en: [2.15, s + 0.3, 0.3], texto: `espuma: ${num(c.sale)} kg`, color: 'c-d' }, { en: [-2.05, p + 0.3, 0.3], texto: `relaves: ${num(c.pierde)} kg` }, { en: [0, 2.6, 0], texto: `w = ${num(v.w)} %: ${num(c.roca)} kg de Cu`, color: 'c-o' }],
       alt: `Celda de flotación abierta por delante. De 1 000 kg de mena con ley ${num(v.w)} % (${num(c.roca)} kg de cobre), la espuma se lleva ${num(c.sale)} kg y en los relaves quedan ${num(c.pierde)} kg.` } });
   }
-  const E0 = 0.42, EC = 0.05, KE = 0.36 / 80;             // espesores: ánodo y cátodo al empezar; por kilo depositado
+  const E0 = 0.42, EC = 0.05, KE = 0.36 / 30;             // espesores: ánodo y cátodo al empezar; por kilo depositado (hasta 30 kg: ley 3 %, r 100 %)
   const PARES = [-1.05, 0, 1.05];
   function refino(v) {
     const c = cobre(v.w, v.r), dep = c.sale * v.t, cajas = [], bolas = [];
@@ -83,7 +96,7 @@
     }
     const etapa = t < 0.45 ? 'sube' : t < 0.6 ? 'reacciona' : 'separa';
     return { etapa, fe: t >= 0.95 ? 2 : 0, datos: { bolas, cajas: [],
-      rotulos: [{ en: [-1.15, etapa === 'separa' ? 0.5 : Y, 0.4], texto: etapa === 'separa' ? '2 Fe' : 'Fe₂O₃' }, { en: [1.25, bolas[2].p[1] + 0.1, 0.4], texto: etapa === 'separa' ? '3 CO₂' : '3 CO' }],
+      rotulos: [{ en: etapa === 'separa' ? [-1.1, 0.4, 1.5] : [-1.15, Y, 0.4], texto: etapa === 'separa' ? '2 Fe' : 'Fe₂O₃' }, { en: [1.25, bolas[2].p[1] + 0.1, 0.4], texto: etapa === 'separa' ? '3 CO₂' : '3 CO' }],
       alt: `Alto horno abierto por delante. ${etapa === 'sube' ? 'Suben tres CO hacia el óxido de hierro' : etapa === 'reacciona' ? 'Cada CO toma un oxígeno del Fe₂O₃' : 'Dos átomos de hierro bajan al crisol y tres CO₂ salen por arriba'}.` } };
   }
   const HACE = { torre, flotacion, refino, horno };
@@ -93,5 +106,5 @@
     Object.assign(e.datos, { escena: v.caso, caso: v.caso, vista: { giro, inclinacion }, distancia, centro: [0, cy, 0] });
     return Object.assign(e, { caso: v.caso });
   }
-  return { CASOS, FRAC, SALIDA, PARES, escena, hierven, cobre, yDe };
+  return { CASOS, FRAC, GRADOS, SALIDA, PARES, escena, hierven, enPlato, cobre, yDe };
 });

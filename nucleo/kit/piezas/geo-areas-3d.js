@@ -45,7 +45,7 @@
     out.push(`<polygon points="${pts(d.contorno.map(p => enMarco(d.marco, p)))}" fill="${OBJ.lona}" stroke="currentColor" stroke-dasharray="4 3"/>`);
     d.piezas.forEach((z, i) => out.push(`<polygon class="kit-pieza" data-prueba="1" points="${pts(z.puntos.map(p => enMarco(d.marco, llevar(p, z.pose))))}" fill="${TONOS[d.caso][i]}" stroke="currentColor" stroke-width="1.2"/>`));
     d.medidas.forEach(m => {
-      const a = p2(m.de), b = p2(m.a), c = m.color ? `var(--${m.color}, ${VAR[m.color]})` : 'currentColor', t = m.id === 'b' ? 0.25 : 0.6;
+      const a = p2(m.de), b = p2(m.a), c = m.color ? `var(--${m.color}, ${VAR[m.color]})` : 'currentColor', t = m.id === 'b' || m.id === 'd1' ? 0.25 : 0.6;
       out.push(`<line x1="${n1(a[0])}" y1="${n1(a[1])}" x2="${n1(b[0])}" y2="${n1(b[1])}" stroke="${c}" stroke-width="3"${m.punteada ? ' stroke-dasharray="5 4"' : ''}/><text x="${n1(a[0] + (b[0] - a[0]) * t + 5)}" y="${n1(a[1] + (b[1] - a[1]) * t - 5)}" fill="${c}" font-size="12" font-weight="700">${esc(m.rotulo)}</text>`);
     });
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(alt(d))} Vista plana." class="kit-svg" font-family="inherit">${out.join('')}</svg>`;
@@ -95,7 +95,7 @@
       ar.cono([-b * 0.35 - 1, 0.35, -b * 0.4 - 1], 1.1, 0.9, OBJ.isla); ar.cono([-b * 0.35 + 0.4, 0.2, -b * 0.4 - 1.2], 0.8, 0.6, OBJ.isla);
       for (const [x, z] of [[0.8, 0.9], [0.1, 0.65], [0.85, 0.1]]) ar.caja([b * x, -0.09, b * z + 1], [0.9, 0.03, 0.06], OBJ.nube);
     } else if (d.caso === 'cometa') {
-      const m = p => enMarco(d.marco, p), c = 0.65 * b;
+      const m = p => enMarco(d.marco, p), c = d.cruce;   // el cruce de las varillas lo da el motor (rombo: por el medio)
       ar.tubo(m([0, 0, -0.06]), m([0, b, -0.06]), 0.06, OBJ.cana); ar.tubo(m([-h / 2, c, -0.06]), m([h / 2, c, -0.06]), 0.06, OBJ.cana);
       // La cola, con sus moños, y el hilo que baja hacia quien la vuela.
       let a = m([0, 0]); const cola = [0.35, -0.3, 0.3, -0.25].map((dx, i) => [m([0, 0])[0] + dx, m([0, 0])[1] - 0.55 * (i + 1), m([0, 0])[2] - 0.15 * i]);
@@ -170,7 +170,7 @@
       d.medidas.forEach(m => {
         const c = m.color ? h.varCss(`--${m.color}`, VAR[m.color]) : tinta, en = t => m.de.map((x, i) => x + (m.a[i] - x) * t);
         if (m.punteada) for (let i = 0; i < 6; i++) tubo(en(i / 6), en((i + 0.55) / 6), 0.022, c, true); else tubo(m.de, m.a, 0.035, c, true);
-        const p = V(en(m.id === 'b' ? (d.caso === 'cometa' || d.caso === 'mural' ? 0.2 : d.caso === 'vela' ? 0.62 : 0.22) : m.id === 'B' ? 0.82 : m.punteada ? 1.14 : d.caso === 'cometa' ? 0.85 : 0.62));
+        const p = V(en(m.id === 'd1' ? 0.2 : m.id === 'd2' ? 0.85 : m.id === 'b' ? (d.caso === 'mural' ? 0.2 : d.caso === 'vela' ? 0.62 : 0.22) : m.id === 'B' ? 0.82 : m.punteada ? 1.14 : 0.62));
         rotulos.push({ pos: p, el: h.etiqueta(p, m.rotulo, m.color ? { color: m.color } : {}) });
       });
       // Antes de cada cuadro, con la vista del momento, se separan los rótulos que se pisarían.

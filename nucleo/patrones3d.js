@@ -131,7 +131,7 @@
       };
       muestra('esq', 3, q => q.p[0] === m && q.p[2] === -m && q.p[1] > n - 1, 0.7);
       muestra('ari', 2, q => q.p[0] === m && q.p[2] === -m, 0);
-      muestra('car', 1, q => q.p[0] === m && q.p[2] === 1 - m, -1.7);
+      muestra('car', 1, q => q.p[0] === m && q.p[2] === 1 - m, -1.2);   // −1,2 y no −1,7: más abajo, el tablero lo tapaba (auditoría del 22 dic)
     }
     return out;
   }

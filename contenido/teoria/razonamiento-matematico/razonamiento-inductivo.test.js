@@ -392,3 +392,55 @@ test('cierre M7: la prueba del curso (rm-26) dice filas y columnas: tres número
     for (let n = 1; n <= 3; n++) assert.ok(par[0][f].enunciado.includes(`${n + a} ${n + a === 1 ? 'fila' : 'filas'} de ${n + b}`), `${f}: rectángulo ${n}`);
   }
 });
+
+// La mesa 3D conserva el id de «El cubo que crece» y la app guarda los retos logrados por número: los retos 1 a 5 tienen
+// que ser los de esa mesa. Aquí se rehace la mesa vieja con las fórmulas del cubo pintado (8 esquinas, 12 · (n − 2) en las
+// aristas, 6 · (n − 2)² en las caras, (n − 2)³ adentro), sin el motor, y se recorren todos sus estados.
+test('auditoría 22 dic: los retos 1 a 5 de la mesa 3D son los de «El cubo que crece», en su número', () => {
+  const mesa = def.laboratorio.find(m => m.id === 'cubo-que-crece'), inv = mesa.invitaciones;
+  const c = n => ({ 3: 8, 2: 12 * (n - 2), 1: 6 * (n - 2) ** 2, 0: (n - 2) ** 3 });
+  const VIEJOS = [
+    v => v.n === 4 && v.sep >= 2 && v.ver === 0 && c(v.n)[0] > 0,
+    v => c(v.n)[2] === 36 && v.ver === 2,
+    v => c(v.n)[2] === 0,
+    v => c(v.n)[1] > c(v.n)[2],
+    (v, g) => g.some(x => x.n === 3) && g.some(x => x.n === 4),
+  ];
+  assert.equal(inv.length, 6);
+  const estados = [];
+  for (const n of [2, 3, 4, 5, 6]) for (const sep of [0, 1, 2, 3, 4]) for (const ver of [-1, 3, 2, 1, 0]) estados.push({ n, sep, ver });   // casos de la mesa vieja: sin `caso`
+  const guardados = [{ n: 3, sep: 0, ver: -1 }, { n: 4, sep: 0, ver: -1 }];
+  VIEJOS.forEach((viejo, k) => {
+    const logros = estados.filter(v => viejo(v, guardados));
+    assert.ok(logros.length > 0, `reto viejo ${k + 1}`);
+    for (const v of logros) assert.equal(inv[k].logrado(v, guardados), true, `reto ${k + 1}: quien logró el viejo con ${JSON.stringify(v)} logra el nuevo`);
+    assert.match(inv[k].texto, /cubo/, `reto ${k + 1}: dice que es del cubo`);
+  });
+  // Lo mismo con la mesa de hoy: cada reto se logra con sus controles y ninguno sale cumplido al abrir.
+  const abre = Object.fromEntries(mesa.controles.map(q => [q.id, q.inicio !== undefined ? q.inicio : q.opciones ? q.opciones[0].valor : q.min]));
+  assert.deepEqual(abre, { caso: 'cubo', n: 3, ver: 'paso', sep: 0 });
+  const hoy = [];
+  for (const q of mesa.controles[0].opciones) for (let n = 1; n <= 6; n++) for (const w of mesa.controles[2].opciones) hoy.push({ caso: q.valor, n, ver: w.valor, sep: 0 });
+  inv.forEach((r, k) => {
+    assert.equal(r.logrado(abre, []), false, `reto ${k + 1} cumplido al abrir`);
+    const sirven = hoy.filter(v => r.logrado(v, hoy));
+    assert.ok(sirven.length > 0, `reto ${k + 1} no se puede lograr`);
+    if (k < 4) assert.ok(sirven.every(v => v.caso === 'cubo'), `reto ${k + 1} se logra fuera del cubo`);
+  });
+  // El reto 5 mira lo guardado: valen dos cubos de lado 3 y 4, no otros patrones con esas n.
+  assert.equal(inv[4].logrado(abre, [{ caso: 'cubo', n: 3 }, { caso: 'cubo', n: 4 }]), true);
+  assert.equal(inv[4].logrado(abre, [{ caso: 'torre', n: 3 }, { caso: 'andenes', n: 4 }]), false);
+  assert.equal(inv[4].logrado(abre, [{ caso: 'cubo', n: 3 }, { caso: 'cubo', n: 5 }]), false);
+  // A mano: 36 = 12 · 3 solo con lado 5; todo esquinas solo con lado 2 (el cubo de un cubito no cuenta); una cara gana
+  // a dos (6 · (n − 2)² > 12 · (n − 2)) desde lado 5.
+  const ns = k => [...new Set(hoy.filter(v => inv[k].logrado(v, [])).map(v => v.n))];
+  assert.deepEqual(ns(0), [4]); assert.deepEqual(ns(1), [5]); assert.deepEqual(ns(2), [2]); assert.deepEqual(ns(3), [5, 6]);
+  // El reto 6 (dos patrones con el mismo total y la misma n): naranjas y andenes dan 30 con n = 4 (1 + 4 + 9 + 16 y 3 × 10).
+  assert.equal(inv[5].logrado(abre, [{ caso: 'naranjas', n: 4 }, { caso: 'andenes', n: 4 }]), true);
+  assert.equal(inv[5].logrado(abre, [{ caso: 'naranjas', n: 3 }, { caso: 'andenes', n: 3 }]), false);   // 14 y 18
+  // Un caso guardado con la mesa vieja (solo n, sep y ver) se abre como cubo, con los cuatro grupos de siempre.
+  const d = mesa.dibujo({ n: 4, sep: 2, ver: 0 }).datos;
+  assert.equal(d.caso, 'cubo'); assert.equal(d.piezas.length, 64); assert.equal(d.ver, 'dentro'); assert.equal(d.sep, 1); assert.equal(d.dentro, 8);
+  assert.equal(plano(mesa.lectura({ n: 4, sep: 2, ver: 0 })), '8 de 64 cubitos sin pintar');
+  assert.equal(plano(mesa.lectura({ n: 3, sep: 0, ver: -1 })), '8 con 3 · 12 con 2 · 6 con 1 · 1 sin pintar');
+});

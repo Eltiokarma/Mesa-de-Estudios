@@ -5,7 +5,8 @@
  * aquí solo se escala y se ubica, así la figura, la lectura y los retos usan el mismo número. Sin DOM: en el navegador es
  * window.Ondas3D (con MotorCircTrig ya cargado por `requiere`) y en Node, require('./ondas3d.js').
  *
- *   escena({ caso, A, B, C, D, x }) → { datos, y, alto, bajo, medio, T, inicio, real, … }
+ *   escena({ caso, A, B, C, D, x }) → { datos, y, alto, bajo, medio, T, inicio, real, periodo, unidad, sujeto }
+ *     sujeto: lo que sube y baja, para la lectura («El agua», «El foco», «El bloque», «La cuerda»).
  *     y = A sen(Bx + C) + D, con x y C en grados. En los cuatro casos x = 360° es una vuelta entera del reloj del lugar:
  *     'marea'    altura del agua en un muelle, en metros;                 360° = 1 día
  *     'rueda'    altura de un foco atado a un rayo de una bicicleta que gira en su soporte, en decímetros; 360° = 1 s
@@ -27,10 +28,10 @@
   const LARGO = 7.2, Z_PAPEL = -2.7, ALTO_PAPEL = 6.4, N = 96;
   // vuelta: lo que dura x = 360° en el lugar; cuanto: escribe esa duración dividida entre B.
   const LUGARES = {
-    marea: { nombre: 'la marea en el muelle', unidad: 'm', que: 'altura del agua', vuelta: 24, tiempo: 'h' },
-    rueda: { nombre: 'el foco en la rueda', unidad: 'dm', que: 'altura del foco', vuelta: 1, tiempo: 's' },
-    resorte: { nombre: 'el bloque en el resorte', unidad: 'dm', que: 'altura del bloque', vuelta: 2, tiempo: 's' },
-    cuerda: { nombre: 'la cuerda de guitarra', unidad: 'mm', que: 'altura de la cuerda', vuelta: 1 / 110, tiempo: 's' },
+    marea: { nombre: 'la marea en el muelle', unidad: 'm', que: 'altura del agua', sujeto: 'El agua', vuelta: 24, tiempo: 'h' },
+    rueda: { nombre: 'el foco en la rueda', unidad: 'dm', que: 'altura del foco', sujeto: 'El foco', vuelta: 1, tiempo: 's' },
+    resorte: { nombre: 'el bloque en el resorte', unidad: 'dm', que: 'altura del bloque', sujeto: 'El bloque', vuelta: 2, tiempo: 's' },
+    cuerda: { nombre: 'la cuerda de guitarra', unidad: 'mm', que: 'altura de la cuerda', sujeto: 'La cuerda', vuelta: 1 / 110, tiempo: 's' },
   };
   const CASOS = Object.keys(LUGARES);
   const f = (v, d = 2) => {
@@ -69,7 +70,7 @@
       textos: { A: `A = ${f(v.A)} ${u}`, D: `D = ${f(v.D)} ${u}`, T: `T = ${f(T)}°`, C: `x = 0: C = ${f(v.C)}°`, y: `y = ${f(y)} ${u}` },
       alt: `${L.nombre[0].toUpperCase()}${L.nombre.slice(1)}: la ${L.que} va de ${f(v.D - v.A)} a ${f(v.D + v.A)} ${u} y se repite ${periodo}. En x = ${f(v.x)}° está a ${f(y)} ${u}; detrás, un papel que avanza guarda la onda.`,
     };
-    return { datos, caso: v.caso, y, alto: v.D + v.A, bajo: v.D - v.A, medio: v.D, T, inicio, real, periodo, unidad: u };
+    return { datos, caso: v.caso, y, alto: v.D + v.A, bajo: v.D - v.A, medio: v.D, T, inicio, real, periodo, unidad: u, sujeto: L.sujeto };
   }
   return { escena, alturaEn, LUGARES, CASOS, LARGO, Z_PAPEL, ALTO_PAPEL, f };
 });

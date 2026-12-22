@@ -445,3 +445,21 @@ test('ronda 1 del lector: colores, «Vale si» de la idea 4, el cine y las figur
   // Playfair y el SENAMHI describen un gráfico y un mapa: llevan su esquema, marcado como dibujo de prueba.
   for (const I of [I2, I3]) assert.ok(I.mundo.figura && /data-prueba/.test(I.mundo.figura.svg) && I.mundo.figura.alt, I.id);
 });
+
+test('«El eje libre»: el reto de exagerar menos (venía de «clave») va al final y se cumple con las cuentas de la mesa', () => {
+  const m = def.laboratorio.find(x => x.id === 'eje-libre'), ini = Teoria.inicio(m), r = m.invitaciones[m.invitaciones.length - 1];
+  assert.equal(m.invitaciones.length, 5);
+  assert.deepEqual(m.invitaciones.slice(0, 4).map(i => plano(i.texto).split(' ').slice(0, 3).join(' ')), ['Haz que Juliaca', 'Haz que Juliaca', 'Pon Juliaca en', 'Guarda dos casos']);
+  assert.match(plano(r.texto), /60 t.*exagere, pero menos/);
+  assert.equal(!!r.logrado(ini, []), false, 'ya logrado al abrir');
+  assert.ok(r.logrado(Object.assign({}, ini, { min: 60 }), [])); assert.ok(!r.logrado(Object.assign({}, ini, { min: 58 }), [])); assert.ok(!r.logrado(Object.assign({}, ini, { min: 80 }), []));
+  const c = m.controles.find(x => x.id === 'min'); assert.equal(Teoria.ajustar(c, 60), 60);   // 60 está en la grilla del control
+  // A mano, con Juliaca en 88 t: (88 − 60) ÷ (82 − 60) = 28 ÷ 22 = 1,27 veces; de verdad es 6 ÷ 82 = 7,3 % más.
+  assert.equal(plano(m.lectura({ min: 60, j: 88 })), 'Eje desde 60 t: se ve 1,27 veces; es 7,3 % más');
+  // Desde 80 t: (88 − 80) ÷ (82 − 80) = 4 veces. Desde 0 t: 88 ÷ 82 = 1,07 veces.
+  assert.equal(plano(m.lectura({ min: 80, j: 88 })), 'Eje desde 80 t: se ve 4 veces; es 7,3 % más');
+  assert.equal(plano(m.lectura({ min: 0, j: 88 })), 'Eje desde 0 t: se ve 1,07 veces; es 7,3 % más');
+  // El «bien» vale para toda venta de Juliaca: desde 60 t se ve más que la razón real y menos que desde 80 t.
+  for (let j = 83; j <= 100; j++) { const v60 = (j - 60) / 22, real = j / 82, v80 = (j - 80) / 2; assert.ok(v60 > real && v60 < v80, `j = ${j}`); }
+  for (const i of m.invitaciones) for (const t of [i.texto, i.bien]) assert.ok(plano(t).split(/\s+/).length <= 16, plano(t));
+});

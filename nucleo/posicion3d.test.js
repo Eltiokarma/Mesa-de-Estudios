@@ -26,3 +26,23 @@ test('el codo del robot queda a un tramo del hombro y a un tramo de la pinza', (
 test('P en el origen: no hay lado final', () => {
   const s = M.escena({ caso: 'robot', x: 0, y: 0, t: 0.3 }); assert.equal(s.sinLado, true); assert.match(s.datos.alt, /no hay lado final/);
 });
+test('mientras gira, los rótulos dan el signo del punto que viaja; al llegar, los valores de P', () => {
+  // P(−3; −4): θ = 180° + 53,13° = 233,13°. En t = 0,35 va por la mitad, 116,57°: x = 5 cos 116,57° = −2,24 e y = 4,47.
+  const a = M.escena({ caso: 'faro', x: -3, y: -4, t: 0.35 });
+  cerca(a.px, -2.236, 1e-3); cerca(a.py, 4.472, 1e-3);
+  assert.deepEqual([a.datos.rotulos.x, a.datos.rotulos.y, a.datos.rotulos.r], ['x < 0', 'y > 0', 'r = 5']);
+  assert.deepEqual(a.lee, { x: 'x = −3', y: 'y = −4', r: 'r = 5' });
+  const b = M.escena({ caso: 'faro', x: -3, y: -4, t: 0.7 });
+  assert.deepEqual([b.datos.rotulos.x, b.datos.rotulos.y], ['x = −3', 'y = −4']);
+  // P(−4; 0) a mitad del giro (90°): el punto pasa por el eje y, x no tiene signo y su rótulo se calla.
+  const c = M.escena({ caso: 'grua', x: -4, y: 0, t: 0.35 });
+  assert.deepEqual([c.datos.rotulos.x, c.datos.rotulos.y], ['', 'y > 0']);
+  // Al salir (t = 0) el punto está en (r; 0): solo x tiene signo.
+  const o = M.escena({ caso: 'molino', x: 4, y: 3, t: 0 });
+  assert.deepEqual([o.datos.rotulos.x, o.datos.rotulos.y, o.lee.x], ['x > 0', '', 'x = 4']);
+  // Ningún rótulo de la figura lleva, mientras gira, un número distinto del de P.
+  for (let x = -4; x <= 4; x++) for (let y = -4; y <= 4; y++) for (const t of [0, 0.1, 0.33, 0.5, 0.69]) {
+    const r = M.escena({ caso: 'robot', x, y, t }).datos.rotulos;
+    for (const k of ['x', 'y']) assert.match(r[k], /^$|^[xy] [<>] 0$/, `${x} ${y} ${t}: ${r[k]}`);
+  }
+});

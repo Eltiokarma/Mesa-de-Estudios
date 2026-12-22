@@ -29,3 +29,17 @@ test('girar conserva las distancias', () => {
 test('el avance solo mueve y el presupuesto de mallas se cumple', () => {
   for (const caso of M.CASOS) { const f = P.forma(datos(caso, 5, 0)); for (let t = 0; t <= 12; t += 0.25) assert.equal(P.forma(datos(caso, 5, t)), f, `${caso} ${t}`); assert.ok(P.mallas(datos(caso, 5, 0)) <= 60); }
 });
+test('los rótulos de las caras tapadas de la torre quedan a la derecha de su dado en la pantalla, con cualquier giro', () => {
+  const d = datos('torre', 3, 6), lados = d.rotulos.filter(r => r.lado);
+  assert.equal(lados.length, 4);
+  for (const r of lados) {
+    assert.deepEqual(P.deLado(r.lado, 0), r.en);                               // sin girar, donde dice el motor
+    for (const g of [-150, -90, -28, 0, 45, 130, 180]) {
+      // Girar el grupo g grados sobre el eje vertical (como three.js: x' = x·cos g + z·sen g) deja el rótulo a 1,35 a la derecha.
+      const a = g * Math.PI / 180, p = P.deLado(r.lado, a), v = [p[0] - r.lado.de[0], p[2] - r.lado.de[2]];
+      const x = v[0] * Math.cos(a) + v[1] * Math.sin(a), z = -v[0] * Math.sin(a) + v[1] * Math.cos(a);
+      assert.ok(Math.abs(x - 1.35) < 1e-9 && Math.abs(z) < 1e-9 && p[1] === r.lado.de[1], `giro ${g}`);
+    }
+  }
+  for (const caso of ['rincon', 'rueda', 'cerillas']) assert.ok(datos(caso, 3, 6).rotulos.every(r => !r.lado));
+});

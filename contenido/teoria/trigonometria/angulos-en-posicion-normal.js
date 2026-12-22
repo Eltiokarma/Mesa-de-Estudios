@@ -2222,10 +2222,11 @@
     lectura: val => {
       const e = p3(val);
       if (e.sinLado) return ['P en el origen: no hay lado final.'];
-      return [dI(e.datos.rotulos.x), ', ', dO(e.datos.rotulos.y), `, ${e.datos.rotulos.r}`, !e.llego ? ': girando' : e.cuad ? `: cuadrante ${POS3().ROM[e.cuad]}` : ': sobre un eje'];
+      // Siempre las coordenadas de P, las de los controles; el punto que viaja solo muestra su signo en la figura.
+      return [dI(e.lee.x), ', ', dO(e.lee.y), `, ${e.lee.r}`, e.cuad ? `: cuadrante ${POS3().ROM[e.cuad]}` : ': sobre un eje'];
     },
     invitaciones: [
-      { texto: 'Con el faro, ilumina un barco que esté a la izquierda y al fondo: cuadrante II.',
+      { texto: 'Con el faro, ilumina un barco que esté en el cuadrante II.',
         logrado: val => val.caso === 'faro' && p3(val).cuad === 2,
         bien: 'Ahí x es negativa e y es positiva. Mira r: sigue siendo positivo.',
         pista: 'Lleva x a un valor negativo y deja y positiva.' },
@@ -2233,7 +2234,7 @@
         logrado: val => val.caso === 'grua' && val.x < 0 && val.y < 0 && p3(val).r === 5,
         bien: 'Al elevar al cuadrado se pierde el signo: 9 + 16 = 25, y r = 5.',
         pista: 'Busca dos números cuyos cuadrados sumen 25.' },
-      { texto: 'En el molino, pon la cinta debajo del eje y a la derecha.',
+      { texto: 'En el molino, pon la cinta debajo del eje, con x positiva.',
         logrado: val => val.caso === 'molino' && p3(val).cuad === 4,
         bien: 'La cinta está sobre el suelo, pero y se mide desde el eje: es negativa.',
         pista: 'El origen es el eje del molino, no el suelo.' },

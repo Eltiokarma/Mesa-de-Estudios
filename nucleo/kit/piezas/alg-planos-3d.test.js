@@ -75,3 +75,13 @@ test('los rótulos se reparten: cada uno va al candidato más lejano de los ya p
   assert.deepEqual(P.rotulo([[0, 0, 0], [2, 0, 0], [1, 0, 0]], [[0, 0, 0]]), [2, 0, 0]);
   assert.deepEqual(P.rotulo([[1, 0, 0], [0, 3, 0]], []), [0, 3, 0]);
 });
+
+test('las ecuaciones van en carmín, verde y tinta rayada: ninguna usa los colores de x, y, z', () => {
+  assert.deepEqual(P.COLOR, ['c-h', 'c-d', null]);
+  const s = P.dibujar(caso([1, 0, -1, 0]));
+  assert.doesNotMatch(s, /var\(--c-[oif]\b/);
+  assert.match(s, /var\(--c-h, #c02a5c\)/); assert.match(s, /var\(--c-d, #3d6b0c\)/);
+  assert.match(s, /class="kit-raya"/);
+  // Las rayas quedan sobre el plano de la ecuación 3 (x − z = 0).
+  for (const [a, b] of P.rayas(P.figura(caso([1, 0, -1, 0])).pedazos[2])) for (const q of [a, b]) assert.ok(Math.abs(q[0] - q[2]) < 1e-9);
+});

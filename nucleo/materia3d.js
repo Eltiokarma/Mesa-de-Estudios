@@ -4,7 +4,7 @@
  *
  *   escena({ caso, m, t }) → { datos, masas, listo, ... }
  *     caso  'filtrar'   arena y agua en un filtro de papel          (100 g de mezcla, m de arena)
- *           'destilar'  agua con sal en un matraz con mechero       (100 g, m de sal)
+ *           'destilar'  agua con sal en un matraz con mechero       (200 g de mezcla, m de sal)
  *           'iman'      arena con limaduras de hierro               (100 g, m de limaduras)
  *           'decantar'  agua y aceite en un embudo con llave        (100 g, m de aceite)
  *           'yodo'      m gramos de yodo que se vuelven gas en un frasco cerrado (cambio físico)
@@ -12,6 +12,11 @@
  *     m     10, 20, 30 o 40 g;  t  avance, de 0 a 1
  * Cada partícula de agua o de yodo dibujada vale G_FIG = 2,5 g; cada trozo de celulosa C₆H₁₀O₅, 10 g. Las masas salen de
  * contar las que ya pasaron, así la figura y la lectura dicen lo mismo.
+ * Destilar: la mezcla es de 200 g (cada agua dibujada vale 5 g) para que toda la sal empiece disuelta. En 100 g de agua
+ * se disuelven unos 36 g de NaCl a 20 °C (35,9 g; sube poco con la temperatura: unos 39 g a 100 °C). Con 100 g de mezcla,
+ * 30 o 40 g de sal no cabían en 70 o 60 g de agua (25,2 y 21,6 g). Con 200 g, el caso más cargado es 40 g en 160 g de
+ * agua: 25 g por cada 100 g. Mientras el agua se va, la sal que ya no cabe en la que queda se ordena en el fondo:
+ * masas.disuelta nunca pasa de SOLUBILIDAD × agua que queda / 100.
  * Papel: C₆H₁₀O₅ + 6 O₂ → 6 CO₂ + 5 H₂O, con C = 12, H = 1, O = 16 (162 + 192 = 264 + 90).
  * Coordenadas: x a la derecha, y hacia arriba (la mesada en 0), z hacia el que mira.
  */
@@ -23,6 +28,7 @@
   'use strict';
   const CASOS = ['filtrar', 'destilar', 'iman', 'decantar', 'yodo', 'papel'];
   const TOTAL = 100, G_FIG = 2.5, G_UNIDAD = 10, RHO_ACEITE = 0.92;
+  const TOTAL_DESTILAR = 200, G_AGUA_DESTILAR = 5, SOLUBILIDAD = 36;   // g de NaCl por cada 100 g de agua, a 20 °C
   const MOLAR = { celulosa: 6 * 12 + 10 + 5 * 16, O2: 32, CO2: 44, H2O: 18 };
   // Medidas de los recipientes, compartidas con la pieza.
   const VASO = { filtrar: { x: 0, r: 0.5, alto: 1 }, destilar: { x: 1.15, r: 0.42, alto: 0.95 }, decantar: { x: 0, r: 0.45, alto: 1 } };
@@ -71,26 +77,31 @@
         masas: { pasa: w, queda: TOTAL - m - w, solido: m }, listo: pasan === nA };
     },
     destilar(m, t) {
-      const nA = (TOTAL - m) / G_FIG, g = { O: [], H: [] }, V = VASO.destilar, M = MATRAZ; let pasan = 0;
+      const A0 = TOTAL_DESTILAR - m, GA = G_AGUA_DESTILAR, nA = A0 / GA, hv = HV * TOTAL / TOTAL_DESTILAR, g = { O: [], H: [] }, V = VASO.destilar, M = MATRAZ; let pasan = 0;
       const enMatraz = (i, n) => { const y = -0.42 + 0.5 * (i + 0.5) / n, q = disco(i * 7 % n, n, Math.sqrt(M.r * M.r - y * y) - 0.12); return [M.x + q[0], M.y + y, q[1]]; };
       for (let i = 0; i < nA; i++) {
         const j = nA - 1 - i, x = (t - 0.05 - 0.65 * j / nA) / 0.25, q = disco(j * 7 % nA, nA, V.r - 0.12);
         if (x >= 1) pasan++;
-        const p = camino([enMatraz(i, nA), [M.x + 0.06 * dir(i)[0], 1.75, 0.06 * dir(i)[2]], TUBO[0], mezcla(TUBO[0], TUBO[1], 0.5), TUBO[1], [V.x + q[0], 0.14 + (TOTAL - m) * HV * (j + 0.3) / nA, q[1]]], x);
+        const p = camino([enMatraz(i, nA), [M.x + 0.06 * dir(i)[0], 1.75, 0.06 * dir(i)[2]], TUBO[0], mezcla(TUBO[0], TUBO[1], 0.5), TUBO[1], [V.x + q[0], 0.14 + A0 * hv * (j + 0.3) / nA, q[1]]], x);
         agua(tiembla(p, i, t, 0.015), i, g);
       }
-      // Na⁺ y Cl⁻: sueltos entre el agua al comienzo; al irse el agua se ordenan en el fondo, alternados.
-      const nI = 2 * m / G_FIG, na = [], cl = [], w = pasan * G_FIG, junta = suave((t - 0.55) / 0.35);
+      // Na⁺ y Cl⁻: sueltos entre el agua mientras caben disueltos. El agua que queda (contada de corrido y nunca de más:
+      // la figura que está por salir ya no cuenta) disuelve SOLUBILIDAD g por cada 100 g; lo que no cabe se ordena en el
+      // fondo, alternado, de a un par Na⁺ y Cl⁻ (2,5 g de sal) por vez.
+      const nI = 2 * m / G_FIG, na = [], cl = [], w = pasan * GA;
+      const idas = t < 0.3 ? 0 : Math.min(nA, nA * (t - 0.3) / 0.65 + 1), cabe = SOLUBILIDAD * (A0 - idas * GA) / 100;
+      const debe = Math.max(0, m - cabe); let cristal = 0;
       for (let i = 0; i < nI; i++) {
-        const c = i % 16, fila = Math.floor(c / 4), col = c % 4, piso = Math.floor(i / 16);
-        const cristal = [M.x + (col - 1.5) * 0.13, M.y - M.r + 0.16 + piso * 0.13, (fila - 1.5) * 0.13];
-        const p = mezcla(tiembla(enMatraz(i * 5 % nI, nI), i + 9, t, 0.02), cristal, junta);
+        const c = i % 16, fila = Math.floor(c / 4), col = c % 4, piso = Math.floor(i / 16), junta = pinza((debe - Math.floor(i / 2) * G_FIG) / G_FIG);
+        const sitio = [M.x + (col - 1.5) * 0.13, M.y - M.r + 0.16 + piso * 0.13, (fila - 1.5) * 0.13];
+        const p = mezcla(tiembla(enMatraz(i * 5 % nI, nI), i + 9, t, 0.02), sitio, suave(junta));
+        cristal += junta * G_FIG / 2;
         ((fila + col + piso) % 2 ? na : cl).push(p);
       }
       return { grupos: [bolas('O', 'O', 0.065, g.O), bolas('H', 'H', 0.042, g.H), bolas('Na', 'Na', 0.055, na), bolas('Cl', 'Cl', 0.078, cl)],
-        liquidos: [{ id: 'agua', x: V.x, y: 0.06, r: V.r - 0.03, alto: w * HV + 0.001, mat: 'agua' }],
+        liquidos: [{ id: 'agua', x: V.x, y: 0.06, r: V.r - 0.03, alto: w * hv + 0.001, mat: 'agua' }],
         rotulos: [{ en: [-1.1, 0.12, 0.8], texto: 'sal: Na⁺ y Cl⁻' }, { en: [1.3, 1.25, 0.4], texto: 'agua, H₂O' }, { en: [0.45, 2.3, 0], texto: 'tubo frío' }],
-        masas: { pasa: w, queda: TOTAL - m - w, solido: m }, listo: pasan === nA };
+        masas: { pasa: w, queda: A0 - w, solido: m, cristal, disuelta: m - cristal }, listo: pasan === nA };
     },
     iman(m, t) {
       const n = m * 1.5, nA = (TOTAL - m) * 1.2, hierro = [], ejes = [], arena = []; let pegadas = 0;
@@ -200,5 +211,5 @@
     const { masas, listo, ...d } = r;
     return { caso, m, t, masas, listo, datos: Object.assign({ escena: 'materia', caso, m, t, vista: { giro: -24, inclinacion: caso === 'iman' ? 24 : 14 }, alt: ALT[caso](m, masas) }, d) };
   }
-  return { escena, CASOS, TOTAL, G_FIG, G_UNIDAD, MOLAR, VASO, EMBUDO, MATRAZ, TUBO, COLUMNA, FRASCO, SITIOS };
+  return { escena, CASOS, TOTAL, TOTAL_DESTILAR, G_AGUA_DESTILAR, SOLUBILIDAD, G_FIG, G_UNIDAD, MOLAR, VASO, EMBUDO, MATRAZ, TUBO, COLUMNA, FRASCO, SITIOS };
 });

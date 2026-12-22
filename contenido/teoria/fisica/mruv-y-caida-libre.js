@@ -2805,8 +2805,10 @@
 
   // Mesa «Fotos de un movimiento» (Mesa 7, 22 dic 2026; docs/3d.md): cinco movimientos con aceleración constante, con una
   // foto cada cierto tiempo. Todo sale de nucleo/mruv3d.js con el motor de plantillas/mruv (pieza fis-mruv-3d). Regla 3:
-  // en la Luna cae solo el martillo (que dos cuerpos caen a la vez lo pregunta la Predice de B5) y la pelota no muestra
-  // su aceleración (cuánto vale en la cima lo pregunta la de B6).
+  // en la Luna cae solo el martillo (que dos cuerpos caen a la vez lo pregunta la Predice de B5), la pelota no muestra
+  // su aceleración (cuánto vale en la cima lo pregunta la de B6) y el auto tampoco (el signo de la aceleración de un móvil
+  // que frena lo pregunta la de B1). La lectura dice hacia dónde va el cuerpo: en las caídas, «baja a»; en la pelota, que
+  // mide hacia arriba, «sube» o «baja» junto al signo de v.
   const mruv3d = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/mruv3d.js') : (typeof self !== 'undefined' ? self : globalThis).Mruv3D);
   const m3 = val => mruv3d().escena(val);
   const mismo3 = (p, q) => p.caso === q.caso && p.op === q.op && Math.abs(p.dt - q.dt) < 1e-9;
@@ -2823,7 +2825,11 @@
     lectura: val => {
       const r = m3(val), t = pt(`${f(r.t, 2)} s`);
       if (r.caso === 'auto' && r.quieto) return ['Se detuvo a los ', t, ', tras avanzar ', px(`${f(r.largo, 2)} m`)];
-      return [r.quieto ? 'Llega a los ' : 'A los ', t, r.caso === 'auto' ? ': avanzó ' : r.caso === 'pelota' ? ': altura ' : ': bajó ', px(`${f(r.s, 2)} m`), ', ', Mv, ' = ', pv(`${f(r.v, 1)} m/s`)];
+      // En las caídas la rapidez va con su sentido en palabras («baja a»): ahí se mide hacia abajo. En la pelota, que mide
+      // hacia arriba, v lleva signo y la lectura lo traduce («sube» o «baja»).
+      if (r.caso !== 'auto' && r.caso !== 'pelota' && r.t > 1e-9) return ['En ', t, ' bajó ', px(`${f(r.s, 2)} m`), r.quieto ? ' y llega a ' : ' y baja a ', pv(`${f(r.v, 1)} m/s`)];
+      return [r.quieto ? 'Llega a los ' : 'A los ', t, r.caso === 'auto' ? ': avanzó ' : r.caso === 'pelota' ? ': altura ' : ': bajó ', px(`${f(r.s, 2)} m`), ', ', Mv, ' = ', pv(`${f(r.v, 1)} m/s`),
+        r.caso !== 'pelota' || r.quieto ? '' : r.v > 1e-9 ? ': sube' : r.v < -1e-9 ? ': baja' : ''];
     },
     invitaciones: [
       { texto: 'Haz que la maceta llegue a la vereda a 12 m/s.',

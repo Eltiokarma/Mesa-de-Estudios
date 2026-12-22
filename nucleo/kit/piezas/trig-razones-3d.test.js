@@ -43,3 +43,11 @@ test('los colores de los objetos no se confunden con los de las variables', () =
     assert.ok(dE > 0.12, `${n} (${c}) se parece a ${v}: ${dE.toFixed(3)}`);
   }
 });
+
+test('los rótulos separados no se pisan', () => {
+  // Como en la caja mirando α en un celular: «H = 50 cm» y «α = 60°» casi en el mismo sitio, y CO junto a CA.
+  const cs = [{ x: 160, y: 60, w: 84, h: 22 }, { x: 215, y: 64, w: 68, h: 22 }, { x: 130, y: 130, w: 96, h: 22 }, { x: 215, y: 134, w: 92, h: 22 }], y = P.separar(cs);
+  for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) assert.ok(Math.abs(cs[i].x - cs[j].x) >= (cs[i].w + cs[j].w) / 2 || Math.abs(y[i] - y[j]) >= 22, `${i} y ${j} se pisan`);
+  // Lo que no se pisa no se mueve.
+  assert.deepEqual(P.separar([{ x: 50, y: 50, w: 60, h: 20 }, { x: 250, y: 52, w: 60, h: 20 }]), [50, 52]);
+});

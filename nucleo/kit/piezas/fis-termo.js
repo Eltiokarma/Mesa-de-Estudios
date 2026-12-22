@@ -28,7 +28,8 @@
  *  cilindro: { cil, panel? }
  *    cil = { V, Vmax? (6), pesa?: true, traba?: true, funda?: true, fuego?: true, P?: texto, T?: texto,
  *            Q?: { texto, sale?: true }, W?: { texto, baja?: true }, titulo?, abajo? }   (abajo y Q no van juntos: comparten renglón)
- *    panel = { tipo: 'pv', …pv } | { tipo: 'barras', barras: [{ rotulo, valor, texto, color? }], max, nota? }
+ *    panel = { tipo: 'pv', …pv } | { tipo: 'barras', barras: [{ rotulo, valor, texto, color?, tenue? }], max, nota? }
+ *            (barras: color 'f' es Q, violeta; sin color es W, bloque macizo de tinta; `tenue` es ΔU, bloque hueco y rayado)
  *  dos:      { cils: [cil, cil] }
  *  pv:       { x: { max, paso }, y: { max, paso }, caminos: [{ puntos: [[V, P]…], flechas?, punteado?, rotulo?, en?: [V, P] }],
  *              areas: [{ puntos, cerrada?, negativa?, rotulo?, en?: [V, P] }], puntos: [{ V, P, rotulo?, guias?, abierto? }],
@@ -219,7 +220,18 @@
   }
 
   // ---------------- Barras Q, W y ΔU ----------------
-  // Comparten escala: alto = 70 px · |valor| / max. Q violeta; W y ΔU en tinta (ΔU con relleno más tenue).
+  // Comparten escala: alto = 70 px · |valor| / max. Q violeta; W y ΔU en tinta, sin color propio (regla de la unidad), y
+  // separados por la forma (auditoría del laboratorio, 22 dic): W es un bloque macizo y ΔU, un bloque hueco con rayas.
+  // Antes ΔU era «la misma tinta más tenue», y en tema oscuro se confundía con W y con el violeta de Q.
+  function rayas(x, y, w, h) {
+    let s = '';
+    // Rayas a 45°, una cada 6 px, recortadas a la barra: salen del borde de abajo hacia arriba y a la izquierda.
+    for (let d = 6; d < w + h; d += 6) {
+      const s0 = Math.max(0, d - w), s1 = Math.min(d, h);
+      if (s1 - s0 > 0.5) s += T.linea(x + d - s0, y + h - s0, x + d - s1, y + h - s1, { grosor: 1.3 });
+    }
+    return `<g data-prueba="rayas">${s}</g>`;
+  }
   function barras(ctx, d, caja) {
     const bs = (d.barras || []).slice(0, 3), max = d.max || Math.max(1, ...bs.map(b => Math.abs(b.valor || 0)));
     const conSub = bs.some(b => b.sub), y0 = caja.y0 + (conSub ? 100 : 112), esc_ = (conSub ? 62 : 70) / max, paso = (caja.x1 - caja.x0) / bs.length;
@@ -229,7 +241,11 @@
     bs.forEach((b, i) => {
       const cx = caja.x0 + paso * (i + 0.5), hh = Math.abs(b.valor || 0) * esc_, arriba = (b.valor || 0) >= 0;
       const col = b.color === 'f' ? 'var(--c-f)' : 'currentColor';
-      if (hh > 0.5) s += rect(cx - 13, arriba ? y0 - hh : y0, 26, hh, { rx: 3, relleno: col, op: b.color === 'f' ? 0.3 : (b.tenue ? 0.12 : 0.3), trazo: col, g: 1.6, punteada: !!b.tenue });
+      if (hh > 0.5) {
+        const yb = arriba ? y0 - hh : y0;
+        s += rect(cx - 13, yb, 26, hh, { rx: 3, relleno: b.tenue ? 'none' : col, op: b.tenue ? undefined : b.color === 'f' ? 0.3 : 0.9, trazo: col, g: 1.6 });
+        if (b.tenue) s += rayas(cx - 13, yb, 26, hh);
+      }
       marca(ctx, cx - 13, arriba ? y0 - hh : y0, cx + 13, arriba ? y0 : y0 + hh);
       const yt = arriba ? y0 - hh - 6 : y0 + hh + 15;
       if (b.texto) s += txt(ctx, cx, yt, b.texto, { ancla: 'middle', tam: 13, color: b.color, min: caja.x0 - 6, max: W - 5 });

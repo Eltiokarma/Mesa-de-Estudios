@@ -47,7 +47,7 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
-  // El motor de plantillas/fracciones llena la caja (MCD) y arma el cubo de ladrillos (MCM) de las mesas 3D (regla 1).
+  // El motor de plantillas/fracciones llena la caja (MCD) y arma el cubo de ladrillos (MCM) de la mesa 3D, por nucleo/mcdmcm3d.js (regla 1).
   const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/fracciones/motor.js'), () => require('../../../nucleo/mcdmcm3d.js'))
     : fabrica(root.Kit, root.MotorFracciones, () => root.McdMcm3D);
   if (nodo) module.exports = def;
@@ -564,7 +564,7 @@
   };
 
   // ---------- Idea 2 (rehecha, 19 nov): el MCM es el primer boleto con los dos premios ----------
-  // Propuesta §1 a §7. Conserva el id `mcm-coinciden` (y las mesas `ladrillos-cubo` y `tres-combis`).
+  // Propuesta §1 a §7. Conserva el id `mcm-coinciden` (y la mesa `tres-combis`; `ladrillos-cubo` salió el 22 dic 2026).
   // Objeto: la plancha de la rifa de la promoción con dos premios (arit-boletos, bloque «premios», de prueba): caramelo
   // para los múltiplos de un número y gaseosa para los de otro. Cambia: cada cuántos boletos va cada premio. ·
   // Permanece: la plancha del 1 al 60. · Progresa: los de caramelo → los de gaseosa → los que tienen los dos. · Se
@@ -2616,7 +2616,7 @@
   };
 
   // ---------- Laboratorio (sin misión ni predicción: se explora; las invitaciones invitan a un reto) ----------
-  // Las cinco mesas de antes conservan su id y los de sus controles (por la colección); cambian sus colores, al mapa de la
+  // Las mesas de antes conservan su id y los de sus controles (por la colección); cambian sus colores, al mapa de la
   // unidad: el MCD en turquesa, el MCM en violeta, lo que sobra en naranja, los números dados en tinta.
   const mismo = (g, v, ks) => g.some(x => ks.every(k => x[k] === v[k]));
   // Mesa «tres combis»: tres filas de salidas de 0 a 120 minutos y el primer encuentro de las tres (violeta), si cae en
@@ -2640,29 +2640,10 @@
   const enRecta = (datos, fila, valor) => { const g = RECTA().geometria(datos); return { x: g.x(valor), y: g.filaY(fila) }; };
   const deRecta = (datos, px) => { const g = RECTA().geometria(datos), x0 = g.x(datos.min), x1 = g.x(datos.max); return datos.min + (px - x0) * (datos.max - datos.min) / (x1 - x0); };
 
-  // Mesas 3D (ronda 4, docs/3d.md): el MCD y el MCM de tres números, que en las cintas no se ven juntos. Los ladrillos los
-  // calcula el motor de plantillas/fracciones (MF.cuboDeLadrillos).
-  // Ladrillos · Cambia: el ladrillo y el lado del cubo · Permanece: el cubo de alambre, en violeta (un múltiplo común) ·
-  //   Progresa: los ladrillos de cada lado · Se reserva: el cierre justo · Debe verse: el cubo más chico es el MCM.
-  const cierra = v => MF.cuboDeLadrillos(v.a, v.b, v.c, v.L);
-  function datosLadrillos(v) {
-    const r = cierra(v);
-    return {
-      bloques: r.aristas.map(q => ({ x: q.x, y: q.y, z: q.z, w: v.a, h: v.b, d: v.c, g: q.eje + 1 })),
-      grupos: [
-        { nombre: 'ladrillo de la esquina', dice: 'El ladrillo de la esquina cuenta en los tres lados.' },
-        ...[0, 1, 2].map(k => ({ nombre: `ladrillos a lo ${['largo', 'ancho', 'alto'][k]}`, dice: `${r.porArista[k]} ladrillos de ${r.lados[k]} cm a lo ${['largo', 'ancho', 'alto'][k]}` })),
-      ],
-      marco: { x: 0, y: 0, z: 0, w: v.L, h: v.L, d: v.L, color: 'c-f' },
-      marcas: [
-        { p: [v.L / 2, -0.25 * v.L, 0], texto: `×${r.porArista[0]}` },
-        { p: [-0.25 * v.L, v.L / 2, 0], texto: `×${r.porArista[1]}` },
-        { p: [-0.15 * v.L, 0, 0.75 * v.L], texto: `×${r.porArista[2]}` },
-      ],
-      hueco: 0.12,
-      alt: `Cubo de lado ${v.L} con ladrillos de ${v.a} por ${v.b} por ${v.c}: ` + (r.justo ? `cierra justo con ${f(r.ladrillos, 0)} ${r.ladrillos === 1 ? 'ladrillo' : 'ladrillos'}.` : `${r.sobra.map((x, k) => (x ? `${v.L} no es múltiplo de ${r.lados[k]}` : '')).filter(Boolean).join(' y ')}.`),
-    };
-  }
+  // La mesa 3D «Ladrillos que arman un cubo» (id `ladrillos-cubo`, ronda 4) salió del laboratorio el 22 dic 2026 (auditoría del
+  // laboratorio): la escena «Ladrillos» de la mesa de abajo hace lo mismo con ladrillos dibujados y rótulos con unidad. Sus
+  // retos no pasaron a esa mesa: ya tiene seis, que es el tope del contrato (nucleo/teoria.js). Qué pasa con los logros y
+  // los casos guardados de la mesa vieja: herramientas/auditoria-lab/informes/correccion-aritmetica.md.
   // Mesa «MCD y MCM en cinco escenas» (Mesa 7, 22 dic 2026; docs/3d.md): creció desde «La caja que se llena» y conserva su
   // id y sus controles a, b, c y m (un caso guardado sin `caso` abre la caja). Tres escenas piden el MCD (el cubo, la
   // loseta y cuántas bandejas) y dos el MCM (el cubo de ladrillos y el segundo en que coinciden los faros). La figura, la
@@ -2726,41 +2707,6 @@
         logrado: (v, g) => g.some(x => r3(x).tipo === 'mcd' && r3(x).mejor && g.some(y => r3(y).tipo === 'mcm' && r3(y).mejor && tres(x) === tres(y))),
         bien: 'El MCD nunca pasa del menor de los tres; el MCM nunca baja del mayor.',
         pista: 'Guarda la caja con su MCD. Después pasa a los ladrillos sin cambiar los números.' },
-    ],
-  };
-  const mesaLadrillos = {
-    id: 'ladrillos-cubo', titulo: 'Ladrillos que arman un cubo', pieza: 'ari-cubitos-3d',
-    consigna: 'Gira el cubo con el dedo. Elige el ladrillo y el lado del cubo: cada lado tiene que llevar ladrillos enteros.',
-    controles: [
-      { id: 'a', etiqueta: 'largo', min: 2, max: 6, paso: 1, inicio: 2, unidad: 'cm', decimales: 0 },
-      { id: 'b', etiqueta: 'ancho', min: 2, max: 6, paso: 1, inicio: 3, unidad: 'cm', decimales: 0 },
-      { id: 'c', etiqueta: 'alto', min: 2, max: 6, paso: 1, inicio: 4, unidad: 'cm', decimales: 0 },
-      { id: 'L', etiqueta: 'Lado del cubo', color: 'c-f', min: 2, max: 60, paso: 1, inicio: 10, unidad: 'cm', decimales: 0 },
-    ],
-    dibujo: v => ({ datos: datosLadrillos(v), estado: {} }),
-    lectura: v => { const r = cierra(v); return r.justo ? [`Cubo de ${v.L}: ${r.porArista.join(' × ')} = ${f(r.ladrillos, 0)} ${r.ladrillos === 1 ? 'ladrillo' : 'ladrillos'}` + (r.esMcm ? ' (MCM)' : '')] : [`Lado ${v.L}: no cierra, ${r.sobra.filter(x => x).length === 1 ? 'un lado sobra' : 'sobran lados'}`]; },
-    invitaciones: [
-      { texto: 'Arma el cubo más chico con ladrillos de 2 × 3 × 4.',
-        logrado: v => v.a === 2 && v.b === 3 && v.c === 4 && cierra(v).esMcm,
-        bien: 'Lado 12, el MCM: 6 × 4 × 3 = 72 ladrillos.',
-        pista: 'El lado del cubo tiene que ser múltiplo de 2, de 3 y de 4.' },
-      { texto: 'Cierra un cubo justo que no sea el más chico posible.',
-        logrado: v => cierra(v).justo && !cierra(v).esMcm,
-        bien: 'Cualquier múltiplo común cierra; el MCM es solo el primero.',
-        pista: 'Encuentra el cubo más chico y duplica su lado.' },
-      { texto: 'Elige un ladrillo cuyo cubo más chico mida 60 cm, y ármalo.',
-        logrado: v => cierra(v).esMcm && v.L === 60,
-        bien: '60 = 2² × 3 × 5: cada primo con su exponente mayor.',
-        pista: 'Prueba un ladrillo de 3 × 4 × 5.' },
-      { texto: 'Haz que dos lados cierren y uno no.',
-        logrado: v => cierra(v).sobra.filter(x => x > 0).length === 1,
-        bien: 'Basta un lado que no divida al cubo para que no cierre.',
-        pista: 'Con 2 × 3 × 4, prueba un lado de 6 o de 18.' },
-      { texto: 'Guarda dos ladrillos distintos con el mismo cubo más chico, ya armado.',
-        logrado: (v, g) => g.some(x => g.some(y => cierra(x).esMcm && cierra(y).esMcm && x.L === y.L
-          && [x.a, x.b, x.c].sort().join() !== [y.a, y.b, y.c].sort().join())),
-        bien: 'El cubo depende de los tres lados juntos, no de un ladrillo en especial.',
-        pista: 'Prueba 2 × 3 × 4 y 3 × 4 × 6: los dos cierran en 12.' },
     ],
   };
   const mesaCintas = {
@@ -2853,7 +2799,7 @@
 
   return {
     unidad: 'aritmetica.mcd-y-mcm',
-    version: '0.4.0',
+    version: '0.4.1',
     calidad: 2,
     estado: 'completa',
     colores: COLORES,
@@ -2862,7 +2808,7 @@
       q: 'el cociente B ÷ MCD', r: 'el resto: lo que sobra', r_e: 'lo que falta para otro grupo (el resto por exceso)',
       L: 'hasta dónde se cuenta: el último número del tramo' },
     requiere: ['/nucleo/kit/piezas/arit-cintas.js', '/nucleo/kit/piezas/arit-boletos.js', '/nucleo/kit/piezas/arit-reparto.js', '/nucleo/kit/piezas/arit-tabla.js',
-      '/nucleo/kit/piezas/recta.js', '/plantillas/fracciones/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js',
+      '/nucleo/kit/piezas/recta.js', '/plantillas/fracciones/motor.js',
       '/nucleo/mcdmcm3d.js', '/nucleo/kit/piezas/arit-mcdmcm-3d.js'],
     glosario: [
       // De 2 a 4 palabras por idea, con su aproximación y tres ejemplos. «divisor», «múltiplo» y «resto» son de Las cuatro
@@ -2915,7 +2861,7 @@
         simple: 'Cada número de una lista, con su lugar: el primero, el segundo…', ver: ['fracción continua'],
         ejemplos: ['[2; 1, 3] tiene tres términos: 2, 1 y 3.', 'En 5, 10, 15, el segundo término es 10.', 'En una fracción continua, el primero es la parte entera.'] },
     ],
-    laboratorio: [mesaLlena, mesaLadrillos, mesaCintas, mesaCombis, mesaEuclides],
+    laboratorio: [mesaLlena, mesaCintas, mesaCombis, mesaEuclides],
     historia: {
       texto: 'En el libro VII de los Elementos, el máximo común divisor aparece como la mayor medida común de dos números. Euclides lo busca quitando de una cantidad lo que cabe de la otra, con segmentos y restas. La división con resto de hoy comprime esas restas repetidas. El mínimo común múltiplo responde a la pregunta contraria: la primera cantidad que se arma entera con ambas medidas.',
       pregunta: '¿Qué medida cabe exacta en dos cintas distintas?',
@@ -2924,7 +2870,6 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov). Las ideas sin mesa propia aportan su juego.
     laboratorioIdeas: {
       'caja-que-se-llena': ['mcd-cintas', 'mcm-coinciden'],
-      'ladrillos-cubo': ['mcm-coinciden'],
       'cintas-libres': ['mcd-cintas'],
       'tres-combis': ['mcm-coinciden'],
       'euclides': ['euclides'],

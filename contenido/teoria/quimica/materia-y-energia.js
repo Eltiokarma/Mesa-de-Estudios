@@ -3235,8 +3235,11 @@
   // ---------- Laboratorio ----------
   // Mesa «Separar o transformar» (Mesa 7, 22 dic 2026; docs/3d.md): cuatro separaciones y dos cambios, uno físico y uno
   // químico, con las partículas a la vista. Todo sale de nucleo/materia3d.js: la figura, la lectura y los retos.
-  const m3 = val => materia3d().escena(val);
-  const g3 = x => vO(`${f(x, 1)} g`);
+  // El control «Avance» va en % (0 a 100); el motor lo recibe de 0 a 1. Al destilar la mezcla es de 200 g, para que toda
+  // la sal quepa disuelta (unos 36 g de NaCl por cada 100 g de agua): el motor lo comprueba en su prueba.
+  // Colores de la lectura: naranja la sustancia que fija «Cantidad», turquesa el agua, violeta el CO₂.
+  const m3 = val => materia3d().escena({ caso: val.caso, m: val.m, t: (val.t || 0) / 100 });
+  const g3 = x => vO(`${f(x, 1)} g`), a3 = x => vI(`${f(x, 1)} g`), c3 = x => ({ v: 'c-f', t: `${f(x, 1)} g` });
   const terminado = q => m3(q).listo;
   const mesaMateria3d = {
     id: 'separar-3d', titulo: 'Separar o transformar', pieza: 'quim-materia-3d',
@@ -3245,17 +3248,17 @@
       { id: 'caso', etiqueta: 'Montaje', inicio: 'filtrar', opciones: [{ valor: 'filtrar', texto: 'Filtrar arena' }, { valor: 'destilar', texto: 'Destilar agua con sal' }, { valor: 'iman', texto: 'Imán y limaduras' },
         { valor: 'decantar', texto: 'Decantar aceite' }, { valor: 'yodo', texto: 'Calentar yodo' }, { valor: 'papel', texto: 'Quemar papel' }] },
       { id: 'm', etiqueta: 'Cantidad', color: 'c-o', min: 10, max: 40, paso: 10, inicio: 20, unidad: 'g', decimales: 0 },
-      { id: 't', etiqueta: 'Avance', min: 0, max: 1, paso: 0.05, inicio: 0, decimales: 2, auto: { velocidad: 0.1, modo: 'repite' } },
+      { id: 't', etiqueta: 'Avance', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 10, modo: 'repite' } },
     ],
     dibujo: val => ({ datos: m3(val).datos, estado: {} }),
     lectura: val => {
       const q = m3(val).masas;
-      if (val.caso === 'filtrar') return ['En el papel: ', g3(q.solido), ' de arena; agua filtrada: ', g3(q.pasa)];
-      if (val.caso === 'destilar') return ['En el matraz: ', g3(q.solido), ' de sal; agua destilada: ', g3(q.pasa)];
+      if (val.caso === 'filtrar') return ['En el papel: ', g3(q.solido), ' de arena; agua filtrada: ', a3(q.pasa)];
+      if (val.caso === 'destilar') return ['En el matraz: ', g3(q.solido), ' de sal; agua destilada: ', a3(q.pasa)];
       if (val.caso === 'iman') return ['Hierro en el imán: ', g3(q.pasa), '; en la bandeja: ', g3(q.queda)];
-      if (val.caso === 'decantar') return ['Aceite arriba: ', g3(q.solido), '; agua en el vaso: ', g3(q.pasa)];
+      if (val.caso === 'decantar') return ['Aceite arriba: ', g3(q.solido), '; agua en el vaso: ', a3(q.pasa)];
       if (val.caso === 'yodo') return ['Yodo sólido: ', g3(q.queda), '; yodo gas: ', g3(q.pasa)];
-      return ['Papel: ', g3(q.queda), '; CO₂: ', g3(q.CO2), '; agua: ', g3(q.H2O)];
+      return ['Papel: ', g3(q.queda), '; CO₂: ', c3(q.CO2), '; agua: ', a3(q.H2O)];
     },
     invitaciones: [
       { texto: 'Guarda terminados el yodo que se calienta y el papel que se quema.',

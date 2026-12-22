@@ -2298,7 +2298,7 @@
     },
     invitaciones: [
       { texto: 'Apila cubos hasta que el determinante sea 18.', logrado: v => v.caso === 'cubos' && vol3(v).det === 18,
-        bien: 'Hay 18 cubos de lado 1: el determinante mide el volumen.', pista: 'Cada piso tiene 3 · 2 = 6 cubos.' },
+        bien: 'Hay 18 cubos de lado 1, y el determinante también da 18.', pista: 'Cada piso tiene 3 · 2 = 6 cubos.' },
       { texto: 'Guarda dos mazos con distinta inclinación y compara sus determinantes.',
         logrado: (v, gs) => gs.some(x => x.caso === 'mazo' && gs.some(y => y.caso === 'mazo' && x.n !== y.n)),
         bien: 'Son los mismos naipes con la misma altura: el volumen sigue en 12.', pista: 'Guarda un mazo, cambia w y guarda otro.' },

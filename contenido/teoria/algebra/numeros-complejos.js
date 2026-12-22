@@ -565,7 +565,8 @@
 
   // ---------- Idea 2: multiplicar por i gira 90° (un molinete de papel) ----------
   // Objeto: el molinete (Lee). Cambia: z. · Permanece: el largo de la flecha. · Progresa: z · i, un cuarto de vuelta. ·
-  // Se reserva: dos cuartos de vuelta seguidos, i · i (la predicción). · Debe verse: i² = −1 es media vuelta.
+  // Se reserva: multiplicar por −i, un giro y el opuesto (la predicción; 22 dic 2026: antes era 1 · i · i, que el caracol
+  // del laboratorio dejaba ver en su piso 2). · Debe verse: i² = −1 es media vuelta (Mira).
   // Errores: C04 (toma i² como 1; documentado) · C05 (cambia mal el exponente de i; documentado) · C20 (multiplicar por i
   // no cambia la dirección) · TAL-DOBLE (i · i como i + i) · TAL-PARTE-PARTE (multiplica parte con parte) · TAL-OLVIDA-I2
   // (deja fuera el término con i²) · TAL-POT-PARTES (eleva cada parte por separado) · TAL-BASE-SOLA (eleva solo la i) ·
@@ -780,6 +781,7 @@
       alt: `Plano complejo: la flecha z llega a ${fz(z)} y la flecha z · i, girada 90° en sentido antihorario, llega a ${fz(g)}.` });
   };
   const UNO = { ventana: [-2, -2, 2, 2], numeros: false };
+  const DOS = { ventana: [-3, -3, 3, 3], numeros: false };
   const giro = {
     id: 'por-i-gira',
     titulo: 'Multiplicar por i gira 90°',
@@ -788,7 +790,7 @@
     pieza: 'alg-complejo',
     aprendizaje: 'Multiplicar por i gira la flecha 90° sin cambiar su largo; por eso i² = −1 y las potencias de i se repiten.',
     actividad: 'Mover la flecha z y comparar sus partes con las de z · i.',
-    // Lee: el molinete, la flecha i y qué mirar. No dice cuánto vale i · i (la Predice).
+    // Lee: el molinete, la flecha i y qué mirar. No dice cuánto vale i · i (se ve en Mira) ni multiplica por −i (la Predice).
     lee: {
       tarjetas: [
         { titulo: 'El molinete de la feria', texto: 'Un molinete de papel tiene cuatro aspas, y una está pintada. Con un soplido corto da un cuarto de vuelta en contra de las agujas del reloj: el aspa pintada, que apuntaba a la derecha, queda apuntando hacia arriba.',
@@ -819,20 +821,23 @@
       arrastres: [manija(dibujoGiro, 'a', 'b', 'punta-z', 'punta de la flecha z', 'c-o')],
       minimo: 3,
     },
+    // Predice (22 dic 2026, auditoría del laboratorio): multiplicar por −i, que ni el juego ni el caracol hacen. Cuenta
+    // aparte: (2i)(−i) = −2i² = −2·(−1) = 2; con flechas, 2i gira un cuarto de vuelta hasta −2 y su opuesto es 2.
+    // Opciones: −2 es 2i · i (o tomar i² como 1: −2 · 1); −2i es 2i · (−1); i es 2i + (−i).
     predice: {
-      pregunta: 'La flecha 1 apunta a la derecha. La multiplicas por i y, al resultado, otra vez por i: dos cuartos de vuelta seguidos. ¿Qué número queda?',
-      datos: ['Multiplicar por i: un cuarto de vuelta en sentido antihorario', 'El número 1 es la flecha de largo 1 que apunta a la derecha'],
-      voz: '¿A dónde apunta después de dos giros?',
+      pregunta: 'La flecha 2i mide 2 y apunta hacia arriba. La multiplicas por −i, el opuesto de i. ¿Qué número queda?',
+      datos: ['Multiplicar por i: un cuarto de vuelta en sentido antihorario', 'El número 2i es la flecha de largo 2 que apunta hacia arriba', 'Multiplicar por −i es multiplicar por i y tomar el opuesto del resultado'],
+      voz: '¿A dónde llega la flecha 2i?',
       opciones: [
-        { id: 'c', texto: '−1', correcta: true },
-        { id: 'uno', texto: '1', error: 'C04', siFuera: 'Bien pensar que el largo sigue siendo 1. Pero dos cuartos de vuelta son media vuelta: la flecha termina apuntando a la izquierda, no a la derecha.' },
-        { id: 'doble', texto: '2i', error: 'TAL-DOBLE', siFuera: 'Bien usar la i dos veces. Pero se multiplica, no se suma: cada factor i gira la flecha y no la alarga. Sumar i + i sí daría 2i.' },
-        { id: 'menos-i', texto: '−i', error: 'C05', siFuera: 'Bien seguir girando en el mismo sentido. Pero −i apunta hacia abajo: ahí se llega con tres cuartos de vuelta, y son solo dos.' },
+        { id: 'c', texto: '2', correcta: true },
+        { id: 'sin-opuesto', texto: '−2', error: 'C04', siFuera: 'Bien girar la flecha un cuarto de vuelta: queda apuntando a la izquierda, en −2. Pero el factor es −i, no i: después del giro se toma el opuesto. Quedaría −2 si multiplicaras por i.' },
+        { id: 'no-gira', texto: '−2i', error: 'C20', siFuera: 'Bien tomar el opuesto por el signo menos. Pero la i del factor también actúa: gira la flecha un cuarto de vuelta. Quedaría −2i si multiplicaras por −1.' },
+        { id: 'suma', texto: 'i', error: 'TAL-DOBLE', siFuera: 'Bien fijarte en los dos números. Pero se multiplica, no se suma: el factor gira la flecha y no la acorta. Sumar 2i + (−i) sí daría i.' },
       ],
-      dibujo: PL(Object.assign({}, UNO, { flechas: [fl([1, 0], 'o', '1'), fl([0, 1], null, '1 · i', { discontinua: true })], arcos: [{ de: 0, a: 90, color: 'h', punta: true, radio: 24 }] })),
-      revelar: PL(Object.assign({}, UNO, { flechas: [fl([1, 0], 'o', '1'), fl([0, 1], null, '1 · i', { discontinua: true }), fl([-1, 0], 'f', '1 · i · i')], arcos: [{ de: 0, a: 180, color: 'h', punta: true, radio: 24 }] })),
-      coincide: 'Coincide: dos cuartos de vuelta son media vuelta, y la flecha 1 queda apuntando a la izquierda. Ese número es −1.',
-      noCoincide: 'Revisemos: el primer giro lleva la flecha de 1 a i, hacia arriba. El segundo la lleva a la izquierda, con el mismo largo: es −1.',
+      dibujo: PL(Object.assign({}, DOS, { flechas: [fl([0, 2], 'o', '2i'), fl([-2, 0], null, '2i · i', { discontinua: true })], arcos: [{ de: 90, a: 180, color: 'h', punta: true, radio: 24 }] })),
+      revelar: PL(Object.assign({}, DOS, { flechas: [fl([0, 2], 'o', '2i'), fl([-2, 0], null, '2i · i', { discontinua: true }), fl([2, 0], 'f', '2i · (−i)')], arcos: [{ de: 90, a: 180, color: 'h', punta: true, radio: 24 }] })),
+      coincide: 'Coincide: el factor i gira la flecha 2i un cuarto de vuelta, hasta −2. El signo menos la invierte: queda 2, apuntando a la derecha.',
+      noCoincide: 'Revisemos: multiplicar por i gira la flecha 2i un cuarto de vuelta y la deja apuntando a la izquierda, en −2. Tomar el opuesto la invierte, con el mismo largo: es 2.',
     },
     mira: {
       pieza: 'alg-complejo',
@@ -2181,13 +2186,14 @@
   }
   // ======================= Laboratorio (juego libre, sin preguntas) =======================
   // Mesa «Cuatro lugares del plano complejo» (Mesa 7, 22 dic 2026; docs/3d.md): todo sale de nucleo/complejos3d.js con el
-  // motor de plantillas/numeros-complejos. b empieza en 1: z nunca es el número 1, para no mostrar el caso de la Predice de
-  // la idea 2; y en el lago no se multiplica z por z̄ (la Predice de la idea 3).
+  // motor de plantillas/numeros-complejos. El caracol solo multiplica por i (nunca por −i, la Predice de la idea 2, cambiada
+  // el 22 dic porque el piso 2 dejaba ver la anterior); y en el lago no se multiplica z por z̄ (la Predice de la idea 3).
+  // El puente no pide saber ecuaciones cuadráticas: la altura (x − a)² + b² va escrita sobre el cable y en la lectura.
   const c3 = val => complejos3d().escena(val);
   const LUGARES = [{ valor: 'escalera', texto: 'Caracol' }, { valor: 'lago', texto: 'Lago' }, { valor: 'patio', texto: 'Patio' }, { valor: 'puente', texto: 'Puente' }];
   const mesaLugares3d = {
     id: 'lugares-3d', titulo: 'Cuatro lugares del plano complejo', pieza: 'alg-complejos-3d',
-    consigna: 'Elige un lugar y mueve z = a + bi. Gira la escena para ver su cuenta. En el puente, la altura va a un tercio.',
+    consigna: 'Mueve z = a + bi y gira la escena. En el puente, cada número x tiene altura (x − a)² + b², dibujada a un tercio.',
     controles: [
       { id: 'caso', etiqueta: 'Lugar', opciones: LUGARES, inicio: 'escalera' },
       { id: 'a', etiqueta: 'a', min: -3, max: 3, paso: 1, inicio: 1, decimales: 0 },
@@ -2199,8 +2205,8 @@
       const r = c3(val), tx = complejos3d().texto, v = s => ({ v: 'c-f', t: s });
       if (r.caso === 'escalera') return [`Piso ${r.pisos}: z multiplicado ${r.pisos} ${r.pisos === 1 ? 'vez' : 'veces'} por i da `, v(tx(r.res))];
       if (r.caso === 'lago') return ['Cima ', { v: 'c-o', t: tx(r.z) }, ', reflejo ', v(tx(r.res))];
-      if (r.caso === 'patio') return ['Termina en ', v(tx(r.res)), `, a ${f(r.moduloRes)} de la fuente`];
-      return ['El arco toca el agua en ', { v: 'c-o', t: tx(r.z) }, ' y ', v(tx(r.res))];
+      if (r.caso === 'patio') return ['Termina en ', v(tx(r.res)), `, a ${r.moduloTexto} de la fuente`];
+      return [`${r.altura} vale 0 en `, { v: 'c-o', t: tx(r.z) }, ' y ', v(tx(r.res))];
     },
     invitaciones: [
       { texto: 'En el caracol, pausa en un piso alto donde la flecha vuelva a ser z.',
@@ -2222,8 +2228,8 @@
         pista: 'Lleva el final sobre el eje real, a 5 de la fuente.' },
       { texto: 'En el puente, haz que el arco toque el agua en 3i y en −3i.',
         logrado: val => val.caso === 'puente' && val.a === 0 && val.b === 3,
-        bien: 'El cable no llega al agua: no hay raíces reales. El arco sí, en dos conjugados.',
-        pista: 'El arco está parado sobre x = a, y sus apoyos se separan según b.' },
+        bien: 'Con x = 3i, la altura es (3i)² + 9 = −9 + 9 = 0.',
+        pista: 'El arco está parado sobre el número a, y sus apoyos se separan según b.' },
     ],
   };
   const laboratorio = [mesaLugares3d];

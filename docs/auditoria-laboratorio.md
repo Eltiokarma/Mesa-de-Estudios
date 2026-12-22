@@ -4,7 +4,9 @@ Encargo de Gerson: auditar el contenido de las mesas del laboratorio y decidir, 
 
 Los informes completos de cada curso (con las cuentas recalculadas, las capturas que se abrieron y lo que no se miró) están en `herramientas/auditoria-lab/informes/`. Este documento es el resumen que decide.
 
-Página privada para recorrerla con capturas y probar la muestra 2D: <https://claude.ai/artifact/HgpZURs1dc5ai5daJDV7x3>. La lista de las 834 mesas que muestra hoy el laboratorio (736 en 2D y 98 en 3D, contando el juego de cada idea) está en `herramientas/auditoria-lab/mesas.tsv`.
+Página privada para recorrerla con capturas y probar la muestra 2D: <https://claude.ai/artifact/HgpZURs1dc5ai5daJDV7x3>. La lista de las 834 mesas que mostraba el laboratorio al auditar (736 en 2D y 98 en 3D, contando el juego de cada idea) está en `herramientas/auditoria-lab/mesas.tsv`.
+
+> **Actualización, 22 dic por la tarde.** Gerson aprobó publicar las 28 mesas listas y corregir las otras 24 con las recomendaciones de esta auditoría. Las 24 ya están corregidas en esta rama: el detalle, con lo que queda abierto, está en la **sección 11**. Las secciones 1 a 10 cuentan la auditoría como se hizo, antes de esas correcciones.
 
 ## 1. Resumen
 
@@ -437,3 +439,85 @@ Lo que no se comprobó, en general (cada informe lo dice literal por unidad):
 - Las densidades, los intervalos de ebullición de las fracciones del petróleo y el rango de ley del cobre de la mesa de recursos naturales no se verificaron contra una fuente.
 - En el barrido ligero las mesas 2D se vieron solo en el estado en que abren.
 - La suite entera (`npm test`) no se corrió: va al integrar.
+
+## 11. Segunda parte: las 24 corregidas (22 dic, tras la aprobación de Gerson)
+
+Criterio aprobado para la Regla 3: ninguna mesa abre con el caso de una Predice de su unidad ni escribe la regla en la lectura; si el caso es el corazón de la mesa, se cambia la Predice. Cada unidad tiene su commit. Cada mesa corregida se miró en la app con la pantalla nueva del laboratorio, en computadora (1333 × 790) y en celular (360 × 780), con clics reales y girándola. El detalle de cada cambio, con el texto de antes y el de ahora, está en `herramientas/auditoria-lab/informes/correccion-*.md`.
+
+| Unidad | Era | Qué se corrigió | Qué queda |
+|---|---|---|---|
+| quimica.materia-y-energia | Por corregir | Al destilar, la mezcla es de 200 g y la sal que se dibuja disuelta siempre cabe en el agua (36 g por cada 100 g a 20 °C); la que ya no cabe se va al fondo. El reto 3 conserva su texto y su número. El agua va en turquesa y el CO₂ en violeta en la lectura. | Los rótulos tenues detrás del vidrio al girar. La solubilidad sale de la página de datos de Wikipedia, que cita el CRC Handbook; no se abrió el CRC. |
+| quimica.recursos-naturales | Por corregir | En la torre las fracciones «se recogen» y el residuo «sigue líquido y sale por el fondo»; el tanque del queroseno ya se ve; la ley del cobre de la mesa pasó de 1–8 % a 0,5–3 %, con los retos 2 y 3 ajustados en su número. | Decisión tuya: las fuentes dan diésel de 200 a 350 °C y residuo sobre 370 °C, y la unidad usa 250–350 y «sobre 350»; cambiarlo mueve la idea 1 y la mesa «dos-platos». No se pudo verificar el corte de «gases hasta 30 °C» ni leyes de minas peruanas. El juego de la idea 4 y «mena-barras» siguen con topes altos para cobre. «100°C» sin espacio es de la pantalla. |
+| algebra.funciones | Por corregir | La pizarra con la gráfica h(V) mira siempre a la cámara: ya no sale de canto ni al revés. Los ejes dicen «V» y «h». | De costado (entre 60° y 120°), la pizarra y el recipiente quedan en fila y uno tapa parte del otro; quitarlo pide sacar la gráfica a un panel fijo, que es rediseño. |
+| algebra.matrices-y-determinantes | Por corregir | Cada flecha lleva sus números («u = (3; 0; 0)», «v = (0; 2; 0)», «w = …») y no se apaga detrás de los objetos. El acierto del reto 1 ya no escribe la regla. | En celular, al girar, dos rótulos pueden encimarse un momento. |
+| algebra.numeros-complejos | Por corregir | El puente dice su cuenta: «altura = (x − 1)² + 4» sobre el cable y la lectura dice dónde vale 0. La Predice de la idea 2 cambió (ahora multiplica 2i por −i) y el caracol se quedó. | El rótulo «Im» queda tapado por los peldaños del caracol; en celular, con b = 3, las torres del puente se salen por arriba. |
+| algebra.programacion-lineal | Por corregir | Cada restricción va rotulada junto a su borde («harina: 2x + 3y ≤ 24») y los rótulos dicen qué cuentan x e y. Salió «El techo de Z»; los casos guardados en ella pasan a «Z que gira y se desliza». | Decisión tuya: «Z que gira y se desliza» (2D) también deja ver la clave de la Predice de la idea 4 (el óptimo salta de vértice); ese gesto es su corazón, así que tocaría cambiar la Predice. En celular algunos rótulos quedan lejos de su borde. |
+| trigonometria.angulos-en-posicion-normal | Por corregir | Los ejes terminan en punta y llevan su nombre, los cuadrantes van numerados y la lectura da siempre las coordenadas de P. Los retos hablan de cuadrantes y signos, no de «izquierda» o «fondo». | El giro del lado final sigue en bucle (la pantalla no tiene un modo de una sola pasada). |
+| trigonometria.coordenadas-polares-y-complejos | Por corregir | La consigna y la lectura dicen que el primer escalón es z y el escalón k es zᵏ. Los aciertos de tres retos ya no escriben la regla. Los controles que no actúan los apaga la pantalla nueva. | x e y sin rótulo en Radar y Grúa (la figura se tapaba). |
+| trigonometria.funciones-trigonometricas | Por corregir | El papel se ve por las dos caras: por detrás queda un velo que deja ver la onda. El reto 4 se puede cumplir desde cualquier B (dice «Puedes cambiar C»). La lectura es una oración. | Vista por detrás, la onda se ve al revés (es lo que corresponde); limitar el giro es del kit. |
+| razonamiento-matematico.juegos-recreativos | Por corregir | Las cerillas salieron de la idea 6 (que ahora muestra su propio juego de la cuadrícula) y la consigna dice que son otro acertijo. Los rótulos de la torre se quedan al lado del dado con cualquier giro. | El vaso de utilería tapa el dado de abajo en algunos giros. |
+| fisica.fisica-moderna | Regla 3 | El «Reflector rojo» pasó a «Reflector verde» (6 × 10¹⁴ Hz, hf = 2,49 eV): arranca muchos electrones lentos y ya no es la situación de la Predice de la idea 1. El reto 1 conserva su número. | En cualquier montaje el alumno puede bajar la frecuencia bajo el umbral y subir el brillo: no se puede quitar sin vaciar la mesa. En celular, en «Tres metales», los rótulos de φ se pisan un poco. |
+| fisica.mruv-y-caida-libre | Regla 3 | La Pista ya no dibuja ni rotula la aceleración del auto. El Pozo entra completo, el riel del tiempo lleva una marca por foto y la lectura dice hacia dónde va el cuerpo. | El reto 5 se sigue cumpliendo al entrar a Pista con «Media» (no se reordenan retos). La barra de posición no lleva números. |
+| fisica.ondas-electromagneticas | Regla 3 | La antena es ahora una radio AM de 1,5 MHz (λ = 200 m). El par «100 MHz → 3 m» salió de los cuatro lugares donde estaba: esta mesa, el glosario, un reto de «onda-larga» y la mesa «onda-3d». | Que los radios de mano usan unos 150 MHz se afirma de memoria (VHF, 136 a 174 MHz), sin fuente en el repo. |
+| fisica.termodinamica | Regla 3 | W va macizo y ΔU rayado, sin color nuevo, en la mesa 3D y en las barras 2D; se distinguen también en tema oscuro. La mesa ya no trae el «Baño de agua» (el caso de la Predice de la idea 4) y se llama «La misma energía, cuatro destinos». | Decisión del agente que puedes revertir: quitar el Baño de agua (el caso sigue en el motor y la pieza). El reto 4 se cumple al entrar al caso con aire y 50 J. El Motor deja restar el calor neto que pregunta la Predice de la idea 5. |
+| quimica.funciones-organicas | Regla 3 | Cambió la Predice de la idea 2: ahora pregunta por un C=O en un anillo de seis carbonos, que ninguna mesa muestra. Los aciertos de los retos 1 y 5 ya no escriben la regla. | El reto de la pirámide no puede exigir girar (la mesa no recibe el giro de la vista): ahora pide encontrar la molécula con un átomo fuera del plano. |
+| quimica.hidrocarburos | Regla 3 | Cambió la Predice de la idea 5: el 1,2-dicloroeteno tiene cis y trans; ¿los tiene también el 1,2-dicloroetano? Se cambió la Predice y no la mesa porque la otra mesa 3D de la unidad, «enlace-que-gira», muestra lo mismo. | «enlace-que-gira» no pasó por la auditoría y sigue dejando ver el principio (el enlace simple gira). Las barreras de giro del cálculo de comprobación se pusieron de memoria. |
+| quimica.mol-y-composicion | Regla 3 | «Igual masa» muestra agua, sal, hierro y cobre, sin el azúcar: el caso «18 g de agua y de azúcar» queda para la Predice de la idea 2. | Con «Azúcar» elegida en «Igual masa», la lectura dice que el azúcar no entra en esa escena. El principio (misma masa, distintos moles) sigue a la vista con agua y sal. |
+| trigonometria.razones-trigonometricas-agudas | Regla 3 | El reto 2 pasó a la cometa y ya no repite la Predice de la idea 1; los aciertos de los retos 1 y 5 piden comparar en vez de escribir la regla. «α = 60°» ya no pisa «H = 50 cm» y los rótulos no se apagan al girar. | Con Escalera y α, quien lo busque todavía ve «CO» sobre el piso, con otros datos que la Predice: es el corazón de la mesa. |
+| trigonometria.recta-en-el-plano | Regla 3 | Con Δx = 0 la mesa dice «la recta es vertical y θ = 90°», sin «m: no hay». La consigna avisa la escala del teleférico y la carretera, y la figura avisa cuando se mira desde atrás. También se corrigió la mesa «dos-puntos», que adelantaba la misma Predice. | El giro no se puede limitar desde la pieza. θ y m llevan el mismo color (viene de la unidad). |
+| geometria.areas-poligonales | Regla 3 | La cometa de la mesa es un rombo (varillas que se cruzan por el medio), con d₁ y d₂ en rótulos, lectura y dos deslizadores propios. La Predice de la idea 4 conserva su pregunta. | El botón del caso sigue diciendo «Cometa». El rótulo «b» del mural sigue abajo del lado vertical. |
+| algebra.sistemas-de-ecuaciones | Recomendación | Las tres ecuaciones van en carmín, verde y tinta con el plano rayado, igual en las dos mesas; el azul fijo salió. No alcanzan los cinco colores del sistema para un trío que no pise x, y, z, así que la tercera va por forma. | En tema oscuro, la recta y el punto comunes resaltan menos sobre el plano rayado. Si prefieres un sexto color del sistema, es una línea en cada pieza. |
+| aritmetica.mcd-y-mcm | Recomendación | Salió la mesa repetida de ladrillos. Los casos guardados en ella se mudan solos a la escena «Ladrillos» de la mesa nueva. Ningún reto de la mesa nueva cambió de número respecto de main. | Sus retos no pasaron a la mesa nueva: una mesa admite 6 retos y ya los tiene. Los logros de la mesa vieja quedan guardados pero no se muestran. Están escritos y probados por si se sube el tope a 8. |
+| aritmetica.mezclas-y-aleaciones | Recomendación | «Pintura» mezcla pintura celeste al 20 % de azul con pintura azul al 50 %. El reto 4 conserva su número y su sentido («una pintura al 30 % de azul»). Sin «grados» ni «alcohol». | Los retos se dan por logrados antes de que el apoyo llegue a nivel (ya pasaba). |
+| razonamiento-matematico.razonamiento-inductivo | Recomendación | Los retos 1 a 5 vuelven a ser los de «El cubo que crece», en su número (una prueba confirma que quien logró el viejo logra el de hoy). El sexto es nuevo. La mesa abre con el cubo. | Salieron tres retos que solo existían en la rama. Un caso guardado antes de los patrones se abre como cubo si la mesa está en «Cubo pintado», que es como abre; si el alumno cambió antes de patrón, queda el que esté puesto (es de la pantalla). |
+| razonamiento-verbal.textos-discontinuos | Recomendación | «El eje libre» recibió al final el reto de exagerar menos (eje desde 60 t), con su acierto rehecho para que sea cierto con cualquier venta. | Nada. |
+
+Además, fuera de las 52: en `fisica.dinamica`, mesa `ascensor-libre`, el reloj no cambiaba nada (lo avisó la conversación de la pantalla). Ahora el ascensor parte del reposo y la flecha de la velocidad crece con v = a · t; la balanza no cambia. Id y retos, iguales.
+
+### Predice cambiadas y lector en frío
+
+Se cambiaron tres Predice, cada una con opciones que salen de errores ya documentados en su unidad y con la respuesta comprobada con un cálculo aparte:
+
+- **quimica.funciones-organicas, idea 2:** un C=O en un anillo de seis carbonos, donde no hay extremos (respuesta: una cetona; comprobado con el motor de la plantilla, ciclohexanona).
+- **quimica.hidrocarburos, idea 5:** el 1,2-dicloroeteno tiene cis y trans; ¿los tiene el 1,2-dicloroetano? (respuesta: no, el enlace simple gira).
+- **algebra.numeros-complejos, idea 2:** 2i multiplicado por −i (respuesta: 2; (2i)(−i) = −2i² = 2).
+
+Un lector en frío las leyó como alumno, sin ver el código (`informes/lector-frio-predice.md`). La de complejos pasó. Las dos de química pasaron con cambios, que ya se aplicaron: en funciones orgánicas, la pregunta y un `siFuera` más claros; en hidrocarburos, uno necesario: el giro del enlace no se enseñaba ni antes ni después de la Predice, así que la regla, un paso nuevo del «Mira» y una tarjeta del «Lee» dicen ahora que el enlace doble no deja girar un carbono respecto del otro. **El lector no vio las figuras** (la herramienta de texto no las arma) y no se hizo una segunda lectura en frío después de aplicar sus cambios.
+
+### Logros y casos guardados
+
+- **razonamiento-inductivo:** los retos 1 a 5 son otra vez los de main, en su número; una prueba recorre los estados de la mesa vieja y confirma que quien logró el reto viejo logra el de hoy. Ningún alumno ve marcado un reto que no hizo.
+- **mcd-y-mcm y programacion-lineal:** al retirar una mesa, sus casos guardados quedaban abriéndose mal desde Perfil. `nucleo/avance.js` tiene ahora `mesaRetirada`, que los muda una sola vez a la mesa que conserva la escena (con prueba en `nucleo/avance.test.js`). Los **logros** de las dos mesas retiradas quedan guardados pero ya no se muestran, porque sus retos no existen en la mesa destino: en MCD y MCM no entraron por el tope de 6 retos por mesa. Si quieres que no se pierdan de vista, hay que subir ese tope (es de `nucleo/teoria.js`) y pegar los dos retos que ya están escritos en el informe.
+- **termodinamica:** un caso guardado con el «Baño de agua» abre en el primer caso de la mesa; no se escribió una migración para eso.
+
+### Fuentes de recursos naturales (consulta del 22 dic 2026)
+
+- **Coinciden:** queroseno 150–275 °C y gasolina 30–200 °C (Wikipedia, «Kerosene» y «Naphtha»); cobre refinado de 99,99 % (Wikipedia, «Copper extraction»).
+- **No coincidía y se corrigió:** la ley del cobre de la mesa, de 1–8 % a 0,5–3 % (las fuentes dan un promedio bajo 0,6 %, cerca de 1 % hoy y 1–2 % antes: Wikipedia y Kupferverband). El tope de 3 % lo eligió el agente.
+- **No coinciden y no se cambiaron (decisión de Gerson):** diésel 200–350 °C en la fuente contra 250–350 en la unidad; residuo «sobre 370–380 °C» contra «sobre 350».
+- **No se pudo verificar:** el corte «gases hasta 30 °C», los cortes de 250 y 350 °C en una fuente primaria (las páginas no abrieron), leyes de minas peruanas y de zinc y plomo.
+- **Densidades:** la mesa y la unidad no usan ninguna; no había nada que contrastar. Las URL están en `informes/correccion-quimica-1.md`.
+
+### Decisiones que quedan para Gerson
+
+1. **programacion-lineal:** «Z que gira y se desliza» (2D) deja ver la clave de la Predice de la idea 4. Tocaría cambiar esa Predice.
+2. **termodinamica:** se quitó el «Baño de agua» de la mesa en vez de cambiar la Predice de la idea 4 (la idea guarda el isotérmico a propósito). Se puede reponer: el caso sigue en el motor.
+3. **recursos-naturales:** los intervalos del diésel y del residuo (arriba).
+4. **sistemas-de-ecuaciones:** la tercera ecuación va en tinta rayada porque no hay un tercer color libre; la alternativa es un sexto color del sistema.
+5. **hidrocarburos:** la mesa «enlace-que-gira», que no era de las 52, sigue dejando ver que el enlace simple gira.
+6. **mcd-y-mcm:** subir o no el tope de retos para recuperar los dos de la mesa retirada.
+7. **funciones:** de costado, la pizarra y el recipiente se tapan; quitarlo del todo pide un panel fijo para la gráfica.
+
+### Pruebas de esta segunda parte
+
+- La suite entera (`node --test` sobre los 825 archivos de prueba del repo), partida en cuatro trozos paralelos: **16 994 pruebas, 0 fallas** (5 515 + 6 195 + 5 120, y las 164 del validador común de teoría).
+- Durante esa corrida se aplicaron los cambios del lector en frío a `funciones-organicas.js` e `hidrocarburos.js`; esas dos unidades se validaron después por separado con el validador común (pass 1, fail 0 cada una). La suite entera no se repitió después de ese último commit.
+- `npm run catalogo` al final.
+
+### Lo que no se miró en esta segunda parte
+
+- El tema oscuro, salvo en termodinámica y sistemas de ecuaciones.
+- Un celular real, la lupa y el respaldo plano sin WebGL.
+- Los retos que piden guardar casos: casi todos se comprobaron con el motor, no jugándolos.
+- Las figuras de las tres Predice nuevas no pasaron por el lector en frío; los agentes que las hicieron sí las vieron en la app.
+- No se subió `VERSION` en `app/sw.js`.

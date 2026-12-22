@@ -2000,7 +2000,7 @@
     id: 'cubo-que-crece', titulo: 'Cinco patrones que crecen', pieza: 'rm-patrones-3d',
     consigna: 'Elige un patrón: se desarma y se arma solo. Cambia n, mira qué se agrega y gira para ver lo que el dibujo esconde.',
     controles: [
-      { id: 'caso', etiqueta: 'Patrón', opciones: PATRONES, inicio: 'naranjas' },
+      { id: 'caso', etiqueta: 'Patrón', opciones: PATRONES, inicio: 'cubo' },   // abre con el cubo, como la mesa de siempre: un caso guardado antes de los patrones se abre como cubo
       { id: 'n', etiqueta: 'Figura (n)', color: 'c-o', min: 1, max: 6, paso: 1, inicio: 3, decimales: 0 },
       { id: 'ver', etiqueta: 'Mostrar', opciones: VER3, inicio: 'paso' },
       { id: 'sep', etiqueta: 'Desarmar', min: 0, max: 1, paso: 0.05, inicio: 0, decimales: 2, auto: { velocidad: 0.25, modo: 'rebota' } },
@@ -2014,27 +2014,33 @@
       if (val.ver > 0) { const k = P3.conCaras(caso, val.n, val.ver); return [k === null ? 'Las caras se cuentan en los patrones de cubos' : `${f0(k)} de ${u} con ${val.ver} ${val.ver === 1 ? 'cara' : 'caras'} ${caso === 'cubo' ? (val.ver === 1 ? 'pintada' : 'pintadas') : 'al aire'}`]; }
       return [P3.partes(caso, val.n)];
     },
-    // Retos comprobados con el mismo motor que ubica las piezas (docs/teoria.md §4d).
+    // Retos comprobados con el mismo motor que ubica las piezas (docs/teoria.md §4d). La app guarda los retos logrados
+    // por número dentro del id de la mesa, y esta mesa conserva el id de «El cubo que crece» (15 nov): los retos 1 a 5 son
+    // los de esa mesa, en su número y con la misma condición sobre el cubo (quien logró el viejo también logra este), para
+    // que nadie vea marcado un reto que no hizo. Lo de los otros patrones va del 6 en adelante; no cambies este orden.
     invitaciones: [
-      { texto: 'Arma la pirámide de 55 naranjas.', logrado: val => caso3(val) === 'naranjas' && cuenta3(val).total === 55,
-        bien: 'Es la figura 5: a 30 se suma un piso de 25.', pista: 'Aumenta n y mira la primera suma.' },
-      { texto: 'Guarda dos figuras de un patrón que agrega siempre lo mismo.',
-        logrado: (val, g) => g.some(x => x.n > 1 && g.some(y => caso3(y) === caso3(x) && y.n > x.n && cuenta3(x).agrega === cuenta3(y).agrega)),
-        bien: 'El andamio suma 8 tubos por piso. Los otros agregan cada vez más.',
-        pista: 'Compara lo nuevo en las figuras 2 y 3 de cada patrón.' },
+      { texto: 'En el cubo de lado 4, muestra los cubitos que quedaron sin pintura.',
+        logrado: val => caso3(val) === 'cubo' && val.n === 4 && (val.ver === 'dentro' || val.ver === 0),
+        bien: 'Son 8 cubitos interiores: un cubo de lado 2 escondido. Lado n − 2, siempre.', pista: 'Elige «Cubo pintado», n = 4 y «Lo escondido».' },
+      { texto: 'Busca el cubo pintado que tiene 36 cubitos con dos caras pintadas.',
+        logrado: val => caso3(val) === 'cubo' && val.ver === 2 && P3.conCaras('cubo', val.n, 2) === 36,
+        bien: 'Están en las 12 aristas del cubo, 3 en cada una: 12 × 3 = 36.',
+        pista: 'Elige «2 caras»: esos cubitos están en las aristas, sin contar las esquinas.' },
+      { texto: 'Encuentra un cubo pintado en que todos los cubitos tengan tres caras pintadas.',
+        logrado: val => caso3(val) === 'cubo' && val.n > 1 && cuenta3(val).grupos[3] === cuenta3(val).total,
+        bien: 'Con lado 2 todo es esquina: ningún cubito queda con dos caras pintadas.',
+        pista: 'Achica el cubo, pero no lo dejes en un solo cubito.' },
+      { texto: 'Busca un cubo con más cubitos de una cara pintada que de dos.',
+        logrado: val => caso3(val) === 'cubo' && cuenta3(val).grupos[1] > cuenta3(val).grupos[2],
+        bien: 'Desde lado 5 ganan las caras: un cuadrado crece más rápido que una recta.', pista: 'Elige «Por partes», agranda el cubo y compara los números.' },
+      { texto: 'Guarda el cubo pintado de lado 3 y el de lado 4, y compara sus grupos.',
+        logrado: (val, g) => g.some(x => caso3(x) === 'cubo' && x.n === 3) && g.some(x => caso3(x) === 'cubo' && x.n === 4),
+        bien: 'Las esquinas siguen en 8; los de una cara saltan de 6 a 24.',
+        pista: 'Con «Por partes», guarda el de lado 3, sube a 4 y guarda otra vez.' },
       { texto: 'Con la misma n, mayor que 1, guarda dos patrones que tengan el mismo total.',
         logrado: (val, g) => g.some(x => x.n > 1 && g.some(y => y.n === x.n && caso3(y) !== caso3(x) && cuenta3(x).total === cuenta3(y).total)),
         bien: 'En la figura siguiente ya no coinciden: un caso igual no prueba la misma regla.',
         pista: 'Prueba con los andenes en la figura 4 o en la 5.' },
-      { texto: 'En el cubo de lado 4, muestra los cubitos que quedaron sin pintura.',
-        logrado: val => caso3(val) === 'cubo' && val.n === 4 && val.ver === 'dentro',
-        bien: 'Son 8 cubitos interiores: un cubo de lado 2 escondido. Lado n − 2, siempre.', pista: 'Elige «Cubo pintado», n = 4 y «Lo escondido».' },
-      { texto: 'Busca un cubo con más cubitos de una cara pintada que de dos.',
-        logrado: val => caso3(val) === 'cubo' && cuenta3(val).grupos[1] > cuenta3(val).grupos[2],
-        bien: 'Desde lado 5 ganan las caras: un cuadrado crece más rápido que una recta.', pista: 'Elige «Por partes», agranda el cubo y compara los números.' },
-      { texto: 'Arma una torre con exactamente 4 cubos escondidos y muéstralos.',
-        logrado: val => caso3(val) === 'torre' && val.ver === 'dentro' && cuenta3(val).dentro === 4,
-        bien: 'La torre 5 esconde 4: toda su columna central, menos el cubo de la punta.', pista: 'Mira la columna del centro cuando los brazos se alejan.' },
     ],
   };
 
