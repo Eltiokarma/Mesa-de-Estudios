@@ -2400,7 +2400,8 @@
     lectura: val => {
       const r = tab(val);
       if (r.abierto) return [II, ' = 0 A: circuito abierto, ningún foco brilla'];
-      return [II, ` = ${f(r.I)} A · `, REQ, ` = ${f(r.Req)} Ω · `, sub(PP, '1'), ` = ${f(P_(val, 1))} W`];
+      // Tres datos, separados con «;» (un «·» entre ellos se leía como un producto, como en V = I · R).
+      return [II, ` = ${f(r.I)} A; `, REQ, ` = ${f(r.Req)} Ω; `, sub(PP, '1'), ` = ${f(P_(val, 1))} W`];
     },
     invitaciones: [
       { texto: 'Guarda dos en serie y dos en paralelo, con las mismas pilas. ¿Cuáles brillan más?',
