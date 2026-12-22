@@ -2898,7 +2898,7 @@
       const cierra = t => (Math.abs(t - S) < 1e-6 ? ' = ' : ' ≈ ') + `${M.num(S)}°`;
       if (r.caso === 'toldo') return ['4 · ', g(0), cierra(4 * n(0)), r.esPlano ? ': es plano' : ': no es plano'];
       // Sin doblar es plana y suma 360° justos; no se desglosa, porque los cuatro ángulos redondeados dan 360,1°.
-      if (r.caso === 'cometa') return r.esPlano ? ['Suman 360°: es plana'] : ['No es plana: ', g(0), ' + ', g(2), ' + 2 · ', g(1), cierra(n(0) + n(2) + 2 * n(1))];
+      if (r.caso === 'cometa') return r.esPlano ? ['Suman 360°: es plana'] : ['No es plana. Suman', cierra(n(0) + n(2) + 2 * n(1)).replace('= ', ''), ': ', g(0), ' + ', g(2), ' + 2 · ', g(1)];
       return [r.caso === 'carpa' ? 'En O: 2 · ' : 'Frente: 2 · ', g(0), ' + 2 · ', g(1), cierra(2 * n(0) + 2 * n(1))];
     },
     invitaciones: [

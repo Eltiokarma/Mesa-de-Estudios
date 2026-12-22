@@ -478,5 +478,5 @@ test('mesa cuadrilateros-3d: los retos no se cumplen solos y la cometa dice si e
     if (new Set(fin[i].map(x => x[1])).size < 3) assert.match(r.pista, /ancho|lados/);
   });
   const txt = v => m.lectura(v).map(p => (typeof p === 'string' ? p : p.t)).join('');
-  for (const b of [4, 5, 6]) { assert.equal(txt({ caso: 'cometa', g: 0, b }), 'Suman 360°: es plana'); assert.match(txt({ caso: 'cometa', g: 20, b }), /^No es plana: /); }
+  for (const b of [4, 5, 6]) { assert.equal(txt({ caso: 'cometa', g: 0, b }), 'Suman 360°: es plana'); assert.match(txt({ caso: 'cometa', g: 20, b }), /^No es plana\. Suman /); }
 });
