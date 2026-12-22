@@ -1402,7 +1402,9 @@
        "/plantillas/materia-energia/motor.js",
        "/nucleo/kit/piezas/quim-particulas.js",
        "/nucleo/kit/piezas/quim-vasos.js",
-       "/nucleo/kit/piezas/quim-cocina.js"
+       "/nucleo/kit/piezas/quim-cocina.js",
+       "/nucleo/materia3d.js",
+       "/nucleo/kit/piezas/quim-materia-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -1413,7 +1415,7 @@
        "masa-energia": "Poca masa, muchísima energía",
        "vida-media": "La mitad cada cierto tiempo"
       },
-      "terminos": 55
+      "terminos": 57
      },
      "apertura": "/contenido/aperturas/quimica/materia-y-energia.js"
     },
@@ -2543,7 +2545,7 @@
        "combustion": "Con poco oxígeno sale CO",
        "mena-ley-metal": "La ley no es la pureza"
       },
-      "terminos": 37
+      "terminos": 38
      }
     },
     {
