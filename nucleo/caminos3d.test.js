@@ -16,7 +16,7 @@ test('desplegar no estira: el camino dibujado mide lo mismo con cualquier u', ()
   for (const x of [0.5, 3, 8]) {
     for (const u of [0, 0.3, 0.7, 1]) {
       const c = M.escena({ caso: 'cuarto', x, u }).datos.lineas[0].puntos, l = M.escena({ caso: 'lata', x, u }).datos.lineas[0].puntos;
-      cerca(largo(c), M.valor('cuarto', x), 0.15); cerca(largo(l), M.valor('lata', x), 0.6);  // levantado un poco de la superficie
+      cerca(largo(c), M.valor('cuarto', x), 0.15); cerca(largo(l), M.valor('lata', x), 0.79);  // va 0,25 cm por fuera: a lo más 12 · 0,25 ÷ 3,82 = 0,785 cm de más
     }
     cerca(largo(M.escena({ caso: 'lata', x, u: 1 }).datos.lineas[0].puntos), M.valor('lata', x), 1e-9);
   }

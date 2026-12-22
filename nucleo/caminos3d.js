@@ -62,7 +62,7 @@
       lineas: [{ id: 'camino', color: 'c-f', grosor: 0.07, puntos: camino(fn, [[0, -a], [x, 0], [d, b]], 4, 0.07) },
         { id: 'x', color: 'c-i', grosor: 0.06, puntos: camino(fn, [[0, 0], [x, 0]], 2, 0.06) }],
       bichos: [bicho('arana', fn(0, -a), 0.34), bicho('mosca', fn(d, b), 0.3)],
-      rotulos: [{ texto: 'araña', en: [0, 0.75, a] }, { texto: 'mosca', en: fn(d, b + 0.65).p }, { texto: `x = ${f(x)} m`, color: 'c-i', en: [cruce[0], -0.1, 0.65] }],
+      rotulos: [{ texto: 'araña', en: [0, 0.75, a] }, { texto: 'mosca', en: fn(d, b + 0.65).p }, { texto: `x = ${f(x)} m`, color: 'c-i', en: [cruce[0], 0.35, 0.95] }],
       alt: `Un cuarto: la araña camina por el piso, cruza a la pared a ${f(x)} m y llega a la mosca. Camino de ${f(L)} m.`,
     };
   }
@@ -77,7 +77,7 @@
       lineas: [{ id: 'camino', color: 'c-f', grosor: 0.2, puntos: camino(fn, [[-q, 0.5], [0, 0.5 + x], [q, 0.5 + LATA.sube]], 12, 0.25) },
         { id: 'x', color: 'c-i', grosor: 0.16, puntos: camino(fn, [[0, 0.5], [0, 0.5 + x]], 2, 0.22) }],
       bichos: [bicho('hormiga', fn(-q, 0.5), 0.9), bicho('miel', fn(q, 0.5 + LATA.sube), 1.1)],
-      rotulos: [{ texto: 'hormiga', en: fn(-q - 1.2, -1.3).p }, { texto: 'miel', en: fn(q + 0.6, 11.7).p }, { texto: `x = ${f(x)} cm`, color: 'c-i', en: [2.6, 1.6, RL + 1.2] }],
+      rotulos: [{ texto: 'hormiga', en: fn(-q, 0).p.map((v, e) => v + [-3.4, 1.9, 1][e]) }, { texto: 'miel', en: fn(q + 0.6, 11.7).p }, { texto: `x = ${f(x)} cm`, color: 'c-i', en: [3, 1.9, RL + 1.2] }],
       alt: `Una lata con etiqueta: la hormiga da media vuelta y sube 9 cm hasta la miel, cruzando el frente a ${f(x)} cm. Camino de ${f(L)} cm.`,
     };
   }
@@ -92,8 +92,8 @@
       superficies: [{ id: 'base', mat: 'carton', puntos: [[[-b, 0.1, -b], [b, 0.1, -b]], [[-b, 0.1, b], [b, 0.1, b]]] },
         ...[[1, 0], [-1, 0], [0, 1], [0, -1]].map(([i, k]) => ({ id: `lado${i}${k}`, mat: 'cartonLado', puntos: pest(i, k) })),
         ...[[1, 1], [-1, 1], [1, -1], [-1, -1]].map(([i, k]) => ({ id: `corte${i}${k}`, mat: 'recorte', puntos: esquina(i, k) }))],
-      cajas: [{ en: [0, -0.5, 0], tam: [25, 1, 23], mat: 'madera' }],
-      cilindros: [{ en: [-10.6, 0.35, 3], r: 0.35, alto: 0.7, mat: 'florero' }],
+      cajas: [{ en: [0, -0.5, 0], tam: [25, 1, 23], mat: 'madera' }, { en: [0, 0.12, 10.7], tam: [18, 0.24, 1.1], mat: 'florero' }],
+      cilindros: [],
       lineas: [{ id: 'camino', color: 'c-f', grosor: 0.16, puntos: borde, oculta: u > 0.05 },
         { id: 'x', color: 'c-i', grosor: 0.2, puntos: [[b, 0.2, b], [b + x * c, 0.2 + x * s, b]] }],
       bichos: [],
