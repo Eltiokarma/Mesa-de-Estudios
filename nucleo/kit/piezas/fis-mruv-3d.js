@@ -134,7 +134,7 @@
         const techo = malla(new T.ConeGeometry(0.72, 0.3, 4), OBJ.tierra, [0, 1.72, 0]); techo.rotation.y = Math.PI / 4;
       } else if (d.caso === 'luna') {
         malla(new T.PlaneGeometry(3.3, 2.9), OBJ.cielo, [0, y0 + 1.3, -1.02]);
-        const est = []; for (let i = 0; i < 70; i++) est.push(new T.Vector3(((i * 0.618) % 1 - 0.5) * 3.2, y0 + 0.2 + ((i * 0.381 + 0.13 * (i % 7)) % 1) * 2.5, -1.0));
+        const est = []; for (let i = 0; i < 70; i++) est.push(new T.Vector3((Math.abs(Math.sin(i * 12.9898 + 1) * 43758.5) % 1 - 0.5) * 3.2, y0 + 0.2 + (Math.abs(Math.sin(i * 78.233 + 2) * 12543.1) % 1) * 2.4, -1.0));
         grupo.add(new T.Points(new T.BufferGeometry().setFromPoints(est), new T.PointsMaterial({ color: new T.Color(OBJ.estrella), size: 0.022 })));
         malla(new T.SphereGeometry(0.2, h.SEG, 14), OBJ.planeta, [1.0, y0 + 2.2, -0.8]);
         malla(new T.CylinderGeometry(1.65, 1.6, 0.1, h.SEG), OBJ.luna, [0, y0 - 0.06, 0.3]);
@@ -215,7 +215,7 @@
       q.tubo(q.ahora, V(d.riel.de), V(d.riel.ahora)); q.eRiel.textContent = d.riel.rotulo;
       // Metas de los rótulos, por orden de importancia; dx: hacia qué lado del punto queda el rótulo (en medios anchos).
       q.metas = d.flechas.map((f, i) => ({ el: q.flechas[i].el, pos: V(f.a), dx: f.id === 'a' ? -1 : 1 }))
-        .concat([{ el: q.eVara, pos: V(d.vara.de).add(V(d.vara.a)).multiplyScalar(0.5), dx: d.horizontal ? 0 : -1 }, { el: q.eRiel, pos: V(d.riel.ahora), dx: 1 }]);
+        .concat([{ el: q.eVara, pos: d.horizontal ? V(d.vara.a) : V(d.vara.de).add(V(d.vara.a)).multiplyScalar(0.5), dx: d.horizontal ? 0 : -1 }, { el: q.eRiel, pos: V(d.riel.ahora), dx: 1 }]);
       if (q.quieto === false && d.quieto && Kit.ambiente3d && Kit.ambiente3d.pulso) Kit.ambiente3d.pulso(q.cuerpo);
       q.quieto = !!d.quieto;
       return true;

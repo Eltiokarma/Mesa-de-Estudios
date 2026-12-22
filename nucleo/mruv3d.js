@@ -28,8 +28,8 @@
   const K = { balcon: 0.29, pelota: 0.5, pozo: 0.185, luna: 0.62, auto: 0.19 };   // unidades por metro
   const CENTRO = { balcon: [0, 4], pelota: [0, 1.2], pozo: [0, -5.4], luna: [0, 1.7], auto: [6.6, 1.2] };
   const VISTA = { balcon: { giro: -34, inclinacion: 12 }, pelota: { giro: -34, inclinacion: 12 }, pozo: { giro: -36, inclinacion: 14 }, luna: { giro: -34, inclinacion: 12 }, auto: { giro: -24, inclinacion: 34 } };
-  const DIST = { balcon: 5.4, pelota: 5.2, pozo: 5.6, luna: 5.2, auto: 5.6 };
-  const K_V = 0.06, K_A = 0.07, Z0 = 0.4, K_T = 0.5;                             // el riel del tiempo: unidades por segundo
+  const DIST = { balcon: 5.4, pelota: 5.2, pozo: 6.6, luna: 5, auto: 6.3 };
+  const K_V = 0.045, K_A = 0.07, Z0 = 0.4, K_T = 0.5;                             // el riel del tiempo: unidades por segundo
   const f = (x, d = 2) => { const r = Math.round(x * 10 ** d) / 10 ** d; return (Object.is(r, -0) ? 0 : r).toString().replace('-', '−').replace('.', ','); };
 
   // Cada caso como un móvil del motor. `s` es lo que se mide: hacia abajo si cae, hacia arriba en la pelota y hacia
