@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const P = require('./rm-patrones-3d.js');
 const M = require('../../patrones3d.js');
-const VER = ['todo', 'paso', 'dentro'];
+const VER = ['todo', 'paso', 'dentro', 2];
 
 test('el respaldo es un SVG sano con todas las piezas del motor, y el alt dice sus números', () => {
   for (const caso of M.CASOS) for (const n of [1, 2, 4, 6]) for (const ver of VER) for (const sep of [0, 1]) {

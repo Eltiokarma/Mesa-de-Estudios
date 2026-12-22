@@ -9,10 +9,11 @@
  *   cubo      n × n × n cubitos, pintado por fuera                                            cubito por cubito
  *   torre     una columna de n cubos con cuatro brazos en escalera                            los brazos se alejan
  *
- * escena({ caso, n: 1…6, sep: 0…1, ver: 'todo' | 'paso' | 'dentro' }) → datos de la pieza rm-patrones-3d:
+ * escena({ caso, n: 1…6, sep: 0…1, ver: 'todo' | 'paso' | 'dentro' | 3 | 2 | 1 }) → datos de la pieza rm-patrones-3d:
  *   piezas: [{ p: [x, y, z] (centro, y hacia arriba, el piso en y = 0), nuevo, dentro, caras? }]   (andamio: { de, a })
  *           nuevo: lo que la figura n tiene y la n − 1 no.  dentro: no se ve por más que se gire (en el andamio: el tubo es
  *           de dos pisos a la vez; en las naranjas: no está en el borde de su piso).  caras: índices de DIRS al aire.
+ *           libres: cuántas caras tiene al aire (ver: 3, 2 o 1 resalta las piezas que tienen esas).
  *   total, antes (figura n − 1), agrega, dentro, grupos (las partes al desarmar), etiquetas, alt
  */
 (function (root, fabrica) {
@@ -25,7 +26,7 @@
   const NMAX = 6, FONDO = 3, PISO = Math.SQRT1_2;     // PISO: lo que sube cada piso de esferas de diámetro 1
   const UNIDAD = { naranjas: ['naranja', 'naranjas'], andenes: ['cubo', 'cubos'], andamio: ['tubo', 'tubos'], cubo: ['cubito', 'cubitos'], torre: ['cubo', 'cubos'] };
   const pl = (k, caso) => `${k} ${UNIDAD[caso][k === 1 ? 0 : 1]}`;
-  const memo = {};
+  const memo = {}, VIEJO = { 0: 'dentro', '-1': 'todo' };   // los valores que guardaba la mesa «El cubo que crece»
 
   function naranjas(n) {
     const ps = [];
@@ -66,7 +67,7 @@
     }
     const r = MC.pintado(Object.assign({ sinPintar: caso === 'cubo' ? [] : ['mesa'] }, spec));
     return r.celdas.map((c, i) => ({
-      p: [c[0] - centro[0], c[2] + 0.5, -(c[1] - centro[1])], lejos: lejos(c), nuevo: nuevo(c), dentro: r.pintadas[i] === 0,
+      p: [c[0] - centro[0], c[2] + 0.5, -(c[1] - centro[1])], lejos: lejos(c), nuevo: nuevo(c), dentro: r.pintadas[i] === 0, libres: r.pintadas[i],
       parte: caso === 'cubo' ? r.pintadas[i] : parte(c), caras: r.porCara[i].map((x, k) => (x === 1 ? k : -1)).filter(k => k >= 0),
     }));
   }
@@ -84,6 +85,8 @@
     const agrega = ps.filter(q => q.nuevo).length;
     return { total: ps.length, agrega, antes: ps.length - agrega, dentro: ps.filter(q => q.dentro).length, grupos, sobran };
   }
+  // Cuántos cubos tienen exactamente k caras al aire (en el cubo, pintadas); null si el patrón no es de cubos.
+  const conCaras = (caso, n, k) => (caso === 'naranjas' || caso === 'andamio' ? null : armar(caso, n).filter(q => q.libres === k).length);
   const suma = (a, b, s) => a.map((x, i) => x + b[i] * s);
   function desglose(caso, n) {
     const { grupos: g, sobran } = cuenta(caso, n);
@@ -103,41 +106,44 @@
     return `${{ andenes: `3 × ${g[0]}`, andamio: `12 + ${n - 1} × ${g[1]}`, torre: `${g[0]} + 4 × ${g[1]}` }[caso]} = ${u}`;
   }
   function etiquetas(caso, n, sep, ver, ps, c) {
-    const out = [], de = (id, texto, p, color) => out.push({ id, texto, p, color });
+    const out = [], de = (id, texto, p, color, guia) => out.push({ id, texto, p, color, guia });
     const pon = (q, dp) => suma(suma(q.p || q.a, q.lejos, sep), dp, 1);
     const nuevoCol = ver === 'paso' ? 'c-i' : null;
     if (caso === 'naranjas') {
-      c.grupos.forEach((g, k) => { const q = ps.filter(x => x.parte === k).pop(); de('piso' + k, k === n - 1 && n > 1 ? `+${g}` : `${g}`, pon(q, [1.5, 0, 0.1]), k === n - 1 ? nuevoCol : null); });
+      c.grupos.forEach((g, k) => { const q = ps.find(x => x.parte === k && x.p[0] === k / 2); de('piso' + k, k === n - 1 && n > 1 ? `+${g}` : `${g}`, pon(q, [1.6, 0, -0.2]), k === n - 1 ? nuevoCol : null); });
     } else if (caso === 'andamio') {
-      c.grupos.forEach((g, k) => de('piso' + k, k ? `+${g}` : `${g}`, [1.6, k + 0.5 + k * 0.42 * sep, 0.65], k === n - 1 ? nuevoCol : null));
+      c.grupos.forEach((g, k) => de('piso' + k, k ? `+${g}` : `${g}`, [1.7, k + 0.5 + k * 0.42 * sep, -0.65], k === n - 1 ? nuevoCol : null));
     } else if (caso === 'andenes') {
       // Una tajada por rótulo, sobre su primer escalón; lo nuevo, encima de la columna más alta.
-      c.grupos.forEach((g, y) => { const q = ps.find(x => x.parte === y); if (y === 0 || sep > 0.45) de('taj' + y, `${g}`, pon(q, [-0.95, 0.1, 0]), null); else de('taj' + y, '', pon(q, [-0.95, 0.1, 0]), null); });
-      if (ver === 'paso' && n > 1) de('nuevo', `+${c.agrega}`, [(n - 1) / 2, n + 0.7, 0], 'c-i');
+      c.grupos.forEach((g, y) => { const q = ps.find(x => x.parte === y); const ver3 = y === 0 || sep > 0.45; de('taj' + y, ver3 ? `${g}` : '', pon(q, [-1.7, 1.3 * y, 0]), null, ver3 && y ? pon(q, [0, 0.5, 0]) : pon(q, [-0.5, 0, 0])); });
+      if (ver === 'paso' && n > 1) de('nuevo', `+${c.agrega}`, [(n - 1) / 2, n + 1.1, -1 - 1.3 * sep], 'c-i');
     } else if (caso === 'torre') {
       const cima = ps.filter(q => q.parte === 0).pop();
       de('col', `${c.grupos[0]}`, pon(cima, [0, 1.1, 0]), null);
       for (const k of [1, 2, 3]) if (c.grupos[k]) { const d = [[1.1, 0.3, 0], [-1.1, 0.3, 0], [0, 0.3, 1.2]][k - 1], q = ps.filter(x => x.parte === k).reduce((a, b) => (Math.hypot(b.p[0], b.p[2]) > Math.hypot(a.p[0], a.p[2]) ? b : a)); de('brazo' + k, `${c.grupos[k]}`, pon(q, d), null); }
     } else if (n > 1 && ver === 'paso') {
-      de('nuevo', `+${c.agrega}`, pon({ p: [(n - 1) / 2, n - 0.5, (n - 1) / 2], lejos: [(n - 1) / 4, (n - 1) / 2, (n - 1) / 4] }, [0.5, 1.2, 0.5]), 'c-i');
+      de('nuevo', `+${c.agrega}`, pon({ p: [(n - 1) / 2, n - 0.5, (1 - n) / 2], lejos: [(n - 1) / 4, (n - 1) / 2, (1 - n) / 4] }, [1.5, 0.9, -0.3]), 'c-i');
     } else if (n > 1 && ver === 'todo') {
-      // Un cubito de muestra de cada grupo, en las caras que miran al alumno: esquina, arista y cara.
-      const m = (n - 1) / 2, muestra = (id, parte, f, dp) => { const q = ps.filter(x => x.parte === parte && f(x)).sort((a, b) => Math.abs(a.p[1] - n / 2) - Math.abs(b.p[1] - n / 2))[0]; if (q) de(id, `${parte} ${parte === 1 ? 'cara' : 'caras'}`, pon(q, dp), null); };
-      muestra('esq', 3, q => q.p[0] === m && q.p[2] === m && q.p[1] > n - 1, [0.5, 1.2, 0.5]);
-      muestra('ari', 2, q => q.p[0] === m && q.p[2] === m, [1.2, 0, 1.2]);
-      muestra('car', 1, q => q.p[2] === m && Math.abs(q.p[0]) <= 0.5, [0, 0, 0.6]);
+      // Un cubito de muestra de cada grupo, al borde derecho; el rótulo va afuera, unido por una línea guía.
+      const m = (n - 1) / 2, muestra = (id, parte, f, alto) => {
+        const q = ps.filter(x => x.parte === parte && f(x)).sort((a, b) => Math.abs(a.p[1] - n / 2) - Math.abs(b.p[1] - n / 2))[0];
+        if (q) { const g = pon(q, [0.5, 0, 0]); de(id, `${parte} ${parte === 1 ? 'cara' : 'caras'}`, [m * (1 + 0.5 * sep) + 2.6, g[1] + alto, -m * (1 + 0.5 * sep) - 0.3], null, g); }
+      };
+      muestra('esq', 3, q => q.p[0] === m && q.p[2] === -m && q.p[1] > n - 1, 0.7);
+      muestra('ari', 2, q => q.p[0] === m && q.p[2] === -m, 0);
+      muestra('car', 1, q => q.p[0] === m && q.p[2] === 1 - m, -1.7);
     }
     return out;
   }
   function escena(v) {
-    const caso = v.caso, n = v.n, sep = Math.max(0, Math.min(1, v.sep || 0)), ver = v.ver || 'todo';
+    const caso = v.caso, n = v.n, sep = Math.max(0, Math.min(1, v.sep || 0)), ver = VIEJO[v.ver] || v.ver || 'todo';
     const ps = armar(caso, n), c = cuenta(caso, n);
-    const piezas = ps.map(q => (q.p ? { p: suma(q.p, q.lejos, sep), nuevo: q.nuevo, dentro: q.dentro, caras: q.caras }
+    const piezas = ps.map(q => (q.p ? { p: suma(q.p, q.lejos, sep), nuevo: q.nuevo, dentro: q.dentro, caras: q.caras, libres: q.libres }
       : { de: suma(q.de, q.lejos, sep), a: suma(q.a, q.lejos, sep), nuevo: q.nuevo, dentro: q.dentro }));
     const QUE = { naranjas: 'Pirámide de naranjas en un puesto de mercado', andenes: 'Andenes de cubos', andamio: 'Andamio de tubos', cubo: 'Cubo de cubitos pintado por fuera', torre: 'Torre de cubos con cuatro brazos' };
     const oculto = caso === 'andamio' ? `${pl(c.dentro, caso)} de dos pisos a la vez` : `${pl(c.dentro, caso)} por dentro`;
     return Object.assign({ caso, n, sep, ver, piezas, desglose: desglose(caso, n), unidad: UNIDAD[caso], etiquetas: etiquetas(caso, n, sep, ver, ps, c),
       alt: `${QUE[caso]}, figura ${n}: ${pl(c.total, caso)}. ${n > 1 ? `La anterior tenía ${c.antes}; se agregaron ${c.agrega}. ` : ''}${desglose(caso, n)}. ${oculto[0].toUpperCase()}${oculto.slice(1)}.` }, c);
   }
-  return { CASOS, NMAX, UNIDAD, armar, cuenta, desglose, partes, escena, pl };
+  return { CASOS, NMAX, UNIDAD, armar, cuenta, desglose, partes, conCaras, escena, pl };
 });

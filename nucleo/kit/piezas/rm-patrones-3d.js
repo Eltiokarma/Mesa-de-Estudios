@@ -35,7 +35,7 @@
   const DIR3 = [[-1, 0, 0], [1, 0, 0], [0, 0, 1], [0, 0, -1], [0, -1, 0], [0, 1, 0]];     // DIRS del motor, con y hacia arriba
   const natural = d => OBJ[{ naranjas: 'naranja', andenes: 'piedra', andamio: 'tubo', cubo: 'crudo', torre: 'juguete' }[d.caso]];
   // Cómo se pinta una pieza: 'nuevo' (turquesa), 'tenue' (transparente) o 'normal'.
-  const modo = (d, q) => (d.ver === 'paso' && q.nuevo && d.n > 1 ? 'nuevo' : d.ver === 'dentro' && !q.dentro ? 'tenue' : 'normal');
+  const modo = (d, q) => (d.ver === 'paso' && q.nuevo && d.n > 1 ? 'nuevo' : (d.ver === 'dentro' && !q.dentro) || (typeof d.ver === 'number' && q.libres !== undefined && q.libres !== d.ver) ? 'tenue' : 'normal');
   const alt = d => d.alt || 'Un patrón que crece, en 3D: se gira con el dedo.';
   function girar(p, giro, inc) {
     const a = rad(giro || 0), b = rad(inc || 0), x = p[0] * Math.cos(a) + p[2] * Math.sin(a), z = -p[0] * Math.sin(a) + p[2] * Math.cos(a);
@@ -63,6 +63,7 @@
         return `<polygon points="${pts}" fill="${pint ? OBJ.pintura : c}" stroke="${OBJ.maderaOsc}" stroke-width="0.6"/><polygon points="${pts}" fill="#000" opacity="${r1(1 - luz)}"/>`;
       }).join('')}</g>`);
     }
+    for (const e of d.etiquetas) if (e.texto && e.guia) { const [a, b] = [p2(e.p).split(','), p2(e.guia).split(',')]; out.push(`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="currentColor" stroke-width="1"/>`); }
     for (const e of d.etiquetas) if (e.texto) { const [x, y] = p2(e.p).split(','); out.push(`<text x="${x}" y="${y}" text-anchor="middle" font-size="13" font-weight="700" fill="${e.color ? `var(--${e.color}, ${VAR[e.color]})` : 'currentColor'}">${esc(e.texto)}</text>`); }
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(alt(d)).replace(/"/g, '&quot;')} Vista plana." class="kit-svg" font-family="inherit">${out.join('')}</svg>`;
   }
@@ -166,7 +167,10 @@
       }
       const V = p => new T.Vector3(...aEsc(d, p));
       const rotulos = d.etiquetas.map(q => h.etiqueta(V(q.p), q.texto || ' ', q.color ? { color: q.color } : {}));
-      grupo.userData.vivos = { mallas, rotulos };
+      // Líneas guía: unen un rótulo que va afuera con la pieza que nombra.
+      let guias = null;
+      if (d.etiquetas.some(q => q.guia)) { guias = new T.LineSegments(new T.BufferGeometry().setFromPoints(d.etiquetas.flatMap(() => [new T.Vector3(), new T.Vector3()])), new T.LineBasicMaterial({ color: new T.Color(h.varCss('--ink', '#2d2340')) })); guias.frustumCulled = false; grupo.add(guias); }
+      grupo.userData.vivos = { mallas, rotulos, guias };
       SPEC.mover(T, grupo, d, e, h);
       return { tocables: mallas.filter(m => m.userData.texto), aria: alt(d) };
     },
@@ -188,6 +192,7 @@
         });
         im.instanceMatrix.needsUpdate = true; im.boundingSphere = null; im.boundingBox = null;
       }
+      if (w.guias) { const pos = w.guias.geometry.attributes.position; d.etiquetas.forEach((x, i) => { const a = V(x.p), b = x.texto && x.guia ? V(x.guia) : a; pos.setXYZ(2 * i, a.x, a.y, a.z); pos.setXYZ(2 * i + 1, b.x, b.y, b.z); }); pos.needsUpdate = true; }
       d.etiquetas.forEach((x, i) => { const el = w.rotulos[i]; if (!el) return; h.moverEtiqueta(el, V(x.p), x.texto || ' '); el.style.visibility = x.texto ? '' : 'hidden'; });
       return true;
     },

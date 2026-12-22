@@ -1992,7 +1992,8 @@
   // «El cubo que crece» (15 nov): conserva su id y sus controles n y sep, y un caso guardado antes se abre como cubo.
   const PATRONES = [{ valor: 'naranjas', texto: 'Naranjas' }, { valor: 'andenes', texto: 'Andenes' }, { valor: 'andamio', texto: 'Andamio' },
     { valor: 'cubo', texto: 'Cubo pintado' }, { valor: 'torre', texto: 'Torre' }];
-  const VER3 = [{ valor: 'paso', texto: 'Lo nuevo' }, { valor: 'dentro', texto: 'Lo escondido' }, { valor: 'todo', texto: 'Por partes' }];
+  const VER3 = [{ valor: 'paso', texto: 'Lo nuevo' }, { valor: 'dentro', texto: 'Lo escondido' }, { valor: 'todo', texto: 'Por partes' },
+    { valor: 3, texto: '3 caras' }, { valor: 2, texto: '2 caras' }, { valor: 1, texto: '1 cara' }];   // caras al aire (en el cubo, pintadas)
   const caso3 = val => val.caso || 'cubo';
   const cuenta3 = val => P3.cuenta(caso3(val), val.n);
   const mesaPatrones = {
@@ -2008,8 +2009,9 @@
     // La lectura sigue a lo que se muestra: lo que se agregó, lo que queda adentro o las partes al desarmar.
     lectura: val => {
       const caso = caso3(val), c = cuenta3(val), u = P3.pl(c.total, caso);
-      if (val.ver === 'dentro') return [`${f0(c.dentro)} de ${u} ${caso === 'andamio' ? 'son de dos pisos' : caso === 'cubo' ? 'sin pintar' : 'por dentro'}`];
+      if (val.ver === 'dentro' || val.ver === 0) return [`${f0(c.dentro)} de ${u} ${caso === 'andamio' ? 'son de dos pisos' : caso === 'cubo' ? 'sin pintar' : 'por dentro'}`];
       if (val.ver === 'paso') return [val.n === 1 ? `Figura 1: ${u}` : `Figura ${f0(val.n)}: ${f0(c.antes)} + ${f0(c.agrega)} = ${u}`];
+      if (val.ver > 0) { const k = P3.conCaras(caso, val.n, val.ver); return [k === null ? 'Las caras se cuentan en los patrones de cubos' : `${f0(k)} de ${u} con ${val.ver} ${val.ver === 1 ? 'cara' : 'caras'} ${caso === 'cubo' ? (val.ver === 1 ? 'pintada' : 'pintadas') : 'al aire'}`]; }
       return [P3.partes(caso, val.n)];
     },
     // Retos comprobados con el mismo motor que ubica las piezas (docs/teoria.md §4d).

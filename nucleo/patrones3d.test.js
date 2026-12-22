@@ -45,4 +45,10 @@ test('ninguna pieza se encima con otra, ni armada ni desarmada, y todas se apoya
     }
   }
 });
+test('resaltar por caras: a mano en el cubo de lado 4 y en la torre 2; 0 y −1 son los valores de la mesa anterior', () => {
+  assert.deepEqual([3, 2, 1, 0].map(k => P.conCaras('cubo', 4, k)), [8, 24, 24, 8]);
+  assert.deepEqual([5, 4, 1, 0].map(k => P.conCaras('torre', 2, k)), [1, 4, 0, 1]);
+  assert.equal(P.conCaras('naranjas', 4, 2), null);
+  assert.equal(P.escena({ caso: 'cubo', n: 4, ver: 0 }).ver, 'dentro'); assert.equal(P.escena({ caso: 'cubo', n: 4, ver: -1 }).ver, 'todo');
+});
 test('datos inválidos avisan', () => { assert.throws(() => P.armar('x', 2)); assert.throws(() => P.armar('cubo', 7)); });
