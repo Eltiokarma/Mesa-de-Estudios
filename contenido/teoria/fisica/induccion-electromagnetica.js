@@ -653,14 +653,15 @@
   // la maqueta de una central (turbina, generador, osciloscopio); la varilla sobre rieles; la espira que cruza una región
   // con campo; el transformador con la red y con una batería. t corre solo, en cámara lenta.
   const m3 = val => I3.medidas(val);
-  const mWb = x => f(x * 1e3, Math.abs(x) < 1e-3 ? 3 : 2);
   const INI6 = { caso: 'iman', v: 2, N: 200, t: 0 };
   const lecturaTaller = val => {
     const m = m3(val);
-    if (val.caso === 'trafo') return [eps, ` = Vs = ${f(m.Vs, 0)} V eficaz · Ns/Np = ${val.N}/200`];
-    if (val.caso === 'generador') return [eps, ` = ${f(m.fem, 2)} V · pico ${f(m.femPico, 2)} V · `, Phi, ` = ${mWb(m.Phi)} mWb`];
-    if (val.caso === 'barra') return [Phi, ` = ${f(m.Phi, 3)} Wb · `, eps, ` = ${f(m.fem, 2)} V`, m.quieto ? ' · se detuvo' : ''];
-    return [Phi, ` = ${mWb(m.Phi)} mWb · `, eps, ` = ${f(m.fem, val.caso === 'bateria' ? 1 : 2)} V`, m.quieto ? ' · Φ no cambia' : ''];
+    // Los datos van separados con «;» (un «·» entre ellos se leía como un producto, como en ε = B·L·v), y Φ lleva los
+    // mismos decimales que su rótulo en la figura (tres con el imán, dos en los demás montajes).
+    if (val.caso === 'trafo') return [eps, ` = Vs = ${f(m.Vs, 0)} V eficaz; Ns/Np = ${val.N}/200`];
+    if (val.caso === 'generador') return [eps, ` = ${f(m.fem, 2)} V; pico ${f(m.femPico, 2)} V; `, Phi, ` = ${f(m.Phi * 1e3, 2)} mWb`];
+    if (val.caso === 'barra') return [Phi, ` = ${f(m.Phi, 3)} Wb; `, eps, ` = ${f(m.fem, 2)} V`, m.quieto ? '; se detuvo' : ''];
+    return [Phi, ` = ${f(m.Phi * 1e3, val.caso === 'iman' ? 3 : 2)} mWb; `, eps, ` = ${f(m.fem, val.caso === 'bateria' ? 1 : 2)} V`, m.quieto ? '; Φ no cambia' : ''];
   };
   // En la página (j.montar de app/teoria.js, como «Arma y desarma» de productos notables): cada montaje muestra solo los
   // controles que lo cambian. La rapidez no cuenta en los transformadores (la red y la batería no se mueven) ni las vueltas

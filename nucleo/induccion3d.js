@@ -364,7 +364,7 @@
         { en: [PATA.der + 4.6, -2, PATA.z1 + 0.4], texto: `Ns = ${N}`, color: 'tinta' },
         { en: [13.5, -6.6, 7]  , texto: bat ? `ε = ${f(me.fem, 1)} V` : `Vs = ${f(me.Vs, 0)} V`, color: 'c-h' },
         { en: [0, -2, NUC.z1 + 1.8], texto: `Φ = ${f(me.Phi * 1e3, 2)} mWb`, color: 'c-d' },
-        bat ? { en: [-17, 2, 7.2], texto: `${BAT.V} V continua`, color: 'tinta' } : { en: [-13, 9, 15], texto: `${TRA.Vp} V alterna`, color: 'tinta' },
+        bat ? { en: [-17, 2, 7.2], texto: `${BAT.V} V continua`, color: 'tinta' } : { en: [-17, 2, 7.2], texto: `${TRA.Vp} V alterna`, color: 'tinta' },
       ],
     };
     datos.alt = bat
