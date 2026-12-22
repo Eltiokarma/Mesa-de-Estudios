@@ -105,8 +105,8 @@
     clave: d => d.caso,
     construir(T, grupo, d, e, h) {
       const deNoche = d.caso === 'luna';
-      // En la Luna, v y a van sobre un cielo oscuro: el mismo color, más claro.
-      const color = c => { const q = new T.Color(h.varCss(`--${c}`, VAR[c])); return '#' + (deNoche && !h.oscuro() ? q.lerp(new T.Color('#ffffff'), 0.42) : q).getHexString(); };
+      // En la Luna, las flechas y la vara van sobre un cielo oscuro: el mismo color, más claro. El riel de t va sobre el suelo claro y no cambia.
+      const color = c => { const q = new T.Color(h.varCss(`--${c}`, VAR[c])); return '#' + (deNoche && c !== 'c-i' && !h.oscuro() ? q.lerp(new T.Color('#ffffff'), 0.42) : q).getHexString(); };
       const V = p => new T.Vector3(...p), y0 = suelo(d);
       const malla = (geo, c, pos, o, donde) => { const m = new T.Mesh(geo, h.material(c, o)); if (pos) m.position.set(...pos); (donde || grupo).add(m); return m; };
       const varias = (geo, c, puntos) => { const m = new T.InstancedMesh(geo, h.material(c), puntos.length), M = new T.Matrix4(); puntos.forEach((p, i) => m.setMatrixAt(i, M.makeTranslation(...p))); m.instanceMatrix.needsUpdate = true; m.frustumCulled = false; grupo.add(m); return m; };
