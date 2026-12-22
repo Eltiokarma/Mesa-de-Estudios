@@ -20,7 +20,7 @@
     rieles: { f: x => (x ** 3 - 12 * x) / 8, formula: '(x³ − 12x)/8', nombre: 'una montaña rusa' },
     puente: { f: x => x * x / 4 - 2, formula: 'x²/4 − 2', nombre: 'el cable de un puente colgante' },
     tobogan: { f: x => x * x / 8 - x - 2, formula: 'x²/8 − x − 2', nombre: 'un tobogán' },
-    termo: { f: x => 1 - x / 2, formula: '1 − x/2', nombre: 'nueve termómetros, uno por cada hora de la noche', ejes: ['hora', '°C'], marcas: ['−4: 8 p. m.', '4: 4 a. m.'] },
+    termo: { f: x => 1 - x / 2, formula: '1 − x/2', nombre: 'nueve termómetros, uno por cada hora de la noche', ejes: ['hora', '°C'], marcas: ['−4 (8 p. m.)', '4 (4 a. m.)'] },
     escalera: { f: x => -x, formula: '−x', nombre: 'el pasamanos de una escalera' },
   };
   const CASOS = Object.keys(FUN);
@@ -88,10 +88,10 @@
     termo: () => [caja([0, -4.85, -0.9], [10.6, 0.3, 2.8], 'nieve'), barra([-4.6, 4.45, -0.75], [4.6, 4.45, -0.75], 0.09, 'madera'), barra([-4.6, 4.45, -0.75], [-4.6, -4.7, -0.75], 0.09, 'madera'), barra([4.6, 4.45, -0.75], [4.6, -4.7, -0.75], 0.09, 'madera'),
       ...pasos(-4, 4, 8).flatMap(x => [barra([x, -4.3, -0.45], [x, 4.4, -0.45], 0.2, 'vidrio', { opaco: 0.35 }), barra([x, -4.3, -0.45], [x, f('termo', x), -0.45], 0.11, null, { color: 'c-i' }), Object.assign(esf([x, -4.4, -0.45], 0.27), { color: 'c-i' })]),
       ...arbol(-2.6, -1.9, -4.7, 'pino'), ...arbol(2.5, -1.8, -4.7, 'pino')],
-    escalera: () => [caja([-0.2, -6.05, -0.9], [10.8, 0.3, 2.8], 'losa'), tras('escalera', -1.6),
-      ...pasos(-4, 4, 16).map(x => caja([x, -x - 1.62, -0.85], [0.56, 0.16, 1.5], 'madera')),
-      barra([-4.2, 2.35, -0.85], [4.1, -5.95, -0.85], 0.15, 'poste'), barra([-4.1, 2.2, -0.85], [-4.1, -5.9, -0.85], 0.12, 'poste'),
-      ...pasos(-4, 4, 8).map(x => barra([x, -x, -0.1], [x, -x - 1.55, -0.1], 0.05, 'acero'))],
+    escalera: () => [caja([-0.2, -5.45, -0.9], [10.4, 0.2, 2.6], 'losa'), tras('escalera', -1.6),
+      ...pasos(-4, 4, 16).map(x => caja([x, -x - 1.23, -0.85], [0.56, 0.16, 1.5], 'madera')),
+      barra([-4.2, 2.8, -0.85], [3.9, -5.3, -0.85], 0.12, 'poste'), barra([-4.1, 2.7, -0.85], [-4.1, -5.4, -0.85], 0.12, 'poste'),
+      ...pasos(-4, 4, 8).map(x => barra([x, -x, -0.1], [x, -x - 1.17, -0.1], 0.05, 'acero'))],
   };
   // Lo que va en x = a, para que el punto P también sea un lugar de la maqueta.
   const FIGURA = {
@@ -100,7 +100,7 @@
     puente: a => { const x = Math.max(-3.2, Math.min(3.2, a)); return [caja([x, -2.42, -0.95], [1.5, 0.6, 0.8], 'carro'), caja([x, -2.3, -0.95], [1.3, 0.24, 0.83], 'luna'), ...[-0.45, 0.45].map(u => barra([x + u, -2.78, -0.5], [x + u, -2.78, -1.4], 0.19, 'llanta'))]; },
     tobogan: a => { const y = f('tobogan', a); return [caja([a - 0.05, y + 0.42, -0.7], [0.36, 0.7, 0.5], 'polo'), esf([a - 0.05, y + 1, -0.7], 0.26, 'piel'), barra([a, y + 0.12, -0.58], [a + 0.6, y + 0.12 + 0.6 * Math.tan(pend('tobogan', a)), -0.58], 0.11, 'pantalon'), barra([a, y + 0.12, -0.84], [a + 0.6, y + 0.12 + 0.6 * Math.tan(pend('tobogan', a)), -0.84], 0.11, 'pantalon')]; },
     termo: () => [],
-    escalera: a => { const y = -a - 1.54; return [barra([a - 0.08, y, -0.7], [a - 0.08, y + 0.95, -0.75], 0.13, 'pantalon'), barra([a + 0.08, y, -1], [a + 0.08, y + 0.95, -0.92], 0.13, 'pantalon'), caja([a, y + 1.35, -0.84], [0.42, 0.85, 0.62], 'polo'), esf([a, y + 2.05, -0.84], 0.28, 'piel')]; },
+    escalera: a => { const y = -a - 1.15; return [barra([a - 0.08, y, -0.7], [a - 0.08, y + 0.9, -0.75], 0.12, 'pantalon'), barra([a + 0.08, y, -1], [a + 0.08, y + 0.9, -0.92], 0.12, 'pantalon'), caja([a, y + 1.25, -0.84], [0.4, 0.78, 0.6], 'polo'), esf([a, y + 1.9, -0.84], 0.27, 'piel')]; },
   };
 
   // Texto de un número con coma decimal y signo menos; hasta 3 decimales, como en la unidad.

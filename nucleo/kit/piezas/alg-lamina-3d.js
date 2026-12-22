@@ -66,7 +66,7 @@
     };
     const linea = (ps, c, w, o) => `<polyline points="${pts(ps)}" fill="none" stroke="var(--${c}, ${VAR[c]})" stroke-width="${w}" ${o || ''}/>`;
     const punto = (p, c) => { const [x, y] = p2(p); return `<circle cx="${n1(x)}" cy="${n1(y)}" r="5" fill="var(--${c}, ${VAR[c]})"/>`; };
-    const m = d.medio, ej = d.eje, rot = [[[m + 0.4, 0], d.ejes[0], 'c-o', 1], [[0, m + 0.4], d.ejes[1], 'c-i', 1], [[d.P[0], d.P[1] + 0.7], d.rotP, 'c-i'], [[d.Q[0], d.Q[1] + 0.7], d.rotQ, 'c-h']].filter(r => r[1])
+    const m = d.medio, ej = d.eje, rot = [[[m + 0.4, 0], d.ejes[0], 'c-o', 1], [[0, m + 0.4], d.ejes[1], 'c-i', 1], [[d.P[0], d.P[1] - 1], d.rotP, 'c-i'], [[d.Q[0], d.Q[1] + 0.7], d.rotQ, 'c-h']].filter(r => r[1])
       .map(r => { const [x, y] = p2(r[3] ? lam(r[0]) : r[0]), w = r[1].length * 7; return { r, x: Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, x)), y: Math.max(12, Math.min(H - 8, y)), w, h: 14 }; });
     const ys = separar(rot, H), M = m + 0.3;
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(alt(d))} Vista plana." class="kit-svg" font-family="inherit">`
@@ -81,9 +81,9 @@
   const SPEC = {
     ambiente: 'mesa',
     plano: d => dibujar(d),
-    vista: () => ({ giro: -28, inclinacion: 14 }),
+    vista: () => ({ giro: 26, inclinacion: 14 }),
     clave: () => 'lamina',        // al cambiar de curva se conserva la vista: así se comparan desde el mismo lado
-    distancia: 7.9,
+    distancia: 8.1,
     construir(T, grupo, d, e, h) {
       const V = p => new T.Vector3(p[0] * K, p[1] * K, (p[2] || 0) * K), tono = c => h.varCss(`--${c}`, VAR[c]);
       const mat = c => h.material(c.color ? tono(c.color) : OBJ[c.mat] || OBJ.madera, c.opaco ? { transparent: true, opacity: c.opaco, depthWrite: false } : undefined);
@@ -108,8 +108,8 @@
       const lam = new T.Group(); lam.position.z = Z0 * K; grupo.add(lam);
       const S = new T.Shape(), b = contorno(d.medio);
       b.forEach((p, i) => (i ? S.lineTo(p[0] * K, p[1] * K) : S.moveTo(p[0] * K, p[1] * K))); S.closePath();
-      const cara = (c, lado) => { const m = new T.Mesh(new T.ShapeGeometry(S), new T.MeshBasicMaterial({ color: new T.Color(c), transparent: true, opacity: 0.34, side: lado, depthWrite: false })); m.renderOrder = 4; lam.add(m); return m; };
-      cara(FRENTE, T.FrontSide); cara(REVERSO, T.BackSide);
+      const cara = (c, lado, op) => { const m = new T.Mesh(new T.ShapeGeometry(S), new T.MeshBasicMaterial({ color: new T.Color(c), transparent: true, opacity: op, side: lado, depthWrite: false })); m.renderOrder = 4; lam.add(m); return m; };
+      cara(FRENTE, T.FrontSide, 0.32); cara(REVERSO, T.BackSide, 0.24);
       const seg = [], une = (p, q) => seg.push(p[0] * K, p[1] * K, 0, q[0] * K, q[1] * K, 0);
       b.forEach((p, i) => une(p, b[(i + 1) % 8]));
       for (let i = -4; i <= 4; i++) { if (!i) continue; const l = Math.min(d.medio, 2 * d.medio - CORTE - Math.abs(i)); une([i, -l], [i, l]); une([-l, i], [l, i]); }
@@ -124,7 +124,7 @@
       const rots = [];
       const rot = (id, p, texto, color, en) => { const r = { id, p: V(p), en, pos: V(p), el: h.etiqueta(V(p), texto || ' ', color ? { color } : {}) }; if (!color) r.el.style.fontSize = '13px'; rots.push(r); return r; };
       rot('x', [d.medio + 0.75, 0], d.ejes[0], 'c-o', lam); rot('y', [0, d.medio + 0.65], d.ejes[1], 'c-i', lam);
-      rot('P', [d.P[0], d.P[1] + 0.85, 0.3], d.rotP, 'c-i'); rot('Q', [d.Q[0], d.Q[1] + 0.85, 0.3], d.rotQ, 'c-h');
+      rot('P', [d.P[0], d.P[1] - 0.8, 0.3], d.rotP, 'c-i'); rot('Q', [d.Q[0], d.Q[1] + 0.85, 0.3], d.rotQ, 'c-h');
       rot('m0', [-4, -0.6, 0.3], d.marcas[0]); rot('m1', [4, -0.6, 0.3], d.marcas[1]);
       const cr = rot('cara', [d.medio - 1.7, -d.medio + 0.5], 'frente', null, lam);
 
