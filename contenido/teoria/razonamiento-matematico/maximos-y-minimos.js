@@ -2160,7 +2160,7 @@
   const mejor3 = (val, caso) => val.caso === caso && c3(val).esOptimo;
   const laboratorio = [{
     id: 'despliegue-3d', titulo: 'El camino que se despliega', pieza: 'rm-despliegue-3d',
-    consigna: 'Elige un caso: se despliega y se vuelve a armar solo. Cambia x, que es por dónde cruza el camino o cuánto se corta, y busca lo mejor.',
+    consigna: 'Elige un caso: se despliega y se arma solo. Cambia x, por dónde cruza el camino o cuánto se corta, y busca lo mejor.',
     controles: [
       { id: 'caso', etiqueta: 'Caso', opciones: [{ valor: 'cuarto', texto: 'Araña y mosca' }, { valor: 'lata', texto: 'Hormiga en la lata' }, { valor: 'caja', texto: 'Caja sin tapa' }], inicio: 'cuarto' },
       { id: 'x', etiqueta: 'x', color: 'c-i', min: 0.5, max: 8, paso: 0.5, inicio: 6, decimales: 1 },
@@ -2173,12 +2173,12 @@
       { texto: 'Encuentra el camino más corto de la araña a la mosca.', logrado: val => mejor3(val, 'cuarto'),
         bien: 'Mide 10 m. Con la pared tendida junto al piso, el camino es una sola recta.', pista: 'Pausa con el cuarto desplegado y mueve x hasta que el camino no se quiebre.' },
       { texto: 'Lleva a la hormiga hasta la miel por el camino más corto.', logrado: val => mejor3(val, 'lata'),
-        bien: 'Mide 15 cm. En la lata parece una curva, pero en la etiqueta abierta es una recta.', pista: 'Abre la etiqueta y busca que el camino quede recto.' },
+        bien: 'Mide 15 cm. En la lata se ve curvo, pero en la etiqueta abierta es recto.', pista: 'Abre la etiqueta y busca que el camino quede recto.' },
       { texto: 'Guarda dos caminos distintos de la hormiga que midan lo mismo.',
         logrado: (val, gs) => val.caso === 'lata' && gs.some(q => q.caso === 'lata' && q.x === val.x) && gs.some(q => q.caso === 'lata' && q.x !== val.x && Math.abs(c3(q).valor - c3(val).valor) < 1e-9),
         bien: 'Las dos alturas suman 9 cm: una queda tan lejos del punto medio como la otra.', pista: 'Guarda un camino que cruce bajo y busca otro que cruce alto.' },
       { texto: 'Corta el cartón para armar la caja de mayor volumen.', logrado: val => mejor3(val, 'caja'),
-        bien: 'Son 432 cm³. Con un corte menor, la caja queda muy baja; con uno mayor, muy angosta.', pista: 'Prueba cortes pequeños y mira cuándo el volumen deja de crecer.' },
+        bien: 'Son 432 cm³. Con menos corte queda muy baja; con más corte, muy angosta.', pista: 'Prueba cortes pequeños y mira cuándo el volumen deja de crecer.' },
       { texto: 'Arma una caja de más de 400 cm³ que no sea la mayor.', logrado: val => val.caso === 'caja' && c3(val).valor > 400 && !c3(val).esOptimo,
         bien: 'Cerca del máximo, el volumen cambia poco aunque cambie el corte.', pista: 'Prueba cortes un poco menores o un poco mayores que el mejor.' },
     ],
@@ -2274,5 +2274,6 @@
     },
     ideas: IDEAS,
     laboratorio,
+    laboratorioIdeas: { 'despliegue-3d': ['reflejo', 'suma-fija'] },
   };
 });
