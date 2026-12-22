@@ -39,11 +39,13 @@
     const o = OBJ[v.caso], x = v.x, V = volumen(v.caso, x), K = o.K[v.pedido], P = limpio(V - K), medidas = o.medidas(x);
     const posible = medidas.every(m => m.v >= 0), cumple = posible && P === 0;
     const vol = (n, u = true) => `${Math.abs(n * 10 - Math.round(n * 10)) > 1e-6 ? '≈ ' : ''}${num(n)}${o.pi && n ? 'π' : ''}${u ? ' cm³' : ''}`;
+    // La resta se escribe con el volumen ya redondeado a décimas: así cuadra con los números que se ven.
+    const redondo = Math.round(V * 10) / 10;
     const mayor = o.K.maximo, falta = medidas.find(m => m.v < 0) || null;
     const lista = medidas.map(m => `${m.id} ${num(m.v)} cm`).join(', ');
     const NOMBRE = { bandeja: 'Una bandeja de cartulina', jardinera: 'Una jardinera de madera', lata: 'Una lata bajo un cono de papel', pecera: 'Una pecera redonda de 7,5 cm de radio' }[v.caso];
     const alt = posible ? `${NOMBRE}: ${lista}. Caben ${vol(V)} y se piden ${vol(K)}.` : `${NOMBRE}: el ${falta.id} saldría ${num(falta.v)} cm, así que no existe.`;
-    return { V, K, P, medidas, posible, cumple, falta, pi: o.pi, textoV: vol(V, false), textoK: vol(K, false), textoP: vol(P, false),
+    return { V, K, P, medidas, posible, cumple, falta, pi: o.pi, textoV: vol(V, false), textoK: vol(K, false), textoP: vol(redondo - K, false),
       datos: { caso: v.caso, x, V, K, mayor, medidas, posible, cumple, alt, textoV: vol(V), textoK: vol(K) } };
   }
   return { CASOS, PEDIDOS, XMAX, CONO, ESFERA, OBJ, evaluar, volumen, pedido, escena, num };

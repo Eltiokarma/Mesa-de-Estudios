@@ -50,5 +50,6 @@ test('textos con coma decimal, π y ≈', () => {
   assert.equal(M.num(-1234.5), '−1 234,5');
   assert.equal(e('lata', 'medio', 5.5).datos.textoV, '302,5π cm³');      // 30,25 · 10
   assert.equal(e('pecera', 'medio', 5).textoV, '≈ 145,8π');              // 25 · 17,5 / 3 = 145,83…
+  assert.equal(e('pecera', 'medio', 1.5).textoP, '−182,2π');               // 2,25 · 21 / 3 = 15,75 ≈ 15,8;  15,8 − 198 = −182,2
   assert.equal(e('bandeja', 'cero', 5).textoK, '0');
 });
