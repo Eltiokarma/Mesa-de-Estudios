@@ -317,7 +317,7 @@ test('escenaMesa falsa: 9 monedas en tercios, 2 pesadas; la falsa es la 6', () =
   assert.equal(p0.falsa, 6); assert.equal(p0.pesadasTotal, 2); assert.equal(p0.minimo, 2);
   assert.deepEqual([p0.izquierda, p0.derecha, p0.fuera], [[1, 2, 3], [4, 5, 6], [7, 8, 9]]);
   assert.equal(p0.fase, 'pesa'); assert.equal(p0.sospechosas.length, 9);
-  assert.equal(p0.grados, 14);                                  // 30 g a la izquierda, 29 g a la derecha: baja la izquierda
+  assert.equal(p0.grados, -14); assert.equal(p0.resultado, 'derecha-pesada');   // 30 a la izquierda, 31 a la derecha: baja la de la falsa
   const d0 = motor.escenaMesa({ caso: 'falsa', n: 9, t: 2.5 });
   assert.equal(d0.fase, 'descarta'); assert.deepEqual(d0.sospechosas, [4, 5, 6]);
   const p1 = motor.escenaMesa({ caso: 'falsa', n: 9, t: 5 });
@@ -328,6 +328,11 @@ test('escenaMesa falsa: 9 monedas en tercios, 2 pesadas; la falsa es la 6', () =
   const d = motor.escenaMesa({ caso: 'falsa', n: 10, t: 0 });
   assert.equal(d.pesadasTotal, 3); assert.equal(d.minimo, 3); assert.equal(d.izquierda.length, 4); assert.equal(d.fuera.length, 2);
   assert.equal(motor.escenaMesa({ caso: 'falsa', n: 2, t: 0 }).minimo, 1);
+  // la falsa pesa más (como en la teoría): baja su platillo, y si está afuera la balanza queda pareja
+  for (let n = 2; n <= 30; n++) for (const t of [0, 1, 2.5, 4, 5, 6, 7.5, 9]) {
+    const e = motor.escenaMesa({ caso: 'falsa', n, t });
+    assert.equal(e.grados, e.izquierda.includes(e.falsa) ? 14 : e.derecha.includes(e.falsa) ? -14 : 0, `n = ${n}, t = ${t}`);
+  }
 });
 test('escenaMesa pesas: 5 kg = 9 al frente, 3 y 1 junto al saco; 14 kg no se pesa con 1, 3 y 9', () => {
   const a = motor.escenaMesa({ caso: 'pesas', n: 5, t: 0 });

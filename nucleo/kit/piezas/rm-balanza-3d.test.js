@@ -44,7 +44,7 @@ test('estacas: las plantadas de la línea (n + 1) y del cerco (n)', () => {
 test('moneda falsa: monedas por platillo, colores de sospechosa y descartada, brazo con los grados del motor', () => {
   const d = datos('falsa', 9, 0), s = P.dibujar(d);
   assert.equal(cuenta(s, /class="kit-moneda"/g), 9);
-  assert.match(s, /data-grados="14"/);                         // 1, 2, 3 contra 4, 5, 6 (con la falsa): baja la izquierda
+  assert.match(s, /data-grados="-14"/);                        // 1, 2, 3 contra 4, 5, 6 (con la falsa, que pesa más): baja la derecha
   assert.equal(cuenta(s, /fill="var\(--c-o/g), 9);
   const e = P.dibujar(datos('falsa', 9, 2.5));                 // ya se sabe: siguen 4, 5 y 6
   assert.equal(cuenta(e, /class="kit-moneda"[^>]*fill="var\(--c-o/g), 3);

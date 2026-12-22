@@ -2097,7 +2097,7 @@
     if (e.caso === 'varilla') return `Una varilla marcada en ${e.n} tramos iguales: la sierra lleva ${e.hechos} de ${e.cortesTotal} ${e.cortesTotal === 1 ? 'corte' : 'cortes'} y hay ${e.piezas} ${e.piezas === 1 ? 'trozo' : 'trozos'}.`;
     if (e.caso === 'aro') return `Un aro marcado en ${e.n} tramos iguales: la tijera lleva ${e.hechos} de ${e.cortesTotal} cortes; ${e.entera ? 'el aro sigue entero' : `hay ${e.piezas} ${e.piezas === 1 ? 'trozo, el aro abierto' : 'trozos'}`}.`;
     if (e.caso === 'estacas') return `Dos cercas de ${e.n} tramos: la línea lleva ${e.abierta.plantadas} de ${e.abierta.total} estacas y el cerco cerrado ${e.cerrada.plantadas} de ${e.cerrada.total}.`;
-    if (e.caso === 'falsa') return e.fase === 'fin' ? `Entre ${e.n} monedas, la balanza encontró la más liviana, la n.º ${e.encontrada}, en ${e.pesadasTotal} pesadas.`
+    if (e.caso === 'falsa') return e.fase === 'fin' ? `Entre ${e.n} monedas, la balanza encontró la más pesada, la n.º ${e.encontrada}, en ${e.pesadasTotal} pesadas.`
       : `Pesada ${e.pesada + 1} de ${e.pesadasTotal} con ${e.n} monedas: ${e.izquierda.length} en cada platillo y ${e.fuera.length} afuera; ${e.grados === 0 ? 'la balanza queda pareja' : `baja la ${e.grados > 0 ? 'izquierda' : 'derecha'}`}; siguen ${e.sospechosas.length} sospechosas.`;
     return `Un saco de ${e.n} kg en el platillo izquierdo${e.enJunto.length ? ` con las pesas ${e.enJunto.join(' y ')} kg` : ''}; al frente, ${e.enOtro.length ? `las pesas ${e.enOtro.join(', ')} kg` : 'nada'}: ${e.izquierdo} kg contra ${e.derecho} kg.`;
   }
@@ -2135,7 +2135,7 @@
   }
   const mesaSierra = {
     id: 'sierra-y-balanza', titulo: 'La sierra y la balanza', pieza: 'rm-balanza-3d',
-    consigna: 'Elige una situación y cambia la cantidad. Gira la mesa y arrastra la sierra, la tijera o el mazo. Todo avanza solo.',
+    consigna: 'Elige una situación y cambia la cantidad; la moneda falsa pesa más. Gira la mesa y arrastra la sierra, la tijera o el mazo.',
     controles: [
       { id: 's', etiqueta: 'Situación', inicio: 'falsa', opciones: [
         { valor: 'falsa', texto: 'Moneda falsa' }, { valor: 'pesas', texto: 'Pesas' }, { valor: 'varilla', texto: 'Varilla' },

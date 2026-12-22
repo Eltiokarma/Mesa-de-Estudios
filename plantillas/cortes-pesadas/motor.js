@@ -117,14 +117,15 @@
  *                               n cortes, el primero en 0; con un solo corte el aro se abre y sigue en 1 pieza).
  *                               caso 'estacas': n tramos en una línea abierta y en un cerco cerrado (estacas):
  *                               { abierta: { total: n + 1, plantadas }, cerrada: { total: n, plantadas } }, plantadas
- *                               con el mismo avance. caso 'falsa': n monedas (2 a 30), una más liviana; la falsa es la
+ *                               con el mismo avance. caso 'falsa': n monedas (2 a 30), una más pesada, como en la teoría; la falsa es la
  *                               primera posición que pide más pesadas con tres grupos (el peor caso): de esas, la que queda
  *                               en ⌊0,62·cuántas⌋ de la lista (sin azar, con resultados variados); simularPesadas
  *                               las pesa en tercios: { falsa, pesadasTotal, minimo (minimoPesadas, o 1 si n = 2),
  *                               pesada: índice de la pesada en curso (0…), fase: 'pesa' (las monedas en los platillos)
  *                               o 'descarta' (ya se sabe qué grupo sigue) o 'fin', izquierda, derecha, fuera,
- *                               sospechosas (las que siguen en juego en ese instante), grados (inclinacion: la falsa
- *                               pesa 9 y las buenas 10), encontrada (en 'fin') }. Cada pesada ocupa un tramo igual del
+ *                               sospechosas (las que siguen en juego en ese instante), resultado ('equilibrio' |
+ *                               'izquierda-pesada' | 'derecha-pesada'), grados (inclinacion: la falsa
+ *                               pesa 11 y las buenas 10), encontrada (en 'fin') }. Cada pesada ocupa un tramo igual del
  *                               avance: su primera mitad es 'pesa' y la segunda 'descarta'. caso 'pesas': un saco de
  *                               n kg (1 a 30) con las pesas 1, 3 y 9 kg (pesar): { posible, junto, otro, fuera,
  *                               orden: las pesas que se usan, de mayor a menor (si no es posible, las tres al frente),
@@ -500,10 +501,10 @@
       const base = { caso, n, avance: limpio(p), falsa, pesadasTotal: P, minimo };
       if (p >= 1 - 1e-12) return Object.assign(base, { pesada: P - 1, fase: 'fin', izquierda: [], derecha: [], fuera: [], sospechosas: [sim.encontrada], grados: 0, encontrada: sim.encontrada });
       const medio = Math.min(2 * P - 1, Math.floor(p * 2 * P + 1e-7)), j = Math.floor(medio / 2), fase = medio % 2 ? 'descarta' : 'pesa';
-      const paso = sim.pasos[j], peso = m => (m === falsa ? 9 : 10);
+      const paso = sim.pasos[j], peso = m => (m === falsa ? 11 : 10);   // el reparto en tercios es el mismo si pesa más o menos: cambia qué platillo baja
       const g = inclinacion({ izquierdo: paso.izquierda.reduce((s, m) => s + peso(m), 0), derecho: paso.derecha.reduce((s, m) => s + peso(m), 0) }).grados;
       const antes = paso.izquierda.concat(paso.derecha, paso.fuera).sort((a, b) => a - b);
-      return Object.assign(base, { pesada: j, fase, izquierda: paso.izquierda, derecha: paso.derecha, fuera: paso.fuera, resultado: paso.resultado,
+      return Object.assign(base, { pesada: j, fase, izquierda: paso.izquierda, derecha: paso.derecha, fuera: paso.fuera, resultado: paso.resultado.replace('liviana', 'pesada'),
         sospechosas: fase === 'pesa' ? antes : paso.quedan.slice(), grados: g, encontrada: null });
     }
     if (caso === 'pesas') {
