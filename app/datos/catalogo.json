@@ -6619,7 +6619,9 @@
        "/nucleo/kit/piezas/trig-plano.js",
        "/nucleo/kit/piezas/trig-pos.js",
        "/nucleo/kit/piezas/trig-ct.js",
-       "/nucleo/kit/piezas/trig-fn.js"
+       "/nucleo/kit/piezas/trig-fn.js",
+       "/nucleo/soluciones3d.js",
+       "/nucleo/kit/piezas/trig-solucion-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -6630,7 +6632,7 @@
        "argumento": "El ángulo de adentro: sen 2x",
        "factorizar": "Factorizar sin dividir"
       },
-      "terminos": 47
+      "terminos": 48
      }
     },
     {
