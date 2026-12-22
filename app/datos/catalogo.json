@@ -4960,7 +4960,9 @@
       "archivo": "/contenido/teoria/geometria/congruencia.js",
       "requiere": [
        "/nucleo/kit/piezas/geo-figura.js",
-       "/nucleo/kit/piezas/geo-objeto.js"
+       "/nucleo/kit/piezas/geo-objeto.js",
+       "/nucleo/congruencia3d.js",
+       "/nucleo/kit/piezas/geo-congruencia-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -4971,7 +4973,7 @@
        "mediana-hipotenusa": "Mediana relativa a la hipotenusa",
        "notables": "Triángulos rectángulos notables"
       },
-      "terminos": 70
+      "terminos": 72
      },
      "apertura": "/contenido/aperturas/geometria/congruencia.js"
     },

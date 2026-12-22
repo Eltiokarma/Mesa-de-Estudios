@@ -78,7 +78,7 @@
     const tipo = TIPOS[v.tipo] ? v.tipo : '37-53', k = v.k || 1, giro = v.giro || 0, volteo = v.volteo || 0;
     const t = tipoDe(tipo), F = marcos(tipo), p = pieza(tipo, giro, volteo);
     return { tipo, escena: t.escena, k, giro, volteo, s: t.s, grosor: T, marcos: F, lados: lados(tipo, k), angulos: t.angulos,
-      hueco: triangulo(tipo, t.s), gemela: triangulo(tipo, -t.s), pieza: p, cm: cm(tipo, k) };
+      hueco: triangulo(tipo, t.s), gemela: triangulo(tipo, -t.s), pieza: p, cm: cm(tipo, k), cuadricula: cuadricula(tipo, k) };
   }
   return { TIPOS, T, INCLINA, lados, catetos, altoTecho, marcos, aMundo, triangulo, centroide, mover, pieza, calza, cuadricula, cm, escena };
 });
