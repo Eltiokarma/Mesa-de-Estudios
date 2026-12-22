@@ -157,7 +157,8 @@
     plano: d => dibujar(d),
     vista: d => vistaDe(d),
     clave: d => d.caso || '',
-    distancia: 7.4, distMin: 3.8, distMax: 13,
+    // Más cerca que antes (7,4): en un celular de 360 px la mesa quedaba chica y los rótulos de la pizarra se pisaban.
+    distancia: 6, distMin: 3.8, distMax: 13,
     construir(T, grupo, d, e, h) {
       const m = mesaDe(d), osc = h.oscuro(), tinta = h.varCss('--ink', '#2d2340');
       const cV = h.varCss('--c-o', VAR['c-o']), cP = h.varCss('--c-i', VAR['c-i']);
@@ -228,7 +229,7 @@
         pb.g.traverse(o => { if (o.isMesh) o.material = h.material(cP, { transparent: true, opacity: 0.7 }); });
         grupo.add(pa.g); grupo.add(pb.g);
         const ec = new T.Mesh(new T.BoxGeometry(0.11, 1, 0.05), h.material(tinta)); grupo.add(ec);
-        const titulo = h.etiqueta(new T.Vector3(x0 - 0.1, PANEL.base + PANEL.alto - 0.1 - BAJA, zp), k ? 'Ahora' : 'Antes', {});
+        const titulo = h.etiqueta(new T.Vector3(x0 + (k ? 0.12 : -0.12), PANEL.base + PANEL.alto - 0.1 - BAJA, zp), k ? 'Ahora' : 'Antes', {});
         const etP = h.etiqueta(new T.Vector3(), '', { color: 'c-i' });
         return { x0, pa, pb, ec, titulo, etP };
       });
@@ -252,7 +253,7 @@
         r.g.position.copy(V(c.x, c.y, 0));
         const alto = r.g.userData.alto + 0.03;
         r.flecha.poner(V(c.x, c.y, alto), new T.Vector3((c.vx || 0) * KV, 0, -(c.vy || 0) * KV));
-        h.moverEtiqueta(r.etq, V(c.x + (i ? 0.4 : -0.4), c.y - c.r - 0.35, 0.05), c.rotulo || '');
+        h.moverEtiqueta(r.etq, V(c.x + (i ? 0.6 : -0.6), c.y - c.r - 0.35, 0.05), c.rotulo || '');   // separados: pegados, A y B no se pisan
         const hh = lista(d.huellas)[i] || [], at = r.huella.geometry.getAttribute('position'), nn = Math.min(N_HUELLA, hh.length);
         for (let k = 0; k < nn; k++) at.setXYZ(k, hh[k][0] * K, 0.015 - BAJA, -hh[k][1] * K);
         at.needsUpdate = true; r.huella.geometry.setDrawRange(0, nn); r.huella.geometry.computeBoundingSphere();
@@ -270,10 +271,10 @@
         const va = new T.Vector3(pa ? pa.x * s : 0, pa ? pa.y * s : 0, 0), vb = new T.Vector3(pb ? pb.x * s : 0, pb ? pb.y * s : 0, 0);
         // B sale de la punta de A, un poco más arriba: si van por la misma recta, no se tapan.
         pn.pa.poner(o, va); pn.pb.poner(o.clone().add(va).add(new T.Vector3(0, 0.07, 0)), vb);
-        h.moverEtiqueta(pn.etP, new T.Vector3(pn.x0 - 0.15, PANEL.base - 0.13 - BAJA, zp), k ? (d.rotulos && d.rotulos.P) || '' : (d.rotulos && d.rotulos.Pantes) || '');
+        h.moverEtiqueta(pn.etP, new T.Vector3(pn.x0 + (k ? 0.12 : -0.12), PANEL.base - 0.13 - BAJA, zp), k ? (d.rotulos && d.rotulos.P) || '' : (d.rotulos && d.rotulos.Pantes) || '');
         const alto = Math.max(1e-3, PANEL.barra * (pq.Ec || 0) / se), bx = pn.x0 + PANEL.ancho / 2 - 0.22;
         pn.ec.scale.y = alto; pn.ec.position.set(bx, PANEL.base + 0.08 + alto / 2 - BAJA, zp); pn.ec.visible = (pq.Ec || 0) > 1e-9;
-        h.moverEtiqueta(pn.titulo, new T.Vector3(pn.x0 - 0.1, PANEL.base + PANEL.alto - 0.1 - BAJA, zp), `${k ? 'Ahora' : 'Antes'} · ${k ? (d.rotulos && d.rotulos.ahora) || '' : (d.rotulos && d.rotulos.antes) || ''}`);
+        h.moverEtiqueta(pn.titulo, new T.Vector3(pn.x0 + (k ? 0.12 : -0.12), PANEL.base + PANEL.alto - 0.1 - BAJA, zp), `${k ? 'Ahora' : 'Antes'} · ${k ? (d.rotulos && d.rotulos.ahora) || '' : (d.rotulos && d.rotulos.antes) || ''}`);
         if (k === 1) {
           const fa = Math.max(1e-3, PANEL.barra * ((pz.antes && pz.antes.Ec) || 0) / se);
           q.fantasma.scale.y = fa; q.fantasma.position.set(bx, PANEL.base + 0.08 + fa / 2 - BAJA, zp + 0.035);
