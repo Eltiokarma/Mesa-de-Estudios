@@ -7308,7 +7308,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/maximos-y-minimos.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-optimo.js"
+       "/nucleo/kit/piezas/rm-optimo.js",
+       "/nucleo/caminos3d.js",
+       "/nucleo/kit/piezas/rm-despliegue-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -7319,7 +7321,7 @@
        "encaje": "Dividir casillas no basta",
        "reflejo": "Reflejar para enderezar el camino"
       },
-      "terminos": 51
+      "terminos": 53
      }
     },
     {
