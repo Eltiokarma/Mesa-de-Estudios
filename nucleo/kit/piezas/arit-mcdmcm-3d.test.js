@@ -31,11 +31,14 @@ test('girar solo cambia el punto de vista', () => {
   const a = [1, 2, 3], b = [-2, 0.5, 1], dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
   for (const [g, i] of [[35, 20], [-80, 60]]) assert.ok(Math.abs(dist(P.girar(a, g, i), P.girar(b, g, i)) - dist(a, b)) < 1e-9);
 });
-test('los rótulos de los faros no se pisan a 360 px, girando hasta 80° a cada lado', () => {
-  for (const m of [2, 24, 60]) for (let g = -80; g <= 80; g += 5) {
-    const d = D.escena({ caso: 'faros', a: 12, b: 8, c: 6, m, t: 24 }).datos, F = 501;       // px por unidad a distancia 1 (lienzo de 316 px, 35°)
-    const q = d.rotulos.map(r => { const v = P.girar(r.p.map((x, i) => (x - d.centro[i]) * d.escala), g, d.vista.inclinacion), k = F / (d.distancia - v[2]); return { x: v[0] * k, y: v[1] * k, w: r.texto.startsWith('cada') ? 75 : 42, t: r.texto }; });
-    for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) assert.ok(Math.abs(q[i].x - q[j].x) >= (q[i].w + q[j].w) / 2 || Math.abs(q[i].y - q[j].y) >= 24, `giro ${g}, m ${m}: «${q[i].t}» pisa «${q[j].t}»`);
+test('los rótulos de los faros no se pisan en ningún giro a 360 px: el que choca sube', () => {
+  const F = 501;                                     // px por unidad a distancia 1 (lienzo de 316 px, cámara de 35°)
+  for (const m of [2, 24, 60]) for (const inc of [0, 22, 45]) for (let g = -180; g < 180; g += 5) {
+    const d = D.escena({ caso: 'faros', a: 12, b: 8, c: 6, m, t: 24 }).datos;
+    const pr = p => { const v = P.girar(p, g, inc), k = F / (d.distancia - v[2]); return [v[0] * k, -v[1] * k]; };
+    const pts = d.rotulos.map(r => ({ p: r.p.map((x, i) => (x - d.centro[i]) * d.escala), w: r.texto.startsWith('cada') ? 80 : 45 }));
+    const q = P.apartar(pts, pr, 0.05).map(pr);
+    for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) assert.ok(Math.abs(q[i][0] - q[j][0]) >= (pts[i].w + pts[j].w) / 2 || Math.abs(q[i][1] - q[j][1]) >= 24, `m ${m}, giro ${g}, inclinación ${inc}`);
   }
 });
 test('los colores de los objetos no se confunden con los de las variables', () => {

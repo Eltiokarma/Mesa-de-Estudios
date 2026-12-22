@@ -115,7 +115,7 @@
         .concat(r.exacto ? [rot([0, 0, m * 0.66], `${x} de ${a}`), rot([m * 0.66, 0, 0], `${y} de ${b}`), rot([-m * 0.56, m * 0.5, m * 0.5], `${z} de ${c}`)] : [rot([0, 0, m * 0.68], n ? 'no cierra' : 'no cabe', 'c-o')]) };
   }
   // El muelle mide 60 segundos: 0,1 de escena por segundo. Un carril por faro; cada destello deja un farolito en su
-  // segundo. El faro del medio va bien atrás: así los rótulos no se pisan al girar hasta 80° a cada lado. Donde los tres carriles tienen farolito a la vez, el tablón va en violeta.
+  // segundo. El faro del medio va bien atrás: así, de frente, los rótulos no se pisan. Donde los tres carriles tienen farolito a la vez, el tablón va en violeta.
   const xT = s => s / 10 - 3, CARRIL = [0.55, 0.95, 1.35], FARO = [[-2.5, -0.7, 2.2], [0, -3, 2.4], [2.5, -0.7, 2.2]];
   function faros(v, r) {
     const t = v.t, lotes = [], luz = r.n.map(p => t + 1e-9 >= p && t % p < 1);

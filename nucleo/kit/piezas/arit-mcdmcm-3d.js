@@ -109,6 +109,18 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${pl.W} ${pl.H}" width="${pl.W}" height="${pl.H}" role="img" aria-label="${esc(alt(d))} Vista plana." class="kit-svg" font-family="inherit">${o.join('')}</svg>`;
   }
 
+  // Rótulos de los faros: si al girar uno pisa a otro, sube hasta que se despega. puntos: [{ p: [x, y, z], w: ancho en px }];
+  // proyecta(p) → [x, y] en px, con y hacia abajo. Solo mueve rótulos, nunca la figura.
+  function apartar(puntos, proyecta, paso) {
+    const puestos = [];
+    return puntos.map(({ p, w }) => {
+      let q = p.slice(), s = proyecta(q);
+      for (let i = 0; i < 40 && puestos.some(o => Math.abs(o.x - s[0]) < (o.w + w) / 2 + 3 && Math.abs(o.y - s[1]) < 26); i++) { q = [q[0], q[1] + paso, q[2]]; s = proyecta(q); }
+      puestos.push({ x: s[0], y: s[1], w });
+      return q;
+    });
+  }
+
   // Lo que arma la escena: todo menos el tiempo (cuántas piezas se ven, qué faro destella y dónde va el bote).
   const forma = d => JSON.stringify([d.escena, d.exacto]);
   // Mallas y triángulos que arma la escena viva (presupuesto de docs/3d.md); lo usa la prueba.
@@ -173,11 +185,11 @@
         malla(new T.ConeGeometry(u * 0.27 * k, u * 0.24 * k, h.SEG), 'arena', [-u * 0.76, -0.004 * u, u * 0.3]);
       }
       const faros = [];
-      let bote = null;
+      let bote = null, mar = null;
       if (d.caso === 'faros') {
         // La noche es una caja que solo se ve por dentro; el mar, su piso.
         malla(new T.BoxGeometry(7.6 * k, 4.2 * k, 6.7 * k), 'noche', [0, 1.7, -0.75], { side: 1, shininess: 0 });
-        const mar = malla(new T.PlaneGeometry(7.56 * k, 6.66 * k), 'mar', [0, -0.1, -0.75]); mar.rotation.x = -Math.PI / 2;
+        mar = malla(new T.PlaneGeometry(7.56 * k, 6.66 * k), 'mar', [0, -0.1, -0.75]); mar.rotation.x = -Math.PI / 2;
         const es = []; for (let i = 0; i < 60; i++) es.push(V([((i * 37) % 73) / 73 * 7.2 - 3.6, 1.6 + ((i * 53) % 61) / 61 * 2, -4.05]));
         grupo.add(new T.Points(new T.BufferGeometry().setFromPoints(es), new T.PointsMaterial({ color: new T.Color(OBJ.luna), size: 0.035 })));
         const lu = new T.Mesh(new T.CircleGeometry(0.28 * k, 24), new T.MeshBasicMaterial({ color: new T.Color(OBJ.luna) })); lu.position.copy(V([-3, 3.2, -4.04])); grupo.add(lu);
@@ -211,7 +223,17 @@
         if (l.vidrio) im.renderOrder = 5;
         lotes.push(im);
       }
-      for (const r of d.rotulos) h.etiqueta(V(r.p), r.texto, r.color && VAR[r.color] ? { color: r.color } : {});
+      const etqs = d.rotulos.map(r => ({ p: aEsc(d, r.p), el: h.etiqueta(V(r.p), r.texto, r.color && VAR[r.color] ? { color: r.color } : {}) }));
+      if (d.caso === 'faros') {
+        // Antes de cada cuadro (al girar también) se apartan; la base ubica los rótulos después de dibujar.
+        const v = new T.Vector3();
+        mar.frustumCulled = false;
+        mar.onBeforeRender = (rend, esc3, cam) => {
+          const cv = rend.domElement, W = cv.clientWidth || 316, Hp = cv.clientHeight || 316;
+          const pr = p => { v.set(...p).applyMatrix4(grupo.matrixWorld).project(cam); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * Hp]; };
+          apartar(etqs.map(e1 => ({ p: e1.p, w: e1.el.offsetWidth || 75 })), pr, 0.05).forEach((p, i) => h.moverEtiqueta(etqs[i].el, new T.Vector3(...p)));
+        };
+      }
       grupo.userData.vivos = { lotes, faros, bote, juntos: null, tono: { si: new T.Color(OBJ.luz), no: new T.Color(OBJ.apagada) } };
       SPEC.mover(T, grupo, d, e, h);
       return { tocables: [], aria: alt(d) };
@@ -230,5 +252,5 @@
     },
   };
   const montar = (el, op) => Kit.vivo3d.montar(el, SPEC, op);
-  return { id: 'arit-mcdmcm-3d', dibujar, alt, montar, plano, girar, forma, mallas, triangulos, escenario, OBJ, VAR };
+  return { id: 'arit-mcdmcm-3d', dibujar, alt, montar, plano, girar, apartar, forma, mallas, triangulos, escenario, OBJ, VAR };
 });
