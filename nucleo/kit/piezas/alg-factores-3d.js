@@ -153,6 +153,8 @@
         else if (q.f === 'pared') m = malla(new T.PlaneGeometry(q.tam[0] * K, q.tam[1] * K), OBJ[q.mat], { emissive: new T.Color(OBJ[q.mat]).multiplyScalar(0.3) });
         else { m = malla(new T.CylinderGeometry((q.r2 === undefined ? q.r : q.r2) * K, q.r * K, q.h * K, h.SEG), OBJ[q.mat]); if (q.eje === 'x') m.rotation.z = Math.PI / 2; }
         m.position.copy(V(q.en)); (deFondo(q) ? fondo : grupo).add(m);
+        // Retirado, el fondo tampoco atenúa los rótulos (el rayo que busca qué los tapa no mira si algo es visible).
+        if (deFondo(q)) { const rayo = m.raycast; m.raycast = function (r, l) { if (fondo.visible) rayo.call(this, r, l); }; }
       }
       // Cada pieza: la madera, sus aristas y una raya cada decímetro en sus caras.
       const piezas = d.piezas.map(p => {
