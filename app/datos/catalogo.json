@@ -6880,7 +6880,7 @@
        "si-entonces": "Si llueve, la pista se moja",
        "parentesco": "Subir y bajar por el árbol"
       },
-      "terminos": 34
+      "terminos": 35
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/razonamiento-deductivo.js"
     },
@@ -6971,7 +6971,7 @@
        "orden-circular": "La mesa redonda",
        "mesa-cuadrada": "Frente a frente"
       },
-      "terminos": 54
+      "terminos": 56
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/ordenamiento-de-informacion.js"
     },
@@ -7013,7 +7013,7 @@
        "verdad-y-mentira": "Una verdad y una mentira",
        "cuantos-mienten": "¿Cuántos mienten?"
       },
-      "terminos": 33
+      "terminos": 34
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/verdades-y-mentiras.js"
     },
@@ -7231,7 +7231,7 @@
        "dia-de-la-semana": "Las semanas completas no cuentan",
        "bisiestos": "Uno o dos días por año"
       },
-      "terminos": 38
+      "terminos": 39
      }
     },
     {
@@ -7344,7 +7344,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/ruedas-poleas-engranajes.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-plano.js"
+       "/nucleo/kit/piezas/rm-plano.js",
+       "/nucleo/engranajes3d.js",
+       "/nucleo/kit/piezas/rm-engranajes-3d.js"
       ],
       "ideas": 3,
       "titulos": {
@@ -7352,7 +7354,7 @@
        "faja": "La faja lleva el mismo borde",
        "mismo-eje": "En un mismo eje, mismas vueltas"
       },
-      "terminos": 24
+      "terminos": 29
      }
     },
     {
@@ -7446,7 +7448,7 @@
        "sacar-una-cantidad": "Una pesada parte un montón",
        "minimo-de-pesadas": "Cada pesada deja un tercio"
       },
-      "terminos": 47
+      "terminos": 48
      }
     },
     {

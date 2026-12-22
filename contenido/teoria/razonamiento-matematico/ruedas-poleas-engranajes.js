@@ -15,10 +15,13 @@
  *   Duda que resuelve: «¿la rueda grande da más vueltas o menos?».
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
-  if (typeof module === 'object' && module.exports) module.exports = def;
+  const nodo = typeof module === 'object' && module.exports;
+  // nucleo/engranajes3d.js calcula los mecanismos de la mesa 3D «El taller de ruedas» (Mesa 3.0, 17 dic).
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/engranajes3d.js'))
+    : fabrica(root.Kit, root.Engranajes3D);
+  if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, G3) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   const zA = { sub: [{ v: 'c-o', t: 'z' }, 'A'] }, zB = { sub: [{ v: 'c-i', t: 'z' }, 'B'] }, nA = { sub: [{ v: 'c-o', t: 'n' }, 'A'] }, nB = { sub: [{ v: 'c-i', t: 'n' }, 'B'] };
@@ -364,17 +367,65 @@
     ],
   };
 
+  // Mesa 3D (Mesa 3.0, 17 dic 2026): «El taller de ruedas». Exploración libre, sin predicciones. Seis mecanismos reales
+  // (tren de engranajes, faja abierta, faja cruzada, engranajes en un eje, bicicleta y faja con engranajes) que giran
+  // solos mientras A da sus vueltas (control t, con auto). Todo lo calcula nucleo/engranajes3d.js: vueltas, sentidos,
+  // ángulos, la faja y lo que pasa por cada unión; los retos usan ese mismo motor.
+  const CASOS3D = G3 ? G3.IDS : [];
+  const taller = v => G3.estado({ caso: v.caso, n: v.n, t: v.t });
+  const final3d = v => G3.resolver(v.caso, v.n);
+  const salidaDe = v => { const R = final3d(v); return R.ruedas[R.salida]; };
+  const conEje = id => G3.caso(id).uniones.some(u => u.tipo === 'eje');
+  const mesaTaller = {
+    id: 'taller-de-ruedas', titulo: 'El taller de ruedas', pieza: 'rm-engranajes-3d',
+    consigna: 'Elige un mecanismo y mira cómo pasa el giro de rueda en rueda. Cuenta vueltas y sentidos; gira la escena para ver detrás.',
+    controles: [
+      { id: 'caso', etiqueta: 'Mecanismo', opciones: CASOS3D.map(id => ({ valor: id, texto: G3.caso(id).titulo })) },
+      { id: 'n', etiqueta: 'Vueltas de A', min: 1, max: 6, paso: 1, inicio: 3, decimales: 0, color: 'c-o' },
+      { id: 't', etiqueta: 'Avance', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 12, modo: 'repite' } },
+    ],
+    dibujo: v => ({ datos: taller(v), estado: {} }),
+    // La lectura da el total (cuando A termina sus vueltas); los rótulos de la figura cuentan mientras giran.
+    lectura: v => {
+      const s = taller(v), a = s.ruedas.find(w => w.id === s.entrada), z = s.ruedas.find(w => w.id === s.salida);
+      const A = { v: a.color, t: a.nombre }, Z = { v: z.color, t: z.nombre };
+      if (s.caso === 'bici') return [A, `: ${f(a.vueltas, 2)} v → `, Z, `: ${f(z.vueltas, 2)} v, avanza ${f(s.avanza / 100, 1)} m`];
+      return [A, `: ${f(a.vueltas, 2)} v → `, Z, `: ${f(z.vueltas, 2)} v, ${z.sentido > 0 ? 'gira como A' : 'gira al revés'}`];
+    },
+    invitaciones: [
+      { texto: 'En el tren de tres engranajes, haz que C dé 4 vueltas.',
+        logrado: v => v.caso === 'tren' && Math.abs(salidaDe(v).vueltas - 4) < 1e-9,
+        bien: 'A pasa 24 · 6 = 144 dientes; C, con 36, da 4 vueltas.', pista: 'C tiene más dientes que A: necesita que A dé más vueltas.' },
+      { texto: 'Elige un mecanismo en que la última rueda gire al revés que A.',
+        logrado: v => salidaDe(v).sentido < 0,
+        bien: 'Cada contacto y cada faja cruzada invierten el giro; la faja abierta y el eje, no.', pista: 'Mira las flechas: busca una faja cruzada o un número impar de contactos.' },
+      { texto: 'Encuentra dos ruedas de distinto tamaño que den las mismas vueltas.',
+        logrado: v => conEje(v.caso),
+        bien: 'Están pegadas al mismo eje: giran juntas, aunque una sea más grande.', pista: 'Gira la escena y busca dos ruedas en una misma barra.' },
+      { texto: 'Con la bicicleta, haz que la rueda avance más de 20 m.',
+        logrado: v => v.caso === 'bici' && final3d(v).avanza > 2000,
+        bien: 'La cadena pasa 48 dientes: el piñón y la rueda dan 3 vueltas, unos 6,6 m.', pista: 'Elige la bicicleta y suma vueltas al plato.' },
+      { texto: 'Guarda dos mecanismos distintos en que la última rueda dé 12 vueltas.',
+        logrado: (v, g) => g.some(p => g.some(q => p.caso !== q.caso && Math.abs(salidaDe(p).vueltas - 12) < 1e-9 && Math.abs(salidaDe(q).vueltas - 12) < 1e-9)),
+        bien: 'Caminos distintos, mismo resultado: cada unión multiplica o divide las vueltas.', pista: 'Prueba el mismo eje, la bicicleta y la faja cruzada.' },
+      { texto: 'Pausa justo cuando A complete su primera vuelta y mira las demás.',
+        logrado: v => Math.abs(v.n * v.t / 100 - 1) < 1e-9,
+        bien: 'El punto crema de A volvió arriba: compara cuántas dio cada rueda.', pista: 'Con 2 vueltas de A, la primera termina a la mitad del avance.' },
+    ],
+  };
+
   // Extremos de las mesas, buscados con el mismo motor en todos sus casos.
   const MAX_B = Math.max(...todos(mesaTren.controles).map(vueltasB));
   const MIN_FAJA = Math.min(...todos(mesaFaja.controles).map(vueltasFaja));
 
   return {
     unidad: 'razonamiento-matematico.ruedas-poleas-engranajes',
-    // Laboratorio: tren de tres engranajes con los tres tamaños libres y la faja con los dos radios libres.
-    laboratorio: [mesaTren, mesaFaja],
+    // Laboratorio: el taller de ruedas en 3D (Mesa 3.0, primera), el tren de tres engranajes con los tres tamaños libres y
+    // la faja con los dos radios libres.
+    laboratorio: [mesaTaller, mesaTren, mesaFaja],
     version: '0.2.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-plano.js'],
+    requiere: ['/nucleo/kit/piezas/rm-plano.js', '/nucleo/engranajes3d.js', '/nucleo/kit/piezas/rm-engranajes-3d.js'],
     // Glosario: las palabras que este tema estrena en el curso (docs/teoria.md, 4d). «Radio» viene de razonamiento
     // deductivo; «eje» se deja sin definir aquí porque en tablas y gráficos es el eje de la gráfica.
     glosario: [
@@ -401,6 +452,13 @@
         ver: ['faja cruzada'] },
       { termino: 'faja cruzada', def: 'Correa que se cruza en forma de X entre las dos ruedas: giran en sentidos opuestos.',
         ver: ['faja abierta'] },
+      // Palabras de la mesa 3D «El taller de ruedas» (Mesa 3.0).
+      { termino: 'cadena', def: 'Correa de eslabones que une dos ruedas dentadas, como en la bicicleta: pasan los mismos dientes por las dos.',
+        ejemplo: 'Plato de 48 y piñón de 16: una pedalada da 3 vueltas del piñón.', ver: ['plato', 'piñón', 'faja abierta'] },
+      { termino: 'plato', def: 'En la bicicleta, la rueda dentada grande que mueven los pedales.',
+        ejemplo: 'Un plato de 48 dientes da una vuelta por pedalada.', ver: ['piñón', 'cadena'] },
+      { termino: 'piñón', def: 'Rueda dentada chica; en la bicicleta va en el eje de la rueda de atrás.',
+        ejemplo: 'Un piñón de 16 dientes da 3 vueltas por cada vuelta de un plato de 48.', ver: ['plato', 'mismo eje'] },
       { termino: 'largo de borde', formas: ['largo de borde', 'largos de borde'],
         def: 'Lo que avanza un punto del filo de una rueda: 2πr por cada vuelta.',
         ejemplo: 'Radio 10 cm y 2 vueltas: 2 · 2π · 10 = 40π cm.', ver: ['faja'] },
@@ -415,6 +473,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'taller-de-ruedas': ['engranajes', 'faja', 'mismo-eje'],
       'tren-de-engranajes': ['engranajes'],
       'faja-libre': ['faja'],
     },
