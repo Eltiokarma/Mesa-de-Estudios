@@ -2728,7 +2728,55 @@
   }
   const exacta = v => division(v.a, v.b, v.B).inicio === -1;
   const mismo = (g, v, ks) => g.some(x => ks.every(k => x[k] === v[k]));
+  // Mesa «Una parte de otra parte» (Mesa 7, 22 dic 2026; docs/3d.md): a/b del entero y después c/d de esa parte, en cuatro
+  // objetos con volumen. Todo sale de nucleo/fracciones3d.js (pieza ari-fracciones-3d). Entre las opciones no está el par
+  // 1/2 y 1/3 de la predicción de la idea 3: la mesa no adelanta su respuesta.
+  const fracciones3d = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/fracciones3d.js') : self.Fracciones3d);
+  const c3 = v => fracciones3d().cuenta(v);
+  const esFr = (r, a, b) => r[0] * b === r[1] * a;
+  const op3 = xs => xs.map(x => ({ valor: x, texto: x }));
+  const mesaParte3d = {
+    id: 'parte-de-parte-3d', titulo: 'Una parte de otra parte', pieza: 'ari-fracciones-3d',
+    consigna: 'Elige un objeto y dos fracciones: la segunda se toma de la primera parte. Gira la figura. La pelota va en cámara lenta.',
+    controles: [
+      { id: 'caso', etiqueta: 'Objeto', opciones: [{ valor: 'torta', texto: 'Torta' }, { valor: 'queso', texto: 'Queso' }, { valor: 'tanque', texto: 'Tanque' }, { valor: 'pelota', texto: 'Pelota' }], inicio: 'torta' },
+      { id: 'p', etiqueta: 'Primera parte', opciones: op3(['1/2', '2/3', '3/4', '3/5']), inicio: '3/4' },
+      { id: 'q', etiqueta: 'Parte de esa parte', opciones: op3(['1/2', '2/3', '3/4', '2/5']), inicio: '1/2' },
+      { id: 't', etiqueta: 'Pasos', min: 0, max: 1, paso: 0.05, inicio: 0, unidad: '', decimales: 2, auto: { velocidad: 0.2, modo: 'repite' } },
+    ],
+    dibujo: v => ({ datos: fracciones3d().escena(v).datos, estado: {} }),
+    lectura: v => {
+      const r = c3(v), pr = [fr(r.c, r.d), ' de ', fr(r.a, r.b), ' = ', fr(r.parte[0], r.parte[1])];
+      if (v.caso === 'tanque') return pr.concat([' pasa; queda ', fr(r.queda[0], r.queda[1])]);
+      if (v.caso === 'pelota') return pr.concat([' de la altura inicial']);
+      return pr.concat([`: ${r.tomados} de ${r.trozos} trozos`]);
+    },
+    invitaciones: [
+      { texto: 'En la torta, haz que los trozos anaranjados sean justo media torta.',
+        logrado: v => v.caso === 'torta' && esFr(c3(v).parte, 1, 2),
+        bien: 'Los dos cortes dan 12 trozos iguales y tomas 6: son la mitad.',
+        pista: 'Los trozos anaranjados tienen que ser la mitad de todos los trozos.' },
+      { texto: 'En el queso, guarda dos casos con cortes distintos que den la misma parte.',
+        logrado: (v, g) => v.caso === 'queso' && g.some(x => x.caso === 'queso' && x.p === v.p && x.q === v.q)
+          && g.some(x => x.caso === 'queso' && (x.p !== v.p || x.q !== v.q) && esFr(c3(x).parte, ...c3(v).parte)),
+        bien: 'Los cortes cambian, pero la parte del queso es la misma: las fracciones son equivalentes.',
+        pista: 'Guarda un caso y prueba con las mismas dos fracciones en el otro orden.' },
+      { texto: 'En el tanque, haz que al final quede justo 1/4 del tanque.',
+        logrado: v => v.caso === 'tanque' && esFr(c3(v).queda, 1, 4),
+        bien: 'Lo que queda se calcula sobre el agua que había, no sobre el tanque lleno.',
+        pista: 'Primero mira cuánta agua había y después qué parte de esa agua no pasó.' },
+      { texto: 'Haz que la pelota suba en el segundo rebote a 3/10 de la altura inicial.',
+        logrado: v => v.caso === 'pelota' && esFr(c3(v).parte, 3, 10),
+        bien: 'El segundo rebote es una parte del primero: por eso las fracciones se multiplican.',
+        pista: 'Busca dos fracciones cuyo producto sea 3/10.' },
+      { texto: 'En el queso, toma menos de la cuarta parte del entero.',
+        logrado: v => v.caso === 'queso' && c3(v).parte[0] * 4 < c3(v).parte[1],
+        bien: 'Una parte de otra parte siempre es menor que cada una de las dos.',
+        pista: 'Prueba con las fracciones más chicas de cada lista.' },
+    ],
+  };
   const laboratorio = [
+    mesaParte3d,
     {
       id: 'dos-tiras', titulo: 'Dos fracciones en tiras', pieza: 'arit-tiras',
       consigna: 'Elige dos fracciones, también mayores que 1. Arrastra el borde pintado de cada tira y compara los largos.',
@@ -2837,7 +2885,7 @@
       d: 'el denominador de la otra fracción', k: 'el número por el que se multiplican arriba y abajo', x: 'el decimal que se repite, al que se le busca la fracción',
       B: 'la base de numeración', n: 'el denominador de 1/n en otra base', N: 'una cantidad entera: kilos, panes, soles',
       L: 'cuántas cifras tiene el bloque que se repite' },
-    requiere: ['/nucleo/kit/piezas/arit-queque.js', '/nucleo/kit/piezas/arit-calculadora.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-tiras.js', '/nucleo/kit/piezas/recta.js'],
+    requiere: ['/nucleo/kit/piezas/arit-queque.js', '/nucleo/kit/piezas/arit-calculadora.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-tiras.js', '/nucleo/kit/piezas/recta.js', '/nucleo/fracciones3d.js', '/nucleo/kit/piezas/ari-fracciones-3d.js'],
     glosario: [
       // De 2 a 4 palabras por idea, con su aproximación y tres ejemplos. «fracción» es de Magnitudes proporcionales,
       // «fracción irreductible» y «PESI», de Números primos, y «productos cruzados», de Razones y proporciones: aquí no se
@@ -2921,6 +2969,7 @@
     },
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov). Las ideas sin mesa propia aportan su juego.
     laboratorioIdeas: {
+      'parte-de-parte-3d': ['del-resto'],
       'dos-tiras': ['equivalentes'],
       'dos-puntos': ['orden-recta'],
       'division-base': ['exacto-periodico', 'otras-bases'],
