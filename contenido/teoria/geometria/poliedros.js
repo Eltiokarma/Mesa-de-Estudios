@@ -1871,17 +1871,18 @@
     id: 'esquinas-3d', titulo: 'Corta las esquinas', pieza: 'geo-esquinas-3d',
     consigna: 'Elige un sólido y córtale esquinas con − y +. Gíralo con el dedo: cada corte deja una cara nueva, en naranja.',
     controles: [
-      { id: 'solido', etiqueta: 'Sólido', opciones: SOL_E.map(([valor, texto]) => ({ valor, texto })) },
+      // Abre en el tetraedro y el reto 1 lo usa (22 dic 2026): el cubo con una esquina cortada es la «Predice» de la idea 2.
+      { id: 'solido', etiqueta: 'Sólido', inicio: 'tetraedro', opciones: SOL_E.map(([valor, texto]) => ({ valor, texto })) },
       { id: 'k', etiqueta: 'esquinas cortadas', min: 0, max: Math.max(...Object.values(ESQUINAS)), paso: 1, inicio: 0, unidad: '', decimales: 0, tope: v => ESQUINAS[v.solido] },
       { id: 'q', etiqueta: 'profundidad del corte', min: 10, max: 50, paso: 10, inicio: 30, unidad: '%', decimales: 0 },
     ],
     dibujo: v => ({ datos: { solido: v.solido, k: Math.min(v.k, ESQUINAS[v.solido]), q: v.q / 100 }, estado: {} }),
     lectura: v => { const { C, V, A } = cE(v); return [dO(`${C} caras`), ' + ', dI(`${V} vértices`), ' = ', dF(`${A} aristas`), ' + 2']; },
     invitaciones: [
-      { texto: 'Corta el cubo hasta que tenga 10 vértices.',
-        logrado: v => v.solido === 'cubo' && cE(v).V === 10,
-        bien: 'Se va 1 vértice y salen 3: 8 − 1 + 3 = 10. Y 7 + 10 = 15 + 2.',
-        pista: 'Con el cubo, corta una sola esquina.' },
+      { texto: 'Corta el tetraedro hasta que tenga 6 vértices.',
+        logrado: v => v.solido === 'tetraedro' && cE(v).V === 6,
+        bien: 'Se va 1 vértice y salen 3: 4 − 1 + 3 = 6. Y 5 + 6 = 9 + 2.',
+        pista: 'Con el tetraedro, corta una sola esquina.' },
       { texto: 'Corta las 8 esquinas del cubo sin que los cortes se toquen.',
         logrado: v => v.solido === 'cubo' && cE(v).V === 24,
         bien: '8 triángulos nuevos y 6 octágonos: 14 caras, 24 vértices y 36 aristas.',
