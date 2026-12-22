@@ -5205,7 +5205,7 @@
        "excentro": "El excentro y la exinscrita",
        "euler": "La recta de Euler"
       },
-      "terminos": 80
+      "terminos": 81
      },
      "apertura": "/contenido/aperturas/geometria/puntos-notables.js"
     },
@@ -5301,7 +5301,9 @@
       "archivo": "/contenido/teoria/geometria/poligonos-regulares.js",
       "requiere": [
        "/nucleo/kit/piezas/geo-figura.js",
-       "/nucleo/kit/piezas/geo-objeto.js"
+       "/nucleo/kit/piezas/geo-objeto.js",
+       "/nucleo/poligonos3d.js",
+       "/nucleo/kit/piezas/geo-poligonos-3d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -5311,7 +5313,7 @@
        "dos-n-lados": "De n lados a 2n lados",
        "seccion-aurea": "La razón áurea del pentágono"
       },
-      "terminos": 63
+      "terminos": 65
      }
     },
     {
