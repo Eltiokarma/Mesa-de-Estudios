@@ -493,7 +493,7 @@
   const mismaRuta = (a, b) => a.caso === b.caso && a.e === b.e && a.n === b.n && a.k === b.k;
   const mesaRutas3d = {
     id: 'ruta-en-la-maqueta', titulo: 'La ruta en la maqueta', pieza: 'rm-rutas-3d',
-    consigna: 'Elige quién viaja y cambia sus tres tramos. Compara la maqueta con el mapa y gírala: las letras N, S, E y O giran con ella. En «Sombra» no hay tramos: pasa el día, de 8:00 a 16:00.',
+    consigna: 'Elige un viaje y cambia sus tramos. Compara la maqueta con el mapa y gírala. En «Sombra» solo avanza el día.',
     controles: [
       { id: 'caso', etiqueta: 'Viaje', opciones: [{ valor: 'ciudad', texto: 'Mototaxi' }, { valor: 'barco', texto: 'Lancha' }, { valor: 'dron', texto: 'Dron' }, { valor: 'sombra', texto: 'Sombra' }], inicio: 'ciudad' },
       { id: 'vista', etiqueta: 'Vista', opciones: [{ valor: 'maqueta', texto: 'Maqueta' }, { valor: 'mapa', texto: 'Mapa' }, { valor: 'viaje', texto: 'Del que viaja' }], inicio: 'maqueta' },

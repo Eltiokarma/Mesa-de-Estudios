@@ -132,8 +132,8 @@
         q.rastro = tubo('c-o', 0.022); q.rP = rotular(d.punta, 'punta', { color: 'c-o' }); q.rS = rotular(d.sol, 'Sol');
       } else {
         const pin = cil(0.1, 0.1, 0.03, OBJ.linea, [0, 0.03, 0]); pin.userData.texto = 'La salida.';
-        q.legs = d.legs.map(l => ({ m: tubo('c-o', 0.045), r: rotular(l.medio, l.rotulo, { color: 'c-o' }) }));
-        q.recta = tubo('c-i', 0.035); q.cono = sobre(cil(0, 0.1, 0.24, color('c-i'), [0, 0, 0], null, 12)); q.rD = rotular(d.recta, d.rotuloD, { color: 'c-i' });
+        q.legs = d.legs.map(l => ({ m: tubo('c-o', 0.06), r: rotular(l.medio, l.rotulo, { color: 'c-o' }) }));
+        q.recta = tubo('c-i', 0.028); q.cono = sobre(cil(0, 0.1, 0.24, color('c-i'), [0, 0, 0], null, 12)); q.rD = rotular(d.recta, d.rotuloD, { color: 'c-i' });
         const g = q.movil = new T.Group(); mundo.add(g);   // mira al norte (−z)
         if (d.caso === 'ciudad') {
           caja([0.2, 0.12, 0.22], OBJ.moto, [0, 0.12, 0.06], g); caja([0.21, 0.03, 0.25], OBJ.techo, [0, 0.25, 0.05], g); caja([0.05, 0.1, 0.16], OBJ.metal, [0, 0.1, -0.12], g);

@@ -65,8 +65,8 @@
     const quieto = t >= FIN - 1e-9, u = caso === 'barco' ? 'km' : 'cuadras';
     const nombre = { E: 'al este', O: 'al oeste', N: 'al norte', S: 'al sur', arriba: 'hacia arriba' };
     const quien = { ciudad: 'Un mototaxi en una ciudad', barco: 'Una lancha en el mar', dron: 'Un dron sobre las chacras' }[caso];
-    const datos = { caso, vista: vistaDe(caso, vista, rumbo), distancia: vista === 'viaje' ? 5 : vista === 'mapa' ? 8.2 : 8.4, escala: vista === 'viaje' ? 0.85 : 0.52,
-      centro: vista === 'viaje' ? aXYZ(pos) : caso === 'barco' ? [1, 0, 1.5] : caso === 'dron' ? [1, vista === 'mapa' ? 0 : 1, -1.5] : [1, 0, -1.5],
+    const datos = { caso, vista: vistaDe(caso, vista, rumbo), distancia: vista === 'viaje' ? 5 : vista === 'mapa' ? 8.2 : 8.4, escala: vista === 'viaje' ? 0.85 : 0.62,
+      centro: vista === 'viaje' ? aXYZ(pos) : caso === 'barco' ? [1, 0, 1.5] : caso === 'dron' ? [1, vista === 'mapa' ? 0 : 0.6, -1.5] : [1, 0, -1.5],
       clave: `${caso}|${vista}|${vista === 'viaje' ? rumbo : ''}`, legs: vivos, movil: { en: aXYZ(pos), rumbo }, recta: aXYZ(pos), rotuloD: quieto ? `d = ${raizTxt(d2)}` : 'd', rectaOculta: Math.hypot(...pos) < 0.05,
       alt: `${quien}: ${legs.map(l => `${l.largo} ${nombre[l.rumbo]}`).join(', ')}. Camino de ${camino} ${u}; termina a ${raizTxt(d2)} en línea recta de la salida.` };
     return { caso, datos, camino, neto, d2, d: Math.sqrt(d2), hora: null, sombra: null, quieto };
