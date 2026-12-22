@@ -46,7 +46,7 @@
   // ---------- En vivo ----------
   const SPEC = {
     ambiente: 'mesa',
-    plano: d => dibujar(d), vista: () => VISTA, clave: d => d.caso, distancia: () => 8.6,
+    plano: d => dibujar(d), vista: () => VISTA, clave: d => d.caso, distancia: () => 9.5,
     construir(T, grupo, d, e, h) {
       const osc = h.oscuro(), M = motor(), tinta = h.varCss('--ink', '#2d2340');
       const V3 = (x, y, z) => new T.Vector3((x + 1) * K, (y - CY) * K, (z || 0) * K);
