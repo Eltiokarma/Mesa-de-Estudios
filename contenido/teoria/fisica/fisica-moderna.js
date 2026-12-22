@@ -601,7 +601,7 @@
   // y los retos usan el mismo número. En cámara lenta y fuera de escala (la consigna lo dice).
   const F3 = typeof module === 'object' && module.exports ? require('../../../nucleo/fotoelectrico3d.js') : null;
   const foto3 = val => (F3 || self.Fotoelectrico3D).escena(val);
-  const MONTAJES = [{ valor: 'tres', texto: 'Tres metales' }, { valor: 'rojo', texto: 'Reflector rojo' }, { valor: 'zinc', texto: 'Electroscopio' },
+  const MONTAJES = [{ valor: 'tres', texto: 'Tres metales' }, { valor: 'reflector', texto: 'Reflector verde' }, { valor: 'zinc', texto: 'Electroscopio' },
     { valor: 'freno', texto: 'Pila que frena' }, { valor: 'sensor', texto: 'Sensor de faja' }];
   const igual3 = (p, q) => p.caso === q.caso && p.f === q.f && p.b === q.b;
   const mesaFoto3d = {
@@ -609,7 +609,7 @@
     consigna: 'Elige un montaje y cambia la frecuencia y el brillo. Va en cámara lenta y fuera de escala. Gira para ver salir los electrones.',
     controles: [
       { id: 'caso', etiqueta: 'Montaje', opciones: MONTAJES, inicio: 'tres' },
-      { id: 'f', etiqueta: 'f (× 10¹⁴ Hz)', color: 'c-h', min: 4, max: 15, paso: 0.5, inicio: 8, unidad: '', decimales: 1 },
+      { id: 'f', etiqueta: 'f (× 10¹⁴ Hz)', color: 'c-h', min: 4, max: 15, paso: 0.5, inicio: 7.5, unidad: '', decimales: 1 },
       { id: 'b', etiqueta: 'Brillo', color: 'c-d', min: 1, max: 4, paso: 1, inicio: 2, unidad: '', decimales: 0 },
       { id: 't', etiqueta: 't', min: 0, max: 4, paso: 0.05, inicio: 0, unidad: 's', decimales: 2, auto: { velocidad: 0.8, modo: 'repite' } },
     ],
@@ -617,16 +617,17 @@
     lectura: val => {
       const r = foto3(val), e = x => `${f(x, 2)}\u00a0eV`, hf = ['h', fr, ` = ${e(r.E)}`];
       if (r.caso === 'tres') return [...hf, r.salen.length === 3 ? ': salen de los tres' : r.salen.length ? `: salen de ${r.salen.join(' y ')}` : ': no salen electrones'];
-      if (r.caso === 'rojo') return ['Reflector: nada · lamparita: ', ...(r.k > 0 ? [K, ` = ${e(r.k)}`] : ['nada'])];
+      if (r.caso === 'reflector') return ['Reflector: ', K, ` = ${e(r.kReflector)} · lamparita: `, ...(r.k > 0 ? [K, ` = ${e(r.k)}`] : ['no salen electrones'])];
       if (r.caso === 'zinc') return r.k > 0 ? [K, ` = ${e(r.k)}: las laminillas se cierran`] : [...hf, ': no alcanza, siguen abiertas'];
       if (r.caso === 'freno') return r.k > 0 ? [K, ` = ${e(r.k)}: ${r.llega ? 'algunos llegan al colector' : 'todos dan la vuelta'}`] : [...hf, ': no salen electrones'];
       return !r.sirve ? [...hf, ': no salen electrones'] : [K, ` = ${e(r.k)}: ${r.tapado ? 'la caja corta la corriente' : 'hay corriente'}`];
     },
     invitaciones: [
-      { texto: 'Con el reflector rojo al brillo máximo, logra que no salga ningún electrón de la placa.',
-        logrado: val => val.caso === 'rojo' && val.b === 4 && !foto3(val).salen.length,
-        bien: 'Llegan muchísimos fotones, pero ninguno trae los 2,3 eV que pide el sodio.',
-        pista: 'El reflector nunca arranca electrones. Baja la frecuencia de la lamparita.' },
+      // Hasta el 22 dic este reto era el caso de la Predice de la idea 1 (reflector rojo bajo el umbral, a todo brillo).
+      { texto: 'Con el reflector al brillo máximo, haz que la lamparita dé la misma Kmáx que él.',
+        logrado: val => { const r = foto3(val); return val.caso === 'reflector' && val.b === 4 && r.k > 0 && Math.abs(r.k - r.kReflector) < 1e-9; },
+        bien: 'Las dos luces tienen ahora 6 × 10¹⁴ Hz: cada fotón trae 2,49 eV.',
+        pista: 'Mueve la frecuencia hasta que la lamparita marque el mismo hf que el reflector.' },
       { texto: 'Haz que salgan electrones del sodio y del zinc, pero no del platino.',
         logrado: val => val.caso === 'tres' && foto3(val).salen.length === 2,
         bien: 'La misma luz alcanza para dos funciones trabajo y no para la tercera.',

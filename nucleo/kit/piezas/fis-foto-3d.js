@@ -1,6 +1,6 @@
 /*
  * Pieza «fis-foto-3d» (Mesa 7, 22 dic 2026; docs/3d.md §2, §6 y §7): el efecto fotoeléctrico en un laboratorio a media
- * luz, en cinco montajes: tres metales bajo una lámpara, un reflector rojo contra una lamparita, una placa de zinc sobre
+ * luz, en cinco montajes: tres metales bajo una lámpara, un reflector verde contra una lamparita, una placa de zinc sobre
  * un electroscopio, un tubo de vidrio con una pila que frena y el sensor de una faja. No calcula física (regla 1): dónde
  * va cada fotón, cada electrón y cada columna de energía lo da nucleo/fotoelectrico3d.js con el motor de la plantilla.
  *
@@ -44,7 +44,7 @@
     const s = [caja([0, Y - 0.07, 0.05], [4.5, 0.14, 2.7], 'mesa')], c = d.caso;
     for (const p of lista(d.placas)) s.push(p.redonda ? cil(p.en, p.tam[0] / 2, p.tam[0] / 2, p.tam[1], p.metal) : caja(p.en, p.tam, p.metal, { rx: p.rx }));
     if (c === 'tres') for (const p of d.placas) s.push(caja([p.en[0], Y + 0.17, p.en[2] - 0.12], [0.12, 0.34, 0.12], 'oscuro'), caja([p.en[0], Y + 0.03, p.en[2]], [0.6, 0.06, 0.5], 'oscuro'));
-    if (c === 'rojo') s.push(caja([0, Y + 0.14, 0.45], [2.2, 0.28, 0.8], 'oscuro'),
+    if (c === 'reflector') s.push(caja([0, Y + 0.14, 0.45], [2.2, 0.28, 0.8], 'oscuro'),
       cil([-1.75, Y + 0.95, 0.6], 0.035, 0.035, 1.9, 'acero'), cil([-1.75, Y + 0.04, 0.6], 0.28, 0.32, 0.08, 'oscuro'),
       cil([1.7, Y + 0.95, 0.6], 0.03, 0.03, 1.9, 'acero'), cil([1.7, Y + 0.04, 0.6], 0.2, 0.24, 0.08, 'oscuro'));
     if (c === 'zinc') {
