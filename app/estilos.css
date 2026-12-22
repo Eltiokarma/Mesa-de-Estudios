@@ -976,14 +976,7 @@ body.con-lupa{overflow:hidden}
 .te-zona h3{font-size:18px}
 .te-dice{font-size:16px;line-height:1.4}
 /* Laboratorio */
-.te-labo-sub{margin:-4px 0 0}
-.te-mesas{display:flex;flex-direction:column;gap:12px}
-.te-mesas-g{display:flex;flex-direction:column;gap:6px}
-.te-mesas-idea{margin:0;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--muted)}
 .te-mesas-n{width:22px;height:22px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:inline-grid;place-items:center;font-size:12px;flex:none}
-.te-mesas-b{display:flex;flex-wrap:wrap;gap:8px}
-.te-mesa-de{margin:12px 0 0;font-size:14px;font-weight:700;color:var(--brand)}
-.te-mesa-de:empty{display:none}
 .te-registro:empty{display:none}
 .te-casos-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
 .te-caso{position:relative;margin:0;border:2px solid var(--line);border-radius:14px;padding:6px;background:var(--bg)}
@@ -1345,3 +1338,90 @@ body.con-lupa{overflow:hidden}
   .te-ej>.te-ej-enun,.te-ej>.te-ej-alt,.te-ej>.te-datos,.te-ej>.te-ej-sol,.te-ej>.te-ej-resp,.te-ej>.te-ej-fuente{grid-column:1}
   .te-ej>.te-ej-fig{grid-column:2;grid-row:2/span 3}
 }
+
+/* ---------- Laboratorio: banco de trabajo (22 dic 2026, docs/laboratorio.md) ----------
+   El dibujo y su lectura (.lab-vista) quedan fijos mientras se mueven los controles: arriba en el celular y la tableta,
+   a la izquierda en pantalla ancha. El alto máximo del dibujo (--lab-fig) lo calcula app/teoria.js (medirVista) para
+   que dibujo, lectura y controles entren juntos. La mesa se elige en una barra (.lab-mesa) que abre la lista por idea. */
+.te-labo{border-top:6px solid var(--mom);display:flex;flex-direction:column;gap:10px}
+.lab-cab{position:relative;z-index:4}
+.lab-mesa{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"de de de" "ant elige sig";gap:4px 8px}
+.lab-de{grid-area:de;margin:0;font-size:13px;font-weight:700;line-height:1.3;color:var(--muted)}
+.lab-paso{width:44px;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);font:inherit;font-size:24px;font-weight:700;line-height:1;color:var(--ink);cursor:pointer}
+.lab-paso[data-paso-mesa="-1"]{grid-area:ant}.lab-paso[data-paso-mesa="1"]{grid-area:sig}
+.lab-elige{grid-area:elige;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:4px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);font:inherit;color:var(--ink);min-height:44px}
+div.lab-elige{grid-column:1/-1;border:0;padding:0;min-height:0}
+button.lab-elige{cursor:pointer}
+.lab-elige-t{font-size:17px;font-weight:800;line-height:1.2}
+.lab-elige-v{font-size:14px;font-weight:700;color:var(--brand);white-space:nowrap}
+.lab-elige-v::after{content:' ▾'}
+.lab-elige[aria-expanded=true]{border-color:var(--brand)}
+.lab-elige[aria-expanded=true] .lab-elige-v::after{content:' ▴'}
+.lab-paso:focus-visible,.lab-elige:focus-visible,.lab-item:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.lab-lista{position:absolute;left:0;right:0;top:calc(100% + 6px);max-height:min(64dvh,520px);overflow:auto;overscroll-behavior:contain;background:var(--card);border:2px solid var(--borde);border-radius:16px;box-shadow:0 12px 32px rgba(45,35,64,.18);padding:12px;display:flex;flex-direction:column;gap:12px}
+.lab-lista[hidden]{display:none}
+.lab-lista-g{display:flex;flex-direction:column;gap:6px}
+.lab-lista-idea{margin:0;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--muted)}
+.lab-lista-b{display:flex;flex-wrap:wrap;gap:8px}
+.lab-item{min-height:44px;padding:6px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font:inherit;font-weight:600;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;cursor:pointer}
+.lab-item small{font-size:12px;font-weight:600;color:var(--muted)}
+.lab-item[aria-current=true]{border-color:var(--brand);background:var(--brand-soft)}
+.lab-banco{display:flex;flex-direction:column;gap:10px}
+.lab-guia:has(>.te-consigna-arriba[hidden]):not(:has(.te-mision)){display:none}
+.te-labo .te-consigna-arriba{margin:0;font-size:16px;line-height:1.4;padding:8px 12px}
+.lab-vista{position:sticky;top:0;z-index:2;background:var(--card);margin:0 -18px;padding:4px 18px 8px;box-shadow:0 8px 8px -8px rgba(45,35,64,.18);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"fig fig" "lec zoom";align-items:center;gap:4px 8px}
+.lab-vista .te-figcaja{display:contents}
+.lab-vista .te-fig{grid-area:fig;min-height:0;margin:0 -14px}
+.lab-vista .te-fig svg{max-width:none;max-height:var(--lab-fig,42dvh)}
+.lab-vista .te-figbarra{grid-area:zoom;margin:0;height:auto}
+.lab-vista .te-lectura{grid-area:lec;min-height:var(--lab-lec,26px);text-wrap:balance}
+.lab-panel{min-width:0}
+.te-labo .te-zona{min-height:0}
+.te-labo .te-control{scroll-margin-top:calc(var(--lab-vista,0px) + 12px);scroll-margin-bottom:104px}
+.te-labo-acc{align-items:center}
+.te-labo .te-play,.te-labo .te-ritmo{grid-row:3;grid-column:1/-1;margin:4px 0 0}
+.te-labo .te-ritmo{justify-self:end}
+@media (max-width:480px){ .lab-elige-v{font-size:0} .lab-elige-v::after{font-size:16px;content:'▾'} .lab-elige[aria-expanded=true] .lab-elige-v::after{content:'▴'} .lab-elige-t{font-size:16px} }
+.te-labo .te-reinicio{align-self:center}
+/* Punto 4: el control lleva el color de su variable (barra y valor), igual que en el dibujo y en la lectura. */
+.te-labo .te-control.con-color input[type=range]{accent-color:var(--cv)}
+.te-labo .te-control.con-color output{color:var(--cv)}
+/* Mientras se usa un control con color, el dibujo resalta lo que lleva ese color. */
+.te-labo[data-var="c-o"] .te-fig :is([stroke="var(--c-o)"],[fill="var(--c-o)"]),
+.te-labo[data-var="c-i"] .te-fig :is([stroke="var(--c-i)"],[fill="var(--c-i)"]),
+.te-labo[data-var="c-h"] .te-fig :is([stroke="var(--c-h)"],[fill="var(--c-h)"]),
+.te-labo[data-var="c-d"] .te-fig :is([stroke="var(--c-d)"],[fill="var(--c-d)"]),
+.te-labo[data-var="c-f"] .te-fig :is([stroke="var(--c-f)"],[fill="var(--c-f)"]){filter:drop-shadow(0 0 2px currentColor)}
+.te-labo[data-var="c-o"] .te-fig{--lab-var:var(--c-o)}.te-labo[data-var="c-i"] .te-fig{--lab-var:var(--c-i)}.te-labo[data-var="c-h"] .te-fig{--lab-var:var(--c-h)}
+.te-labo[data-var="c-d"] .te-fig{--lab-var:var(--c-d)}.te-labo[data-var="c-f"] .te-fig{--lab-var:var(--c-f)}
+.te-labo[data-var] .te-fig :is([stroke^="var(--c-"],[fill^="var(--c-"]){filter:none}
+.te-labo[data-var="c-o"] .te-fig :is([stroke="var(--c-o)"],[fill="var(--c-o)"]),
+.te-labo[data-var="c-i"] .te-fig :is([stroke="var(--c-i)"],[fill="var(--c-i)"]),
+.te-labo[data-var="c-h"] .te-fig :is([stroke="var(--c-h)"],[fill="var(--c-h)"]),
+.te-labo[data-var="c-d"] .te-fig :is([stroke="var(--c-d)"],[fill="var(--c-d)"]),
+.te-labo[data-var="c-f"] .te-fig :is([stroke="var(--c-f)"],[fill="var(--c-f)"]){filter:drop-shadow(0 0 1.5px var(--lab-var)) drop-shadow(0 0 4px var(--lab-var))}
+/* El cambio se nota donde ocurre: el trozo de la lectura que cambió lleva un borde que se apaga. */
+@keyframes te-cambio{from{box-shadow:0 0 0 3px color-mix(in srgb,currentColor 45%,transparent)}to{box-shadow:0 0 0 3px transparent}}
+.te-lectura .te-cambio{border-radius:6px;animation:te-cambio .9s linear}
+/* Punto 3: un control que no actúa en el caso elegido queda en una línea, apagado y con su razón. */
+.te-control.no-actua{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"etq val";gap:2px 12px}
+.te-control.no-actua :is(input,button,output){display:none}
+.te-control.no-actua .te-etq,.te-control.no-actua .te-etq .var{color:var(--muted);font-weight:600;background:none;border:0;padding:0}
+.te-noactua{grid-area:val;font-size:14px;color:var(--muted)}
+.te-noactua[hidden]{display:none}
+/* Punto 5: las manijas laten tres veces al abrir la mesa, hasta el primer arrastre, para que se note que se arrastran. */
+@keyframes lab-late{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.7);opacity:.35}}
+@media (prefers-reduced-motion:no-preference){.te-labo .te-fig.sin-tocar .te-manija-halo{transform-box:fill-box;transform-origin:center;animation:lab-late 1.5s ease-in-out 3}}
+/* Pantalla ancha, o celular echado: dos columnas. El dibujo se queda a la izquierda; la consigna, los retos y los
+   controles van a la derecha. */
+@media (min-width:1080px),(min-width:600px) and (max-height:520px){
+  .lab-banco{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);grid-template-areas:"vista guia" "vista panel";grid-template-rows:auto minmax(0,1fr);gap:10px 24px;align-items:start}
+  .lab-guia{grid-area:guia}.lab-panel{grid-area:panel}
+  .lab-vista{grid-area:vista;top:12px;margin:0;padding:0;box-shadow:none}
+  .lab-vista .te-fig{margin:0}
+  .te-labo .te-control{scroll-margin-top:12px;scroll-margin-bottom:12px}
+  .lab-lista{right:auto;width:min(100%,560px)}
+}
+@media (min-width:900px){ body[data-ruta="unidad"] #app:has(>.te-labo)>*{max-width:1120px} }
+@media (hover:hover) and (pointer:fine){ .lab-paso:hover,button.lab-elige:hover,.lab-item:hover{border-color:var(--brand)} }

@@ -49,9 +49,8 @@ async function pagina(nav, pantalla, { tema = 'light', reducido = true } = {}) {
 // Abre el laboratorio de una unidad y, si se pide, una mesa por su id. Devuelve los ids de las mesas.
 async function abrirLab(pg, unidad, mesa) {
   const url = `${BASE}/app/#/unidad/${unidad}/teoria/laboratorio`;
-  if (pg.url().startsWith(`${BASE}/app/`)) { await pg.evaluate(u => { location.hash = '#/cursos'; location.hash = u.split('#')[1]; }, url); }
-  else await pg.goto(url);
-  await pg.waitForSelector('.te-labo .te-controles, .te-labo .te-fig svg, .te-labo .te-fig canvas', { timeout: 20000 });
+  if (pg.url() !== url) { await pg.goto('about:blank'); await pg.goto(url); }
+  await pg.waitForSelector('.te-labo .te-fig svg, .te-labo .te-fig canvas', { timeout: 20000 });
   if (mesa) {
     await pg.evaluate(id => { const b = document.querySelector(`.te-labo [data-mesa="${CSS.escape(id)}"]`); if (b) b.click(); }, mesa);
     await pg.waitForTimeout(60);
