@@ -76,3 +76,18 @@ test('el recorrido señala del primero al último, y nada sale mal escrito', () 
     }
   }
 });
+test('mismo: dos casos muestran lo mismo solo si coinciden lugar, cuántos entran, separación y señalado', () => {
+  // Con 8 loncheras cada una ocupa 1/8 = 0,125 del recorrido: 0,64 y 0,70 caen en la sexta (0,625 a 0,75); 0,76, en la séptima.
+  const a = { caso: 'loncheras', k: 3, s: 0.5, t: 0.64 };
+  assert.equal(C.mismo(a, { ...a, t: 0.7 }), true);
+  assert.equal(C.mismo(a, { ...a, t: 0.76 }), false);
+  assert.equal(C.mismo(a, { ...a, s: 0.6 }), false);
+  assert.equal(C.mismo(a, { ...a, k: 2 }), false);
+  assert.equal(C.mismo(a, { ...a, caso: 'cajas' }), false);
+  assert.equal(C.mismo(a, undefined), false);
+});
+test('la tapa de la lonchera queda más baja que la naranja y la manzana, para que se vean desde atrás', () => {
+  const cs = en('loncheras', 3, 7).datos.cuerpos, tope = id => { const c = cs.find(x => x.id === id); return c.en[1] + c.tam[1] / 2; };
+  // Lonchera 0, en y = 0: tapa 0,30 + 0,07 = 0,37; naranja 0,27 + 0,19 = 0,46; manzana (lonchera 7) no se compara por estar arriba.
+  assert.ok(Math.abs(tope('l1-tapa') - 0.37) < 1e-9); assert.ok(Math.abs(tope('l1-naranja') - 0.46) < 1e-9);
+});

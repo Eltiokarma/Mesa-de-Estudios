@@ -71,7 +71,8 @@
       cs.push(caja(`${p}-fr`, [x, y + 0.14, z + 0.34], [1.3, 0.2, 0.05], marco), caja(`${p}-at`, [x, y + 0.14, z - 0.34], [1.3, 0.2, 0.05], marco));
       for (const l of [-1, 1]) cs.push(caja(`${p}-l${l}`, [x + l * 0.63, y + 0.14, z], [0.05, 0.2, 0.72], marco));
       for (const l of [-1, 1]) cs.push(caja(`${p}-sep${l}`, [x + l * 0.21, y + 0.12, z], [0.03, 0.14, 0.64], { mat: 'loncheraClara' }));
-      cs.push(caja(`${p}-tapa`, [x, y + 0.42, z - 0.4], [1.3, 0.42, 0.06], marco), caja(`${p}-tapa2`, [x, y + 0.42, z - 0.365], [1.14, 0.3, 0.02], { mat: 'loncheraClara' }));
+      // La tapa va baja (llega a 0,37; la naranja, a 0,46): vista desde atrás no tapa lo que la lonchera lleva.
+      cs.push(caja(`${p}-tapa`, [x, y + 0.3, z - 0.4], [1.3, 0.14, 0.06], marco), caja(`${p}-tapa2`, [x, y + 0.3, z - 0.365], [1.14, 0.06, 0.02], { mat: 'loncheraClara' }));
       cs.push(caja(`${p}-asa`, [x, y + 0.12, z + 0.41], [0.42, 0.06, 0.09], { mat: 'oscuro' }));
       if (xs.includes('naranja')) cs.push(esf(`${p}-naranja`, [x - 0.42, y + 0.27, z], 0.38, { color: 'c-o' }), esf(`${p}-hojita`, [x - 0.42, y + 0.46, z], 0.08, { mat: 'hoja' }));
       if (xs.includes('agua')) cs.push(cil(`${p}-agua`, [x, y + 0.3, z], [0.25, 0.44, 0.25], { color: 'c-i' }), cil(`${p}-cuello`, [x, y + 0.56, z], [0.12, 0.1, 0.12], { color: 'c-i' }), cil(`${p}-tapita`, [x, y + 0.63, z], [0.16, 0.07, 0.16], { mat: 'blanco' }));
@@ -199,5 +200,12 @@
     const { cs, rs, escala, centro, vista, alt, ...resto } = ESC[caso](k, s, i);
     return Object.assign({ caso, k, s, i }, resto, { datos: { caso, escala, centro, vista, alt, cuerpos: cs, rotulos: rs } });
   }
-  return { CASOS, NOMBRES, LONCHERA, CIRC, RADIO, ALUMNOS, llaves, subconjuntos, trios, talleres, cajas, medidasCajas, escena };
+  // ¿Dos casos muestran lo mismo? El mismo lugar, los mismos que entran, la misma separación y el mismo señalado. Sirve a
+  // los retos que piden guardar: el recorrido puede seguir corriendo, pero lo guardado ya no cambia.
+  function mismo(a, b) {
+    if (!a || !b) return false;
+    const x = escena(a), y = escena(b);
+    return x.caso === y.caso && x.k === y.k && x.s === y.s && x.i === y.i;
+  }
+  return { CASOS, NOMBRES, LONCHERA, CIRC, RADIO, ALUMNOS, llaves, subconjuntos, trios, talleres, cajas, medidasCajas, escena, mismo };
 });
