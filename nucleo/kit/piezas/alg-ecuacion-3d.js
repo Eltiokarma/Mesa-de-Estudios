@@ -25,7 +25,7 @@
     piedra: '#b9b3aa', piedraOsc: '#8f8981', acero: '#9aa4ae', aceroOsc: '#59616b', yute: '#d9c39a', yuteOsc: '#a58f63', loseta: '#e6d3c3', loseta2: '#d3b7a4', tierra: '#cdbda6', barro: '#b98a72',
   };
   const f = (v, d = 1) => Kit.formatear(v, d);
-  const VISTA = { bandeja: { giro: -28, inclinacion: 34 }, chorro: { giro: -24, inclinacion: 12 }, balanza: { giro: -22, inclinacion: 12 }, patio: { giro: -28, inclinacion: 42 } };
+  const VISTA = { bandeja: { giro: -28, inclinacion: 34 }, chorro: { giro: -24, inclinacion: 12 }, balanza: { giro: -8, inclinacion: 12 }, patio: { giro: -28, inclinacion: 42 } };
   // Escala (medida → escena) y centro del cuadro. En la bandeja y el patio la escala sigue a x para que quepan.
   const marco = d => ({
     bandeja: { k: 3.5 / Math.max(6, d.x + 1.4), c: [0, 1.3, -1] },
