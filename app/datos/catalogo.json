@@ -2343,7 +2343,9 @@
        "/plantillas/electroquimica-practica/motor.js",
        "/nucleo/kit/piezas/quim-celda.js",
        "/nucleo/kit/piezas/quim-electro.js",
-       "/nucleo/kit/piezas/recta.js"
+       "/nucleo/kit/piezas/recta.js",
+       "/nucleo/electro3d.js",
+       "/nucleo/kit/piezas/quim-electro-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -2354,7 +2356,7 @@
        "electrolisis-faraday": "La carga decide la masa",
        "pourbaix": "El diagrama de Pourbaix"
       },
-      "terminos": 53
+      "terminos": 54
      }
     },
     {

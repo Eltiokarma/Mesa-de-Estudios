@@ -183,7 +183,7 @@ test('auditoría: en las escalas con muchos pares, la flecha no lleva rótulo (s
   const sinRotulo = fig => fig.datos.elementos.filter(e => e.tipo === 'salto').every(e => !e.rotulo);
   assert.ok(sinRotulo(I('potencial-fem').juega.dibujo({ a: 'Zn', b: 'Cu' })));
   assert.ok(sinRotulo(I('espontaneidad').juega.dibujo({ met: 'Zn', ion: 'Cu' })));
-  assert.ok(sinRotulo(def.laboratorio[0].dibujo({ met: 'Zn', ion: 'Cu' })));
+  assert.ok(sinRotulo(def.laboratorio.find(m => m.id === 'escala-completa').dibujo({ met: 'Zn', ion: 'Cu' })));
   assert.match(plano(I('potencial-fem').juega.lectura({ a: 'Zn', b: 'Cu' })), /1,10 V/);
 });
 

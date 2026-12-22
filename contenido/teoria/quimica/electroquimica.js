@@ -44,11 +44,11 @@
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
   const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/celda-galvanica/motor.js'),
-    require('../../../plantillas/electroquimica-practica/motor.js'))
-    : fabrica(root.Kit, root.MotorCelda, root.MotorElectroPractica);
+    require('../../../plantillas/electroquimica-practica/motor.js'), require('../../../nucleo/electro3d.js'))
+    : fabrica(root.Kit, root.MotorCelda, root.MotorElectroPractica, root.Electro3D);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, MC, MP) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, MC, MP, E3) {
   'use strict';
   const idx = (s, k) => ((s % k) + k) % k;
   const SEP = '   ·   ';
@@ -1351,7 +1351,91 @@
     alt: `Escala de potenciales con una flecha del par ${parT(v.met)} al par ${parT(v.ion)}: E° = ${fV(eLab(v))}.` });
   const depLab = v => MC.faraday({ especie: v.x, I: v.i, s: v.t });
   const LAB_BANO = ['Cu', 'Ag', 'Ni', 'Zn'];
+  // Mesa 6 (17 dic 2026): «Pilas y cubas en el banco», la mesa 3D (pieza quim-electro-3d). Siete montajes de examen sobre
+  // el banco del laboratorio: tres pilas (Daniell, Mg–Cu y Zn–Ag) y cuatro cubas (agua, cobreado de una llave, refinación
+  // del cobre y NaCl fundido). Todo sale de nucleo/electro3d.js (escena), que usa este mismo motor (MC: pila, faraday,
+  // electrolizar): la fem, lo que gana o pierde cada electrodo, el gas y la carga al minuto t. El tiempo corre rápido.
+  const cache3d = new Map();
+  const banco = v => {
+    const k = `${v.caso}|${v.i}|${v.t}`;
+    let r = cache3d.get(k);
+    if (!r) { if (cache3d.size > 800) cache3d.clear(); r = E3.escena({ caso: v.caso, I: v.i, min: v.t }); cache3d.set(k, r); }
+    return r;
+  };
+  const sgG = x => `${x < -1e-9 ? '−' : x > 1e-9 ? '+' : ''}${fmt(Math.abs(x), 2)} g`, litros = x => `${fmt(x, 2)} L`;
+  const CASOS_3D = E3.CASOS.map(c => ({ valor: c.id, texto: c.texto }));
+  const PILAS_3D = E3.CASOS.filter(c => c.tipo === 'pila').map(c => c.id);
+  const rotulosBanco = r => {
+    const an = r.anodo, ca = r.catodo;
+    if (r.tipo === 'pila') return { fem: `E°celda = ${fFem(r.fem)}`, an: `${an.especie}: ${sgG(an.g)}`, ca: `${ca.especie}: ${sgG(ca.g)}`, e: 'e⁻' };
+    const Q = `Q = ${fmt(r.Q, 0)} C`;
+    if (r.caso === 'agua') return { Q, an: `O₂: ${litros(an.L)}`, ca: `H₂: ${litros(ca.L)}`, e: 'e⁻' };
+    if (r.caso === 'nacl') return { Q, an: `Cl₂: ${litros(an.L)}`, ca: `Na: ${sgG(ca.g)}`, e: 'e⁻' };
+    return { Q, an: `${r.caso === 'cobreado' ? 'Cu' : 'Cu impuro'}: ${sgG(an.g)}`, ca: `${r.caso === 'cobreado' ? 'Llave' : 'Cu puro'}: ${sgG(ca.g)}`, e: 'e⁻' };
+  };
+  const altBanco = r => {
+    const an = r.anodo, ca = r.catodo, cu = `${fmt(r.I, 0)} A durante ${fmt(r.min, 0)} min`;
+    if (r.tipo === 'pila') return `${r.texto}: ánodo de ${nom(an.especie)} (−) y cátodo de ${nom(ca.especie)} (+); el voltímetro marca ${fFem(r.fem)}. Con ${cu}, el ${nom(an.especie)} perdió ${fmt(-an.g, 2)} g y el ${nom(ca.especie)} ganó ${fmt(ca.g, 2)} g. Los electrones van por el cable del ánodo al cátodo y el puente salino deja pasar iones (el grosor de las placas, exagerado).`;
+    const base = `${r.texto}, con ${cu}: pasaron ${fmt(r.Q, 0)} C.`;
+    if (r.caso === 'agua') return `${base} En el cátodo (−) se juntaron ${litros(ca.L)} de H₂ y en el ánodo (+), ${litros(an.L)} de O₂: el doble de hidrógeno.`;
+    if (r.caso === 'nacl') return `${base} En el cátodo (−) salieron ${fmt(ca.g, 2)} g de sodio, que flota sobre la sal fundida, y en el ánodo (+), ${litros(an.L)} de cloro.`;
+    if (r.caso === 'cobreado') return `${base} La llave (cátodo, −) ganó ${fmt(ca.g, 2)} g de cobre y la barra de cobre (ánodo, +) perdió lo mismo.`;
+    return `${base} El cátodo de cobre puro (−) ganó ${fmt(ca.g, 2)} g y el ánodo de cobre impuro (+) perdió lo mismo; sus impurezas caen al fondo como lodo (esquema).`;
+  };
+  const guardadoBanco = (v, gs) => gs.some(g => g.caso === v.caso && g.i === v.i && g.t === v.t);
+  const T3 = { caso: 'daniell', i: 4, t: 0 };
+  const mesaBanco = {
+    id: 'banco-electroquimico', titulo: 'Pilas y cubas en el banco', pieza: 'quim-electro-3d',
+    consigna: 'Elige un montaje y la corriente: el tiempo corre a seis minutos por segundo. Sigue a los electrones: ¿qué gana o pierde cada electrodo?',
+    controles: [
+      { id: 'caso', etiqueta: 'Montaje', opciones: CASOS_3D, inicio: 'daniell' },
+      { id: 'i', etiqueta: 'I', min: 1, max: 10, paso: 1, inicio: 4, unidad: 'A', decimales: 0 },
+      { id: 't', etiqueta: 't', min: 0, max: 60, paso: 1, inicio: 0, unidad: 'min', decimales: 0, auto: { velocidad: 6, modo: 'repite' } },
+    ],
+    dibujo: v => { const r = banco(v); return { pieza: 'quim-electro-3d', datos: Object.assign({}, r, { rotulos: rotulosBanco(r), alt: altBanco(r) }), estado: {} }; },
+    lectura: v => {
+      const r = banco(v), an = r.anodo, ca = r.catodo;
+      if (r.tipo === 'pila') return [Ecel, ' = ', femV(r.fem), SEP, `${an.especie} `, gram(sgG(an.g)), SEP, `${ca.especie} `, gram(sgG(ca.g))];
+      const q = [Q_, ' = ', coul(r.Q), SEP];
+      if (r.caso === 'agua') return q.concat([`H₂ ${litros(ca.L)}`, SEP, `O₂ ${litros(an.L)}`]);
+      if (r.caso === 'nacl') return q.concat(['Na ', gram(sgG(ca.g)), SEP, `Cl₂ ${litros(an.L)}`]);
+      return q.concat([r.caso === 'cobreado' ? 'llave ' : 'cátodo ', gram(sgG(ca.g)), SEP, 'ánodo ', gram(sgG(an.g))]);
+    },
+    invitaciones: [
+      { texto: 'Busca la pila que más marca en el voltímetro.',
+        logrado: v => PILAS_3D.includes(v.caso) && PILAS_3D.every(c => banco(v).fem >= banco(Object.assign({}, v, { caso: c })).fem),
+        bien: 'Magnesio y cobre son los pares más alejados de la escala: 2,71 V.',
+        pista: 'Mira el rótulo violeta en las tres pilas.' },
+      { texto: 'Guarda la pila de Daniell y la de zinc y plata, con iguales I y t.',
+        logrado: (v, gs) => ['daniell', 'zn-ag'].includes(v.caso) && v.t > 0 && guardadoBanco(v, gs)
+          && gs.some(g => ['daniell', 'zn-ag'].includes(g.caso) && g.caso !== v.caso && g.i === v.i && g.t === v.t),
+        bien: 'La misma carga, y la plata gana más del triple: un electrón por átomo.',
+        pista: 'Pausa, guarda, cambia de pila sin tocar I ni t, y guarda otra vez.',
+        testigo: [Object.assign({}, T3, { t: 30 }), Object.assign({}, T3, { caso: 'zn-ag', t: 30 })] },
+      { texto: 'En la electrólisis del agua, pausa con 1 L de oxígeno o más.',
+        logrado: v => v.caso === 'agua' && banco(v).anodo.L >= 1,
+        bien: 'Y el tubo del hidrógeno tiene el doble: los gases salen 2 : 1.',
+        pista: 'Con 10 A, el oxígeno llega a 1 L antes de la media hora.',
+        testigo: [Object.assign({}, T3, { caso: 'agua', i: 10, t: 30 })] },
+      { texto: 'Cobrea la llave con 3 g de cobre o más en 20 minutos o menos.',
+        logrado: v => v.caso === 'cobreado' && v.t <= 20 && banco(v).catodo.g >= 3,
+        bien: 'Más corriente, más carga cada segundo: la misma masa sale antes.',
+        pista: 'Sube la corriente y pausa antes del minuto 20.',
+        testigo: [Object.assign({}, T3, { caso: 'cobreado', i: 9, t: 19 })] },
+      { texto: 'En la refinación, pausa cuando el cátodo haya ganado 10 g.',
+        logrado: v => v.caso === 'refinacion' && banco(v).catodo.g >= 10,
+        bien: 'El ánodo impuro perdió lo mismo; lo que no es cobre cayó como lodo.',
+        pista: 'Hace falta mucha carga: corriente alta y casi una hora.',
+        testigo: [Object.assign({}, T3, { caso: 'refinacion', i: 10, t: 55 })] },
+      { texto: 'En la sal fundida, pausa con 2 L de cloro o más.',
+        logrado: v => v.caso === 'nacl' && banco(v).anodo.L >= 2,
+        bien: 'Cada Cl₂ pide dos electrones y cada Na uno: el doble de moles de sodio.',
+        pista: 'Con 10 A, pasa la media hora.',
+        testigo: [Object.assign({}, T3, { caso: 'nacl', i: 10, t: 40 })] },
+    ],
+  };
   const LAB = [
+    mesaBanco,
     {
       id: 'escala-completa', titulo: 'Cualquier metal, cualquier ion', pieza: 'recta',
       consigna: 'Elige un metal y la disolución de un ion. La flecha va del metal al ion: busca qué pares reaccionan solos.',
@@ -1412,7 +1496,7 @@
       ],
     },
   ];
-  const LAB_IDEAS = { 'escala-completa': ['espontaneidad'], 'bano-libre': ['electrolisis-faraday'], 'mapa-libre': ['pourbaix'] };
+  const LAB_IDEAS = { 'banco-electroquimico': ['pila-galvanica', 'potencial-fem', 'celda-electrolitica', 'electrolisis-faraday'], 'escala-completa': ['espontaneidad'], 'bano-libre': ['electrolisis-faraday'], 'mapa-libre': ['pourbaix'] };
   const PROBAR = { C1, PB, PH0, pintar, conv, escala, mapaDatos, pilaDatos, LAB_PARES };
 
   // =====================================================================================================================
@@ -1423,7 +1507,8 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/plantillas/celda-galvanica/motor.js', '/plantillas/electroquimica-practica/motor.js', '/nucleo/kit/piezas/quim-celda.js', '/nucleo/kit/piezas/quim-electro.js', '/nucleo/kit/piezas/recta.js'],
+    requiere: ['/plantillas/celda-galvanica/motor.js', '/plantillas/electroquimica-practica/motor.js', '/nucleo/kit/piezas/quim-celda.js', '/nucleo/kit/piezas/quim-electro.js', '/nucleo/kit/piezas/recta.js',
+      '/nucleo/electro3d.js', '/nucleo/kit/piezas/quim-electro-3d.js'],
     letras: LETRAS_U,
     historia: HISTORIA,
     glosario: GLOSARIO,
