@@ -1906,13 +1906,16 @@
       "requiere": [
        "/plantillas/balance-reacciones/motor.js",
        "/plantillas/mol-composicion/motor.js",
+       "/plantillas/limitante-particulas/motor.js",
+       "/nucleo/quimica3d.js",
        "/nucleo/elementos.js",
        "/nucleo/kit/piezas/quim-particulas.js",
        "/nucleo/kit/piezas/quim-cadena.js",
        "/nucleo/kit/piezas/barra-porcentaje.js",
        "/nucleo/kit/piezas/quim-fichas.js",
        "/nucleo/kit/piezas/quim-reaccion.js",
-       "/nucleo/kit/piezas/quim-estequio.js"
+       "/nucleo/kit/piezas/quim-estequio.js",
+       "/nucleo/kit/piezas/quim-reactor-3d.js"
       ],
       "ideas": 6,
       "titulos": {

@@ -10,7 +10,8 @@
  *     clave(datos) → texto                 si cambia, se vuelve a la vista de partida (otra molécula, otro sólido)
  *     construir(T, grupo, datos, estado, h) → { tocables?: [Object3D], aria?: texto }
  *                                          arma la escena dentro de `grupo` (se limpia sola antes de cada cambio)
- *     tocar?(objeto) → texto               qué decir cuando el alumno toca un objeto sin arrastrar
+ *     tocar?(objeto, hit) → texto          qué decir cuando el alumno toca un objeto sin arrastrar (hit: el cruce del rayo;
+ *                                          con una InstancedMesh, hit.instanceId dice cuál de sus copias)
  *     forma?(datos, estado) → texto        con mover: mientras la forma no cambie, cada cambio de datos (un cuadro de
  *     mover?(T, grupo, datos, estado, h)   la animación) mueve lo que ya está armado en vez de rearmar la escena
  *                                          (devuelve false para pedir que se rearme). Toda pieza animada lo necesita:
@@ -246,7 +247,7 @@
       const hit = ray.intersectObjects(tocables, true)[0];
       if (!hit) return;
       let o = hit.object; while (o && !tocables.includes(o)) o = o.parent;
-      const dice = spec.tocar ? spec.tocar(o || hit.object) : '';
+      const dice = spec.tocar ? spec.tocar(o || hit.object, hit) : '';   // hit.instanceId: qué copia de una InstancedMesh
       if (dice) nota.textContent = dice;
       if (op && op.alTocar) op.alTocar(o || hit.object);
     };
