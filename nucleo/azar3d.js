@@ -5,7 +5,7 @@
  * su animación. La pieza nucleo/kit/piezas/ari-mesa-azar-3d.js solo dibuja lo que este módulo devuelve: el dado cae con
  * la cara que el motor ya decidió, no al revés. Sin DOM ni three.js; en el navegador, window.Azar3D.
  *
- *   CASOS[id] → { id, nombre, evento, tipo: 'moneda' | 'dado' | 'urna', cuantos, reposicion? }
+ *   CASOS[id] → { id, nombre, evento, corto (el evento en dos o tres palabras, para el rótulo de la cuadrícula), tipo: 'moneda' | 'dado' | 'urna', cuantos, reposicion? }
  *   espacio(id) → [resultado]                     todos los resultados igual de probables (listas)
  *   cumple(id, resultado) → bool                  si el resultado está en el evento del caso
  *   probabilidad(id) → { num, den, valor, texto, favorables, total }   favorables / total, reducida
@@ -52,12 +52,12 @@
   // segunda; sin reposición, queda fuera.
   const BLANCAS = 3, BOLILLAS = 5;
   const CASOS = {
-    moneda: { id: 'moneda', nombre: 'Una moneda', evento: 'sale cara', tipo: 'moneda', cuantos: 1 },
-    dado: { id: 'dado', nombre: 'Un dado', evento: 'sale 6', tipo: 'dado', cuantos: 1 },
-    monedas: { id: 'monedas', nombre: 'Dos monedas', evento: 'una cara y un sello', tipo: 'moneda', cuantos: 2 },
-    dados: { id: 'dados', nombre: 'Dos dados', evento: 'suman 7', tipo: 'dado', cuantos: 2 },
-    urnaCon: { id: 'urnaCon', nombre: 'Urna con reposición', evento: 'las dos blancas', tipo: 'urna', cuantos: 2, reposicion: true },
-    urnaSin: { id: 'urnaSin', nombre: 'Urna sin reposición', evento: 'las dos blancas', tipo: 'urna', cuantos: 2, reposicion: false },
+    moneda: { id: 'moneda', nombre: 'Una moneda', evento: 'sale cara', corto: 'sale cara', tipo: 'moneda', cuantos: 1 },
+    dado: { id: 'dado', nombre: 'Un dado', evento: 'sale 6', corto: 'sale 6', tipo: 'dado', cuantos: 1 },
+    monedas: { id: 'monedas', nombre: 'Dos monedas', evento: 'una cara y un sello', corto: 'cara y sello', tipo: 'moneda', cuantos: 2 },
+    dados: { id: 'dados', nombre: 'Dos dados', evento: 'suman 7', corto: 'suman 7', tipo: 'dado', cuantos: 2 },
+    urnaCon: { id: 'urnaCon', nombre: 'Urna con reposición', evento: 'las dos blancas', corto: 'dos blancas', tipo: 'urna', cuantos: 2, reposicion: true },
+    urnaSin: { id: 'urnaSin', nombre: 'Urna sin reposición', evento: 'las dos blancas', corto: 'dos blancas', tipo: 'urna', cuantos: 2, reposicion: false },
   };
   const ORDEN = Object.keys(CASOS);
   const caso = id => { const c = CASOS[id]; if (!c) throw new Error(`azar3d: caso desconocido «${id}»`); return c; };
@@ -306,7 +306,7 @@
     const fr = frecuencia(v), P = probabilidad(c.id), i = m.tanda * de;           // el tiro que se ve: el último de la tanda
     const r = i ? serie(c.id, sem, i).resultados[i - 1] : null;
     const cayo = !!r && m.fase >= ATERRIZA;
-    const d = { caso: c.id, nombre: c.nombre, evento: c.evento, tipo: c.tipo, cuantos: c.cuantos, reposicion: !!c.reposicion,
+    const d = { caso: c.id, nombre: c.nombre, evento: c.evento, corto: c.corto, tipo: c.tipo, cuantos: c.cuantos, reposicion: !!c.reposicion,
       fase: m.fase, tiro: i, de, nMax, N: fr.N, favor: fr.favor, f: fr.f, P: { num: P.num, den: P.den, valor: P.valor, texto: P.texto, favorables: P.favorables, total: P.total },
       resultado: r ? { valores: r, texto: textoResultado(c.id, r), cumple: cumple(c.id, r), visible: cayo } : null,
       objetos: [], bolillas: [], fichas: [], medidas: MEDIDAS, cuadricula: cuadricula(c.id),

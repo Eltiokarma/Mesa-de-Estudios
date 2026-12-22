@@ -46,7 +46,7 @@
   const BAJA = -1.25;                 // todo baja para que la mesa y la pizarra giren alrededor de su centro
 
   function alt(d) {
-    const que = d.N ? `${d.N} lanzamientos, ${d.favor} con «${d.evento}»: f = ${f2(d.f)}; ${textoP(d.P)} (${f2(d.P.valor)}).`
+    const que = d.N ? `${d.N} ${d.N === 1 ? 'lanzamiento' : 'lanzamientos'}, ${d.favor} con «${d.evento}»: f = ${f2(d.f)}; ${textoP(d.P)} (${f2(d.P.valor)}).`
       : `Todavía sin lanzar; ${textoP(d.P)}.`;
     const sale = d.resultado && d.resultado.visible ? ` Último: ${d.resultado.texto}${d.resultado.cumple ? ', a favor' : ''}.` : '';
     return `Mesa de juego, ${d.nombre.toLowerCase()}. ${que}${sale}`;
@@ -251,7 +251,8 @@
     const marcoCasilla = new T.Mesh(new T.PlaneGeometry(lado * 1.04, lado * 1.04), new T.MeshBasicMaterial({ color: new T.Color(osc ? '#fff6e8' : '#2d2340') }));
     marcoCasilla.visible = false; raiz.add(marcoCasilla);
     Object.assign(ud, { marcoCasilla, enCasilla });
-    h.etiqueta(V((CUA.x0 + CUA.x1) / 2, cy1 + 0.26, PIZ.z + 0.06), `${d.P.favorables} de ${d.P.total} casos`, { color: 'c-d' });
+    // El evento va escrito (sin él, «a favor» no dice de qué) y encima del borde de la pizarra: dentro tapaba el rótulo de P.
+    h.etiqueta(V((CUA.x0 + CUA.x1) / 2, Math.max(cy1 + 0.26, PIZ.y1 + 0.24), PIZ.z + 0.06), `${d.corto || d.evento}: ${d.P.favorables} de ${d.P.total}`, { color: 'c-d' });
     ud.etqF = h.etiqueta(V(...enPizarra(0, 0)), ' ', { color: 'c-i' });
     h.etiqueta(V(...enPizarra(0, 1)).add(V(-0.2, 0, 0)), tp === 1 ? '1' : '0,5');
     h.etiqueta(V(...enPizarra(0, 0)).add(V(-0.2, 0, 0)), '0');
@@ -320,7 +321,10 @@
     if (ult && !arribaF && ult[1] - dy < PIZ.y0 + 0.08) arribaF = true;
     if (ult && arribaF && ult[1] + dy > PIZ.y1 - 0.05) arribaF = false;
     const pyP = enPizarra(0, d.P.valor, tp)[1], pegados = ult && Math.abs(ult[1] - pyP) < 0.3 * alto;
-    if (ult) h.moverEtiqueta(ud.etqF, new T.Vector3(Math.max(PIZ.x0 + 0.6, Math.min(ult[0], PIZ.x1 - 0.35)), ult[1] + (arribaF ? dy : -dy), ult[2]).add(new T.Vector3(0, BAJA, 0)), `f = ${f2(d.f)}`);
+    // Pegados: los dos rótulos se cuentan desde el que queda más lejos del otro (la punta o la línea), no cada uno desde
+    // lo suyo; si no, con f debajo de P y sin sitio abajo, f subía justo encima del rótulo de P.
+    const yF = !ult ? 0 : pegados ? (arribaF ? Math.max(ult[1], pyP) + dy : Math.min(ult[1], pyP) - dy) : ult[1] + (arribaF ? dy : -dy);
+    if (ult) h.moverEtiqueta(ud.etqF, new T.Vector3(Math.max(PIZ.x0 + 0.6, Math.min(ult[0], PIZ.x1 - 0.35)), yF, ult[2]).add(new T.Vector3(0, BAJA, 0)), `f = ${f2(d.f)}`);
     const pP = enPizarra(0.62, d.P.valor, tp);
     h.moverEtiqueta(ud.etqP, new T.Vector3(pP[0], pP[1] + ((pegados ? !arribaF : pP[1] + dy < PIZ.y1) ? dy : -dy), pP[2]).add(new T.Vector3(0, BAJA, 0)));
     return true;

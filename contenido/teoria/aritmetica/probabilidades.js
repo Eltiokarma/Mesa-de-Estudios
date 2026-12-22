@@ -566,7 +566,7 @@
     lectura: v => {
       const x = frMesa(v), q = Az.probabilidad(v.caso), p = `${q.favorables}/${q.total}`;   // los casos de la cuadrícula
       if (!x.N) return ['Sin lanzar todavía: ', { v: 'c-f', t: `P = ${p}` }];
-      return [{ v: 'c-o', t: String(x.N) }, ' lanzamientos, ', { v: 'c-d', t: String(x.favor) }, ' a favor: ',
+      return [{ v: 'c-o', t: String(x.N) }, x.N === 1 ? ' lanzamiento, ' : ' lanzamientos, ', { v: 'c-d', t: String(x.favor) }, ' a favor: ',
         { v: 'c-i', t: `f = ${f(x.f)}` }, '; ', { v: 'c-f', t: `P = ${p}` }];
     },
     invitaciones: [
