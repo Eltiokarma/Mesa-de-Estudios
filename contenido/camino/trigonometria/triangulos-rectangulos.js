@@ -35,7 +35,7 @@
         pasos: [
           { pregunta: '¿Qué trazas primero?', opciones: [
             { texto: 'La altura desde A', bien: true, dibuja: [{ seg: ['A', 'H'] }, { recto: ['A', 'H', 'C'] }] },
-            { texto: 'La altura desde C', dibuja: [{ seg: ['C', 'K'] }, { recto: ['C', 'K', 'B'] }, ...(fuera ? [{ seg: ['A', 'K'], punteado: true }] : [])], porque: `Parte el ángulo de ${c}° en dos que no conoces. Conviene una altura que deje enteros los dos ángulos.` },
+            { texto: 'La altura desde C', dibuja: [{ seg: ['C', 'K'] }, { recto: ['C', 'K', 'B'] }, ...(fuera ? [{ seg: ['A', 'K'], punteado: true }] : [])], porque: `Cae fuera del triángulo, y afuera queda un ángulo de ${b + c}°, que no es notable.` },
             { texto: 'La mediana desde A', dibuja: [{ seg: ['A', 'M'] }], porque: 'La mediana parte el lado BC por la mitad, pero no forma ángulos rectos.' }],
           queda: { dibuja: [{ seg: ['A', 'H'] }, { recto: ['A', 'H', 'C'] }] } },
           { pregunta: '¿Por qué triángulo empiezas?', opciones: [
@@ -77,7 +77,8 @@
           { pregunta: '¿Cuánto mide el ángulo ACH?', opciones: [
             { texto: `${s}°, lo que falta para 180°`, bien: true },
             { texto: `${g}°, igual que el ángulo ACB`, porque: 'ACB y ACH están uno al lado del otro sobre una recta: juntos suman 180°.' },
-            { texto: `${g - 90}°, lo que pasa de 90°`, porque: `Ese es el ángulo CAH, el otro agudo del triángulo. El de C completa los 180° de la recta.` }],
+            g === 135 ? { texto: '90°, porque AH es una altura', porque: 'El ángulo recto está en H, donde cae la altura. El de C completa los 180° de la recta.' }
+              : { texto: `${g - 90}°, lo que pasa de 90°`, porque: `Ese es el ángulo CAH, el otro agudo del triángulo. El de C completa los 180° de la recta.` }],
           queda: { dibuja: [{ poli: ['A', 'C', 'H'] }, { ang: ['A', 'C', 'H'], t: gr(s) }, { seg: ['A', 'H'], largo: ah + '' }, { seg: ['C', 'H'], largo: String(ch), punteado: true }] } },
           { pregunta: '¿Qué triángulo tiene a x de hipotenusa?', opciones: [
             { texto: 'ABH, el triángulo grande', bien: true, dibuja: [{ poli: ['A', 'B', 'H'] }] },
@@ -107,7 +108,7 @@
           queda: { dibuja: [{ seg: ['B', 'M'] }] } },
           { pregunta: '¿Qué triángulo es ABM?', opciones: [
             { texto: 'Isósceles: BM mide lo mismo que AM', bien: true },
-            { texto: 'Equilátero: sus tres lados miden igual', porque: 'Tendría ángulos de 60°, y el de A mide 15°.' },
+            { texto: 'Equilátero: sus tres lados miden igual', porque: da75 ? 'Tendría ángulos de 60°, y el de A mide 15°: lo que le falta a 75° para llegar a 90°.' : 'Tendría ángulos de 60°, y el de A mide 15°.' },
             { texto: 'Rectángulo, con el ángulo recto en M', porque: 'La mediana cae en la mitad de AC, no en ángulo recto. La que cae así es la altura BH.' }],
           queda: { dibuja: [{ seg: ['A', 'M'], raya: 1 }, { seg: ['B', 'M'], raya: 1 }, { seg: ['M', 'C'], raya: 1 }, ...(da75 ? [{ ang: ['B', 'A', 'C'], t: '15°' }] : [])] } },
           { pregunta: '¿Cuánto mide el ángulo BMH?', opciones: [
@@ -241,7 +242,7 @@
           { pregunta: '¿Qué mide el cateto PT?', opciones: [
             { texto: sube ? 'Lo que el poste sube sobre la ventana' : 'Lo que al poste le falta para llegar a la ventana', bien: true },
             { texto: 'La altura completa que tiene el poste, desde el suelo', porque: `El poste empieza en B, en el suelo. PT ${sube ? 'empieza a la altura de la ventana' : 'va de su punta a la altura de la ventana'}.` },
-            { texto: 'La distancia horizontal de la ventana al poste', porque: `Esa distancia es OP: ${dx} m. PT es vertical.` }],
+            { texto: 'La distancia horizontal de la ventana al poste', porque: `Esa distancia es OP, que mide ${dx}. PT es vertical.` }],
           queda: { dibuja: [{ seg: ['P', 'T'] }] } }],
         cierre: { texto: sube ? 'Al cateto se le suma la altura de la ventana.' : 'A la altura de la ventana se le resta el cateto.', ec: [`PT = ${dx} · tan ${g}° = ${dy}  ⇒  `, X, sube ? ` = ${m} + ${dy} = ${x}` : ` = ${m} − ${dy} = ${x}`] },
         comprobar: () => Math.abs(G.angulo(p.P, p.O, p.T) - g) < 0.5 && igual(G.dist(p.B, p.T), x) && x > 0 };
