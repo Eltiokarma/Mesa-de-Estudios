@@ -75,3 +75,13 @@ test('un control que solo importa en un valor exacto de otro también actúa', (
   };
   assert.deepStrictEqual(T.actuan(borde), { x: true, rel: true });
 });
+
+test('un control que solo decide la misión o un reto también actúa', () => {
+  const m = {
+    controles: [{ id: 'a', etiqueta: 'A', min: 0, max: 4, paso: 1, inicio: 0 }, { id: 'b', etiqueta: 'B', min: 0, max: 4, paso: 1, inicio: 0 }],
+    dibujo: v => ({ datos: { a: v.a } }), lectura: v => [`a = ${v.a}`],
+  };
+  assert.deepStrictEqual(T.actuan(m), { a: true, b: false });
+  assert.deepStrictEqual(T.actuan(Object.assign({}, m, { mision: { texto: 'Pon b en 3', logrado: v => v.b === 3 } })), { a: true, b: true });
+  assert.deepStrictEqual(T.actuan(Object.assign({}, m, { invitaciones: [{ texto: 'Pon b en 4', logrado: v => v.b === 4 }] })), { a: true, b: true });
+});

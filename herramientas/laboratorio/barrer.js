@@ -6,28 +6,29 @@
  * que no actúan.
  *
  *   python3 -m http.server 4174 &            (desde la raíz del repo)
- *   node herramientas/laboratorio/barrer.js [--pantallas pc-1366,cel-360] [--unidades fisica.estatica,…] [--hilos 4] [--salida archivo.json]
+ *   node herramientas/laboratorio/barrer.js [--que laboratorio|juega|mira] [--pantallas pc-1366,cel-360] [--unidades fisica.estatica,…] [--hilos 4] [--salida archivo.json]
  */
 const { chromium } = require('playwright');
 const fs = require('fs');
 const L = require('./lib.js');
 
 const arg = n => { const k = process.argv.indexOf(`--${n}`); return k > 0 ? process.argv[k + 1] : null; };
-const pantallas = (arg('pantallas') || 'pc-1366,pc-1333,pc-1920,tableta,cel-360,cel-390').split(',');
+const pantallas = (arg('pantallas') || 'pc-1366,pc-1333,pc-1920,tableta-echada,tableta,cel-390,cel-360').split(',');
 const filtro = arg('unidades') ? arg('unidades').split(',') : null;
 const HILOS = +(arg('hilos') || 4);
 const salida = arg('salida');
+const QUE = arg('que') || 'laboratorio';      // laboratorio | juega | mira
 
 // Corre dentro de la página: mide la mesa abierta.
-const medir = () => new Promise(fin => {
-  const lab = document.querySelector('.te-labo');
+const medir = (raizSel = '.te-labo') => new Promise(fin => {
+  const lab = document.querySelector(raizSel);
   const q = s => lab.querySelector(s);
   const nav = document.querySelector('#nav'), rn = nav && nav.getBoundingClientRect();
   const limite = rn && rn.width < innerWidth * 0.9 && rn.top > innerHeight / 2 ? rn.top : (rn && rn.top > innerHeight / 2 ? rn.top : innerHeight);
   const visible = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
   const dentro = el => { const r = el.getBoundingClientRect(); return r.top >= -1 && r.bottom <= limite + 1 && r.left >= -1 && r.right <= innerWidth + 1; };
-  const destapado = el => { const r = el.getBoundingClientRect();
-    return [[r.left + r.width / 2, r.top + 4], [r.left + r.width / 2, r.bottom - 4]].every(([x, y]) => { const t = document.elementFromPoint(x, y); return !!t && (el.contains(t) || t.contains(el)); }); };
+  const destapado = (el, caja) => { const r = el.getBoundingClientRect();
+    return [[r.left + r.width / 2, r.top + 4], [r.left + r.width / 2, r.bottom - 4]].every(([x, y]) => { const t = document.elementFromPoint(x, y); return !!t && (el.contains(t) || t.contains(el) || (!!caja && caja.contains(t))); }); };
   const fig = q('.te-fig'), lec = q('.te-lectura');
   const dibujo = fig.querySelector('svg, canvas') || fig;
   // Lo que se toca: cada deslizador con sus − y + (la fila entera) y cada botón de un grupo de opciones.
@@ -51,7 +52,7 @@ const medir = () => new Promise(fin => {
     const mirar = () => {
       const f = [];
       if (!dentro(dibujo)) f.push('dibujo fuera');
-      else if (!destapado(dibujo)) f.push('dibujo tapado');
+      else if (!destapado(dibujo, fig)) f.push('dibujo tapado');   // un rótulo de la escena 3D encima del lienzo es parte del dibujo
       if (lec.textContent.trim()) { if (!dentro(lec)) f.push('lectura fuera'); else if (!destapado(lec)) f.push('lectura tapada'); }
       if (!dentro(c)) f.push('control fuera'); else if (!destapado(c)) f.push('control tapado');
       return f;
@@ -70,6 +71,56 @@ const medir = () => new Promise(fin => {
   };
   requestAnimationFrame(() => paso(0));
 });
+
+// «Mira»: en cada paso, el dibujo entero, el texto del paso y el botón que avanza se ven juntos.
+const medirMira = () => new Promise(fin => {
+  const idea = document.querySelector('.te-idea'), fig = idea.querySelector('.te-fig'), sig = idea.querySelector('.te-sig');
+  const dibujo = () => fig.querySelector('svg, canvas') || fig, pie = () => idea.querySelector('.te-paso');
+  const dentro = el => { const r = el.getBoundingClientRect(); return r.top >= -1 && r.bottom <= innerHeight + 1 && r.left >= -1 && r.right <= innerWidth + 1; };
+  const destapado = el => { const r = el.getBoundingClientRect();
+    return [[r.left + r.width / 2, r.top + 4], [r.left + r.width / 2, r.bottom - 4]].every(([x, y]) => { const t = document.elementFromPoint(x, y); return !!t && (el.contains(t) || t.contains(el)); }); };
+  const mirar = () => { const f = [], d = dibujo(), p = pie();
+    if (!dentro(d)) f.push('dibujo fuera'); else if (!destapado(d)) f.push('dibujo tapado');
+    if (p && p.textContent.trim()) { if (!dentro(p)) f.push('paso fuera'); else if (!destapado(p)) f.push('paso tapado'); }
+    if (!dentro(sig)) f.push('botón fuera'); else if (!destapado(sig)) f.push('botón tapado');
+    return f; };
+  const vis = b => b.getBoundingClientRect().width > 0;
+  const r = { pasos: 0, figAlto: Math.round(dibujo().getBoundingClientRect().height), vivo: !!fig.querySelector('canvas'), fallas: [], controles: 0,
+    botones: [...idea.querySelectorAll('button')].filter(vis).length, principales: [...idea.querySelectorAll('.btn.morado')].filter(vis).length };
+  scrollTo(0, window.__labEntrada || 0);
+  const espera = fn => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(fn, 40)));
+  espera(() => {
+    const f0 = mirar(); r.primera = !f0.length; r.primeraFig = !f0.some(x => x.startsWith('dibujo'));
+    if (f0.length) r.fallas.push({ control: 'paso 1 (al entrar)', que: f0 });
+    const paso = () => {
+      if (!/^Paso /.test(sig.textContent) || r.pasos > 12) return fin(r);
+      r.pasos++; const n = sig.textContent; sig.click();
+      espera(() => { const f = mirar(); if (f.length) r.fallas.push({ control: n.trim(), que: f }); paso(); });
+    };
+    paso();
+  });
+});
+
+async function trabajadorIdeas(nav, pantalla, cola, res, que) {
+  let pg = await L.pagina(nav, pantalla);
+  for (let u; (u = cola.shift());) {
+    try {
+      const ideas = await L.abrirIdeas(pg, u.id, que);
+      for (const i of ideas) {
+        await L.irIdea(pg, u.id, i, que);
+        await pg.waitForTimeout(100);
+        if (await pg.$('.te-idea .te-fig canvas')) await pg.waitForTimeout(250);
+        const r = await Promise.race([que === 'mira' ? pg.evaluate(medirMira) : pg.evaluate(medir, '.te-idea'), new Promise((_, no) => setTimeout(() => no(new Error(`la idea ${i} no respondió en 20 s`)), 20000))]);
+        res.push(Object.assign({ unidad: u.id, mesa: i, pantalla }, r));
+      }
+    } catch (e) {
+      res.push({ unidad: u.id, pantalla, error: String(e).slice(0, 200) });
+      const errs = pg.errores; await pg.context().close().catch(() => {}); pg = await L.pagina(nav, pantalla); pg.errores.push(...errs);
+    }
+    if (pg.errores.length) { res.push({ unidad: u.id, pantalla, error: 'JS: ' + pg.errores.join(' | ').slice(0, 300) }); pg.errores.length = 0; }
+  }
+  await pg.context().close();
+}
 
 async function trabajador(nav, pantalla, cola, res) {
   let pg = await L.pagina(nav, pantalla);
@@ -100,10 +151,10 @@ async function trabajador(nav, pantalla, cola, res) {
   const res = [];
   for (const p of pantallas) {
     const cola = us.slice();
-    await Promise.all(Array.from({ length: HILOS }, () => trabajador(nav, p, cola, res)));
+    await Promise.all(Array.from({ length: HILOS }, () => (QUE === 'laboratorio' ? trabajador(nav, p, cola, res) : trabajadorIdeas(nav, p, cola, res, QUE))));
     const de = res.filter(x => x.pantalla === p && !x.error);
     const ok = de.filter(x => !x.fallas.length).length;
-    console.log(`${p}: ${ok} de ${de.length} mesas pasan el punto 1 · primera pantalla lista: ${de.filter(x => x.primera).length} · errores: ${res.filter(x => x.pantalla === p && x.error).length}`);
+    console.log(`${p}: ${ok} de ${de.length} ${QUE === 'laboratorio' ? 'mesas' : `ideas (${QUE})`} pasan · primera pantalla lista: ${de.filter(x => x.primera).length} · errores: ${res.filter(x => x.pantalla === p && x.error).length}`);
   }
   await nav.close();
   if (salida) fs.writeFileSync(salida, JSON.stringify(res));

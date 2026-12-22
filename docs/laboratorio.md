@@ -41,13 +41,13 @@ Punto 1 del encargo, mesas que pasan de 833:
 | Celular 390×844 | 89 | 833 | 825 |
 | Celular 360×780 | 36 | 833 | 796 |
 
-«Antes» es el árbol `b7d2705` medido con el mismo barrido. «Primera pantalla lista» = al entrar se ve el dibujo entero y el primer control completo.
+«Antes» es el árbol `b7d2705` medido con el mismo barrido. Segunda etapa (834 mesas, tras los cambios de contenido y con los huecos más apretados en una columna): pasan 834 de 834 en las siete pantallas; primera pantalla lista, 834 en computadora y tabletas, 827 en 390×844 y 802 en 360×780. «Primera pantalla lista» = al entrar se ve el dibujo entero y el primer control completo.
 
 Otros números (1366×768): botones por mesa, antes 9 a 43 (mediana 19); ahora 8 a 37 (mediana 15). Un solo botón principal en las 833. Mesas con algún control apagado en su caso inicial: 11; en algún caso, 19 (lista abajo).
 
 Arrastre con dedo real (protocolo de Chrome) en 360, 390 y tableta, y con ratón en 1366: la manija sigue al dedo, la lectura cambia y la página no se desplaza. Regresión de lo que comparte estilos: «Lee» y «Juega» de cuatro unidades, la lista de ideas, Ejemplos y Glosario, comparados píxel a píxel contra el árbol anterior en 1366 y 360: iguales, salvo 2 px en «Juega» con arrastre (ver «De paso»).
 
-Pruebas: `npm test` entero, 16 931 pasan y 2 fallan. Las dos fallas son de `contenido/teoria/animacion-quimica-a.test.js` (mol-y-composicion y reacciones-y-balance: «la lectura no se mueve con la animación») y ya fallaban igual en el árbol `b7d2705`, antes de este trabajo; son de contenido y no se tocaron.
+Pruebas de la segunda etapa: la suite entera en tres trozos paralelos sobre el commit `8658fe9`, 16 947 pasan y 0 fallan (después solo cambiaron documentos y la herramienta de barrido). Primera etapa: `npm test` entero, 16 931 pasan y 2 fallan. Las dos fallas son de `contenido/teoria/animacion-quimica-a.test.js` (mol-y-composicion y reacciones-y-balance: «la lectura no se mueve con la animación») y ya fallaban igual en el árbol `b7d2705`, antes de este trabajo; son de contenido y no se tocaron.
 
 ## Mesas con controles que no actúan en algún caso
 
@@ -73,35 +73,48 @@ Pruebas: `npm test` entero, 16 931 pasan y 2 fallan. Las dos fallas son de `cont
 - `razonamiento-matematico.traslados-y-puntos-cardinales` · `ruta-en-la-maqueta`: e (3 de 12 casos), n (3 de 12 casos), k (3 de 12 casos)
 - `trigonometria.coordenadas-polares-y-complejos` · `polares-3d`: m (6 de 9 casos), n (6 de 9 casos), r (3 de 9 casos)
 
-Todas quedan resueltas por la pantalla, sin declarar nada en `contenido/`. Dos avisos para la auditoría de contenido («Laboratorio · auditoría de contenido y 2D o 3D»):
+Todas quedan resueltas por la pantalla, sin declarar nada en `contenido/`. Revisión (segunda etapa): `node herramientas/laboratorio/inactivos.js --verificar` recorre la grilla de cada mesa con las opciones del caso fijas y busca un punto donde el control apagado sí cambie algo: no encontró ninguno. Además, la misión y los retos cuentan: un control que solo decide si se cumplen, actúa. Dos avisos para la auditoría de contenido («Laboratorio · auditoría de contenido y 2D o 3D»):
 
 - En `fisica.dinamica` · `ascensor-libre`, el control animado `t` no cambia nunca el dibujo ni la lectura: la mesa tiene «Seguir» y «Velocidad» para una animación que no mueve nada. Ahora sale apagado.
-- La prueba es un muestreo. Si un control solo importa cuando otros dos están a la vez lejos de su inicio, podría salir apagado por error; en ese caso se declara `actua` en el control. No encontré ninguno, pero no revisé las 19 mesas a mano.
+- La prueba es un muestreo. Si un control solo importa cuando otros dos están a la vez lejos de su inicio, podría salir apagado por error; en ese caso se declara `actua` en el control. La verificación sobre la grilla no encontró ninguno (en grillas de más de 3000 puntos recorre una muestra pareja).
 
 ## De paso
 
 - El aviso «Arrastra los círculos de la figura…» (`p.te-pista`) heredaba por error el fondo verde y el borde del botón «Pista» del reto (misma clase). Corregido también en «Juega» (por eso los 2 px).
 - `herramientas/revisar-teoria.js` elegía la mesa con el selector viejo; ahora abre «Cambiar».
 
+## «Juega» y «Mira» de cada idea (segunda etapa, 22 dic)
+
+Los dos momentos usan el mismo banco (`banco()` en `app/teoria.js`, compartido con el laboratorio; clase `te-banco`). El orden de los momentos y la regla 3 (jugar, predecir, ver) no cambiaron.
+
+- Al entrar a «Juega» o «Mira», la caja de la figura queda fija (arriba en una columna; en su columna derecha desde 900 px) y la lectura se muda adentro de ella; al salir vuelve a su sitio. Los otros momentos no cambian: comparados píxel a píxel en cuatro unidades, la única diferencia es el orden al azar de las alternativas.
+- La tarjeta sube al borde de la pantalla al entrar. En «Mira», si el texto del primer paso no entra sobre la barra «Atrás / Siguiente», sube un poco más; y si el texto de un paso es más alto que el hueco bajo el dibujo, el dibujo cede (`caber()`), con los mismos pisos del laboratorio.
+- «Juega» recibe lo mismo que el laboratorio: controles que no actúan apagados, color de la variable en el control, resaltado en el dibujo y en la lectura, manijas que laten. En una columna la leyenda de símbolos baja después de los controles.
+- Un solo botón principal: el de avanzar.
+
+Barrido (`node herramientas/laboratorio/barrer.js --que juega|mira`), ideas que pasan de 847. «Juega»: dibujo, lectura y cada control juntos. «Mira»: en cada paso, dibujo, texto del paso y botón de avanzar juntos.
+
+| Pantalla | «Juega» antes | «Juega» ahora | «Mira» antes | «Mira» ahora |
+| --- | --- | --- | --- | --- |
+| Computadora 1366×768 | 803 | 847 | 705 | 847 |
+| Computadora 1333×790 | 815 | 847 | 756 | 847 |
+| Computadora 1920×1080 | 847 | 847 | 842 | 847 |
+| Tableta echada 1180×820 | 819 | 847 | 811 | 847 |
+| Tableta 820×1180 | 740 | 847 | 604 | 847 |
+| Celular 390×844 | 195 | 847 | 0 | 847 |
+| Celular 360×780 | 71 | 847 | 0 | 846 |
+
+En el celular, «Juega» empieza con la consigna y la misión (hay que leerlas antes de tocar nada), así que el primer control casi nunca entra en la primera pantalla; el dibujo queda fijo apenas se baja. La única que no pasa es «Mira» de `trigonometria.arcos-multiples` · `tangente-doble` en 360×780: el texto de su último paso mide 371 px, más que el hueco bajo el dibujo, y hay que bajar un poco para terminar de leerlo. En «Mira», «antes» da 0 en los celulares porque el texto del primer paso nunca entraba en la primera pantalla.
+
 ## Lo que no quedó resuelto
 
-- **Primera pantalla en celular de 360 px:** 37 mesas no muestran el primer control completo al entrar (consigna larga o dibujo alto); el dibujo sí se ve entero. En 390 px, 8.
+- **Primera pantalla del laboratorio en celular de 360 px:** eran 37 mesas sin el primer control completo al entrar; con los huecos más apretados quedan 32 (consigna larga o dibujo alto; el dibujo ya cedió lo que puede). En 390 px, 7.
 - **Un control que deja de actuar se pliega** y lo que está debajo sube. Pasa solo al cambiar de caso, que es una acción del alumno; no se midió si confunde.
 - **Opciones sueltas** que no aplican dentro de un control que sí actúa: la prueba mira el control entero, no cada opción.
 - **El resaltado por color en el dibujo** no alcanza a las piezas que pintan con clases o estilos en vez de atributos `stroke`/`fill`, ni a las escenas 3D.
 - **Casos guardados y mascota** quedan debajo del banco: en computadora, «Guardar» avisa en el panel, pero la miniatura del caso aparece abajo y hay que bajar para verla.
 - **No se probó** con personas, en un teléfono físico, en Safari ni Firefox (solo Chromium), con lector de pantalla, ni con el teclado en pantalla abierto. El 3D se vio con SwiftShader (sin GPU).
-- «Juega» y «Mira» de cada idea tienen la misma falla que tenía el laboratorio (ver abajo). No se tocaron.
 
-## Fallas vistas en las otras pestañas (para la etapa siguiente)
+## Las otras pestañas
 
-Sin arreglar; capturas en la página de entrega.
-
-1. **«Juega» de cada idea, computadora:** el dibujo va en la columna derecha sin fijar; al usar el último control de «Rozamiento» (Estática) quedó de −35 a 253 px, cortado arriba. Es la misma falla del laboratorio.
-2. **«Juega», celular:** el dibujo fijo tapa la lectura (lectura de 142 a 194 px, debajo del dibujo de 6 a 229 px).
-3. **Cabecera del tema en celular:** «Estática: equilibrio y torque» ocupa tres renglones y unos 110 px en todas las pestañas.
-4. **Ideas, computadora:** la tarjeta se queda en 860 px de ancho aunque sobre pantalla, y el dibujo sale chico al lado del texto; en celular, la píldora «Sigue aquí» parte el título en tres renglones.
-5. **Ejemplos:** con las ideas sin predecir, la pestaña abre casi vacía, con seis fichas «tras predecir» y un botón que manda a otro lado.
-6. **Ejercicios, computadora:** la tarjeta «Práctica» ocupa media pantalla y deja la otra mitad vacía; «Más mesas del tema» usa «mesas» para los módulos de ejercicios, la misma palabra del laboratorio.
-7. **«Predice», computadora:** en el dibujo del ropero, «P = 500 N» pisa «el piso frena: ?» (es de contenido; va para la otra auditoría).
-8. El aviso «Las palabras con puntos debajo se tocan» reaparece en cada momento hasta cerrarlo y empuja el contenido.
+La auditoría de Ideas, Ejemplos, Glosario y los ejercicios, con lo que se arregló y las propuestas para Gerson, está en `docs/pantallas.md`.

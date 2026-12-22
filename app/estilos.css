@@ -184,6 +184,17 @@ kbd{font:600 12px/1 var(--font);border:1.5px solid var(--line);border-bottom-wid
 details summary{cursor:pointer;font-weight:700;color:var(--brand)}
 details[open] summary{margin-bottom:8px}
 @media (min-width:900px){ .lista.papel{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start} }
+/* Lápiz y papel (22 dic 2026): el problema, sus datos y sus alternativas van en bloques; «Ver respuesta» mide 44 px. */
+.papel-enun{margin:8px 0 10px}
+.lista.papel .te-datos{margin:0 0 10px}
+.papel-alts{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px 10px}
+.papel-alts li{display:flex;align-items:baseline;gap:8px;min-width:0}
+.papel-alts b{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px}
+.papel-alts span{overflow-wrap:anywhere}
+.lista.papel details>summary{min-height:44px;display:flex;align-items:center;gap:8px}
+.lista.papel details>summary::before{content:'▸'}.lista.papel details[open]>summary::before{content:'▾'}
+.lista.papel details>summary::-webkit-details-marker{display:none}
+@media print{ .lista.papel details>summary{min-height:0} }
 .papel-texto{margin:0 0 14px;padding:12px 14px;border-left:4px solid var(--line);font-size:16px;line-height:1.55}
 .papel-texto h3{margin:0 0 8px;font-size:17px}
 .papel-texto p{margin:0 0 10px}
@@ -1383,29 +1394,29 @@ button.lab-elige{cursor:pointer}
 /* Orden del panel: primero lo que se toca (aviso de arrastre y controles); después la leyenda de símbolos, el reto y guardar. */
 .te-labo .te-zona>.te-pista{order:1}.te-labo .te-zona>.te-controles{order:2}.te-labo .te-zona>.te-leyenda{order:3;margin:0}
 .te-labo .te-zona>.te-invita{order:4}.te-labo .te-zona>.te-labo-acc{order:5}.te-labo .te-zona>.te-guardado{order:6}
-.te-labo .te-control,.te-labo .te-control :is(button,input){scroll-margin-top:calc(var(--lab-vista,0px) + 12px);scroll-margin-bottom:104px}
+.te-banco .te-control,.te-banco .te-control :is(button,input){scroll-margin-top:calc(var(--lab-vista,0px) + 12px);scroll-margin-bottom:104px}
 .te-labo-acc{align-items:center}
 .te-labo .te-play,.te-labo .te-ritmo{grid-row:3;grid-column:1/-1;margin:4px 0 0}
 .te-labo .te-ritmo{justify-self:end}
 @media (max-width:480px){ .lab-elige-v{font-size:0} .lab-elige-v::after{font-size:16px;content:'▾'} .lab-elige[aria-expanded=true] .lab-elige-v::after{content:'▴'} .lab-elige-t{font-size:16px} }
 .te-labo .te-reinicio{align-self:center}
 /* Punto 4: el control lleva el color de su variable (barra y valor), igual que en el dibujo y en la lectura. */
-.te-labo .te-control.con-color input[type=range]{accent-color:var(--cv)}
-.te-labo .te-control.con-color output{color:var(--cv)}
+.te-banco .te-control.con-color input[type=range]{accent-color:var(--cv)}
+.te-banco .te-control.con-color output{color:var(--cv)}
 /* Mientras se usa un control con color, el dibujo resalta lo que lleva ese color. */
-.te-labo[data-var="c-o"] .te-fig :is([stroke="var(--c-o)"],[fill="var(--c-o)"]),
-.te-labo[data-var="c-i"] .te-fig :is([stroke="var(--c-i)"],[fill="var(--c-i)"]),
-.te-labo[data-var="c-h"] .te-fig :is([stroke="var(--c-h)"],[fill="var(--c-h)"]),
-.te-labo[data-var="c-d"] .te-fig :is([stroke="var(--c-d)"],[fill="var(--c-d)"]),
-.te-labo[data-var="c-f"] .te-fig :is([stroke="var(--c-f)"],[fill="var(--c-f)"]){filter:drop-shadow(0 0 2px currentColor)}
-.te-labo[data-var="c-o"] .te-fig{--lab-var:var(--c-o)}.te-labo[data-var="c-i"] .te-fig{--lab-var:var(--c-i)}.te-labo[data-var="c-h"] .te-fig{--lab-var:var(--c-h)}
-.te-labo[data-var="c-d"] .te-fig{--lab-var:var(--c-d)}.te-labo[data-var="c-f"] .te-fig{--lab-var:var(--c-f)}
-.te-labo[data-var] .te-fig :is([stroke^="var(--c-"],[fill^="var(--c-"]){filter:none}
-.te-labo[data-var="c-o"] .te-fig :is([stroke="var(--c-o)"],[fill="var(--c-o)"]),
-.te-labo[data-var="c-i"] .te-fig :is([stroke="var(--c-i)"],[fill="var(--c-i)"]),
-.te-labo[data-var="c-h"] .te-fig :is([stroke="var(--c-h)"],[fill="var(--c-h)"]),
-.te-labo[data-var="c-d"] .te-fig :is([stroke="var(--c-d)"],[fill="var(--c-d)"]),
-.te-labo[data-var="c-f"] .te-fig :is([stroke="var(--c-f)"],[fill="var(--c-f)"]){filter:drop-shadow(0 0 1.5px var(--lab-var)) drop-shadow(0 0 4px var(--lab-var))}
+.te-banco[data-var="c-o"] .te-fig :is([stroke="var(--c-o)"],[fill="var(--c-o)"]),
+.te-banco[data-var="c-i"] .te-fig :is([stroke="var(--c-i)"],[fill="var(--c-i)"]),
+.te-banco[data-var="c-h"] .te-fig :is([stroke="var(--c-h)"],[fill="var(--c-h)"]),
+.te-banco[data-var="c-d"] .te-fig :is([stroke="var(--c-d)"],[fill="var(--c-d)"]),
+.te-banco[data-var="c-f"] .te-fig :is([stroke="var(--c-f)"],[fill="var(--c-f)"]){filter:drop-shadow(0 0 2px currentColor)}
+.te-banco[data-var="c-o"] .te-fig{--lab-var:var(--c-o)}.te-banco[data-var="c-i"] .te-fig{--lab-var:var(--c-i)}.te-banco[data-var="c-h"] .te-fig{--lab-var:var(--c-h)}
+.te-banco[data-var="c-d"] .te-fig{--lab-var:var(--c-d)}.te-banco[data-var="c-f"] .te-fig{--lab-var:var(--c-f)}
+.te-banco[data-var] .te-fig :is([stroke^="var(--c-"],[fill^="var(--c-"]){filter:none}
+.te-banco[data-var="c-o"] .te-fig :is([stroke="var(--c-o)"],[fill="var(--c-o)"]),
+.te-banco[data-var="c-i"] .te-fig :is([stroke="var(--c-i)"],[fill="var(--c-i)"]),
+.te-banco[data-var="c-h"] .te-fig :is([stroke="var(--c-h)"],[fill="var(--c-h)"]),
+.te-banco[data-var="c-d"] .te-fig :is([stroke="var(--c-d)"],[fill="var(--c-d)"]),
+.te-banco[data-var="c-f"] .te-fig :is([stroke="var(--c-f)"],[fill="var(--c-f)"]){filter:drop-shadow(0 0 1.5px var(--lab-var)) drop-shadow(0 0 4px var(--lab-var))}
 /* El cambio se nota donde ocurre: el trozo de la lectura que cambió lleva un borde que se apaga. */
 @keyframes te-cambio{from{box-shadow:0 0 0 2px color-mix(in srgb,currentColor 40%,transparent)}to{box-shadow:0 0 0 2px transparent}}
 .te-lectura .te-cambio{border-radius:6px;animation:te-cambio .9s linear}
@@ -1417,7 +1428,10 @@ button.lab-elige{cursor:pointer}
 .te-noactua[hidden]{display:none}
 /* Punto 5: las manijas laten tres veces al abrir la mesa, hasta el primer arrastre, para que se note que se arrastran. */
 @keyframes lab-late{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.7);opacity:.35}}
-@media (prefers-reduced-motion:no-preference){.te-labo .te-fig.sin-tocar .te-manija-halo{transform-box:fill-box;transform-origin:center;animation:lab-late 1.5s ease-in-out 3}}
+@media (prefers-reduced-motion:no-preference){.te-banco .te-fig.sin-tocar .te-manija-halo{transform-box:fill-box;transform-origin:center;animation:lab-late 1.5s ease-in-out 3}}
+/* Una columna: los huecos se aprietan un poco para que el primer control entre en la primera pantalla de un celular de
+   360×780 (en quince mesas faltaban 2 px). */
+@media (max-width:1079px){ .te-labo{gap:8px;padding-top:12px} .lab-banco{gap:6px} .te-labo .te-zona{gap:8px} }
 /* Pantalla ancha, o celular echado: dos columnas. El dibujo se queda a la izquierda; la consigna, los retos y los
    controles van a la derecha. */
 @media (min-width:1080px),(min-width:600px) and (max-height:520px){
@@ -1435,3 +1449,32 @@ button.lab-elige{cursor:pointer}
 }
 @media (min-width:900px){ body[data-ruta="unidad"] #app:has(>.te-labo)>*{max-width:1120px} }
 @media (hover:hover) and (pointer:fine){ .lab-paso:hover,button.lab-elige:hover,.lab-item:hover{border-color:var(--brand)} }
+
+/* ---------- «Juega» y «Mira» de cada idea: el mismo banco (22 dic 2026, docs/laboratorio.md) ----------
+   La caja de la figura queda fija (arriba en una columna; en su columna derecha desde 900 px) y lleva adentro la
+   lectura, que app/teoria.js muda ahí en esos dos momentos. El alto del dibujo es --lab-fig, como en el laboratorio. */
+.te-idea.te-banco .te-figcaja{position:sticky;top:0;z-index:2;background:var(--card);padding:6px 0 8px;box-shadow:0 8px 8px -8px rgba(45,35,64,.18);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"fig fig" "lec zoom";align-items:center;gap:4px 8px}
+.te-idea.te-banco .te-fig{grid-area:fig;min-height:0;overflow:clip;overflow-clip-margin:24px}
+.te-idea.te-banco .te-fig svg{max-width:none;max-height:var(--lab-fig,42dvh)}
+.te-idea.te-banco .te-figbarra{grid-area:zoom;margin:0 14px 0 0;height:auto}
+.te-idea.te-banco .te-figcaja>.te-lectura{grid-area:lec;min-height:var(--lab-lec,0px);padding-left:14px;text-wrap:balance}
+.te-idea.te-banco .te-control,.te-idea.te-banco .te-control :is(button,input){scroll-margin-bottom:160px}
+.te-idea.te-banco .te-paso{scroll-margin-top:calc(var(--lab-vista,0px) + 8px);scroll-margin-bottom:calc(184px + env(safe-area-inset-bottom))}
+/* En una columna, primero lo que se toca: la leyenda de símbolos baja después de los controles (como en el laboratorio). */
+@media (max-width:899px){ .te-idea.te-banco .te-zona>.te-pista{order:1}.te-idea.te-banco .te-zona>.te-controles{order:2}.te-idea.te-banco .te-zona>.te-leyenda{order:3;margin:0}
+  .te-idea.te-banco .te-zona>.te-reinicio{order:4}.te-idea.te-banco .te-zona>.te-casos{order:5} }
+@media (max-width:899px) and (max-height:519px){ .te-idea.te-banco .te-figcaja{position:relative} }
+@media (min-width:900px){
+  .te-idea.te-banco>.te-figcaja{top:12px;align-self:start;box-shadow:none;padding:0}
+  .te-idea.te-banco .te-figbarra{margin:0}.te-idea.te-banco .te-figcaja>.te-lectura{padding-left:0}
+  .te-idea.te-banco>:is(.te-consigna-arriba,.te-zona,.te-voz,.te-aviso,.te-accion,.te-mision){position:relative;z-index:3}
+  .te-idea.te-banco .te-control,.te-idea.te-banco .te-control :is(button,input){scroll-margin-top:12px;scroll-margin-bottom:12px}
+  .te-idea.te-banco .te-paso{scroll-margin-top:12px}
+}
+
+/* ---------- Arreglos chicos de las otras pantallas (22 dic 2026, docs/pantallas.md) ---------- */
+/* Cabecera del tema en celular: el título ocupaba tres renglones (unos 110 px en cada pantalla). */
+@media (max-width:480px){ .unidad-cab{grid-template-columns:auto 44px minmax(0,1fr);gap:8px;padding:8px 12px;margin-bottom:12px} .unidad-cab h1{font-size:18px;line-height:1.2} }
+/* Ideas en celular: la píldora «Sigue aquí» o «Terminada» partía el título en tres renglones; ahora baja a su propio renglón. */
+@media (max-width:480px){ .te-fic-cab h3{flex-basis:calc(100% - 42px)} .te-fic-cab .te-fic-estado{margin-left:42px} }
