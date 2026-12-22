@@ -2332,7 +2332,7 @@
         pista: 'Lleva el control «Corte» cerca de 0,5.' },
       { texto: 'Guarda dos techos de distintas medidas y la misma área.',
         logrado: (v, gs) => v.caso === 'techo' && gs.some(g => g.caso === 'techo' && g.b === v.b && g.h === v.h) && gs.some(g => g.caso === 'techo' && g.h !== v.h && casi(a3(g).S, a3(v).S)),
-        bien: 'Uno es más ancho y el otro tiene más altura: la semisuma por la altura da lo mismo.',
+        bien: 'Uno es más ancho y el otro, más alto: semisuma por altura da lo mismo.',
         pista: 'Prueba con b = 4 y h = 4. Después baja h a 3 y busca b.' },
     ],
   };

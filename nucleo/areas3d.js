@@ -97,7 +97,7 @@
     return { caso, S, unidad: `${u}²`, frente, datos: {
       caso, b, h, B: F.B || null, marco: M, contorno: F.contorno, final: F.final, avance: s,
       piezas: F.piezas.map(p => ({ puntos: p.puntos, pose: pose(p, s) })), medidas,
-      vista: frente ? deFrente(M.n) : VISTAS[caso], frente, centro: lim.map(l => (l[0] + l[1]) / 2), escala: 3.7 / Math.max(5, ancho), alt: DICE[caso](b, h, S) } };
+      vista: frente ? deFrente(M.n) : VISTAS[caso], frente, centro: lim.map(l => (l[0] + l[1]) / 2), escala: 3.7 / Math.max(caso === 'cometa' ? 4.4 : 5, ancho), alt: DICE[caso](b, h, S) } };
   }
   return { CASOS, figura, pose, llevar, avance, areaDe, enEspacio, deFrente, escena, num };
 });

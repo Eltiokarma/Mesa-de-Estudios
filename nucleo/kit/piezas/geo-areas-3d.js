@@ -19,8 +19,8 @@
   'use strict';
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c' };
   // Colores de los objetos, claros o apagados: ninguno se confunde con un color de variable (lo comprueba la prueba).
-  const OBJ = { pasto: '#a9c08a', copa: '#7f9f74', tronco: '#6d6258', lona: '#d8cdb8', madera: '#c9a272', pared: '#e9dfcf', puerta: '#8b7462', vidrio: '#a9cbe0',
-    mar: '#7fb0d2', casco: '#f3efe8', franja: '#4d6f9c', isla: '#9db09a', nube: '#f7f7f8', cana: '#e2c98f', piso: '#cfc8be', grada: '#b9b2a8', metal: '#6a737d', muro: '#d9d2c7', maceta: '#b89a86' };
+  const OBJ = { pasto: '#a9c08a', copa: '#7f9f74', tronco: '#978f88', lona: '#d8cdb8', madera: '#c9a272', pared: '#e9dfcf', puerta: '#938a86', vidrio: '#a9cbe0',
+    mar: '#7fb0d2', casco: '#f3efe8', franja: '#6f94c4', isla: '#9db09a', nube: '#f7f7f8', cana: '#e2c98f', piso: '#cfc8be', grada: '#b9b2a8', metal: '#8f959e', muro: '#d9d2c7', maceta: '#b89a86' };
   // Tres tonos por cara: la pieza que se queda y las que se mueven.
   const TONOS = { carpa: ['#f0dc9c', '#a8cbe8', '#c9b4e6'], techo: ['#e6b9a2', '#f0dc9c', '#a8cbe8'], vela: ['#fbf4e2', '#a8cbe8', '#a8cbe8'], cometa: ['#f0dc9c', '#a8cbe8', '#c9b4e6'], mural: ['#a8cbe8', '#f0dc9c', '#f0dc9c'] };
   const rad = g => g * Math.PI / 180, lista = x => (Array.isArray(x) ? x : []);
@@ -90,8 +90,8 @@
     } else if (d.caso === 'vela') {
       const m = p => enMarco(d.marco, p);
       ar.disco([0.4 * b, -0.12, 0.3 * b], b * 0.6 + 2.6, OBJ.mar);
-      ar.casco(b, m); ar.tubo([0, 0.2, 0], [0, h + 1.5, 0], 0.07, OBJ.madera); ar.tubo(m([-0.1, -0.06]), m([b + 0.2, -0.06]), 0.06, OBJ.madera);
-      ar.cara([m([-0.15, h + 1.2]), m([-0.2, 0.1]), m([-1.7, -0.3])], OBJ.lona);
+      ar.casco(b, m); ar.tubo([0, 0.2, 0], [0, h + 1.1, 0], 0.07, OBJ.madera); ar.tubo(m([-0.1, -0.06]), m([b + 0.2, -0.06]), 0.06, OBJ.madera);
+      ar.cara([m([-0.15, h + 0.6]), m([-0.2, 0.1]), m([-1.7, -0.3])], OBJ.lona);
       ar.cono([-b * 0.35 - 1, 0.35, -b * 0.4 - 1], 1.1, 0.9, OBJ.isla); ar.cono([-b * 0.35 + 0.4, 0.2, -b * 0.4 - 1.2], 0.8, 0.6, OBJ.isla);
       for (const [x, z] of [[0.8, 0.9], [0.1, 0.65], [0.85, 0.1]]) ar.caja([b * x, -0.09, b * z + 1], [0.9, 0.03, 0.06], OBJ.nube);
     } else if (d.caso === 'cometa') {
@@ -101,7 +101,7 @@
       let a = m([0, 0]); const cola = [0.35, -0.3, 0.3, -0.25].map((dx, i) => [m([0, 0])[0] + dx, m([0, 0])[1] - 0.55 * (i + 1), m([0, 0])[2] - 0.15 * i]);
       cola.forEach((p, i) => { ar.tubo(a, p, 0.025, OBJ.metal); ar.caja(p, [0.42, 0.16, 0.05], TONOS.cometa[i % 3]); a = p; });
       ar.tubo(m([0, c]), [1.6, 0.2, 5.2], 0.015, OBJ.metal);
-      for (const [x, y, z, r] of [[-3, 2 + b * 0.8, -3, 0.55], [-2.3, 2.1 + b * 0.8, -3, 0.75], [-1.6, 2 + b * 0.8, -3, 0.5], [2.6, 2.6, -3, 0.6], [3.3, 2.5, -3, 0.45]]) ar.bola([x, y, z], r, OBJ.nube);
+      for (const [x, y, z, r] of [[-3, 2 + b * 0.8, -3, 0.55], [-2.3, 2.1 + b * 0.8, -3, 0.75], [-1.6, 2 + b * 0.8, -3, 0.5], [0.7, 1.7, -3.4, 0.55], [1.35, 1.6, -3.4, 0.4]]) ar.bola([x, y, z], r, OBJ.nube);
     } else {
       const x = h / 2, tope = 0.6 + h / 2 + b + 0.6, n = Math.round(h / 0.5);
       ar.caja([0, -0.06, 1], [h + 2, 0.12, 2.6], OBJ.piso);
@@ -170,7 +170,7 @@
       d.medidas.forEach(m => {
         const c = m.color ? h.varCss(`--${m.color}`, VAR[m.color]) : tinta, en = t => m.de.map((x, i) => x + (m.a[i] - x) * t);
         if (m.punteada) for (let i = 0; i < 6; i++) tubo(en(i / 6), en((i + 0.55) / 6), 0.022, c, true); else tubo(m.de, m.a, 0.035, c, true);
-        const p = V(en(m.id === 'b' ? (d.caso === 'cometa' || d.caso === 'mural' ? 0.2 : 0.22) : m.id === 'B' ? 0.82 : m.punteada ? 0.45 : d.caso === 'cometa' ? 0.85 : 0.62));
+        const p = V(en(m.id === 'b' ? (d.caso === 'cometa' || d.caso === 'mural' ? 0.2 : d.caso === 'vela' ? 0.62 : 0.22) : m.id === 'B' ? 0.82 : m.punteada ? 1.14 : d.caso === 'cometa' ? 0.85 : 0.62));
         rotulos.push({ pos: p, el: h.etiqueta(p, m.rotulo, m.color ? { color: m.color } : {}) });
       });
       // Antes de cada cuadro, con la vista del momento, se separan los rótulos que se pisarían.
