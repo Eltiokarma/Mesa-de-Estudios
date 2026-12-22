@@ -5291,7 +5291,9 @@
       "requiere": [
        "/nucleo/kit/piezas/geo-figura.js",
        "/nucleo/solidos3d.js",
-       "/nucleo/kit/piezas/geo-simetria-3d.js"
+       "/nucleo/kit/piezas/geo-simetria-3d.js",
+       "/nucleo/simetria3d.js",
+       "/nucleo/kit/piezas/geo-objetos-simetria-3d.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -5300,7 +5302,7 @@
        "dos-reflejos": "Dos reflejos seguidos",
        "simetria-plano": "Reflejo en un plano"
       },
-      "terminos": 62
+      "terminos": 63
      }
     },
     {
@@ -5668,7 +5670,7 @@
        "parabola": "Equidistante de foco y directriz",
        "elipse": "La suma que no cambia"
       },
-      "terminos": 34
+      "terminos": 35
      }
     },
     {

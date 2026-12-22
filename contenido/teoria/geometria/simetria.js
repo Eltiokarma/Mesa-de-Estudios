@@ -1777,12 +1777,67 @@
     ],
   };
 
+  // ---------- Objetos que calzan consigo mismos (Mesa 7, 22 dic 2026: exploración libre, sin predicciones) ----------
+  // Una mariposa, una flor de seis pétalos, un ventilador de tres aspas, un cubo de madera, un cántaro de dos asas y una
+  // silla. Si el movimiento deja al objeto igual lo comprueba nucleo/simetria3d.js con las partes que dibuja la pieza
+  // geo-objetos-simetria-3d: la figura, la lectura y los retos usan la misma cuenta.
+  const SO = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/simetria3d.js') : self.Simetria3D);
+  const calzaO = v => SO().calza(v.caso, v.mov, v.ang) && !SO().nulo(v);
+  const REFLEJOS = ['plano-v', 'plano-h'];
+  const mesaObjetos3d = {
+    id: 'objetos-3d', titulo: 'Objetos que calzan consigo mismos', pieza: 'geo-objetos-simetria-3d',
+    consigna: 'Una copia naranja sale del objeto y se mueve sola. Si al llegar no sobra naranja, es una simetría. Cambia el movimiento y el ángulo, y gira.',
+    controles: [
+      { id: 'caso', etiqueta: 'Objeto', opciones: [{ valor: 'mariposa', texto: 'Mariposa' }, { valor: 'flor', texto: 'Flor' }, { valor: 'ventilador', texto: 'Ventilador' },
+        { valor: 'cubo', texto: 'Cubo' }, { valor: 'cantaro', texto: 'Cántaro' }, { valor: 'silla', texto: 'Silla' }], inicio: 'mariposa' },
+      { id: 'mov', etiqueta: 'Movimiento', opciones: [{ valor: 'plano-v', texto: 'Reflejo: plano vertical' }, { valor: 'plano-h', texto: 'Reflejo: plano horizontal' },
+        { valor: 'eje-v', texto: 'Giro: eje vertical' }, { valor: 'eje-d', texto: 'Giro: eje inclinado' }, { valor: 'centro', texto: 'Por el centro' }], inicio: 'plano-v' },
+      { id: 'ang', etiqueta: 'Ángulo del plano vertical o del giro', min: 0, max: 345, paso: 15, inicio: 45, unidad: '°', decimales: 0 },
+      { id: 't', etiqueta: 'Avance de la copia', min: 0, max: 1, paso: 0.05, inicio: 0, decimales: 2, auto: { velocidad: 0.25, modo: 'repite' } },
+    ],
+    dibujo: v => ({ datos: SO().escena(v).datos, estado: {} }),
+    lectura: v => {
+      if (SO().nulo(v)) return ['Giro de 0°: la copia no se movió'];
+      const si = calzaO(v), que = v.mov === 'centro' ? ['c-f', 'centro de simetría'] : REFLEJOS.includes(v.mov) ? ['c-d', 'plano de simetría'] : ['c-h', `giro de ${v.ang}°`];
+      if (!si) return ['Sobra naranja: no es una simetría'];
+      return SO().esGiro(v.mov) ? ['Calza con un ', { v: que[0], t: que[1] }, `: ${SO().orden(v.caso, v.mov)} veces por vuelta`] : ['Calza: es ', { v: que[0], t: que[1] }];
+    },
+    invitaciones: [
+      { texto: 'Halla el plano vertical que parte la silla en dos mitades iguales.',
+        logrado: v => v.caso === 'silla' && v.mov === 'plano-v' && calzaO(v),
+        bien: 'Es su único plano de simetría: pasa por el medio del asiento y del respaldo.',
+        pista: 'Gira la vista hasta ver el respaldo de frente. El plano tiene que cortarlo por la mitad.' },
+      { texto: 'Busca el menor giro que deja la flor igual.',
+        logrado: v => v.caso === 'flor' && v.mov === 'eje-v' && v.ang === 60,
+        bien: 'Son seis pétalos iguales: 360° ÷ 6 = 60°.',
+        pista: 'Cada pétalo tiene que caer donde estaba el siguiente.' },
+      { texto: 'Guarda la flor y el ventilador con el mismo plano vertical: que uno calce y el otro no.',
+        logrado: (v, gs) => gs.some(a => a.caso === 'flor' && a.mov === 'plano-v' && calzaO(a) && gs.some(b => b.caso === 'ventilador' && b.mov === 'plano-v' && b.ang === a.ang)),
+        testigo: [{ caso: 'flor', mov: 'plano-v', ang: 30, t: 1 }, { caso: 'ventilador', mov: 'plano-v', ang: 30, t: 1 }],
+        bien: 'Las aspas están inclinadas y el reflejo las inclina al revés. El ventilador gira y calza, pero no tiene plano.',
+        pista: 'Halla un plano de la flor, guárdalo y cambia solo el objeto.' },
+      { texto: 'Encuentra el objeto que calza al pasar cada punto por el centro.',
+        logrado: v => v.mov === 'centro' && calzaO(v),
+        bien: 'Cada vértice del cubo tiene su pareja al otro lado del centro. A los demás les falta la pareja de abajo.',
+        pista: 'Lo de arriba tiene que ser igual que lo de abajo.' },
+      { texto: 'Haz girar el cubo sobre una de sus puntas hasta que calce.',
+        logrado: v => v.caso === 'cubo' && v.mov === 'eje-d' && calzaO(v),
+        bien: 'En la punta se juntan tres caras: calza cada 120°.',
+        pista: 'Usa el eje inclinado. ¿Cuántas caras se juntan en esa punta?' },
+      { texto: 'Guarda dos movimientos distintos que dejen igual el cántaro: un reflejo y un giro.',
+        logrado: (v, gs) => gs.some(a => a.caso === 'cantaro' && a.mov === 'plano-v' && calzaO(a)) && gs.some(b => b.caso === 'cantaro' && b.mov === 'eje-v' && calzaO(b)),
+        testigo: [{ caso: 'cantaro', mov: 'plano-v', ang: 60, t: 1 }, { caso: 'cantaro', mov: 'eje-v', ang: 180, t: 1 }],
+        bien: 'Tiene dos planos y media vuelta. Con una sola asa perdería el giro y uno de los planos.',
+        pista: 'El plano pasa por las dos asas o justo entre ellas. El giro cambia un asa por la otra.' },
+    ],
+  };
+
   return {
     unidad: 'geometria.simetria',
     version: '1.0.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/solidos3d.js', '/nucleo/kit/piezas/geo-simetria-3d.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/solidos3d.js', '/nucleo/kit/piezas/geo-simetria-3d.js', '/nucleo/simetria3d.js', '/nucleo/kit/piezas/geo-objetos-simetria-3d.js'],
     historia: {
       texto: 'La simetría aparece en muchas prácticas visuales y no tiene un único inventor. Un cambio bien documentado es el programa de Erlangen de Felix Klein, en 1872: organizar las geometrías según las transformaciones y lo que estas conservan. Así, una reflexión importa por lo que hace con puntos, distancias y orientación, no solo por verse bonita.',
       pregunta: '¿Qué conserva una reflexión y qué cambia?',
@@ -1829,6 +1884,8 @@
         ejemplos: ['El hilo de una plomada respecto del piso.', 'La pata de una mesa respecto del tablero.', 'Un clavo bien clavado en una pared.'], ver: ['perpendicular'] },
       { termino: 'plano de simetría', formas: ['plano de simetría', 'planos de simetría'], simple: 'Un corte que deja dos mitades, cada una reflejo de la otra.', def: 'Plano que parte un sólido en dos mitades, cada una reflejo exacto de la otra en ese plano.',
         ejemplos: ['Un ladrillo tiene 3, paralelos a sus caras.', 'Una pirámide de base cuadrada tiene 4, todos por su punta.', 'El plano que parte una taza por el medio de su asa.'], ver: ['plano mediador'] },
+      { termino: 'eje de giro', formas: ['eje de giro', 'eje vertical', 'eje inclinado'], simple: 'La varilla alrededor de la cual da vueltas un objeto.', def: 'Recta fija alrededor de la cual gira un cuerpo. Si calza antes de completar la vuelta, también es eje de simetría del cuerpo.',
+        ejemplos: ['El tubo del que cuelga un ventilador de techo.', 'La línea por donde pasan las bisagras de una puerta.', 'Un trompo parado gira alrededor de la recta que baja por su punta.'], ver: ['giro'] },
       { termino: 'plano mediador', simple: 'El plano que queda justo a mitad de camino entre dos puntos.', def: 'Plano perpendicular a un segmento por su punto medio: sus puntos están a igual distancia de ambos extremos.',
         ejemplos: ['El espejo, respecto de una canica y su reflejo.', 'El piso, respecto de un foco a 2 m de altura y un punto 2 m debajo.', 'El plano xy, respecto de (1; 2; 3) y (1; 2; −3).'], ver: ['plano de simetría', 'punto medio'] },
       { termino: 'sólido', formas: ['sólido', 'sólidos'], def: 'Figura de tres dimensiones que encierra una parte del espacio, como un cubo o una esfera.',
@@ -1840,12 +1897,13 @@
       { termino: 'ortoedro', formas: ['ortoedro', 'ortoedros'], def: 'Caja de seis caras rectangulares, con largo, ancho y alto que pueden ser distintos.',
         ejemplos: ['Un ladrillo.', 'Una caja de zapatos.', 'Si sus tres medidas son iguales, es un cubo.'], ver: ['paralelepípedo'] },
     ],
-    // Laboratorio: primero los planos que parten el sólido, en 3D (exploración libre); después, el espejo que gira y los dos espejos son más ricos que sus ideas; la tercera mesa es el juego del
+    // Laboratorio: primero los objetos reales que calzan consigo mismos y los planos que parten el sólido, en 3D (exploración libre); después, el espejo que gira y los dos espejos son más ricos que sus ideas; la tercera mesa es el juego del
     // reflejo en un plano, con sus dos manijas en 3D.
-    laboratorio: [mesaPlanos3d, mesaEspejo, mesaDos, Object.assign({ id: 'reflejo-plano', titulo: 'Reflejo en un plano', pieza: 'geo-figura', invitaciones: retosPlano }, planoIdea.juega)],
+    laboratorio: [mesaObjetos3d, mesaPlanos3d, mesaEspejo, mesaDos, Object.assign({ id: 'reflejo-plano', titulo: 'Reflejo en un plano', pieza: 'geo-figura', invitaciones: retosPlano }, planoIdea.juega)],
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'objetos-3d': ['simetria-plano', 'simetria-central'],
       'planos-3d': ['simetria-plano'],
       'espejo-que-gira': ['simetria-axial'],
       'dos-espejos': ['dos-reflejos'],
