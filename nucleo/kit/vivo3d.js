@@ -8,10 +8,27 @@
  *     plano(datos, estado) → SVG          respaldo: mientras carga, sin WebGL 2, si el equipo corta el 3D
  *     vista(datos) → { giro, inclinacion } vista de partida, en grados (la de «Vista inicial»)
  *     clave(datos) → texto                 si cambia, se vuelve a la vista de partida (otra molécula, otro sólido)
- *     construir(T, grupo, datos, estado, h) → { tocables?: [Object3D], aria?: texto }
- *                                          arma la escena dentro de `grupo` (se limpia sola antes de cada cambio)
+ *     construir(T, grupo, datos, estado, h) → { tocables?: [Object3D], manijas?: [Object3D], aria?: texto }
+ *                                          arma la escena dentro de `grupo` (se limpia sola antes de cada cambio).
+ *                                          manijas (Mesa 1.0, 15 dic 2026): objetos que se arrastran en vez de girar la
+ *                                          figura; cada uno con userData.arrastre = '<id>'. Al arrastrar, el dedo se
+ *                                          sigue sobre el plano de la manija (normal +z del grupo, o userData.normal) y
+ *                                          el elemento donde se montó la pieza recibe el evento «kit3d:arrastra» con
+ *                                          detail { id, punto: { x, y, z } (coordenadas del grupo), fin }. El juego
+ *                                          (app/teoria.js) lo pasa a mover(punto, valores) del arrastre 3D de la mesa
+ *                                          (arrastres3d), que da los controles nuevos: la pieza no calcula nada.
+ *     arrastrar?(manija, rayo, datos, T) → { control: valor } | null
+ *                                          para la manija que no se mueve en un plano fijo (la caja sobre la pista, el
+ *                                          tirador del torno): la pieza recibe el rayo del dedo en coordenadas del grupo
+ *                                          (T.Ray) y dice qué controles pide el gesto. El evento es el mismo
+ *                                          kit3d:arrastra, con detail.cambio en vez de detail.punto, y la mesa no
+ *                                          necesita arrastres3d. La pieza solo lee el dedo: no calcula física.
+ *     alSoltar?: 'sigue'                   si el arrastre tomó un control animado, al soltar la animación sigue sola
+ *                                          (detail.sigue). Sin esto queda en pausa, como con una manija SVG.
  *     tocar?(objeto, hit) → texto          qué decir cuando el alumno toca un objeto sin arrastrar (hit: el cruce del rayo;
- *                                          con una InstancedMesh, hit.instanceId dice cuál de sus copias)
+ *                                          con una InstancedMesh, hit.instanceId dice cuál de sus copias). Si el tocable
+ *                                          trae userData.toque = '<id>', el toque además avisa kit3d:arrastra con ese id y
+ *                                          el punto tocado (y fin): la mesa lo lee con su arrastres3d, como un arrastre.
  *     forma?(datos, estado) → texto        con mover: mientras la forma no cambie, cada cambio de datos (un cuadro de
  *     mover?(T, grupo, datos, estado, h)   la animación) mueve lo que ya está armado en vez de rearmar la escena
  *                                          (devuelve false para pedir que se rearme). Toda pieza animada lo necesita:
@@ -26,7 +43,8 @@
  *   op = { alTocar?(objeto) }
  *   h  = { SEG, ahorro, oscuro, varCss(n, porDefecto), material(color, extra), barra(de, a, r, color), flecha(de, a, r, color),
  *          etiqueta(pos, texto, { color?, letra? }) → el rótulo; h.moverEtiqueta(el, pos, texto?) lo mueve en mover,
- *          pedir() → pide un cuadro: para la transición propia de una pieza (geo-esquinas-3d anima cada corte) }
+ *          pedir() → pide un cuadro: para la transición propia de una pieza (geo-esquinas-3d anima cada corte),
+ *          encuadre: { leer(), fijar({ giro?, inc?, dist? }), partida(vista, distancia) } para un encuadre que acompaña una animación }
  *        etiqueta: un rótulo HTML que sigue a un punto de la escena (Vector3 en coordenadas del grupo). Es texto real, legible
  *        y del color de su variable (regla 4): color 'c-o' le pone la clase «var c-o» de la app; letra: true, en cursiva.
  *
@@ -75,7 +93,7 @@
   };
   const varCss = (n, porDefecto) => (getComputedStyle(document.documentElement).getPropertyValue(n) || '').trim() || porDefecto;
 
-  function vivo(caja, spec, op, perdido) {
+  function vivo(caja, spec, op, perdido, destino) {
     const T = root.THREE, ah = ahorro();
     const cv = document.createElement('canvas');
     cv.className = 'kit-3d-lienzo';
@@ -109,7 +127,7 @@
     escena.add(new T.HemisphereLight(0xffffff, 0xd9cfc6, 1.7));
     const sol = new T.DirectionalLight(0xffffff, 1.3); sol.position.set(3, 5, 6); escena.add(sol);
     let grupo = new T.Group(); escena.add(grupo);
-    let vista = { giro: 30, inclinacion: 20 }, giro = 30, inc = 20, tocables = [], formaActual = null;
+    let vista = { giro: 30, inclinacion: 20 }, giro = 30, inc = 20, tocables = [], manijas = [], formaActual = null, datosActual = null;
     const SEG = ah ? 12 : 24;
 
     let pend = false;
@@ -183,17 +201,24 @@
       return el;
     };
     const moverEtiqueta = (el, pos, texto) => { const e = etiquetas.find(x => x.el === el); if (!e) return; e.pos.copy(pos); if (texto !== undefined && el.textContent !== texto) el.textContent = texto; };
-    const h = { SEG, ahorro: ah, oscuro, varCss, material, barra, flecha, etiqueta, moverEtiqueta, pedir };
+    // La cámara, para la pieza que mueve su encuadre con lo que anima (geo-corte-3d: la plantilla que se abre): leer y
+    // fijar giro, inc y dist; partida cambia la vista y la distancia a las que vuelve «Vista inicial».
+    const encuadre = {
+      leer: () => ({ giro, inc, dist }),
+      fijar: v => { if (v.giro !== undefined) giro = v.giro; if (v.inc !== undefined) inc = v.inc; if (v.dist !== undefined) dist = Math.max(DMIN, Math.min(DMAX, v.dist)); pedir(); },
+      partida: (v, d0) => { if (v) vista = { giro: v.giro, inclinacion: v.inclinacion }; if (d0 !== undefined) { D0 = d0; DMIN = spec.distMin || D0 * 0.5; DMAX = spec.distMax || D0 * 1.7; } },
+    };
+    const h = { SEG, ahorro: ah, oscuro, varCss, material, barra, flecha, etiqueta, moverEtiqueta, pedir, encuadre };
     function limpiar() {
       escena.remove(grupo);
       grupo.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
-      grupo = new T.Group(); escena.add(grupo); tocables = [];
+      grupo = new T.Group(); escena.add(grupo); tocables = []; manijas = [];
       capaEtq.innerHTML = ''; etiquetas = [];
     }
     function poner(d, e) {
       limpiar();
       const r = spec.construir(T, grupo, d, e || {}, h) || {};
-      tocables = r.tocables || [];
+      tocables = r.tocables || []; manijas = r.manijas || [];
       cv.setAttribute('aria-label', `${r.aria || ''} Gírala con el dedo o con las flechas del teclado; con + y − se acerca.`.trim());
       pedir();
     }
@@ -216,15 +241,46 @@
     }, { passive: false });
 
     // Girar con un dedo, acercar con dos; tocar sin arrastrar dice qué es (spec.tocar).
-    const dedos = new Map(); let pellizco = null, abajo = null;
+    const dedos = new Map(); let pellizco = null, abajo = null, agarre = null;
     const ray = new T.Raycaster(), ptr = new T.Vector2();
+    // Rayo de la cámara por el punto del dedo, con la figura en su giro actual.
+    const rayoDe = ev => {
+      const r = cv.getBoundingClientRect();
+      ptr.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+      grupo.rotation.set(rad(inc), rad(giro), 0, 'XYZ'); grupo.updateMatrixWorld(true);
+      ray.setFromCamera(ptr, camara);
+      return ray;
+    };
+    // Manijas 3D, el único arrastre de las piezas: el dedo sobre una manija la mueve en vez de girar la figura. Lo que se
+    // avisa es el punto del dedo en el plano de la manija o, si la pieza trae spec.arrastrar, los controles que pide.
+    const avisar = (id, que) => (destino || caja).dispatchEvent(new CustomEvent('kit3d:arrastra', { bubbles: true, detail: Object.assign({ id, fin: false }, que) }));
+    const llevar = ev => {
+      const r = rayoDe(ev).ray.clone().applyMatrix4(grupo.matrixWorld.clone().invert());
+      if (spec.arrastrar) { const cambio = spec.arrastrar(agarre.obj, r, datosActual, T); if (cambio) avisar(agarre.que, { cambio }); return; }
+      const p = r.intersectPlane(agarre.plano, new T.Vector3());
+      if (p) avisar(agarre.que, { punto: { x: p.x, y: p.y, z: p.z } });
+    };
+    const soltarManija = () => { const que = agarre.que; agarre = null; cv.classList.remove('arrastrando'); avisar(que, { fin: true, sigue: spec.alSoltar === 'sigue' }); };
     cv.addEventListener('pointerdown', ev => {
       dedos.set(ev.pointerId, ev); cv.setPointerCapture(ev.pointerId);
-      if (dedos.size === 2) { const [a, b] = [...dedos.values()]; pellizco = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), dist }; abajo = null; return; }
+      if (dedos.size === 2) { const [a, b] = [...dedos.values()]; pellizco = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), dist }; abajo = null; if (agarre) soltarManija(); return; }
+      if (manijas.length) {
+        const hit = rayoDe(ev).intersectObjects(manijas, true)[0];
+        let o = hit && hit.object; while (o && !manijas.includes(o)) o = o.parent;
+        if (o && o.userData.arrastre) {
+          const n = new T.Vector3(...(o.userData.normal || [0, 0, 1])).normalize();
+          const local = grupo.worldToLocal(hit.point.clone());
+          agarre = { id: ev.pointerId, obj: o, que: o.userData.arrastre, plano: new T.Plane().setFromNormalAndCoplanarPoint(n, local) };
+          abajo = null; cv.classList.add('arrastrando');
+          llevar(ev);
+          return;
+        }
+      }
       abajo = { x: ev.clientX, y: ev.clientY, g: giro, i: inc, movio: false };
     });
     cv.addEventListener('pointermove', ev => {
       if (dedos.has(ev.pointerId)) dedos.set(ev.pointerId, ev);
+      if (agarre && ev.pointerId === agarre.id) { llevar(ev); return; }
       if (pellizco && dedos.size === 2) {
         const [a, b] = [...dedos.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
         if (pellizco.d > 0) { dist = Math.max(DMIN, Math.min(DMAX, pellizco.dist * pellizco.d / Math.max(1, d))); pedir(); }
@@ -238,6 +294,7 @@
     });
     const soltarDedo = ev => {
       dedos.delete(ev.pointerId); if (dedos.size < 2) pellizco = null;
+      if (agarre && ev.pointerId === agarre.id) { soltarManija(); return; }
       const fue = abajo; abajo = null;
       if (!fue || fue.movio || ev.type === 'pointercancel' || !tocables.length) return;
       const r = cv.getBoundingClientRect();
@@ -250,12 +307,17 @@
       const dice = spec.tocar ? spec.tocar(o || hit.object, hit) : '';   // hit.instanceId: qué copia de una InstancedMesh
       if (dice) nota.textContent = dice;
       if (op && op.alTocar) op.alTocar(o || hit.object);
+      // Toque que elige (Mesa 5, 17 dic): un tocable con userData.toque = '<id>' avisa el punto tocado como un arrastre 3D
+      // de un solo cuadro (kit3d:arrastra con ese id y fin), sin quitarle el giro al dedo que se arrastra.
+      const ud = (o || hit.object).userData;
+      if (ud && ud.toque) { const q = grupo.worldToLocal(hit.point.clone()); avisar(ud.toque, { punto: { x: q.x, y: q.y, z: q.z } }); avisar(ud.toque, { fin: true }); }
     };
     cv.addEventListener('pointerup', soltarDedo);
     cv.addEventListener('pointercancel', soltarDedo);
 
     return {
       poner(d, e, nuevaVista) {
+        datosActual = d;
         if (nuevaVista) { fijarD0(d); vista = spec.vista(d); giro = vista.giro; inc = vista.inclinacion; dist = D0; nota.textContent = ''; }
         // Ruta rápida de la animación: misma forma → mover lo armado (sin rearmar ni liberar memoria en cada cuadro).
         const f = spec.forma && spec.mover ? spec.forma(d, e || {}) : null;
@@ -283,7 +345,7 @@
         + (cortado ? '<button type="button" class="btn borde kit-3d-volver">Volver al 3D</button>' : '');
     };
     const armar = () => {
-      try { v = vivo(caja, spec, op, perdido); cortado = false; aviso = ''; if (datos) v.poner(datos, estado, true); return true; }
+      try { v = vivo(caja, spec, op, perdido, el); cortado = false; aviso = ''; if (datos) v.poner(datos, estado, true); return true; }
       catch (e) { v = null; return false; }
     };
     function perdido() {
