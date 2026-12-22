@@ -15,9 +15,9 @@
 })(typeof self !== 'undefined' ? self : this, function (Kit, motor) {
   'use strict';
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-f': '#6b3dbd' };
-  const OBJ = { lleno: '#4f93d1', mesa: '#c9a272', mesaOsc: '#7a6350', carton: '#e3c79b', recorte: '#d3b27e', madera: '#a9794c', papel: '#e58fa8', lata: '#a9b2bb', vidrio: '#b9cfdb', tijera: '#5b6570', mango: '#b8574f', hoja: '#5f9a57', pez: '#f0b13c', arena: '#e8d9b5' };
+  const OBJ = { lleno: '#4f93d1', mesa: '#c9a272', mesaOsc: '#7a6350', carton: '#e3c79b', recorte: '#d3b27e', madera: '#a9794c', papel: '#e58fa8', lata: '#a9b2bb', vidrio: '#b9cfdb', tijera: '#5b6570', tijeraOsc: '#aab4bf', mango: '#b8574f', hoja: '#5f9a57', pez: '#f0b13c', arena: '#e8d9b5' };
   const ESC = { bandeja: 0.08, jardinera: 0.15, lata: 0.13, pecera: 0.175 };   // unidades de la escena por cm
-  const PISOS = { bandeja: -0.85, jardinera: -1.15, lata: -1.25, pecera: -1.25 }, TX = 2.1, TALTO = 2.3, TRAD = 0.24, MIN = 0.012, CX = -0.6;
+  const PISOS = { bandeja: -0.85, jardinera: -1.15, lata: -1.25, pecera: -1.25 }, TX = 2.1, TALTO = 2.3, TRAD = 0.24, MIN = 0.012, CX = -0.6, REG = 0.7;
   const VISTA = { bandeja: { giro: -24, inclinacion: 32 }, jardinera: { giro: -30, inclinacion: 26 }, lata: { giro: -20, inclinacion: 14 }, pecera: { giro: -18, inclinacion: 14 } };
   const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const n = v => Math.round(v * 10) / 10;
@@ -85,7 +85,7 @@
     plano: d => dibujar(d), vista: d => VISTA[d.caso], clave: d => d.caso, distancia: () => 8,
     construir(T, grupo, d, e, h) {
       const PISO = PISOS[d.caso], osc = h.oscuro(), k = ESC[d.caso], C3 = c => new T.Color(c), linea = osc ? '#efe7da' : '#4d4036';
-      const cv = c => h.varCss(`--${c}`, VAR[c]);
+      const cv = c => h.varCss(`--${c}`, VAR[c]), gris = osc ? OBJ.tijeraOsc : OBJ.tijera;   // el gris oscuro se perdía en tema oscuro
       const V3 = p => new T.Vector3(CX + p[0] * k, PISO + p[1] * k, p[2] * k);
       const poner = (geo, c, p, o) => { const m = new T.Mesh(geo, h.material(c, o)); m.raycast = () => {}; if (p) m.position.copy(p); grupo.add(m); return m; };   // sin raycast: ningún rótulo se atenúa
       const g = v => Math.max(MIN, v * k);                                       // una medida 0 queda como lámina fina
@@ -109,7 +109,7 @@
           if (A > 0) caja([L - 2 * gr, x - 0.4, A - 2 * gr], [0, x / 2, 0], OBJ.lleno);
         }
         // Tijeras, al costado de la cartulina.
-        for (const [i, s] of [[0, 1], [1, -1]]) { const m = caja([13, 0.4, 1.1], [14, 0.5 + i * 0.4, 21.5], OBJ.tijera); m.rotation.y = s * 0.2; }
+        for (const [i, s] of [[0, 1], [1, -1]]) { const m = caja([13, 0.4, 1.1], [14, 0.5 + i * 0.4, 21.5], gris); m.rotation.y = s * 0.2; }
         for (const s of [-1, 1]) { const m = poner(new T.TorusGeometry(2 * k, 0.55 * k, 8, 20), OBJ.mango, V3([5.4, 0.7, 21.5 + s * 2.2])); m.rotation.x = Math.PI / 2; }
       } else if (d.caso === 'jardinera') {
         const L = med(d, 'largo'), A = med(d, 'ancho'), H = med(d, 'alto'), gr = 0.5;
@@ -120,11 +120,12 @@
           // Juntas de las tablas en las dos caras largas.
           for (const y of [1 / 3, 2 / 3]) for (const b of [-1, 1]) traza([V3([-L / 2, H * y, b * (A / 2 + gr + 0.05)]), V3([L / 2, H * y, b * (A / 2 + gr + 0.05)])]);
         } else bordes(caja([L, H, A], [0, H / 2, 0], OBJ.madera));
-        // Regadera, para reconocer que es del jardín.
-        const rg = [-13, 0, -7];
-        cil(2.3 * k, 2.8 * k, 5 * k, V3([rg[0], 2.5, rg[2]]), OBJ.hoja);
-        const pico = cil(0.4 * k, 0.6 * k, 6 * k, V3([rg[0] - 4.4, 3.8, rg[2]]), OBJ.hoja, undefined, 10); pico.rotation.z = 0.9;
-        poner(new T.TorusGeometry(2 * k, 0.35 * k, 8, 20), OBJ.hoja, V3([rg[0] + 2.4, 3.4, rg[2]]));
+        // Regadera, para reconocer que es del jardín. Va delante y achicada (REG): la jardinera más grande llega a z = 8 y su
+        // línea de medida a z = 9, así que no la toca con ningún x, y queda dentro de la mesada, que no la corta al girar.
+        const rg = [8, 0, 11.2], q = REG * k;
+        cil(2.3 * q, 2.8 * q, 5 * q, V3([rg[0], 2.5 * REG, rg[2]]), OBJ.hoja);
+        const pico = cil(0.4 * q, 0.6 * q, 6 * q, V3([rg[0] - 4.4 * REG, 3.8 * REG, rg[2]]), OBJ.hoja, undefined, 10); pico.rotation.z = 0.9;
+        poner(new T.TorusGeometry(2 * q, 0.35 * q, 8, 20), OBJ.hoja, V3([rg[0] + 2.4 * REG, 3.4 * REG, rg[2]]));
       } else if (d.caso === 'lata') {
         const { r: R, h: HC } = motor().CONO, x = d.x, H = med(d, 'alto');
         if (d.posible) {
@@ -155,7 +156,7 @@
           const q = poner(new T.ConeGeometry(0.9 * k, 1.4 * k, 12), OBJ.pez, V3([-0.7, x * 0.5, 1])); q.rotation.z = -Math.PI / 2; q.scale.z = 0.4;
         }
         const v = poner(new T.SphereGeometry(R * k, 32, 24), OBJ.vidrio, c, claro(0.2)); v.renderOrder = 4;
-        const pie = poner(new T.TorusGeometry(2.6 * k, 0.05, 8, 40), OBJ.tijera, V3([0, 0.4, 0])); pie.rotation.x = Math.PI / 2;
+        const pie = poner(new T.TorusGeometry(2.6 * k, 0.05, 8, 40), gris, V3([0, 0.4, 0])); pie.rotation.x = Math.PI / 2;
         // Regla vertical pegada a la pecera: una raya cada 5 cm.
         traza([[-R, 0, -0.01], [-R, 15, -0.01], ...[0, 5, 10, 15].flatMap(y => [[-R, y, 0], [-R + 0.8, y, 0]])].map(V3));
       }
@@ -164,7 +165,7 @@
       const tb = y => new T.Vector3(TX, y, 0);
       if (d.posible && d.V > 0) cil(TRAD * 0.9, TRAD * 0.9, altoTubo(d, d.V), tb(PISO + altoTubo(d, d.V) / 2), OBJ.lleno);
       const tubo = poner(new T.CylinderGeometry(TRAD, TRAD, TALTO, h.SEG * 2, 1, true), OBJ.vidrio, tb(PISO + TALTO / 2), claro(0.28)); tubo.renderOrder = 4;
-      for (const y of [PISO, PISO + TALTO]) { const a = poner(new T.TorusGeometry(TRAD, 0.02, 8, 32), OBJ.tijera, tb(y)); a.rotation.x = Math.PI / 2; }
+      for (const y of [PISO, PISO + TALTO]) { const a = poner(new T.TorusGeometry(TRAD, 0.02, 8, 32), gris, tb(y)); a.rotation.x = Math.PI / 2; }
       const raya = poner(new T.TorusGeometry(TRAD + 0.03, 0.04, 8, 32), cv('c-o'), tb(PISO + altoTubo(d, d.K))); raya.rotation.x = Math.PI / 2;
 
       // Líneas de medida de la bandeja y la jardinera, junto a la arista que miden y del color de su rótulo.
@@ -182,6 +183,8 @@
       tubo.onBeforeRender = (rr, es, camara) => {
         const W = rr.domElement.clientWidth, H = rr.domElement.clientHeight; if (!W || !H) return;
         const nd = [], cs = rots.map((q, i) => { const w = q.el.offsetWidth, a = q.el.offsetHeight, v = nd[i] = grupo.localToWorld(q.pos.clone()).project(camara);
+          // La fórmula (el primer rótulo) no mide ningún sitio: va fija arriba a la izquierda, y así no tapa el objeto visto desde arriba.
+          if (i === 0) { v.x = 2 * (w / 2 + 6) / W - 1; return { x: w / 2 + 6, y: a / 2 + 6, w, h: a }; }
           return { x: Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, (v.x + 1) / 2 * W)), y: Math.max(a / 2 + 2, Math.min(H - a / 2 - 2, (1 - v.y) / 2 * H)), w, h: a }; });
         separar(cs, H).forEach((y, i) => { nd[i].y = 1 - 2 * y / H; h.moverEtiqueta(rots[i].el, grupo.worldToLocal(nd[i].unproject(camara))); });
       };
