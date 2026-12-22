@@ -52,22 +52,22 @@
   const largoCamion = x => x + 2.6, filaCamion = x => x + 2.2;
   const ARMA = {
     torre: (x, d, q) => ({
-      W: x, H: q, F: x, partes: Array.from({ length: q }, (_, i) => ({ desde: [0, 3, 0], bloques: [bloque([0, i, 0], [x, 1, x], i % 2)] })),
+      W: x, H: q, F: x, partes: Array.from({ length: q }, (_, i) => ({ desde: [0, 1.1, 0], bloques: [bloque([0, i, 0], [x, 1, x], i % 2)] })),
       contorno: { color: 'c-i', puntos: [[0, 0, 0], [x, 0, 0], [x, 0, x], [0, 0, x]] },
-      cotas: [{ de: [-0.7, 0, x], a: [-0.7, q, x], color: 'c-f' }], enD: [x / 2, -0.2, x + 1.3], enQ: [-1.5, q / 2, x],
+      cotas: [{ de: [-0.7, 0, x], a: [-0.7, q, x], color: 'c-f' }], enD: [x / 2, -0.2, x * 1.35 + 1.3], enQ: [-1.6 - x * 0.35, q / 2, x],
     }),
     vitrina: (x, d, q) => ({
       W: x + 1, H: q, F: x + 1,
-      partes: Array.from({ length: q }, (_, i) => ({ desde: [0, 3, 0], bloques: [bloque([0, i, 0], [x, 1, x], i % 2), bloque([x, i, 0], [1, 1, x], 2 + i % 2), bloque([x, i, x], [1, 1, 1], i % 2)] })),
+      partes: Array.from({ length: q }, (_, i) => ({ desde: [0, 1.1, 0], bloques: [bloque([0, i, 0], [x, 1, x], i % 2), bloque([x, i, 0], [1, 1, x], 2 + i % 2), bloque([x, i, x], [1, 1, 1], i % 2)] })),
       contorno: { color: 'c-i', puntos: [[0, 0, 0], [x + 1, 0, 0], [x + 1, 0, x + 1], [x, 0, x + 1], [x, 0, x], [0, 0, x]] },
-      cotas: [{ de: [-0.7, 0, x], a: [-0.7, q, x], color: 'c-f' }], enD: [x / 2 - 0.3, -0.2, x + 1.5], enQ: [-1.5, q / 2, x],
+      cotas: [{ de: [-0.7, 0, x], a: [-0.7, q, x], color: 'c-f' }], enD: [x * 0.35, -0.2, x * 1.4 + 1.7], enQ: [-1.6 - x * 0.35, q / 2, x],
     }),
     torta: (x, d) => {
       const p = 1 + HUECO, L = d * p - HUECO, m = (x - 1) / 2;
       return {
-        W: L, H: x + 1, F: x, partes: Array.from({ length: d }, (_, i) => ({ desde: [0, 2.5, 0], bloques: [bloque([i * p, 0, 0], [1, x, x], i % 2), bloque([i * p, x, m], [1, 1, 1], 4)] })),
+        W: L, H: x + 1, F: x, partes: Array.from({ length: d }, (_, i) => ({ desde: [0, 1.1, 0], bloques: [bloque([i * p, 0, 0], [1, x, x], i % 2), bloque([i * p, x, m], [1, 1, 1], 4)] })),
         contorno: { color: 'c-f', puntos: [[0, 0], [0, x], [x, x], [x, m + 1], [x + 1, m + 1], [x + 1, m], [x, m], [x, 0]].map(([y, z]) => [L + 0.04, y, z]) },
-        cotas: [{ de: [0, 0.05, x + 0.7], a: [L, 0.05, x + 0.7], color: 'c-i' }], enD: [L / 2, -0.2, x + 1.7], enQ: [L + 0.6, x + 1.4, x / 2],
+        cotas: [{ de: [0, 0.05, x + 0.7], a: [L, 0.05, x + 0.7], color: 'c-i' }], enD: [L * 0.4, -0.2, x * 1.35 + 1.9], enQ: [L + 1.6 + x * 0.3, x * 0.95 + 0.8, 0],
       };
     },
     camiones: (x, d) => {
@@ -78,7 +78,7 @@
       return {
         W: col * a - 0.8, H: B + x + 2, F: fil * f - 2.2, base: B,
         partes: Array.from({ length: d }, (_, i) => ({ desde: [-6, 0, 0], camion: sitio(i), bloques: carga(sitio(i)) })),
-        marcados: carga(ult), cotas: [], enD: [2.2 + (col === 2 ? a / 2 : x / 2), -0.2, (fil - 1) * f + x + 1.6], enQ: [ult[0] + x * 0.6, ult[1] + x + 3.2, ult[2] + x / 2],
+        marcados: carga(ult), cotas: [], enD: [2.2 + (col === 2 ? a / 2 : x / 2), -0.2, (fil - 1) * f + x * 1.35 + 1.8], enQ: [ult[0] + x * 0.5, ult[1] + x * 1.2 + 3.6, 0],
       };
     },
   };
@@ -92,18 +92,18 @@
     const paso = (T1 - T0) / partes;
     const porciones = A.partes.map((p, i) => ({ id: `p${i}`, u0: T0 + i * paso, u1: T0 + (i + 1) * paso, desde: p.desde, camion: p.camion || null, bloques: p.bloques,
       dice: `${caso === 'camiones' ? 'Un camión lleva' : `Una ${c.nombre[0]} tiene`} ${porParte} cubos.` }));
-    // Los sueltos, en el suelo, a la derecha: filas de tres, un poco girados para que se note que no arman nada.
-    const X = A.W + 1.6, cols = 3, filas = Math.ceil(r / cols), z0 = A.F - 1.2;
+    // Los sueltos, en el suelo, a la derecha: filas de dos o tres, un poco girados para que se note que no arman nada.
+    const X = A.W + 1.6, cols = caso === 'torre' ? 3 : 2, filas = Math.ceil(r / cols), z0 = A.F - 1.2;
     const sueltos = Array.from({ length: r }, (_, i) => {
       const e = (T2 - T1) / r;
       return { en: [X + (i % cols) * 1.5, 0, z0 - Math.floor(i / cols) * 1.5], giro: [0.3, -0.2, 0.5, -0.45, 0.15][i % 5], u0: T1 + i * e, u1: T1 + (i + 1) * e };
     });
     const lleno = t >= T2, hechas = porciones.filter(p => t >= p.u1 - 1e-9).length;
     const rotulos = [
-      { id: 'D', texto: igual('D', tD, total), color: null, en: [A.W * 0.45, A.H + (caso === 'camiones' ? 3.4 : caso === 'torta' ? 2.9 : 1.5), A.F / 2], ver: true },
+      { id: 'D', texto: igual('D', tD, total), color: null, en: [A.W * 0.45, A.H + (caso === 'camiones' ? 3.6 + x * 0.5 : caso === 'torta' ? 1.4 : 1.5), A.F / 2], ver: true },
       { id: 'd', texto: igual('d', td, d), color: 'c-i', en: A.enD, ver: true },
       { id: 'q', texto: igual('q', tq, q), color: 'c-f', en: A.enQ, ver: lleno },
-      { id: 'r', texto: igual('r', tr, r), color: 'c-o', en: [X + 1.5, r ? 2.1 : 0.6, z0 - (Math.max(1, filas) - 1) * 0.75], ver: lleno },
+      { id: 'r', texto: igual('r', tr, r), color: 'c-o', en: [X + cols / 2 + 0.3, r ? 2.3 : 0.6, z0 - (Math.max(1, filas) - 1) * 0.75], ver: lleno },
     ];
     const nom = c.nombre[partes === 1 ? 0 : 1];
     const alt = `${tD} vale ${total} con x = ${x}: ${partes} ${nom} de ${porParte} cubos y ${r === 0 ? 'ninguno suelto' : r === 1 ? '1 suelto' : `${r} sueltos`}.`;
@@ -111,7 +111,7 @@
       D: tD, d: td, q: tq, r: tr, total, piso: d, alto: q, resto: r, lleno, hechas, partes, porParte, nombre: nom,
       datos: { escena: 'division', caso, x, k, t, lleno, porciones, sueltos, contorno: A.contorno || null, marcados: A.marcados || null, cotas: A.cotas, rotulos,
         // Lo que ocupa todo, con los sueltos: de aquí sale el encuadre.
-        caja: { min: [-1.2, 0, -0.3], max: [X + 4.2, A.H, A.F + 0.8] }, medida: { W: A.W, H: A.H, F: A.F }, alt },
+        caja: { min: [c.porCapas ? -1.9 - x * 0.2 : -1, 0, -0.3], max: [X + cols * 1.5 - 0.4, A.H + (caso === 'camiones' ? 2.4 : 0.5), A.F + 0.8] }, medida: { W: A.W, H: A.H, F: A.F }, alt },
     };
   }
   // Dónde está una parte (o un cubo suelto) en t: antes de su turno no se ve; después llega y se queda.
