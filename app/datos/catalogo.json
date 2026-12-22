@@ -3862,7 +3862,9 @@
       "archivo": "/contenido/teoria/aritmetica/conjuntos.js",
       "requiere": [
        "/nucleo/kit/piezas/arit-venn.js",
-       "/nucleo/kit/piezas/arit-tabla.js"
+       "/nucleo/kit/piezas/arit-tabla.js",
+       "/nucleo/conjuntos3d.js",
+       "/nucleo/kit/piezas/ari-conjuntos-3d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -3872,7 +3874,7 @@
        "potencia": "Cada elemento duplica los subconjuntos",
        "cartesiano": "Pares con orden"
       },
-      "terminos": 27
+      "terminos": 28
      }
     },
     {
