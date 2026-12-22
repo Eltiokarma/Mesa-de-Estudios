@@ -75,7 +75,7 @@
   const deFrente = n => ({ giro: -Math.atan2(n[0], n[2]) * 180 / Math.PI, inclinacion: Math.atan2(n[1], Math.hypot(n[0], n[2])) * 180 / Math.PI });
   const VISTAS = { carpa: { giro: -38, inclinacion: 12 }, techo: { giro: -35, inclinacion: 14 }, vela: { giro: 0, inclinacion: 10 }, cometa: { giro: -28, inclinacion: 8 }, mural: { giro: -36, inclinacion: 14 } };
   const DICE = {
-    carpa: (b, h, S) => `Carpa: un paño triangular de base ${num(b)} m y altura ${num(h)} m, medida sobre la tela. El mástil, vertical, mide ${num(0.8 * h)} m. Área del paño: ${num(S)} m².`,
+    carpa: (b, h, S) => `Carpa: una cara triangular de base ${num(b)} m y altura ${num(h)} m, medida sobre la tela. El mástil, vertical, mide ${num(0.8 * h)} m. Área de la cara: ${num(S)} m².`,
     techo: (b, h, S) => `Techo: una cara en trapecio, con bases de ${num(b + 4)} m y ${num(b)} m y altura ${num(h)} m, medida sobre el techo. Del alero a la cumbrera sube ${num(0.6 * h)} m. Área de la cara: ${num(S)} m².`,
     vela: (b, h, S) => `Vela triangular de base ${num(b)} m y altura ${num(h)} m. Área: ${num(S)} m².`,
     cometa: (b, h, S) => `Cometa con varillas a escuadra de ${num(b)} dm y ${num(h)} dm. Área: ${num(S)} dm².`,
