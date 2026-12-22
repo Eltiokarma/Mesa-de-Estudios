@@ -11,7 +11,7 @@ test('el respaldo es un SVG sano y puro, con todas las partículas del motor y s
     assert.ok(s.startsWith('<svg') && !/NaN|undefined|Infinity/.test(s), `${caso} ${m} ${t}`);
     assert.equal(s, P.dibujar(d));
     assert.equal(s.split('class="kit-particula"').length - 1, d.grupos.reduce((n, g) => n + g.puntos.length, 0));
-    for (const r of d.rotulos) assert.ok(s.includes(r.texto), r.texto);
+    for (const r of d.rotulos.filter(x => !x.oculto)) assert.ok(s.includes(r.texto), r.texto);
   }
 });
 

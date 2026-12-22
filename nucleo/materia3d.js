@@ -67,7 +67,7 @@
       const w = pasan * G_FIG;
       return { grupos: [bolas('O', 'O', 0.065, g.O), bolas('H', 'H', 0.042, g.H), bolas('arena', 'arena', 0.055, granos)],
         liquidos: [{ id: 'agua', x: 0, y: 0.06, r: V.r - 0.03, alto: w * HV + 0.001, mat: 'agua' }],
-        rotulos: [{ en: [0.75, 2.45, 0], texto: 'arena' }, { en: [0.8, 0.55, 0], texto: 'agua, H₂O' }, { en: [-0.75, 2, 0], texto: 'papel filtro' }],
+        rotulos: [{ en: [1.15, 2.5, 0], texto: 'arena' }, { en: [1.1, 0.6, 0], texto: 'agua, H₂O' }, { en: [-1.2, 1.95, 0], texto: 'papel filtro' }],
         masas: { pasa: w, queda: TOTAL - m - w, solido: m }, listo: pasan === nA };
     },
     destilar(m, t) {
@@ -89,7 +89,7 @@
       }
       return { grupos: [bolas('O', 'O', 0.065, g.O), bolas('H', 'H', 0.042, g.H), bolas('Na', 'Na', 0.055, na), bolas('Cl', 'Cl', 0.078, cl)],
         liquidos: [{ id: 'agua', x: V.x, y: 0.06, r: V.r - 0.03, alto: w * HV + 0.001, mat: 'agua' }],
-        rotulos: [{ en: [-1, 0.42, 0.75], texto: 'sal: Na⁺ y Cl⁻' }, { en: [1.15, 1.02, 0.4], texto: 'agua, H₂O' }, { en: [0.25, 2.1, 0], texto: 'tubo frío' }],
+        rotulos: [{ en: [-1.1, 0.12, 0.8], texto: 'sal: Na⁺ y Cl⁻' }, { en: [1.3, 1.25, 0.4], texto: 'agua, H₂O' }, { en: [0.45, 2.3, 0], texto: 'tubo frío' }],
         masas: { pasa: w, queda: TOTAL - m - w, solido: m }, listo: pasan === nA };
     },
     iman(m, t) {
@@ -108,7 +108,7 @@
       const w = Math.round(pegadas / n * m * 100) / 100;
       return { grupos: [Object.assign(bolas('hierro', 'hierro', 0.022, hierro), { ejes, largo: 0.17 }), bolas('arena', 'arena', 0.05, arena)],
         liquidos: [], iman: im,
-        rotulos: [{ en: [-1.1, 0.2, 0.75], texto: 'arena' }, { en: [0.5, 0.1, 0.75], texto: 'limaduras de hierro' }],
+        rotulos: [{ en: [-1.3, 0.05, 0.95], texto: 'arena' }, { en: t > 0.72 ? [im[0] - 0.5, im[1] + 0.95, 0] : [0.4, 0, 0.95], texto: 'limaduras de hierro' }],
         masas: { pasa: w, queda: m - w, solido: TOTAL - m }, listo: pegadas === n };
     },
     decantar(m, t) {
@@ -131,7 +131,7 @@
         liquidos: [{ id: 'agua', x: 0, y: 0.06, r: V.r - 0.03, alto: w * HV + 0.001, mat: 'agua' },
           { id: 'abajo', x: 0, y: C.y0, r: C.r - 0.02, alto: hA + hO * (1 - sube) + 0.001, mat: 'agua' },
           { id: 'aceite', x: 0, y: C.y0 + hA + hO * (1 - sube), r: C.r - 0.02, alto: hO * sube + 0.001, mat: 'aceite' }],
-        rotulos: [{ en: [0.72, 2.45, 0], texto: 'aceite' }, { en: [0.75, 0.55, 0], texto: 'agua, H₂O' }, { en: [-0.6, 1.32, 0], texto: 'llave' }],
+        rotulos: [{ en: [1, C.y0 + hA + hO / 2 + 0.1, 0], texto: 'aceite' }, { en: [1.1, 0.55, 0], texto: 'agua, H₂O' }, { en: [-0.9, 1.3, 0], texto: 'llave' }],
         masas: { pasa: w, queda: TOTAL - m - w, solido: m }, listo: pasan === nA };
     },
     yodo(m, t) {
@@ -146,7 +146,7 @@
       }
       const w = gas * G_FIG;
       return { grupos: [bolas('I', 'I', 0.1, I)], liquidos: [], gas: w / 40,
-        rotulos: [{ en: [1.25, 1.9, 0], texto: 'yodo gas, I₂' }, { en: [-1.1, 0.4, 0.5], texto: 'yodo sólido, I₂' }],
+        rotulos: [{ en: [1.25, 2.6, 0], texto: 'yodo gas, I₂', oculto: gas === 0 }, { en: [-1.2, 0.1, 0.8], texto: 'yodo sólido, I₂', oculto: gas === n }],
         masas: { pasa: w, queda: m - w, antes: m, despues: m }, listo: gas === n };
     },
     papel(m, t) {
@@ -174,7 +174,7 @@
       }
       const q = quemadas * G_UNIDAD, k = q / MOLAR.celulosa;
       return { grupos: [bolas('C', 'C', 0.07, C), bolas('O', 'O', 0.066, O), bolas('H', 'H', 0.042, H)], liquidos: [], papel: 1 - pinza((t - 0.05) / 0.85), llama: t > 0.03 && t < 0.9,
-        rotulos: [{ en: [-1.1, 0.35, 0.5], texto: 'papel: C, H y O' }, { en: [1.2, 2.1, 0], texto: t > 0.5 ? 'CO₂ y H₂O' : 'oxígeno, O₂' }],
+        rotulos: [{ en: [-1.2, 0.1, 0.8], texto: 'papel: C, H y O', oculto: quemadas === n }, { en: [1.2, 2.6, 0], texto: t > 0.5 ? 'CO₂ y H₂O' : 'oxígeno, O₂' }],
         masas: { queda: m - q, O2: 6 * MOLAR.O2 * k, CO2: 6 * MOLAR.CO2 * k, H2O: 5 * MOLAR.H2O * k, antes: m * (1 + 6 * MOLAR.O2 / MOLAR.celulosa) }, listo: quemadas === n };
     },
   };

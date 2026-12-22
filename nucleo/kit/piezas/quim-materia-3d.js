@@ -7,7 +7,7 @@
  * datos = { escena, caso, m, t, vista, alt,
  *   grupos: [{ id, el (símbolo de elemento, o 'arena' | 'hierro'), r, puntos, ejes, largo }]  siempre los mismos en un caso
  *   liquidos: [{ id, x, y (base), r, alto, mat }]   iman: [x, y]   gas: 0..1   papel: 0..1   llama: sí o no
- *   rotulos: [{ en, texto }] }
+ *   rotulos: [{ en, texto, oculto }] }
  * Los átomos llevan el color de su elemento (nucleo/elementos.js). Los objetos son de prueba (data-prueba), con código.
  */
 (function (root, fabrica) {
@@ -63,7 +63,7 @@
     for (const o of vidrios(d.caso)) tubo(o, OBJ.vidrio, `fill-opacity="0.25" stroke="${OBJ.borde}"`);
     const ps = lista(d.grupos).flatMap(g => g.puntos.map(p => ({ q: p2(p), r: g.r * K * E * (g.ejes ? 1.6 : 1), el: g.el }))).sort((a, b) => a.q[2] - b.q[2]);
     for (const p of ps) out.push(`<circle class="kit-particula" cx="${n(p.q[0])}" cy="${n(p.q[1])}" r="${n(p.r)}" fill="${colorDe(p.el)}"/>`);
-    for (const r of lista(d.rotulos)) { const q = p2(r.en); out.push(`<text x="${n(Math.max(50, Math.min(W - 50, q[0])))}" y="${n(q[1])}" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">${esc(r.texto)}</text>`); }
+    for (const r of lista(d.rotulos).filter(x => !x.oculto)) { const q = p2(r.en); out.push(`<text x="${n(Math.max(50, Math.min(W - 50, q[0])))}" y="${n(q[1])}" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">${esc(r.texto)}</text>`); }
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(alt(d))} Vista plana." class="kit-svg" font-family="inherit">${out.join('')}</svg>`;
   }
 
@@ -89,7 +89,7 @@
     plano: d => dibujar(d),
     vista: vistaDe,
     clave: d => d.caso,
-    distancia: () => 8.6,
+    distancia: () => 7.5,
     construir(T, grupo, d, e, h) {
       const osc = h.oscuro(), V = p => new T.Vector3(...aEsc(p)), mat = (c, o) => h.material(c, o), tocables = [], SEG = h.SEG;
       const pon = (geo, m, p, g) => { const x = new T.Mesh(geo, m); if (p) x.position.copy(V(p)); (g || grupo).add(x); return x; };
@@ -143,7 +143,7 @@
       }
       if (caso === 'yodo' || caso === 'papel') {
         const F = M.FRASCO, tapa = F.y0 + F.alto;
-        cil([0, tapa + 0.05, 0], F.r + 0.12, F.r + 0.12, 0.1, OBJ.metal);
+        cil([0, tapa + 0.05, 0], F.r + 0.12, F.r + 0.12, 0.1, OBJ.vidrio, vidrio(0.45)); aro(0, tapa + 0.1, F.r + 0.12, 0.025, OBJ.metal);   // tapa de vidrio: se ve adentro desde arriba
         if (caso === 'yodo') { cil([0, 0.09, 0], F.r + 0.1, F.r + 0.1, 0.18, OBJ.metalOsc);
           vivos.gas = cil([0, F.y0 + F.alto / 2, 0], F.r + 0.04, F.r + 0.04, F.alto - 0.04, OBJ.gas, vidrio(0)); }
         else {
@@ -204,7 +204,7 @@
         q.papel.visible = d.papel > 0.01; q.hoja.scale.y = Math.max(0.01, d.papel); q.hoja.position.y = d.papel * 0.5 * K; q.borde.position.y = d.papel * K; q.borde.visible = d.papel < 1;
         q.llama.forEach((c, i) => { c.visible = !!d.llama; c.scale.set(1, 1 + 0.18 * Math.sin(d.t * 90 + i * 2), 1); c.position.set(...aEsc([c.userData.x, 0.24 + d.papel + 0.16, -0.45])); });
       } else if (q.llama) q.llama.forEach(c => c.scale.set(1, late, 1));
-      lista(d.rotulos).forEach((r, i) => { const w = q.rotulos[i]; if (w && w.texto !== r.texto) { w.texto = r.texto; h.moverEtiqueta(w.el, w.pos, r.texto); } });
+      lista(d.rotulos).forEach((r, i) => { const w = q.rotulos[i]; if (!w) return; w.pos.set(...aEsc(r.en)); w.texto = r.texto; w.el.style.visibility = r.oculto ? 'hidden' : ''; h.moverEtiqueta(w.el, w.pos, r.texto); });
       return true;
     },
   };
