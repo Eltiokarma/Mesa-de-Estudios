@@ -65,7 +65,7 @@ test('lectura: 12 palabras o menos, con los números de los rótulos', () => {
   assert.equal(txt({ p: 'radio', caso: 'na-cl' }), 'Radio: Na 190 pm > Cl 79 pm');
   assert.equal(txt({ p: 'ei', caso: 'excepciones' }), 'Contra la tendencia: N supera a O   ·   Be supera a B');
   assert.equal(txt({ p: 'en', caso: 'f-i' }), 'EN: F 3,98 > I 2,66');
-  assert.equal(txt({ p: 'ae', caso: 'na-cl' }), 'AE: Na −53 · Cl −349 kJ/mol · más alta: Cl');
+  assert.equal(txt({ p: 'ae', caso: 'na-cl' }), 'AE: Na −53 · Cl −349 kJ/mol   ·   más alta: Cl');
   for (const p of TD.IDS) for (const caso of TD.ORDEN_CASOS) assert.ok(Kit.palabras(txt({ p, caso })) <= 12, `${p} ${caso}`);
 });
 
