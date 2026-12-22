@@ -6144,7 +6144,9 @@
       "archivo": "/contenido/teoria/trigonometria/reduccion-al-primer-cuadrante.js",
       "requiere": [
        "/nucleo/kit/piezas/trig-plano.js",
-       "/nucleo/kit/piezas/trig-pos.js"
+       "/nucleo/kit/piezas/trig-pos.js",
+       "/nucleo/reduccion3d.js",
+       "/nucleo/kit/piezas/trig-reduccion-3d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -6154,7 +6156,7 @@
        "mayores-negativos": "Primero se quitan las vueltas",
        "cofuncion": "Con 90° y 270°, la cofunción"
       },
-      "terminos": 56
+      "terminos": 59
      },
      "apertura": "/contenido/aperturas/trigonometria/reduccion-al-primer-cuadrante.js"
     },

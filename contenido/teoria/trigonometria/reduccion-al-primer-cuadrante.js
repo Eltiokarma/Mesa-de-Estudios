@@ -2120,7 +2120,46 @@
   const CTR_GIRO = { id: 'g', etiqueta: 'θ', color: 'c-h', min: -720, max: 1080, paso: 15, inicio: 855, unidad: '°', decimales: 0 };
   const parejaDe = val => { const [a, sg] = RELS[val.rel]; return a + sg * val.g; };   // el ángulo de P′
   const MAS_180 = RELS.findIndex(([a, sg]) => a === 180 && sg > 0), MENOS_90 = RELS.findIndex(([a, sg]) => a === 90 && sg < 0);
+  // Mesa «reducir-3d» (Mesa 8, 22 dic; pieza trig-reduccion-3d con nucleo/reduccion3d.js): cada objeto lleva a P al primer
+  // cuadrante con un movimiento que sale del plano. La lectura da θ y las coordenadas, no la regla: los giros de las Predice no salen.
+  const R3 = () => (typeof require === 'function' && typeof module === 'object' ? require('../../../nucleo/reduccion3d.js') : self.Reduccion3D);
+  const r3 = val => R3().escena(val);
+  const par3 = q => ['(', { t: f(q[0], 1), v: 'c-i' }, '; ', { t: f(q[1], 1), v: 'c-o' }, ')'];
+  const mesaReducir3d = {
+    id: 'reducir-3d', titulo: 'P viaja al primer cuadrante', pieza: 'trig-reduccion-3d',
+    consigna: 'P, a 10 unidades del origen, viaja al primer cuadrante. Cambia φ y gira la figura para ver su camino.',
+    controles: [
+      { id: 'caso', etiqueta: 'Objeto', opciones: [{ valor: 'rampa', texto: 'Rampa' }, { valor: 'cuaderno', texto: 'Cuaderno' }, { valor: 'quiosco', texto: 'Quiosco' }, { valor: 'mapa', texto: 'Mapa' }, { valor: 'servilleta', texto: 'Servilleta' }], inicio: 'rampa' },
+      { id: 'phi', etiqueta: 'φ', color: 'c-h', min: 5, max: 85, paso: 10, inicio: 35, unidad: '°', decimales: 0 },
+      { id: 't', etiqueta: 'Avance', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 18, modo: 'rebota' } },
+    ],
+    dibujo: val => ({ datos: r3(val).datos, estado: {} }),
+    lectura: val => { const e = r3(val); return [th, ' = ', { t: `${gr(e.base)} + ${gr(e.phi)} = ${gr(e.theta)}`, v: 'c-h' }, SEP, 'P', ...par3(e.P), ' → P′', ...par3(e.Pf)]; },
+    invitaciones: [
+      { texto: 'En la rampa, estaciona el auto a más de 9 m a la derecha del centro.',
+        logrado: val => val.caso === 'rampa' && r3(val).Pf[0] > 9,
+        bien: 'El auto baja 6 m en dos vueltas y queda justo debajo de donde estaba.',
+        pista: 'El cateto turquesa mide cuánto se aparta el auto hacia la derecha.' },
+      { texto: 'En el mapa, haz que P′ llegue a más de 8 cm sobre el eje x.',
+        logrado: val => val.caso === 'mapa' && r3(val).Pf[1] > 8,
+        bien: 'P empezó igual de lejos, pero debajo del eje x: doblar no estira el papel.',
+        pista: 'Mueve φ hasta que el cateto naranja mida más de 8 cm.' },
+      { texto: 'Pausa la tapa del quiosco cuando P esté lo más lejos de la pared.',
+        logrado: val => val.caso === 'quiosco' && Math.abs(r3(val).giros[0] - 90) < 1,
+        bien: 'La tapa quedó horizontal. De frente, P parece estar en el eje x; de costado, no.',
+        pista: 'Mira el quiosco de costado y detén el avance a la mitad del camino.' },
+      { texto: 'En la servilleta, consigue que la volteada final deje a P donde ya estaba.',
+        logrado: val => val.caso === 'servilleta' && r3(val).phi === 45,
+        bien: 'P quedó sobre la diagonal, que es el eje de la volteada.',
+        pista: 'Lo que está sobre el eje de un giro no cambia de lugar.' },
+      { texto: 'Guarda el cuaderno y el mapa con la misma medida de α.',
+        logrado: (val, gs) => { const c = gs.concat([val]); return gs.length > 0 && c.some(a => a.caso === 'cuaderno' && c.some(b => b.caso === 'mapa' && r3(a).alfa === r3(b).alfa)); },
+        bien: 'Los dos triángulos son iguales, aunque empezaron en cuadrantes distintos.',
+        pista: 'Guarda el cuaderno. En el mapa, mueve φ hasta leer la misma α.' },
+    ],
+  };
   const laboratorio = [
+    mesaReducir3d,
     {
       id: 'cualquier-giro', titulo: 'Cualquier giro, paso a paso', pieza: PZ,
       consigna: 'Gira P hasta tres vueltas, en cualquier sentido, y elige la razón. La lectura quita las vueltas y da α y el signo.',
@@ -2204,7 +2243,7 @@
     version: '0.2.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js'],
+    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js', '/nucleo/reduccion3d.js', '/nucleo/kit/piezas/trig-reduccion-3d.js'],
     letras: { 'θ': 'el ángulo que se reduce', 'α': 'el ángulo de referencia de θ', 'β': 'otro ángulo del mismo problema',
       'φ': 'un ángulo agudo junto a 90°, 180°, 270° o 360°', P: 'la punta del objeto, en el lado final', 'P′': 'el reflejo o la gemela de P',
       x: 'la abscisa de P', y: 'la ordenada de P', r: 'el largo de la flecha, del aspa o el radio', n: 'un número entero de vueltas' },
@@ -2264,6 +2303,7 @@
     },
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov).
     laboratorioIdeas: {
+      'reducir-3d': ['misma-razon', 'mayores-negativos', 'cofuncion'],
       'cualquier-giro': ['mayores-negativos', 'misma-razon'],
       'siete-relaciones': ['cofuncion', 'opuestos'],
     },
