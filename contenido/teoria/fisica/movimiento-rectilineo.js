@@ -2225,6 +2225,64 @@
         pista: 'Guarda uno cuando salga la cola, cambia solo la velocidad y guarda otro.' },
     ],
   };
+  // La misma idea en plano (22 dic 2026, auditoría del laboratorio): la muestra del «2D bello» que pidió Gerson, junto a
+  // la 3D para compararlas. El mismo motor (nucleo/rectilineo3d.js) con velocidad y distancia en números, para que se
+  // arrastren sobre el dibujo: la recta se inclina, la distancia se corre en la regla y el reloj se lleva con el dedo.
+  const r2 = val => rectilineo3d().escena({ caso: val.caso, v: val.v, d: val.d, t: val.t });
+  const g2 = val => Kit.piezas['fis-rectilineo-2d'].geometria(r2(val).datos);
+  const V_RIO = () => rectilineo3d().V_RIO;
+  const mesaPista2d = {
+    id: 'pista-y-grafica-2d', titulo: 'La pista y su gráfica', pieza: 'fis-rectilineo-2d',
+    consigna: 'Cada móvil deja su recta. Inclínala, corre la distancia o lleva el reloj. El reloj va al triple; los vehículos, fuera de escala.',
+    controles: [
+      { id: 'caso', etiqueta: 'Situación', opciones: [{ valor: 'frente', texto: 'Buses de frente' }, { valor: 'alcance', texto: 'Alcance' }, { valor: 'tren', texto: 'Tren y túnel' }, { valor: 'vuelta', texto: 'Ida y vuelta' }, { valor: 'rio', texto: 'Bote en el río' }], inicio: 'frente' },
+      { id: 'v', etiqueta: 'Velocidad', color: 'c-o', min: 4, max: 16, paso: 1, inicio: 10, unidad: 'm/s', decimales: 0 },
+      { id: 'd', etiqueta: 'Distancia', color: 'c-f', min: 80, max: 240, paso: 20, inicio: 120, unidad: 'm', decimales: 0 },
+      { id: 't', etiqueta: 'Reloj, t', color: 'c-i', min: 0, max: 30, paso: 0.1, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 3, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: r2(val).datos, estado: {} }),
+    lectura: val => {
+      const r = r2(val);
+      if (r.caso === 'vuelta') return [pdx(`Δx = ${f(r.xs[0], 1)} m`), `; recorrido: ${f(r.recorrido, 1)} m`];
+      if (r.caso === 'tren') return r.llego ? ['Cruzó en ', pt(`${f(r.tClave, 1)} s`), ': túnel más tren, ', pdx(`${fm(r.D + 90)} m`)] : ['Frente en ', px(`${f(r.xs[0], 1)} m`), ', cola en ', px(`${f(r.xs[1], 1)} m`)];
+      if (r.caso === 'rio') return ['Bote en ', px(`${f(r.xs[0], 1)} m`), ', tronco en ', px(`${f(r.xs[1], 1)} m`), ': los separan ', pD(`${f(r.xs[0] - r.xs[1], 1)} m`)];
+      if (r.llego) return [r.caso === 'frente' ? 'Se encontraron a los ' : 'Lo alcanzó a los ', pt(`${f(r.tClave, 1)} s`), ', en ', px(`x = ${f(r.xClave, 1)} m`)];
+      return ['Los separan ', pD(`${f(r.xs[1] - r.xs[0], 1)} m`)];
+    },
+    invitaciones: [
+      { texto: 'En «Alcance», inclina la recta hasta que lo alcance antes de los 10 s.',
+        logrado: val => { const r = r2(val); return r.caso === 'alcance' && r.tClave < 10; },
+        bien: 'Más rápido, recta más empinada: la separación se cierra antes.',
+        pista: 'Sube la velocidad del bus de atrás o acorta la ventaja.' },
+      { texto: 'Haz que los buses de frente se encuentren justo en x = 120 m.',
+        logrado: val => { const r = r2(val); return r.caso === 'frente' && Math.abs(r.xClave - 120) < 1e-9; },
+        bien: 'Se encuentran donde las rectas se cortan: la misma x en el mismo t.',
+        pista: 'El otro bus viene a 8 m/s. Prueba con 200 m de separación.' },
+      { texto: 'Haz que el tren cruce el túnel entero en 15 s justos.',
+        logrado: val => { const r = r2(val); return r.caso === 'tren' && Math.abs(r.tClave - 15) < 1e-9; },
+        bien: 'Para cruzar, el frente avanza el largo del túnel más el del tren.',
+        pista: 'El tren mide 90 m. En 15 s tiene que avanzar túnel más tren.' },
+      { texto: 'En «Ida y vuelta», pausa con el mototaxi de regreso en la partida.',
+        logrado: val => { const r = r2(val); return r.caso === 'vuelta' && r.llego; },
+        bien: 'Recorrió ida y vuelta, pero terminó donde empezó: su desplazamiento es 0.',
+        pista: 'Con poca velocidad no le alcanza el tiempo: súbela o acerca el mercado.' },
+      { texto: 'Haz que el bote llegue al muelle en 12 s justos.',
+        logrado: val => { const r = r2(val); return r.caso === 'rio' && Math.abs(r.tClave - 12) < 1e-9; },
+        bien: 'Desde la orilla, el bote lleva su velocidad en el agua más la de la corriente.',
+        pista: 'La corriente lo lleva 2 m/s más rápido de lo que dice su velocidad.' },
+      { texto: 'Guarda dos encuentros de frente en el mismo lugar, con distinta velocidad.',
+        logrado: (val, gs) => { const ok = q => q.caso === 'frente', x = q => r2(q).xClave; return ok(val) && gs.some(q => ok(q) && q.v === val.v && q.d === val.d) && gs.some(q => ok(q) && q.v !== val.v && Math.abs(x(q) - x(val)) < 1e-9); },
+        bien: 'El mismo lugar en otro instante: los dos cortes quedan a la misma altura.',
+        pista: 'A 12 m/s con 200 m se encuentran en 120 m. Busca otro par.' },
+    ],
+    arrastres: [
+      { id: 'reloj', etiqueta: 'reloj', color: 'c-i', donde: val => { const g = g2(val); return g.reloj; }, mover: (p, val) => ({ t: g2(val).tDe(p.x) }) },
+      { id: 'distancia', etiqueta: 'distancia', color: 'c-f', donde: val => g2(val).distancia, mover: (p, val) => ({ d: g2(val).dDe(p.x) }) },
+      // La manija de la recta va a los 5 s: lo que subió en 5 s, entre 5, es la velocidad. En el río se le quita la corriente.
+      { id: 'recta', etiqueta: 'inclinación de la recta', color: 'c-o', donde: val => g2(val).pendiente,
+        mover: (p, val) => { const g = g2(val); return { v: (g.xDe(p.y) - g.x0) / g.tPend - (val.caso === 'rio' ? V_RIO() : 0) }; } },
+    ],
+  };
 
   return {
     unidad: 'fisica.movimiento-rectilineo',
@@ -2233,7 +2291,7 @@
     calidad: 2,
     requiere: ['/nucleo/kit/piezas/fis-combi.js', '/nucleo/kit/piezas/fis-sonido.js', '/nucleo/kit/piezas/fis-xt.js', '/nucleo/kit/piezas/fis-pista.js',
       '/nucleo/kit/piezas/fis-rio.js', '/nucleo/kit/piezas/fis-ventana.js',
-      '/nucleo/rectilineo3d.js', '/nucleo/kit/piezas/fis-rectilineo-3d.js'],
+      '/nucleo/rectilineo3d.js', '/nucleo/kit/piezas/fis-rectilineo-3d.js', '/nucleo/kit/piezas/fis-rectilineo-2d.js'],
     colores: COLORES,
     // En una recta, las magnitudes con dirección son números con signo (decisiones, 18 nov): la unidad no escribe «⃗».
     notacion: { vectores: false, motivo: 'En una recta, v, a y Δx son números con signo sobre el eje: el signo hace de flecha. La flecha se dibuja sobre la combi y el eje lleva su «+».' },
@@ -2299,6 +2357,7 @@
     // con MRUV y caída libre (son de la aceleración y de la gráfica v–t). Las ideas sin mesa propia aportan su juego.
     laboratorio: [
       mesaPista3d,
+      mesaPista2d,
       {
         id: 'encuentro-libre', titulo: 'Encuentro con todo libre', pieza: 'fis-combi',
         consigna: 'Elige dónde sale el mototaxi, qué tan rápido va cada uno y hacia dónde. Busca un encuentro a los 10 s.',
@@ -2328,6 +2387,7 @@
     // A qué idea pertenece cada mesa (Gerson, 16 nov). La historia de Galileo se fue con la caída libre (propuesta §8).
     laboratorioIdeas: {
       'pista-y-grafica-3d': ['grafica-xt', 'desplazamiento-distancia', 'encuentro', 'velocidad-relativa'],
+      'pista-y-grafica-2d': ['grafica-xt', 'desplazamiento-distancia', 'encuentro', 'velocidad-relativa'],
       'encuentro-libre': ['encuentro'],
     },
     ideas: [mru, graficaXt, medias, encuentro, relativa],
