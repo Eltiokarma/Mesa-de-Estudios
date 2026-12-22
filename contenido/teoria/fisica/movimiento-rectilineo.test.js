@@ -45,7 +45,7 @@ test('partición: cada unidad con sus ideas, sus mesas y sus palabras, sin repet
     assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
     assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
   }
-  assert.deepEqual(mruv.laboratorio.map(m => m.id).sort(), ['fotos-3d', 'ida-vuelta', 'pista-libre', 'recta-vt']);
+  assert.deepEqual(mruv.laboratorio.map(m => m.id).sort(), ['ida-vuelta', 'pista-libre', 'recta-vt']);
   const t1 = new Set(def.glosario.map(g => Glosario.clave(g.termino)));
   for (const g of mruv.glosario) assert.ok(!t1.has(Glosario.clave(g.termino)), `«${g.termino}» en las dos unidades`);
   assert.ok(mruv.historia && !def.historia, 'la historia de Galileo se fue con la caída libre');
