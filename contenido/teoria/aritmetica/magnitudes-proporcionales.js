@@ -2435,7 +2435,7 @@
     { valor: 'muro', texto: 'Obreros y muro' }, { valor: 'linterna', texto: 'Linterna' }];
   const mesaParejas3d = {
     id: 'parejas-3d', titulo: 'Cuatro parejas que cambian juntas', pieza: 'ari-proporcion-3d',
-    consigna: 'Elige una escena y cambia n: caños, obreros, metros a la pared o grupos de 8 dientes. Las horas solo cuentan en el muro. El tiempo va acelerado.',
+    consigna: 'Elige una escena y cambia n: caños, grupos de 8 dientes, obreros o metros. Las horas solo cuentan en el muro. El tiempo va acelerado.',
     controles: [
       { id: 'caso', etiqueta: 'Escena', opciones: LUGARES3, inicio: 'tanque' },
       { id: 'n', etiqueta: 'n', color: 'c-o', min: 1, max: 6, paso: 1, inicio: 2, decimales: 0 },
@@ -2457,7 +2457,7 @@
         pista: 'Busca cuántos litros por minuto, multiplicados por 15, dan 600.' },
       { texto: 'Guarda dos tanques: uno con el doble de caños que el otro.',
         logrado: (val, gs) => val.caso === 'tanque' && gs.some(q => q.caso === 'tanque' && q.n === val.n) && gs.some(q => q.caso === 'tanque' && (q.n === 2 * val.n || val.n === 2 * q.n)),
-        bien: 'Con el doble de caños, el tiempo queda en la mitad: caños y tiempo son inversamente proporcionales.',
+        bien: 'Con el doble de caños, el tiempo es la mitad: son magnitudes inversamente proporcionales.',
         pista: 'Guarda el tanque con 2 caños, cambia a 4 y guarda otra vez.' },
       { texto: 'Haz que la rueda dorada dé justo 3 vueltas.',
         logrado: val => val.caso === 'engranajes' && Math.abs(p3(val).y - 3) < 1e-9,
@@ -2469,7 +2469,7 @@
         pista: 'Obreros por horas tiene que dar 24, porque 24 × 4 = 96.' },
       { texto: 'Aleja la linterna hasta que cada cuadro reciba 4 rayos.',
         logrado: val => val.caso === 'linterna' && Math.abs(p3(val).y - 4) < 1e-9,
-        bien: 'A 3 m, los 36 rayos se abren sobre 3 × 3 = 9 cuadros: la luz es inversamente proporcional al cuadrado de la distancia.',
+        bien: 'A 3 m, los 36 rayos se reparten entre 3 × 3 = 9 cuadros.',
         pista: 'Los 36 rayos se reparten entre n × n cuadros.' },
     ],
   };

@@ -2294,7 +2294,7 @@
   const m3 = val => mezclas3d().escena(val);
   const LABORATORIO = [{
     id: 'balanza-3d', titulo: 'La media en equilibrio', pieza: 'arit-mezclas-3d',
-    consigna: 'El apoyo parte del centro y camina hasta que la regla queda a nivel: ahí está el valor de la mezcla. Cambia las cantidades y gira.',
+    consigna: 'El apoyo camina hasta que la regla queda a nivel: ahí está el valor de la mezcla. Cambia las cantidades y gira.',
     controles: [
       { id: 'caso', etiqueta: 'Mezcla', opciones: [{ valor: 'cafe', texto: 'Café' }, { valor: 'jugo', texto: 'Refresco' }, { valor: 'pintura', texto: 'Pintura' }, { valor: 'oro', texto: 'Oro' }], inicio: 'cafe' },
       { id: 'C1', etiqueta: 'Cantidad de la izquierda (C₁)', color: 'c-o', min: 1, max: 9, paso: 1, inicio: 3, decimales: 0 },
@@ -2304,14 +2304,14 @@
     dibujo: val => ({ datos: m3(val).datos, estado: {} }),
     lectura: val => {
       const r = m3(val);
-      if (!r.nivel) return [`El apoyo no está en su sitio: la regla cae a la ${r.tilt > 0 ? 'izquierda' : 'derecha'}`];
+      if (!r.nivel) return [`La regla todavía cae a la ${r.tilt > 0 ? 'izquierda' : 'derecha'}`];
       const que = { cafe: 'Cada kilo sale a ', jugo: 'Zumo en la mezcla: ', pintura: 'Azul en la mezcla: ', oro: 'La aleación es de ' }[r.caso];
       return [que, F(r.valor), ...(r.caso === 'oro' ? [` (ley ${f3(r.media / 24)})`] : [])];
     },
     invitaciones: [
       { texto: 'Mezcla los cafés para que cada kilo salga a S/ 33.',
         logrado: val => val.caso === 'cafe' && Math.abs(m3(val).media - 33) < 1e-9,
-        bien: 'Hay tres veces más del café caro, y S/ 33 está tres veces más cerca de S/ 36 que de S/ 24.',
+        bien: 'Va el triple del caro: 33 está a 3 de 36 y a 9 de 24.',
         pista: 'S/ 33 está cerca de S/ 36: tiene que haber más del café de la derecha.' },
       { texto: 'Lleva el apoyo lo más cerca que puedas de una punta de la regla.',
         logrado: val => Math.min(m3(val).frac, 1 - m3(val).frac) < 0.1 + 1e-9,
@@ -2321,14 +2321,14 @@
         logrado: (val, gs) => { const igual = q => q.caso === val.caso && q.C1 === val.C1 && q.C2 === val.C2; return gs.some(igual) && gs.some(q => q.caso === val.caso && !igual(q) && Math.abs(m3(q).media - m3(val).media) < 1e-9); },
         bien: 'Si las dos cantidades crecen en la misma razón, la media no cambia.',
         pista: 'Guarda una mezcla, duplica las dos cantidades y guarda la otra.' },
-      { texto: 'Prepara una pintura con 2000A0% de azul.',
+      { texto: 'Prepara una pintura con 20 % de azul.',
         logrado: val => val.caso === 'pintura' && Math.abs(m3(val).media - 20) < 1e-9,
-        bien: 'Con el doble de blanca, el tono queda más cerca del blanco: 20 está a 20 de 0 y a 40 de 60.',
+        bien: 'Va el doble de blanca: 20 está a 20 de 0 y a 40 de 60.',
         pista: 'El 20 está más cerca de 0 que de 60: hace falta más pintura blanca.' },
       { texto: 'Funde los dos oros para obtener una aleación de 15 quilates.',
         logrado: val => val.caso === 'oro' && Math.abs(m3(val).media - 15) < 1e-9,
-        bien: 'Va el triple de oro de 12 quilates: 15 está a 3 de 12 y a 9 de 24.',
-        pista: 'Mira las distancias: de 12 a 15 hay 3 quilates y de 15 a 24 hay 9.' },
+        bien: 'Va el triple del de 12: 15 está a 3 de 12 y a 9 de 24.',
+        pista: 'Mira las distancias: de 12 a 15 hay 3 y de 15 a 24, 9.' },
     ],
   }];
 
