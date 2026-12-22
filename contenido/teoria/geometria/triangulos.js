@@ -3212,35 +3212,41 @@
     dibujo: v => ({ datos: t3(v).datos, estado: {} }),
     lectura: v => {
       const r = t3(v);
-      if (r.caso === 'doblez') return [junto('m∠BAD ≈ '), dH(gr(Math.round(r.bad))), ', ', junto('m∠DAC ≈ '), dH(gr(Math.round(r.dac))), ' y ', junto('m∠ADC ≈ '), dH(gr(Math.round(r.adc)))];
+      if (r.caso === 'doblez') return [junto('m∠BAD ≈ '), dH(gr(r.par[0])), ', ', junto('m∠DAC ≈ '), dH(gr(r.par[1])), ' y ', junto('m∠ADC ≈ '), dH(gr(Math.round(r.adc)))];
       if (r.caso === 'varillas') return ['Con ', dO(junto(`BC = ${f(r.x, 1)} cm`)), r.toca ? ', las puntas se tocan y dibujan un arco' : ', las puntas no se tocan'];
-      const [a, b, c] = r.angulos.map(x => dH(gr(x)));
+      const [a, b, c] = r.escritos.map(x => dH(`${x}°`));
       if (r.caso === 'cajita') return [!r.junta ? 'Las puntas no se juntan' : r.recto ? 'Las puntas se juntan sobre la hoja' : `Las puntas se juntan a unos ${f(r.alto, 1)} cm de altura`];
       return [junto('m∠A ≈ '), a, ', ', junto('m∠B ≈ '), b, ' y ', junto('m∠C ≈ '), c];
     },
-    // Retos comprobados con escena(): el mismo cálculo que dibuja. El primero toca la idea central y compara dos guardados.
+    // Retos comprobados con escena(): el mismo cálculo que dibuja. Todos se cumplen al guardar (revisión de la Mesa 8): la
+    // distancia se hereda al cambiar de caso, y un reto que mirara solo el caso y la distancia se cumplía sin mover nada.
+    // Entre los cinco piden 6 casos guardados, el tope de una mesa: caben sin reemplazar ninguno.
     invitaciones: [
       { texto: 'En «Tres puntas», guarda dos triángulos distintos y compara cómo quedan las puntas al cerrarse.',
         logrado: (v, gs) => new Set(gs.filter(g => g.caso === 'puntas').map(g => g.x)).size >= 2,
         testigo: [{ caso: 'puntas', x: 5, t: 100 }, { caso: 'puntas', x: 10, t: 100 }],
-        bien: 'En los dos, las puntas llenan el borde: ni sobra papel ni queda un hueco.',
+        bien: 'Déjalas cerrar: en los dos, las puntas llenan el borde, sin sobras ni huecos.',
         pista: 'Guarda uno, cambia la distancia desde B y guarda el otro.' },
-      { texto: 'En «Doblez por A», haz que la base BC caiga sobre su misma recta.',
-        logrado: v => t3(v).clase === 'altura',
+      { texto: 'En «Doblez por A», guarda un doblez que deje la base BC sobre su misma recta.',
+        logrado: (v, gs) => gs.some(g => t3(g).clase === 'altura'),
+        testigo: [{ caso: 'doblez', x: 3.5, t: 100 }],
         bien: 'El doblez es la altura: forma 90° con BC a los dos lados.',
-        pista: 'Mira el ángulo del doblez con la base mientras cambias la distancia desde B.' },
-      { texto: 'En «Doblez por A», haz que el lado AC caiga sobre el lado AB.',
-        logrado: v => t3(v).clase === 'bisectriz',
+        pista: 'Mira el ángulo del doblez con la base mientras cambias la distancia desde B. Después guarda.' },
+      { texto: 'En «Doblez por A», guarda un doblez que lleve el lado AC sobre el lado AB.',
+        logrado: (v, gs) => gs.some(g => t3(g).clase === 'bisectriz'),
+        testigo: [{ caso: 'doblez', x: 6.5, t: 100 }],
         bien: 'El doblez es la bisectriz: deja en A dos ángulos iguales.',
-        pista: 'Compara los dos ángulos que el doblez deja en A.' },
-      { texto: 'En «Cajita», haz que las tres puntas se junten en el aire.',
-        logrado: v => { const r = t3(v); return r.caso === 'cajita' && r.junta && !r.recto; },
-        bien: 'El triángulo es acutángulo. Sus tres puntas llegan al mismo lugar y cierran la cajita.',
-        pista: 'Mira el mayor de los tres ángulos y busca que se haga más chico.' },
-      { texto: 'En «Varillas», busca una distancia BC con la que las puntas nunca se toquen.',
-        logrado: v => { const r = t3(v); return r.caso === 'varillas' && !r.toca; },
+        pista: 'Compara los dos ángulos que el doblez deja en A. Después guarda.' },
+      { texto: 'En «Cajita», guarda una cajita que cierre en el aire.',
+        logrado: (v, gs) => gs.some(g => { const r = t3(g); return r.caso === 'cajita' && r.junta && !r.recto; }),
+        testigo: [{ caso: 'cajita', x: 3, t: 100 }],
+        bien: 'Cierra porque el triángulo es acutángulo: sus tres ángulos miden menos de 90°.',
+        pista: 'Mira el mayor de los tres ángulos y busca que se haga más chico. Después guarda.' },
+      { texto: 'En «Varillas», guarda una distancia BC con la que las puntas nunca se toquen.',
+        logrado: (v, gs) => gs.some(g => { const r = t3(g); return r.caso === 'varillas' && !r.toca; }),
+        testigo: [{ caso: 'varillas', x: 13, t: 50 }],
         bien: 'Gira la escena: las dos cúpulas no se cruzan, así que no hay triángulo.',
-        pista: 'Lleva la distancia hacia uno de sus extremos y mira las cúpulas.' },
+        pista: 'Lleva la distancia hacia uno de sus extremos, mira las cúpulas y guarda.' },
     ],
   };
 
