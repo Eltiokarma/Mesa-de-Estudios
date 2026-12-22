@@ -523,7 +523,7 @@
         pista: 'Los cuadrados de los tres netos tienen que sumar 9.' },
       { texto: 'Detén el día cuando la sombra apunte justo al sur.',
         logrado: val => { const r = r3(val); return r.caso === 'sombra' && r.sombra.hacia === 'sur'; },
-        bien: 'Es mediodía. El lado contrario de la sombra señala el norte.',
+        bien: 'Es mediodía. En marzo, en el sur del Perú, el Sol pasa por el norte y la sombra apunta al sur.',
         pista: 'Pausa cuando la sombra esté más corta.' },
       { texto: 'Guarda dos viajes del mototaxi con el mismo final y distinto camino.',
         logrado: (val, gs) => gs.some((a, i) => gs.some((b, j) => j > i && a.caso === 'ciudad' && b.caso === 'ciudad' && !mismaRuta(a, b) && r3(a).camino !== r3(b).camino && r3(a).neto.join() === r3(b).neto.join())),
