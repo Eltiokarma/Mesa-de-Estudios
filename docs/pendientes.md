@@ -36,6 +36,10 @@ Las tres etapas se terminaron en paralelo, una sesión por etapa, con el mismo m
 - **Pendiente de la app:** «mol/L» se parte cuando «mol» es término del glosario.
 - **Siguiente:** la revisión de Gerson (`docs/revision-14-etapas.md`, más las decisiones de las etapas 15 a 17) y la Etapa 18 (filas en `docs/investigacion/etapas-17-20/`).
 
+## Al 22 dic: pantalla del laboratorio rehecha (rama `claude/laboratorio-pantalla`, sin integrar)
+
+Gerson pidió rehacer la pestaña «Laboratorio» de la teoría: en computadora el dibujo se iba de la pantalla al mover los controles. Ahora es un banco de trabajo (dibujo y lectura fijos, barra de mesa, un solo botón principal, controles que no actúan apagados). El molde, la auditoría con sus números, lo que falta y la lista de fallas de las otras pestañas están en `docs/laboratorio.md`. App v330 en esa rama. Espera el visto bueno de Gerson para integrarse. Siguiente, cuando lo dé: llevar el mismo molde a «Juega» y «Mira» de cada idea, que tienen la misma falla.
+
 ## Cómo arrancar una sesión nueva
 
 ```bash

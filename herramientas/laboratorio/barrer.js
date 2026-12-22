@@ -52,7 +52,7 @@ const medir = () => new Promise(fin => {
       const f = [];
       if (!dentro(dibujo)) f.push('dibujo fuera');
       else if (!destapado(dibujo)) f.push('dibujo tapado');
-      if (lec.textContent.trim() && !dentro(lec)) f.push('lectura fuera');
+      if (lec.textContent.trim()) { if (!dentro(lec)) f.push('lectura fuera'); else if (!destapado(lec)) f.push('lectura tapada'); }
       if (!dentro(c)) f.push('control fuera'); else if (!destapado(c)) f.push('control tapado');
       return f;
     };

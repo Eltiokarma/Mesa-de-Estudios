@@ -746,35 +746,44 @@
 
   // Qué controles actúan en el caso elegido (22 dic 2026, docs/laboratorio.md): en una mesa con varios casos (un control
   // de opciones que elige «semáforo», «sube y baja»…), algunos controles no cambian nada en ciertos casos y no deben
-  // verse como activos. Devuelve { idControl: true | false }. Un control actúa si, con las opciones como están, moverlo
-  // cambia el dibujo, la lectura o una manija; se prueba con los demás deslizadores en su inicio, su mínimo y su máximo,
-  // así el resultado depende solo del caso (las opciones) y no salta mientras se desliza. Un control puede decirlo él
-  // mismo con `actua: valores => boolean`, que manda sobre la prueba. Si algo falla al probar, el control cuenta como activo.
+  // verse como activos. Devuelve { idControl: true | false }. Un control actúa si, con las demás opciones como están,
+  // moverlo cambia el dibujo, la lectura o una manija en alguna de estas situaciones: los deslizadores en su inicio, en
+  // su mínimo o en su máximo, o uno solo de ellos recorriendo su rango (hasta 24 valores) con el resto en el inicio. Así
+  // el resultado depende solo del caso (las opciones) y no salta mientras se desliza, y se encuentra un control que
+  // importa en un único valor de otro («≤» o «<» solo cambia algo en el borde). Un control puede decirlo él mismo con
+  // `actua: valores => boolean`, que manda sobre la prueba. Si algo falla al probar, el control cuenta como activo.
   function actuan(juego, valores) {
     const ctr = (juego && juego.controles) || [], arr = (juego && juego.arrastres) || [], out = {};
-    const firma = v => { try {
-      return JSON.stringify([juego.dibujo(v), juego.lectura ? juego.lectura(v) : '', arr.map(a => a.donde(v))], (k, x) => (typeof x === 'function' ? '' : x));
-    } catch (e) { return null; } };
+    const memo = new Map();
+    const firma = v => {
+      const k = JSON.stringify(v);
+      if (!memo.has(k)) { let f = null; try {
+        f = JSON.stringify([juego.dibujo(v), juego.lectura ? juego.lectura(v) : '', arr.map(a => a.donde(v))], (kk, x) => (typeof x === 'function' ? '' : x));
+      } catch (e) { f = null; } memo.set(k, f); }
+      return memo.get(k);
+    };
     const actual = Object.assign(inicio(juego), valores || {});
-    const bases = ['inicio', 'min', 'max'].map(cual => {
-      const b = {};
-      for (const c of ctr) b[c.id] = c.opciones ? actual[c.id] : c[cual];
-      return b;
-    });
+    const base = cual => { const b = {}; for (const c of ctr) b[c.id] = c.opciones ? actual[c.id] : c[cual]; return b; };
+    const recorrido = c => { const n = Math.floor((c.max - c.min) / c.paso + 1e-9), salto = Math.max(1, Math.ceil(n / 23));
+      const vs = []; for (let k = 0; k <= n; k += salto) vs.push(ajustar(c, c.min + k * c.paso)); return vs; };
     for (const c of ctr) {
       if (typeof c.actua === 'function') { let r = true; try { r = c.actua(Object.assign({}, actual)) !== false; } catch (e) { r = true; } out[c.id] = r; continue; }
       const otros = c.opciones ? c.opciones.map(o => o.valor)
         : [c.min, c.max, ajustar(c, (c.min + c.max) / 2), ajustar(c, c.inicio + c.paso), ajustar(c, c.inicio - c.paso)];
-      let actua = false;
-      for (const b of bases) {
+      const cambia = b => {
         const f0 = firma(b);
-        if (f0 === null) { actua = true; break; }
+        if (f0 === null) return true;
         for (const x of otros) {
           if (x === b[c.id]) continue;
           const f = firma(Object.assign({}, b, { [c.id]: x }));
-          if (f === null || f !== f0) { actua = true; break; }
+          if (f === null || f !== f0) return true;
         }
-        if (actua) break;
+        return false;
+      };
+      let actua = ['inicio', 'min', 'max'].some(cual => cambia(base(cual)));
+      if (!actua) {
+        const b0 = base('inicio');
+        actua = ctr.some(s => s !== c && !s.opciones && recorrido(s).some(x => cambia(Object.assign({}, b0, { [s.id]: x }))));
       }
       out[c.id] = actua;
     }

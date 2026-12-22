@@ -65,3 +65,13 @@ test('el validador rechaza un `actua` que no es función', () => {
   const copia = Object.assign({}, def, { laboratorio: def.laboratorio.map((m, k) => (k ? m : Object.assign({}, m, { controles: m.controles.map((c, i) => (i ? c : Object.assign({}, c, { actua: 'siempre' }))) }))) });
   assert.ok(T.problemas(copia, { sinReglas: true }).some(p => /actua es una función/.test(p)));
 });
+
+test('un control que solo importa en un valor exacto de otro también actúa', () => {
+  // «≤» o «<» cambia la lectura únicamente cuando |x − 2| = 3 (x = 5 o x = −1), que no es el inicio, el mínimo ni el máximo.
+  const borde = {
+    controles: [{ id: 'x', etiqueta: 'x', min: -3, max: 7, paso: 1, inicio: 6 }, { id: 'rel', etiqueta: 'Signo', opciones: [{ valor: '≤', texto: '≤' }, { valor: '<', texto: '<' }] }],
+    dibujo: v => ({ datos: { x: v.x } }),
+    lectura: v => [Math.abs(v.x - 2) === 3 ? (v.rel === '≤' ? 'cumple' : 'no cumple') : String(Math.abs(v.x - 2) < 3)],
+  };
+  assert.deepStrictEqual(T.actuan(borde), { x: true, rel: true });
+});
