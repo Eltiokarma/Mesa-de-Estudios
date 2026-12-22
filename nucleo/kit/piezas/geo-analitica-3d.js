@@ -119,12 +119,16 @@
     for (const l of d.lineas) s.push(seg(l.de, l.a, col(l.color), l.fino ? 1.5 : 3));
     for (const m of d.moviles) { const q = p2(m.en); s.push(`<circle data-prueba="1" cx="${n1(q[0])}" cy="${n1(q[1])}" r="4" fill="${OBJ[m.tipo] || OBJ.aceroOsc}" stroke="currentColor" stroke-width="0.6"/>`); }
     for (const p of d.puntos) { const q = p2(p.en); s.push(`<circle cx="${n1(q[0])}" cy="${n1(q[1])}" r="4" fill="${col(p.color)}"/>`); }
-    const rot = rotulos(d), pos = separar(rot.map(r => { const q = p2(r.en); return { x: q[0], y: q[1] - 11, w: r.texto.length * 6.6, h: 13 }; }), W, H);
+    const rot = rotulos(d), pos = separar(rot.map(r => { const q = p2(r.en); return { x: q[0] + r.px[0], y: q[1] + r.px[1] * 0.7, w: r.texto.length * 6.6, h: 13 }; }), W, H);
     rot.forEach((r, i) => s.push(`<text x="${n1(pos[i][0])}" y="${n1(pos[i][1] + 4)}" text-anchor="middle" font-size="12" font-weight="700" fill="${col(r.color)}">${esc(r.texto)}</text>`));
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(alt(d))} Vista plana." class="kit-svg" font-family="inherit">${s.join('')}</svg>`;
   }
-  const rotulos = d => { const R = rejilla(d); return d.puntos.map(p => ({ en: p.en, texto: p.rotulo, color: p.color }))
-    .concat(d.lineas.filter(l => l.rotulo).map(l => ({ en: l.de.map((q, i) => (q + l.a[i]) / 2), texto: l.rotulo, color: l.color })), [{ en: R.x, texto: 'x', color: '' }, { en: R.y, texto: 'y', color: '' }]); };
+  // Hacia dónde se corre cada rótulo (px) para no tapar el objeto que nombra; sin dato, arriba de su punto.
+  const CORRE = { 'dron.A': [-12, 18], 'dron.Q': [36, 6], 'dron.dx': [0, 16], 'dron.dy': [34, 4], 'carretera.dx': [0, 16], 'carretera.dy': [34, 0], 'puente.M': [0, 20], 'puente.A': [0, 18],
+    'aspersor.C': [-14, 18], 'antena.F': [-36, -12], 'antena.qd': [30, 0], 'antena.directriz': [-30, 15] };
+  const corre = (d, id) => CORRE[`${d.caso}.${id}`] || [0, -17];
+  const rotulos = d => { const R = rejilla(d); return d.puntos.map(p => ({ en: p.en, texto: p.rotulo, color: p.color, px: corre(d, p.id) }))
+    .concat(d.lineas.filter(l => l.rotulo).map(l => ({ en: l.de.map((q, i) => (q + l.a[i]) / 2), texto: l.rotulo, color: l.color, px: corre(d, l.id) })), [{ en: R.x, texto: 'x', color: '', px: [0, -17] }, { en: R.y, texto: 'y', color: '', px: [0, -17] }]); };
 
   // Mientras solo corre t, la forma no cambia y mover ubica los móviles.
   const forma = d => JSON.stringify([d.caso, d.Q, d.vista]);
@@ -174,7 +178,7 @@
       guia.onBeforeRender = (ren, esce, cam) => {
         const W = ren.domElement.clientWidth, H = ren.domElement.clientHeight; if (!W) return;
         const inv = grupo.matrixWorld.clone().invert();
-        const pos = separar(rot.map((r, i) => { const v = V(r.en).applyMatrix4(grupo.matrixWorld).project(cam); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H - 17, w: els[i].offsetWidth, h: els[i].offsetHeight }; }), W, H);
+        const pos = separar(rot.map((r, i) => { const v = V(r.en).applyMatrix4(grupo.matrixWorld).project(cam); return { x: (v.x + 1) / 2 * W + r.px[0], y: (1 - v.y) / 2 * H + r.px[1], w: els[i].offsetWidth, h: els[i].offsetHeight }; }), W, H);
         pos.forEach(([x, y], i) => h.moverEtiqueta(els[i], new T.Vector3(x / W * 2 - 1, 1 - y / H * 2, 0.5).unproject(cam).applyMatrix4(inv)));
       };
       grupo.userData.moviles = moviles; SPEC.mover(T, grupo, d);
