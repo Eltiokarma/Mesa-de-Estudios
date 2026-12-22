@@ -41,8 +41,18 @@ test('los colores de los objetos no se confunden con los de las variables', () =
     const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
     return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
   };
-  for (const [n, c] of Object.entries(P.OBJ)) for (const [v, cv] of Object.entries(P.VAR)) {
+  for (const [n, c] of Object.entries(P.OBJ).concat(Object.entries(P.NOCHE))) for (const [v, cv] of Object.entries(P.VAR)) {
     const a = ok(c), b = ok(cv), dE = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
     assert.ok(dE > 0.12, `${n} (${c}) se parece a ${v}: ${dE.toFixed(3)}`);
+  }
+});
+
+test('al girar, los rótulos se separan: ninguno pisa a otro y los que no se pisan no se mueven', () => {
+  assert.deepEqual(P.acomodar([{ x: 50, y: 50, w: 60, h: 24 }, { x: 200, y: 50, w: 60, h: 24 }]), [0, 0]);
+  assert.deepEqual(P.acomodar([{ x: 50, y: 50, w: 60, h: 24 }, { x: 60, y: 55, w: 60, h: 24 }]), [0, 21]);
+  for (const caso of ['almacen', 'huevos', 'bombones', 'reloj']) for (const N of [1, 13, 125, 143, 157, 239]) for (let giro = -180; giro < 180; giro += 15) for (const inc of [0, 28, 60, 85]) {
+    const c = M.escena({ caso, N, s: 1 }).datos.rotulos.map(r => { const q = P.girar(r.en, giro, inc); return { x: q[0] * 11.6, y: -q[1] * 11.6, w: r.texto.length * 8 + 14, h: 24 }; });
+    const y = P.acomodar(c).map((b, i) => c[i].y + b);
+    for (let i = 0; i < c.length; i++) for (let j = 0; j < i; j++) assert.ok(Math.abs(c[i].x - c[j].x) >= (c[i].w + c[j].w) / 2 || Math.abs(y[i] - y[j]) >= 24, `${caso} ${N} giro ${giro} inc ${inc}`);
   }
 });

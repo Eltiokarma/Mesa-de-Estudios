@@ -29,7 +29,7 @@
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-f': '#6b3dbd' };
   // Colores de los objetos: ninguno se parece a un color de variable; la prueba lo comprueba.
   const OBJ = {
-    caja: '#d9b98c', caja2: '#cda878', huevo: '#f0d9c0', huevo2: '#e2b999', carton: '#aaa59d', bombon: '#4a2f25', bombon2: '#5a3a2e', cubito: '#f3d06a', cubito2: '#ecc452',
+    caja: '#d9b98c', caja2: '#cda878', huevo: '#f0d9c0', huevo2: '#e2b999', carton: '#aaa59d', bombon: '#4a2f25', bombon2: '#6b4636', cubito: '#f3d06a', cubito2: '#ecc452',
     cuenta: '#8fa3b8', cuenta2: '#a3b4c6', piso: '#cfcac3', raya: '#f0cf5a', estante: '#8398b8', tabla: '#c9a272', marmol: '#e8e2da', panel: '#3b3f48',
     prendido: '#ffe27a', apagado: '#8b9098', metal: '#b9bfc6', esfera: '#f7f1e4', marca: '#3a3a40', correa: '#4a4340', aguja: '#26262b',
     gallina: '#fbf6ee', cresta: '#e8695a', pico: '#f0b43c', paja: '#e0c777', vidrio: '#cfe0e6', tapa: '#e59aa4', dulce: '#f2b8c0', dulce2: '#a9cfe0',
@@ -92,6 +92,23 @@
     return x;
   }
 
+  // En tema oscuro, el piso y la esfera bajan de luz: en claro deslumbran y tapan lo que importa.
+  const NOCHE = { piso: '#8d8884', tabla: '#8f7f72', marmol: '#aaa19b', esfera: '#d6cebf' };
+
+  // Acomoda rótulos que se pisan: cajas { x, y, w, h } (centro y tamaño, en píxeles; y hacia abajo) → cuánto baja cada una.
+  function acomodar(cajas) {
+    const baja = cajas.map(() => 0), puestas = [];
+    cajas.map((c, i) => i).sort((a, b) => cajas[a].y - cajas[b].y).forEach(i => {
+      const c = cajas[i]; let y = c.y;
+      for (let otra = true, n = 0; otra && n < 20; n++) {
+        otra = false;
+        for (const q of puestas) if (Math.abs(q.x - c.x) < (q.w + c.w) / 2 + 2 && Math.abs(q.y - y) < (q.h + c.h) / 2 + 2 - 1e-6) { y = q.y + (q.h + c.h) / 2 + 2; otra = true; }
+      }
+      baja[i] = y - c.y; puestas.push({ x: c.x, y, w: c.w, h: c.h });
+    });
+    return baja;
+  }
+
   // ---------- Respaldo plano ----------
   const n1 = x => Math.round(x * 10) / 10;
   const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -132,7 +149,7 @@
     clave: d => d.escena || '',
     distancia: d => d.distancia || 8.4,
     construir(T, grupo, d, e, h) {
-      const V = p => new T.Vector3(...aEsc(d, p)), mat = (c, o) => h.material(OBJ[c] || c, o);
+      const noche = h.oscuro(), V = p => new T.Vector3(...aEsc(d, p)), mat = (c, o) => h.material((noche && NOCHE[c]) || OBJ[c] || c, o);
       const pon = (geo, c, en, o) => { const m = new T.Mesh(geo, mat(c, o)); m.position.copy(V(en)); grupo.add(m); return m; };
       const cil = (r1, r2, alto, seg) => new T.CylinderGeometry(r1 * K, r2 * K, alto * K, seg || h.SEG), bola = (r, a, b) => new T.SphereGeometry(r * K, a || 14, b || 10);
       const inst = (geo, material, n) => { const m = new T.InstancedMesh(geo, material, n); m.frustumCulled = false; m.count = 0; grupo.add(m); return m; };
@@ -186,6 +203,16 @@
       q.rot = {};
       for (const [c, n] of Object.entries(d.caso === 'focos' ? { 'c-f': 1, 'c-o': 8, 'c-i': 8 } : { 'c-f': 1, 'c-o': 4 })) q.rot[c] = Array.from({ length: n }, () => h.etiqueta(V([0, 0, 0]), '', { color: c }));
       grupo.userData.vivos = q;
+      // Al girar, los rótulos vecinos se acercan: antes de cada cuadro se separan en la pantalla (menos en los focos, donde
+      // cada cifra va pegada a su foco). La base ubica los rótulos después de dibujar, así que ya usa el sitio nuevo.
+      if (d.caso !== 'focos') q.unidades.onBeforeRender = (renderer, escena, camara) => {
+        const cv = renderer.domElement, W = cv.clientWidth, H = cv.clientHeight, ls = q.puestos || [];
+        if (ls.length < 2 || !H) return;
+        const cajas = ls.map(l => { const m = l.en.clone().applyMatrix4(grupo.matrixWorld), z = -m.clone().applyMatrix4(camara.matrixWorldInverse).z, v = m.project(camara), w = l.el.offsetWidth, a = l.el.offsetHeight;
+          return { x: Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, (v.x + 1) / 2 * W)), y: (1 - v.y) / 2 * H, w, h: a, z }; });
+        const inv = grupo.quaternion.clone().invert(), tan = Math.tan(rad(camara.fov / 2));
+        acomodar(cajas).forEach((dy, i) => h.moverEtiqueta(ls[i].el, ls[i].en.clone().add(new T.Vector3(0, -dy * 2 * cajas[i].z * tan / H, 0).applyQuaternion(inv))));
+      };
       SPEC.mover(T, grupo, d, e, h);
       return { tocables: [q.unidades], aria: alt(d) };
     },
@@ -203,14 +230,15 @@
       if (q.cartones) { const cs = cartones(d); cs.forEach((p, i) => { m4.makeTranslation(...aEsc(d, p)); q.cartones.setMatrixAt(i, m4); }); q.cartones.count = cs.length; listo(q.cartones); }
       if (q.focos) { const c = new T.Color(); d.cifras.forEach((n, i) => { q.focos.setColorAt(i, c.set(n && d.junto ? OBJ.prendido : OBJ.apagado)); }); q.focos.instanceColor.needsUpdate = true; }
       if (q.aguja) q.aguja.rotation.y = -(d.segundos || 0) * Math.PI / 30;
+      q.puestos = [];
       for (const [c, els] of Object.entries(q.rot)) {
         const rs = lista(d.rotulos).filter(r => r.color === c);
-        els.forEach((el, i) => { const r = rs[i]; el.style.visibility = r ? '' : 'hidden'; if (r) h.moverEtiqueta(el, V(r.en), r.texto); });
+        els.forEach((el, i) => { const r = rs[i]; el.style.visibility = r ? '' : 'hidden'; if (r) { h.moverEtiqueta(el, V(r.en), r.texto); q.puestos.push({ el, en: V(r.en) }); } });
       }
       return true;
     },
   };
   const montar = (el, op) => Kit.vivo3d.montar(el, SPEC, op);
 
-  return { id: 'ari-numeracion-3d', dibujar, alt, montar, girar, forma, mallas, segmentos, cartones, escenario, OBJ, VAR, MAX_SEG };
+  return { id: 'ari-numeracion-3d', dibujar, alt, montar, girar, forma, mallas, acomodar, segmentos, cartones, escenario, OBJ, NOCHE, VAR, MAX_SEG };
 });
