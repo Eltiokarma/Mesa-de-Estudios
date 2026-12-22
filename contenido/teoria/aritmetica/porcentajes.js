@@ -7,6 +7,7 @@
  *   1. base «La base del porcentaje» (el aula de 5.º) · 2. variacion «Aumentos, descuentos y variación» (la mochila) ·
  *   3. sucesivos «Cambios sucesivos» (la casaca con dos cupones) · 4. costo-venta «Costo, venta y ganancia» (la chompa del
  *   puesto) · 5. grupos «Porcentaje de grupos juntos» (5.º A y 5.º B) · 6. igv «El IGV y el precio final» (la boleta).
+ * Laboratorio: la mesa 3D «Tres medidas que cambian» (Mesa 8, 22 dic), de la idea sucesivos; las demás ideas aportan su juego.
  * base, variacion, sucesivos, costo-venta e igv conservan su id con otra Predice; grupos es nueva; se fue el laboratorio
  * (cadena, ganancia). Avance: REHECHAS_E6 en nucleo/avance.js (prediccionPJ, estudiadaPJ).
  * No repite Magnitudes proporcionales (balanza, tanque, olla, cuadrilla, sobres, taxi, la lejía al 5 %) ni Razones.
@@ -21,7 +22,6 @@
  * Letras (letras): B, A, p, P₀, P₁, P₂, Pc, PL, Pv, G, V, I, T, y A₁, B₁, A₂, B₂ de dos grupos. «×» y «÷», nunca «·».
  * Errores: AR1, AR2 (documentados), AR3, AR4 (parciales), AR5 (hipótesis) y PC-* (hipótesis de esta unidad), en
  * docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md, «Tanto por ciento y operaciones comerciales (3 dic)».
- * Sin laboratorio propio: cada idea aporta su juego.
  *
  * Ficha de tarea (diseno-y-animacion), idea 1:
  *   Promesa: reconocer de qué cantidad se toma un porcentaje y hallar la parte, la base o el porcentaje.
@@ -2387,12 +2387,66 @@
 //GLOSARIO_MAS
   ];
 
+  // ---------- Laboratorio ----------
+  // Mesa «Tres medidas que cambian» (Mesa 8, 22 dic 2026; docs/3d.md): el largo, el ancho y el alto de una caja cambian cada
+  // uno en su porcentaje, uno después de otro. Todo sale de nucleo/porcentajes3d.js. Los controles van de 10 en 10: el 25 % de
+  // la Predice 2 no se puede poner, y ni el inicio ni los retos usan la subida y la bajada de 20 % de la Predice 3.
+  const p3 = v => (typeof module === 'object' && module.exports ? require('../../../nucleo/porcentajes3d.js') : self.Porcentajes3D).escena(v);
+  const pct3 = x => `${String(Math.round(x * 100) / 100).replace('.', ',')} %`;
+  const vol3 = x => (typeof module === 'object' && module.exports ? require('../../../nucleo/porcentajes3d.js') : self.Porcentajes3D).f(x);
+  const DE3 = ['el largo', 'el ancho', 'el alto'];
+  const medida3 = (id, etiqueta, inicio) => ({ id, etiqueta, color: 'c-i', min: -50, max: 50, paso: 10, inicio, unidad: '%', decimales: 0 });
+  const mesaMedidas3d = {
+    id: 'medidas-3d', titulo: 'Tres medidas que cambian', pieza: 'ari-porcentaje-3d',
+    consigna: 'Cambia cada medida y gira la figura: de frente no se ve todo. El contorno naranja es el tamaño inicial.',
+    controles: [
+      { id: 'caso', etiqueta: 'Escena', opciones: [{ valor: 'cubitos', texto: 'Cubitos' }, { valor: 'piscina', texto: 'Piscina' }, { valor: 'empaque', texto: 'Cereal' }, { valor: 'camion', texto: 'Camión' }, { valor: 'casas', texto: 'Dos casas' }], inicio: 'cubitos' },
+      medida3('l', 'Largo', 30), medida3('a', 'Ancho', 10), medida3('h', 'Alto', -20),
+      { id: 't', etiqueta: 'Avance', min: 0, max: 1, paso: 0.02, inicio: 0, decimales: 2, auto: { velocidad: 0.12, modo: 'repite' } },
+    ],
+    dibujo: v => ({ datos: p3(v).datos, estado: {} }),
+    lectura: v => {
+      const e = p3(v), cuenta = `${e.producto} = ${vol3(e.volumen)} ${e.unidad}`;
+      if (e.caso === 'casas') {
+        if (e.listo) return ['Las dos terminan en ', F(`${vol3(e.volumen)} ${e.unidad}`), ': el ', F(pct3(e.porciento)), ' de 100 cm³'];
+        return e.paso ? ['A tiene ', F(pct3(e.dos.a)), ' del volumen inicial; B, ', F(pct3(e.dos.b))] : ['A empieza por el largo; B, por el alto'];
+      }
+      if (e.listo) return [`${cuenta}: el `, F(pct3(e.porciento)), ` de ${vol3(e.inicial)}${e.caso === 'cubitos' ? '' : ` ${e.unidad}`}`];
+      if (!e.paso) return [`Al inicio: ${cuenta}`];
+      const k = e.paso - 1;
+      return [e.p[k] ? `Cambia ${DE3[k]}: ${cuenta}` : `No cambia ${DE3[k]}: ${cuenta}`];
+    },
+    invitaciones: [
+      { texto: 'Baja igual las tres medidas del bloque y deja menos de la mitad de los cubitos.',
+        logrado: v => { const e = p3(v); return e.caso === 'cubitos' && e.listo && v.l < 0 && v.l === v.a && v.a === v.h && e.porciento < 50; },
+        bien: 'Con 30 % menos en cada medida ya quedan solo 343 de los 1000 cubitos.',
+        pista: 'Con 10 % menos en cada medida quedan 729 cubitos. Sigue bajando las tres.' },
+      { texto: 'Guarda dos piscinas con el mismo volumen y distinta profundidad.',
+        logrado: (v, gs) => { const e = p3(v); return e.caso === 'piscina' && e.listo && gs.some(g => { const o = p3(g); return o.caso === 'piscina' && o.volFinal === e.volFinal && g.h !== v.h; }); },
+        bien: 'Desde arriba parecen distintas; la profundidad compensa la diferencia.',
+        pista: 'Guarda una piscina y luego intercambia el porcentaje del alto con otro.' },
+      { texto: 'Haz una caja de cereal que de frente se vea igual y tenga 30 % menos.',
+        logrado: v => { const e = p3(v); return e.caso === 'empaque' && e.listo && v.l === 0 && v.h === 0 && v.a === -30; },
+        testigo: [{ caso: 'empaque', l: 0, a: -30, h: 0, t: 1 }],
+        bien: 'El frente es el mismo y faltan 1080 cm³. Solo se nota de costado.',
+        pista: 'El frente muestra el largo y el alto. ¿Qué medida no se ve?' },
+      { texto: 'Duplica al menos el volumen del camión sin subir ninguna medida más de 30 %.',
+        logrado: v => { const e = p3(v); return e.caso === 'camion' && e.listo && Math.max(v.l, v.a, v.h) <= 30 && e.porciento >= 200; },
+        bien: 'Pasaste de 20 m³ a más de 40 m³ con subidas de hasta 30 %.',
+        pista: 'Sube las tres medidas: cada una agranda también lo que ya creció.' },
+      { texto: 'En las dos casas, súbele a una medida, bájale a otra y termina en 84 cm³.',
+        logrado: v => { const e = p3(v); return e.caso === 'casas' && e.listo && Math.abs(e.volFinal - 84) < 1e-6 && Math.max(v.l, v.a, v.h) > 0; },
+        bien: 'Las casas pasan por volúmenes distintos y terminan iguales.',
+        pista: 'Deja una medida sin cambio y prueba con 30 % menos en otra.' },
+    ],
+  };
+
   return {
     unidad: 'aritmetica.porcentajes',
-    version: '0.3.0',
+    version: '0.4.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/arit-porcentaje.js'],
+    requiere: ['/nucleo/kit/piezas/arit-porcentaje.js', '/nucleo/porcentajes3d.js', '/nucleo/kit/piezas/ari-porcentaje-3d.js'],
     letras: {
       B: 'la base: la cantidad que vale el 100 %',
       A: 'la parte: el p % de la base',
@@ -2417,6 +2471,8 @@
       pregunta: '¿Cómo compararías dos rebajas de tiendas distintas?',
       fuente: { titulo: 'O’Connor y Robertson, Luca Pacioli — MacTutor', url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Pacioli/' },
     },
+    laboratorio: [mesaMedidas3d],
+    laboratorioIdeas: { 'medidas-3d': ['sucesivos'] },
     ideas: IDEAS,
   };
 });
