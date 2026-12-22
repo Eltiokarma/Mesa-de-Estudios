@@ -26,7 +26,7 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/kit/piezas/geo-figura.js'), require('../../../nucleo/kit/piezas/geo-objeto.js'))
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/kit/piezas/geo-figura.js'), require('../../../nucleo/kit/piezas/geo-objeto.js'), require('../../../nucleo/kit/piezas/geo-redondos-3d.js'))
     : fabrica(root.Kit, root.Kit.piezas['geo-figura'], root.Kit.piezas['geo-objeto']);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
@@ -2306,12 +2306,49 @@
     ],
   };
 
+  // Mesa 0, en 3D (Mesa 7, 22 dic 2026; docs/3d.md): cinco cosas redondas que se mueven solas. Todo sale de
+  // nucleo/redondos3d.js (pieza geo-redondos-3d): la figura, la lectura y los retos usan el mismo número.
+  const redondos3d = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/redondos3d.js') : self.Redondos3D);
+  const m3 = v => redondos3d().medir(v);
+  const mesaRedondos = {
+    id: 'redondos-3d', titulo: 'Cinco cosas redondas', pieza: 'geo-redondos-3d',
+    consigna: 'Elige una y mira cómo se mueve. Cambia r; en la colchoneta y la pista también cambia R. Gira la figura con el dedo.',
+    controles: [
+      { id: 'caso', etiqueta: 'Caso', opciones: [{ valor: 'rueda', texto: 'Rueda' }, { valor: 'pizza', texto: 'Pizza' }, { valor: 'colchoneta', texto: 'Colchoneta' }, { valor: 'cabra', texto: 'Cabra atada' }, { valor: 'pista', texto: 'Pista' }], inicio: 'rueda' },
+      { id: 'r', etiqueta: 'r', min: 2, max: 6, paso: 1, inicio: 3, unidad: '', decimales: 0, color: 'c-o' },
+      { id: 'R', etiqueta: 'R', min: 8, max: 10, paso: 1, inicio: 8, unidad: '', decimales: 0, color: 'c-i' },
+      { id: 't', etiqueta: 'avance', min: 0, max: 1, paso: 0.02, inicio: 0, unidad: '', decimales: 2, auto: { velocidad: 0.13, modo: 'repite' } },
+    ],
+    dibujo: v => ({ datos: redondos3d().escena(v).datos, estado: {} }),
+    lectura: v => {
+      const m = m3(v);
+      if (v.caso === 'rueda') return ['Una vuelta: 2π · ', dO(`${v.r}`), ` = ${kp(m.LPi)} ≈ ${f(m.L, 1)} cm`];
+      if (v.caso === 'pizza') return ['S = π · ', dO(`${v.r}`), `² = ${kp(m.SPi)} dm²`];
+      if (v.caso === 'colchoneta') return [`Canto: ${kp(m.SPi)} cm²${SEP}largo ≈ ${f(m.largo, 0)} cm`];
+      if (v.caso === 'cabra') return [`Pasto: S = ${kp(m.SPi)} m²`, m.dobla ? `${SEP}la cuerda dobla` : ''];
+      return [`La vuelta de afuera: ${kp(m.difPi)} ≈ ${f(m.dif, 1)} m más`];
+    },
+    invitaciones: [
+      { texto: 'Haz que la rueda avance más de 30 cm en una vuelta.', logrado: v => v.caso === 'rueda' && m3(v).L > 30,
+        bien: 'Una vuelta avanza el borde entero, 2πr: con 5 cm de radio, unos 31,4 cm.', pista: 'Una vuelta avanza un poco más de 6 radios.' },
+      { texto: 'Consigue una pizza que cubra 25π dm² y mira su fila.', logrado: v => v.caso === 'pizza' && m3(v).SPi === 25,
+        bien: 'La fila mide casi 5π de base por 5 de altura: 25π.', pista: 'La fila tiene base πr y altura r. ¿Qué número por sí mismo da 25?' },
+      { texto: 'Arma la colchoneta más larga que permiten los controles.', logrado: v => v.caso === 'colchoneta' && v.r === 2 && v.R === 10,
+        bien: 'El canto cubre 100π − 4π = 96π cm². Entre 2 cm de grueso, unos 151 cm.', pista: 'Busca el rollo más grande con el tubo más chico.' },
+      { texto: 'Haz que la cuerda de la cabra doble en otra esquina.', logrado: v => v.caso === 'cabra' && m3(v).dobla > 0,
+        bien: 'La pared mide 4 m. Lo que sobra de cuerda gira en la otra esquina y suma dos cuartos de círculo.', pista: 'La cuerda tiene que medir más que la pared de 4 m.' },
+      { texto: 'Guarda dos pistas de distinto r en las que la vuelta de afuera sea igual de más larga.',
+        logrado: (v, gs) => v.caso === 'pista' && gs.some(g => g.caso === 'pista' && g.r !== v.r && g.R - g.r === v.R - v.r) && gs.some(g => g.caso === 'pista' && g.r === v.r && g.R === v.R),
+        bien: 'Solo cuenta la separación de los carriles: 2πR − 2πr = 2π(R − r).', pista: 'Sube r y R lo mismo: la separación no cambia.' },
+    ],
+  };
+
   return {
     unidad: 'geometria.longitud-y-areas-circulares',
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/redondos3d.js', '/nucleo/kit/piezas/geo-redondos-3d.js'],
     historia: {
       texto: 'Arquímedes, en Siracusa, encerró un círculo entre dos polígonos de 96 lados, uno por dentro y otro por fuera. Así probó que el borde mide entre 223/71 y 22/7 veces el diámetro: 22/7 es un poco más que π, no su valor. Siglos después, en China, Zu Chongzhi halló 355/113.',
       pregunta: '¿Cómo se mide algo curvo con piezas rectas?',
@@ -2344,6 +2381,10 @@
       { termino: 'pupila', formas: ['pupila', 'pupilas'], def: 'Abertura redonda y negra en el centro del ojo, por donde entra la luz.',
         simple: 'El círculo negro en el centro del ojo.',
         ejemplos: ['Con poca luz, la pupila se agranda.', 'Al salir al sol, la pupila se achica.', 'El oculista mira la pupila con una linterna.'] },
+      // La mesa 3D del laboratorio.
+      { termino: 'canto', formas: ['canto'], def: 'Lado delgado de una hoja, una tabla o una moneda, donde se ve su grueso.',
+        simple: 'El borde angosto de algo plano.',
+        ejemplos: ['La moneda rueda sobre su canto.', 'En el canto del libro se ven todas sus hojas.', 'El canto de la mesa tiene una cinta de madera.'] },
       // Idea 3.
       { termino: 'sector circular', formas: ['sector circular', 'sectores circulares', 'sector', 'sectores'], def: 'Parte del círculo entre dos radios y el arco que los une.',
         simple: 'Un pedazo de círculo con punta en el centro, como una tajada.',
@@ -2378,9 +2419,10 @@
         simple: 'El brazo con goma que limpia el vidrio del auto.',
         ejemplos: ['Con la lluvia, las plumillas van y vienen.', 'La goma de la plumilla se cambia cada año.', 'Una plumilla gastada deja rayas de agua.'] },
     ],
-    laboratorio: [mesaSector, mesaCorona, mesaLunulas],
+    laboratorio: [mesaRedondos, mesaSector, mesaCorona, mesaLunulas],
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea).
     laboratorioIdeas: {
+      'redondos-3d': ['pi', 'area-del-circulo', 'arco-y-sector', 'segmento-y-corona', 'trapecio-circular-y-lunulas'],
       'sector-libre': ['arco-y-sector'],
       'corona-y-trapecio': ['segmento-y-corona', 'trapecio-circular-y-lunulas'],
       'lunulas-libres': ['trapecio-circular-y-lunulas'],

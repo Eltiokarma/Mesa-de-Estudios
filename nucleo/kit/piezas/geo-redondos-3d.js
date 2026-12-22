@@ -24,7 +24,7 @@
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e' };
   const OBJ = {
     madera: '#d2b48c', maderaOsc: '#5a4a3e', regla: '#f3e3a8', tinta: '#33303a', cuaderno: '#6f86c4', papel: '#f7f4ec', lapiz: '#e8c33f', jebe: '#3b3d44',
-    acero: '#b4bcc4', aceroOsc: '#565d66', marca: '#e8567c', mantel: '#efe9e1', vaso: '#a9d3e6', loza: '#f4f1ec', queso: '#f3cf6b', quesoB: '#f7e2a0', corteza: '#d6a261',
+    acero: '#b4bcc4', aceroOsc: '#4a4550', marca: '#e8567c', mantel: '#efe9e1', vaso: '#a9d3e6', loza: '#f4f1ec', queso: '#f3cf6b', quesoB: '#f7e2a0', corteza: '#d6a261',
     aceituna: '#3a3b30', pisoGim: '#c9c5cf', espuma: '#8f9fd6', canto: '#f0d35e', carton: '#c9a97c', botella: '#8cc3dd', pasto: '#86ab62', comido: '#d3e58f',
     adobe: '#ecd9b8', teja: '#cf8b6d', vidrio: '#a9cfe0', lana: '#fbf8f2', piel: '#d9ab86', pista: '#e3b5a4',
   };

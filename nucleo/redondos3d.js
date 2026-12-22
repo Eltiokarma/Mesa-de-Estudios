@@ -128,7 +128,13 @@
       objs.push(caja('puerta', [2.6, 0.85, 0.02], [0.9, 1.7, 0.06], 'maderaOsc'), caja('ventana', [-0.02, 1.4, -2], [0.06, 0.8, 1], 'vidrio'), caja('ventana2', [4.02, 1.4, -2], [0.06, 0.8, 1], 'vidrio'));
       objs.push(cil('estaca', [-0.05, 0.4, 0.05], [0.14, 0.8, 0.14], 'maderaOsc'));
       const e = 0.5, tr = [];
-      for (let i = 0; i < Math.round(N * q); i++) { const A = cabra(r, (i + 1e-6) / N), B = cabra(r, (i + 1) / N - 1e-9); tr.push([[A.centro[0], 0.03, A.centro[1]], [A.pos[0], 0.03, A.pos[1]], [B.pos[0], 0.03, B.pos[1]]]); if (A.centro[0] !== B.centro[0] || A.centro[1] !== B.centro[1]) tr.push([[B.centro[0], 0.03, B.centro[1]], [A.pos[0], 0.03, A.pos[1]], [B.pos[0], 0.03, B.pos[1]]]); }
+      // Triángulos desde donde dobla la cuerda; los cambios de esquina caen justo en un corte.
+      const sob = Math.max(0, r - CASA) * PI / 2, tot = 2 * sob + 1.5 * PI * r;
+      const cortes = [...new Set([sob / tot, 1 - sob / tot].concat(Array.from({ length: N + 1 }, (_, i) => i / N)))].sort((x, y) => x - y);
+      for (let i = 0; i + 1 < cortes.length && cortes[i + 1] <= q + 1e-9; i++) {
+        const o = cabra(r, (cortes[i] + cortes[i + 1]) / 2).centro, A = cabra(r, cortes[i]).pos, B = cabra(r, cortes[i + 1]).pos;
+        if (cortes[i + 1] - cortes[i] > 1e-9) tr.push([o, A, B].map(p => [p[0], 0.03, p[1]]));
+      }
       // La cabra mira en el sentido en que camina (perpendicular a la cuerda).
       const vx = c.pos[0] - c.centro[0], vz = c.pos[1] - c.centro[1], lv = Math.hypot(vx, vz) || 1, u = [vz / lv, -vx / lv], g = Math.atan2(-u[1], u[0]);
       // Se dibuja un poco hacia afuera de la pared, para no meterse en ella.
