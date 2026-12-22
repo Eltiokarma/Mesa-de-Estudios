@@ -2148,13 +2148,13 @@
       const lado = p.cos > 1e-12 ? 'a la derecha' : p.cos < -1e-12 ? 'a la izquierda' : 'en el eje';
       const sg = x => (x > 1e-12 ? '+' : x < -1e-12 ? '−' : '0');
       if (v.caso === 'signos') return q ? [`Cuadrante ${ROM[q]}: ${alto}, `, dO(`sen ${sg(p.sen)}`), `; ${lado}, `, dI(`cos ${sg(p.cos)}`)]
-        : [TH, ` = ${g}°: sobre un eje · `, dO(`sen ${sg(p.sen)}`), ' · ', dI(`cos ${sg(p.cos)}`)];
-      if (v.caso === 'notables') return p.textos.sen ? [dO(`sen ${g}° = ${p.textos.sen}`), ' · ', dI(`cos ${g}° = ${p.textos.cos}`)]
-        : [TH, ` = ${g}°: no es notable · `, dO(`sen ≈ ${fx(p.sen)}`)];
+        : [TH, ` = ${g}°: sobre un eje`, SEP, dO(`sen ${sg(p.sen)}`), SEP, dI(`cos ${sg(p.cos)}`)];
+      if (v.caso === 'notables') return p.textos.sen ? [dO(`sen ${ent(g)}° = ${p.textos.sen}`), SEP, dI(`cos ${ent(g)}° = ${p.textos.cos}`)]
+        : [TH, ` = ${g}°: no es notable`, SEP, dO(`sen ≈ ${fx(p.sen)}`)];
       if (v.caso === 'vueltas') return [TH, ` = ${g}° = 360° · (${ent(p.vueltas)}) + ${p.reducido}°: mismo P que ${p.reducido}°`];
       if (v.caso === 'tangente') return p.tan === null ? [TH, ` = ${g}°: el haz es vertical; `, dO('tan θ no existe')]
         : [dO(`tan θ ${p.textos.tan ? '= ' + p.textos.tan : valN(p.tan)}`), `: T está ${p.tan > 1e-12 ? 'arriba de A' : p.tan < -1e-12 ? 'abajo de A' : 'en A'}`];
-      return [dO(`sen θ ${p.textos.sen ? '= ' + p.textos.sen : valN(p.sen)}`), ` ${alto} · `, dI(`cos θ ${p.textos.cos ? '= ' + p.textos.cos : valN(p.cos)}`), ` ${lado}`];
+      return [dO(`sen θ ${p.textos.sen ? '= ' + p.textos.sen : valN(p.sen)}`), ` ${alto}`, SEP, dI(`cos θ ${p.textos.cos ? '= ' + p.textos.cos : valN(p.cos)}`), ` ${lado}`];
     },
     invitaciones: [
       { texto: 'En «Seno y coseno», haz que las dos flechas midan igual pero con signos contrarios.',

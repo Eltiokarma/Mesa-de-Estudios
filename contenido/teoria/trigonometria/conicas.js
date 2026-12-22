@@ -730,8 +730,8 @@
     const e = esfDe(v), M = e.medidas, eT = [{ v: 'c-o', t: 'e' }, ` = ${f(e.e)}`];
     if (e.tipo === 'circunferencia') return [sub('c-i', 'PF', '1'), ' = ', sub('c-d', 'PF', '2'), ` = r = ${f(M.PF1)}`, SEP, ...eT];
     if (e.tipo === 'parabola') return [PF, ' = ', PD, ` = ${f(M.PF1)}`, SEP, { v: 'c-o', t: 'e' }, ' = 1'];
-    if (e.tipo === 'hiperbola') return [sub('c-d', 'PF', '2'), ' − ', sub('c-i', 'PF', '1'), ` = ${f(M.PF2)} − ${f(M.PF1)} = `, { v: 'c-o', t: '2a' }, ` = ${f(M.dif)}`];
-    return [sub('c-i', 'PF', '1'), ' + ', sub('c-d', 'PF', '2'), ` = ${f(M.PF1)} + ${f(M.PF2)} = `, { v: 'c-o', t: '2a' }, ` = ${f(M.suma)}`];
+    if (e.tipo === 'hiperbola') return [sub('c-d', 'PF', '2'), ' − ', sub('c-i', 'PF', '1'), ' = ', { v: 'c-o', t: '2a' }, SEP, `${f(M.PF2)} − ${f(M.PF1)} = ${f(M.dif)}`];
+    return [sub('c-i', 'PF', '1'), ' + ', sub('c-d', 'PF', '2'), ' = ', { v: 'c-o', t: '2a' }, SEP, `${f(M.PF1)} + ${f(M.PF2)} = ${f(M.suma)}`];
   }
   const mesaEsferas = {
     id: 'esferas-dandelin', titulo: 'Las esferas del cono', pieza: 'trig-dandelin-3d',

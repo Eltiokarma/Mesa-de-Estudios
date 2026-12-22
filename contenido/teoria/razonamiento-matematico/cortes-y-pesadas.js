@@ -45,6 +45,7 @@
 })(typeof self !== 'undefined' ? self : this, function (Kit, MC) {
   'use strict';
   const PZ = 'rm-pesadas';
+  const SEP = '   ·   ';   // entre dos lecturas: ahí se puede partir el renglón (nucleo/ecuacion.js)
   const f0 = v => Kit.formatear(v, 0);
   const f1 = v => Kit.formatear(v, 1);
   const f2 = v => Kit.formatear(v, 2);
@@ -2102,12 +2103,12 @@
   }
   function lecturaMesa(v) {
     const e = escMesa(v);
-    if (e.caso === 'varilla') return [C, ` = ${e.hechos} de ${e.cortesTotal} ${e.cortesTotal === 1 ? 'corte' : 'cortes'} · ${e.piezas} ${e.piezas === 1 ? 'trozo' : 'trozos'}`, terminado(v, e) ? ' · trozos = cortes + 1' : ''];
-    if (e.caso === 'aro') return [C, ` = ${e.hechos} de ${e.cortesTotal} ${e.cortesTotal === 1 ? 'corte' : 'cortes'} · ${e.entera ? 'aro entero' : `${e.piezas} ${e.piezas === 1 ? 'trozo' : 'trozos'}`}`, terminado(v, e) ? ' · en el aro, cortes = trozos' : ''];
-    if (e.caso === 'estacas') return [F(`línea ${e.abierta.plantadas} de ${e.abierta.total}`), ' · ', F(`cerco ${e.cerrada.plantadas} de ${e.cerrada.total}`), ` · ${e.n} tramos`];
+    if (e.caso === 'varilla') return [C, ` = ${e.hechos} de ${e.cortesTotal} ${e.cortesTotal === 1 ? 'corte' : 'cortes'}`, SEP, `${e.piezas} ${e.piezas === 1 ? 'trozo' : 'trozos'}`, ...(terminado(v, e) ? [SEP, 'trozos = cortes + 1'] : [])];
+    if (e.caso === 'aro') return [C, ` = ${e.hechos} de ${e.cortesTotal} ${e.cortesTotal === 1 ? 'corte' : 'cortes'}`, SEP, e.entera ? 'aro entero' : `${e.piezas} ${e.piezas === 1 ? 'trozo' : 'trozos'}`, ...(terminado(v, e) ? [SEP, 'en el aro, cortes = trozos'] : [])];
+    if (e.caso === 'estacas') return [F(`línea ${e.abierta.plantadas} de ${e.abierta.total}`), SEP, F(`cerco ${e.cerrada.plantadas} de ${e.cerrada.total}`), SEP, `${e.n} tramos`];
     if (e.caso === 'falsa') {
-      if (e.fase === 'fin') { const k = e.pesadasTotal; return [NN, ` = ${e.n} · `, K, ` = ${k} ${k === 1 ? 'pesada' : 'pesadas'}: `, k > 1 ? `${POT3[k - 1]} < ${e.n} ≤ ${POT3[k]}` : `${e.n} ≤ 3`]; }
-      return [NN, ` = ${e.n} · pesada ${e.pesada + 1} de ${e.pesadasTotal} · sospechosas: ${e.sospechosas.length}`];
+      if (e.fase === 'fin') { const k = e.pesadasTotal; return [NN, ` = ${e.n}`, SEP, K, ` = ${k} ${k === 1 ? 'pesada' : 'pesadas'}: `, k > 1 ? `${POT3[k - 1]} < ${e.n} ≤ ${POT3[k]}` : `${e.n} ≤ 3`]; }
+      return [NN, ` = ${e.n}`, SEP, `pesada ${e.pesada + 1} de ${e.pesadasTotal}`, SEP, `sospechosas: ${e.sospechosas.length}`];
     }
     if (!e.posible && terminado(v, e)) return [O(`${e.n} kg`), ' no alcanza: ', I('1 + 3 + 9 = 13 kg')];
     const junto = e.enJunto.length ? [' + ', I(e.enJunto.join(' + '))] : [];
