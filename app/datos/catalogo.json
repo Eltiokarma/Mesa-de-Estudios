@@ -1789,7 +1789,9 @@
        "/nucleo/kit/piezas/quim-particulas.js",
        "/nucleo/kit/piezas/balanza.js",
        "/nucleo/kit/piezas/quim-composicion.js",
-       "/nucleo/kit/piezas/quim-mol.js"
+       "/nucleo/kit/piezas/quim-mol.js",
+       "/nucleo/mol3d.js",
+       "/nucleo/kit/piezas/quim-mol-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -1800,7 +1802,7 @@
        "formula-empirica-molecular": "Fórmula empírica y molecular",
        "leyes-ponderales": "Leyes ponderales"
       },
-      "terminos": 52
+      "terminos": 53
      },
      "apertura": "/contenido/aperturas/quimica/mol-y-composicion.js"
     },
