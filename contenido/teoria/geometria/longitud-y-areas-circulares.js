@@ -2330,7 +2330,7 @@
     },
     invitaciones: [
       { texto: 'Haz que la rueda avance más de 30 cm en una vuelta.', logrado: v => v.caso === 'rueda' && m3(v).L > 30,
-        bien: 'Una vuelta avanza el borde entero, 2πr: con 5 cm de radio, unos 31,4 cm.', pista: 'Una vuelta avanza un poco más de 6 radios.' },
+        bien: 'Una vuelta avanza el borde, 2πr: con 5 cm de radio ya son unos 31,4 cm.', pista: 'Una vuelta avanza un poco más de 6 radios.' },
       { texto: 'Consigue una pizza que cubra 25π dm² y mira su fila.', logrado: v => v.caso === 'pizza' && m3(v).SPi === 25,
         bien: 'La fila mide casi 5π de base por 5 de altura: 25π.', pista: 'La fila tiene base πr y altura r. ¿Qué número por sí mismo da 25?' },
       { texto: 'Arma la colchoneta más larga que permiten los controles.', logrado: v => v.caso === 'colchoneta' && v.r === 2 && v.R === 10,
