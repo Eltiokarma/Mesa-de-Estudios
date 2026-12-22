@@ -44,10 +44,11 @@
  *   Duda que resuelve: «"a la izquierda de" ¿quiere decir "junto a"?».
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
+  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit,
+    () => (typeof module === 'object' && module.exports ? require('../../../nucleo/orden3d.js') : root.Orden3D));
   if (typeof module === 'object' && module.exports) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, orden3d) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   function azar(s) {
@@ -2993,6 +2994,46 @@
       mover: (pt, v) => { const s = sillaCerca(cuadLab(v), pt, -1); return s === anaCuad(v) ? {} : { s: s + 1 }; } }],
   };
 
+  // Mesa «Cuatro lugares, cuatro personas» (Mesa 7, 22 dic 2026; docs/3d.md): las pistas en un lugar real que se gira.
+  // Los puestos, las pistas y la cuenta de órdenes salen de nucleo/orden3d.js, lo mismo que dibuja la pieza rm-orden-3d.
+  // Ana va en naranja y la mano derecha de todos, en turquesa, como en las otras mesas de la unidad.
+  const o3 = v => orden3d().escena(v);
+  const logra3 = (v, caso) => v.caso === caso && o3(v).todas;
+  const dosOrdenes = (g, caso) => new Set(g.filter(x => logra3(x, caso)).map(x => o3(x).orden.join())).size >= 2;
+  const mesaLugares = {
+    id: 'lugares-3d', titulo: 'Cuatro lugares, cuatro personas', pieza: 'rm-orden-3d',
+    consigna: 'Elige un lugar y ubica a los cuatro hasta cumplir las pistas. Gíralo: la mano derecha de cada uno es la turquesa.',
+    controles: [{ id: 'caso', etiqueta: 'Lugar', inicio: 'edificio', opciones: [{ valor: 'edificio', texto: 'Edificio' }, { valor: 'butacas', texto: 'Cine' }, { valor: 'mesa', texto: 'Mesa redonda' }, { valor: 'calle', texto: 'Calle' }] }]
+      .concat(G4.map((x, i) => Object.assign({ id: LETRA[x], etiqueta: `Puesto de ${x}`, min: 1, max: 4, paso: 1, inicio: i + 1, decimales: 0 }, x === 'Ana' ? { color: 'c-o' } : {}))),
+    dibujo: v => ({ datos: o3(v).datos, estado: {} }),
+    lectura: v => {
+      const r = o3(v);
+      if (!r.completo) return [`${lista(r.espera)} ${r.espera.length > 1 ? 'esperan' : 'espera'}: ese puesto está ocupado`];
+      // En la mesa, los cuatro resultados son el mismo orden girado: no se cuentan como cuatro órdenes.
+      if (r.todas && r.caso === 'mesa') return ['Cumple todas las pistas. 1 orden, en 4 giros'];
+      return r.todas ? ['Cumple todas las pistas. ', plural(r.posibles.length, 'orden posible', 'órdenes posibles')] : [`Cumple ${r.cumplidas} de ${r.estados.length} pistas`];
+    },
+    invitaciones: [
+      { texto: 'En el edificio, cumple las tres pistas. Gíralo para ver el patio.', logrado: v => logra3(v, 'edificio'),
+        bien: 'Ana y Ciro van arriba. No se sabe quién de los dos da a la calle.',
+        pista: 'Solo hay dos pisos. ¿En cuál tiene que vivir Ana para estar más arriba que Beto?' },
+      { texto: 'En el cine, guarda dos órdenes distintos que cumplan todas las pistas.', logrado: (v, g) => dosOrdenes(g, 'butacas'),
+        bien: 'Lo seguro es lo que se repite: Ana en la 2 y Beto en la 3.',
+        pista: 'Empieza por Dina: prueba un extremo, guarda y prueba el otro.',
+        testigo: [{ caso: 'butacas', a: 2, b: 3, c: 1, d: 4 }, { caso: 'butacas', a: 2, b: 3, c: 4, d: 1 }] },
+      { texto: 'En la mesa redonda, cumple las dos pistas y mira quién queda frente a Ana.', logrado: v => logra3(v, 'mesa'),
+        bien: 'Frente a Ana queda Dina, aunque ninguna pista la nombra.',
+        pista: 'Ponte en el lugar de Ana y busca su mano turquesa.' },
+      { texto: 'Guarda dos mesas redondas que cumplan las pistas, con Ana en sillas distintas.', logrado: (v, g) => dosOrdenes(g, 'mesa'),
+        bien: 'Es el mismo orden, girado: cada uno conserva a sus vecinos.',
+        pista: 'Mueve a los cuatro una silla en el mismo sentido.',
+        testigo: [{ caso: 'mesa', a: 1, b: 2, c: 4, d: 3 }, { caso: 'mesa', a: 2, b: 3, c: 1, d: 4 }] },
+      { texto: 'En la calle, encuentra el único orden que cumple las tres pistas.', logrado: v => logra3(v, 'calle'),
+        bien: 'Sin la pista de Dina habría dos órdenes; su casa impar deja uno solo.',
+        pista: 'Mira la calle desde la puerta de Ana: su derecha cambia según la acera.' },
+    ],
+  };
+
   // Mesa 4 (idea 1): las cuatro pistas de la fila, cada una se pone o se quita: ¿cuántos órdenes deja cada combinación?
   // Sin arrastre: las pistas son frases.
   const SINO = [{ valor: 1, texto: 'Sí' }, { valor: 0, texto: 'No' }];
@@ -3032,7 +3073,7 @@
     // Pasó el lector en frío y el auditor (19 nov): calidad 2, y el validador común lo exige.
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-orden.js', '/nucleo/kit/piezas/rm-tablero.js'],
+    requiere: ['/nucleo/kit/piezas/rm-orden.js', '/nucleo/kit/piezas/rm-tablero.js', '/nucleo/orden3d.js', '/nucleo/kit/piezas/rm-orden-3d.js'],
     // La tabla de letras de la unidad (molde §0.4): aquí casi no hay letras de fórmula; las personas van por su nombre.
     letras: {},
     // Glosario (docs/teoria.md, 4d): las palabras que esta unidad estrena en el curso, de 2 a 4 por idea con su `simple`.
@@ -3167,9 +3208,9 @@
           'La silla vacía también tiene vecinos y una silla enfrente.',
           'Dos sillas vacías pueden quedar juntas o separadas.'] },
     ],
-    // Laboratorio: sentar a los cuatro de la banca con el dedo, la mesa redonda de 4 a 8 con derecha y enfrente, la
+    // Laboratorio: los cuatro lugares en 3D, sentar a los cuatro de la banca con el dedo, la mesa redonda de 4 a 8 con derecha y enfrente, la
     // cuadrada con 1 a 3 sillas por lado y las pistas de la fila puestas o quitadas una a una.
-    laboratorio: [mesaFichas, mesaRonda, mesaCuad, mesaPistas],
+    laboratorio: [mesaLugares, mesaFichas, mesaRonda, mesaCuad, mesaPistas],
     historia: {
       texto: 'En 1854, George Boole publicó Las leyes del pensamiento, donde trató el razonamiento como un cálculo con clases. No inventó los acertijos de asientos, pero ayudó a escribir con precisión cómo una frase reduce las posibilidades. Ordenar es eso: ver qué opciones deja en pie cada pista.',
       pregunta: '¿Cuántos órdenes deja vivos una sola pista?',
@@ -3177,6 +3218,7 @@
     },
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea).
     laboratorioIdeas: {
+      'lugares-3d': ['posiciones', 'orden-circular', 'mesa-cuadrada'],
       'sentar-fichas': ['orden-lineal'],
       'mesa-redonda': ['orden-circular', 'mesa-cuadrada'],
       'mesa-cuadrada-libre': ['mesa-cuadrada'],
