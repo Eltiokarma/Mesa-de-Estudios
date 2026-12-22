@@ -4676,7 +4676,9 @@
        "/nucleo/kit/piezas/arit-calculadora.js",
        "/nucleo/kit/piezas/recta.js",
        "/plantillas/potenciacion/motor.js",
-       "/nucleo/kit/piezas/ari-cubitos-3d.js"
+       "/nucleo/kit/piezas/ari-cubitos-3d.js",
+       "/nucleo/cuadradoscubos3d.js",
+       "/nucleo/kit/piezas/ari-cuadrados-cubos-3d.js"
       ],
       "ideas": 6,
       "titulos": {
