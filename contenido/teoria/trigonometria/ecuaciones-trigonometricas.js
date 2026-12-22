@@ -2115,11 +2115,11 @@
   const deCaso = (v, caso) => v.caso === caso;
   const mesaEspiral = {
     id: 'plano-espiral', titulo: 'El plano que corta la espiral', pieza: 'trig-solucion-3d',
-    consigna: 'Cada espiral tiene radio 1. Mira por el eje y de costado dónde la corta el plano. Con b cambias el final del intervalo.',
+    consigna: 'Cada corte del plano con la espiral es una solución. Mírala por el eje y de costado.',
     controles: [
       { id: 'caso', etiqueta: 'Objeto', opciones: [{ valor: 'resorte', texto: 'Resorte' }, { valor: 'tobogan', texto: 'Tobogán' }, { valor: 'escalera', texto: 'Escalera' }, { valor: 'carrete', texto: 'Carrete' }], inicio: 'resorte' },
       { id: 'u', etiqueta: 'u', opciones: ['−1', '−√2/2', '√2/2', '1', '√3'].map(valor => ({ valor, texto: valor })), inicio: '√2/2' },
-      { id: 'b', etiqueta: 'b', color: 'c-h', min: 90, max: 720, paso: 90, inicio: 540, unidad: '°', decimales: 0 },
+      { id: 'b', etiqueta: 'b', color: 'c-h', min: 90, max: 720, paso: 90, inicio: 360, unidad: '°', decimales: 0 },
       { id: 'mira', etiqueta: 'Mirar', opciones: [{ valor: 'libre', texto: 'En 3D' }, { valor: 'eje', texto: 'Por el eje' }, { valor: 'lado', texto: 'De costado' }], inicio: 'libre' },
       { id: 't', etiqueta: 'Recorrido', min: 0, max: 1, paso: 0.02, inicio: 0, decimales: 2, auto: { velocidad: 0.1, modo: 'repite' } },
     ],
@@ -2129,11 +2129,11 @@
       { texto: 'Con el resorte, consigue tres soluciones.',
         logrado: v => deCaso(v, 'resorte') && s3(v).n === 3,
         bien: 'El intervalo terminó entre dos cortes: el gris que sigue ya no cuenta.',
-        pista: 'Deja u = √2/2 y acorta el tramo carmín con b.' },
+        pista: 'Deja u = √2/2 y mueve b hasta que el tramo carmín termine entre dos cortes.' },
       { texto: 'Busca una pared que el tobogán no pueda tocar.',
-        logrado: v => deCaso(v, 'tobogan') && s3(v).n === 0,
+        logrado: v => deCaso(v, 'tobogan') && Math.abs(S3().VALOR[v.u]) > 1 + 1e-9,   // no basta n = 0: con b corto, una pared que sí toca también da cero
         bien: 'La pared está a √3 del poste, más lejos que el radio, que mide 1.',
-        pista: 'Compara u con el radio de la espiral.' },
+        pista: 'Compara u con el radio de la espiral, que mide 1.' },
       { texto: 'Haz que la pared solo roce el tobogán, sin partirlo en dos.',
         logrado: v => deCaso(v, 'tobogan') && Math.abs(Math.abs(S3().VALOR[v.u]) - 1) < 1e-9,
         bien: 'La pared está justo a un radio del poste. Míralo por el eje.',
