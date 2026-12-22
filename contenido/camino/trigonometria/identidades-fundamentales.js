@@ -66,7 +66,7 @@
     } };
 
   const cuadrados = { id: 'resta-de-cuartas', nombre: 'Una diferencia de cuadrados disfrazada',
-    senal: 'Una resta de potencias pares: 4 y 4, o 2 y 2.',
+    senal: 'Se restan dos cuartas potencias: la de un seno y la de un coseno.',
     regla: [{ sup: ['a', '4'] }, ' − ', { sup: ['b', '4'] }, ' = (', { sup: ['a', '2'] }, ' + ', { sup: ['b', '2'] }, ')(', { sup: ['a', '2'] }, ' − ', { sup: ['b', '2'] }, ')'],
     generar(rng) {
       const { p, q, P, Q } = par(rng), a = rng.elegir(ANG), k = rng.entero(1, 5);
@@ -113,7 +113,9 @@
           { pregunta: '¿Qué términos juntas?', opciones: [
             { ec: [f('sen', a, 2), ' y ', f('cos', a, 2)], marca: 'c', bien: true },
             { ec: [f('sen', a, 2), ` y 2 sen ${a} · cos ${a}`], marca: 'd', porque: 'Se podría sacar factor común, pero no se reduce. Busca los dos cuadrados.' },
-            { ec: [f('cos', a, 2), ` y ${n}`], marca: 'c', porque: `Da una expresión con ${n === 1 ? 'otro cuadrado' : 'más términos'}, no más corta. Los dos cuadrados juntos valen 1.` }],
+            // Con n = 1, juntar cos² con el 1 también lleva a la respuesta: ahí va otro distractor.
+            n === 1 ? { ec: [`2 sen ${a} · cos ${a} y 1`], marca: 'd', porque: 'No son términos semejantes, así que no se juntan. Los dos cuadrados sí: suman 1.' }
+              : { ec: [f('cos', a, 2), ` y ${n}`], marca: 'c', porque: 'Da una expresión con más términos, no más corta. Los dos cuadrados juntos valen 1.' }],
           queda: { ec: fin, vale: x => w * 2 * s(x) * c(x) - (n - 1) } }],
         cierre: { texto: 'Los dos cuadrados suman 1 y solo queda el doble del producto con el número.' } };
     } };
