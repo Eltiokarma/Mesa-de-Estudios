@@ -276,12 +276,15 @@
     const guia = new T.BufferGeometry(); guia.setAttribute('position', new T.Float32BufferAttribute([...punta, xr, so.h / 2, zr], 3));
     const lg = new T.Line(guia, new T.LineDashedMaterial({ color: new T.Color(carmin), dashSize: 0.1, gapSize: 0.07 })); lg.computeLineDistances(); regla.add(lg);
     grupo.add(sinToque(regla)); vivos.regla = regla;
-    vivos.etqH = h.etiqueta(new T.Vector3(xr + 0.12, 0.15, zr), `h = ${f(so.h)}`, { color: 'c-h' });
+    // El rótulo de h va cerca de la punta de la regla: a media altura lo tapaba el de la sección (el plano parte de ahí).
+    vivos.etqH = h.etiqueta(new T.Vector3(xr + 0.12, so.h / 2 - 0.2, zr), `h = ${f(so.h)}`, { color: 'c-h' });
     // El oblicuo: su arista lateral, más gruesa y rotulada: no es la altura.
     if (!so.recto) {
       const a0 = so.arista[0], a1 = so.arista[1];
       vivos.arista = h.barra(new T.Vector3(...a0), new T.Vector3(...a1), 0.035, tinta); grupo.add(sinToque(vivos.arista));
-      vivos.etqA = h.etiqueta(new T.Vector3((a0[0] + a1[0]) / 2 - 0.25, (a0[1] + a1[1]) / 2, (a0[2] + a1[2]) / 2), `arista ${f(m.arista)}`);
+      // Su rótulo, hacia el pie de la arista (a un quinto): en el medio lo tapaba el de la sección.
+      const ka = 0.2;
+      vivos.etqA = h.etiqueta(new T.Vector3(a0[0] + ka * (a1[0] - a0[0]) - 0.3, a0[1] + ka * (a1[1] - a0[1]), a0[2] + ka * (a1[2] - a0[2])), `arista ${f(m.arista)}`);
     }
 
     // El plano que corta: una lámina de luz tenue; y la sección en su color (c-o) con su nombre y su área.
