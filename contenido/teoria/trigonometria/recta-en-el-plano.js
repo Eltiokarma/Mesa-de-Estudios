@@ -1098,7 +1098,7 @@
       const r = r3(v);
       if (r.punto) return ['Sin avance ni subida no hay recta: es un punto'];
       if (r.m === null) return [dx, ' = 0: vertical, ', th, ' = 90° y no hay pendiente'];
-      if (r.caso === 'carretera') return [m, ` = ${f(r.subida)} ÷ ${f(r.avance)} ${casi(r.m * 1e4, Math.round(r.m * 1e4)) ? '=' : '≈'} ${f(r.m, 4)}: ${f(Math.abs(r.porcentaje), 0)} % ${r.m < 0 ? 'de bajada' : r.m > 0 ? 'de subida' : ', plana'}`];
+      if (r.caso === 'carretera') return [m, ` = ${f(r.subida)} ÷ ${f(r.avance)} ${casi(r.m * 1e4, Math.round(r.m * 1e4)) ? '=' : '≈'} ${f(r.m, 4)}: ${f(Math.abs(r.porcentaje), 0)} %${r.m < 0 ? ' de bajada' : r.m > 0 ? ' de subida' : ', plana'}`];
       if (r.caso === 'vigas') return r.m2 === null ? ['Una viga horizontal y otra vertical: 90° entre ellas'] : [sub(m, '1'), ' · ', sub(m, '2'), ` = ${fr(v.dy, v.dx)} · ${fr(-v.dx, v.dy).replace(/^(−.*)$/, '($1)')} = ${f(r.m * r.m2)}`];
       return [m, ' = ', dy, ' ÷ ', dx, ` = ${fr(v.dy, v.dx)} ${casi(r.theta, Math.round(r.theta)) ? '=' : '≈'} tan ${f(r.theta, 0)}°`];
     },
