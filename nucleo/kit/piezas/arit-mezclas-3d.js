@@ -22,7 +22,7 @@
     oro: { a: '#cfa98c', b: '#f5cd45', pared: '#c9c4cf', mesa: '#75655c' },
   };
   const REGLA = '#eadfc8', MARCA = '#4a4038', ACERO = '#8d969f', H = 1.15, PASO = 0.36, VISTA = { giro: -13, inclinacion: 19 };
-  const alt = d => d.alt || 'Una regla en equilibrio con dos ingredientes en sus puntas.';
+  const alt = d => d.alt || 'Una regla sobre un apoyo con dos ingredientes en sus puntas.';
   const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
   // El tono de la mezcla: entre el de los dos ingredientes, según cuánto hay de cada uno.
   const tono = d => { const o = OBJ[d.caso], a = hex(o.a), b = hex(o.b), f = d.c2 / (d.c1 + d.c2); return '#' + a.map((x, i) => Math.round(x + (b[i] - x) * f).toString(16).padStart(2, '0')).join(''); };
