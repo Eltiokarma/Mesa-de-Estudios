@@ -156,7 +156,9 @@
       // La placa de bronce al frente del pedestal: lleva el nombre de la propiedad.
       const placa = new T.Mesh(new T.BoxGeometry(4.4, 0.42, 0.05), mat(c('bronce'), { shininess: 60 }));
       placa.position.set(0, -0.62, PROF / 2 + 0.78); piv.add(placa);
-      u.placaPos = new T.Vector3(0, -0.62, PROF / 2 + 0.84);
+      // El nombre va como pie de la figura, delante de la maqueta y sin girar con ella (22 dic 2026): a la altura de la
+      // placa lo pisaba «crece» a 360 px, porque el rótulo es más ancho que la placa, y al girar se cruzaban.
+      u.placaPos = new T.Vector3(0, -1.2, PROF / 2 + 3.6);
       u.placa = h.etiqueta(u.placaPos.clone(), d.placa, { color: d.prop.color });
       // Las casillas de marfil (una malla con 34 copias): un tono para el bloque s, otro para el p y otro para los nobles.
       const casillas = new T.InstancedMesh(new T.BoxGeometry(0.9, 0.06, 1.0), mat('#ffffff'), d.columnas.length);
@@ -245,20 +247,22 @@
       f.g.rotation.y = vuelta;
       // «crece» va a la izquierda de la flecha, sobre el filete (la punta dice hacia dónde; así no tapa símbolos ni la placa).
       const cola = f.eje === 'x' ? -(f.largo / 2 + 0.75) : 0;   // siempre a la izquierda: a la derecha pisa la placa
-      const pos = f.pos.clone().add(f.eje === 'x' ? new T.Vector3(cola, 0.2, 0.05) : new T.Vector3(0.95, 0.2, 0));
+      const pos = f.pos.clone().add(f.eje === 'x' ? new T.Vector3(cola, -0.1, 0.5) : new T.Vector3(0.95, 0.2, 0));   // delante del canto: no pisa los símbolos de la fila 5
       if (!f.el) continue;
       f.el.style.visibility = f.g.scale.x > 0.6 ? '' : 'hidden';
       h.moverEtiqueta(f.el, pos.applyAxisAngle(Y, a));
     }
-    h.moverEtiqueta(u.placa, u.placaPos.clone().applyAxisAngle(Y, a), d.placa);
+    h.moverEtiqueta(u.placa, u.placaPos.clone(), d.placa);
     for (const x of u.simbolos) h.moverEtiqueta(x.el, x.pos.clone().applyAxisAngle(Y, a));
     u.rot.forEach((r, i) => {
       const x = d.rotulos[i];
       r.el.style.visibility = x ? '' : 'hidden';
       if (!x) return;
-      // En un par de vecinos de la misma fila, cada rótulo se aparta hacia su lado y el segundo va más arriba.
-      const vecinos = d.caso === 'excepciones' && d.rotulos.length === 2 && porZ.get(d.rotulos[0].Z).periodo === porZ.get(d.rotulos[1].Z).periodo;
-      const lado = vecinos ? (i === 0 ? -0.75 : 0.75) : 0;
+      // Dos rótulos se apartan cada uno hacia su lado (22 dic 2026; a 360 px se pisaban «N EI 1402» con «O EI 1314»,
+      // «F −328» con «Cl −349» y «Na 496 kJ/mol» con «Cl 1251 kJ/mol»): en las excepciones, que son vecinos, 1,6
+      // casillas; en dos de la misma fila, media casilla hacia afuera.
+      const dos = d.rotulos.length === 2, A = dos && porZ.get(d.rotulos[0].Z), B = dos && porZ.get(d.rotulos[1].Z);
+      const lado = !dos ? 0 : d.caso === 'excepciones' ? (i === 0 ? -1.6 : 1.6) : A.periodo === B.periodo ? ((A.col < B.col) === (i === 0) ? -0.5 : 0.5) : 0;
       h.moverEtiqueta(r.el, cima(x.Z).add(new T.Vector3(lado, x.Z === d.campeon ? 0.95 : 0.42, 0)).applyAxisAngle(Y, a), x.texto);
     });
   }

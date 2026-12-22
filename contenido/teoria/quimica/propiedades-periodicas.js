@@ -1606,7 +1606,7 @@
         logrado: v => v.caso === 'halogenos' && TD.crece(v.p).grupo === 'arriba' && TD.ganador(v.p, 9, 17) === 17,
         bien: `La afinidad: el cloro libera ${TD.valor('ae', 17)} kJ/mol y el flúor, ${TD.valor('ae', 9)}.`, pista: 'Elige «Halógenos» y prueba las propiedades una por una.' },
       { texto: 'Pon el flúor junto al yodo y busca una propiedad en que gane el yodo.', logrado: v => v.caso === 'f-i' && TD.ganador(v.p, 9, 53) === 53,
-        bien: 'El yodo, cuatro niveles más abajo, es más grande y más metálico.', pista: 'Elige «F y I»: el radio crece hacia abajo.' },
+        bien: 'El yodo, tres niveles más abajo, es más grande y más metálico.', pista: 'Elige «F y I»: el radio crece hacia abajo.' },
       { texto: 'Guarda Na y Cl con el radio y otra vez con la ionización.',
         logrado: (v, g) => g.some(a => a.caso === 'na-cl' && a.p === 'radio') && g.some(a => a.caso === 'na-cl' && a.p === 'ei'),
         bien: `El sodio gana en radio (${TD.valor('radio', 11)} contra ${TD.valor('radio', 17)} pm) y el cloro, en ionización.`, pista: 'Elige «Na y Cl», guarda con el radio, cambia a ionización y guarda otra vez.' },
