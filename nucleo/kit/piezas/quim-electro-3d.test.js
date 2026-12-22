@@ -44,13 +44,13 @@ test('más corriente, electrones más rápidos (la fase avanza con I · t)', () 
 });
 
 test('las placas engordan o adelgazan con el metal que ganan o pierden', () => {
-  const d0 = datos('zn-ag', 10, 0), d = datos('zn-ag', 10, 60), a = P.armado(d);
+  const d0 = datos('zn-ni', 10, 0), d = datos('zn-ni', 10, 60), a = P.armado(d);
   assert.equal(P.grosor(a.placas.an, d0.anodo.cm3), a.placas.an.g0);
   assert.ok(P.grosor(a.placas.an, d.anodo.cm3) < a.placas.an.g0);
   assert.ok(P.grosor(a.placas.ca, d.catodo.cm3) > a.placas.ca.g0);
-  assert.ok(Math.abs(P.grosor(a.placas.ca, d.catodo.cm3) - a.placas.ca.g0 - P.KG * d.catodo.g / 10.5) < 1e-12);
+  assert.ok(Math.abs(P.grosor(a.placas.ca, d.catodo.cm3) - a.placas.ca.g0 - P.KG * d.catodo.g / 8.9) < 1e-12);
   // El ancho de la parte mojada cambia lo mismo que el grosor: el depósito cubre todas las caras.
-  assert.ok(Math.abs(P.anchoPlaca(a.placas.ca, d.catodo.cm3) - a.placas.ca.ancho - P.KG * d.catodo.g / 10.5) < 1e-12);
+  assert.ok(Math.abs(P.anchoPlaca(a.placas.ca, d.catodo.cm3) - a.placas.ca.ancho - P.KG * d.catodo.g / 8.9) < 1e-12);
   assert.ok(P.anchoPlaca(a.placas.an, d.anodo.cm3) < a.placas.an.ancho);
   // El cobreado: la llave se pone cobriza y la barra de cobre se adelgaza.
   const c = datos('cobreado', 8, 20), ac = P.armado(c);
@@ -76,7 +76,7 @@ test('el gas de cada tubo sigue a sus litros: H₂ el doble que O₂', () => {
 });
 
 test('en la pila, los cationes del puente van hacia el vaso del cátodo y los aniones hacia el del ánodo', () => {
-  for (const id of ['daniell', 'mg-cu', 'zn-ag']) {
+  for (const id of ['daniell', 'mg-cu', 'zn-ni']) {
     const a = P.armado(datos(id, 5, 0)), sc = Math.sign(a.placas.ca.x);
     // Las partículas del puente están en z = −0,3; la primera es un catión y la segunda, un anión.
     const puente = min => P.particulas(datos(id, 5, min), a).filter(q => Math.abs(q.p[2] + 0.3) < 1e-6);

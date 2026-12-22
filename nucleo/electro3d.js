@@ -7,7 +7,7 @@
  *
  *   CASOS → [{ id, texto, tipo: 'pila' | 'cuba', … }]   siete montajes de examen:
  *     daniell     pila Zn | Zn²⁺ ‖ Cu²⁺ | Cu (la de Daniell)        mg-cu    pila Mg | Mg²⁺ ‖ Cu²⁺ | Cu
- *     zn-ag       pila Zn | Zn²⁺ ‖ Ag⁺ | Ag                          agua     electrólisis del agua (con Na₂SO₄)
+ *     zn-ni       pila Zn | Zn²⁺ ‖ Ni²⁺ | Ni                         agua     electrólisis del agua (con Na₂SO₄)
  *     cobreado    una llave de cátodo en CuSO₄, ánodo de cobre       refinacion  ánodo de cobre impuro, cátodo puro
  *     nacl        NaCl fundido: sodio en el cátodo, cloro en el ánodo
  *   escena({ caso, I, min }) → {
@@ -21,7 +21,13 @@
  * Con min = 0 no pasó carga: todo vale 0. La corriente es la misma en toda la celda (el amperímetro), en la pila la da
  * la reacción y en la cuba la fuente; la masa sigue a la carga en las dos (m = M · I · t / (z · F)).
  *
- * Densidades (g/cm³, CRC Handbook, a 20 °C; el sodio, el del sólido): Mg 1,74; Zn 7,14; Cu 8,96; Ag 10,5; Na 0,97. Solo
+ * La tercera pila era Zn | Ag (22 dic 2026, revisión de Mesas 1 a 6): su fem, 1,56 V, es la respuesta de la «Predice» de la
+ * idea 2, que además reserva la plata (un par de un electrón: su semirreacción se escribe por 2 y el potencial no se
+ * multiplica). Ahora es Zn | Ni: 0,51 V = −0,25 − (−0,76), con los E° de la tabla del motor de la celda (Vanýsek, CRC
+ * Handbook, redondeados como en las academias: Ni −0,25 V). El níquel es uno de los seis pares del juego de esa idea, así
+ * que el alumno ya puede leer esa fem antes de predecir, y ninguna «Predice» de la unidad la pide.
+ *
+ * Densidades (g/cm³, CRC Handbook, a 20 °C; el sodio, el del sólido): Mg 1,74; Zn 7,14; Ni 8,90; Cu 8,96; Na 0,97. Solo
  * sirven para el grosor de las placas en el dibujo (volumen = masa / densidad).
  */
 (function (root, fabrica) {
@@ -33,11 +39,11 @@
 })(typeof self !== 'undefined' ? self : this, function (MC) {
   'use strict';
   const F = MC.F, VM = 22.4;
-  const DENSIDAD = Object.freeze({ Mg: 1.74, Zn: 7.14, Cu: 8.96, Ag: 10.5, Na: 0.97 });
+  const DENSIDAD = Object.freeze({ Mg: 1.74, Zn: 7.14, Ni: 8.90, Cu: 8.96, Na: 0.97 });
   const CASOS = Object.freeze([
     { id: 'daniell', texto: 'Pila de Daniell (Zn y Cu)', tipo: 'pila', izq: 'Zn', der: 'Cu' },
     { id: 'mg-cu', texto: 'Pila de Mg y Cu', tipo: 'pila', izq: 'Mg', der: 'Cu' },
-    { id: 'zn-ag', texto: 'Pila de Zn y Ag', tipo: 'pila', izq: 'Zn', der: 'Ag' },
+    { id: 'zn-ni', texto: 'Pila de Zn y Ni', tipo: 'pila', izq: 'Zn', der: 'Ni' },
     { id: 'agua', texto: 'Electrólisis del agua', tipo: 'cuba', sistema: 'agua-sulfato' },
     { id: 'cobreado', texto: 'Cobreado de una llave', tipo: 'cuba', metal: 'Cu' },
     { id: 'refinacion', texto: 'Refinación del cobre', tipo: 'cuba', metal: 'Cu' },

@@ -1,5 +1,5 @@
 // Pruebas de nucleo/electro3d.js (mesas «Pilas en el banco» y «Cubas en el banco»): las cuentas se rehacen aparte, con los datos de
-// academia escritos a mano (E° Mg −2,37; Zn −0,76; Cu +0,34; Ag +0,80 V; M Mg 24, Zn 65, Cu 63,5, Ag 108, Na 23 g/mol;
+// academia escritos a mano (E° Mg −2,37; Zn −0,76; Ni −0,25; Cu +0,34 V; M Mg 24, Zn 65, Ni 58,7, Cu 63,5, Na 23 g/mol;
 // F = 96 500 C/mol; 22,4 L/mol), sin pasar por el motor de la celda.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -9,7 +9,7 @@ const F = 96500;
 const cerca = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= (tol || 1e-9), `${msg || ''} ${a} ≠ ${b}`);
 
 test('siete casos distintos: tres pilas y cuatro cubas', () => {
-  assert.deepEqual(E.CASOS.map(c => c.id), ['daniell', 'mg-cu', 'zn-ag', 'agua', 'cobreado', 'refinacion', 'nacl']);
+  assert.deepEqual(E.CASOS.map(c => c.id), ['daniell', 'mg-cu', 'zn-ni', 'agua', 'cobreado', 'refinacion', 'nacl']);
   assert.equal(E.CASOS.filter(c => c.tipo === 'pila').length, 3);
   assert.throws(() => E.escena({ caso: 'nada', I: 1, min: 1 }));
   assert.throws(() => E.escena({ caso: 'agua', I: 0, min: 1 }));
@@ -17,7 +17,7 @@ test('siete casos distintos: tres pilas y cuatro cubas', () => {
 });
 
 test('la fem de cada pila: E°(cátodo) − E°(ánodo), con el ánodo en el par de menor E°', () => {
-  for (const [id, fem, an, ca] of [['daniell', 1.10, 'Zn', 'Cu'], ['mg-cu', 2.71, 'Mg', 'Cu'], ['zn-ag', 1.56, 'Zn', 'Ag']]) {
+  for (const [id, fem, an, ca] of [['daniell', 1.10, 'Zn', 'Cu'], ['mg-cu', 2.71, 'Mg', 'Cu'], ['zn-ni', 0.51, 'Zn', 'Ni']]) {
     const r = E.escena({ caso: id, I: 2, min: 10 });
     cerca(r.fem, fem, 1e-9, id);
     assert.equal(r.anodo.especie, an); assert.equal(r.catodo.especie, ca);
@@ -34,9 +34,11 @@ test('Faraday: m = M · I · t / (z · F); el ánodo de la pila pierde y el cát
   cerca(r.Q, 9000); cerca(r.molE, 9000 / F);
   cerca(r.anodo.g, -65 * 9000 / (2 * F), 1e-9, 'Zn'); cerca(r.catodo.g, 63.5 * 9000 / (2 * F), 1e-9, 'Cu');
   cerca(r.anodo.g, -3.0311, 1e-4); cerca(r.catodo.g, 2.9611, 1e-4);
-  // Zn–Ag: la plata pide un electrón por átomo: 108 · 9000 / 96 500 = 10,07 g, más del triple que el cobre.
-  const s = E.escena({ caso: 'zn-ag', I: 5, min: 30 });
-  cerca(s.catodo.g, 108 * 9000 / F); assert.ok(s.catodo.g > 3 * r.catodo.g);
+  // Zn–Ni: el níquel también pide dos electrones por átomo: 58,7 · 9000 / (2 · 96 500) = 2,737 g; el zinc pierde lo mismo que en la de Daniell.
+  const s = E.escena({ caso: 'zn-ni', I: 5, min: 30 });
+  cerca(s.catodo.g, 58.7 * 9000 / (2 * F)); cerca(s.catodo.g, 2.7373, 1e-4); cerca(s.anodo.g, r.anodo.g);
+  // Ninguna pila de la mesa marca 1,56 V, la respuesta de la «Predice» de la idea 2 (Zn y Ag), ni usa la plata.
+  for (const c of E.CASOS.filter(x => x.tipo === 'pila')) { assert.notEqual(E.escena({ caso: c.id, I: 1, min: 1 }).fem, 1.56); assert.ok(c.izq !== 'Ag' && c.der !== 'Ag'); }
   // Mg–Cu, 10 A por 60 min: Mg −24 · 36 000 / (2 · 96 500) = −4,477 g.
   cerca(E.escena({ caso: 'mg-cu', I: 10, min: 60 }).anodo.g, -24 * 36000 / (2 * F));
   // Cobreado y refinación: lo que pierde el ánodo de cobre lo gana el cátodo.

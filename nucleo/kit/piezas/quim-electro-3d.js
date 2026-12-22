@@ -3,7 +3,7 @@
  * «Pilas en el banco» y «Cubas en el banco».
  * Un banco del laboratorio del colegio (cubierta de madera y pared de azulejos) con siete montajes de examen, armados
  * con código:
- *   pila (daniell, mg-cu, zn-ag)  dos vasos con su placa y su disolución, el puente salino en U, un foco que se enciende
+ *   pila (daniell, mg-cu, zn-ni)  dos vasos con su placa y su disolución, el puente salino en U, un foco que se enciende
  *                                 y un voltímetro sobre el banco con sus dos puntas;
  *   agua                          un vaso con dos tubos de ensayo invertidos sobre los electrodos: los gases se juntan
  *                                 arriba y empujan el agua hacia abajo;
@@ -28,7 +28,7 @@
  *   vista?, alt
  * Colores (regla 4, los de la unidad): la fem, violeta (c-f); los electrones y su rótulo, turquesa (c-i); las masas,
  * naranja (c-o); la carga, carmín (c-h). Los volúmenes de gas, en tinta. Los objetos llevan su color real, lejos de los
- * de las variables (la prueba lo comprueba): cobre rosado, zinc gris azulado, plata clara, sulfato de cobre azul, cloro
+ * de las variables (la prueba lo comprueba): cobre rosado, zinc gris azulado, níquel gris cálido, sal de níquel verde pálido, sulfato de cobre azul, cloro
  * amarillo pálido, sal fundida crema encendida.
  * Animación (docs/3d.md §6): forma(datos) depende solo del caso; mover pone los electrones, los iones, las burbujas, el
  * grosor de las placas, el gas de los tubos, el color de la llave, el foco, el anillo y los rótulos.
@@ -47,14 +47,14 @@
   const PI = Math.PI;
   // Colores reales de los objetos (no son colores de variable; la prueba lo comprueba en los dos temas).
   const OBJ = {
-    cobre: '#c98a6b', cobreImpuro: '#8e6a58', zinc: '#8f98a3', plata: '#d6dade', magnesio: '#c3c8ce', fierro: '#6c737b',
+    cobre: '#c98a6b', cobreImpuro: '#8e6a58', zinc: '#8f98a3', niquel: '#b9b7a8', salNiquel: '#8fc9a6', magnesio: '#c3c8ce', fierro: '#6c737b',
     grafito: '#3d3f44', platino: '#c9cdd2', llave: '#b7b29c', sulfato: '#5d9ad6', incoloro: '#cfe0ea', agua: '#bcd9ee', aguaTubo: '#7fb3e0',
     sal: '#f4e6b8', sodio: '#e3e6ea', cloro: '#e6e3a2', cation: '#ead98e', anion: '#94a0b2', foco: '#ffe08a',
     vidrio: '#dce8ee', gel: '#f2eee4', madera: '#7c5a4a', crisol: '#d8d0c4', resistencia: '#d0453a', fuente: '#2f3238',
     tanque: '#6d6f72', lodo: '#4a4440', frasco: '#7b4a2c', cable: '#3a3a40', punta: '#d0453a',
   };
-  const DISOLUCION = { Zn: 'incoloro', Mg: 'incoloro', Cu: 'sulfato', Ag: 'incoloro' };
-  const PLACA = { Zn: 'zinc', Mg: 'magnesio', Cu: 'cobre', Ag: 'plata' };
+  const DISOLUCION = { Zn: 'incoloro', Mg: 'incoloro', Cu: 'sulfato', Ni: 'salNiquel' };   // el Ni²⁺ en agua es verde; el Cu²⁺, azul
+  const PLACA = { Zn: 'zinc', Mg: 'magnesio', Cu: 'cobre', Ni: 'niquel' };
   const KG = 0.06;            // unidades de escena de grosor por cm³ de metal (exagerado)
   const KL = 0.32;             // unidades de altura por litro de gas en los tubos del agua
   const KL_CL = 0.19;          // en la campana del cloro
@@ -94,7 +94,8 @@
         electrodos: { ca: [xc, 0.36, 0], an: [xa, 0.36, 0] },
         cable: [[xa, 0.5, 0], [xa + 0.27, 0.5, 0], [xa + 0.27, 1.72, 0]].concat(haciaFuente(xa + 0.3, 1.95).slice(1),
           desdeFuente(xc - 0.3, 1.95).slice(0, -1), [[xc - 0.27, 1.72, 0], [xc - 0.27, 0.5, 0], [xc, 0.5, 0]]),
-        rot: Object.assign(base.rot, { ca: [xc - 0.3, 2.15, 0.2], an: [xa + 0.4, 2.35, 0.2], sa: [xa + 0.45, 0.25, 1.0], sc: [xc - 0.35, 0.25, 1.0] }) });
+        // El rótulo del H₂ va a la izquierda de su tubo y el del O₂ sobre el suyo (22 dic 2026: los dos arriba se pisaban a 360 px).
+        rot: Object.assign(base.rot, { ca: [xc - 1.1, 1.55, 0.2], an: [xa + 0.4, 2.35, 0.2], sa: [xa + 0.6, 0.25, 1.0], sc: [xc - 0.5, 0.25, 1.0] }) });
     }
     if (caso === 'nacl') {
       const xc = -1.05, xa = -0.15;
@@ -102,21 +103,21 @@
         barras: { ca: { x: xc, y0: 0.5, y1: 2.0, r: 0.08 }, an: { x: xa, y0: 0.5, y1: 2.0, r: 0.1 } },
         campana: { x: xa, y0: 0.82, y1: 1.72, r: 0.27 },
         cable: haciaFuente(xa + 0.0, 2.0).concat(desdeFuente(xc, 2.0)),
-        rot: Object.assign(base.rot, { ca: [xc - 0.15, 0.62, 1.0], an: [xa + 0.2, 1.05, 1.0], sa: [xa + 0.3, 2.3, 0], sc: [xc - 0.25, 2.05, 0] }) });
+        rot: Object.assign(base.rot, { ca: [xc - 0.15, 0.62, 1.0], an: [xa + 0.2, 1.05, 1.0], sa: [xa + 0.55, 2.3, 0.35], sc: [xc - 0.5, 2.05, 0] }) });
     }
     if (caso === 'refinacion') {
       const xc = -1.15, xa = -0.05;
       return Object.assign(base, { tipo: 'refinacion', tanque: { x: -0.6, ancho: 2.3, alto: 1.35, fondo: 1.5, nivel: 1.12 },
         placas: { an: { x: xa, z: 0, eje: 'x', y0: 0.18, y1: 1.62, ancho: 1.1, g0: 0.24, especie: 'Cu' }, ca: { x: xc, z: 0, eje: 'x', y0: 0.18, y1: 1.62, ancho: 1.1, g0: 0.045, especie: 'Cu' } },
         cable: haciaFuente(xa, 1.62).concat(desdeFuente(xc, 1.62)),
-        rot: Object.assign(base.rot, { an: [xa + 0.1, 0.6, 0.95], ca: [xc - 0.1, 0.3, 0.95], sa: [xa + 0.3, 1.85, 0], sc: [xc - 0.28, 1.85, 0] }) });
+        rot: Object.assign(base.rot, { an: [xa + 0.1, 0.6, 0.95], ca: [xc - 0.1, 0.3, 0.95], sa: [xa + 0.45, 1.85, 0], sc: [xc - 0.45, 1.85, 0] }) });
     }
     // cobreado
     const xc = -1.0, xa = -0.2;
     return Object.assign(base, { tipo: 'cobreado', vasos: [{ x: -0.6, R: 0.98, H: 1.5, nivel: 1.18 }],
       llave: { x: xc, y0: 0.3, y1: 1.12 }, barra: { x: xa, y0: 0.3, y1: 1.98, r0: 0.1 }, varilla: [[-1.75, 1.62, 0], [0.55, 1.62, 0]],
       cable: haciaFuente(xa, 1.98).concat(desdeFuente(xc, 1.82)),
-      rot: Object.assign(base.rot, { ca: [xc - 0.25, 0.15, 1.0], an: [xa + 0.3, 0.6, 1.0], sa: [xa + 0.28, 2.15, 0], sc: [xc - 0.25, 2.05, 0] }) });
+      rot: Object.assign(base.rot, { ca: [xc - 0.25, 0.15, 1.0], an: [xa + 0.3, 0.6, 1.0], sa: [xa + 0.6, 2.15, 0], sc: [xc - 0.6, 2.05, 0] }) });   // «ánodo +» y «cátodo −», más separados: se pisaban a 360 px
   }
 
   // ---------- Camino del cable: Catmull-Rom uniforme, muestreado (lo usan el 3D, el plano y las pruebas) ----------

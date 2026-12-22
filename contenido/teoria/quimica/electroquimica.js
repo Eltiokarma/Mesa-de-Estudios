@@ -1362,7 +1362,8 @@
     if (!r) { if (cache3d.size > 800) cache3d.clear(); r = E3.escena({ caso: v.caso, I: v.i, min: v.t }); cache3d.set(k, r); }
     return r;
   };
-  const sgG = x => `${x < -1e-9 ? '−' : x > 1e-9 ? '+' : ''}${fmt(Math.abs(x), 2)} g`, litros = x => `${fmt(x, 2)} L`;
+  // Siempre con dos decimales: «−3 g» junto a «+2,93 g» parecían medidas de distinta precisión (22 dic 2026).
+  const sgG = x => `${x < -1e-9 ? '−' : x > 1e-9 ? '+' : ''}${Math.abs(x).toFixed(2).replace('.', ',')} g`, litros = x => `${x.toFixed(2).replace('.', ',')} L`;
   const casosDe = tipo => E3.CASOS.filter(c => c.tipo === tipo).map(c => ({ valor: c.id, texto: c.texto }));
   const PILAS_3D = casosDe('pila').map(c => c.valor);
   const rotulosBanco = r => {
@@ -1423,16 +1424,16 @@
         bien: 'E°celda no cambió: depende de los metales. Con más corriente se gastó más zinc.',
         pista: 'Pausa, guarda, cambia solo I y guarda otra vez.',
         testigo: [en3d('daniell', 4, 30), en3d('daniell', 8, 30)] },
-      { texto: 'Guarda la pila de Daniell y la de zinc y plata, con iguales I y t.',
-        logrado: parejaBanco('daniell', 'zn-ag'),
+      { texto: 'Guarda la pila de Daniell y la de zinc y níquel, con iguales I y t.',
+        logrado: parejaBanco('daniell', 'zn-ni'),
         bien: 'El zinc perdió la misma masa en las dos pilas, porque pasó la misma carga.',
         pista: 'Pausa, guarda, cambia de pila sin tocar I ni t, y guarda otra vez.',
-        testigo: [en3d('daniell', 4, 30), en3d('zn-ag', 4, 30)] },
+        testigo: [en3d('daniell', 4, 30), en3d('zn-ni', 4, 30)] },
     ],
   });
   const mesaCubas = mesaBanco('cuba', {
     id: 'banco-cubas', titulo: 'Cubas en el banco',
-    consigna: 'En una cuba, una fuente empuja a los electrones. Elige el montaje y la corriente: cada segundo son seis minutos. ¿Qué aparece en cada electrodo?',
+    consigna: 'Una fuente empuja los electrones. Elige montaje y corriente: cada segundo son seis minutos. ¿Qué aparece en cada electrodo? Los gases están en condiciones normales.',
     invitaciones: [
       { texto: 'En la electrólisis del agua, pausa con 1 L de oxígeno o más.',
         logrado: v => v.caso === 'agua' && banco(v).anodo.L >= 1,
