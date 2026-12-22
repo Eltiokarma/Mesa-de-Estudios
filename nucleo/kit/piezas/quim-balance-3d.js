@@ -1,12 +1,12 @@
 /*
  * Pieza «quim-balance-3d» (Mesa 7, 22 dic 2026; docs/3d.md §2, §6 y §7): una balanza de dos platos con moléculas en 3D,
  * reactivos a la izquierda y productos a la derecha, delante del lugar donde ocurre la reacción: una hornilla con su olla,
- * un cohete, una fábrica de fertilizante con su maceta, un clavo en una tabla o un frasco de agua oxigenada. Si la
- * ecuación cuadra, los átomos de la izquierda se reacomodan ahí mismo y el lugar responde (se enciende, se oxida, hace
- * espuma). No calcula química (regla 1): posiciones, cuentas e inclinación vienen de nucleo/balance3d.js.
+ * un cohete, una fábrica de fertilizante con su maceta, un clavo en una tabla o un vaso de agua con dos tubos y una batería. Si la
+ * ecuación cuadra, los átomos de la izquierda se reacomodan ahí mismo y el lugar responde (se enciende, se oxida, suelta
+ * burbujas). No calcula química (regla 1): posiciones, cuentas e inclinación vienen de nucleo/balance3d.js.
  *
  * datos = {
- *   escena, caso: 'metano' | 'agua' | 'amoniaco' | 'hierro' | 'oxigenada', t,
+ *   escena, caso: 'metano' | 'agua' | 'amoniaco' | 'hierro' | 'bateria', t,
  *   elementos: ['C', 'H', 'O'], radios: { C: 0.21, … },
  *   inclina: grados (positivo: baja la izquierda), avance: 0..1, cuadra,
  *   platos: [{ atomos: [{ e, p: [x, y, z], sobra }], enlaces: [[i, j]…] }, { … }]   p desde el centro del plato
@@ -36,7 +36,7 @@
     laton: '#c8b48a', latonOsc: '#8d7a55', plato: '#e6e1da', mesada: '#d8cfc3', acero: '#aab2b9', aceroOsc: '#4a5057',
     esmalte: '#f1ece4', olla: '#8fa3a8', llama: '#5aa7e0', fuego: '#f2b24a', casco: '#eef0f2', aleta: '#b5655a', torre: '#b9c2c6',
     maceta: '#b98a6c', tierra: '#6d5847', hoja: '#7fa069', costal: '#dccba6', madera: '#c9a981', clavo: '#9aa3aa', oxido: '#8a5a44',
-    frasco: '#6e5642', tapa: '#efece6', etiqueta: '#f6f1e7', espuma: '#fbfaf7', vidrio: '#cfdfe4', humo: '#e9e7e4',
+    espuma: '#fbfaf7', vidrio: '#cfdfe4', aguaVaso: '#7fb9d6', cable: '#c2564b', humo: '#e9e7e4',
   };
   const NOMBRE = e => (El && El.COLORES[e] ? El.COLORES[e].nombre : e);
   const colorEl = (e, modo) => El.color(e, modo);
@@ -172,16 +172,26 @@
         vivo = p => { for (const m of mats) m.color.copy(limpio).lerp(sucio, 0.85 * p);
           for (let i = 0; i < 16; i++) { const g = i * 2.4, s = Math.max(0.0001, Math.min(1, p * 2 - (i % 5) / 5)); poner(manchas, i, [0.1 * Math.cos(g) + 0.16 * (0.1 + i * 0.095), 1.55 + i * 0.095, 0.1 + 0.1 * Math.sin(g)], [s * (0.75 + 0.2 * (i % 3)), s * 1.5, s * (0.75 + 0.2 * (i % 3))]); } manchas.instanceMatrix.needsUpdate = true; };
       } else {
-        const F = new T.Group(); F.position.y = 0.2; L.add(F);
-        malla(F, caja(3, 1.55, 1.2), OBJ.madera, [0, 0.57, 0]);
-        malla(F, cil(0.46, 0.46, 1.25), OBJ.frasco, [-0.85, 2, 0]); malla(F, cil(0.17, 0.46, 0.3), OBJ.frasco, [-0.85, 2.77, 0]);
-        malla(F, cil(0.2, 0.2, 0.26), OBJ.tapa, [-0.85, 3.03, 0]);
-        malla(F, new T.CylinderGeometry(0.47, 0.47, 0.6, h.SEG, 1, true, -0.95, 1.9), OBJ.etiqueta, [-0.85, 1.98, 0], { side: T.DoubleSide });
-        malla(F, caja(0.3, 0.09, 0.02), OBJ.aleta, [-0.85, 2, 0.48]); malla(F, caja(0.09, 0.3, 0.02), OBJ.aleta, [-0.85, 2, 0.48]);
-        malla(F, new T.CylinderGeometry(0.42, 0.36, 0.9, h.SEG, 1, true), OBJ.vidrio, [0.1, 1.82, 0.05], { transparent: true, opacity: 0.45, side: T.DoubleSide });
-        malla(F, cil(0.37, 0.35, 0.36), OBJ.vidrio, [0.1, 1.56, 0.05], { transparent: true, opacity: 0.8 });
-        const espuma = muchas(bola(0.17, 12), OBJ.espuma, 24);
-        vivo = (p, t) => { for (let i = 0; i < 24; i++) { const g = i * 2.4, r = 0.24 * Math.sqrt((i % 6) / 5), s = Math.max(0.0001, Math.min(1, p * 3 - i / 12)); poner(espuma, i, [0.1 + r * Math.cos(g), 1.92 + 0.045 * i * Math.min(1, p * 1.6) + 0.015 * Math.sin(5 * t + i), 0.05 + r * Math.sin(g)], s); } espuma.instanceMatrix.needsUpdate = true; };
+        // Vaso con agua, dos tubos boca abajo y una batería. El gas de cada tubo empuja el agua: el H₂ ocupa el doble que el O₂.
+        const F = new T.Group(); F.position.y = 0.4; L.add(F);
+        malla(F, caja(3.3, 1.9, 1.2), OBJ.madera, [0, 0.55, 0]);
+        malla(F, new T.CylinderGeometry(0.72, 0.66, 1, h.SEG, 1, true), OBJ.vidrio, [0.1, 2, 0], { transparent: true, opacity: 0.4, side: T.DoubleSide, depthWrite: false });
+        malla(F, cil(0.68, 0.65, 0.66), OBJ.aguaVaso, [0.1, 1.84, 0], { transparent: true, opacity: 0.55, depthWrite: false });
+        const TUBOS = [[-0.2, 1], [0.4, 0.5]], LARGO = 1.35, BASE = 1.75, tubos = TUBOS.map(([x, parte]) => {
+          malla(F, new T.CylinderGeometry(0.19, 0.19, LARGO, h.SEG, 1, true), OBJ.vidrio, [x, BASE + LARGO / 2, 0], { transparent: true, opacity: 0.45, side: T.DoubleSide, depthWrite: false });
+          malla(F, bola(0.19), OBJ.vidrio, [x, BASE + LARGO, 0], { transparent: true, opacity: 0.6, depthWrite: false });
+          malla(F, cil(0.035, 0.035, 0.4, 8), OBJ.aceroOsc, [x, 1.72, 0]);
+          return { x, parte, agua: malla(F, cil(0.16, 0.16, 1), OBJ.aguaVaso) };
+        });
+        malla(F, caja(0.5, 0.75, 0.42), OBJ.aceroOsc, [-1.3, 1.88, 0.05]); malla(F, caja(0.52, 0.2, 0.44), OBJ.fuego, [-1.3, 2.16, 0.05]);
+        for (const [x, c] of [[-1.42, OBJ.cable], [-1.18, OBJ.acero]]) malla(F, cil(0.06, 0.06, 0.1, 12), c, [x, 2.3, 0.05]);
+        malla(F, caja(0.75, 0.05, 0.05), OBJ.cable, [-0.95, 1.56, 0.3]); malla(F, caja(1.4, 0.05, 0.05), OBJ.aceroOsc, [-0.6, 1.53, 0.42]);
+        const burbujas = muchas(bola(0.05, 8), OBJ.espuma, 18);
+        vivo = (p, t) => {
+          tubos.forEach(q => { const alto = LARGO - 0.9 * q.parte * p; q.agua.scale.set(1, alto, 1); q.agua.position.set(q.x, BASE + alto / 2, 0); });
+          for (let i = 0; i < 18; i++) { const q = tubos[i % 3 === 2 ? 1 : 0], u = (0.7 * t + i * 0.382) % 1; poner(burbujas, i, [q.x + 0.1 * Math.cos(i * 2.4), 2.2 + u * (LARGO - 0.9 * q.parte * p - 0.1), 0.17], p > 0 && p < 1 ? 1 : 0.0001); }
+          burbujas.instanceMatrix.needsUpdate = true;
+        };
       }
       const rot = d.rotulos.map(r => h.etiqueta(new T.Vector3(...r.en), r.texto, r.color ? { color: r.color } : {}));
       grupo.userData.vivos = { cruz, platos, rot, vivo, inclina: d.inclina, t: null, avance: d.avance };

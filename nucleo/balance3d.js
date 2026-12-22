@@ -8,7 +8,7 @@
  *   escena({ caso, a, b, c, t }) → { datos, cuenta, cuadra, minima, coefs, sobran, masas, unidades, fase }
  *     caso  'metano' 1 CH₄ + a O₂ → b CO₂ + c H₂O (hornilla)    'agua' a H₂ + b O₂ → c H₂O (cohete)
  *           'amoniaco' a N₂ + b H₂ → c NH₃ (fábrica)            'hierro' a Fe + b O₂ → c Fe₂O₃ (clavo)
- *           'oxigenada' a H₂O₂ → b H₂O + c O₂ (frasco)
+ *           'bateria' a H₂O → b H₂ + c O₂ (vaso con batería)
  *     t     de 0 a T_FIN s, en cámara lenta. Si la ecuación cuadra, los reactivos de la bandeja izquierda reaccionan ahí
  *           mismo: cada átomo va a su sitio en un producto. La masa de la bandeja no cambia: la balanza sigue a nivel.
  *           Si no cuadra, no pasa nada, y los átomos sin pareja al otro lado llevan un halo.
@@ -29,7 +29,7 @@
     agua: { ec: 'H2 + O2 -> H2O', lugar: 'el cohete' },
     amoniaco: { ec: 'N2 + H2 -> NH3', lugar: 'la fábrica de fertilizante' },
     hierro: { ec: 'Fe + O2 -> Fe2O3', lugar: 'el clavo' },
-    oxigenada: { ec: 'H2O2 -> H2O + O2', lugar: 'el frasco' },
+    bateria: { ec: 'H2O -> H2 + O2', lugar: 'el vaso con la batería' },
   };
   const NMAX = 4, T_INI = 2, T_LLEGA = 5.5, T_FIN = 8;
   const X_PLATO = 1.27, R_PLATO = 1.17, GRADOS_MAX = 8;
@@ -52,8 +52,6 @@
     CH4: { at: [['C', [0, 0, 0]], ['H', [s3, s3, s3]], ['H', [-s3, -s3, s3]], ['H', [-s3, s3, -s3]], ['H', [s3, -s3, -s3]]], en: [[0, 1], [0, 2], [0, 3], [0, 4]] },
     // Amoníaco: pirámide de base triangular (107° entre enlaces).
     NH3: { at: [['N', [0, 0.08, 0]]].concat([90, 210, 330].map(g => ['H', [0.251 * cos(g), 0.08 - 0.103, 0.251 * sen(g)]])), en: [[0, 1], [0, 2], [0, 3]] },
-    // Agua oxigenada: los dos O–H no quedan en un mismo plano (112° entre ellos): solo se nota al girar.
-    H2O2: { at: [['O', [-0.17, 0, 0]], ['O', [0.17, 0, 0]], ['H', [-0.22, 0.24 * cos(56), 0.24 * sen(56)]], ['H', [0.22, 0.24 * cos(56), -0.24 * sen(56)]]], en: [[0, 1], [0, 2], [1, 3]] },
     // Una unidad de Fe₂O₃: dos hierros con tres oxígenos alrededor.
     Fe2O3: { at: [['Fe', [-0.21, 0, 0]], ['Fe', [0.21, 0, 0]]].concat([90, 210, 330].map(g => ['O', [0, 0.33 * sen(g), 0.33 * cos(g)]])), en: [[0, 2], [0, 3], [0, 4], [1, 2], [1, 3], [1, 4]] },
   };

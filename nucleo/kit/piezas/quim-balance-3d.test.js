@@ -6,7 +6,7 @@ const P = require('./quim-balance-3d.js');
 const B = require('../../balance3d.js');
 const VALES = [];
 for (const caso of Object.keys(B.CASOS)) for (const a of [1, 2, 4]) for (const b of [1, 3]) for (const c of [1, 2, 4]) VALES.push({ caso, a, b, c });
-const LISTA = [['metano', 2, 1, 2], ['agua', 2, 1, 2], ['amoniaco', 1, 3, 2], ['hierro', 4, 3, 2], ['oxigenada', 2, 2, 1]];
+const LISTA = [['metano', 2, 1, 2], ['agua', 2, 1, 2], ['amoniaco', 1, 3, 2], ['hierro', 4, 3, 2], ['bateria', 2, 2, 1]];
 const veces = (s, re) => (s.match(re) || []).length;
 
 test('el respaldo es un SVG sano y puro con un círculo por átomo y un halo por cada uno que sobra', () => {

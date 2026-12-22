@@ -8,7 +8,7 @@ const todos = f => { for (const caso of Object.keys(B.CASOS)) for (const a of N)
 const cuenta = l => l.reduce((r, x) => { r[x.e] = (r[x.e] || 0) + 1; return r; }, {});
 
 test('las únicas combinaciones que cuadran son las hechas a mano, y solo ellas dejan la balanza a nivel', () => {
-  const A_MANO = { metano: ['2,1,2'], agua: ['2,1,2', '4,2,4'], amoniaco: ['1,3,2'], hierro: ['4,3,2'], oxigenada: ['2,2,1', '4,4,2'] };
+  const A_MANO = { metano: ['2,1,2'], agua: ['2,1,2', '4,2,4'], amoniaco: ['1,3,2'], hierro: ['4,3,2'], bateria: ['2,2,1', '4,4,2'] };
   const salen = {};
   todos(v => { const r = B.escena(v); if (r.cuadra) (salen[v.caso] = salen[v.caso] || []).push([v.a, v.b, v.c].join()); assert.equal(r.inclina === 0, r.cuadra, JSON.stringify(v)); });
   assert.deepEqual(salen, A_MANO);
@@ -25,8 +25,8 @@ test('átomos y masas de cada lado, a mano', () => {
   // 4 Fe + 3 O₂ → 2 Fe₂O₃: 224 + 96 = 320 u a cada lado; 7 unidades pasan a 2.
   r = B.escena({ caso: 'hierro', a: 4, b: 3, c: 2, t: 0 });
   assert.equal(r.masaIzq, 320); assert.equal(r.masaDer, 320); assert.equal(r.unidadesIzq, 7); assert.equal(r.unidadesDer, 2);
-  // 2 H₂O₂ → 2 H₂O + O₂: 68 u.
-  assert.equal(B.medir({ caso: 'oxigenada', a: 2, b: 2, c: 1 }).masaIzq, 68);
+  // 2 H₂O → 2 H₂ + O₂: 36 u.
+  assert.equal(B.medir({ caso: 'bateria', a: 2, b: 2, c: 1 }).masaIzq, 36);
 });
 
 test('se dibuja lo que se cuenta: átomos por elemento, halos y conservación en cada instante', () => {
@@ -42,7 +42,7 @@ test('se dibuja lo que se cuenta: átomos por elemento, halos y conservación en
 });
 
 test('al terminar, la bandeja izquierda queda igual a la derecha; si no cuadra, nada reacciona', () => {
-  for (const [caso, a, b, c] of [['metano', 2, 1, 2], ['agua', 4, 2, 4], ['amoniaco', 1, 3, 2], ['hierro', 4, 3, 2], ['oxigenada', 2, 2, 1]]) {
+  for (const [caso, a, b, c] of [['metano', 2, 1, 2], ['agua', 4, 2, 4], ['amoniaco', 1, 3, 2], ['hierro', 4, 3, 2], ['bateria', 2, 2, 1]]) {
     const r = B.escena({ caso, a, b, c, t: 6 }), [I, D] = r.datos.platos;
     assert.equal(r.fase, 'después');
     const orden = l => l.map(x => x.e + x.p.map(q => (Math.round(q * 1e6) / 1e6 + 0).toFixed(5))).sort();
@@ -57,7 +57,7 @@ test('las formas tienen los átomos de su fórmula y los ángulos de siempre', (
     return Math.acos(u.reduce((s, q, k) => s + q * w[k], 0) / Math.hypot(...u) / Math.hypot(...w)) * 180 / Math.PI; };
   assert.ok(Math.abs(ang('H2O', 0, 1, 2) - 104.5) < 0.1); assert.ok(Math.abs(ang('CH4', 0, 1, 2) - 109.47) < 0.1);
   assert.ok(Math.abs(ang('NH3', 0, 1, 2) - 107) < 1); assert.ok(Math.abs(ang('CO2', 0, 1, 2) - 180) < 0.1);
-  const at = { H2: 2, O2: 2, N2: 2, Fe: 1, CO2: 3, H2O: 3, CH4: 5, NH3: 4, H2O2: 4, Fe2O3: 5 };
+  const at = { H2: 2, O2: 2, N2: 2, Fe: 1, CO2: 3, H2O: 3, CH4: 5, NH3: 4, Fe2O3: 5 };
   for (const [f, n] of Object.entries(at)) assert.equal(B.FORMAS[f].at.length, n, f);
 });
 
