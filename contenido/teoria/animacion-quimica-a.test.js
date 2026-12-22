@@ -75,7 +75,10 @@ const LAB_SIN_ANIMAR = new Set(['enlace-quimico', 'nomenclatura-inorganica']);
 const LECTURA_FIJA = new Set(['reacciones-y-balance/indicios', 'reacciones-y-balance/clasificar',
   // Líquidos y sólidos (3 dic, etapa 12): la lectura dice el estado del agua a esa temperatura o la cuenta de la celda; cambia
   // al cambiar la temperatura o la red, no con el reloj de la cámara lenta ni con el giro (el dibujo sí se anima).
-  'liquidos-y-solidos/orden-y-libertad', 'liquidos-y-solidos/cristales']);
+  'liquidos-y-solidos/orden-y-libertad', 'liquidos-y-solidos/cristales',
+  // Mesas 3D (22 dic, Mesa 7): la lectura dice los moles y la masa de la muestra, o los átomos de cada bandeja. Cambia con
+  // la cantidad y los coeficientes, no con el reloj: que no cambie mientras la reacción ocurre es la idea.
+  'mol-y-composicion/lab moles-3d', 'reacciones-y-balance/lab balanza-3d']);
 
 function revisar(nombre, j, piezaPorDefecto) {
   const ctr = j.controles || [];
