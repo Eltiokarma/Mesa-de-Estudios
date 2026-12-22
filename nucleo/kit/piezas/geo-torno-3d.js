@@ -216,7 +216,8 @@
       const ra = anillo(d), [tx, , tz] = girado(ra, Y0, phi);
       q.mTh.g.position.set(tx, Y0 + 0.05, tz);
       const [lx, , lz] = girado(ra + 0.55, Y0, phi);   // afuera del arco y un poco más arriba: no tapa el tirador
-      h.moverEtiqueta(q.etq.th, new T.Vector3(lx, Y0 + 0.22, lz), `θ = ${f(R.grados, 0)}°`);
+      // Cerca de 0° y de 360° el tirador pasa junto al rótulo de r: ahí θ baja al canto del plato para no pisarlo.
+      h.moverEtiqueta(q.etq.th, new T.Vector3(lx, Y0 + (Math.cos(phi) > 0.6 ? -0.45 : 0.22), lz), `θ = ${f(R.grados, 0)}°`);
       // La probeta: el líquido sube parejo con el ángulo, hasta la parte del cilindro que ocupa el sólido.
       const alto = Math.max(1e-3, R.parteG * PROBETA.alto);
       q.liquido.scale.y = alto; q.liquido.position.y = alto / 2; q.liquido.visible = R.parteG > 1e-6;
