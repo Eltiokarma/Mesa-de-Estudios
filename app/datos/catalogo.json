@@ -3072,7 +3072,9 @@
       "requiere": [
        "/nucleo/kit/piezas/alg-tabla.js",
        "/nucleo/kit/piezas/ejes.js",
-       "/nucleo/kit/piezas/alg-losetas.js"
+       "/nucleo/kit/piezas/alg-losetas.js",
+       "/nucleo/polinomios3d.js",
+       "/nucleo/kit/piezas/alg-polinomio-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -3083,7 +3085,7 @@
        "igualdad": "Polinomios idénticos",
        "operaciones": "Multiplicar polinomios"
       },
-      "terminos": 46
+      "terminos": 48
      },
      "apertura": "/contenido/aperturas/algebra/polinomios.js"
     },
