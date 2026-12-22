@@ -2879,7 +2879,9 @@
        "/nucleo/kit/piezas/recta.js",
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/alg-tabla.js",
-       "/nucleo/kit/piezas/alg-taller.js"
+       "/nucleo/kit/piezas/alg-taller.js",
+       "/nucleo/ecuacion3d.js",
+       "/nucleo/kit/piezas/alg-ecuacion-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -2890,7 +2892,7 @@
        "discriminante": "El discriminante",
        "suma-producto": "Suma y producto de raíces"
       },
-      "terminos": 45
+      "terminos": 46
      }
     },
     {

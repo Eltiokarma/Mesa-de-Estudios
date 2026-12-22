@@ -2344,9 +2344,43 @@
         bien: 'El vértice queda en la misma vertical; sube o baja con el producto.' },
     ],
   };
-  const LAB = [parabolaLibre, dosLados, raicesLibres];
+  // Mesa 0 (Mesa 7, 22 dic 2026; docs/3d.md): cuatro ecuaciones hechas objeto. Los números salen de nucleo/ecuacion3d.js.
+  const e3 = v => (typeof module === 'object' && module.exports ? require('../../../nucleo/ecuacion3d.js') : self.Ecuacion3D).escena(v);
+  const mismo3 = (p, q) => p.caso === q.caso && p.x === q.x && p.N === q.N;
+  const ecuacion3d = {
+    id: 'ecuacion-3d', titulo: 'Cuatro ecuaciones que se tocan', pieza: 'alg-ecuacion-3d',
+    consigna: 'Elige un objeto y busca el x que cumple su ecuación. El chorro va en cámara lenta. Gira la figura con el dedo.',
+    controles: [
+      { id: 'caso', etiqueta: 'Objeto', opciones: [{ valor: 'bandeja', texto: 'Bandeja' }, { valor: 'chorro', texto: 'Chorro' }, { valor: 'balanza', texto: 'Balanza' }, { valor: 'patio', texto: 'Patio' }], inicio: 'bandeja' },
+      { id: 'x', etiqueta: 'x', color: 'c-f', min: 1, max: 8, paso: 0.5, inicio: 4, decimales: 1 },
+      { id: 'N', etiqueta: 'N', color: 'c-o', min: 3, max: 18, paso: 1, inicio: 9, decimales: 0 },
+      { id: 't', etiqueta: 'avance', min: 0, max: 1, paso: 0.05, inicio: 0, decimales: 2, auto: { velocidad: 0.2, modo: 'repite' } },
+    ],
+    dibujo: v => ({ datos: e3(v).datos, estado: {} }),
+    lectura: v => {
+      const r = e3(v), q = f(Math.abs(r.dif)), litros = q === '1' ? 'litro' : 'litros', verbo = (uno, varios) => (q === '1' ? uno : varios);
+      if (r.caso === 'bandeja') return !r.sirve ? ['Con x = ', X(f(v.x)), ' no queda base para la bandeja'] : ['(', X(f(v.x)), ` − 2)² = ${f(r.izq)}: `, r.cumple ? 'se llena justo' : r.dif < 0 ? `${verbo('se derrama', 'se derraman')} ${q} ${litros}` : `sobra lugar para ${q} ${litros}`];
+      if (r.caso === 'chorro') return [X(f(v.x)), ' · (8 − ', X(f(v.x)), `) = ${f(r.izq)}: el chorro pasa `, r.cumple ? 'por el aro' : `${q} dm ${r.dif < 0 ? 'debajo' : 'encima'}`];
+      if (r.caso === 'balanza') return [`3x + 2 = ${f(r.izq)}; x + ${f(v.N)} = ${f(r.der)}: `, r.cumple ? 'en equilibrio' : `${r.dif < 0 ? verbo('falta', 'faltan') : verbo('sobra', 'sobran')} ${q} kg`];
+      return [`x² + 2x = ${f(r.izq)}: `, r.cumple ? 'justo lo pedido' : `${r.dif < 0 ? verbo('falta', 'faltan') : verbo('sobra', 'sobran')} ${q} m²`];
+    },
+    invitaciones: [
+      { texto: 'Guarda dos valores de x en que el chorro cruce la misma cinta.',
+        logrado: (v, gs) => v.caso === 'chorro' && e3(v).cumple && gs.some(g => mismo3(g, v)) && gs.some(g => g.caso === 'chorro' && g.N === v.N && g.x !== v.x && e3(g).cumple),
+        bien: 'El chorro cruza la cinta al subir y al bajar: hay dos raíces.', pista: 'Con la cinta a 12 dm, guarda un x y busca otro al lado opuesto.' },
+      { texto: 'Pon el aro donde el chorro solo toca la cinta.', logrado: v => v.caso === 'chorro' && e3(v).cumple && e3(v).delta === 0,
+        bien: 'En lo más alto, las dos raíces se juntan en una raíz doble: Δ = 0.', pista: 'Busca la altura máxima del chorro.' },
+      { texto: 'Haz una bandeja que se llene justo hasta el borde, sin derramar.', logrado: v => v.caso === 'bandeja' && e3(v).cumple,
+        bien: 'La otra raíz de esta ecuación no sirve: con ella no queda cartón para la base.', pista: 'La base mide x − 2 por lado, y la bandeja, 1 dm de alto.' },
+      { texto: 'Equilibra la balanza.', logrado: v => v.caso === 'balanza' && e3(v).cumple,
+        bien: 'Al quitar lo mismo de los dos platillos quedan 2 bolsas contra N − 2 kg.', pista: 'Mira qué queda en cada platillo al final de la animación.' },
+      { texto: 'En el patio, haz que las losetas calcen con el marco naranja.', logrado: v => v.caso === 'patio' && e3(v).cumple,
+        bien: 'La esquina de 1 m² completa el cuadrado: (x + 1)² = N + 1.', pista: 'Prueba con un N que, al sumarle 1, sea un cuadrado, como 15.' },
+    ],
+  };
+  const LAB = [ecuacion3d, parabolaLibre, dosLados, raicesLibres];
   const IDEAS = [primerGrado, planteo, dividirX, completarCuadrado, discriminante, vieta];
-  const LAB_IDEAS = { 'parabola-libre': ['discriminante'], 'dos-lados': ['balanza'], 'raices-libres': ['suma-producto'] };
+  const LAB_IDEAS = { 'ecuacion-3d': ['completar-cuadrado'], 'parabola-libre': ['discriminante'], 'dos-lados': ['balanza'], 'raices-libres': ['suma-producto'] };
   // «Ahora tú» y «Así se resuelve» no repiten el enunciado de un ejemplo, de la predicción ni de la misión de su idea, y
   // los cuatro primeros casos de «Así se resuelve» no son ninguno de los doce primeros de «Ahora tú» (etapa-delegada,
   // reglas 8 y 15; regla resuelve-repite). Si sale uno de esos, se prueba otra semilla del mismo tipo (+ 1260 · k: el
@@ -2365,10 +2399,10 @@
   }
   return {
     unidad: 'algebra.ecuaciones-lineales-y-cuadraticas',
-    version: '0.3.0',
+    version: '0.4.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/balanza.js', '/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-taller.js'],
+    requiere: ['/nucleo/kit/piezas/balanza.js', '/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-taller.js', '/nucleo/ecuacion3d.js', '/nucleo/kit/piezas/alg-ecuacion-3d.js'],
     colores: COLORES,
     letras: LETRAS,
     historia: HISTORIA,
