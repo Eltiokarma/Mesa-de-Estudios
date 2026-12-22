@@ -3145,7 +3145,9 @@
        "/nucleo/kit/piezas/alg-baldosas.js",
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/alg-losetas.js",
-       "/nucleo/kit/piezas/alg-reparto.js"
+       "/nucleo/kit/piezas/alg-reparto.js",
+       "/nucleo/factores3d.js",
+       "/nucleo/kit/piezas/alg-factores-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -3156,7 +3158,7 @@
        "teorema-factor": "Divisores binómicos y teorema del factor",
        "mcd-mcm": "MCD y MCM de polinomios"
       },
-      "terminos": 54
+      "terminos": 57
      },
      "apertura": "/contenido/aperturas/algebra/factorizacion.js"
     },

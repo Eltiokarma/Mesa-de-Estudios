@@ -2803,17 +2803,64 @@
       m.generar = s => { for (let k = 0; k < 60; k++) { const c = base(s + 7996 * k); if (!repite(c)) return c; } throw new Error(`${idea.id}: sin caso nuevo`); };
     }
   }
-  const LAB = [mesaAspa, mesaAnulan, mesaMCD];
+  // Mesa «Piezas que arman un bloque» (Mesa 7, 22 dic 2026; docs/3d.md): factorizar es rearmar las piezas de un polinomio
+  // hasta formar un bloque cuyas medidas son los factores. Cinco casos: tablas apiladas (factor común), una caja llena
+  // (x, x + 1 y x + b), el cubo sin una esquina (diferencia de cubos), una banca (suma de cubos) y un poste con una muesca
+  // (factor común y diferencia de cuadrados). Todo sale de nucleo/factores3d.js: figura, lectura y retos usan el mismo número.
+  const factores3d = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/factores3d.js') : (typeof self !== 'undefined' ? self : globalThis).Factores3D);
+  const b3 = val => factores3d().escena(val);
+  const FACTOR3 = { i: FS, f: FO };
+  const mesaBloque3d = {
+    id: 'bloque-3d', titulo: 'Piezas que arman un bloque', pieza: 'alg-factores-3d',
+    consigna: 'Las piezas de madera se rearman solas hasta formar un bloque: sus medidas son los factores. Cambia x y b, en decímetros, y gira.',
+    controles: [
+      { id: 'caso', etiqueta: 'Piezas', opciones: [{ valor: 'tablas', texto: 'Tablas apiladas' }, { valor: 'caja', texto: 'Caja llena' }, { valor: 'esquina', texto: 'Cubo sin esquina' },
+        { valor: 'banca', texto: 'Banca de parque' }, { valor: 'muesca', texto: 'Poste con muesca' }], inicio: 'tablas' },
+      { id: 'x', etiqueta: 'x', min: 4, max: 6, paso: 1, inicio: 5, unidad: 'dm', decimales: 0 },
+      { id: 'b', etiqueta: 'b', min: 1, max: 3, paso: 1, inicio: 2, unidad: 'dm', decimales: 0 },
+      { id: 't', etiqueta: 'Armado', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 14, modo: 'rebota' } },
+    ],
+    dibujo: val => ({ datos: b3(val).datos, estado: {} }),
+    lectura: val => {
+      const r = b3(val);
+      if (!r.armado) return [`${r.poli} vale ${r.partes.map((p, i) => (i ? ` ${r.signos[i - 1]} ` : '') + p).join('')} = ${r.volumen} dm³`];
+      return [`${r.factores} vale `, ...r.producto.flatMap(([v, c], i) => (i ? [' · ', FACTOR3[c](v)] : [FACTOR3[c](v)])), ` = ${r.volumen} dm³`];
+    },
+    invitaciones: [
+      { texto: 'Con las tablas apiladas, arma un bloque de 9 dm de alto.',
+        logrado: val => val.caso === 'tablas' && b3(val).medidas[2] === 9,
+        bien: 'El alto es x + b: el cubo y las tablas comparten la base x².',
+        pista: 'El alto es la arista del cubo más b tablas de 1 dm.' },
+      { texto: 'Llena una caja que tenga dos medidas iguales.',
+        logrado: val => { if (val.caso !== 'caja') return false; const m = b3(val).medidas; return new Set(m).size < 3; },
+        bien: 'Con b = 1, dos factores son iguales y forman un cuadrado: (x + 1)².',
+        pista: 'Miden x, x + 1 y x + b: busca el b que repite una.' },
+      { texto: 'Con el cubo sin esquina, consigue una capa de solo 1 dm de espesor.',
+        logrado: val => val.caso === 'esquina' && b3(val).producto[0][0] === 1,
+        bien: 'El espesor es x − b. Si vale 1, volumen y área tienen el mismo número.',
+        pista: 'El espesor es x − b: acerca los dos números.' },
+      { texto: 'Con x y b iguales, guarda el cubo sin esquina y la banca. Compara sus volúmenes.',
+        logrado: (val, gs) => gs.some(p => p.caso === 'esquina' && gs.some(q => q.caso === 'banca' && q.x === p.x && q.b === p.b)),
+        bien: 'A la banca le sobra un cubo chico y al otro le falta: difieren en 2b³.',
+        pista: 'Guarda uno, cambia solo las piezas y guarda el otro.' },
+      { texto: 'Con el poste, arma un bloque que mida 5, 8 y 2 dm.',
+        logrado: val => val.caso === 'muesca' && b3(val).medidas.join() === '5,8,2',
+        bien: 'Primero sale x como factor común; después, la diferencia de cuadrados.',
+        pista: 'La medida del medio entre x + b y x − b es x.' },
+    ],
+  };
+  const LAB = [mesaBloque3d, mesaAspa, mesaAnulan, mesaMCD];
   // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea).
-  const LAB_IDEAS = Object.fromEntries(Object.entries({ 'aspa-con-coeficientes': ['aspa-simple'], 'raices-que-se-arrastran': ['teorema-factor'], 'mcd-mcm-libre': ['mcd-mcm'] })
+  const LAB_IDEAS = Object.fromEntries(Object.entries({ 'bloque-3d': ['factor-comun', 'identidades'], 'aspa-con-coeficientes': ['aspa-simple'], 'raices-que-se-arrastran': ['teorema-factor'], 'mcd-mcm-libre': ['mcd-mcm'] })
     .map(([k, l]) => [k, l.filter(id => IDEAS.some(i => i.id === id))]));
 
   return {
     unidad: 'algebra.factorizacion',
-    version: '0.3.1',
+    version: '0.4.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/alg-objeto.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-baldosas.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-losetas.js', '/nucleo/kit/piezas/alg-reparto.js'],
+    requiere: ['/nucleo/kit/piezas/alg-objeto.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-baldosas.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-losetas.js', '/nucleo/kit/piezas/alg-reparto.js',
+      '/nucleo/factores3d.js', '/nucleo/kit/piezas/alg-factores-3d.js'],
     colores: COLORES,
     letras: LETRAS,
     laboratorio: LAB,
