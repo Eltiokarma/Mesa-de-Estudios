@@ -5146,7 +5146,9 @@
       "archivo": "/contenido/teoria/geometria/proporcionalidad-y-semejanza.js",
       "requiere": [
        "/nucleo/kit/piezas/geo-figura.js",
-       "/nucleo/kit/piezas/geo-objeto.js"
+       "/nucleo/kit/piezas/geo-objeto.js",
+       "/nucleo/semejanza3d.js",
+       "/nucleo/kit/piezas/geo-semejanza-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -5157,7 +5159,7 @@
        "area-y-escala": "Áreas de figuras semejantes",
        "ceva-menelao": "Teoremas de Ceva y Menelao"
       },
-      "terminos": 68
+      "terminos": 69
      },
      "apertura": "/contenido/aperturas/geometria/proporcionalidad-y-semejanza.js"
     },

@@ -8,6 +8,7 @@ const assert = require('node:assert/strict');
 const Kit = require('../../../nucleo/kit/kit.js');
 const Teoria = require('../../../nucleo/teoria.js');
 const def = require('./proporcionalidad-y-semejanza.js');
+for (const r of def.requiere) require(require('node:path').join(__dirname, '..', '..', '..', r));
 
 const P = Kit.piezas['geo-objeto'];
 const SEMILLAS = 400;
@@ -27,9 +28,9 @@ const tri = (c, b, a) => { const x = (c * c + b * b - a * a) / (2 * c); return [
 const busca = (f, lo, hi, paso) => { for (let x = lo; x <= hi + 1e-9; x += paso) if (f(+x.toFixed(6))) return +x.toFixed(6); return NaN; };
 const ptsDe = F => Object.fromEntries(P.escena(F).fig.puntos.map(q => [q.id, [q.x, q.y]]));
 
-test('las seis ideas de la propuesta, en orden; las tres mesas de antes; la ficha pide Polígonos y lista geo-semejanza primero', () => {
+test('las seis ideas de la propuesta, en orden; la mesa 3D y las tres mesas de antes; la ficha pide Polígonos y lista geo-semejanza primero', () => {
   assert.deepEqual(def.ideas.map(i => i.id), ['thales', 'bisectriz', 'semejanza', 'encajados', 'area-y-escala', 'ceva-menelao']);
-  assert.deepEqual(def.laboratorio.map(m => m.id), ['corte-libre', 'bisectriz-libre', 'estirar']);
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['semejanza-3d', 'corte-libre', 'bisectriz-libre', 'estirar']);
   assert.deepEqual(FICHA.requiere, ['geometria.poligonos-y-cuadrilateros']);
   assert.deepEqual(FICHA.plantillas, ['geo-semejanza', 'ampliadora', 'geo-proporcionalidad']);
   assert.ok(!FICHA.temas.some(t => /incentro/.test(t)), 'el incentro va a Puntos notables');
