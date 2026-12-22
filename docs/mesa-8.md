@@ -1,0 +1,58 @@
+# Mesa 8: qué unidades ganan con 3D y cuáles no (22 dic 2026)
+
+Encargo de Gerson: avanzar todo el 3D que se pueda, sin tocar lo que corrige la otra cuenta. Base: `origin/main` en `ea7cfc44`. Cada unidad va en su rama `mesa8/<unidad>`. Nada va a `main` sin su visto bueno.
+
+**Lista confirmada.** De las 158 unidades, 56 no tienen una pieza 3D ni en `main` ni en ninguna rama `mesa1` a `mesa7`, `claude/auditoria-contenido-lab` o `claude/admiring-pascal-iy5wnz`: 39 de los otros cursos y las 17 de razonamiento verbal.
+
+**La pregunta** es la de `docs/auditoria-laboratorio.md`: ¿qué se pierde si la mesa se mira desde una vista fija? Esta clasificación se hizo leyendo las ideas, las mesas y las Predice de cada unidad, antes de construir. Si al armar una mesa resulta que un caso se entiende igual en plano, se cambia ese caso y se anota abajo.
+
+## Ganan con volumen (20)
+
+| Lote | Unidad | Qué se ve solo al girar o al salir del plano |
+| --- | --- | --- |
+| 1 | geometria.congruencia | Dos figuras de orientación contraria calzan solo si una se voltea fuera del plano |
+| 1 | algebra.sucesiones-y-series | Capas de un cubo que se cancelan, mitades que lo llenan |
+| 1 | algebra.division-de-polinomios | Volumen entre área de la base da la altura; el resto no completa una capa |
+| 1 | algebra.polinomios | x³, x² y x son cubo, losa y barra: el grado es la dimensión |
+| 1 | fisica.magnitudes-y-vectores | 1 m³ son 10 × 10 × 10 dm³: el factor se usa en tres direcciones |
+| 1 | aritmetica.divisibilidad | El cubo de 1000 se parte en 8, la placa de 100 en 4 |
+| 1 | aritmetica.razones-y-proporciones | Tres medidas con la misma razón: cambia el tamaño y no la forma |
+| 1 | geometria.triangulos | Los ángulos se juntan doblando el papel fuera del plano |
+| 2 | geometria.segmentos-y-angulos | Un ángulo se mide en su plano: visto de lado engaña. Rectas que no se cortan y no son paralelas |
+| 2 | geometria.poligonos-y-cuadrilateros | Un cuadrilátero que se dobla por su diagonal deja de ser plano |
+| 2 | algebra.ecuaciones-polinomiales | Las tres raíces como aristas de una caja: suma, caras y volumen son los coeficientes |
+| 2 | aritmetica.interes-y-descuento | Tres períodos de interés compuesto son tres direcciones de un bloque |
+| 2 | aritmetica.conjuntos | Los subconjuntos de tres elementos son los vértices de un cubo; A × B × C es una caja |
+| 2 | aritmetica.porcentajes | Largo, ancho y alto cambian cada uno en su porcentaje: ¿y el volumen? |
+| 2 | razonamiento-matematico.trazos-y-perimetros | Recorrer las aristas de un sólido de un solo trazo |
+| 2 | razonamiento-matematico.arreglos-numericos | En un cubo cada vértice se cuenta en tres caras |
+| 3 | trigonometria.ecuaciones-trigonometricas | La hélice: desde arriba dos puntos, de costado infinitas soluciones |
+| 3 | trigonometria.reduccion-al-primer-cuadrante | Quitar vueltas es bajar pisos de una escalera de caracol |
+| 3 | algebra.tipos-de-funciones-e-inversa | Voltear una lámina transparente: f(−x) y la inversa se ven por detrás |
+| 3 | razonamiento-matematico.tablas-graficos-y-suficiencia | Un gráfico en perspectiva engaña: al girarlo, la misma barra parece otra |
+
+## Se quedan en 2D (19)
+
+| Unidad | Motivo |
+| --- | --- |
+| algebra.exponentes-y-productos-notables | Lado, cuadrado y cubo ya están en «Cuatro construcciones con N piezas» (potenciación); lo demás son reglas de escritura |
+| algebra.inecuaciones | Signos sobre la recta |
+| algebra.logica-y-conjuntos | Tablas y diagramas de Venn. El cubo de subconjuntos va en aritmetica.conjuntos; aquí se repetiría |
+| algebra.numeros-reales | Intervalos en la recta |
+| algebra.valor-absoluto-y-radicales | Distancias en la recta y gráficas en el plano |
+| aritmetica.cuatro-operaciones | Cifras en columnas y bolsitas en fila; los bloques por orden ya están en numeración |
+| aritmetica.logica-proposicional | Tablas de verdad: filas y columnas |
+| aritmetica.razonamiento-numerico | Cuentas paso a paso, sin figura |
+| razonamiento-matematico.diagramas-de-flujo | El diagrama es plano por definición |
+| razonamiento-matematico.frecuencia-de-sucesos | Sucesos sobre una línea de tiempo |
+| razonamiento-matematico.planteo-de-ecuaciones | Barras y repartos; un tanque en 3D sería adorno |
+| razonamiento-matematico.razonamiento-deductivo | Cuadro de doble entrada: en un cubo de casillas unas tapan a otras |
+| razonamiento-matematico.verdades-y-mentiras | Se comparan frases |
+| trigonometria.arcos-compuestos | Los dos giros van en el mismo plano |
+| trigonometria.arcos-multiples | Igual: un solo plano de giro |
+| trigonometria.areas-y-lineas-notables | Triángulos y cuadriláteros planos: la perspectiva deforma justo lo que se mide |
+| trigonometria.funciones-trigonometricas-inversas | La rama que se elige se ve en la rueda y en la gráfica |
+| trigonometria.identidades-fundamentales | Triángulos en la circunferencia, un solo plano |
+| trigonometria.transformaciones-trigonometricas | Alturas de dos puntos de la misma rueda |
+
+Y las 17 de **razonamiento verbal** (analogías, cohesión y coherencia, compatibilidad, conectores, definiciones, eliminación de oraciones, extrapolación, inferencias, lectura en inglés, plan de redacción, resumen y síntesis, sentido contextual, tema e idea principal, texto y contexto, textos argumentativos, textos filosóficos y científicos, tipología textual): lo que se mira es un texto. El 3D no muestra ninguna relación nueva y le quita lectura.
