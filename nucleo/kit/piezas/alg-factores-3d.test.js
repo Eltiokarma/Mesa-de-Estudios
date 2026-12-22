@@ -52,3 +52,13 @@ test('los colores de los objetos no se confunden con los de las variables', () =
     assert.ok(dE > 0.12, `${k} (${c}) se parece a ${v}: ${dE.toFixed(3)}`);
   }
 });
+
+test('el fondo se ve en la vista de partida y al llegar girando, y se retira cuando taparía las piezas', () => {
+  const ve = (giro, inc) => { const [x, , z] = P.girar([0, 0, 1], giro, inc); return P.seVeFondo(x, z); };
+  for (const caso of M.CASOS) {
+    const v = D({ caso, x: 5, b: 2, t: 0 }).vista;
+    assert.ok(P.lugar(caso).some(P.deFondo) && !P.lugar(caso).every(P.deFondo), caso);
+    for (const g of [-26, 0, 26]) assert.ok(ve(v.giro + g, v.inclinacion), `${caso} ${g}`);
+    for (const g of [90, 180, -90 - v.giro - 20]) assert.ok(!ve(v.giro + g, v.inclinacion), `${caso} ${g}`);
+  }
+});

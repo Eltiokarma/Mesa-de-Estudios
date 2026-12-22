@@ -77,6 +77,11 @@
     ]);
   }
 
+  // Lo que está detrás de las piezas, y si se ve según hacia dónde apunta el frente de la escena (x a la derecha, z hacia
+  // quien mira). Con el frente a la izquierda se deja más margen: por ahí llega girando la figura al abrir.
+  const deFondo = q => q.en[2] < -2;
+  const seVeFondo = (x, z) => z > (x > 0 ? 0.55 : 0.3);
+
   // ---------- Respaldo plano ----------
   const n = v => Math.round(v * 10) / 10;
   const col = c => `var(--${c}, ${VAR[c]})`;
@@ -137,13 +142,17 @@
     construir(T, grupo, d, e, h) {
       const V = p => new T.Vector3(...aEsc(d, p)), color = c => h.varCss(`--${c}`, VAR[c]), arriba = new T.Vector3(0, 1, 0);
       const malla = (geo, c, o) => new T.Mesh(geo, h.material(c, o));
+      // El fondo se retira cuando, al girar, quedaría delante de las piezas. Se decide al actualizar la matriz, justo
+      // antes de dibujar: girar con el dedo no llama a mover.
+      const fondo = new T.Group(), haciaMi = new T.Vector3(), base = fondo.updateMatrixWorld; grupo.add(fondo);
+      fondo.updateMatrixWorld = function (forzar) { base.call(this, forzar); haciaMi.setFromMatrixColumn(this.matrixWorld, 2).normalize(); this.visible = seVeFondo(haciaMi.x, haciaMi.z); };
       for (const q of lugar(d.caso)) {
         let m;
         if (q.f === 'caja') m = malla(new T.BoxGeometry(...q.tam.map(v => v * K)), OBJ[q.mat]);
         else if (q.f === 'bola') m = malla(new T.SphereGeometry(q.r * K, h.SEG, Math.max(8, h.SEG / 2)), OBJ[q.mat]);
         else if (q.f === 'pared') m = malla(new T.PlaneGeometry(q.tam[0] * K, q.tam[1] * K), OBJ[q.mat], { emissive: new T.Color(OBJ[q.mat]).multiplyScalar(0.3) });
         else { m = malla(new T.CylinderGeometry((q.r2 === undefined ? q.r : q.r2) * K, q.r * K, q.h * K, h.SEG), OBJ[q.mat]); if (q.eje === 'x') m.rotation.z = Math.PI / 2; }
-        m.position.copy(V(q.en)); grupo.add(m);
+        m.position.copy(V(q.en)); (deFondo(q) ? fondo : grupo).add(m);
       }
       // Cada pieza: la madera, sus aristas y una raya cada decímetro en sus caras.
       const piezas = d.piezas.map(p => {
@@ -162,7 +171,7 @@
       });
       // Lo que falta (naranja), solo con las piezas sueltas; las medidas de los factores, solo con el bloque armado.
       const suelto = new T.Group(), armado = new T.Group(); grupo.add(suelto); grupo.add(armado);
-      if (d.falta) for (const [a, b] of aristas(d.falta)) suelto.add(h.barra(V(a), V(b), 0.012, color('c-o')));
+      if (d.falta) for (const [a, b] of aristas(d.falta)) suelto.add(h.barra(V(a), V(b), 0.018, color('c-o')));
       for (const c of d.cotas) {
         const a = V(c.de), b = V(c.a); armado.add(h.barra(a, b, 0.022, color(c.color)));
         for (const q of [a, b]) { const m = malla(new T.CylinderGeometry(0.07, 0.07, 0.025, 14), color(c.color)); m.position.copy(q); m.quaternion.setFromUnitVectors(arriba, b.clone().sub(a).normalize()); armado.add(m); }
@@ -190,5 +199,5 @@
   };
   const montar = (el, op) => Kit.vivo3d.montar(el, SPEC, op);
 
-  return { id: 'alg-factores-3d', dibujar, alt, montar, plano, girar, forma, mallas, rotulos, lugar, OBJ, VAR, MADERA };
+  return { id: 'alg-factores-3d', dibujar, alt, montar, plano, girar, forma, mallas, rotulos, lugar, deFondo, seVeFondo, OBJ, VAR, MADERA };
 });

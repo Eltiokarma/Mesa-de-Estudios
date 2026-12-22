@@ -78,7 +78,7 @@
       falta: { min: [e, e, e], tam: [b, b, b], texto: `falta ${b ** 3}` }, titulo: { en: [x * 0.4, x * 0.25, x], texto: `x³ − ${b ** 3}` },
       cotas: [cota([-0.7, 0, x], [-0.7, e, x], 'c-i', `x − ${b} = ${e}`, [-0.3, e / 2 + 0.9, 0])],
       contorno: { color: 'c-f', puntos: [[0, y, 0], [x + 2 * b, y, 0], [x + 2 * b, y, b], [x + b, y, b], [x + b, y, x], [0, y, x]] },
-      areas: [{ en: [x / 2, y, x / 2], texto: 'x²' }, { en: [x + b / 2, y, x * 0.66], texto: `${co(b)}x` }, { en: [x + 1.5 * b, y, b / 2], texto: String(b * b) }],
+      areas: [{ en: [x / 2, y + 0.4, x / 2], texto: 'x²' }, { en: [x + b / 2, y + 0.4, x * 0.66], texto: `${co(b)}x` }, { en: [x + 1.5 * b, y + 0.4, b / 2], texto: String(b * b) }],
       alt: [`Un cubo de ${x} dm al que le falta una esquina cúbica de ${b} dm, cortado en tres losas`, `echadas forman una capa de ${e} dm de espesor y ${x * x + b * x + b * b} dm² de área`],
     };
   }
