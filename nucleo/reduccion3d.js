@@ -26,11 +26,11 @@
   'use strict';
   const R = 10, LADO = 11, PISO = 3, CAPA = 0.06;   // radio, medio lado de la hoja, alto de un piso (m) y grosor de una capa
   const CASO = {
-    rampa: { base: 720, unidad: 'm', zona: 1, dos: false, vista: [-22, 33], distancia: 8.2, escala: 0.165, centro: [0, 0, 2.6] },
-    cuaderno: { base: 90, unidad: 'cm', zona: 2, dos: false, vista: [-24, 44], distancia: 7.6, escala: 0.19, centro: [0, 0, 1.6] },
+    rampa: { base: 720, unidad: 'm', zona: 1, dos: false, vista: [-14, 37], distancia: 7.4, escala: 0.165, centro: [0, 0, 2.4] },
+    cuaderno: { base: 90, unidad: 'cm', zona: 2, dos: false, vista: [-16, 56], distancia: 7.4, escala: 0.19, centro: [0, 0, 1.6] },
     quiosco: { base: -90, unidad: 'dm', zona: 4, dos: false, vista: [-34, 12], distancia: 8, escala: 0.165, centro: [0, 0, 2] },
-    mapa: { base: 180, unidad: 'cm', zona: 3, dos: true, vista: [-24, 44], distancia: 7.8, escala: 0.19, centro: [0, 0, 1.6] },
-    servilleta: { base: 90, unidad: 'cm', zona: 2, dos: true, vista: [-20, 38], distancia: 7.8, escala: 0.19, centro: [0, 3, 2.6] },
+    mapa: { base: 180, unidad: 'cm', zona: 3, dos: true, vista: [-16, 56], distancia: 7.4, escala: 0.19, centro: [0, 0, 1.6] },
+    servilleta: { base: 90, unidad: 'cm', zona: 2, dos: true, vista: [-14, 54], distancia: 7.4, escala: 0.19, centro: [0, 1, 2.6] },
   };
   const CASOS = Object.keys(CASO);
   const rad = g => g * Math.PI / 180, lim = (x, a, b) => Math.min(b, Math.max(a, x));
