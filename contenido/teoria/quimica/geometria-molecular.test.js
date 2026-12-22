@@ -298,3 +298,26 @@ test('redacción: «plana» no se le dice a una molécula plana; la condición d
   for (let s = 0; s < 400; s++) for (const o of I1.ahoraTu.generar(s).opciones) assert.ok(!/fuera plana/.test(o.siFuera || ''), `${s}: ${o.siFuera}`);
   assert.match(I4.regla.condicion, /puentes? de hidrógeno/);
 });
+
+// Mesa 1.0, segunda vuelta (16 dic): las moléculas reales de «Arma la molécula». Su forma es la del motor de enlace, su
+// ángulo (del modelo de nucleo/trepev3d.js) es el ideal porque lo fija la simetría, y sus colores no chocan.
+test('Arma la molécula: moléculas reales con la forma del motor, ángulo ideal y colores que se separan', () => {
+  const D = require('./geometria-molecular.js'), ME = require('../../../plantillas/enlace/motor.js'), E = require('../../../nucleo/elementos.js');
+  const mesa = D.laboratorio.find(m => m.id === 'arma-molecula'), op = mesa.controles.find(c => c.id === 'mol').opciones.map(o => o.valor).filter(k => k !== 'tu');
+  assert.ok(op.length >= 5);
+  const ci = ['#07746e', '#3dcdc3'], color = (t, k) => (E.COLORES[t] ? E.COLORES[t][k ? 'oscuro' : 'claro'] : (k ? '#c9bfd6' : '#6b5f78'));
+  const dE = (a, b) => Math.min(E.deltaE00(a[0], b[0]), E.deltaE00(a[1], b[1]));
+  for (const k of op) {
+    const x = ME.molecula(k), v = { mol: k, x: 2, e: 0, desde: 'papel', t: 100 }, d = mesa.dibujo(v).datos;
+    assert.equal(d.central, x.central);
+    assert.ok(mesa.lectura(v)[0].includes(x.vsepr.geometria), k);
+    assert.ok(Math.abs(d.menor.grados - x.vsepr.anguloMenor) < 0.01, `${k}: ${d.menor.grados} y el ideal ${x.vsepr.anguloMenor}`);
+    assert.equal(d.enlaces.length, x.vsepr.n);
+    assert.equal(d.pares.length, x.vsepr.m);
+    const els = [x.central, ...new Set(d.ligandos)].map(t => [color(t, 0), color(t, 1)]);
+    for (const c of els) assert.ok(dE(c, ci) >= 20, `${k}: un elemento se confunde con el turquesa del ángulo`);
+    for (let i = 0; i < els.length; i++) for (let j = i + 1; j < els.length; j++) assert.ok(dE(els[i], els[j]) >= 20, `${k}: dos elementos se confunden`);
+  }
+  // Las formas se ven distintas: al menos cinco formas diferentes.
+  assert.ok(new Set(op.map(k => ME.molecula(k).vsepr.geometria)).size >= 5);
+});
