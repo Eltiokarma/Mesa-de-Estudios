@@ -2396,7 +2396,7 @@
       { id: 't', etiqueta: 'Avance', min: 0, max: 1, paso: 0.02, inicio: 1, unidad: '', decimales: 2, auto: { velocidad: 0.16, modo: 'repite' } },
     ],
     dibujo: v => ({ datos: o3(v).datos, estado: {} }),
-    lectura: v => { const e = o3(v); return [nu('N'), ` = ${e.N} = `, alK(e.k, e.exp), ' + ', re(e.r), `: faltan ${e.falta}`]; },
+    lectura: v => { const e = o3(v); return [nu('N'), ` = ${e.N} = `, alK(e.k, e.exp), ' + ', re(e.r), `: ${e.falta === 1 ? 'falta' : 'faltan'} ${e.falta}`]; },
     invitaciones: [
       { texto: 'Arma un patio de más de 40 losetas sin que sobre ninguna.',
         logrado: v => v.caso === 'patio' && v.N > 40 && o3(v).r === 0,
@@ -2404,7 +2404,7 @@
         pista: 'Multiplica un número por sí mismo: 7 × 7 u 8 × 8.' },
       { texto: 'En el patio, deja la pila a una sola loseta de la punta del poste.',
         logrado: v => v.caso === 'patio' && o3(v).falta === 1,
-        bien: 'El patio siguiente pide 2k + 1 losetas: pueden sobrar hasta 2k.',
+        bien: 'Con una loseta más, la pila llega a la punta y sale el patio siguiente.',   // sin la regla «sobran hasta 2k»: es lo que pregunta la Predice de la idea 3
         pista: 'Busca el número que está justo antes de un cuadrado perfecto.' },
       { texto: 'Termina las gradas con un marco en L de 11 bloques, sin que sobre nada.',
         logrado: v => v.caso === 'gradas' && v.N === 36,

@@ -15,7 +15,7 @@ test('respaldo sano y puro, con todas las piezas, las que sobran y sus rótulos'
 });
 
 test('el alt dice los números', () => {
-  assert.match(P.alt(M.escena({ caso: 'patio', N: 50 }).datos), /7 × 7.*50 = 7² \+ 1.*Sobran 1 y faltan 14 para 8²/);
+  assert.match(P.alt(M.escena({ caso: 'patio', N: 50 }).datos), /7 × 7.*50 = 7² \+ 1.*Sobra 1 y faltan 14 para 8²/);
   assert.match(P.alt(M.escena({ caso: 'capas', N: 27 }).datos), /3 capas de 3 × 3.*27 = 3³ \+ 0.*No sobra.*faltan 37 para 4³/);
 });
 
