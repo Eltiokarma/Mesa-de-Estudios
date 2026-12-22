@@ -599,7 +599,10 @@
     const P = ES.pintado(v.n), sep = 0.9 * suave(v.t), n = v.n, m = (n - 1) / 2;
     const centro = p => [p[0] + 0.5 + (p[0] - m) * sep, p[1] + 0.5 + (p[1] - m) * sep, p[2] + 0.5 + p[2] * sep];
     const cubitos = P.celdas.map(c => ({ c: centro(c.p), caras: c.pintadas.map(x => (x ? 'o' : c.k === 0 ? 'i2' : 'papel')), tenue: n > 1 && c.k !== 0 && c.k !== v.k }));
-    const rep = P.celdas.find(c => c.k === (n === 1 ? 6 : v.k)), dentro = P.celdas.find(c => c.k === 0);
+    // El cubito que lleva el rótulo: de los de su clase, el de más arriba y más al frente (el primero de la lista quedaba
+    // abajo, y su rótulo caía dentro del cubo, encima del de «0 caras»).
+    const deClase = P.celdas.filter(c => c.k === (n === 1 ? 6 : v.k)).sort((p, q) => q.p[2] - p.p[2] || p.p[1] - q.p[1] || q.p[0] - p.p[0]);
+    const rep = deClase[0], dentro = P.celdas.find(c => c.k === 0);
     const marcas = [];
     // Si la clase elegida no tiene cubitos (lado 2: ninguno con 1 cara), el rótulo va arriba del cubo y dice 0.
     if (rep) marcas.push({ p: centro(rep.p).map((x, i) => x + (i === 2 ? 0.62 : 0)), texto: `${rep.k} ${CARAS_TXT(rep.k)}: ${P.porClase[rep.k]}`, color: 'c-o' });
@@ -669,7 +672,7 @@
   const mejorH = v => ES.hormiga(cajaH(v), v.k).mejor.includes(v.k);
   const mesaTaller3d = {
     id: 'taller-de-cubos', titulo: 'El taller de los cubos', pieza: 'rm-taller-3d',
-    consigna: 'Elige un caso y gira la mesa con el dedo. Número: desarrollo, vuelcos o tamaño. Elige: la cara, el camino o la ruta.',
+    consigna: 'Elige un caso y gira la mesa. «Número» cambia el desarrollo, los vuelcos o el tamaño; «Elige», la cara, el camino o la ruta.',
     controles: [
       { id: 'caso', etiqueta: 'Caso', opciones: CASOS_T.map(([valor, texto]) => ({ valor, texto })) },
       { id: 'n', etiqueta: 'Número', color: 'c-o', min: 1, max: 6, paso: 1, inicio: 3, decimales: 0 },
