@@ -841,11 +841,70 @@
   // Mesa 3: el punto se desliza por las mediciones de la gráfica λ contra dobles alternados (no se interpola).
   const puntoAbs = val => { const [k, l] = ABS.find(a => String(a[0]) === val.d); const g = Kit.piezas.ejes.geometria(ejesAbs([]).datos); return { x: g.X(k), y: g.Y(l) }; };
 
+  // Mesa «Del alimento a su molécula» (Mesa 7, 22 dic 2026; docs/3d.md): seis alimentos y una molécula de cada uno en 3D.
+  // Las posiciones y los largos salen de nucleo/biomoleculas3d.js (pieza quim-biomoleculas-3d). n cuenta la unidad que se
+  // repite. No dice cuántas aguas salen, cuánto pesa la cadena ni qué hace la cocción: eso lo preguntan las Predice.
+  const bio3 = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/biomoleculas3d.js') : self.Biomoleculas3d);
+  const ALIM = {
+    almidon: { boton: 'Papa', comida: 'La papa guarda almidón en sus células.', mol: 'almidón', unidad: 'glucosas', une: 'enlace glucosídico' },
+    celulosa: { boton: 'Apio', comida: 'Las hebras del apio tienen celulosa.', mol: 'celulosa', unidad: 'glucosas', une: 'enlace glucosídico' },
+    proteina: { boton: 'Carne', comida: 'La carne es rica en proteínas.', mol: 'proteína', unidad: 'aminoácidos', une: 'enlace peptídico' },
+    saturada: { boton: 'Mantequilla', comida: 'En la mantequilla abundan las grasas saturadas.', mol: 'grasa saturada', unidad: 'carbonos', une: 'enlace éster' },
+    insaturada: { boton: 'Aceite', comida: 'En el aceite de oliva abundan las grasas insaturadas.', mol: 'grasa insaturada', unidad: 'carbonos', une: 'enlace éster' },
+    adn: { boton: 'Fresa', comida: 'Cada célula de la fresa guarda ADN.', mol: 'ADN', unidad: 'pares de bases', une: '' },
+  };
+  const LARGO = l => ({ v: 'c-f', t: `L = ${f(l, 1)} nm` });
+  const b3 = val => bio3().escena(val);
+  const pareja3 = (val, gs, x, y) => [x, y].includes(val.caso) && gs.some(g => g.caso === val.caso && g.n === val.n) && gs.some(g => g.caso === (val.caso === x ? y : x) && g.n === val.n);
+  const mesaAlimentos = {
+    id: 'alimento-3d', titulo: 'Del alimento a su molécula', pieza: 'quim-biomoleculas-3d',
+    consigna: 'Elige un alimento y gira una de sus moléculas. Son maquetas simplificadas, sin todos los átomos y cada una a su escala. Se arman solas.',
+    controles: [
+      { id: 'caso', etiqueta: 'Alimento', opciones: Object.keys(ALIM).map(k => ({ valor: k, texto: ALIM[k].boton })), inicio: 'almidon' },
+      { id: 'n', etiqueta: 'n', color: 'c-i', min: 12, max: 20, paso: 2, inicio: 16, unidad: '', decimales: 0 },
+      Object.assign({}, TT, { inicio: 4 }),
+    ],
+    dibujo: val => {
+      const e = b3(val), a = ALIM[val.caso];
+      const forma = { almidon: 'enrollada en hélice', celulosa: 'recta, junto a otras dos cadenas', proteina: 'plegada en hélice', saturada: 'con sus cadenas rectas', insaturada: `con cadenas que se doblan ${f(e.dobla)}° en el doble enlace`, adn: 'de dos hebras en doble hélice' }[val.caso];
+      return { datos: Object.assign(e.datos, {
+        rotulos: { L: `L = ${f(e.L, 1)} nm`, unidad: `${val.n} ${a.unidad}`, une: a.une, comida: a.comida },
+        alt: `${a.comida} Maqueta simplificada de ${a.mol} con ${val.n} ${a.unidad}, ${forma}: mide ${f(e.L, 1)} nm.` }), estado: {} };
+    },
+    lectura: val => {
+      const e = b3(val), a = ALIM[val.caso];
+      const fin = { almidon: `${f(e.vueltas, 1)} vueltas`, celulosa: 'recta', proteina: e.a < 1 ? 'plegándose' : `${f(e.vueltas, 1)} vueltas`, saturada: 'cadenas rectas', insaturada: `se dobla ${f(e.dobla)}°`, adn: `${f(e.vueltas, 1)} vueltas` }[val.caso];
+      return [`${a.mol[0].toUpperCase()}${a.mol.slice(1)}, `, { v: 'c-i', t: `${val.n} ${a.unidad}` }, ': ', LARGO(e.L), `, ${fin}`];
+    },
+    invitaciones: [
+      { texto: 'Guarda la papa y el apio con el mismo número de glucosas. Compara sus largos.',
+        logrado: (val, gs) => pareja3(val, gs, 'almidon', 'celulosa'),
+        bien: 'La misma glucosa, unida de otro modo: el almidón se enrolla y la celulosa queda recta.',
+        pista: 'Guarda la papa, cambia solo el alimento y guarda el apio.' },
+      { texto: 'Arma un almidón que dé justo 3 vueltas.',
+        logrado: val => val.caso === 'almidon' && Math.abs(b3(val).vueltas - 3) < 1e-9,
+        bien: 'Cada vuelta lleva 6 glucosas: 18 glucosas dan 3 vueltas.',
+        pista: 'Con 12 glucosas da 2 vueltas. ¿Cuántas glucosas lleva cada una?' },
+      { texto: 'Guarda la mantequilla y el aceite con los mismos carbonos. Mira sus cadenas.',
+        logrado: (val, gs) => pareja3(val, gs, 'saturada', 'insaturada'),
+        bien: 'El doble enlace cis dobla la cadena: de punta a punta mide menos.',
+        pista: 'Deja n igual en los dos y gira para ver las cadenas dobladas.' },
+      { texto: 'Pausa la proteína mientras todavía se está plegando.',
+        logrado: val => { const a = b3(val).a; return val.caso === 'proteina' && a > 0 && a < 1; },
+        bien: 'Al enrollarse, la cadena se acorta, aunque tiene los mismos aminoácidos.',
+        pista: 'Elige la carne y pausa cuando la lectura diga «plegándose».' },
+      { texto: 'Arma un ADN de más de 6 nm, ya enrollado.',
+        logrado: val => { const e = b3(val); return val.caso === 'adn' && e.a >= 1 && e.L > 6; },
+        bien: 'Cada par de bases suma 0,34 nm; una vuelta lleva unos 10,5 pares.',
+        pista: 'Aumenta los pares de bases y espera a que termine de girar.' },
+    ],
+  };
+
   return {
     unidad: 'quimica.biomoleculas-y-productos-naturales',
     version: '0.2.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/quim-molecula.js', '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/ejes.js'],
+    requiere: ['/nucleo/kit/piezas/quim-molecula.js', '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/biomoleculas3d.js', '/nucleo/kit/piezas/quim-biomoleculas-3d.js'],
     historia: {
       texto: 'Saber que una proteína está hecha de aminoácidos no dice en qué orden van. Desde 1943, Frederick Sanger cortó la insulina con reacciones controladas, separó los trozos y los identificó, hasta reconstruir su secuencia; lo contó en su conferencia Nobel de 1958. Romper enlaces, cambiar el plegado y medir una función resultaron ser preguntas distintas.',
       pregunta: '¿Cómo sabrías el orden de las piezas de una cadena que no ves?',
@@ -863,6 +922,12 @@
         ejemplo: 'Maltosa + H₂O → dos glucosas: 342 + 18 = 360 u.', ver: ['enlace glucosídico', 'enlace peptídico'] },
       { termino: 'polímero', def: 'Molécula grande hecha de muchas unidades pequeñas, iguales o parecidas, unidas en cadena.',
         ejemplo: 'Almidón y celulosa: cadenas de cientos de glucosas.', ver: ['monosacárido', 'proteína'] },
+      { termino: 'almidón', def: 'Polímero de glucosas con el que las plantas guardan energía; sus cadenas se enrollan en hélice.',
+        ejemplo: 'La papa, el arroz y el maíz tienen mucho almidón.', ver: ['celulosa', 'polímero'] },
+      { termino: 'celulosa', def: 'Polímero de glucosas en cadenas rectas, que forma las paredes de las células de las plantas.',
+        ejemplo: 'El algodón es casi pura celulosa.', ver: ['almidón', 'polímero'] },
+      { termino: 'ADN', def: 'Molécula de dos hebras enrolladas en doble hélice, que guarda la información de los seres vivos.',
+        ejemplo: 'En sus pares de bases, A va con T y G va con C.', ver: ['polímero'] },
       { termino: 'ácido graso', def: 'Ácido carboxílico de cadena larga; en las grasas comunes suele tener de 12 a 18 carbonos.',
         formas: ['ácido graso', 'ácidos grasos'], ejemplo: 'Ácido palmítico, C₁₅H₃₁COOH: 256 u.', ver: ['ácido carboxílico', 'triglicérido'] },
       { termino: 'triglicérido', def: 'Grasa formada por glicerol unido a tres ácidos grasos; cada unión suelta un agua.',
@@ -892,6 +957,7 @@
         ejemplo: 'β-caroteno: 11 dobles, absorbe a 455 nm.', ver: ['polifenol'] },
     ],
     laboratorio: [
+      mesaAlimentos,
       {
         id: 'polimero', titulo: 'Cadena o anillo de bloques', pieza: 'quim-molecula',
         consigna: 'En cámara lenta, los bloques se unen solos. Arrastra el último para alargar; ciérralo en anillo y cuenta uniones y aguas otra vez.',
@@ -986,6 +1052,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'alimento-3d': ['unir-azucares', 'grasas-trigliceridos', 'peptidos-plegado'],
       'polimero': ['unir-azucares', 'peptidos-plegado'],
       'grasa-mixta': ['grasas-trigliceridos'],
       'dobles-y-color': [],
