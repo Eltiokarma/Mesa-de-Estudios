@@ -2336,10 +2336,10 @@
       { texto: 'Arma la colchoneta más larga que permiten los controles.', logrado: v => v.caso === 'colchoneta' && v.r === 2 && v.R === 10,
         bien: 'El canto cubre 100π − 4π = 96π cm². Entre 2 cm de grueso, unos 151 cm.', pista: 'Busca el rollo más grande con el tubo más chico.' },
       { texto: 'Haz que la cuerda de la cabra doble en otra esquina.', logrado: v => v.caso === 'cabra' && m3(v).dobla > 0,
-        bien: 'La pared mide 4 m. Lo que sobra de cuerda gira en la otra esquina y suma dos cuartos de círculo.', pista: 'La cuerda tiene que medir más que la pared de 4 m.' },
-      { texto: 'Guarda dos pistas de distinto r en las que la vuelta de afuera sea igual de más larga.',
-        logrado: (v, gs) => v.caso === 'pista' && gs.some(g => g.caso === 'pista' && g.r !== v.r && g.R - g.r === v.R - v.r) && gs.some(g => g.caso === 'pista' && g.r === v.r && g.R === v.R),
-        bien: 'Solo cuenta la separación de los carriles: 2πR − 2πr = 2π(R − r).', pista: 'Sube r y R lo mismo: la separación no cambia.' },
+        bien: 'La cuerda que sobra de la pared suma dos cuartos de círculo chicos.', pista: 'La cuerda tiene que medir más que la pared de 4 m.' },
+      { texto: 'Guarda dos pistas de distinto r con igual diferencia entre sus dos vueltas.',
+        logrado: (v, gs) => v.caso === 'pista' && gs.some(g => g.caso === 'pista' && g.r !== v.r && g.R - g.r === v.R - v.r),
+        bien: 'Solo cuenta la separación de los carriles: 2π(R − r).', pista: 'Sube r y R lo mismo: la separación no cambia.' },
     ],
   };
 
