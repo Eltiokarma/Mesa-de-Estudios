@@ -37,7 +37,8 @@
             { ec: ok, bien: true, vale: val },
             { ec: F(p, q, abajo && r), vale: () => (p + w * q) / (abajo ? r - w : 1), porque: `El ${p} es un exponente: lo que queda es ${b} elevado a ${p}, o sea ${u}.` },
             { ec: F(b * p, b * q, abajo && b * r), vale: () => (b * p + w * b * q) / (abajo ? b * r - w : 1), porque: `${b} elevado a ${p} es ${Array(p).fill(b).join(' · ')}, no ${b} · ${p}.` }].filter((o, i, L) => !i || (o.vale() !== V && isFinite(o.vale()) && L.findIndex(z => JSON.stringify(z.ec) === JSON.stringify(o.ec)) === i)).concat(
-              [{ ec: F(u, 1, abajo && b ** r), vale: () => (u + w) / den, porque: `El segundo término también deja algo: ${b} elevado a ${q}, que es ${v}.` }]).slice(0, 3),
+              [{ ec: F(u, 1, abajo && b ** r), vale: () => (u + w) / den, porque: `El segundo término también deja algo: ${b} elevado a ${q}, que es ${v}.` },
+              { ec: [sobre([eleva(B, l), ` · (${u} ${w > 0 ? '−' : '+'} ${v})`], abajo ? [eleva(B, l), ` · (${b ** r} ${w > 0 ? '−' : '+'} 1)`] : [eleva(B, l)])], vale: () => (u - w * v) / den, porque: `El signo entre los dos términos no cambia al sacar el factor: sigue siendo ${S}.` }]).slice(0, 3),
           queda: { ec: ok, vale: val } }],
         cierre: { texto: 'La potencia con letra se cancela, y el resultado ya no depende de ella.', ec: ['Resultado = ', ...reduce(u + w * v, den)] } };
     } };
@@ -71,16 +72,16 @@
     senal: 'Los puntos suspensivos dicen que la misma raíz se repite adentro para siempre.',
     regla: ['Llama x a todo: adentro vuelve a salir x'],
     generar(rng) {
-      const tipo = rng.elegir(['+', '+', '−', '·']), k = rng.entero(2, 9), c = tipo === '·' && rng.moneda() ? 3 : 2, a = tipo === '·' ? (c === 3 ? k * k : k) : k * (k + 1), V = tipo === '+' ? k + 1 : k, op = tipo === '·' ? ' · ' : ` ${tipo} `;
+      const tipo = rng.elegir(['+', '+', '−', '·']), k = rng.entero(2, 7), c = tipo === '·' && rng.moneda() ? 3 : 2, a = tipo === '·' ? (c === 3 ? k * k : k) : k * (k + 1), V = tipo === '+' ? k + 1 : k, op = tipo === '·' ? ' · ' : ` ${tipo} `;
       const R = (...z) => (c === 3 ? { raiz: z, indice: ['3'] } : { raiz: z }), num = String(a), it = x => (tipo === '+' ? a + x : tipo === '−' ? a - x : a * x) ** (1 / c), pote = c === 3 ? 'x³' : 'x²', junto = tipo === '·' ? `${a}x` : `${a} ${tipo} x`;
       return { pide: 'Halla el valor de la expresión.', clave: `${tipo}${c}-${k}`, noSeLee: 'la raíz no termina',
         comprobar: () => { let x = 1; for (let i = 0; i < 400; i++) x = it(x); return abs(x - V) < 1e-6; },
         expresion: [m('a', R(m('b', num), op, m('c', R(num, op, R(`${num}${op}…`)))))],
         pasos: [
-          { pregunta: 'Si llamas x a toda la expresión, ¿dónde vuelve a aparecer x?', opciones: [
-            { texto: 'En la segunda raíz, con todo lo que tiene adentro', marca: 'c', bien: true },
-            { texto: `En cada ${a}`, marca: 'b', porque: `${a} es un número conocido. x es la raíz completa.` },
-            { texto: 'En ningún otro lugar', marca: 'a', porque: 'Tapa la primera raíz y mira lo que queda: es la misma expresión, que tampoco termina.' }] },
+          { pregunta: 'Llama x a toda la expresión. ¿Qué parte de adentro también vale x?', opciones: [
+            { texto: 'La segunda raíz, con todo lo que lleva adentro', marca: 'c', bien: true },
+            { texto: `Cada ${a}, porque es el número que se repite`, marca: 'b', porque: `${a} es un número conocido. x es la raíz completa, que no termina.` },
+            { texto: 'Ninguna: x es solo la expresión completa de afuera', marca: 'a', porque: 'Tapa la primera raíz y mira lo que queda: es la misma expresión, que tampoco termina.' }] },
           { pregunta: '¿Qué ecuación sale?', opciones: [
             { ec: ['x = ', R(junto)], bien: true },
             { ec: [`x = ${junto}`], porque: 'Falta la raíz de afuera: x es la raíz de todo eso.' },
@@ -89,7 +90,7 @@
             { ec: [`x = ${V}`], bien: true },
             tipo === '·' ? { ec: ['x = 0'], porque: `Ese número cumple la ecuación, pero ninguna raíz de ${a} por algo positivo da 0.` } : { ec: [`x = −${tipo === '+' ? k : k + 1}`], porque: 'Cumple la ecuación elevada, pero una raíz cuadrada no es negativa.' },
             tipo === '·' ? { ec: [`x = ${c === 3 ? a : 2 * a}`], porque: c === 3 ? `Al dividir entre x queda x² = ${a}. Falta sacar la raíz.` : `Prueba: ${2 * a} al cuadrado no es ${a} · ${2 * a}.` } : { ec: [`x = ${tipo === '+' ? k + 2 : k + 1}`], porque: tipo === '+' ? `Prueba: ${k + 2} al cuadrado es ${(k + 2) ** 2}, y ${a} + ${k + 2} es ${a + k + 2}.` : `Prueba: ${k + 1} al cuadrado es ${(k + 1) ** 2}, y ${a} − ${k + 1} es ${a - k - 1}.` }] }],
-        cierre: { texto: 'Una expresión sin fin se volvió una ecuación corta. Su solución positiva es el valor.' } };
+        cierre: { texto: 'Como la raíz no termina, al tapar la primera queda la misma expresión: por eso adentro vuelve a estar x. Así, algo sin fin se vuelve una ecuación corta, y su solución positiva es el valor.', ec: tipo === '·' ? (c === 3 ? [`x(x² − ${a}) = 0;   x = ${V}`] : [`x(x − ${a}) = 0;   x = ${V}`]) : [`(x − ${V})(x + ${tipo === '+' ? k : k + 1}) = 0;   x = ${V}`] } };
     } };
 
   const anidada = { id: 'raiz-dentro-de-raiz', nombre: 'Raíces dentro de raíces',
@@ -142,7 +143,7 @@
     regla: [{ sup: ['(a + b)', '−1'] }, ' = ', { frac: [['1'], ['a + b']] }],
     generar(rng) {
       let a, b, w; do { a = rng.entero(2, 6); b = rng.entero(2, 9); w = signo(rng); } while (a >= b);
-      const S = w > 0 ? '+' : '−', num = b + w * a, V = a * b / num, val = () => V, U = z => ({ sup: [String(z), '−1'] }), ok = [{ sup: [['(', sobre('1', `${a}`), ` ${S} `, sobre('1', `${b}`), ')'], '−1'] }], uno = [{ sup: [['(', sobre(`${num}`, `${a * b}`), ')'], '−1'] }];
+      const S = w > 0 ? '+' : '−', num = b + w * a, V = a * b / num, val = () => V, U = z => ({ sup: [String(z), '−1'] }), ok = [{ sup: [['(', sobre('1', `${a}`), ` ${S} `, sobre('1', `${b}`), ')'], '−1'] }], uno = [{ sup: [['(', ...reduce(num, a * b), ')'], '−1'] }];
       return { pide: 'Calcula.', clave: `${a},${b},${w}`, vale: val, valores: () => [[1]], expresion: [{ sup: [['(', U(a), ` ${S} `, U(b), ')'], '−1'] }],
         pasos: [
           { pregunta: '¿Por dónde empiezas?', opciones: [
@@ -151,13 +152,14 @@
             { texto: 'Por cambiar los signos de adentro', porque: 'El exponente −1 voltea; no cambia el signo de los números.' }] },
           { pregunta: '¿Qué hay dentro del paréntesis?', opciones: [
             { ec: ok, bien: true, vale: val },
-            { ec: [{ sup: [`(−${a} ${w > 0 ? '−' : '+'} ${b})`, '−1'] }], vale: () => 1 / (-a - w * b), porque: `${a} elevado a −1 es 1/${a}, no −${a}.` },
+            { ec: [{ sup: [['(−', sobre('1', `${a}`), ` ${w > 0 ? '−' : '+'} `, sobre('1', `${b}`), ')'], '−1'] }], vale: () => 1 / (-1 / a - w / b), porque: `${a} elevado a −1 es 1/${a}, positivo. El exponente negativo voltea; no cambia el signo.` },
             { ec: [{ sup: [['(', sobre('1', `${a} ${S} ${b}`), ')'], '−1'] }], vale: () => a + w * b, porque: `Cada número se voltea por su lado: 1/${a} y 1/${b}.` }],
           queda: { ec: ok, vale: val } },
           { pregunta: `Haz la ${w > 0 ? 'suma' : 'resta'}. ¿Qué queda?`, opciones: [
             { ec: uno, bien: true, vale: val },
-            { ec: [{ sup: [['(', sobre('2', `${a + b}`), ')'], '−1'] }], vale: () => (a + b) / 2, porque: 'Los denominadores no se suman. Hace falta un denominador común.' },
-            { ec: [{ sup: [['(', sobre('1', `${a * b}`), ')'], '−1'] }], vale: () => a * b, porque: `Con denominador ${a * b}, arriba quedan ${b} y ${a}, no 1.` }].filter((o, i) => !i || abs(o.vale() - V) > 1e-9).concat([{ ec: [{ sup: [['(', sobre(`${a * b}`, `${num}`), ')'], '−1'] }], vale: () => num / (a * b), porque: 'Esa fracción ya está volteada, y todavía lleva el exponente −1.' }]).slice(0, 3),
+            w > 0 ? { ec: [{ sup: [['(', sobre('2', `${a + b}`), ')'], '−1'] }], vale: () => (a + b) / 2, porque: 'Los denominadores no se suman. Hace falta un denominador común.' }
+              : { ec: [{ sup: [['(', ...reduce(1, b - a), ')'], '−1'] }], vale: () => b - a, porque: 'Los denominadores no se restan. Hace falta un denominador común.' },
+            { ec: [{ sup: [['(', sobre('1', `${a * b}`), ')'], '−1'] }], vale: () => a * b, porque: `Con denominador ${a * b}, arriba quedan ${b} y ${a}, no 1.` }].filter((o, i) => !i || abs(o.vale() - V) > 1e-9).concat([{ ec: [{ sup: [['(', ...reduce(a * b, num), ')'], '−1'] }], vale: () => num / (a * b), porque: 'Esa fracción ya está volteada, y todavía lleva el exponente −1.' }]).slice(0, 3),
           queda: { ec: uno, vale: val } }],
         cierre: { texto: 'Falta voltear la fracción, y eso es lo que hace el −1 de afuera.', ec: ['Resultado = ', ...reduce(a * b, num)] } };
     } };
@@ -177,7 +179,7 @@
           queda: { ec: R(eleva(`(${l} − ${h})`, 2)), vale: val } },
           { pregunta: '¿Cuánto vale esa raíz, siempre?', opciones: [
             { ec: [`|${l} − ${h}|`], bien: true },
-            { ec: [`${l} − ${h}`], porque: `Solo si ${l} ≥ ${h}. Con ${l} = ${h - 1} daría −1, y una raíz cuadrada no es negativa.` },
+            { ec: [`${l} − ${h}`], porque: menor ? `Solo si ${l} ≥ ${h}. Con ${l} = ${h - 1} daría −1, y una raíz cuadrada no es negativa.` : `Aquí coincide, porque ${l} > ${h}. Pero no siempre: con ${l} = ${h - 1} daría −1.` },
             { ec: [`|${l}| − ${h}`], porque: `Las barras encierran toda la resta, porque lo que está al cuadrado es ${l} − ${h}.` }] },
           { pregunta: `Con ${l} ${menor ? '<' : '>'} ${h}, ¿en qué se convierte?`, opciones: [
             { ec: [bueno], bien: true },
