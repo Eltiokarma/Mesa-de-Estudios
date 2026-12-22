@@ -146,7 +146,7 @@
       const x = NUBE[0] - 0.5 + halton(i, 2), z = NUBE[2] - 0.45 + 0.9 * halton(i, 3), y = altura('lluvia', x, z) + 0.04; return [x, 2.1 + (y - 2.1) * (v % 1), z];
     };
     const g = cual => Array.from({ length: N_GOTAS }, (_, i) => (acida(i) === cual ? gota(i) : null));
-    return { total: N_GOTAS, cuenta: Math.min(N_GOTAS, 3 * n), llueve: t >= 3,
+    return { total: N_GOTAS, cuenta: Math.min(N_GOTAS, 3 * n), llueve: t >= 3.25,
       bolas: [{ id: 'so2', forma: 'so2', color: 'c-h', r: 0.055, en: so2 }, { id: 'acidas', forma: 'gota', color: 'c-h', r: 0.05, en: g(true) }, { id: 'gotas', forma: 'gota', mat: 'agua', r: 0.05, en: g(false) }], rayos: [],
       rotulos: n ? [{ texto: 'SO₂', color: 'c-h', en: [-1.38, 1.25, 0.3] }, { texto: 'H₂SO₄', color: 'c-h', en: [1.95, 1.3, 0.5], oculto: t < 3.2 }] : [{ texto: 'lluvia', en: [1.95, 1.3, 0.5] }] };
   }
