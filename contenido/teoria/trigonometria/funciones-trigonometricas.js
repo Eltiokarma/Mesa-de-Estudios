@@ -2139,7 +2139,7 @@
   const igual3 = (p, q) => ['caso', 'A', 'B', 'C', 'D'].every(k => p[k] === q[k]);
   const mesaOndas3d = {
     id: 'ondas-3d', titulo: 'Cuatro lugares, una misma onda', pieza: 'trig-ondas-3d',
-    consigna: 'Cada lugar sigue y = A sen(Bx + C) + D. Cambia sus números y gira la escena. Los tiempos y tamaños no están a escala.',
+    consigna: 'Cada lugar sigue y = A sen(Bx + C) + D. Cambia sus números y gira la escena. Los tiempos y tamaños no están a escala.',
     controles: [
       { id: 'caso', etiqueta: 'Lugar', opciones: [{ valor: 'marea', texto: 'Marea' }, { valor: 'rueda', texto: 'Rueda' }, { valor: 'resorte', texto: 'Resorte' }, { valor: 'cuerda', texto: 'Guitarra' }], inicio: 'marea' },
       { id: 'A', etiqueta: 'A', color: 'c-o', min: 0.5, max: 2, paso: 0.5, inicio: 1.5, decimales: 1 },

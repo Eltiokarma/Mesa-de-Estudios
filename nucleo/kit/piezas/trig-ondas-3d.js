@@ -49,11 +49,11 @@
       caja([1.58, 6.7, 0], [1.3, 0.18, 4.6], 'tabla');
       caja([2, 7.4, -1.9], [0.1, 1.3, 0.1], 'aceroOsc');
     } else if (d.caso === 'rueda') {
-      caja([0.3, -0.12, -0.1], [3.6, 0.24, 5], 'piso');
+      caja([0.6, -0.12, 0], [3, 0.24, 4.8], 'piso');
       caja([0.75, d.D / 2, 0], [0.16, d.D, 0.24], 'aceroOsc'); caja([0.75, 0.08, 0], [0.7, 0.16, 2.4], 'aceroOsc');
       caja([1.5, 0.45, 1.7], [0.7, 0.7, 1.2], 'caja'); caja([1.5, 0.9, 1.7], [0.12, 0.12, 0.6], 'aceroOsc');
     } else if (d.caso === 'resorte') {
-      caja([0.3, -0.12, -0.1], [3.6, 0.24, 5], 'tabla');
+      caja([0.6, -0.12, 0], [3, 0.24, 4.8], 'tabla');
       caja([1.3, 0.1, 0], [1.2, 0.2, 2], 'aceroOsc'); caja([1.6, 3.9, 0], [0.16, 7.6, 0.16], 'acero');
       caja([0.75, 7.6, 0], [1.9, 0.16, 0.16], 'acero');
       for (let y = 1; y <= 6; y++) caja([1.45, y, 0], [0.24, 0.04, 0.24], 'aceroOsc');
@@ -70,9 +70,9 @@
   function medidas(d) {
     const x = -d.largo - 0.35, z = d.zPapel + 0.1;
     return [
-      { id: 'D', de: [x, 0, z], a: [x, d.D, z], color: 'c-d', rotulo: d.textos.D, etq: [x, d.D * 0.45, z] },
-      { id: 'A', de: [x, d.D, z], a: [x, d.D + d.A, z], color: 'c-o', rotulo: d.textos.A, etq: [x, d.D + d.A + 0.45, z] },
-      { id: 'T', de: [-d.anchoT, 0.3, z], a: [0, 0.3, z], color: 'c-f', rotulo: d.textos.T, etq: [-Math.max(d.anchoT / 2, 1.2), -0.35, z] },
+      { id: 'D', de: [x, 0, z], a: [x, d.D, z], color: 'c-d', rotulo: d.textos.D, etq: [x, d.D * 0.4, z] },
+      { id: 'A', de: [x, d.D, z], a: [x, d.D + d.A, z], color: 'c-o', rotulo: d.textos.A, etq: [x, d.D + d.A / 2 + 0.1, z] },
+      { id: 'T', de: [-d.anchoT, 0.3, z], a: [0, 0.3, z], color: 'c-f', rotulo: d.textos.T, etq: [-Math.max(d.anchoT / 2, 2.1), -0.35, z] },
     ];
   }
 
@@ -236,7 +236,7 @@
       seg(v.pasan, R);
       v.marca.position.copy(V([d.marca[0], d.marca[1], z + 0.1])); seg(v.raya0, [[d.marca[0], 0, z + 0.03], [d.marca[0], d.altoPapel, z + 0.03]]);
       // El rótulo de C calla cerca de los bordes, donde pisaría los de y y A.
-      const lejos = d.x >= 110 && d.x <= 320;
+      const lejos = d.x >= 110 && d.x <= 300;
       v.eC.style.visibility = lejos ? '' : 'hidden';
       h.moverEtiqueta(v.eC, V([d.marca[0], d.altoPapel + 0.35, z]), d.textos.C);
       v.punta.position.copy(V([0, d.y, z + 0.1]));
