@@ -61,7 +61,11 @@ test('la gráfica deja huella hasta t y la aguja de Q llega a la marca de Kc en 
 test('los rótulos de las curvas no se tapan aunque las concentraciones se crucen', () => {
   for (const r of ['no2', 'nh3', 'hi']) for (const c of E.CAMBIOS.map(x => x.valor)) for (let t = 0; t <= 24; t += 1) {
     const ps = P.rotulosCurvas(datos({ r, c, t }));
-    assert.ok(Math.abs(ps[0].pos[1] - ps[1].pos[1]) >= 0.35, `${r} ${c} t = ${t}`);
+    // A 360 px un rótulo mide unos 0,5 de alto (revisión del 22 dic): 0,6 o más entre los dos, y ninguno baja hasta el de Kc.
+    assert.ok(Math.abs(ps[0].pos[1] - ps[1].pos[1]) >= 0.6, `${r} ${c} t = ${t}`);
+    for (const q of ps) assert.ok(q.pos[1] >= 1.3 - 1e-9 && q.pos[1] <= 2.75 + 1e-9, `${r} ${c} t = ${t}: altura ${q.pos[1]}`);
+    // El rótulo va pasado el cursor: no tapa lo ya dibujado ni llega al recipiente al empezar.
+    assert.ok(ps[0].pos[0] >= 1.1 - 1e-9, `${r} ${c} t = ${t}: x ${ps[0].pos[0]}`);
   }
 });
 
@@ -95,9 +99,10 @@ test('los rótulos de las moléculas se pegan a moléculas enteras de su sustanc
       d.curvas.forEach(cv => { const m = d.moleculas.find(x => x.id === a[cv.sp]); if (m) assert.equal(m.f, cv.sp); });
       const [p, q] = d.curvas.map(cv => l[cv.sp]);
       if (p && q) {
-        // Un rótulo mide unas 0,7 de ancho y 0,3 de alto: basta con que se separen en alguna de las dos direcciones.
-        const sep = Math.abs(p[1] - q[1]) >= 0.3 || Math.hypot(p[0] - q[0], p[2] - q[2]) >= 0.75;
-        assert.ok(sep, `${r} ${c} t = ${t.toFixed(1)}`);
+        // A 360 px un rótulo mide unos 0,5 de alto y 1,7 de ancho: uno va siempre 0,6 o más sobre el otro.
+        assert.ok(Math.abs(p[1] - q[1]) >= 0.6, `${r} ${c} t = ${t.toFixed(1)}`);
+        // Y ninguno sale hacia la pizarra ni baja hasta el rótulo de Q.
+        for (const z of [p, q]) assert.ok(z[0] <= 0.2 + 1e-9 && z[1] >= 0.75 - 1e-9, `${r} ${c} t = ${t.toFixed(1)}: ${z}`);
       }
       antes = a;
     }

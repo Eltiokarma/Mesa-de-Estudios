@@ -63,14 +63,18 @@
   const yDeC = (d, c) => GY + Math.min(1, c / (d.cmax * 1.12)) * GH;
   const puntoCurva = (d, k, i) => [xDeT(d, i * d.muestra), yDeC(d, d.curvas[k].c[i]), GZ];
   const xAguja = d => MX + MW / 2 + d.aguja * MW / 2;
-  // Los rótulos de las curvas: junto a su punto; si quedan muy cerca uno del otro, se separan en vertical.
+  // Los rótulos de las curvas van a la derecha del cursor, donde la curva todavía no se dibujó, a la altura de su punto.
+  // Revisión del 22 dic (rótulos que se pisaban al inicio, en celular): a 360 px un rótulo mide unos 0,5 de alto y
+  // 1,4 de ancho en unidades de la escena. Por eso los dos se separan SEP_ROT en vertical, ninguno baja de PISO_ROT
+  // (debajo está el rótulo de Kc) y el más a la izquierda empieza pasado el cursor (CORRE_ROT).
+  const SEP_ROT = 0.7, PISO_ROT = GY + 0.5, TECHO_ROT = GY + GH + 0.1, CORRE_ROT = 0.8;
   function rotulosCurvas(d) {
-    const ps = d.curvas.map(cv => ({ b: cv.b, x: xDeT(d, d.t), y: yDeC(d, cv.ahora) }));
-    if (ps.length === 2 && Math.abs(ps[0].y - ps[1].y) < 0.4) {
-      const m = (ps[0].y + ps[1].y) / 2, s = ps[0].y >= ps[1].y ? 1 : -1;
-      ps[0].y = m + s * 0.2; ps[1].y = m - s * 0.2;
+    const ps = d.curvas.map(cv => ({ b: cv.b, x: xDeT(d, d.t), y: Math.max(PISO_ROT, Math.min(TECHO_ROT, yDeC(d, cv.ahora))) }));
+    if (ps.length === 2 && Math.abs(ps[0].y - ps[1].y) < SEP_ROT) {
+      const arriba = ps[0].y >= ps[1].y ? 0 : 1, m = Math.max(PISO_ROT + SEP_ROT / 2, Math.min(TECHO_ROT - SEP_ROT / 2, (ps[0].y + ps[1].y) / 2));
+      ps[arriba].y = m + SEP_ROT / 2; ps[1 - arriba].y = m - SEP_ROT / 2;
     }
-    return ps.map(p => ({ texto: `[${p.b}]`, pos: [Math.min(p.x + 0.5, GX + GW + 0.05), p.y, GZ + 0.05] }));
+    return ps.map(p => ({ texto: `[${p.b}]`, pos: [Math.min(p.x + CORRE_ROT, GX + GW + 0.05), p.y, GZ + 0.05] }));
   }
   // A qué molécula se pega el rótulo de cada sustancia. Solo dibujo: se conserva la de antes mientras siga entera y los
   // dos rótulos estén a 0,75 o más; si no, se elige la molécula de esa sustancia más lejana del otro rótulo (así no se
@@ -94,7 +98,11 @@
   function lugaresMol(d, anc) {
     const ms = d.curvas.map(cv => [cv.sp, d.moleculas.find(m => m.id === anc[cv.sp])]).filter(x => x[1]);
     const alta = ms.length === 2 ? (ms[0][1].pos[1] >= ms[1][1].pos[1] ? 0 : 1) : 0;
-    return Object.fromEntries(ms.map(([sp, m], j) => [sp, [m.pos[0], m.pos[1] + (j === alta ? 0.34 : -0.34), m.pos[2]]]));
+    // El rótulo no sale del recipiente hacia la pizarra (x) ni baja hasta el rótulo de Q (y): se corre lo justo, y el de
+    // arriba queda siempre SEP_ROT o más sobre el de abajo.
+    const out = ms.map(([sp, m], j) => [sp, [Math.max(-0.55, Math.min(0.2, m.pos[0])), Math.max(0.75, m.pos[1] + (j === alta ? 0.34 : -0.34)), m.pos[2]]]);
+    if (out.length === 2 && out[alta][1][1] - out[1 - alta][1][1] < SEP_ROT) out[alta][1][1] = out[1 - alta][1][1] + SEP_ROT;
+    return Object.fromEntries(out);
   }
   const alt = d => d.alt || 'Recipiente con una reacción en equilibrio.';
   const nota = (d, m) => {
@@ -243,7 +251,7 @@
     u.embolo.position.y = d.alto; u.vastago.position.y = d.alto + 0.55;
     u.gas.scale.y = Math.max(0.01, d.alto - 0.04); u.gas.material.opacity = 0.03 + 0.5 * d.tinte;
     u.brasa.material.opacity = 0.9 * d.calor; u.brasa.visible = d.calor > 0.01;
-    if (u.rV) h.moverEtiqueta(u.rV, en(T, CX + d.radio + 0.05, d.alto + 0.45, 0.2), `V = ${d.V} L`);
+    if (u.rV) h.moverEtiqueta(u.rV, en(T, CX + 0.2, d.alto + 0.75, 0.2), `V = ${d.V} L`);   // sobre el émbolo, lejos de la pizarra
     if (u.rT) h.moverEtiqueta(u.rT, en(T, CX, -0.32, d.radio + 0.35), `T = ${d.T} °C`);
     // Curvas: se dibujan hasta t (la huella queda); el cursor y los puntos siguen a t.
     for (const cv of u.curvas) cv.geometry.setDrawRange(0, cv.userData.hasta[Math.min(d.iT, cv.userData.hasta.length - 1)]);
