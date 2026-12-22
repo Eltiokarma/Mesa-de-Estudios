@@ -3,6 +3,8 @@
  * al lado, una pizarra que dibuja la altura del agua en función del volumen. El recipiente y el eje h de la pizarra usan la
  * misma escala: la línea turquesa sale del nivel del agua y llega, horizontal, al punto de la curva. La barra naranja del
  * eje V es el dominio y la turquesa del eje h, el rango. No calcula (regla 1): datos = nucleo/recipientes3d.js, escena().datos.
+ * La pizarra es un cartel que gira sobre su eje vertical (corrección del 22 dic 2026): por más que se gire la mesa, mira a la
+ * cámara, así que la gráfica nunca queda de canto ni se ve por detrás, con V creciendo hacia la izquierda.
  * Los objetos son de prueba, armados con código.
  */
 (function (root, fabrica) {
@@ -17,7 +19,7 @@
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e' };
   const OBJ = { agua: '#4f93d1', vidrio: '#b9cfdb', borde: '#7d93a1', madera: '#c9a272', maderaOsc: '#5a4a3e', acero: '#9aa4ae', aceroOsc: '#41474f', pared: '#e7e0d6', junta: '#cfc5b8', loseta: '#d9e6ec' };
   // Escenario, en cm: el 0 de las alturas está en la base del recipiente y en el eje V.
-  const K = 0.1, CX = -13, CY = 9, X0 = 5, PASO = 4.6, SUELO = -8, TECHO = 27;
+  const K = 0.1, CX = -13, CY = 9, X0 = 5, PASO = 4.6, SUELO = -8, TECHO = 27, PX = X0 + 10.6;
   const xDe = V => X0 + V * PASO;
   const VISTA = { giro: -14, inclinacion: 9 };
   const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -51,9 +53,12 @@
       const osc = h.oscuro(), M = motor(), tinta = h.varCss('--ink', '#2d2340');
       const V3 = (x, y, z) => new T.Vector3((x + 1) * K, (y - CY) * K, (z || 0) * K);
       const cv = c => h.varCss(`--${c}`, VAR[c]);
-      const pon = (geo, c, p, o) => { const m = new T.Mesh(geo, h.material(c, o)); if (p) m.position.copy(V3(...p)); grupo.add(m); return m; };
-      const caja = (p, t, c, o) => pon(new T.BoxGeometry(t[0] * K, t[1] * K, t[2] * K), c, p, o);
-      const lineas = (pares, c) => { const l = new T.LineSegments(new T.BufferGeometry().setFromPoints(pares.map(p => V3(...p))), new T.LineBasicMaterial({ color: new T.Color(c) })); grupo.add(l); return l; };
+      // La pizarra va en su propio grupo, con el eje de giro en su centro: P3 da sus coordenadas, en los mismos cm que V3.
+      const piz = new T.Group(); piz.position.copy(V3(PX, CY, 0));
+      const P3 = (x, y, z) => new T.Vector3((x - PX) * K, (y - CY) * K, (z || 0) * K);
+      const pon = (geo, c, p, o, enPiz) => { const m = new T.Mesh(geo, h.material(c, o)); if (p) m.position.copy((enPiz ? P3 : V3)(...p)); (enPiz ? piz : grupo).add(m); return m; };
+      const caja = (p, t, c, o, enPiz) => pon(new T.BoxGeometry(t[0] * K, t[1] * K, t[2] * K), c, p, o, enPiz);
+      const lineas = (pares, c, enPiz) => { const l = new T.LineSegments(new T.BufferGeometry().setFromPoints(pares.map(p => (enPiz ? P3 : V3)(...p))), new T.LineBasicMaterial({ color: new T.Color(c) })); (enPiz ? piz : grupo).add(l); return l; };
       // Mesada y pared de losetas. La pared es una cara simple: vista desde atrás no se dibuja y no tapa nada.
       caja([-1, SUELO - 0.8, 0], [62, 1.6, 30], OBJ.madera);
       pon(new T.PlaneGeometry(62 * K, 38 * K), osc ? '#4d4659' : OBJ.pared, [-1, SUELO + 19, -14.9]);
@@ -95,24 +100,44 @@
       const tubo = pon(new T.CylinderGeometry(0.8 * K, 0.8 * K, 15 * K, 12), OBJ.acero, [CX, YC + 1, -7.4]); tubo.rotation.x = Math.PI / 2;
       pon(new T.CylinderGeometry(0.8 * K, 0.8 * K, 2 * K, 12), OBJ.acero, [CX, YC, 0]);
       const chorro = pon(new T.CylinderGeometry(0.35 * K, 0.35 * K, 1, 10), OBJ.agua);
-      // Pizarra con cuadrícula: una raya por litro y otra cada 5 cm.
+      // Pizarra con cuadrícula: una raya por litro y otra cada 5 cm. Todo lo que lleva encima cuelga del grupo «piz».
       const xf = X0 + 22.5;
-      pon(new T.PlaneGeometry(24.5 * K, (TECHO - SUELO) * K), osc ? '#2f2a3a' : '#fbf8f1', [X0 + 10.6, (TECHO + SUELO) / 2, -0.6]);
-      for (const x of [X0 - 1.8, xf + 0.5]) caja([x, (TECHO + SUELO) / 2, -0.6], [0.7, TECHO - SUELO, 0.9], OBJ.maderaOsc);
-      caja([X0 + 10.6, TECHO, -0.6], [25, 0.7, 0.9], OBJ.maderaOsc);
+      grupo.add(piz);
+      pon(new T.PlaneGeometry(24.5 * K, (TECHO - SUELO) * K), osc ? '#2f2a3a' : '#fbf8f1', [PX, (TECHO + SUELO) / 2, -0.6], null, true);
+      for (const x of [X0 - 1.8, xf + 0.5]) caja([x, (TECHO + SUELO) / 2, -0.6], [0.7, TECHO - SUELO, 0.9], OBJ.maderaOsc, null, true);
+      caja([PX, TECHO, -0.6], [25, 0.7, 0.9], OBJ.maderaOsc, null, true);
       const q = []; for (let v = 0; v <= 4; v++) q.push([xDe(v), 0, -0.45], [xDe(v), 25, -0.45]); for (let y = 0; y <= 25; y += 5) q.push([X0, y, -0.45], [xf - 0.6, y, -0.45]);
-      lineas(q, osc ? '#5d5569' : '#cfc8bb');
-      const barra = (a, b, r, c) => { const m = pon(new T.CylinderGeometry(r * K, r * K, 1, 8), c); estira(T, m, a, b); return m; };
-      barra(V3(X0, 0, 0), V3(xDe(d.cap), 0, 0), 0.42, cv('c-o')); barra(V3(X0, 0, 0), V3(X0, d.alto, 0), 0.42, cv('c-i'));
+      lineas(q, osc ? '#5d5569' : '#cfc8bb', true);
+      const barra = (a, b, r, c, enPiz) => { const m = pon(new T.CylinderGeometry(r * K, r * K, 1, 8), c, null, null, enPiz); estira(T, m, a, b); return m; };
+      barra(P3(X0, 0, 0), P3(xDe(d.cap), 0, 0), 0.42, cv('c-o'), true); barra(P3(X0, 0, 0), P3(X0, d.alto, 0), 0.42, cv('c-i'), true);
       // La curva: un tubo entero del que se muestra solo lo recorrido.
-      const SEG = 120, cur = new T.CatmullRomCurve3(d.curva.map(([V, z]) => V3(xDe(V), z, 0)));
-      const curva = pon(new T.TubeGeometry(cur, SEG, 0.36 * K, 6, false), tinta);
-      const punto = pon(new T.SphereGeometry(0.85 * K, 16, 12), tinta);
-      const guiaH = barra(V3(0, 0, 0), V3(1, 0, 0), 0.16, cv('c-i')), guiaV = barra(V3(0, 0, 0), V3(0, 1, 0), 0.16, cv('c-o'));
-      const et = (p, t, c) => h.etiqueta(V3(...p), t, { color: c });
-      const eV = et([xDe(d.V), -2.2, 0.6], d.rotV, 'c-o'), eH = et([-1, 0, 0.6], d.rotH, 'c-i');
-      et([X0 + 10.4, -7.4, 0.6], d.rotDom, 'c-o'); et([X0 + 10.4, 28.4, 0.6], d.rotRan, 'c-i');
-      grupo.userData.vivos = { V3, agua, charco, chorro, curva, punto, guiaH, guiaV, eV, eH, extruir, torno, YC, SEG, cur, antes: null, reloj: 0 };
+      const SEG = 120, cur = new T.CatmullRomCurve3(d.curva.map(([V, z]) => P3(xDe(V), z, 0)));
+      const curva = pon(new T.TubeGeometry(cur, SEG, 0.36 * K, 6, false), tinta, null, null, true);
+      const punto = pon(new T.SphereGeometry(0.85 * K, 16, 12), tinta, null, null, true);
+      // La guía turquesa va del recipiente (que gira con la mesa) al punto de la pizarra: se recoloca en cada giro.
+      const guiaV = barra(P3(0, 0, 0), P3(0, 1, 0), 0.16, cv('c-o'), true), guiaH = barra(V3(0, 0, 0), V3(1, 0, 0), 0.16, cv('c-i'));
+      const et = (t, c) => h.etiqueta(V3(0, 0, 0), t, { color: c });
+      const eV = et(d.rotV, 'c-o'), eH = h.etiqueta(V3(-1, 0, 0.6), d.rotH, { color: 'c-i' });
+      // Rótulos de la pizarra, en sus coordenadas: dominio, rango y la letra de cada eje (la unidad va en «V = …» y «h = …»).
+      const fijos = [[et(d.rotDom, 'c-o'), P3(X0 + 10.4, -7.4, 0.6)], [et(d.rotRan, 'c-i'), P3(X0 + 10.4, 28.4, 0.6)],
+        [et('V', 'c-o'), P3(xf - 1.4, 1.7, 0.6)], [et('h', 'c-i'), P3(X0 + 1.5, 25.2, 0.6)]];
+      const EJE = new T.Vector3(0, 1, 0);
+      const vivos = { V3, P3, agua, charco, chorro, curva, punto, guiaH, guiaV, eV, eH, extruir, torno, YC, SEG, cur, antes: null, reloj: 0, giro: null, borde: null, xV: P3(X0, 0, 0), posV: P3(X0, -2.2, 0.6) };
+      // De la pizarra a la mesa: un punto de «piz» girado lo que gira el cartel.
+      const aMesa = p => p.clone().applyAxisAngle(EJE, piz.rotation.y).add(piz.position);
+      vivos.colocar = () => {
+        for (const [el, p] of fijos) h.moverEtiqueta(el, aMesa(p));
+        h.moverEtiqueta(eV, aMesa(vivos.posV));
+        guiaH.visible = !!vivos.borde; if (vivos.borde) estira(T, guiaH, vivos.borde, aMesa(vivos.xV));
+      };
+      // El cartel deshace el giro de la mesa cada vez que el marco calcula las posiciones (antes de dibujar y de ubicar los
+      // rótulos): así no hace falta tocar el marco común.
+      const base = piz.updateMatrixWorld;
+      piz.updateMatrixWorld = function (forzar) {
+        if (vivos.giro !== grupo.rotation.y) { vivos.giro = grupo.rotation.y; piz.rotation.y = -vivos.giro; vivos.colocar(); guiaH.updateMatrix(); }
+        return base.call(this, forzar);
+      };
+      grupo.userData.vivos = vivos;
       agua.userData.dice = true;
       SPEC.mover(T, grupo, d, e, h);
       return { tocables: [agua], aria: alt(d) };
@@ -121,7 +146,7 @@
     forma: d => d.caso,
     mover(T, grupo, d, e, h) {
       const q = grupo.userData.vivos; if (!q) return false;
-      const M = motor(), nivel = d.h === null ? d.alto : d.h, { V3 } = q;
+      const M = motor(), nivel = d.h === null ? d.alto : d.h, { V3, P3 } = q;
       q.agua.visible = nivel > 0.05;
       if (q.agua.visible && q.nivel !== nivel) {
         q.agua.geometry.dispose(); q.nivel = nivel;
@@ -137,15 +162,14 @@
       const dentro = d.h !== null;
       // Cuántos tramos del tubo van hasta V: la altura avanza pareja en los puntos de la curva.
       const ult = q.curva.geometry.parameters.tubularSegments; let k = 0;
-      const xV = V3(xDe(Math.min(d.V, d.cap)), nivel, 0);
+      const xV = P3(xDe(Math.min(d.V, d.cap)), nivel, 0);
       while (k < ult) { const p = q.cur.getPointAt((k + 1) / ult); if (p.x > xV.x + 1e-6 || p.y > xV.y + 1e-6) break; k++; }
       q.curva.geometry.setDrawRange(0, k * 36);
-      for (const m of [q.punto, q.guiaH, q.guiaV]) m.visible = dentro;
-      if (dentro) {
-        q.punto.position.copy(xV);
-        estira(T, q.guiaH, V3(CX + (d.caso === 'piscina' ? 12.5 : M.radio(d.caso, nivel)), nivel, 0), xV); estira(T, q.guiaV, V3(xDe(d.V), 0, 0), xV);
-      }
-      h.moverEtiqueta(q.eV, V3(xDe(d.V), -2.2, 0.6), d.rotV);
+      for (const m of [q.punto, q.guiaV]) m.visible = dentro;
+      if (dentro) { q.punto.position.copy(xV); estira(T, q.guiaV, P3(xDe(d.V), 0, 0), xV); }
+      // Lo que cruza de la mesa a la pizarra (la guía turquesa y el rótulo de V) depende del giro: lo ubica «colocar».
+      q.xV = xV; q.posV = P3(xDe(d.V), -2.2, 0.6); q.borde = dentro ? V3(CX + (d.caso === 'piscina' ? 12.5 : M.radio(d.caso, nivel)), nivel, 0) : null;
+      h.moverEtiqueta(q.eV, q.posV, d.rotV); q.colocar();
       h.moverEtiqueta(q.eH, V3(-1, Math.min(nivel + 1.8, 22), 0.6), d.rotH);
       return true;
     },

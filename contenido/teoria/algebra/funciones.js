@@ -723,7 +723,7 @@
     id: 'recipiente-3d', titulo: 'El recipiente que dibuja su gráfica', pieza: 'alg-recipiente-3d',
     consigna: 'El agua entra sola. Elige un recipiente, gíralo y mira cómo su forma cambia la curva de la altura h según el volumen V.',
     controles: [
-      { id: 'caso', etiqueta: 'Recipiente', opciones: [['cilindro', 'Vaso'], ['cono', 'Cono'], ['florero', 'Florero'], ['botella', 'Botella'], ['piscina', 'Piscina']].map(([valor, texto]) => ({ valor, texto })) },
+      { id: 'caso', etiqueta: 'Recipiente', opciones: [['cilindro', 'Jarra'], ['cono', 'Cono'], ['florero', 'Florero'], ['botella', 'Botella'], ['piscina', 'Maqueta de piscina']].map(([valor, texto]) => ({ valor, texto })) },
       { id: 'V', etiqueta: 'V', color: 'c-o', min: 0, max: 4.5, paso: 0.1, inicio: 0.5, unidad: 'L', decimales: 1, auto: { velocidad: 0.5, modo: 'repite' } },
     ],
     dibujo: v => ({ datos: rec(v).datos, estado: {} }),
@@ -738,9 +738,9 @@
       { texto: 'Llena la botella hasta el borde, sin que rebalse.',
         logrado: v => v.caso === 'botella' && Math.abs(v.V - 3.3) < 0.01,
         bien: 'Ahí terminan el dominio, en 3,3 L, y el rango, en 24 cm.', pista: 'Mira hasta dónde llega la barra naranja.' },
-      { texto: 'Echa en el vaso un volumen que no pertenezca al dominio.',
+      { texto: 'Echa en la jarra un volumen que no pertenezca al dominio.',
         logrado: v => v.caso === 'cilindro' && rec(v).h === null,
-        bien: 'El vaso admite de 0 a 3 L. Para más agua, la función no da altura.', pista: 'Echa más agua de la que cabe.' },
+        bien: 'La jarra admite de 0 a 3 L. Para más agua, la función no da altura.', pista: 'Echa más agua de la que cabe.' },
       { texto: 'Guarda dos recipientes con el mismo volumen y alturas distintas.',
         logrado: (v, guardados) => rec(v).h !== null && guardados.some(g => g.caso === v.caso && Math.abs(g.V - v.V) < 0.01)
           && guardados.some(g => g.caso !== v.caso && Math.abs(g.V - v.V) < 0.01 && rec(g).h !== null && Math.abs(rec(g).h - rec(v).h) > 0.5),
