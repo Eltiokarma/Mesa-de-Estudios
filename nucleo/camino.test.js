@@ -35,6 +35,18 @@ test('el validador acepta un caso bueno y ve una figura que miente', () => {
   assert.match(m, /no guarda la escala/); assert.match(m, /ángulo recto/);
 });
 
+test('el valor con que empieza una opción: un número solo sí, una cuenta o un intervalo no', () => {
+  for (const [t, v] of [['120°, el doble de A', '120°'], ['60°: a 120° le quitas 60°', '60°'], ['12,5°, la mitad', '12,5°'], ['3√2, igual que DB', '3√2'], ['2x: es exterior', '2x'], ['x, igual que KH', 'x'],
+    ['α, porque ADB suma DAC y C', 'α'], ['20 los dos: la mitad de AC', '20'], ['45', '45']]) assert.equal(K.valorInicial(t), v, t);
+  for (const t of ['4 · 9 − 2 · 10 = 16', '21 − x', '4 de 8', 'Entre 4 y 38, sin llegar a ninguno', '5 · 4 = 20, sin dividir', '3 y 4, los catetos', 'La mitad', 'AB y BE']) assert.equal(K.valorInicial(t), null, t);
+});
+test('el validador ve una opción falsa que empieza con el mismo valor que la correcta', () => {
+  const paso = falsa => [{ pregunta: '¿Cuánto mide el ángulo BOC?', opciones: [{ texto: '120°, el doble de A', bien: true }, { texto: falsa, porque: 'Esa relación es la del ortocentro.' }, { texto: '90°, porque es recto', porque: 'Nada dice que sea recto.' }] }];
+  assert.match(K.revisar({ familias: [fam('choca', { pasos: paso('120°: lo que le falta a A para 180°') })] }).join('\n'), /empieza con el mismo valor que la correcta/);
+  assert.deepEqual(K.revisar({ familias: [fam('no-choca', { pasos: paso('60°: lo mismo que A') })] }), []);
+  assert.deepEqual(K.revisar({ familias: [fam('cuenta', { pasos: paso('120° − 60° = 60°') })] }), []);
+});
+
 test('sesión: tres nuevas como mucho, cada una con su «Mira», y nunca dos iguales seguidas', () => {
   const lista = ['a', 'b', 'c', 'd', 'e'].map(i => ({ unidad: 'u', fam: fam(i) })), est = {};
   const s = K.sesion(lista, est, Azar.crear('s'), '2026-12-22');
