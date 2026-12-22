@@ -2314,9 +2314,9 @@
       return ['S = ', dO(f(v.b)), ' · ', dH(f(v.h)), v.caso === 'mural' ? ` = ${S}` : ` ÷ 2 = ${S}`];
     },
     invitaciones: [
-      { texto: 'Pon de frente la cara de la carpa y consigue que su área sea 10 m².',
+      { texto: 'Pon de frente la carpa y consigue que su cara mida 10 m².',
         logrado: v => v.caso === 'carpa' && v.mira === 'frente' && casi(a3(v).S, 10),
-        bien: 'La altura de la cara va por la tela inclinada. El mástil es vertical y mide menos.',
+        bien: 'Esa altura va por la tela inclinada. El mástil, vertical, mide menos.',
         pista: 'La base por la altura tiene que dar 20.' },
       { texto: 'Pausa el corte del techo cuando la cara ya sea un rectángulo.',
         logrado: v => v.caso === 'techo' && entero3(v),
