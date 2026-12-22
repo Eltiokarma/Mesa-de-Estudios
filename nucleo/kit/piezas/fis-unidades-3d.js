@@ -29,9 +29,9 @@
     acero: '#9aa4ae', cono: '#d98a5c', blanco: '#f3efe8',
   };
   const TINTE = { cajon: 'madera', acuario: 'vidrio', zanja: 'tierra', adobe: 'adobe', hielo: 'hielo' };
-  const K = { cajon: 0.86, acuario: 0.8, zanja: 0.82, adobe: 0.84, hielo: 0.82 };
+  const K = { cajon: 0.86, acuario: 0.8, zanja: 0.82, adobe: 0.84, hielo: 0.72 };
   // Dónde queda el centro del cuadro: el cuerpo y lo que lo acompaña a la izquierda.
-  const centro = d => { const [a, b, c] = d.medidas; return [{ cajon: a / 2 - 0.35, zanja: a / 2 }[d.caso] ?? a / 2 - 0.15, d.y0 + c / 2 + (d.caso === 'zanja' ? 0.25 : 0), b / 2]; };
+  const centro = d => { const [a, b, c] = d.medidas; return [{ cajon: a / 2 - 0.35, zanja: a / 2, hielo: a / 2 - 0.8 }[d.caso] ?? a / 2 - 0.15, d.y0 + c / 2 + (d.caso === 'zanja' ? 0.25 : 0), b / 2]; };
   const alt = d => d.alt || 'Un cuerpo con forma de caja, lleno de cubos: se gira con el dedo.';
 
   // ---------- Escenario (en unidades grandes) ----------
@@ -85,11 +85,12 @@
       caja([a / 2, c / 2, b / 2], [a, c, b], 'adobe', { opaco: 0.3 });
     }
     if (d.caso === 'hielo') {
-      caja([a / 2 - 0.15, -0.16, b / 2], [a + 2.7, 0.2, b + 1.5], 'tabla', { cara: [0, -1, 0] });
+      caja([a / 2 - 1.2, -0.16, b / 2 - 0.22], [a + 4.1, 0.2, b + 1.95], 'tabla', { cara: [0, -1, 0] });
       cil([a / 2, -0.045, b / 2], [a + 0.9, 0.02, b + 0.8], 'hielo', { opaco: 0.7 });
-      // Una rodaja de limón apoyada en la tabla.
-      cil([-0.85, 0.02, 0.25], [1.5, 0.14, 1.5], 'cascara'); cil([-0.85, 0.05, 0.25], [1.32, 0.14, 1.32], 'limon'); 
-      for (const g of [0, 60, 120]) caja([-0.85, 0.125, 0.25], [1.2, 0.015, 0.04], 'blanco', { ry: rad(g) });
+      // Una rodaja de limón de 2,6 cm de ancho apoyada en la tabla: da la escala del hielo, que mide de 1 a 4 cm.
+      const lx = -1.75, lz = 0.3;
+      cil([lx, 0.02, lz], [2.6, 0.14, 2.6], 'cascara'); cil([lx, 0.05, lz], [2.3, 0.14, 2.3], 'limon');
+      for (const g of [0, 60, 120]) caja([lx, 0.125, lz], [2.1, 0.015, 0.05], 'blanco', { ry: rad(g) });
       caja([a / 2, c / 2, b / 2], [a, c, b], 'hielo', { opaco: 0.42 });
     }
     // Con el cuerpo lleno, los cubos ya son el cuerpo: el volumen translúcido solo cambiaría su color.
