@@ -68,10 +68,10 @@
       const cil = (g, a, b, l, c, p, op) => pon(g, new T.CylinderGeometry(a, b, l, S), c, p, op);
       const bola = (g, r, c, p, s) => { const m = pon(g, new T.SphereGeometry(r, 16, 12), c, p); if (s) m.scale.set(...s); return m; };
       const mezcla = tono(d), dice = (m, t) => { m.userData.texto = t; m.userData.dice = true; tocables.push(m); return m; }, tocables = [];
-      // El lugar: mesa de trabajo, pared (se esconde vista por detrás) y repisa.
+      // El lugar: mesa de trabajo, pared (de una sola cara: por detrás no se ve) y repisa.
       caja(raiz, [5.2, 0.14, 3.6], o.mesa, [0, -0.07, 0.1]);
       const fondo = new T.Group(); raiz.add(fondo);
-      caja(fondo, [5.2, 3.3, 0.08], o.pared, [0, 1.65, -1.7]); caja(fondo, [4.6, 0.08, 0.4], o.mesa, [0, 2.3, -1.45]);
+      pon(fondo, new T.PlaneGeometry(5.2, 3.3), o.pared, [0, 1.65, -1.66], { side: T.FrontSide }); caja(fondo, [4.6, 0.08, 0.4], o.mesa, [0, 2.3, -1.45]);
       if (d.caso === 'cafe') {                        // tostadora con tolva, y frascos de granos
         cil(raiz, 0.42, 0.42, 0.8, '#5c6168', [0.1, 0.72, -1.15]).rotation.z = Math.PI / 2; cil(raiz, 0.34, 0.1, 0.4, '#b98a4a', [0.1, 1.3, -1.15]); caja(raiz, [0.9, 0.3, 0.6], '#43484f', [0.1, 0.15, -1.15]);
         [-1.7, -1.2, 1.2, 1.7].forEach((x, i) => cil(fondo, 0.17, 0.17, 0.4, i % 2 ? o.a : o.b, [x, 2.55, -1.45]));
@@ -79,7 +79,7 @@
         caja(raiz, [0.5, 0.35, 0.5], '#55606a', [0.1, 0.18, -1.15]); cil(raiz, 0.3, 0.2, 0.75, '#ffffff', [0.1, 0.74, -1.15], { transparent: true, opacity: 0.4 }); cil(raiz, 0.24, 0.19, 0.4, o.b, [0.1, 0.57, -1.15]); cil(raiz, 0.31, 0.31, 0.08, '#55606a', [0.1, 1.15, -1.15]);
         [-1.7, -1.3, 0.9, 1.3, 1.7].forEach((x, i) => bola(fondo, 0.18, i % 2 ? '#e8a93a' : '#a9b84a', [x, 2.52, -1.45], [1.25, 1, 1]));
       } else if (d.caso === 'pintura') {              // la muestra pintada en la pared y la carta de tonos
-        caja(fondo, [1.7, 1.15, 0.03], mezcla, [0, 1.45, -1.64]);
+        pon(fondo, new T.PlaneGeometry(1.7, 1.15), mezcla, [0, 1.45, -1.64], { side: T.FrontSide });
         [0, 0.25, 0.5, 0.75, 1].forEach((f, i) => cil(fondo, 0.17, 0.17, 0.36, tono({ caso: d.caso, c1: 1 - f, c2: f }), [-1.5 + i * 0.75, 2.53, -1.45]));
       } else {                                        // horno encendido, con su chimenea
         caja(raiz, [1.2, 0.95, 0.8], '#8f5f4d', [0.1, 0.48, -1.2]); caja(raiz, [0.6, 0.45, 0.04], '#ff9a3c', [0.1, 0.45, -0.79]); caja(raiz, [0.32, 0.25, 0.05], '#ffe08a', [0.1, 0.38, -0.78]); cil(raiz, 0.16, 0.2, 1.2, '#5c5560', [0.1, 1.5, -1.2]);
@@ -117,8 +117,6 @@
         .map(([id, c, p]) => ({ id, p, pos: new T.Vector3(), el: h.etiqueta(V0, id === 'media' && !d.nivel ? '?' : R[id], { color: c }) }));
       cuna.onBeforeRender = (r, esc3, cam) => {
         const W = r.domElement.clientWidth, A = r.domElement.clientHeight; if (!W || !A) return;
-        const frente = grupo.worldToLocal(cam.position.clone()).z > -1.7;
-        if (fondo.visible !== frente) { fondo.visible = frente; h.pedir(); }   // se nota en el cuadro siguiente
         const nd = [], cs = rot.map((q, i) => { const v = nd[i] = grupo.localToWorld(q.pos.clone()).project(cam), w = q.el.offsetWidth, al = q.el.offsetHeight;
           return { x: Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, (v.x + 1) / 2 * W)), y: Math.max(al / 2 + 2, Math.min(A - al / 2 - 2, (1 - v.y) / 2 * A)), w, h: al }; });
         separar(cs).forEach((y, i) => { if (Math.abs(y - cs[i].y) < 0.5) { h.moverEtiqueta(rot[i].el, rot[i].pos); return; } nd[i].y = 1 - 2 * y / A; h.moverEtiqueta(rot[i].el, grupo.worldToLocal(nd[i].unproject(cam))); });
