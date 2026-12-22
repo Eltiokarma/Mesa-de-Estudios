@@ -68,7 +68,7 @@
             { ec: [`sen ${2 * h}°`], bien: true },
             { ec: [`sen ${h}°`], porque: `${h}° es la mitad del ángulo. AB y AC forman el ángulo entero.` },
             { ec: [`2 · sen ${h}°`], porque: 'El seno del doble no es el doble del seno. Primero se suman los ángulos.' }] }],
-        cierre: { texto: `Los factores 1/2 se cancelan, y x queda como factor común.`, ec: [`${b} · ${c} · sen ${2 * h}° = `, X, ` · ${c} · sen\u00a0${h}° + `, X, ` · ${b} · sen\u00a0${h}°  ⇒  `, X, ` = ${t}`] },
+        cierre: { texto: `Los factores 1/2 se cancelan. Con x como factor común queda ${c} + ${b} = ${c + b}.`, ec: [`${b} · ${c} · sen ${2 * h}° = `, X, ` · ${c + b} · sen\u00a0${h}°`, '   ·   ', X, ` = ${t}`] },
         comprobar: () => igual(G.dist(p.A, p.D), x) && igual(area(p.A, p.B, p.C), area(p.A, p.B, p.D) + area(p.A, p.D, p.C)) && Number.isInteger(m) };
     } };
 

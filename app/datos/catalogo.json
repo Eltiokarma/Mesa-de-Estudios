@@ -2796,7 +2796,8 @@
       },
       "terminos": 33
      },
-     "apertura": "/contenido/aperturas/algebra/exponentes-y-productos-notables.js"
+     "apertura": "/contenido/aperturas/algebra/exponentes-y-productos-notables.js",
+     "camino": "/contenido/camino/algebra/exponentes-y-productos-notables.js"
     },
     {
      "id": "algebra.productos-notables",
@@ -3062,7 +3063,8 @@
       },
       "terminos": 46
      },
-     "apertura": "/contenido/aperturas/algebra/polinomios.js"
+     "apertura": "/contenido/aperturas/algebra/polinomios.js",
+     "camino": "/contenido/camino/algebra/polinomios.js"
     },
     {
      "id": "algebra.division-de-polinomios",
@@ -3116,7 +3118,8 @@
       },
       "terminos": 42
      },
-     "apertura": "/contenido/aperturas/algebra/division-de-polinomios.js"
+     "apertura": "/contenido/aperturas/algebra/division-de-polinomios.js",
+     "camino": "/contenido/camino/algebra/division-de-polinomios.js"
     },
     {
      "id": "algebra.factorizacion",
@@ -3174,7 +3177,8 @@
       },
       "terminos": 57
      },
-     "apertura": "/contenido/aperturas/algebra/factorizacion.js"
+     "apertura": "/contenido/aperturas/algebra/factorizacion.js",
+     "camino": "/contenido/camino/algebra/factorizacion.js"
     },
     {
      "id": "algebra.ecuaciones-polinomiales",
@@ -3233,7 +3237,8 @@
       },
       "terminos": 78
      },
-     "apertura": "/contenido/aperturas/algebra/ecuaciones-polinomiales.js"
+     "apertura": "/contenido/aperturas/algebra/ecuaciones-polinomiales.js",
+     "camino": "/contenido/camino/algebra/ecuaciones-polinomiales.js"
     },
     {
      "id": "algebra.funciones",
@@ -3704,7 +3709,8 @@
       },
       "terminos": 50
      },
-     "apertura": "/contenido/aperturas/algebra/binomio-de-newton.js"
+     "apertura": "/contenido/aperturas/algebra/binomio-de-newton.js",
+     "camino": "/contenido/camino/algebra/binomio-de-newton.js"
     }
    ]
   },
@@ -5253,7 +5259,8 @@
        "ptolomeo": "Diagonales del cuadrilátero inscrito"
       },
       "terminos": 89
-     }
+     },
+     "camino": "/contenido/camino/geometria/relaciones-metricas.js"
     },
     {
      "id": "geometria.poligonos-regulares",
@@ -5305,7 +5312,8 @@
        "seccion-aurea": "La razón áurea del pentágono"
       },
       "terminos": 65
-     }
+     },
+     "camino": "/contenido/camino/geometria/poligonos-regulares.js"
     },
     {
      "id": "geometria.simetria",
@@ -5403,7 +5411,8 @@
        "relaciones-cuadrilateros": "Mitades escondidas en cuadriláteros"
       },
       "terminos": 54
-     }
+     },
+     "camino": "/contenido/camino/geometria/areas-poligonales.js"
     },
     {
      "id": "geometria.longitud-y-areas-circulares",
@@ -6026,7 +6035,8 @@
       },
       "terminos": 45
      },
-     "apertura": "/contenido/aperturas/trigonometria/triangulos-rectangulos.js"
+     "apertura": "/contenido/aperturas/trigonometria/triangulos-rectangulos.js",
+     "camino": "/contenido/camino/trigonometria/triangulos-rectangulos.js"
     },
     {
      "id": "trigonometria.recta-en-el-plano",
@@ -6120,7 +6130,8 @@
       },
       "terminos": 59
      },
-     "apertura": "/contenido/aperturas/trigonometria/angulos-en-posicion-normal.js"
+     "apertura": "/contenido/aperturas/trigonometria/angulos-en-posicion-normal.js",
+     "camino": "/contenido/camino/trigonometria/angulos-en-posicion-normal.js"
     },
     {
      "id": "trigonometria.reduccion-al-primer-cuadrante",
@@ -6224,7 +6235,8 @@
        "areas-ct": "Áreas en la circunferencia"
       },
       "terminos": 68
-     }
+     },
+     "camino": "/contenido/camino/trigonometria/circunferencia-trigonometrica.js"
     },
     {
      "id": "trigonometria.identidades-fundamentales",
@@ -6489,7 +6501,8 @@
        "rango-tramo": "El rango en un tramo"
       },
       "terminos": 64
-     }
+     },
+     "camino": "/contenido/camino/trigonometria/funciones-trigonometricas.js"
     },
     {
      "id": "trigonometria.funciones-trigonometricas-inversas",
@@ -6644,7 +6657,8 @@
        "rumbos": "Rumbo: desde norte o sur"
       },
       "terminos": 37
-     }
+     },
+     "camino": "/contenido/camino/trigonometria/triangulos-oblicuangulos.js"
     },
     {
      "id": "trigonometria.areas-y-lineas-notables",
@@ -6692,7 +6706,8 @@
        "area-cuadrilatero": "Un cuadrilátero, dos diagonales"
       },
       "terminos": 37
-     }
+     },
+     "camino": "/contenido/camino/trigonometria/areas-y-lineas-notables.js"
     },
     {
      "id": "trigonometria.conicas",

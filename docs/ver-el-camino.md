@@ -21,6 +21,7 @@ Se entra desde los Ejercicios de la unidad. En la página del curso hay una mezc
 - `contenido/camino/<curso>/<unidad>.js`: las familias de una unidad. Hay tres de molde: `geometria/circunferencia.js`, `trigonometria/identidades-fundamentales.js` y `algebra/productos-notables.js`.
 - `nucleo/camino.js`: formato (en la cabecera), geometría, dibujo, sesión, lector de expresiones y validador.
 - `app/camino.js` y el bloque «Ver el camino» de `app/estilos.css`: la pantalla.
+- `herramientas/camino/desborde.js` busca fórmulas que no caben en un celular de 360 px; `herramientas/camino/ver-camino.js` saca las capturas.
 - `npm run catalogo` anota qué unidades tienen camino (`u.camino`).
 
 ## Cómo se escribe una unidad

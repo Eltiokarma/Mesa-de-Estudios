@@ -135,15 +135,17 @@
       if (t) rotulos.push({ t, clase: `cm-letra ${clase}`, orden: 2, sitios: [15, 21].flatMap(r => Array.from({ length: 16 }, (_, i) => G.polar(q, r, i * 22.5))) });
     }
     // Rótulos: cada uno va al sitio que menos pisa trazos y otros rótulos; los que tienen menos libertad van primero.
-    const puestas = [], choques = []; let texto = '';
+    const puestas = [], numeros = [], choques = []; let texto = '';
     for (const r of rotulos.sort((a, b) => a.orden - b.orden)) {
       let mejor = null;
       r.sitios.forEach((s, i) => { const c = cajaTexto(s, r.t);
         const fuera = Math.max(0, 3 - c[0], c[2] - ANCHO + 3) + Math.max(0, 3 - c[1], c[3] - ALTO + 3);
         const encima = puestas.reduce((t, o) => t + cruzan(c, o), 0), rayas = tramos.reduce((t, [p, q]) => t + pisa(c, p, q), 0);
-        const costo = fuera * 40 + encima * 6 + rayas * 3 + i * 0.6; if (!mejor || costo < mejor.costo) mejor = { s, c, costo, fuera, encima }; });
+        // Dos medidas muy juntas se leen como si fueran del mismo lado.
+        const junto = r.orden === 2 ? 0 : numeros.filter(q => dist(q, s) < 30).length * 5;
+        const costo = fuera * 40 + encima * 6 + rayas * 3 + i * 0.6 + junto; if (!mejor || costo < mejor.costo) mejor = { s, c, costo, fuera, encima }; });
       if (mejor.fuera > 2 || mejor.encima > 14) choques.push(r.t);
-      puestas.push(mejor.c); texto += `<text class="${r.clase}" x="${n1(mejor.s[0])}" y="${n1(mejor.s[1])}">${esc(r.t)}</text>`;
+      puestas.push(mejor.c); if (r.orden !== 2) numeros.push(mejor.s); texto += `<text class="${r.clase}" x="${n1(mejor.s[0])}" y="${n1(mejor.s[1])}">${esc(r.t)}</text>`;
     }
     return { svg: `<svg viewBox="0 0 ${ANCHO} ${ALTO}" class="cm-fig" role="img" aria-label="${esc(alt || 'Figura del problema')}">${fondo.join('')}${lineas.join('')}${arriba.join('')}${texto}</svg>`, choques };
   }
@@ -173,7 +175,9 @@
     return malas;
   }
   // Una expresión, sin que el renglón se parta entre la razón y su ángulo («cos» | «60°»).
-  const expr = ec => Ecuacion.html(ec).replace(/\b(sen|cos|tan|cot|sec|csc|log|ln|arcsen|arccos|arctan) (?=\S)/g, '$1\u00a0')
+  // Un «  ·  » con dos espacios a cada lado separa dos igualdades (con uno es un producto): cada una va en su renglón.
+  const enLineas = ec => (Array.isArray(ec) ? ec : [ec]).flatMap(p => (typeof p === 'string' && /\s{2,}·\s{2,}/.test(p) ? p.split(/\s{2,}·\s{2,}/).flatMap((t, i) => (i ? ['   ·   ', t] : [t])).filter(t => t !== '') : [p]));
+  const expr = ec => Ecuacion.html(enLineas(ec)).replace(/\b(sen|cos|tan|cot|sec|csc|log|ln|arcsen|arccos|arctan) (?=\S)/g, '$1\u00a0')
     .replace(/((?:sen|cos|tan|cot|sec|csc)(?:<\/span>)?<sup[^>]*>[^<]*<\/sup>(?:<\/span>)?) (?=\S)/g, '$1\u00a0');
   // Lienzo del caso con `hechos` pasos resueltos y, si se da, una opción a prueba. → HTML
   function lienzo(caso, hechos = 0, prueba = null) {

@@ -1460,7 +1460,7 @@ body[data-ruta="camino"] .ex-puntos{margin-top:16px}
 .cm-expr{padding:26px 14px;font:600 23px/1.7 Georgia,"Times New Roman",serif;text-align:center;overflow-x:auto}
 .cm-antes{padding:12px 14px 0;font:600 16px/1.6 Georgia,"Times New Roman",serif;text-align:center;color:var(--muted);overflow-x:auto}.cm-antes+.cm-expr{padding-top:10px}
 .cm-que{display:block;font-size:14px;color:var(--muted)}
-.cm-op-ec{font:600 19px/1.5 Georgia,"Times New Roman",serif}
+.cm-op-ec{font:600 18px/1.5 Georgia,"Times New Roman",serif}
 .ec-marca{border-radius:8px;padding:3px 2px;transition:background-color .15s}
 .ec-marca.on{background:color-mix(in srgb,var(--c-h) 20%,transparent);box-shadow:0 0 0 2px var(--c-h)}
 .cm .alt:not(.mal).elegida{border-color:var(--c-h)}

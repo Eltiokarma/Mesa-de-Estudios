@@ -178,7 +178,7 @@
             { ec: [`(${A}) + (${B}) = 90°`], bien: true },
             { ec: [`${A} = ${B}`], porque: 'Esa ecuación iguala los ángulos. Lo que sabes es cuánto suman.' },
             { ec: [`(${A}) − (${B}) = 90°`], porque: 'Dos ángulos agudos no pueden diferenciarse en 90°: el que falta para 90° se suma.' }],
-          queda: { ec: [`(${A}) + (${B}) = 90°`] } }],
+          queda: { ec: [`${A} + ${B} = 90°`] } }],
         cierre: { texto: `Los ángulos salen de ${a * x + b}° y ${k * x + d}°: son agudos y suman 90°.`, ec: [`x = ${x}°`] },
         comprobar: () => { const lee = z => Camino.evaluar([z], { x: x * RAD }); return Math.abs(lee(`${f}(${A})`) - lee(`${c}(${B})`)) < 1e-9 && [A, B].every(z => lee(z) > 0 && lee(z) < Math.PI / 2); } };
     } };

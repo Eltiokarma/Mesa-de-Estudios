@@ -36,6 +36,16 @@ Las tres etapas se terminaron en paralelo, una sesión por etapa, con el mismo m
 - **Pendiente de la app:** «mol/L» se parte cuando «mol» es término del glosario.
 - **Siguiente:** la revisión de Gerson (`docs/revision-14-etapas.md`, más las decisiones de las etapas 15 a 17) y la Etapa 18 (filas en `docs/investigacion/etapas-17-20/`).
 
+## Al 22 dic: «Ver el camino», 35 unidades con práctica de reconocimiento (sin integrar)
+
+Rama `claude/quirky-goodall-768ko6`. Pedido de Gerson: practicar, a fuerza de repetir, qué recta trazar, qué figura está escondida y qué teorema o identidad usar. La guía es `docs/ver-el-camino.md`.
+
+- **Hecho:** 233 familias en 35 unidades: las 14 de geometría plana (95), 14 de trigonometría (90) y 7 de polinomios en álgebra (48). Cada familia genera casos distintos, y el validador comprueba el resultado con otro cálculo.
+- **Se entra** desde los Ejercicios de la unidad; en la página del curso hay una mezcla de las unidades que el alumno ya empezó.
+- **Sin comprobar:** en un celular real y con alumnos.
+- **Por decidir (Gerson):** qué entra a `main`, y si se quedan las familias que son más de fórmula que de mirada (las dos primeras de transformaciones, arcsen más arccos, y qué método pide el divisor).
+- **Fuera:** las cuatro unidades de sólidos, porque el pedido fue el plano, y las que no tienen nada que reconocer. Tampoco hay familia de Stewart ni de Ptolomeo.
+
 ## Al 22 dic: Mesa 8, 22 mesas 3D nuevas (ramas `mesa8/*`, sin integrar)
 
 - **Hecho:** 22 unidades que no tenían 3D, cada una en `mesa8/<unidad>`. Las otras 34 sin 3D se quedan en 2D, con su motivo. Todo está en `docs/mesa-8.md`; el encargo para los agentes, en `docs/metodo/mesa-8.md`; las capturas se sacan con `herramientas/mesa-8/`.
