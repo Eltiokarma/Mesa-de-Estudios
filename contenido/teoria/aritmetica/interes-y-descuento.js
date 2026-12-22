@@ -2345,7 +2345,7 @@
     controles: [
       { id: 'caso', etiqueta: 'Caso', opciones: [{ valor: 'prestamo', texto: 'Compuesto' }, { valor: 'contraste', texto: 'Comparar' }, { valor: 'seguido', texto: 'En un año' }, { valor: 'caja', texto: 'Simple' }], inicio: 'prestamo' },
       { id: 'r', etiqueta: 'Tasa (r)', color: 'c-i', min: 6, max: 30, paso: 6, inicio: 12, unidad: '%', decimales: 0 },
-      { id: 'n', etiqueta: 'Periodos (n)', min: 1, max: 3, paso: 1, inicio: 2, decimales: 0 },
+      { id: 'n', etiqueta: 'Periodos', min: 1, max: 3, paso: 1, inicio: 2, decimales: 0 },
       { id: 't', etiqueta: 'Separar', min: 0, max: 1, paso: 0.05, inicio: 0, decimales: 2, auto: { velocidad: 0.12, modo: 'rebota' } },
     ],
     dibujo: v => ({ datos: motor3().escena(v).datos, estado: {} }),
@@ -2356,6 +2356,8 @@
       if (v.caso === 'seguido') return v.n === 1 ? ['Los dos bloques capitalizan una sola vez al año'] : [`${v.n} veces al año: `, I(pct(v.r)), ` ÷ ${v.n} = `, I(pct(v.r / v.n)), ' cada vez'];
       return ['Interés simple: ', O('10'), ' × ', I(v.r), ` × ${v.n} = ${sol(q.interes)}`];
     },
+    // El orden importa poco: cada reto pide una tasa y unos periodos que ningún otro pide, así que ninguno queda cumplido
+    // al tocar su caso con lo que dejó otro (la prueba de la unidad lo barre).
     invitaciones: [
       { texto: 'En «Comparar», haz que con el compuesto se deban S/ 90 más que con el simple.',
         logrado: v => v.caso === 'contraste' && casi(cta3(v).extra, 90),
@@ -2365,18 +2367,18 @@
         logrado: (v, gs) => v.caso === 'caja' && casi(cta3(v).interes, 360) && gs.some(g => g.caso === 'caja' && casi(cta3(g).interes, 360) && g.r !== v.r),
         bien: 'Las dos cajas tienen 360 cubitos: a menor tasa, más periodos.',
         pista: 'Son 10 billetes, así que la tasa por los periodos tiene que dar 36.' },
-      { texto: 'En «Compuesto», consigue que cada barra violeta valga S/ 32,40.',
-        logrado: v => v.caso === 'prestamo' && v.n > 1 && casi(v.r * v.r / 10, 32.4),
-        bien: 'La barra mide 10 × 1,8 × 1,8 cubitos: el 18 % de una losa de S/ 180.',
-        pista: 'Con dos periodos aparece una barra: mide 10 por el grosor por el grosor.' },
+      { texto: 'En «En un año», haz que la deuda termine en S/ 1254,40.',
+        logrado: v => v.caso === 'seguido' && casi(cta3(v).compuesto, 1254.4),
+        bien: 'Son 11,2 × 11,2 × 10 cubitos: 12 % dos veces, y no 24 % una sola vez.',
+        pista: '1254,40 cubitos son 11,2 × 11,2 × 10: el bloque crece 1,2 por dos lados.' },
+      { texto: 'En «Compuesto», consigue tres barras violetas de S/ 32,40 cada una.',
+        logrado: v => v.caso === 'prestamo' && v.n === 3 && casi(v.r * v.r / 10, 32.4),
+        bien: 'Cada barra mide 10 × 1,8 × 1,8 cubitos: el 18 % de una losa de S/ 180.',
+        pista: 'Con tres periodos hay tres barras: cada una mide 10 por el grosor por el grosor.' },
       { texto: 'En «Compuesto», haz que la deuda pase del doble de lo prestado.',
         logrado: v => v.caso === 'prestamo' && cta3(v).compuesto > 2000,
         bien: 'El bloque mide 13 × 13 × 13 cubitos: S/ 2197. El capital es menos de la mitad.',
         pista: 'El bloque necesita más de 2000 cubitos. Prueba a crecer por los tres lados.' },
-      { texto: 'En «En un año», haz que la deuda termine en S/ 1331.',
-        logrado: v => v.caso === 'seguido' && casi(cta3(v).compuesto, 1331),
-        bien: 'Son 11 × 11 × 11 cubitos: 10 % tres veces, y no 30 % una sola vez.',
-        pista: '1331 cubitos forman un cubo que mide 11 por cada lado.' },
     ],
   };
   const laboratorio = [mesaDeuda3d];
@@ -2464,7 +2466,7 @@
     },
     glosario: GLOSARIO,
     laboratorio,
-    laboratorioIdeas: { 'deuda-3d': ['simple-compuesto', 'interes-simple', 'tasas'] },
+    laboratorioIdeas: { 'deuda-3d': ['simple-compuesto'] },
     historia: {
       texto: 'En 1683, Jacob Bernoulli se preguntó qué pasa con un capital si el interés se suma cada vez más seguido. El monto crece, pero no sin límite: se acerca a un tope que hoy relacionamos con el número e. Él todavía no tenía la relación moderna entre exponenciales y logaritmos. La lección sigue viva: capital, tasa por periodo y número de periodos se fijan antes de calcular.',
       pregunta: '¿Ganarías más si te pagaran interés cada minuto?',
