@@ -62,7 +62,7 @@
           { pregunta: '¿Cómo se relacionan los dos paréntesis?', opciones: [
             { texto: 'Uno es el otro con el signo cambiado', bien: true },
             { texto: 'Son iguales: solo cambia el orden', porque: `Prueba con x = 0: uno vale −${a} y el otro, ${a}. En una resta, el orden importa.` },
-            { texto: 'Son distintos y no hay factor común', porque: `Los dos tienen x y ${a}. Fíjate en los signos de cada uno.` }] },
+            { texto: 'Son distintos, y no hay ningún factor común', porque: `Los dos tienen x y ${a}. Fíjate en los signos de cada uno.` }] },
           { pregunta: `¿Cómo escribes todo con ${P}?`, opciones: [
             { ec: [`${F}${P} ${N} ${M}${P}`], bien: true, vale: (x, y) => f(x, y) * (x - a) - s * M * (x - a) },
             { ec: [`${F}${P} ${S} ${M}${P}`], vale: (x, y) => f(x, y) * (x - a) + s * M * (x - a), porque: `${V} es −${P}: al voltearlo, cambia el signo de adelante.` },
@@ -88,7 +88,7 @@
         expresion: suma(...(atras ? [s, ...T] : rng.elegir([[...T, s], [T[0], s, T[1], T[2]]]))),
         pasos: [
           { pregunta: '¿Qué términos juntas?', opciones: [
-            { texto: `Los de x y el ${a * a}`, marca: 'a', bien: true },
+            { texto: `Los dos términos con x y el ${a * a}`, marca: 'a', bien: true },
             { texto: 'Los tres cuadrados', marca: 'b', porque: `Falta un doble producto entre ellos. El único que hay, ${ter(2 * a, 'x')}, une a x con ${abs(a)}.` },
             { texto: `x² con ${Y2}, y los otros dos aparte`, marca: 'c', porque: `Esa pareja se factoriza, pero la otra, con ${ter(2 * a, 'x')} y ${a * a}, no comparte ningún factor con ella.` }] },
           { pregunta: '¿Cómo quedan esos tres?', opciones: [
@@ -106,7 +106,7 @@
     } };
 
   const aspa = { id: 'aspa-por-signos', nombre: 'Aspa simple: primero los signos',
-    senal: 'Hay tres términos, y el del medio no es el doble producto de las raíces de los extremos.',
+    senal: 'Es un trinomio de segundo grado que empieza con x², y no es un cuadrado perfecto.',
     regla: [{ sup: ['x', '2'] }, ' + (a + b)x + ab = (x + a)\u2060(x + b)'],
     generar(rng) {
       let p, q, s, M, otras;
@@ -149,7 +149,7 @@
           { pregunta: '¿Con qué tres términos empiezas?', opciones: [
             { texto: 'Los de grado 2: x², xy e\u00a0y²', marca: 'a', bien: true },
             { texto: 'Los de grado 1 y el número', marca: 'b', porque: 'Ahí no hay ningún cuadrado que partir en dos factores.' },
-            { texto: 'Los tres que llevan x', marca: 'c', porque: 'De ahí sale x como factor, pero los otros tres términos no lo tienen.' }] },
+            { texto: 'Los tres que llevan x: x², xy y\u00a0x', marca: 'c', porque: 'De ahí sale x como factor, pero los otros tres términos no lo tienen.' }] },
           { pregunta: '¿Cómo se factorizan esos tres?', opciones: [
             { ec: [tri(a, b)], bien: true },
             { ec: [tri(u, v)], porque: `Multiplica en cruz: ${dice(p * v + u, 'xy')}, y tiene que salir ${(cxy < 0 ? '−' : '') + ter(cxy, 'xy')}.` },
@@ -164,7 +164,7 @@
     } };
 
   const quitaPon = { id: 'sumar-y-restar', nombre: 'Sumar y restar un cuadrado',
-    senal: 'Los extremos son una letra a la cuarta y un cuadrado, pero el término del medio no es su doble producto.',
+    senal: 'Los extremos son una letra a la cuarta y un cuadrado, y el término del medio falta o no es su doble producto.',
     regla: [{ sup: ['x', '4'] }, ' + ', { sup: ['x', '2'] }, ' + 1 = ', { sup: [['(', { sup: ['x', '2'] }, ' + 1)'], '2'] }, ' − ', { sup: ['x', '2'] }],
     generar(rng) {
       const [c, d] = rng.elegir([[1, 1], [2, 1], [2, 2], [3, 1], [3, 2], [3, 3], [4, 1], [4, 2], [4, 3], [5, 1], [5, 2], [5, 3], [5, 4], [6, 1], [6, 2], [6, 3], [1, 3], [2, 4], [1, 4]]), b = 2 * c - d * d, l = rng.elegir(['x', 'a', 'm']);
