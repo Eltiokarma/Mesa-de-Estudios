@@ -1614,13 +1614,15 @@
 
   // ---------- Laboratorio (las tres mesas conservan su id; la primera es la mesa 3D de la Mesa 8, 22 dic 2026) ----------
   // Cálculo en nucleo/mudanza3d.js. No nombra la cota de a sen x + b cos x (Predice 5) ni usa 60° + 60° o 60° + 30° en un reto.
-  const mud = v => ESPACIO.escena({ caso: v.caso, lado: v.lado, a: v.a, b: v.b });
+  // EPS: los bordes exactos (10 cm − 5 cm) no deben fallar por la coma flotante. Los retos 1 y 5 piden guardar: así no se
+  // cumplen solos al cambiar de objeto con la colocación y los giros heredados.
+  const EPS = 1e-9, mud = v => ESPACIO.escena({ caso: v.caso, lado: v.lado, a: v.a, b: v.b });
   function lecturaMud(v) {
     const m = mud(v), a = dH(`${v.a}°`), b = dH(`${v.b}°`), x = dH(`${m.x}°`), fr = m.lado === 'frente', cm = n => fx(n, 1), sin = t => [dO('sen '), t], cos = t => [dI('cos '), t];
-    if (m.caso === 'volquete') return fr ? ['altura ≈ 20 ', dO('sen'), '(', a, ' + ', b, `) ≈ ${cm(m.medida)} cm`] : ['altura ≈ 20 ', ...sin(b), ' · ', ...cos(a), ` ≈ ${cm(m.medida)} cm`];
+    if (m.caso === 'volquete') return fr ? ['altura sobre la bisagra ≈ 20 ', dO('sen'), '(', a, ' + ', b, `) ≈ ${cm(m.medida)} cm`] : ['altura sobre la bisagra ≈ 20 ', ...sin(b), ' · ', ...cos(a), ` ≈ ${cm(m.medida)} cm`];
     if (m.caso === 'robot') return fr ? ['altura ≈ 80 ', ...sin(a), ' + 60 ', ...sin(x), ` ≈ ${cm(m.medida)} cm`] : ['altura ≈ 80 ', ...sin(a), ' + 60 ', ...cos(b), ' · ', ...sin(a), ` ≈ ${cm(m.medida)} cm`];
     const [p, q] = m.caso === 'ropero' ? ['2,1 ', fr ? '0,6 ' : '1,2 '] : fr ? ['2 ', '0,9 '] : ['0,9 ', '0,8 '];
-    return [`${m.caso === 'ropero' ? 'altura' : 'ancho'} ≈ ${p}`, ...sin(x), ` + ${q}`, ...cos(x), ` ≈ ${fx(m.medida)} m`];
+    return [`${m.caso === 'ropero' ? 'altura' : 'ancho'} ≈ ${p}`, ...sin(x), ` + ${q}`, ...cos(x), ` ≈ ${fx(m.medida)} m${m.cabe ? '' : ': choca'}`];
   }
   const LAB = [
     { id: 'mudanza-3d', titulo: 'Dos giros con volumen', pieza: 'trig-mudanza-3d',
@@ -1634,13 +1636,14 @@
       dibujo: v => ({ datos: mud(v).datos, estado: {} }),
       lectura: lecturaMud,
       invitaciones: [
-        { texto: 'Sube la punta de la tolva a 17 cm o más sobre su bisagra.', logrado: v => v.caso === 'volquete' && mud(v).medida >= 17, bien: 'De frente, la tabla y la tolva giran en el mismo plano: cuenta el ángulo total.', pista: 'De costado no alcanza con ninguna combinación.' },
-        { texto: 'Guarda el volquete de frente y de costado, con iguales giros: 5 cm de diferencia.', logrado: (v, g) => v.caso === 'volquete' && g.some(o => o.caso === v.caso && o.lado !== v.lado && o.a === v.a && o.b === v.b && Math.abs(mud(o).medida - mud(v).medida) >= 5),
+        { texto: 'Sube la punta de la tolva a 17 cm o más y guarda el caso.', logrado: (v, g) => v.caso === 'volquete' && mud(v).medida >= 17 - EPS && g.some(o => o.caso === v.caso && o.lado === v.lado && o.a === v.a && o.b === v.b), bien: 'De frente, la tabla y la tolva giran en el mismo plano: cuenta el ángulo total.', pista: 'De costado no alcanza con ninguna combinación.', testigo: [{ caso: 'volquete', lado: 'frente', a: 25, b: 40 }] },
+        { texto: 'Guarda el volquete en sus dos colocaciones con iguales giros: 5 cm o más de diferencia.', logrado: (v, g) => v.caso === 'volquete' && g.some(o => o.caso === v.caso && o.lado !== v.lado && o.a === v.a && o.b === v.b && Math.abs(mud(o).medida - mud(v).medida) >= 5 - EPS),
           bien: 'De costado, cada giro va en un plano distinto: sus grados no se suman.', pista: 'Prueba con una tabla más inclinada.', testigo: [{ caso: 'volquete', lado: 'frente', a: 30, b: 25 }, { caso: 'volquete', lado: 'costado', a: 30, b: 25 }] },
-        { texto: 'Con el robot de costado y β desde 20°, sube la pinza a 80 cm.', logrado: v => v.caso === 'robot' && v.lado === 'costado' && v.b >= 20 && mud(v).medida >= 80, bien: 'De costado, solo α levanta la pinza; doblar más el codo la baja.', pista: 'Deja β en 20° y levanta el primer brazo.' },
+        { texto: 'Robot de costado, β desde 20°: sube la pinza 80 cm o más sobre el hombro.', logrado: v => v.caso === 'robot' && v.lado === 'costado' && v.b >= 20 && mud(v).medida >= 80 - EPS, bien: 'De costado, solo α levanta la pinza; doblar más el codo la baja.', pista: 'Deja β en 20° y levanta el brazo.' },
         { texto: 'Guarda dos roperos con iguales giros: de frente cabe y de costado choca.', logrado: (v, g) => v.caso === 'ropero' && g.some(o => o.caso === v.caso && o.lado !== v.lado && o.a === v.a && o.b === v.b && mud(o).cabe !== mud(v).cabe),
-          bien: 'El giro es el mismo; cambia el lado del coseno: 0,6 m o 1,2 m.', pista: 'Empieza de costado: gira hasta que P choque, guarda y cambia solo la colocación.', testigo: [{ caso: 'ropero', lado: 'frente', a: 20, b: 35 }, { caso: 'ropero', lado: 'costado', a: 20, b: 35 }] },
-        { texto: 'Gira el sofá 45° o más sin que choque con la pared.', logrado: v => v.caso === 'sofa' && v.a + v.b >= 45 && mud(v).cabe, bien: 'Parado sobre su costado apoya 0,9 m por 0,8 m: los 2 m quedan hacia arriba.', pista: 'Prueba a pararlo sobre su costado.' },
+          bien: 'El giro es igual; cambia el lado que multiplica al coseno: 0,6 m o 1,2 m.', pista: 'Empieza de costado: gira hasta que P choque, guarda y cambia solo la colocación.', testigo: [{ caso: 'ropero', lado: 'frente', a: 20, b: 35 }, { caso: 'ropero', lado: 'costado', a: 20, b: 35 }] },
+        { texto: 'Guarda un sofá que choque y después gíralo 45° o más sin que choque.', logrado: (v, g) => v.caso === 'sofa' && v.a + v.b >= 45 && mud(v).cabe && g.some(o => o.caso === 'sofa' && !mud(o).cabe),
+          bien: 'Parado sobre su costado apoya 0,9 m por 0,8 m: los 2 m quedan hacia arriba.', pista: 'Prueba a pararlo sobre su costado.', testigo: [{ caso: 'sofa', lado: 'frente', a: 20, b: 30 }, { caso: 'sofa', lado: 'costado', a: 20, b: 30 }] },
       ] },
     { id: 'suma-diferencia', titulo: 'Suma o resta en la rueda', pieza: 'trig-pos',
       consigna: 'Gira la canastilla dos veces, hacia adelante o de regreso, y compara su avance con la cuenta de los cosenos sueltos.',

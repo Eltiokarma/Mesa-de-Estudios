@@ -260,3 +260,24 @@ test('auditoría: objetos creíbles en la idea 5 (nada de 1,5 m o 2,4 m de fondo
     assert.ok(!/refrigeradora de [\d,]+ m de alto y (1,[1-9]|[2-9])/i.test(t), t);
   }
 });
+
+// Mesa 3D «Dos giros con volumen» (Mesa 8): los bordes exactos cumplen y ningún reto se cumple solo al cambiar de objeto.
+test('mudanza-3d: el borde de 5 cm exactos cumple y ningún reto queda logrado con el estado heredado', () => {
+  const mesa = def.laboratorio.find(m => m.id === 'mudanza-3d'), I = mesa.invitaciones, V = (caso, lado, a, b) => ({ caso, lado, a, b });
+  // 15° y 15°: de frente 20 sen 30° = 10 cm; de costado 20 sen 15° cos 15° = 10 sen 30° = 5 cm. Diferencia: 5 cm justos.
+  assert.equal(I[1].logrado(V('volquete', 'costado', 15, 15), [V('volquete', 'frente', 15, 15)]), true);
+  assert.equal(I[1].logrado(V('volquete', 'frente', 15, 15), [V('volquete', 'costado', 15, 15)]), true);
+  // Estado heredado: cualquier colocación y giros, con todo lo guardado en los OTROS objetos. Nada se cumple sin tocar.
+  const casos = ['volquete', 'robot', 'ropero', 'sofa'], todos = [];
+  for (const caso of casos) for (const lado of ['frente', 'costado']) for (let a = 0; a <= 40; a += 5) for (let b = 0; b <= 50; b += 5) todos.push(V(caso, lado, a, b));
+  for (const caso of casos) {
+    const ajenos = todos.filter(o => o.caso !== caso);
+    for (const v of todos.filter(o => o.caso === caso)) I.forEach((inv, k) => {
+      if (k === 2 && caso === 'robot') return;   // el reto 3 no pide guardar: se revisa aparte
+      assert.notEqual(inv.logrado(v, ajenos), true, `reto ${k + 1} logrado solo al elegir ${caso} ${v.lado} ${v.a} ${v.b}`);
+    });
+  }
+  // Reto 3 (sin guardar): solo se cumple con α = 40° y β de 20° a 40°; quien llega de otro objeto con esos giros ya los movió.
+  const r3 = todos.filter(v => I[2].logrado(v, []) === true).map(v => `${v.lado} ${v.a} ${v.b}`);
+  assert.deepEqual(r3, [20, 25, 30, 35, 40].map(b => `costado 40 ${b}`));   // (80 + 60 cos 40°) sen 40° = 80,97; con β = 45°, 78,7
+});
