@@ -172,6 +172,7 @@
       const fijo = escenario(d).map(([en, tam, c]) => [new T.BoxGeometry(...tam), OBJ[c], en]);
       if (d.caso === 'urna') fijo.push([new T.CylinderGeometry(0.72, 0.78, 0.1, h.SEG), OBJ.maderaOsc, [0, 0.05, -0.95]], [new T.TorusGeometry(0.7, 0.025, 8, h.SEG), OBJ.acero, [0, 1.5, -0.95], [90, 0, 0]]);
       const suelo = pintada(fijo); suelo.position.copy(V([0, 0, 0])); grupo.add(suelo);
+      suelo.raycast = () => {};   // los rótulos de abajo quedan detrás de la mesa a propósito: no se atenúan
       if (d.caso === 'urna') {
         const vid = new T.Mesh(new T.CylinderGeometry(0.7, 0.7, 1.4, h.SEG, 1, true), h.material(OBJ.vidrio, { transparent: true, opacity: 0.28, side: T.DoubleSide, depthWrite: false }));
         vid.position.copy(V([0, 0.8, -0.95])); vid.renderOrder = 5; grupo.add(vid);

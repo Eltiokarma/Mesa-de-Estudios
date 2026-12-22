@@ -49,7 +49,7 @@
     domino: { clases: n => [['simple', n * (n + 1) / 2], ['doble', n + 1]], cumple: v => v[1] >= 1, meta: 'una ficha doble', nombre: ['ficha', 'fichas'], fem: true, hay: n => `Fichas del 0 al ${n}` },
     llaves: { meta: 'saber qué llave abre cada candado', nombre: ['prueba', 'pruebas'], fem: true, hay: n => `${n} llaves y ${n} candados` },
   };
-  const ordinal = (k, fem) => (fem ? `La ${k}.ª` : `El ${k}.º`);
+  const ordinal = (k, fem) => (fem ? `la ${k}.ª` : `el ${k}.º`);
 
   // El orden en que salen: primero lo que no cumple, alternando clases; al final, la que cumple la meta.
   function secuencia(caso, n, suerte) {
@@ -101,6 +101,10 @@
   // Un viaje de a hasta b: sube, pasa y baja (arco).
   const viaje = (a, b, u, alto) => { const s = suave(u), p = mezcla(a, b, s); p[1] += alto * Math.sin(Math.PI * s); return p; };
 
+  // Los rótulos van en el eje de giro, muy arriba y muy abajo: la base 3D los deja en el borde del cuadro, sin tapar las
+  // marcas aunque se gire. Abajo hay uno solo a la vez: naranja mientras sale lo que no cumple y turquesa al final.
+  const Z_EJE = 0.15, enEje = (cy, alto) => [0, cy + alto, Z_EJE];
+
   const VISTA = { urna: { giro: -14, inclinacion: 30 }, medias: { giro: -16, inclinacion: 36 }, guantes: { giro: -14, inclinacion: 26 }, llaves: { giro: -12, inclinacion: 30 }, domino: { giro: -14, inclinacion: 32 } };
   const fichas = n => { const s = [], d = []; for (let a = 0; a <= n; a++) for (let b = a; b <= n; b++) (a === b ? d : s).push([a, b]); return [s, d]; };
 
@@ -123,18 +127,18 @@
       discos.push({ id: `d${i}`, en: [b.en[0], 0.015, b.en[2]], r: MESA[caso].r, papel, oculto: u < 0.95 });
     });
     fondo.forEach((c, i) => { const a = dentroDe[caso](i); objetos.push({ id: `f${i}`, clase: cl[c][0], ficha: nums ? ficha(c) : undefined, en: a.en, giro: a.giro }); });
-    const frente = Math.max(...discos.map(d => d.en[2])) + MESA[caso].r + 0.36, nSin = Math.min(van, sinCumplir), ult = discos[N - 1];
-    const rotulos = [{ id: 'hay', en: [0, { urna: 1.95, medias: 1.72, guantes: 1.4, domino: 1.15 }[caso], -1.1], texto: R.hay(n) }];
+    const cy = caso === 'domino' ? 0.12 : 0.35, nSin = Math.min(van, sinCumplir);
+    const rotulos = [{ id: 'hay', en: enEje(cy, 6), texto: R.hay(n) }];
     if (suerte === 'peor') {
-      rotulos.push({ id: 'peor', en: [-0.75, 0.05, frente], texto: `${nSin} sin cumplir`, color: 'c-o', oculto: nSin < 1 },
-        { id: 'obliga', en: [0.95, 0.05, frente], texto: `${ordinal(asegura, R.fem)} obliga`, color: 'c-i', oculto: !cumplida });
-    } else rotulos.push({ id: 'suerte', en: [0, 0.05, frente], texto: `Con suerte ${N === 1 ? 'bastó' : 'bastaron'} ${N}`, oculto: !cumplida });
+      rotulos.push({ id: 'peor', en: enEje(cy, -6), texto: `${nSin} sin cumplir`, color: 'c-o', oculto: nSin < 1 || cumplida },
+        { id: 'obliga', en: enEje(cy, -6), texto: `${sinCumplir} sin cumplir; ${ordinal(asegura, R.fem)} obliga`, color: 'c-i', oculto: !cumplida });
+    } else rotulos.push({ id: 'suerte', en: enEje(cy, -6), texto: `Con suerte ${N === 1 ? 'bastó' : 'bastaron'} ${N}`, oculto: !cumplida });
     const nom = k => `${k} ${k === 1 ? R.nombre[0] : R.nombre[1]}`;
     const alt = `${R.hay(n)}. Meta: ${R.meta}. ` + (suerte === 'peor'
       ? `En el peor caso salen ${nom(sinCumplir)} sin cumplir la meta; con ${asegura} es seguro. Ya salieron ${van}.`
       : `Con suerte ${N === 1 ? 'basta' : 'bastan'} ${nom(conSuerte)}, pero no es seguro. Ya salieron ${van}.`);
     return { caso, n, suerte, sinCumplir, asegura, conSuerte, van, pasos: N, cumplida, total, orden: orden.map(c => cl[c][0]), meta: R.meta, nombre: R.nombre,
-      datos: { escena: `${caso}-${n}-${suerte}`, caso, n, vista: VISTA[caso], distancia: 7, centro: [0, caso === 'domino' ? 0.12 : 0.35, 0.1], objetos, discos, rotulos, abiertos: null, alt } };
+      datos: { escena: `${caso}-${n}-${suerte}`, caso, n, vista: VISTA[caso], distancia: 7, centro: [0, cy, Z_EJE], objetos, discos, rotulos, abiertos: null, alt } };
   }
 
   // Casilleros con candado al fondo y, delante, un tablero: una columna por candado y una fila por llave.
@@ -164,14 +168,13 @@
       if (!L.porPrueba[k]) discos.push({ id: `q${k}`, en: [colX(n, L.casa[k]), 0.035, filaZ(k)], r: 0.14, papel: 'obliga', oculto: p < sabida + 0.6 });
       if (p >= sabida + 0.6) abiertos[L.casa[k]] = true;
     }
-    const frente = filaZ(n - 1) + 0.5;
-    const rotulos = [{ id: 'hay', en: [0.25, 1.75, -0.9], texto: R.hay(n) }];
-    if (suerte === 'peor') rotulos.push({ id: 'peor', en: [-0.8, 0.05, frente], texto: `${van} ${van === 1 ? 'prueba falla' : 'pruebas fallan'}`, color: 'c-o', oculto: van < 1 });
-    else rotulos.push({ id: 'suerte', en: [-0.8, 0.05, frente], texto: `Con suerte, ${van}`, oculto: van < 1 });
-    rotulos.push({ id: 'obliga', en: [0.95, 0.05, frente], texto: 'Se deduce', color: 'c-i', oculto: !discos.some(d => d.papel === 'obliga' && !d.oculto) });
+    const rotulos = [{ id: 'hay', en: enEje(0.35, 6), texto: R.hay(n) }];
+    if (suerte === 'peor') rotulos.push({ id: 'peor', en: enEje(0.35, -6), texto: `${van} ${van === 1 ? 'prueba falla' : 'pruebas fallan'}`, color: 'c-o', oculto: van < 1 || cumplida });
+    else rotulos.push({ id: 'suerte', en: enEje(0.35, -6), texto: `Con suerte bastaron ${N}`, oculto: !cumplida });
+    if (suerte === 'peor') rotulos.push({ id: 'obliga', en: enEje(0.35, -6), texto: `${peor} fallan; lo demás se deduce`, color: 'c-i', oculto: !cumplida });
     const alt = `${R.hay(n)}. Meta: ${R.meta}. ` + (suerte === 'peor' ? `En el peor caso fallan ${peor} pruebas y lo demás se deduce.` : `Con suerte ${n - 1 === 1 ? 'basta 1 prueba' : `bastan ${n - 1} pruebas`}, pero no es seguro.`) + ` Pruebas hechas: ${van}.`;
     return { caso: 'llaves', n, suerte, sinCumplir: peor, asegura: peor, conSuerte: n - 1, van, pasos: N, cumplida, total: n, casa: L.casa, pruebas: L.pruebas, meta: R.meta, nombre: R.nombre,
-      datos: { escena: `llaves-${n}-${suerte}`, caso: 'llaves', n, vista: VISTA.llaves, distancia: 7, centro: [0, 0.35, 0.25], objetos, discos, rotulos, abiertos, alt } };
+      datos: { escena: `llaves-${n}-${suerte}`, caso: 'llaves', n, vista: VISTA.llaves, distancia: 7, centro: [0, 0.35, Z_EJE], objetos, discos, rotulos, abiertos, alt } };
   }
 
   function escena(val) {
