@@ -1,4 +1,4 @@
-// Pruebas de la pieza «quim-electro-3d» (mesa «Pilas y cubas en el banco»): lo que dibuja sale de nucleo/electro3d.js;
+// Pruebas de la pieza «quim-electro-3d» (mesas «Pilas en el banco» y «Cubas en el banco»): lo que dibuja sale de nucleo/electro3d.js;
 // los electrones van por el cable del ánodo al cátodo y corren más con más corriente; las placas engordan o adelgazan con
 // el metal que ganan o pierden; el gas de cada tubo sigue a sus litros (H₂ el doble que O₂); los objetos no usan
 // colores de variable; girar no cambia la figura.
