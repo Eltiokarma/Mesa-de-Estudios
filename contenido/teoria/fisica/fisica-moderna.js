@@ -596,11 +596,66 @@
     return d;
   };
 
+  // Mesa «Luz que arranca electrones» (Mesa 7, 22 dic 2026; docs/3d.md): cinco montajes en un laboratorio a media luz. Todo
+  // sale de nucleo/fotoelectrico3d.js con el motor de plantillas/fisica-moderna (pieza fis-foto-3d): la figura, la lectura
+  // y los retos usan el mismo número. En cámara lenta y fuera de escala (la consigna lo dice).
+  const F3 = typeof module === 'object' && module.exports ? require('../../../nucleo/fotoelectrico3d.js') : null;
+  const foto3 = val => (F3 || self.Fotoelectrico3D).escena(val);
+  const MONTAJES = [{ valor: 'tres', texto: 'Tres metales' }, { valor: 'rojo', texto: 'Reflector rojo' }, { valor: 'zinc', texto: 'Electroscopio' },
+    { valor: 'freno', texto: 'Pila que frena' }, { valor: 'sensor', texto: 'Sensor de faja' }];
+  const igual3 = (p, q) => p.caso === q.caso && p.f === q.f && p.b === q.b;
+  const mesaFoto3d = {
+    id: 'foto-3d', titulo: 'Luz que arranca electrones', pieza: 'fis-foto-3d',
+    consigna: 'Elige un montaje y cambia la frecuencia y el brillo de la luz. Todo va en cámara lenta y fuera de escala. Gira para ver salir los electrones.',
+    controles: [
+      { id: 'caso', etiqueta: 'Montaje', opciones: MONTAJES, inicio: 'tres' },
+      { id: 'f', etiqueta: 'f (× 10¹⁴ Hz)', color: 'c-h', min: 4, max: 15, paso: 0.5, inicio: 8, unidad: '', decimales: 1 },
+      { id: 'b', etiqueta: 'Brillo', color: 'c-d', min: 1, max: 4, paso: 1, inicio: 2, unidad: '', decimales: 0 },
+      { id: 't', etiqueta: 't', min: 0, max: 4, paso: 0.05, inicio: 0, unidad: 's', decimales: 2, auto: { velocidad: 0.8, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: foto3(val).datos, estado: {} }),
+    lectura: val => {
+      const r = foto3(val), e = x => `${f(x, 2)}\u00a0eV`, hf = ['h', fr, ` = ${e(r.E)}`];
+      if (r.caso === 'tres') return [...hf, r.salen.length === 3 ? ': salen de los tres' : r.salen.length ? `: salen de ${r.salen.join(' y ')}` : ': no salen electrones'];
+      if (r.caso === 'rojo') return ['Reflector: nada · lamparita: ', ...(r.k > 0 ? [K, ` = ${e(r.k)}`] : ['nada'])];
+      if (r.caso === 'zinc') return r.k > 0 ? [K, ` = ${e(r.k)}: las laminillas se cierran`] : [...hf, ': no alcanza, siguen abiertas'];
+      if (r.caso === 'freno') return r.k > 0 ? [K, ` = ${e(r.k)}: ${r.llega ? 'algunos llegan al colector' : 'todos dan la vuelta'}`] : [...hf, ': no salen electrones'];
+      return !r.sirve ? [...hf, ': no salen electrones'] : [K, ` = ${e(r.k)}: ${r.tapado ? 'la caja corta la corriente' : 'hay corriente'}`];
+    },
+    invitaciones: [
+      { texto: 'Con el reflector rojo al brillo máximo, logra que no salga ningún electrón de la placa.',
+        logrado: val => val.caso === 'rojo' && val.b === 4 && !foto3(val).salen.length,
+        bien: 'Llegan muchísimos fotones, pero ninguno trae los 2,3 eV que pide el sodio.',
+        pista: 'El reflector nunca arranca electrones. Baja la frecuencia de la lamparita.' },
+      { texto: 'Haz que salgan electrones del sodio y del zinc, pero no del platino.',
+        logrado: val => val.caso === 'tres' && foto3(val).salen.length === 2,
+        bien: 'La misma luz alcanza para dos funciones trabajo y no para la tercera.',
+        pista: 'El aro rojo marca hf: tiene que pasar dos columnas turquesas y no la más alta.' },
+      { texto: 'Busca la menor frecuencia que cierra las laminillas del electroscopio.',
+        logrado: val => val.caso === 'zinc' && foto3(val).k > 0 && foto3(Object.assign({}, val, { f: val.f - 0.5 })).k === 0,
+        bien: 'Es ultravioleta: con menos frecuencia, el zinc no pierde ni un electrón.',
+        pista: 'La energía hf tiene que pasar los 4,3 eV del zinc por muy poco.' },
+      { texto: 'Con la pila que frena, busca la menor frecuencia con la que algún electrón llega.',
+        logrado: val => val.caso === 'freno' && foto3(val).llega && !foto3(Object.assign({}, val, { f: val.f - 0.5 })).llega,
+        bien: 'Para vencer 1,5 V, el electrón necesita más de 1,5 eV de energía cinética.',
+        pista: 'El brillo no ayuda. Sube la frecuencia hasta que Kmáx pase de 1,5 eV.' },
+      { texto: 'Guarda dos casos del mismo montaje y la misma frecuencia, con distinto brillo. ¿Cambia Kmáx?',
+        logrado: (val, gs) => foto3(val).k > 0 && gs.some(g => igual3(g, val)) && gs.some(g => g.caso === val.caso && g.f === val.f && g.b !== val.b),
+        bien: 'Kmáx no cambia: el brillo solo suma fotones y electrones.',
+        pista: 'Usa la pila que frena: guarda un caso, cambia solo el brillo y guarda otro.' },
+      { texto: 'Haz que el sensor de la faja deje de funcionar aunque la luz le llegue.',
+        logrado: val => val.caso === 'sensor' && !foto3(val).sirve,
+        bien: 'La luz llega, pero cada fotón trae menos de los 2,1 eV del cesio.',
+        pista: 'Baja la frecuencia por debajo de la frecuencia umbral del cesio.' },
+    ],
+  };
+
   return {
     unidad: 'fisica.fisica-moderna',
     version: '0.1.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/fis-fotones.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/recta.js'],
+    requiere: ['/nucleo/kit/piezas/fis-fotones.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/recta.js',
+      '/plantillas/fisica-moderna/motor.js', '/nucleo/fotoelectrico3d.js', '/nucleo/kit/piezas/fis-foto-3d.js'],
     // Glosario del tema (docs/teoria.md, 4d). Rapidez de la luz y espectro vienen de ondas electromagnéticas; cantidad
     // de movimiento, de impulso y choques; diferencia de potencial, de electrostática.
     glosario: [
@@ -614,6 +669,10 @@
         ejemplo: 'Sodio, 2,3 eV; zinc, 4,3 eV.', ver: ['efecto fotoeléctrico'] },
       { termino: 'frecuencia umbral', simbolo: 'f₀', medida: 'Hz', def: 'La menor frecuencia de luz que arranca electrones de un metal: f₀ = φ/h.',
         ejemplo: 'Sodio: f₀ = 2,3 eV / h ≈ 5,6 × 10¹⁴ Hz.', ver: ['función trabajo'] },
+      { termino: 'electroscopio', def: 'Aparato con dos laminillas de metal que se abren cuando tiene carga eléctrica y se cierran cuando la pierde.',
+        formas: ['electroscopio', 'electroscopios'], ejemplo: 'Con carga negativa y una placa de zinc, la luz ultravioleta lo descarga.', ver: ['efecto fotoeléctrico'] },
+      { termino: 'potencial de frenado', simbolo: 'V₀', medida: 'V', def: 'Voltaje al revés que detiene hasta a los electrones más rápidos que salen de un metal con luz.',
+        ejemplo: 'Si Kmáx es 1 eV, basta 1 V al revés para frenarlos a todos.', ver: ['efecto fotoeléctrico', 'electronvoltio'] },
       { termino: 'electronvoltio', simbolo: 'eV', def: 'Energía que gana un electrón al pasar por una diferencia de potencial de 1 V: 1,6 × 10⁻¹⁹ J.',
         formas: ['electronvoltio', 'electronvoltios'], ver: ['fotón'] },
       { termino: 'cuerpo negro', def: 'Objeto ideal que absorbe toda la luz que le llega. Al calentarse, brilla según su temperatura.',
@@ -636,6 +695,7 @@
     // Laboratorio: dos metales en la recta Kmáx–f (el umbral de cada uno y la misma pendiente h), la lámpara con el
     // metal a elección y el brillo en 0, y el horno que se vuelve estrella comparado con el Sol.
     laboratorio: [
+      mesaFoto3d,
       {
         id: 'dos-metales', titulo: 'Dos metales, dos rectas', pieza: 'ejes',
         consigna: 'La frecuencia corre sola. Elige dos metales: ¿de cuál salen electrones primero? Compara las pendientes.',
@@ -723,6 +783,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'foto-3d': ['fotoelectrico'],
       'dos-metales': ['fotoelectrico'],
       'lampara-libre': ['fotoelectrico'],
       'horno-estrella': ['cuerpo-negro'],

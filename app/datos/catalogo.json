@@ -1280,7 +1280,10 @@
       "requiere": [
        "/nucleo/kit/piezas/fis-fotones.js",
        "/nucleo/kit/piezas/ejes.js",
-       "/nucleo/kit/piezas/recta.js"
+       "/nucleo/kit/piezas/recta.js",
+       "/plantillas/fisica-moderna/motor.js",
+       "/nucleo/fotoelectrico3d.js",
+       "/nucleo/kit/piezas/fis-foto-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -1291,7 +1294,7 @@
        "relatividad": "Cada reloj mide su tiempo",
        "incertidumbre": "Ubicar más es saber menos"
       },
-      "terminos": 41
+      "terminos": 44
      }
     }
    ]
