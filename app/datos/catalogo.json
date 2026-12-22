@@ -3622,7 +3622,6 @@
        "/nucleo/kit/piezas/alg-region.js",
        "/nucleo/kit/piezas/ejes.js",
        "/plantillas/programacion-lineal/motor.js",
-       "/nucleo/kit/piezas/alg-techo-3d.js",
        "/nucleo/planes3d.js",
        "/nucleo/kit/piezas/alg-planes-3d.js"
       ],
@@ -4570,7 +4569,6 @@
        "/nucleo/kit/piezas/arit-tabla.js",
        "/nucleo/kit/piezas/recta.js",
        "/plantillas/fracciones/motor.js",
-       "/nucleo/kit/piezas/ari-cubitos-3d.js",
        "/nucleo/mcdmcm3d.js",
        "/nucleo/kit/piezas/arit-mcdmcm-3d.js"
       ],
@@ -4583,7 +4581,7 @@
        "multiplos-tramo": "Múltiplos de uno o de otro",
        "euclides": "Euclides y la fracción continua"
       },
-      "terminos": 37
+      "terminos": 36
      },
      "apertura": "/contenido/aperturas/aritmetica/mcd-y-mcm.js"
     },
