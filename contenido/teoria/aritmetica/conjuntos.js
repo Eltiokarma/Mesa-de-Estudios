@@ -711,7 +711,11 @@
   // (idea 4), tríos de A × B × C en un edificio (idea 5), tres conjuntos como láminas que se separan por pisos (ideas 2 y 3)
   // y cajas que son elementos de otra caja (idea 1). Todo sale de nucleo/conjuntos3d.js. La lectura no dice cuántos hay en
   // la unión (Predice 3), ni una regla para contar subconjuntos (Predice 4), ni qué pasa si se cambia el orden (Predice 5).
-  const con3 = v => (typeof module === 'object' && module.exports ? require('../../../nucleo/conjuntos3d.js') : self.Conjuntos3D).escena(v);
+  // Los retos piden guardar: el recorrido corre solo y, sin eso, un reto podía cumplirse al tocar cualquier control justo
+  // cuando pasaba lo pedido. guardado3: el caso que está a la vista es uno de los que el alumno guardó (lo decide el motor).
+  const M3 = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/conjuntos3d.js') : self.Conjuntos3D);
+  const con3 = v => M3().escena(v), guardado3 = (v, gs) => (gs || []).some(g => M3().mismo(g, v));
+  const duro = t => t.replace(/ /g, '\u00a0');   // «n(A) = 2» no se parte al final del renglón
   const verde = t => ({ v: 'c-d', t }), enLista = xs => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}` : xs[0]);
   const mesaEspacio = {
     id: 'espacio-3d', titulo: 'Conjuntos en el espacio', pieza: 'ari-conjuntos-3d',
@@ -726,31 +730,40 @@
     lectura: v => {
       const e = con3(v), va = `${e.i + 1} de ${e.total}: `;
       if (e.caso === 'loncheras') return ['Lonchera ', va, verde(e.sel.nombre)];
-      if (e.caso === 'edificio') return ['Departamento ', va, verde(e.sel.nombre)];
-      if (e.caso === 'talleres') return [verde(e.sel.nombre), e.sel.en.length ? ` está en ${enLista(e.sel.en.map(j => 'ABC'[j]))}. ` : ' no está en ninguno. ', `Fichas: ${enLista(e.n.map(String))}`];
-      return [verde(e.sel.nombre), ` ∈ ${'ABC'[e.sel.padre]}`, ...(e.sel.padre ? [' · ', verde(e.sel.nombre), ' ∉ A'] : []), ` · n(A) = ${e.n[0]}`];
+      if (e.caso === 'edificio') return e.k === 1 ? ['Piso ', verde(e.sel.nombre), ` de ${e.total}`] : ['Departamento ', va, verde(e.sel.nombre)];
+      // Las fichas de cada taller, con su letra y su color. No se escribe cuántos alumnos hay en total (Predice 3).
+      if (e.caso === 'talleres') return [verde(e.sel.nombre), e.sel.en.length === 3 ? ' está en los tres. ' : e.sel.en.length ? ` está en ${enLista(e.sel.en.map(j => 'ABC'[j]))}. ` : ' no está en ninguno. ',
+        ...e.n.flatMap((n, j) => [...(j ? [' · '] : []), { v: ['c-o', 'c-i', 'c-h'][j], t: duro(`${'ABC'[j]}: ${n}`) }])];
+      // Sin «·» entre los tramos: nucleo/ecuacion.js no deja partir el renglón junto a ese signo y a 360 px no cabía.
+      return [verde(e.sel.nombre), duro(` ∈ ${'ABC'[e.sel.padre]}`), ...(e.sel.padre ? [', pero ', verde(e.sel.nombre), duro(' ∉ A')] : []), '. ', duro(`n(A) = ${e.n[0]}`)];
     },
     invitaciones: [
-      { texto: 'Pausa en la lonchera que lleva naranja y manzana, pero no agua.',
-        logrado: v => { const e = con3(v); return e.caso === 'loncheras' && e.k === 3 && e.sel.m === 5; },
+      { texto: 'Guarda la lonchera que lleva naranja y manzana, pero no agua.',
+        logrado: (v, gs) => { const e = con3(v); return e.caso === 'loncheras' && e.k === 3 && e.sel.m === 5 && guardado3(v, gs); },
+        testigo: [{ caso: 'loncheras', k: 3, s: 0.5, t: 0.64 }],
         bien: 'Desde la lonchera vacía avanzaste en dos direcciones: naranja y manzana.',
-        pista: 'Sigue la varilla de la naranja y sube por la de la manzana.' },
+        pista: 'Sigue la varilla de la naranja y sube por la de la manzana. Guarda ahí.' },
       { texto: 'Con tres elementos, guarda dos loncheras contrarias: lo que una lleva, a la otra le falta.',
-        logrado: (v, gs) => { const e = con3(v); return e.caso === 'loncheras' && e.k === 3 && gs.some(g => { const o = con3(g); return o.caso === 'loncheras' && o.k === 3 && o.sel.m + e.sel.m === 7; }); },
+        logrado: (v, gs) => { const e = con3(v); return e.caso === 'loncheras' && e.k === 3 && guardado3(v, gs) && gs.some(g => { const o = con3(g); return o.caso === 'loncheras' && o.k === 3 && o.sel.m + e.sel.m === 7; }); },
+        testigo: [{ caso: 'loncheras', k: 3, s: 0.5, t: 0 }, { caso: 'loncheras', k: 3, s: 0.5, t: 0.9 }],
         bien: 'Una es el complemento de la otra, y están en esquinas opuestas del cubo.',
         pista: 'Guarda una lonchera y busca la que lleva justo lo que falta.' },
-      { texto: 'En el edificio, pausa en el departamento que está justo detrás de (3, x, calle).',
-        logrado: v => { const e = con3(v); return e.caso === 'edificio' && e.sel.nombre === '(3, x, jardín)'; },
+      { texto: 'En el edificio, guarda el departamento que está justo detrás de (3, x, calle).',
+        logrado: (v, gs) => { const e = con3(v); return e.caso === 'edificio' && e.sel.nombre === '(3, x, jardín)' && guardado3(v, gs); },
+        testigo: [{ caso: 'edificio', k: 3, s: 0.5, t: 0.86 }],
         bien: 'Es (3, x, jardín): el mismo piso y la misma columna, del otro lado.',
         pista: 'Gira el edificio hasta ver la cara que da al jardín.' },
-      { texto: 'Junta las tres láminas en el piso y pausa en quien está en los tres talleres.',
-        logrado: v => { const e = con3(v); return e.caso === 'talleres' && e.k === 3 && e.s === 0 && e.sel.en.length === 3; },
+      { texto: 'Junta las tres láminas en el piso y guarda a quien está en los tres talleres.',
+        logrado: (v, gs) => { const e = con3(v); return e.caso === 'talleres' && e.k === 3 && e.s === 0 && e.sel.en.length === 3 && guardado3(v, gs); },
+        testigo: [{ caso: 'talleres', k: 3, s: 0, t: 0.84 }],
         bien: 'Mía está donde se cruzan los círculos. Separa las láminas y verás sus tres fichas.',
         pista: 'Lleva «Separar» a 0 y mira desde arriba dónde se cruzan los círculos.' },
-      { texto: 'En las cajas, pausa en un objeto que no sea elemento de A.',
-        logrado: v => { const e = con3(v); return e.caso === 'cajas' && !e.sel.caja && e.sel.padre > 0; },
-        bien: 'Es elemento de la caja que lo guarda, y esa caja es un elemento.',
-        pista: 'Haz que entren dos cajas o más y busca dentro de B.' },
+      // Vale todo lo que no está directamente en A: el dado, el trompo y también la caja C (C ∈ B y C ∉ A).
+      { texto: 'En las cajas, guarda algo que no sea elemento de A.',
+        logrado: (v, gs) => { const e = con3(v); return e.caso === 'cajas' && e.sel.padre > 0 && guardado3(v, gs); },
+        testigo: [{ caso: 'cajas', k: 3, s: 0.5, t: 0.3 }],
+        bien: 'Es elemento de la caja que lo contiene, y esa caja también es un elemento.',
+        pista: 'Busca dentro de B o de C: la lectura dice de qué caja es elemento.' },
     ],
   };
 
