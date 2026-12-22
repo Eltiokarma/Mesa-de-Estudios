@@ -201,7 +201,7 @@
       const V = (x, y, a) => new T.Vector3(...S(x, y, a)), arriba = new T.Vector3(0, 1, 0);
       const tubo = (m, a, b) => { const v = b.clone().sub(a), L = v.length(); m.visible = L > 1e-4; if (!m.visible) return; m.position.copy(a).addScaledVector(v, 0.5); m.quaternion.setFromUnitVectors(arriba, v.normalize()); m.scale.set(1, L, 1); };
       const a = d.k * d.esc, hay = d.nivel.length > 1, [n0, n2] = d.nivel;
-      q.kk.position.copy(V(5, 5, a + 0.02)); h.moverEtiqueta(q.eK, V(10.5, 0.6, a), `k = ${soles(d.k)}`);
+      q.kk.position.copy(V(5, 5, a + 0.02)); h.moverEtiqueta(q.eK, V(13, -1, a), `k = ${soles(d.k)}`);
       q.corte.visible = q.sombra.visible = hay;
       if (hay) { tubo(q.corte, V(n0[0], n0[1], a), V(n2[0], n2[1], a)); tubo(q.sombra, V(n0[0], n0[1], 0.06), V(n2[0], n2[1], 0.06)); }
       q.cimas.forEach(m => { m.visible = d.llego; });
