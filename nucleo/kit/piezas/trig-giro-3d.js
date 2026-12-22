@@ -82,7 +82,9 @@
     clave: d => JSON.stringify([d.caso, d.mira]),
     distancia: d => d.distancia,
     construir(T, grupo, d, e, h) {
-      const tinta = h.varCss('--ink', '#2d2340'), CH = h.varCss('--c-h', VAR['c-h']), CO = h.varCss('--c-o', VAR['c-o']);
+      // Las líneas van sobre muros y pisos claros también en tema oscuro: ahí siguen en tinta oscura. Las del tornillo
+      // quedan sobre el fondo de la tarjeta y toman la tinta del tema.
+      const tinta = d.caso === 'tornillo' ? h.varCss('--ink', '#2d2340') : '#2d2340', CH = h.varCss('--c-h', VAR['c-h']), CO = h.varCss('--c-o', VAR['c-o']);
       const k = d.escala, c = d.cinta, S = h.SEG, mat = (col, o) => h.material(col, o);
       const marco = new T.Group(), gira = new T.Group(), cen = d.centro;
       marco.scale.set(k, k, k); marco.position.set(-cen[0] * k, -cen[1] * k, -cen[2] * k);
@@ -228,14 +230,15 @@
       if (q.hora) q.hora.rotation.y = rad(-210 + d.horario);
       const dy = 0.3 / d.escala;
       // Rótulos: arriba de la punta y debajo del lado inicial (al revés si baja); por el eje (y en el reloj), afuera de la cinta y a los lados,
-      // para que no se encimen cuando los dos lados quedan cerca. Por el eje la altura no se ve: su rótulo se oculta.
+      // para que no se encimen cuando los dos lados quedan cerca. Por el eje la altura no se ve: su rótulo se oculta. En el tornillo
+      // va fijo sobre la madera, donde la llave nunca lo tapa.
       const eje = d.mira === 'eje', plano2 = eje || d.caso === 'reloj', s = d.g < 0 ? -1 : 1;
       if (plano2) { h.moverEtiqueta(q.eI, q.E(c.r * 1.14, -16 * s, eje ? Math.max(y, c.h0) : c.h0)); h.moverEtiqueta(q.eT, q.E(c.r * 1.14, d.ga + 16 * s, y), d.rotulo); }
       else {
-        h.moverEtiqueta(q.eI, d.caso === 'danza' ? q.E(c.r * 1.12, -20, c.h0 + 0.04) : q.E(c.r * 0.92, 0, c.h0 + (d.alto < 0 ? 0.3 : -0.36) / d.escala));
-        h.moverEtiqueta(q.eT, q.E(c.r, d.ga, y + (d.alto < 0 ? -1.2 * dy : dy)), d.rotulo);
+        h.moverEtiqueta(q.eI, d.caso === 'danza' ? q.E(c.r * 1.12, -20, c.h0 + 0.04) : q.E(c.r * 0.92, 0, c.h0 + (d.alto >= 0 ? -0.36 : d.caso === 'tornillo' ? -0.62 : 0.3) / d.escala));
+        h.moverEtiqueta(q.eT, q.E(c.r, d.ga, y + (d.alto < 0 && d.caso !== 'tornillo' ? -1.2 * dy : dy)), d.rotulo);
       }
-      if (q.eS) { q.eS.style.visibility = eje ? 'hidden' : ''; h.moverEtiqueta(q.eS, q.E(c.r * 0.72, d.ga, c.h0 + d.alto / 2), d.rotuloSube); }
+      if (q.eS) { q.eS.style.visibility = eje ? 'hidden' : ''; h.moverEtiqueta(q.eS, d.caso === 'tornillo' ? q.E(21, -4, -12) : q.E(c.r * 0.72, d.ga, c.h0 + d.alto / 2), d.rotuloSube); }
       return true;
     },
   };
