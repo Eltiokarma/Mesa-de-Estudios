@@ -1581,7 +1581,7 @@
       const d = TD.destacadas(p);
       if (!d.length) return [`${tdCorto(p)}: ningún vecino va contra la tendencia`];
       const sup = x => { const g = TD.ganador(p, x.a, x.b), o = g === x.a ? x.b : x.a; return `${TD.elemento(g).s} supera a ${TD.elemento(o).s}`; };
-      return ['Contra la tendencia: ', tdF(p, d.map(sup).join('; '))];
+      return ['Contra la tendencia:', ' ', ...d.flatMap((x, i) => (i ? [SEP, tdF(p, sup(x))] : [tdF(p, sup(x))]))];
     }
     const [M, m] = k === 'toda' ? [TD.extremo(p, true), TD.extremo(p, false)] : TD.rotulados(p, k);
     return [`${k === 'toda' ? tdCorto(p) : c.nombre}: más alta `, tdNum(p, M, true), ', más baja ', tdNum(p, m)];
