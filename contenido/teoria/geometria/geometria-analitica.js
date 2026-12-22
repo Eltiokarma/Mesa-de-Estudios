@@ -635,7 +635,7 @@
       { texto: 'Con el aspersor, guarda dos puntos Q distintos que tengan el mismo radio.',
         logrado: (v, gs) => v.caso === 'aspersor' && gs.some(q => q.x === v.x && q.y === v.y && q.caso === v.caso) && gs.some(q => q.caso === 'aspersor' && (q.x !== v.x || q.y !== v.y) && lugar(q).r2 === lugar(v).r2),
         bien: 'Los dos están a la misma distancia del centro: son de la misma circunferencia.', pista: 'Cuenta desde el centro: intercambia cuánto avanzas y cuánto subes.' },
-      { texto: 'Haz una antena con el foco a justo 1 unidad del vértice.',
+      { texto: 'Haz una antena con el foco a justo 1 unidad del vértice de la parábola.',
         logrado: v => v.caso === 'antena' && Math.abs(lugar(v).p - 1) < 1e-9,
         bien: 'La directriz queda a 1 unidad del vértice, al otro lado.', pista: 'Haz el plato más hondo y mira cómo baja el foco.' },
     ],
