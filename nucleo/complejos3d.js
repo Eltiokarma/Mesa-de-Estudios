@@ -61,7 +61,8 @@
       flechas.push({ id: 'z', de: pl({ re: 0, im: 0 }, 0.06), a: pl(z, 0.06), color: 'c-o', rotulo: `z = ${texto(z)}` });
       flechas.push({ id: 'g', de: [0, h + 0.05, 0], a: pl(q, h + 0.05), color: 'c-f', rotulo: exacto ? `piso ${n}: ${texto(out.res)}` : `piso ${n}`, oculta: t < 0.02 });
       rotulos.push({ en: [5, 0.1, 0], texto: 'Re' }, { en: [0, 0.1, -5], texto: 'Im' });
-      vista = { giro: -24, inclinacion: 30 }; distancia = 9.4; centro = [0, 2.5, 0]; escala = 0.52;
+      // Con |z| grande los peldaños se alargan: la escena se achica para que el caracol entero quepa en el cuadro.
+      vista = { giro: -24, inclinacion: 30 }; distancia = 9.4; centro = [0, 2.5, 0]; escala = 0.52 * Math.min(1, 3 / m);
       alt = `Una escalera de caracol: z = ${texto(z)} gira 90° en cada piso. En el piso ${n} apunta a ${texto(out.res)}.`;
     } else if (caso === 'lago') {
       const c = op('conjugado', { z }), s = t / T_MAX, y = z.im * (1 - 2 * s);
