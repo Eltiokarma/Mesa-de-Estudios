@@ -102,7 +102,8 @@
     regla: ['OA = OB = OC'],
     generar(rng) {
       if (rng.moneda()) {
-        const [a, b, c] = agudo(rng, 6), p = conAngulos(b, c), x = 90 - a; p.O = G.circuncentro(p.A, p.B, p.C); p.H = G.pie(p.A, p.B, p.C);
+        let a, b, c; do [a, b, c] = agudo(rng, 6); while (Math.abs(a - 60) < 4 || Math.abs(a - 45) < 3); // con 60° el doble, el suplemento y 90° + A/2 coinciden; con 45°, BOC es recto
+        const p = conAngulos(b, c), x = 90 - a; p.O = G.circuncentro(p.A, p.B, p.C); p.H = G.pie(p.A, p.B, p.C);
         return { pide: 'O es el circuncentro del triángulo ABC. Halla el ángulo\u00a0x.', clave: `a-${a}-${b}`,
           figura: { puntos: p, dibujo: [...LADOS, { seg: ['O', 'B'] }, { ang: ['B', 'A', 'C'], t: gr(a) }, { ang: ['O', 'B', 'C'], t: 'x' }, { punto: 'O' }] },
           pasos: [
@@ -114,7 +115,7 @@
             { pregunta: '¿Cómo es el triángulo BOC?', opciones: [
               { texto: 'Isósceles, con OB = OC', bien: true, dibuja: [{ seg: ['O', 'B'], raya: 1 }, { seg: ['O', 'C'], raya: 1 }] },
               { texto: 'Isósceles, con OB = BC', dibuja: [{ seg: ['O', 'B'], raya: 1 }, { seg: ['B', 'C'], raya: 1 }], porque: 'O está a la misma distancia de los tres vértices. De ahí salen OB y OC, no BC.' },
-              { texto: 'Rectángulo, recto en O', dibuja: [{ recto: ['B', 'O', 'C'] }], porque: 'Eso pasa solo si el ángulo A mide 45°.' }],
+              { texto: 'Rectángulo, recto en O', dibuja: [{ recto: ['B', 'O', 'C'] }], porque: 'Para eso el ángulo A tendría que medir 45°, porque BOC es su doble.' }],
             queda: { dibuja: [{ poli: ['B', 'O', 'C'] }, { ang: ['O', 'C', 'B'], t: 'x' }] } },
             { pregunta: '¿Cuánto mide el ángulo BOC?', opciones: [
               { texto: `${2 * a}°, el doble de A`, bien: true },
@@ -152,7 +153,7 @@
     senal: 'El incentro I está unido con dos vértices, y el ángulo que forman está en juego.',
     regla: ['m∠BIC = 90° + m∠A ÷ 2'],
     generar(rng) {
-      const alReves = rng.moneda(); let a, b, c; do { a = 2 * rng.entero(16, 55); b = rng.entero(28, 100); c = 180 - a - b; } while (c < 28 || Math.abs(b - c) < 8 || a === 60);
+      const alReves = rng.moneda(); let a, b, c; do { a = 2 * rng.entero(16, 55); b = rng.entero(28, 100); c = 180 - a - b; } while (c < 28 || Math.abs(b - c) < 8 || a === 60 || a === 90); // con 90°, la mitad de A y la de 180° − A coinciden
       const p = conAngulos(b, c), i = 90 + a / 2; p.I = G.incentro(p.A, p.B, p.C);
       const suma = alReves ? 180 - i : (180 - a) / 2;
       return { pide: 'I es el incentro del triángulo ABC. Halla el ángulo\u00a0x.', clave: `${a}-${alReves}`,
@@ -213,7 +214,7 @@
     senal: 'Dan el ortocentro H y un ángulo del triángulo.',
     regla: ['BH ⊥ AC   y   CH ⊥ AB'],
     generar(rng) {
-      const recta = rng.moneda(); let a, b, c; do [a, b, c] = agudo(rng, 6); while (!recta && a > 64);
+      const recta = rng.moneda(); let a, b, c; do [a, b, c] = agudo(rng, 6); while (!recta && (a > 64 || Math.abs(a - 60) < 4)); // con 60°, el doble de A y su suplemento coinciden
       const p = conAngulos(b, c); p.H = ortocentro(p.A, p.B, p.C); p.K = G.pie(p.B, p.C, p.A); p.F = G.pie(p.C, p.A, p.B);
       if (recta) return { pide: 'H es el ortocentro del triángulo ABC. Halla el ángulo\u00a0x.', clave: `h-${c}`,
         figura: { puntos: p, dibujo: [...LADOS, { seg: ['B', 'H'] }, { ang: ['A', 'C', 'B'], t: gr(c) }, { ang: ['H', 'B', 'C'], t: 'x' }, { punto: 'H' }] },
@@ -266,19 +267,19 @@
           { pregunta: '¿Qué trazas primero?', opciones: [
             { texto: 'Las bisectrices interiores de B y de C', bien: true, dibuja: [{ seg: ['B', 'I'] }, { seg: ['C', 'I'] }] },
             { texto: 'El segmento AE, bisectriz de A', dibuja: [{ seg: ['A', 'E'] }], porque: 'AE parte también a x en dos pedazos que no conoces.' },
-            { texto: 'La perpendicular EN, de E a BC', dibuja: [{ seg: ['E', 'N'] }, { recto: ['E', 'N', 'C'] }], porque: 'EN es el radio de la exinscrita. Parte a x en dos pedazos que no conoces.' }],
+            { texto: 'La perpendicular EN, de E a BC', dibuja: [{ seg: ['E', 'N'] }, { recto: ['E', 'N', 'C'] }], porque: 'EN parte a x en dos pedazos que no conoces.' }],
           queda: { dibuja: [{ seg: ['B', 'I'] }, { seg: ['C', 'I'] }] } },
           { pregunta: '¿Cuánto mide el ángulo IBE?', opciones: [
             { texto: '90°, la mitad de 180°', bien: true },
             { texto: `${a}°, igual que A`, porque: 'El ángulo interior y el exterior de B suman 180°. IBE junta la mitad de cada uno.' },
             { texto: '180°, porque I, B y E están en línea', porque: 'Los que están en línea son A, B y la prolongación. IBE junta solo dos mitades.' }],
           queda: { dibuja: [{ recto: ['I', 'B', 'E'] }, { recto: ['I', 'C', 'E'] }, { poli: ['I', 'B', 'E', 'C'] }] } },
-          { pregunta: 'I es el incentro. ¿Cuánto mide el ángulo BIC?', opciones: [
-            { texto: `${i}°: 90° más la mitad de A`, bien: true },
-            { texto: `${2 * a}°: el doble de A`, porque: 'El doble de A es del circuncentro. I es el cruce de las bisectrices interiores.' },
-            { texto: `${180 - a}°: lo que le falta a A para 180°`, porque: 'Esa relación es la del ortocentro. I es el cruce de las bisectrices interiores.' }],
+          { pregunta: '¿Cuánto suman los ángulos IBC e ICB?', opciones: [
+            { texto: `${x}°: la mitad de 180° − ${a}°`, bien: true },
+            { texto: `${180 - a}°: lo que le falta a A para 180°`, porque: 'Esa es la suma de los ángulos B y C completos. BI y CI los parten en mitades.' },
+            { texto: `${a / 2}°: la mitad del ángulo A`, porque: 'Las mitades que están en el triángulo BIC son las de B y de C, no la de A.' }],
           queda: { dibuja: [{ ang: ['B', 'I', 'C'], t: gr(i) }] } }],
-        cierre: { texto: 'En el cuadrilátero IBEC hay dos ángulos rectos, así que los de I y E suman 180°.', ec: [X, ` = 180° − ${i}° = ${x}°`] },
+        cierre: { texto: `En el triángulo BIC, el ángulo de I mide 180° − ${x}° = ${i}°. En el cuadrilátero IBEC hay dos ángulos rectos, así que los de I y E suman 180°.`, ec: [X, ` = 180° − ${i}° = ${x}°`] },
         comprobar: () => casi(G.angulo(p.B, p.E, p.C), x) && casi(G.angulo(p.P, p.B, p.E), G.angulo(p.E, p.B, p.C)) && casi(G.angulo(p.Q, p.C, p.E), G.angulo(p.E, p.C, p.B)) && casi(G.angulo(p.B, p.I, p.C), i) };
     } };
 
