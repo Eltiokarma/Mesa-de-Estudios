@@ -1,0 +1,503 @@
+fisica	vectores	flechas-espacio	fis-espacio-3d	3D	Flechas en el espacio
+fisica	vectores	suma-libre	flechas	2D	Dos flechas sin amarras
+fisica	vectores	componentes	flechas	2D	Componentes y unitario
+fisica	vectores	productos-libre	flechas	2D	Sombra y área a la vez
+fisica	movimiento-rectilineo	pista-y-grafica-3d	fis-rectilineo-3d	3D	La gráfica junto a la pista
+fisica	movimiento-rectilineo	pista-y-grafica-2d	fis-rectilineo-2d	2D	La pista y su gráfica
+fisica	movimiento-rectilineo	encuentro-libre	fis-combi	2D	Encuentro con todo libre
+fisica	mruv-y-caida-libre	fotos-3d	fis-mruv-3d	3D	Fotos de un movimiento
+fisica	mruv-y-caida-libre	pista-libre	pista	2D	Pista con acelerador
+fisica	mruv-y-caida-libre	ida-vuelta	ejes	2D	Ida y vuelta en v–t
+fisica	mruv-y-caida-libre	recta-vt	ejes	2D	La recta v–t
+fisica	movimiento-parabolico-y-circular	dos-sombras-3d	fis-espacio-3d	3D	La pelota y sus dos sombras
+fisica	movimiento-parabolico-y-circular	tiro-libre	ejes	2D	Tiro con cualquier ángulo
+fisica	movimiento-circular	gira-3d	fis-giro-3d	3D	Cinco cosas que giran
+fisica	movimiento-circular	rueda	fis-giro	2D	El arco de la rueda
+fisica	movimiento-circular	giro	fis-giro	2D	Rapidez fija, flecha que gira
+fisica	estatica	equilibrio-3d	fis-equilibrio-3d	3D	Cinco cosas en equilibrio
+fisica	estatica	palanca-libre	fis-estatica	2D	Palanca con los dos lados libres
+fisica	estatica	caja-con-masa	fis-estatica	2D	Caja de masa variable
+fisica	estatica	nudo-libre	fis-estatica	2D	El nudo y sus cuerdas
+fisica	dinamica	fuerzas-3d	fis-dinamica-3d	3D	Cinco cuerpos y sus fuerzas
+fisica	dinamica	bloque-libre	fis-estatica	2D	Fuerza, masa y rozamiento
+fisica	dinamica	ascensor-libre	fis-estatica	2D	Ascensor hasta la caída libre
+fisica	dinamica	loma	fis-estatica	2D	El auto en la loma
+fisica	gravitacion	cinco-orbitas	fis-orbita-3d	3D	Cinco órbitas de verdad
+fisica	gravitacion	orbita-plano-3d	fis-espacio-3d	3D	Una órbita circular en distintos planos
+fisica	trabajo-y-energia	cuerda-libre	fis-estatica	2D	La maleta y su asa
+fisica	trabajo-y-energia	rampa	fis-estatica	2D	La rampa con y sin rozamiento
+fisica	trabajo-y-energia	empujon	fis-estatica	2D	El empujón y las barras
+fisica	impulso-y-choques	impulso-paleta	fis-estatica	2D	Paleta y pelota
+fisica	impulso-y-choques	choques-acoplados	fis-estatica	2D	Carritos con acople
+fisica	impulso-y-choques	centro-posiciones	fis-estatica	2D	Carritos sobre la pista
+fisica	oscilaciones	resorte-vivo	fis-mas	2D	El resorte que oscila
+fisica	oscilaciones	pendulo-libre	ejes	2D	Péndulo en tres lugares
+fisica	ondas-mecanicas	cinco-ondas	fis-ondas-3d	3D	Cinco ondas
+fisica	ondas-mecanicas	guitarra	ejes	2D	Tensión, cuerda y frecuencia
+fisica	ondas-mecanicas	cuerda-fija	ejes	2D	Cuerda fija de largo libre
+fisica	ondas-mecanicas	parlantes	ejes	2D	Más parlantes, más decibeles
+fisica	fluidos	buzo-libre	fis-fluidos	2D	El buzo en dos lugares
+fisica	fluidos	bloque-libre	fis-fluidos	2D	Un bloque de densidad libre
+fisica	temperatura-y-calor	calor-en-marcha	fis-calor-3d	3D	El calor en marcha
+fisica	temperatura-y-calor	riel-libre	fis-calor	2D	Rieles de tres metales
+fisica	temperatura-y-calor	mezcla-libre	fis-calor	2D	Mezclas en el termo
+fisica	termodinamica	energia-3d	fis-termo-3d	3D	La misma energía, cinco destinos
+fisica	termodinamica	gas-libre	fis-termo	2D	Un gas para probar
+fisica	termodinamica	ciclo-libre	fis-termo	2D	Ciclos a tu medida
+fisica	electrostatica	cargas-espacio	fis-cargas-3d	3D	Cargas en el espacio
+fisica	electrostatica	coulomb-libre	fis-electro	2D	Dos cargas cualesquiera
+fisica	electrostatica	placas-libre	fis-electro	2D	Placas a tu medida
+fisica	corriente-y-circuitos	focos-libres	fis-electrico	2D	Focos en serie o en paralelo
+fisica	magnetismo	mano-derecha-3d	fis-espacio-3d	3D	La mano derecha en 3D
+fisica	magnetismo	dos-cables	fis-iman	2D	Dos cables a tu medida
+fisica	induccion-electromagnetica	espira-sombra-3d	fis-espacio-3d	3D	La espira y su sombra
+fisica	induccion-electromagnetica	barra-libre	fis-espira	2D	Rieles con todo suelto
+fisica	induccion-electromagnetica	espira-gira	flechas	2D	La espira que gira
+fisica	induccion-electromagnetica	flujo-tiempo	ejes	2D	Subidas de flujo
+fisica	ondas-electromagneticas	onda-lugares-3d	fis-ondas-em-3d	3D	La misma onda en cinco lugares
+fisica	ondas-electromagneticas	onda-3d	fis-espacio-3d	3D	E y B que avanzan
+fisica	ondas-electromagneticas	regla-continua	recta	2D	Recorre todo el espectro
+fisica	ondas-electromagneticas	onda-larga	fis-onda-em	2D	Ondas largas y cortas
+fisica	ondas-electromagneticas	cambio-medio	ejes	2D	Luz que cambia de medio
+fisica	optica-geometrica	frontera-libre	fis-interfaz	2D	Dos medios a elección
+fisica	optica-geometrica	banco-libre	fis-banco-optico	2D	Lentes y espejos
+fisica	optica-geometrica	fabricante	fis-banco-optico	2D	Curvatura, índice y foco
+fisica	fisica-moderna	foto-3d	fis-foto-3d	3D	Luz que arranca electrones
+fisica	fisica-moderna	dos-metales	ejes	2D	Dos metales, dos rectas
+fisica	fisica-moderna	lampara-libre	fis-fotones	2D	Lámpara, metal y brillo
+fisica	fisica-moderna	horno-estrella	ejes	2D	Del horno a la estrella
+quimica	materia-y-energia	separar-3d	quim-materia-3d	3D	Separar o transformar
+quimica	materia-y-energia	hielo-a-vapor	quim-cocina	2D	Del hielo al vapor
+quimica	materia-y-energia	gramo-carbon	quim-cocina	2D	Un gramo contra el gas
+quimica	estructura-atomica	atomo-dentro	quim-atomo-3d	3D	El átomo por dentro
+quimica	estructura-atomica	nube-orbital	quim-orbital-3d	3D	La nube del orbital
+quimica	estructura-atomica	arma-ion	quim-atomo	2D	Arma cualquier átomo o ion
+quimica	estructura-atomica	cajas-ion	quim-cajas	2D	Las cajas de un ion
+quimica	propiedades-periodicas	tres-propiedades	quim-tabla	2D	Un elemento, tres propiedades
+quimica	propiedades-periodicas	dos-elementos	quim-tabla	2D	Dos elementos lado a lado
+quimica	enlace-quimico	dos-atomos	quim-molecula	2D	Dos átomos, un enlace
+quimica	enlace-quimico	resonancia-libre	quim-molecula	2D	El par que se reparte
+quimica	geometria-molecular	molecula-gira	quim-molecula-3d	3D	La molécula que gira
+quimica	geometria-molecular	dos-dipolos	quim-molecula	2D	Dos dipolos que giran
+quimica	nomenclatura-inorganica	iones-3d	quim-iones-3d	3D	Los iones que calzan
+quimica	nomenclatura-inorganica	sal-a-mano	quim-fichas	2D	La sal armada a mano
+quimica	nomenclatura-inorganica	estados-raros	quim-fichas	2D	Peróxidos, hidruros y pares
+quimica	mol-y-composicion	moles-3d	quim-mol-3d	3D	El mostrador de los moles
+quimica	mol-y-composicion	isotopos	quim-composicion	2D	Dos isótopos en una barra
+quimica	mol-y-composicion	atomos-o-masa	quim-composicion	2D	Átomos contra masa
+quimica	reacciones-y-balance	balanza-3d	quim-balance-3d	3D	La balanza de los átomos
+quimica	reacciones-y-balance	metano-libre	quim-particulas	2D	El metano con todo
+quimica	reacciones-y-balance	semirreacciones	quim-reaccion	2D	Cinco semirreacciones
+quimica	estequiometria	limitante-libre	quim-particulas	2D	Dos ecuaciones, un limitante
+quimica	estequiometria	hierro-azufre	quim-estequio	2D	Balanza del hierro y azufre
+quimica	estequiometria	caliza	barra-porcentaje	2D	La caliza de verdad
+quimica	gases	cilindro-completo	quim-particulas	2D	El cilindro con todo
+quimica	gases	mezcla-embolo	quim-particulas	2D	Tres gases bajo el émbolo
+quimica	liquidos-y-solidos	cristal-real	quim-cristal-3d	3D	Cristales de verdad
+quimica	liquidos-y-solidos	celda-se-repite	quim-red-3d	3D	La celda que se repite
+quimica	liquidos-y-solidos	dos-liquidos	ejes	2D	Agua y etanol, misma presión
+quimica	liquidos-y-solidos	mapa-co2	ejes	2D	El mapa completo del CO₂
+quimica	soluciones	mezcla-dos	quim-particulas	2D	Mezcla dos soluciones
+quimica	soluciones	dos-sales	ejes	2D	Dos sales en la curva
+quimica	cinetica-quimica	curva-con-todo	ejes	2D	La curva con todo
+quimica	cinetica-quimica	perfil-catalizador	ejes	2D	El perfil con catalizador
+quimica	equilibrio-quimico	mezcla-libre	recta	2D	Arma la mezcla y compara
+quimica	acidos-y-bases	curva-de-titulacion	ejes	2D	La curva de titulación
+quimica	electroquimica	escala-completa	recta	2D	Cualquier metal, cualquier ion
+quimica	electroquimica	bano-libre	quim-electro	2D	Deposita otro metal
+quimica	electroquimica	mapa-libre	quim-electro	2D	El mapa del zinc, sin meta
+quimica	hidrocarburos	modelos-sobre-la-mesada	quim-hidrocarburos-3d	3D	Modelos sobre la mesada
+quimica	hidrocarburos	enlace-que-gira	quim-molecula-3d	3D	El enlace que gira
+quimica	hidrocarburos	espejo-no-encaja	quim-molecula-3d	3D	El espejo que no encaja
+quimica	hidrocarburos	cadena-que-crece	quim-molecula	2D	La cadena que crece
+quimica	hidrocarburos	a-contra-b	quim-molecula	2D	Dos estructuras lado a lado
+quimica	funciones-organicas	seis-olores-3d	quim-organica-3d	3D	Seis olores, seis grupos
+quimica	funciones-organicas	grupo-en-la-cadena	quim-molecula	2D	El grupo que recorre la cadena
+quimica	funciones-organicas	misma-formula	quim-molecula	2D	Todas las de una fórmula
+quimica	biomoleculas-y-productos-naturales	alimento-3d	quim-biomoleculas-3d	3D	Del alimento a su molécula
+quimica	biomoleculas-y-productos-naturales	polimero	quim-molecula	2D	Cadena o anillo de bloques
+quimica	biomoleculas-y-productos-naturales	grasa-mixta	quim-molecula	2D	Tres ácidos distintos
+quimica	biomoleculas-y-productos-naturales	dobles-y-color	ejes	2D	Dobles alternados y color
+quimica	recursos-naturales	plantas-3d	quim-recursos-3d	3D	Cuatro instalaciones por dentro
+quimica	recursos-naturales	dos-platos	recta	2D	Dos platos de la torre
+quimica	recursos-naturales	mena-barras	quim-composicion	2D	La mena en dos barras
+quimica	recursos-naturales	oxigeno-libre	quim-particulas	2D	Oxígeno a gusto
+quimica	ambiente-y-quimica-aplicada	maquetas-3d	quim-ambiente-3d	3D	Cinco maquetas del ambiente
+quimica	ambiente-y-quimica-aplicada	tres-filtros	barra-porcentaje	2D	Tres filtros sobre 100 kg
+quimica	ambiente-y-quimica-aplicada	cubo-partido	ejes	2D	Arista y cortes juntos
+algebra	logica-y-conjuntos	dos-formulas	alg-tabla	2D	Dos fórmulas, fila por fila
+algebra	logica-y-conjuntos	tres-conjuntos	alg-venn	2D	Tres conjuntos y una ficha
+algebra	logica-y-conjuntos	contraejemplo	recta	2D	Busca el contraejemplo
+algebra	numeros-reales	dos-intervalos	recta	2D	Dos intervalos, cuatro extremos
+algebra	numeros-reales	supremo-infimo	recta	2D	Supremo, ínfimo, máximo y mínimo
+algebra	numeros-reales	tabla-libre	alg-tabla	2D	La tabla de una operación
+algebra	exponentes-y-productos-notables	raiz-de-la-potencia	ejes	2D	Índice par contra índice impar
+algebra	exponentes-y-productos-notables	exponentes-con-signo	alg-tabla	2D	Exponentes con signo
+algebra	productos-notables	arma-desarma	alg-cubo-3d	3D	Arma y desarma
+algebra	productos-notables	cubo-se-abre	alg-cubo-3d	3D	El cubo que se abre
+algebra	productos-notables	rectangulo-x-p-q	alg-baldosas	2D	El rectángulo (x + p)(x + q)
+algebra	ecuaciones-lineales-y-cuadraticas	ecuacion-3d	alg-ecuacion-3d	3D	Cuatro ecuaciones que se tocan
+algebra	ecuaciones-lineales-y-cuadraticas	parabola-libre	ejes	2D	La parábola con a, b, c
+algebra	ecuaciones-lineales-y-cuadraticas	dos-lados	ejes	2D	Cada lado es una recta
+algebra	ecuaciones-lineales-y-cuadraticas	raices-libres	ejes	2D	Elige las dos raíces
+algebra	inecuaciones	tres-factores	recta	2D	Tres factores y un exponente
+algebra	inecuaciones	parabola-libre	ejes	2D	La parábola que abre
+algebra	inecuaciones	cociente	recta	2D	El hueco del denominador
+algebra	valor-absoluto-y-radicales	distancia-libre	recta	2D	Centro, distancia y relación
+algebra	valor-absoluto-y-radicales	v-y-recta	ejes	2D	La V contra cualquier recta
+algebra	valor-absoluto-y-radicales	raiz-nivel	ejes	2D	La raíz bajo un nivel
+algebra	polinomios	curva-cubica	ejes	2D	Arma tu polinomio y evalúalo
+algebra	polinomios	dos-curvas	ejes	2D	Dos curvas, tres casillas
+algebra	polinomios	producto-libre	alg-tabla	2D	La cuadrícula del producto
+algebra	division-de-polinomios	resto-libre	ejes	2D	El resto de tu polinomio
+algebra	division-de-polinomios	ruffini-libre	alg-reparto	2D	Tu propia tabla de Ruffini
+algebra	division-de-polinomios	notable-con-mas	alg-reparto	2D	Cociente notable con signo más
+algebra	factorizacion	bloque-3d	alg-factores-3d	3D	Piezas que arman un bloque
+algebra	factorizacion	aspa-con-coeficientes	alg-baldosas	2D	El aspa con coeficientes
+algebra	factorizacion	raices-que-se-arrastran	ejes	2D	Números que anulan a P
+algebra	factorizacion	mcd-mcm-libre	alg-tabla	2D	Seis exponentes para comparar
+algebra	ecuaciones-polinomiales	cubica-libre	ejes	2D	Cúbica con raíces y a libres
+algebra	ecuaciones-polinomiales	sube-baja	ejes	2D	Tres grados que suben y bajan
+algebra	funciones	recipiente-3d	alg-recipiente-3d	3D	El recipiente que dibuja su gráfica
+algebra	funciones	trasladar	ejes	2D	La gráfica que se traslada
+algebra	funciones	parabola	ejes	2D	Parábola: vértice y raíces
+algebra	funciones	polinomio	ejes	2D	Raíces y signo principal
+algebra	tipos-de-funciones-e-inversa	espejo	ejes	2D	El reflejo en y = x
+algebra	tipos-de-funciones-e-inversa	recta-horizontal	ejes	2D	Recta horizontal y dominio
+algebra	tipos-de-funciones-e-inversa	dos-tanques	ejes	2D	Dos tanques que se vacían
+algebra	exponenciales-y-logaritmos	pasos-3d	alg-exponencial-3d	3D	¿Cuántos pasos hicieron falta?
+algebra	exponenciales-y-logaritmos	base-libre	ejes	2D	La base que se arrastra
+algebra	exponenciales-y-logaritmos	carrera	ejes	2D	Carrera: potencia contra exponencial
+algebra	exponenciales-y-logaritmos	inecuacion	ejes	2D	Desigualdad con cualquier base
+algebra	numeros-complejos	lugares-3d	alg-complejos-3d	3D	Cuatro lugares del plano complejo
+algebra	matrices-y-determinantes	cajas-volumen	alg-volumen-3d	3D	Cuatro cajas y su determinante
+algebra	matrices-y-determinantes	caja-columnas	alg-columnas-3d	3D	La caja de las tres columnas
+algebra	matrices-y-determinantes	columnas-libres	ejes	2D	Columnas en cuatro cuadrantes
+algebra	matrices-y-determinantes	adjunta-inversa	alg-matriz	2D	Adjunta e inversa
+algebra	matrices-y-determinantes	rango-libre	alg-matriz	2D	Filas que aportan
+algebra	sistemas-de-ecuaciones	planos-lugares	alg-sistemas-3d	3D	Tres planos en cinco lugares
+algebra	sistemas-de-ecuaciones	tres-planos	alg-planos-3d	3D	Tres planos
+algebra	sistemas-de-ecuaciones	rectas-libres	ejes	2D	Dos rectas libres
+algebra	sistemas-de-ecuaciones	parabola-recta	ejes	2D	Parábola y recta
+algebra	programacion-lineal	cinco-negocios	alg-planes-3d	3D	Cinco negocios bajo un techo
+algebra	programacion-lineal	techo-z	alg-techo-3d	3D	El techo de Z
+algebra	programacion-lineal	nivel-libre	ejes	2D	Z que gira y se desliza
+algebra	programacion-lineal	region-movil	ejes	2D	Bordes que se arrastran
+algebra	programacion-lineal	semiplano-libre	ejes	2D	Un semiplano
+algebra	sucesiones-y-series	banda	ejes	2D	La banda alrededor del límite
+algebra	sucesiones-y-series	razon	ejes	2D	La razón que se arrastra
+algebra	sucesiones-y-series	aritmetica	ejes	2D	Progresión con dos puntos
+algebra	binomio-de-newton	piezas-elegidas	alg-cubo-3d	3D	Las piezas que se eligen
+algebra	binomio-de-newton	pascal-colores	alg-tabla	2D	El triángulo hasta la fila 8
+algebra	binomio-de-newton	termino-libre	alg-tabla	2D	Término general a medida
+algebra	binomio-de-newton	serie-alfa	ejes	2D	La suma con otro exponente
+aritmetica	conjuntos	tres-conjuntos	arit-venn	2D	Tres conjuntos
+aritmetica	conjuntos	conteo-universo	arit-venn	2D	Conteo con universo
+aritmetica	conjuntos	pares-orden	arit-tabla	2D	Pares en los dos órdenes
+aritmetica	magnitudes-proporcionales	parejas-3d	ari-proporcion-3d	3D	Cuatro parejas que cambian juntas
+aritmetica	mezclas-y-aleaciones	balanza-3d	arit-mezclas-3d	3D	La media en equilibrio
+aritmetica	estadistica	lugares-3d	arit-estadistica-3d	3D	Cinco datos, cinco lugares
+aritmetica	estadistica	cinco-datos	recta	2D	Cinco datos que se mueven
+aritmetica	estadistica	cuatro-barras	ejes	2D	Las cuatro barras y sus sectores
+aritmetica	estadistica	poblacion-muestra	recta	2D	Varianza de población y de muestra
+aritmetica	analisis-combinatorio	contar-sin-listar	ari-conteo-3d	3D	Contar sin listar
+aritmetica	analisis-combinatorio	menu-con-postre	ari-cubitos-3d	3D	El menú con postre
+aritmetica	analisis-combinatorio	casilleros-libres	arit-tabla	2D	Casilleros con y sin repetir
+aritmetica	analisis-combinatorio	grupos-ordenes	arit-tabla	2D	Órdenes contra grupos
+aritmetica	analisis-combinatorio	menu	arit-tabla	2D	El menú
+aritmetica	probabilidades	tres-dados	ari-cubitos-3d	3D	Tres dados en una caja
+aritmetica	probabilidades	dados-condicion	arit-tabla	2D	Dos dados y lo que sabes
+aritmetica	probabilidades	fabrica-libre	arit-tiras	2D	La fábrica sin topes
+aritmetica	probabilidades	ruleta	arit-tiras	2D	La ruleta y su promedio
+aritmetica	numeracion	lugares-3d	ari-numeracion-3d	3D	La misma cantidad, otra base
+aritmetica	numeracion	bloques-base	ari-cubitos-3d	3D	Bloques de base n
+aritmetica	numeracion	canje-amplio	arit-fichas	2D	Canje amplio
+aritmetica	numeracion	libros-largos	arit-tiras	2D	Libros largos
+aritmetica	cuatro-operaciones	juego-otras-bases	arit-puesto	2D	Sumar en cualquier base
+aritmetica	cuatro-operaciones	restos-grandes	recta	2D	Restos con números grandes
+aritmetica	cuatro-operaciones	dos-productos	arit-tiras	2D	Dos productos
+aritmetica	divisibilidad	filas-grandes	arit-fichas	2D	Filas grandes
+aritmetica	divisibilidad	juntar-sobrantes	arit-fichas	2D	Juntar sobrantes
+aritmetica	divisibilidad	ciclos-largos	arit-tabla	2D	Ciclos largos
+aritmetica	numeros-primos-y-divisores	caja-divisores	ari-cubitos-3d	3D	La caja de los divisores
+aritmetica	numeros-primos-y-divisores	filas-de-c	arit-fichas	2D	Filas de c fichas
+aritmetica	numeros-primos-y-divisores	otro-primo	arit-tabla	2D	Divisores con otro primo
+aritmetica	numeros-primos-y-divisores	criba-100	arit-boletos	2D	La criba hasta 100
+aritmetica	mcd-y-mcm	caja-que-se-llena	arit-mcdmcm-3d	3D	¿MCD o MCM? Cinco escenas
+aritmetica	mcd-y-mcm	ladrillos-cubo	ari-cubitos-3d	3D	Ladrillos que arman un cubo
+aritmetica	mcd-y-mcm	cintas-libres	arit-cintas	2D	Rollos de cualquier largo
+aritmetica	mcd-y-mcm	tres-combis	recta	2D	Tres combis en el paradero
+aritmetica	mcd-y-mcm	euclides	arit-cintas	2D	Euclides: medir con lo que sobra
+aritmetica	numeros-racionales	parte-de-parte-3d	ari-fracciones-3d	3D	Una parte de otra parte
+aritmetica	numeros-racionales	dos-tiras	arit-tiras	2D	Dos fracciones en tiras
+aritmetica	numeros-racionales	dos-puntos	recta	2D	Dos fracciones en la recta
+aritmetica	numeros-racionales	division-base	arit-tabla	2D	La división en cualquier base
+aritmetica	potenciacion-y-radicacion	obras-3d	ari-cuadrados-cubos-3d	3D	Cuatro construcciones con N piezas
+aritmetica	potenciacion-y-radicacion	cubo-de-cubitos	ari-cubitos-3d	3D	El cubo de cubitos
+aritmetica	potenciacion-y-radicacion	raiz-grande	arit-cuadrado	2D	Bandejas hasta 200 caramelos
+aritmetica	potenciacion-y-radicacion	cuatro-primos	arit-tabla	2D	Cuadrados y cubos con cuatro primos
+aritmetica	potenciacion-y-radicacion	encerrar	recta	2D	Encerrar cualquier raíz
+aritmetica	sucesiones-y-series	piramide-cuadrados	ari-cubitos-3d	3D	La pirámide de cuadrados
+aritmetica	sucesiones-y-series	escaleras-a-z	arit-fichas	2D	Escaleras que no empiezan en 1
+aritmetica	sucesiones-y-series	escalera-suma	arit-sucesion	2D	La gradería y su copia
+aritmetica	sucesiones-y-series	suma-sin-fin	arit-sucesion	2D	Suma sin fin, misma regla
+aritmetica	sucesiones-y-series	tiras-geometricas	arit-sucesion	2D	La cadena de avisos
+geometria	segmentos-y-angulos	secante-y-giro	geo-objeto	2D	Paralelas o casi paralelas
+geometria	segmentos-y-angulos	punto-libre	geo-figura	2D	B fuera de la recta
+geometria	segmentos-y-angulos	quiebre	geo-objeto	2D	El quiebre entre paralelas
+geometria	triangulos	triangulo-libre	geo-figura	2D	Triángulo libre
+geometria	triangulos	bisagra-libre	geo-figura	2D	Lámpara con brazos libres
+geometria	triangulos	bisectrices	geo-objeto	2D	Ángulo entre bisectrices
+geometria	congruencia	compas-lla	geo-figura	2D	La circunferencia de LLA
+geometria	congruencia	pozo	geo-objeto	2D	El pozo entre dos caseríos
+geometria	congruencia	base-libre	geo-figura	2D	Base media con base libre
+geometria	congruencia	c-libre	geo-figura	2D	La esquina que se abre
+geometria	congruencia	escuadras	geo-objeto	2D	Las escuadras que crecen
+geometria	poligonos-y-cuadrilateros	cuadrilatero-libre	geo-figura	2D	Los puntos medios de un cuadrilátero
+geometria	poligonos-y-cuadrilateros	paralelogramo-libre	geo-objeto	2D	Diagonales que dan el nombre
+geometria	poligonos-y-cuadrilateros	trapecio-libre	geo-figura	2D	Trapecio estirable
+geometria	circunferencia	circunferencia-3d	geo-circunferencia-3d	3D	La circunferencia en cinco lugares
+geometria	circunferencia	dos-libres	geo-objeto	2D	Dos luces con radios libres
+geometria	circunferencia	inscrito-libre	geo-objeto	2D	El fotógrafo en cualquier lugar
+geometria	circunferencia	cuadrilatero-libre	geo-objeto	2D	D dentro, sobre o fuera
+geometria	proporcionalidad-y-semejanza	semejanza-3d	geo-semejanza-3d	3D	Triángulos semejantes en el espacio
+geometria	proporcionalidad-y-semejanza	corte-libre	geo-figura	2D	Corte paralelo o inclinado
+geometria	proporcionalidad-y-semejanza	bisectriz-libre	geo-figura	2D	Bisectriz con ángulo libre
+geometria	proporcionalidad-y-semejanza	estirar	geo-figura	2D	Ampliar o estirar
+geometria	puntos-notables	lugares-3d	geo-puntosnotables-3d	3D	Cuatro lugares por encontrar
+geometria	puntos-notables	cuatro-centros	geo-figura	2D	Los cuatro centros juntos
+geometria	puntos-notables	euler-libre	geo-figura	2D	Euler con nueve puntos
+geometria	puntos-notables	seis-areas	geo-figura	2D	Seis triangulitos del baricentro
+geometria	relaciones-metricas	metricas-3d	geo-metricas-3d	3D	Cinco lugares y sus medidas
+geometria	relaciones-metricas	potencia-libre	geo-figura	2D	Punto P donde quieras
+geometria	relaciones-metricas	euclides-libre	geo-figura	2D	Proyección con signo
+geometria	relaciones-metricas	ptolomeo-libre	geo-figura	2D	D fuera de la circunferencia
+geometria	poligonos-regulares	poligonos-3d	geo-poligonos-3d	3D	Cuatro objetos y su centro
+geometria	poligonos-regulares	poligono-libre	geo-objeto	2D	Polígono que se vuelve círculo
+geometria	poligonos-regulares	inscritos-con-radio	geo-objeto	2D	Inscritos con radio libre
+geometria	poligonos-regulares	corte-libre	geo-objeto	2D	Los dos cortes áureos
+geometria	simetria	objetos-3d	geo-objetos-simetria-3d	3D	Objetos que calzan consigo mismos
+geometria	simetria	planos-3d	geo-simetria-3d	3D	Planos que parten el sólido
+geometria	simetria	espejo-que-gira	geo-figura	2D	Espejo que gira
+geometria	simetria	dos-espejos	geo-figura	2D	Dos espejos
+geometria	simetria	reflejo-plano	geo-figura	2D	Reflejo en un plano
+geometria	areas-poligonales	superficies-3d	geo-areas-3d	3D	Superficies que se cortan
+geometria	areas-poligonales	triangulo-libre	geo-objeto	2D	Base y altura libres
+geometria	areas-poligonales	puntos-medios-libres	geo-objeto	2D	Puntos medios en cualquier cuadrilátero
+geometria	areas-poligonales	punto-p-libre	geo-objeto	2D	P dentro y fuera
+geometria	longitud-y-areas-circulares	redondos-3d	geo-redondos-3d	3D	Cinco cosas redondas
+geometria	longitud-y-areas-circulares	sector-libre	geo-objeto	2D	Ángulo y radio libres
+geometria	longitud-y-areas-circulares	corona-y-trapecio	geo-objeto	2D	Corona y trapecio libres
+geometria	longitud-y-areas-circulares	lunulas-libres	geo-objeto	2D	Lúnulas con catetos libres
+geometria	geometria-del-espacio	varilla-diedro-3d	geo-espacio-3d	3D	La varilla y el diedro
+geometria	geometria-del-espacio	sombra-libre	geo-figura	2D	Sombra de cualquier segmento
+geometria	geometria-del-espacio	tres-perpendiculares-libre	geo-figura	2D	Tres perpendiculares sin límites
+geometria	geometria-del-espacio	diedro-abierto	geo-figura	2D	Diedro hasta obtuso
+geometria	poliedros	desarrollo-3d	geo-poliedro-3d	3D	El desarrollo que se pliega
+geometria	poliedros	familias	geo-figura	2D	Tres familias, hasta 12 lados
+geometria	poliedros	vertice	geo-figura	2D	Polígonos en un vértice
+geometria	poliedros	cinco-regulares	geo-figura	2D	Los cinco regulares
+geometria	prisma-y-piramide	prisma-corte	geo-corte-3d	3D	El prisma que se corta
+geometria	prisma-y-piramide	tres-piramides-3d	geo-piramides-3d	3D	Tres pirámides llenan la caja
+geometria	prisma-y-piramide	piramide-en-prisma	geo-figura	2D	Pirámide dentro del prisma
+geometria	prisma-y-piramide	tronco-libre	geo-figura	2D	Tronco entre pirámide y prisma
+geometria	prisma-y-piramide	escala	geo-figura	2D	Escala al cubo
+geometria	solidos-de-revolucion	region-gira-3d	geo-revolucion-3d	3D	La región que gira
+geometria	solidos-de-revolucion	cono-libre	geo-figura	2D	Cono con radio y altura
+geometria	solidos-de-revolucion	pappus-libre	geo-figura	2D	Pappus con cualquier región
+geometria	solidos-de-revolucion	zona-libre	geo-figura	2D	Franja de espesor libre
+geometria	geometria-analitica	lugares-3d	geo-analitica-3d	3D	Lugares en el plano cartesiano
+geometria	geometria-analitica	reparto-libre	geo-figura	2D	Segmento con reparto libre
+geometria	geometria-analitica	recta-y-punto	geo-figura	2D	Recta y punto libres
+geometria	geometria-analitica	elipse-libre	geo-figura	2D	Elipse con semiejes libres
+geometria	razonamiento-con-figuras	cubo-abierto-3d	geo-cubitos-3d	3D	El cubo pintado que se abre
+geometria	razonamiento-con-figuras	baldosas-libres	geo-razona	2D	Baldosas libres
+geometria	razonamiento-con-figuras	abanico-libre	geo-razona	2D	Abanico libre
+geometria	razonamiento-con-figuras	ventana-libre	geo-razona	2D	Ventana libre
+trigonometria	angulo-trigonometrico	giro-3d	trig-giro-3d	3D	El giro que sube en espiral
+trigonometria	angulo-trigonometrico	dos-giros	trig-giro	2D	Dos giros seguidos del timón
+trigonometria	angulo-trigonometrico	tres-escalas	trig-giro	2D	Un giro en tres sistemas
+trigonometria	angulo-trigonometrico	arco-sale	trig-medida	2D	Contar radios sobre la llanta
+trigonometria	longitud-de-arco-y-sector	arco-columpio	trig-arco	2D	El columpio, libre
+trigonometria	longitud-de-arco-y-sector	sector-completo	trig-arco	2D	El abanico, libre
+trigonometria	longitud-de-arco-y-sector	limpia-libre	trig-arco	2D	El limpiaparabrisas, libre
+trigonometria	longitud-de-arco-y-sector	rodea	trig-plano	2D	Rodar alrededor de otra
+trigonometria	longitud-de-arco-y-sector	faja-libre	trig-arco	2D	Cadena o engranaje, libre
+trigonometria	razones-trigonometricas-agudas	triangulo-escondido-3d	trig-razones-3d	3D	El triángulo escondido
+trigonometria	razones-trigonometricas-agudas	tres-razones	triangulo	2D	Tres razones de un vistazo
+trigonometria	razones-trigonometricas-agudas	semejantes	triangulo	2D	Uno dentro de otro
+trigonometria	razones-trigonometricas-agudas	complemento-libre	triangulo	2D	Cofunción y recíproca, juntas
+trigonometria	triangulos-rectangulos	torre-campo	trig-mirada-3d	3D	Cinco miradas, un triángulo
+trigonometria	triangulos-rectangulos	cometa-libre	trig-vista	2D	La cometa, libre
+trigonometria	triangulos-rectangulos	instrumento	triangulo	2D	El ojo, sobre el suelo
+trigonometria	triangulos-rectangulos	faro	triangulo	2D	Depresión desde el faro
+trigonometria	triangulos-rectangulos	letrero-cerca	triangulo	2D	El letrero, de cerca
+trigonometria	recta-en-el-plano	pendiente-3d	trig-pendiente-3d	3D	La pendiente en cinco lugares
+trigonometria	recta-en-el-plano	dos-puntos	trig-plano	2D	Dos puntos en cualquier cuadrante
+trigonometria	recta-en-el-plano	recta-y-punto	trig-plano	2D	El camino más corto
+trigonometria	recta-en-el-plano	triangulo-libre	trig-plano	2D	Tres vértices y el signo
+trigonometria	angulos-en-posicion-normal	posicion-3d	trig-posicion-3d	3D	Del faro al robot
+trigonometria	angulos-en-posicion-normal	seis-razones	trig-pos	2D	Las seis razones de P
+trigonometria	angulos-en-posicion-normal	mismo-lado	trig-pos	2D	Más lejos o al revés
+trigonometria	angulos-en-posicion-normal	giro-y-opuesto	trig-pos	2D	Un giro y su opuesto
+trigonometria	reduccion-al-primer-cuadrante	cualquier-giro	trig-pos	2D	Cualquier giro, paso a paso
+trigonometria	reduccion-al-primer-cuadrante	siete-relaciones	trig-pos	2D	Espejos y cuartos de vuelta
+trigonometria	circunferencia-trigonometrica	seis-lineas	trig-plano	2D	Las seis líneas de P
+trigonometria	circunferencia-trigonometrica	dos-arcos	trig-plano	2D	Dos arcos, una línea
+trigonometria	circunferencia-trigonometrica	numero-sin-tope	trig-ct	2D	El número real, sin tope
+trigonometria	identidades-fundamentales	tres-triangulos	trig-ct	2D	Tres triángulos, una lámpara
+trigonometria	identidades-fundamentales	dos-miembros	trig-pos	2D	Dos miembros, muchos giros
+trigonometria	arcos-compuestos	suma-diferencia	trig-pos	2D	Suma o resta en la rueda
+trigonometria	arcos-compuestos	tangente-fina	trig-ct	2D	La mancha, de 5° en 5°
+trigonometria	arcos-compuestos	ondas-libres	trig-pos	2D	El ropero, hasta quedar parado
+trigonometria	arcos-multiples	doble-y-mitad	trig-pos	2D	El doble y la mitad
+trigonometria	arcos-multiples	dos-lados	trig-pos	2D	Dos lados, muchos giros
+trigonometria	transformaciones-trigonometricas	rombo-entero	trig-pos	2D	Dos canastillas en toda la vuelta
+trigonometria	transformaciones-trigonometricas	cadena-larga	trig-pos	2D	Hasta doce canastillas
+trigonometria	transformaciones-trigonometricas	muchos-dobles	trig-pos	2D	Hasta cinco focos
+trigonometria	funciones-trigonometricas	ondas-3d	trig-ondas-3d	3D	Cuatro lugares, una misma onda
+trigonometria	funciones-trigonometricas	helice-sombra	trig-helice-3d	3D	La hélice y su sombra
+trigonometria	funciones-trigonometricas	onda-completa	trig-onda	2D	La onda con tres perillas
+trigonometria	funciones-trigonometricas	cuatro-funciones	trig-onda	2D	Tangente, cotangente, secante, cosecante
+trigonometria	funciones-trigonometricas	suma-de-ondas	trig-onda	2D	Dos ondas que se suman
+trigonometria	funciones-trigonometricas-inversas	cuatro-ramas	trig-pos	2D	Cuatro inversas, u libre
+trigonometria	funciones-trigonometricas-inversas	cancela-o-no	trig-pos	2D	¿Vuelve el mismo giro?
+trigonometria	funciones-trigonometricas-inversas	tres-reflejos	trig-ct	2D	Tres gráficas reflejadas
+trigonometria	ecuaciones-trigonometricas	tres-funciones	trig-pos	2D	Seno, coseno y tangente
+trigonometria	ecuaciones-trigonometricas	franja-libre	trig-fn	2D	El tramo y la recta
+trigonometria	ecuaciones-trigonometricas	factor-fuera	trig-pos	2D	Un factor que no aporta
+trigonometria	triangulos-oblicuangulos	torre-rumbos	trig-campo-3d	3D	Dos rumbos y la torre
+trigonometria	triangulos-oblicuangulos	cosenos-libre	triangulo	2D	Dos lados y su ángulo
+trigonometria	triangulos-oblicuangulos	compas-libre	trig-plano	2D	El compás con A libre
+trigonometria	triangulos-oblicuangulos	viaje-libre	trig-plano	2D	Un viaje con dos rumbos
+trigonometria	areas-y-lineas-notables	lados-y-angulo	trig-plano	2D	Dos lados y su ángulo
+trigonometria	areas-y-lineas-notables	heron-sin-cierre	trig-plano	2D	Tres lados: ¿cierran?
+trigonometria	areas-y-lineas-notables	bisectriz-o-mediana	trig-plano	2D	Bisectriz contra mediana
+trigonometria	conicas	cono-corte	trig-cono-3d	3D	El cono que se corta
+trigonometria	conicas	foco-y-directriz	trig-plano	2D	Foco y directriz libres
+trigonometria	conicas	cuerda-libre	trig-plano	2D	Cuerda y focos libres
+trigonometria	conicas	recta-y-parabola	trig-plano	2D	Recta contra parábola
+trigonometria	coordenadas-polares-y-complejos	polares-3d	trig-polares-3d	3D	Un largo y un giro
+trigonometria	coordenadas-polares-y-complejos	radio-negativo	trig-plano	2D	Radio con signo
+trigonometria	coordenadas-polares-y-complejos	cuatro-cuadrantes	trig-plano	2D	Argumento en cuatro cuadrantes
+trigonometria	coordenadas-polares-y-complejos	producto-cociente	trig-plano	2D	Dos flechas: multiplicar o dividir
+razonamiento-matematico	razonamiento-deductivo	pistas-a-eleccion	rm-objeto	2D	Pistas a elección
+razonamiento-matematico	razonamiento-deductivo	marca-tu-cuadro	rm-objeto	2D	Marca tú el cuadro
+razonamiento-matematico	razonamiento-deductivo	venn-libre	rm-aros	2D	El aro donde quieras
+razonamiento-matematico	razonamiento-deductivo	cualquier-pariente	rm-familia	2D	Dos personas cualesquiera
+razonamiento-matematico	trazos-y-perimetros	lineas-sueltas	rm-plano	2D	Dos líneas sueltas
+razonamiento-matematico	trazos-y-perimetros	escalera-con-entrante	rm-plano	2D	Escalera con entrante
+razonamiento-matematico	trazos-y-perimetros	arcos-arriba-y-abajo	rm-plano	2D	Arcos arriba y abajo
+razonamiento-matematico	ordenamiento-de-informacion	lugares-3d	rm-orden-3d	3D	Cuatro lugares, cuatro personas
+razonamiento-matematico	ordenamiento-de-informacion	sentar-fichas	rm-orden	2D	Sentar con el dedo
+razonamiento-matematico	ordenamiento-de-informacion	mesa-redonda	rm-orden	2D	Mesa redonda libre
+razonamiento-matematico	ordenamiento-de-informacion	mesa-cuadrada-libre	rm-orden	2D	Mesa cuadrada libre
+razonamiento-matematico	ordenamiento-de-informacion	pistas-a-elegir	rm-tablero	2D	Pistas a elegir
+razonamiento-matematico	verdades-y-mentiras	tres-que-hablan	rm-veraz	2D	Tres que hablan
+razonamiento-matematico	verdades-y-mentiras	quien-fue	rm-veraz	2D	¿Quién rompió el vidrio?
+razonamiento-matematico	verdades-y-mentiras	seis-alumnos	rm-veraz	2D	Cada frase y su contraria
+razonamiento-matematico	traslados-y-puntos-cardinales	ruta-en-la-maqueta	rm-rutas-3d	3D	La ruta en la maqueta
+razonamiento-matematico	traslados-y-puntos-cardinales	paseo-de-cuatro-tramos	rm-plano	2D	Paseo de cuatro tramos
+razonamiento-matematico	traslados-y-puntos-cardinales	mudanza-paso-a-paso	rm-plano	2D	La mudanza paso a paso
+razonamiento-matematico	traslados-y-puntos-cardinales	pasar-dos-numeros	rm-fichas	2D	Pasar dos números
+razonamiento-matematico	arreglos-numericos	reparto-libre	rm-casillas	2D	Reparte números seguidos
+razonamiento-matematico	arreglos-numericos	triangulo-libre	rm-casillas	2D	Esquinas a elección
+razonamiento-matematico	arreglos-numericos	magico-libre	rm-casillas	2D	Cuadrado mágico con otros números
+razonamiento-matematico	razonamiento-inductivo	cubo-que-crece	rm-patrones-3d	3D	Cinco patrones que crecen
+razonamiento-matematico	razonamiento-inductivo	palitos-libres	rm-patrones	2D	Cuatro formas de crecer
+razonamiento-matematico	razonamiento-inductivo	seis-puntos	rm-patrones	2D	La torta hasta 7 velitas
+razonamiento-matematico	razonamiento-inductivo	latas-libres	rm-patrones	2D	Tres pirámides de latas
+razonamiento-matematico	razonamiento-inductivo	pulsera-libre	rm-patrones	2D	Pulseras de otros ciclos
+razonamiento-matematico	juegos-recreativos	dados-y-cerillas-3d	rm-recreativos-3d	3D	Dados y cerillas en el espacio
+razonamiento-matematico	certezas	sacar-a-ciegas	rm-certeza-3d	3D	Sacar a ciegas
+razonamiento-matematico	certezas	urna-libre	rm-certeza	2D	Arma tu tómbola
+razonamiento-matematico	certezas	palomar-libre	rm-certeza	2D	Casilleros a elección
+razonamiento-matematico	certezas	llaves-libre	rm-certeza	2D	Más llaves
+razonamiento-matematico	ruedas-poleas-engranajes	tren-de-engranajes	rm-plano	2D	Tren de tres engranajes
+razonamiento-matematico	ruedas-poleas-engranajes	faja-libre	rm-plano	2D	Faja a tu gusto
+razonamiento-matematico	maximos-y-minimos	despliegue-3d	rm-despliegue-3d	3D	El camino que se despliega
+razonamiento-matematico	transformaciones-de-figuras	dos-movimientos	rm-plano	2D	Dos movimientos seguidos
+razonamiento-matematico	transformaciones-de-figuras	moneda-y-disco	rm-plano	2D	La moneda y el disco
+razonamiento-matematico	transformaciones-de-figuras	punto-fijo-movil	rm-plano	2D	El punto fijo se corre
+razonamiento-matematico	rutas-y-visualizacion-espacial	pila-que-gira	rm-cubitos-3d	3D	La pila que gira
+razonamiento-matematico	rutas-y-visualizacion-espacial	caja-que-gira	rm-cubitos-3d	3D	La caja que gira
+razonamiento-matematico	rutas-y-visualizacion-espacial	dos-cierres	rm-tablero	2D	Dos cruces cerrados
+razonamiento-matematico	rutas-y-visualizacion-espacial	caja-que-crece	rm-plano	2D	La caja que se estira
+razonamiento-matematico	rutas-y-visualizacion-espacial	arma-la-pila	rm-tablero	2D	Arma la pila
+razonamiento-verbal	definiciones	paradero	rv-definicion	2D	La ficha del paradero
+razonamiento-verbal	definiciones	lamina	rv-definicion	2D	La lámina de las aves
+razonamiento-verbal	definiciones	dos-rasgos	rv-texto	2D	Dos rasgos a la vez
+razonamiento-verbal	definiciones	hoja	rv-soporte	2D	La hoja de las cinco palabras
+razonamiento-verbal	definiciones	folleto	rv-soporte	2D	El folleto del soroche
+razonamiento-verbal	analogias	taller	rv-texto	2D	El taller de la oración puente
+razonamiento-verbal	analogias	cuaderno-mateo	rv-soporte	2D	El cuaderno de Mateo
+razonamiento-verbal	analogias	fichas-feria	rv-soporte	2D	Las fichas de la feria
+razonamiento-verbal	analogias	palabras-rosa	rv-soporte	2D	Las palabras de Rosa
+razonamiento-verbal	analogias	ficha-puente	rv-definicion	2D	La ficha de la oración puente
+razonamiento-verbal	sentido-contextual	mural-claro	rv-soporte	2D	Las tres notas del mural
+razonamiento-verbal	sentido-contextual	dos-mensajes	rv-soporte	2D	Los dos mensajes de la familia
+razonamiento-verbal	sentido-contextual	acta-junta	rv-soporte	2D	El acta de la junta
+razonamiento-verbal	sentido-contextual	periodico-helada	rv-soporte	2D	El periódico mural de la helada
+razonamiento-verbal	sentido-contextual	pistas	rv-soporte	2D	El aviso de la posta
+razonamiento-verbal	conectores	relacion	rv-soporte	2D	Las notas del mural
+razonamiento-verbal	conectores	comunicado	rv-soporte	2D	El comunicado del puente
+razonamiento-verbal	conectores	tablero	rv-soporte	2D	El folleto de la quinua
+razonamiento-verbal	conectores	locuciones	rv-soporte	2D	La feria con lluvia
+razonamiento-verbal	conectores	simulacro	rv-soporte	2D	La hoja con dos espacios
+razonamiento-verbal	eliminacion-de-oraciones	impertinencia	rv-soporte	2D	El folleto de la totora
+razonamiento-verbal	eliminacion-de-oraciones	redundancia	rv-soporte	2D	El afiche de la cocina
+razonamiento-verbal	eliminacion-de-oraciones	contradice	rv-soporte	2D	El aviso de la biblioteca
+razonamiento-verbal	eliminacion-de-oraciones	tapar-y-releer	rv-soporte	2D	El aviso de préstamos
+razonamiento-verbal	eliminacion-de-oraciones	sin-criterio	rv-soporte	2D	La hoja del simulacro
+razonamiento-verbal	plan-de-redaccion	abre-y-retoma	rv-soporte	2D	El folleto de la queñua
+razonamiento-verbal	plan-de-redaccion	tiempo-y-causa	rv-soporte	2D	La receta del chuño
+razonamiento-verbal	plan-de-redaccion	presentar-comparar	rv-soporte	2D	El cartel de las flautas
+razonamiento-verbal	plan-de-redaccion	cierre	rv-soporte	2D	El folleto del tarwi
+razonamiento-verbal	plan-de-redaccion	descartar	rv-soporte	2D	La hoja del simulacro
+razonamiento-verbal	cohesion-y-coherencia	horario	rv-soporte	2D	El horario de la biblioteca
+razonamiento-verbal	cohesion-y-coherencia	referente	rv-soporte	2D	El mensaje de la mamá
+razonamiento-verbal	cohesion-y-coherencia	recursos	rv-soporte	2D	El folleto de la vicuña
+razonamiento-verbal	cohesion-y-coherencia	hilo	rv-soporte	2D	El hilo de los caminos
+razonamiento-verbal	cohesion-y-coherencia	incluir	rv-soporte	2D	El borrador de Elena
+razonamiento-verbal	tipologia-textual	aviso	rv-soporte	2D	El aviso del agua
+razonamiento-verbal	tipologia-textual	proposito	rv-soporte	2D	Las cuatro versiones
+razonamiento-verbal	tipologia-textual	chuno	rv-soporte	2D	Los textos del chuño
+razonamiento-verbal	tipologia-textual	mezcla	rv-soporte	2D	El folleto del riego
+razonamiento-verbal	tipologia-textual	feria	rv-soporte	2D	La nota de la feria
+razonamiento-verbal	tema-e-idea-principal	propuestas	rv-soporte	2D	Propuestas en tres textos
+razonamiento-verbal	tema-e-idea-principal	jerarquia	rv-soporte	2D	Principal y secundarias
+razonamiento-verbal	tema-e-idea-principal	mapa-conceptual	rv-texto	2D	El enlace del mapa conceptual
+razonamiento-verbal	resumen-y-sintesis	quitar	rv-soporte	2D	El aviso de la biblioteca
+razonamiento-verbal	resumen-y-sintesis	arma-resumen	rv-soporte	2D	La nota del taller
+razonamiento-verbal	resumen-y-sintesis	parafrasis	rv-soporte	2D	El mensaje de la tutora
+razonamiento-verbal	resumen-y-sintesis	relacion	rv-soporte	2D	La quinua de Cabana
+razonamiento-verbal	resumen-y-sintesis	sintesis	rv-soporte	2D	La carta y su respuesta
+razonamiento-verbal	textos-discontinuos	mapa-3d	rv-mapa-3d	3D	Del mapa al terreno
+razonamiento-verbal	textos-discontinuos	tabla	rv-soporte	2D	La tabla de talleres
+razonamiento-verbal	textos-discontinuos	eje-libre	rv-barras	2D	El eje libre
+razonamiento-verbal	textos-discontinuos	texto-y-grafico	rv-soporte	2D	El boletín de la biblioteca
+razonamiento-verbal	textos-discontinuos	conclusion	rv-soporte	2D	La encuesta de 5.º A
+razonamiento-verbal	inferencias	cuatro-estados	rv-soporte	2D	El aviso del corte de agua
+razonamiento-verbal	inferencias	tapa-premisa	rv-soporte	2D	El aviso del taller
+razonamiento-verbal	inferencias	implicito	rv-soporte	2D	El mensaje sobre Kevin
+razonamiento-verbal	inferencias	intencion	rv-soporte	2D	El aviso del parque
+razonamiento-verbal	compatibilidad	casillas	rv-soporte	2D	La sala de cómputo
+razonamiento-verbal	compatibilidad	eslabones	rv-soporte	2D	El informe de la feria
+razonamiento-verbal	compatibilidad	cuantificadores	rv-soporte	2D	El folleto de talleres
+razonamiento-verbal	compatibilidad	idea-principal	rv-soporte	2D	La nota del biohuerto
+razonamiento-verbal	extrapolacion	caso-nuevo	rv-soporte	2D	Totora en otro lugar
+razonamiento-verbal	extrapolacion	condicional	rv-soporte	2D	«Si» y «solo si»
+razonamiento-verbal	extrapolacion	varios-cambios	rv-soporte	2D	La escuela de Huancho
+razonamiento-verbal	extrapolacion	criterio-del-autor	rv-soporte	2D	Celulares en clase
+razonamiento-verbal	textos-argumentativos-y-dialecticos	debate-armado	rv-texto	2D	Arma el debate
+razonamiento-verbal	textos-argumentativos-y-dialecticos	tesis-razones	rv-texto	2D	El texto del celular
+razonamiento-verbal	textos-argumentativos-y-dialecticos	cuestion	rv-texto	2D	El debate del tráfico
+razonamiento-verbal	texto-y-contexto	calendario	rv-texto	2D	El calendario del mensaje
+razonamiento-verbal	texto-y-contexto	deicticos	rv-texto	2D	Aquí, mañana y nosotros
+razonamiento-verbal	texto-y-contexto	emisor-destinatario	rv-texto	2D	Quién habla y a quién
+razonamiento-verbal	textos-filosoficos-y-cientificos	cuanto-dice	rv-texto	2D	¿Cuánto puede decir el informe?
+razonamiento-verbal	textos-filosoficos-y-cientificos	informe	rv-texto	2D	El informe de los huertos
+razonamiento-verbal	textos-filosoficos-y-cientificos	amistad	rv-texto	2D	El texto de la amistad
+razonamiento-verbal	lectura-en-ingles	cuantificadores	rv-texto	2D	All, some, not all, no
+razonamiento-verbal	lectura-en-ingles	palabras	rv-texto	2D	Palabras que engañan
+razonamiento-verbal	lectura-en-ingles	stated	rv-texto	2D	Stated or not stated
