@@ -4117,7 +4117,9 @@
       "requiere": [
        "/nucleo/kit/piezas/arit-tabla.js",
        "/nucleo/kit/piezas/ejes.js",
-       "/nucleo/kit/piezas/recta.js"
+       "/nucleo/kit/piezas/recta.js",
+       "/nucleo/estadistica3d.js",
+       "/nucleo/kit/piezas/arit-estadistica-3d.js"
       ],
       "ideas": 6,
       "titulos": {
