@@ -2604,7 +2604,7 @@
     laboratorio: [
       {
         id: 'cubitos-3d', titulo: 'Cubitos en grupos de d', pieza: 'ari-divisibilidad-3d',
-        consigna: 'Con a, b y c cambias el número; en «Tres lados», ancho, alto y fondo. Elige d, gira y busca qué queda suelto.',
+        consigna: 'Con a, b y c cambias la cantidad de cubitos. Elige d, gira la figura y busca lo que queda suelto.',
         controles: [
           { id: 'caso', etiqueta: 'Escena', opciones: [{ valor: 'cubo', texto: 'Cubo de 1 000' }, { valor: 'capas', texto: 'Por capas' }, { valor: 'juana', texto: 'Doña Juana' }, { valor: 'bloque', texto: 'Tres lados' }], inicio: 'cubo' },
           { id: 'd', etiqueta: 'Grupos de d', color: 'c-i', opciones: [2, 3, 4, 8, 9, 11].map(x => ({ valor: x, texto: String(x) })), inicio: 9 },
