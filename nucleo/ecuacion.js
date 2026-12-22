@@ -70,7 +70,7 @@
       if (!String(p.t || '').length) throw new Error(`${donde}: variable sin texto`);
       return;
     }
-    if ('marca' in p) {
+    if ('marca' in p && p.partes) {
       if (!/^[a-z0-9]+$/.test(p.marca) || !p.partes) throw new Error(`${donde}: marca sin nombre o sin partes`);
       lista(p.partes).forEach(x => revisar(x, donde)); return;
     }
@@ -113,7 +113,7 @@
         return sups(h);
       }
       if (Array.isArray(p)) return html(p);
-      if ('marca' in p) return `<span class="ec-marca" data-m="${esc(p.marca)}">${html(p.partes)}</span>`;
+      if ('marca' in p && p.partes) return `<span class="ec-marca" data-m="${esc(p.marca)}">${html(p.partes)}</span>`;
       if ('v' in p) return `<span class="var ${esc(p.v)} ec-v${p.largo ? ' largo' : ''}${LETRA.test(p.t) ? ' ec-letra' : ''}">${sups(esc(p.t))}</span>`;
       if (p.frac) return `<span class="ec-frac"><span class="ec-num">${html(p.frac[0])}</span><span class="ec-den">${html(p.frac[1])}</span></span>`;
       if (p.sup) return `${html(p.sup[0])}<sup class="ec-sup">${html(p.sup[1])}</sup>`;
@@ -149,7 +149,7 @@
     return lista(partes).map(p => {
       if (typeof p === 'string' || typeof p === 'number') return menos(p);
       if (Array.isArray(p)) return texto(p);
-      if ('marca' in p) return texto(p.partes);
+      if ('marca' in p && p.partes) return texto(p.partes);
       if ('v' in p) return p.t;
       if (p.frac) return `(${texto(p.frac[0])}) / (${texto(p.frac[1])})`.replace(/\((\w+)\)/g, '$1');
       if (p.sup) { const e = texto(p.sup[1]); return `${texto(p.sup[0])}${e === '2' ? ' al cuadrado' : e === '3' ? ' al cubo' : ` elevado a ${e}`}`; }

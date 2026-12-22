@@ -93,7 +93,7 @@
 
   const binomio = { id: 'cuadrado-del-binomio', nombre: 'Seno más coseno, al cuadrado',
     senal: 'La suma o la resta de seno y coseno está elevada al cuadrado.',
-    regla: ['(sen x + cos x)² = 1 + 2 sen x · cos x'],
+    regla: ['(sen x + cos x)² = 1 + 2\u00a0sen x · cos x'],
     generar(rng) {
       const a = rng.elegir(ANG), mas = rng.moneda(), w = mas ? 1 : -1, n = rng.entero(1, 4), S = mas ? '+' : '−';
       const val = x => (s(x) + w * c(x)) ** 2 - n;

@@ -1462,6 +1462,7 @@ body[data-ruta="camino"] .ex-puntos{margin-top:16px}
 .cm-que{display:block;font-size:14px;color:var(--muted)}
 .cm-op-ec{font:600 18px/1.5 Georgia,"Times New Roman",serif}
 .ec-marca{border-radius:8px;padding:3px 2px;transition:background-color .15s}
+.ec-marca:has(>.ec-raiz){display:inline-block}
 .ec-marca.on{background:color-mix(in srgb,var(--c-h) 20%,transparent);box-shadow:0 0 0 2px var(--c-h)}
 .cm .alt:not(.mal).elegida{border-color:var(--c-h)}
 .cm .alt:not(.mal).elegida .letra{background:var(--c-h);border-color:var(--c-h);color:#fff}

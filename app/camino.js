@@ -134,7 +134,9 @@ async function vista(ctx, arg) {
   function fin() {
     registrar({ tipo: 'camino', curso: idCurso, unidad: slug ? arg : '', aciertos: limpios, total: items.length, ms: Date.now() - t0 });
     const estado = x => { const f = K.leer(est, x.unidad, x.fam.id); return !f || !f.mirada ? ['', 'Falta verla'] : K.dominada(f) ? ['ok', 'Ya la ves'] : ['va', 'En práctica']; };
-    const filas = lista.map(x => { const [k, t] = estado(x); return `<li class="${k}"><span>${esc(x.fam.nombre)}</span><b>${t}</b></li>`; }).join('');
+    // En la mezcla del curso solo salen las ideas de esta sesión: todas juntas serían casi cien.
+    const vistas = slug ? lista : lista.filter(x => items.some(i => i.unidad === x.unidad && i.fam.id === x.fam.id));
+    const filas = vistas.map(x => { const [k, t] = estado(x); return `<li class="${k}"><span>${esc(x.fam.nombre)}</span><b>${t}</b></li>`; }).join('');
     $app.innerHTML = `${cab}<div class="card ex-nota cm-nota" style="margin-top:16px"><div class="n">${limpios}<span> de ${items.length}</span></div><div class="l">caminos vistos sin fallar</div></div>
       ${falladas.size ? `<h2>Para mirar otra vez</h2>${[...falladas.values()].map(f => `<div class="card cm-otra-vez"><b>${esc(f.nombre)}</b>${senal(f)}</div>`).join('')}` : ''}
       <h2>Tus ideas</h2><ul class="card cm-lista">${filas}</ul>
