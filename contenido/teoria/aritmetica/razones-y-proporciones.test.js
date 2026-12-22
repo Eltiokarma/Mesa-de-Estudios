@@ -217,3 +217,25 @@ test('las Predice tienen la correcta que dice su cuenta', () => {
 test('cifras de cuatro dígitos sin espacio (1000, no «1 000»)', () => {
   for (const [donde, t] of TEXTOS) assert.ok(!/(^|[^\d])\d \d{3}(?!\d)/.test(t.replace(/\d{2,} \d{3} \d{3}/g, '')), `${donde}: «${t}»`);
 });
+
+// Mesa 3D (Mesa 8): la lectura no confunde razones distintas al redondear, y cada reto se cumple donde dicen las cuentas.
+test('mesa «Copias en otro tamaño»: la lectura separa las razones distintas y los retos piden lo que dicen', () => {
+  const m = def.laboratorio.find(x => x.id === 'escalas-3d'), rs = m.invitaciones;
+  const val = (caso, ancho, alto, fondo) => ({ caso, ancho, alto, fondo });
+  const cumplen = [[], [], [], [], [], []];
+  for (const caso of ['iglesia', 'librero', 'cajas', 'barra']) for (let a = 1; a <= 12; a++) for (let b = 1; b <= 12; b++) for (let c = 1; c <= 12; c++) {
+    const v = val(caso, a, b, c);
+    [0, 2, 3, 4].forEach(i => { if (rs[i].logrado(v)) cumplen[i].push([a, b, c].join()); });
+    const xs = m.lectura(v).filter(p => p && p.v === 'c-h').map(p => p.t);
+    const q = { iglesia: [a / 12, b / 18, c / 24], librero: [a / 8, b / 12, c / 4], cajas: [a / 3, b / 4, c], barra: [a / b, b / c] }[caso];
+    q.forEach((x, i) => q.forEach((y, j) => { if (j < i) assert.equal(xs[i] === xs[j], cerca(x, y), `${caso} ${a} ${b} ${c}: ${xs}`); }));
+  }
+  assert.deepEqual(cumplen[0], ['2,3,4', '4,6,8', '6,9,12']);   // 12 : 18 : 24 entre 6, 3 y 2
+  assert.deepEqual(cumplen[2], ['4,6,2']);                      // 8 : 12 : 4 entre 2
+  assert.deepEqual(cumplen[3], ['9,12,3']);                     // 3 : 4 : 1 por 3, y 3 × 3 × 3 = 27
+  assert.deepEqual(cumplen[4], ['8,4,2']);                      // 64 = 8 × 4 × 2; con fondo 1 haría falta un ancho de 16
+  const sin = val('librero', 6, 9, 3), otro = val('librero', 6, 9, 8);
+  assert.equal(rs[1].logrado(sin, [sin]), false); assert.equal(rs[1].logrado(sin, [otro]), false); assert.equal(rs[1].logrado(sin, [otro, sin]), true);
+  const chica = val('iglesia', 4, 6, 8), media = val('iglesia', 6, 9, 12);
+  assert.equal(rs[5].logrado(chica, [chica]), false); assert.equal(rs[5].logrado(chica, [media, chica]), true);
+});

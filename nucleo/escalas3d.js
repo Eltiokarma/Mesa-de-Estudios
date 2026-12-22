@@ -90,16 +90,16 @@
     const vCopia = vol(m), vBase = vol(b), veces = vCopia / vBase;
     const cuantas = m.map((v, i) => Math.floor(v / b[i])), enteras = vol(cuantas);
 
-    const HUECO = caso === 'iglesia' ? 7 : 5, ea = [-HUECO / 2 - m[0], 0, -m[2]], eb = [HUECO / 2, 0, -b[2]], U = { iglesia: ['cm', 'm'], librero: ['dm', 'dm'] }[caso] || ['cm', 'cm'];
+    const HUECO = caso === 'iglesia' ? 8 : 5, ea = [-HUECO / 2 - m[0], 0, -m[2]], eb = [HUECO / 2, 0, -b[2]], U = { iglesia: ['cm', 'm'], librero: ['dm', 'dm'] }[caso] || ['cm', 'cm'];
     const cotas = [[ea, m, 'c-o', U[0]], [eb, b, 'c-i', U[1]]].flatMap(([esq, tam, color, u]) => tam.map((v, eje) => ({ eje, color, esq, tam, texto: `${v} ${u}` })));
-    const nombre = (texto, e, t, color) => ({ en: [e[0] + t[0] / 2, t[1] + 1.4, -t[2] / 2], texto, color });
+    const nombre = (texto, e, t, color) => ({ en: [e[0] + t[0] / 2, t[1] + 1.2, -t[2] * 0.3], texto, color });
     let cuerpos = [], lineas = [], vista, centro, escala, nombres, alt;
     if (caso === 'iglesia') {
       cuerpos = [caja('tablero', 'madera', [-HUECO / 2 - 6, -0.25, -5.6], [14.6, 0.5, 16]), caja('plaza', 'plaza', [HUECO / 2 + 7.3, -0.25, -11.4], [19, 0.5, 29]),
         ...poner('maqueta', IGLESIA, ea, m), ...poner('real', IGLESIA, eb, b),
-        ...arbol('arbol1', 18.1, -6, 7), ...arbol('arbol2', 18.1, -17, 8),
-        { id: 'persona', tipo: 'cil', mat: 'ropa', en: [6.4, 0.7, 2.6], tam: [0.55, 1.4, 0.55] }, { id: 'cabeza', tipo: 'esf', mat: 'piel', en: [6.4, 1.6, 2.6], tam: [0.5, 0.5, 0.5] }];
-      vista = { giro: 34, inclinacion: 24 }; centro = [2, 6.4, -8]; escala = 0.165;
+        ...arbol('arbol1', 18.6, -6, 7), ...arbol('arbol2', 18.6, -17, 8),
+        { id: 'persona', tipo: 'cil', mat: 'ropa', en: [5.3, 0.7, 2.6], tam: [0.55, 1.4, 0.55] }, { id: 'cabeza', tipo: 'esf', mat: 'piel', en: [5.3, 1.6, 2.6], tam: [0.5, 0.5, 0.5] }];
+      vista = { giro: 23, inclinacion: 27 }; centro = [1.5, 6.4, -8]; escala = 0.165;
       nombres = ['Maqueta', 'Real'];
       alt = `Maqueta de ${m.join(' × ')} cm junto a la iglesia real de ${b.join(' × ')} m, dibujada 100 veces más pequeña.`;
     } else if (caso === 'librero') {
@@ -116,13 +116,13 @@
         caja('grande', 'carton', ea.map((v, i) => v + m[i] / 2), m, { opaco: 0.24 }),
         ...[3.2, 4.6, 6].flatMap((x, i) => [caja(`palito${i}`, 'palito', [x, 0.12, 4 + (i % 2) * 0.5], [0.22, 0.22, 3]), { id: `punta${i}`, tipo: 'esf', mat: 'cabeza', en: [x, 0.15, 2.4 + (i % 2) * 0.5], tam: [0.42, 0.42, 0.6] }])];
       lineas = [{ mat: 'lija', tramos: aristas(ea, m) }];
-      vista = { giro: 30, inclinacion: 18 }; centro = [-2.4, 4.6, -3]; escala = 0.28;
+      vista = { giro: 30, inclinacion: 18 }; centro = [-3, 4.8, -3]; escala = 0.26;
       nombres = [`Grande: ${vCopia} cm³`, `Chica: ${vBase} cm³`];
       alt = `Caja de fósforos de ${m.join(' × ')} cm con ${enteras} cajas chicas de ${b.join(' × ')} cm adentro.`;
     } else {
       cuerpos = [caja('mesada', 'madera', [0, -0.25, -4], [32, 0.5, 23]), caja('barra', 'arcilla', ea.map((v, i) => v + m[i] / 2), m), caja('cubo', 'arcilla', eb.map((v, i) => v + b[i] / 2), b)];
       lineas = [{ mat: 'linea', tramos: [...cuadricula(ea, m), ...cuadricula(eb, b)] }];
-      vista = { giro: 28, inclinacion: 24 }; centro = [0, 4.4, -3]; escala = 0.215;
+      vista = { giro: 28, inclinacion: 24 }; centro = [0, 4.4, -3]; escala = Math.max(...m) > 8 ? 0.19 : 0.27;   // con medidas chicas, la vista se acerca
       nombres = [`Barra: ${vCopia} cm³`, `Cubo: ${vBase} cm³`];
       alt = `Barra de ${m.join(' × ')} cm, de ${vCopia} cm³, y cubo de ${b[0]} cm de lado, de ${vBase} cm³.`;
     }

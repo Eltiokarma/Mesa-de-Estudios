@@ -25,7 +25,7 @@
  * Errores: AR6 (documentado: CSMS; Van Dooren, De Bock y Verschaffel 2010) y AR14 (parcial); RP-TOT (I, Martinez y
  * Dougherty 2018) y RP-ENTER (Fernández y Llinares 2012), parciales por transferencia; los demás RP-* y AT-*, hipótesis
  * (docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md, «Razones y proporciones (3 dic)»).
- * Sin laboratorio propio: cada idea aporta su juego.
+ * Laboratorio (Mesa 8, 22 dic 2026): una mesa 3D, «Copias en otro tamaño» (nucleo/escalas3d.js, pieza ari-escala-3d).
  *
  * Ficha de tarea (diseno-y-animacion), idea 1:
  *   Promesa: distinguir «cuánto le lleva» de «cuántas veces», en la misma unidad y en el orden del enunciado.
@@ -2283,12 +2283,69 @@
       ejemplos: ['Antes: 12 y 3. Después: 18 y 9.', 'La razón de antes es 4; la de después, 2.', 'No se compara 12 de antes con 9 de después.'] },
   ];
 
+  // ======================= Laboratorio (juego libre, sin preguntas) =======================
+  // Mesa 3D (Mesa 8, 22 dic 2026; docs/3d.md): una serie de razones iguales en ancho, alto y fondo. Todo sale de
+  // nucleo/escalas3d.js (pieza ari-escala-3d): la figura, la lectura y los retos usan los mismos enteros. Naranja, las
+  // medidas de la copia (antecedentes); turquesa, las del otro objeto (consecuentes); carmín, el valor de cada razón.
+  // No usa los números de las Predice (4 : 6 : 5 de las flores ni 4 : 6 = 6 : 9 del jugo).
+  const e3 = val => (typeof module === 'object' && module.exports ? require('../../../nucleo/escalas3d.js') : self.Escalas3D).escena(val);
+  const esCopia = (val, caso) => val.caso === caso && e3(val).iguales;
+  const medida = (id, etiqueta, inicio) => ({ id, etiqueta, color: 'c-o', min: 1, max: 12, paso: 1, inicio, decimales: 0 });
+  const mesaEscalas3d = {
+    id: 'escalas-3d', titulo: 'Copias en otro tamaño', pieza: 'ari-escala-3d',
+    consigna: 'Cambia las medidas naranjas y gira la figura. La iglesia real va 100 veces más chica.',
+    controles: [
+      { id: 'caso', etiqueta: 'Objeto', opciones: [{ valor: 'iglesia', texto: 'Iglesia' }, { valor: 'librero', texto: 'Librero' },
+        { valor: 'cajas', texto: 'Fósforos' }, { valor: 'barra', texto: 'Barra y cubo' }], inicio: 'iglesia' },
+      medida('ancho', 'Ancho', 6), medida('alto', 'Alto', 9), medida('fondo', 'Fondo', 8),
+    ],
+    dibujo: val => ({ datos: e3(val).datos, estado: {} }),
+    lectura: val => {
+      // Cada razón no se corta al final de la línea: por dentro lleva espacios duros. Con dos decimales, dos razones
+      // distintas nunca se leen iguales (lo comprueba la prueba de la unidad).
+      const r = e3(val), [x, y, z] = r.copia, H = '\u00a0', vale = (p, q) => [`${H}${entero(100 * p / q) ? '=' : '≈'}${H}`, K(f2(p / q))];
+      if (r.caso === 'barra') return ['Ancho/alto: ', O(x), '/', O(y), ...vale(x, y), '; alto/fondo: ', O(y), '/', O(z), ...vale(y, z)];
+      if (r.caso === 'cajas') return [...r.razones.flatMap((q, i) => [[`Ancho${H}×${H}`, `; alto${H}×${H}`, `; fondo${H}×${H}`][i], K(f2(q.v))]),
+        '. Volumen: ', O(f0(r.vCopia)), '/', I(r.vBase), ...vale(r.vCopia, r.vBase)];
+      return r.razones.flatMap((q, i) => [[`Ancho${H}`, `; alto${H}`, `; fondo${H}`][i], O(q.p), '/', I(q.q), ...vale(q.p, q.q)]);
+    },
+    invitaciones: [
+      { texto: 'Corrige la maqueta: que sus tres razones con la iglesia real sean iguales.',
+        logrado: val => esCopia(val, 'iglesia'),
+        bien: 'Las tres razones forman una serie: la maqueta es la iglesia en otro tamaño.',
+        pista: 'El ancho y el alto son la mitad de los números reales. Revisa el fondo.' },
+      { texto: 'Guarda dos libreros que se vean iguales de frente, pero no de lado.',
+        logrado: (val, gs) => val.caso === 'librero' && gs.some(q => q.caso === 'librero' && q.ancho === val.ancho && q.alto === val.alto && q.fondo !== val.fondo)
+          && gs.some(q => q.caso === 'librero' && q.ancho === val.ancho && q.alto === val.alto && q.fondo === val.fondo),
+        testigo: [{ caso: 'librero', ancho: 6, alto: 9, fondo: 8 }, { caso: 'librero', ancho: 6, alto: 9, fondo: 3 }],
+        bien: 'Tienen el mismo ancho y el mismo alto; el fondo solo se nota al girarlos.',
+        pista: 'Guarda uno, cambia solo el fondo y guarda el otro.' },
+      { texto: 'Copia el librero sin deformarlo, con 6 dm de alto.',
+        logrado: val => esCopia(val, 'librero') && val.alto === 6,
+        bien: 'El alto baja a la mitad, y el ancho y el fondo también.',
+        pista: 'El original mide 12 dm de alto. ¿Qué parte de 12 es 6?' },
+      { texto: 'Haz una caja de fósforos con la misma forma y 27 veces el volumen.',
+        logrado: val => esCopia(val, 'cajas') && e3(val).veces === 27,
+        bien: 'Cada medida es el triple, y entran 3 × 3 × 3 = 27 cajas chicas.',
+        pista: 'Prueba el doble de cada medida y cuenta las cajas de adentro.' },
+      { texto: 'Con alto 4, haz una barra más ancha que el cubo y de igual volumen.',
+        logrado: val => val.caso === 'barra' && val.alto === 4 && val.ancho > 4 && e3(val).vCopia === e3(val).vBase,
+        bien: 'Las dos razones son iguales: ancho, alto y fondo forman una proporción continua.',
+        pista: 'El cubo tiene 64 cm³. Si duplicas el ancho, ¿qué le pasa al fondo?' },
+      { texto: 'Guarda dos maquetas de distinto tamaño, sin deformar la iglesia.',
+        logrado: (val, gs) => esCopia(val, 'iglesia') && gs.some(q => esCopia(q, 'iglesia') && q.alto !== val.alto) && gs.some(q => esCopia(q, 'iglesia') && q.alto === val.alto),
+        testigo: [{ caso: 'iglesia', ancho: 6, alto: 9, fondo: 12 }, { caso: 'iglesia', ancho: 4, alto: 6, fondo: 8 }],
+        bien: 'En cada maqueta, las tres razones valen lo mismo; de una a otra, ese valor cambia.',
+        pista: 'Las medidas reales son 12, 18 y 24: divide las tres entre el mismo número.' },
+    ],
+  };
+
   return {
     unidad: 'aritmetica.razones-y-proporciones',
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/arit-proporcion.js'],
+    requiere: ['/nucleo/kit/piezas/arit-proporcion.js', '/nucleo/escalas3d.js', '/nucleo/kit/piezas/ari-escala-3d.js'],
     letras: {
       a: 'la primera cantidad que se compara (el antecedente)',
       b: 'la segunda cantidad que se compara (el consecuente)',
@@ -2313,5 +2370,7 @@
       fuente: { titulo: 'O’Connor y Robertson, Eudoxus — MacTutor', url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Eudoxus/' },
     },
     ideas: [comparar, proporcion, partes, serie, medias, cambios],
+    laboratorio: [mesaEscalas3d],
+    laboratorioIdeas: { 'escalas-3d': ['proporcion', 'serie', 'medias'] },
   };
 });
