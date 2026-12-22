@@ -20,7 +20,7 @@ test('el respaldo es un SVG sano y puro, con un objeto por cada cosa que se cuen
 
 test('el alt dice los números del motor', () => {
   const a = (caso, t) => P.alt(C.escena({ caso, n: 5, r: 3, t }).datos);
-  assert.match(a('ropero', 1), /30 conjuntos/); assert.match(a('candado', 1), /125 claves.*1-1-1/); assert.match(a('cola', 1), /60 colas.*A-B-C/);
+  assert.match(a('ropero', 1), /30 atuendos/); assert.match(a('candado', 1), /125 claves.*1-1-1/); assert.match(a('cola', 1), /60 colas.*A-B-C/);
   assert.match(a('ronda', 3), /120 maneras.*24 rondas.*ronda 1, girada 2 asientos/); assert.match(a('equipo', 2), /60 órdenes.*10 equipos.*A, B y C/);
 });
 

@@ -702,7 +702,7 @@
   const enO = t => ({ v: 'c-o', t: String(t) }), enI = t => ({ v: 'c-i', t: String(t) }), enD = t => ({ v: 'c-d', t: f(t) });
   const mesaContar = {
     id: 'contar-sin-listar', titulo: 'Contar sin listar', pieza: 'ari-conteo-3d',
-    consigna: 'Elige un lugar: los resultados pasan uno por uno. Cambia n y r, y gira. ¿Cuándo dos resultados son el mismo? En la ronda se sientan los n: ahí r no cuenta.',
+    consigna: 'Elige un lugar y gira. ¿Cuándo dos resultados son el mismo? En la mesa redonda se sientan todos: r no cuenta.',
     controles: [
       { id: 'caso', etiqueta: 'Lugar', inicio: 'ropero', opciones: [{ valor: 'ropero', texto: 'Ropero' }, { valor: 'candado', texto: 'Candado' }, { valor: 'cola', texto: 'Cola' },
         { valor: 'ronda', texto: 'Mesa redonda' }, { valor: 'equipo', texto: 'Equipo' }] },
@@ -713,14 +713,14 @@
     dibujo: v => ({ datos: c3(v).datos, estado: {} }),
     lectura: v => {
       const x = c3(v);
-      if (x.caso === 'ropero') return [enO(x.n), ' · ', enI(x.r), ' · ', { v: 'c-f', t: '2' }, ' = ', enD(x.total), ` conjuntos; va el ${x.k}`];
+      if (x.caso === 'ropero') return [enO(x.n), ' · ', enI(x.r), ' · ', { v: 'c-f', t: '2' }, ' = ', enD(x.total), ` atuendos; va el ${x.k}`];
       if (x.caso === 'candado') return [Array(x.r).fill(x.n).join(' · '), ' = ', enD(x.total), ` claves; va la ${x.quien}`];
       if (x.caso === 'cola') return [Array.from({ length: x.r }, (_, i) => x.n - i).join(' · '), ' = ', enD(x.total), ` colas; va ${x.quien}`];
-      if (x.caso === 'ronda') return [`${f(x.filas)} ÷ ${x.iguales} = `, enD(x.total), ` rondas; va la ${x.grupo}`, x.giro ? `, girada ${x.giro}: es la misma` : ''];
+      if (x.caso === 'ronda') return [`${f(x.filas)} ÷ ${x.iguales} = `, enD(x.total), ` rondas; va la ${x.grupo}`, x.giro ? `, girada ${x.giro} ${x.giro === 1 ? 'asiento' : 'asientos'}` : ''];
       return [`${f(x.filas)} ÷ ${x.iguales} = `, enD(x.total), ` ${x.total === 1 ? 'equipo' : 'equipos'}; va ${x.quien}`];
     },
     invitaciones: [
-      { texto: 'Arma un ropero con justo 24 conjuntos.',
+      { texto: 'Arma un ropero con justo 24 atuendos.',
         logrado: v => v.caso === 'ropero' && c3(v).total === 24,
         bien: 'Polos por pantalones por zapatillas: tres lados que se multiplican.',
         pista: 'Los pares de zapatillas son 2: polos por pantalones tiene que dar 12.' },
@@ -734,11 +734,11 @@
         pista: 'Mira el resultado 2: todos se corrieron un asiento.' },
       { texto: 'Con r mayor que 1, guarda una cola y un equipo con los mismos n y r.',
         logrado: (v, gs) => gs.some(a => a.caso === 'cola' && a.r > 1 && gs.some(b => b.caso === 'equipo' && b.n === a.n && b.r === a.r)),
-        bien: 'La cola da más: cada equipo aparece r! veces, una por cada orden.',
+        bien: 'Cada equipo sale r! veces entre las colas, una por cada orden.',
         pista: 'Guarda la cola, cambia solo el lugar a «Equipo» y guarda otra vez.' },
       { texto: 'Consigue justo 10 equipos distintos.',
         logrado: v => v.caso === 'equipo' && c3(v).total === 10,
-        bien: 'Con 5 personas, elegir 2 es lo mismo que dejar fuera a 3: 10 en los dos casos.',
+        bien: 'Elegir 2 de 5 es lo mismo que dejar fuera a 3.',
         pista: 'Prueba con 5 personas y cambia cuántas entran.' },
     ],
   };

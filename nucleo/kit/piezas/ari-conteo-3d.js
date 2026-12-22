@@ -28,11 +28,11 @@
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c', 'c-d': '#3d6b0c', 'c-f': '#6b3dbd' };
   // Ropa de cada persona (y de cada polo del ropero), pantalones y zapatillas.
   const ROPA = ['#5b9bd8', '#edc64f', '#f3f0ea', '#efa9b8', '#a9d3a0', '#3b4a63'];
-  const PANTALON = ['#34507c', '#cdb68c', '#6f747c'], ZAPATO = ['#fbfaf7', '#26262b'];
+  const PANTALON = ['#34507c', '#cdb68c', '#94969c'], ZAPATO = ['#fbfaf7', '#26262b'];
   const PELO = ['#2b211d', '#5a4032', '#191a1f', '#8a6a4a', '#33241f', '#4a3a34'], PIEL = ['#e2b48c', '#c8946b', '#eec6a2', '#b98560', '#dba97f', '#d19f77'];
   const OBJ = {
     madera: '#c9a272', maderaOsc: '#6b533f', pared: '#ece5da', piso: '#ddd6cc', loseta: '#cfc6ba', acero: '#a8b0b8', aceroOsc: '#3c3f46', laton: '#d9bc6a',
-    puerta: '#8fa3b0', puertaOsc: '#6d808d', vidrio: '#cfe3ee', toldo: '#e8ddc6', tela: '#d8c3a5', mantel: '#f2ece0', olla: '#56606b', guiso: '#d8a55c', losa: '#a9b7c2', blanco: '#ffffff',
+    puerta: '#8fa3b0', puertaOsc: '#7b8298', vidrio: '#cfe3ee', toldo: '#e8ddc6', tela: '#d8c3a5', mantel: '#f2ece0', olla: '#94969c', guiso: '#d8a55c', losa: '#a9b7c2', blanco: '#ffffff',
     maceta: '#b98a6c', hoja: '#9dbb93', maniqui: '#e4d3b8', caja: '#e9e2d6', anilloA: '#e3e6ea', anilloB: '#cdd3da',
   };
   const lista = x => (Array.isArray(x) ? x : []);
@@ -221,9 +221,9 @@
         for (let i = -2; i <= 2; i++) fijo.caja([i * 0.92, 0.42, -0.965], [0.03, 3.3, 0.02], OBJ.puertaOsc);
         for (const s of [-1, 1]) for (const y of [0.98, 1.66]) fijo.bola([s * 0.18, y, -0.91], 0.035, OBJ.aceroOsc, null, 8);
         // La ventana de lectura, en verde: la clave es lo que queda dentro.
-        const an = d.r * 0.62 + 0.06, vd = color('c-d'), z = 0.6;
+        const ap = R_ANILLO * Math.cos(Math.PI / d.n), an = d.r * 0.62 + 0.06, vd = color('c-d'), z = ap + 0.1;
         for (const s of [-1, 1]) { fijo.caja([0, s * 0.33, z], [an, 0.045, 0.045], vd); fijo.caja([s * an / 2, 0, z], [0.045, 0.7, 0.045], vd); }
-        const ap = R_ANILLO * Math.cos(Math.PI / d.n), u = Math.min(0.13, ap * Math.tan(Math.PI / d.n) * 0.45);
+        const u = Math.min(0.13, ap * Math.tan(Math.PI / d.n) * 0.45);
         d.anillos.forEach((a, j) => {
           const t = nuevo(), giro = new T.Matrix4();
           const g = new T.CylinderGeometry(R_ANILLO, R_ANILLO, W_ANILLO, d.n).toNonIndexed(); g.rotateY(Math.PI / d.n); g.rotateZ(Math.PI / 2); g.computeVertexNormals();
@@ -242,8 +242,8 @@
         fijo.caja([0.75, 0.06, -2.2], [1.6, 0.12, 0.6], OBJ.maderaOsc);
         for (let i = 0; i < 5; i++) fijo.caja([-0.1 + i * 0.425, 2.05, -1.27], [0.21, 0.23, 0.02], OBJ.acero);
         // Postes con cinta a un lado de la cola.
-        for (let i = 0; i < 3; i++) { const z = -0.85 + i * 1.05; fijo.cil([1.3, 0.42, z], 0.025, 0.025, 0.84, OBJ.aceroOsc, 8); fijo.cil([1.3, 0.02, z], 0.13, 0.13, 0.04, OBJ.aceroOsc, 14); fijo.bola([1.3, 0.86, z], 0.045, OBJ.laton, null, 8); }
-        fijo.caja([1.3, 0.74, 0.2], [0.015, 0.07, 2.1], OBJ.laton);
+        for (let i = 0; i < 3; i++) { const z = -0.85 + i * 1.05; fijo.cil([1.45, 0.42, z], 0.025, 0.025, 0.84, OBJ.aceroOsc, 8); fijo.cil([1.45, 0.02, z], 0.13, 0.13, 0.04, OBJ.aceroOsc, 14); fijo.bola([1.45, 0.86, z], 0.045, OBJ.laton, null, 8); }
+        fijo.caja([1.45, 0.74, 0.2], [0.015, 0.07, 2.1], OBJ.laton);
         planta(fijo, -0.75, -1.75);
       }
       if (d.caso === 'ronda') {

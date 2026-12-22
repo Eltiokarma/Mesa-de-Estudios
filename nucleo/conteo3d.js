@@ -5,7 +5,7 @@
  * objetos. Sin DOM: en el navegador es window.Conteo3D (con MotorDados ya cargado por `requiere`).
  *
  *   escena({ caso, n, r, t }) → { datos, total, filas, iguales, k, grupo, giro, ... }
- *     caso  'ropero'   n polos, r pantalones y 2 pares de zapatillas: cada conjunto, un lugar del ropero → n · r · 2
+ *     caso  'ropero'   n polos, r pantalones y 2 pares de zapatillas: cada atuendo, un lugar del ropero → n · r · 2
  *           'candado'  r anillos con n caras (de 1 a n puntos); una cara puede repetirse en otro anillo → nʳ
  *           'cola'     r puestos de una cola que ocupan r de n personas; el orden importa → V(n, r)
  *           'ronda'    n personas alrededor de una mesa; girar a todos no cambia la ronda → (n − 1)!  (r no se usa)
@@ -93,8 +93,8 @@
 
   const VISTA = { ropero: { giro: -34, inclinacion: 16 }, candado: { giro: -28, inclinacion: 14 }, cola: { giro: -38, inclinacion: 22 }, ronda: { giro: -20, inclinacion: 38 }, equipo: { giro: -24, inclinacion: 24 } };
   const DIST = { ropero: 8.4, candado: 7.4, cola: 8, ronda: 8, equipo: 8 };
-  const CENTRO = { ropero: [0.45, 1.2, -0.3], candado: [0, 0.1, 0], cola: [-0.2, 0.95, 0.1], ronda: [0, 0.65, 0], equipo: [0, 0.75, 0] };
-  const ESCALA = { ropero: 0.95, candado: 1.25, cola: 1.05, ronda: 1.1, equipo: 1.05 };
+  const CENTRO = { ropero: [0.45, 1.2, -0.3], candado: [0, 0.32, 0], cola: [0.05, 0.95, 0.05], ronda: [0, 0.65, 0], equipo: [0, 0.75, 0] };
+  const ESCALA = { ropero: 0.95, candado: 1.08, cola: 0.98, ronda: 1.05, equipo: 1 };
 
   function escena(val) {
     const caso = CASOS.includes(val.caso) ? val.caso : 'ropero';
@@ -113,7 +113,7 @@
       const izq = -(v.n / 2) * DX - 0.15, der = -izq;
       d.mueble = { izq, der, fondo: -(v.r - 1) * DZ - 0.45, frente: 0.4, alto: BASE + 2 * DY, repisa: DY };
       d.maniqui = [der + 1, 0, 0.5];
-      rot('n', [0, -0.25, 0.75], plural(v.n, 'polo', 'polos'), 'c-o');
+      rot('n', [0, 0.08, 0.95], plural(v.n, 'polo', 'polos'), 'c-o');
       rot('r', [izq - 0.35, 2.75, d.mueble.fondo / 2], plural(v.r, 'pantalón', 'pantalones'), 'c-i');
       rot('z', [izq - 0.35, 1.2, 0.45], '2 pares', 'c-f');
     } else if (caso === 'candado') {
@@ -122,7 +122,7 @@
       d.anillos = serie(v.r).map(j => { const x = vueltas(ka, j); return { x: (j - (v.r - 1) / 2) * 0.62, vuelta: x + (vueltas(ka + 1, j) - x) * s, cara: fila[j] + 1 }; });
       rot('clave', [0, -0.95, 0.5], fila.map(x => x + 1).join(' · '), null);
       rot('n', [v.r * 0.31 + 0.95, 0.55, 0], `${v.n} caras`, 'c-o');
-      rot('r', [-v.r * 0.31 - 0.8, -0.6, 0], plural(v.r, 'anillo', 'anillos'), 'c-i');
+      rot('r', [-v.r * 0.31 - 0.55, -0.75, 0.3], plural(v.r, 'anillo', 'anillos'), 'c-i');
     } else {
       const pa = caso === 'ronda' ? null : ubicar(v, a), pb = caso === 'ronda' ? null : ubicar(v, z);
       d.personas = caso === 'ronda' ? personasRonda(v, a, z, s) : serie(v.n).map(i => {
@@ -134,14 +134,14 @@
       d.marcas = caso === 'cola' ? serie(v.r).map(puestoCola) : caso === 'equipo' ? serie(v.r).map(j => marcaEquipo(v.r, j)) : [];
       d.asientos = caso === 'ronda' ? serie(v.n).map(i => enRonda(i * 2 * Math.PI / v.n, R_RONDA)) : [];
       for (const p of d.personas) rot(`p${p.i}`, [p.en[0], p.en[1] + (d.sentados ? 1.62 : 1.78), p.en[2]], LETRAS[p.i], null);
-      if (caso === 'cola') { rot('n', [-1.5, -0.25, 2], `${v.n} personas`, 'c-o'); rot('r', [1.55, 0, 0.2], plural(v.r, 'puesto', 'puestos'), 'c-i'); }
-      if (caso === 'ronda') rot('n', [0, -0.3, 2.1], `${v.n} personas`, 'c-o');
-      if (caso === 'equipo') { rot('n', [-1.6, -0.2, 0], `${v.n} personas`, 'c-o'); rot('r', [0, -0.25, 2], plural(v.r, 'elegido', 'elegidos'), 'c-i'); }
+      if (caso === 'cola') { rot('n', [-1.35, 0.1, 1.95], `${v.n} personas`, 'c-o'); rot('r', [1.3, 0.1, 1.75], plural(v.r, 'puesto', 'puestos'), 'c-i'); }
+      if (caso === 'ronda') rot('n', [0.2, 0.1, 2.05], `${v.n} personas`, 'c-o');
+      if (caso === 'equipo') { rot('n', [0, 2.15, -1.7], `${v.n} personas`, 'c-o'); rot('r', [0, 0.1, 2.05], plural(v.r, 'elegido', 'elegidos'), 'c-i'); }
     }
     const quien = caso === 'ropero' ? '' : caso === 'candado' ? fila.map(x => x + 1).join('-') : caso === 'equipo' ? nombres(fila.slice().sort((x, y) => x - y)) : fila.map(i => LETRAS[i]).join('-');
     d.rotulos = rotulos;
     d.alt = {
-      ropero: `Un ropero con ${v.n} polos, ${plural(v.r, 'pantalón', 'pantalones')} y 2 pares de zapatillas: ${c.total} conjuntos, uno por lugar. El maniquí lleva el conjunto ${k + 1}.`,
+      ropero: `Un ropero con ${v.n} polos, ${plural(v.r, 'pantalón', 'pantalones')} y 2 pares de zapatillas: ${c.total} atuendos, uno por lugar. El maniquí lleva el atuendo ${k + 1}.`,
       candado: `Un candado de ${plural(v.r, 'anillo', 'anillos')} con ${v.n} caras cada uno: ${c.total} claves. Al frente se lee ${quien}.`,
       cola: `Una cola de ${plural(v.r, 'puesto', 'puestos')} frente a una ventanilla, con ${v.n} personas: ${c.total} colas distintas. La cola es ${quien}.`,
       ronda: `${v.n} personas en una mesa redonda: ${c.filas} maneras de ocupar los asientos, pero ${c.total} rondas, porque girar a todos no cambia la ronda. Ahora, la ronda ${grupo + 1}${giro ? `, girada ${plural(giro, 'asiento', 'asientos')}` : ''}.`,
