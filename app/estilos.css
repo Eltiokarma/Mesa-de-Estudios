@@ -1418,6 +1418,9 @@ button.lab-elige{cursor:pointer}
 /* Punto 5: las manijas laten tres veces al abrir la mesa, hasta el primer arrastre, para que se note que se arrastran. */
 @keyframes lab-late{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.7);opacity:.35}}
 @media (prefers-reduced-motion:no-preference){.te-banco .te-fig.sin-tocar .te-manija-halo{transform-box:fill-box;transform-origin:center;animation:lab-late 1.5s ease-in-out 3}}
+/* Una columna: los huecos se aprietan un poco para que el primer control entre en la primera pantalla de un celular de
+   360×780 (en quince mesas faltaban 2 px). */
+@media (max-width:1079px){ .te-labo{gap:8px;padding-top:12px} .lab-banco{gap:6px} .te-labo .te-zona{gap:8px} }
 /* Pantalla ancha, o celular echado: dos columnas. El dibujo se queda a la izquierda; la consigna, los retos y los
    controles van a la derecha. */
 @media (min-width:1080px),(min-width:600px) and (max-height:520px){

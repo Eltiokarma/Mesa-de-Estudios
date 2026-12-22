@@ -308,7 +308,7 @@
   //   todo: true si lo primero tiene que entrar completo (el texto de un paso), no solo sus primeros 96 px
   const ANCHA_LAB = '(min-width:1080px),(min-width:600px) and (max-height:520px)';
   function banco({ raiz, vista, lec, fig, ancha, primero, arriba, piso, todo }) {
-    let lecMax = 0, vivo = true;
+    let lecMax = 0, vivo = true, techo = Infinity;
     const pisoNav = () => { const n = document.querySelector('#nav'), r = n && n.getBoundingClientRect(); return r && r.top > innerHeight / 2 ? r.top : innerHeight; };
     const medir = () => {
       if (!vivo || !raiz.isConnected) return;
@@ -321,7 +321,7 @@
       if (an && tope < 220) tope = innerHeight - 24 - extra;      // pantalla muy baja: que entre al menos con el dibujo fijo arriba
       const poner = px => { const v = `${Math.round(px)}px`;
         if (raiz.style.getPropertyValue('--lab-fig') !== v) { raiz.style.setProperty('--lab-fig', v); dispatchEvent(new Event('kit3d:medir')); } };
-      poner(Math.max(an ? 220 : 200, tope));
+      poner(Math.max(an ? 220 : 200, Math.min(tope, techo)));
       // Celular: si con ese alto lo primero todavía no entra en la primera pantalla (un aviso de arrastre, una consigna
       // larga), el dibujo cede lo que falta. Un dibujo plano no baja de 200 px ni pierde más de la cuarta parte de su
       // alto; una escena 3D, de 220 px de lienzo (más su pie con «Vista inicial»).
@@ -332,13 +332,25 @@
         const minimo = dib.tagName === 'CANVAS' ? 220 + (pie3d ? pie3d.offsetHeight : 0) : Math.max(200, alto0 * 0.75);   // ni tan chico que no se lea
         if (falta > 0) poner(Math.max(minimo, alto0 - falta));
       }
+      minimoUltimo = dib ? (dib.tagName === 'CANVAS' ? 220 + ((fig.querySelector('.kit-3d-pie') || {}).offsetHeight || 0) : 200) : 200;
       raiz.style.setProperty('--lab-lec', `${lecMax}px`);
       raiz.style.setProperty('--lab-vista', `${Math.ceil(vista.getBoundingClientRect().height)}px`);
+    };
+    let minimoUltimo = 200;
+    // Una columna: si algo que hay que leer junto al dibujo (el texto de un paso de «Mira») es más alto que el hueco que
+    // queda entre la vista fija y el piso, el dibujo cede lo que falta y ya no vuelve a crecer en este momento.
+    const caber = el => {
+      if (!vivo || !el || matchMedia(ancha).matches) return;
+      const dib = fig.querySelector('svg, canvas'); if (!dib) return;
+      const hueco = (piso ? piso() : pisoNav()) - vista.getBoundingClientRect().height - 12, falta = el.offsetHeight - hueco;
+      if (falta <= 0) return;
+      const alto = (dib.tagName === 'CANVAS' ? fig : dib).getBoundingClientRect().height;
+      techo = Math.max(minimoUltimo, alto - falta); medir();
     };
     const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => medir()) : null;
     if (ro) { ro.observe(lec); ro.observe(vista); }
     addEventListener('resize', medir);
-    return { medir,
+    return { medir, caber,
       reiniciar() { lecMax = 0; raiz.style.removeProperty('--lab-lec'); },
       soltar() { vivo = false; removeEventListener('resize', medir); if (ro) ro.disconnect(); for (const k of ['--lab-fig', '--lab-lec', '--lab-vista']) raiz.style.removeProperty(k); } };
   }
@@ -574,7 +586,7 @@
         if (k === j) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
       });
     };
-    let juego = null, bancoI = null;
+    let juego = null, bancoI = null, roMira = null, subirTarjeta = () => {};
     const ANCHA_IDEA = '(min-width:900px)';
     // Los momentos de esta idea: «Lee» y «Así se resuelve» solo si los trae (nucleo/teoria.js, momentosDe).
     const MOM = T.momentosDe(idea);
@@ -587,6 +599,7 @@
       // «Juega» y «Mira» usan el banco de trabajo (22 dic 2026, docs/laboratorio.md): el dibujo queda fijo con su
       // lectura pegada debajo. La lectura se muda adentro de la caja de la figura y vuelve a su sitio en los demás momentos.
       if (bancoI) { bancoI.soltar(); bancoI = null; }
+      if (roMira) { roMira.disconnect(); roMira = null; }
       const esBanco = m === 'juega' || m === 'mira', cajaF = fig.closest('.te-figcaja');
       raiz.classList.toggle('te-banco', esBanco);
       if (esBanco) cajaF.appendChild(lectura); else $('#te-alt').insertAdjacentElement('afterend', lectura);
@@ -605,9 +618,15 @@
         bancoI.medir();
         // Al entrar, la tarjeta sube al borde: la cabecera del tema, las pestañas y la tira de ideas se comen la primera
         // pantalla (más de 200 px), y así el dibujo y el primer control entran sin desplazar nada.
-        requestAnimationFrame(() => { if (!raiz.isConnected || !raiz.classList.contains('te-banco')) return;
-          const y = raiz.getBoundingClientRect().top + scrollY - 6;
-          if (y > 40 && Math.abs(scrollY - y) > 2) scrollTo(0, y); });
+        subirTarjeta = () => { if (!raiz.isConnected || !raiz.classList.contains('te-banco')) return;
+          let y = raiz.getBoundingClientRect().top + scrollY - 6;
+          // En «Mira», si el texto del primer paso no entra sobre la barra de acción, la página sube un poco más: arriba
+          // del dibujo solo quedan el título y la tira de momentos, y el dibujo sigue fijo.
+          const paso = m === 'mira' && !matchMedia(ANCHA_IDEA).matches && zona.querySelector('.te-paso');
+          if (paso) { const sobra = paso.getBoundingClientRect().bottom + scrollY - y - (innerHeight - 76 - accion.offsetHeight - 8);
+            if (sobra > 0) y += Math.min(sobra + 4, cajaF.offsetTop - raiz.offsetTop + 6); }
+          if (y > 40 && Math.abs(scrollY - y) > 2) scrollTo(0, y); };
+        requestAnimationFrame(subirTarjeta);
       }
       const foco = zona.querySelector('h3,[data-foco]');
       if (foco && document.activeElement && document.activeElement !== document.body) foco.focus({ preventScroll: true });
@@ -786,7 +805,15 @@
       // se saltaba la explicación). En el último paso, recién lleva a la regla.
       function pintarSigMira(i) { sig.textContent = i < n ? `Paso ${i + 1} de ${n} ›` : 'Siguiente: La regla ›'; }
       pintarSigMira(lt.actual());
-      sig.onclick = () => { const i = lt.actual(); if (i < n) { lt.pausar(); lt.ir(i + 1, true); pintarSigMira(i + 1); } else ir('regla'); };
+      // El texto del paso (y el rótulo del botón, que en el último paso ocupa dos renglones) cambian de alto después de
+      // avisar: cuando crecen, el dibujo cede si hace falta y el paso vuelve a quedar a la vista sobre la barra de acción.
+      if (typeof ResizeObserver === 'function') {
+        const pie = zona.querySelector('.te-paso');
+        roMira = new ResizeObserver(() => { if (!lt) return; if (bancoI) bancoI.caber(pie); if (lt.actual() > 1) mostrar(pie); else if (!tocadoMira) subirTarjeta(); });
+        roMira.observe(pie); roMira.observe($('.te-accion'));
+      }
+      let tocadoMira = false;
+      sig.onclick = () => { tocadoMira = true; const i = lt.actual(); if (i < n) { lt.pausar(); lt.ir(i + 1, true); pintarSigMira(i + 1); } else ir('regla'); };
     }
 
     // 4. La regla: texto corto, ecuación con el hilo de color y la condición que la hace verdadera.
