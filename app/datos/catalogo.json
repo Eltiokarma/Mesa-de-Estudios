@@ -6713,7 +6713,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/trigonometria/coordenadas-polares-y-complejos.js",
       "requiere": [
-       "/nucleo/kit/piezas/trig-plano.js"
+       "/nucleo/kit/piezas/trig-plano.js",
+       "/nucleo/polares3d.js",
+       "/nucleo/kit/piezas/trig-polares-3d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -6723,7 +6725,7 @@
        "de-moivre": "De Moivre: potencias que giran",
        "exponencial": "La forma exponencial"
       },
-      "terminos": 37
+      "terminos": 38
      }
     }
    ]
