@@ -2737,7 +2737,7 @@
   const op3 = xs => xs.map(x => ({ valor: x, texto: x }));
   const mesaParte3d = {
     id: 'parte-de-parte-3d', titulo: 'Una parte de otra parte', pieza: 'ari-fracciones-3d',
-    consigna: 'Elige un objeto y dos fracciones: la segunda se toma de la primera parte, no del entero. Gira para ver los dos cortes. La pelota va en cámara lenta.',
+    consigna: 'Elige un objeto y dos fracciones: la segunda se toma de la primera parte. Gira la figura. La pelota va en cámara lenta.',
     controles: [
       { id: 'caso', etiqueta: 'Objeto', opciones: [{ valor: 'torta', texto: 'Torta' }, { valor: 'queso', texto: 'Queso' }, { valor: 'tanque', texto: 'Tanque' }, { valor: 'pelota', texto: 'Pelota' }], inicio: 'torta' },
       { id: 'p', etiqueta: 'Primera parte', opciones: op3(['1/2', '2/3', '3/4', '3/5']), inicio: '3/4' },
@@ -2754,7 +2754,7 @@
     invitaciones: [
       { texto: 'En la torta, haz que los trozos anaranjados sean justo media torta.',
         logrado: v => v.caso === 'torta' && esFr(c3(v).parte, 1, 2),
-        bien: 'Se multiplica arriba con arriba y abajo con abajo: 6 de los 12 trozos son la mitad.',
+        bien: 'Los dos cortes dan 12 trozos iguales y tomas 6: son la mitad.',
         pista: 'Los trozos anaranjados tienen que ser la mitad de todos los trozos.' },
       { texto: 'En el queso, guarda dos casos con cortes distintos que den la misma parte.',
         logrado: (v, g) => v.caso === 'queso' && g.some(x => x.caso === 'queso' && x.p === v.p && x.q === v.q)
