@@ -10,14 +10,14 @@ Encargo de Gerson: avanzar todo el 3D que se pueda, sin tocar lo que corrige la 
 
 | Lote | Unidad | Qué se ve solo al girar o al salir del plano |
 | --- | --- | --- |
-| 1 | geometria.congruencia | Dos figuras de orientación contraria calzan solo si una se voltea fuera del plano |
-| 1 | algebra.sucesiones-y-series | Capas de un cubo que se cancelan, mitades que lo llenan |
-| 1 | algebra.division-de-polinomios | Volumen entre área de la base da la altura; el resto no completa una capa |
-| 1 | algebra.polinomios | x³, x² y x son cubo, losa y barra: el grado es la dimensión |
-| 1 | fisica.magnitudes-y-vectores | 1 m³ son 10 × 10 × 10 dm³: el factor se usa en tres direcciones |
-| 1 | aritmetica.divisibilidad | El cubo de 1000 se parte en 8, la placa de 100 en 4 |
-| 1 | aritmetica.razones-y-proporciones | Tres medidas con la misma razón: cambia el tamaño y no la forma |
-| 1 | geometria.triangulos | Los ángulos se juntan doblando el papel fuera del plano |
+| 1 (lista) | geometria.congruencia | Dos figuras de orientación contraria calzan solo si una se voltea fuera del plano |
+| 1 (lista) | algebra.sucesiones-y-series | Capas de un cubo que se cancelan, mitades que lo llenan |
+| 1 (lista) | algebra.division-de-polinomios | Volumen entre área de la base da la altura; el resto no completa una capa |
+| 1 (lista) | algebra.polinomios | x³, x² y x son cubo, losa y barra: el grado es la dimensión |
+| 1 (lista) | fisica.magnitudes-y-vectores | 1 m³ son 10 × 10 × 10 dm³: el factor se usa en tres direcciones |
+| 1 (lista) | aritmetica.divisibilidad | El cubo de 1000 se parte en 8, la placa de 100 en 4 |
+| 1 (lista) | aritmetica.razones-y-proporciones | Tres medidas con la misma razón: cambia el tamaño y no la forma |
+| 1 (lista) | geometria.triangulos | Los ángulos se juntan doblando el papel fuera del plano |
 | 2 | geometria.segmentos-y-angulos | Un ángulo se mide en su plano: visto de lado engaña. Rectas que no se cortan y no son paralelas |
 | 2 | geometria.poligonos-y-cuadrilateros | Un cuadrilátero que se dobla por su diagonal deja de ser plano |
 | 2 | algebra.ecuaciones-polinomiales | Las tres raíces como aristas de una caja: suma, caras y volumen son los coeficientes |

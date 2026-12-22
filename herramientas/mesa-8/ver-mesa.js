@@ -14,6 +14,7 @@ const L = require('../laboratorio/lib.js');
 const args = process.argv.slice(2), oscuro = args.includes('--oscuro');
 const [unidad, mesa, dir, pants = 'pc-1333,cel-360'] = args.filter(a => !a.startsWith('--'));
 if (!unidad || !mesa || !dir) { console.error('uso: ver-mesa.js <curso.unidad> <mesa> <carpeta> [pantallas] [--oscuro]'); process.exit(1); }
+if (process.env.DSF) for (const p of Object.values(L.PANTALLAS)) p.dsf = Number(process.env.DSF);   // capturas para que las vea una persona: DSF=2
 fs.mkdirSync(dir, { recursive: true });
 const limpio = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 22);
 (async () => {
