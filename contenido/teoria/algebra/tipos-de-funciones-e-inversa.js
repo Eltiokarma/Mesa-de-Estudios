@@ -725,18 +725,21 @@
     id: 'lamina-3d', titulo: 'La lámina que se voltea', pieza: 'alg-lamina-3d',
     consigna: 'Lleva la lámina a 180°. ¿Su curva roja calza con la turquesa? Gira la vista y mírala por detrás.',
     controles: [
+      { id: 'g', etiqueta: 'Giro de la lámina', color: 'c-h', min: 0, max: 180, paso: 15, inicio: 60, unidad: '°', decimales: 0 },
       { id: 'caso', etiqueta: 'Curva', opciones: [{ valor: 'rieles', texto: 'Montaña rusa' }, { valor: 'puente', texto: 'Puente' }, { valor: 'tobogan', texto: 'Tobogán' },
         { valor: 'termo', texto: 'Termómetros' }, { valor: 'escalera', texto: 'Escalera' }], inicio: 'rieles' },
       { id: 'mov', etiqueta: 'Movimiento', opciones: [{ valor: 'eje-y', texto: 'Sobre el eje y' }, { valor: 'media', texto: 'Media vuelta' }, { valor: 'recta', texto: 'Sobre y = x' }], inicio: 'eje-y' },
-      { id: 'g', etiqueta: 'Giro de la lámina', color: 'c-h', min: 0, max: 180, paso: 15, inicio: 60, unidad: '°', decimales: 0 },
       { id: 'a', etiqueta: 'x del punto', color: 'c-o', min: -4, max: 4, paso: 2, inicio: 2, decimales: 0 },
     ],
     dibujo: v => ({ datos: L3().escena(v).datos, estado: {} }),
     lectura: v => {
       const e = L3().escena(v);
       if (v.g === 0) return ['La lámina está en su sitio: las dos curvas coinciden'];
-      if (v.g < 180) return [`Giro de ${v.g}°: la lámina ${v.mov === 'media' ? 'no sale de su plano' : 'sale del plano y atraviesa la maqueta'}`];
-      const dice = v.mov !== 'recta' || e.calza ? (e.calza ? 'las curvas calzan' : 'las curvas no calzan') : `la curva roja ${e.esFuncion ? 'es' : 'no es'} función`;
+      if (v.g < 180) return [`Giro de ${v.g}°: la lámina ${v.mov === 'media' ? 'gira en su plano' : 'sale del plano'}. Llévala a 180°.`];
+      // Sobre y = x dice siempre las dos cosas: si calza y si la volteada es función (solo entonces es la inversa).
+      // El tope de 12 palabras no deja «no es función: f no tiene inversa»: eso lo cierra el «bien» del reto 5.
+      const dice = v.mov !== 'recta' ? (e.calza ? 'las curvas calzan' : 'las curvas no calzan')
+        : e.calza ? 'calzan: f es su propia inversa' : e.esFuncion ? 'no calzan; la roja es la inversa' : 'no calzan; la roja no es función';
       return [{ v: 'c-i', t: L3().par(e.P) }, ' → ', { v: 'c-h', t: L3().par(e.Q) }, ` · ${dice}`];
     },
     invitaciones: [
@@ -760,7 +763,7 @@
       { texto: 'Voltea dos curvas sobre y = x: guarda una que siga siendo función y otra que no.',
         logrado: (v, gs) => { const xs = gs.filter(a => a.g === 180 && a.mov === 'recta'); return xs.some(a => L3().esFuncion(a.caso, 'recta')) && xs.some(a => !L3().esFuncion(a.caso, 'recta')); },
         testigo: [{ caso: 'termo', mov: 'recta', g: 180, a: 2 }, { caso: 'puente', mov: 'recta', g: 180, a: 2 }],
-        bien: 'En la que no es función, a una misma x le tocan varias alturas.',
+        bien: 'La que no es función da varias alturas a una x: esa f no tiene inversa.',
         pista: 'Compara una curva que siempre baja con una que baja y sube.' },
       { texto: 'Una curva calza con dos movimientos distintos. Encuéntrala y guarda los dos casos.',
         logrado: (v, gs) => gs.some(a => a.g === 180 && L3().calza(a.caso, a.mov) && gs.some(b => b.g === 180 && b.caso === a.caso && b.mov !== a.mov && L3().calza(b.caso, b.mov))),
