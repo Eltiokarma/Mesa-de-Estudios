@@ -64,3 +64,16 @@ test('k solo cambia el resto, y el piso de la vitrina encierra su área', () => 
     assert.equal(area, [0, 0, 7, 13, 21, 31][x]);                   // 4+2+1, 9+3+1, 16+4+1, 25+5+1
   }
 });
+
+test('el reparto completo se ve desde 65 %: queda a la vista un buen rato de cada ciclo', () => {
+  // Las partes llegan de 5 a 55 y los sueltos, de 55 a 65. La mesa abre en 100 y baja a 10 por segundo:
+  // (100 − 65) ÷ 10 = 3,5 s con d, q y r completos antes de que empiece a desarmarse.
+  assert.deepEqual([M.T0, M.T1, M.T2], [5, 55, 65]);
+  for (const v of TODOS) {
+    const a = M.escena({ ...v, t: 60 }), b = M.escena({ ...v, t: 65 }), c = M.escena({ ...v, t: 75 });
+    assert.equal(a.hechas, a.partes); assert.equal(a.lleno, false);          // a 60 % faltan cubos sueltos por caer (o el último instante)
+    assert.ok(b.lleno && c.lleno);
+    for (const e of [b, c]) assert.deepEqual(e.datos.rotulos.map(r => r.ver), [true, true, true, true]);
+    for (const s of b.datos.sueltos) assert.deepEqual(M.lugar(s, 65).mover, [0, 0, 0]);
+  }
+});

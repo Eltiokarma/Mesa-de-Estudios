@@ -32,7 +32,7 @@
     camiones: { d: [1, -1], q: [1, 1, 1, 1], r0: [0], nombre: ['camión', 'camiones'] },
   };
   const CASOS = Object.keys(TABLA);
-  const T0 = 5, T1 = 70, T2 = 82;           // las partes llegan entre T0 y T1; los sueltos, entre T1 y T2
+  const T0 = 5, T1 = 55, T2 = 65;           // las partes llegan entre T0 y T1; los sueltos, entre T1 y T2; desde T2 se ve todo
   const suave = u => u * u * (3 - 2 * u);
   const limita = (v, a, b) => Math.max(a, Math.min(b, v));
   const evaluar = (cs, x) => cs.reduce((s, c) => s * x + c, 0);
