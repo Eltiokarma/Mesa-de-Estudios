@@ -57,7 +57,7 @@
     if (d.caso === 'antena') return V.map((Q, i) => ({ p: [...afuera(Q, 1.5), 1.9], texto: `${NOM[i]}: ${n2(d.valores[i])} km`, color: COL[i] }));
     if (d.caso === 'luces') return V.map((Q, i) => ({ p: [...afuera(Q, 1.2), 2.4], texto: NOM[i], color: COL[i] }));
     return V.map((Q, i) => ({ p: [...afuera(Q, 1.1), 0.9], texto: NOM[i], color: null }))
-      .concat(d.lineas.map((l, i) => ({ p: [(l[0][0] + l[1][0] * 2) / 3, (l[0][1] + l[1][1] * 2) / 3, 1.2], texto: `${n2(d.valores[i])} m`, color: COL[i], oculta: !d.dentro })));
+      .concat(d.lineas.map((l, i) => ({ p: [(l[0][0] + l[1][0] * 2) / 3, (l[0][1] + l[1][1] * 2) / 3, 2.2], texto: `${n2(d.valores[i])} m`, color: COL[i], oculta: !d.dentro })));
   }
 
   // ---------- Respaldo plano ----------
@@ -195,7 +195,7 @@
       if (q.placa) {
         // Gira alrededor de la yema: el eje es horizontal y perpendicular a la dirección en que cae.
         const eje = new T.Vector3(-d.hacia[1], 0, -d.hacia[0]), giro = new T.Quaternion();
-        if (eje.length() > 0) giro.setFromAxisAngle(eje.normalize(), -d.angulo);
+        if (eje.length() > 0) giro.setFromAxisAngle(eje.normalize(), d.angulo);
         const p0 = V(d.P); p0.y = 0; q.placa.quaternion.copy(giro);
         const base = V([d.P[0], d.P[1], d.alto]); q.placa.children.forEach((m, i) => { if (i < 2) m.position.set(0, 0, 0); });
         // Los puntos de la losa están en coordenadas de la escena (y = 0 abajo): se rota alrededor de (P, 0).
