@@ -22,7 +22,8 @@ test('presupuesto: 60 mallas y 20 000 triángulos', () => todas((d, n) => {
 }));
 test('cada medida lleva el color de su objeto', () => todas((d, n) => {
   assert.deepEqual(d.nombres.map(r => r.color), ['c-o', 'c-i'], n);
-  assert.deepEqual(d.cotas.map(r => r.color), ['c-o', 'c-o', 'c-o', 'c-i', 'c-i', 'c-i'], n);
+  // En «barra», el cubo lleva una sola medida (su alto).
+  assert.deepEqual(d.cotas.map(r => r.color), ['c-o', 'c-o', 'c-o', 'c-i', ...(d.caso === 'barra' ? [] : ['c-i', 'c-i'])], n);
 }));
 test('separar deja los rótulos sin pisarse y dentro del lienzo, desde cualquier giro', () => todas((d, n) => {
   for (let giro = 0; giro < 360; giro += 30) for (const inc of [0, 25, 70]) {
@@ -45,5 +46,6 @@ test('cada línea mide lo que dice y queda del lado de la cámara', () => todas(
 }));
 test('el alt dice las medidas', () => {
   assert.match(P.alt(E.escena({ caso: 'cajas', ancho: 6, alto: 8, fondo: 2 }).datos), /6 × 8 × 2 cm con 8 cajas chicas/);
+  assert.match(P.alt(E.escena({ caso: 'iglesia', ancho: 6, alto: 9, fondo: 8 }).datos), /Copia de 6 × 9 × 8 cm junto a una maqueta de iglesia de 12 × 18 × 24 cm/);
   assert.match(P.alt(E.escena({ caso: 'barra', ancho: 8, alto: 4, fondo: 2 }).datos), /64 cm³, y cubo de 4 cm/);
 });

@@ -3,14 +3,16 @@
  * «ari-escala-3d» y lo que miden la lectura y los retos de «Copias en otro tamaño» (aritmetica.razones-y-proporciones). Sin DOM.
  *
  *   escena({ caso, ancho, alto, fondo }) → { datos, copia, base, razones: [{ que, p, q, v }], iguales, vCopia, vBase, veces, enteras }
- *     caso  'iglesia'   maqueta en cm (la que se cambia) y la iglesia real de 12 × 18 × 24 m, dibujada 100 veces más
- *                       pequeña: 1 m real ocupa lo mismo que 1 cm de la maqueta
+ *     caso  'iglesia'   copia en cm (la que se cambia) de una maqueta de iglesia de 12 × 18 × 24 cm; las dos en la misma
+ *                       unidad, como pide la razón, y sobre un solo tablero
  *           'librero'   copia en dm de un librero de 8 × 12 × 4 dm; se abre de frente, y ahí el fondo no se ve
  *           'cajas'     caja de fósforos grande, transparente, y la chica de 3 × 4 × 1 cm; adentro van las chicas enteras
  *                       que entran acomodadas en la misma posición
- *           'barra'     barra de ancho × alto × fondo cm y cubo de lado igual al alto, los dos con sus cuadritos de 1 cm
+ *           'barra'     barra de ancho × alto × fondo cm y cubo de lado igual al alto, los dos con sus cuadritos de 1 cm;
+ *                       el cubo lleva una sola línea de medida, la del alto, porque sus tres lados son iguales
  *     razones: medida de la copia entre la de la base. En 'barra', ancho : alto y alto : fondo.
- * Ninguna medida se exagera: los dos objetos de una escena se dibujan con la misma escala.
+ * Ninguna medida se exagera: los dos objetos de una escena se dibujan con la misma escala. Con alguna medida mayor que 9,
+ * la vista se aleja para que la figura entre en un celular, también girada.
  *
  * Una escena es una lista de cuerpos { id, tipo: 'caja' | 'cil' | 'cilz' | 'esf' | 'prisma' | 'piramide', en, tam, mat,
  * opaco, copias: [[dx, dy, dz]] }, líneas { mat, tramos: [[p, q]] }, cotas { eje, color, esq, tam, texto } (una medida del
@@ -77,8 +79,6 @@
     return out;
   }
   const caja = (id, mat, en, tam, extra) => ({ id, tipo: 'caja', mat, en, tam, ...extra });
-  const arbol = (id, x, z, h) => [{ id: `${id}-tronco`, tipo: 'cil', mat: 'tronco', en: [x, h * 0.2, z], tam: [h * 0.09, h * 0.4, h * 0.09] },
-    { id: `${id}-copa`, tipo: 'esf', mat: 'hoja', en: [x, h * 0.68, z], tam: [h * 0.55, h * 0.64, h * 0.55] }];
 
   function escena(op) {
     const o = op || {}, caso = CASOS.includes(o.caso) ? o.caso : CASOS[0];
@@ -90,22 +90,21 @@
     const vCopia = vol(m), vBase = vol(b), veces = vCopia / vBase;
     const cuantas = m.map((v, i) => Math.floor(v / b[i])), enteras = vol(cuantas);
 
-    const HUECO = caso === 'iglesia' ? 8 : 5, ea = [-HUECO / 2 - m[0], 0, -m[2]], eb = [HUECO / 2, 0, -b[2]], U = { iglesia: ['cm', 'm'], librero: ['dm', 'dm'] }[caso] || ['cm', 'cm'];
-    const cotas = [[ea, m, 'c-o', U[0]], [eb, b, 'c-i', U[1]]].flatMap(([esq, tam, color, u]) => tam.map((v, eje) => ({ eje, color, esq, tam, texto: `${v} ${u}` })));
+    const HUECO = caso === 'iglesia' ? 8 : 5, ea = [-HUECO / 2 - m[0], 0, -m[2]], eb = [HUECO / 2, 0, -b[2]], U = caso === 'librero' ? 'dm' : 'cm', grande = Math.max(...m) > 9;
+    const cotas = [[ea, m, 'c-o'], [eb, b, 'c-i']].flatMap(([esq, tam, color]) => tam.map((v, eje) => ({ eje, color, esq, tam, texto: `${v} ${U}` })))
+      .filter(c => caso !== 'barra' || c.color === 'c-o' || c.eje === 1);   // el cubo: solo el alto
     const nombre = (texto, e, t, color) => ({ en: [e[0] + t[0] / 2, t[1] + 1.2, -t[2] * 0.3], texto, color });
     let cuerpos = [], lineas = [], vista, centro, escala, nombres, alt;
     if (caso === 'iglesia') {
-      cuerpos = [caja('tablero', 'madera', [-HUECO / 2 - 6, -0.25, -5.6], [14.6, 0.5, 16]), caja('plaza', 'plaza', [HUECO / 2 + 7.3, -0.25, -11.4], [19, 0.5, 29]),
-        ...poner('maqueta', IGLESIA, ea, m), ...poner('real', IGLESIA, eb, b),
-        ...arbol('arbol1', 18.6, -6, 7), ...arbol('arbol2', 18.6, -17, 8),
-        { id: 'persona', tipo: 'cil', mat: 'ropa', en: [5.3, 0.7, 2.6], tam: [0.55, 1.4, 0.55] }, { id: 'cabeza', tipo: 'esf', mat: 'piel', en: [5.3, 1.6, 2.6], tam: [0.5, 0.5, 0.5] }];
-      vista = { giro: 23, inclinacion: 27 }; centro = [1.5, 6.4, -8]; escala = 0.165;
-      nombres = ['Maqueta', 'Real'];
-      alt = `Maqueta de ${m.join(' × ')} cm junto a la iglesia real de ${b.join(' × ')} m, dibujada 100 veces más pequeña.`;
+      cuerpos = [caja('tablero', 'madera', [0, -0.25, -11], [38, 0.5, 30]),
+        ...poner('copia', IGLESIA, ea, m), ...poner('maqueta', IGLESIA, eb, b)];
+      vista = { giro: 23, inclinacion: 27 }; centro = [1.5, 6.4, -8]; escala = grande ? 0.15 : 0.165;
+      nombres = ['Copia', 'Maqueta'];
+      alt = `Copia de ${m.join(' × ')} cm junto a una maqueta de iglesia de ${b.join(' × ')} cm.`;
     } else if (caso === 'librero') {
       cuerpos = [caja('piso', 'piso', [-1.6, -0.2, -5], [31, 0.4, 19]),
         ...poner('copia', LIBRERO, ea, m), ...poner('original', LIBRERO, eb, b)];
-      vista = { giro: 0, inclinacion: 5 }; centro = [-1, 5.6, 0]; escala = 0.235;
+      vista = { giro: 0, inclinacion: 5 }; centro = [-1, 5.6, 0]; escala = grande ? 0.185 : 0.235;
       nombres = ['Copia', 'Original'];
       alt = `Librero de ${m.join(' × ')} dm copiado de uno de ${b.join(' × ')} dm. De frente se ven el ancho y el alto; al girar, el fondo.`;
     } else if (caso === 'cajas') {
@@ -116,7 +115,7 @@
         caja('grande', 'carton', ea.map((v, i) => v + m[i] / 2), m, { opaco: 0.24 }),
         ...[3.2, 4.6, 6].flatMap((x, i) => [caja(`palito${i}`, 'palito', [x, 0.12, 4 + (i % 2) * 0.5], [0.22, 0.22, 3]), { id: `punta${i}`, tipo: 'esf', mat: 'cabeza', en: [x, 0.15, 2.4 + (i % 2) * 0.5], tam: [0.42, 0.42, 0.6] }])];
       lineas = [{ mat: 'lija', tramos: aristas(ea, m) }];
-      vista = { giro: 30, inclinacion: 18 }; centro = [-3, 4.8, -3]; escala = 0.26;
+      vista = { giro: 30, inclinacion: 18 }; centro = [-3, 4.8, -3]; escala = grande ? 0.2 : 0.26;
       nombres = [`Grande: ${vCopia} cm³`, `Chica: ${vBase} cm³`];
       alt = `Caja de fósforos de ${m.join(' × ')} cm con ${enteras} cajas chicas de ${b.join(' × ')} cm adentro.`;
     } else {

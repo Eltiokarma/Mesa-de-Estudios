@@ -18,8 +18,8 @@
   'use strict';
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e' };
   const OBJ = {
-    muro: '#e6d8bd', muroClaro: '#f3e9d4', teja: '#b98270', puerta: '#5b4a42', vidrio: '#7f9bb0', plaza: '#c5cfb4', hoja: '#7fa871', tronco: '#80664f',
-    ropa: '#5f6f8c', piel: '#d9ab86', madera: '#d3b48c', maderaOsc: '#a98763', piso: '#cdbfae', azul: '#7c90ad', crema: '#eee3cb', ladrillo: '#b98a7c', gris: '#8b8f98',
+    muro: '#e6d8bd', muroClaro: '#f3e9d4', teja: '#b98270', puerta: '#5b4a42', vidrio: '#7f9bb0',
+    madera: '#d3b48c', maderaOsc: '#a98763', piso: '#cdbfae', azul: '#7c90ad', crema: '#eee3cb', ladrillo: '#b98a7c', gris: '#8b8f98',
     carton: '#e5cd8f', lija: '#6d5a50', etiqueta: '#f8f1e0', palito: '#d9b98a', cabeza: '#a8584c', arcilla: '#bcc2c7', linea: '#5d666e',
   };
   const lista = x => (Array.isArray(x) ? x : []);
