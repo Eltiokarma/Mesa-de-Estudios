@@ -5200,7 +5200,9 @@
       "archivo": "/contenido/teoria/geometria/puntos-notables.js",
       "requiere": [
        "/nucleo/kit/piezas/geo-figura.js",
-       "/nucleo/kit/piezas/geo-objeto.js"
+       "/nucleo/kit/piezas/geo-objeto.js",
+       "/nucleo/puntosnotables3d.js",
+       "/nucleo/kit/piezas/geo-puntosnotables-3d.js"
       ],
       "ideas": 6,
       "titulos": {
