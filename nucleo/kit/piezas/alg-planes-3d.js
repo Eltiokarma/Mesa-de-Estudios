@@ -23,8 +23,9 @@
   'use strict';
   const rad = g => g * Math.PI / 180;
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-d': '#3d6b0c', 'c-f': '#6b3dbd' };
-  const U = 0.42, CEN = [4.6, 5.2, 2.6], N = 10;   // tamaño de una unidad en la escena, centro del cuadro y tope de cada eje
+  const U = 0.42, CEN = [4.3, 5, 1.7], N = 10;   // tamaño de una unidad en la escena, centro del cuadro y tope de cada eje
   const soles = z => `S/ ${Kit.formatear(z, 0)}`;
+  const mayus = t => t.charAt(0).toUpperCase() + t.slice(1);
   const vistaDe = d => d.vista || { giro: -32, inclinacion: 24 };
   // (x, y, altura), en unidades del plano → escena.
   const S = (x, y, h) => [(x - CEN[0]) * U, ((h || 0) - CEN[2]) * U, -(y - CEN[1]) * U];
@@ -38,7 +39,7 @@
   // ---------- Productos: partes [forma, medidas, dónde (x, altura, z), color], en unidades del plano ----------
   // Cada parte se repite n veces con una malla instanciada: diez bandejas cuestan lo mismo que una.
   const patas = (a, h, c) => [[-a, -a], [a, -a], [-a, a], [a, a]].map(([x, z]) => ['caja', [0.09, h, 0.09], [x, h / 2, z], c]);
-  const saco = (tela, grano) => [['cil', [0.33, 0.38, 0.75], [0, 0.38, 0], tela], ['bola', [0.32, 0.16, 0.32], [0, 0.76, 0], grano]];
+  const saco = (tela, grano) => [['bola', [0.38, 0.46, 0.36], [0, 0.4, 0], tela], ['cil', [0.3, 0.27, 0.16], [0, 0.78, 0], tela], ['bola', [0.27, 0.15, 0.27], [0, 0.86, 0], grano]];
   const PRODUCTOS = {
     pan: {
       x: [['caja', [0.86, 0.08, 1.1], [0, 0.05, 0], '#5b5f66'], ['bola', [0.34, 0.17, 0.15], [0, 0.2, -0.33], '#d9a35c'], ['bola', [0.34, 0.17, 0.15], [0, 0.2, 0], '#d9a35c'], ['bola', [0.34, 0.17, 0.15], [0, 0.2, 0.33], '#d9a35c']],
@@ -54,7 +55,8 @@
     },
     gallinas: { x: saco('#e2d3b0', '#e9bd3f'), y: saco('#c3ab84', '#d9d3a6') },
     feria: {
-      x: [['cono', [0.36, 0.72, 0], [0, 0.42, 0], '#b8474a'], ['cil', [0.37, 0.37, 0.14], [0, 0.1, 0], '#f1e6cf'], ['bola', [0.11, 0.11, 0.11], [0, 0.82, 0], '#f1e6cf']],
+      x: [['cil', [0.1, 0.16, 0.5], [0, 0.25, 0], '#8a6a4c'], ['bola', [0.33, 0.42, 0.33], [0, 0.62, 0], '#b8474a'], ['cil', [0.355, 0.355, 0.13], [0, 0.6, 0], '#f1e6cf'],
+        ['caja', [0.07, 0.4, 0.24], [-0.33, 0.38, 0], '#4d6c93'], ['caja', [0.07, 0.4, 0.24], [0.33, 0.38, 0], '#4d6c93'], ['bola', [0.11, 0.11, 0.11], [0, 1.1, 0], '#f1e6cf']],
       y: [['caja', [0.95, 0.16, 0.5], [0, 0.1, 0], '#4d6c93'], ['caja', [0.95, 0.16, 0.5], [0, 0.27, 0], '#e6d8bb'], ['caja', [0.95, 0.16, 0.5], [0, 0.44, 0], '#b8474a']],
     },
   };
@@ -64,7 +66,7 @@
     ['bola', [0.12, 0.09, 0.05], [x - 0.34, y, 1.18], '#c8423a'], ['cono', [0.2, 0.5, 0], [x + 0.42, y, 0.72], '#e3d6bf', -50]];
   const FONDO = {
     // Horno de barro con su boca encendida y chimenea, y un mostrador con costales de harina.
-    pan: [['caja', [4.4, 2.4, 1.2], [2.6, 12.4, 0.6], '#b9a48e'], ['bola', [2, 1.9, 1.25], [2.6, 12.4, 1.2], '#b5673f'], ['cil', [0.62, 0.62, 0.12], [2.6, 11.12, 1.72], '#4a2c20', 'frente'], ['cil', [0.44, 0.44, 0.16], [2.6, 11.08, 1.66], '#f0913a', 'frente'],
+    pan: [['caja', [4.4, 2.4, 1.2], [2.6, 12.4, 0.6], '#b9a48e'], ['bola', [2, 1.15, 1.6], [2.6, 12.45, 1.2], '#b5673f'], ['cil', [0.78, 0.78, 0.3], [2.6, 11.35, 1.85], '#7d4630', 'frente'], ['cil', [0.6, 0.6, 0.34], [2.6, 11.32, 1.82], '#3a221a', 'frente'], ['cil', [0.4, 0.4, 0.38], [2.6, 11.29, 1.68], '#f0913a', 'frente'],
       ['cil', [0.3, 0.34, 1.8], [3.3, 12.9, 3.4], '#8d5a40'], ['caja', [3.6, 1.3, 1.3], [7.7, 12.6, 0.65], '#a8845c'], ['caja', [3.8, 1.5, 0.12], [7.7, 12.6, 1.36], '#d8c3a0'],
       ['cil', [0.5, 0.58, 1.1], [6.8, 12.6, 1.95], '#f1e9da'], ['cil', [0.5, 0.58, 1.1], [8, 12.6, 1.95], '#f1e9da'], ['bola', [0.4, 0.3, 0.4], [8.95, 12.5, 1.65], '#d9a35c']],
     // Banco de trabajo con tablas, un tronco en caballetes y un panel con herramientas.
@@ -121,7 +123,7 @@
     plano: d => dibujar(d),
     vista: d => vistaDe(d),
     clave: d => JSON.stringify([d.caso, d.vista || null]),
-    distancia: 10.6,
+    distancia: 11.4,
     tocar: o => (o && o.userData && o.userData.dice) || '',
     forma: d => d.caso,
     construir(T, grupo, d, e, h) {
@@ -199,7 +201,7 @@
       const V = (x, y, a) => new T.Vector3(...S(x, y, a)), arriba = new T.Vector3(0, 1, 0);
       const tubo = (m, a, b) => { const v = b.clone().sub(a), L = v.length(); m.visible = L > 1e-4; if (!m.visible) return; m.position.copy(a).addScaledVector(v, 0.5); m.quaternion.setFromUnitVectors(arriba, v.normalize()); m.scale.set(1, L, 1); };
       const a = d.k * d.esc, hay = d.nivel.length > 1, [n0, n2] = d.nivel;
-      q.kk.position.copy(V(5, 5, a + 0.02)); h.moverEtiqueta(q.eK, V(10.5, 10.5, a), `k = ${soles(d.k)}`);
+      q.kk.position.copy(V(5, 5, a + 0.02)); h.moverEtiqueta(q.eK, V(10.5, 0.6, a), `k = ${soles(d.k)}`);
       q.corte.visible = q.sombra.visible = hay;
       if (hay) { tubo(q.corte, V(n0[0], n0[1], a), V(n2[0], n2[1], a)); tubo(q.sombra, V(n0[0], n0[1], 0.06), V(n2[0], n2[1], 0.06)); }
       q.cimas.forEach(m => { m.visible = d.llego; });
@@ -209,9 +211,10 @@
       q.poste.material = q.bola.material = p.factible ? q.violeta : q.gris;
       tubo(q.poste, V(p.x, p.y, 0), V(p.x, p.y, tope)); q.bola.position.copy(V(p.x, p.y, tope));
       q.eZ.classList.toggle('c-f', p.factible);
-      h.moverEtiqueta(q.eZ, V(p.x, p.y, tope + 0.9), p.factible ? `Z = ${soles(p.z)}` : 'no se puede');
+      h.moverEtiqueta(q.eZ, V(p.x + 2.5, p.y + 1, tope + 0.7),   // a la derecha del poste: a la izquierda está el rótulo de y
+         p.factible ? `Z = ${soles(p.z)}` : 'no se puede');
       q.xs.forEach(m => { m.count = d.x.n; m.visible = d.x.n > 0; }); q.ys.forEach(m => { m.count = d.y.n; m.visible = d.y.n > 0; });
-      h.moverEtiqueta(q.eX, V(6.4, -2.4, 0), `x = ${d.x.n} ${d.x.nombre}`); h.moverEtiqueta(q.eY, V(-2.4, 5.6, 0), `y = ${d.y.n} ${d.y.nombre}`);
+      h.moverEtiqueta(q.eX, V(5.4, -3.7, 0), `${mayus(d.x.nombre)}: x = ${d.x.n}`); h.moverEtiqueta(q.eY, V(-2.4, 5.4, 1.9), `${mayus(d.y.nombre)}: y = ${d.y.n}`);
       return true;
     },
   };
