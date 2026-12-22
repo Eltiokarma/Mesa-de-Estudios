@@ -47,7 +47,7 @@ test('el tiempo y la vista no rearman; mallas ≤ 60 y triángulos ≤ 20 000 en
   for (const caso of G.CASOS) for (const g of [-720, 0, 390, 720]) {
     const d = G.escena({ caso, g, t: 1 }).datos, grupo = new T.Group();
     for (const t of [0, 0.35, 0.7]) assert.equal(P.forma(G.escena({ caso, g, t, mira: 'lado' }).datos), P.forma(d));
-    const h = { SEG: 32, varCss: (n, x) => x, oscuro: () => false, etiqueta: () => ({}), moverEtiqueta() {}, material: (c, o) => new T.MeshPhongMaterial(Object.assign({ color: new T.Color(c) }, o || {})) };
+    const h = { SEG: 32, varCss: (n, x) => x, oscuro: () => false, etiqueta: () => ({ style: {} }), moverEtiqueta() {}, material: (c, o) => new T.MeshPhongMaterial(Object.assign({ color: new T.Color(c) }, o || {})) };
     P.SPEC.construir(T, grupo, d, {}, h);
     let mallas = 0, tri = 0;
     grupo.traverse(o => { if (!o.isMesh) return; mallas++; const ge = o.geometry; tri += (ge.index ? ge.index.count : ge.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); });

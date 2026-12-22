@@ -167,7 +167,7 @@
         const pa = pon(new T.ConeGeometry(0.13, 0.27, 4), OBJ.blanco, [0.75, 1.33, 0], gira); pa.scale.z = 0.35;
       } else if (d.caso === 'cano') {
         // Pared de losetas (solo de frente), cuerpo de bronce, pico, chorro y un lavadero con agua.
-        pon(new T.PlaneGeometry(22, 17), OBJ.loseta, [0, -0.5, -7.5]);
+        pon(new T.PlaneGeometry(22, 17), OBJ.loseta, [0, -0.5, -7.5], marco, { emissive: new T.Color(OBJ.loseta), emissiveIntensity: 0.3 });
         const j = []; for (let x = -11; x <= 11; x += 4.4) j.push([x, -9, -7.45], [x, 8, -7.45]); for (let y = -9; y <= 8; y += 4.25) j.push([-11, y, -7.45], [11, y, -7.45]);
         lineas(j, OBJ.piedraOsc);
         barra([0, -0.6, -7.5], [0, -0.6, 4.2], 0.85, OBJ.bronce); cil(1.6, 1.6, 0.4, OBJ.bronce, [0, -0.6, -7.2]).rotation.x = Math.PI / 2;
@@ -182,9 +182,9 @@
         bola(0.75, OBJ.aceroOsc, [3.9, 4, 0], gira); for (const p of [[-3.9, 4, 0], [0, 4, 3.9], [0, 4, -3.9]]) bola(0.62, OBJ.acero, p, gira);
       } else {
         // Reloj de pared: el marco está acostado, así que y sale de la pared hacia el alumno.
-        const w = pon(new T.PlaneGeometry(50, 44), OBJ.pared, [0, -2.2, 0]); w.rotation.x = -Math.PI / 2;
+        const w = pon(new T.PlaneGeometry(50, 44), OBJ.pared, [0, -2.2, 0], marco, { emissive: new T.Color(OBJ.pared), emissiveIntensity: 0.3 }); w.rotation.x = -Math.PI / 2;
         const z = pon(new T.PlaneGeometry(50, 5), OBJ.madera, [0, -2.1, 19.5]); z.rotation.x = -Math.PI / 2;
-        cil(14.2, 14.2, 2, OBJ.esfera, [0, -1.1, 0], marco, 48);
+        cil(14.2, 14.2, 2, OBJ.esfera, [0, -1.1, 0], marco, 48).material.emissive = new T.Color('#6b675e');
         const aro = pon(new T.TorusGeometry(14.3, 0.8, 10, 48), OBJ.aro, [0, -0.6, 0]); aro.rotation.x = Math.PI / 2;
         const m = (r, L, an, lista) => copias(new T.BoxGeometry(L, 0.2, an), OBJ.aro, lista.map(a => ({ en: pol(r, a, 0), ry: rad(a) })));
         m(12.1, 2, 0.7, Array.from({ length: 12 }, (_, i) => i * 30)); m(12.8, 0.7, 0.22, Array.from({ length: 60 }, (_, i) => i * 6).filter(a => a % 30));
@@ -207,10 +207,10 @@
       }
       const alza = pon(new T.CylinderGeometry(1, 1, 1, 10), c.real ? CO : tinta, [c.r, 0, 0], brazo); const ra = (c.real ? 0.032 : 0.012) * u;
       const E = (r, a, y) => new T.Vector3(...G().punto(d, r, a, y));
-      h.etiqueta(E(c.r * 0.92, 0, c.h0 - 0.36 * u), 'lado inicial');
+      const eI = h.etiqueta(E(c.r, 0, c.h0), 'lado inicial');
       const eT = h.etiqueta(E(c.r, 0, c.h0), d.rotulo, { color: 'c-h' }), eS = d.rotuloSube ? h.etiqueta(E(c.r, 0, c.h0), d.rotuloSube, { color: 'c-o' }) : null;
       gira.userData.texto = d.alt;
-      grupo.userData.vivos = { gira, brazo, cinta, punta, alza, ra, N, eT, eS, agua, hora, E, llego: null };
+      grupo.userData.vivos = { gira, brazo, cinta, punta, alza, ra, N, eI, eT, eS, agua, hora, E, llego: null };
       SPEC.mover(T, grupo, d, e, h);
       return { tocables: [gira], aria: alt(d) };
     },
@@ -227,8 +227,15 @@
       if (q.agua) { const r = 0.62 * Math.sqrt(Math.max(0, d.abierto) / 4); q.agua.visible = r > 1e-3; if (q.agua.visible) q.agua.scale.set(r, 4.8, r); }
       if (q.hora) q.hora.rotation.y = rad(-210 + d.horario);
       const dy = 0.3 / d.escala;
-      h.moverEtiqueta(q.eT, q.E(c.r, d.ga, y + dy), d.rotulo);
-      if (q.eS) h.moverEtiqueta(q.eS, q.E(c.r * 0.72, d.ga, c.h0 + d.alto / 2), d.rotuloSube);
+      // Rótulos: arriba de la punta y debajo del lado inicial (al revés si baja); por el eje (y en el reloj), afuera de la cinta y a los lados,
+      // para que no se encimen cuando los dos lados quedan cerca. Por el eje la altura no se ve: su rótulo se oculta.
+      const eje = d.mira === 'eje', plano2 = eje || d.caso === 'reloj', s = d.g < 0 ? -1 : 1;
+      if (plano2) { h.moverEtiqueta(q.eI, q.E(c.r * 1.14, -16 * s, eje ? Math.max(y, c.h0) : c.h0)); h.moverEtiqueta(q.eT, q.E(c.r * 1.14, d.ga + 16 * s, y), d.rotulo); }
+      else {
+        h.moverEtiqueta(q.eI, d.caso === 'danza' ? q.E(c.r * 1.12, -20, c.h0 + 0.04) : q.E(c.r * 0.92, 0, c.h0 + (d.alto < 0 ? 0.3 : -0.36) / d.escala));
+        h.moverEtiqueta(q.eT, q.E(c.r, d.ga, y + (d.alto < 0 ? -1.2 * dy : dy)), d.rotulo);
+      }
+      if (q.eS) { q.eS.style.visibility = eje ? 'hidden' : ''; h.moverEtiqueta(q.eS, q.E(c.r * 0.72, d.ga, c.h0 + d.alto / 2), d.rotuloSube); }
       return true;
     },
   };
