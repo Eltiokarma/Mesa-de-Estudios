@@ -17,9 +17,9 @@
  *                   de la lectura.
  *
  * datos = { modo: 'varilla', a, L, vista? }  ·  { modo: 'diedro', phi, p, vista? }  ·  { modo: 'aula', sit, a, b, c, vista? }
- * Colores (los de la unidad): lo dado naranja (c-o), lo perpendicular turquesa (c-i), la proyección o la otra cara
- * verde (c-d), el ángulo pedido rojo (c-h). En el aula, sin verde (como la teoría): la recta que se estudia en naranja,
- * la perpendicular o la distancia en turquesa, el ángulo en carmín y lo que está en el piso o la otra recta en tinta.
+ * Colores (los de la unidad, sin verde): lo dado o la recta que se estudia naranja (c-o), lo perpendicular o la distancia
+ * turquesa (c-i), el ángulo carmín (c-h) y, en tinta, lo que está en el piso (la sombra y su pie H), la otra recta y la
+ * otra cara del diedro. La sombra y la cara que se abre iban en verde hasta el 22 dic (pedido de Gerson).
  *
  * Vida y atmósfera (Mesa 3.0): la atmósfera común (SPEC.ambiente, nucleo/kit/ambiente3d.js); en el aula, piso de
  * tablas, paredes con zócalo, pizarra con un cubo dibujado a tiza y una ventana, todo en tonos de la cáscara (nada se
@@ -133,7 +133,7 @@
       const r = Math.min(0.7, 0.45 * d.p);
       return {
         g, centro: [0, 0.9, 0.6],
-        caras: [{ pts: piso, color: 'c-i', op: 0.16 }, { pts: otra, color: 'c-d', op: 0.2 },
+        caras: [{ pts: piso, color: 'c-i', op: 0.16 }, { pts: otra, color: 'tinta', op: 0.12 },
           ...(g.dentro ? [] : [{ pts: [[-X, 0, 0], [X, 0, 0], [X, 0, -L], [-X, 0, -L]], color: 'c-i', op: 0.06, disc: true }])],
         segs: [{ de: [-X, 0, 0], a: [X, 0, 0], color: 'tinta', grosor: 2 },
           { de: [0, 0, 0], a: [0, 0, Math.max(d.p, 1.2)], color: 'c-i', grosor: 1 }, { de: [0, 0, 0], a: g.P, color: 'c-o', grosor: 2 },
@@ -151,13 +151,13 @@
     return {
       g, centro: suma(por(dirH, 0.75), [0, 0.8, 0]),
       caras: [{ pts: [[-Lp / 2, 0, -Lp / 2], [Lp / 2, 0, -Lp / 2], [Lp / 2, 0, Lp / 2], [-Lp / 2, 0, Lp / 2]].map(p => suma(p, por(dirH, 0.9))), color: 'piso', op: 0.5 }],
-      segs: [{ de: g.A, a: g.B, color: 'c-o', grosor: 2 }, ...(g.sombra > 1e-9 ? [{ de: g.A, a: g.H, color: 'c-d', grosor: 2 }] : []),
+      segs: [{ de: g.A, a: g.B, color: 'c-o', grosor: 2 }, ...(g.sombra > 1e-9 ? [{ de: g.A, a: g.H, color: 'tinta', grosor: 2 }] : []),
         ...(g.altura > 1e-9 && g.sombra > 1e-9 ? [{ de: g.B, a: g.H, color: 'c-i', grosor: 1, disc: true }] : [])],
-      puntos: [{ p: g.A, color: 'tinta' }, { p: g.B, color: 'c-o' }, ...(g.sombra > 1e-9 ? [{ p: g.H, color: 'c-d' }] : [])],
+      puntos: [{ p: g.A, color: 'tinta' }, { p: g.B, color: 'c-o' }, ...(g.sombra > 1e-9 ? [{ p: g.H, color: 'tinta' }] : [])],
       recto: g.sombra > 1e-9 && g.altura > 1e-9 ? [{ en: g.H, a: vert, b: por(dirH, -1) }] : [],
       arcos: d.a > 0 && d.a < 90 ? [{ pts: arco(g.A, dirH, unit(g.B), r), color: 'c-h' }] : [],
       rotulos: [{ p: [0, -0.3, 0], texto: 'A', color: '', letra: true }, { p: suma(g.B, [0, 0.3, 0]), texto: 'B', color: 'c-o', letra: true },
-        ...(g.sombra > 1e-9 ? [{ p: suma(g.H, por(dirH, 0.3)), texto: 'H', color: 'c-d', letra: true }] : []),
+        ...(g.sombra > 1e-9 ? [{ p: suma(g.H, por(dirH, 0.3)), texto: 'H', color: '', letra: true }] : []),
         ...(d.a > 0 && d.a < 90 ? [{ p: por(unit(suma(dirH, unit(g.B))), r + 0.3), texto: 'α', color: 'c-h', letra: true }] : [])],
     };
   }
@@ -185,7 +185,7 @@
   }
 
   // ---------- Respaldo plano ----------
-  const COLOR = { 'c-o': 'var(--c-o, #a95300)', 'c-i': 'var(--c-i, #0f8a8a)', 'c-d': 'var(--c-d, #2f8f4e)', 'c-h': 'var(--c-h, #c0392b)', tinta: 'currentColor', piso: 'var(--sub, #8a7f99)', arista: 'var(--sub, #8a7f99)', '': 'currentColor' };
+  const COLOR = { 'c-o': 'var(--c-o, #a95300)', 'c-i': 'var(--c-i, #0f8a8a)', 'c-h': 'var(--c-h, #c0392b)', tinta: 'currentColor', piso: 'var(--sub, #8a7f99)', arista: 'var(--sub, #8a7f99)', '': 'currentColor' };
   function plano(d) {
     const v = vistaDe(d), F = figura(d), E = 58, W = 320, H = 250;
     const p2 = p => { const q = S.proyectar(resta(p, F.centro), v); return [W / 2 + q[0] * E, H / 2 - q[1] * E]; };
