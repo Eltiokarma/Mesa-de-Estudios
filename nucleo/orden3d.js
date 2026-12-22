@@ -28,7 +28,7 @@
     edificio: { puestos: [P(0, 0, 0.85, 0), P(0, 0, -0.85, 180), P(0, 1.5, 0.85, 0), P(0, 1.5, -0.85, 180)], espera: P(-1.75, 0, 1.6, 0), paso: [0.62, 0, 0] },
     butacas: { puestos: [-1.5, -0.5, 0.5, 1.5].map(x => P(x, 0.12, 0.35, 180)), espera: P(-1.5, 0, -0.85, 180), paso: [0.7, 0, 0] },
     mesa: { puestos: [P(0, 0.1, 1.3, 180), P(1.3, 0.1, 0, 270), P(0, 0.1, -1.3, 0), P(-1.3, 0.1, 0, 90)], espera: P(-2, 0, -1.9, 0), paso: [0.62, 0, 0] },
-    calle: { puestos: [P(-1, 0, 1.05, 180), P(-1, 0, -1.05, 0), P(1, 0, 1.05, 180), P(1, 0, -1.05, 0)], espera: P(-2.35, 0, 0, 90), paso: [0, 0, 0.5] },
+    calle: { puestos: [P(-1, 0, 1.05, 180), P(-1, 0, -1.05, 0), P(1, 0, 1.05, 180), P(1, 0, -1.05, 0)], espera: P(-2.2, 0, 1.05, 90), paso: [0, 0, 0.45] },
   };
   const CASOS = Object.keys(LUGARES);
   // Relaciones entre puestos (1 a 4), medidas en el lugar. A la derecha: el vecino que queda del lado de su mano derecha.
