@@ -26,50 +26,34 @@
       for (const o of p.opciones) { if (o.ec) o.ec = cortes(o.ec); else o.texto = pega(o.texto); if (o.porque) o.porque = pega(o.porque); } }
     return k; } });
 
-  const suma = { id: 'dos-que-se-suman', nombre: 'Una suma de senos o cosenos',
-    senal: 'Dos razones iguales, con ángulos distintos, se suman.',
-    regla: ['sen α + sen β = 2 sen M cos D', '   ·   ', 'cos α + cos β = 2 cos M cos D', '   ·   ', 'M = ', F('α + β', '2'), ' ,  D = ', F('α − β', '2')],
+  // Las cuatro transformaciones a producto en una sola familia: hay que distinguir cuál toca.
+  const dosRazones = { id: 'suma-o-resta-a-producto', nombre: 'Dos razones iguales, a producto',
+    senal: 'Dos razones iguales, con ángulos distintos, se suman o se restan.',
+    regla: ['sen α + sen β = 2 sen M cos D', '   ·   ', 'sen α − sen β = 2 cos M sen D', '   ·   ', 'cos α + cos β = 2 cos M cos D', '   ·   ', 'cos α − cos β = −2 sen M sen D', '   ·   ', 'M = ', F('α + β', '2'), ' ,  D = ', F('α − β', '2')],
     generar(rng) {
-      const deg = rng.moneda(), u = unidad(rng, deg), [M, D] = deg ? enGrados(rng, [30, 60, 40, 50, 55]) : rng.elegir(MEDIOS), f = rng.elegir(['sen', 'cos']), fn = FN[f], g = rng.moneda();
-      const [P, Q] = g ? [M + D, M - D] : [M - D, M + D], a = u.a, val = x => fn(u.v(P)(x)) + fn(u.v(Q)(x)), pr = (h, i) => [`2 ${h} ${a(M)} ${i} ${a(D)}`];
-      const v = (h, i, w = 1) => x => w * 2 * FN[h](u.v(M)(x)) * FN[i](u.v(D)(x));
-      const nota = deg && (M === 30 || M === 60) ? { raiz: (f === 'sen') === (M === 60) } : null;
-      return { pide: 'Escribe la suma como un producto.', clave: `${u.k}${f}${P}-${Q}`, vale: val, ...u.extra, expresion: [m('a', `${f} ${a(P)}`), ' + ', m('b', `${f} ${a(Q)}`)],
+      const deg = rng.moneda(), u = unidad(rng, deg), [M, D] = deg ? enGrados(rng, [30, 60, 40, 50, 55]) : rng.elegir(MEDIOS), f = rng.elegir(['sen', 'cos']), fn = FN[f], mas = rng.moneda(), g = rng.moneda();
+      const [P, Q] = g ? [M + D, M - D] : [M - D, M + D], a = u.a, val = x => fn(u.v(P)(x)) + (mas ? 1 : -1) * fn(u.v(Q)(x));
+      // Razones del producto [con M, con D] y su signo.
+      const [h, i] = mas ? [f, 'cos'] : [otra(f), 'sen'], w = mas ? 1 : (g ? 1 : -1) * (f === 'sen' ? 1 : -1), sg = z => (z < 0 ? '−' : '');
+      const sin = (y, z) => [`${y} ${a(M)} ${z} ${a(D)}`], pr = (z, k = 2, mm = M, dd = D) => [`${sg(z)}${k === 1 ? '' : `${k} `}${h} ${a(mm)} ${i} ${a(dd)}`];
+      const v = (z, k = 2, mm = M, dd = D) => x => z * k * FN[h](u.v(mm)(x)) * FN[i](u.v(dd)(x));
+      const DE = { 'sen cos': 'una suma de senos', 'cos sen': 'una resta de senos', 'cos cos': 'una suma de cosenos', 'sen sen': 'una resta de cosenos' };
+      const aqui = `Aquí se ${mas ? 'suman' : 'restan'} ${f === 'sen' ? 'senos' : 'cosenos'}.`, sd = `${g ? '' : '−'}${a(D)}`;
+      const forma = ([y, z]) => (y === h && z === i ? { ec: sin(y, z), bien: true } : { ec: sin(y, z), porque: `Ese sale de ${DE[`${y} ${z}`]}. ${aqui}` });
+      const signo = mas ? 'En la suma no aparece un menos: el coseno de la semidiferencia vale lo mismo en cualquier orden.'
+        : `En el orden de la resta, la semidiferencia es ${sd}.${f === 'cos' ? g ? ' Como la resta de cosenos trae un menos, queda el menos.' : ' La resta de cosenos trae otro menos: los dos se compensan.' : g ? ' Es positiva: no aparece un menos.' : ' Su seno cambia de signo.'}`;
+      const nota = mas && deg && (M === 30 || M === 60) ? { raiz: (f === 'sen') === (M === 60) } : null;
+      const fin = { 'sen cos': 'En la suma de senos, el seno se queda con la semisuma.', 'cos sen': 'En la resta de senos, el coseno se queda con la semisuma.', 'cos cos': 'La suma de cosenos da dos cosenos.', 'sen sen': 'La resta de cosenos da dos senos, y el signo depende del orden.' }[`${h} ${i}`];
+      return { pide: 'Reduce la expresión.', clave: `${u.k}${f}${mas}${P}-${Q}`, vale: val, ...u.extra, expresion: [m('a', `${f} ${a(P)}`), mas ? ' + ' : ' − ', m('b', `${f} ${a(Q)}`)],
         pasos: [
-          { pregunta: '¿Qué dos ángulos llevará el producto?', opciones: [
-            { texto: `${a(M)} y ${a(D)}`, bien: true },
-            { texto: `${a(2 * M)} y ${a(2 * D)}`, porque: 'Esos son la suma y la diferencia de los ángulos. Falta la mitad de cada una.' },
-            { texto: `${a(M + D)} y ${a(M - D)}`, porque: 'Esos son los ángulos de la suma. El producto lleva la semisuma y la semidiferencia.' }] },
-          { pregunta: '¿Qué producto sale?', opciones: [
-            { ec: pr(f, 'cos'), bien: true, vale: val },
-            f === 'sen' ? { ec: pr('cos', 'sen'), vale: v('cos', 'sen'), porque: 'Ese sale de una resta de senos. En la suma, el seno se queda con la semisuma.' } : { ec: pr('sen', 'cos'), vale: v('sen', 'cos'), porque: 'Ese sale de una suma de senos. Aquí se suman cosenos.' },
-            f === 'sen' ? { ec: pr('cos', 'cos'), vale: v('cos', 'cos'), porque: 'Ese sale de una suma de cosenos. Aquí se suman senos.' } : { ec: pr('sen', 'sen'), vale: v('sen', 'sen'), porque: 'Dos senos salen de una resta de cosenos. Aquí se suman.' }],
-          queda: { ec: pr(f, 'cos'), vale: val } }],
-        cierre: nota ? { texto: `La semisuma es notable: ${f} ${M}° vale ${nota.raiz ? '√3/2' : '1/2'}.`, ec: [`2 ${f} ${M}° cos ${D}° = `, ...(nota.raiz ? [rz(3), ` cos ${D}°`] : [`cos ${D}°`])] }
-          : { texto: 'Ya es un producto: se puede simplificar o igualar a cero factor por factor.' } };
-    } };
-
-  const resta = { id: 'dos-que-se-restan', nombre: 'Una resta de senos o cosenos',
-    senal: 'Dos razones iguales, con ángulos distintos, se restan.',
-    regla: ['sen α − sen β = 2 cos M sen D', '   ·   ', 'cos α − cos β = −2 sen M sen D', '   ·   ', 'M = ', F('α + β', '2'), ' ,  D = ', F('α − β', '2')],
-    generar(rng) {
-      const deg = rng.moneda(), u = unidad(rng, deg), [M, D] = deg ? enGrados(rng, [30, 60, 40, 50, 55]) : rng.elegir(MEDIOS), f = rng.elegir(['sen', 'cos']), fn = FN[f], g = rng.moneda();
-      const [P, Q] = g ? [M + D, M - D] : [M - D, M + D], a = u.a, val = x => fn(u.v(P)(x)) - fn(u.v(Q)(x));
-      const h = otra(f), w = (g ? 1 : -1) * (f === 'sen' ? 1 : -1), pr = (i, j, z = 1) => [`${z < 0 ? '−' : ''}2 ${i} ${a(M)} ${j} ${a(D)}`];
-      const v = (i, j, z = 1) => x => z * 2 * FN[i](u.v(M)(x)) * FN[j](u.v(D)(x)), sd = `${g ? '' : '−'}${a(D)}`;
-      return { pide: 'Escribe la resta como un producto.', clave: `${u.k}${f}${P}-${Q}`, vale: val, ...u.extra, expresion: [m('a', `${f} ${a(P)}`), ' − ', m('b', `${f} ${a(Q)}`)],
-        pasos: [
-          { pregunta: 'Sin mirar el signo, ¿qué producto sale?', opciones: [
-            { ec: pr(h, 'sen'), bien: true },
-            f === 'sen' ? { ec: pr('sen', 'cos'), porque: 'Ese sale de una suma de senos. En la resta, las razones se cruzan.' } : { ec: pr('cos', 'cos'), porque: 'Ese sale de una suma de cosenos. La resta de cosenos da dos senos.' },
-            f === 'sen' ? { ec: pr('sen', 'sen'), porque: 'Dos senos salen de una resta de cosenos. Aquí se restan senos.' } : { ec: pr('cos', 'sen'), porque: 'Ese sale de una resta de senos. Aquí se restan cosenos.' }] },
-          { pregunta: '¿Y con su signo?', opciones: [
-            { ec: pr(h, 'sen', w), bien: true, vale: val },
-            { ec: pr(h, 'sen', -w), vale: v(h, 'sen', -w), porque: `En el orden de la resta, la semidiferencia es ${sd}.${f === 'cos' ? g ? ' Como la resta de cosenos trae un menos, queda el menos.' : ' La resta de cosenos trae otro menos: los dos se compensan.' : g ? ' Es positiva: no aparece un menos.' : ' Su seno cambia de signo.'}` },
-            { ec: [`${w < 0 ? '−' : ''}2 ${h} ${a(D)} sen ${a(M)}`], ...(f === 'cos' ? { ec: [`${w < 0 ? '−' : ''}2 sen ${a(2 * M)} sen ${a(2 * D)}`], vale: x => w * 2 * Math.sin(u.v(2 * M)(x)) * Math.sin(u.v(2 * D)(x)), porque: 'Los ángulos del producto son la semisuma y la semidiferencia: falta la mitad de cada uno.' }
-              : { vale: x => w * 2 * Math.cos(u.v(D)(x)) * Math.sin(u.v(M)(x)), porque: `Los ángulos están cambiados: el coseno va con la semisuma, ${a(M)}.` }) }],
-          queda: { ec: pr(h, 'sen', w), vale: val } }],
-        cierre: { texto: f === 'sen' ? 'En la resta de senos, el coseno se queda con la semisuma.' : 'La resta de cosenos da dos senos, y el signo depende del orden.' } };
+          { pregunta: '¿Qué razones lleva el producto?', opciones: [['sen', 'cos'], ['cos', 'sen'], ['cos', 'cos'], ['sen', 'sen']].map(forma) },
+          { pregunta: '¿Y con su número y su signo?', opciones: [
+            { ec: pr(w), bien: true, vale: val },
+            { ec: pr(-w), vale: v(-w), porque: signo },
+            { ec: pr(w, 1), vale: v(w, 1), porque: 'Falta el 2 de adelante: sin él, el producto vale la mitad.' },
+            { ec: pr(w, 2, 2 * M, 2 * D), vale: v(w, 2, 2 * M, 2 * D), porque: 'Los ángulos del producto son la semisuma y la semidiferencia: falta la mitad de cada uno.' }],
+          queda: { ec: pr(w), vale: val } }],
+        cierre: nota ? { texto: `La semisuma es notable: ${f} ${M}° vale ${nota.raiz ? '√3/2' : '1/2'}.`, ec: [`2 ${f} ${M}° cos ${D}° = `, ...(nota.raiz ? [rz(3), ` cos ${D}°`] : [`cos ${D}°`])] } : { texto: fin } };
     } };
 
   const fraccion = { id: 'fraccion-de-sumas', nombre: 'Una fracción con los mismos dos ángulos',
@@ -140,10 +124,11 @@
       const fv = (z, h = fn) => x => h(u.v(z)(x)), dos = `2 ${f} ${a(M)} cos ${a(D)}`, x2 = `2 cos ${a(D)}`;
       const L = tipo === 'cuatro' ? [M - D, M - E, M + E, M + D] : [M - D, M, M + D], t = z => `${f} ${a(z)}`, pr = (p, q) => a((p + q) / 2);
       const desord = tipo === 'tres' && rng.moneda() ? [L[1], L[2], L[0]] : tipo === 'cuatro' && rng.moneda() ? [L[1], L[0], L[3], L[2]] : L;
-      const sumaDe = h => desord.map(z => `${h} ${a(z)}`).join(' + '), base = { ...u.extra, pide: 'Reduce la expresión a un producto.', clave: `${u.k}${f}${tipo}${desord}` };
+      const sumaDe = h => desord.map(z => `${h} ${a(z)}`).join(' + '), base = { ...u.extra, pide: 'Reduce la expresión.', clave: `${u.k}${f}${tipo}${desord}` };
       if (tipo === 'cuatro') {
         const val = x => L.reduce((s, z) => s + fv(z)(x), 0), par = (p, q, r, s) => `${t(p)} con ${t(q)}, y ${t(r)} con ${t(s)}`, [l1, l2, l3, l4] = L;
-        const mal = (p, q, r, s) => ({ texto: par(p, q, r, s), porque: `Sus promedios son ${pr(p, q)} y ${pr(r, s)}: distintos. Los extremos van con los extremos.` });
+        // Estas parejas también factorizan (comparten la semidiferencia), así que el porqué lo dice.
+        const mal = (p, q, r, s) => ({ texto: par(p, q, r, s), porque: `También sale, con factor común cos ${a((q - p) / 2)}. Pero sus promedios, ${pr(p, q)} y ${pr(r, s)}, son distintos. Con el mismo promedio queda ${f} ${a(M)}.` });
         return { ...base, vale: val, expresion: [sumaDe(f)], pasos: [
           { pregunta: '¿Qué parejas tienen el mismo promedio?', opciones: [{ texto: par(l1, l4, l2, l3), bien: true }, mal(l1, l2, l3, l4), mal(l1, l3, l2, l4)],
             queda: { ec: [m('a', dos), ' + ', m('b', `2 ${f} ${a(M)} cos ${a(E)}`)], vale: val } },
@@ -215,7 +200,7 @@
       const val = x => ks.reduce((p, z) => p * Math.cos(u.v(A * z)(x)), 1), orden = rng.barajar(ks), c = z => `cos ${ang(z)}`, resto = ks.slice(1).map(c).join(' · ');
       const ult = ks[n - 1], raro = n === 3 ? { ec: [`sen ${ang(2)}`], porque: `Junta cos ${ang(2)} y cos ${ang(4)}, pero cos ${ang(1)} queda suelto. Empieza por el ángulo menor.` } : { ec: [`sen ${ang(2)}`], porque: `Se junta con cos ${ang(2)}, pero cos ${ang(1)} queda suelto. Empieza por el ángulo menor.` };
       const vq = (p, q, k) => x => Math.sin(u.v(A * p)(x)) / (k * Math.sin(u.v(A * q)(x)));
-      return { pide: caso.v ? 'Halla el valor de la expresión.' : 'Reduce la expresión a una fracción.', clave: `${u.k}${A}-${orden}`, vale: val, ...u.extra, expresion: [orden.map(c).join(' · ')],
+      return { pide: caso.v ? 'Halla el valor de la expresión.' : 'Reduce la expresión.', clave: `${u.k}${A}-${orden}`, vale: val, ...u.extra, expresion: [orden.map(c).join(' · ')],
         pasos: [
           { pregunta: '¿Qué factor pones arriba y abajo?', opciones: [
             { ec: [`sen ${ang(1)}`], bien: true }, raro,
@@ -234,5 +219,5 @@
         cierre: caso.v ? { texto: `El seno de ${ang(N)} es ${caso.v[0] === '−' ? `el opuesto del de ${ang(1)}: se cancelan y queda un menos.` : `igual al de ${ang(1)}, y los dos se cancelan.`}`, ec: [F(`sen ${ang(N)}`, `${N} sen ${ang(1)}`), ' = ', ...(caso.v[0] === '−' ? ['−'] : []), F('1', String(N))] } : { texto: 'Cada coseno dejó un 2 abajo y duplicó el ángulo de arriba.' } };
     } };
 
-  return { unidad: 'trigonometria.transformaciones-trigonometricas', familias: [suma, resta, fraccion, producto, parejas, notable, cadena].map(conCortes) };
+  return { unidad: 'trigonometria.transformaciones-trigonometricas', familias: [dosRazones, fraccion, producto, parejas, notable, cadena].map(conCortes) };
 });
