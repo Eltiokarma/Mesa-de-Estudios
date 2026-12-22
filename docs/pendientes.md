@@ -36,20 +36,20 @@ Las tres etapas se terminaron en paralelo, una sesión por etapa, con el mismo m
 - **Pendiente de la app:** «mol/L» se parte cuando «mol» es término del glosario.
 - **Siguiente:** la revisión de Gerson (`docs/revision-14-etapas.md`, más las decisiones de las etapas 15 a 17) y la Etapa 18 (filas en `docs/investigacion/etapas-17-20/`).
 
-## Al 22 dic: publicada la pantalla nueva del laboratorio con 28 mesas de la Mesa 7
+## Al 22 dic: publicadas las 52 mesas de la Mesa 7 y la pantalla nueva del laboratorio
 
-- **En `main` (visto bueno de Gerson, 22 dic):** la pantalla nueva del laboratorio, 28 de las 52 mesas de la Mesa 7 con las correcciones de la auditoría y la muestra 2D de MRU.
-- **Fuera de `main`:** las otras 24 unidades siguen con su versión anterior mientras se corrigen (10 con algo por corregir y 14 con recomendaciones aprobadas; `docs/auditoria-laboratorio.md`, secciones 2 y 4). Su versión completa está en la rama `claude/admiring-pascal-iy5wnz`; los motores y las piezas ya están en `main`, sin uso.
-- **Ojo al integrar:** la rama `claude/admiring-pascal-iy5wnz` ya tiene a `main` incorporado sin perder esas 24. Se integra desde ahí, no copiando archivos sueltos.
+- **En `main` (visto bueno de Gerson, 22 dic; app v331):** la pantalla nueva del laboratorio, las 52 mesas de la Mesa 7 con las correcciones de la auditoría (primero 28 y luego las otras 24) y la muestra 2D de MRU.
+- **Fuera de `main`:** «Juega» y «Mira» con el mismo banco de trabajo y los arreglos chicos de otras pantallas. Están en la rama `claude/admiring-pascal-iy5wnz`, con la suite y el barrido en verde, y esperan el visto bueno de Gerson.
+- **Decisiones abiertas:** `docs/auditoria-laboratorio.md`, sección 11.
 
-## Al 22 dic: auditoría del laboratorio (rama `claude/auditoria-contenido-lab`, sin integrar)
+## Al 22 dic: auditoría del laboratorio (ya en `main`)
 
 - **Hecho:** las 52 mesas 3D de la Mesa 7 auditadas en el navegador (16 piden 3D, 16 piden 2D y 20 tienen casos de las dos clases), 57 problemas corregidos con un commit por unidad, un barrido ligero de las otras 782 mesas y la muestra 2D de MRU, «La pista y su gráfica», junto a la 3D. Todo está en `docs/auditoria-laboratorio.md`.
 - **Para Gerson:** las nueve preguntas abiertas, las mesas que dejan ver una Predice (Regla 3) y el orden propuesto para pasar mesas a 2D (secciones 2, 4 y 7 de ese documento).
 - **22 dic, tarde:** Gerson aprobó publicar las 28 listas y corregir las otras 24; ya están corregidas en la rama (sección 11 del documento: qué cambió, qué queda y siete decisiones para Gerson). Suite entera en verde (16 994 pruebas).
 - **Siguiente:** las siete decisiones de la sección 11 y, con el visto bueno de la muestra de MRU, pasar mesas a 2D en el orden de la sección 7.
 
-## Al 22 dic: pantalla del laboratorio rehecha (rama `claude/laboratorio-pantalla`, sin integrar)
+## Al 22 dic: pantalla del laboratorio rehecha (ya en `main`)
 
 Gerson pidió rehacer la pestaña «Laboratorio» de la teoría: en computadora el dibujo se iba de la pantalla al mover los controles. Ahora es un banco de trabajo (dibujo y lectura fijos, barra de mesa, un solo botón principal, controles que no actúan apagados). El molde, la auditoría con sus números, lo que falta y la lista de fallas de las otras pestañas están en `docs/laboratorio.md`. App v330 en esa rama. Espera el visto bueno de Gerson para integrarse. Siguiente, cuando lo dé: llevar el mismo molde a «Juega» y «Mira» de cada idea, que tienen la misma falla.
 
