@@ -43,7 +43,7 @@ Punto 1 del encargo, mesas que pasan de 833:
 
 «Antes» es el árbol `b7d2705` medido con el mismo barrido. «Primera pantalla lista» = al entrar se ve el dibujo entero y el primer control completo.
 
-Otros números (1366×768): botones por mesa, antes 10 a 45 (mediana 20); ahora 8 a 37 (mediana 15). Un solo botón principal en las 833. Mesas con algún control apagado en su caso inicial: 11; en algún caso, 19 (lista abajo).
+Otros números (1366×768): botones por mesa, antes 9 a 43 (mediana 19); ahora 8 a 37 (mediana 15). Un solo botón principal en las 833. Mesas con algún control apagado en su caso inicial: 11; en algún caso, 19 (lista abajo).
 
 Arrastre con dedo real (protocolo de Chrome) en 360, 390 y tableta, y con ratón en 1366: la manija sigue al dedo, la lectura cambia y la página no se desplaza. Regresión de lo que comparte estilos: «Lee» y «Juega» de cuatro unidades, la lista de ideas, Ejemplos y Glosario, comparados píxel a píxel contra el árbol anterior en 1366 y 360: iguales, salvo 2 px en «Juega» con arrastre (ver «De paso»).
 
