@@ -2358,11 +2358,11 @@
     ],
     dibujo: v => ({ datos: e3(v).datos, estado: {} }),
     lectura: v => {
-      const r = e3(v), q = f(Math.abs(r.dif)), N = { t: f(v.N), color: 'o' };
-      if (r.caso === 'bandeja') return !r.sirve ? ['Con x = ', X(f(v.x)), ' no queda base para la bandeja'] : ['(', X(f(v.x)), ` − 2)² = ${f(r.izq)}: `, r.cumple ? 'se llena justo' : r.dif < 0 ? `se derraman ${q} litros` : `sobra lugar para ${q} litros`];
+      const r = e3(v), q = f(Math.abs(r.dif)), litros = q === '1' ? 'litro' : 'litros', verbo = (uno, varios) => (q === '1' ? uno : varios);
+      if (r.caso === 'bandeja') return !r.sirve ? ['Con x = ', X(f(v.x)), ' no queda base para la bandeja'] : ['(', X(f(v.x)), ` − 2)² = ${f(r.izq)}: `, r.cumple ? 'se llena justo' : r.dif < 0 ? `${verbo('se derrama', 'se derraman')} ${q} ${litros}` : `sobra lugar para ${q} ${litros}`];
       if (r.caso === 'chorro') return [X(f(v.x)), ' · (8 − ', X(f(v.x)), `) = ${f(r.izq)}: el chorro pasa `, r.cumple ? 'por el aro' : `${q} dm ${r.dif < 0 ? 'debajo' : 'encima'}`];
-      if (r.caso === 'balanza') return [`3x + 2 = ${f(r.izq)}; x + ${f(v.N)} = ${f(r.der)}: `, r.cumple ? 'en equilibrio' : `${r.dif < 0 ? 'faltan' : 'sobran'} ${q} kg`];
-      return [`x² + 2x = ${f(r.izq)}: `, r.cumple ? 'justo lo pedido' : `${r.dif < 0 ? 'faltan' : 'sobran'} ${q} m²`];
+      if (r.caso === 'balanza') return [`3x + 2 = ${f(r.izq)}; x + ${f(v.N)} = ${f(r.der)}: `, r.cumple ? 'en equilibrio' : `${r.dif < 0 ? verbo('falta', 'faltan') : verbo('sobra', 'sobran')} ${q} kg`];
+      return [`x² + 2x = ${f(r.izq)}: `, r.cumple ? 'justo lo pedido' : `${r.dif < 0 ? verbo('falta', 'faltan') : verbo('sobra', 'sobran')} ${q} m²`];
     },
     invitaciones: [
       { texto: 'Guarda dos valores de x en que el chorro cruce la misma cinta.',
