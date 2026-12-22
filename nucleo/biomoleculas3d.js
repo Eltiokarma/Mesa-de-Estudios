@@ -50,7 +50,7 @@
     const medio = (p, q) => p.map((x, i) => (x + q[i]) / 2);
     const sale = i => suave(a * n - i);          // la unidad i de una cadena que crece
     if (caso === 'almidon') {
-      const p = helice(caso, n), g = 60 * G; L = n * 0.8 / 6; vueltas = n / 6; alto = L;
+      const p = helice(caso, n), g = 60 * G; L = n * 0.8 / 6; vueltas = n / 6; alto = L; ancho = 1.4;
       p.forEach((c, i) => {
         const s = sale(i), u = [Math.cos(g * i), 0, Math.sin(g * i)];
         anillos.push({ en: c, normal: u, hacia: [0, 1, 0], tam: s }); bola(`k${i}`, [c[0] + u[0] * 0.2, c[1] + 0.05, c[2] + u[2] * 0.2], 0.06, 'brazo', s);
@@ -65,7 +65,7 @@
         if (j < 1) for (const m of [0.38, 0.5, 0.62]) bola(`h${j}_${i}_${m}`, [c[0] + m * SEP, c[1] - 0.08, 0], 0.025, 'puente', s);
       }
     } else if (caso === 'proteina') {
-      const plega = 0.7 + 0.3 * suave(a), p = helice(caso, n, plega), sube = p[1][1]; L = n * sube; vueltas = n / 3.6; alto = n * helice(caso, 2, 0.7)[1][1];
+      const plega = 0.85 + 0.15 * suave(a), p = helice(caso, n, plega), sube = p[1][1]; L = n * sube; vueltas = n / 3.6; alto = n * helice(caso, 2, 0.85)[1][1];
       p.forEach((c, i) => {
         bola(`u${i}`, c, 0.085, 'unidad'); const q = Math.hypot(c[0], c[2]) || 1;
         bola(`r${i}`, [c[0] * (1 + 0.15 / q), c[1], c[2] * (1 + 0.15 / q)], 0.055, 'brazo');
@@ -82,7 +82,7 @@
       }
       cintas.push(...hebras);
     } else {
-      const cis = caso === 'insaturada', p = cadena(n, cis); L = punta(p); dobla = cis ? doblez(p) : 0; alto = 0.2 + Math.max(...p.map(q => -q[1])); ancho = 2;
+      const cis = caso === 'insaturada', p = cadena(n, cis); L = punta(p); dobla = cis ? doblez(p) : 0; alto = 0.2 + Math.max(...p.map(q => -q[1])); ancho = 1.3;
       // Dos grasas: la de atrás se acerca hasta 0,5 nm. En cada una, tres cadenas cuelgan del glicerol, separadas 0,5 nm.
       for (const [m, z] of [[0, 0], [1, -0.5 - 1.2 * (1 - suave(a))]]) {
         for (let j = -1; j <= 1; j++) {
@@ -94,7 +94,7 @@
         }
       }
     }
-    const k = Math.min(3.7 / alto, 2.6 / ancho);
+    const k = Math.min(3.5 / alto, 1.9 / ancho);
     return { caso, n, a, L, vueltas, dobla, datos: { escena: caso, caso, n, k, alto, L, bolas, anillos, tubos, cintas, listo: a >= 1 } };
   }
   return { CASOS, HELICE, escena, helice, cadena, punta, doblez, armado };

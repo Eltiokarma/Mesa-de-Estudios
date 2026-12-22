@@ -20,7 +20,7 @@
     hebra: '#93a3d8', baseA: '#e9a15b', baseT: '#f3d37a', baseG: '#c98fb0', baseC: '#9cc7e6', papa: '#c79a5e', pulpa: '#f1e2a9', apio: '#a9cf8a', hoja: '#83b566', carne: '#c9736b', veta: '#f4ddd2',
     mantequilla: '#f6dc83', papel: '#eceff2', aceite: '#e3bd3f', vidrio: '#dbe7ea', corcho: '#b98d5f', fresa: '#e2616a', pepa: '#f6dfa0' };
   const CHICA = { brazo: 1, puente: 1 };          // bolitas con menos caras
-  const PISO = -2.15, BASE = -1.7, CX = 0.75;
+  const PISO = -2.15, BASE = -1.7, CX = 0.6;
   const vistaDe = d => d.vista || { giro: -24, inclinacion: 13 };
   const aEsc = (d, p) => [CX + p[0] * d.k, BASE + p[1] * d.k, p[2] * d.k];
   function girar(p, giro, inc) {
@@ -37,8 +37,8 @@
     return [[x, y1 - d.L, 0], [x, y1, 0]];
   }
   function anclas(d) {
-    const r = regla(d), [w, y] = [-ancho(d) * 0.8, d.listo ? d.alto : d.alto * 0.8];
-    return { L: { p: [r[1][0], (r[0][1] + r[1][1]) / 2, 0], c: 'c-f' }, unidad: { p: [w, y * 0.98, 0], c: 'c-i' }, une: { p: [w, y * 0.66, 0], c: 'c-d' } };
+    const r = regla(d), y = d.alto;
+    return { L: { p: r[1], c: 'c-f' }, unidad: { p: [0, y * 0.98, 0], c: 'c-i' }, une: { p: [0, y * 0.7, 0], c: 'c-d' } };
   }
   const n1 = x => Math.round(x * 10) / 10;
 
@@ -55,7 +55,7 @@
     }
     s.sort((a, b) => a[0] - b[0]);
     const r = regla(d).map(p2), A = anclas(d), T = d.rotulos || {};
-    const tx = Object.keys(A).filter(k => T[k]).map(k => { const q = p2(A[k].p); return `<text x="${n1(Math.max(4, Math.min(316, q[0] + (k === 'L' ? 5 : 0))))}" y="${n1(q[1])}" text-anchor="${k === 'L' ? 'start' : 'end'}" fill="var(--${A[k].c}, ${VAR[A[k].c]})" font-size="11" font-weight="700">${esc(T[k])}</text>`; });
+    const tx = Object.keys(A).filter(k => T[k]).map(k => { const q = p2(A[k].p); return `<text x="${n1(Math.max(4, Math.min(316, q[0] + (k === 'L' ? 5 : -ancho(d) * d.k * E - 4))))}" y="${n1(q[1])}" text-anchor="${k === 'L' ? 'start' : 'end'}" fill="var(--${A[k].c}, ${VAR[A[k].c]})" font-size="11" font-weight="700">${esc(T[k])}</text>`; });
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" width="320" height="260" role="img" aria-label="${esc(alt(d))} Vista plana." class="kit-svg" font-family="inherit">${s.map(x => x[1]).join('')}${linea(r[0], r[1], css('largo'), 2.5)}${tx.join('')}</svg>`;
   }
 
@@ -77,7 +77,7 @@
 
   const SPEC = {
     ambiente: 'mesa',
-    plano: d => dibujar(d), vista: vistaDe, clave: d => d.caso, distancia: d => d.distancia || 8.2,
+    plano: d => dibujar(d), vista: vistaDe, clave: d => d.caso, distancia: d => d.distancia || 8.8,
     construir(T, grupo, d, e, h) {
       const tono = c => (COLOR[c] ? h.varCss(`--${COLOR[c]}`, VAR[COLOR[c]]) : OBJ[c]), mat = (c, o) => h.material(tono(c), o);
       const pon = (geo, c, p, o, en) => { const m = new T.Mesh(geo, mat(c, o)); m.position.set(...p); (en || grupo).add(m); return m; };
@@ -116,13 +116,17 @@
       for (const [tipo, geo] of [['bolas', geoB], ['tubos', geoT]]) for (const [c, ids] of Object.entries(grupos(d[tipo]))) { const m = new T.InstancedMesh(tipo === 'bolas' && CHICA[c] ? geoC : geo, mat(c), ids.length); m.frustumCulled = false; grupo.add(m); q[tipo].push({ m, ids }); }
       if (d.anillos.length) { q.anillos = new T.InstancedMesh(geoA, mat('unidad'), d.anillos.length); q.anillos.frustumCulled = false; grupo.add(q.anillos); }
       q.cintas = d.cintas.map(() => { const m = new T.Mesh(new T.BufferGeometry(), mat('hebra')); m.frustumCulled = false; grupo.add(m); return m; });
-      q.regla = [0, 1, 2].map(() => pon(new T.CylinderGeometry(0.022, 0.022, 1, 8), 'largo', [0, 0, 0]));
+      q.ancho = ancho(d) * d.k; q.regla = [0, 1, 2].map(() => pon(new T.CylinderGeometry(0.022, 0.022, 1, 8), 'largo', [0, 0, 0]));
       const A = anclas(d), R = d.rotulos || {};
       q.rot = Object.keys(A).filter(k => R[k]).map(k => ({ k, pos: new T.Vector3(), el: h.etiqueta(new T.Vector3(...aEsc(d, A[k].p)), R[k], { color: A[k].c }) }));
       mesa.onBeforeRender = (r, _, cam) => {
         const W = r.domElement.clientWidth, H = r.domElement.clientHeight; if (!W || !H) return;
         const nd = [], cs = q.rot.map((x, i) => {
-          const v = nd[i] = grupo.localToWorld(x.pos.clone()).project(cam), w = x.el.offsetWidth, a = x.el.offsetHeight;
+          // Los nombres van a la izquierda de la figura desde cualquier vista, y L, encima de su regla. Se acercan a la cámara
+          // para que la molécula no los atenúe.
+          const m = grupo.localToWorld(x.pos.clone()), der = new T.Vector3(1, 0, 0).applyQuaternion(cam.quaternion), w = x.el.offsetWidth, a = x.el.offsetHeight;
+          const v = nd[i] = (x.k === 'L' ? m.clone() : m.clone().addScaledVector(der, -(q.ancho + 0.1))).project(cam);
+          v.x -= x.k === 'L' ? 0 : w / W; v.y += x.k === 'L' ? (a + 10) / H : 0; v.z = m.lerp(cam.position, 0.35).project(cam).z;
           return { x: Math.max(w / 2 + 3, Math.min(W - w / 2 - 3, (v.x + 1) / 2 * W)), y: Math.max(a / 2 + 3, Math.min(H - a / 2 - 3, (1 - v.y) / 2 * H)), w, h: a };
         });
         separar(cs).forEach((y, i) => { nd[i].x = 2 * cs[i].x / W - 1; nd[i].y = 1 - 2 * y / H; h.moverEtiqueta(q.rot[i].el, grupo.worldToLocal(nd[i].unproject(cam))); });

@@ -861,14 +861,14 @@
     consigna: 'Elige un alimento y gira una de sus moléculas. Se arma sola, en cámara lenta. Es una maqueta simplificada: no muestra todos los átomos, y la escala cambia en cada caso.',
     controles: [
       { id: 'caso', etiqueta: 'Alimento', opciones: Object.keys(ALIM).map(k => ({ valor: k, texto: ALIM[k].boton })), inicio: 'almidon' },
-      { id: 'n', etiqueta: 'n', color: 'c-i', min: 12, max: 20, paso: 2, inicio: 12, unidad: '', decimales: 0 },
+      { id: 'n', etiqueta: 'n', color: 'c-i', min: 12, max: 20, paso: 2, inicio: 16, unidad: '', decimales: 0 },
       Object.assign({}, TT, { inicio: 4 }),
     ],
     dibujo: val => {
       const e = b3(val), a = ALIM[val.caso];
       const forma = { almidon: 'enrollada en hélice', celulosa: 'recta, junto a otras dos cadenas', proteina: 'plegada en hélice', saturada: 'con sus cadenas rectas', insaturada: `con cadenas que se doblan ${f(e.dobla)}° en el doble enlace`, adn: 'de dos hebras en doble hélice' }[val.caso];
       return { datos: Object.assign(e.datos, {
-        rotulos: { L: `L = ${f(e.L, 1)} nm`, unidad: val.caso === 'adn' ? '' : `${val.n} ${a.unidad}`, une: a.une, comida: a.comida },
+        rotulos: { L: `L = ${f(e.L, 1)} nm`, unidad: `${val.n} ${a.unidad}`, une: a.une, comida: a.comida },
         alt: `${a.comida} Maqueta simplificada de ${a.mol} con ${val.n} ${a.unidad}, ${forma}: mide ${f(e.L, 1)} nm.` }), estado: {} };
     },
     lectura: val => {
