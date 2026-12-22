@@ -74,7 +74,7 @@
     const ab = abertura(t), g = CIERRE * ab, puntas = [];
     const triangulos = [BASE], palos = [];
     for (let i = 0; i < 3; i++) {
-      const A = BASE[i], B = BASE[(i + 1) % 3], M = mas(A, B).map(x => x / 2), fuera = M.map(x => x * 3);
+      const A = BASE[i], B = BASE[(i + 1) % 3], M = mas(A, B).map(x => x / 2), fuera = M.map(x => x * 4);
       const u = mas(B, A, -1).map(x => x / L);
       const P = mas(M, ap(giro(u, -g), mas(fuera, M, -1)));
       puntas.push(P); triangulos.push([A, B, P]); palos.push([A, B], [A, P], [B, P]);
