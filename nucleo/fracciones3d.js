@@ -44,10 +44,10 @@
         datos.celdas.push({ nivel, tipo: 'caja', tam: [W / b, A, D / d],
           en: [-W / 2 + (i + 0.5) * W / b - (nivel ? 0.45 * s1 : 0), A / 2 + (nivel === 2 ? 1.15 * s2 : 0), D / 2 - (j + 0.5) * D / d] });
       }
-      et('todo', [1.35, -0.45, 1.75], 'torta entera: 1', null);
+      et('todo', [0, 3.8, 0], 'torta entera: 1', null);
       et('p', [-1.6, 0.35, 1.75], `primera parte: ${val.p}`, null, s1 > 0.9 && s2 < 0.1);
       et('pq', [-0.7, 2.75, 0], `${val.q} de ${val.p}: ${PQ}`, 'c-o', s2 > 0.9);
-      datos.vista = { giro: -28, inclinacion: 34 }; datos.distancia = 8.6; datos.centro = [0, 0.8, 0];
+      datos.vista = { giro: -28, inclinacion: 34 }; datos.distancia = 9.2; datos.centro = [0, 0.8, 0];
     } else if (val.caso === 'queso') {
       const R = 1.6, A = 1.5, mitad = Math.PI * a / b, ini = Math.PI / 2 - mitad;   // la parte tomada queda mirando al frente
       for (let i = 0; i < b; i++) for (let j = 0; j < d; j++) {
@@ -55,26 +55,27 @@
         datos.celdas.push({ nivel, tipo: 'cuna', r: R, a0: ini + 2 * Math.PI * i / b, a1: ini + 2 * Math.PI * (i + 1) / b, alto: A / d,
           en: [0, (cap + 0.5) * A / d + (nivel === 2 ? 0.95 * s2 : 0), nivel ? 0.4 * s1 : 0] });
       }
-      et('todo', [1.3, -0.45, 1.9], 'queso entero: 1', null);
+      et('todo', [0, 3.7, 0], 'queso entero: 1', null);
       et('p', [-0.4, 0.3, 2.35], `primera parte: ${val.p}`, null, s1 > 0.9 && s2 < 0.1);
       et('pq', [0, 3.05, 0], `${val.q} de ${val.p}: ${PQ}`, 'c-o', s2 > 0.9);
       datos.vista = { giro: -24, inclinacion: 26 }; datos.distancia = 8.8; datos.centro = [0, 1.05, 0];
     } else if (val.caso === 'tanque') {
       const A = 2.6;
       datos.tanque = { alto: A, x: 1.15, lado: 1.6, n1: p * s1 - p * q * s2, n2: p * q * s2, b, chorro: s1 > 0 && s1 < 1, pasa: s2 > 0 && s2 < 1 };
-      et('todo', [-1.15, A + 0.75, 0], 'tanque lleno: 1', null);
-      et('p', [-1.15, 1.2, 1.1], `se llena: ${val.p}`, null, s1 > 0.9 && s2 < 0.1);
-      et('queda', [-1.15, -0.4, 1.1], `queda: ${tx(r.queda)}`, 'c-h', s2 > 0.9);
-      et('pq', [1.15, A + 0.2, 0], `${val.q} de ${val.p}: ${PQ}`, 'c-o', s2 > 0.9);
+      et('todo', [-1.15, A + 0.95, 0], 'tanque lleno: 1', null);
+      et('p', [-1.15, 2.3, 0], `se llena: ${val.p}`, null, s1 > 0.9 && s2 < 0.1);
+      et('queda', [-1.15, 1.75, 0], `queda: ${tx(r.queda)}`, 'c-h', s2 > 0.9);
+      et('pq', [1.15, A + 0.3, 0], `${val.q} de ${val.p}: ${PQ}`, 'c-o', s2 > 0.9);
       datos.vista = { giro: -22, inclinacion: 18 }; datos.distancia = 9.2; datos.centro = [0, 1.4, 0];
     } else {
       const x = pelota(p, q, t);
-      datos.bola = { en: [x.x, x.y, 0], radio: 0.2 };
+      datos.bola = { en: [x.x, x.y, 0], radio: 0.24 };
+      datos.rastro = Array.from({ length: 73 }, (_, i) => { const g = pelota(p, q, i / 72); return [g.x, g.y + 0.24, 0]; });
       datos.topes = [[-1.5, H], [0, H * p], [1.5 + 1.5, H * p * q]].map(([x0, y], i) => ({ x: x0, y, b: [1, b, d][i], nivel: i }));
       et('todo', [-1.5, H + 0.6, 0], 'altura inicial: 1', null);
-      et('p', [0, H * p + 0.6 - 0.35 * (p > 0.7 ? 1 : 0), 0], `1.er rebote: ${val.p}`, null, x.x > -0.05);
+      et('p', [0, H * p + 0.6, 0], `1.er rebote: ${val.p}`, null, x.x > -0.05);
       et('pq', [2.55, H * p * q + 0.5, 0], `${val.q} de ${val.p}: ${PQ}`, 'c-o', t >= 0.98);
-      datos.vista = { giro: -18, inclinacion: 14 }; datos.distancia = 10; datos.centro = [0.6, 1.5, 0];
+      datos.vista = { giro: -18, inclinacion: 14 }; datos.distancia = 9.8; datos.centro = [0.75, 1.6, 0];
     }
     datos.alt = { torta: `Una torta cortada en ${b} columnas y ${d} filas: ${r.trozos} trozos iguales. ${val.q} de ${val.p} son ${r.tomados} trozos, ${PQ} de la torta.`,
       queso: `Un queso cortado en ${b} cuñas y ${d} capas: ${r.trozos} trozos iguales. ${val.q} de ${val.p} son ${r.tomados} trozos, ${PQ} del queso.`,

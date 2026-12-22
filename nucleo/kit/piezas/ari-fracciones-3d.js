@@ -17,7 +17,7 @@
   const rad = g => g * Math.PI / 180;
   const VAR = { 'c-o': '#a95300', 'c-h': '#c02a5c' };
   const OBJ = { masa: '#e6cfa0', crema: '#fbf3e6', crema1: '#f0d9bd', queso: '#f1dc93', queso1: '#e3c26c', madera: '#b99a78', plato: '#dfe5ea', patas: '#7d6450',
-    piso: '#cfc7bb', pasto: '#9fb08d', agua: '#6fa9d6', vidrio: '#b9d0de', acero: '#8a949e', poste: '#efe9df', raya: '#6a625a', maceta: '#b98c78', hoja: '#7f9a72', loza: '#8fa9bf' };
+    piso: '#cfc7bb', pasto: '#9fb08d', agua: '#6fa9d6', vidrio: '#b9d0de', acero: '#8a949e', poste: '#a9b3bd', raya: '#6a625a', maceta: '#b98c78', hoja: '#7f9a72', loza: '#8fa9bf' };
   const K = 0.8;
   const cen = d => d.centro || [0, 0, 0];
   const aEsc = (d, p) => p.map((x, i) => (x - cen(d)[i]) * K);
@@ -64,8 +64,9 @@
       if (niv > 1e-6) pol(esq([x, niv * T.alto / 2, 0], [T.lado, niv * T.alto, T.lado]), col, 'kit-agua');
       pol(esq([x, T.alto / 2, 0], [T.lado, T.alto, T.lado]), OBJ.vidrio, 'kit-tanque', 0.2);
     }
-    for (const p of d.topes || []) pol(esq([p.x, p.y / 2, -0.35], [0.12, p.y, 0.05]), p.nivel === 2 ? O : OBJ.poste, 'kit-tope');
+    for (const p of d.topes || []) pol(esq([p.x, p.y / 2, -0.35], [0.2, p.y, 0.06]), p.nivel === 2 ? O : OBJ.poste, 'kit-tope');
     F.sort((a, b) => a.z - b.z);
+    if (d.rastro) F.push({ s: `<polyline points="${d.rastro.map(q => p2(q).map(n).join(',')).join(' ')}" fill="none" stroke="${O}" stroke-width="1.5" stroke-dasharray="3 3"/>` });
     if (d.bola) { const [x, y] = p2([d.bola.en[0], d.bola.en[1] + d.bola.radio, 0]); F.push({ s: `<circle class="kit-bola" cx="${n(x)}" cy="${n(y)}" r="${n(d.bola.radio * K * E)}" fill="${O}"/>` }); }
     const base = escenario(d)[0], suelo = `<polygon points="${casco(esq(base[1], base[2]))}" fill="${OBJ[base[3]]}"/>`;
     const tx = d.etiquetas.filter(e => e.ver).map(e => { const [x, y] = p2(e.en); return `<text x="${n(Math.max(62, Math.min(W - 62, x)))}" y="${n(Math.max(14, Math.min(HH - 6, y)))}" text-anchor="middle" font-size="12" font-weight="700" fill="${e.color ? `var(--${e.color}, ${VAR[e.color]})` : 'currentColor'}">${esc(e.texto)}</text>`; });
@@ -118,12 +119,14 @@
       }
       if (d.bola) {
         for (const p of d.topes) {
-          malla(cajaG([0.12, p.y, 0.05]), p.nivel === 2 ? O : OBJ.poste, V([p.x, p.y / 2, -0.35]));
+          malla(cajaG([0.2, p.y, 0.06]), p.nivel === 2 ? O : OBJ.poste, V([p.x, p.y / 2, -0.35]));
           malla(cajaG([0.7, 0.05, 0.06]), p.nivel === 2 ? O : OBJ.raya, V([p.x, p.y, -0.35]));
         }
         const L = [], [t0, t1, t2] = d.topes;   // rayas: el entero en b partes en el 1.er poste; la altura p en d partes en el 2.º
         for (const [q, alto, k] of [[t0, t0.y, t1.b], [t1, t1.y, t2.b]]) for (let i = 1; i < k; i++) L.push(V([q.x - 0.22, alto * i / k, -0.31]), V([q.x + 0.22, alto * i / k, -0.31]));
         grupo.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(L), borde.clone()));
+        // El recorrido, punteado: a cada altura le toca su arco.
+        grupo.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(d.rastro.slice(0, 72).map(V)), new T.LineBasicMaterial({ color: new T.Color(O) })));
         bola = malla(new T.SphereGeometry(d.bola.radio * K, h.SEG, h.SEG / 2), O);
       }
       const etq = d.etiquetas.map(q => h.etiqueta(V(q.en), q.texto, q.color ? { color: q.color } : {}));
