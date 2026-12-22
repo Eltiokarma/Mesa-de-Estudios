@@ -160,7 +160,7 @@
       // Partículas: una malla repetida por clase.
       const SOBRE = { O: 'Oxígeno', H: 'Hidrógeno', C: 'Carbono', I: 'Yodo: dos átomos por molécula', Na: 'Ion sodio, Na⁺', Cl: 'Ion cloruro, Cl⁻', arena: 'Grano de arena', hierro: 'Limadura de hierro' };
       for (const g of lista(d.grupos)) {
-        const geo = g.ejes ? new T.CylinderGeometry(g.r * K, g.r * K, g.largo * K, 6) : g.el === 'arena' ? new T.IcosahedronGeometry(g.r * K, 0) : new T.SphereGeometry(g.r * K, g.r > 0.05 ? 12 : 8, g.r > 0.05 ? 8 : 6);
+        const geo = g.ejes ? new T.CylinderGeometry(g.r * K, g.r * K, g.largo * K, 6) : g.el === 'arena' ? new T.IcosahedronGeometry(g.r * K, 0) : new T.SphereGeometry(g.r * K, g.r <= 0.05 ? 8 : g.puntos.length > 60 ? 10 : 12, g.r <= 0.05 ? 6 : g.puntos.length > 60 ? 7 : 8);
         const x = new T.InstancedMesh(geo, mat(colorDe(g.el, osc)), g.puntos.length); x.frustumCulled = false; grupo.add(x); vivos.grupos.push(x);
         dice(x, (SOBRE[g.el] || g.el) + '.');
       }
