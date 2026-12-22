@@ -6982,7 +6982,9 @@
       "archivo": "/contenido/teoria/razonamiento-matematico/traslados-y-puntos-cardinales.js",
       "requiere": [
        "/nucleo/kit/piezas/rm-plano.js",
-       "/nucleo/kit/piezas/rm-fichas.js"
+       "/nucleo/kit/piezas/rm-fichas.js",
+       "/nucleo/rutas3d.js",
+       "/nucleo/kit/piezas/rm-rutas-3d.js"
       ],
       "ideas": 3,
       "titulos": {
@@ -6990,7 +6992,7 @@
        "torre-que-se-muda": "La torre que se muda",
        "pasar-un-numero": "Pasar un número, mover el doble"
       },
-      "terminos": 26
+      "terminos": 28
      }
     },
     {
@@ -7557,7 +7559,7 @@
        "tabla-de-goles": "Cada gol se anota dos veces",
        "suficiencia": "Alcanza si la respuesta es única"
       },
-      "terminos": 52
+      "terminos": 53
      }
     },
     {
