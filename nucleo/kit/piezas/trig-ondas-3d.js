@@ -3,7 +3,7 @@
  * y = A sen(Bx + C) + D, y un papel que avanza detrás y guarda la onda. Un muelle con su marea y una lancha, una bicicleta
  * en su soporte con un foco atado a un rayo, un bloque que cuelga de un resorte y una cuerda de guitarra sobre el mástil.
  * De costado se ve la onda en el papel; de canto, solo el vaivén (o la vuelta de la rueda); desde arriba, la forma de la
- * cuerda. No calcula nada (regla 1): las alturas y los puntos vienen de nucleo/ondas3d.js.
+ * cuerda; por detrás, el papel es un velo y la onda se ve al revés, con el lugar al fondo. No calcula nada (regla 1): las alturas y los puntos vienen de nucleo/ondas3d.js.
  *
  * datos = lo que devuelve Ondas3D.escena(…).datos: { caso, A, B, C, D, x, y, T, largo, zPapel, altoPapel, foco, giro,
  *   puntos, helice, cuerdas, anchoT, marca, textos: { A, D, T, C, y }, alt }
@@ -37,6 +37,7 @@
   }
   const alt = d => d.alt || 'Algo sube y baja, y un papel que avanza detrás guarda la onda.';
   const R_RUEDA = 2.3;
+  const VELO = 0.3;   // opacidad del papel visto por detrás
 
   // Cajas fijas de cada lugar [centro, tamaño, material]; las comparten el plano y el 3D.
   function escenario(d) {
@@ -121,7 +122,7 @@
   // Mientras corre x solo se mueve; se rearma si cambia el lugar o uno de los números de la onda.
   const forma = d => JSON.stringify([d.caso, d.A, d.B, d.C, d.D]);
   const PROPIAS = { marea: 9, rueda: 15, resorte: 10, cuerda: 8 };
-  const mallas = d => escenario(d).length + 2 + 1 + 3 * 3 + 2 + 1 + PROPIAS[d.caso];   // rodillos, curva, medidas, línea media y marca, punta
+  const mallas = d => escenario(d).length + 1 + 2 + 1 + 3 * 3 + 2 + 1 + PROPIAS[d.caso];   // velo del papel, rodillos, curva, medidas, línea media y marca, punta
 
   // ---------- En vivo ----------
   const SPEC = {
@@ -138,7 +139,14 @@
       const lineas = (a, c) => { const l = new T.LineSegments(new T.BufferGeometry().setFromPoints(a), new T.LineBasicMaterial({ color: new T.Color(c) })); l.frustumCulled = false; grupo.add(l); return l; };
       for (const c of escenario(d)) {
         if (c.redondo) cil(c.tam[0] / 2, c.tam[0] / 2, c.tam[1], OBJ[c.mat], c.en);
-        else if (c.mat === 'papel') { const m = new T.Mesh(new T.BoxGeometry(c.tam[0] * K, c.tam[1] * K, c.tam[2] * K), new T.MeshBasicMaterial({ color: new T.Color(OBJ.papel) })); m.position.copy(V(c.en)); grupo.add(m); }
+        else if (c.mat === 'papel') {
+          // El papel tiene dos caras (auditoría del 22 dic: al girar más de un cuarto de vuelta tapaba la onda y el objeto,
+          // y la escena parecía vacía). De frente es opaco; por detrás es un velo que deja ver la onda y el lugar.
+          const geo = new T.PlaneGeometry(c.tam[0] * K, c.tam[1] * K), en = V([c.en[0], c.en[1], c.en[2] + c.tam[2] / 2]);
+          const cara = new T.Mesh(geo, new T.MeshBasicMaterial({ color: new T.Color(OBJ.papel), side: T.FrontSide }));
+          const velo = new T.Mesh(geo, new T.MeshBasicMaterial({ color: new T.Color(OBJ.papel), side: T.BackSide, transparent: true, opacity: VELO, depthWrite: false }));
+          for (const m of [cara, velo]) { m.position.copy(en); grupo.add(m); }
+        }
         else cub(c.tam, OBJ[c.mat], c.en);
       }
       const z = d.zPapel, L = d.largo, Hp = d.altoPapel, vivos = {};
@@ -164,13 +172,16 @@
         const hor = m.id === 'T', l = Math.hypot(m.a[0] - m.de[0], m.a[1] - m.de[1]), mid = m.de.map((q, i) => (q + m.a[i]) / 2);
         sobre(cub(hor ? [l, 0.11, 0.06] : [0.11, l, 0.06], color(m.color), mid));
         for (const q of [m.de, m.a]) sobre(cub(hor ? [0.08, 0.5, 0.06] : [0.5, 0.08, 0.06], color(m.color), q));
-        h.etiqueta(V(m.etq), m.rotulo, { color: m.color });
+        // Las barras de A, D y T se dibujan siempre encima: sus rótulos tampoco se atenúan cuando el trazo pasa delante.
+        h.etiqueta(V(m.etq), m.rotulo, { color: m.color }).style.opacity = '1';
       }
       cub([L, 0.05, 0.02], color('c-d'), [-L / 2, d.D, z + 0.01]);
       vivos.marca = pon(new T.SphereGeometry(0.17 * K, h.SEG, 12), color('c-i'));
       vivos.raya0 = lineas([new T.Vector3(), new T.Vector3()], color('c-i'));
       vivos.eC = h.etiqueta(V(d.marca), d.textos.C, { color: 'c-i' });
       vivos.eY = h.etiqueta(V(d.foco), d.textos.y, {});
+      // Con la escena girada el lugar queda delante de estos rótulos: se leen igual, sin atenuarse.
+      vivos.eC.style.opacity = '1'; vivos.eY.style.opacity = '1';
       vivos.punta = pon(new T.SphereGeometry(0.15 * K, h.SEG, 12), OBJ.tinta);
       // Lo que se mueve en cada lugar.
       const q = new T.Group(); grupo.add(q); vivos.q = q;
