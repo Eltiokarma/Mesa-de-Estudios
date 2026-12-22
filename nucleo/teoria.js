@@ -212,6 +212,11 @@
         else if (c.inicio < c.min || c.inicio > c.max) mal(d, `control ${c.id}: inicio fuera de rango`);
         else if (Math.abs(ajustar(c, c.inicio) - c.inicio) > 1e-9) mal(d, `control ${c.id}: inicio ${c.inicio} no cae en la grilla min + k·paso`);
         if (c.color && !Ecuacion.COLORES.includes(c.color)) mal(d, `control ${c.id}: color ${c.color}`);
+        if (c.tope !== undefined && !c.opciones) {
+          const t = typeof c.tope === 'function' ? c.tope(inicio(j)) : NaN;
+          if (!(t >= c.min && t <= c.max)) mal(d, `control ${c.id}: tope(valores) debe dar un número entre min y max`);
+          else if (c.inicio > t) mal(d, `control ${c.id}: inicio por encima de su tope`);
+        }
       }
       if (typeof j.dibujo !== 'function') { mal(d, 'dibujo(valores) debe ser una función'); return; }
       const base = inicio(j);
@@ -220,6 +225,7 @@
         if (c.opciones) for (const op of c.opciones) casos.push(Object.assign({}, base, { [c.id]: op.valor }));
         else casos.push(Object.assign({}, base, { [c.id]: c.min }), Object.assign({}, base, { [c.id]: c.max }));
       }
+      for (const v of casos) acotar(ctr, v);
       for (const v of casos) {
         dibujaCon(`${d} ${JSON.stringify(v)}`, j.dibujo(v), j.pieza || piezaPorDefecto);
         if (typeof j.lectura === 'function') {
@@ -355,7 +361,7 @@
       if (inv.testigo !== undefined) {
         const t = Array.isArray(inv.testigo) ? inv.testigo : null;
         if (!t || !t.length || t.length > 6) { mal(di, 'testigo: lista de 1 a 6 casos { control: valor }'); return; }
-        for (const v of t) for (const c of ctr) if (!v || v[c.id] === undefined || ajustar(c, v[c.id]) !== v[c.id]) { mal(di, `testigo: ${JSON.stringify(v)} no es un caso de la grilla (${c.id})`); return; }
+        for (const v of t) for (const c of ctr) if (!v || v[c.id] === undefined || ajustar(c, v[c.id]) !== v[c.id] || acotar(ctr, Object.assign({}, v))[c.id] !== v[c.id]) { mal(di, `testigo: ${JSON.stringify(v)} no es un caso de la grilla (${c.id})`); return; }
         if (!ok(t[t.length - 1], t)) mal(di, `el testigo no la cumple («${inv.texto}»)`);
         return;
       }
@@ -718,7 +724,22 @@
 
   // Todos los casos de la grilla de controles; si son más de 20 000, una muestra fija (misma semilla siempre).
   // La usan el validador de retos y el «Muéstrame» del laboratorio (app/teoria.js).
+  // Un control numérico puede traer `tope(valores) → número`: su máximo depende de otro control (Mesa 1.0, 16 dic: las
+  // esquinas que se pueden cortar dependen del sólido elegido). acotar baja el valor al tope; la grilla no trae los
+  // casos que lo pasan (no existen para el alumno).
+  function acotar(ctr, v) {
+    for (const c of ctr || []) if (!c.opciones && typeof c.tope === 'function') {
+      const t = ajustar(c, c.tope(v));
+      if (v[c.id] > t) v[c.id] = t;
+    }
+    return v;
+  }
   function grilla(ctr) {
+    const casos = grillaToda(ctr);
+    return ctr.some(c => !c.opciones && typeof c.tope === 'function')
+      ? casos.filter(v => ctr.every(c => c.opciones || typeof c.tope !== 'function' || v[c.id] <= ajustar(c, c.tope(v)))) : casos;
+  }
+  function grillaToda(ctr) {
     const dom = ctr.map(c => c.opciones ? c.opciones.map(o => o.valor)
       : Array.from({ length: Math.floor((c.max - c.min) / c.paso + 1e-9) + 1 }, (_, k) => ajustar(c, c.min + k * c.paso)));
     const total = dom.reduce((n, d) => n * d.length, 1);
@@ -755,8 +776,8 @@
   function actuan(juego, valores) {
     const ctr = (juego && juego.controles) || [], arr = (juego && juego.arrastres) || [], out = {};
     const memo = new Map();
-    const firma = v => {
-      const k = JSON.stringify(v);
+    const firma = v0 => {
+      const v = acotar(ctr, Object.assign({}, v0)), k = JSON.stringify(v);   // con tope, el caso que ve el alumno
       if (!memo.has(k)) { let f = null; try {
         f = JSON.stringify([juego.dibujo(v), juego.lectura ? juego.lectura(v) : '', arr.map(a => a.donde(v))], (kk, x) => (typeof x === 'function' ? '' : x));
       } catch (e) { f = null; } memo.set(k, f); }
@@ -825,6 +846,6 @@
 
   // Las faltas de una unidad con calidad 2 que una excepción con fecha deja pasar (la lista de pendientes de la unidad).
   const pendientes = (def, o = {}) => (def && def.calidad >= 2 && Reglas ? Reglas.aplicar(def, o, api).pendientes.map(h => `${h.donde}: [${h.regla}] ${h.que} (pendiente desde ${h.fecha}: ${h.motivo})`) : []);
-  const api = { unidad, unidades, problemas, pendientes, plano, inicio, ajustar, grilla, actuan, barajar, ordenAhoraTu, figuraRegla, ejemplosAbiertos, numerosDe, textoSVG, textoMundo, PERSONAJES, ACTUACION, PRESUPUESTO, MOMENTOS, momentosDe, PASOS_RESUELTO, palabras };
+  const api = { unidad, unidades, problemas, pendientes, plano, inicio, ajustar, acotar, grilla, actuan, barajar, ordenAhoraTu, figuraRegla, ejemplosAbiertos, numerosDe, textoSVG, textoMundo, PERSONAJES, ACTUACION, PRESUPUESTO, MOMENTOS, momentosDe, PASOS_RESUELTO, palabras };
   return api;
 });

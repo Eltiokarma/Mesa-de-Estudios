@@ -1856,12 +1856,63 @@
     ],
   };
 
+  // ---------- Corta las esquinas (Mesa 1.0, dic 2026: laboratorio 3D, exploración libre, sin predicciones) ----------
+  // El sólido cortado y su conteo los calcula nucleo/solidos3d.js (recortar) a través de la pieza geo-esquinas-3d:
+  // los retos cuentan lo mismo que se dibuja (regla 1). Cada corte entra animado; la cara nueva sale en naranja.
+  const memoE = new Map();
+  const cE = v => { const k = `${v.solido},${v.k},${v.q}`; if (!memoE.has(k)) memoE.set(k, S3().recortar(v.solido, v.k, v.q / 100).conteo); return memoE.get(k); };
+  const SOL_E = [['cubo', 'Cubo'], ['tetraedro', 'Tetraedro'], ['octaedro', 'Octaedro'], ['dodecaedro', 'Dodecaedro'], ['icosaedro', 'Icosaedro'],
+    ['prisma-3', 'Prisma triangular'], ['prisma-5', 'Prisma pentagonal'], ['prisma-6', 'Prisma hexagonal'], ['piramide-4', 'Pirámide cuadrada'], ['piramide-5', 'Pirámide pentagonal']];
+  // Cuántas esquinas tiene cada sólido: el tope del control (no se cortan más de las que hay).
+  const ESQUINAS = Object.fromEntries(SOL_E.map(([id]) => [id, S3().poliedro(id).vertices.length]));
+  const mismoCaso = (a, b) => a.solido === b.solido && a.k === b.k && a.q === b.q;
+  const delTodo = x => (x.solido === 'dodecaedro' || x.solido === 'icosaedro') && x.q === 50 && cE(x).V === 30;
+  const mesaEsquinas3d = {
+    id: 'esquinas-3d', titulo: 'Corta las esquinas', pieza: 'geo-esquinas-3d',
+    consigna: 'Elige un sólido y córtale esquinas con − y +. Gíralo con el dedo: cada corte deja una cara nueva, en naranja.',
+    controles: [
+      { id: 'solido', etiqueta: 'Sólido', opciones: SOL_E.map(([valor, texto]) => ({ valor, texto })) },
+      { id: 'k', etiqueta: 'esquinas cortadas', min: 0, max: Math.max(...Object.values(ESQUINAS)), paso: 1, inicio: 0, unidad: '', decimales: 0, tope: v => ESQUINAS[v.solido] },
+      { id: 'q', etiqueta: 'profundidad del corte', min: 10, max: 50, paso: 10, inicio: 30, unidad: '%', decimales: 0 },
+    ],
+    dibujo: v => ({ datos: { solido: v.solido, k: Math.min(v.k, ESQUINAS[v.solido]), q: v.q / 100 }, estado: {} }),
+    lectura: v => { const { C, V, A } = cE(v); return [dO(`${C} caras`), ' + ', dI(`${V} vértices`), ' = ', dF(`${A} aristas`), ' + 2']; },
+    invitaciones: [
+      { texto: 'Corta el cubo hasta que tenga 10 vértices.',
+        logrado: v => v.solido === 'cubo' && cE(v).V === 10,
+        bien: 'Se va 1 vértice y salen 3: 8 − 1 + 3 = 10. Y 7 + 10 = 15 + 2.',
+        pista: 'Con el cubo, corta una sola esquina.' },
+      { texto: 'Corta las 8 esquinas del cubo sin que los cortes se toquen.',
+        logrado: v => v.solido === 'cubo' && cE(v).V === 24,
+        bien: '8 triángulos nuevos y 6 octágonos: 14 caras, 24 vértices y 36 aristas.',
+        pista: 'Las 8 esquinas, con la profundidad por debajo del 50 %.' },
+      { texto: 'Corta el tetraedro del todo: sus 4 esquinas, hasta la mitad de la arista.',
+        logrado: v => v.solido === 'tetraedro' && v.k >= 4 && v.q === 50,
+        bien: '¡Queda un octaedro! Los cortes se tocan en la mitad de cada arista.',
+        pista: 'Tetraedro, 4 esquinas y profundidad 50 %.' },
+      { texto: 'Arma un balón: corta las 12 esquinas del icosaedro sin que los cortes se toquen.',
+        logrado: v => v.solido === 'icosaedro' && cE(v).V === 60,
+        bien: '12 pentágonos nuevos y 20 hexágonos: los 32 parches del balón clásico.',
+        pista: 'Icosaedro, sus 12 esquinas y profundidad por debajo del 50 %.' },
+      { texto: 'Guarda dos sólidos cortados con las mismas aristas y distinto número de caras.',
+        logrado: (v, guardados) => v.k > 0 && guardados.some(g => g.k > 0 && cE(g).A === cE(v).A && cE(g).C !== cE(v).C)
+          && guardados.some(g => mismoCaso(g, v)),
+        bien: 'Mismas aristas, otras caras: los vértices compensan. C + V = A + 2 en los dos.',
+        pista: 'Prueba el cubo con 4 cortes y el octaedro con 3.' },
+      { texto: 'Corta del todo el dodecaedro y el icosaedro, y guarda los dos.',
+        logrado: (v, guardados) => delTodo(v) && guardados.some(g => delTodo(g) && g.solido !== v.solido) && guardados.some(g => mismoCaso(g, v)),
+        bien: 'Quedan iguales: 32 caras, 30 vértices y 60 aristas. Son conjugados y se encuentran.',
+        pista: 'Todas las esquinas y profundidad 50 %, en cada uno.' },
+    ],
+  };
+
+
   return {
     unidad: 'geometria.poliedros',
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/solidos3d.js', '/nucleo/kit/piezas/geo-poliedro-3d.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/solidos3d.js', '/nucleo/kit/piezas/geo-poliedro-3d.js', '/nucleo/kit/piezas/geo-esquinas-3d.js'],
     historia: {
       texto: 'En una carta de 1750, Leonhard Euler anotó una relación entre las caras, los vértices y las aristas de los sólidos que estudiaba. En 1813, Simon Lhuilier examinó sólidos con agujeros y mostró que allí la cuenta falla. La relación necesitaba condiciones: no bastaba comprobarla en unos cuantos ejemplos.',
       pregunta: '¿Una regla que se cumple en muchos ejemplos vale para todos?',
@@ -1922,8 +1973,9 @@
         ejemplos: ['Cada cara de un cubo tiene 2 diagonales.', 'En un cubo de arista a, la diagonal de una cara mide a√2.', 'Una varilla echada sobre el fondo de una caja, de esquina a esquina, sigue esa diagonal.'] },
     ],
     // Laboratorio: cada mesa dice a qué idea pertenece (Gerson, 16 nov).
-    laboratorio: [mesaPliegue3d, mesaFamilias, mesaVertice, mesaPlaton],
+    laboratorio: [mesaEsquinas3d, mesaPliegue3d, mesaFamilias, mesaVertice, mesaPlaton],
     laboratorioIdeas: {
+      'esquinas-3d': ['euler'],
       'desarrollo-3d': ['elementos'],
       familias: ['euler'],
       vertice: ['regulares'],

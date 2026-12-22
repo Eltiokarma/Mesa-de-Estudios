@@ -154,3 +154,153 @@ test('tres pirámides llenan la caja: cada una abc/3, aunque tengan formas disti
   const t = S.poliedro('tetraedro'), a = largo(resta(t.vertices[0], t.vertices[1]));
   assert.ok(casi(S.volumen(t), a ** 3 / (6 * Math.SQRT2), 1e-9));
 });
+
+// ---------- Cortar esquinas (Mesa 1.0). Conteos hechos a mano: cada corte que no toca a otro quita 1 vértice de grado g
+// y pone g vértices, g aristas y 1 cara; con q = 1/2 los cortes vecinos se tocan en la mitad de la arista, que desaparece.
+test('cortar esquinas: conteos verificados a mano', () => {
+  const casos = [
+    ['cubo', 1, 0.3, [7, 10, 15]],         // 6 + 1 caras; 8 − 1 + 3 vértices; 12 + 3 aristas
+    ['cubo', 8, 0.3, [14, 24, 36]],        // cubo truncado: 6 octógonos y 8 triángulos
+    ['cubo', 8, 0.5, [14, 12, 24]],        // cuboctaedro: un vértice en la mitad de cada arista del cubo
+    ['cubo', 2, 0.5, [8, 11, 17]],         // dos esquinas vecinas que se tocan: la arista entre ellas desaparece
+    ['tetraedro', 4, 0.3, [8, 12, 18]],    // tetraedro truncado
+    ['tetraedro', 4, 0.5, [8, 6, 12]],     // del todo: queda un octaedro
+    ['octaedro', 6, 0.3, [14, 24, 36]],    // octaedro truncado: 8 hexágonos y 6 cuadrados
+    ['octaedro', 6, 0.5, [14, 12, 24]],    // del todo: también un cuboctaedro
+    ['octaedro', 3, 0.3, [11, 15, 24]],    // cada corte de un vértice de grado 4: +1 cara, +3 vértices, +4 aristas
+    ['piramide-4', 1, 0.3, [6, 8, 12]],    // sin la punta: tronco de pirámide
+    ['prisma-3', 6, 0.3, [11, 18, 27]],
+    ['cubo', 0, 0.3, [6, 8, 12]],
+  ];
+  for (const [id, k, q, [C, V, A]] of casos) {
+    const r = S.recortar(id, k, q), c = r.conteo;
+    assert.deepEqual([c.C, c.V, c.A], [C, V, A], `${id} k=${k} q=${q}`);
+    assert.equal(c.C + c.V, c.A + 2, `${id}: Euler`);
+    assert.equal(r.nuevas.filter(Boolean).length, Math.min(k, S.poliedro(id).vertices.length), `${id}: caras nuevas`);
+  }
+});
+
+test('cortar una esquina del cubo: triángulo equilátero y el volumen que se va (a mano)', () => {
+  // Cubo de arista 2; el corte a la fracción q deja un triángulo equilátero de lado 2q·√2 y quita una pirámide de
+  // volumen (2q)³ / 6.
+  for (const q of [0.1, 0.3, 0.5]) {
+    const r = S.recortar('cubo', 1, q), k = r.nuevas.indexOf(true), f = r.caras[k];
+    assert.equal(f.length, 3);
+    for (let j = 0; j < 3; j++) assert.ok(casi(largo(resta(r.vertices[f[j]], r.vertices[f[(j + 1) % 3]])), 2 * q * Math.SQRT2, 1e-9));
+    assert.ok(casi(S.volumen(r), 8 - (2 * q) ** 3 / 6, 1e-9), `q = ${q}`);
+  }
+});
+
+test('el tetraedro truncado del todo es un octaedro regular de arista la mitad', () => {
+  const T = S.poliedro('tetraedro'), a = largo(resta(T.vertices[0], T.vertices[1]));
+  const r = S.recortar('tetraedro', 4, 0.5), L = S.aristas(r).map(([i, j]) => largo(resta(r.vertices[i], r.vertices[j])));
+  assert.ok(L.every(x => casi(x, a / 2, 1e-9)));
+  assert.ok(r.caras.every(f => f.length === 3));
+});
+
+// Sólidos de la segunda vuelta (Mesa 1.0, 16 dic). A mano: un vértice de grado g cortado sin tocar a otro da +1 cara,
+// +(g − 1) vértices y +g aristas; con q = 1/2, todos cortados, queda un vértice en la mitad de cada arista (V = A del
+// sólido), cada uno de grado 4 (A = 2V) y las caras son las de antes más una por vértice.
+test('cortar esquinas de los sólidos nuevos: conteos a mano', () => {
+  const casos = [
+    ['dodecaedro', 20, 0.3, [32, 60, 90]],   // 12 decágonos y 20 triángulos
+    ['dodecaedro', 20, 0.5, [32, 30, 60]],   // icosidodecaedro
+    ['icosaedro', 12, 0.3, [32, 60, 90]],    // icosaedro truncado: 12 pentágonos y 20 hexágonos (el balón)
+    ['icosaedro', 12, 0.5, [32, 30, 60]],    // también el icosidodecaedro
+    ['icosaedro', 1, 0.3, [21, 16, 35]],     // grado 5: +1, +4, +5
+    ['prisma-5', 10, 0.3, [17, 30, 45]],
+    ['prisma-5', 10, 0.5, [17, 15, 30]],
+    ['prisma-6', 12, 0.3, [20, 36, 54]],
+    ['prisma-6', 12, 0.5, [20, 18, 36]],
+    ['piramide-5', 6, 0.3, [12, 20, 30]],    // punta de grado 5 y 5 vértices de grado 3: V = 5 + 5 · 3
+    ['piramide-5', 6, 0.5, [12, 10, 20]],
+  ];
+  for (const [id, k, q, [C, V, A]] of casos) {
+    const r = S.recortar(id, k, q), c = r.conteo;
+    assert.deepEqual([c.C, c.V, c.A], [C, V, A], `${id} k=${k} q=${q}`);
+    assert.equal(r.nuevas.filter(Boolean).length, k, `${id}: caras nuevas`);
+  }
+});
+
+test('el sólido cortado: caras hacia afuera, cada vértice en 3 caras o más, y el icosaedro truncado con sus hexágonos', () => {
+  for (const id of ['cubo', 'tetraedro', 'octaedro', 'dodecaedro', 'icosaedro', 'prisma-3', 'prisma-5', 'prisma-6', 'piramide-4', 'piramide-5'])
+    for (const q of [0.2, 0.5]) for (const k of [1, 3, 20]) {
+      const r = S.recortar(id, k, q), g = centro(r.vertices);
+      for (const f of r.caras) {
+        const n = cruz(resta(r.vertices[f[1]], r.vertices[f[0]]), resta(r.vertices[f[2]], r.vertices[f[0]]));
+        assert.ok(punto(n, resta(centro(f.map(i => r.vertices[i])), g)) > 0, `${id} ${k} ${q}: cara al revés`);
+      }
+      r.vertices.forEach((p, i) => assert.ok(r.caras.filter(f => f.includes(i)).length >= 3, `${id} ${k} ${q}: vértice suelto`));
+    }
+  const b = S.recortar('icosaedro', 12, 0.3), lados = b.caras.map(f => f.length).sort((x, y) => x - y);
+  assert.deepEqual([lados.filter(n => n === 5).length, lados.filter(n => n === 6).length], [12, 20]);
+});
+
+test('el orden de las esquinas: primero la de adelante y arriba; recortar no corta más de las que hay', () => {
+  const P = S.poliedro('cubo'), o = S.ordenEsquinas(P);
+  assert.deepEqual(P.vertices[o[0]], [1, 1, 1]);
+  assert.equal(new Set(o).size, 8);
+  assert.deepEqual(S.recortar('tetraedro', 8, 0.3).conteo, S.recortar('tetraedro', 4, 0.3).conteo);
+  assert.equal(S.recortar('piramide-4', 1, 0.3).caras.length, 6);   // la primera es la punta
+});
+
+test('familias con base de n lados: las cuentas de libro y Euler, de 3 a 12 lados', () => {
+  const libro = { prisma: n => [n + 2, 2 * n, 3 * n], piramide: n => [n + 1, n + 1, 2 * n], bipiramide: n => [2 * n, n + 2, 3 * n] };
+  for (const [tipo, f] of Object.entries(libro)) for (let n = 3; n <= 12; n++) {
+    const P = S.familia(tipo, n), c = S.conteo(P);
+    assert.deepEqual([c.C, c.V, c.A], f(n), `${tipo} ${n}`);
+    assert.ok(largo(centro(P.vertices)) < 1e-9, `${tipo} ${n}: centrado`);
+  }
+  assert.match(S.familia('prisma', 5).nombre, /^prisma de base pentagonal$/);
+  assert.match(S.familia('bipiramide', 11).nombre, /^bipirámide con base de 11 lados$/);
+  assert.throws(() => S.familia('prisma', 2));
+  // Desarrollo del prisma de la familia: plano en t = 0 y armado en t = 1.
+  const P = S.apoyar(S.familia('prisma', 5)), d0 = S.desarrollo(P, 0), y0 = d0.caras[d0.raiz][0][1];
+  for (const f of d0.caras) for (const p of f) assert.ok(Math.abs(p[1] - y0) < 1e-7);
+});
+
+test('polígonos en un vértice: lado 1, ángulo interior en el vértice, hueco 360° − m·α y cierre exacto', () => {
+  const interior = n => 180 * (n - 2) / n;
+  for (const n of [3, 4, 5, 6]) for (let m = 3; m <= 6; m++) for (const s of [0, 0.4, 1]) {
+    const v = S.vertice(n, m, s), dos = (a, b) => largo(resta(a, b));
+    assert.equal(v.piezas.length, m);
+    assert.ok(casi(v.suma, m * interior(n), 1e-9));
+    for (const [k, f] of v.piezas.entries()) {
+      assert.equal(f.length, n);
+      f.forEach((p, i) => assert.ok(casi(dos(p, f[(i + 1) % n]), 1, 1e-9), `${n},${m}: lado`));
+      // Su ángulo en O es el interior, y sus dos lados en O van por los rayos k y k + 1.
+      const a = unit(f[1]), b = unit(f[n - 1]);
+      assert.ok(casi(Math.acos(punto(a, b)) * 180 / Math.PI, interior(n), 1e-7), `${n},${m}: ángulo en O`);
+      assert.ok(dos(f[1], v.rayos[k]) < 1e-9 && dos(f[n - 1], v.rayos[k + 1]) < 1e-9, `${n},${m}: rayos`);
+      // Cada pieza es plana.
+      const nr = unit(cruz(f[1], f[n - 1]));
+      for (const p of f) assert.ok(Math.abs(punto(nr, p)) < 1e-9, `${n},${m}: pieza plana`);
+    }
+    if (v.cierra) {
+      if (s === 0) assert.ok(casi(v.hueco, 360 - m * interior(n), 1e-7), `${n},${m}: hueco plano`);
+      if (s === 1) assert.ok(dos(v.rayos[0], v.rayos[m]) < 1e-9, `${n},${m}: el hueco no se cierra`);
+      else assert.ok(dos(v.rayos[0], v.rayos[m]) > 1e-3, `${n},${m}: cerrado antes de tiempo`);
+    } else {
+      assert.ok(m * interior(n) >= 360 - 1e-9 && v.hueco === 0 && v.solido === null);
+      for (const f of v.piezas) for (const p of f) assert.ok(Math.abs(p[1]) < 1e-9, `${n},${m}: con 360° o más queda plano`);
+    }
+  }
+  // Solo cinco cierran: los cinco poliedros regulares.
+  const cierran = [];
+  for (const n of [3, 4, 5, 6]) for (let m = 3; m <= 6; m++) if (S.vertice(n, m, 1).cierra) cierran.push(`${n},${m}:${S.vertice(n, m, 1).solido}`);
+  assert.deepEqual(cierran.sort(), ['3,3:tetraedro', '3,4:octaedro', '3,5:icosaedro', '4,3:cubo', '5,3:dodecaedro']);
+});
+
+test('el vértice cerrado es un vértice del poliedro regular: sus piezas son las caras que llegan al ápice', () => {
+  for (const [n, m] of [[3, 3], [4, 3], [3, 4], [5, 3], [3, 5]]) {
+    const v = S.vertice(n, m, 1), P = S.solidoDeVertice(n, m), W = P.vertices;
+    assert.equal(P.id, v.solido);
+    assert.ok(largo(W[P.apice]) < 1e-9);
+    assert.ok(W.every((p, i) => i === P.apice || p[1] < 0), `${P.id}: el resto queda abajo`);
+    S.aristas(P).forEach(([a, b]) => assert.ok(casi(largo(resta(W[a], W[b])), 1, 1e-9), `${P.id}: arista 1`));
+    const delApice = P.caras.filter(f => f.includes(P.apice)).map(f => f.map(i => W[i]));
+    assert.equal(delApice.length, m);
+    for (const f of v.piezas) assert.ok(delApice.some(g => f.every(p => g.some(q => largo(resta(p, q)) < 1e-7))), `${P.id}: pieza sin cara`);
+  }
+  assert.equal(S.solidoDeVertice(6, 3), null);
+});

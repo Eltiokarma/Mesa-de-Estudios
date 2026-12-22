@@ -5541,7 +5541,8 @@
       "requiere": [
        "/nucleo/kit/piezas/geo-figura.js",
        "/nucleo/solidos3d.js",
-       "/nucleo/kit/piezas/geo-poliedro-3d.js"
+       "/nucleo/kit/piezas/geo-poliedro-3d.js",
+       "/nucleo/kit/piezas/geo-esquinas-3d.js"
       ],
       "ideas": 4,
       "titulos": {

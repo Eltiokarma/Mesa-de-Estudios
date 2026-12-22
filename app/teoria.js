@@ -1389,6 +1389,7 @@
       const aviso = () => avisoJuego({ minimo: o.minimo, probados: probados.size, mision: !!mis, lograda: misionHecha(),
         valores: ctr.some(c => !c.opciones) || !ctr.length, opciones: ctr.some(c => c.opciones) });
       const pintarJ = (contar = true) => {
+        T.acotar(ctr, vals);      // un control con tope (su máximo depende de otro) nunca lo pasa
         const P = Kit.piezas[j.pieza || o.piezaPorDefecto], dib = j.dibujo(vals);
         // Pieza viva (montar, como quim-molecula-3d): se monta una vez y después solo se actualiza; las demás, SVG.
         if (P.montar) {
@@ -1431,7 +1432,9 @@
           if (!el) continue;
           if (c.opciones) el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(String(vals[c.id]) === b.dataset.v)));
           else {
-            el.querySelector('input').value = vals[c.id];
+            const inp = el.querySelector('input');
+            if (typeof c.tope === 'function') { const t = String(T.ajustar(c, c.tope(vals))); if (inp.max !== t) inp.max = t; }
+            inp.value = vals[c.id];
             // Solo el texto del número (nodeValue): cambiar los nodos dispararía el marcado del glosario en cada cuadro.
             const out = el.querySelector('output'), txt = valorPlano(c, vals[c.id]);
             if (out.childNodes.length === 1 && out.firstChild.nodeType === 3) { if (out.firstChild.nodeValue !== txt) out.firstChild.nodeValue = txt; }
@@ -1504,7 +1507,8 @@
         if (anim && cambio && anim.ids.some(k => k in cambio)) anim.pausar();      // arrastrar lo animado lo detiene
         for (const [k, v] of Object.entries(cambio || {})) {
           const c = ctr.find(x => x.id === k); if (!c) continue;
-          const nv = T.ajustar(c, v);
+          let nv = T.ajustar(c, v);
+          if (!c.opciones && typeof c.tope === 'function') nv = Math.min(nv, T.ajustar(c, c.tope(Object.assign({}, vals, cambio))));
           if (nv !== vals[k]) { vals[k] = nv; cambio_ = true; }
         }
         return cambio_;

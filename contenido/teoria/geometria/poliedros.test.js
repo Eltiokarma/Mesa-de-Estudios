@@ -10,6 +10,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const Teoria = require('../../../nucleo/teoria.js');
 require('../../../nucleo/kit/piezas/geo-poliedro-3d.js');
+require('../../../nucleo/kit/piezas/geo-esquinas-3d.js');
 const G = require('../../../nucleo/kit/piezas/geo-figura.js');
 const def = require('./poliedros.js');
 
