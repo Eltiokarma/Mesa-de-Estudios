@@ -2,7 +2,8 @@
  * Pieza «alg-volumen-3d» (Mesa 7, 22 dic 2026; docs/3d.md §2 y §6): cuatro cajas cuyo volumen es el valor absoluto de un
  * determinante de 3 × 3: cubos apilados, un mazo de naipes, una caja de cartón que se dobla y un bloque ante un espejo.
  * No calcula (regla 1): los datos son los de nucleo/volumen3d.js. Colores (regla 4): u c-o, v c-i, w en tinta, como en
- * la mesa «La caja de las tres columnas». Los objetos son de prueba, armados con código.
+ * la mesa «La caja de las tres columnas». Cada flecha lleva en su rótulo sus tres números (corrección del 22 dic 2026): son
+ * las columnas de A, y con ellas el alumno puede comprobar el determinante. Los objetos son de prueba, armados con código.
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
@@ -38,6 +39,7 @@
     const v = d.det === 0 ? 'quedó aplastado, volumen 0' : `volumen ${f(Math.abs(d.det))}`;
     return `${NOMBRE[d.caso]}: u = ${vec(d.u)}, v = ${vec(d.v)}, w = ${vec(d.w)}; ${v}, determinante ${f(d.det)}${d.caso === 'espejo' && d.det ? ` y el del reflejo ${f(d.detReflejo)}` : ''}.`;
   }
+  const rotulo = (d, n) => `${n} = ${vec(d[n])}`;
   const flechasDe = d => ['u', 'v', 'w'].filter(n => Math.hypot(...d[n]) > 1e-9).map(n => ({ n, de: d.origen, a: mas(d.origen, d[n]) }));
 
   // ---------- Respaldo plano ----------
@@ -50,7 +52,8 @@
     const pl = plano(d), r = x => Math.round(x * 10) / 10;
     const li = (a, b, at) => `<line x1="${r(a[0])}" y1="${r(a[1])}" x2="${r(b[0])}" y2="${r(b[1])}" ${at}/>`;
     const fl = pl.flechas.map(x => { const c = COLOR[x.n], t = c ? `var(--${c}, ${VAR[c]})` : 'currentColor';
-      return `<g class="kit-flecha">${li(x.de, x.a, `stroke="${t}" stroke-width="3.5" stroke-linecap="round"`)}<text x="${r(x.a[0] + 5)}" y="${r(x.a[1] - 5)}" fill="${t}" font-size="13" font-weight="700">${x.n}</text></g>`; }).join('');
+      return `<g class="kit-flecha">${li(x.de, x.a, `stroke="${t}" stroke-width="3.5" stroke-linecap="round"`)}<text x="${r(x.a[0] > 200 ? x.a[0] - 5 : x.a[0] + 5)}" y="${r(x.a[1] - 5)}" fill="${t}" font-size="13" font-weight="700"${x.a[0] > 200 ? ' text-anchor="end"' : ''}>${rotulo(d, x.n)}</text></g>`; }).join('')
+      + ['u', 'v', 'w'].filter(n => !pl.flechas.some(x => x.n === n)).map(n => `<text x="8" y="250" font-size="13" font-weight="700" fill="currentColor">${rotulo(d, n)}</text>`).join('');
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" width="320" height="260" role="img" aria-label="${alt(d)} Vista plana." class="kit-svg" font-family="inherit" data-prueba="1">${pl.aristas.map(([a, b]) => li(a, b, 'stroke="currentColor" stroke-opacity="0.6" stroke-width="1.4"')).join('')}${fl}</svg>`;
   }
 
@@ -107,14 +110,20 @@
         for (const y of [-0.55, 2.55]) caja([0, y, 1.8], [0.1, 0.1, 3.7], OBJ.marco);
         for (const z of [0.05, 3.6]) caja([0, 1, z], [0.1, 3.2, 0.1], OBJ.marco);
       }
-      // Las columnas, a través de los objetos, con su nombre pasada la punta.
+      // Las columnas, a través de los objetos, con su nombre y sus números pasada la punta. Como la flecha se ve a través
+      // de la caja, su rótulo tampoco se atenúa cuando queda detrás: son los números de A.
+      const visible = el => { if (el && el.style) el.style.setProperty('opacity', '1', 'important'); return el; };
       for (const x of flechasDe(d)) {
         const c = COLOR[x.n], fl = h.flecha(V(x.de), V(x.a), 0.045, c ? h.varCss(`--${c}`, VAR[c]) : tinta);
         fl.traverse(m => { if (m.material) { m.material.depthTest = false; m.material.transparent = true; m.renderOrder = 10; } });
         grupo.add(fl);
         const a = V(x.a), u = a.clone().sub(V(x.de)).normalize();
-        h.etiqueta(a.addScaledVector(u, 0.24), x.n, Object.assign({ letra: true }, c ? { color: c } : {}));
+        // Si w quedó sobre la recta de u (el cartón aplastado), su rótulo se aleja para no pisar el de u.
+        const sobreU = x.n === 'w' && Math.hypot(d.u[1] * d.w[2] - d.u[2] * d.w[1], d.u[2] * d.w[0] - d.u[0] * d.w[2], d.u[0] * d.w[1] - d.u[1] * d.w[0]) < 1e-9;
+        visible(h.etiqueta(a.addScaledVector(u, sobreU ? 0.62 : 0.24), rotulo(d, x.n), c ? { color: c } : {}));
       }
+      // Una columna de puros ceros no tiene flecha: su rótulo va en el origen, para que A se vea entera.
+      for (const n of ['u', 'v', 'w']) if (Math.hypot(...d[n]) <= 1e-9) visible(h.etiqueta(V(mas(d.origen, [0, 0, 0.35 / k])), rotulo(d, n), COLOR[n] ? { color: COLOR[n] } : {}));
       return { tocables, aria: alt(d) };
     },
   };
