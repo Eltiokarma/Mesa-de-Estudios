@@ -266,7 +266,7 @@
       if (q.franjas) {
         const F = q.franjas, a = X(d, 0), u = X(d, 1) - a, w = d.nado, bar = (m, de, l) => { m.visible = l > 1e-3; m.scale.x = Math.max(1e-3, l * u); m.position.x = a + (de + l / 2) * u; };
         bar(F.dx, 0, w.dx); bar(F.ida, 0, w.ida); bar(F.vuelta, d.largo - w.vuelta, w.vuelta);
-        decir(F.rdx, [a, 0.2, ZP + 0.75], `Δx = ${f(w.dx)} m`); decir(F.rd, [a + 0.3, 0.3, ZP - 0.8], `d = ${f(w.d)} m`);
+        decir(F.rdx, [a, 0.2, ZP + 0.75], `Δx = ${f(w.dx)} m`); decir(F.rd, [a + 0.3, 0.3, ZP - 0.8], `recorrido: ${f(w.d)} m`);
       }
       if (q.rayas) {
         const n2 = d.largo / 2;

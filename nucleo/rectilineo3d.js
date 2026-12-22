@@ -56,7 +56,8 @@
     const caso = CASOS.includes(val.caso) || CASOS_2D.includes(val.caso) ? val.caso : 'frente';
     const v = nivel(VEL, caso, val.v), D = nivel(DIST, caso, val.d);
     const R = (typeof val.v === 'number' || typeof val.d === 'number') && RANGO_LIBRE[caso] ? RANGO_LIBRE[caso] : RANGO[caso];
-    const t = Math.max(0, Math.min(T, Number(val.t) || 0));
+    // El reloj avanza de a 0,1 s, como su control: así la lectura da el número que sale de la cuenta con el t que se lee.
+    const t = Math.round(Math.max(0, Math.min(T, Number(val.t) || 0)) * 10) / 10;
     let moviles, tClave, xClave, vB = null, marca, bandas = [], alt;
     if (caso === 'frente' || caso === 'alcance') {
       vB = caso === 'frente' ? V_FRENTE : V_DELANTE;

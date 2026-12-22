@@ -2197,10 +2197,10 @@
     dibujo: val => ({ datos: r3(val).datos, estado: {} }),
     lectura: val => {
       const r = r3(val);
-      if (r.caso === 'nado') return [pdx(`Δx = ${fm(r.xs[0])} m`), `; recorrido: ${fm(r.recorrido)} m`];
-      if (r.caso === 'tren') return r.llego ? ['Cruzó en ', pt(`${f(r.tClave, 1)} s`), ': túnel más tren, ', pdx(`${fm(r.D + 90)} m`)] : ['Frente en ', px(`${fm(r.xs[0])} m`), ', cola en ', px(`${fm(r.xs[1])} m`)];
-      if (r.caso === 'faja') return ['Por la faja, ', px(`${fm(r.xs[0])} m`), '; por el piso, ', px(`${fm(r.xs[1])} m`)];
-      return r.llego ? [r.caso === 'frente' ? 'Se encontraron a los ' : 'Lo alcanzó a los ', pt(`${f(r.tClave, 1)} s`), ', en ', px(`x = ${f(r.xClave, 1)} m`)] : ['Los separan ', pD(`${fm(r.xs[1] - r.xs[0])} m`)];
+      if (r.caso === 'nado') return [pdx(`Δx = ${f(r.xs[0], 2)} m`), `; recorrido: ${f(r.recorrido, 2)} m`];
+      if (r.caso === 'tren') return r.llego ? ['Cruzó en ', pt(`${f(r.tClave, 1)} s`), ': túnel más tren, ', pdx(`${f(r.D + 90, 2)} m`)] : ['Frente en ', px(`${f(r.xs[0], 2)} m`), ', cola en ', px(`${f(r.xs[1], 2)} m`)];
+      if (r.caso === 'faja') return ['Por la faja, ', px(`${f(r.xs[0], 2)} m`), '; por el piso, ', px(`${f(r.xs[1], 2)} m`)];
+      return r.llego ? [r.caso === 'frente' ? 'Se encontraron a los ' : 'Lo alcanzó a los ', pt(`${f(r.tClave, 1)} s`), ', en ', px(`x = ${f(r.xClave, 2)} m`)] : ['Los separan ', pD(`${f(r.xs[1] - r.xs[0], 2)} m`)];
     },
     invitaciones: [
       { texto: 'Desde arriba, pausa cuando se corten las rectas de los dos buses de frente.',
@@ -2243,11 +2243,11 @@
     dibujo: val => ({ datos: r2(val).datos, estado: {} }),
     lectura: val => {
       const r = r2(val);
-      if (r.caso === 'vuelta') return [pdx(`Δx = ${f(r.xs[0], 1)} m`), `; recorrido: ${f(r.recorrido, 1)} m`];
-      if (r.caso === 'tren') return r.llego ? ['Cruzó en ', pt(`${f(r.tClave, 1)} s`), ': túnel más tren, ', pdx(`${fm(r.D + 90)} m`)] : ['Frente en ', px(`${f(r.xs[0], 1)} m`), ', cola en ', px(`${f(r.xs[1], 1)} m`)];
-      if (r.caso === 'rio') return ['Bote en ', px(`${f(r.xs[0], 1)} m`), ', tronco en ', px(`${f(r.xs[1], 1)} m`), ': los separan ', pD(`${f(r.xs[0] - r.xs[1], 1)} m`)];
-      if (r.llego) return [r.caso === 'frente' ? 'Se encontraron a los ' : 'Lo alcanzó a los ', pt(`${f(r.tClave, 1)} s`), ', en ', px(`x = ${f(r.xClave, 1)} m`)];
-      return ['Los separan ', pD(`${f(r.xs[1] - r.xs[0], 1)} m`)];
+      if (r.caso === 'vuelta') return [pdx(`Δx = ${f(r.xs[0], 2)} m`), `; recorrido: ${f(r.recorrido, 2)} m`];
+      if (r.caso === 'tren') return r.llego ? ['Cruzó en ', pt(`${f(r.tClave, 1)} s`), ': túnel más tren, ', pdx(`${fm(r.D + 90)} m`)] : ['Frente en ', px(`${f(r.xs[0], 2)} m`), ', cola en ', px(`${f(r.xs[1], 2)} m`)];
+      if (r.caso === 'rio') return ['Bote en ', px(`${f(r.xs[0], 2)} m`), ', tronco en ', px(`${f(r.xs[1], 2)} m`), ': los separan ', pD(`${f(r.xs[0] - r.xs[1], 2)} m`)];
+      if (r.llego) return [r.caso === 'frente' ? 'Se encontraron a los ' : 'Lo alcanzó a los ', pt(`${f(r.tClave, 1)} s`), ', en ', px(`x = ${f(r.xClave, 2)} m`)];
+      return ['Los separan ', pD(`${f(r.xs[1] - r.xs[0], 2)} m`)];
     },
     invitaciones: [
       { texto: 'En «Alcance», inclina la recta hasta que lo alcance antes de los 10 s.',
