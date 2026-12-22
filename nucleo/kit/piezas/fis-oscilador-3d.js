@@ -57,7 +57,8 @@
   // El péndulo lleva milésimas: así se ve que Juliaca y Lima difieren apenas (como en la lectura de la mesa).
   const tTxt = (T, fino) => `T = ${f(T, fino ? 3 : 2)} s`;
   const cm = x => `${f(x * 100, 1)} cm`;
-  const gTxt = d => `${d.nombreLugar}: g = ${f(d.g, 3)} m/s²`;
+  // «≈»: la g de Lima y de Juliaca es una estimación (nucleo/osciladores3d.js), no una medición.
+  const gTxt = d => `${d.nombreLugar}: g ≈ ${f(d.g, 3)} m/s²`;
 
   // Dónde va cada oscilador (fila del riel, péndulo o soporte) según el caso y su lugar en la lista.
   function lugarDe(d, k) {
@@ -357,7 +358,7 @@
       u.osc.push(v);
     });
     // Equilibrio del caso con una sola fila: su rótulo.
-    if (c === 'acostado') u.etqEq = h.etiqueta(new T.Vector3(xEq(d, 0), YB + 1.0, lugarDe(d, 0).z - 0.24), 'equilibrio');
+    if (c === 'acostado') u.etqEq = h.etiqueta(new T.Vector3(xEq(d, 0), YB + 1.5, lugarDe(d, 0).z - 0.24), 'equilibrio');
     ubicar(T, u, d, h, true);
     const tocables = [];
     u.osc.forEach(v => { for (const o of [v.bola, v.bloque, v.cuerpoPesa, v.clavija]) if (o) tocables.push(o); });
@@ -403,7 +404,8 @@
         if (v.union) v.union.position.x = izq + largo / 2;
         v.sombra.position.set(xb, YB + 0.005, v.z); v.sombra.scale.setScalar(0.4 + b * 1.4);
         if (v.etqA) h.moverEtiqueta(v.etqA, new T.Vector3(v.xe + o.A * S, YB + 0.12, v.z + 0.4), `A = ${cm(o.A)}`);
-        if (v.etqM) h.moverEtiqueta(v.etqM, new T.Vector3(xb, YB + 0.18 + b, v.z), `m = ${f(o.m)} kg`);
+        // Sobre el bloque y un poco a la izquierda: no lo tapa ni se pisa con el rótulo del cronómetro (a 360 px).
+        if (v.etqM) h.moverEtiqueta(v.etqM, new T.Vector3(xb - 0.3, YB + 0.34 + 1.13 * b, v.z), `m = ${f(o.m)} kg`);
         h.moverEtiqueta(v.etqT, new T.Vector3(v.xc, YB + 0.78, v.z), tTxt(o.T));
         if (v.etqN) h.moverEtiqueta(v.etqN, new T.Vector3(v.x0 + 0.9, YB + 0.95, v.z), `${o.rotulo}: k = ${f(o.keq, 0)} N/m`);
         if (v.clavija) {
@@ -432,7 +434,7 @@
       if (!primera && o.vueltas > v.vueltas && !u.quieto) destellar(cr, h);
       v.vueltas = o.vueltas;
     });
-    if (u.etqEq) h.moverEtiqueta(u.etqEq, new T.Vector3(u.osc[0].xe, YB + 1.0, lugarDe(d, 0).z - 0.24));
+    if (u.etqEq) h.moverEtiqueta(u.etqEq, new T.Vector3(u.osc[0].xe, YB + 1.5, lugarDe(d, 0).z - 0.24));
   }
 
   function destellar(cr, h) {

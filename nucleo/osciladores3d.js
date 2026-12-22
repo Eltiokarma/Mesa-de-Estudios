@@ -66,7 +66,9 @@
   }
 
   function escena(v) {
-    const caso = casoDe(v.caso), lugar = lugarDe(v.lugar), t = Math.max(0, num(v.t, 0));
+    // El lugar solo cuenta en el resorte colgado y en el péndulo: en los demás casos la escena no cambia con él, y así
+    // el laboratorio marca el control «Lugar» como «No cambia nada en este caso».
+    const caso = casoDe(v.caso), lugar = USA[caso].includes('lugar') ? lugarDe(v.lugar) : LUGARES.lima, t = Math.max(0, num(v.t, 0));
     const m = num(v.m, 0.5), k = num(v.k, 50), L = num(v.L, 1), A = num(v.A, 8) / 100;
     const r = { caso, lugar: lugar.id, nombreLugar: lugar.nombre, g: lugar.g, t, osc: [] };
     if (caso === 'acostado') r.osc.push(bloque('principal', 'Acostado', m, k, A, t, { tipo: 'acostado', resortes: 1 }));

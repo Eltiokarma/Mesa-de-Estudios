@@ -2457,7 +2457,9 @@
   const T3 = v => O3.periodo(v);
   function lectura3(v) {
     const e = O3.escena(v), o = e.osc[0], r = e.osc[1], tt = (x, d = 2) => `${f(x, d)}\u00a0s`;
-    if (e.caso === 'colgado') return [DL, ` = ${f(o.deq * 100, 1)} cm; `, TT, ` ≈ ${tt(o.T)}, igual con otra g`];
+    // Sin «igual con otra g» (22 dic 2026): esa frase adelantaba la Predice de «Resorte vertical» (regla 3). El alumno lo
+    // descubre al cambiar el lugar, y el reto de Lima y la Luna lo dice al lograrlo.
+    if (e.caso === 'colgado') return [DL, ` = ${f(o.deq * 100, 1)} cm; `, TT, ` ≈ ${tt(o.T)}`];
     if (e.caso === 'serie' || e.caso === 'paralelo') return [`${o.rotulo}: `, TT, ` ≈ ${tt(o.T)}; uno solo: ${tt(r.T)}`];
     if (e.caso === 'pendulo') return r ? [`${o.rotulo}: `, TT, ` ≈ ${tt(o.T, 3)}; en Lima: ${tt(r.T, 3)}`]
       : [`${o.rotulo}: `, TT, ` = 2π · √(${f(o.L)}/${f(o.g, 3)}) ≈ ${tt(o.T, 3)}`];
@@ -2517,7 +2519,7 @@
         testigo: [con3({ caso: 'pendulo', L: 1 })] },
       { texto: 'Pausa cuando la sombra pase por el centro de la pantalla.',
         logrado: v => { if (v.caso !== 'sombra' || !(v.t > 0)) return false; const o = O3.escena(v).osc[0]; return Math.abs(o.sombra) <= 0.1 * o.A; },
-        bien: 'En el centro la sombra va más rápido: la clavija cruza de frente.', pista: 'Pausa justo cuando la sombra cruce el medio.',
+        bien: 'En el centro la sombra va más rápido: la clavija cruza de frente.', pista: 'Pausa cerca del medio y ajusta t con − y + hasta el centro.',
         testigo: [con3({ caso: 'sombra', t: 0.16 })] },
     ],
   };
