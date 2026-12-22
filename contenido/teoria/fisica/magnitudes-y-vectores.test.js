@@ -134,3 +134,26 @@ test('en la unidad ningún rótulo de figura va en verde ni en carmín', () => {
   }
   assert.ok(rotulos > 300);
 });
+
+// Mesa «Contar con cubos» (Mesa 8): sus retos, con la cuenta hecha aparte del motor.
+test('mesa cubos-3d: ningún reto está logrado al abrir, y el de «mismo número» exige otra unidad', () => {
+  const mesa = def.laboratorio.find(m => m.id === 'cubos-3d'), R = mesa.invitaciones;
+  const inicio = Object.fromEntries(mesa.controles.map(c => [c.id, c.inicio]));
+  assert.equal(inicio.dir, 'fila');
+  for (const r of R) assert.equal(!!r.logrado(inicio, []), false, r.texto);
+  for (const r of R) assert.equal(!!r.logrado(inicio, [inicio]), false, r.texto);
+  // Ancho × alto y unidad chica de cada cuerpo, escritos a mano: cubos chicos = 1000 × largo × ancho × alto.
+  const A = { cajon: [1, 'dm'], acuario: [6, 'cm'], zanja: [2, 'dm'], adobe: [2, 'cm'], hielo: [4, 'mm'] };
+  const todos = Object.keys(A).flatMap(caso => [1, 2, 3, 4].map(a => ({ caso, a, u: 'chica', dir: 'todo' })));
+  const reto = R[R.length - 1];
+  let cumplen = 0;
+  for (const p of todos) for (const q of todos) {
+    if (p.caso >= q.caso) continue;
+    const igual = 1000 * p.a * A[p.caso][0] === 1000 * q.a * A[q.caso][0], otra = A[p.caso][1] !== A[q.caso][1];
+    assert.equal(!!reto.logrado(p, [p, q]), igual && otra, `${p.caso} ${p.a} y ${q.caso} ${q.a}`);
+    if (igual && otra) cumplen++;
+  }
+  assert.equal(cumplen, 13);   // 16 pares con el mismo número; 3 comparten unidad (cajón 2 y zanja 1, cajón 4 y zanja 2, acuario 1 y adobe 3)
+  // El acuario de 24 L se logra con cubos grandes y con chicos: 4 dm × 2 dm × 3 dm = 24 dm³.
+  for (const u of ['grande', 'chica']) assert.equal(!!R[0].logrado({ caso: 'acuario', a: 4, u, dir: 'todo' }, []), true);
+});

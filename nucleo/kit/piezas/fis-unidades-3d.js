@@ -217,7 +217,7 @@
       // El bloque de cubos: una caja violeta (con algo del color del objeto) y sus juntas.
       const { de, a } = d.bloque, tono = '#' + new T.Color(violeta).lerp(new T.Color(OBJ[TINTE[d.caso]]), 0.18).getHexString();
       const bloque = new T.Mesh(new T.BoxGeometry(...a.map((x, i) => (x - de[i]) * k)), h.material(tono, { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
-      bloque.position.copy(V(a.map((x, i) => (x + de[i]) / 2))); bloque.userData.texto = `${d.cubos} iguales, uno al lado del otro.`; grupo.add(bloque);
+      bloque.position.copy(V(a.map((x, i) => (x + de[i]) / 2))); bloque.userData.texto = /^1 /.test(d.cubos) ? 'Un solo cubo.' : `${d.cubos} iguales, uno al lado del otro.`; grupo.add(bloque);
       const J = juntas(d), lineas = (l, op) => {
         if (!l.length) return;
         const g = new T.BufferGeometry().setFromPoints(l.flatMap(s => s.map(V)));

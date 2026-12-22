@@ -1372,10 +1372,10 @@
   const guardado3 = (val, gs, otro) => gs.some(q => mismo3(q, val)) && gs.some(otro);
   const mesaCubos3d = {
     id: 'cubos-3d', titulo: 'Contar con cubos', pieza: 'fis-unidades-3d',
-    consigna: 'Elige un cuerpo y llénalo de cubos: una fila, una capa o todo. Cambia el tamaño de los cubos y gira la figura para verlos.',
+    consigna: 'Llena el cuerpo de cubos: una fila, una capa o todo. Prueba con cubos chicos y gíralo.',
     controles: [
       { id: 'caso', etiqueta: 'Cuerpo', opciones: [{ valor: 'cajon', texto: 'Cajón' }, { valor: 'acuario', texto: 'Acuario' }, { valor: 'zanja', texto: 'Zanja' }, { valor: 'adobe', texto: 'Adobe' }, { valor: 'hielo', texto: 'Hielo' }], inicio: 'cajon' },
-      { id: 'dir', etiqueta: 'Contar', opciones: [{ valor: 'fila', texto: 'Una fila' }, { valor: 'capa', texto: 'Una capa' }, { valor: 'todo', texto: 'Todo' }], inicio: 'capa' },
+      { id: 'dir', etiqueta: 'Contar', opciones: [{ valor: 'fila', texto: 'Una fila' }, { valor: 'capa', texto: 'Una capa' }, { valor: 'todo', texto: 'Todo' }], inicio: 'fila' },
       { id: 'u', etiqueta: 'Cubos', opciones: [{ valor: 'grande', texto: 'Grandes' }, { valor: 'chica', texto: 'Chicos' }], inicio: 'chica' },
       { id: 'a', etiqueta: 'Largo, en cubos grandes', color: 'c-o', min: 1, max: 4, paso: 1, inicio: 2, decimales: 0 },
     ],
@@ -1389,7 +1389,7 @@
     invitaciones: [
       { texto: 'Arma un acuario lleno en el que quepan 24 litros de agua.',
         logrado: val => val.caso === 'acuario' && val.dir === 'todo' && e3(val).litros === 24,
-        bien: 'Caben 24 cubos de 1 dm de lado, y cada uno guarda un litro.',
+        bien: 'Son 24 dm³, y cada dm³ guarda un litro.',
         pista: 'Un cubo de 1 dm de lado guarda un litro. Cambia el largo y cuenta todo.' },
       { texto: 'Guarda el mismo cuerpo completo dos veces: con cubos grandes y con chicos.',
         logrado: (val, gs) => val.dir === 'todo' && guardado3(val, gs, q => q.dir === 'todo' && q.caso === val.caso && q.a === val.a && q.u !== val.u),
@@ -1401,11 +1401,12 @@
         pista: 'A lo ancho siempre caben 10 cubos de 1 dm. Busca cuántos van a lo largo.' },
       { texto: 'Cava una zanja de la que salgan 6 m³ de tierra y mídela en dm³.',
         logrado: val => val.caso === 'zanja' && val.dir === 'todo' && val.u === 'chica' && e3(val).volumen === 6,
-        bien: 'La zanja mide 30 dm de largo, 10 dm de ancho y 20 dm de alto.',
+        bien: 'La zanja mide 30 dm de largo, 10 dm de ancho y 20 dm de hondo.',
         pista: 'Con cubos grandes, busca el largo que da 6. Después cambia a cubos chicos.' },
-      { texto: 'Guarda dos cuerpos distintos y completos que tengan el mismo número de cubos chicos.',
-        logrado: (val, gs) => val.dir === 'todo' && val.u === 'chica' && guardado3(val, gs, q => q.dir === 'todo' && q.u === 'chica' && q.caso !== val.caso && e3(q).total === e3(val).total),
-        bien: 'El número es el mismo, pero los cuerpos no: sin unidad, no se sabe el tamaño.',
+      // Con la misma unidad, dos cuerpos con el mismo número tienen el mismo volumen: por eso se pide que la unidad cambie.
+      { texto: 'Guarda dos cuerpos completos con el mismo número de cubos chicos, pero de distinta unidad.',
+        logrado: (val, gs) => val.dir === 'todo' && val.u === 'chica' && guardado3(val, gs, q => q.dir === 'todo' && q.u === 'chica' && q.caso !== val.caso && e3(q).u !== e3(val).u && e3(q).total === e3(val).total),
+        bien: 'El número es el mismo, pero el cubo no: sin la unidad, no dice el tamaño.',
         pista: 'Prueba con la zanja y con el hielo. Cambia el largo hasta igualar los números.' },
     ],
   };
