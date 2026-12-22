@@ -26,11 +26,11 @@
   const rad = g => g * Math.PI / 180;
   const VAR = { 'c-h': '#c02a5c', 'c-d': '#3d6b0c', 'c-f': '#6b3dbd' };
   const OBJ = {
-    mesada: '#e6e0d8', canto: '#b9a58d', soporte: '#5d5966', poste: '#a3a0a8', varilla: '#8d8792', vidrio: '#a9cbd8', liquido: '#e0bd7a',
+    mesada: '#e6e0d8', mesadaOsc: '#9a9089', canto: '#b9a58d', soporte: '#5d5966', poste: '#a3a0a8', varilla: '#8d8792', vidrio: '#a9cbd8', liquido: '#e0bd7a',
     caja: '#cbb08a', cajaOsc: '#8f7657', lata: '#b4785f', lataOsc: '#54423c', cilindro: '#c79a3d', laton: '#b8944f', llama: '#7fb4ea', llamaDentro: '#eef7ff',
     ambar: '#8a5426', tapa: '#3c3a42', papel: '#f7f3ea', linea: '#b9c6d2', lapiz: '#e3b23c', espejo: '#cfd9e0',
   };
-  const ESC = { simple: 0.86, lados: 0.72, cadena: 0.66, recto: 0.86, anillos: 0.66 };
+  const ESC = { simple: 0.86, lados: 0.68, cadena: 0.66, recto: 0.86, anillos: 0.66 };
   const ALTO = { simple: 1.3, lados: 1.85, cadena: 2.4, recto: 1.45, anillos: 2.15 };
   const vistaDe = d => d.vista || { giro: d.caso === 'anillos' ? -12 : -14, inclinacion: d.caso === 'anillos' ? 16 : 12 };
   const lista = x => (Array.isArray(x) ? x : []);
@@ -162,7 +162,7 @@
         const geo = c.f === 'caja' ? new T.BoxGeometry(t[0] * k, t[1] * k, t[2] * k) : c.f === 'cil' ? new T.CylinderGeometry(t[0] * k, t[0] * k, t[1] * k, 16)
           : c.f === 'cono' ? new T.CylinderGeometry(0, t[0] * k, t[1] * k, 14) : c.f === 'esf' ? new T.SphereGeometry(t[0] * k, 16, 10)
           : c.f === 'tubo' ? new T.TubeGeometry(new T.CatmullRomCurve3(c.puntos.map(V)), 24, c.r * k, 6) : new T.LatheGeometry(c.perfil.map(q => new T.Vector2(q[0] * k, q[1] * k)), 20);
-        const m = malla(geo, c.el ? cEl(c.el) : OBJ[c.mat], extra);
+        const m = malla(geo, c.el ? cEl(c.el) : OBJ[c.mat === 'mesada' && oscuro ? 'mesadaOsc' : c.mat], extra);
         if (c.f !== 'tubo') m.position.copy(V(c.en));
         if (c.giro) m.rotation.set(...c.giro.map(rad));
         grupo.add(m);
