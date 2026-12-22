@@ -22,7 +22,7 @@
   const rad = g => g * Math.PI / 180;
   const VAR = { 'c-h': '#c02a5c', 'c-o': '#a95300' };
   const OBJ = {
-    muro: '#d9c3b0', piedra: '#cfc8be', piedraOsc: '#9a9288', cielo: '#bcdcec', poste: '#5d646c', madera: '#cfa873', maderaOsc: '#6b5646', banco: '#8a7768',
+    muro: '#d9c3b0', piedra: '#cfc8be', piedraOsc: '#9a9288', cielo: '#bcdcec', poste: '#5d646c', madera: '#cfa873', maderaOsc: '#6b5646', banco: '#a39a90',
     acero: '#a3adb6', aceroOsc: '#4a5159', piel: '#c99a78', pelo: '#2b2422', pollera: '#3f62ad', pollera2: '#e6c04a', blanco: '#f7f3ea', chaleco: '#2f3f66',
     pantalon: '#3b4a63', polo: '#7fa7c9', bronce: '#d8b765', loseta: '#dfe9ea', agua: '#58a4dc', pared: '#c5d6cf', esfera: '#fbf6ea', aro: '#4a4038',
   };
@@ -94,7 +94,7 @@
       const bola = (r, col, pos, donde) => pon(new T.SphereGeometry(r, S, Math.max(8, S / 2)), col, pos, donde);
       // Barra de a hasta b (marco propio).
       const barra = (a, b, r, col, donde) => { const A = new T.Vector3(...a), v = new T.Vector3(...b).sub(A), m = cil(r, r, v.length(), col, null, donde, 10); m.position.copy(A).addScaledVector(v, 0.5); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), v.normalize()); return m; };
-      const lineas = (pares, col, donde) => (donde || marco).add(new T.LineSegments(new T.BufferGeometry().setFromPoints(pares.map(p => new T.Vector3(...p))), new T.LineBasicMaterial({ color: new T.Color(col) })));
+      const lineas = (pares, col) => { const l = new T.LineSegments(new T.BufferGeometry().setFromPoints(pares.map(p => new T.Vector3(...p))), new T.LineBasicMaterial({ color: new T.Color(col) })); marco.add(l); return l; };
       const pol = (r, a, y) => [r * Math.cos(rad(a)), y, -r * Math.sin(rad(a))];
       // Copias de una misma caja, en una sola malla.
       const copias = (geo, col, lugares) => { const m = new T.InstancedMesh(geo, mat(col), lugares.length), o = new T.Object3D(); lugares.forEach((l, i) => { o.position.set(...l.en); o.rotation.set(l.rx || 0, l.ry || 0, l.rz || 0); o.updateMatrix(); m.setMatrixAt(i, o.matrix); }); marco.add(m); return m; };
@@ -207,7 +207,7 @@
       }
       const alza = pon(new T.CylinderGeometry(1, 1, 1, 10), c.real ? CO : tinta, [c.r, 0, 0], brazo); const ra = (c.real ? 0.032 : 0.012) * u;
       const E = (r, a, y) => new T.Vector3(...G().punto(d, r, a, y));
-      h.etiqueta(E(c.r * 1.12, 0, c.h0), 'lado inicial');
+      h.etiqueta(E(c.r * 0.92, 0, c.h0 - 0.36 * u), 'lado inicial');
       const eT = h.etiqueta(E(c.r, 0, c.h0), d.rotulo, { color: 'c-h' }), eS = d.rotuloSube ? h.etiqueta(E(c.r, 0, c.h0), d.rotuloSube, { color: 'c-o' }) : null;
       gira.userData.texto = d.alt;
       grupo.userData.vivos = { gira, brazo, cinta, punta, alza, ra, N, eT, eS, agua, hora, E, llego: null };
@@ -228,7 +228,7 @@
       if (q.hora) q.hora.rotation.y = rad(-210 + d.horario);
       const dy = 0.3 / d.escala;
       h.moverEtiqueta(q.eT, q.E(c.r, d.ga, y + dy), d.rotulo);
-      if (q.eS) h.moverEtiqueta(q.eS, q.E(c.r * 1.25, d.ga, c.h0 + d.alto / 2 - dy * 0.4), d.rotuloSube);
+      if (q.eS) h.moverEtiqueta(q.eS, q.E(c.r * 0.72, d.ga, c.h0 + d.alto / 2), d.rotuloSube);
       return true;
     },
   };

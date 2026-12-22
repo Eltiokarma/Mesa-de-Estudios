@@ -43,7 +43,7 @@ test('orden nuevo: cinco ideas, con los id publicados y la idea nueva al final; 
   const cat = JSON.parse(fs.readFileSync(path.join(RAIZ, 'catalogo/cursos/trigonometria.json'), 'utf8')).unidades.find(u => u.id === def.unidad);
   for (const i of def.ideas) for (const t of i.temas) assert.ok(cat.temas.includes(t), `${i.id}: «${t}» no es un tema del catálogo`);
   // Cada mesa del laboratorio es de una idea (fase 3): ninguna queda en «Más mesas del tema».
-  assert.deepEqual(def.laboratorioIdeas, { 'dos-giros': ['sentido-signo'], 'tres-escalas': ['radian'], 'arco-sale': ['radian'] });
+  assert.deepEqual(def.laboratorioIdeas, { 'giro-3d': ['sentido-signo', 'radian'], 'dos-giros': ['sentido-signo'], 'tres-escalas': ['radian'], 'arco-sale': ['radian'] });
   for (const m of def.laboratorio) assert.ok(def.laboratorioIdeas[m.id].length, m.id);
 });
 

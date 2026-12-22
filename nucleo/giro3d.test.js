@@ -18,7 +18,8 @@ test('cada caso: lo que sube, entra, abre o marca', () => {
   cerca(e('danza', 390).sube, 0); cerca(e('reloj', -390).sube, 0);
   cerca(e('cano', -720).abierto, 0); cerca(e('cano', 180).abierto, 2.5);
   for (const [g, h] of [[0, '10:00'], [-390, '11:05'], [-90, '10:15'], [-720, '12:00'], [30, '9:55'], [720, '8:00']]) assert.equal(e('reloj', g).hora, h);
-  assert.equal(e('tornillo', -540).final, 'entra 6 mm'); assert.equal(e('escalera', 390).final, 'sube 2,34 m'); assert.equal(e('cano', -720).final, 'queda cerrado');
+  assert.equal(e('tornillo', -540).final, 'entra 6 mm'); assert.equal(e('escalera', 390).final, 'sube 2,34 m'); assert.equal(e('cano', -720).final, 'cerrado');
+  assert.equal(e('tornillo', 390).final, 'sale unos 4,33 mm'); assert.equal(e('cano', -360).final, 'abierto 1 vuelta'); assert.equal(e('danza', -330).final, 'termina como 30°');
 });
 
 test('antihorario visto desde arriba (y de frente en el reloj), y 30° y 390° en la misma vertical', () => {

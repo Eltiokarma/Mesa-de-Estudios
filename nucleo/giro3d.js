@@ -27,8 +27,8 @@
   'use strict';
   const T_GIRO = 0.7, HORA0 = 10 * 60, ABIERTO0 = 2;
   const CASO = {
-    escalera: { cinta: { r: 1.55, h0: 0.03, paso: 2.16, real: true }, unidad: 'm', escala: 0.62, inicio: 0, distancia: 9 },
-    tornillo: { cinta: { r: 27, h0: 13, paso: 4, real: true }, unidad: 'mm', escala: 0.072, inicio: 0, distancia: 8.2 },
+    escalera: { cinta: { r: 1.55, h0: 0.03, paso: 2.16, real: true }, unidad: 'm', escala: 0.62, inicio: 0, distancia: 7.9 },
+    tornillo: { cinta: { r: 27, h0: 13, paso: 4, real: true }, unidad: 'mm', escala: 0.072, inicio: 0, distancia: 9 },
     danza: { cinta: { r: 1.15, h0: 0.04, paso: 0.42, real: false }, unidad: 'm', escala: 1.45, inicio: 0, distancia: 8.4 },
     cano: { cinta: { r: 6, h0: 4, paso: 1.7, real: false }, unidad: 'cm', escala: 0.27, inicio: 0, distancia: 8.4 },
     reloj: { cinta: { r: 16.5, h0: 1, paso: 6, real: false }, unidad: 'cm', escala: 0.115, inicio: 90, distancia: 8.4 },
@@ -60,7 +60,7 @@
   const vistaDe = (caso, mira) => { const v = (VISTAS[mira] || {})[caso] || (mira === 'eje' ? [0, 90] : [-12, 6]); return { giro: v[0], inclinacion: v[1] }; };
   function centro(caso, g) {
     if (caso === 'escalera') return [0, alturaCinta(caso, g) / 2 + 0.55, 0];
-    return { tornillo: [0, 1, 0], danza: [0, 0.75, 0], cano: [0, 0.5, 0], reloj: [0, 0, 2] }[caso];
+    return { tornillo: [0, -3, 0], danza: [0, 0.75, 0], cano: [0, 0.5, 0], reloj: [0, 0, 2] }[caso];
   }
   const NOMBRE = { escalera: 'Una persona en una escalera de caracol', tornillo: 'Un tornillo en un bloque de madera, con una llave', danza: 'Una danzante que gira en su sitio',
     cano: 'La manija de un caño', reloj: 'El minutero de un reloj de pared que empezó a las 10:00' };
@@ -70,11 +70,13 @@
     const p = avance(v.t), ga = g * p, sube = alturaObjeto(caso, g);
     const hora = horaTexto(HORA0 - g / 6), abierto = ABIERTO0 + g / 360;
     const u = c.unidad;
+    // Si la cuenta no sale exacta con dos decimales, lo dice («unos 4,33 mm»).
+    const unos = (x, pal) => (Math.abs(x * 100 - Math.round(x * 100)) < 1e-9 ? '' : `${pal} `) + f(x);
     const final = {
       escalera: g ? `${g > 0 ? 'sube' : 'baja'} ${f(Math.abs(sube))} ${u}` : 'no sube ni baja',
-      tornillo: g ? `${g > 0 ? 'sale' : 'entra'} ${f(Math.abs(sube))} ${u}` : 'ni entra ni sale',
-      danza: `queda en la misma dirección que con ${f(direccion(g))}°`,
-      cano: abierto ? `queda abierto ${f(abierto)} vueltas` : 'queda cerrado', reloj: `marca las ${hora}`,
+      tornillo: g ? `${g > 0 ? 'sale' : 'entra'} ${unos(Math.abs(sube), 'unos')} ${u}` : 'ni entra ni sale',
+      danza: `termina como ${f(direccion(g))}°`,
+      cano: abierto ? `abierto ${unos(abierto, 'unas')} ${abierto === 1 ? 'vuelta' : 'vueltas'}` : 'cerrado', reloj: `marca las ${hora}`,
     }[caso];
     const [num, den] = fraccion(g);
     const datos = {
@@ -82,7 +84,7 @@
       cinta: c.cinta, alto: alturaCinta(caso, ga), altoObjeto: alturaObjeto(caso, ga), altoFinal: alturaCinta(caso, g),
       abierto: ABIERTO0 + ga / 360, horario: ga / 12,
       rotulo: `θ = ${f(ga, 0)}°`, rotuloSube: c.cinta.real && g ? `${f(Math.abs(alturaObjeto(caso, ga)), caso === 'escalera' ? 2 : 1)} ${u}` : '',
-      alt: `${NOMBRE[caso]}: gira ${f(g, 0)}° ${g > 0 ? 'en sentido antihorario' : g < 0 ? 'en sentido horario' : ''} y ${final}. Una cinta en espiral cuenta las vueltas.`.replace('  ', ' '),
+      alt: `${NOMBRE[caso]}: gira ${f(g, 0)}° ${g > 0 ? 'en sentido antihorario' : g < 0 ? 'en sentido horario' : ''} y ${{ cano: 'queda ', reloj: '' }[caso] || ''}${final}. Una cinta en espiral cuenta las vueltas.`.replace('  ', ' '),
     };
     return { datos, caso, g, radianes: rad(g), fraccion: [num, den], vueltas: g / 360, direccion: direccion(g), sube, hora, abierto, final };
   }
