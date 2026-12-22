@@ -23,7 +23,7 @@
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c', 'c-d': '#3d6b0c', 'c-f': '#6b3dbd' };
   const OBJ = {
     ala: '#5b9fe0', ala2: '#8cc4ee', cuerpo: '#3b3440', borde: '#2c2a3a', maceta: '#e0b49a', tierra: '#5a4a3e', tallo: '#8fb873', polen: '#5c4a42', petalo: '#f7d56b',
-    metal: '#a7b0b8', foco: '#fff3cf', aspa: '#d9bd93', madera: '#d8b483', filo: '#6b5644', losa: '#f0e9da', franja: '#5b8fc4', asiento: '#9cc3dd', patas: '#d3b187', respaldo: '#9cc3dd',
+    metal: '#a7b0b8', foco: '#fff3cf', aspa: '#d9bd93', madera: '#d8b483', filo: '#5a4a3e', losa: '#f0e9da', franja: '#5b8fc4', asiento: '#9cc3dd', patas: '#d3b187', respaldo: '#9cc3dd',
     pasto: '#c5dcae', pared: '#efe5d8', muro: '#e3dccf', piso: '#d9c6ac', mesa: '#c7a67c', cielo: '#cfe5f2', marco: '#fbf8f2', alfombra: '#d8d3e2', hoja: '#a9cb90', techo: '#f3efe8',
   };
   const COLOR_MOV = { 'plano-v': 'c-d', 'plano-h': 'c-d', 'eje-v': 'c-h', 'eje-d': 'c-h', centro: 'c-f' };
