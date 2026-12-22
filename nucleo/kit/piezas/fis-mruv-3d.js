@@ -25,10 +25,10 @@
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c', 'c-f': '#6b3dbd' };
   const OBJ = {
     muro: '#ead9b8', ventana: '#8fb4cc', marco: '#f7f3ea', vereda: '#c9c4bb', losa: '#b9b2a6', baranda: '#41474f', maceta: '#dba184', planta: '#7fae6a',
-    patio: '#a9bfa4', pared: '#dfe6e6', tablero: '#f4f4f0', aro: '#e59a8f', poste: '#6d747c', pelota: '#f0cf5a', piel: '#d9a784', polo: '#7da3d0', buzo: '#39405a',
-    tierra: '#cdb48c', ladrillo: '#c7a58f', agua: '#5e9bcb', piedra: '#8b8f96', madera: '#b99a70',
-    luna: '#b9bac0', crater: '#96979f', cielo: '#262b42', estrella: '#ffffff', oro: '#e3c56b', modulo: '#d8dbe0', planeta: '#5b94d6', mango: '#d8bd8c', cabeza: '#7c828a',
-    pista: '#70757d', raya: '#f6f4ec', pasto: '#9dbb84', carro: '#8fc3e6', vidrio: '#33404e', rueda: '#2b2e33', tronco: '#8a7059', copa: '#7aa368',
+    patio: '#a9bfa4', pared: '#dfe6e6', tablero: '#f4f4f0', aro: '#e59a8f', poste: '#a7adb4', pelota: '#f0cf5a', piel: '#d9a784', polo: '#7da3d0', buzo: '#39405a',
+    tierra: '#cdb48c', ladrillo: '#c7a58f', agua: '#5e9bcb', piedra: '#a3a19c', madera: '#b99a70',
+    luna: '#b9bac0', crater: '#9c9ca4', cielo: '#262b42', estrella: '#ffffff', oro: '#e3c56b', modulo: '#d8dbe0', planeta: '#5b94d6', mango: '#d8bd8c', cabeza: '#a4a8ae',
+    pista: '#9a9da3', raya: '#f6f4ec', pasto: '#9dbb84', carro: '#8fc3e6', vidrio: '#33404e', rueda: '#2b2e33', tronco: '#a89684', copa: '#7aa368',
   };
   const CUERPO = { balcon: 'maceta', pelota: 'pelota', pozo: 'piedra', luna: 'cabeza', auto: 'carro' };
   const RADIO = 0.085;                       // tamaño de los cuerpos chicos en la escena (agrandados; la consigna lo dice)

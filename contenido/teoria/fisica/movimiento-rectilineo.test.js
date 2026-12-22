@@ -87,7 +87,8 @@ test('partición: Avance.migrar pasa a la unidad nueva todo lo de sus ideas, mes
   const glosN = mruv.glosario.filter(g => PALABRAS_IDAS.includes(Glosario.clave(g.termino)));
   const ideas = Object.fromEntries([...def.ideas, ...viejasN].map((i, k) => [i.id, { casos: k + 1 }]));
   const est = { avanceV: 1, partidoV: 1, partidoExp: 1, teoria: { [V]: { ideas: JSON.parse(JSON.stringify(ideas)) } },
-    coleccion: [...def.laboratorio, ...mruv.laboratorio].map((m, k) => ({ id: `c${k}`, unidad: V, mesa: m.id })),
+    // «fotos-3d» nació en la unidad nueva (22 dic): nadie la guardó en la vieja, así que no se parte.
+    coleccion: [...def.laboratorio, ...mruv.laboratorio.filter(m => m.id !== 'fotos-3d')].map((m, k) => ({ id: `c${k}`, unidad: V, mesa: m.id })),
     glosario: { [V]: Object.fromEntries([...def.glosario, ...glosN].map(g => [Glosario.clave(g.termino), 'sabe'])) } };
   assert.equal(Avance.migrar(est), true);
   assert.deepEqual(Object.keys(est.teoria[V].ideas).sort(), def.ideas.map(i => i.id).sort());

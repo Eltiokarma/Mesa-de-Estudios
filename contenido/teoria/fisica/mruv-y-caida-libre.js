@@ -2812,7 +2812,7 @@
   const mismo3 = (p, q) => p.caso === q.caso && p.op === q.op && Math.abs(p.dt - q.dt) < 1e-9;
   const mesaFotos3d = {
     id: 'fotos-3d', titulo: 'Fotos de un movimiento', pieza: 'fis-mruv-3d',
-    consigna: 'Elige un lugar: el cuerpo se mueve solo, en cámara lenta, y deja una foto cada cierto tiempo. Gira la escena hasta verla de costado: las fotos dibujan la gráfica posición–tiempo. Los cuerpos pequeños se ven agrandados.',
+    consigna: 'Elige un lugar y mira las fotos, en cámara lenta y con los cuerpos agrandados. Gira hasta verlas de costado: dibujan posición contra tiempo.',
     controles: [
       { id: 'caso', etiqueta: 'Lugar', inicio: 'balcon', opciones: [{ valor: 'balcon', texto: 'Balcón' }, { valor: 'pelota', texto: 'Patio' }, { valor: 'pozo', texto: 'Pozo' }, { valor: 'luna', texto: 'Luna' }, { valor: 'auto', texto: 'Pista' }] },
       { id: 'op', etiqueta: 'Altura o rapidez de salida', inicio: 'b', opciones: [{ valor: 'a', texto: 'Menor' }, { valor: 'b', texto: 'Media' }, { valor: 'c', texto: 'Mayor' }] },
@@ -2834,13 +2834,13 @@
         bien: 'Ahí la velocidad vale 0 un instante: deja de subir y empieza a bajar.', pista: 'La flecha naranja se acorta hasta desaparecer. Afina t con − y +.' },
       { texto: 'Logra que la piedra tarde justo 1 s en llegar al agua.',
         logrado: val => val.caso === 'pozo' && Math.abs(m3(val).tFin - 1) < 1e-6,
-        bien: 'Sale hacia abajo a 7 m/s: avanza 7 m por su salida y 5 m por la gravedad.', pista: 'El pozo siempre mide 12 m: cambia la rapidez de salida.' },
+        bien: 'Baja 7 m por su salida y 5 m más por la gravedad.', pista: 'El pozo siempre mide 12 m: cambia la rapidez de salida.' },
       { texto: 'Guarda una caída de 3,2 m en la Tierra y otra igual en la Luna.',
         logrado: (val, gs) => { const es = c => q => q.caso === c && Math.abs(m3(q).largo - 3.2) < 1e-6; return gs.some(q => mismo3(q, val)) && gs.some(es('balcon')) && gs.some(es('luna')); },
-        bien: 'La misma altura, 0,8 s en la Tierra y 2 s en la Luna: allá se gana menos velocidad cada segundo.', pista: 'Es la altura menor del balcón y la mayor de la Luna.' },
+        bien: 'Son 0,8 s en la Tierra y 2 s en la Luna, con menos gravedad.', pista: 'Es la altura menor del balcón y la mayor de la Luna.' },
       { texto: 'Haz que el auto se detenga justo a los 10 m.',
         logrado: val => val.caso === 'auto' && Math.abs(m3(val).largo - 10) < 1e-6,
-        bien: 'Desde 10 m/s pierde 5 m/s cada segundo: para en 2 s. Sus fotos se juntan.', pista: 'Mira la barra violeta: mide lo que avanza hasta parar.' },
+        bien: 'Pierde 5 m/s cada segundo: para en 2 s y sus fotos se juntan.', pista: 'Mira la barra violeta: mide lo que avanza hasta parar.' },
     ],
   };
 
