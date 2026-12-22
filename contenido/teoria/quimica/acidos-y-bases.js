@@ -929,7 +929,7 @@
     if (val.caso === 'fuerza') return { pH: r.acidos.map(a => pH2(a.pH)), nombre: ['HCl', 'CH₃COOH'],
       lupa: [`${L[0].H3O} H₃O⁺ · ${L[0].Cl} Cl⁻`, `${L[1].HA} enteras · ${L[1].H3O} H₃O⁺`] };
     if (val.caso === 'titula') return { pH: [pH2(r.medidas.pH)], V: `V = ${fx(r.medidas.V, 1)} mL`, lupa: [`${L[0].H3O} H₃O⁺ · ${L[0].OH} OH⁻ · ${L[0].agua} H₂O`] };
-    if (val.caso === 'diluye') return { pH: [pH2(r.medidas.pH)], V: `V = ${f(r.medidas.V, 0)} mL`, lupa: [`${L[0].H3O} H₃O⁺ · ${L[0].Cl} Cl⁻`] };
+    if (val.caso === 'diluye') return { pH: [pH2(r.medidas.pH)], V: `V = ${f(r.medidas.V, 1)} mL`, lupa: [`${L[0].H3O} H₃O⁺ · ${L[0].Cl} Cl⁻`] };
     return { pH: [pH2(r.medidas.pH)], lupa: [`${L[0].H3O} H₃O⁺ · ${L[0].agua} H₂O nuevas`] };
   };
   const alt3 = (val, r) => {
@@ -937,7 +937,7 @@
     if (val.caso === 'casa') return `${r.sustancia.nombre} en un vaso, con el medidor dentro: pH ${f(m.pH, 1)}, [H⁺] = ${sci(m.H)} mol/L y [OH⁻] = ${sci(m.OH)} mol/L. En la lupa, ${L[0].H3O} H₃O⁺ y ${L[0].OH} OH⁻; cada bolita vale ${sci(m.escala)} mol/L.`;
     if (val.caso === 'fuerza') return `Dos matraces con 25 mL de agua; ya se sirvieron ${r.k} de 40 fórmulas de ácido (${f(r.C, 4)} mol/L). HCl: pH ${f(r.acidos[0].pH, 2)}, todas separadas en H₃O⁺ y Cl⁻. CH₃COOH: pH ${f(r.acidos[1].pH, 2)}, ${L[1].HA} moléculas enteras y ${L[1].H3O} H₃O⁺.`;
     if (val.caso === 'titula') return `Titulación: 25 mL de HCl 0,1 mol/L con fenolftaleína; la bureta echó ${f(m.V, 1)} mL de NaOH 0,1 mol/L. pH ${f(m.pH, 2)}; se neutralizaron ${mmol(m.nNeut)}; la equivalencia llega con ${f(m.Veq, 0)} mL. El matraz está ${r.indicador > 0 ? 'rosado' : 'incoloro'}. En la pizarra, la curva de pH hasta ahora.`;
-    if (val.caso === 'diluye') return `Vaso con 10 mL de HCl 0,01 mol/L al que se le agrega agua: ahora hay ${f(m.V, 0)} mL, ${f(m.C, 4)} mol/L y pH ${f(m.pH, 2)}. En la lupa, ${L[0].H3O} H₃O⁺ (al empezar, 30).`;
+    if (val.caso === 'diluye') return `Vaso con 10 mL de HCl 0,01 mol/L al que se le agrega agua: ahora hay ${f(m.V, 1)} mL, ${f(m.C, 4)} mol/L y pH ${f(m.pH, 2)}. En la lupa, ${L[0].H3O} H₃O⁺ (al empezar, 30).`;
     return `Vaso con 100 mL de jugo gástrico (HCl 0,05 mol/L) y una tableta de 140 mg de Mg(OH)₂: ya se disolvieron ${f(m.mg, 0)} mg, se neutralizaron ${mmol(m.nNeut)} y el pH es ${f(m.pH, 2)}. En la lupa, ${L[0].H3O} H₃O⁺ y ${L[0].agua} moléculas de agua nuevas.`;
   };
   const banco = val => {
@@ -960,7 +960,7 @@
       if (val.caso === 'casa') return [`${CORTO[r.sustancia.id]}: `, Ph(`pH ${f(m.pH, 1)}`), SEP, `[H⁺] = ${sci(m.H)} mol/L`];
       if (val.caso === 'fuerza') return [C_, ` = ${fx(r.C, 4)} mol/L`, SEP, 'HCl ', Ph(`pH ${fx(r.acidos[0].pH, 2)}`), SEP, 'CH₃COOH ', Ph(`pH ${fx(r.acidos[1].pH, 2)}`)];
       if (val.caso === 'titula') return [V_, ` = ${fx(m.V, 1)} mL`, SEP, Ph(`pH ${fx(m.pH, 2)}`), SEP, n_, ` = ${mmol(m.nNeut)} neutralizados`];
-      if (val.caso === 'diluye') return [V_, ` = ${f(m.V, 0)} mL`, SEP, C_, ` = ${fx(m.C, 4)} mol/L`, SEP, Ph(`pH ${fx(m.pH, 2)}`)];
+      if (val.caso === 'diluye') return [V_, ` = ${f(m.V, 1)} mL`, SEP, C_, ` = ${fx(m.C, 4)} mol/L`, SEP, Ph(`pH ${fx(m.pH, 2)}`)];
       return [`${f(m.mg, 0)} mg disueltos`, SEP, Ph(`pH ${fx(m.pH, 2)}`), SEP, n_, ` = ${mmol(m.nNeut)} neutralizados`];
     },
     invitaciones: [

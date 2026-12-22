@@ -77,7 +77,7 @@
   const MATRAZ_ML = 125;                                                  // el cono del matraz (sin el cuello) guarda 125 mL
   const DISP = {
     casa: { centro: 1.45, dx: 0, dist: 8.0, vista: { giro: 8, inclinacion: 14 }, lupas: [{ c: [0, 2.2, -0.2], r: 0.72 }], repisa: 1.75 },
-    fuerza: { centro: 1.35, dx: 0, dist: 7.4, vista: { giro: 10, inclinacion: 13 }, matraces: [-1.1, 1.1], lupas: [{ c: [-1.1, 2.35, 0.0], r: 0.72 }, { c: [1.1, 2.35, 0.0], r: 0.72 }] },
+    fuerza: { centro: 1.35, dx: 0, dist: 7.4, vista: { giro: 10, inclinacion: 13 }, matraces: [-1.1, 1.1], lupas: [{ c: [-1.42, 2.35, 0.0], r: 0.72 }, { c: [1.42, 2.35, 0.0], r: 0.72 }] },   // 22 dic 2026: de ±1,1 a ±1,42; a 360 px se pisaban sus dos rótulos
     titula: { centro: 1.6, dx: -0.1, dist: 7.7, vista: { giro: 12, inclinacion: 11 }, matraz: [0, 0.16, 0.15], lupas: [{ c: [1.62, 2.25, 0.3], r: 0.66, mango: -2.2, rotulo: 'abajo' }],
       bureta: { x: 0, z: 0.15, y0: 1.75, y1: 3.45, r: 0.06 }, pizarra: { x0: -2.2, x1: -0.62, y0: 1.4, y1: 2.95, z: -1.44 } },
     diluye: { centro: 1.15, dx: -0.3, dist: 7.0, vista: { giro: 12, inclinacion: 14 }, vaso: [0, 0, 0.1], lupas: [{ c: [-1.3, 2.15, 0.35], r: 0.68 }], repisa: 1.3 },
@@ -443,7 +443,7 @@
         pos.needsUpdate = true; L.cono.geometry.computeBoundingSphere();
         mov(U.rot.lupa[j], V(L.c.x, D.lupas[j].rotulo === 'abajo' ? L.c.y - L.r - 0.3 : L.c.y + L.r + 0.26, L.c.z), lista(R.lupa)[j] || '');
       }
-      if (U.rot.escala) mov(U.rot.escala, V(U.lupas[0].c.x, U.lupas[0].c.y + U.lupas[0].r + 0.58, U.lupas[0].c.z), R.escala || '');
+      if (U.rot.escala) mov(U.rot.escala, V(U.lupas[0].c.x, U.lupas[0].c.y + U.lupas[0].r + 0.74, U.lupas[0].c.z), R.escala || '');
       // Medidores de pH.
       const meds = d.caso === 'fuerza' ? medidoresFuerza() : d.caso === 'titula' ? [] : [medidor(d)];
       meds.forEach((m, i) => {
@@ -452,10 +452,11 @@
         mov(U.rot.pH[i], top, lista(R.pH)[i] || '');
       });
       if (d.caso === 'casa') {
-        mov(U.rot.nombre[0], V(CASA_X(d.e.i), -0.12, CASA_Z(d.e.i) + 0.45), lista(R.nombre)[0] || '');
+        // El nombre va delante del canto de la mesa (z = 1,5): dentro de la losa, la base lo daba por tapado y lo atenuaba (22 dic 2026).
+        mov(U.rot.nombre[0], V(CASA_X(d.e.i), -0.12, 1.5), lista(R.nombre)[0] || '');
         U.rot.nombre[0].style.visibility = d.e.viaje === null ? '' : 'hidden';
       }
-      if (d.caso === 'fuerza') D.matraces.forEach((x, i) => mov(U.rot.nombre[i], V(x, -0.16, 0.8), lista(R.nombre)[i] || ''));
+      if (d.caso === 'fuerza') D.matraces.forEach((x, i) => mov(U.rot.nombre[i], V(x, -0.16, 1.5), lista(R.nombre)[i] || ''));
       if (d.caso === 'titula') {
         const B = D.bureta, md = d.e.medidas, m = D.matraz, alto = nivelMatraz(md.Vt);
         tronco(U.liqs[0], MATRAZ.R - 0.025, radioMatraz(alto) - 0.025, alto);
