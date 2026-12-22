@@ -243,11 +243,7 @@
       P.forEach(p => { const s = add(new T.Mesh(new T.SphereGeometry(0.04, S / 2, S / 4), M(OBJ.metal))); s.position.copy(V(...p)); });
       caja(0.1, a * 0.55, a, a - 0.1, a - 0.1, a + 0.06, OBJ.madera);
       for (const p of P) caja(p[0] - 0.12, p[1] - 0.12, -0.04, p[0] + 0.12, p[1] + 0.12, 0, OBJ.maderaOscura);
-      const letras = { A: P[0], C: P[2], F: P[5], H: P[7], G: P[6] };
-      if (d.mirar === 'suma') for (const [t, p] of Object.entries(letras)) {
-        const q = p.map(x => (x === 0 ? -0.22 : x + 0.22));
-        h.etiqueta(V(...q), t, { letra: true });
-      }
+      // Sin letras en las esquinas: «A» y «C» nombraban a la vez una esquina y una flecha (A⃗, C⃗), y sus rótulos se pisaban.
       return { arriba: 0.2 };
     }
     return { arriba: 0.2 };
@@ -373,7 +369,8 @@
       [p0, p1, p2, p0, p2, p3].forEach((p, i) => at.setXYZ(i, p.x, p.y, p.z)); at.needsUpdate = true; u.cara.geometry.computeBoundingSphere();
       u.cara.material.opacity = d.cara.alfa; u.cara.visible = d.cara.alfa > 0;
       u.etqCara.style.visibility = d.cara.rotuloVisible ? '' : 'hidden';
-      h.moverEtiqueta(u.etqCara, p0.clone().add(p2).multiplyScalar(0.5));
+      // El área, pasado el medio de la diagonal (al 90 %): en el medio la tapaba el rótulo de θ.
+      h.moverEtiqueta(u.etqCara, p0.clone().lerp(p2, 0.9));
     }
     if (u.arco && d.arco) h.moverEtiqueta(u.etqArco, V(d.arco.puntos[8]).multiplyScalar(1).add(V(d.arco.puntos[8]).sub(V(d.arco.puntos[0]).add(V(d.arco.puntos[16])).multiplyScalar(0.5)).multiplyScalar(2.6)));
     if (u.movil && d.movil) {

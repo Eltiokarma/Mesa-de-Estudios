@@ -40,7 +40,7 @@
   function vectores(v) {
     const { V } = M(), A = [v.ax, v.ay, v.az], B = BES[v.b] || BES.x;
     const modA = Math.sqrt(V.escalar(A, A)), punto = V.escalar(A, B), cruz = V.vectorial(A, B), C = arr(cruz);
-    const datos = { escena: 'vectores', escala: 0.85, ejes: { largo: 2.6 }, vista: { giro: 35, inclinacion: 22 }, flechas: [], trazos: [], caras: [] };
+    const datos = { escena: 'vectores', escala: 0.85, ejes: { largo: 3.1 }, vista: { giro: 35, inclinacion: 22 }, flechas: [], trazos: [], caras: [] };
     if (v.ver === 'cruz') {
       datos.flechas.push({ de: [0, 0, 0], a: A, color: 'c-o', rotulo: 'A' }, { de: [0, 0, 0], a: B, color: 'c-i', rotulo: 'B' });
       // A × B y su área, en violeta (c-f): el resultado, como en la unidad de Vectores; el verde es de C⃗.

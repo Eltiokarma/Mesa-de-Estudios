@@ -55,7 +55,8 @@
       vista: { giro: -8, inclinacion: 36 }, vistaProductos: { giro: -60, inclinacion: 18 } },
     fuerzas: { nombre: 'Dos fuerzas a 60°', unidad: 'N', metodo: 'paralelogramo', k: 1 / 25, productos: false,
       vectores: [[50, 0, 0], [15, 15 * Math.sqrt(3), 0]],
-      escenario: { tipo: 'fuerzas', soga: 3.1, escala: 1 }, origen: [0, 0, 0.62], marco: [[-0.4, -0.4, 0], [3.3, 2.9, 1.1]],
+      // acerca: la cámara un poco más cerca; con el encuadre común las flechas quedaban chicas y sus cuatro rótulos se pisaban.
+      escenario: { tipo: 'fuerzas', soga: 3.1, escala: 1 }, origen: [0, 0, 0.62], marco: [[-0.4, -0.4, 0], [3.3, 2.9, 1.1]], acerca: 0.76,
       vista: { giro: -14, inclinacion: 38 } },
     cubo: { nombre: 'Tres diagonales en un cubo', unidad: 'm', metodo: 'concurrente', k: 0.8, arista: 2,
       pares: [['A', 'F'], ['A', 'C'], ['A', 'H']],
