@@ -286,3 +286,48 @@ test('auditoría: el reloj que vuelve a marcar bien es de agujas, y la regla dic
   // «esfera» está en el glosario: es una palabra de doble sentido.
   assert.ok(def.glosario.some(g => g.termino === 'esfera'));
 });
+
+// ---------- Mesa 1.0: «El reloj de pared» (15 dic 2026; segunda vuelta, 16 dic) ----------
+test('mesa del reloj de pared: va primera, sus juegos conservan el id de la idea y lo que se ve sale del motor', () => {
+  const [mesa] = def.laboratorio;
+  assert.equal(mesa.id, 'reloj-de-pared');
+  assert.equal(mesa.pieza, 'rm-reloj-3d');
+  // Los juegos de las ideas siguen siendo mesas con el id de la idea (colección y retos guardados no se pierden).
+  assert.equal(def.laboratorioJuegos, 'id-de-idea');
+  assert.ok(!def.ideas.some(i => i.id === mesa.id));
+  assert.deepEqual(mesa.controles.find(c => c.id === 's').opciones.map(o => o.valor), ['reloj', 'espejo', 'adelanta', 'atrasa']);
+  // Un reloj, casos a mano: 3:00 → 90°, 10:10 → 115°, 2:30 → 105° (no 120°).
+  for (const [t, hora, theta] of [[180, '3:00', 90], [610, '10:10', 115], [150, '2:30', 105]]) {
+    const d = mesa.dibujo({ s: 'reloj', t }).datos, [r] = d.relojes;
+    assert.equal(r.arco.abre, theta); assert.equal(r.arco.rot, `θ = ${theta}°`); assert.match(d.alt, new RegExp(`a las ${hora}:`));
+    assert.match(plano(mesa.lectura({ s: 'reloj', t })), new RegExp(`^${hora} .*θ = ${theta}°$`));
+  }
+  // En el espejo, a mano: 2:30 se lee 9:30; 10:10, 1:50; 4:00 se lee con el reloj en 8:00.
+  assert.match(plano(mesa.lectura({ s: 'espejo', t: 150 })), /marca 2:30 · en el espejo se lee 9:30$/);
+  assert.match(plano(mesa.lectura({ s: 'espejo', t: 610 })), /se lee 1:50$/);
+  const esp = mesa.dibujo({ s: 'espejo', t: 150 }).datos.relojes;
+  assert.equal(esp[1].espejo, true); assert.equal(esp[1].minutero, 180); assert.equal(esp[1].horario, 285);   // 9:30
+  // Se adelanta 4 min por hora: a las 3:00 reales marca 3:12 (arco de 72°); se atrasa 3: a las 4:00 marca 3:48.
+  assert.match(plano(mesa.lectura({ s: 'adelanta', t: 180 })), /real 3:00 · marca 3:12 · adelanto A = 12 min/);
+  assert.equal(mesa.dibujo({ s: 'adelanta', t: 180 }).datos.relojes[1].arco.abre, 72);
+  assert.match(plano(mesa.lectura({ s: 'atrasa', t: 240 })), /real 4:00 · marca 3:48 · atraso A = 12 min/);
+  // Arrastrar el minutero al 3 desde las 2:50 lleva a las 3:15; hacia atrás, al 9 desde las 12:05, a las 11:45. Con dos
+  // relojes, el punto se mide desde el centro del reloj de la izquierda.
+  const ar = mesa.arrastres3d[0], c2 = mesa.dibujo({ s: 'espejo', t: 0 }).datos;
+  assert.equal(ar.mover({ x: 1, y: 0 }, { s: 'reloj', t: 170 }).t, 195);
+  assert.equal(ar.mover({ x: -1, y: 0 }, { s: 'reloj', t: 5 }).t, 705);
+  assert.equal(ar.mover({ x: c2.relojes[0].x * c2.escala + 1, y: 0 }, { s: 'espejo', t: 170 }).t, 195);
+  // Cada reto se logra con un solo caso de la grilla, el que dice su «bien».
+  const grilla = s => Array.from({ length: 721 }, (_, t) => t).filter(t => s(t));
+  const reto = re => mesa.invitaciones.find(x => re.test(x.texto));
+  assert.deepEqual(grilla(t => reto(/junta las agujas/).logrado({ s: 'reloj', t })), [262]);
+  assert.deepEqual(grilla(t => reto(/en el espejo se lea/).logrado({ s: 'espejo', t })), [480]);
+  assert.deepEqual(grilla(t => reto(/20 minutos adelante/).logrado({ s: 'adelanta', t })), [300]);
+  assert.deepEqual(grilla(t => reto(/marque las 3:48/).logrado({ s: 'atrasa', t })), [240]);
+  assert.equal(reto(/junta las agujas/).logrado({ s: 'espejo', t: 262 }), false);
+  // Dos horas con el mismo ángulo (minutos enteros): siempre suman 12:00, como dice el «bien» del reto.
+  const mismo = reto(/mismo ángulo/);
+  for (let a = 1; a < 720; a++) for (const b of [720 - a, (a + 37) % 720]) {
+    if (mismo.logrado({ s: 'reloj', t: b }, [{ s: 'reloj', t: a }, { s: 'reloj', t: b }])) assert.equal(a + b, 720, `${a} y ${b}`);
+  }
+});

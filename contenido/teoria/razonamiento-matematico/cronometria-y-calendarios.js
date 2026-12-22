@@ -39,10 +39,13 @@
  *   Duda que resuelve: «¿la hora es lo que pasó o hay que sumarle el inicio?».
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
-  if (typeof module === 'object' && module.exports) module.exports = def;
+  const nodo = typeof module === 'object' && module.exports;
+  // El motor de relojes (plantillas/relojes-calendarios/motor.js) calcula la mesa «El reloj de pared» (Mesa 1.0).
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/relojes-calendarios/motor.js'))
+    : fabrica(root.Kit, root.MotorRelojes);
+  if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, MR) {
   'use strict';
   const PZ = 'rm-cronos';
   const f0 = v => Kit.formatear(v, 0);
@@ -1877,12 +1880,104 @@
   const IDEAS = [queHora, anguloAgujas, horaAngulo, adelantos, semana, bisiestos];
 
   // ====================================================================================================================
+  // ---------- Laboratorio: «El reloj de pared» (Mesa 1.0, 15 dic 2026; segunda vuelta, 16 dic) ----------
+  // Relojes de pared en 3D (rm-reloj-3d) en cuatro situaciones: un reloj (el ángulo entre las agujas), el reloj y su
+  // imagen en el espejo, y la hora real junto a un reloj que se adelanta o se atrasa (la idea «adelantos»). Se giran, el
+  // minutero del reloj de la izquierda se arrastra y el horario lo sigue solo; corren solos en cámara rápida. El control t
+  // son los minutos reales desde las 12:00 (0 a 720), la hora en que se pusieron en hora los relojes. Todo lo calcula el
+  // motor de relojes (agujas, espejo, sectorMenor, horaMarcada, minutosAlArrastrar); la pieza dibuja los grados.
+  // Las demás mesas son los juegos de las seis ideas con el id de la idea (laboratorioJuegos), como antes de esta mesa:
+  // los casos guardados y los retos logrados en ellas no se pierden.
+  // Mientras corre solo, t pasa por valores con decimales: el reloj avanza de minuto en minuto, como uno de verdad, y la
+  // figura, el sector y la lectura dicen siempre la misma hora.
+  const hora12 = m => { const x = ((m % 720) + 720) % 720, H = Math.floor(x / 60 + 1e-9) % 12, M = Math.floor(x - 60 * Math.floor(x / 60 + 1e-9) + 1e-9);
+    return `${H === 0 ? 12 : H}:${String(M).padStart(2, '0')}`; };
+  const reloj = t => Object.assign(MR.agujas(Math.round(t)), { hora: hora12(Math.round(t)) });
+  const mismoAngulo = (p, q) => p.s === 'reloj' && q.s === 'reloj' && p.t % 720 !== q.t % 720 && Math.abs(MR.agujas(p.t).menor - MR.agujas(q.t).menor) < 1e-9;
+  // Los relojes que se adelantan o se atrasan, puestos en hora a las 12:00: g minutos por cada hora real.
+  const RITMO = { adelanta: 4, atrasa: 3 };
+  const marcado = v => {
+    const T = Math.round(v.t) / 60, x = MR.horaMarcada({ inicio: 0, transcurrido: T, a: RITMO[v.s], cada: 1, tipo: v.s });
+    return { minutos: x.marcada % 720, A: x.desfase };
+  };
+  // Dónde va cada reloj: uno solo al centro; dos, achicados a los costados. El de la izquierda trae la manija.
+  const ESC2 = 0.78, X2 = 2.12;
+  const centroManija = s => (s === 'reloj' ? 0 : -X2 * ESC2);
+  const conArco = a => ({ horario: a.horario, minutero: a.minutero });
+  function escena(v) {
+    const a = reloj(v.t);
+    if (v.s === 'reloj') {
+      return { escala: 1, relojes: [Object.assign(conArco(a), { x: 0, agujas: true, manija: true,
+          arco: Object.assign(MR.sectorMenor(a), { papel: 'angulo', rot: `θ = ${num(a.menor)}°` }) })],
+        alt: `Reloj de pared a las ${a.hora}: el horario apunta a ${num(a.horario)}° y el minutero a ${num(a.minutero)}°, contados desde el 12; el ángulo menor entre las agujas mide ${num(a.menor)}°.` };
+    }
+    if (v.s === 'espejo') {
+      const e = MR.agujas(MR.espejo(Math.round(v.t)).minutos), he = hora12(MR.espejo(Math.round(v.t)).minutos);
+      return { escala: ESC2, relojes: [Object.assign(conArco(a), { x: -X2, manija: true, rotulo: 'el reloj' }), Object.assign(conArco(e), { x: X2, espejo: true, rotulo: 'en el espejo' })],
+        alt: `El reloj marca ${a.hora}; en su imagen en el espejo, el horario apunta a ${num(e.horario)}° y el minutero a ${num(e.minutero)}°, y se lee ${he}.` };
+    }
+    const m = marcado(v), b = MR.agujas(m.minutos), adel = v.s === 'adelanta', grados = 6 * m.A;
+    const arco = { desde: adel ? a.minutero : b.minutero, abre: grados, papel: 'tenue', rot: `${adel ? '+' : '−'}${num(m.A)} min` };
+    return { escala: ESC2, relojes: [Object.assign(conArco(a), { x: -X2, manija: true, tinta: true, rotulo: 'hora real' }),
+      Object.assign(conArco(b), { x: X2, tinta: true, fantasma: a.minutero, arco, rotulo: adel ? 'se adelanta' : 'se atrasa' })],
+      alt: `A las ${a.hora} reales, el reloj que ${adel ? 'se adelanta' : 'se atrasa'} ${RITMO[v.s]} minutos por hora marca ${hora12(m.minutos)}: lleva ${num(m.A)} minutos de ${adel ? 'adelanto' : 'atraso'}.` };
+  }
+  const mesaReloj = {
+    id: 'reloj-de-pared', titulo: 'El reloj de pared', pieza: 'rm-reloj-3d',
+    consigna: 'Elige una situación. Gira el reloj y arrastra la punta del minutero del reloj de la izquierda. Los relojes corren solos, en cámara rápida.',
+    controles: [
+      { id: 's', etiqueta: 'Situación', inicio: 'reloj', opciones: [
+        { valor: 'reloj', texto: 'Un reloj' }, { valor: 'espejo', texto: 'En el espejo' },
+        { valor: 'adelanta', texto: 'Se adelanta' }, { valor: 'atrasa', texto: 'Se atrasa' }] },
+      { id: 't', etiqueta: 'Minutos desde las 12:00', min: 0, max: 720, paso: 1, inicio: 180, unidad: 'min', decimales: 0,
+        auto: { velocidad: 4, modo: 'repite' } },
+    ],
+    // El dedo en la esfera del reloj de la izquierda: el motor da la hora con el minutero ahí, la más cercana a la de antes.
+    arrastres3d: [{ id: 'minutero', etiqueta: 'Punta del minutero', mover: (p, v) => ({ t: MR.minutosAlArrastrar({ antes: v.t, x: p.x - centroManija(v.s), y: p.y }).minutos }) }],
+    dibujo: v => ({ pieza: 'rm-reloj-3d', datos: escena(v), estado: {} }),
+    lectura: v => {
+      const a = reloj(v.t), [h, m] = a.hora.split(':');
+      if (v.s === 'reloj') return [I(h), ':', O(m), ' · ', I(`horario ${num(a.horario)}°`), ', ', O(`minutero ${num(a.minutero)}°`), ' · ', TH, ` = ${num(a.menor)}°`];
+      if (v.s === 'espejo') return ['el reloj marca ', I(h), ':', O(m), ` · en el espejo se lee ${hora12(MR.espejo(Math.round(v.t)).minutos)}`];
+      const x = marcado(v);
+      return [O(`real ${a.hora}`), ` · marca ${hora12(x.minutos)} · ${v.s === 'adelanta' ? 'adelanto' : 'atraso'} `, `A = ${num(x.A)} min`];
+    },
+    invitaciones: [
+      { texto: 'Con un reloj, junta las agujas entre las 4 y las 5.',
+        logrado: v => { const a = reloj(v.t); return v.s === 'reloj' && a.H === 4 && a.menor < 3; },
+        bien: 'Las 4:22: el minutero tuvo que pasar el 4, porque el horario ya avanzó.',
+        pista: 'Pasadas las 4, lleva el minutero un poco más allá del 4.' },
+      { texto: 'Con un reloj, pon las 2:30 y mira dónde quedó el horario.',
+        logrado: v => v.s === 'reloj' && v.t === 150,
+        bien: '105°, no 120°: el horario ya va a mitad de camino del 2 al 3.',
+        pista: 'Cuando sean las 2 y algo, lleva el minutero hasta el 6.' },
+      { texto: 'Con un reloj, guarda dos horas distintas con el mismo ángulo entre las agujas.',
+        logrado: (v, guardados) => guardados.some(p => guardados.some(q => mismoAngulo(p, q))),
+        bien: 'Sus horas suman 12:00: una es la otra vista en un espejo.',
+        pista: 'Guarda las 3:00 y busca otra hora con 90°.',
+        testigo: [{ s: 'reloj', t: 180 }, { s: 'reloj', t: 540 }] },
+      { texto: 'Haz que en el espejo se lea las 4:00.',
+        logrado: v => v.s === 'espejo' && MR.espejo(v.t).minutos === 240,
+        bien: 'El reloj marca 8:00: la hora del reloj y la del espejo suman 12:00.',
+        pista: 'Mira el reloj del espejo y mueve el de la izquierda.' },
+      { texto: 'Haz que el reloj que se adelanta vaya 20 minutos adelante.',
+        logrado: v => v.s === 'adelanta' && Math.abs(marcado(v).A - 20) < 1e-9,
+        bien: 'Pasaron 5 horas reales: 4 minutos por hora, 20 en total.',
+        pista: 'Gana 4 minutos por cada hora real: ¿cuántas horas hacen 20?' },
+      { texto: 'Haz que el reloj que se atrasa marque las 3:48.',
+        logrado: v => v.s === 'atrasa' && Math.abs(marcado(v).minutos - 228) < 1e-9,
+        bien: 'Son las 4:00 reales: perdió 3 × 4 = 12 minutos.',
+        pista: 'Pierde 3 minutos por hora: la hora real va un poco después.' },
+    ],
+  };
+
+  // ====================================================================================================================
   return {
     unidad: 'razonamiento-matematico.cronometria-y-calendarios',
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-cronos.js'],
+    requiere: ['/nucleo/kit/piezas/rm-cronos.js', '/plantillas/relojes-calendarios/motor.js', '/nucleo/kit/piezas/rm-reloj-3d.js'],
     // Tabla de letras (molde §0.4): cada letra con un solo significado en la unidad.
     letras: {
       P: 'las horas que pasaron desde el inicio del tramo',
@@ -1899,6 +1994,9 @@
       J: 'lo que dura todo el tramo: el día o la jornada',
     },
     glosario: GLOSARIO,
+    laboratorio: [mesaReloj],
+    laboratorioIdeas: { 'reloj-de-pared': ['angulo-agujas', 'hora-por-angulo'] },
+    laboratorioJuegos: 'id-de-idea',
     historia: {
       texto: 'En 1582 se cambió la regla de los años de 366 días: desde entonces, los años que terminan en 00 solo lo son si se dividen entre 400. Así, 1900 tuvo 365 días y 2000 tuvo 366. Con esa regla, el calendario se mantiene casi pegado a las estaciones, y cada fecha cae en un día de la semana que se puede calcular.',
       pregunta: '¿Por qué un mismo día cambia de lugar en la semana cada año?',

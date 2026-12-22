@@ -7246,7 +7246,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/cronometria-y-calendarios.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-cronos.js"
+       "/nucleo/kit/piezas/rm-cronos.js",
+       "/plantillas/relojes-calendarios/motor.js",
+       "/nucleo/kit/piezas/rm-reloj-3d.js"
       ],
       "ideas": 6,
       "titulos": {

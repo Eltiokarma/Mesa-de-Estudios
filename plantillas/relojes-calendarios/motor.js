@@ -83,9 +83,24 @@
  *                               r = diasMes − 28.
  *   agujas(minutos)             el reloj a 'minutos' desde las 12:00 (se toma mod 720): { H (0 a 11), M, horario, minutero,
  *                               menor, formula } (para dibujar y arrastrar el minutero).
+ *   minutosAlArrastrar({ antes, x, y })  el minutero arrastrado (Mesa 1.0, 15 dic 2026): (x, y) es el punto de la esfera
+ *                               donde está el dedo (centro en 0, el 12 hacia +y, el 3 hacia +x). El minutero apunta ahí:
+ *                               { grados (desde el 12, en sentido horario, 0 a 360), M (0 a 60), minutos }; minutos (0 a
+ *                               720) es la hora con ese minutero más cercana a 'antes' (minutos desde las 12:00): al pasar
+ *                               el 12 hacia adelante, la hora sube; hacia atrás, baja. El horario lo sigue solo (agujas).
+ *                               En el centro (x = y = 0) no hay dirección: devuelve 'antes'.
  *   sumarDias(f, n)             la fecha { a, m, d } que cae n días después de f (n negativo: antes).
  *   reloj12(minutos)            { h (1 a 12), m (0 a 59, entero o con fracción), sufijo: 'a. m.' | 'p. m.' } de una hora
  *                               del día en minutos (se toma mod 1440).
+ *   espejo(minutos)             el reloj visto en un espejo (Mesa 1.0): la imagen se lee como un reloj que marca
+ *                               720 − minutos (mod 720). { minutos, horas: las dos horas leídas suman 12:00 }.
+ *   sectorMenor({ horario, minutero })  el sector del ángulo menor entre dos agujas (grados del reloj): { desde (la aguja
+ *                               donde empieza), abre (los grados, en sentido horario, de 0 a 180) }.
+ *   desenrollar(x, periodo, cerca)  el valor que vale lo mismo que x en un ciclo de 'periodo' (x + k·periodo) y queda
+ *                               más cerca de 'cerca' (para arrastrar algo que da vueltas: el minutero sobre la esfera,
+ *                               la ficha sobre la rueda de la semana, sin saltar de vuelta).
+ *   gradosDe(x, y)              el ángulo de (x, y) medido desde las 12 en sentido horario, en [0, 360) (x a la derecha,
+ *                               y hacia abajo, como en la pantalla): 0 arriba, 90 a la derecha.
  *   fraccion(num, den)          { num, den, entero, resto } simplificada (num y den enteros; den > 0).
  *
  * Cada resultado que es la respuesta de una predicción trae 'errores' con lo que da cada error típico. Respaldos
@@ -364,6 +379,16 @@
     const P = posiciones({ H, M }), A = angulo({ H, M });
     return { H, M, horario: P.horario, minutero: P.minutero, menor: A.menor, formula: A.formula };
   }
+  // El minutero sigue al dedo; la hora es la más cercana a la de antes, en el ciclo de 12 h (720 min).
+  function minutosAlArrastrar(o) {
+    const antes = mod(numero(o.antes, 'los minutos de antes'), 720), x = numero(o.x, 'x'), y = numero(o.y, 'y');
+    if (Math.hypot(x, y) < EPS) return { grados: limpio(mod(6 * mod(antes, 60), 360)), M: limpio(mod(antes, 60)), minutos: limpio(antes) };
+    // gradosDe mide con y hacia abajo (pantalla); aquí y va hacia arriba (el 12), por eso −y.
+    const grados = gradosDe(x, -y), M = limpio(grados / 6);
+    // El mismo minutero cada 60 min: el más cercano a la hora de antes (desenrollar), dentro de la vuelta de 12 h.
+    return { grados, M, minutos: limpio(mod(desenrollar(M, 60, antes), 720)) };
+  }
+
   // Inversa de ordinal (algoritmo de días civiles).
   function sumarDias(f, n) {
     fecha(f, 'la fecha'); numero(n, 'los días', { entero: true });
@@ -381,6 +406,28 @@
     return { h: h24 % 12 === 0 ? 12 : h24 % 12, m: m < 0 ? 0 : m, sufijo: h24 < 12 ? 'a. m.' : 'p. m.' };
   }
 
-  return { DIAS, fraccion, posiciones, angulo, horaConAngulo, coincidencias, vuelveHoraCorrecta, horaMarcada, horaReal, dosRelojes,
-    campanadas, campanadasEn, esBisiesto, diasDelAnio, diasDelMes, bisiestos, diaSemana, diasEntre, semanas, desdeFecha, mes, agujas, sumarDias, reloj12 };
+  // ---------- Mesa «El reloj de pared»: el espejo y el sector del ángulo menor ----------
+  function espejo(minutos) {
+    numero(minutos, 'los minutos');
+    return { minutos: limpio(mod(720 - mod(minutos, 720), 720)) };
+  }
+  function sectorMenor(o) {
+    const h = numero(o.horario, 'el horario'), m = numero(o.minutero, 'el minutero');
+    const dif = limpio(mod(m - h, 360));
+    return dif <= 180 ? { desde: limpio(mod(h, 360)), abre: dif } : { desde: limpio(mod(m, 360)), abre: limpio(360 - dif) };
+  }
+
+  // ---------- Para arrastrar lo que gira ----------
+  function desenrollar(x, periodo, cerca) {
+    numero(x, 'el valor'); numero(periodo, 'el periodo', { positivo: true }); numero(cerca, 'el valor cercano');
+    return limpio(x + periodo * Math.round((cerca - x) / periodo));
+  }
+  function gradosDe(x, y) {
+    numero(x, 'x'); numero(y, 'y');
+    if (Math.abs(x) < EPS && Math.abs(y) < EPS) throw new Error('el punto está en el centro: no tiene dirección');
+    return limpio(mod(Math.atan2(x, -y) * 180 / Math.PI, 360)) % 360;
+  }
+
+  return { DIAS, fraccion, desenrollar, gradosDe, posiciones, angulo, horaConAngulo, coincidencias, vuelveHoraCorrecta, horaMarcada, horaReal, dosRelojes,
+    campanadas, campanadasEn, esBisiesto, diasDelAnio, diasDelMes, bisiestos, diaSemana, diasEntre, semanas, desdeFecha, mes, agujas, minutosAlArrastrar, espejo, sectorMenor, sumarDias, reloj12 };
 });
