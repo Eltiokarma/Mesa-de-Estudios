@@ -835,9 +835,10 @@
           return todos.some(e => completo(e, 'semielipse', 'esfera') && todos.some(c => completo(c, 'rectangulo') && c.r === e.r && c.h === e.h)); },
         bien: 'Dos tercios del cilindro, lo que Arquímedes pidió grabar en su tumba.',
         testigo: [{ caso: 'semielipse', r: 1.5, h: 3, th: 360 }, { caso: 'rectangulo', r: 1.5, h: 3, th: 360 }] },
-      { texto: 'Arma un cono completo cuya área total sea 24π.',
-        logrado: v => completo(v, 'triangulo') && igual(tor(v).Api, 24),
-        bien: 'r = 3 y h = 4 dan g = 5: base 9π y lateral 15π.' },
+      // El cono de 6π (r 1,5 y h 2), no el de 24π (r 3 y h 4): ese es el de la Predice de la idea 2 y su «bien» daba el 15π.
+      { texto: 'Arma un cono completo cuya área total sea 6π.',
+        logrado: v => completo(v, 'triangulo') && igual(tor(v).Api, 6),
+        bien: 'r = 1,5 y h = 2 dan g = 2,5: base 2,25π y lateral 3,75π.' },
       { texto: 'Arma un tronco de cono completo de volumen 7π.',
         logrado: v => completo(v, 'trapecio') && igual(tor(v).Vpi, 7),
         bien: 'Radios 2 y 1, altura 3: V = π · 3/3 · (4 + 2 + 1) = 7π.' },

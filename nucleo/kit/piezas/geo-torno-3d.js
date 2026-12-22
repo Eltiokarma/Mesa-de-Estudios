@@ -42,6 +42,8 @@
   const probetaEn = () => girado(PROBETA.r, Y0, rad(PROBETA.a));   // radio del arco del ángulo y del tirador, junto a la huella del sólido
   const enPi = k => M.enPi(k);
   const un = s => (/^esfera/.test(s) ? 'una' : 'un');
+  // El rótulo de la probeta: qué parte del cilindro lleva barrida («1/3 del cilindro», «≈ 0,31 del cilindro»).
+  const parteTexto = x => { const t = M.fraccion(x); return t === '1' ? 'todo el cilindro' : t === '0' ? 'vacía' : `${t} del cilindro`; };
 
   function alt(d) {
     const R = torno(d);
@@ -219,7 +221,7 @@
       const alto = Math.max(1e-3, R.parteG * PROBETA.alto);
       q.liquido.scale.y = alto; q.liquido.position.y = alto / 2; q.liquido.visible = R.parteG > 1e-6;
       const hacia = 1;   // el rótulo va sobre la probeta, a la altura del líquido (del lado del torno chocaba con θ)
-      h.moverEtiqueta(q.etq.V, new T.Vector3(q.vaso[0] * hacia, Y0 + Math.min(PROBETA.alto - 0.45, Math.max(0.2, alto)), q.vaso[1] * hacia), `V = ${M.fraccion(R.parteG)}`);
+      h.moverEtiqueta(q.etq.V, new T.Vector3(q.vaso[0] * hacia, Y0 + Math.min(PROBETA.alto - 0.45, Math.max(0.2, alto)), q.vaso[1] * hacia), parteTexto(R.parteG));   // la parte del cilindro, no el volumen: V (en π) va en la lectura
       // Vuelta entera: la superficie se enciende un momento y suben unas chispas (lo excepcional de la mesa).
       // Una sola vez por sólido armado: lo que deleita una vez estorba repetido en cada vuelta automática.
       const llego = R.entero && q.antes !== null && q.antes < 360 && !q.celebrado;
