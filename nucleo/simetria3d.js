@@ -134,21 +134,21 @@
   function planosVerticales(caso) { let n = 0; for (let g = 0; g < 180; g += 5) if (calza(caso, 'plano-v', g)) n++; return n; }
 
   // ---------- Escena ----------
-  const VISTAS = { mariposa: { giro: -24, inclinacion: 38 }, flor: { giro: 18, inclinacion: 34 }, ventilador: { giro: 48, inclinacion: -32 }, cubo: { giro: 26, inclinacion: 24 }, cantaro: { giro: 18, inclinacion: 18 }, silla: { giro: 8, inclinacion: 18 } };
+  const VISTAS = { mariposa: { giro: -24, inclinacion: 38 }, flor: { giro: 18, inclinacion: 34 }, ventilador: { giro: 48, inclinacion: -32 }, cubo: { giro: 26, inclinacion: 24 }, cantaro: { giro: -80, inclinacion: 18 }, silla: { giro: 8, inclinacion: 18 } };
   const avance = t => { const x = Math.min(1, Math.max(0, (t - 0.1) / 0.55)); return x * x * (3 - 2 * x); };
   const DE = { 'plano-v': 'el plano vertical', 'plano-h': 'el plano horizontal', 'eje-v': 'el eje vertical', 'eje-d': 'el eje inclinado', centro: 'el centro' };
   // val = { caso, mov, ang (°), t (0 a 1: la copia sale, llega y espera) }
   function escena(val) {
     const O = OBJETOS[val.caso], ang = val.ang || 0, s = avance(val.t === undefined ? 1 : val.t);
     const si = calza(val.caso, val.mov, ang), llego = s >= 1 - EPS;
-    const que = esGiro(val.mov) ? `girada ${ang}° alrededor de ${DE[val.mov]}` : val.mov === 'centro' ? 'llevada al otro lado del centro' : `reflejada en ${DE[val.mov]}`;
+    const que = esGiro(val.mov) ? `girada ${ang}° alrededor d${DE[val.mov]}` : val.mov === 'centro' ? 'llevada al otro lado del centro' : `reflejada en ${DE[val.mov]}`;
     return {
       si, nulo: nulo(val), s, llego,
       datos: {
         caso: val.caso, mov: val.mov, ang, s, si, llego, vista: VISTAS[val.caso],
         matriz: matriz(val.mov, ang, s), normal: val.mov === 'plano-h' ? [0, 1, 0] : normal(ang), eje: val.mov === 'eje-d' ? DIAGONAL : [0, 1, 0],
         P: O.P, imagen: mover(O.P, val.mov, ang, s),
-        alt: `${O.art} y su copia naranja, ${que}. ${si ? 'La copia calza justo encima: es una simetría.' : 'La copia sobresale: no es una simetría.'}`,
+        alt: `${O.art} y su copia naranja, ${que}. ${nulo(val) ? 'La copia no se movió: un giro de 0° no cuenta como simetría.' : si ? 'La copia calza justo encima: es una simetría.' : 'La copia sobresale: no es una simetría.'}`,
       },
     };
   }
