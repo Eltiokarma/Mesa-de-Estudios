@@ -1994,7 +1994,7 @@
   const e3 = val => motor3d().escena(val);
   const mesaRecreativos3d = {
     id: 'dados-y-cerillas-3d', titulo: 'Dados y cerillas en el espacio', pieza: 'rm-recreativos-3d',
-    consigna: 'Elige un juego y gira la figura. La torre y el rincón se abren para mostrar las caras tapadas. En los dados, cambia la cara de arriba al inicio.',
+    consigna: 'Elige un juego y gira la figura. La torre y el rincón se abren y muestran sus caras tapadas. Cambia la cara de arriba.',
     controles: [
       { id: 'caso', etiqueta: 'Juego', opciones: [{ valor: 'torre', texto: 'Torre de dados' }, { valor: 'rincon', texto: 'Dado en el rincón' }, { valor: 'rueda', texto: 'Dado que rueda' }, { valor: 'cerillas', texto: 'Cerillas' }], inicio: 'torre' },
       { id: 'n', etiqueta: 'Arriba', min: 1, max: 6, paso: 1, inicio: 5, decimales: 0 },
@@ -2011,16 +2011,16 @@
     invitaciones: [
       { texto: 'Haz que las caras tapadas de la torre sumen 25.',
         logrado: val => val.caso === 'torre' && e3(val).T === 25,
-        bien: 'Tres dados tapan un par de opuestas, 7 cada uno. El de arriba solo tapa el 4.',
-        pista: 'Los tres dados de abajo siempre tapan 21. Busca qué cara debe tapar el de arriba.' },
+        bien: 'Tres dados tapan 7 cada uno; el de arriba solo tapa el 4.',
+        pista: 'Los tres dados de abajo siempre tapan 21 puntos.' },
       { texto: 'Guarda dos torres cuyas caras de arriba sean opuestas, como el 2 y el 5.',
         logrado: (val, gs) => val.caso === 'torre' && gs.some(q => q.caso === 'torre' && q.n === val.n) && gs.some(q => q.caso === 'torre' && q.n + val.n === 7),
-        bien: 'Entre las dos torres tapan 49: seis pares de opuestas y un par más entre los dados de arriba.',
-        pista: 'Guarda una torre, cambia la cara de arriba por su opuesta y guarda la otra.' },
+        bien: 'Entre las dos torres tapan 49 puntos: siete pares de opuestas.',
+        pista: 'Guarda una, pon arriba la cara opuesta y guarda la otra.' },
       { texto: 'En el rincón, consigue que se vean 15 puntos.',
         logrado: val => val.caso === 'rincon' && e3(val).V === 15,
-        bien: 'Se ven el 6, el 5 y el 4; las tapadas son sus opuestas: 1, 2 y 3.',
-        pista: 'Es lo más que se puede ver en un rincón: las caras tapadas deben ser las más bajas.' },
+        bien: 'Se ven 6, 5 y 4; las tapadas son sus opuestas.',
+        pista: 'Las caras tapadas deben ser las de menos puntos.' },
       { texto: 'Pausa el dado que rueda cuando complete su primera vuelta a las cuatro casillas.',
         logrado: val => val.caso === 'rueda' && e3(val).hechos === 4,
         bien: 'Volvió a su casilla, pero no a su posición: arriba hay otro número.',
