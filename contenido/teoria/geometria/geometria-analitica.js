@@ -625,7 +625,7 @@
     invitaciones: [
       { texto: 'Haz que el dron vuele una distancia de justo 5 unidades.',
         logrado: v => v.caso === 'dron' && Math.abs(lugar(v).d - 5) < 1e-9,
-        bien: 'Los catetos 3 y 4 dan una hipotenusa de 5. ¿Hay otro lugar para Q?', pista: 'Busca dos avances cuyos cuadrados sumen 25.' },
+        bien: 'Con catetos 4 y 3, la hipotenusa mide 5: es el triángulo 3, 4 y 5.', pista: 'Busca dos avances cuyos cuadrados sumen 25.' },
       { texto: 'Haz que la carretera suba 1 por cada 2 que avanza.',
         logrado: v => v.caso === 'carretera' && Math.abs(lugar(v).m - 0.5) < 1e-9,
         bien: 'La pendiente es 1/2: Δy es la mitad de Δx.', pista: 'Δy tiene que ser la mitad de Δx.' },
