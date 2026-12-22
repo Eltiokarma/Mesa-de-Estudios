@@ -44,7 +44,7 @@
  * Errores: TR7 (el seno es una longitud), TR8 (la razón depende del tamaño), TR9 (elige mal la razón) y TR10 (la razón
  * es proporcional al ángulo) son de docs/investigacion/trigonometria-ideas-erroneas.md; los demás códigos de cada
  * idea son hipótesis de aula, sin medir (ver el bloque de cada idea).
- * El laboratorio conserva sus tres mesas y los ids de sus controles (co, ca, g, k), con los colores de §5b.
+ * El laboratorio abre con la mesa 3D «El triángulo escondido» (Mesa 7, 22 dic) y conserva sus tres mesas y los ids de sus controles (co, ca, g, k), con los colores de §5b.
  *
  * Ficha de tarea (diseno-y-animacion):
  *   Promesa: una razón trigonométrica es un cociente de lados que depende solo del ángulo agudo, no del tamaño.
@@ -56,10 +56,11 @@
  *   Duda que resuelve: ¿por qué un triángulo más grande no tiene mayor seno, y por qué 37° no es exacto?
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
+  const nodo = typeof module === 'object' && module.exports;
+  const def = fabrica(nodo ? require('../../../nucleo/kit/kit.js') : root.Kit, () => (nodo ? require('../../../nucleo/razones3d.js') : root.Razones3D));
   if (typeof module === 'object' && module.exports) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, razones3d) {
   'use strict';
   const f = (x, d = 2) => Kit.formatear(x, d);
   // Una relación que no se parte en dos líneas: los espacios de sus textos pasan a espacios duros (lector en frío, 17 nov:
@@ -2548,6 +2549,50 @@
   }
   // Triángulo de hipotenusa 1 con θ en A y el otro agudo en B (mesa «complemento-libre»).
   const complemento = (g, o = {}) => tri(Math.sin(g * RAD), Math.cos(g * RAD), Object.assign({ ang: `${g}°`, otro: `${90 - g}°`, co: f(Math.sin(g * RAD)), ca: f(Math.cos(g * RAD)), h: '1' }, o));
+  // Mesa «El triángulo escondido» (Mesa 7, 22 dic 2026; docs/3d.md): cinco objetos reales con un triángulo rectángulo
+  // adentro. El color sigue al nombre del lado desde el ángulo que se mira (§5b): al pasar de θ a α, el naranja y el
+  // turquesa cambian de lado. El viajero (t) agranda un triángulo chico semejante; k agranda el objeto entero. La figura,
+  // la lectura y los retos salen de nucleo/razones3d.js.
+  const e3 = v => razones3d().escena(v);
+  const mesaEscondido3d = {
+    id: 'triangulo-escondido-3d', titulo: 'El triángulo escondido', pieza: 'trig-razones-3d',
+    consigna: 'Gira el objeto hasta ver su triángulo de frente. Quien recorre la hipotenusa forma otro más chico. Cambia el ángulo que miras: ¿cambia el opuesto?',
+    controles: [
+      { id: 'caso', etiqueta: 'Objeto', opciones: [{ valor: 'rampa', texto: 'Rampa' }, { valor: 'escalera', texto: 'Escalera' }, { valor: 'techo', texto: 'Techo' }, { valor: 'cometa', texto: 'Cometa' }, { valor: 'caja', texto: 'Caja' }], inicio: 'rampa' },
+      { id: 'desde', etiqueta: 'Ángulo que miras', opciones: [{ valor: 'abajo', texto: 'θ, abajo' }, { valor: 'arriba', texto: 'α, arriba' }], inicio: 'abajo' },
+      { id: 'g', etiqueta: 'θ', color: 'c-h', min: 15, max: 65, paso: 5, inicio: 40, unidad: '°', decimales: 0 },
+      { id: 'k', etiqueta: 'Tamaño', min: 1, max: 2, paso: 0.5, inicio: 1, unidad: 'veces', decimales: 1 },
+      { id: 't', etiqueta: 'Recorrido', min: 0.2, max: 1, paso: 0.05, inicio: 0.4, decimales: 2, auto: { velocidad: 0.16, modo: 'rebota' } },
+    ],
+    dibujo: v => ({ datos: e3(v).datos, estado: {} }),
+    lectura: v => {
+      // El triángulo chico lleva un decimal más: con dos, el cociente que haría el alumno no siempre daría lo mismo.
+      const r = e3(v), d = r.unidad === 'cm' ? 1 : 2, s = f(r.sen, 2);
+      return ['sen ', { v: 'c-h', t: r.letra }, ' ≈ ', { v: 'c-o', t: f(r.co, d) }, ` ÷ ${f(r.h, d)} ≈ ${s};  hasta ${r.viajero}: `, { v: 'c-o', t: f(r.chico.op, d + 1) }, ` ÷ ${f(r.chico.hip, d + 1)} ≈ ${s}`];
+    },
+    invitaciones: [
+      { texto: 'Guarda el mismo objeto en dos tamaños, sin cambiar el ángulo. Compara sus senos.',
+        logrado: (v, gs) => gs.some(a => gs.some(b => a.caso === b.caso && a.desde === b.desde && a.g === b.g && a.k !== b.k && casi(e3(a).sen, e3(b).sen))),
+        bien: 'Los tres lados crecieron las mismas veces: el cociente quedó igual.',
+        pista: 'Guarda un caso, cambia solo el tamaño y guarda otro.' },
+      { texto: 'En la escalera, haz que el piso sea el cateto opuesto.',
+        logrado: v => v.caso === 'escalera' && v.desde === 'arriba',
+        bien: 'Desde α, el piso queda enfrente. La escalera sigue siendo la hipotenusa.',
+        pista: 'El opuesto es el que no toca al ángulo que miras: prueba con el otro ángulo.' },
+      { texto: 'Haz que el cateto opuesto mida justo la mitad de la hipotenusa.',
+        logrado: v => casi(e3(v).sen, 0.5),
+        bien: 'El seno vale 0,5. Cambia de objeto sin tocar el ángulo: ¿sigue valiendo lo mismo?',
+        pista: 'La lectura divide el opuesto entre la hipotenusa: busca 0,5.' },
+      { texto: 'En la caja, haz que la arista vertical mida más que la diagonal del piso.',
+        logrado: v => v.caso === 'caja' && e3({ ...v, desde: 'abajo' }).tan > 1,
+        bien: 'Desde θ, el opuesto ya supera al adyacente. Gira la caja para comprobarlo.',
+        pista: 'Aumenta θ y gira la caja hasta ver el triángulo de frente.' },
+      { texto: 'Guarda dos objetos distintos con el mismo seno.',
+        logrado: (v, gs) => gs.some(a => gs.some(b => a.caso !== b.caso && casi(e3(a).sen, e3(b).sen))),
+        bien: 'Objetos distintos, mismo ángulo, mismo seno: la razón solo depende del ángulo.',
+        pista: 'Guarda un objeto y cambia a otro sin mover θ.' },
+    ],
+  };
   const compL = v => complemento(v.g, { marco: [1, 1], co: f(Math.sin(v.g * RAD), 3), ca: f(Math.cos(v.g * RAD), 3), soloB: true });
 
   return {
@@ -2556,7 +2601,7 @@
     estado: 'completa',
     // Etapa 2 (17 nov): la unidad pasó por el contrato; el validador exige misión, leyenda, datos, glosario con `simple`…
     calidad: 2,
-    requiere: ['/nucleo/kit/piezas/triangulo.js', '/nucleo/kit/piezas/trig-objeto.js'],
+    requiere: ['/nucleo/kit/piezas/triangulo.js', '/nucleo/kit/piezas/trig-objeto.js', '/nucleo/razones3d.js', '/nucleo/kit/piezas/trig-razones-3d.js'],
     historia: {
       texto: 'Aryabhata, en la India del año 499, calculó tablas de la semicuerda para la astronomía: el antepasado de nuestro seno. Los griegos usaban la cuerda entera. Esas tablas todavía no eran gráficas en ejes; funcionaban porque figuras semejantes conservan los cocientes de sus lados, y por eso un valor se podía tabular.',
       pregunta: '¿Por qué se podría tabular un seno, pero no el largo de un lado?',
@@ -2565,6 +2610,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'triangulo-escondido-3d': ['lados-desde-angulo', 'razon-cociente'],
       'tres-razones': ['razon-cociente'],
       'semejantes': ['razon-cociente'],
       'complemento-libre': ['complementarias'],
@@ -2685,6 +2731,7 @@
     // caso de la predicción, ahora con cualquier ángulo y escala. «complemento-libre»: θ de grado en grado hasta los
     // bordes (1° y 89°), con la cofunción y la recíproca juntas.
     laboratorio: [
+      mesaEscondido3d,
       {
         id: 'tres-razones', titulo: 'Tres razones de un vistazo', pieza: 'triangulo',
         consigna: 'Arrastra la punta de arriba del triángulo a cualquier sitio. La lectura da seno, coseno y tangente de θ, y cuánto mide θ.',
