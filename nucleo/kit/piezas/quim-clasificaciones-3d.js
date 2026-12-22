@@ -34,7 +34,7 @@
     tambor: ['#3c4148', '#454a52'], papel: ['#efe6d4', '#e2d8c4'], peltre: ['#a9a397', '#bdb7aa'], arce: ['#d9d2c6', '#c2baad'] };
   const COLOR = { 'c-o': ['#a95300', '#f0a04a'], 'c-h': ['#c02a5c', '#f17384'], 'c-i': ['#07746e', '#3dcdc3'], 'c-f': ['#6b3dbd', '#ab8cf2'] };
   const TINTA = '#2d2340', Z_EN_CARTA = '#a95300';
-  const vistaDe = d => ({ giro: 0, inclinacion: d.vista.inclinacion });
+  const vistaDe = d => ({ giro: d.vista.giro, inclinacion: d.vista.inclinacion });
 
   function alt(d) { return d.alt; }
 
@@ -133,8 +133,8 @@
           piv.position.y = piv0 + (d.pivoteY - piv0) * g;
           u.frente = grados(fr0, d.frente, g);
           u.hel.scale.y = Math.max(0.001, hel0 + (hel1 - hel0) * suave(Math.max(0, Math.min(1, (v.x - (hel1 > hel0 ? 0 : 0)) * 1.6))));
-          u.hel.visible = u.hel.scale.y > 0.002;
-          h.encuadre.fijar({ giro: cam0.giro * (1 - g), inc: cam0.inc + (d.vista.inclinacion - cam0.inc) * g, dist: cam0.dist + (d.vista.dist - cam0.dist) * g });
+          ver(u.hel, u.hel.scale.y > 0.002); ver(u.vertical, false);
+          h.encuadre.fijar({ giro: cam0.giro + (d.vista.giro - cam0.giro) * g, inc: cam0.inc + (d.vista.inclinacion - cam0.inc) * g, dist: cam0.dist + (d.vista.dist - cam0.dist) * g });
           colocar(T, u, piv, h);
           h.pedir();
         };
@@ -154,7 +154,7 @@
         u.vuelo = A().transicion({ x: 0 }, { x: 1 }, TOTAL, 'lineal', paso, fin);
       } else if (!antes) {
         for (const c of d.cartas) u.cartas.get(c.s).pose = poseMeta(c);
-        piv.position.y = d.pivoteY; u.frente = d.frente; u.hel.scale.y = d.helice ? 1 : 0.001; u.hel.visible = !!d.helice;
+        piv.position.y = d.pivoteY; u.frente = d.frente; u.hel.scale.y = d.helice ? 1 : 0.001; ver(u.hel, !!d.helice);
         u.listo = true; partes(u, d, true);
       } else if (!u.vuelo) {
         // Mismo modo: solo cambia el foco (las cartas en foco se levantan un poco) o el giro.
@@ -241,7 +241,7 @@
       u.fil = Array.from({ length: 5 }, () => h.etiqueta(new T.Vector3(), '', { color: 'c-i' }));
       for (const el of [...u.enc, ...u.fil]) Object.assign(el.style, { fontSize: '12px', padding: '1px 4px' });
       u.rot = Array.from({ length: 3 }, () => h.etiqueta(new T.Vector3(), ''));
-      for (const el of u.rot) el.style.fontSize = '13px';
+      for (const el of u.rot) Object.assign(el.style, { fontSize: '12px', padding: '1px 5px' });
       u.suelto = h.etiqueta(new T.Vector3(), '');
       u.suelto.style.fontSize = '12px';
       SPEC.mover(T, caja, d, e, h);
@@ -270,17 +270,23 @@
       if (!c.fantasma) x.el.style.color = c.foco ? TINTA : '#5a4f66';
     }
   }
+  // Mostrar o esconder. Lo escondido sale también de la capa 0: el rayo que atenúa los rótulos tapados no mira la
+  // visibilidad, y una regla escondida «tapaba» el rótulo de los huecos.
+  function ver(o, si) {
+    o.visible = si;
+    o.traverse(x => x.layers.set(si ? 0 : 31));
+  }
   // Lo propio de cada clasificación: aparece al llegar (listo) y se esconde al salir.
   function partes(u, d, listo) {
-    u.reglas.forEach((r, i) => { r.g.visible = listo && d.reglas.length > 0; const R = d.reglas[i]; if (!R) return;
+    u.reglas.forEach((r, i) => { ver(r.g, listo && d.reglas.length > 0); const R = d.reglas[i]; if (!R) return;
       r.g.position.set(0, 0, R.z); r.regla.scale.x = R.a - R.de + 0.5; r.regla.position.set((R.a + R.de) / 2, 0.03, 0);
       r.flecha.position.set(R.xMedia, 0.3, 0); r.marca.position.set(R.xReal, 0.07, 0);
       r.flecha.scale.setScalar(R.foco ? 1.3 : 1); });
-    u.cofre.visible = !!d.cofre;
+    ver(u.cofre, !!d.cofre);
     if (d.cofre) u.cofre.position.set(d.cofre.x, 0, d.cofre.z);
-    u.vertical.visible = listo && !!(d.helice && d.helice.vertical);
+    ver(u.vertical, listo && !!(d.helice && d.helice.vertical));
     if (d.helice && d.helice.vertical) { const th = rad(d.helice.vertical.grados), r = u.H.R + 0.09; u.vertical.position.set(r * Math.sin(th), u.helAlto / 2, r * Math.cos(th)); }
-    u.arco.visible = listo && !!d.arco;
+    ver(u.arco, listo && !!d.arco);
   }
   // En la hélice, el tambor gira (DUR.paso) hasta dejar al frente lo que se mira ahora.
   function alFrente(T, u, piv, h) {
@@ -301,12 +307,13 @@
     piv.updateMatrix();
     const enGrupo = (x, y, z) => new T.Vector3(x, y, z).applyMatrix4(piv.matrix);
     const porS = new Map(d.cartas.map(c => [c.s, c]));
-    const m4 = new T.Matrix4(), cero = new T.Matrix4().makeScale(0, 0, 0);
+    // Un marco que no va se guarda diminuto y lejos (una escala 0 deja la matriz sin inversa y engaña al rayo de los rótulos).
+    const m4 = new T.Matrix4(), cero = new T.Matrix4().makeTranslation(0, -40, 0).multiply(new T.Matrix4().makeScale(1e-4, 1e-4, 1e-4));
     let k = 0;
     for (const [s, x] of u.cartas) {
       const p = x.pose, [px, pz, f] = enTambor(p.x, p.z, p.hel || 0);
       x.g.position.set(px, p.y, pz); x.g.rotation.set(p.rx, p.yaw + f, 0); x.g.scale.setScalar(Math.max(0.001, p.s));
-      x.g.visible = p.op > 0.02 && p.s > 0.01;
+      ver(x.g, p.op > 0.02 && p.s > 0.01);
       const m = x.m.material, op = Math.min(1, p.op);
       m.opacity = op; m.depthWrite = op > 0.9;
       // El rótulo, sobre la cara de la carta (un poco hacia afuera de su cara).

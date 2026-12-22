@@ -146,8 +146,9 @@
   const DX = 1.05, DZ = 1.1, CARTA = { ancho: 0.9, fondo: 1.0 };
   const MESA = { ancho: 8.2, fondo: 9.0 };
   const HEL = { R: 2.6, Y0: 0.3, K: 0.05, escala: 0.72, mMax: 140, pivote: -3.5, vuelta: 16 };
-  const TRI = { z0: -2.9, dz: 1.6, x0: -2.6, x1: 2.6, regla: 0.66, suelto: 3.6 };
-  const COFRE = { x: 2.6, z: 3.6 };
+  // Las sueltas (Al, Si) y el cofre van al fondo; las tríadas, delante, con aire debajo de cada regla para su rótulo.
+  const TRI = { z0: -2.45, dz: 1.65, x0: -2.6, x1: 2.6, regla: 0.66, suelto: -3.95 };
+  const COFRE = { x: 2.6, z: -3.95 };
   const xCol = (col, hueco) => (col - 3) * DX + (hueco ? (col >= 2 ? 0.3 : -0.3) : 0);
   const zFila = (fila, filas) => (fila - (filas - 1) / 2) * DZ;
   const zTriada = k => TRI.z0 + k * TRI.dz;
@@ -267,24 +268,29 @@
     const arco = modo === 'mendeleiev' ? { de: 'Te', a: 'I' } : null;
     // Rótulos con su número sobre su objeto (pocos: a 360 px no caben más).
     const rotulos = [];
-    const sobre = (s, dy, texto, color, dz = -0.62) => { const c = porS.get(s); rotulos.push({ x: c.x, y: c.y + dy, z: c.z + (c.dePie ? 0 : dz), texto, color: color || null, tambor: !!c.dePie }); };
-    if (modo === 'triadas' && FAMILIAS[foco]) { const r = reglas.find(x => x.foco); rotulos.push({ x: r.xMedia + 1.45, y: 0.1, z: r.z + 0.3, texto: `← promedio ${num(triada(foco).promedio)}`, color: null }); }
-    if ((modo === 'triadas' || modo === 'helice') && foco === 'huecos') rotulos.push({ x: COFRE.x, y: 0.75, z: COFRE.z, texto: 'Ga y Ge: aún sin descubrir', color: null });
+    // En el tambor, el rótulo va un poco hacia afuera de su carta: así no lo tapa el tambor cuando la carta queda de costado.
+    const sobre = (s, dy, texto, color, dz = -0.62) => {
+      const c = porS.get(s), k = c.dePie ? (HEL.R + 0.7) / (HEL.R + 0.05) : 1;
+      rotulos.push({ x: c.x * k, y: c.y + dy, z: c.dePie ? c.z * k : c.z + dz, texto, color: color || null, tambor: !!c.dePie });
+    };
+    if (modo === 'triadas' && FAMILIAS[foco]) { const r = reglas.find(x => x.foco); rotulos.push({ x: r.xMedia + 2.5, y: 0.1, z: r.z + 0.33, texto: `← promedio ${num(triada(foco).promedio)}`, color: null }); }
+    if ((modo === 'triadas' || modo === 'helice') && foco === 'huecos') rotulos.push({ x: COFRE.x - 0.9, y: 0.6, z: COFRE.z, texto: 'Ga y Ge: aún sin descubrir', color: null });
     if (modo === 'helice' && helice && helice.vertical) sobre(helice.vertical.peor, 0.5, `${Math.round(helice.vertical.desvio)}° fuera de la vertical`);
     if (modo === 'helice' && foco === 'te-i') sobre('I', 0.55, 'por masa, el I va antes');
-    if (modo === 'mendeleiev' && foco === 'huecos') rotulos.push({ x: 0, y: 0.2, z: porS.get('Ga').z - DZ, texto: `hoy: Ga ${masaTxt('Ga')} · Ge ${masaTxt('Ge')}`, color: null });
+    if (modo === 'mendeleiev' && foco === 'huecos') rotulos.push({ x: 0.6, y: 0.2, z: porS.get('Ga').z - 0.78, texto: `hoy: Ga ${masaTxt('Ga')} · Ge ${masaTxt('Ge')}`, color: null });
     if (modo === 'mendeleiev' && foco === 'te-i') { const a = porS.get('Te'), b = porS.get('I'); rotulos.push({ x: (a.x + b.x) / 2, y: 0.9, z: a.z - 0.3, texto: 'Te pesa más y va antes', color: null }); }
     if (modo === 'actual' && foco === 'huecos') rotulos.push({ x: 0, y: 0.2, z: porS.get('Ga').z + DZ, texto: `Ga ${PREDICCIONES.Ga.hallado} · Ge ${PREDICCIONES.Ge.hallado}`, color: null });
-    if (modo === 'actual' && foco === 'te-i') { const a = porS.get('Te'), b = porS.get('I'); rotulos.push({ x: (a.x + b.x) / 2, y: 0.25, z: a.z + 0.7, texto: `${a.Z} y ${b.Z}: en orden`, color: 'c-o' }); }
+    if (modo === 'actual' && foco === 'te-i') { const a = porS.get('Te'), b = porS.get('I'); rotulos.push({ x: (a.x + b.x) / 2, y: 0.25, z: a.z + 0.9, texto: `${a.Z} y ${b.Z}: en orden`, color: 'c-o' }); }
     const M = MODOS[modo];
     const limitePos = modo === 'helice' ? { x: 0, y: HEL.Y0 + HEL.mMax * HEL.K + 1.0, z: 0 } : { x: 0, y: 1.1, z: -MESA.fondo / 2 - 0.2 };
     const d = {
       modo, foco, giro, cartas, reglas, helice, encabezados, filas, arco, rotulos,
       cofre: modo === 'triadas' || modo === 'helice' ? { x: COFRE.x, z: COFRE.z } : null,
-      suelto: modo === 'triadas' ? { x: 0.25, z: TRI.suelto, texto: '← sin tríada' } : null,
+      // Con «Ga y Ge», el rótulo del cofre ocupa ese lugar: el de las sueltas se calla.
+      suelto: modo === 'triadas' && foco !== 'huecos' ? { x: 0.25, z: TRI.suelto, texto: '← sin tríada' } : null,
       placa: M.criterio, limite: M.limite, limitePos,
       pivoteY: modo === 'helice' ? HEL.pivote : 0,
-      vista: modo === 'helice' ? { inclinacion: 18, dist: 18 } : { inclinacion: 56, dist: 15.5 },
+      vista: modo === 'helice' ? { giro: 0, inclinacion: 18, dist: 18 } : { giro: -12, inclinacion: 60, dist: 15.5 },
       frente: modo === 'helice' && helice ? -frenteHelice(foco) : 0,
       mesa: MESA, carta: CARTA, hel: HEL,
     };
