@@ -24,8 +24,8 @@
   };
   // Escala, centro y piso de cada caso (en unidades del plano).
   const CFG = {
-    faro: { k: 0.42, cen: [0, 0.5, 0], dist: 8.6 }, grua: { k: 0.4, cen: [0, 1.4, 0], dist: 8.8 },
-    molino: { k: 0.36, cen: [0, -0.6, 0], dist: 9 }, robot: { k: 0.42, cen: [0, 0.5, 0], dist: 8.6 },
+    faro: { k: 0.42, cen: [0, 0.5, 0], dist: 8.6 }, grua: { k: 0.4, cen: [0, 1.4, 0], dist: 9.7 },
+    molino: { k: 0.36, cen: [0, -0.6, 0], dist: 9 }, robot: { k: 0.42, cen: [0, 0.5, 0], dist: 9.5 },
   };
   const cfg = d => CFG[d.caso] || CFG.faro;
   // (u, v) del plano y h de separación (alto en los planos horizontales; hacia el que mira en el molino).
@@ -98,9 +98,9 @@
         [[0.5, 0.44, 0.65, OBJ.blanco], [0.44, 0.38, 0.65, OBJ.rojo], [0.38, 0.32, 0.65, OBJ.blanco]].forEach(([b, a, al, cc], i) => pon(cil(a, b, al), cc, [0, 0.45 + i * 0.65, 0]));
         pon(cil(0.45, 0.45, 0.08), OBJ.aceroOsc, [0, 2.12, 0]); pon(cil(0.24, 0.24, 0.4), OBJ.luz, [0, 2.35, 0]); pon(cil(0, 0.36, 0.35), OBJ.rojo, [0, 2.72, 0]);
         rotor = grupoEn([0, 0, 0]);
-        q.haz = new T.Mesh(new T.CylinderGeometry(0.12 * k, 0.6 * k, 1, h.SEG, 1, true), new T.MeshBasicMaterial({ color: new T.Color(osc ? '#ffe9a0' : '#f0c850'), transparent: true, opacity: 0.38, depthWrite: false, side: T.DoubleSide }));
+        q.haz = new T.Mesh(new T.CylinderGeometry(0.12 * k, 0.45 * k, 1, h.SEG, 1, true), new T.MeshBasicMaterial({ color: new T.Color(osc ? '#ffe9a0' : '#f0c850'), transparent: true, opacity: osc ? 0.38 : 0.55, depthWrite: false, side: T.DoubleSide }));
         rotor.add(q.haz);
-        P = grupoEn([0, 0, 0]);
+        P = grupoEn([0, 0, 0]); P.scale.setScalar(1.5);
         pon(caja(0.9, 0.26, 0.4), OBJ.rojo, [0, 0.12, 0], P); pon(caja(0.4, 0.26, 0.3), OBJ.blanco, [-0.1, 0.38, 0], P); pon(cil(0.03, 0.03, 0.6, 8), OBJ.aceroOsc, [0.2, 0.5, 0], P);
       } else if (c === 'grua') {
         pon(caja(11.4, 0.2, 11.4), osc ? OBJ.obraOsc : OBJ.obra, [0, -0.12, 0]);
@@ -149,7 +149,10 @@
       // --- Cuadrícula y ejes del plano (tonos neutros) ---
       const gris = osc ? '#d8d2e0' : '#6f6878', pts = [];
       const zg = d.vertical ? -0.1 : 0.03;
-      if (!d.vertical) for (let i = -LIM; i <= LIM; i++) if (i) pts.push(W(i, -LIM, zg), W(i, LIM, zg), W(-LIM, i, zg), W(LIM, i, zg));
+      if (!d.vertical) for (let i = -LIM; i <= LIM; i++) if (i) {
+        const m = c === 'faro' ? Math.sqrt(33 - i * i) : LIM;   // en el mar, la cuadrícula termina en su borde redondo
+        pts.push(W(i, -m, zg), W(i, m, zg), W(-m, i, zg), W(m, i, zg));
+      }
       if (pts.length) grupo.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color: new T.Color(gris), transparent: true, opacity: 0.35 })));
       const sobre = m => { m.material.depthTest = false; m.material.transparent = true; m.renderOrder = 10; return m; };
       const LE = d.vertical ? 6 : 5.4;
@@ -218,8 +221,9 @@
       pone(q.ex, W(u / 2, -0.7 * sv, al), d.rotulos.x, true);
       pone(q.ey, W(u + 1 * su, v / 2, al), d.rotulos.y, true);
       const L = d.r || 1; // el rótulo de r, al lado opuesto de los catetos
-      pone(q.er, W(u * 0.62 - su * Math.abs(v) / L * 0.9, v * 0.62 + sv * Math.abs(u) / L * 0.9, al), d.rotulos.r, true);
-      const m = a0 / 2; pone(q.et, W(1.75 * Math.cos(m), 1.75 * Math.sin(m), al), 'θ', d.ang > 20);
+      const kr = !d.vertical && v > 0 ? 0.85 : 0.62;   // al fondo, lejos de la torre para que no lo tape
+      pone(q.er, W(u * kr - su * Math.abs(v) / L * 1.1, v * kr + sv * Math.abs(u) / L * 1.1, al), d.rotulos.r, true);
+      const m = Math.min(a0 / 2, rad(40)); pone(q.et, W(1.75 * Math.cos(m), 1.75 * Math.sin(m), al), 'θ', d.ang > 20);
       // Al llegar a P, late una vez: señala el instante, no cambia ninguna medida.
       if (q.llego === false && d.llego && !d.sinLado && Kit.ambiente3d && Kit.ambiente3d.pulso) Kit.ambiente3d.pulso(q.carro || q.P);
       q.llego = d.llego;
