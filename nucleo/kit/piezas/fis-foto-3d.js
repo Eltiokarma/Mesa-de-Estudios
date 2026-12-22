@@ -26,7 +26,7 @@
   // Escenario de noche: ciruela apagado, madera oscura y metales grises. La prueba comprueba que ninguno se confunda con una variable.
   const OBJ = {
     pared: '#4b4458', mesa: '#8a7a72', borde: '#544648', sodio: '#dcdcd2', zinc: '#a9b6c4', platino: '#f0eee9', cesio: '#e6d9a8', acero: '#9aa4ae', oscuro: '#34303c',
-    vidrio: '#cfe3ee', oro: '#e6c65a', pila: '#2f3038', pilaPunta: '#d8b36a', esfera: '#f7f3ea', faja: '#3a3a42', carton: '#d4b58a', cinta: '#efe6d2', focoOff: '#6f6a78', focoOn: '#ffe98a', libro: '#7f8fa8',
+    vidrio: '#cfe3ee', oro: '#e6c65a', pila: '#2f3038', pilaPunta: '#d8b36a', esfera: '#f7f3ea', faja: '#3a3a42', carton: '#d4b58a', cinta: '#efe6d2', focoOff: '#4a4550', focoOn: '#ffe98a', libro: '#7f8fa8',
   };
   const Y = -1.2;                                                  // la tapa de la mesada
   const lista = x => (Array.isArray(x) ? x : []);
@@ -64,7 +64,10 @@
       caja([-1.62, Y + 0.6, 0], [0.16, 1.2, 0.3], 'oscuro'), caja([1.68, Y + 0.6, 0], [0.18, 1.2, 0.5], 'oscuro'),
       caja([1.62, 0.42, 0], [0.4, 0.07, 0.62], 'oscuro'), caja([1.68, 0.1, 0], [0.18, 0.62, 0.62], 'oscuro'),
       cil([1.62, 0.52, 0], 0.09, 0.11, 0.12, 'oscuro'));
-    else s.push(caja([-1.95, Y + 0.06, -0.95], [0.42, 0.12, 0.55], 'libro'), caja([-1.93, Y + 0.17, -0.95], [0.38, 0.1, 0.5], 'cinta'));
+    else {   // dos libros al fondo, del lado que deja libre la columna de energía
+      const x = c === 'zinc' ? 1.2 : c === 'freno' ? 1.75 : -1.95;
+      s.push(caja([x, Y + 0.06, -0.95], [0.42, 0.12, 0.55], 'libro'), caja([x + 0.02, Y + 0.17, -0.95], [0.38, 0.1, 0.5], 'cinta'));
+    }
     return s;
   }
   // Cables del tubo (freno): tramos rectos, de la placa y el colector a la pila y al medidor.

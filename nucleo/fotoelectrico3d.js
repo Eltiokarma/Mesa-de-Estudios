@@ -88,10 +88,11 @@
       chorro({ n: 2 * b, luz: L, de, puntos: puntos(mas(c, N_TRES, 0.05), [0.42, 0, 0], EJE_TRES.map(q => q * 0.32)), phi: PHI[metal], normal: N_TRES, tope: 1.5, desfase: i / 3 }, t, fotones, electrones);
       if (sale(L.E, PHI[metal])) salen.push(metal);
     });
+    // Tres columnas juntas: sus rótulos van sin «eV» para que quepan a 360 px (la unidad la dice hf).
     const etiquetas = [{ en: [0.95, 1.6, 0.95], texto: `hf = ${eV(L.E)}`, color: 'c-h' }];
     columnas.forEach((c, i) => {
-      etiquetas.push({ en: [c.en[0], MESA - 0.02, 1.05], texto: placas[i].metal }, rotPhi(c, `φ = ${f_(c.phi, 1)} eV`, [0, 0.1, 0.1]));
-      if (c.k > 0) etiquetas.push({ en: [c.en[0], MESA + c.E * K_E + 0.18, c.en[2]], texto: `K ${eV(c.k)}`, color: 'c-o' });
+      etiquetas.push({ en: [c.en[0], MESA - 0.02, 1.05], texto: placas[i].metal }, rotPhi(c, `φ = ${f_(c.phi, 1)}`, [0, 0.1, 0.1]));
+      if (c.k > 0) etiquetas.push({ en: [c.en[0], MESA + c.E * K_E + 0.18, c.en[2]], texto: `Kmáx ${f_(c.k)}`, color: 'c-o' });
     });
     return { E: L.E, salen, datos: { placas, columnas, fotones, electrones, etiquetas, lamparas: [{ en: de, hacia: [0, MESA + 0.3, 0.3], r: 0.3, haz: 1.5, color: L.color }],
       alt: `Una lámpara con fotones de ${eV(L.E)} ilumina placas de sodio, zinc y platino: ${salen.length ? `salen electrones de ${salen.join(', ')}` : 'no salen electrones de ninguna'}.` } };
@@ -117,11 +118,11 @@
   function zinc({ f, b, t }) {
     const L = luz(f), fotones = [], electrones = [], c = [-0.35, 0.42, 0.2], de = [1.35, 1.35, 0.9], n = [0, 1, 0];
     const salidos = chorro({ n: 3 * b, una: true, luz: L, de, puntos: puntos(mas(c, [0, 0.05, 0]), [0.42, 0, 0], [0, 0, 0.42]), phi: PHI.zinc, normal: n, tope: 1.3 }, t, fotones, electrones);
-    const col = columna('zinc', L.E, 1.2, -0.7), carga = 1 - salidos / CARGA;
+    const col = columna('zinc', L.E, -1.6, -0.6), carga = 1 - salidos / CARGA;
     return { E: L.E, k: col.k, salen: col.k > 0 ? ['zinc'] : [], salidos, carga, angulo: ANG_LAMINAS * carga, datos: {
       placas: [{ en: c, tam: [1.15, 0.07, 1.15], redonda: true, rx: 0, metal: 'zinc' }], columnas: [col], fotones, electrones, laminas: { en: [-0.35, -0.35, 0.2], angulo: ANG_LAMINAS * carga },
       lamparas: [{ en: de, hacia: c, r: 0.25, haz: 0.5, color: L.color }],
-      etiquetas: [{ en: [1.3, 1.8, 0.9], texto: `hf = ${eV(L.E)}`, color: 'c-h' }, { en: [-1.3, 0.42, 0.5], texto: 'zinc' }, rotPhi(col, 'φ = 4,3 eV', [0, -0.2, 0.1])].concat(rotK(col)),
+      etiquetas: [{ en: [1.3, 1.8, 0.9], texto: `hf = ${eV(L.E)}`, color: 'c-h' }, { en: [0.5, 0.2, 0.5], texto: 'zinc' }, rotPhi(col, 'φ = 4,3 eV', [0, 0, 0.15])].concat(rotK(col)),
       alt: `Una lámpara con fotones de ${eV(L.E)} ilumina una placa de zinc sobre un electroscopio con carga negativa: ${col.k > 0 ? `salen electrones y las laminillas se cierran (ahora, ${f_(ANG_LAMINAS * carga, 0)}° cada una)` : 'no sale ningún electrón y las laminillas siguen abiertas'}.` } };
   }
 
@@ -139,8 +140,8 @@
     return { E: L.E, k: col.k, V0: col.k, llega, fraccion, salen: col.k > 0 ? ['sodio'] : [], datos: {
       placas: [{ en: [TUBO.x0, TUBO.y, 0], tam: [0.07, 0.95, 0.85], rx: 0, metal: 'sodio' }], columnas: [col], fotones, electrones, aguja: fraccion * 100 - 50,
       lamparas: [{ en: de, hacia: [TUBO.x0, TUBO.y, 0], r: 0.25, haz: 0.42, color: L.color }],
-      etiquetas: [{ en: [0.9, 1.75, 1.3], texto: `hf = ${eV(L.E)}`, color: 'c-h' }, { en: [0.05, MESA + 0.62, 0.9], texto: 'pila: 1,5 V al revés' }, { en: [1.35, 1.08, 0], texto: 'colector' },
-        rotPhi(col, 'φ = 2,3 eV', [0.1, -0.15, 0.1])].concat(rotK(col, [0.3, 0.05, 0])),
+      etiquetas: [{ en: [0.95, 1.98, 1.3], texto: `hf = ${eV(L.E)}`, color: 'c-h' }, { en: [0.05, MESA + 0.62, 0.9], texto: 'pila: 1,5 V al revés' }, { en: [1.35, 1.08, 0], texto: 'colector' },
+        rotPhi(col, 'φ = 2,3 eV', [0.1, -0.15, 0.1])].concat(rotK(col, [0.05, 0.08, 0.9])),
       alt: `Un tubo de vidrio con una placa de sodio iluminada por fotones de ${eV(L.E)} y una pila de 1,5 V conectada al revés: ${!col.k ? 'no sale ningún electrón' : llega ? `los electrones más rápidos (Kmáx = ${eV(col.k)}) llegan al colector` : `salen electrones (Kmáx = ${eV(col.k)}), pero todos dan la vuelta`}.` } };
   }
 
@@ -149,20 +150,20 @@
   function sensor({ f, b, t }) {
     const L = luz(f), fotones = [], electrones = [], y = 0.1, de = [-1.55, y, 0], px = 1.5;
     chorro({ n: 6 * b, luz: L, de, puntos: puntos([px, y, 0], [0, 0.16, 0], [0, 0, 0.16]), phi: PHI.cesio, normal: [-0.35, 1, 0].map(q => q / Math.hypot(0.35, 1)), tope: 0.75, corte: 0.5, pasa: tc => !corta(tc) }, t, fotones, electrones);
-    const k = kmax(L.E, PHI.cesio), sirve = k > 0, tapado = corta(t), col = columna('cesio', L.E, 1.75, -1);
+    const k = kmax(L.E, PHI.cesio), sirve = k > 0, tapado = corta(t), col = columna('cesio', L.E, 1.15, -1.05);
     return { E: L.E, k, sirve, tapado, corriente: sirve && !tapado, salen: sirve ? ['cesio'] : [], datos: {
       placas: [{ en: [px + 0.04, y, 0], tam: [0.07, 0.5, 0.5], rx: 0, metal: 'cesio' }], columnas: [col], fotones, electrones, caja: { en: [0, MESA + 0.72, zCaja(t)], lado: CAJA },
       foco: sirve && !tapado, lamparas: [{ en: de, hacia: tapado ? [-CAJA / 2, y, 0] : [px, y, 0], r: 0.2, haz: 0.18, color: L.color }],
-      etiquetas: [{ en: [-1.35, 0.62, 0], texto: `hf = ${eV(L.E)}`, color: 'c-h' }, { en: [1.4, MESA + 0.12, 0.4], texto: 'celda de cesio' }, rotPhi(col, 'φ = 2,1 eV', [-0.25, 1.72, 0])].concat(k > 0 ? [{ en: [1.45, MESA + 2.32 + 0.3, -1], texto: `Kmáx = ${eV(k)}`, color: 'c-o' }] : []),
+      etiquetas: [{ en: [-1.35, 0.62, 0], texto: `hf = ${eV(L.E)}`, color: 'c-h' }, { en: [1.4, MESA + 0.12, 0.4], texto: 'celda de cesio' }, rotPhi(col, 'φ = 2,1 eV', [0, 0, 0.15])].concat(rotK(col)),
       alt: `Un rayo de luz (fotones de ${eV(L.E)}) cruza una faja hasta una celda de cesio: ${!sirve ? 'la luz no arranca electrones y el sensor no funciona' : tapado ? 'la caja corta la luz y la corriente se detiene' : 'la luz llega, salen electrones y hay corriente'}.` } };
   }
 
   const ARMAR = { tres, rojo, zinc, freno, sensor };
-  const VISTA = { tres: { giro: -22, inclinacion: 16 }, rojo: { giro: -18, inclinacion: 18 }, zinc: { giro: -24, inclinacion: 12 }, freno: { giro: 24, inclinacion: 14 }, sensor: { giro: -26, inclinacion: 24 } };
+  const VISTA = { tres: { giro: -14, inclinacion: 16 }, rojo: { giro: -18, inclinacion: 18 }, zinc: { giro: -24, inclinacion: 12 }, freno: { giro: 24, inclinacion: 14 }, sensor: { giro: -26, inclinacion: 24 } };
   function escena(val) {
     const caso = CASOS.includes(val.caso) ? val.caso : 'tres', r = ARMAR[caso]({ f: val.f, b: val.b, t: val.t || 0 });
     r.caso = caso;
-    Object.assign(r.datos, { escena: caso, caso, vista: VISTA[caso], distancia: caso === 'sensor' ? 8.6 : 8.2 });
+    Object.assign(r.datos, { escena: caso, caso, vista: VISTA[caso], distancia: caso === 'sensor' ? 8.8 : 8.5 });
     return r;
   }
   return { escena, luz, corta, CASOS, PHI, F_ROJO, V_PILA, T, VIAJE, K_E, MESA, TUBO, CARGA, ANG_LAMINAS };

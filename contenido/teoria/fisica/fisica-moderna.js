@@ -606,7 +606,7 @@
   const igual3 = (p, q) => p.caso === q.caso && p.f === q.f && p.b === q.b;
   const mesaFoto3d = {
     id: 'foto-3d', titulo: 'Luz que arranca electrones', pieza: 'fis-foto-3d',
-    consigna: 'Elige un montaje y cambia la frecuencia y el brillo de la luz. Todo va en cámara lenta y fuera de escala. Gira para ver salir los electrones.',
+    consigna: 'Elige un montaje y cambia la frecuencia y el brillo. Va en cámara lenta y fuera de escala. Gira para ver salir los electrones.',
     controles: [
       { id: 'caso', etiqueta: 'Montaje', opciones: MONTAJES, inicio: 'tres' },
       { id: 'f', etiqueta: 'f (× 10¹⁴ Hz)', color: 'c-h', min: 4, max: 15, paso: 0.5, inicio: 8, unidad: '', decimales: 1 },
@@ -637,7 +637,7 @@
         pista: 'La energía hf tiene que pasar los 4,3 eV del zinc por muy poco.' },
       { texto: 'Con la pila que frena, busca la menor frecuencia con la que algún electrón llega.',
         logrado: val => val.caso === 'freno' && foto3(val).llega && !foto3(Object.assign({}, val, { f: val.f - 0.5 })).llega,
-        bien: 'Para vencer 1,5 V, el electrón necesita más de 1,5 eV de energía cinética.',
+        bien: 'Contra un potencial de frenado de 1,5 V, Kmáx tiene que pasar de 1,5 eV.',
         pista: 'El brillo no ayuda. Sube la frecuencia hasta que Kmáx pase de 1,5 eV.' },
       { texto: 'Guarda dos casos del mismo montaje y la misma frecuencia, con distinto brillo. ¿Cambia Kmáx?',
         logrado: (val, gs) => foto3(val).k > 0 && gs.some(g => igual3(g, val)) && gs.some(g => g.caso === val.caso && g.f === val.f && g.b !== val.b),
