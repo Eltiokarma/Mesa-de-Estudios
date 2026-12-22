@@ -125,7 +125,7 @@
         expresion: parte(ex, 3),
         pasos: [
           { pregunta: '¿Qué términos juntas primero?', opciones: [
-            { texto: `ax² con ${n0(p)}x²`, marca: 'a', bien: true },
+            { texto: `Los de x²: ax² con ${n0(p)}x²`, marca: 'a', bien: true },
             { texto: 'Los que llevan letra: ax², bx y c', marca: 'l', porque: 'Tienen partes literales distintas: x², x y ninguna. No son semejantes.' },
             { texto: 'Los que llevan número', marca: 'n', porque: 'Uno va con x², otro con x y otro solo: no son semejantes.' }] },
           { pregunta: '¿Cómo queda agrupado?', opciones: [
@@ -157,14 +157,14 @@
           { pregunta: '¿Qué miras en cada paréntesis?', opciones: [
             { texto: 'El término de mayor exponente', marca: 'g', bien: true },
             { texto: 'El término independiente', marca: 'i', porque: 'De ahí sale el término independiente del producto, no lo que piden.' },
-            { texto: 'Todo: hay que desarrollar', marca: 't', porque: 'Los demás términos dan potencias menores: no cambian lo que piden.' }] },
+            { texto: 'Todo: hay que desarrollar el producto', marca: 't', porque: 'Los demás términos dan potencias menores: no cambian lo que piden.' }] },
           { pregunta: '¿Qué término manda en el producto?', opciones: [
             { ec: [P(`(${a}${l})`, h), ' · ', P(d === 1 ? 'x' : `(${g})`, k)], bien: true },
             { ec: [`${a}${l} · ${g}`], porque: `Los paréntesis están elevados a ${h} y a ${k}: sus términos también.` },
             { ec: [`${a}`, P(`(${l})`, h), ' · ', P(d === 1 ? 'x' : `(${g})`, k)], porque: `El exponente ${h} afecta a todo el término, también al ${a}.` }],
           queda: { ec: [P(`(${a}${l})`, h), ' · ', P(d === 1 ? 'x' : `(${g})`, k)] } },
           grado ? { pregunta: '¿Cómo sale el grado?', opciones: [
-            { ec: [`${n} · ${h} + ${d} · ${k}`], bien: true },
+            { ec: [`(${n} · ${h}) + (${d} · ${k})`], bien: true },
             { ec: [`(${n} + ${h}) + (${d} + ${k})`], porque: 'Potencia de potencia: los exponentes se multiplican.' },
             { ec: [`(${n} · ${h}) · (${d} · ${k})`], porque: 'Al multiplicar potencias de x, los exponentes se suman.' }] }
             : { pregunta: '¿Cuál es el coeficiente principal?', opciones: [
@@ -186,9 +186,9 @@
         expresion: orden.flatMap((o, z) => (z ? [z === 1 ? ' + ' : ' − ', T[o]] : [T[o]])),
         pasos: [
           { pregunta: '¿Qué término miras primero?', opciones: [
-            { texto: 'El que no tiene m ni n', marca: 'v', bien: true },
+            { texto: 'El de exponentes sin letras', marca: 'v', bien: true },
             { texto: 'El que tiene m en un exponente', marca: 'm', porque: 'No conoces m: ese término todavía no te dice su grado.' },
-            { texto: 'El que tiene n en un exponente', marca: 'n', porque: 'No conoces n: ese término todavía no te dice su grado.' }] },
+            { texto: 'El del exponente n', marca: 'n', porque: 'No conoces n: ese término todavía no te dice su grado.' }] },
           { pregunta: '¿Qué grado tiene ese término?', opciones: [
             { ec: [`${a} + ${G - a} = ${G}`], bien: true },
             { ec: [`${k1} + ${a} + ${G - a} = ${G + k1}`], porque: `El coeficiente ${k1} no cuenta para el grado: solo los exponentes.` },
