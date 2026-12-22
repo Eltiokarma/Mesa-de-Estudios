@@ -1182,7 +1182,9 @@
        "/nucleo/kit/piezas/recta.js",
        "/plantillas/ondas-electromagneticas/motor.js",
        "/nucleo/fisica3d.js",
-       "/nucleo/kit/piezas/fis-espacio-3d.js"
+       "/nucleo/kit/piezas/fis-espacio-3d.js",
+       "/nucleo/ondasem3d.js",
+       "/nucleo/kit/piezas/fis-ondas-em-3d.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -1191,7 +1193,7 @@
        "espectro": "El espectro es una regla",
        "cambio-de-medio": "Al entrar, f se queda"
       },
-      "terminos": 29
+      "terminos": 30
      }
     },
     {
