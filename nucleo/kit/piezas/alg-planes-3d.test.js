@@ -43,3 +43,11 @@ test('girar conserva el largo', () => {
   const v = [0.7, -0.2, 1.1];
   assert.ok(Math.abs(Math.hypot(...P.girar(v, 40, -25)) - Math.hypot(...v)) < 1e-12);
 });
+test('repartir: un rótulo pisado pasa a su siguiente sitio libre, y no salta si el suyo sigue libre', () => {
+  const a = { w: 60, h: 20, sitios: [[100, 100]] };
+  assert.deepEqual(P.repartir([a, { w: 60, h: 20, sitios: [[120, 105], [200, 200]] }], 300, 300), [0, 1]);
+  assert.deepEqual(P.repartir([a, { w: 60, h: 20, sitios: [[200, 100], [200, 200]] }], 300, 300), [0, 0]);
+  assert.deepEqual(P.repartir([a, { w: 60, h: 20, sitios: [[200, 100], [200, 200]], antes: 1 }], 300, 300), [0, 0]);   // con holgura vuelve
+  assert.deepEqual(P.repartir([a, { w: 60, h: 20, sitios: [[165, 100], [200, 200]], antes: 1 }], 300, 300), [0, 1]);   // justo: se queda
+  assert.deepEqual(P.repartir([a, { w: 60, h: 20, sitios: [[100, 100], [130, 115]] }], 300, 300), [0, 1]);   // sin sitio libre: el que menos pisa
+});

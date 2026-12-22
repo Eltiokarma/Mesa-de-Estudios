@@ -86,6 +86,23 @@
       ...[0, 1, 2, 3, 4, 5, 6].map(i => ['caja', [1, 2.3, 0.1], [1.8 + i, 12.5, 4.15], i % 2 ? '#f3ead9' : '#b8474a', 'toldo']),
       ...['#4d6c93', '#d9a94a', '#b8474a', '#7c9563'].map((c, i) => ['caja', [0.8, 0.08, 1.5], [2.7 + i * 1.4, 13.4, 2.9], c])],
   };
+  // Lo alto del fondo (cerros; panel del taller con sus herramientas) se aparta cuando se mira desde atrás: taparía la mesa.
+  const ALTO = { chacra: [0, 1, 2, 3], carpinteria: [0, 4, 5, 6, 7] };
+  // Reparte rótulos sin que se pisen. ls = [{ w, h, sitios: [[x, y]…], antes }], en píxeles y por orden de prioridad;
+  // devuelve qué sitio toma cada uno: el preferido si está libre con holgura, el de antes si sigue libre, el primero libre y, si no hay, el que menos pisa.
+  function repartir(ls, W, H) {
+    const puestos = [];
+    return ls.map(l => {
+      const caja = ([x, y]) => [Math.max(l.w / 2 + 2, Math.min(W - l.w / 2 - 2, x)), Math.max(l.h / 2 + 2, Math.min(H - l.h / 2 - 2, y)), l.w, l.h];
+      const pisa = (b, m = 3) => puestos.reduce((t, p) => t + Math.max(0, (b[2] + p[2]) / 2 + m - Math.abs(b[0] - p[0])) * Math.max(0, (b[3] + p[3]) / 2 + m - Math.abs(b[1] - p[1])), 0);
+      const costo = l.sitios.map(q => pisa(caja(q)));
+      // Vuelve al preferido solo cuando está libre con holgura: así no parpadea entre dos sitios mientras k sube.
+      let k = pisa(caja(l.sitios[0]), 14) === 0 ? 0 : l.antes && costo[l.antes] === 0 ? l.antes : costo.indexOf(0);
+      if (k < 0) k = costo.indexOf(Math.min(...costo));
+      puestos.push(caja(l.sitios[k]));
+      return k;
+    });
+  }
   const mallas = d => FONDO[d.caso].length + PRODUCTOS[d.caso].x.length + PRODUCTOS[d.caso].y.length + 1 /* piso */ + 1 /* región */ + 1 /* techo */
     + d.vs.length + 2 /* ejes */ + d.optimos.length + 1 /* plano k */ + 2 /* rectas de nivel */ + 2 /* poste y punta del plan */;
 
@@ -144,9 +161,11 @@
       // Piso y escenario.
       const piso = pon(new T.BoxGeometry(13.4 * U, 0.16 * U, (FONDO[d.caso] === FONDO.chacra ? 18.6 : 16.6) * U), PISO[d.caso]);
       piso.position.copy(V(4.7, FONDO[d.caso] === FONDO.chacra ? 7.2 : 6.2, -0.1));
-      for (const [f, m, [x, y, a], color, g] of FONDO[d.caso]) {
+      const altos = [];
+      for (const [i, [f, m, [x, y, a], color, g]] of FONDO[d.caso].entries()) {
         const o = pon(forma(f, m, true), color); o.position.copy(V(x, y, a));
         if (g === 'frente') o.rotation.x = Math.PI / 2; else if (g === 'toldo') o.rotation.x = 0.28; else if (g) o.rotation.z = rad(g);
+        if ((ALTO[d.caso] || []).includes(i)) { altos.push(o); o.raycast = () => {}; }
       }
       // Cuadrícula de la mesa de planes, de 0 a 10, y los dos ejes con su color.
       const g0 = []; for (let i = 0; i <= N; i += 2) g0.push(V(i, 0, 0.01), V(i, N, 0.01), V(0, i, 0.01), V(N, i, 0.01));
@@ -167,6 +186,8 @@
       for (const w of d.vs) {
         const m = h.barra(V(w.p[0], w.p[1], 0), V(w.p[0], w.p[1], Math.max(0.02, w.z * d.esc)), 0.013, c('c-f'));
         m.userData.dice = `En la esquina (${w.p[0]}; ${w.p[1]}), Z = ${soles(w.z)}.`; grupo.add(m); tocables.push(m);
+        // Se toca con el dedo (rayo sin límite), pero no atenúa los rótulos (rayo que llega solo hasta el rótulo).
+        m.raycast = (r, xs) => { if (r.far === Infinity) T.Mesh.prototype.raycast.call(m, r, xs); };
       }
       // El plano k: se ve de canto y corta el techo.
       const kk = pon(new T.PlaneGeometry(11 * U, 11 * U), tinta, { transparent: true, opacity: 0.1, side: T.DoubleSide, depthWrite: false });
@@ -175,8 +196,9 @@
       kk.add(marco);
       const tubo = r => pon(new T.CylinderGeometry(r, r, 1, 8), c('c-f'));
       const corte = tubo(0.042), sombra = tubo(0.026);
+      corte.raycast = sombra.raycast = () => {};   // una línea delgada no atenúa los rótulos
       // Las esquinas ganadoras, que aparecen cuando el plano las toca.
-      const cimas = d.optimos.map(p => { const m = pon(new T.SphereGeometry(0.12, h.SEG, cara), c('c-f')); m.position.copy(V(p[0], p[1], d.mejor * d.esc)); return m; });
+      const cimas = d.optimos.map(p => { const m = pon(new T.SphereGeometry(0.12, h.SEG, cara), c('c-f')); m.position.copy(V(p[0], p[1], d.mejor * d.esc)); m.raycast = () => {}; return m; });
       // El plan: un poste del piso al techo con su bola.
       const poste = tubo(0.04), bola = pon(new T.SphereGeometry(0.1, h.SEG, cara), c('c-f'));
       const gris = h.material('#77707e'), violeta = poste.material; bola.material.dispose(); bola.material = violeta;
@@ -191,7 +213,18 @@
       const P = PRODUCTOS[d.caso], xs = fila(P.x, i => [i + 0.5, -1]), ys = fila(P.y, i => [-1, i + 0.5]);
       const eX = h.etiqueta(V(7, -2.3, 0), 'x', { color: 'c-o' }), eY = h.etiqueta(V(-1.9, 7, 0), 'y', { color: 'c-i' });
       const eK = h.etiqueta(V(N, N, 0), 'k', {}), eZ = h.etiqueta(V(0, 0, 0), 'Z', { color: 'c-f' });
-      grupo.userData.vivos = { kk, corte, sombra, cimas, poste, bola, gris, violeta, xs, ys, eX, eY, eK, eZ, llego: null };
+      grupo.userData.vivos = { kk, corte, sombra, cimas, poste, bola, gris, violeta, xs, ys, eX, eY, eK, eZ, llego: null, rotulos: [] };
+      // Antes de cada cuadro, según cómo está girada la escena: apartar lo alto y dar a cada rótulo un sitio libre.
+      const esc3 = grupo.parent, atras = new T.Vector3(), pp = new T.Vector3();
+      if (esc3) esc3.onBeforeRender = (r, _s, cam) => {
+        if (grupo.parent !== esc3) return;
+        const ver = atras.set(0, 0, -1).applyQuaternion(grupo.quaternion).z < 0.25;
+        altos.forEach(o => { o.visible = ver; });
+        const W = r.domElement.clientWidth, H = r.domElement.clientHeight, rs = grupo.userData.vivos.rotulos;
+        const px = v => { pp.copy(v).applyMatrix4(grupo.matrixWorld).project(cam); return [(pp.x + 1) / 2 * W, (1 - pp.y) / 2 * H]; };
+        repartir(rs.map(q => ({ w: q.el.offsetWidth, h: q.el.offsetHeight, sitios: q.en.map(px), antes: q.el.sitio })), W, H)
+          .forEach((k, i) => { rs[i].el.sitio = k; h.moverEtiqueta(rs[i].el, rs[i].en[k]); });
+      };
       SPEC.mover(T, grupo, d, e, h);
       return { tocables, aria: alt(d) };
     },
@@ -201,7 +234,7 @@
       const V = (x, y, a) => new T.Vector3(...S(x, y, a)), arriba = new T.Vector3(0, 1, 0);
       const tubo = (m, a, b) => { const v = b.clone().sub(a), L = v.length(); m.visible = L > 1e-4; if (!m.visible) return; m.position.copy(a).addScaledVector(v, 0.5); m.quaternion.setFromUnitVectors(arriba, v.normalize()); m.scale.set(1, L, 1); };
       const a = d.k * d.esc, hay = d.nivel.length > 1, [n0, n2] = d.nivel;
-      q.kk.position.copy(V(5, 5, a + 0.02)); h.moverEtiqueta(q.eK, V(13, -1, a), `k = ${soles(d.k)}`);
+      q.kk.position.copy(V(5, 5, a + 0.02)); const tK = `k = ${soles(d.k)}`;
       q.corte.visible = q.sombra.visible = hay;
       if (hay) { tubo(q.corte, V(n0[0], n0[1], a), V(n2[0], n2[1], a)); tubo(q.sombra, V(n0[0], n0[1], 0.06), V(n2[0], n2[1], 0.06)); }
       q.cimas.forEach(m => { m.visible = d.llego; });
@@ -211,13 +244,19 @@
       q.poste.material = q.bola.material = p.factible ? q.violeta : q.gris;
       tubo(q.poste, V(p.x, p.y, 0), V(p.x, p.y, tope)); q.bola.position.copy(V(p.x, p.y, tope));
       q.eZ.classList.toggle('c-f', p.factible);
-      h.moverEtiqueta(q.eZ, V(p.x + 2.5, p.y + 1, tope + 0.7),   // a la derecha del poste: a la izquierda está el rótulo de y
-         p.factible ? `Z = ${soles(p.z)}` : 'no se puede');
+      const tZ = p.factible ? `Z = ${soles(p.z)}` : 'no se puede';
       q.xs.forEach(m => { m.count = d.x.n; m.visible = d.x.n > 0; }); q.ys.forEach(m => { m.count = d.y.n; m.visible = d.y.n > 0; });
-      h.moverEtiqueta(q.eX, V(5.4, -3.7, 0), `${mayus(d.x.nombre)}: x = ${d.x.n}`); h.moverEtiqueta(q.eY, V(-2.4, 5.4, 1.9), `${mayus(d.y.nombre)}: y = ${d.y.n}`);
+      // Cada rótulo con los sitios donde puede ir, el preferido primero (el de Z, a la derecha del poste en la vista inicial).
+      q.rotulos = [
+        { el: q.eZ, t: tZ, en: [V(p.x + 2.5, p.y + 1, tope + 0.7), V(p.x, p.y, tope + 1), V(p.x - 2.5, p.y - 1, tope + 0.7)] },
+        { el: q.eY, t: `${mayus(d.y.nombre)}: y = ${d.y.n}`, en: [V(-2.4, 5.4, 1.9), V(-3.4, 5.4, 0), V(-1, 11.5, 0), V(-2.4, 9, 1.9)] },
+        { el: q.eX, t: `${mayus(d.x.nombre)}: x = ${d.x.n}`, en: [V(5.4, -3.7, 0), V(5.4, -2.4, 1.9), V(12, -1, 0), V(9, -2.4, 1.9)] },
+        { el: q.eK, t: tK, en: [V(13, -1, a), V(10.5, 10.5, a), V(-0.5, 10.5, a), V(-0.5, -0.5, a), V(5, 10.5, a)] },
+      ];
+      for (const r of q.rotulos) h.moverEtiqueta(r.el, r.en[r.el.sitio || 0], r.t);
       return true;
     },
   };
   const montar = (el, op) => Kit.vivo3d.montar(el, SPEC, op);
-  return { id: 'alg-planes-3d', dibujar, alt, montar, plano, girar, mallas, forma: SPEC.forma, PRODUCTOS, FONDO, PISO, VAR };
+  return { id: 'alg-planes-3d', dibujar, alt, montar, plano, girar, mallas, repartir, forma: SPEC.forma, PRODUCTOS, FONDO, PISO, VAR };
 });
