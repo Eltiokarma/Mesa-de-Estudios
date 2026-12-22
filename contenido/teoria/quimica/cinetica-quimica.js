@@ -1400,7 +1400,8 @@
   // reacciones lleva cada caja (izquierda y derecha) o cuántas partículas pasaron la cima, en el instante t.
   const lecturaChoques = val => {
     const r = rapideces(val), x = Vf(`v ×${f(r.der.v / r.izq.v, 1)}`), e = choques(val);
-    if (val.caso === 'barrera') return [Ea_, ` = ${f(C3.ea(val.cat), 0)}`, SEP, Th(`RT = ${f(C3.R * (val.T + 273) / 1000, 1)}`), ` kJ/mol: pasan ${e.barrera.pasan} de ${e.barrera.lanzadas}`];
+    // Revisión del 22 dic: «energía típica» en vez de «RT», que la unidad no explica, y la unidad al final de los dos números.
+    if (val.caso === 'barrera') return [Ea_, ` ${f(C3.ea(val.cat), 0)} y `, Th(`energía típica ${f(C3.R * (val.T + 273) / 1000, 1)}`), ` kJ/mol: pasan ${e.barrera.pasan} de ${e.barrera.lanzadas}`];
     const lleva = `reacciones ${e.cajas[0].formados} y ${e.cajas[1].formados}`;
     if (val.caso === 'temperatura') return [Th(`${val.T} °C`), `: ${pct(r.der.f)} con energía`, SEP, x, SEP, lleva];
     if (val.caso === 'concentracion') return [Co(`${val.n} + ${val.n}`), `: ${f(r.der.Z, 1)} choques/s`, SEP, x, SEP, lleva];

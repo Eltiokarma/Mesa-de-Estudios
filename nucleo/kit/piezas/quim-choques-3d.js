@@ -180,7 +180,7 @@
         if (b.cima) { const f = 1 - Math.abs(b.x) / 0.25; poner('destello', [0, lomaY(B, 0) + 0.25, b.z], 0.2 + 0.25 * f, u.dorado.clone().multiplyScalar(0.4 + 0.6 * f)); chispa(pos, f, b.z * 10); }
       }
       for (let j = 0; j < B.pasan; j++) poner('ficha', [B.xp - 0.15 - (j % 10) * 0.16, BASE + 0.08, 0.95 + Math.floor(j / 10) * 0.16], 1);
-      if (u.etq.cuenta) h.moverEtiqueta(u.etq.cuenta, new T.Vector3(B.xp - 0.85, BASE - 0.12, 1.1), `pasaron ${B.pasan} de ${B.lanzadas}`);
+      if (u.etq.cuenta) h.moverEtiqueta(u.etq.cuenta, new T.Vector3(B.xp - 0.85, BASE - 0.4, 1.1), `pasaron ${B.pasan} de ${B.lanzadas}`);
       if (u.etq.que) {
         const ul = B.ultimo;
         u.etq.que.style.visibility = ul ? 'visible' : 'hidden';
@@ -288,7 +288,7 @@
         const rt = new T.Mesh(new T.BoxGeometry(B.xp - B.xr, 0.03, 1.42), h.material(ch, { transparent: true, opacity: 0.35, depthWrite: false }));
         rt.position.set(0, KE * B.rt, 0); rt.renderOrder = 1; rt.raycast = () => {}; piv.add(rt);
         h.etiqueta(new T.Vector3(0.05, KE * B.alto + 0.3, 0.85), `Eₐ = ${fmt(B.alto, 0)} kJ/mol`, { color: 'c-i' });
-        h.etiqueta(new T.Vector3(B.xr + 0.55, KE * B.rt + 0.22, 0.7), `RT = ${fmt(B.rt, 1)} kJ/mol`, { color: 'c-h' });
+        h.etiqueta(new T.Vector3(B.xr + 0.55, KE * B.rt + 0.22, 0.7), `energía típica ${fmt(B.rt, 1)} kJ/mol`, { color: 'c-h' });   // como el respaldo plano y la lectura: «RT» no se explica en la unidad
         h.etiqueta(new T.Vector3(B.xr + 0.3, -0.25, 0.75), 'reactivos');
         h.etiqueta(new T.Vector3(B.xp - 0.35, KE * B.dh - 0.25, 0.75), 'productos');
         u.etq.cuenta = h.etiqueta(new T.Vector3(B.xp - 0.85, BASE - 0.12, 1.1), '', { color: 'c-f' });
