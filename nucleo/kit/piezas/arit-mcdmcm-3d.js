@@ -24,10 +24,10 @@
   const rad = g => g * Math.PI / 180;
   const VAR = { 'c-i': '#07746e', 'c-f': '#6b3dbd', 'c-o': '#a95300' };
   const OBJ = {
-    claro: '#e6ddd0', carton: '#d6b88e', cartonOsc: '#5d5148', mesa: '#c3a184', cinta: '#efe6d2', pasto: '#a5b886', piedra: '#cfcac2', cemento: '#aeaaa3',
-    hoja: '#7f9a6c', maceta: '#c79a86', cerco: '#e9e2d6', cuaderno: '#8db4da', lapiz: '#e9c84f', borrador: '#eec0c6', pizarra: '#47524f', marco: '#c9ab8a',
+    claro: '#e6ddd0', carton: '#d6b88e', cartonOsc: '#5e4a44', mesa: '#c3a184', cinta: '#efe6d2', pasto: '#a5b886', piedra: '#cfcac2', cemento: '#aeaaa3',
+    hoja: '#7f9a6c', maceta: '#c79a86', cerco: '#e9e2d6', cuaderno: '#8db4da', lapiz: '#e9c84f', borrador: '#eec0c6', pizarra: '#4d4a55', marco: '#c9ab8a',
     arcilla: '#cf9883', arena: '#e3d3a8', bolsa: '#dcd8d0', palo: '#cdb08c', suelo: '#d5cdc2',
-    noche: '#26304a', mar: '#3b5a78', roca: '#6f7480', torre: '#f1ede6', banda: '#7f93ad', luz: '#ffe58a', apagada: '#8c8a80', luna: '#f6efd8', tablon: '#a88f74', bote: '#e8e2d8',
+    noche: '#26304a', mar: '#34486b', roca: '#8a8490', torre: '#f1ede6', banda: '#7f93ad', luz: '#ffe58a', apagada: '#8c8a80', luna: '#f6efd8', tablon: '#a88f74', bote: '#e8e2d8',
   };
   const lista = x => (Array.isArray(x) ? x : []);
   const vistaDe = d => d.vista || { giro: -30, inclinacion: 28 };
