@@ -900,6 +900,51 @@
   };
 
   // ---------- Laboratorio: juego libre, sin preguntas ----------
+  // Mesa 3D (Mesa 8, 22 dic 2026; docs/3d.md): cinco objetos cuyos trozos son los términos y que juntos forman Sₙ. Todo sale
+  // de nucleo/series3d.js. Abre con los cubos: ninguna Predice de la unidad pregunta por ellos.
+  const S3 = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/series3d.js') : self.Series3D);
+  const esc3 = v => S3().escena(v);
+  const mesaSumas = {
+    id: 'sumas-3d', titulo: 'Sumas que se arman', pieza: 'alg-series-3d',
+    consigna: 'Cada grupo naranja es un término de la suma. Cambia n, desarma el objeto y gíralo: hay trozos escondidos detrás.',
+    controles: [
+      { id: 'caso', etiqueta: 'Objeto', opciones: [{ valor: 'cubos', texto: 'Cubos' }, { valor: 'capas', texto: 'Capas' }, { valor: 'mitades', texto: 'Mitades' }, { valor: 'reparto', texto: 'Queso' }, { valor: 'adorno', texto: 'Adorno' }] },
+      { id: 'n', etiqueta: 'n', color: 'c-i', min: 2, max: 5, paso: 1, inicio: 3, decimales: 0 },
+      { id: 's', etiqueta: 'Desarmar', min: 0, max: 1, paso: 0.02, inicio: 0, decimales: 2, auto: { velocidad: 0.14, modo: 'rebota' } },
+    ],
+    dibujo: v => ({ datos: esc3(v).datos, estado: {} }),
+    lectura: v => {
+      const e = esc3(v), fin = { cubos: ` = ${e.lado} · ${e.lado}`, capas: ' cubitos', mitades: ' del bloque', reparto: ' por plato', adorno: ' cubos' }[e.caso];
+      return [Sn(String(e.n)), ` = ${S3().sumandos(e)} = ${S3().fr(e.suma)}${fin}`];
+    },
+    invitaciones: [
+      { texto: 'Extiende los cubos por completo hasta formar un piso cuadrado de lado 10.',
+        logrado: v => v.caso === 'cubos' && esc3(v).lado === 10 && v.s >= 0.96,
+        bien: '1 + 8 + 27 + 64 = 100 cubitos, y el piso tiene 10 · 10 = 100.',
+        pista: 'El lado del piso aparece en verde. Pausa y lleva «Desarmar» hasta 1.' },
+      { texto: 'En «Capas», consigue que la última capa tenga 61 cubitos.',
+        logrado: v => v.caso === 'capas' && esc3(v).terminos[v.n - 1][0] === 61,
+        bien: 'Al cubo de 125 cubitos le quitas el de 64 y queda esa capa: 61.',
+        pista: 'La capa es lo que le falta a un cubo para ser el siguiente.' },
+      { texto: 'Llena el bloque por mitades hasta que falten solo 2 de sus 32 cubitos.',
+        logrado: v => v.caso === 'mitades' && esc3(v).resto[1] === 16,
+        bien: 'Faltan 2 de 32, que es 1/16. Los trozos ya suman 15/16.',
+        pista: 'El hueco es la caja roja. Dos de 32 cubitos son 1/16 del bloque.' },
+      { texto: 'Reparte el queso hasta que quede sin repartir menos de 1/10 000.',
+        logrado: v => v.caso === 'reparto' && esc3(v).resto[1] > 10000,
+        bien: 'Cada etapa deja 1/8 de lo que había: tras cinco queda 1/32 768.',
+        pista: 'Con n = 4 todavía queda 1/4096, que es más que 1/10 000.' },
+      { texto: 'En el adorno, logra que la última etapa agregue 150 cubos.',
+        logrado: v => v.caso === 'adorno' && esc3(v).terminos[v.n - 1][0] === 150,
+        bien: 'A cada uno de los 30 cubos anteriores le quedan 5 caras libres: 30 · 5 = 150.',
+        pista: 'Cada cubo pegado tapa una de sus seis caras: le quedan cinco.' },
+      { texto: 'Guarda dos cubos de «Capas» cuyos totales se diferencien en 37 cubitos.',
+        logrado: (v, gs) => { const c = g => g.caso === 'capas', t = g => esc3(g).suma[0]; return c(v) && gs.some(g => c(g) && t(g) === t(v)) && gs.some(g => c(g) && Math.abs(t(g) - t(v)) === 37); },
+        bien: '64 − 27 = 37: la diferencia es justo la cuarta capa.',
+        pista: 'Los totales son 1, 8, 27, 64 y 125: busca la resta que da 37.' },
+    ],
+  };
+
   // Mesa 1: la banda alrededor del límite, con su ancho ε que se arrastra (lo que la idea 2 solo muestra en «Mira»).
   // c: la distancia al límite es c/n, así que todos entran desde el primer n mayor que c/ε.
   const SUC_BANDA = {
@@ -1039,9 +1084,9 @@
     unidad: 'algebra.sucesiones-y-series',
     version: '0.2.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-tabla.js'],
-    // Laboratorio: tres mesas propias con gesto directo (banda ε, razón libre, progresión con su suma).
-    laboratorio: [mesaBanda, mesaRazon, mesaAritmetica],
+    requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/series3d.js', '/nucleo/kit/piezas/alg-series-3d.js'],
+    // Laboratorio: la mesa 3D y tres mesas propias con gesto directo (banda ε, razón libre, progresión con su suma).
+    laboratorio: [mesaSumas, mesaBanda, mesaRazon, mesaAritmetica],
     // Glosario por tema (docs/teoria.md §4d): las palabras que esta unidad estrena en álgebra.
     glosario: [
       { termino: 'sucesión', formas: ['sucesión', 'sucesiones'], simbolo: 'aₙ', def: 'Lista ordenada de números: el primero, el segundo, el tercero, y así sin fin.',
@@ -1069,6 +1114,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'sumas-3d': ['serie-geometrica', 'telescopica', 'progresiones'],
       'banda': ['limite'],
       'razon': ['serie-geometrica'],
       'aritmetica': ['progresiones'],

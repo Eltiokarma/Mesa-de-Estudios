@@ -3637,7 +3637,9 @@
       "archivo": "/contenido/teoria/algebra/sucesiones-y-series.js",
       "requiere": [
        "/nucleo/kit/piezas/ejes.js",
-       "/nucleo/kit/piezas/alg-tabla.js"
+       "/nucleo/kit/piezas/alg-tabla.js",
+       "/nucleo/series3d.js",
+       "/nucleo/kit/piezas/alg-series-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -3648,7 +3650,7 @@
        "telescopica": "Lo de en medio se cancela",
        "serie-geometrica": "La suma infinita es un límite"
       },
-      "terminos": 23
+      "terminos": 24
      }
     },
     {

@@ -90,7 +90,7 @@
         const m = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), h.material(TONO[t] || h.varCss('--c-o', VAR['c-o'])), n);
         m.frustumCulled = false; grupo.add(m); return m;
       });
-      const marcos = lista(d.marcos).map(m => aristas(m).map(() => { const b = new T.Mesh(new T.CylinderGeometry(0.018, 0.018, 1, 8), h.material(h.varCss(`--${m.color}`, VAR[m.color]))); grupo.add(b); return b; }));
+      const marcos = lista(d.marcos).map(m => aristas(m).map(() => { const b = new T.Mesh(new T.CylinderGeometry(0.018, 0.018, 1, 8), h.material(h.varCss(`--${m.color}`, VAR[m.color]))); b.raycast = () => {}; grupo.add(b); return b; }));
       const rotulos = lista(d.rotulos).map(r => { const pos = new T.Vector3(...aEsc(d, r.en)); return { pos, ver: !r.oculto, el: h.etiqueta(pos, r.texto, r.color ? { color: r.color } : {}) }; });
       const vivos = grupo.userData.vivos = { cuerpos, mallas, marcos, rotulos, cajas: [] };
       // Qué tapa un rótulo: un solo cálculo con cajas alineadas en vez de un rayo de three.js por cada cubito (son hasta 937).

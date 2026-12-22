@@ -62,11 +62,11 @@
         losa(k - 1, k, k / 2, [cen, a + 3 * k / 4], [k / 4, cen], 1);
       }
       tot.push([cuenta, 1]);
-      rot.push({ en: [cen - L / 2, 1 + (k - 1) * (1 - h) + 0.05 * L, L / 2 - cen], texto: num(cuenta), color: 'c-o' });
+      rot.push({ en: [cen - L / 2, 1 + (k - 1) * (1 - b) + 0.05 * L, L / 2 - cen], texto: num(cuenta), color: 'c-o' });
     }
     const g = 0.012 * L, m = L / 2 + g, borde = [[0, m, L + 4 * g, 2 * g], [0, -m, L + 4 * g, 2 * g], [m, 0, 2 * g, L], [-m, 0, 2 * g, L]];
-    rot.push({ en: [0, 0, L / 2 + 0.1 * L], texto: `lado ${L}`, color: 'c-d' }, { en: [-L / 2 - 0.1 * L, 0, 0], texto: `lado ${L}`, color: 'c-d' });
-    return { terminos: tot, resto: null, lado: L, cubos: out, rotulos: rot, escala: 3.7 / L, centro: [0, 0.14 * L, 0], vista: { giro: -28, inclinacion: 30 },
+    rot.push({ en: [0, 0.06 * L, L / 2 + 0.09 * L], texto: `lado ${L}`, color: 'c-d' }, { en: [-L / 2 - 0.09 * L, 0.06 * L, 0], texto: `lado ${L}`, color: 'c-d' });
+    return { terminos: tot, resto: null, lado: L, cubos: out, rotulos: rot, escala: 3.45 / L, centro: [0, 0.1 * L, 0], vista: { giro: -28, inclinacion: 38 },
       marcos: [], cuerpos: [{ tipo: 'caja', en: [0, -0.055 * L, 0], tam: [1.5 * L, 0.07 * L, 1.42 * L], mat: 'patio' }, { tipo: 'caja', en: [0, -0.01 * L, 0], tam: [L * 1.03, 0.022 * L, L * 1.03], mat: 'loseta' },
         ...borde.map(([x, z, lx, lz]) => ({ tipo: 'caja', en: [x, 0.012 * L, z], tam: [lx, 0.024 * L, lz], color: 'c-d' })),
         ...[[-0.66, -0.62], [0.66, -0.62]].flatMap(([x, z]) => [{ tipo: 'cil', en: [x * L, 0.05 * L, z * L], tam: [0.11 * L, 0.14 * L, 0.11 * L], mat: 'maceta' }, { tipo: 'cil', en: [x * L, 0.17 * L, z * L], tam: [0.15 * L, 0.12 * L, 0.15 * L], mat: 'hoja' }])],
@@ -83,8 +83,8 @@
     }
     for (let k = 1; k <= n; k++) { const d = aire(k); rot.push({ en: [H - k + 0.5 + d, n + d + 0.35, H - 0.5 + d], texto: num(cuenta[k]), color: 'c-o', oculto: k < n && s < 0.3 }); }
     const tam = n + (n - 1) * 1.15, c = (n - 1) * 1.15 / 2;
-    rot.push({ en: [0, -0.02 * tam, H + 0.1 * tam], texto: `lado ${n}`, color: 'c-d' });
-    return { terminos: cuenta.slice(1).map(x => [x, 1]), resto: null, lado: n, cubos: out, rotulos: rot, escala: 3.5 / Math.max(2.4, tam), centro: [c * 0.8, Math.max(2.4, tam) * 0.42, c * 0.8], vista: { giro: -22, inclinacion: 20 }, marcos: [],
+    rot.push({ en: [0, 0.06 * tam, H + 0.1 * tam], texto: `lado ${n}`, color: 'c-d' });
+    return { terminos: cuenta.slice(1).map(x => [x, 1]), resto: null, lado: n, cubos: out, rotulos: rot, escala: 3.3 / Math.max(2.4, tam), centro: [c * 0.8, Math.max(2.4, tam) * 0.38, c * 0.8], vista: { giro: -22, inclinacion: 20 }, marcos: [],
       cuerpos: mesa(Math.max(2.4, tam) * 1.25, Math.max(2.4, tam) * 1.05, c * 0.6, c * 0.6),
       alt: `Un cubo de lado ${n} hecho de cubitos, ${s < 0.05 ? 'armado' : 'abierto en capas'}: ${cuenta.slice(1).join(', ')} cubitos por capa.` };
   }
@@ -109,7 +109,7 @@
     }
     const vol = [0, 1, 2].reduce((v, i) => v * (hi[i] - lo[i]), 1), resto = red([vol, total]), c = aEsc([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2]);
     rot.push({ en: [c[0] + 0.2, c[1] + (hi[1] - lo[1]) / 2 + 0.75, c[2]], texto: `falta ${fr(resto)}`, color: 'c-h' });
-    return { terminos: ter, resto, lado: null, cubos: out, rotulos: rot, escala: 0.6, centro: [0.7, 1.1, 0.4], vista: { giro: -30, inclinacion: 32 },
+    return { terminos: ter, resto, lado: null, cubos: out, rotulos: rot, escala: 0.66, centro: [0.7, 1.05, 0.4], vista: { giro: -30, inclinacion: 32 },
       marcos: [{ en: c, tam: [0, 1, 2].map(i => hi[i] - lo[i]), color: 'c-h' }], cuerpos: mesa(8, 7, 0.7, 0.6),
       alt: `Un bloque de 32 cubitos lleno por mitades: los trozos son ${ter.map(fr).join(', ')} del bloque y falta ${fr(resto)}.` };
   }
@@ -134,7 +134,7 @@
     }
     const m = esq.map(v => v - lado / 2), v = [m[0] * (1 - u), m[1] + (BASE + lado / 2 - m[1]) * u, m[2] * (1 - u)], resto = [1, Math.round((Q / lado) ** 3)];
     out.push({ p: v, l: [lado, lado, lado].map(x => x * 0.985), ry: 0, tono: 3, plato: null });
-    rot.push({ en: [v[0] + 0.25, v[1] + lado / 2 + 0.45, v[2]], texto: `queda ${fr(resto)}` });
+    rot.push({ en: [v[0] + 0.3 + 0.8 * u, v[1] + lado / 2 + 0.55, v[2]], texto: `queda ${fr(resto)}` });
     const platos = PLATO.flatMap(([x, z], i) => [{ tipo: 'cil', en: [x, 0.05, z], tam: [1.75, 0.08, 1.75], mat: i === 1 ? 'platoTuyo' : 'plato' }]);
     return { terminos: ter, resto, lado: null, cubos: out, rotulos: rot, escala: 0.6, centro: [0, 0.55, 0], vista: { giro: -14, inclinacion: 34 }, marcos: [],
       cuerpos: [{ tipo: 'cil', en: [0, -0.1, 0], tam: [8.3, 0.2, 8.3], mat: 'madera' }, { tipo: 'cil', en: [0, -0.45, 0], tam: [1.6, 0.5, 1.6], mat: 'maderaOsc' }, { tipo: 'caja', en: [0, 0.06, 0], tam: [2.7, 0.12, 2.7], mat: 'tabla' }, ...platos],
@@ -149,14 +149,14 @@
     for (let k = 1; k <= n; k++) {
       gen.forEach(c => { out.push({ p: c.p, l: [l * 0.985, l * 0.985, l * 0.985], ry: 0, tono: tono(k, n) }); tope = Math.max(tope, c.p[1] + l / 2); });
       cuenta.push(gen.length);
-      const m = MARCA[k - 1], c = m ? gen.find(x => x.camino === m.join('')) : null, d = m ? DIR[m[m.length - 1]] : null;
-      rot.push(c ? { en: c.p.map((v, i) => v + d[i] * (l / 2 + 0.28)), texto: num(gen.length), color: 'c-o' } : { en: [-0.5, 0.62, 0.5], texto: num(gen.length), color: 'c-o' });
+      const m = MARCA[k - 1], c = gen.find(x => x.camino === (m || []).join('')), e = l / 2 + 0.1, lado = m && DIR[m[m.length - 1]][0] > 0 ? 1 : -1;
+      rot.push({ en: [c.p[0] + lado * e, c.p[1] + e, c.p[2] + e], texto: num(gen.length), color: 'c-o' });   // en una esquina: ahí no se pega ningún cubo
       const h = l / 2;
       gen = gen.flatMap(q => DIR.map((e, i) => (i === (q.de < 0 ? -1 : q.de ^ 1) ? null : { p: q.p.map((v, j) => v + e[j] * (l / 2 + h / 2 + hueco * h)), de: i, camino: q.camino + i }))).filter(Boolean);
       l = h;
     }
-    const Y = 2.75, B = -2.35, X = -2.65;
-    return { terminos: cuenta.map(x => [x, 1]), resto: null, lado: null, cubos: out, rotulos: rot, escala: 0.8, centro: [-0.25, 0.2, 0], vista: { giro: -28, inclinacion: 18 }, marcos: [],
+    const Y = 2.6, B = -2.25, X = -2.65;
+    return { terminos: cuenta.map(x => [x, 1]), resto: null, lado: null, cubos: out, rotulos: rot, escala: 0.88, centro: [-0.2, 0.2, 0], vista: { giro: -28, inclinacion: 18 }, marcos: [],
       cuerpos: [{ tipo: 'cil', en: [X + 1.2, B - 0.1, 0], tam: [3.4, 0.2, 2.6], mat: 'madera' }, { tipo: 'cil', en: [X, (Y + B) / 2, 0], tam: [0.16, Y - B + 0.16, 0.16], mat: 'maderaOsc' }, { tipo: 'caja', en: [X / 2 + 0.06, Y, 0], tam: [-X + 0.3, 0.16, 0.16], mat: 'maderaOsc' },
         { tipo: 'cil', en: [0, (Y + tope) / 2, 0], tam: [0.035, Y - tope, 0.035], mat: 'hilo' }],
       alt: `Un adorno colgado de un soporte: un cubo con cubos de la mitad de lado en cada cara libre, en ${n} ${n === 1 ? 'etapa' : 'etapas'} de ${cuenta.map(num).join(', ')} cubos.` };
