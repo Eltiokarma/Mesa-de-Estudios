@@ -39,7 +39,7 @@
   function vistaDe(d) {
     if (d.eje === 'x') return { eje: { giro: 90, inclinacion: 0 }, lado: { giro: 0, inclinacion: 3 }, libre: { giro: 38, inclinacion: 20 } }[d.mira];
     // De costado, la pared se ve de canto; la lámina de la escalera, de frente (de canto quedaría escondida tras el poste).
-    return { eje: { giro: 0, inclinacion: 90 }, lado: { giro: d.fn === 'tan' ? -alfa(d) : 0, inclinacion: 3 }, libre: { giro: -28, inclinacion: 24 } }[d.mira];
+    return { eje: { giro: 0, inclinacion: 90 }, lado: { giro: d.fn === 'tan' ? -alfa(d) : 0, inclinacion: 3 }, libre: { giro: d.fn === 'tan' ? -8 : -28, inclinacion: 24 } }[d.mira];   // con −8, la lámina queda a 35° o más de verse de canto con los cinco valores de u
   }
   const distancia = d => (d.eje === 'x' ? { eje: 9, lado: 8.6, libre: 9.8 } : { eje: 9.6, lado: 8.6, libre: 9.8 })[d.mira];
 
