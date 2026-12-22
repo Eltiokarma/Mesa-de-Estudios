@@ -1813,6 +1813,48 @@
     ],
   };
 
+  // ---------- Laboratorio: «De las tríadas a la tabla» (22 dic 2026; pedido de Karma) ----------
+  // Las mismas 16 cartas en las cuatro clasificaciones de la historia (Döbereiner, Chancourtois, Mendeléiev y la de hoy):
+  // cada una con su criterio (placa) y su límite. Todo lo calcula nucleo/clasificaciones3d.js; la pieza
+  // quim-clasificaciones-3d dibuja. Exploración libre: sin predicciones. Colores de la unidad: Z naranja, grupo carmín.
+  const CL = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/clasificaciones3d.js') : self.Clasificaciones3D);
+  const clLec = v => CL().lectura(v.modo, v.foco).map(p => (typeof p === 'string' ? p : p.var === 'z' ? Pz(p.t) : Gr(p.t)));
+  const mesaHistoria = {
+    id: 'de-las-triadas-a-la-tabla', titulo: 'De las tríadas a la tabla', pieza: 'quim-clasificaciones-3d',
+    consigna: 'Cambia de clasificación y mira cómo se reacomodan las mismas dieciséis cartas. La placa dice el criterio; el fondo, su límite.',
+    controles: [
+      { id: 'modo', etiqueta: 'Clasificación', inicio: 'triadas', opciones: [{ valor: 'triadas', texto: 'Tríadas (1829)' }, { valor: 'helice', texto: 'Hélice (1862)' },
+        { valor: 'mendeleiev', texto: 'Mendeléiev (1871)' }, { valor: 'actual', texto: 'Hoy, por Z' }] },
+      { id: 'foco', etiqueta: 'Mirar', inicio: 'halogenos', opciones: [{ valor: 'alcalinos', texto: 'Alcalinos' }, { valor: 'alcalinoterreos', texto: 'Alcalinotérreos' },
+        { valor: 'anfigenos', texto: 'Anfígenos' }, { valor: 'halogenos', texto: 'Halógenos' }, { valor: 'huecos', texto: 'Ga y Ge' }, { valor: 'te-i', texto: 'Te e I' }] },
+      { id: 'giro', etiqueta: 'Giro', min: -15, max: 15, paso: 5, inicio: 0, unidad: '°', decimales: 0, auto: { velocidad: 3, modo: 'rebota' } },
+    ],
+    dibujo: v => ({ pieza: 'quim-clasificaciones-3d', datos: CL().escena({ modo: v.modo, foco: v.foco, giro: v.giro || 0 }), estado: {} }),
+    lectura: clLec,
+    invitaciones: [
+      { texto: 'Con las tríadas, busca la familia cuyo promedio acierta mejor la masa del medio.',
+        logrado: v => v.modo === 'triadas' && v.foco === CL().mejorTriada(),
+        bien: `Li, Na y K: el promedio da ${CL().num(CL().triada('alcalinos').promedio, 2)} y el sodio pesa ${CL().num(CL().triada('alcalinos').real, 2)}.`,
+        pista: 'Prueba cada familia: compara la flecha del promedio con la carta del medio.' },
+      { texto: 'En la hélice, busca la familia que más se sale de su vertical.',
+        logrado: v => v.modo === 'helice' && v.foco === CL().peorVertical(),
+        bien: `Los halógenos: el yodo queda a ${Math.round(CL().desvio('halogenos').grados)}° de la vertical del cloro.`,
+        pista: 'Elige «Hélice» y prueba las familias: mira la varilla de metal.' },
+      { texto: 'En la hélice, busca la familia que mejor cae en una sola vertical.',
+        logrado: v => v.modo === 'helice' && v.foco === CL().mejorVertical(),
+        bien: `Los alcalinos: el potasio se corre apenas ${Math.round(CL().desvio('alcalinos').grados)}°. Con masas chicas, la hélice funciona.`,
+        pista: 'Las masas chicas fallan menos: prueba la familia del litio.' },
+      { texto: 'Busca la clasificación que dejó huecos y mira qué predijo para el galio.',
+        logrado: v => v.foco === 'huecos' && CL().escena(v).cartas.some(c => c.fantasma),
+        bien: `Predijo masa ${CL().PREDICCIONES.Ga.masa} para el eka-aluminio; el galio, hallado en 1875, tiene ${CL().masaTxt('Ga')}.`,
+        pista: 'Elige «Ga y Ge» y recorre las clasificaciones hasta ver cartas translúcidas.' },
+      { texto: 'Guarda «Te e I» con Mendeléiev y otra vez con la tabla de hoy.',
+        logrado: (v, g) => (g || []).some(a => a.foco === 'te-i' && CL().excepcionTeI(a.modo)) && (g || []).some(a => a.foco === 'te-i' && CL().criterio(a.modo) === 'Z'),
+        bien: 'Por masa, el Te iba antes como excepción; con Z (52 y 53), va en orden.',
+        pista: 'Elige «Te e I»: guarda con Mendeléiev y otra vez con «Hoy, por Z».' },
+    ],
+  };
+
   return {
     unidad: 'quimica.tabla-periodica',
     version: '0.4.0',
@@ -1822,7 +1864,8 @@
     // «en orden de Z» no es el «orden de reacción» de Cinética: aquí no se marca.
     glosarioSin: ['orden de reacción'],
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/quim-tira.js', '/nucleo/kit/piezas/quim-molecula.js', '/plantillas/atomo-y-tabla/motor.js', '/nucleo/periodica3d.js', '/nucleo/kit/piezas/quim-tabla-3d.js'],
+    requiere: ['/nucleo/kit/piezas/quim-tira.js', '/nucleo/kit/piezas/quim-molecula.js', '/plantillas/atomo-y-tabla/motor.js', '/nucleo/periodica3d.js', '/nucleo/kit/piezas/quim-tabla-3d.js',
+      '/nucleo/clasificaciones3d.js', '/nucleo/kit/piezas/quim-clasificaciones-3d.js'],
     // Tabla de letras (propuesta §7; regla letras-datos): lo que significa cada letra de los Datos.
     letras: { Z: 'número atómico', n: 'número del nivel', X: 'un elemento sin nombre', Q: 'un elemento sin nombre', R: 'un elemento sin nombre' },
     historia: {
@@ -1893,8 +1936,8 @@
         ejemplos: ['El papel de aluminio.', 'Una lámina de cobre.', 'El pan de oro de un retablo.'], ver: ['metal'] },
     ],
     ideas: [ley, ubicacion, bloquesT, metales],
-    laboratorio: [mesaColumnas],
-    laboratorioIdeas: { 'tabla-en-columnas': ['periodos-grupos-bloques', 'ubicacion-lewis', 'metales-no-metales'] },
+    laboratorio: [mesaColumnas, mesaHistoria],
+    laboratorioIdeas: { 'tabla-en-columnas': ['periodos-grupos-bloques', 'ubicacion-lewis', 'metales-no-metales'], 'de-las-triadas-a-la-tabla': ['periodos-grupos-bloques'] },
     laboratorioJuegos: 'id-de-idea',
   };
 });

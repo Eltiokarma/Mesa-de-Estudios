@@ -1545,7 +1545,9 @@
        "/nucleo/kit/piezas/quim-molecula.js",
        "/plantillas/atomo-y-tabla/motor.js",
        "/nucleo/periodica3d.js",
-       "/nucleo/kit/piezas/quim-tabla-3d.js"
+       "/nucleo/kit/piezas/quim-tabla-3d.js",
+       "/nucleo/clasificaciones3d.js",
+       "/nucleo/kit/piezas/quim-clasificaciones-3d.js"
       ],
       "ideas": 4,
       "titulos": {

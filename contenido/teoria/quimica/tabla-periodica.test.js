@@ -51,7 +51,8 @@ test('las cuatro ideas en el orden de la propuesta; lo que se compara está en P
   assert.deepEqual(props.ideas.map(i => i.id), ['radio-atomico-ionico', 'radio-ionico', 'energia-ionizacion', 'electronegatividad']);
   assert.deepEqual(props.laboratorio.map(m => m.id), ['maqueta-tendencias', 'tres-propiedades', 'dos-elementos']);
   // Mesa 5 (17 dic): una sola mesa 3D, y los juegos de las ideas siguen con su id (laboratorioJuegos).
-  assert.deepEqual(def.laboratorio.map(m => m.id), ['tabla-en-columnas']);
+  // Mesa 5 y la mesa de la historia (22 dic, pedido de Karma): «De las tríadas a la tabla» va segunda.
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['tabla-en-columnas', 'de-las-triadas-a-la-tabla']);
   assert.equal(def.laboratorioJuegos, 'id-de-idea');
   assert.equal(def.calidad, 2, 'cerrada el 19 nov tras el lector en frío y el auditor');
   const cat = require('../../../catalogo/cursos/quimica.json').unidades;
@@ -343,7 +344,8 @@ test('calidad 2 simulada: la unidad entera pasaría el validador con las reglas 
     ['semimetal', 'carácter metálico', 'maleable'],
   ]);
   // Mesa 5 (17 dic): el motor del átomo, la escena 3D y su pieza, en ese orden (el motor antes que la pieza).
-  assert.deepEqual(def.requiere, ['/nucleo/kit/piezas/quim-tira.js', '/nucleo/kit/piezas/quim-molecula.js', '/plantillas/atomo-y-tabla/motor.js', '/nucleo/periodica3d.js', '/nucleo/kit/piezas/quim-tabla-3d.js']);
+  assert.deepEqual(def.requiere, ['/nucleo/kit/piezas/quim-tira.js', '/nucleo/kit/piezas/quim-molecula.js', '/plantillas/atomo-y-tabla/motor.js', '/nucleo/periodica3d.js', '/nucleo/kit/piezas/quim-tabla-3d.js',
+    '/nucleo/clasificaciones3d.js', '/nucleo/kit/piezas/quim-clasificaciones-3d.js']);
 });
 
 test('ideas 2 a 4: la primera pantalla es un objeto, y la misión la cumple un solo caso, no al abrir', () => {
