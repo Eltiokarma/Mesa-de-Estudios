@@ -1468,7 +1468,7 @@ button.lab-elige{cursor:pointer}
 @media (min-width:900px){
   .te-idea.te-banco>.te-figcaja{top:12px;align-self:start;box-shadow:none;padding:0}
   .te-idea.te-banco .te-figbarra{margin:0}.te-idea.te-banco .te-figcaja>.te-lectura{padding-left:0}
-  .te-idea.te-banco>:is(.te-consigna-arriba,.te-zona,.te-voz,.te-aviso,.te-accion,.te-mision){position:relative;z-index:3}
+  .te-idea.te-banco>:is(.te-consigna-arriba,.te-zona,.te-voz,.te-aviso,.te-accion,.te-mision){position:relative;bottom:auto;z-index:3}
   .te-idea.te-banco .te-control,.te-idea.te-banco .te-control :is(button,input){scroll-margin-top:12px;scroll-margin-bottom:12px}
   .te-idea.te-banco .te-paso{scroll-margin-top:12px}
 }

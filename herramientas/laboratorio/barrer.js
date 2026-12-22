@@ -21,6 +21,9 @@ const QUE = arg('que') || 'laboratorio';      // laboratorio | juega | mira
 
 // Corre dentro de la página: mide la mesa abierta.
 const medir = (raizSel = '.te-labo') => new Promise(fin => {
+  // La barra de «Atrás / Siguiente», cuando no va pegada al borde (computadora), no puede quedar encima de nada (22 dic: tapaba al gato).
+  const barraTapa = () => { const b = document.querySelector('.te-idea .te-accion'); if (!b || getComputedStyle(b).position === 'sticky') return [];
+    const r = b.getBoundingClientRect(); return [...document.querySelectorAll('.te-idea .te-dice, .te-idea .te-control, .te-idea .te-paso, .te-idea .te-reinicio')].filter(e => { const q = e.getBoundingClientRect(); return q.height && q.top < r.bottom - 2 && q.bottom > r.top + 2 && q.left < r.right && q.right > r.left; }).map(e => `botones encima de ${e.className}`); };
   const lab = document.querySelector(raizSel);
   const q = s => lab.querySelector(s);
   const nav = document.querySelector('#nav'), rn = nav && nav.getBoundingClientRect();
@@ -45,6 +48,7 @@ const medir = (raizSel = '.te-labo') => new Promise(fin => {
     if (k === 0) {   // primera pantalla: el dibujo entero y, si hay controles, el primero
       r.primera = dentro(dibujo) && (!controles.length || dentro(controles[0]));
       r.primeraFig = dentro(dibujo);
+      const t = barraTapa(); if (t.length) r.fallas.push({ control: 'al entrar', que: t });
     }
     if (k >= controles.length) { scrollTo(0, entrada); return fin(r); }
     const c = controles[k];
@@ -74,6 +78,9 @@ const medir = (raizSel = '.te-labo') => new Promise(fin => {
 
 // «Mira»: en cada paso, el dibujo entero, el texto del paso y el botón que avanza se ven juntos.
 const medirMira = () => new Promise(fin => {
+  // La barra de «Atrás / Siguiente», cuando no va pegada al borde (computadora), no puede quedar encima de nada (22 dic: tapaba al gato).
+  const barraTapa = () => { const b = document.querySelector('.te-idea .te-accion'); if (!b || getComputedStyle(b).position === 'sticky') return [];
+    const r = b.getBoundingClientRect(); return [...document.querySelectorAll('.te-idea .te-dice, .te-idea .te-control, .te-idea .te-paso, .te-idea .te-reinicio')].filter(e => { const q = e.getBoundingClientRect(); return q.height && q.top < r.bottom - 2 && q.bottom > r.top + 2 && q.left < r.right && q.right > r.left; }).map(e => `botones encima de ${e.className}`); };
   const idea = document.querySelector('.te-idea'), fig = idea.querySelector('.te-fig'), sig = idea.querySelector('.te-sig');
   const dibujo = () => fig.querySelector('svg, canvas') || fig, pie = () => idea.querySelector('.te-paso');
   const dentro = el => { const r = el.getBoundingClientRect(); return r.top >= -1 && r.bottom <= innerHeight + 1 && r.left >= -1 && r.right <= innerWidth + 1; };
@@ -82,6 +89,7 @@ const medirMira = () => new Promise(fin => {
   const mirar = () => { const f = [], d = dibujo(), p = pie();
     if (!dentro(d)) f.push('dibujo fuera'); else if (!destapado(d)) f.push('dibujo tapado');
     if (p && p.textContent.trim()) { if (!dentro(p)) f.push('paso fuera'); else if (!destapado(p)) f.push('paso tapado'); }
+    f.push(...barraTapa());
     if (!dentro(sig)) f.push('botón fuera'); else if (!destapado(sig)) f.push('botón tapado');
     return f; };
   const vis = b => b.getBoundingClientRect().width > 0;
