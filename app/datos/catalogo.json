@@ -8143,7 +8143,9 @@
       "archivo": "/contenido/teoria/razonamiento-verbal/textos-discontinuos.js",
       "requiere": [
        "/nucleo/kit/piezas/rv-soporte.js",
-       "/nucleo/kit/piezas/rv-barras.js"
+       "/nucleo/kit/piezas/rv-barras.js",
+       "/nucleo/mapa3d.js",
+       "/nucleo/kit/piezas/rv-mapa-3d.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -8152,7 +8154,7 @@
        "texto-y-grafico": "Texto y gráfico se completan",
        "conclusion": "Lo que los datos permiten decir"
       },
-      "terminos": 30
+      "terminos": 32
      }
     },
     {
