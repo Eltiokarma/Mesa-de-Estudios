@@ -220,7 +220,8 @@
       const mallas = s.formas.map(f => {
         const o = f.op && f.op < 1 ? { transparent: true, opacity: f.op, depthWrite: f.id.startsWith('col-') } : {};
         if (f.id === 'pared' || f.id === 'balde') o.side = T.DoubleSide;
-        const c = f.col ? color(f.col) : OBJ[f.mat];
+        // En tema oscuro la tinta es clara: el tablero se oscurece para que W y ΔU resalten.
+        const c = f.col ? color(f.col) : f.mat === 'panel' && h.oscuro() ? '#5b5560' : OBJ[f.mat];
         const m = new T.Mesh(geo[f.f](f), f.luz ? new T.MeshBasicMaterial({ color: new T.Color(c) }) : h.material(c, o));
         if (f.orden) m.renderOrder = f.orden;
         if (f.dice) { m.userData.dice = true; m.userData.texto = f.dice; }
