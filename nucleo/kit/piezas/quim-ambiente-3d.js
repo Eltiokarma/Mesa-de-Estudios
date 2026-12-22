@@ -96,7 +96,9 @@
     distancia: d => d.distancia || 9,
     construir(T, grupo, d, e, h) {
       const k = K(d), V = p => new T.Vector3(...aEsc(d, p)), o = new T.Object3D();
-      const color = b => (b.color ? h.varCss(`--${b.color}`, VAR[b.color]) : OBJ[b.mat]);
+      // En oscuro, el cloro y el carbono se aclaran: su gris de siempre se perdería en el fondo.
+      const osc = h.oscuro(), neutro = m => (osc && (m === 'cloro' || m === 'carbono') ? '#8b93a1' : OBJ[m]);
+      const color = b => (b.color ? h.varCss(`--${b.color}`, VAR[b.color]) : neutro(b.mat));
       const inst = (geo, m, cuantas) => { const x = new T.InstancedMesh(geo, m, Math.max(1, cuantas)); x.frustumCulled = false; grupo.add(x); return x; };
       // Terreno: relieve de caras planas, teñido por altura, sobre un bloque de tierra.
       const R = d.terreno, pos = [], cs = [];
@@ -116,7 +118,7 @@
         g.forEach((c, i) => { o.position.copy(V(c.en)); o.rotation.set(0, c.f === 'techo' ? Math.PI / 4 : 0, 0); o.scale.set(c.tam[0] * k * (c.f === 'techo' ? 0.8 : 1), c.tam[1] * k, c.tam[2] * k * (c.f === 'techo' ? 0.8 : 1)); o.updateMatrix(); m.setMatrixAt(i, o.matrix); });
       }
       for (const a of lista(d.aguas)) { const m = new T.Mesh(new T.BoxGeometry(...a.tam.map(x => x * k)), h.material(OBJ.agua, { transparent: true, opacity: 0.32, depthWrite: false })); m.position.copy(V(a.en)); m.renderOrder = 5; grupo.add(m); }
-      const bolas = lista(d.bolas).map(b => partes(b).map(w => inst(new T.SphereGeometry(b.r * w[2] * k, 8, 6), h.material(w[3] ? OBJ[w[3]] : color(b)), b.en.length)));
+      const bolas = lista(d.bolas).map(b => partes(b).map(w => inst(new T.SphereGeometry(b.r * w[2] * k, 8, 6), h.material(w[3] ? neutro(w[3]) : color(b)), b.en.length)));
       const rayos = lista(d.rayos).map(r => inst(new T.CylinderGeometry(r.r * k, r.r * k, 1, 6), h.material(color(r)), r.lista.length));
       const rotulos = lista(d.rotulos).map(r => ({ el: h.etiqueta(V(r.en), r.texto, r.color ? { color: r.color } : {}), pos: V(r.en), oculto: !!r.oculto }));
       grupo.userData.vivos = { bolas, rayos, rotulos };

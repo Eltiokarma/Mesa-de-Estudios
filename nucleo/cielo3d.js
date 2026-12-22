@@ -74,13 +74,13 @@
     ozono: () => [].concat(casa('ozono', -0.3, 0.5), casa('ozono', 0.15, 0.75), casa('ozono', 0.35, 0.2), ...[[-1.5, 0.7], [-1.1, 0.4], [0.9, 0.9], [1.3, 0], [-0.6, -0.3]].map(p => arbol('ozono', ...p)),
       nube(-1.1, 0.95, 0.5, 0.6, 'nube'), nube(1.0, 1.0, -0.1, 0.55, 'nube')),
     lluvia: () => [].concat(fabricaDe('lluvia', -1.5, 0.35), casa('lluvia', -1.6, 1.0), casa('lluvia', -1.1, 1.05),
-      [cil([1.35, 0.012, 0.25], 0.55, 0.03, 'lago')], ...[[0.95, -0.7], [1.3, -0.75], [1.75, -0.55], [1.0, 1.05], [1.6, 1.1]].map(p => arbol('lluvia', ...p)), casa('lluvia', 1.95, 0.9), nube(1.3, 2.3, 0.2, 1.25, 'nubeGris')),
-    smog: () => [].concat(...[[-0.6, -0.3, 0.6], [-0.15, -0.35, 0.95], [0.3, -0.3, 0.7], [-0.65, 0.25, 0.4], [-0.2, 0.2, 0.55], [0.35, 0.2, 0.45], [0.75, -0.15, 0.4], [-0.6, 1.05, 0.3], [-0.1, 1.1, 0.35], [0.4, 1.05, 0.28]]
+      [cil([1.5, 0.035, 0.25], 0.44, 0.05, 'lago')], ...[[0.95, -0.7], [1.3, -0.75], [1.75, -0.55], [1.0, 1.05], [1.6, 1.1]].map(p => arbol('lluvia', ...p)), casa('lluvia', 1.95, 0.9), nube(1.3, 2.3, 0.2, 1.25, 'nubeGris')),
+    smog: () => [].concat(...[[-0.6, -0.3, 0.6], [-0.15, -0.35, 0.95], [0.3, -0.3, 0.7], [-0.65, 0.25, 0.4], [-0.2, 0.2, 0.55], [0.35, 0.2, 0.45], [0.75, -0.15, 0.4], [-0.62, 0.7, 0.3], [-0.12, 0.72, 0.35], [0.4, 0.68, 0.28]]
       .map(([x, z, h], i) => { const y = altura('smog', x, z); return [caja([x, y + h / 2 - 0.02, z], [0.26, h + 0.04, 0.26], i % 3 === 1 ? 'vidriera' : i % 3 ? 'pared' : 'edificio'), caja([x, y + h + 0.01, z], [0.29, 0.03, 0.29], 'pizarra')]; }),
-    [caja([0, 0.012, 0.68], [2.5, 0.025, 0.28], 'pista')], ...[[-0.85, 0.62, 'autoA'], [-0.25, 0.74, 'autoB'], [0.3, 0.62, 'autoA'], [0.85, 0.74, 'autoB']].map(([x, z, m]) => [caja([x, 0.07, z], [0.2, 0.07, 0.1], m), caja([x - 0.01, 0.125, z], [0.1, 0.05, 0.09], 'vidriera')])),
+    [caja([0, 0.02, 1.18], [2.3, 0.04, 0.3], 'pista')], ...[[-0.9, 1.25, 'autoA'], [-0.4, 1.11, 'autoB'], [0.3, 1.25, 'autoA'], [0.9, 1.11, 'autoB']].map(([x, z, m]) => [caja([x, 0.085, z], [0.2, 0.07, 0.1], m), caja([x - 0.01, 0.14, z], [0.1, 0.05, 0.09], 'vidriera')])),
     agua: () => {
       const L = [caja([0.05, 0.03, 0.2], [4, 0.06, 1.35], 'losa')];
-      for (const [x, w] of TANQUES) L.push(caja([x, 0.09, 0.2], [w, 0.06, 0.95], 'cemento'), caja([x - w / 2, 0.42, 0.2], [0.05, 0.72, 0.95], 'cemento'), caja([x + w / 2, 0.42, 0.2], [0.05, 0.72, 0.95], 'cemento'), caja([x, 0.42, -0.275], [w, 0.72, 0.05], 'cemento'));
+      for (const [x, w] of TANQUES) L.push(caja([x, 0.09, 0.2], [w, 0.06, 0.95], 'cemento'), caja([x - w / 2, 0.42, 0.2], [0.05, 0.72, 0.95], 'cemento'), caja([x + w / 2, 0.42, 0.2], [0.05, 0.72, 0.95], 'cemento'));
       L.push(caja([X_FIL, 0.19, 0.2], [0.8, 0.14, 0.9], 'grava'), caja([X_FIL, 0.33, 0.2], [0.8, 0.14, 0.9], 'arena'));
       L.push(cil([X_MEZ, 0.62, 0.2], 0.02, 0.8, 'pizarra'), caja([X_MEZ, 0.3, 0.2], [0.5, 0.06, 0.03], 'pizarra'));
       return L.concat(casa('agua', 1.9, 1.2), ...[[-1.9, 1.2], [-1.5, 1.25], [1.4, 1.25]].map(p => arbol('agua', ...p)));
@@ -148,7 +148,7 @@
     const g = cual => Array.from({ length: N_GOTAS }, (_, i) => (acida(i) === cual ? gota(i) : null));
     return { total: N_GOTAS, cuenta: Math.min(N_GOTAS, 3 * n), llueve: t >= 3,
       bolas: [{ id: 'so2', forma: 'so2', color: 'c-h', r: 0.055, en: so2 }, { id: 'acidas', forma: 'gota', color: 'c-h', r: 0.05, en: g(true) }, { id: 'gotas', forma: 'gota', mat: 'agua', r: 0.05, en: g(false) }], rayos: [],
-      rotulos: n ? [{ texto: 'SO₂', color: 'c-h', en: [-1.38, 1.25, 0.3] }, { texto: 'H₂SO₄', color: 'c-h', en: [1.95, 1.3, 0.5] }] : [{ texto: 'lluvia', en: [1.95, 1.3, 0.5] }] };
+      rotulos: n ? [{ texto: 'SO₂', color: 'c-h', en: [-1.38, 1.25, 0.3] }, { texto: 'H₂SO₄', color: 'c-h', en: [1.95, 1.3, 0.5], oculto: t < 3.2 }] : [{ texto: 'lluvia', en: [1.95, 1.3, 0.5] }] };
   }
   const nox = i => [-0.95 + 1.9 * halton(i, 2), 0.42 + 0.75 * halton(i, 5), -0.55 + 1.6 * halton(i, 3)];
   const angSol = t => 75 * t / T_MAX;
@@ -179,7 +179,7 @@
     const as = t >= 4 ? 3 * n : 0, fi = t >= 5.3 ? n : 0;
     return { total: N, asentados: as, filtrados: fi, cuenta: as + fi, bolas: [{ id: 'granos', mat: 'arcilla', r: 0.05, en: largo(32, N, g) }], rayos: [],
       aguas: TANQUES.map(([x, w], i) => ({ en: [x, i === 2 ? 0.55 : 0.42, 0.2], tam: [w - 0.06, i === 2 ? 0.28 : 0.58, 0.9] })),
-      rotulos: [{ texto: '1 mezclar', en: [X_MEZ, 1.15, 0.2] }, { texto: '2 asentar', en: [X_SED, 1.0, 0.2] }, { texto: '3 filtrar', en: [X_FIL, 1.0, 0.2] }] };
+      rotulos: [{ texto: '1 mezclar', en: [X_MEZ, 1.45, 0.2] }, { texto: '2 asentar', en: [X_SED, 1.4, 0.2] }, { texto: '3 filtrar', en: [X_FIL, 1.4, 0.2] }] };
   }
   const salto = (a, b, u) => { const p = mez(a, b, u); p[1] += 0.45 * Math.sin(Math.PI * u); return p; };
 
@@ -195,7 +195,7 @@
   function escena(val) {
     const caso = HACE[val.caso] ? val.caso : 'invernadero', n = lim(Math.round(val.n), 0, 8), t = lim(val.t === undefined ? T_MAX : val.t, 0, T_MAX);
     const r = HACE[caso](n, t); r.caso = caso; r.n = n; r.moleculas = 3 * n;
-    r.datos = { caso, n, vista: { giro: VISTA[caso][0], inclinacion: VISTA[caso][1] }, distancia: 9.2, centro: [0, caso === 'agua' ? 0.4 : 1.15, 0], escala: caso === 'agua' ? 1.1 : 1,
+    r.datos = { caso, n, vista: { giro: VISTA[caso][0], inclinacion: VISTA[caso][1] }, distancia: caso === 'agua' ? 10.4 : 9.2, centro: [0, caso === 'agua' ? 0.4 : 1.15, 0], escala: caso === 'agua' ? 1.1 : 1,
       terreno: terreno(caso), cosas: fijas(caso), bolas: r.bolas, rayos: r.rayos, aguas: r.aguas || [], rotulos: r.rotulos, alt: ALT[caso](r, n) };
     return r;
   }

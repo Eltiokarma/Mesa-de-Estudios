@@ -2578,7 +2578,9 @@
        "/nucleo/kit/piezas/quim-cadena.js",
        "/nucleo/kit/piezas/barra-porcentaje.js",
        "/nucleo/kit/piezas/quim-molecula.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/ejes.js",
+       "/nucleo/cielo3d.js",
+       "/nucleo/kit/piezas/quim-ambiente-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -2589,7 +2591,7 @@
        "polimeros-adicion": "No toda unión suelta agua",
        "superficie-nano-corrosion": "Más pedazos, más superficie"
       },
-      "terminos": 49
+      "terminos": 50
      }
     }
    ]
