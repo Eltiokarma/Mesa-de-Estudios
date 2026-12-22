@@ -9,7 +9,9 @@ test('el respaldo plano es sano, puro y dice x, y y r del motor en todos los cas
     const d = M.escena({ caso, x, y, t }).datos, s = P.dibujar(d);
     assert.ok(s.startsWith('<svg') && !/NaN|undefined|Infinity/.test(s), `${caso} ${x} ${y} ${t}`);
     assert.equal(s, P.dibujar(d));
-    if (x || y) for (const k of ['x', 'y', 'r']) assert.ok(s.includes(d.rotulos[k]));
+    // «x < 0» va escapado en el SVG; un rótulo vacío (el punto que viaja pasa por un eje) no deja texto suelto.
+    if (x || y) for (const k of ['x', 'y', 'r']) assert.ok(s.includes(`>${d.rotulos[k].replace('<', '&lt;')}</text>`), `${caso} ${x} ${y} ${t} ${k}`);
+    for (const t of ['>x</text>', '>y</text>', '>I</text>', '>II</text>', '>III</text>', '>IV</text>']) assert.ok(s.includes(t), `falta ${t}`);
   }
   assert.match(P.alt(M.escena({ caso: 'grua', x: -3, y: -4, t: 1 }).datos), /cuadrante III: x = −3, y = −4 y r = 5/);
 });
