@@ -96,7 +96,7 @@
       parte.push(enDe.map((m, k) => `<circle class="kit-moneda" data-m="${m}" cx="${n2(de[0] - 30 + (k % 6) * 12)}" cy="${n2(de[1] + H - 6 - Math.floor(k / 6) * 12)}" r="5.5" fill="${col(m)}"/>`).join(''));
       parte.push(fuera.map((m, k) => `<circle class="kit-moneda" data-m="${m}" cx="${n2(120 + (k % 7) * 12)}" cy="${n2(250 - Math.floor(k / 7) * 12)}" r="5.5" fill="${col(m)}"/>`).join(''));
       if (d.fase === 'fin') parte.push(`<circle class="kit-moneda" data-m="${d.encontrada}" cx="160" cy="250" r="8" fill="${VAR.f}"/>`);
-      parte.push(`<text x="160" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="${VAR.f}">${d.fase === 'fin' ? `la falsa: n.º ${d.encontrada}, en ${d.pesadasTotal} pesadas` : `pesada ${d.pesada + 1} de ${d.pesadasTotal}`}</text>`);
+      parte.push(`<text x="160" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="${VAR.f}">${d.fase === 'fin' ? `la falsa: n.º ${d.encontrada}, en ${d.pesadasTotal} ${d.pesadasTotal === 1 ? 'pesada' : 'pesadas'}` : `pesada ${d.pesada + 1} de ${d.pesadasTotal}`}</text>`);
     } else {
       const k = Math.cbrt(d.n / 9);
       parte.push(`<path class="kit-saco" d="M${n2(iz[0] - 26 * k)} ${n2(iz[1] + H)} Q${n2(iz[0] - 30 * k)} ${n2(iz[1] + H - 40 * k)} ${n2(iz[0])} ${n2(iz[1] + H - 44 * k)} Q${n2(iz[0] + 30 * k)} ${n2(iz[1] + H - 40 * k)} ${n2(iz[0] + 26 * k)} ${n2(iz[1] + H)} Z" fill="${VAR.o}"/>`);
@@ -532,7 +532,7 @@
       pos.needsUpdate = true; vivos.cuerdas.geometry.computeBoundingSphere();
       const quieta = Math.abs(vivos.metaG) < 0.01;
       const texto = d.caso === 'falsa' && d.fase === 'fin' ? '' : quieta ? 'equilibrio' : vivos.metaG > 0 ? 'baja la izquierda' : 'baja la derecha';
-      h.moverEtiqueta(vivos.etqEstado, new T.Vector3(0, PIV + 0.95, 0), texto);
+      h.moverEtiqueta(vivos.etqEstado, new T.Vector3(0, PIV + 1.2, 0), texto);   // más arriba: a 0,95 rozaba «pesada 1 de 2»
       vivos.etqEstado.style.visibility = texto ? '' : 'hidden';
     }
     if (vivos.mon) {
@@ -548,7 +548,7 @@
       const sitios = [new T.Vector3(pl[0].x, pl[0].y + 0.42, 0), new T.Vector3(pl[1].x, pl[1].y + 0.42, 0), new T.Vector3(0, Y0 - 0.05, 1.75)];
       vivos.etqG.forEach((e, k) => { h.moverEtiqueta(e, sitios[k], fin ? '' : `${cuenta[k]} ${k === 2 ? 'afuera' : cuenta[k] === 1 ? 'moneda' : 'monedas'}`);
         e.style.visibility = fin || (k === 2 && !cuenta[2]) ? 'hidden' : ''; });
-      h.moverEtiqueta(vivos.etqPesada, new T.Vector3(-1.9, PIV + 0.6, 0), fin ? `k = ${d.pesadasTotal} pesadas` : `pesada ${d.pesada + 1} de ${d.pesadasTotal}`);
+      h.moverEtiqueta(vivos.etqPesada, new T.Vector3(-1.9, PIV + 0.6, 0), fin ? `k = ${d.pesadasTotal} ${d.pesadasTotal === 1 ? 'pesada' : 'pesadas'}` : `pesada ${d.pesada + 1} de ${d.pesadasTotal}`);
       const hal = vivos.mon[d.encontrada ? d.encontrada - 1 : 0];
       h.moverEtiqueta(vivos.etqFalsa, new T.Vector3(hal.x.x, hal.x.y + 0.35, hal.x.z), fin ? `la falsa: n.º ${d.encontrada}` : '');
       vivos.etqFalsa.style.visibility = fin ? '' : 'hidden';
@@ -556,8 +556,9 @@
     if (vivos.pesas) {
       const gx = vivos.g.x, q = platillo(-1, gx);
       vivos.saco.m.position.set(q.x - 0.14, q.y + 0.03, 0);
-      h.moverEtiqueta(vivos.etqSaco, new T.Vector3(q.x - 0.14, q.y + vivos.saco.alto + 0.2, 0));
-      vivos.pesas.forEach(p => { p.g.position.set(p.x.x, p.x.y, p.x.z); h.moverEtiqueta(p.etq, new T.Vector3(p.x.x, p.x.y + p.alto + 0.17, p.x.z)); });
+      h.moverEtiqueta(vivos.etqSaco, new T.Vector3(q.x - 0.6, q.y + vivos.saco.alto + 0.2, 0));   // a la izquierda del saco: encima lo pisaban los rótulos de las pesas
+      // Los rótulos de las pesas van en escalera (1, 3 y 9 kg cada vez más arriba): juntas en un platillo se pisaban.
+      vivos.pesas.forEach((p, i) => { p.g.position.set(p.x.x, p.x.y, p.x.z); h.moverEtiqueta(p.etq, new T.Vector3(p.x.x, p.x.y + p.alto + 0.17 + 0.3 * i, p.x.z)); });
     }
     if (vivos.trozos) {
       const t = vivos.trozos;
@@ -598,7 +599,7 @@
       const abre = 0.35 * (1 - (hz.golpe || 0)); hz.hojas[0].rotation.y = abre; hz.hojas[1].rotation.y = -abre;
       h.moverEtiqueta(vivos.etqC, new T.Vector3(hz.x.x, hz.x.y + 0.9, hz.x.z), `c = ${d.hechos} de ${d.cortesTotal} ${d.cortesTotal === 1 ? 'corte' : 'cortes'}`);
       const texto = d.entera ? '1 aro entero' : d.piezas === 1 ? '1 trozo: se abrió' : `${d.piezas} trozos`;
-      h.moverEtiqueta(vivos.etqN, new T.Vector3(0, a.y + 0.1, a.cz), texto);
+      h.moverEtiqueta(vivos.etqN, new T.Vector3(0, a.y + 0.05, a.cz + 1.75), texto);   // delante del aro: en el centro lo pisaba el rótulo de los cortes, que sigue a la tijera
     }
     if (vivos.cercas) {
       for (const cc of [vivos.cercas.linea, vivos.cercas.ronda]) {

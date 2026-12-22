@@ -2097,7 +2097,7 @@
     if (e.caso === 'varilla') return `Una varilla marcada en ${e.n} tramos iguales: la sierra lleva ${e.hechos} de ${e.cortesTotal} ${e.cortesTotal === 1 ? 'corte' : 'cortes'} y hay ${e.piezas} ${e.piezas === 1 ? 'trozo' : 'trozos'}.`;
     if (e.caso === 'aro') return `Un aro marcado en ${e.n} tramos iguales: la tijera lleva ${e.hechos} de ${e.cortesTotal} cortes; ${e.entera ? 'el aro sigue entero' : `hay ${e.piezas} ${e.piezas === 1 ? 'trozo, el aro abierto' : 'trozos'}`}.`;
     if (e.caso === 'estacas') return `Dos cercas de ${e.n} tramos: la línea lleva ${e.abierta.plantadas} de ${e.abierta.total} estacas y el cerco cerrado ${e.cerrada.plantadas} de ${e.cerrada.total}.`;
-    if (e.caso === 'falsa') return e.fase === 'fin' ? `Entre ${e.n} monedas, la balanza encontró la más pesada, la n.º ${e.encontrada}, en ${e.pesadasTotal} pesadas.`
+    if (e.caso === 'falsa') return e.fase === 'fin' ? `Entre ${e.n} monedas, la balanza encontró la más pesada, la n.º ${e.encontrada}, en ${e.pesadasTotal} ${e.pesadasTotal === 1 ? 'pesada' : 'pesadas'}.`
       : `Pesada ${e.pesada + 1} de ${e.pesadasTotal} con ${e.n} monedas: ${e.izquierda.length} en cada platillo y ${e.fuera.length} afuera; ${e.grados === 0 ? 'la balanza queda pareja' : `baja la ${e.grados > 0 ? 'izquierda' : 'derecha'}`}; siguen ${e.sospechosas.length} sospechosas.`;
     return `Un saco de ${e.n} kg en el platillo izquierdo${e.enJunto.length ? ` con las pesas ${e.enJunto.join(' y ')} kg` : ''}; al frente, ${e.enOtro.length ? `las pesas ${e.enOtro.join(', ')} kg` : 'nada'}: ${e.izquierdo} kg contra ${e.derecho} kg.`;
   }
@@ -2110,7 +2110,7 @@
       if (e.fase === 'fin') { const k = e.pesadasTotal; return [NN, ` = ${e.n}`, SEP, K, ` = ${k} ${k === 1 ? 'pesada' : 'pesadas'}: `, k > 1 ? `${POT3[k - 1]} < ${e.n} ≤ ${POT3[k]}` : `${e.n} ≤ 3`]; }
       return [NN, ` = ${e.n}`, SEP, `pesada ${e.pesada + 1} de ${e.pesadasTotal}`, SEP, `sospechosas: ${e.sospechosas.length}`];
     }
-    if (!e.posible && terminado(v, e)) return [O(`${e.n} kg`), ' no alcanza: ', I('1 + 3 + 9 = 13 kg')];
+    if (!e.posible && terminado(v, e)) return ['Para ', O(`${e.n} kg`), ' no alcanzan: ', I('1 + 3 + 9 = 13 kg')];
     const junto = e.enJunto.length ? [' + ', I(e.enJunto.join(' + '))] : [];
     const otro = e.enOtro.length ? I(`${e.enOtro.join(' + ')} kg`) : '0 kg';
     return [O(`saco ${e.n} kg`), ...junto, e.grados === 0 ? ' = ' : e.grados > 0 ? ' > ' : ' < ', otro, ' al frente'];
@@ -2166,8 +2166,8 @@
         pista: 'En «Estacas», la cantidad son los tramos: el cerco lleva una estaca por tramo.' },
       { texto: 'Busca cuántas monedas, como máximo, resuelve la balanza en 2 pesadas.',
         logrado: v => v.s === 'falsa' && v.n === 9 && terminado(v),
-        bien: 'Nueve: cada pesada deja un tercio, 9 → 3 → 1. Con 10 hacen falta 3.',
-        pista: 'Prueba 9 y 10 monedas y deja que la balanza termine.' },
+        bien: 'Nueve: cada pesada deja un tercio de las sospechosas, 9 → 3 → 1.',
+        pista: 'Cada pesada deja un tercio: busca la cantidad que llega a 1 en dos pasos.' },
       { texto: 'Equilibra un saco de 5 kg con las pesas de 1, 3 y 9 kg.',
         logrado: v => v.s === 'pesas' && v.n === 5 && terminado(v) && escMesa(v).grados === 0,
         bien: '9 kg al frente y 3 + 1 junto al saco: 5 + 4 = 9.',
