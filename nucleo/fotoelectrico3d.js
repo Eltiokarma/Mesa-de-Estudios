@@ -33,7 +33,8 @@
   const CARGA = 12;                         // electrones de más que se dibujan en el electroscopio al empezar
   const ANG_LAMINAS = 38;                   // grados que abre cada laminilla con toda la carga
   const UV = '#c3b2ff';                     // el ultravioleta no se ve: se pinta lila claro
-  const f_ = (x, d = 2) => (Math.round(x * 10 ** d) / 10 ** d).toString().replace('-', '−').replace('.', ',');
+  // El mismo redondeo de Kit.formatear (medio hacia arriba, con holgura): el rótulo y la lectura dan el mismo número.
+  const f_ = (x, d = 2) => (Math.round(x * 10 ** d * (1 + 1e-12)) / 10 ** d).toString().replace('-', '−').replace('.', ',');
   const eV = x => `${f_(x)} eV`;
   const mezcla = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
   const mas = (p, q, k = 1) => p.map((x, i) => x + q[i] * k);
@@ -93,7 +94,7 @@
     // Tres columnas juntas: sus rótulos van sin «eV» para que quepan a 360 px (la unidad la dice hf).
     const etiquetas = [{ en: [0.95, 1.6, 0.95], texto: `hf = ${eV(L.E)}`, color: 'c-h' }];
     columnas.forEach((c, i) => {
-      etiquetas.push({ en: [c.en[0], MESA - 0.02, 1.05], texto: placas[i].metal }, rotPhi(c, `φ = ${f_(c.phi, 1)}`, [0, 0.1, 0.1]));
+      etiquetas.push({ en: [c.en[0], MESA - 0.02, 1.05], texto: placas[i].metal }, rotPhi(c, `φ = ${f_(c.phi, 1)}`, [0, 0.1, 0.2]));
       if (c.k > 0) etiquetas.push({ en: [c.en[0] - (i ? 0 : 0.12), MESA + c.E * K_E + (i ? 0.18 : 0.42), c.en[2]], texto: `Kmáx ${f_(c.k)}`, color: 'c-o' });
     });
     return { E: L.E, salen, datos: { placas, columnas, fotones, electrones, etiquetas, lamparas: [{ en: de, hacia: [0, MESA + 0.3, 0.3], r: 0.3, haz: 1.5, color: L.color }],
