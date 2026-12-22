@@ -106,10 +106,15 @@
     const lista = fn => items.map(fn).join('; ');
     if (caso === 'mostrador') { items.forEach(i => { i.rotulo = `${i.nombre} ${f(i.masa, 1)} g`; }); alt = `${f(n)} mol de cada sustancia en su balanza: ${lista(i => `${i.nombre}, ${f(i.masa, 1)} g y ${vol(i.volumen)}`)}.`; }
     if (caso === 'masas') { items.forEach(i => { i.rotulo = `${i.nombre} ${f(i.n)} mol`; }); alt = `${f(m)} g de cada sustancia: ${lista(i => `${i.nombre}, ${f(i.n)} mol`)}.`; }
-    if (caso === 'gas') { item.rotulo = `${item.nombre} ${vol(item.volumen)}`; alt = `${f(n)} mol de oxígeno, un gas a 0 °C y 1 atm, llena una caja de ${f(g.litros, 1)} L; al lado, ${f(n)} mol de ${item.nombre} ocupa ${vol(item.volumen)}. Una pelota de fútbol da la escala.`; }
+    if (caso === 'gas') { item.rotulo = `${item.nombre} ${vol(item.volumen)}`; alt = `${f(n)} mol de oxígeno, un gas a 0 °C y 1 atm, ${n === 1 ? 'llena' : 'llenan'} una caja de ${f(g.litros, 1)} L; al lado, ${f(n)} mol de ${item.nombre} ${n === 1 ? 'ocupa' : 'ocupan'} ${vol(item.volumen)}. Una pelota de fútbol da la escala.`; }
     if (caso === 'lupa') { items.forEach(i => { i.rotulo = `${i.nombre} ${i.bonita}`; }); alt = `Una sola partícula de cada sustancia dentro del espacio que le toca, muy ampliada: ${lista(i => `${i.nombre}, ${i.atomos.length} ${i.atomos.length === 1 ? 'átomo' : i.sus === 'NaCl' ? 'iones' : 'átomos'}`)}.`; }
     if (caso === 'elementos') alt = `${SUST[sus].nombre}, ${SUST[sus].bonita}, por elemento: ${els.map(e => `${e.el}, ${e.atomos} ${e.atomos === 1 ? 'átomo' : 'átomos'} y ${f(e.pct, 1)} % de la masa`).join('; ')}.`;
-    const datos = { escena: caso, caso, sus, vista: VISTA[caso], escala: ESCALA[caso], centro: CENTRO[caso], distancia: caso === 'gas' ? 7.8 : 7.3, items, gas: g, balon: caso === 'gas' ? BALON : null, elementos: els, bonita: SUST[sus].bonita, alt };
+    // Encuadre: la columna más alta de «Igual masa» y la caja de 2 mol de gas se salían del cuadro; se aleja y se sube la mira.
+    let escala = ESCALA[caso], centro = CENTRO[caso];
+    const tope = caso === 'gas' ? g.alto : caso === 'masas' ? Math.max(...items.map(i => i.alto)) : 0;
+    if (caso === 'masas' && tope > 13) { escala = ESCALA.masas * 13 / tope; centro = [0, tope / 2, 0]; }
+    if (caso === 'gas' && tope > 45) { escala = ESCALA.gas * 45 / tope; centro = [6, tope / 2, 0]; }
+    const datos = { escena: caso, caso, sus, vista: VISTA[caso], escala, centro, distancia: caso === 'gas' ? 7.8 : 7.3, items, gas: g, balon: caso === 'gas' ? BALON : null, elementos: els, bonita: SUST[sus].bonita, alt };
     return { datos, caso, sus, items, item, gas: g, elementos: els, m, n };
   }
   return { escena, muestra, gas, entidad, elementos, ladoMol, CASOS, SUST, CLAVES, T_GAS, POR_MOL, BALON, f, vol };
