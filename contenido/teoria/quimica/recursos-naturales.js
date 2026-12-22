@@ -573,7 +573,7 @@
   const e3 = v => recursos3d().escena(v);
   const mesaPlantas3d = {
     id: 'plantas-3d', titulo: 'Cuatro instalaciones por dentro', pieza: 'quim-recursos-3d',
-    consigna: 'Elige una instalación y gírala: está abierta por delante. T mueve el plato de la torre; w y r cambian el cobre. Los átomos y las planchas van fuera de escala.',
+    consigna: 'Elige una instalación y gírala. T mueve el plato de la torre; w y r cambian el cobre. Átomos y planchas van fuera de escala.',
     controles: [
       { id: 'caso', etiqueta: 'Instalación', opciones: [{ valor: 'torre', texto: 'Torre' }, { valor: 'flotacion', texto: 'Flotación' }, { valor: 'refino', texto: 'Electrólisis' }, { valor: 'horno', texto: 'Alto horno' }], inicio: 'torre' },
       { id: 'T', etiqueta: 'T', color: 'c-h', min: 0, max: 400, paso: 25, inicio: 100, unidad: '°C', decimales: 0 },
@@ -584,7 +584,7 @@
     dibujo: v => ({ datos: e3(v).datos, estado: {} }),
     lectura: v => {
       const x = e3(v);
-      if (v.caso === 'torre') return ['Plato a ', { v: 'c-h', t: `${f(v.T, 0)} °C` }, `: hierven ${x.hierven.join(' y ')}`];
+      if (v.caso === 'torre') return ['Plato a ', { v: 'c-h', t: `${f(v.T, 0)} °C` }, `: ${x.hierven.length > 1 ? 'hierven' : 'hierve'} ${x.hierven.join(' y ')}`];
       if (v.caso === 'flotacion') return ['1 000 kg · ', w, ' · ', r, ` = ${f(x.sale, 0)} kg de cobre en la espuma`];
       if (v.caso === 'refino') return [`Cu²⁺ + 2e⁻ → Cu: van ${f(x.dep, 1)} de ${f(x.sale, 0)} kg`];
       return ['Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂'];
