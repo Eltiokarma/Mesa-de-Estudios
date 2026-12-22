@@ -16,9 +16,9 @@ test('pilas: un paquete por kilo, y el lugar cambia el orden pero no los datos',
 });
 test('pilas: con 3 kg cada una, la de A, que está cerca, se ve más de 1,5 veces la del fondo', () => {
   const e = G.escena({ caso: 'pilas', u: 3, p: 'lejos' }), d = e.datos, ve = id => G.aparente(d, de(e, id).en, 3 * 0.6);
-  // Bases a z = ±6,8 · 0,4 = ±2,72. Al ojo: 7,9 ∓ 2,72 · cos 24° · cos 13° = 7,9 ∓ 2,42; la base baja 0,58 y suma 0,13.
-  // Razón: (7,9 + 2,42 + 0,13) ÷ (7,9 − 2,42 + 0,13) = 10,45 ÷ 5,61 = 1,86.
-  assert.ok(Math.abs(ve('pilaA') / ve('pilaTu pila') - 1.86) < 0.01);
+  // Bases a z = ±6 · 0,4 = ±2,4. Al ojo: 7,9 ∓ 2,4 · cos 33° · cos 15° = 7,9 ∓ 1,94; la base baja 0,58 y suma 0,15.
+  // Razón: (7,9 + 1,94 + 0,15) ÷ (7,9 − 1,94 + 0,15) = 9,99 ÷ 6,11 = 1,64.
+  assert.ok(Math.abs(ve('pilaA') / ve('pilaTu pila') - 1.64) < 0.01);
 });
 test('torta: 24 alumnos a 15° cada uno', () => {
   const e = G.escena({ caso: 'torta', u: 6, p: 'cerca' });
