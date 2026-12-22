@@ -3250,37 +3250,37 @@
     dibujo: val => ({ datos: m3(val).datos, estado: {} }),
     lectura: val => {
       const q = m3(val).masas;
-      if (val.caso === 'filtrar') return ['En el papel, ', g3(q.solido), ' de arena; en el vaso, ', g3(q.pasa), ' de agua'];
-      if (val.caso === 'destilar') return ['En el matraz, ', g3(q.solido), ' de sal; en el vaso, ', g3(q.pasa), ' de agua'];
-      if (val.caso === 'iman') return ['En el imán, ', g3(q.pasa), ' de hierro; en la bandeja, ', g3(q.queda)];
-      if (val.caso === 'decantar') return ['Arriba, ', g3(q.solido), ' de aceite; en el vaso, ', g3(q.pasa), ' de agua'];
+      if (val.caso === 'filtrar') return ['En el papel: ', g3(q.solido), ' de arena; agua filtrada: ', g3(q.pasa)];
+      if (val.caso === 'destilar') return ['En el matraz: ', g3(q.solido), ' de sal; agua destilada: ', g3(q.pasa)];
+      if (val.caso === 'iman') return ['Hierro en el imán: ', g3(q.pasa), '; en la bandeja: ', g3(q.queda)];
+      if (val.caso === 'decantar') return ['Aceite arriba: ', g3(q.solido), '; agua en el vaso: ', g3(q.pasa)];
       if (val.caso === 'yodo') return ['Yodo sólido: ', g3(q.queda), '; yodo gas: ', g3(q.pasa)];
       return ['Papel: ', g3(q.queda), '; CO₂: ', g3(q.CO2), '; agua: ', g3(q.H2O)];
     },
     invitaciones: [
       { texto: 'Guarda terminados el yodo que se calienta y el papel que se quema.',
         logrado: (val, gs) => ['yodo', 'papel'].every(c => gs.some(q => q.caso === c && terminado(q))),
-        bien: 'El yodo sigue siendo I₂: cambio físico. Los átomos del papel formaron CO₂ y H₂O: cambio químico.',
+        bien: 'El yodo sigue siendo I₂: cambio físico. El papel formó CO₂ y H₂O: cambio químico.',
         pista: 'Lleva el avance hasta el final en cada uno y guárdalo.' },
       { texto: 'Pausa el filtro cuando en el vaso haya entre 35 y 45 g de agua.',
         logrado: val => val.caso === 'filtrar' && m3(val).masas.pasa >= 35 && m3(val).masas.pasa <= 45,
-        bien: 'El agua atraviesa el papel y la arena no: los granos son mucho más grandes que los huecos.',
+        bien: 'El agua atraviesa el papel; los granos de arena no caben por sus huecos.',
         pista: 'Mueve el avance cerca de la mitad.' },
       { texto: 'Destila hasta que en el matraz queden solo 30 g de sal.',
         logrado: val => val.caso === 'destilar' && val.m === 30 && terminado(val),
-        bien: 'El agua hierve y se va como vapor. La sal no hierve a esa temperatura y se queda.',
+        bien: 'El agua hierve y se va como vapor. La sal se queda en el matraz.',
         pista: 'Elige la cantidad de sal y lleva el avance hasta el final.' },
       { texto: 'Pausa el imán cuando ya levantó parte del hierro, pero no todo.',
         logrado: val => val.caso === 'iman' && m3(val).masas.pasa > 0 && !terminado(val),
-        bien: 'El imán atrae al hierro y no a la arena. Ninguno de los dos cambia de sustancia.',
+        bien: 'El imán atrae al hierro y no a la arena. Ninguno cambia de sustancia.',
         pista: 'Detén el avance con el imán sobre la bandeja.' },
       { texto: 'Con el embudo de llave, junta justo 80 g de agua sin una gota de aceite.',
         logrado: val => val.caso === 'decantar' && m3(val).masas.pasa === 80,
-        bien: 'El aceite flota porque es menos denso: el agua sale primero y la llave se cierra a tiempo.',
+        bien: 'El aceite es menos denso y flota: por eso el agua sale primero.',
         pista: 'La mezcla pesa 100 g: ¿cuánto aceite debe tener?' },
       { texto: 'Quema papel hasta formar más de 50 g de CO₂.',
         logrado: val => val.caso === 'papel' && m3(val).masas.CO2 > 50,
-        bien: 'Sale más CO₂ que papel había: el resto de la masa la puso el oxígeno del frasco.',
+        bien: 'Hay más CO₂ que papel quemado: el oxígeno del frasco también puso masa.',
         pista: 'Con más papel se forma más CO₂.' },
     ],
   };
@@ -3363,13 +3363,13 @@
         ejemplos: ['Agua con aceite: dos fases, una sobre otra.', 'Agua con azúcar disuelto: una sola fase.',
           'Agua con arena en el fondo: dos fases, la del agua y la de la arena.'], ver: ['componente'] },
       { termino: 'filtrar', formas: ['filtrar', 'filtra', 'papel filtro'], def: 'Separar un sólido de un líquido con un papel de huecos muy finos.',
-        ejemplos: ['El café pasado: el agua cruza el filtro y el café molido se queda.'], ver: ['mezcla heterogénea'] },
+        ejemplos: ['El café pasado: el agua cruza el filtro y el café molido se queda.', 'Colar arena de un balde de agua con una tela fina.', 'Separar la tiza molida del agua en el laboratorio.'], ver: ['mezcla heterogénea'] },
       { termino: 'destilar', formas: ['destilar', 'destila', 'destilación'], def: 'Separar un líquido hirviéndolo y enfriando su vapor hasta que vuelva a ser líquido.',
-        ejemplos: ['Sacar agua pura del agua con sal.'], ver: ['mezcla homogénea'] },
+        ejemplos: ['Sacar agua pura del agua con sal.', 'Obtener pisco a partir de vino.', 'Preparar el agua destilada de una batería de auto.'], ver: ['mezcla homogénea'] },
       { termino: 'decantar', formas: ['decantar', 'decanta', 'decantación'], def: 'Separar dos partes de una mezcla que se acomodan una sobre otra, dejando salir solo una.',
-        ejemplos: ['Dejar salir el agua que queda debajo del aceite.'], ver: ['mezcla heterogénea', 'densidad'] },
+        ejemplos: ['Dejar salir el agua que queda debajo del aceite.', 'Verter el agua clara cuando la arena ya se asentó.', 'Retirar la grasa que flota en un caldo.'], ver: ['mezcla heterogénea', 'densidad'] },
       { termino: 'limaduras', formas: ['limaduras', 'limaduras de hierro'], def: 'Pedacitos muy finos de metal que saltan al limar una pieza.',
-        ejemplos: ['El polvo gris que queda al limar un clavo.'] },
+        ejemplos: ['El polvo gris que queda al limar un clavo.', 'Lo que cae al afilar una llave en la cerrajería.', 'El polvo de hierro que dibuja líneas alrededor de un imán.'] },
       { termino: 'componente', formas: ['componente', 'componentes'], def: 'Cada sustancia distinta de un sistema o de una mezcla.',
         ejemplos: ['Agua con azúcar: dos componentes, el agua y el azúcar.', 'Agua con aceite y arena: tres componentes.',
           'El agua destilada: un solo componente.'], ver: ['fase', 'mezcla'] },
