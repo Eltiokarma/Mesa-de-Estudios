@@ -66,7 +66,7 @@
     const col = c => (c.color ? `var(--${c.color}, ${VAR[c.color]})` : OBJ[c.mat] || OBJ.madera);
     const formas = lista(d.cuerpos).map((c, i) => ({ c, o: FONDO.test(c.id) ? -100 + i / 100 : gira(centroDe(c))[2] + c.en[1] * 0.05, pts: silueta(puntos(c).map(p => p2(gira(p)))) })).sort((a, b) => a.o - b.o)
       .map(({ c, pts }) => `<polygon data-prueba="1" points="${pts.map(p => `${n1(p[0])},${n1(p[1])}`).join(' ')}" fill="${col(c)}" stroke="currentColor" stroke-opacity="0.35" stroke-width="0.8"/>`);
-    const rot = lista(d.rotulos).map(r => { const qs = (r.sitios || [r.en]).map(gira), nota = q => (r.elige === 'izquierda' ? -p2(q)[0] : q[2]), [x, y] = p2(qs.reduce((a, b) => (nota(b) > nota(a) ? b : a))), w = String(r.texto).length * 7 + 4; return { r, x: Math.max(w / 2, Math.min(W - w / 2, x)), y: Math.max(10, Math.min(H - 10, y)), w, h: 14 }; });
+    const rot = lista(d.rotulos).map(r => { const qs = (r.sitios || [r.en]).map(gira), nota = q => (r.elige === 'izquierda' ? -p2(q)[0] : r.elige === 'derecha' ? p2(q)[0] : q[2]), [x, y] = p2(qs.reduce((a, b) => (nota(b) > nota(a) ? b : a))), w = String(r.texto).length * 7 + 4; return { r, x: Math.max(w / 2, Math.min(W - w / 2, x)), y: Math.max(10, Math.min(H - 10, y)), w, h: 14 }; });
     const ys = separar(rot, H);
     const textos = rot.map((q, i) => `<text x="${n1(q.x)}" y="${n1(ys[i] + 4)}" text-anchor="middle" font-size="12" font-weight="700" fill="${q.r.color ? col(q.r) : 'currentColor'}" stroke="var(--card, #fff)" stroke-width="3" paint-order="stroke">${esc(q.r.texto)}</text>`);
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(alt(d))} Vista plana." class="kit-svg" font-family="inherit">${formas.join('')}${textos.join('')}</svg>`;
@@ -103,12 +103,12 @@
     construir(T, grupo, d, e, h) {
       const k = d.escala || 0.4, copetes = [];
       const poner = (g, c) => { const m = new T.Mesh(g, h.material(c.color ? h.varCss(`--${c.color}`, VAR[c.color]) : OBJ[c.mat] || OBJ.madera)); grupo.add(m); return m; };
-      const rayo = new T.Raycaster(), cajas = [];
+      const rayo = new T.Raycaster(), cajas = [], porId = {}, columnas = [];
       let primera = null;
       for (const c of lista(d.cuerpos)) {
         // Los copetes de la torta son iguales: van en una sola malla.
         if (/^copete/.test(c.id)) { copetes.push(c); continue; }
-        const m = poner(geometria(T, c, k, h.SEG), c); m.position.set(...aEsc(d, c.en)); primera = primera || m; if (c.id === 'antes' || c.id === 'ahora') cajas.push(m);
+        const m = poner(geometria(T, c, k, h.SEG), c); m.position.set(...aEsc(d, c.en)); primera = primera || m; if (c.id === 'antes' || c.id === 'ahora') { cajas.push(m); porId[c.id] = m; } if (/^col/.test(c.id)) columnas.push(m);
         // Las tajadas se apartan un poco del centro para que se vea dónde termina cada una.
         if (c.tipo === 'sector') { const t = (c.a0 + c.a1) / 2; m.position.x += 0.035 * Math.sin(t); m.position.z += 0.035 * Math.cos(t); }
       }
@@ -119,13 +119,18 @@
       const rotulos = lista(d.rotulos).map(r => { const pos = new T.Vector3(...aEsc(d, r.en)); return { pos, r, sitios: r.sitios ? r.sitios.map(q => new T.Vector3(...aEsc(d, q))) : null, el: h.etiqueta(pos, r.texto, r.color ? { color: r.color } : {}) }; });
       if (primera) primera.onBeforeRender = (r, escena, camara) => {
         const W = r.domElement.clientWidth, H = r.domElement.clientHeight, nd = []; if (!W || !H) return;
+        const ojo = camara.position, mundo = p => grupo.localToWorld(p.clone());
+        // ¿Hay alguno de estos cuerpos entre el ojo y el punto p (en el mundo)?
+        const tapado = (p, cuerpos) => { const hacia = p.clone().sub(ojo), lejos = hacia.length(); rayo.set(ojo, hacia.normalize()); rayo.far = lejos - 0.05; return rayo.intersectObjects(cuerpos, false).length > 0; };
         for (const q of rotulos) if (q.sitios) {
-          const ojo = camara.position, mundo = p => grupo.localToWorld(p.clone()), nota = p => (q.r.elige === 'izquierda' ? -mundo(p).project(camara).x : -mundo(p).distanceTo(ojo));
+          const lado = { izquierda: -1, derecha: 1 }[q.r.elige], nota = p => (lado ? lado * mundo(p).project(camara).x : -mundo(p).distanceTo(ojo));
           q.pos = q.sitios.reduce((a, b) => (nota(b) > nota(a) ? b : a));
-          // Una medida tapada por la otra caja se quita: encima de ella parecería suya.
-          const hacia = mundo(q.pos).sub(ojo), lejos = hacia.length(); rayo.set(ojo, hacia.normalize()); rayo.far = lejos - 0.05;
-          q.oculto = rayo.intersectObjects(cajas, false).length > 0; q.el.style.visibility = q.oculto ? 'hidden' : '';
+          // Una medida tapada por la otra caja se quita: encima de ella parecería suya. También si lo tapado es su caja.
+          const suya = porId[q.r.de];
+          q.oculto = tapado(mundo(q.pos), cajas) || (!!suya && tapado(suya.getWorldPosition(new T.Vector3()), cajas.filter(m => m !== suya))); q.el.style.visibility = q.oculto ? 'hidden' : '';
         }
+        // En la tabla, el número de una columna que quedó detrás de otra se quita: flotaría sobre la de adelante.
+        for (const q of rotulos) if (q.r.tapable) { q.oculto = tapado(mundo(q.pos), columnas); q.el.style.visibility = q.oculto ? 'hidden' : ''; }
         for (const q of rotulos) if (q.r.borde) { const { r: R, a } = q.r.borde; q.pos.set(...aEsc(d, [R * Math.sin(a), 1.3 - 0.6 * Math.cos(a + grupo.rotation.y), R * Math.cos(a)])); }
         const vis = rotulos.filter(q => !q.oculto), cs = vis.map((q, i) => {
           const w = q.el.offsetWidth, a = q.el.offsetHeight, v = nd[i] = grupo.localToWorld(q.pos.clone()).project(camara);

@@ -43,6 +43,26 @@ test('cajas: el dato crece u ÷ 4 y la caja, tres veces ese factor', () => {
   assert.deepEqual(v(2), [0.5, 0.125]);      // la octava parte
   const e = G.escena({ caso: 'cajas', u: 8, p: 'lejos' });
   for (let i = 0; i < 3; i++) cerca(de(e, 'ahora').tam[i], 2 * de(e, 'antes').tam[i]);
+  // Por debajo del dato de antes, en fracción: 1/4 y (1/4)³ = 1/64; 2/4 = 1/2 y 1/8; 3/4 y 27/64; 8/4 = 2/1 y 512/64 = 8/1.
+  const fr = u => { const q = G.escena({ caso: 'cajas', u, p: 'medio' }); return [q.fraccion, q.fraccionCaja]; };
+  assert.deepEqual(fr(1), [[1, 4], [1, 64]]); assert.deepEqual(fr(2), [[1, 2], [1, 8]]);
+  assert.deepEqual(fr(3), [[3, 4], [27, 64]]); assert.deepEqual(fr(8), [[2, 1], [8, 1]]);
+  // Una caja de 1 o 2 cm lleva un solo rótulo de medida; las demás, tres (alto, ancho y fondo).
+  const medidas = u => rot(G.escena({ caso: 'cajas', u, p: 'medio' })).filter(t => t.startsWith(`${u} cm`));
+  assert.deepEqual(medidas(1), ['1 cm por lado']); assert.deepEqual(medidas(2), ['2 cm por lado']); assert.equal(medidas(8).length, 3);
+});
+test('cajas: cerca, la caja nueva de 8 cm no se cruza delante de la de antes en la vista inicial', () => {
+  // Giro −27°: el eje horizontal de la pantalla es x·cos 27° − z·sen 27° = 0,891x − 0,454z (en unidades de escena).
+  // Antes (centro −3,6; 0; lado 2,88): su esquina más a la derecha, (−2,16; −1,44), queda en −1,92 + 0,65 = −1,27.
+  // Ahora cerca (centro 3,8; 1,8; lado 5,76): su esquina más a la izquierda, (0,92; 4,68), queda en 0,82 − 2,12 = −1,30.
+  // Se rozan en el centro (−1,30 contra −1,27) y la perspectiva agranda la nueva, que está más cerca: se acepta que
+  // tape como mucho un quinto del ancho de la de antes. Con el lugar anterior (2,9; 2,4) tapaba la mitad.
+  const h = ([x, z]) => 0.891 * x - 0.454 * z, esquinas = c => [-1, 1].flatMap(a => [-1, 1].map(b => h([c.en[0] + a * c.tam[0] / 2, c.en[2] + b * c.tam[2] / 2])));
+  const e = G.escena({ caso: 'cajas', u: 8, p: 'cerca' }), A = esquinas(de(e, 'antes')), N = esquinas(de(e, 'ahora'));
+  cerca(Math.round(Math.max(...A) * 100), -127); cerca(Math.round(Math.min(...N) * 100), -130);
+  assert.ok(Math.max(...A) - Math.min(...N) < 0.2 * (Math.max(...A) - Math.min(...A)));
+  // Y la caja cabe en el piso: 3,8 + 2,88 = 6,68 < 6,8 (medio ancho del piso).
+  assert.ok(de(e, 'ahora').en[0] + de(e, 'ahora').tam[0] / 2 < de(e, 'piso').tam[0] / 2);
 });
 test('tabla: totales de fila, de turno y general, iguales en los tres lugares', () => {
   for (const p of G.LUGARES) {
@@ -50,7 +70,7 @@ test('tabla: totales de fila, de turno y general, iguales en los tres lugares', 
     // Mañana 4 + 7 + 3 = 14; tarde 5 + 4 + 3 = 12; general 26. Filas: 9, 11 y 6.
     assert.deepEqual(e.porTurno, [14, 12]); assert.equal(e.total, 26);
     assert.deepEqual(Object.fromEntries(e.filas.map(q => [q.n, q.total])), { Panes: 9, Jugos: 11, Fruta: 6 });
-    assert.ok(rot(e).includes('Total: 26'));
+    assert.ok(rot(e).includes('26')); assert.equal(rot(e).filter(t => t === 'Total').length, 2);   // cabecera de la columna y de la fila de totales
   }
   assert.deepEqual(G.escena({ caso: 'tabla', u: 5, p: 'cerca' }).porTurno, [12, 12]);
   assert.equal(G.escena({ caso: 'tabla', u: 5, p: 'cerca' }).filas[0].n, 'Jugos');

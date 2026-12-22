@@ -17,8 +17,9 @@
  *
  * cuerpos: { id, tipo: 'caja' | 'cil' | 'esf' | 'pila' | 'sector', en, tam, ry, mat | color, n, r, a0, a1 }. En 'caja', 'cil'
  * y 'esf', `en` es el centro; en 'pila' (n pisos de alto tam[1]) y 'sector' (de a0 a a1 radianes, con 0 hacia el alumno),
- * el centro de la base. rotulos: { en, texto, color, sitios, elige: 'cerca' | 'izquierda' } (con `sitios`, varios lugares
- * posibles: la pieza usa el más cercano al ojo o el que queda más a la izquierda; con `borde: { r, a }`, alrededor de un disco: baja al pasar por
+ * el centro de la base. rotulos: { en, texto, color, sitios, elige: 'cerca' | 'izquierda' | 'derecha' } (con `sitios`, varios lugares
+ * posibles: la pieza usa el más cercano al ojo o el que queda más a la izquierda o a la derecha; con `de`, la caja a la que
+ * pertenece una medida (se quita si esa caja queda tapada); con `tapable`, se quita si una columna lo tapa; con `borde: { r, a }`, alrededor de un disco: baja al pasar por
  * delante y sube al pasar por detrás).
  */
 (function (root, fabrica) {
@@ -34,8 +35,8 @@
   function pilas(u, p) {
     const orden = SALONES.map(([n, v]) => ({ n, v }));
     orden.splice({ cerca: 0, medio: 2, lejos: 4 }[p], 0, { n: 'Tu pila', v: u, mia: true });
-    const c = [{ id: 'patio', tipo: 'caja', en: [0, -0.15, 0], tam: [5.4, 0.3, 15], mat: 'patio' }], r = [];
-    [-2, 2].forEach((x, i) => c.push({ id: `linea${i}`, tipo: 'caja', en: [x, 0.02, 0], tam: [0.12, 0.04, 15], mat: 'linea' }));
+    const c = [{ id: 'patio', tipo: 'caja', en: [0, -0.15, 0], tam: [5.4, 0.3, 14.2], mat: 'patio' }], r = [];
+    [-2, 2].forEach((x, i) => c.push({ id: `linea${i}`, tipo: 'caja', en: [x, 0.02, 0], tam: [0.12, 0.04, 14.2], mat: 'linea' }));
     orden.forEach((q, i) => {
       const z = 6 - 3 * i;
       c.push({ id: `tarima${q.n}`, tipo: 'caja', en: [0, 0.14, z], tam: [2, 0.24, 1.7], mat: 'madera' },
@@ -65,20 +66,25 @@
       alt: `Torta de 24 alumnos vista de costado: ${partes.map(q => `${q.n}, ${q.v}`).join('; ')}. Tu tajada mide ${f(u * 360 / ALUMNOS)}°.` };
   }
   function cajas(u, p) {
-    const k = 0.72, veces = u / ANTES, z1 = { cerca: 2.4, medio: 0, lejos: -3.6 }[p], c = [{ id: 'piso', tipo: 'caja', en: [0, -0.15, -0.3], tam: [12.6, 0.3, 13], mat: 'patio' }], r = [];
-    [['antes', ANTES, -3.6, 0], ['ahora', u, 2.9, z1]].forEach(([id, n, x, z]) => {
+    // Cerca, la caja nueva viene hacia el ojo de la vista inicial (giro −27°) sin cruzarse delante de la de antes.
+    const k = 0.72, veces = u / ANTES, [x1, z1] = { cerca: [3.8, 1.8], medio: [2.9, 0], lejos: [2.9, -3.6] }[p], c = [{ id: 'piso', tipo: 'caja', en: [0, -0.15, -0.3], tam: [13.6, 0.3, 13], mat: 'patio' }], r = [];
+    const mcd = (a, b) => (b ? mcd(b, a % b) : a), frac = (a, b) => [a / mcd(a, b), b / mcd(a, b)];
+    [['antes', ANTES, -3.6, 0], ['ahora', u, x1, z1]].forEach(([id, n, x, z]) => {
       const L = n * k, mia = id === 'ahora', tira = 0.16 * L, e = 0.05;
       c.push(Object.assign({ id, tipo: 'caja', en: [x, L / 2, z], tam: [L, L, L] }, mia ? { color: 'c-o' } : { mat: 'carton' }),
         { id: `cinta${id}`, tipo: 'caja', en: [x, L / 2, z], tam: [tira, L + e, L + e], mat: 'cinta' });
       // Cada 4 cm, una línea por las seis caras: marca cuántas cajas de antes caben a lo alto, a lo ancho y al fondo.
       if (mia && u > ANTES) { const d = ANTES * k - L / 2, t = L + 0.09; c.push({ id: 'corteAlto', tipo: 'caja', en: [x, ANTES * k, z], tam: [t, 0.08, t], mat: 'corte' }, { id: 'corteAncho', tipo: 'caja', en: [x + d, L / 2, z], tam: [0.08, t, t], mat: 'corte' }, { id: 'corteFondo', tipo: 'caja', en: [x, L / 2, z + d], tam: [t, t, 0.08], mat: 'corte' }); }
-      const q = mia ? { color: 'c-o' } : {}, m = L / 2;
-      r.push(Object.assign({ en: [x, L + 0.8, z], texto: `${mia ? 'Ahora' : 'Antes'}: S/\u00a0${n}\u00a0mil` }, q));
+      const q = Object.assign({ de: id }, mia ? { color: 'c-o' } : {}), m = L / 2;
+      r.push(Object.assign({ en: [x, L + 0.8, z], texto: `${mia ? 'Ahora' : 'Antes'}: S/\u00a0${n}\u00a0mil` }, mia ? { color: 'c-o' } : {}));
       // Cada medida se escribe junto a una de sus aristas; la pieza elige cuál al girar, para no dejarla detrás de la caja.
+      // El alto va del lado de afuera (la caja de antes a la izquierda, la nueva a la derecha): así no cae junto a la otra.
+      // Una caja de 1 o 2 cm es más chica que sus tres rótulos: lleva uno solo.
+      if (n <= 2) { r.push(Object.assign({ en: [x, 0, z + m + 0.9], sitios: [-1, 1].map(b => [x, 0, z + b * (m + 0.9)]), elige: 'cerca', texto: `${n} cm por lado` }, q)); return; }
       const lados = [-1, 1], alto = lados.flatMap(a => lados.map(b => [x + a * (m + 0.4), m, z + b * (m + 0.4)]));
-      [[alto, 'izquierda'], [lados.map(b => [x, 0, z + b * (m + 0.9)]), 'cerca'], [lados.map(a => [x + a * (m + 0.9), 0, z]), 'cerca']].forEach(([sitios, elige]) => r.push(Object.assign({ en: sitios[1], sitios, elige, texto: `${n} cm` }, q)));
+      [[alto, mia ? 'derecha' : 'izquierda'], [lados.map(b => [x, 0, z + b * (m + 0.9)]), 'cerca'], [lados.map(a => [x + a * (m + 0.9), 0, z]), 'cerca']].forEach(([sitios, elige]) => r.push(Object.assign({ en: sitios[1], sitios, elige, texto: `${n} cm` }, q)));
     });
-    return { c, r, veces, vecesCaja: veces ** 3, vista: { giro: -27, inclinacion: 17 }, centro: [0, 2, 0], escala: 0.36,
+    return { c, r, veces, vecesCaja: veces ** 3, fraccion: frac(u, ANTES), fraccionCaja: frac(u ** 3, ANTES ** 3), vista: { giro: -27, inclinacion: 17 }, centro: [0, 2, 0], escala: 0.36,
       alt: `Dos cajas de cartón: la de antes mide 4 cm por lado y la de ahora, ${u} cm. El dato es ${f(veces)} veces el de antes; el volumen de la caja, ${f(veces ** 3)} veces.` };
   }
   function tabla(u, p) {
@@ -87,7 +93,7 @@
     const X = [-1.9, 0.7, 3.8], Z = [4.1, 1.5, -1.1, -4.2], h = 0.32, c = [{ id: 'tablero', tipo: 'caja', en: [0.4, -0.15, 0], tam: [9.6, 0.3, 11.4], mat: 'madera' }], r = [];
     const casilla = (id, x, z, n, o) => {
       c.push({ id: `piso${id}`, tipo: 'caja', en: [x, 0.03, z], tam: [2, 0.06, 2], mat: 'casilla' }, Object.assign({ id: `col${id}`, tipo: 'pila', en: [x, 0.06, z], tam: [1.2, h, 1.2], n }, o));
-      r.push(Object.assign({ en: [x, 0.06 + h * n + 0.4, z], texto: `${n}` }, o.color ? { color: o.color } : {}));
+      r.push(Object.assign({ en: [x, 0.06 + h * n + 0.4, z], texto: `${n}`, tapable: true }, o.color ? { color: o.color } : {}));
     };
     const porTurno = [0, 1].map(j => filas.reduce((s, q) => s + q.v[j], 0));
     filas.forEach((q, i) => {
@@ -98,7 +104,8 @@
     });
     porTurno.forEach((n, j) => casilla(`T${j}`, X[j], Z[3], n, { color: 'c-i' }));
     c.push({ id: 'esquina', tipo: 'caja', en: [X[2], 0.03, Z[3]], tam: [2, 0.06, 2], color: 'c-i' });
-    r.push({ en: [X[2] + 1.4, 0.3, Z[3] - 0.5], texto: `Total: ${porTurno[0] + porTurno[1]}`, color: 'c-i' }, { en: [X[0], 0, 6.2], texto: 'Mañana' }, { en: [X[1], 0, 6.2], texto: 'Tarde' });
+    r.push({ en: [X[2], 0.5, Z[3]], texto: `${porTurno[0] + porTurno[1]}`, color: 'c-i' }, { en: [X[0], 0, 6.2], texto: 'Mañana' }, { en: [X[1], 0, 6.2], texto: 'Tarde' },
+      { en: [X[2], 0, 6.2], texto: 'Total', color: 'c-i' }, { en: [-4.9, 0, Z[3]], texto: 'Total', color: 'c-i' });
     return { c, r, filas, porTurno, total: porTurno[0] + porTurno[1], vista: { giro: -20, inclinacion: 42 }, centro: [0, 1.1, 0], escala: 0.37,
       alt: `Tabla levantada en columnas, de la fila más cercana a la más lejana: ${filas.map(q => `${q.n}, ${q.v[0]} en la mañana y ${q.v[1]} en la tarde`).join('; ')}. Totales: mañana ${porTurno[0]}, tarde ${porTurno[1]}, general ${porTurno[0] + porTurno[1]}.` };
   }
