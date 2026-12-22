@@ -46,4 +46,25 @@ test('empaque: si solo cambia el ancho, el frente queda igual', () => {
   const m = P.escena({ caso: 'empaque', l: 0, a: -30, h: 0, t: 1 }).medidas;
   assert.deepEqual([m[0], m[2]], [20, 30]); cerca(m[1], 4.2);
 });
+test('paso cuenta los cambios terminados; mientras uno ocurre, los números son los de antes', () => {
+  const e = t => P.escena({ caso: 'cubitos', l: 30, a: 10, h: -20, t });
+  // Tramos: 0,08–0,26; 0,36–0,54; 0,64–0,82. En t = 0,17 el largo va a medio camino: todavía 10 × 10 × 10 = 1000.
+  assert.deepEqual([e(0.17).paso, e(0.17).enCurso, e(0.17).volumen], [0, 0, 1000]);
+  assert.deepEqual([e(0.26).paso, e(0.26).enCurso, e(0.26).volumen], [1, -1, 1300]);   // 13 × 10 × 10
+  assert.deepEqual([e(0.45).paso, e(0.45).enCurso, e(0.45).volumen], [1, 1, 1300]);
+  assert.deepEqual([e(0.82).paso, e(0.82).listo, e(0.82).volumen], [3, true, 1144]);   // 13 × 11 × 8
+});
+test('el control Paso (0 a 3): en cada entero hay ese número de cambios terminados', () => {
+  assert.deepEqual([0, 0.5, 1, 1.5, 2, 2.5, 3].map(P.tDePaso), [0, 0.08, 0.26, 0.36, 0.54, 0.64, 0.82]);
+  assert.equal(P.tDePaso(0.75), 0.17);   // a mitad del cambio del largo: 0,08 + (0,26 − 0,08) ÷ 2
+  assert.deepEqual([0, 1, 2, 3].map(s => P.pasoDe(P.tDePaso(s))), [0, 1, 2, 3]);
+  assert.deepEqual([0, 1, 2, 3].map(s => P.enCursoDe(P.tDePaso(s))), [-1, -1, -1, -1]);
+});
+test('cuerpo chico: las tres medidas van en un solo rótulo y los otros dos se esconden', () => {
+  const r = (l, a, h) => P.escena({ caso: 'camion', l, a, h, t: 1 }).datos.rotulos;
+  // 5 × 2 × 2 m con −50 % en las tres: 2,5 × 1 × 1 m.
+  assert.deepEqual(r(-50, -50, -50).map(x => [x.texto, !!x.oculto]).slice(0, 3), [['2,5 × 1 × 1 m', false], ['Ancho: 1 m', true], ['Alto: 1 m', true]]);
+  assert.deepEqual(r(-30, 10, 50).map(x => !!x.oculto), [false, false, false, false]);   // 70 % no es chico
+  assert.equal(P.escena({ caso: 'cubitos', l: 0, a: -40, h: 0, t: 1 }).datos.rotulos[0].texto, '10 × 6 × 10');   // 60 % ya junta
+});
 test('formatos', () => { assert.equal(P.f(12150), '12 150'); assert.equal(P.f(4118.4), '4118,4'); assert.equal(P.cambioTxt(-20), '−20 %'); });

@@ -9,6 +9,10 @@
  *           'camion'   una caja de carga de 5 × 2 × 2 m: de costado no se ve el ancho; por detrás no se ve el largo
  *           'casas'    dos maquetas de 5 × 5 × 4 cm (100 cm³) con los mismos cambios: A empieza por el largo; B, por el alto
  *     l, a, h  cambio de largo, ancho y alto, en % (−50 a 50); t de 0 a 1: los cambios ocurren uno después de otro.
+ *   paso cuenta los cambios ya terminados (0 a 3) y enCurso dice cuál se está haciendo (−1 si ninguno): los números de la
+ *   lectura y de los rótulos son siempre los de un cambio completo, no los de una figura a medio crecer.
+ *   tDePaso(s): el control «Paso» de la mesa va de 0 a 3; en cada entero s hay s cambios terminados.
+ * Si alguna medida termina en el 60 % o menos, las tres van en un solo rótulo delante (juntas): sueltas taparían el cuerpo.
  *
  * El cuerpo se arma con piezas que no se pisan y suman el volumen (piezasDe): lo que queda del inicial y, por cada medida que
  * creció, una losa que abarca lo que dejaron los cambios anteriores. El contorno (tipo 'marco') es el tamaño inicial.
@@ -40,8 +44,12 @@
   const conCambios = (base, p, orden, n) => base.map((b, i) => (orden.indexOf(i) < n ? tras(base, p, i) : b));
   // Medidas en el instante t (para el dibujo): el cambio en curso avanza de a poco.
   const enInstante = (base, p, orden, t) => base.map((b, i) => { const [x, y] = TRAMOS[orden.indexOf(i)]; return b + (tras(base, p, i) - b) * suave((t - x) / (y - x)); });
-  // Cuántos cambios ya empezaron (0 a 3) y si terminaron los tres.
-  const pasoDe = t => TRAMOS.filter(([x]) => t >= x).length;
+  // Cuántos cambios ya terminaron (0 a 3) y cuál está en curso (−1 si ninguno).
+  const pasoDe = t => TRAMOS.filter(([, y]) => t >= y - 1e-9).length;
+  const enCursoDe = t => TRAMOS.findIndex(([x, y]) => t > x + 1e-9 && t < y - 1e-9);
+  // Del control «Paso» (0 a 3) al instante t: la primera mitad de cada paso espera y la segunda hace el cambio.
+  const NODOS = [0, ...TRAMOS.flat()];   // t en s = 0; 0,5; 1; 1,5; 2; 2,5; 3
+  const tDePaso = s => { const x = Math.max(0, Math.min(3, s)) * 2, k = Math.min(5, Math.floor(x)); return limpio(NODOS[k] + (NODOS[k + 1] - NODOS[k]) * (x - k)); };
 
   // Piezas que llenan el cuerpo sin pisarse. Cada una: { k: −1 (lo que queda del inicial) o la medida que creció, de, a }, en
   // unidades del caso, desde la esquina fija. Con «centrada» = i, la medida i crece por los dos lados y su losa va en dos partes.
@@ -133,7 +141,7 @@
 
   function escena(v) {
     const caso = CASOS.includes(v.caso) ? v.caso : 'cubitos', base = BASE[caso], [u, u3] = UNIDAD[caso], t = v.t === undefined ? 1 : v.t;
-    const p = [v.l || 0, v.a || 0, v.h || 0], paso = pasoDe(t), listo = t >= TRAMOS[2][1] - 1e-9;
+    const p = [v.l || 0, v.a || 0, v.h || 0], paso = pasoDe(t), listo = paso === 3, enCurso = enCursoDe(t);
     const inicial = volumen(base), medidas = conCambios(base, p, ORDEN, paso), final = conCambios(base, p, ORDEN, 3);
     const vol = volumen(medidas), volFinal = volumen(final);
     const e = ARMA[caso](base, enInstante(base, p, ORDEN, t), p, t), act = e.act, o = e.o, sy = e.baja ? -1 : 1;
@@ -143,13 +151,16 @@
       { en: [o[0] + act[0] / 2, o[1] + (e.baja ? sy * act[2] : 0) - e.sep * (e.baja ? 0.4 : 0.2), z0 + e.sep], texto: con(paso, 0), color: 'c-i' },
       { en: [o[0] + act[0] + e.sep, o[1] + (e.baja ? 0.5 : 0), z0 - act[1] / 2 - e.sep * 0.5], texto: con(paso, 1), color: 'c-i' },
       { en: [o[0] - e.sep * 0.6, o[1] + sy * act[2] / 2, z0 + e.sep * 0.4], texto: con(paso, 2), color: 'c-i' }];
+    // Cuerpo chico: los tres rótulos sueltos lo taparían. Van juntos en el del largo, delante; los otros dos se esconden.
+    const juntas = final.some((x, i) => x <= base[i] * 0.6 + 1e-9);
+    if (juntas && caso !== 'casas') { r[0].texto = `${medidas.map(q => f(q)).join(' × ')}${u ? ` ${u}` : ''}`; r[1].oculto = r[2].oculto = true; }
     let dos = null;
     if (caso === 'casas') {
       const mB = conCambios(base, p, REVES, paso), a = 100 * vol / inicial, b = 100 * volumen(mB) / inicial;
       dos = { a: limpio(a), b: limpio(b), medidasB: mB };
       // Dos casas: las tres medidas van juntas, delante de cada una, para no tapar las maquetas.
-      const juntas = (m, x) => ({ en: [x, -0.4, 2], texto: `${m.map(q => f(q)).join(' × ')} cm`, color: 'c-i' });
-      r.splice(0, 3, juntas(medidas, act[0] / 2), juntas(mB, e.X + e.act2[0] / 2));
+      const junta = (m, x) => ({ en: [x, -0.4, 2], texto: `${m.map(q => f(q)).join(' × ')} cm`, color: 'c-i' });
+      r.splice(0, 3, junta(medidas, act[0] / 2), junta(mB, e.X + e.act2[0] / 2));
       r.push({ en: [act[0] / 2, act[2] + 2, -act[1] / 2], texto: `A: ${f(vol)} ${u3}`, color: 'c-f' }, { en: [e.X + e.act2[0] / 2, e.act2[2] + 2, -e.act2[1] / 2], texto: `B: ${f(volumen(mB))} ${u3}`, color: 'c-f' });
     } else {
       r.push({ en: [o[0] + act[0] / 2, o[1] + (e.baja ? 0 : act[2]) + e.sep * 1.1, z0 - act[1] / 2], texto: `${f(vol)} ${u3}`, color: 'c-f' });
@@ -158,9 +169,9 @@
     const producto = m => m.map(x => f(x)).join(' × ');
     const alt = `${{ cubitos: 'Un bloque de cubitos en una charola', piscina: 'Una piscina en un terreno cortado por delante', empaque: 'Dos cajas de cereal en una repisa, la de antes y la nueva', camion: 'Un camión con su caja de carga', casas: 'Dos maquetas de casa con los mismos cambios en distinto orden' }[caso]}. `
       + `Antes medía ${producto(base)}${u ? ` ${u}` : ''}; ${paso ? 'ahora mide' : 'todavía mide'} ${producto(medidas)}${u ? ` ${u}` : ''}: ${f(vol)} ${u3}. El contorno muestra el tamaño inicial.`;
-    return { caso, p, paso, listo, base, medidas, final, inicial, volumen: vol, volFinal, porciento: limpio(100 * vol / inicial), porcientoFinal: limpio(100 * volFinal / inicial), dos,
-      unidad: u3, producto: producto(medidas), productoInicial: producto(base),
+    return { caso, p, paso, listo, enCurso, juntas, base, medidas, final, inicial, volumen: vol, volFinal, porciento: limpio(100 * vol / inicial), porcientoFinal: limpio(100 * volFinal / inicial), dos,
+      unidad: u3, unidadMedida: u, producto: producto(medidas), productoInicial: producto(base),
       datos: { caso, vista: e.vista, distancia: 8.8, centro: e.centro, escala: e.escala, alt, cuerpos: e.c, rotulos: r } };
   }
-  return { CASOS, BASE, NOMBRE, ORDEN, REVES, TRAMOS, escena, piezasDe, conCambios, enInstante, pasoDe, volumen, f, cambioTxt };
+  return { CASOS, BASE, NOMBRE, ORDEN, REVES, TRAMOS, escena, piezasDe, conCambios, enInstante, pasoDe, enCursoDe, tDePaso, volumen, f, cambioTxt };
 });
