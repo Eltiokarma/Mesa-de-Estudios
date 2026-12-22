@@ -6196,7 +6196,7 @@
        "variacion-cuadrantes": "Cómo varía cada línea",
        "areas-ct": "Áreas en la circunferencia"
       },
-      "terminos": 68
+      "terminos": 69
      }
     },
     {
@@ -6352,7 +6352,7 @@
        "angulo-mitad": "El signo de la mitad",
        "angulo-triple": "El triple y su cubo"
       },
-      "terminos": 50
+      "terminos": 51
      }
     },
     {
@@ -6446,7 +6446,9 @@
        "/nucleo/kit/piezas/trig-onda.js",
        "/nucleo/kit/piezas/trig-fn.js",
        "/plantillas/circunferencia-trig/motor.js",
-       "/nucleo/kit/piezas/trig-helice-3d.js"
+       "/nucleo/kit/piezas/trig-helice-3d.js",
+       "/nucleo/ondas3d.js",
+       "/nucleo/kit/piezas/trig-ondas-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -6457,7 +6459,7 @@
        "secante-copas": "Secante y cosecante: copas",
        "rango-tramo": "El rango en un tramo"
       },
-      "terminos": 64
+      "terminos": 65
      }
     },
     {
