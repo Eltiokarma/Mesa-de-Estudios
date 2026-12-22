@@ -461,3 +461,22 @@ test('auditoría B9: ninguna solución de «Ahora tú» escribe «+ 0» (12x + 0
     assert.ok(!/[+−] 0°?(?![,\d])/.test(t), `${i.id} ${s}: «${t}»`);
   }
 });
+
+// Mesa 3D (revisión de la Mesa 8): la inclinación y el ancho se conservan al cambiar de objeto, así que ningún reto puede
+// quedar logrado con solo elegir su objeto al venir del reto anterior, ni al abrir; y todos se pueden lograr.
+test('mesa cuadrilateros-3d: los retos no se cumplen solos y la cometa dice si es plana', () => {
+  const m = def.laboratorio.find(x => x.id === 'cuadrilateros-3d'), inv = m.invitaciones, de = ['toldo', 'toldo', 'cometa', 'carpa', 'caseta', 'huaca'];
+  const gs = i => (i === 1 ? [{ caso: 'toldo', g: 0, b: 5 }] : i === 2 ? [{ caso: 'cometa', g: 0, b: 5 }] : []);
+  const todos = []; for (let g = 0; g <= 45; g += 5) for (const b of [4, 5, 6]) todos.push([g, b]);
+  const fin = inv.map((r, i) => todos.filter(([g, b]) => r.logrado({ caso: de[i], g, b }, gs(i))));
+  inv.forEach((r, i) => {
+    assert.ok(fin[i].length, `reto ${i}: se puede lograr`);
+    assert.equal(r.logrado({ caso: 'toldo', g: 20, b: 5 }, []), false, `reto ${i}: no se cumple al abrir`);
+    const sig = (i + 1) % inv.length, hechos = [].concat(...inv.slice(0, i + 1).map((_, k) => gs(k)));
+    for (const [g, b] of fin[i]) assert.equal(inv[sig].logrado({ caso: de[sig], g, b }, hechos), false, `reto ${sig} logrado al llegar con ${g}°/${b} m`);
+    // Si no sale con cualquier ancho, la pista habla del ancho o de los lados.
+    if (new Set(fin[i].map(x => x[1])).size < 3) assert.match(r.pista, /ancho|lados/);
+  });
+  const txt = v => m.lectura(v).map(p => (typeof p === 'string' ? p : p.t)).join('');
+  for (const b of [4, 5, 6]) { assert.equal(txt({ caso: 'cometa', g: 0, b }), 'Suman 360°: es plana'); assert.match(txt({ caso: 'cometa', g: 20, b }), /^No es plana: /); }
+});

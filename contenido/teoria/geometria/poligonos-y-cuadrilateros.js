@@ -2885,7 +2885,7 @@
   const e3 = v => cuadrilateros3d().escena(v), a3 = (r, i) => r.esquinas[i].grados;
   const mesaEspacio = {
     id: 'cuadrilateros-3d', titulo: 'Cuatro esquinas en el espacio', pieza: 'geo-cuadrilatero-3d',
-    consigna: 'Elige un objeto, cámbialo y gíralo. Los ángulos rosados se miden en el plano de cada esquina.',
+    consigna: 'Inclina cada objeto y gíralo. Si deja de ser plano, sus ángulos ya no suman 360°.',
     controles: [
       { id: 'caso', etiqueta: 'Objeto', opciones: OBJETOS3, inicio: 'toldo' },
       { id: 'g', etiqueta: 'Inclinación', min: 0, max: 45, paso: 5, inicio: 20, unidad: '°', decimales: 0 },
@@ -2897,7 +2897,8 @@
       const M = cuadrilateros3d(), r = e3(v), n = i => M.red(a3(r, i)), g = i => ({ v: 'c-h', t: `${M.num(n(i))}°` }), S = M.red(r.suma);
       const cierra = t => (Math.abs(t - S) < 1e-6 ? ' = ' : ' ≈ ') + `${M.num(S)}°`;
       if (r.caso === 'toldo') return ['4 · ', g(0), cierra(4 * n(0)), r.esPlano ? ': es plano' : ': no es plano'];
-      if (r.caso === 'cometa') return ['Suman', cierra(n(0) + n(2) + 2 * n(1)).replace('= ', ''), ': ', g(0), ' + ', g(2), ' + 2 · ', g(1)];
+      // Sin doblar es plana y suma 360° justos; no se desglosa, porque los cuatro ángulos redondeados dan 360,1°.
+      if (r.caso === 'cometa') return r.esPlano ? ['Suman 360°: es plana'] : ['No es plana: ', g(0), ' + ', g(2), ' + 2 · ', g(1), cierra(n(0) + n(2) + 2 * n(1))];
       return [r.caso === 'carpa' ? 'En O: 2 · ' : 'Frente: 2 · ', g(0), ' + 2 · ', g(1), cierra(2 * n(0) + 2 * n(1))];
     },
     invitaciones: [
@@ -2907,18 +2908,20 @@
       { texto: 'Guarda el toldo plano y compáralo con uno que sume menos de 300°.', logrado: (v, gs) => v.caso === 'toldo' && e3(v).suma < 300 && gs.some(q => q.caso === 'toldo' && e3(q).esPlano),
         bien: 'Solo plano suma 360°. Las líneas entre los puntos medios de sus lados siguen planas.',
         pista: 'Con inclinación 0° está plano: guárdalo y después inclínalo mucho.' },
-      { texto: 'Dobla la cometa hasta que sus esquinas sumen menos de 330°.', logrado: v => v.caso === 'cometa' && e3(v).suma < 330,
+      // Pide un caso guardado para que no se cumpla sola al llegar del toldo con la inclinación alta.
+      { texto: 'Guarda la cometa sin doblar y compárala con una que sume menos de 330°.', logrado: (v, gs) => v.caso === 'cometa' && e3(v).suma < 330 && gs.some(q => q.caso === 'cometa' && +q.g === 0),
         bien: 'Solo se cerraron A y C. Las esquinas B y D no cambian.',
-        pista: 'Aumenta la inclinación y mira qué esquinas cambian.' },
-      { texto: 'Levanta la carpa hasta que en la punta O se junten menos de 300°.', logrado: v => v.caso === 'carpa' && e3(v).suma < 300,
-        bien: 'Con 360° el techo queda plano. Para formar una punta, tienen que juntarse menos.',
-        pista: 'Mira los cuatro ángulos en O mientras subes la inclinación.' },
-      { texto: 'Ladea la caseta hasta que la esquina A mida 60° y mira su costado.', logrado: v => v.caso === 'caseta' && Math.abs(a3(e3(v), 0) - 60) < 1e-6,
+        pista: 'Con inclinación 0° no está doblada: guárdala y después dóblala mucho.' },
+      // Se cumple con 5° o 10° en los tres anchos (de 356,5° a 359,4°); con 15° ya baja de 355°.
+      { texto: 'Baja la carpa hasta que en O se junten más de 355°, sin dejarla plana.', logrado: v => v.caso === 'carpa' && +v.g > 0 && e3(v).suma > 355,
+        bien: 'Casi una vuelta entera: el techo casi no tiene punta. Con 360° justos queda plano.',
+        pista: 'Mira los cuatro ángulos en O mientras bajas la inclinación.' },
+      { texto: 'Ladea la caseta hasta que la esquina A mida 50° y mira su costado.', logrado: v => v.caso === 'caseta' && Math.abs(a3(e3(v), 0) - 50) < 1e-6,
         bien: 'El frente ya es un paralelogramo; el costado, aunque inclinado, sigue siendo un rectángulo.',
         pista: 'Con los postes derechos, A mide 90°.' },
       { texto: 'Consigue una huaca cuyo borde de arriba mida 2 m.', logrado: v => v.caso === 'huaca' && Math.abs(e3(v).cima - 2) < 1e-6,
         bien: 'La pared es un trapecio. Aunque está inclinada, es plana, y sus ángulos suman 360°.',
-        pista: 'Cuanto más se inclina la pared, más corto es el borde de arriba.' },
+        pista: 'Al inclinar la pared, el borde de arriba se acorta. Prueba también con otro ancho.' },
     ],
   };
 
