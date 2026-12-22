@@ -76,7 +76,7 @@
           { pregunta: '¿Qué triángulo dibujas con el dato?', opciones: (da === 'tan' ? [
             { texto: `Catetos ${X} y ${Y}, con sus signos`, bien: true },
             { texto: `Catetos ${sg(-P[0])} y ${sg(-P[1])}, con sus signos`, porque: 'La división da lo mismo, pero ese punto cae en el cuadrante opuesto.' },
-            { texto: `Un cateto de ${b} y una hipotenusa de ${a}`, porque: 'La tangente divide un cateto entre el otro. La hipotenusa no entra.' }] : [
+            { texto: `Un cateto de ${Math.min(a, b)} y una hipotenusa de ${Math.max(a, b)}`, porque: 'La tangente divide un cateto entre el otro. La hipotenusa no entra.' }] : [
             { texto: `Cateto ${sg(buscaX ? P[1] : P[0])} sobre el eje ${buscaX ? 'y' : 'x'} e hipotenusa ${r}`.replace(' sobre el eje y', ' vertical').replace(' sobre el eje x', ' horizontal'), bien: true },
             { texto: `Cateto ${sg(buscaX ? P[1] : P[0])} ${buscaX ? 'horizontal' : 'vertical'} e hipotenusa ${r}`, porque: buscaX ? 'El seno usa y, que se mide en vertical.' : 'El coseno usa x, que se mide en horizontal.' },
             { texto: `Catetos ${sg(buscaX ? P[1] : P[0])} y ${r}, sin conocer la hipotenusa`, porque: `${r} está abajo en ${nom[da]}: es r, la hipotenusa.` }]),
@@ -194,19 +194,24 @@
     regla: ['sen (θ + 360° · n) = sen θ'],
     generar(rng) {
       const f = rng.elegir(['sen', 'cos', 'tan']), g = rng.elegir([30, 45, 60]), v = rng.entero(2, 6), neg = rng.moneda(), A = neg ? g - 360 * v : g + 360 * v;
-      const ang = neg ? `(−${miles(-A)}°)` : `${miles(A)}°`, w = neg ? v - 1 : v, media = neg ? v * 2 - 1 : v * 2 - 1, B = A - (neg ? -1 : 1) * 180 * media, val = () => FN[f](A * R);
-      const txt = x => (x < 0 ? `(−${miles(-x)}°)` : `${miles(x)}°`), nota = NOTA[f][g];
+      const ang = neg ? `(−${miles(-A)}°)` : `${miles(A)}°`, val = () => FN[f](A * R);
+      const nota = NOTA[f][g];
+      // La tangente se repite cada 180° y el coseno no cambia con el signo del ángulo: esos dos caminos sí llegan, y no van de distractor.
+      const medias = f === 'tan' ? { texto: neg ? 'Sumas cuartos de vuelta de 90° hasta que sea positivo' : 'Quitas todos los cuartos de vuelta de 90° que tiene', porque: 'Un cuarto de vuelta deja el lado final en otro cuadrante, y la razón cambia.' }
+        : { texto: neg ? 'Sumas medias vueltas de 180° hasta que sea positivo' : 'Quitas todas las medias vueltas de 180° que tiene', porque: 'Una media vuelta lleva el lado final al otro lado del origen. Solo la vuelta entera lo deja igual.' };
+      const tercera = !neg ? { texto: 'Lo divides entre 360 y usas el cociente', porque: 'El cociente cuenta las vueltas. El ángulo que queda es el resto.' }
+        : f === 'cos' ? { texto: 'Le borras el signo menos y cambias el signo del resultado', porque: 'Eso pasa con el seno. El coseno de un ángulo y el de su opuesto valen lo mismo.' }
+          : { texto: 'Le borras el signo menos y sigues', porque: 'El signo dice que el giro es horario: sin él, el lado final cae en otro lugar.' };
       const resto = neg ? g - 360 : null;
       return { pide: 'Halla el valor sin calculadora.', clave: `${f}${A}`, vale: val, valores: () => [[]],
         expresion: [`${f} `, { marca: 'a', partes: [ang] }],
         pasos: [
           { pregunta: '¿Qué cambias en el ángulo?', opciones: [
             { texto: neg ? 'Sumas vueltas de 360° hasta que sea positivo' : 'Quitas todas las vueltas de 360° que tiene', bien: true, marca: 'a' },
-            { texto: neg ? 'Sumas medias vueltas de 180° hasta que sea positivo' : 'Quitas todas las medias vueltas de 180° que tiene', marca: 'a', porque: 'Una media vuelta lleva el lado final al otro lado del origen. Solo la vuelta entera lo deja igual.' },
-            { texto: neg ? 'Le borras el signo menos y sigues' : 'Lo divides entre 360 y usas el cociente', marca: 'a', porque: neg ? 'El signo dice que el giro es horario: sin él, el lado final cae en otro lugar.' : 'El cociente cuenta las vueltas. El ángulo que queda es el resto.' }] },
+            { ...medias, marca: 'a' }, { ...tercera, marca: 'a' }] },
           { pregunta: neg ? '¿Cuántas vueltas sumas para quedar entre 0° y 360°?' : '¿Cuántas vueltas quitas para quedar entre 0° y 360°?', opciones: [
             { texto: `${v}, que son ${miles(360 * v)}°`, bien: true },
-            { texto: `${w === v ? v - 1 : w}, que son ${miles(360 * (v - 1))}°`, porque: neg ? `Quedaría ${resto}°: todavía es negativo.`.replace('-', '−') : `Quedaría ${g + 360}°: todavía hay una vuelta entera.` },
+            { texto: `${v - 1}, que son ${miles(360 * (v - 1))}°`, porque: neg ? `Quedaría ${resto}°: todavía es negativo.`.replace('-', '−') : `Quedaría ${g + 360}°: todavía hay una vuelta entera.` },
             { texto: `${v + 1}, que son ${miles(360 * (v + 1))}°`, porque: neg ? `Quedaría ${g + 360}°: te pasaste de una vuelta.` : `Quedaría −${360 - g}°: te pasaste, y el ángulo sale negativo.` }],
           queda: { ec: [`${f} (${neg ? `−${miles(-A)}° + ${miles(360 * v)}°` : `${miles(A)}° − ${miles(360 * v)}°`})`], vale: () => FN[f](g * R) } },
           { pregunta: '¿Qué queda?', opciones: [

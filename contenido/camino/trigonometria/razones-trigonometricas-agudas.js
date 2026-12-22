@@ -54,7 +54,7 @@
     senal: 'Conoces los lados de un triángulo rectángulo y piden una razón de la mitad de un ángulo.',
     regla: ['tan ', F('θ', '2'), ' = ', F('CO', 'CA + H')],
     generar(rng) {
-      const [a, b, c] = rng.elegir([...TERNOS, [6, 8, 10], [8, 6, 10], [9, 12, 15], [12, 9, 15]]), cot = rng.moneda(), f = cot ? 'cot' : 'tan';
+      const [a, b, c] = rng.elegir([...TERNOS.filter(t => t[1] < 1.8 * t[0]), [6, 8, 10], [8, 6, 10], [9, 12, 15], [12, 9, 15]]), cot = rng.moneda(), f = cot ? 'cot' : 'tan';
       const p = { A: [0, 0], C: [b, 0], B: [b, a], D: [-c, 0], M: [b, a * b / (b + c)] }; p.P = G.pie(p.C, p.A, p.B);
       const q = (n, d) => (cot ? F(String(d), String(n)) : F(String(n), String(d))), mcd = (x, y) => (y ? mcd(y, x % y) : x), k = mcd(a, b + c), [u, w] = cot ? [(b + c) / k, a / k] : [a / k, (b + c) / k];
       return { pide: `θ es el ángulo A del triángulo ABC. Halla ${f}(θ/2).`, clave: `${a}-${b}-${f}`,
@@ -62,7 +62,7 @@
         pasos: [
           { pregunta: '¿Qué trazas para que aparezca θ/2?', opciones: [
             { texto: 'Prolongar CA hasta D, con AD\u00a0=\u00a0AB', bien: true, dibuja: [{ seg: ['A', 'D'] }, { seg: ['D', 'B'] }] },
-            { texto: 'La bisectriz de A, hasta el lado BC', dibuja: [{ seg: ['A', 'M'] }], porque: 'Aparece θ/2, pero no sabes en qué partes queda cortado BC. Falta un lado para la razón.' },
+            { texto: 'La bisectriz de A, hasta el lado BC', dibuja: [{ seg: ['A', 'M'] }], porque: 'También sale, pero antes hay que hallar en qué partes queda cortado BC. Prolongando no hace falta.' },
             { texto: 'La altura desde C, hasta el lado AB', dibuja: [{ seg: ['C', 'P'] }, { recto: ['C', 'P', 'A'] }], porque: 'En los triángulos nuevos vuelve a salir θ entero. La mitad no aparece.' }],
           queda: { dibuja: [{ seg: ['A', 'D'], largo: String(c), punteado: true }, { seg: ['D', 'B'], punteado: true }] } },
           { pregunta: '¿Cuánto mide el ángulo D?', opciones: [
@@ -110,7 +110,8 @@
     regla: ['sen θ = cos(90° − θ)', '   ·   ', 'tan θ = cot(90° − θ)', '   ·   ', 'sec θ = csc(90° − θ)'],
     generar(rng) {
       const f = rng.elegir(['sen', 'cos', 'tan', 'cot', 'sec', 'csc']), c = CO[f], a = rng.elegir(LIBRES), b = 90 - a, primero = rng.moneda(), mas = rng.moneda();
-      const x = rng.entero(2, 9), y = rng.entero(2, 9), M = mas ? x : x + y, N = mas ? y : x, res = mas ? M + N : M - N;   // M f a ± N c b, siempre positivo
+      let x, y; do { x = rng.entero(2, 9); y = rng.entero(2, 9); } while (mas && x * y === x + y);   // 2 y 2: el producto vale lo mismo que la suma
+      const M = mas ? x : x + y, N = mas ? y : x, res = mas ? M + N : M - N;   // M f a ± N c b, siempre positivo
       const s = mas ? '+' : '−', w = mas ? 1 : -1, v = (M * g(f, a) + w * N * g(c, b)) / g(f, a);
       const arr = seg => (primero || !mas ? [`${M} ${ra(f, a)} ${s} ${N} `, seg] : [`${N} `, seg, ` ${s} ${M} ${ra(f, a)}`]), con = z => (M * g(f, a) + w * N * z) / g(f, a);
       return { pide: 'Calcula el valor exacto, sin calculadora.', clave: `${f}${a}${M}${N}${s}${primero}`, vale: () => v,
