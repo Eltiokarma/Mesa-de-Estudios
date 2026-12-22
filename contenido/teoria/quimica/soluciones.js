@@ -32,12 +32,15 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
+  // El motor de la mesa 3D «El banco del laboratorio» (Mesa 6) se pide al usarlo: en la app llega por `requiere`
+  // (window.Soluciones3D, después de window.MotorSolucion).
+  const S3 = () => (nodo ? require('../../../nucleo/soluciones3d.js') : root.Soluciones3D);
   const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/soluciones/motor.js'),
-    require('../../../plantillas/soluciones-practica/motor.js'))
-    : fabrica(root.Kit, root.MotorSolucion, root.MotorSolucionesPractica);
+    require('../../../plantillas/soluciones-practica/motor.js'), S3)
+    : fabrica(root.Kit, root.MotorSolucion, root.MotorSolucionesPractica, S3);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, MS, MP) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, MS, MP, S3) {
   'use strict';
   const idx = (s, k) => ((s % k) + k) % k;
   const SEP = '   ·   ';
@@ -1319,6 +1322,10 @@
     { termino: 'miliequivalente', simbolo: 'mEq', formas: ['miliequivalente', 'miliequivalentes', 'mEq'], simple: 'La milésima parte de un equivalente, para volúmenes chicos.',
       def: 'La milésima parte de un equivalente. En un ion, sus milimoles por su carga.',
       ejemplos: ['10 mmol de Ca²⁺ son 20 mEq.', '60 mmol de Cl⁻ son 60 mEq.', 'Un suero rotulado en mEq/L de sodio.'], ver: ['normalidad'] },
+    // De la mesa 3D «El banco del laboratorio» (ninguna idea los estrena).
+    { termino: 'enrasar', formas: ['enrasar', 'enrasa', 'enrasada', 'enrasado', 'enrasas'], simple: 'Llenar con agua justo hasta la raya del cuello.',
+      def: 'Completar con solvente un matraz aforado hasta que el líquido toque la marca del cuello: ahí el volumen es exacto.',
+      ejemplos: ['Las últimas gotas con la piseta, mirando la raya a la altura de los ojos.', 'Un matraz de 250 mL enrasado tiene 250 mL de solución.', 'Si te pasas de la raya, hay que empezar de nuevo.'], ver: ['matraz aforado'] },
     { termino: 'punto de equivalencia', local: true, simple: 'El momento en que el ácido y la base se gastaron justo.',
       def: 'Punto de una titulación en que los equivalentes de base agregados igualan a los del ácido.',
       ejemplos: ['20 mL de NaOH 0,1 mol/L en 20 mL de HCl 0,1 mol/L.', 'El final de la titulación del vinagre.', 'Cuando ya no queda H⁺ ni sobra OH⁻.'], ver: ['normalidad'] },
@@ -1356,7 +1363,115 @@
     puntos: [{ x: v.T, y: v.m, rotulo: `${f(v.m, 0)} g`, guias: true }, { x: v.T, y: solDe(v.s, v.T), abierto: true }],
     alt: `Curvas de solubilidad del KNO₃ y del NaCl; el punto marca ${f(v.m, 0)} g a ${f(v.T, 0)} °C y la curva de la sal elegida da ${fs1(solDe(v.s, v.T))} g.`,
   });
+  // Mesa «El banco del laboratorio» (Mesa 6, 17 dic 2026; pieza quim-soluciones-3d): seis casos en un banco de
+  // laboratorio de colegio, con lo que pasa adentro aumentado (cada bolita es una pareja de iones o una molécula). Todo
+  // sale de nucleo/soluciones3d.js (escena), que usa el motor de plantillas/soluciones: moles, volúmenes, molaridad, %m/v,
+  // lo que no cabe a cada temperatura y la cuenta de bolitas. t corre en cámara rápida.
+  const CASOS_BANCO = [{ valor: 'matraz', texto: 'Preparar en el matraz' }, { valor: 'diluir', texto: 'Diluir con agua' },
+    { valor: 'mezclar', texto: 'Mezclar dos soluciones' }, { valor: 'sal-azucar', texto: 'Sal frente a azúcar' },
+    { valor: 'saturar', texto: 'Lo que ya no cabe' }, { valor: 'suero', texto: 'Sal en un litro' }];
+  const cacheBanco = new Map();
+  const banco = v => {
+    const k = `${v.caso}|${v.m}|${v.t}`;
+    let r = cacheBanco.get(k);
+    if (!r) { if (cacheBanco.size > 800) cacheBanco.clear(); r = S3().escena({ caso: v.caso, m: v.m, t: v.t }); cacheBanco.set(k, r); }
+    return r;
+  };
+  const Mol = x => `${f(x, 2)} M`, gr = x => `${f(x, 1)} g`;
+  function rotulosBanco(v, e) {
+    const x = e.valores;
+    if (v.caso === 'matraz') return [{ donde: 'balanza', texto: e.fase === 'pesar' || e.balanza.g > 0 ? gr(e.balanza.g) : '' },
+      { donde: 'dentro0', texto: e.particulas.length ? `n = ${f(x.n, 3)} mol` : '', color: 'c-f' },
+      { donde: 'nivel0', texto: x.V > 0 ? `V = ${f(x.V, 0)} mL` : '', color: 'c-i' },
+      { donde: 'arriba0', texto: e.fase === 'lista' ? `C = ${Mol(x.C)}` : '', color: 'c-o' }];
+    if (v.caso === 'diluir') return [{ donde: 'arriba0', texto: `C₁ = ${Mol(x.C1)}`, color: 'c-o' },
+      { donde: 'monton1', texto: `n = ${f(x.n, 3)} mol`, color: 'c-f' }, { donde: 'nivel1', texto: `V = ${f(x.V, 0)} mL`, color: 'c-i' },
+      { donde: 'arriba1', texto: `C = ${f(x.C, 3)} M`, color: 'c-o' }];
+    if (v.caso === 'mezclar') return [{ donde: 'arriba0', texto: `A: ${Mol(x.C1)}`, color: 'c-o' }, { donde: 'arriba1', texto: `B: ${Mol(x.CB)}`, color: 'c-o' },
+      { donde: 'nivel2', texto: x.V > 0 ? `V = ${f(x.V, 0)} mL` : '', color: 'c-i' },
+      { donde: 'arriba2', texto: e.fase === 'vierte' ? '' : `C = ${f(x.C, 3)} M`, color: 'c-o' }];
+    if (v.caso === 'sal-azucar') return [{ donde: 'arriba0', texto: `${f(x.nIones * x.disuelto, 2)} mol de iones`, color: 'c-f' },
+      { donde: 'arriba1', texto: `${f(x.nAzucar * x.disuelto, 3)} mol de azúcar`, color: 'c-f' }];
+    if (v.caso === 'saturar') return [{ donde: 'termo', texto: `T = ${f(x.T, 0)} °C`, color: 'c-h' },
+      { donde: 'monton0', texto: x.solido > 0 ? `sin disolver: ${gr(x.solido)}` : 'todo disuelto' },
+      { donde: 'arriba0', texto: `caben ${gr(x.cabe)}` }];
+    return [{ donde: 'arriba0', texto: `%m/v = ${f(x.pctMV, 1)} %`, color: 'c-o' },
+      { donde: 'dentro0', texto: `n = ${f(x.n * x.disuelto, 2)} mol`, color: 'c-f' }];
+  }
+  function altBanco(v, e) {
+    const x = e.valores, u = `Cada bolita es una pareja de iones o una molécula y vale ${f(e.unidad, 4)} mol (esquema, muy aumentado).`;
+    if (v.caso === 'matraz') return `Preparar en el matraz: ${v.m} g de sulfato de cobre (159,5 g/mol) son ${f(x.n, 4)} mol; con agua hasta la marca de 250 mL, ${f(x.C, 3)} M. Ahora hay ${f(x.V, 0)} mL. ${u}`;
+    if (v.caso === 'diluir') return `Diluir con agua: 100 mL de sulfato de cobre ${f(x.C1, 3)} M tienen ${f(x.n, 4)} mol; con agua hasta ${f(x.V, 0)} mL queda ${f(x.C, 4)} M, más claro. Los moles no cambian. ${u}`;
+    if (v.caso === 'mezclar') return `Mezclar: 100 mL de ${f(x.C1, 3)} M y 200 mL de 0,1 M del mismo soluto suman ${f(x.nA + x.nB, 4)} mol en 300 mL: ${f(x.C, 4)} M. Ya hay ${f(x.V, 0)} mL en el vaso. ${u}`;
+    if (v.caso === 'sal-azucar') return `Sal frente a azúcar: ${v.m} g de cada uno en 200 mL de agua. La sal da ${f(x.nIones, 3)} mol de iones, cada uno rodeado de agua; el azúcar, ${f(x.nAzucar, 4)} mol de moléculas enteras. ${u}`;
+    if (v.caso === 'saturar') return `Lo que ya no cabe: ${v.m} g de nitrato de potasio en 50 g de agua a ${f(x.T, 0)} °C. Caben ${f(x.cabe, 1)} g; ${x.solido > 0 ? `quedan ${f(x.solido, 1)} g al fondo` : 'todo está disuelto'}. ${u}`;
+    return `Sal en un litro: ${v.m} g de sal en 1000 mL de agua dan ${f(x.pctMV, 2)} % en masa-volumen y ${f(x.n, 4)} mol. El suero fisiológico lleva 0,9 %. ${u}`;
+  }
+  const maxBanco = new Map();
+  const bancoLab = v => {
+    const e = banco(v), k = `${v.caso}|${v.m}`;
+    if (!maxBanco.has(k)) maxBanco.set(k, Math.max(banco(Object.assign({}, v, { t: 0 })).particulas.length, banco(Object.assign({}, v, { t: 10 })).particulas.length));
+    return { datos: { caso: v.caso, m: v.m, t: v.t, escena: e, maxParticulas: maxBanco.get(k), rotulos: rotulosBanco(v, e), alt: altBanco(v, e) } };
+  };
+  const lecturaBanco = v => {
+    const e = banco(v), x = e.valores;
+    if (v.caso === 'matraz') {
+      if (e.fase === 'pesar') return [`Pesando: ${gr(x.gBal)} de ${v.m} g`];
+      return [n_, ` = ${f(x.n, 3)} mol`, SEP, V_, ` = ${f(x.V, 0)} mL`].concat(e.fase === 'lista' ? [SEP, M_, ` = ${Mol(x.C)}`] : []);
+    }
+    if (v.caso === 'diluir' || v.caso === 'mezclar') return [n_, ` = ${f(x.n, 3)} mol`, SEP, V_, ` = ${f(x.V, 0)} mL`, SEP, M_, ` = ${f(v.caso === 'diluir' ? x.C : x.Cahora, 3)} M`];
+    if (v.caso === 'sal-azucar') return ['Sal: ', Nf(`${f(x.nIones * x.disuelto, 2)} mol`), ' de iones', SEP, 'azúcar: ', Nf(`${f(x.nAzucar * x.disuelto, 3)} mol`)];
+    if (v.caso === 'saturar') return [T_, ` = ${f(x.T, 0)} °C`, SEP, `caben ${gr(x.cabe)}`, SEP, x.solido > 0 ? `sobran ${gr(x.solido)}` : 'todo disuelto'];
+    return [Co('%m/v'), ` = ${f(x.pctMV, 1)} %`, SEP, n_, ` = ${f(x.n * x.disuelto, 2)} mol`];
+  };
+  const igual = (a, b) => a.caso === b.caso && a.m === b.m && a.t === b.t;
+  const mesaBanco = {
+    id: 'banco-laboratorio', titulo: 'El banco del laboratorio', pieza: 'quim-soluciones-3d',
+    consigna: 'Elige un caso; el tiempo corre rápido. Cada bolita es una pareja de iones o una molécula. Cambia la masa y mira el color.',
+    controles: [
+      { id: 'caso', etiqueta: 'Caso', opciones: CASOS_BANCO, inicio: 'matraz' },
+      { id: 'm', etiqueta: 'Soluto, m', min: 1, max: 40, paso: 1, inicio: 20, unidad: 'g', decimales: 0 },
+      { id: 't', etiqueta: 't', min: 0, max: 10, paso: 0.1, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 1, modo: 'repite' } },
+    ],
+    dibujo: bancoLab,
+    lectura: lecturaBanco,
+    // Retos comprobados con el motor que arma la escena (docs/teoria.md §4d).
+    invitaciones: [
+      { texto: 'Prepara en el matraz sulfato de cobre 0,50 M y espera a que quede enrasado.',
+        logrado: v => v.caso === 'matraz' && banco(v).fase === 'lista' && Math.abs(banco(v).valores.C - 0.5) < 0.01,
+        bien: '20 g son 0,125 mol; en 0,250 L de solución dan 0,50 M.',
+        pista: 'Masa = 0,50 · 0,250 · 159,5. Espera a que el agua llegue a la raya.',
+        testigo: [{ caso: 'matraz', m: 20, t: 9 }] },
+      { texto: 'Guarda dos matraces enrasados con distinta masa: ¿cuál quedó más azul?',
+        logrado: (v, gs) => v.caso === 'matraz' && banco(v).fase === 'lista' && gs.some(g => igual(g, v))
+          && gs.some(g => g.caso === 'matraz' && g.m !== v.m && banco(g).fase === 'lista'),
+        bien: 'Más gramos en los mismos 250 mL: más moles por litro y un azul más hondo.',
+        pista: 'Guarda uno con 10 g ya enrasado; cambia la masa y guarda otro.',
+        testigo: [{ caso: 'matraz', m: 10, t: 9 }, { caso: 'matraz', m: 30, t: 9 }] },
+      { texto: 'Al diluir, pausa cuando el vaso tenga el doble del volumen inicial.',
+        logrado: v => v.caso === 'diluir' && Math.abs(banco(v).valores.V - 200) < 6,
+        bien: 'Las mismas bolitas en el doble de agua: la mitad de molaridad.',
+        pista: 'Empieza con 100 mL: pausa cerca de 200 mL.',
+        testigo: [{ caso: 'diluir', m: 20, t: 2.3 }] },
+      { texto: 'Disuelve del todo 30 g de sal y 30 g de azúcar: ¿cuál suelta más bolitas?',
+        logrado: v => v.caso === 'sal-azucar' && v.m === 30 && banco(v).fase === 'lista',
+        bien: 'La sal, unas doce veces más: cada NaCl pesa menos y se parte en dos iones.',
+        testigo: [{ caso: 'sal-azucar', m: 30, t: 8 }] },
+      { texto: 'Calienta el KNO₃ y pausa justo cuando se disuelve el último cristal.',
+        logrado: v => v.caso === 'saturar' && v.t > 0 && banco(v).valores.solido === 0
+          && banco(Object.assign({}, v, { t: Math.round((v.t - 0.1) * 10) / 10 })).valores.solido > 0,
+        bien: 'A esa temperatura la solución queda saturada justo: la curva de solubilidad pasa por ese punto.',
+        pista: 'Con 30 g, mira el montón entre 30 °C y 40 °C.',
+        testigo: [{ caso: 'saturar', m: 30, t: 5.6 }] },
+      { texto: 'Prepara un litro de agua con sal como el suero fisiológico: 0,9 %.',
+        logrado: v => v.caso === 'suero' && Math.abs(banco(v).valores.pctMV - 0.9) < 1e-9,
+        bien: '9 g en 1000 mL. El agua de mar trae unos 35 g por litro.',
+        testigo: [{ caso: 'suero', m: 9, t: 8 }] },
+    ],
+  };
+
   const LAB = [
+    mesaBanco,
     {
       id: 'mezcla-dos', titulo: 'Mezcla dos soluciones', pieza: 'quim-particulas',
       consigna: 'Recién vertidas, A y B se mezclan solas en el tercer vaso. Elige sus molaridades y volúmenes, y mira cuándo la mezcla queda pareja.',
@@ -1431,12 +1546,13 @@
     calidad: 2,
     estado: 'completa',
     requiere: ['/plantillas/soluciones/motor.js', '/plantillas/soluciones-practica/motor.js', '/nucleo/elementos.js',
-      '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/quim-soluciones.js', '/nucleo/kit/piezas/ejes.js'],
+      '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/quim-soluciones.js', '/nucleo/kit/piezas/ejes.js',
+      '/nucleo/soluciones3d.js', '/nucleo/kit/piezas/quim-soluciones-3d.js'],
     letras: LETRAS_U,
     historia: HISTORIA,
     glosario: GLOSARIO,
     laboratorio: LAB,
-    laboratorioIdeas: { 'mezcla-dos': ['diluir-y-retirar'], 'dos-sales': ['curva-solubilidad'] },
+    laboratorioIdeas: { 'banco-laboratorio': ['concentracion', 'diluir-y-retirar', 'curva-solubilidad', 'porcentajes'], 'mezcla-dos': ['diluir-y-retirar'], 'dos-sales': ['curva-solubilidad'] },
     ideas: [dispersos, solubilidad, porcentajes, concentracion, dilucion, esteq],
     _probar: PROBAR,
   };

@@ -6,7 +6,8 @@
  * (require('./motor.js')), donde lo prueban casos.json y papel.json.
  *
  * Masas atómicas de academia: H = 1, C = 12, N = 14, O = 16, Na = 23, Mg = 24,
- * S = 32, Cl = 35,5, K = 39, Ca = 40.
+ * S = 32, Cl = 35,5, K = 39, Ca = 40, Cu = 63,5 (el Cu, para el sulfato de cobre de la mesa 3D «El banco del
+ * laboratorio», 17 dic 2026).
  *
  * Unidades: masas en gramos, cantidades en mol y VOLÚMENES SIEMPRE EN mL (como vienen
  * en los problemas de admisión). La molaridad sale en mol/L: el motor pasa los mL a litros.
@@ -63,7 +64,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const MASAS = Object.freeze({ H: 1, C: 12, N: 14, O: 16, Na: 23, Mg: 24, S: 32, Cl: 35.5, K: 39, Ca: 40 });
+  const MASAS = Object.freeze({ H: 1, C: 12, N: 14, O: 16, Na: 23, Mg: 24, S: 32, Cl: 35.5, K: 39, Ca: 40, Cu: 63.5 });
   const EPS = 1e-9;
 
   // ---------- Fórmulas y masas molares ----------

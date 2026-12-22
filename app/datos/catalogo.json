@@ -2115,7 +2115,9 @@
        "/nucleo/elementos.js",
        "/nucleo/kit/piezas/quim-particulas.js",
        "/nucleo/kit/piezas/quim-soluciones.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/ejes.js",
+       "/nucleo/soluciones3d.js",
+       "/nucleo/kit/piezas/quim-soluciones-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -2126,7 +2128,7 @@
        "diluir-y-retirar": "Diluir, retirar y mezclar",
        "estequiometria-solucion": "Reaccionar en solución"
       },
-      "terminos": 60
+      "terminos": 61
      }
     },
     {
