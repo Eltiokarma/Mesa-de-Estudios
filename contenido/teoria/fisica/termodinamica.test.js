@@ -265,7 +265,7 @@ test('todas las figuras de fis-termo caben con 4 de margen y ningún rótulo pis
     i.ejemplos.forEach((e, k) => agrega(e.figura, `${i.id} ejemplo ${k + 1}`));
     for (let s = 0; s < 60; s++) { agrega(i.resuelve.generar(s).dibujo, `${i.id} resuelve ${s}`); agrega(i.ahoraTu.generar(s).dibujo, `${i.id} ahora tú ${s}`); }
   }
-  for (const m of def.laboratorio) {
+  for (const m of def.laboratorio.filter(m => m.pieza === 'fis-termo')) {   // la mesa 3D tiene su propia prueba
     const v = Object.fromEntries(m.controles.map(c => [c.id, c.inicio])); agrega(m.dibujo(v), m.id);
     for (const c of m.controles) for (const x of (c.opciones ? c.opciones.map(o => o.valor) : [c.min, c.max])) agrega(m.dibujo({ ...v, [c.id]: x }), `${m.id} ${c.id}=${x}`);
   }
@@ -351,4 +351,60 @@ test('las barras de Q y W dicen si la energía entra o sale, según su signo', (
     assert.match(P.dibujar(fig.datos), />(entra|sale)</);
   }
   assert.ok(vistas > 10);
+});
+
+// ---------- Mesa 3D «La misma energía, cuatro destinos» (Mesa 7, 22 dic 2026; sin el baño de agua desde la auditoría) ----------
+test('mesa 3D: la lectura reparte la energía como la cuenta a mano, y cada reto se logra con el caso que dice', () => {
+  const mesa = def.laboratorio[0];
+  assert.equal(mesa.id, 'energia-3d');
+  for (const E of [20, 30, 40, 50, 60]) for (const [gas, cv] of [['diatomico', 2.5], ['monoatomico', 1.5]]) for (const t of [0.25, 0.5, 1]) {
+    // [entra, primera parte, segunda parte], con W = Q/(cv + 1) a presión fija y η = 1 − 300/600.
+    const q = E * t, esp = { libre: [q, q * cv / (cv + 1), q / (cv + 1)], trabado: [q, q, 0], inflador: [0, q], motor: [q, q / 2, q / 2] };
+    for (const caso of Object.keys(esp)) {
+      const ns = numeros(mesa.lectura({ caso, gas, E, t }));
+      esp[caso].forEach((x, i) => assert.ok(Math.abs(ns[i] - x) <= 0.0501, `${caso} ${gas} ${E} ${t}: ${ns} ≠ ${esp[caso]}`));
+    }
+  }
+  const r = mesa.invitaciones, v = (caso, gas, E, t = 1) => ({ caso, gas, E, t }), air = 'diatomico', he = 'monoatomico';
+  assert.ok(r[0].logrado(v('trabado', air, 50)) && r[0].logrado(v('trabado', he, 20, 0.3)) && !r[0].logrado(v('libre', air, 50)) && !r[0].logrado(v('inflador', air, 50)));
+  assert.ok(r[1].logrado(v('trabado', air, 50), [v('libre', air, 50), v('trabado', air, 50)]) && !r[1].logrado(v('trabado', air, 50), [v('libre', he, 50), v('trabado', air, 50)]));
+  assert.ok(r[2].logrado(v('libre', he, 50)) && !r[2].logrado(v('libre', air, 50)));
+  assert.ok(r[3].logrado(v('trabado', air, 50)) && r[3].logrado(v('trabado', he, 30)) && !r[3].logrado(v('trabado', he, 50)));
+  assert.ok(r[4].logrado(v('inflador', air, 60, 0.9)) && !r[4].logrado(v('inflador', air, 60, 0.3)));
+  assert.ok(r[5].logrado(v('motor', he, 50), [v('motor', air, 50), v('motor', he, 50)]) && !r[5].logrado(v('motor', he, 50), [v('motor', he, 50)]));
+});
+
+// Regla 3 (auditoría del laboratorio, 22 dic): la Predice de «Cuatro procesos del gas» pregunta el calor de una expansión a
+// temperatura fija (Q = W, con ΔU = 0). La mesa 3D no ofrece el baño de agua ni escribe esa regla en ningún texto.
+test('mesa 3D: no muestra el isotérmico que pregunta la Predice de la idea 4, y lo que se lee cuadra con el reloj a medio paso', () => {
+  const mesa = def.laboratorio[0], D3 = require('../../../nucleo/termo3d.js');
+  assert.match(plano(def.ideas.find(i => i.id === 'cuatro-procesos').predice.pregunta), /temperatura fija.*¿Cuánto calor recibe\?/);
+  const casos = mesa.controles.find(c => c.id === 'caso').opciones.map(o => o.valor);
+  assert.deepEqual(casos, ['libre', 'trabado', 'inflador', 'motor']);
+  assert.equal(mesa.controles.find(c => c.id === 'caso').inicio, 'libre');
+  assert.match(mesa.titulo, /cuatro destinos/);
+  const textos = [mesa.titulo, mesa.consigna].concat(mesa.invitaciones.flatMap(i => [i.texto, i.bien, i.pista || ''])).map(plano).join(' | ');
+  assert.ok(!/Q = W|ΔU = 0|baño|isot[eé]rmic|temperatura no cambia|todo el calor que entra termin[ae] como trabajo/i.test(textos), textos);
+  for (const caso of casos) for (const gas of ['diatomico', 'monoatomico']) for (const t of [0.3, 1]) {
+    const l = plano(mesa.lectura({ caso, gas, E: 50, t })), d = JSON.stringify(mesa.dibujo({ caso, gas, E: 50, t }).datos.columnas);
+    assert.ok(!/ΔU = 0 J|= 0 J \+/.test(l) || caso === 'trabado', `${caso}: ${l}`);
+    if (caso !== 'trabado' && caso !== 'motor' && caso !== 'inflador') assert.ok(!/"ΔU = 0 J"/.test(d), `${caso}: ${d}`);
+  }
+  // Un estado viejo guardado con el baño de agua no reparte la energía en la lectura.
+  assert.ok(!/ΔU|W/.test(plano(mesa.lectura({ caso: 'bano', gas: 'diatomico', E: 50, t: 0.6 }))));
+  // El reloj corre con decimales de sobra (t = 0,1388…): lo que se lee sale de t = 0,14 y cuadra con un decimal.
+  // Pistón libre, aire, 50 J: Q = 7 J, ΔU = 5/7 · 7 = 5 J, W = 2 J. Motor: Qcal = 7 J, W = Qfrío = 3,5 J.
+  assert.equal(plano(mesa.lectura({ caso: 'libre', gas: 'diatomico', E: 50, t: 0.1388 })), 'Q = ΔU + W: 7 J = 5 J + 2 J');
+  assert.equal(plano(mesa.lectura({ caso: 'motor', gas: 'diatomico', E: 50, t: 0.1388 })).replace(/_/g, '').replace(/\u00a0/g, ' '), 'Qcal = 7 J: W = 3,5 J y Qfrío = 3,5 J');
+  // Motor a 0,73 de la vuelta: Qcal = 36,5 J y las mitades, 18,25 J (con un decimal daban 18,3 + 18,3 ≠ 36,5).
+  assert.equal(plano(mesa.lectura({ caso: 'motor', gas: 'diatomico', E: 50, t: 0.7312 })).replace(/_/g, '').replace(/\u00a0/g, ' '), 'Qcal = 36,5 J: W = 18,25 J y Qfrío = 18,25 J');
+  const m = D3.escena({ caso: 'motor', gas: 'diatomico', E: 50, t: 0.7312 }).datos.columnas;
+  assert.deepEqual([m.entra.rotulo].concat(m.sale.map(x => x.rotulo)), ['Qcal = 36,5 J', 'Qfrío = 18,25 J', 'W = 18,25 J']);
+  // En cada centésimo y con cada energía, los números que se leen suman lo que entra.
+  const nums = x => (plano(x).replace(/_/g, '').replace(/\u00a0/g, ' ').match(/−?\d+(?:,\d+)?(?= J)/g) || []).map(q => Number(q.replace('−', '-').replace(',', '.')));
+  for (const E of [20, 30, 40, 50, 60]) for (const gas of ['diatomico', 'monoatomico']) for (let k = 0; k <= 100; k++) {
+    const a = nums(mesa.lectura({ caso: 'libre', gas, E, t: k / 100 + 0.004 })), b = nums(mesa.lectura({ caso: 'motor', gas, E, t: k / 100 + 0.004 }));
+    assert.ok(Math.abs(a[0] - a[1] - a[2]) < 1e-9, `libre ${gas} ${E} ${k}: ${a}`);
+    assert.ok(Math.abs(b[0] - b[1] - b[2]) < 1e-9, `motor ${E} ${k}: ${b}`);
+  }
 });

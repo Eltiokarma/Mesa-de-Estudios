@@ -320,3 +320,32 @@ test('mesa 3D: la lectura dice a = ΣF ÷ m con los números del motor, y cada r
   const g = [{ caso: 'rampa', m: 2, mu: 0.3, t: 0 }, { caso: 'rampa', m: 7, mu: 0.3, t: 0 }];
   assert.ok(mesa.invitaciones[1].logrado(g[1], g));
 });
+
+// ---------- Mesa «Ascensor hasta la caída libre»: el reloj t mueve algo (22 dic 2026) ----------
+// El ascensor parte del reposo: v = a · t. A mano: 2 · 1,5 = 3 m/s hacia arriba; −10 · 2 = 20 m/s hacia abajo; 6 · 0,05 = 0,3 m/s;
+// con a = 0 sigue quieto. La balanza marca 60 · (10 + a) con cualquier t: 720 N, 0 N, 960 N y 600 N.
+test('mesa del ascensor: el reloj cambia la velocidad (v = a · t) y no lo que marca la balanza', () => {
+  const mesa = def.laboratorio[2], flechaV = fg => flechasDe(fg).find(x => /^v = /.test(x.texto || ''));
+  assert.equal(mesa.id, 'ascensor-libre');
+  for (const [a, t, v, N] of [[2, 1.5, '3', 720], [-10, 2, '20', 0], [6, 0.05, '0,3', 960], [-4, 0.5, '2', 360]]) {
+    const fg = mesa.dibujo({ a, t }), fl = flechaV(fg);
+    assert.ok(fl, `a = ${a}, t = ${t}: falta la flecha de la velocidad`);
+    assert.equal(fl.texto, `v = ${v} m/s`);
+    assert.equal(fl.ang, a > 0 ? 90 : 270);                        // sube si a > 0; baja si a < 0
+    assert.ok(P.alt(fg.datos).includes(`${a > 0 ? 'sube' : 'baja'} a ${v} m/s`) && P.alt(fg.datos).includes(`marca ${N} N`), P.alt(fg.datos));
+    assert.deepEqual(nums(plano(mesa.lectura({ a, t }))).slice(-1), [N]);
+    assert.equal(plano(mesa.lectura({ a, t })), plano(mesa.lectura({ a, t: 0 })));
+  }
+  // Más tiempo, flecha más larga (hasta el tope de 44); en t = 0 y con a = 0 no hay flecha: está quieto.
+  assert.ok(flechaV(mesa.dibujo({ a: 2, t: 2 })).largo > flechaV(mesa.dibujo({ a: 2, t: 0.5 })).largo);
+  assert.ok(flechaV(mesa.dibujo({ a: -10, t: 2 })).largo <= 44);
+  for (const v of [{ a: 2, t: 0 }, { a: 0, t: 1.5 }]) { assert.equal(flechaV(mesa.dibujo(v)), undefined); assert.match(P.alt(mesa.dibujo(v).datos), /está quieto/); }
+  // La pantalla ya no apaga el reloj.
+  assert.equal(Teoria.actuan(mesa, Teoria.inicio(mesa)).t, true);
+  // Toda la grilla de la mesa (9 aceleraciones × 41 instantes) cabe y ningún rótulo pisa a otro.
+  for (const v of Teoria.grilla(mesa.controles)) {
+    const fg = mesa.dibujo(v), g = P.geometria(fg.datos, fg.estado || {});
+    for (const r of g.rotulos) assert.ok(r.x0 >= 4 - 1e-9 && r.x1 <= 316 + 1e-9 && r.y0 >= 4 - 1e-9 && r.y1 <= g.H - 4 + 1e-9, `${JSON.stringify(v)}: «${r.texto}» se sale`);
+    for (let i = 0; i < g.rotulos.length; i++) for (let j = i + 1; j < g.rotulos.length; j++) assert.ok(!pisa(g.rotulos[i], g.rotulos[j]), `${JSON.stringify(v)}: «${g.rotulos[i].texto}» pisa «${g.rotulos[j].texto}»`);
+  }
+});

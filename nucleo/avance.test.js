@@ -1948,3 +1948,35 @@ test('Etapa 17, Lógica proposicional rehecha: predicciones viejas sin huella bo
   assert.ok(!(otro.marcadas || {})[U], 'no terminó las cinco: le quedan por hacer');
   assert.equal(A.migrar(est), false, 'una sola vez');
 });
+
+// 22 dic 2026 (auditoría del laboratorio): la mesa `ladrillos-cubo` de MCD y MCM salió; sus casos guardados se mudan a
+// la escena «Ladrillos» de `caja-que-se-llena`, una sola vez, sin tocar lo de otras mesas ni marcar retos que no se hicieron.
+test('migrar: los casos guardados en la mesa retirada de MCD y MCM pasan a la escena Ladrillos de la mesa nueva', () => {
+  const U = 'aritmetica.mcd-y-mcm';
+  const est = { teoria: { [U]: { lab: { mesa: 'ladrillos-cubo', logradas: { 'ladrillos-cubo': [0, 1, 2], 'caja-que-se-llena': [0] }, ayudas: { 'ladrillos-cubo': { 3: 2 } } } } },
+    coleccion: [{ id: 'x', unidad: U, mesa: 'ladrillos-cubo', valores: { a: 2, b: 3, c: 4, L: 12 }, nombre: 'Mi cubo' },
+      { id: 'y', unidad: U, mesa: 'caja-que-se-llena', valores: { a: 12, b: 8, c: 6, m: 2 } },
+      { id: 'z', unidad: 'aritmetica.potenciacion-y-radicacion', mesa: 'ladrillos-cubo', valores: { a: 1 } }] };
+  A.migrar(est);
+  assert.deepEqual(est.coleccion[0], { id: 'x', unidad: U, mesa: 'caja-que-se-llena', valores: { caso: 'ladrillos', a: 2, b: 3, c: 4, m: 12, t: 0 }, nombre: 'Mi cubo' });
+  assert.deepEqual(est.coleccion[1].valores, { a: 12, b: 8, c: 6, m: 2 }, 'lo de la mesa nueva no se toca');
+  assert.equal(est.coleccion[2].mesa, 'ladrillos-cubo', 'otra unidad no se toca');
+  const lab = est.teoria[U].lab;
+  assert.equal(lab.mesa, 'caja-que-se-llena');
+  assert.deepEqual(lab.logradas, { 'ladrillos-cubo': [0, 1, 2], 'caja-que-se-llena': [0] }, 'ningún reto aparece logrado en la mesa nueva sin haberse hecho');
+  assert.equal(est.mesaLadrillosMCD, 1);
+  est.coleccion[0].valores.m = 24;
+  A.migrar(est);
+  assert.equal(est.coleccion[0].valores.m, 24, 'una sola vez');
+  const limpio = {}; A.migrar(limpio); assert.equal(limpio.mesaLadrillosMCD, undefined, 'sin nada que mudar no deja marca');
+});
+
+test('migrar: los casos guardados en «El techo de Z» pasan a «Z que gira y se desliza», dentro de sus rangos', () => {
+  const U = 'algebra.programacion-lineal';
+  const est = { teoria: { [U]: { lab: { mesa: 'techo-z', logradas: { 'techo-z': [0, 2] } } } },
+    coleccion: [{ id: 'a', unidad: U, mesa: 'techo-z', valores: { p: 3, q: 2, k: 18 } }, { id: 'b', unidad: U, mesa: 'techo-z', valores: { p: -2, q: 4, k: -8 } }] };
+  A.migrar(est);
+  assert.deepEqual(est.coleccion.map(c => [c.mesa, c.valores]), [['nivel-libre', { p: 3, q: 2, k: 18 }], ['nivel-libre', { p: 0, q: 4, k: 0 }]]);
+  assert.equal(est.teoria[U].lab.mesa, 'nivel-libre');
+  assert.equal(est.teoria[U].lab.logradas['nivel-libre'], undefined, 'ningún reto aparece logrado en la mesa destino');
+});

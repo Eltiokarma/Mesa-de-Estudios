@@ -41,6 +41,8 @@
   const alt = d => d.alt || 'Un triángulo rectángulo dentro de un objeto en 3D: se gira con el dedo.';
   const FONDO_CASA = 3.2, FONDO_RAMPA = 1.4, SIN_CAJA = Math.sin(rad(40)), COS_CAJA = Math.cos(rad(40));
   const deCaja = d => [d.base * COS_CAJA, d.alto, d.base * SIN_CAJA];
+  // Dónde va el rótulo del ángulo de arriba, desde la punta B: [a lo largo de u, hacia arriba], en unidades de la escena.
+  const ANG_ARRIBA = [0.34, 0.3];
 
   // ---------- Escenario: cajas [centro, tamaño, material], compartidas por el plano y el 3D ----------
   function escenario(d) {
@@ -98,6 +100,22 @@
     return [];
   };
   const peldanos = d => Math.max(4, Math.min(12, Math.round(d.h / 0.32)));
+
+  // Rótulos que se pisarían: baja el de abajo hasta que quepa (como en trig-pendiente-3d). cajas: [{ x, y, w, h }] en
+  // píxeles → las y nuevas.
+  function separar(cajas) {
+    const y = cajas.map(c => c.y), puestos = [];
+    cajas.map((c, i) => i).sort((a, b) => cajas[a].y - cajas[b].y || a - b).forEach(i => {
+      const c = cajas[i];
+      for (let v = 0; v <= puestos.length; v++) {
+        const j = puestos.find(q => Math.abs(cajas[q].x - c.x) < (cajas[q].w + c.w) / 2 + 3 && Math.abs(y[q] - y[i]) < (cajas[q].h + c.h) / 2 + 2);
+        if (j === undefined) break;
+        y[i] = y[j] + (cajas[j].h + c.h) / 2 + 3;
+      }
+      puestos.push(i);
+    });
+    return y;
+  }
 
   // ---------- Respaldo plano ----------
   const n = x => Math.round(x * 10) / 10;
@@ -235,14 +253,36 @@
       sobre(pon(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 20, 0.026, 8), color('c-h')), 12);
 
       // ---------- Rótulos: hacia afuera del triángulo ----------
+      // Los lados se ven a través de los objetos, y sus rótulos también: al girar quedaban detrás del objeto y el kit los
+      // atenuaba hasta casi no leerse (auditoría del 22 dic). La opacidad puesta aquí gana a la clase «tapado».
+      const claro = el => { if (el && el.style) el.style.opacity = '1'; return el; };
+      const rotulos = [], rotular = (pos, texto, o) => rotulos.push({ pos: pos.clone(), el: claro(h.etiqueta(pos, texto, o)) });
       const ezT = u.clone().cross(arriba);
       for (const l of d.lados) {
         // La base, delante del triángulo y no debajo: bajo el piso, el rótulo quedaría atenuado. En el techo no hay piso.
         // Por lo mismo, en la escalera el lado de la pared se rotula delante del muro; en la rampa, H deja libre a la patineta.
         const m = V(l.de).lerp(V(l.a), l.id === 'hip' && d.caso === 'rampa' ? 0.2 : 0.5), nr = l.id === 'base' ? (d.caso === 'techo' ? arriba.clone().multiplyScalar(-0.7) : ezT.clone().multiplyScalar(1.25).addScaledVector(arriba, 0.1)) : l.id === 'alto' ? (d.caso === 'escalera' ? ezT.clone().multiplyScalar(1.9).addScaledVector(u, -0.1) : u.clone()) : u.clone().multiplyScalar(-Math.sin(rad(d.g))).addScaledVector(arriba, Math.cos(rad(d.g)));
-        h.etiqueta(m.addScaledVector(nr, l.id === 'alto' ? 0.5 : l.id === 'hip' ? 0.62 : 0.5), l.rotulo, l.color ? { color: l.color } : {});
+        rotular(m.addScaledVector(nr, l.id === 'alto' ? 0.5 : l.id === 'hip' ? 0.62 : 0.5), l.rotulo, l.color ? { color: l.color } : {});
       }
-      h.etiqueta(d.arriba ? v0.clone().addScaledVector(u, -0.3).addScaledVector(arriba, 0.34) : v0.clone().addScaledVector(u, -0.42).addScaledVector(arriba, 0.16), d.angulo.rotulo, { color: 'c-h' });
+      // El ángulo de arriba se rotula hacia afuera de la punta (arriba y del lado del cateto vertical): del lado de la
+      // hipotenusa pisaba a «H = …» en la caja, que se mira de canto (auditoría del 22 dic).
+      rotular(v0.clone().addScaledVector(u, d.arriba ? ANG_ARRIBA[0] : -0.42).addScaledVector(arriba, d.arriba ? ANG_ARRIBA[1] : 0.16), d.angulo.rotulo, { color: 'c-h' });
+      // Antes de cada cuadro, también al girar con el dedo: los rótulos que se pisarían se separan (en la caja, que se mira
+      // de canto, y en el celular, donde el rótulo es grande frente a la figura).
+      const piso = grupo.children[0];
+      piso.frustumCulled = false;
+      piso.onBeforeRender = (r, _, camara) => {
+        const W = r.domElement.clientWidth, H = r.domElement.clientHeight; if (!W || !H) return;
+        const nd = [], cs = rotulos.map((q, i) => {
+          if (!q.w) { q.w = q.el.offsetWidth; q.h = q.el.offsetHeight; }
+          const v = nd[i] = grupo.localToWorld(q.pos.clone()).project(camara);
+          return { x: Math.max(q.w / 2 + 2, Math.min(W - q.w / 2 - 2, (v.x + 1) / 2 * W)), y: Math.max(q.h / 2 + 2, Math.min(H - q.h / 2 - 2, (1 - v.y) / 2 * H)), w: q.w, h: q.h };
+        });
+        separar(cs).forEach((y, i) => {
+          const q = rotulos[i]; if (Math.abs(y - cs[i].y) < 0.5) { h.moverEtiqueta(q.el, q.pos); return; }
+          nd[i].y = 1 - 2 * y / H; h.moverEtiqueta(q.el, grupo.worldToLocal(nd[i].unproject(camara)));
+        });
+      };
 
       // ---------- El viajero y su plomada ----------
       const via = new T.Group(), parte = (geo, c, p, esc) => { const m = pon(geo, c, p ? new T.Vector3(...p) : null, null, via); if (esc) m.scale.set(...esc); return m; };
@@ -288,5 +328,5 @@
     },
   };
   const montar = (el, op) => Kit.vivo3d.montar(el, SPEC, op);
-  return { id: 'trig-razones-3d', dibujar, alt, montar, plano, girar, forma, mallas, escenario, OBJ, VAR };
+  return { id: 'trig-razones-3d', dibujar, alt, montar, plano, girar, forma, mallas, escenario, OBJ, VAR, ANG_ARRIBA, separar };
 });

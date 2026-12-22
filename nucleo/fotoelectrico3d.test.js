@@ -18,14 +18,25 @@ test('tres metales: arrancan sodio desde 6, zinc desde 10,5 y platino desde 14 (
   casi(F.escena({ caso: 'tres', f: 15, b: 1, t: 0 }).datos.columnas[2].k, 0.615625);      // 6,215625 − 5,6
 });
 
-test('el reflector rojo (1,8646875 eV) no arranca nada a ningún brillo; la lamparita sí desde 6', () => {
+// Reflector verde, 6 × 10¹⁴ Hz: hf = 6 · 0,414375 = 2,48625 eV; con sodio, Kmáx = 2,48625 − 2,3 = 0,18625 eV (λ = 3e8 ÷ 6e14 = 500 nm).
+test('el reflector verde (2,48625 eV) arranca electrones del sodio a todo brillo, con Kmáx = 0,18625 eV; la lamparita, desde 6', () => {
   for (const b of [1, 2, 3, 4]) for (const f of [5.5, 6, 9]) for (const t of TS) {
-    const r = F.escena({ caso: 'rojo', f, b, t });
-    casi(r.Erojo, 1.8646875); assert.equal(r.deRojo, 0);
+    const r = F.escena({ caso: 'reflector', f, b, t });
+    casi(r.Ereflector, 2.48625); casi(r.kReflector, 0.18625);
     assert.equal(r.salen.length > 0, f >= 6);
-    assert.ok(r.datos.electrones.slice(0, 6 * b).every(e => !e.ver));
+    casi(r.k, f >= 6 ? f * 0.414375 - 2.3 : 0);
+    if (f < 6) assert.ok(r.datos.electrones.slice(6 * b).every(e => !e.ver));     // bajo el umbral, la lamparita no saca ninguno
   }
-  assert.ok(vistos({ caso: 'rojo', f: 9, b: 4 }) > 0);
+  casi(F.luz(F.F_REFLECTOR).lambda, 500);
+  // Con la lamparita bajo el umbral, todos los electrones que se ven son del reflector: más brillo, más electrones; Kmáx, la misma.
+  assert.ok(vistos({ caso: 'reflector', f: 5, b: 1 }) > 0);
+  assert.ok(vistos({ caso: 'reflector', f: 5, b: 4 }) > 3 * vistos({ caso: 'reflector', f: 5, b: 1 }));
+  // A la misma frecuencia que el reflector (6), la lamparita da la misma Kmáx; el rótulo redondea 0,18625 a 0,19.
+  const r6 = F.escena({ caso: 'reflector', f: 6, b: 4, t: 0 });
+  casi(r6.k, r6.kReflector);
+  assert.ok(r6.datos.etiquetas.some(e => e.texto === 'verde: hf = 2,49 eV'));
+  assert.equal(r6.datos.etiquetas.filter(e => e.texto === 'Kmáx 0,19').length, 2);
+  assert.match(F.escena({ caso: 'reflector', f: 8, b: 2, t: 0 }).datos.alt, /2,49 eV.*3,32 eV.*0,19 eV.*1,02 eV/);
 });
 
 test('electroscopio: bajo el umbral no se mueve; sobre él, pierde un electrón por fotón y con brillo 4 se cierra', () => {

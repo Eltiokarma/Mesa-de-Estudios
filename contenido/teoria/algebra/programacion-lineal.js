@@ -290,55 +290,64 @@
   };
   const poliMovil = v => region([...BASE, [1, 1, v.m], [1, 0, v.n], [0, -1, -v.t]], caja(...Q1));
 
-  // ---------- El techo de Z (laboratorio 3D, 15 nov: exploración libre, sin predicciones) ----------
-  // La región de la mesa 1 en el piso y Z = px + qy como altura: un techo plano. Vértices, alturas y óptimo los
-  // calcula plantillas/programacion-lineal/motor.js (optimizar) a través de la pieza alg-techo-3d (regla 1).
-  const TECHO = () => Kit.piezas['alg-techo-3d'];
-  const R_TECHO = [[1, 1, '<=', 6], [1, 0, '<=', 4], [-1, 2, '<=', 6]];   // las de la mesa 1: x + y ≤ 6 · x ≤ 4 · −x + 2y ≤ 6
-  const ESCALA_Z = 2.6 / 24;                                              // fija: los techos de la mesa se comparan a la vista
-  const datosTecho = v => ({ restricciones: R_TECHO, objetivo: [v.p, v.q], k: v.k, escalaZ: ESCALA_Z });
-  const optTecho = v => TECHO().optimo(datosTecho(v));
-  let Z_TOPE = null;
-  const zTope = mesa => {        // el techo más alto de toda la grilla, medido con el motor
-    if (Z_TOPE !== null) return Z_TOPE;
-    const [cp, cq] = mesa.controles, pasos = c => Array.from({ length: Math.round((c.max - c.min) / c.paso) + 1 }, (_, k) => c.min + k * c.paso);
-    return (Z_TOPE = Math.max(...pasos(cp).flatMap(p => pasos(cq).map(q => optTecho({ p, q, k: 0 }).valor))));
-  };
-  const mesaTecho = {
-    id: 'techo-z', titulo: 'El techo de Z', pieza: 'alg-techo-3d',
-    consigna: 'Gira la escena con el dedo. Sobre cada punto, Z = px + qy es una altura. Inclina el techo y sube el plano k.',
+  // La mesa «El techo de Z» (id techo-z, pieza alg-techo-3d; 15 nov) se retiró del laboratorio el 22 dic 2026 (auditoría,
+  // decisión aprobada): dibujaba lo mismo que «Cinco negocios bajo un techo» sin contexto, y dejaba ver la clave de la
+  // Predice de la idea 4 (su último reto decía que la inclinación de Z decide la esquina). La pieza sigue en
+  // nucleo/kit/piezas/alg-techo-3d.js, sin uso; inclinar Z queda en la mesa 2D «Z que gira y se desliza». El id techo-z
+  // no se vuelve a usar: hay casos y retos guardados con ese id en los navegadores de los alumnos.
+
+  // ---------- Cinco negocios bajo un techo (Mesa 7, 22 dic 2026; docs/3d.md): exploración libre ----------
+  // Cada negocio decide cuánto hacer (o comprar) de dos cosas. La región, el techo de Z, la recta de nivel y el óptimo
+  // salen de nucleo/planes3d.js con el motor de plantillas/programacion-lineal (pieza alg-planes-3d): la figura, la
+  // lectura y los retos usan el mismo número. El plano k sube solo, a 60 soles por segundo. Cada restricción va escrita
+  // junto a su borde de la región («harina: 2x + 3y ≤ 24») y los rótulos de x e y dicen qué cuentan (22 dic, auditoría).
+  const planes3d = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/planes3d.js') : self.Planes3D);
+  const plan3 = v => planes3d().escena(v);
+  const mesaPlanes = {
+    id: 'cinco-negocios', titulo: 'Cinco negocios bajo un techo', pieza: 'alg-planes-3d',
+    consigna: 'Gira la escena y arma un plan. El techo mide lo que ganas; en el gallinero, lo que gastas. El plano k sube solo.',
     controles: [
-      { id: 'p', etiqueta: 'p', color: 'c-o', min: -2, max: 4, paso: 1, inicio: 3, decimales: 0 },
-      { id: 'q', etiqueta: 'q', color: 'c-i', min: 0, max: 4, paso: 1, inicio: 2, decimales: 0 },
-      { id: 'k', etiqueta: 'k', color: 'c-f', min: -8, max: 24, paso: 1, inicio: 10, decimales: 0 },
+      { id: 'caso', etiqueta: 'Negocio', inicio: 'pan', opciones: [{ valor: 'pan', texto: 'Panadería' }, { valor: 'carpinteria', texto: 'Carpintería' },
+        { valor: 'chacra', texto: 'Chacra' }, { valor: 'gallinas', texto: 'Gallinero' }, { valor: 'feria', texto: 'Feria' }] },
+      { id: 'x', etiqueta: 'x', color: 'c-o', min: 0, max: 10, paso: 1, inicio: 3, decimales: 0 },
+      { id: 'y', etiqueta: 'y', color: 'c-i', min: 0, max: 10, paso: 1, inicio: 2, decimales: 0 },
+      { id: 'k', etiqueta: 'k', color: 'c-f', min: 0, max: 480, paso: 10, inicio: 0, unidad: 'soles', decimales: 0, auto: { velocidad: 60, modo: 'repite' } },
     ],
-    dibujo: v => ({ datos: datosTecho(v), estado: {} }),
+    dibujo: v => ({ datos: plan3(v).datos, estado: {} }),
     lectura: v => {
-      if (!v.p && !v.q) return [{ v: 'c-f', t: 'Z' }, ' = 0 en toda la región'];
-      const o = optTecho(v);
-      return [{ v: 'c-f', t: `Z máx = ${f(o.valor)}` }, ` ${o.tipo === 'unico' ? `en ${o.optimoTexto}` : 'en un lado entero'} · k ${v.k > o.valor ? 'pasa por encima' : 'corta el techo'}`];
+      const r = plan3(v);
+      if (!r.factible) return [`Este plan no se puede: ${r.falta}.`];
+      const [p, q] = planes3d().CASOS[v.caso].objetivo;
+      return [`Con Z = ${p}`, { v: 'c-o', t: 'x' }, ` + ${q}`, { v: 'c-i', t: 'y' }, r.sentido === 'max' ? ', este plan deja ' : ', este plan cuesta ', { v: 'c-f', t: `S/ ${f(r.z)}` },
+        r.esMejor ? (r.sentido === 'max' ? ': ninguno deja más.' : ': ninguno cuesta menos.') : '.'];
     },
     invitaciones: [
-      { texto: 'Sube el plano k hasta que toque el techo en un solo punto.',
-        logrado: v => optTecho(v).tipo === 'unico' && v.k === optTecho(v).valor,
-        bien: 'Lo último que toca es la esquina más alta: ese vértice es el óptimo.',
-        pista: 'Creo que basta mirar el poste más alto. Lleva k hasta su punta.' },
-      { texto: 'Inclina el techo para que todo un borde quede arriba.',
-        logrado: v => (v.p || v.q) && optTecho(v).tipo !== 'unico',
-        bien: 'Techo paralelo a un borde: cada punto de ese lado es óptimo.',
-        pista: 'Prueba p = q: el techo sube igual que x + y.' },
-      { texto: 'Haz que la esquina más alta sea (0; 3).',
-        logrado: v => optTecho(v).tipo === 'unico' && optTecho(v).optimoTexto === '(0; 3)',
-        bien: 'Con p negativo, ir hacia la derecha baja el techo.',
-        pista: '¿Y si moverse en x restara? Prueba un p negativo.' },
-      { texto: 'Logra el techo más alto que permite esta mesa.',
-        logrado: (v, g, mesa) => optTecho(v).valor === zTope(mesa || mesaTecho),
-        bien: 'Con p y q al tope, Z llega a 24 en una esquina de arriba.',
-        pista: 'Sube p y q todo lo que puedas.' },
-      { texto: 'Guarda dos techos con el máximo en esquinas distintas.',
-        logrado: (v, guardados) => guardados.some(x => guardados.some(y => optTecho(x).tipo === 'unico' && optTecho(y).tipo === 'unico'
-          && optTecho(x).optimoTexto !== optTecho(y).optimoTexto)),
-        bien: 'La región no cambió; la inclinación de Z decidió la esquina.' },
+      { texto: 'En la panadería, lleva tu plan a la punta más alta del techo.',
+        logrado: v => v.caso === 'pan' && plan3(v).esMejor,
+        bien: 'La punta es un vértice: ahí se acaban a la vez el horno y la harina.',
+        pista: 'Gira hasta ver qué esquina del techo queda más arriba.' },
+      { texto: 'En la carpintería, encuentra el plan que deja más.',
+        logrado: v => v.caso === 'carpinteria' && plan3(v).esMejor,
+        bien: 'El mejor plan no lleva sillas: el óptimo también puede estar sobre un eje.',
+        pista: 'Compara las esquinas del techo. No siempre conviene hacer de las dos cosas.' },
+      { texto: 'En la chacra, pausa el plano k justo cuando toca el techo en un solo punto.',
+        logrado: v => v.caso === 'chacra' && v.k === plan3(v).mejor,
+        bien: 'La recta de nivel se encogió hasta quedar en un vértice: ese es el máximo.',
+        pista: 'Pausa y ajusta k con − y + hasta que la recta desaparezca en la esquina más alta.' },
+      { texto: 'En el gallinero, encuentra el plan más barato que alimenta bien a las gallinas.',
+        logrado: v => v.caso === 'gallinas' && plan3(v).esMejor,
+        bien: 'Al minimizar se busca la esquina más baja: la primera que toca el plano al subir.',
+        pista: 'Aquí el techo es un costo. Busca su esquina más baja.' },
+      { texto: 'En la feria, guarda dos planes distintos que dejen lo máximo.',
+        logrado: (v, gs) => v.caso === 'feria' && plan3(v).esMejor && gs.some(g => g.caso === 'feria' && plan3(g).esMejor && g.x !== v.x),
+        testigo: [{ caso: 'feria', x: 7, y: 3, k: 300 }, { caso: 'feria', x: 5, y: 5, k: 300 }],
+        bien: 'Todo un lado del techo está a la misma altura: cada plan de ese lado empata.',
+        pista: 'Mira el techo de costado: tiene un borde horizontal arriba.' },
+      { texto: 'En la chacra, guarda dos planes distintos que dejen lo mismo, sin ser los mejores.',
+        logrado: (v, gs) => { const r = plan3(v); return v.caso === 'chacra' && r.factible && !r.esMejor && gs.some(g => { const s = plan3(g); return g.caso === 'chacra' && s.factible && s.z === r.z && g.x !== v.x; }); },
+        testigo: [{ caso: 'chacra', x: 4, y: 3, k: 200 }, { caso: 'chacra', x: 2, y: 4, k: 200 }],
+        bien: 'Los dos planes están en la misma recta de nivel: ahí Z vale lo mismo.',
+        pista: 'Dos parcelas más de papa dejan lo mismo que una parcela más de quinua.' },
     ],
   };
 
@@ -1980,11 +1989,12 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/alg-region.js', '/nucleo/kit/piezas/ejes.js', '/plantillas/programacion-lineal/motor.js', '/nucleo/kit/piezas/alg-techo-3d.js'],
+    requiere: ['/nucleo/kit/piezas/alg-region.js', '/nucleo/kit/piezas/ejes.js', '/plantillas/programacion-lineal/motor.js',
+      '/nucleo/planes3d.js', '/nucleo/kit/piezas/alg-planes-3d.js'],
     colores: COLORES,
     letras: LETRAS,
     historia: HISTORIA,
-    laboratorio: [mesaTecho, nivelLibre, regionMovil, Object.assign({ id: 'semiplano-libre', titulo: 'Un semiplano', pieza: 'ejes', invitaciones: [
+    laboratorio: [mesaPlanes, nivelLibre, regionMovil, Object.assign({ id: 'semiplano-libre', titulo: 'Un semiplano', pieza: 'ejes', invitaciones: [
       { texto: 'Haz que el origen no cumpla la desigualdad.',
         logrado: v => (v.a || v.b) !== 0 && !CMP[v.s](0, v.c),
         bien: 'El punto de prueba (0; 0) cayó del otro lado del borde.' },
@@ -2001,7 +2011,7 @@
     glosario: GLOSARIO,
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea).
     laboratorioIdeas: {
-      'techo-z': ['recta-de-nivel'],
+      'cinco-negocios': ['recta-de-nivel'],
       'nivel-libre': ['recta-de-nivel'],
       'region-movil': ['region-factible'],
       'semiplano-libre': ['semiplano'],

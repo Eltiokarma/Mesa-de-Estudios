@@ -50,3 +50,29 @@ test('el plano avisa cuando llega al óptimo', () => {
   assert.equal(P.escena({ caso: 'chacra', x: 1, y: 1, k: 350 }).datos.llego, false);
   assert.equal(P.escena({ caso: 'chacra', x: 1, y: 1, k: 360 }).datos.llego, true);
 });
+// Auditoría del laboratorio (22 dic 2026): las restricciones van escritas junto a su borde, y x e y dicen qué cuentan.
+test('cada restricción se escribe y se ubica en el punto medio de su lado de la región (a mano)', () => {
+  const lim = caso => Object.fromEntries(P.escena({ caso, x: 0, y: 0, k: 0 }).datos.limites.map(l => [l.texto, l.en.join(',')]));
+  // Panadería: el lado del horno va de (10; 0) a (6; 4), y el de la harina, de (6; 4) a (0; 8).
+  assert.deepEqual(lim('pan'), { 'horno: x + y ≤ 10': '8,2', 'harina: 2x + 3y ≤ 24': '3,6' });
+  // Carpintería: madera, de (7; 0) a (4; 6); horas, de (4; 6) a (0; 8).
+  assert.deepEqual(lim('carpinteria'), { 'madera: 2x + y ≤ 14': '5.5,3', 'horas: x + 2y ≤ 16': '2,7' });
+  // Chacra: parcelas, de (7; 3) a (2; 8); agua, de (8; 0) a (7; 3); semilla, de (0; 8) a (2; 8).
+  assert.deepEqual(lim('chacra'), { 'parcelas: x + y ≤ 10': '4.5,5.5', 'agua: 3x + y ≤ 24': '7.5,1.5', 'semilla: y ≤ 8': '1,8' });
+  // Gallinero: proteína, de (2; 4) a (10; 0); energía, de (2; 4) a (0; 10); los dos límites del almacén, en su esquina (10; 10).
+  assert.deepEqual(lim('gallinas'), { 'proteína: x + 2y ≥ 10': '6,2', 'energía: 3x + y ≥ 10': '1,7', 'almacén: x ≤ 10, y ≤ 10': '10,10' });
+  // Feria: lana, de (7; 3) a (4; 6); pedidos de chullos, de (7; 0) a (7; 3); de chalinas, de (0; 6) a (4; 6).
+  assert.deepEqual(lim('feria'), { 'lana: x + y ≤ 10': '5.5,4.5', 'pedidos: x ≤ 7': '7,1.5', 'pedidos: y ≤ 6': '2,6' });
+});
+test('el rótulo de una restricción sale hacia el lado que no la cumple', () => {
+  for (const caso of Object.keys(P.CASOS)) for (const l of P.escena({ caso, x: 0, y: 0, k: 0 }).datos.limites) {
+    const fuera = [l.en[0] + l.fuera[0] * 0.5, l.en[1] + l.fuera[1] * 0.5];
+    const rompe = P.CASOS[caso].limites.some(r => (r[2] === '<=' ? r[0] * fuera[0] + r[1] * fuera[1] > r[3] : r[0] * fuera[0] + r[1] * fuera[1] < r[3]));
+    assert.ok(rompe, `${caso}: ${l.texto}`);
+  }
+});
+test('el plan dice qué cuenta cada letra, en singular o plural', () => {
+  assert.match(P.escena({ caso: 'pan', x: 3, y: 1, k: 0 }).datos.alt, /El plan 3 bandejas de pan francés y 1 bandeja de pan dulce deja S\/ 170\./);   // 120 + 50
+  assert.match(P.escena({ caso: 'gallinas', x: 1, y: 5, k: 0 }).datos.alt, /El plan 1 saco de maíz y 5 sacos de soya no se puede: falta energía\./);       // 3 + 5 = 8 < 10
+  assert.equal(P.escena({ caso: 'chacra', x: 2, y: 8, k: 0 }).datos.x.nombre, 'parcelas de papa');
+});

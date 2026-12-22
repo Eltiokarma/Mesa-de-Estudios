@@ -18,7 +18,7 @@
   const OBJ = {
     cafe: { a: '#d9bf94', b: '#6a4934', pared: '#e4d5c0', mesa: '#a58a70' },
     jugo: { a: '#c3e2ee', b: '#f3c53d', pared: '#d9e6d8', mesa: '#c9b69a' },
-    pintura: { a: '#f6f5f0', b: '#2f6fc4', pared: '#e6e2da', mesa: '#a8a49c' },
+    pintura: { a: '#a6bfde', b: '#2f6fc4', pared: '#e6e2da', mesa: '#a8a49c' },   // celeste (al 20 % de azul) y azul (al 50 %): ninguna es blanca
     oro: { a: '#cfa98c', b: '#f5cd45', pared: '#c9c4cf', mesa: '#75655c' },
   };
   const REGLA = '#eadfc8', MARCA = '#4a4038', ACERO = '#8d969f', H = 1.15, PASO = 0.36, VISTA = { giro: -13, inclinacion: 19 };
@@ -109,7 +109,7 @@
           if (tapa) { ob.position.y = y + (d.caso === 'cafe' ? 0.17 : 0.15); ob.updateMatrix(); tapa.setMatrixAt(i, ob.matrix); }
         }
         dentro.add(im); if (tapa) dentro.add(tapa);
-        dice(im, `${j ? d.rotulos.c2 : d.rotulos.c1}, a ${j ? d.rotulos.p2 : d.rotulos.p1}.`);
+        { const p = j ? d.rotulos.p2 : d.rotulos.p1; dice(im, `${j ? d.rotulos.c2 : d.rotulos.c1}, ${/%$/.test(p) ? 'al' : 'a'} ${p}.`); }   // «2 L, al 20 %.», «3 kg, a S/ 24.»
       });
       const cuna = new T.Mesh(new T.CylinderGeometry(0.02, 0.3, H, 4), mat(tinta('c-f'))); cuna.rotation.y = Math.PI / 4; raiz.add(cuna);
       const R = d.rotulos, V0 = new T.Vector3();

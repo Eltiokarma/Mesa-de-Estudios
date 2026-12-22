@@ -13,7 +13,7 @@ test('el respaldo es un SVG sano, con cada rótulo del motor', () => {
   }
 });
 test('el alt dice los números del motor', () => {
-  assert.match(P.alt(R.escena({ caso: 'torre', T: 175 }).datos), /175 °C hierven: gasolina y queroseno/);
+  assert.match(P.alt(R.escena({ caso: 'torre', T: 175 }).datos), /175 °C se recogen: gasolina y queroseno/);
   assert.match(P.alt(R.escena({ caso: 'flotacion', w: 2, r: 90 }).datos), /18 kg.*2 kg/);
   assert.match(P.alt(R.escena({ caso: 'refino', w: 2, r: 90, t: 0.5 }).datos), /9 de 18 kg/);
 });
@@ -25,7 +25,7 @@ test('mientras corre t no se rearma la escena y se cumple el presupuesto', () =>
 });
 test('cada salida dibujada de la torre está a la altura que da el motor, y todo material tiene color', () => {
   const tubos = P.fijo({ caso: 'torre' }).filter(o => o.hacia);
-  R.SALIDA.forEach((s, i) => { assert.ok(Math.abs(tubos[i].en[1] - s.y) < 1e-9); assert.ok(Math.abs(tubos[i].hacia[0] - s.dir[0]) < 1e-9); });
+  R.SALIDA.forEach((s, i) => { assert.ok(Math.abs(tubos[i].en[1] - s.y) < 1e-9); assert.ok(Math.abs(tubos[i].hacia[0] - s.dir[0]) < 1e-9); assert.ok(Math.abs(tubos[i].hacia[2] - s.dir[1]) < 1e-9); });
   for (const caso of R.CASOS) { const d = R.escena({ caso }).datos; for (const o of [...P.fijo(d), ...d.bolas, ...d.cajas]) assert.ok(P.OBJ[o.mat], o.mat); }
 });
 test('girar conserva las distancias', () => {

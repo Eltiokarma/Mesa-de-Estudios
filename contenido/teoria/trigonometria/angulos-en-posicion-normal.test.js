@@ -148,7 +148,8 @@ test('nada de las unidades que siguen: ni la paridad, ni el radio 1, ni el ángu
 });
 
 test('la pieza de la unidad es trig-pos y la unidad la pide (con trig-plano antes)', () => {
-  assert.deepEqual(def.requiere, ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js']);
+  assert.deepEqual(def.requiere, ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js',
+    '/nucleo/posicion3d.js', '/nucleo/kit/piezas/trig-posicion-3d.js']);
   for (const i of def.ideas) assert.equal(i.pieza, 'trig-pos');
   assert.ok(Kit.piezas['trig-pos']);
 });

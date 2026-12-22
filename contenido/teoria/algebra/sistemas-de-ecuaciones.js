@@ -19,6 +19,9 @@
  *   - turquesa (c-i): y (su eje, su columna, Δy);
  *   - violeta (c-f): z, la tercera incógnita;
  *   - tinta: las rectas, el cruce, Δ, los totales, k y los signos. Ni carmín ni verde.
+ *   - En las dos mesas 3D de la idea 5 («Tres planos en cinco lugares» y «Tres planos») el color nombra ecuaciones, no
+ *     incógnitas (corrección del 22 dic 2026): la ecuación 1 va en carmín, la 2 en verde y la 3 en tinta con el plano
+ *     rayado. Naranja, turquesa y violeta no se usan ahí, y no hay un sexto color: la tercera se distingue por el trazo.
  *
  * Errores: AL17 (la solución es un número y no un par, o aceptar un par que cumple una sola ecuación; parcial: Ochoviet
  * 2009) y AL18 (multiplicar o restar solo una parte de la ecuación; parcial: Agencia de Calidad de la Educación 2017,
@@ -27,10 +30,11 @@
  * Las escenas viejas traductor-enunciados, matrices y sistemas-ecuaciones van a «Más mesas del tema».
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
+  const nodo = typeof module === 'object' && module.exports;
+  const def = fabrica(nodo ? require('../../../nucleo/kit/kit.js') : root.Kit, () => (nodo ? require('../../../nucleo/sistemas3d.js') : root.Sistemas3D));
   if (typeof module === 'object' && module.exports) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, sistemas3d) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   function azar(s) {
@@ -2353,7 +2357,39 @@
         bien: 'Los tres planos se cruzan en (2; 1; 0). Compruébalo en cada ecuación.', pista: 'Las ecuaciones 1 y 2 piden y = 1 y x + z = 2.' },
     ],
   };
-  const LAB = [mesaPlanos, rectasLibres, parabolaRecta];
+  // Mesa «Tres planos en cinco lugares» (Mesa 7, 22 dic 2026; docs/3d.md): cada ecuación es un plano de un lugar que se
+  // reconoce, y la solución, lo que comparten los tres. El control sube el total de la ecuación 3: su plano se mueve sin
+  // inclinarse. Las ecuaciones y los objetos son de nucleo/sistemas3d.js, con tresPlanos de plantillas/matrices (pieza
+  // alg-sistemas-3d): la figura, la lectura y los retos usan el mismo resultado.
+  const l3 = v => sistemas3d().escena({ caso: v.caso, k: v.k });
+  const sin3 = v => l3(v).r.tipo === 'ninguna';
+  const QUE3 = { recta: 'una recta común', plano: 'el mismo plano', paralelos: 'sin solución, hay planos paralelos', prisma: 'sin solución, se cortan de dos en dos' };
+  const mesaLugares = {
+    id: 'planos-lugares', titulo: 'Tres planos en cinco lugares', pieza: 'alg-sistemas-3d',
+    consigna: 'Cada ecuación es un plano. Elige un lugar, gíralo y busca qué comparten los tres. Luego sube el total de la ecuación 3.',
+    controles: [
+      { id: 'caso', etiqueta: 'Lugar', opciones: [{ valor: 'cuarto', texto: 'Cuarto' }, { valor: 'libro', texto: 'Libro' }, { valor: 'edificio', texto: 'Edificio' }, { valor: 'carpa', texto: 'Carpa' }, { valor: 'panel', texto: 'Panel solar' }], inicio: 'cuarto' },
+      { id: 'k', etiqueta: 'Sumar al total de la ecuación 3', min: 0, max: 4, paso: 1, inicio: 0, decimales: 0 },
+    ],
+    dibujo: v => ({ datos: l3(v).datos, estado: {} }),
+    lectura: v => { const e = l3(v); return [`${e.datos.planos[2].ec}: ${e.r.caso === 'punto' ? `un punto, (${e.r.punto.map(w => f(w)).join('; ')})` : QUE3[e.r.caso]}`]; },
+    invitaciones: [
+      { texto: 'En el cuarto, sube el techo hasta que el rincón quede en z = 3.', logrado: v => v.caso === 'cuarto' && l3(v).r.punto[2] === 3,
+        bien: 'El rincón es (2; 2; 3). Con otro total habrá otro punto, pero siempre uno solo.', pista: 'En el rincón x = 2: reemplaza x y z = 3 en x + 2z.' },
+      { texto: 'En la carpa, haz que los tres planos compartan una recta.', logrado: v => v.caso === 'carpa' && l3(v).r.tipo === 'recta',
+        bien: 'La estera llegó a la cumbre. Solo con ese total hay soluciones, y son infinitas.', pista: 'Suma las dos ecuaciones de las lonas: queda 2z = 4.' },
+      { texto: 'En el libro, separa la hoja del lomo.', logrado: v => v.caso === 'libro' && sin3(v),
+        bien: 'La hoja ya no pasa por el lomo: los tres planos no comparten nada.', pista: 'Basta con cambiar el total de la hoja.' },
+      { texto: 'En el edificio, haz que dos de los planos coincidan.', logrado: v => v.caso === 'edificio' && l3(v).coinciden.length > 0,
+        bien: 'Dos ecuaciones dicen lo mismo, pero la otra pide otra altura: sigue sin solución.', pista: 'Sube el montacargas hasta la altura de otro piso.' },
+      { texto: 'Guarda dos casos sin solución: uno con planos paralelos y otro sin ninguno paralelo.',
+        logrado: (v, gs) => gs.some(q => l3(q).r.caso === 'paralelos') && gs.some(q => l3(q).r.caso === 'prisma'),
+        bien: 'No hay solución si hay planos paralelos o si se cortan de dos en dos.', pista: 'Guarda el edificio y después la carpa.' },
+      { texto: 'En el panel solar, pasa de infinitas soluciones a ninguna con el menor cambio.', logrado: v => v.caso === 'panel' && v.k === 1 && sin3(v),
+        bien: 'Era un solo plano. Al cambiar un total, el vidrio se separa y no hay solución.', pista: 'Suma lo menos posible al total de la ecuación 3.' },
+    ],
+  };
+  const LAB = [mesaLugares, mesaPlanos, rectasLibres, parabolaRecta];
 
   // ---------- Glosario (por idea; ningún término dice la respuesta de la Predice de su idea) ----------
   const GLOSARIO = [
@@ -2404,6 +2440,9 @@
     { termino: 'sistema escalonado', formas: ['sistema escalonado', 'sistemas escalonados', 'escalonado', 'escalonar', 'escalona', 'escalonaba'], def: 'Sistema en el que cada fila tiene una letra menos que la de arriba.',
       simple: 'Ecuaciones ordenadas como peldaños.', ver: ['método de Gauss'],
       ejemplos: ['x + y + z = 9; y + z = 7; z = 4.', 'La última fila da z.', 'Con z se halla y, y con las dos, x.'] },
+    { termino: 'plano', formas: ['plano', 'planos'], def: 'Superficie recta que sigue sin fin; una ecuación como x + y + z = 3 describe una.',
+      simple: 'Como una pared o una hoja lisa que no se acaba.', ver: ['terna'],
+      ejemplos: ['z = 0 puede ser el piso.', 'x = 2 puede ser una pared.', 'Cada terna que cumple la ecuación es un punto suyo.'] },
     // Idea 6: sistema no lineal y punto de corte. Ninguno dice cuántos pares cumplen x + y = 10; xy = 21.
     { termino: 'sistema no lineal', formas: ['sistema no lineal', 'sistemas no lineales', 'no lineal'], def: 'Sistema con una ecuación que tiene un producto o un cuadrado de las letras.',
       simple: 'Condiciones con letras multiplicadas entre sí.', ver: ['punto de corte'],
@@ -2458,13 +2497,13 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-sistema.js', '/plantillas/matrices/motor.js', '/nucleo/kit/piezas/alg-planos-3d.js'],
+    requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-sistema.js', '/plantillas/matrices/motor.js', '/nucleo/kit/piezas/alg-planos-3d.js', '/nucleo/sistemas3d.js', '/nucleo/kit/piezas/alg-sistemas-3d.js'],
     colores: COLORES,
     letras: LETRAS,
     historia: HISTORIA,
     laboratorio: LAB,
     glosario: GLOSARIO,
-    laboratorioIdeas: Object.fromEntries(Object.entries({ 'tres-planos': ['gauss'], 'rectas-libres': ['dos-rectas', 'rouche'], 'parabola-recta': ['no-lineal'] }).map(([k, l]) => [k, l.filter(i => IDEAS.some(d => d.id === i))])),
+    laboratorioIdeas: Object.fromEntries(Object.entries({ 'planos-lugares': ['gauss'], 'tres-planos': ['gauss'], 'rectas-libres': ['dos-rectas', 'rouche'], 'parabola-recta': ['no-lineal'] }).map(([k, l]) => [k, l.filter(i => IDEAS.some(d => d.id === i))])),
     ideas: IDEAS,
   };
 });

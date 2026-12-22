@@ -52,11 +52,12 @@ require('./kit/kit.js');
 const cargar = archivo => { const def = require(path.join('..', 'contenido', 'teoria', archivo)); for (const r of def.requiere || []) require(path.join(__dirname, '..', r)); return def; };
 
 test('mesas reales: los controles que no actúan cambian con el caso', () => {
-  const mesa = cargar('aritmetica/magnitudes-proporcionales.js').laboratorio.find(m => m.id === 'parejas-3d');
-  const casos = mesa.controles.find(c => c.id === 'caso').opciones.map(o => o.valor);
-  const porCaso = casos.map(caso => T.actuan(mesa, { caso }));
+  const plantas = cargar('quimica/recursos-naturales.js').laboratorio.find(m => m.id === 'plantas-3d');
+  const casos = plantas.controles.find(c => c.id === 'caso').opciones.map(o => o.valor);
+  const porCaso = casos.map(caso => T.actuan(plantas, { caso }));
   assert.ok(porCaso.every(a => a.caso === true), 'el selector de caso siempre actúa');
-  assert.deepStrictEqual(casos.filter((c, k) => porCaso[k].h), ['muro'], 'las horas solo actúan en el muro');
+  assert.ok(porCaso.some(a => a.T === true) && porCaso.some(a => a.T === false), 'T actúa en unos casos y en otros no');
+  assert.ok(porCaso.some(a => a.w === false) && porCaso.some(a => a.w === true), 'w actúa en unos casos y en otros no');
 });
 
 test('el validador rechaza un `actua` que no es función', () => {

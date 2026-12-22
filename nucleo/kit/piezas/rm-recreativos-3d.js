@@ -3,7 +3,8 @@
  * Una torre de cuatro dados que se abre, un dado en un rincón que se separa de las paredes, un dado que rueda por cuatro
  * casillas y nueve cerillas que se levantan hasta formar un tetraedro. No calcula: todo lo da nucleo/recreativos3d.js.
  *   datos = { caso, vista, distancia, centro, dados: [{ en, rot, dato: [caras en naranja], tapadas: [caras en violeta] }],
- *             palos: [[a, b]…], triangulos: [[a, b, c]…], rotulos: [{ en, texto, color, oculto }], alt }
+ *             palos: [[a, b]…], triangulos: [[a, b, c]…], rotulos: [{ en, texto, color, oculto, lado? }], alt }
+ *             lado: { de, r } → en vivo, el rótulo se queda a la derecha de `de` en la pantalla aunque se gire la figura.
  * Los objetos son de prueba, armados con código (data-prueba en el respaldo).
  */
 (function (root, fabrica) {
@@ -63,6 +64,9 @@
   const mallas = d => 12 + lista(d.dados).length * 4 + lista(d.palos).length * 2 + lista(d.triangulos).length;
 
   // ---------- En vivo ----------
+  // Dónde va un rótulo «de lado» cuando el grupo está girado g radianes sobre el eje vertical: a r del punto, hacia la
+  // derecha de la pantalla. Con g = 0 es el mismo sitio que dice el motor (`en`).
+  const deLado = (l, g) => [l.de[0] + l.r * Math.cos(g), l.de[1], l.de[2] + l.r * Math.sin(g)];
   const SPEC = {
     ambiente: 'mesa',
     plano: d => dibujar(d),
@@ -76,7 +80,7 @@
       const lineas = (ps, c) => grupo.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(ps.map(V)), new T.LineBasicMaterial({ color: new T.Color(c) })));
       // Mesa de madera con sus tablas.
       const [cx, cz, lx, lz] = { torre: [0.3, 0, 5.4, 4.2], rincon: [1.7, 1.7, 3.4, 3.4], rueda: [0, 0, 5, 3.8], cerillas: [0, 0, 6, 5.2] }[d.caso];
-      caja([cx, -0.12, cz], [lx, 0.2, lz], OBJ.madera);
+      const tabla = caja([cx, -0.12, cz], [lx, 0.2, lz], OBJ.madera);
       const vetas = []; for (let i = 1; i < 5; i++) { const z = cz - lz / 2 + lz * i / 5; vetas.push([cx - lx / 2, -0.015, z], [cx + lx / 2, -0.015, z]); }
       lineas(vetas, OBJ.maderaOsc);
       const cubilete = (x, z) => {
@@ -120,6 +124,14 @@
       });
       const rotulos = lista(d.rotulos).map(r => h.etiqueta(V(r.en), r.texto, { color: r.color }));
       grupo.userData.vivos = { dados, palos, triangulos, rotulos };
+      // Los rótulos «de lado» siguen a la cámara: antes de cada cuadro se reubican según el giro del grupo, para que
+      // nunca queden encima de su dado (auditoría del 22 dic). La tabla siempre se dibuja, así que avisa de cada cuadro.
+      tabla.frustumCulled = false;
+      tabla.onBeforeRender = () => {
+        const q = grupo.userData.vivos, dd = q && q.d; if (!dd) return;
+        const g = grupo.rotation.y;
+        dd.rotulos.forEach((r, i) => { if (r.lado) h.moverEtiqueta(q.rotulos[i], new T.Vector3(...aEsc(dd, deLado(r.lado, g)))); });
+      };
       SPEC.mover(T, grupo, d, e, h);
       return { tocables: dados.concat(palos), aria: alt(d) };
     },
@@ -127,14 +139,15 @@
     forma,
     mover(T, grupo, d, e, h) {
       const q = grupo.userData.vivos; if (!q) return false;
+      q.d = d;
       const V = p => new T.Vector3(...aEsc(d, p)), M = new T.Matrix4(), Y = new T.Vector3(0, 1, 0);
       d.dados.forEach((x, i) => { const g = q.dados[i], r = x.rot; g.position.copy(V(x.en)); M.set(...r[0], 0, ...r[1], 0, ...r[2], 0, 0, 0, 0, 1); g.quaternion.setFromRotationMatrix(M); g.userData.texto = d.alt; });
       d.palos.forEach(([a, b], i) => { const g = q.palos[i], v = V(b).sub(V(a)); g.position.copy(V(a)).addScaledVector(v, 0.5); g.quaternion.setFromUnitVectors(Y, v.normalize()); g.userData.texto = d.alt; });
       d.triangulos.forEach((t, i) => { const p = q.triangulos[i].geometry.attributes.position; t.forEach((x, j) => p.setXYZ(j, ...aEsc(d, x))); p.needsUpdate = true; });
-      d.rotulos.forEach((r, i) => { const el = q.rotulos[i]; el.style.visibility = r.oculto ? 'hidden' : ''; h.moverEtiqueta(el, V(r.en), r.texto); });
+      d.rotulos.forEach((r, i) => { const el = q.rotulos[i]; el.style.visibility = r.oculto ? 'hidden' : ''; h.moverEtiqueta(el, V(r.lado ? deLado(r.lado, grupo.rotation.y) : r.en), r.texto); });
       return true;
     },
   };
   const montar = (el, op) => Kit.vivo3d.montar(el, SPEC, op);
-  return { id: 'rm-recreativos-3d', dibujar, alt, montar, girar, forma, mallas, OBJ, VAR, CARAS, PUNTOS };
+  return { id: 'rm-recreativos-3d', dibujar, alt, montar, girar, forma, mallas, deLado, OBJ, VAR, CARAS, PUNTOS };
 });

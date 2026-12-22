@@ -4,6 +4,8 @@
  * puntos, los rótulos y el codo del robot los da nucleo/posicion3d.js.
  *
  * datos = { escena, caso, vertical, sinLado, llego, P: [x, y], vivo: [px, py], r, ang, codo, rotulos, vista, alt }
+ * Los ejes llevan nombre y punta en su lado positivo y cada cuadrante su número (22 dic, auditoría): girar la escena
+ * cambia qué queda «a la izquierda» o «al fondo», pero no el cuadrante.
  * Colores de la unidad: x turquesa (c-i), y naranja (c-o), θ carmín (c-h), r tinta. Los objetos son de prueba.
  */
 (function (root, fabrica) {
@@ -39,6 +41,8 @@
   const alt = d => d.alt || 'Un ángulo en posición normal en 3D: se gira con el dedo.';
   const forma = d => JSON.stringify([d.escena, d.caso]);
   const LIM = 5, H0 = 0.12;
+  // Los cuatro cuadrantes: número y signos de x e y.
+  const CUADS = [['I', 1, 1], ['II', -1, 1], ['III', -1, -1], ['IV', 1, -1]];
 
   // ---------- Respaldo plano: el plano de frente, con los mismos números ----------
   const n = x => Math.round(x * 10) / 10;
@@ -48,6 +52,10 @@
     const col = c => `var(--${c}, ${VAR[c]})`, lin = (p, s, c, g) => `<line x1="${n(p[0])}" y1="${n(p[1])}" x2="${n(s[0])}" y2="${n(s[1])}" stroke="${c}" stroke-width="${g}" stroke-linecap="round"/>`;
     const txt = (x, y, t, c, an) => `<text x="${n(x)}" y="${n(y)}" fill="${c}" font-size="13" font-weight="700" text-anchor="${an || 'middle'}">${esc(t)}</text>`;
     let s = lin(q(-LIM, 0), q(LIM, 0), 'currentColor', 1) + lin(q(0, -LIM), q(0, LIM), 'currentColor', 1);
+    // Nombre y punta de cada eje en su lado positivo, y el número de cada cuadrante en su esquina.
+    s += `<path d="M${n(q(LIM, 0)[0] + 7)} ${O[1]} l-8 -4 v8 z M${O[0]} ${n(q(0, LIM)[1] - 7)} l-4 8 h8 z" fill="currentColor"/>`;
+    s += txt(q(LIM, 0)[0] + 16, O[1] + 4, 'x', col('c-i')) + txt(O[0] + 12, q(0, LIM)[1] - 2, 'y', col('c-o'));
+    CUADS.forEach(([t, a, b]) => { const [X, Y] = q(a * 4.7, b * 4.7); s += `<text x="${n(X)}" y="${n(Y + 4)}" fill="currentColor" fill-opacity="0.7" font-size="11" font-weight="700" text-anchor="middle">${t}</text>`; });
     if (!d.sinLado) {
       const g = rad(d.ang), R = 26, lg = d.ang > 180 ? 1 : 0;
       s += lin(O, [a, O[1]], col('c-i'), 4) + lin([a, O[1]], [a, b], col('c-o'), 4) + lin(O, [a, b], 'currentColor', 3);
@@ -156,7 +164,12 @@
       if (pts.length) grupo.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color: new T.Color(gris), transparent: true, opacity: 0.35 })));
       const sobre = m => { m.material.depthTest = false; m.material.transparent = true; m.renderOrder = 10; return m; };
       const LE = d.vertical ? 6 : 5.4;
-      for (const [a, b] of [[[-LE, 0], [LE, 0]], [[0, -LE], [0, LE]]]) { const m = h.barra(W(...a, zg), W(...b, zg), 0.012, gris); if (d.vertical) sobre(m).renderOrder = 8; grupo.add(m); }
+      // Cada eje termina en punta en su lado positivo (auditoría del 22 dic: no se sabía hacia dónde crecen x e y).
+      for (const [a, b] of [[[-LE, 0], [LE + 0.35, 0]], [[0, -LE], [0, LE + 0.35]]]) {
+        const fl = h.flecha(W(...a, zg), W(...b, zg), 0.014, gris);
+        if (d.vertical) fl.children.forEach(m => { sobre(m).renderOrder = 8; });
+        grupo.add(fl);
+      }
       // --- Las variables: x, y, r (siempre encima) y el arco de θ ---
       const barra = (col, g) => { const m = sobre(new T.Mesh(new T.CylinderGeometry(g, g, 1, 12), h.material(col))); grupo.add(m); return m; };
       q.bx = barra(h.varCss('--c-i', VAR['c-i']), 0.045); q.by = barra(h.varCss('--c-o', VAR['c-o']), 0.045); q.br = barra(tinta, 0.035);
@@ -166,6 +179,15 @@
       q.cuentas = Array.from({ length: 18 }, () => { const m = sobre(new T.Mesh(new T.SphereGeometry(0.036, 8, 6), h.material(cH))); grupo.add(m); return m; });
       const et = (t, col) => { const w = { el: h.etiqueta(new T.Vector3(), t, col ? { color: col } : {}), pos: new T.Vector3() }; objs.push(w); return w; };
       q.ex = et(d.rotulos.x, 'c-i'); q.ey = et(d.rotulos.y, 'c-o'); q.er = et(d.rotulos.r); q.et = et('θ', 'c-h');
+      // Nombre de cada eje en su punta positiva y número de cada cuadrante en su esquina, fuera del alcance de P (±4).
+      const fijo = (t, p, col, chico) => { const w = et(t, col); w.pos.copy(p); h.moverEtiqueta(w.el, p);
+        if (chico) Object.assign(w.el.style, { fontSize: '12px', padding: '1px 4px' }); return w; };
+      const za = zg + 0.12, LQ = c === 'faro' ? 4.15 : 4.85;
+      fijo('x', W(LE + 0.75, 0, za), 'c-i'); fijo('y', W(0, LE + 0.75, za), 'c-o');
+      CUADS.forEach(([t, a, b]) => fijo(t, W(a * LQ, b * LQ, za), null, true));
+      // Ningún rótulo de esta mesa se atenúa cuando un objeto queda delante: las barras de x, y y r ya se dibujan siempre
+      // encima, y al girar la escena los nombres de los ejes y los cuadrantes son lo que dice dónde está cada signo.
+      for (const w of objs) w.el.style.opacity = '1';
       // En cada cuadro, también al girar con el dedo: se separan los rótulos que se pisan.
       q.punto.frustumCulled = false; q.br.frustumCulled = false;
       const antes = (r, es, camara) => {
@@ -216,7 +238,8 @@
       tubo(q.bx, O, F); tubo(q.by, F, Q); tubo(q.br, O, Q); q.punto.position.copy(Q);
       const Ra = 1.15;
       q.cuentas.forEach((m, i) => { const g = (i + 1) * 20 - 10; m.visible = !d.sinLado && g <= d.ang + 1e-6; if (m.visible) m.position.copy(W(Ra * Math.cos(rad(g)), Ra * Math.sin(rad(g)), zv)); });
-      const pone = (w, p, t, ver) => { w.el.style.visibility = ver && !d.sinLado ? '' : 'hidden'; w.pos.copy(p); h.moverEtiqueta(w.el, p, t); };
+      // Un rótulo sin texto (el punto que viaja pasa por un eje) no se muestra.
+      const pone = (w, p, t, ver) => { w.el.style.visibility = ver && t && !d.sinLado ? '' : 'hidden'; w.pos.copy(p); h.moverEtiqueta(w.el, p, t); };
       const su = u >= 0 ? 1 : -1, sv = v >= 0 ? 1 : -1, al = zv + 0.1;
       pone(q.ex, W(u / 2, -0.7 * sv, al), d.rotulos.x, true);
       pone(q.ey, W(u + 1 * su, v / 2, al), d.rotulos.y, true);

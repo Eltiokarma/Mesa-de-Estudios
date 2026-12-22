@@ -2803,6 +2803,53 @@
     },
   };
 
+  // Mesa «Fotos de un movimiento» (Mesa 7, 22 dic 2026; docs/3d.md): cinco movimientos con aceleración constante, con una
+  // foto cada cierto tiempo. Todo sale de nucleo/mruv3d.js con el motor de plantillas/mruv (pieza fis-mruv-3d). Regla 3:
+  // en la Luna cae solo el martillo (que dos cuerpos caen a la vez lo pregunta la Predice de B5), la pelota no muestra
+  // su aceleración (cuánto vale en la cima lo pregunta la de B6) y el auto tampoco (el signo de la aceleración de un móvil
+  // que frena lo pregunta la de B1). La lectura dice hacia dónde va el cuerpo: en las caídas, «baja a»; en la pelota, que
+  // mide hacia arriba, «sube» o «baja» junto al signo de v.
+  const mruv3d = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/mruv3d.js') : (typeof self !== 'undefined' ? self : globalThis).Mruv3D);
+  const m3 = val => mruv3d().escena(val);
+  const mismo3 = (p, q) => p.caso === q.caso && p.op === q.op && Math.abs(p.dt - q.dt) < 1e-9;
+  const mesaFotos3d = {
+    id: 'fotos-3d', titulo: 'Fotos de un movimiento', pieza: 'fis-mruv-3d',
+    consigna: 'Elige un lugar y mira las fotos, en cámara lenta y con los cuerpos agrandados. Gira hasta verlas de costado: dibujan posición contra tiempo.',
+    controles: [
+      { id: 'caso', etiqueta: 'Lugar', inicio: 'balcon', opciones: [{ valor: 'balcon', texto: 'Balcón' }, { valor: 'pelota', texto: 'Patio' }, { valor: 'pozo', texto: 'Pozo' }, { valor: 'luna', texto: 'Luna' }, { valor: 'auto', texto: 'Pista' }] },
+      { id: 'op', etiqueta: 'Altura o rapidez de salida', inicio: 'b', opciones: [{ valor: 'a', texto: 'Menor' }, { valor: 'b', texto: 'Media' }, { valor: 'c', texto: 'Mayor' }] },
+      { id: 'dt', etiqueta: 'Una foto cada', min: 0.2, max: 0.4, paso: 0.1, inicio: 0.2, unidad: 's', decimales: 1 },
+      { id: 't', etiqueta: 't', color: 'c-i', min: 0, max: 2.6, paso: 0.05, inicio: 0, unidad: 's', decimales: 2, auto: { velocidad: 0.4, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: m3(val).datos, estado: {} }),
+    lectura: val => {
+      const r = m3(val), t = pt(`${f(r.t, 2)} s`);
+      if (r.caso === 'auto' && r.quieto) return ['Se detuvo a los ', t, ', tras avanzar ', px(`${f(r.largo, 2)} m`)];
+      // En las caídas la rapidez va con su sentido en palabras («baja a»): ahí se mide hacia abajo. En la pelota, que mide
+      // hacia arriba, v lleva signo y la lectura lo traduce («sube» o «baja»).
+      if (r.caso !== 'auto' && r.caso !== 'pelota' && r.t > 1e-9) return ['En ', t, ' bajó ', px(`${f(r.s, 2)} m`), r.quieto ? ' y llega a ' : ' y baja a ', pv(`${f(r.v, 1)} m/s`)];
+      return [r.quieto ? 'Llega a los ' : 'A los ', t, r.caso === 'auto' ? ': avanzó ' : r.caso === 'pelota' ? ': altura ' : ': bajó ', px(`${f(r.s, 2)} m`), ', ', Mv, ' = ', pv(`${f(r.v, 1)} m/s`),
+        r.caso !== 'pelota' || r.quieto ? '' : r.v > 1e-9 ? ': sube' : r.v < -1e-9 ? ': baja' : ''];
+    },
+    invitaciones: [
+      { texto: 'Haz que la maceta llegue a la vereda a 12 m/s.',
+        logrado: val => val.caso === 'balcon' && Math.abs(m3(Object.assign({}, val, { t: 9 })).v - 12) < 1e-6,
+        bien: 'Desde 7,2 m cae 1,2 s y gana 10 m/s cada segundo.', pista: 'Cuanto más alto el balcón, más tiempo gana velocidad.' },
+      { texto: 'Pausa la pelota justo en su punto más alto.',
+        logrado: val => val.caso === 'pelota' && Math.abs(m3(val).v) <= 0.25 && m3(val).t > 0,
+        bien: 'Ahí la velocidad vale 0 un instante: deja de subir y empieza a bajar.', pista: 'La flecha naranja se acorta hasta desaparecer. Afina t con − y +.' },
+      { texto: 'Logra que la piedra tarde justo 1 s en llegar al agua.',
+        logrado: val => val.caso === 'pozo' && Math.abs(m3(val).tFin - 1) < 1e-6,
+        bien: 'Baja 7 m por su salida y 5 m más por la gravedad.', pista: 'El pozo siempre mide 12 m: cambia la rapidez de salida.' },
+      { texto: 'Guarda una caída de 3,2 m en la Tierra y otra igual en la Luna.',
+        logrado: (val, gs) => { const es = c => q => q.caso === c && Math.abs(m3(q).largo - 3.2) < 1e-6; return gs.some(q => mismo3(q, val)) && gs.some(es('balcon')) && gs.some(es('luna')); },
+        bien: 'Son 0,8 s en la Tierra y 2 s en la Luna, con menos gravedad.', pista: 'Es la altura menor del balcón y la mayor de la Luna.' },
+      { texto: 'Haz que el auto se detenga justo a los 10 m.',
+        logrado: val => val.caso === 'auto' && Math.abs(m3(val).largo - 10) < 1e-6,
+        bien: 'Pierde 5 m/s cada segundo: para en 2 s y sus fotos se juntan.', pista: 'Mira la barra violeta: mide lo que avanza hasta parar.' },
+    ],
+  };
+
   // Un color fijo por magnitud en las dos unidades del movimiento rectilíneo (cabecera; propuesta §6).
   const COLORES = { velocidad: 'o', tiempo: 'i', posición: 'f', desplazamiento: 'f', separación: 'f', largo: 'f', aceleración: 'h' };
 
@@ -2811,7 +2858,8 @@
     version: '0.3.0',
     estado: 'completa',
     calidad: 2,
-    requiere: ['/nucleo/kit/piezas/pista.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/fis-combi.js', '/nucleo/kit/piezas/fis-mruv.js'],
+    requiere: ['/nucleo/kit/piezas/pista.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/fis-combi.js', '/nucleo/kit/piezas/fis-mruv.js',
+      '/plantillas/mruv/motor.js', '/nucleo/mruv3d.js', '/nucleo/kit/piezas/fis-mruv-3d.js'],
     colores: COLORES,
     // En una recta, las magnitudes con dirección son números con signo (decisiones, 18 nov): la unidad no escribe «⃗».
     notacion: { vectores: false, motivo: 'En una recta, v, a y Δx son números con signo sobre el eje: el signo hace de flecha. La flecha se dibuja sobre la combi y el eje lleva su «+».' },
@@ -2877,8 +2925,10 @@
         ejemplos: ['Una moneda lanzada hacia arriba a 3 m/s sube unos 45 cm.', 'Al lanzar una piedra al aire, es el punto donde deja de subir.', 'En la cima la velocidad vale 0 un instante; después, la pelota baja.'],
         formas: ['altura máxima', 'alturas máximas'], ver: ['lanzamiento vertical'] },
     ],
-    // Laboratorio: juego libre, sin preguntas. La pista con acelerador va primera (nucleo/teoria-retos.test.js la usa).
+    // Laboratorio: juego libre, sin preguntas. Primero la mesa 3D (Mesa 7, 22 dic; docs/3d.md); después, la pista con
+    // acelerador (nucleo/teoria-retos.test.js la usa).
     laboratorio: [
+      mesaFotos3d,
       {
         id: 'pista-libre', titulo: 'Pista con acelerador', pieza: 'pista',
         consigna: 'El carrito corre solo y marca cada segundo. Elige la salida y la aceleración, y mira cómo se abren o se juntan las marcas.',
@@ -2926,6 +2976,7 @@
     // A qué idea pertenece cada mesa (Gerson, 16 nov): la pista con acelerador es de la aceleración y de las ecuaciones
     // (propuesta §7); la ida y vuelta y la recta v–t, de la gráfica v–t.
     laboratorioIdeas: {
+      'fotos-3d': ['aceleracion', 'graficas-xt-at', 'caida-reposo', 'caida-libre'],
       'pista-libre': ['aceleracion', 'ecuaciones-mruv'],
       'ida-vuelta': ['pendiente-aceleracion'],
       'recta-vt': ['pendiente-aceleracion'],

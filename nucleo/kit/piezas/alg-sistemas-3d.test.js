@@ -54,5 +54,17 @@ test('los colores de los objetos no se confunden con los de las ecuaciones ni la
   };
   const dE = (p, q) => Math.hypot(...ok(p).map((x, i) => x - ok(q)[i]));
   for (const [n, c] of Object.entries(P.OBJ)) for (const [v, cv] of Object.entries(P.VAR)) assert.ok(dE(c, cv) > 0.12, `${n} se parece a ${v}: ${dE(c, cv).toFixed(3)}`);
-  for (const [v, cv] of Object.entries(P.VAR)) if (v !== 'ec-3') assert.ok(dE(P.VAR['ec-3'], cv) > 0.12, `el azul se parece a ${v}`);
+});
+test('las ecuaciones no usan los colores de x, y, z ni un color fuera del sistema: la tercera va en tinta y rayada', () => {
+  assert.deepEqual(P.EC, ['c-h', 'c-d', null]);
+  todos((d, n) => {
+    const s = P.dibujar(d);
+    assert.doesNotMatch(s, /#1f64b8|#7fb4f5|var\(--c-[oif]\b/, `${n}: color de variable o azul fijo`);
+    const entero = d.grupos.some(g => g.length === 1 && g[0] === 2);
+    assert.equal(/class="kit-raya"/.test(s), entero, `${n}: rayas de la ecuación 3`);
+  });
+  // Un cuadrado de lado 3, con rayas cada 0,3: nueve rayas de largo 3, todas dentro del plano z = 1.
+  const R = P.rayas([[0, 0, 1], [3, 0, 1], [3, 3, 1], [0, 3, 1]]);
+  assert.equal(R.length, 9);
+  for (const [a, b] of R) { assert.ok(Math.abs(Math.hypot(...a.map((x, i) => x - b[i])) - 3) < 1e-9); assert.equal(a[2], 1); assert.equal(b[2], 1); }
 });

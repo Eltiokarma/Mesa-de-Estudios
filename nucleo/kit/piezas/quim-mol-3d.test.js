@@ -17,7 +17,9 @@ test('el respaldo es un SVG sano, puro y con todos los rótulos', () => {
 });
 test('el alt dice los números del motor', () => {
   assert.match(P.alt(D.escena({ caso: 'mostrador', n: 1 }).datos), /agua, 18 g y 18 mL.*sal, 58,5 g y 27 mL.*hierro, 56 g y 7,1 mL.*azúcar, 342 g y 215 mL.*cobre, 63,5 g y 7,1 mL/);
-  assert.match(P.alt(D.escena({ caso: 'masas', m: 100 }).datos), /agua, 5,56 mol.*sal, 1,71 mol.*azúcar, 0,29 mol/);
+  // 100/18 = 5,56; 100/58,5 = 1,71; 100/56 = 1,79; 100/63,5 = 1,57. El azúcar no entra en «Igual masa» (regla 3, idea 2).
+  assert.match(P.alt(D.escena({ caso: 'masas', m: 100 }).datos), /agua, 5,56 mol.*sal, 1,71 mol.*hierro, 1,79 mol.*cobre, 1,57 mol/);
+  assert.doesNotMatch(P.alt(D.escena({ caso: 'masas', sus: 'C12H22O11', m: 100 }).datos), /azúcar/);
   assert.match(P.alt(D.escena({ caso: 'gas', sus: 'Fe', n: 1 }).datos), /22,4 L.*hierro ocupa 7,1 mL/);
   assert.match(P.alt(D.escena({ caso: 'elementos', sus: 'H2O' }).datos), /H, 2 átomos y 11,1 %.*O, 1 átomo y 88,9 %/);
 });
@@ -40,4 +42,6 @@ test('los rótulos que se pisan se separan, y los que no, no se mueven', () => {
   const y = P.separar(c);
   assert.equal(y[1], 104); assert.equal(y[3], 100);
   for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) assert.ok(Math.abs(c[i].x - c[j].x) >= (c[i].w + c[j].w) / 2 || Math.abs(y[i] - y[j]) >= 22, `${i} y ${j}`);
+  // Entre dos rótulos apilados quedan 6 px de aire: el de arriba sube a 104 − 22 − 6 = 76, y el tercero, a 76 − 28 = 48.
+  assert.equal(y[0], 76); assert.equal(y[2], 48);
 });

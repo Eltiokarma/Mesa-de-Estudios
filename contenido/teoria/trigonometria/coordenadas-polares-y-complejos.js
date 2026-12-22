@@ -26,10 +26,11 @@
  *   Duda que resuelve: ¿por qué (−2; 30°) cae en el tercer cuadrante y por qué arctan(b/a) no basta para el argumento?
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
+  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit,
+    () => (typeof module === 'object' && module.exports ? require('../../../nucleo/polares3d.js') : root.Polares3D));
   if (typeof module === 'object' && module.exports) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, polares3d) {
   'use strict';
   const f = (v, d = 2) => Kit.formatear(v, d);
   const th = { v: 'c-o', t: 'θ' }, r = { v: 'c-d', t: 'r' }, n = { v: 'c-h', t: 'n' };
@@ -608,11 +609,59 @@
     };
   }
 
+  // Mesa «Un largo y un giro» (Mesa 7, 22 dic 2026; docs/3d.md): r y θ en un radar de barco y en una grúa torre, y las
+  // potencias de z como los escalones de una escalera de caracol. Todo sale de nucleo/polares3d.js: la figura, la
+  // lectura y los retos usan el mismo número. La escalera llega hasta n = 6 para no adelantar la Predice de (1 + i)⁸.
+  const p3 = val => polares3d().escena(val);
+  const cerca3 = (p, q) => Math.abs(p - q) < 1e-9;
+  const mesaPolares3d = {
+    id: 'polares-3d', titulo: 'Un largo y un giro', pieza: 'trig-polares-3d',
+    consigna: ['Elige un lugar y gira la escena. En la escalera, el primer escalón es z y el escalón k es ', { sup: ['z', 'k'] }, '.'],
+    controles: [
+      { id: 'caso', etiqueta: 'Lugar', opciones: [{ valor: 'radar', texto: 'Radar' }, { valor: 'grua', texto: 'Grúa' }, { valor: 'escalera', texto: 'Escalera' }], inicio: 'radar' },
+      { id: 'th', etiqueta: 'θ', color: 'c-o', min: 0, max: 345, paso: 15, inicio: 60, unidad: '°', decimales: 0 },
+      { id: 'r', etiqueta: 'r', color: 'c-d', min: 1, max: 4, paso: 0.5, inicio: 3, decimales: 1 },
+      { id: 'm', etiqueta: '|z|', color: 'c-d', opciones: [{ valor: 0.9, texto: '0,9' }, { valor: 1, texto: '1' }, { valor: 1.2, texto: '1,2' }], inicio: 1.2 },
+      { id: 'n', etiqueta: 'n', color: 'c-h', min: 1, max: 6, paso: 1, inicio: 5, decimales: 0 },
+      { id: 't', etiqueta: 'avance', min: 0, max: 1, paso: 0.01, inicio: 0, decimales: 2, auto: { velocidad: 0.16, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: p3(val).datos, estado: {} }),
+    lectura: val => {
+      const e = p3(val);
+      // El último escalón es zⁿ. La lectura da su largo y su giro ya hechos: la cuenta la descubre el alumno (regla 3).
+      if (e.caso === 'escalera') return [{ sup: ['z', { v: 'c-h', t: String(val.n) }] }, ' mide ', { v: 'c-d', t: f(e.r) }, ' y está girado ', { v: 'c-o', t: `${e.th}°` }, '.'];
+      const u = e.caso === 'grua' ? 10 : 1;
+      return ['(', { v: 'c-d', t: f(e.r * u) }, '; ', { v: 'c-o', t: `${e.th}°` }, ') es ', { v: 'c-i', t: `(${f(e.x * u)}; ${f(e.y * u)})` }, u === 1 ? ' en km' : ' en metros'];
+    },
+    invitaciones: [
+      { texto: 'Ubica el bote del radar con x = 2 km, fuera de la línea 0°.',
+        logrado: val => val.caso === 'radar' && cerca3(p3(val).x, 2) && Math.abs(p3(val).y) > 1e-6,
+        bien: 'El largo y el giro deciden juntos dónde cae el bote. Prueba otro giro.',
+        pista: 'Con r = 4 km, prueba giros hasta que x mida 2 km.' },
+      { texto: 'Con la grúa, baja la carga en el segundo cuadrante, a 30 m de la torre.',
+        logrado: val => val.caso === 'grua' && val.r === 3 && p3(val).x < -1e-6 && p3(val).y > 1e-6,
+        bien: 'La pluma giró entre 90° y 180°: x es negativa e y es positiva.',
+        pista: 'r = 3 son 30 m. El giro pasa de 90° sin llegar a 180°.' },
+      { texto: 'Guarda dos descargas de la grúa con el mismo r y giros distintos.',
+        logrado: (val, gs) => gs.some(p => p.caso === 'grua' && gs.some(q => q.caso === 'grua' && q.r === p.r && q.th !== p.th)),
+        bien: 'Las dos están a la misma distancia de la torre: solo cambió el giro.',
+        pista: 'Guarda una descarga, cambia solo θ y guarda otra.' },
+      { texto: 'Con θ mayor que 0°, deja el último escalón sobre la línea de 0°.',
+        logrado: val => val.caso === 'escalera' && val.th > 0 && polares3d().mod360(p3(val).th) === 0,
+        bien: 'El último escalón volvió a la línea de 0°: sus giros completaron vueltas exactas.',
+        pista: 'Cada escalón gira θ más que el anterior. Cuenta cuántos hacen una vuelta.' },
+      { texto: 'Arma una escalera de 4 escalones o más, todos del mismo largo.',
+        logrado: val => val.caso === 'escalera' && val.n >= 4 && val.m === 1,
+        bien: 'Con |z| = 1, ningún escalón se alarga ni se acorta. Mírala desde arriba.',
+        pista: 'Cada escalón mide |z| veces el anterior. ¿Qué número no cambia el largo?' },
+    ],
+  };
+
   return {
     unidad: 'trigonometria.coordenadas-polares-y-complejos',
     version: '0.1.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/trig-plano.js'],
+    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/polares3d.js', '/nucleo/kit/piezas/trig-polares-3d.js'],
     glosario: [
       { termino: 'coordenadas polares', def: 'Par (r; θ) que ubica un punto por su distancia al polo y su giro desde el eje polar.',
         ejemplo: '(2; 90°) es el punto (0; 2) del plano.', formas: ['coordenadas polares', 'coordenada polar', 'polares'], ver: ['polo', 'eje polar'] },
@@ -645,6 +694,7 @@
     // reserva para la predicción) y muestra el otro nombre del punto; la segunda abre z a los cuatro cuadrantes, con
     // arctan(b/a) al lado del argumento; la tercera suelta z y w a la vez y deja elegir producto o cociente.
     laboratorio: [
+      mesaPolares3d,
       {
         id: 'radio-negativo', titulo: 'Radio con signo', pieza: 'trig-plano',
         consigna: 'Arrastra el punto a lo largo de la recta, también al otro lado del polo, y gira el rayo con su punta.',
@@ -762,6 +812,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'polares-3d': ['polar-punto', 'de-moivre'],
       'radio-negativo': ['polar-punto'],
       'cuatro-cuadrantes': ['argumento'],
       'producto-cociente': ['multiplicar'],

@@ -310,9 +310,18 @@
 
   // ---------- Idea 2: el carbonilo: aldehído o cetona ----------
   // Cambia: dónde está el C=O · Permanece: la cadena de carbonos · Progresa: del extremo (con H) al medio (con dos C)
-  // · Se reserva: el C=O en medio de una cadena larga · Debe verse: qué tiene el carbono del C=O además del O.
+  // · Se reserva: el C=O en un anillo, donde no hay extremo ni medio · Debe verse: qué tiene el carbono del C=O además del O.
   const CARB = { propanal: 'C=O en el extremo, con un H: aldehído (-al).', propanona: 'C=O en medio, entre dos carbonos: cetona (-ona).', butanal: 'C=O en el extremo de cuatro carbonos: aldehído.', butanona: 'C=O en el carbono 2: cetona.' };
   const oDe = k => MOL[k].g.find(x => x[0] === 'a');   // el O del C=O va arriba de su carbono
+  // Ciclohexanona (solo para «Predice», 22 dic 2026): anillo de seis carbonos con un C=O. Va fuera de MOL para no entrar
+  // en las listas de isómeros ni en «Ahora tú». La mesa 3D «Seis olores, seis grupos» rotula la acetona como cetona,
+  // así que la predicción ya no pregunta por un C=O en medio de una cadena, sino en un anillo, que ninguna mesa muestra.
+  const CICLOHEXANONA = (() => {
+    const m = anillo6(false, { 3: 'O' }, 'CH₂');
+    m.n[3].t = 'C';                                                       // el carbono del C=O no lleva H
+    Object.assign(m.e.find(x => x.b === 's3'), { orden: 2, color: 'h' });   // C=O, en el color del oxígeno
+    return m;
+  })();
   // Animación (ideas 2 y 3): el conteo mira el C=O, después lo demás que tiene su carbono, uno por uno.
   const QUE = v => (v.t === 'OH' ? 'un OH' : v.t === 'O' ? 'un O que sigue a otro C' : v.t === 'H' ? 'un H' : 'un carbono');
   function pasosCO(k, fin) {
@@ -340,7 +349,7 @@
     titulo: 'El C=O: extremo o medio',
     temas: ['Aldehídos y cetonas'],
     pieza: 'quim-molecula',
-    // Lee: el carbonilo, los sufijos y qué mirar. No dice qué familia da el C=O en medio (eso pregunta «Predice»).
+    // Lee: el carbonilo, los sufijos y qué mirar. No dice qué familia da un C=O en un anillo (eso pregunta «Predice»).
     lee: {
       tarjetas: [
         { titulo: 'El carbonilo', texto: 'Un carbono unido a un oxígeno con enlace doble, C=O, se llama carbonilo. Lo tiene la acetona del quitaesmalte y lo tienen muchas moléculas del olor de las frutas.',
@@ -363,17 +372,17 @@
         mover: (pt, val) => ({ k: cercana(Object.keys(CARB), v => enFigura(vista(v.k), oDe(v.k)), pt, val, 'k') }) }],
     },
     predice: {
-      pregunta: 'En una cadena de cinco carbonos, el C=O está en el carbono 3, justo en el medio. ¿Qué es?',
+      pregunta: 'En un anillo de seis carbonos no hay extremos. Uno de esos carbonos está unido a un oxígeno con enlace doble, C=O. ¿A qué familia pertenece la molécula?',
       voz: 'Cuenta los vecinos del carbono del C=O.',
       opciones: [
-        { id: 'c', texto: 'Una cetona: tiene dos carbonos vecinos', correcta: true },
-        { id: 'aldehido', texto: 'Un aldehído: tiene un C=O', error: 'QM-CARBONILO', siFuera: 'Sería aldehído si el carbono del C=O tuviera un H. En el medio tiene dos carbonos.' },
-        { id: 'alcohol', texto: 'Un alcohol: tiene oxígeno', error: 'QM-O-ALCOHOL', siFuera: 'Sería alcohol si el O llevara un H en enlace simple. Aquí es un doble C=O.' },
+        { id: 'c', texto: 'Una cetona: ese carbono tiene dos carbonos vecinos', correcta: true },
+        { id: 'aldehido', texto: 'Un aldehído: tiene un C=O', error: 'QM-CARBONILO', siFuera: 'Sería aldehído si el carbono del C=O llevara un H. En el anillo tiene dos carbonos vecinos.' },
+        { id: 'alcohol', texto: 'Un alcohol: tiene oxígeno', error: 'QM-O-ALCOHOL', siFuera: 'Sería alcohol si el oxígeno estuviera unido al carbono con enlace simple y llevara un H: un OH. Aquí el enlace con el oxígeno es doble: C=O.' },
       ],
-      dibujo: una(MOL['pentan-3-ona'].m, null, null, { escala: 38 }),
-      revelar: vista('pentan-3-ona', { escala: 38 }),
-      coincide: 'Coincide: pentan-3-ona, una cetona.',
-      noCoincide: 'Con dos carbonos vecinos, el C=O es de cetona: pentan-3-ona.',
+      dibujo: una(CICLOHEXANONA, null),
+      revelar: una(CICLOHEXANONA, ['r3', 's3'], 'cetona'),
+      coincide: 'Coincide: ciclohexanona, una cetona.',
+      noCoincide: 'Con dos carbonos vecinos, el C=O es de cetona: ciclohexanona.',
     },
     mira: {
       datos: figura([[MOL.propanal.m, 0, 0, 'a', { desde: 1 }], [MOL.propanona.m, 0.6, 3.0, 'b', { desde: 2 }]], {
@@ -976,11 +985,53 @@
     });
   }
 
+  // Mesa «Seis olores, seis grupos» (Mesa 7, 22 dic 2026; docs/3d.md): seis sustancias de la casa con su molécula en 3D y
+  // el grupo funcional en turquesa. Todo sale de nucleo/organica3d.js con el motor de plantillas/funciones-organicas.
+  const organica3d = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/organica3d.js') : self.Organica3D);
+  const o3 = val => organica3d().escena(val);
+  const mesaOlores = {
+    id: 'seis-olores-3d', titulo: 'Seis olores, seis grupos', pieza: 'quim-organica-3d',
+    consigna: 'Elige algo que huele. Encima está su molécula, muy ampliada, con el grupo funcional en turquesa. Gírala y mira sus vecinos.',
+    controles: [
+      { id: 'caso', etiqueta: 'Sustancia', inicio: 'alcohol', opciones: [{ valor: 'alcohol', texto: 'Alcohol' }, { valor: 'vinagre', texto: 'Vinagre' }, { valor: 'quitaesmalte', texto: 'Quitaesmalte' },
+        { valor: 'platano', texto: 'Plátano' }, { valor: 'pescado', texto: 'Pescado' }, { valor: 'naranja', texto: 'Naranja' }] },
+      { id: 'h', etiqueta: 'Hidrógenos de la cadena', inicio: 'si', opciones: [{ valor: 'si', texto: 'Se ven' }, { valor: 'no', texto: 'Ocultos' }] },
+      { id: 't', etiqueta: 'Olor que sube', min: 0, max: 1, paso: 0.05, inicio: 0, unidad: '', decimales: 2, auto: { velocidad: 0.12, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: o3(val).datos, estado: {} }),
+    lectura: val => { const r = o3(val); return [`${r.comun}, ${r.formula} → `, { v: 'c-i', t: r.visto }, `: ${r.nombreFamilia}${r.forma === 'piramide' ? ', en pirámide' : r.forma === 'plano' ? ', grupo plano' : ''}`]; },
+    invitaciones: [
+      { texto: 'Busca un C=O que tenga un H en su mismo carbono.',
+        logrado: val => o3(val).hEnCO,
+        bien: 'Es el octanal: ese H va en el último carbono de la cadena.',
+        pista: 'Mira el extremo de la cadena más larga.' },
+      { texto: 'Encuentra un grupo con dos oxígenos en el que ninguno lleve H.',
+        logrado: val => o3(val).oxigenos === 2 && !o3(val).hEnO,
+        bien: 'Es un éster: uno de sus oxígenos queda entre dos carbonos.',
+        pista: 'Compara el vinagre con el plátano.' },
+      // 22 dic 2026: el reto decía «Gira hasta ver una pirámide», pero la mesa no informa del giro a `logrado`: se cumple
+      // al elegir la sustancia. Ahora pide lo que de verdad se comprueba; girar queda en la pista.
+      { texto: 'Encuentra la molécula que tiene un átomo fuera del plano de sus tres vecinos.',
+        logrado: val => o3(val).forma === 'piramide',
+        bien: 'El N queda fuera del plano de sus tres carbonos: forman una pirámide.',
+        pista: 'Busca el nitrógeno y mira la molécula de costado.' },
+      { texto: 'Guarda dos sustancias con OH que sean de familias distintas.',
+        logrado: (val, gs) => o3(val).hEnO && gs.some(g => o3(g).hEnO && o3(g).familia !== o3(val).familia),
+        bien: 'El OH solo no decide la familia: junto a un C=O es un ácido.',
+        pista: 'Guarda una sustancia con OH, cambia y guarda la otra.' },
+      { texto: 'Guarda dos sustancias: una con C=O en el extremo y otra en medio.',
+        logrado: (val, gs) => { const dos = [val].concat(gs).map(g => o3(g).familia); return ['aldehido', 'cetona'].includes(o3(val).familia) && dos.includes('aldehido') && dos.includes('cetona'); },
+        // 22 dic 2026 (regla 3): el `bien` no escribe la regla de la idea 2; manda a mirar el carbono de cada C=O.
+        bien: 'Ya tienes las dos: compara qué más lleva el carbono de cada C=O.',
+        pista: 'Una está en la naranja; la otra, en el quitaesmalte.' },
+    ],
+  };
+
   return {
     unidad: 'quimica.funciones-organicas',
     version: '0.2.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/quim-molecula.js'],
+    requiere: ['/nucleo/kit/piezas/quim-molecula.js', '/plantillas/funciones-organicas/motor.js', '/nucleo/organica3d.js', '/nucleo/kit/piezas/quim-organica-3d.js'],
     historia: {
       texto: 'Para ordenar las sustancias orgánicas había que mirar más allá de la fórmula completa. En 1832, Liebig y Wöhler notaron que un grupo de átomos pasaba intacto de una sustancia a otra en varias reacciones. Esa búsqueda de partes que conservan su identidad llevó, con el tiempo, a la idea actual de grupo funcional: alcoholes, ácidos o amidas se comportan de forma parecida.',
       pregunta: '¿Qué parte de una molécula conviene mirar primero?',
@@ -1024,6 +1075,7 @@
         ejemplo: 'Su nombre para la acetona es propanona.', ver: ['sufijo', 'localizador'] },
     ],
     laboratorio: [
+      mesaOlores,
       {
         id: 'grupo-en-la-cadena', titulo: 'El grupo que recorre la cadena', pieza: 'quim-molecula',
         consigna: 'El grupo recorre la cadena solo. Cambia el grupo y arrastra el último carbono para alargarla. Mira cuándo cambian la familia y el número.',
@@ -1090,6 +1142,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'seis-olores-3d': ['alcohol-fenol-eter', 'aldehido-cetona', 'acido-ester', 'amina-amida-nitrilo'],
       'grupo-en-la-cadena': ['nombrar-monofuncional'],
       'misma-formula': ['isomeria-funcion'],
     },

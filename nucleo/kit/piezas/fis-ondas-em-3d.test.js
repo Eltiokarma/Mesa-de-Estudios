@@ -19,7 +19,7 @@ test('el respaldo es un SVG sano y puro en todos los casos, con los tres nombres
 
 test('el alt dice los números del motor y si el dibujo está a escala', () => {
   const alt = caso => P.alt(O.escena({ caso, ang: 0, t: 0 }).datos);
-  assert.match(alt('radio'), /100 MHz.*λ = 3 m.*1000 λ: dibujo sin escala/);
+  assert.match(alt('radio'), /f = 1,5 MHz.*λ = 200 m.*En 3 km caben 15 λ: dibujo sin escala/);
   assert.match(alt('horno'), /2,45 GHz.*12,2 cm.*dibujo a escala/);
   assert.match(alt('remoto'), /940 nm/); assert.match(alt('placa'), /0,02 nm/);
 });

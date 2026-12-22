@@ -7,9 +7,11 @@
  * nucleo/sistemas3d.js, que usa plantillas/matrices/motor.js.
  *
  * datos = lo que da Sistemas3D.escena(valores).datos (ver su encabezado); vista: { giro, inclinacion } es opcional.
- * Colores: la ecuación 1 en carmín (c-h), la 2 en verde (c-d) y la 3 en azul (AZUL). El naranja, el turquesa y el violeta
- * son x, y, z en la unidad, por eso no se usan aquí. Lo que comparten los tres va en tinta y grueso; las rectas de dos en
- * dos, en tinta, delgadas y cortadas. Dos ecuaciones que son el mismo plano se pintan en franjas de sus colores.
+ * Colores (corrección del 22 dic 2026): la ecuación 1 en carmín (c-h), la 2 en verde (c-d) y la 3 en tinta, con el plano
+ * rayado. El naranja, el turquesa y el violeta son x, y, z en la unidad, por eso no se usan aquí, y de los cinco colores
+ * del sistema solo quedan dos libres: la tercera ecuación se distingue por el trazo (rayas), no por un sexto color. Es el
+ * mismo trío de la mesa «Tres planos» (alg-planos-3d). Lo que comparten los tres va en tinta y grueso; las rectas de dos
+ * en dos, en tinta, delgadas y cortadas. Dos ecuaciones que son el mismo plano se pintan en franjas de sus colores.
  * Los objetos son de prueba (data-prueba en el respaldo), armados con código.
  */
 (function (root, fabrica) {
@@ -22,9 +24,8 @@
 })(typeof self !== 'undefined' ? self : this, function (Kit) {
   'use strict';
   const rad = g => g * Math.PI / 180;
-  const AZUL = '#1f64b8', AZUL_OSC = '#7fb4f5';
-  const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c', 'c-d': '#3d6b0c', 'c-f': '#6b3dbd', 'ec-3': AZUL };
-  const EC = ['c-h', 'c-d', null];
+  const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c', 'c-d': '#3d6b0c', 'c-f': '#6b3dbd' };
+  const EC = ['c-h', 'c-d', null];   // null: tinta y rayas
   const OBJ = {
     madera: '#dcc7a6', maderaOsc: '#5a4a3e', vidrio: '#cfe4ea', tela: '#f3eee4', colcha: '#c9bfcf', almohada: '#fbf8f1', metal: '#a9afb6',
     lampara: '#f4d98c', mesa: '#c9a883', papel: '#f6f0e1', loza: '#ebe5da', cafe: '#54443b', lapiz: '#e7c34a', asfalto: '#97929a',
@@ -63,18 +64,36 @@
     };
     return Array.from({ length: n }, (_, i) => cortar(cortar(pts, lo + (hi - lo) * i / n, 1), lo + (hi - lo) * (i + 1) / n, -1)).filter(P => P.length >= 3);
   }
+  // Rayas de un polígono convexo: segmentos parejos que lo cruzan de lado a lado, perpendiculares a su lado mayor. Son el
+  // trazo de la ecuación 3.
+  const PASO_RAYA = 0.3;
+  function rayas(pts, paso = PASO_RAYA) {
+    let u = null, L = 0;
+    pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length], v = q.map((x, j) => x - p[j]), l = Math.hypot(...v); if (l > L) { L = l; u = v.map(x => x / l); } });
+    if (!u) return [];
+    const s = q => q[0] * u[0] + q[1] * u[1] + q[2] * u[2], S = pts.map(s), lo = Math.min(...S), hi = Math.max(...S), out = [];
+    const k = Math.max(2, Math.round((hi - lo) / paso));
+    for (let i = 1; i < k; i++) {
+      const c = lo + (hi - lo) * i / k, corte = [];
+      pts.forEach((p, j) => { const q = pts[(j + 1) % pts.length], a = s(p) - c, b = s(q) - c; if ((a > 0) !== (b > 0)) corte.push(p.map((x, m) => x + (q[m] - x) * a / (a - b))); });
+      if (corte.length === 2) out.push(corte);
+    }
+    return out;
+  }
+  // Las rayas de la escena: solo la ecuación 3 cuando su plano va entero (en franjas, la tinta ya es una de las tiras).
+  const rayasDe = d => d.grupos.filter(g => g.length === 1 && EC[g[0]] === null).flatMap(g => rayas(d.planos[g[0]].puntos));
   // Lo que se pinta de cada plano: un grupo de una ecuación va entero; uno de varias, en franjas alternadas.
   const TIRAS = 12;
   const panos = d => d.grupos.flatMap(g => (g.length === 1 ? [{ ec: g[0], polis: [d.planos[g[0]].puntos] }]
     : g.map((ec, m) => ({ ec, polis: franjas(d.planos[g[0]].puntos, TIRAS).filter((_, i) => i % g.length === m) }))));
   // Las rectas de dos en dos, sin repetir la misma (dos ecuaciones iguales cortan a la tercera en una sola recta).
-  const mallas = d => d.objetos.length + d.grupos.length * 3 + d.rectas.length * CORTES + (d.comun ? 1 : 0) + (d.punto ? 1 : 0) + 1;
+  const mallas = d => d.objetos.length + d.grupos.length * 3 + d.rectas.length * CORTES + (d.comun ? 1 : 0) + (d.punto ? 1 : 0) + 2;
   const CORTES = 7;
 
   // ---------- Respaldo plano ----------
   const n = x => Math.round(x * 100) / 100;
   const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const colPlano = i => (EC[i] ? `var(--${EC[i]}, ${VAR[EC[i]]})` : AZUL);
+  const colPlano = i => (EC[i] ? `var(--${EC[i]}, ${VAR[EC[i]]})` : 'currentColor');
   function plano(d) {
     const v = vistaDe(d), W = 320, H = 280, PX = 470 / DIST[d.caso];
     const p2 = p => { const q = girar(escena(d, p), v.giro, v.inclinacion); return [W / 2 + q[0] * PX, H / 2 - q[1] * PX, q[2]]; };
@@ -96,7 +115,7 @@
     return {
       W, H, objetos: d.objetos.slice().sort((a, b) => prof(a) - prof(b)).map(o => ({ mat: o.mat, puntos: silueta(esquinas(o)) })),
       planos: panos(d).flatMap(x => x.polis.map(P => ({ ec: x.ec, puntos: P.map(p2) }))),
-      rectas: d.rectas.map(r => r.tramo.map(p2)), comun: d.comun ? d.comun.map(p2) : null, punto: d.punto ? p2(d.punto) : null,
+      rayas: rayasDe(d).map(r => r.map(p2)), rectas: d.rectas.map(r => r.tramo.map(p2)), comun: d.comun ? d.comun.map(p2) : null, punto: d.punto ? p2(d.punto) : null,
       rotulos: d.planos.map((p, i) => ({ ec: i, texto: p.ec, en: p2(p.rotulo) })),
     };
   }
@@ -105,6 +124,7 @@
     const ln = ([a, b], extra) => `<line x1="${n(a[0])}" y1="${n(a[1])}" x2="${n(b[0])}" y2="${n(b[1])}" stroke="currentColor" ${extra}/>`;
     for (const o of pl.objetos) out.push(`<polygon class="kit-escenario" data-prueba="1" points="${pts(o.puntos)}" fill="${/^ec/.test(o.mat) ? colPlano(+o.mat[2] - 1) : OBJ[o.mat]}"${/^ec/.test(o.mat) ? ' fill-opacity="0.35"' : ''} stroke="currentColor" stroke-opacity="0.35" stroke-width="0.8"/>`);
     for (const p of pl.planos) out.push(`<polygon class="kit-plano" points="${pts(p.puntos)}" fill="${colPlano(p.ec)}" fill-opacity="0.3" stroke="${colPlano(p.ec)}" stroke-width="1.4" stroke-linejoin="round"/>`);
+    for (const r of pl.rayas) out.push(ln(r, 'class="kit-raya" stroke-width="1" stroke-opacity="0.5"'));
     for (const r of pl.rectas) out.push(ln(r, 'class="kit-par" stroke-width="1.8" stroke-dasharray="6 4"'));
     if (pl.comun) out.push(ln(pl.comun, 'class="kit-comun" stroke-width="5" stroke-linecap="round"'));
     if (pl.punto) out.push(`<circle class="kit-comun" cx="${n(pl.punto[0])}" cy="${n(pl.punto[1])}" r="7" fill="currentColor"/>`);
@@ -121,8 +141,8 @@
     distancia: d => DIST[d.caso] || 8.5,
     tocar: o => (o && o.userData && o.userData.dice) || '',
     construir(T, grupo, d, e, h) {
-      const tinta = h.varCss('--ink', '#2d2340'), azul = h.oscuro() ? AZUL_OSC : AZUL;
-      const color = i => (EC[i] ? h.varCss(`--${EC[i]}`, VAR[EC[i]]) : azul);
+      const tinta = h.varCss('--ink', '#2d2340');
+      const color = i => (EC[i] ? h.varCss(`--${EC[i]}`, VAR[EC[i]]) : tinta);
       const V = p => new T.Vector3(...escena(d, p)), tocables = [], SEG = h.SEG;
       // Las partes que son el plano mismo (tapas, lonas) llevan el color de su ecuación, aclarado.
       const claro = c => `#${new T.Color(c).lerp(new T.Color('#fffaf0'), 0.3).getHexString()}`;
@@ -149,6 +169,12 @@
         b.setAttribute('position', new T.Float32BufferAttribute(P.concat([P[0]]).flatMap(q => escena(d, q)), 3));
         grupo.add(new T.Line(b, new T.LineBasicMaterial({ color: new T.Color(color(y[0])) })));
       }
+      // El trazo de la ecuación 3: rayas en tinta sobre su plano.
+      const ry = rayasDe(d);
+      if (ry.length) {
+        const b = new T.BufferGeometry(); b.setAttribute('position', new T.Float32BufferAttribute(ry.flatMap(r => r.flatMap(q => escena(d, q))), 3));
+        grupo.add(new T.LineSegments(b, new T.LineBasicMaterial({ color: new T.Color(tinta), transparent: true, opacity: 0.6 })));
+      }
       // Rectas de dos en dos: trazos cortos, para que no se confundan con la recta común.
       for (const r of d.rectas) {
         const a = V(r.tramo[0]), v = V(r.tramo[1]).sub(a);
@@ -158,11 +184,11 @@
       if (d.comun) { comun = h.barra(V(d.comun[0]), V(d.comun[1]), 0.05, tinta); comun.userData.dice = 'La recta común: cada punto suyo cumple las tres ecuaciones.'; }
       if (d.punto) { comun = new T.Mesh(new T.SphereGeometry(0.11, SEG, SEG / 2), h.material(tinta)); comun.position.copy(V(d.punto)); comun.userData.dice = `${d.que}.`; }
       if (comun) { grupo.add(comun); tocables.push(comun); }
-      d.planos.forEach((p, i) => { const el = h.etiqueta(V(p.rotulo), p.ec, EC[i] ? { color: EC[i] } : {}); if (!EC[i]) el.style.color = azul; });
+      d.planos.forEach((p, i) => h.etiqueta(V(p.rotulo), p.ec, EC[i] ? { color: EC[i] } : {}));
       return { tocables, aria: alt(d) };
     },
   };
   const montar = (el, op) => Kit.vivo3d.montar(el, SPEC, op);
 
-  return { id: 'alg-sistemas-3d', dibujar, alt, montar, plano, girar, franjas, mallas, OBJ, VAR, VISTA };
+  return { id: 'alg-sistemas-3d', dibujar, alt, montar, plano, girar, franjas, rayas, mallas, OBJ, VAR, EC, VISTA };
 });

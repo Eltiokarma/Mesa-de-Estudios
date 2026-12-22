@@ -26,7 +26,9 @@
   const DIBUJADAS = 2.5, LARGO = 3.2, X0 = -LARGO / 2, PASO = LARGO / DIBUJADAS, AMP = 0.62, PRUEBA = 1.25, N = 24;
   // Cada lugar: su onda (por f o por λ, como se la conoce) y el camino real de la fuente a lo que la recibe.
   const LUGAR = {
-    radio: { onda: ['f', 100, 'MHz'], camino: 3000, en: 'una antena en un cerro que transmite a una radio' },
+    // Radio AM de 1,5 MHz (λ = 200 m; 15 λ en 3 km). Hasta el 22 dic era una FM de 100 MHz (λ = 3 m): el caso de la Predice de la
+    // idea 3. Una FM cercana (96 MHz, 3,1 m) dejaba la respuesta a la vista, porque las opciones difieren en potencias de diez.
+    radio: { onda: ['f', 1.5, 'MHz'], camino: 3000, en: 'una antena de radio AM en un cerro que transmite a una radio' },
     horno: { onda: ['f', 2.45, 'GHz'], camino: 0.306, en: 'el interior de un horno microondas' },
     remoto: { onda: ['l', 940, 'nm'], camino: 3, en: 'un control remoto que apunta a un televisor' },
     sol: { onda: ['l', 550, 'nm'], camino: 1.5e11, en: 'la luz del Sol que llega a un girasol' },
@@ -51,7 +53,7 @@
     if (m >= 10) { m /= 10; e += 1; }
     return m === 1 ? `10${sup(e)}` : `${f(m, 1)} × 10${sup(e)}`;
   }
-  const textoF = h => (h < 1e9 ? `${f(h / 1e6, 0)} MHz` : h < 1e12 ? `${f(h / 1e9)} GHz` : `${num(h)} Hz`);
+  const textoF = h => (h < 1e9 ? `${f(h / 1e6, 1)} MHz` : h < 1e12 ? `${f(h / 1e9)} GHz` : `${num(h)} Hz`);
   const textoL = l => (l >= 1 ? `${f(l, 1)} m` : l >= 1e-2 ? `${f(l * 100, 1)} cm` : `${f(l * 1e9)} nm`);
   const textoD = d => (d >= 1e9 ? `${num(d / 1000)} km` : d >= 1000 ? `${f(d / 1000)} km` : d >= 1 ? `${f(d)} m` : `${f(d * 100, 1)} cm`);
 

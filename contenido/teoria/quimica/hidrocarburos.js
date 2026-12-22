@@ -29,11 +29,11 @@
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
   // El motor de plantillas/hidrocarburos da las posiciones 3D de la mesa «El enlace que gira» (conformacion).
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/hidrocarburos/motor.js'))
-    : fabrica(root.Kit, root.MotorHidrocarburos);
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/hidrocarburos/motor.js'), require('../../../nucleo/hidrocarburos3d.js'))
+    : fabrica(root.Kit, root.MotorHidrocarburos, root.Hidrocarburos3D);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, MH) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, MH, H3) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   const nC = { v: 'c-i', t: 'n' };
@@ -764,6 +764,13 @@
     const n = [['a', 'C', 0, 0], ['b', 'C', 1.3, 0], ['g0', g[0], -0.7, -0.85], ['g1', g[1], -0.7, 0.85], ['g2', g[2], 2.0, -0.85], ['g3', g[3], 2.0, 0.85]];
     return { n, e: [['a', 'b', 2, dobleColor], ['a', 'g0'], ['a', 'g1'], ['b', 'g2'], ['b', 'g3']] };
   }
+  // 1,2-dicloroetano en fórmula desarrollada (solo para «Predice», 22 dic 2026): C–C simple y tres grupos por carbono.
+  // g = [arriba-izq, abajo-izq, arriba-der, abajo-der]; el tercer grupo de cada carbono es un H hacia afuera.
+  function etanoCon(g) {
+    const n = [['a', 'C', 0, 0], ['b', 'C', 1.3, 0], ['g0', g[0], 0, -1.0], ['g1', g[1], 0, 1.0], ['g2', g[2], 1.3, -1.0], ['g3', g[3], 1.3, 1.0], ['h0', 'H', -1.0, 0], ['h1', 'H', 2.3, 0]];
+    return { n, e: [['a', 'b'], ['a', 'g0'], ['a', 'g1'], ['a', 'h0'], ['b', 'g2'], ['b', 'g3'], ['b', 'h1']] };
+  }
+  const DICLOROETANO = [mover(etanoCon(['Cl', 'H', 'Cl', 'H']), 0, 0, 'a'), mover(etanoCon(['Cl', 'H', 'H', 'Cl']), 4.9, 0, 'b')];
   const ALQ = {
     cis: { g: ['CH₃', 'H', 'CH₃', 'H'], lee: 'cis-but-2-eno: los dos CH₃ del mismo lado.', nombre: 'but-2-eno', tiene: true },
     trans: { g: ['CH₃', 'H', 'H', 'CH₃'], lee: 'trans-but-2-eno: los CH₃ en lados opuestos.', nombre: 'but-2-eno', tiene: true },
@@ -804,10 +811,11 @@
     titulo: 'Cis, trans y el espejo',
     temas: ['Isomería estructural y geométrica', 'Isomería óptica (solo San Marcos)'],
     pieza: 'quim-molecula',
-    // Lee (fase 2): qué significan cis y trans, y el espejo. No dice si el doble enlace deja girar (la predicción).
+    // Lee (fase 2): qué significan cis y trans, y el espejo. Dice que el enlace doble es rígido (lector en frío, 22 dic 2026:
+    // sin eso la predicción solo se adivinaba); no dice nada del enlace simple, que es lo que la predicción pregunta.
     lee: {
       tarjetas: [
-        { titulo: 'Arriba y abajo', texto: 'En el dibujo de un alqueno, cada carbono del doble enlace lleva dos grupos: uno arriba y otro abajo. Así se ve de qué lado queda cada grupo.' },
+        { titulo: 'Arriba y abajo', texto: 'En el dibujo de un alqueno, cada carbono del doble enlace lleva dos grupos: uno arriba y otro abajo. Así se ve de qué lado queda cada grupo. El enlace doble es rígido: un carbono no puede girar respecto del otro, y por eso cada grupo se queda de su lado.' },
         { titulo: 'Dos palabras del latín', texto: '«Cis» quiere decir «de este lado» y «trans», «al otro lado», como en «transandino», lo que cruza los Andes. En química dicen dónde quedan dos grupos iguales.' },
         { titulo: 'Tu mano en el espejo', texto: 'Tu mano izquierda es la imagen en el espejo de la derecha, y no encajan una sobre otra. Algunas moléculas son así: se llaman quirales.' },
         { titulo: 'Qué mirar al jugar', texto: 'El conteo revisa los dos grupos de cada carbono del doble. Fíjate si son distintos o iguales, y de qué lado quedan los CH₃.' },
@@ -821,20 +829,25 @@
       lectura: val => [vistaAlqViva(val).p.lee],
       minimo: 3,
       // Sin arrastre, a propósito: pasar un CH₃ de arriba abajo con el dedo actúa el giro alrededor del doble enlace,
-      // que la predicción enseña que no ocurre (QM-GIRO-DOBLE). Cis y trans se eligen como moléculas distintas.
+      // que no ocurre (QM-GIRO-DOBLE; lo dice la respuesta de la predicción). Cis y trans se eligen como moléculas distintas.
     },
+    // Predice (22 dic 2026, auditoría del laboratorio): antes preguntaba si el cis-but-2-eno se vuelve trans con girar.
+    // Las mesas 3D «Modelos sobre la mesada» y «El enlace que gira» muestran y dicen que el doble no gira: es su tema.
+    // Ahora pregunta la misma idea por el otro lado, en una molécula que ninguna mesa trae: con enlace simple, ¿hay cis
+    // y trans? Errores: QM-GIRO (un giro contado como isómero) y HC4 (cis-trans «por los halógenos»). La respuesta se
+    // comprobó aparte: la barrera de giro del C–C es de unos 12 a 20 kJ/mol y la del C=C, de unos 260 kJ/mol.
     predice: {
-      pregunta: 'A temperatura ambiente, ¿puede el cis-but-2-eno volverse trans solo con girar sus carbonos alrededor del doble enlace?',
-      voz: 'Piensa en qué deja girar y qué no.',
+      pregunta: 'El 1,2-dicloroeteno, con enlace doble, tiene un isómero cis y otro trans. El 1,2-dicloroetano lleva los mismos dos cloros (Cl), pero con enlace simple entre sus carbonos. ¿Tiene también cis y trans?',
+      voz: 'Compara el enlace entre los dos carbonos en cada molécula.',
       opciones: [
-        { id: 'c', texto: 'No: el doble enlace no deja girar; son dos isómeros', correcta: true },
-        { id: 'gira', texto: 'Sí: girar nunca crea isómeros', error: 'QM-GIRO-DOBLE', siFuera: 'Girar no crea isómeros en un enlace simple. El doble no gira sin romperse.' },
-        { id: 'dibujo', texto: 'Sí: cis y trans son el mismo dibujo volteado', error: 'QM-GIRO-DOBLE', siFuera: 'Voltear toda la molécula no cambia nada, cierto. Pero cis no se vuelve trans así.' },
+        { id: 'c', texto: 'No: el enlace simple gira y los dos dibujos son la misma molécula', correcta: true },
+        { id: 'lados', texto: 'Sí: los Cl quedan del mismo lado o en lados opuestos', error: 'QM-GIRO', siFuera: 'Serían dos isómeros si el enlace entre los carbonos no dejara girar. El enlace simple sí gira y lleva de un dibujo al otro.' },
+        { id: 'cloros', texto: 'Sí: con dos Cl siempre hay cis y trans', error: 'HC4', siFuera: 'Habría cis y trans si los dos carbonos estuvieran unidos por un enlace doble. Los Cl solos no lo deciden.' },
       ],
-      dibujo: figura([mover(alqueno(ALQ.cis.g), 0, 0, '')], { escala: 48, alto: 170 }),
-      revelar: figura([mover(alqueno(ALQ.cis.g), 0, 0, 'a'), mover(alqueno(ALQ.trans.g), 4.3, 0, 'b')], { escala: 30, alto: 170, textos: [{ x: 0.65, y: 1.5, t: 'cis' }, { x: 4.95, y: 1.5, t: 'trans' }, { x: 2.8, y: -1.35, t: 'el doble no gira', color: 'h' }] }),
-      coincide: 'Coincide: el doble enlace fija a los grupos en su lado.',
-      noCoincide: 'Para pasar de cis a trans habría que romper el doble enlace: no basta girar.',
+      dibujo: figura(DICLOROETANO, { escala: 30, alto: 170 }),
+      revelar: figura(DICLOROETANO, { escala: 30, alto: 170, textos: [{ x: 3.1, y: 1.9, t: 'el simple gira: una sola molécula', color: 'd' }] }),
+      coincide: 'Coincide: el enlace simple gira. El doble no gira, y por eso fija cis y trans.',
+      noCoincide: 'El enlace simple gira y lleva de un dibujo al otro. El doble no gira: por eso hay cis y trans.',
     },
     mira: {
       datos: figura([
@@ -850,6 +863,7 @@
       pasos: [
         { estado: { corte: 1 }, texto: 'cis y trans: los mismos átomos y las mismas uniones.', ecuacion: ['C₄H₈'] },
         { estado: { corte: 2 }, texto: 'Cada C del doble lleva dos grupos distintos: CH₃ y H.', ecuacion: ['CH₃ ≠ H en los dos carbonos'] },
+        { estado: { corte: 2 }, texto: 'El enlace doble no deja girar un carbono respecto del otro: por eso cis y trans son dos moléculas distintas.' },
         { estado: { corte: 3 }, texto: 'Butan-2-ol: un C con cuatro grupos distintos, y su espejo.', ecuacion: ['H, OH, CH₃, CH₂CH₃'] },
         { estado: { corte: 3 }, texto: 'En el espacio, esas dos versiones no se superponen: isómeros ópticos.' },
       ],
@@ -857,7 +871,7 @@
     regla: {
       // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q24): dos grupos distintos en cada carbono
       // dan dos isómeros; los nombres cis y trans piden un grupo comparable en cada extremo (si no, se usa E/Z).
-      texto: 'Un doble enlace da dos isómeros si cada carbono lleva dos grupos distintos; se llaman cis y trans cuando cada extremo tiene un grupo comparable, como un H a cada lado (si no, se usa E/Z). Un carbono con cuatro grupos distintos suele dar dos isómeros ópticos, uno espejo del otro.',
+      texto: 'Un enlace doble no deja girar un carbono respecto del otro. Por eso da dos isómeros si cada carbono lleva dos grupos distintos; se llaman cis y trans cuando cada extremo tiene un grupo comparable, como un H (si no, se usa E/Z). Un carbono con cuatro grupos distintos suele dar dos isómeros ópticos, uno espejo del otro.',
       ecuacion: ['cis: mismo lado', '   ·   ', 'trans: lados opuestos'],
       condicion: '«cuatro grupos distintos» es una guía, no un criterio universal: decide que la molécula y su espejo no se superpongan.',
       voz: 'Revisa los dos grupos de cada carbono antes de decidir.',
@@ -1198,17 +1212,70 @@
     return { datos: { atomos: e.atomos, enlaces: e.enlaces, pares: [], total: null, vista: { giro: 0, inclinacion: 15 }, escala: 0.6, simbolos: true }, estado: { dipolos: false, pares: false } };
   };
 
+  // Mesa 3D «Modelos sobre la mesada» (Mesa 7, 22 dic 2026; docs/3d.md): cinco parejas de modelos de bolas y varillas.
+  // Todo sale de nucleo/hidrocarburos3d.js: la figura (pieza quim-hidrocarburos-3d), la lectura y los retos usan el mismo
+  // número. El giro avanza solo; la lámina de vidrio deja ver qué átomos están en un mismo plano.
+  const CASOS_3D = [{ valor: 'simple', texto: 'Simple y doble' }, { valor: 'lados', texto: 'Cis y trans' }, { valor: 'cadena', texto: 'Zigzag y ramas' },
+    { valor: 'recto', texto: 'Doble y triple' }, { valor: 'anillos', texto: 'Dos anillos' }];
+  const m3 = v => H3.escena(v);
+  const pm = x => ({ v: 'c-f', t: `${f(x, 0)} pm` }), gr = x => ({ v: 'c-d', t: `${f(x, 0)}°` });
+  const mesaModelos = {
+    id: 'modelos-sobre-la-mesada', titulo: 'Modelos sobre la mesada', pieza: 'quim-hidrocarburos-3d',
+    consigna: 'Elige una pareja de modelos y míralos girar. En el etano gira solo una mitad. Pon la lámina de vidrio: ¿cuál modelo cabe entero?',
+    controles: [
+      { id: 'caso', etiqueta: 'Modelos', opciones: CASOS_3D, inicio: 'simple' },
+      { id: 'giro', etiqueta: 'Giro', color: 'c-d', min: 0, max: 360, paso: 15, inicio: 0, unidad: '°', decimales: 0, auto: { velocidad: 24, modo: 'repite' } },
+      { id: 'lamina', etiqueta: 'Lámina plana', opciones: [{ valor: 'no', texto: 'Quitar' }, { valor: 'si', texto: 'Poner' }], inicio: 'no' },
+    ],
+    dibujo: v => ({ datos: m3(v).datos, estado: {} }),
+    lectura: v => {
+      const e = m3(v), [a, b] = e.moleculas;
+      if (e.lamina) return [`Átomos en la lámina: ${a.nombre.toLowerCase()}, ${a.enPlano} de ${a.total}; ${b.nombre.toLowerCase()}, ${b.enPlano} de ${b.total}`];
+      if (e.caso === 'simple') return ['Etano a ', gr(e.giro), `: ${a.forma}. El doble del eteno no gira`];
+      if (e.caso === 'lados') return ['Entre los CH₃: cis, ', pm(a.distancia), '; trans, ', pm(b.distancia)];
+      if (e.caso === 'cadena') return [`Los dos son ${a.formula}: hierven a ${f(a.teb, 1)} °C y ${f(b.teb, 1)} °C`];
+      if (e.caso === 'recto') return ['Ángulo H–C–C: eteno, ', gr(a.angulo), '; etino, ', gr(b.angulo)];
+      return ['Desnivel entre carbonos: benceno, ', pm(a.desnivel), '; ciclohexano, ', pm(b.desnivel)];
+    },
+    // Retos comprobados con el mismo motor que arma los modelos (docs/teoria.md §4d).
+    invitaciones: [
+      { texto: 'Pon la lámina donde los dos modelos quepan enteros en ella.',
+        logrado: v => { const e = m3(v); return e.lamina && e.moleculas.every(m => m.plano); },
+        bien: 'El eteno y el etino son planos: todos sus átomos caen en la lámina.',
+        pista: 'Busca una pareja en la que ningún carbono tenga cuatro enlaces simples.' },
+      { texto: 'Encuentra el anillo que no tiene ni un átomo en la lámina.',
+        logrado: v => { const e = m3(v); return e.lamina && e.moleculas.some(m => m.enPlano === 0); },
+        bien: 'El ciclohexano se dobla en silla para conservar ángulos de 109,5°. El benceno es plano.',
+        pista: 'Elige «Dos anillos», pon la lámina y míralos de costado.' },
+      { texto: 'Detén el etano con los H de arriba justo entre los de abajo.',
+        logrado: v => { const e = m3(v); return e.caso === 'simple' && e.moleculas[0].forma === 'alternada'; },
+        // 22 dic 2026 (regla 3): el `bien` ya no dice que girar un enlace simple no crea otra molécula; eso pregunta
+        // ahora la Predice de la idea 5.
+        bien: 'Quedó alternado. Con 60° más, los H de arriba tapan a los de abajo.',
+        pista: 'Pausa el giro y llévalo a 60°, 180° o 300°.' },
+      { texto: 'Guarda dos parejas distintas en las que ambos modelos tengan la misma fórmula.',
+        logrado: (v, guardados) => new Set(guardados.filter(g => m3(g).mismaFormula).map(g => g.caso)).size >= 2,
+        bien: 'Son isómeros. En la cadena cambian las uniones; en cis y trans, solo el lado.',
+        pista: 'Toca cada modelo para ver su fórmula y compara las dos.' },
+      { texto: 'Guarda «Simple y doble» con dos giros distintos y compara el eteno.',
+        logrado: (v, guardados) => new Set(guardados.filter(g => g.caso === 'simple').map(g => g.giro % 360)).size >= 2,
+        bien: 'El eteno quedó igual: para girar su doble enlace habría que romper una parte.',
+        pista: 'Guarda un caso, cambia el giro y guarda otro.' },
+    ],
+  };
+
   return {
     unidad: 'quimica.hidrocarburos',
     version: '0.2.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/quim-molecula.js', '/plantillas/hidrocarburos/motor.js', '/nucleo/elementos.js', '/nucleo/kit/piezas/quim-molecula-3d.js'],
+    requiere: ['/nucleo/kit/piezas/quim-molecula.js', '/plantillas/hidrocarburos/motor.js', '/nucleo/elementos.js', '/nucleo/kit/piezas/quim-molecula-3d.js',
+      '/nucleo/hidrocarburos3d.js', '/nucleo/kit/piezas/quim-hidrocarburos-3d.js'],
     historia: {
       texto: 'Conocer la composición de una sustancia orgánica no bastaba para explicar sus propiedades: dos sustancias podían tener la misma fórmula y comportarse distinto. En 1874, van ’t Hoff propuso que los cuatro enlaces del carbono apuntan a los vértices de un tetraedro. Esa idea espacial ayudó a explicar los isómeros. Las fórmulas de cadenas que usamos hoy recogen esa historia.',
       pregunta: '¿Cómo pueden dos sustancias tener la misma fórmula y ser distintas?',
       fuente: { titulo: 'OpenStax, Organic Chemistry, §3.4 y §5.2', url: 'https://openstax.org/books/organic-chemistry/pages/3-4-naming-alkanes' },
     },
-    // Laboratorio (docs/teoria.md §4b): sin preguntas. Las dos 3D (el enlace que gira y el espejo que no encaja) van primero. La de la cadena es más rica que los juegos: junta fórmula
+    // Laboratorio (docs/teoria.md §4b): sin preguntas. Las tres 3D (los modelos sobre la mesada, el enlace que gira y el espejo que no encaja) van primero. La de la cadena es más rica que los juegos: junta fórmula
     // general, familias y anillos, con n de 1 a 8 y los casos que la idea no deja probar. La cuarta compara dos
     // estructuras cualesquiera. La lectura dice entradas y resultado, para que un caso guardado se lea solo.
     glosario: [
@@ -1252,6 +1319,9 @@
       { termino: 'alternada', formas: ['alternada', 'alternadas'],
         def: 'Conformación en la que los átomos de adelante caen entre los de atrás, a 60°: la más cómoda.',
         ver: ['eclipsada'] },
+      { termino: 'silla', formas: ['silla', 'en silla'],
+        def: 'Forma más estable del ciclohexano: sus carbonos suben y bajan por turnos, y el anillo no es plano.',
+        ejemplo: 'Cada carbono del ciclohexano conserva así sus ángulos de 109,5°.', ver: ['cicloalcano', 'conformación'] },
       { termino: 'anti', def: 'Conformación alternada del butano con sus dos CH₃ opuestos, a 180°: la más estable.', ver: ['gauche'] },
       { termino: 'gauche', def: 'Conformación alternada del butano con sus dos CH₃ a 60°, vecinos.', ver: ['anti'] },
       { termino: 'quiral', formas: ['quiral', 'quirales'],
@@ -1259,6 +1329,7 @@
         ejemplo: 'El CHFClBr, y también tu mano.', ver: ['isómero óptico'] },
     ],
     laboratorio: [
+      mesaModelos,
       {
         // Exploración libre en 3D (decisión de Gerson, 15 nov: sin predicciones; los retos son invitaciones).
         // Posiciones, φ, forma y distancia entre los CH₃ salen del motor de plantillas/hidrocarburos (conformacion).
@@ -1402,6 +1473,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'modelos-sobre-la-mesada': ['carbono-enlaces', 'aromaticos', 'isomeros-estructurales', 'cis-trans-optica'],
       'enlace-que-gira': [],
       'espejo-no-encaja': ['cis-trans-optica'],
       'cadena-que-crece': ['carbono-enlaces', 'formulas-cadenas'],

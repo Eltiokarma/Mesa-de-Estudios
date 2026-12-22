@@ -13,6 +13,37 @@ test('torre: qué hierve en cada plato, con los traslapes', () => {
   assert.deepEqual(R.hierven(350), ['diésel', 'residuo']);
   assert.ok(R.yDe(30) > R.yDe(350), 'arriba, lo más frío');
 });
+test('torre: en el plato se recoge lo que se condensa; los gases salen por arriba y el residuo por el fondo', () => {
+  // A mano, con los intervalos de la idea 1 (gases hasta 30, gasolina 30–200, queroseno 150–275, diésel 250–350, residuo
+  // sobre 350 °C): los gases nunca se condensan en la torre y el residuo nunca se evapora, así que ninguno «se recoge».
+  const p = T => R.enPlato(T);
+  assert.deepEqual(p(0), { recogen: [], arriba: true, fondo: false });
+  assert.deepEqual(p(25), { recogen: [], arriba: true, fondo: false });
+  assert.deepEqual(p(50).recogen, ['gasolina']);
+  assert.deepEqual(p(175).recogen, ['gasolina', 'queroseno']);
+  assert.deepEqual(p(225).recogen, ['queroseno']);
+  assert.deepEqual(p(250).recogen, ['queroseno', 'diésel']);
+  assert.deepEqual(p(300).recogen, ['diésel']);
+  assert.deepEqual(p(350), { recogen: ['diésel'], arriba: false, fondo: false });
+  assert.deepEqual(p(375), { recogen: [], arriba: false, fondo: true });
+  assert.deepEqual(p(400), { recogen: [], arriba: false, fondo: true });
+  // En cada temperatura del control (de 25 en 25) hay algo que señalar, y los tanques marcados son esos.
+  for (let T = 0; T <= 400; T += 25) {
+    const e = R.escena({ caso: 'torre', T }), q = p(T);
+    assert.deepEqual(e.datos.activos, q.arriba ? ['gases'] : q.fondo ? ['residuo'] : q.recogen, `${T} °C`);
+    assert.ok(e.datos.activos.length >= 1 && e.datos.activos.length <= 2);
+    assert.ok(!/hierv/.test(e.datos.alt), e.datos.alt);
+  }
+  assert.match(R.escena({ caso: 'torre', T: 400 }).datos.alt, /A 400 °C el residuo sigue líquido y sale por el fondo\./);
+  assert.match(R.escena({ caso: 'torre', T: 0 }).datos.alt, /A 0 °C nada se condensa: los gases salen por arriba\./);
+});
+test('torre: los cinco tanques quedan por delante o a los lados, y separados entre sí', () => {
+  // Tanque de radio 0,42 (0,5 cuando se marca) a 1,9 del eje. Los vecinos más juntos (gases y diésel, a 30°) distan
+  // 2 · 1,9 · sen(15°) = 0,98: más que 0,42 + 0,5 = 0,92, así que no se tocan ni con uno marcado.
+  assert.deepEqual(R.GRADOS, [35, 100, -80, 65, -35]);
+  for (const g of R.GRADOS) assert.ok(Math.abs(g) <= 100);
+  for (const a of R.SALIDA) for (const b of R.SALIDA) if (a !== b) assert.ok(Math.hypot(a.tanque[0] - b.tanque[0], a.tanque[2] - b.tanque[2]) > 0.92);
+});
 test('los intervalos son los de la teoría de la unidad', () => {
   require('./kit/piezas/recta.js');
   const u = require('../contenido/teoria/quimica/recursos-naturales.js'), m = u.laboratorio.find(x => x.id === 'dos-platos');
@@ -33,7 +64,8 @@ test('electrorrefinación: a la mitad del tiempo se deposita la mitad, y lo que 
   const a = R.escena({ caso: 'refino', w: 2, r: 90, t: 0 }), b = R.escena({ caso: 'refino', w: 2, r: 90, t: 0.5 });
   cerca(a.dep, 0); cerca(b.dep, 9);
   for (let i = 0; i < 6; i += 2) cerca(a.datos.cajas[i].tam[0] - b.datos.cajas[i].tam[0], b.datos.cajas[i + 1].tam[0] - a.datos.cajas[i + 1].tam[0]);
-  assert.ok(R.escena({ caso: 'refino', w: 8, r: 100, t: 1 }).datos.cajas[0].tam[0] > 0.05, 'el ánodo no desaparece');
+  // Caso más cargado de la mesa (ley 3 %, recuperación 100 %: 30 kg): el ánodo baja de 0,42 a 0,42 − 0,36 = 0,06.
+  cerca(R.escena({ caso: 'refino', w: 3, r: 100, t: 1 }).datos.cajas[0].tam[0], 0.06);
 });
 test('alto horno: 2 Fe, 3 C y 6 O en todo momento; al final cada C tiene dos O y los Fe están abajo', () => {
   for (const t of [0, 0.3, 0.5, 0.6, 1]) {

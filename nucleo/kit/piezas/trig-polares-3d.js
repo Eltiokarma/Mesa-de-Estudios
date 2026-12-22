@@ -34,7 +34,8 @@
   const escalon = q => q.k * ALTO;
   // Rótulos de cada caso: [punto, texto, color]. Los mismos en el plano y en 3D.
   function rotulos(d) {
-    if (d.caso === 'escalera') { const q = d.ps[d.k]; return [[[q.x, q.y, escalon(q) + 0.62], `z${sup(q.k)}: ${f(q.largo)} y ${f(q.giro)}°`, null], [[1.95, 0, 0.05], '0°', null]]; }
+    // El escalón k es zᵏ; el primero es z mismo, y su rótulo lo dice (auditoría del 22 dic: nada decía qué es z).
+    if (d.caso === 'escalera') { const q = d.ps[d.k]; return [[[q.x, q.y, escalon(q) + 0.62], `z${sup(q.k)}${q.k === 1 ? ' = z' : ''}: ${f(q.largo)} y ${f(q.giro)}°`, null], [[1.95, 0, 0.05], '0°', null]]; }
     const g = d.caso === 'grua', u = g ? 10 : 1, uni = g ? 'm' : 'km';
     // x e y no llevan rótulo: sus tramos turquesa se leen en la lectura, y con cuatro rótulos se tapaba la figura.
     return [[pol(d.r + 0.35, d.th, 0.75), `r = ${f(d.r * u)} ${uni}`, 'c-d'], [pol(1.5, -75, 0.05), `θ = ${f(d.th)}°`, 'c-o'], [[4.3, 0, 0.05], '0°', null]];
@@ -108,7 +109,7 @@
           const geo = new T.ExtrudeGeometry(sh, { depth: 0.06 * k, bevelEnabled: false }); geo.rotateX(-Math.PI / 2); geo.translate(0, -0.06 * k, 0);
           g.add(new T.Mesh(geo, mat(OBJ.madera)));
           const l = new T.Mesh(new T.BoxGeometry(p.largo * k, 0.03 * k, 0.05 * k), mat(cv('c-d'))); l.position.set(p.largo * k / 2, 0.015 * k, 0); g.add(l);
-          dice(g, `Escalón ${p.k}: mide ${f(p.largo)} y está girado ${f(p.giro)}°.`);
+          dice(g, `Escalón ${p.k}: es z${sup(p.k)}, mide ${f(p.largo)} y está girado ${f(p.giro)}°.`);
           pon(new T.SphereGeometry(0.05 * k, 12, 8), cv('c-i'), [p.x, p.y, 0.05]);   // la potencia, vista en el plano del piso
           if (p.k > 1) { const a = d.ps[p.k - 2]; tubo([a.x, a.y, 0.03], [p.x, p.y, 0.03], 0.014, cv('c-i')); }
           return g;

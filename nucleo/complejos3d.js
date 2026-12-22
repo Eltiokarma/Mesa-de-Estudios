@@ -7,7 +7,8 @@
  *     'escalera'   caracol: cada piso multiplica por i (90°); t es el piso. Plano complejo acostado, Re a la derecha, Im al fondo
  *     'lago'       un cerro con la cima en z y su reflejo en z̄. Plano complejo parado: el agua es el eje real
  *     'patio'      caminata z y después w = 2 − 2i; el mástil del final mide |z + w|
- *     'puente'     p(x) = (x − a)² + b²: el cable cuelga sobre los x reales y el arco, en x = a + si, toca el piso en a ± bi
+ *     'puente'     p(x) = (x − a)² + b²: el cable cuelga sobre los x reales y el arco, en x = a + si, toca el piso en a ± bi;
+ *                  la cuenta va escrita sobre el cable (out.altura), porque la unidad no enseña ecuaciones cuadráticas
  * Coordenadas: x a la derecha, y arriba, z hacia el que mira. En el puente la altura va a un tercio (ALTO).
  */
 (function (root, fabrica) {
@@ -29,6 +30,10 @@
     return `${men(re)} ${im < 0 ? '−' : '+'} ${c}i`;
   }
   const modulo = z => Math.hypot(z.re, z.im);
+  // El módulo como se lee: exacto si es entero; si no, la raíz y su valor redondeado (√2 ≈ 1,41).
+  function moduloTexto(z) { const n = z.re * z.re + z.im * z.im, r = Math.sqrt(n); return Number.isInteger(r) ? men(r) : `√${n} ≈ ${men(r)}`; }
+  // La altura del puente, (x − a)² + b², con los números de z = a + bi: «(x − 1)² + 4», «(x + 3)² + 9», «x² + 9».
+  const altura = z => `${z.re ? `(x ${z.re < 0 ? '+' : '−'} ${Math.abs(z.re)})²` : 'x²'} + ${z.im * z.im}`;
   // z multiplicado n veces por i, con el motor de la plantilla.
   function girado(z, n) { let q = z; for (let k = 0; k < n; k++) q = op('multiplicar', { z: q, w: { re: 0, im: 1 } }); return q; }
   // Punto del plano complejo acostado, a la altura h.
@@ -88,7 +93,7 @@
     } else if (caso === 'patio') {
       const s = op('sumar', { z, w: W }), ms = modulo(s), k1 = Math.min(1, t / 3), k2 = Math.max(0, Math.min(1, (t - 3) / 3)), k3 = Math.max(0, Math.min(1, (t - 6) / 1));
       const p = { re: z.re * k1 + W.re * k2, im: z.im * k1 + W.im * k2 };
-      out.res = s; out.moduloRes = ms; out.camina = p;
+      out.res = s; out.moduloRes = ms; out.moduloTexto = moduloTexto(s); out.camina = p;
       objetos.push({ tipo: 'caja', en: [0, -0.08, 0], tam: [11, 0.14, 8], mat: 'losa' });
       for (let x = -5; x <= 5; x++) if (x) curvas.push({ pts: [[x, 0, -4], [x, 0, 4]], mat: 'junta', r: 0.012 });
       for (let y = -3; y <= 3; y++) if (y) curvas.push({ pts: [[-5.5, 0, y], [5.5, 0, y]], mat: 'junta', r: 0.012 });
@@ -102,11 +107,11 @@
       flechas.push({ id: 's', de: [0, 0.12, 0], a: pl({ re: s.re * k3, im: s.im * k3 }, 0.12), color: 'c-f', rotulo: `z + w = ${texto(s)}`, oculta: k3 < 0.05 || ms === 0 });
       rotulos.push({ en: [5.5, 0.1, 0], texto: 'Re' }, { en: [0, 0.1, -4.2], texto: 'Im' });
       vista = { giro: -14, inclinacion: 50 }; distancia = 9.2; centro = [0, 0.6, 0]; escala = 0.45;
-      alt = `Una caminata en un patio: el tramo z = ${texto(z)} y el tramo w = ${texto(W)} terminan en ${texto(s)}, a ${men(ms)} del origen. El mástil mide lo mismo.`;
+      alt = `Una caminata en un patio: el tramo z = ${texto(z)} y el tramo w = ${texto(W)} terminan en ${texto(s)}, a ${moduloTexto(s)} del origen. El mástil mide lo mismo.`;
     } else {
       const L = z.im + 0.5, s = -L + 2 * L * t / T_MAX, q = { re: z.re, im: s };
       const c = op('conjugado', { z }), alto = im => (z.im * z.im - im * im) * ALTO;
-      out.res = c; out.s = s; out.p = z.im * z.im - s * s;
+      out.res = c; out.s = s; out.p = z.im * z.im - s * s; out.altura = altura(z);
       objetos.push({ tipo: 'caja', en: [0, -0.02, 0], tam: [11.4, 0.04, 8], mat: 'agua', op: 0.55 });
       const xm = 2.5, yT = (xm * xm + z.im * z.im) * ALTO, cable = [], arco = [];
       for (const sg of [-1, 1]) objetos.push({ tipo: 'caja', en: [z.re + sg * xm, yT / 2, 0], tam: [0.18, yT + 0.2, 0.36], mat: 'torre' });
@@ -115,11 +120,12 @@
       objetos.push({ tipo: 'esfera', en: [q.re, alto(s), -s], tam: [0.34, 0.34, 0.34], color: 'c-h', movil: true });
       objetos.push({ tipo: 'esfera', en: pl(z, 0), tam: [0.36, 0.36, 0.36], color: 'c-o', sobre: true }, { tipo: 'esfera', en: pl(c, 0), tam: [0.36, 0.36, 0.36], color: 'c-f', sobre: true });
       rotulos.push({ en: pl(z, 0.42), texto: texto(z), color: 'c-o' }, { en: pl(c, 0.42), texto: texto(c), color: 'c-f' }, { en: [5, 0.1, 0], texto: 'Re' }, { en: [0, 0.1, -4.1], texto: 'Im' });
+      rotulos.push({ en: [z.re, yT + 0.5, 0], texto: `altura = ${out.altura}` });
       vista = { giro: -32, inclinacion: 46 }; distancia = 9.4; centro = [0, 0.8, 0]; escala = 0.45;
-      alt = `Un puente: el cable, sobre los x reales, no baja al agua; el arco perpendicular la toca en ${texto(z)} y en ${texto(c)}.`;
+      alt = `Un puente: el cable dibuja la altura ${out.altura} sobre los x reales y no baja al agua; el arco perpendicular la toca en ${texto(z)} y en ${texto(c)}, donde esa cuenta da 0.`;
     }
     out.datos = { escena: caso, caso, forma: `${caso}|${val.a}|${val.b}`, vista, distancia, centro, escala, objetos, curvas, flechas, rotulos, alt };
     return out;
   }
-  return { escena, texto, girado, modulo, CASOS, W, PISO, ALTO, T_MAX };
+  return { escena, texto, girado, modulo, moduloTexto, altura, CASOS, W, PISO, ALTO, T_MAX };
 });

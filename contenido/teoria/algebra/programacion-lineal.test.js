@@ -205,9 +205,40 @@ test('los ejemplos de examen reparten la letra correcta y explican las otras cua
   assert.deepEqual(cuenta, { A: 5, B: 5, C: 5, D: 5, E: 5 });
 });
 
-test('laboratorio: las cuatro mesas de antes, con sus ids, y cada una en su idea', () => {
-  assert.deepEqual(def.laboratorio.map(m => m.id), ['techo-z', 'nivel-libre', 'region-movil', 'semiplano-libre']);
+test('laboratorio: la mesa 3D de los negocios, las tres de antes con sus ids, y cada una en su idea', () => {
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['cinco-negocios', 'nivel-libre', 'region-movil', 'semiplano-libre']);
   for (const m of def.laboratorio) assert.ok(def.laboratorioIdeas[m.id].every(id => IDS.includes(id)));
+  assert.deepEqual(Object.keys(def.laboratorioIdeas).sort(), def.laboratorio.map(m => m.id).sort());
+});
+// Auditoría del laboratorio (22 dic 2026): «El techo de Z» se retiró (repetía la mesa de los negocios y dejaba ver la
+// clave de la Predice de la idea 4). Su pieza ya no se carga, y lo que queda no muestra el caso de esa Predice.
+test('«El techo de Z» ya no está: ni la mesa, ni su pieza en `requiere`, ni el caso de la Predice de la idea 4 en las otras', () => {
+  assert.ok(!def.laboratorio.some(m => m.id === 'techo-z' || m.pieza === 'alg-techo-3d'));
+  assert.ok(!def.requiere.some(r => /alg-techo-3d/.test(r)));
+  const P3 = require('../../../nucleo/planes3d.js'), pred = def.ideas.find(i => i.id === 'recta-de-nivel').predice;
+  assert.match(liso(pred.pregunta), /5x \+ 2y/);
+  // Los vértices de la Predice, (8; 0), (8; 2), (6; 4) y (0; 7), no son los de ningún negocio, y ninguno usa Z = 5x + 2y
+  // ni un Z proporcional (las mismas rectas de nivel).
+  for (const [caso, c] of Object.entries(P3.CASOS)) {
+    const vs = P3.resuelto(caso).vs.map(v => v.p.join(';')).sort().join(' ');
+    assert.notEqual(vs, ['0;0', '8;0', '8;2', '6;4', '0;7'].sort().join(' '), caso);
+    assert.notEqual(c.objetivo[0] * 2, c.objetivo[1] * 5, caso);
+  }
+  // En «Z que gira y se desliza», p y q llegan hasta 4: Z = 5x + 2y no se puede armar.
+  const nivel = def.laboratorio.find(m => m.id === 'nivel-libre');
+  assert.ok(nivel.controles.find(c => c.id === 'p').max < 5);
+});
+test('«Cinco negocios»: cada restricción va escrita junto a su borde y los rótulos dicen qué cuentan x e y', () => {
+  const P3 = require('../../../nucleo/planes3d.js'), mesa = def.laboratorio.find(m => m.id === 'cinco-negocios');
+  const d = mesa.dibujo({ caso: 'pan', x: 3, y: 2, k: 0 }).datos;
+  assert.deepEqual(d.limites.map(l => l.texto), ['horno: x + y ≤ 10', 'harina: 2x + 3y ≤ 24']);
+  assert.equal(d.x.nombre, 'bandejas de pan francés'); assert.equal(d.y.nombre, 'bandejas de pan dulce');
+  assert.equal(mesa.dibujo({ caso: 'chacra', x: 1, y: 1, k: 0 }).datos.x.nombre, 'parcela de papa');
+  // Todas las restricciones de los cinco negocios quedan rotuladas (las dos del almacén, en un solo rótulo).
+  for (const [caso, c] of Object.entries(P3.CASOS)) {
+    const txt = mesa.dibujo({ caso, x: 3, y: 2, k: 0 }).datos.limites.map(l => l.texto).join(' | ');
+    for (const l of c.limites) assert.ok(txt.includes(P3.escrita(l)), `${caso}: falta ${P3.escrita(l)}`);
+  }
 });
 
 // Las cuentas de los 75 ejemplos (10 dic, auditoría): cada igualdad y cada comparación escrita en `ecuacion` se rehace

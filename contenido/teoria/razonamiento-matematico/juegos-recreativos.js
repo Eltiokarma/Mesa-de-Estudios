@@ -1983,7 +1983,61 @@
     { termino: 'contorno', def: 'La línea que rodea una figura por fuera: en un cuadrado, sus cuatro lados.',
       formas: ['contorno', 'contornos'], simple: 'El borde de una figura.',
       ejemplos: ['El marco de una foto sigue su contorno.', 'El contorno de un cuadradito de cerillas son 4 cerillas.', 'Si al contorno le falta un lado, la figura queda abierta.'] },
+    { termino: 'tetraedro', def: 'Cuerpo de cuatro caras triangulares. El regular tiene seis aristas del mismo largo.',
+      formas: ['tetraedro', 'tetraedros'], simple: 'Una pirámide de cuatro triángulos.',
+      ejemplos: ['Un tetraedro se apoya sobre cualquiera de sus caras.', 'Seis cerillas forman las aristas de un tetraedro.', 'Un tetraedro tiene cuatro puntas.'] },
   ];
+  // ---------- Laboratorio: dados y cerillas en 3D (Mesa 7, 22 dic 2026) ----------
+  // Todo sale de nucleo/recreativos3d.js: la figura, la lectura y los retos usan el mismo número. La torre es de cuatro
+  // dados y el dado rueda en redondo: no son los casos de las Predice (pila de tres, fila de tres, nueve vuelcos en línea).
+  // «Cerillas» es otro acertijo (cuatro triángulos con 6 cerillas: el tetraedro del glosario), no el de la idea 6, que
+  // cuenta y rompe cuadrados de una cuadrícula: por eso la mesa no figura bajo esa idea (laboratorioIdeas), que conserva
+  // su propio juego en el laboratorio, y la consigna y el reto 6 dicen qué acertijo es.
+  const motor3d = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/recreativos3d.js') : (typeof self !== 'undefined' ? self : globalThis).Recreativos3d);
+  const e3 = val => motor3d().escena(val);
+  const mesaRecreativos3d = {
+    id: 'dados-y-cerillas-3d', titulo: 'Dados y cerillas en el espacio', pieza: 'rm-recreativos-3d',
+    consigna: 'Elige un juego y gíralo. En los dados, cambia la cara de arriba. Las cerillas son otro acertijo: cuatro triángulos iguales con solo 6.',
+    controles: [
+      { id: 'caso', etiqueta: 'Juego', opciones: [{ valor: 'torre', texto: 'Torre de dados' }, { valor: 'rincon', texto: 'Dado en el rincón' }, { valor: 'rueda', texto: 'Dado que rueda' }, { valor: 'cerillas', texto: 'Cerillas' }], inicio: 'torre' },
+      { id: 'n', etiqueta: 'Arriba', min: 1, max: 6, paso: 1, inicio: 5, decimales: 0 },
+      { id: 't', etiqueta: 'Avance', min: 0, max: 12, paso: 0.25, inicio: 0, decimales: 2, auto: { velocidad: 1.2, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: e3(val).datos, estado: {} }),
+    lectura: val => {
+      const r = e3(val);
+      if (val.caso === 'torre') return ['Las caras tapadas suman ', TT, ' = ', F(r.T)];
+      if (val.caso === 'rincon') return ['A la vista quedan ', VV, ' = ', F(r.V), ' puntos'];
+      if (val.caso === 'rueda') return ['Tras ', pl(r.hechos, 'vuelco', 'vuelcos'), ', arriba está el ', F(r.arriba)];
+      return ['Cuatro triángulos iguales con ', CC, ' = ', I(r.c), ' cerillas'];
+    },
+    invitaciones: [
+      { texto: 'Haz que las caras tapadas de la torre sumen 25.',
+        logrado: val => val.caso === 'torre' && e3(val).T === 25,
+        bien: 'Tres dados tapan 7 cada uno; el de arriba solo tapa el 4.',
+        pista: 'Los tres dados de abajo siempre tapan 21 puntos.' },
+      { texto: 'Guarda dos torres cuyas caras de arriba sean opuestas, como el 2 y el 5.',
+        logrado: (val, gs) => val.caso === 'torre' && gs.some(q => q.caso === 'torre' && q.n === val.n) && gs.some(q => q.caso === 'torre' && q.n + val.n === 7),
+        bien: 'Entre las dos torres tapan 49 puntos: siete pares de opuestas.',
+        pista: 'Guarda una, pon arriba la cara opuesta y guarda la otra.' },
+      { texto: 'En el rincón, consigue que se vean 15 puntos.',
+        logrado: val => val.caso === 'rincon' && e3(val).V === 15,
+        bien: 'Se ven 6, 5 y 4; las tapadas son sus opuestas.',
+        pista: 'Las caras tapadas deben ser las de menos puntos.' },
+      { texto: 'Pausa el dado que rueda cuando complete su primera vuelta a las cuatro casillas.',
+        logrado: val => val.caso === 'rueda' && e3(val).hechos === 4,
+        bien: 'Volvió a su casilla, pero no a su posición: arriba hay otro número.',
+        pista: 'La primera vuelta termina con el vuelco 4.' },
+      { texto: 'Haz rodar el dado hasta que quede igual que al inicio.',
+        logrado: val => val.caso === 'rueda' && e3(val).igual,
+        bien: 'Hacen falta tres vueltas, es decir, 12 vuelcos.',
+        pista: 'Compara el número de arriba al terminar cada vuelta. Avanza hasta el final.' },
+      { texto: 'Pausa las cerillas cuando los cuatro triángulos se armen con solo 6.',
+        logrado: val => val.caso === 'cerillas' && e3(val).cerrado,
+        bien: 'Es un tetraedro: en el espacio, cada cerilla es lado de dos triángulos.',
+        pista: 'Espera a que las tres puntas se junten arriba.' },
+    ],
+  };
   const IDEAS = [domino, puntos, dados, aLaVista, dadoRueda5, cerillas];
 
   // ====================================================================================================================
@@ -1992,7 +2046,7 @@
     version: '0.4.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-juegos.js'],
+    requiere: ['/nucleo/kit/piezas/rm-juegos.js', '/nucleo/recreativos3d.js', '/nucleo/kit/piezas/rm-recreativos-3d.js'],
     // Tabla de letras (molde §0.4): cada letra con un solo significado en la unidad.
     letras: {
       n: 'el número más alto de un dominó (doble n)',
@@ -2009,6 +2063,8 @@
       Q: 'cuántos cuadrados hay',
     },
     glosario: GLOSARIO,
+    laboratorio: [mesaRecreativos3d],
+    laboratorioIdeas: { 'dados-y-cerillas-3d': ['dados', 'a-la-vista', 'dado-que-rueda'] },
     historia: {
       texto: 'Henry Dudeney, un inglés que nunca fue a la universidad, publicó durante cuarenta años acertijos en diarios y revistas. Muchos usaban fichas de dominó, dados, cerillas y tableros. Su secreto para resolverlos era el de esta unidad: antes de contar, fijar bien qué cuenta como distinto y qué se ve.',
       pregunta: '¿Qué cuenta como distinto en cada juego?',

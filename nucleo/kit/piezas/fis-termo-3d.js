@@ -9,7 +9,9 @@
  *
  * escenario(d) arma la lista de formas del cuadro ({ id, f, en, tam, rot, mat, op, col, dice }), las flechas y los rótulos; el
  * respaldo plano y el 3D dibujan esa misma lista. En un caso la lista tiene siempre las mismas formas, así `mover` solo cambia
- * posiciones y tamaños. Colores de la unidad: P naranja, V turquesa, T carmín, Q violeta; W y ΔU en tinta (ΔU más tenue).
+ * posiciones y tamaños. Colores de la unidad: P naranja, V turquesa, T carmín, Q violeta; W y ΔU en tinta, sin color propio,
+ * y separados por la forma (auditoría del laboratorio, 22 dic): W es un bloque macizo y ΔU, un bloque hueco con rayas, igual
+ * que en las barras de la pieza 2D «fis-termo».
  * Los objetos son de prueba, armados con código.
  */
 (function (root, fabrica) {
@@ -40,6 +42,13 @@
   }
   const alt = d => d.alt || 'Un gas en un cilindro de taller, con la energía que entra y a dónde va.';
   const L_J = 0.003;                              // flechas: metros por joule, la misma escala en los cinco casos
+  // Rayas del bloque de ΔU: una cada RAYA metros de alto, maciza en su mitad de abajo. Quedan fijas mientras el bloque crece.
+  const RAYA = 0.02, RAYAS_MAX = 24;
+  function rayas(alto) {
+    const out = [];
+    for (let i = 0; i < RAYAS_MAX && i * RAYA < alto - 1e-9; i++) out.push([i * RAYA, Math.min(alto, i * RAYA + RAYA / 2)]);
+    return out;
+  }
 
   function escenario(d) {
     const F = [], flechas = [], rot = [], R = d.rotulos || {};
@@ -76,15 +85,17 @@
     const c = d.columnas, xA = d.caso === 'motor' ? 0.17 : 0.15, xB = xA + 0.095, zc = 0.06, a = 0.06;
     caja('baseCol', [(xA + xB) / 2, 0.006, zc], [0.22, 0.012, 0.1], 'aceroOsc');
     for (const [n, x] of [['A', xA], ['B', xB]]) caja(`tubo${n}`, [x, 0.012 + c.tope / 2, zc], [a + 0.012, c.tope, a + 0.012], 'vidrio', { op: 0.22 });
-    const TINTE = { Q: ['c-f', 1], Qf: ['c-f', 0.55], W: ['tinta', 1], dU: ['tinta', 0.4] };
+    // ΔU es hueco y rayado: en el 3D, un bloque del color del papel con rayas macizas de tinta; en el respaldo plano, hueco.
+    const TINTE = { Q: ['c-f', 1], Qf: ['c-f', 0.55], W: ['tinta', 1], dU: ['tinta', 0.12] };
     const DICE = { Q: 'El calor que entró.', Qf: 'El calor que el motor echó al agua.', W: 'La energía que pasó como trabajo.', dU: 'Lo que subió la energía interna del gas.' };
     const bloque = (s, x, y) => caja(`col-${s.id}`, [x, y + s.alto / 2, zc], [a, s.alto, a], null, { col: TINTE[s.id][0], op: TINTE[s.id][1], dice: DICE[s.id] });
     bloque(c.entra, xA, 0.012);
     rotulo(c.entra.id + '-entra', [xA - 0.02, 0.012 + c.tope + 0.035, zc], c.entra.rotulo, c.entra.id === 'Q' ? 'c-f' : null);
     let y = 0.012;
-    // Los rótulos de lo que sale van a la derecha, siempre a la altura del bloque lleno y separados entre sí.
+    // Los rótulos de lo que sale van a la derecha, siempre a la altura del bloque lleno y separados entre sí. En el motor van
+    // más afuera: «Qfrío = 23,25 J» es más largo y tapaba su bloque.
     let yr = -1;
-    c.sale.forEach((s, i) => { bloque(s, xB, y); yr = Math.max(0.04, yr + 0.085, y + s.alto / 2); rotulo(s.id, [xB + 0.145, yr, zc], s.rotulo, s.id === 'Qf' ? 'c-f' : null); y += s.alto; });
+    c.sale.forEach((s, i) => { bloque(s, xB, y); yr = Math.max(0.04, yr + 0.085, y + s.alto / 2); rotulo(s.id, [xB + (d.caso === 'motor' ? 0.185 : 0.145), yr, zc], s.rotulo, s.id === 'Qf' ? 'c-f' : null); y += s.alto; });
 
     if (d.caso === 'motor') maquina(); else cilindro();
 
@@ -195,7 +206,7 @@
     const pl = plano(d), out = [], lin = l => l.map(p => `${n1(p[0])},${n1(p[1])}`).join(' ');
     for (const { f, pts } of pl.formas) {
       out.push(f.f === 'toro' ? `<polygon points="${lin(pts)}" fill="none" stroke="${pinta(f)}" stroke-width="${f.id === 'llanta' || f.id === 'volante' ? 5 : 2}"/>`
-        : `<polygon data-prueba="1" points="${lin(pts)}" fill="${pinta(f)}" fill-opacity="${f.op || 1}" stroke="currentColor" stroke-opacity="0.35" stroke-width="0.8"/>`);
+        : `<polygon data-prueba="1" points="${lin(pts)}" fill="${pinta(f)}" fill-opacity="${f.op || 1}" stroke="currentColor" stroke-opacity="${f.id === 'col-dU' ? 1 : 0.35}" stroke-width="${f.id === 'col-dU' ? 1.6 : 0.8}"/>`);
     }
     for (const p of pl.particulas) out.push(`<circle cx="${n1(p[0])}" cy="${n1(p[1])}" r="1.2" fill="${OBJ.aceroOsc}"/>`);
     for (const f of pl.flechas) {
@@ -243,10 +254,12 @@
         toro: f => new T.TorusGeometry(1, f.id === 'llanta' || f.id === 'volante' ? 0.09 : f.tam[0] < 0.03 ? 0.4 : 0.05, 8, f.tam[0] < 0.03 ? 6 : 36),
       };
       const mallas = s.formas.map(f => {
-        const o = f.op && f.op < 1 ? { transparent: true, opacity: f.op, depthWrite: f.id.startsWith('col-') } : {};
+        // El bloque de ΔU es del color del papel, opaco, y encima lleva sus rayas de tinta: rayado en claro y en oscuro.
+        const rayado = f.id === 'col-dU';
+        const o = !rayado && f.op && f.op < 1 ? { transparent: true, opacity: f.op, depthWrite: f.id.startsWith('col-') } : {};
         if (f.id === 'pared' || f.id === 'balde') o.side = T.DoubleSide;
         // En tema oscuro la tinta es clara: el tablero se oscurece para que W y ΔU resalten.
-        const c = f.col ? color(f.col) : f.mat === 'panel' && h.oscuro() ? '#5b5560' : OBJ[f.mat];
+        const c = rayado ? h.varCss('--card', '#fffaf6') : f.col ? color(f.col) : f.mat === 'panel' && h.oscuro() ? '#5b5560' : OBJ[f.mat];
         const m = new T.Mesh(geo[f.f](f), f.luz ? new T.MeshBasicMaterial({ color: new T.Color(c) }) : h.material(c, o));
         if (f.orden) m.renderOrder = f.orden;
         // El tablero y lo que cuelga o se apoya en él no se dibujan cuando se mira desde atrás: taparían las máquinas.
@@ -255,6 +268,10 @@
           m.onBeforeRender = () => { const ve = Math.cos(grupo.rotation.y) * Math.cos(grupo.rotation.x) > 0; m.material.opacity = ve ? 1 : 0; m.material.depthWrite = ve; };
         }
         if (f.dice) { m.userData.dice = true; m.userData.texto = f.dice; }
+        if (rayado) {
+          const r = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), h.material(color('tinta')), RAYAS_MAX);
+          r.count = 0; r.frustumCulled = false; m.add(r); m.userData.rayas = r;
+        }
         grupo.add(m); return m;
       });
       const sobre = m => { m.material.depthTest = false; m.material.transparent = true; m.renderOrder = 10; grupo.add(m); return m; };
@@ -289,6 +306,12 @@
         m.visible = f.tam[1] > 2e-5;
         if (f.calor !== undefined) m.material.color.copy(q.frio).lerp(q.calor, 0.75 * f.calor);
         if (f.id === 'gas') m.userData.texto = f.dice;
+        if (m.userData.rayas) {
+          // Las rayas viven dentro de la caja de ΔU (de −0,5 a 0,5 de su alto): cada una en su tramo, un poco más ancha.
+          const r = m.userData.rayas, alto = f.tam[1], M = new T.Matrix4(), rs = alto > 2e-5 ? rayas(alto) : [];
+          rs.forEach(([y0, y1], i) => { M.makeScale(1.03, (y1 - y0) / alto, 1.03).setPosition(0, (y0 + y1) / 2 / alto - 0.5, 0); r.setMatrixAt(i, M); });
+          r.count = rs.length; r.instanceMatrix.needsUpdate = true;
+        }
       });
       s.flechas.forEach((f, i) => {
         const w = q.flechas[i]; w.asta.visible = w.punta.visible = !f.oculta; if (f.oculta) return;
@@ -304,5 +327,5 @@
   };
   const montar = (el, op) => Kit.vivo3d.montar(el, SPEC, op);
 
-  return { id: 'fis-termo-3d', dibujar, alt, montar, plano, girar, forma, escenario, separar, OBJ, VAR, SPEC };
+  return { id: 'fis-termo-3d', dibujar, alt, montar, plano, girar, forma, escenario, separar, rayas, RAYA, OBJ, VAR, SPEC };
 });

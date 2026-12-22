@@ -151,7 +151,7 @@ test('nada roto, ni bebidas, ni verde ni carmín, ni decimales con punto en lo q
     assert.ok(!/NaN|undefined|Infinity|\[object/.test(t), t.slice(0, 200));
     assert.ok(!/alcohol|licor|cerveza|pisco|\bvino\b|\bron\b/i.test(t), (t.match(/.{40}(alcohol|licor|cerveza|pisco|vino|ron).{20}/i) || [t.slice(0, 100)])[0]);
     assert.ok(!/"c-[dh]"/.test(t), 'verde o carmín');
-    assert.ok(!/\d\.\d/.test(t.replace(/"(tam|nivel|tono|_v|valor|total|puro|x|min|max)":-?[\d.]+/g, '').replace(/"version":"[\d.]+"/, '').replace(/https?:[^"]+/g, '')), (t.match(/.{30}\d\.\d.{20}/) || [''])[0]);
+    assert.ok(!/\d\.\d/.test(t.replace(/"(tam|nivel|tono|_v|valor|total|puro|x|min|max|paso|velocidad)":-?[\d.]+/g, '').replace(/"version":"[\d.]+"/, '').replace(/https?:[^"]+/g, '')), (t.match(/.{30}\d\.\d.{20}/) || [''])[0]);
     assert.ok(!/\b1 (quilates|kilos|litros|gramos|partes)\b/.test(t), (t.match(/.{30}\b1 (quilates|kilos|litros|gramos|partes).{10}/) || [''])[0]);
   }
 });
@@ -233,4 +233,30 @@ test('lector: tarjetas de ejemplos (tiras sin el resultado, 64 = 80 − 16, merm
   assert.ok(!/(^|[^a-z])x = /.test(plano(ej('quilates', 'Oro puro para subir a 18').solucion)));
   for (let s = 0; s < 60; s++) assert.ok(!/\(x\)|x = /.test(plano(q.ahoraTu.generar(s).solucion) + plano(q.resuelve.generar(s).pasos)), `semilla ${s}`);
   assert.match(JSON.stringify(ej('aspa', 'El aspa con agua').figura.datos), /agua 0/);
+});
+
+test('mesa «La media en equilibrio»: la pintura junta dos concentraciones intermedias y los cinco retos conservan su número (22 dic 2026)', () => {
+  const m = def.laboratorio[0], I = m.invitaciones, lee = v => plano(m.lectura(v)).replace(/\u00a0/g, ' ');
+  assert.equal(m.id, 'balanza-3d');
+  assert.deepEqual(m.controles.map(c => c.id), ['caso', 'C1', 'C2', 't']);
+  assert.equal(I.length, 5);
+  const v = (caso, C1, C2) => ({ caso, C1, C2, t: 1 });
+  // A mano. Pintura: 2 L al 20 % y 1 L al 50 % traen 0,4 + 0,5 = 0,9 L de azul en 3 L: 30 %. 6 L y 3 L: 1,2 + 1,5 = 2,7 en 9: 30 %.
+  // 1 L y 1 L: 0,7 en 2: 35 %. 3 L y 6 L (como abre): 0,6 + 3 = 3,6 en 9: 40 %.
+  assert.equal(lee(v('pintura', 2, 1)), 'Azul en la mezcla: 30 %');
+  assert.equal(lee(v('pintura', 1, 1)), 'Azul en la mezcla: 35 %');
+  assert.equal(lee(v('pintura', 3, 6)), 'Azul en la mezcla: 40 %');
+  assert.match(lee({ caso: 'pintura', C1: 2, C2: 1, t: 0 }), /todavía cae a la izquierda/);
+  // Reto 4 (posición 3): el mismo de antes, con la meta que ahora pide el doble de la más clara.
+  assert.match(I[3].texto, /30 % de azul/);
+  assert.deepEqual([[2, 1], [4, 2], [6, 3], [8, 4], [1, 1], [1, 2], [3, 1]].map(([a, b]) => I[3].logrado(v('pintura', a, b))), [true, true, true, true, false, false, false]);
+  assert.equal(I[3].logrado(v('jugo', 7, 3)), false);   // 30 % de zumo en el refresco no es la pintura
+  // Los otros cuatro siguen en su lugar. Café: 1 kg de S/ 24 y 3 kg de S/ 36 dan (24 + 108) ÷ 4 = 33. Oro: 3 g de 12 y 1 g de 24, 60 ÷ 4 = 15.
+  assert.deepEqual([I[0].logrado(v('cafe', 1, 3)), I[0].logrado(v('cafe', 3, 1)), I[4].logrado(v('oro', 3, 1)), I[4].logrado(v('oro', 1, 3))], [true, false, true, false]);
+  assert.deepEqual([I[1].logrado(v('pintura', 9, 1)), I[1].logrado(v('pintura', 5, 4))], [true, false]);
+  assert.deepEqual([I[2].logrado(v('pintura', 4, 2), [v('pintura', 2, 1), v('pintura', 4, 2)]), I[2].logrado(v('pintura', 4, 2), [v('jugo', 2, 1), v('pintura', 4, 2)])], [true, false]);
+  // Ningún reto se cumple al abrir, y lo que ve el alumno de la mesa no nombra bebidas ni grados.
+  for (const x of I) assert.equal(x.logrado(Teoria.inicio(m), []), false, x.texto);
+  const visto = JSON.stringify([m.titulo, m.consigna, m.controles, I]) + Teoria.grilla(m.controles).filter(q => q.t === 1 || q.t === 0).map(q => lee(q) + m.dibujo(q).datos.alt).join(' ');
+  assert.ok(!/alcohol|licor|cerveza|pisco|\bvino\b|\bron\b|grados|°|blanca/i.test(visto), (visto.match(/.{30}(alcohol|licor|grados|°|blanca).{20}/i) || [''])[0]);
 });

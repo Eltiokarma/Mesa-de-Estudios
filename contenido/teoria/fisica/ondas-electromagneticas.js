@@ -19,10 +19,11 @@
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
   // nucleo/fisica3d.js arma la mesa 3D «E y B que avanzan» con el motor de plantillas/ondas-electromagneticas (regla 1).
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/fisica3d.js')) : fabrica(root.Kit, root.Fisica3D);
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/fisica3d.js'), () => require('../../../nucleo/ondasem3d.js'))
+    : fabrica(root.Kit, root.Fisica3D, () => root.OndasEM3D);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, F3) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, F3, ondasem3d) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   const E = { v: 'c-o', t: 'E' }, B = { v: 'c-i', t: 'B' }, lam = { v: 'c-d', t: 'λ' }, fr = { v: 'c-h', t: 'f' };
@@ -440,7 +441,8 @@
     id: 'onda-3d', titulo: 'E y B que avanzan', pieza: 'fis-espacio-3d',
     consigna: 'La onda avanza sola, en cámara lenta. Gírala con el dedo y mírala de frente y de costado: E y B suben juntos.',
     controles: [
-      { id: 'lam', etiqueta: 'λ', color: 'c-d', min: 1.5, max: 6, paso: 1.5, inicio: 3, unidad: 'm', decimales: 1 },
+      // Abre en 6 m (f = 50 MHz): con 3 m la lectura decía «f = 100 MHz», el caso de la Predice de la idea 3.
+      { id: 'lam', etiqueta: 'λ', color: 'c-d', min: 1.5, max: 6, paso: 1.5, inicio: 6, unidad: 'm', decimales: 1 },
       { id: 'E0', etiqueta: 'E₀', color: 'c-o', min: 1, max: 6, paso: 1, inicio: 3, unidad: 'V/m', decimales: 0 },
       { id: 't', etiqueta: 't', min: 0, max: 20, paso: 0.5, inicio: 0, unidad: 'ns', decimales: 1, auto: { velocidad: 2.5 } },
     ],
@@ -465,12 +467,60 @@
     ],
   };
 
+  // Mesa «La misma onda en cinco lugares» (Mesa 7, 22 dic 2026; docs/3d.md): E, B y el avance, perpendiculares entre sí, en
+  // una antena de radio, un horno microondas, un control remoto, la luz del Sol y una placa de rayos X. t va en períodos de
+  // cada onda (0,3 T por segundo: cámara muy lenta) y E se puede inclinar: B gira con él. Todo sale de nucleo/ondasem3d.js con
+  // el motor de plantillas/ondas-electromagneticas (pieza fis-ondas-em-3d). Solo el horno está a escala: la lectura lo dice.
+  const LUGARES3 = [{ valor: 'radio', texto: 'Antena de radio' }, { valor: 'horno', texto: 'Microondas' }, { valor: 'remoto', texto: 'Control remoto' },
+    { valor: 'sol', texto: 'Luz del Sol' }, { valor: 'placa', texto: 'Rayos X' }];
+  const o3 = val => ondasem3d().escena(val);
+  const guardada = (val, gs) => gs.some(g => g.caso === val.caso);
+  const mesaLugares = {
+    id: 'onda-lugares-3d', titulo: 'La misma onda en cinco lugares', pieza: 'fis-ondas-em-3d',
+    consigna: 'Elige un lugar. La onda avanza en cámara muy lenta. Gírala y toca los objetos. La lectura avisa si está a escala.',
+    controles: [
+      { id: 'caso', etiqueta: 'Lugar', opciones: LUGARES3, inicio: 'radio' },
+      { id: 'ang', etiqueta: 'Inclinación de E', color: 'c-o', min: 0, max: 90, paso: 15, inicio: 0, unidad: '°', decimales: 0 },
+      { id: 't', etiqueta: 't', min: 0, max: 1, paso: 0.05, inicio: 0, unidad: 'T', decimales: 2, auto: { velocidad: 0.3, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: o3(val).datos, estado: {} }),
+    lectura: val => {
+      const M = ondasem3d(), r = o3(val);
+      const junto = x => x.replace(/ /g, '\u00a0');             // un número no se separa de su unidad al cambiar de línea
+      return [fr, junto(` = ${M.textoF(r.f)}`) + ' · ', lam, junto(` = ${M.textoL(r.lambda)}`) + ', ' + junto(r.aEscala ? 'a escala' : 'no a escala')];
+    },
+    invitaciones: [
+      { texto: 'Pausa la onda cuando E valga cero en el marco del medio. ¿Cuánto vale B ahí?',
+        logrado: val => o3(val).E === 0,
+        bien: 'B también vale cero: los dos campos crecen y se anulan juntos.',
+        pista: 'Pausa y avanza t de a poco hasta que la flecha gruesa de E desaparezca.' },
+      { texto: 'Inclina E hasta que B quede vertical.',
+        logrado: val => Math.abs(o3(val).dirB[1]) > 1 - 1e-9,
+        bien: 'E quedó horizontal y B, vertical: siguen perpendiculares entre sí y al avance.',
+        pista: 'B gira lo mismo que E. ¿Cuánto le falta para quedar vertical?' },
+      { texto: 'Guarda la onda de mayor frecuencia y la de menor. Compara sus λ.',
+        logrado: (val, gs) => { const fs = ondasem3d().CASOS.map(caso => o3({ caso, ang: 0, t: 0 }).f), tiene = x => gs.some(g => o3(g).f === x);
+          return guardada(val, gs) && tiene(Math.max(...fs)) && tiene(Math.min(...fs)); },
+        bien: 'Rayos X: 1,5 × 10¹⁹ Hz y 0,02 nm. Radio: 1,5 MHz y 200 m.',
+        pista: 'Lee f en cada lugar y fíjate en el exponente de 10.' },
+      { texto: 'Guarda la luz visible y una onda invisible con λ menor que su doble.',
+        logrado: (val, gs) => guardada(val, gs) && gs.some(a => o3(a).region.visible) && gs.some(b => { const l = o3(b), v = o3({ caso: 'sol', ang: 0, t: 0 }); return !l.region.visible && l.lambda > v.lambda && l.lambda < 2 * v.lambda; }),
+        bien: 'El infrarrojo del control es vecino de la luz: 940 nm frente a 550 nm.',
+        pista: 'El doble de 550 nm es 1100 nm. ¿Qué onda queda por debajo?' },
+      { texto: 'Encuentra el lugar donde la onda está dibujada a escala.',
+        logrado: val => o3(val).aEscala,
+        bien: 'En los 30,6 cm del horno caben 2,5 λ: justo las que ves.',
+        pista: 'Busca una λ que quepa pocas veces en el objeto dibujado.' },
+    ],
+  };
+
   return {
     unidad: 'fisica.ondas-electromagneticas',
-    version: '0.1.0',
+    version: '0.2.0',
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/fis-onda-em.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/recta.js',
-      '/plantillas/ondas-electromagneticas/motor.js', '/nucleo/fisica3d.js', '/nucleo/kit/piezas/fis-espacio-3d.js'],
+      '/plantillas/ondas-electromagneticas/motor.js', '/nucleo/fisica3d.js', '/nucleo/kit/piezas/fis-espacio-3d.js',
+      '/nucleo/ondasem3d.js', '/nucleo/kit/piezas/fis-ondas-em-3d.js'],
     // Glosario del tema (docs/teoria.md, 4d). Longitud de onda viene de ondas mecánicas; campo eléctrico, de electrostática;
     // los rayos X, de física moderna.
     glosario: [
@@ -481,7 +531,7 @@
       { termino: 'vacío', def: 'Espacio sin materia, ni siquiera aire. La luz lo atraviesa; el sonido no puede.',
         ver: ['onda electromagnética'] },
       { termino: 'espectro electromagnético', def: 'Todas las ondas de campos ordenadas por su longitud de onda, de los rayos gamma a la radio.',
-        ejemplo: 'Una FM de 100 MHz tiene λ = 3 m: cae en la radio.', ver: ['luz visible', 'ondas de radio'] },
+        ejemplo: 'Una AM de 1,5 MHz tiene λ = 200 m: cae en la radio.', ver: ['luz visible', 'ondas de radio'] },
       { termino: 'luz visible', def: 'La franja angosta del espectro que ve el ojo: longitudes de onda de unos 400 a 700 nm.',
         formas: ['luz visible', 'visible'], ejemplo: 'Rojo, unos 700 nm; violeta, unos 400 nm.', ver: ['infrarrojo', 'ultravioleta'] },
       { termino: 'índice de refracción', simbolo: 'n', def: 'Cuántas veces más lenta va la luz en un medio que en el vacío: n = c/v.',
@@ -500,6 +550,7 @@
     // Laboratorio: la regla del espectro sin bandas fijas (el punto corre de a cuarto de potencia), la onda con un
     // rango de λ más amplio (y su frecuencia) y el cambio de medio de la idea 4.
     laboratorio: [
+      mesaLugares,
       mesaOnda,
       {
         id: 'regla-continua', titulo: 'Recorre todo el espectro', pieza: 'recta',
@@ -541,9 +592,10 @@
         arrastres: [{ id: 'cresta', etiqueta: 'primera cresta del campo eléctrico', color: 'c-o',
           donde: val => cresta(val.E, val.L), mover: (pt, val) => deCresta(pt, val.E, val.L) }],
         invitaciones: [
-          { texto: 'Consigue una onda de 100 MHz, como la de una radio FM.',
-            logrado: val => Math.abs(C / val.L / 1e8 - 1) < 1e-9,
-            bien: 'λ = 3 m: una onda de radio del tamaño de una puerta.' },
+          // Hasta el 22 dic pedía 100 MHz (λ = 3 m), el caso de la Predice de la idea 3. 150 MHz: 3e8 ÷ 1,5e8 = 2 m.
+          { texto: 'Consigue una onda de 150 MHz, como la de algunos radios de mano.',
+            logrado: val => Math.abs(C / val.L / 1.5e8 - 1) < 1e-9,
+            bien: 'λ = 2 m: una onda de radio del alto de una puerta.' },
           { texto: 'Busca la frecuencia más baja que permite la mesa.',
             logrado: val => C / val.L <= C / 9 * (1 + 1e-9),
             bien: 'La onda más larga es la de menor frecuencia. ¿Cambió su rapidez?' },
@@ -580,6 +632,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'onda-lugares-3d': ['campos-cruzados', 'espectro'],
       'onda-3d': ['campos-cruzados'],
       'regla-continua': ['espectro'],
       'onda-larga': ['campos-cruzados'],

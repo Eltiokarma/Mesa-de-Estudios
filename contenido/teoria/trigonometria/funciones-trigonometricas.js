@@ -39,11 +39,11 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/kit/piezas/trig-fn.js'), require('../../../plantillas/circunferencia-trig/motor.js'))
-    : fabrica(root.Kit, root.Kit.piezas['trig-fn'], root.MotorCircTrig);
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/kit/piezas/trig-fn.js'), require('../../../plantillas/circunferencia-trig/motor.js'), require('../../../nucleo/ondas3d.js'))
+    : fabrica(root.Kit, root.Kit.piezas['trig-fn'], root.MotorCircTrig, root.Ondas3D);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, TFN, MCT) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, TFN, MCT, O3) {
   'use strict';
 
   // ======================= Ayudas de la unidad rehecha (Etapa 11) =======================
@@ -2131,6 +2131,50 @@
     ],
   };
 
+  // Cuatro lugares, una misma onda (Mesa 7, 22 dic 2026; laboratorio 3D, exploración libre): un muelle con marea, un foco en
+  // la rueda de una bicicleta, un bloque en un resorte y una cuerda de guitarra. Las alturas y los tiempos los calcula
+  // nucleo/ondas3d.js con el motor de la circunferencia trigonométrica (pieza trig-ondas-3d): la figura, la lectura y los
+  // retos usan el mismo número.
+  const o3 = v => O3.escena(v);
+  const igual3 = (p, q) => ['caso', 'A', 'B', 'C', 'D'].every(k => p[k] === q[k]);
+  const mesaOndas3d = {
+    id: 'ondas-3d', titulo: 'Cuatro lugares, una misma onda', pieza: 'trig-ondas-3d',
+    consigna: 'Cada lugar sigue y = A sen(Bx + C) + D. Cambia sus números y gira la escena. Los tiempos y tamaños no están a escala.',
+    controles: [
+      { id: 'caso', etiqueta: 'Lugar', opciones: [{ valor: 'marea', texto: 'Marea' }, { valor: 'rueda', texto: 'Rueda' }, { valor: 'resorte', texto: 'Resorte' }, { valor: 'cuerda', texto: 'Guitarra' }], inicio: 'marea' },
+      { id: 'A', etiqueta: 'A', color: 'c-o', min: 0.5, max: 2, paso: 0.5, inicio: 1.5, decimales: 1 },
+      { id: 'B', etiqueta: 'B', color: 'c-f', min: 1, max: 4, paso: 1, inicio: 2, decimales: 0 },
+      { id: 'C', etiqueta: 'C', color: 'c-i', min: 0, max: 315, paso: 45, inicio: 0, unidad: '°', decimales: 0 },
+      { id: 'D', etiqueta: 'D', color: 'c-d', min: 2.5, max: 4, paso: 0.5, inicio: 3, decimales: 1 },
+      { id: 'x', etiqueta: 'x', min: 0, max: 360, paso: 15, inicio: 150, unidad: '°', decimales: 0, auto: { velocidad: 45, modo: 'repite' } },
+    ],
+    dibujo: v => ({ datos: o3(v).datos, estado: {} }),
+    // Una oración que nombra lo que sube y baja; el periodo en grados ya está rotulado en la figura (T).
+    lectura: v => { const r = o3(v); return [`${r.sujeto} sube de ${fx(r.bajo)} a ${fx(r.alto)} ${r.unidad} ${r.periodo}.`]; },
+    invitaciones: [
+      { texto: 'En el muelle, logra que la marea baje hasta 0,5 m.',
+        logrado: v => v.caso === 'marea' && Math.abs(o3(v).bajo - 0.5) < 1e-9,
+        bien: 'El agua baja hasta 0,5 m. Compara ese número con D y con A.',
+        pista: 'Baja la línea media D y agranda la amplitud A todo lo que puedas.' },
+      { texto: 'Logra que la guitarra vibre 440 veces por segundo.',
+        logrado: v => v.caso === 'cuerda' && Math.abs(1 / o3(v).real - 440) < 1e-6,
+        bien: 'Con B = 4 caben cuatro ondas donde había una. Mira cuánto mide T ahora.',
+        pista: 'Con B = 1 vibra 110 veces por segundo.' },
+      { texto: 'Logra que el resorte esté en lo más alto cuando x = 0.',
+        logrado: v => v.caso === 'resorte' && Math.abs(o3(v).inicio - o3(v).alto) < 1e-9,
+        bien: 'Con C = 90°, la onda empieza en su cresta: sen 90° = 1.',
+        pista: 'Mira el punto turquesa del papel: C decide su altura.' },
+      { texto: 'En la rueda, pausa con el foco a la altura del eje. Puedes cambiar C.',
+        logrado: v => v.caso === 'rueda' && Math.abs(o3(v).y - v.D) < 1e-9,
+        bien: 'Ahí el seno vale 0 y la altura es D, la línea media.',
+        pista: 'Mueve x paso a paso. Si el foco no llega, pon C en 0°.' },
+      { texto: 'Guarda dos lugares distintos con los mismos A, B, C y D.',
+        logrado: (v, gs) => gs.some(q => igual3(q, v)) && gs.some(q => q.caso !== v.caso && ['A', 'B', 'C', 'D'].every(k => q[k] === v[k])),
+        bien: 'La onda del papel es idéntica: solo cambian la unidad y lo que dura.',
+        pista: 'Guarda un caso, cambia solo el lugar y guarda otra vez.' },
+    ],
+  };
+
   // ---------- Figuras de los ejemplos (lector en frío, 1 dic) ----------
   // Las tarjetas sin dibujo no seguían a la rama (Circunferencia trigonométrica: 69 de 90 con figura). Cada figura muestra el
   // planteamiento: el objeto del enunciado, la función de base (sen x, cos x, tan x…) que ya dicen los datos, o el tramo de x
@@ -2208,10 +2252,10 @@
       A: 'el número que multiplica a la función', B: 'el número que multiplica a x', C: 'el número que se suma a Bx dentro de la función',
       D: 'el número que se suma al final: la altura de la línea media', T: 'el periodo', f: 'la frecuencia', k: 'un número entero',
       u: 'un valor de sen x o de cos x que se acota', a: 'el borde de inicio de un tramo', b: 'el borde final de un tramo', t: 'el tiempo, en segundos', h: 'la altura de una canastilla, en metros' },
-    requiere: ['/nucleo/kit/piezas/trig-onda.js', '/nucleo/kit/piezas/trig-fn.js', '/plantillas/circunferencia-trig/motor.js', '/nucleo/kit/piezas/trig-helice-3d.js'],
+    requiere: ['/nucleo/kit/piezas/trig-onda.js', '/nucleo/kit/piezas/trig-fn.js', '/plantillas/circunferencia-trig/motor.js', '/nucleo/kit/piezas/trig-helice-3d.js', '/nucleo/ondas3d.js', '/nucleo/kit/piezas/trig-ondas-3d.js'],
     // Laboratorio (docs/teoria.md §4b), sin preguntas: «onda-completa» junta A (también negativa), B fraccionaria y D;
     // «cuatro-funciones» acerca x a las asíntotas de 5° en 5°; «suma-de-ondas» prueba el periodo común con cualquier m
-    // y n; «helice-sombra» muestra la onda como la sombra de una hélice.
+    // y n; «helice-sombra» muestra la onda como la sombra de una hélice; «ondas-3d» da un lugar real a A, B, C y D.
     glosario: [
       { termino: 'función trigonométrica', formas: ['función trigonométrica', 'funciones trigonométricas'],
         def: 'Regla que a cada número real x le asigna un solo valor: su seno, coseno, tangente u otra razón.',
@@ -2248,6 +2292,11 @@
         simple: 'Cuántas ondas caben en cada unidad.',
         ejemplos: ['Si T = π, la frecuencia es 1/π.', 'La corriente del Perú hace 60 ondas por segundo.', 'A más frecuencia, menos periodo.'],
         ver: ['periodo'] },
+      { termino: 'marea', formas: ['marea', 'mareas'],
+        def: 'Subida y bajada del nivel del mar que se repite cada día, sobre todo por la atracción de la Luna.',
+        simple: 'El mar que sube y baja solo en la orilla.',
+        ejemplos: ['En muchas costas, la marea sube dos veces al día.', 'Con marea baja, la lancha queda más abajo del muelle.', 'Los puertos publican tablas con la hora de cada marea.'],
+        ver: ['línea media', 'periodo'] },
       { termino: 'piñón', formas: ['piñón', 'piñones'],
         def: 'Rueda dentada chica de la rueda trasera de una bicicleta; la cadena la une con el plato de los pedales.',
         simple: 'La rueda con dientes que mueve la rueda de atrás.',
@@ -2294,7 +2343,7 @@
         ejemplos: ['En el altiplano, las heladas son frecuentes de mayo a agosto.', 'Una helada puede quemar las hojas de la papa.', 'Las heladas caen de madrugada.'],
         ver: ['tramo'] },
     ],
-    laboratorio: [mesaHelice, ...laboratorio],
+    laboratorio: [mesaOndas3d, mesaHelice, ...laboratorio],
     historia: {
       texto: 'En 1748, Euler publicó la Introductio in analysin infinitorum, que puso a las funciones en el centro del análisis. Seno y coseno dejaron de ser solo valores de una tabla para resolver triángulos: pasaron a ser funciones que cambian sin fin mientras el ángulo gira, con preguntas nuevas sobre su altura, su repetición y su desplazamiento.',
       pregunta: '¿Qué cambia si piensas el seno como algo que se mueve?',
@@ -2302,6 +2351,7 @@
     },
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov). Las ideas sin mesa propia aportan su juego.
     laboratorioIdeas: {
+      'ondas-3d': ['amplitud-periodo', 'altura-desenrollada', 'periodo-general'],
       'helice-sombra': ['altura-desenrollada', 'periodo-general'],
       'onda-completa': ['amplitud-periodo', 'periodo-general'],
       'cuatro-funciones': ['tangente-ramas', 'secante-copas'],

@@ -135,7 +135,8 @@
     // Avance y subida desde A, la recta, el ángulo (en el extremo bajo, desde el eje x positivo) y los rótulos.
     const u = ' m', C = [B[0], A[1], zf], medio = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, zf];
     const dos = caso === 'vigas' || caso === 'escalera';
-    const nom = dos ? 'm₁' : 'm', rot = (v, s) => (v === null ? `${s}: no hay` : `${s} = ${f(v)}`);
+    // La carretera rotula m con cuatro decimales, como su lectura (−0,0667 y no −0,07).
+    const nom = dos ? 'm₁' : 'm', rot = (v, s) => `${s} = ${f(v, caso === 'carretera' ? 4 : 2)}`;
     if (dx > 0) r.lineas.push({ id: 'dx', de: A, a: C, color: 'c-i', grosor: 0.8 });
     if (dy !== 0) r.lineas.push({ id: 'dy', de: C, a: B, color: 'c-h', grosor: 0.8 });
     if (!punto) r.lineas.push({ id: 'm', de: A, a: B, color: 'c-o', grosor: 1.2 });
@@ -146,14 +147,19 @@
     const rotulos = [];
     const pon = (id, p, texto, color) => rotulos.push({ id, en: p, texto, color });
     const mr = por(dy === 0 ? 0.5 : 0.62);
-    if (!punto) pon('m', dx ? [mr[0] - 0.6 * sg, mr[1] + 0.5, zf] : [mr[0] - 1.3, mr[1], zf], rot(m, nom), 'c-o');
-    if (segunda && !punto) { const q = medio(segunda.de, segunda.a); pon('m2', caso === 'vigas' ? dx ? [q[0] + 0.75 * sg, q[1] + 0.45, zf] : [q[0], q[1] + 0.45, zf] : dx ? [q[0] - 1.1 * sg, q[1] + 0.45, zf] : [q[0] - 1, q[1] - 0.6, zf], rot(m2, 'm₂'), 'c-o'); }
+    // Una recta vertical no lleva rótulo de m (22 dic, auditoría del laboratorio): decir «no hay» adelantaba la respuesta
+    // de la Predice de la idea «pendiente». La figura muestra Δx = 0 m y θ = 90°; la división queda para el alumno.
+    if (!punto && m !== null) pon('m', dx ? [mr[0] - 0.6 * sg, mr[1] + 0.5, zf] : [mr[0] - 1.3, mr[1], zf], rot(m, nom), 'c-o');
+    if (segunda && !punto && m2 !== null) { const q = medio(segunda.de, segunda.a); pon('m2', caso === 'vigas' ? dx ? [q[0] + 0.75 * sg, q[1] + 0.45, zf] : [q[0], q[1] + 0.45, zf] : dx ? [q[0] - 1.1 * sg, q[1] + 0.45, zf] : [q[0] - 1, q[1] - 0.6, zf], rot(m2, 'm₂'), 'c-o'); }
     pon('dy', [B[0] + (dx ? 0.7 : 1.3), (A[1] + B[1]) / 2 + (caso === 'vigas' && dx ? -0.35 : 0.2), zf], `Δy = ${f(subida)}${u}`, 'c-h');
     pon('dx', caso === 'escalera' && dx && h >= 0 ? [0.7, A[1] + 0.35, zf] : [0, A[1] + (h >= 0 ? -0.4 : 0.4), zf], `Δx = ${f(avance)}${u}`, 'c-i');
     if (theta) { const a = theta / 2 / GRA; pon('theta', [abajo[0] + 1.35 * Math.cos(a), abajo[1] + 1.1 * Math.sin(a), zf], `θ ${entero(theta) ? '=' : '≈'} ${f(theta, theta < 10 || theta > 170 ? 1 : 0)}°`, 'c-o'); }
     if (r.senal) pon('senal', r.senal, m === null ? '¿%?' : `${f(Math.abs(m) * 100, 0)} %`, null);
-    const como = punto ? 'los dos extremos están en el mismo punto' : m === null ? `recta vertical: sube ${f(Math.abs(subida))} m sin avanzar y no tiene pendiente` : `avanza ${f(avance)} m y ${subida < 0 ? 'baja' : 'sube'} ${f(Math.abs(subida))} m; pendiente ${f(m)}, inclinación ${f(theta, 1)}°`;
+    const como = punto ? 'los dos extremos están en el mismo punto' : m === null ? `recta vertical: ${subida < 0 ? 'baja' : 'sube'} ${f(Math.abs(subida))} m sin avanzar; inclinación 90°` : `avanza ${f(avance)} m y ${subida < 0 ? 'baja' : 'sube'} ${f(Math.abs(subida))} m; pendiente ${f(m)}, inclinación ${f(theta, 1)}°`;
     const alt = `${NOMBRE[caso]}: ${como}.${caso === 'vigas' && !punto ? ` La otra viga forma ángulo recto con ella${m2 === null ? ' y es vertical' : ` y tiene pendiente ${f(m2)}`}.` : caso === 'escalera' && m !== null ? ' El pasamanos es paralelo y tiene la misma pendiente.' : ''}`;
+    // Lo que dice el objeto que se mueve cuando se toca: en estos dos lugares no está a escala.
+    if (caso === 'teleferico') r.moviles[0].dice = 'La cabina está dibujada mucho más grande que a escala, para que se vea.';
+    if (caso === 'carretera') r.moviles[0].dice = 'El auto está dibujado más grande que a escala, para que se vea.';
     const datos = Object.assign(r, { escena: caso, caso, dx, dy, vista: VISTA[caso], distancia: DIST[caso], centro: [caso === 'vigas' ? 0.6 * sg : 0, CENTRO[caso], 0], arco, base, rotulos, alt });
     return { datos, caso, m, m2, theta, punto, avance, subida, porcentaje: m === null ? null : m * 100, A, B };
   }

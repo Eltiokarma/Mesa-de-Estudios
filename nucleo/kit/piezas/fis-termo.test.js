@@ -110,3 +110,19 @@ test('en un ciclo chico, las flechas van solo en los tramos largos y no se pisan
   assert.ok(flechas(chico) >= 1 && flechas(chico) < 4, `ciclo chico: ${flechas(chico)} flechas`);
   assert.equal(flechas(grande), 4);
 });
+test('barras: Q violeta, W bloque macizo de tinta y ΔU hueco con rayas (se separan por la forma, sin color nuevo)', () => {
+  const panel = { tipo: 'barras', max: 500, barras: [{ rotulo: 'Q', valor: 500, texto: '500 J', color: 'f' }, { rotulo: 'W', valor: 200, texto: '200 J' }, { rotulo: 'ΔU', valor: 300, texto: '300 J', tenue: true }] };
+  const s = P.dibujar({ escena: 'cilindro', cil: { V: 4 }, panel });
+  const rs = [...s.matchAll(/<rect x="[\d.]+" y="[\d.]+" width="26" height="[\d.]+"[^>]*>/g)].map(m => m[0]);
+  assert.equal(rs.length, 3);
+  assert.match(rs[0], /fill="var\(--c-f\)" fill-opacity="0.3"/);
+  assert.match(rs[1], /fill="currentColor" fill-opacity="0.9"/);
+  assert.match(rs[2], /fill="none"/); assert.ok(!/dasharray/.test(rs[2]), 'el borde de ΔU va entero');
+  assert.equal((s.match(/data-prueba="rayas"/g) || []).length, 1);
+  const lineas = s.match(/<g data-prueba="rayas">(.*?)<\/g>/)[1].match(/<line/g).length;
+  assert.ok(lineas >= 8, `${lineas} rayas`);
+  assert.ok(!/var\(--c-d\)/.test(s), 'sin verde');
+  // Una barra en 0 (la que una Predice deja en «?») no dibuja bloque ni rayas.
+  const oculta = P.dibujar({ escena: 'cilindro', cil: { V: 4 }, panel: Object.assign({}, panel, { barras: panel.barras.map(b => (b.tenue ? Object.assign({}, b, { valor: 0, texto: '?' }) : b)) }) });
+  assert.equal((oculta.match(/data-prueba="rayas"/g) || []).length, 0);
+});

@@ -24,7 +24,9 @@
  *   expande y empuja; ΔU = Q − W. La regla 3 avisa que otros libros usan el trabajo recibido (ΔU = Q + W).
  * COLORES (un color por magnitud, molde §5b; prueba en termodinamica.test.js): P naranja (c-o), V turquesa (c-i), T
  *   carmín (c-h), Q violeta (c-f), como en Gases, Fluidos y Temperatura y calor. W, U, ΔU, n, R, c_v, c_p y η en tinta
- *   (la respuesta en tinta va en negrita). Sin verde: W va junto a P y ΔU junto a T.
+ *   (la respuesta en tinta va en negrita). Sin verde: W va junto a P y ΔU junto a T. Donde W y ΔU se dibujan como bloques
+ *   (barras de fis-termo, columnas de la mesa 3D) se separan por la forma, sin color nuevo: W macizo y ΔU hueco con rayas
+ *   (auditoría del laboratorio, 22 dic 2026).
  * Unidades: P en kPa y V en litros, porque 1 kPa · 1 L = 1 J (el área del diagrama sale en joules). Juliaca a 0,62 atm,
  *   unos 63 kPa, donde el agua hierve a unos 87 °C, como en Gases, Fluidos y Temperatura y calor.
  * Errores: T4, T5, T7, T8, T9, T10, T11 y T14 con respaldo (docs/investigacion/fluidos-calor-termodinamica-ideas-erroneas.md:
@@ -35,10 +37,12 @@
  *   motor ideal; η ≤ techo) en la regla 6.
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
+  // Las escenas de la mesa 3D (Mesa 7) se piden al usarlas: en la app llegan por `requiere` (window.Termo3D).
+  const nodo = typeof module === 'object' && module.exports;
+  const def = fabrica(nodo ? require('../../../nucleo/kit/kit.js') : root.Kit, () => (nodo ? require('../../../nucleo/termo3d.js') : root.Termo3D));
   if (typeof module === 'object' && module.exports) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, termo3d) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   function azar(sm) {
@@ -2265,8 +2269,68 @@
         bien: 'Uno alto y angosto, otro bajo y ancho: la misma área, el mismo trabajo.' },
     ],
   };
-  const IDEAS = [gasIdeal, trabajo, primeraLey, procesos, ciclo, carnot]; const MESAS = [mesaGas, mesaCiclo];
-  const MESA_IDEAS = { 'gas-libre': ['gas-ideal'], 'ciclo-libre': ['ciclo'] };
+  // Mesa «La misma energía, cuatro destinos» (Mesa 7, 22 dic 2026; docs/3d.md): entra la misma energía, E, en cuatro
+  // máquinas de un taller y dos columnas muestran a dónde fue. Nació con cinco: la quinta era el «Baño de agua» (el
+  // isotérmico), que mostraba ΔU = 0 y Q = W, justo lo que pregunta la Predice de «Cuatro procesos del gas» (regla 3;
+  // auditoría del laboratorio, 22 dic). El juego de esa idea guarda el isotérmico para su Predice, así que salió de la
+  // mesa y no de la idea. El caso 'bano' sigue en nucleo/termo3d.js y en la pieza, por si vuelve; la mesa no lo ofrece,
+  // y un estado guardado con él se lee sin repartir la energía. El id de la mesa no cambia (guarda los retos logrados). Todo sale de nucleo/termo3d.js con el motor de
+  // plantillas/termodinamica (pieza fis-termo-3d): la figura, la lectura y los retos usan el mismo número. Los retos miran
+  // el final del proceso (t = 1), salvo el que pide pausar. W y ΔU van en tinta, como en toda la unidad: W en bloque
+  // macizo y ΔU en bloque hueco con rayas.
+  const t3 = val => termo3d().escena(val), fin3 = val => termo3d().final(val);
+  const cerca3 = (x, y) => Math.abs(x - y) < 1e-6;
+  const mesaEnergia3d = {
+    id: 'energia-3d', titulo: 'La misma energía, cuatro destinos', pieza: 'fis-termo-3d',
+    consigna: 'Elige una máquina. Las dos columnas muestran cuánta energía entra y a dónde va. El tiempo no es el real. Gira la mesa.',
+    controles: [
+      { id: 'caso', etiqueta: 'Máquina', opciones: [{ valor: 'libre', texto: 'Pistón libre' }, { valor: 'trabado', texto: 'Pistón trabado' },
+        { valor: 'inflador', texto: 'Inflador' }, { valor: 'motor', texto: 'Motor' }], inicio: 'libre' },
+      { id: 'gas', etiqueta: 'Gas', opciones: [{ valor: 'diatomico', texto: 'Aire' }, { valor: 'monoatomico', texto: 'Helio' }], inicio: 'diatomico' },
+      { id: 'E', etiqueta: 'Energía que entra', min: 20, max: 60, paso: 10, inicio: 50, unidad: 'J', decimales: 0 },
+      { id: 't', etiqueta: 'Avance', min: 0, max: 1, paso: 0.1, inicio: 0, decimales: 1, auto: { velocidad: 0.2, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: t3(val).datos, estado: {} }),
+    lectura: val => {
+      const r = t3(val), J = x => `${f(x, 1)} J`;
+      // Motor: las mismas letras que los rótulos de la figura; las mitades, con dos decimales para que cuadren.
+      if (r.caso === 'motor') return [QCAL, ' = ', pQ(J(r.Q)), `: W = ${f(r.W, 2)}\u00a0J y `, QFRIO, ' = ', pQ(`${f(r.Qf, 2)} J`)];
+      // El baño de agua ya no está en la mesa (regla 3): si llega por un estado guardado, no reparte la energía.
+      if (r.caso === 'bano') return ['Entran ', pQ(J(r.Q)), ' de calor y la temperatura sigue en ', pT('300 K')];
+      if (r.caso === 'inflador') return [QQ, ' = ', pQ('0 J'), `: ΔU = −W = ${J(r.dU)}`];
+      return [QQ, ' = ΔU + W: ', pQ(J(r.Q)), ` = ${J(r.dU)} + ${J(r.W)}`];
+    },
+    invitaciones: [
+      // Reto 1 (22 dic): antes pedía el baño de agua y su «bien» decía «ΔU = 0 y Q = W», la respuesta de la Predice de la
+      // idea 4. Ahora pide el caso contrario; W = 0 a volumen fijo ya lo muestra el juego de esa idea.
+      { texto: 'Encuentra el cilindro donde nada del calor que entra termina como trabajo.',
+        logrado: val => val.caso === 'trabado',
+        bien: 'Con el pistón trabado, el gas no se expande: todo el calor sube su energía interna.',
+        pista: 'Busca el caso en que el pistón no se mueve.' },
+      { texto: 'Guarda el pistón libre y el trabado, con el mismo gas y la misma energía.',
+        logrado: (val, gs) => ['libre', 'trabado'].every(cs => gs.some(g => g.caso === cs && g.gas === val.gas && g.E === val.E)),
+        bien: 'El trabado termina más caliente: no gasta nada de calor en levantar las pesas.',
+        pista: 'Guarda uno, cambia solo la máquina y guarda el otro.' },
+      { texto: 'Con el pistón libre, haz que el gas termine con 20 J de trabajo hecho.',
+        logrado: val => val.caso === 'libre' && cerca3(fin3(val).W, 20),
+        bien: 'El helio guarda 30 J y usa los otros 20 J en levantar las pesas.',
+        pista: 'Prueba con el helio: usa en trabajo una parte mayor del calor que el aire.' },
+      { texto: 'Con el pistón trabado, haz que la presión termine en 240 kPa.',
+        logrado: val => val.caso === 'trabado' && cerca3(fin3(val).P, 240),
+        bien: 'El gas llegó a 360 K. Hay otra manera: cambia el gas y la energía.',
+        pista: 'A volumen fijo, la presión crece en proporción a la temperatura en kelvin.' },
+      { texto: 'Pausa el inflador cuando el gas pase de 350 K, sin que haya entrado calor.',
+        logrado: val => val.caso === 'inflador' && t3(val).T > 350,
+        bien: 'El brazo hizo trabajo sobre el gas, y ese trabajo subió su energía interna.',
+        pista: 'Sube la energía que entra y pausa cerca del final.' },
+      { texto: 'Guarda el motor con aire y con helio, con la misma energía.',
+        logrado: (val, gs) => val.caso === 'motor' && ['diatomico', 'monoatomico'].every(q => gs.some(g => g.caso === 'motor' && g.gas === q && g.E === val.E)),
+        bien: 'Hacen el mismo trabajo: la eficiencia del motor ideal depende solo de los dos focos.',
+        pista: 'Guarda el motor, cambia solo el gas y guarda otra vez.' },
+    ],
+  };
+  const IDEAS = [gasIdeal, trabajo, primeraLey, procesos, ciclo, carnot]; const MESAS = [mesaEnergia3d, mesaGas, mesaCiclo];
+  const MESA_IDEAS = { 'energia-3d': ['primera-ley', 'cuatro-procesos', 'maquina-termica'], 'gas-libre': ['gas-ideal'], 'ciclo-libre': ['ciclo'] };
 
   // ---------- Glosario de la unidad (de 2 a 4 términos por idea; cada uno en la primera idea que lo usa) ----------
   // Ningún `simple` ni ejemplo dice lo que responde una Predice (la misma U en 2 L y en 6 L a la misma temperatura, el
@@ -2379,7 +2443,7 @@
     calidad: 2,
     estado: 'completa',
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/fis-termo.js'],
+    requiere: ['/nucleo/kit/piezas/fis-termo.js', '/plantillas/termodinamica/motor.js', '/nucleo/termo3d.js', '/nucleo/kit/piezas/fis-termo-3d.js'],
     glosario: GLOSARIO,
     glosarioSin: ['primera ley de Newton', 'segunda ley de Newton'],
     laboratorio: MESAS,

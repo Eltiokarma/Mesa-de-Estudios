@@ -33,7 +33,7 @@ test('las seis ideas de la propuesta, en orden, y los ids que guardan avance', (
   assert.deepEqual(def.ideas.map(i => i.id), ['aceleracion', 'ecuaciones-mruv', 'pendiente-aceleracion', 'graficas-xt-at', 'caida-reposo', 'caida-libre']);
   assert.deepEqual(def.ideas.map(i => i.titulo), ['La aceleración', 'Las ecuaciones del MRUV', 'La gráfica velocidad–tiempo', 'Gráficas x–t y a–t',
     'Caída libre desde el reposo', 'Lanzamiento vertical']);
-  assert.deepEqual(def.laboratorio.map(m => m.id), ['pista-libre', 'ida-vuelta', 'recta-vt'], 'la pista va primera (nucleo/teoria-retos.test.js)');
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['fotos-3d', 'pista-libre', 'ida-vuelta', 'recta-vt'], 'la mesa 3D va primera (docs/3d.md)');
   // La partición del 18 nov sigue cayendo aquí: lo que Avance.migrar trae de la unidad vieja existe en esta.
   const V = 'fisica.movimiento-rectilineo', N = def.unidad;
   const est = { avanceV: 1, partidoV: 1, partidoExp: 1,
@@ -905,4 +905,31 @@ test('«En el mundo»: las seis ideas lo traen después de la regla, con fuente,
   assert.match(correcta('caida-reposo'), /46 m\/s/);
   // B6: 80 m con g = 9,8 → v₀ ≈ 39,6 m/s y unos 4 s de subida.
   assert.equal(correcta('caida-libre'), 'Unos 4 s');
+});
+
+// ---------- La mesa «Fotos de un movimiento» (corrección de la auditoría del laboratorio, 22 dic) ----------
+test('la mesa de las fotos no adelanta la Predice de B1 y su lectura dice hacia dónde va el cuerpo, dentro del tope', () => {
+  const m = def.laboratorio.find(x => x.id === 'fotos-3d'), M3 = require('../../../nucleo/mruv3d.js');
+  // B1 pregunta el signo de la aceleración de una combi que frena: la pista no rotula ni dibuja la del auto.
+  assert.match(plano(idea('aceleracion').predice.pregunta), /frena.*¿Cuánto vale su aceleración\?/);
+  for (const op of ['a', 'b', 'c']) for (const t of [0, 0.5, 1, 9]) {
+    const val = { caso: 'auto', op, dt: 0.2, t }, d = m.dibujo(val).datos;
+    assert.ok(!d.flechas.some(x => x.id === 'a') && !/m\/s²/.test(JSON.stringify(d)), `pista ${op} ${t}: muestra la aceleración`);
+    assert.ok(!/m\/s²|−/.test(plano(m.lectura(val))), `pista ${op} ${t}: la lectura dice la aceleración o un signo`);
+  }
+  for (const inv of m.invitaciones) assert.ok(!/−\s*5|negativ|signo/.test(plano(inv.texto) + plano(inv.bien) + plano(inv.pista || '')), plano(inv.texto));
+  // Lecturas, calculadas a mano: balcón de 5 m a los 0,6 s (5 · 0,36 = 1,8 m; 6 m/s) y al llegar (1 s; 10 m/s);
+  // patio con 6 m/s a los 0,3 s (1,8 − 0,45 = 1,35 m; 3 m/s) y a los 0,9 s (5,4 − 4,05 = 1,35 m; −3 m/s).
+  const lee = (caso, t) => plano(m.lectura({ caso, op: 'b', dt: 0.2, t }));
+  assert.equal(lee('balcon', 0.6), 'En 0,6 s bajó 1,8 m y baja a 6 m/s');
+  assert.equal(lee('balcon', 9), 'En 1 s bajó 5 m y llega a 10 m/s');
+  assert.equal(lee('pelota', 0.3), 'A los 0,3 s: altura 1,35 m, v = 3 m/s: sube');
+  assert.equal(lee('pelota', 0.9), 'A los 0,9 s: altura 1,35 m, v = −3 m/s: baja');
+  assert.equal(lee('auto', 1), 'A los 1 s: avanzó 7,5 m, v = 5 m/s');
+  assert.equal(lee('auto', 9), 'Se detuvo a los 2 s, tras avanzar 10 m');
+  // El reloj corre con decimales de sobra: ninguna lectura pasa de 12 palabras en ningún instante.
+  for (const caso of M3.CASOS) for (const op of ['a', 'b', 'c']) for (let t = 0; t <= 2.6; t += 0.0137) {
+    const l = m.lectura({ caso, op, dt: 0.2, t });
+    assert.ok(Teoria.palabras(l) <= Teoria.PRESUPUESTO.lectura, `${caso} ${op} ${t.toFixed(3)}: ${plano(l)}`);
+  }
 });

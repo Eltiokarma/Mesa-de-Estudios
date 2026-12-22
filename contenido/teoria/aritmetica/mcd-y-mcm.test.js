@@ -650,3 +650,42 @@ test('«En el mundo» (29 nov; docs/teoria.md, 4k): las seis ideas lo traen desp
     for (const x of fichas(I.mundo)) assert.equal(x.v, `c-${def.colores[x.m]}`, `${I.id}: ${JSON.stringify(x)}`);
   }
 });
+
+test('mesa «¿MCD o MCM? Cinco escenas» (Mesa 7): va primera, conserva el id y los controles de «La caja que se llena», y sus lecturas', () => {
+  const m = def.laboratorio[0], lee = v => plano(m.lectura(v));
+  assert.equal(m.id, 'caja-que-se-llena');
+  assert.deepEqual(m.controles.map(c => c.id), ['caso', 'a', 'b', 'c', 'm', 't']);
+  // Un caso guardado antes no trae `caso` ni `t`: abre la caja, y el reto de la caja lo sigue reconociendo.
+  const viejo = { a: 12, b: 8, c: 6, m: 2 };
+  assert.match(lee(viejo), /72, justo \(MCD\)/);
+  assert.equal(m.dibujo(viejo).datos.caso, 'caja');
+  assert.equal(m.invitaciones[0].logrado(viejo), true);
+  assert.match(lee({ caso: 'faros', a: 4, b: 6, c: 8, m: 24, t: 10 }), /24 s \(MCM\)/);
+  assert.match(lee({ caso: 'caja', a: 2, b: 2, c: 2, m: 9, t: 10 }), /no cabe ninguno/);
+  // Los cinco retos de antes siguen en su posición (los logros se guardan por posición); el sexto es el nuevo. Son seis, el
+  // tope del contrato: los retos de la mesa retirada «Ladrillos que arman un cubo» no entraron (22 dic 2026).
+  const caja = (a, b, c, m) => ({ a, b, c, m }), I = m.invitaciones.map(x => x.logrado);
+  assert.equal(I.length, 6);
+  assert.deepEqual([I[1](caja(12, 8, 4, 4)), I[1](caja(12, 8, 6, 2))], [true, false]);
+  assert.deepEqual([I[2](caja(12, 6, 6, 6)), I[2](caja(6, 6, 6, 6))], [true, false]);
+  assert.deepEqual([I[3](caja(12, 8, 6, 4)), I[3](caja(12, 8, 6, 5))], [true, false]);
+  const p2 = caja(12, 8, 6, 2), p1 = caja(12, 8, 6, 1), cubo = m => ({ caso: 'ladrillos', a: 12, b: 8, c: 6, m, t: 12 });
+  assert.deepEqual([I[4](p1, [p2, p1]), I[4](p1, [p1])], [true, false]);
+  assert.deepEqual([I[5](cubo(24), [p2, cubo(24)]), I[5](cubo(48), [p2, cubo(48)]), I[5](p1, [p2, p1])], [true, false, false]);
+  // La escena «Ladrillos» hace lo que hacía la mesa retirada. MCM(12, 8, 6) = 24; 48 = 4 × 12 = 6 × 8 = 8 × 6 cierra sin ser el
+  // menor; 36 no es múltiplo de 8. MCM(12, 10, 5) = 60 = 2² × 3 × 5, con 5 × 6 × 12 = 360 ladrillos.
+  assert.match(lee(cubo(48)), /4 × 6 × 8 = 192 ladrillos$/);
+  assert.match(lee(cubo(36)), /no cierra/);
+  assert.match(lee({ caso: 'ladrillos', a: 12, b: 10, c: 5, m: 60, t: 12 }), /5 × 6 × 12 = 360 ladrillos \(MCM\)/);
+  // Un caso guardado en la mesa retirada (ladrillo de 2 × 3 × 4 y lado 12) se lee igual aquí con caso «ladrillos» y m = L.
+  assert.match(lee({ caso: 'ladrillos', a: 2, b: 3, c: 4, m: 12, t: 0 }), /6 × 4 × 3 = 72 ladrillos \(MCM\)/);
+});
+
+test('la mesa «Ladrillos que arman un cubo» salió del laboratorio (22 dic 2026) y no deja restos', () => {
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['caja-que-se-llena', 'cintas-libres', 'tres-combis', 'euclides']);
+  assert.deepEqual(Object.keys(def.laboratorioIdeas).sort(), def.laboratorio.map(m => m.id).sort());
+  // Ninguna mesa ni juego de la unidad usa ya la pieza de cubitos: no se pide cargarla.
+  assert.ok(!def.requiere.some(r => /ari-cubitos-3d/.test(r)));
+  const piezas = def.laboratorio.map(m => m.pieza).concat(def.ideas.map(i => i.pieza), def.ideas.map(i => i.juega && i.juega.pieza)).filter(Boolean);
+  assert.ok(!piezas.includes('ari-cubitos-3d'));
+});
