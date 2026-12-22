@@ -1802,7 +1802,7 @@
   const igual3 = (a, b) => ['caso', 'sus', 'n', 'm'].every(k => a[k] === b[k]);
   const mesaMoles3d = {
     id: 'moles-3d', titulo: 'El mostrador de los moles', pieza: 'quim-mol-3d',
-    consigna: 'Elige escena y sustancia, y gira. Cada marca violeta es un mol. Todo va a escala, salvo las moléculas del gas, agrandadas.',
+    consigna: 'Elige escena y sustancia, y gira. Cada marca violeta es un mol. Las muestras van a escala entre sí; las moléculas del gas, agrandadas.',
     controles: [
       { id: 'caso', etiqueta: 'Escena', opciones: [{ valor: 'mostrador', texto: 'Iguales moles' }, { valor: 'masas', texto: 'Igual masa' }, { valor: 'gas', texto: 'Junto a un gas' },
         { valor: 'lupa', texto: 'Con lupa' }, { valor: 'elementos', texto: 'Por elemento' }], inicio: 'mostrador' },

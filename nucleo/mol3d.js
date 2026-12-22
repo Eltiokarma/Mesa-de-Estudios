@@ -28,11 +28,11 @@
   const CASOS = ['mostrador', 'masas', 'gas', 'lupa', 'elementos'];
   // Lugar en el mostrador (x, z en cm): las dos más grandes atrás y las tres pequeñas adelante.
   const SUST = {
-    H2O: { nombre: 'agua', bonita: 'H₂O', rho: 1.00, en: [-7.2, 3.2] },
+    H2O: { nombre: 'agua', bonita: 'H₂O', rho: 1.00, en: [-8.4, 3.2] },
     NaCl: { nombre: 'sal', bonita: 'NaCl', rho: 2.16, en: [-4.4, -4.4] },
     Fe: { nombre: 'hierro', bonita: 'Fe', rho: 7.87, en: [0, 3.2] },
     C12H22O11: { nombre: 'azúcar', bonita: 'C₁₂H₂₂O₁₁', rho: 1.59, en: [4.4, -4.4] },
-    Cu: { nombre: 'cobre', bonita: 'Cu', rho: 8.96, en: [7.2, 3.2] },
+    Cu: { nombre: 'cobre', bonita: 'Cu', rho: 8.96, en: [8.4, 3.2] },
   };
   const CLAVES = Object.keys(SUST);
   const T_GAS = 8, POR_MOL = 24, BALON = 11;      // periodo del recorrido (s), moléculas dibujadas por mol, radio de una pelota de fútbol (cm)
@@ -88,7 +88,7 @@
   const VISTA = { mostrador: { giro: -18, inclinacion: 24 }, masas: { giro: -18, inclinacion: 20 }, gas: { giro: -28, inclinacion: 14 }, lupa: { giro: -18, inclinacion: 24 }, elementos: { giro: -20, inclinacion: 24 } };
   // Centímetros → escena, y el punto que queda al centro del cuadro.
   const ESCALA = { mostrador: 0.2, masas: 0.18, gas: 0.062, lupa: 0.2, elementos: 0.2 };
-  const CENTRO = { mostrador: [0, 3.6, 0], masas: [0, 6, 0], gas: [6, 22, 0], lupa: [0, 3.6, 0], elementos: [0, 4.6, 0] };
+  const CENTRO = { mostrador: [0, 3.6, 0], masas: [0, 7, 0], gas: [6, 22, 0], lupa: [0, 3.6, 0], elementos: [0, 4.6, 0] };
 
   function escena(val) {
     const caso = CASOS.includes(val.caso) ? val.caso : 'mostrador', sus = SUST[val.sus] ? val.sus : 'H2O';
@@ -109,7 +109,7 @@
     if (caso === 'gas') { item.rotulo = `${item.nombre} ${vol(item.volumen)}`; alt = `${f(n)} mol de oxígeno, un gas a 0 °C y 1 atm, llena una caja de ${f(g.litros, 1)} L; al lado, ${f(n)} mol de ${item.nombre} ocupa ${vol(item.volumen)}. Una pelota de fútbol da la escala.`; }
     if (caso === 'lupa') { items.forEach(i => { i.rotulo = `${i.nombre} ${i.bonita}`; }); alt = `Una sola partícula de cada sustancia dentro del espacio que le toca, muy ampliada: ${lista(i => `${i.nombre}, ${i.atomos.length} ${i.atomos.length === 1 ? 'átomo' : i.sus === 'NaCl' ? 'iones' : 'átomos'}`)}.`; }
     if (caso === 'elementos') alt = `${SUST[sus].nombre}, ${SUST[sus].bonita}, por elemento: ${els.map(e => `${e.el}, ${e.atomos} ${e.atomos === 1 ? 'átomo' : 'átomos'} y ${f(e.pct, 1)} % de la masa`).join('; ')}.`;
-    const datos = { escena: caso, caso, sus, vista: VISTA[caso], escala: ESCALA[caso], centro: CENTRO[caso], distancia: 8, items, gas: g, balon: caso === 'gas' ? BALON : null, elementos: els, bonita: SUST[sus].bonita, alt };
+    const datos = { escena: caso, caso, sus, vista: VISTA[caso], escala: ESCALA[caso], centro: CENTRO[caso], distancia: caso === 'gas' ? 7.8 : 7.3, items, gas: g, balon: caso === 'gas' ? BALON : null, elementos: els, bonita: SUST[sus].bonita, alt };
     return { datos, caso, sus, items, item, gas: g, elementos: els, m, n };
   }
   return { escena, muestra, gas, entidad, elementos, ladoMol, CASOS, SUST, CLAVES, T_GAS, POR_MOL, BALON, f, vol };

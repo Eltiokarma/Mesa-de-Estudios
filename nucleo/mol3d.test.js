@@ -50,3 +50,7 @@ test('composición por elemento', () => {
   cerca(p('C12H22O11', 'H').pctAtomos, 48.889, 0.001);                                       // 22/45
   assert.equal(p('Fe', 'Fe').pct, 100);
 });
+test('la lupa amplía unos 84 millones de veces: el cubo de una partícula por ese factor es el de 1 mol', () => {
+  // ∛(6,02·10²³) = 8,44·10⁷. Agua: 18 cm³ / 6,02·10²³ = 2,990·10⁻²³ cm³ → lado 3,104·10⁻⁸ cm; el de 1 mol mide 2,621 cm.
+  cerca(2.621 / 3.104e-8, 8.44e7, 2e5); cerca(D.ladoMol('H2O'), 2.621, 0.001);
+});

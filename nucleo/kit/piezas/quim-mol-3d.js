@@ -42,7 +42,12 @@
   const conBalanza = d => d.caso === 'mostrador' || d.caso === 'masas';
   const base = d => (conBalanza(d) ? BAL : d.caso === 'lupa' ? 0.5 : 0);
   const lugar = (d, i) => (d.caso === 'gas' ? [20, 0, 11] : [i.en[0], base(d), i.en[1]]);
-  const sala = d => (d.caso === 'gas' ? { x: 12, ancho: 70, fondo: 40, pared: 66 } : { x: 0, ancho: 25, fondo: 17, pared: d.caso === 'masas' ? 20 : 15 });
+  // El rótulo va sobre la muestra; en las balanzas de adelante, al pie, para no tapar las de atrás.
+  const lugarRotulo = (d, i) => {
+    const [x, y, z] = lugar(d, i);
+    return conBalanza(d) && z > 0 ? [x, 0.3, z + Math.max(3.4, i.lado + 0.9) / 2 + 1.7] : [x, y + i.alto + (d.caso === 'gas' ? 4 : 0.9), z];
+  };
+  const sala = d => (d.caso === 'gas' ? { x: 12, ancho: 70, fondo: 40, pared: 66 } : { x: 0, ancho: 26, fondo: 17, pared: d.caso === 'masas' ? 20 : 15 });
   const TUBO = { r: 1.25, alto: 10, z: -4 };
   const xEl = (d, i) => (i - (lista(d.elementos).length - 1) / 2) * 7;
   const RADIO = { H: 0.36 };
@@ -76,7 +81,7 @@
       if (conBalanza(d)) caja([x, BAL / 2, z], [i.lado + 1, BAL, i.lado + 1], OBJ.balanza);
       caja([x, y + i.alto / 2, z], [i.lado, i.alto, i.lado], OBJ[i.sus], i.atomos ? 0.25 : 1, 'kit-muestra');
       if (i.atomos) i.atomos.forEach(a => bola([x + a.en[0] * i.lado, y + (0.5 + a.en[1]) * i.lado, z + a.en[2] * i.lado], a.r * i.lado, El.color(a.el, 'claro')));
-      rot.push([[x, y + i.alto + 1.2 * (d.caso === 'gas' ? 3 : 1), z], i.rotulo, colorRotulo(d)]);
+      rot.push([lugarRotulo(d, i), i.rotulo, colorRotulo(d)]);
     });
     if (d.gas) {
       const g = d.gas;
@@ -126,10 +131,11 @@
       // frente: al girar por detrás no tapa el mostrador.
       const s = sala(d), zp = -s.fondo / 2, u = d.caso === 'gas' ? 3 : 1;
       caja([s.x, -0.4 * u, 0], [s.ancho, 0.8 * u, s.fondo], OBJ.madera); caja([s.x, -1.1 * u, 0], [s.ancho * 0.97, 0.6 * u, s.fondo * 0.95], OBJ.canto);
-      const par = pon(new T.PlaneGeometry(s.ancho * k, s.pared * k), mat(OBJ.pared), [s.x, s.pared / 2, zp]); par.material.side = T.FrontSide;
+      const par = pon(new T.PlaneGeometry(s.ancho * 1.5 * k, s.pared * k), mat(OBJ.pared), [s.x, s.pared / 2, zp]); par.material.side = T.FrontSide; if (par.material.emissive && !osc) par.material.emissive.set('#4c524e');
       const jt = [], paso = 2.5 * u;
-      for (let y = paso; y < s.pared; y += paso) jt.push([s.x - s.ancho / 2, y, zp + 0.04], [s.x + s.ancho / 2, y, zp + 0.04]);
-      for (let x = s.x - s.ancho / 2 + paso; x < s.x + s.ancho / 2; x += paso) jt.push([x, 0, zp + 0.04], [x, s.pared, zp + 0.04]);
+      const an = s.ancho * 0.75;
+      for (let y = paso; y < s.pared; y += paso) jt.push([s.x - an, y, zp + 0.04], [s.x + an, y, zp + 0.04]);
+      for (let x = s.x - an + paso; x < s.x + an; x += paso) jt.push([x, 0, zp + 0.04], [x, s.pared, zp + 0.04]);
       lineas(jt, OBJ.junta);
       const yr = s.pared - 4.6 * u, frascos = [-9.5, -7.4, -5.3, 5.3, 7.4, 9.5].map(x => s.x + x * s.ancho / 25);
       caja([s.x, yr, zp + 1.1 * u], [s.ancho * 0.94, 0.35 * u, 2.2 * u], OBJ.repisa);
@@ -172,7 +178,7 @@
           }
         }
         const c = colorRotulo(d);
-        h.etiqueta(V([x, y + a + (d.caso === 'gas' ? 4 : 0.9), z]), i.rotulo, c ? { color: c } : {});
+        h.etiqueta(V(lugarRotulo(d, i)), i.rotulo, c ? { color: c } : {});
       }
       if (d.gas) {
         const g = d.gas, geo = new T.BoxGeometry(g.lado * k, g.alto * k, g.lado * k), p = V([0, g.alto / 2, 0]);
