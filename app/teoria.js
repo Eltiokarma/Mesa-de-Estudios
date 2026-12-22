@@ -1563,7 +1563,7 @@
         let c = d.cambio || null;
         if (d.punto) { try { c = a.mover(d.punto, Object.assign({}, vals)); } catch (err) { c = null; } }
         tocar();
-        if (anim && c && anim.ids.some(k => k in c)) tomo3 = true;
+        if (anim && anim.corre() && c && anim.ids.some(k => k in c)) tomo3 = true;   // si ya estaba en pausa, sigue en pausa
         if (c && aplicar(c)) pintarJ(false);
         if (d.fin) { pintarJ(true); if (d.sigue && tomo3 && anim) anim.seguir(); tomo3 = false; }
       };
@@ -1644,7 +1644,7 @@
         const alGirar = () => { if (pista.some(q => q.alGirar || q.c.id === 'giro')) pausar(); };
         f.addEventListener('kit3d:gira', alGirar);
         rotulo(); arrancar();
-        anim = { ids: autos.map(c => c.id), id: autos[0].id, pausar,
+        anim = { ids: autos.map(c => c.id), id: autos[0].id, pausar, corre: () => corriendo,
           seguir() { if (!corriendo && !reducido()) { corriendo = true; rotulo(); arrancar(); } },
           destruir() { corriendo = false; if (raf) cancelAnimationFrame(raf); if (io) io.disconnect(); document.removeEventListener('visibilitychange', alVolver); f.removeEventListener('kit3d:gira', alGirar); } };
       }
