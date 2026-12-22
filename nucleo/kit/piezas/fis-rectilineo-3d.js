@@ -30,7 +30,7 @@
   const X = (d, x) => -ANCHO / 2 + ANCHO * (x - d.rango[0]) / (d.rango[1] - d.rango[0]);
   const Z = (d, t) => Z0 + (ZT - Z0) * t / d.T;
   const zMovil = m => ZP + (m.carril || 0) * 0.38;
-  const vistaDe = d => d.vista || { giro: -24, inclinacion: 32 };
+  const vistaDe = d => d.vista || { giro: -18, inclinacion: 38 };
   const alt = d => d.alt || 'Una pista recta con su gráfica x–t al lado: se gira con el dedo.';
   const marcasX = d => ({ tren: [0, 90, 180, 270], nado: [0, 5, 10, 15, 20, 25], faja: [0, 10, 20, 30, 40] })[d.caso] || [0, 60, 120, 180, 240];
   const marcasT = [10, 20, 30];
@@ -116,8 +116,8 @@
       for (let t = 5; t <= d.T; t += 5) cuad.push([x0, 0, Z(d, t)], [x1, 0, Z(d, t)]);
       lineas(cuad, osc ? '#a99fbd' : '#b5aa98', { transparent: true, opacity: 0.7 });
       caja(g, [0, 0.005, Z0], [ANCHO, 0.03, 0.04], violeta); caja(g, [x0, 0.005, (Z0 + ZT) / 2], [0.04, 0.03, ZT - Z0], turq);
-      for (const x of marcasX(d)) if (marcasX(d).length < 6 || x % 10 === 5) rotular([X(d, x), 0, ZT + 0.35], f(x) + (x === marcasX(d)[marcasX(d).length - 1] ? ' m' : ''), 'c-f');
-      for (const t of marcasT) rotular([x0 - 0.35, 0, Z(d, t) - (t === 30 ? 0.35 : 0)], `${t} s`, 'c-i');
+      for (const x of marcasX(d)) if (marcasX(d).length < 6 || x % 10 === 5 || !x) rotular([X(d, x), 0, ZT + 0.35], f(x) + (x === marcasX(d)[marcasX(d).length - 1] ? ' m' : ''), 'c-f');
+      for (const t of marcasT) rotular([x0 + 0.45, 0, Z(d, t) - (t === 30 ? 0.3 : 0)], `${t} s`, 'c-i');
 
       // Pista y escenario de cada caso.
       const y0 = -0.06;
@@ -169,7 +169,7 @@
 
       // Los móviles. El punto que cuenta (x) es el centro del dibujo; en el tren, su frente.
       const cuerpos = d.moviles.map(m => {
-        const b = new T.Group(); g.add(b); const extra = {};
+        const b = new T.Group(); g.add(b); if (m.tipo !== 'tren') b.scale.setScalar(1.35); const extra = {};
         if (m.tipo === 'bus' || m.tipo === 'bus2') {
           const c = m.tipo === 'bus' ? OBJ.busA : OBJ.busB, s = m.v < 0 ? -1 : 1;
           caja(b, [0, 0.29, 0], [0.95, 0.38, 0.34], c); caja(b, [0.02 * s, 0.35, 0], [0.86, 0.14, 0.35], OBJ.vidrio); caja(b, [0.46 * s, 0.33, 0], [0.05, 0.2, 0.3], OBJ.vidrio);
@@ -210,11 +210,12 @@
       let franjas = null;
       if (d.nado) franjas = { dx: caja(g, [0, 0.2, ZP + 0.72], [1, 0.05, 0.08], violeta), ida: caja(g, [0, 0.2, ZP - 0.68], [1, 0.05, 0.07], tinta), vuelta: caja(g, [0, 0.2, ZP - 0.8], [1, 0.05, 0.07], tinta), rdx: rotular([0, 0, 0], '', 'c-f'), rd: rotular([0, 0, 0], '') };
 
-      // Antes de cada cuadro: el fondo se esconde si la cámara pasa detrás o mira desde arriba, y los rótulos se separan.
+      // El fondo se esconde cuando la cámara pasa detrás: se decide en la escena, antes de que three.js junte las mallas.
+      let raiz = grupo; while (raiz.parent) raiz = raiz.parent;
+      raiz.onBeforeRender = (r, esc3, camara) => { fondo.visible = g.worldToLocal(camara.position.clone()).z > -1; };
+      // Antes de cada cuadro, con la vista del momento, los rótulos se separan.
       tabla.onBeforeRender = (r, esc3, camara) => {
         const W = r.domElement.clientWidth, H = r.domElement.clientHeight; if (!W || !H) return;
-        const cam = g.worldToLocal(camara.position.clone());
-        fondo.visible = cam.z > -1 && cam.y < 14;
         const vis = rotulos.filter(q => q.ver), nd = [];
         const cs = vis.map((q, i) => {
           if (q.texto !== q.el.textContent) { q.texto = q.el.textContent; q.w = q.el.offsetWidth; q.h = q.el.offsetHeight; }
@@ -255,13 +256,13 @@
         q.puntos[i].position.set(x, 0.05, zp);
         q.hilos[i].position.set(x, 0.04, (z + zp) / 2); q.hilos[i].scale.z = Math.max(1e-3, zp - z);
         if (q.flechas[i]) {
-          const alto = m.tipo === 'nadador' ? 0.55 : m.tipo.startsWith('bus') ? 0.72 : m.tipo === 'tren' ? 0.75 : 1.2, l = 0.5 + 0.7 * Math.abs(m.vAhora) / ({ nado: 2, faja: 2.5 }[d.caso] || 20), xx = x - (m.tipo === 'tren' ? 0.6 : 0);
+          const alto = m.tipo === 'nadador' ? 0.75 : m.tipo.startsWith('bus') ? 0.85 : m.tipo === 'tren' ? 0.78 : 1.55, l = 0.5 + 0.7 * Math.abs(m.vAhora) / ({ nado: 2, faja: 2.5 }[d.caso] || 20), xx = x - (m.tipo === 'tren' ? 0.6 : 0);
           q.flechas[i].visible = anda; q.flechas[i].position.set(xx, alto, z); q.flechas[i].scale.x = l * (m.vAhora < 0 ? -1 : 1);
-          mostrar(q.rv[i], anda); decir(q.rv[i], [xx, alto + 0.32, z], `${f(m.vAhora)} m/s`);
+          mostrar(q.rv[i], anda); decir(q.rv[i], [xx, alto + 0.5, z], `${f(m.vAhora)} m/s`);
         }
       });
       q.reloj.position.z = zt; decir(q.rt, [ANCHO / 2 + 0.1, 0, zt], `t = ${f(d.t)} s`);
-      q.anillo.visible = d.marca.ver; mostrar(q.rm, d.marca.ver); decir(q.rm, [X(d, d.marca.x), 0.1, Z(d, d.marca.t) + 0.5], d.marca.texto);
+      q.anillo.visible = d.marca.ver; mostrar(q.rm, d.marca.ver); decir(q.rm, [X(d, d.marca.x), 0.1, Z(d, d.marca.t) + 1.15], d.marca.texto);
       if (q.franjas) {
         const F = q.franjas, a = X(d, 0), u = X(d, 1) - a, w = d.nado, bar = (m, de, l) => { m.visible = l > 1e-3; m.scale.x = Math.max(1e-3, l * u); m.position.x = a + (de + l / 2) * u; };
         bar(F.dx, 0, w.dx); bar(F.ida, 0, w.ida); bar(F.vuelta, d.largo - w.vuelta, w.vuelta);

@@ -84,7 +84,7 @@
     const llego = t >= tClave - 1e-9, d = recorrido(moviles[0].tramos, t);
     const datos = {
       escena: `${caso}-${val.mira === 'grafica' ? 'g' : 'p'}`, caso, T, t, rango: R, largo: D, largoTren: L_TREN,
-      vista: val.mira === 'grafica' ? { giro: 90, inclinacion: 78 } : { giro: -24, inclinacion: 32 },
+      vista: val.mira === 'grafica' ? { giro: 90, inclinacion: 78 } : { giro: -18, inclinacion: 38 },
       moviles, bandas, marca: { texto: marca, t: tClave, x: xClave, ver: llego },
       // Desplazamiento y distancia recorrida del nadador: dos franjas junto a la piscina.
       nado: caso === 'nado' ? { dx: moviles[0].x, d, ida: Math.min(d, D), vuelta: Math.max(0, d - D) } : null,
