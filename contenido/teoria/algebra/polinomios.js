@@ -2790,20 +2790,21 @@
   const v3 = v => poli3d().escena(v);
   const mesaVolumen = {
     id: 'terminos-3d', titulo: 'Términos con volumen', pieza: 'alg-polinomio-3d',
-    consigna: 'Cada término es un grupo de piezas. De frente, muchas se ven iguales: gira la figura para ver su fondo y cambia x y n.',
+    consigna: 'Cada término es un grupo de piezas. Gira la figura para ver su fondo y cambia x y n.',
     controles: [
       { id: 'caso', etiqueta: 'Caso', opciones: [{ valor: 'pedido', texto: 'Un pedido' }, { valor: 'letras', texto: 'Dos letras' }, { valor: 'producto', texto: 'Producto' },
         { valor: 'comparar', texto: 'Dos pedidos' }, { valor: 'escala', texto: 'Lado nx' }], inicio: 'pedido' },
       { id: 'x', etiqueta: 'x', min: 2, max: 5, paso: 1, inicio: 4, unidad: 'dm', decimales: 0 },
       { id: 'n', etiqueta: 'n', min: 1, max: 3, paso: 1, inicio: 2, decimales: 0 },
-      { id: 't', etiqueta: 'Juntar', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 14, modo: 'rebota' } },
+      { id: 't', etiqueta: 'Juntar', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 10, modo: 'rebota' } },
     ],
     dibujo: v => ({ datos: v3(v).datos, estado: {} }),
     lectura: v => {
       const r = v3(v), suma = r.partes.join(' + '), total = [ficha('resultado')(r.volumen), ' dm³'];
       if (v.caso === 'pedido') return [`P(${v.x}) = ${suma} = `, ...total];
       if (v.caso === 'letras') return [`${r.poli} = ${suma} = `, ...total];
-      if (v.caso === 'producto') return r.suelto ? [`${r.poli} = `, ...total] : [`${r.factores} = ${r.medidas.join(' · ')} = `, ...total];
+      // Los factores no se parten al cambiar de renglón (espacios duros y U+2060 entre paréntesis); n va como letra: es el control.
+      if (v.caso === 'producto') return r.suelto ? [`${r.poli} = `, ...total] : [`${r.factores.replace(/ /g, '\u00a0').replace(/\)\(/g, ')\u2060(')} = ${r.medidas.join('\u00a0·\u00a0')} = `, ...total];
       if (v.caso === 'comparar') return [P, ` ocupa ${r.partes[0]} dm³ y `, Q, ` ocupa ${r.partes[1]} dm³`];
       return [`Con lado ${r.lado}\u00a0dm: ${suma} = `, ...total];
     },
@@ -2812,18 +2813,19 @@
       { texto: 'En «Un pedido», haz que las losas ocupen más que el cubo.',
         logrado: v => v.caso === 'pedido' && v3(v).partes[1] > v3(v).partes[0],
         bien: 'Con x = 2, el cubo ocupa 8 dm³ y las tres losas ocupan 12 dm³.',
-        pista: 'El cubo crece en sus tres medidas; la losa, en dos. Prueba con un x pequeño.' },
+        pista: 'El cubo crece en tres medidas; la losa, en dos. Baja x y pon más losas.' },
       { texto: 'En «Dos letras», busca el x con el que todas las cajas miden lo mismo.',
         logrado: v => v.caso === 'letras' && v.x === poli3d().Y,
         bien: 'Con x = 3, los dos fondos, x e y, miden 3 dm.',
         pista: 'Las cajas x²y tienen x de fondo y las cajas xy², y de fondo.' },
-      { texto: 'En «Producto», arma una caja de 120 dm³.',
-        logrado: v => v.caso === 'producto' && v3(v).volumen === 120,
-        bien: 'La caja mide 5 · 4 · 6 = 120 dm³, lo mismo que suman sus ocho bloques.',
+      // 210 solo sale con x = 4 y n = 3: ni el inicio (4, 2) ni lo que dejan los retos 1 y 2 (3, 3) lo cumplen al elegir el caso.
+      { texto: 'En «Producto», arma una caja de 210 dm³.',
+        logrado: v => v.caso === 'producto' && v3(v).volumen === 210,
+        bien: 'La caja mide 6 · 5 · 7 = 210 dm³, lo mismo que suman sus ocho bloques.',
         pista: 'Las medidas de la caja son x + 2, x + 1 y x + n.' },
       { texto: 'En «Dos pedidos», guarda dos casos en los que P y Q ocupen lo mismo.',
         logrado: (v, gs) => new Set(gs.filter(g => g.caso === 'comparar' && v3(g).partes[0] === v3(g).partes[1]).map(g => g.x)).size >= 2,
-        bien: 'En los dos casos, las n losas juntas llenan justo el contorno del cubo.',
+        bien: 'En cada caso, las n losas llenan justo el contorno: 8 = 8 y 27 = 27.',
         pista: 'Junta las losas y gira: su fondo tiene que llegar al fondo del contorno.' },
       { texto: 'En «Lado nx», guarda dos casos con igual x: un cubo ocupa ocho veces el otro.',
         logrado: (v, gs) => gs.some(a => a.caso === 'escala' && gs.some(b => b.caso === 'escala' && b.x === a.x && v3(b).partes[0] === 8 * v3(a).partes[0])),
