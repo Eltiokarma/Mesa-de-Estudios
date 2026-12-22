@@ -13,7 +13,7 @@ test('el respaldo es un SVG sano y puro en todos los casos, con los tres nombres
     const s = P.dibujar(d);
     assert.ok(s.startsWith('<svg') && !/NaN|undefined|Infinity/.test(s), `${caso} ${ang} ${t}`);
     assert.equal(s, P.dibujar(d));
-    for (const x of ['>E</text>', '>B</text>', '>avance</text>', d.rotuloL]) assert.ok(s.includes(x), `${caso}: falta ${x}`);
+    for (const x of ['>E</text>', '>B</text>', '>c</text>', d.rotuloL]) assert.ok(s.includes(x), `${caso}: falta ${x}`);
   });
 });
 

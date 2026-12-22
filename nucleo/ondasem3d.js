@@ -33,10 +33,10 @@
     placa: { onda: ['l', 0.02, 'nm'], camino: 1, en: 'un tubo de rayos X, una mano y la placa médica' },
   };
   const VISTA = {
-    radio: { giro: 26, inclinacion: 16 }, horno: { giro: 22, inclinacion: 18 }, remoto: { giro: 32, inclinacion: 18 },
-    sol: { giro: 30, inclinacion: 14 }, placa: { giro: 32, inclinacion: 14 },
+    radio: { giro: 34, inclinacion: 18 }, horno: { giro: 30, inclinacion: 20 }, remoto: { giro: 37, inclinacion: 20 },
+    sol: { giro: 38, inclinacion: 16 }, placa: { giro: 37, inclinacion: 16 },
   };
-  const DIST = { radio: 8.6, horno: 8.2, remoto: 8.6, sol: 8.6, placa: 8.4 };
+  const DIST = { radio: 8.8, horno: 8.6, remoto: 8.8, sol: 8.8, placa: 9 };
 
   const f = (x, d = 2) => {
     const r = Math.round(x * 10 ** d) / 10 ** d;
@@ -84,7 +84,8 @@
     const datos = {
       escena: caso, caso, vista: VISTA[caso], distancia: DIST[caso], inclina: ang, puntos, prueba: p,
       campoE: mas(p, por(dirE, q.E * AMP)), campoB: mas(p, por(dirB, q.B * AMP)), dirE, dirB, amp: AMP,
-      regla, rotuloL: `λ = ${textoL(o.lambda)}`, fin: [X0 + LARGO, 0, 0], enCero: q.E === 0, alt,
+      regla, rotuloL: `λ = ${textoL(o.lambda)}`, fin: [X0 + LARGO, 0, 0], enCero: q.E === 0,
+      cuenta: `En los ${textoD(L.camino)} reales caben ${num(caben)} λ${aEscala ? ', como en el dibujo' : '; aquí se dibujan solo 2,5'}.`, alt,
     };
     return { caso, f: o.f, lambda: o.lambda, T: 1 / o.f, region: reg, camino: L.camino, caben, aEscala, E: q.E, B: q.B, dirE, dirB, avance, ang, t, cresta: c0, datos };
   }

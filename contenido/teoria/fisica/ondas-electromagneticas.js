@@ -476,7 +476,7 @@
   const guardada = (val, gs) => gs.some(g => g.caso === val.caso);
   const mesaLugares = {
     id: 'onda-lugares-3d', titulo: 'La misma onda en cinco lugares', pieza: 'fis-ondas-em-3d',
-    consigna: 'Elige un lugar. La onda avanza en cámara muy lenta. Gírala y mira E, B y el avance. La lectura avisa si está a escala.',
+    consigna: 'Elige un lugar. La onda avanza a c, en cámara muy lenta. Gírala y toca los objetos. La lectura avisa si está a escala.',
     controles: [
       { id: 'caso', etiqueta: 'Lugar', opciones: LUGARES3, inicio: 'radio' },
       { id: 'ang', etiqueta: 'Inclinación de E', color: 'c-o', min: 0, max: 90, paso: 15, inicio: 0, unidad: '°', decimales: 0 },
@@ -485,7 +485,7 @@
     dibujo: val => ({ datos: o3(val).datos, estado: {} }),
     lectura: val => {
       const M = ondasem3d(), r = o3(val);
-      return [fr, ` = ${M.textoF(r.f)} · `, lam, ` = ${M.textoL(r.lambda)} · ${r.aEscala ? 'a escala' : 'sin escala'}`];
+      return [fr, ` = ${M.textoF(r.f)} · `, lam, ` = ${M.textoL(r.lambda)} · ${r.aEscala ? 'a escala' : 'no\u00a0a\u00a0escala'}`];
     },
     invitaciones: [
       { texto: 'Pausa la onda cuando E valga cero en la ventana. ¿Cuánto vale B ahí?',

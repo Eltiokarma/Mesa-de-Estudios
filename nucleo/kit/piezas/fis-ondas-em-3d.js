@@ -10,7 +10,7 @@
  *   puntos: [{ eje, E, B }]  la onda: el punto del eje y las puntas de los dos campos
  *   prueba, campoE, campoB, dirE, dirB, amp, enCero   el punto de prueba, con sus tres flechas gruesas y su ventana
  *   regla: [cresta, cresta], rotuloL   la λ, que viaja con las crestas          fin: donde llega la onda
- *   alt
+ *   cuenta (cuántas λ caben de verdad, para el toque)   alt
  * }
  * Unidades de escena, y hacia arriba. Los objetos son de prueba (data-prueba en el respaldo), armados con código. Las partes
  * de igual forma y material van en una sola malla (InstancedMesh), para no pasar de 60 mallas.
@@ -48,7 +48,7 @@
   // ---------- Escenario de cada lugar, compartido por el plano y el 3D ----------
   // Parte: { f: 'caja' | 'cil' | 'esf' | 'cono' | 'techo', en, tam, mat, eje?, op?, de? }. `eje` acuesta el cilindro ('x' o
   // 'z'); un palo (cilindro entre dos puntos) lleva a y b. de: 'fuente' | 'recibe' (se tocan) | 'gira' (se inclina con E).
-  const Y0 = -1.35;
+  const Y0 = -1.35, SUBE = 0.32;                      // suelo; y cuánto sube el conjunto para quedar al medio del cuadro
   const caja = (en, tam, mat, o) => Object.assign({ f: 'caja', en, tam, mat }, o);
   const cil = (en, d, h, mat, o) => Object.assign({ f: 'cil', en, tam: [d, h, d], mat }, o);
   const esf = (en, tam, mat, o) => Object.assign({ f: 'esf', en, tam: typeof tam === 'number' ? [tam, tam, tam] : tam, mat }, o);
@@ -141,7 +141,7 @@
       // La placa en su soporte.
       s.push(caja([1.72, 0, 0], [0.1, 2.0, 1.7], 'placa', R), caja([1.79, 0, 0], [0.08, 2.1, 1.8], 'acero'), palo([1.88, Y0, 0], [1.88, 0.9, 0], 0.05, 'aceroOsc'), caja([1.88, Y0 + 0.04, 0], [0.6, 0.08, 1.0], 'aceroOsc'));
       // La mano: piel translúcida delante; sus huesos, dibujados en la placa.
-      const dedos = [[-0.27, 0.36, -0.36], [-0.1, 0.5, -0.12], [0.08, 0.54, 0.1], [0.25, 0.48, 0.34]], xm = 1.3, xh = 1.655, pi = { op: 0.42 };
+      const dedos = [[-0.27, 0.36, -0.36], [-0.1, 0.5, -0.12], [0.08, 0.54, 0.1], [0.25, 0.48, 0.34]], xm = 1.02, xh = 1.655, pi = { op: 0.8 };
       s.push(esf([xm, -0.18, 0], [0.2, 0.72, 0.72], 'piel', pi), palo([xm, Y0, 0], [xm, -0.42, 0], 0.17, 'piel', pi), palo([xm, -0.3, 0.25], [xm, 0.08, 0.58], 0.085, 'piel', pi));
       for (const [z, l, z2] of dedos) {
         const y1 = 0.05, y2 = y1 + l; s.push(palo([xm, y1, z], [xm, y2, z2], 0.075, 'piel', pi));
@@ -230,7 +230,7 @@
     s.push(`<line x1="${n(pl.regla[0][0])}" y1="${n(pl.regla[0][1])}" x2="${n(pl.regla[1][0])}" y2="${n(pl.regla[1][1])}" stroke="${col('c-d')}" stroke-width="2.4"/>`);
     s.push(flechaPlana(pl.prueba, pl.avance, '', 3), flechaPlana(pl.prueba, pl.campoB, 'c-i', 4), flechaPlana(pl.prueba, pl.campoE, 'c-o', 4));
     const t = (p, x, c, dy) => s.push(`<text x="${n(p[0])}" y="${n(p[1] + (dy || 4))}" text-anchor="middle" fill="${col(c)}" stroke="var(--tarjeta, #fff)" stroke-width="3" paint-order="stroke" font-size="13" font-weight="700">${esc(x)}</text>`);
-    t(pl.nomE, 'E', 'c-o'); t(pl.nomB, 'B', 'c-i'); t(pl.avance, 'avance', '', 16);
+    t(pl.nomE, 'E', 'c-o'); t(pl.nomB, 'B', 'c-i'); t(pl.avance, 'c', '', -5);
     t([(pl.regla[0][0] + pl.regla[1][0]) / 2, (pl.regla[0][1] + pl.regla[1][1]) / 2], d.rotuloL, 'c-d', -7);
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${pl.W} ${pl.H}" width="${pl.W}" height="${pl.H}" role="img" aria-label="${esc(alt(d)).replace(/"/g, '&quot;')} Vista plana." class="kit-svg" font-family="inherit">${s.join('')}</svg>`;
   }
@@ -252,11 +252,12 @@
     vista: d => vistaDe(d),
     clave: d => JSON.stringify([d.escena || '', d.vista || null]),
     distancia: d => d.distancia || 8.4,
-    construir(T, grupo, d, e, h) {
+    construir(T, raiz, d, e, h) {
+      const grupo = new T.Group(); grupo.position.y = SUBE; raiz.add(grupo);
       const tinta = h.varCss('--ink', '#2d2340'), color = c => (VAR[c] ? h.varCss(`--${c}`, VAR[c]) : tinta);
       const V = p => new T.Vector3(...p), arriba = new T.Vector3(0, 1, 0), nada = () => {};
       const GEO = {
-        caja: () => new T.BoxGeometry(1, 1, 1), cil: () => new T.CylinderGeometry(0.5, 0.5, 1, Math.max(10, h.SEG * 0.6 | 0)),
+        caja: () => new T.BoxGeometry(1, 1, 1), cil: () => new T.CylinderGeometry(0.5, 0.5, 1, Math.max(10, h.SEG * 0.6 | 0)), disco: () => new T.CylinderGeometry(0.5, 0.5, 1, h.SEG * 2),
         esf: () => new T.SphereGeometry(0.5, h.SEG, Math.max(8, h.SEG / 2)), cono: () => new T.CylinderGeometry(0.28, 0.5, 1, h.SEG),
         techo: () => { const g = new T.CylinderGeometry(0, Math.SQRT1_2, 1, 4); g.rotateY(Math.PI / 4); return g; },
       };
@@ -268,7 +269,7 @@
         const material = p0.mat === 'sol' ? new T.MeshBasicMaterial({ color: new T.Color(OBJ.sol) }) : h.material(OBJ[p0.mat]);
         if (p0.op) { material.transparent = true; material.opacity = p0.op; material.depthWrite = false; }
         // Las esferas muy repetidas (los pétalos) son chicas: les bastan menos caras.
-        const geo = p0.f === 'esf' && ps.length > 20 ? new T.SphereGeometry(0.5, 10, 6) : GEO[p0.f]();
+        const geo = p0.f === 'esf' && ps.length > 20 ? new T.SphereGeometry(0.5, 10, 6) : GEO[p0.f === 'cil' && p0.tam[0] > 1.5 ? 'disco' : p0.f]();
         const m = new T.InstancedMesh(geo, material, ps.length);
         ps.forEach((p, i) => {
           const q = new T.Quaternion();
@@ -280,7 +281,7 @@
         m.instanceMatrix.needsUpdate = true; m.frustumCulled = false; g.add(m);
       }
       const [tf, tr] = TOCA[d.caso] || ['', ''];
-      grupos.fuente.userData = { dice: true, texto: tf }; grupos.recibe.userData = { dice: true, texto: tr };
+      grupos.fuente.userData = { dice: true, texto: tf }; grupos.recibe.userData = { dice: true, texto: `${tr} ${d.cuenta || ''}`.trim() };
 
       // La onda: por cada campo, astas y puntas (una malla cada una) y la curva que une las puntas.
       const N = d.puntos.length, cuantas = Math.floor((N + 1) / 2);
@@ -294,12 +295,12 @@
       ventana.rotation.y = Math.PI / 2; ventana.raycast = nada; ventana.position.copy(V(d.prueba)); grupo.add(ventana);
       const marco = new T.LineSegments(new T.EdgesGeometry(new T.PlaneGeometry(1.7, 1.7)), new T.LineBasicMaterial({ color: new T.Color(tinta), transparent: true, opacity: 0.45 }));
       marco.raycast = nada; ventana.add(marco);
-      grupo.userData.vivos = {
+      raiz.userData.vivos = {
         gira: grupos.gira, E: campo('c-o'), B: campo('c-i'), eje, ventana, fE: gruesa('c-o'), fB: gruesa('c-i'), fK: gruesa(''), regla: [varilla('c-d', 0.022), varilla('c-d', 0.016), varilla('c-d', 0.016)],
         nE: h.etiqueta(V(nombre(d, 'E')), 'E', { color: 'c-o', letra: true }), nB: h.etiqueta(V(nombre(d, 'B')), 'B', { color: 'c-i', letra: true }),
-        nK: h.etiqueta(V(d.prueba), 'avance'), nL: h.etiqueta(V(d.regla[0]), d.rotuloL, { color: 'c-d' }),
+        nK: h.etiqueta(V(d.prueba), 'c', { letra: true }), nL: h.etiqueta(V(d.regla[0]), d.rotuloL, { color: 'c-d' }),
       };
-      SPEC.mover(T, grupo, d, e, h);
+      SPEC.mover(T, raiz, d, e, h);
       return { tocables: [grupos.fuente, grupos.recibe].filter(g => g.userData.texto), aria: alt(d) };
     },
     tocar: o => (o && o.userData && o.userData.texto) || '',
@@ -327,9 +328,11 @@
       gruesa(q.fE, p, V(d.campoE)); gruesa(q.fB, p, V(d.campoB)); gruesa(q.fK, p, p.clone().add(new T.Vector3(0.8, 0, 0)));
       const [a, b] = d.regla.map(V), u = V(d.dirE).multiplyScalar(0.09);
       tubo(q.regla[0], a, b); tubo(q.regla[1], a.clone().sub(u), a.clone().add(u)); tubo(q.regla[2], b.clone().sub(u), b.clone().add(u));
-      h.moverEtiqueta(q.nE, V(nombre(d, 'E'))); h.moverEtiqueta(q.nB, V(nombre(d, 'B')));
-      h.moverEtiqueta(q.nK, p.clone().add(new T.Vector3(0.95, 0, 0)).addScaledVector(V(d.dirE), -0.2).addScaledVector(V(d.dirB), -0.12));
-      h.moverEtiqueta(q.nL, a.clone().lerp(b, 0.5).addScaledVector(V(d.dirE), 0.22), d.rotuloL);
+      // Los rótulos van en coordenadas de la escena: suben con el conjunto.
+      const S = v => v.add(new T.Vector3(0, SUBE, 0));
+      h.moverEtiqueta(q.nE, S(V(nombre(d, 'E')))); h.moverEtiqueta(q.nB, S(V(nombre(d, 'B'))));
+      h.moverEtiqueta(q.nK, S(p.clone().add(new T.Vector3(0.95, 0.16, 0))));
+      h.moverEtiqueta(q.nL, S(a.clone().lerp(b, 0.5).addScaledVector(V(d.dirE), 0.36)), d.rotuloL);
       return true;
     },
   };
