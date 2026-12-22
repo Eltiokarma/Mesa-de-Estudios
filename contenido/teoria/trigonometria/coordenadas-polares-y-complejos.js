@@ -616,7 +616,7 @@
   const cerca3 = (p, q) => Math.abs(p - q) < 1e-9;
   const mesaPolares3d = {
     id: 'polares-3d', titulo: 'Un largo y un giro', pieza: 'trig-polares-3d',
-    consigna: 'Elige un lugar y gíralo con el dedo. En el radar y la grúa mueves r y θ; en la escalera, |z|, θ y n.',
+    consigna: ['Elige un lugar y gira la escena. En la escalera, el primer escalón es z y el escalón k es ', { sup: ['z', 'k'] }, '.'],
     controles: [
       { id: 'caso', etiqueta: 'Lugar', opciones: [{ valor: 'radar', texto: 'Radar' }, { valor: 'grua', texto: 'Grúa' }, { valor: 'escalera', texto: 'Escalera' }], inicio: 'radar' },
       { id: 'th', etiqueta: 'θ', color: 'c-o', min: 0, max: 345, paso: 15, inicio: 60, unidad: '°', decimales: 0 },
@@ -628,15 +628,16 @@
     dibujo: val => ({ datos: p3(val).datos, estado: {} }),
     lectura: val => {
       const e = p3(val);
-      if (e.caso === 'escalera') return ['Escalón ', { v: 'c-h', t: String(val.n) }, ': largo ', { v: 'c-d', t: f(e.r) }, ', giro ', { v: 'c-o', t: `${val.n} · ${val.th}° = ${e.th}°` }];
+      // El último escalón es zⁿ. La lectura da su largo y su giro ya hechos: la cuenta la descubre el alumno (regla 3).
+      if (e.caso === 'escalera') return [{ sup: ['z', { v: 'c-h', t: String(val.n) }] }, ' mide ', { v: 'c-d', t: f(e.r) }, ' y está girado ', { v: 'c-o', t: `${e.th}°` }, '.'];
       const u = e.caso === 'grua' ? 10 : 1;
       return ['(', { v: 'c-d', t: f(e.r * u) }, '; ', { v: 'c-o', t: `${e.th}°` }, ') es ', { v: 'c-i', t: `(${f(e.x * u)}; ${f(e.y * u)})` }, u === 1 ? ' en km' : ' en metros'];
     },
     invitaciones: [
       { texto: 'Ubica el bote del radar con x = 2 km, fuera de la línea 0°.',
         logrado: val => val.caso === 'radar' && cerca3(p3(val).x, 2) && Math.abs(p3(val).y) > 1e-6,
-        bien: 'El largo y el giro deciden juntos: x = r · cos θ.',
-        pista: 'Con r = 4 km, busca el giro cuyo coseno es 1/2.' },
+        bien: 'El largo y el giro deciden juntos dónde cae el bote. Prueba otro giro.',
+        pista: 'Con r = 4 km, prueba giros hasta que x mida 2 km.' },
       { texto: 'Con la grúa, baja la carga en el segundo cuadrante, a 30 m de la torre.',
         logrado: val => val.caso === 'grua' && val.r === 3 && p3(val).x < -1e-6 && p3(val).y > 1e-6,
         bien: 'La pluma giró entre 90° y 180°: x es negativa e y es positiva.',
@@ -647,11 +648,11 @@
         pista: 'Guarda una descarga, cambia solo θ y guarda otra.' },
       { texto: 'Con θ mayor que 0°, deja el último escalón sobre la línea de 0°.',
         logrado: val => val.caso === 'escalera' && val.th > 0 && polares3d().mod360(p3(val).th) === 0,
-        bien: 'Los giros se suman: n · θ completó vueltas exactas.',
-        pista: 'Busca un n y un θ cuyo producto sea 360°, o varias vueltas.' },
+        bien: 'El último escalón volvió a la línea de 0°: sus giros completaron vueltas exactas.',
+        pista: 'Cada escalón gira θ más que el anterior. Cuenta cuántos hacen una vuelta.' },
       { texto: 'Arma una escalera de 4 escalones o más, todos del mismo largo.',
         logrado: val => val.caso === 'escalera' && val.n >= 4 && val.m === 1,
-        bien: 'Con |z| = 1, multiplicar por z solo gira. Mírala desde arriba.',
+        bien: 'Con |z| = 1, ningún escalón se alarga ni se acorta. Mírala desde arriba.',
         pista: 'Cada escalón mide |z| veces el anterior. ¿Qué número no cambia el largo?' },
     ],
   };

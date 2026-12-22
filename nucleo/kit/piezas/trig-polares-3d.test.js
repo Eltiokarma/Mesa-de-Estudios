@@ -35,3 +35,10 @@ test('los colores de los objetos no se confunden con los de las variables', () =
   };
   for (const [n, c] of Object.entries(P.OBJ)) for (const [v, cv] of Object.entries(P.VAR)) { const a = ok(c), b = ok(cv), dE = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); assert.ok(dE > 0.12, `${n} se parece a ${v}: ${dE.toFixed(3)}`); }
 });
+test('en la escalera el rótulo nombra la potencia: el primer escalón es z y el k-ésimo es zᵏ', () => {
+  // z = 1,2 cis 60°: z¹ mide 1,2 y gira 60°; z⁴ mide 1,2⁴ = 2,0736 y gira 240°.
+  const en = t => P.rotulos(M.escena({ caso: 'escalera', m: 1.2, th: 60, n: 5, t }).datos)[0][1];
+  assert.equal(en(0), 'z¹ = z: 1,2 y 60°');
+  assert.equal(en(0.7), 'z⁴: 2,07 y 240°');
+  assert.equal(en(1), 'z⁵: 2,49 y 300°');
+});
