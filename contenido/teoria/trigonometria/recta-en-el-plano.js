@@ -8,7 +8,7 @@
  * pendiente se estudia también va en naranja).
  * Ronda 2 (14 nov, noche): manijas en las seis ideas (el punto B, el vértice C, la punta del avance y la subida,
  * el corte b y un punto de la recta, y un punto de la recta naranja que gira), llaves en las reglas, separadores
- * «   ·   » entre relaciones y laboratorio de tres mesas. Las seis ideas usan la misma pieza en «Juega» y en «Mira»;
+ * «   ·   » entre relaciones y laboratorio de cuatro mesas. Las seis ideas usan la misma pieza en «Juega» y en «Mira»;
  * los datos de «Mira» son otro caso de la misma figura (hallazgo 9: ver el comentario de cada mira).
  * Errores: ninguno documentado en docs/investigacion/ para esta unidad. Hipótesis de distractor (sin medir):
  * DIST-SUMA, DIST-SIN-RAIZ, DIST-SIGNO, DIV-PESOS, DIV-MEDIO, DIV-TERCIO, AREA-MITAD, AREA-SIN-ABS, AREA-CAJA,
@@ -27,10 +27,11 @@
  *   Duda que resuelve: ¿por qué la pendiente de una recta vertical no es un número, y por qué el área lleva valor absoluto?
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
+  const nodo = typeof module === 'object' && module.exports;
+  const def = fabrica(nodo ? require('../../../nucleo/kit/kit.js') : root.Kit, () => (nodo ? require('../../../nucleo/recta3d.js') : root.Recta3D));
   if (typeof module === 'object' && module.exports) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, recta3d) {
   'use strict';
   const f = (x, dd = 2) => Kit.formatear(x, dd);
   const dx = { v: 'c-i', t: 'Δx' }, dy = { v: 'c-h', t: 'Δy' }, d = { v: 'c-d', t: 'd' }, A = { v: 'c-d', t: 'A' };
@@ -1076,7 +1077,55 @@
     donde: v => aPx(dib(v), v[kx], v[ky]),
     mover: (pt, v) => { const q = dePx(dib(v), pt); return { [kx]: q.x, [ky]: q.y }; } });
   const coord = (id, etiqueta, inicio) => ({ id, etiqueta, min: -5, max: 5, paso: 1, inicio, decimales: 0 });
+  // Mesa «La pendiente en cinco lugares» (Mesa 7, 22 dic 2026; docs/3d.md): m = Δy ÷ Δx = tan θ en un teleférico, una
+  // escalera eléctrica (con su pasamanos paralelo), un tobogán, una carretera con señal de porcentaje y dos vigas
+  // perpendiculares. Todo sale de nucleo/recta3d.js (pieza trig-pendiente-3d): la figura, la lectura y los retos usan el
+  // mismo número. Al girar, la inclinación aparente cambia y m no. Lo que se mueve va a paso parejo: no es dinámica.
+  const LUGARES = [{ valor: 'teleferico', texto: 'Teleférico' }, { valor: 'escalera', texto: 'Escalera eléctrica' }, { valor: 'tobogan', texto: 'Tobogán' },
+    { valor: 'carretera', texto: 'Carretera' }, { valor: 'vigas', texto: 'Vigas del techo' }];
+  const r3 = v => recta3d().escena(v);
+  const mesaPendiente3d = {
+    id: 'pendiente-3d', titulo: 'La pendiente en cinco lugares', pieza: 'trig-pendiente-3d',
+    consigna: 'Cambia Δx y Δy. Al girar, m no cambia. En el teleférico, un paso vale 100 m. La cabina y el auto se ven agrandados.',
+    controles: [
+      { id: 'caso', etiqueta: 'Lugar', opciones: LUGARES, inicio: 'teleferico' },
+      { id: 'dx', etiqueta: 'Δx', color: 'c-i', min: 0, max: 6, paso: 1, inicio: 5, decimales: 0 },
+      { id: 'dy', etiqueta: 'Δy', color: 'c-h', min: -4, max: 4, paso: 1, inicio: 2, decimales: 0 },
+      { id: 't', etiqueta: 'Recorrido', min: 0, max: 1, paso: 0.01, inicio: 0, decimales: 2, auto: { velocidad: 0.16, modo: 'repite' } },
+    ],
+    dibujo: v => ({ datos: r3(v).datos, estado: {} }),
+    lectura: v => {
+      const r = r3(v);
+      if (r.punto) return ['Sin avance ni subida no hay recta: es un punto'];
+      if (r.m === null) return [dx, ' = 0: vertical, ', th, ' = 90° y no hay pendiente'];
+      if (r.caso === 'carretera') return [m, ` = ${f(r.subida)} ÷ ${f(r.avance)} ${casi(r.m * 1e4, Math.round(r.m * 1e4)) ? '=' : '≈'} ${f(r.m, 4)}: ${f(Math.abs(r.porcentaje), 0)} %${r.m < 0 ? ' de bajada' : r.m > 0 ? ' de subida' : ', plana'}`];
+      if (r.caso === 'vigas') return r.m2 === null ? ['Una viga horizontal y otra vertical: 90° entre ellas'] : [sub(m, '1'), ' · ', sub(m, '2'), ` = ${fr(v.dy, v.dx)} · ${fr(-v.dx, v.dy).replace(/^(−.*)$/, '($1)')} = ${f(r.m * r.m2)}`];
+      return [m, ' = ', dy, ' ÷ ', dx, ` = ${fr(v.dy, v.dx)} ${casi(r.theta, Math.round(r.theta)) ? '=' : '≈'} tan ${f(r.theta, 0)}°`];
+    },
+    // Retos: m, m2 y porcentaje son los de nucleo/recta3d.js, los mismos que dibuja la pieza.
+    invitaciones: [
+      { texto: 'Haz que el cable del teleférico suba tanto como avanza.',
+        logrado: v => v.caso === 'teleferico' && r3(v).m !== null && casi(r3(v).m, 1),
+        bien: 'Sube 1 por cada 1 que avanza: m = 1 y θ = 45°.', pista: 'Iguala Δx y Δy.' },
+      { texto: 'En el tobogán, consigue una pendiente de −0,5.',
+        logrado: v => v.caso === 'tobogan' && r3(v).m !== null && casi(r3(v).m, -0.5),
+        bien: 'Baja 1 por cada 2 que avanza: m es negativa y θ, obtuso.', pista: 'Δy tiene que ser negativa y medir la mitad que Δx.' },
+      { texto: 'En cualquier lugar, consigue una recta que no tenga pendiente.',
+        logrado: v => { const r = r3(v); return r.m === null && !r.punto; },
+        bien: 'Sube o baja sin avanzar: Δx = 0 y no se puede dividir entre 0.', pista: 'Ponla vertical.' },
+      { texto: 'Haz que la señal de la carretera marque 10 %, de subida o de bajada.',
+        logrado: v => v.caso === 'carretera' && r3(v).m !== null && casi(Math.abs(r3(v).m), 0.1),
+        bien: 'La altura cambia 10 m por cada 100 m de avance.', pista: 'Cada paso de Δx son 10 m y cada paso de Δy, 1 m.' },
+      { texto: 'Haz que la segunda viga del techo tenga pendiente −2.',
+        logrado: v => v.caso === 'vigas' && r3(v).m2 !== null && casi(r3(v).m2, -2),
+        bien: 'La primera tiene pendiente 1/2: en rectas perpendiculares, el producto de pendientes es −1.', pista: 'La primera viga tiene que subir 1 por cada 2 que avanza.' },
+      { texto: 'Guarda dos casos con distinto Δx y la misma pendiente, que no sea 0.',
+        logrado: (v, gs) => gs.some(a => gs.some(b => a.dx !== b.dx && r3(a).m && r3(b).m && casi(r3(a).m, r3(b).m))),
+        bien: 'La pendiente no depende del largo: solo de cuánto sube por cada paso que avanza.', pista: 'Duplica Δx y también Δy.' },
+    ],
+  };
   const laboratorio = [
+    mesaPendiente3d,
     {
       id: 'dos-puntos', titulo: 'Dos puntos en cualquier cuadrante', pieza: 'trig-plano',
       consigna: 'Arrastra A y B por los cuatro cuadrantes. Pon los dos en la misma vertical y mira qué pasa con la pendiente.',
@@ -1178,8 +1227,8 @@
     unidad: 'trigonometria.recta-en-el-plano',
     version: '0.1.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/trig-plano.js'],
-    // Laboratorio: dos puntos libres (incluida la vertical), recta y punto con la perpendicular (y d = 0), y
+    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/recta3d.js', '/nucleo/kit/piezas/trig-pendiente-3d.js'],
+    // Laboratorio: la pendiente en cinco lugares en 3D, dos puntos libres (incluida la vertical), recta y punto con la perpendicular (y d = 0), y
     // un triángulo de vértices libres con el signo del determinante (incluidos los vértices en línea).
     laboratorio,
     // Glosario (docs/teoria.md §4d): las palabras que esta unidad estrena en el curso. Distancia, vertical,
@@ -1224,6 +1273,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'pendiente-3d': ['pendiente'],
       'dos-puntos': ['pendiente'],
       'recta-y-punto': ['paralelas-perpendiculares'],
       'triangulo-libre': ['baricentro-area'],
