@@ -28,10 +28,11 @@
  * Las escenas viejas grafica-perillas, sistemas-ecuaciones e inecuaciones-planteo van a «Más mesas del tema».
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
+  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit,
+    typeof module === 'object' && module.exports ? () => require('../../../nucleo/alcance3d.js') : () => root.Alcance3d);
   if (typeof module === 'object' && module.exports) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, Alcance) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   function azar(s) {
@@ -2101,7 +2102,53 @@
   const ejesNivel = v => ejesRaiz({ K: -1, m: v.k, horizontal: true, x0: 0, x1: 11, y0: -2, y1: 4, rotRaiz: 'y = √(x − 1)', enRaiz: [8.6, 3.3], rotRecta: `y = ${f(v.k)}`, enRecta: [0.3, v.k + 0.35],
     tramo: v.k > 0 ? [[1, 0], [1 + v.k * v.k, 0]] : undefined, puntos: [{ x: 1, y: 0, color: v.k > 0 ? 'f' : null, rotulo: '1' }],
     alt: `√(x − 1) < ${f(v.k)}: ${v.k > 0 ? `desde 1 hasta ${f(1 + v.k * v.k)}, sin incluirlo` : 'ningún x'}` });
+  // Mesa 3D (Mesa 8, 22 dic; ideas 1 a 4): |x − a| es la distancia sobre la línea y la raíz, la distancia en el espacio. Los
+  // números salen de nucleo/alcance3d.js. Todo queda a la derecha del 0 (Predice 1) y ningún texto habla de negativos.
+  const AL3 = v => Alcance().calcular(v);
+  const RAIZ3D = q => ({ raiz: [K(Alcance().num(q.s)), `² + ${f(q.d)}² + ${f(q.h)}²`] });
   const LAB = [
+    {
+      id: 'alcance-calle', titulo: 'Hasta dónde llega', pieza: 'alg-alcance-3d',
+      consigna: 'Mueve x, d y h, y gira la vista. En el sismo, h es la profundidad. Los objetos se ven agrandados.',
+      controles: [
+        { id: 'caso', etiqueta: 'Caso', opciones: [{ valor: 'antena', texto: 'Wifi' }, { valor: 'dron', texto: 'Dron' }, { valor: 'cable', texto: 'Cable' }, { valor: 'sismo', texto: 'Sismo' }] },
+        { id: 'x', etiqueta: 'x', color: 'c-f', min: 0, max: 16, paso: 0.5, inicio: 3, decimales: 1, auto: { velocidad: 1, modo: 'rebota' } },
+        { id: 'd', etiqueta: 'd, separación', min: 0, max: 8, paso: 1, inicio: 4, decimales: 0 },
+        { id: 'h', etiqueta: 'h, altura', min: 1, max: 9, paso: 1, inicio: 4, decimales: 0 },
+      ],
+      leyenda: [{ s: x, t: 'el lugar en la línea, medido desde 0' }, { s: a, t: 'el punto de la línea que queda enfrente' },
+        { s: 'R', t: 'el alcance o el largo del cable' }],
+      dibujo: v => ({ datos: Alcance().escena(v).datos, estado: {} }),
+      lectura: v => {
+        const q = AL3(v);
+        // Con unidad, salvo donde la lectura pasaría de 12 palabras (la estaca en el río y el «casi igual»).
+        const u = q.enRio && q.rel !== '>' ? '' : ` ${q.u}`, cola = q.rel === '=' ? u : q.casi ? `, algo ${q.casi}` : ` ${q.rel} ${q.R}${u}`;
+        return [RAIZ3D(q), q.exacta ? ' = ' : ' ≈ ', RZ(Alcance().num(q.D)), `${cola}: ${q.estado}`];
+      },
+      invitaciones: [
+        { texto: 'Wifi: guarda dos puntos de la vereda a 9 m justos de la antena, sin moverla.',
+          logrado: (v, g) => { const j = w => w.caso === 'antena' && AL3(w).D2 === 81; return j(v) && (g || []).some(w => j(w) && AL3(w).x !== AL3(v).x && w.d === v.d && w.h === v.h); },
+          testigo: [{ caso: 'antena', x: 4, d: 4, h: 7 }, { caso: 'antena', x: 12, d: 4, h: 7 }],
+          pista: 'Con d = 4 y h = 7, busca a un lado y al otro de a.',
+          bien: 'Están a la misma distancia de a, uno a cada lado.' },
+        { texto: 'Wifi: mueve la antena hasta que un solo punto de la vereda reciba señal.',
+          logrado: v => v.caso === 'antena' && AL3(v).r2 === 0,
+          pista: 'Pon la antena sobre la vereda y súbela.',
+          bien: 'Solo queda a, justo debajo de la antena: la altura ya es igual al alcance.' },
+        { texto: 'Dron: súbelo a 9 m sin perder la señal con el control en x = 1.',
+          logrado: v => v.caso === 'dron' && v.h === 9 && AL3(v).x === 1 && AL3(v).D2 <= 121,
+          pista: 'Con más altura, la separación tiene que ser menor: baja d.',
+          bien: 'Con h = 9, la separación no puede pasar de 2 m.' },
+        { texto: 'Cable: déjalo tenso, con la estaca en tierra firme.',
+          logrado: v => v.caso === 'cable' && AL3(v).D2 === 81 && AL3(v).sirven.includes(AL3(v).x),
+          pista: 'Prueba d = 4 y h = 7. El río ocupa de 0 a 3.',
+          bien: 'La raíz vale 9, el largo del cable, y la estaca está fuera del río.' },
+        { texto: 'Sismo: con h = 8, aleja la carretera hasta que no se sienta en ningún punto.',
+          logrado: v => v.caso === 'sismo' && v.h === 8 && AL3(v).r2 < 0,
+          pista: 'Aumenta d y mira el punto a, el más cercano.',
+          bien: 'En a ya pasa de 10 km. En un sismo real no hay un borde exacto.' },
+      ],
+    },
     {
       id: 'distancia-libre', titulo: 'Centro, distancia y relación', pieza: 'recta',
       consigna: 'Arrastra el centro a y la distancia k, y elige la relación. En violeta, los x que cumplen.',
@@ -2179,7 +2226,7 @@
     },
   ];
   const IDEAS = [distancia, casos, inecAbs, rext, rinec];
-  const LAB_IDEAS = { 'distancia-libre': ['casos-absoluto', 'inecuacion-absoluto'], 'v-y-recta': ['casos-absoluto'], 'raiz-nivel': ['radical-inecuacion'] };
+  const LAB_IDEAS = { 'alcance-calle': ['distancia', 'casos-absoluto', 'inecuacion-absoluto', 'radical-ecuacion'], 'distancia-libre': ['casos-absoluto', 'inecuacion-absoluto'], 'v-y-recta': ['casos-absoluto'], 'raiz-nivel': ['radical-inecuacion'] };
   // «Ahora tú» y «Así se resuelve» no repiten el enunciado de un ejemplo, de la predicción ni de la misión de su idea, y
   // los cuatro primeros casos de «Así se resuelve» no son ninguno de los doce primeros de «Ahora tú» (etapa-delegada,
   // reglas 8 y 15; regla resuelve-repite). Si sale uno de esos, se prueba otra semilla del mismo tipo (+ 1260 · j: el
@@ -2201,7 +2248,8 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-absoluto.js'],
+    requiere: ['/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-absoluto.js',
+      '/nucleo/alcance3d.js', '/nucleo/kit/piezas/alg-alcance-3d.js'],
     colores: COLORES,
     letras: LETRAS,
     historia: HISTORIA,

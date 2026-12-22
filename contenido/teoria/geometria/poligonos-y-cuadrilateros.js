@@ -46,11 +46,11 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/kit/piezas/geo-figura.js'), require('../../../nucleo/kit/piezas/geo-objeto.js'))
-    : fabrica(root.Kit, root.Kit.piezas['geo-figura'], root.Kit.piezas['geo-objeto']);
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/kit/piezas/geo-figura.js'), require('../../../nucleo/kit/piezas/geo-objeto.js'), () => require('../../../nucleo/cuadrilateros3d.js'))
+    : fabrica(root.Kit, root.Kit.piezas['geo-figura'], root.Kit.piezas['geo-objeto'], () => root.Cuadrilateros3d);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, G, PO) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, G, PO, cuadrilateros3d) {
   'use strict';
   const U = G.util;
   const f = (n, d = 1) => Kit.formatear(n, d);
@@ -2878,12 +2878,59 @@
     ],
   };
 
+  // Mesa 3D (Mesa 8, 22 dic 2026; docs/3d.md): cinco objetos de cuatro esquinas que se salen de su plano o se inclinan.
+  // Todo sale de nucleo/cuadrilateros3d.js (pieza geo-cuadrilatero-3d). Regla 3: no nombra las diagonales ni cómo se
+  // cruzan (Predice 4 y 5), no da la suma de otro polígono (Predice 1) ni la mediana ni PQ (Predice 6).
+  const OBJETOS3 = [{ valor: 'toldo', texto: 'Toldo' }, { valor: 'cometa', texto: 'Cometa' }, { valor: 'carpa', texto: 'Carpa' }, { valor: 'caseta', texto: 'Caseta' }, { valor: 'huaca', texto: 'Huaca' }];
+  const e3 = v => cuadrilateros3d().escena(v), a3 = (r, i) => r.esquinas[i].grados;
+  const mesaEspacio = {
+    id: 'cuadrilateros-3d', titulo: 'Cuatro esquinas en el espacio', pieza: 'geo-cuadrilatero-3d',
+    consigna: 'Inclina cada objeto y gíralo. Si deja de ser plano, sus ángulos ya no suman 360°.',
+    controles: [
+      { id: 'caso', etiqueta: 'Objeto', opciones: OBJETOS3, inicio: 'toldo' },
+      { id: 'g', etiqueta: 'Inclinación', min: 0, max: 45, paso: 5, inicio: 20, unidad: '°', decimales: 0 },
+      { id: 'b', etiqueta: 'Ancho', min: 4, max: 6, paso: 1, inicio: 5, unidad: 'm', decimales: 0, color: 'c-o' },
+    ],
+    dibujo: v => ({ datos: e3(v).datos, estado: {} }),
+    // La cuenta se escribe con los ángulos ya redondeados que se ven en la figura; si no cierra justo, va con «≈».
+    lectura: v => {
+      const M = cuadrilateros3d(), r = e3(v), n = i => M.red(a3(r, i)), g = i => ({ v: 'c-h', t: `${M.num(n(i))}°` }), S = M.red(r.suma);
+      const cierra = t => (Math.abs(t - S) < 1e-6 ? ' = ' : ' ≈ ') + `${M.num(S)}°`;
+      if (r.caso === 'toldo') return ['4 · ', g(0), cierra(4 * n(0)), r.esPlano ? ': es plano' : ': no es plano'];
+      // Sin doblar es plana y suma 360° justos; no se desglosa, porque los cuatro ángulos redondeados dan 360,1°.
+      if (r.caso === 'cometa') return r.esPlano ? ['Suman 360°: es plana'] : ['No es plana. Suman', cierra(n(0) + n(2) + 2 * n(1)).replace('= ', ''), ': ', g(0), ' + ', g(2), ' + 2 · ', g(1)];
+      return [r.caso === 'carpa' ? 'En O: 2 · ' : 'Frente: 2 · ', g(0), ' + 2 · ', g(1), cierra(2 * n(0) + 2 * n(1))];
+    },
+    invitaciones: [
+      { texto: 'Consigue que las cuatro esquinas del toldo midan 60°.', logrado: v => v.caso === 'toldo' && Math.abs(a3(e3(v), 0) - 60) < 1e-6,
+        bien: 'Suman solo 240°: el toldo no es plano, aunque desde arriba parezca un cuadrado.',
+        pista: 'Con los cuatro lados iguales y la mayor inclinación, se cierran más.' },
+      { texto: 'Guarda el toldo plano y compáralo con uno que sume menos de 300°.', logrado: (v, gs) => v.caso === 'toldo' && e3(v).suma < 300 && gs.some(q => q.caso === 'toldo' && e3(q).esPlano),
+        bien: 'Solo plano suma 360°. Las líneas entre los puntos medios de sus lados siguen planas.',
+        pista: 'Con inclinación 0° está plano: guárdalo y después inclínalo mucho.' },
+      // Pide un caso guardado para que no se cumpla sola al llegar del toldo con la inclinación alta.
+      { texto: 'Guarda la cometa sin doblar y compárala con una que sume menos de 330°.', logrado: (v, gs) => v.caso === 'cometa' && e3(v).suma < 330 && gs.some(q => q.caso === 'cometa' && +q.g === 0),
+        bien: 'Solo se cerraron A y C. Las esquinas B y D no cambian.',
+        pista: 'Con inclinación 0° no está doblada: guárdala y después dóblala mucho.' },
+      // Se cumple con 5° o 10° en los tres anchos (de 356,5° a 359,4°); con 15° ya baja de 355°.
+      { texto: 'Baja la carpa hasta que en O se junten más de 355°, sin dejarla plana.', logrado: v => v.caso === 'carpa' && +v.g > 0 && e3(v).suma > 355,
+        bien: 'Casi una vuelta entera: el techo casi no tiene punta. Con 360° justos queda plano.',
+        pista: 'Mira los cuatro ángulos en O mientras bajas la inclinación.' },
+      { texto: 'Ladea la caseta hasta que la esquina A mida 50° y mira su costado.', logrado: v => v.caso === 'caseta' && Math.abs(a3(e3(v), 0) - 50) < 1e-6,
+        bien: 'El frente ya es un paralelogramo; el costado, aunque inclinado, sigue siendo un rectángulo.',
+        pista: 'Con los postes derechos, A mide 90°.' },
+      { texto: 'Consigue una huaca cuyo borde de arriba mida 2 m.', logrado: v => v.caso === 'huaca' && Math.abs(e3(v).cima - 2) < 1e-6,
+        bien: 'La pared es un trapecio. Aunque está inclinada, es plana, y sus ángulos suman 360°.',
+        pista: 'Al inclinar la pared, el borde de arriba se acorta. Prueba también con otro ancho.' },
+    ],
+  };
+
   return {
     unidad: 'geometria.poligonos-y-cuadrilateros',
     version: '0.3.1',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/cuadrilateros3d.js', '/nucleo/kit/piezas/geo-cuadrilatero-3d.js'],
     historia: {
       texto: 'En la proposición I.34 de los Elementos, una diagonal parte el paralelogramo en dos triángulos congruentes: así se justifica que sus lados opuestos son iguales. La misma idea de descomponer en triángulos sirve para polígonos de cualquier número de lados.',
       pregunta: '¿Qué línea convierte una figura nueva en triángulos conocidos?',
@@ -2953,9 +3000,10 @@
       { termino: 'semidiferencia', def: 'La mitad de la resta de dos cantidades: la mayor menos la menor.', simple: 'Restar dos números y sacar la mitad.',
         ejemplos: ['Semidiferencia de 14 y 6: (14 − 6) ÷ 2 = 4.', 'La semidiferencia de dos números iguales es 0.', 'Semisuma más semidiferencia da el mayor: 10 + 4 = 14.'], ver: ['semisuma'] },
     ],
-    laboratorio: [mesaCuad, mesaPara, mesaTrap],
+    laboratorio: [mesaEspacio, mesaCuad, mesaPara, mesaTrap],
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea).
     laboratorioIdeas: {
+      'cuadrilateros-3d': ['suma-de-angulos', 'paralelogramos', 'trapecios'],
       'cuadrilatero-libre': ['paralelogramos'],
       'paralelogramo-libre': ['rectangulo-rombo-cuadrado'],
       'trapecio-libre': ['trapecios'],

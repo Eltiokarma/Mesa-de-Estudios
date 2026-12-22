@@ -50,10 +50,11 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js')) : fabrica(root.Kit);
+  // El motor de la mesa 3D se pide al usarlo: en la app llega por `requiere` (window.Unidades3d).
+  const def = fabrica(nodo ? require('../../../nucleo/kit/kit.js') : root.Kit, () => (nodo ? require('../../../nucleo/unidades3d.js') : root.Unidades3d));
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, unidades3d) {
   'use strict';
   // Números de 4 cifras sin espacio (RAE y SI: 3400, pero 12 000), igual que los escritos a mano.
   const f = (n, d = 2) => Kit.formatear(n, d).replace(/^(−?\d) (\d{3})(?=,|$)/, '$1$2');
@@ -1360,6 +1361,56 @@
     },
   };
 
+  // ---------- Laboratorio ----------
+  // Mesa «Contar con cubos» (Mesa 8, 22 dic 2026; docs/3d.md): cinco cuerpos con forma de caja que se llenan de cubos por
+  // filas, por capas o enteros, con la unidad grande o con la chica (10 veces menor). Todo sale de nucleo/unidades3d.js
+  // (pieza fis-unidades-3d): la figura, la lectura y los retos usan el mismo número. Regla 3: ningún caso va de m a cm ni
+  // cuenta 10 000, que es lo que pregunta la Predice de «Áreas y volúmenes». Colores de la cabecera: las medidas dadas,
+  // naranja; lo que se cuenta, violeta.
+  const e3 = val => unidades3d().escena(val);
+  const mismo3 = (p, q) => ['caso', 'a', 'u', 'dir'].every(c => p[c] === q[c]);
+  const guardado3 = (val, gs, otro) => gs.some(q => mismo3(q, val)) && gs.some(otro);
+  const mesaCubos3d = {
+    id: 'cubos-3d', titulo: 'Contar con cubos', pieza: 'fis-unidades-3d',
+    consigna: 'Llena el cuerpo de cubos: una fila, una capa o todo. Prueba con cubos chicos y gíralo.',
+    controles: [
+      { id: 'caso', etiqueta: 'Cuerpo', opciones: [{ valor: 'cajon', texto: 'Cajón' }, { valor: 'acuario', texto: 'Acuario' }, { valor: 'zanja', texto: 'Zanja' }, { valor: 'adobe', texto: 'Adobe' }, { valor: 'hielo', texto: 'Hielo' }], inicio: 'cajon' },
+      { id: 'dir', etiqueta: 'Contar', opciones: [{ valor: 'fila', texto: 'Una fila' }, { valor: 'capa', texto: 'Una capa' }, { valor: 'todo', texto: 'Todo' }], inicio: 'fila' },
+      { id: 'u', etiqueta: 'Cubos', opciones: [{ valor: 'grande', texto: 'Grandes' }, { valor: 'chica', texto: 'Chicos' }], inicio: 'chica' },
+      { id: 'a', etiqueta: 'Largo, en cubos grandes', color: 'c-o', min: 1, max: 4, paso: 1, inicio: 2, decimales: 0 },
+    ],
+    dibujo: val => ({ datos: e3(val).datos, estado: {} }),
+    lectura: val => {
+      const r = e3(val), M = unidades3d().miles, dado = t => ({ v: 'c-o', t: String(t), m: 'dada' }), pide = t => ({ v: 'c-f', t, m: 'pedida' });
+      const cuenta = r.cuenta.flatMap((x, i) => (i ? [' × ', dado(x)] : [dado(x)]));
+      if (r.dir !== 'todo') return [r.dir === 'fila' ? 'Fila: ' : 'Capa: ', ...(r.dir === 'fila' ? [] : [...cuenta, ' = ']), pide(M(r.total)), ` ${r.total === 1 ? 'cubo' : 'cubos'} de 1 ${r.u}³`];
+      return [...cuenta, ' = ', pide(`${M(r.total)} ${r.u}³`), ...(r.litros !== null ? [` = ${r.litros} L`] : r.chica ? [` = ${r.volumen} ${r.grande}³`] : [])];
+    },
+    invitaciones: [
+      { texto: 'Arma un acuario lleno en el que quepan 24 litros de agua.',
+        logrado: val => val.caso === 'acuario' && val.dir === 'todo' && e3(val).litros === 24,
+        bien: 'Son 24 dm³, y cada dm³ guarda un litro.',
+        pista: 'Un cubo de 1 dm de lado guarda un litro. Cambia el largo y cuenta todo.' },
+      { texto: 'Guarda el mismo cuerpo completo dos veces: con cubos grandes y con chicos.',
+        logrado: (val, gs) => val.dir === 'todo' && guardado3(val, gs, q => q.dir === 'todo' && q.caso === val.caso && q.a === val.a && q.u !== val.u),
+        bien: 'El cuerpo es el mismo: en cada cubo grande entran 10 capas de cubos chicos.',
+        pista: 'Cuenta todo, guarda el caso, cambia solo los cubos y vuelve a guardar.' },
+      { texto: 'En el cajón, logra una capa de 300 cubos de 1 dm de lado.',
+        logrado: val => val.caso === 'cajon' && val.dir === 'capa' && e3(val).total === 300,
+        bien: 'La capa tiene 30 cubos a lo largo y 10 a lo ancho.',
+        pista: 'A lo ancho siempre caben 10 cubos de 1 dm. Busca cuántos van a lo largo.' },
+      { texto: 'Cava una zanja de la que salgan 6 m³ de tierra y mídela en dm³.',
+        logrado: val => val.caso === 'zanja' && val.dir === 'todo' && val.u === 'chica' && e3(val).volumen === 6,
+        bien: 'La zanja mide 30 dm de largo, 10 dm de ancho y 20 dm de hondo.',
+        pista: 'Con cubos grandes, busca el largo que da 6. Después cambia a cubos chicos.' },
+      // Con la misma unidad, dos cuerpos con el mismo número tienen el mismo volumen: por eso se pide que la unidad cambie.
+      { texto: 'Guarda dos cuerpos completos con el mismo número de cubos chicos, pero de distinta unidad.',
+        logrado: (val, gs) => val.dir === 'todo' && val.u === 'chica' && guardado3(val, gs, q => q.dir === 'todo' && q.u === 'chica' && q.caso !== val.caso && e3(q).u !== e3(val).u && e3(q).total === e3(val).total),
+        bien: 'El número es el mismo, pero el cubo no: sin la unidad, no dice el tamaño.',
+        pista: 'Prueba con la zanja y con el hielo. Cambia el largo hasta igualar los números.' },
+    ],
+  };
+
   return {
     unidad: 'fisica.magnitudes-y-vectores',
     // Desde el 16 nov es «Magnitudes y unidades» (Gerson eligió partir la unidad); los vectores van en fisica/vectores.js.
@@ -1369,7 +1420,10 @@
     // Pasó por el contrato «se entiende sin profesor» (16 nov): el validador exige misión, leyenda, aprendizaje, pregunta
     // y 3 ejemplos por término del glosario.
     calidad: 2,
-    requiere: ['/nucleo/kit/piezas/fis-objeto.js', '/nucleo/kit/piezas/fis-medida.js', '/nucleo/kit/piezas/fis-combi.js', '/nucleo/kit/piezas/fis-area.js', '/nucleo/kit/piezas/fis-balanza-dim.js'],
+    requiere: ['/nucleo/kit/piezas/fis-objeto.js', '/nucleo/kit/piezas/fis-medida.js', '/nucleo/kit/piezas/fis-combi.js', '/nucleo/kit/piezas/fis-area.js', '/nucleo/kit/piezas/fis-balanza-dim.js',
+      '/nucleo/unidades3d.js', '/nucleo/kit/piezas/fis-unidades-3d.js'],
+    laboratorio: [mesaCubos3d],
+    laboratorioIdeas: { 'cubos-3d': ['areas-volumenes'] },
     // Glosario del tema (docs/teoria.md, 4d): las palabras que esta unidad estrena en el curso (es la primera).
     glosario: [
       { termino: 'medir', formas: ['medir', 'mide', 'mides', 'medimos', 'medido'], simple: 'Contar cuántas veces cabe algo chico, que tomas de patrón, en algo grande.',
