@@ -34,7 +34,7 @@
           queda: { dibuja: [{ seg: ['F', 'N'], largo: String(b) }, { seg: ['A', 'G'], largo: String(a - b) }] } },
           { pregunta: '¿Con qué triángulo es semejante BMF?', opciones: [
             { texto: 'Con BAG', bien: true, dibuja: [{ poli: ['B', 'A', 'G'] }] },
-            { texto: 'Con BAD', dibuja: [{ poli: ['B', 'A', 'D'] }], porque: 'En los dos está el ángulo A, pero F está en BG y no en BD.' },
+            { texto: 'Con BAD', dibuja: [{ poli: ['B', 'A', 'D'] }], porque: 'El ángulo en M es igual al de A, pero F está en BG y no en BD.' },
             { texto: 'Con BCG', dibuja: [{ poli: ['B', 'C', 'G'] }], porque: 'BCG es la mitad de un paralelogramo. MF es paralelo a AG, y ese lado está en BAG.' }],
           queda: { dibuja: [{ poli: ['B', 'A', 'G'] }, { poli: ['B', 'M', 'F'] }] } }],
         cierre: { texto: `MF es a ${a - b} como BM es a BA. Con FN = ${b} se completa x.`, ec: ['MF = ', frac(String(p / k), String(L / k)), ` · ${a - b} = ${mf}`, '   ·   ', X, ` = ${mf} + ${b} = ${mf + b}`] },

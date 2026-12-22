@@ -150,8 +150,8 @@
             { texto: 'ADE, con AD = AE', dibuja: [{ poli: ['A', 'D', 'E'] }], porque: 'El ángulo x está entre AB y AE. En el triángulo ADE no aparece, y AE no mide lo mismo que AD.' }],
           queda: { dibuja: [{ poli: ['A', 'B', 'E'] }] } },
           { pregunta: `El ángulo B mide ${b}°${cuadrado ? '' : ', igual que D'}. ¿Cuánto mide el ángulo ABE?`, opciones: [
-            { texto: suma, ...(adentro ? { porque: `E está adentro del ${fig}: el ángulo del equilátero ocupa una parte del ángulo B.` } : { bien: true }) },
-            { texto: resta, ...(adentro ? { bien: true } : { porque: `E está afuera del ${fig}: el ángulo del equilátero queda al lado del ángulo B y se suma.` }) },
+            { texto: suma, ...(adentro ? { porque: 'BE cae dentro del ángulo B: el ángulo del equilátero ocupa una parte de él.' } : { bien: true }) },
+            { texto: resta, ...(adentro ? { bien: true } : { porque: 'BE cae fuera del ángulo B: el ángulo del equilátero queda al lado y se suma.' }) },
             { texto: `${b / 2}°: es la mitad de los ${b}°`, porque: 'BE no parte el ángulo B en mitades. Con BC forma 60°, por el equilátero.' }],
           queda: { dibuja: [{ ang: ['A', 'B', 'E'], t: gr(v) }] } }],
         cierre: { texto: 'En el isósceles ABE, los ángulos de A y de E son iguales.', ec: [X, ' = ', { frac: [`180° − ${v}°`, '2'] }, ` = ${dec(x)}°`] },

@@ -17,7 +17,7 @@
 
   const escalones = { id: 'mover-los-lados', nombre: 'Mover los lados al borde',
     senal: 'Todos los ángulos son rectos y faltan las medidas de varios lados.',
-    regla: ['escalera: P = P del rectángulo'],
+    regla: ['escalera: P del rectángulo   ·   entrante: + sus dos lados'],
     generar(rng) {
       const w = rng.entero(9, 16), h = rng.entero(7, 11), p = { A: [0, 0], B: [w, 0], Z: [w, h], D: [0, h] }, escalera = rng.elegir([true, true, false]);
       const corte = (n, a, b) => { // n − 1 cortes enteros entre a y b, sin tramos de menos de 1

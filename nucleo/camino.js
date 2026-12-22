@@ -292,6 +292,16 @@
   const TOPES = { nombre: 7, senal: 24, pide: 24, pregunta: 14, opcion: 12, porque: 32, cierre: 42 };
   const num = t => { const m = String(t).replace(/\s/g, '').match(/^(\d+(?:,\d+)?)(°?)$/); return m ? { v: +m[1].replace(',', '.'), g: !!m[2] } : null; };
   const cerca = (a, b) => Math.abs(a - b) <= 1e-7 * Math.max(1, Math.abs(a), Math.abs(b));
+  /*
+   * El valor con que empieza una opción escrita, si empieza con uno solo: «120°, el doble de A» → «120°»; «2x: es exterior» → «2x».
+   * No lo hay cuando la opción es una cuenta o un intervalo («4 · 9 − 2 · 10 = 16», «21 − x», «4 de 8», «Entre 4 y 38…»):
+   * ahí el primer número no es la respuesta. Sirve para ver que una opción falsa no afirma el mismo valor que la correcta.
+   */
+  function valorInicial(t) {
+    const m = String(t).trim().match(/^(\d+(?:,\d+)?(?:√\d+|[a-zα-ωπ])?°?|[xα-ωπ]°?)(?![\wáéíóúñ°])([^:;,.]*)/);
+    if (!m || /[\d+−\-·×÷=<>/]/.test(m[2]) || /^\s+(de|y|a|o|por|entre|veces)\s/.test(m[2] + ' ')) return null;
+    return m[1].replace(/\s/g, '');
+  }
   function revisarCaso(fam, caso) {
     const m = [], mal = t => m.push(`${fam.id}: ${t}`);
     const textos = [];
@@ -322,6 +332,9 @@ const letras = caso.letras || letrasDe(ec);
         if (!o.bien) corto('porque', o.porque, `porque de «${t}»`);
         if (o.vale && caso.vale && !!o.bien !== igual(o.vale)) mal(`${d}: «${t}» ${o.bien ? 'no vale lo mismo que la expresión' : 'vale lo mismo que la expresión y está marcada como falsa'}`);
       }
+      // Una opción falsa no puede empezar con el mismo valor que la correcta: el alumno que la elige tiene la respuesta bien.
+      const buena = p.opciones.find(o => o.bien), vb = buena && buena.texto && valorInicial(buena.texto);
+      if (vb) for (const o of p.opciones) if (!o.bien && o.texto && valorInicial(o.texto) === vb) mal(`${d}: «${o.texto}» es falsa y empieza con el mismo valor que la correcta, «${buena.texto}»`);
       if (caso.figura && p.opciones.some(o => o.dibuja) && !p.opciones.every(o => o.dibuja)) mal(`${d}: si una opción dibuja, dibujan todas`);
       if (p.queda && p.queda.ec) { Ecuacion.revisar(p.queda.ec, d); escrito(p.queda.ec, d); }
       if (p.queda && p.queda.vale && !igual(p.queda.vale)) mal(`${d}: la expresión que queda no vale lo mismo`);
@@ -371,5 +384,5 @@ const letras = caso.letras || letrasDe(ec);
     return m;
   }
 
-  return { ANCHO, ALTO, SESION, RAPIDA, G, angulo, dibujar, encuadre, armar, lienzo, expr, ficha, leer, anotar, dominada, sesion, evaluar, revisar, revisarCaso, TOPES };
+  return { ANCHO, ALTO, SESION, RAPIDA, G, angulo, dibujar, encuadre, armar, lienzo, expr, ficha, leer, anotar, dominada, sesion, evaluar, revisar, revisarCaso, valorInicial, TOPES };
 });

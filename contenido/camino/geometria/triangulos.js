@@ -62,7 +62,8 @@
           queda: { dibuja: [{ poli: ['A', 'B', 'C'] }, { ang: ['A', 'C', 'B'] }] } },
           { pregunta: '¿Cuánto mide el ángulo CBD?', opciones: [
             { texto: `${en(2)}: es exterior del triángulo ABC`, bien: true },
-            { texto: `${en(1)}: es igual al ángulo A`, porque: 'El que mide igual que A es ACB. CBD es el exterior: suma esos dos.' },
+            pideX ? { texto: `${en(1)}: es igual al ángulo A`, porque: 'El que mide igual que A es ACB. CBD es el exterior: suma esos dos.' }
+              : { texto: 'x: mide lo mismo que ACB', porque: 'ACB sí mide x, igual que A. Pero CBD es el exterior: suma esos dos.' },
             { texto: `${en(3)}: es el triple del ángulo A`, porque: 'El exterior en B suma los dos interiores lejanos, A y C, que miden lo mismo: es el doble.' }],
           queda: { dibuja: [{ ang: ['C', 'B', 'D'], t: en(2) }, { ang: ['C', 'D', 'B'] }] } },
           { pregunta: '¿De qué triángulo es exterior el ángulo DCE?', opciones: [
@@ -79,7 +80,7 @@
     senal: 'Dos bisectrices interiores se cruzan y solo conoces el tercer ángulo.',
     regla: ['ángulo I = 90° + mitad de A'],
     generar(rng) {
-      let b, c; do { b = 2 * rng.entero(17, 42); c = 2 * rng.entero(17, 42); } while (b + c > 142 || b + c < 80 || b + c === 90 || Math.abs(b - c) < 14);
+      let b, c; do { b = 2 * rng.entero(17, 42); c = 2 * rng.entero(17, 42); } while (b + c > 142 || b + c < 80 || b + c === 90 || b + c === 120 || Math.abs(b - c) < 14); // con 120°, B + C y BIC coinciden
       const a = 180 - b - c, m = (b + c) / 2, x = 180 - m, p = conAngulos(8, b, c); p.I = G.incentro(p.A, p.B, p.C); p.H = G.pie(p.I, p.B, p.C);
       const marcas = [...medias(p, 'I'), { ang: ['A', 'C', 'I'], raya: 2 }, { ang: ['I', 'C', 'B'], raya: 2 }], pideX = rng.entero(0, 2) > 0;
       return { pide: `BI y CI son bisectrices. ${pideX ? 'Halla el ángulo x.' : `El ángulo BIC mide ${x}°. Halla el ángulo x.`}`, clave: `${b}-${c}-${pideX}`,
@@ -141,7 +142,7 @@
     senal: 'Un equilátero y un isósceles comparten un lado.',
     regla: ['equilátero: tres lados iguales y tres ángulos de 60°'],
     generar(rng) {
-      const fuera = rng.moneda(), t = 2 * (fuera ? rng.elegir([12, 14, 16, 18, 20, 22, 36, 38, 40, 42, 44, 46]) : rng.entero(46, 68)), ap = fuera ? t + 60 : t - 60, x = (180 - ap) / 2, A = [0, 0], L = 6;
+      const fuera = rng.moneda(), t = 2 * (fuera ? rng.elegir([12, 14, 16, 18, 20, 22, 36, 38, 40, 42, 44, 46]) : rng.elegir([46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 62, 63, 64, 65, 66, 67, 68])), ap = fuera ? t + 60 : t - 60, x = (180 - ap) / 2, A = [0, 0], L = 6;
       const p = { A, B: G.polar(A, L, 0), C: G.polar(A, L, t), D: G.polar(A, L, ap) };
       const igual = [{ seg: ['A', 'B'], raya: 1 }, { seg: ['A', 'C'], raya: 1 }, { seg: ['A', 'D'], raya: 1 }];
       return { pide: `AB = AC, ACD es equilátero y el ángulo BAC mide ${t}°. Halla el ángulo x.`, clave: `${t}-${fuera}`,
@@ -169,7 +170,7 @@
     senal: 'Un ángulo del triángulo mide el doble de otro.',
     regla: ['fabrica un isósceles con el ángulo doble'],
     generar(rng) {
-      let h, c; do { h = rng.entero(2, 7); c = rng.entero(6, 13); } while (h / c < 0.4 || h / c > 0.74 || Math.abs(2 * h - c) < 0.18 * c);
+      let h, c; do { h = rng.entero(2, 14); c = rng.entero(5, 22); } while (h / c < 0.36 || h / c > 0.74 || Math.abs(2 * h - c) < 0.18 * c);
       const x = h + c, p = { B: [0, 0], A: [h, Math.sqrt(c * c - h * h)], H: [h, 0], D: [2 * h, 0], C: [2 * h + c, 0], M: [h + c / 2, 0] };
       const b = G.angulo(p.A, p.B, p.C); p.E = G.corte(p.B, hacia(p.B, b / 2), p.A, p.C);
       return { pide: `AH es altura y el ángulo B es el doble de C. Halla HC.`, clave: `${h}-${c}`,
@@ -211,8 +212,8 @@
             { texto: 'La perpendicular desde D a la recta BC', dibuja: [{ seg: ['D', 'K'], sinPuntos: true }, { seg: ['C', 'K'], sinPuntos: true }], porque: 'No sabes con qué inclinación sale CD, así que no puedes hallar esa altura.' }],
           queda: { dibuja: [{ seg: ['A', 'C'] }] } },
           { pregunta: '¿Cuánto mide AC?', opciones: [
-            { texto: `${d}: es la hipotenusa de ABC`, bien: true },
-            { texto: `${a + b}: es la suma de ${a} y ${b}`, porque: 'Ir por B es más largo que ir derecho de A a C. Con el ángulo recto en B toca Pitágoras.' },
+            { texto: `${d}: por Pitágoras, con los lados ${a} y ${b}`, bien: true },
+            { texto: `${a + b}: es la suma de ${a} y ${b}`, porque: 'Ir por B es más largo que ir derecho de A a C. Con el ángulo recto en B vale Pitágoras: AC² = AB² + BC².' },
             { texto: 'Puede tomar varios valores, como AD', porque: 'El ángulo recto en B deja fija la distancia de A a C. La que varía es AD.' }],
           queda: { dibuja: [{ poli: ['A', 'C', 'D'] }, { seg: ['A', 'C'], largo: String(d) }] } },
           { pregunta: 'En el triángulo ACD, ¿entre qué valores está AD?', opciones: [
