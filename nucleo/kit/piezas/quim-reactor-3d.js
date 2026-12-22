@@ -122,6 +122,20 @@
     const g = euler(q, m.giro[0], m.giro[1], m.giro[2]);
     return { e, p: g.map((z, i) => m.pos[i] + z * m.escala), r: (d.radios[e] || 0.15) * m.escala };
   });
+  // Dónde va cada rótulo: sobre su molécula; si dos quedan encimados vistos desde la vista de partida, el de arriba
+  // sube lo justo (revisión del 22 dic: «5 CH₄ sobran» tapaba «1 CO₂» en el celular). A 360 px un rótulo mide unos
+  // 0,5 de alto y 0,22 por letra de ancho, en unidades de la escena. Solo dibujo: no cambia ninguna cuenta.
+  function lugaresRotulos(d) {
+    const ls = d.rotulos.map(x => { const m = d.moleculas.find(y => y.id === x.de); return m ? { clave: x.clave || x.texto, texto: x.texto, pos: [m.pos[0], m.pos[1] + SOBRE, m.pos[2]] } : null; }).filter(Boolean);
+    const ancho = t => 0.3 + 0.22 * t.length, ci = Math.cos(rad(VISTA.inclinacion));
+    const enVista = l => { const q = girar(l.pos, VISTA.giro, VISTA.inclinacion); return [q[0], q[1]]; };
+    const orden = ls.slice().sort((a, b) => enVista(a)[1] - enVista(b)[1]);
+    for (let i = 1; i < orden.length; i++) for (let j = 0; j < i; j++) {
+      const a = enVista(orden[j]), b = enVista(orden[i]);
+      if (Math.abs(a[0] - b[0]) < (ancho(orden[j].texto) + ancho(orden[i].texto)) / 2 && b[1] - a[1] < 0.58) orden[i].pos[1] += (0.58 - (b[1] - a[1])) / ci;
+    }
+    return ls;
+  }
   const alt = d => d.alt || 'Caja con moléculas que reaccionan.';
   const nota = (d, m) => {
     if (!m) return '';
@@ -194,9 +208,10 @@
     }
     for (const [el, im] of Object.entries(u.atomos)) { im.count = usados[el]; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.computeBoundingSphere(); }
     u.halo.count = nh; u.halo.instanceMatrix.needsUpdate = true; u.halo.computeBoundingSphere();
+    const lugares = lugaresRotulos(d);
     for (const r of u.rotulos) {
-      const x = d.rotulos.find(y => y.clave === r.clave), m = x && d.moleculas.find(y => y.id === x.de);
-      if (m) h.moverEtiqueta(r.el, new T.Vector3(m.pos[0], m.pos[1] + SOBRE, m.pos[2]), x.texto);
+      const x = lugares.find(y => y.clave === r.clave);
+      if (x) h.moverEtiqueta(r.el, new T.Vector3(x.pos[0], x.pos[1], x.pos[2]), x.texto);
     }
     u.datos = d;
   }
@@ -300,5 +315,5 @@
     return c;
   };
 
-  return { id: 'quim-reactor-3d', dibujar, alt, montar, plano, girar, euler, nota, forma, spec: SPEC };
+  return { id: 'quim-reactor-3d', dibujar, alt, montar, plano, girar, euler, nota, forma, lugaresRotulos, spec: SPEC };
 });

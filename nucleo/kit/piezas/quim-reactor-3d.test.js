@@ -152,3 +152,18 @@ test('vida: el producto destella al quedar entero, el reactivo que se gasta se a
     assert.ok(mallas <= 60, `${mallas} mallas`);
   } finally { delete global.document; }
 });
+
+test('los rótulos no se enciman vistos desde la vista de partida (revisión del 22 dic)', () => {
+  const ancho = t => 0.3 + 0.22 * t.length;
+  for (const r of Q.ECUACIONES) for (const [h, x] of [[6, 2], [1, 2], [9, 2], [6, 1], [6, 9], [4, 4], [3, 9]]) for (let t = 0; t <= 12; t += 0.5) {
+    const d = caso({ r, h, x }, t), ls = P.lugaresRotulos(d);
+    assert.equal(ls.length, d.rotulos.length);
+    const v = ls.map(l => P.girar(l.pos, 28, 18));
+    for (let i = 0; i < ls.length; i++) for (let j = i + 1; j < ls.length; j++) {
+      const junto = Math.abs(v[i][0] - v[j][0]) < (ancho(ls[i].texto) + ancho(ls[j].texto)) / 2;
+      assert.ok(!junto || Math.abs(v[i][1] - v[j][1]) >= 0.5, `${r} ${h} ${x} t = ${t}: «${ls[i].texto}» y «${ls[j].texto}»`);
+    }
+    // Ninguno baja de su molécula ni se aleja más de lo que mide la caja.
+    for (const l of ls) { const m = d.moleculas.find(y => y.id === d.rotulos.find(q => (q.clave || q.texto) === l.clave).de); assert.ok(l.pos[1] >= m.pos[1] + 0.66 - 1e-9 && l.pos[1] <= m.pos[1] + 0.66 + 2.4); }
+  }
+});
