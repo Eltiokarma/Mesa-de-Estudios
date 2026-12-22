@@ -2391,51 +2391,57 @@
   // Mesa «Tres medidas que cambian» (Mesa 8, 22 dic 2026; docs/3d.md): el largo, el ancho y el alto de una caja cambian cada
   // uno en su porcentaje, uno después de otro. Todo sale de nucleo/porcentajes3d.js. Los controles van de 10 en 10: el 25 % de
   // la Predice 2 no se puede poner, y ni el inicio ni los retos usan la subida y la bajada de 20 % de la Predice 3.
-  const p3 = v => (typeof module === 'object' && module.exports ? require('../../../nucleo/porcentajes3d.js') : self.Porcentajes3D).escena(v);
+  // El control «Paso» (0 a 3) dice cuántos cambios van; abre en 3 para que, en pausa o con movimiento reducido, las medidas
+  // siempre cambien la figura. Los retos miden el resultado final (porcientoFinal, volFinal), no el instante de la animación.
+  const M3 = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/porcentajes3d.js') : self.Porcentajes3D);
+  const p3 = v => M3().escena(Object.assign({}, v, { t: v.t === undefined ? 1 : M3().tDePaso(v.t) }));
   const pct3 = x => `${String(Math.round(x * 100) / 100).replace('.', ',')} %`;
-  const vol3 = x => (typeof module === 'object' && module.exports ? require('../../../nucleo/porcentajes3d.js') : self.Porcentajes3D).f(x);
+  const vol3 = x => M3().f(x);
   const DE3 = ['el largo', 'el ancho', 'el alto'];
   const medida3 = (id, etiqueta, inicio) => ({ id, etiqueta, color: 'c-i', min: -50, max: 50, paso: 10, inicio, unidad: '%', decimales: 0 });
   const mesaMedidas3d = {
     id: 'medidas-3d', titulo: 'Tres medidas que cambian', pieza: 'ari-porcentaje-3d',
-    consigna: 'Cambia cada medida y gira la figura: de frente no se ve todo. El contorno naranja es el tamaño inicial.',
+    consigna: 'Cambia las medidas y gira la figura. El contorno naranja es el inicio; lo turquesa, lo que creció.',
     controles: [
       { id: 'caso', etiqueta: 'Escena', opciones: [{ valor: 'cubitos', texto: 'Cubitos' }, { valor: 'piscina', texto: 'Piscina' }, { valor: 'empaque', texto: 'Cereal' }, { valor: 'camion', texto: 'Camión' }, { valor: 'casas', texto: 'Dos casas' }], inicio: 'cubitos' },
       medida3('l', 'Largo', 30), medida3('a', 'Ancho', 10), medida3('h', 'Alto', -20),
-      { id: 't', etiqueta: 'Avance', min: 0, max: 1, paso: 0.02, inicio: 0, decimales: 2, auto: { velocidad: 0.12, modo: 'repite' } },
+      { id: 't', etiqueta: 'Paso', min: 0, max: 3, paso: 1, inicio: 3, decimales: 0, auto: { velocidad: 0.36, modo: 'repite' } },
     ],
     dibujo: v => ({ datos: p3(v).datos, estado: {} }),
     lectura: v => {
       const e = p3(v), cuenta = `${e.producto} = ${vol3(e.volumen)} ${e.unidad}`;
+      const k = e.enCurso, um = e.unidadMedida ? ` ${e.unidadMedida}` : '';
       if (e.caso === 'casas') {
         if (e.listo) return ['Las dos terminan en ', F(`${vol3(e.volumen)} ${e.unidad}`), ': el ', F(pct3(e.porciento)), ' de 100 cm³'];
-        return e.paso ? ['A tiene ', F(pct3(e.dos.a)), ' del volumen inicial; B, ', F(pct3(e.dos.b))] : ['A empieza por el largo; B, por el alto'];
+        if (k >= 0) return [k === 1 ? 'Las dos casas cambian el ancho' : `La casa A cambia ${DE3[k]}; la B, ${DE3[2 - k]}`];
+        return e.paso ? ['A tiene el ', F(pct3(e.dos.a)), ' del volumen inicial; B, el ', F(pct3(e.dos.b))] : ['A empieza por el largo; B, por el alto'];
       }
       if (e.listo) return [`${cuenta}: el `, F(pct3(e.porciento)), ` de ${vol3(e.inicial)}${e.caso === 'cubitos' ? '' : ` ${e.unidad}`}`];
+      if (k >= 0) return [e.p[k] ? `${DE3[k][0].toUpperCase()}${DE3[k].slice(1)} pasa de ${vol3(e.base[k])} a ${vol3(e.final[k])}${um}` : `${DE3[k][0].toUpperCase()}${DE3[k].slice(1)} no cambia`];
       if (!e.paso) return [`Al inicio: ${cuenta}`];
-      const k = e.paso - 1;
-      return [e.p[k] ? `Cambia ${DE3[k]}: ${cuenta}` : `No cambia ${DE3[k]}: ${cuenta}`];
+      const j = e.paso - 1;
+      return [e.p[j] ? `Cambió ${DE3[j]}: ${cuenta}` : `No cambió ${DE3[j]}: ${cuenta}`];
     },
     invitaciones: [
       { texto: 'Baja igual las tres medidas del bloque y deja menos de la mitad de los cubitos.',
-        logrado: v => { const e = p3(v); return e.caso === 'cubitos' && e.listo && v.l < 0 && v.l === v.a && v.a === v.h && e.porciento < 50; },
+        logrado: v => { const e = p3(v); return e.caso === 'cubitos' && v.l < 0 && v.l === v.a && v.a === v.h && e.porcientoFinal < 50; },
         bien: 'Con 30 % menos en cada medida ya quedan solo 343 de los 1000 cubitos.',
         pista: 'Con 10 % menos en cada medida quedan 729 cubitos. Sigue bajando las tres.' },
       { texto: 'Guarda dos piscinas con el mismo volumen y distinta profundidad.',
-        logrado: (v, gs) => { const e = p3(v); return e.caso === 'piscina' && e.listo && gs.some(g => { const o = p3(g); return o.caso === 'piscina' && o.volFinal === e.volFinal && g.h !== v.h; }); },
+        logrado: (v, gs) => { const e = p3(v); return e.caso === 'piscina' && gs.some(g => { const o = p3(g); return o.caso === 'piscina' && o.volFinal === e.volFinal && g.h !== v.h; }); },
         bien: 'Desde arriba parecen distintas; la profundidad compensa la diferencia.',
         pista: 'Guarda una piscina y luego intercambia el porcentaje del alto con otro.' },
       { texto: 'Haz una caja de cereal que de frente se vea igual y tenga 30 % menos.',
-        logrado: v => { const e = p3(v); return e.caso === 'empaque' && e.listo && v.l === 0 && v.h === 0 && v.a === -30; },
-        testigo: [{ caso: 'empaque', l: 0, a: -30, h: 0, t: 1 }],
+        logrado: v => { const e = p3(v); return e.caso === 'empaque' && v.l === 0 && v.h === 0 && v.a === -30; },
+        testigo: [{ caso: 'empaque', l: 0, a: -30, h: 0, t: 3 }],
         bien: 'El frente es el mismo y faltan 1080 cm³. Solo se nota de costado.',
         pista: 'El frente muestra el largo y el alto. ¿Qué medida no se ve?' },
       { texto: 'Duplica al menos el volumen del camión sin subir ninguna medida más de 30 %.',
-        logrado: v => { const e = p3(v); return e.caso === 'camion' && e.listo && Math.max(v.l, v.a, v.h) <= 30 && e.porciento >= 200; },
+        logrado: v => { const e = p3(v); return e.caso === 'camion' && Math.max(v.l, v.a, v.h) <= 30 && e.porcientoFinal >= 200; },
         bien: 'Pasaste de 20 m³ a más de 40 m³ con subidas de hasta 30 %.',
-        pista: 'Sube las tres medidas: cada una agranda también lo que ya creció.' },
+        pista: 'Sube las tres medidas y mira si el volumen pasa de 40 m³.' },
       { texto: 'En las dos casas, súbele a una medida, bájale a otra y termina en 84 cm³.',
-        logrado: v => { const e = p3(v); return e.caso === 'casas' && e.listo && Math.abs(e.volFinal - 84) < 1e-6 && Math.max(v.l, v.a, v.h) > 0; },
+        logrado: v => { const e = p3(v); return e.caso === 'casas' && Math.abs(e.volFinal - 84) < 1e-6 && Math.max(v.l, v.a, v.h) > 0; },
         bien: 'Las casas pasan por volúmenes distintos y terminan iguales.',
         pista: 'Deja una medida sin cambio y prueba con 30 % menos en otra.' },
     ],
