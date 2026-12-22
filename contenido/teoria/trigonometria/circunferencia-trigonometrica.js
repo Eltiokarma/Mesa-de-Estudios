@@ -41,10 +41,12 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/kit/piezas/trig-ct.js')) : fabrica(root.Kit, root.Kit.piezas['trig-ct']);
+  // El motor de la circunferencia (plantillas/circunferencia-trig/motor.js) calcula la mesa «La noria» (Mesa 2.0).
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/kit/piezas/trig-ct.js'), require('../../../plantillas/circunferencia-trig/motor.js'))
+    : fabrica(root.Kit, root.Kit.piezas['trig-ct'], root.MotorCircTrig);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, TCT) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, TCT, MC) {
   'use strict';
   const ROM = ['', 'I', 'II', 'III', 'IV'];
 
@@ -2112,6 +2114,77 @@
   const giroMano = (d, pt, actual) => { const a = TC().anguloDe(d, pt); return a < 8 && actual > 180 ? 360 : a; };
   const puntaPx = (d, g, L = 1) => TC().enPx(d, L * Math.cos(g * PI / 180), L * Math.sin(g * PI / 180));
 
+  // ---------- Mesa 2.0: «La noria» (pieza trig-noria-3d, 17 dic 2026) ----------
+  // La C.T. hecha noria en 3D: la canastilla cuelga de P y se arrastra por la rueda (arrastres3d); la rueda también gira
+  // sola, despacio (θ con auto). Cinco casos: seno y coseno como flechas (con la sombra en el piso), signos por cuadrante,
+  // ángulos notables con valores exactos, vueltas (coterminales) y la tangente como la luz de una lámpara en O sobre la
+  // pared x = 1. Todo lo calcula el motor (punto, anguloAlArrastrar), el mismo que usa la pieza para dibujar.
+  const NOTABLES = [0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330];
+  const CTR_NORIA = { id: 'g', etiqueta: 'θ', color: 'c-h', min: -720, max: 720, paso: 5, inicio: 30, unidad: '°', decimales: 0,
+    auto: { velocidad: 20, modo: 'rebota' } };
+  const pN = g => MC.punto(Math.round(g));
+  const casoNoria = (v, c) => v.caso === c;
+  const coterminales = (p, q) => p.caso === 'vueltas' && q.caso === 'vueltas' && p.g < 0 && q.g > 0 && MC.normalizar(p.g) === MC.normalizar(q.g);
+  const valN = (x, ex) => (ex || (Number.isFinite(x) ? `≈ ${fx(x)}` : 'no existe'));
+  const mesaNoria = {
+    id: 'noria', titulo: 'La noria', pieza: 'trig-noria-3d',
+    consigna: 'Elige un caso. Gira la noria con el dedo y arrastra la canastilla P por la rueda. La rueda también gira sola, despacio.',
+    controles: [
+      { id: 'caso', etiqueta: 'Caso', inicio: 'lineas', opciones: [
+        { valor: 'lineas', texto: 'Seno y coseno' }, { valor: 'signos', texto: 'Signos' }, { valor: 'notables', texto: 'Notables' },
+        { valor: 'vueltas', texto: 'Vueltas' }, { valor: 'tangente', texto: 'Tangente' }] },
+      CTR_NORIA,
+    ],
+    // El dedo en la rueda: el motor da el ángulo de esa dirección, el más cercano al de antes (sigue las vueltas). Con
+    // «Notables», la canastilla salta a la marca más cercana.
+    arrastres3d: [{ id: 'canastilla', etiqueta: 'Canastilla P',
+      mover: (pt, v) => ({ g: MC.anguloAlArrastrar({ antes: v.g, x: pt.x, y: pt.y, paso: CTR_NORIA.paso, min: CTR_NORIA.min, max: CTR_NORIA.max,
+        marcas: v.caso === 'notables' ? NOTABLES : undefined }).grados }) }],
+    dibujo: v => ({ pieza: 'trig-noria-3d', datos: { caso: v.caso, g: Math.round(v.g) }, estado: {} }),
+    // La lectura dice el valor y por qué tiene ese signo: arriba o abajo (seno), a la derecha o a la izquierda (coseno).
+    lectura: v => {
+      const g = Math.round(v.g), p = pN(g), q = p.cuadrante;
+      const alto = p.sen > 1e-12 ? 'arriba' : p.sen < -1e-12 ? 'abajo' : 'en el eje';
+      const lado = p.cos > 1e-12 ? 'a la derecha' : p.cos < -1e-12 ? 'a la izquierda' : 'en el eje';
+      const sg = x => (x > 1e-12 ? '+' : x < -1e-12 ? '−' : '0');
+      if (v.caso === 'signos') return q ? [`Cuadrante ${ROM[q]}: ${alto}, `, dO(`sen ${sg(p.sen)}`), `; ${lado}, `, dI(`cos ${sg(p.cos)}`)]
+        : [TH, ` = ${g}°: sobre un eje · `, dO(`sen ${sg(p.sen)}`), ' · ', dI(`cos ${sg(p.cos)}`)];
+      if (v.caso === 'notables') return p.textos.sen ? [dO(`sen ${g}° = ${p.textos.sen}`), ' · ', dI(`cos ${g}° = ${p.textos.cos}`)]
+        : [TH, ` = ${g}°: no es notable · `, dO(`sen ≈ ${fx(p.sen)}`)];
+      if (v.caso === 'vueltas') return [TH, ` = ${g}° = 360° · (${ent(p.vueltas)}) + ${p.reducido}°: mismo P que ${p.reducido}°`];
+      if (v.caso === 'tangente') return p.tan === null ? [TH, ` = ${g}°: el haz es vertical; `, dO('tan θ no existe')]
+        : [dO(`tan θ ${p.textos.tan ? '= ' + p.textos.tan : valN(p.tan)}`), `: T está ${p.tan > 1e-12 ? 'arriba de A' : p.tan < -1e-12 ? 'abajo de A' : 'en A'}`];
+      return [dO(`sen θ ${p.textos.sen ? '= ' + p.textos.sen : valN(p.sen)}`), ` ${alto} · `, dI(`cos θ ${p.textos.cos ? '= ' + p.textos.cos : valN(p.cos)}`), ` ${lado}`];
+    },
+    invitaciones: [
+      { texto: 'En «Seno y coseno», haz que las dos flechas midan igual pero con signos contrarios.',
+        logrado: v => casoNoria(v, 'lineas') && Math.abs(pN(v.g).sen) > 1e-9 && Math.abs(pN(v.g).sen + pN(v.g).cos) < 1e-9,
+        bien: 'En 135° o en 315°: P queda sobre la diagonal y = −x.',
+        pista: 'Busca a mitad de camino entre B y A′, o entre B′ y A.' },
+      { texto: 'En «Signos», deja la canastilla donde el seno es negativo y el coseno, positivo.',
+        logrado: v => casoNoria(v, 'signos') && pN(v.g).cuadrante === 4,
+        bien: 'Cuadrante IV: P está abajo (sen −) y a la derecha (cos +).',
+        pista: 'Abajo del eje x y a la derecha del eje y.' },
+      { texto: 'En «Notables», busca un ángulo del cuadrante II con seno 1/2.',
+        logrado: v => casoNoria(v, 'notables') && MC.normalizar(Math.round(v.g)) === 150,
+        bien: '150°: la misma altura que 30°, reflejada en el eje y.',
+        pista: 'Primero 30°; después, la canastilla a la misma altura, del otro lado.' },
+      { texto: 'En «Vueltas», guarda un ángulo negativo y uno positivo con la canastilla en el mismo sitio.',
+        logrado: (v, guardados) => guardados.some(p => guardados.some(q => coterminales(p, q))),
+        bien: 'Son coterminales: se diferencian en vueltas completas de 360°.',
+        pista: 'Guarda 60° y lleva la canastilla al mismo lugar girando hacia atrás.',
+        testigo: [{ caso: 'vueltas', g: -300 }, { caso: 'vueltas', g: 60 }] },
+      { texto: 'En «Vueltas», da más de una vuelta en sentido horario y termina en el cuadrante II.',
+        logrado: v => casoNoria(v, 'vueltas') && v.g < -360 && pN(v.g).cuadrante === 2,
+        bien: 'Por ejemplo, −600° = 360° · (−2) + 120°: lo que sobra cae en el II.',
+        pista: 'Pasa −360° y sigue en sentido horario hasta arriba a la izquierda.' },
+      { texto: 'En «Tangente», haz que la luz marque T a la altura 1, con la canastilla abajo.',
+        logrado: v => casoNoria(v, 'tangente') && pN(v.g).tan !== null && Math.abs(pN(v.g).tan - 1) < 1e-9 && pN(v.g).sen < 0,
+        bien: '225°: la luz sale hacia atrás y toca la pared en el mismo T que 45°.',
+        pista: 'La lámpara alumbra a los dos lados: mira el haz que sale hacia la pared.' },
+    ],
+  };
+
   return {
     unidad: 'trigonometria.circunferencia-trigonometrica',
     version: '0.2.0',
@@ -2123,11 +2196,12 @@
       x: 'la abscisa de P', y: 'la ordenada de P', T: 'el corte de la recta OP con la recta x = 1', Q: 'el corte de la recta OP con la recta y = 1',
       M: 'el corte con el eje x de la recta que toca la C.T. en P', N: 'el corte con el eje y de la recta que toca la C.T. en P', n: 'un número entero de vueltas',
       k: 'un número real que se busca en una condición' },
-    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js', '/nucleo/kit/piezas/trig-ct.js'],
+    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js', '/nucleo/kit/piezas/trig-ct.js', '/plantillas/circunferencia-trig/motor.js', '/nucleo/kit/piezas/trig-noria-3d.js'],
     // Laboratorio (docs/teoria.md §4b): tres mesas sin preguntas. La primera junta las seis líneas de un mismo P (las
     // ideas las muestran por pares); la segunda compara una línea en dos arcos a la vez, con signo; la tercera suelta el
     // número real hasta casi dos vueltas en cada sentido (la idea 1 llega a ±3). Las ideas 5 y 6 aportan su juego.
     laboratorio: [
+      mesaNoria,
       {
         id: 'seis-lineas', titulo: 'Las seis líneas de P', pieza: 'trig-plano',
         consigna: 'Arrastra P por la circunferencia y elige qué líneas ver. La lectura dice en qué cuadrante estás y qué líneas son positivas.',
@@ -2231,6 +2305,16 @@
     // Glosario del tema (docs/teoria.md, 4d): de 2 a 4 términos por idea, con `simple` y tres ejemplos. Seno, coseno,
     // tangente, cotangente, secante, cosecante, abscisa, ordenada y cuadrante vienen de unidades anteriores del curso.
     glosario: [
+      { termino: 'noria', formas: ['noria', 'norias'],
+        def: 'Rueda grande que gira sobre un eje horizontal y lleva canastillas colgadas del borde para pasear a la gente.',
+        simple: 'La rueda de la feria que sube y baja a la gente en canastillas.',
+        ejemplos: ['En la mesa, la noria mide 1 de radio y su centro es O.', 'Cada canastilla cuelga de un punto del borde y queda siempre derecha.', 'Cuando la rueda gira, la canastilla sube y baja como sen θ.'],
+        ver: ['canastilla', 'circunferencia trigonométrica'] },
+      { termino: 'canastilla', formas: ['canastilla', 'canastillas'],
+        def: 'Asiento con techo que cuelga del borde de una noria. En la mesa, cuelga del punto P.',
+        simple: 'El asiento de la noria, colgado del borde de la rueda.',
+        ejemplos: ['La canastilla P cuelga del extremo del arco θ.', 'Con θ = 90°, la canastilla está en lo más alto: sen 90° = 1.', 'Su sombra en el piso queda a cos θ del pie del centro.'],
+        ver: ['noria', 'línea seno'] },
       { termino: 'circunferencia trigonométrica', formas: ['circunferencias trigonométricas', 'circunferencia trigonométrica', 'C.T.'],
         def: 'Circunferencia de radio 1 con centro en el origen del plano. Sus arcos se miden desde A(1, 0), con signo.',
         simple: 'Una rueda de radio 1 puesta con su centro en el origen.',
@@ -2324,6 +2408,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      noria: ['lineas-seno-coseno', 'arcos-reales', 'variacion-cuadrantes', 'lineas-tangente-cotangente'],
       'seis-lineas': ['lineas-seno-coseno', 'lineas-tangente-cotangente', 'lineas-secante-cosecante'],
       'dos-arcos': ['lineas-seno-coseno', 'variacion-cuadrantes'],
       'numero-sin-tope': ['arcos-reales'],

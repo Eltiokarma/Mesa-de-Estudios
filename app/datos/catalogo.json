@@ -6249,7 +6249,9 @@
       "requiere": [
        "/nucleo/kit/piezas/trig-plano.js",
        "/nucleo/kit/piezas/trig-pos.js",
-       "/nucleo/kit/piezas/trig-ct.js"
+       "/nucleo/kit/piezas/trig-ct.js",
+       "/plantillas/circunferencia-trig/motor.js",
+       "/nucleo/kit/piezas/trig-noria-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -6260,7 +6262,7 @@
        "variacion-cuadrantes": "Cómo varía cada línea",
        "areas-ct": "Áreas en la circunferencia"
       },
-      "terminos": 68
+      "terminos": 73
      }
     },
     {
@@ -6311,7 +6313,7 @@
        "simplificar-demostrar": "Demostrar no es probar valores",
        "auxiliares": "El término doble"
       },
-      "terminos": 55
+      "terminos": 56
      }
     },
     {
@@ -6366,7 +6368,7 @@
        "tres-angulos": "Tres ángulos que suman 180°",
        "una-sola-onda": "Dos aportes, una sola diagonal"
       },
-      "terminos": 56
+      "terminos": 57
      }
     },
     {
@@ -6416,7 +6418,7 @@
        "angulo-mitad": "El signo de la mitad",
        "angulo-triple": "El triple y su cubo"
       },
-      "terminos": 50
+      "terminos": 51
      }
     },
     {
@@ -6465,7 +6467,7 @@
        "cadena-flechas": "Sumas con paso constante",
        "doblar-y-doblar": "Productos que se doblan"
       },
-      "terminos": 63
+      "terminos": 64
      }
     },
     {
@@ -6521,7 +6523,7 @@
        "secante-copas": "Secante y cosecante: copas",
        "rango-tramo": "El rango en un tramo"
       },
-      "terminos": 64
+      "terminos": 65
      }
     },
     {
@@ -6573,7 +6575,7 @@
        "grafica-reflejo": "Dominio, rango y gráfica",
        "componer": "Componer sin cancelar a ciegas"
       },
-      "terminos": 67
+      "terminos": 68
      }
     },
     {
@@ -6624,7 +6626,7 @@
        "argumento": "El ángulo de adentro: sen 2x",
        "factorizar": "Factorizar sin dividir"
       },
-      "terminos": 47
+      "terminos": 48
      }
     },
     {
