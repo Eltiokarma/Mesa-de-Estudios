@@ -6971,7 +6971,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/trazos-y-perimetros.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-plano.js"
+       "/nucleo/kit/piezas/rm-plano.js",
+       "/nucleo/trazos3d.js",
+       "/nucleo/kit/piezas/rm-trazo-3d.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -6980,7 +6982,7 @@
        "deslizar-lados": "Deslizar lados hasta el borde",
        "arcos-que-suman": "Los arcos chicos suman igual"
       },
-      "terminos": 33
+      "terminos": 35
      }
     },
     {
