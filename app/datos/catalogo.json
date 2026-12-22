@@ -3921,7 +3921,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/razones-y-proporciones.js",
       "requiere": [
-       "/nucleo/kit/piezas/arit-proporcion.js"
+       "/nucleo/kit/piezas/arit-proporcion.js",
+       "/nucleo/escalas3d.js",
+       "/nucleo/kit/piezas/ari-escala-3d.js"
       ],
       "ideas": 6,
       "titulos": {
