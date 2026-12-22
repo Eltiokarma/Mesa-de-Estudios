@@ -62,3 +62,14 @@ test('los colores de los objetos no se confunden con los de las variables', () =
   };
   for (const [n, c] of Object.entries(P.OBJ)) for (const [v, cv] of Object.entries(P.VAR)) { const a = ok(c), b = ok(cv), dE = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); assert.ok(dE > 0.12, `${n} se parece a ${v}: ${dE.toFixed(3)}`); }
 });
+test('al girar, los rótulos se separan: en 24 ángulos ninguno pisa a otro ni sale del lienzo', () => {
+  const W = 316, H = 316, E = 104;                                        // tamaño y escala de la figura en un celular de 360 px
+  for (const caso of D.CASOS) for (const t of [0, 0.5, 1]) for (let g = 0; g < 360; g += 15) {
+    const rs = P.escenario(D.escena({ caso, gas: 'monoatomico', E: 60, t }).datos).rotulos;
+    const cajas = P.separar(rs.map(r => { const q = P.girar([r.en[0] * 3.3, (r.en[1] - 0.25) * 3.3, r.en[2] * 3.3], g, 14); return { x: W / 2 + q[0] * E, y: H / 2 - q[1] * E, mw: r.texto.length * 4.3 + 5, mh: 10 }; }), W, H);
+    cajas.forEach((a, i) => {
+      assert.ok(a.x - a.mw >= 0 && a.x + a.mw <= W && a.y - a.mh >= 0 && a.y + a.mh <= H);
+      for (const b of cajas.slice(i + 1)) assert.ok(Math.abs(a.x - b.x) >= a.mw + b.mw - 0.5 || Math.abs(a.y - b.y) >= a.mh + b.mh - 0.5, `${caso} ${g}° ${t}`);
+    });
+  }
+});

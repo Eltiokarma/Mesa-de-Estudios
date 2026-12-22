@@ -65,6 +65,9 @@
       caja('mango', [0.02, 0.44, z], [0.018, 0.2, 0.018], 'maderaOsc'); caja('cabeza', [0.02, 0.55, z], [0.09, 0.034, 0.03], 'aceroOsc');
       caja('llave', [0.12, 0.45, z], [0.018, 0.17, 0.01], 'acero'); pon('boca', 'toro', [0.12, 0.555, z], [0.024, 0.024, 0.05], 'acero');
       cil('vastago', -0.07, 0.36, z, 0.005, 0.12, 'acero'); cil('puno', -0.07, 0.48, z, 0.014, 0.09, 'tapa');
+      // Caja de herramientas sobre la mesa: se ve desde los cuatro lados.
+      caja('cajaH', [0.02, 0.032, -0.15], [0.16, 0.064, 0.085], 'ladrillo'); caja('tapaH', [0.02, 0.07, -0.15], [0.166, 0.014, 0.09], 'aceroOsc'); caja('asaH', [0.02, 0.09, -0.15], [0.07, 0.01, 0.012], 'acero');
+      for (const i of [-1, 1]) caja(`asaH${i}`, [0.02 + i * 0.032, 0.083, -0.15], [0.008, 0.016, 0.012], 'acero');
     }
     pon('tuerca1', 'toro', [-0.42, 0.006, 0.17], [0.012, 0.012, 0.05], 'aceroOsc', { rot: [PI / 2, 0, 0] });
     pon('tuerca2', 'toro', [-0.38, 0.006, 0.19], [0.012, 0.012, 0.05], 'acero', { rot: [PI / 2, 0, 0] });
@@ -116,6 +119,8 @@
       barra('tuboM1', [x - r, y0 + 0.008, 0], [xm, y0 + 0.008, 0], 0.005, 'cobre'); barra('tuboM2', [xm, y0 + 0.008, 0], [xm, ym, 0], 0.005, 'cobre');
       pon('cajaM', 'cil', [xm, ym, zm - 0.012], [0.044, 0.02, 0.044], 'aceroOsc', { rot: [PI / 2, 0, 0] }); pon('caraM', 'cil', [xm, ym, zm], [0.038, 0.006, 0.038], 'blanco', { rot: [PI / 2, 0, 0], dice: 'El manómetro: mide la presión del gas.' });
       const ax = -Math.sin(ang), ay = Math.cos(ang); barra('aguja', [xm - ax * 0.008, ym - ay * 0.008, zm + 0.006], [xm + ax * 0.031, ym + ay * 0.031, zm + 0.006], 0.0035, null, { col: 'c-o' });
+      // El manómetro tiene otra cara atrás, con la aguja en espejo: así se lee igual al girar la mesa.
+      pon('caraM2', 'cil', [xm, ym, zm - 0.024], [0.038, 0.006, 0.038], 'blanco', { rot: [PI / 2, 0, 0] }); barra('aguja2', [xm + ax * 0.008, ym - ay * 0.008, zm - 0.03], [xm - ax * 0.031, ym + ay * 0.031, zm - 0.03], 0.0035, null, { col: 'c-o' });
       rotulo('P', [xm, ym + 0.095, zm], R.P, 'c-o');
       // Termómetro (200 a 500 K) y la regla del volumen, de la base al pistón, con una marca donde empezó.
       const xt = x + 0.062, zt = 0.045;
@@ -204,6 +209,26 @@
   // Qué arma la escena: el caso y las formas que tiene. Mientras no cambie, la animación solo mueve.
   const forma = d => { const s = escenario(d); return JSON.stringify([d.caso, s.formas.map(f => f.id), s.flechas.map(f => f.id), s.rotulos.map(r => r.id), s.particulas.length]); };
 
+  // Separa los rótulos que se enciman: cajas { x, y, mw, mh } (centro y medio tamaño, en px). Empuja cada par por el eje donde
+  // menos se pisan, por partes iguales, sin sacar ninguno del lienzo.
+  function separar(cajas, W, H, aire = 3) {
+    const c = cajas.map(b => Object.assign({}, b)), dentro = b => { b.x = Math.max(b.mw + 2, Math.min(W - b.mw - 2, b.x)); b.y = Math.max(b.mh + 2, Math.min(H - b.mh - 2, b.y)); };
+    c.forEach(dentro);
+    for (let k = 0; k < 80; k++) {
+      let toca = false;
+      for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) {
+        const a = c[i], b = c[j], px = a.mw + b.mw + aire - Math.abs(a.x - b.x), py = a.mh + b.mh + aire - Math.abs(a.y - b.y);
+        if (px <= 0.01 || py <= 0.01) continue;
+        toca = true;
+        if (px < py) { const s = (a.x <= b.x ? -1 : 1) * px / 2; a.x += s; b.x -= s; } else { const s = (a.y <= b.y ? -1 : 1) * py / 2; a.y += s; b.y -= s; }
+        dentro(a); dentro(b);
+      }
+      if (!toca) break;
+    }
+    return c;
+  }
+  const DEL_FONDO = ['fondo', 'mango', 'cabeza', 'llave', 'boca', 'vastago', 'puno', 'llanta', 'aro', 'maza', 'rayo0', 'rayo1', 'rayo2', 'rayo3', 'rayo4', 'rayo5'];
+
   // ---------- En vivo ----------
   const SPEC = {
     ambiente: 'mesa',
@@ -224,6 +249,11 @@
         const c = f.col ? color(f.col) : f.mat === 'panel' && h.oscuro() ? '#5b5560' : OBJ[f.mat];
         const m = new T.Mesh(geo[f.f](f), f.luz ? new T.MeshBasicMaterial({ color: new T.Color(c) }) : h.material(c, o));
         if (f.orden) m.renderOrder = f.orden;
+        // El tablero y lo que cuelga o se apoya en él no se dibujan cuando se mira desde atrás: taparían las máquinas.
+        if (DEL_FONDO.includes(f.id) && !(d.caso === 'inflador' && f.id === 'mango')) {
+          m.material.transparent = true; m.renderOrder = -1;
+          m.onBeforeRender = () => { const ve = Math.cos(grupo.rotation.y) * Math.cos(grupo.rotation.x) > 0; m.material.opacity = ve ? 1 : 0; m.material.depthWrite = ve; };
+        }
         if (f.dice) { m.userData.dice = true; m.userData.texto = f.dice; }
         grupo.add(m); return m;
       });
@@ -233,6 +263,15 @@
       const rotulos = s.rotulos.map(r => h.etiqueta(V(r.en), r.texto, r.col ? { color: r.col } : {}));
       let nube = null;
       if (s.particulas.length) { nube = new T.InstancedMesh(new T.SphereGeometry(0.012, 8, 6), h.material(OBJ.aceroOsc), s.particulas.length); nube.frustumCulled = false; nube.renderOrder = 2; grupo.add(nube); }
+      // Al terminar cada cuadro (también al girar) se separan los rótulos que se pisan en la pantalla, antes de ubicarlos.
+      const ultimo = mallas[0]; ultimo.frustumCulled = false;
+      ultimo.onAfterRender = (renderer, esc3, camara) => {
+        const q = grupo.userData.vivos, cv = renderer.domElement, W = cv.clientWidth, H = cv.clientHeight;
+        if (!q || !q.base || !W || !H) return;
+        const ndc = q.base.map(v => v.clone().applyMatrix4(grupo.matrixWorld).project(camara));
+        const cajas = separar(ndc.map((v, i) => ({ x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H, mw: q.rotulos[i].offsetWidth / 2, mh: q.rotulos[i].offsetHeight / 2 })), W, H);
+        cajas.forEach((b, i) => h.moverEtiqueta(q.rotulos[i], grupo.worldToLocal(new T.Vector3(b.x / W * 2 - 1, 1 - b.y / H * 2, ndc[i].z).unproject(camara))));
+      };
       grupo.userData.vivos = { mallas, flechas, rotulos, nube, frio: new T.Color(OBJ.gas), calor: new T.Color(color('c-h')) };
       SPEC.mover(T, grupo, d, e, h);
       return { tocables: mallas.filter(m => m.userData.dice), aria: alt(d) };
@@ -257,12 +296,13 @@
         w.asta.position.copy(de).addScaledVector(u, (L - pt) / 2); w.asta.scale.set(1, L - pt, 1); w.asta.quaternion.setFromUnitVectors(arriba, u);
         w.punta.position.copy(de).addScaledVector(u, L - pt / 2); w.punta.scale.set(1, pt, 1); w.punta.quaternion.copy(w.asta.quaternion);
       });
-      s.rotulos.forEach((r, i) => h.moverEtiqueta(q.rotulos[i], V(r.en), r.texto));
+      q.base = s.rotulos.map(r => V(r.en));
+      s.rotulos.forEach((r, i) => h.moverEtiqueta(q.rotulos[i], q.base[i], r.texto));
       if (q.nube) { const M = new T.Matrix4(); s.particulas.forEach((p, i) => { const v = aEsc(p); M.makeTranslation(v[0], v[1], v[2]); q.nube.setMatrixAt(i, M); }); q.nube.instanceMatrix.needsUpdate = true; }
       return true;
     },
   };
   const montar = (el, op) => Kit.vivo3d.montar(el, SPEC, op);
 
-  return { id: 'fis-termo-3d', dibujar, alt, montar, plano, girar, forma, escenario, OBJ, VAR, SPEC };
+  return { id: 'fis-termo-3d', dibujar, alt, montar, plano, girar, forma, escenario, separar, OBJ, VAR, SPEC };
 });
