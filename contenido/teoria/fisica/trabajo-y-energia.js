@@ -2943,7 +2943,8 @@
   const rotulosPista = (p, val) => {
     const g = p.geometria, a = g.asperos[0], out = [];
     if (a) out.push({ en: [(a.de[0] + a.a[0]) / 2, a.de[1] - 0.1, (a.de[2] || 0) + (g.cintas.length ? 1 : 1.8)], texto: val.mu > 0 ? `μₖ = ${f(val.mu, 1)}` : 'liso' });
-    if (g.rizo) out.push({ en: [g.rizo.c[0], g.rizo.c[1] + g.rizo.R + 0.5, 0.45], texto: `R = ${f(g.rizo.R, 1)} m` });
+    // El radio va al pie del rizo, adelante: arriba se pisaba con los rótulos de las barras cuando h está entre 3 y 4,4 m.
+    if (g.rizo) out.push({ en: [g.rizo.c[0] - 1.3, -0.1, 1.9], texto: `R = ${f(g.rizo.R, 1)} m` });
     if (g.resorte) out.push({ en: [(g.resorte.x0 + g.resorte.x1) / 2, 1.1, 0], texto: `k = ${p.k} N/m` });
     return out;
   };
@@ -2983,9 +2984,13 @@
       const { p, e } = pistaDe(val);
       // En el rizo, si se despega: primero cae (en el aire); al chocar, el golpe se vuelve calor y sigue con el resto.
       if (e.fase === 'vuela' && !(e.golpe > 0)) return [`Le faltó rapidez: se despegó del rizo y cae`];
-      if (e.golpe > 0) { const gj = Math.round(e.golpe); return [`El choque volvió calor ${J_(gj)}: sigue con ${J_(Math.round(p.E) - gj)}`]; }
-      if (e.fase === 'cayo') return [`Se despegó del rizo · altura ${M_(e.y)} · total ${J_(p.E)}`];
-      return [`v = ${MS(e.v)} · altura ${M_(e.y)} · total ${J_(p.E)}`];
+      // Después del choque la lectura vuelve a decir cómo va la caja (22 dic: antes quedaba fija en «sigue con … J»,
+      // aunque el rozamiento ya le hubiera quitado más energía o la caja estuviera detenida).
+      // El espacio entre el número y su unidad no se corta al pasar de renglón.
+      const fijo = t => t.replace(/(\d) (J|m\/s|m)(?= |$)/g, '$1\u00a0$2');
+      if (e.golpe > 0) return [fijo(`El choque volvió calor ${J_(Math.round(e.golpe))} · v = ${MS(e.v)} · altura ${M_(e.y)}`)];
+      if (e.fase === 'cayo') return [fijo(`Se despegó del rizo · altura ${M_(e.y)} · total ${J_(p.E)}`)];
+      return [fijo(`v = ${MS(e.v)} · altura ${M_(e.y)} · total ${J_(p.E)}`)];
     },
     invitaciones: [
       { texto: 'Sin rozamiento, haz que la caja pase por lo más bajo a 8 m/s.',
@@ -3011,7 +3016,8 @@
       { texto: 'Guarda la misma pista, altura y masa con dos rozamientos distintos, sin liso.',
         logrado: (val, gs) => val.mu > 0 && guardado(val, gs, ['pista', 'h', 'mu', 'm'])
           && gs.some(gg => gg.pista === val.pista && gg.h === val.h && gg.m === val.m && gg.mu > 0 && gg.mu !== val.mu),
-        bien: 'Al detenerse, los dos volvieron calor todo m · g · h: igual calor, en distinto camino.',
+        // «Si los dos se detienen abajo»: en la meseta la caja puede quedar arriba, con 3 m de altura que no se volvieron calor.
+        bien: 'Si los dos se detienen abajo, volvieron calor todo m · g · h: igual calor, distinto camino.',
         testigo: [Object.assign({}, PISTA_TESTIGO, { mu: 0.3 }), Object.assign({}, PISTA_TESTIGO, { mu: 0.5 })] },
       { texto: 'Guarda dos pistas distintas con la misma altura, las dos sin rozamiento.',
         logrado: (val, gs) => val.mu === 0 && guardado(val, gs, ['pista', 'h', 'mu', 'm']) && gs.some(gg => gg.pista !== val.pista && gg.h === val.h && gg.mu === 0),

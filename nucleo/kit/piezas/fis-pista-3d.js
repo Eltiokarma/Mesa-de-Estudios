@@ -308,7 +308,7 @@
       }
       lista(d.barras).forEach((b, i) => {
         const r = q.barras[i]; if (!r) return;
-        h.moverEtiqueta(r.el, V(xb[i] + centro(d), d.h0 + (i % 2 === 1 ? 1.2 : 0.45), -ZB));   // las impares, más arriba: no chocan
+        h.moverEtiqueta(r.el, V(xb[i] + centro(d), d.h0 + (i % 2 === 1 ? 1.9 : 0.45), -ZB));   // las impares, un rótulo entero más arriba: a 360 px no se pisan
         if (r.el._t !== `${b.nombre}|${b.sub}|${b.valor}`) { r.el._t = `${b.nombre}|${b.sub}|${b.valor}`; r.el.innerHTML = `${esc(b.nombre)}${b.sub ? `<sub>${esc(b.sub)}</sub>` : ''} ${esc(b.valor)}`; }
       });
       if (vv.caja || vv.barras) SPEC.seguir(q);

@@ -738,7 +738,9 @@
       if (!tabla) tabla = integrar();
       const T = tabla, j = Math.max(0, Math.min(T.n - 1, Math.round(Math.max(0, t) / DT)));
       // El paso puede pasarse por décimas de milímetro de la altura que permite la energía: se recorta ahí.
-      const Q = T.Q[j], Ee = T.Ee[j], Ep = Math.min(m * g * T.y[j], E - Q - Ee), y = Ep / (m * g), Ec = Math.max(0, E - Ep - Q - Ee);
+      // Lo mismo con el resorte: en la máxima compresión el paso puede darle décimas de joule de más a la elástica; se
+      // recorta a lo que queda (E − Q), y así la potencial y la altura nunca salen negativas (22 dic 2026).
+      const Q = T.Q[j], Ee = Math.max(0, Math.min(T.Ee[j], E - Q)), Ep = Math.max(0, Math.min(m * g * T.y[j], E - Q - Ee)), y = Ep / (m * g), Ec = Math.max(0, E - Ep - Q - Ee);
       return { fase: T.fase[j], x: T.x[j], y, z: T.z[j], ang: T.ang[j], v: Math.sqrt(2 * Ec / m), Ep, Ec, Q, Ee, golpe: T.Qg[j] };
     };
     res.duracion = () => { if (!tabla) tabla = integrar(); for (let j = 0; j < tabla.n; j++) if (tabla.fase[j] === 'detenido' || tabla.fase[j] === 'cayo') return j * DT; return Infinity; };
