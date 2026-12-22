@@ -62,3 +62,28 @@ test('una familia se domina con dos casos limpios y un fallo la devuelve', () =>
   K.anotar(est, 'u', 'f', true, hoy); assert.equal(K.leer(est, 'u', 'f').toca, '2026-12-23', 'más casos el mismo día no alargan el plazo');
   K.anotar(est, 'u', 'f', false, hoy); assert.equal(K.dominada(K.leer(est, 'u', 'f')), false); assert.equal(K.leer(est, 'u', 'f').toca, hoy);
 });
+test('el caso pegado al «Mira» suma vistos y bien, pero no racha', () => {
+  const est = {}, hoy = '2026-12-22';
+  K.anotar(est, 'u', 'f', true, hoy, false); assert.deepEqual([K.leer(est, 'u', 'f').vistos, K.leer(est, 'u', 'f').bien, K.leer(est, 'u', 'f').racha], [1, 1, 0]);
+  K.anotar(est, 'u', 'f', true, hoy); assert.equal(K.dominada(K.leer(est, 'u', 'f')), false, 'tras el Mira hacen falta dos más');
+  K.anotar(est, 'u', 'f', true, hoy); assert.equal(K.dominada(K.leer(est, 'u', 'f')), true);
+  K.anotar(est, 'u', 'g', false, hoy, false); assert.equal(K.leer(est, 'u', 'g').toca, hoy, 'un fallo pegado al Mira sí cuenta como fallo');
+});
+test('una ficha rota se endereza y un estado raro no rompe', () => {
+  for (const camino of [null, 'x', [], { u: null }, { u: 'x' }, { u: { f: null } }, { u: { f: {} } }, { u: { f: { mirada: 1, vistos: 'a', racha: -2, toca: 7 } } }]) {
+    const est = { camino }; assert.equal(K.dominada(K.leer(est, 'u', 'f')), false);
+    K.anotar(est, 'u', 'f', true, '2026-12-22'); const x = K.anotar(est, 'u', 'f', true, '2026-12-22');
+    assert.deepEqual([x.vistos, x.bien, x.racha, x.plazo, x.toca], [2, 2, 2, 1, '2026-12-23'], JSON.stringify(camino));
+  }
+  assert.equal(K.sesion([{ unidad: 'u', fam: fam('f') }], { camino: { u: { f: 'x' } } }, Azar.crear('s'), '2026-12-22').length, K.SESION);
+});
+test('la familia fallada vuelve dos casos después y nunca pegada a sí misma si hay otra', () => {
+  const it = id => ({ fam: { id } }), ids = s => s.split('').map(it);
+  assert.equal(K.lugarDeVuelta(ids('abcabcab'), 0, 'a'), 5, 'i + 3 caería junto a la «a» del cuarto lugar');
+  assert.equal(K.lugarDeVuelta(ids('abcdeabc'), 0, 'a'), 3);
+  assert.equal(K.lugarDeVuelta(ids('abcabcab'), 7, 'b'), 8, 'en el último caso no hay otro lugar');
+  assert.equal(K.lugarDeVuelta(ids('abababab'), 6, 'a'), 8);
+  assert.equal(K.lugarDeVuelta(ids('aaaaaaaa'), 2, 'a'), 5, 'una sola familia: dos casos después');
+  for (let i = 0; i < 8; i++) for (const s of ['abcabcab', 'abcdeabc', 'ababcabc']) { const l = ids(s), id = l[i].fam.id, p = K.lugarDeVuelta(l, i, id); l.splice(p, 0, it(id));
+    if (i < 7) assert.ok(l[p - 1].fam.id !== id && (!l[p + 1] || l[p + 1].fam.id !== id), `${s} ${i}`); assert.ok(p > i); }
+});
