@@ -147,7 +147,7 @@
       + (m.cuadra ? { antes: 'Los átomos cuadran y la balanza está a nivel.', reacciona: 'Los átomos de la izquierda se reacomodan sin perderse; la balanza sigue a nivel.', 'después': 'Las dos bandejas quedaron iguales, y la balanza sigue a nivel.' }[fase]
         : `No cuadra: la balanza baja del lado ${dm > 0 ? 'izquierdo' : 'derecho'} y los átomos sin pareja llevan un halo.`);
     return Object.assign(m, { fase, avance: p, inclina, ecuacion: ec, datos: {
-      escena: m.caso, caso: m.caso, elementos: els, radios: RADIO, inclina, avance: p, cuadra: m.cuadra,
+      escena: m.caso, caso: m.caso, t, elementos: els, radios: RADIO, inclina, avance: p, cuadra: m.cuadra,
       platos: [{ atomos: izq, enlaces: enlacesIzq }, { atomos: B.atomos, enlaces: B.enlaces }], rotulos, alt,
     } });
   }
