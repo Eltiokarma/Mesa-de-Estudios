@@ -3486,7 +3486,9 @@
        "/nucleo/kit/piezas/alg-matriz.js",
        "/nucleo/kit/piezas/ejes.js",
        "/plantillas/matrices/motor.js",
-       "/nucleo/kit/piezas/alg-columnas-3d.js"
+       "/nucleo/kit/piezas/alg-columnas-3d.js",
+       "/nucleo/volumen3d.js",
+       "/nucleo/kit/piezas/alg-volumen-3d.js"
       ],
       "ideas": 6,
       "titulos": {
