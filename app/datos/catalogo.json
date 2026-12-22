@@ -4182,7 +4182,9 @@
        "/nucleo/kit/piezas/arit-tabla.js",
        "/nucleo/kit/piezas/arit-fichas.js",
        "/plantillas/probabilidad-dados/motor.js",
-       "/nucleo/kit/piezas/ari-cubitos-3d.js"
+       "/nucleo/kit/piezas/ari-cubitos-3d.js",
+       "/nucleo/conteo3d.js",
+       "/nucleo/kit/piezas/ari-conteo-3d.js"
       ],
       "ideas": 5,
       "titulos": {

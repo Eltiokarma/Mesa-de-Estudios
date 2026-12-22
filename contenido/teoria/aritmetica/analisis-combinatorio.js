@@ -17,11 +17,11 @@
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
   // El principio de multiplicación del motor de plantillas/probabilidad-dados cuenta los menús de la mesa 3D (regla 1).
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/probabilidad-dados/motor.js'))
-    : fabrica(root.Kit, root.MotorDados);
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/probabilidad-dados/motor.js'), require('../../../nucleo/conteo3d.js'))
+    : fabrica(root.Kit, root.MotorDados, root.Conteo3D);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, MDa) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, MDa, C3) {
   'use strict';
   const f = (x, d = 0) => Kit.formatear(x, d);
   const N = { v: 'c-o', t: 'n' }, R = { v: 'c-i', t: 'r' };
@@ -693,11 +693,61 @@
     ],
   };
 
+  // Mesa 3D (Mesa 7, 22 dic 2026): contar sin listar, en cinco lugares. La figura recorre los resultados uno por uno; la
+  // cuenta los da todos. Cambia: el lugar, n y r · Permanece: la pregunta «¿cuándo dos resultados son el mismo?» ·
+  // Progresa: del producto (ropero, candado) al orden (cola) y a lo que se agrupa (ronda, equipo) · Se reserva: el marco
+  // verde, para el resultado que se mira · Debe verse: girar la ronda no la cambia, y el equipo no depende de quién entra
+  // primero. Todo sale de nucleo/conteo3d.js con el motor de plantillas/probabilidad-dados (regla 1).
+  const c3 = v => C3.escena(v);
+  const enO = t => ({ v: 'c-o', t: String(t) }), enI = t => ({ v: 'c-i', t: String(t) }), enD = t => ({ v: 'c-d', t: f(t) });
+  const mesaContar = {
+    id: 'contar-sin-listar', titulo: 'Contar sin listar', pieza: 'ari-conteo-3d',
+    consigna: 'Elige un lugar y gira. ¿Cuándo dos resultados son el mismo? En la mesa redonda se sientan todos: r no cuenta.',
+    controles: [
+      { id: 'caso', etiqueta: 'Lugar', inicio: 'ropero', opciones: [{ valor: 'ropero', texto: 'Ropero' }, { valor: 'candado', texto: 'Candado' }, { valor: 'cola', texto: 'Cola' },
+        { valor: 'ronda', texto: 'Mesa redonda' }, { valor: 'equipo', texto: 'Equipo' }] },
+      { id: 'n', etiqueta: 'n', color: 'c-o', min: 3, max: 6, paso: 1, inicio: 5, decimales: 0 },
+      { id: 'r', etiqueta: 'r', color: 'c-i', min: 1, max: 3, paso: 1, inicio: 3, decimales: 0 },
+      { id: 't', etiqueta: 'Resultado', min: 1, max: 36, paso: 1, inicio: 1, decimales: 0, auto: { velocidad: 0.5, modo: 'repite' } },
+    ],
+    dibujo: v => ({ datos: c3(v).datos, estado: {} }),
+    lectura: v => {
+      const x = c3(v);
+      if (x.caso === 'ropero') return [enO(x.n), ' · ', enI(x.r), ' · ', { v: 'c-f', t: '2' }, ' = ', enD(x.total), ` atuendos; va el ${x.k}`];
+      if (x.caso === 'candado') return [Array(x.r).fill(x.n).join(' · '), ' = ', enD(x.total), ` claves; va la ${x.quien}`];
+      if (x.caso === 'cola') return [Array.from({ length: x.r }, (_, i) => x.n - i).join(' · '), ' = ', enD(x.total), ` colas; va ${x.quien}`];
+      if (x.caso === 'ronda') return [`${f(x.filas)} ÷ ${x.iguales} = `, enD(x.total), ` rondas; va la ${x.grupo}`, x.giro ? `, girada ${x.giro} ${x.giro === 1 ? 'asiento' : 'asientos'}` : ''];
+      return [`${f(x.filas)} ÷ ${x.iguales} = `, enD(x.total), ` ${x.total === 1 ? 'equipo' : 'equipos'}; va ${x.quien}`];
+    },
+    invitaciones: [
+      { texto: 'Arma un ropero con justo 24 atuendos.',
+        logrado: v => v.caso === 'ropero' && c3(v).total === 24,
+        bien: 'Polos por pantalones por zapatillas: tres lados que se multiplican.',
+        pista: 'Los pares de zapatillas son 2: polos por pantalones tiene que dar 12.' },
+      { texto: 'Consigue un candado con más de 200 claves.',
+        logrado: v => v.caso === 'candado' && c3(v).total > 200,
+        bien: 'Cada anillo conserva sus 6 caras: 6 · 6 · 6 = 216.',
+        pista: 'Cada anillo más vuelve a multiplicar por el número de caras.' },
+      { texto: 'En la mesa redonda, pausa cuando la ronda esté girada, pero sea la misma.',
+        logrado: v => v.caso === 'ronda' && c3(v).giro > 0,
+        bien: 'Todos se corrieron, y cada uno conserva a sus dos vecinos: es la misma ronda.',
+        pista: 'Mira el resultado 2: todos se corrieron un asiento.' },
+      { texto: 'Guarda una cola y un equipo con los mismos n y r (r mayor que 1).',
+        logrado: (v, gs) => gs.some(a => a.caso === 'cola' && a.r > 1 && gs.some(b => b.caso === 'equipo' && b.n === a.n && b.r === a.r)),
+        bien: 'Cada equipo sale r! veces entre las colas, una por cada orden.',
+        pista: 'Guarda la cola, cambia solo el lugar a «Equipo» y guarda otra vez.' },
+      { texto: 'Consigue justo 10 equipos distintos.',
+        logrado: v => v.caso === 'equipo' && c3(v).total === 10,
+        bien: 'Elegir 2 de 5 es lo mismo que dejar fuera a 3.',
+        pista: 'Prueba con 5 personas y cambia cuántas entran.' },
+    ],
+  };
+
   return {
     unidad: 'aritmetica.analisis-combinatorio',
-    version: '0.2.0',
+    version: '0.3.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-fichas.js', '/plantillas/probabilidad-dados/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js'],
+    requiere: ['/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-fichas.js', '/plantillas/probabilidad-dados/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js', '/nucleo/conteo3d.js', '/nucleo/kit/piezas/ari-conteo-3d.js'],
     // Glosario por tema (docs/teoria.md, 4d). «Variación» aquí es la de contar; la «variación porcentual» es de porcentajes.
     glosario: [
       { termino: 'principio de multiplicación', def: 'Si una tarea se hace en etapas seguidas, las formas de cada etapa se multiplican entre sí.',
@@ -730,6 +780,7 @@
     // Laboratorio: juego libre, sin preguntas. Los casilleros libres juntan con y sin repetición y el caso de más puestos
     // que personas; la tabla de grupos compara órdenes y grupos para todo r a la vez; la tercera es el menú de la idea 1.
     laboratorio: [
+      mesaContar,
       mesaMenu,
       {
         id: 'casilleros-libres', titulo: 'Casilleros con y sin repetir', pieza: 'arit-tabla',
@@ -809,6 +860,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'contar-sin-listar': ['principios', 'variaciones', 'circular', 'combinaciones'],
       'menu-con-postre': ['principios'],
       'casilleros-libres': ['variaciones'],
       'grupos-ordenes': ['combinaciones'],
