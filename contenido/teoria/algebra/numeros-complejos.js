@@ -26,10 +26,11 @@
  * numeros-complejos y ecuaciones-polinomiales van a «Más mesas del tema».
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
+  const nodo = typeof module === 'object' && module.exports;
+  const def = fabrica(nodo ? require('../../../nucleo/kit/kit.js') : root.Kit, () => (nodo ? require('../../../nucleo/complejos3d.js') : root.Complejos3D));
   if (typeof module === 'object' && module.exports) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, complejos3d) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   const NB = ' ', RAD = Math.PI / 180;
@@ -2178,16 +2179,67 @@
       throw new Error(`${idea.id}: sin ejemplo resuelto nuevo`);
     };
   }
+  // ======================= Laboratorio (juego libre, sin preguntas) =======================
+  // Mesa «Cuatro lugares del plano complejo» (Mesa 7, 22 dic 2026; docs/3d.md): todo sale de nucleo/complejos3d.js con el
+  // motor de plantillas/numeros-complejos. b empieza en 1: z nunca es el número 1, para no mostrar el caso de la Predice de
+  // la idea 2; y en el lago no se multiplica z por z̄ (la Predice de la idea 3).
+  const c3 = val => complejos3d().escena(val);
+  const LUGARES = [{ valor: 'escalera', texto: 'Caracol' }, { valor: 'lago', texto: 'Lago' }, { valor: 'patio', texto: 'Patio' }, { valor: 'puente', texto: 'Puente' }];
+  const mesaLugares3d = {
+    id: 'lugares-3d', titulo: 'Cuatro lugares del plano complejo', pieza: 'alg-complejos-3d',
+    consigna: 'Elige un lugar y mueve z = a + bi. Gira la escena para ver su cuenta. En el puente, la altura va a un tercio.',
+    controles: [
+      { id: 'caso', etiqueta: 'Lugar', opciones: LUGARES, inicio: 'escalera' },
+      { id: 'a', etiqueta: 'a', min: -3, max: 3, paso: 1, inicio: 1, decimales: 0 },
+      { id: 'b', etiqueta: 'b', min: 1, max: 3, paso: 1, inicio: 2, decimales: 0 },
+      { id: 't', etiqueta: 'avance', min: 0, max: 8, paso: 0.05, inicio: 0, decimales: 2, auto: { velocidad: 0.8, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: c3(val).datos, estado: {} }),
+    lectura: val => {
+      const r = c3(val), tx = complejos3d().texto, v = s => ({ v: 'c-f', t: s });
+      if (r.caso === 'escalera') return [`Piso ${r.pisos}: z multiplicado ${r.pisos} ${r.pisos === 1 ? 'vez' : 'veces'} por i da `, v(tx(r.res))];
+      if (r.caso === 'lago') return ['Cima ', { v: 'c-o', t: tx(r.z) }, ', reflejo ', v(tx(r.res))];
+      if (r.caso === 'patio') return ['Termina en ', v(tx(r.res)), `, a ${f(r.moduloRes)} de la fuente`];
+      return ['El arco toca el agua en ', { v: 'c-o', t: tx(r.z) }, ' y ', v(tx(r.res))];
+    },
+    invitaciones: [
+      { texto: 'En el caracol, pausa en un piso alto donde la flecha vuelva a ser z.',
+        logrado: val => val.caso === 'escalera' && val.t >= 4 && Math.abs(val.t % 4) < 1e-6,
+        bien: 'Cuatro giros de 90° son una vuelta entera: la flecha se repite cada cuatro pisos.',
+        pista: 'Cuenta cuántos giros de 90° completan una vuelta. El avance es el número de piso.' },
+      { texto: 'En el lago, guarda dos cerros distintos a la misma distancia del origen.',
+        logrado: (val, gs) => val.caso === 'lago' && gs.some(p => p.caso === 'lago' && p.a === val.a && p.b === val.b)
+          && gs.some(p => p.caso === 'lago' && (p.a !== val.a || p.b !== val.b) && p.a * p.a + p.b * p.b === val.a * val.a + val.b * val.b),
+        bien: 'Las dos flechas miden lo mismo, √(a² + b²), aunque apunten a lugares distintos.',
+        pista: 'Guarda un cerro, cambia solo el signo de a y guarda el otro.' },
+      { texto: 'En el patio, haz que la caminata termine otra vez en la fuente.',
+        logrado: val => val.caso === 'patio' && c3(val).moduloRes < 1e-9,
+        bien: 'z es el opuesto de w: la suma es 0 y no queda distancia que medir.',
+        pista: 'El segundo tramo avanza 2 y baja 2. ¿Qué primer tramo lo deshace?' },
+      { texto: 'En el patio, logra que el mástil mida justo 5.',
+        logrado: val => val.caso === 'patio' && Math.abs(c3(val).moduloRes - 5) < 1e-9,
+        bien: 'El mástil mide el módulo de la suma: su distancia a la fuente.',
+        pista: 'Lleva el final sobre el eje real, a 5 de la fuente.' },
+      { texto: 'En el puente, haz que el arco toque el agua en 3i y en −3i.',
+        logrado: val => val.caso === 'puente' && val.a === 0 && val.b === 3,
+        bien: 'El cable no llega al agua: no hay raíces reales. El arco sí, en dos conjugados.',
+        pista: 'El arco está parado sobre x = a, y sus apoyos se separan según b.' },
+    ],
+  };
+  const laboratorio = [mesaLugares3d];
+
   return {
     unidad: 'algebra.numeros-complejos',
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/alg-complejo.js'],
+    requiere: ['/nucleo/kit/piezas/alg-complejo.js', '/plantillas/numeros-complejos/motor.js', '/nucleo/complejos3d.js', '/nucleo/kit/piezas/alg-complejos-3d.js'],
     colores: COLORES,
     letras: LETRAS,
     historia: HISTORIA,
     glosario: GLOSARIO,
     ideas: IDEAS,
+    laboratorio,
+    laboratorioIdeas: { 'lugares-3d': ['forma-binomica', 'por-i-gira', 'conjugado-modulo', 'raices'] },
   };
 });
