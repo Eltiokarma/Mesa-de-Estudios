@@ -920,7 +920,7 @@
   const mismaB = (p, q) => Math.abs(p - q) < 1e-6;
   const mesaPasos3d = {
     id: 'pasos-3d', titulo: '¿Cuántos pasos hicieron falta?', pieza: 'alg-exponencial-3d',
-    consigna: 'Elige un lugar: los pasos avanzan solos, a ritmo parejo y no en tiempo real. Pausa, cambia n y gira. El grosor del papel está ampliado. En la pelota y el café, b dice qué fracción queda en cada paso.',
+    consigna: 'Elige un lugar: los pasos avanzan solos, pero no en tiempo real. Pausa, cambia n y gira. El grosor del papel está ampliado. En la pelota y el café, b es la fracción que queda tras cada paso.',
     controles: [
       { id: 'caso', etiqueta: 'Lugar', opciones: [{ valor: 'papel', texto: 'Papel doblado' }, { valor: 'tablero', texto: 'Tablero con granos' }, { valor: 'pelota', texto: 'Pelota que bota' }, { valor: 'cafe', texto: 'Café que se enfría' }], inicio: 'papel' },
       { id: 'n', etiqueta: 'n, pasos', color: 'c-o', min: 0, max: 7, paso: 1, inicio: 0, decimales: 0, auto: { velocidad: 0.6, modo: 'repite' } },

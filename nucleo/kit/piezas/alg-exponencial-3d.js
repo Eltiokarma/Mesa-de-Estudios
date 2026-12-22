@@ -38,20 +38,27 @@
   }
   const VISTA = { papel: { giro: -32, inclinacion: 24 }, tablero: { giro: -24, inclinacion: 38 }, pelota: { giro: -22, inclinacion: 14 }, cafe: { giro: -22, inclinacion: 18 } };
   const forma = d => `${d.caso}|${d.b}`;
-  const SUELO = -1.2;
+  // Dónde queda el piso de cada lugar, para que lo importante caiga al medio del cuadro.
+  const SUELO = { papel: -0.8, tablero: 0.1, pelota: -1.3, cafe: -1.3 }, FONDO = { papel: 0, tablero: -0.7, pelota: 0, cafe: 0 };
+  // Lo escondido pasa a otra capa: el marco de vivo3d atenúa un rótulo si algo lo tapa, y miraría también lo invisible.
+  const ver = (o, si) => { if (o.visible === si && o.userData.visto) return; o.visible = si; o.userData.visto = true; o.traverse(x => x.layers.set(si ? 0 : 1)); };
 
   const SPEC = {
-    ambiente: 'mesa', plano: dibujar, vista: d => VISTA[d.caso], clave: d => d.caso, distancia: d => (d.caso === 'papel' ? 8.2 : d.caso === 'tablero' ? 8.6 : 9.2),
+    ambiente: 'mesa', plano: dibujar, vista: d => VISTA[d.caso], clave: d => d.caso, distancia: d => (d.caso === 'papel' ? 9.4 : 11),
     forma,
     construir(T, grupo, d, e, h) {
-      const mat = (c, o) => h.material(c, o), cy = h.varCss('--c-i', VAR['c-i']), g = new T.Group(); g.position.y = SUELO; grupo.add(g);
+      const mat = (c, o) => h.material(c, o), cy = h.varCss('--c-i', VAR['c-i']), g = new T.Group(); g.position.set(0, SUELO[d.caso], FONDO[d.caso]); grupo.add(g);
       const pon = (geo, c, p, o, en) => { const m = new T.Mesh(geo, mat(c, o)); m.position.set(...p); (en || g).add(m); return m; };
       const lineas = (pts, c, en) => { const l = new T.LineSegments(new T.BufferGeometry().setFromPoints(pts.map(p => new T.Vector3(...p))), new T.LineBasicMaterial({ color: new T.Color(c) })); (en || g).add(l); return l; };
       const q = { g };
       // Una pared de una sola cara: vista desde atrás desaparece y no tapa la figura.
       const pared = (c, alto, juntas) => {
         pon(new T.PlaneGeometry(6, alto), c, [0, alto / 2, -1.3]);
-        if (juntas) { const p = []; for (let j = 1; j * 0.3 < alto; j++) { p.push([-3, j * 0.3, -1.29], [3, j * 0.3, -1.29]); for (let i = 0; i < 10; i++) { const x = -3 + i * 0.6 + (j % 2) * 0.3; if (x > -3) p.push([x, (j - 1) * 0.3, -1.29], [x, j * 0.3, -1.29]); } } lineas(p, OBJ.junta).visible = true; }
+        if (!juntas) return;
+        const js = [], N = Math.round(alto / 0.3);      // [x, y, ancho, alto]: también de una sola cara
+        for (let j = 1; j <= N; j++) { if (j < N) js.push([0, j * 0.3, 6, 0.016]); for (let i = 0; i < 10; i++) { const x = -3 + i * 0.6 + (j % 2) * 0.3; if (x > -3) js.push([x, (j - 0.5) * 0.3, 0.016, 0.3]); } }
+        const m = new T.InstancedMesh(new T.PlaneGeometry(1, 1), mat(OBJ.junta), js.length), M = new T.Matrix4();
+        js.forEach(([x, y, w, l], i) => m.setMatrixAt(i, M.makeScale(w, l, 1).setPosition(x, y, -1.29))); g.add(m);
       };
       if (d.caso === 'papel') {
         pon(new T.BoxGeometry(5, 0.14, 3.9), OBJ.mesa, [0, -0.07, 0]);
@@ -95,7 +102,7 @@
         pon(new T.BoxGeometry(6, 0.12, 2.7), OBJ.patio, [0, -0.06, 0.05]); pared(OBJ.pared, 3, true);
         const p = []; for (let x = -2; x <= 2; x++) p.push([x, 0.004, -1.3], [x, 0.004, 1.4]); lineas(p, OBJ.junta);
         q.postes = d.serie.map((y, k) => { const H = y * ALTO.pelota; return pon(new T.BoxGeometry(0.16, H, 0.08), cy, [X(k), H / 2, -0.45]); });
-        q.arcos = d.serie.slice(1).map((_, k) => { const pts = []; for (let i = 0; i < 24; i++) { const a = k + i / 24, b = a + 0.6 / 24; pts.push([X(a), 0.17 + E.pelota(d.b, a) * ALTO.pelota, 0.35], [X(b), 0.17 + E.pelota(d.b, b) * ALTO.pelota, 0.35]); } return lineas(pts, OBJ.ficha); });
+        q.arcos = d.serie.slice(1).map((_, k) => { const pts = []; for (let i = 0; i < 24; i++) { const a = k + i / 24, b = a + 0.6 / 24; pts.push([X(a), 0.17 + E.pelota(d.b, a) * ALTO.pelota, 0.35], [X(b), 0.17 + E.pelota(d.b, b) * ALTO.pelota, 0.35]); } return lineas(pts, h.oscuro() ? OBJ.costura : OBJ.ficha); });
         q.pelota = new T.Group(); pon(new T.SphereGeometry(0.17, h.SEG, 16), OBJ.pelota, [0, 0, 0], {}, q.pelota);
         const c = pon(new T.TorusGeometry(0.168, 0.012, 6, 28), OBJ.costura, [0, 0, 0], {}, q.pelota); c.rotation.y = 0.7; g.add(q.pelota);
       }
@@ -110,6 +117,12 @@
       }
       q.elY = h.etiqueta(new T.Vector3(), rotY(d), { color: 'c-i' }); q.elN = h.etiqueta(new T.Vector3(), rotN(d), { color: 'c-o' });
       grupo.userData.vivos = q;
+      // Al pasar por detrás, el rótulo de los pasos salta al lado de la cámara: así nunca queda encima del otro.
+      const vigia = g.children.find(o => o.isMesh);
+      vigia.onBeforeRender = (r, esc, cam) => {
+        const atras = grupo.worldToLocal(cam.position.clone()).z < 0;
+        if (atras !== !!q.atras) { q.atras = atras; if (q.ponN) q.ponN(); }
+      };
       SPEC.mover(T, grupo, d, e, h);
       return { tocables: [], aria: alt(d) };
     },
@@ -118,20 +131,23 @@
       const n = d.n, s = d.u - n; let pY = [0, 0.5, 0], pN = [0, 0.1, 1.9];
       if (q.etapas) {
         const a = Math.max(0, (s - 0.35) / 0.65), sua = a * a * (3 - 2 * a);           // descansa plana y después se dobla
-        q.etapas.forEach((x, k) => { x.et.visible = k === n; });
+        q.etapas.forEach((x, k) => { ver(x.et, k === n); });
         const x = q.etapas[n], ang = sua * Math.PI;
         x.bisagra.rotation.set(x.ejeX ? 0 : -ang, 0, x.ejeX ? ang : 0); x.et.position.set(x.ejeX ? sua * x.corre : 0, 0, x.ejeX ? 0 : sua * x.corre);
         pY = [0, x.alto + 0.45 + 0.3 * Math.sin(ang) , 0]; pN = [-1.2, 0.05, 2.05];
       }
-      if (q.montones) { q.montones.forEach((m, k) => { m.visible = k <= n; }); q.marco.position.set(celdaX(n), 0, celdaX(7)); const x = Math.max(-1.7, Math.min(1.7, celdaX(n))); pY = [x, 0.75, celdaX(7)]; pN = [x, -0.1, celdaX(7) + 0.75]; }
+      if (q.montones) { q.montones.forEach((m, k) => { ver(m, k <= n); }); q.marco.position.set(celdaX(n), 0, celdaX(7)); const x = Math.max(-1.7, Math.min(1.7, celdaX(n))); pY = [x, 0.85, celdaX(7)]; pN = [x, -0.1, celdaX(7) + 0.95]; }
       if (q.postes) {
-        q.postes.forEach((m, k) => { m.visible = k <= n; });
+        q.postes.forEach((m, k) => { ver(m, k <= n); });
         const x = Math.max(-2, Math.min(2, X(n))), H = d.y * ALTO[d.caso]; pY = [x, H + (d.caso === 'cafe' ? 0.4 : 0.7), d.caso === 'cafe' ? -0.55 : -0.45]; pN = [x, 0, 1.75];
       }
-      if (q.pelota) { q.arcos.forEach((m, k) => { m.visible = k < n; }); q.pelota.position.set(X(d.u), 0.17 + d.altura * ALTO.pelota, 0.35); q.pelota.rotation.z = -d.u * 2; }
+      if (q.pelota) { q.arcos.forEach((m, k) => { ver(m, k < n); }); q.pelota.position.set(X(d.u), 0.17 + d.altura * ALTO.pelota, 0.35); q.pelota.rotation.z = -d.u * 2; }
       // El vapor sube y se deshace; hay menos mientras menos caliente está respecto del ambiente.
       if (q.vapor) q.vapor.forEach((m, i) => { const fase = (d.u * 1.5 + i / 6) % 1, fza = d.y / 60; m.position.set(Math.sin(fase * 5 + i) * 0.13, 0.7 + fase * 1.1, 0.75); m.scale.setScalar(0.5 + fase); m.material.opacity = 0.55 * (1 - fase) * fza; });
-      h.moverEtiqueta(q.elY, new T.Vector3(pY[0], pY[1] + SUELO, pY[2]), rotY(d)); h.moverEtiqueta(q.elN, new T.Vector3(pN[0], pN[1] + SUELO, pN[2]), rotN(d));
+      const donde = p => new T.Vector3(p[0], p[1] + SUELO[d.caso], p[2] + FONDO[d.caso]);
+      h.moverEtiqueta(q.elY, donde(pY), rotY(d)); 
+      q.ponN = () => h.moverEtiqueta(q.elN, donde(q.atras ? [pN[0], Math.max(0.15, pN[1]), 2 * pY[2] - pN[2]] : pN), rotN(d));
+      q.ponN();
       return true;
     },
   };
