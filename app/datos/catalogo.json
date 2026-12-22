@@ -6886,7 +6886,9 @@
       "archivo": "/contenido/teoria/razonamiento-matematico/ordenamiento-de-informacion.js",
       "requiere": [
        "/nucleo/kit/piezas/rm-orden.js",
-       "/nucleo/kit/piezas/rm-tablero.js"
+       "/nucleo/kit/piezas/rm-tablero.js",
+       "/nucleo/orden3d.js",
+       "/nucleo/kit/piezas/rm-orden-3d.js"
       ],
       "ideas": 6,
       "titulos": {
