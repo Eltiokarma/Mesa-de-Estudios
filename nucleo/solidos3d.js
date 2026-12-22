@@ -30,6 +30,12 @@
  *                  fracción q (0 < q ≤ 1/2) de su largo, medida desde el vértice; con q = 1/2 los cortes vecinos se tocan
  *   ordenEsquinas(poli) → [vértices]          en qué orden se cortan (los de adelante y arriba primero, en la vista 3D)
  *   recortar(id, k, q) → el poliedro id con sus k primeras esquinas cortadas a la fracción q, con su conteo
+ *   posicionRectas(P, u, Q, v) → { tipo: 'secantes' | 'paralelas' | 'cruzadas' | 'coinciden', angulo, distancia, enR, enS }
+ *                                dos rectas (punto y dirección): su posición, el ángulo que forman (0° a 90°; el de las
+ *                                cruzadas, trasladando una), la distancia y los extremos del segmento más corto
+ *   aula(sit, a, b, c) → una situación de rectas y planos en un aula ABCD-EFGH (piso ABCD, E encima de A) de largo
+ *                        AB = a, ancho AD = b y alto AE = c; sit en AULA: secantes, paralelas, cruzadas, perpendicular,
+ *                        proyeccion, tres, diedro (mesa «Rectas y planos en el aula» de geometria-del-espacio)
  */
 (function (root, fabrica) {
   const api = fabrica();
@@ -414,6 +420,68 @@
     return Object.assign({ id, nombre: P.nombre, original: P, cortadas: Object.keys(cortes).length, q }, R, { conteo: conteo(R) });
   }
 
+  // ---------- Posición de dos rectas y situaciones en un aula ----------
+  const grados = x => x * 180 / Math.PI;
+  const angRectas = (u, v) => limpio(grados(Math.acos(Math.min(1, Math.abs(punto(u, v)) / (largo(u) * largo(v))))));
+  function posicionRectas(P, u, Q, v) {
+    const n = cruz(u, v), w = resta(Q, P);
+    if (largo(n) < 1e-9 * largo(u) * largo(v)) {
+      // Paralelas (o la misma): el pie de P en la otra recta da la distancia.
+      const t = punto(resta(P, Q), v) / punto(v, v), pie = suma(Q, por(v, t)), d = largo(resta(pie, P));
+      return { tipo: d < 1e-9 ? 'coinciden' : 'paralelas', angulo: 0, distancia: d, enR: P, enS: pie };
+    }
+    // Puntos más cercanos: P + s·u y Q + t·v con el segmento que los une perpendicular a u y a v.
+    const uu = punto(u, u), vv = punto(v, v), uv = punto(u, v), wu = punto(w, u), wv = punto(w, v), den = uu * vv - uv * uv;
+    const s = (wu * vv - wv * uv) / den, t = (wu * uv - wv * uu) / den;
+    const enR = suma(P, por(u, s)).map(limpio), enS = suma(Q, por(v, t)).map(limpio), d = Math.abs(punto(w, n)) / largo(n);
+    return { tipo: d < 1e-9 ? 'secantes' : 'cruzadas', angulo: angRectas(u, v), distancia: d < 1e-9 ? 0 : d, enR, enS };
+  }
+  // El aula: piso ABCD (y = 0), A adelante a la izquierda, B a la derecha (x), D al fondo (z negativo); techo EFGH.
+  const AULA = ['secantes', 'paralelas', 'cruzadas', 'perpendicular', 'proyeccion', 'tres', 'diedro'];
+  function vertices(a, b, c) {
+    return { A: [0, 0, 0], B: [a, 0, 0], C: [a, 0, -b], D: [0, 0, -b], E: [0, c, 0], F: [a, c, 0], G: [a, c, -b], H: [0, c, -b] };
+  }
+  function aula(sit, a, b, c) {
+    const V = vertices(a, b, c), dir = (p, q) => resta(V[q], V[p]), lar = (p, q) => largo(dir(p, q));
+    const out = { sit, a, b, c, V };
+    const dos = (r, s) => Object.assign(out, { r, s }, posicionRectas(V[r[0]], dir(...r), V[s[0]], dir(...s)));
+    if (sit === 'secantes') return dos(['A', 'G'], ['C', 'E']);            // las diagonales del aula se cortan en el centro
+    if (sit === 'paralelas') return dos(['A', 'B'], ['H', 'G']);           // caben en el plano ABGH; AH las une a 90°
+    if (sit === 'cruzadas') {                                              // AC (diagonal del piso) y EF (borde del techo)
+      dos(['A', 'C'], ['E', 'F']);
+      out.traslado = [out.enR, suma(out.enR, dir('E', 'F'))];             // EF llevada hasta cortar a AC
+      return out;
+    }
+    if (sit === 'perpendicular') {                                         // la esquina AE contra tres rectas del piso por A
+      out.r = ['A', 'E']; out.enPiso = ['B', 'C', 'D'];
+      out.angulos = out.enPiso.map(q => angRectas(dir('A', 'E'), dir('A', q)));
+      out.anguloPlano = limpio(grados(Math.asin(Math.abs(punto(unit(dir('A', 'E')), [0, 1, 0])))));
+      out.distancia = lar('A', 'E');
+      return out;
+    }
+    if (sit === 'proyeccion') {                                            // la diagonal AG y su sombra AC en el piso
+      const G = V.G, pie = [G[0], 0, G[2]];
+      out.r = ['A', 'G']; out.pie = pie; out.largo = lar('A', 'G');
+      out.sombra = largo(resta(pie, V.A)); out.altura = G[1];
+      out.angulo = limpio(grados(Math.asin(G[1] / out.largo)));
+      return out;
+    }
+    if (sit === 'tres') {                                                  // E, su pie A y la recta BC del piso
+      const u = dir('B', 'C'), t = punto(resta(V.A, V.B), u) / punto(u, u), pie = suma(V.B, por(u, t)).map(limpio);
+      out.P = 'E'; out.ell = ['B', 'C']; out.pieRecta = pie;               // pie de A en BC: B
+      out.rectos = [angRectas(dir('E', 'A'), dir('A', 'B')), angRectas(resta(pie, V.A), u), angRectas(resta(pie, V.E), u)];
+      out.distancia = largo(resta(pie, V.E));
+      return out;
+    }
+    if (sit === 'diedro') {                                                // piso ABCD y el plano ABGH, con arista AB
+      const e = unit(dir('A', 'B')), perp = p => { const w = resta(V[p], V.A); return resta(w, por(e, punto(w, e))); };
+      out.arista = ['A', 'B']; out.caras = [['A', 'B', 'C', 'D'], ['A', 'B', 'G', 'H']];
+      out.angulo = limpio(grados(Math.acos(punto(unit(perp('D')), unit(perp('H'))))));
+      return out;
+    }
+    throw new Error(`aula: situación desconocida «${sit}»`);
+  }
+
   // ---------- Proyección para los respaldos planos ----------
   // Gira y inclina como la base 3D (nucleo/kit/vivo3d.js): giro alrededor del eje y, después inclinación en x.
   function proyectar(p, vista) {
@@ -428,7 +496,7 @@
     normalDe, reflejar, esPlanoSimetria, planosSimetria,
     desarrollo, apoyar, rotar,
     region, revolucion, REGIONES: Object.keys(REGIONES),
-    cubitos, porClase, varilla, diedro, proyectar, volumen, tresPiramides,
+    cubitos, porClase, varilla, diedro, proyectar, posicionRectas, aula, AULA, volumen, tresPiramides,
     cortar, ordenEsquinas, recortar,
     util: { resta, suma, por, punto, cruz, largo, unit, centro },
   };
