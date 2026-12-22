@@ -920,11 +920,11 @@
   const mismaB = (p, q) => Math.abs(p - q) < 1e-6;
   const mesaPasos3d = {
     id: 'pasos-3d', titulo: '¿Cuántos pasos hicieron falta?', pieza: 'alg-exponencial-3d',
-    consigna: 'Elige un lugar: los pasos avanzan solos, pero no en tiempo real. Pausa, cambia n y gira. El grosor del papel está ampliado. En la pelota y el café, b es la fracción que queda tras cada paso.',
+    consigna: 'Elige un lugar: los pasos avanzan solos, no en tiempo real. Pausa, cambia n y gira. El grosor del papel está ampliado.',
     controles: [
       { id: 'caso', etiqueta: 'Lugar', opciones: [{ valor: 'papel', texto: 'Papel doblado' }, { valor: 'tablero', texto: 'Tablero con granos' }, { valor: 'pelota', texto: 'Pelota que bota' }, { valor: 'cafe', texto: 'Café que se enfría' }], inicio: 'papel' },
       { id: 'n', etiqueta: 'n, pasos', color: 'c-o', min: 0, max: 7, paso: 1, inicio: 0, decimales: 0, auto: { velocidad: 0.6, modo: 'repite' } },
-      { id: 'b', etiqueta: 'b, en pelota y café', color: 'c-d', min: 0.5, max: 0.8, paso: 0.1, inicio: 0.5, decimales: 1 },
+      { id: 'b', etiqueta: 'b, fracción que queda (pelota y café)', color: 'c-d', min: 0.5, max: 0.8, paso: 0.1, inicio: 0.5, decimales: 1 },
     ],
     dibujo: v => ({ datos: e3(v), estado: {} }),
     lectura: v => {
@@ -939,7 +939,7 @@
         pista: 'Cada doblez duplica las capas: 1, 2, 4, 8…' },
       { texto: 'Encuentra la primera casilla con 100 granos o más.',
         logrado: v => v.caso === 'tablero' && enPaso(v, 7),
-        bien: 'Con 6 pasos hay 64 granos y con 7 hay 128. Por eso log₂ 100 está entre 6 y 7.',
+        bien: 'Hay 64 tras 6 pasos y 128 tras 7: log₂ 100 queda en medio.',
         pista: 'Avanza una casilla a la vez y mira cuándo pasas de 100.' },
       { texto: 'Con b = 0,7, detén la pelota en el primer bote que no llega a 0,5 m.',
         logrado: v => v.caso === 'pelota' && mismaB(v.b, 0.7) && enPaso(v, 4),
