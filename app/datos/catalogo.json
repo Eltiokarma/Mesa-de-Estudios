@@ -3356,7 +3356,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/algebra/tipos-de-funciones-e-inversa.js",
       "requiere": [
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/ejes.js",
+       "/nucleo/laminas3d.js",
+       "/nucleo/kit/piezas/alg-lamina-3d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -3366,7 +3368,7 @@
        "inversa": "La inversa deshace",
        "modelacion": "Un modelo tiene su dominio"
       },
-      "terminos": 36
+      "terminos": 37
      }
     },
     {
@@ -7687,7 +7689,7 @@
        "tabla-de-goles": "Cada gol se anota dos veces",
        "suficiencia": "Alcanza si la respuesta es única"
       },
-      "terminos": 53
+      "terminos": 54
      }
     },
     {

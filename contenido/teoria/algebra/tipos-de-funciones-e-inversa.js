@@ -717,13 +717,69 @@
     ],
   };
 
+  // Mesa 3D (Mesa 8, 22 dic 2026): la lámina transparente que se voltea delante de una maqueta. El cálculo está en
+  // nucleo/laminas3d.js. No usa x² ni el dominio recortado, que son de las Predice; el dominio es [−4; 4] en las cinco curvas.
+  const L3 = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/laminas3d.js') : self.Laminas3D);
+  const vuelta = (v, caso, mov) => v.g === 180 && v.caso === caso && v.mov === mov;
+  const mesaLamina = {
+    id: 'lamina-3d', titulo: 'La lámina que se voltea', pieza: 'alg-lamina-3d',
+    consigna: 'Lleva la lámina a 180°. ¿Su curva roja calza con la turquesa? Gira la vista y mírala por detrás.',
+    controles: [
+      { id: 'g', etiqueta: 'Giro de la lámina', color: 'c-h', min: 0, max: 180, paso: 15, inicio: 60, unidad: '°', decimales: 0 },
+      { id: 'caso', etiqueta: 'Curva', opciones: [{ valor: 'rieles', texto: 'Montaña rusa' }, { valor: 'puente', texto: 'Puente' }, { valor: 'tobogan', texto: 'Tobogán' },
+        { valor: 'termo', texto: 'Termómetros' }, { valor: 'escalera', texto: 'Escalera' }], inicio: 'rieles' },
+      { id: 'mov', etiqueta: 'Movimiento', opciones: [{ valor: 'eje-y', texto: 'Sobre el eje y' }, { valor: 'media', texto: 'Media vuelta' }, { valor: 'recta', texto: 'Sobre y = x' }], inicio: 'eje-y' },
+      { id: 'a', etiqueta: 'x del punto', color: 'c-o', min: -4, max: 4, paso: 2, inicio: 2, decimales: 0 },
+    ],
+    dibujo: v => ({ datos: L3().escena(v).datos, estado: {} }),
+    lectura: v => {
+      const e = L3().escena(v);
+      if (v.g === 0) return ['La lámina está en su sitio: las dos curvas coinciden'];
+      if (v.g < 180) return [`Giro de ${v.g}°: la lámina ${v.mov === 'media' ? 'gira en su plano' : 'sale del plano'}. Llévala a 180°.`];
+      // Sobre y = x dice siempre las dos cosas: si calza y si la volteada es función (solo entonces es la inversa).
+      // El tope de 12 palabras no deja «no es función: f no tiene inversa»: eso lo cierra el «bien» del reto 5.
+      const dice = v.mov !== 'recta' ? (e.calza ? 'las curvas calzan' : 'las curvas no calzan')
+        : e.calza ? 'calzan: f es su propia inversa' : e.esFuncion ? 'no calzan; la roja es la inversa' : 'no calzan; la roja no es función';
+      return [{ v: 'c-i', t: L3().par(e.P) }, ' → ', { v: 'c-h', t: L3().par(e.Q) }, ` · ${dice}`];
+    },
+    invitaciones: [
+      { texto: 'Encuentra la curva que calza al voltear la lámina sobre el eje y.',
+        logrado: v => v.g === 180 && v.mov === 'eje-y' && L3().calza(v.caso, v.mov),
+        bien: 'En x y en −x, el cable del puente tiene la misma altura: es par.',
+        pista: 'Busca una maqueta con el lado izquierdo igual al derecho.' },
+      { texto: 'Encuentra una curva que calce con media vuelta, pero no sobre el eje y.',
+        logrado: v => v.g === 180 && v.mov === 'media' && L3().calza(v.caso, 'media') && !L3().calza(v.caso, 'eje-y'),
+        bien: 'En x y en −x, las alturas son opuestas: es impar. La lámina sigue de frente.',
+        pista: 'La curva tiene que pasar por el origen.' },
+      { texto: 'Guarda el tobogán volteado sobre el eje y, y también con media vuelta.',
+        logrado: (v, gs) => gs.some(a => vuelta(a, 'tobogan', 'eje-y')) && gs.some(a => vuelta(a, 'tobogan', 'media')),
+        testigo: [{ caso: 'tobogan', mov: 'eje-y', g: 180, a: 2 }, { caso: 'tobogan', mov: 'media', g: 180, a: 2 }],
+        bien: 'No calza en ninguno de los dos casos: no es par ni impar.',
+        pista: 'Lleva el giro a 180°, guarda el caso y cambia solo el movimiento.' },
+      { texto: 'Con los termómetros, voltea sobre y = x y lleva el punto rojo a (3; −4).',
+        logrado: v => vuelta(v, 'termo', 'recta') && v.a === -4,
+        bien: 'Los ejes se intercambiaron: la temperatura quedó en horizontal y la hora, en vertical.',
+        pista: 'Busca la hora en que el termómetro marca 3 °C.' },
+      { texto: 'Voltea dos curvas sobre y = x: guarda una que siga siendo función y otra que no.',
+        logrado: (v, gs) => { const xs = gs.filter(a => a.g === 180 && a.mov === 'recta'); return xs.some(a => L3().esFuncion(a.caso, 'recta')) && xs.some(a => !L3().esFuncion(a.caso, 'recta')); },
+        testigo: [{ caso: 'termo', mov: 'recta', g: 180, a: 2 }, { caso: 'puente', mov: 'recta', g: 180, a: 2 }],
+        bien: 'La que no es función da varias alturas a una x: esa f no tiene inversa.',
+        pista: 'Compara una curva que siempre baja con una que baja y sube.' },
+      { texto: 'Una curva calza con dos movimientos distintos. Encuéntrala y guarda los dos casos.',
+        logrado: (v, gs) => gs.some(a => a.g === 180 && L3().calza(a.caso, a.mov) && gs.some(b => b.g === 180 && b.caso === a.caso && b.mov !== a.mov && L3().calza(b.caso, b.mov))),
+        testigo: [{ caso: 'escalera', mov: 'media', g: 180, a: 2 }, { caso: 'escalera', mov: 'recta', g: 180, a: 2 }],
+        bien: 'La escalera calza de frente y de reverso: es impar y también es su propia inversa.',
+        pista: 'Prueba con la única curva que es una recta y pasa por el origen.' },
+    ],
+  };
+
   return {
     unidad: 'algebra.tipos-de-funciones-e-inversa',
-    version: '0.2.0',
+    version: '0.3.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/ejes.js'],
-    // Laboratorio: tres mesas propias con gesto directo; todas suman el dominio como control (o un segundo modelo).
-    laboratorio: [mesaEspejo, mesaRecta, mesaTanques],
+    requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/laminas3d.js', '/nucleo/kit/piezas/alg-lamina-3d.js'],
+    // Laboratorio: la mesa 3D y tres mesas propias con gesto directo; estas suman el dominio como control (o un segundo modelo).
+    laboratorio: [mesaLamina, mesaEspejo, mesaRecta, mesaTanques],
     // Glosario por tema (docs/teoria.md §4d): las palabras que esta unidad estrena en álgebra.
     glosario: [
       { termino: 'función par', formas: ['función par', 'funciones pares'], def: 'La que da lo mismo en x y en −x: su gráfica se refleja igual en el eje y.',
@@ -751,6 +807,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'lamina-3d': ['paridad', 'inversa'],
       'espejo': ['inversa', 'inyectiva'],
       'recta-horizontal': ['inyectiva'],
       'dos-tanques': ['modelacion'],
