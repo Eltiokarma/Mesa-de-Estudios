@@ -869,7 +869,53 @@
   const barrasLab = v => barras([0, 1, 2, 3].map(k => v[`f${k}`]), NOMBRES, { conF: true, ymax: 14 });
   const CUATRO = [1, 2, 3, 4];
   const rectaCuatro = v => Object.assign(rectaDispersion(CUATRO.map(k => v[`x${k}`]), { distancias: true }), { min: 0, max: 20, filas: 5 });
+  // Mesa «Cinco datos, cinco lugares» (Mesa 7, 22 dic 2026; docs/3d.md). Los datos 4, 9, 2 y 4 y uno que elige el alumno se
+  // ven como agua que se empareja (media), costales en un balancín (media), plantas en orden (mediana) y cajas de zapatos en
+  // filas por talla (moda); los dos salones comparan σ con la misma media. Todo sale de nucleo/estadistica3d.js.
+  const est3 = v => (typeof module === 'object' && module.exports ? require('../../../nucleo/estadistica3d.js') : self.Estadistica3D).escena(v);
+  const talla = v => 30 + v;
+  const mesaLugares3d = {
+    id: 'lugares-3d', titulo: 'Cinco datos, cinco lugares', pieza: 'arit-estadistica-3d',
+    consigna: 'Elige un lugar: la escena avanza sola. Cambia el dato, pausa cuando quieras y gira para mirar por detrás y desde arriba.',
+    controles: [
+      { id: 'caso', etiqueta: 'Lugar', opciones: [{ valor: 'agua', texto: 'Vasos unidos' }, { valor: 'balancin', texto: 'Balancín' }, { valor: 'plantas', texto: 'Plantas' }, { valor: 'zapatos', texto: 'Zapatos' }, { valor: 'salones', texto: 'Dos salones' }], inicio: 'agua' },
+      { id: 'u', etiqueta: 'Tu dato', color: 'c-o', min: 1, max: 10, paso: 1, inicio: 6, decimales: 0 },
+      { id: 't', etiqueta: 'Avance', min: 0, max: 1, paso: 0.02, inicio: 0, decimales: 2, auto: { velocidad: 0.12, modo: 'repite' } },
+    ],
+    dibujo: v => ({ datos: est3(v).datos, estado: {} }),
+    lectura: v => {
+      const e = est3(v), total = suma(e.xs);
+      if (e.caso === 'agua') return e.listo ? ['Nivel parejo: ', xb, ` = ${total} ÷ 5 = ${fm(e.media)} cm`] : [`Hay ${total} cm de agua entre los 5 vasos`];
+      if (e.caso === 'balancin') return e.listo ? ['Horizontal: el apoyo está en ', xb, ` = ${fm(e.media)}`] : [`Apoyo en ${fm(e.p, 1)}: baja el lado ${e.p < e.media ? 'derecho' : 'izquierdo'}`];
+      if (e.caso === 'plantas') return e.listo ? ['La tercera de las cinco: ', Me, ` = ${fm(e.mediana)} cm; `, xb, ` = ${fm(e.media)} cm`] : ['Se ordenan de la más baja a la más alta'];
+      if (e.caso === 'zapatos') return e.listo ? [`Moda: talla ${e.modas.map(talla).join(' y ')}`] : [`Tu dato ${v.u} es la talla 30 + ${v.u} = ${talla(v.u)}`];
+      return e.listo ? ['En los dos ', xb, ` = 10; en B, σ = ${fm(e.sigma)}`] : [`En B, las notas extremas son ${10 - v.u} y ${10 + v.u}`];
+    },
+    invitaciones: [
+      { texto: 'En los vasos, elige tu dato para que el agua se empareje justo en 5 cm.',
+        logrado: v => v.caso === 'agua' && est3(v).listo && Math.abs(est3(v).media - 5) < 1e-9,
+        bien: 'Son 25 cm entre 5 vasos: a cada uno le tocan 5 cm, la media.',
+        pista: 'Entre los cinco vasos tiene que haber 5 · 5 = 25 cm de agua.' },
+      { texto: 'En el balancín, pausa cuando la tabla quede horizontal.',
+        logrado: v => v.caso === 'balancin' && est3(v).listo,
+        bien: 'Está en la media: las distancias de un lado compensan las del otro.',
+        pista: 'Suma los cinco datos, divide entre 5 y lleva el apoyo a ese número.' },
+      { texto: 'Guarda dos filas de plantas, ya ordenadas, con la misma mediana y distinta media.',
+        logrado: (v, gs) => v.caso === 'plantas' && est3(v).listo && gs.some(g => g.caso === 'plantas' && est3(g).listo && est3(g).mediana === est3(v).mediana && Math.abs(est3(g).media - est3(v).media) > 1e-9),
+        bien: 'La media cambia con tu planta; la del centro sigue midiendo 4 cm.',
+        pista: 'Guarda una fila ordenada, cambia tu dato, espera a que se ordene y guarda la otra.' },
+      { texto: 'En la zapatería, consigue que haya dos modas.',
+        logrado: v => v.caso === 'zapatos' && est3(v).listo && est3(v).modas.length === 2,
+        bien: 'Dos tallas empatan con dos pares cada una: los datos tienen dos modas.',
+        pista: 'Vende un segundo par de una talla que tenga uno solo.' },
+      { texto: 'Haz que los dos salones tengan la misma desviación estándar.',
+        logrado: v => v.caso === 'salones' && est3(v).listo && Math.abs(est3(v).sigma - est3(v).sigmaA) < 1e-9,
+        bien: 'Las distancias a la media son iguales en los dos salones: σ también.',
+        pista: 'En el salón A, las notas más alejadas están a 1 punto de la media.' },
+    ],
+  };
   const laboratorio = [
+    mesaLugares3d,
     {
       id: 'cinco-datos', titulo: 'Cinco datos que se mueven', pieza: 'recta',
       consigna: 'Arrastra los cinco datos por la recta. Junta dos para que aparezca una moda y aleja uno para ver la media.',
@@ -954,9 +1000,9 @@
 
   return {
     unidad: 'aritmetica.estadistica',
-    version: '0.2.0',
+    version: '0.3.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/recta.js'],
+    requiere: ['/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/recta.js', '/nucleo/estadistica3d.js', '/nucleo/kit/piezas/arit-estadistica-3d.js'],
     // Glosario por tema (docs/teoria.md, 4d). «Media» (y la geométrica y la armónica) se estrenan en razones y proporciones.
     // «Muestra» va con su artículo: el verbo «muestra» sale en muchas unidades. «Continua» y «dato» no van solos:
     // en otras unidades significan otra cosa (proporción continua, el dato de un problema).
@@ -1012,6 +1058,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'lugares-3d': ['centrales', 'dispersion'],
       'cinco-datos': ['centrales'],
       'cuatro-barras': ['graficos'],
       'poblacion-muestra': ['dispersion'],
