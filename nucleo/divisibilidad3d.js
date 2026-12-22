@@ -172,9 +172,9 @@
     } else {
       const B = bloque([a, b, c], d); prismas = B.prismas; partes = B.cortes; sueltos = [r];
       const m = partes || [1, 1, 1], x = a / 2 + (m[0] - 1) * 0.35, z = c / 2 + (m[2] - 1) * 0.35, y = b + (m[1] - 1) * 0.7;
-      rotulos = [{ en: [0, 0, z + 1.2], texto: `a = ${a}` }, { en: [-x - 0.9, y / 2, z], texto: `b = ${b}` }, { en: [x + 1.2, 0, 0], texto: `c = ${c}` },
+      rotulos = [{ en: [0, 0, z + 1.2], texto: `ancho a = ${a}` }, { en: [-x - 0.9, y / 2, z], texto: `alto b = ${b}` }, { en: [x + 1.2, 0, 0], texto: `fondo c = ${c}` },
         { en: [0, y + (r ? 3 : 1.1), 0], texto: r ? resto(r) : `${d} partes de ${q}`, color: tinte(r) }];
-      alt = `Un bloque de ${a} × ${b} × ${c} = ${N} cubitos. ` + (r ? `En grupos de ${d} se forman ${q} y sobra${r === 1 ? '' : 'n'} ${r}.` : `Se corta en ${d} partes iguales de ${q}: ${partes.map((k, i) => `${k} a lo ${['ancho', 'alto', 'hondo'][i]}`).join(', ')}.`);
+      alt = `Un bloque de ${a} × ${b} × ${c} = ${N} cubitos. ` + (r ? `En grupos de ${d} se forman ${q} y sobra${r === 1 ? '' : 'n'} ${r}.` : `Se corta en ${d} partes iguales de ${q}: ${partes.map((k, i) => `${k} a lo ${['ancho', 'alto', 'fondo'][i]}`).join(', ')}.`);
     }
     // Lo que se dibuja ahora: cada prisma apartado según s, y su color, que aparece al separarse.
     prismas = prismas.map(p => ({ en: p.en.map((x, i) => x + p.ab[i] * u), tam: p.tam, tipo: p.tipo, g: p.g }));

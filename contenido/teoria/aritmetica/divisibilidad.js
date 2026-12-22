@@ -44,10 +44,12 @@
  *   Duda que resuelve: «¿cuándo no sobra nada, y cómo se sabe sin hacer toda la división?».
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
-  if (typeof module === 'object' && module.exports) module.exports = def;
+  // El motor de la mesa 3D (nucleo/divisibilidad3d.js) se pide recién al dibujarla: el lector lo carga con la unidad.
+  const nodo = typeof module === 'object' && module.exports;
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), () => require('../../../nucleo/divisibilidad3d.js')) : fabrica(root.Kit, () => root.Divisibilidad3D);
+  if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, motor3) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   const mod = (x, k) => ((x % k) + k) % k;
@@ -2503,6 +2505,16 @@
   const largo = v => { const c = ciclo(v.b, v.k); return c.xs.length - c.ini; };
   let MAX_L = 0; for (let b0 = 2; b0 <= 12; b0++) for (let k0 = 2; k0 <= 10; k0++) MAX_L = Math.max(MAX_L, largo({ b: b0, k: k0 }));
 
+  // Mesa 3D «Cubitos en grupos de d» (Mesa 8, 22 dic): todo sale de nucleo/divisibilidad3d.js.
+  const e3 = v => motor3().escena(v);
+  const conSigno = xs => xs.map((x, i) => (x < 0 ? (i ? ' − ' : '−') : i ? ' + ' : '') + Math.abs(x)).join('');
+  function lectura3(v) {
+    const e = e3(v), m = motor3().miles, cuenta = [`${v.caso === 'bloque' ? `${v.a} × ${v.b} × ${v.c} = ` : ''}${m(e.N)} = `, bas(e.d), ` × ${e.q}`].concat(e.r ? [' + ', sob(e.r)] : []);
+    return v.caso === 'cubo' ? cuenta.concat([`. Sueltos: ${conSigno(e.sueltos)} = ${conSigno([e.total])}`])
+      : v.caso === 'capas' ? cuenta.concat([`. Sueltos: ${conSigno(e.sueltos)} = ${e.total}`]) : cuenta;
+  }
+  const mismas = (x, y) => [x.a, x.b, x.c].sort().join() === [y.a, y.b, y.c].sort().join();
+
   // Lector en frío B (19 nov): el circulito se dice en palabras en los Datos de todo ejercicio que lo usa (en su
   // enunciado, sus datos o su resuelto). Datos de Predice: no (llevan solo valores, y ninguna usa el circulito).
   const usaMu = x => (Array.isArray(x) ? x.some(usaMu) : !!(x && typeof x === 'object' && (x.mult || Object.values(x).some(usaMu))));
@@ -2525,7 +2537,7 @@
     // Tabla de letras de la unidad (propuesta §6): las que pueden ir en una línea de Datos sin volver a decirse.
     letras: { N: 'el número que se estudia', d: 'el divisor: lo que lleva una bolsita', k: 'el entero que multiplica al divisor', q: 'el cociente entero: las bolsitas llenas', r: 'el resto: los sueltos que sobran', r_e: 'el resto por exceso: lo que falta para otra bolsita',
       s: 'el resto del segundo número', a: 'una cifra de un numeral', b: 'una cifra de un numeral', c: 'una cifra de un numeral', x: 'cuántas hay de la primera clase', y: 'cuántas hay de la segunda clase' },
-    requiere: ['/nucleo/kit/piezas/arit-puesto.js', '/nucleo/kit/piezas/arit-boletos.js', '/nucleo/kit/piezas/arit-boleto.js', '/nucleo/kit/piezas/arit-monedas.js', '/nucleo/kit/piezas/arit-fichas.js', '/nucleo/kit/piezas/arit-tabla.js'],
+    requiere: ['/nucleo/divisibilidad3d.js', '/nucleo/kit/piezas/arit-puesto.js', '/nucleo/kit/piezas/arit-boletos.js', '/nucleo/kit/piezas/arit-boleto.js', '/nucleo/kit/piezas/arit-monedas.js', '/nucleo/kit/piezas/arit-fichas.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/ari-divisibilidad-3d.js'],
     // Glosario: las palabras que esta unidad estrena en el curso (docs/teoria.md §4d). «número primo» se estrena
     // en lógica proposicional y conjuntos («x es primo»): aquí no se repite.
     glosario: [
@@ -2588,7 +2600,49 @@
     // Laboratorio: juego libre, sin preguntas. «Filas grandes» abre n hasta 48 y filas hasta 12; «Juntar sobrantes»
     // deja elegir el divisor (el juego lo fija en 5); «Ciclos largos» llega a la potencia 9 y a la base 12, con divisores que
     // comparten factores con la base (ciclos que no empiezan en la primera potencia).
+    // «Cubitos en grupos de d» (3D) va primera. Abre entre 9, que ninguna Predice pregunta.
     laboratorio: [
+      {
+        id: 'cubitos-3d', titulo: 'Cubitos en grupos de d', pieza: 'ari-divisibilidad-3d',
+        consigna: 'Con a, b y c cambias el número; en «Bloque», los lados. Elige d, gira y busca qué queda suelto.',
+        controles: [
+          { id: 'caso', etiqueta: 'Escena', opciones: [{ valor: 'cubo', texto: 'Cubo de 1 000' }, { valor: 'capas', texto: 'Por capas' }, { valor: 'juana', texto: 'Doña Juana' }, { valor: 'bloque', texto: 'Bloque' }], inicio: 'cubo' },
+          { id: 'd', etiqueta: 'Grupos de d', color: 'c-i', opciones: [2, 3, 4, 8, 9, 11].map(x => ({ valor: x, texto: String(x) })), inicio: 9 },
+          { id: 'a', etiqueta: 'Cifra a', min: 1, max: 9, paso: 1, inicio: 3, decimales: 0 },
+          { id: 'b', etiqueta: 'Cifra b', min: 1, max: 9, paso: 1, inicio: 5, decimales: 0 },
+          { id: 'c', etiqueta: 'Cifra c', min: 1, max: 9, paso: 1, inicio: 4, decimales: 0 },
+          { id: 's', etiqueta: 'Separar', min: 0, max: 1, paso: 0.05, inicio: 1, decimales: 2, auto: { velocidad: 0.12, modo: 'rebota' } },
+        ],
+        dibujo: v => ({ datos: e3(v).datos, estado: {} }),
+        lectura: lectura3,
+        invitaciones: [
+          { texto: 'Busca un d que no deje nada del cubo, pero sí de cada placa.',
+            logrado: v => v.caso === 'cubo' && e3(v).sueltos[0] === 0 && e3(v).sueltos[1] > 0,
+            bien: 'El cubo da 8 bloques iguales. Cada placa llena 12 grupos y deja 4.',
+            pista: 'Prueba los divisores que parten el cubo en bloques iguales.' },
+          { texto: 'En «Cubo de 1 000», entre 9, haz que los sueltos llenen grupos justos.',
+            logrado: v => v.caso === 'cubo' && v.d === 9 && e3(v).r === 0,
+            bien: 'Los sueltos también se agrupan de 9 en 9: el número entero es múltiplo de 9.',
+            pista: 'Mira la suma de los sueltos: tiene que ser 9, 18 o 27.' },
+          { texto: 'En «Por capas», entre 11, logra que la columna y lo de arriba sumen 11.',
+            logrado: v => v.caso === 'capas' && v.d === 11 && e3(v).total === 11,
+            bien: 'La columna y los de arriba completan un grupo más: no sobra ninguno.',
+            pista: 'Cada capa pone 1 en la columna. Cambia b y c para mover lo de arriba.' },
+          { texto: 'En «Doña Juana», con paquetes de 9, deja la mayor cantidad de caramelos sueltos.',
+            logrado: v => v.caso === 'juana' && v.d === 9 && e3(v).r === 8,
+            bien: 'Sobran 8. Con un caramelo más se llena otro paquete.',
+            pista: 'Sube c de uno en uno y mira cuándo aparece un paquete nuevo.' },
+          { texto: 'Arma un bloque múltiplo de 8 sin que ningún lado sea múltiplo de 4.',
+            logrado: v => v.caso === 'bloque' && v.d === 8 && e3(v).r === 0 && [v.a, v.b, v.c].every(x => x % 4 !== 0),
+            bien: 'Cada lado se corta en 2, y 2 × 2 × 2 = 8 partes iguales.',
+            pista: 'Hace falta un corte a lo ancho, otro a lo alto y otro a lo hondo.' },
+          { texto: 'Entre 9, guarda dos cubos con las mismas cifras en otro orden y compara.',
+            logrado: (v, g) => v.caso === 'cubo' && v.d === 9 && g.some(x => x.caso === 'cubo' && x.d === 9 && mismas(x, v) && (x.a !== v.a || x.b !== v.b)),
+            testigo: [{ caso: 'cubo', d: 9, a: 3, b: 5, c: 4, s: 1 }, { caso: 'cubo', d: 9, a: 5, b: 3, c: 4, s: 1 }],
+            bien: 'Sobra lo mismo: entre 9, cada placa y cada barra dejan un cubito.',
+            pista: 'Guarda este caso, intercambia dos cifras distintas y guarda otra vez.' },
+        ],
+      },
       {
         id: 'filas-grandes', titulo: 'Filas grandes', pieza: 'arit-fichas',
         consigna: 'Hasta 48 fichas en filas de 3 a 12. Arrastra la última ficha o el borde de la fila.',
@@ -2682,6 +2736,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'cubitos-3d': ['criterios', 'criterios-pesos'],
       'filas-grandes': ['filas-de-m'],
       'juntar-sobrantes': ['restos-suman'],
       'ciclos-largos': ['restos-potenciales'],

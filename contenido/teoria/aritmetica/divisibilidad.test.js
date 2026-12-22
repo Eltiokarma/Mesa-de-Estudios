@@ -54,7 +54,7 @@ test('seis ideas en el orden de la propuesta, con sus id, con calidad 2 y con la
   assert.deepEqual(def.colores, { envase: 'i', sobra: 'o', busca: 'f' });
   for (const l of ['N', 'd', 'k', 'q', 'r']) assert.ok(def.letras[l], `tabla de letras: ${l}`);
   // Las mesas siguen con sus ideas (los id no cambian).
-  assert.deepEqual(def.laboratorioIdeas, { 'filas-grandes': ['filas-de-m'], 'juntar-sobrantes': ['restos-suman'], 'ciclos-largos': ['restos-potenciales'] });
+  assert.deepEqual(def.laboratorioIdeas, { 'cubitos-3d': ['criterios', 'criterios-pesos'], 'filas-grandes': ['filas-de-m'], 'juntar-sobrantes': ['restos-suman'], 'ciclos-largos': ['restos-potenciales'] });
   // «En el mundo» (29 nov; docs/teoria.md, 4k): las seis ideas lo traen, después de la regla y con su fuente.
   for (const i of def.ideas) {
     assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
