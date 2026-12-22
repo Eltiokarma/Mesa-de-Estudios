@@ -73,7 +73,7 @@
       // Cada 4 cm, una línea por las seis caras: marca cuántas cajas de antes caben a lo alto, a lo ancho y al fondo.
       if (mia && u > ANTES) { const d = ANTES * k - L / 2, t = L + 0.09; c.push({ id: 'corteAlto', tipo: 'caja', en: [x, ANTES * k, z], tam: [t, 0.08, t], mat: 'corte' }, { id: 'corteAncho', tipo: 'caja', en: [x + d, L / 2, z], tam: [0.08, t, t], mat: 'corte' }, { id: 'corteFondo', tipo: 'caja', en: [x, L / 2, z + d], tam: [t, t, 0.08], mat: 'corte' }); }
       const q = mia ? { color: 'c-o' } : {}, m = L / 2;
-      r.push(Object.assign({ en: [x, L + 0.8, z], texto: `${mia ? 'Ahora' : 'Antes'}: ${n} mil` }, q));
+      r.push(Object.assign({ en: [x, L + 0.8, z], texto: `${mia ? 'Ahora' : 'Antes'}: S/\u00a0${n}\u00a0mil` }, q));
       // Cada medida se escribe junto a una de sus aristas; la pieza elige cuál al girar, para no dejarla detrás de la caja.
       const lados = [-1, 1], alto = lados.flatMap(a => lados.map(b => [x + a * (m + 0.4), m, z + b * (m + 0.4)]));
       [[alto, 'izquierda'], [lados.map(b => [x, 0, z + b * (m + 0.9)]), 'cerca'], [lados.map(a => [x + a * (m + 0.9), 0, z]), 'cerca']].forEach(([sitios, elige]) => r.push(Object.assign({ en: sitios[1], sitios, elige, texto: `${n} cm` }, q)));

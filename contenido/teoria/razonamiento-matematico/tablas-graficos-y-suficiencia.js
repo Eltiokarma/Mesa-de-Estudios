@@ -1635,7 +1635,7 @@
       { texto: 'En las cajas, haz que tu dato sea el doble del de antes.',
         logrado: v => v.caso === 'cajas' && v.u === 2 * G3().ANTES,
         bien: 'El dato se duplicó, pero en la caja nueva caben 8 de las antiguas.',
-        pista: 'Antes eran 4 mil. Las líneas oscuras de la caja nueva marcan cada 4 cm.' },
+        pista: 'Antes eran S/ 4 mil. Las líneas oscuras de la caja nueva marcan cada 4 cm.' },
       { texto: 'En la tabla, haz que la mañana y la tarde tengan el mismo total.',
         logrado: v => { const e = gra3(v); return e.caso === 'tabla' && e.porTurno[0] === e.porTurno[1]; },
         bien: 'Cada turno suma 12, aunque sus columnas tengan alturas distintas.',
