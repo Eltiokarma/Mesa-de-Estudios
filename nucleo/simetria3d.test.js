@@ -43,7 +43,7 @@ test('la copia sale del objeto, llega y espera; el giro de 0° no cuenta', () =>
   assert.equal(S.avance(0), 0); assert.equal(S.avance(0.65), 1); assert.equal(S.avance(1), 1);
   const e = S.escena({ caso: 'silla', mov: 'eje-v', ang: 0, t: 1 });
   assert.equal(e.si, true); assert.equal(e.nulo, true);
-  casi(S.escena({ caso: 'cubo', mov: 'centro', ang: 0, t: 1 }).datos.imagen, [-0.85, -0.85, -0.85]);
+  casi(S.escena({ caso: 'cubo', mov: 'centro', ang: 0, t: 1 }).datos.imagen, [0.85, -0.85, -0.85]);
 });
 
 test('todo objeto tiene su centro a media altura y cabe en el cuadro', () => {

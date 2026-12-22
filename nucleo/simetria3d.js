@@ -77,7 +77,7 @@
     return { nombre: 'ventilador', art: 'El ventilador', partes, P: aspa(120)[2] };
   }
   function cubo() {
-    return { nombre: 'cubo', art: 'El cubo', partes: [{ k: 'caja', c: [0, 0, 0], t: [1.7, 1.7, 1.7], filo: true, mat: 'madera' }], P: [0.85, 0.85, 0.85] };
+    return { nombre: 'cubo', art: 'El cubo', partes: [{ k: 'caja', c: [0, 0, 0], t: [1.7, 1.7, 1.7], filo: true, mat: 'madera' }], P: [-0.85, 0.85, 0.85] };
   }
   const GIRO_CANTARO = 60, GIRO_SILLA = 30;
   function cantaro() {
@@ -85,7 +85,7 @@
     return { nombre: 'cántaro', art: 'El cántaro', partes: [
       { k: 'lat', perfil: [[0, -1.05], [0.36, -1.05], [0.4, -0.98], [0.7, -0.6], [0.8, -0.2], [0.7, 0.15], [0.42, 0.45], [0.3, 0.68], [0.32, 0.9], [0.44, 1.05], [0.38, 1.05], [0.26, 0.9], [0.24, 0.68], [0, 0.6]], mat: 'losa' },
       { k: 'lat', perfil: [[0.79, -0.32], [0.815, -0.2], [0.79, -0.08]], mat: 'franja' },
-      { k: 'tubo', pts: asa(1), r: 0.075, mat: 'losa' }, { k: 'tubo', pts: asa(-1), r: 0.075, mat: 'losa' }], P: asa(1)[2] };
+      { k: 'tubo', pts: asa(1), r: 0.075, mat: 'losa' }, { k: 'tubo', pts: asa(-1), r: 0.075, mat: 'losa' }], P: asa(-1)[2] };
   }
   function silla() {
     const c = (x, y, z, a, b, d, mat) => ({ k: 'caja', c: enY([x, y, z], GIRO_SILLA), t: [a, b, d], r: GIRO_SILLA, mat });

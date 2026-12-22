@@ -107,8 +107,12 @@
     distancia: d => ({ cubo: 7.6, mariposa: 7.8 }[d.caso] || 8),
     construir(T, grupo, d, e, h) {
       const color = c => h.varCss(`--${c}`, VAR[c]), V = p => new T.Vector3(...p), O = S.OBJETOS[d.caso], sg = h.SEG;
+      // Paredes y techo con color parejo (la luz de estudio los dejaría grises); de noche, más bajos.
+      const fondo = c => new T.Color(c).multiplyScalar(h.oscuro() ? 0.45 : 0.94);
+      // Un poco de luz propia: la cara de abajo de un aspa y el dorso de la copia conservan su color.
+      const luz = (c, k) => ({ emissive: new T.Color(c).multiplyScalar(k) });
       for (const c of escenario(d)) {
-        const m = new T.Mesh(c.pared ? new T.PlaneGeometry(...c.tam) : new T.BoxGeometry(...c.tam), h.material(OBJ[c.mat]));
+        const m = new T.Mesh(c.pared ? new T.PlaneGeometry(...c.tam) : new T.BoxGeometry(...c.tam), c.pared || c.mat === 'techo' ? new T.MeshBasicMaterial({ color: fondo(OBJ[c.mat]) }) : h.material(OBJ[c.mat]));
         m.position.set(...c.en); grupo.add(m);
       }
       // Lámina: el contorno en abanico; con `grosor`, el aspa se ve por el canto.
@@ -129,10 +133,10 @@
       const doble = p => p.k === 'lam' || p.k === 'lat';
       for (const p of O.partes) {
         const lados = doble(p) ? { side: T.DoubleSide } : {};
-        cuerpo.add(new T.Mesh(geometria(p), h.material(p.borde ? OBJ.borde : OBJ[p.mat], Object.assign({}, lados))));
+        cuerpo.add(new T.Mesh(geometria(p), h.material(p.borde ? OBJ.borde : OBJ[p.mat], Object.assign(p.mat === 'aspa' || p.mat === 'petalo' ? luz(OBJ[p.mat], 0.4) : {}, lados))));
         if (p.borde) cuerpo.add(new T.Mesh(abanico(p.pts, 0.84), h.material(OBJ[p.mat], { side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })));
         // La copia se dibuja un pelo detrás: donde calza, el objeto la tapa; el naranja que se ve es lo que sobra.
-        copia.add(new T.Mesh(geometria(p), h.material(color('c-o'), { side: T.DoubleSide, transparent: true, opacity: 0.55, depthWrite: false, polygonOffset: true, polygonOffsetFactor: 3, polygonOffsetUnits: 3 })));
+        copia.add(new T.Mesh(geometria(p), h.material(color('c-o'), { emissive: new T.Color(color('c-o')).multiplyScalar(0.6), side: T.DoubleSide, transparent: true, opacity: 0.62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: 3, polygonOffsetUnits: 3 })));
         if (p.filo) cuerpo.add(new T.LineSegments(new T.EdgesGeometry(geometria(p)), new T.LineBasicMaterial({ color: new T.Color(OBJ.filo) })));
       }
       if (d.caso === 'flor') { const t = new T.Mesh(new T.CircleGeometry(0.54, sg), h.material(OBJ.tierra)); t.rotation.x = -Math.PI / 2; t.position.y = -0.455; cuerpo.add(t); }
@@ -143,7 +147,7 @@
         const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([0, 1, 2, 0, 2, 3].flatMap(i => cu[i]), 3));
         const m = new T.Mesh(g, new T.MeshBasicMaterial({ color: new T.Color(color(cm)), transparent: true, opacity: 0.24, side: T.DoubleSide, depthWrite: false })); m.renderOrder = 5; grupo.add(m);
         grupo.add(new T.LineSegments(new T.BufferGeometry().setFromPoints([0, 1, 1, 2, 2, 3, 3, 0].map(i => V(cu[i]))), new T.LineBasicMaterial({ color: new T.Color(color(cm)) })));
-        anclaje = d.mov === 'plano-h' ? cu[2] : cu[2][2] >= 0 ? cu[2] : cu[3];
+        anclaje = d.mov === 'plano-h' ? cu[2] : (() => { const [i, j] = d.caso === 'ventilador' ? [1, 0] : [2, 3], frente = cu[i][2] >= 0; return cu[(d.caso === 'mariposa') === frente ? j : i]; })();
       } else if (cm === 'c-h') {
         grupo.add(sobre(h.barra(V(d.eje.map(x => -1.7 * x)), V(d.eje.map(x => 1.7 * x)), 0.022, color(cm))));
         anclaje = d.eje.map(x => 1.6 * x);
