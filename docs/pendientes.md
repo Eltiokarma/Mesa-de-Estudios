@@ -53,6 +53,12 @@ Las tres etapas se terminaron en paralelo, una sesión por etapa, con el mismo m
 
 Gerson pidió rehacer la pestaña «Laboratorio» de la teoría: en computadora el dibujo se iba de la pantalla al mover los controles. Ahora es un banco de trabajo (dibujo y lectura fijos, barra de mesa, un solo botón principal, controles que no actúan apagados). El molde, la auditoría con sus números, lo que falta y la lista de fallas de las otras pestañas están en `docs/laboratorio.md`. App v330 en esa rama. Espera el visto bueno de Gerson para integrarse. Siguiente, cuando lo dé: llevar el mismo molde a «Juega» y «Mira» de cada idea, que tienen la misma falla.
 
+## Al 22 dic: auditoría de las respuestas (Práctica y simulacro), sin tocar la app
+
+- **Hecho:** `docs/auditoria-respuestas.md` (rama `claude/magical-meitner-qk1fki`): lo que ve el alumno al responder en Práctica y el resultado del simulacro, en cinco unidades, computadora y celular, con capturas en `docs/auditoria-respuestas/`. Herramienta: `herramientas/laboratorio/recorrer-respuestas.js`.
+- **Lo más grave:** «Otro problema» abre el problema nuevo a media página; en las prácticas con figura y alternativas la explicación queda tapada; el simulacro dice «sin pistas» y muestra la fórmula en «Datos»; el simulacro de Estática pregunta dinámica y gravitación (`dinamica-fuerzas` no filtra por unidad).
+- **Siguiente:** Gerson elige qué se arregla (orden propuesto al final del informe) y decide las propuestas 1, 2 y 3 de `docs/pantallas.md`, que sigue fuera de `main`.
+
 ## Cómo arrancar una sesión nueva
 
 ```bash
