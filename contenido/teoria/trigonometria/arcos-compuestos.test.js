@@ -277,7 +277,9 @@ test('mudanza-3d: el borde de 5 cm exactos cumple y ningún reto queda logrado c
       assert.notEqual(inv.logrado(v, ajenos), true, `reto ${k + 1} logrado solo al elegir ${caso} ${v.lado} ${v.a} ${v.b}`);
     });
   }
-  // Reto 3 (sin guardar): solo se cumple con α = 40° y β de 20° a 40°; quien llega de otro objeto con esos giros ya los movió.
+  // Reto 3 (sin guardar): pide (80 + 60 cos β) sen α ≥ 80. Con α = 35°: β = 0° da 80,30 y β = 5°, 80,17 (10° ya no: 79,78).
+  // Con α = 40°: hasta β = 40° (80,97; con 45°, 78,7). No se cumple al abrir (volquete) ni con los giros de inicio (15° y 20°).
   const r3 = todos.filter(v => I[2].logrado(v, []) === true).map(v => `${v.lado} ${v.a} ${v.b}`);
-  assert.deepEqual(r3, [20, 25, 30, 35, 40].map(b => `costado 40 ${b}`));   // (80 + 60 cos 40°) sen 40° = 80,97; con β = 45°, 78,7
+  assert.deepEqual(r3, ['costado 35 0', 'costado 35 5'].concat([0, 5, 10, 15, 20, 25, 30, 35, 40].map(b => `costado 40 ${b}`)));
+  assert.notEqual(I[2].logrado(V('robot', 'costado', 15, 20), []), true);
 });
