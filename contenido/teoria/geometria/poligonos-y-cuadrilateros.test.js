@@ -7,6 +7,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const Kit = require('../../../nucleo/kit/kit.js');
 const Teoria = require('../../../nucleo/teoria.js');
+require('../../../nucleo/kit/piezas/geo-cuadrilatero-3d.js');
 const def = require('./poligonos-y-cuadrilateros.js');
 
 const P = Kit.piezas['geo-objeto'], G = Kit.piezas['geo-figura'];
@@ -34,7 +35,7 @@ test('las seis ideas de la propuesta, en orden; se conservan los id de antes, su
     assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
   }
   assert.deepEqual(ctr('trapecios'), ['b', 'd']);
-  assert.deepEqual(def.laboratorio.map(m => m.id), ['cuadrilatero-libre', 'paralelogramo-libre', 'trapecio-libre']);
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['cuadrilateros-3d', 'cuadrilatero-libre', 'paralelogramo-libre', 'trapecio-libre']);
   assert.ok(def.ideas.every(i => Teoria.palabras(i.titulo) <= 6));
   assert.ok(TEMAS.includes('Rectángulo, rombo y cuadrado'));
   assert.deepEqual(C.unidades.find(u => u.id === def.unidad).requiere, ['geometria.congruencia']);
