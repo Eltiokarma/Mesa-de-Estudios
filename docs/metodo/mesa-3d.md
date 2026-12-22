@@ -28,11 +28,16 @@ No cambies el `id` de una mesa que ya existe ni borres piezas que usen otras uni
 
 ## Reloj
 
-Corte duro: **00:52 UTC del 22 dic** (`date -u`). El límite de uso se reinicia a la 01:00 y lo que no esté subido se puede perder.
+Corte duro de la segunda tanda: **01:05 UTC del 22 dic** (`date -u`). Trabaja directo, sin subagentes. Haz `git push` después de cada parte: motor, pieza, mesa, capturas. A las 00:58, motor y pieza subidos; a la 01:02, mesa puesta y pruebas en verde. Si no llegas, sube lo que haya con «EN CURSO» en el mensaje del commit y di qué falta. Menos casos bien hechos valen más que seis a medias.
 
-- Trabaja directo, sin subagentes. Haz `git push` después de cada parte: motor, pieza, mesa, capturas.
-- 00:38: motor y pieza subidos. 00:45: mesa puesta y pruebas en verde. Después, mirar las capturas y corregir.
-- Si no llegas, sube lo que haya con «EN CURSO» en el mensaje del commit y di qué falta. Menos casos bien hechos valen más que seis a medias; nunca dejes una prueba en rojo sin decirlo.
+## Lo que falló en la primera tanda (evítalo desde el comienzo)
+
+- **Rótulos que se pisan al girar:** sepáralos en cada cuadro, dentro de `mover` y también al girar con el dedo. Hay un ejemplo en la rama `origin/mesa7/mol-y-composicion` (función `separar` de su pieza).
+- **La pared o el fondo tapan la figura vistos desde atrás:** escóndelos cuando la cámara pasa detrás.
+- **Tema oscuro:** mira todos los casos. Una línea clara o una pared gris se pierden.
+- **Regla 3:** la mesa no adelanta la respuesta de una Predice de la unidad.
+- **Constantes:** usa las mismas que las otras mesas de la unidad.
+- **Máximo 5 mesas:** si ya hay 5, amplía la más parecida con su mismo `id` y deja sus retos en su posición y con su sentido, porque los logros se guardan por posición. No saques mesas de la lista.
 
 ## Comprobar
 
