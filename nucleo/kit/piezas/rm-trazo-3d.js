@@ -154,8 +154,7 @@
       bicho.add(patas); grupo.add(bicho);
       // El lugar: un piso bajo el cuerpo (con dos objetos bajos al borde) o el hilo del que cuelga.
       const piso = new T.Group(), y0 = baja(d) - 0.07;
-      const pieza = (geo, mat, p, rot, extra) => { const m = new T.Mesh(geo, h.material(tono(mat), extra)); m.position.set(...p); if (rot) m.rotation.set(...rot); piso.add(m); return m; };
-      // La borla del farol es translúcida para que no atenúe el rótulo de su vértice.
+      const pieza = (geo, mat, p, rot) => { const m = new T.Mesh(geo, h.material(tono(mat))); m.position.set(...p); if (rot) m.rotation.set(...rot); piso.add(m); return m; };
       if (!sinPiso(d)) {
         pieza(new T.CylinderGeometry(2.35, 2.35, 0.1, 40), K.apoyo, [0, y0 - 0.05, 0]);
         if (d.caso === 'dado') { pieza(new T.CylinderGeometry(0.06, 0.06, 1.5, 6), 'lapiz', [-0.55, y0 + 0.06, 1.75], [0, 0.12, Math.PI / 2]); pieza(new T.CylinderGeometry(0.06, 0, 0.18, 6), 'pinta', [-1.38, y0 + 0.06, 1.85], [0, 0.12, -Math.PI / 2]); pieza(new T.BoxGeometry(0.5, 0.18, 0.3), 'borrador', [1.75, y0 + 0.09, 0.9], [0, 0.7, 0]); }
@@ -164,10 +163,14 @@
       } else {
         const alto = Math.max(...K.vertices.map(p => p[1])), hondo = baja(d);
         pieza(new T.CylinderGeometry(0.018, 0.018, 2.2, 6), 'hilo', [0, alto + 1.2, 0]);
-        if (d.caso === 'farol') { pieza(new T.CylinderGeometry(0.03, 0.11, 0.75, 10), 'dibujo', [0, hondo - 0.45, 0], null, { transparent: true, opacity: 0.59 }); }
+        if (d.caso === 'farol') { pieza(new T.CylinderGeometry(0.03, 0.11, 0.75, 10), 'dibujo', [0, hondo - 0.45, 0]); }
         else pieza(new T.CylinderGeometry(0.11, 0.11, 0.14, 12), 'hilo', [0, alto + 0.12, 0]);
       }
       grupo.add(piso);
+      // Ni la hormiga ni el lugar atenúan los rótulos (la base lo decide con un rayo); el piso solo, y mientras se ve.
+      const rayo = T.Mesh.prototype.raycast;
+      bicho.traverse(o => { o.raycast = () => {}; });
+      piso.traverse(o => { o.raycast = sinPiso(d) ? () => {} : function (...a) { if (piso.visible && this.isMesh) rayo.apply(this, a); }; });
       const rotulos = K.vertices.map((_, i) => { const pos = V(lugar(d, i)); return { i, pos, el: h.etiqueta(pos, texto(d, i), { color: colorV(d, i) }) }; });
       grupo.children[0].onBeforeRender = (r, esc3, camara) => {
         const W = r.domElement.clientWidth, H = r.domElement.clientHeight; if (!W || !H) return;

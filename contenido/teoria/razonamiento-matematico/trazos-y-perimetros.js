@@ -576,6 +576,7 @@
       const r = r3(v);
       if (completaSin(v)) return ['Sin repetir, recorre ', { v: 'c-i', t: `las ${r.total}` }, ' aristas'];
       return v.modo === 'sin' ? ['Sin repetir, recorre ', { v: 'c-i', t: String(r.usadas) }, ` de ${r.total} aristas como máximo`]
+        : !r.repetidas ? [`Recorre las ${r.total} aristas sin repetir `, { v: 'c-o', t: 'ninguna' }]
         : [`Recorre las ${r.total} aristas y repite `, { v: 'c-o', t: String(r.repetidas) }, ' como mínimo'];
     },
     invitaciones: [
