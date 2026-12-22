@@ -61,4 +61,30 @@ async function abrirLab(pg, unidad, mesa) {
   return pg.evaluate(() => [...new Set([...document.querySelectorAll('.te-labo [data-mesa]')].map(b => b.dataset.mesa))]);
 }
 
-module.exports = { RAIZ, BASE, PANTALLAS, unidades, navegador, pagina, abrirLab };
+// «Juega» o «Mira» de cada idea de una unidad: deja todas las ideas en ese momento (como si el alumno hubiera llegado
+// ahí) y devuelve sus ids. Después, `irIdea` pasa de una idea a otra sin recargar.
+async function abrirIdeas(pg, unidad, momento) {
+  await pg.goto('about:blank');
+  await pg.goto(`${BASE}/app/#/unidad/${unidad}/teoria/ficha`);
+  await pg.waitForFunction(u => window.Teoria && window.Teoria.unidades && window.Teoria.unidades[u], unidad, { timeout: 20000 });
+  const ideas = await pg.evaluate(([u, m]) => {
+    const def = window.Teoria.unidades[u], ids = def.ideas.filter(i => i[m === 'juega' ? 'juega' : 'mira']).map(i => i.id);
+    const est = JSON.parse(localStorage.getItem('lab-v1') || '{}');
+    est.uni = est.uni || 'unmsm'; est.grado = est.grado || 'pre'; est.prefs = Object.assign({}, est.prefs, { pistaGlo: true });
+    est.teoria = est.teoria || {}; est.teoria[u] = { ideas: {} };
+    for (const id of ids) est.teoria[u].ideas[id] = { casos: 0, momento: m, prediccion: m === 'mira' ? 'x' : undefined };
+    localStorage.setItem('lab-v1', JSON.stringify(est));
+    return ids;
+  }, [unidad, momento]);
+  if (ideas.length) { await pg.goto('about:blank'); await pg.goto(`${BASE}/app/#/unidad/${unidad}/teoria/${ideas[0]}`); await pg.waitForSelector(`.te-idea[data-m="${momento}"]`, { timeout: 20000 }); }
+  return ideas;
+}
+async function irIdea(pg, unidad, idea, momento) {
+  const h = `#/unidad/${unidad}/teoria/${idea}`;
+  if (await pg.evaluate(() => location.hash) !== h) await pg.evaluate(x => { location.hash = x; }, h);
+  await pg.waitForFunction(([x, m]) => location.hash === x && document.querySelector(`.te-idea[data-m="${m}"] .te-fig`), [h, momento], { timeout: 15000 });
+  // Dónde deja la página la app al entrar a ese momento (en «Juega» y «Mira» sube la tarjeta al borde).
+  await pg.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => { window.__labEntrada = scrollY; r(); }, 30)))));
+}
+
+module.exports = { RAIZ, BASE, PANTALLAS, unidades, navegador, pagina, abrirLab, abrirIdeas, irIdea };

@@ -36,6 +36,10 @@ Las tres etapas se terminaron en paralelo, una sesión por etapa, con el mismo m
 - **Pendiente de la app:** «mol/L» se parte cuando «mol» es término del glosario.
 - **Siguiente:** la revisión de Gerson (`docs/revision-14-etapas.md`, más las decisiones de las etapas 15 a 17) y la Etapa 18 (filas en `docs/investigacion/etapas-17-20/`).
 
+## Al 22 dic, noche: «Juega» y «Mira» con el banco de trabajo, en `main` (app v333)
+
+Gerson dio el visto bueno a integrar la segunda etapa de la pantalla. «Juega» y «Mira» de cada idea usan el banco del laboratorio (847 de 847 ideas pasan el barrido, salvo «Mira» de Tangente del ángulo doble en 360×780); Lápiz y papel va en bloques y se arreglaron la cabecera y la píldora en celular. Suite entera en verde sobre `13d7e93`, ya con la Mesa 8 de `main` (17 292 pruebas, en tres trozos); barrido de control en 1366×768 y 360×780: laboratorio 828 de 828, «Juega» 847 de 847, «Mira» 847 y 846. Molde y números: `docs/laboratorio.md`. **Falta que Gerson elija** entre las ocho propuestas de las otras pestañas (`docs/pantallas.md`): solución plegada en Ejemplos, datos plegados en práctica y simulacro, alternativas plegadas en Lápiz y papel, ancho de Ideas y de Ejercicios en computadora, y el nombre de «Más mesas del tema».
+
 ## Al 22 dic: «Ver el camino», 35 unidades con práctica de reconocimiento (revisado; espera el visto bueno de Gerson)
 
 Pedido de Gerson: practicar, a fuerza de repetir, qué recta trazar, qué figura está escondida y qué teorema o identidad usar. La guía es `docs/ver-el-camino.md`. Se hizo en `claude/quirky-goodall-768ko6`; la versión revisada y unida con `main` está en `claude/dreamy-goodall-72527n`.

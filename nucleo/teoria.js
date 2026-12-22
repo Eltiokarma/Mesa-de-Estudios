@@ -747,18 +747,21 @@
   // Qué controles actúan en el caso elegido (22 dic 2026, docs/laboratorio.md): en una mesa con varios casos (un control
   // de opciones que elige «semáforo», «sube y baja»…), algunos controles no cambian nada en ciertos casos y no deben
   // verse como activos. Devuelve { idControl: true | false }. Un control actúa si, con las demás opciones como están,
-  // moverlo cambia el dibujo, la lectura o una manija en alguna de estas situaciones: los deslizadores en su inicio, en
+  // moverlo cambia el dibujo, la lectura, una manija o el resultado de la misión o de un reto en alguna de estas situaciones: los deslizadores en su inicio, en
   // su mínimo o en su máximo, o uno solo de ellos recorriendo su rango (hasta 24 valores) con el resto en el inicio. Así
   // el resultado depende solo del caso (las opciones) y no salta mientras se desliza, y se encuentra un control que
   // importa en un único valor de otro («≤» o «<» solo cambia algo en el borde). Un control puede decirlo él mismo con
   // `actua: valores => boolean`, que manda sobre la prueba. Si algo falla al probar, el control cuenta como activo.
   function actuan(juego, valores) {
     const ctr = (juego && juego.controles) || [], arr = (juego && juego.arrastres) || [], out = {};
+    // La misión y los retos también cuentan: un control que no cambia el dibujo pero sí decide si se cumplen, actúa.
+    const metas = [juego && juego.mision].concat((juego && juego.invitaciones) || []).filter(x => x && typeof x.logrado === 'function');
     const memo = new Map();
     const firma = v => {
       const k = JSON.stringify(v);
       if (!memo.has(k)) { let f = null; try {
-        f = JSON.stringify([juego.dibujo(v), juego.lectura ? juego.lectura(v) : '', arr.map(a => a.donde(v))], (kk, x) => (typeof x === 'function' ? '' : x));
+        f = JSON.stringify([juego.dibujo(v), juego.lectura ? juego.lectura(v) : '', arr.map(a => a.donde(v)),
+          metas.map(x => { try { return x.logrado(v, [], juego) === true; } catch (e) { return null; } })], (kk, x) => (typeof x === 'function' ? '' : x));
       } catch (e) { f = null; } memo.set(k, f); }
       return memo.get(k);
     };
@@ -769,7 +772,7 @@
     for (const c of ctr) {
       if (typeof c.actua === 'function') { let r = true; try { r = c.actua(Object.assign({}, actual)) !== false; } catch (e) { r = true; } out[c.id] = r; continue; }
       const otros = c.opciones ? c.opciones.map(o => o.valor)
-        : [c.min, c.max, ajustar(c, (c.min + c.max) / 2), ajustar(c, c.inicio + c.paso), ajustar(c, c.inicio - c.paso)];
+        : [...new Set([c.min, c.max, ajustar(c, c.inicio + c.paso), ajustar(c, c.inicio - c.paso)].concat(recorrido(c)))];   // su rango, hasta 24 valores
       const cambia = b => {
         const f0 = firma(b);
         if (f0 === null) return true;
