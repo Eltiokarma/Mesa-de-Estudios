@@ -485,6 +485,52 @@
   };
 
   // ---------- Laboratorio: juego libre, sin preguntas ----------
+  // Mesa 3D «La ruta en la maqueta» (Mesa 7, 22 dic 2026; docs/3d.md): mototaxi, lancha, dron y sombra de un poste. La
+  // ruta, el Sol, la lectura y los retos salen de nucleo/rutas3d.js (pieza rm-rutas-3d). Ningún control llega a 4 cuadras
+  // al norte: la mesa no arma el paseo del Predice de la idea 1.
+  const rutas3d = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/rutas3d.js') : self.Rutas3D);
+  const r3 = val => rutas3d().escena(val);
+  const mismaRuta = (a, b) => a.caso === b.caso && a.e === b.e && a.n === b.n && a.k === b.k;
+  const mesaRutas3d = {
+    id: 'ruta-en-la-maqueta', titulo: 'La ruta en la maqueta', pieza: 'rm-rutas-3d',
+    consigna: 'Elige quién viaja y cambia sus tres tramos. Compara la maqueta con el mapa y gírala: las letras N, S, E y O giran con ella. En «Sombra» no hay tramos: pasa el día, de 8:00 a 16:00.',
+    controles: [
+      { id: 'caso', etiqueta: 'Viaje', opciones: [{ valor: 'ciudad', texto: 'Mototaxi' }, { valor: 'barco', texto: 'Lancha' }, { valor: 'dron', texto: 'Dron' }, { valor: 'sombra', texto: 'Sombra' }], inicio: 'ciudad' },
+      { id: 'vista', etiqueta: 'Vista', opciones: [{ valor: 'maqueta', texto: 'Maqueta' }, { valor: 'mapa', texto: 'Mapa' }, { valor: 'viaje', texto: 'Del que viaja' }], inicio: 'maqueta' },
+      { id: 'e', etiqueta: '1.º tramo: este', min: 1, max: 4, paso: 1, inicio: 4, decimales: 0, color: 'c-o' },
+      { id: 'n', etiqueta: '2.º tramo: norte (lancha: sur)', min: 0, max: 3, paso: 1, inicio: 2, decimales: 0, color: 'c-o' },
+      { id: 'k', etiqueta: '3.º tramo: oeste (dron: arriba)', min: 0, max: 3, paso: 1, inicio: 1, decimales: 0, color: 'c-o' },
+      { id: 't', etiqueta: 'Avance', min: 0, max: 1, paso: 0.01, inicio: 0, decimales: 2, auto: { velocidad: 0.12, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: r3(val).datos, estado: {} }),
+    lectura: val => {
+      const r = r3(val);
+      if (r.caso === 'sombra') { const min = Math.round(r.hora * 60); return [`${Math.floor(min / 60)}:${String(min % 60).padStart(2, '0')} · sombra de ${f(r.sombra.largo, 1)} m hacia el ${r.sombra.hacia}`]; }
+      return [cam, ` = ${r.camino}`, '   ·   ', d, ` = ${raizTxt(r.d2)} ${r.caso === 'barco' ? 'km' : 'cuadras'}`];
+    },
+    invitaciones: [
+      { texto: 'Haz que el mototaxi termine justo al norte de la salida.',
+        logrado: val => { const r = r3(val); return r.caso === 'ciudad' && r.neto[0] === 0 && r.neto[1] > 0; },
+        bien: 'Lo andado al este y al oeste se anuló: el neto es solo norte.',
+        pista: 'Lo que avanza al este tiene que deshacerse al oeste.' },
+      { texto: 'Lleva la lancha a 5 km exactos del faro, en línea recta.',
+        logrado: val => { const r = r3(val); return r.caso === 'barco' && r.d2 === 25; },
+        bien: 'Netos de 4 al este y 3 al sur: la flecha es la hipotenusa, 5.',
+        pista: 'Busca dos netos que formen un triángulo con hipotenusa 5.' },
+      { texto: 'Deja el dron, ya en el aire, a 3 cuadras exactas de la salida.',
+        logrado: val => { const r = r3(val); return r.caso === 'dron' && r.neto[2] > 0 && r.d2 === 9; },
+        bien: 'Tres netos: 2² + 2² + 1² = 9. Desde arriba, el mapa esconde la altura.',
+        pista: 'Los cuadrados de los tres netos tienen que sumar 9.' },
+      { texto: 'Detén el día cuando la sombra apunte justo al sur.',
+        logrado: val => { const r = r3(val); return r.caso === 'sombra' && r.sombra.hacia === 'sur'; },
+        bien: 'Es mediodía. El lado contrario de la sombra señala el norte.',
+        pista: 'Pausa cuando la sombra esté más corta.' },
+      { texto: 'Guarda dos viajes del mototaxi con el mismo final y distinto camino.',
+        logrado: (val, gs) => gs.some((a, i) => gs.some((b, j) => j > i && a.caso === 'ciudad' && b.caso === 'ciudad' && !mismaRuta(a, b) && r3(a).camino !== r3(b).camino && r3(a).neto.join() === r3(b).neto.join())),
+        bien: 'El final solo depende de los netos, no de cuánto se anduvo.',
+        pista: 'Guarda uno; luego suma 1 al este y 1 al oeste, y guarda el otro.' },
+    ],
+  };
   // Mesa 1: paseo de cuatro tramos (este, norte, oeste, sur) que se estiran desde sus puntas. El caso raro: un camino
   // largo que vuelve justo a la salida.
   const S4 = [4.5, 3];
@@ -637,7 +683,7 @@
     unidad: 'razonamiento-matematico.traslados-y-puntos-cardinales',
     version: '0.2.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-plano.js', '/nucleo/kit/piezas/rm-fichas.js'],
+    requiere: ['/nucleo/kit/piezas/rm-plano.js', '/nucleo/kit/piezas/rm-fichas.js', '/nucleo/rutas3d.js', '/nucleo/kit/piezas/rm-rutas-3d.js'],
     // Glosario: las palabras que este tema estrena en el curso (docs/teoria.md, 4d).
     glosario: [
       { termino: 'punto cardinal', formas: ['puntos cardinales', 'punto cardinal'], def: 'Cada una de las cuatro direcciones fijas: norte, sur, este y oeste. Sirven para orientarse en un mapa.',
@@ -666,9 +712,11 @@
         ejemplo: 'T(4) = 2 · T(3) + 1 = 2 · 7 + 1 = 15.', ver: ['mínimo de movimientos'] },
       { termino: 'navegación por estima', formas: ['por estima'], def: 'Hallar la posición de un barco sumando rumbos, rapidez y tiempo desde un punto conocido, sin ver la costa.',
         ver: ['rumbo'] },
+      { termino: 'maqueta', def: 'Modelo pequeño y con volumen de un lugar real. A diferencia del mapa, también muestra las alturas.',
+        ver: ['punto cardinal'] },
     ],
-    // Laboratorio: el paseo de cuatro tramos que puede volver a la salida, la mudanza paso a paso y pasar dos números.
-    laboratorio: [mesaPaseo, mesaMudanza, mesaDos],
+    // Laboratorio: la ruta en la maqueta (3D), el paseo de cuatro tramos que puede volver a la salida, la mudanza paso a paso y pasar dos números.
+    laboratorio: [mesaRutas3d, mesaPaseo, mesaMudanza, mesaDos],
     historia: {
       texto: 'Los navegantes calculaban su posición «por estima»: sumaban rumbos, rapidez y tiempo, y corregían por las corrientes. Un manual de Andrew Mackay de 1804 enseñaba ese cálculo. Caminar cuadras en una cuadrícula es una versión sencilla del mismo problema: un recorrido largo puede terminar cerca del punto de partida.',
       pregunta: '¿Por qué un viaje largo puede acabar cerca de casa?',
@@ -677,6 +725,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'ruta-en-la-maqueta': ['camino-y-flecha'],
       'paseo-de-cuatro-tramos': ['camino-y-flecha'],
       'mudanza-paso-a-paso': ['torre-que-se-muda'],
       'pasar-dos-numeros': ['pasar-un-numero'],
