@@ -8,7 +8,10 @@
  * plantillas/programacion-lineal.
  *
  * datos = { caso, x: { n, nombre }, y: { n, nombre }, vs: [{ p: [x, y], z }], optimos: [[x, y]], mejor, max, llego,
- *           k, nivel: [[x, y]…], plan: { x, y, z, factible }, esc (altura por sol), vista, alt }
+ *           k, nivel: [[x, y]…], plan: { x, y, z, factible }, esc (altura por sol), vista, alt,
+ *           limites: [{ texto, corto, en: [x, y], fuera: [dx, dy] }] }   cada restricción, escrita junto a su borde de la
+ *           región; en un lienzo angosto (celular) va la forma corta, sin el nombre del límite, para que no se pisen
+ * Los rótulos de x e y dicen qué cuenta cada letra («x = 3 bandejas de pan francés»).
  * Colores (regla 4, los de la unidad): x en c-o, y en c-i, Z (techo, poste del plan, recta de nivel) en c-f; la región en
  * c-d. El escenario usa tonos apagados. Los objetos son de prueba (data-prueba en el respaldo), armados con código.
  */
@@ -23,9 +26,9 @@
   'use strict';
   const rad = g => g * Math.PI / 180;
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-d': '#3d6b0c', 'c-f': '#6b3dbd' };
+  const ANGOSTO = 440;   // ancho del lienzo, en píxeles, bajo el cual las restricciones se rotulan en corto
   const U = 0.42, CEN = [4.3, 5, 1.7], N = 10;   // tamaño de una unidad en la escena, centro del cuadro y tope de cada eje
   const soles = z => `S/ ${Kit.formatear(z, 0)}`;
-  const mayus = t => t.charAt(0).toUpperCase() + t.slice(1);
   const vistaDe = d => d.vista || { giro: -32, inclinacion: 24 };
   // (x, y, altura), en unidades del plano → escena.
   const S = (x, y, h) => [(x - CEN[0]) * U, ((h || 0) - CEN[2]) * U, -(y - CEN[1]) * U];
@@ -119,7 +122,8 @@
       postes: d.vs.map(w => [p2(w.p[0], w.p[1], 0), p2(w.p[0], w.p[1], w.z * e)]),
       nivel: d.nivel.map(q => p2(q[0], q[1], d.k * e)), nivelPiso: d.nivel.map(q => p2(q[0], q[1], 0)),
       xs: Array.from({ length: d.x.n }, (_, i) => p2(i + 0.5, -1.1, 0.2)), ys: Array.from({ length: d.y.n }, (_, i) => p2(-1.1, i + 0.5, 0.2)),
-      plan: [p2(pl.x, pl.y, 0), p2(pl.x, pl.y, pl.factible ? pl.z * e : 1)] };
+      plan: [p2(pl.x, pl.y, 0), p2(pl.x, pl.y, pl.factible ? pl.z * e : 1)],
+      limites: (d.limites || []).map(l => ({ texto: l.texto, en: p2(l.en[0] + l.fuera[0] * 0.8, l.en[1] + l.fuera[1] * 0.8, 0) })) };
   }
   function dibujar(d) {
     const p = plano(d), pts = l => l.map(q => `${n1(q[0])},${n1(q[1])}`).join(' '), c = k => `var(--${k}, ${VAR[k]})`;
@@ -130,6 +134,7 @@
       + `<polygon points="${pts(p.piso)}" fill="${PISO[d.caso]}" fill-opacity="0.6"/><polygon class="kit-region" points="${pts(p.region)}" fill="${c('c-d')}" fill-opacity="0.4" stroke="${c('c-d')}" stroke-width="2"/>`
       + puntos(p.xs, c('c-o'), 'kit-x') + puntos(p.ys, c('c-i'), 'kit-y') + p.postes.map(q => lin(q, c('c-f'), 1.2)).join('')
       + `<polygon class="kit-techo" points="${pts(p.techo)}" fill="${c('c-f')}" fill-opacity="0.22" stroke="${c('c-f')}" stroke-width="1.6"/>`
+      + p.limites.map(l => `<text class="kit-limite" x="${n1(Math.max(4, Math.min(p.W - 4, l.en[0])))}" y="${n1(l.en[1])}" fill="${c('c-d')}" font-size="10" font-weight="700" text-anchor="middle">${esc(l.texto)}</text>`).join('')
       + lin(p.nivelPiso, c('c-f'), 2, 'stroke-dasharray="5 4"') + lin(p.nivel, c('c-f'), 3.5) + lin(p.plan, tinta, 4)
       + `<circle class="kit-plan" cx="${n1(p.plan[1][0])}" cy="${n1(p.plan[1][1])}" r="5" fill="${tinta}"/><text x="${n1(p.plan[1][0] + 8)}" y="${n1(p.plan[1][1] - 6)}" fill="${tinta}" font-size="13" font-weight="700">${d.plan.factible ? soles(d.plan.z) : 'no se puede'}</text></svg>`;
   }
@@ -213,7 +218,12 @@
       const P = PRODUCTOS[d.caso], xs = fila(P.x, i => [i + 0.5, -1]), ys = fila(P.y, i => [-1, i + 0.5]);
       const eX = h.etiqueta(V(7, -2.3, 0), 'x', { color: 'c-o' }), eY = h.etiqueta(V(-1.9, 7, 0), 'y', { color: 'c-i' });
       const eK = h.etiqueta(V(N, N, 0), 'k', {}), eZ = h.etiqueta(V(0, 0, 0), 'Z', { color: 'c-f' });
-      grupo.userData.vivos = { kk, corte, sombra, cimas, poste, bola, gris, violeta, xs, ys, eX, eY, eK, eZ, llego: null, rotulos: [] };
+      // Cada restricción, escrita junto a su borde de la región (en el verde de la región): afuera, sobre el borde o más afuera.
+      const eL = (d.limites || []).map(l => ({ el: h.etiqueta(V(l.en[0], l.en[1], 0.05), l.texto, { color: 'c-d' }), t: l.texto, tc: l.corto || l.texto,
+        // Sitios [hacia afuera, a lo largo del borde]: junto al borde primero; si están ocupados, más afuera o corrido por el borde.
+        en: [0, 2.5, -2.5, 5, -5].flatMap(t => [1.5, 0, 3, -1.5, 4.5, 6].map(s => [s, t]))
+          .map(([s, t]) => V(l.en[0] + l.fuera[0] * s - l.fuera[1] * t, l.en[1] + l.fuera[1] * s + l.fuera[0] * t, 0.05)) }));
+      grupo.userData.vivos = { kk, corte, sombra, cimas, poste, bola, gris, violeta, xs, ys, eX, eY, eK, eZ, eL, llego: null, rotulos: [] };
       // Antes de cada cuadro, según cómo está girada la escena: apartar lo alto y dar a cada rótulo un sitio libre.
       const esc3 = grupo.parent, atras = new T.Vector3(), pp = new T.Vector3();
       if (esc3) esc3.onBeforeRender = (r, _s, cam) => {
@@ -221,6 +231,9 @@
         const ver = atras.set(0, 0, -1).applyQuaternion(grupo.quaternion).z < 0.25;
         altos.forEach(o => { o.visible = ver; });
         const W = r.domElement.clientWidth, H = r.domElement.clientHeight, rs = grupo.userData.vivos.rotulos;
+        // En un lienzo angosto, las restricciones van sin el nombre del límite.
+        const corto = W < ANGOSTO; grupo.userData.vivos.corto = corto;
+        for (const q of rs) if (q.tc) { const t = corto ? q.tc : q.t; if (q.el.textContent !== t) q.el.textContent = t; }
         const px = v => { pp.copy(v).applyMatrix4(grupo.matrixWorld).project(cam); return [(pp.x + 1) / 2 * W, (1 - pp.y) / 2 * H]; };
         repartir(rs.map(q => ({ w: q.el.offsetWidth, h: q.el.offsetHeight, sitios: q.en.map(px), antes: q.el.sitio })), W, H)
           .forEach((k, i) => { rs[i].el.sitio = k; h.moverEtiqueta(rs[i].el, rs[i].en[k]); });
@@ -249,11 +262,12 @@
       // Cada rótulo con los sitios donde puede ir, el preferido primero (el de Z, a la derecha del poste en la vista inicial).
       q.rotulos = [
         { el: q.eZ, t: tZ, en: [V(p.x + 2.5, p.y + 1, tope + 0.7), V(p.x, p.y, tope + 1), V(p.x - 2.5, p.y - 1, tope + 0.7)] },
-        { el: q.eY, t: `${mayus(d.y.nombre)}: y = ${d.y.n}`, en: [V(-2.4, 5.4, 1.9), V(-3.4, 5.4, 0), V(-1, 11.5, 0), V(-2.4, 9, 1.9)] },
-        { el: q.eX, t: `${mayus(d.x.nombre)}: x = ${d.x.n}`, en: [V(5.4, -3.7, 0), V(5.4, -2.4, 1.9), V(12, -1, 0), V(9, -2.4, 1.9)] },
+        { el: q.eY, t: `y = ${d.y.n} ${d.y.nombre}`, en: [V(-2.4, 5.4, 1.9), V(-3.4, 5.4, 0), V(-1, 11.5, 0), V(-2.4, 9, 1.9)] },
+        { el: q.eX, t: `x = ${d.x.n} ${d.x.nombre}`, en: [V(5.4, -3.7, 0), V(5.4, -2.4, 1.9), V(12, -1, 0), V(9, -2.4, 1.9)] },
         { el: q.eK, t: tK, en: [V(13, -1, a), V(10.5, 10.5, a), V(-0.5, 10.5, a), V(-0.5, -0.5, a), V(5, 10.5, a)] },
+        ...q.eL,
       ];
-      for (const r of q.rotulos) h.moverEtiqueta(r.el, r.en[r.el.sitio || 0], r.t);
+      for (const r of q.rotulos) h.moverEtiqueta(r.el, r.en[r.el.sitio || 0], q.corto && r.tc ? r.tc : r.t);
       return true;
     },
   };

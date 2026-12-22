@@ -134,6 +134,10 @@
     // medida»). Los logros de la mesa vieja se quedan guardados sin mostrarse: sus retos no pasaron a la mesa nueva.
     if (mesaRetirada(est, { marca: 'mesaLadrillosMCD', unidad: 'aritmetica.mcd-y-mcm', de: 'ladrillos-cubo', a: 'caja-que-se-llena',
       valores: v => ({ caso: 'ladrillos', a: v.a, b: v.b, c: v.c, m: v.L, t: 0 }) })) cambio = true;
+    // Lo mismo en programación lineal: salió «El techo de Z» (`techo-z`); sus casos pasan a «Z que gira y se desliza»
+    // (`nivel-libre`), que tiene la misma región y el mismo Z. Un p o un k negativo, que allá no existe, queda en 0.
+    if (mesaRetirada(est, { marca: 'mesaTechoZPL', unidad: 'algebra.programacion-lineal', de: 'techo-z', a: 'nivel-libre',
+      valores: v => ({ p: Math.max(0, Math.min(4, +v.p || 0)), q: Math.max(0, Math.min(4, +v.q || 0)), k: Math.max(0, Math.min(30, +v.k || 0)) }) })) cambio = true;
     return cambio;
   }
   const REHECHAS_E6 = [

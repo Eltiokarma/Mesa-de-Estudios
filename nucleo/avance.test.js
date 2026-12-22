@@ -1970,3 +1970,13 @@ test('migrar: los casos guardados en la mesa retirada de MCD y MCM pasan a la es
   assert.equal(est.coleccion[0].valores.m, 24, 'una sola vez');
   const limpio = {}; A.migrar(limpio); assert.equal(limpio.mesaLadrillosMCD, undefined, 'sin nada que mudar no deja marca');
 });
+
+test('migrar: los casos guardados en «El techo de Z» pasan a «Z que gira y se desliza», dentro de sus rangos', () => {
+  const U = 'algebra.programacion-lineal';
+  const est = { teoria: { [U]: { lab: { mesa: 'techo-z', logradas: { 'techo-z': [0, 2] } } } },
+    coleccion: [{ id: 'a', unidad: U, mesa: 'techo-z', valores: { p: 3, q: 2, k: 18 } }, { id: 'b', unidad: U, mesa: 'techo-z', valores: { p: -2, q: 4, k: -8 } }] };
+  A.migrar(est);
+  assert.deepEqual(est.coleccion.map(c => [c.mesa, c.valores]), [['nivel-libre', { p: 3, q: 2, k: 18 }], ['nivel-libre', { p: 0, q: 4, k: 0 }]]);
+  assert.equal(est.teoria[U].lab.mesa, 'nivel-libre');
+  assert.equal(est.teoria[U].lab.logradas['nivel-libre'], undefined, 'ningún reto aparece logrado en la mesa destino');
+});
