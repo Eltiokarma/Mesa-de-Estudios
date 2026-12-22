@@ -87,7 +87,7 @@
       alt: `Alto horno abierto por delante. ${etapa === 'sube' ? 'Suben tres CO hacia el óxido de hierro' : etapa === 'reacciona' ? 'Cada CO toma un oxígeno del Fe₂O₃' : 'Dos átomos de hierro bajan al crisol y tres CO₂ salen por arriba'}.` } };
   }
   const HACE = { torre, flotacion, refino, horno };
-  const VISTA = { torre: [-14, 14, 7.6, 2.1], flotacion: [-22, 24, 7, 1.2], refino: [-32, 22, 5.7, 0.9], horno: [-14, 12, 7.2, 2.1] };
+  const VISTA = { torre: [-14, 14, 7.6, 2.1], flotacion: [-22, 24, 7, 1.2], refino: [-32, 22, 6.6, 0.9], horno: [-14, 12, 7.2, 2.1] };
   function escena(val) {
     const v = Object.assign({ caso: 'torre', T: 200, w: 2, r: 90, t: 0 }, val), e = HACE[v.caso](v), [giro, inclinacion, distancia, cy] = VISTA[v.caso];
     Object.assign(e.datos, { escena: v.caso, caso: v.caso, vista: { giro, inclinacion }, distancia, centro: [0, cy, 0] });
