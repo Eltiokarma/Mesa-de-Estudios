@@ -50,9 +50,9 @@
 
   // ---------- Contornos de los grupos (turquesa): segmentos [p, q], en celdas ----------
   function segmentos(d) {
-    const out = [], pos = d.pos, t = (TAM[d.caso] || [1, 1, 1]).map(x => x / 2 + 0.06);
+    const out = [], pos = d.pos, alto = p => [p[0], p[1] + 0.4, p[2]], t = (TAM[d.caso] || [1, 1, 1]).map(x => x / 2 + 0.06);
     for (const g of lista(d.grupos)) {
-      if (d.caso === 'reloj') { for (let i = g.de; i < g.de + g.cuantas - 1; i++) out.push([pos[i], pos[i + 1]]); continue; }
+      if (d.caso === 'reloj') { for (let i = g.de; i < g.de + g.cuantas - 1; i++) out.push([alto(pos[i]), alto(pos[i + 1])]); continue; }   // el aro, encima de las cuentas
       const a = [Infinity, Infinity, Infinity], b = [-Infinity, -Infinity, -Infinity];
       for (let i = g.de; i < g.de + g.cuantas; i++) for (let e = 0; e < 3; e++) { a[e] = Math.min(a[e], pos[i][e] - t[e]); b[e] = Math.max(b[e], pos[i][e] + t[e]); }
       const q = (x, y, z) => [x ? b[0] : a[0], y ? b[1] : a[1], z ? b[2] : a[2]];

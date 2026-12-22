@@ -2377,7 +2377,9 @@
       const r = l3(v);
       if (r.caso === 'reloj') return [cant(r.N), ' s = ', cif(r.cifras.length > 1 ? r.cifras[0] : 0), ' min ', cif(r.N % 60), ' s, en base ', bas(60)];
       if (r.caso === 'focos') return [cant(r.N), ' = ', num(r.texto, 2)];
-      return [cant(r.N), ' = '].concat(r.cifras.flatMap((c, i) => [i ? ' + ' : '', cif(c), r.valores[i] > 1 ? ` × ${r.valores[i]}` : '']), [' = ', num(r.texto, r.base)]);
+      // En base 5 son hasta cuatro sumandos: va lo que vale cada cifra (125 + 25 + 5 + 2), que cabe a 360 px.
+      const suma = r.caso === 'bombones' ? [r.cifras.map((c, i) => c * r.valores[i]).join(' + ')] : r.cifras.flatMap((c, i) => [i ? ' + ' : '', cif(c), r.valores[i] > 1 ? ` × ${r.valores[i]}` : '']);
+      return [cant(r.N), ' = ', ...suma, ' = ', num(r.texto, r.base)];
     },
     invitaciones: [
       { texto: 'Guarda la misma cantidad en dos lugares, con todo agrupado en los dos.',

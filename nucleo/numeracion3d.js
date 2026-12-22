@@ -24,7 +24,7 @@
 })(typeof self !== 'undefined' ? self : this, function (motor) {
   'use strict';
   const CASOS = ['almacen', 'huevos', 'bombones', 'focos', 'reloj'], N_MAX = 240;
-  const SEP = 0.35, ENTRE = 1.4;                     // hueco entre piezas iguales y entre una clase y la siguiente
+  const SEP = 0.35, ENTRE = 2.4;                     // hueco entre piezas iguales y entre una clase y la siguiente
   const R_RELOJ = 6.2, PISO_RELOJ = 1.7, FOCOS = 8, Z_FOCO = 3.2;
   // Una pieza de orden k mide w × h × d y su unidad j va en rel(j) (centro, desde su esquina de atrás, abajo e izquierda).
   const uno = { w: 1, h: 1, d: 1, rel: () => [0.5, 0.5, 0.5] };
@@ -62,8 +62,8 @@
   // clases: { k, n, x } (cuántas piezas de cada orden y el medio de su sitio).
   function nivel(caso, N, L) {
     const G = LUGAR[caso], b = G.base;
-    if (caso === 'focos') return L ? focos(N) : { pos: sueltas(N, -4), grupos: [], clases: [{ k: 0, n: N, x: 0, z: 3 }] };
-    if (L === 0) return { pos: sueltas(N), grupos: [], clases: [{ k: 0, n: N, x: 0, z: 7.4 }] };
+    if (caso === 'focos') return L ? focos(N) : { pos: sueltas(N, -4), grupos: [], clases: [{ k: 0, n: N, x: 0, z: 5.4 }] };
+    if (L === 0) return { pos: sueltas(N), grupos: [], clases: [{ k: 0, n: N, x: 0, z: 8.6 }] };
     if (caso === 'reloj') return reloj(N);
     const pos = [], grupos = [], clases = []; let i0 = 0, x0 = 0, resto = N;
     for (let k = L; k >= 0; k--) {
@@ -77,8 +77,9 @@
         for (let u = 0; u < v; u++) { const r = P.rel(u); pos.push([x + r[0], y + r[1], z + r[2]]); }
         i0 += v;
       }
-      const w = n ? ancho : 1.6;
-      clases.push({ k, n, x: x0 + w / 2, z: caso === 'almacen' ? 6.6 : 4.6 }); x0 += w + ENTRE;
+      const w = n ? Math.max(ancho, 1.8) : 1.8;
+      clases.push({ k, n, x: x0 + w / 2, z: (caso === 'almacen' ? 6 : 4) + (caso === 'huevos' ? Number(clases.length > 1) : clases.length % 2) * 2.2 });   // en dos filas: así no se pisan
+      x0 += w + ENTRE;
     }
     const cx = (x0 - ENTRE) / 2;
     pos.forEach(p => { p[0] -= cx; }); clases.forEach(c => { c.x -= cx; });
@@ -102,13 +103,16 @@
     return { pos, grupos, clases: [{ k: 1, n: m, x: 0 }, { k: 0, n: N % 60, x: 0 }] };
   }
 
+  // El rótulo de los segundos va afuera de la última cuenta; el de los minutos, al otro lado.
+  const puntaReloj = (N, lado) => { const a = N * Math.PI / 30, r = lado * (R_RELOJ + 2); return [r * Math.sin(a), 1 + N / 60 * PISO_RELOJ, -r * Math.cos(a)]; };
+
   const suave = u => u * u * (3 - 2 * u);
   const nombre = (caso, k, n) => LUGAR[caso].nombres[k][n === 1 ? 0 : 1];
   // El numeral como se escribe a mano: una cifra de dos símbolos va entre paréntesis, 1(11)5.
   const textoDe = cifras => cifras.map(c => (c > 9 ? `(${c})` : String(c))).join('');
-  const VISTA = { almacen: { giro: -28, inclinacion: 30 }, huevos: { giro: -26, inclinacion: 28 }, bombones: { giro: -28, inclinacion: 26 }, focos: { giro: -24, inclinacion: 26 }, reloj: { giro: -18, inclinacion: 38 } };
+  const VISTA = { almacen: { giro: -28, inclinacion: 30 }, huevos: { giro: -26, inclinacion: 28 }, bombones: { giro: -28, inclinacion: 26 }, focos: { giro: -24, inclinacion: 26 }, reloj: { giro: -18, inclinacion: 50 } };
   const CENTRO = { almacen: [0, 1.4, 0], huevos: [0, 1.6, 0], bombones: [0, 1.8, 0], focos: [0, 2.2, -1.5], reloj: [0, 2.2, 0] };
-  const DIST = { almacen: 8.6, huevos: 8.4, bombones: 8.4, focos: 8.6, reloj: 6.6 };
+  const DIST = { almacen: 8.6, huevos: 8.4, bombones: 8.4, focos: 8.6, reloj: 7.9 };
 
   function escena(val) {
     const caso = CASOS.includes(val.caso) ? val.caso : 'almacen', G = LUGAR[caso];
@@ -120,15 +124,15 @@
     const cifras = cifrasDe(N, G.base), valores = cifras.map((c, i) => G.base ** (cifras.length - 1 - i));
     const junto = L === G.etapas, texto = textoDe(cifras), suelto = L === 0 ? 1 - u : 0;
     const rotulos = mueve ? [] : caso === 'focos' && junto
-      ? A.clases.map(c => ({ texto: String(c.n), color: 'c-o', en: [c.x, 3.3, c.z] })).concat(A.clases.map(c => ({ texto: String(2 ** c.k), color: 'c-i', en: [c.x, -0.7, c.z + 1.4] })))
-      : caso === 'reloj' && junto ? A.clases.map(c => ({ texto: c.k ? `${c.n} min` : `${c.n} s`, color: 'c-o', en: c.k ? [-3.6, 9.2, 0] : [3.6, 9.2, 0] }))
-        : A.clases.map(c => ({ texto: `${c.n} ${nombre(caso, c.k, c.n)}`, color: L ? 'c-o' : 'c-f', en: [c.x, -0.4, c.z] }));
+      ? A.clases.map(c => ({ texto: String(c.n), color: 'c-o', en: [c.x, 3.3, c.z] })).concat(A.clases.map(c => ({ texto: String(2 ** c.k), color: 'c-i', en: [c.x, 0.4, c.z + 2.3] })))
+      : caso === 'reloj' && junto ? A.clases.map(c => ({ texto: c.k ? `${c.n} min` : `${c.n} s`, color: 'c-o', en: puntaReloj(N, c.k ? -1 : 1) }))
+        : A.clases.map(c => ({ texto: `${c.n} ${nombre(caso, c.k, c.n)}`, color: L ? 'c-o' : 'c-f', en: [c.x, 0.4, c.z] }));
     const suma = cifras.map((c, i) => (valores[i] === 1 ? `${c}` : `${c} × ${valores[i]}`)).join(' + ');
     const alt = `${N} ${nombre(caso, 0, N)} en base ${G.base}` + (L === 0 ? ', todavía sin agrupar.'
       : junto ? (caso === 'reloj' ? `: ${cifras.length > 1 ? cifras[0] : 0} min y ${N % 60} s.` : `: ${suma}; se escribe ${texto} en base ${G.base}.`)
         : `: ${A.clases.map(c => `${c.n} ${nombre(caso, c.k, c.n)}`).join(', ')}; todavía se puede agrupar.`);
     const datos = { escena: caso, caso, N, vista: VISTA[caso], distancia: DIST[caso], centro: CENTRO[caso], pos, grupos: A.grupos, suelto, junto,
-      cifras: caso === 'focos' ? A.clases.map(c => c.n) : cifras, segundos: caso === 'reloj' ? (junto ? N % 60 : 0) : null, rotulos, alt };
+      cifras: caso === 'focos' ? focos(N).clases.map(c => c.n) : cifras, segundos: caso === 'reloj' ? (junto ? N % 60 : 0) : null, rotulos, alt };
     return { datos, caso, N, base: G.base, cifras, valores, suma, texto, nivel: L, mueve, junto, clases: A.clases, quieto: !mueve };
   }
 
