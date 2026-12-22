@@ -28,7 +28,7 @@
   const OBJ = {
     cemento: '#c6c2bd', cementoOsc: '#a9a5a2', pasto: '#c3d3a4', tierra: '#a08f7c', hoja: '#a5c48c', tronco: '#978b81', ladrillo: '#dbb5a2', junta: '#f0e3d8',
     aluminio: '#a3adb8', piso: '#d9d2c8', muro: '#f0e4cf', teja: '#c99a8b', puerta: '#8b7a70', vidrio: '#a9d3e8', tabla: '#5f86c4', rueda: '#f3efe6',
-    gato: '#565260', gatoClaro: '#efe9e2', paloma: '#b9c0d0', pico: '#f0c95a', cometa: '#f4cf57', cometa2: '#6fa8dc', papel: '#fffdf6', piel: '#d9a98a', polo: '#6d8fd0', pantalon: '#4c5470',
+    gato: '#4a4052', gatoClaro: '#efe9e2', paloma: '#b9c0d0', pico: '#f0c95a', cometa: '#f4cf57', cometa2: '#6fa8dc', papel: '#6fa8dc', piel: '#d9a98a', polo: '#6d8fd0', pantalon: '#6a6f9c',
     carton: '#dcc09a', cartonOsc: '#b59a78', mesa: '#cdb8a0', cuenta: '#7a9fe0', lapiz: '#f0cf62', punta: '#4a4450',
   };
   const lista = x => (Array.isArray(x) ? x : []);
@@ -157,9 +157,9 @@
       }
       if (d.caso === 'rampa') prisma([A, C, B], -FONDO_RAMPA, -0.02, 'cemento');
       if (d.caso === 'escalera') {
-        const an = 0.21, m = peldanos(d);
-        for (const z of [-an, an]) tubo(V([A[0], A[1], z]), V([B[0], B[1], z]), 0.032 * k, 'aluminio');
-        for (let i = 0; i < m; i++) { const s = (i + 0.6) / m, p = [A[0] + (B[0] - A[0]) * s, B[1] * s]; tubo(V([p[0], p[1], -an]), V([p[0], p[1], an]), 0.02 * k, 'aluminio'); }
+        const an = 0.28, m = peldanos(d);
+        for (const z of [-an, an]) tubo(V([A[0], A[1], z]), V([B[0], B[1], z]), 0.045 * k, 'aluminio');
+        for (let i = 0; i < m; i++) { const s = (i + 0.6) / m, p = [A[0] + (B[0] - A[0]) * s, B[1] * s]; tubo(V([p[0], p[1], -an]), V([p[0], p[1], an]), 0.028 * k, 'aluminio'); }
       }
       if (d.caso === 'techo') {
         prisma([A, B, [-A[0], A[1]]], -FONDO_CASA + 0.1, -0.12, 'muro');
@@ -181,7 +181,7 @@
         for (const i of [2, 4]) pon(new T.OctahedronGeometry(0.11 * r), i === 2 ? 'cometa' : 'cometa2', cola[i], null, co);
         co.position.copy(V(B)); co.rotation.set(0, -0.5, -0.25); grupo.add(co);
         // Una niña de 1,3 m mira la cometa: sirve para comparar tamaños.
-        const x = A[0] - 0.55, z = 0.35;
+        const x = A[0] - 0.75, z = 1;
         for (const s of [-0.08, 0.08]) tubo(V([x, 0, z + s]), V([x, 0.55, z + s]), 0.055 * k, 'pantalon');
         const torso = pon(new T.SphereGeometry(0.2 * k, 14, 10), 'polo', V([x, 0.8, z])); torso.scale.set(0.8, 1.45, 0.95);
         pon(new T.SphereGeometry(0.14 * k, 14, 10), 'piel', V([x + 0.02, 1.18, z]));
@@ -201,25 +201,26 @@
       const cara = new T.Mesh(geoT, new T.MeshBasicMaterial({ color: new T.Color('#fffaf0'), side: T.DoubleSide, transparent: true, opacity: 0.42, depthTest: false }));
       cara.renderOrder = 8; grupo.add(cara);
       const tinte = c => (c === null ? tinta : color(c));
-      const cen = a3.clone().add(b3).add(c3).multiplyScalar(1 / 3);
       for (const l of d.lados) sobre(tubo(V(l.de), V(l.a), 0.038, tinte(l.color)));
       for (const p of [a3, b3, c3]) sobre(pon(new T.SphereGeometry(0.038, 10, 8), tinta, p), 11);
       // Esquina recta en C (en el plano del triángulo).
       const q = 0.17, i1 = u.clone().multiplyScalar(-q), i2 = arriba.clone().multiplyScalar(q);
       for (const [p, r] of [[c3.clone().add(i1), c3.clone().add(i1).add(i2)], [c3.clone().add(i1).add(i2), c3.clone().add(i2)]]) sobre(tubo(p, r, 0.013, tinta));
       // Arco del ángulo que se mira, del lado adyacente a la hipotenusa.
-      const v0 = V(d.angulo.en), hacia = d.arriba ? c3 : c3, e1 = hacia.clone().sub(v0).normalize(), e2 = (d.arriba ? a3 : b3).clone().sub(v0).normalize();
+      const v0 = V(d.angulo.en), e1 = c3.clone().sub(v0).normalize(), e2 = (d.arriba ? a3 : b3).clone().sub(v0).normalize();
       const w = rad(d.angulo.grados), R = 0.42, pts = [];
       for (let i = 0; i <= 14; i++) { const t = i / 14; pts.push(v0.clone().addScaledVector(e1, R * Math.sin(w * (1 - t)) / Math.sin(w)).addScaledVector(e2, R * Math.sin(w * t) / Math.sin(w))); }
       sobre(pon(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 20, 0.026, 8), color('c-h')), 12);
 
       // ---------- Rótulos: hacia afuera del triángulo ----------
-      const fuera = (p, s) => p.clone().addScaledVector(p.clone().sub(cen).normalize(), s);
+      const ezT = u.clone().cross(arriba);
       for (const l of d.lados) {
-        const m = V(l.de).lerp(V(l.a), 0.5), nr = l.id === 'base' ? arriba.clone().negate() : l.id === 'alto' ? u.clone() : u.clone().multiplyScalar(-Math.sin(rad(d.g))).addScaledVector(arriba, Math.cos(rad(d.g)));
-        h.etiqueta(m.addScaledVector(nr, l.id === 'alto' ? 0.5 : 0.34), l.rotulo, l.color ? { color: l.color } : {});
+        // La base, delante del triángulo y no debajo: bajo el piso, el rótulo quedaría atenuado. En el techo no hay piso.
+        // Por lo mismo, en la escalera el lado de la pared se rotula delante del muro; en la rampa, H deja libre a la patineta.
+        const m = V(l.de).lerp(V(l.a), l.id === 'hip' && d.caso === 'rampa' ? 0.2 : 0.5), nr = l.id === 'base' ? (d.caso === 'techo' ? arriba.clone().multiplyScalar(-0.7) : ezT.clone().multiplyScalar(1.25).addScaledVector(arriba, 0.1)) : l.id === 'alto' ? (d.caso === 'escalera' ? ezT.clone().multiplyScalar(1.9).addScaledVector(u, -0.1) : u.clone()) : u.clone().multiplyScalar(-Math.sin(rad(d.g))).addScaledVector(arriba, Math.cos(rad(d.g)));
+        h.etiqueta(m.addScaledVector(nr, l.id === 'alto' ? 0.5 : l.id === 'hip' ? 0.62 : 0.5), l.rotulo, l.color ? { color: l.color } : {});
       }
-      h.etiqueta(fuera(v0, 0.36), d.angulo.rotulo, { color: 'c-h' });
+      h.etiqueta(d.arriba ? v0.clone().addScaledVector(u, -0.3).addScaledVector(arriba, 0.34) : v0.clone().addScaledVector(u, -0.42).addScaledVector(arriba, 0.16), d.angulo.rotulo, { color: 'c-h' });
 
       // ---------- El viajero y su plomada ----------
       const via = new T.Group(), parte = (geo, c, p, esc) => { const m = pon(geo, c, p ? new T.Vector3(...p) : null, null, via); if (esc) m.scale.set(...esc); return m; };
@@ -240,7 +241,7 @@
         const co = parte(new T.ConeGeometry(0.075, 0.24, 8), 'gato', [-0.24, y + 0.15, z], [1, 1, 0.5]); co.rotation.z = -Math.PI / 2 + 0.15;
         parte(new T.BoxGeometry(0.05, 0.05, 0.1), 'pico', [0.02, y + 0.02, z]);
       } else if (d.caso === 'cometa') {
-        const di = parte(new T.CylinderGeometry(0.24, 0.24, 0.02, 24), 'papel'); di.rotation.z = Math.PI / 2;
+        const di = parte(new T.CylinderGeometry(0.3, 0.3, 0.03, 24), 'papel'); di.rotation.z = Math.PI / 2;
       } else bola(2, 'cuenta');
       // Eje x del viajero: hipotenusa arriba; y: hacia afuera del objeto.
       const ex = b3.clone().sub(a3).normalize(), ez = u.clone().cross(arriba), ey = ez.clone().cross(ex);

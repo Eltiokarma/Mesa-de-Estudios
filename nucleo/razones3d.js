@@ -38,24 +38,24 @@
   const MURO = 2.2;            // alto de las paredes de la casa (m)
   const GIRO_CAJA = 40;        // la diagonal del piso de la caja forma 40° con su lado de adelante
   const VISTA = {
-    rampa: { giro: -28, inclinacion: 14 }, escalera: { giro: -32, inclinacion: 12 }, techo: { giro: -26, inclinacion: 12 },
-    cometa: { giro: -24, inclinacion: 10 }, caja: { giro: 28, inclinacion: 20 },
+    rampa: { giro: 30, inclinacion: 18 }, escalera: { giro: 34, inclinacion: 14 }, techo: { giro: -26, inclinacion: 12 },
+    cometa: { giro: -24, inclinacion: 10 }, caja: { giro: -28, inclinacion: 20 },   // de canto a propósito: el triángulo se descubre al girar
   };
   const f = (x, d = 2) => String(Number(x.toFixed(d))).replace('.', ',').replace('-', '−');
   const mas = (p, u, s) => [p[0] + u[0] * s, p[1] + u[1] * s, p[2] + u[2] * s];
 
   // Lo que hay que encuadrar (ancho y alto en unidades del caso) y su centro.
   function cuadro(caso, base, alto) {
-    if (caso === 'techo') return { w: 2 * base + 0.8, h: alto + MURO + 0.3, c: [0, (alto + MURO) / 2, -0.8] };
+    if (caso === 'techo') return { w: 2.05 * base + 0.9, h: alto + MURO + 0.3, c: [-0.2 * base, (alto + MURO) / 2, -0.8] };
     if (caso === 'escalera') return { w: base + 1.6, h: alto + 0.9, c: [0.1, (alto + 0.5) / 2, 0] };
     if (caso === 'cometa') return { w: base + 1.6, h: alto + 1.4, c: [0, (alto + 0.4) / 2, 0] };
-    if (caso === 'caja') return { w: base * 1.25 + 8, h: alto + 14, c: [0, alto / 2, 0] };
+    if (caso === 'caja') return { w: base * 1.5 + 8, h: alto * 1.15 + 16, c: [0, alto / 2, 0] };
     return { w: base + 1.3, h: alto + 1, c: [0, alto / 2, -0.3] };
   }
   // El encuadre (con la escala, para no perder el giro del alumno) sigue a la figura solo en parte: al crecer k, el
   // objeto también se ve más grande.
   function encuadre(caso, g, k) {
-    const r = n => { const q = cuadro(caso, H0[caso] * n * Math.cos(g * RAD), H0[caso] * n * Math.sin(g * RAD)); return Math.max(q.w, q.h * 1.2); };
+    const r = n => { const q = cuadro(caso, H0[caso] * n * Math.cos(g * RAD), H0[caso] * n * Math.sin(g * RAD)); return Math.max(q.w, q.h * 1.3); };
     return 0.6 * r(k) + 0.4 * r(2);
   }
 

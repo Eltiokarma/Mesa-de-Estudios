@@ -2556,18 +2556,19 @@
   const e3 = v => razones3d().escena(v);
   const mesaEscondido3d = {
     id: 'triangulo-escondido-3d', titulo: 'El triángulo escondido', pieza: 'trig-razones-3d',
-    consigna: 'Elige un objeto y gíralo hasta ver su triángulo de frente. Cambia el ángulo que miras y el tamaño: ¿qué lado es ahora el opuesto?',
+    consigna: 'Gira el objeto hasta ver su triángulo de frente. Quien recorre la hipotenusa forma otro más chico. Cambia el ángulo que miras: ¿cambia el opuesto?',
     controles: [
       { id: 'caso', etiqueta: 'Objeto', opciones: [{ valor: 'rampa', texto: 'Rampa' }, { valor: 'escalera', texto: 'Escalera' }, { valor: 'techo', texto: 'Techo' }, { valor: 'cometa', texto: 'Cometa' }, { valor: 'caja', texto: 'Caja' }], inicio: 'rampa' },
       { id: 'desde', etiqueta: 'Ángulo que miras', opciones: [{ valor: 'abajo', texto: 'θ, abajo' }, { valor: 'arriba', texto: 'α, arriba' }], inicio: 'abajo' },
-      { id: 'g', etiqueta: 'θ', color: 'c-h', min: 15, max: 65, paso: 5, inicio: 25, unidad: '°', decimales: 0 },
+      { id: 'g', etiqueta: 'θ', color: 'c-h', min: 15, max: 65, paso: 5, inicio: 40, unidad: '°', decimales: 0 },
       { id: 'k', etiqueta: 'Tamaño', min: 1, max: 2, paso: 0.5, inicio: 1, unidad: 'veces', decimales: 1 },
       { id: 't', etiqueta: 'Recorrido', min: 0.2, max: 1, paso: 0.05, inicio: 0.4, decimales: 2, auto: { velocidad: 0.16, modo: 'rebota' } },
     ],
     dibujo: v => ({ datos: e3(v).datos, estado: {} }),
     lectura: v => {
-      const r = e3(v), d = r.unidad === 'cm' ? 1 : 2;
-      return ['sen ', { v: 'c-h', t: r.letra }, ' = ', { v: 'c-o', t: f(r.co, d) }, ` ÷ ${f(r.h, d)} ≈ ${f(r.sen, 3)};  hasta ${r.viajero}: `, { v: 'c-o', t: f(r.chico.op, d) }, ` ÷ ${f(r.chico.hip, d)}`];
+      // El triángulo chico lleva un decimal más: con dos, el cociente que haría el alumno no siempre daría lo mismo.
+      const r = e3(v), d = r.unidad === 'cm' ? 1 : 2, s = f(r.sen, 2);
+      return ['sen ', { v: 'c-h', t: r.letra }, ' ≈ ', { v: 'c-o', t: f(r.co, d) }, ` ÷ ${f(r.h, d)} ≈ ${s};  hasta ${r.viajero}: `, { v: 'c-o', t: f(r.chico.op, d + 1) }, ` ÷ ${f(r.chico.hip, d + 1)} ≈ ${s}`];
     },
     invitaciones: [
       { texto: 'Guarda el mismo objeto en dos tamaños, sin cambiar el ángulo. Compara sus senos.',
@@ -2576,7 +2577,7 @@
         pista: 'Guarda un caso, cambia solo el tamaño y guarda otro.' },
       { texto: 'En la escalera, haz que el piso sea el cateto opuesto.',
         logrado: v => v.caso === 'escalera' && v.desde === 'arriba',
-        bien: 'Desde α, el piso queda enfrente y la pared toca al ángulo. La escalera sigue siendo la hipotenusa.',
+        bien: 'Desde α, el piso queda enfrente. La escalera sigue siendo la hipotenusa.',
         pista: 'El opuesto es el que no toca al ángulo que miras: prueba con el otro ángulo.' },
       { texto: 'Haz que el cateto opuesto mida justo la mitad de la hipotenusa.',
         logrado: v => casi(e3(v).sen, 0.5),
@@ -2584,7 +2585,7 @@
         pista: 'La lectura divide el opuesto entre la hipotenusa: busca 0,5.' },
       { texto: 'En la caja, haz que la arista vertical mida más que la diagonal del piso.',
         logrado: v => v.caso === 'caja' && e3({ ...v, desde: 'abajo' }).tan > 1,
-        bien: 'Con θ mayor que 45°, la caja es más alta que su diagonal del piso. Gírala para comprobarlo.',
+        bien: 'Desde θ, el opuesto ya supera al adyacente. Gira la caja para comprobarlo.',
         pista: 'Aumenta θ y gira la caja hasta ver el triángulo de frente.' },
       { texto: 'Guarda dos objetos distintos con el mismo seno.',
         logrado: (v, gs) => gs.some(a => gs.some(b => a.caso !== b.caso && casi(e3(a).sen, e3(b).sen))),
@@ -2646,11 +2647,6 @@
         simple: 'El lado largo, el que queda frente a la esquina recta.',
         formas: ['hipotenusa', 'hipotenusas'], ver: ['teorema de Pitágoras'],
         ejemplos: ['La escalera apoyada en la pared.', 'El cable que va de la punta del poste hasta la estaca.', 'Catetos 6 y 8: mide √(36 + 64) = 10.'] },
-      // De la mesa 3D (22 dic): la caja con la varilla.
-      { termino: 'diagonal de una caja', def: 'Segmento que une dos esquinas opuestas de una caja pasando por su interior.',
-        simple: 'La varilla más larga que cabe dentro de la caja, de esquina a esquina.',
-        formas: ['diagonal de una caja', 'diagonal de la caja'], ver: ['hipotenusa'],
-        ejemplos: ['Una caja de 3 cm, 4 cm y 12 cm: su diagonal mide 13 cm.', 'Un paraguas largo guardado en una caja, de una esquina de abajo a la contraria de arriba.', 'Un hilo tenso desde un rincón del piso hasta el rincón contrario del techo de un cuarto.'] },
       { termino: 'ángulo agudo', def: 'Ángulo que mide más de 0° y menos de 90°.',
         formas: ['ángulo agudo', 'ángulos agudos', 'agudo', 'agudos'], ver: ['ángulos complementarios'],
         ejemplos: ['25° y 65° lo son; 90° y 120°, no.', 'El ángulo entre una escalera apoyada y el piso.', 'Los dos ángulos de una escuadra que no son el recto.'] },
