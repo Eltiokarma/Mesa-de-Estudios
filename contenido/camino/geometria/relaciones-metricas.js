@@ -13,7 +13,7 @@
   const TRAMOS = [[4, 9], [2, 8], [3, 12], [9, 16], [4, 16], [5, 20], [8, 18], [9, 25], [16, 25], [12, 27]];
   const ALTURAS = [[4, 9], [2, 8], [3, 12], [9, 16], [4, 16], [5, 20], [8, 18], [9, 25]];
 
-  const semicircunferencia = { id: 'semicircunferencia', nombre: 'El rectángulo escondido en la semicircunferencia',
+  const semicircunferencia = { id: 'semicircunferencia', nombre: 'El ángulo recto escondido en la semicircunferencia',
     senal: 'Un segmento cae perpendicular al diámetro de una semicircunferencia.',
     regla: ['ángulo recto en P  ⇒  PH² = AH · HB'],
     generar(rng) {
@@ -80,7 +80,7 @@
         a: [[[X2, ` = ${n} · (${m} + ${n})`]], [[X2, ` = ${m} · ${n}`], 'El producto de los dos tramos da la altura al cuadrado, y x es un cateto.'], [[X2, ` = ${m} · (${m} + ${n})`], `El tramo de ${m} toca al otro cateto. Cada cateto usa la proyección que lo toca.`]],
         m: [[[cua(c), ` = ${b} · `, X]], [[X2, ` = ${c} · ${b}`], 'El que va al cuadrado es el cateto, porque es lado de los dos triángulos semejantes.'], [[cua(c), ' = ', X, ` · (${b} − `, X, ')'], 'El producto de los dos tramos da la altura al cuadrado, y aquí conoces el cateto.']],
       }[tipo].map(([ec, porque]) => (porque ? { ec, porque } : { ec, bien: true }));
-      return { pide: 'El triángulo ABC es rectángulo en B y BH es su altura. Halla x.', clave: `${tipo}-${m}-${n}`,
+      return { pide: `El triángulo ABC es rectángulo en B y BH es su altura${tipo === 'm' ? `, con AC = ${b}` : ''}. Halla x.`, clave: `${tipo}-${m}-${n}`,
         figura: { puntos: p, dibujo: [{ seg: ['A', 'B'], ...l('c', c, tipo === 'm') }, { seg: ['B', 'C'], ...l('a', a) }, { seg: ['A', 'H'], ...l('m', m, true) }, { seg: ['H', 'C'], ...l('n', n, tipo !== 'm') },
           ...(tipo === 'm' ? [{ seg: ['K', 'L'], largo: s(b), sinPuntos: true, punteado: true }] : []),
           { seg: ['B', 'H'], ...l('h', h, tipo === 'n') }, { recto: ['A', 'B', 'C'] }, { recto: ['B', 'H', 'C'] }] },
@@ -171,7 +171,7 @@
             { texto: `${R + r}, la suma de los radios`, porque: 'H está entre O y A. A OA hay que quitarle HA, que mide lo mismo que PB.' },
             { texto: `${R}, el radio mayor completo`, porque: 'El radio completo es OA. H queda antes de llegar a la tangente.' }],
           queda: { dibuja: [{ seg: ['O', 'H'], largo: s(R - r) }] } }],
-        cierre: { texto: 'HP mide lo mismo que AB. En el triángulo OHP, x es un cateto y OP es la hipotenusa.', ec: [X, ' = ', { raiz: [cua(d), ' − ', cua(R - r)] }, ` = ${t}`] },
+        cierre: { texto: `${toca ? `Como las circunferencias se tocan, OP = ${R} + ${r} = ${d}. ` : ''}HP mide lo mismo que AB. En el triángulo OHP, x es un cateto y OP es la hipotenusa.`, ec: [X, ' = ', { raiz: [cua(d), ' − ', cua(R - r)] }, ` = ${t}`] },
         comprobar: () => casi(G.dist(p.O, p.P), d) && casi(G.dist(p.A, p.B), t) && d * d - (R - r) ** 2 === t * t && (!toca || R + r === d) };
     } };
 
@@ -217,7 +217,10 @@
     generar(rng) {
       let [u, v, c] = rng.elegir([[3, 4, 5], [6, 8, 10], [9, 12, 15], [12, 16, 20], [15, 20, 25], [30, 40, 50], [5, 12, 13], [8, 15, 17], [20, 21, 29]]); if (rng.moneda()) [u, v] = [v, u];
       const pideAltura = [15, 20, 25, 50].includes(c) && (u * v) % c === 0 && rng.moneda();
-      const b = Math.max(1, Math.round(c * rng.elegir([0.2, 0.28, 0.35, 0.4]))), h = u * v / c, cx = u * u / c;
+      const h = u * v / c, cx = u * u / c;
+      // La base menor cabe sobre la mayor (B no queda a la izquierda de A ni C a la derecha de D): el trapecio se ve como trapecio.
+      const bases = [...new Set([0.1, 0.15, 0.2, 0.28, 0.35, 0.4].map(k => Math.max(1, Math.round(c * k))))].filter(z => z <= 0.9 * Math.min(cx, c - cx));
+      const b = rng.elegir(bases);
       const p = { A: O, C: [cx, h], E: [c, 0], B: [cx - b, h], D: [c - b, 0], F: [cx, 0] }; p.O = G.corte(p.A, p.C, p.B, p.D);
       p.Q = G.suma(p.C, G.resta(p.A, p.B)); p.V = G.corte(p.O, G.suma(p.O, [1, 0]), p.A, p.B); p.W = G.corte(p.O, G.suma(p.O, [1, 0]), p.C, p.D);
       return { pide: `BC es paralela a AD. Las diagonales son perpendiculares, con AC = ${u} y BD = ${v}. Halla x.`, clave: `${u}-${v}-${b}-${pideAltura}`,
@@ -234,11 +237,15 @@
             { texto: 'Isósceles, porque CA y CE salen de C', porque: `CE mide lo mismo que BD: ${v}. AC mide ${u}, así que no son iguales.` },
             { texto: 'Rectángulo en E, porque CE baja hasta la base', porque: 'CE baja inclinada, igual que BD. Con AD no forma un ángulo recto.' }],
           queda: { dibuja: [{ poli: ['A', 'C', 'E'] }, { recto: ['A', 'C', 'E'] }] } },
-          { pregunta: '¿A qué es igual AE?', opciones: [
+          pideAltura ? { pregunta: '¿Qué es x en el triángulo ACE?', opciones: [
+            { texto: 'La altura que baja a la hipotenusa AE', bien: true },
+            { texto: 'La mitad de la hipotenusa AE', porque: 'Eso mide la mediana que sale de C. x cae perpendicular a AE y es más corta.' },
+            { texto: 'Un cateto, igual que AC', porque: 'Los catetos son AC y CE, que forman el ángulo recto. x baja de C a la hipotenusa.' }] }
+          : { pregunta: '¿A qué es igual AE?', opciones: [
             { texto: 'A la suma de las dos bases', bien: true },
             { texto: 'Al doble de la base mayor', porque: 'DE mide lo mismo que BC, la base menor, porque BCED es un paralelogramo.' },
             { texto: 'A la suma de las diagonales', porque: 'Las diagonales son los catetos AC y CE. La hipotenusa es menor que su suma.' }] }],
-        cierre: pideAltura ? { texto: 'x es la altura a la hipotenusa: cateto por cateto es hipotenusa por altura.', ec: [`AE = ${c}   ·   `, X, ' = ', { frac: [`${u} · ${v}`, s(c)] }, ` = ${h}`] }
+        cierre: pideAltura ? { texto: `Por Pitágoras, AE mide ${c}. Cateto por cateto es igual a hipotenusa por altura.`, ec: [`AE = ${c}   ·   `, X, ' = ', { frac: [`${u} · ${v}`, s(c)] }, ` = ${h}`] }
           : { texto: `Por Pitágoras, AE mide ${c}. Al quitarle la base menor queda x.`, ec: [X, ` = ${c} − ${b} = ${c - b}`] },
         comprobar: () => casi(G.dist(p.A, p.C), u) && casi(G.dist(p.B, p.D), v) && casi(G.angulo(p.A, p.O, p.D), 90) && casi(pideAltura ? G.dist(p.C, p.F) : G.dist(p.A, p.D), pideAltura ? h : c - b) && (!pideAltura || casi(h, Math.round(h))) };
     } };
