@@ -1894,7 +1894,59 @@
     return { pieza: 'quim-reaccion', datos: { vista: 'inventario', ecuacion: [...terminosF(sinE(r.izq)), ' + ', ELc(`${v.n} e⁻`), ' → ', ...terminosF(sinE(r.der))],
       filas: [{ et: 'carga', colorEt: 'h', izq: [CARGA(sgC(qi))], der: [CARGA(sgC(qd))], igual: qi === qd }],
       alt: `${bonita(SEMI[v.k][0])} → ${bonita(SEMI[v.k][1])} con ${v.n} electrones: carga ${sgC(qi)} a la izquierda y ${sgC(qd)} a la derecha.` }, estado: {} }; };
+  // Mesa 3D (Mesa 7, 22 dic 2026; docs/3d.md): cinco reacciones en una balanza de dos platos, cada una con su lugar. El alumno
+  // pone los coeficientes; si los átomos cuadran, los de la izquierda se reacomodan en su propia bandeja y la balanza sigue a
+  // nivel. Cuenta, masa e inclinación salen de nucleo/balance3d.js con el motor de la escena (regla 1): la figura, la lectura
+  // y los retos usan el mismo número. Átomos con la paleta de elementos; los coeficientes, en violeta.
+  const balance3d = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/balance3d.js') : self.Balance3D);
+  const mide3 = v => balance3d().medir(v);
+  const mismo3 = (p, q) => p.caso === q.caso && p.a === q.a && p.b === q.b && p.c === q.c;
+  const sobran3 = o => { const l = Object.entries(o), una = l.length === 1 && l[0][1] === 1; return `${una ? 'sobra' : 'sobran'} ${l.map(([e, n]) => `${n} ${e}`).join(', ').replace(/, ([^,]*)$/, ' y $1')}`; };
+  const mesaBalanza3d = {
+    id: 'balanza-3d', titulo: 'La balanza de los átomos', pieza: 'quim-balance-3d',
+    consigna: 'Cambia a, b y c hasta que los átomos cuadren: la reacción ocurre sola, en cámara lenta. Gira para contar las moléculas de atrás.',
+    controles: [
+      { id: 'caso', etiqueta: 'Reacción', inicio: 'metano', opciones: [{ valor: 'metano', texto: 'Hornilla' }, { valor: 'agua', texto: 'Cohete' },
+        { valor: 'amoniaco', texto: 'Fertilizante' }, { valor: 'hierro', texto: 'Clavo' }, { valor: 'oxigenada', texto: 'Agua oxigenada' }] },
+      { id: 'a', etiqueta: 'a', color: 'c-f', min: 1, max: 4, paso: 1, inicio: 1, decimales: 0 },
+      { id: 'b', etiqueta: 'b', color: 'c-f', min: 1, max: 4, paso: 1, inicio: 1, decimales: 0 },
+      { id: 'c', etiqueta: 'c', color: 'c-f', min: 1, max: 4, paso: 1, inicio: 1, decimales: 0 },
+      { id: 't', etiqueta: 'tiempo', min: 0, max: 8, paso: 0.1, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 1, modo: 'repite' } },
+    ],
+    dibujo: v => ({ datos: balance3d().escena(v).datos, estado: {} }),
+    lectura: v => {
+      const r = mide3(v);
+      if (r.cuadra) return [`Cuadra: ${f(r.masaIzq, 0)} u en cada bandeja${r.minima ? '' : ', sin enteros mínimos'}`];
+      return [[['Izquierda', r.sobranIzq], ['Derecha', r.sobranDer]].filter(([, o]) => Object.keys(o).length).map(([l, o]) => `${l}: ${sobran3(o)}.`).join(' ')];
+    },
+    invitaciones: [
+      { texto: 'Enciende la hornilla: haz que cuadren los átomos del metano.', logrado: v => v.caso === 'metano' && mide3(v).cuadra,
+        bien: 'Los átomos cambian de pareja sin perderse: por eso la balanza sigue a nivel.',
+        pista: 'El CH₄ trae 4 H: ¿cuántas moléculas de H₂O se arman con ellos?' },
+      { texto: 'Oxida el clavo: balancea el hierro con el oxígeno.', logrado: v => v.caso === 'hierro' && mide3(v).cuadra,
+        bien: 'El clavo oxidado pesa más: ganó los átomos de oxígeno del aire.',
+        pista: 'El O entra de 2 en 2 y sale de 3 en 3.' },
+      { texto: 'En el cohete, deja que sobre solo oxígeno a la izquierda.',
+        logrado: v => { const r = v.caso === 'agua' && mide3(v); return !!r && Object.keys(r.sobranIzq).join() === 'O' && !Object.keys(r.sobranDer).length; },
+        bien: 'Los átomos con halo no tienen pareja al otro lado: la ecuación todavía no está balanceada.',
+        pista: 'Iguala primero el hidrógeno; después sube solo el O₂.' },
+      { texto: 'Encuentra una ecuación que cuadre sin tener los enteros mínimos.', logrado: v => { const r = mide3(v); return r.cuadra && !r.minima; },
+        bien: 'Tiene el doble de todo. Cuadra, pero la ecuación se escribe con los enteros mínimos.',
+        pista: 'Balancea el cohete o el agua oxigenada y duplica los tres coeficientes.' },
+      { texto: 'Guarda dos reacciones balanceadas: una que termine con menos moléculas y otra con más.',
+        logrado: (v, g) => { const c = x => { const r = mide3(x); return r.cuadra ? Math.sign(r.unidadesDer - r.unidadesIzq) : 0; };
+          return c(v) !== 0 && g.some(x => mismo3(x, v)) && g.some(x => c(x) === -c(v)); },
+        testigo: [{ caso: 'amoniaco', a: 1, b: 3, c: 2, t: 0 }, { caso: 'oxigenada', a: 2, b: 2, c: 1, t: 0 }],
+        bien: 'El número de moléculas puede cambiar; el de átomos de cada elemento, nunca.',
+        pista: 'Compara el fertilizante con el agua oxigenada.' },
+      { texto: 'Balancea el fertilizante y pausa justo cuando los átomos se están reacomodando.',
+        logrado: v => { if (v.caso !== 'amoniaco') return false; const p = balance3d().avance(mide3(v).cuadra, v.t); return p > 0.12 && p < 0.92; },
+        bien: 'Mira la cuenta bajo la bandeja: es la misma antes, durante y después.',
+        pista: 'Cada NH₃ lleva 3 H. La reacción va de 2 a 5,5 segundos.' },
+    ],
+  };
   const LAB = [
+    mesaBalanza3d,
     {
       id: 'metano-libre', titulo: 'El metano con todo', pieza: 'quim-particulas',
       consigna: 'El O₂ sube y baja solo; tú cambias los otros tres coeficientes. Busca la ecuación balanceada y otra que cuadre con números más grandes.',
@@ -1952,7 +2004,7 @@
     calidad: 2,
     estado: 'completa',
     requiere: ['/plantillas/balance-reacciones/motor.js', '/nucleo/elementos.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/quim-reaccion.js',
-      '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/recta.js'],
+      '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/recta.js', '/nucleo/balance3d.js', '/nucleo/kit/piezas/quim-balance-3d.js'],
     // Tabla de letras (molde §0.4): cada letra con un solo significado en la unidad.
     letras: { a: 'primer coeficiente desconocido', b: 'segundo coeficiente desconocido',
       c: 'tercer coeficiente desconocido', d: 'cuarto coeficiente desconocido',
@@ -2042,7 +2094,7 @@
     laboratorio: LAB,
     // A qué idea pertenece cada mesa (docs/teoria.md 4g). La escena vieja (plantillas/balance-reacciones) va a «Más mesas del
     // tema» con "rehacer": true en su plantilla.json.
-    laboratorioIdeas: { 'metano-libre': ['tanteo'], 'semirreacciones': ['ion-electron'] },
+    laboratorioIdeas: { 'balanza-3d': ['tanteo'], 'metano-libre': ['tanteo'], 'semirreacciones': ['ion-electron'] },
     ideas: [indicios, clasif, tanteo, redox, cambioEO, ionE],
   };
 });

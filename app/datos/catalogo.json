@@ -1840,7 +1840,9 @@
        "/nucleo/kit/piezas/quim-particulas.js",
        "/nucleo/kit/piezas/quim-reaccion.js",
        "/nucleo/kit/piezas/quim-cadena.js",
-       "/nucleo/kit/piezas/recta.js"
+       "/nucleo/kit/piezas/recta.js",
+       "/nucleo/balance3d.js",
+       "/nucleo/kit/piezas/quim-balance-3d.js"
       ],
       "ideas": 6,
       "titulos": {
