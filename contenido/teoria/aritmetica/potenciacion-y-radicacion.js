@@ -47,11 +47,11 @@
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
   // El motor de plantillas/potenciacion arma el cubo de cubitos y su residuo (regla 1).
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/potenciacion/motor.js'))
-    : fabrica(root.Kit, root.MotorPotenciacion);
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/potenciacion/motor.js'), () => require('../../../nucleo/cuadradoscubos3d.js'))
+    : fabrica(root.Kit, root.MotorPotenciacion, () => root.CuadradosCubos3D);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, MP) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, MP, obras3d) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   const SUPD = '⁰¹²³⁴⁵⁶⁷⁸⁹', sup = x => String(x).split('').map(c => SUPD[+c]).join('');
@@ -2383,7 +2383,47 @@
     filas: PR4.map((p, i) => [String(p), { t: String(es[i]), color: 'i' }, es[i] % 2 === 0 ? 'sí' : 'no', es[i] % 3 === 0 ? 'sí' : 'no']),
     filasMax: 4, cabeza: true,
   });
+  // Mesa «Cuatro construcciones con N piezas» (Mesa 7, 22 dic 2026; docs/3d.md): un patio, unas gradas en esquina, un cubo de cajas
+  // y un queso en capas. Todo sale de nucleo/cuadradoscubos3d.js. N llega a 80 para no mostrar los casos de las Predice
+  // (la bandeja de 9 × 9 y el cubo de 8 × 8 × 8).
+  const o3 = v => obras3d().escena(v);
+  const mesaObras3d = {
+    id: 'obras-3d', titulo: 'Cuatro construcciones con N piezas', pieza: 'ari-cuadrados-cubos-3d',
+    consigna: 'Elige una construcción y cuántas piezas tienes. Se arma sola: en carmín, las que sobran. Gírala y mírala también desde arriba.',
+    controles: [
+      { id: 'caso', etiqueta: 'Construcción', opciones: [{ valor: 'patio', texto: 'Patio' }, { valor: 'gradas', texto: 'Gradas en L' }, { valor: 'cajas', texto: 'Cubo de cajas' }, { valor: 'capas', texto: 'Queso en capas' }], inicio: 'patio' },
+      { id: 'N', etiqueta: 'Piezas (N)', color: 'c-o', min: 4, max: 80, paso: 1, inicio: 30, unidad: '', decimales: 0 },
+      { id: 't', etiqueta: 'Avance', min: 0, max: 1, paso: 0.02, inicio: 1, unidad: '', decimales: 2, auto: { velocidad: 0.16, modo: 'repite' } },
+    ],
+    dibujo: v => ({ datos: o3(v).datos, estado: {} }),
+    lectura: v => { const e = o3(v); return [nu('N'), ` = ${e.N} = `, alK(e.k, e.exp), ' + ', re(e.r), `: faltan ${e.falta}`]; },
+    invitaciones: [
+      { texto: 'Arma un patio de más de 40 losetas sin que sobre ninguna.',
+        logrado: v => v.caso === 'patio' && v.N > 40 && o3(v).r === 0,
+        bien: 'La raíz cuadrada es exacta: N es un cuadrado perfecto.',
+        pista: 'Multiplica un número por sí mismo: 7 × 7 u 8 × 8.' },
+      { texto: 'En el patio, deja la pila a una sola loseta de la punta del poste.',
+        logrado: v => v.caso === 'patio' && o3(v).falta === 1,
+        bien: 'El patio siguiente pide 2k + 1 losetas: pueden sobrar hasta 2k.',
+        pista: 'Busca el número que está justo antes de un cuadrado perfecto.' },
+      { texto: 'Termina las gradas con un marco en L de 11 bloques, sin que sobre nada.',
+        logrado: v => v.caso === 'gradas' && v.N === 36,
+        bien: '1 + 3 + 5 + 7 + 9 + 11 = 36 = 6²: cada marco en L lleva al cuadrado siguiente.',
+        pista: 'Los marcos tienen 1, 3, 5, 7… bloques. Cuenta hasta el de 11.' },
+      { texto: 'Abre un queso en 4 capas iguales, sin que sobre ningún cubo.',
+        logrado: v => v.caso === 'capas' && v.N === 64,
+        bien: '4 capas de 4 × 4 son 64 = 4³: la raíz cúbica de 64 es 4.',
+        pista: 'Cada capa tiene 4 × 4 cubos, y hay 4 capas.' },
+      { texto: 'Con el mismo N, guarda un patio y un cubo de cajas sin sobrantes en ninguno.',
+        logrado: (v, g) => ['patio', 'cajas'].includes(v.caso) && o3(v).r === 0 && mismo(g, v, ['caso', 'N'])
+          && g.some(x => x.N === v.N && x.caso !== v.caso && ['patio', 'cajas'].includes(x.caso) && o3(x).r === 0),
+        bien: '64 = 8² = 4³: es cuadrado y cubo perfecto a la vez.',
+        testigo: [{ caso: 'patio', N: 64, t: 1 }, { caso: 'cajas', N: 64, t: 1 }],
+        pista: 'Prueba los cubos perfectos: 8, 27 y 64. ¿Cuál es también un cuadrado?' },
+    ],
+  };
   const laboratorio = [
+    mesaObras3d,
     {
       id: 'cubo-de-cubitos', titulo: 'El cubo de cubitos', pieza: 'ari-cubitos-3d',
       consigna: 'Gira el cubo con el dedo. Cambia N: los cubitos que no caben en el mayor cubo quedan en carmín.',
@@ -2492,7 +2532,7 @@
       a: 'el comienzo del tramo', b: 'el final del tramo',
       x: 'una aproximación de la raíz',
     },
-    requiere: ['/nucleo/kit/piezas/arit-cuadrado.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-calculadora.js', '/nucleo/kit/piezas/recta.js', '/plantillas/potenciacion/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js'],
+    requiere: ['/nucleo/kit/piezas/arit-cuadrado.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-calculadora.js', '/nucleo/kit/piezas/recta.js', '/plantillas/potenciacion/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js', '/nucleo/cuadradoscubos3d.js', '/nucleo/kit/piezas/ari-cuadrados-cubos-3d.js'],
     glosario: [
       // Idea 1.
       { termino: 'cuadrado perfecto', formas: ['cuadrado perfecto', 'cuadrados perfectos'],
@@ -2572,6 +2612,7 @@
       fuente: { titulo: 'MCT 042 YBC 07289, P255048 — Cuneiform Digital Library Initiative', url: 'https://cdli.earth/artifacts/255048' },
     },
     laboratorioIdeas: {
+      'obras-3d': ['raiz-entera', 'raiz-cubica', 'perfectos'],
       'cubo-de-cubitos': ['raiz-cubica'],
       'raiz-grande': ['raiz-entera'],
       'cuatro-primos': ['perfectos'],
