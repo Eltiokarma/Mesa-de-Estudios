@@ -14,10 +14,11 @@
  *   Duda que resuelve: «¿por qué esta figura sí sale y esa no, si se parecen?».
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
+  const nodo = typeof module === 'object' && module.exports;
+  const def = fabrica(nodo ? require('../../../nucleo/kit/kit.js') : root.Kit, () => (nodo ? require('../../../nucleo/trazos3d.js') : root.Trazos3D));
   if (typeof module === 'object' && module.exports) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, trazos3d) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   const I = { v: 'c-h', t: 'impares' }, P = { v: 'c-i', t: 'P' };
@@ -556,6 +557,48 @@
   };
 
   // ---------- Laboratorio: juego libre, sin preguntas ----------
+  // Mesa «La hormiga en las aristas» (Mesa 8, 22 dic 2026; docs/3d.md): un cuerpo macizo, sus aristas y una hormiga. Los
+  // vértices de atrás y las aristas que faltan solo se ven al girar. El recorrido, lo que falta y lo que se repite salen de
+  // nucleo/trazos3d.js, lo mismo que dibuja la pieza rm-trazo-3d. Los textos no dicen la regla (Predice de la idea 1).
+  const r3 = v => trazos3d().recorrido(v.caso, v.desde, v.modo);
+  const completaSin = v => v.modo === 'sin' && r3(v).faltan === 0;
+  const mesaHormiga = {
+    id: 'hormiga-3d', titulo: 'La hormiga en las aristas', pieza: 'rm-trazo-3d',
+    consigna: 'El número de cada vértice dice cuántas aristas le llegan. Elige dónde empieza la hormiga y gira la figura para seguirla.',
+    controles: [
+      { id: 'caso', etiqueta: 'Figura', inicio: 'dado', opciones: [{ valor: 'dado', texto: 'Dado' }, { valor: 'carpa', texto: 'Carpa' }, { valor: 'piramide', texto: 'Pirámide' }, { valor: 'farol', texto: 'Farol' }, { valor: 'adorno', texto: 'Adorno' }] },
+      { id: 'desde', etiqueta: 'Empieza en', inicio: 'A', opciones: ['A', 'B', 'C', 'D', 'E'].map(x => ({ valor: x, texto: x })) },
+      { id: 'modo', etiqueta: 'Repite aristas', inicio: 'sin', opciones: [{ valor: 'sin', texto: 'No' }, { valor: 'con', texto: 'Sí' }] },
+      { id: 't', etiqueta: 'Avance', min: 0, max: 100, paso: 0.5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 5, modo: 'repite' } },
+    ],
+    dibujo: v => ({ datos: trazos3d().escena({ caso: v.caso, desde: v.desde, modo: v.modo, avance: v.t / 100 }), estado: {} }),
+    lectura: v => {
+      const r = r3(v);
+      if (completaSin(v)) return ['Sin repetir, recorre ', { v: 'c-i', t: `las ${r.total}` }, ' aristas'];
+      return v.modo === 'sin' ? ['Sin repetir, recorre ', { v: 'c-i', t: String(r.usadas) }, ` de ${r.total} aristas como máximo`]
+        : [`Recorre las ${r.total} aristas y repite `, { v: 'c-o', t: String(r.repetidas) }, ' como mínimo'];
+    },
+    invitaciones: [
+      { texto: 'En el farol, busca dónde empezar para recorrer las 9 aristas sin repetir.', logrado: v => v.caso === 'farol' && completaSin(v),
+        bien: 'Solo se logra desde D o desde E. Compara sus números con los demás.',
+        pista: 'Prueba también los vértices de arriba y de abajo.' },
+      { texto: 'Haz que recorra toda la pirámide y repita una sola arista.', logrado: v => v.caso === 'piramide' && v.modo === 'con' && r3(v).repetidas === 1,
+        bien: 'Desde la punta repetía dos. El punto de partida cambia el recorrido.',
+        pista: 'La hormiga puede empezar en la base.' },
+      { texto: 'Haz que la hormiga recorra entera una figura y repita dos aristas.', logrado: v => v.modo === 'con' && r3(v).repetidas === 2,
+        bien: 'Gira la figura y busca en naranja las dos aristas repetidas.',
+        pista: 'Deja que repita aristas y prueba la carpa.' },
+      { texto: 'Guarda dos figuras de 12 aristas: solo una se recorre completa sin repetir.',
+        logrado: (v, g) => g.some(x => x.modo === 'sin' && r3(x).total === 12 && r3(x).faltan === 0) && g.some(x => x.modo === 'sin' && r3(x).total === 12 && r3(x).faltan > 0),
+        bien: 'Ambas tienen 12 aristas. Cambia cuántas llegan a cada vértice.',
+        pista: 'Cuenta las aristas del dado y las del adorno.' },
+      { texto: 'Guarda una misma figura con dos partidas y distinto número de aristas repetidas.',
+        logrado: (v, g) => g.some(x => g.some(y => x.caso === y.caso && x.modo === 'con' && y.modo === 'con' && r3(x).repetidas !== r3(y).repetidas)),
+        bien: 'En esas figuras, los vértices no tienen todos el mismo número.',
+        pista: 'Busca una figura con vértices de números distintos.' },
+    ],
+  };
+
   // Mesa 1: la casa con dos líneas sueltas cuyas puntas se llevan a cualquier punto. Cada punta cambia la paridad de
   // dos puntos; casos raros: una línea repetida, o dos líneas que dejan 0 impares.
   const NOMBRES = { a: 'A', b: 'B', c: 'C', d: 'D', e: 'E' };
@@ -700,7 +743,7 @@
     unidad: 'razonamiento-matematico.trazos-y-perimetros',
     version: '0.2.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-plano.js'],
+    requiere: ['/nucleo/kit/piezas/rm-plano.js', '/nucleo/trazos3d.js', '/nucleo/kit/piezas/rm-trazo-3d.js'],
     // Glosario (docs/teoria.md, 4d): las palabras que esta unidad estrena en el curso.
     glosario: [
       { termino: 'vértice', def: 'Punto de una figura donde terminan o se juntan sus líneas.',
@@ -739,8 +782,8 @@
       { termino: 'tramo', def: 'Parte de un camino o de una línea entre dos puntos seguidos.',
         ejemplo: 'Un rectángulo de 6 × 4 cm con cruz tiene tramos de 3 cm y de 2 cm.', ver: ['vértice'] },
     ],
-    // Laboratorio: la casa con dos líneas sueltas, la escalera con entrante y los arcos arriba y abajo.
-    laboratorio: [mesaSueltas, mesaEntrante, mesaArcos],
+    // Laboratorio: la hormiga en las aristas (3D), la casa con dos líneas sueltas, la escalera con entrante y los arcos arriba y abajo.
+    laboratorio: [mesaHormiga, mesaSueltas, mesaEntrante, mesaArcos],
     historia: {
       texto: 'En la década de 1730, Euler estudió si se podían cruzar los siete puentes de Königsberg una sola vez cada uno. Cambió las orillas por puntos y los puentes por líneas, y dejó de lado las distancias: importaba cómo se conectaban. Hoy se llama recorrido euleriano al que usa cada línea una sola vez. Medir un borde es otra pregunta.',
       pregunta: '¿Qué importa más: el largo o las conexiones?',
@@ -749,6 +792,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'hormiga-3d': ['un-solo-trazo', 'recorrido-minimo'],
       'lineas-sueltas': ['un-solo-trazo'],
       'escalera-con-entrante': ['deslizar-lados'],
       'arcos-arriba-y-abajo': ['arcos-que-suman'],
