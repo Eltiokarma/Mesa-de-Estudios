@@ -61,7 +61,7 @@
       const sup = d.superficies.map(s => {
         const f = s.puntos.length, c = s.puntos[0].length, idx = [];
         for (let j = 0; j + 1 < f; j++) for (let i = 0; i + 1 < c; i++) { const a = j * c + i; idx.push(a, a + 1, a + c, a + 1, a + c + 1, a + c); }
-        return pon(geo(f * c, idx), h.material(OBJ[s.mat], { side: T.DoubleSide, emissive: new T.Color(OBJ[s.mat]).multiplyScalar(0.28) }));
+        return pon(geo(f * c, idx), h.material(OBJ[s.mat], { side: T.DoubleSide, emissive: new T.Color(OBJ[s.mat]).multiplyScalar(0.12) }));
       });
       const lin = d.lineas.map(l => {
         const m = l.puntos.length, idx = [];
