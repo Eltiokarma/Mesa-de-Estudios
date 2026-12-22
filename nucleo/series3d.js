@@ -8,7 +8,7 @@
  *           'capas'    un cubo n × n × n abierto en capas de tres caras (aₖ: los cubitos de la capa k)
  *           'mitades'  un bloque de 4 × 4 × 2 cubitos que se llena por mitades: a lo ancho, a lo hondo, a lo alto, …
  *           'reparto'  un queso cúbico partido en 8: siete partes van a siete platos y la octava se vuelve a partir
- *           'adorno'   un cubo con otro de la mitad de lado en cada cara libre, y así otra vez (aₖ: los cubos nuevos)
+ *           'adorno'   un cubo con otro más pequeño (0,42 de su lado) en cada cara libre, y así otra vez (aₖ: los cubos nuevos)
  *     n     cuántos términos se suman
  *     s     cuánto está desarmado (0: armado; 1: desarmado del todo)
  *   terminos, suma, resto: fracciones [numerador, denominador] exactas. Los de 'cubos', 'capas' y 'adorno' se cuentan pieza
@@ -65,7 +65,7 @@
       rot.push({ en: [cen - L / 2, 1 + (k - 1) * (1 - b) + 0.05 * L, L / 2 - cen], texto: num(cuenta), color: 'c-o' });
     }
     const g = 0.012 * L, m = L / 2 + g, borde = [[0, m, L + 4 * g, 2 * g], [0, -m, L + 4 * g, 2 * g], [m, 0, 2 * g, L], [-m, 0, 2 * g, L]];
-    rot.push({ en: [0, 0.06 * L, L / 2 + 0.09 * L], texto: `lado ${L}`, color: 'c-d' }, { en: [-L / 2 - 0.09 * L, 0.06 * L, 0], texto: `lado ${L}`, color: 'c-d' });
+    rot.push({ en: [0, 0.06 * L, L / 2 + 0.09 * L], texto: `lado ${L}`, color: 'c-d' }, { en: n === 2 ? [L / 2 + 0.09 * L, 0.06 * L, L / 4] : [-L / 2 - 0.09 * L, 0.06 * L, 0], texto: `lado ${L}`, color: 'c-d' });   // con n = 2, a la derecha: a la izquierda cae sobre el cubito
     return { terminos: tot, resto: null, lado: L, cubos: out, rotulos: rot, escala: 3.45 / L, centro: [0, 0.1 * L, 0], vista: { giro: -28, inclinacion: 38 },
       marcos: [], cuerpos: [{ tipo: 'caja', en: [0, -0.055 * L, 0], tam: [1.5 * L, 0.07 * L, 1.42 * L], mat: 'patio' }, { tipo: 'caja', en: [0, -0.01 * L, 0], tam: [L * 1.03, 0.022 * L, L * 1.03], mat: 'loseta' },
         ...borde.map(([x, z, lx, lz]) => ({ tipo: 'caja', en: [x, 0.012 * L, z], tam: [lx, 0.024 * L, lz], color: 'c-d' })),
@@ -104,7 +104,7 @@
       const vol = [0, 1, 2].reduce((v, i) => v * (fin[i] - lo[i]), 1);
       for (let x = lo[0]; x < fin[0]; x++) for (let y = lo[1]; y < fin[1]; y++) for (let z = lo[2]; z < fin[2]; z++) out.push({ p: aEsc([x + 0.5, y + 0.5, z + 0.5]), l: [G, G, G], ry: 0, tono: tono(k, n) });
       ter.push(red([vol, total]));
-      const c = aEsc([(lo[0] + fin[0]) / 2, fin[1], (lo[2] + fin[2]) / 2]); rot.push({ en: [c[0], c[1] + 0.3, c[2]], texto: fr(red([vol, total])), color: 'c-o' });
+      const c = aEsc([(lo[0] + fin[0]) / 2, fin[1], (lo[2] + fin[2]) / 2]); rot.push({ en: [c[0], c[1] + 0.3, c[2]], texto: fr(red([vol, total])), color: 'c-o', oculto: k < n && s < 0.3 });
       lo[e] = medio; corre[e] += sep * (k > 3 ? 0.6 : 1);
     }
     const vol = [0, 1, 2].reduce((v, i) => v * (hi[i] - lo[i]), 1), resto = red([vol, total]), c = aEsc([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2]);
@@ -127,7 +127,7 @@
         const p = o.map((v, j) => c[j] + v * l / 2), q = [PLATO[i][0], 0.1 + alto + l / 2, PLATO[i][1]];
         const v = p.map((x, j) => x + (q[j] - x) * u + (j === 1 ? arco : 0));
         out.push({ p: v, l: [l, l, l].map(x => x * 0.985), ry: 0, tono: i === 1 ? 2 : 3, plato: i });
-        if (i === 1) rot.push({ en: [v[0] - 0.2 - l, v[1], v[2]], texto: fr(red([l * l * l * 1e9, Q * Q * Q * 1e9])), color: 'c-o', oculto: k > 3 && k < n });
+        if (i === 1) rot.push({ en: [v[0] - 0.2 - l, v[1], v[2]], texto: fr(red([l * l * l * 1e9, Q * Q * Q * 1e9])), color: 'c-o', oculto: k < n && (k > 3 || s < 0.3) });
       });
       ter.push(red([1, Math.round((Q / l) ** 3)]));
       alto += l; lado = l;
@@ -135,6 +135,7 @@
     const m = esq.map(v => v - lado / 2), v = [m[0] * (1 - u), m[1] + (BASE + lado / 2 - m[1]) * u, m[2] * (1 - u)], resto = [1, Math.round((Q / lado) ** 3)];
     out.push({ p: v, l: [lado, lado, lado].map(x => x * 0.985), ry: 0, tono: 3, plato: null });
     rot.push({ en: [v[0] + 0.3 + 0.8 * u, v[1] + lado / 2 + 0.55, v[2]], texto: `queda ${fr(resto)}` });
+    rot.push({ en: [PLATO[1][0], 0.2, PLATO[1][1] + 1.05], texto: 'un plato', color: 'c-o' });   // el plato que se cuenta
     const platos = PLATO.flatMap(([x, z], i) => [{ tipo: 'cil', en: [x, 0.05, z], tam: [1.75, 0.08, 1.75], mat: i === 1 ? 'platoTuyo' : 'plato' }]);
     return { terminos: ter, resto, lado: null, cubos: out, rotulos: rot, escala: 0.6, centro: [0, 0.55, 0], vista: { giro: -14, inclinacion: 34 }, marcos: [],
       cuerpos: [{ tipo: 'cil', en: [0, -0.1, 0], tam: [8.3, 0.2, 8.3], mat: 'madera' }, { tipo: 'cil', en: [0, -0.45, 0], tam: [1.6, 0.5, 1.6], mat: 'maderaOsc' }, { tipo: 'caja', en: [0, 0.06, 0], tam: [2.7, 0.12, 2.7], mat: 'tabla' }, ...platos],
@@ -142,24 +143,28 @@
   }
 
   // ---------- 1 + 6 + 6 · 5 + … ----------
+  // Cada cubo nuevo mide 0,42 del lado del anterior. Con la mitad no cabe: en la etapa 5, 24 cubos caían dentro del cubo
+  // central (un cubo de la etapa 4 ya lo tocaba). Hasta 0,44 cada cubo toca solo al cubo del que sale y le quedan 5 caras
+  // libres; 0,42 deja además un hueco visible entre vecinos.
+  const RAZON = 0.42;
   const DIR = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
   const MARCA = [null, [1], [2, 0], [0, 4, 2], [3, 0, 4, 3]];  // el cubo de cada etapa que lleva el rótulo: camino de caras
   function adorno(n, s) {
-    const hueco = 0.55 * suave(s), out = [], cuenta = [], rot = []; let gen = [{ p: [0, 0, 0], de: -1, camino: '' }], l = 1, tope = 0.5;
+    const hueco = 0.3 * suave(s), out = [], cuenta = [], rot = []; let gen = [{ p: [0, 0, 0], de: -1, camino: '' }], l = 1, tope = 0.5;
     for (let k = 1; k <= n; k++) {
       gen.forEach(c => { out.push({ p: c.p, l: [l * 0.985, l * 0.985, l * 0.985], ry: 0, tono: tono(k, n) }); tope = Math.max(tope, c.p[1] + l / 2); });
       cuenta.push(gen.length);
-      const m = MARCA[k - 1], c = gen.find(x => x.camino === (m || []).join('')), e = l / 2 + 0.1, lado = m && DIR[m[m.length - 1]][0] > 0 ? 1 : -1;
+      const m = MARCA[k - 1], c = gen.find(x => x.camino === (m || []).join('')), e = l / 2 + 0.06, lado = m && DIR[m[m.length - 1]][0] > 0 ? 1 : -1;
       rot.push({ en: [c.p[0] + lado * e, c.p[1] + e, c.p[2] + e], texto: num(gen.length), color: 'c-o' });   // en una esquina: ahí no se pega ningún cubo
-      const h = l / 2;
+      const h = l * RAZON;
       gen = gen.flatMap(q => DIR.map((e, i) => (i === (q.de < 0 ? -1 : q.de ^ 1) ? null : { p: q.p.map((v, j) => v + e[j] * (l / 2 + h / 2 + hueco * h)), de: i, camino: q.camino + i }))).filter(Boolean);
       l = h;
     }
-    const Y = 2.6, B = -2.25, X = -2.65;
-    return { terminos: cuenta.map(x => [x, 1]), resto: null, lado: null, cubos: out, rotulos: rot, escala: 0.88, centro: [-0.2, 0.2, 0], vista: { giro: -28, inclinacion: 18 }, marcos: [],
-      cuerpos: [{ tipo: 'cil', en: [X + 1.2, B - 0.1, 0], tam: [3.4, 0.2, 2.6], mat: 'madera' }, { tipo: 'cil', en: [X, (Y + B) / 2, 0], tam: [0.16, Y - B + 0.16, 0.16], mat: 'maderaOsc' }, { tipo: 'caja', en: [X / 2 + 0.06, Y, 0], tam: [-X + 0.3, 0.16, 0.16], mat: 'maderaOsc' },
-        { tipo: 'cil', en: [0, (Y + tope) / 2, 0], tam: [0.035, Y - tope, 0.035], mat: 'hilo' }],
-      alt: `Un adorno colgado de un soporte: un cubo con cubos de la mitad de lado en cada cara libre, en ${n} ${n === 1 ? 'etapa' : 'etapas'} de ${cuenta.map(num).join(', ')} cubos.` };
+    const Y = 1.5, B = -1.5, X = -1.5;   // desarmado del todo, el adorno llega a 1,41 del centro: no toca el soporte
+    return { terminos: cuenta.map(x => [x, 1]), resto: null, lado: null, cubos: out, rotulos: rot, escala: 1.55, centro: [-0.11, 0.08, 0], vista: { giro: -28, inclinacion: 18 }, marcos: [],
+      cuerpos: [{ tipo: 'cil', en: [X + 0.68, B - 0.06, 0], tam: [1.93, 0.11, 1.48], mat: 'madera' }, { tipo: 'cil', en: [X, (Y + B) / 2, 0], tam: [0.09, Y - B + 0.09, 0.09], mat: 'maderaOsc' }, { tipo: 'caja', en: [X / 2 + 0.035, Y, 0], tam: [-X + 0.17, 0.09, 0.09], mat: 'maderaOsc' },
+        { tipo: 'cil', en: [0, (Y + tope) / 2, 0], tam: [0.02, Y - tope, 0.02], mat: 'hilo' }],
+      alt: `Un adorno colgado de un soporte: un cubo con cubos más pequeños en cada cara libre, en ${n} ${n === 1 ? 'etapa' : 'etapas'} de ${cuenta.map(num).join(', ')} cubos.` };
   }
 
   const ARMAR = { cubos, capas, mitades, reparto, adorno };

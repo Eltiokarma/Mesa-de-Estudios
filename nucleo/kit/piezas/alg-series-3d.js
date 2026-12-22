@@ -17,7 +17,7 @@
   'use strict';
   const VAR = { 'c-o': '#a95300', 'c-d': '#3d6b0c', 'c-h': '#c02a5c' };
   const TONO = ['#f0cfa4', '#dda263', null, '#f3e9c6'];         // 2 es c-o, el del tema
-  const OBJ = { patio: '#b9aea3', loseta: '#d9d2c8', maceta: '#a8705c', hoja: '#7f9a72', madera: '#b99a78', maderaOsc: '#7d6450', tabla: '#cdb393', plato: '#dfe5ea', platoTuyo: '#dfe5ea', hilo: '#6a625a' };
+  const OBJ = { patio: '#b9aea3', loseta: '#d9d2c8', maceta: '#a8705c', hoja: '#7f9a72', madera: '#b99a78', maderaOsc: '#7d6450', tabla: '#cdb393', plato: '#dfe5ea', platoTuyo: '#f0cfa4', hilo: '#6a625a' };
   const lista = x => (Array.isArray(x) ? x : []);
   const aEsc = (d, p) => p.map((v, i) => (v - d.centro[i]) * d.escala);
   function girar(p, giro, inc) {

@@ -49,7 +49,28 @@ test('reparto: siete platos iguales; 7 · 585 + 1 = 4096 y 7 · 4681 + 1 = 32 76
 test('adorno: 1, 6 caras, 6 · 5 = 30, 30 · 5 = 150, 150 · 5 = 750; ningún cubo entra en otro', () => {
   assert.deepEqual(ter('adorno', 5), ['1', '6', '30', '150', '750']);
   assert.deepEqual([1, 2, 3, 4, 5].map(n => E('adorno', n).suma[0]), [1, 7, 37, 187, 937]);
-  for (const s of [0, 1]) { const c = E('adorno', 4, s).datos.cubos; for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) assert.ok(c[i].p.some((x, k) => Math.abs(x - c[j].p[k]) > (c[i].l[k] + c[j].l[k]) / 2 - 1e-6), `${i} y ${j}`); }
+  // Hasta n = 5 (con cubos de la mitad de lado, 24 de los 750 caían dentro del cubo central): dos cubos no se solapan.
+  for (const n of [4, 5]) for (const s of [0, 1]) { const c = E('adorno', n, s).datos.cubos; assert.equal(c.length, [187, 937][n - 4]); for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) assert.ok(c[i].p.some((x, k) => Math.abs(x - c[j].p[k]) > (c[i].l[k] + c[j].l[k]) / 2 - 1e-6), `${n}: ${i} y ${j}`); }
+});
+test('adorno: cada cubo toca solo al cubo del que sale, así que le quedan 5 caras libres', () => {
+  // Lados 1; 0,42; 0,42² = 0,1764; 0,42³ = 0,0741; 0,42⁴ = 0,0311 (se dibujan al 98,5 %). Dos cubos se tocan por una cara
+  // si en un eje sus centros distan la semisuma de los lados y en los otros dos se cruzan. Con 937 cubos, los contactos
+  // deben ser 936: uno por cada cubo que no es el central (el de su cara pegada). Uno más sería una cara que no está libre.
+  const c = E('adorno', 5).datos.cubos.map(x => ({ p: x.p, l: x.l[0] / 0.985 }));
+  assert.deepEqual([...new Set(c.map(x => +x.l.toFixed(4)))], [1, 0.42, 0.1764, 0.0741, 0.0311]);
+  let caras = 0;
+  for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) {
+    const d = [0, 1, 2].map(k => Math.abs(c[i].p[k] - c[j].p[k]) - (c[i].l + c[j].l) / 2);
+    if (d.filter(x => Math.abs(x) < 1e-9).length === 1 && d.filter(x => x < -1e-9).length === 2) caras++;
+  }
+  assert.equal(caras, 936);
+});
+test('rótulos: armados, «Mitades» y «Queso» muestran solo el último término y lo que falta o queda', () => {
+  const ver = (caso, n, s) => E(caso, n, s).datos.rotulos.filter(r => !r.oculto).map(r => r.texto);
+  assert.deepEqual(ver('mitades', 5, 0), ['1/32', 'falta 1/32']);
+  assert.deepEqual(ver('mitades', 5, 1), ['1/2', '1/4', '1/8', '1/16', '1/32', 'falta 1/32']);
+  assert.deepEqual(ver('reparto', 5, 0), ['1/32 768', 'queda 1/32 768', 'un plato']);
+  assert.deepEqual(ver('reparto', 5, 1), ['1/8', '1/64', '1/512', '1/32 768', 'queda 1/32 768', 'un plato']);
 });
 test('desarmar no cambia ni los términos ni la suma, y el alt dice la suma', () => {
   for (const caso of S.CASOS) for (const n of [1, 2, 3, 4, 5]) for (const s of [0, 0.4, 1]) {
