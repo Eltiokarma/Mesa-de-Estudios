@@ -27,8 +27,8 @@ const medir = (raizSel = '.te-labo') => new Promise(fin => {
   const limite = rn && rn.width < innerWidth * 0.9 && rn.top > innerHeight / 2 ? rn.top : (rn && rn.top > innerHeight / 2 ? rn.top : innerHeight);
   const visible = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
   const dentro = el => { const r = el.getBoundingClientRect(); return r.top >= -1 && r.bottom <= limite + 1 && r.left >= -1 && r.right <= innerWidth + 1; };
-  const destapado = el => { const r = el.getBoundingClientRect();
-    return [[r.left + r.width / 2, r.top + 4], [r.left + r.width / 2, r.bottom - 4]].every(([x, y]) => { const t = document.elementFromPoint(x, y); return !!t && (el.contains(t) || t.contains(el)); }); };
+  const destapado = (el, caja) => { const r = el.getBoundingClientRect();
+    return [[r.left + r.width / 2, r.top + 4], [r.left + r.width / 2, r.bottom - 4]].every(([x, y]) => { const t = document.elementFromPoint(x, y); return !!t && (el.contains(t) || t.contains(el) || (!!caja && caja.contains(t))); }); };
   const fig = q('.te-fig'), lec = q('.te-lectura');
   const dibujo = fig.querySelector('svg, canvas') || fig;
   // Lo que se toca: cada deslizador con sus − y + (la fila entera) y cada botón de un grupo de opciones.
@@ -52,7 +52,7 @@ const medir = (raizSel = '.te-labo') => new Promise(fin => {
     const mirar = () => {
       const f = [];
       if (!dentro(dibujo)) f.push('dibujo fuera');
-      else if (!destapado(dibujo)) f.push('dibujo tapado');
+      else if (!destapado(dibujo, fig)) f.push('dibujo tapado');   // un rótulo de la escena 3D encima del lienzo es parte del dibujo
       if (lec.textContent.trim()) { if (!dentro(lec)) f.push('lectura fuera'); else if (!destapado(lec)) f.push('lectura tapada'); }
       if (!dentro(c)) f.push('control fuera'); else if (!destapado(c)) f.push('control tapado');
       return f;
