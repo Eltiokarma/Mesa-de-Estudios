@@ -20,6 +20,16 @@ test('varilla a 60°: la sombra es la mitad del largo, también en el alt', () =
   assert.equal((s.match(/<polyline /g) || []).length, 1);                // el arco del ángulo α
 });
 
+test('la varilla y el diedro no usan verde ni violeta: la sombra, su pie y la otra cara van en tinta, como en la teoría', () => {
+  for (const d of [{ modo: 'varilla', a: 30, L: 2 }, { modo: 'diedro', phi: 60, p: 2 }, { modo: 'diedro', phi: 120, p: 2 }]) {
+    const F = P.figura(d);
+    assert.ok(![...F.segs, ...F.caras, ...F.puntos, ...F.arcos, ...F.rotulos].some(x => x.color === 'c-d' || x.color === 'c-f'), JSON.stringify(d));
+    assert.doesNotMatch(P.dibujar(d), /--c-[df]/);
+  }
+  const F = P.figura({ modo: 'varilla', a: 30, L: 2 });
+  assert.equal(F.segs.find(s => s.a === F.g.H).color, 'tinta');
+});
+
 test('varilla parada: sin sombra ni arco, y el alt lo dice', () => {
   const d = { modo: 'varilla', a: 90, L: 2.5 };
   assert.equal(P.figura(d).segs.length, 1);

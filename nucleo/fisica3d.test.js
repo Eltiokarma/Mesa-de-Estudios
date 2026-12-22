@@ -25,7 +25,10 @@ test('vectores: con las sombras se ven A y sus componentes no nulas; con el prod
   const s = F.vectores({ ax: 2, ay: 0, az: 1, b: 'x', ver: 'comp' }).datos;
   assert.deepEqual(s.flechas.map(x => x.rotulo), ['A', 'Ax', 'Az']);
   assert.equal(F.vectores({ ax: 2, ay: 2, az: 0, b: 'xy', ver: 'cruz' }).datos.caras.length, 0);
-  assert.equal(F.vectores({ ax: 2, ay: 0, az: 0, b: 'y', ver: 'cruz' }).datos.caras.length, 1);
+  const c = F.vectores({ ax: 2, ay: 0, az: 0, b: 'y', ver: 'cruz' }).datos;
+  assert.equal(c.caras.length, 1);
+  // A × B y su área, en violeta, como en la unidad de Vectores (el verde es de C).
+  assert.deepEqual([c.flechas.find(x => x.rotulo === 'A × B').color, c.caras[0].color], ['c-f', 'c-f']);
 });
 
 test('lorentz: F = q (0, v_z, −v_y) con B = x̂, perpendicular a v y a B', () => {

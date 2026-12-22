@@ -43,9 +43,10 @@
     const datos = { escena: 'vectores', escala: 0.85, ejes: { largo: 2.6 }, vista: { giro: 35, inclinacion: 22 }, flechas: [], trazos: [], caras: [] };
     if (v.ver === 'cruz') {
       datos.flechas.push({ de: [0, 0, 0], a: A, color: 'c-o', rotulo: 'A' }, { de: [0, 0, 0], a: B, color: 'c-i', rotulo: 'B' });
+      // A × B y su área, en violeta (c-f): el resultado, como en la unidad de Vectores; el verde es de C⃗.
       if (cruz.modulo > 1e-9) {
-        datos.flechas.push({ de: [0, 0, 0], a: C, color: 'c-d', rotulo: 'A × B' });
-        datos.caras.push({ puntos: [[0, 0, 0], A, [A[0] + B[0], A[1] + B[1], A[2] + B[2]], B], color: 'c-d', opacidad: 0.18 });
+        datos.flechas.push({ de: [0, 0, 0], a: C, color: 'c-f', rotulo: 'A × B' });
+        datos.caras.push({ puntos: [[0, 0, 0], A, [A[0] + B[0], A[1] + B[1], A[2] + B[2]], B], color: 'c-f', opacidad: 0.18 });
       }
     } else {
       datos.flechas.push({ de: [0, 0, 0], a: A, color: 'c-o', rotulo: 'A', grosor: 1.2 });
