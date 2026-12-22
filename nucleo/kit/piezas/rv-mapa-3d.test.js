@@ -16,7 +16,7 @@ test('el respaldo es un SVG sano y puro, con la frase y dónde está la persona'
 
 test('el alt dice el lugar, que es inventado, la frase y su juicio', () => {
   const a = P.alt(M.escena({ caso: 'cerro', frase: 'C', p: 50 }).datos);
-  assert.match(a, /Cerro Huayrani, lugar inventado.*entre 4100 y 4150 m.*La cumbre mide 4170 m.*el mapa no lo dice/);
+  assert.match(a, /Cerro Huayrani, lugar inventado.*4100 a 4150 m.*La cumbre mide 4170 m.*el mapa no lo dice/);
 });
 
 test('levantar el mapa y mover a la persona no rearma la escena; mover la línea del corte, sí', () => {

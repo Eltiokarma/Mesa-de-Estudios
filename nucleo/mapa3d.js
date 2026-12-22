@@ -38,7 +38,7 @@
     // Un cerro que baja suave al oeste y de golpe al este. Su cumbre pasa de la última curva: cuánto, no lo dice.
     cerro: { base: 3780, alto: (x, z) => 3800 + 375 * g(x - 160, x < 160 ? 430 : 190) * g(z, 270) },
     // Una quebrada: el fondo baja hacia el oeste y las dos laderas suben desde el río.
-    quebrada: { base: 3560, alto: (x, z) => 3605 + 0.17 * (x + X) + 300 * (1 - g(z - rio(x), 210)) },
+    quebrada: { base: 3560, alto: (x, z) => 3605 + 0.17 * (x + X) + 240 * (1 - g(z - rio(x), 210)) },
     // Dos cumbres con la misma cota; la del oeste está más cerca del pueblo.
     cumbres: { base: 3780, alto: (x, z) => 3800 + 320 * Math.max(pico(x, z, CUMBRES.oeste), pico(x, z, CUMBRES.este)) },
     // Una loma al oeste y una laguna al este, para cortarlas con la línea A–B.
@@ -186,7 +186,7 @@
   }
 
   // Dónde se escribe la cota de unas curvas: el punto de la curva más cercano al frente en la dirección dada.
-  const COTAS = { cerro: [[3850, -1, 0.9], [4000, -1, 0.9], [4150, -1, 0.9]], quebrada: [[3700, 1, 0], [4000, 1, 1.2]], cumbres: [[3850, 0.2, 1]], corte: [[3950, -1, -0.6], [4050, -1, -0.6]] };
+  const COTAS = { cerro: [[3850, -0.3, 1], [4000, 0.9, 1]], quebrada: [[3700, 1, 0], [3850, -0.6, -1]], cumbres: [], corte: [[4050, -0.3, -1]] };
   function puntoCota(caso, cota, ux, uz, zc) {
     const c = curvas(caso, zc).find(q => q.cota === cota); if (!c) return null;
     let m = null, v = -Infinity;
@@ -217,7 +217,7 @@
       const q = persona(caso, p);
       if (q) {
         r.altura = altura(caso, q.x, q.z); r.entre = entre(r.altura);
-        d.persona = { x: q.x, z: q.z, y: r.altura, rotulo: `entre ${r.entre[0]} y ${r.entre[1]} m` };
+        d.persona = { x: q.x, z: q.z, y: r.altura, rotulo: `${r.entre[0]} a ${r.entre[1]} m` };
       }
       if (caso === 'cumbres') {
         r.angulos = { oeste: angulo(q, 'oeste'), este: angulo(q, 'este') };
@@ -229,7 +229,7 @@
       d.prueba = pruebas(caso, fr.prueba, p);
     }
     d.texto = fr.texto;
-    d.alt = `${NOMBRE[caso]}, lugar inventado. ${ALT[caso]} ${d.persona ? `La persona: ${d.persona.rotulo}. ` : ''}Frase ${letra}: «${fr.texto}»; ${{ dice: 'el mapa la dice', choca: 'choca con el mapa', nodice: 'el mapa no lo dice' }[veredicto]}: ${porque}.`;
+    d.alt = `${NOMBRE[caso]}, lugar inventado. ${ALT[caso]} ${d.persona ? `Rótulo de la persona: ${d.persona.rotulo}. ` : ''}Frase ${letra}: «${fr.texto}»; ${{ dice: 'el mapa la dice', choca: 'choca con el mapa', nodice: 'el mapa no lo dice' }[veredicto]}: ${porque}.`;
     r.datos = d;
     return r;
   }

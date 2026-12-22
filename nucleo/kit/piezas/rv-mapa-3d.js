@@ -81,9 +81,9 @@
   const SPEC = {
     ambiente: 'mesa',
     plano: d => dibujar(d),
-    vista: d => (d.caso === 'corte' ? { giro: -16, inclinacion: 30 } : d.caso === 'casa' ? { giro: -24, inclinacion: 46 } : { giro: -20, inclinacion: 38 }),
+    vista: d => (d.caso === 'corte' ? { giro: -16, inclinacion: 30 } : d.caso === 'casa' ? { giro: -20, inclinacion: 54 } : d.caso === 'quebrada' ? { giro: 58, inclinacion: 36 } : { giro: -20, inclinacion: 38 }),
     clave: d => d.caso,
-    distancia: 8.8,
+    distancia: 7.9,
     construir(T, grupo, d, e, h) {
       const M = motor(), k = K(d), color = c => h.varCss(`--${c}`, VAR[c]);
       const raiz = new T.Group(); raiz.position.y = -BAJA; grupo.add(raiz);
@@ -97,13 +97,13 @@
 
       // La mesa: tablero, hoja del mapa, lápiz y brújula.
       const wP = d.caso === 'casa' ? 3.3 : 3.2, fP = d.caso === 'casa' ? 2.5 : 2.2;
-      caja(0, -0.13, 0.08, 3.9, 0.1, 3, OBJ.mesa, raiz); caja(0, -0.19, 0.08, 3.7, 0.06, 2.8, OBJ.mesaOsc, raiz);
+      caja(0, -0.13, 0.14, 3.5, 0.1, 2.8, OBJ.mesa, raiz); caja(0, -0.19, 0.14, 3.3, 0.06, 2.6, OBJ.mesaOsc, raiz);
       caja(0, -0.03, 0, wP, 0.025, fP, OBJ.papel, raiz);
-      const lapiz = new T.Group(); raiz.add(lapiz); lapiz.position.set(0.75, 0.005, 1.4); lapiz.rotation.y = 0.12;
+      const lapiz = new T.Group(); raiz.add(lapiz); lapiz.position.set(0.75, 0.005, 1.36); lapiz.rotation.y = 0.12;
       const cuerpo = malla(new T.CylinderGeometry(0.035, 0.035, 0.85, 6), OBJ.lapiz, undefined, lapiz); cuerpo.rotation.z = Math.PI / 2;
       const punta = malla(new T.CylinderGeometry(0, 0.035, 0.12, 6), OBJ.mesaOsc, undefined, lapiz); punta.rotation.z = Math.PI / 2; punta.position.x = -0.485;
       if (d.caso !== 'casa') {
-        const br = new T.Group(); raiz.add(br); br.position.set(-1.2, 0, 1.36);
+        const br = new T.Group(); raiz.add(br); br.position.set(-1.2, 0, 1.33);
         malla(new T.CylinderGeometry(0.16, 0.16, 0.06, h.SEG), OBJ.metal, undefined, br);
         const cara = malla(new T.CylinderGeometry(0.135, 0.135, 0.065, h.SEG), OBJ.papel, undefined, br); cara.position.y = 0.002;
         const ag = malla(new T.CylinderGeometry(0, 0.03, 0.12, 4), OBJ.persona, undefined, br); ag.rotation.x = -Math.PI / 2; ag.position.set(0, 0.045, -0.06);
@@ -127,7 +127,7 @@
         if (d.prueba === 'salas') for (const id of ['sala', 'cocina']) { marca(id); const c = C.cuartos.find(q => q.id === id); rot((c.x0 + c.x1) / 2 + (id === 'cocina' ? 0.6 : -0.3), 0.3, c.z1 - 0.7, `${c.nombre}: ${m2(id)}`, { color: 'c-f' }); }
         else for (const c of C.cuartos) if (c.id !== 'sala' && !(c.id === 'bano' && d.prueba === 'bano')) rot((c.x0 + c.x1) / 2, 0.2, (c.z0 + c.z1) / 2 + (c.id === 'cocina' ? 0.6 : 0.2), c.nombre.replace('Dormitorio', 'Dorm.'));
         if (d.prueba === 'bano') { caja(0, 0.013, 0, 0.8 * k, 0.014, 0.5 * k, color('c-f')); rot(0, C.pared, 0, 'puerta del baño', { color: 'c-f' }, 0.08); }
-        if (d.prueba === 'techo') { caja(5.35 * k, 0, 3.5 * k, 0.09 * k, C.pared * k, 0.09 * k, color('c-f')); rot(4.6, C.pared, 3.5, '¿2,4 m?', { color: 'c-f' }, 0.1); }
+        if (d.prueba === 'techo') { caja(-5.3 * k, 0, 3.55 * k, 0.09 * k, C.pared * k, 0.09 * k, color('c-f')); rot(-5, C.pared, 3.55, '¿2,4 m?', { color: 'c-f' }, 0.1); }
       } else {
         terreno(T, M, d, { k, y, junta, malla, lev, color, encima, rot, raiz });
       }
@@ -209,7 +209,7 @@
       const borde = xs.map(x => new T.Vector3(x * k, y(H(x, d.zc)), d.zc * k));
       malla(new T.TubeGeometry(new T.CatmullRomCurve3(borde), 90, 0.014, 6, false), color('c-f'));
       rot(-M.X - 25, H(-M.X, d.zc), d.zc, 'A', { color: 'c-f' }, 0.05); rot(M.X + 25, H(M.X, d.zc), d.zc, 'B', { color: 'c-f' }, 0.05);
-    } else { rot(-M.X - 20, d.base, -60, 'O'); rot(M.X + 20, d.base, -60, 'E'); rot(0, d.base, -M.Z - 45, 'N'); }
+    } else { rot(-M.X - 25, d.base, d.caso === 'quebrada' ? M.Z - 60 : -60, 'O'); rot(M.X + 25, d.base, d.caso === 'quebrada' ? M.Z : -60, 'E'); }
     // Lo que señala la frase.
     const p = d.prueba;
     if (d.caso !== 'corte') for (const [a, b] of p.lineas) junta(cinta(trozos(a, b, 30), 16, sobre(7)), color('c-f'), Object.assign({}, encima, { polygonOffsetFactor: -8, polygonOffsetUnits: -8 }));

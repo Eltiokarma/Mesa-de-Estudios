@@ -1700,6 +1700,18 @@
       formas: ['encuesta', 'encuestas', 'encuestados', 'encuestadas'], ver: ['conclusión'] },
   ];
 
+  // Palabras de la mesa del mapa (no las estrena ninguna idea: solo salen en el laboratorio y en el glosario).
+  const G_MAPA = [
+    { termino: 'curva de nivel', def: 'Línea de un mapa que une los puntos que están a la misma altitud.',
+      simple: 'Una línea que, si la caminas, no sube ni baja.',
+      ejemplos: ['Si las curvas van juntas, el terreno es empinado.', 'Si van separadas, el terreno es suave.', 'La orilla de una laguna quieta tiene la forma de una curva de nivel.'],
+      formas: ['curva de nivel', 'curvas de nivel'], ver: ['cota'] },
+    { termino: 'cota', def: 'Número que dice, en un mapa, la altitud de un punto o de una curva.',
+      simple: 'El número que dice a qué altitud está un punto.',
+      ejemplos: ['Una curva con el número 4000 pasa por puntos que están a 4000 m.', 'La cota de una cumbre se escribe junto a su punta.', 'Sin cota, solo se sabe entre qué curvas está un punto.'],
+      formas: ['cota', 'cotas'], ver: ['curva de nivel'] },
+  ];
+
   // La historia. Verificado (10 dic, búsqueda web: marcos de lectura de PISA en oecd.org y la guía del Minedu): desde
   // PISA 2000, el marco de lectura separa los textos por su formato en continuos (prosa en párrafos) y discontinuos
   // (tablas, gráficos, formularios, horarios), y después agregó los mixtos.
@@ -1783,23 +1795,59 @@
         bien: 'La A se queda en 5.º A; la B pasa a todo el colegio.' },
     ] });
 
+  // La mesa 3D (Mesa 7, 22 dic 2026; docs/3d.md): un mapa con curvas de nivel que se levanta y se vuelve relieve, y el
+  // plano de una casa que se vuelve maqueta. El terreno, las curvas y el juicio de cada frase salen de nucleo/mapa3d.js
+  // (pieza rv-mapa-3d). La lectura separa tres cosas: lo que el mapa dice, lo que choca con él y lo que no trae.
+  const mapa = val => { const m = typeof module === 'object' && module.exports ? require('../../../nucleo/mapa3d.js') : self.Mapa3D; return m.escena(val); };
+  const juicio = q => ({ dice: justo(`El ${q} lo dice`), choca: prop(`Choca con el ${q}`), nodice: prop(`El ${q} no lo dice`) });
+  const JUICIO = { mapa: juicio('mapa'), casa: juicio('plano') };
+  const mesaMapa = {
+    id: 'mapa-3d', titulo: 'Del mapa al terreno', pieza: 'rv-mapa-3d',
+    consigna: 'Son lugares inventados. El mapa con curvas de nivel se levanta solo: gíralo y compara cada frase con él. Personas y pueblo van agrandados.',
+    voz: 'Pausa el mapa a mitad de camino y mira sus curvas.',
+    controles: [
+      { id: 'caso', etiqueta: 'Lugar', opciones: [{ valor: 'cerro', texto: 'Cerro' }, { valor: 'quebrada', texto: 'Quebrada' }, { valor: 'cumbres', texto: 'Dos cumbres' }, { valor: 'casa', texto: 'Casa' }, { valor: 'corte', texto: 'Corte A–B' }], inicio: 'cerro' },
+      { id: 'frase', etiqueta: 'Frase', opciones: ['A', 'B', 'C', 'D'].map(x => ({ valor: x, texto: x })), inicio: 'A' },
+      { id: 'p', etiqueta: 'Recorrido', min: 0, max: 100, paso: 2, inicio: 30, unidad: '%', decimales: 0 },
+      { id: 'alza', etiqueta: 'Levantar', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 25, modo: 'rebota' } },
+    ],
+    dibujo: val => ({ datos: mapa(val).datos, estado: {} }),
+    lectura: val => { const r = mapa(val); return [JUICIO[val.caso === 'casa' ? 'casa' : 'mapa'][r.veredicto], `: ${r.porque}`]; },
+    invitaciones: [
+      { texto: 'En el cerro, busca la frase que el mapa no puede responder.', logrado: val => val.caso === 'cerro' && mapa(val).veredicto === 'nodice',
+        bien: 'El mapa dice que la cumbre pasa de 4150 m. Cuánto más, no lo dice.', pista: 'Una frase puede sonar exacta y no estar en el mapa.' },
+      { texto: 'En el cerro, lleva a la persona más arriba de la última curva.', logrado: val => val.caso === 'cerro' && mapa(val).entre[0] === 4150,
+        bien: 'Ahí el mapa solo afirma que pasas de 4150 m y no llegas a 4200 m.', pista: 'Mueve el recorrido hasta que su rótulo empiece en 4150 m.' },
+      { texto: 'Busca desde dónde las dos cumbres se ven igual de altas.', logrado: val => { if (val.caso !== 'cumbres') return false; const a = mapa(val).angulos; return Math.abs(a.oeste - a.este) < 1; },
+        bien: 'Siempre tienen la misma cota; que se vean iguales depende de dónde estás.', pista: 'Elige «Dos cumbres» y mueve el recorrido hasta que los grados casi coincidan.' },
+      { texto: 'En la casa, busca lo que la maqueta muestra y el plano no dice.', logrado: val => val.caso === 'casa' && val.frase === 'B',
+        bien: 'El plano da el largo y el ancho. El alto lo puso quien armó la maqueta.', pista: 'Baja la maqueta al 0 %: ¿qué dato desaparece?' },
+      { texto: 'En el corte, haz verdadera la frase de la laguna.', logrado: val => val.caso === 'corte' && val.frase === 'A' && mapa(val).veredicto === 'dice',
+        bien: 'La misma frase pasó de falsa a verdadera: dependía de dónde pasa la línea.', pista: 'Mira en la hoja dónde está el azul y corre la línea A–B hasta ahí.' },
+      { texto: 'Guarda, de dos lugares distintos, una frase que el mapa no responde.', logrado: (val, g) => mapa(val).veredicto === 'nodice' && g.some(x => x.caso !== val.caso && mapa(x).veredicto === 'nodice') && g.some(x => x.caso === val.caso && x.frase === val.frase),
+        bien: 'Quién vive, de qué está hecho o cuánta agua lleva: eso no está en las curvas.', pista: 'Busca frases sobre algo que no se dibuja, guarda una y cambia de lugar.' },
+    ],
+  };
+
   return {
     unidad: 'razonamiento-verbal.textos-discontinuos',
-    version: '0.3.0',
+    version: '0.4.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/nucleo/kit/piezas/rv-barras.js'],
+    requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/nucleo/kit/piezas/rv-barras.js', '/nucleo/mapa3d.js', '/nucleo/kit/piezas/rv-mapa-3d.js'],
     // La unidad no usa letras de fórmula: las filas, las barras y las oraciones se nombran con palabras, y los signos
     // «*» y «%» se dicen en la idea que los estrena (nota al pie y porcentaje, en el glosario).
     letras: {},
     historia: HISTORIA,
-    glosario: [...G_1, ...G_2, ...G_3, ...G_4],
-    laboratorio: [mesaTabla, mesaClave, mesaEje, mesaBoletin, mesaEncuesta],
+    glosario: [...G_1, ...G_2, ...G_3, ...G_4, ...G_MAPA],
+    // Caben 5 mesas: para que entre la del mapa sale de la lista «clave» (mesaClave), que repite el juego de la idea 2 y
+    // cuyo gesto, mover el inicio del eje, está completo en «eje-libre». Para devolverla, basta agregarla aquí y abajo.
+    laboratorio: [mesaMapa, mesaTabla, mesaEje, mesaBoletin, mesaEncuesta],
     // A qué idea pertenece cada mesa. «tabla», «texto-y-grafico» y «eje-libre» conservan su id (la primera y la segunda,
-    // con el juego nuevo de su idea); «clave» y «conclusion» son nuevas.
+    // con el juego nuevo de su idea); «conclusion» y «mapa-3d» son nuevas.
     laboratorioIdeas: {
       tabla: ['tabla'],
-      clave: ['escala'],
+      'mapa-3d': ['conclusion'],
       'eje-libre': ['escala'],
       'texto-y-grafico': ['texto-y-grafico'],
       conclusion: ['conclusion'],
