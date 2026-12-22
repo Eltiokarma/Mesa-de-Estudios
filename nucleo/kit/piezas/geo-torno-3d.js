@@ -201,7 +201,7 @@
       };
       grupo.userData.torno = { rueda, superficies, va, arco, mTh, etq, chis, n, matSup, liquido, vaso: [px, pz], antes: null };
       SPEC.mover(T, grupo, d, e, h);
-      return { tocables: [mTh.toque, mR.toque, mH.toque], aria: alt(d) };
+      return { manijas: [mTh.toque, mR.toque, mH.toque], aria: alt(d) };
     },
     tocar: o => ({ th: 'El tirador del ángulo: llévalo alrededor del plato.', r: 'El radio r: arrástralo hacia afuera o hacia el eje.', h: 'La altura h: súbela o bájala.' })[o && o.userData && o.userData.arrastre] || '',
     mover(T, grupo, d, e, h) {
@@ -228,6 +228,7 @@
       return true;
     },
     // Arrastre directo: el punto del dedo en el plato (ángulo) o en el plano de la región (radio y altura).
+    alSoltar: 'sigue',
     arrastrar(obj, rayo, d) {
       const cual = obj && obj.userData && obj.userData.arrastre, o = rayo.origin, v = rayo.direction;
       if (cual === 'th') {

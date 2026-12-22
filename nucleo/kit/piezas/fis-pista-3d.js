@@ -239,7 +239,7 @@
       // Caja (de prueba): un bloque azul de juguete, y una zona de toque más grande, invisible, para arrastrarla con el dedo.
       const caja = new T.Mesh(new T.BoxGeometry(1, 1, 1), h.material(M.caja));
       const toque = new T.Mesh(new T.SphereGeometry(0.5, 12, 8), new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
-      toque.userData.arrastre = true;
+      toque.userData.arrastre = 'caja';
       grupo.add(caja); grupo.add(toque);
       // Barras: un tubo claro hasta h0 (la energía de partida) y la barra de color dentro, sobre un tablero.
       const nb = lista(d.barras).length;
@@ -267,7 +267,7 @@
       const esc = grupo.parent;
       if (esc) { esc.userData.pistaGrupo = grupo; esc.onBeforeRender = () => { const gg = esc.userData.pistaGrupo; if (gg && gg.parent === esc) SPEC.paso(gg, h); }; }
       SPEC.mover(T, grupo, d, e, h);
-      return { tocables: [toque], aria: alt(d) };
+      return { manijas: [toque], aria: alt(d) };
     },
     tocar: () => 'La caja: arrástrala por la primera bajada para cambiar la altura de partida.',
     forma: d => forma(d),
@@ -384,6 +384,7 @@
       if (sigue) SPEC.seguir(q);
     },
     // Arrastrar la caja: la altura del dedo sobre el plano de la pista, en metros (la mesa la ajusta al paso del control).
+    alSoltar: 'sigue',
     arrastrar(obj, rayo, d) {
       const a = d && d.arrastre; if (!a) return null;
       const dz = rayo.direction.z; if (Math.abs(dz) < 1e-6) return null;
