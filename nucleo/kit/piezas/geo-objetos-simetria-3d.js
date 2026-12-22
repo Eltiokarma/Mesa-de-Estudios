@@ -22,7 +22,7 @@
   const rad = g => g * Math.PI / 180;
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c', 'c-d': '#3d6b0c', 'c-f': '#6b3dbd' };
   const OBJ = {
-    ala: '#5b9fe0', ala2: '#8cc4ee', cuerpo: '#3b3440', borde: '#2c2a3a', maceta: '#e0b49a', tierra: '#5a4a3e', tallo: '#8fb873', polen: '#5c4a42', petalo: '#f7d56b',
+    ala: '#5b9fe0', ala2: '#8cc4ee', cuerpo: '#3b3440', borde: '#2c2a3a', maceta: '#e0b49a', tierra: '#5a4a3e', tallo: '#8fb873', polen: '#5c4a42', petalo: '#fbe58c',
     metal: '#a7b0b8', foco: '#fff3cf', aspa: '#d9bd93', madera: '#d8b483', filo: '#5a4a3e', losa: '#f0e9da', franja: '#5b8fc4', asiento: '#9cc3dd', patas: '#d3b187', respaldo: '#9cc3dd',
     pasto: '#c5dcae', pared: '#efe5d8', muro: '#e3dccf', piso: '#d9c6ac', mesa: '#c7a67c', cielo: '#cfe5f2', marco: '#fbf8f2', alfombra: '#d8d3e2', hoja: '#a9cb90', techo: '#f3efe8',
   };
@@ -40,8 +40,9 @@
   function cuadro(d) {
     if (d.mov === 'plano-h') return [[-L, 0, -L], [L, 0, -L], [L, 0, L], [-L, 0, L]];
     if (d.mov !== 'plano-v') return null;
+    const lv = d.caso === 'flor' ? 1.19 : LV;            // en la flor, el plano termina en la mesa
     const u = [-d.normal[2], 0, d.normal[0]];
-    return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => [u[0] * a * L, b * LV, u[2] * a * L]);
+    return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => [u[0] * a * L, b * lv, u[2] * a * L]);
   }
 
   // ---------- Escenario de cada caso: cajas y láminas de fondo (las paredes solo se ven de frente) ----------
@@ -133,7 +134,7 @@
       const doble = p => p.k === 'lam' || p.k === 'lat';
       for (const p of O.partes) {
         const lados = doble(p) ? { side: T.DoubleSide } : {};
-        cuerpo.add(new T.Mesh(geometria(p), h.material(p.borde ? OBJ.borde : OBJ[p.mat], Object.assign(p.mat === 'aspa' || p.mat === 'petalo' ? luz(OBJ[p.mat], 0.4) : {}, lados))));
+        cuerpo.add(new T.Mesh(geometria(p), h.material(p.borde ? OBJ.borde : OBJ[p.mat], Object.assign(p.mat === 'aspa' ? luz(OBJ.aspa, 0.4) : {}, lados))));
         if (p.borde) cuerpo.add(new T.Mesh(abanico(p.pts, 0.84), h.material(OBJ[p.mat], { side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })));
         // La copia se dibuja un pelo detrás: donde calza, el objeto la tapa; el naranja que se ve es lo que sobra.
         copia.add(new T.Mesh(geometria(p), h.material(color('c-o'), { emissive: new T.Color(color('c-o')).multiplyScalar(0.6), side: T.DoubleSide, transparent: true, opacity: 0.62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: 3, polygonOffsetUnits: 3 })));
@@ -147,12 +148,15 @@
         const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([0, 1, 2, 0, 2, 3].flatMap(i => cu[i]), 3));
         const m = new T.Mesh(g, new T.MeshBasicMaterial({ color: new T.Color(color(cm)), transparent: true, opacity: 0.24, side: T.DoubleSide, depthWrite: false })); m.renderOrder = 5; grupo.add(m);
         grupo.add(new T.LineSegments(new T.BufferGeometry().setFromPoints([0, 1, 1, 2, 2, 3, 3, 0].map(i => V(cu[i]))), new T.LineBasicMaterial({ color: new T.Color(color(cm)) })));
-        anclaje = d.mov === 'plano-h' ? cu[2] : (() => { const [i, j] = d.caso === 'ventilador' ? [1, 0] : [2, 3], frente = cu[i][2] >= 0; return cu[(d.caso === 'mariposa') === frente ? j : i]; })();
+        anclaje = d.mov === 'plano-h' ? cu[2] : (() => { const [i, j] = d.caso === 'ventilador' || d.caso === 'flor' ? [1, 0] : [2, 3], frente = cu[i][2] >= 0; return cu[(d.caso === 'mariposa') === frente ? j : i]; })();
       } else if (cm === 'c-h') {
         grupo.add(sobre(h.barra(V(d.eje.map(x => -1.7 * x)), V(d.eje.map(x => 1.7 * x)), 0.022, color(cm))));
-        anclaje = d.eje.map(x => 1.6 * x);
+        anclaje = d.eje.map(x => (d.caso === 'ventilador' && d.mov === 'eje-v' ? -1.6 : 1.6) * x);   // el techo taparía el rótulo de arriba
       } else {
-        const m = sobre(new T.Mesh(new T.SphereGeometry(0.09, 16, 12), h.material(color(cm)))); grupo.add(m); anclaje = [0, -0.3, 0];
+        const m = sobre(new T.Mesh(new T.SphereGeometry(0.09, 16, 12), h.material(color(cm)))); grupo.add(m);
+        // El centro queda dentro del objeto: su rótulo va afuera, unido por una línea fina.
+        anclaje = [0, d.caso === 'ventilador' ? -1.5 : 1.55, 0];
+        grupo.add(sobre(new T.LineSegments(new T.BufferGeometry().setFromPoints([V([0, 0, 0]), V(anclaje)]), new T.LineBasicMaterial({ color: new T.Color(color(cm)) }))));
       }
       h.etiqueta(V(anclaje), ROT_MOV[d.mov], { color: cm });
       const bola = c => { const m = sobre(new T.Mesh(new T.SphereGeometry(0.06, 16, 12), h.material(color(c)))); grupo.add(m); return m; };

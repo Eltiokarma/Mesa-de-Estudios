@@ -66,7 +66,7 @@
     const partes = [{ k: 'lat', perfil: [[0, -1.2], [0.42, -1.2], [0.6, -0.55], [0.68, -0.55], [0.68, -0.4], [0.56, -0.4], [0.54, -0.47], [0, -0.47]], mat: 'maceta' },
       { k: 'cil', a: [0, -0.5, 0], b: [0, 0.78, 0], r: 0.05, mat: 'tallo' }, { k: 'esf', c: [0, 0.84, 0], t: [0.23, 0.13, 0.23], mat: 'polen' }];
     for (let i = 0; i < 6; i++) partes.push({ k: 'lam', pts: petalo(1.0, 0.3, 0.8, 1.12, 60 * i), borde: false, mat: 'petalo' });
-    return { nombre: 'flor', art: 'La flor', partes, P: petalo(1.0, 0.3, 0.8, 1.12, 60)[8] };
+    return { nombre: 'flor', art: 'La flor', partes, P: petalo(1.0, 0.3, 0.8, 1.12, 300)[8] };
   }
   function ventilador() {
     // Tres aspas inclinadas: un borde queda más alto que el otro. Por eso giran y calzan, pero su reflejo no.
@@ -134,7 +134,7 @@
   function planosVerticales(caso) { let n = 0; for (let g = 0; g < 180; g += 5) if (calza(caso, 'plano-v', g)) n++; return n; }
 
   // ---------- Escena ----------
-  const VISTAS = { mariposa: { giro: -24, inclinacion: 38 }, flor: { giro: 18, inclinacion: 34 }, ventilador: { giro: 20, inclinacion: -22 }, cubo: { giro: 26, inclinacion: 24 }, cantaro: { giro: 18, inclinacion: 18 }, silla: { giro: 8, inclinacion: 18 } };
+  const VISTAS = { mariposa: { giro: -24, inclinacion: 38 }, flor: { giro: 18, inclinacion: 34 }, ventilador: { giro: 48, inclinacion: -32 }, cubo: { giro: 26, inclinacion: 24 }, cantaro: { giro: 18, inclinacion: 18 }, silla: { giro: 8, inclinacion: 18 } };
   const avance = t => { const x = Math.min(1, Math.max(0, (t - 0.1) / 0.55)); return x * x * (3 - 2 * x); };
   const DE = { 'plano-v': 'el plano vertical', 'plano-h': 'el plano horizontal', 'eje-v': 'el eje vertical', 'eje-d': 'el eje inclinado', centro: 'el centro' };
   // val = { caso, mov, ang (°), t (0 a 1: la copia sale, llega y espera) }
