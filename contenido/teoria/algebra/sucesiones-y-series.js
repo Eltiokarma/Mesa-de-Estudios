@@ -906,7 +906,7 @@
   const esc3 = v => S3().escena(v);
   const mesaSumas = {
     id: 'sumas-3d', titulo: 'Sumas que se arman', pieza: 'alg-series-3d',
-    consigna: 'Cada grupo naranja es un término de la suma. Cambia n, desarma el objeto y gíralo: hay trozos escondidos detrás.',
+    consigna: 'Cada grupo naranja es un término de la suma. Cambia n, desarma el objeto y gíralo.',
     controles: [
       { id: 'caso', etiqueta: 'Objeto', opciones: [{ valor: 'cubos', texto: 'Cubos' }, { valor: 'capas', texto: 'Capas' }, { valor: 'mitades', texto: 'Mitades' }, { valor: 'reparto', texto: 'Queso' }, { valor: 'adorno', texto: 'Adorno' }] },
       { id: 'n', etiqueta: 'n', color: 'c-i', min: 2, max: 5, paso: 1, inicio: 3, decimales: 0 },
