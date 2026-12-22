@@ -65,12 +65,13 @@
     const cv = v.gas === 'monoatomico' ? 1.5 : 2.5, nR = c.P * c.V / T1;
     // En el inflador entra trabajo y nada de calor: ΔU = E, así que el estado se pide por su temperatura.
     const en = e => M.proceso(Object.assign({}, base, v.caso === 'inflador' ? { T2: T1 + e / (cv * nR) } : { Q: e }));
-    const r = en(v.E * v.t), Tf = en(v.E).T2;
+    const leer = p => ({ Q: p.Q, W: p.W, dU: p.dU, P2: p.final.P, V2: p.final.V, T2: p.final.T });
+    const r = leer(en(v.E * v.t)), todo = leer(en(v.E)), Tf = todo.T2;
     const entra = v.caso === 'inflador' ? { id: 'W', J: -r.W, rotulo: `−W = ${f(-r.W)} J` } : { id: 'Q', J: r.Q, rotulo: `Q = ${f(r.Q)} J` };
     const sale = v.caso === 'inflador' ? [{ id: 'dU', J: r.dU, rotulo: `ΔU = ${f(r.dU)} J` }]
       : [{ id: 'dU', J: r.dU, rotulo: `ΔU = ${f(r.dU)} J` }, { id: 'W', J: r.W, rotulo: `W = ${f(r.W)} J` }];
     return {
-      Q: r.Q, W: r.W, dU: r.dU, P: r.P2, V: r.V2, T: r.T2, entra, sale,
+      Q: r.Q, W: r.W, dU: r.dU, P: r.P2, V: r.V2, T: r.T2, entra, sale, flujo: { Q: todo.Q, W: todo.W },
       cil: { r: c.r, h: altura(r.V2, c.r), h0: altura(c.V, c.r), pesas: v.caso === 'libre' || v.caso === 'bano' ? pesas(r.P2, c.r) : 0 },
       particulas: particulas(avance(Tf, v.t)),
       rotulos: { P: `P = ${f(r.P2, 0)} kPa`, V: `V = ${f(r.V2, 2)} L`, T: `T = ${f(r.T2, 0)} K` },
@@ -80,9 +81,9 @@
     const r = motor().carnot({ Tc: T_CAL, Tf: T_FRIO, Qc: v.E }), Q = r.Qc * v.t, W = r.W * v.t, Qf = r.Qf * v.t;
     const giro = 2 * Math.PI * v.t;
     return {
-      Q, W, Qf, dU: 0, eta: r.eta, entra: { id: 'Q', J: Q, rotulo: `Q_cal = ${f(Q)} J` },
+      Q, W, Qf, dU: 0, eta: r.eta, flujo: { Q: r.Qc, W: r.W, Qf: r.Qf }, entra: { id: 'Q', J: Q, rotulo: `Q_cal = ${f(Q)} J` },
       sale: [{ id: 'Qf', J: Qf, rotulo: `Q_frío = ${f(Qf)} J` }, { id: 'W', J: W, rotulo: `W = ${f(W)} J` }],
-      motor: { giro, sube: SUBE * v.t, masa: r.W / (G * SUBE), biela: BIELA, tambor: R_TAMBOR, cal: v.E, frio: r.Qf },
+      motor: { giro, sube: SUBE * v.t, masa: r.W / (G * SUBE), biela: BIELA, tambor: R_TAMBOR },
       particulas: [], rotulos: { Tcal: `${T_CAL} K`, Tfrio: `${T_FRIO} K` },
     };
   }
@@ -103,7 +104,7 @@
       E: Number(val.E) || 40, t: Math.min(1, Math.max(0, Number(val.t) || 0)) };
     const r = v.caso === 'motor' ? maquina(v) : cilindro(v);
     r.caso = v.caso;
-    r.datos = { escena: v.caso, caso: v.caso, E: v.E, cil: r.cil || null, motor: r.motor || null, T: r.T === undefined ? null : r.T,
+    r.datos = { escena: v.caso, caso: v.caso, E: v.E, flujo: r.flujo, cil: r.cil || null, motor: r.motor || null, T: r.T === undefined ? null : r.T,
       P: r.P === undefined ? null : r.P, particulas: r.particulas, rotulos: r.rotulos,
       columnas: { entra: Object.assign({ alto: r.entra.J * J_M }, r.entra), sale: r.sale.map(s => Object.assign({ alto: s.J * J_M }, s)), tope: v.E * J_M },
       alt: alt(v, r) };

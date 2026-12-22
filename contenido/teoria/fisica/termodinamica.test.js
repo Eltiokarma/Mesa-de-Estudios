@@ -265,7 +265,7 @@ test('todas las figuras de fis-termo caben con 4 de margen y ningún rótulo pis
     i.ejemplos.forEach((e, k) => agrega(e.figura, `${i.id} ejemplo ${k + 1}`));
     for (let s = 0; s < 60; s++) { agrega(i.resuelve.generar(s).dibujo, `${i.id} resuelve ${s}`); agrega(i.ahoraTu.generar(s).dibujo, `${i.id} ahora tú ${s}`); }
   }
-  for (const m of def.laboratorio) {
+  for (const m of def.laboratorio.filter(m => m.pieza === 'fis-termo')) {   // la mesa 3D tiene su propia prueba
     const v = Object.fromEntries(m.controles.map(c => [c.id, c.inicio])); agrega(m.dibujo(v), m.id);
     for (const c of m.controles) for (const x of (c.opciones ? c.opciones.map(o => o.valor) : [c.min, c.max])) agrega(m.dibujo({ ...v, [c.id]: x }), `${m.id} ${c.id}=${x}`);
   }
@@ -351,4 +351,25 @@ test('las barras de Q y W dicen si la energía entra o sale, según su signo', (
     assert.match(P.dibujar(fig.datos), />(entra|sale)</);
   }
   assert.ok(vistas > 10);
+});
+
+// ---------- Mesa 3D «La misma energía, cinco destinos» (Mesa 7, 22 dic 2026) ----------
+test('mesa 3D: la lectura reparte la energía como la cuenta a mano, y cada reto se logra con el caso que dice', () => {
+  const mesa = def.laboratorio[0];
+  assert.equal(mesa.id, 'energia-3d');
+  for (const E of [20, 30, 40, 50, 60]) for (const [gas, cv] of [['diatomico', 2.5], ['monoatomico', 1.5]]) for (const t of [0.25, 0.5, 1]) {
+    // [entra, primera parte, segunda parte], con W = Q/(cv + 1) a presión fija y η = 1 − 300/600.
+    const q = E * t, esp = { libre: [q, q * cv / (cv + 1), q / (cv + 1)], trabado: [q, q, 0], bano: [q, 0, q], inflador: [0, q], motor: [q, q / 2, q / 2] };
+    for (const caso of Object.keys(esp)) {
+      const ns = numeros(mesa.lectura({ caso, gas, E, t }));
+      esp[caso].forEach((x, i) => assert.ok(Math.abs(ns[i] - x) <= 0.0501, `${caso} ${gas} ${E} ${t}: ${ns} ≠ ${esp[caso]}`));
+    }
+  }
+  const r = mesa.invitaciones, v = (caso, gas, E, t = 1) => ({ caso, gas, E, t }), air = 'diatomico', he = 'monoatomico';
+  assert.ok(r[0].logrado(v('bano', air, 50)) && !r[0].logrado(v('libre', air, 50)));
+  assert.ok(r[1].logrado(v('trabado', air, 50), [v('libre', air, 50), v('trabado', air, 50)]) && !r[1].logrado(v('trabado', air, 50), [v('libre', he, 50), v('trabado', air, 50)]));
+  assert.ok(r[2].logrado(v('libre', he, 50)) && !r[2].logrado(v('libre', air, 50)));
+  assert.ok(r[3].logrado(v('trabado', air, 50)) && r[3].logrado(v('trabado', he, 30)) && !r[3].logrado(v('trabado', he, 50)));
+  assert.ok(r[4].logrado(v('inflador', air, 60, 0.9)) && !r[4].logrado(v('inflador', air, 60, 0.3)));
+  assert.ok(r[5].logrado(v('motor', he, 50), [v('motor', air, 50), v('motor', he, 50)]) && !r[5].logrado(v('motor', he, 50), [v('motor', he, 50)]));
 });

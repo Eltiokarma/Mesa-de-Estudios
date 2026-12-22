@@ -904,7 +904,10 @@
      "teoria": {
       "archivo": "/contenido/teoria/fisica/termodinamica.js",
       "requiere": [
-       "/nucleo/kit/piezas/fis-termo.js"
+       "/nucleo/kit/piezas/fis-termo.js",
+       "/plantillas/termodinamica/motor.js",
+       "/nucleo/termo3d.js",
+       "/nucleo/kit/piezas/fis-termo-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -915,7 +918,7 @@
        "ciclo": "Ciclos y eficiencia",
        "maquina-termica": "Carnot y la segunda ley"
       },
-      "terminos": 45
+      "terminos": 47
      }
     },
     {
