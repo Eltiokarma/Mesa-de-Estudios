@@ -1827,7 +1827,7 @@
         { valor: 'mendeleiev', texto: 'Mendeléiev (1871)' }, { valor: 'actual', texto: 'Hoy, por Z' }] },
       { id: 'foco', etiqueta: 'Mirar', inicio: 'halogenos', opciones: [{ valor: 'alcalinos', texto: 'Alcalinos' }, { valor: 'alcalinoterreos', texto: 'Alcalinotérreos' },
         { valor: 'anfigenos', texto: 'Anfígenos' }, { valor: 'halogenos', texto: 'Halógenos' }, { valor: 'huecos', texto: 'Ga y Ge' }, { valor: 'te-i', texto: 'Te e I' }] },
-      { id: 'giro', etiqueta: 'Giro', min: -15, max: 15, paso: 5, inicio: 0, unidad: '°', decimales: 0, auto: { velocidad: 3, modo: 'rebota' } },
+      { id: 'giro', etiqueta: 'Giro', min: -10, max: 10, paso: 5, inicio: 0, unidad: '°', decimales: 0, auto: { velocidad: 2, modo: 'rebota' } },
     ],
     dibujo: v => ({ pieza: 'quim-clasificaciones-3d', datos: CL().escena({ modo: v.modo, foco: v.foco, giro: v.giro || 0 }), estado: {} }),
     lectura: clLec,
