@@ -23,9 +23,9 @@
   const COL = ['c-o', 'c-i', 'c-h'], NOM = ['A', 'B', 'C'];
   const OBJ = {
     mesa: '#c9b08e', placa: '#f2ead9', canto: '#b9a98c', piel: '#e8bd9c', manga: '#8a93b5', libro1: '#7183ad', libro2: '#d9c9a3', vaso: '#aab4bd', lapiz: '#efd36a',
-    campo: '#b9cf9a', casa: '#f6efe2', techo: '#a08a86', arbol: '#7ba36c', tronco: '#6b5a4c', acero: '#8b95a1', luzRoja: '#ff6b5e',
+    campo: '#b9cf9a', casa: '#f6efe2', techo: '#a08a86', arbol: '#7ba36c', tronco: '#4a3f38', acero: '#8b95a1', luzRoja: '#ff6b5e',
     pasto: '#a6cf86', tierra: '#dccdb0', muro: '#d8cbbd', agua: '#5aa9e6', flor: '#f7d774',
-    plaza: '#56536b', loseta: '#7b7791', piedra: '#cfcbd8', poste: '#33303f', apagado: '#8f8b9c',
+    plaza: '#4b4366', loseta: '#7b7791', piedra: '#cfcbd8', poste: '#33303f', apagado: '#8f8b9c',
   };
   const K = 0.27;
   const cen = d => [(Math.min(d.A[0], d.B[0], d.C[0]) + Math.max(d.A[0], d.B[0], d.C[0])) / 2, 3.6];
