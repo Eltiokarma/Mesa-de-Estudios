@@ -3124,7 +3124,9 @@
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/alg-losetas.js",
        "/nucleo/kit/piezas/alg-reparto.js",
-       "/nucleo/kit/piezas/arit-calculadora.js"
+       "/nucleo/kit/piezas/arit-calculadora.js",
+       "/nucleo/division3d.js",
+       "/nucleo/kit/piezas/alg-division-3d.js"
       ],
       "ideas": 6,
       "titulos": {
