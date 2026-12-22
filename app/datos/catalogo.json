@@ -3219,7 +3219,9 @@
        "/nucleo/kit/piezas/alg-caja.js",
        "/nucleo/kit/piezas/alg-reparto.js",
        "/nucleo/kit/piezas/alg-objeto.js",
-       "/nucleo/kit/piezas/recta.js"
+       "/nucleo/kit/piezas/recta.js",
+       "/nucleo/raices3d.js",
+       "/nucleo/kit/piezas/alg-raices-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -3230,7 +3232,7 @@
        "cambio-de-variable": "Bicuadradas y recíprocas",
        "binomica": "Ecuaciones de dos términos"
       },
-      "terminos": 78
+      "terminos": 79
      },
      "apertura": "/contenido/aperturas/algebra/ecuaciones-polinomiales.js"
     },
