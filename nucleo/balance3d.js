@@ -141,7 +141,7 @@
     // La balanza: baja el lado que tiene más masa, hasta GRADOS_MAX.
     const dm = m.masaIzq - m.masaDer, inclina = Math.abs(dm) < 1e-9 ? 0 : GRADOS_MAX * Math.tanh(dm / 40);
     const ec = m.izq.map((f, i) => `${m.coefs[i]} ${bonita(f)}`).join(' + ') + ' → ' + m.der.map((f, i) => `${m.coefs[nI + i]} ${bonita(f)}`).join(' + ');
-    const alt = `Una balanza con moléculas en 3D, junto a ${C.lugar}: ${ec}. A la izquierda, ${tot(m.cuenta.izq)}; a la derecha, ${tot(m.cuenta.der)}. `
+    const alt = `Una balanza con moléculas en 3D, junto ${C.lugar.startsWith('el ') ? 'al ' + C.lugar.slice(3) : 'a ' + C.lugar}: ${ec}. A la izquierda, ${tot(m.cuenta.izq)}; a la derecha, ${tot(m.cuenta.der)}. `
       + (m.cuadra ? { antes: 'Los átomos cuadran y la balanza está a nivel.', reacciona: 'Los átomos de la izquierda se reacomodan sin perderse; la balanza sigue a nivel.', 'después': 'Las dos bandejas quedaron iguales, y la balanza sigue a nivel.' }[fase]
         : `No cuadra: la balanza baja del lado ${dm > 0 ? 'izquierdo' : 'derecho'} y los átomos sin pareja llevan un halo.`);
     return Object.assign(m, { fase, avance: p, inclina, ecuacion: ec, datos: {

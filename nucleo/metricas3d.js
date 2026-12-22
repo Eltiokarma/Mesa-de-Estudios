@@ -99,7 +99,7 @@
       cilindros: [{ en: [cx, -0.015 * s, 0], r: s * 0.82, r2: s * 0.82, alto: 0.03 * s, mat: 'pasto' }, { en: [xa, w * 0.4, -zf * 0.6], r: s * 0.022, r2: s * 0.018, alto: w * 0.8, mat: 'tronco' }],
       rotulos: [rot([-m / 2, w - 0.045 * s, zf], `m = ${f(m)} m`, 'c-o'), rot([n / 2, w - 0.045 * s, zf], `n = ${f(n)} m`, 'c-i'), rot([0, w + h * 0.55, zf], med('h', h))],
       centro: [cx, cy, 0], radio: s * 0.74, vista: { giro: -24, inclinacion: 13 }, h,
-      alt: `Un techo de dos aguas con ángulo recto en la cumbrera. El pendolón parte la viga en ${f(m)} m y ${f(n)} m, y mide ${med('h', h)}: h² = ${f(m)} · ${f(n)} = ${f(m * n)}.`,
+      alt: `Un techo de dos aguas con ángulo recto en la cumbrera. El pendolón parte el tirante en ${f(m)} m y ${f(n)} m, y mide ${med('h', h)}: h² = ${f(m)} · ${f(n)} = ${f(m * n)}.`,
     };
   }
 

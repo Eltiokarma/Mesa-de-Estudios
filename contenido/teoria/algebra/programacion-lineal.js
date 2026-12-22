@@ -362,7 +362,9 @@
     lectura: v => {
       const r = plan3(v);
       if (!r.factible) return [`Este plan no se puede: ${r.falta}.`];
-      return [r.sentido === 'max' ? 'Este plan deja ' : 'Este plan cuesta ', { v: 'c-f', t: `S/ ${f(r.z)}` }, r.esMejor ? (r.sentido === 'max' ? ': ninguno deja más.' : ': ninguno cuesta menos.') : '.'];
+      const [p, q] = planes3d().CASOS[v.caso].objetivo;
+      return [`Con Z = ${p}`, { v: 'c-o', t: 'x' }, ` + ${q}`, { v: 'c-i', t: 'y' }, r.sentido === 'max' ? ', este plan deja ' : ', este plan cuesta ', { v: 'c-f', t: `S/ ${f(r.z)}` },
+        r.esMejor ? (r.sentido === 'max' ? ': ninguno deja más.' : ': ninguno cuesta menos.') : '.'];
     },
     invitaciones: [
       { texto: 'En la panadería, lleva tu plan a la punta más alta del techo.',

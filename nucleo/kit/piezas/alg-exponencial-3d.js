@@ -23,12 +23,13 @@
   const X = k => -2.45 + k * 0.7;                                   // dónde va cada paso en el patio y en la mesa del café
   const celdaX = k => (k - 3.5) * CELDA;
   const rotN = d => ({ papel: `${d.n} ${d.n === 1 ? 'doblez' : 'dobleces'}`, tablero: `${d.n} ${d.n === 1 ? 'paso' : 'pasos'}`, pelota: `${d.n} ${d.n === 1 ? 'bote' : 'botes'}`, cafe: `${d.n * 10} min` })[d.caso];
-  const rotY = d => ({ papel: `${d.y} ${d.y === 1 ? 'capa' : 'capas'}`, tablero: `${d.y} ${d.y === 1 ? 'grano' : 'granos'}`, pelota: `${f(d.y)} m`, cafe: `+${f(d.y, 1)} °C` })[d.caso];
+  const rotY = d => ({ papel: `${d.y} ${d.y === 1 ? 'capa' : 'capas'}`, tablero: `${d.y} ${d.y === 1 ? 'grano' : 'granos'}`, pelota: `${f(d.y)} m`, cafe: `+${f(d.y)} °C` })[d.caso];
   function alt(d) {
-    return ({ papel: `Una hoja doblada ${d.n} veces: tiene ${d.y} capas. El grosor está ampliado.`,
-      tablero: `Un tablero de ajedrez con el doble de granos en cada casilla. Tras ${d.n} pasos, la casilla tiene ${d.y} granos.`,
-      pelota: `Una pelota que cae de 2 m. Tras ${d.n} botes sube a ${f(d.y)} m: cada bote llega a ${f(d.b)} de la altura anterior.`,
-      cafe: `Una taza de café. A los ${d.n * 10} minutos está a ${f(d.temperatura, 1)} °C, ${f(d.y, 1)} °C sobre el ambiente.` })[d.caso];
+    const pl = (k, uno, varios) => `${k} ${k === 1 ? uno : varios}`;
+    return ({ papel: `Una hoja doblada ${pl(d.n, 'vez', 'veces')}: tiene ${pl(d.y, 'capa', 'capas')}. El grosor está ampliado.`,
+      tablero: `Un tablero de ajedrez con el doble de granos en cada casilla. Tras ${pl(d.n, 'paso', 'pasos')}, la casilla tiene ${pl(d.y, 'grano', 'granos')}.`,
+      pelota: `Una pelota que cae de 2 m. Tras ${pl(d.n, 'bote', 'botes')} sube a ${f(d.y)} m: cada bote llega a ${f(d.b)} de la altura anterior.`,
+      cafe: `Una taza de café. A los ${d.n * 10} minutos está a ${f(d.temperatura)} °C, ${f(d.y)} °C sobre el ambiente.` })[d.caso];
   }
   // Respaldo plano: una barra por paso, con la altura que da el motor.
   function dibujar(d) {

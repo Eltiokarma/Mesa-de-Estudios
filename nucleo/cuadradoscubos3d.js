@@ -75,7 +75,7 @@
       poste: caso === 'patio' ? { en: [m + 2.9, 0, 0], marcas: 2 * k + 1, paso: LOSETA } : null,
       rotulos: [{ id: 'k', texto: `k = ${k}`, color: 'c-f', en: [0, caso === 'gradas' ? 0.3 : 0.15, m + (caso === 'cajas' ? 1.6 : 0.9)] }]
         .concat(r ? [{ id: 'r', texto: `r = ${r}`, color: 'c-h', en: caso === 'patio' ? [m + 2.1, r * LOSETA + 0.7, 0] : caso === 'gradas' ? [-m - 0.5, (k + 1) * ESCALON + 0.7, 0] : caso === 'cajas' ? [m + 0.5, Math.max(...fin.filter(q => q.g).map(q => q.p[1])) + 1.1, 0] : [m + 0.7 + k / 2, capas + (capas - 1) * HUECO + 0.7, 0] }] : []),
-      alt: `${nombre}: ${N} = ${k}${exp === 2 ? '²' : '³'} + ${r}. ${r ? `Sobran ${r}` : 'No sobra ninguna pieza'} y faltan ${falta} para ${k + 1}${exp === 2 ? '²' : '³'}.`,
+      alt: `${nombre}: ${N} = ${k}${exp === 2 ? '²' : '³'} + ${r}. ${r ? `${r === 1 ? 'Sobra' : 'Sobran'} ${r}` : 'No sobra ninguna pieza'} y ${falta === 1 ? 'falta' : 'faltan'} ${falta} para ${k + 1}${exp === 2 ? '²' : '³'}.`,
     } };
   }
   return { escena, raiz, lugares, CASOS, EXP, LOSETA, ESCALON, HUECO };

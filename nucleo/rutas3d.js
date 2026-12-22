@@ -44,11 +44,13 @@
     const caso = CASOS.includes(val.caso) ? val.caso : 'ciudad', vista = val.vista || 'maqueta', t = Math.max(0, Math.min(1, val.t || 0));
     if (caso === 'sombra') {
       const hora = 8 + 8 * t, s = solar(hora);
-      const hacia = `${s.punta[1] < -1e-9 ? 'sur' : ''}${Math.abs(s.punta[0]) < 0.02 ? '' : s.punta[0] < 0 ? 'oeste' : 'este'}`;
+      // Rumbo de la sombra: «sur» solo al mediodía; si se aparta más de 67,5° del sur (el medio entre sureste y este), ya es este u oeste.
+      const lado = s.punta[0] < 0 ? 'oeste' : 'este', echada = Math.abs(s.punta[0]) > Math.abs(s.punta[1]) * Math.tan(rad(67.5));
+      const hacia = Math.abs(s.punta[0]) < 0.02 ? 'sur' : echada ? lado : `sur${lado}`;
       const datos = { caso, vista: vistaDe(caso, vista), distancia: vista === 'mapa' ? 7.6 : 8.2, escala: 0.8, centro: vista === 'mapa' ? [0, 0, 0] : [0, 0.75, 0],
         clave: `${caso}|${vista}`, legs: [], sol: aXYZ(s.sol.map(x => x * 2.3)), punta: aXYZ([s.punta[0], s.punta[1], 0]),
         rastro: [aXYZ([...solar(8).punta, 0]), aXYZ([...s.punta, 0])], poste: POSTE,
-        alt: `Un poste de 1,2 m al sol a las ${Math.floor(hora + 1e-9)} horas: su sombra mide ${N(s.largo)} m y apunta al ${hacia}.` };
+        alt: `Un poste de 1,2 m al sol a las ${Math.floor(Math.round(hora * 60) / 60)}:${String(Math.round(hora * 60) % 60).padStart(2, '0')}: su sombra mide ${N(s.largo)} m y apunta al ${hacia}.` };
       return { caso, datos, camino: 0, neto: [0, 0, 0], d2: 0, d: 0, hora, sombra: { largo: s.largo, punta: s.punta, hacia }, quieto: false };
     }
     const R = RUMBOS[caso], L = [val.e, val.n, val.k].map(Number), camino = L[0] + L[1] + L[2];

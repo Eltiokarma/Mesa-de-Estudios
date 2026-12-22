@@ -879,7 +879,7 @@
     consigna: 'Elige un lugar: la escena avanza sola. Cambia el dato, pausa cuando quieras y gira para mirar por detrás y desde arriba.',
     controles: [
       { id: 'caso', etiqueta: 'Lugar', opciones: [{ valor: 'agua', texto: 'Vasos unidos' }, { valor: 'balancin', texto: 'Balancín' }, { valor: 'plantas', texto: 'Plantas' }, { valor: 'zapatos', texto: 'Zapatos' }, { valor: 'salones', texto: 'Dos salones' }], inicio: 'agua' },
-      { id: 'u', etiqueta: 'Tu dato', color: 'c-o', min: 1, max: 10, paso: 1, inicio: 6, decimales: 0 },
+      { id: 'u', etiqueta: 'Tu dato', color: 'c-o', min: 1, max: 10, paso: 1, inicio: 8, decimales: 0 },   // no 6: con 6 la media ya es 5 y el primer reto se cumple solo
       { id: 't', etiqueta: 'Avance', min: 0, max: 1, paso: 0.02, inicio: 0, decimales: 2, auto: { velocidad: 0.12, modo: 'repite' } },
     ],
     dibujo: v => ({ datos: est3(v).datos, estado: {} }),
@@ -899,7 +899,7 @@
       { texto: 'En el balancín, pausa cuando la tabla quede horizontal.',
         logrado: v => v.caso === 'balancin' && est3(v).listo,
         bien: 'Está en la media: las distancias de un lado compensan las del otro.',
-        pista: 'Suma los cinco datos, divide entre 5 y lleva el apoyo a ese número.' },
+        pista: 'Calcula la media y llévale el apoyo: cada 0,1 de «Avance» es una marca.' },
       { texto: 'Guarda dos filas de plantas, ya ordenadas, con la misma mediana y distinta media.',
         logrado: (v, gs) => v.caso === 'plantas' && est3(v).listo && gs.some(g => g.caso === 'plantas' && est3(g).listo && est3(g).mediana === est3(v).mediana && Math.abs(est3(g).media - est3(v).media) > 1e-9),
         bien: 'La media cambia con tu planta; la del centro sigue midiendo 4 cm.',

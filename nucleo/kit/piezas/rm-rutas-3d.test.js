@@ -15,7 +15,7 @@ test('el respaldo es un SVG sano y puro, con los cuatro rumbos', () => {
 });
 test('el alt dice el recorrido y la distancia', () => {
   assert.match(P.alt(R.escena({ caso: 'barco', e: 4, n: 3, k: 0, t: 1 }).datos), /4 al este, 3 al sur.*Camino de 7 km; termina a 5/);
-  assert.match(P.alt(R.escena({ caso: 'sombra', t: 0.5 }).datos), /12 horas.*0,33 m.*sur/);
+  assert.match(P.alt(R.escena({ caso: 'sombra', t: 0.5 }).datos), /12:00.*0,33 m.*sur/);
 });
 test('mientras corre el tiempo la forma no cambia', () => {
   for (const caso of R.CASOS) for (const vista of VISTAS) {

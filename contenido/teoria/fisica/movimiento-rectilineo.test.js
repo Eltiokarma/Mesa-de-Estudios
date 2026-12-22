@@ -39,7 +39,7 @@ test('partición: cada unidad con sus ideas, sus mesas y sus palabras, sin repet
   assert.equal(def.unidad, 'fisica.movimiento-rectilineo', 'la unidad vieja conserva el id');
   assert.deepEqual(def.ideas.map(i => i.id), ['mru', 'grafica-xt', 'desplazamiento-distancia', 'encuentro', 'velocidad-relativa']);
   assert.deepEqual(mruv.ideas.map(i => i.id), ['aceleracion', 'ecuaciones-mruv', 'pendiente-aceleracion', 'graficas-xt-at', 'caida-reposo', 'caida-libre']);
-  assert.deepEqual(def.laboratorio.map(m => m.id), ['pista-y-grafica-3d', 'encuentro-libre']);
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['pista-y-grafica-3d', 'pista-y-grafica-2d', 'encuentro-libre']);
   // «En el mundo» (29 nov; docs/teoria.md, 4k): las cinco ideas lo traen, después de la regla y con su fuente.
   for (const i of def.ideas) {
     assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
@@ -170,8 +170,8 @@ test('la unidad entera cumple el contrato de calidad 2, con los temas del catál
   }
   // Los ids que guardan avance se conservan (propuesta §1): las ideas y la mesa del encuentro.
   for (const id of ['mru', 'desplazamiento-distancia', 'encuentro']) assert.ok(idea(id), id);
-  assert.deepEqual(def.laboratorio.map(m => m.id), ['pista-y-grafica-3d', 'encuentro-libre']);
-  assert.deepEqual(def.laboratorio[1].controles.map(c => c.id).slice(0, 3), ['d', 'va', 'vb']);
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['pista-y-grafica-3d', 'pista-y-grafica-2d', 'encuentro-libre']);
+  assert.deepEqual(def.laboratorio.find(m => m.id === 'encuentro-libre').controles.map(c => c.id).slice(0, 3), ['d', 'va', 'vb']);
 });
 
 // Todas las figuras de A1 con la pieza que las dibuja.

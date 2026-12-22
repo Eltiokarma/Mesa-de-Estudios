@@ -18,7 +18,7 @@
     cafe: { P1: 24, P2: 36, uni: 'kg', val: sol, divisiones: 12, n1: 'café corriente', n2: 'café de altura' },
     jugo: { P1: 0, P2: 100, uni: 'L', val: v => num(v) + '\u00a0%', divisiones: 10, n1: 'agua', n2: 'zumo de mango' },
     pintura: { P1: 0, P2: 60, uni: 'L', val: v => num(v) + '\u00a0%', divisiones: 12, n1: 'pintura blanca', n2: 'pintura azul' },
-    oro: { P1: 12, P2: 24, uni: 'g', val: v => num(v) + ' quilates', divisiones: 12, n1: 'oro de 12 quilates', n2: 'oro puro' },
+    oro: { P1: 12, P2: 24, uni: 'g', val: v => num(v) + ' quilates', divisiones: 12, n1: 'aleación de oro', n2: 'oro puro' },
   };
   const cant = (v, dflt) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.min(9, Math.max(1, n)) : dflt; };
   function escena(val) {
@@ -29,7 +29,7 @@
     const apoyo = xMedia * s;
     // Giro de la regla (grados, positivo: baja la izquierda), según el giro neto que dan las dos pilas sobre el apoyo.
     const tilt = GRADOS * (c1 * (apoyo + X) - c2 * (X - apoyo)) / (total * 2 * X), nivel = Math.abs(tilt) < 1e-9;
-    const alt = `Una regla en equilibrio: a la izquierda, ${c1} ${k.uni} de ${k.n1} (${k.val(k.P1)}); a la derecha, ${c2} ${k.uni} de ${k.n2} (${k.val(k.P2)}). `
+    const alt = `Una regla sobre un apoyo: a la izquierda, ${c1} ${k.uni} de ${k.n1} (${k.val(k.P1)}); a la derecha, ${c2} ${k.uni} de ${k.n2} (${k.val(k.P2)}). `
       + (nivel ? `Queda a nivel con el apoyo en ${k.val(media)}.` : `El apoyo todavía no está en su sitio: la regla cae hacia la ${tilt > 0 ? 'izquierda' : 'derecha'}.`);
     const datos = { caso, c1, c2, frac, apoyo, tilt, nivel, divisiones: k.divisiones, X, alt,
       rotulos: { c1: `${c1} ${k.uni}`, c2: `${c2} ${k.uni}`, p1: k.val(k.P1), p2: k.val(k.P2), media: nivel ? k.val(media) : '?' } };

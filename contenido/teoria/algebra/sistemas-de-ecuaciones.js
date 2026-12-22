@@ -2360,7 +2360,7 @@
   // alg-sistemas-3d): la figura, la lectura y los retos usan el mismo resultado.
   const l3 = v => sistemas3d().escena({ caso: v.caso, k: v.k });
   const sin3 = v => l3(v).r.tipo === 'ninguna';
-  const QUE3 = { recta: 'una recta común', plano: 'el mismo plano', paralelos: 'sin solución (paralelos)', prisma: 'sin solución, se cortan de a dos' };
+  const QUE3 = { recta: 'una recta común', plano: 'el mismo plano', paralelos: 'sin solución, hay planos paralelos', prisma: 'sin solución, se cortan de dos en dos' };
   const mesaLugares = {
     id: 'planos-lugares', titulo: 'Tres planos en cinco lugares', pieza: 'alg-sistemas-3d',
     consigna: 'Cada ecuación es un plano. Elige un lugar, gíralo y busca qué comparten los tres. Luego sube el total de la ecuación 3.',

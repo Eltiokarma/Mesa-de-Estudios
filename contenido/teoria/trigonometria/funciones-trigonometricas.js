@@ -2166,7 +2166,7 @@
       { texto: 'En la rueda, pausa cuando el foco pase por la altura del eje.',
         logrado: v => v.caso === 'rueda' && Math.abs(o3(v).y - v.D) < 1e-9,
         bien: 'Ahí el seno vale 0 y la altura es D, la línea media.',
-        pista: 'Pausa y ajusta x: el foco tiene que quedar justo adelante o atrás del eje.' },
+        pista: 'Mueve x hasta dejar el foco al lado del eje. Si no llega, cambia C.' },
       { texto: 'Guarda dos lugares distintos con los mismos A, B, C y D.',
         logrado: (v, gs) => gs.some(q => igual3(q, v)) && gs.some(q => q.caso !== v.caso && ['A', 'B', 'C', 'D'].every(k => q[k] === v[k])),
         bien: 'La onda del papel es idéntica: solo cambian la unidad y lo que dura.',

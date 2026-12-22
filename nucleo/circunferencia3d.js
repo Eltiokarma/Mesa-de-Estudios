@@ -109,6 +109,7 @@
   // n: hacia afuera de la faja (la dirección de avance girada 90° a la izquierda).
   const conNormal = q => Object.assign(q, { n: [-Math.sin(q.g), Math.cos(q.g), 0] });
   function faja(r1, t) {
+    // Con la polea grande chica (20 cm), su rótulo va a la izquierda: encima tapaba la polea y la escuadra en T₁.
     const z = 8, th = Math.acos((r1 - R_CHICA) / D_POLEAS), en = p => [p[0], p[1], z];
     const O1 = [0, 0, z], O2 = [D_POLEAS, 0, z], T1 = [r1 * Math.cos(th), r1 * Math.sin(th), z], T2 = en(enFaja(r1, Math.sqrt(D_POLEAS ** 2 - (r1 - R_CHICA) ** 2)).p);
     const tot = enFaja(r1, 0).tot, N = 18, s = t * tot;   // una vuelta completa de la faja en cada ciclo
@@ -116,7 +117,7 @@
       O1, O2, T1, T2, r1, tramo: dist(T1, T2), a1: angulo(T1, O1, T2), a2: angulo(T2, O2, T1),
       giro1: -s / r1, giro2: -s / R_CHICA, dientes: Array.from({ length: N }, (_, i) => conNormal(enFaja(r1, s + tot * i / N))),
       contorno: Array.from({ length: 96 }, (_, i) => conNormal(enFaja(r1, tot * i / 96))),
-      lineas: [linea('O1T1', O1, T1, 'c-o', `r₁ = ${f(dist(O1, T1))} cm`, [-24, -r1 * 0.2, 0]), linea('O2T2', O2, T2, 'c-i', `r₂ = ${f(dist(O2, T2))} cm`, [6, -32, 0]), linea('T1T2', T1, T2, 'tinta', `T₁T₂ = ${f(dist(T1, T2))} cm`, [6, 15, 0]), linea('d', O1, O2, 'tinta', `d = ${D_POLEAS} cm`, [6, -9, 0], { grosor: 0.5 })],
+      lineas: [linea('O1T1', O1, T1, 'c-o', `r₁ = ${f(dist(O1, T1))} cm`, [r1 < 40 ? -62 : -24, -r1 * 0.2, 0]), linea('O2T2', O2, T2, 'c-i', `r₂ = ${f(dist(O2, T2))} cm`, [6, -32, 0]), linea('T1T2', T1, T2, 'tinta', `T₁T₂ = ${f(dist(T1, T2))} cm`, [6, 15, 0]), linea('d', O1, O2, 'tinta', `d = ${D_POLEAS} cm`, [6, -9, 0], { grosor: 0.5 })],
       arcos: [{ id: 'T1', pts: marca(T1, O1, T2, 6), color: 'c-h' }, { id: 'T2', pts: marca(T2, O2, T1, 6), color: 'c-h' }],
       rotulos: [{ p: mas(T1, [0, 10, 0]), t: 'T₁' }, { p: mas(T2, [6, 10, 0]), t: 'T₂' }],
       puntos: [O1, O2, T1, T2],

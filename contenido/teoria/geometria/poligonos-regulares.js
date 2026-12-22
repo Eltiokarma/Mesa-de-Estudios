@@ -2301,9 +2301,10 @@
     },
     invitaciones: [
       { texto: 'Con el lápiz, pausa cuando su centro esté a un radio del papel.',
-        logrado: v => v.caso === 'lapiz' && e3(v).altura > e3(v).R * 0.9995,
+        // Vale desde que la lectura ya muestra el radio (mismo redondeo): con «avance» en 0,48 decía «2 cm» y no se cumplía.
+        logrado: v => v.caso === 'lapiz' && f(e3(v).altura) === f(e3(v).R),
         bien: 'Está parado sobre una arista: el centro queda a un radio, lo más alto que llega.',
-        pista: 'Busca el instante en que el lápiz se apoya en una sola arista.' },
+        pista: 'Pausa y lleva «avance» a 0,5: ahí el lápiz se apoya en una sola arista.' },
       { texto: 'Con igual ℓ, guarda dos lápices: uno que suba y baje mucho, y otro poco.',
         logrado: (v, gs) => { const h = q => e3(q).R - e3(q).a; return v.caso === 'lapiz' && gs.some(q => igual3(q, v)) && gs.some(q => q.caso === 'lapiz' && casi(q.l, v.l) && Math.max(h(q), h(v)) >= 2 * Math.min(h(q), h(v))); },
         bien: 'Con más lados, el radio y la apotema se parecen más: por eso rueda más parejo.',

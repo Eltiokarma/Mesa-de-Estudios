@@ -87,8 +87,9 @@
     },
     horno() {
       const s = [caja([0.3, Y0 + 0.02, 0], [5.3, 0.16, 3.2], 'mesada')];
-      // Caja de metal abierta adelante: piso, fondo, lado cercano y techo translúcidos para ver adentro.
-      s.push(caja([0, -1.12, -0.1], [3.3, 0.07, 2.3], 'blanco'), caja([0, 0, -1.24], [3.3, 2.2, 0.06], 'blanco'),
+      // Caja de metal abierta adelante: piso, fondo, lado cercano y techo translúcidos para ver adentro. El fondo también
+      // deja ver: al girar el horno, la onda no queda tapada por su pared.
+      s.push(caja([0, -1.12, -0.1], [3.3, 0.07, 2.3], 'blanco'), caja([0, 0, -1.24], [3.3, 2.2, 0.06], 'blanco', { op: 0.5 }),
         caja([-1.65, 0, -0.1], [0.06, 2.2, 2.3], 'acero', { op: 0.28 }), caja([0, 1.12, -0.1], [3.36, 0.06, 2.3], 'acero', { op: 0.28 }),
         caja([1.95, 0, -0.1], [0.7, 2.3, 2.3], 'aceroOsc'), caja([0, -1.12, 1.06], [3.3, 0.09, 0.05], 'aceroOsc'), caja([0, 1.12, 1.06], [3.3, 0.09, 0.05], 'aceroOsc'),
         caja([-1.65, 0, 1.06], [0.08, 2.3, 0.05], 'aceroOsc'));

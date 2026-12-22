@@ -35,3 +35,29 @@ test('en toda la grilla los móviles quedan en su rango y todo es finito', () =>
     assert.ok(!/NaN|undefined|Infinity/.test(JSON.stringify(r.datos)));
   }
 });
+
+// Casos y valores de la mesa 2D «La pista y su gráfica» (22 dic 2026): velocidad y distancia en números.
+test('con números: buses de frente a 200 m, 12 y −8 m/s, se encuentran a los 10 s en x = 120 m', () => {
+  const r = e('frente', 12, 200, 10);
+  cerca(r.tClave, 10); cerca(r.xClave, 120); cerca(r.xs[0], 120); cerca(r.xs[1], 120);
+});
+test('con números: a 5 m/s no alcanza al que va a 5 m/s; a 4 m/s, tampoco', () => {
+  for (const v of [5, 4]) { const r = e('alcance', v, 100, 30); assert.equal(r.tClave, Infinity); assert.ok(!r.llego); }
+  cerca(e('alcance', 5, 100, 20).xs[1] - e('alcance', 5, 100, 20).xs[0], 100);
+});
+test('ida y vuelta: a 10 m/s hasta 120 m, a los 14 s está en 100 m y recorrió 140 m; vuelve a los 24 s', () => {
+  const r = e('vuelta', 10, 120, 14);
+  cerca(r.xs[0], 100); cerca(r.recorrido, 140); cerca(r.tClave, 24); cerca(r.datos.moviles[0].vAhora, -10);
+  const s = e('vuelta', 10, 120, 26); cerca(s.xs[0], 0); cerca(s.recorrido, 240); assert.ok(s.llego);
+  cerca(e('vuelta', 4, 240, 30).xs[0], 120);   // no llega al mercado en 30 s
+});
+test('río: el bote avanza 8 m/s en el agua y la corriente lo lleva 2 m/s más; llega a 180 m a los 18 s', () => {
+  const r = e('rio', 8, 180, 18);
+  cerca(r.tClave, 18); cerca(r.xs[0], 180); cerca(r.xs[1], 36);
+  const m = e('rio', 8, 180, 5); cerca(m.xs[0] - m.xs[1], 40);   // se aleja del tronco 8 m cada segundo
+});
+test('con números nadie se sale de la pista antes de tiempo: el tren saca la cola y el de atrás alcanza dentro del rango', () => {
+  const r = e('tren', 16, 240, 21); cerca(r.tClave, 20.625); cerca(r.xs[0], 336); cerca(r.xs[1], 246);   // (240 + 90) / 16
+  const a = e('alcance', 16, 200, 30); cerca(a.tClave, 200 / 11); cerca(a.xs[0], 480); cerca(a.xs[1], 350);
+  for (const c of R.CASOS_2D) for (const v of [4, 10, 16]) for (const d of [80, 160, 240]) for (let t = 0; t <= 30; t += 1.5) assert.ok(!/NaN|undefined/.test(JSON.stringify(e(c, v, d, t).datos)), `${c} ${v} ${d} ${t}`);
+});

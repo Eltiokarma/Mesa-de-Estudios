@@ -21,7 +21,7 @@
     vidrio: '#dfe9ee', metal: '#9aa4ae', oscuro: '#3a3f47', blanco: '#f7f5f0', pizarra: '#3f5a4c', marco: '#b98d5c',
     balde: '#7f8b97', adobe: '#c9a58c', mango: '#d9bd8c', lija: '#7a6a5e', madera: '#dcc199', bateria: '#4a505a', tapa: '#6d7480', etiqueta: '#f0e3b0',
   };
-  const VISTA = { giro: -28, inclinacion: 27 }, YC = 0.95;
+  const VISTA = { giro: -28, inclinacion: 50 }, YC = 0.95;
   const vistaDe = d => d.vista || VISTA;
   const alt = d => d.alt || 'Iones que calzan por sus cargas, en 3D: se gira con el dedo.';
   const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');

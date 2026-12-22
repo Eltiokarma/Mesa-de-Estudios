@@ -36,6 +36,12 @@ Las tres etapas se terminaron en paralelo, una sesión por etapa, con el mismo m
 - **Pendiente de la app:** «mol/L» se parte cuando «mol» es término del glosario.
 - **Siguiente:** la revisión de Gerson (`docs/revision-14-etapas.md`, más las decisiones de las etapas 15 a 17) y la Etapa 18 (filas en `docs/investigacion/etapas-17-20/`).
 
+## Al 22 dic: auditoría del laboratorio (rama `claude/auditoria-contenido-lab`, sin integrar)
+
+- **Hecho:** las 52 mesas 3D de la Mesa 7 auditadas en el navegador (16 piden 3D, 16 piden 2D y 20 tienen casos de las dos clases), 57 problemas corregidos con un commit por unidad, un barrido ligero de las otras 782 mesas y la muestra 2D de MRU, «La pista y su gráfica», junto a la 3D. Todo está en `docs/auditoria-laboratorio.md`.
+- **Para Gerson:** las nueve preguntas abiertas, las mesas que dejan ver una Predice (Regla 3) y el orden propuesto para pasar mesas a 2D (secciones 2, 4 y 7 de ese documento).
+- **Siguiente:** con el visto bueno de la muestra, convertir en ese orden; antes de integrar, la suite entera.
+
 ## Cómo arrancar una sesión nueva
 
 ```bash

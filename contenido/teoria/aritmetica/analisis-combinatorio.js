@@ -706,8 +706,8 @@
     controles: [
       { id: 'caso', etiqueta: 'Lugar', inicio: 'ropero', opciones: [{ valor: 'ropero', texto: 'Ropero' }, { valor: 'candado', texto: 'Candado' }, { valor: 'cola', texto: 'Cola' },
         { valor: 'ronda', texto: 'Mesa redonda' }, { valor: 'equipo', texto: 'Equipo' }] },
-      { id: 'n', etiqueta: 'n', color: 'c-o', min: 3, max: 6, paso: 1, inicio: 5, decimales: 0 },
-      { id: 'r', etiqueta: 'r', color: 'c-i', min: 1, max: 3, paso: 1, inicio: 3, decimales: 0 },
+      { id: 'n', etiqueta: 'n', color: 'c-o', min: 3, max: 6, paso: 1, inicio: 4, decimales: 0 },   // no 5: con n = 5 la ronda y la cola dan las respuestas de las predicciones 3 y 5
+      { id: 'r', etiqueta: 'r', color: 'c-i', min: 1, max: 3, paso: 1, inicio: 2, decimales: 0 },
       { id: 't', etiqueta: 'Resultado', min: 1, max: 36, paso: 1, inicio: 1, decimales: 0, auto: { velocidad: 0.5, modo: 'repite' } },
     ],
     dibujo: v => ({ datos: c3(v).datos, estado: {} }),
@@ -738,7 +738,7 @@
         pista: 'Guarda la cola, cambia solo el lugar a «Equipo» y guarda otra vez.' },
       { texto: 'Consigue justo 10 equipos distintos.',
         logrado: v => v.caso === 'equipo' && c3(v).total === 10,
-        bien: 'Elegir 2 de 5 es lo mismo que dejar fuera a 3.',
+        bien: 'Con 5 personas, elegir 2 o elegir 3 da los mismos 10 equipos.',
         pista: 'Prueba con 5 personas y cambia cuántas entran.' },
     ],
   };

@@ -2682,7 +2682,7 @@ const D_THALES = ['Thales: paralelas que cortan una secante en A, B, C y otra en
       { texto: 'Con la linterna, haz que la sombra tenga 9 veces el área del gato.', logrado: val => val.caso === 'linterna' && igual3(s3(val).factorArea, 9),
         bien: 'Es 3 veces más alta y 3 veces más ancha: 3 · 3 = 9.', pista: 'La sombra crece a lo alto y también a lo ancho.' },
       { texto: 'En la cámara oscura, haz que la imagen mida lo mismo que la casita.', logrado: val => val.caso === 'camara' && igual3(val.k, 1),
-        bien: 'La casita y la pantalla quedan a la misma distancia del hueco: k = 1.', pista: 'Acerca la casita al hueco bajando k.' },
+        bien: 'La casita y el papel quedan a la misma distancia del hueco: k = 1.', pista: 'Acerca la casita al hueco bajando k.' },
       { texto: 'Con el espejo, ponte a 1,5 m de él y mide un edificio de 4,8 m.', logrado: val => val.caso === 'espejo' && igual3(val.d, 1.5) && igual3(s3(val).grande.alto, 4.8),
         bien: 'Está 3 veces más lejos del espejo que tú: mide 3 · 1,6 = 4,8 m.', pista: 'Tus ojos están a 1,6 m. ¿Cuántas veces cabe 1,6 en 4,8?' },
       { texto: 'Guarda dos edificios de la misma maqueta, uno con el doble de k que el otro.',

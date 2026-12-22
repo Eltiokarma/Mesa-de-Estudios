@@ -59,7 +59,7 @@
     const rota = c.limites.find(l => !cumple(l, v.x, v.y)), factible = !rota;
     const max = c.sentido === 'max', llego = v.k >= r.valor - 1e-9;
     const plan = `${v.x} de ${c.x} y ${v.y} de ${c.y}`;
-    const alt = `Techo de Z = ${c.objetivo[0]}x + ${c.objetivo[1]}y sobre los planes posibles de ${c.nombre}. El plan ${plan} ${factible ? `${max ? 'deja' : 'cuesta'} S/ ${z}` : `no se puede: ${rota[4]}`}. El plano horizontal está en S/ ${Math.round(v.k)}.`;
+    const alt = `Techo de Z = ${c.objetivo[0]}x + ${c.objetivo[1]}y sobre los planes posibles ${c.nombre.startsWith('el ') ? `del ${c.nombre.slice(3)}` : `de ${c.nombre}`}. El plan ${plan} ${factible ? `${max ? 'deja' : 'cuesta'} S/ ${z}` : `no se puede: ${rota[4]}`}. El plano horizontal está en S/ ${Math.round(v.k)}.`;
     return {
       z, factible, falta: rota ? rota[4] : '', mejor: r.valor, esMejor: factible && z === r.valor, sentido: c.sentido, optimos: r.optimos, tipo: r.tipo,
       datos: { caso: v.caso, x: { n: v.x, nombre: c.x }, y: { n: v.y, nombre: c.y }, vs: r.vs, optimos: r.optimos, mejor: r.valor, max, llego,

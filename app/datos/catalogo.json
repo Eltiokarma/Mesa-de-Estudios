@@ -215,7 +215,8 @@
        "/nucleo/kit/piezas/fis-rio.js",
        "/nucleo/kit/piezas/fis-ventana.js",
        "/nucleo/rectilineo3d.js",
-       "/nucleo/kit/piezas/fis-rectilineo-3d.js"
+       "/nucleo/kit/piezas/fis-rectilineo-3d.js",
+       "/nucleo/kit/piezas/fis-rectilineo-2d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -4346,7 +4347,7 @@
        "base-desconocida": "La base que no se ve",
        "conteo-cifras": "Contar cifras por bloques"
       },
-      "terminos": 34
+      "terminos": 33
      },
      "apertura": "/contenido/aperturas/aritmetica/numeracion.js"
     },

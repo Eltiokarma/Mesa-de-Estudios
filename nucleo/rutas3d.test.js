@@ -28,6 +28,8 @@ test('sombra: al mediodía apunta al sur y mide 1,2 · tan 15,5° = 0,333 m; la 
   // 8:00 → H = −60°: 1,2 · tan 60° / cos 15,5° = 2,157 m al oeste.
   const a = R.escena({ caso: 'sombra', t: 0 }), b = R.escena({ caso: 'sombra', t: 1 });
   cerca(a.sombra.punta[0], -2.157, 1e-3); cerca(b.sombra.punta[0], 2.157, 1e-3);
-  assert.equal(a.sombra.hacia, 'suroeste'); assert.equal(b.sombra.hacia, 'sureste');
+  // A las 8:00 y a las 16:00 la sombra se aparta 81° del sur: apunta al oeste y al este. A las 10:24 y 13:36, 59°.
+  assert.equal(a.sombra.hacia, 'oeste'); assert.equal(b.sombra.hacia, 'este');
+  assert.equal(R.escena({ caso: 'sombra', t: 0.3 }).sombra.hacia, 'suroeste'); assert.equal(R.escena({ caso: 'sombra', t: 0.7 }).sombra.hacia, 'sureste');
   for (const t of [0, 0.2, 0.7, 1]) cerca(R.escena({ caso: 'sombra', t }).sombra.punta[1], m.sombra.punta[1]);
 });

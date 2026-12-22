@@ -2292,9 +2292,9 @@
     dibujo: v => ({ datos: vol3(v).datos, estado: {} }),
     lectura: v => {
       const r = vol3(v), w = `w = (${r.w.map(x => f(x)).join('; ')})`;
-      if (r.caso === 'espejo') return [`${w} · det A = ${f(r.det)}, reflejo\u00a0${f(r.detReflejo || 0)}`];
-      if (r.caso === 'cubos') return [`${w} · ${r.n} piso${r.n === 1 ? '' : 's'} de 6 cubos · det A = ${f(r.det)}`];
-      return [`${w} · det A = ${f(r.det)}`];
+      if (r.caso === 'espejo') return [`${w}: det A = ${f(r.det)}; el del reflejo es\u00a0${f(r.detReflejo || 0)}`];
+      if (r.caso === 'cubos') return [`${w}: ${r.n} piso${r.n === 1 ? '' : 's'} de 6 cubos, det A = ${f(r.det)}`];
+      return [`${w}: det A = ${f(r.det)}`];
     },
     invitaciones: [
       { texto: 'Apila cubos hasta que el determinante sea 18.', logrado: v => v.caso === 'cubos' && vol3(v).det === 18,

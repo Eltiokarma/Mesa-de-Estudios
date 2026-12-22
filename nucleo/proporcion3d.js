@@ -25,7 +25,7 @@
     if (caso === 'tanque') {
       r.x = n * CANO; r.k = TANQUE; r.y = TANQUE / r.x; r.minuto = Math.min(60 * t, r.y); r.litros = r.x * r.minuto; r.avance = r.litros / TANQUE;
       d.nivel = r.avance; d.abierto = r.avance < 1 - 1e-9;
-      d.rotulos = [pl(n, 'caño', 'caños'), `minuto ${f(r.minuto, 0)}`, `${f(r.litros, 0)} L`];
+      d.rotulos = [pl(n, 'caño', 'caños'), `${f(r.minuto, 1)} min`, `${f(r.litros, 0)} L`];
       d.alt = `Un tanque de ${TANQUE} L con ${pl(n, 'caño abierto', 'caños abiertos')} de ${CANO} L/min: se llena en ${f(r.y)} minutos. Va por ${f(r.litros, 0)} L.`;
     } else if (caso === 'engranajes') {
       r.x = 8 * n; r.k = MOTRIZ * VUELTAS; r.y = r.k / r.x; r.avance = t;

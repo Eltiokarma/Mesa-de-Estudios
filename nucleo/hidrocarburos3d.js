@@ -153,7 +153,7 @@
       };
     });
     const [a, b] = ms, dice = {
-      simple: `Etano con la mitad de arriba girada ${giro}° (${a.forma}) y eteno, cuyo enlace doble no gira.`,
+      simple: `Etano con la mitad de arriba girada ${Math.round(giro)}° (${a.forma}) y eteno, cuyo enlace doble no gira.`,
       lados: `cis-but-2-eno, con sus CH₃ del mismo lado, a ${Math.round(a.distancia || 0)} pm, y trans-but-2-eno, con sus CH₃ en lados opuestos, a ${Math.round(b.distancia || 0)} pm.`,
       cadena: `Pentano en zigzag y 2,2-dimetilpropano ramificado: los dos son ${a.formula}.`,
       recto: `Eteno, con ángulo H–C–C de ${Math.round(a.angulo || 0)}°, y etino, recto, de ${Math.round(b.angulo || 0)}°.`,

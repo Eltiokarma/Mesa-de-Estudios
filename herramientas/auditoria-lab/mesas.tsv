@@ -1,0 +1,835 @@
+curso	unidad	mesa	hoy	título
+algebra	binomio-de-newton	piezas-elegidas	3D	Las piezas que se eligen
+algebra	binomio-de-newton	pascal-colores	2D	El triángulo hasta la fila 8
+algebra	binomio-de-newton	juego-termino-general	2D	El juego: El término general
+algebra	binomio-de-newton	termino-libre	2D	Término general a medida
+algebra	binomio-de-newton	juego-suma-coeficientes	2D	El juego: Cuántos términos y cuánto suman
+algebra	binomio-de-newton	serie-alfa	2D	La suma con otro exponente
+algebra	binomio-de-newton	juego-potencia-trinomio	2D	El juego: La potencia de un trinomio
+algebra	division-de-polinomios	juego-algoritmo	2D	El juego: Algoritmo de la división
+algebra	division-de-polinomios	juego-horner	2D	El juego: División clásica y Horner
+algebra	division-de-polinomios	ruffini-libre	2D	Tu propia tabla de Ruffini
+algebra	division-de-polinomios	juego-divisor-k	2D	El juego: Divisor de la forma cx + b
+algebra	division-de-polinomios	resto-libre	2D	El resto de tu polinomio
+algebra	division-de-polinomios	notable-con-mas	2D	Cociente notable con signo más
+algebra	ecuaciones-lineales-y-cuadraticas	dos-lados	2D	Cada lado es una recta
+algebra	ecuaciones-lineales-y-cuadraticas	juego-planteo	2D	El juego: Plantear una ecuación
+algebra	ecuaciones-lineales-y-cuadraticas	juego-dividir-entre-x	2D	El juego: Producto igual a cero
+algebra	ecuaciones-lineales-y-cuadraticas	ecuacion-3d	3D	Cuatro ecuaciones que se tocan
+algebra	ecuaciones-lineales-y-cuadraticas	parabola-libre	2D	La parábola con a, b, c
+algebra	ecuaciones-lineales-y-cuadraticas	raices-libres	2D	Elige las dos raíces
+algebra	ecuaciones-polinomiales	sube-baja	2D	Tres grados que suben y bajan
+algebra	ecuaciones-polinomiales	cubica-libre	2D	Cúbica con raíces y a libres
+algebra	ecuaciones-polinomiales	juego-raices-racionales	2D	El juego: Raíces racionales
+algebra	ecuaciones-polinomiales	juego-conjugadas	2D	El juego: Raíces en pareja
+algebra	ecuaciones-polinomiales	juego-cambio-de-variable	2D	El juego: Bicuadradas y recíprocas
+algebra	ecuaciones-polinomiales	juego-binomica	2D	El juego: Ecuaciones de dos términos
+algebra	exponenciales-y-logaritmos	pasos-3d	3D	¿Cuántos pasos hicieron falta?
+algebra	exponenciales-y-logaritmos	base-libre	2D	La base que se arrastra
+algebra	exponenciales-y-logaritmos	carrera	2D	Carrera: potencia contra exponencial
+algebra	exponenciales-y-logaritmos	juego-numero-e	2D	El juego: El número e aparece solo
+algebra	exponenciales-y-logaritmos	juego-logaritmica	2D	El juego: El logaritmo pide positivos
+algebra	exponenciales-y-logaritmos	juego-ecuaciones	2D	El juego: Resolver y revisar el argumento
+algebra	exponenciales-y-logaritmos	inecuacion	2D	Desigualdad con cualquier base
+algebra	exponentes-y-productos-notables	exponentes-con-signo	2D	Exponentes con signo
+algebra	exponentes-y-productos-notables	raiz-de-la-potencia	2D	Índice par contra índice impar
+algebra	exponentes-y-productos-notables	juego-exponente-fraccionario	2D	El juego: La raíz es un exponente fraccionario
+algebra	factorizacion	bloque-3d	3D	Piezas que arman un bloque
+algebra	factorizacion	aspa-con-coeficientes	2D	El aspa con coeficientes
+algebra	factorizacion	juego-aspa-doble	2D	El juego: Aspa doble y doble especial
+algebra	factorizacion	raices-que-se-arrastran	2D	Números que anulan a P
+algebra	factorizacion	mcd-mcm-libre	2D	Seis exponentes para comparar
+algebra	funciones	recipiente-3d	3D	El recipiente que dibuja su gráfica
+algebra	funciones	parabola	2D	Parábola: vértice y raíces
+algebra	funciones	juego-especiales	2D	El juego: El piso de un negativo
+algebra	funciones	juego-composicion	2D	El juego: Primero g, después f
+algebra	funciones	trasladar	2D	La gráfica que se traslada
+algebra	funciones	polinomio	2D	Raíces y signo principal
+algebra	inecuaciones	juego-lineales	2D	El juego: Inecuación lineal
+algebra	inecuaciones	juego-sistemas	2D	El juego: Dos condiciones a la vez
+algebra	inecuaciones	parabola-libre	2D	La parábola que abre
+algebra	inecuaciones	tres-factores	2D	Tres factores y un exponente
+algebra	inecuaciones	cociente	2D	El hueco del denominador
+algebra	logica-y-conjuntos	juego-condicional	2D	El juego: Proposiciones y condicional
+algebra	logica-y-conjuntos	dos-formulas	2D	Dos fórmulas, fila por fila
+algebra	logica-y-conjuntos	tres-conjuntos	2D	Tres conjuntos y una ficha
+algebra	logica-y-conjuntos	juego-potencia	2D	El juego: Subconjuntos y conjunto potencia
+algebra	logica-y-conjuntos	contraejemplo	2D	Busca el contraejemplo
+algebra	logica-y-conjuntos	juego-certezas	2D	El juego: Juegos lógicos y certezas
+algebra	matrices-y-determinantes	juego-casillas	2D	El juego: Elementos y orden
+algebra	matrices-y-determinantes	juego-tipos-traza-transpuesta	2D	El juego: Transpuesta, traza y tipos
+algebra	matrices-y-determinantes	juego-fila-por-columna	2D	El juego: Fila por columna
+algebra	matrices-y-determinantes	cajas-volumen	3D	Cuatro cajas y su determinante
+algebra	matrices-y-determinantes	caja-columnas	3D	La caja de las tres columnas
+algebra	matrices-y-determinantes	columnas-libres	2D	Columnas en cuatro cuadrantes
+algebra	matrices-y-determinantes	adjunta-inversa	2D	Adjunta e inversa
+algebra	matrices-y-determinantes	rango-libre	2D	Filas que aportan
+algebra	numeros-complejos	lugares-3d	3D	Cuatro lugares del plano complejo
+algebra	numeros-complejos	juego-polar	2D	El juego: Forma polar: largo y ángulo
+algebra	numeros-complejos	juego-regiones	2D	El juego: El módulo mide distancias
+algebra	numeros-reales	juego-orden	2D	El juego: Un negativo voltea el orden
+algebra	numeros-reales	dos-intervalos	2D	Dos intervalos, cuatro extremos
+algebra	numeros-reales	supremo-infimo	2D	Supremo, ínfimo, máximo y mínimo
+algebra	numeros-reales	tabla-libre	2D	La tabla de una operación
+algebra	polinomios	juego-terminos-semejantes	2D	El juego: Términos semejantes
+algebra	polinomios	curva-cubica	2D	Arma tu polinomio y evalúalo
+algebra	polinomios	dos-curvas	2D	Dos curvas, tres casillas
+algebra	polinomios	juego-grados	2D	El juego: Grado absoluto y relativo
+algebra	polinomios	juego-completo-ordenado	2D	El juego: Completo, ordenado y homogéneo
+algebra	polinomios	producto-libre	2D	La cuadrícula del producto
+algebra	productos-notables	arma-desarma	3D	Arma y desarma
+algebra	productos-notables	rectangulo-x-p-q	2D	El rectángulo (x + p)(x + q)
+algebra	productos-notables	cubo-se-abre	3D	El cubo que se abre
+algebra	productos-notables	juego-radicales-dobles	2D	El juego: Dos números que suman y multiplican
+algebra	productos-notables	juego-racionalizar	2D	El juego: Racionalizar es multiplicar por uno
+algebra	programacion-lineal	semiplano-libre	2D	Un semiplano
+algebra	programacion-lineal	region-movil	2D	Bordes que se arrastran
+algebra	programacion-lineal	juego-funcion-objetivo	2D	El juego: Posible no es lo mejor
+algebra	programacion-lineal	cinco-negocios	3D	Cinco negocios bajo un techo
+algebra	programacion-lineal	techo-z	3D	El techo de Z
+algebra	programacion-lineal	nivel-libre	2D	Z que gira y se desliza
+algebra	programacion-lineal	juego-casos-especiales	2D	El juego: Empate, sin tope o vacía
+algebra	sistemas-de-ecuaciones	rectas-libres	2D	Dos rectas libres
+algebra	sistemas-de-ecuaciones	juego-reduccion	2D	El juego: Sustitución y reducción
+algebra	sistemas-de-ecuaciones	juego-cramer	2D	El juego: Regla de Cramer
+algebra	sistemas-de-ecuaciones	planos-lugares	3D	Tres planos en cinco lugares
+algebra	sistemas-de-ecuaciones	tres-planos	3D	Tres planos
+algebra	sistemas-de-ecuaciones	parabola-recta	2D	Parábola y recta
+algebra	sucesiones-y-series	aritmetica	2D	Progresión con dos puntos
+algebra	sucesiones-y-series	banda	2D	La banda alrededor del límite
+algebra	sucesiones-y-series	juego-recurrencia	2D	El juego: Cada término sale de anteriores
+algebra	sucesiones-y-series	juego-gauss	2D	El juego: Al derecho y al revés
+algebra	sucesiones-y-series	juego-telescopica	2D	El juego: Lo de en medio se cancela
+algebra	sucesiones-y-series	razon	2D	La razón que se arrastra
+algebra	tipos-de-funciones-e-inversa	juego-paridad	2D	El juego: Par, impar y su espejo
+algebra	tipos-de-funciones-e-inversa	juego-monotona	2D	El juego: Sube, baja y queda acotada
+algebra	tipos-de-funciones-e-inversa	espejo	2D	El reflejo en y = x
+algebra	tipos-de-funciones-e-inversa	recta-horizontal	2D	Recta horizontal y dominio
+algebra	tipos-de-funciones-e-inversa	dos-tanques	2D	Dos tanques que se vacían
+algebra	valor-absoluto-y-radicales	juego-distancia	2D	El juego: Valor absoluto es distancia
+algebra	valor-absoluto-y-radicales	distancia-libre	2D	Centro, distancia y relación
+algebra	valor-absoluto-y-radicales	v-y-recta	2D	La V contra cualquier recta
+algebra	valor-absoluto-y-radicales	juego-radical-ecuacion	2D	El juego: Ecuación con radicales
+algebra	valor-absoluto-y-radicales	raiz-nivel	2D	La raíz bajo un nivel
+aritmetica	analisis-combinatorio	contar-sin-listar	3D	Contar sin listar
+aritmetica	analisis-combinatorio	menu-con-postre	3D	El menú con postre
+aritmetica	analisis-combinatorio	menu	2D	El menú
+aritmetica	analisis-combinatorio	casilleros-libres	2D	Casilleros con y sin repetir
+aritmetica	analisis-combinatorio	juego-repeticion	2D	El juego: Letras iguales, palabras iguales
+aritmetica	analisis-combinatorio	grupos-ordenes	2D	Órdenes contra grupos
+aritmetica	conjuntos	juego-pertenencia	2D	El juego: Pertenecer no es estar incluido
+aritmetica	conjuntos	tres-conjuntos	2D	Tres conjuntos
+aritmetica	conjuntos	conteo-universo	2D	Conteo con universo
+aritmetica	conjuntos	juego-potencia	2D	El juego: Cada elemento duplica los subconjuntos
+aritmetica	conjuntos	pares-orden	2D	Pares en los dos órdenes
+aritmetica	cuatro-operaciones	juego-otras-bases	2D	Sumar en cualquier base
+aritmetica	cuatro-operaciones	juego-prestamo	2D	El juego: Abrir una bolsita para restar
+aritmetica	cuatro-operaciones	juego-complemento	2D	El juego: Lo que falta para llenar
+aritmetica	cuatro-operaciones	juego-cifras-ocultas	2D	El juego: Cifras que faltan, columna por columna
+aritmetica	cuatro-operaciones	dos-productos	2D	Dos productos
+aritmetica	cuatro-operaciones	restos-grandes	2D	Restos con números grandes
+aritmetica	cuatro-operaciones	juego-cifras-producto	2D	El juego: Cifras del producto y del cociente
+aritmetica	divisibilidad	filas-grandes	2D	Filas grandes
+aritmetica	divisibilidad	juntar-sobrantes	2D	Juntar sobrantes
+aritmetica	divisibilidad	juego-criterios	2D	El juego: Criterios: lo que deja cada envase
+aritmetica	divisibilidad	ciclos-largos	2D	Ciclos largos
+aritmetica	divisibilidad	juego-criterios-pesos	2D	El juego: Criterios del 11, 7 y 13
+aritmetica	divisibilidad	juego-diofanticas	2D	El juego: Dos clases de monedas, pago justo
+aritmetica	estadistica	juego-tabla-frecuencias	2D	El juego: Contar, dividir, acumular
+aritmetica	estadistica	cuatro-barras	2D	Las cuatro barras y sus sectores
+aritmetica	estadistica	lugares-3d	3D	Cinco datos, cinco lugares
+aritmetica	estadistica	cinco-datos	2D	Cinco datos que se mueven
+aritmetica	estadistica	juego-ponderada	2D	El juego: Cuando cada dato pesa distinto
+aritmetica	estadistica	juego-cuartiles	2D	El juego: Cortar los datos en cuartos
+aritmetica	estadistica	poblacion-muestra	2D	Varianza de población y de muestra
+aritmetica	interes-y-descuento	interes-simple	2D	Interés simple
+aritmetica	interes-y-descuento	simple-compuesto	2D	Interés compuesto
+aritmetica	interes-y-descuento	tasas	2D	Tasa nominal y tasa efectiva
+aritmetica	interes-y-descuento	descuento	2D	Descuento comercial
+aritmetica	interes-y-descuento	descuento-racional	2D	Descuento racional
+aritmetica	interes-y-descuento	vencimiento-comun	2D	Vencimiento común
+aritmetica	logica-proposicional	proposicion	2D	Qué es una proposición
+aritmetica	logica-proposicional	conectivos	2D	Los conectivos «y» y «o»
+aritmetica	logica-proposicional	condicional	2D	El condicional
+aritmetica	logica-proposicional	tautologia	2D	Tablas de verdad
+aritmetica	logica-proposicional	de-morgan	2D	Equivalencias y leyes lógicas
+aritmetica	logica-proposicional	cuantificadores	2D	Todos y alguno
+aritmetica	magnitudes-proporcionales	juego-directa	2D	El juego: Magnitudes directamente proporcionales
+aritmetica	magnitudes-proporcionales	parejas-3d	3D	Cuatro parejas que cambian juntas
+aritmetica	magnitudes-proporcionales	juego-reparto	2D	El juego: Reparto directamente proporcional
+aritmetica	magnitudes-proporcionales	juego-inverso-compuesto	2D	El juego: Reparto inverso y compuesto
+aritmetica	mcd-y-mcm	caja-que-se-llena	3D	¿MCD o MCM? Cinco escenas
+aritmetica	mcd-y-mcm	cintas-libres	2D	Rollos de cualquier largo
+aritmetica	mcd-y-mcm	ladrillos-cubo	3D	Ladrillos que arman un cubo
+aritmetica	mcd-y-mcm	tres-combis	2D	Tres combis en el paradero
+aritmetica	mcd-y-mcm	juego-mcd-por-mcm	2D	El juego: MCD, MCM y los cocientes
+aritmetica	mcd-y-mcm	juego-mismo-resto	2D	El juego: El mismo resto con varios divisores
+aritmetica	mcd-y-mcm	juego-multiplos-tramo	2D	El juego: Múltiplos de uno o de otro
+aritmetica	mcd-y-mcm	euclides	2D	Euclides: medir con lo que sobra
+aritmetica	mezclas-y-aleaciones	balanza-3d	3D	La media en equilibrio
+aritmetica	mezclas-y-aleaciones	juego-retirar-reponer	2D	El juego: Retirar y reponer
+aritmetica	mezclas-y-aleaciones	juego-venta	2D	El juego: Vender la mezcla
+aritmetica	numeracion	lugares-3d	3D	La misma cantidad, otra base
+aritmetica	numeracion	bloques-base	3D	Bloques de base n
+aritmetica	numeracion	canje-amplio	2D	Canje amplio
+aritmetica	numeracion	juego-base-desconocida	2D	El juego: La base que no se ve
+aritmetica	numeracion	libros-largos	2D	Libros largos
+aritmetica	numeros-primos-y-divisores	filas-de-c	2D	Filas de c fichas
+aritmetica	numeros-primos-y-divisores	criba-100	2D	La criba hasta 100
+aritmetica	numeros-primos-y-divisores	juego-factorizacion	2D	El juego: Una sola factorización
+aritmetica	numeros-primos-y-divisores	caja-divisores	3D	La caja de los divisores
+aritmetica	numeros-primos-y-divisores	otro-primo	2D	Divisores con otro primo
+aritmetica	numeros-primos-y-divisores	juego-euler	2D	El juego: Función de Euler: los PESI
+aritmetica	numeros-primos-y-divisores	juego-fermat-wilson	2D	El juego: Fermat y Wilson con un primo
+aritmetica	numeros-racionales	dos-tiras	2D	Dos fracciones en tiras
+aritmetica	numeros-racionales	dos-puntos	2D	Dos fracciones en la recta
+aritmetica	numeros-racionales	parte-de-parte-3d	3D	Una parte de otra parte
+aritmetica	numeros-racionales	division-base	2D	La división en cualquier base
+aritmetica	numeros-racionales	juego-generatriz	2D	El juego: La fracción generatriz
+aritmetica	porcentajes	base	2D	La base del porcentaje
+aritmetica	porcentajes	variacion	2D	Aumentos, descuentos y variación
+aritmetica	porcentajes	sucesivos	2D	Cambios sucesivos
+aritmetica	porcentajes	costo-venta	2D	Costo, venta y ganancia
+aritmetica	porcentajes	grupos	2D	Porcentaje de grupos juntos
+aritmetica	porcentajes	igv	2D	El IGV y el precio final
+aritmetica	potenciacion-y-radicacion	obras-3d	3D	Cuatro construcciones con N piezas
+aritmetica	potenciacion-y-radicacion	cuatro-primos	2D	Cuadrados y cubos con cuatro primos
+aritmetica	potenciacion-y-radicacion	juego-exclusion	2D	El juego: Criterios para descartar cuadrados
+aritmetica	potenciacion-y-radicacion	raiz-grande	2D	Bandejas hasta 200 caramelos
+aritmetica	potenciacion-y-radicacion	cubo-de-cubitos	3D	El cubo de cubitos
+aritmetica	potenciacion-y-radicacion	juego-contar	2D	El juego: Contar cuadrados en un tramo
+aritmetica	potenciacion-y-radicacion	encerrar	2D	Encerrar cualquier raíz
+aritmetica	probabilidades	tres-dados	3D	Tres dados en una caja
+aritmetica	probabilidades	juego-union	2D	El juego: Lo común se cuenta una vez
+aritmetica	probabilidades	dados-condicion	2D	Dos dados y lo que sabes
+aritmetica	probabilidades	fabrica-libre	2D	La fábrica sin topes
+aritmetica	probabilidades	ruleta	2D	La ruleta y su promedio
+aritmetica	razonamiento-numerico	falsa-suposicion	2D	Suponer todos iguales y corregir
+aritmetica	razonamiento-numerico	puntaje	2D	Cuando el error resta puntos
+aritmetica	razonamiento-numerico	regresivo	2D	Deshacer desde el final
+aritmetica	razonamiento-numerico	rondas	2D	Rondas con el total fijo
+aritmetica	razonamiento-numerico	criptoaritmetica	2D	Cada letra es una cifra
+aritmetica	razonamiento-numerico	suficiencia	2D	¿Alcanza para una sola respuesta?
+aritmetica	razones-y-proporciones	restar-dividir	2D	Comparar restando o dividiendo
+aritmetica	razones-y-proporciones	proporcion	2D	Proporción: dos razones iguales
+aritmetica	razones-y-proporciones	partes	2D	La razón en partes iguales
+aritmetica	razones-y-proporciones	serie	2D	Serie de razones iguales
+aritmetica	razones-y-proporciones	medias	2D	Proporción continua y medias
+aritmetica	razones-y-proporciones	cambios	2D	Cuando las cantidades cambian
+aritmetica	sucesiones-y-series	escalera-suma	2D	La gradería y su copia
+aritmetica	sucesiones-y-series	escaleras-a-z	2D	Escaleras que no empiezan en 1
+aritmetica	sucesiones-y-series	piramide-cuadrados	3D	La pirámide de cuadrados
+aritmetica	sucesiones-y-series	juego-diferencias	2D	El juego: Diferencias que se vuelven constantes
+aritmetica	sucesiones-y-series	tiras-geometricas	2D	La cadena de avisos
+aritmetica	sucesiones-y-series	suma-sin-fin	2D	Suma sin fin, misma regla
+fisica	corriente-y-circuitos	juego-no-se-gasta	2D	El juego: Corriente antes y después del foco
+fisica	corriente-y-circuitos	juego-ohm-resistividad	2D	El juego: Ley de Ohm y resistividad
+fisica	corriente-y-circuitos	focos-libres	2D	Focos en serie o en paralelo
+fisica	corriente-y-circuitos	juego-fem-y-medidores	2D	El juego: La pila real y sus medidores
+fisica	corriente-y-circuitos	juego-kirchhoff	2D	El juego: Las reglas de Kirchhoff
+fisica	dinamica	fuerzas-3d	3D	Cinco cuerpos y sus fuerzas
+fisica	dinamica	juego-masa-y-peso	2D	El juego: Masa y peso
+fisica	dinamica	bloque-libre	2D	Fuerza, masa y rozamiento
+fisica	dinamica	ascensor-libre	2D	Ascensor hasta la caída libre
+fisica	dinamica	loma	2D	El auto en la loma
+fisica	electrostatica	juego-electrizacion	2D	El juego: Carga y electrización
+fisica	electrostatica	cargas-espacio	3D	Cargas en el espacio
+fisica	electrostatica	coulomb-libre	2D	Dos cargas cualesquiera
+fisica	electrostatica	juego-campo-potencial	2D	El juego: Potencial eléctrico
+fisica	electrostatica	juego-serie-paralelo	2D	El juego: Condensadores en serie y paralelo
+fisica	electrostatica	placas-libre	2D	Placas a tu medida
+fisica	estatica	juego-diagrama-y-parejas	2D	El juego: Primera y tercera ley de Newton
+fisica	estatica	equilibrio-3d	3D	Cinco cosas en equilibrio
+fisica	estatica	nudo-libre	2D	El nudo y sus cuerdas
+fisica	estatica	caja-con-masa	2D	Caja de masa variable
+fisica	estatica	juego-resorte-proporcional	2D	El juego: Fuerza elástica: la ley de Hooke
+fisica	estatica	palanca-libre	2D	Palanca con los dos lados libres
+fisica	fisica-moderna	foto-3d	3D	Luz que arranca electrones
+fisica	fisica-moderna	dos-metales	2D	Dos metales, dos rectas
+fisica	fisica-moderna	lampara-libre	2D	Lámpara, metal y brillo
+fisica	fisica-moderna	juego-fotones	2D	El juego: La potencia es contar fotones
+fisica	fisica-moderna	horno-estrella	2D	Del horno a la estrella
+fisica	fisica-moderna	juego-rayos-x-laser	2D	El juego: Un fotón por cada salto
+fisica	fisica-moderna	juego-relatividad	2D	El juego: Cada reloj mide su tiempo
+fisica	fisica-moderna	juego-incertidumbre	2D	El juego: Ubicar más es saber menos
+fisica	fluidos	juego-presion	2D	El juego: Presión y densidad
+fisica	fluidos	buzo-libre	2D	El buzo en dos lugares
+fisica	fluidos	juego-vasos-comunicantes	2D	El juego: Vasos comunicantes y manómetro
+fisica	fluidos	juego-prensa-hidraulica	2D	El juego: Principio de Pascal
+fisica	fluidos	bloque-libre	2D	Un bloque de densidad libre
+fisica	fluidos	juego-bernoulli	2D	El juego: Caudal y Bernoulli
+fisica	gravitacion	juego-cuadrado-inverso	2D	El juego: Ley de gravitación universal
+fisica	gravitacion	juego-campo-gravitatorio	2D	El juego: Campo gravitatorio y peso
+fisica	gravitacion	juego-energia-gravitatoria	2D	El juego: Energía gravitatoria
+fisica	gravitacion	cinco-orbitas	3D	Cinco órbitas de verdad
+fisica	gravitacion	orbita-plano-3d	3D	Una órbita circular en distintos planos
+fisica	gravitacion	juego-escape	2D	El juego: Rapidez de escape
+fisica	impulso-y-choques	juego-cantidad-movimiento	2D	El juego: Cantidad de movimiento
+fisica	impulso-y-choques	impulso-paleta	2D	Paleta y pelota
+fisica	impulso-y-choques	juego-conservacion	2D	El juego: La cantidad de movimiento del sistema
+fisica	impulso-y-choques	choques-acoplados	2D	Carritos con acople
+fisica	impulso-y-choques	juego-restitucion	2D	El juego: Coeficiente de restitución
+fisica	impulso-y-choques	centro-posiciones	2D	Carritos sobre la pista
+fisica	induccion-electromagnetica	espira-sombra-3d	3D	La espira y su sombra
+fisica	induccion-electromagnetica	espira-gira	2D	La espira que gira
+fisica	induccion-electromagnetica	flujo-tiempo	2D	Subidas de flujo
+fisica	induccion-electromagnetica	barra-libre	2D	Rieles con todo suelto
+fisica	induccion-electromagnetica	juego-generador	2D	El juego: Alterna: pico y eficaz
+fisica	induccion-electromagnetica	juego-transformador	2D	El juego: Las vueltas fijan el voltaje
+fisica	magnetismo	juego-iman-brujula	2D	El juego: El imán y su campo
+fisica	magnetismo	juego-oersted	2D	El juego: Campo de un cable recto
+fisica	magnetismo	juego-espira-solenoide	2D	El juego: Espira y solenoide
+fisica	magnetismo	mano-derecha-3d	3D	La mano derecha en 3D
+fisica	magnetismo	juego-orbita	2D	El juego: Carga que gira en el campo
+fisica	magnetismo	dos-cables	2D	Dos cables a tu medida
+fisica	magnitudes-y-vectores	unidades	2D	Cambiar de unidad
+fisica	magnitudes-y-vectores	areas-volumenes	2D	Áreas y volúmenes
+fisica	magnitudes-y-vectores	homogeneidad	2D	Análisis dimensional
+fisica	movimiento-circular	rueda	2D	El arco de la rueda
+fisica	movimiento-circular	gira-3d	3D	Cinco cosas que giran
+fisica	movimiento-circular	giro	2D	Rapidez fija, flecha que gira
+fisica	movimiento-circular	juego-mcuv	2D	El juego: MCUV: el giro que acelera
+fisica	movimiento-circular	juego-dos-aceleraciones	2D	El juego: Aceleración tangencial y total
+fisica	movimiento-parabolico-y-circular	juego-un-reloj-dos-ejes	2D	El juego: Tiro horizontal: dos movimientos
+fisica	movimiento-parabolico-y-circular	juego-velocidad-en-vuelo	2D	El juego: La velocidad en cada instante
+fisica	movimiento-parabolico-y-circular	dos-sombras-3d	3D	La pelota y sus dos sombras
+fisica	movimiento-parabolico-y-circular	tiro-libre	2D	Tiro con cualquier ángulo
+fisica	movimiento-parabolico-y-circular	juego-ecuaciones-en-el-plano	2D	El juego: Ecuaciones del movimiento en el plano
+fisica	movimiento-rectilineo	juego-mru	2D	El juego: Velocidad constante: el MRU
+fisica	movimiento-rectilineo	pista-y-grafica-3d	3D	La gráfica junto a la pista
+fisica	movimiento-rectilineo	pista-y-grafica-2d	2D	La pista y su gráfica
+fisica	movimiento-rectilineo	encuentro-libre	2D	Encuentro con todo libre
+fisica	mruv-y-caida-libre	fotos-3d	3D	Fotos de un movimiento
+fisica	mruv-y-caida-libre	pista-libre	2D	Pista con acelerador
+fisica	mruv-y-caida-libre	ida-vuelta	2D	Ida y vuelta en v–t
+fisica	mruv-y-caida-libre	recta-vt	2D	La recta v–t
+fisica	ondas-electromagneticas	onda-lugares-3d	3D	La misma onda en cinco lugares
+fisica	ondas-electromagneticas	onda-3d	3D	E y B que avanzan
+fisica	ondas-electromagneticas	onda-larga	2D	Ondas largas y cortas
+fisica	ondas-electromagneticas	juego-todas-a-c	2D	El juego: Todas viajan a c
+fisica	ondas-electromagneticas	regla-continua	2D	Recorre todo el espectro
+fisica	ondas-electromagneticas	cambio-medio	2D	Luz que cambia de medio
+fisica	ondas-mecanicas	cinco-ondas	3D	Cinco ondas
+fisica	ondas-mecanicas	guitarra	2D	Tensión, cuerda y frecuencia
+fisica	ondas-mecanicas	cuerda-fija	2D	Cuerda fija de largo libre
+fisica	ondas-mecanicas	parlantes	2D	Más parlantes, más decibeles
+fisica	optica-geometrica	frontera-libre	2D	Dos medios a elección
+fisica	optica-geometrica	juego-espejo-plano	2D	El juego: El espejo plano copia distancias
+fisica	optica-geometrica	banco-libre	2D	Lentes y espejos
+fisica	optica-geometrica	fabricante	2D	Curvatura, índice y foco
+fisica	oscilaciones	juego-aceleracion-al-centro	2D	El juego: Fuerza recuperadora
+fisica	oscilaciones	resorte-vivo	2D	El resorte que oscila
+fisica	oscilaciones	juego-resorte-vertical	2D	El juego: Resorte vertical
+fisica	oscilaciones	juego-graficas-mas	2D	El juego: Ecuación del MAS
+fisica	oscilaciones	pendulo-libre	2D	Péndulo en tres lugares
+fisica	oscilaciones	juego-energia-mas	2D	El juego: Energía en el MAS
+fisica	temperatura-y-calor	juego-escalas	2D	El juego: Temperatura y escalas
+fisica	temperatura-y-calor	calor-en-marcha	3D	El calor en marcha
+fisica	temperatura-y-calor	riel-libre	2D	Rieles de tres metales
+fisica	temperatura-y-calor	mezcla-libre	2D	Mezclas en el termo
+fisica	temperatura-y-calor	juego-transferencia	2D	El juego: Conducción, convección y radiación
+fisica	termodinamica	gas-libre	2D	Un gas para probar
+fisica	termodinamica	juego-trabajo-area	2D	El juego: El trabajo de un gas
+fisica	termodinamica	energia-3d	3D	La misma energía, cinco destinos
+fisica	termodinamica	ciclo-libre	2D	Ciclos a tu medida
+fisica	trabajo-y-energia	cuerda-libre	2D	La maleta y su asa
+fisica	trabajo-y-energia	empujon	2D	El empujón y las barras
+fisica	trabajo-y-energia	juego-energia-potencial	2D	El juego: Energía potencial
+fisica	trabajo-y-energia	rampa	2D	La rampa con y sin rozamiento
+fisica	trabajo-y-energia	juego-potencia-y-eficiencia	2D	El juego: Potencia y eficiencia
+fisica	vectores	juego-escalar-vector	2D	El juego: Escalar o vector
+fisica	vectores	flechas-espacio	3D	Flechas en el espacio
+fisica	vectores	componentes	2D	Componentes y unitario
+fisica	vectores	suma-libre	2D	Dos flechas sin amarras
+fisica	vectores	productos-libre	2D	Sombra y área a la vez
+geometria	areas-poligonales	superficies-3d	3D	Superficies que se cortan
+geometria	areas-poligonales	triangulo-libre	2D	Base y altura libres
+geometria	areas-poligonales	juego-razon-de-areas	2D	El juego: Triángulos con la misma altura
+geometria	areas-poligonales	puntos-medios-libres	2D	Puntos medios en cualquier cuadrilátero
+geometria	areas-poligonales	punto-p-libre	2D	P dentro y fuera
+geometria	circunferencia	circunferencia-3d	3D	La circunferencia en cinco lugares
+geometria	circunferencia	dos-libres	2D	Dos luces con radios libres
+geometria	circunferencia	inscrito-libre	2D	El fotógrafo en cualquier lugar
+geometria	circunferencia	juego-interior-exterior	2D	El juego: Ángulos interior y exterior
+geometria	circunferencia	cuadrilatero-libre	2D	D dentro, sobre o fuera
+geometria	congruencia	compas-lla	2D	La circunferencia de LLA
+geometria	congruencia	juego-partes-correspondientes	2D	El juego: Lados y ángulos correspondientes
+geometria	congruencia	pozo	2D	El pozo entre dos caseríos
+geometria	congruencia	base-libre	2D	Base media con base libre
+geometria	congruencia	c-libre	2D	La esquina que se abre
+geometria	congruencia	escuadras	2D	Las escuadras que crecen
+geometria	geometria-analitica	lugares-3d	3D	Lugares en el plano cartesiano
+geometria	geometria-analitica	reparto-libre	2D	Segmento con reparto libre
+geometria	geometria-analitica	recta-y-punto	2D	Recta y punto libres
+geometria	geometria-analitica	elipse-libre	2D	Elipse con semiejes libres
+geometria	geometria-del-espacio	juego-recta-perpendicular	2D	El juego: Recta perpendicular a un plano
+geometria	geometria-del-espacio	varilla-diedro-3d	3D	La varilla y el diedro
+geometria	geometria-del-espacio	sombra-libre	2D	Sombra de cualquier segmento
+geometria	geometria-del-espacio	tres-perpendiculares-libre	2D	Tres perpendiculares sin límites
+geometria	geometria-del-espacio	diedro-abierto	2D	Diedro hasta obtuso
+geometria	geometria-del-espacio	juego-rectas-cruzadas	2D	El juego: Rectas cruzadas: ángulo y distancia
+geometria	geometria-del-espacio	juego-triedro	2D	El juego: Ángulo triedro
+geometria	longitud-y-areas-circulares	redondos-3d	3D	Cinco cosas redondas
+geometria	longitud-y-areas-circulares	sector-libre	2D	Ángulo y radio libres
+geometria	longitud-y-areas-circulares	corona-y-trapecio	2D	Corona y trapecio libres
+geometria	longitud-y-areas-circulares	lunulas-libres	2D	Lúnulas con catetos libres
+geometria	poliedros	desarrollo-3d	3D	El desarrollo que se pliega
+geometria	poliedros	familias	2D	Tres familias, hasta 12 lados
+geometria	poliedros	vertice	2D	Polígonos en un vértice
+geometria	poliedros	cinco-regulares	2D	Los cinco regulares
+geometria	poliedros	juego-medidas	2D	El juego: Diagonales y alturas
+geometria	poligonos-regulares	poligonos-3d	3D	Cuatro objetos y su centro
+geometria	poligonos-regulares	inscritos-con-radio	2D	Inscritos con radio libre
+geometria	poligonos-regulares	poligono-libre	2D	Polígono que se vuelve círculo
+geometria	poligonos-regulares	corte-libre	2D	Los dos cortes áureos
+geometria	poligonos-y-cuadrilateros	juego-suma-de-angulos	2D	El juego: Suma de ángulos interiores
+geometria	poligonos-y-cuadrilateros	juego-angulos-exteriores	2D	El juego: Ángulos exteriores del polígono
+geometria	poligonos-y-cuadrilateros	juego-diagonales	2D	El juego: Número de diagonales
+geometria	poligonos-y-cuadrilateros	cuadrilatero-libre	2D	Los puntos medios de un cuadrilátero
+geometria	poligonos-y-cuadrilateros	paralelogramo-libre	2D	Diagonales que dan el nombre
+geometria	poligonos-y-cuadrilateros	trapecio-libre	2D	Trapecio estirable
+geometria	prisma-y-piramide	piramide-en-prisma	2D	Pirámide dentro del prisma
+geometria	prisma-y-piramide	juego-paralelepipedo	2D	El juego: Pitágoras dos veces
+geometria	prisma-y-piramide	tres-piramides-3d	3D	Tres pirámides llenan la caja
+geometria	prisma-y-piramide	tronco-libre	2D	Tronco entre pirámide y prisma
+geometria	prisma-y-piramide	juego-tronco-de-prisma	2D	El juego: Corte oblicuo: el promedio
+geometria	prisma-y-piramide	escala	2D	Escala al cubo
+geometria	prisma-y-piramide	prisma-corte	3D	El prisma que se corta
+geometria	proporcionalidad-y-semejanza	corte-libre	2D	Corte paralelo o inclinado
+geometria	proporcionalidad-y-semejanza	bisectriz-libre	2D	Bisectriz con ángulo libre
+geometria	proporcionalidad-y-semejanza	semejanza-3d	3D	Triángulos semejantes en el espacio
+geometria	proporcionalidad-y-semejanza	estirar	2D	Ampliar o estirar
+geometria	proporcionalidad-y-semejanza	juego-ceva-menelao	2D	El juego: Teoremas de Ceva y Menelao
+geometria	puntos-notables	lugares-3d	3D	Cuatro lugares por encontrar
+geometria	puntos-notables	seis-areas	2D	Seis triangulitos del baricentro
+geometria	puntos-notables	cuatro-centros	2D	Los cuatro centros juntos
+geometria	puntos-notables	juego-excentro	2D	El juego: El excentro y la exinscrita
+geometria	puntos-notables	euler-libre	2D	Euler con nueve puntos
+geometria	razonamiento-con-figuras	baldosas-libres	2D	Baldosas libres
+geometria	razonamiento-con-figuras	juego-series-y-analogias	2D	El juego: Series con ciclos
+geometria	razonamiento-con-figuras	juego-distribucion	2D	El juego: Una regla para todas
+geometria	razonamiento-con-figuras	abanico-libre	2D	Abanico libre
+geometria	razonamiento-con-figuras	ventana-libre	2D	Ventana libre
+geometria	razonamiento-con-figuras	cubo-abierto-3d	3D	El cubo pintado que se abre
+geometria	relaciones-metricas	metricas-3d	3D	Cinco lugares y sus medidas
+geometria	relaciones-metricas	euclides-libre	2D	Proyección con signo
+geometria	relaciones-metricas	juego-stewart	2D	El juego: El largo de una ceviana
+geometria	relaciones-metricas	juego-heron	2D	El juego: Área con los tres lados
+geometria	relaciones-metricas	potencia-libre	2D	Punto P donde quieras
+geometria	relaciones-metricas	ptolomeo-libre	2D	D fuera de la circunferencia
+geometria	segmentos-y-angulos	punto-libre	2D	B fuera de la recta
+geometria	segmentos-y-angulos	juego-punto-medio	2D	El juego: El punto medio
+geometria	segmentos-y-angulos	juego-abertura	2D	El juego: Clases de ángulos
+geometria	segmentos-y-angulos	juego-bisectrices	2D	El juego: Complemento, suplemento y bisectriz
+geometria	segmentos-y-angulos	secante-y-giro	2D	Paralelas o casi paralelas
+geometria	segmentos-y-angulos	quiebre	2D	El quiebre entre paralelas
+geometria	simetria	espejo-que-gira	2D	Espejo que gira
+geometria	simetria	objetos-3d	3D	Objetos que calzan consigo mismos
+geometria	simetria	dos-espejos	2D	Dos espejos
+geometria	simetria	planos-3d	3D	Planos que parten el sólido
+geometria	simetria	reflejo-plano	2D	Reflejo en un plano
+geometria	solidos-de-revolucion	juego-cilindro	2D	El juego: Cilindro cortado en diagonal
+geometria	solidos-de-revolucion	cono-libre	2D	Cono con radio y altura
+geometria	solidos-de-revolucion	juego-esfera	2D	El juego: La esfera en su cilindro
+geometria	solidos-de-revolucion	zona-libre	2D	Franja de espesor libre
+geometria	solidos-de-revolucion	region-gira-3d	3D	La región que gira
+geometria	solidos-de-revolucion	pappus-libre	2D	Pappus con cualquier región
+geometria	triangulos	triangulo-libre	2D	Triángulo libre
+geometria	triangulos	juego-angulo-exterior	2D	El juego: El ángulo exterior
+geometria	triangulos	juego-isosceles	2D	El juego: Triángulo isósceles y equilátero
+geometria	triangulos	bisagra-libre	2D	Lámpara con brazos libres
+geometria	triangulos	bisectrices	2D	Ángulo entre bisectrices
+quimica	acidos-y-bases	juego-acido-da-proton	2D	El juego: Quién da el protón
+quimica	acidos-y-bases	juego-fuerte-no-es-concentrado	2D	El juego: Fuerte no es concentrado
+quimica	acidos-y-bases	juego-ph-al-diluir	2D	El juego: La escala de pH
+quimica	acidos-y-bases	juego-constante-de-acidez	2D	El juego: La constante de acidez
+quimica	acidos-y-bases	curva-de-titulacion	2D	La curva de titulación
+quimica	ambiente-y-quimica-aplicada	maquetas-3d	3D	Cinco maquetas del ambiente
+quimica	ambiente-y-quimica-aplicada	juego-eutrofizacion	2D	El juego: Más nutrientes, menos oxígeno
+quimica	ambiente-y-quimica-aplicada	tres-filtros	2D	Tres filtros sobre 100 kg
+quimica	ambiente-y-quimica-aplicada	juego-polimeros-adicion	2D	El juego: No toda unión suelta agua
+quimica	ambiente-y-quimica-aplicada	cubo-partido	2D	Arista y cortes juntos
+quimica	biomoleculas-y-productos-naturales	alimento-3d	3D	Del alimento a su molécula
+quimica	biomoleculas-y-productos-naturales	polimero	2D	Cadena o anillo de bloques
+quimica	biomoleculas-y-productos-naturales	grasa-mixta	2D	Tres ácidos distintos
+quimica	biomoleculas-y-productos-naturales	juego-vitaminas-solubilidad	2D	El juego: Vitaminas: en grasa o en agua
+quimica	biomoleculas-y-productos-naturales	juego-productos-naturales	2D	El juego: Familias por estructura, no por origen
+quimica	biomoleculas-y-productos-naturales	dobles-y-color	2D	Dobles alternados y color
+quimica	cinetica-quimica	juego-rapidez-pendiente	2D	El juego: Velocidad media de una reacción
+quimica	cinetica-quimica	perfil-catalizador	2D	El perfil con catalizador
+quimica	cinetica-quimica	juego-factores-velocidad	2D	El juego: Qué acelera una reacción
+quimica	cinetica-quimica	juego-orden-reaccion	2D	El juego: La ley de velocidad
+quimica	cinetica-quimica	curva-con-todo	2D	La curva con todo
+quimica	electroquimica	juego-pila-galvanica	2D	El juego: Cómo funciona una pila
+quimica	electroquimica	juego-potencial-fem	2D	El juego: La fem de una pila
+quimica	electroquimica	escala-completa	2D	Cualquier metal, cualquier ion
+quimica	electroquimica	juego-celda-electrolitica	2D	El juego: La electrólisis
+quimica	electroquimica	bano-libre	2D	Deposita otro metal
+quimica	electroquimica	mapa-libre	2D	El mapa del zinc, sin meta
+quimica	enlace-quimico	dos-atomos	2D	Dos átomos, un enlace
+quimica	enlace-quimico	juego-enlace-ionico	2D	El juego: Enlace iónico: iones y fórmula
+quimica	enlace-quimico	juego-lewis-octeto	2D	El juego: Estructuras de Lewis y octeto
+quimica	enlace-quimico	juego-dativo-excepciones	2D	El juego: Enlace dativo y excepciones al octeto
+quimica	enlace-quimico	resonancia-libre	2D	El par que se reparte
+quimica	equilibrio-quimico	juego-equilibrio-dinamico	2D	El juego: Equilibrio dinámico
+quimica	equilibrio-quimico	juego-kc-kp	2D	El juego: La constante Kc
+quimica	equilibrio-quimico	mezcla-libre	2D	Arma la mezcla y compara
+quimica	equilibrio-quimico	juego-grado-reaccion	2D	El juego: La tabla de equilibrio y α
+quimica	equilibrio-quimico	juego-presiones-kp	2D	El juego: Kp y presiones parciales
+quimica	estequiometria	juego-razon-molar	2D	El juego: La ecuación cuenta moles
+quimica	estequiometria	juego-via-de-los-moles	2D	El juego: De gramos a gramos, por moles
+quimica	estequiometria	limitante-libre	2D	Dos ecuaciones, un limitante
+quimica	estequiometria	hierro-azufre	2D	Balanza del hierro y azufre
+quimica	estequiometria	caliza	2D	La caliza de verdad
+quimica	estequiometria	juego-masa-equivalente	2D	El juego: Equivalente y masa equivalente
+quimica	estructura-atomica	arma-ion	2D	Arma cualquier átomo o ion
+quimica	estructura-atomica	juego-modelos-atomicos	2D	El juego: Modelos atómicos
+quimica	estructura-atomica	nube-orbital	3D	La nube del orbital
+quimica	estructura-atomica	atomo-dentro	3D	El átomo por dentro
+quimica	estructura-atomica	cajas-ion	2D	Las cajas de un ion
+quimica	funciones-organicas	seis-olores-3d	3D	Seis olores, seis grupos
+quimica	funciones-organicas	misma-formula	2D	Todas las de una fórmula
+quimica	funciones-organicas	grupo-en-la-cadena	2D	El grupo que recorre la cadena
+quimica	gases	juego-presion-temperatura	2D	El juego: La presión son choques
+quimica	gases	cilindro-completo	2D	El cilindro con todo
+quimica	gases	mezcla-embolo	2D	Tres gases bajo el émbolo
+quimica	gases	juego-graham	2D	El juego: El más liviano escapa primero
+quimica	gases	juego-gas-de-reaccion	2D	El juego: El gas de una reacción
+quimica	geometria-molecular	molecula-gira	3D	La molécula que gira
+quimica	geometria-molecular	juego-hibridacion	2D	El juego: Hibridación y enlaces sigma y pi
+quimica	geometria-molecular	dos-dipolos	2D	Dos dipolos que giran
+quimica	geometria-molecular	juego-fuerzas-intermoleculares	2D	El juego: Fuerzas entre moléculas
+quimica	hidrocarburos	modelos-sobre-la-mesada	3D	Modelos sobre la mesada
+quimica	hidrocarburos	cadena-que-crece	2D	La cadena que crece
+quimica	hidrocarburos	a-contra-b	2D	Dos estructuras lado a lado
+quimica	hidrocarburos	espejo-no-encaja	3D	El espejo que no encaja
+quimica	hidrocarburos	juego-reacciones-organicas	2D	El juego: Qué enlace cambia en la reacción
+quimica	hidrocarburos	enlace-que-gira	3D	El enlace que gira
+quimica	liquidos-y-solidos	juego-orden-y-libertad	2D	El juego: Sólido, líquido y gas
+quimica	liquidos-y-solidos	cristal-real	3D	Cristales de verdad
+quimica	liquidos-y-solidos	celda-se-repite	3D	La celda que se repite
+quimica	liquidos-y-solidos	juego-capilaridad	2D	El juego: Tensión superficial y viscosidad
+quimica	liquidos-y-solidos	dos-liquidos	2D	Agua y etanol, misma presión
+quimica	liquidos-y-solidos	mapa-co2	2D	El mapa completo del CO₂
+quimica	liquidos-y-solidos	juego-gas-humedo	2D	El juego: Aire húmedo y gas sobre agua
+quimica	materia-y-energia	separar-3d	3D	Separar o transformar
+quimica	materia-y-energia	juego-propiedades	2D	El juego: Lo que no cambia al partir
+quimica	materia-y-energia	hielo-a-vapor	2D	Del hielo al vapor
+quimica	materia-y-energia	gramo-carbon	2D	Un gramo contra el gas
+quimica	materia-y-energia	juego-vida-media	2D	El juego: La mitad cada cierto tiempo
+quimica	mol-y-composicion	isotopos	2D	Dos isótopos en una barra
+quimica	mol-y-composicion	moles-3d	3D	El mostrador de los moles
+quimica	mol-y-composicion	atomos-o-masa	2D	Átomos contra masa
+quimica	mol-y-composicion	juego-leyes-ponderales	2D	El juego: Leyes ponderales
+quimica	nomenclatura-inorganica	juego-estados-oxidacion	2D	El juego: Estados de oxidación
+quimica	nomenclatura-inorganica	juego-tres-nombres	2D	El juego: Óxidos y sus tres nombres
+quimica	nomenclatura-inorganica	estados-raros	2D	Peróxidos, hidruros y pares
+quimica	nomenclatura-inorganica	iones-3d	3D	Los iones que calzan
+quimica	nomenclatura-inorganica	sal-a-mano	2D	La sal armada a mano
+quimica	nomenclatura-inorganica	juego-sales-acidas-basicas-hidratadas	2D	El juego: Sales ácidas, básicas e hidratadas
+quimica	propiedades-periodicas	tres-propiedades	2D	Un elemento, tres propiedades
+quimica	propiedades-periodicas	dos-elementos	2D	Dos elementos lado a lado
+quimica	propiedades-periodicas	juego-radio-ionico	2D	El juego: Radio de iones e isoelectrónicos
+quimica	reacciones-y-balance	juego-indicios	2D	El juego: Indicios y ecuación química
+quimica	reacciones-y-balance	juego-clasificar	2D	El juego: Clases de reacciones
+quimica	reacciones-y-balance	balanza-3d	3D	La balanza de los átomos
+quimica	reacciones-y-balance	metano-libre	2D	El metano con todo
+quimica	reacciones-y-balance	juego-oxida-reduce	2D	El juego: Oxidación, reducción y agentes
+quimica	reacciones-y-balance	juego-cambio-eo	2D	El juego: Electrones perdidos, electrones ganados
+quimica	reacciones-y-balance	semirreacciones	2D	Cinco semirreacciones
+quimica	recursos-naturales	plantas-3d	3D	Cuatro instalaciones por dentro
+quimica	recursos-naturales	dos-platos	2D	Dos platos de la torre
+quimica	recursos-naturales	juego-octanaje	2D	El juego: El octanaje es una comparación
+quimica	recursos-naturales	oxigeno-libre	2D	Oxígeno a gusto
+quimica	recursos-naturales	mena-barras	2D	La mena en dos barras
+quimica	soluciones	juego-sistemas-dispersos	2D	El juego: Solución, coloide o suspensión
+quimica	soluciones	dos-sales	2D	Dos sales en la curva
+quimica	soluciones	juego-porcentajes	2D	El juego: Porcentajes y partes por millón
+quimica	soluciones	juego-concentracion	2D	El juego: Molaridad: moles por litro
+quimica	soluciones	mezcla-dos	2D	Mezcla dos soluciones
+quimica	soluciones	juego-estequiometria-solucion	2D	El juego: Reaccionar en solución
+quimica	tabla-periodica	periodos-grupos-bloques	2D	Ley periódica: periodos y grupos
+quimica	tabla-periodica	ubicacion-lewis	2D	Ubicación y notación de Lewis
+quimica	tabla-periodica	bloques-transicion	2D	Bloques y metales de transición
+quimica	tabla-periodica	metales-no-metales	2D	Metales, no metales y semimetales
+razonamiento-matematico	arreglos-numericos	reparto-libre	2D	Reparte números seguidos
+razonamiento-matematico	arreglos-numericos	juego-vertices-dos-veces	2D	El juego: Lo compartido cuenta dos veces
+razonamiento-matematico	arreglos-numericos	triangulo-libre	2D	Esquinas a elección
+razonamiento-matematico	arreglos-numericos	magico-libre	2D	Cuadrado mágico con otros números
+razonamiento-matematico	arreglos-numericos	juego-producto-magico	2D	El juego: Cuando las líneas multiplican
+razonamiento-matematico	arreglos-numericos	juego-piramide-de-sumas	2D	El juego: La pirámide de sumas
+razonamiento-matematico	certezas	sacar-a-ciegas	3D	Sacar a ciegas
+razonamiento-matematico	certezas	urna-libre	2D	Arma tu tómbola
+razonamiento-matematico	certezas	palomar-libre	2D	Casilleros a elección
+razonamiento-matematico	certezas	juego-parejas	2D	El juego: Parejas y sumas
+razonamiento-matematico	certezas	llaves-libre	2D	Más llaves
+razonamiento-matematico	cortes-y-pesadas	cortes	2D	Cortes y trozos no coinciden
+razonamiento-matematico	cortes-y-pesadas	apilar	2D	Apilar: cada corte duplica
+razonamiento-matematico	cortes-y-pesadas	sustituir	2D	Cambiar por lo que pesa igual
+razonamiento-matematico	cortes-y-pesadas	pesas-en-dos-platillos	2D	Pesas en los dos platillos
+razonamiento-matematico	cortes-y-pesadas	sacar-una-cantidad	2D	Una pesada parte un montón
+razonamiento-matematico	cortes-y-pesadas	minimo-de-pesadas	2D	Cada pesada deja un tercio
+razonamiento-matematico	cronometria-y-calendarios	que-hora-es	2D	Lo pasado más lo que falta
+razonamiento-matematico	cronometria-y-calendarios	angulo-agujas	2D	El horario también camina
+razonamiento-matematico	cronometria-y-calendarios	hora-por-angulo	2D	La hora que pide un ángulo
+razonamiento-matematico	cronometria-y-calendarios	adelantos	2D	El adelanto va por hora real
+razonamiento-matematico	cronometria-y-calendarios	dia-de-la-semana	2D	Las semanas completas no cuentan
+razonamiento-matematico	cronometria-y-calendarios	bisiestos	2D	Uno o dos días por año
+razonamiento-matematico	diagramas-de-flujo	paso-a-paso	2D	Cada paso cambia el valor
+razonamiento-matematico	diagramas-de-flujo	condicion	2D	La condición elige un camino
+razonamiento-matematico	diagramas-de-flujo	seguir-un-bucle	2D	Repetir mientras se cumpla
+razonamiento-matematico	diagramas-de-flujo	contador-y-acumulador	2D	Contar no es sumar
+razonamiento-matematico	diagramas-de-flujo	operadores	2D	El operador trae su regla
+razonamiento-matematico	diagramas-de-flujo	tabla-de-operacion	2D	Tabla, neutro e inverso
+razonamiento-matematico	frecuencia-de-sucesos	toques-e-intervalos	2D	Entre toque y toque
+razonamiento-matematico	frecuencia-de-sucesos	tomas-cada-t	2D	La primera toma también cuenta
+razonamiento-matematico	frecuencia-de-sucesos	turnos-mcm	2D	Volver a coincidir
+razonamiento-matematico	frecuencia-de-sucesos	ciclos-y-residuo	2D	Vueltas completas y lo que sobra
+razonamiento-matematico	juegos-recreativos	juego-domino	2D	El juego: Una ficha por cada pareja
+razonamiento-matematico	juegos-recreativos	juego-puntos	2D	El juego: Los puntos de todo el juego
+razonamiento-matematico	juegos-recreativos	dados-y-cerillas-3d	3D	Dados y cerillas en el espacio
+razonamiento-matematico	maximos-y-minimos	juego-cota-y-caso	2D	El juego: Una cota y un caso
+razonamiento-matematico	maximos-y-minimos	juego-reparto-extremo	2D	El juego: Para ganar con pocos votos
+razonamiento-matematico	maximos-y-minimos	despliegue-3d	3D	El camino que se despliega
+razonamiento-matematico	maximos-y-minimos	juego-precio-que-mas-recauda	2D	El juego: El precio que más recauda
+razonamiento-matematico	maximos-y-minimos	juego-encaje	2D	El juego: Dividir casillas no basta
+razonamiento-matematico	ordenamiento-de-informacion	sentar-fichas	2D	Sentar con el dedo
+razonamiento-matematico	ordenamiento-de-informacion	pistas-a-elegir	2D	Pistas a elegir
+razonamiento-matematico	ordenamiento-de-informacion	lugares-3d	3D	Cuatro lugares, cuatro personas
+razonamiento-matematico	ordenamiento-de-informacion	juego-comparaciones	2D	El juego: Más que, menos que
+razonamiento-matematico	ordenamiento-de-informacion	juego-con-numeros	2D	El juego: Ordenar con sumas y diferencias
+razonamiento-matematico	ordenamiento-de-informacion	mesa-redonda	2D	Mesa redonda libre
+razonamiento-matematico	ordenamiento-de-informacion	mesa-cuadrada-libre	2D	Mesa cuadrada libre
+razonamiento-matematico	planteo-de-ecuaciones	traducir	2D	La fracción de lo que queda
+razonamiento-matematico	planteo-de-ecuaciones	dos-repartos	2D	Dos repartos del mismo grupo
+razonamiento-matematico	planteo-de-ecuaciones	edades	2D	Tuve, tengo, tendré
+razonamiento-matematico	planteo-de-ecuaciones	trabajo	2D	Lo que se hace por hora
+razonamiento-matematico	planteo-de-ecuaciones	moviles	2D	El camino no cambia
+razonamiento-matematico	planteo-de-ecuaciones	cuadratica	2D	Si costara menos, compraría más
+razonamiento-matematico	razonamiento-deductivo	pistas-a-eleccion	2D	Pistas a elección
+razonamiento-matematico	razonamiento-deductivo	marca-tu-cuadro	2D	Marca tú el cuadro
+razonamiento-matematico	razonamiento-deductivo	juego-dos-atributos	2D	El juego: Pistas que cruzan dos listas
+razonamiento-matematico	razonamiento-deductivo	venn-libre	2D	El aro donde quieras
+razonamiento-matematico	razonamiento-deductivo	juego-si-entonces	2D	El juego: Si llueve, la pista se moja
+razonamiento-matematico	razonamiento-deductivo	cualquier-pariente	2D	Dos personas cualesquiera
+razonamiento-matematico	razonamiento-inductivo	cubo-que-crece	3D	Cinco patrones que crecen
+razonamiento-matematico	razonamiento-inductivo	palitos-libres	2D	Cuatro formas de crecer
+razonamiento-matematico	razonamiento-inductivo	seis-puntos	2D	La torta hasta 7 velitas
+razonamiento-matematico	razonamiento-inductivo	latas-libres	2D	Tres pirámides de latas
+razonamiento-matematico	razonamiento-inductivo	juego-cuenta-larga	2D	El juego: Casos chicos de una cuenta larga
+razonamiento-matematico	razonamiento-inductivo	pulsera-libre	2D	Pulseras de otros ciclos
+razonamiento-matematico	ruedas-poleas-engranajes	tren-de-engranajes	2D	Tren de tres engranajes
+razonamiento-matematico	ruedas-poleas-engranajes	faja-libre	2D	Faja a tu gusto
+razonamiento-matematico	ruedas-poleas-engranajes	juego-mismo-eje	2D	El juego: En un mismo eje, mismas vueltas
+razonamiento-matematico	rutas-y-visualizacion-espacial	dos-cierres	2D	Dos cruces cerrados
+razonamiento-matematico	rutas-y-visualizacion-espacial	caja-que-gira	3D	La caja que gira
+razonamiento-matematico	rutas-y-visualizacion-espacial	caja-que-crece	2D	La caja que se estira
+razonamiento-matematico	rutas-y-visualizacion-espacial	pila-que-gira	3D	La pila que gira
+razonamiento-matematico	rutas-y-visualizacion-espacial	arma-la-pila	2D	Arma la pila
+razonamiento-matematico	tablas-graficos-y-suficiencia	doble-entrada	2D	Fila, columna y total
+razonamiento-matematico	tablas-graficos-y-suficiencia	barras-y-sectores	2D	Escala y ángulo
+razonamiento-matematico	tablas-graficos-y-suficiencia	porcentaje-y-base	2D	El porcentaje pide su base
+razonamiento-matematico	tablas-graficos-y-suficiencia	partidos-y-puntos	2D	Partidos y puntos del torneo
+razonamiento-matematico	tablas-graficos-y-suficiencia	tabla-de-goles	2D	Cada gol se anota dos veces
+razonamiento-matematico	tablas-graficos-y-suficiencia	suficiencia	2D	Alcanza si la respuesta es única
+razonamiento-matematico	transformaciones-de-figuras	dos-movimientos	2D	Dos movimientos seguidos
+razonamiento-matematico	transformaciones-de-figuras	juego-semejanza	2D	El juego: Lados por k, área por k²
+razonamiento-matematico	transformaciones-de-figuras	moneda-y-disco	2D	La moneda y el disco
+razonamiento-matematico	transformaciones-de-figuras	punto-fijo-movil	2D	El punto fijo se corre
+razonamiento-matematico	traslados-y-puntos-cardinales	ruta-en-la-maqueta	3D	La ruta en la maqueta
+razonamiento-matematico	traslados-y-puntos-cardinales	paseo-de-cuatro-tramos	2D	Paseo de cuatro tramos
+razonamiento-matematico	traslados-y-puntos-cardinales	mudanza-paso-a-paso	2D	La mudanza paso a paso
+razonamiento-matematico	traslados-y-puntos-cardinales	pasar-dos-numeros	2D	Pasar dos números
+razonamiento-matematico	trazos-y-perimetros	lineas-sueltas	2D	Dos líneas sueltas
+razonamiento-matematico	trazos-y-perimetros	juego-recorrido-minimo	2D	El juego: Repetir lo menos posible
+razonamiento-matematico	trazos-y-perimetros	escalera-con-entrante	2D	Escalera con entrante
+razonamiento-matematico	trazos-y-perimetros	arcos-arriba-y-abajo	2D	Arcos arriba y abajo
+razonamiento-matematico	verdades-y-mentiras	tres-que-hablan	2D	Tres que hablan
+razonamiento-matematico	verdades-y-mentiras	seis-alumnos	2D	Cada frase y su contraria
+razonamiento-matematico	verdades-y-mentiras	quien-fue	2D	¿Quién rompió el vidrio?
+razonamiento-matematico	verdades-y-mentiras	juego-verdad-y-mentira	2D	El juego: Una verdad y una mentira
+razonamiento-matematico	verdades-y-mentiras	juego-cuantos-mienten	2D	El juego: ¿Cuántos mienten?
+razonamiento-verbal	analogias	taller	2D	El taller de la oración puente
+razonamiento-verbal	analogias	cuaderno-mateo	2D	El cuaderno de Mateo
+razonamiento-verbal	analogias	fichas-feria	2D	Las fichas de la feria
+razonamiento-verbal	analogias	palabras-rosa	2D	Las palabras de Rosa
+razonamiento-verbal	analogias	ficha-puente	2D	La ficha de la oración puente
+razonamiento-verbal	cohesion-y-coherencia	horario	2D	El horario de la biblioteca
+razonamiento-verbal	cohesion-y-coherencia	referente	2D	El mensaje de la mamá
+razonamiento-verbal	cohesion-y-coherencia	recursos	2D	El folleto de la vicuña
+razonamiento-verbal	cohesion-y-coherencia	hilo	2D	El hilo de los caminos
+razonamiento-verbal	cohesion-y-coherencia	incluir	2D	El borrador de Elena
+razonamiento-verbal	compatibilidad	casillas	2D	La sala de cómputo
+razonamiento-verbal	compatibilidad	eslabones	2D	El informe de la feria
+razonamiento-verbal	compatibilidad	cuantificadores	2D	El folleto de talleres
+razonamiento-verbal	compatibilidad	idea-principal	2D	La nota del biohuerto
+razonamiento-verbal	conectores	relacion	2D	Las notas del mural
+razonamiento-verbal	conectores	comunicado	2D	El comunicado del puente
+razonamiento-verbal	conectores	tablero	2D	El folleto de la quinua
+razonamiento-verbal	conectores	locuciones	2D	La feria con lluvia
+razonamiento-verbal	conectores	simulacro	2D	La hoja con dos espacios
+razonamiento-verbal	definiciones	paradero	2D	La ficha del paradero
+razonamiento-verbal	definiciones	lamina	2D	La lámina de las aves
+razonamiento-verbal	definiciones	dos-rasgos	2D	Dos rasgos a la vez
+razonamiento-verbal	definiciones	hoja	2D	La hoja de las cinco palabras
+razonamiento-verbal	definiciones	juego-definicion-defectuosa	2D	El juego: Cuando la definición no define
+razonamiento-verbal	definiciones	folleto	2D	El folleto del soroche
+razonamiento-verbal	eliminacion-de-oraciones	impertinencia	2D	El folleto de la totora
+razonamiento-verbal	eliminacion-de-oraciones	redundancia	2D	El afiche de la cocina
+razonamiento-verbal	eliminacion-de-oraciones	contradice	2D	El aviso de la biblioteca
+razonamiento-verbal	eliminacion-de-oraciones	tapar-y-releer	2D	El aviso de préstamos
+razonamiento-verbal	eliminacion-de-oraciones	sin-criterio	2D	La hoja del simulacro
+razonamiento-verbal	extrapolacion	caso-nuevo	2D	Totora en otro lugar
+razonamiento-verbal	extrapolacion	condicional	2D	«Si» y «solo si»
+razonamiento-verbal	extrapolacion	varios-cambios	2D	La escuela de Huancho
+razonamiento-verbal	extrapolacion	criterio-del-autor	2D	Celulares en clase
+razonamiento-verbal	inferencias	cuatro-estados	2D	El aviso del corte de agua
+razonamiento-verbal	inferencias	tapa-premisa	2D	El aviso del taller
+razonamiento-verbal	inferencias	implicito	2D	El mensaje sobre Kevin
+razonamiento-verbal	inferencias	intencion	2D	El aviso del parque
+razonamiento-verbal	lectura-en-ingles	palabras	2D	Palabras que engañan
+razonamiento-verbal	lectura-en-ingles	juego-main-idea	2D	El juego: Main idea y summary
+razonamiento-verbal	lectura-en-ingles	stated	2D	Stated or not stated
+razonamiento-verbal	lectura-en-ingles	cuantificadores	2D	All, some, not all, no
+razonamiento-verbal	plan-de-redaccion	abre-y-retoma	2D	El folleto de la queñua
+razonamiento-verbal	plan-de-redaccion	tiempo-y-causa	2D	La receta del chuño
+razonamiento-verbal	plan-de-redaccion	presentar-comparar	2D	El cartel de las flautas
+razonamiento-verbal	plan-de-redaccion	cierre	2D	El folleto del tarwi
+razonamiento-verbal	plan-de-redaccion	descartar	2D	La hoja del simulacro
+razonamiento-verbal	resumen-y-sintesis	quitar	2D	El aviso de la biblioteca
+razonamiento-verbal	resumen-y-sintesis	arma-resumen	2D	La nota del taller
+razonamiento-verbal	resumen-y-sintesis	parafrasis	2D	El mensaje de la tutora
+razonamiento-verbal	resumen-y-sintesis	relacion	2D	La quinua de Cabana
+razonamiento-verbal	resumen-y-sintesis	sintesis	2D	La carta y su respuesta
+razonamiento-verbal	sentido-contextual	mural-claro	2D	Las tres notas del mural
+razonamiento-verbal	sentido-contextual	dos-mensajes	2D	Los dos mensajes de la familia
+razonamiento-verbal	sentido-contextual	acta-junta	2D	El acta de la junta
+razonamiento-verbal	sentido-contextual	periodico-helada	2D	El periódico mural de la helada
+razonamiento-verbal	sentido-contextual	pistas	2D	El aviso de la posta
+razonamiento-verbal	tema-e-idea-principal	propuestas	2D	Propuestas en tres textos
+razonamiento-verbal	tema-e-idea-principal	jerarquia	2D	Principal y secundarias
+razonamiento-verbal	tema-e-idea-principal	juego-alternativas	2D	El juego: Elegir en el examen
+razonamiento-verbal	tema-e-idea-principal	mapa-conceptual	2D	El enlace del mapa conceptual
+razonamiento-verbal	texto-y-contexto	calendario	2D	El calendario del mensaje
+razonamiento-verbal	texto-y-contexto	deicticos	2D	Aquí, mañana y nosotros
+razonamiento-verbal	texto-y-contexto	emisor-destinatario	2D	Quién habla y a quién
+razonamiento-verbal	texto-y-contexto	juego-misma-frase	2D	El juego: La misma frase, otra acción
+razonamiento-verbal	textos-argumentativos-y-dialecticos	tesis-razones	2D	El texto del celular
+razonamiento-verbal	textos-argumentativos-y-dialecticos	debate-armado	2D	Arma el debate
+razonamiento-verbal	textos-argumentativos-y-dialecticos	cuestion	2D	El debate del tráfico
+razonamiento-verbal	textos-argumentativos-y-dialecticos	juego-tesis-antitesis-sintesis	2D	El juego: Tesis, antítesis y síntesis
+razonamiento-verbal	textos-discontinuos	tabla	2D	La tabla de talleres
+razonamiento-verbal	textos-discontinuos	eje-libre	2D	El eje libre
+razonamiento-verbal	textos-discontinuos	texto-y-grafico	2D	El boletín de la biblioteca
+razonamiento-verbal	textos-discontinuos	mapa-3d	3D	Del mapa al terreno
+razonamiento-verbal	textos-discontinuos	conclusion	2D	La encuesta de 5.º A
+razonamiento-verbal	textos-filosoficos-y-cientificos	cuanto-dice	2D	¿Cuánto puede decir el informe?
+razonamiento-verbal	textos-filosoficos-y-cientificos	informe	2D	El informe de los huertos
+razonamiento-verbal	textos-filosoficos-y-cientificos	amistad	2D	El texto de la amistad
+razonamiento-verbal	tipologia-textual	aviso	2D	El aviso del agua
+razonamiento-verbal	tipologia-textual	proposito	2D	Las cuatro versiones
+razonamiento-verbal	tipologia-textual	chuno	2D	Los textos del chuño
+razonamiento-verbal	tipologia-textual	mezcla	2D	El folleto del riego
+razonamiento-verbal	tipologia-textual	feria	2D	La nota de la feria
+trigonometria	angulo-trigonometrico	giro-3d	3D	El giro que sube en espiral
+trigonometria	angulo-trigonometrico	dos-giros	2D	Dos giros seguidos del timón
+trigonometria	angulo-trigonometrico	juego-tres-sistemas	2D	El juego: Grados sexagesimales y grados centesimales
+trigonometria	angulo-trigonometrico	juego-minutos-decimales	2D	El juego: Minutos y segundos del grado
+trigonometria	angulo-trigonometrico	tres-escalas	2D	Un giro en tres sistemas
+trigonometria	angulo-trigonometrico	arco-sale	2D	Contar radios sobre la llanta
+trigonometria	angulo-trigonometrico	juego-formula-general	2D	El juego: S, C y R: fórmula general
+trigonometria	angulos-en-posicion-normal	posicion-3d	3D	Del faro al robot
+trigonometria	angulos-en-posicion-normal	seis-razones	2D	Las seis razones de P
+trigonometria	angulos-en-posicion-normal	mismo-lado	2D	Más lejos o al revés
+trigonometria	angulos-en-posicion-normal	juego-cuadrantales	2D	El juego: Cero no es «no definida»
+trigonometria	angulos-en-posicion-normal	juego-giro-horario	2D	El juego: El giro horario va con menos
+trigonometria	angulos-en-posicion-normal	juego-coterminales-negativos	2D	El juego: Más vueltas, mismo lado final
+trigonometria	angulos-en-posicion-normal	giro-y-opuesto	2D	Un giro y su opuesto
+trigonometria	arcos-compuestos	juego-seno-suma	2D	El juego: El seno no se reparte
+trigonometria	arcos-compuestos	suma-diferencia	2D	Suma o resta en la rueda
+trigonometria	arcos-compuestos	tangente-fina	2D	La mancha, de 5° en 5°
+trigonometria	arcos-compuestos	juego-tres-angulos	2D	El juego: Tres ángulos que suman 180°
+trigonometria	arcos-compuestos	ondas-libres	2D	El ropero, hasta quedar parado
+trigonometria	arcos-multiples	doble-y-mitad	2D	El doble y la mitad
+trigonometria	arcos-multiples	dos-lados	2D	Dos lados, muchos giros
+trigonometria	arcos-multiples	juego-degradacion	2D	El juego: Bajar la potencia
+trigonometria	areas-y-lineas-notables	lados-y-angulo	2D	Dos lados y su ángulo
+trigonometria	areas-y-lineas-notables	heron-sin-cierre	2D	Tres lados: ¿cierran?
+trigonometria	areas-y-lineas-notables	juego-area-y-radios	2D	El juego: Tres radios, una misma área
+trigonometria	areas-y-lineas-notables	bisectriz-o-mediana	2D	Bisectriz contra mediana
+trigonometria	areas-y-lineas-notables	juego-area-cuadrilatero	2D	El juego: Un cuadrilátero, dos diagonales
+trigonometria	circunferencia-trigonometrica	numero-sin-tope	2D	El número real, sin tope
+trigonometria	circunferencia-trigonometrica	seis-lineas	2D	Las seis líneas de P
+trigonometria	circunferencia-trigonometrica	dos-arcos	2D	Dos arcos, una línea
+trigonometria	circunferencia-trigonometrica	juego-areas-ct	2D	El juego: Áreas en la circunferencia
+trigonometria	conicas	foco-y-directriz	2D	Foco y directriz libres
+trigonometria	conicas	cuerda-libre	2D	Cuerda y focos libres
+trigonometria	conicas	juego-hiperbola	2D	El juego: La diferencia que no cambia
+trigonometria	conicas	recta-y-parabola	2D	Recta contra parábola
+trigonometria	conicas	juego-rotacion-ecuacion-general	2D	El juego: Girar los ejes, no la curva
+trigonometria	conicas	cono-corte	3D	El cono que se corta
+trigonometria	coordenadas-polares-y-complejos	polares-3d	3D	Un largo y un giro
+trigonometria	coordenadas-polares-y-complejos	radio-negativo	2D	Radio con signo
+trigonometria	coordenadas-polares-y-complejos	cuatro-cuadrantes	2D	Argumento en cuatro cuadrantes
+trigonometria	coordenadas-polares-y-complejos	producto-cociente	2D	Dos flechas: multiplicar o dividir
+trigonometria	coordenadas-polares-y-complejos	juego-exponencial	2D	El juego: La forma exponencial
+trigonometria	ecuaciones-trigonometricas	juego-cortes-recta	2D	El juego: Seno: una altura, dos giros
+trigonometria	ecuaciones-trigonometricas	tres-funciones	2D	Seno, coseno y tangente
+trigonometria	ecuaciones-trigonometricas	juego-solucion-general	2D	El juego: Todas las vueltas: solución general
+trigonometria	ecuaciones-trigonometricas	franja-libre	2D	El tramo y la recta
+trigonometria	ecuaciones-trigonometricas	juego-argumento	2D	El juego: El ángulo de adentro: sen 2x
+trigonometria	ecuaciones-trigonometricas	factor-fuera	2D	Un factor que no aporta
+trigonometria	funciones-trigonometricas-inversas	juego-rama-arcoseno	2D	El juego: Arco seno: una sola respuesta
+trigonometria	funciones-trigonometricas-inversas	juego-tres-ramas	2D	El juego: Arco coseno: el avance
+trigonometria	funciones-trigonometricas-inversas	juego-arcotangente	2D	El juego: Arco tangente: luz en la pared
+trigonometria	funciones-trigonometricas-inversas	cuatro-ramas	2D	Cuatro inversas, u libre
+trigonometria	funciones-trigonometricas-inversas	tres-reflejos	2D	Tres gráficas reflejadas
+trigonometria	funciones-trigonometricas-inversas	cancela-o-no	2D	¿Vuelve el mismo giro?
+trigonometria	funciones-trigonometricas	ondas-3d	3D	Cuatro lugares, una misma onda
+trigonometria	funciones-trigonometricas	helice-sombra	3D	La hélice y su sombra
+trigonometria	funciones-trigonometricas	onda-completa	2D	La onda con tres perillas
+trigonometria	funciones-trigonometricas	suma-de-ondas	2D	Dos ondas que se suman
+trigonometria	funciones-trigonometricas	cuatro-funciones	2D	Tangente, cotangente, secante, cosecante
+trigonometria	funciones-trigonometricas	juego-rango-tramo	2D	El juego: El rango en un tramo
+trigonometria	identidades-fundamentales	juego-pitagoricas	2D	El juego: Pitágoras en la circunferencia
+trigonometria	identidades-fundamentales	tres-triangulos	2D	Tres triángulos, una lámpara
+trigonometria	identidades-fundamentales	dos-miembros	2D	Dos miembros, muchos giros
+trigonometria	identidades-fundamentales	juego-auxiliares	2D	El juego: El término doble
+trigonometria	longitud-de-arco-y-sector	arco-columpio	2D	El columpio, libre
+trigonometria	longitud-de-arco-y-sector	sector-completo	2D	El abanico, libre
+trigonometria	longitud-de-arco-y-sector	limpia-libre	2D	El limpiaparabrisas, libre
+trigonometria	longitud-de-arco-y-sector	rodea	2D	Rodar alrededor de otra
+trigonometria	longitud-de-arco-y-sector	faja-libre	2D	Cadena o engranaje, libre
+trigonometria	razones-trigonometricas-agudas	triangulo-escondido-3d	3D	El triángulo escondido
+trigonometria	razones-trigonometricas-agudas	tres-razones	2D	Tres razones de un vistazo
+trigonometria	razones-trigonometricas-agudas	semejantes	2D	Uno dentro de otro
+trigonometria	razones-trigonometricas-agudas	juego-notables	2D	El juego: Medio cuadrado, medio equilátero
+trigonometria	razones-trigonometricas-agudas	juego-aproximados	2D	El juego: Los ángulos de 37° y 53°
+trigonometria	razones-trigonometricas-agudas	complemento-libre	2D	Cofunción y recíproca, juntas
+trigonometria	recta-en-el-plano	juego-distancia	2D	El juego: La distancia es una hipotenusa
+trigonometria	recta-en-el-plano	juego-division	2D	El juego: Promedio con pesos cruzados
+trigonometria	recta-en-el-plano	triangulo-libre	2D	Tres vértices y el signo
+trigonometria	recta-en-el-plano	pendiente-3d	3D	La pendiente en cinco lugares
+trigonometria	recta-en-el-plano	dos-puntos	2D	Dos puntos en cualquier cuadrante
+trigonometria	recta-en-el-plano	juego-ecuaciones	2D	El juego: Tres ecuaciones, una recta
+trigonometria	recta-en-el-plano	recta-y-punto	2D	El camino más corto
+trigonometria	reduccion-al-primer-cuadrante	juego-angulo-referencia	2D	El juego: El ángulo de referencia
+trigonometria	reduccion-al-primer-cuadrante	cualquier-giro	2D	Cualquier giro, paso a paso
+trigonometria	reduccion-al-primer-cuadrante	siete-relaciones	2D	Espejos y cuartos de vuelta
+trigonometria	transformaciones-trigonometricas	rombo-entero	2D	Dos canastillas en toda la vuelta
+trigonometria	transformaciones-trigonometricas	juego-cocientes	2D	El juego: Cocientes y factor común
+trigonometria	transformaciones-trigonometricas	juego-producto-suma	2D	El juego: Producto a suma
+trigonometria	transformaciones-trigonometricas	cadena-larga	2D	Hasta doce canastillas
+trigonometria	transformaciones-trigonometricas	muchos-dobles	2D	Hasta cinco focos
+trigonometria	triangulos-oblicuangulos	juego-ley-de-senos	2D	El juego: Cada lado con su seno
+trigonometria	triangulos-oblicuangulos	compas-libre	2D	El compás con A libre
+trigonometria	triangulos-oblicuangulos	torre-rumbos	3D	Dos rumbos y la torre
+trigonometria	triangulos-oblicuangulos	cosenos-libre	2D	Dos lados y su ángulo
+trigonometria	triangulos-oblicuangulos	viaje-libre	2D	Un viaje con dos rumbos
+trigonometria	triangulos-oblicuangulos	juego-proyecciones-tangentes	2D	El juego: La base, suma de dos sombras
+trigonometria	triangulos-rectangulos	cometa-libre	2D	La cometa, libre
+trigonometria	triangulos-rectangulos	juego-cateto-y-angulo	2D	El juego: Un cateto y un ángulo
+trigonometria	triangulos-rectangulos	torre-campo	3D	Cinco miradas, un triángulo
+trigonometria	triangulos-rectangulos	instrumento	2D	El ojo, sobre el suelo
+trigonometria	triangulos-rectangulos	faro	2D	Depresión desde el faro
+trigonometria	triangulos-rectangulos	letrero-cerca	2D	El letrero, de cerca

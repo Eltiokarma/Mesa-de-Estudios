@@ -616,7 +616,7 @@
   const cerca3 = (p, q) => Math.abs(p - q) < 1e-9;
   const mesaPolares3d = {
     id: 'polares-3d', titulo: 'Un largo y un giro', pieza: 'trig-polares-3d',
-    consigna: 'Elige un lugar y gíralo con el dedo. En el barco y la grúa mueves r y θ; en la escalera, |z|, θ y n.',
+    consigna: 'Elige un lugar y gíralo con el dedo. En el radar y la grúa mueves r y θ; en la escalera, |z|, θ y n.',
     controles: [
       { id: 'caso', etiqueta: 'Lugar', opciones: [{ valor: 'radar', texto: 'Radar' }, { valor: 'grua', texto: 'Grúa' }, { valor: 'escalera', texto: 'Escalera' }], inicio: 'radar' },
       { id: 'th', etiqueta: 'θ', color: 'c-o', min: 0, max: 345, paso: 15, inicio: 60, unidad: '°', decimales: 0 },

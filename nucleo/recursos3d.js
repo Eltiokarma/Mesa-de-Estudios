@@ -42,8 +42,8 @@
       bolas.push({ p: q < 0.6 ? [x0, 0.15 + (s.y - 0.15) * sub, z0] : mez([x0, s.y, z0], [s.dir[0] * 1.55, s.y, s.dir[1] * 1.55], sal), r: 0.085, mat: s.n });
     } });
     return { hierven: h, datos: { bolas, cajas: [], plato: yDe(v.T), activos: h,
-      rotulos: SALIDA.map(s => ({ en: [s.tanque[0], 0.95, s.tanque[2]], texto: s.n, fuerte: h.includes(s.n) })).concat({ en: [-1.25, yDe(v.T), 0.3], texto: `${num(v.T, 0)} °C`, color: 'c-h' }),
-      alt: `Torre de destilación abierta por delante, caliente abajo y fría arriba. En el plato a ${num(v.T, 0)} °C ${h.length > 1 ? 'hierven' : 'hierve'}: ${h.join(' y ')}.` } };
+      rotulos: SALIDA.map(s => ({ en: [s.tanque[0], 0.95, s.tanque[2]], texto: s.n, fuerte: h.includes(s.n) })).concat({ en: [0.05, yDe(v.T) + 0.14, 0.78], texto: `${num(v.T, 0)} °C`, color: 'c-h' }),
+      alt: `Torre de destilación abierta por delante, caliente abajo y fría arriba. En el plato a ${num(v.T, 0)} °C ${h.length > 1 || h[0] === 'gases' ? 'hierven' : 'hierve'}: ${h.join(' y ')}.` } };
   }
   function flotacion(v) {
     const c = cobre(v.w, v.r), suben = Math.round(v.r / 10), bolas = [];

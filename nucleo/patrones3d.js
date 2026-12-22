@@ -120,7 +120,7 @@
     } else if (caso === 'torre') {
       const cima = ps.filter(q => q.parte === 0).pop();
       de('col', `${c.grupos[0]}`, pon(cima, [0, 1.1, 0]), null);
-      for (const k of [1, 2, 3]) if (c.grupos[k]) { const d = [[1.1, 0.3, 0], [-1.1, 0.3, 0], [0, 0.3, 1.2]][k - 1], q = ps.filter(x => x.parte === k).reduce((a, b) => (Math.hypot(b.p[0], b.p[2]) > Math.hypot(a.p[0], a.p[2]) ? b : a)); de('brazo' + k, `${c.grupos[k]}`, pon(q, d), null); }
+      for (const k of [1, 2, 3, 4]) if (c.grupos[k]) { const d = [[1.1, 0.3, 0], [-1.1, 0.3, 0], [0, 0.3, 1.2], [0, 0.3, -1.2]][k - 1], q = ps.filter(x => x.parte === k).reduce((a, b) => (Math.hypot(b.p[0], b.p[2]) > Math.hypot(a.p[0], a.p[2]) ? b : a)); de('brazo' + k, `${c.grupos[k]}`, pon(q, d), null); }
     } else if (n > 1 && ver === 'paso') {
       de('nuevo', `+${c.agrega}`, pon({ p: [(n - 1) / 2, n - 0.5, (1 - n) / 2], lejos: [(n - 1) / 4, (n - 1) / 2, (1 - n) / 4] }, [1.5, 0.9, -0.3]), 'c-i');
     } else if (n > 1 && ver === 'todo') {
