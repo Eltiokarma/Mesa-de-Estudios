@@ -2121,11 +2121,13 @@
       dibujo: v => ({ datos: Alcance().escena(v).datos, estado: {} }),
       lectura: v => {
         const q = AL3(v);
-        return [RAIZ3D(q), q.exacta ? ' = ' : ' ≈ ', RZ(Alcance().num(q.D)), `${q.rel === '=' ? '' : ` ${q.rel} ${q.R}`}: ${q.estado}`];
+        // Con unidad, salvo donde la lectura pasaría de 12 palabras (la estaca en el río y el «casi igual»).
+        const u = q.enRio && q.rel !== '>' ? '' : ` ${q.u}`, cola = q.rel === '=' ? u : q.casi ? `, algo ${q.casi}` : ` ${q.rel} ${q.R}${u}`;
+        return [RAIZ3D(q), q.exacta ? ' = ' : ' ≈ ', RZ(Alcance().num(q.D)), `${cola}: ${q.estado}`];
       },
       invitaciones: [
         { texto: 'Wifi: guarda dos puntos de la vereda a 9 m justos de la antena, sin moverla.',
-          logrado: (v, g) => { const j = w => w.caso === 'antena' && AL3(w).D2 === 81; return j(v) && (g || []).some(w => j(w) && w.x !== v.x && w.d === v.d && w.h === v.h); },
+          logrado: (v, g) => { const j = w => w.caso === 'antena' && AL3(w).D2 === 81; return j(v) && (g || []).some(w => j(w) && AL3(w).x !== AL3(v).x && w.d === v.d && w.h === v.h); },
           testigo: [{ caso: 'antena', x: 4, d: 4, h: 7 }, { caso: 'antena', x: 12, d: 4, h: 7 }],
           pista: 'Con d = 4 y h = 7, busca a un lado y al otro de a.',
           bien: 'Están a la misma distancia de a, uno a cada lado.' },
@@ -2134,17 +2136,17 @@
           pista: 'Pon la antena sobre la vereda y súbela.',
           bien: 'Solo queda a, justo debajo de la antena: la altura ya es igual al alcance.' },
         { texto: 'Dron: súbelo a 9 m sin perder la señal con el control en x = 1.',
-          logrado: v => v.caso === 'dron' && v.h === 9 && v.x === 1 && AL3(v).D2 <= 121,
+          logrado: v => v.caso === 'dron' && v.h === 9 && AL3(v).x === 1 && AL3(v).D2 <= 121,
           pista: 'Con más altura, la separación tiene que ser menor: baja d.',
-          bien: 'Al subir, el dron se aleja del control: la separación tuvo que bajar.' },
+          bien: 'Con h = 9, la separación no puede pasar de 2 m.' },
         { texto: 'Cable: déjalo tenso, con la estaca en tierra firme.',
-          logrado: v => v.caso === 'cable' && AL3(v).D2 === 81 && AL3(v).sirven.includes(v.x),
+          logrado: v => v.caso === 'cable' && AL3(v).D2 === 81 && AL3(v).sirven.includes(AL3(v).x),
           pista: 'Prueba d = 4 y h = 7. El río ocupa de 0 a 3.',
           bien: 'La raíz vale 9, el largo del cable, y la estaca está fuera del río.' },
         { texto: 'Sismo: con h = 8, aleja la carretera hasta que no se sienta en ningún punto.',
           logrado: v => v.caso === 'sismo' && v.h === 8 && AL3(v).r2 < 0,
           pista: 'Aumenta d y mira el punto a, el más cercano.',
-          bien: 'Ya en a, el punto más cercano, la distancia pasa de 10 km.' },
+          bien: 'En a ya pasa de 10 km. En un sismo real no hay un borde exacto.' },
       ],
     },
     {
