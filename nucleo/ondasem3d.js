@@ -33,8 +33,8 @@
     placa: { onda: ['l', 0.02, 'nm'], camino: 1, en: 'un tubo de rayos X, una mano y la placa médica' },
   };
   const VISTA = {
-    radio: { giro: -28, inclinacion: 16 }, horno: { giro: -24, inclinacion: 18 }, remoto: { giro: -30, inclinacion: 18 },
-    sol: { giro: -26, inclinacion: 14 }, placa: { giro: -32, inclinacion: 14 },
+    radio: { giro: 26, inclinacion: 16 }, horno: { giro: 22, inclinacion: 18 }, remoto: { giro: 32, inclinacion: 18 },
+    sol: { giro: 30, inclinacion: 14 }, placa: { giro: 32, inclinacion: 14 },
   };
   const DIST = { radio: 8.6, horno: 8.2, remoto: 8.6, sol: 8.6, placa: 8.4 };
 
