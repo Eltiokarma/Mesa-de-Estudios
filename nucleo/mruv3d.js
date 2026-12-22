@@ -5,7 +5,8 @@
  *
  *   escena({ caso, op, dt, t }) → { datos, h, v, a, tFin, dist, quieto, ... }
  *     caso  'balcon' maceta que cae de un balcón · 'pelota' lanzada hacia arriba en un patio · 'pozo' piedra en un pozo de
- *           12 m · 'luna' martillo que se suelta en la Luna (g = 1,6 m/s²) · 'auto' auto que frena con 5 m/s²
+ *           12 m · 'luna' martillo que se suelta en la Luna (g = 1,6 m/s²) · 'auto' auto que frena con 5 m/s² (la pelota y
+ *           el auto no dibujan su aceleración: la preguntan dos Predice de la unidad)
  *     op    'a' | 'b' | 'c': la altura (balcón, Luna) o la rapidez de salida (pelota, pozo, auto) de OPCIONES
  *     dt    cada cuánto se toma una foto (s); t, el tiempo desde que empieza (s)
  *
@@ -28,7 +29,7 @@
   const K = { balcon: 0.29, pelota: 0.5, pozo: 0.185, luna: 0.62, auto: 0.19 };   // unidades por metro
   const CENTRO = { balcon: [0, 4], pelota: [0, 1.2], pozo: [0, -5.4], luna: [0, 1.7], auto: [6.6, 1.2] };
   const VISTA = { balcon: { giro: -34, inclinacion: 12 }, pelota: { giro: -34, inclinacion: 12 }, pozo: { giro: -36, inclinacion: 14 }, luna: { giro: -34, inclinacion: 12 }, auto: { giro: -24, inclinacion: 34 } };
-  const DIST = { balcon: 5.4, pelota: 5.2, pozo: 6.6, luna: 5, auto: 6.3 };
+  const DIST = { balcon: 5.4, pelota: 5.2, pozo: 7.7, luna: 5, auto: 6.3 };   // el pozo, más lejos: sus fotos bajan hacia el que mira y la última salía del marco
   const K_V = 0.045, K_A = 0.07, Z0 = 0.4, K_T = 0.5;                             // el riel del tiempo: unidades por segundo
   const f = (x, d = 2) => { const r = Math.round(x * 10 ** d) / 10 ** d; return (Object.is(r, -0) ? 0 : r).toString().replace('-', '−').replace('.', ','); };
 
@@ -55,7 +56,9 @@
     const caso = CASOS.includes(val.caso) ? val.caso : 'balcon', op = OPCIONES[caso][val.op] === undefined ? 'b' : val.op;
     const dt = Math.max(0.2, Number(val.dt) || 0.2), t = Math.max(0, Number(val.t) || 0);
     const c = caso_(caso, op), k = K[caso], [cx, cy] = CENTRO[caso];
-    const te = Math.min(t, c.tFin), s = c.m.x(te), quieto = t >= c.tFin - EPS;
+    // El reloj corre con más decimales de los que se leen: el instante se redondea al centésimo, así el recorrido y la
+    // velocidad son los de la t que se muestra.
+    const quieto = t >= c.tFin - EPS, te = quieto ? c.tFin : Math.min(c.tFin, Math.round(t * 100) / 100), s = c.m.x(te);
     const v = caso === 'auto' && quieto ? 0 : c.m.v(te), a = caso === 'auto' && quieto ? 0 : c.a;
     const U = (q, z = 0) => [(c.origen[0] + c.dir[0] * q - cx) * k, (c.origen[1] + c.dir[1] * q - cy) * k, z];
     const suma = (p, x, y) => [p[0] + x, p[1] + y, p[2]], en = U(s);
@@ -63,7 +66,8 @@
     const horizontal = caso === 'auto';
     const flechas = [flecha('v', horizontal ? suma(en, 0.42, 0.1) : suma(en, 0.24, 0), v, K_V, 'c-o', `v = ${f(v, 1)} m/s`)];
     // En la pelota no se dibuja a: cuánto vale en la cima es lo que pregunta la Predice de «Lanzamiento vertical» (regla 3).
-    if (caso !== 'pelota') flechas.push(flecha('a', horizontal ? suma(en, 0, 0.42) : suma(en, -0.24, 0), a, K_A, 'c-h', `a = ${f(a, 1)} m/s²`));
+    // En el auto tampoco: el signo de la aceleración de un móvil que frena lo pregunta la Predice de «Aceleración».
+    if (caso !== 'pelota' && caso !== 'auto') flechas.push(flecha('a', horizontal ? suma(en, 0, 0.42) : suma(en, -0.24, 0), a, K_A, 'c-h', `a = ${f(a, 1)} m/s²`));
     const n = Math.floor(c.tFin / dt + 1e-6), fotos = [];
     for (let i = 0; i <= n; i++) {
       const ti = i * dt, z = Z0 + ti * K_T, p = U(c.m.x(ti), z), vi = c.m.v(ti);
@@ -77,7 +81,9 @@
     const datos = {
       escena: 'mruv', caso, op, dt, k, centro: [cx, cy], vista: VISTA[caso], distancia: DIST[caso], alto: c.origen[1], en, flechas, fotos, quieto, horizontal,
       vara: { de: mas(v0, lado), a: mas(v1, lado), rotulo: `${letra} = ${f(c.largo)} m` },
-      riel: { de: [abajo[0] + rx, abajo[1], Z0], a: [abajo[0] + rx, abajo[1], Z0 + c.tFin * K_T], ahora: [abajo[0] + rx, abajo[1], Z0 + te * K_T], rotulo: `t = ${f(te, 2)} s` },
+      // El riel lleva una marca por foto: es el eje del tiempo de la gráfica que se ve de costado.
+      riel: { de: [abajo[0] + rx, abajo[1], Z0], a: [abajo[0] + rx, abajo[1], Z0 + c.tFin * K_T], ahora: [abajo[0] + rx, abajo[1], Z0 + te * K_T], rotulo: `t = ${f(te, 2)} s`,
+        marcas: fotos.map(q => [abajo[0] + rx, abajo[1], q.en[2]]) },
       alt: `${NOMBRE[caso]}, con una foto cada ${f(dt, 1)} s. A los ${f(te)} s `
         + (caso === 'pelota' ? `está a ${f(s)} m de la mano y su velocidad es ${f(v, 1)} m/s.` : horizontal ? `avanzó ${f(s)} m y va a ${f(v, 1)} m/s.` : `bajó ${f(s)} m y va a ${f(v, 1)} m/s.`),
     };

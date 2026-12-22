@@ -7,7 +7,7 @@
  *
  * datos = lo que da Mruv3D.escena(...).datos:
  *   { caso, op, dt, k, centro, vista, distancia, alto, en, horizontal, quieto, alt,
- *     flechas: [{ id, de, a, color, rotulo, oculta }], fotos: [{ t, v, en, punta, vista }], vara: { de, a, rotulo }, riel: { de, a, ahora, rotulo } }
+ *     flechas: [{ id, de, a, color, rotulo, oculta }], fotos: [{ t, v, en, punta, vista }], vara: { de, a, rotulo }, riel: { de, a, ahora, rotulo, marcas } }
  * Colores: v naranja (c-o), a carmín (c-h), t turquesa (c-i) y la altura o distancia violeta (c-f), como en la unidad.
  * Los objetos son de prueba (data-prueba en el respaldo), armados con código. Las paredes son planos de una sola cara:
  * vistas desde atrás desaparecen y no tapan la figura.
@@ -31,6 +31,7 @@
     pista: '#9a9da3', raya: '#f6f4ec', pasto: '#9dbb84', carro: '#8fc3e6', vidrio: '#33404e', rueda: '#2b2e33', tronco: '#a89684', copa: '#7aa368',
   };
   const CUERPO = { balcon: 'maceta', pelota: 'pelota', pozo: 'piedra', luna: 'cabeza', auto: 'carro' };
+  const MARCA = 0.08;                        // alto de cada marca del riel del tiempo, una por foto: parada, se ve de frente y de costado
   const RADIO = 0.085;                       // tamaño de los cuerpos chicos en la escena (agrandados; la consigna lo dice)
   const N_ALT = d => d.alt || 'Un movimiento con aceleración constante, con sus fotos a intervalos iguales.';
   const X = (d, x) => (x - d.centro[0]) * d.k, Y = (d, y) => (y - d.centro[1]) * d.k;
@@ -82,6 +83,7 @@
     for (const c of escenario(d)) out.push(`<polygon points="${silueta(c.en, c.tam)}" fill="${OBJ[c.mat]}" stroke="currentColor" stroke-opacity="0.4"/>`);
     if (d.caso === 'pozo') out.push(`<polygon points="${silueta([0, -0.11, 0], [0.8, 2.22, 0.05])}" fill="${OBJ.ladrillo}" stroke="currentColor" stroke-opacity="0.4"/>`);
     out.push(linea(d.vara.de, d.vara.a, col('c-f'), 3), linea(d.riel.de, d.riel.ahora, col('c-i'), 3));
+    for (const m of lista(d.riel.marcas)) out.push(linea([m[0], m[1] - MARCA / 2, m[2]], [m[0], m[1] + MARCA / 2, m[2]], col('c-i'), 1.5));
     for (const f of d.fotos.filter(x => x.vista)) { const q = p2(f.en); out.push(`<circle class="kit-foto" cx="${n(q[0])}" cy="${n(q[1])}" r="5" fill="${OBJ[CUERPO[d.caso]]}" stroke="currentColor"/>`); }
     const q = p2(d.en);
     out.push(`<circle class="kit-cuerpo" data-prueba="1" cx="${n(q[0])}" cy="${n(q[1])}" r="9" fill="${OBJ[CUERPO[d.caso]]}" stroke="currentColor" stroke-width="1.5"/>`);
@@ -96,7 +98,7 @@
   // Mientras no cambien el caso, la salida ni el intervalo, la animación solo mueve.
   const forma = d => JSON.stringify([d.caso, d.op, d.dt, d.fotos.length]);
   const PROPIAS = { balcon: 5, pelota: 5, pozo: 6, luna: 9, auto: 6 };       // mallas de cada lugar además de las cajas, con su cuerpo
-  const mallas = d => escenario(d).length + PROPIAS[d.caso] + d.fotos.reduce((s, f) => s + (Math.abs(f.v) < 1e-6 ? 1 : 3), 0) + d.flechas.length * 2 + 3;
+  const mallas = d => escenario(d).length + PROPIAS[d.caso] + d.fotos.reduce((s, f) => s + (Math.abs(f.v) < 1e-6 ? 1 : 3), 0) + d.flechas.length * 2 + 4;
 
   // ---------- En vivo ----------
   const SPEC = {
@@ -179,6 +181,7 @@
       const vara = barra('c-f', 0.016); tubo(vara, V(d.vara.de), V(d.vara.a));
       const riel = barra('c-i', 0.009); tubo(riel, V(d.riel.de), V(d.riel.a));
       const ahora = barra('c-i', 0.022);
+      if (lista(d.riel.marcas).length) varias(new T.BoxGeometry(0.016, MARCA, 0.016), color('c-i'), d.riel.marcas);
       const eVara = h.etiqueta(V(d.vara.de).add(V(d.vara.a)).multiplyScalar(0.5), d.vara.rotulo, { color: 'c-f' }), eRiel = h.etiqueta(V(d.riel.ahora), d.riel.rotulo, { color: 'c-i' });
       const q = grupo.userData.vivos = { cuerpo, fotos, flechas, ahora, eVara, eRiel, tubo, quieto: null, metas: [] };
       // Rótulos que no se pisan: justo antes de ubicarlos, en cada cuadro (también al girar con el dedo), se proyectan
@@ -214,8 +217,11 @@
       });
       q.tubo(q.ahora, V(d.riel.de), V(d.riel.ahora)); q.eRiel.textContent = d.riel.rotulo;
       // Metas de los rótulos, por orden de importancia; dx: hacia qué lado del punto queda el rótulo (en medios anchos).
-      q.metas = d.flechas.map((f, i) => ({ el: q.flechas[i].el, pos: V(f.a), dx: f.id === 'a' ? -1 : 1 }))
-        .concat([{ el: q.eVara, pos: d.horizontal ? V(d.vara.a) : V(d.vara.de).add(V(d.vara.a)).multiplyScalar(0.5), dx: d.horizontal ? 0 : -1 }, { el: q.eRiel, pos: V(d.riel.ahora), dx: 1 }]);
+      // Al llegar al piso, la punta de la flecha queda debajo de él y su rótulo se atenuaba: la meta no baja del piso. En
+      // la pista, el rótulo de d va por encima del techo del auto, que al detenerse lo tapaba.
+      const piso = d.caso === 'balcon' || d.caso === 'luna' ? suelo(d) + 0.1 : -Infinity, sobrePiso = p => { const v = V(p); v.y = Math.max(v.y, piso); return v; };
+      q.metas = d.flechas.map((f, i) => ({ el: q.flechas[i].el, pos: sobrePiso(f.a), dx: f.id === 'a' ? -1 : 1 }))
+        .concat([{ el: q.eVara, pos: d.horizontal ? V(d.vara.a).add(new T.Vector3(0, 0.46, 0)) : V(d.vara.de).add(V(d.vara.a)).multiplyScalar(0.5), dx: d.horizontal ? 0 : -1 }, { el: q.eRiel, pos: V(d.riel.ahora).add(new T.Vector3(0, MARCA / 2 + 0.03, 0)), dx: 1 }]);   // sobre la marca, que si no lo tapa
       if (q.quieto === false && d.quieto && Kit.ambiente3d && Kit.ambiente3d.pulso) Kit.ambiente3d.pulso(q.cuerpo);
       q.quieto = !!d.quieto;
       return true;
