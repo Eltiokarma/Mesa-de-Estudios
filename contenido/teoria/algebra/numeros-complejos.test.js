@@ -159,3 +159,28 @@ test('ningún distractor de «Ahora tú» queda a menos del 2 % de la correcta (
     }
   }
 });
+
+// Auditoría del laboratorio (22 dic 2026): el caracol dejaba ver en su piso 2 que dos giros de 90° dan −z, el mecanismo
+// de la Predice anterior de la idea 2 (1 · i · i). La nueva multiplica 2i por −i, que ni el juego ni la mesa hacen.
+test('idea 2: la Predice multiplica por −i; su respuesta y sus tres errores, rehechos aparte', () => {
+  const p = def.ideas[1].predice, por = (z, w) => [z[0] * w[0] - z[1] * w[1], z[0] * w[1] + z[1] * w[0]];
+  const op = id => leer(p.opciones.find(o => o.id === id).texto);
+  assert.match(p.pregunta, /2i .* por −i/);
+  assert.deepEqual(por([0, 2], [0, -1]).map(x => x + 0), [2, 0]);             // (2i)(−i) = −2i² = 2
+  assert.deepEqual(leer(p.opciones.find(o => o.correcta).texto), [2, 0]);
+  assert.deepEqual(op('sin-opuesto'), por([0, 2], [0, 1]).map(x => x + 0));    // 2i · i = −2: sin el opuesto
+  assert.deepEqual(op('no-gira'), por([0, 2], [-1, 0]).map(x => x + 0));       // 2i · (−1) = −2i: sin el giro
+  assert.deepEqual(op('suma'), [0 + 0, 2 - 1]);                                // 2i + (−i) = i
+  for (const o of p.opciones.filter(x => !x.correcta)) assert.match(o.siFuera, /^Bien .* Pero .* (Quedaría|sí daría) /);
+  // La mesa del laboratorio no multiplica por −i ni escribe el opuesto de un giro.
+  const mesa = def.laboratorio.find(m => m.id === 'lugares-3d');
+  for (const a of [-3, 0, 3]) for (const b of [1, 2, 3]) for (let t = 0; t <= 8; t++) assert.ok(!/por −i|opuesto/.test(plano(mesa.lectura({ caso: 'escalera', a, b, t }))));
+});
+test('mesa «Cuatro lugares»: el puente dice su cuenta y el patio no da por exacta una raíz', () => {
+  const mesa = def.laboratorio.find(m => m.id === 'lugares-3d');
+  assert.equal(plano(mesa.lectura({ caso: 'puente', a: 1, b: 2, t: 0 })), '(x − 1)² + 4 vale 0 en 1 + 2i y 1 − 2i');
+  assert.equal(plano(mesa.lectura({ caso: 'patio', a: -3, b: 1, t: 8 })), 'Termina en −1 − i, a √2 ≈ 1,41 de la fuente');
+  assert.equal(plano(mesa.lectura({ caso: 'patio', a: 1, b: 2, t: 8 })), 'Termina en 3, a 3 de la fuente');
+  assert.match(mesa.consigna, /\(x − a\)² \+ b²/);
+  assert.ok(!/raíces reales/.test(JSON.stringify(mesa.invitaciones)));
+});
