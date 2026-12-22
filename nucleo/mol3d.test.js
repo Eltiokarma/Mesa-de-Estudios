@@ -18,8 +18,20 @@ test('la columna dibujada tiene el volumen verdadero, para todo n y toda masa', 
 });
 test('100 g de cada sustancia: moles', () => {
   const r = D.escena({ caso: 'masas', m: 100 });
-  for (const [s, n] of [['H2O', 5.5556], ['NaCl', 1.7094], ['Fe', 1.7857], ['C12H22O11', 0.2924], ['Cu', 1.5748]]) { cerca(de(r, s).n, n, 1e-4, s); cerca(de(r, s).masa, 100, 1e-9, s); }
+  // 100/18; 100/58,5; 100/56; 100/63,5.
+  for (const [s, n] of [['H2O', 5.5556], ['NaCl', 1.7094], ['Fe', 1.7857], ['Cu', 1.5748]]) { cerca(de(r, s).n, n, 1e-4, s); cerca(de(r, s).masa, 100, 1e-9, s); }
   cerca(de(D.escena({ caso: 'masas', m: 90 }), 'H2O').n, 5, 1e-9);
+});
+test('«Igual masa» no trae el azúcar: agua y azúcar con la misma masa es la Predice de la idea 2 (regla 3)', () => {
+  for (const sus of D.CLAVES) for (const m of [10, 90, 100, 120]) {
+    const r = D.escena({ caso: 'masas', sus, m });
+    assert.deepEqual(r.items.map(i => i.sus), ['H2O', 'NaCl', 'Fe', 'Cu'], sus);
+    assert.ok(!/azúcar/.test(r.datos.alt) && !r.items.some(i => /azúcar/.test(i.rotulo)), sus);
+    if (sus === 'C12H22O11') assert.equal(r.item, null); else assert.equal(r.item.sus, sus);
+  }
+  // En las otras escenas el azúcar sigue: 1 mol pesa 342 g.
+  cerca(D.escena({ caso: 'mostrador', sus: 'C12H22O11', n: 1 }).item.masa, 342, 1e-9);
+  assert.equal(D.escena({ caso: 'gas', sus: 'C12H22O11', n: 1 }).item.sus, 'C12H22O11');
 });
 test('el gas: 22,4 L por mol, en una caja de 28,19 cm de lado', () => {
   const g = D.escena({ caso: 'gas', n: 1, t: 0 }).gas;

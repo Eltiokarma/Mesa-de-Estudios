@@ -6,7 +6,9 @@
  *
  *   escena({ caso, sus, n, m, t }) → { datos, caso, sus, items, item, gas, elementos }
  *     caso  'mostrador'  n moles de cada sustancia, cada una en su balanza
- *           'masas'      m gramos de cada sustancia: cambian los moles
+ *           'masas'      m gramos de cada sustancia, menos el azúcar: cambian los moles. El azúcar no entra porque agua y
+ *                        azúcar con la misma masa es lo que pregunta la Predice de la idea 2 (regla 3, 22 dic 2026); con
+ *                        sus = azúcar no hay muestra elegida (item es null)
  *           'gas'        n moles de O₂ a condiciones normales junto a n moles de la sustancia elegida
  *           'lupa'       una sola entidad de cada sustancia en el espacio que le toca, unos 84 millones de veces más grande
  *           'elementos'  la sustancia elegida, por elemento: átomos de una fórmula y porcentaje en masa
@@ -35,6 +37,7 @@
     Cu: { nombre: 'cobre', bonita: 'Cu', rho: 8.96, en: [8.4, 3.2] },
   };
   const CLAVES = Object.keys(SUST);
+  const EN_MASAS = CLAVES.filter(k => k !== 'C12H22O11');   // las de «Igual masa»: todas menos el azúcar (ver el encabezado)
   const T_GAS = 8, POR_MOL = 24, BALON = 11;      // periodo del recorrido (s), moléculas dibujadas por mol, radio de una pelota de fútbol (cm)
   const f = (x, d = 2) => (Math.round(x * 10 ** d) / 10 ** d).toString().replace('-', '−').replace('.', ',');
   // Volumen legible: «18 mL», «7,1 mL», «22,4 L».
@@ -95,14 +98,14 @@
     const n = Number(val.n) || 1, m = Number(val.m) || 100, t = Math.max(0, Number(val.t) || 0);
     let items = [], g = null, els = null, alt;
     if (caso === 'mostrador') items = CLAVES.map(k => muestra(k, n));
-    if (caso === 'masas') items = CLAVES.map(k => muestra(k, motor().moles(k, { gramos: m }).n));
+    if (caso === 'masas') items = EN_MASAS.map(k => muestra(k, motor().moles(k, { gramos: m }).n));
     if (caso === 'gas') { items = [muestra(sus, n)]; g = gas(n, t); }
     if (caso === 'lupa') items = CLAVES.map(k => Object.assign(muestra(k, 1), { atomos: entidad(k) }));
     if (caso === 'elementos') els = elementos(sus);
     // En la lupa las partículas tiemblan en su sitio (el calor nunca las deja quietas); se repite cada T_GAS sin saltos.
     if (caso === 'lupa') items.forEach((i, q) => { const w = 2 * Math.PI * t / T_GAS; i.tiembla = [Math.sin(w * (5 + q % 2)), Math.sin(w * (6 + q % 3) + 1), Math.sin(w * 7 + q)].map(x => 0.03 * x * i.lado); });
     items.forEach(i => { i.elegida = i.sus === sus; });
-    const item = items.find(i => i.elegida) || muestra(sus, n);
+    const item = items.find(i => i.elegida) || (caso === 'masas' ? null : muestra(sus, n));
     const lista = fn => items.map(fn).join('; ');
     if (caso === 'mostrador') { items.forEach(i => { i.rotulo = `${i.nombre} ${f(i.masa, 1)} g`; }); alt = `${f(n)} mol de cada sustancia en su balanza: ${lista(i => `${i.nombre}, ${f(i.masa, 1)} g y ${vol(i.volumen)}`)}.`; }
     if (caso === 'masas') { items.forEach(i => { i.rotulo = `${i.nombre} ${f(i.n)} mol`; }); alt = `${f(m)} g de cada sustancia: ${lista(i => `${i.nombre}, ${f(i.n)} mol`)}.`; }
@@ -117,5 +120,5 @@
     const datos = { escena: caso, caso, sus, vista: VISTA[caso], escala, centro, distancia: caso === 'gas' ? 7.8 : 7.3, items, gas: g, balon: caso === 'gas' ? BALON : null, elementos: els, bonita: SUST[sus].bonita, alt };
     return { datos, caso, sus, items, item, gas: g, elementos: els, m, n };
   }
-  return { escena, muestra, gas, entidad, elementos, ladoMol, CASOS, SUST, CLAVES, T_GAS, POR_MOL, BALON, f, vol };
+  return { escena, muestra, gas, entidad, elementos, ladoMol, CASOS, SUST, CLAVES, EN_MASAS, T_GAS, POR_MOL, BALON, f, vol };
 });

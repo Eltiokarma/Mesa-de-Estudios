@@ -1797,6 +1797,8 @@
   // ---------- Laboratorio (docs/teoria.md §4b y 4g), sin preguntas ----------
   // Mesa 3D (Mesa 7, 22 dic 2026; docs/3d.md §3): el mostrador de los moles. Masas, moles, litros y porcentajes salen de
   // nucleo/mol3d.js con el motor de la plantilla: la figura, la lectura y los retos usan el mismo número.
+  // Regla 3 (22 dic 2026, auditoría del laboratorio): «Igual masa» no trae el azúcar, porque agua y azúcar con la misma
+  // masa es la Predice de la idea 2; con «Azúcar» elegida la lectura lo dice. Ningún `bien` escribe esa regla.
   const mol3 = v => (typeof module === 'object' && module.exports ? require('../../../nucleo/mol3d.js') : self.Mol3D).escena(v);
   const vol3 = mL => (mL >= 1000 ? `${f(mL / 1000, 1)} L` : `${f(mL, mL >= 10 ? 0 : 1)} mL`);
   const igual3 = (a, b) => ['caso', 'sus', 'n', 'm'].every(k => a[k] === b[k]);
@@ -1815,6 +1817,7 @@
     dibujo: v => ({ datos: mol3(v).datos, estado: {} }),
     lectura: v => {
       const r = mol3(v), i = r.item;
+      if (r.caso === 'masas' && !i) return ['El azúcar no entra en esta escena: elige otra sustancia'];
       if (r.caso === 'masas') return [Ms(`${v.m} g`), ` de ${i.nombre} ÷ `, Mm(`${f(i.masa / i.n, 1)} g/mol`), ' ≈ ', Mo(`${f(i.n, 2)} mol`)];
       if (r.caso === 'gas') return [Mo(`${f(v.n, 1)} mol`), `: ${f(r.gas.litros, 1)} L de O₂, ${vol3(i.volumen)} de ${i.nombre}`];
       if (r.caso === 'lupa') return [`${{ NaCl: 'Un par de iones', Fe: 'Un átomo', Cu: 'Un átomo' }[v.sus] || 'Una molécula'} de ${i.nombre}, 84 millones de veces más grande${v.sus === 'C12H22O11' ? ' (forma simplificada)' : ''}`];
@@ -1831,8 +1834,8 @@
         bien: 'La columna muestra cinco marcas: 90 g entre 18 g/mol dan 5 mol.',
         pista: 'Cada mol de agua pesa 18 g: ¿cuánto pesan cinco?' },
       { texto: 'Guarda dos sustancias con la misma masa y distinto número de moles.',
-        logrado: (v, gs) => v.caso === 'masas' && gs.some(q => igual3(q, v)) && gs.some(q => q.caso === 'masas' && q.m === v.m && Math.abs(mol3(q).item.n - mol3(v).item.n) > 1e-6),
-        bien: 'La misma masa no trae los mismos moles: a mayor masa molar, menos moles.',
+        logrado: (v, gs) => { const n3 = q => (mol3(q).item || {}).n; return v.caso === 'masas' && n3(v) > 0 && gs.some(q => igual3(q, v)) && gs.some(q => q.caso === 'masas' && q.m === v.m && n3(q) > 0 && Math.abs(n3(q) - n3(v)) > 1e-6); },
+        bien: 'Guardaste la misma masa con distintos moles. Compara las masas molares de las dos.',
         pista: 'En «Igual masa», guarda una sustancia, elige otra sin mover m y guarda.' },
       { texto: 'Llena una caja de 44,8 L con el gas.',
         logrado: v => v.caso === 'gas' && Math.abs(mol3(v).gas.litros - 44.8) < 1e-9,
