@@ -37,7 +37,7 @@
   }
   // Los tubos de un andamio de n pisos: un marco de 4 abajo y, por piso, 4 parantes y el marco de arriba.
   function andamio(n) {
-    const ps = [], X = 0.7, Z = 0.5, esq = [[-X, -Z], [X, -Z], [X, Z], [-X, Z]];
+    const ps = [], X = 0.9, Z = 0.65, esq = [[-X, -Z], [X, -Z], [X, Z], [-X, Z]];
     const marco = (y, parte, o) => esq.forEach((e, i) => { const f = esq[(i + 1) % 4]; ps.push(Object.assign({ de: [e[0], y, e[1]], a: [f[0], y, f[1]], lejos: [0, parte * 0.42, 0], parte }, o)); });
     marco(0, 0, { nuevo: n === 1, dentro: false });
     for (let k = 1; k <= n; k++) {
@@ -107,9 +107,9 @@
     const pon = (q, dp) => suma(suma(q.p || q.a, q.lejos, sep), dp, 1);
     const nuevoCol = ver === 'paso' ? 'c-i' : null;
     if (caso === 'naranjas') {
-      c.grupos.forEach((g, k) => { const q = ps.filter(x => x.parte === k).pop(); de('piso' + k, k === n - 1 && n > 1 ? `+${g}` : `${g}`, pon(q, [1.1, 0, 0]), k === n - 1 ? nuevoCol : null); });
+      c.grupos.forEach((g, k) => { const q = ps.filter(x => x.parte === k).pop(); de('piso' + k, k === n - 1 && n > 1 ? `+${g}` : `${g}`, pon(q, [1.5, 0, 0.1]), k === n - 1 ? nuevoCol : null); });
     } else if (caso === 'andamio') {
-      c.grupos.forEach((g, k) => de('piso' + k, k ? `+${g}` : `${g}`, [1.35, k + 0.5 + k * 0.42 * sep, 0.5], k === n - 1 ? nuevoCol : null));
+      c.grupos.forEach((g, k) => de('piso' + k, k ? `+${g}` : `${g}`, [1.6, k + 0.5 + k * 0.42 * sep, 0.65], k === n - 1 ? nuevoCol : null));
     } else if (caso === 'andenes') {
       // Una tajada por rótulo, sobre su primer escalón; lo nuevo, encima de la columna más alta.
       c.grupos.forEach((g, y) => { const q = ps.find(x => x.parte === y); if (y === 0 || sep > 0.45) de('taj' + y, `${g}`, pon(q, [-0.95, 0.1, 0]), null); else de('taj' + y, '', pon(q, [-0.95, 0.1, 0]), null); });
@@ -118,11 +118,13 @@
       const cima = ps.filter(q => q.parte === 0).pop();
       de('col', `${c.grupos[0]}`, pon(cima, [0, 1.1, 0]), null);
       for (const k of [1, 2, 3]) if (c.grupos[k]) { const d = [[1.1, 0.3, 0], [-1.1, 0.3, 0], [0, 0.3, 1.2]][k - 1], q = ps.filter(x => x.parte === k).reduce((a, b) => (Math.hypot(b.p[0], b.p[2]) > Math.hypot(a.p[0], a.p[2]) ? b : a)); de('brazo' + k, `${c.grupos[k]}`, pon(q, d), null); }
-    } else if (n > 1) {
+    } else if (n > 1 && ver === 'paso') {
+      de('nuevo', `+${c.agrega}`, pon({ p: [(n - 1) / 2, n - 0.5, (n - 1) / 2], lejos: [(n - 1) / 4, (n - 1) / 2, (n - 1) / 4] }, [0.5, 1.2, 0.5]), 'c-i');
+    } else if (n > 1 && ver === 'todo') {
       // Un cubito de muestra de cada grupo, en las caras que miran al alumno: esquina, arista y cara.
       const m = (n - 1) / 2, muestra = (id, parte, f, dp) => { const q = ps.filter(x => x.parte === parte && f(x)).sort((a, b) => Math.abs(a.p[1] - n / 2) - Math.abs(b.p[1] - n / 2))[0]; if (q) de(id, `${parte} ${parte === 1 ? 'cara' : 'caras'}`, pon(q, dp), null); };
-      muestra('esq', 3, q => q.p[0] === m && q.p[2] === m && q.p[1] > n - 1, [0.3, 0.9, 0.3]);
-      muestra('ari', 2, q => q.p[0] === m && q.p[2] === m, [0.9, 0, 0.9]);
+      muestra('esq', 3, q => q.p[0] === m && q.p[2] === m && q.p[1] > n - 1, [0.5, 1.2, 0.5]);
+      muestra('ari', 2, q => q.p[0] === m && q.p[2] === m, [1.2, 0, 1.2]);
       muestra('car', 1, q => q.p[2] === m && Math.abs(q.p[0]) <= 0.5, [0, 0, 0.6]);
     }
     return out;

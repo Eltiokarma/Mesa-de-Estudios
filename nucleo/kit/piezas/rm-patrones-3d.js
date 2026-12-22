@@ -27,10 +27,10 @@
     ladrillo: '#d3a08a', cemento: '#cbc8c2', ventana: '#aecbdc', cono: '#ef8f6a', pared: '#efe6da', lata: '#b8bec5', rosa: '#e6a3b4', alfombra: '#d6cfe6', libro: '#8fb0c9',
   };
   // Escala (unidades del patrón → escena) fija en cada caso: así se ve crecer la figura al cambiar n.
-  const ESC = { naranjas: 0.47, andenes: 0.46, andamio: 0.44, cubo: 0.4, torre: 0.36 };
+  const ESC = { naranjas: 0.47, andenes: 0.46, andamio: 0.5, cubo: 0.4, torre: 0.36 };
   const Y0 = -1.75;                                     // el piso de la escena
   const MESA = { naranjas: 0.35, cubo: 0.35 };          // estas dos se apoyan en una mesa
-  const vistaDe = d => ({ giro: -28, inclinacion: d.caso === 'torre' ? 26 : 18 });
+  const vistaDe = d => ({ giro: -28, inclinacion: { torre: 27, andenes: 24 }[d.caso] || 19 });
   const aEsc = (d, p) => { const k = ESC[d.caso]; return [p[0] * k, p[1] * k + Y0 + (MESA[d.caso] || 0), p[2] * k]; };
   const DIR3 = [[-1, 0, 0], [1, 0, 0], [0, 0, 1], [0, 0, -1], [0, -1, 0], [0, 1, 0]];     // DIRS del motor, con y hacia arriba
   const natural = d => OBJ[{ naranjas: 'naranja', andenes: 'piedra', andamio: 'tubo', cubo: 'crudo', torre: 'juguete' }[d.caso]];
@@ -74,8 +74,11 @@
     const caja = (c, tam, p, rot) => pon(new T.BoxGeometry(...tam), c, p, rot);
     const cil = (c, r1, r2, alto, p, rot, seg) => pon(new T.CylinderGeometry(r1, r2, alto, seg || 14), c, p, rot);
     const bola = (c, r, p) => pon(new T.SphereGeometry(r, 12, 8), c, p);
-    const forma = (c, puntos, z) => { const s = new T.Shape(); puntos.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y))); return pon(new T.ShapeGeometry(s), c, [0, 0, z]); };
-    const plano = (c, w, a, p) => pon(new T.PlaneGeometry(w, a), c, p);
+    // Fondos: color parejo (sin luz), más apagado en tema oscuro, y de una sola cara.
+    const noche = h.oscuro() ? 0.55 : 1;
+    const fondo = (geo, c, p) => { const m = new T.Mesh(geo, new T.MeshBasicMaterial({ color: new T.Color(OBJ[c]).multiplyScalar(noche) })); m.position.set(p[0], p[1] + Y0, p[2]); g.add(m); return m; };
+    const forma = (c, puntos, z) => { const s = new T.Shape(); puntos.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y))); return fondo(new T.ShapeGeometry(s), c, [0, 0, z]); };
+    const plano = (c, w, a, p) => fondo(new T.PlaneGeometry(w, a), c, p);
     // Muchas cajas iguales en una sola malla: lista de [x, y, z].
     const varias = (geo, c, ps) => { const im = new T.InstancedMesh(geo, mat(c), ps.length), m = new T.Matrix4(); ps.forEach((p, i) => im.setMatrixAt(i, m.makeTranslation(p[0], p[1] + Y0, p[2]))); g.add(im); return im; };
     const piso = (c, r) => pon(new T.CircleGeometry(r || 3.3, 40), c, [0, -0.01, 0], [-Math.PI / 2, 0, 0]);
@@ -83,9 +86,9 @@
     if (d.caso === 'naranjas') {
       piso('suelo'); mesa('madera', 3.7, 3.2);
       // El toldo a rayas al fondo, con sus dos postes, y los cajones de otras frutas.
-      varias(new T.CylinderGeometry(0.04, 0.04, 4, 8), 'maderaOsc', [[-2.3, 2, -2], [2.3, 2, -2]]);
-      const rayas = Array.from({ length: 10 }, (_, i) => -2.25 + i * 0.5), tol = [0, 1].map(j => rayas.filter((_, i) => i % 2 === j).map(x => [x, 0, 0]));
-      tol.forEach((ps, j) => { const im = varias(new T.BoxGeometry(0.5, 0.05, 1.1), j ? 'lonaClara' : 'lona', ps); im.position.set(0, 3.85 + Y0, -1.75); im.rotation.x = 0.45; });
+      varias(new T.CylinderGeometry(0.04, 0.04, 3.4, 8), 'maderaOsc', [[-2, 1.7, -2], [2, 1.7, -2]]);
+      const rayas = Array.from({ length: 10 }, (_, i) => -1.98 + i * 0.44), tol = [0, 1].map(j => rayas.filter((_, i) => i % 2 === j).map(x => [x, 0, 0]));
+      tol.forEach((ps, j) => { const im = varias(new T.BoxGeometry(0.44, 0.05, 1.1), j ? 'lonaClara' : 'lona', ps); im.position.set(0, 3.25, -1.75); im.rotation.x = 0.45; });
       caja('cajon', [1.1, 0.5, 0.7], [-1.35, 0.25, -2.25]); caja('cajon', [1.1, 0.5, 0.7], [1.35, 0.25, -2.25]);
       const monton = x => [-0.36, -0.12, 0.12, 0.36].flatMap(a => [-0.18, 0.08].map(b => [x + a, 0.56, -2.2 + b]));
       varias(new T.SphereGeometry(0.15, 10, 6), 'palta', monton(-1.35)); varias(new T.SphereGeometry(0.15, 10, 6), 'manzana', monton(1.35));
@@ -106,8 +109,11 @@
       piso('tierra');
       // El muro de ladrillo a medio levantar, con dos ventanas; una bolsa de cemento, ladrillos y un cono.
       plano('ladrillo', 4.6, 3.4, [0, 1.7, -1.5]);
-      const ls = []; for (let y = 0; y <= 17; y++) { ls.push(new T.Vector3(-2.3, y * 0.2 + Y0, -1.49), new T.Vector3(2.3, y * 0.2 + Y0, -1.49)); if (y < 17) for (let x = 0; x < 9; x++) { const X = -2.3 + 0.5 * x + (y % 2 ? 0.25 : 0.5); if (X < 2.3) ls.push(new T.Vector3(X, y * 0.2 + Y0, -1.49), new T.Vector3(X, y * 0.2 + 0.2 + Y0, -1.49)); } }
-      g.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(ls), new T.LineBasicMaterial({ color: new T.Color('#e8cfc2') })));
+      // Las juntas: tiras planas de una sola cara, para que tampoco se vean por detrás.
+      const juntas = (w, a, ps) => { const im = varias(new T.PlaneGeometry(w, a), 'crudo', ps); im.material.dispose(); im.material = new T.MeshBasicMaterial({ color: new T.Color('#ecd5c9').multiplyScalar(noche) }); };
+      const filas = Array.from({ length: 17 }, (_, y) => y);
+      juntas(4.6, 0.025, filas.map(y => [0, y * 0.2, -1.49]));
+      juntas(0.025, 0.2, filas.flatMap(y => Array.from({ length: 9 }, (_, x) => [-2.3 + 0.5 * x + (y % 2 ? 0.25 : 0.5), y * 0.2 + 0.1, -1.49])).filter(p => p[0] < 2.28));
       for (const x of [-1.35, 1.35]) { plano('cemento', 0.86, 1.1, [x, 1.9, -1.48]); plano('ventana', 0.7, 0.94, [x, 1.9, -1.47]); }
       caja('cemento', [0.6, 0.24, 0.4], [-1.6, 0.12, 0.6], [0, 0.4, 0]); caja('cemento', [0.56, 0.2, 0.38], [-1.62, 0.34, 0.58], [0, 0.2, 0]);
       varias(new T.BoxGeometry(0.3, 0.12, 0.16), 'ladrillo', [[1.5, 0.06, 0.7], [1.82, 0.06, 0.7], [1.5, 0.06, 0.88], [1.82, 0.06, 0.88], [1.6, 0.18, 0.78], [1.9, 0.18, 0.8]]);
