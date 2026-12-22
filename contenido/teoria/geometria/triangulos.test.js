@@ -250,7 +250,7 @@ test('la unidad entera: calidad 2, el validador con 400 semillas y cada idea con
   assert.deepEqual(p, [], p.join('\n'));
   for (const i of def.ideas) assert.equal(i.ejemplos.length, 15, i.id);
   // Los id que guardan avance: las ideas y las mesas.
-  assert.deepEqual(def.laboratorio.map(m => m.id), ['triangulo-libre', 'bisagra-libre', 'bisectrices']);
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['papel-3d', 'triangulo-libre', 'bisagra-libre', 'bisectrices']);
   assert.deepEqual(def.ideas[5].juega.controles.map(c => c.id), ['b', 'c']);
   assert.deepEqual(def.ideas[3].juega.controles.map(c => c.id), ['g']);
   assert.deepEqual(def.ideas[4].juega.controles.map(c => c.id), ['ax']);

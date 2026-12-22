@@ -3195,6 +3195,55 @@
     ],
   };
 
+  // Mesa «Papel que se dobla y varillas» (Mesa 8, 22 dic 2026; docs/3d.md): lo que ocurre al salir de la hoja. Todo sale de
+  // nucleo/triangulos3d.js. Regla 3: la suma de los ángulos (Predice 1) no se escribe en ninguna parte, se ve cuando las
+  // tres puntas cierran; en las varillas no se dicen los topes de BC (Predice 4), y ningún caso pone un obtuso en B
+  // (Predice 5).
+  const tri3d = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/triangulos3d.js') : self.Triangulos3D);
+  const t3 = v => tri3d().escena(v);
+  const mesaPapel3d = {
+    id: 'papel-3d', titulo: 'Papel que se dobla y varillas', pieza: 'geo-triangulo-3d',
+    consigna: 'El papel se dobla solo y las varillas giran sobre BC. Cambia la distancia desde B y gira la escena. Cada cuadradito mide 1 cm.',
+    controles: [
+      { id: 'caso', etiqueta: 'Caso', opciones: [{ valor: 'puntas', texto: 'Tres puntas' }, { valor: 'doblez', texto: 'Doblez por A' }, { valor: 'cajita', texto: 'Cajita' }, { valor: 'varillas', texto: 'Varillas' }], inicio: 'puntas' },
+      { id: 'x', etiqueta: 'Distancia desde B', min: 2, max: 13, paso: 0.5, inicio: 5, unidad: 'cm', decimales: 1 },
+      { id: 't', etiqueta: 'Avance', min: 0, max: 100, paso: 5, inicio: 35, unidad: '%', decimales: 0, auto: { velocidad: 20, modo: 'rebota' } },
+    ],
+    dibujo: v => ({ datos: t3(v).datos, estado: {} }),
+    lectura: v => {
+      const r = t3(v);
+      if (r.caso === 'doblez') return [junto('m∠BAD ≈ '), dH(gr(Math.round(r.bad))), ', ', junto('m∠DAC ≈ '), dH(gr(Math.round(r.dac))), ' y ', junto('m∠ADC ≈ '), dH(gr(Math.round(r.adc)))];
+      if (r.caso === 'varillas') return ['Con ', dO(junto(`BC = ${f(r.x, 1)} cm`)), r.toca ? ', las puntas se tocan y dibujan un arco' : ', las puntas no se tocan'];
+      const [a, b, c] = r.angulos.map(x => dH(gr(x)));
+      if (r.caso === 'cajita') return [!r.junta ? 'Las puntas no se juntan' : r.recto ? 'Las puntas se juntan sobre la hoja' : `Las puntas se juntan a unos ${f(r.alto, 1)} cm de altura`];
+      return [junto('m∠A ≈ '), a, ', ', junto('m∠B ≈ '), b, ' y ', junto('m∠C ≈ '), c];
+    },
+    // Retos comprobados con escena(): el mismo cálculo que dibuja. El primero toca la idea central y compara dos guardados.
+    invitaciones: [
+      { texto: 'En «Tres puntas», guarda dos triángulos distintos y compara cómo quedan las puntas al cerrarse.',
+        logrado: (v, gs) => new Set(gs.filter(g => g.caso === 'puntas').map(g => g.x)).size >= 2,
+        testigo: [{ caso: 'puntas', x: 5, t: 100 }, { caso: 'puntas', x: 10, t: 100 }],
+        bien: 'En los dos, las puntas llenan el borde: ni sobra papel ni queda un hueco.',
+        pista: 'Guarda uno, cambia la distancia desde B y guarda el otro.' },
+      { texto: 'En «Doblez por A», haz que la base BC caiga sobre su misma recta.',
+        logrado: v => t3(v).clase === 'altura',
+        bien: 'El doblez es la altura: forma 90° con BC a los dos lados.',
+        pista: 'Mira el ángulo del doblez con la base mientras cambias la distancia desde B.' },
+      { texto: 'En «Doblez por A», haz que el lado AC caiga sobre el lado AB.',
+        logrado: v => t3(v).clase === 'bisectriz',
+        bien: 'El doblez es la bisectriz: deja en A dos ángulos iguales.',
+        pista: 'Compara los dos ángulos que el doblez deja en A.' },
+      { texto: 'En «Cajita», haz que las tres puntas se junten en el aire.',
+        logrado: v => { const r = t3(v); return r.caso === 'cajita' && r.junta && !r.recto; },
+        bien: 'El triángulo es acutángulo. Sus tres puntas llegan al mismo lugar y cierran la cajita.',
+        pista: 'Mira el mayor de los tres ángulos y busca que se haga más chico.' },
+      { texto: 'En «Varillas», busca una distancia BC con la que las puntas nunca se toquen.',
+        logrado: v => { const r = t3(v); return r.caso === 'varillas' && !r.toca; },
+        bien: 'Gira la escena: las dos cúpulas no se cruzan, así que no hay triángulo.',
+        pista: 'Lleva la distancia hacia uno de sus extremos y mira las cúpulas.' },
+    ],
+  };
+
   // En un ejercicio (ejemplos, «Así se resuelve» y «Ahora tú»), un arco sin dato ni pregunta va en tinta: el carmín dice
   // «esto es un dato» (auditoría, M6; geo-objeto, ejercicio: true). Un dato sin rótulo lo pide con color: 'h'.
   const enEjercicio = dib => { if (dib && dib.datos && typeof dib.datos === 'object') dib.datos.ejercicio = true; return dib; };
@@ -3207,10 +3256,10 @@
 
   return {
     unidad: 'geometria.triangulos',
-    version: '0.4.1',
+    version: '0.5.0',
     estado: 'completa',
     calidad: 2,
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/triangulos3d.js', '/nucleo/kit/piezas/geo-triangulo-3d.js'],
     historia: {
       texto: 'En la proposición I.32 de los Elementos, la suma de los ángulos de un triángulo no se obtiene midiendo muchos dibujos: se traza una paralela y se comparan ángulos. El mismo argumento da el ángulo exterior. Una figura auxiliar se vuelve parte de la demostración.',
       pregunta: '¿Qué línea convierte una regularidad en una prueba?',
@@ -3305,10 +3354,11 @@
       { termino: 'proposición', def: 'En los Elementos de Euclides, cada afirmación numerada que se enuncia y después se prueba.',
         ejemplos: ['La proposición I.32 trata de los ángulos del triángulo.', 'Cada una se prueba con las que vienen antes.', 'El libro I de los Elementos tiene 48.'] },
     ],
-    laboratorio: [mesaLibre, mesaBisagra, mesaBisectrices],
+    laboratorio: [mesaPapel3d, mesaLibre, mesaBisagra, mesaBisectrices],
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). El triángulo libre
     // practica también la suma (su reto de comparar sumas; propuesta §7a). Una lista vacía: «Más mesas del tema».
     laboratorioIdeas: {
+      'papel-3d': ['suma-de-angulos', 'desigualdad', 'lineas-notables'],
       'triangulo-libre': ['suma-de-angulos', 'lineas-notables'],
       'bisagra-libre': ['desigualdad'],
       'bisectrices': ['angulo-de-bisectrices'],

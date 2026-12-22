@@ -4908,7 +4908,9 @@
       "archivo": "/contenido/teoria/geometria/triangulos.js",
       "requiere": [
        "/nucleo/kit/piezas/geo-figura.js",
-       "/nucleo/kit/piezas/geo-objeto.js"
+       "/nucleo/kit/piezas/geo-objeto.js",
+       "/nucleo/triangulos3d.js",
+       "/nucleo/kit/piezas/geo-triangulo-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -4919,7 +4921,7 @@
        "lineas-notables": "Líneas notables",
        "angulo-de-bisectrices": "Ángulos entre bisectrices"
       },
-      "terminos": 72
+      "terminos": 73
      },
      "apertura": "/contenido/aperturas/geometria/triangulos.js"
     },
