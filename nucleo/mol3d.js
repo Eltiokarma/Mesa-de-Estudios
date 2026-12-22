@@ -1,0 +1,116 @@
+/*
+ * Escenas 3D de Mol y composición (Mesa 7, 22 dic 2026; docs/3d.md): convierten los valores de la mesa «El mostrador de
+ * los moles» (quimica.mol-y-composicion) en lo que dibuja la pieza «quim-mol-3d» y en lo que miden su lectura y sus retos.
+ * Masa molar, moles, litros del gas y porcentajes salen del motor de la plantilla (plantillas/mol-composicion/motor.js);
+ * aquí se agregan las densidades y se ubican los objetos (regla 1). Sin DOM: window.Mol3D en el navegador, require en Node.
+ *
+ *   escena({ caso, sus, n, m, t }) → { datos, caso, sus, items, item, gas, elementos }
+ *     caso  'mostrador'  n moles de cada sustancia, cada una en su balanza
+ *           'masas'      m gramos de cada sustancia: cambian los moles
+ *           'gas'        n moles de O₂ a condiciones normales junto a n moles de la sustancia elegida
+ *           'lupa'       una sola entidad de cada sustancia en el espacio que le toca, unos 84 millones de veces más grande
+ *           'elementos'  la sustancia elegida, por elemento: átomos de una fórmula y porcentaje en masa
+ *     sus   'H2O' | 'NaCl' | 'Fe' | 'C12H22O11' | 'Cu';  n en mol;  m en gramos;  t en segundos (moléculas del gas, 0 a 8)
+ *
+ * Escala: en 'mostrador', 'masas' y 'gas' 1 unidad = 1 cm, para todos los objetos. Cada muestra es una columna cuya base
+ * es la del cubo de 1 mol (lado ∛(M/ρ)): su altura es n veces ese lado, así los moles se cuentan por sus marcas y el
+ * volumen es el verdadero. En 'lupa' cada cubo mide M/(ρ·Nₐ), y se amplía ∛Nₐ veces: queda del mismo tamaño que el cubo de
+ * 1 mol del mostrador, porque los dos guardan la misma proporción. Densidades de las sustancias compactas (sin aire entre
+ * los granos), a 20 °C o 25 °C, del CRC Handbook: agua 1,00; NaCl 2,16; Fe 7,87; sacarosa 1,59; Cu 8,96 g/cm³.
+ */
+(function (root, fabrica) {
+  const nodo = typeof module === 'object' && module.exports;
+  const api = fabrica(nodo ? () => require('../plantillas/mol-composicion/motor.js') : () => root.MotorMol);
+  if (nodo) module.exports = api;
+  else root.Mol3D = api;
+})(typeof self !== 'undefined' ? self : this, function (motor) {
+  'use strict';
+  const CASOS = ['mostrador', 'masas', 'gas', 'lupa', 'elementos'];
+  // Lugar en el mostrador (x, z en cm): las dos más grandes atrás y las tres pequeñas adelante.
+  const SUST = {
+    H2O: { nombre: 'agua', bonita: 'H₂O', rho: 1.00, en: [-7.2, 3.2] },
+    NaCl: { nombre: 'sal', bonita: 'NaCl', rho: 2.16, en: [-4.4, -4.4] },
+    Fe: { nombre: 'hierro', bonita: 'Fe', rho: 7.87, en: [0, 3.2] },
+    C12H22O11: { nombre: 'azúcar', bonita: 'C₁₂H₂₂O₁₁', rho: 1.59, en: [4.4, -4.4] },
+    Cu: { nombre: 'cobre', bonita: 'Cu', rho: 8.96, en: [7.2, 3.2] },
+  };
+  const CLAVES = Object.keys(SUST);
+  const T_GAS = 8, POR_MOL = 24, BALON = 11;      // periodo del recorrido (s), moléculas dibujadas por mol, radio de una pelota de fútbol (cm)
+  const f = (x, d = 2) => (Math.round(x * 10 ** d) / 10 ** d).toString().replace('-', '−').replace('.', ',');
+  // Volumen legible: «18 mL», «7,1 mL», «22,4 L».
+  const vol = mL => (mL >= 1000 ? `${f(mL / 1000, 1)} L` : mL >= 10 ? `${f(mL, 0)} mL` : `${f(mL, 1)} mL`);
+  const M = sus => motor().masaMolar(sus).valor;
+  const ladoMol = sus => Math.cbrt(M(sus) / SUST[sus].rho);   // cm: arista del cubo de 1 mol
+
+  function muestra(sus, n) {
+    const masa = n * M(sus), lado = ladoMol(sus);
+    return { sus, nombre: SUST[sus].nombre, bonita: SUST[sus].bonita, n, masa, volumen: masa / SUST[sus].rho, lado, alto: n * lado, en: SUST[sus].en };
+  }
+  // Moléculas del gas: rebotan entre las paredes en línea recta; en T_GAS vuelven a donde partieron (el recorrido se
+  // repite sin saltos). Es un dibujo del movimiento desordenado, en cámara lenta y sin choques entre ellas.
+  function rebote(p0, vueltas, t, L) {
+    let u = (p0 + vueltas * t / T_GAS) % 1; if (u < 0) u += 1;
+    return (u < 0.5 ? 2 * u : 2 - 2 * u) * L;
+  }
+  const az = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+  function gas(n, t) {
+    const lado = Math.cbrt(motor().VM * 1000), alto = n * lado, r = 0.9, cuantas = Math.round(POR_MOL * n), moleculas = [];
+    for (let i = 0; i < cuantas; i++) {
+      const v = k => (1 + Math.floor(az(i, k) * 2)) * (az(i, k + 9) < 0.5 ? -1 : 1), hueco = lado - 4 * r;
+      moleculas.push({
+        en: [rebote(az(i, 1), v(4), t, hueco) - hueco / 2, 2 * r + rebote(az(i, 2), v(5), t, alto - 4 * r), rebote(az(i, 3), v(6), t, hueco) - hueco / 2],
+        giro: 2 * Math.PI * (az(i, 7) + v(8) * t / T_GAS), inclina: Math.PI * az(i, 8),
+      });
+    }
+    return { n, masa: n * M('O2'), litros: n * motor().VM, lado, alto, r, moleculas };
+  }
+  // Átomos de una entidad, en unidades del lado de su cubo (−0,5 a 0,5). H₂O: el ángulo real (104,5°) y sus dos enlaces; NaCl: un
+  // par de iones; metales: un átomo; azúcar: sus 45 átomos apretados, C al centro (no es la forma real de la molécula).
+  function entidad(sus) {
+    if (sus === 'H2O') {
+      const a = 104.5 / 2 * Math.PI / 180, d = 0.31;
+      return [{ el: 'O', en: [0, 0.08, 0], r: 0.23 }, ...[-1, 1].map(s => ({ el: 'H', en: [s * d * Math.sin(a), 0.08 - d * Math.cos(a), 0], r: 0.14 }))];
+    }
+    if (sus === 'NaCl') return [{ el: 'Na', en: [-0.27, 0, 0], r: 0.16 }, { el: 'Cl', en: [0.17, 0, 0], r: 0.28 }];
+    if (sus === 'Fe' || sus === 'Cu') return [{ el: sus, en: [0, 0, 0], r: 0.46 }];
+    const at = motor().atomos(sus), sitios = [];
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) sitios.push([(i - 1.5) * 0.22, (j - 1.5) * 0.22, (k - 1.5) * 0.22]);
+    const d2 = p => Math.hypot(p[0], p[1] * 1.02, p[2] * 1.04);
+    sitios.sort((p, q) => d2(p) - d2(q));
+    const orden = [].concat(Array(at.C).fill('C'), Array(at.O).fill('O'), Array(at.H).fill('H'));
+    return orden.map((el, i) => ({ el, en: sitios[i], r: el === 'H' ? 0.075 : 0.115 }));
+  }
+  function elementos(sus) {
+    const at = motor().atomos(sus), total = Object.values(at).reduce((a, b) => a + b, 0), masa = M(sus);
+    return Object.keys(at).map(el => ({ el, atomos: at[el], pctAtomos: 100 * at[el] / total, pct: 100 * at[el] * motor().MASAS[el] / masa }));
+  }
+
+  const VISTA = { mostrador: { giro: -18, inclinacion: 24 }, masas: { giro: -18, inclinacion: 20 }, gas: { giro: -28, inclinacion: 14 }, lupa: { giro: -18, inclinacion: 24 }, elementos: { giro: -20, inclinacion: 24 } };
+  // Centímetros → escena, y el punto que queda al centro del cuadro.
+  const ESCALA = { mostrador: 0.2, masas: 0.18, gas: 0.062, lupa: 0.2, elementos: 0.2 };
+  const CENTRO = { mostrador: [0, 3.6, 0], masas: [0, 6, 0], gas: [6, 22, 0], lupa: [0, 3.6, 0], elementos: [0, 4.6, 0] };
+
+  function escena(val) {
+    const caso = CASOS.includes(val.caso) ? val.caso : 'mostrador', sus = SUST[val.sus] ? val.sus : 'H2O';
+    const n = Number(val.n) || 1, m = Number(val.m) || 100, t = Math.max(0, Number(val.t) || 0);
+    let items = [], g = null, els = null, alt;
+    if (caso === 'mostrador') items = CLAVES.map(k => muestra(k, n));
+    if (caso === 'masas') items = CLAVES.map(k => muestra(k, motor().moles(k, { gramos: m }).n));
+    if (caso === 'gas') { items = [muestra(sus, n)]; g = gas(n, t); }
+    if (caso === 'lupa') items = CLAVES.map(k => Object.assign(muestra(k, 1), { atomos: entidad(k) }));
+    if (caso === 'elementos') els = elementos(sus);
+    // En la lupa las partículas tiemblan en su sitio (el calor nunca las deja quietas); se repite cada T_GAS sin saltos.
+    if (caso === 'lupa') items.forEach((i, q) => { const w = 2 * Math.PI * t / T_GAS; i.tiembla = [Math.sin(w * (5 + q % 2)), Math.sin(w * (6 + q % 3) + 1), Math.sin(w * 7 + q)].map(x => 0.03 * x * i.lado); });
+    items.forEach(i => { i.elegida = i.sus === sus; });
+    const item = items.find(i => i.elegida) || muestra(sus, n);
+    const lista = fn => items.map(fn).join('; ');
+    if (caso === 'mostrador') { items.forEach(i => { i.rotulo = `${i.nombre} ${f(i.masa, 1)} g`; }); alt = `${f(n)} mol de cada sustancia en su balanza: ${lista(i => `${i.nombre}, ${f(i.masa, 1)} g y ${vol(i.volumen)}`)}.`; }
+    if (caso === 'masas') { items.forEach(i => { i.rotulo = `${i.nombre} ${f(i.n)} mol`; }); alt = `${f(m)} g de cada sustancia: ${lista(i => `${i.nombre}, ${f(i.n)} mol`)}.`; }
+    if (caso === 'gas') { item.rotulo = `${item.nombre} ${vol(item.volumen)}`; alt = `${f(n)} mol de oxígeno, un gas a 0 °C y 1 atm, llena una caja de ${f(g.litros, 1)} L; al lado, ${f(n)} mol de ${item.nombre} ocupa ${vol(item.volumen)}. Una pelota de fútbol da la escala.`; }
+    if (caso === 'lupa') { items.forEach(i => { i.rotulo = `${i.nombre} ${i.bonita}`; }); alt = `Una sola partícula de cada sustancia dentro del espacio que le toca, muy ampliada: ${lista(i => `${i.nombre}, ${i.atomos.length} ${i.atomos.length === 1 ? 'átomo' : i.sus === 'NaCl' ? 'iones' : 'átomos'}`)}.`; }
+    if (caso === 'elementos') alt = `${SUST[sus].nombre}, ${SUST[sus].bonita}, por elemento: ${els.map(e => `${e.el}, ${e.atomos} ${e.atomos === 1 ? 'átomo' : 'átomos'} y ${f(e.pct, 1)} % de la masa`).join('; ')}.`;
+    const datos = { escena: caso, caso, sus, vista: VISTA[caso], escala: ESCALA[caso], centro: CENTRO[caso], distancia: 8, items, gas: g, balon: caso === 'gas' ? BALON : null, elementos: els, bonita: SUST[sus].bonita, alt };
+    return { datos, caso, sus, items, item, gas: g, elementos: els, m, n };
+  }
+  return { escena, muestra, gas, entidad, elementos, ladoMol, CASOS, SUST, CLAVES, T_GAS, POR_MOL, BALON, f, vol };
+});
