@@ -485,7 +485,8 @@
     dibujo: val => ({ datos: o3(val).datos, estado: {} }),
     lectura: val => {
       const M = ondasem3d(), r = o3(val);
-      return [fr, ` = ${M.textoF(r.f)} · `, lam, ` =\u00a0${M.textoL(r.lambda).replace(' ', '\u00a0')} · ${r.aEscala ? 'a escala' : 'no\u00a0a\u00a0escala'}`];
+      const junto = x => x.replace(/ /g, '\u00a0');             // un número no se separa de su unidad al cambiar de línea
+      return [fr, junto(` = ${M.textoF(r.f)}`) + ' · ', lam, junto(` = ${M.textoL(r.lambda)}`) + ', ' + junto(r.aEscala ? 'a escala' : 'no a escala')];
     },
     invitaciones: [
       { texto: 'Pausa la onda cuando E valga cero en la ventana. ¿Cuánto vale B ahí?',
