@@ -911,6 +911,51 @@
   };
 
   // ---------- Laboratorio: juego libre, sin preguntas ----------
+  // Mesa 3D «¿Cuántos pasos hicieron falta?» (Mesa 7, 22 dic 2026): cuatro lugares donde cada paso multiplica por el mismo
+  // número. La figura, la lectura y los retos salen de nucleo/exponencial3d.js (pieza alg-exponencial-3d). El logaritmo es
+  // la pregunta al revés: con la cantidad a la vista, cuántos pasos hicieron falta.
+  const expo3d = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/exponencial3d.js') : self.Exponencial3D);
+  const e3 = v => expo3d().escena(v);
+  const enPaso = (v, n) => Math.abs(v.n - n) < 1e-6;
+  const mismaB = (p, q) => Math.abs(p - q) < 1e-6;
+  const mesaPasos3d = {
+    id: 'pasos-3d', titulo: '¿Cuántos pasos hicieron falta?', pieza: 'alg-exponencial-3d',
+    consigna: 'Elige un lugar: los pasos avanzan solos, no en tiempo real. Pausa, cambia n y gira. El grosor del papel está ampliado.',
+    controles: [
+      { id: 'caso', etiqueta: 'Lugar', opciones: [{ valor: 'papel', texto: 'Papel doblado' }, { valor: 'tablero', texto: 'Tablero con granos' }, { valor: 'pelota', texto: 'Pelota que bota' }, { valor: 'cafe', texto: 'Café que se enfría' }], inicio: 'papel' },
+      { id: 'n', etiqueta: 'n, pasos', color: 'c-o', min: 0, max: 7, paso: 1, inicio: 0, decimales: 0, auto: { velocidad: 0.6, modo: 'repite' } },
+      { id: 'b', etiqueta: 'b, fracción que queda (pelota y café)', color: 'c-d', min: 0.5, max: 0.8, paso: 0.1, inicio: 0.5, decimales: 1 },
+    ],
+    dibujo: v => ({ datos: e3(v), estado: {} }),
+    lectura: v => {
+      const r = e3(v), n = { v: 'c-o', t: f(r.n) }, b = { v: 'c-d', t: f(r.b) }, sal = u => ({ v: 'c-i', t: f(r.y) + u });
+      if (r.caso === 'papel' || r.caso === 'tablero') return [{ sup: [b, n] }, ' = ', sal(''), r.caso === 'papel' ? ' capas' : ' granos', ', así que ', ...log(b, ' '), sal(''), ' = ', n];
+      return [`${r.inicial} · `, { sup: [b, n] }, ' = ', sal(r.caso === 'pelota' ? ' m' : ' °C'), r.caso === 'cafe' ? ' sobre el ambiente' : ' de altura'];
+    },
+    invitaciones: [
+      { texto: 'Dobla el papel hasta tener 64 capas. ¿Cuántos dobleces hicieron falta?',
+        logrado: v => v.caso === 'papel' && enPaso(v, 6),
+        bien: 'Fueron 6 dobleces, porque 2⁶ = 64. Eso responde log₂ 64.',
+        pista: 'Cada doblez duplica las capas: 1, 2, 4, 8…' },
+      { texto: 'Encuentra la primera casilla con 100 granos o más.',
+        logrado: v => v.caso === 'tablero' && enPaso(v, 7),
+        bien: 'Hay 64 tras 6 pasos y 128 tras 7: log₂ 100 queda en medio.',
+        pista: 'Avanza una casilla a la vez y mira cuándo pasas de 100.' },
+      { texto: 'Con b = 0,7, detén la pelota en el primer bote que no llega a 0,5 m.',
+        logrado: v => v.caso === 'pelota' && mismaB(v.b, 0.7) && enPaso(v, 4),
+        bien: 'Tras 3 botes sube a 0,69 m; tras 4, a 0,48 m.',
+        pista: 'Pon b en 0,7 y avanza n de uno en uno.' },
+      { texto: 'Guarda dos pelotas con distinto b y el mismo número de botes, 3 o más.',
+        logrado: (v, gs) => { const va = q => q.caso === 'pelota' && q.n > 3 - 1e-6 && enPaso(q, v.n); return va(v) && gs.some(q => va(q) && mismaB(q.b, v.b)) && gs.some(q => va(q) && !mismaB(q.b, v.b)); },
+        bien: 'La misma cantidad de botes separa mucho las alturas, porque b se multiplica en cada bote.',
+        pista: 'Guarda una pelota, cambia solo b y guarda la otra.' },
+      { texto: 'Haz que el café quede justo 15 °C sobre el ambiente.',
+        logrado: v => v.caso === 'cafe' && Math.abs(v.n - Math.round(v.n)) < 1e-6 && Math.abs(e3(v).y - 15) < 1e-6,
+        bien: 'De 60 a 30 y de 30 a 15: dos pasos con b = 0,5.',
+        pista: '15 es la cuarta parte de 60.' },
+    ],
+  };
+
   // Mesa 1: la base continua, de 0,2 a 4, con su reflejo. Deja probar b = 1, el caso raro: recta horizontal sin logaritmo.
   const mesaBase = {
     id: 'base-libre', titulo: 'La base que se arrastra', pieza: 'ejes',
@@ -1052,9 +1097,9 @@
     unidad: 'algebra.exponenciales-y-logaritmos',
     version: '0.2.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-tabla.js'],
-    // Laboratorio: tres mesas propias con gesto directo, más amplias que los juegos (base continua, carrera, base < 1).
-    laboratorio: [mesaBase, mesaCarrera, mesaInecuacion],
+    requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/exponencial3d.js', '/nucleo/kit/piezas/alg-exponencial-3d.js'],
+    // Laboratorio: la mesa 3D de los pasos y tres mesas propias con gesto directo, más amplias que los juegos (base continua, carrera, base < 1).
+    laboratorio: [mesaPasos3d, mesaBase, mesaCarrera, mesaInecuacion],
     // Glosario por tema (docs/teoria.md §4d): las palabras que esta unidad estrena en álgebra.
     glosario: [
       { termino: 'función exponencial', formas: ['función exponencial', 'funciones exponenciales', 'exponencial', 'exponenciales'],
@@ -1079,6 +1124,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'pasos-3d': ['exponencial', 'logaritmo'],
       'base-libre': ['exponencial'],
       'carrera': ['exponencial'],
       'inecuacion': ['inecuaciones'],

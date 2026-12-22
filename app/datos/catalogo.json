@@ -3362,7 +3362,9 @@
       "archivo": "/contenido/teoria/algebra/exponenciales-y-logaritmos.js",
       "requiere": [
        "/nucleo/kit/piezas/ejes.js",
-       "/nucleo/kit/piezas/alg-tabla.js"
+       "/nucleo/kit/piezas/alg-tabla.js",
+       "/nucleo/exponencial3d.js",
+       "/nucleo/kit/piezas/alg-exponencial-3d.js"
       ],
       "ideas": 6,
       "titulos": {
