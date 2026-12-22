@@ -7109,7 +7109,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/juegos-recreativos.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-juegos.js"
+       "/nucleo/kit/piezas/rm-juegos.js",
+       "/nucleo/recreativos3d.js",
+       "/nucleo/kit/piezas/rm-recreativos-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -7120,7 +7122,7 @@
        "dado-que-rueda": "El dado que rueda",
        "cerillas": "Cerillas y cuadrados de todo tamaño"
       },
-      "terminos": 46
+      "terminos": 47
      }
     },
     {
