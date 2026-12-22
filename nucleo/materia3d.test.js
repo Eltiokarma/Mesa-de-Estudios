@@ -6,13 +6,40 @@ const cerca = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} ≠ ${b}`
 const TS = Array.from({ length: 41 }, (_, i) => i / 40), MS = [10, 20, 30, 40];
 
 test('las separaciones terminan con todo separado y nada se pierde en el camino', () => {
-  for (const caso of ['filtrar', 'destilar', 'decantar']) for (const m of MS) for (const t of TS) {
+  // Filtrar y decantar parten de 100 g de mezcla; destilar, de 200 g (para que la sal quepa disuelta).
+  for (const [caso, total] of [['filtrar', 100], ['destilar', 200], ['decantar', 100]]) for (const m of MS) for (const t of TS) {
     const q = M.escena({ caso, m, t }).masas;
-    cerca(q.pasa + q.queda + q.solido, 100);
+    cerca(q.pasa + q.queda + q.solido, total);
     if (t === 0) assert.equal(q.pasa, 0);
-    if (t === 1) assert.equal(q.pasa, 100 - m);
+    if (t === 1) assert.equal(q.pasa, total - m);
   }
   for (const m of MS) { const q = M.escena({ caso: 'iman', m, t: 1 }).masas; assert.equal(q.pasa, m); assert.equal(q.solido, 100 - m); }
+});
+
+test('destilar: la sal dibujada disuelta siempre cabe en el agua que queda (36 g de NaCl por 100 g de agua, a mano)', () => {
+  // Al empezar, a mano: 10 g en 190 g de agua son 5,3 g por cada 100 g; 20 en 180, 11,1; 30 en 170, 17,6; 40 en 160, 25.
+  // Todos por debajo de 36: no hay cristal. Con 100 g de mezcla, 40 g en 60 g de agua eran 66,7 por cada 100 (imposible).
+  for (const m of MS) {
+    const q = M.escena({ caso: 'destilar', m, t: 0 }).masas;
+    assert.equal(q.cristal, 0); assert.equal(q.disuelta, m); assert.equal(q.queda, 200 - m);
+    assert.ok(m / (200 - m) * 100 < 36);
+  }
+  // 40 g de sal, t = 0,53: ya pasaron 12 figuras de agua de 5 g (60 g) y quedan 100 g, que disuelven 36 g: al menos
+  // 4 g de sal deben estar ya en el fondo.
+  const q = M.escena({ caso: 'destilar', m: 40, t: 0.53 }).masas;
+  assert.equal(q.pasa, 60); assert.equal(q.queda, 100);
+  assert.ok(q.cristal >= 4 && q.cristal < 8, `${q.cristal}`);
+  // 10 g de sal: caben disueltos hasta que queden 10 / 0,36 = 27,8 g de agua. Con 30 g de agua todavía (t = 0,84:
+  // la figura j sale en t = 0,3 + 0,65 j / 38, así que salieron las 32 primeras, 160 g) solo puede haber empezado el
+  // primer par (2,5 g); al final, todo es cristal.
+  const r = M.escena({ caso: 'destilar', m: 10, t: 0.84 }).masas;
+  assert.equal(r.queda, 30); assert.ok(r.cristal <= 2.5, `${r.cristal}`);
+  for (const m of MS) for (const t of TS) {
+    const s = M.escena({ caso: 'destilar', m, t }).masas;
+    assert.ok(s.disuelta <= 0.36 * s.queda + 1e-9, `${m} g, t = ${t}: ${s.disuelta} g disueltos en ${s.queda} g de agua`);
+    cerca(s.cristal + s.disuelta, m);
+    if (t === 1) assert.equal(s.cristal, m);
+  }
 });
 
 test('papel: 40 g necesitan 47,4 g de O₂ y dan 65,2 g de CO₂ y 22,2 g de agua (a mano, con 162 g/mol)', () => {
