@@ -120,6 +120,9 @@
       lam.add(tubo(d.curva, 0.08, h.material(tono('c-h'))));
       const Q = new T.Mesh(new T.SphereGeometry(0.21 * K, 16, 12), h.material(tono('c-h'))); Q.position.copy(V(d.P)); lam.add(Q);
 
+      // La lámina es transparente y sus trazos, delgados: no atenúan los rótulos que quedan detrás.
+      lam.traverse(o => { o.raycast = () => {}; });
+
       // Rótulos: los de la lámina guardan su lugar en ella (en: 'lam') y giran con ella.
       const rots = [];
       const rot = (id, p, texto, color, en) => { const r = { id, p: V(p), en, pos: V(p), el: h.etiqueta(V(p), texto || ' ', color ? { color } : {}) }; if (!color) r.el.style.fontSize = '13px'; rots.push(r); return r; };

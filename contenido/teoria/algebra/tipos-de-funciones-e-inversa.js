@@ -735,7 +735,7 @@
     lectura: v => {
       const e = L3().escena(v);
       if (v.g === 0) return ['La lámina está en su sitio: las dos curvas coinciden'];
-      if (v.g < 180) return [`Giro de ${v.g}°: la lámina ${v.mov === 'media' ? 'no sale de su plano' : 'sale de su plano y atraviesa la maqueta'}`];
+      if (v.g < 180) return [`Giro de ${v.g}°: la lámina ${v.mov === 'media' ? 'no sale de su plano' : 'sale del plano y atraviesa la maqueta'}`];
       const dice = v.mov !== 'recta' || e.calza ? (e.calza ? 'las curvas calzan' : 'las curvas no calzan') : `la curva roja ${e.esFuncion ? 'es' : 'no es'} función`;
       return [{ v: 'c-i', t: L3().par(e.P) }, ' → ', { v: 'c-h', t: L3().par(e.Q) }, ` · ${dice}`];
     },
