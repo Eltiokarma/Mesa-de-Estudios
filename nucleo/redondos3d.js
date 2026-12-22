@@ -157,8 +157,8 @@
       for (let i = 0; i < 3; i++) objs.push(caja('grada' + i, [0, 0.35 + 0.5 * i, -R - 1.3 - 0.45 * i], [RECTA, 0.7 + i, 0.45], i % 2 ? 'acero' : 'aceroOsc'));
       const uno = (id, rho, dd, mat) => { const c = corredor(rho, dd), cs = Math.cos(c.giro), sn = Math.sin(c.giro), paso = Math.sin(dd * 2.4) * 0.35;
         const P = (a, y, b) => [c.pos[0] + cs * a + sn * b, y, c.pos[1] - sn * a + cs * b], rot = [0, c.giro, 0], M = o => objs.push(Object.assign(o, { mueve: true }));
-        M(caja(id + 'torso', P(0, 1.35, 0), [0.45, 0.85, 0.7], mat, rot)); M(bola(id + 'cabeza', P(0.05, 2.1, 0), [0.6, 0.6, 0.6], 'piel'));
-        M(caja(id + 'p1', P(paso, 0.5, 0.18), [0.24, 0.9, 0.24], 'tinta', rot)); M(caja(id + 'p2', P(-paso, 0.5, -0.18), [0.24, 0.9, 0.24], 'tinta', rot)); return c; };
+        M(caja(id + 'torso', P(0, 2.1, 0), [0.7, 1.35, 1.1], mat, rot)); M(bola(id + 'cabeza', P(0.08, 3.25, 0), [0.95, 0.95, 0.95], 'piel'));
+        M(caja(id + 'p1', P(paso * 1.5, 0.75, 0.28), [0.36, 1.4, 0.36], 'tinta', rot)); M(caja(id + 'p2', P(-paso * 1.5, 0.75, -0.28), [0.36, 1.4, 0.36], 'tinta', rot)); return c; };
       uno('a', r, Math.min(d, m.adentro), 'c-o'); uno('b', R, d, 'c-i');
       return { objs, lineas: [linea('r', [h, 0.2, 0], [h + r, 0.2, 0], 'c-o', 'r', { en: [h + r / 2, 0.9, 0] }), linea('R', [-h, 0.2, 0], [-h - R, 0.2, 0], 'c-i', 'R', { en: [-h - R * 0.55, 0.9, 0] })],
       regiones: [{ id: 'pista', mat: 'pista', tris: anillo(Math.max(0.4, r - 0.8), R + 0.8, 0) }, { id: 'la', color: 'c-o', tris: anillo(r - 0.09, r + 0.09, 0.05) }, { id: 'lb', color: 'c-i', tris: anillo(R - 0.09, R + 0.09, 0.05) }],
@@ -168,7 +168,7 @@
   };
   function escena(v) {
     const caso = CASOS.includes(v.caso) ? v.caso : 'rueda', m = medir({ caso, r: v.r, R: v.R }), e = ESC[caso](m, v.t || 0);
-    return Object.assign(m, { falta: e.falta, llego: e.llego, datos: Object.assign(e, { caso, escena: `${caso}-${v.r}-${caso === 'colchoneta' || caso === 'pista' ? v.R : ''}`, escala: 3.7 / e.ancho }) });
+    return Object.assign(m, { falta: e.falta, llego: e.llego, datos: Object.assign(e, { caso, escena: `${caso}-${v.r}-${caso === 'colchoneta' || caso === 'pista' ? v.R : ''}`, escala: 4.2 / e.ancho }) });
   }
   return { CASOS, HOJA, CASA, RECTA, TAJADAS, medir, escena, cabra, corredor, kpi, num };
 });
