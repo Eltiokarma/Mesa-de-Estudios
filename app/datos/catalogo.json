@@ -7472,7 +7472,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/cortes-y-pesadas.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-pesadas.js"
+       "/nucleo/kit/piezas/rm-pesadas.js",
+       "/plantillas/cortes-pesadas/motor.js",
+       "/nucleo/kit/piezas/rm-balanza-3d.js"
       ],
       "ideas": 6,
       "titulos": {

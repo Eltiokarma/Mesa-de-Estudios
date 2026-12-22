@@ -281,3 +281,73 @@ test('papel.json: entre 8 y 10 problemas, con respuesta, pasos y verificación',
 for (const p of (papel && papel.problemas) || []) test(`papel ${p.id}: la respuesta coincide con el motor`, () => {
   for (const v of p.verificar) comprobar(v.fn, v.args, v.espera, p.id);
 });
+
+// 5. La mesa 3D «La sierra y la balanza» (Mesa 5): casos contados a mano.
+test('inclinacion: baja hasta el tope el platillo que pesa más; parejos, 0', () => {
+  assert.deepEqual(motor.inclinacion({ izquierdo: 30, derecho: 29 }), { grados: 14, baja: 'izquierda' });
+  assert.deepEqual(motor.inclinacion({ izquierdo: 2, derecho: 9, tope: 10 }), { grados: -10, baja: 'derecha' });
+  assert.deepEqual(motor.inclinacion({ izquierdo: 9, derecho: 9 }), { grados: 0, baja: null });
+  assert.throws(() => motor.inclinacion({ izquierdo: -1, derecho: 2 }), /negativo/);
+});
+test('escenaMesa varilla: 6 trozos piden 5 cortes; a la mitad van 2 y quedan 3 trozos', () => {
+  const m = motor.escenaMesa({ caso: 'varilla', n: 6, t: 5 });
+  assert.equal(m.cortesTotal, 5); assert.equal(m.hechos, 2); assert.equal(m.piezas, 3);
+  assert.deepEqual(m.largos, [1, 1, 4]); cerca(m.cortes, [1 / 6, 2 / 6], 'cortes'); cerca(m.siguiente, 0.5, 'siguiente');
+  const f = motor.escenaMesa({ caso: 'varilla', n: 6, t: 12 });
+  assert.equal(f.hechos, 5); assert.equal(f.piezas, 6); assert.equal(f.siguiente, null);
+  assert.equal(motor.escenaMesa({ caso: 'varilla', n: 6, t: 0 }).piezas, 1);
+});
+test('escenaMesa aro: el primer corte abre el aro sin soltar nada; 6 trozos piden 6 cortes', () => {
+  const a = motor.escenaMesa({ caso: 'aro', n: 6, t: 2 });   // avance 0,2 de 6 cortes: 1
+  assert.equal(a.hechos, 1); assert.equal(a.piezas, 1); assert.equal(a.entera, false); assert.deepEqual(a.cortes, [0]);
+  const b = motor.escenaMesa({ caso: 'aro', n: 6, t: 4 });   // 0,4 · 6 = 2,4 → 2 cortes, 2 trozos
+  assert.equal(b.hechos, 2); assert.equal(b.piezas, 2);
+  const f = motor.escenaMesa({ caso: 'aro', n: 6, t: 10 });
+  assert.equal(f.cortesTotal, 6); assert.equal(f.hechos, 6); assert.equal(f.piezas, 6);
+  assert.equal(motor.escenaMesa({ caso: 'aro', n: 6, t: 0 }).entera, true);
+});
+test('escenaMesa estacas: 6 tramos dan 7 estacas en línea y 6 en el cerco', () => {
+  const m = motor.escenaMesa({ caso: 'estacas', n: 6, t: 10 });
+  assert.deepEqual(m.abierta, { total: 7, plantadas: 7 }); assert.deepEqual(m.cerrada, { total: 6, plantadas: 6 });
+  const mitad = motor.escenaMesa({ caso: 'estacas', n: 6, t: 5 });
+  assert.equal(mitad.abierta.plantadas, 3); assert.equal(mitad.cerrada.plantadas, 3);   // ⌊3,5⌋ y ⌊3⌋
+});
+test('escenaMesa falsa: 9 monedas en tercios, 2 pesadas; la falsa es la 6', () => {
+  const p0 = motor.escenaMesa({ caso: 'falsa', n: 9, t: 0 });
+  assert.equal(p0.falsa, 6); assert.equal(p0.pesadasTotal, 2); assert.equal(p0.minimo, 2);
+  assert.deepEqual([p0.izquierda, p0.derecha, p0.fuera], [[1, 2, 3], [4, 5, 6], [7, 8, 9]]);
+  assert.equal(p0.fase, 'pesa'); assert.equal(p0.sospechosas.length, 9);
+  assert.equal(p0.grados, 14);                                  // 30 g a la izquierda, 29 g a la derecha: baja la izquierda
+  const d0 = motor.escenaMesa({ caso: 'falsa', n: 9, t: 2.5 });
+  assert.equal(d0.fase, 'descarta'); assert.deepEqual(d0.sospechosas, [4, 5, 6]);
+  const p1 = motor.escenaMesa({ caso: 'falsa', n: 9, t: 5 });
+  assert.equal(p1.pesada, 1); assert.deepEqual([p1.izquierda, p1.derecha, p1.fuera], [[4], [5], [6]]); assert.equal(p1.grados, 0);
+  const fin = motor.escenaMesa({ caso: 'falsa', n: 9, t: 10 });
+  assert.equal(fin.fase, 'fin'); assert.equal(fin.encontrada, 6);
+  // 10 monedas: con 2 pesadas se revisan 9; hacen falta 3 (4, 4 y 2 la primera vez)
+  const d = motor.escenaMesa({ caso: 'falsa', n: 10, t: 0 });
+  assert.equal(d.pesadasTotal, 3); assert.equal(d.minimo, 3); assert.equal(d.izquierda.length, 4); assert.equal(d.fuera.length, 2);
+  assert.equal(motor.escenaMesa({ caso: 'falsa', n: 2, t: 0 }).minimo, 1);
+});
+test('escenaMesa pesas: 5 kg = 9 al frente, 3 y 1 junto al saco; 14 kg no se pesa con 1, 3 y 9', () => {
+  const a = motor.escenaMesa({ caso: 'pesas', n: 5, t: 0 });
+  assert.deepEqual(a.orden, [9, 3, 1]); assert.equal(a.puestas, 0); assert.equal(a.grados, 14);   // el saco solo baja
+  const b = motor.escenaMesa({ caso: 'pesas', n: 5, t: 3.4 });       // 0,34 · 3 = 1,02 → la de 9 puesta
+  assert.deepEqual(b.enOtro, [9]); assert.equal(b.izquierdo, 5); assert.equal(b.derecho, 9); assert.equal(b.grados, -14);
+  const c = motor.escenaMesa({ caso: 'pesas', n: 5, t: 10 });
+  assert.deepEqual(c.junto.slice().sort(), [1, 3]); assert.deepEqual(c.otro, [9]);
+  assert.equal(c.izquierdo, 9); assert.equal(c.derecho, 9); assert.equal(c.grados, 0);
+  const d = motor.escenaMesa({ caso: 'pesas', n: 13, t: 10 });
+  assert.deepEqual(d.otro.slice().sort((x, y) => x - y), [1, 3, 9]); assert.equal(d.grados, 0);
+  const e = motor.escenaMesa({ caso: 'pesas', n: 14, t: 10 });
+  assert.equal(e.posible, false); assert.equal(e.izquierdo, 14); assert.equal(e.derecho, 13); assert.equal(e.grados, 14);
+  assert.throws(() => motor.escenaMesa({ caso: 'sierra', n: 5, t: 0 }), /caso/);
+});
+test('tDeAvance: el t en que ya van k pasos, y el motor lo confirma', () => {
+  assert.equal(motor.tDeAvance({ hechos: 2, total: 5 }), 4);
+  assert.equal(motor.tDeAvance({ hechos: 1, total: 3 }), 3.4);
+  for (let total = 1; total <= 30; total++) for (let k = 0; k <= total; k++) {
+    const t = motor.tDeAvance({ hechos: k, total });
+    assert.equal(Math.min(total, Math.floor(Math.min(1, t / 10) * total + 1e-7)), k, `${k} de ${total}`);
+  }
+});

@@ -103,6 +103,35 @@
  *                               tercios y mitades: lo que tarda cada estrategia de simularPesadas en el peor caso
  *                               (probando la falsa en cada posición), errores: mitades, parejas (⌊monedas/2⌋: pesa de dos
  *                               en dos), unaPorUna (monedas − 2: compara la moneda 1 con cada una de las demás) }.
+ *   inclinacion({ izquierdo, derecho, tope })   cómo queda el brazo de una balanza de dos platillos: no da números,
+ *                               compara. Baja hasta su tope el platillo que pesa más (tope en grados, 14 por defecto).
+ *                               { grados: +tope si pesa más el izquierdo (baja la izquierda), −tope si pesa más el
+ *                               derecho, 0 en equilibrio; baja: 'izquierda' | 'derecha' | null }.
+ *   escenaMesa({ caso, n, t, duracion })   el estado de la mesa 3D «La sierra y la balanza» (Mesa 5) en el instante t
+ *                               (segundos, ≥ 0; el proceso dura 'duracion' s, 10 por defecto, y después queda terminado).
+ *                               Avance p = min(1, t/duracion); de un proceso de P pasos van hechos ⌊p·P⌋.
+ *                               caso 'varilla': una varilla de n tramos iguales (n de 2 a 30) se corta de izquierda a
+ *                               derecha (cortar abierta): { cortesTotal: n − 1, hechos, cortes: posiciones hechas como
+ *                               fracción del largo, siguiente: fracción del próximo corte (null si terminó), piezas,
+ *                               largos (contarPiezas, en tramos) }. caso 'aro': lo mismo en un aro (cortar cerrada:
+ *                               n cortes, el primero en 0; con un solo corte el aro se abre y sigue en 1 pieza).
+ *                               caso 'estacas': n tramos en una línea abierta y en un cerco cerrado (estacas):
+ *                               { abierta: { total: n + 1, plantadas }, cerrada: { total: n, plantadas } }, plantadas
+ *                               con el mismo avance. caso 'falsa': n monedas (2 a 30), una más liviana; la falsa es la
+ *                               primera posición que pide más pesadas con tres grupos (el peor caso): de esas, la que queda
+ *                               en ⌊0,62·cuántas⌋ de la lista (sin azar, con resultados variados); simularPesadas
+ *                               las pesa en tercios: { falsa, pesadasTotal, minimo (minimoPesadas, o 1 si n = 2),
+ *                               pesada: índice de la pesada en curso (0…), fase: 'pesa' (las monedas en los platillos)
+ *                               o 'descarta' (ya se sabe qué grupo sigue) o 'fin', izquierda, derecha, fuera,
+ *                               sospechosas (las que siguen en juego en ese instante), grados (inclinacion: la falsa
+ *                               pesa 9 y las buenas 10), encontrada (en 'fin') }. Cada pesada ocupa un tramo igual del
+ *                               avance: su primera mitad es 'pesa' y la segunda 'descarta'. caso 'pesas': un saco de
+ *                               n kg (1 a 30) con las pesas 1, 3 y 9 kg (pesar): { posible, junto, otro, fuera,
+ *                               orden: las pesas que se usan, de mayor a menor (si no es posible, las tres al frente),
+ *                               puestas: cuántas de 'orden' ya están en su platillo (⌊p·(L + 1)⌋, como mucho L), enJunto, enOtro: las ya puestas,
+ *                               izquierdo, derecho, grados (equilibrio e inclinacion con las puestas) }.
+ *   tDeAvance({ hechos, total, duracion })   el menor t, en décimas de segundo, en que ya van 'hechos' pasos de 'total'
+ *                               (para arrastrar la herramienta hasta un corte): ⌈100·hechos/total⌉ · duracion/100.
  *
  * Respaldos (docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md): olvidar el +1 al contar estacas se parece a
  * «cantidad de términos de una progresión sin el +1» (en «Lo que no tiene respaldo», sin dato); la regla de tres con
@@ -423,6 +452,77 @@
       errores: A.errores, coinciden: A.coinciden, repetidos: A.repetidos };
   }
 
+  // ---------- mesa 3D (Mesa 5): balanza que se inclina y lo que pasa en cada instante ----------
+  function inclinacion(o) {
+    objeto(o, 'inclinacion');
+    const i = numero(o.izquierdo, 'izquierdo', { noNegativo: true }), d = numero(o.derecho, 'derecho', { noNegativo: true });
+    const tope = o.tope === undefined ? 14 : numero(o.tope, 'tope', { positivo: true });
+    if (casi(i, d)) return { grados: 0, baja: null };
+    return i > d ? { grados: tope, baja: 'izquierda' } : { grados: -tope, baja: 'derecha' };
+  }
+  function avanceDe(t, duracion) { return Math.min(1, t / duracion); }
+  // ⌊p·P⌋ con una tolerancia, para que t = tDeAvance(k) dé justo k.
+  function hechosDe(p, P) { return Math.min(P, Math.floor(p * P + 1e-7)); }
+  function tDeAvance(o) {
+    objeto(o, 'tDeAvance');
+    const total = numero(o.total, 'total', { entero: true, min: 1 }), k = numero(o.hechos, 'hechos', { entero: true, min: 0, max: total });
+    const dur = o.duracion === undefined ? 10 : numero(o.duracion, 'duracion', { positivo: true });
+    return limpio(Math.ceil(100 * k / total - 1e-9) * dur / 100);
+  }
+  const PESAS_MESA = [1, 3, 9];
+  function escenaMesa(o) {
+    objeto(o, 'escenaMesa');
+    const caso = o.caso, t = numero(o.t, 't', { noNegativo: true });
+    const dur = o.duracion === undefined ? 10 : numero(o.duracion, 'duracion', { positivo: true });
+    const p = avanceDe(t, dur);
+    if (caso === 'varilla' || caso === 'aro') {
+      const n = numero(o.n, 'n', { entero: true, min: 2, max: 30 });
+      const f = caso === 'varilla' ? 'abierta' : 'cerrada', c = cortar({ forma: f, largo: n, tramo: 1 });
+      const hechos = hechosDe(p, c.cortes), pos = c.posiciones.slice(0, hechos);
+      const cp = contarPiezas({ forma: f, largo: n, cortes: pos });
+      return { caso, n, avance: limpio(p), cortesTotal: c.cortes, hechos, cortes: pos.map(x => limpio(x / n)),
+        siguiente: hechos < c.cortes ? limpio(c.posiciones[hechos] / n) : null, piezas: cp.piezas, largos: cp.largos, entera: cp.entera };
+    }
+    if (caso === 'estacas') {
+      const n = numero(o.n, 'n', { entero: true, min: 2, max: 30 });
+      const a = estacas({ forma: 'abierta', largo: n, separacion: 1 }), c = estacas({ forma: 'cerrada', largo: n, separacion: 1 });
+      return { caso, n, avance: limpio(p), tramos: n, abierta: { total: a.estacas, plantadas: hechosDe(p, a.estacas) },
+        cerrada: { total: c.estacas, plantadas: hechosDe(p, c.estacas) } };
+    }
+    if (caso === 'falsa') {
+      const n = numero(o.n, 'n', { entero: true, min: 2, max: 30 });
+      // Entre las posiciones del peor caso, la que está a 0,62 de la lista: así los resultados varían (no siempre sube
+      // el mismo platillo) y la escena no depende del azar.
+      const sims = Array.from({ length: n }, (_, k) => simularPesadas({ monedas: n, falsa: k + 1 }));
+      const peor = Math.max(...sims.map(s => s.cuantas)), cand = sims.filter(s => s.cuantas === peor);
+      const sim = cand[Math.floor(cand.length * 0.62)], falsa = sim.encontrada;
+      const P = sim.pasos.length, minimo = n >= 3 ? minimoPesadas({ monedas: n }).pesadas : 1;
+      const base = { caso, n, avance: limpio(p), falsa, pesadasTotal: P, minimo };
+      if (p >= 1 - 1e-12) return Object.assign(base, { pesada: P - 1, fase: 'fin', izquierda: [], derecha: [], fuera: [], sospechosas: [sim.encontrada], grados: 0, encontrada: sim.encontrada });
+      const medio = Math.min(2 * P - 1, Math.floor(p * 2 * P + 1e-7)), j = Math.floor(medio / 2), fase = medio % 2 ? 'descarta' : 'pesa';
+      const paso = sim.pasos[j], peso = m => (m === falsa ? 9 : 10);
+      const g = inclinacion({ izquierdo: paso.izquierda.reduce((s, m) => s + peso(m), 0), derecho: paso.derecha.reduce((s, m) => s + peso(m), 0) }).grados;
+      const antes = paso.izquierda.concat(paso.derecha, paso.fuera).sort((a, b) => a - b);
+      return Object.assign(base, { pesada: j, fase, izquierda: paso.izquierda, derecha: paso.derecha, fuera: paso.fuera, resultado: paso.resultado,
+        sospechosas: fase === 'pesa' ? antes : paso.quedan.slice(), grados: g, encontrada: null });
+    }
+    if (caso === 'pesas') {
+      const n = numero(o.n, 'n', { entero: true, min: 1, max: 30 });
+      const r = pesar({ pesas: PESAS_MESA, masa: n });
+      const lugar = {};
+      if (r.posible) { for (const v of r.junto) lugar[v] = 'junto'; for (const v of r.otro) lugar[v] = 'otro'; }
+      else for (const v of PESAS_MESA) lugar[v] = 'otro';
+      // Las pesas llegan en tramos iguales del avance, la última a los L/(L + 1) (no al final: así se ve un rato quieta).
+      const orden = PESAS_MESA.filter(v => lugar[v]).sort((a, b) => b - a), puestas = Math.min(orden.length, hechosDe(p, orden.length + 1));
+      const ya = orden.slice(0, puestas), enJunto = ya.filter(v => lugar[v] === 'junto'), enOtro = ya.filter(v => lugar[v] === 'otro');
+      const e = equilibrio({ pesas: PESAS_MESA, masa: n, junto: enJunto, otro: enOtro });
+      return { caso, n, avance: limpio(p), posible: r.posible, junto: r.posible ? r.junto : [], otro: r.posible ? r.otro : PESAS_MESA.slice(),
+        fuera: r.posible ? r.fuera : [], orden, puestas, enJunto, enOtro, izquierdo: e.izquierdo, derecho: e.derecho,
+        grados: inclinacion({ izquierdo: e.izquierdo, derecho: e.derecho }).grados };
+    }
+    throw new Error("caso debe ser 'varilla', 'aro', 'estacas', 'falsa' o 'pesas'");
+  }
+
   return { cortar, contarPiezas, tiempoCortes, estacas, compararEstacas, sogaDoblada, cortesApilando,
-    pesar, equilibrio, masasMedibles, agregarPesa, simularPesadas, minimoPesadas };
+    pesar, equilibrio, masasMedibles, agregarPesa, simularPesadas, minimoPesadas, inclinacion, escenaMesa, tDeAvance };
 });
