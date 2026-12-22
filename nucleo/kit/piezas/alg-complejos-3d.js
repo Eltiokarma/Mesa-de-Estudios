@@ -20,7 +20,7 @@
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c', 'c-f': '#6b3dbd' };
   const OBJ = {
     losa: '#ddd6cc', losaOsc: '#8f877e', junta: '#b9b0a4', acero: '#9aa4ae', peldano: '#d9c3a3', peldanoPiso: '#f0e6d4', agua: '#7db4de', pasto: '#a9c08a',
-    cerro: '#9b948c', nieve: '#f6f8fa', tronco: '#8a7663', hoja: '#8fae7c', ropa: '#6d7f95', piel: '#d8b08c', torre: '#c3beb7', arco: '#d4b58a',
+    cerro: '#9b948c', nieve: '#f6f8fa', tronco: '#8a7663', hoja: '#8fae7c', ropa: '#4f6478', piel: '#d8b08c', torre: '#c3beb7', arco: '#f3ead8',
   };
   const lista = x => (Array.isArray(x) ? x : []);
   const vistaDe = d => d.vista || { giro: -20, inclinacion: 24 };

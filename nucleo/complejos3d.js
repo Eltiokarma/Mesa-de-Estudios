@@ -34,8 +34,8 @@
   // Punto del plano complejo acostado, a la altura h.
   const pl = (z, h) => [z.re, h || 0, -z.im];
   const persona = (p, movil) => [
-    { tipo: 'cono', en: [p[0], p[1] + 0.32, p[2]], tam: [0.36, 0.64, 0.36], mat: 'ropa', movil },
-    { tipo: 'esfera', en: [p[0], p[1] + 0.74, p[2]], tam: [0.3, 0.3, 0.3], mat: 'piel', movil }];
+    { tipo: 'cono', en: [p[0], p[1] + 0.4, p[2]], tam: [0.5, 0.8, 0.5], mat: 'ropa', movil },
+    { tipo: 'esfera', en: [p[0], p[1] + 0.92, p[2]], tam: [0.4, 0.4, 0.4], mat: 'piel', movil }];
   const arbol = (x, z, s) => [
     { tipo: 'cilindro', en: [x, 0.25 * s, z], tam: [0.16 * s, 0.5 * s, 0.16 * s], mat: 'tronco' },
     { tipo: 'cono', en: [x, 1.1 * s, z], tam: [0.95 * s, 1.4 * s, 0.95 * s], mat: 'hoja' }];
@@ -53,8 +53,8 @@
       objetos.push({ tipo: 'cilindro', en: [0, -0.08, 0], tam: [10, 0.14, 10], mat: 'losa' });
       objetos.push({ tipo: 'cilindro', en: [0, 4 * PISO + 0.35, 0], tam: [0.26, 8 * PISO + 0.9, 0.26], mat: 'acero' });
       for (let k = 0; k < 32; k++) {
-        const c = ang + (k + 0.5) * Math.PI / 16;
-        objetos.push({ tipo: 'caja', en: [m / 2 * Math.cos(c), (k + 0.5) / 4 * PISO - 0.09, -m / 2 * Math.sin(c)], tam: [m, 0.1, Math.min(0.85, m * 0.22)], rot: [0, c, 0], mat: k % 4 === 0 ? 'peldanoPiso' : 'peldano' });
+        const c = ang + (k + 0.5) * Math.PI / 8;
+        objetos.push({ tipo: 'caja', en: [m / 2 * Math.cos(c), (k + 0.5) / 4 * PISO - 0.09, -m / 2 * Math.sin(c)], tam: [m, 0.1, Math.min(1.5, m * 0.38)], rot: [0, c, 0], mat: k % 4 === 0 ? 'peldanoPiso' : 'peldano' });
       }
       curvas.push(...ejes(4.7, 0.02));
       for (const p of persona(pl(q, h), true)) objetos.push(p);
@@ -100,7 +100,7 @@
       flechas.push({ id: 'w', de: pl(z, 0.08), a: pl(p, 0.08), color: 'c-i', rotulo: `w = ${texto(W)}`, oculta: k2 < 0.05 });
       flechas.push({ id: 's', de: [0, 0.12, 0], a: pl({ re: s.re * k3, im: s.im * k3 }, 0.12), color: 'c-f', rotulo: `z + w = ${texto(s)}`, oculta: k3 < 0.05 || ms === 0 });
       rotulos.push({ en: [5.5, 0.1, 0], texto: 'Re' }, { en: [0, 0.1, -4.2], texto: 'Im' });
-      vista = { giro: -20, inclinacion: 34 }; distancia = 9.4; centro = [0, 0.9, 0]; escala = 0.46;
+      vista = { giro: -20, inclinacion: 34 }; distancia = 9.4; centro = [0, 0.9, 0]; escala = 0.42;
       alt = `Una caminata en un patio: el tramo z = ${texto(z)} y el tramo w = ${texto(W)} terminan en ${texto(s)}, a ${men(ms)} del origen. El mástil mide lo mismo.`;
     } else {
       const L = z.im + 0.5, s = -L + 2 * L * t / T_MAX, q = { re: z.re, im: s };
@@ -110,7 +110,7 @@
       const xm = 2.2, yT = (xm * xm + z.im * z.im) * ALTO, cable = [], arco = [];
       for (const sg of [-1, 1]) objetos.push({ tipo: 'caja', en: [z.re + sg * xm, yT / 2, 0], tam: [0.26, yT + 0.2, 0.5], mat: 'torre' });
       for (let k = 0; k <= 24; k++) { const x = -xm + 2 * xm * k / 24; cable.push([z.re + x, (x * x + z.im * z.im) * ALTO, 0]); const y = -L + 2 * L * k / 24; arco.push([z.re, alto(y), -y]); }
-      curvas.push({ pts: cable, mat: 'acero', r: 0.06 }, { pts: arco, mat: 'arco', r: 0.1 }, ...[[[-4.9, 0.02, 0], [4.9, 0.02, 0]], [[0, 0.02, 3.9], [0, 0.02, -3.9]]].map(pts => ({ pts, mat: 'eje', r: 0.025 })));
+      curvas.push({ pts: cable, mat: 'acero', r: 0.06 }, { pts: arco, mat: 'arco', r: 0.17 }, ...[[[-4.9, 0.02, 0], [4.9, 0.02, 0]], [[0, 0.02, 3.9], [0, 0.02, -3.9]]].map(pts => ({ pts, mat: 'eje', r: 0.025 })));
       objetos.push({ tipo: 'esfera', en: [q.re, alto(s), -s], tam: [0.34, 0.34, 0.34], color: 'c-h', movil: true });
       objetos.push({ tipo: 'esfera', en: pl(z, 0), tam: [0.36, 0.36, 0.36], color: 'c-o', sobre: true }, { tipo: 'esfera', en: pl(c, 0), tam: [0.36, 0.36, 0.36], color: 'c-f', sobre: true });
       rotulos.push({ en: pl(z, 0.42), texto: texto(z), color: 'c-o' }, { en: pl(c, 0.42), texto: texto(c), color: 'c-f' }, { en: [5, 0.1, 0], texto: 'Re' }, { en: [0, 0.1, -4.1], texto: 'Im' });

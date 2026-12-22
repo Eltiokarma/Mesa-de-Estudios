@@ -2187,11 +2187,11 @@
   const LUGARES = [{ valor: 'escalera', texto: 'Caracol' }, { valor: 'lago', texto: 'Lago' }, { valor: 'patio', texto: 'Patio' }, { valor: 'puente', texto: 'Puente' }];
   const mesaLugares3d = {
     id: 'lugares-3d', titulo: 'Cuatro lugares del plano complejo', pieza: 'alg-complejos-3d',
-    consigna: 'Elige un lugar y mueve z = a + bi. Gira la escena: cada una muestra una cuenta distinta. En el puente, la altura va reducida a un tercio.',
+    consigna: 'Elige un lugar y mueve z = a + bi. Gira la escena para ver su cuenta. En el puente, la altura va a un tercio.',
     controles: [
       { id: 'caso', etiqueta: 'Lugar', opciones: LUGARES, inicio: 'escalera' },
-      { id: 'a', etiqueta: 'a', min: -3, max: 3, paso: 1, inicio: 2, decimales: 0 },
-      { id: 'b', etiqueta: 'b', min: 1, max: 3, paso: 1, inicio: 1, decimales: 0 },
+      { id: 'a', etiqueta: 'a', min: -3, max: 3, paso: 1, inicio: 1, decimales: 0 },
+      { id: 'b', etiqueta: 'b', min: 1, max: 3, paso: 1, inicio: 2, decimales: 0 },
       { id: 't', etiqueta: 'avance', min: 0, max: 8, paso: 0.05, inicio: 0, decimales: 2, auto: { velocidad: 0.8, modo: 'repite' } },
     ],
     dibujo: val => ({ datos: c3(val).datos, estado: {} }),
@@ -2222,7 +2222,7 @@
         pista: 'Lleva el final sobre el eje real, a 5 de la fuente.' },
       { texto: 'En el puente, haz que el arco toque el agua en 3i y en −3i.',
         logrado: val => val.caso === 'puente' && val.a === 0 && val.b === 3,
-        bien: 'El cable no llega al agua, porque no hay raíces reales. El arco sí, en dos conjugados.',
+        bien: 'El cable no llega al agua: no hay raíces reales. El arco sí, en dos conjugados.',
         pista: 'El arco está parado sobre x = a, y sus apoyos se separan según b.' },
     ],
   };
@@ -2240,5 +2240,6 @@
     glosario: GLOSARIO,
     ideas: IDEAS,
     laboratorio,
+    laboratorioIdeas: { 'lugares-3d': ['forma-binomica', 'por-i-gira', 'conjugado-modulo', 'raices'] },
   };
 });
