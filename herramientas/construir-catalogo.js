@@ -50,6 +50,12 @@ const aperturaDe = u => {
   return fs.existsSync(path.join(RAIZ, rel)) ? { apertura: `/${rel}` } : {};
 };
 
+// «Ver el camino» (docs/ver-el-camino.md): si existe contenido/camino/<curso>/<unidad>.js, la unidad trae camino.
+const caminoDe = u => {
+  const [curso, slug] = u.id.split('.'), rel = `contenido/camino/${curso}/${slug}.js`;
+  return fs.existsSync(path.join(RAIZ, rel)) ? { camino: `/${rel}` } : {};
+};
+
 // Glosario de un curso (nucleo/glosario.js): los términos que define cada unidad, en el orden del curso, y en qué
 // unidades aparece cada uno. La app lo lee de app/datos/glosario/<curso>.json.
 function glosarioDeCurso(c) {
@@ -79,7 +85,7 @@ function construir() {
       unidades: c.unidades.map(u => Object.assign({
         id: u.id, nombre: u.nombre, temas: u.temas, universidades: u.universidades,
         potencial_visual: u.potencial_visual, grado: u.grado, requiere: u.requiere, plantillas: u.plantillas,
-      }, teoriaDe(u), aperturaDe(u))),
+      }, teoriaDe(u), aperturaDe(u), caminoDe(u))),
     }));
   // Cuántos términos del glosario del curso aparecen en cada unidad (los propios y los que vienen de otra): la app
   // muestra el chip «Glosario» solo si hay alguno.

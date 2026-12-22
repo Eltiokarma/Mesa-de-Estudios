@@ -40,6 +40,7 @@ docs/molde-unidad.md           receta paso a paso de una unidad terminada (17 no
 docs/teoria.md                 contrato de la teoría interactiva (molde de las 152 unidades; 4e: momentos «Lee» y «Así se resuelve»); fuentes investigadas en docs/teoria/
 contenido/teoria/<curso>/<unidad>.js  teoría de cada unidad (cinco momentos por idea); lector en app/teoria.js, formato en nucleo/teoria.js
 docs/laboratorio.md            molde de la pestaña «Laboratorio» (22 dic): banco de trabajo con el dibujo y la lectura fijos, barra de mesa, controles que no actúan; auditoría y barrido en herramientas/laboratorio/
+docs/ver-el-camino.md          «Ver el camino» (22 dic): práctica repetida de qué trazar, qué figura ver o qué identidad usar; contenido/camino/<curso>/<unidad>.js, nucleo/camino.js, app/camino.js
 docs/3d.md                     molde del 3D: cuándo va, la pieza viva sobre nucleo/kit/vivo3d.js y la mesa 3D del laboratorio
 nucleo/glosario.js             glosario por tema: una definición por curso, términos tocables en la teoría; app/datos/glosario/<curso>.json lo arma npm run catalogo
 docs/escena-viva.md            contrato del rediseño: el ejercicio se cuenta solo (topes de texto, formato escena/pasos/fantasmas, kit, mascota Rive)

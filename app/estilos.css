@@ -1435,3 +1435,49 @@ button.lab-elige{cursor:pointer}
 }
 @media (min-width:900px){ body[data-ruta="unidad"] #app:has(>.te-labo)>*{max-width:1120px} }
 @media (hover:hover) and (pointer:fine){ .lab-paso:hover,button.lab-elige:hover,.lab-item:hover{border-color:var(--brand)} }
+
+/* ---------- «Ver el camino» (app/camino.js, docs/ver-el-camino.md) ----------
+   La figura va en tinta; lo que el alumno traza, en --c-h; una zona rellena, en --c-i. Nunca el morado de la marca. */
+body[data-ruta="camino"] .ex-puntos{margin-top:16px}
+.cm-nombre{margin:6px 0 0;font-size:21px}
+.cm-lienzo{position:sticky;top:8px;z-index:2;margin:10px 0 12px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-s);overflow:hidden}
+.cm-fig{display:block;width:100%;max-height:44vh;height:auto}
+.cm-fig .cm-l{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cm-fig .cm-raya{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+.cm-fig .pt{stroke-dasharray:6 5}
+.cm-fig .cm-punto{fill:var(--ink)}
+.cm-fig .cm-area{fill:var(--ink);fill-opacity:.07;stroke:none}
+.cm-fig text{fill:var(--ink);font:600 15px var(--font);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.cm-fig .cm-letra{font-style:italic;font-weight:700}
+.cm-fig .nuevo,.cm-fig .prueba{stroke:var(--c-h)}
+.cm-fig .cm-l.nuevo{stroke-width:3.4}
+.cm-fig .cm-l.prueba{stroke-width:3;stroke-dasharray:7 6}
+.cm-fig .cm-punto.nuevo,.cm-fig .cm-punto.prueba{fill:var(--c-h);stroke:none}
+.cm-fig .cm-area.nuevo,.cm-fig .cm-area.prueba{fill:var(--c-i);fill-opacity:.24;stroke:none}
+.cm-fig text.nuevo,.cm-fig text.prueba{fill:var(--c-h);stroke:var(--bg)}
+@media (prefers-reduced-motion:no-preference){.cm-fig .cm-l.nuevo,.cm-fig .cm-area.nuevo{animation:cm-entra .35s ease-out}}
+@keyframes cm-entra{from{opacity:0}to{opacity:1}}
+.cm-expr{padding:26px 14px;font:600 23px/1.7 Georgia,"Times New Roman",serif;text-align:center;overflow-x:auto}
+.cm-antes{padding:12px 14px 0;font:600 16px/1.6 Georgia,"Times New Roman",serif;text-align:center;color:var(--muted);overflow-x:auto}.cm-antes+.cm-expr{padding-top:10px}
+.cm-que{display:block;font-size:14px;color:var(--muted)}
+.cm-op-ec{font:600 19px/1.5 Georgia,"Times New Roman",serif}
+.ec-marca{border-radius:8px;padding:3px 2px;transition:background-color .15s}
+.ec-marca.on{background:color-mix(in srgb,var(--c-h) 20%,transparent);box-shadow:0 0 0 2px var(--c-h)}
+.cm .alt:not(.mal).elegida{border-color:var(--c-h)}
+.cm .alt:not(.mal).elegida .letra{background:var(--c-h);border-color:var(--c-h);color:#fff}
+.cm .alts #cm-ok{margin:0 0 6px;scroll-margin-bottom:120px}.cm #cm-ok:disabled{display:none}
+.cm-paso-dice{display:flex;gap:10px;align-items:baseline;margin:8px 0}
+.cm-n{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:inline-grid;place-items:center;font-size:13px;font-weight:700}
+.cm-paso-dice.ok .cm-n{background:var(--ok);border-color:var(--ok);color:#fff}
+.cm-porque{margin:0;scroll-margin-bottom:180px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--warn) 10%,var(--card))}
+.cm-cierre{margin:12px 0 4px}
+.cm-cuenta,.cm-regla{font:600 19px/1.7 Georgia,"Times New Roman",serif;margin:4px 0 10px;overflow-x:auto}
+.cm-senal{margin:12px 0;padding:12px 16px;border-radius:var(--radius-s);background:color-mix(in srgb,var(--c-i) 11%,var(--card))}
+.cm-senal p{margin:4px 0 0}.cm-senal .cm-senal-et{margin:0;font-size:13px;font-weight:700;color:var(--c-i)}
+.cm-acc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 10px}.cm-acc .btn{justify-content:center;padding:13px 10px;text-align:center}
+.cm #cm-listo[hidden]{display:none}
+.cm-lista{list-style:none;margin:0;padding:6px 18px}.cm-lista li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.cm-lista li:last-child{border:0}.cm-lista b{flex:none;font-size:14px;color:var(--muted)}.cm-lista .ok b{color:var(--ok)}
+.cm-otra-vez{margin-bottom:10px}
+.cm-puerta{display:flex;align-items:center;gap:14px;text-decoration:none;margin:14px 0}.cm-puerta>span:nth-child(2){flex:1}.cm-puerta b{display:block;font-size:17px}.cm-puerta .d{font-size:14px;color:var(--muted)}
+@media (min-width:900px){body[data-ruta="camino"] #app{max-width:640px}}

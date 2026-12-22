@@ -30,6 +30,7 @@
  *   { llave: partes, nota, color? } llave horizontal («}» girada) debajo de un trozo, con su nota: explica qué es cada
  *                                   símbolo sin depender solo del color. nota es texto (o partes); color, el de la variable.
  *                                   Con arriba: true, la llave va encima.
+ *   { marca: 'a', partes: […] }     trozo con nombre: «Ver el camino» lo resalta cuando el alumno elige qué reconoce (22 dic).
  * Los colores salen de las clases .var.c-* de app/estilos.css (y de kit.css en las escenas): nunca un color suelto.
  * Funciona en el navegador (window.Ecuacion) y en Node (pruebas).
  */
@@ -68,6 +69,10 @@
       if (!COLORES.includes(p.v)) throw new Error(`${donde}: color de variable desconocido «${p.v}» (usa ${COLORES.join(', ')})`);
       if (!String(p.t || '').length) throw new Error(`${donde}: variable sin texto`);
       return;
+    }
+    if ('marca' in p) {
+      if (!/^[a-z0-9]+$/.test(p.marca) || !p.partes) throw new Error(`${donde}: marca sin nombre o sin partes`);
+      lista(p.partes).forEach(x => revisar(x, donde)); return;
     }
     if ('llave' in p) {
       if (p.nota === undefined || p.nota === null || !String(texto(p.nota)).trim()) throw new Error(`${donde}: llave sin nota`);
@@ -108,6 +113,7 @@
         return sups(h);
       }
       if (Array.isArray(p)) return html(p);
+      if ('marca' in p) return `<span class="ec-marca" data-m="${esc(p.marca)}">${html(p.partes)}</span>`;
       if ('v' in p) return `<span class="var ${esc(p.v)} ec-v${p.largo ? ' largo' : ''}${LETRA.test(p.t) ? ' ec-letra' : ''}">${sups(esc(p.t))}</span>`;
       if (p.frac) return `<span class="ec-frac"><span class="ec-num">${html(p.frac[0])}</span><span class="ec-den">${html(p.frac[1])}</span></span>`;
       if (p.sup) return `${html(p.sup[0])}<sup class="ec-sup">${html(p.sup[1])}</sup>`;
@@ -143,6 +149,7 @@
     return lista(partes).map(p => {
       if (typeof p === 'string' || typeof p === 'number') return menos(p);
       if (Array.isArray(p)) return texto(p);
+      if ('marca' in p) return texto(p.partes);
       if ('v' in p) return p.t;
       if (p.frac) return `(${texto(p.frac[0])}) / (${texto(p.frac[1])})`.replace(/\((\w+)\)/g, '$1');
       if (p.sup) { const e = texto(p.sup[1]); return `${texto(p.sup[0])}${e === '2' ? ' al cuadrado' : e === '3' ? ' al cubo' : ` elevado a ${e}`}`; }
@@ -166,7 +173,7 @@
       if (!p || typeof p !== 'object') continue;
       if (Array.isArray(p)) { colores(p, acc); continue; }
       if ('v' in p) { acc.add(p.v); continue; }
-      for (const k of ['frac', 'sup', 'sub', 'raiz', 'indice', 'vec', 'tacha', 'abs', 'par', 'raya', 'negrita', 'mult', 'llave']) if (p[k]) colores(p[k], acc);
+      for (const k of ['frac', 'sup', 'sub', 'raiz', 'indice', 'vec', 'tacha', 'abs', 'par', 'raya', 'negrita', 'mult', 'llave', 'partes']) if (p[k]) colores(p[k], acc);
     }
     return acc;
   }

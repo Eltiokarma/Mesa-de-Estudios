@@ -2849,7 +2849,8 @@
       },
       "terminos": 42
      },
-     "apertura": "/contenido/aperturas/algebra/productos-notables.js"
+     "apertura": "/contenido/aperturas/algebra/productos-notables.js",
+     "camino": "/contenido/camino/algebra/productos-notables.js"
     },
     {
      "id": "algebra.ecuaciones-lineales-y-cuadraticas",
@@ -5080,7 +5081,8 @@
       },
       "terminos": 76
      },
-     "apertura": "/contenido/aperturas/geometria/circunferencia.js"
+     "apertura": "/contenido/aperturas/geometria/circunferencia.js",
+     "camino": "/contenido/camino/geometria/circunferencia.js"
     },
     {
      "id": "geometria.proporcionalidad-y-semejanza",
@@ -6261,7 +6263,8 @@
        "auxiliares": "El término doble"
       },
       "terminos": 55
-     }
+     },
+     "camino": "/contenido/camino/trigonometria/identidades-fundamentales.js"
     },
     {
      "id": "trigonometria.arcos-compuestos",
