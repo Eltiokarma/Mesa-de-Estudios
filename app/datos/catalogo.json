@@ -5657,7 +5657,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/geometria/geometria-analitica.js",
       "requiere": [
-       "/nucleo/kit/piezas/geo-figura.js"
+       "/nucleo/kit/piezas/geo-figura.js",
+       "/nucleo/analitica3d.js",
+       "/nucleo/kit/piezas/geo-analitica-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -5668,7 +5670,7 @@
        "parabola": "Equidistante de foco y directriz",
        "elipse": "La suma que no cambia"
       },
-      "terminos": 34
+      "terminos": 36
      }
     },
     {
