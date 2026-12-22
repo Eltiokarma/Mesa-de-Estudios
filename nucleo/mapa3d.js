@@ -38,7 +38,7 @@
     // Un cerro que baja suave al oeste y de golpe al este. Su cumbre pasa de la última curva: cuánto, no lo dice.
     cerro: { base: 3780, alto: (x, z) => 3800 + 375 * g(x - 160, x < 160 ? 430 : 190) * g(z, 270) },
     // Una quebrada: el fondo baja hacia el oeste y las dos laderas suben desde el río.
-    quebrada: { base: 3560, alto: (x, z) => 3605 + 0.17 * (x + X) + 240 * (1 - g(z - rio(x), 210)) },
+    quebrada: { base: 3585, alto: (x, z) => 3605 + 0.17 * (x + X) + 240 * (1 - g(z - rio(x), 210)) },
     // Dos cumbres con la misma cota; la del oeste está más cerca del pueblo.
     cumbres: { base: 3780, alto: (x, z) => 3800 + 320 * Math.max(pico(x, z, CUMBRES.oeste), pico(x, z, CUMBRES.este)) },
     // Una loma al oeste y una laguna al este, para cortarlas con la línea A–B.
@@ -134,8 +134,8 @@
     cerro: {
       A: { texto: 'El oeste es más empinado', cierto: () => empinado('cerro', -1) > empinado('cerro', 1), no: 'ahí las curvas van separadas', prueba: 'oeste' },
       B: { texto: 'El este es más empinado', cierto: () => empinado('cerro', 1) > empinado('cerro', -1), si: 'ahí las curvas van juntas', prueba: 'este' },
-      C: { texto: 'La cumbre mide 4170 m', nodice: 'solo dice que pasa de 4150 m', prueba: 'cima' },
-      D: { texto: 'La cumbre pasa de 4200 m', cierto: () => altura('cerro', 160, 0) > 4200, no: 'falta la curva de 4200 m', prueba: 'cima' },
+      C: { texto: 'La cumbre mide 4170 m', nodice: 'solo dice que pasa de 4150 m', prueba: null },
+      D: { texto: 'La cumbre pasa de 4200 m', cierto: () => altura('cerro', 160, 0) > 4200, no: 'falta la curva de 4200 m', prueba: null },
     },
     quebrada: {
       A: { texto: 'El río lleva agua todo el año', nodice: 'solo dice por dónde va', prueba: null },
@@ -146,7 +146,7 @@
     cumbres: {
       A: { texto: 'Las dos cumbres miden lo mismo', cierto: () => Math.abs(cota('oeste') - cota('este')) < 1, si: 'las dos cotas dicen 4120 m', prueba: 'cotas' },
       B: { texto: 'La cumbre este es más baja', cierto: () => cota('este') < cota('oeste') - 1, no: 'las dos cotas dicen 4120 m', prueba: 'cotas' },
-      C: { texto: 'La oeste está más cerca del pueblo', cierto: () => lejos('oeste') < lejos('este'), si: 'se mide con la escala', prueba: 'lejos' },
+      C: { texto: 'La oeste está más cerca del pueblo', cierto: () => lejos('oeste') < lejos('este'), si: 'su línea es más corta', prueba: 'lejos' },
       D: { texto: 'En el pueblo viven 300 personas', nodice: 'solo dice dónde está', prueba: null },
     },
     casa: {
@@ -175,18 +175,17 @@
     switch (id) {
       case 'oeste': return { lineas: [[[-400, 0], [60, 0]]], rotulo: 'separadas', en: [-170, 0] };
       case 'este': return { lineas: [[[210, 0], [430, 0]]], rotulo: 'juntas', en: [330, 0] };
-      case 'cima': return { lineas: [], rotulo: 'más de 4150 m', en: [160, 0] };
       case 'rio': return { lineas: [], flujo: true, rotulo: 'baja', en: [-330, rio(-330)] };
-      case 'lados': return { lineas: [[[0, 20], [0, 300]], [[0, -20], [0, -300]]], rotulo: 'sube', en: [0, -300] };
-      case 'cotas': return { lineas: [], rotulo: null, en: null };
-      case 'lejos': return { lineas: [[[PUEBLO.x, PUEBLO.z], [CUMBRES.oeste.x, CUMBRES.oeste.z]]], rotulo: 'más cerca', en: [-330, 140] };
+      case 'lados': { const x = -300, z = rio(x); return { lineas: [[[x, z + 25], [x, z + 270]], [[x, z - 25], [x, z - 270]]], rotulo: 'sube', en: [x, z + 200] }; }
+      case 'cotas': return { lineas: [], cotas: true, rotulo: null, en: null };
+      case 'lejos': return { lineas: ['oeste', 'este'].map(c => [[PUEBLO.x, PUEBLO.z], [CUMBRES[c].x, CUMBRES[c].z]]), rotulo: null, en: null };
       case 'linea': return { lineas: [[[-X, zc], [X, zc]]], rotulo: null, en: null };
       default: return { lineas: [], rotulo: null, en: null };
     }
   }
 
   // Dónde se escribe la cota de unas curvas: el punto de la curva más cercano al frente en la dirección dada.
-  const COTAS = { cerro: [[3850, -0.3, 1], [4000, 0.9, 1]], quebrada: [[3700, 1, 0], [3850, -0.6, -1]], cumbres: [], corte: [[4050, -0.3, -1]] };
+  const COTAS = { cerro: [[3850, -1, 1.2], [4000, 0.1, 1]], quebrada: [[3700, 1, 0], [3850, -0.6, -1]], cumbres: [], corte: [[4050, -0.3, -1]] };
   function puntoCota(caso, cota, ux, uz, zc) {
     const c = curvas(caso, zc).find(q => q.cota === cota); if (!c) return null;
     let m = null, v = -Infinity;

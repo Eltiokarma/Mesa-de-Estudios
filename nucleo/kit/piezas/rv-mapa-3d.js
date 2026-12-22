@@ -55,7 +55,7 @@
       for (const m of d.miradas || []) o.push(`<path d="M${X(m.x)} ${n(Y(m.z) - 6)}l6 10h-12z" fill="${col('c-i')}"/>`, rot(m.x, m.z, `${m.y} m`, col('c-i'), -9));
       if (d.prueba.rotulo) o.push(rot(d.prueba.en[0], d.prueba.en[1], d.prueba.rotulo, col('c-f'), -8));
     }
-    if (d.persona) o.push(`<circle cx="${X(d.persona.x)}" cy="${Y(d.persona.z)}" r="5" fill="${OBJ.persona}" stroke="#fff" stroke-width="1.5"/>`, rot(d.persona.x, d.persona.z, d.persona.rotulo, 'currentColor', 19));
+    if (d.persona) o.push(`<circle cx="${X(d.persona.x)}" cy="${Y(d.persona.z)}" r="5" fill="${OBJ.persona}" stroke="#fff" stroke-width="1.5"/>`, d.caso === 'casa' ? '' : rot(d.persona.x, d.persona.z, d.persona.rotulo, 'currentColor', 19));
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(alt(d)).replace(/"/g, '&quot;')} Vista plana." class="kit-svg" font-family="inherit">${o.join('')}</svg>`;
   }
   const pisoDe = id => OBJ[{ sala: 'pisoSala', cocina: 'pisoCocina', bano: 'pisoBano' }[id] || 'pisoCuarto'];
@@ -67,7 +67,7 @@
     return out;
   }
 
-  const forma = d => JSON.stringify([d.caso, d.frase, d.zc, (d.miradas || []).map(m => m.ve), !!d.persona]);
+  const forma = d => JSON.stringify([d.caso, d.frase, d.zc, d.prueba && d.prueba.rotulo, (d.miradas || []).map(m => m.ve), !!d.persona]);
 
   // ---------- En vivo ----------
   // Muebles de la casa: [x, y, z, ancho, alto, fondo, material] (y: dónde se apoya).
@@ -121,12 +121,12 @@
           caja((m[0] + m[2]) / 2 * k, 0, (m[1] + m[3]) / 2 * k, a * k, alto * k, b * k, OBJ.muro);
         }
         for (const [mx, my, mz, a, b, c, mat] of MUEBLES) caja(mx * k, my * k, mz * k, a * k, b * k, c * k, OBJ[mat]);
-        const marca = id => { const c = C.cuartos.find(q => q.id === id), t = 0.05, w = c.x1 - c.x0, f = c.z1 - c.z0, m = [];
-          for (const [cx, cz, a, b] of [[(c.x0 + c.x1) / 2, c.z0 + 0.15, w - 0.2, t], [(c.x0 + c.x1) / 2, c.z1 - 0.15, w - 0.2, t], [c.x0 + 0.15, (c.z0 + c.z1) / 2, t, f - 0.2], [c.x1 - 0.15, (c.z0 + c.z1) / 2, t, f - 0.2]]) m.push(caja(cx * k, 0.013, cz * k, a * k * 1.0, 0.012, b * k * 1.6, color('c-f'))); return m; };
-        const m2 = id => `${String(Math.round(M.area(id) * 10) / 10).replace('.', ',')} m²`;
-        if (d.prueba === 'salas') for (const id of ['sala', 'cocina']) { marca(id); const c = C.cuartos.find(q => q.id === id); rot((c.x0 + c.x1) / 2 + (id === 'cocina' ? 0.6 : -0.3), 0.3, c.z1 - 0.7, `${c.nombre}: ${m2(id)}`, { color: 'c-f' }); }
-        else for (const c of C.cuartos) if (c.id !== 'sala' && !(c.id === 'bano' && d.prueba === 'bano')) rot((c.x0 + c.x1) / 2, 0.2, (c.z0 + c.z1) / 2 + (c.id === 'cocina' ? 0.6 : 0.2), c.nombre.replace('Dormitorio', 'Dorm.'));
-        if (d.prueba === 'bano') { caja(0, 0.013, 0, 0.8 * k, 0.014, 0.5 * k, color('c-f')); rot(0, C.pared, 0, 'puerta del baño', { color: 'c-f' }, 0.08); }
+        const marca = id => { const c = C.cuartos.find(q => q.id === id), t = 0.09, w = c.x1 - c.x0, f = c.z1 - c.z0, m = [];
+          for (const [cx, cz, a, b] of [[(c.x0 + c.x1) / 2, c.z0 + 0.15, w - 0.2, t], [(c.x0 + c.x1) / 2, c.z1 - 0.15, w - 0.2, t], [c.x0 + 0.15, (c.z0 + c.z1) / 2, t, f - 0.2], [c.x1 - 0.15, (c.z0 + c.z1) / 2, t, f - 0.2]]) m.push(caja(cx * k, 0.013, cz * k, a * k, 0.012, b * k, color('c-f'))); return m; };
+        const m2 = id => `${String(Math.round(M.area(id) * 100) / 100).replace('.', ',')} m²`;
+        if (d.prueba === 'salas') for (const id of ['sala', 'cocina']) { marca(id); const c = C.cuartos.find(q => q.id === id); rot((c.x0 + c.x1) / 2 + (id === 'cocina' ? 0.4 : -0.4), id === 'cocina' ? 0.5 : 2.4, id === 'cocina' ? 2.6 : 2, `${c.nombre}: ${m2(id)}`, { color: 'c-f' }); }
+        else for (const c of C.cuartos) if (!(c.id === 'bano' && d.prueba === 'bano')) rot((c.x0 + c.x1) / 2, 1.5, (c.z0 + c.z1) / 2 + (c.id === 'cocina' ? 0.6 : 0.2), c.nombre.replace('Dormitorio', 'Dorm.'));
+        if (d.prueba === 'bano') { caja(0, 0.013, 0, 0.8 * k, 0.014, 0.5 * k, color('c-f')); rot(0.1, 0.9, 0.5, 'puerta', { color: 'c-f' }); }
         if (d.prueba === 'techo') { caja(-5.3 * k, 0, 3.55 * k, 0.09 * k, C.pared * k, 0.09 * k, color('c-f')); rot(-5, C.pared, 3.55, '¿2,4 m?', { color: 'c-f' }, 0.1); }
       } else {
         terreno(T, M, d, { k, y, junta, malla, lev, color, encima, rot, raiz });
@@ -135,17 +135,18 @@
       // La persona: cuerpo, cabeza y sombrero (en el mapa va mucho más grande que su tamaño real).
       let quien = null;
       if (d.persona) {
-        const s = d.caso === 'casa' ? 0.5 : 0.24; quien = new T.Group(); lev.add(quien);
+        const s = d.caso === 'casa' ? 0.5 : 0.3; quien = new T.Group(); lev.add(quien);
         const c1 = malla(new T.CylinderGeometry(0.1 * s, 0.17 * s, 0.7 * s, 12), OBJ.persona, undefined, quien); c1.position.y = 0.35 * s;
         const c2 = malla(new T.SphereGeometry(0.13 * s, 12, 10), OBJ.piel, undefined, quien); c2.position.y = 0.8 * s;
         const c3 = malla(new T.CylinderGeometry(0.1 * s, 0.24 * s, 0.1 * s, 14), OBJ.mueble, undefined, quien); c3.position.y = 0.92 * s;
         quien.userData.alto = s;
       }
-      const etP = d.persona ? h.etiqueta(new T.Vector3(), d.persona.rotulo, d.caso === 'cerro' || d.caso === 'quebrada' ? { color: 'c-i' } : {}) : null;
+      // En la casa no hace falta: cada cuarto lleva su nombre.
+      const etP = d.persona && d.caso !== 'casa' ? h.etiqueta(new T.Vector3(), d.persona.rotulo, d.caso === 'cerro' || d.caso === 'quebrada' ? { color: 'c-i' } : {}) : null;
       // Líneas de vista a las dos cumbres.
       const vistas = (d.miradas || []).map(m => { const t = malla(new T.CylinderGeometry(0.008, 0.008, 1, 6), OBJ.persona, m.ve ? undefined : { transparent: true, opacity: 0.35 }, raiz); return t; });
       // La frase, arriba de todo.
-      const letrero = h.etiqueta(new T.Vector3(0, 1.38, 0), `«${d.texto}»`, {});
+      const letrero = h.etiqueta(new T.Vector3(0, d.caso === 'casa' ? 1.62 : 1.38, 0), `«${d.texto}»`, {});
       letrero.style.fontWeight = '700';
       lev.userData.dice = true;
       grupo.userData.vivos = { lev, quien, etP, vistas, moviles };
@@ -162,7 +163,7 @@
       if (q.quien) {
         const p = d.persona, py = ((p.y === undefined ? 0 : p.y) - base) * k;
         q.quien.position.set(p.x * k, py, p.z * k);
-        h.moverEtiqueta(q.etP, new T.Vector3(p.x * k, (py + q.quien.userData.alto * 1.05) * a + 0.1 - BAJA, p.z * k), p.rotulo);
+        if (q.etP) h.moverEtiqueta(q.etP, new T.Vector3(p.x * k, (py + q.quien.userData.alto * 1.05) * a + 0.1 - BAJA, p.z * k), p.rotulo);
         q.vistas.forEach((t, i) => {
           const m = d.miradas[i], A = new T.Vector3(p.x * k, (py + 0.8 * q.quien.userData.alto) * a, p.z * k), B = new T.Vector3(m.x * k, (m.y - base) * k * a, m.z * k), v = B.clone().sub(A), L = v.length();
           t.position.copy(A).addScaledVector(v, 0.5); t.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), v.normalize()); t.scale.set(1, L, 1);
@@ -213,7 +214,7 @@
     // Lo que señala la frase.
     const p = d.prueba;
     if (d.caso !== 'corte') for (const [a, b] of p.lineas) junta(cinta(trozos(a, b, 30), 16, sobre(7)), color('c-f'), Object.assign({}, encima, { polygonOffsetFactor: -8, polygonOffsetUnits: -8 }));
-    if (p.flujo) { const t = []; for (const x of [-450, -250, -50, 150, 350, 530]) { const z = M.rio(x), a = [x - 38, M.rio(x - 38)], b = [x + 18, z - 24], c = [x + 18, z + 24]; for (const q of [a, b, c]) t.push(q[0] * k, y(H(...q) + 14), q[1] * k); } junta(t, color('c-f'), Object.assign({}, encima, { polygonOffsetFactor: -10, polygonOffsetUnits: -10 })); }
+    if (p.flujo) { const t = []; for (const x of [-450, -250, -50, 150, 350, 530]) { const z = M.rio(x), a = [x - 38, M.rio(x - 38)], b = [x + 18, z - 24], c = [x + 18, z + 24]; const al = y(Math.max(H(...a), H(...b), H(...c)) + 6); for (const q of [a, b, c]) t.push(q[0] * k, al, q[1] * k); } junta(t, color('c-f'), Object.assign({}, encima, { polygonOffsetFactor: -10, polygonOffsetUnits: -10 })); }
     if (p.rotulo) rot(p.en[0], H(...p.en), p.en[1], p.rotulo, { color: 'c-f' }, 0.09);
     // El pueblo: tres casas (más grandes que su tamaño real), y la cota de cada cumbre.
     if (d.caso === 'cumbres') {
@@ -222,7 +223,7 @@
         const m = malla(new T.BoxGeometry(0.11, 0.08, 0.09), OBJ.muro, undefined, c); m.position.y = 0.04;
         const t = malla(new T.CylinderGeometry(0, 0.1, 0.07, 4), OBJ.techo, undefined, c); t.position.y = 0.115; t.rotation.y = Math.PI / 4;
       }
-      for (const m of d.miradas) rot(m.x, m.y, m.z, `${Math.round(m.y)} m`, { color: p.rotulo || d.veredicto === 'nodice' ? 'c-i' : 'c-f' }, 0.08);
+      for (const m of d.miradas) rot(m.x, m.y, m.z, `${Math.round(m.y)} m`, { color: p.cotas ? 'c-f' : 'c-i' }, 0.08);
     }
   }
   // Presupuesto (docs/3d.md: 60 mallas y 20 000 triángulos como máximo), contado como lo arma la escena.

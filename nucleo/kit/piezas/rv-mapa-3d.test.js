@@ -11,7 +11,7 @@ test('el respaldo es un SVG sano y puro, con la frase y dónde está la persona'
   assert.ok(s.startsWith('<svg') && !/NaN|undefined|Infinity/.test(s), q);
   assert.equal(s, P.dibujar(r.datos));
   assert.ok(s.includes(`«${r.texto}»`), q);
-  if (r.datos.persona) assert.ok(s.includes(r.datos.persona.rotulo), q);
+  if (r.datos.persona && r.caso !== 'casa') assert.ok(s.includes(r.datos.persona.rotulo), q);
 }));
 
 test('el alt dice el lugar, que es inventado, la frase y su juicio', () => {
