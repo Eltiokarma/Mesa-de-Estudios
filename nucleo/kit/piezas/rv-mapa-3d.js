@@ -210,7 +210,7 @@
       const borde = xs.map(x => new T.Vector3(x * k, y(H(x, d.zc)), d.zc * k));
       malla(new T.TubeGeometry(new T.CatmullRomCurve3(borde), 90, 0.014, 6, false), color('c-f'));
       rot(-M.X - 25, H(-M.X, d.zc), d.zc, 'A', { color: 'c-f' }, 0.05); rot(M.X + 25, H(M.X, d.zc), d.zc, 'B', { color: 'c-f' }, 0.05);
-    } else { rot(-M.X - 25, d.base, d.caso === 'quebrada' ? M.Z - 60 : -60, 'O'); rot(M.X + 25, d.base, d.caso === 'quebrada' ? M.Z : -60, 'E'); }
+    } else { rot(-M.X - 25, d.base, { quebrada: M.Z - 60, cumbres: -300 }[d.caso] || 200, 'O'); rot(M.X + 25, d.base, { quebrada: M.Z, cumbres: -300 }[d.caso] || 60, 'E'); }
     // Lo que señala la frase.
     const p = d.prueba;
     if (d.caso !== 'corte') for (const [a, b] of p.lineas) junta(cinta(trozos(a, b, 30), 16, sobre(7)), color('c-f'), Object.assign({}, encima, { polygonOffsetFactor: -8, polygonOffsetUnits: -8 }));

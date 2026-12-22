@@ -174,7 +174,7 @@
     const zc = zCorte(p);
     switch (id) {
       case 'oeste': return { lineas: [[[-400, 0], [60, 0]]], rotulo: 'separadas', en: [-170, 0] };
-      case 'este': return { lineas: [[[210, 0], [430, 0]]], rotulo: 'juntas', en: [330, 0] };
+      case 'este': return { lineas: [[[210, 0], [430, 0]]], rotulo: 'juntas', en: [400, 0] };
       case 'rio': return { lineas: [], flujo: true, rotulo: 'baja', en: [-330, rio(-330)] };
       case 'lados': { const x = -300, z = rio(x); return { lineas: [[[x, z + 25], [x, z + 270]], [[x, z - 25], [x, z - 270]]], rotulo: 'sube', en: [x, z + 200] }; }
       case 'cotas': return { lineas: [], cotas: true, rotulo: null, en: null };
@@ -185,7 +185,7 @@
   }
 
   // Dónde se escribe la cota de unas curvas: el punto de la curva más cercano al frente en la dirección dada.
-  const COTAS = { cerro: [[3850, -1, 1.2], [4000, 0.1, 1]], quebrada: [[3850, -0.6, -1]], cumbres: [], corte: [[4050, -0.3, -1]] };
+  const COTAS = { cerro: [[3850, -0.3, 1]], quebrada: [[3850, -0.6, -1]], cumbres: [], corte: [[4050, -0.3, -1]] };
   function puntoCota(caso, cota, ux, uz, zc) {
     const c = curvas(caso, zc).find(q => q.cota === cota); if (!c) return null;
     let m = null, v = -Infinity;
