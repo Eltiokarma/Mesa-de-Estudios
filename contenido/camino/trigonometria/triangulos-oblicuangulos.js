@@ -69,7 +69,8 @@
             { texto: `${a}°, porque abarca el mismo arco BC que A`, bien: true },
             a === 30 ? { texto: '150°, porque suma 180° con el ángulo que está en A', porque: 'Suman 180° los ángulos que abarcan arcos opuestos. A y D abarcan el mismo arco.' }
               : { texto: `${2 * a}°, porque es el doble del ángulo que está en A`, porque: 'El doble lo tiene el ángulo con vértice en O. D está en la circunferencia, igual que A.' },
-            { texto: `${90 - a}°, porque completa 90° con el ángulo que está en A`, porque: 'A y D no son ángulos del mismo triángulo rectángulo. Mira qué arco abarca cada uno.' }],
+            a === 45 ? { texto: '135°, porque suma 180° con el ángulo que está en A', porque: 'Suman 180° los ángulos que abarcan arcos opuestos. A y D abarcan el mismo arco.' }
+              : { texto: `${90 - a}°, porque completa 90° con el ángulo que está en A`, porque: 'A y D no son ángulos del mismo triángulo rectángulo. Mira qué arco abarca cada uno.' }],
           queda: { dibuja: [{ ang: ['B', 'D', 'C'], t: gr(a) }] } }],
         cierre: { texto: 'En BCD, el lado BC es el opuesto y el diámetro es la hipotenusa.', ec: [`sen ${a}° = `, F(L.t, '2R'), `  ⇒  R = ${R}`] },
         comprobar: () => igual(G.dist(p.B, p.C), L.v) && igual(G.dist(p.B, p.D), 2 * R) && igual(G.angulo(p.B, p.D, p.C), G.angulo(p.B, p.A, p.C)) };
@@ -211,12 +212,16 @@
     senal: 'Un recorrido con rumbos cambia de dirección en un punto.',
     regla: ['líneas norte-sur paralelas  ⇒  ángulos alternos iguales'],
     generar(rng) {
-      const sur = rng.moneda(), g = sur ? 120 : 60, t = rng.elegir(TRIOS[g].filter(z => z[1] <= 24 && z[1] < 1.9 * z[0])), [b, a] = rng.moneda() ? [t[0], t[1]] : [t[1], t[0]], c = t[2];
-      const u = rng.elegir([40, 45, 50, 55, 65, 70, 75, 80]), v = 120 - u; // los dos suman 120°: con menos, los rótulos no caben
-      const [E, O] = rng.moneda() ? ['E', 'O'] : ['O', 'E'], s = E === 'E' ? 1 : -1, largo = Math.min(a, b) * 0.6 + 1.5;
-      const p = { A: [0, 0], C: G.polar([0, 0], b, 90 - s * u) };
-      p.B = sur ? G.polar(p.C, a, -90 + s * v) : G.polar(p.C, a, 90 + s * v);
-      p.N = [0, largo]; p.M = [p.C[0], p.C[1] + largo]; p.S = [p.C[0], p.C[1] - largo]; p.P = [p.C[0] - largo, p.C[1]]; p.Q = [p.C[0] + largo, p.C[1]];
+      let sur, g, t, b, a, c, u, v, E, O, s, largo, p;
+      do {
+        sur = rng.moneda(); g = sur ? 120 : 60; t = rng.elegir(TRIOS[g].filter(z => z[1] <= 24 && z[1] < 1.9 * z[0])); [b, a] = rng.moneda() ? [t[0], t[1]] : [t[1], t[0]]; c = t[2];
+        u = rng.elegir([40, 50, 55, 65, 70, 75, 80]); v = 120 - u; // los dos suman 120°: con menos, los rótulos no caben. Sin 45°: su complemento mide lo mismo
+        [E, O] = rng.moneda() ? ['E', 'O'] : ['O', 'E']; s = E === 'E' ? 1 : -1; largo = Math.min(a, b) * 0.6 + 1.5;
+        p = { A: [0, 0], C: G.polar([0, 0], b, 90 - s * u) };
+        p.B = sur ? G.polar(p.C, a, -90 + s * v) : G.polar(p.C, a, 90 + s * v);
+        p.N = [0, largo];
+      } while (G.angulo(p.N, p.A, p.B) < 14);   // AB no se confunde con la línea norte de A
+      p.M = [p.C[0], p.C[1] + largo]; p.S = [p.C[0], p.C[1] - largo]; p.P = [p.C[0] - largo, p.C[1]]; p.Q = [p.C[0] + largo, p.C[1]];
       const r1 = `N\u00a0${u}°\u00a0${E}`, r2 = sur ? `S\u00a0${v}°\u00a0${E}` : `N\u00a0${v}°\u00a0${O}`;
       return { pide: `Desde A, un bote va a C con rumbo ${r1}, y luego a B con rumbo ${r2}. Halla AB.`, clave: `${b}-${a}-${u}-${sur}-${E}`,
         figura: { puntos: p, gira: false, refleja: false, dibujo: [{ seg: ['A', 'N'] }, { seg: ['A', 'C'], largo: String(b) }, { seg: ['C', 'B'], largo: String(a) }, { ang: ['N', 'A', 'C'], t: gr(u) }] },
