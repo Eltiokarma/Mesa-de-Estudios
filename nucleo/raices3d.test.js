@@ -44,6 +44,8 @@ test('una lata de más de 10,5 cm de radio no existe', () => {
   const r = e('lata', 'medio', 12);
   assert.equal(r.posible, false); assert.equal(r.cumple, false); assert.equal(r.falta.id, 'alto'); assert.equal(r.falta.v, -3);
   assert.match(r.datos.alt, /alto saldría −3 cm/);
+  // El medidor (el tubo) no guarda la escala del objeto: lo dice el texto alternativo.
+  assert.match(e('lata', 'medio', 5).datos.alt, /El medidor de al lado no está a escala\.$/);
 });
 
 test('textos con coma decimal, π y ≈', () => {

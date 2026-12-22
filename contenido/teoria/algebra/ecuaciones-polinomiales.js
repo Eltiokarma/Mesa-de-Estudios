@@ -2664,7 +2664,7 @@
   const e3 = v => R3().escena(v), cumple3 = v => e3(v).cumple;
   const mesaVolumen3d = {
     id: 'volumen-pedido-3d', titulo: 'El volumen que se pide', pieza: 'alg-raices-3d',
-    consigna: 'Mueve x hasta que el tubo, fuera de escala, se llene hasta la raya. P(x) es lo que cabe menos lo que se pide.',
+    consigna: 'Gira el objeto y mueve x hasta que el medidor llegue a la raya. P(x) es «cabe» menos «pide».',
     controles: [
       { id: 'caso', etiqueta: 'Objeto', opciones: [{ valor: 'bandeja', texto: 'Bandeja' }, { valor: 'jardinera', texto: 'Jardinera' }, { valor: 'lata', texto: 'Lata' }, { valor: 'pecera', texto: 'Pecera' }], inicio: 'bandeja' },
       { id: 'x', etiqueta: 'x', color: 'c-i', min: 0, max: 15, paso: 0.5, inicio: 5, unidad: 'cm', decimales: 1 },
@@ -2675,7 +2675,8 @@
       const r = e3(v), x = f(v.x, 1);
       if (!r.posible) return [`Con x = ${x}, el ${r.falta.id} mide ${f(r.falta.v, 1)} cm: no existe.`];
       const signo = /≈/.test(r.textoV) ? '≈' : '=', t = q => q.replace('≈ ', '');
-      return [`P(${x}) ${signo} ${t(r.textoV)} − ${r.textoK} = ${t(r.textoP)}`, ...(r.cumple ? [';   ', RA(x), ' es raíz'] : [])];
+      // En dos trozos: así el renglón puede partir después del último «=» (a 360 px, «P(15) = 562,5π − 198π = 364,5π» quedaba bajo la lupa).
+      return [`P(${x}) ${signo} ${t(r.textoV)} − ${r.textoK} =`, ` ${t(r.textoP)}`, ...(r.cumple ? [';   ', RA(x), ' es raíz'] : [])];
     },
     invitaciones: [
       { texto: 'Con la bandeja y el volumen medio, guarda los dos cortes que cumplen.',
@@ -2684,7 +2685,7 @@
         pista: 'Un corte mide menos de 5 cm y el otro, más de 9 cm.' },
       { texto: 'Con la bandeja, pide el volumen máximo y halla el corte que lo da.',
         logrado: v => v.caso === 'bandeja' && v.pedido === 'maximo' && cumple3(v),
-        bien: 'Los dos cortes de antes se juntaron en x = 6, que ahora es una raíz doble.',
+        bien: 'Los cortes 2 y 11 del volumen medio se juntan en x = 6: una raíz doble.',
         pista: 'Está entre los dos cortes que daban el volumen medio.' },
       { texto: 'Pide volumen cero y aplana la jardinera con un x distinto de 0.',
         logrado: v => v.caso === 'jardinera' && v.pedido === 'cero' && v.x > 0 && cumple3(v),
@@ -2694,8 +2695,9 @@
         logrado: v => v.caso === 'pecera' && v.pedido === 'medio' && cumple3(v),
         bien: 'P tiene otra raíz cerca de 21,2, pero la pecera solo mide 15 cm de alto.',
         pista: 'El agua no llega a la mitad de la pecera.' },
-      { texto: 'Busca un radio con el que la lata no pueda existir.',
-        logrado: v => v.caso === 'lata' && !e3(v).posible,
+      // Pide un caso guardado: así no se cumple solo al tocar «Lata» con un x grande que venía de otro objeto.
+      { texto: 'Guarda una lata que exista. Después agranda el radio hasta que no pueda existir.',
+        logrado: (v, gs) => v.caso === 'lata' && !e3(v).posible && gs.some(g => g.caso === 'lata' && e3(g).posible && e3(g).V > 0),
         bien: 'El alto sale negativo: P(x) se puede calcular, pero esa lata no existe.',
         pista: 'La lata tiene que entrar en un cono de 10,5 cm de radio.' },
       { texto: 'Guarda la bandeja y la jardinera con volumen cero y el mismo x, distinto de 0.',

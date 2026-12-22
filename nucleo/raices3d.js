@@ -44,7 +44,7 @@
     const mayor = o.K.maximo, falta = medidas.find(m => m.v < 0) || null;
     const lista = medidas.map(m => `${m.id} ${num(m.v)} cm`).join(', ');
     const NOMBRE = { bandeja: 'Una bandeja de cartulina', jardinera: 'Una jardinera de madera', lata: 'Una lata bajo un cono de papel', pecera: 'Una pecera redonda de 7,5 cm de radio' }[v.caso];
-    const alt = posible ? `${NOMBRE}: ${lista}. Caben ${vol(V)} y se piden ${vol(K)}.` : `${NOMBRE}: el ${falta.id} saldría ${num(falta.v)} cm, así que no existe.`;
+    const alt = posible ? `${NOMBRE}: ${lista}. Caben ${vol(V)} y se piden ${vol(K)}. El medidor de al lado no está a escala.` : `${NOMBRE}: el ${falta.id} saldría ${num(falta.v)} cm, así que no existe.`;
     return { V, K, P, medidas, posible, cumple, falta, pi: o.pi, textoV: vol(V, false), textoK: vol(K, false), textoP: vol(redondo - K, false),
       datos: { caso: v.caso, x, V, K, mayor, medidas, posible, cumple, alt, textoV: vol(V), textoK: vol(K) } };
   }
