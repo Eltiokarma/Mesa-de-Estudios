@@ -205,7 +205,9 @@
           { pregunta: `Ahora ${c < 0 ? 'restas' : 'sumas'} ${Math.abs(c)}. ¿Qué queda?`, opciones: [
             { ec: rango(u, e, v), bien: true },
             { ec: rango(p - c, e, q - c), porque: `Es una ${c < 0 ? 'resta' : 'suma'}: los dos extremos ${c < 0 ? 'bajan' : 'suben'} ${Math.abs(c)}.` },
-            { ec: p === 0 ? rango(p, e, v) : rango(u, e, q), porque: `Se ${c < 0 ? 'resta' : 'suma'} en los dos extremos, también en el que era 0.` }] }],
+            // Solo un extremo cambia. Si al cambiar el que no era 0 el intervalo queda al revés, cambia el otro.
+            (p === 0 ? v > 0 : u < 0) ? { ec: p === 0 ? rango(p, e, v) : rango(u, e, q), porque: `Se ${c < 0 ? 'resta' : 'suma'} en los dos extremos, también en el que era 0.` }
+              : { ec: p === 0 ? rango(u, e, q) : rango(p, e, v), porque: `Se ${c < 0 ? 'resta' : 'suma'} en los dos extremos, también en el que no era 0.` }] }],
         cierre: { texto: m < 0 ? 'Al multiplicar por un número negativo, los extremos cambian de orden.' : 'Con un factor positivo, los extremos conservan su orden.', ec: rango(u, e, v) },
         comprobar: () => { let lo = Infinity, hi = -Infinity; for (let x = 0.001; x < 90; x += 0.05) { const w = m * FN[f](90 * k + x) + c; lo = Math.min(lo, w); hi = Math.max(hi, w); } return Math.abs(lo - u) < 0.01 && Math.abs(hi - v) < 0.01; } };
     } };
