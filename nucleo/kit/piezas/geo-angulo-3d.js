@@ -65,8 +65,9 @@
       celosia([d.O[0], 0.25, d.O[2]], Y, h, d.O[1] - 0.25, 8);
       celosia(suma(d.O, por(d.u2, 0.15)), d.u2, M.cruz(d.u2, w), d.largo - 0.15, 7);
       l.push(caja([d.O[0], 0.13, 0], h, w, 1, 1, 0.26, 'piedra'), caja(en(d.O, por(h, 0.4), [0, 0.52 - d.O[1], 0]), h, w, 0.46, 0.5, 0.52, 'cabina'), caja(en(d.O, por(h, 0.64), [0, 0.6 - d.O[1], 0]), h, w, 0.02, 0.36, 0.26, 'ventana'));
-      const p = suma(d.O, por(d.u2, d.largo));
-      l.push(caja(suma(p, [0, -0.22, 0]), X, Y, 0.03, 0.44, 0.03, 'cabina'), caja(suma(p, [0, -0.56, 0]), h, w, 0.36, 0.36, 0.26, 'carga'));
+      // El cable se acorta cuando el brazo baja: la carga cuelga siempre a medio metro del piso o más, no apoyada en él.
+      const p = suma(d.O, por(d.u2, d.largo)), cable = Math.max(0.12, Math.min(0.44, p[1] - 0.76));
+      l.push(caja(suma(p, [0, -cable / 2, 0]), X, Y, 0.03, cable, 0.03, 'cabina'), caja(suma(p, [0, -cable - 0.12, 0]), h, w, 0.36, 0.36, 0.26, 'carga'));
       l.push(caja([-2.3, 0.65, -1.9], X, Y, 1.1, 1.3, 1, 'edificio'));
       for (const x of [-2.6, -2.3, -2]) for (const y of [0.45, 0.95]) l.push(caja([x, y, -1.39], X, Y, 0.17, 0.26, 0.03, 'ventana', { muda: true }));
       l.push(caja([2.4, 0.1, 1.5], X, Z, 0.8, 0.5, 0.2, 'edificio'), caja([2.4, 0.28, 1.5], X, Z, 0.5, 0.4, 0.16, 'edificio'));
@@ -206,7 +207,10 @@
         pon(gajo(k, k.r - 0.05, k.r, 0, k.ang).concat(rayitas(k), k.cada ? gajo(k, k.r - 0.015, k.r, k.ang, 180) : []), col(k.color));
       });
       // Los rayos de luz, a trazos.
-      lineas(m.rayos.flatMap(([p, q]) => { const n = 16, t = []; for (let i = 0; i < n; i++) t.push([p[0], p[1], p[2] + (q[2] - p[2]) * i / n], [p[0], p[1], p[2] + (q[2] - p[2]) * (i + 0.55) / n]); return t; }), O.rayo);
+      const rayos = lineas(m.rayos.flatMap(([p, q]) => { const n = 16, t = []; for (let i = 0; i < n; i++) t.push([p[0], p[1], p[2] + (q[2] - p[2]) * i / n], [p[0], p[1], p[2] + (q[2] - p[2]) * (i + 0.55) / n]); return t; }), O.rayo, { transparent: true });
+      // Vistos desde atrás no hay pared donde lleguen: se ocultan con ella (y con la sombra).
+      const deAtras = cam => cam.position.clone().applyMatrix4(new T.Matrix4().copy(grupo.matrixWorld).invert()).z < aEsc(d, [0, 0, z])[2];
+      rayos.onBeforeRender = (rd, es, cam) => { rayos.material.opacity = deAtras(cam) ? 0 : 1; };
       const et = m.rotulos.map(r => ({ el: h.etiqueta(V(r.p), r.texto, { color: r.color }), base: V(r.p), pared: r.pared }));
       // Antes de cada cuadro, también al girar con el dedo, se separan los rótulos que se pisan.
       piso.onBeforeRender = (rd, es, cam) => {

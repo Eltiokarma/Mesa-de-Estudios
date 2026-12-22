@@ -38,3 +38,14 @@ test('separar deja los rótulos sin pisarse', () => {
   const y = P.separar(cs, 300).map(c => c.y).sort((p, q) => p - q);
   assert.ok(y[1] - y[0] >= 20 && y[2] - y[1] >= 20);
 });
+test('la carga de la grúa cuelga: ni toca el piso ni la cabina, aunque el brazo baje', () => {
+  // Brazo a 40° de la torre: la punta queda a 2,7 − 2,3 · cos 40° = 0,94 m; con el cable corto (0,94 − 0,76 = 0,18 m) la
+  // carga (0,26 m de alto) tiene su base a 0,94 − 0,18 − 0,25 = 0,51 m del piso.
+  for (const a of [40, 65, 90, 140]) for (const g of [0, 30, 75]) {
+    const d = M.escena({ caso: 'grua', a, g }), ss = P.solidos(d), carga = ss.filter(s => s.mat === 'carga').pop(), cab = ss.find(s => s.mat === 'cabina');
+    const ys = P.vertices(carga).flat().map(p => p[1]);
+    assert.ok(Math.min(...ys) > 0.5 - 1e-9, `${a} ${g}: ${Math.min(...ys)}`);
+    // lejos de la cabina: sus centros distan en horizontal más que la suma de sus medios anchos (0,18 + 0,23)
+    assert.ok(Math.hypot(carga.c[0] - cab.c[0], carga.c[2] - cab.c[2]) > 0.6, `${a} ${g}`);
+  }
+});
