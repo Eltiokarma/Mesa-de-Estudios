@@ -92,7 +92,8 @@
     senal: 'Un lado pasa por el centro: es un diámetro.',
     regla: ['inscrito que abarca un diámetro = 90°'],
     generar(rng) {
-      const b = rng.entero(24, 66), r = 10, x = 90 - b, d = 180 + rng.entero(40, 140);
+      let b; do b = rng.entero(24, 66); while (b === 45); // con 45°, el doble del ángulo en D también daría 90°
+      const r = 10, x = 90 - b, d = 180 + rng.entero(40, 140);
       // A y B son los extremos del diámetro; C arriba con ángulo ABC = b; D abajo. ADC abarca el arco AC, igual que ABC.
       const p = { O, A: [-r, 0], B: [r, 0], C: G.polar(O, r, 180 - 2 * b), D: G.polar(O, r, d) };
       return { pide: `AB es un diámetro. Halla el ángulo x.`, clave: `${b}-${d}`,
@@ -121,7 +122,8 @@
     senal: 'Desde un punto de afuera salen dos tangentes y piden un ángulo.',
     regla: ['ángulo en P + ángulo central = 180°'],
     generar(rng) {
-      const q = 2 * rng.entero(20, 48), r = 5, c = 180 - q, x = c / 2, g = 180 + rng.entero(-25, 25), L = r / Math.sin(q * Math.PI / 360);
+      let q; do q = 2 * rng.entero(20, 48); while (q === 60 || q === 90); // con 90° o 60°, «igual» o «el doble» darían el central
+      const r = 5, c = 180 - q, x = c / 2, g = 180 + rng.entero(-25, 25), L = r / Math.sin(q * Math.PI / 360);
       const p = { O, P: [L, 0], A: G.polar(O, r, c / 2), B: G.polar(O, r, -c / 2), C: G.polar(O, r, g) };
       return { pide: 'PA y PB son tangentes a la circunferencia de centro O. Halla el ángulo x.', clave: `${q}-${g}`,
         figura: { puntos: p, dibujo: [{ circ: ['O', r] }, { seg: ['P', 'A'] }, { seg: ['P', 'B'] }, { seg: ['C', 'A'] }, { seg: ['C', 'B'] }, { ang: ['A', 'P', 'B'], t: gr(q) }, { ang: ['A', 'C', 'B'], t: 'x' }, { punto: 'O' }] },
@@ -165,12 +167,12 @@
         pasos: [
           { pregunta: '¿Qué teorema reconoces en la figura?', opciones: [
             { texto: 'Pitot', bien: true },
-            { texto: 'Ptolomeo', porque: 'Ptolomeo pide los cuatro vértices en la circunferencia. Aquí la tocan los lados.' },
+            { texto: 'El del cuadrilátero inscrito', porque: 'Ese pide los cuatro vértices en la circunferencia. Aquí la tocan los lados.' },
             { texto: 'Poncelet', porque: 'Poncelet es para un triángulo rectángulo con su circunferencia inscrita. Aquí hay cuatro lados.' }] },
           { pregunta: '¿Qué lados comparas?', opciones: [
             { texto: 'Las dos sumas de lados opuestos', bien: true, dibuja: [{ seg: ['A', 'B'] }, { seg: ['C', 'D'] }] },
             { texto: 'Las dos sumas de lados vecinos', dibuja: [{ seg: ['A', 'B'] }, { seg: ['B', 'C'] }], porque: 'Desde cada vértice salen dos tangentes iguales, una a cada lado vecino. Se compensan entre lados opuestos.' },
-            { texto: 'Los productos de lados opuestos', dibuja: [{ seg: ['B', 'C'] }, { seg: ['D', 'A'] }], porque: 'Los productos aparecen con los vértices en la circunferencia. Con lados tangentes van sumas.' }],
+            { texto: 'Los productos de lados opuestos', dibuja: [{ seg: ['B', 'C'] }, { seg: ['D', 'A'] }], porque: 'Las tangentes iguales que salen de cada vértice se suman, no se multiplican. Con lados tangentes van sumas.' }],
           queda: { dibuja: [{ seg: ['A', 'B'] }, { seg: ['C', 'D'] }] } }],
         cierre: { texto: 'Las dos sumas de lados opuestos son iguales: es el teorema de Pitot.', ec: [`${ab} + ${cd} = ${bc} + `, X, '   ·   ', X, ` = ${da}`] },
         comprobar: () => ab + cd - bc === da && Math.abs(G.dist(p.D, p.A) - da) < 1e-6 && Math.abs(G.dist(O, G.pie(O, p.D, p.A)) - r) < 1e-6 };
@@ -180,7 +182,8 @@
     senal: 'Los cuatro vértices de un cuadrilátero están en una circunferencia.',
     regla: ['ángulos opuestos: suman 180°'],
     generar(rng) {
-      const g = [0, rng.entero(60, 105), rng.entero(150, 195), rng.entero(245, 290)], r = 10; g[2] += (g[2] - g[0]) % 2; // arco par: ángulos enteros
+      const g = [0, rng.entero(60, 105), 0, rng.entero(245, 290)], r = 10;
+      do { g[2] = rng.entero(150, 195); g[2] += g[2] % 2; } while (g[2] === 180); // arco par: ángulos enteros; con 180° los dos ángulos medirían 90°
       const [A, B, C, D] = g.map(x => G.polar(O, r, x)), b = (360 - g[2]) / 2, d = 180 - b, E = G.suma(D, G.resta(D, C).map(z => z * 0.45)), x = b;
       const p = { O, A, B, C, D, E };
       return { pide: 'Halla el ángulo x, formado al prolongar CD hasta E.', clave: g.join('-'),

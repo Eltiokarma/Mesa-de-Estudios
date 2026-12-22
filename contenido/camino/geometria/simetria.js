@@ -123,7 +123,7 @@
         pasos: [
           { pregunta: '¿Qué trazas primero?', opciones: [
             { texto: 'El segmento AC', bien: true, dibuja: [{ seg: ['A', 'C'] }] },
-            { texto: 'El segmento BD', dibuja: [{ seg: ['B', 'D'] }], porque: 'Salen dos isósceles y el camino existe, pero es más largo. Busca la recta que parte la figura en mitades iguales.' },
+            { texto: 'El segmento BN, hasta la mitad de CD', dibuja: [{ seg: ['B', 'N'] }], porque: 'BN no junta los lados iguales: deja dos triángulos sin ángulos conocidos.' },
             { texto: 'El segmento MN, por la mitad de dos lados', dibuja: [{ seg: ['M', 'N'] }], porque: 'Corta la figura en partes distintas y no aprovecha los lados iguales.' }],
           queda: { dibuja: [{ seg: ['A', 'C'] }] } },
           { pregunta: '¿Qué es AC para la figura?', opciones: [
@@ -234,7 +234,7 @@
           queda: { dibuja: [{ poli: ['C', 'O', 'F'] }, { poli: ['A', 'O', 'E'] }] } },
           { pregunta: 'Si llevas AOE a COF, ¿qué figura queda sombreada?', opciones: [
             { texto: 'El triángulo ACD, medio paralelogramo', bien: true },
-            { texto: 'El triángulo COF, un cuarto del paralelogramo', porque: 'COF es solo el trozo que se movió. Sigue sombreado el resto, AOFD.' },
+            { texto: 'Solo el triángulo COF, que se movió', porque: 'COF es el trozo que llegó, pero no borró nada. Sigue sombreado el resto, AOFD.' },
             { texto: 'El trapecio EBCF, la otra parte', porque: 'Solo se movió un trozo. El resto de la sombra sigue junto a AD.' }],
           queda: { dibuja: [{ poli: ['A', 'C', 'D'] }] } }],
         cierre: { texto: 'La sombra mide la mitad del paralelogramo, esté donde esté E.', ec: [S, ' = ', { frac: [String(n), '2'] }, ` = ${n / 2}`] },

@@ -197,7 +197,7 @@
   // Un equilátero (q = 3) o un cuadrado (q = 4) sobre el lado AB, hacia adentro; t es el ángulo EAF. Hacia afuera, x sale
   // de 15° o menos en casi todos y no se lee en 360 px.
   const COMPARTEN = [];
-  for (const n of [4, 5, 6, 8, 9, 10, 12]) for (const q of [3, 4]) { const i = 180 - 360 / n, e = q === 3 ? 60 : 90, t = i - e; if (t < 15 || t === 60) continue; COMPARTEN.push({ n, q, i, e, t, x: (180 - t) / 2 }); }
+  for (const n of [4, 5, 6, 8, 9, 10, 12, 15]) for (const q of [3, 4]) { const i = 180 - 360 / n, e = q === 3 ? 60 : 90, t = i - e; if (t < 15 || t === 60) continue; COMPARTEN.push({ n, q, i, e, t, x: (180 - t) / 2 }); }
   const comparten = { id: 'dos-poligonos-un-lado', nombre: 'Dos polígonos que comparten un lado',
     senal: 'Dentro de un polígono regular hay un equilátero o un cuadrado con un lado en común.',
     regla: ['lado común  ⇒  AE = AB = AF'],
