@@ -12,7 +12,7 @@
  *
  * El cuerpo se arma con piezas que no se pisan y suman el volumen (piezasDe): lo que queda del inicial y, por cada medida que
  * creció, una losa que abarca lo que dejaron los cambios anteriores. El contorno (tipo 'marco') es el tamaño inicial.
- * Cada escena es una lista de cuerpos { id, tipo: 'caja' | 'cil' | 'esf' | 'marco' | 'pared', en, tam, rx, rz (radianes),
+ * Cada escena es una lista de cuerpos { id, tipo: 'caja' | 'cil' | 'esf' | 'disco' | 'cono' | 'marco', en, tam, rx, rz (radianes),
  * mat | color, opaco, rejilla, oculto } y una de rótulos { en, texto, color, oculto }. Todo a escala dentro de su caso.
  */
 (function (root, fabrica) {
@@ -65,7 +65,7 @@
   // De medidas (largo, ancho, alto) a la escena (x a la derecha, y arriba, z hacia el frente): el ancho va hacia el fondo.
   function caja(de, a, op = {}) {
     const o = op.o || [0, 0, 0], sy = op.baja ? -1 : 1;
-    return { en: [o[0] + (de[0] + a[0]) / 2, o[1] + sy * (de[2] + a[2]) / 2, o[2] - (de[1] + a[1]) / 2], tam: [a[0] - de[0], a[2] - de[2], a[1] - de[1]] };
+    return { en: [o[0] + (de[0] + a[0]) / 2, o[1] + sy * (de[2] + a[2]) / 2, o[2] - (de[1] + a[1]) / 2], tam: [a[0] - de[0], a[2] - de[2], a[1] - de[1]].map(x => Math.max(0, x)) };
   }
   function cuerpo(base, act, orden, op) {
     const id = op.id || '';
@@ -84,10 +84,10 @@
       const c = cuerpo(base, e, ORDEN, { mat: 'cubo', rejilla: 1 });
       c.push(caj('charola', [7.5, -0.4, -7.5], [17, 0.6, 17], 'madera'), caj('bordeIzq', [-1.2, 0, -7.5], [0.6, 1.4, 17.6], 'maderaOsc'),
         caj('bordeDer', [16.2, 0, -7.5], [0.6, 1.4, 17.6], 'maderaOsc'), caj('bordeFon', [7.5, 0, -16.3], [18, 1.4, 0.6], 'maderaOsc'), caj('bordeFre', [7.5, 0, 1.3], [18, 1.4, 0.6], 'maderaOsc'));
-      return { c, act: e, o: [0, 0, 0], sep: 1.6, centro: [7.5, 5.4, -7.5], escala: 0.2, vista: { giro: -34, inclinacion: 24 } };
+      return { c, act: e, o: [0, 0, 0], sep: 1.6, centro: [7, 5, -7], escala: 0.215, vista: { giro: -34, inclinacion: 24 } };
     },
     piscina(base, act) {
-      const [x, a, p] = act, X0 = -5, X1 = 17, Z1 = -9.5, F = 4, op = { baja: 1, mat: 'agua', opaco: 0.62 }, c = [];
+      const [x, a, p] = act, X0 = -5, X1 = 16.2, Z1 = -9.5, F = 4, op = { baja: 1, mat: 'agua', opaco: 0.62 }, c = [];
       // El terreno va cortado por delante, como una maqueta: así se ve la profundidad.
       const bloque = (id, x0, x1, z0, z1, y1) => { c.push(caj(`tierra${id}`, [(x0 + x1) / 2, (y1 - 0.25 - F) / 2, (z0 + z1) / 2], [x1 - x0, F + y1 - 0.25, z0 - z1], 'tierra'));
         c.push(caj(`tapa${id}`, [(x0 + x1) / 2, y1 - 0.125, (z0 + z1) / 2], [x1 - x0, 0.25, z0 - z1], y1 < 0 ? 'loseta' : 'pasto')); };
@@ -96,36 +96,38 @@
       c.push(cil('parante', [-2.6, 1.5, -5], [0.12, 3, 0.12], 'blanco'), { id: 'sombrilla', tipo: 'cono', en: [-2.6, 3.1, -5], tam: [3.6, 0.9, 3.6], mat: 'tela' },
         caj('tumbona', [-2.6, 0.35, -2.3], [2.4, 0.18, 0.9], 'blanco'), caj('respaldo', [-4, 0.7, -2.3], [0.9, 0.14, 0.9], 'blanco', { rz: -0.9 }),
         cil('escA', [0.45, 0.1, -0.9], [0.1, 1.5, 0.1], 'metal'), cil('escB', [0.45, 0.1, -1.7], [0.1, 1.5, 0.1], 'metal'), caj('peldano', [0.45, -0.3, -1.3], [0.1, 0.1, 0.8], 'metal'));
-      return { c, act, o: [0, 0, 0], baja: 1, sep: 0.7, centro: [6, -0.8, -4.2], escala: 0.225, vista: { giro: -24, inclinacion: 30 } };
+      return { c, act, o: [0, 0, 0], baja: 1, sep: 0.7, centro: [5.6, -0.9, -4.2], escala: 0.3, vista: { giro: -24, inclinacion: 30 } };
     },
     empaque(base, act) {
-      const X = 28, c = [], frente = (id, x0, m, y) => c.push(
+      const X = 32, c = [], frente = (id, x0, m, y) => c.push(
         caj(`${id}franja`, [x0 + m[0] / 2, m[2] * 0.79, 0.06], [m[0] * 0.98, m[2] * 0.2, 0.12], 'marca'),
         { id: `${id}tazon`, tipo: 'disco', en: [x0 + m[0] / 2, m[2] * 0.36, 0.08], tam: [m[0] * 0.62, m[2] * 0.4, 0.16], mat: 'blanco' },
         { id: `${id}hojuelas`, tipo: 'disco', en: [x0 + m[0] / 2, m[2] * 0.38, 0.14], tam: [m[0] * 0.46, m[2] * 0.28, 0.2], mat: 'hojuela' });
-      c.push(caj('repisa', [21, -0.8, -4.5], [68, 1.6, 15], 'madera'), caj('canto', [21, -0.8, 3.3], [68, 2.2, 0.6], 'maderaOsc'), { id: 'fondo', tipo: 'pared', en: [21, 22, -12], tam: [68, 46, 1], mat: 'pared' });
+      c.push(caj('repisa', [23.5, -0.8, -4.5], [80, 1.6, 15], 'madera'), caj('canto', [23.5, -0.8, 3.3], [80, 2.2, 0.6], 'maderaOsc'),
+        cil('lata', [-9.5, 6, -4.5], [9, 12, 9], 'cabina'), cil('lataBorde', [-9.5, 12.1, -4.5], [9.3, 0.7, 9.3], 'metal'), cil('lataFaja', [-9.5, 6, -4.5], [9.15, 5, 9.15], 'tela'));
       c.push(Object.assign(caj('antes', [], [], 'carton'), caja([0, 0, 0], base))); frente('a', 0, base);
       c.push(...cuerpo(base, act, ORDEN, { mat: 'carton', o: [X, 0, 0] })); frente('n', X, act);
-      return { c, act, o: [X, 0, 0], sep: 2.6, centro: [23, 17.5, -4], escala: 0.082, vista: { giro: -32, inclinacion: 18 },
+      return { c, act, o: [X, 0, 0], sep: 4.4, centro: [25, 19, -4], escala: 0.082, vista: { giro: -32, inclinacion: 18 },
         r: [{ en: [10, base[2] + 3, -3], texto: 'Antes', color: 'c-o' }] };
     },
     camion(base, act) {
       const [x, a, h] = act, y0 = 1.05, c = cuerpo(base, act, ORDEN, { mat: 'lona', o: [0, y0, 0], centrada: 1 });
-      c.push(caj('pista', [2.4, -0.06, 0], [13.5, 0.12, 6.4], 'pista'), ...[0, 1, 2, 3].map(i => caj(`raya${i}`, [-2.6 + 3.4 * i, 0.01, 2.6], [1.6, 0.03, 0.14], 'blanco')),
+      c.forEach(q => { if (q.tipo === 'caja' && q.color) q.opaco = 0.5; });   // la losa del ancho tapa el costado entero: así se ve lo que hay detrás
+      c.push(caj('pista', [2.4, -0.06, 0], [12.4, 0.12, 5.2], 'pista'), ...[0, 1, 2, 3].map(i => caj(`raya${i}`, [-2.4 + 3.2 * i, 0.01, 2.2], [1.5, 0.03, 0.14], 'blanco')),
         caj('chasis', [(x - 2) / 2, 0.9, 0], [x + 2, 0.24, 1.1], 'maderaOsc'), caj('cabina', [-1.1, 1.65, 0], [1.6, 1.6, 1.9], 'cabina'), caj('capo', [-2.15, 1.25, 0], [0.6, 0.8, 1.8], 'cabina'),
         caj('parabrisas', [-1.92, 2.05, 0], [0.06, 0.6, 1.6], 'vidrio'), ...[1, -1].map((s, i) => caj(`ventana${i}`, [-1.25, 2, s * 0.96], [0.8, 0.55, 0.04], 'vidrio')),
         ...[1, -1].flatMap((s, i) => [-1.5, x * 0.62, x * 0.62 + 0.92].map((w, j) => cil(`rueda${i}${j}`, [w, 0.42, s * 0.7], [0.84, 0.34, 0.84], 'llanta', { rx: Math.PI / 2 }))));
-      return { c, act, o: [0, y0, 0], centrada: 1, sep: 0.42, centro: [2.3, 1.7, 0], escala: 0.45, vista: { giro: -36, inclinacion: 20 } };
+      return { c, act, o: [0, y0, 0], centrada: 1, sep: 0.5, centro: [2.3, 1.75, 0], escala: 0.56, vista: { giro: -36, inclinacion: 20 } };
     },
     casas(base, act, p, t) {
-      const X = 10.4, act2 = enInstante(base, p, REVES, t), c = [caj('mesa', [9, -0.25, -3.6], [22, 0.5, 11.5], 'madera')];
+      const X = 10.4, act2 = enInstante(base, p, REVES, t), c = [caj('mesa', [9, -0.25, -3.6], [20.4, 0.5, 11], 'madera')];
       const casa = (id, x0, m, orden) => {
         c.push(caj(`${id}cartulina`, [x0 + 3.8, 0.02, -3.6], [9, 0.05, 9.4], 'pasto'), ...cuerpo(base, m, orden, { id, mat: 'muro', o: [x0, 0, 0] }));
         c.push(caj(`${id}puerta`, [x0 + m[0] * 0.3, m[2] * 0.24, 0.03], [m[0] * 0.2, m[2] * 0.48, 0.08], 'maderaOsc'), caj(`${id}ventana`, [x0 + m[0] * 0.68, m[2] * 0.5, 0.03], [m[0] * 0.3, m[2] * 0.26, 0.08], 'vidrio'),
           caj(`${id}techo`, [x0 + m[0] / 2, m[2] + 0.1, -m[1] / 2], [m[0] + 0.3, 0.2, m[1] + 0.3], 'teja'), cil(`${id}tanque`, [x0 + m[0] * 0.3, m[2] + 0.65, -m[1] * 0.6], [0.9, 0.9, 0.9], 'llanta'));
       };
       casa('A', 0, act, ORDEN); casa('B', X, act2, REVES);
-      return { c, act, act2, o: [0, 0, 0], sep: 0.9, centro: [9, 2.2, -3], escala: 0.235, vista: { giro: -20, inclinacion: 26 }, X };
+      return { c, act, act2, o: [0, 0, 0], sep: 1.1, centro: [9, 2.2, -3], escala: 0.31, vista: { giro: -20, inclinacion: 26 }, X };
     },
   };
 
@@ -135,10 +137,10 @@
     const inicial = volumen(base), medidas = conCambios(base, p, ORDEN, paso), final = conCambios(base, p, ORDEN, 3);
     const vol = volumen(medidas), volFinal = volumen(final);
     const e = ARMA[caso](base, enInstante(base, p, ORDEN, t), p, t), act = e.act, o = e.o, sy = e.baja ? -1 : 1;
-    const con = (n, i) => `${NOMBRE[i]}: ${f(base[i])}${p[i] && n > i ? ` → ${f(final[i])}` : ''}${u ? ` ${u}` : ''}`;
+    const con = (n, i) => `${NOMBRE[i]}: ${f(n > i ? final[i] : base[i])}${u ? ` ${u}` : ''}`;
     // Cada rótulo va en su arista, fuera del cuerpo: el largo, delante; el ancho, a la derecha; el alto, a la izquierda.
     const z0 = o[2] + (e.centrada === 1 ? act[1] / 2 : 0), r = [
-      { en: [o[0] + act[0] / 2, o[1] + (e.baja ? sy * act[2] : 0) - e.sep * (e.baja ? 0.4 : 0.2), z0 + e.sep], texto: con(paso, 0), color: 'c-i' },
+      { en: [o[0] + act[0] / 2, o[1] + (e.baja ? sy * act[2] : 0) - e.sep * (e.baja ? 0.4 : caso === 'casas' ? -0.3 : 0.2), z0 + e.sep], texto: con(paso, 0), color: 'c-i' },
       { en: [o[0] + act[0] + e.sep, o[1] + (e.baja ? 0.5 : 0), z0 - act[1] / 2 - e.sep * 0.5], texto: con(paso, 1), color: 'c-i' },
       { en: [o[0] - e.sep * 0.6, o[1] + sy * act[2] / 2, z0 + e.sep * 0.4], texto: con(paso, 2), color: 'c-i' }];
     let dos = null;
