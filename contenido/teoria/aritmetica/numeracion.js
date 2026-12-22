@@ -47,11 +47,11 @@
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
   // El motor de plantillas/numeracion dice cuánto valen las piezas y si ya forman un numeral (mesa 3D, regla 1).
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/numeracion/motor.js'))
-    : fabrica(root.Kit, root.MotorNumeracion);
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/numeracion/motor.js'), () => require('../../../nucleo/numeracion3d.js'))
+    : fabrica(root.Kit, root.MotorNumeracion, () => root.Numeracion3D);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, MN) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, MN, numeracion3d) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   const SUB = '₀₁₂₃₄₅₆₇₈₉';
@@ -2355,6 +2355,59 @@
     ],
   };
 
+  // Mesa «La misma cantidad, otra base» (Mesa 7, 22 dic 2026; docs/3d.md): las mismas N unidades se agrupan solas en cinco
+  // lugares, cada uno con su base. Al agrupar se mueven, pero no aparece ni desaparece ninguna. Las cifras y los sitios
+  // salen de nucleo/numeracion3d.js (con el motor de la plantilla): la figura, la lectura y los retos usan lo mismo.
+  // Cambia: el lugar (la base) y N · Permanece: N al agrupar · Colores de la unidad: N violeta, los grupos turquesa y
+  // las cifras naranja. s va de 0 (sueltas) a 1 (todo agrupado) y vuelve: agrupar se puede deshacer.
+  const LUGARES3 = [{ valor: 'almacen', texto: 'Almacén, 10' }, { valor: 'huevos', texto: 'Huevos, 12' }, { valor: 'bombones', texto: 'Bombones, 5' },
+    { valor: 'focos', texto: 'Focos, 2' }, { valor: 'reloj', texto: 'Reloj, 60' }];
+  const l3 = v => numeracion3d().escena(v);
+  const listo3 = v => l3(v).junto;
+  const mesaLugares = {
+    id: 'lugares-3d', titulo: 'La misma cantidad, otra base', pieza: 'ari-numeracion-3d',
+    consigna: 'Elige un lugar: cada uno agrupa con su base. Mira cómo se juntan y se separan, cambia la cantidad y gira.',
+    controles: [
+      { id: 'caso', etiqueta: 'Lugar y base', opciones: LUGARES3, inicio: 'almacen' },
+      { id: 'N', etiqueta: 'Cantidad', color: 'c-f', min: 1, max: 240, paso: 1, inicio: 157, decimales: 0 },
+      { id: 's', etiqueta: 'Agrupar', min: 0, max: 1, paso: 0.05, inicio: 0, decimales: 2, auto: { velocidad: 0.1, modo: 'rebota' } },
+    ],
+    dibujo: v => ({ datos: l3(v).datos, estado: {} }),
+    lectura: v => {
+      const r = l3(v);
+      if (r.caso === 'reloj') return [cant(r.N), ' s = ', cif(r.cifras.length > 1 ? r.cifras[0] : 0), ' min ', cif(r.N % 60), ' s, en base ', bas(60)];
+      if (r.caso === 'focos') return [cant(r.N), ' = ', num(r.texto, 2)];
+      return [cant(r.N), ' = '].concat(r.cifras.flatMap((c, i) => [i ? ' + ' : '', cif(c), r.valores[i] > 1 ? ` × ${r.valores[i]}` : '']), [' = ', num(r.texto, r.base)]);
+    },
+    invitaciones: [
+      { texto: 'Guarda la misma cantidad en dos lugares, con todo agrupado en los dos.',
+        logrado: (v, g) => listo3(v) && g.some(x => x.caso === v.caso && x.N === v.N && listo3(x)) && g.some(x => x.caso !== v.caso && x.N === v.N && listo3(x)),
+        testigo: [{ caso: 'almacen', N: 157, s: 1 }, { caso: 'huevos', N: 157, s: 1 }],
+        bien: 'No cambió cuánto hay: cambió de cuántos es cada grupo, y con eso las cifras.',
+        pista: 'Lleva «Agrupar» a 1 y guarda. Cambia solo el lugar y guarda otra vez.' },
+      { texto: 'Guarda un almacén y unos huevos que se escriban igual: 100.',
+        logrado: (v, g) => { const cien = c => g.some(x => x.caso === c && l3(x).texto === '100'); return l3(v).texto === '100' && cien('almacen') && cien('huevos'); },
+        testigo: [{ caso: 'almacen', N: 100, s: 1 }, { caso: 'huevos', N: 144, s: 1 }],
+        bien: '100₍₁₀₎ son 100 cajas y 100₍₁₂₎ son 144 huevos: las mismas cifras, otra cantidad.',
+        pista: 'Es un solo grupo grande: una capa de cajas o una gruesa de huevos.' },
+      { texto: 'Con los bombones, consigue cuatro cifras iguales.',
+        logrado: v => v.caso === 'bombones' && l3(v).texto === '1111',
+        testigo: [{ caso: 'bombones', N: 156, s: 1 }],
+        bien: '1111₍₅₎ = 125 + 25 + 5 + 1 = 156: una pieza de cada tamaño.',
+        pista: 'Hace falta una caja de 125, una capa, una fila y un suelto.' },
+      { texto: 'Deja encendido un solo foco que valga más de 50.',
+        logrado: v => v.caso === 'focos' && v.N > 50 && listo3(v) && l3(v).cifras.filter(c => c === 1).length === 1,
+        testigo: [{ caso: 'focos', N: 64, s: 1 }],
+        bien: 'Una potencia de 2 se escribe con un 1 y ceros: 64 = 1000000₍₂₎.',
+        pista: 'Cada foco vale el doble del que tiene a su derecha.' },
+      { texto: 'Haz que el reloj complete vueltas justas: dos o más, sin segundos sueltos.',
+        logrado: v => v.caso === 'reloj' && v.N >= 120 && v.N % 60 === 0,
+        testigo: [{ caso: 'reloj', N: 180, s: 1 }],
+        bien: 'Cada 60 segundos se cierra una vuelta y sube un minuto: quedan 0 segundos.',
+        pista: 'Una vuelta son 60 segundos. ¿Cuántos son dos vueltas?' },
+    ],
+  };
+
   return {
     unidad: 'aritmetica.numeracion',
     version: '0.4.0',
@@ -2363,7 +2416,7 @@
     // Un color fijo por magnitud (cabecera); lo comprueba numeracion.test.js.
     colores: COLORES,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/arit-puesto.js', '/nucleo/kit/piezas/arit-talonario.js', '/nucleo/kit/piezas/arit-fichas.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-tiras.js', '/plantillas/numeracion/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js'],
+    requiere: ['/nucleo/kit/piezas/arit-puesto.js', '/nucleo/kit/piezas/arit-talonario.js', '/nucleo/kit/piezas/arit-fichas.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-tiras.js', '/plantillas/numeracion/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js', '/nucleo/numeracion3d.js', '/nucleo/kit/piezas/ari-numeracion-3d.js'],
     // «muestra» es aquí el verbo («la tabla muestra»), no el término de Estadística del curso (lector en frío).
     glosarioSin: ['muestra'],
     // Glosario: las palabras que esta unidad estrena en el curso (docs/teoria.md §4d).
@@ -2407,6 +2460,9 @@
       { termino: 'resto', simbolo: 'r', def: 'Lo que sobra al dividir sin pasarse: es menor que el divisor y puede ser 0.',
         simple: 'Lo que sobra sin completar un grupo: 17 en bolsitas de 5 deja 2.', formas: ['resto', 'restos'],
         ejemplos: ['23 entre 5: cociente 4 y sobra 3, porque 4 × 5 + 3 = 23.', 'Al dividir entre 7, sale de 0 a 6.', 'Al cambiar de base, cada uno es una cifra.'] },
+      { termino: 'gruesa', local: true, def: 'Doce docenas: 144 unidades. Es el grupo que sigue a la docena al contar de 12 en 12.',
+        formas: ['gruesa', 'gruesas'], ver: ['base de numeración'],
+        ejemplos: ['Una gruesa de huevos son 12 cartones de una docena.', '144 lápices son una gruesa.', '100₍₁₂₎ = 144: una gruesa, ninguna docena y nada suelto.'] },
       { termino: 'cambio de base', def: 'Escribir el mismo número en otra base: se divide entre la nueva base y se leen los restos.',
         simple: 'Volver a escribir la misma cantidad, juntando de otro tamaño.', formas: ['cambio de base', 'cambios de base'],
         ver: ['resto', 'base de numeración'],
@@ -2435,6 +2491,7 @@
     // Laboratorio: juego libre, sin preguntas. «Canje amplio» abre la base de 4 a 10 (incluye base 10, el caso que
     // el juego no deja) y hasta 40 fichas; «Libros largos» llega a 1500 páginas, con el bloque de cuatro cifras.
     laboratorio: [
+      mesaLugares,
       mesaBloques,
       {
         id: 'canje-amplio', titulo: 'Canje amplio', pieza: 'arit-fichas',
@@ -2499,6 +2556,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'lugares-3d': ['agrupar', 'cambio-base'],
       'bloques-base': ['agrupar', 'descomposicion'],
       'canje-amplio': ['agrupar'],
       'libros-largos': ['conteo-cifras'],
