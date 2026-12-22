@@ -49,7 +49,7 @@
             { texto: `${kx(p * p, l)} y ${q * q}`, porque: 'Esos son los mismos números, sin sacarles la raíz.' },
             { texto: `${kx(2 * p, l)} y ${q}`, porque: `Eleva ${kx(2 * p, l)} al cuadrado: no da el primer término.` }] },
           { pregunta: '¿Cómo compruebas el término del medio?', opciones: [
-            { texto: `2 · ${kx(p, l)} · ${q} da ${M}${l}`, bien: true, marca: 'b' },
+            { texto: `2 · ${kx(p, l)} · ${q} da ${M}${l}: sí es cuadrado`, bien: true, marca: 'b' },
             { texto: `${kx(p, l)} · ${q} da la mitad: no es cuadrado`, marca: 'b', porque: 'En el desarrollo, el producto de las raíces aparece dos veces. Hay que duplicarlo.' },
             { texto: `${kx(p, l)} + ${q} tiene que dar ${M}${l}`, marca: 'b', porque: 'El término del medio sale de un producto, no de una suma.' }] },
           { pregunta: '¿Cuál es la factorización?', opciones: [
@@ -105,7 +105,7 @@
             { texto: 'Todo', porque: 'Los dobles productos tienen signos contrarios, y al restarlos se juntan.' }] : [
             { texto: 'Los dobles productos', bien: true },
             { texto: 'Los cuadrados', porque: 'Los cuadrados tienen el mismo signo en los dos desarrollos. Al sumarlos se juntan.' },
-            { texto: 'Nada', porque: 'Los dobles productos tienen signos contrarios y se anulan al sumarlos.' }] },
+            { texto: 'Nada: todos los términos se juntan', porque: 'Los dobles productos tienen signos contrarios y se anulan al sumarlos.' }] },
           { pregunta: '¿Qué queda?', opciones: resta ? [
             { ec: eDif, bien: true, vale: dif }, { ec: eSum, vale: sum, porque: 'Eso queda al sumar los dos cuadrados. Aquí se restan.' },
             { ec: [`${2 * p * q}${l}`], vale: x => 2 * p * q * x, porque: 'Hay un doble producto en cada desarrollo: juntos son cuatro veces el producto.' }] : [
@@ -130,7 +130,7 @@
             { texto: 'Los cuadrados y el doble producto de los dos términos', marca: 'b', porque: `El doble producto sería ${2 * p * q}${l}. Aquí el del medio es ${pq}.` },
             { texto: 'Tres términos sin relación con el binomio', marca: 'b', porque: `Eleva al cuadrado los dos términos del binomio: salen los extremos del trinomio.` }] },
           { pregunta: '¿Qué producto notable es?', opciones: [
-            { texto: `${mas ? 'Suma' : 'Diferencia'} de cubos`, bien: true },
+            { texto: `${mas ? 'Suma' : 'Diferencia'} de dos cubos`, bien: true },
             { texto: `Cubo de una ${mas ? 'suma' : 'diferencia'}`, porque: 'El cubo de un binomio necesita tres paréntesis iguales, o un trinomio con el doble producto.' },
             { texto: 'Diferencia de cuadrados', porque: 'Eso pide dos binomios que solo cambian en un signo.' }] },
           { pregunta: '¿Cuál es el resultado?', opciones: [
@@ -153,15 +153,16 @@
             { texto: `La suma ${a} + ${b} − ${a + b}`, bien: true },
             { texto: 'Los cubos, uno por uno', porque: 'Es el camino largo. Antes de calcular, mira cómo se relacionan las bases.' },
             { texto: `El cubo de ${a} + ${b}`, porque: 'El cubo de una suma no es la suma de los cubos: faltarían términos.' }] },
-          { pregunta: '¿Cuánto suman las tres bases?', opciones: [
-            { texto: '0', bien: true }, { texto: String(2 * (a + b)), porque: `La tercera base es −${a + b}: el signo entra en la suma.` },
-            { texto: '1', porque: `Vuelve a sumar: ${a} + ${b} da ${a + b}.` }] },
-          { pregunta: '¿A qué es igual la suma de los cubos?', opciones: [
-            { ec: [`3 · ${a} · ${b} · (−${a + b})`], bien: true, vale: () => 3 * a * b * c },
-            { ec: ['0'], vale: () => 0, porque: 'Las bases suman cero, pero sus cubos no.' },
-            { ec: [`${a} · ${b} · (−${a + b})`], vale: () => a * b * c, porque: 'Falta el factor 3 de la identidad.' }],
-          queda: { ec: [`3 · ${a} · ${b} · (−${a + b})`], vale: () => r } }],
-        cierre: { texto: 'Un producto de tres números reemplaza a tres cubos.', ec: [`−${miles(-r)}`] } };
+          { pregunta: `Eleva al cubo ${a} + ${b} = ${a + b}. ¿Qué aparece además de los cubos?`, opciones: [
+            { ec: [`3 · ${a} · ${b} · ${a + b}`], bien: true },
+            { ec: [`3 · ${a} · ${b}`], porque: `Al triple producto le falta la suma de las dos bases, que es ${a + b}.` },
+            { texto: 'Nada: solo quedan los dos cubos', porque: 'El cubo de una suma no es la suma de los cubos. Prueba con 1 y 2: 1 + 8 no es 27.' }] },
+          { pregunta: 'Pasa ese producto al otro lado. ¿Cuánto vale la expresión?', opciones: [
+            { ec: [`−3 · ${a} · ${b} · ${a + b}`], bien: true, vale: () => r },
+            { ec: [`3 · ${a} · ${b} · ${a + b}`], vale: () => -r, porque: 'El triple producto estaba sumando: al pasar al otro lado, queda restando.' },
+            { ec: [`−3 · (${a} + ${b}) · ${a + b}`], vale: () => -3 * (a + b) ** 2, porque: `En el triple producto, ${a} y ${b} se multiplican. No se suman.` }],
+          queda: { ec: [`−3 · ${a} · ${b} · ${a + b}`], vale: () => r } }],
+        cierre: { texto: `Como ${a} + ${b} = ${a + b}, el cubo de ${a + b} trae los otros dos cubos y un triple producto. Al restarlo, solo queda ese producto, con signo menos. Pasa siempre que tres bases suman 0.`, ec: [`−${miles(-r)}`] } };
     } };
 
   return { unidad: 'algebra.productos-notables', familias: [cerca, tcp, inversos, legendre, cubos, cero] };

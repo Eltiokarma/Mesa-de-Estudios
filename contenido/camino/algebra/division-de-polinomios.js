@@ -96,44 +96,45 @@
         cierre: { texto: 'Lo que queda tiene grado menor que el divisor, así que es el resto.' } };
     } };
 
-  const metodo = { id: 'que-metodo', nombre: 'Qué método pide el divisor',
-    senal: 'El grado del divisor y lo que te piden dicen qué método conviene.',
-    regla: ['Grado 1: Ruffini;   grado 2 o más: Horner'],
+  const metodo = { id: 'antes-de-la-tabla', nombre: 'Antes de la tabla: huecos y coeficiente',
+    senal: 'Vas a llenar una tabla de Ruffini o de Horner: mira si falta alguna potencia y con qué empieza el divisor.',
+    regla: ['Cada potencia que falta deja un 0 en la fila'],
     generar(rng) {
-      const tipo = rng.elegir(['R', 'K', 'H', 'H', 'T']), ent = (a, b) => signo(rng) * rng.entero(a, b); let d, q, r, D, z = 0;
-      do { d = tipo === 'H' ? [1, ent(1, 3), ent(1, 3)] : tipo === 'K' ? [rng.entero(2, 3), ent(1, 5)] : [1, ent(2, 5)]; const g = tipo === 'H' ? 2 : 3 - (tipo === 'K'); q = Array.from({ length: g }, (_, i) => (i ? rng.entero(-4, 4) : rng.entero(1, 3))); r = tipo === 'H' ? [ent(1, 4), ent(1, 6)] : [ent(1, 9)];
+      const tipo = rng.elegir(['R', 'K', 'H', 'H']), quiero = rng.elegir([0, 1, 1, 2]), ent = (a, b) => signo(rng) * rng.entero(a, b); let d, q, r, D, z = 0;
+      const huecos = l => l.filter(x => !x).length;
+      do { d = tipo === 'H' ? [1, ent(1, 3), ent(1, 3)] : tipo === 'K' ? [rng.entero(2, 3), ent(1, 5)] : [1, ent(2, 5)]; const g = rng.entero(2, 3) + (tipo === 'R' ? 1 : 0) - (tipo === 'K' ? 1 : 0) + (tipo === 'K' && quiero === 2 ? 1 : 0); q = Array.from({ length: g }, (_, i) => (i ? rng.entero(-4, 4) : rng.entero(1, 3))); r = tipo === 'H' ? [ent(1, 4), ent(1, 6)] : [ent(1, 9)];
         D = Array(d.length + g - 1).fill(0); d.forEach((x, i) => q.forEach((y, j) => { D[i + j] += x * y; })); r.forEach((x, i) => { D[D.length - r.length + i] += x; }); }
-      while (++z < 900 && (D.filter(x => !x).length !== 1 || !D[D.length - 1] || D.some(x => abs(x) > 15) || mcd(d[0], d[1]) > 1 || !q[q.length - 1]));
-      const [c, b] = d, raiz = c === 1 ? n0(-b) : `${b < 0 ? '' : '−'}${abs(b)}/${c}`, contra = c === 1 ? n0(b) : `${b < 0 ? '−' : ''}${abs(b)}/${c}`, L = l => l.map(n0).join(';  '), ops = [];
-      const op = (k, texto, porque) => ops.push(k ? { texto, bien: true } : { texto, porque });
-      op(tipo === 'R' || tipo === 'K', 'Ruffini', tipo === 'H' ? 'La tabla de Ruffini necesita un divisor de primer grado, y este es de segundo.' : 'Ruffini también sirve, pero calcula todo el cociente. Aquí basta con el resto.');
-      op(tipo === 'H', 'Horner', tipo === 'T' ? 'Horner da cociente y resto. Aquí solo piden el resto, y hay un camino más corto.' : 'Horner también sirve, pero con un divisor de primer grado la tabla de Ruffini es más corta.');
-      op(tipo === 'T', 'Teorema del resto', 'El teorema del resto no da el cociente, y aquí también lo piden.');
-      const numero = { pregunta: '¿Con qué número trabajas?', opciones: [
+      while (++z < 4000 && ((z < 3000 && huecos(D) !== quiero) || huecos(D) > 2 || !D[D.length - 1] || D.some(x => abs(x) > 15) || mcd(d[0], d[1]) > 1));
+      const [c, b] = d, n = D.length - 1, faltan = D.map((x, i) => (x ? '' : pot('x', n - i))).filter(Boolean), H = faltan.length;
+      const raiz = c === 1 ? n0(-b) : `${b < 0 ? '' : '−'}${abs(b)}/${c}`, contra = c === 1 ? n0(b) : `${b < 0 ? '−' : ''}${abs(b)}/${c}`, L = l => l.map(n0).join(';  ');
+      const sinCeros = D.filter(x => x), unCero = D.filter((x, i) => x || i === D.indexOf(0)), sobra = [...D.slice(0, 2), 0, ...D.slice(2)], cambiados = D.map((x, i) => (i ? -x : x));
+      const fila = { pregunta: '¿Qué coeficientes del dividendo van en la fila?', opciones: [
+        { ec: [L(D)], bien: true },
+        H ? { ec: [L(sinCeros)], porque: H === 1 ? `Falta ${faltan[0]}: su lugar se llena con un 0.` : `Faltan ${faltan[0]} y ${faltan[1]}: cada lugar se llena con un 0.` }
+          : { ec: [L(sobra)], porque: `No falta ninguna potencia, de ${pot('x', n)} al número. Ese 0 sobra.` },
+        H === 2 ? { ec: [L(unCero)], porque: `Faltan dos potencias, ${faltan[0]} y ${faltan[1]}. Ahí hay un solo 0.` }
+          : { ec: [L(cambiados)], porque: 'Los coeficientes del dividendo van con su propio signo.' }] };
+      const numero = { pregunta: '¿Qué número va en la esquina de la tabla?', opciones: [
         { texto: raiz, bien: true }, { texto: contra, porque: `Con ${contra}, el divisor vale ${n0(2 * b)}, no 0.` },
         { texto: c === 1 ? '0' : n0(-b), porque: c === 1 ? `Con x = 0, el divisor vale ${n0(b)}. Buscas el número que lo anula.` : `Con ${n0(-b)}, el divisor vale ${n0(c * -b + b)}, no 0. Falta dividir entre ${c}.` }] };
-      const fila = { pregunta: '¿Qué coeficientes del dividendo escribes?', opciones: [
-        { ec: [L(D)], bien: true },
-        { ec: [L(D.filter(x => x))], porque: 'Falta una potencia de x: su lugar se llena con un 0.' },
-        { ec: [L(D.map((x, i) => (i ? -x : x)))], porque: 'Los coeficientes del dividendo van con su propio signo.' }] };
-      const pasos = [{ pregunta: '¿Qué método conviene?', opciones: ops }];
+      const pasos = [fila];
       if (tipo === 'H') pasos.push({ pregunta: '¿Qué números van en la columna del divisor?', opciones: [
         { ec: [L([1, -d[1], -d[2]])], bien: true },
         { ec: [L(d)], porque: 'En el esquema de Horner, el divisor cambia de signo, menos el primero.' },
-        { ec: [L(d.map(x => -x))], porque: 'El primer coeficiente se queda como está. Solo cambian los demás.' }] }, fila);
-      else { pasos.push(numero); if (tipo !== 'T') pasos.push(fila); }
+        { ec: [L(d.map(x => -x))], porque: 'El primer coeficiente se queda como está. Solo cambian los demás.' }] });
+      else pasos.push(numero);
       if (tipo === 'K') pasos.push({ pregunta: 'La tabla da un cociente. ¿Qué le haces?', opciones: [
-        { texto: `Dividirlo entre ${c}`, bien: true }, { texto: 'Nada: ya es el cociente', porque: `La tabla dividió entre x ${sg(b)} ${abs(b)}/${c}. El divisor es ${c} veces eso.` },
+        { texto: `Dividir solo el cociente entre ${c}`, bien: true }, { texto: 'Nada: ya es el cociente', porque: `La tabla dividió entre x ${sg(b)} ${abs(b)}/${c}. El divisor es ${c} veces eso.` },
         { texto: `Dividir entre ${c} también el resto`, porque: 'El resto sale tal cual. Solo se divide el cociente.' }] });
-      return { pide: tipo === 'T' ? 'Halla solo el resto de la división.' : 'Halla el cociente y el resto.', clave: `${tipo}${D}/${d}`, noSeLee: 'las respuestas son métodos y filas de números',
+      return { pide: `Vas a dividir con ${tipo === 'H' ? 'Horner' : 'Ruffini'}. Prepara la tabla.`, clave: `${tipo}${D}/${d}`, vale: x => ev(D, x) / ev(d, x), valores: UNA,
         comprobar: () => { const x = divide(D, d); return x.q.every((y, i) => abs(y - q[i]) < 1e-9) && x.r.length === r.length && x.r.every((y, i) => abs(y - r[i]) < 1e-9); },
         expresion: [`(${pol(D)}) `, `÷ ${tipo === 'H' ? `(${pol(d)})` : bin(ter(c, 'x'), b)}`],
-        pasos, cierre: tipo === 'T' ? { texto: 'Se reemplaza ese número en el dividendo, y lo que sale es el resto.', ec: [`Resto = ${n0(r[0])}`] } : { texto: 'Desde aquí, todo es seguir la tabla.', ec: ['q = ', pol(q), ';   r = ', pol(r)] } };
+        pasos, cierre: { texto: 'Con la fila y los números del divisor en su sitio, lo demás es seguir la tabla.', ec: ['q = ', pol(q) || '0', ';   r = ', pol(r)] } };
     } };
 
   const lugar = { id: 'termino-de-un-lugar', nombre: 'Un término del cociente notable',
     senal: 'Cada exponente del dividendo es el del divisor multiplicado por un mismo número.',
-    regla: [{ sub: ['t', 'k'] }, ' = ', { sup: ['x', 'n − k'] }, ' · ', { sup: ['a', 'k − 1'] }],
+    regla: ['Entre x ± y:   ', { sub: ['t', 'k'] }, ' = ', { sup: ['x', 'n − k'] }, ' · ', { sup: ['y', 'k − 1'] }],
     generar(rng) {
       let p, q, N; do { p = rng.entero(2, 5); q = rng.entero(1, 4); N = rng.entero(5, 10); } while (p === q || p * N > 40);
       const k = rng.entero(3, N - 1), s = signo(rng), dv = s, dd = s < 0 ? -1 : N % 2 ? 1 : -1, sgn = s > 0 && k % 2 === 0 ? -1 : 1, B = (l, e, n) => (e === 1 ? eleva(l, n) : eleva(`(${pot(l, e)})`, n)), P = (l, e, n) => (n === 0 ? [] : n === 1 ? [pot(l, e)] : [B(l, e, n)]);
@@ -158,7 +159,7 @@
     } };
 
   const fila = { id: 'suma-que-es-division', nombre: 'La suma que esconde una división',
-    senal: 'Las potencias bajan siempre lo mismo hasta 1, con coeficientes 1 o signos alternados.',
+    senal: 'Los exponentes bajan siempre lo mismo hasta llegar al número 1, y los signos son todos + o se alternan.',
     regla: [e2('x'), ' + x + 1 = ', { frac: [[{ sup: ['x', '3'] }, ' − 1'], ['x − 1']] }],
     generar(rng) {
       const p = rng.entero(1, 3), N = rng.entero(4, p === 1 ? 7 : 6), alt = rng.moneda(), l = rng.elegir(['x', 'a', 'm']), X = pot(l, p), w = alt ? 1 : -1, dd = alt && N % 2 ? 1 : -1, t = Array.from({ length: N }, (_, i) => [alt && i % 2 ? -1 : 1, pot(l, p * (N - 1 - i))]);
@@ -201,25 +202,35 @@
         cierre: { texto: `Con P(${n0(s)}) = 0 sale la segunda ecuación, y el sistema da las dos letras.`, ec: [`${L[0]} = ${n0(M)};   ${L[1]} = ${n0(N)}`] } };
     } };
 
-  const dosRestos = { id: 'dos-restos-conocidos', nombre: 'De dos restos sale el tercero',
-    senal: 'Dan los restos entre dos binomios y piden el resto entre su producto.',
-    regla: ['Entre un divisor de grado 2, el resto es ax + b'],
+  const dosRestos = { id: 'dos-restos-conocidos', nombre: 'De los restos conocidos sale otro',
+    senal: 'Dan los restos entre varios binomios y piden el resto entre el producto de todos.',
+    regla: ['Divisor de grado 2: resto mx + n.   De grado 3: mx² + nx + p'],
     generar(rng) {
-      let r, s, a, b; do { r = signo(rng) * rng.entero(1, 3); s = signo(rng) * rng.entero(1, 4); a = signo(rng) * rng.entero(1, 4); b = signo(rng) * rng.entero(1, 7); } while (r === s || r === -s || !(a * r + b) || !(a * s + b));
-      const A = a * r + b, B = a * s + b, R = (u, v) => pol([u, v]), e = (k, V, w = 1) => `${suma([k, 'a'], [w, 'b']).join('')} = ${n0(V)}`;
-      return { pide: `P(x) deja resto ${n0(A)} entre ${mas('x', -r)} y resto ${n0(B)} entre ${mas('x', -s)}. Halla el resto de esta división.`, clave: `${[r, s, a, b]}`, noSeLee: 'P(x) no se conoce',
-        comprobar: () => { const q = [3, -1, 2], d = [1, -(r + s), r * s], D = [0, 0, 0, 0, 0]; d.forEach((x, i) => q.forEach((y, j) => { D[i + j] += x * y; })); D[3] += a; D[4] += b; return ev(D, r) === A && ev(D, s) === B && R(...divide(D, d).r) === R(a, b); },
-        expresion: [`P(x) ÷ [${bin('x', -r)}${bin('x', -s)}]`],
+      const tres = rng.entero(1, 3) === 1; let r, s, t, a, b, c;
+      do { r = signo(rng) * rng.entero(1, tres ? 2 : 3); s = signo(rng) * rng.entero(1, tres ? 2 : 4); t = signo(rng) * rng.entero(1, 3); a = signo(rng) * rng.entero(1, tres ? 2 : 4); b = signo(rng) * rng.entero(1, tres ? 4 : 7); c = signo(rng) * rng.entero(1, 6); }
+      while (r === s || (tres ? r === t || s === t : r === -s) || (tres ? [r, s, t].some(z => !(a * z * z + b * z + c)) : !(a * r + b) || !(a * s + b)));
+      const cs = tres ? [a, b, c] : [a, b], rs = tres ? [r, s, t] : [r, s], L = tres ? ['m', 'n', 'p'] : ['m', 'n'], V = rs.map(z => ev(cs, z)), R = l => pol(l);
+      // La ecuación que da x = k: los coeficientes de m, n (y p) son potencias de k.
+      const e = (k, v, w = 1) => `${suma(...L.map((l, i) => [(i === L.length - 2 ? w : 1) * k ** (L.length - 1 - i), l])).join('')} = ${n0(v)}`;
+      const d = rs.reduce((p, z) => { const o = [...p, 0]; p.forEach((x, i) => { o[i + 1] -= z * x; }); return o; }, [1]), divisor = rs.map(z => bin('x', -z)).join('');
+      const forma = z => (z === 0 ? 'm' : z === 1 ? 'mx + n' : z === 2 ? 'mx² + nx + p' : 'mx³ + nx² + px + q'), g = rs.length;
+      const otras = rs.slice(1).map((z, i) => e(z, V[i + 1])), malas = tres ? [[a, -b, c], [-a, b, c]] : [[a, -b], [-a, b]];
+      return { pide: tres ? `P(x) deja resto ${n0(V[0])} entre ${mas('x', -r)}, ${n0(V[1])} entre ${mas('x', -s)} y ${n0(V[2])} entre ${mas('x', -t)}. Halla el resto de:` : `P(x) deja resto ${n0(V[0])} entre ${mas('x', -r)} y resto ${n0(V[1])} entre ${mas('x', -s)}. Halla el resto de esta división.`,
+        clave: `${rs}|${cs}`, noSeLee: 'P(x) no se conoce',
+        comprobar: () => { const q = [3, -1, 2], D = Array(d.length + q.length - 1).fill(0); d.forEach((x, i) => q.forEach((y, j) => { D[i + j] += x * y; })); cs.forEach((x, i) => { D[D.length - cs.length + i] += x; }); return rs.every((z, i) => ev(D, z) === V[i]) && R(divide(D, d).r) === R(cs); },
+        expresion: [`P(x) ÷ [${divisor}]`],
         pasos: [
           { pregunta: '¿Qué forma tiene ese resto?', opciones: [
-            { ec: ['ax + b'], bien: true }, { ec: ['a'], porque: 'Un número solo es seguro si el divisor es de primer grado. Este es de segundo.' }, { ec: ['ax² + bx + c'], porque: 'El resto tiene grado menor que el divisor: no puede llevar x².' }] },
+            { ec: [forma(g - 1)], bien: true },
+            { ec: [forma(g - 2)], porque: tres ? 'Eso alcanza con un divisor de grado 2. Este es de grado 3, y su resto puede llevar x².' : 'Un número solo es seguro si el divisor es de primer grado. Este es de segundo.' },
+            { ec: [forma(g)], porque: `El resto tiene grado menor que el divisor: no puede llevar ${pot('x', g)}.` }] },
           { pregunta: `Con x = ${n0(r)}, ¿qué ecuación sale?`, opciones: [
-            { ec: [e(r, A)], bien: true }, { ec: [e(r, 0)], porque: `Lo que vale 0 es el divisor. P(${n0(r)}) es el resto que te dieron, ${n0(A)}.` },
-            { ec: [e(-r, A)], porque: `El divisor ${mas('x', -r)} se anula con x = ${n0(r)}: ese número multiplica a a.` }] },
-          { pregunta: `Con x = ${n0(s)} sale ${e(s, B)}. ¿Cuál es el resto?`, opciones: [
-            { ec: [R(a, b)], bien: true }, { ec: [R(a, -b)], porque: `Prueba con x = ${n0(r)}: tiene que dar ${n0(A)} y da ${n0(a * r - b)}.` },
-            { ec: [R(-a, b)], porque: `Prueba con x = ${n0(r)}: tiene que dar ${n0(A)} y da ${n0(-a * r + b)}.` }] }],
-        cierre: { texto: 'Cada resto conocido da una ecuación, y con dos basta para hallar a y b.' } };
+            { ec: [e(r, V[0])], bien: true }, { ec: [e(r, 0)], porque: `Lo que vale 0 es el divisor. P(${n0(r)}) es el resto que te dieron, ${n0(V[0])}.` },
+            { ec: [e(r, V[0], -1)], porque: `El divisor ${mas('x', -r)} se anula con x = ${n0(r)}: ese número va en lugar de x, con su signo.` }] },
+          { pregunta: tres ? 'Las otras dos salen igual. ¿Qué resto cumple las tres?' : `Con x = ${n0(s)} sale ${otras[0]}. ¿Cuál es el resto?`, opciones: [
+            { ec: [R(cs)], bien: true },
+            ...malas.map(l => ({ ec: [R(l)], porque: `Prueba con x = ${n0(r)}: tiene que dar ${n0(V[0])} y da ${n0(ev(l, r))}.` }))] }],
+        cierre: { texto: tres ? 'Cada resto conocido da una ecuación, y con tres se hallan m, n y p.' : 'Cada resto conocido da una ecuación, y con dos basta para hallar m y n.', ...(tres ? { ec: [otras.join(';   ')] } : {}) } };
     } };
 
   return { unidad: 'algebra.division-de-polinomios', familias: [resto, potencia, metodo, lugar, fila, divisible, dosRestos] };

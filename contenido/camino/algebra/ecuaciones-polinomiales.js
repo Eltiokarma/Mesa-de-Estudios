@@ -66,7 +66,8 @@
           { pregunta: `Si suman 0, ¿a qué equivale la suma de ${cubos ? 'cubos' : 'cuadrados'}?`, opciones: cubos ? [
             { ec: [`3${pr}`], bien: true, vale: (x, y, z) => 3 * x * y * z },
             { ec: ['0'], vale: () => 0, porque: 'Suman 0 las raíces, no sus cubos. Prueba con 1, 2 y −3: sus cubos suman −18.' },
-            { ec: [pr], vale: (x, y, z) => x * y * z, porque: 'Falta el 3. Prueba con 1, 2 y −3: sus cubos suman −18 y su producto es −6.' }] : [
+            { ec: [pr], vale: (x, y, z) => x * y * z, porque: 'Falta el 3. Prueba con 1, 2 y −3: sus cubos suman −18 y su producto es −6.' },
+            { ec: [`−3${pr}`], vale: (x, y, z) => -3 * x * y * z, porque: 'El signo no cambia. Prueba con 1, 2 y −3: sus cubos suman −18, igual que 3 · 1 · 2 · (−3).' }] : [
             { ec: [`−2${dos}`], bien: true, vale: (x, y, z) => -2 * (x * y + x * z + y * z) },
             { ec: ['0'], vale: () => 0, porque: 'Suman 0 las raíces, no sus cuadrados, que nunca son negativos.' },
             { ec: [`2${dos}`], vale: (x, y, z) => 2 * (x * y + x * z + y * z), porque: 'El cuadrado de la suma es 0, así que los dobles productos pasan al otro lado con signo menos.' }],
@@ -89,9 +90,9 @@
         expresion: eq,
         pasos: [
           { pregunta: `¿Qué cumplen dos raíces ${op ? 'opuestas' : 'inversas'}?`, opciones: [
-            { texto: op ? 'Suman 0' : 'Su producto es 1', bien: true },
-            { texto: op ? 'Su producto es 1' : 'Suman 0', porque: op ? 'Eso cumplen las inversas, como 2 y 1/2. Con 3 y −3, el producto es −9.' : 'Eso cumplen las opuestas, como 3 y −3. Con 2 y 1/2, la suma es 5/2.' },
-            { texto: op ? 'Su producto es 0' : 'Suman 1', porque: op ? 'Un producto 0 pide que una raíz sea 0.' : 'Prueba con 2 y 1/2: suman 5/2. Lo que da 1 es otra cuenta.' }] },
+            { texto: op ? 'Su suma es 0' : 'Su producto es 1', bien: true },
+            { texto: op ? 'Su producto es 1' : 'Su suma es 0', porque: op ? 'Eso cumplen las inversas, como 2 y 1/2. Con 3 y −3, el producto es −9.' : 'Eso cumplen las opuestas, como 3 y −3. Con 2 y 1/2, la suma es 5/2.' },
+            { texto: op ? 'Su suma es 1' : 'Su producto es −1', porque: op ? 'Prueba con 3 y −3: suman 0, no 1.' : 'Prueba con 2 y 1/2: su producto es 1, positivo.' }] },
           { pregunta: '¿Qué condición sale en la ecuación?', opciones: [
             { texto: op ? 'El coeficiente de x es 0' : 'El primero y el último coeficiente son iguales', marca: op ? 'b' : 'c', bien: true },
             { texto: op ? 'El término independiente es 0' : 'El último coeficiente es 1', marca: op ? 'c' : 'a', porque: op ? 'Con término independiente 0, una raíz sería 0. La suma depende del coeficiente de x.' : `El producto es el último entre el primero. Para que dé 1, el último tiene que ser ${a}.` },
@@ -140,7 +141,7 @@
           { pregunta: '¿Qué cambio la vuelve de segundo grado?', opciones: [
             { ec: ['u = x²'], bien: true }, { ec: ['u = x⁴'], porque: 'Entonces x² sería la raíz de u. Elige la potencia que, al cuadrado, da la otra.' }, { ec: ['u = 2x'], porque: 'El doble de x no es su cuadrado: con eso no se reemplaza ningún término.' }] },
           { pregunta: 'Con u, ¿cómo se factoriza?', opciones: [
-            { ec: [F(u, v)], bien: true }, { ec: [F(-u, -v)], porque: `Revisa el término del medio: tiene que dar ${n0(b)}u, y ahí da ${n0(-b)}u.` },
+            { ec: [F(u, v)], bien: true }, { ec: [F(-u, -v)], porque: `Revisa el término del medio: tiene que dar ${b < 0 ? '−' : ''}${ter(b, 'u')}, y ahí da ${b < 0 ? '' : '−'}${ter(b, 'u')}.` },
             { ec: [F(u, -v)], porque: `Revisa el último término: el producto tiene que dar ${n0(c)}, y ahí da ${n0(-c)}.` }] },
           { pregunta: `Salen u = ${n0(u)} y u = ${n0(v)}. ¿Cuántas x reales hay?`, opciones: [
             { texto: n ? `${n}` : 'Ninguna', bien: true },
