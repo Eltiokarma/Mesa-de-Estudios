@@ -52,7 +52,8 @@
     if (caso === 'caja') return { w: base * 1.25 + 8, h: alto + 14, c: [0, alto / 2, 0] };
     return { w: base + 1.3, h: alto + 1, c: [0, alto / 2, -0.3] };
   }
-  // El encuadre sigue a la figura, pero solo en parte: al crecer k, el objeto también se ve más grande.
+  // El encuadre (con la escala, para no perder el giro del alumno) sigue a la figura solo en parte: al crecer k, el
+  // objeto también se ve más grande.
   function encuadre(caso, g, k) {
     const r = n => { const q = cuadro(caso, H0[caso] * n * Math.cos(g * RAD), H0[caso] * n * Math.sin(g * RAD)); return Math.max(q.w, q.h * 1.2); };
     return 0.6 * r(k) + 0.4 * r(2);
@@ -73,10 +74,9 @@
     const Q = arriba ? [C[0], P[1], C[2]] : [P[0], C[1], P[2]];
     const chico = { op: co * s, hip: h * s };
     const mide = x => `${f(x, caso === 'caja' ? 1 : 2)} ${un}`;
-    const pt = PARTE[caso], q = cuadro(caso, base, alto), escala = 2.6 / H0[caso];
+    const pt = PARTE[caso], q = cuadro(caso, base, alto), escala = 4.2 / encuadre(caso, g, k);
     const datos = {
       escena: caso, caso, arriba, k, g, u, A, B, C, base, alto, h, escala, centro: q.c, vista: VISTA[caso],
-      distancia: Math.max(4.4, encuadre(caso, g, k) * escala * 1.42),
       lados: [
         { id: 'base', de: A, a: C, papel: arriba ? 'CO' : 'CA', color: arriba ? 'c-o' : 'c-i', rotulo: `${arriba ? 'CO' : 'CA'} = ${mide(base)}` },
         { id: 'alto', de: C, a: B, papel: arriba ? 'CA' : 'CO', color: arriba ? 'c-i' : 'c-o', rotulo: `${arriba ? 'CA' : 'CO'} = ${mide(alto)}` },

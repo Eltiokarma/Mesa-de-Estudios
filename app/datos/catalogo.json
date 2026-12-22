@@ -5904,7 +5904,9 @@
       "archivo": "/contenido/teoria/trigonometria/razones-trigonometricas-agudas.js",
       "requiere": [
        "/nucleo/kit/piezas/triangulo.js",
-       "/nucleo/kit/piezas/trig-objeto.js"
+       "/nucleo/kit/piezas/trig-objeto.js",
+       "/nucleo/razones3d.js",
+       "/nucleo/kit/piezas/trig-razones-3d.js"
       ],
       "ideas": 5,
       "titulos": {
