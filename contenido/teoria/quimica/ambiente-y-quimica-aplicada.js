@@ -875,7 +875,7 @@
         logrado: val => val.caso === 'smog' && val.n > 0 && cielo(val).cuenta === cielo(val).total,
         bien: 'Al comienzo los cerros hacen sombra; con el sol alto, todo el valle recibe luz.',
         pista: 'Espera a que el sol suba por encima del cerro de la derecha.' },
-      { texto: 'Guarda dos casos con O₃ a la vista: uno en la capa de ozono y otro en el smog.',
+      { texto: 'Guarda dos casos con O₃: uno de la capa de ozono y otro del smog.',
         logrado: (val, gs) => gs.some(g => g.caso === 'ozono' && cielo(g).cuenta < cielo(g).total) && gs.some(g => g.caso === 'smog' && cielo(g).cuenta > 0),
         bien: 'Es la misma molécula: arriba filtra el ultravioleta; junto al suelo irrita.',
         pista: 'En el smog, pausa cuando ya haya moléculas turquesa y guarda.' },
