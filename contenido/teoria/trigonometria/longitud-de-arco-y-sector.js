@@ -44,10 +44,13 @@
  *     da dos vueltas?
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
-  if (typeof module === 'object' && module.exports) module.exports = def;
+  const nodo = typeof module === 'object' && module.exports;
+  // nucleo/enrollar3d.js calcula la mesa 3D «Del papel al cono» (Mesa 6, 17 dic); se busca al usarlo.
+  const E3 = nodo ? require('../../../nucleo/enrollar3d.js') : null;
+  const def = fabrica(nodo ? require('../../../nucleo/kit/kit.js') : root.Kit, () => E3 || root.Enrollar3D);
+  if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, Enrollar3D) {
   'use strict';
   const f = (x, d = 2) => Kit.formatear(x, d);
   // Un número que acompaña a π, sin escribir el 1 (texto-crudo: «1π m» → «π m»).
@@ -2002,7 +2005,8 @@
   // colección guarda { mesa, valores }; docs/teoria.md §4b); sus rangos cambian.
   // ====================================================================================================================
   const casi = (a, b) => Math.abs(a - b) < 1e-9;
-  const areaAb = v => v.g * RAD * v.r * v.r / 2;
+  // La mesa 3D: el motor arma la escena (con t = 100, el cono cerrado, si el caso no trae t).
+  const cono3d = v => Enrollar3D().escena(v);
   // Una rueda de radio r rueda por fuera (o por dentro) de una fija de radio R; su centro recorre p grados alrededor. Sin
   // deslizar, la marca gira p·(R + r)/r por fuera y −p·(R − r)/r por dentro. Dibujo en trig-plano (centro de la fija en
   // el origen): la fija en tinta, el camino del centro en turquesa, la marca de la que rueda en naranja.
@@ -2025,6 +2029,57 @@
     ? { objeto: 'engranajes', r1: v.ra, r2: v.rb, g1: -v.ga, rot: { r1: `r₁ = ${v.ra} cm`, r2: `r₂ = ${v.rb} cm`, t1: `${v.ga}°`, t2: `${f(giroB(v))}°` } }
     : { objeto: 'bici', r1: v.ra, r2: v.rb, n1: v.ga / 360, rot: { r1: `r₁ = ${v.ra} cm`, r2: `r₂ = ${v.rb} cm` } });
   const LAB = [
+    // Mesa 3D «Del papel al cono» (Mesa 6, 17 dic 2026; docs/3d.md). Era «El abanico, libre» (sector-completo): conserva
+    // su id (la colección de los alumnos depende de él), sus controles θ y r, y lo que enseñaba (el arco s y el área A del
+    // sector), y suma lo que el 3D explica: enrollado, el arco se vuelve el borde de la boca (s = 2π · radio de la boca),
+    // el radio r se vuelve el lado del cono y A es su área por fuera. Cada ángulo arma un objeto real (barquillo, gorro,
+    // canchita, embudo, lámpara). Todo sale de nucleo/enrollar3d.js (con pruebas); la pieza trig-enrollar-3d solo dibuja.
+    // Exploración libre, sin predicciones. Rangos nuevos: θ de 30° a 330° y r de 12 a 36 cm, para que la boca, el arco y
+    // el área salgan exactos en toda la grilla.
+    {
+      id: 'sector-completo', titulo: 'Del papel al cono', pieza: 'trig-enrollar-3d',
+      consigna: ['El papel se enrolla solo. Cambia su ángulo ', th, ' y su radio ', r, ': el arco ', s, ' se vuelve el borde de la boca.'],
+      voz: 'Cada ángulo arma otra cosa: barquillo, gorro, canchita, embudo o lámpara.',
+      controles: [
+        { id: 'g', etiqueta: 'θ', color: 'c-h', min: 30, max: 330, paso: 30, inicio: 120, unidad: '°', decimales: 0 },
+        { id: 'r', etiqueta: 'r', color: 'c-o', min: 12, max: 36, paso: 6, inicio: 30, unidad: 'cm', decimales: 0 },
+        { id: 't', etiqueta: 'Enrollado', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 16, modo: 'rebota' } },
+      ],
+      dibujo: val => ({ pieza: 'trig-enrollar-3d', datos: cono3d(val).datos, estado: {} }),
+      lectura: val => {
+        const e = cono3d(val), c = e.cono;
+        return jN([`${e.nombre}: `, s, ` = ${fpi(c.sPi)} cm = 2π · ${f(c.rho)} cm; `, A, ` = ${fpi(c.APi)} cm²`]);
+      },
+      invitaciones: [
+        { texto: 'Arma un cono con una boca de 12 cm de radio.',
+          logrado: val => casi(cono3d(val).cono.rho, 12),
+          bien: 'El arco da la vuelta a la boca: s = 2π · 12 cm = 24π cm.',
+          pista: 'La boca es la parte θ/360° del papel: con 180°, la mitad de r.',
+          testigo: [{ g: 180, r: 24, t: 100 }] },
+        { texto: 'Arma un embudo con una boca de 20 cm de radio.',
+          logrado: val => cono3d(val).objeto === 'embudo' && casi(cono3d(val).cono.rho, 20),
+          bien: '240° son dos tercios de vuelta: la boca mide dos tercios de r.',
+          pista: 'El embudo sale con 240° o 270°.',
+          testigo: [{ g: 240, r: 30, t: 100 }] },
+        { texto: 'Guarda dos conos con la misma boca: uno alto y otro chato.',
+          logrado: (val, gs) => (gs || []).some(a => casi(cono3d(a).cono.rho, cono3d(val).cono.rho) && Math.abs(cono3d(a).cono.h - cono3d(val).cono.h) >= 10),
+          bien: 'Misma boca, mismo arco: con menos ángulo y más radio, el cono sube.',
+          testigo: [{ g: 120, r: 36, t: 100 }, { g: 240, r: 18, t: 100 }] },
+        { texto: 'Guarda el mismo papel abierto 90° y 180°, y compara las bocas.',
+          logrado: (val, gs) => (val.g === 90 || val.g === 180) && (gs || []).some(a => a.r === val.r && a.g === 270 - val.g),
+          bien: 'Doble ángulo, doble arco: la boca mide el doble.',
+          testigo: [{ g: 90, r: 24, t: 100 }, { g: 180, r: 24, t: 100 }] },
+        { texto: 'Guarda dos conos del mismo ángulo: uno con cuatro veces el papel del otro.',
+          logrado: (val, gs) => (gs || []).some(a => a.g === val.g && (casi(cono3d(a).cono.A, 4 * cono3d(val).cono.A) || casi(cono3d(val).cono.A, 4 * cono3d(a).cono.A))),
+          bien: 'El doble de radio da cuatro veces el área: r entra dos veces en A.',
+          testigo: [{ g: 120, r: 12, t: 100 }, { g: 120, r: 24, t: 100 }] },
+        { texto: 'Haz una pantalla de lámpara de menos de 10 cm de alto.',
+          logrado: val => cono3d(val).objeto === 'lampara' && cono3d(val).cono.h < 10,
+          bien: 'Casi todo el círculo: el papel apenas se levanta y el cono queda chato.',
+          pista: 'Con 300° o 330°, prueba un radio chico.',
+          testigo: [{ g: 330, r: 24, t: 100 }] },
+      ],
+    },
     {
       id: 'arco-columpio', titulo: 'El columpio, libre', pieza: OB,
       consigna: 'Mueve la cadena y cambia su largo. La lectura da el arco del asiento.',
@@ -2038,21 +2093,6 @@
         { texto: 'Haz que el arco mida justo lo mismo que la cadena.', logrado: val => casi(val.t, 1), bien: 'Un arco de una cadena: 1 rad, con cualquier cadena.' },
         { texto: 'Logra un arco de 2 m con una cadena que no mida 2 m.', logrado: val => casi(val.t * val.r, 2) && !casi(val.r, 2), bien: 'Con 2,5 m de cadena bastan 0,8 rad: 0,8 · 2,5 = 2.' },
         { texto: 'Guarda dos casos con el mismo arco y cadenas distintas.', logrado: (val, gs) => (gs || []).some(a => casi(a.t * a.r, val.t * val.r) && !casi(a.r, val.r)) },
-      ],
-    },
-    {
-      id: 'sector-completo', titulo: 'El abanico, libre', pieza: OB,
-      consigna: 'Abre el abanico y cambia el largo de sus varillas. La lectura da su arco y el área del papel.',
-      controles: [
-        { id: 'g', etiqueta: 'θ', color: 'c-h', min: 15, max: 180, paso: 15, inicio: 60, unidad: '°', decimales: 0 },
-        { id: 'r', etiqueta: 'r', color: 'c-o', min: 10, max: 40, paso: 5, inicio: 20, unidad: 'cm', decimales: 0 },
-      ],
-      dibujo: val => ({ datos: abanico(val.g, { r: `r = ${val.r} cm`, t: `${val.g}°`, s: `s = ${piFrac(val.g * val.r, 180)} cm`, A: `A = ${piFrac(val.g * val.r * val.r, 360)} cm²` }, { r: val.r }), estado: {} }),
-      lectura: val => jN([s, ` = ${piFrac(val.g * val.r, 180)} cm; `, A, ` = ${piFrac(val.g * val.r * val.r, 360)} cm²`]),
-      invitaciones: [
-        { texto: 'Abre media vuelta un abanico de 20 cm.', logrado: val => val.g === 180 && val.r === 20, bien: 'Medio círculo de 20 cm: 200π cm².' },
-        { texto: 'Logra un papel de 200π cm² de dos maneras distintas.', logrado: (val, gs) => casi(areaAb(val), 200 * PI) && (gs || []).some(a => casi(areaAb(a), 200 * PI) && (a.g !== val.g || a.r !== val.r)), testigo: [{ g: 180, r: 20 }, { g: 45, r: 40 }], bien: 'Media vuelta con 20 cm, o 1/8 de vuelta con 40 cm.' },
-        { texto: 'Guarda dos abanicos del mismo ángulo: uno con cuatro veces el papel del otro.', logrado: (val, gs) => (gs || []).some(a => a.g === val.g && (casi(areaAb(a), 4 * areaAb(val)) || casi(areaAb(val), 4 * areaAb(a)))), bien: 'Cuatro veces el papel: el doble de varilla.' },
       ],
     },
     {
@@ -2120,7 +2160,7 @@
     version: '0.2.1',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/trig-arco.js', '/nucleo/kit/piezas/trig-plano.js'],
+    requiere: ['/nucleo/kit/piezas/trig-arco.js', '/nucleo/kit/piezas/trig-plano.js', '/nucleo/enrollar3d.js', '/nucleo/kit/piezas/trig-enrollar-3d.js'],
     historia: {
       texto: 'Arquímedes comparó el círculo con un triángulo: la altura es el radio y la base, la circunferencia estirada. Por eso un sector mide medio arco por radio. La fórmula con radianes es moderna, no la escribió él; pero conserva su idea: el radio entra una vez en el arco y dos veces en el área.',
       pregunta: '¿Por qué el radio aparecería una vez en el arco y dos en el área?',
@@ -2130,7 +2170,7 @@
     letras: { 'θ': 'el ángulo central (en las fórmulas, en radianes)', r: 'un radio', s: 'la longitud de arco', A: 'el área',
       h: 'el ancho del trapecio circular', n: 'número de vueltas', d: 'lo que avanza el centro de la rueda' },
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov): una por idea, ninguna en «Más mesas del tema».
-    laboratorioIdeas: { 'arco-columpio': ['arco'], 'sector-completo': ['sector'], 'limpia-libre': ['trapecio-circular'], rodea: ['vueltas-rueda'], 'faja-libre': ['faja-y-eje'] },
+    laboratorioIdeas: { 'arco-columpio': ['arco'], 'sector-completo': ['arco', 'sector'], 'limpia-libre': ['trapecio-circular'], rodea: ['vueltas-rueda'], 'faja-libre': ['faja-y-eje'] },
     ideas: [arco, sectorIdea, trapecio, vueltasIdea, fajaIdea],
     glosario: [
       { termino: 'longitud de arco', simbolo: 's', medida: 'cm', formas: ['longitud de arco', 'longitudes de arco'],

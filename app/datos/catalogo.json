@@ -5942,7 +5942,9 @@
       "archivo": "/contenido/teoria/trigonometria/longitud-de-arco-y-sector.js",
       "requiere": [
        "/nucleo/kit/piezas/trig-arco.js",
-       "/nucleo/kit/piezas/trig-plano.js"
+       "/nucleo/kit/piezas/trig-plano.js",
+       "/nucleo/enrollar3d.js",
+       "/nucleo/kit/piezas/trig-enrollar-3d.js"
       ],
       "ideas": 5,
       "titulos": {
