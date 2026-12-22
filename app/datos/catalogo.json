@@ -7059,7 +7059,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/arreglos-numericos.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-casillas.js"
+       "/nucleo/kit/piezas/rm-casillas.js",
+       "/nucleo/arreglos3d.js",
+       "/nucleo/kit/piezas/rm-arreglo-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -7070,7 +7072,7 @@
        "producto-magico": "Cuando las líneas multiplican",
        "piramide-de-sumas": "La pirámide de sumas"
       },
-      "terminos": 35
+      "terminos": 38
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/arreglos-numericos.js"
     },

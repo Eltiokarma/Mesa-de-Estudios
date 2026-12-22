@@ -31,10 +31,11 @@
  *   Duda que resuelve: «¿cuánto tiene que sumar cada fila si todavía no las armé?».
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
+  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit,
+    typeof module === 'object' && module.exports ? require('../../../nucleo/arreglos3d.js') : root.Arreglos3d);
   if (typeof module === 'object' && module.exports) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, A3) {
   'use strict';
   const PZ = 'rm-casillas';
   const f0 = v => Kit.formatear(v, 0);
@@ -2287,6 +2288,33 @@
     ],
   };
 
+  // Mesa 3D (Mesa 8; ideas 2 y 6): los números van en un cuerpo con volumen y parte de ellos, y de las sumas, queda detrás.
+  // Todo lo calcula nucleo/arreglos3d.js. No escribe en cuántas líneas entra cada número (es lo que se descubre en Predice 2).
+  const lecturaSolido = val => {
+    const r = A3.evaluar(val), f = A3.FIG[val.caso], rep = r.repetidos.length ? `; se repite el ${f0(r.repetidos[0])}` : '';
+    if (r.metas) return [`Melones que suman sus tres de abajo: ${f0(r.iguales)} de ${f0(r.total)}`];
+    if (r.parejo) return [S, ` = ${f0(r.S)} en ${f.fem ? 'las' : 'los'} ${f0(r.total)} ${f.plural}`, rep];
+    return [f.fem ? 'Caras que suman igual' : `${f.plural[0].toUpperCase()}${f.plural.slice(1)} que suman igual`, r.iguales > 1 ? `: ${f0(r.iguales)} de ${f0(r.total)}` : ': ninguno', rep];
+  };
+  const resuelto = (val, caso) => val.caso === caso && A3.evaluar(val).listo;
+  const mesaSolidos = {
+    id: 'numeros-con-volumen', titulo: 'Números por todos lados', pieza: 'rm-arreglo-3d',
+    consigna: 'Busca A, B y C para que todas las sumas cuadren. Gira la figura, también desde abajo: hay números que no se ven de frente.',
+    controles: [
+      { id: 'caso', etiqueta: 'Figura', opciones: [{ valor: 'cubo', texto: 'Cubo' }, { valor: 'pelota', texto: 'Pelota' }, { valor: 'yax', texto: 'Yax' }, { valor: 'melones', texto: 'Melones' }, { valor: 'farol', texto: 'Farol' }], inicio: 'cubo' },
+      ...['A', 'B', 'C'].map((q, k) => ({ id: q, etiqueta: q, color: 'c-h', min: 1, max: 9, paso: 1, inicio: [8, 6, 3][k], decimales: 0 })),
+    ],
+    dibujo: val => ({ datos: A3.escena(val), estado: {} }),
+    lectura: lecturaSolido,
+    invitaciones: [
+      { texto: 'En el cubo, consigue que las seis caras sumen igual.', logrado: val => resuelto(val, 'cubo'), bien: 'Las seis caras suman 18, también las que no veías de frente.', pista: 'Una cara ya tiene sus cuatro números: búscala detrás.' },
+      { texto: 'En la pelota, iguala los aros con los números del 1 al 6. Guarda dos maneras.', logrado: (val, g) => resuelto(val, 'pelota') && g.some(p => resuelto(p, 'pelota') && p.B !== val.B), bien: 'B y C se pueden cambiar de lugar, y los tres aros siguen iguales.', pista: 'Compara lo que suman dos números opuestos de la pelota.', testigo: [{ caso: 'pelota', A: 5, B: 3, C: 4 }, { caso: 'pelota', A: 5, B: 4, C: 3 }] },
+      { texto: 'Completa el yax con los números del 1 al 7 y sus ejes iguales.', logrado: val => resuelto(val, 'yax'), bien: 'Los tres ejes se cruzan en A y cada uno suma 14.', pista: 'Sin contar A, el eje del 6 y el 1 suma 7.' },
+      { texto: 'Haz que cada melón de arriba valga la suma de los tres que lo sostienen.', logrado: val => resuelto(val, 'melones'), bien: 'La pila cumple en sus dos pisos de arriba, por delante y por detrás.', pista: 'Empieza por el melón que ya muestra dos de sus tres números.' },
+      { texto: 'En el farol, consigue que las seis caras sumen igual.', logrado: val => resuelto(val, 'farol'), bien: 'Las seis caras suman 26 con los números del 1 al 12.', pista: 'Las caras de atrás y la de abajo ya están completas.' },
+    ],
+  };
+
   // ---------- Glosario (docs/teoria.md, 4d): de 2 a 4 términos por idea, con simple y 3 ejemplos ----------
   // Ningún ejemplo trae la respuesta de una predicción (15 de la idea 1; 10; 15 y 15,5; 5; 6; 23): regla glosario-predice.
   // «Cota» se mudó aquí desde Máximos y mínimos (va antes en la rama). «Vértice», «paridad», «producto» y «al cubo» se
@@ -2335,12 +2363,12 @@
     version: '0.4.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-casillas.js'],
+    requiere: ['/nucleo/kit/piezas/rm-casillas.js', '/nucleo/arreglos3d.js', '/nucleo/kit/piezas/rm-arreglo-3d.js'],
     letras: { T: 'el total de todos los números del reto', S: 'la suma común de cada línea', V: 'la suma de las esquinas (V de vértices)', c: 'el número de la casilla compartida o del centro', n: 'el orden del cuadrado: casillas por fila', a: 'una de dos casillas opuestas', b: 'la otra de dos casillas opuestas', P: 'el producto común de cada línea', x: 'el número de la casilla que se busca' },
     glosario: GLOSARIO,
-    laboratorio: [mesaReparto, mesaTri, mesaMagico],
+    laboratorio: [mesaSolidos, mesaReparto, mesaTri, mesaMagico],
     // A qué idea pertenece cada mesa (Gerson, 16 nov). Las ideas 2, 5 y 6 aportan su juego.
-    laboratorioIdeas: { 'reparto-libre': ['reparto-parejo'], 'triangulo-libre': ['mayor-suma'], 'magico-libre': ['suma-magica'] },
+    laboratorioIdeas: { 'numeros-con-volumen': ['vertices-dos-veces', 'piramide-de-sumas'], 'reparto-libre': ['reparto-parejo'], 'triangulo-libre': ['mayor-suma'], 'magico-libre': ['suma-magica'] },
     historia: {
       texto: 'Los cuadrados mágicos circularon por muchas culturas; en China se cuenta el Lo Shu, un 3 × 3 con los números del 1 al 9. En 1514, Durero grabó uno de 4 × 4 con el año en la fila de abajo. La suma de cada línea se conoce antes de llenar el tablero.',
       pregunta: '¿Qué no cambia aunque cambies los números de lugar?',
