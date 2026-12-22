@@ -31,7 +31,8 @@
   // Medidas de la escena, compartidas por el plano y el 3D.
   const TQ = { r: 0.85, y0: -0.95, alto: 1.7 };                       // tanque
   const EN = { contacto: -0.45, mesa: -1.2 };                          // engranajes: x del contacto
-  const MU = { x0: -1.4, y0: -0.85, z: 0.45, paso: 0.13, fila: 0.17 }; // bloque de trabajo
+  const MU = { y0: -0.85, z: 0.45, paso: 0.13, fila: 0.17 }; // bloque de trabajo
+  const x0De = d => 0.1 - Math.ceil(d.dias) * MU.paso / 2;            // el bloque queda centrado, dure lo que dure
   const LI = { pared: 1.45, metro: 0.45, cuadro: 0.3, y: 0.1 };        // linterna
 
   // Contorno de una rueda dentada, centrada en el origen: `z` dientes, radio `r` (donde se tocan las ruedas).
@@ -60,8 +61,8 @@
         s.push(`<polygon data-prueba="1" points="${p}" fill="${i ? OBJ.laton : OBJ.acero}" stroke="currentColor"/>`);
       });
     } else if (d.caso === 'muro') {
-      for (const [q, w] of d.cubos.slice(0, d.hechas).filter(c => c[2] === d.n - 1)) caja(MU.x0 + q * MU.paso, MU.y0 + w * MU.paso, 0.115, 0.115, `var(--c-h, ${VAR['c-h']})`);
-      caja(MU.x0, MU.y0, Math.ceil(d.dias) * MU.paso, d.h * MU.paso, 'none');
+      for (const [q, w] of d.cubos.slice(0, d.hechas).filter(c => c[2] === d.n - 1)) caja(x0De(d) + q * MU.paso, MU.y0 + w * MU.paso, 0.115, 0.115, `var(--c-h, ${VAR['c-h']})`);
+      caja(x0De(d), MU.y0, Math.ceil(d.dias) * MU.paso, d.h * MU.paso, 'none');
     } else {
       const xl = LI.pared - d.n * LI.metro, m = d.n * LI.cuadro / 2;
       caja(LI.pared, LI.y - 0.9, 0.06, 1.8, OBJ.pared); caja(xl - 0.4, LI.y - 0.08, 0.4, 0.16, OBJ.aceroOsc);
@@ -74,10 +75,10 @@
   const forma = d => JSON.stringify([d.caso, d.n, d.caso === 'muro' ? d.h : 0]);
   // Dónde va cada rótulo: a alturas separadas, para que no se pisen al girar.
   function sitios(d) {
-    if (d.caso === 'tanque') return [[0, 1.55, 0], [0, -1.35, 0], [0, 0.35, TQ.r]];
-    if (d.caso === 'engranajes') return [[EN.contacto + d.radios[1], d.radios[1] + 0.25, 0], [EN.contacto + d.radios[1], -0.02, 0.25], [EN.contacto - d.radios[0], -0.85, 0.2]];
-    if (d.caso === 'muro') return [[MU.x0 - 0.3, MU.y0 + 0.7, MU.z], [MU.x0 + Math.ceil(d.dias) * MU.paso / 2, MU.y0 - 0.28, MU.z + d.n * MU.fila / 2 + 0.1], [MU.x0 + Math.ceil(d.dias) * MU.paso + 0.3, MU.y0 + d.h * MU.paso + 0.12, MU.z]];
-    return [[LI.pared - d.n * LI.metro / 2, -1.25, 0], [LI.pared, 1.5, 0], [LI.pared, 1.2, 0]];
+    if (d.caso === 'tanque') return [[0, 1.4, 0], [0, 1.82, 0], [0, 0.35, TQ.r]];
+    if (d.caso === 'engranajes') { const x = EN.contacto + d.radios[1], y = d.radios[1]; return [[x, y + 0.25, 0], [x, y + 0.67, 0], [EN.contacto - d.radios[0], -0.85, 0.2]]; }
+    if (d.caso === 'muro') return [0.55, 0.97, 1.39].map(y => [0.1, y, MU.z]);
+    return [[LI.pared - d.n * LI.metro / 2, -0.62, 0.9], [LI.pared, 1.78, 0], [LI.pared, 1.36, 0]];
   }
 
   // ---------- En vivo ----------
@@ -134,9 +135,9 @@
         // El bloque: un cubo por hora-obrero; los días se alternan en dos tonos para contarlos.
         const c0 = new T.Color(color('c-h')).lerp(new T.Color('#ffffff'), 0.3), c1 = c0.clone().lerp(new T.Color('#ffffff'), 0.4), P = MU.paso;
         const zDe = o => MU.z + (o - (d.n - 1) / 2) * MU.fila;
-        q.bloque = varias(new T.BoxGeometry(0.115, 0.115, 0.15), '#ffffff', d.cubos.map(([dia, hora, o]) => [MU.x0 + (dia + 0.5) * P, MU.y0 + (hora + 0.5) * P, zDe(o)]));
+        q.bloque = varias(new T.BoxGeometry(0.115, 0.115, 0.15), '#ffffff', d.cubos.map(([dia, hora, o]) => [x0De(d) + (dia + 0.5) * P, MU.y0 + (hora + 0.5) * P, zDe(o)]));
         d.cubos.forEach((c, i) => q.bloque.setColorAt(i, c[0] % 2 ? c1 : c0));
-        const L = Math.ceil(d.dias) * P, A = d.h * P, z1 = MU.z + d.n * MU.fila / 2, z0 = MU.z - d.n * MU.fila / 2, x0 = MU.x0, y0 = MU.y0 + 0.01;
+        const L = Math.ceil(d.dias) * P, A = d.h * P, z1 = MU.z + d.n * MU.fila / 2, z0 = MU.z - d.n * MU.fila / 2, x0 = x0De(d), y0 = MU.y0 + 0.01;
         const borde = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(L, A, z1 - z0)), new T.LineBasicMaterial({ color: new T.Color(h.varCss('--ink', '#2d2340')) }));
         borde.position.set(x0 + L / 2, y0 + A / 2, MU.z); grupo.add(borde);
         // Sus tres medidas, cada una con el color de su magnitud.
