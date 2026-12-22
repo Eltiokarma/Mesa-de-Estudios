@@ -17,11 +17,13 @@
   const mide = (p, l, v, holgura = 0.012) => Math.abs(area(p, l) - v) < holgura * Math.max(v, area(p, l));
   const TERNOS = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [6, 8, 10], [9, 12, 15], [12, 9, 15], [4, 3, 5], [8, 6, 10], [12, 16, 20]];
 
+  const CORONAS = [...TERNOS, [7, 24, 25], [20, 21, 29], [21, 20, 29], [15, 20, 25], [20, 15, 25], [10, 24, 26]]; // radio menor, media cuerda, radio mayor
+
   const segmento = { id: 'segmento-circular', nombre: 'Entre la cuerda y el arco',
     senal: 'La región sombreada está entre una cuerda y su arco.',
     regla: ['segmento = sector − triángulo'],
     generar(rng) {
-      const [th, r] = rng.elegir([[60, 6], [60, 12], [60, 18], [90, 4], [90, 6], [90, 8], [90, 10], [90, 12], [120, 6], [120, 12]]);
+      const [th, r] = rng.elegir([[60, 6], [60, 12], [60, 18], [60, 24], [90, 2], [90, 4], [90, 6], [90, 8], [90, 10], [90, 12], [90, 14], [90, 16], [120, 6], [120, 12], [120, 18], [120, 24]]);
       const de = 90 - th / 2, p = { O, A: G.polar(O, r, de + th), B: G.polar(O, r, de), M: G.entre(G.polar(O, r, de + th), G.polar(O, r, de)), D: G.polar(O, r, de + th + 180), N: G.polar(O, r, 90) };
       const reg = arco(p, 's', O, r, de, de + th);
       const sector = th * r * r / 360, tri = th === 90 ? r * r / 2 : r * r / 4, tTri = th === 90 ? String(tri) : rz3(tri);
@@ -52,7 +54,7 @@
     senal: 'Una cuerda del círculo grande es tangente al círculo chico.',
     regla: ['S = π · ', { sup: ['(media cuerda)', '2'] }],
     generar(rng) {
-      const [r, m, R] = rng.elegir(TERNOS), p = { O, A: [-m, r], B: [m, r], T: [0, r], C: [0, -R], D: [R, 0], E: [-R, 0], X: G.polar(O, r, 200) };
+      const [r, m, R] = rng.elegir(CORONAS), p = { O, A: [-m, r], B: [m, r], T: [0, r], C: [0, -R], D: [R, 0], E: [-R, 0], X: G.polar(O, r, 200) };
       const fuera = arco(p, 'f', O, R, 0, 360, 60), dentro = arco(p, 'd', O, r, 360, 0, 60), reg = [...fuera, ...dentro];
       return { pide: `Las circunferencias tienen el mismo centro O. AB mide ${2 * m} y es tangente a la menor. Halla el área de la corona.`, clave: `${r}-${m}`,
         figura: { puntos: p, dibujo: [...sombra(reg), { circ: ['O', R] }, { circ: ['O', r] }, { seg: ['A', 'B'] }, { punto: 'O' }] },
@@ -136,7 +138,7 @@
             { pregunta: '¿Qué figura queda al mover el trozo?', opciones: [
               { texto: 'El semicírculo de diámetro AB', bien: true },
               { texto: 'El círculo de diámetro AB', porque: 'Debajo de AB ya no queda nada: solo se llenó la mitad de arriba.' },
-              { texto: 'Un círculo de diámetro AO', porque: 'Ese es el tamaño del trozo que moviste, no el de toda la región.' }],
+              { texto: 'Un semicírculo de diámetro AO', porque: 'Ese es el tamaño del trozo que moviste, no el de toda la región.' }],
             queda: { dibuja: [{ poli: grande }] } }],
           cierre: { texto: `Es medio círculo de radio ${R}.`, ec: [S, ' = ', { frac: [`π · ${R}²`, '2'] }, ` = ${pi(R * R / 2)}`] },
           comprobar: () => mide(p, reg, Math.PI * R * R / 2) };
