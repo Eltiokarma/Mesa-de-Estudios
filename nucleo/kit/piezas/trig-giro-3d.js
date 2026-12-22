@@ -236,7 +236,7 @@
       if (plano2) { h.moverEtiqueta(q.eI, q.E(c.r * 1.14, -16 * s, eje ? Math.max(y, c.h0) : c.h0)); h.moverEtiqueta(q.eT, q.E(c.r * 1.14, d.ga + 16 * s, y), d.rotulo); }
       else {
         h.moverEtiqueta(q.eI, d.caso === 'danza' ? q.E(c.r * 1.12, -20, c.h0 + 0.04) : q.E(c.r * 0.92, 0, c.h0 + (d.alto >= 0 ? -0.36 : d.caso === 'tornillo' ? -0.62 : 0.3) / d.escala));
-        h.moverEtiqueta(q.eT, q.E(c.r, d.ga, y + (d.alto < 0 && d.caso !== 'tornillo' ? -1.2 * dy : dy)), d.rotulo);
+        h.moverEtiqueta(q.eT, q.E(c.r, d.ga, d.caso === 'tornillo' ? Math.max(y, c.h0) + dy : y + (d.alto < 0 ? -1.2 * dy : dy)), d.rotulo);
       }
       if (q.eS) { q.eS.style.visibility = eje ? 'hidden' : ''; h.moverEtiqueta(q.eS, d.caso === 'tornillo' ? q.E(21, -4, -12) : q.E(c.r * 0.72, d.ga, c.h0 + d.alto / 2), d.rotuloSube); }
       return true;
