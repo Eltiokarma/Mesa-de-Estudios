@@ -1735,7 +1735,9 @@
        "/plantillas/nomenclatura-inorganica/motor.js",
        "/nucleo/kit/piezas/quim-fichas.js",
        "/nucleo/kit/piezas/quim-cadena.js",
-       "/nucleo/kit/piezas/quim-nomenclatura.js"
+       "/nucleo/kit/piezas/quim-nomenclatura.js",
+       "/nucleo/iones3d.js",
+       "/nucleo/kit/piezas/quim-iones-3d.js"
       ],
       "ideas": 6,
       "titulos": {
