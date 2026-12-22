@@ -129,6 +129,11 @@
     if (conservaEstudio(est, { de: 'fisica.gravitacion', a: 'fisica.gravitacion',
       estudiada: { marca: 'estudiadaGV', fecha: '2026-11-22',
         ideas: ['cuadrado-inverso', 'campo-gravitatorio', 'orbita-circular', 'leyes-de-kepler'] } })) cambio = true;
+    // 22 dic 2026 (auditoría del laboratorio): en MCD y MCM salió la mesa `ladrillos-cubo`; su escena vive en la mesa
+    // `caja-que-se-llena` (caso «ladrillos»). Los casos guardados se mudan con sus valores traducidos (L pasa a ser «Tu
+    // medida»). Los logros de la mesa vieja se quedan guardados sin mostrarse: sus retos no pasaron a la mesa nueva.
+    if (mesaRetirada(est, { marca: 'mesaLadrillosMCD', unidad: 'aritmetica.mcd-y-mcm', de: 'ladrillos-cubo', a: 'caja-que-se-llena',
+      valores: v => ({ caso: 'ladrillos', a: v.a, b: v.b, c: v.c, m: v.L, t: 0 }) })) cambio = true;
     return cambio;
   }
   const REHECHAS_E6 = [
@@ -597,6 +602,30 @@
   ];
   // Borra, una sola vez (su marca), las predicciones guardadas sin huella de las ideas que se rehicieron con otra
   // predicción y conservaron su id. Las que traen huella (prediccionDe) las revisa la app al abrir la idea.
+  // Una mesa del laboratorio que sale y cuya escena queda en otra mesa de la misma unidad. Muda los casos guardados
+  // (est.coleccion) con `valores(viejos)`, y la mesa abierta. `retos` ({ posición vieja: posición nueva }) es opcional:
+  // solo si los retos pasaron a la mesa nueva, lleva los logrados y los vistos con ayuda. Una sola vez (marca).
+  function mesaRetirada(est, { marca, unidad, de, a, valores, retos }) {
+    if (est[marca] >= 1) return false;
+    const lab = est.teoria && est.teoria[unidad] && est.teoria[unidad].lab;
+    const casos = (Array.isArray(est.coleccion) ? est.coleccion : []).filter(c => c && c.unidad === unidad && c.mesa === de);
+    if (!casos.length && !(lab && (lab.mesa === de || (lab.logradas && lab.logradas[de])))) return false;   // nada que mudar: no se marca ni se guarda
+    est[marca] = 1;
+    if (lab) {
+      if (lab.mesa === de) lab.mesa = a;
+      const viejas = lab.logradas && lab.logradas[de], ay = lab.ayudas && lab.ayudas[de];
+      if (retos && Array.isArray(viejas)) {
+        const n = lab.logradas[a] = Array.isArray(lab.logradas[a]) ? lab.logradas[a] : [];
+        for (const k of viejas) if (retos[k] !== undefined && !n.includes(retos[k])) n.push(retos[k]);
+      }
+      if (retos && ay && typeof ay === 'object') {
+        const n = lab.ayudas[a] = lab.ayudas[a] || {};
+        for (const k of Object.keys(ay)) if (retos[k] !== undefined) n[retos[k]] = Math.max(n[retos[k]] || 0, ay[k]);
+      }
+    }
+    for (const c of casos) { c.mesa = a; c.valores = valores(c.valores || {}); }
+    return true;
+  }
   function sinHuella(est, de, { marca, ideas }) {
     if (est[marca] >= 1) return false;
     est[marca] = 1;
