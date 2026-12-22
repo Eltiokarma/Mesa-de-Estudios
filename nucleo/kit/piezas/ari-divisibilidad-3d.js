@@ -50,13 +50,13 @@
     } else if (d.caso === 'juana') {
       caja([0, -0.5, 1.5], [23, 0.9, 20], 'tabla'); caja([0, -2.4, 1.5], [22, 3, 19], 'oscura');
       // Doña Juana, al fondo a la izquierda, con su manta y su sombrero.
-      pon('cono', [-9, 2.6, -10.5], [7, 9.5, 5.5], 'manta'); pon('esf', [-9, 7.9, -10.5], [2.9, 3.2, 2.9], 'piel');
-      pon('cil', [-9, 9.2, -10.5], [4.6, 0.3, 4.6], 'sombrero'); pon('cil', [-9, 10.2, -10.5], [2.5, 1.9, 2.5], 'sombrero');
-      pon('esf', [-10.1, 7, -11.6], [0.9, 3.4, 0.9], 'punta'); pon('esf', [-7.9, 7, -11.6], [0.9, 3.4, 0.9], 'punta');
+      pon('cono', [-9, 3.6, -10.5], [7, 11.5, 5.5], 'manta'); pon('esf', [-9, 9.9, -10.5], [2.9, 3.2, 2.9], 'piel');
+      pon('cil', [-9, 11.2, -10.5], [4.6, 0.3, 4.6], 'sombrero'); pon('cil', [-9, 12.2, -10.5], [2.5, 1.9, 2.5], 'sombrero');
+      pon('esf', [-10.1, 9, -11.6], [0.9, 3.4, 0.9], 'punta'); pon('esf', [-7.9, 9, -11.6], [0.9, 3.4, 0.9], 'punta');
       // Dos frascos de dulces, al fondo a la derecha.
       for (const [x, m] of [[6.6, 'dulce'], [10, 'dulce2']]) { pon('cil', [x, 1.9, -6.8], [2.8, 3.8, 2.8], m); pon('cil', [x, 4.1, -6.8], [2.4, 0.7, 2.4], 'metal'); }
     } else {
-      const L = d.lado || 9, e = L / 9, z = L * 0.5 + 3 * e + 0.3;      // el banco y el serrucho siguen el tamaño del bloque
+      const L = d.lado || 9, e = Math.max(L, 2) / 9, z = L * 0.5 + 3 * e + 0.3;      // el banco y el serrucho siguen el tamaño del bloque
       caja([0, -0.4 * e, 0.5 * e], [18 * e, 0.8 * e, 17 * e], 'mesa'); caja([0, -1.7 * e, 0.5 * e], [16.5 * e, 1.8 * e, 15.5 * e], 'oscura');
       // Un serrucho apoyado en el banco, delante.
       caja([-3.4 * e, 0.12 * e, z], [7.6 * e, 0.14 * e, 1.5 * e], 'metal'); caja([1.3 * e, 0.3 * e, z], [2.2 * e, 0.55 * e, 2 * e], 'sombrero'); caja([1.3 * e, 0.33 * e, z], [1 * e, 0.56 * e, 0.9 * e], 'mesa');

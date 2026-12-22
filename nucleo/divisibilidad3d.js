@@ -93,7 +93,8 @@
   }
 
   // Paquete de d caramelos (en cubitos) y cuántos entran en una capa de la pila: a lo ancho y al fondo.
-  const PAQUETE = { 2: [2, 1, 1, 5, 8], 3: [3, 1, 1, 3, 8], 4: [2, 1, 2, 5, 5], 8: [2, 2, 2, 5, 4], 9: [3, 1, 3, 3, 3], 11: [11, 1, 1, 1, 8] };
+  // Capas anchas, para que la pila no pase de 10 de alto ni tape a doña Juana: 999 entre 2 son 499 paquetes, 9 capas de 50 y 49.
+  const PAQUETE = { 2: [2, 1, 1, 5, 10], 3: [3, 1, 1, 4, 10], 4: [2, 1, 2, 5, 5], 8: [4, 1, 2, 3, 5], 9: [3, 1, 3, 4, 3], 11: [11, 1, 1, 1, 10] };
   // En cuántas partes se corta cada lado para que salgan d iguales: un factor primo por vez, repartidos entre los lados.
   function cortes(lados, d) {
     const p = d % 2 === 0 ? 2 : d === 11 ? 11 : 3, n = [1, 1, 1]; let falta = d;
@@ -113,7 +114,7 @@
       // Los sueltos son los últimos cubitos del piso de arriba; lo demás se ve como una sola masa de grupos llenos.
       const zona = (de, a, tipo) => {       // cubitos de..a−1 en orden: a lo ancho, después al frente, después arriba
         for (let i = de; i < a;) {
-          const x = i % A, z = Math.floor(i / A) % C, y = Math.floor(i / (A * C)), pone = (w, h, f) => { o.push(caja(x, y, z, w, h, f, tipo, 0, tipo === 'sobra' ? [0, 1.3, 0] : null)); i += w * h * f; };
+          const x = i % A, z = Math.floor(i / A) % C, y = Math.floor(i / (A * C)), pone = (w, h, f) => { o.push(caja(x, y, z, w, h, f, tipo, 0, tipo === 'sobra' && N >= d ? [0, 1.3, 0] : null)); i += w * h * f; };
           if (!x && !z && a - i >= A * C) pone(A, Math.floor((a - i) / (A * C)), C);
           else if (!x && a - i >= A) pone(A, 1, Math.min(C - z, Math.floor((a - i) / A)));
           else pone(Math.min(A - x, a - i), 1, 1);
@@ -148,15 +149,15 @@
       for (let i = 0; i < c; i++) prismas.push(caja(2 + i * 1.12, 0, 4, 1, 1, 1, 'sobra'));
       rotulos = [
         { en: [-7, 14.6, -6], texto: `1 cubo: ${resto(sueltos[0])}`, color: tinte(sueltos[0]) },
-        { en: [7, a * 1.25 + 1.6, -6], texto: `${cuantos(a, 'placa', 'placas')}: ${resto(sueltos[1])}`, color: tinte(sueltos[1]) },
-        { en: [-9.5, 0, 6 + b * 1.12], texto: `${cuantos(b, 'barra', 'barras')}: ${resto(sueltos[2])}`, color: tinte(sueltos[2]) },
-        { en: [14.4, 0, 6], texto: cuantos(c, 'suelto', 'sueltos'), color: 'c-o' }];
+        { en: [7, a * 1.25 + 1.6, -6], texto: `a = ${cuantos(a, 'placa', 'placas')}: ${resto(sueltos[1])}`, color: tinte(sueltos[1]) },
+        { en: [-9.5, 0, 6 + b * 1.12], texto: `b = ${cuantos(b, 'barra', 'barras')}: ${resto(sueltos[2])}`, color: tinte(sueltos[2]) },
+        { en: [14.4, 0, 6], texto: 'c = ' + cuantos(c, 'suelto', 'sueltos'), color: 'c-o' }];
       alt = `${miles(N)} cubitos entre ${d}. Un cubo de 1 000: ${resto(sueltos[0])}. ${cuantos(a, 'placa', 'placas')} de 100: ${resto(sueltos[1])}. ${cuantos(b, 'barra', 'barras')} de 10: ${resto(sueltos[2])}. ${cuantos(c, 'cubito suelto', 'cubitos sueltos')}. Al juntarlo todo sobra${r === 1 ? '' : 'n'} ${r}.`;
     } else if (caso === 'capas') {
       const T = 10 * b + c, esq = 100 % d; sueltos = [a * esq, T % d];
       for (let i = 0; i < a; i++) prismas.push(...mueve(capa(d), -5, i, -5).map(p => ({ ...p, ab: [p.ab[0], i * 0.18, p.ab[2]] })));
       prismas.push(...mueve(filas(T, d), -5, a, -5).map(p => ({ ...p, ab: [p.ab[0], a * 0.18 + 0.5 + p.ab[1], 0] })));
-      rotulos = [{ en: [-6.4, a * 0.6, 5.6], texto: cuantos(a, 'capa de 100', 'capas de 100') },
+      rotulos = [{ en: [-6.4, a * 0.6, 5.6], texto: 'a = ' + cuantos(a, 'capa de 100', 'capas de 100') },
         { en: [-2, a * 1.18 + 3.6, -5], texto: `arriba, ${T}: ${resto(sueltos[1])}`, color: tinte(sueltos[1]) }];
       if (esq) rotulos.push({ en: [7.6, -0.6, 7.8], texto: `columna: ${sueltos[0]}`, color: 'c-o' });
       alt = `${N} cubitos en grupos de ${d}: ${cuantos(a, 'capa', 'capas')} de 100 y ${T} encima. ${esq ? `Cada capa deja ${esq} en la misma esquina: una columna de ${sueltos[0]}.` : 'Las capas no dejan nada.'} Arriba ${resto(sueltos[1])}. En total sobra${r === 1 ? '' : 'n'} ${r}.`;
@@ -167,13 +168,14 @@
       const alto = pila.capas * h;
       if (pila.capas) rotulos.push({ en: [-X - 0.6, Math.max(1.2, alto * 0.5), Z + 0.6], texto: cuantos(pila.capas, 'capa', 'capas') + ` de ${porCapa}`, color: 'c-i' });
       if (pila.encima || !pila.capas) rotulos.push({ en: [0, (alto + h) * 1.13 + 1.3, 0], texto: pila.capas ? `${pila.encima} encima` : cuantos(q, 'paquete', 'paquetes'), color: 'c-i' });
-      rotulos.push({ en: [6.2, 0.9, 11.6], texto: r ? resto(r) : 'no sobra', color: tinte(r) });
+      rotulos.push({ en: [12.4, 2.2, 8.4], texto: r ? resto(r) : 'no sobra', color: tinte(r) });      // al costado de los caramelos, sin taparlos
       alt = `El puesto de doña Juana: ${N} caramelos en paquetes de ${d}. Salen ${cuantos(q, 'paquete', 'paquetes')}: ${pila.capas ? `${cuantos(pila.capas, 'capa', 'capas')} de ${porCapa} y ${pila.encima} encima` : 'no llenan una capa'}. ${r ? `Sobra${r === 1 ? '' : 'n'} ${r}` : 'No sobra ninguno'}.`;
     } else {
       const B = bloque([a, b, c], d); prismas = B.prismas; partes = B.cortes; lado = Math.max(a, b, c); sueltos = [r];
       const m = partes || [1, 1, 1], x = a / 2 + (m[0] - 1) * 0.35, z = c / 2 + (m[2] - 1) * 0.35, y = b + (m[1] - 1) * 0.7;
-      rotulos = [{ en: [0, 0.13 * lado, z + 0.1 + lado * 0.24], texto: `ancho a = ${a}` }, { en: [-x - 0.3 - lado * 0.2, y / 2, z], texto: `alto b = ${b}` }, { en: [x + 0.4 + lado * 0.24, 0, 0], texto: `fondo c = ${c}` },
-        { en: [0, y + (r ? 3 : 1.1), 0], texto: r ? resto(r) : `${d} partes de ${q}`, color: tinte(r) }];
+      const chato = 3 * b <= lado;      // un bloque chato: los rótulos de medida se alejan para no tapar las piezas
+      rotulos = [{ en: [0, (chato ? 0.08 : 0.13) * lado, z + 0.1 + lado * (chato ? 0.34 : 0.24)], texto: `ancho a = ${a}` }, { en: [-x - 0.3 - lado * (chato ? 0.42 : 0.2), y / 2, chato ? 0 : z], texto: `alto b = ${b}` }, { en: [x + 0.4 + lado * 0.24, 0, 0], texto: `fondo c = ${c}` },
+        { en: [0, y + (r ? (N < d ? 1.1 : 3) : 1.1 + (lado - b) * 0.3), 0], texto: r ? resto(r) : `${d} partes de ${q}`, color: tinte(r) }];
       alt = `Un bloque de ${a} × ${b} × ${c} = ${N} cubitos. ` + (r ? `En grupos de ${d} se forman ${q} y sobra${r === 1 ? '' : 'n'} ${r}.` : `Se corta en ${d} partes iguales de ${q}: ${partes.map((k, i) => `${k} a lo ${['ancho', 'alto', 'fondo'][i]}`).join(', ')}.`);
     }
     // Lo que se dibuja ahora: cada prisma apartado según s, y su color, que aparece al separarse.

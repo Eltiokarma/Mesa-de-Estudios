@@ -63,3 +63,14 @@ test('separar no cambia ni la cantidad ni el resto; el paquete lleva d caramelos
   for (const caso of D.CASOS) { const x = E(caso, 4, 7, 6, 8, 0), y = E(caso, 4, 7, 6, 8, 1); assert.equal(x.r, y.r); assert.deepEqual(x.datos.prismas.map(p => p.tam), y.datos.prismas.map(p => p.tam)); assert.equal(x.datos.escena, y.datos.escena); }
   for (const d of D.DIVISORES) assert.equal(D.PAQUETE[d][0] * D.PAQUETE[d][1] * D.PAQUETE[d][2], d);
 });
+test('la pila de doña Juana no pasa de 10 de alto y un bloque con menos de d cubitos no se aparta', () => {
+  // La más alta, con 999 caramelos. Entre 2: 499 paquetes = 9 capas de 50 y 49 encima, 10 de alto. Entre 3: 333 = 8 × 40 + 13, 9.
+  // Entre 8: 124 = 8 × 15 + 4, 9. Entre 9: 111 = 9 × 12 + 3, 10. Entre 11: 90 = 9 × 10, 9. Entre 4: 249 = 9 × 25 + 24, 10.
+  const altos = { 2: 10, 3: 9, 4: 10, 8: 9, 9: 10, 11: 9 };
+  for (const d of D.DIVISORES) { const e = E('juana', 9, 9, 9, d, 0); assert.equal(Math.max(...e.datos.prismas.map(p => p.en[1] + p.tam[1] / 2)), altos[d], `entre ${d}`); }
+  assert.deepEqual(E('juana', 9, 9, 9, 2).pila, { porCapa: 50, capas: 9, encima: 49 });
+  // 1 × 1 × 1 entre 2: el único cubito sobra y se queda sobre el banco (y de 0 a 1), también separado.
+  let e = E('bloque', 1, 1, 1, 2, 1); assert.deepEqual([e.q, e.r, e.datos.prismas.length, e.datos.prismas[0].en[1]], [0, 1, 1, 0.5]);
+  // 9 × 9 × 9 entre 8: sobra 1 y sí se aparta hacia arriba.
+  e = E('bloque', 9, 9, 9, 8, 1); assert.ok(e.datos.prismas.find(p => p.tipo === 'sobra').en[1] > 9);
+});
