@@ -31,6 +31,13 @@ test('girar solo cambia el punto de vista', () => {
   const a = [1, 2, 3], b = [-2, 0.5, 1], dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
   for (const [g, i] of [[35, 20], [-80, 60]]) assert.ok(Math.abs(dist(P.girar(a, g, i), P.girar(b, g, i)) - dist(a, b)) < 1e-9);
 });
+test('los rótulos de los faros no se pisan a 360 px, girando hasta 80° a cada lado', () => {
+  for (const m of [2, 24, 60]) for (let g = -80; g <= 80; g += 5) {
+    const d = D.escena({ caso: 'faros', a: 12, b: 8, c: 6, m, t: 24 }).datos, F = 501;       // px por unidad a distancia 1 (lienzo de 316 px, 35°)
+    const q = d.rotulos.map(r => { const v = P.girar(r.p.map((x, i) => (x - d.centro[i]) * d.escala), g, d.vista.inclinacion), k = F / (d.distancia - v[2]); return { x: v[0] * k, y: v[1] * k, w: r.texto.startsWith('cada') ? 75 : 42, t: r.texto }; });
+    for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) assert.ok(Math.abs(q[i].x - q[j].x) >= (q[i].w + q[j].w) / 2 || Math.abs(q[i].y - q[j].y) >= 24, `giro ${g}, m ${m}: «${q[i].t}» pisa «${q[j].t}»`);
+  }
+});
 test('los colores de los objetos no se confunden con los de las variables', () => {
   const lin = c => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
   const ok = h => {

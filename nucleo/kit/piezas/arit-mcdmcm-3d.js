@@ -176,11 +176,11 @@
       let bote = null;
       if (d.caso === 'faros') {
         // La noche es una caja que solo se ve por dentro; el mar, su piso.
-        malla(new T.BoxGeometry(7.6 * k, 4.2 * k, 6.2 * k), 'noche', [0, 1.7, -0.5], { side: 1, shininess: 0 });
-        const mar = malla(new T.PlaneGeometry(7.56 * k, 6.16 * k), 'mar', [0, -0.1, -0.5]); mar.rotation.x = -Math.PI / 2;
-        const es = []; for (let i = 0; i < 60; i++) es.push(V([((i * 37) % 73) / 73 * 7.2 - 3.6, 1.6 + ((i * 53) % 61) / 61 * 2, -3.55]));
+        malla(new T.BoxGeometry(7.6 * k, 4.2 * k, 6.7 * k), 'noche', [0, 1.7, -0.75], { side: 1, shininess: 0 });
+        const mar = malla(new T.PlaneGeometry(7.56 * k, 6.66 * k), 'mar', [0, -0.1, -0.75]); mar.rotation.x = -Math.PI / 2;
+        const es = []; for (let i = 0; i < 60; i++) es.push(V([((i * 37) % 73) / 73 * 7.2 - 3.6, 1.6 + ((i * 53) % 61) / 61 * 2, -4.05]));
         grupo.add(new T.Points(new T.BufferGeometry().setFromPoints(es), new T.PointsMaterial({ color: new T.Color(OBJ.luna), size: 0.035 })));
-        const lu = new T.Mesh(new T.CircleGeometry(0.28 * k, 24), new T.MeshBasicMaterial({ color: new T.Color(OBJ.luna) })); lu.position.copy(V([-3, 3.2, -3.54])); grupo.add(lu);
+        const lu = new T.Mesh(new T.CircleGeometry(0.28 * k, 24), new T.MeshBasicMaterial({ color: new T.Color(OBJ.luna) })); lu.position.copy(V([-3, 3.2, -4.04])); grupo.add(lu);
         for (const f of d.faros) {
           const [x, , z] = f.en, al = f.alto;
           const ro = malla(new T.IcosahedronGeometry(0.62 * k, 1), 'roca', [x, -0.1, z]); ro.scale.y = 0.45;

@@ -662,7 +662,13 @@ test('mesa «¿MCD o MCM? Cinco escenas» (Mesa 7): va primera, conserva el id y
   assert.equal(m.invitaciones[0].logrado(viejo), true);
   assert.match(lee({ caso: 'faros', a: 4, b: 6, c: 8, m: 24, t: 10 }), /24 s \(MCM\)/);
   assert.match(lee({ caso: 'caja', a: 2, b: 2, c: 2, m: 9, t: 10 }), /no cabe ninguno/);
-  // Los retos que piden elegir la escena no se cumplen con la del otro tipo.
-  assert.equal(m.invitaciones[1].logrado({ caso: 'caja', a: 4, b: 6, c: 8, m: 2, t: 0 }), false);
-  assert.equal(m.invitaciones[2].logrado({ caso: 'ladrillos', a: 12, b: 9, c: 6, m: 36, t: 0 }), false);
+  // Los cinco retos de antes siguen en su posición (los logros se guardan por posición); el sexto es el nuevo.
+  const caja = (a, b, c, m) => ({ a, b, c, m }), I = m.invitaciones.map(x => x.logrado);
+  assert.equal(I.length, 6);
+  assert.deepEqual([I[1](caja(12, 8, 4, 4)), I[1](caja(12, 8, 6, 2))], [true, false]);
+  assert.deepEqual([I[2](caja(12, 6, 6, 6)), I[2](caja(6, 6, 6, 6))], [true, false]);
+  assert.deepEqual([I[3](caja(12, 8, 6, 4)), I[3](caja(12, 8, 6, 5))], [true, false]);
+  const p2 = caja(12, 8, 6, 2), p1 = caja(12, 8, 6, 1), cubo = m => ({ caso: 'ladrillos', a: 12, b: 8, c: 6, m, t: 12 });
+  assert.deepEqual([I[4](p1, [p2, p1]), I[4](p1, [p1])], [true, false]);
+  assert.deepEqual([I[5](cubo(24), [p2, cubo(24)]), I[5](cubo(48), [p2, cubo(48)]), I[5](p1, [p2, p1])], [true, false, false]);
 });
