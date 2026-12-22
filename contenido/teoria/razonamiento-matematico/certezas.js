@@ -40,10 +40,11 @@
  *   Duda que resuelve: «si con suerte basta con 3, ¿por qué la respuesta es 10?».
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
-  if (typeof module === 'object' && module.exports) module.exports = def;
+  const nodo = typeof module === 'object' && module.exports;
+  const def = fabrica(nodo ? require('../../../nucleo/kit/kit.js') : root.Kit, () => (nodo ? require('../../../nucleo/certezas3d.js') : root.Certezas3D));
+  if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, certezas3d) {
   'use strict';
   const f0 = x => Kit.formatear(x, 0);
   function azar(s) {
@@ -2281,6 +2282,56 @@
   );
 
   // ---------- Laboratorio ----------
+  // Mesa 3D «Sacar a ciegas» (Mesa 7, 22 dic 2026; docs/3d.md): cinco recipientes reales y dos suertes, la peor y la buena.
+  // La sacada avanza sola. Todo sale de nucleo/certezas3d.js (pieza rm-certeza-3d): la figura, la lectura y los retos usan
+  // el mismo número. En 3D los objetos llevan su color real (celeste, negro, blanco, azul), lejos de los papeles de la
+  // unidad: la marca bajo cada objeto es naranja (no cumple), turquesa (obliga) o gris (con suerte).
+  const c3 = val => certezas3d().escena(val);
+  const meta3 = val => (val.caso === 'llaves' ? `identificar las ${val.n} llaves` : c3(val).meta);
+  const igual3 = (p, q) => p.caso === q.caso && p.n === q.n && p.suerte === q.suerte;
+  const mesaCiegas = {
+    id: 'sacar-a-ciegas', titulo: 'Sacar a ciegas', pieza: 'rm-certeza-3d',
+    consigna: 'Elige de dónde sacar y con qué suerte. Los objetos salen solos, uno por uno. Gira para mirar dentro y reconocer cada pieza.',
+    controles: [
+      { id: 'caso', etiqueta: 'Recipiente', opciones: [{ valor: 'urna', texto: 'Urna' }, { valor: 'medias', texto: 'Medias' }, { valor: 'guantes', texto: 'Guantes' }, { valor: 'llaves', texto: 'Llaves' }, { valor: 'domino', texto: 'Dominó' }], inicio: 'urna' },
+      { id: 'suerte', etiqueta: 'Suerte', opciones: [{ valor: 'peor', texto: 'Peor caso' }, { valor: 'buena', texto: 'Con suerte' }], inicio: 'peor' },
+      { id: 'n', etiqueta: 'Cuántos hay', min: 3, max: 5, paso: 1, inicio: 4, decimales: 0 },
+      { id: 't', etiqueta: 'Avance', min: 0, max: 100, paso: 1, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 9, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: c3(val).datos, estado: {} }),
+    lectura: val => {
+      const r = c3(val), meta = `Meta: ${meta3(val)}. `;
+      if (val.suerte === 'buena') return r.cumplida ? [meta, `Con suerte, ${f0(r.conSuerte)}: no es seguro`] : [meta, `Van ${f0(r.van)}`];
+      if (r.cumplida) return [meta, 'Con ', F(f0(r.asegura)), ' es seguro'];
+      return [meta, 'Van ', O(f0(Math.min(r.van, r.sinCumplir))), val.caso !== 'llaves' ? ' sin cumplir' : r.van === 1 ? ' prueba fallida' : ' pruebas fallidas'];
+    },
+    invitaciones: [
+      { texto: 'En la urna, guarda el peor caso y una sacada con suerte, con las mismas bolas.',
+        logrado: (val, g) => val.caso === 'urna' && g.some(x => igual3(x, val)) && g.some(x => x.caso === 'urna' && x.n === val.n && x.suerte !== val.suerte),
+        bien: 'Con suerte bastan 3 bolas; para estar seguro hacen falta 7.',
+        pista: 'Guarda un caso, cambia solo la suerte y guarda el otro.' },
+      { texto: 'En la urna, guarda dos peores casos con distinta cantidad de bolas.',
+        logrado: (val, g) => val.caso === 'urna' && val.suerte === 'peor' && g.some(x => igual3(x, val)) && g.some(x => x.caso === 'urna' && x.suerte === 'peor' && x.n !== val.n),
+        bien: 'Los dos piden 7: salen 2 de cada color sin cumplir, haya las que haya.',
+        pista: 'Deja «Peor caso», guarda, cambia cuántas bolas hay y vuelve a guardar.' },
+      { texto: 'En el cajón, haz que hagan falta 7 medias para asegurar 2 blancas.',
+        logrado: val => val.caso === 'medias' && val.suerte === 'peor' && c3(val).asegura === 7,
+        bien: 'Salen las 5 azules y una blanca sin cumplir; la séptima obliga.',
+        pista: 'En el peor caso salen primero todas las azules. Cambia cuántas hay.' },
+      { texto: 'En los guantes, pausa cuando ya salieron todos los izquierdos y falta el derecho.',
+        logrado: val => val.caso === 'guantes' && val.suerte === 'peor' && c3(val).van === c3(val).sinCumplir,
+        bien: 'En la caja solo quedan derechos: el siguiente completa el par.',
+        pista: 'Pausa y mueve el avance hasta que solo queden derechos en la caja.' },
+      { texto: 'En las llaves, arma un peor caso con más de 6 pruebas.',
+        logrado: val => val.caso === 'llaves' && val.suerte === 'peor' && c3(val).asegura > 6,
+        bien: 'Con 5 llaves: 4 + 3 + 2 + 1 = 10. El último candado de cada llave se deduce.',
+        pista: 'Con 4 llaves son 3 + 2 + 1 = 6 pruebas. Prueba con más.' },
+      { texto: 'En el dominó, haz que hagan falta 11 fichas para asegurar una ficha doble.',
+        logrado: val => val.caso === 'domino' && val.suerte === 'peor' && c3(val).asegura === 11,
+        bien: 'Del 0 al 4 hay 10 fichas simples: pueden salir todas antes de la primera doble.',
+        pista: 'Cuenta las fichas con dos números distintos: esas salen primero.' },
+    ],
+  };
   // Mesa 1 (ideas 1 y 3): la tómbola que arma el alumno, con tres metas; la figura muestra el peor caso de esa meta.
   const METAS_LAB = [
     { valor: 'rojas2', texto: '2 rojas', logra: v => v[0] >= 2, posible: u => u[0] >= 2 },
@@ -2355,16 +2406,16 @@
         bien: 'Se agregan 4: la nueva primera llave falla en 4 candados.' },
     ],
   };
-  const laboratorio = [mesaUrna, mesaPalomar, mesaLlaves];
-  const laboratorioIdeas = { 'urna-libre': ['peor-caso', 'una-de-cada'], 'palomar-libre': ['palomar'], 'llaves-libre': ['llaves'] };
+  const laboratorio = [mesaCiegas, mesaUrna, mesaPalomar, mesaLlaves];
+  const laboratorioIdeas = { 'sacar-a-ciegas': ['peor-caso', 'una-de-cada', 'condicion', 'llaves'], 'urna-libre': ['peor-caso', 'una-de-cada'], 'palomar-libre': ['palomar'], 'llaves-libre': ['llaves'] };
   const IDEAS = [peor, palo, unaDeCada, condicion, parejas, ident];
 
   return {
     unidad: 'razonamiento-matematico.certezas',
-    version: '0.3.1',
+    version: '0.4.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-certeza.js'],
+    requiere: ['/nucleo/kit/piezas/rm-certeza.js', '/nucleo/certezas3d.js', '/nucleo/kit/piezas/rm-certeza-3d.js'],
     letras: {},
     // Glosario (docs/teoria.md, 4d): las palabras que esta unidad estrena en el curso, de 2 a 4 por idea con su `simple`.
     // «Certeza» y «seguro» se estrenan en Razonamiento deductivo.

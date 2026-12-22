@@ -460,3 +460,19 @@ test('cierre M1: la regla del palomar multiplica por los casilleros', () => {
   assert.ok(JSON.stringify(idea('palomar').regla.ecuacion).includes('× casilleros'));
   assert.ok(!/menos objetos que eso/.test(idea('palomar').regla.condicion));
 });
+
+// ---------- Mesa 3D «Sacar a ciegas» (Mesa 7, 22 dic 2026) ----------
+test('mesa 3D: cada reto se logra con el caso que dice, y la lectura da el número resuelto a mano', () => {
+  const U = require('./certezas.js'), mesa = U.laboratorio[0], [suertes, dos, medias, guantes, llaves, domino] = mesa.invitaciones.map(i => i.logrado);
+  assert.equal(mesa.id, 'sacar-a-ciegas');
+  const v = (caso, n, suerte = 'peor', t = 0) => ({ caso, n, suerte, t }), dice = x => mesa.lectura(x).map(p => (typeof p === 'string' ? p : p.t)).join('');
+  assert.ok(suertes(v('urna', 4, 'buena'), [v('urna', 4), v('urna', 4, 'buena')]) && !suertes(v('urna', 4), [v('urna', 5, 'buena'), v('urna', 4)]));
+  assert.ok(dos(v('urna', 5), [v('urna', 3), v('urna', 5)]) && !dos(v('urna', 5), [v('urna', 5)]));
+  assert.ok(medias(v('medias', 5), []) && !medias(v('medias', 4), []));
+  // Con 4 pares salen 4 izquierdos y el 5.º obliga: 5 pasos en 85 de avance, el 4.º termina en 68.
+  assert.ok(guantes(v('guantes', 4, 'peor', 70), []) && !guantes(v('guantes', 4, 'peor', 60), []) && !guantes(v('guantes', 4, 'peor', 90), []));
+  assert.ok(llaves(v('llaves', 5), []) && !llaves(v('llaves', 4), []));
+  assert.ok(domino(v('domino', 4), []) && !domino(v('domino', 5), []));
+  for (const [x, n] of [[v('urna', 3, 'peor', 100), 7], [v('medias', 4, 'peor', 100), 6], [v('guantes', 5, 'peor', 100), 6], [v('llaves', 5, 'peor', 100), 10], [v('domino', 5, 'peor', 100), 16]]) assert.match(dice(x), new RegExp(`Con ${n} es seguro$`));
+  assert.match(dice(v('urna', 4, 'buena', 100)), /Con suerte, 3: no es seguro$/);
+});
