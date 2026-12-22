@@ -28,7 +28,7 @@
   const VISTA = { bandeja: { giro: -28, inclinacion: 34 }, chorro: { giro: -24, inclinacion: 12 }, balanza: { giro: -22, inclinacion: 12 }, patio: { giro: -28, inclinacion: 42 } };
   // Escala (medida → escena) y centro del cuadro. En la bandeja y el patio la escala sigue a x para que quepan.
   const marco = d => ({
-    bandeja: { k: 3.5 / Math.max(6, d.x + 1.4), c: [0, 0.6, -0.8] },
+    bandeja: { k: 3.5 / Math.max(6, d.x + 1.4), c: [0, 1.3, -1] },
     chorro: { k: 0.215, c: [3.9, 8.3, 0] },
     balanza: { k: 0.68, c: [0, 2.35, 0] },
     patio: { k: 3.4 / Math.max(5, d.x + 2.2, d.ladoPedido + 1.2), c: [Math.max(d.x + 2, d.ladoPedido) / 2, 0.3, Math.max(d.x + 1, d.ladoPedido) / 2] },
@@ -69,7 +69,7 @@
       }
       const z = x / 2 + 0.45;
       palo([-x / 2, 0.06, z], [x / 2, 0.06, z], 0.05, 'c-f'); for (const s of [-1, 1]) palo([s * x / 2, 0.06, z - 0.22], [s * x / 2, 0.06, z + 0.22], 0.05, 'c-f');
-      rotulo([0, 0.06, z + 0.75], `x = ${f(x)} dm`, 'c-f'); rotulo([0, 5.4, zt], `${f(N)} litros`, 'c-o');
+      rotulo([0, 0.06, z + 0.75], `x = ${f(x)} dm`, 'c-f'); rotulo([0, 4.2, zt + 1.1], `${f(N)} litros`, 'c-o');
     } else if (d.caso === 'chorro') {
       // Pileta redonda de piedra con su agua, la boquilla y el chorro. La cinta va entre dos postes, a N dm del agua.
       cil([4, -1.1, 0], 6.6, 0.5, 'piedraOsc'); cil([4, -0.55, 0], 6, 1, 'piedra'); cil([4, 0, 0], 5.5, 0.06, 'agua');
@@ -82,7 +82,7 @@
       o.push({ f: 'aro', en: [x, N, 0], tam: [1.5, 1.5, 1.5], c: 'c-f', rot: [0, Math.PI / 2, 0] });
       palo([x, 0.05, 0], [x, Math.max(0.1, d.alto), 0], 0.07, 'c-f'); o.push({ f: 'esfera', en: [x, d.alto, 0], tam: [0.62, 0.62, 0.62], c: 'c-f' });
       palo([0, 0.1, 1.3], [x, 0.1, 1.3], 0.1, 'c-f');
-      rotulo([x / 2, -0.4, 3.2], `x = ${f(x)} dm`, 'c-f'); rotulo([9.4, N + 1.1, 0], `cinta: ${f(N)} dm`, 'c-o');
+      rotulo([x / 2, 1, 4.6], `x = ${f(x)} dm`, 'c-f'); rotulo([9.4, N + 1.1, 0], `cinta: ${f(N)} dm`, 'c-o');
     } else if (d.caso === 'balanza') {
       const a = rad(d.angulo), L = 1.75, Y = 4.2, colg = 2.5;
       // Mostrador de mercado, columna y barra. Baja el platillo que pesa más.
@@ -122,7 +122,7 @@
       // Macetas de barro y una banca al fondo.
       for (const px of [0, m - 1.2]) { cil([px, 0.35, -0.7], 0.32, 0.7, 'barro'); cil([px, 0.72, -0.7], 0.38, 0.1, 'loseta2'); cil([px, 0.78, -0.7], 0.3, 0.04, 'maderaOsc'); }
       caja([(m - 1.2) / 2, 0.45, -0.7], [1.7, 0.1, 0.5], 'madera'); for (const s of [-1, 1]) caja([(m - 1.2) / 2 + s * 0.65, 0.2, -0.7], [0.12, 0.42, 0.42], 'maderaOsc');
-      rotulo([-0.75, 0.2, x * 0.4], `x = ${f(x)} m`, 'c-f'); rotulo([q + 0.2, 0.25, q + 0.5], `${f(N)} + 1 m²`, 'c-o');
+      rotulo([-0.75, 0.2, x * 0.4], `x = ${f(x)} m`, 'c-f'); rotulo([q + 0.3, 0.25, Math.max(q, x + 1) + 0.9], `${f(N)} + 1 m²`, 'c-o');
     }
     return { cuerpos: o, rotulos: rot };
   }
