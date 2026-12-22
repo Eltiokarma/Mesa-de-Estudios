@@ -185,7 +185,7 @@
   }
 
   // Dónde se escribe la cota de unas curvas: el punto de la curva más cercano al frente en la dirección dada.
-  const COTAS = { cerro: [[3850, -1, 1.2], [4000, 0.1, 1]], quebrada: [[3700, 1, 0], [3850, -0.6, -1]], cumbres: [], corte: [[4050, -0.3, -1]] };
+  const COTAS = { cerro: [[3850, -1, 1.2], [4000, 0.1, 1]], quebrada: [[3850, -0.6, -1]], cumbres: [], corte: [[4050, -0.3, -1]] };
   function puntoCota(caso, cota, ux, uz, zc) {
     const c = curvas(caso, zc).find(q => q.cota === cota); if (!c) return null;
     let m = null, v = -Infinity;
