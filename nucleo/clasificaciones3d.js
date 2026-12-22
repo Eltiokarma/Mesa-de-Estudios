@@ -132,6 +132,15 @@
   }
   // La hélice gira para dejar al frente lo que se mira: la vertical de la familia, o el par Te–I (en grados).
   const frenteHelice = foco => (FAMILIAS[foco] ? vueltaHelice(elemento(FAMILIAS[foco].s[0]).masa) : foco === 'te-i' ? vueltaHelice(elemento('I').masa) : 0) / VUELTA * 360;
+  // Qué tramo de la hélice encuadra la cámara: el de la familia (o el par) en foco, con aire arriba para la placa del
+  // límite. Así las cartas que importan salen grandes; con «Ga y Ge» (aún no están en la hélice), la hélice entera.
+  function encuadreHelice(foco) {
+    const ms = FAMILIAS[foco] ? FAMILIAS[foco].s.map(s => elemento(s).masa) : foco === 'te-i' ? ['Te', 'I'].map(s => elemento(s).masa) : [0, HEL.mMax];
+    // Abajo, aire para la placa; arriba, para el límite.
+    const lo = HEL.Y0 + Math.min(...ms) * HEL.K - 2.1, hi = HEL.Y0 + Math.max(...ms) * HEL.K + 0.8;
+    const alto = Math.max(hi - lo, 4.5) + 1.4, centro = (lo + hi) / 2 + 0.35;
+    return { pivoteY: -centro, dist: Math.max(10, alto * 1.62), limiteY: centro + alto / 2 - 0.35 };
+  }
   const mejorVertical = () => ORDEN_FAMILIAS.reduce((m, f) => (desvio(f).grados < desvio(m).grados ? f : m));
   const peorVertical = () => ORDEN_FAMILIAS.reduce((m, f) => (desvio(f).grados > desvio(m).grados ? f : m));
 
@@ -143,15 +152,18 @@
 
   // ---------- Dónde va cada carta ----------
   // Unidades de la escena: la mesa está en y = 0; x a la derecha; z hacia el alumno.
-  const DX = 1.05, DZ = 1.1, CARTA = { ancho: 0.9, fondo: 1.0 };
-  const MESA = { ancho: 8.2, fondo: 9.0 };
-  const HEL = { R: 2.6, Y0: 0.3, K: 0.05, escala: 0.72, mMax: 140, pivote: -3.5, vuelta: 16 };
-  // Las sueltas (Al, Si) y el cofre van al fondo; las tríadas, delante, con aire debajo de cada regla para su rótulo.
-  const TRI = { z0: -2.45, dz: 1.65, x0: -2.6, x1: 2.6, regla: 0.66, suelto: -3.95 };
-  const COFRE = { x: 2.6, z: -3.95 };
+  const DX = 1.1, DZ = 1.22, CARTA = { ancho: 1.0, fondo: 1.08 };
+  const MESA = { ancho: 9.2, fondo: 10.2 };
+  // Hélice: las cartas (escala 0,96) van sentadas sobre la línea; una vuelta sube 16·K = 1,06, más que una carta.
+  const HEL = { R: 2.45, Y0: 0.75, K: 0.066, escala: 0.96, mMax: 140, pivote: -5.6, vuelta: 16 };
+  // Las tríadas, en dos columnas y dos filas (alcalinos y alcalinotérreos arriba; anfígenos y halógenos abajo), cada una
+  // sobre su regla y con aire debajo para el rótulo del promedio. Las sueltas (Al, Si) y el cofre, al fondo.
+  const TRI = { cx: 2.3, medio: 1.55, z0: -1.25, dz: 3.05, regla: 0.8, suelto: -3.75 };
+  const COFRE = { x: 3.0, z: -3.75 };
   const xCol = (col, hueco) => (col - 3) * DX + (hueco ? (col >= 2 ? 0.3 : -0.3) : 0);
   const zFila = (fila, filas) => (fila - (filas - 1) / 2) * DZ;
-  const zTriada = k => TRI.z0 + k * TRI.dz;
+  const zTriada = k => TRI.z0 + Math.floor(k / 2) * TRI.dz;
+  const xTriada = k => (k % 2 ? 1 : -1) * TRI.cx;
 
   function poseDe(e, modo) {
     const flat = (x, z) => ({ x, y: 0, z, yaw: 0, dePie: false, escala: 1 });
@@ -159,14 +171,14 @@
       if (e.familia) {
         const k = ORDEN_FAMILIAS.indexOf(e.familia), t = triada(e.familia), F = FAMILIAS[e.familia];
         const j = F.s.indexOf(e.s), fr = j === 0 ? 0 : j === 2 ? 1 : t.fraccion;
-        return flat(TRI.x0 + (TRI.x1 - TRI.x0) * fr, zTriada(k));
+        return flat(xTriada(k) + TRI.medio * (2 * fr - 1), zTriada(k));
       }
       if (!conocido(e.s, modo)) return Object.assign(flat(COFRE.x, COFRE.z), { y: -0.2, escala: 0.3 });
-      return flat(e.s === 'Al' ? -2.6 : -1.6, TRI.suelto);
+      return flat(e.s === 'Al' ? -3.85 : -2.7, TRI.suelto);
     }
     if (modo === 'helice') {
       if (!conocido(e.s, modo)) return Object.assign(flat(COFRE.x, COFRE.z), { y: -0.2, escala: 0.3 });
-      const th = vueltaHelice(e.masa) / VUELTA * 2 * Math.PI, r = HEL.R + 0.05;
+      const th = vueltaHelice(e.masa) / VUELTA * 2 * Math.PI, r = HEL.R + 0.12;
       return { x: r * Math.sin(th), y: HEL.Y0 + e.masa * HEL.K, z: r * Math.cos(th), yaw: th, dePie: true, escala: HEL.escala };
     }
     if (modo === 'mendeleiev') return flat(xCol(ROMANOS.indexOf(e.romano), false), zFila(e.serie, 7));
@@ -248,8 +260,8 @@
     const porS = new Map(cartas.map(c => [c.s, c]));
     // Las reglas de las tríadas: de la masa menor a la mayor; la flecha, en el punto medio (el promedio).
     const reglas = modo !== 'triadas' ? [] : ORDEN_FAMILIAS.map((f, k) => {
-      const t = triada(f), z = zTriada(k) + TRI.regla;
-      return { familia: f, z, de: TRI.x0, a: TRI.x1, xMedia: (TRI.x0 + TRI.x1) / 2, xReal: TRI.x0 + (TRI.x1 - TRI.x0) * t.fraccion, foco: foco === f };
+      const t = triada(f), z = zTriada(k) + TRI.regla, de = xTriada(k) - TRI.medio, a = xTriada(k) + TRI.medio;
+      return { familia: f, z, de, a, xMedia: (de + a) / 2, xReal: de + (a - de) * t.fraccion, foco: foco === f };
     });
     // La hélice: radio, altura por unidad de masa y, con una familia en foco, la vertical de su miembro más liviano.
     let helice = null;
@@ -262,35 +274,41 @@
     if (modo === 'mendeleiev') encabezados = ROMANOS.map((r, k) => ({ x: xCol(k, false), z: zFila(0, 7) - 0.95, texto: r, foco: !!FAMILIAS[foco] && elemento(FAMILIAS[foco].s[0]).romano === r }));
     if (modo === 'actual') {
       encabezados = GRUPOS.map((g, k) => ({ x: xCol(k, true), z: zFila(0, 5) - 0.95, texto: String(g), foco: !!FAMILIAS[foco] && elemento(FAMILIAS[foco].s[0]).grupo === g }));
-      filas = [2, 3, 4, 5, 6].map((p, k) => ({ x: xCol(0, true) - 0.85, z: zFila(k, 5), texto: String(p) }));
+      filas = [2, 3, 4, 5, 6].map((p, k) => ({ x: xCol(0, true) - 0.8, z: zFila(k, 5), texto: String(p) }));
     }
     // El arco del Te al I: en la de Mendeléiev (va contra la masa) y en la hélice (por masa, el I queda antes).
     const arco = modo === 'mendeleiev' ? { de: 'Te', a: 'I' } : null;
     // Rótulos con su número sobre su objeto (pocos: a 360 px no caben más).
     const rotulos = [];
-    // En el tambor, el rótulo va un poco hacia afuera de su carta: así no lo tapa el tambor cuando la carta queda de costado.
-    const sobre = (s, dy, texto, color, dz = -0.62) => {
-      const c = porS.get(s), k = c.dePie ? (HEL.R + 0.7) / (HEL.R + 0.05) : 1;
-      rotulos.push({ x: c.x * k, y: c.y + dy, z: c.dePie ? c.z * k : c.z + dz, texto, color: color || null, tambor: !!c.dePie });
+    // El promedio, justo debajo de su flecha en la regla (y de la carta del medio): así se comparan de un vistazo.
+    if (modo === 'triadas' && FAMILIAS[foco]) { const r = reglas.find(x => x.foco); rotulos.push({ x: r.xMedia, y: 0.1, z: r.z + 0.6, texto: `↑ promedio ${num(triada(foco).promedio)}`, color: null }); }
+    if ((modo === 'triadas' || modo === 'helice') && foco === 'huecos') rotulos.push({ x: COFRE.x - 1.6, y: 0.5, z: COFRE.z + 0.75, texto: 'Ga y Ge: aún sin descubrir', color: null });
+    // En la hélice, el rótulo va al costado del cilindro, a la altura de su carta y del lado donde ella queda una vez
+    // que el cilindro gira para dejar el foco al frente: así no tapa ninguna carta.
+    const alCostado = (s, texto) => {
+      const c = porS.get(s), a = (vueltaHelice(c.masa) / VUELTA * 360 - frenteHelice(foco)) * Math.PI / 180, lado = Math.sin(a) >= 0 ? 1 : -1;
+      rotulos.push({ x: lado * (HEL.R + 1.9), y: c.y, z: 0.6, texto, color: null, tambor: false });
     };
-    if (modo === 'triadas' && FAMILIAS[foco]) { const r = reglas.find(x => x.foco); rotulos.push({ x: r.xMedia + 2.5, y: 0.1, z: r.z + 0.33, texto: `← promedio ${num(triada(foco).promedio)}`, color: null }); }
-    if ((modo === 'triadas' || modo === 'helice') && foco === 'huecos') rotulos.push({ x: COFRE.x - 0.9, y: 0.6, z: COFRE.z, texto: 'Ga y Ge: aún sin descubrir', color: null });
-    if (modo === 'helice' && helice && helice.vertical) sobre(helice.vertical.peor, 0.5, `${Math.round(helice.vertical.desvio)}° fuera de la vertical`);
-    if (modo === 'helice' && foco === 'te-i') sobre('I', 0.55, 'por masa, el I va antes');
-    if (modo === 'mendeleiev' && foco === 'huecos') rotulos.push({ x: 0.6, y: 0.2, z: porS.get('Ga').z - 0.78, texto: `hoy: Ga ${masaTxt('Ga')} · Ge ${masaTxt('Ge')}`, color: null });
-    if (modo === 'mendeleiev' && foco === 'te-i') { const a = porS.get('Te'), b = porS.get('I'); rotulos.push({ x: (a.x + b.x) / 2, y: 0.9, z: a.z - 0.3, texto: 'Te pesa más y va antes', color: null }); }
+    if (modo === 'helice' && helice && helice.vertical) alCostado(helice.vertical.peor, `${helice.vertical.peor}: ${Math.round(helice.vertical.desvio)}° fuera`);
+    if (modo === 'helice' && foco === 'te-i') { const a = porS.get('I'), b = porS.get('Te'); rotulos.push({ x: (a.x + b.x) / 2, y: a.y - 0.95, z: (a.z + b.z) / 2, texto: 'por masa, I antes que Te', color: null, tambor: true }); }
+    // En la fila del K y el Ca, que a la derecha está vacía: así no tapa ninguna carta.
+    if (modo === 'mendeleiev' && foco === 'huecos') rotulos.push({ x: 1.5, y: 0.2, z: porS.get('Ga').z - DZ, texto: `hoy: Ga ${masaTxt('Ga')} · Ge ${masaTxt('Ge')}`, color: null });
+    if (modo === 'mendeleiev' && foco === 'te-i') { const a = porS.get('Te'), b = porS.get('I'); rotulos.push({ x: (a.x + b.x) / 2, y: 0.1, z: a.z - 0.95, texto: 'Te pesa más y va antes', color: null }); }
     if (modo === 'actual' && foco === 'huecos') rotulos.push({ x: 0, y: 0.2, z: porS.get('Ga').z + DZ, texto: `Ga ${PREDICCIONES.Ga.hallado} · Ge ${PREDICCIONES.Ge.hallado}`, color: null });
     if (modo === 'actual' && foco === 'te-i') { const a = porS.get('Te'), b = porS.get('I'); rotulos.push({ x: (a.x + b.x) / 2, y: 0.25, z: a.z + 0.9, texto: `${a.Z} y ${b.Z}: en orden`, color: 'c-o' }); }
     const M = MODOS[modo];
-    const limitePos = modo === 'helice' ? { x: 0, y: HEL.Y0 + HEL.mMax * HEL.K + 1.0, z: 0 } : { x: 0, y: 1.1, z: -MESA.fondo / 2 - 0.2 };
+    const enc = modo === 'helice' ? encuadreHelice(foco) : null;
+    const limitePos = enc ? { x: 0, y: enc.limiteY, z: HEL.R + 1 } : { x: 0, y: 1.1, z: -MESA.fondo / 2 - 0.2 };
     const d = {
       modo, foco, giro, cartas, reglas, helice, encabezados, filas, arco, rotulos,
       cofre: modo === 'triadas' || modo === 'helice' ? { x: COFRE.x, z: COFRE.z } : null,
       // Con «Ga y Ge», el rótulo del cofre ocupa ese lugar: el de las sueltas se calla.
-      suelto: modo === 'triadas' && foco !== 'huecos' ? { x: 0.25, z: TRI.suelto, texto: '← sin tríada' } : null,
+      suelto: modo === 'triadas' && foco !== 'huecos' ? { x: -0.75, z: TRI.suelto, texto: '← sin tríada' } : null,
       placa: M.criterio, limite: M.limite, limitePos,
-      pivoteY: modo === 'helice' ? HEL.pivote : 0,
-      vista: modo === 'helice' ? { giro: 0, inclinacion: 18, dist: 18 } : { giro: -12, inclinacion: 60, dist: 15.5 },
+      // Las tablas: la vitrina un poco más abajo y adelante en el cuadro, para que arriba se vea la pared del museo.
+      pivoteY: enc ? enc.pivoteY : -0.5,
+      pivoteZ: { triadas: 0.15, mendeleiev: 0, actual: 0.6 }[modo] || 0,
+      vista: enc ? { giro: 0, inclinacion: 6, dist: enc.dist } : { giro: -8, inclinacion: modo === 'mendeleiev' ? 62 : 56, dist: { triadas: 15.2, mendeleiev: 16.2, actual: 14.8 }[modo] },
       frente: modo === 'helice' && helice ? -frenteHelice(foco) : 0,
       mesa: MESA, carta: CARTA, hel: HEL,
     };
@@ -310,5 +328,5 @@
 
   return { ELEMENTOS, elemento, FAMILIAS, ORDEN_FAMILIAS, FOCOS, ORDEN_FOCOS, MODOS, ORDEN_MODOS, PREDICCIONES, VUELTA, HEL, TRI, MESA, CARTA,
     triada, mejorTriada, vueltaHelice, frenteHelice, desvio, mejorVertical, peorVertical, conocido, criterio, excepcionTeI,
-    lectura, lecturaTexto, escena, alt, ficha, num, masaTxt, poseDe, orden };
+    lectura, lecturaTexto, escena, encuadreHelice, alt, ficha, num, masaTxt, poseDe, orden };
 });
