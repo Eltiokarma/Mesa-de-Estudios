@@ -29,7 +29,7 @@
     acero: '#9aa4ae', cono: '#d98a5c', blanco: '#f3efe8',
   };
   const TINTE = { cajon: 'madera', acuario: 'vidrio', zanja: 'tierra', adobe: 'adobe', hielo: 'hielo' };
-  const K = { cajon: 0.86, acuario: 0.84, zanja: 0.84, adobe: 0.92, hielo: 0.92 };
+  const K = { cajon: 0.86, acuario: 0.8, zanja: 0.82, adobe: 0.84, hielo: 0.82 };
   // Dónde queda el centro del cuadro: el cuerpo y lo que lo acompaña a la izquierda.
   const centro = d => { const [a, b, c] = d.medidas; return [{ cajon: a / 2 - 0.35, zanja: a / 2 }[d.caso] ?? a / 2 - 0.15, d.y0 + c / 2 + (d.caso === 'zanja' ? 0.25 : 0), b / 2]; };
   const alt = d => d.alt || 'Un cuerpo con forma de caja, lleno de cubos: se gira con el dedo.';
@@ -62,7 +62,7 @@
       caja([a / 2, -0.17, b / 2], [a + 1, 0.16, b + 0.9], 'madera', { cara: [0, -1, 0] });
       aristas(0.05, 'marco');
       // Peces y plantas: se ven a través del vidrio mientras los cubos no los cubren.
-      for (const [x, y, z, s] of [[0.36, 1.75, 0.6, 1], [0.66, 2.3, 1.3, -1]]) { esf([a * x, y, z], [0.46, 0.26, 0.14], 'pez'); out.push({ tipo: 'cono', en: [a * x - 0.29 * s, y, z], tam: [0.24, 0.24, 0.06], mat: 'pez', rz: -s * Math.PI / 2 }); }
+      for (const [x, y, z, s] of [[0.36, 1.6, 1.3, 1], [0.66, 2.3, 0.6, -1]]) { const f = a > 1 ? 1 : 0.7; esf([a * x, y, z], [0.46 * f, 0.26 * f, 0.14], 'pez'); out.push({ tipo: 'cono', en: [a * x - 0.29 * f * s, y, z], tam: [0.24 * f, 0.24 * f, 0.06], mat: 'pez', rz: -s * Math.PI / 2 }); }
       for (const [x, h] of [[0.14, 1.9], [0.24, 1.3], [0.86, 1.6]]) out.push({ tipo: 'cono', en: [a * x, h / 2, 0.22], tam: [0.13, h, 0.13], mat: 'alga' });
       caja([a / 2, 1.5, b / 2], [a, c, b], 'vidrio', { opaco: 0.16 });
     }
@@ -81,8 +81,8 @@
       caja([a / 2, -0.09, b / 2 - 0.45], [a + 1.5, 0.14, b + 2.1], 'paja', { cara: [0, -1, 0] });
       // Atrás, un pedazo de muro con otros adobes ya secos, a soga y trabados.
       const L = 1.9, z = -0.85, w = a + 1;
-      for (const [f, xs] of [[0, [0, 1]], [1, [0.5]]]) for (const i of xs) for (let x = -0.5 + i * L; x + L * 0.5 <= w + 0.4 && x < a + 0.2; x += 2 * L) caja([x + L / 2, 0.45 + f * 0.98, z], [L - 0.07, 0.92, 0.9], 'adobe');
-      caja([a / 2, c / 2, b / 2], [a, c, b], 'adobe', { opaco: 0.4 });
+      for (const [f, xs] of [[0, [0, 1]], [1, [0.5]]]) for (const i of xs) for (let x = -0.5 + i * L; x + L * 0.5 <= w + 0.4 && x < a + 0.2; x += 2 * L) caja([x + L / 2, 0.45 + f * 0.98, z], [L - 0.07, 0.92, 0.9], 'adobe', { cara: [0, 0, -1] });
+      caja([a / 2, c / 2, b / 2], [a, c, b], 'adobe', { opaco: 0.3 });
     }
     if (d.caso === 'hielo') {
       caja([a / 2 - 0.15, -0.16, b / 2], [a + 2.7, 0.2, b + 1.5], 'tabla', { cara: [0, -1, 0] });
@@ -92,7 +92,8 @@
       for (const g of [0, 60, 120]) caja([-0.85, 0.125, 0.25], [1.2, 0.015, 0.04], 'blanco', { ry: rad(g) });
       caja([a / 2, c / 2, b / 2], [a, c, b], 'hielo', { opaco: 0.42 });
     }
-    return out;
+    // Con el cuerpo lleno, los cubos ya son el cuerpo: el volumen translúcido solo cambiaría su color.
+    return d.cotas.length === 3 ? out.filter(x => !(x.opaco && x.tipo === 'caja')) : out;
   }
   // Una pared se esconde si la cámara (en las unidades del cuerpo) está del lado de afuera.
   const tapa = (c, cam) => !!c.cara && c.cara.reduce((s, n, i) => s + n * (cam[i] - c.en[i] - n * c.tam[i] / 2), 0) > 0;
@@ -114,14 +115,15 @@
   // Las cotas van en el borde que mira a la cámara: largo y ancho abajo; el alto, en la arista de la izquierda o derecha.
   function cotas(d, cam) {
     const [a, b, c] = d.medidas, y0 = d.y0, g = 0.09, sx = cam[0] >= a / 2, sz = cam[2] >= b / 2;
-    const x = s => (s ? a + g : -g), z = s => (s ? b + g : -g), y = y0 - (d.caso === 'zanja' ? 0 : 0.02);
+    const z0 = d.cotas.length === 1 ? d.bloque.de[2] : 0;              // la fila está adelante: su cota va pegada a ella
+    const x = s => (s ? a + g : -g), z = s => (s ? b + g : z0 - g), y = y0 - (d.caso === 'zanja' ? 0 : 0.02);
     return d.cotas.map(q => {
       if (q.eje === 'x') return { de: [0, y, z(sz)], a: [a, y, z(sz)], en: [a / 2, y - 0.2, z(sz) + (sz ? 0.2 : -0.2)], texto: q.texto };
       if (q.eje === 'z') return { de: [x(sx), y, 0], a: [x(sx), y, b], en: [x(sx) + (sx ? 0.3 : -0.3), y - 0.12, b / 2], texto: q.texto };
       return { de: [x(!sx), y0, z(sz)], a: [x(!sx), y0 + c, z(sz)], en: [x(!sx) + (sx ? -0.2 : 0.2), y0 + c / 2, z(sz)], texto: q.texto };
     });
   }
-  const enCubos = d => { const { de, a } = d.bloque; return [(de[0] + a[0]) / 2, a[1] + 0.22, (de[2] + a[2]) / 2]; };
+  const enCubos = d => { const { de, a } = d.bloque; return d.cotas.length === 1 ? [a[0] + 0.5, a[1] + 0.25, a[2]] : [(de[0] + a[0]) / 2, Math.min(a[1] + 1, d.y0 + d.medidas[2] + 0.35), (de[2] + a[2]) / 2]; };   // la fila es angosta: su rótulo va al final, para no taparla
 
   // Separa rótulos que se pisan: el de abajo baja lo justo (coordenadas de pantalla).
   function separar(cajas) {
@@ -193,7 +195,7 @@
     plano: d => dibujar(d),
     vista: d => d.vista,
     clave: d => d.caso,
-    distancia: () => 9.2,
+    distancia: () => 7.7,
     construir(T, grupo, d, e, h) {
       const k = K[d.caso], c0 = centro(d), aE = p => p.map((x, i) => (x - c0[i]) * k), V = p => new T.Vector3(...aE(p));
       const oscuro = h.oscuro(), violeta = h.varCss('--c-f', VAR['c-f']), naranja = h.varCss('--c-o', VAR['c-o']);
@@ -213,7 +215,7 @@
         grupo.add(m);
       }
       // El bloque de cubos: una caja violeta (con algo del color del objeto) y sus juntas.
-      const { de, a } = d.bloque, tono = '#' + new T.Color(violeta).lerp(new T.Color(OBJ[TINTE[d.caso]]), 0.42).getHexString();
+      const { de, a } = d.bloque, tono = '#' + new T.Color(violeta).lerp(new T.Color(OBJ[TINTE[d.caso]]), 0.18).getHexString();
       const bloque = new T.Mesh(new T.BoxGeometry(...a.map((x, i) => (x - de[i]) * k)), h.material(tono, { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
       bloque.position.copy(V(a.map((x, i) => (x + de[i]) / 2))); bloque.userData.texto = `${d.cubos} iguales, uno al lado del otro.`; grupo.add(bloque);
       const J = juntas(d), lineas = (l, op) => {
