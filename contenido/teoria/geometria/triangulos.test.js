@@ -250,7 +250,7 @@ test('la unidad entera: calidad 2, el validador con 400 semillas y cada idea con
   assert.deepEqual(p, [], p.join('\n'));
   for (const i of def.ideas) assert.equal(i.ejemplos.length, 15, i.id);
   // Los id que guardan avance: las ideas y las mesas.
-  assert.deepEqual(def.laboratorio.map(m => m.id), ['triangulo-libre', 'bisagra-libre', 'bisectrices']);
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['papel-3d', 'triangulo-libre', 'bisagra-libre', 'bisectrices']);
   assert.deepEqual(def.ideas[5].juega.controles.map(c => c.id), ['b', 'c']);
   assert.deepEqual(def.ideas[3].juega.controles.map(c => c.id), ['g']);
   assert.deepEqual(def.ideas[4].juega.controles.map(c => c.id), ['ax']);
@@ -617,5 +617,20 @@ test('«En el mundo» (28 nov; docs/teoria.md, 4k): las seis ideas lo traen, des
     assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
     assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
     assert.equal(i.mundo.pregunta.opciones.filter(o => o.correcta).length, 1, i.id);
+  }
+});
+
+test('mesa papel-3d: ningún reto queda logrado sin guardar, con ningún caso ni distancia heredada', () => {
+  // Revisión de la Mesa 8: la distancia se conserva al cambiar de caso; un reto que mire solo los controles se cumple solo.
+  const mesa = def.laboratorio.find(m => m.id === 'papel-3d'), [caso, x] = mesa.controles;
+  // Entre todos piden 6 casos guardados: el tope de una mesa (MAX_MESA en app/teoria.js).
+  assert.ok(mesa.invitaciones.reduce((n, r) => n + r.testigo.length, 0) <= 6);
+  for (const r of mesa.invitaciones) {
+    assert.equal(r.logrado.length, 2, r.texto);
+    for (const o of caso.opciones) for (let d = x.min; d <= x.max; d += x.paso) for (const t of [0, 35, 100])
+      assert.notEqual(r.logrado({ caso: o.valor, x: d, t }, [], mesa), true, `${r.texto} · ${o.valor} ${d}`);
+    assert.equal(r.logrado(r.testigo[r.testigo.length - 1], r.testigo, mesa), true, r.texto);
+    // Guardar en otro caso con la misma distancia no lo cumple.
+    for (const o of caso.opciones) { const otros = r.testigo.map(g => Object.assign({}, g, { caso: o.valor })); if (o.valor !== r.testigo[0].caso) assert.notEqual(r.logrado(otros[0], otros, mesa), true, `${r.texto} · ${o.valor}`); }
   }
 });
