@@ -2327,8 +2327,8 @@
         pista: 'El 20 está más cerca de 0 que de 60: hace falta más pintura blanca.' },
       { texto: 'Funde los dos oros para obtener una aleación de 15 quilates.',
         logrado: val => val.caso === 'oro' && Math.abs(m3(val).media - 15) < 1e-9,
-        bien: 'Va el triple del de 12: 15 está a 3 de 12 y a 9 de 24.',
-        pista: 'Mira las distancias: de 12 a 15 hay 3 y de 15 a 24, 9.' },
+        bien: 'Va el triple del de 12: 15 dista 3 de 12 y 9 de 24.',
+        pista: 'Compara distancias: de 12 a 15 hay 3; de 15 a 24, 9.' },
     ],
   }];
 
