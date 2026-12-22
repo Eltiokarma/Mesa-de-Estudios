@@ -21,7 +21,7 @@
     pintura: { a: '#f6f5f0', b: '#2f6fc4', pared: '#e6e2da', mesa: '#a8a49c' },
     oro: { a: '#cfa98c', b: '#f5cd45', pared: '#c9c4cf', mesa: '#75655c' },
   };
-  const REGLA = '#eadfc8', MARCA = '#4a4038', ACERO = '#8d969f', H = 1.15, PASO = 0.36, VISTA = { giro: -24, inclinacion: 20 };
+  const REGLA = '#eadfc8', MARCA = '#4a4038', ACERO = '#8d969f', H = 1.15, PASO = 0.36, VISTA = { giro: -13, inclinacion: 19 };
   const alt = d => d.alt || 'Una regla en equilibrio con dos ingredientes en sus puntas.';
   const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
   // El tono de la mezcla: entre el de los dos ingredientes, según cuánto hay de cada uno.
@@ -91,7 +91,8 @@
       else if (d.caso === 'oro') { const c = cil(raiz, 0.5, 0.34, 0.66, '#5f5a5c', [0, 0.33, z], { side: T.DoubleSide }); c.geometry = new T.CylinderGeometry(0.5, 0.34, 0.66, S, 1, true); }
       else if (d.caso === 'pintura') { const c = cil(raiz, 0.48, 0.44, 0.68, ACERO, [0, 0.34, z], { side: T.DoubleSide }); c.geometry = new T.CylinderGeometry(0.48, 0.44, 0.68, S, 1, true); }
       const vaso = d.caso === 'jugo';
-      dice(cil(raiz, vaso ? 0.4 : 0.44, vaso ? 0.4 : 0.33, lleno, mezcla, [0, lleno / 2 + 0.01, z]), tx);
+      const [ab, ar, al] = { cafe: [0.42, 0.5, 0.66], oro: [0.34, 0.5, 0.66], pintura: [0.44, 0.48, 0.68], jugo: [0.44, 0.44, 0.75] }[d.caso];
+      dice(cil(raiz, ab + (ar - ab) * lleno / al - 0.03, ab - 0.03, lleno, mezcla, [0, lleno / 2 + 0.01, z]), tx);
       if (vaso) { cil(raiz, 0.44, 0.44, 0.75, '#dfeef2', [0, 0.38, z], { transparent: true, opacity: 0.3, depthWrite: false }); pon(raiz, new T.TorusGeometry(0.2, 0.04, 8, 20), '#b9d3da', [0.6, 0.4, z]); }
       // La regla con sus marcas y las dos pilas: un solo cuerpo que se inclina sobre el apoyo.
       const viga = new T.Group(), dentro = new T.Group(); viga.add(dentro); raiz.add(viga);
@@ -116,7 +117,8 @@
         .map(([id, c, p]) => ({ id, p, pos: new T.Vector3(), el: h.etiqueta(V0, id === 'media' && !d.nivel ? '?' : R[id], { color: c }) }));
       cuna.onBeforeRender = (r, esc3, cam) => {
         const W = r.domElement.clientWidth, A = r.domElement.clientHeight; if (!W || !A) return;
-        fondo.visible = grupo.worldToLocal(cam.position.clone()).z > -1.7;
+        const frente = grupo.worldToLocal(cam.position.clone()).z > -1.7;
+        if (fondo.visible !== frente) { fondo.visible = frente; h.pedir(); }   // se nota en el cuadro siguiente
         const nd = [], cs = rot.map((q, i) => { const v = nd[i] = grupo.localToWorld(q.pos.clone()).project(cam), w = q.el.offsetWidth, al = q.el.offsetHeight;
           return { x: Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, (v.x + 1) / 2 * W)), y: Math.max(al / 2 + 2, Math.min(A - al / 2 - 2, (1 - v.y) / 2 * A)), w, h: al }; });
         separar(cs).forEach((y, i) => { if (Math.abs(y - cs[i].y) < 0.5) { h.moverEtiqueta(rot[i].el, rot[i].pos); return; } nd[i].y = 1 - 2 * y / A; h.moverEtiqueta(rot[i].el, grupo.worldToLocal(nd[i].unproject(cam))); });

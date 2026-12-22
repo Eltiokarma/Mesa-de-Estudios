@@ -2294,7 +2294,7 @@
   const m3 = val => mezclas3d().escena(val);
   const LABORATORIO = [{
     id: 'balanza-3d', titulo: 'La media en equilibrio', pieza: 'arit-mezclas-3d',
-    consigna: 'La regla va del valor más bajo al más alto. El apoyo parte del medio y camina hasta que la regla queda a nivel: ahí está el valor de la mezcla. Cambia las cantidades y gira para contar las de atrás.',
+    consigna: 'El apoyo parte del centro y camina hasta que la regla queda a nivel: ahí está el valor de la mezcla. Cambia las cantidades y gira.',
     controles: [
       { id: 'caso', etiqueta: 'Mezcla', opciones: [{ valor: 'cafe', texto: 'Café' }, { valor: 'jugo', texto: 'Refresco' }, { valor: 'pintura', texto: 'Pintura' }, { valor: 'oro', texto: 'Oro' }], inicio: 'cafe' },
       { id: 'C1', etiqueta: 'Cantidad de la izquierda (C₁)', color: 'c-o', min: 1, max: 9, paso: 1, inicio: 3, decimales: 0 },
@@ -2321,14 +2321,14 @@
         logrado: (val, gs) => { const igual = q => q.caso === val.caso && q.C1 === val.C1 && q.C2 === val.C2; return gs.some(igual) && gs.some(q => q.caso === val.caso && !igual(q) && Math.abs(m3(q).media - m3(val).media) < 1e-9); },
         bien: 'Si las dos cantidades crecen en la misma razón, la media no cambia.',
         pista: 'Guarda una mezcla, duplica las dos cantidades y guarda la otra.' },
-      { texto: 'Prepara una pintura con 20 % de azul.',
+      { texto: 'Prepara una pintura con 2000A0% de azul.',
         logrado: val => val.caso === 'pintura' && Math.abs(m3(val).media - 20) < 1e-9,
         bien: 'Con el doble de blanca, el tono queda más cerca del blanco: 20 está a 20 de 0 y a 40 de 60.',
         pista: 'El 20 está más cerca de 0 que de 60: hace falta más pintura blanca.' },
-      { texto: 'Funde las dos piezas de oro para obtener una aleación de 20 quilates.',
-        logrado: val => val.caso === 'oro' && Math.abs(m3(val).media - 20) < 1e-9,
-        bien: 'Va el doble de oro puro: 20 está a 4 de 24 y a 8 de 12.',
-        pista: 'Mira las distancias: de 12 a 20 hay 8 quilates y de 20 a 24 hay 4.' },
+      { texto: 'Funde los dos oros para obtener una aleación de 15 quilates.',
+        logrado: val => val.caso === 'oro' && Math.abs(m3(val).media - 15) < 1e-9,
+        bien: 'Va el triple de oro de 12 quilates: 15 está a 3 de 12 y a 9 de 24.',
+        pista: 'Mira las distancias: de 12 a 15 hay 3 quilates y de 15 a 24 hay 9.' },
     ],
   }];
 
