@@ -925,7 +925,7 @@
       { texto: 'En «Capas», consigue que la última capa tenga 61 cubitos.',
         logrado: v => v.caso === 'capas' && esc3(v).terminos[v.n - 1][0] === 61,
         bien: 'Al cubo de 125 cubitos le quitas el de 64 y queda esa capa: 61.',
-        pista: 'La capa es lo que le falta a un cubo para ser el siguiente.' },
+        pista: 'La capa es lo que hay que agregarle a un cubo para formar el siguiente.' },
       { texto: 'Llena el bloque por mitades hasta que falten solo 2 de sus 32 cubitos.',
         logrado: v => v.caso === 'mitades' && esc3(v).resto[1] === 16,
         bien: 'Faltan 2 de 32, que es 1/16. Los trozos ya suman 15/16.',
@@ -941,7 +941,7 @@
       { texto: 'Guarda dos cubos de «Capas» cuyos totales se diferencien en 37 cubitos.',
         logrado: (v, gs) => { const c = g => g.caso === 'capas', t = g => esc3(g).suma[0]; return c(v) && gs.some(g => c(g) && t(g) === t(v)) && gs.some(g => c(g) && Math.abs(t(g) - t(v)) === 37); },
         bien: '64 − 27 = 37: la diferencia es justo la cuarta capa.',
-        pista: 'Los totales son 1, 8, 27, 64 y 125: busca la resta que da 37.' },
+        pista: 'Los totales son 8, 27, 64 y 125: busca la resta que da 37.' },
     ],
   };
 
