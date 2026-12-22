@@ -18,15 +18,22 @@
  * Datos (fuentes; las pruebas comparan con los archivos del repo):
  *   - radio: calculado de Clementi, Raimondi y Reinhardt, J. Chem. Phys. 47, 1300 (1967), en pm. Del H al Kr, los
  *     mismos de plantillas/atomo-y-tabla/motor.js y de la unidad. Del Rb al Xe (periodo 5), de la misma tabla de
- *     Clementi y otros: Rb 265, Sr 219, In 156, Sn 145, Sb 133, Te 123, I 115, Xe 108.
+ *     Clementi y otros: Rb 265, Sr 219, In 156, Sn 145, Sb 133, Te 123, I 115, Xe 108. Cotejo (22 dic 2026;
+ *     docs/investigacion/cotejo-datos-periodicos.md): el artículo no se pudo abrir; los ocho son iguales a los de
+ *     pymatgen-core 2026.12.15 y elementy 0.0.18, y quedan a 1,5 pm o menos del radio que sale de los exponentes de
+ *     ese mismo artículo que trae mendeleev 1.4.0 (n²·a₀ / (Z − σ)).
  *   - EI: NIST Atomic Spectra Database, redondeada a kJ/mol; la prueba la compara con nucleo/kit/tabla/datos.js (los 34)
  *     y con el motor del átomo (H a Kr).
  *   - EN: Pauling revisada por Allred (1961), tabla del CRC; la prueba la compara con nucleo/kit/tabla/datos.js y con
  *     el motor del átomo. Gases nobles sin valor, como en la unidad (datos.js trae Kr 3,00 y Xe 2,60 de PubChem).
  *   - AE: Andersen, Haugen y Hotop, «Binding energies in atomic negative ions: III», J. Phys. Chem. Ref. Data 28, 1511
  *     (1999), en eV × 96,485 kJ/mol, redondeadas a entero; las mismas de la unidad (H 73, Li 60, C 122, O 141, F 328,
- *     Na 53, Si 134, P 72, S 200, Cl 349, K 48, Br 325) y de nucleo/periodica3d.js (Mesa 5). El indio, 0,384 eV (37
- *     kJ/mol), de la medida de C. W. Walter y otros (2014), que corrige el 0,3 eV de 1999. null: no forma un anión estable.
+ *     Na 53, Si 134, P 72, S 200, Cl 349, K 48, Br 325) y de nucleo/periodica3d.js (Mesa 5). El indio, 383,92(6)
+ *     meV (37 kJ/mol), de Walter y otros, Phys. Rev. A 82, 032507 (2010), leído en Chen y otros, arXiv:2102.12705
+ *     (tabla III); antes se medían 404(9) meV (1998) y el CRC 2014 aún da 0,3 eV. null: no forma un anión estable.
+ *     Cotejo (22 dic 2026, mismo documento): el artículo de 1999 no se pudo abrir; todas coinciden, al redondear, con el
+ *     CRC 2014 (según mendeleev 1.4.0), salvo el indio. SIN RESOLVER: el Ga (41; el dato nuevo de pymatgen-core da 29,
+ *     y con él Ga → In pasaría a ser una excepción).
  *
  * Excepciones: dos vecinos en los que la propiedad va contra su tendencia. Vecinos: Z seguidos en un periodo (el Ca y el
  * Ga no lo son: entre ellos van los de transición) o uno debajo del otro en un grupo. Las de examen van primero
