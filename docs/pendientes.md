@@ -36,6 +36,12 @@ Las tres etapas se terminaron en paralelo, una sesión por etapa, con el mismo m
 - **Pendiente de la app:** «mol/L» se parte cuando «mol» es término del glosario.
 - **Siguiente:** la revisión de Gerson (`docs/revision-14-etapas.md`, más las decisiones de las etapas 15 a 17) y la Etapa 18 (filas en `docs/investigacion/etapas-17-20/`).
 
+## Al 22 dic: Mesa 8, 22 mesas 3D nuevas (ramas `mesa8/*`, sin integrar)
+
+- **Hecho:** 22 unidades que no tenían 3D, cada una en `mesa8/<unidad>`. Las otras 34 sin 3D se quedan en 2D, con su motivo. Todo está en `docs/mesa-8.md`; el encargo para los agentes, en `docs/metodo/mesa-8.md`; las capturas se sacan con `herramientas/mesa-8/`.
+- **Espera el visto bueno de Gerson:** las tarjetas `m8-*` de la Mesa de revisión (ronda 20). Nada va a `main` antes.
+- **Siguiente:** leer sus respuestas, aplicar los cambios en cada rama e integrar como dice `docs/mesa-8.md`.
+
 ## Al 22 dic: publicada la pantalla nueva del laboratorio con 28 mesas de la Mesa 7
 
 - **En `main` (visto bueno de Gerson, 22 dic):** la pantalla nueva del laboratorio, 28 de las 52 mesas de la Mesa 7 con las correcciones de la auditoría y la muestra 2D de MRU.
