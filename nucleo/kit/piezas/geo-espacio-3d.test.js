@@ -64,9 +64,9 @@ test('aula: cada situación dibuja sin NaN, el alt y los rótulos dicen lo que c
     assert.ok(![...F.segs, ...F.caras, ...F.arcos, ...F.rotulos].some(x => x.color === 'c-d' || x.color === 'c-f'), sit);
   }
   const x = P.figura({ modo: 'aula', sit: 'cruzadas', a: 4, b: 4, c: 3 });
-  assert.ok(x.rotulos.some(r => r.texto === 'φ = 45°') && x.rotulos.some(r => r.texto === 'AE = 3'));
+  assert.ok(x.rotulos.some(r => r.texto === 'φ = 45°') && x.rotulos.some(r => r.texto === 'AE = 3 m'));
   assert.ok(P.figura({ modo: 'aula', sit: 'proyeccion', a: 3, b: 4, c: 5 }).rotulos.some(r => r.texto === 'θ = 45°'));
-  assert.ok(P.figura({ modo: 'aula', sit: 'tres', a: 6, b: 4, c: 3 }).rotulos.some(r => r.texto === 'EB ≈ 6,71'));
+  assert.ok(P.figura({ modo: 'aula', sit: 'tres', a: 6, b: 4, c: 3 }).rotulos.some(r => r.texto === 'EB ≈ 6,71 m'));
   assert.match(P.alt({ modo: 'aula', sit: 'diedro', a: 6, b: 3, c: 3 }), /mide 45°/);
 });
 

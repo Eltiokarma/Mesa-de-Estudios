@@ -81,32 +81,32 @@
       caras.push({ pts: [V.A, V.B, V.G, V.H], color: 'tinta', op: 0.1 });
       segs.push(seg(V.A, V.B, 'c-o'), seg(V.H, V.G, 'tinta'), seg(V.A, V.H, 'c-i', { clave: true }));
       recto.push({ en: V.A, a: dirU(V.A, V.B), b: dirU(V.A, V.H) }, { en: V.H, a: dirU(V.H, V.G), b: dirU(V.H, V.A) });
-      medidas.push({ p: suma(mitad(V.A, V.H), [-0.45, 0.05, 0]), texto: `AH ${igual(g.distancia)}`, color: 'c-i' });
+      medidas.push({ p: suma(mitad(V.A, V.H), [-0.45, 0.05, 0]), texto: `AH ${igual(g.distancia)} m`, color: 'c-i' });
     } else if (d.sit === 'cruzadas') {
       const T0 = K(g.traslado[0]), T1 = K(g.traslado[1]);
       segs.push(seg(V.A, V.C, 'c-o'), seg(V.E, V.F, 'tinta'), seg(V.A, V.E, 'c-i', { clave: true }));
       segs.push(seg(T0, T1, 'tinta', { fantasma: true, copia: [0, V.E[1] - T0[1], 0] }));
       recto.push({ en: V.A, a: dirU(V.A, V.E), b: dirU(V.A, V.C) }, { en: V.E, a: dirU(V.E, V.A), b: dirU(V.E, V.F) });
       angulo(V.A, dirU(T0, T1), dirU(V.A, V.C), `φ ${fmtG(g.angulo)}`, r, [0.1, 0.25, 0]);
-      medidas.push({ p: suma(mitad(V.A, V.E), [-0.5, 0, 0]), texto: `AE ${igual(g.distancia)}`, color: 'c-i' });
+      medidas.push({ p: suma(mitad(V.A, V.E), [-0.5, 0, 0]), texto: `AE ${igual(g.distancia)} m`, color: 'c-i' });
       medidas.push({ p: suma(por(suma(T0, por(T1, 3)), 1 / 4), [0, -0.3, 0.25]), texto: 'copia de EF', color: '', sigue: true });
     } else if (d.sit === 'perpendicular') {
       segs.push(seg(V.A, V.E, 'c-i', { clave: true }), seg(V.A, V.B, 'tinta'), seg(V.A, V.C, 'tinta'), seg(V.A, V.D, 'tinta'));
       for (const q of ['B', 'C', 'D']) recto.push({ en: V.A, a: [0, 1, 0], b: dirU(V.A, V[q]) });
-      medidas.push({ p: suma(mitad(V.A, V.E), [-0.5, 0, 0]), texto: `AE ${igual(g.distancia)}`, color: 'c-i' });
+      medidas.push({ p: suma(mitad(V.A, V.E), [-0.5, 0, 0]), texto: `AE ${igual(g.distancia)} m`, color: 'c-i' });
     } else if (d.sit === 'proyeccion') {
       const P = K(g.pie);
       segs.push(seg(V.A, V.G, 'c-o'), seg(V.A, P, 'tinta'), seg(V.G, P, 'c-i', { clave: true }));
       recto.push({ en: P, a: [0, 1, 0], b: dirU(P, V.A) });
       angulo(V.A, dirU(V.A, P), dirU(V.A, V.G), `θ ${fmtG(g.angulo)}`, 1.1);
       medidas[medidas.length - 1].p = suma(V.A, [-0.7, 0.75, 0.3]);         // a la izquierda de la varilla: no tapa el arco
-      medidas.push({ p: suma(mitad(V.G, P), [0.42, 0, 0]), texto: `GC ${igual(g.altura)}`, color: 'c-i' });
-      medidas.push({ p: suma(suma(V.A, por(resta(P, V.A), 0.5)), [0.75, -0.3, 0.35]), texto: `sombra AC ${igual(g.sombra)}`, color: '' });
+      medidas.push({ p: suma(mitad(V.G, P), [0.42, 0, 0]), texto: `GC ${igual(g.altura)} m`, color: 'c-i' });
+      medidas.push({ p: suma(suma(V.A, por(resta(P, V.A), 0.5)), [0.75, -0.3, 0.35]), texto: `sombra AC ${igual(g.sombra)} m`, color: '' });
     } else if (d.sit === 'tres') {
       const ext = por(dirU(V.B, V.C), 0.5);
       segs.push(seg(V.E, V.A, 'c-i'), seg(V.A, V.B, 'tinta'), seg(resta(V.B, ext), suma(V.C, ext), 'tinta'), seg(V.E, V.B, 'c-o', { clave: true }));
       recto.push({ en: V.A, a: [0, 1, 0], b: dirU(V.A, V.B) }, { en: V.B, a: dirU(V.B, V.A), b: dirU(V.B, V.C) }, { en: V.B, a: dirU(V.B, V.E), b: dirU(V.B, V.C) });
-      medidas.push({ p: suma(mitad(V.E, V.B), [0.1, 0.32, 0.2]), texto: `EB ${igual(g.distancia)}`, color: 'c-o' });
+      medidas.push({ p: suma(mitad(V.E, V.B), [0.1, 0.32, 0.2]), texto: `EB ${igual(g.distancia)} m`, color: 'c-o' });
       medidas.push({ p: suma(resta(V.B, ext), [0.2, 0.25, 0]), texto: 'ℓ', color: '', letra: true });
     } else if (d.sit === 'diedro') {
       caras.push({ pts: [V.A, V.B, V.G, V.H], color: 'tinta', op: 0.12 }, { pts: [V.A, V.B, V.C, V.D], color: 'tinta', op: 0.08 });

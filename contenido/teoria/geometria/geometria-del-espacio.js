@@ -2251,8 +2251,9 @@
         logrado: v => v.sit === 'secantes' && casi(aula3(v).angulo, 90, 1e-7),
         bien: 'El rectángulo ACGE es un cuadrado: sus diagonales son perpendiculares.',
         pista: 'Busca que el alto AE mida lo mismo que la diagonal AC del piso.' },
-      { texto: 'En «paralelas», separa AB y HG justo 5 m.',
-        logrado: v => v.sit === 'paralelas' && casi(aula3(v).distancia, 5, 1e-9),
+      // Con el aula más alta que ancha: con las medidas de partida (ancho 4, alto 3) AH ya mide 5 y el reto venía cumplido.
+      { texto: 'En «paralelas», separa AB y HG justo 5 m en un aula más alta que ancha.',
+        logrado: v => v.sit === 'paralelas' && casi(aula3(v).distancia, 5, 1e-9) && v.c > v.b,
         bien: 'AH es la diagonal de la pared ADHE: ancho 3 y alto 4 dan 5.' },
     ],
   };
