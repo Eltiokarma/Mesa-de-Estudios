@@ -40,3 +40,41 @@ test('girar conserva el largo (la vista no cambia la figura)', () => {
   assert.ok(Math.abs(Math.hypot(...g) - Math.hypot(...v)) < 1e-12);
   assert.ok(Math.abs(G.seccion(CUBO.caja, CUBO.normal, 0).area - 4) < 1e-9);
 });
+
+// ---------- Mesa 3.0: sólidos del catálogo de nucleo/prismas3d.js ----------
+const PR = require('../../prismas3d.js');
+const SOL = (solido, extra) => Object.assign({ solido, normal: [0, 1, 0], d: 0, abrir: 0 }, extra || {});
+
+test('cada sólido del catálogo: el respaldo dibuja sus aristas y su sección, y el alt dice volumen y sección', () => {
+  for (const id of PR.SOLIDOS) {
+    const so = PR.solido(id), m = PR.medidas(so), pl = P.plano(SOL(id));
+    const aristas = so.caras.reduce((s, fc) => s + fc.length, 0) / 2;
+    assert.equal(pl.aristas.length, aristas, `${id} aristas`);
+    const s = PR.horizontal(so, 0);
+    assert.equal(pl.seccion.length, s.lados, `${id} sección`);
+    assert.match(P.alt(SOL(id)), new RegExp(`volumen ${Kit.formatear(m.V, 2)}.*${s.nombre} de área ${Kit.formatear(s.area, 2)}`), id);
+  }
+});
+
+test('el oblicuo cortado en horizontal deja el mismo cuadrado que el cubo (Cavalieri)', () => {
+  assert.equal(P.corte(SOL('oblicuo', { d: 0.6 })).nombre, 'cuadrado');
+  assert.ok(Math.abs(P.corte(SOL('oblicuo', { d: 0.6 })).area - P.corte(SOL('cubo', { d: 0.6 })).area) < 1e-9);
+});
+
+test('con la plantilla abierta no hay corte: el respaldo dibuja las caras y el alt da el área lateral y total', () => {
+  for (const id of PR.SOLIDOS) {
+    const so = PR.solido(id), m = PR.medidas(so), d = SOL(id, { abrir: 1 });
+    assert.equal(P.corte(d).lados, 0);
+    const pl = P.plano(d);
+    assert.equal(pl.caras.length, so.caras.length, id);
+    assert.equal(pl.seccion.length, 0);
+    assert.match(P.alt(d), new RegExp(`desplegado: su plantilla tiene área lateral ${Kit.formatear(m.AL, 2)} y área total ${Kit.formatear(m.AT, 2)}`));
+    assert.match(P.dibujar(d), /<polygon/);
+  }
+  assert.match(P.alt(SOL('cubo', { abrir: 0.5 })), /a medio desplegar/);
+});
+
+test('girar la vista no cambia la sección del sólido', () => {
+  const a = P.corte(SOL('piramide-6', { normal: [0.3, 1, 0.2], d: 0.2 })), b = P.corte(SOL('piramide-6', { normal: [0.3, 1, 0.2], d: 0.2, vista: { giro: 200, inclinacion: -30 } }));
+  assert.equal(a.nombre, b.nombre); assert.ok(Math.abs(a.area - b.area) < 1e-12);
+});
