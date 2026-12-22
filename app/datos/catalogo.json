@@ -3612,7 +3612,9 @@
        "/nucleo/kit/piezas/alg-region.js",
        "/nucleo/kit/piezas/ejes.js",
        "/plantillas/programacion-lineal/motor.js",
-       "/nucleo/kit/piezas/alg-techo-3d.js"
+       "/nucleo/kit/piezas/alg-techo-3d.js",
+       "/nucleo/planes3d.js",
+       "/nucleo/kit/piezas/alg-planes-3d.js"
       ],
       "ideas": 5,
       "titulos": {
