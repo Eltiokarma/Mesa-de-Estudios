@@ -298,6 +298,51 @@
     glosaVuelta = null;
   }
 
+  // Banco de trabajo (docs/laboratorio.md): el dibujo y su lectura quedan fijos mientras se usan los controles. Lo usan
+  // el laboratorio y los momentos «Juega» y «Mira» de cada idea. Calcula el alto máximo del dibujo (--lab-fig) para que
+  // dibujo, lectura y controles entren juntos; el alto reservado para la lectura solo crece (no baila al deslizar).
+  //   raiz: donde se ponen las variables · vista: lo que queda fijo · lec: la lectura · fig: la figura
+  //   ancha: media de dos columnas · primero(): lo primero que se toca (o se lee), que debe entrar en la primera pantalla
+  //   arriba(): en pantalla ancha, a cuántos px del borde de arriba empieza la vista al entrar
+  //   piso(): en una columna, hasta dónde llega lo visible (la barra de navegación o la barra de acción fija)
+  //   todo: true si lo primero tiene que entrar completo (el texto de un paso), no solo sus primeros 96 px
+  const ANCHA_LAB = '(min-width:1080px),(min-width:600px) and (max-height:520px)';
+  function banco({ raiz, vista, lec, fig, ancha, primero, arriba, piso, todo }) {
+    let lecMax = 0, vivo = true;
+    const pisoNav = () => { const n = document.querySelector('#nav'), r = n && n.getBoundingClientRect(); return r && r.top > innerHeight / 2 ? r.top : innerHeight; };
+    const medir = () => {
+      if (!vivo || !raiz.isConnected) return;
+      const an = matchMedia(ancha).matches;
+      lecMax = Math.max(lecMax, Math.ceil(lec.getBoundingClientRect().height));
+      const extra = Math.max(lecMax, 44) + 28;
+      // Pantalla ancha: desde donde empieza el banco (sin desplazar la página) hasta abajo. Celular: el dibujo fijo
+      // arriba deja libre más de la mitad de la pantalla para los controles.
+      let tope = an ? innerHeight - arriba() - extra : Math.round(innerHeight * 0.42);
+      if (an && tope < 220) tope = innerHeight - 24 - extra;      // pantalla muy baja: que entre al menos con el dibujo fijo arriba
+      const poner = px => { const v = `${Math.round(px)}px`;
+        if (raiz.style.getPropertyValue('--lab-fig') !== v) { raiz.style.setProperty('--lab-fig', v); dispatchEvent(new Event('kit3d:medir')); } };
+      poner(Math.max(an ? 220 : 200, tope));
+      // Celular: si con ese alto lo primero todavía no entra en la primera pantalla (un aviso de arrastre, una consigna
+      // larga), el dibujo cede lo que falta. Un dibujo plano no baja de 200 px ni pierde más de la cuarta parte de su
+      // alto; una escena 3D, de 220 px de lienzo (más su pie con «Vista inicial»).
+      const pri = !an && primero && primero(), dib = fig.querySelector('svg, canvas');
+      if (pri && dib) {
+        const falta = pri.getBoundingClientRect().top + (todo ? pri.offsetHeight : Math.min(pri.offsetHeight, 96)) - raiz.getBoundingClientRect().top + 6 - (piso ? piso() : pisoNav());
+        const pie3d = fig.querySelector('.kit-3d-pie'), alto0 = (dib.tagName === 'CANVAS' ? fig : dib).getBoundingClientRect().height;
+        const minimo = dib.tagName === 'CANVAS' ? 220 + (pie3d ? pie3d.offsetHeight : 0) : Math.max(200, alto0 * 0.75);   // ni tan chico que no se lea
+        if (falta > 0) poner(Math.max(minimo, alto0 - falta));
+      }
+      raiz.style.setProperty('--lab-lec', `${lecMax}px`);
+      raiz.style.setProperty('--lab-vista', `${Math.ceil(vista.getBoundingClientRect().height)}px`);
+    };
+    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => medir()) : null;
+    if (ro) { ro.observe(lec); ro.observe(vista); }
+    addEventListener('resize', medir);
+    return { medir,
+      reiniciar() { lecMax = 0; raiz.style.removeProperty('--lab-lec'); },
+      soltar() { vivo = false; removeEventListener('resize', medir); if (ro) ro.disconnect(); for (const k of ['--lab-fig', '--lab-lec', '--lab-vista']) raiz.style.removeProperty(k); } };
+  }
+
   function pintar(ctx, c, u, def, sub, glos) {
     const { $app, esc } = ctx;
     const T = window.Teoria, E = window.Ecuacion, Kit = window.Kit;
@@ -456,7 +501,7 @@
     if (ejem) return vistaEjemplos();
     // Laboratorio (22 dic 2026, docs/laboratorio.md): un banco de trabajo. El dibujo y su lectura quedan fijos mientras
     // se mueven los controles (al lado en pantalla ancha, debajo en el celular); la mesa se elige en una sola barra.
-    if (lab) { $app.innerHTML = cab + `<section class="card te-labo" aria-labelledby="te-titulo" data-m="juega">
+    if (lab) { $app.innerHTML = cab + `<section class="card te-labo te-banco" aria-labelledby="te-titulo" data-m="juega">
         <header class="lab-cab">
           <h2 id="te-titulo" class="lector">Laboratorio</h2>
           <div class="lab-mesa"></div>
@@ -529,7 +574,8 @@
         if (k === j) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
       });
     };
-    let juego = null;
+    let juego = null, bancoI = null;
+    const ANCHA_IDEA = '(min-width:900px)';
     // Los momentos de esta idea: «Lee» y «Así se resuelve» solo si los trae (nucleo/teoria.js, momentosDe).
     const MOM = T.momentosDe(idea);
     const ir = m => {
@@ -538,11 +584,31 @@
       si.momento = m; ctx.guardar(); decir(''); lectura.textContent = ''; raiz.dataset.m = m;
       if (lt) { lt.destruir(); lt = null; }
       if (juego) { juego.destruir(); juego = null; }
+      // «Juega» y «Mira» usan el banco de trabajo (22 dic 2026, docs/laboratorio.md): el dibujo queda fijo con su
+      // lectura pegada debajo. La lectura se muda adentro de la caja de la figura y vuelve a su sitio en los demás momentos.
+      if (bancoI) { bancoI.soltar(); bancoI = null; }
+      const esBanco = m === 'juega' || m === 'mira', cajaF = fig.closest('.te-figcaja');
+      raiz.classList.toggle('te-banco', esBanco);
+      if (esBanco) cajaF.appendChild(lectura); else $('#te-alt').insertAdjacentElement('afterend', lectura);
       marcarMomento(m);
       // Volver atrás (Gerson, 17 nov: «no podías ir atrás cuando explorabas una idea»): al momento anterior, con el botón
       // o tocando un momento ya pasado de la tira. Adelante solo con «Seguir»: la predicción sigue bloqueando (regla 3).
       atras.hidden = MOM.indexOf(m) <= 0;
       ({ lee, juega, predice, mira, regla, mundo, resuelve, 'ahora-tu': ahoraTu })[m]();
+      if (esBanco) {
+        const accion = $('.te-accion');
+        bancoI = banco({ raiz, vista: cajaF, lec: lectura, fig, ancha: ANCHA_IDEA, todo: m === 'mira',
+          primero: () => zona.querySelector(m === 'mira' ? '.te-paso' : '.te-controles .te-control'),
+          arriba: () => cajaF.getBoundingClientRect().top - raiz.getBoundingClientRect().top + 6,   // la tarjeta sube al borde al entrar
+          // En una columna la barra de «Atrás / Siguiente» queda fija sobre la navegación: lo visible termina ahí.
+          piso: () => innerHeight - 76 - accion.offsetHeight - 8 });
+        bancoI.medir();
+        // Al entrar, la tarjeta sube al borde: la cabecera del tema, las pestañas y la tira de ideas se comen la primera
+        // pantalla (más de 200 px), y así el dibujo y el primer control entran sin desplazar nada.
+        requestAnimationFrame(() => { if (!raiz.isConnected || !raiz.classList.contains('te-banco')) return;
+          const y = raiz.getBoundingClientRect().top + scrollY - 6;
+          if (y > 40 && Math.abs(scrollY - y) > 2) scrollTo(0, y); });
+      }
       const foco = zona.querySelector('h3,[data-foco]');
       if (foco && document.activeElement && document.activeElement !== document.body) foco.focus({ preventScroll: true });
     };
@@ -628,7 +694,7 @@
     function juega() {
       const j = idea.juega;
       actuar('consigna', j.voz || T.plano(j.consigna));
-      juego = montarJuego(j, { fig, zona, lectura, alt: $('#te-alt'), piezaPorDefecto: idea.pieza, alTocar: () => actuar('juego'), minimo: j.minimo,
+      juego = montarJuego(j, { fig, zona, lectura, alt: $('#te-alt'), piezaPorDefecto: idea.pieza, alTocar: () => actuar('juego'), minimo: j.minimo, laboratorio: true,
         alMision: () => evento('mision', {}) });
       sig.textContent = 'Siguiente: Predice ›';
       sig.onclick = () => {
@@ -1145,39 +1211,10 @@
       };
       // El dibujo tiene que caber entero, con su lectura, en lo que queda de pantalla: su alto máximo se calcula al abrir
       // la mesa y al cambiar el tamaño de la ventana. El alto reservado para la lectura solo crece (no baila al deslizar).
-      const vista = q('.lab-vista'), lecL = q('.te-lectura'), ANCHA_LAB = '(min-width:1080px),(min-width:600px) and (max-height:520px)';
-      let lecMax = 0;
-      const medirVista = () => {
-        if (!raizL.isConnected) return;
-        const ancha = matchMedia(ANCHA_LAB).matches;
-        lecMax = Math.max(lecMax, Math.ceil(lecL.getBoundingClientRect().height));
-        const extra = Math.max(lecMax, 44) + 28;
-        // Pantalla ancha: desde donde empieza el banco (sin desplazar la página) hasta abajo. Celular: el dibujo fijo
-        // arriba deja libre más de la mitad de la pantalla para los controles.
-        const arriba = ancha ? vista.getBoundingClientRect().top + scrollY : 0;
-        const navB = document.querySelector('#nav'), rn = navB && navB.getBoundingClientRect();
-        const piso = rn && rn.top > innerHeight / 2 ? rn.top : innerHeight;
-        let tope = ancha ? innerHeight - arriba - extra : Math.round(innerHeight * 0.42);
-        if (ancha && tope < 220) tope = innerHeight - 24 - extra;      // pantalla muy baja: que entre al menos con el dibujo fijo arriba
-        const poner = px => { const fig = `${Math.round(px)}px`;
-          if (raizL.style.getPropertyValue('--lab-fig') !== fig) { raizL.style.setProperty('--lab-fig', fig); dispatchEvent(new Event('kit3d:medir')); } };
-        poner(Math.max(ancha ? 220 : 200, tope));
-        // Celular: si con ese alto el primer control todavía no entra en la primera pantalla (un aviso de arrastre, una
-        // consigna larga), el dibujo cede lo que falta, hasta 200 px.
-        const primero = !ancha && zonaL.querySelector('.te-controles .te-control'), dib = figL.querySelector('svg, canvas');
-        if (primero && dib) {
-          const falta = primero.getBoundingClientRect().top + Math.min(primero.offsetHeight, 96) - raizL.getBoundingClientRect().top + 6 - piso;
-          // Un dibujo plano no baja de 200 px ni pierde más de la cuarta parte de su alto; una escena 3D, de 220 px de lienzo (más su pie con «Vista inicial»).
-          const pie3d = figL.querySelector('.kit-3d-pie'), alto0 = (dib.tagName === 'CANVAS' ? figL : dib).getBoundingClientRect().height;
-          const minimo = dib.tagName === 'CANVAS' ? 220 + (pie3d ? pie3d.offsetHeight : 0) : Math.max(200, alto0 * 0.75);   // ni tan chico que no se lea
-          if (falta > 0) poner(Math.max(minimo, alto0 - falta));
-        }
-        raizL.style.setProperty('--lab-lec', `${lecMax}px`);
-        raizL.style.setProperty('--lab-vista', `${Math.ceil(vista.getBoundingClientRect().height)}px`);
-      };
-      const roL = typeof ResizeObserver === 'function' ? new ResizeObserver(() => medirVista()) : null;
-      if (roL) { roL.observe(lecL); roL.observe(vista); }
-      addEventListener('resize', medirVista);
+      const vista = q('.lab-vista'), lecL = q('.te-lectura');
+      const bancoL = banco({ raiz: raizL, vista, lec: lecL, fig: figL, ancha: ANCHA_LAB, primero: () => zonaL.querySelector('.te-controles .te-control'),
+        arriba: () => vista.getBoundingClientRect().top + scrollY });
+      const medirVista = bancoL.medir;
       // Invitaciones: un reto a la vez; su `logrado(valores, guardados)` lo comprueba el motor de la mesa (regla 1).
       const logradas = () => st.lab.logradas[actual.id] || (st.lab.logradas[actual.id] = []);
       // Ayuda del reto (15 nov, docs/dos-entradas.md: «pedir ayuda»): primero una pista; si no basta, «Muéstrame» pone un
@@ -1191,7 +1228,7 @@
       const cerrarSesion = () => {
         if (ses.cerrado) return;
         ses.cerrado = true; removeEventListener('hashchange', cerrarSesion); removeEventListener('pagehide', cerrarSesion);
-        removeEventListener('resize', medirVista); document.removeEventListener('pointerdown', fueraLista); if (roL) roL.disconnect();
+        bancoL.soltar(); document.removeEventListener('pointerdown', fueraLista);
         if (jg) ses.casos += jg.probados();
         ctx.registrar({ tipo: 'teoria', unidad: u.id, momento: 'explora', ms: Date.now() - t0L, casos: ses.casos, mesas: ses.mesas.size,
           guardados: ses.guardados, retos: ses.retos, ayudas: ses.ayudas });
@@ -1289,7 +1326,7 @@
         ses.mesas.add(m.id);
         actual = m; st.lab.mesa = m.id; ctx.guardar(); quitado = null; reemplazar = false;
         pintarNav();
-        lecMax = 0; raizL.style.removeProperty('--lab-lec');
+        bancoL.reiniciar();
         jg = montarJuego(m, { fig: figL, zona: zonaL, lectura: lecL, alt: $app.querySelector('#te-alt'), piezaPorDefecto: m.pieza, alTocar: () => {}, valores, reiniciar: true,
           laboratorio: true, alCambiar: v => comprobarInv(v) });
         // Un solo botón principal: «Guardar este caso». «Volver al inicio» queda a su lado, como acción secundaria.
@@ -1471,7 +1508,7 @@
         }
       }
       // Mientras se usa un control con color, la figura resalta lo que lleva ese color (CSS: .te-labo[data-var]).
-      const raizJ = f.closest('.te-labo');
+      const raizJ = f.closest('.te-banco');
       let tVar = 0;
       const varOn = e => { const el = e.target.closest && e.target.closest('.te-control[data-color]'); if (!el || !raizJ) return; clearTimeout(tVar); raizJ.dataset.var = el.dataset.color; };
       const varOff = () => { if (!raizJ) return; clearTimeout(tVar); tVar = setTimeout(() => { delete raizJ.dataset.var; }, 700); };
