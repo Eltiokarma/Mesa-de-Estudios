@@ -2126,6 +2126,8 @@
   const casoNoria = (v, c) => v.caso === c;
   const coterminales = (p, q) => p.caso === 'vueltas' && q.caso === 'vueltas' && p.g < 0 && q.g > 0 && MC.normalizar(p.g) === MC.normalizar(q.g);
   const valN = (x, ex) => (ex || (Number.isFinite(x) ? `≈ ${fx(x)}` : 'no existe'));
+  // Hasta qué |tan θ| llega la pared dibujada (la pieza no pinta T más allá): la lectura avisa que T se sale.
+  const T_PARED = () => (Kit.piezas['trig-noria-3d'] || {}).TMAX || 1.6;   // se busca al usarla: la pieza carga después
   const mesaNoria = {
     id: 'noria', titulo: 'La noria', pieza: 'trig-noria-3d',
     consigna: 'Elige un caso. Gira la noria con el dedo y arrastra la canastilla P por la rueda. La rueda también gira sola, despacio.',
@@ -2153,7 +2155,7 @@
         : [TH, ` = ${g}°: no es notable`, SEP, dO(`sen ≈ ${fx(p.sen)}`)];
       if (v.caso === 'vueltas') return [TH, ` = ${g}° = 360° · (${ent(p.vueltas)}) + ${p.reducido}°: mismo P que ${p.reducido}°`];
       if (v.caso === 'tangente') return p.tan === null ? [TH, ` = ${g}°: el haz es vertical; `, dO('tan θ no existe')]
-        : [dO(`tan θ ${p.textos.tan ? '= ' + p.textos.tan : valN(p.tan)}`), `: T está ${p.tan > 1e-12 ? 'arriba de A' : p.tan < -1e-12 ? 'abajo de A' : 'en A'}`];
+        : [dO(`tan θ ${p.textos.tan ? '= ' + p.textos.tan : valN(p.tan)}`), `: T está ${p.tan > 1e-12 ? 'arriba de A' : p.tan < -1e-12 ? 'abajo de A' : 'en A'}${Math.abs(p.tan) > T_PARED() + 1e-12 ? ', fuera de la pared' : ''}`];
       return [dO(`sen θ ${p.textos.sen ? '= ' + p.textos.sen : valN(p.sen)}`), ` ${alto}`, SEP, dI(`cos θ ${p.textos.cos ? '= ' + p.textos.cos : valN(p.cos)}`), ` ${lado}`];
     },
     invitaciones: [

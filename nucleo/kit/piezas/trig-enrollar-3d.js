@@ -140,7 +140,7 @@
     const S = h.SEG, M = (c, o) => h.material(c, o);
     const u = { forma: forma(d), llegan: [] };
     // Todo cuelga de `raiz`, bajada a la mitad del objeto armado: la cámara (que mira al origen) lo encuadra entero.
-    const raiz = new T.Group(); raiz.position.y = -d.centro; grupo.add(raiz); u.baja = new T.Vector3(0, -d.centro, 0);
+    const raiz = new T.Group(); raiz.position.y = -d.centro; grupo.add(raiz); u.raiz = raiz; u.baja = new T.Vector3(0, -d.centro, 0);
     const add = (m, padre = raiz) => { padre.add(m); return m; };
     const malla = (geo, c, o, padre) => add(new T.Mesh(geo, M(c, o)), padre);
     const tocables = [];
@@ -308,6 +308,10 @@
   }
 
   function ubicar(T, u, d, h) {
+    // La cámara mira a media altura del objeto armado. Con el papel plano mira más abajo, hacia la mesa: con un soporte
+    // alto (barquillo, embudo) el papel extendido se salía del cuadro por abajo. Sube mientras el papel se enrolla.
+    const sube = d.p * d.p * (3 - 2 * d.p), baja = -d.centro * (0.25 + 0.75 * sube);
+    u.raiz.position.y = baja; u.baja.y = baja;
     // El papel: las posiciones nuevas y sus normales (la luz lo acompaña mientras se curva).
     const at = u.papel.geometry.getAttribute('position');
     at.array.set(d.pos); at.needsUpdate = true;
