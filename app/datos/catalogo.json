@@ -4448,12 +4448,14 @@
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/divisibilidad.js",
       "requiere": [
+       "/nucleo/divisibilidad3d.js",
        "/nucleo/kit/piezas/arit-puesto.js",
        "/nucleo/kit/piezas/arit-boletos.js",
        "/nucleo/kit/piezas/arit-boleto.js",
        "/nucleo/kit/piezas/arit-monedas.js",
        "/nucleo/kit/piezas/arit-fichas.js",
-       "/nucleo/kit/piezas/arit-tabla.js"
+       "/nucleo/kit/piezas/arit-tabla.js",
+       "/nucleo/kit/piezas/ari-divisibilidad-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -4464,7 +4466,7 @@
        "criterios-pesos": "Criterios del 11, 7 y 13",
        "diofanticas": "Dos clases de monedas, pago justo"
       },
-      "terminos": 47
+      "terminos": 48
      },
      "apertura": "/contenido/aperturas/aritmetica/divisibilidad.js"
     },

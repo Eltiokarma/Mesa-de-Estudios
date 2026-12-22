@@ -54,7 +54,7 @@ test('seis ideas en el orden de la propuesta, con sus id, con calidad 2 y con la
   assert.deepEqual(def.colores, { envase: 'i', sobra: 'o', busca: 'f' });
   for (const l of ['N', 'd', 'k', 'q', 'r']) assert.ok(def.letras[l], `tabla de letras: ${l}`);
   // Las mesas siguen con sus ideas (los id no cambian).
-  assert.deepEqual(def.laboratorioIdeas, { 'filas-grandes': ['filas-de-m'], 'juntar-sobrantes': ['restos-suman'], 'ciclos-largos': ['restos-potenciales'] });
+  assert.deepEqual(def.laboratorioIdeas, { 'cubitos-3d': ['criterios', 'criterios-pesos'], 'filas-grandes': ['filas-de-m'], 'juntar-sobrantes': ['restos-suman'], 'ciclos-largos': ['restos-potenciales'] });
   // «En el mundo» (29 nov; docs/teoria.md, 4k): las seis ideas lo traen, después de la regla y con su fuente.
   for (const i of def.ideas) {
     assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
@@ -683,4 +683,54 @@ test('lector B · «dos clases de monedas»; «al menos una de cada una» va con
 test('lector B · el ejemplo del largo del ciclo no trae los restos en el enunciado', () => {
   const e = I['restos-potenciales'].ejemplos.find(x => x.titulo === 'El largo del ciclo');
   assert.ok(!/2, 4, 1/.test(plano(e.enunciado)), plano(e.enunciado));
+});
+
+// Mesa 3D «Cubitos en grupos de d» (Mesa 8, revisión del 22 dic): los retos y la lectura, con cuentas hechas aparte
+// (restos con %, sin el motor de la mesa).
+test('mesa cubitos-3d · los retos no se cumplen al abrir, se pueden cumplir y su «bien» vale en todo caso que los cumple', () => {
+  const mesa = def.laboratorio.find(m => m.id === 'cubitos-3d'), inv = mesa.invitaciones;
+  const inicio = Object.fromEntries(mesa.controles.map(c => [c.id, c.inicio]));
+  assert.deepEqual([inicio.caso, inicio.d, inicio.a, inicio.b, inicio.c], ['cubo', 9, 3, 5, 4]);
+  const todos = [];
+  for (const caso of ['cubo', 'capas', 'juana', 'bloque']) for (const d of [2, 3, 4, 8, 9, 11]) for (let a = 1; a <= 9; a++) for (let b = 1; b <= 9; b++) for (let c = 1; c <= 9; c++) todos.push({ caso, d, a, b, c, s: 1 });
+  const abc = v => 100 * v.a + 10 * v.b + v.c;
+  // Lo que tiene que pasar en cada caso que cumple el reto, dicho con cuentas directas.
+  const vale = [
+    v => v.caso === 'cubo' && v.d === 8,                                            // 1000 = 8 × 125 y 100 = 8 × 12 + 4: solo el 8
+    v => v.caso === 'cubo' && v.d === 9 && (1000 + abc(v)) % 9 === 0,
+    v => v.caso === 'capas' && v.d === 11 && abc(v) % 11 === 0 && v.a + (10 * v.b + v.c) % 11 === 11,
+    v => v.caso === 'juana' && v.d === 9 && abc(v) % 9 === 8,
+    v => v.caso === 'bloque' && v.d === 8 && [v.a, v.b, v.c].every(x => x === 2 || x === 6),   // tres lados pares que no son 4 ni 8
+  ];
+  vale.forEach((f, k) => {
+    assert.equal(inv[k].logrado(inicio, []), false, `reto ${k + 1}: cumplido al abrir`);
+    for (const caso of ['capas', 'juana', 'bloque']) assert.equal(inv[k].logrado({ ...inicio, caso }, []), false, `reto ${k + 1}: cumplido al elegir ${caso}`);
+    const cumplen = todos.filter(v => inv[k].logrado(v, []));
+    assert.ok(cumplen.length > 0, `reto ${k + 1}: nadie lo cumple`);
+    for (const v of todos) assert.equal(inv[k].logrado(v, []), f(v), `reto ${k + 1}: ${JSON.stringify(v)}`);
+  });
+  assert.deepEqual(todos.filter(v => inv[4].logrado(v, [])).length, 8);
+  // Reto 6: dos cubos guardados entre 9 con las mismas cifras en otro orden. 1 354 y 1 534 dejan 4 (1 + 3 + 5 + 4 = 13 = 9 + 4).
+  const g = [{ ...inicio }], otro = { ...inicio, a: 5, b: 3 };
+  assert.equal(inv[5].logrado(inicio, []), false);
+  assert.equal(inv[5].logrado(inicio, g), false, 'el mismo caso guardado no cuenta');
+  assert.equal(inv[5].logrado(otro, g.concat(otro)), true);
+  assert.equal(inv[5].logrado({ ...otro, d: 11 }, g), false);
+  assert.equal(inv[5].logrado({ ...inicio, a: 3, b: 4, c: 5 }, g), true, 'cambiar b con c también es otro orden');
+  assert.equal((1000 + 354) % 9, (1000 + 534) % 9);
+});
+test('mesa cubitos-3d · la lectura cierra la suma de sueltos con el resto y no pasa de 12 palabras', () => {
+  const mesa = def.laboratorio.find(m => m.id === 'cubitos-3d'), L = v => Kit.plano(mesa.lectura({ s: 1, ...v }));
+  assert.equal(L({ caso: 'cubo', d: 9, a: 3, b: 5, c: 4 }), '1 354 entre 9. Sueltos: 1 + 3 + 5 + 4 = 13 = 9 + 4');        // 1 354 = 9 × 150 + 4
+  assert.equal(L({ caso: 'cubo', d: 9, a: 9, b: 9, c: 9 }), '1 999 entre 9. Sueltos: 1 + 9 + 9 + 9 = 28 = 27 + 1');       // 1 999 = 9 × 222 + 1
+  assert.equal(L({ caso: 'cubo', d: 11, a: 2, b: 5, c: 3 }), '1 253 entre 11. Sueltos: −1 + 2 − 5 + 3 = −1 = −11 + 10');  // 1 253 = 11 × 113 + 10
+  assert.equal(L({ caso: 'cubo', d: 9, a: 1, b: 1, c: 6 }), '1 116 entre 9. Sueltos: 1 + 1 + 1 + 6 = 9 = 9 × 1');         // 1 116 = 9 × 124
+  assert.equal(L({ caso: 'cubo', d: 11, a: 3, b: 5, c: 4 }), '1 354 entre 11. Sueltos: −1 + 3 − 5 + 4 = 1');              // 1 354 = 11 × 123 + 1
+  assert.equal(L({ caso: 'capas', d: 8, a: 9, b: 9, c: 9 }), '999 = 8 × 124 + 7. Sueltos: 36 + 3 = 39 = 32 + 7');         // 9 × 4 = 36; 99 = 96 + 3
+  assert.equal(L({ caso: 'juana', d: 9, a: 3, b: 5, c: 4 }), '354 = 9 × 39 + 3');
+  for (const caso of ['cubo', 'capas', 'juana', 'bloque']) for (const d of [2, 3, 4, 8, 9, 11]) for (let a = 1; a <= 9; a++) for (let b = 1; b <= 9; b++) for (let c = 1; c <= 9; c++) {
+    const t = L({ caso, d, a, b, c }), N = caso === 'cubo' ? 1000 + 100 * a + 10 * b + c : caso === 'bloque' ? a * b * c : 100 * a + 10 * b + c;
+    assert.ok(Kit.palabras(t) <= 12, t);
+    if (caso === 'cubo' || caso === 'capas') { const fin = t.split('=').pop().replace(/[^0-9+×]/g, ''), r = fin.includes('×') ? 0 : +fin.split('+').pop(); assert.equal(r, N % d, t); }
+  }
 });
