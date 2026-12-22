@@ -1216,7 +1216,7 @@
     dibujo: v => ({ datos: m3(v).datos, estado: {} }),
     lectura: v => {
       const e = m3(v), [a, b] = e.moleculas;
-      if (e.lamina) return [`Átomos en la lámina: ${a.nombre}, ${a.enPlano} de ${a.total}; ${b.nombre}, ${b.enPlano} de ${b.total}`];
+      if (e.lamina) return [`Átomos en la lámina: ${a.nombre.toLowerCase()}, ${a.enPlano} de ${a.total}; ${b.nombre.toLowerCase()}, ${b.enPlano} de ${b.total}`];
       if (e.caso === 'simple') return ['Etano a ', gr(e.giro), `: ${a.forma}. El doble del eteno no gira`];
       if (e.caso === 'lados') return ['Entre los CH₃: cis, ', pm(a.distancia), '; trans, ', pm(b.distancia)];
       if (e.caso === 'cadena') return [`Los dos son ${a.formula}: hierven a ${f(a.teb, 1)} °C y ${f(b.teb, 1)} °C`];

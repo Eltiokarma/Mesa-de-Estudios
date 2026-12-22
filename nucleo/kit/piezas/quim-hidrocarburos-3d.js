@@ -31,7 +31,7 @@
     ambar: '#8a5426', tapa: '#3c3a42', papel: '#f7f3ea', linea: '#b9c6d2', lapiz: '#e3b23c', espejo: '#cfd9e0',
   };
   const ESC = { simple: 0.86, lados: 0.72, cadena: 0.66, recto: 0.86, anillos: 0.66 };
-  const ALTO = { simple: 1.75, lados: 2.15, cadena: 2.55, recto: 1.75, anillos: 2.2 };
+  const ALTO = { simple: 1.3, lados: 1.85, cadena: 2.4, recto: 1.45, anillos: 2.15 };
   const vistaDe = d => d.vista || { giro: d.caso === 'anillos' ? -12 : -14, inclinacion: d.caso === 'anillos' ? 16 : 12 };
   const lista = x => (Array.isArray(x) ? x : []);
   const aEsc = (d, p) => { const k = ESC[d.caso] || 0.7; return [p[0] * k, (p[1] - (ALTO[d.caso] || 2)) * k, p[2] * k]; };
@@ -52,7 +52,7 @@
     const g = q => Math.atan2(q[1], q[0]), g0 = g(u(a)); let dg = g(u(b)) - g0;
     if (dg > 1e-9) dg -= 2 * Math.PI;                                  // por la derecha, del H de arriba al otro carbono
     const pt = (t, r) => [v[0] + r * Math.cos(g0 + dg * t), v[1] + r * Math.sin(g0 + dg * t), v[2]];
-    return { puntos: Array.from({ length: 13 }, (_, i) => pt(i / 12, 0.52)), rotulo: pt(0.5, 0.95) };
+    return { puntos: Array.from({ length: 13 }, (_, i) => pt(i / 12, 0.52)), rotulo: pt(0.5, 1.08) };
   }
 
   // ---------- La mesada y sus objetos ----------
@@ -71,23 +71,23 @@
       for (const [x, z, a, b] of [[0, -1.2, 2.6, 0.08], [0, -2.3, 2.6, 0.08], [-1.3, -1.75, 0.08, 1.18], [1.3, -1.75, 0.08, 1.18], [0.1, -1.75, 0.06, 1.1]]) out.push({ f: 'caja', en: [x, 0.22, z], tam: [a, 0.44, b], mat: 'cajaOsc' });
       for (const [x, z] of [[-1, -1.5], [-0.62, -1.9], [-0.25, -1.55]]) out.push({ f: 'esf', en: [x, 0.33, z], tam: [0.24], el: 'C' });
       for (const [x, z] of [[0.4, -1.5], [0.72, -1.9], [1.02, -1.55]]) out.push({ f: 'esf', en: [x, 0.27, z], tam: [0.17], el: 'H' });
-      matraz(3, -1.6);
+      matraz(-2.5, -2);
     }
-    if (d.caso === 'lados') {                                          // un matraz por isómero: son dos sustancias
+    if (d.caso === 'lados') {                                          // un matraz por isómero (son dos sustancias) y dos libros
       matraz(-1.85, -1.8); matraz(1.85, -1.8);
-      out.push({ f: 'caja', en: [0, 0.3, -1.8], tam: [0.9, 0.6, 0.5], mat: 'caja' });
+      out.push({ f: 'caja', en: [0, 0.13, -1.9], tam: [1.5, 0.26, 1], mat: 'lata' }, { f: 'caja', en: [0.06, 0.36, -1.9], tam: [1.3, 0.2, 0.9], giro: [0, 14, 0], mat: 'espejo' });
     }
     if (d.caso === 'cadena') {                                         // una lata de combustible: ahí hay alcanos de cinco carbonos
       out.push({ f: 'caja', en: [0, 0.75, -1.9], tam: [1.3, 1.5, 0.7], mat: 'lata' }, { f: 'caja', en: [0, 0.75, -1.54], tam: [0.8, 0.8, 0.03], mat: 'papel' },
         { f: 'caja', en: [0, 1.75, -1.9], tam: [0.7, 0.08, 0.12], mat: 'lataOsc' }, { f: 'caja', en: [-0.31, 1.62, -1.9], tam: [0.08, 0.26, 0.12], mat: 'lataOsc' },
         { f: 'caja', en: [0.31, 1.62, -1.9], tam: [0.08, 0.26, 0.12], mat: 'lataOsc' }, { f: 'cil', en: [0.52, 1.6, -1.9], tam: [0.12, 0.2, 0.12], mat: 'tapa' });
-      matraz(3, -1.7);
+      matraz(2.2, -2.1);
     }
     if (d.caso === 'recto') {                                          // el soplete de acetileno: cilindro, manguera y llama
       out.push({ f: 'cil', en: [0, 0.95, -1.95], tam: [0.48, 1.9, 0.48], mat: 'cilindro' }, { f: 'esf', en: [0, 1.9, -1.95], tam: [0.48], mat: 'cilindro' },
-        { f: 'cil', en: [0, 2.5, -1.95], tam: [0.13, 0.3, 0.13], mat: 'laton' }, { f: 'tubo', puntos: [[0.1, 2.5, -1.95], [0.95, 2.5, -1.9], [1.25, 1, -1.75], [1.4, 0.2, -1.55], [1.85, 0.28, -1.4]], r: 0.055, mat: 'tapa' },
-        { f: 'cil', en: [2.3, 0.34, -1.35], tam: [0.08, 0.95, 0.08], giro: [0, 0, 83], mat: 'laton' }, { f: 'caja', en: [2.45, 0.13, -1.35], tam: [0.2, 0.26, 0.3], mat: 'soporte' },
-        { f: 'cono', en: [3.15, 0.44, -1.35], tam: [0.13, 0.75, 0.13], giro: [0, 0, -83], mat: 'llama', op: 0.7 }, { f: 'cono', en: [2.95, 0.42, -1.35], tam: [0.07, 0.34, 0.07], giro: [0, 0, -83], mat: 'llamaDentro' });
+        { f: 'cil', en: [0, 2.5, -1.95], tam: [0.13, 0.3, 0.13], mat: 'laton' }, { f: 'tubo', puntos: [[0.1, 2.5, -1.95], [0.7, 2.45, -1.9], [0.85, 1, -1.75], [0.85, 0.2, -1.55], [1.1, 0.28, -1.4]], r: 0.055, mat: 'tapa' },
+        { f: 'cil', en: [1.5, 0.34, -1.35], tam: [0.08, 0.95, 0.08], giro: [0, 0, 83], mat: 'laton' }, { f: 'caja', en: [1.65, 0.13, -1.35], tam: [0.2, 0.26, 0.3], mat: 'soporte' },
+        { f: 'cono', en: [2.35, 0.44, -1.35], tam: [0.13, 0.75, 0.13], giro: [0, 0, -83], mat: 'llama', op: 0.7 }, { f: 'cono', en: [2.15, 0.42, -1.35], tam: [0.07, 0.34, 0.07], giro: [0, 0, -83], mat: 'llamaDentro' });
     }
     if (d.caso === 'anillos') {                                        // un frasco ámbar por sustancia
       for (const x of [-2.6, 2.6]) out.push({ f: 'torno', perfil: FRASCO, en: [x, 0, -1.5], mat: 'ambar' }, { f: 'cil', en: [x, 1.17, -1.5], tam: [0.2, 0.2, 0.2], mat: 'tapa' }, { f: 'cil', en: [x, 0.42, -1.5], tam: [0.39, 0.4, 0.39], mat: 'papel' });
@@ -116,7 +116,7 @@
         cota: m.cota ? { a: at[m.cota.a].p, b: at[m.cota.b].p, texto: m.cota.texto } : null, rotulo: m.rotulo, en: p2(rotuloEn(d, m)) };
     }) };
   }
-  const rotuloEn = (d, m) => (d.caso === 'anillos' ? [m.en[0], m.en[1] - 0.62, m.en[2] + 2.1] : [m.en[0], 0.12, m.en[2] + 1.05]);
+  const rotuloEn = (d, m) => (d.caso === 'anillos' ? (m.id === 'benceno' ? [m.en[0], 0.12, m.en[2] + 1.4] : [m.en[0], m.en[1] + 1.55, m.en[2]]) : [m.en[0], 0.12, m.en[2] + 1.05]);
   const pts = l => l.map(p => `${n(p[0])},${n(p[1])}`).join(' ');
   function dibujar(d) {
     const pl = plano(d), s = [`<polygon class="kit-escenario" data-prueba="1" points="${pts(pl.mesada)}" fill="${OBJ.mesada}" stroke="currentColor" stroke-opacity="0.35"/>`];
@@ -213,7 +213,7 @@
         }
         if (md.vuelta) {                                               // la flecha curva: hacia dónde gira la mitad de arriba
           const y = Math.max(...md.atomos.map(a => a.pos[1])) + 0.3, arco = [];
-          for (let i = 0; i <= 16; i++) { const g = rad(200 - i * 15); arco.push(W([0.55 * Math.cos(g), y, 0.55 * Math.sin(g)])); }
+          for (let i = 0; i <= 16; i++) { const g = rad(-20 + i * 15); arco.push(W([0.55 * Math.cos(g), y, 0.55 * Math.sin(g)])); }
           alta.add(malla(new T.TubeGeometry(new T.CatmullRomCurve3(arco), 24, 0.035 * k, 6), color('c-d')));
           const f = arco[16].clone().sub(arco[15]).normalize(), cono = malla(new T.CylinderGeometry(0, 0.11 * k, 0.26 * k, 12), color('c-d'));
           cono.position.copy(arco[16]).addScaledVector(f, 0.1 * k); cono.quaternion.setFromUnitVectors(arriba, f); alta.add(cono);
@@ -233,7 +233,7 @@
       d.modelos.forEach((m, i) => {
         const v = vs[i];
         v.raiz.rotation.y = rad(m.giro); v.alta.rotation.y = rad(m.giroMitad);
-        if (v.cota) { const a = atomo(m, m.cota.a), b = atomo(m, m.cota.b), c = medio(a, b); h.moverEtiqueta(v.cota, V([c[0], c[1] + (m.id === 'cis' ? 0 : 0.55), c[2] + 0.4]), m.cota.texto); }
+        if (v.cota) { const a = atomo(m, m.cota.a), b = atomo(m, m.cota.b), c = medio(a, b); h.moverEtiqueta(v.cota, V([m.en[0] + (m.en[0] < 0 ? -1.15 : 1.15), c[1], c[2]]), m.cota.texto); }
         if (v.arco) h.moverEtiqueta(v.arco, V(enMesada(m, arcoDe(m).rotulo)), m.arco.texto);
       });
       return true;
