@@ -3728,16 +3728,16 @@
   // las de lados distintos calzan solo volteadas; el retazo de 45°, también girado.
   const pz = v => C3.pieza(v.tipo, v.giro || 0, v.volteo || 0);
   const COMO = {
-    '37-53': ['calza; se ve igual por las dos caras', 'calza; se ve igual por las dos caras'],
-    '30-60': ['calza, con el esmalte arriba', 'calza, pero el esmalte queda abajo'],
-    techo: ['calza, con la pintura afuera', 'calza, pero la pintura queda adentro'],
-    '45-45': ['calza, con el estampado arriba', 'calza, pero el estampado queda abajo'],
+    '37-53': ['calza, con dos caras iguales', 'calza, con dos caras iguales'],
+    '30-60': ['calza, con el esmalte arriba', 'calza, con el esmalte abajo'],
+    techo: ['calza, con la pintura afuera', 'calza, con la pintura adentro'],
+    '45-45': ['calza, con el estampado arriba', 'calza, con el estampado abajo'],
   };
-  const estadoPieza = v => { const q = pz(v); return q.calza ? COMO[v.tipo][q.cara === 'arriba' ? 0 : 1] : q.plana ? 'echada, no calza' : 'está levantada'; };
+  const estadoPieza = v => { const q = pz(v); return q.calza ? COMO[v.tipo][q.cara === 'arriba' ? 0 : 1] : q.plana ? 'todavía no calza' : 'está a medio voltear'; };
   const mesmo = (a, b) => ['tipo', 'k', 'giro', 'volteo'].every(x => a[x] === b[x]);
   const mesaEscuadras = {
     id: 'escuadras', titulo: 'La pieza que debe calzar', pieza: 'geo-congruencia-3d',
-    consigna: 'Falta una pieza y tienes una copia de su vecina. Muévela hasta que entre en el hueco. Cada cuadradito del fondo mide 1 cm.',
+    consigna: 'Mueve la pieza suelta hasta que entre en el hueco. Cada cuadradito del fondo mide 1 cm.',
     controles: [
       { id: 'tipo', etiqueta: 'Pieza', opciones: [{ valor: '37-53', texto: 'Vidrio' }, { valor: '30-60', texto: 'Mayólica' }, { valor: 'techo', texto: 'Techo' }, { valor: '45-45', texto: 'Tela' }], inicio: '37-53' },
       { id: 'giro', etiqueta: 'Giro, sin levantarla', min: 0, max: 330, paso: 30, inicio: 90, unidad: '°', decimales: 0 },
@@ -3745,7 +3745,7 @@
       { id: 'k', etiqueta: 'Tamaño k', min: 1, max: 6, paso: 1, inicio: 2, unidad: '', decimales: 0 },
     ],
     dibujo: v => ({ datos: C3.escena(v), estado: {} }),
-    lectura: v => { const b = bordes(v.tipo === 'techo' ? '37-53' : v.tipo, v.k).map(x => x.replace(' cm', '')); return [dO(b[0]), ', ', dI(b[1]), junto(` y ${b[2]} cm: ${estadoPieza(v)}`)]; },
+    lectura: v => { const b = bordes(v.tipo === 'techo' ? '37-53' : v.tipo, v.k).map(x => x.replace(' cm', '')); return [dO(b[0]), ', ', dI(b[1]), ` y ${b[2]}\u00a0cm: ${estadoPieza(v)}`]; },
     invitaciones: [
       { texto: 'Arma una pieza de 45° con el borde largo de unos 7,1 cm.', logrado: v => v.tipo === '45-45' && v.k === 5, bien: '5√2 cm, unos 7,1 cm: los bordes cortos miden 5 cm.' },
       { texto: 'Haz que un borde corto mida 9 cm.', logrado: v => C3.lados(v.tipo, v.k).slice(0, 2).some(x => Math.abs(x - 9) < 1e-9), bien: 'Lo logra la forma de 37° y 53°: 3k = 9 con k = 3.' },
