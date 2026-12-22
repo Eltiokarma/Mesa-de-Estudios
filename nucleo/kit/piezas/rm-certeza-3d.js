@@ -46,10 +46,10 @@
 
   // ---------- Escenario de cada caso: cajas [centro, tamaño, color] (la mesa siempre está) ----------
   function escenario(d) {
-    const c = d.caso, xs = [[[0, -0.06, 0.2], [4.3, 0.12, 3.7], c === 'domino' ? 'fieltro' : c === 'llaves' ? 'mantel' : 'madera']];
+    const c = d.caso, xs = [[[0, -0.06, 0.2], [4, 0.12, 4], c === 'domino' ? 'fieltro' : c === 'llaves' ? 'mantel' : 'madera']];
     if (c === 'medias') {
       // La cómoda (detrás) y su cajón abierto, sin tapa: piso, frente con tirador, dos lados y fondo.
-      xs.push([[0, 0.12, -0.92], [2.5, 0.24, 1.05], 'maderaClara'], [[0, 0.7, -1.52], [2.6, 1.4, 0.16], 'maderaOsc'], [[0, 0.42, -0.4], [2.5, 0.44, 0.07], 'maderaClara'],
+      xs.push([[0, 0.12, -0.92], [2.5, 0.24, 1.05], 'maderaClara'], [[0, 0.7, -1.52], [2.6, 1.4, 0.16], 'cartonOsc'], [[0, 0.42, -0.4], [2.5, 0.44, 0.07], 'maderaClara'],
         [[-1.22, 0.42, -0.92], [0.07, 0.44, 1.05], 'maderaClara'], [[1.22, 0.42, -0.92], [0.07, 0.44, 1.05], 'maderaClara'], [[0, 0.42, -0.34], [0.5, 0.08, 0.08], 'aceroOsc']);
     }
     if (c === 'guantes') {
@@ -165,7 +165,7 @@
     plano: d => dibujar(d),
     vista: d => vistaDe(d),
     clave: d => JSON.stringify([d.caso, d.vista || null]),
-    distancia: d => d.distancia || 8.2,
+    distancia: d => d.distancia || 7,
     construir(T, grupo, d, e, h) {
       const V = p => new T.Vector3(...mover0(d, p));
       const pintada = (partes, o) => new T.Mesh(fundir(T, partes), h.material('#ffffff', Object.assign({ vertexColors: true }, o || {})));

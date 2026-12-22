@@ -2255,14 +2255,6 @@
         'El 1 no es primo, y el 2 es el único primo par.'] },
   );
   GLOSARIO.push(
-    // Mesa «Sacar a ciegas»
-    { termino: 'ficha doble', def: 'Ficha de dominó que tiene el mismo número en sus dos lados.', simple: 'La que repite su número.',
-      formas: ['ficha doble', 'fichas dobles'], ejemplos: [
-        'La ficha 3 y 3 es una ficha doble.',
-        'Del 0 al 4 hay 5 fichas dobles, una por cada número.',
-        'La ficha 2 y 5 no es doble: es simple.'] },
-  );
-  GLOSARIO.push(
     // Idea 5
     { termino: 'pareja', def: 'Dos números distintos que juntos cumplen la meta, por ejemplo que sumen lo pedido.', simple: 'Dos que juntos dan lo que se busca.',
       formas: ['pareja', 'parejas'], ejemplos: [
