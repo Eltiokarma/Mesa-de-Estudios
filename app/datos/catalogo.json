@@ -213,7 +213,9 @@
        "/nucleo/kit/piezas/fis-xt.js",
        "/nucleo/kit/piezas/fis-pista.js",
        "/nucleo/kit/piezas/fis-rio.js",
-       "/nucleo/kit/piezas/fis-ventana.js"
+       "/nucleo/kit/piezas/fis-ventana.js",
+       "/nucleo/rectilineo3d.js",
+       "/nucleo/kit/piezas/fis-rectilineo-3d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -223,7 +225,7 @@
        "encuentro": "Encuentros y alcances",
        "velocidad-relativa": "Velocidad relativa"
       },
-      "terminos": 30
+      "terminos": 31
      },
      "apertura": "/contenido/aperturas/fisica/movimiento-rectilineo.js"
     },
