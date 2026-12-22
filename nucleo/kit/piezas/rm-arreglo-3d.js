@@ -20,7 +20,7 @@
   const VAR = { 'c-h': '#c02a5c', 'c-f': '#6b3dbd' };   // el hueco que se busca y la suma, como en el resto de la unidad
   const OBJ = {
     madera: '#cfae84', maderaOsc: '#8a6d50', bola: '#f4ecdc', mesa: '#b99a78', pelota: '#dfe3e6', aros: ['#5f7f9c', '#c9a24a', '#7c8f6a'],
-    ejes: ['#8ea3b5', '#c7a968', '#93a585'], loseta: '#d4ccc0', junta: '#a79d90', goma: '#7d8fa3', melon: '#d9cb93', veta: '#b3a263', tallo: '#7b6a45',
+    ejes: ['#8ea3b5', '#c7a968', '#93a585'], loseta: '#d4ccc0', junta: '#a79d90', goma: '#7d8fa3', melon: '#e6d89f', veta: '#b3a263', tallo: '#7b6a45',
     paja: '#e3d3a0', papel: '#f3e3bf', metal: '#5b5563', pasto: '#a9bd8e', aro: '#6d6573',
   };
   const lista = x => (Array.isArray(x) ? x : []);
@@ -31,17 +31,15 @@
     const x = p[0] * Math.cos(a) + p[2] * Math.sin(a), z = -p[0] * Math.sin(a) + p[2] * Math.cos(a);
     return [x, p[1] * Math.cos(b) - z * Math.sin(b), p[1] * Math.sin(b) + z * Math.cos(b)];
   }
-  // Baja los rótulos que se pisan (cajas con centro x, y, ancho w y alto h); devuelve la nueva y de cada uno.
-  function separar(cajas) {
-    const y = cajas.map(c => c.y), puestos = [];
-    cajas.map((c, i) => i).sort((a, b) => cajas[a].y - cajas[b].y || a - b).forEach(i => {
-      const c = cajas[i];
-      for (let v = 0; v <= puestos.length; v++) {
-        const j = puestos.find(q => Math.abs(cajas[q].x - c.x) < (cajas[q].w + c.w) / 2 + 2 && Math.abs(y[q] - y[i]) < (cajas[q].h + c.h) / 2 + 1);
-        if (j === undefined) break;
-        y[i] = y[j] + (cajas[j].h + c.h) / 2 + 2;
-      }
-      puestos.push(i);
+  // Separa los rótulos que se pisan (cajas con centro x, y, ancho w y alto h). Van en orden: los primeros (los números) se
+  // quedan en su sitio y cada uno de los siguientes se corre lo mínimo, hacia arriba o hacia abajo. Devuelve cada y.
+  function separar(cajas, alto) {
+    const y = [];
+    cajas.forEach((c, i) => {
+      const choca = v => cajas.some((q, j) => j < i && Math.abs(q.x - c.x) < (q.w + c.w) / 2 + 2 && Math.abs(y[j] - v) < (q.h + c.h) / 2 + 1);
+      const cabe = v => !alto || (v >= c.h / 2 + 2 && v <= alto - c.h / 2 - 2);
+      y[i] = c.y;
+      for (let k = 0; k <= 160; k++) { const v = [c.y + k, c.y - k].find(q => cabe(q) && !choca(q)); if (v !== undefined) { y[i] = v; break; } }
     });
     return y;
   }
@@ -68,7 +66,7 @@
     palos(d).forEach(([a, b], i) => { const p = p2(a), q = p2(b); partes.push(`<line data-prueba="1" x1="${n1(p[0])}" y1="${n1(p[1])}" x2="${n1(q[0])}" y2="${n1(q[1])}" stroke="${d.caso === 'yax' ? OBJ.ejes[i] : OBJ.maderaOsc}" stroke-width="4" stroke-linecap="round"/>`); });
     const bolas = lista(d.bolas).map(b => ({ b, p: p2(b.en), z: g3(b.en)[2] })).sort((a, b) => a.z - b.z);
     for (const { b, p } of bolas) partes.push(`<circle data-prueba="1" cx="${n1(p[0])}" cy="${n1(p[1])}" r="${n1(b.r * E)}" fill="${d.caso === 'melones' ? OBJ.melon : OBJ.bola}" stroke="${b.hueco ? col('c-h') : OBJ.maderaOsc}" stroke-width="${b.hueco ? 2.5 : 1}"/>`);
-    const rot = bolas.map(({ b, p }) => ({ b, x: p[0], y: p[1], w: b.texto.length * 8, h: 14 })), ys = separar(rot);
+    const rot = bolas.slice().reverse().map(({ b, p }) => ({ b, x: p[0], y: p[1], w: b.texto.length * 8, h: 14 })), ys = separar(rot);
     rot.forEach((q, i) => partes.push(`<text x="${n1(q.x)}" y="${n1(ys[i] + 5)}" text-anchor="middle" font-size="14" font-weight="700" fill="${q.b.hueco ? col('c-h') : '#2d2a33'}">${esc(q.b.texto)}</text>`));
     partes.push(`<text x="${W / 2}" y="${H - 10}" text-anchor="middle" font-size="13" font-weight="700" fill="${col('c-f')}">Sumas: ${esc(lista(d.lineas).map(l => l.texto.replace('suma ', '')).join(' · '))}</text>`);
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(alt(d))} Vista plana." class="kit-svg" font-family="inherit">${partes.join('')}</svg>`;
@@ -134,7 +132,7 @@
         const j = []; for (const x of [-1.25, 0, 1.25]) j.push(V([x, y0, -2.2]), V([x, y0, 2.2])); for (const z of [-1.1, 0, 1.1]) j.push(V([-2.5, y0, z]), V([2.5, y0, z]));
         esce.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(j), new T.LineBasicMaterial({ color: new T.Color(OBJ.junta) })));
         pon(esce, esf, OBJ.goma, [-1.75, y0 + 0.34, -1.5]).scale.setScalar(0.34);
-        for (const [x, z] of [[1.9, -1.5], [2.05, 1.5]]) { const g = new T.Group(); g.position.set(x, y0 + 0.17, z); esce.add(g); d.lineas.forEach(l => { const [a, b] = l.ids.map(i => d.bolas[i].en.map(q => q * 0.16)); palo(g, a, b, 0.045, OBJ.goma); }); }
+        for (const [x, z] of [[1.7, -1.5], [1.75, 1.6]]) { const g = new T.Group(); g.position.set(x, y0 + 0.17, z); esce.add(g); d.lineas.forEach(l => { const [a, b] = l.ids.map(i => d.bolas[i].en.map(q => q * 0.16)); palo(g, a, b, 0.045, OBJ.goma); }); }
       }
       if (d.caso === 'melones') {
         // Cajón bajo de mercado, con paja.
@@ -146,7 +144,7 @@
 
       const bolas = lista(d.bolas).map(b => ({ c: V(pos(d, b.en)), r: b.r, el: h.etiqueta(V(pos(d, b.en)), b.texto, b.hueco ? { color: 'c-h' } : {}) }));
       const sumas = lista(d.lineas).map(l => ({ l, el: h.etiqueta(V([0, 0, 0]), l.texto, { color: 'c-f' }) }));
-      for (const s of sumas) s.el.style.fontSize = '13px';
+      for (const s of sumas) { s.el.style.fontSize = '12px'; s.el.style.padding = '1px 3px'; }
       grupo.userData.vivos = { bolas, sumas };
 
       // Antes de cada cuadro: qué se ve desde aquí, dónde va cada rótulo y si hace falta esconder el escenario.
@@ -159,20 +157,26 @@
         const hacia = (p, dist) => p.clone().addScaledVector(ojo.clone().sub(p).normalize(), dist);
         const libre = p => { const m = grupo.localToWorld(p.clone()).sub(camara.position), l = m.length(); rayo.set(camara.position, m.normalize()); rayo.far = l - 0.05; return !rayo.intersectObjects(solidos, false).length; };
         const cajas = [];
-        const pone = (el, p, baja) => {
+        const pone = (el, p, baja, turno, abre) => {
           el.style.visibility = p ? '' : 'hidden'; if (!p) return;
-          const nd = grupo.localToWorld(p.clone()).project(camara), w = el.offsetWidth, a = el.offsetHeight;
-          cajas.push({ el, nd, x: Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, (nd.x + 1) / 2 * W)), y: Math.max(a / 2 + 2, Math.min(H - a / 2 - 2, (1 - nd.y) / 2 * H + (baja || 0))), w, h: a });
+          const nd = grupo.localToWorld(p.clone()).project(camara), w = el.offsetWidth, a = el.offsetHeight, px = (nd.x + 1) / 2 * W;
+          const lado = abre && Math.abs(px - W / 2) > 12 ? Math.sign(px - W / 2) * abre : 0;   // dos sumas vecinas se abren hacia afuera
+          cajas.push({ turno: turno || 99, el, nd, x: Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, px + lado)), y: Math.max(a / 2 + 2, Math.min(H - a / 2 - 2, (1 - nd.y) / 2 * H + (baja || 0))), w, h: a });
         };
         const ve = bolas.map(b => { const p = hacia(b.c, b.r + 0.07); return libre(p) ? p : null; });
-        bolas.forEach((b, i) => pone(b.el, ve[i]));
+        bolas.forEach((b, i) => pone(b.el, ve[i], 0, b.c.distanceTo(ojo)));
         sumas.forEach(({ l, el }) => {
-          if (l.bola !== undefined) { pone(el, ve[l.bola], 21); return; }
+          if (l.bola !== undefined) { pone(el, ve[l.bola], 21, bolas[l.bola].c.distanceTo(ojo) + 0.01, 7); return; }
           if (l.normal) { const p = V(l.en[0]); pone(el, ojo.clone().sub(p).normalize().dot(V(l.normal)) > 0.12 && libre(p) ? p : null); return; }
-          // Aros y ejes: el punto de la línea que se ve mejor desde aquí.
-          const ps = l.en.map(V).filter(libre).sort((a, b) => a.distanceTo(ojo) - b.distanceTo(ojo)); pone(el, ps[0] || null);
+          // Aros y ejes: el punto de la línea más cercano (en el yax, el más alto o, desde abajo, el más bajo) de los que se ven.
+          const ps = l.en.map(V).filter(libre).sort((a, b) => (d.caso === 'yax' ? (b.y - a.y) * Math.sign(ojo.y || 1) : a.distanceTo(ojo) - b.distanceTo(ojo))); pone(el, ps[0] || null);
         });
-        separar(cajas).forEach((y, i) => { const c = cajas[i]; c.nd.x = 2 * c.x / W - 1; c.nd.y = 1 - 2 * y / H; h.moverEtiqueta(c.el, grupo.worldToLocal(c.nd.unproject(camara))); });
+        cajas.sort((a, b) => a.turno - b.turno);   // primero lo que está más cerca; las sumas de caras, aros y ejes ceden
+        // Ya se sabe que se ven: van cerca de la cámara, para que la base no los atenúe al correrse.
+        separar(cajas, H).forEach((y, i) => { const c = cajas[i];
+          if (Math.abs(y - c.y) > 34) { c.el.style.visibility = 'hidden'; return; }   // demasiado lejos de lo suyo: mejor girar
+          c.nd.set(2 * c.x / W - 1, 1 - 2 * y / H, 0); h.moverEtiqueta(c.el, grupo.worldToLocal(c.nd.unproject(camara)));
+        });
       };
       return { tocables: [], aria: alt(d) };
     },

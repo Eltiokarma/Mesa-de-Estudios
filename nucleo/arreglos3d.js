@@ -35,21 +35,21 @@
   const FIG = {
     cubo: { nombre: 'Cubo', linea: 'cara', plural: 'caras', fem: true, hasta: 8, pos: cuboPos, r: 0.3,
       nums: [1, 4, 8, 5, 6, 'C', 'A', 'B'], lineas: caras(cuboPos).map(c => ({ ids: c.ids, normal: c.normal, en: [c.normal.map(x => x * 1.02)] })),
-      vista: { giro: -28, inclinacion: 24 }, distancia: 7.4 },
+      vista: { giro: -28, inclinacion: 24 }, distancia: 6.5 },
     pelota: { nombre: 'Pelota', linea: 'aro', plural: 'aros', hasta: 6, pos: seis.map(p => p.map(x => x * 1.3)), r: 0.27,
       nums: [2, 'A', 1, 6, 'B', 'C'],
       lineas: EJES.map(k => { const [a, b] = EJES.filter(i => i !== k); return { ids: seis.map((p, i) => (p[k] ? -1 : i)).filter(i => i >= 0), eje: k,
         en: SIG.flatMap(s => SIG.map(t => EJES.map(i => (i === a ? s : i === b ? t : 0) * 1.36 / r2))) }; }),
-      vista: { giro: -34, inclinacion: 24 }, distancia: 6.6 },
+      vista: { giro: -34, inclinacion: 24 }, distancia: 5.9 },
     yax: { nombre: 'Yax', linea: 'eje', plural: 'ejes', hasta: 7, pos: [...seis.map(p => inclina(p).map(x => x * 1.55)), [0, 0, 0]], r: 0.29,
-      nums: [6, 1, 'B', 2, 3, 'C', 'A'], lineas: EJES.map(k => ({ ids: [2 * k, 2 * k + 1, 6], eje: k, en: SIG.map(s => inclina(eje(k, s)).map(x => x * 2.12)) })),
-      vista: { giro: 28, inclinacion: 18 }, distancia: 8.4 },
+      nums: [6, 1, 'B', 2, 3, 'C', 'A'], lineas: EJES.map(k => ({ ids: [2 * k, 2 * k + 1, 6], eje: k, en: SIG.map(s => inclina(eje(k, s)).map(x => x * 2.02)) })),
+      vista: { giro: 3, inclinacion: 9 }, distancia: 6.9 },
     melones: { nombre: 'Melones', linea: 'melón', plural: 'melones', meta: true, pos: mel, r: D / 2,
       nums: [3, 'A', 6, 1, 2, 'B', 9, 'C', 13, 29], lineas: [[0, 3, 5], [1, 3, 4], [2, 4, 5], [6, 7, 8]].map((ids, i) => ({ ids, meta: 6 + i })),
-      vista: { giro: -14, inclinacion: 16 }, distancia: 7.4 },
+      vista: { giro: -14, inclinacion: 16 }, distancia: 6.7 },
     farol: { nombre: 'Farol', linea: 'cara', plural: 'caras', fem: true, hasta: 12, pos: farolPos.map(p => p.map(x => x * 1.1)), r: 0.24,
       nums: [1, 10, 6, 'A', 11, 8, 5, 'B', 3, 7, 12, 'C'], lineas: caras(farolPos).map(c => ({ ids: c.ids, normal: c.normal, en: [c.normal.map(x => x * 1.12)] })),
-      vista: { giro: -36, inclinacion: 26 }, distancia: 7.6 },
+      vista: { giro: -36, inclinacion: 26 }, distancia: 6.9 },
   };
   const CASOS = Object.keys(FIG);
   const fig = c => FIG[c] || FIG.cubo;
