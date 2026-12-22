@@ -7186,7 +7186,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/certezas.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-certeza.js"
+       "/nucleo/kit/piezas/rm-certeza.js",
+       "/nucleo/certezas3d.js",
+       "/nucleo/kit/piezas/rm-certeza-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -7197,7 +7199,7 @@
        "parejas": "Parejas y sumas",
        "llaves": "Llaves y candados"
       },
-      "terminos": 42
+      "terminos": 44
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/certezas.js"
     },

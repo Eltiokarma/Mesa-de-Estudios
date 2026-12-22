@@ -29,7 +29,7 @@
   const OBJ = {
     celeste: '#7dbbe6', negra: '#2b2a30', blanca: '#fbf8f1', azul: '#2f4468', franjaClara: '#c9d3e2', franjaGris: '#a9adb5',
     guante: '#d9b98c', palma: '#8d9aa8', punio: '#4a4c55', madera: '#cfa873', maderaClara: '#e0c295', maderaOsc: '#5b4638', carton: '#d4b58a', cartonOsc: '#b08f63',
-    vidrio: '#cfe6ee', acero: '#a7b0b9', aceroOsc: '#454b54', puerta: '#8fa6b8', puertaOsc: '#6f6c78', bronce: '#e0bb55', candado: '#c6ccd2',
+    vidrio: '#cfe6ee', acero: '#a7b0b9', aceroOsc: '#454b54', puerta: '#8fa6b8', puertaOsc: '#847a86', bronce: '#e0bb55', candado: '#c6ccd2',
     marfil: '#f7f1e2', punto: '#2a2630', fieltro: '#cdbfd0', mantel: '#e8dfd2', suerte: '#8b8791', hueco: '#efe8dc',
   };
   const lista = x => (Array.isArray(x) ? x : []);
