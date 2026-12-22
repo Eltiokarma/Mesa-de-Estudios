@@ -2321,10 +2321,12 @@
         logrado: (val, gs) => { const igual = q => q.caso === val.caso && q.C1 === val.C1 && q.C2 === val.C2; return gs.some(igual) && gs.some(q => q.caso === val.caso && !igual(q) && Math.abs(m3(q).media - m3(val).media) < 1e-9); },
         bien: 'Si las dos cantidades crecen en la misma razón, la media no cambia.',
         pista: 'Guarda una mezcla, duplica las dos cantidades y guarda la otra.' },
-      { texto: 'Prepara una pintura con 20 % de azul.',
-        logrado: val => val.caso === 'pintura' && Math.abs(m3(val).media - 20) < 1e-9,
-        bien: 'Va el doble de blanca: 20 está a 20 de 0 y a 40 de 60.',
-        pista: 'El 20 está más cerca de 0 que de 60: hace falta más pintura blanca.' },
+      // 22 dic 2026: la pintura dejó de ser blanca (0 %) con azul (60 %) y junta dos concentraciones intermedias, celeste al
+      // 20 % y azul al 50 %. El reto conserva su número y su sentido (va el doble de la más clara): 30 en vez de 20.
+      { texto: 'Prepara una pintura al 30 % de azul.',
+        logrado: val => val.caso === 'pintura' && Math.abs(m3(val).media - 30) < 1e-9,
+        bien: 'Va el doble de celeste: 30 está a 10 de 20 y a 20 de 50.',
+        pista: 'El 30 está más cerca de 20 que de 50: hace falta más pintura celeste.' },
       { texto: 'Funde los dos oros para obtener una aleación de 15 quilates.',
         logrado: val => val.caso === 'oro' && Math.abs(m3(val).media - 15) < 1e-9,
         bien: 'Va el triple del de 12: 15 dista 3 de 12 y 9 de 24.',
@@ -2398,7 +2400,7 @@
 
   return {
     unidad: 'aritmetica.mezclas-y-aleaciones',
-    version: '0.2.0',
+    version: '0.2.1',
     calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/arit-mezcla.js', '/nucleo/mezclas3d.js', '/nucleo/kit/piezas/arit-mezclas-3d.js'],

@@ -14,10 +14,12 @@
   const X = 1.7, GRADOS = 24;             // media regla; grados de inclinación si todo el peso queda a un lado
   const num = v => String(Math.round(v * 100) / 100).replace('.', ',');
   const sol = v => { const r = Math.round(v * 100) / 100; return 'S/ ' + (Number.isInteger(r) ? r : r.toFixed(2).replace('.', ',')); };
+  // «Pintura» junta dos concentraciones intermedias (22 dic 2026, auditoría del laboratorio): ninguna de las dos pinturas está
+  // al 0 % ni al 100 % de azul, que es la forma que más cae en el examen. El refresco se queda con los extremos (agua y zumo).
   const CASOS = {
     cafe: { P1: 24, P2: 36, uni: 'kg', val: sol, divisiones: 12, n1: 'café corriente', n2: 'café de altura' },
     jugo: { P1: 0, P2: 100, uni: 'L', val: v => num(v) + '\u00a0%', divisiones: 10, n1: 'agua', n2: 'zumo de mango' },
-    pintura: { P1: 0, P2: 60, uni: 'L', val: v => num(v) + '\u00a0%', divisiones: 12, n1: 'pintura blanca', n2: 'pintura azul' },
+    pintura: { P1: 20, P2: 50, uni: 'L', val: v => num(v) + '\u00a0%', divisiones: 6, n1: 'pintura celeste', n2: 'pintura azul' },
     oro: { P1: 12, P2: 24, uni: 'g', val: v => num(v) + ' quilates', divisiones: 12, n1: 'aleación de oro', n2: 'oro puro' },
   };
   const cant = (v, dflt) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.min(9, Math.max(1, n)) : dflt; };
