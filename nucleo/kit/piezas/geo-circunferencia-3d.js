@@ -23,8 +23,8 @@
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c' };
   const OBJ = {
     piedra: '#cbbfae', piedraOsc: '#8d8171', arena: '#e3d6bd', tablas: '#c9a272', maderaOsc: '#5a4a3e', gente1: '#7f8fae', gente2: '#d9cba6', gente3: '#8a7f95',
-    pasto: '#a9bd8a', tierra: '#cdb48f', cerro: '#a3a9b8', agua: '#86b4d6', casco: '#f0e6d2', vela: '#fbf7ee', barquillo: '#dcb679', barquilloOsc: '#64594c',
-    vainilla: '#f6ecc9', acero: '#9aa4ae', aceroOsc: '#41474f', hierro: '#6f7b8c', caucho: '#4a4650', diente: '#e7dfcf', mesa: '#d8c6a8',
+    pasto: '#a9bd8a', tierra: '#cdb48f', cerro: '#a3a9b8', agua: '#86b4d6', casco: '#f0e6d2', vela: '#fbf7ee', barquillo: '#dcb679', barquilloOsc: '#5a4a3e',
+    vainilla: '#f6ecc9', acero: '#9aa4ae', aceroOsc: '#41474f', hierro: '#7a8094', caucho: '#4a4650', diente: '#e7dfcf', mesa: '#d8c6a8',
   };
   const NOMBRE = { teatro: 'el anfiteatro', carreta: 'la carreta', puente: 'el puente en arco', helado: 'el helado', faja: 'la faja y sus poleas' };
   const lista = x => (Array.isArray(x) ? x : []);
@@ -144,7 +144,7 @@
         c.rotation.z = b; grupo.add(c); vivos.carga = nombra(c, 'La carreta: su eje pasa por el centro de las dos ruedas');
       } else if (d.caso === 'puente') {
         // El río corre a lo largo de z, bajo el arco; a los lados, las dos orillas.
-        caja([0, -2, 0], [24, 0.6, 30], OBJ.agua);
+        caja([0, -2, 0], [24, 0.6, 30], OBJ.agua, { transparent: true, opacity: 0.58 });
         for (const x of [-1, 1]) { caja([x * 15.6, -1.5, 0], [7.2, 2.2, 30], OBJ.pasto); }
         copias(new T.ConeGeometry(1.5 * k, 4 * k, 9), '#8aa073', [[-15, -8], [-17, -12], [16, -9], [14.5, -13], [17.5, 9], [-17, 10]].map(([x, z], i) => ({ p: [x, 2.4, z], s: 0.8 + (i % 3) * 0.2 })));
         const alto = d.flecha + 1.5, sh = new T.Shape(), q = (x, y) => aEsc(d, [x, y, 0]);

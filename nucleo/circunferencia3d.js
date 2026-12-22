@@ -48,19 +48,19 @@
       A, B, O, P, ang, central,
       lineas: [linea('OA', O, A, 'c-i'), linea('OB', O, B, 'c-i'), linea('PA', P, A, 'tinta'), linea('PB', P, B, 'tinta')],
       arcos: [{ id: 'arco', pts: Array.from({ length: 25 }, (_, i) => en(270 - m / 2 + m * i / 24)), color: 'c-o', grosor: 1.7 }, { id: 'P', pts: marca(P, A, B, 2.6), color: 'c-h' }, { id: 'O', pts: marca(O, A, B, 1.6), color: 'c-h' }],
-      rotulos: [{ p: mas(A, [-0.9, 0.4, 0]), t: 'A' }, { p: mas(B, [0.9, 0.4, 0]), t: 'B' }, { p: mas(P, [0, 0.4, 1.3]), t: `P: ${f(ang)}°`, color: 'c-h' }, { p: [0, 0.3, 1.1], t: `O: ${f(central)}°`, color: 'c-h' }, { p: [0, 0, -R_TEATRO - 1.2], t: `arco ${f(m)}°`, color: 'c-o' }],
+      rotulos: [{ p: mas(A, [-0.9, 0.4, 0]), t: 'A' }, { p: mas(B, [0.9, 0.4, 0]), t: 'B' }, { p: mas(P, [0, 2.4, 0]), t: `P: ${f(ang)}°`, color: 'c-h' }, { p: [0, 0.3, 1.1], t: `O: ${f(central)}°`, color: 'c-h' }, { p: [0, 0.3, A[2] + 1.1], t: `arco ${f(m)}°`, color: 'c-o' }],
       puntos: [A, B, O, P],
       alt: `Anfiteatro de 10 m de radio. El arco AB del escenario mide ${f(m)}°; desde la butaca P se ve con ${f(ang)}° y desde el centro O, con ${f(central)}°.`,
     };
   }
   function carreta(b, t) {
-    const u = [Math.cos(b * RAD), Math.sin(b * RAD), 0], n = [-u[1], u[0], 0], s = 60 * Math.sin(DPI * t);
+    const u = [Math.cos(b * RAD), Math.sin(b * RAD), 0], n = [-u[1], u[0], 0], s = 45 * Math.sin(DPI * t);
     const T = [u[0] * s, u[1] * s, 0], O = mas(T, n, R_RUEDA), Q = mas(T, u, 75), ang = angulo(T, O, Q);
     return {
       T, O, ang, u, n, radio: dist(O, T), giro: -s / R_RUEDA,
-      lineas: [linea('OT', O, T, 'c-i', `r = ${f(dist(O, T))} cm`, mas([0, 0, 0], u, -27)), linea('camino', mas(T, u, -75), Q, 'c-o')],
+      lineas: [linea('OT', O, T, 'c-i', `r = ${f(dist(O, T))} cm`, mas([0, 6, 14], u, -30)), linea('camino', mas(T, u, -75), Q, 'c-o')],
       arcos: [{ id: 'T', pts: marca(T, O, Q, 9), color: 'c-h' }],
-      rotulos: [{ p: mas(O, n, 9), t: 'O' }, { p: mas(T, n, -9), t: 'T' }, { p: mas(mas(T, u, 24), n, 14), t: `${f(ang)}°`, color: 'c-h' }],
+      rotulos: [{ p: mas(mas(O, n, 9), [0, 0, 14]), t: 'O' }, { p: mas(mas(mas(T, u, -11), n, 5), [0, 0, 14]), t: 'T' }, { p: mas(mas(mas(T, u, 26), n, 9), [0, 0, 14]), t: `${f(ang)}°`, color: 'c-h' }],
       puntos: [O, T],
       alt: `Una carreta en un camino con ${f(b)}° de pendiente. El radio OT, de 40 cm, y el camino forman ${f(ang)}° en el punto de contacto T.`,
     };
@@ -72,7 +72,7 @@
     const corta = h > 5 + 1e-9, D = corta ? mas(B, uni(menos(O, B)), 5 / (h / r)) : O;
     return {
       A, B, M, C, O, arco, flecha: dist(M, C), cuerda: dist(A, B), radio: dist(O, B), centroLejos: corta, bote: 15 - 30 * t,
-      lineas: [linea('AB', A, B, 'c-o', `cuerda ${f(dist(A, B))} m`, [-6.5, -1.1, 0]), linea('MC', M, C, 'tinta', `flecha ${f(dist(M, C))} m`, [0, (r - h) / 2 + 2.6, 0]), linea('OB', D, B, 'c-i', `r = ${f(r)} m`, [2.6, corta ? -1.6 : -1.2, 0])],
+      lineas: [linea('AB', A, B, 'c-o', `cuerda ${f(dist(A, B))} m`, [-6.5, -1.1, 0]), linea('MC', M, C, 'tinta', `flecha ${f(dist(M, C))} m`, [0, (r - h) / 2 + 2.6, 0]), linea('OB', D, B, 'c-i', `r = ${f(r)} m`, corta ? [-2.4, 0.4, 3] : [-2, -1.2, 3])],
       arcos: [{ id: 'arco', pts: arco.map(p => mas(p, [0, 0, 0.05])), color: 'tinta', grosor: 0.8 }],
       rotulos: [{ p: mas(A, [-1.1, 0.6, 0]), t: 'A' }, { p: mas(B, [1.1, 0.6, 0]), t: 'B' }].concat(corta ? [] : [{ p: mas(O, [-1.1, -0.9, 0]), t: 'O' }]),
       puntos: corta ? [A, B] : [A, B, O],
@@ -125,8 +125,8 @@
   }
   const ARMA = { teatro, carreta, puente, helado, faja };
   const VISTA = { teatro: { giro: -18, inclinacion: 48 }, carreta: { giro: -28, inclinacion: 14 }, puente: { giro: -24, inclinacion: 14 }, helado: { giro: -20, inclinacion: 12 }, faja: { giro: -22, inclinacion: 12 } };
-  const ESCALA = { teatro: 0.17, carreta: 0.021, puente: 0.125, helado: 0.42, faja: 0.0168 };
-  const CENTRO = { teatro: [0, 0, 0.5], carreta: [0, 30, 0], puente: [0, 3.5, 0], helado: [0, 5, 0], faja: [30, -8, 0] };
+  const ESCALA = { teatro: 0.17, carreta: 0.018, puente: 0.125, helado: 0.36, faja: 0.0168 };
+  const CENTRO = { teatro: [0, 0, 0.5], carreta: [0, 30, 0], puente: [0, 3.5, 0], helado: [0, 5.1, 0], faja: [30, -8, 0] };
   const DIST = { teatro: 8.6, carreta: 8.2, puente: 8.8, helado: 8.6, faja: 9 };
   const medida = v => MEDIDAS[v.caso][Math.max(1, Math.min(5, Math.round(v.k))) - 1];
   function escena(v) {

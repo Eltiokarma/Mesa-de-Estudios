@@ -15,8 +15,8 @@ test('anfiteatro: el inscrito es la mitad del arco desde toda butaca; el central
 });
 test('carreta: radio y camino, a 90° en cualquier pendiente; la rueda gira lo que avanza', () => {
   for (const k of KS) for (const t of TS) { const r = C.escena({ caso: 'carreta', k, t }); cerca(r.ang, 90); cerca(r.radio, 40); }
-  const r = C.escena({ caso: 'carreta', k: 1, t: 0.25 });   // avanzó 60 cm: 60 ÷ 40 = 1,5 radianes
-  cerca(r.giro, -1.5); cerca(r.T[0], 60);
+  const r = C.escena({ caso: 'carreta', k: 1, t: 0.25 });   // avanzó 45 cm: 45 ÷ 40 = 1,125 radianes
+  cerca(r.giro, -1.125); cerca(r.T[0], 45);
 });
 test('puente: flechas por ternos (12-12-0, 5-12-13, 9-12-15, 12-16-20, 12-35-37)', () => {
   const flecha = [12, 8, 6, 4, 2];
