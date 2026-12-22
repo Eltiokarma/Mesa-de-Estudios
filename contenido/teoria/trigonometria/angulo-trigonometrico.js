@@ -2015,6 +2015,49 @@
   const radLab = g => `${piTxt(g)} rad`;
   const aCent = g => g * 10 / 9;                                // grados → grados centesimales
   const entero = x => Math.abs(x - Math.round(x)) < 1e-9;
+  // Mesa «giro-3d» (Mesa 7, 22 dic; pieza trig-giro-3d con nucleo/giro3d.js): el giro de varias vueltas en cinco objetos,
+  // con una cinta que se levanta. Por el eje, 30° y 390° terminan igual; de costado, no son el mismo giro.
+  const G3 = () => (typeof require === 'function' && typeof module === 'object' ? require('../../../nucleo/giro3d.js') : self.Giro3D);
+  const g3 = val => G3().escena(val);
+  const mesaGiro3d = {
+    id: 'giro-3d', titulo: 'El giro que sube en espiral', pieza: 'trig-giro-3d',
+    consigna: 'Elige un objeto y cuánto gira. Mira la cinta por el eje y de costado. Danzante, caño y reloj no suben: solo la cinta.',
+    controles: [
+      { id: 'caso', etiqueta: 'Objeto', opciones: [{ valor: 'escalera', texto: 'Escalera' }, { valor: 'tornillo', texto: 'Tornillo' }, { valor: 'danza', texto: 'Danzante' }, { valor: 'cano', texto: 'Caño' }, { valor: 'reloj', texto: 'Reloj' }], inicio: 'escalera' },
+      { id: 'g', etiqueta: 'θ', color: 'c-h', min: -720, max: 720, paso: 30, inicio: 390, unidad: '°', decimales: 0 },
+      { id: 'mira', etiqueta: 'Mirar', opciones: [{ valor: 'libre', texto: 'En 3D' }, { valor: 'eje', texto: 'Por el eje' }, { valor: 'lado', texto: 'De costado' }], inicio: 'libre' },
+      { id: 't', etiqueta: 'Avance del giro', min: 0, max: 1, paso: 0.05, inicio: 0, decimales: 2, auto: { velocidad: 0.16, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: g3(val).datos, estado: {} }),
+    lectura: val => [...junto([th, ' = ', dH(gr(val.g)), ' = ', dF(`${piTxt(val.g)} rad`)]), `: ${g3(val).final.replace(/ (?=mm?$)/, "\u00a0")}`],
+    invitaciones: [
+      { texto: 'Guarda dos giros distintos del mismo objeto que terminen en la misma dirección.',
+        logrado: (val, gs) => gs.some(x => gs.some(y => x.caso === y.caso && x.g !== y.g && g3(x).direccion === g3(y).direccion)),
+        bien: 'Se diferencian en vueltas enteras. Por el eje se ven iguales; de costado, no.',
+        pista: 'Guarda un giro, súmale o réstale 360° y guarda el otro.' },
+      { texto: 'En la escalera, sube 3,24 m.',
+        logrado: val => val.caso === 'escalera' && Math.abs(g3(val).sube - 3.24) < 1e-9,
+        bien: 'Son 540°, una vuelta y media: cada vuelta sube 2,16 m.',
+        pista: 'Mira cuánto sube una vuelta completa, 360°.' },
+      { texto: 'Mete el tornillo 6 mm en la madera.',
+        logrado: val => val.caso === 'tornillo' && Math.abs(g3(val).sube + 6) < 1e-9,
+        bien: 'Son −540°: en sentido horario entra, 4 mm por vuelta.',
+        pista: 'Con θ positivo el tornillo sale. Prueba con el otro signo.' },
+      { texto: 'Haz que la danzante gire 5π/2 radianes.',
+        logrado: val => val.caso === 'danza' && val.g === 450,
+        bien: 'Son 450°: una vuelta y un cuarto más.',
+        pista: 'Una vuelta mide 2π = 4π/2 radianes: falta π/2.' },
+      { texto: 'Cierra el caño del todo.',
+        logrado: val => val.caso === 'cano' && g3(val).abierto === 0,
+        bien: 'Empezó abierto 2 vueltas: cerrarlo pide θ = −720°.',
+        pista: 'El caño empieza abierto 2 vueltas y se cierra en sentido horario.' },
+      { texto: 'El reloj empieza a las 10:00. Haz que marque las 11:05.',
+        logrado: val => val.caso === 'reloj' && g3(val).hora === '11:05',
+        bien: 'El minutero giró −390°: una vuelta y 30° más, en sentido horario.',
+        pista: 'En una hora el minutero gira −360°, y en 5 minutos, −30°.' },
+    ],
+  };
+
 
   return {
     unidad: 'trigonometria.angulo-trigonometrico',
@@ -2022,7 +2065,7 @@
     // Las cinco ideas pasaron el lector en frío y el auditor (19 nov): calidad 2, y el validador común lo exige.
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/trig-giro.js', '/nucleo/kit/piezas/trig-medida.js'],
+    requiere: ['/nucleo/kit/piezas/trig-giro.js', '/nucleo/kit/piezas/trig-medida.js', '/nucleo/giro3d.js', '/nucleo/kit/piezas/trig-giro-3d.js'],
     // Glosario del tema (docs/teoria.md §4d): las palabras que el curso estrena aquí. Las demás unidades las heredan.
     // Tabla de letras de la unidad (regla letras-datos del validador): cada letra, un solo significado. S, C y R están
     // en el glosario, con su símbolo.
@@ -2127,6 +2170,7 @@
     // Laboratorio (docs/teoria.md §4b): tres mesas sin preguntas, cada una de una idea. La primera junta dos giros del
     // timón; la segunda escribe un giro en los tres sistemas; la tercera mide el ángulo de una rueda contando radios.
     laboratorio: [
+      mesaGiro3d,
       {
         id: 'dos-giros', titulo: 'Dos giros seguidos del timón', pieza: OB,
         consigna: 'Gira el timón dos veces seguidas, hacia cualquier lado. La lectura suma los dos giros con su signo.',
@@ -2223,6 +2267,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Fase 3 (19 nov):
     // las tres mesas se rehicieron para su idea; ninguna queda en «Más mesas del tema».
     laboratorioIdeas: {
+      'giro-3d': ['sentido-signo', 'radian'],
       'dos-giros': ['sentido-signo'],
       'tres-escalas': ['radian'],
       'arco-sale': ['radian'],

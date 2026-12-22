@@ -5822,7 +5822,9 @@
       "archivo": "/contenido/teoria/trigonometria/angulo-trigonometrico.js",
       "requiere": [
        "/nucleo/kit/piezas/trig-giro.js",
-       "/nucleo/kit/piezas/trig-medida.js"
+       "/nucleo/kit/piezas/trig-medida.js",
+       "/nucleo/giro3d.js",
+       "/nucleo/kit/piezas/trig-giro-3d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -5832,7 +5834,7 @@
        "radian": "El radián: un radio de arco",
        "formula-general": "S, C y R: fórmula general"
       },
-      "terminos": 39
+      "terminos": 40
      },
      "apertura": "/contenido/aperturas/trigonometria/angulo-trigonometrico.js"
     },

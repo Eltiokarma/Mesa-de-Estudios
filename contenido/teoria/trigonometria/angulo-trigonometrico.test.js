@@ -43,7 +43,7 @@ test('orden nuevo: cinco ideas, con los id publicados y la idea nueva al final; 
   const cat = JSON.parse(fs.readFileSync(path.join(RAIZ, 'catalogo/cursos/trigonometria.json'), 'utf8')).unidades.find(u => u.id === def.unidad);
   for (const i of def.ideas) for (const t of i.temas) assert.ok(cat.temas.includes(t), `${i.id}: «${t}» no es un tema del catálogo`);
   // Cada mesa del laboratorio es de una idea (fase 3): ninguna queda en «Más mesas del tema».
-  assert.deepEqual(def.laboratorioIdeas, { 'dos-giros': ['sentido-signo'], 'tres-escalas': ['radian'], 'arco-sale': ['radian'] });
+  assert.deepEqual(def.laboratorioIdeas, { 'giro-3d': ['sentido-signo', 'radian'], 'dos-giros': ['sentido-signo'], 'tres-escalas': ['radian'], 'arco-sale': ['radian'] });
   for (const m of def.laboratorio) assert.ok(def.laboratorioIdeas[m.id].length, m.id);
 });
 
@@ -526,4 +526,15 @@ test('lector B: tarjetas 14 y 15 (19 sin color de S; (10k)² y k = −2 a la vis
   const c14 = F.ejemplos.find(e => e.titulo === 'Un cociente que no cambia'), c15 = F.ejemplos.find(e => e.titulo === 'Una condición con cuadrados');
   assert.ok(!colores(c14.respuesta).has('c-h'));
   assert.match(plano2(c15.solucion.map(p => p.texto)), /\(10k\)².*k = −2/);
+});
+
+test('mesa «giro-3d»: cada reto se logra con su caso y no con uno vecino', () => {
+  const m = def.laboratorio[0]; assert.equal(m.id, 'giro-3d');
+  const v = (caso, g) => ({ caso, g, mira: 'libre', t: 0 }), R = m.invitaciones.map(i => i.logrado);
+  assert.ok(R[0](v('reloj', -330), [v('reloj', 30), v('reloj', -330)]));
+  assert.ok(!R[0](v('reloj', -330), [v('cano', 30), v('reloj', -330)]) && !R[0](v('cano', 30), [v('cano', 30), v('cano', 60)]));
+  // Hechos a mano: 1,5 · 2,16 = 3,24 m; 1,5 · 4 = 6 mm; 5π/2 = 450°; 2 vueltas = 720°; 65 min · 6° = 390°.
+  for (const [i, caso, g] of [[1, 'escalera', 540], [2, 'tornillo', -540], [3, 'danza', 450], [4, 'cano', -720], [5, 'reloj', -390]]) {
+    assert.ok(R[i](v(caso, g), []), caso); assert.ok(!R[i](v(caso, -g), []) && !R[i](v(caso, g > 0 ? g - 30 : g + 30), []), caso);
+  }
 });
