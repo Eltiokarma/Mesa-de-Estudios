@@ -320,7 +320,9 @@
        "/nucleo/kit/piezas/ejes.js",
        "/plantillas/tiro-parabolico/motor.js",
        "/nucleo/fisica3d.js",
-       "/nucleo/kit/piezas/fis-espacio-3d.js"
+       "/nucleo/kit/piezas/fis-espacio-3d.js",
+       "/nucleo/tiro3d.js",
+       "/nucleo/kit/piezas/fis-patio-3d.js"
       ],
       "ideas": 5,
       "titulos": {
