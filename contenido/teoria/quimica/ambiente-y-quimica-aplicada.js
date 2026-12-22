@@ -836,11 +836,61 @@
   };
   const puntoCubo = val => { const g = PZ('ejes').geometria(ejesCubo(val.a)); return { x: g.X(val.k), y: g.Y(6 * val.a * val.a * val.k) }; };
 
+  // Mesa «Cinco maquetas del ambiente» (Mesa 7, 22 dic 2026; docs/3d.md): un valle con CO₂, la capa de ozono, la lluvia
+  // ácida, el smog de una ciudad entre cerros y una planta de agua, en 3D y en movimiento. Las cantidades son las de la
+  // maqueta (se cuentan en la figura) y salen de nucleo/cielo3d.js; la figura, la lectura y los retos usan el mismo número.
+  // Regla 3: no dice si el ozono calienta ni si el agua filtrada se puede tomar (son las Predice de las ideas 1 y 2).
+  const cielo = val => (typeof module === 'object' && module.exports ? require('../../../nucleo/cielo3d.js') : self.Cielo3D).escena(val);
+  const LEE3 = {
+    invernadero: r => (r.n ? [`El CO₂ atrapa ${r.cuenta} de ${r.total} rayos `, { v: 'c-o', t: 'infrarrojos' }, `; ${r.vuelven} regresan al suelo`] : ['Sin CO₂, los 15 rayos ', { v: 'c-o', t: 'infrarrojos' }, ' escapan']),
+    ozono: r => (r.n ? [`${r.n} Cl ya ${r.n === 1 ? 'rompió' : 'rompieron'} ${r.cuenta} de ${r.total} moléculas de `, { v: 'c-i', t: 'O₃' }] : ['Sin Cl, el ', { v: 'c-i', t: 'O₃' }, ' detiene los 36 rayos ', { v: 'c-f', t: 'ultravioleta' }]),
+    lluvia: r => (!r.n ? ['Sin SO₂, ninguna gota lleva ', { v: 'c-h', t: 'H₂SO₄' }] : !r.llueve ? [`El viento lleva ${r.moleculas} `, { v: 'c-h', t: 'SO₂' }, ' hacia la nube'] : [`${r.cuenta} de ${r.total} gotas llevan `, { v: 'c-h', t: 'H₂SO₄' }, ': pH menor que 5,6']),
+    smog: r => (r.n ? [`El sol alcanzó ${r.cuenta} de ${r.total} `, { v: 'c-d', t: 'NOₓ' }, `: hay ${r.cuenta} `, { v: 'c-i', t: 'O₃' }] : ['Sin ', { v: 'c-d', t: 'NOₓ' }, ', no se forma ', { v: 'c-i', t: 'O₃' }, ' junto al suelo']),
+    agua: r => (r.n ? [`De ${r.total} granos, ${r.asentados} se asentaron y ${r.filtrados} quedaron en la arena`] : ['Sin arcilla, no hay nada que asentar ni filtrar']),
+  };
+  const mesaMaquetas = {
+    id: 'maquetas-3d', titulo: 'Cinco maquetas del ambiente', pieza: 'quim-ambiente-3d',
+    consigna: 'Elige una maqueta: se mueve sola. Cambia la cantidad, gira y mira detrás de los cerros. Nada está a escala: cuenta lo que ves.',
+    controles: [
+      { id: 'caso', etiqueta: 'Maqueta', opciones: [{ valor: 'invernadero', texto: 'Invernadero' }, { valor: 'ozono', texto: 'Capa de ozono' }, { valor: 'lluvia', texto: 'Lluvia ácida' }, { valor: 'smog', texto: 'Smog' }, { valor: 'agua', texto: 'Planta de agua' }], inicio: 'invernadero' },
+      { id: 'n', etiqueta: 'Cantidad', min: 0, max: 8, paso: 1, inicio: 3, decimales: 0 },
+      { id: 't', etiqueta: 't', min: 0, max: 6, paso: 0.25, inicio: 0, unidad: 's', decimales: 2, auto: { velocidad: 0.8, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: cielo(val).datos, estado: {} }),
+    lectura: val => { const r = cielo(val); return LEE3[r.caso](r); },
+    invitaciones: [
+      { texto: 'En el valle, logra que el CO₂ atrape más de la mitad de los rayos infrarrojos.',
+        logrado: val => val.caso === 'invernadero' && cielo(val).cuenta > cielo(val).total / 2,
+        bien: 'Con más CO₂ en el aire, menos infrarrojo escapa: parte regresa al suelo.',
+        pista: 'Sube la cantidad y cuenta los rayos que llegan hasta arriba.' },
+      { texto: 'Con un solo Cl, pausa cuando ya haya roto 4 O₃ o más.',
+        logrado: val => val.caso === 'ozono' && val.n === 1 && cielo(val).cuenta >= 4,
+        bien: 'El mismo cloro vuelve a empezar cada vez: no se gasta, es un catalizador.',
+        pista: 'Pon la cantidad en 1 y espera: rompe un O₃ por segundo.' },
+      { texto: 'Haz que justo la mitad de las 24 gotas lleve ácido.',
+        logrado: val => val.caso === 'lluvia' && cielo(val).cuenta * 2 === cielo(val).total,
+        bien: 'Cada SO₂ de la fundición terminó como un H₂SO₄, al otro lado del cerro.',
+        pista: 'Cada paso de la cantidad agrega 3 SO₂.' },
+      { texto: 'En la ciudad, pausa cuando el sol haya alcanzado todos los NOₓ.',
+        logrado: val => val.caso === 'smog' && val.n > 0 && cielo(val).cuenta === cielo(val).total,
+        bien: 'Al comienzo los cerros hacen sombra; con el sol alto, todo el valle recibe luz.',
+        pista: 'Espera a que el sol suba por encima del cerro de la derecha.' },
+      { texto: 'Guarda dos casos con O₃ a la vista: uno en la capa de ozono y otro en el smog.',
+        logrado: (val, gs) => gs.some(g => g.caso === 'ozono' && cielo(g).cuenta < cielo(g).total) && gs.some(g => g.caso === 'smog' && cielo(g).cuenta > 0),
+        bien: 'Es la misma molécula: arriba filtra el ultravioleta; junto al suelo irrita.',
+        pista: 'En el smog, pausa cuando ya haya moléculas turquesa y guarda.' },
+      { texto: 'En la planta de agua, logra que la arena del filtro retenga 5 granos.',
+        logrado: val => val.caso === 'agua' && cielo(val).filtrados === 5,
+        bien: 'La mayoría se asentó antes en flóculos; el filtro atrapa lo que quedó flotando.',
+        pista: 'De cada cuatro granos, uno llega al filtro. Pausa al final del recorrido.' },
+    ],
+  };
+
   return {
     unidad: 'quimica.ambiente-y-quimica-aplicada',
     version: '0.2.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/barra-porcentaje.js', '/nucleo/kit/piezas/quim-molecula.js', '/nucleo/kit/piezas/ejes.js'],
+    requiere: ['/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/barra-porcentaje.js', '/nucleo/kit/piezas/quim-molecula.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/cielo3d.js', '/nucleo/kit/piezas/quim-ambiente-3d.js'],
     historia: {
       texto: 'Una sustancia poco reactiva junto al suelo no tiene por qué ser inofensiva en toda la atmósfera. En 1974, Mario Molina y F. Sherwood Rowland mostraron que los clorofluorocarbonos podían llegar a la estratosfera y liberar cloro capaz de destruir ozono. Su análisis unió emisiones, transporte, radiación y ciclos catalíticos. Evaluar un contaminante exige seguir toda su cadena.',
       pregunta: '¿Dónde buscarías el daño de un gas que no reacciona cerca del suelo?',
@@ -892,8 +942,10 @@
       // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q19): la definición ya no limita la corrosión a agua y oxígeno.
       { termino: 'corrosión', def: 'Deterioro de un metal por una redox en su superficie, con agua y oxígeno del aire o con un ácido.',
         ejemplo: 'El hierro de un clavo mojado forma herrumbre.', ver: ['oxidación'] },
+      { termino: 'radiación infrarroja', def: 'Radiación que no se ve y que emite el suelo tibio; el CO₂ y otros gases la absorben.', formas: ['radiación infrarroja', 'infrarrojo', 'infrarrojos'], ver: ['efecto invernadero'] },
     ],
     laboratorio: [
+      mesaMaquetas,
       {
         id: 'tres-filtros', titulo: 'Tres filtros sobre 100 kg', pieza: 'barra-porcentaje',
         consigna: 'Los 100 kg pasan solos por los tres filtros, uno por segundo. Arrastra el borde de cada pedazo y busca qué filtro pesa más.',
@@ -972,6 +1024,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'maquetas-3d': ['cadenas-del-aire', 'filtrar-no-desinfecta'],
       'tres-filtros': ['reciclaje-flujos'],
       'cubo-partido': ['superficie-nano-corrosion'],
     },
