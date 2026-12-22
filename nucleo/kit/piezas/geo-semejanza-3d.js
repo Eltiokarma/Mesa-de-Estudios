@@ -24,11 +24,11 @@
   const rad = g => g * Math.PI / 180;
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c' };
   const OBJ = {
-    pasto: '#c5d3a4', sombra: '#8f9779', tronco: '#7a756e', copa: '#8fb07c', copa2: '#a5c290', cerco: '#d9c9ae', camino: '#e3d8c4',
-    piel: '#e2b48f', pelo: '#3f342e', polo: '#8fa6d6', pantalon: '#56607a', piso: '#dbc8ac', pared: '#efe8dc', zocalo: '#c9b99f',
-    mueble: '#b99a78', linterna: '#4b5058', foco: '#ffe9a0', gato: '#3a3542', manchaPared: '#8b8494', loma: '#b9ca95',
-    muro: '#f3e6cf', techo: '#b8a2c4', puerta: '#8d7a68', ventana: '#a9cbe6', caja: '#666a75', pantalla: '#fbf8f0',
-    vereda: '#d8d3ca', pista: '#a3a4a9', edificio: '#d9d2df', edificioLado: '#b9b1c4', cornisa: '#9c94a8', espejo: '#cfe6f2', marco: '#5b616b',
+    pasto: '#c5d3a4', sombra: '#8f9779', tronco: '#5a4a3e', copa: '#8fb07c', copa2: '#a5c290', cerco: '#d9c9ae', camino: '#e3d8c4',
+    piel: '#e2b48f', pelo: '#3f342e', polo: '#8fa6d6', pantalon: '#4c4668', piso: '#dbc8ac', pared: '#efe8dc', zocalo: '#c9b99f',
+    mueble: '#b99a78', linterna: '#41424c', foco: '#ffe9a0', gato: '#3a3542', manchaPared: '#8b8494', loma: '#b9ca95',
+    muro: '#f3e6cf', techo: '#b8a2c4', puerta: '#5c4a66', ventana: '#a9cbe6', caja: '#50465c', pantalla: '#fbf8f0',
+    vereda: '#d8d3ca', pista: '#a3a4a9', edificio: '#d9d2df', edificioLado: '#b9b1c4', cornisa: '#9c94a8', espejo: '#cfe6f2', marco: '#50465c',
     panel: '#fff3cf', panel2: '#ecd9a2', luz: '#ffd94a',
   };
   const lista = x => (Array.isArray(x) ? x : []);
@@ -88,7 +88,9 @@
       add(tubo([-0.5, eje, 0], [-0.13, eje, 0], 0.055, 'linterna'), tubo([-0.14, eje, 0], [-0.02, eje, 0], 0.055, 'linterna', 0.1), tubo([-0.02, eje, 0], [0, eje, 0], 0.085, 'foco'));
       // El gato de cartón en su soporte, y su sombra (la misma silueta, k veces más grande).
       add(caja([c.B[0], eje / 2, 0], [0.05, eje, 0.05], 'mueble'), caja([c.B[0], 0.03, 0], [0.4, 0.06, 0.4], 'mueble'));
-      add(plana(c.B, [0, 0, d.alto], [0, d.alto, 0], GATO, 'gato'), plana([xp - 0.005, eje, 0], [0, 0, g.alto], [0, g.alto, 0], GATO, 'manchaPared'));
+      const R = 1.25 * g.alto, foco = Array.from({ length: 28 }, (_, i) => [Math.max(-zf, Math.min(zf, R * Math.cos(i * Math.PI / 14))), Math.max(0.15 - eje, Math.min(hp - eje, R * Math.sin(i * Math.PI / 14)))]);
+      add(plana([xp - 0.002, eje, 0], Z, Y, foco, 'foco'));
+      add(plana(c.B, [0, 0, d.alto], [0, d.alto, 0], GATO, 'gato'), plana([xp - 0.012, eje, 0], [0, 0, g.alto], [0, g.alto, 0], GATO, 'manchaPared'));
     }
     if (caso === 'camara') {
       const xc = g.B[0], xs = c.B[0], zl = 0.62, z0 = Math.max(1, 0.75 * g.alto), a = g.alto, y0 = eje - 0.95, y1 = eje + 0.55;
@@ -96,15 +98,16 @@
       const casa = (o, u, v, op) => [['muro', MURO], ['techo', TECHO], ['puerta', PUERTA], ['ventana', VENT]].map(([m, pts], i) => plana(suma(o, X, 0.012 * i), u, v, pts, m, op)).concat(plana(suma(o, X, -0.01), u, v, CHIM, 'puerta', op));
       add(caja([xc - 0.2 * a - 0.02, eje + 0.275 * a, 0], [0.4 * a, 0.55 * a, 0.84 * a], 'muro'));
       add(...casa(g.B, [0, 0, a], [0, a, 0]));
-      // La caja oscura: frente con su hueco (cuatro tablas), base, tapa y pantalla; los lados quedan abiertos para mirar.
+      // La caja oscura: frente con su hueco (cuatro tablas), base, tapa y papel de calco; los lados quedan abiertos para mirar.
       const r = 0.05;
       add(caja([0, (y0 + eje - r) / 2, 0], [0.05, eje - r - y0, 2 * zl], 'caja'), caja([0, (y1 + eje + r) / 2, 0], [0.05, y1 - eje - r, 2 * zl], 'caja'));
       for (const s of [-1, 1]) add(caja([0, eje, s * (zl + r) / 2], [0.05, 2 * r, zl - r], 'caja'));
-      add(caja([xs / 2, y0 + 0.025, 0], [xs, 0.05, 2 * zl], 'caja'), caja([xs / 2, y1, 0], [xs, 0.04, 2 * zl], 'caja', 0.25), caja([xs + 0.03, (y0 + y1) / 2, 0], [0.04, y1 - y0, 2 * zl], 'pantalla'));
-      // La imagen: la casita, k veces más chica, de cabeza y con la izquierda a la derecha.
-      const im = casa(suma(c.B, X, -0.012), [0, 0, -c.alto], [0, -c.alto, 0]);
-      im.forEach((q, i) => { q.o = suma(c.B, X, -0.006 - 0.006 * (i === 4 ? 0 : i + 1)); });
-      add(...im);
+      add(caja([xs / 2, y0 + 0.025, 0], [xs, 0.05, 2 * zl], 'caja'), caja([xs / 2, y1, 0], [xs, 0.04, 2 * zl], 'caja', 0.25), caja([xs, (y0 + y1) / 2, 0], [0.006, y1 - y0, 2 * zl], 'pantalla', 0.6));
+      // La imagen: la casita, k veces más chica, de cabeza y con la izquierda a la derecha. El papel es de calco: se ve por las dos caras.
+      for (const lado of [-1, 1]) casa(c.B, [0, 0, -c.alto], [0, -c.alto, 0]).forEach((q, i) => {
+        if (i < 4) add(Object.assign(q, { o: suma(c.B, X, lado * (0.012 + 0.008 * i)) }));
+        else if (lado > 0) add(Object.assign(q, { o: suma(c.B, X, 0.009) }));
+      });
     }
     if (caso === 'espejo') {
       const x0 = c.B[0] - 0.7, xe = g.B[0], fondo = 1.2, zE = 1.3;
@@ -142,11 +145,11 @@
   function rotulos(d) {
     const { chico: c, grande: g, rotulos: r, caso } = d, e = 1 / d.escala, med = (p, q) => p.map((x, i) => (x + q[i]) / 2);
     const S = {
-      sombra: { bc: [0, -0.1, 0.42], hc: [-0.38, 0, 0.1], bg: [0.2, 0, 0.42], hg: [-0.4, 0.2, 0] },
-      linterna: { bc: [0, -0.22, 0], hc: [0, 0.62, 0], bg: [0.3, -0.62, 0], hg: [0.15, 0.2, 0.75] },
-      camara: { bc: [0, 0.42, 0.2], hc: [0.42, -0.2, 0.2], bg: [0.1, -0.4, 0.1], hg: [-0.35, 0.25, 0] },
-      espejo: { bc: [0, -0.24, 0.3], hc: [-0.4, 0, 0], bg: [0, -0.24, 0.3], hg: [0.2, 0.2, 0.3] },
-      maqueta: { bc: [0, -0.22, 0.1], hc: [-0.36, 0, 0.1], bg: [0.5, -0.2, 0.1], hg: [-0.36, 0.3, 0.1] },
+      sombra: { bc: [-0.1, 0.05, 0.6], hc: [-0.38, 0, 0.1], bg: [0.1, 0.05, 0.5], hg: [-0.42, 0.2, 0] },
+      linterna: { bc: [-0.15, -0.26, 0], hc: [-0.1, 0.62, 0], bg: [0.45, -0.3, 0.35], hg: [-0.2, 0.55, 0.75] },
+      camara: { bc: [0.15, 0.62, 0], hc: [0.42, -0.1, 0.25], bg: [0.2, -0.3, 0.3], hg: [-0.2, 0.75, 0] },
+      espejo: { bc: [-0.1, 0.05, 0.75], hc: [-0.4, 0, 0], bg: [0.1, 0.05, 0.75], hg: [-0.15, 0.2, 0.75] },
+      maqueta: { bc: [0.15, 0.08, 0.55], hc: [-0.4, 0, 0.1], bg: [0.35, 0.08, 0.7], hg: [-0.38, 0.35, 0.1] },
     }[caso];
     return [['c-o', r.baseCh, med(c.V, c.B), S.bc], ['c-o', r.altoCh, med(c.B, c.P), S.hc], ['c-i', r.baseGr, med(g.V, g.B), S.bg], ['c-i', r.altoGr, med(g.B, g.P), S.hg]]
       .map(([color, texto, p, o]) => ({ color, texto, en: suma(p, o, e) }));

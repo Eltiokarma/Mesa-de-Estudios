@@ -2652,6 +2652,45 @@ const D_THALES = ['Thales: paralelas que cortan una secante en A, B, C y otra en
     const cruz = (E[0] - D[0]) * (TC[1] - TB[1]) - (E[1] - D[1]) * (TC[0] - TB[0]);
     return { rd: U.dist(TA, D) / U.dist(D, TB), re: U.dist(TA, E) / U.dist(E, TC), paralela: Math.abs(cruz) < 1e-9 };
   };
+  // Mesa 3D (Mesa 7, 22 dic 2026): dos triángulos semejantes en cinco lugares. Todo número sale de nucleo/semejanza3d.js.
+  const semejanza3d = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/semejanza3d.js') : self.Semejanza3D);
+  const s3 = val => semejanza3d().escena(val);
+  const igual3 = (a, b) => Math.abs(a - b) < 1e-9;
+  const ch3 = t => ({ v: 'c-o', t }), gr3 = t => ({ v: 'c-i', t });
+  const mesaSemejanza3d = {
+    id: 'semejanza-3d', titulo: 'Triángulos semejantes en el espacio', pieza: 'geo-semejanza-3d',
+    consigna: 'Elige un lugar y gira la escena. Cambia k y d, y compara los dos triángulos. En cámara lenta, la luz avanza y las fachadas se colocan.',
+    controles: [
+      { id: 'caso', etiqueta: 'Lugar', opciones: [{ valor: 'sombra', texto: 'Sombras' }, { valor: 'linterna', texto: 'Linterna' }, { valor: 'camara', texto: 'Cámara oscura' },
+        { valor: 'espejo', texto: 'Espejo' }, { valor: 'maqueta', texto: 'Maqueta' }], inicio: 'sombra' },
+      { id: 'k', etiqueta: 'k, razón de semejanza', min: 1, max: 3, paso: 0.5, inicio: 2, unidad: '', decimales: 1, color: 'c-i' },
+      { id: 'd', etiqueta: 'd, base del chico', min: 1, max: 2, paso: 0.1, inicio: 1.2, unidad: 'm', decimales: 1, color: 'c-o' },
+      { id: 't', etiqueta: 'Avance', min: 0, max: 1, paso: 0.02, inicio: 0, unidad: '', decimales: 2, auto: { velocidad: 0.25, modo: 'repite' } },
+    ],
+    dibujo: val => ({ datos: s3(val).datos, estado: {} }),
+    lectura: val => {
+      const r = s3(val), k = f(r.k), c = r.chico, g = r.grande;
+      if (r.caso === 'linterna') return ['Altura × ', k, ': ', gr3(`${f(g.alto)} m`), '. Área de la sombra × ', f(r.factorArea)];
+      if (r.caso === 'maqueta') return ['Altura × ', k, ': ', gr3(`${f(g.alto)} m`), '. Área de la fachada × ', f(r.factorArea)];
+      return ['Altura: ', ch3(f(c.alto)), ' · ', k, ' = ', gr3(`${f(g.alto)} m`), '. Base: ', ch3(f(c.base)), ' · ', k, ' = ', gr3(`${f(g.base)} m`)];
+    },
+    invitaciones: [
+      { texto: 'En las sombras, consigue un ciprés de justo 4 m.', logrado: val => val.caso === 'sombra' && igual3(s3(val).grande.alto, 4),
+        bien: 'Con k = 2,5, la altura y la sombra se multiplican por el mismo número.', pista: 'Busca por cuánto se multiplica 1,6 para llegar a 4.' },
+      { texto: 'En las sombras, haz que cada sombra mida lo mismo que quien la da.', logrado: val => val.caso === 'sombra' && igual3(s3(val).chico.base, s3(val).chico.alto),
+        bien: 'El Sol está a 45°. Si le pasa a la persona, también le pasa al ciprés.', pista: 'Alarga la sombra de la persona hasta que mida 1,6 m.' },
+      { texto: 'Con la linterna, haz que la sombra tenga 9 veces el área del gato.', logrado: val => val.caso === 'linterna' && igual3(s3(val).factorArea, 9),
+        bien: 'Es 3 veces más alta y 3 veces más ancha: 3 · 3 = 9.', pista: 'La sombra crece a lo alto y también a lo ancho.' },
+      { texto: 'En la cámara oscura, haz que la imagen mida lo mismo que la casita.', logrado: val => val.caso === 'camara' && igual3(val.k, 1),
+        bien: 'La casita y la pantalla quedan a la misma distancia del hueco: k = 1.', pista: 'Acerca la casita al hueco bajando k.' },
+      { texto: 'Con el espejo, ponte a 1,5 m de él y mide un edificio de 4,8 m.', logrado: val => val.caso === 'espejo' && igual3(val.d, 1.5) && igual3(s3(val).grande.alto, 4.8),
+        bien: 'Está 3 veces más lejos del espejo que tú: mide 3 · 1,6 = 4,8 m.', pista: 'Tus ojos están a 1,6 m. ¿Cuántas veces cabe 1,6 en 4,8?' },
+      { texto: 'Guarda dos edificios de la misma maqueta, uno con el doble de k que el otro.',
+        logrado: (val, gs) => val.caso === 'maqueta' && gs.some(q => q.caso === 'maqueta' && igual3(q.d, val.d) && igual3(q.k, val.k)) && gs.some(q => q.caso === 'maqueta' && igual3(q.d, val.d) && (igual3(q.k, 2 * val.k) || igual3(val.k, 2 * q.k))),
+        testigo: [{ caso: 'maqueta', k: 1, d: 1.2, t: 0 }, { caso: 'maqueta', k: 2, d: 1.2, t: 0 }],
+        bien: 'Al duplicar k, la fachada queda con 4 veces el área, no con el doble.', pista: 'Guarda uno con k = 1, sube k a 2 sin tocar d y guarda el otro.' },
+    ],
+  };
   const mesaThales = {
     id: 'corte-libre', titulo: 'Corte paralelo o inclinado', pieza: 'geo-figura',
     consigna: 'Arrastra D y E por separado. Compara las dos razones y busca cuándo DE queda paralela a BC.',
@@ -2791,7 +2830,7 @@ const D_THALES = ['Thales: paralelas que cortan una secante en A, B, C y otra en
     version: '0.3.1',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/semejanza3d.js', '/nucleo/kit/piezas/geo-semejanza-3d.js'],
     historia: {
       texto: 'El libro VI de los Elementos conecta forma y proporción. En su proposición 2, una paralela a un lado corta proporcionalmente los otros dos, y el texto también demuestra el recíproco. La prueba pasa por áreas de triángulos con alturas iguales. El nombre escolar de «Thales» no basta para saber quién descubrió cada versión.',
       pregunta: '¿Qué tienen que ver las áreas con las proporciones?',
@@ -2844,6 +2883,10 @@ const D_THALES = ['Thales: paralelas que cortan una secante en A, B, C y otra en
         def: 'En dos triángulos semejantes, los lados que van en pareja: los que están frente a ángulos iguales.',
         simple: 'Los lados que hacen el mismo papel en las dos figuras.',
         ejemplos: ['En la foto y su ampliación, el ancho chico y el ancho grande.', 'Frente a ángulos iguales están los homólogos.', 'No siempre están en el mismo lugar del dibujo.'], ver: ['semejanza'] },
+      { termino: 'cámara oscura', formas: ['cámara oscura', 'cámaras oscuras'],
+        def: 'Caja cerrada con un hueco pequeño: la luz que entra por él forma una imagen en la pared de enfrente.',
+        simple: 'Una caja con un huequito donde se ve lo de afuera, de cabeza.',
+        ejemplos: ['Una caja de zapatos con un hueco de alfiler y papel de calco.', 'Un cuarto oscuro con un hueco en la cortina.', 'La imagen sale invertida porque los rayos se cruzan en el hueco.'], ver: ['semejanza'] },
       { termino: 'antiparalela', formas: ['antiparalela', 'antiparalelas'],
         def: 'Recta que corta dos lados de un triángulo con los ángulos cruzados respecto del tercer lado.',
         simple: 'Un corte cruzado: parece paralelo, pero tiene los ángulos al revés.',
@@ -2879,9 +2922,10 @@ const D_THALES = ['Thales: paralelas que cortan una secante en A, B, C y otra en
         simple: 'La cuenta de una recta que cruza un triángulo y sale por un lado.',
         ejemplos: ['Una recta que corta AB, BC y la prolongación de CA.', 'Usa las mismas tres razones que Ceva.', 'Uno de los puntos puede quedar fuera del lado.'], ver: ['teorema de Ceva'] },
     ],
-    laboratorio: [mesaThales, mesaBisectriz, mesaEstirar],
+    laboratorio: [mesaSemejanza3d, mesaThales, mesaBisectriz, mesaEstirar],
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea).
     laboratorioIdeas: {
+      'semejanza-3d': ['semejanza', 'encajados', 'area-y-escala'],
       'corte-libre': ['thales'],
       'bisectriz-libre': ['bisectriz'],
       'estirar': ['area-y-escala'],

@@ -7,7 +7,7 @@
  *   escena({ caso, k, d, t }) → { datos, caso, k, d, chico, grande, factorArea, angulo }
  *     caso  'sombra'    una persona de 1,6 m y un ciprés al sol, con sus sombras (rayos paralelos)
  *           'linterna'  una linterna, un gato de cartón de 0,8 m y su sombra en la pared
- *           'camara'    una caja con un hueco: la casita de afuera se forma de cabeza en la pantalla del fondo
+ *           'camara'    una caja con un hueco: la casita de afuera se forma de cabeza en el papel del fondo
  *           'espejo'    una persona (ojo a 1,6 m) ve en un espejo del suelo la punta de un edificio
  *           'maqueta'   la maqueta de un edificio (1,6 m de alto) y el edificio
  *     k     razón de semejanza: cada lado del triángulo grande entre su homólogo del chico
@@ -51,7 +51,7 @@
   }
   const ancho = m => Math.max(m.x[1] - m.x[0], (m.y[1] - m.y[0]) * 1.1);
   const VISTA = {
-    sombra: { giro: -24, inclinacion: 20 }, linterna: { giro: 34, inclinacion: 12 }, camara: { giro: 32, inclinacion: 14 },
+    sombra: { giro: -24, inclinacion: 20 }, linterna: { giro: 44, inclinacion: 12 }, camara: { giro: -36, inclinacion: 14 },
     espejo: { giro: 30, inclinacion: 14 }, maqueta: { giro: -20, inclinacion: 16 },
   };
   // Un punto a la fracción s (0 a 1) del recorrido de una línea quebrada.
@@ -81,7 +81,7 @@
   const QUE = {
     sombra: (c, g) => `Una persona de ${M_(c.alto)} da una sombra de ${M_(c.base)}; el ciprés de ${M_(g.alto)}, una de ${M_(g.base)}.`,
     linterna: (c, g) => `Un gato de cartón de ${M_(c.alto)} está a ${M_(c.base)} de la linterna; su sombra en la pared, a ${M_(g.base)}, mide ${M_(g.alto)}.`,
-    camara: (c, g) => `Una casita de ${M_(g.alto)} a ${M_(g.base)} del hueco forma una imagen de cabeza de ${M_(c.alto)} en la pantalla, a ${M_(c.base)}.`,
+    camara: (c, g) => `Una casita de ${M_(g.alto)} a ${M_(g.base)} del hueco forma una imagen de cabeza de ${M_(c.alto)} en el papel, a ${M_(c.base)}.`,
     espejo: (c, g) => `Una persona con los ojos a ${M_(c.alto)} está a ${M_(c.base)} del espejo; ve la punta del edificio de ${M_(g.alto)}, que está a ${M_(g.base)}.`,
     maqueta: (c, g) => `La maqueta mide ${M_(c.base)} por ${M_(c.alto)} y el edificio, ${M_(g.base)} por ${M_(g.alto)}.`,
   };
@@ -93,7 +93,7 @@
     const angulo = Math.atan2(H, d) * 180 / Math.PI;
     const datos = {
       escena: `semejanza-${caso}`, caso, k, d, alto: H, eje: EJE, chico, grande, vista: VISTA[caso],
-      escala: 4.1 / W, centro: [(m.x[0] + m.x[1]) / 2, (m.y[0] + m.y[1]) / 2, 0],
+      escala: 4.7 / W, centro: [(m.x[0] + m.x[1]) / 2, (m.y[0] + m.y[1]) / 2, 0],
       rayos, luces: rayos.map(r => sobreCamino(r, t)), paneles, puestos: Math.min(paneles.length, Math.floor(t * 1.25 * paneles.length + 1e-9)),
       rotulos: { baseCh: M_(chico.base), altoCh: M_(chico.alto), baseGr: M_(grande.base), altoGr: M_(grande.alto) },
       alt: `${QUE[caso](chico, grande)} Los dos triángulos son semejantes, con k = ${f(k)}.`,
