@@ -6,7 +6,7 @@
  * datos = {
  *   caso: 'torre' | 'flotacion' | 'refino' | 'horno', vista, distancia, centro
  *   bolas: [{ p: [x, y, z], r, mat, oculta }]   cajas: [{ en, tam, mat }]   (lo que se mueve; siempre las mismas por caso)
- *   plato: altura del plato elegido (torre), activos: fracciones que hierven en él
+ *   plato: altura del plato elegido (torre), activos: fracciones que se recogen en él (o los gases arriba, o el residuo al fondo)
  *   rotulos: [{ en, texto, color, fuerte }], alt
  * }
  * Lo que no se mueve está en `fijo(d)`: una lista de cajas y cilindros que comparten el plano y el 3D.
@@ -42,7 +42,7 @@
   // ---------- Lo que no se mueve ----------
   // caja: { en, tam, mat } · cilindro: { en, r, r2 (arriba), h, mat, corte (abierto por delante), eje: 'x'|'z', giro } ·
   // tr: transparencia · fondo: se esconde cuando la cámara pasa detrás · frac: fracción a la que pertenece
-  const SAL = [[35, 4.1 - 3.6 * 15 / 400], [100, 4.1 - 3.6 * 115 / 400], [-100, 4.1 - 3.6 * 212.5 / 400], [65, 4.1 - 3.6 * 300 / 400], [-60, 4.1 - 3.6 * 375 / 400]];
+  const SAL = [[35, 4.1 - 3.6 * 15 / 400], [100, 4.1 - 3.6 * 115 / 400], [-80, 4.1 - 3.6 * 212.5 / 400], [65, 4.1 - 3.6 * 300 / 400], [-35, 4.1 - 3.6 * 375 / 400]];   // los grados de nucleo/recursos3d.js (GRADOS); la prueba los compara
   const FR = ['gases', 'gasolina', 'queroseno', 'diésel', 'residuo'];
   function fijo(d) {
     const L = [], caja = (en, tam, mat, o) => L.push(Object.assign({ en, tam, mat }, o)), cil = (en, r, h, mat, o) => L.push(Object.assign({ en, r, h, mat }, o));
@@ -199,7 +199,7 @@
       lista(d.bolas).forEach((b, i) => { q.bolas[i].position.copy(V(b.p)); q.bolas[i].visible = !b.oculta; });
       lista(d.cajas).forEach((c, i) => { q.cajas[i].position.copy(V(c.en)); q.cajas[i].scale.set(...c.tam); });
       if (q.aro) q.aro.position.copy(V([0, d.plato, 0]));
-      // El tanque de una fracción que hierve en el plato elegido crece un poco: señala, no mide.
+      // El tanque de una fracción que se recoge en el plato elegido crece un poco: señala, no mide.
       q.fracs.forEach(m => { const s = lista(d.activos).includes(m.userData.frac) ? 1.18 : 1; m.scale.set(s, 1, s); });
       q.base = lista(d.rotulos).map(r => V(r.en));
       lista(d.rotulos).forEach((r, i) => { h.moverEtiqueta(q.rot[i], q.base[i], r.texto); q.rot[i].style.fontWeight = r.color || r.fuerte ? '800' : '500'; q.rot[i].style.outline = r.fuerte ? `2px solid ${h.varCss('--c-h', VAR['c-h'])}` : ''; });

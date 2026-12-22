@@ -19,8 +19,14 @@
  *
  * Colores (regla 4): temperatura T rojo c-h; en la combustión, O₂ rojo y C tinta como átomos; masa de mena m
  * turquesa c-i, ley w naranja c-o, recuperación r verde c-d. Isooctano naranja lleno y heptano turquesa hueco.
- * Intervalos de ebullición de las fracciones: aproximados (varían con el crudo y la refinería; no verificados contra
- * una tabla oficial): gases hasta 30 °C, gasolina 30–200, queroseno 150–275, diésel 250–350, residuo sobre 350 °C.
+ * Intervalos de ebullición de las fracciones: aproximados (varían con el crudo y la refinería): gases hasta 30 °C,
+ * gasolina 30–200, queroseno 150–275, diésel 250–350, residuo sobre 350 °C. Contrastados el 22 dic 2026 (detalle en
+ * herramientas/auditoria-lab/informes/correccion-quimica-1.md): nafta 30–200 °C y queroseno 150–275 °C coinciden con
+ * Wikipedia («Naphtha», «Kerosene»); el diésel figura como 200–350 °C («Diesel fuel») y el residuo como lo que hierve
+ * sobre 370–380 °C («Vacuum distillation»): los 250 y 350 de aquí caen dentro de lo que varía entre fuentes.
+ * En la torre, cada plato recoge lo que se condensa ahí; los gases salen por arriba sin condensarse y el residuo sale
+ * líquido por el fondo, sin haber hervido. Por eso los textos dicen «se recoge» y no «hierve» para un plato.
+ * Ley del cobre: hoy las menas rondan 1 % o menos (0,5 % en minas grandes; antes, 1 a 2 %): la mesa 3D va de 0,5 a 3 %.
  * Fuentes (no van al alumno): EIA, The refining process y Octane in depth; OpenStax Chemistry 2e §18.2 y §19.1;
  * EPA AP-42 §12.6 (plomo).
  */
@@ -94,19 +100,19 @@
         { titulo: 'Del pozo a la refinería', texto: 'En el Perú se saca petróleo en la costa de Piura y en la selva de Loreto. El crudo que sale del pozo es un líquido oscuro que todavía no sirve como combustible.' },
         { titulo: 'Más y menos volátil', texto: 'Una sustancia volátil pasa a vapor con facilidad. La gasolina es más volátil que el aceite de motor: por eso su olor llega lejos y el aceite casi no huele.' },
         { titulo: 'La torre y sus platos', texto: 'Una refinería calienta el crudo en una torre alta con platos a distintas alturas. Lo que se recoge en cada tramo de la torre se llama una fracción.' },
-        { titulo: 'Qué mirar al jugar', texto: 'El punto rojo es la temperatura de un plato y se mueve solo. Fíjate qué fracciones hierven a cada temperatura y dónde se pisan dos tramos.' },
+        { titulo: 'Qué mirar al jugar', texto: 'El punto rojo es la temperatura de un plato y se mueve solo. Fíjate qué fracciones se recogen a cada temperatura y dónde se pisan dos tramos.' },
       ],
     },
     juega: {
       // Animación (decisión de Gerson, 15 nov): la temperatura recorre la torre de 0 a 400 °C y vuelve, en 8 s por tramo.
       // La figura es una recta, no una torre: la consigna nombra el punto rojo que se ve (pedido de Gerson, 16 nov).
-      consigna: 'El punto rojo es la temperatura de un plato de la torre y se mueve solo. Mira qué fracciones hierven: los tramos se traslapan.',
+      consigna: 'El punto rojo es la temperatura de un plato de la torre y se mueve solo. Mira qué fracciones se recogen: los tramos se traslapan.',
       voz: 'Fíjate en que cada fracción ocupa un tramo, no un punto.',
       controles: [{ id: 't', etiqueta: 'T', color: 'c-h', min: 0, max: 400, paso: 25, inicio: 100, unidad: '°C', decimales: 0, auto: { velocidad: 50, modo: 'rebota' } }],
       dibujo: val => ({ datos: torre([{ tipo: 'punto', x: val.t, color: 'h', rotulo: `${f(val.t, 0)} °C`, fila: 0 }]), estado: {} }),
-      lectura: val => [`A ${f(val.t, 0)} °C hierven: ${hierven(val.t).join(' y ') || 'ninguna'}.`],
+      lectura: val => { const h = hierven(val.t); return [`A ${f(val.t, 0)} °C ${h.length === 1 && h[0] !== 'gases' ? 'se recoge' : 'se recogen'}: ${h.join(' y ') || 'ninguna'}.`]; },
       minimo: 3,
-      // Se agarra el punto del plato y se corre por el eje de temperatura: las fracciones que hierven responden.
+      // Se agarra el punto del plato y se corre por el eje de temperatura: las fracciones que se recogen responden.
       arrastres: [{ id: 'plato', etiqueta: 'temperatura del plato', color: 'c-h',
         donde: val => ({ x: GR().x(val.t), y: GR().filaY(0) }),
         mover: pt => ({ t: tDeX(pt.x) }) }],
@@ -577,31 +583,34 @@
     controles: [
       { id: 'caso', etiqueta: 'Instalación', opciones: [{ valor: 'torre', texto: 'Torre' }, { valor: 'flotacion', texto: 'Flotación' }, { valor: 'refino', texto: 'Electrólisis' }, { valor: 'horno', texto: 'Alto horno' }], inicio: 'torre' },
       { id: 'T', etiqueta: 'T', color: 'c-h', min: 0, max: 400, paso: 25, inicio: 100, unidad: '°C', decimales: 0 },
-      { id: 'w', etiqueta: 'w', color: 'c-o', min: 1, max: 8, paso: 1, inicio: 2, unidad: '%', decimales: 0 },
+      { id: 'w', etiqueta: 'w', color: 'c-o', min: 0.5, max: 3, paso: 0.5, inicio: 2, unidad: '%', decimales: 1 },
       { id: 'r', etiqueta: 'r', color: 'c-d', min: 50, max: 100, paso: 10, inicio: 90, unidad: '%', decimales: 0 },
       { id: 't', etiqueta: 'avance', min: 0, max: 1, paso: 0.05, inicio: 0, decimales: 2, auto: { velocidad: 0.12, modo: 'repite' } },
     ],
     dibujo: v => ({ datos: e3(v).datos, estado: {} }),
     lectura: v => {
       const x = e3(v);
-      if (v.caso === 'torre') return ['Plato a ', { v: 'c-h', t: `${f(v.T, 0)} °C` }, `: ${x.hierven.length > 1 || x.hierven[0] === 'gases' ? 'hierven' : 'hierve'} ${x.hierven.map(n => `${{ gases: 'los', gasolina: 'la' }[n] || 'el'} ${n}`).join(' y ')}`];
-      if (v.caso === 'flotacion') return ['1 000 kg · ', w, ' · ', r, ` = ${f(x.sale, 0)} kg de cobre en la espuma`];
-      if (v.caso === 'refino') return [`Cu²⁺ + 2e⁻ → Cu: van ${f(x.dep, 1)} de ${f(x.sale, 0)} kg`];
+      // Torre: en el plato se recoge lo que se condensa ahí. Los gases no se condensan y el residuo no llega a hervir.
+      if (v.caso === 'torre') return ['Plato a ', { v: 'c-h', t: `${f(v.T, 0)} °C` },
+        x.arriba ? ': los gases no se condensan; salen por arriba' : x.fondo ? ': el residuo sigue líquido; sale por el fondo'
+          : `: ${x.recogen.length > 1 ? 'se recogen' : 'se recoge'} ${x.recogen.map(n => `${n === 'gasolina' ? 'la' : 'el'} ${n}`).join(' y ')}`];
+      if (v.caso === 'flotacion') return ['1 000 kg · ', w, ' · ', r, ` = ${f(x.sale, 1)} kg de cobre en la espuma`];
+      if (v.caso === 'refino') return [`Cu²⁺ + 2e⁻ → Cu: van ${f(x.dep, 1)} de ${f(x.sale, 1)} kg`];
       return ['Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂'];
     },
     invitaciones: [
-      { texto: 'En la torre, busca un plato donde hiervan dos fracciones a la vez.',
-        logrado: v => v.caso === 'torre' && e3(v).hierven.length === 2,
+      { texto: 'En la torre, busca un plato donde se recojan dos fracciones a la vez.',
+        logrado: v => v.caso === 'torre' && e3(v).recogen.length === 2,
         bien: 'Sus intervalos se traslapan: en ese plato se juntan las dos.',
         pista: 'Mueve T hasta que se marquen dos tanques.' },
-      { texto: 'En la flotación, logra que la espuma se lleve justo 30 kg de cobre.',
-        logrado: v => v.caso === 'flotacion' && Math.abs(e3(v).sale - 30) < 1e-9,
+      { texto: 'En la flotación, logra que la espuma se lleve justo 15 kg de cobre.',
+        logrado: v => v.caso === 'flotacion' && Math.abs(e3(v).sale - 15) < 1e-9,
         bien: 'La ley dice cuánto cobre hay; la recuperación, cuánto se saca. ¿Hay otra pareja?',
         pista: 'Multiplica 1 000 kg por w y por r, los dos como fracción.' },
       { texto: 'Guarda dos flotaciones con leyes distintas que den los mismos kilos en la espuma.',
         logrado: (v, gs) => v.caso === 'flotacion' && gs.some(g => g.caso === 'flotacion' && g.w !== v.w && Math.abs(e3(g).sale - e3(v).sale) < 1e-9),
         bien: 'Una mejor recuperación compensa una mena más pobre.',
-        pista: 'Si bajas w, sube r. Prueba con 4 % y 5 %.' },
+        pista: 'Si bajas w, sube r. Prueba con 2 % y 2,5 %.' },
       { texto: 'En la electrólisis, pausa cuando se haya depositado la mitad del cobre.',
         logrado: v => v.caso === 'refino' && Math.abs(v.t - 0.5) < 1e-9,
         bien: 'El cátodo ganó lo mismo que perdió el ánodo: el cobre solo cambió de plancha.',
@@ -687,7 +696,7 @@
             bien: 'Una sola fracción, pero sigue siendo mezcla: hierve en un intervalo.' },
           { texto: 'Pon los dos platos en la misma temperatura y recoge dos fracciones.',
             logrado: v => v.a === v.b && recoge(v).length >= 2,
-            bien: 'A esa temperatura hierven las dos: las fracciones se traslapan.' },
+            bien: 'A esa temperatura se recogen las dos: sus intervalos se traslapan.' },
           { texto: 'Recoge todas las fracciones de la torre a la vez.',
             logrado: v => recoge(v).length === FRAC.length,
             bien: 'Un tramo tan ancho recoge todo el crudo: no separa nada.' },
