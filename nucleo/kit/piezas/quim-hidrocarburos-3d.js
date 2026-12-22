@@ -68,14 +68,14 @@
     cuaderno();
     if (d.caso === 'simple') {                                         // la caja del juego de modelos, con piezas sueltas
       out.push({ f: 'caja', en: [0, 0.05, -1.75], tam: [2.6, 0.1, 1.1], mat: 'caja' });
-      for (const [x, z, a, b] of [[0, -1.2, 2.6, 0.08], [0, -2.3, 2.6, 0.08], [-1.3, -1.75, 0.08, 1.18], [1.3, -1.75, 0.08, 1.18], [0.1, -1.75, 0.06, 1.1]]) out.push({ f: 'caja', en: [x, 0.22, z], tam: [a, 0.44, b], mat: 'cajaOsc' });
+      for (const [x, z, a, b] of [[0, -1.2, 2.6, 0.08], [0, -2.3, 2.6, 0.08], [-1.3, -1.75, 0.08, 1.18], [1.3, -1.75, 0.08, 1.18], [0.1, -1.75, 0.06, 1.1]]) out.push({ f: 'caja', en: [x, 0.16, z], tam: [a, 0.32, b], mat: 'cajaOsc' });
       for (const [x, z] of [[-1, -1.5], [-0.62, -1.9], [-0.25, -1.55]]) out.push({ f: 'esf', en: [x, 0.33, z], tam: [0.24], el: 'C' });
       for (const [x, z] of [[0.4, -1.5], [0.72, -1.9], [1.02, -1.55]]) out.push({ f: 'esf', en: [x, 0.27, z], tam: [0.17], el: 'H' });
       matraz(-2.5, -2);
     }
     if (d.caso === 'lados') {                                          // un matraz por isómero (son dos sustancias) y dos libros
-      matraz(-1.85, -1.8); matraz(1.85, -1.8);
-      out.push({ f: 'caja', en: [0, 0.13, -1.9], tam: [1.5, 0.26, 1], mat: 'lata' }, { f: 'caja', en: [0.06, 0.36, -1.9], tam: [1.3, 0.2, 0.9], giro: [0, 14, 0], mat: 'espejo' });
+      matraz(-0.62, -1.9); matraz(0.62, -1.9);
+      out.push({ f: 'caja', en: [-3.2, 0.13, -1.9], tam: [1.3, 0.26, 0.9], mat: 'lata' }, { f: 'caja', en: [-3.15, 0.36, -1.9], tam: [1.1, 0.2, 0.8], giro: [0, 14, 0], mat: 'espejo' });
     }
     if (d.caso === 'cadena') {                                         // una lata de combustible: ahí hay alcanos de cinco carbonos
       out.push({ f: 'caja', en: [0, 0.75, -1.9], tam: [1.3, 1.5, 0.7], mat: 'lata' }, { f: 'caja', en: [0, 0.75, -1.54], tam: [0.8, 0.8, 0.03], mat: 'papel' },
@@ -84,8 +84,8 @@
       matraz(2.2, -2.1);
     }
     if (d.caso === 'recto') {                                          // el soplete de acetileno: cilindro, manguera y llama
-      out.push({ f: 'cil', en: [0, 0.95, -1.95], tam: [0.48, 1.9, 0.48], mat: 'cilindro' }, { f: 'esf', en: [0, 1.9, -1.95], tam: [0.48], mat: 'cilindro' },
-        { f: 'cil', en: [0, 2.5, -1.95], tam: [0.13, 0.3, 0.13], mat: 'laton' }, { f: 'tubo', puntos: [[0.1, 2.5, -1.95], [0.7, 2.45, -1.9], [0.85, 1, -1.75], [0.85, 0.2, -1.55], [1.1, 0.28, -1.4]], r: 0.055, mat: 'tapa' },
+      out.push({ f: 'cil', en: [0, 0.75, -1.95], tam: [0.36, 1.5, 0.36], mat: 'cilindro' }, { f: 'esf', en: [0, 1.5, -1.95], tam: [0.36], mat: 'cilindro' },
+        { f: 'cil', en: [0, 1.96, -1.95], tam: [0.11, 0.26, 0.11], mat: 'laton' }, { f: 'tubo', puntos: [[0.1, 1.98, -1.95], [0.65, 1.9, -1.9], [0.85, 0.9, -1.75], [0.85, 0.2, -1.55], [1.1, 0.28, -1.4]], r: 0.055, mat: 'tapa' },
         { f: 'cil', en: [1.5, 0.34, -1.35], tam: [0.08, 0.95, 0.08], giro: [0, 0, 83], mat: 'laton' }, { f: 'caja', en: [1.65, 0.13, -1.35], tam: [0.2, 0.26, 0.3], mat: 'soporte' },
         { f: 'cono', en: [2.35, 0.44, -1.35], tam: [0.13, 0.75, 0.13], giro: [0, 0, -83], mat: 'llama', op: 0.7 }, { f: 'cono', en: [2.15, 0.42, -1.35], tam: [0.07, 0.34, 0.07], giro: [0, 0, -83], mat: 'llamaDentro' });
     }
@@ -144,6 +144,21 @@
     + (m.aro ? 1 : 0) + (m.lamina ? 2 : 0) + (m.cota ? 5 : 0) + (m.arco ? 1 : 0) + (m.vuelta ? 2 : 0), 0);
 
   // ---------- En vivo ----------
+  function ubicar(T, grupo, camara, h) {
+    const vs = grupo.userData.vivos || [], c = grupo.worldToLocal(camara.position.clone()), L = Math.hypot(c.x, c.z) || 1;
+    const f = [c.x / L, 0, c.z / L], der = [f[2], 0, -f[0]];            // hacia la cámara y hacia la derecha de quien mira
+    const corre = (p, fx, dx) => [p[0] + f[0] * fx + der[0] * dx, p[1], p[2] + f[2] * fx + der[2] * dx];
+    const dx = m => m.en[0] * der[0] + m.en[2] * der[2], fondo = m => m.en[0] * f[0] + m.en[2] * f[2];
+    for (const v of vs) {
+      // Si un modelo queda detrás del otro, el nombre del de atrás se corre a un costado para no caer sobre el de adelante.
+      const otro = (vs.find(w => w !== v) || v).md, sep = dx(v.md) - dx(otro), atras = fondo(v.md) < fondo(otro) - 1e-6;
+      const costado = atras && Math.abs(sep) < 2 ? (sep < 0 ? -1 : 1) * 1.7 * (1 - Math.abs(sep) / 2) : 0;
+      const m = v.md, lado = m.en[0] * der[0] + m.en[2] * der[2] < 0 ? -1 : 1;
+      if (v.nombre) h.moverEtiqueta(v.nombre, v.V(m.id === 'ciclohexano' ? [m.en[0], m.en[1] + 1.55, m.en[2]] : corre([m.en[0], f[2] < -0.3 && m.id !== 'benceno' ? 0.5 : 0.12, m.en[2]], m.id === 'benceno' ? 1.4 : 1.05, m.id === 'benceno' ? 0 : costado)));
+      if (v.cota) h.moverEtiqueta(v.cota, v.V(corre([m.en[0], medio(atomo(m, m.cota.a), atomo(m, m.cota.b))[1], m.en[2]], 0.6, lado * 1.15)));
+      if (v.arco) h.moverEtiqueta(v.arco, v.V(corre(enMesada(m, arcoDe(m).rotulo), 0.55, 0)));
+    }
+  }
   const SPEC = {
     ambiente: 'mesa',
     plano: d => dibujar(d),
@@ -218,11 +233,16 @@
           const f = arco[16].clone().sub(arco[15]).normalize(), cono = malla(new T.CylinderGeometry(0, 0.11 * k, 0.26 * k, 12), color('c-d'));
           cono.position.copy(arco[16]).addScaledVector(f, 0.1 * k); cono.quaternion.setFromUnitVectors(arriba, f); alta.add(cono);
         }
-        h.etiqueta(V(rotuloEn(d, md)), md.rotulo);
+        v.nombre = h.etiqueta(V(rotuloEn(d, md)), md.rotulo);
         raiz.userData.texto = `${md.rotulo}: ${md.formula}.`;
         vivos.push(v);
       }
       grupo.userData.vivos = vivos;
+      // Los rótulos van siempre del lado de quien mira: antes de cada cuadro se ubican según dónde está la cámara, así
+      // no quedan detrás del modelo al girar la mesada.
+      const faro = grupo.children.find(o => o.isMesh);
+      faro.frustumCulled = false;
+      faro.onBeforeRender = (r, esc3, camara) => ubicar(T, grupo, camara, h);
       SPEC.mover(T, grupo, d, e, h);
       return { tocables: vivos.map(v => v.raiz), aria: alt(d) };
     },
@@ -233,8 +253,7 @@
       d.modelos.forEach((m, i) => {
         const v = vs[i];
         v.raiz.rotation.y = rad(m.giro); v.alta.rotation.y = rad(m.giroMitad);
-        if (v.cota) { const a = atomo(m, m.cota.a), b = atomo(m, m.cota.b), c = medio(a, b); h.moverEtiqueta(v.cota, V([m.en[0] + (m.en[0] < 0 ? -1.15 : 1.15), c[1], c[2]]), m.cota.texto); }
-        if (v.arco) h.moverEtiqueta(v.arco, V(enMesada(m, arcoDe(m).rotulo)), m.arco.texto);
+        v.md = m; v.V = V;
       });
       return true;
     },
