@@ -1,6 +1,6 @@
 /*
  * Motor «alcance3d» (Mesa 8, 22 dic 2026): algo fijo en el espacio (una antena, un dron, lo alto de una torre, el foco de
- * un sismo) y una línea recta en el suelo. Lo usa la mesa «El alcance y la calle» de algebra.valor-absoluto-y-radicales.
+ * un sismo) y una línea recta en el suelo. Lo usa la mesa «Hasta dónde llega» de algebra.valor-absoluto-y-radicales.
  *
  *   x   posición en la línea, de 0 a 16           a   posición de la línea que queda justo enfrente de lo fijo
  *   d   separación en el suelo, de lo fijo a la línea     h   altura sobre el suelo (en el sismo, profundidad)
