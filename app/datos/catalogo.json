@@ -1583,7 +1583,9 @@
       "requiere": [
        "/nucleo/kit/piezas/quim-tabla.js",
        "/nucleo/kit/piezas/quim-tira.js",
-       "/nucleo/kit/piezas/quim-molecula.js"
+       "/nucleo/kit/piezas/quim-molecula.js",
+       "/nucleo/tendencias3d.js",
+       "/nucleo/kit/piezas/quim-relieve-3d.js"
       ],
       "ideas": 4,
       "titulos": {
