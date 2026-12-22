@@ -19,7 +19,7 @@
   const NAIPES = 20;
   const det = (u, v, w) => motor().det3({ M: [0, 1, 2].map(i => [u[i], v[i], w[i]]) }).valor;
   const refleja = p => [p[0] === 0 ? 0 : -p[0], p[1], p[2]];
-  const VISTA = { cubos: [[1.5, 1, 1.4], 0.72], mazo: [[2.6, 1, 0.9], 0.62], carton: [[2.6, 1, 2.1], 0.5], espejo: [[0, 1, 1.4], 0.55] };
+  const VISTA = { cubos: [[1.5, 1, 1.4], 0.72], mazo: [[2.6, 1, 0.9], 0.62], carton: [[3.1, 1, 2.1], 0.45], espejo: [[0, 1, 1.4], 0.55] };
   function columnas(caso, n) {
     const u = [caso === 'espejo' ? 2 : 3, 0, 0], v = [0, 2, 0];
     const w = caso === 'cubos' ? [0, 0, n] : caso === 'mazo' ? [n, 0, 2] : caso === 'carton' ? [DOBLEZ[n][0], 0, DOBLEZ[n][1]] : [1, 0, n];
