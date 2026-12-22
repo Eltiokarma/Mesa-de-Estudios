@@ -43,6 +43,7 @@ Rama `claude/quirky-goodall-768ko6`. Pedido de Gerson: practicar, a fuerza de re
 - **Hecho:** 233 familias en 35 unidades: las 14 de geometría plana (95), 14 de trigonometría (90) y 7 de polinomios en álgebra (48). Cada familia genera casos distintos, y el validador comprueba el resultado con otro cálculo.
 - **Se entra** desde los Ejercicios de la unidad; en la página del curso hay una mezcla de las unidades que el alumno ya empezó.
 - **Sin comprobar:** en un celular real y con alumnos.
+- **En la mesa de revisión:** siete tarjetas, ronda 21, grupo «Ver el camino».
 - **Por decidir (Gerson):** qué entra a `main`, y si se quedan las familias que son más de fórmula que de mirada (las dos primeras de transformaciones, arcsen más arccos, y qué método pide el divisor).
 - **Fuera:** las cuatro unidades de sólidos, porque el pedido fue el plano, y las que no tienen nada que reconocer. Tampoco hay familia de Stewart ni de Ptolomeo.
 
