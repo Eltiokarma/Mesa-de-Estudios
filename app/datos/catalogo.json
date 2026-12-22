@@ -5356,7 +5356,9 @@
       "archivo": "/contenido/teoria/geometria/areas-poligonales.js",
       "requiere": [
        "/nucleo/kit/piezas/geo-figura.js",
-       "/nucleo/kit/piezas/geo-objeto.js"
+       "/nucleo/kit/piezas/geo-objeto.js",
+       "/nucleo/areas3d.js",
+       "/nucleo/kit/piezas/geo-areas-3d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -5366,7 +5368,7 @@
        "trapecios-y-trapezoides": "Trapecio y cuadrilátero cualquiera",
        "relaciones-cuadrilateros": "Mitades escondidas en cuadriláteros"
       },
-      "terminos": 54
+      "terminos": 59
      }
     },
     {
@@ -5472,7 +5474,7 @@
        "rectas-cruzadas": "Rectas cruzadas: ángulo y distancia",
        "triedro": "Ángulo triedro"
       },
-      "terminos": 74
+      "terminos": 75
      }
     },
     {

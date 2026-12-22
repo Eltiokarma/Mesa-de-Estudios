@@ -2290,6 +2290,53 @@
   };
 
   // ======================= Laboratorio: juego libre, sin preguntas =======================
+  // Mesa «Superficies que se cortan» (Mesa 7, 22 dic 2026; docs/3d.md): cinco superficies reales en su lugar, cada una en
+  // su propio plano. Al ponerla de frente se ve su forma verdadera; el corte mueve piezas rígidas hasta armar un
+  // rectángulo de la misma área. Todo sale de nucleo/areas3d.js (pieza geo-areas-3d). La cometa no llega a las medidas de
+  // la Predice de la idea 4 (90 cm por 60 cm).
+  const areas3d = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/areas3d.js') : self.Areas3d);
+  const a3 = v => areas3d().escena(v);
+  const entero3 = v => v.corte >= 0.85;
+  const mesaCortes = {
+    id: 'superficies-3d', titulo: 'Superficies que se cortan', pieza: 'geo-areas-3d',
+    consigna: 'Elige una superficie y mira cómo se corta y se arma como rectángulo. Gírala, o ponla de frente para ver su forma verdadera.',
+    controles: [
+      { id: 'caso', etiqueta: 'Superficie', opciones: [{ valor: 'carpa', texto: 'Carpa' }, { valor: 'techo', texto: 'Techo' }, { valor: 'vela', texto: 'Vela' }, { valor: 'cometa', texto: 'Cometa' }, { valor: 'mural', texto: 'Mural' }], inicio: 'carpa' },
+      { id: 'mira', etiqueta: 'Vista', opciones: [{ valor: 'lugar', texto: 'En su lugar' }, { valor: 'frente', texto: 'De frente' }], inicio: 'lugar' },
+      { id: 'b', etiqueta: 'b', color: 'c-o', min: 3, max: 6, paso: 1, inicio: 4, unidad: '', decimales: 0 },
+      { id: 'h', etiqueta: 'h', color: 'c-h', min: 3, max: 6, paso: 1, inicio: 4, unidad: '', decimales: 0 },
+      { id: 'corte', etiqueta: 'Corte', min: 0, max: 1, paso: 0.05, inicio: 0, unidad: '', decimales: 2, auto: { velocidad: 0.2, modo: 'rebota' } },
+    ],
+    dibujo: v => ({ datos: a3(v).datos, estado: {} }),
+    lectura: v => {
+      const S = `${f(a3(v).S)} ${a3(v).unidad}`;
+      if (v.caso === 'techo') return ['S = (', dI(f(v.b + 4)), ' + ', dO(f(v.b)), ') ÷ 2 · ', dH(f(v.h)), ` = ${S}`];
+      return ['S = ', dO(f(v.b)), ' · ', dH(f(v.h)), v.caso === 'mural' ? ` = ${S}` : ` ÷ 2 = ${S}`];
+    },
+    invitaciones: [
+      { texto: 'Pon de frente la carpa y consigue que su cara mida 10 m².',
+        logrado: v => v.caso === 'carpa' && v.mira === 'frente' && casi(a3(v).S, 10),
+        bien: 'Esa altura va por la tela inclinada. El mástil, vertical, mide menos.',
+        pista: 'La base por la altura tiene que dar 20.' },
+      { texto: 'Pausa el corte del techo cuando la cara ya sea un rectángulo.',
+        logrado: v => v.caso === 'techo' && entero3(v),
+        bien: 'El rectángulo tiene la misma altura, y su base es la semisuma de B y b.',
+        pista: 'Lleva el control «Corte» hasta 1.' },
+      { texto: 'Guarda una vela y un mural en que el mural tenga justo el doble de área.',
+        logrado: (v, gs) => ['vela', 'mural'].includes(v.caso) && gs.some(g => a3(g).S === a3(v).S && g.caso === v.caso) && gs.some(g => g.caso !== v.caso && ['vela', 'mural'].includes(g.caso) && casi(a3(g.caso === 'mural' ? g : v).S, 2 * a3(g.caso === 'mural' ? v : g).S)),
+        bien: 'Con el mismo producto b · h, el paralelogramo mide el doble que el triángulo.',
+        pista: 'Guarda una vela, cambia solo la superficie a «Mural» y guarda otra vez.' },
+      { texto: 'Haz una cometa y pausa cuando sus dos piezas estén a medio voltear.',
+        logrado: v => v.caso === 'cometa' && v.corte > 0.35 && v.corte < 0.65,
+        bien: 'Las piezas se voltean como una hoja: cambian de lugar, no de área.',
+        pista: 'Lleva el control «Corte» cerca de 0,5.' },
+      { texto: 'Guarda dos techos de distintas medidas y la misma área.',
+        logrado: (v, gs) => v.caso === 'techo' && gs.some(g => g.caso === 'techo' && g.b === v.b && g.h === v.h) && gs.some(g => g.caso === 'techo' && g.h !== v.h && casi(a3(g).S, a3(v).S)),
+        bien: 'Uno es más ancho y el otro, más alto: semisuma por altura da lo mismo.',
+        pista: 'Prueba con b = 4 y h = 4. Después baja h a 3 y busca b.' },
+    ],
+  };
+
   // Mesa 1 (idea 1), más rica que su idea: A se mueve en las dos direcciones (cambia la altura) y C estira la base. Se ve
   // que el área depende solo de la base y de la altura, también con la altura fuera.
   const triLibre = (ax, ay, cx) => chacra({ c: cx, h: ay, ax, b: 'b', hT: 'h', vista: { x: [-5, 13], y: [-1.5, 7] }, alto: 220,
@@ -2409,10 +2456,10 @@
 
   return {
     unidad: 'geometria.areas-poligonales',
-    version: '0.3.0',
+    version: '0.4.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/areas3d.js', '/nucleo/kit/piezas/geo-areas-3d.js'],
     historia: {
       texto: 'Los Elementos de Euclides comparan áreas sin medirlas. Un paralelogramo y un triángulo con la misma base y entre las mismas dos paralelas cumplen siempre lo mismo: el paralelogramo es el doble del triángulo. De ahí salen todas las áreas de este tema.',
       pregunta: '¿Cómo sabes que dos figuras distintas tienen la misma área?',
@@ -2462,6 +2509,12 @@
         simple: 'Un palito largo y delgado.',
         ejemplos: ['Las varillas de una cometa son de carrizo.', 'Una varilla de 50 cm se cruza con otra.', 'Las varillas sostienen el papel.'], ver: ['cometa'] },
       // Idea 5.
+      { termino: 'mástil', formas: ['mástil', 'mástiles'], def: 'Palo vertical que sostiene la tela de una carpa o las velas de un bote.',
+        simple: 'El palo parado que sostiene una carpa o una vela.',
+        ejemplos: ['El mástil de una carpa va del suelo a la punta.', 'La vela de un bote se amarra al mástil.', 'El mástil es vertical, aunque la tela esté inclinada.'] },
+      { termino: 'mural', formas: ['mural', 'murales'], def: 'Pintura grande hecha sobre una pared.',
+        simple: 'Un dibujo grande pintado en una pared.',
+        ejemplos: ['El colegio pintó un mural junto a la escalera.', 'Para comprar la pintura de un mural se calcula su área.', 'Un mural puede seguir la inclinación de una escalera.'] },
       { termino: 'pileta', formas: ['pileta', 'piletas'], def: 'Fuente o estanque de agua de una plaza o un jardín.',
         simple: 'La fuente de agua de una plaza.',
         ejemplos: ['La plaza de armas tiene una pileta en el centro.', 'De la pileta salen caminos a las esquinas.', 'Una pileta puede estar fuera del centro.'] },
@@ -2469,10 +2522,11 @@
         simple: 'Un palo que se clava en la tierra para marcar un sitio.',
         ejemplos: ['Las esquinas de un terreno se marcan con estacas.', 'Entre dos estacas se tiende un cordel.', 'Una estaca en el medio de un lindero marca su punto medio.'] },
     ],
-    // Laboratorio: las tres mesas son más ricas que sus ideas (triángulo con altura y base libres, cuadrilátero libre con
+    // Laboratorio: la primera corta superficies reales en 3D (ideas 1, 3 y 4); las otras tres son más ricas que sus ideas (triángulo con altura y base libres, cuadrilátero libre con
     // sus puntos medios y la pileta dentro y fuera de la plaza). Las ideas 2, 3 y 4 aportan su juego.
-    laboratorio: [mesaTri, mesaVarignon, mesaP],
+    laboratorio: [mesaCortes, mesaTri, mesaVarignon, mesaP],
     laboratorioIdeas: {
+      'superficies-3d': ['area-del-triangulo', 'paralelogramos-y-rombos', 'trapecios-y-trapezoides'],
       'triangulo-libre': ['area-del-triangulo'],
       'puntos-medios-libres': ['relaciones-cuadrilateros'],
       'punto-p-libre': ['relaciones-cuadrilateros'],
