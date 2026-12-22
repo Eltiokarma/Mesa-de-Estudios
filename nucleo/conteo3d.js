@@ -127,7 +127,11 @@
       const pa = caso === 'ronda' ? null : ubicar(v, a), pb = caso === 'ronda' ? null : ubicar(v, z);
       d.personas = caso === 'ronda' ? personasRonda(v, a, z, s) : serie(v.n).map(i => {
         const va = pa[i].en[0] !== pb[i].en[0] || pa[i].en[2] !== pb[i].en[2];
-        const en = mezcla(pa[i].en, pb[i].en, s); if (va) en[1] = 0.12 * Math.abs(Math.sin(2 * Math.PI * s));   // dos pasitos
+        const en = mezcla(pa[i].en, pb[i].en, s); if (va) {
+          // Dos pasitos, y cada uno se abre a su derecha: dos que cambian de lugar no se atraviesan.
+          const dx = pb[i].en[0] - pa[i].en[0], dz = pb[i].en[2] - pa[i].en[2], L = Math.hypot(dx, dz), w = 0.3 * Math.sin(Math.PI * s) / L;
+          en[0] -= dz * w; en[1] = 0.12 * Math.abs(Math.sin(2 * Math.PI * s)); en[2] += dx * w;
+        }
         return { i, en, mira: pa[i].mira + (pb[i].mira - pa[i].mira) * s };
       });
       d.sentados = caso === 'ronda';

@@ -75,3 +75,8 @@ test('al pasar del último caso vuelve al primero', () => {
   assert.equal(e('cola', 3, 2, 7).k, 1);
   assert.equal(e('equipo', 3, 1, 4).k, 1);
 });
+
+test('dos que cambian de lugar no se atraviesan a mitad de camino', () => {
+  const p = e('equipo', 5, 3, 1.5).datos.personas;                  // de A-B-C a A-C-B
+  assert.ok(Math.hypot(p[1].en[0] - p[2].en[0], p[1].en[2] - p[2].en[2]) > 0.55);
+});
