@@ -19,7 +19,7 @@
   'use strict';
   const rad = g => g * Math.PI / 180;
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c' };
-  const OBJ = { plancha: '#a3b1c2', raya: '#c3ced9', papel: '#f6eedd', reves: '#c5cde2', borde: '#4a4252', regla: '#ead9b0', madera: '#d9b56a', punta: '#3a3340', goma: '#e9e4ee', varilla: '#3a3340', arco: '#f2b632', clavo: '#857b95' };
+  const OBJ = { plancha: '#a3b1c2', raya: '#c3ced9', papel: '#f6eedd', reves: '#c5cde2', borde: '#4a4252', regla: '#ead9b0', madera: '#d9b56a', punta: '#3a3340', goma: '#e9e4ee', varilla: '#3a3340', arco: '#f2b632', clavo: '#857b95', noche: '#f4eefb' };
   const LISTA = {
     puntas: { K: 0.43, c: [7.5, 3.4], vista: { giro: -12, inclinacion: 54 }, marco: [-1.3, 16.3, -3.4, 12] },
     doblez: { K: 0.345, c: [4.6, 5.4], vista: { giro: -10, inclinacion: 58 }, marco: [-8.8, 16.3, -3.4, 15] },
@@ -51,7 +51,10 @@
     const M = motor(), l = (d.sectores || []).map(s => { 
       // En la cajita, por fuera de su punta, para no tapar la caja; en los demás, sobre el papel, más allá del sector.
       if (d.caso === 'cajita') { const q = pon(s, s.en, 0, s.en), g = M.interior(s.en, s.de, s.a, -2.4); return { p: [q[0] + g[0] - s.en[0], q[1] + g[1] - s.en[1], q[2] + 0.9], texto: s.texto, color: 'c-h' }; }
-      const p = pon(s, M.interior(s.en, s.de, s.a, s.r + (d.caso === 'puntas' ? 2 : s.arcos === 1 ? 2.2 : 0.9)), 0, s.en); return { p: [p[0], p[1], p[2] + 0.3], texto: s.texto, color: 'c-h' };
+      // En las tres puntas, el rótulo no sale de su pedazo: doblado, queda junto a su sector y sobre el papel.
+      let lejos = s.r + (d.caso === 'puntas' ? 2 : s.arcos === 1 ? 2.2 : 0.9);
+      if (d.caso === 'puntas') { const f = M.pie(s.en, s.eje), g = M.interior(s.en, s.de, s.a, 1), L = Math.hypot(f[0] - s.en[0], f[1] - s.en[1]), c = ((g[0] - s.en[0]) * (f[0] - s.en[0]) + (g[1] - s.en[1]) * (f[1] - s.en[1])) / L; lejos = Math.min(lejos, 0.9 * L / c); }
+      const p = pon(s, M.interior(s.en, s.de, s.a, lejos), 0, s.en); return { p: [p[0], p[1], p[2] + 0.3], texto: s.texto, color: 'c-h' };
     });
     return l.concat(d.rotulos.map(r => { let p = r.en; if (r.eje) p = pon(r, r.de, 0, r.de); return { p: [p[0], p[1], (p[2] || 0) + (r.sube || 0.2)], texto: r.texto, color: r.color || null }; }));
   }
@@ -88,7 +91,7 @@
     distancia: () => 9.6,
     forma,
     construir(T, grupo, d, e, h) {
-      const l = de(d), K = l.K, color = c => (c ? h.varCss(`--${c}`, VAR[c]) : OBJ.varilla), mat = (c, o) => h.material(c, o);
+      const l = de(d), K = l.K, tinta = h.oscuro() ? OBJ.noche : OBJ.varilla, color = c => (c ? h.varCss(`--${c}`, VAR[c]) : tinta), mat = (c, o) => h.material(c, o);
       const V = p => new T.Vector3(...aEsc(d, p)), q = { hojas: [], et: [] };
       const add = m => { grupo.add(m); return m; };
       const caja = (x0, x1, y0, y1, z0, z1, c) => { const m = add(new T.Mesh(new T.BoxGeometry((x1 - x0) * K, (z1 - z0) * K, (y1 - y0) * K), mat(c))); m.position.copy(V([(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2])); return m; };

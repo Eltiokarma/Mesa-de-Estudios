@@ -71,3 +71,39 @@ test('doblar conserva distancias, deja quieto el doblez y sube', () => {
   }
 });
 test('el avance arranca y llega despacio, y en la mitad va por la mitad', () => { assert.deepEqual([0, 50, 100].map(M.suave), [0, 0.5, 1]); cerca(M.suave(25), 0.15625); });
+// Revisión de la Mesa 8 (22 dic): redondeos que no mienten y pedazos que no se atraviesan.
+test('doblez: los dos pedazos del ángulo A, al grado, suman 58° en toda la grilla', () => {
+  // m∠A = arccos(233/442) = 58,19°. Sueltos, 15,62° y 42,57° darían 16° + 43° = 59° justo en la altura (x = 3,5).
+  for (const x of XS) { const r = M.escena({ caso: 'doblez', x, t: 0 }); assert.equal(r.par[0] + r.par[1], 58, `x=${x}`); r.par.forEach((a, i) => assert.ok(Math.abs(a - [r.bad, r.dac][i]) < 0.8)); }
+  assert.deepEqual(M.escena({ caso: 'doblez', x: 3.5, t: 0 }).par, [16, 42]); assert.deepEqual(M.escena({ caso: 'doblez', x: 6.5, t: 0 }).par, [29, 29]);
+});
+test('un triángulo isósceles no se rotula con B y C distintos', () => {
+  // Cajita, x = 7,5: tan B = √44/7,5, m∠B = m∠C = 41,49° y m∠A = 97,02°. Al grado serían 97, 42 y 41: van con un decimal.
+  assert.deepEqual(M.escena({ caso: 'cajita', x: 7.5, t: 0 }).escritos, ['97', '41,5', '41,5']);
+  // Puntas, x = 7,5: tan B = 10/7,5, 53,13° los dos y 73,74° en A: al grado ya quedan iguales.
+  assert.deepEqual(M.escena({ caso: 'puntas', x: 7.5, t: 0 }).escritos, ['74', '53', '53']);
+  for (const caso of ['puntas', 'cajita']) for (const x of XS) { const r = M.escena({ caso, x, t: 0 }); if (x !== 7.5) assert.deepEqual(r.escritos, r.angulos.map(String)); }
+});
+test('cajita: en ningún momento un pedazo atraviesa a otro', () => {
+  const resta = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cruz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], pto = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  // Cuánto entra el segmento pq en el triángulo t: 0 si no lo cruza por dentro (se descartan los toques en los bordes).
+  const entra = (p, q, t) => {
+    const n = cruz(resta(t[1], t[0]), resta(t[2], t[0])), a = pto(resta(p, t[0]), n), b = pto(resta(q, t[0]), n); if (a * b >= 0) return 0;
+    const k = a / (a - b); if (k < 0.03 || k > 0.97) return 0;
+    const x = p.map((v, i) => v + k * (q[i] - v)); let m = Infinity;
+    for (let i = 0; i < 3; i++) { const e = resta(t[(i + 1) % 3], t[i]); m = Math.min(m, pto(cruz(e, resta(x, t[i])), n) / Math.hypot(...n) / Math.hypot(...e)); }
+    return m > 0.05 ? m : 0;
+  };
+  for (const x of XS) for (let t = 0; t <= 100; t += 5) {
+    const T = M.escena({ caso: 'cajita', x, t }).datos.paneles.slice(1).map(p => p.pts.map(q => M.doblar(q, p.eje, p.ang, 0, p.pts[0])));
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) if (i !== j) for (let e = 0; e < 3; e++) assert.equal(entra(T[i][e], T[i][(e + 1) % 3], T[j]), 0, `x=${x} t=${t}`);
+  }
+});
+test('varillas: los rótulos de longitud van junto a la punta libre, y B y C, bajo su clavo', () => {
+  for (const x of XS) {
+    const r = M.escena({ caso: 'varillas', x, t: 50 }), l = r.datos.rotulos, p = [r.puntaB, r.puntaC];
+    // A 0,85 de la varilla: 0,15 × 7,7 = 1,155 cm y 0,15 × 4,5 = 0,675 cm antes de la punta (más el corrimiento de 1,6 y 1,4).
+    [2, 3].forEach((i, j) => assert.ok(D3(l[i].en, p[j]) < 0.15 * [7.7, 4.5][j] + Math.hypot(1.6, 1.4) + 1e-9));
+    assert.ok(l[0].en[1] < -1 && l[1].en[1] < -1 && l[0].en[2] === 0 && l[1].en[2] === 0);
+  }
+});
