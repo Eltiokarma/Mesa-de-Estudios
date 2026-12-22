@@ -2115,7 +2115,7 @@
   const deCaso = (v, caso) => v.caso === caso;
   const mesaEspiral = {
     id: 'plano-espiral', titulo: 'El plano que corta la espiral', pieza: 'trig-solucion-3d',
-    consigna: 'Cada espiral tiene radio 1. Busca dónde la corta el plano, por el eje y de costado. Con b, alargas el intervalo.',
+    consigna: 'Cada espiral tiene radio 1. Mira por el eje y de costado dónde la corta el plano. Con b cambias el final del intervalo.',
     controles: [
       { id: 'caso', etiqueta: 'Objeto', opciones: [{ valor: 'resorte', texto: 'Resorte' }, { valor: 'tobogan', texto: 'Tobogán' }, { valor: 'escalera', texto: 'Escalera' }, { valor: 'carrete', texto: 'Carrete' }], inicio: 'resorte' },
       { id: 'u', etiqueta: 'u', opciones: ['−1', '−√2/2', '√2/2', '1', '√3'].map(valor => ({ valor, texto: valor })), inicio: '√2/2' },
