@@ -3749,7 +3749,7 @@
     lectura: v => { const b = bordes(v.tipo === 'techo' ? '37-53' : v.tipo, v.k).map(x => x.replace(' cm', '')); if (v.tipo === '45-45') b[2] = `≈\u00a0${f(C3.lados(v.tipo, v.k)[2], 1)}`; return [dO(b[0]), ', ', dI(b[1]), ` y ${b[2]}\u00a0cm: ${estadoPieza(v)}`]; },
     invitaciones: [
       // El reto 1 no usa los números de la Predice de la idea 6 (borde largo de 10 cm, bordes cortos de 5√2 cm): 6 × 1,4142 = 8,49.
-      { texto: 'Arma una pieza de tela, la de 45°, con el borde largo de unos 8,5 cm.', logrado: v => v.tipo === '45-45' && v.k === 6, bien: '6√2 cm, unos 8,5 cm: los bordes cortos miden 6 cm.' },
+      { texto: 'Arma una pieza de tela, la de 45°, con el borde largo de unos 8,5 cm.', logrado: v => v.tipo === '45-45' && v.k === 6, bien: 'El borde largo mide unos 8,5 cm cuando los bordes cortos miden 6 cm.' },
       { texto: 'Haz que un borde corto del vidrio o del techo mida 9 cm.', logrado: v => C3.lados(v.tipo, v.k).slice(0, 2).some(x => Math.abs(x - 9) < 1e-9), bien: 'Lo logran el vidrio y el techo, de 37° y 53°: 3k = 9 con k = 3.' },
       { texto: 'Guarda dos piezas de distinta forma con el mismo borde largo de 10 cm.', testigo: [{ tipo: '37-53', giro: 90, volteo: 0, k: 2 }, { tipo: '30-60', giro: 90, volteo: 0, k: 5 }],
         logrado: (v, gs) => gs.some(c => c.tipo === '30-60' && c.k === 5) && gs.some(c => (c.tipo === '37-53' || c.tipo === 'techo') && c.k === 2) && gs.some(c => c.tipo === v.tipo && c.k === v.k), bien: 'Mismo borde largo, otros bordes cortos: los ángulos mandan.' },
