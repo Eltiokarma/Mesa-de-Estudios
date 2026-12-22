@@ -2,7 +2,7 @@
 
 22 de diciembre de 2026, rama `claude/magical-meitner-qk1fki` (sobre `main`, app v332). Pedido de Gerson: revisar dos pantallas que nadie había mirado, lo que ve el alumno al responder en Práctica y el resultado del simulacro. La auditoría se hizo sin cambiar código; los arreglos de las cinco fallas graves vinieron después y están en la sección siguiente.
 
-## Arreglado después (22 dic, misma rama; app v333, sin subir a `main`)
+## Arreglado después (22 dic, misma rama; app v334, sin subir a `main`)
 
 Gerson aprobó arreglar las cinco fallas graves. Comprobado otra vez en la app con la misma herramienta; suite entera en verde (17 292 pruebas):
 
@@ -10,11 +10,32 @@ Gerson aprobó arreglar las cinco fallas graves. Comprobado otra vez en la app c
 | --- | --- | --- |
 | P1 | Al pintar un problema, la página sube al inicio de la tarjeta (`alProblema()` en `app/practica.js`). | En celular el enunciado queda a 60 px del borde en las cuatro unidades (antes, 200 a 400 px fuera de la pantalla). |
 | P2 | En las prácticas con figura y alternativas sin línea de tiempo: explicación, solución y al final «Otro problema»; la página lleva la explicación arriba. | Triángulos, celular: explicación de 295 a 447 px, solución debajo y botón en 610 px, todo sobre la barra (692). Las de arrastre no cambiaron. |
-| P3 y S7 | La caja va plegada en un renglón de 44 px, «Datos y fórmulas (4) · Ver», en la práctica, sus pruebas y el simulacro (`datosPlegados()`). Si el alumno la abre antes de responder, la predicción lleva `datos: true`. | Alternativas visibles al entrar, en celular: Estática 3 o 4 de 6 (antes 0); simulacro 4 de 4 o 5 (antes 0 a 2). En las prácticas con figura se ve la pregunta, pero las alternativas siguen debajo: la figura ocupa la pantalla. |
-| S1 | La misma caja plegada. | La fórmula ya no está a la vista, pero sigue a un toque. Lo de fondo (que el simulacro muestre solo convenciones de examen) queda pendiente: pide separar las dos clases en cada generador. |
+| P3 y S7 | En la práctica y sus pruebas, el recuadro «Datos» deja a la vista los datos del caso y las convenciones, y pliega en un renglón de 44 px las fórmulas y las reglas del tema («Fórmulas y reglas (2) · Ver»). Si el alumno lo abre antes de responder, la predicción lleva `datos: true`. | Alternativas visibles al entrar, en celular: Estática 3 de 6 (antes 0), Ordenamiento 2 de 5 con sus pistas a la vista. En las prácticas con figura se ve la pregunta, pero las alternativas siguen debajo: la figura ocupa la pantalla. |
+| S1 | Decisión de Gerson: en el simulacro la fórmula queda oculta hasta el final. Las fórmulas del recuadro no se muestran en la pregunta y aparecen en la corrección, dentro de «Solución paso a paso». Los datos del caso y las convenciones (g = 10 m/s², sen 37° = 3/5) siguen a la vista. | Triángulos: «m∠BIC = 90° + (m∠A ÷ 2)» ya no sale en la pregunta y sí en la corrección. Límite abajo. |
 | S2 | `plantillas/dinamica-fuerzas` reparte sus tipos por unidad (`tiposPorUnidad`): Estática, solo la escalera; Gravitación, la gravitatoria y el astronauta; Dinámica, el resto. Con su prueba. | Sin unidad, da todos como antes. |
 
 Queda por revisar, de S2: otros 17 generadores están inscritos en más de una unidad y no reciben la unidad en `generar` (búsqueda por texto, sin abrir cada uno): `clasificar-reacciones`, `ecuaciones-polinomiales`, `estequiometria-admision`, `funciones-dominio-rango`, `geo-circunferencia-metrica`, `geo-proporcionalidad`, `inecuaciones-planteo`, `nombre-polifuncional`, `porcentajes-planteo`, `probabilidad-conteo`, `refraccion-snell`, `rm-diofanticas`, `rm-movimientos`, `rm-planteo`, `rm-trasvases`, `soluciones-meq-ppm` y `trig-oblicuangulos`. Puede que en varios todos los tipos valgan para todas sus unidades; hay que mirarlos uno por uno.
+
+### Cómo se separan las fórmulas, y su límite
+
+La primera versión plegaba el recuadro entero. Estaba mal: el recuadro también trae datos del caso (las pistas de un ordenamiento, lo que dice cada personaje, tablas de valores), y sin ellos el problema no se resuelve. Los generadores entregan todo en una sola lista, sin decir qué es cada renglón.
+
+`nucleo/datos-problema.js` (con su prueba) decide por el texto, sin tocar ningún generador:
+
+- **Fórmula:** una igualdad o desigualdad cuyo lado derecho trae una letra que no es unidad ni función («P = m · g», «f_s ≤ μ_s · N»). Se oculta en el simulacro y se pliega en la práctica. Si el renglón traía además una constante («…, con g = 10 m/s²»), la constante queda a la vista.
+- **Valor o convención:** «g = 10 m/s²», «sen 37° = 3/5», «1 m = 100 cm». Siempre a la vista.
+- **Regla en palabras:** solo en la práctica, se pliega el renglón sin signos ni cifras que el generador repite de un problema a otro (se generan 24 problemas de muestra, una vez por visita). Una pista cambia con cada problema y queda a la vista.
+- Ante la duda, el renglón se muestra.
+
+Medido sobre 2754 renglones distintos de 154 generadores: 743 salen como fórmula, 320 como valor y 1691 no traen signo.
+
+Lo que no cubre:
+
+- **Reglas dichas con palabras en el simulacro.** «Un ángulo exterior mide lo que suman los dos interiores que no están a su lado» o «F · cos θ de lado y F · sen θ hacia arriba» siguen a la vista. No las oculto porque por el texto no se distinguen de una convención que sí hace falta («A la izquierda de: no obliga a ir pegados»). Cerrarlo bien pide que cada generador marque sus renglones (dato, convención o ayuda): son 154 generadores de los ocho cursos, y no toqué ninguno.
+- **Identidades con número a la derecha** («sen²x + cos²x = 1», «m∠A + m∠B + m∠C = 180°») pasan como valor y se ven.
+- **Una igualdad que fuera dato del caso** se ocultaría. En la muestra revisada (58 fórmulas que salen una sola vez en 80 problemas) el enunciado ya decía lo mismo con palabras, pero no revisé las 743.
+- La cola de repaso (`app/repaso.js`) usa su propio recuadro y no cambió.
+
 
 No se tocaron `app/teoria.js` ni `nucleo/avance.js`. Lo que sigue describe la app como estaba antes de estos arreglos.
 

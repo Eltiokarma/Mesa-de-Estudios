@@ -10,11 +10,18 @@
 'use strict';
   // Datos y fórmulas del problema (contrato, punto 13): una lista va en el recuadro «Datos»; un texto, como antes.
   const cajaDatos = (d, esc) => (Array.isArray(d) ? (d.length ? `<div class="te-datos"><p class="te-datos-et">Datos</p><ul>${d.map(x => `<li>${conSub(esc(x))}</li>`).join('')}</ul></div>` : '') : d ? `<p class="sub">${esc(d)}</p>` : '');
-  // En la práctica y en sus pruebas, el recuadro va plegado (auditoría de respuestas, 22 dic, P3 y P4): así la pregunta y
-  // las alternativas entran en la primera pantalla del celular, y abrirlo es la pista. Dice cuántos son y se abre con un toque.
-  const datosPlegados = (d, esc) => (Array.isArray(d) && d.length
-    ? `<details class="te-datos datos-pl"><summary>Datos y fórmulas <span class="datos-n">(${d.length})</span></summary><ul>${d.map(x => `<li>${conSub(esc(x))}</li>`).join('')}</ul></details>`
-    : cajaDatos(d, esc));
+  // En la práctica y en sus pruebas (auditoría de respuestas, 22 dic, P3 y P4): quedan a la vista los datos del caso y
+  // las convenciones (sin eso no se resuelve: las pistas de un ordenamiento, g = 10 m/s²); las fórmulas y las reglas del
+  // tema van plegadas en un renglón, y abrirlo es la pista. nucleo/datos-problema.js las separa; `fijos` son los
+  // renglones que el generador repite de un problema a otro.
+  const listaDatos = (d, esc) => `<ul>${d.map(x => `<li>${conSub(esc(x))}</li>`).join('')}</ul>`;
+  const datosPlegados = (d, esc, fijos) => {
+    if (!Array.isArray(d) || !d.length || !window.DatosProblema) return cajaDatos(d, esc);
+    const { visibles, formulas, reglas } = DatosProblema.partir(d, fijos);
+    const pl = reglas.concat(formulas);
+    return cajaDatos(visibles, esc) + (pl.length
+      ? `<details class="te-datos datos-pl"><summary>${formulas.length ? 'Fórmulas y reglas' : 'Reglas del tema'} <span class="datos-n">(${pl.length})</span></summary>${listaDatos(pl, esc)}</details>` : '');
+  };
 const N_PRUEBA = 3, MIN_PRACTICA = 5;
 
 // ---- Kit de escenas vivas: se carga solo cuando un problema trae escena (y su hoja de estilos, al entrar) ----
@@ -113,13 +120,16 @@ async function vista(ctx, id, desde, ideaPedida) {
   const idea = ideaPedida && Array.isArray(pl.ideas) && pl.ideas.includes(ideaPedida) ? ideaPedida : '';
   const opcionesGen = idea ? { unidad, idea } : { unidad };
   const soloIdea = idea ? `<p class="sub ej-solo">Solo la idea «${esc(titulos[idea] || idea)}» · <a href="#/practica/${esc(id)}/${esc(unidad)}">practicar todas</a></p>` : '';
+  // Renglones de «Datos» que este generador repite (para plegar las reglas del tema): se calculan una vez, al primer uso.
+  let fijosMem = null;
+  const fijos = () => fijosMem || (fijosMem = window.DatosProblema ? DatosProblema.fijosDe(gen.generar, opcionesGen) : new Set());
   const cabecera = sub => `${volver}<p class="sub">${esc(curso ? curso.nombre : '')}</p><h1>${esc(pl.titulo)}</h1>${soloIdea}<p class="sub">${sub}</p>`;
 
   function problemaHTML(p, n, total, etiqueta, conMascota) {
     return `<article class="card practica" style="margin-top:16px">
       <div class="etq-p">${esc(etiqueta)}${total ? ` · ${n} de ${total}` : ''}</div>
       <p class="enun">${texto(p.enunciado, p, esc)}</p>
-      ${datosPlegados(p.datos, esc)}
+      ${datosPlegados(p.datos, esc, fijos())}
       ${figuraHTML(p.figura, esc)}
       <p class="preg">${texto(p.pregunta, p, esc)}</p>
       <div class="alts" role="group" aria-label="Alternativas">${p.alternativas.map(a =>
@@ -171,7 +181,7 @@ async function vista(ctx, id, desde, ideaPedida) {
     const y = Math.max(0, el.getBoundingClientRect().top + scrollY - 12);
     if (scrollY > y) scrollTo(0, y);
   }
-  // Si abrió «Datos y fórmulas» antes de responder, la medición lo anota en la misma predicción (datos: true).
+  // Si abrió las fórmulas antes de responder, la medición lo anota en la misma predicción (datos: true).
   function oyeDatos() {
     const d = $app.querySelector('.datos-pl'), r = { abrio: false };
     if (d) d.addEventListener('toggle', () => { if (d.open && !r.cerrado) r.abrio = true; });
@@ -266,7 +276,7 @@ async function vista(ctx, id, desde, ideaPedida) {
       `<article class="card practica viva" style="margin-top:16px">
         <div class="etq-p">Predice primero</div>
         <p class="enun">${texto(p.enunciado, p, esc)}</p>
-        ${datosPlegados(p.datos, esc)}
+        ${datosPlegados(p.datos, esc, fijos())}
         <div class="kit-escena">
           <div class="kit-lienzo" id="lienzo" ${arrastra
             ? `role="slider" tabindex="0" aria-label="Tu respuesta: mueve la marca" aria-describedby="kit-alt" aria-valuemin="${cm.min}" aria-valuemax="${cm.max}"`
