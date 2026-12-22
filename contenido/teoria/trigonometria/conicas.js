@@ -24,11 +24,12 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/conicas/motor.js'))
-    : fabrica(root.Kit, root.MotorConicas);
+  // nucleo/dandelin3d.js calcula las esferas, los focos y las distancias de la mesa 3D «Las esferas del cono» (Mesa 5).
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/conicas/motor.js'), require('../../../nucleo/dandelin3d.js'))
+    : fabrica(root.Kit, root.MotorConicas, root.Dandelin3D);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, MCo) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, MCo, DD) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   const PF = { v: 'c-i', t: 'PF' }, PF1 = { sub: [{ v: 'c-i', t: 'PF' }, '1'] }, PF2 = { sub: [{ v: 'c-d', t: 'PF' }, '2'] }, PD = { v: 'c-d', t: 'PD' };
@@ -718,11 +719,65 @@
     ],
   };
 
+  // ---------- Las esferas del cono (Mesa 5, 17 dic 2026: laboratorio 3D, exploración libre, sin predicciones) ----------
+  // El cono doble es el haz de una lámpara en el vértice; el plano, una pizarra. Las esferas de Dandelin tocan la pizarra
+  // en los focos, y P recorre la curva (t se mueve solo). Todo sale de nucleo/dandelin3d.js, el mismo cálculo que dibuja la
+  // pieza trig-dandelin-3d: las dos columnas, la lectura y los retos miden lo que se ve (regla 1).
+  const esfDe = v => DD.escena({ caso: v.caso, d: v.d, t: v.t / 100 });
+  const ELIPSES = ['elipse', 'alargada'];
+  const sub = (c, t, i) => ({ sub: [{ v: c, t }, i] });
+  function lecturaEsferas(v) {
+    const e = esfDe(v), M = e.medidas, eT = [{ v: 'c-o', t: 'e' }, ` = ${f(e.e)}`];
+    if (e.tipo === 'circunferencia') return [sub('c-i', 'PF', '1'), ' = ', sub('c-d', 'PF', '2'), ` = r = ${f(M.PF1)}`, SEP, ...eT];
+    if (e.tipo === 'parabola') return [PF, ' = ', PD, ` = ${f(M.PF1)}`, SEP, { v: 'c-o', t: 'e' }, ' = 1'];
+    if (e.tipo === 'hiperbola') return [sub('c-d', 'PF', '2'), ' − ', sub('c-i', 'PF', '1'), ` = ${f(M.PF2)} − ${f(M.PF1)} = `, { v: 'c-o', t: '2a' }, ` = ${f(M.dif)}`];
+    return [sub('c-i', 'PF', '1'), ' + ', sub('c-d', 'PF', '2'), ` = ${f(M.PF1)} + ${f(M.PF2)} = `, { v: 'c-o', t: '2a' }, ` = ${f(M.suma)}`];
+  }
+  const mesaEsferas = {
+    id: 'esferas-dandelin', titulo: 'Las esferas del cono', pieza: 'trig-dandelin-3d',
+    consigna: 'Elige un corte y gira el cono. Las esferas de Dandelin tocan el plano en los focos. Mientras P recorre la curva, las columnas igualan.',
+    controles: [
+      { id: 'caso', etiqueta: 'Corte', inicio: 'elipse', opciones: DD.CASOS.map(c => ({ valor: c.id, texto: c.texto })) },
+      { id: 'd', etiqueta: 'd: plano bajo el vértice', min: 0.6, max: 1.2, paso: 0.2, inicio: 1, decimales: 1 },
+      { id: 't', etiqueta: 'P recorre la curva', color: 'c-h', min: 0, max: 100, paso: 2.5, inicio: 0, unidad: '%', decimales: 1,
+        auto: { velocidad: 8, modo: 'repite' } },
+    ],
+    dibujo: v => ({ datos: { caso: v.caso, d: v.d, t: v.t / 100 }, estado: {} }),
+    lectura: lecturaEsferas,
+    invitaciones: [
+      { texto: 'En la elipse, deja P donde PF₁ y PF₂ midan lo mismo.',
+        logrado: v => ELIPSES.includes(v.caso) && Math.abs(esfDe(v).medidas.PF1 - esfDe(v).medidas.PF2) < 1e-9,
+        bien: 'Ahí cada tramo mide a: las columnas siguen igualando 2a.',
+        pista: 'Pausa y mueve P con − y + hasta que las dos columnas igualen su altura.' },
+      { texto: 'Guarda la elipse y la elipse alargada con igual d. Compara e.',
+        logrado: (v, gs) => gs.some(x => gs.some(y => x.caso === 'elipse' && y.caso === 'alargada' && x.d === y.d)),
+        bien: 'Más inclinado el plano, excentricidad más cerca de 1: F₂ se aleja.',
+        pista: 'Guarda un caso de cada corte sin tocar d.' },
+      { texto: 'Junta los dos focos en uno solo.',
+        logrado: v => { const e = esfDe(v); return e.focos.length === 2 && Math.hypot(...e.focos[0].map((x, i) => x - e.focos[1][i])) < 1e-9; },
+        bien: 'Plano horizontal: las dos esferas tocan el mismo punto, el centro. Por eso e = 0.',
+        pista: 'Busca el corte que deja el plano sin inclinar.' },
+      { texto: 'Con una sola esfera, lleva P al punto de la curva más cercano al foco.',
+        logrado: v => v.caso === 'parabola' && v.t === 50,
+        bien: 'Es el vértice: PF = PD = p, a mitad de camino entre el foco y la directriz.',
+        pista: 'Elige la parábola y deja P en 50 %.' },
+      { texto: 'En la hipérbola, busca dónde PF₁ es más corto.',
+        logrado: v => v.caso === 'hiperbola' && v.t === 50,
+        bien: 'En el vértice de la rama. Lejos o cerca, PF₂ − PF₁ sigue valiendo 2a.',
+        pista: 'Elige la hipérbola y deja P en 50 %.' },
+      { texto: 'Guarda dos casos del mismo corte con distinto d.',
+        logrado: (v, gs) => gs.some(x => gs.some(y => x.caso === y.caso && x.d !== y.d)),
+        bien: 'Con más d la curva crece, pero e no cambia: la forma la decide la inclinación.',
+        pista: 'Guarda un caso, cambia d y guarda otro.' },
+    ],
+  };
+
   return {
     unidad: 'trigonometria.conicas',
     version: '0.1.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/plantillas/conicas/motor.js', '/nucleo/kit/piezas/trig-cono-3d.js'],
+    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/plantillas/conicas/motor.js', '/nucleo/kit/piezas/trig-cono-3d.js',
+      '/nucleo/dandelin3d.js', '/nucleo/kit/piezas/trig-dandelin-3d.js'],
     glosario: [
       { termino: 'lugar geométrico', def: 'Conjunto de todos los puntos que cumplen una condición, y solo de ellos.',
         ejemplo: 'Los puntos a distancia 2 del origen: la circunferencia x² + y² = 4.', formas: ['lugar geométrico', 'lugares geométricos'] },
@@ -755,6 +810,10 @@
         formas: ['cono doble', 'conos dobles'], ver: ['generatriz', 'cónica'] },
       { termino: 'cónica degenerada', def: 'Lo que deja un plano que pasa por el vértice del cono: un punto, una recta o dos rectas.',
         formas: ['cónica degenerada', 'cónicas degeneradas'], ver: ['cono doble'] },
+      { termino: 'excentricidad', def: 'Cociente c/a: 0 en la circunferencia, menor que 1 en la elipse, 1 en la parábola, mayor en la hipérbola.',
+        ejemplo: 'x²/25 + y²/16 = 1: c = 3 y e = 3/5.', simbolo: 'e', ver: ['elipse', 'foco'] },
+      { termino: 'esferas de Dandelin', def: 'Esferas metidas en el cono que tocan al plano del corte justo en los focos de la cónica.',
+        formas: ['esferas de Dandelin', 'esfera de Dandelin'], ver: ['foco', 'cono doble'] },
       { termino: 'rotación de ejes', simbolo: 'θ', def: 'Cambiar a ejes x′, y′ inclinados un ángulo θ, para que la ecuación pierda el término xy.',
         ejemplo: '5x² − 6xy + 5y² = 8 con θ = 45° queda x′²/4 + y′² = 1.',
         formas: ['rotación de ejes', 'girar los ejes', 'gira los ejes', 'giro de ejes'], ver: ['ecuación general'] },
@@ -763,6 +822,7 @@
     // bajo la directriz, con la parábola punteada como guía; la segunda suelta la cuerda y los focos hasta los casos
     // raros (c = a: un segmento; c > a: ningún punto); la tercera suma la pendiente y pasos finos para atrapar la tangente.
     laboratorio: [
+      mesaEsferas,
       mesaCono,
       {
         id: 'foco-y-directriz', titulo: 'Foco y directriz libres', pieza: 'trig-plano',
@@ -897,6 +957,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'esferas-dandelin': ['elipse', 'hiperbola'],
       'cono-corte': [],
       'foco-y-directriz': ['lugar-parabola'],
       'cuerda-libre': ['elipse'],

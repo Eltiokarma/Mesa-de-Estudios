@@ -6735,7 +6735,9 @@
       "requiere": [
        "/nucleo/kit/piezas/trig-plano.js",
        "/plantillas/conicas/motor.js",
-       "/nucleo/kit/piezas/trig-cono-3d.js"
+       "/nucleo/kit/piezas/trig-cono-3d.js",
+       "/nucleo/dandelin3d.js",
+       "/nucleo/kit/piezas/trig-dandelin-3d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -6745,7 +6747,7 @@
        "recta-tangente": "Tocar una sola vez",
        "rotacion-ecuacion-general": "Girar los ejes, no la curva"
       },
-      "terminos": 45
+      "terminos": 47
      }
     },
     {
