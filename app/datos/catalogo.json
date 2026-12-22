@@ -5701,7 +5701,9 @@
       "requiere": [
        "/nucleo/kit/piezas/geo-figura.js",
        "/nucleo/solidos3d.js",
-       "/nucleo/kit/piezas/geo-revolucion-3d.js"
+       "/nucleo/kit/piezas/geo-revolucion-3d.js",
+       "/nucleo/torno3d.js",
+       "/nucleo/kit/piezas/geo-torno-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -5712,7 +5714,7 @@
        "zona-y-casquete": "Franjas de igual área",
        "pappus": "Lo que recorre el centro"
       },
-      "terminos": 38
+      "terminos": 40
      }
     },
     {
