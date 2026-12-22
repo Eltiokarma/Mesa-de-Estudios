@@ -1,5 +1,6 @@
-// Pruebas de nucleo/fotoelectrico3d.js con números calculados a mano: hf (eV) = 1240 / λ con λ = 3000 / f nm (f en
-// 10¹⁴ Hz), es decir f · 1240/3000; Kmáx = hf − φ; umbrales f₀ = φ · 3000/1240 (sodio 5,56; zinc 10,40; platino 13,55; cesio 5,08).
+// Pruebas de nucleo/fotoelectrico3d.js con números calculados a mano: hf (eV) = 6,63e-34 · f · 1e14 / 1,6e-19 =
+// 0,414375 · f (f en 10¹⁴ Hz); Kmáx = hf − φ; umbrales f₀ = φ / 0,414375 (sodio 5,55; zinc 10,38; platino 13,51; cesio 5,07).
+// Son las constantes de las otras mesas de la unidad: hf sale igual en todas.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const F = require('./fotoelectrico3d.js');
@@ -12,15 +13,15 @@ test('tres metales: arrancan sodio desde 6, zinc desde 10,5 y platino desde 14 (
     const r = F.escena({ caso: 'tres', f, b, t: 1 }), espero = [];
     if (f >= 6) espero.push('sodio'); if (f >= 10.5) espero.push('zinc'); if (f >= 14) espero.push('platino');
     assert.deepEqual(r.salen, espero, String(f));
-    casi(r.E, f * 1240 / 3000);
+    casi(r.E, f * 0.414375);
   }
-  casi(F.escena({ caso: 'tres', f: 15, b: 1, t: 0 }).datos.columnas[2].k, 0.6);      // 6,2 − 5,6
+  casi(F.escena({ caso: 'tres', f: 15, b: 1, t: 0 }).datos.columnas[2].k, 0.615625);      // 6,215625 − 5,6
 });
 
-test('el reflector rojo (1,86 eV) no arranca nada a ningún brillo; la lamparita sí desde 6', () => {
+test('el reflector rojo (1,8646875 eV) no arranca nada a ningún brillo; la lamparita sí desde 6', () => {
   for (const b of [1, 2, 3, 4]) for (const f of [5.5, 6, 9]) for (const t of TS) {
     const r = F.escena({ caso: 'rojo', f, b, t });
-    casi(r.Erojo, 1.86); assert.equal(r.deRojo, 0);
+    casi(r.Erojo, 1.8646875); assert.equal(r.deRojo, 0);
     assert.equal(r.salen.length > 0, f >= 6);
     assert.ok(r.datos.electrones.slice(0, 6 * b).every(e => !e.ver));
   }
@@ -34,17 +35,17 @@ test('electroscopio: bajo el umbral no se mueve; sobre él, pierde un electrón 
   casi(F.escena({ caso: 'zinc', f: 12, b: 2, t: 4 }).angulo, 19);
 });
 
-test('la pila de 1,5 V: llega alguno solo si Kmáx > 1,5 eV (hf > 3,8 eV, f > 9,19)', () => {
+test('la pila de 1,5 V: llega alguno solo si Kmáx > 1,5 eV (hf > 3,8 eV, f > 9,17)', () => {
   for (const f of FS) for (const b of [1, 4]) assert.equal(F.escena({ caso: 'freno', f, b, t: 0 }).llega, f >= 9.5, String(f));
   const r = F.escena({ caso: 'freno', f: 12, b: 2, t: 0 });
-  casi(r.V0, 2.66); casi(r.fraccion, 1 - 1.5 / 2.66);
+  casi(r.V0, 2.6725); casi(r.fraccion, 1.1725 / 2.6725);      // hf = 4,9725 eV
   // Kmáx = 1 eV: el más rápido llega a K/V = 2/3 del camino y vuelve.
-  const f1 = 3.3 * 3000 / 1240; let lejos = -9;
+  const f1 = 3.3 / 0.414375; let lejos = -9;
   for (let t = 0; t < 4; t += 0.01) for (const e of F.escena({ caso: 'freno', f: f1, b: 1, t }).datos.electrones) if (e.ver) lejos = Math.max(lejos, e.en[0]);
   casi(lejos, -1.26 + 2.6 * 2 / 3, 0.01);
 });
 
-test('el sensor: la caja corta la corriente en el medio de la vuelta; bajo 5,08 nunca hay corriente', () => {
+test('el sensor: la caja corta la corriente en el medio de la vuelta; bajo 5,07 nunca hay corriente', () => {
   assert.equal(F.escena({ caso: 'sensor', f: 8, b: 2, t: 0.5 }).corriente, true);
   assert.equal(F.escena({ caso: 'sensor', f: 8, b: 2, t: 2 }).corriente, false);
   for (const t of TS) assert.equal(F.escena({ caso: 'sensor', f: 5, b: 4, t }).corriente, false);

@@ -14,8 +14,8 @@ test('el plano dibuja los fotones y electrones que da el motor, y el alt trae su
     assert.equal(cuenta(s, /class="kit-electron"/g), d.electrones.filter(x => x.ver).length);
     assert.ok(s.includes(d.alt));
   }
-  // 9 × 10¹⁴ Hz: hf = 9 · 1240/3000 = 3,72 eV; con sodio sobran 1,42 eV.
-  assert.match(F.escena({ caso: 'freno', f: 9, b: 1, t: 0 }).datos.alt, /3,72 eV.*1,42 eV/);
+  // 9 × 10¹⁴ Hz: hf = 9 · 0,414375 = 3,729375 eV; con sodio sobran 1,429375 eV.
+  assert.match(F.escena({ caso: 'freno', f: 9, b: 1, t: 0 }).datos.alt, /3,73 eV.*1,43 eV/);
 });
 
 test('girar conserva las distancias', () => {

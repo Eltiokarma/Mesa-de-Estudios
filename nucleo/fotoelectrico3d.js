@@ -1,8 +1,8 @@
 /*
  * Escenas 3D del efecto fotoeléctrico (Mesa 7, 22 dic 2026; docs/3d.md): convierten los valores de la mesa «Luz que
  * arranca electrones» (fisica.fisica-moderna) en lo que dibuja la pieza «fis-foto-3d» y en lo que miden su lectura y sus
- * retos. La física sale del motor de plantillas/fisica-moderna/motor.js (fotonDeFrecuencia, emitir, fototubo, electron:
- * regla 1); aquí solo se ubican los objetos. Sin DOM: window.Fotoelectrico3D o require('./fotoelectrico3d.js').
+ * retos. La física sale del motor de plantillas/fisica-moderna/motor.js (emitir, fototubo, electron, colorLuz:
+ * regla 1), con hf calculada con las constantes de la unidad; aquí solo se ubican los objetos. Sin DOM: window.Fotoelectrico3D o require('./fotoelectrico3d.js').
  *
  *   escena({ caso, f, b, t }) → { datos, E, ... }
  *     caso  'tres'     una lámpara sobre tres placas: sodio, zinc y platino
@@ -26,6 +26,8 @@
   'use strict';
   const CASOS = ['tres', 'rojo', 'zinc', 'freno', 'sensor'];
   const PHI = { sodio: 2.3, zinc: 4.3, platino: 5.6, cesio: 2.1 };
+  // Las constantes de contenido/teoria/fisica/fisica-moderna.js: así hf sale igual en todas las mesas de la unidad.
+  const H = 6.63e-34, EV = 1.6e-19, C = 3e8;
   const F_ROJO = 4.5, V_PILA = 1.5, T = 4, VIAJE = 0.7, VEL = 0.8, K_E = 0.3, MESA = -1.2;
   const REPARTO = [1, 0.55, 0.8, 0.35];
   const CARGA = 12;                         // electrones de más que se dibujan en el electroscopio al empezar
@@ -39,8 +41,8 @@
   const mod = (x, m) => ((x % m) + m) % m;
   const hex = c => '#' + [c.r, c.g, c.b].map(x => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, '0')).join('');
   function luz(f) {
-    const F = motor().fotonDeFrecuencia(f * 1e14), c = motor().colorLuz(F.lambda);
-    return { E: F.E, lambda: F.lambda, color: c ? hex(c) : UV, visible: !!c };
+    const lambda = C / (f * 1e14) * 1e9, c = motor().colorLuz(lambda);
+    return { E: H * f * 1e14 / EV, lambda, color: c ? hex(c) : UV, visible: !!c };
   }
   const kmax = (E, phi) => { const k = motor().emitir(E, phi, 1); return k === null ? 0 : k; };
   const sale = (E, phi) => motor().emitir(E, phi, 1) !== null;
@@ -135,7 +137,8 @@
       return { en: [p[0] + r.x * largo, p[1], p[2]], ver: fin === null || e * 1.25 < fin };
     };
     chorro({ n: 4 * b, luz: L, de, puntos: puntos([TUBO.x0 + 0.04, TUBO.y, TUBO.z], [0, 0.32, 0], [0, 0, 0.3]), phi: PHI.sodio, normal: [1, 0, 0], vuelo }, t, fotones, electrones);
-    const r = M.fototubo({ lambda: L.lambda, phi: PHI.sodio, P: b, V: -V_PILA }), libre = M.fototubo({ lambda: L.lambda, phi: PHI.sodio, P: b, V: 0 });
+    // El motor recibe λ y usa hc = 1240 eV·nm: se le pasa la λ que da esta misma energía hf.
+    const lam = M.constantes().hc / L.E, r = M.fototubo({ lambda: lam, phi: PHI.sodio, P: b, V: -V_PILA }), libre = M.fototubo({ lambda: lam, phi: PHI.sodio, P: b, V: 0 });
     const col = columna('sodio', L.E, -1.75, -0.8), llega = r.I > 0, fraccion = libre.I > 0 ? r.I / libre.I : 0;
     return { E: L.E, k: col.k, V0: col.k, llega, fraccion, salen: col.k > 0 ? ['sodio'] : [], datos: {
       placas: [{ en: [TUBO.x0, TUBO.y, 0], tam: [0.07, 0.95, 0.85], rx: 0, metal: 'sodio' }], columnas: [col], fotones, electrones, aguja: fraccion * 100 - 50,
