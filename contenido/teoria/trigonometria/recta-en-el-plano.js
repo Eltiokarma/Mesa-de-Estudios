@@ -1086,7 +1086,7 @@
   const r3 = v => recta3d().escena(v);
   const mesaPendiente3d = {
     id: 'pendiente-3d', titulo: 'La pendiente en cinco lugares', pieza: 'trig-pendiente-3d',
-    consigna: 'Elige un lugar, cambia Δx y Δy, y gira: m no cambia. En el teleférico, un paso vale 100 m; en la carretera, Δx va de 10 en 10 m. La cabina y el auto se ven agrandados.',
+    consigna: 'Cambia Δx y Δy. Al girar, m no cambia. En el teleférico, un paso vale 100 m. La cabina y el auto se ven agrandados.',
     controles: [
       { id: 'caso', etiqueta: 'Lugar', opciones: LUGARES, inicio: 'teleferico' },
       { id: 'dx', etiqueta: 'Δx', color: 'c-i', min: 0, max: 6, paso: 1, inicio: 5, decimales: 0 },
@@ -1100,7 +1100,7 @@
       if (r.m === null) return [dx, ' = 0: vertical, ', th, ' = 90° y no hay pendiente'];
       if (r.caso === 'carretera') return [m, ` = ${f(r.subida)} ÷ ${f(r.avance)} ${casi(r.m * 1e4, Math.round(r.m * 1e4)) ? '=' : '≈'} ${f(r.m, 4)}: ${f(Math.abs(r.porcentaje), 0)} % ${r.m < 0 ? 'de bajada' : r.m > 0 ? 'de subida' : ', plana'}`];
       if (r.caso === 'vigas') return r.m2 === null ? ['Una viga horizontal y otra vertical: 90° entre ellas'] : [sub(m, '1'), ' · ', sub(m, '2'), ` = ${fr(v.dy, v.dx)} · ${fr(-v.dx, v.dy).replace(/^(−.*)$/, '($1)')} = ${f(r.m * r.m2)}`];
-      return [m, ' = ', dy, ' ÷ ', dx, ` = ${fr(v.dy, v.dx)} = tan ${casi(r.theta, Math.round(r.theta)) ? '' : '≈ '}${f(r.theta, 0)}°`];
+      return [m, ' = ', dy, ' ÷ ', dx, ` = ${fr(v.dy, v.dx)} ${casi(r.theta, Math.round(r.theta)) ? '=' : '≈'} tan ${f(r.theta, 0)}°`];
     },
     // Retos: m, m2 y porcentaje son los de nucleo/recta3d.js, los mismos que dibuja la pieza.
     invitaciones: [
@@ -1109,16 +1109,16 @@
         bien: 'Sube 1 por cada 1 que avanza: m = 1 y θ = 45°.', pista: 'Iguala Δx y Δy.' },
       { texto: 'En el tobogán, consigue una pendiente de −0,5.',
         logrado: v => v.caso === 'tobogan' && r3(v).m !== null && casi(r3(v).m, -0.5),
-        bien: 'Baja 1 por cada 2 que avanza hacia la derecha: por eso m es negativa y θ, obtuso.', pista: 'Δy tiene que ser negativa y medir la mitad que Δx.' },
+        bien: 'Baja 1 por cada 2 que avanza: m es negativa y θ, obtuso.', pista: 'Δy tiene que ser negativa y medir la mitad que Δx.' },
       { texto: 'En cualquier lugar, consigue una recta que no tenga pendiente.',
         logrado: v => { const r = r3(v); return r.m === null && !r.punto; },
         bien: 'Sube o baja sin avanzar: Δx = 0 y no se puede dividir entre 0.', pista: 'Ponla vertical.' },
       { texto: 'Haz que la señal de la carretera marque 10 %, de subida o de bajada.',
         logrado: v => v.caso === 'carretera' && r3(v).m !== null && casi(Math.abs(r3(v).m), 0.1),
-        bien: 'La vía cambia 10 m de altura por cada 100 m de avance. Parece poco, pero ya es una cuesta fuerte.', pista: 'Cada paso de Δx son 10 m y cada paso de Δy, 1 m.' },
+        bien: 'La altura cambia 10 m por cada 100 m de avance.', pista: 'Cada paso de Δx son 10 m y cada paso de Δy, 1 m.' },
       { texto: 'Haz que la segunda viga del techo tenga pendiente −2.',
         logrado: v => v.caso === 'vigas' && r3(v).m2 !== null && casi(r3(v).m2, -2),
-        bien: 'La primera tiene pendiente 1/2: en rectas perpendiculares, las dos pendientes multiplicadas dan −1.', pista: 'La primera viga tiene que subir 1 por cada 2 que avanza.' },
+        bien: 'La primera tiene pendiente 1/2: en rectas perpendiculares, el producto de pendientes es −1.', pista: 'La primera viga tiene que subir 1 por cada 2 que avanza.' },
       { texto: 'Guarda dos casos con distinto Δx y la misma pendiente, que no sea 0.',
         logrado: (v, gs) => gs.some(a => gs.some(b => a.dx !== b.dx && r3(a).m && r3(b).m && casi(r3(a).m, r3(b).m))),
         bien: 'La pendiente no depende del largo: solo de cuánto sube por cada paso que avanza.', pista: 'Duplica Δx y también Δy.' },

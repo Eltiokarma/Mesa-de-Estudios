@@ -149,7 +149,7 @@
     if (!punto) pon('m', dx ? [mr[0] - 0.6 * sg, mr[1] + 0.5, zf] : [mr[0] - 1.3, mr[1], zf], rot(m, nom), 'c-o');
     if (segunda && !punto) { const q = medio(segunda.de, segunda.a); pon('m2', caso === 'vigas' ? dx ? [q[0] + 0.75 * sg, q[1] + 0.45, zf] : [q[0], q[1] + 0.45, zf] : dx ? [q[0] - 1.1 * sg, q[1] + 0.45, zf] : [q[0] - 1, q[1] - 0.6, zf], rot(m2, 'm₂'), 'c-o'); }
     pon('dy', [B[0] + (dx ? 0.7 : 1.3), (A[1] + B[1]) / 2 + (caso === 'vigas' && dx ? -0.35 : 0.2), zf], `Δy = ${f(subida)}${u}`, 'c-h');
-    pon('dx', [0, A[1] + (h >= 0 ? -0.4 : 0.4), zf], `Δx = ${f(avance)}${u}`, 'c-i');
+    pon('dx', caso === 'escalera' && dx && h >= 0 ? [0.7, A[1] + 0.35, zf] : [0, A[1] + (h >= 0 ? -0.4 : 0.4), zf], `Δx = ${f(avance)}${u}`, 'c-i');
     if (theta) { const a = theta / 2 / GRA; pon('theta', [abajo[0] + 1.35 * Math.cos(a), abajo[1] + 1.1 * Math.sin(a), zf], `θ ${entero(theta) ? '=' : '≈'} ${f(theta, theta < 10 || theta > 170 ? 1 : 0)}°`, 'c-o'); }
     if (r.senal) pon('senal', r.senal, m === null ? '¿%?' : `${f(Math.abs(m) * 100, 0)} %`, null);
     const como = punto ? 'los dos extremos están en el mismo punto' : m === null ? `recta vertical: sube ${f(Math.abs(subida))} m sin avanzar y no tiene pendiente` : `avanza ${f(avance)} m y ${subida < 0 ? 'baja' : 'sube'} ${f(Math.abs(subida))} m; pendiente ${f(m)}, inclinación ${f(theta, 1)}°`;
