@@ -7589,7 +7589,9 @@
        "/nucleo/kit/piezas/rm-tablero.js",
        "/nucleo/kit/piezas/rm-plano.js",
        "/plantillas/cubitos-pintados/motor.js",
-       "/nucleo/kit/piezas/rm-cubitos-3d.js"
+       "/nucleo/kit/piezas/rm-cubitos-3d.js",
+       "/nucleo/espacial3d.js",
+       "/nucleo/kit/piezas/rm-taller-3d.js"
       ],
       "ideas": 3,
       "titulos": {
@@ -7597,7 +7599,7 @@
        "rutas-en-el-espacio": "Rutas por las aristas",
        "vistas": "Dos vistas, varias pilas"
       },
-      "terminos": 20
+      "terminos": 24
      }
     },
     {

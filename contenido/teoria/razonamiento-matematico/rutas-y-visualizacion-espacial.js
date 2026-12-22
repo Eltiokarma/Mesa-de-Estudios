@@ -18,11 +18,12 @@
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
   // El motor de plantillas/cubitos-pintados arma los cubitos de la mesa «La pila que gira» desde sus alturas.
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/cubitos-pintados/motor.js'))
-    : fabrica(root.Kit, root.MotorCubitos);
+  // El motor nucleo/espacial3d.js hace las cuentas de la mesa «El taller de los cubos» (Mesa 5).
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/cubitos-pintados/motor.js'), require('../../../nucleo/espacial3d.js'))
+    : fabrica(root.Kit, root.MotorCubitos, root.Espacial3D);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, MC) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, MC, ES) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   function azar(s) {
@@ -390,62 +391,7 @@
         bien: 'Mismo total por caminos distintos: el número no dice dónde está el cierre.' },
     ],
   };
-  // Mesa 2: la caja que se estira en sus tres direcciones; el pie trae la cuenta con los números de la caja.
-  const PL = ([x, y, z]) => [1.2 + 1.8 * x + 1.2 * z, 6.4 - 1.8 * y - 1.0 * z];
-  function cajaLab(a, b, c) {
-    const lineas = [];
-    const ar = (p, q) => lineas.push({ de: PL(p), a: PL(q), grosor: 'cuadricula' });
-    for (let x = 0; x <= a; x++) for (let y = 0; y <= b; y++) for (let z = 0; z <= c; z++) {
-      if (x < a) ar([x, y, z], [x + 1, y, z]);
-      if (y < b) ar([x, y, z], [x, y + 1, z]);
-      if (z < c) ar([x, y, z], [x, y, z + 1]);
-    }
-    const A = PL([0, 0, 0]), B = PL([a, b, c]), n = fact(a + b + c) / (fact(a) * fact(b) * fact(c));
-    return { ancho: 10, alto: 7, lineas, nodos: [{ id: 'A', x: A[0], y: A[1], t: 'A', r: 12, color: 'i' }, { id: 'B', x: B[0], y: B[1], t: 'B', r: 12, color: 'o' }],
-      pie: `${a + b + c}! / (${a}! · ${b}! · ${c}!) = ${f(n)}` };
-  }
-  const datosCaja = val => cajaLab(val.a, val.b, val.c);
-  const rutasCaja = val => fact(val.a + val.b + val.c) / (fact(val.a) * fact(val.b) * fact(val.c));
-  const mismaCaja = (x, y) => x.a === y.a && x.b === y.b && x.c === y.c;
-  // La caja de más rutas entre las que suman 6 pasos, buscada con la misma cuenta en todas las de la mesa.
-  const mejorDeSeis = () => { let m = 0; for (let a = 1; a <= 4; a++) for (let b = 1; b <= 3; b++) for (let c = 1; c <= 2; c++) if (a + b + c === 6) m = Math.max(m, rutasCaja({ a, b, c })); return m; };
-  const mesaCaja = {
-    id: 'caja-que-crece', titulo: 'La caja que se estira', pieza: 'rm-plano',
-    consigna: 'Arrastra B para cambiar el ancho y el alto; la esquina del fondo, para la profundidad. Compara las rutas mínimas.',
-    controles: [
-      { id: 'a', etiqueta: 'Ancho (x)', min: 1, max: 4, paso: 1, inicio: 2, decimales: 0, color: 'c-o' },
-      { id: 'b', etiqueta: 'Alto (y)', min: 1, max: 3, paso: 1, inicio: 1, decimales: 0, color: 'c-o' },
-      { id: 'c', etiqueta: 'Fondo (z)', min: 1, max: 2, paso: 1, inicio: 1, decimales: 0, color: 'c-o' },
-    ],
-    dibujo: val => ({ datos: datosCaja(val), estado: {} }),
-    lectura: val => [`Caja ${val.a} × ${val.b} × ${val.c}: `, plural(fact(val.a + val.b + val.c) / (fact(val.a) * fact(val.b) * fact(val.c)), 'ruta mínima', 'rutas mínimas')],
-    arrastres: [
-      { id: 'esquina-b', etiqueta: 'esquina B: ancho y alto', color: 'c-o',
-        donde: val => { const g = PLANO().geometria(datosCaja(val)), [x, y] = PL([val.a, val.b, val.c]); return { x: g.X(x), y: g.Y(y) }; },
-        mover: (pt, val) => { const g = PLANO().geometria(datosCaja(val)), x = (pt.x - g.X(0)) / g.k, y = (pt.y - g.Y(0)) / g.k;
-          return { a: (x - 1.2 - 1.2 * val.c) / 1.8, b: (6.4 - 1.0 * val.c - y) / 1.8 }; } },
-      { id: 'fondo', etiqueta: 'profundidad de la caja', color: 'c-o',
-        donde: val => { const g = PLANO().geometria(datosCaja(val)), [x, y] = PL([0, 0, val.c]); return { x: g.X(x), y: g.Y(y) }; },
-        mover: (pt, val) => { const g = PLANO().geometria(datosCaja(val)), x = (pt.x - g.X(0)) / g.k, y = (pt.y - g.Y(0)) / g.k;
-          // Proyección sobre la diagonal del fondo, (1,2; −1,0) por paso.
-          return { c: ((x - 1.2) * 1.2 - (y - 6.4) * 1.0) / (1.2 * 1.2 + 1.0 * 1.0) }; } },
-    ],
-    invitaciones: [
-      { texto: 'Arma una caja con exactamente 60 rutas mínimas.',
-        logrado: val => rutasCaja(val) === 60,
-        bien: '6 pasos con 3, 2 y 1 iguales: 6! / (3! · 2! · 1!) = 60.' },
-      { texto: 'Con 6 pasos en total, busca la caja de más rutas mínimas.',
-        logrado: val => val.a + val.b + val.c === 6 && rutasCaja(val) === mejorDeSeis(),
-        bien: 'Repartir parejo da más órdenes. ¿Pasa lo mismo con 5 pasos?' },
-      { texto: 'Guarda dos cajas de medidas distintas con las mismas rutas mínimas.',
-        logrado: (val, guardados) => guardados.some(x => guardados.some(y => !mismaCaja(x, y) && rutasCaja(x) === rutasCaja(y))),
-        bien: 'Importa cuántos pasos hay de cada clase, no cómo se llama cada dirección.' },
-      { texto: 'Guarda dos cajas iguales salvo el fondo: una con el triple de rutas.',
-        logrado: (val, guardados) => guardados.some(x => guardados.some(y => x.a === y.a && x.b === y.b && x.c !== y.c && rutasCaja(x) === 3 * rutasCaja(y))),
-        bien: 'Un paso de fondo más multiplica por (a + b + 2) / 2. ¿Cuándo duplica?' },
-    ],
-  };
-  // Mesa 3: armar la pila casilla por casilla; las vistas se calculan solas. Casos raros: una casilla vacía que no
+  // Mesa 3 (antes; «La caja que se estira» salió el 17 dic para dar lugar al taller de los cubos): armar la pila casilla por casilla; las vistas se calculan solas. Casos raros: una casilla vacía que no
   // cambia ninguna vista, o una torre escondida detrás de otra más alta.
   const CASILLAS = [0, 1, 2].flatMap(i => [0, 1, 2].map(c => [i, c]));
   const pilaDe = val => [0, 1, 2].map(i => [0, 1, 2].map(c => val[`h${i}${c}`]));
@@ -597,14 +543,176 @@
     ],
   };
 
+  // ---------- Mesa 5 (17 dic 2026): «El taller de los cubos» ----------
+  // Cinco casos sobre una mesa de trabajo, todos con las cuentas de nucleo/espacial3d.js (regla 1): un desarrollo que se
+  // pliega y deja ver qué caras quedan opuestas, un dado que rueda y deja en cada casilla el número de arriba, un cubo
+  // pintado que se separa en cubitos, un cubo que suelta la capa que se ve y una caja de acrílico que abre su tapa para
+  // que el camino de la hormiga quede recto. El control t avanza solo (pliega, rueda, separa, levanta, abre).
+  // Colores (regla 4): lo elegido y lo que se ve, naranja (c-o); su pareja, lo oculto y la partida, turquesa (c-i); lo
+  // que choca, carmín (c-h).
+  const CASOS_T = [['plegar', 'Plegar'], ['dado', 'Dado'], ['pintado', 'Pintado'], ['esquina', 'Esquina'], ['hormiga', 'Hormiga']];
+  const suave = t => { const x = Math.max(0, Math.min(1, (t - 0.08) / 0.84)); return x * x * (3 - 2 * x); };
+  const dO = t => ({ v: 'c-o', t }), dI = t => ({ v: 'c-i', t }), dH = t => ({ v: 'c-h', t });
+  const CARAS_TXT = k => (k === 1 ? 'cara' : 'caras');
+  // Plegar
+  const plegado = v => ES.plegar(ES.DESARROLLOS[v.n - 1].cuadros);
+  const chocan = r => r.normales.map((x, i) => r.normales.findIndex((y, j) => j !== i && y.join() === x.join()) >= 0);
+  function datosPlegar(v) {
+    const D = ES.DESARROLLOS[v.n - 1], r = ES.plegar(D.cuadros), fr = suave(v.t), q = r.pose(fr), elegida = v.k - 1;
+    const ch = chocan(r), op = r.cierra ? r.opuesta[elegida] : -1;
+    const tono = i => (ch[i] ? 'h' : i === elegida ? 'o' : i === op ? 'i' : 'papel');
+    const marcas = q.map((p, i) => {
+      const c = [0, 1, 2].map(j => (p[0][j] + p[2][j]) / 2), u = p[1].map((x, j) => x - p[0][j]), w = p[3].map((x, j) => x - p[0][j]);
+      const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];   // hacia arriba en el plano
+      const s = 0.16 * (1 - 2 * fr);
+      return { p: c.map((x, j) => x + n[j] * s), texto: ES.LETRAS[i], color: ch[i] ? 'c-h' : i === elegida ? 'c-o' : i === op ? 'c-i' : undefined };
+    });
+    const cols = Math.max(...D.cuadros.map(x => x[0])) + 1, filas = Math.max(...D.cuadros.map(x => x[1])) + 1;
+    return { marco: { mn: [0, 0, 0], mx: [cols, filas, 1.6] }, caras: q.map((p, i) => ({ p, tono: tono(i) })), marcas, vista: { giro: -20, inclinacion: 40 },
+      alt: `Desarrollo de seis cuadros (${D.nombre}) plegado al ${Math.round(fr * 100)} %. ${r.cierra ? `Caras opuestas: ${parejas(r)}.` : 'No arma un cubo: dos caras chocan.'}` };
+  }
+  const parejas = r => r.opuesta.map((j, i) => (i < j ? `${ES.LETRAS[i]} y ${ES.LETRAS[j]}` : '')).filter(Boolean).join(', ');
+  function lecturaPlegar(v) {
+    const r = plegado(v), e = v.k - 1;
+    if (!r.cierra) { const ch = chocan(r).map((x, i) => (x ? ES.LETRAS[i] : '')).filter(Boolean); return [`Desarrollo ${v.n}: `, dH(`${ch.join(' y ')} chocan`), ', no arma un cubo']; }
+    const otras = r.opuesta.map((j, i) => (i < j && i !== e && j !== e ? `${ES.LETRAS[i]}–${ES.LETRAS[j]}` : '')).filter(Boolean).join(', ');
+    return [`Desarrollo ${v.n}: `, dO(ES.LETRAS[e]), ' queda frente a ', dI(ES.LETRAS[r.opuesta[e]]), `; también ${otras}`];
+  }
+  // Dado
+  const pasosDado = v => ES.CAMINOS[v.k - 1].pasos.slice(0, v.n);
+  function datosDado(v) {
+    const pasos = pasosDado(v), s = v.n * Math.min(1, v.t / 0.9), r = ES.rodar(pasos, s), cas = ES.casillas(pasos), hechos = Math.floor(s + 1e-9);
+    const xs = cas.map(c => c[0]), ys = cas.map(c => c[1]);
+    return {
+      marco: { mn: [Math.min(...xs), Math.min(...ys), 0], mx: [Math.max(...xs) + 1, Math.max(...ys) + 1, 1.4] },
+      dado: { centro: r.centro, matriz: r.matriz, puntos: ES.DADO0 },
+      baldosas: cas.map((c, i) => ({ p: c, tono: i === 0 ? 'i2' : 'o2', ver: i <= hechos })),
+      marcas: cas.map((c, i) => ({ p: [c[0] + 0.5, c[1] + 0.02, 0.05], texto: String(ES.rodar(pasos, i).arriba), color: i === 0 ? 'c-i' : 'c-o', ver: i <= hechos })),
+      vista: { giro: -24, inclinacion: 38 },
+      alt: `Un dado común rueda ${plural(v.n, 'vuelco', 'vuelcos')} (camino ${ES.CAMINOS[v.k - 1].nombre}). En cada casilla queda escrito el número de arriba; al final, ${ES.rodar(pasos, v.n).arriba}.`,
+    };
+  }
+  const finalDado = v => ES.rodar(pasosDado(v), v.n);
+  // Pintado
+  const LUGAR = { 3: 'en las esquinas', 2: 'en las aristas', 1: 'en las caras' };
+  function datosPintado(v) {
+    const P = ES.pintado(v.n), sep = 0.9 * suave(v.t), n = v.n, m = (n - 1) / 2;
+    const centro = p => [p[0] + 0.5 + (p[0] - m) * sep, p[1] + 0.5 + (p[1] - m) * sep, p[2] + 0.5 + p[2] * sep];
+    const cubitos = P.celdas.map(c => ({ c: centro(c.p), caras: c.pintadas.map(x => (x ? 'o' : c.k === 0 ? 'i2' : 'papel')), tenue: n > 1 && c.k !== 0 && c.k !== v.k }));
+    const rep = P.celdas.find(c => c.k === (n === 1 ? 6 : v.k)), dentro = P.celdas.find(c => c.k === 0);
+    const marcas = [];
+    // Si la clase elegida no tiene cubitos (lado 2: ninguno con 1 cara), el rótulo va arriba del cubo y dice 0.
+    if (rep) marcas.push({ p: centro(rep.p).map((x, i) => x + (i === 2 ? 0.62 : 0)), texto: `${rep.k} ${CARAS_TXT(rep.k)}: ${P.porClase[rep.k]}`, color: 'c-o' });
+    else marcas.push({ p: [n / 2, n / 2, n + (n - 1) * sep + 0.4], texto: `${v.k} ${CARAS_TXT(v.k)}: 0`, color: 'c-o' });
+    if (dentro) marcas.push({ p: centro(dentro.p), texto: `0 caras: ${P.porClase[0]}`, color: 'c-i' });
+    const lo = 0.5 - (n - 1) * 0.45 - 0.5, hi = n + (n - 1) * 0.45;
+    return { marco: { mn: [lo, lo, 0], mx: [hi, hi, n + (n - 1) * 0.9] }, cubitos, marcas, vista: { giro: -30, inclinacion: 26 },
+      alt: `Cubo de lado ${n} pintado por fuera y cortado en ${n ** 3} cubitos: ${[3, 2, 1, 0].map(k => `${P.porClase[k]} con ${k} ${CARAS_TXT(k)} pintadas`).join(', ')}.` };
+  }
+  function lecturaPintado(v) {
+    const P = ES.pintado(v.n);
+    if (v.n === 1) return ['1³ = 1: el único cubito tiene ', dO('6 caras pintadas')];
+    return [`${v.n}³ = ${v.n ** 3}: `, dO(`${P.porClase[v.k]} con ${v.k} ${v.k === 1 ? 'cara pintada' : 'caras pintadas'}`), `, ${LUGAR[v.k]}`];
+  }
+  // Esquina
+  const DESDE = { 1: 'De frente', 2: 'De frente y de lado', 3: 'Desde la esquina' };
+  function datosEsquina(v) {
+    const E3 = ES.esquina(v.n, v.k), n = v.n, L = 1.25 * suave(v.t);
+    const dir = p => { const d = [0, 0, 0], l = [p[1] === 0, p[0] === n - 1, p[2] === n - 1]; if (l[0]) d[1] -= 1; if (v.k >= 2 && l[1]) d[0] += 1; if (v.k >= 3 && l[2]) d[2] += 1; const s = Math.hypot(...d) || 1; return d.map(x => x / s); };
+    const centro = c => { const d = c.visto ? dir(c.p) : [0, 0, 0]; return c.p.map((x, i) => x + 0.5 + d[i] * L); };
+    const cubitos = E3.celdas.map(c => ({ c: centro(c), tono: c.visto ? 'o' : 'i' }));
+    // Rótulos separados: «se ven» delante y abajo de la capa que se levanta; «ocultos», encima de lo que queda.
+    const vis = E3.celdas.filter(c => c.visto), oc = E3.celdas.filter(c => !c.visto);
+    const medio = cs => [0, 1].map(i => cs.reduce((s, c) => s + c.p[i] + 0.5, 0) / cs.length);
+    const mv = medio(vis), frente = Math.min(...vis.map(c => centro(c)[1]));
+    const marcas = [{ p: [mv[0], frente - 0.6, 0.3], texto: `se ven ${E3.vistos}`, color: 'c-o' }];
+    if (oc.length) { const mo = medio(oc); marcas.push({ p: [mo[0], mo[1], Math.max(...oc.map(c => c.p[2])) + 1.35], texto: `ocultos ${E3.ocultos}`, color: 'c-i' }); }
+    return { marco: { mn: [0, -1.3, 0], mx: [n + 1.3, n, n + 1.3] }, cubitos, marcas, vista: { giro: -30, inclinacion: 26 },
+      alt: `Cubo de lado ${n} hecho de ${n ** 3} cubitos. ${DESDE[v.k]} se ven ${E3.vistos}; quedan ocultos ${E3.ocultos}.` };
+  }
+  function lecturaEsquina(v) {
+    const E3 = ES.esquina(v.n, v.k);
+    return [`${DESDE[v.k]} se ven `, dO(String(E3.vistos)), ` de ${v.n ** 3}; ocultos `, dI(v.k === 3 && v.n > 1 ? `${v.n - 1}³ = ${E3.ocultos}` : String(E3.ocultos))];
+  }
+  // Hormiga
+  const cajaH = v => [v.n, 1, 2];
+  function datosHormiga(v) {
+    const H = ES.hormiga(cajaH(v), v.k), fr = suave(v.t), P = H.pose(fr), [a, b, c] = H.dims;
+    const CARAS = { frente: [[0, 0, 0], [a, 0, 0], [a, 0, c], [0, 0, c]], atras: [[0, b, 0], [a, b, 0], [a, b, c], [0, b, c]],
+      izquierda: [[0, 0, 0], [0, b, 0], [0, b, c], [0, 0, c]], derecha: [[a, 0, 0], [a, b, 0], [a, b, c], [a, 0, c]], techo: [[0, 0, c], [a, 0, c], [a, b, c], [0, b, c]] };
+    const tapa = H.caras[1].map(p => p.join()).sort().join(';');
+    const fijas = Object.values(CARAS).filter(q => q.map(p => p.join()).sort().join(';') !== tapa);
+    const caras = fijas.map(p => ({ p, tono: 'papel' })).concat([{ p: P.cara2, tono: 'o2' }]);
+    // La hormiga avanza por el camino con el mismo t: primera cara, cruce y la tapa que se abre.
+    const l1 = Math.hypot(...H.cruce), l2 = Math.hypot(...P.B.map((x, i) => x - P.cruce[i])), s = v.t * (l1 + l2);
+    const hor = s <= l1 ? H.cruce.map(x => x * s / l1) : P.cruce.map((x, i) => x + (P.B[i] - x) * (s - l1) / l2);
+    const abierta = Math.max(...H.pose(1).cara2.flat().map(Math.abs)), lim = H.pose(1).cara2;
+    return {
+      marco: { mn: [0, 0, 0].map((x, i) => Math.min(x, ...lim.map(p => p[i]))), mx: [a, b, c].map((x, i) => Math.max(x, ...lim.map(p => p[i]), abierta * 0)) },
+      caras, vidrio: true,
+      tramos: [{ de: H.A, a: H.cruce, color: 'c-o' }, { de: P.cruce, a: P.B, color: 'c-o' }],
+      marcas: [{ p: [-0.2, -0.2, 0.15], texto: 'A', color: 'c-i' }, { p: P.B.map(x => x + 0.18), texto: 'B', color: 'c-o' },
+        { p: P.B.map((x, i) => (x + P.cruce[i]) / 2 + (i === 2 ? 0.25 : 0)), texto: `√${H.largo2}`, color: 'c-o' }],
+      hormiga: hor, vista: { giro: -34, inclinacion: 24 },
+      alt: `Caja de ${a} × ${b} × ${c}. La hormiga va de A a B por la ruta ${v.k}, que mide √${H.largo2}; abierta la tapa, el camino es una recta.`,
+    };
+  }
+  function lecturaHormiga(v) {
+    const H = ES.hormiga(cajaH(v), v.k), m = Math.min(...H.rutas);
+    return [`Ruta ${v.k}: `, dO(`√${H.largo2} ≈ ${f(H.largo)}`), H.mejor.includes(v.k) ? ', la más corta' : `; la más corta mide √${m}`];
+  }
+  const DATOS_T = { plegar: datosPlegar, dado: datosDado, pintado: datosPintado, esquina: datosEsquina, hormiga: datosHormiga };
+  const LECTURA_T = {
+    plegar: lecturaPlegar, pintado: lecturaPintado, esquina: lecturaEsquina, hormiga: lecturaHormiga,
+    dado: v => [`Tras ${plural(v.n, 'vuelco', 'vuelcos')}, arriba queda el `, dO(String(finalDado(v).arriba)), `; abajo, el ${finalDado(v).abajo}`],
+  };
+  const mejorH = v => ES.hormiga(cajaH(v), v.k).mejor.includes(v.k);
+  const mesaTaller3d = {
+    id: 'taller-de-cubos', titulo: 'El taller de los cubos', pieza: 'rm-taller-3d',
+    consigna: 'Elige un caso y gira la mesa con el dedo. Número: desarrollo, vuelcos o tamaño. Elige: la cara, el camino o la ruta.',
+    controles: [
+      { id: 'caso', etiqueta: 'Caso', opciones: CASOS_T.map(([valor, texto]) => ({ valor, texto })) },
+      { id: 'n', etiqueta: 'Número', color: 'c-o', min: 1, max: 6, paso: 1, inicio: 3, decimales: 0 },
+      { id: 'k', etiqueta: 'Elige', color: 'c-o', min: 1, max: 3, paso: 1, inicio: 1, decimales: 0 },
+      { id: 't', etiqueta: 'Avance', min: 0, max: 1, paso: 0.02, inicio: 0, decimales: 2, auto: { velocidad: 0.22, modo: 'rebota' } },
+    ],
+    dibujo: v => ({ datos: DATOS_T[v.caso](v), estado: {} }),
+    lectura: v => LECTURA_T[v.caso](v),
+    // Retos: todo lo comprueba el mismo motor que dibuja (nucleo/espacial3d.js).
+    invitaciones: [
+      { texto: 'Busca el desarrollo de seis cuadros que no arma un cubo.',
+        logrado: v => v.caso === 'plegar' && !plegado(v).cierra,
+        bien: 'Dos cuadros quieren ser la misma tapa: no todo grupo de seis cuadros se cierra.',
+        pista: 'Caso Plegar: recorre los números y mira qué caras se ponen rojas.' },
+      { texto: 'Haz que el dado vuelva a su casilla de partida con otra cara arriba.',
+        logrado: v => v.caso === 'dado' && finalDado(v).casilla.join() === '0,0' && v.n > 0 && finalDado(v).arriba !== ES.DADO0.arriba,
+        bien: 'Volvió al mismo lugar, pero girado: cada vuelco se acumula aunque el camino se cierre.',
+        pista: 'Caso Dado, camino 3 (la vuelta), con 4 vuelcos.' },
+      { texto: 'Corta un cubo que tenga 24 cubitos con 2 caras pintadas y míralos.',
+        logrado: v => v.caso === 'pintado' && v.k === 2 && ES.pintado(v.n).porClase[2] === 24,
+        bien: 'Cada una de las 12 aristas deja n − 2 cubitos con 2 caras: 12 · 2 = 24.',
+        pista: 'Caso Pintado, Elige en 2, y sube el número hasta que la lectura diga 24.' },
+      { texto: 'Desde la esquina, haz que se vean más de 50 cubitos.',
+        logrado: v => v.caso === 'esquina' && v.k === 3 && ES.esquina(v.n, 3).vistos > 50,
+        bien: 'Los ocultos forman otro cubo, de un cubito menos por lado: n³ − (n − 1)³.',
+        pista: 'Caso Esquina, Elige en 3, y sube el número.' },
+      { texto: 'Guarda dos cajas de la hormiga donde la ruta más corta sea distinta.',
+        logrado: (v, guardados) => guardados.some(x => x.caso === 'hormiga' && mejorH(x) && guardados.some(y => y.caso === 'hormiga' && mejorH(y) && y.k !== x.k)),
+        bien: 'Gana la ruta que deja sola la medida más larga de la caja.',
+        pista: 'Caso Hormiga: con número 1 gana una ruta; con número 3, otra. Guarda cada una.' },
+    ],
+  };
+
   return {
     unidad: 'razonamiento-matematico.rutas-y-visualizacion-espacial',
     version: '0.3.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-tablero.js', '/nucleo/kit/piezas/rm-plano.js', '/plantillas/cubitos-pintados/motor.js', '/nucleo/kit/piezas/rm-cubitos-3d.js'],
-    // Laboratorio: dos mesas 3D (la pila que gira con sus vistas en las paredes y la caja que gira con una ruta), dos
-    // cruces cerrados que se arrastran, la caja que se estira en tres direcciones y la pila que se arma casilla por
-    // casilla con sus vistas calculadas.
+    requiere: ['/nucleo/kit/piezas/rm-tablero.js', '/nucleo/kit/piezas/rm-plano.js', '/plantillas/cubitos-pintados/motor.js', '/nucleo/kit/piezas/rm-cubitos-3d.js',
+      '/nucleo/espacial3d.js', '/nucleo/kit/piezas/rm-taller-3d.js'],
+    // Laboratorio: tres mesas 3D (el taller de los cubos con sus cinco casos, la pila que gira con sus vistas en las
+    // paredes y la caja que gira con una ruta), dos cruces cerrados que se arrastran y la pila que se arma casilla por
+    // casilla con sus vistas calculadas. «La caja que se estira» (caja-que-crece, plana) salió el 17 dic: el tope es de
+    // cinco mesas y «La caja que gira» cuenta lo mismo en 3D.
     // Glosario: los términos que esta unidad estrena en el curso (los demás vienen de unidades anteriores).
     glosario: [
       { termino: 'ruta mínima', formas: ['ruta mínima', 'rutas mínimas'],
@@ -631,6 +739,9 @@
       { termino: 'vista de planta', formas: ['vista de planta', 'planta'],
         def: 'Lo que se ve de un cuerpo mirado desde arriba: dice qué casillas del piso están ocupadas.',
         ver: ['vista'] },
+      { termino: 'desarrollo', formas: ['desarrollo', 'desarrollos'],
+        def: 'Figura plana de cuadros unidos por sus lados que, doblada por esas uniones, arma un cuerpo como el cubo.',
+        ejemplo: 'Una cruz de seis cuadros se dobla y cierra un cubo.', ver: ['caras opuestas'] },
       { termino: 'dodecaedro',
         def: 'Cuerpo de 12 caras iguales; cada cara es un pentágono regular.',
         ejemplo: 'Tiene 20 vértices y 30 aristas: 20 − 30 + 12 = 2.', ver: ['arista'] },
@@ -638,7 +749,7 @@
         def: 'Recorrido que pasa una sola vez por cada punto de una red y termina en el punto de partida.',
         ver: ['dodecaedro'] },
     ],
-    laboratorio: [mesaPila3d, mesaCaja3d, mesaCierres, mesaCaja, mesaPila],
+    laboratorio: [mesaTaller3d, mesaPila3d, mesaCaja3d, mesaCierres, mesaPila],
     historia: {
       texto: 'En 1857, William Hamilton presentó el juego icosiano: recorrer las aristas de un dodecaedro visitando cada vértice una vez y volver al inicio: un ciclo hamiltoniano. Es otra pregunta que la de Euler, que pide pasar una vez por cada arista. Leer qué prohíbe repetir una consigna cambia el problema.',
       pregunta: '¿Qué no se puede repetir: puntos o caminos?',
@@ -647,10 +758,10 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'taller-de-cubos': ['vistas', 'rutas-en-el-espacio'],
       'pila-que-gira': ['vistas'],
       'caja-que-gira': ['rutas-en-el-espacio'],
       'dos-cierres': ['rutas-en-el-plano'],
-      'caja-que-crece': ['rutas-en-el-espacio'],
       'arma-la-pila': ['vistas'],
     },
     ideas: [plano, espacio, vistas],
