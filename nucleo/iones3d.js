@@ -20,7 +20,7 @@
   const abajo = s => s.replace(/\d/g, x => SUB[+x]);
   const lindo = s => { const [c, z] = s.split('^'); return abajo(c) + (z ? z.replace(/./g, x => SUP[x] || x) : ''); };
   const base = caso => { const [c, a] = IONES[caso], r = motor().formulaDeIones(c, a); return { r, cation: lindo(c), anion: lindo(a), zc: r.cargaPorCation, za: r.cargaPorAnion, nombre: motor().nombrar(r.formula).tradicional }; };
-  const ANCHO = 3.4, ALTO = 0.42, JUNTO = 0.44, LEJOS = 1.15;
+  const ANCHO = 3.4, ALTO = 0.5, JUNTO = 0.44, LEJOS = 1.15;
   // Cuánto se acercaron las filas (0 separadas, 1 juntas): llegan en el primer 30 %, esperan y se sueltan en el último 8 %.
   const suave = x => { const y = Math.max(0, Math.min(1, x)); return y * y * (3 - 2 * y); };
   const acerca = t => (t > 0.92 ? 1 - suave((t - 0.92) / 0.08) : suave(t / 0.3));
@@ -28,7 +28,7 @@
     const caso = IONES[v.caso] ? v.caso : 'caoh2', b = base(caso), nc = v.nc, na = v.na;
     const mas = nc * b.zc, menos = na * b.za, suma = mas + menos, neutra = suma === 0;
     const formula = abajo(b.r.formula), simple = neutra && nc === b.r.nCation;
-    const u = Math.min(0.5, ANCHO / (MAX * Math.max(b.zc, -b.za))), x0 = -u * Math.max(mas, -menos) / 2, q = acerca(v.t || 0);
+    const u = Math.min(0.62, ANCHO / (MAX * Math.max(b.zc, -b.za))), x0 = -u * Math.max(mas, -menos) / 2, q = acerca(v.t || 0);
     const fila = (n, z) => Array.from({ length: n }, (_, i) => ({ x: x0 + u * z * (i + 0.5), ancho: u * z, cargas: Array.from({ length: z }, (_, j) => x0 + u * (z * i + j + 0.5)) }));
     const junta = q > 0.98;
     return {

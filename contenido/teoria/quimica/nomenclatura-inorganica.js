@@ -1830,7 +1830,7 @@
   const i3 = v => iones3d().escena(v);
   const mesaIones3d = {
     id: 'iones-3d', titulo: 'Los iones que calzan', pieza: 'quim-iones-3d',
-    consigna: 'Cada carga + es un perno y cada carga −, un hueco. Pon iones hasta que todo calce y aparecerá la sustancia. Gira para ver qué sobra. Es un modelo para contar cargas: los iones no tienen pernos.',
+    consigna: 'En este modelo, cada carga + es un perno y cada carga −, un hueco. Pon iones hasta que calcen. Gira para ver qué sobra.',
     controles: [
       { id: 'caso', etiqueta: 'Sustancia', inicio: 'caoh2', opciones: [{ valor: 'caoh2', texto: 'Cal' }, { valor: 'nacl', texto: 'Sal' }, { valor: 'caco3', texto: 'Tiza' }, { valor: 'al2o3', texto: 'Lija' }, { valor: 'h2so4', texto: 'Batería' }] },
       { id: 'nc', etiqueta: 'cationes', color: 'c-o', min: 1, max: 3, paso: 1, inicio: 1, decimales: 0 },
@@ -1846,7 +1846,7 @@
       { texto: 'Haz calzar los iones de la cal, el hidróxido de calcio.', logrado: v => v.caso === 'caoh2' && i3(v).neutra,
         bien: 'El Ca²⁺ tiene dos pernos y cada OH⁻, un hueco: hacen falta dos OH⁻.', pista: 'Cuenta los pernos del calcio: cada uno necesita un hueco.' },
       { texto: 'Haz calzar los iones de la lija, el óxido de aluminio.', logrado: v => v.caso === 'al2o3' && i3(v).neutra,
-        bien: 'Dos Al³⁺ dan +6 y tres O²⁻ dan −6: la fórmula es Al₂O₃.', pista: 'Busca un número de cargas que se pueda formar de tres en tres y de dos en dos.' },
+        bien: 'Dos Al³⁺ dan +6 y tres O²⁻ dan −6: la fórmula es Al₂O₃.', pista: 'Busca un total que salga sumando de 3 en 3 y también de 2 en 2.' },
       { texto: 'Haz calzar los iones del ácido de la batería.', logrado: v => v.caso === 'h2so4' && i3(v).neutra,
         bien: 'El SO₄²⁻ tiene dos huecos y cada H⁺, un perno: la fórmula es H₂SO₄.', pista: 'Aquí el anión tiene más carga que el catión.' },
       { texto: 'Deja sin pareja justo dos huecos.', logrado: v => i3(v).suma === -2,

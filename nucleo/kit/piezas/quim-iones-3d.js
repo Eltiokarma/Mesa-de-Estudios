@@ -3,7 +3,7 @@
  * catión (naranja) lleva un perno por carga y cada anión (turquesa), un hueco por carga; las filas se acercan solas. Si
  * todo calza, atrás aparece la sustancia: salero, pizarra con tizas, balde de cal, lija o batería. No calcula nada
  * (regla 1): recibe `datos` de nucleo/iones3d.js. Los objetos son de prueba (data-prueba en el respaldo).
- * Los tres rótulos van sobre el eje de giro, a distinta altura: así no se pisan al girar. La pared es un plano de una sola
+ * Las dos cuentas quedan siempre del lado de quien mira y el resultado, arriba: no se pisan al girar. La pared es un plano de una sola
  * cara: vista desde atrás no se dibuja y no tapa.
  */
 (function (root, fabrica) {
@@ -21,7 +21,7 @@
     vidrio: '#dfe9ee', metal: '#9aa4ae', oscuro: '#3a3f47', blanco: '#f7f5f0', pizarra: '#3f5a4c', marco: '#b98d5c',
     balde: '#7f8b97', adobe: '#c9a58c', mango: '#d9bd8c', lija: '#7a6a5e', madera: '#dcc199', bateria: '#4a505a', tapa: '#6d7480', etiqueta: '#f0e3b0',
   };
-  const VISTA = { giro: -28, inclinacion: 27 }, YC = 1.0;
+  const VISTA = { giro: -28, inclinacion: 27 }, YC = 0.95;
   const vistaDe = d => d.vista || VISTA;
   const alt = d => d.alt || 'Iones que calzan por sus cargas, en 3D: se gira con el dedo.';
   const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -84,16 +84,17 @@
     plano: d => dibujar(d),
     vista: d => vistaDe(d),
     clave: d => JSON.stringify([d.escena, d.vista || null]),
-    distancia: d => d.distancia || 8.6,
+    distancia: d => d.distancia || 7.9,
     construir(T, grupo, d, e, h) {
       const osc = h.oscuro(), color = c => h.varCss(`--${c}`, VAR[c]), mat = (c, o) => h.material(c, o);
       const malla = (geo, c, pos, rot, padre, op) => { const m = new T.Mesh(geo, mat(c, op ? { transparent: true, opacity: op } : undefined)); m.position.set(...pos); if (rot) m.rotation.set(...rot); (padre || grupo).add(m); return m; };
       const raiz = new T.Group(); raiz.position.y = -YC; grupo.add(raiz);
       // El taller: tablero, tarima del fondo y pared con zócalo (una sola cara).
-      malla(new T.BoxGeometry(4.4, 0.12, 3.7), OBJ.mesa, [0, -0.06, -0.25], null, raiz);
+      const tablero = malla(new T.BoxGeometry(3.9, 0.12, 3.5), OBJ.mesa, [0, -0.06, -0.2], null, raiz);
       malla(new T.BoxGeometry(2.7, 0.16, 1.25), OBJ.base, [0, 0.08, -1.2], null, raiz);
-      malla(new T.PlaneGeometry(4.4, 2.5), osc ? OBJ.paredOsc : OBJ.pared, [0, 1.25, -2.08], null, raiz);
-      malla(new T.PlaneGeometry(4.4, 0.4), osc ? OBJ.zocaloOsc : OBJ.zocalo, [0, 0.2, -2.07], null, raiz);
+      const pared = (w, a, c, y, z) => { const m = new T.Mesh(new T.PlaneGeometry(w, a), new T.MeshBasicMaterial({ color: new T.Color(c) })); m.position.set(0, y, z); raiz.add(m); return m; };
+      pared(3.7, 2.1, osc ? OBJ.paredOsc : OBJ.pared, 1.05, -1.93);
+      pared(3.7, 0.4, osc ? OBJ.zocaloOsc : OBJ.zocalo, 0.2, -1.92);
       const A = d.alto, F = 0.4;
       const fila = (l, c) => { const g = new T.Group(); g.userData.dice = true; raiz.add(g); for (const b of l) malla(new T.BoxGeometry(b.ancho - 0.04, A, F), color(c), [b.x, A / 2, 0], null, g); return g; };
       const an = fila(d.aniones, 'c-i'), ca = fila(d.cationes, 'c-o'), r = Math.min(0.11, d.u * 0.27);
@@ -115,10 +116,15 @@
           : new T.TorusGeometry(m[0], m[1], 8, h.SEG, tipo === 'asa' ? Math.PI : Math.PI * 2);
         malla(geo, OBJ[c], pos, rot, ob, op);
       }
-      const V = y => new T.Vector3(0, y - YC, 0);
-      h.etiqueta(V(2.85), d.rotulos.arriba, d.neutra ? {} : { color: 'c-h' });
-      h.etiqueta(V(0.82), d.rotulos.anion, { color: 'c-i' });
-      h.etiqueta(V(-0.95), d.rotulos.cation, { color: 'c-o' });
+      // Arriba, sobre el eje de giro, el resultado. Abajo, siempre del lado de quien mira, las dos cuentas: se reubican en
+      // cada cuadro (al girar con el dedo no se llama a mover) y así no se pisan ni quedan detrás de la figura.
+      const V = (x, y, z) => new T.Vector3(x, y - YC, z);
+      h.etiqueta(V(0, 2.72, 0), d.rotulos.arriba, d.neutra ? {} : { color: 'c-h' });
+      const eC = h.etiqueta(V(-0.8, 0.1, 1.9), d.rotulos.cation, { color: 'c-o' }), eA = h.etiqueta(V(0.8, 0.1, 1.9), d.rotulos.anion, { color: 'c-i' });
+      tablero.onBeforeRender = () => {
+        const g = grupo.rotation.y, c = Math.cos(g), s = Math.sin(g), en = x => V(x * c - 2.1 * s, 0.1, x * s + 2.1 * c);
+        h.moverEtiqueta(eC, en(-0.8)); h.moverEtiqueta(eA, en(0.8));
+      };
       grupo.userData.vivos = { an, ca, ob, antes: null };
       SPEC.mover(T, grupo, d);
       return { tocables: [an, ca, ob], aria: alt(d) };
