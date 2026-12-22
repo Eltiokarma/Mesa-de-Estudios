@@ -35,3 +35,9 @@ test('las bolitas son los átomos de la fórmula y no se enciman', () => {
     b.forEach((p, j) => b.slice(j + 1).forEach(q => assert.ok(Math.hypot(p[0] - q[0], p[2] - q[2]) > 0.96)));
   });
 });
+test('los rótulos que se pisan se separan, y los que no, no se mueven', () => {
+  const c = [{ x: 100, y: 100, w: 90, h: 22 }, { x: 120, y: 104, w: 90, h: 22 }, { x: 110, y: 90, w: 90, h: 22 }, { x: 260, y: 100, w: 60, h: 22 }];
+  const y = P.separar(c);
+  assert.equal(y[1], 104); assert.equal(y[3], 100);
+  for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) assert.ok(Math.abs(c[i].x - c[j].x) >= (c[i].w + c[j].w) / 2 || Math.abs(y[i] - y[j]) >= 22, `${i} y ${j}`);
+});

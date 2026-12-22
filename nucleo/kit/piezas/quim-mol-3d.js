@@ -100,6 +100,21 @@
     rot.forEach(r => texto(...r));
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(alt(d)).replace(/"/g, '&quot;')} Vista plana." class="kit-svg" font-family="inherit">${partes.join('')}</svg>`;
   }
+  // Rótulos que se pisan: de abajo hacia arriba, cada uno sube hasta quedar libre. Cajas { x, y, w, h } en píxeles, con (x, y)
+  // al centro; devuelve la y de cada una. Solo se mueve el rótulo, nunca un objeto.
+  function separar(cajas) {
+    const y = cajas.map(c => c.y), puestos = [];
+    cajas.map((c, i) => i).sort((a, b) => cajas[b].y - cajas[a].y || a - b).forEach(i => {
+      const c = cajas[i];
+      for (let v = 0; v <= puestos.length; v++) {
+        const j = puestos.find(q => Math.abs(cajas[q].x - c.x) < (cajas[q].w + c.w) / 2 + 2 && Math.abs(y[q] - y[i]) < (cajas[q].h + c.h) / 2 + 1);
+        if (j === undefined) break;
+        y[i] = y[j] - (cajas[j].h + c.h) / 2 - 2;
+      }
+      puestos.push(i);
+    });
+    return y;
+  }
   const rotGas = g => `O₂ ${Kit.formatear(g.litros, 1)} L`;
 
   // Mientras no cambien las cantidades ni la sustancia, el tiempo solo mueve (gas y lupa).
@@ -126,21 +141,29 @@
         puntos.forEach((p, i) => { obj.position.copy(V(p)); obj.rotation.set(0, 0, 0); obj.scale.set(1, 1, 1); obj.updateMatrix(); x.setMatrixAt(i, obj.matrix); });
         x.instanceMatrix.needsUpdate = true; grupo.add(x); return x;
       };
+      const rotulos = [], rotular = (p, t, o) => { const pos = V(p); rotulos.push({ el: h.etiqueta(pos, t, o || {}), pos }); };
+      // Granos en las caras de la sal y del azúcar (puntos, sin mallas).
+      const granos = (p, t, c) => {
+        const q = [], g = i => { const x = Math.sin(i * 91.7) * 43758.5; return x - Math.floor(x) - 0.5; };
+        for (let i = 0; i < 260; i++) { const e = i % 3, w = [g(i), g(i + 0.31), g(i + 0.67)]; w[e] = i % 2 ? 0.503 : -0.503; q.push(V([p[0] + w[0] * t[0], p[1] + w[1] * t[1], p[2] + w[2] * t[2]])); }
+        grupo.add(new T.Points(new T.BufferGeometry().setFromPoints(q), new T.PointsMaterial({ color: new T.Color(c), size: 0.028 })));
+      };
+      const aristas = (p, t, c) => { const l = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(t[0] * k, t[1] * k, t[2] * k)), new T.LineBasicMaterial({ color: new T.Color(c) })); l.position.copy(V(p)); grupo.add(l); };
       const tocables = [], dice = (o, t) => { o.userData.texto = t; o.userData.dice = true; tocables.push(o); };
       // La bodega: mostrador de madera con canto oscuro, pared de losetas y una repisa con frascos. La pared solo se ve de
       // frente: al girar por detrás no tapa el mostrador.
       const s = sala(d), zp = -s.fondo / 2, u = d.caso === 'gas' ? 3 : 1;
-      caja([s.x, -0.4 * u, 0], [s.ancho, 0.8 * u, s.fondo], OBJ.madera); caja([s.x, -1.1 * u, 0], [s.ancho * 0.97, 0.6 * u, s.fondo * 0.95], OBJ.canto);
+      const tabla = caja([s.x, -0.4 * u, 0], [s.ancho, 0.8 * u, s.fondo], OBJ.madera); tabla.frustumCulled = false; caja([s.x, -1.1 * u, 0], [s.ancho * 0.97, 0.6 * u, s.fondo * 0.95], OBJ.canto);
       const par = pon(new T.PlaneGeometry(s.ancho * 1.5 * k, s.pared * k), mat(OBJ.pared), [s.x, s.pared / 2, zp]); par.material.side = T.FrontSide; if (par.material.emissive && !osc) par.material.emissive.set('#4c524e');
       const jt = [], paso = 2.5 * u;
       const an = s.ancho * 0.75;
       for (let y = paso; y < s.pared; y += paso) jt.push([s.x - an, y, zp + 0.04], [s.x + an, y, zp + 0.04]);
       for (let x = s.x - an + paso; x < s.x + an; x += paso) jt.push([x, 0, zp + 0.04], [x, s.pared, zp + 0.04]);
-      lineas(jt, OBJ.junta);
+      const deAtras = [par, lineas(jt, OBJ.junta)];      // se esconden juntas cuando se mira por detrás de la pared
       const yr = s.pared - 4.6 * u, frascos = [-9.5, -7.4, -5.3, 5.3, 7.4, 9.5].map(x => s.x + x * s.ancho / 25);
-      caja([s.x, yr, zp + 1.1 * u], [s.ancho * 0.94, 0.35 * u, 2.2 * u], OBJ.repisa);
-      varias(new T.CylinderGeometry(0.8 * u * k, 0.8 * u * k, 2 * u * k, 14), mat(OBJ.frasco), frascos.map(x => [x, yr + 1.17 * u, zp + 1.1 * u]));
-      varias(new T.CylinderGeometry(0.84 * u * k, 0.84 * u * k, 0.4 * u * k, 14), mat(OBJ.tapa), frascos.map(x => [x, yr + 2.35 * u, zp + 1.1 * u]));
+      deAtras.push(caja([s.x, yr, zp + 1.1 * u], [s.ancho * 0.94, 0.35 * u, 2.2 * u], OBJ.repisa));
+      deAtras.push(varias(new T.CylinderGeometry(0.8 * u * k, 0.8 * u * k, 2 * u * k, 14), mat(OBJ.frasco), frascos.map(x => [x, yr + 1.17 * u, zp + 1.1 * u])));
+      deAtras.push(varias(new T.CylinderGeometry(0.84 * u * k, 0.84 * u * k, 0.4 * u * k, 14), mat(OBJ.tapa), frascos.map(x => [x, yr + 2.35 * u, zp + 1.1 * u])));
 
       const vivos = { gas: null, lupas: [] };
       for (const i of lista(d.items)) {
@@ -169,6 +192,10 @@
           const c = caja([x, y + a / 2, z], [L, a, L], OBJ[i.sus], i.sus === 'H2O' ? { transparent: true, opacity: 0.82 } : undefined);
           if (c.material.shininess !== undefined && (i.sus === 'Fe' || i.sus === 'Cu')) { c.material.shininess = 90; c.material.specular = new T.Color('#8a8a8a'); }
           dice(c, `${i.nombre}: ${Kit.formatear(i.n, 2)} mol, ${Kit.formatear(i.masa, 1)} g, ${Kit.formatear(i.volumen, 1)} mL.`);
+          if (i.sus === 'NaCl') granos([x, y + a / 2, z], [L, a, L], '#c9958a');
+          if (i.sus === 'C12H22O11') granos([x, y + a / 2, z], [L, a, L], '#b9ae97');
+          if (i.sus === 'Fe') aristas([x, y + a / 2, z], [L, a, L], '#c9d0d6');
+          if (i.sus === 'Cu') aristas([x, y + a / 2, z], [L, a, L], '#f3c3a4');
           if (i.sus === 'H2O') caja([x, y + (a + 0.5) / 2, z], [L + 0.24, a + 0.5, L + 0.24], OBJ.vidrio, vidrio(0.28));
           // Una marca violeta por cada mol que cabe en la columna.
           if (d.caso !== 'gas') {
@@ -178,7 +205,7 @@
           }
         }
         const c = colorRotulo(d);
-        h.etiqueta(V(lugarRotulo(d, i)), i.rotulo, c ? { color: c } : {});
+        rotular(lugarRotulo(d, i), i.rotulo, c ? { color: c } : {});
       }
       if (d.gas) {
         const g = d.gas, geo = new T.BoxGeometry(g.lado * k, g.alto * k, g.lado * k), p = V([0, g.alto / 2, 0]);
@@ -187,7 +214,7 @@
         const ed = new T.LineSegments(new T.EdgesGeometry(geo), new T.LineBasicMaterial({ color: new T.Color(tinta) })); ed.position.copy(p); grupo.add(ed);
         const im = new T.InstancedMesh(new T.SphereGeometry(g.r * 0.72 * k, 10, 7), mat(elem('O')), g.moleculas.length * 2); im.frustumCulled = false; grupo.add(im);
         vivos.gas = im;
-        h.etiqueta(V([0, g.alto + 3, 0]), rotGas(g));
+        rotular([0, g.alto + 3, 0], rotGas(g));
         // Pelota de fútbol (22 cm): cuero claro y sus doce parches, en los vértices de un icosaedro.
         const B = d.balon, cb = [31, B, -4];
         const bal = pon(new T.SphereGeometry(B * k, h.SEG, 16), mat(OBJ.cuero), cb); dice(bal, 'Una pelota de fútbol, de 22 cm de diámetro, para comparar tamaños.');
@@ -203,8 +230,23 @@
         const mk = []; for (let y = 1; y <= 10; y++) { const w = y % 5 ? 0.35 : 0.7; mk.push([x - w, 0.3 + y, TUBO.z + TUBO.r + 0.02], [x + w, 0.3 + y, TUBO.z + TUBO.r + 0.02]); } lineas(mk, OBJ.tapa);
         caja([x, 0.12, 4], [5.9, 0.24, 5.9], OBJ.bandeja);
         dice(varias(new T.SphereGeometry((RADIO[q.el] || 0.48) * k, 14, 10), mat(c), bolitas(d, q, i)), `${q.el}: ${rotAt(q)} en cada ${d.bonita}.`);
-        h.etiqueta(V([x, TUBO.alto + 1.4, TUBO.z]), rotEl(q)); h.etiqueta(V([x, 0, 7.9]), rotAt(q));
+        rotular([x, TUBO.alto + 1.4, TUBO.z], rotEl(q)); rotular([x, 0, 7.9], rotAt(q));
       });
+      // Antes de cada cuadro, con la vista del momento, se separan los rótulos que se pisarían.
+      tabla.onBeforeRender = (r, esc3, camara) => {
+        const W = r.domElement.clientWidth, H = r.domElement.clientHeight, nd = []; if (!W || !H) return;
+        const deFrente = grupo.worldToLocal(camara.position.clone()).z > V([0, 0, zp]).z;
+        deAtras.forEach(o => { o.visible = deFrente; });
+        const cs = rotulos.map((q, i) => {
+          if (!q.w) { q.w = q.el.offsetWidth; q.h = q.el.offsetHeight; }
+          const v = nd[i] = grupo.localToWorld(q.pos.clone()).project(camara);
+          return { x: Math.max(q.w / 2 + 2, Math.min(W - q.w / 2 - 2, (v.x + 1) / 2 * W)), y: Math.max(q.h / 2 + 2, Math.min(H - q.h / 2 - 2, (1 - v.y) / 2 * H)), w: q.w, h: q.h };
+        });
+        separar(cs).forEach((y, i) => {
+          const q = rotulos[i]; if (Math.abs(y - cs[i].y) < 0.5) { h.moverEtiqueta(q.el, q.pos); return; }
+          nd[i].y = 1 - 2 * y / H; h.moverEtiqueta(q.el, grupo.worldToLocal(nd[i].unproject(camara)));
+        });
+      };
       grupo.userData.vivos = vivos;
       SPEC.mover(T, grupo, d, e, h);
       return { tocables, aria: alt(d) };
@@ -227,5 +269,5 @@
     },
   };
   const montar = (el, op) => Kit.vivo3d.montar(el, SPEC, op);
-  return { id: 'quim-mol-3d', dibujar, alt, montar, girar, forma, OBJ, VAR, bolitas, SPEC };
+  return { id: 'quim-mol-3d', dibujar, alt, montar, girar, forma, OBJ, VAR, bolitas, separar, SPEC };
 });
