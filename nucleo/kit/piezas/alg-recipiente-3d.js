@@ -110,8 +110,8 @@
       const punto = pon(new T.SphereGeometry(0.85 * K, 16, 12), tinta);
       const guiaH = barra(V3(0, 0, 0), V3(1, 0, 0), 0.16, cv('c-i')), guiaV = barra(V3(0, 0, 0), V3(0, 1, 0), 0.16, cv('c-o'));
       const et = (p, t, c) => h.etiqueta(V3(...p), t, { color: c });
-      const eV = et([xDe(d.V), -2.8, 0.6], d.rotV, 'c-o'), eH = et([-1, 0, 0.6], d.rotH, 'c-i');
-      et([X0 + 10.4, -6.6, 0.6], d.rotDom, 'c-o'); et([X0 + 10.4, 25.6, 0.6], d.rotRan, 'c-i');
+      const eV = et([xDe(d.V), -2.2, 0.6], d.rotV, 'c-o'), eH = et([-1, 0, 0.6], d.rotH, 'c-i');
+      et([X0 + 10.4, -7.4, 0.6], d.rotDom, 'c-o'); et([X0 + 10.4, 28.4, 0.6], d.rotRan, 'c-i');
       grupo.userData.vivos = { V3, agua, charco, chorro, curva, punto, guiaH, guiaV, eV, eH, extruir, torno, YC, SEG, cur, antes: null, reloj: 0 };
       agua.userData.dice = true;
       SPEC.mover(T, grupo, d, e, h);
@@ -133,7 +133,7 @@
       const crece = q.antes !== null && d.V > q.antes; q.antes = d.V;
       q.chorro.visible = crece; if (crece) estira(T, q.chorro, V3(CX, nivel, 0), V3(CX, q.YC - 1, 0));
       clearTimeout(q.reloj);
-      if (crece) q.reloj = setTimeout(() => { q.chorro.visible = false; if (h.pedir) h.pedir(); }, 250);
+      if (crece) q.reloj = setTimeout(() => { q.chorro.visible = false; }, 250);
       const dentro = d.h !== null;
       // Cuántos tramos del tubo van hasta V: la altura avanza pareja en los puntos de la curva.
       const ult = q.curva.geometry.parameters.tubularSegments; let k = 0;
@@ -145,7 +145,7 @@
         q.punto.position.copy(xV);
         estira(T, q.guiaH, V3(CX + (d.caso === 'piscina' ? 12.5 : M.radio(d.caso, nivel)), nivel, 0), xV); estira(T, q.guiaV, V3(xDe(d.V), 0, 0), xV);
       }
-      h.moverEtiqueta(q.eV, V3(xDe(d.V), -2.8, 0.6), d.rotV);
+      h.moverEtiqueta(q.eV, V3(xDe(d.V), -2.2, 0.6), d.rotV);
       h.moverEtiqueta(q.eH, V3(-1, Math.min(nivel + 1.8, 22), 0.6), d.rotH);
       return true;
     },

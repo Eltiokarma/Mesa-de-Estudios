@@ -728,7 +728,7 @@
     ],
     dibujo: v => ({ datos: rec(v).datos, estado: {} }),
     lectura: v => {
-      const r = rec(v), V = { v: 'c-o', t: `${f(v.V, 1)} L` };
+      const r = rec(v), V = { v: 'c-o', t: `${f(r.v, 1)} L` };
       return r.h === null ? ['V = ', V, ` no cabe: está fuera del dominio`] : ['Entran ', V, ' → sale una sola altura: ', { v: 'c-i', t: `${f(r.h, 1)} cm` }];
     },
     invitaciones: [

@@ -48,11 +48,13 @@
   const num = (x, d = 1) => String(Number(x.toFixed(d))).replace('.', ',');
   function escena({ caso, V }) {
     const cap = capacidad(caso), h = altura(caso, V), H = R[caso].alto;
-    const alt = `${R[caso].nombre}: con ${num(V)} L de agua, ${h === null ? `no cabe todo, porque solo entran ${num(cap)} L` : `el nivel llega a ${num(h)} cm`}. Dominio: de 0 a ${num(cap)} L. Rango: de 0 a ${num(H)} cm.`;
+    // Un cuadro de la animación apenas pasado el tope se redondea hacia arriba: no se lee «4 L» y «no cabe» a la vez.
+    const v = h === null ? Math.ceil(V * 10 - 1e-6) / 10 : V;
+    const alt = `${R[caso].nombre}: con ${num(v)} L de agua, ${h === null ? `no cabe todo, porque solo entran ${num(cap)} L` : `el nivel llega a ${num(h)} cm`}. Dominio: de 0 a ${num(cap)} L. Rango: de 0 a ${num(H)} cm.`;
     // La curva se reparte por altura: así el cuello de la botella y la punta del cono salen con buen detalle.
     const curva = Array.from({ length: 61 }, (_, i) => { const z = H * i / 60; return [R[caso].vol(z) / 1000, z]; });
-    return { h, cap, alto: H, datos: { caso, V, h, cap, alto: H, sobra: Math.max(0, V - cap), curva, vmax: VMAX, alt,
-      rotV: `V = ${num(V)} L`, rotH: h === null ? 'no cabe' : `h = ${num(h)} cm`, rotDom: `Dominio: 0 a ${num(cap)} L`, rotRan: `Rango: 0 a ${num(H)} cm` } };
+    return { h, v, cap, alto: H, datos: { caso, V, h, cap, alto: H, sobra: Math.max(0, V - cap), curva, vmax: VMAX, alt,
+      rotV: `V = ${num(v)} L`, rotH: h === null ? 'no cabe' : `h = ${num(h)} cm`, rotDom: `Dominio: 0 a ${num(cap)} L`, rotRan: `Rango: 0 a ${num(H)} cm` } };
   }
   return { CASOS, VMAX, R, capacidad, cabe, altura, radio, perfil, contornoPiscina, escena, num };
 });
