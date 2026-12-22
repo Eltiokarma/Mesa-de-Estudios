@@ -43,11 +43,11 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/kit/piezas/geo-figura.js'), require('../../../nucleo/kit/piezas/geo-objeto.js'))
-    : fabrica(root.Kit, root.Kit.piezas['geo-figura'], root.Kit.piezas['geo-objeto']);
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/kit/piezas/geo-figura.js'), require('../../../nucleo/kit/piezas/geo-objeto.js'), () => require('../../../nucleo/circunferencia3d.js'))
+    : fabrica(root.Kit, root.Kit.piezas['geo-figura'], root.Kit.piezas['geo-objeto'], () => root.Circunferencia3D);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, G, PO) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, G, PO, circunferencia3d) {
   'use strict';
   const U = G.util;
   const f = (n, d = 1) => Kit.formatear(n, d);
@@ -2750,6 +2750,54 @@
 
   // ---------- Laboratorio: juego libre, sin preguntas (las tres mesas de antes, con sus id y los colores del curso) ----------
   const valoresDe = c => Array.from({ length: Math.floor((c.max - c.min) / c.paso + 1e-9) + 1 }, (_, k) => Math.round(Math.min(c.max, c.min + k * c.paso) * 1e6) / 1e6);
+  // Mesa 0 (Mesa 7, 22 dic; ideas 1, 2 y 4): cinco lugares en 3D. Todo sale de nucleo/circunferencia3d.js (pieza
+  // geo-circunferencia-3d): la figura, la lectura y los retos usan el mismo número. «Medida» es el dato que cambia en cada lugar.
+  const LUGARES = [{ valor: 'teatro', texto: 'Anfiteatro' }, { valor: 'carreta', texto: 'Carreta' }, { valor: 'puente', texto: 'Puente' }, { valor: 'helado', texto: 'Helado' }, { valor: 'faja', texto: 'Faja' }];
+  const l3 = v => circunferencia3d().escena(v), n3 = x => Kit.formatear(x, 1);
+  const mesaLugares = {
+    id: 'circunferencia-3d', titulo: 'La circunferencia en cinco lugares', pieza: 'geo-circunferencia-3d',
+    consigna: 'Elige un lugar y gíralo con el dedo. «Medida» cambia el arco, la pendiente, el radio o el ángulo, según el lugar.',
+    controles: [
+      { id: 'caso', etiqueta: 'Lugar', opciones: LUGARES, inicio: 'teatro' },
+      { id: 'k', etiqueta: 'Medida', min: 1, max: 5, paso: 1, inicio: 3, decimales: 0 },
+      { id: 't', etiqueta: 'Movimiento', min: 0, max: 1, paso: 0.05, inicio: 0, decimales: 2, auto: { velocidad: 0.07, modo: 'repite' } },
+    ],
+    dibujo: v => ({ datos: l3(v).datos, estado: {} }),
+    lectura: v => {
+      const r = l3(v);
+      if (v.caso === 'teatro') return [dO(junto(`arco AB = ${n3(r.medida)}°`)), ': desde P se ve con ', dH(junto(`${n3(r.ang)}°`))];
+      if (v.caso === 'carreta') return [junto(`Pendiente ${n3(r.medida)}°: `), dI('OT'), ' y el camino forman ', dH(junto(`${n3(r.ang)}°`))];
+      if (v.caso === 'puente') return [dI(junto(`r = ${n3(r.radio)} m`)), ', ', dO(junto(`cuerda ${n3(r.cuerda)} m`)), junto(`: flecha ${n3(r.flecha)} m`)];
+      if (v.caso === 'helado') return [dH(junto(`Cono de ${n3(r.ang)}°`)), ': ', dO(junto(`VT = VS = ${n3(r.vt)} cm`))];
+      return [dO(junto(`r₁ = ${n3(r.r1)} cm`)), ', ', dI(junto('r₂ = 20 cm')), junto(`: tramo ${n3(r.tramo)} cm`)];
+    },
+    invitaciones: [
+      { texto: 'En el anfiteatro, guarda dos butacas distintas con la misma medida.',
+        logrado: (v, gs) => v.caso === 'teatro' && gs.some(q => q.caso === 'teatro' && q.k === v.k && Math.abs(q.t - v.t) < 1e-9) && gs.some(q => q.caso === 'teatro' && q.k === v.k && circunferencia3d().dist(l3(q).P, l3(v).P) > 1),
+        bien: 'Las dos ven el escenario con el mismo ángulo: la mitad del arco AB.',
+        pista: 'Pausa, guarda, corre «Movimiento» para cambiar de butaca y guarda otra vez.' },
+      { texto: 'Haz que el escenario se vea con 60° desde las butacas.',
+        logrado: v => v.caso === 'teatro' && Math.abs(l3(v).ang - 60) < 1e-6,
+        bien: 'El arco mide 120°, el doble. Desde el centro O se ve justo con 120°.',
+        pista: 'El arco AB tiene que medir el doble de lo que ve la butaca.' },
+      { texto: 'Lleva la carreta al camino más empinado y mira el ángulo en T.',
+        logrado: v => v.caso === 'carreta' && l3(v).medida === 20,
+        bien: 'El camino se inclinó 20° y el radio también: siguen formando 90°.',
+        pista: 'Sube «Medida» hasta el final.' },
+      { texto: 'Consigue un puente cuyo arco sea media circunferencia.',
+        logrado: v => v.caso === 'puente' && Math.abs(l3(v).flecha - l3(v).radio) < 1e-6,
+        bien: 'La cuerda es un diámetro: la flecha del arco mide igual que el radio.',
+        pista: 'La cuerda de 24 m tiene que ser un diámetro.' },
+      { texto: 'Haz que las tangentes del helado midan menos de 4 cm.',
+        logrado: v => v.caso === 'helado' && l3(v).vt < 4,
+        bien: 'Al abrir el cono, la bola baja y las dos tangentes se acortan juntas.',
+        pista: 'Abre el cono y gira para ver que las dos cambian juntas.' },
+      { texto: 'Haz que el tramo recto de la faja mida igual que d.',
+        logrado: v => v.caso === 'faja' && Math.abs(l3(v).tramo - 130) < 1e-6,
+        bien: 'Con dos poleas iguales, los radios y el tramo forman un rectángulo.',
+        pista: 'Prueba con las dos poleas del mismo tamaño.' },
+    ],
+  };
   // Mesa 1 (idea 3): dos círculos de luz con los dos radios libres.
   const mesaDos = {
     id: 'dos-libres', titulo: 'Dos luces con radios libres', pieza: GO,
@@ -2806,7 +2854,7 @@
     version: '0.3.1',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/circunferencia3d.js', '/nucleo/kit/piezas/geo-circunferencia-3d.js'],
     historia: {
       texto: 'El libro III de los Elementos reúne cuerdas, tangentes y ángulos de la circunferencia. Su proposición 20 compara dos observadores del mismo arco: uno en el centro y otro sobre la circunferencia. La prueba usa radios iguales y distingue casos según dónde queda el centro. La condición decisiva sigue siendo la misma: los dos ángulos se apoyan en el mismo arco.',
       pregunta: '¿Qué cambia si el vértice sale de la circunferencia?',
@@ -2896,10 +2944,15 @@
       { termino: 'inscriptible', def: 'Dicho de un cuadrilátero cuyos cuatro vértices caben en una misma circunferencia.',
         simple: 'Que sus cuatro esquinas caben justo en un mismo borde redondo.',
         ejemplos: ['Un rectángulo es inscriptible.', 'Un rombo que no es cuadrado no lo es.', 'Todo triángulo cabe en una circunferencia; un cuadrilátero, no siempre.'], ver: ['cuadrilátero inscrito'] },
+      { termino: 'flecha del arco', formas: ['flecha del arco'],
+        def: 'Segmento que va del punto medio de la cuerda al punto más alto de su arco, perpendicular a la cuerda.',
+        simple: 'Cuánto sube un arco por encima de la recta que une sus dos extremos.',
+        ejemplos: ['En un puente en arco, lo que sube el arco sobre su cuerda.', 'Con cuerda de 24 m y radio de 13 m, mide 8 m.', 'En media circunferencia, mide igual que el radio.'], ver: ['cuerda', 'radio'] },
     ],
-    laboratorio: [mesaDos, mesaInscrito, mesaCiclico],
+    laboratorio: [mesaLugares, mesaDos, mesaInscrito, mesaCiclico],
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea).
     laboratorioIdeas: {
+      'circunferencia-3d': ['tangentes', 'poncelet-pitot', 'inscrito'],
       'dos-libres': ['posiciones'],
       'inscrito-libre': ['inscrito'],
       'cuadrilatero-libre': ['cuadrilatero-inscrito'],

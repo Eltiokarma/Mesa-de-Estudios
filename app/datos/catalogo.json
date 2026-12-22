@@ -5052,7 +5052,9 @@
       "archivo": "/contenido/teoria/geometria/circunferencia.js",
       "requiere": [
        "/nucleo/kit/piezas/geo-figura.js",
-       "/nucleo/kit/piezas/geo-objeto.js"
+       "/nucleo/kit/piezas/geo-objeto.js",
+       "/nucleo/circunferencia3d.js",
+       "/nucleo/kit/piezas/geo-circunferencia-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -5063,7 +5065,7 @@
        "interior-exterior": "Ángulos interior y exterior",
        "cuadrilatero-inscrito": "Cuadrilátero inscrito"
       },
-      "terminos": 73
+      "terminos": 76
      },
      "apertura": "/contenido/aperturas/geometria/circunferencia.js"
     },
