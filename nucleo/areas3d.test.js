@@ -9,6 +9,22 @@ test('áreas calculadas a mano', () => {
   // [caso, b, h, área]: 4·5÷2; (8+4)·5÷2; 6·3÷2; 6·4÷2; 3·5
   for (const [caso, b, h, S] of [['carpa', 4, 5, 10], ['techo', 4, 5, 30], ['vela', 6, 3, 9], ['cometa', 6, 4, 12], ['mural', 3, 5, 15]]) cerca(A.escena({ caso, b, h }).S, S, caso);
 });
+test('la cometa es un rombo: varillas d₁ y d₂ a escuadra que se cruzan por el medio', () => {
+  // d₁ = 6 y d₂ = 8: medias diagonales 3 y 4, así que los cuatro lados miden 5 (3-4-5); S = 6 · 8 ÷ 2 = 24.
+  const e = A.escena({ caso: 'cometa', b: 3, h: 3, d1: 6, d2: 8 }), d = e.datos, C = d.contorno;
+  cerca(e.S, 24); assert.equal(e.unidad, 'dm²'); cerca(d.cruce, 3);
+  C.forEach((p, i) => { const q = C[(i + 1) % 4]; cerca(Math.hypot(p[0] - q[0], p[1] - q[1]), 5, `lado ${i}`); });
+  // El cruce es el punto medio de las dos varillas: (0, 3) en el plano de la cara.
+  assert.deepEqual(A.figura('cometa', 6, 8).base, [[0, 0], [0, 6]]); assert.deepEqual(A.figura('cometa', 6, 8).altura, [[-4, 3], [4, 3]]);
+  assert.deepEqual(d.medidas.map(m => [m.id, m.color, m.rotulo]), [['d1', 'c-o', 'd₁ = 6 dm'], ['d2', 'c-i', 'd₂ = 8 dm']]);
+  assert.match(d.alt, /rombo.*cruzadas por el medio.*d₁ = 6 dm y d₂ = 8 dm.*24 dm²/);
+  // b y h no mueven la cometa, y d₁ y d₂ no mueven las otras caras: 6 · 3 ÷ 2 = 9 y 6 · 3 = 18.
+  assert.deepEqual(A.escena({ caso: 'cometa', b: 5, h: 6, d1: 6, d2: 8 }).datos, d);
+  cerca(A.escena({ caso: 'vela', b: 6, h: 3, d1: 4, d2: 5 }).S, 9); cerca(A.escena({ caso: 'mural', b: 6, h: 3, d1: 4, d2: 5 }).S, 18);
+  assert.deepEqual(A.escena({ caso: 'vela', b: 6, h: 3, d1: 4, d2: 5 }).datos, A.escena({ caso: 'vela', b: 6, h: 3 }).datos);
+  // Un caso guardado antes del cambio trae b y h: 5 · 4 ÷ 2 = 10.
+  cerca(A.escena({ caso: 'cometa', b: 5, h: 4 }).S, 10);
+});
 test('las piezas suman la cara y, al final, caen en el rectángulo con la misma área', () => {
   for (const v of TODOS) {
     const F = A.figura(v.caso, v.b, v.h), S = A.areaDe(F.contorno);
@@ -44,7 +60,8 @@ test('el marco es ortonormal, la vista de frente apunta a la cara y las medidas 
     const g = datos.vista.giro * Math.PI / 180, i = datos.vista.inclinacion * Math.PI / 180, z = -M.n[0] * Math.sin(g) + M.n[2] * Math.cos(g);
     cerca(M.n[1] * Math.sin(i) + z * Math.cos(i), 1);
     const L = id => { const m = datos.medidas.find(x => x.id === id); return Math.hypot(...m.a.map((x, k) => x - m.de[k])); };
-    cerca(L('b'), v.b); cerca(L('h'), v.h);
+    cerca(L(v.caso === 'cometa' ? 'd1' : 'b'), v.b); cerca(L(v.caso === 'cometa' ? 'd2' : 'h'), v.h);
+    assert.ok(!datos.medidas.some(m => m.id === 'otra'), 'de frente no va la altura vertical');
   }
   const otra = caso => { const m = A.escena({ caso, b: 4, h: 5 }).datos.medidas.find(x => x.id === 'otra'); return [m.a[1] - m.de[1], m.rotulo]; };
   assert.deepEqual(otra('carpa'), [4, 'mástil 4 m']);        // 3-4-5
