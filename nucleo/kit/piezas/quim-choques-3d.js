@@ -200,7 +200,9 @@
           h.moverEtiqueta(e.cuenta, new T.Vector3(OFF[k], -1.25, 1.75), cuentaTexto(cj));
           const ul = cj.ultimo;
           e.que.style.visibility = ul ? 'visible' : 'hidden';
-          if (ul) h.moverEtiqueta(e.que, new T.Vector3(OFF[k] + ul.pos[0], Math.min(0.95, ul.pos[1] + 0.42), ul.pos[2]), QUE[ul.tipo]);
+          // El aviso sigue al choque solo a medias y cada caja tiene su altura: en el celular los dos avisos, uno por caja,
+          // ya no se pisan cuando los choques caen cerca de la pared del medio.
+          if (ul) h.moverEtiqueta(e.que, new T.Vector3(OFF[k] + (k ? 0.3 : -0.3) + 0.4 * ul.pos[0], k ? 0.3 : 0.85, ul.pos[2]), QUE[ul.tipo]);
         }
       });
     }
