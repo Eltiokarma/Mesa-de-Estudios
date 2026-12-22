@@ -1,6 +1,22 @@
 # Auditoría: responder en Práctica y el resultado del simulacro
 
-22 de diciembre de 2026, rama `claude/magical-meitner-qk1fki` (sobre `main`, app v332). Pedido de Gerson: revisar dos pantallas que nadie había mirado, lo que ve el alumno al responder en Práctica y el resultado del simulacro. **Solo auditoría: no se cambió código de la app.**
+22 de diciembre de 2026, rama `claude/magical-meitner-qk1fki` (sobre `main`, app v332). Pedido de Gerson: revisar dos pantallas que nadie había mirado, lo que ve el alumno al responder en Práctica y el resultado del simulacro. La auditoría se hizo sin cambiar código; los arreglos de las cinco fallas graves vinieron después y están en la sección siguiente.
+
+## Arreglado después (22 dic, misma rama; app v333, sin subir a `main`)
+
+Gerson aprobó arreglar las cinco fallas graves. Comprobado otra vez en la app con la misma herramienta; suite entera en verde (17 292 pruebas):
+
+| Falla | Qué se hizo | Cómo quedó |
+| --- | --- | --- |
+| P1 | Al pintar un problema, la página sube al inicio de la tarjeta (`alProblema()` en `app/practica.js`). | En celular el enunciado queda a 60 px del borde en las cuatro unidades (antes, 200 a 400 px fuera de la pantalla). |
+| P2 | En las prácticas con figura y alternativas sin línea de tiempo: explicación, solución y al final «Otro problema»; la página lleva la explicación arriba. | Triángulos, celular: explicación de 295 a 447 px, solución debajo y botón en 610 px, todo sobre la barra (692). Las de arrastre no cambiaron. |
+| P3 y S7 | La caja va plegada en un renglón de 44 px, «Datos y fórmulas (4) · Ver», en la práctica, sus pruebas y el simulacro (`datosPlegados()`). Si el alumno la abre antes de responder, la predicción lleva `datos: true`. | Alternativas visibles al entrar, en celular: Estática 3 o 4 de 6 (antes 0); simulacro 4 de 4 o 5 (antes 0 a 2). En las prácticas con figura se ve la pregunta, pero las alternativas siguen debajo: la figura ocupa la pantalla. |
+| S1 | La misma caja plegada. | La fórmula ya no está a la vista, pero sigue a un toque. Lo de fondo (que el simulacro muestre solo convenciones de examen) queda pendiente: pide separar las dos clases en cada generador. |
+| S2 | `plantillas/dinamica-fuerzas` reparte sus tipos por unidad (`tiposPorUnidad`): Estática, solo la escalera; Gravitación, la gravitatoria y el astronauta; Dinámica, el resto. Con su prueba. | Sin unidad, da todos como antes. |
+
+Queda por revisar, de S2: otros 17 generadores están inscritos en más de una unidad y no reciben la unidad en `generar` (búsqueda por texto, sin abrir cada uno): `clasificar-reacciones`, `ecuaciones-polinomiales`, `estequiometria-admision`, `funciones-dominio-rango`, `geo-circunferencia-metrica`, `geo-proporcionalidad`, `inecuaciones-planteo`, `nombre-polifuncional`, `porcentajes-planteo`, `probabilidad-conteo`, `refraccion-snell`, `rm-diofanticas`, `rm-movimientos`, `rm-planteo`, `rm-trasvases`, `soluciones-meq-ppm` y `trig-oblicuangulos`. Puede que en varios todos los tipos valgan para todas sus unidades; hay que mirarlos uno por uno.
+
+No se tocaron `app/teoria.js` ni `nucleo/avance.js`. Lo que sigue describe la app como estaba antes de estos arreglos.
 
 ## Cómo se miró
 

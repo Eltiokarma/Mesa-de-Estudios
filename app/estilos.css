@@ -1327,6 +1327,18 @@ body.con-lupa{overflow:hidden}
 .te-datos-et{margin:0 0 2px;font-size:13px;font-weight:800;letter-spacing:.02em;color:var(--muted)}
 .te-datos ul{margin:0;padding-left:18px}.te-datos li{font-size:15px;line-height:1.5;margin:2px 0}
 .te-entrada .te-datos,.te-zona .te-datos{max-width:42em}
+/* Datos plegados en práctica y simulacro (auditoría de respuestas, 22 dic): un renglón de 44 px que dice cuántos son. */
+.datos-pl{padding-top:0;padding-bottom:0}
+.datos-pl>summary{list-style:none;display:flex;align-items:center;gap:6px;min-height:44px;margin:0;font-size:14px;font-weight:800;letter-spacing:.02em;color:var(--muted);cursor:pointer}
+.datos-pl>summary::-webkit-details-marker{display:none}
+.datos-pl>summary::after{content:'Ver';margin-left:auto;font-weight:700;color:var(--brand)}
+.datos-pl[open]>summary::after{content:'Ocultar'}
+.datos-pl[open]>summary{margin-bottom:0}
+.datos-pl>summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}
+.datos-pl .datos-n{font-weight:600}
+.datos-pl[open]{padding-bottom:8px}
+/* Práctica con figura y alternativas: después de responder, «Otro problema» va al final, a todo el ancho. */
+.kit-acciones.al-final{display:block;margin-top:14px}.kit-acciones.al-final>span{display:none}.kit-acciones.al-final .btn{width:100%}
 .te-ej-sol{border-left:4px solid var(--c-d);padding:4px 0 4px 12px;background:color-mix(in srgb,var(--c-d) 6%,var(--card));border-radius:0 12px 12px 0}
 .te-ej-sol p{margin:6px 0;line-height:1.5}
 .te-ej-et{font-size:13px;font-weight:800;color:var(--c-d);margin:2px 0 4px!important}

@@ -57,7 +57,8 @@ Gerson pidió rehacer la pestaña «Laboratorio» de la teoría: en computadora 
 
 - **Hecho:** `docs/auditoria-respuestas.md` (rama `claude/magical-meitner-qk1fki`): lo que ve el alumno al responder en Práctica y el resultado del simulacro, en cinco unidades, computadora y celular, con capturas en `docs/auditoria-respuestas/`. Herramienta: `herramientas/laboratorio/recorrer-respuestas.js`.
 - **Lo más grave:** «Otro problema» abre el problema nuevo a media página; en las prácticas con figura y alternativas la explicación queda tapada; el simulacro dice «sin pistas» y muestra la fórmula en «Datos»; el simulacro de Estática pregunta dinámica y gravitación (`dinamica-fuerzas` no filtra por unidad).
-- **Siguiente:** Gerson elige qué se arregla (orden propuesto al final del informe) y decide las propuestas 1, 2 y 3 de `docs/pantallas.md`, que sigue fuera de `main`.
+- **Arreglado en la misma rama (visto bueno de Gerson; app v333, sin subir a `main` hasta que él avise):** esas cinco fallas. La caja «Datos» va plegada en práctica y simulacro; `dinamica-fuerzas` reparte sus tipos por unidad. Detalle y medidas en el informe, «Arreglado después».
+- **Siguiente:** revisar los otros 17 generadores inscritos en varias unidades; separar convenciones de examen y fórmulas para el simulacro; las fallas medias del informe; y las propuestas 1 y 3 de `docs/pantallas.md`, que sigue fuera de `main`.
 
 ## Cómo arrancar una sesión nueva
 

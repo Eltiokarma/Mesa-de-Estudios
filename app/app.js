@@ -7,6 +7,11 @@
   // «A_y» del texto de un generador se ve como A con subíndice y (no hay «y» subíndice en Unicode: «ᵧ» es una gamma).
   const conSub = h => h.replace(/([A-Za-zÁÉÍÓÚáéíóúθρ\)])_((?:[0-9]{0,3}[A-Z][A-Z0-9]{0,13}|[0-9]{0,3}[a-z][a-z0-9]{0,13}|[0-9]{1,3})(?:,(?:[0-9]{0,3}[A-Z][A-Z0-9]{0,13}|[0-9]{0,3}[a-z][a-z0-9]{0,13}|[0-9]{1,3}))*(?:\([A-Za-z0-9]{1,3}\))?)/g, '$1<sub>$2</sub>');
   const cajaDatos = (d, esc) => (Array.isArray(d) ? (d.length ? `<div class="te-datos"><p class="te-datos-et">Datos</p><ul>${d.map(x => `<li>${conSub(esc(x))}</li>`).join('')}</ul></div>` : '') : d ? `<p class="sub">${esc(d)}</p>` : '');
+  // En el simulacro el recuadro va plegado (auditoría de respuestas, 22 dic, S1 y S7): trae fórmulas del tema junto a las
+  // convenciones del examen, y a la vista eran una pista en un simulacro «sin pistas». Igual que en app/practica.js.
+  const datosPlegados = (d, esc) => (Array.isArray(d) && d.length
+    ? `<details class="te-datos datos-pl"><summary>Datos y fórmulas <span class="datos-n">(${d.length})</span></summary><ul>${d.map(x => `<li>${conSub(esc(x))}</li>`).join('')}</ul></details>`
+    : cajaDatos(d, esc));
 const $app = document.getElementById('app');
 const $nav = document.getElementById('nav');
 const CLAVE = 'lab-v1';
@@ -693,7 +698,7 @@ async function vExamen(c, u) {
     $app.innerHTML = `${cabUnidad(c, u, 'Exámenes')}
       <div class="ex-puntos" aria-hidden="true">${preguntas.map((_, k) => `<span class="${k === i ? 'aqui' : ''}${resp[k] ? ' resp' : ''}"></span>`).join('')}</div>
       <article class="card practica ex-preg"><div class="etq-p">Pregunta ${i + 1} de ${preguntas.length}</div>
-        <p class="enun">${textoPlano(p.enunciado, esc)}</p>${cajaDatos(p.datos, esc)}
+        <p class="enun">${textoPlano(p.enunciado, esc)}</p>${datosPlegados(p.datos, esc)}
         ${p.figura && typeof p.figura.svg === 'string' && /^<svg[\s>]/.test(p.figura.svg) ? `<figure class="fig-gen" role="img" aria-label="${esc(p.figura.alt || 'Figura del problema')}">${p.figura.svg}</figure>` : ''}
         <p class="preg">${textoPlano(p.pregunta, esc)}</p>
         <div class="alts" role="group" aria-label="Alternativas">${p.alternativas.map(a => `<button type="button" class="alt${resp[i] === a.letra ? ' on' : ''}" data-letra="${a.letra}" aria-pressed="${resp[i] === a.letra}"><span class="letra">${a.letra}</span><span>${esc(a.texto)}</span></button>`).join('')}</div>

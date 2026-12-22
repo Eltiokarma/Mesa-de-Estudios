@@ -10,6 +10,11 @@
 'use strict';
   // Datos y fórmulas del problema (contrato, punto 13): una lista va en el recuadro «Datos»; un texto, como antes.
   const cajaDatos = (d, esc) => (Array.isArray(d) ? (d.length ? `<div class="te-datos"><p class="te-datos-et">Datos</p><ul>${d.map(x => `<li>${conSub(esc(x))}</li>`).join('')}</ul></div>` : '') : d ? `<p class="sub">${esc(d)}</p>` : '');
+  // En la práctica y en sus pruebas, el recuadro va plegado (auditoría de respuestas, 22 dic, P3 y P4): así la pregunta y
+  // las alternativas entran en la primera pantalla del celular, y abrirlo es la pista. Dice cuántos son y se abre con un toque.
+  const datosPlegados = (d, esc) => (Array.isArray(d) && d.length
+    ? `<details class="te-datos datos-pl"><summary>Datos y fórmulas <span class="datos-n">(${d.length})</span></summary><ul>${d.map(x => `<li>${conSub(esc(x))}</li>`).join('')}</ul></details>`
+    : cajaDatos(d, esc));
 const N_PRUEBA = 3, MIN_PRACTICA = 5;
 
 // ---- Kit de escenas vivas: se carga solo cuando un problema trae escena (y su hoja de estilos, al entrar) ----
@@ -114,7 +119,7 @@ async function vista(ctx, id, desde, ideaPedida) {
     return `<article class="card practica" style="margin-top:16px">
       <div class="etq-p">${esc(etiqueta)}${total ? ` · ${n} de ${total}` : ''}</div>
       <p class="enun">${texto(p.enunciado, p, esc)}</p>
-      ${cajaDatos(p.datos, esc)}
+      ${datosPlegados(p.datos, esc)}
       ${figuraHTML(p.figura, esc)}
       <p class="preg">${texto(p.pregunta, p, esc)}</p>
       <div class="alts" role="group" aria-label="Alternativas">${p.alternativas.map(a =>
@@ -158,6 +163,21 @@ async function vista(ctx, id, desde, ideaPedida) {
     sig();
   }
 
+  // Al pintar un problema nuevo la página queda donde estaba «Otro problema», a media tarjeta (auditoría de respuestas,
+  // 22 dic, P1): se sube hasta el aviso de la prueba final o hasta la tarjeta. Solo sube; si ya se ve, no se mueve.
+  function alProblema() {
+    const el = $app.querySelector('.aviso') || $app.querySelector('.practica');
+    if (!el) return;
+    const y = Math.max(0, el.getBoundingClientRect().top + scrollY - 12);
+    if (scrollY > y) scrollTo(0, y);
+  }
+  // Si abrió «Datos y fórmulas» antes de responder, la medición lo anota en la misma predicción (datos: true).
+  function oyeDatos() {
+    const d = $app.querySelector('.datos-pl'), r = { abrio: false };
+    if (d) d.addEventListener('toggle', () => { if (d.open && !r.cerrado) r.abrio = true; });
+    return r;
+  }
+
   // ---- Práctica: predecir, ver la explicación del error y la solución ----
   // Lo común a los dos formatos al cerrar un problema: avance, día, unidad vista y medición (la misma de siempre).
   function anotar(p, { a, nose, t0, extra }) {
@@ -186,6 +206,8 @@ async function vista(ctx, id, desde, ideaPedida) {
       (listaSalida ? `<div class="aviso">Ya practicaste ${st.hechos} problemas. <a href="#" id="irSalida"><b>Haz la prueba final</b></a> cuando quieras.</div>` : '') +
       problemaHTML(p, 0, 0, 'Predice antes de ver la solución', true);
     const ir = document.getElementById('irSalida'); if (ir) ir.onclick = e => { e.preventDefault(); prueba('salida'); };
+    alProblema();
+    const vioDatos = oyeDatos();
     pose('señala');
     let tocado = false;
     $app.querySelector('.practica').addEventListener('pointerdown', () => { if (!tocado) { tocado = true; pose('reposo'); } }, { once: true });
@@ -200,7 +222,8 @@ async function vista(ctx, id, desde, ideaPedida) {
         if (x.dataset.letra === correcta.letra) x.classList.add('ok');
         else if (x === b) x.classList.add(nose ? 'elegida' : 'mal');
       });
-      anotar(p, { a, nose, t0 });
+      vioDatos.cerrado = true;
+      anotar(p, { a, nose, t0, extra: vioDatos.abrio ? { datos: true } : null });
       document.getElementById('retro').innerHTML = `
         <div class="retro ${nose ? 'nose' : a.correcta ? 'bien' : 'malo'}">
           <b>${nose ? `Gracias por decirlo. La correcta: ${esc(correcta.texto)}.`
@@ -243,7 +266,7 @@ async function vista(ctx, id, desde, ideaPedida) {
       `<article class="card practica viva" style="margin-top:16px">
         <div class="etq-p">Predice primero</div>
         <p class="enun">${texto(p.enunciado, p, esc)}</p>
-        ${cajaDatos(p.datos, esc)}
+        ${datosPlegados(p.datos, esc)}
         <div class="kit-escena">
           <div class="kit-lienzo" id="lienzo" ${arrastra
             ? `role="slider" tabindex="0" aria-label="Tu respuesta: mueve la marca" aria-describedby="kit-alt" aria-valuemin="${cm.min}" aria-valuemax="${cm.max}"`
@@ -267,6 +290,8 @@ async function vista(ctx, id, desde, ideaPedida) {
     const $ = s => $app.querySelector(s);
     const lienzo = $('#lienzo'), pie = $('#pie'), control = $('#control'), lectura = $('#lectura');
     const ir = $('#irSalida'); if (ir) ir.onclick = e => { e.preventDefault(); prueba('salida'); };
+    alProblema();
+    const vioDatos = oyeDatos();
     let respondido = false, tocado = false;
     const tocar = () => { if (!tocado) { tocado = true; pose('reposo'); } };
     pose('señala');
@@ -367,7 +392,9 @@ async function vista(ctx, id, desde, ideaPedida) {
           else if (x === boton) x.classList.add(nose ? 'elegida' : 'mal');
         });
       }
-      anotar(p, { a, nose, t0, extra: arrastra && !nose ? { valor, via: 'arrastre' } : null });
+      vioDatos.cerrado = true;
+      const extra = Object.assign({}, arrastra && !nose ? { valor, via: 'arrastre' } : null, vioDatos.abrio ? { datos: true } : null);
+      anotar(p, { a, nose, t0, extra: Object.keys(extra).length ? extra : null });
       // El fantasma: el error con nombre, como lo dibuja la pieza; si la marca no equivale a ninguna opción, ella misma.
       let fantasma = null;
       if (!nose && !acierto) {
@@ -406,12 +433,22 @@ async function vista(ctx, id, desde, ideaPedida) {
         $('#extra').innerHTML = `<h3 class="sol-t">Solución paso a paso</h3><ol class="sol">${p.solucion.map(q => `<li>${texto(q, p, esc)}</li>`).join('')}</ol>`;
       }
       $('#extra').insertAdjacentHTML('beforeend', figuraHTML(p.figuraSolucion, esc) + convencionesHTML(p.convenciones));
+      // Con alternativas y sin línea de tiempo (auditoría de respuestas, 22 dic, P2), el orden de la práctica de siempre:
+      // explicación, solución y al final «Otro problema». Antes el botón iba primero y la barra tapaba la explicación.
+      const comoClasica = !arrastra && !tienePasos;
+      if (comoClasica) {
+        const acc = $app.querySelector('.kit-acciones');
+        acc.classList.add('al-final'); $('#extra').after(acc);
+        const cons = pie.querySelector('.kit-consigna'); if (cons) cons.remove();
+        control.hidden = true;
+      }
       if (teniaFoco) otro.focus({ preventScroll: true });
+      if (comoClasica) { $('#retro').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
       // Que la retroalimentación quede a la vista (sobre la barra de navegación) sin mover nada de lo que ya estaba:
       // se desplaza la página, no el contenido, y la figura sigue a la vista.
       const fila = $app.querySelector('.retro-fila').getBoundingClientRect();
       const nav = document.getElementById('nav'), tope = nav && !nav.hidden ? nav.getBoundingClientRect().top - 12 : innerHeight - 12;
-      const falta = Math.min(fila.bottom - tope, lienzo.getBoundingClientRect().top - 8);
+      const falta = arrastra ? Math.min(fila.bottom - tope, lienzo.getBoundingClientRect().top - 8) : fila.bottom - tope;
       if (falta > 0) scrollBy({ top: falta, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
   }
