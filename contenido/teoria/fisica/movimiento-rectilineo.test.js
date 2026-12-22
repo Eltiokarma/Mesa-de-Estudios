@@ -45,7 +45,7 @@ test('partición: cada unidad con sus ideas, sus mesas y sus palabras, sin repet
     assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
     assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
   }
-  assert.deepEqual(mruv.laboratorio.map(m => m.id).sort(), ['ida-vuelta', 'pista-libre', 'recta-vt']);
+  assert.deepEqual(mruv.laboratorio.map(m => m.id).sort(), ['fotos-3d', 'ida-vuelta', 'pista-libre', 'recta-vt']);
   const t1 = new Set(def.glosario.map(g => Glosario.clave(g.termino)));
   for (const g of mruv.glosario) assert.ok(!t1.has(Glosario.clave(g.termino)), `«${g.termino}» en las dos unidades`);
   assert.ok(mruv.historia && !def.historia, 'la historia de Galileo se fue con la caída libre');
@@ -87,7 +87,8 @@ test('partición: Avance.migrar pasa a la unidad nueva todo lo de sus ideas, mes
   const glosN = mruv.glosario.filter(g => PALABRAS_IDAS.includes(Glosario.clave(g.termino)));
   const ideas = Object.fromEntries([...def.ideas, ...viejasN].map((i, k) => [i.id, { casos: k + 1 }]));
   const est = { avanceV: 1, partidoV: 1, partidoExp: 1, teoria: { [V]: { ideas: JSON.parse(JSON.stringify(ideas)) } },
-    coleccion: [...def.laboratorio, ...mruv.laboratorio].map((m, k) => ({ id: `c${k}`, unidad: V, mesa: m.id })),
+    // «fotos-3d» nació en la unidad nueva (22 dic): nadie la guardó en la vieja, así que no se parte.
+    coleccion: [...def.laboratorio, ...mruv.laboratorio.filter(m => m.id !== 'fotos-3d')].map((m, k) => ({ id: `c${k}`, unidad: V, mesa: m.id })),
     glosario: { [V]: Object.fromEntries([...def.glosario, ...glosN].map(g => [Glosario.clave(g.termino), 'sabe'])) } };
   assert.equal(Avance.migrar(est), true);
   assert.deepEqual(Object.keys(est.teoria[V].ideas).sort(), def.ideas.map(i => i.id).sort());
