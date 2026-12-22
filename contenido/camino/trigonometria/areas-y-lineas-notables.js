@@ -72,10 +72,11 @@
         comprobar: () => igual(G.dist(p.A, p.D), x) && igual(area(p.A, p.B, p.C), area(p.A, p.B, p.D) + area(p.A, p.D, p.C)) && Number.isInteger(m) };
     } };
 
-  // ---------- 3. Prolongar la mediana ----------
+  // ---------- 3. Doblar la mediana ----------
+  // Sin los triángulos casi planos (un ángulo de menos de 17° en ABC o en ABD).
   // [AB, AC, 2·AM, área]: el triángulo ABD tiene lados AB, AC y el doble de la mediana.
-  const MEDIANAS = [[13, 15, 14, 84], [15, 13, 14, 84], [13, 21, 20, 126], [21, 13, 20, 126], [17, 21, 10, 84], [17, 25, 26, 204], [25, 17, 26, 204], [17, 25, 28, 210], [25, 17, 28, 210], [9, 17, 10, 36], [7, 15, 20, 42], [11, 13, 20, 66], [13, 11, 20, 66], [25, 29, 36, 360], [15, 35, 34, 252], [17, 39, 28, 210]];
-  const mediana = { id: 'prolongar-la-mediana', nombre: 'Prolonga la mediana',
+  const MEDIANAS = [[13, 15, 14, 84], [15, 13, 14, 84], [13, 21, 20, 126], [21, 13, 20, 126], [17, 25, 26, 204], [25, 17, 26, 204], [17, 25, 28, 210], [25, 17, 28, 210], [11, 13, 20, 66], [13, 11, 20, 66], [25, 29, 36, 360], [15, 35, 34, 252]];
+  const mediana = { id: 'doblar-la-mediana', nombre: 'Dobla la mediana',
     senal: 'Conoces dos lados y la mediana que sale entre ellos.',
     regla: ['MD = AM  ⇒  BD = AC'],
     generar(rng) {
@@ -86,7 +87,7 @@
         figura: { puntos: p, refleja: false, dibujo: [{ seg: ['B', 'A'], largo: String(c) }, { seg: ['A', 'C'], largo: String(b) }, { seg: ['B', 'M'], raya: 2 }, { seg: ['M', 'C'], raya: 2 }, { seg: ['A', 'M'], largo: String(m) }] },
         pasos: [
           { pregunta: '¿Qué trazas primero?', opciones: [
-            { texto: 'AM prolongada hasta D, con MD = AM', bien: true, dibuja: [{ seg: ['M', 'D'] }, { seg: ['B', 'D'] }] },
+            { texto: 'AM al doble: hasta D, con MD = AM', bien: true, dibuja: [{ seg: ['M', 'D'] }, { seg: ['B', 'D'] }] },
             { texto: 'La altura desde A hasta el lado BC', dibuja: [{ seg: ['A', 'H'] }], porque: 'No conoces BC ni ningún ángulo, así que no puedes hallar esa altura.' },
             { texto: 'La mediana desde B hasta el lado AC', dibuja: [{ seg: ['B', 'N'] }], porque: 'Otra mediana agrega una longitud que no conoces.' }],
           queda: { dibuja: [{ seg: ['M', 'D'], largo: String(m) }, { seg: ['B', 'D'] }] } },
@@ -106,7 +107,7 @@
 
   // ---------- 4. Unir el centro con los vértices ----------
   // [a, b, c, área, inradio]
-  const INRADIOS = [[14, 13, 15, 84, 4], [26, 17, 25, 204, 6], [28, 17, 25, 210, 6], [20, 7, 15, 42, 2], [17, 9, 10, 36, 2], [20, 11, 13, 66, 3], [34, 15, 35, 252, 6], [36, 25, 29, 360, 8], [30, 26, 28, 336, 8], [28, 17, 39, 210, 5], [48, 29, 35, 504, 9], [13, 14, 15, 84, 4], [15, 13, 14, 84, 4]];
+  const INRADIOS = [[14, 13, 15, 84, 4], [26, 17, 25, 204, 6], [28, 17, 25, 210, 6], [17, 9, 10, 36, 2], [20, 11, 13, 66, 3], [34, 15, 35, 252, 6], [36, 25, 29, 360, 8], [30, 26, 28, 336, 8], [28, 17, 39, 210, 5], [48, 29, 35, 504, 9], [13, 14, 15, 84, 4], [15, 13, 14, 84, 4]];
   const incentro = { id: 'centro-con-los-vertices', nombre: 'Une el centro con los vértices',
     senal: 'Una circunferencia toca por dentro los tres lados de un triángulo.',
     regla: ['S = p · r'],
@@ -140,7 +141,7 @@
     senal: 'Dos cuadrados sobre los lados de un triángulo dejan otro triángulo entre ellos.',
     regla: ['sen (180° − A) = sen A'],
     generar(rng) {
-      const g = rng.elegir([30, 37, 53, 127, 143, 150]), [n, d] = SEN[g]; let b, c; do { b = rng.entero(4, 14); c = rng.entero(4, 14); } while (b * c * n % (2 * d) || b === c || b > 2 * c || c > 2 * b);
+      const g = rng.elegir([30, 37, 53, 127, 143, 150]), [n, d] = SEN[g]; let b, c; do { b = rng.entero(4, 14); c = rng.entero(4, 14); } while (b * c * n % (2 * d) || b === c || b > 1.6 * c || c > 1.6 * b);
       const s = b * c * n / (2 * d), q = 180 - g, O = [0, 0], r = REAL[g];
       const p = { A: O, B: [c, 0], C: G.polar(O, b, r), E: [0, -c], D: [c, -c], F: G.polar(O, b, r + 90) }; p.H = G.suma(p.C, p.F); p.K = G.pie(p.A, p.E, p.F); p.M = G.entre(p.E, p.F);
       return { pide: 'ABDE y ACHF son cuadrados. Halla el área del triángulo AEF.', clave: `${g}-${b}-${c}`,
