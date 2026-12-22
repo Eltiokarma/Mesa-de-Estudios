@@ -2144,7 +2144,7 @@
         logrado: val => val.caso === 'mapa' && r3(val).Pf[1] > 8,
         bien: 'P empezó igual de lejos, pero debajo del eje x: doblar no estira el papel.',
         pista: 'Mueve φ hasta que el cateto naranja mida más de 8 cm.' },
-      { texto: 'Pausa la tapa del quiosco cuando P esté lo más lejos de la pared.',
+      { texto: 'Lleva la tapa del quiosco, con Avance, a donde P esté más lejos de la pared.',
         logrado: val => val.caso === 'quiosco' && Math.abs(r3(val).giros[0] - 90) < 1,
         bien: 'La tapa quedó horizontal. De frente, P parece estar en el eje x; de costado, no.',
         pista: 'Mira el quiosco de costado y detén el avance a la mitad del camino.' },
