@@ -27,7 +27,8 @@
 })(typeof self !== 'undefined' ? self : this, function (Kit, El) {
   'use strict';
   const rad = g => g * Math.PI / 180;
-  const VISTA = { giro: -24, inclinacion: 17 }, CENTRO_Y = 0.55, DISTANCIA = 9.6;
+  // De frente: con más giro, una balanza a nivel se vería inclinada por la perspectiva.
+  const VISTA = { giro: 0, inclinacion: 18 }, CENTRO_Y = 0.62, DISTANCIA = 8.7;
   const XP = 1.27, RP = 1.17, PIVOTE = -0.62;   // plato: a XP del centro, con el pivote de la cruz a esta altura
   const TOPE = 48;                               // átomos por elemento y plato, como máximo (4 CH₄ no llega ni a la mitad)
   // Colores de los objetos: ninguno se parece al violeta del coeficiente (la prueba lo comprueba).
@@ -91,7 +92,7 @@
       const bola = (r, s) => new T.SphereGeometry(r, s || 16, Math.max(8, Math.round((s || 16) * 0.7)));
 
       // La mesada y la balanza: pie, cruz que se inclina, y dos platos que suben y bajan sin ladearse.
-      malla(raiz, caja(5.3, 0.12, 4), OBJ.mesada, [0, -1.36, -0.75]);
+      malla(raiz, caja(4.9, 0.12, 3.6), OBJ.mesada, [0, -1.36, -0.75]);
       malla(raiz, cil(0.45, 0.6, 0.12), OBJ.latonOsc, [0, -1.24, 0]);
       malla(raiz, cil(0.1, 0.14, 0.62), OBJ.laton, [0, -0.93, 0]);
       const cruz = new T.Group(); cruz.position.y = PIVOTE; raiz.add(cruz);
@@ -105,7 +106,7 @@
         const atomos = {};
         for (const el of d.elementos) { atomos[el] = inst(bola(d.radios[el]), h.material(colorEl(el, modo)), TOPE); }
         return { g, atomos, enlaces: inst(new T.CylinderGeometry(0.05, 0.05, 1, 8, 1, true), h.material(OBJ.aceroOsc), TOPE * 2),
-          halos: inst(bola(1), new T.MeshBasicMaterial({ color: new T.Color(tinta), transparent: true, opacity: 0.26, depthWrite: false }), TOPE) };
+          halos: inst(bola(1), new T.MeshBasicMaterial({ color: new T.Color(tinta), transparent: true, opacity: 0.38, depthWrite: false, side: T.BackSide }), TOPE) };
       });
 
       // El lugar, detrás de la balanza. `vivo(p, t)` lo hace responder al avance de la reacción.
@@ -129,10 +130,10 @@
         const llamas = muchas(new T.ConeGeometry(0.07, 0.34, 8), OBJ.llama, 14, { transparent: true, opacity: 0.85 });
         vivo = (p, t) => { for (let i = 0; i < 14; i++) { const g = i / 14 * 2 * Math.PI, s = p > 0 ? Math.min(1, p * 4) * (0.85 + 0.15 * Math.sin(9 * t + 2 * i)) : 0.0001; poner(llamas, i, [0.38 * Math.cos(g), 1.88 + 0.17 * s, 0.38 * Math.sin(g)], [Math.min(1, s * 2), s, Math.min(1, s * 2)]); } llamas.instanceMatrix.needsUpdate = true; };
       } else if (d.caso === 'agua') {
-        malla(L, caja(1.9, 0.5, 1.2), OBJ.acero, [0, 0.25, 0]);
+        malla(L, caja(2.1, 1.2, 1.2), OBJ.acero, [0, 0.6, 0]);
         malla(L, caja(0.22, 3.5, 0.22), OBJ.aceroOsc, [-0.85, 1.9, -0.1]);
         for (const y of [1.5, 2.5]) malla(L, caja(0.5, 0.07, 0.12), OBJ.aceroOsc, [-0.55, y, 0]);
-        const nave = new T.Group(); L.add(nave);
+        const nave = new T.Group(); nave.position.y = 0.85; nave.scale.setScalar(0.85); L.add(nave);
         malla(nave, cil(0.38, 0.38, 1.7), OBJ.casco, [0, 1.95, 0]);
         malla(nave, new T.ConeGeometry(0.38, 0.75, h.SEG), OBJ.aleta, [0, 3.17, 0]);
         malla(nave, cil(0.385, 0.385, 0.12), OBJ.aceroOsc, [0, 1.5, 0]);
@@ -143,7 +144,7 @@
         const vapor = muchas(bola(0.24, 12), OBJ.humo, 10, { transparent: true, opacity: 0.8 });
         vivo = (p, t) => {
           const s = p > 0 ? Math.min(1, p * 4) : 0; fuego.visible = s > 0; if (s) fuego.scale.set(1, s * (0.9 + 0.1 * Math.sin(11 * t)), 1);
-          for (let i = 0; i < 10; i++) { const g = i / 10 * 2 * Math.PI + 0.3; poner(vapor, i, [(0.5 + 0.55 * p) * Math.cos(g), 0.6 + 0.08 * (i % 3), (0.45 + 0.35 * p) * Math.sin(g)], s ? s * (0.8 + 0.3 * (i % 3) / 2) : 0.0001); }
+          for (let i = 0; i < 10; i++) { const g = i / 10 * 2 * Math.PI + 0.3; poner(vapor, i, [(0.62 + 0.5 * p) * Math.cos(g), 1.32 + 0.08 * (i % 3), 0.1 - (0.3 + 0.3 * p) * Math.abs(Math.sin(g))], s ? s * (0.8 + 0.3 * (i % 3) / 2) : 0.0001); }
           vapor.instanceMatrix.needsUpdate = true;
         };
       } else if (d.caso === 'amoniaco') {
@@ -152,11 +153,11 @@
         for (const y of [0.9, 1.6, 2.3]) malla(L, cil(0.45, 0.45, 0.07), OBJ.aceroOsc, [-0.35, y, -0.1]);
         malla(L, cil(0.2, 0.24, 2.9), OBJ.acero, [-1.15, 1.55, -0.3]);
         malla(L, caja(0.7, 0.1, 0.1), OBJ.aceroOsc, [-0.75, 2.2, -0.2]); malla(L, caja(0.7, 0.1, 0.1), OBJ.aceroOsc, [-0.75, 1.2, -0.2]);
-        malla(L, cil(0.42, 0.3, 0.55), OBJ.maceta, [0.85, 1.35, 0.1]); malla(L, cil(0.37, 0.37, 0.04), OBJ.tierra, [0.85, 1.62, 0.1]);
-        malla(L, caja(0.95, 1, 0.8), OBJ.madera, [0.85, 0.58, 0.05]);
-        malla(L, cil(0.035, 0.05, 1), OBJ.hoja, [0.85, 2.1, 0.1]);
+        malla(L, cil(0.42, 0.3, 0.55), OBJ.maceta, [0.85, 1.75, 0.1]); malla(L, cil(0.37, 0.37, 0.04), OBJ.tierra, [0.85, 2.02, 0.1]);
+        malla(L, caja(0.95, 1.4, 0.8), OBJ.madera, [0.85, 0.78, 0.05]);
+        malla(L, cil(0.035, 0.05, 1), OBJ.hoja, [0.85, 2.5, 0.1]);
         const hojas = muchas(bola(1, 12), OBJ.hoja, 7), qh = new T.Quaternion(), eje = new T.Euler();
-        for (let i = 0; i < 7; i++) { const g = i * 2.4, r = 0.24; qh.setFromEuler(eje.set(0, -g, 0.5, 'YXZ')); hojas.setMatrixAt(i, M4.compose(new T.Vector3(0.85 + r * Math.cos(g), 1.85 + i * 0.12, 0.1 + r * Math.sin(g)), qh, new T.Vector3(0.27, 0.035, 0.11))); }
+        for (let i = 0; i < 7; i++) { const g = i * 2.4, r = 0.24; qh.setFromEuler(eje.set(0, -g, 0.5, 'YXZ')); hojas.setMatrixAt(i, M4.compose(new T.Vector3(0.85 + r * Math.cos(g), 2.25 + i * 0.12, 0.1 + r * Math.sin(g)), qh, new T.Vector3(0.27, 0.035, 0.11))); }
         const humo = muchas(bola(0.16, 12), OBJ.humo, 5, { transparent: true, opacity: 0.85 });
         vivo = (p, t) => { for (let i = 0; i < 5; i++) { const u = (t * 0.6 + i / 5) % 1; poner(humo, i, [-1.15 + 0.3 * u, 3.05 + 0.8 * u, -0.3], p > 0 ? 0.5 + u : 0.0001); } humo.instanceMatrix.needsUpdate = true; };
       } else if (d.caso === 'hierro') {
@@ -169,17 +170,18 @@
         for (let i = 0; i < 9; i++) poner(gotas, i, [-1.4 + i * 0.35, 1.53, 0.35 - 0.3 * (i % 3)], 0.7 + 0.35 * (i % 3));
         const limpio = new T.Color(OBJ.clavo), sucio = new T.Color(OBJ.oxido);
         vivo = p => { for (const m of mats) m.color.copy(limpio).lerp(sucio, 0.85 * p);
-          for (let i = 0; i < 16; i++) { const g = i * 2.4, s = Math.max(0.0001, Math.min(1, p * 2 - (i % 5) / 5)); poner(manchas, i, [0.16 * Math.cos(g) + 0.16 * (0.1 + i * 0.095), 1.55 + i * 0.095, 0.1 + 0.16 * Math.sin(g)], [s, s * 1.2, s]); } manchas.instanceMatrix.needsUpdate = true; };
+          for (let i = 0; i < 16; i++) { const g = i * 2.4, s = Math.max(0.0001, Math.min(1, p * 2 - (i % 5) / 5)); poner(manchas, i, [0.1 * Math.cos(g) + 0.16 * (0.1 + i * 0.095), 1.55 + i * 0.095, 0.1 + 0.1 * Math.sin(g)], [s * (0.75 + 0.2 * (i % 3)), s * 1.5, s * (0.75 + 0.2 * (i % 3))]); } manchas.instanceMatrix.needsUpdate = true; };
       } else {
-        malla(L, caja(3, 1.35, 1.2), OBJ.madera, [0, 0.67, 0]);
-        malla(L, cil(0.46, 0.46, 1.25), OBJ.frasco, [-0.55, 2, 0]); malla(L, cil(0.17, 0.46, 0.3), OBJ.frasco, [-0.55, 2.77, 0]);
-        malla(L, cil(0.2, 0.2, 0.26), OBJ.tapa, [-0.55, 3.03, 0]);
-        malla(L, new T.CylinderGeometry(0.47, 0.47, 0.6, h.SEG, 1, true, -0.95, 1.9), OBJ.etiqueta, [-0.55, 1.98, 0], { side: T.DoubleSide });
-        malla(L, caja(0.3, 0.09, 0.02), OBJ.aleta, [-0.55, 2, 0.48]); malla(L, caja(0.09, 0.3, 0.02), OBJ.aleta, [-0.55, 2, 0.48]);
-        malla(L, new T.CylinderGeometry(0.42, 0.36, 0.9, h.SEG, 1, true), OBJ.vidrio, [0.65, 1.82, 0.05], { transparent: true, opacity: 0.45, side: T.DoubleSide });
-        malla(L, cil(0.37, 0.35, 0.36), OBJ.vidrio, [0.65, 1.56, 0.05], { transparent: true, opacity: 0.8 });
+        const F = new T.Group(); F.position.y = 0.2; L.add(F);
+        malla(F, caja(3, 1.55, 1.2), OBJ.madera, [0, 0.57, 0]);
+        malla(F, cil(0.46, 0.46, 1.25), OBJ.frasco, [-0.85, 2, 0]); malla(F, cil(0.17, 0.46, 0.3), OBJ.frasco, [-0.85, 2.77, 0]);
+        malla(F, cil(0.2, 0.2, 0.26), OBJ.tapa, [-0.85, 3.03, 0]);
+        malla(F, new T.CylinderGeometry(0.47, 0.47, 0.6, h.SEG, 1, true, -0.95, 1.9), OBJ.etiqueta, [-0.85, 1.98, 0], { side: T.DoubleSide });
+        malla(F, caja(0.3, 0.09, 0.02), OBJ.aleta, [-0.85, 2, 0.48]); malla(F, caja(0.09, 0.3, 0.02), OBJ.aleta, [-0.85, 2, 0.48]);
+        malla(F, new T.CylinderGeometry(0.42, 0.36, 0.9, h.SEG, 1, true), OBJ.vidrio, [0.1, 1.82, 0.05], { transparent: true, opacity: 0.45, side: T.DoubleSide });
+        malla(F, cil(0.37, 0.35, 0.36), OBJ.vidrio, [0.1, 1.56, 0.05], { transparent: true, opacity: 0.8 });
         const espuma = muchas(bola(0.17, 12), OBJ.espuma, 24);
-        vivo = (p, t) => { for (let i = 0; i < 24; i++) { const g = i * 2.4, r = 0.24 * Math.sqrt((i % 6) / 5), s = Math.max(0.0001, Math.min(1, p * 3 - i / 12)); poner(espuma, i, [0.65 + r * Math.cos(g), 1.72 + 0.045 * i * Math.min(1, p * 1.6) + 0.015 * Math.sin(5 * t + i), 0.05 + r * Math.sin(g)], s); } espuma.instanceMatrix.needsUpdate = true; };
+        vivo = (p, t) => { for (let i = 0; i < 24; i++) { const g = i * 2.4, r = 0.24 * Math.sqrt((i % 6) / 5), s = Math.max(0.0001, Math.min(1, p * 3 - i / 12)); poner(espuma, i, [0.1 + r * Math.cos(g), 1.92 + 0.045 * i * Math.min(1, p * 1.6) + 0.015 * Math.sin(5 * t + i), 0.05 + r * Math.sin(g)], s); } espuma.instanceMatrix.needsUpdate = true; };
       }
       const rot = d.rotulos.map(r => h.etiqueta(new T.Vector3(...r.en), r.texto, r.color ? { color: r.color } : {}));
       grupo.userData.vivos = { cruz, platos, rot, vivo, inclina: d.inclina, t: null, avance: d.avance };

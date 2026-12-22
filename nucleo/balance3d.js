@@ -75,7 +75,7 @@
         for (const [i1, i2] of FORMAS[f].en) enlaces.push([base + i1, base + i2]);
         alto = Math.max(alto, sitio[1]);
       }
-      grupos.push({ f, n, en: [x0, alto + 0.52, 0] });
+      grupos.push({ f, n, en: [x0 * 1.13, alto + 0.52, 0] });
     });
     return { atomos, enlaces, grupos };
   }
