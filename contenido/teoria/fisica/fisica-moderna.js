@@ -637,7 +637,7 @@
         pista: 'La energía hf tiene que pasar los 4,3 eV del zinc por muy poco.' },
       { texto: 'Con la pila que frena, busca la menor frecuencia con la que algún electrón llega.',
         logrado: val => val.caso === 'freno' && foto3(val).llega && !foto3(Object.assign({}, val, { f: val.f - 0.5 })).llega,
-        bien: 'Contra la pila de 1,5 V al revés, Kmáx tiene que pasar de 1,5 eV.',
+        bien: 'Llegan solo si su potencial de frenado supera los 1,5 V de la pila.',
         pista: 'El brillo no ayuda. Sube la frecuencia hasta que Kmáx pase de 1,5 eV.' },
       { texto: 'Guarda dos casos del mismo montaje y la misma frecuencia, con distinto brillo. ¿Cambia Kmáx?',
         logrado: (val, gs) => foto3(val).k > 0 && gs.some(g => igual3(g, val)) && gs.some(g => g.caso === val.caso && g.f === val.f && g.b !== val.b),
