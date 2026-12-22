@@ -16,7 +16,7 @@
  *   Coordenadas en dm: x a la derecha, y hacia arriba (el piso está en y = 0), z hacia el que mira; los frentes, en z = 0.
  *   datos.piezas = [{ id, tono, nombre, tam, de, a, nivel, u0, u1 }]: de y a, los centros inicial y final; nivel, la
  *   altura a la que viaja su base (null: va derecho). pose(pieza, t) da su centro en t.
- *   rotulos y cotas llevan ver: 'siempre' | 'suelto' | 'armado'.
+ *   rotulos y cotas llevan ver: 'siempre' | 'suelto' | 'armado'. Un rótulo con sigue viaja con sus piezas (su en ya viene corrido a t).
  */
 (function (root, fabrica) {
   const api = fabrica();
@@ -33,7 +33,8 @@
   const cubo = v => v * v * v;
   // Una pieza a partir de su esquina de menor coordenada: dónde empieza y dónde termina.
   const pieza = (id, tono, nombre, tam, min, fin, nivel) => ({ id, tono, nombre, tam, de: min.map((m, i) => m + tam[i] / 2), a: (fin || min).map((m, i) => m + tam[i] / 2), nivel: nivel === undefined ? null : nivel, fija: !fin });
-  const rot = (id, texto, en, ver, color) => ({ id, texto, en, ver: ver || 'suelto', color: color || null });
+  // sigue: las piezas a las que acompaña el rótulo mientras se juntan (se corre lo mismo que ellas, en promedio).
+  const rot = (id, texto, en, ver, color, sigue) => ({ id, texto, en, ver: ver || 'suelto', color: color || null, rotulo: true, sigue: sigue || null });
   const cota = (id, de, a, texto, etq, color, ver) => ({ id, de, a, texto, en: de.map((v, i) => (v + a[i]) / 2 + etq[i]), color: color || null, ver: ver || 'siempre' });
 
   function pedido(x, n) {
@@ -47,8 +48,8 @@
       piezas: ps, poli: `x³ + ${co(n)}x² + 3x + 2`, partes, volumen, ancho: [0, xC + 1],
       cotas: [cota('x', [0, 0.05, n + 0.6], [x, 0.05, n + 0.6], `x = ${x} dm`, [0, 0.35, 1.1], 'c-o'),
         cota('uno', [xL + x, x + 0.25, -1], [xL + x, x + 0.25, 0], '1 dm', [1.1, 0.5, 0], null, 'suelto')],
-      rotulos: [rot('cubo', `x³ = ${partes[0]}`, [x * 0.3, x + 0.7, 0.1]), rot('losa', `${co(n)}x² = ${partes[1]}`, [xL + x / 2, x + 1.5, -n]),
-        rot('barra', `3x = ${partes[2]}`, [xB + 2.3, 2.1, -x / 2]), rot('cubito', '2', [xC + 0.5, 1.9, -1.4]),
+      rotulos: [rot('cubo', `x³ = ${partes[0]}`, [x * 0.3, x + 0.7, 0.1]), rot('losa', `${co(n)}x² = ${partes[1]}`, [xL + x / 2, x + 1.5, -n], 'suelto', null, 'losa'),
+        rot('barra', `3x = ${partes[2]}`, [xB + 2.3, 2.1, -x / 2], 'suelto', null, 'barra'), rot('cubito', '2', [xC + 0.5, 1.9, -1.4], 'suelto', null, 'cubito'),
         rot('todo', `P(${x}) = ${volumen}`, [x / 2, Math.max(x + 2.2, 4), -x / 2], 'armado', 'c-f')],
       alt: `Un pedido de piezas de volumen con x = ${x} dm: un cubo, ${n} ${n === 1 ? 'losa' : 'losas'} de 1 dm de grosor, 3 barras y 2 cubitos. Ocupan ${partes.join(' + ')} = ${volumen} dm³.`,
     };
@@ -85,16 +86,16 @@
       const tam = [L[0][i], L[1][j], L[2][k]], e = 3 - i - j - k, coef = (i ? 2 : 1) * (k ? n : 1);
       const fin = [i * x, j * x, -(k * x) - tam[2]], min = [fin[0] + i * g, fin[1] + j * g, fin[2] - k * g];
       const id = `b${i}${j}${k}`; ps.push(Object.assign(pieza(id, 3 - e, 'Bloque', tam, min, fin), { fija: i + j + k === 0 }));
-      rs.push(rot(id, t1(coef, e), [min[0] + tam[0] / 2, min[1] + tam[1] / 2, min[2] + tam[2]]));
+      rs.push(rot(id, t1(coef, e), [min[0] + tam[0] / 2, min[1] + tam[1] / 2, min[2] + tam[2]], 'suelto', null, id));
     }
     // Los bloques de atrás llevan el rótulo sobre su cara de arriba: por delante los tapan los otros.
     rs.forEach((r, i) => { const p = ps[i]; if (p.id[3] === '1') { r.en = [p.de[0], p.de[1] + p.tam[1] / 2 + 0.3, p.de[2]]; } });
     const medidas = [x + 2, x + 1, x + n], volumen = medidas[0] * medidas[1] * medidas[2], c2 = n + 3, c1 = 3 * n + 2, c0 = 2 * n;
     return {
-      piezas: ps, poli: `x³ + ${c2}x² + ${c1}x + ${c0}`, factores: `(x + 2)(x + 1)(x + ${n})`, medidas, partes: [cubo(x), c2 * x * x, c1 * x, c0], volumen, ancho: [0, x + 2 + g],
-      cotas: [cota('ancho', [0, 0.05, 0.5], [x + 2, 0.05, 0.5], `x + 2 = ${x + 2}`, [0, 0.35, 1.1], 'c-o', 'armado'),
-        cota('alto', [-0.4, 0, 0.1], [-0.4, x + 1, 0.1], `x + 1 = ${x + 1}`, [-1.6, 0.3, 0], 'c-i', 'armado'),
-        cota('fondo', [x + 2.5, 0.05, -x - n], [x + 2.5, 0.05, 0], `x + ${n} = ${x + n}`, [1.7, 0.35, 0], null, 'armado'),
+      piezas: ps, poli: `x³ + ${c2}x² + ${c1}x + ${c0}`, factores: '(x + 2)(x + 1)(x + n)', medidas, partes: [cubo(x), c2 * x * x, c1 * x, c0], volumen, ancho: [0, x + 2 + g],
+      cotas: [cota('ancho', [0, 0.05, 0.5], [x + 2, 0.05, 0.5], `x + 2 = ${x + 2}`, [0, 0.35, 1.1], null, 'armado'),
+        cota('alto', [-0.4, 0, 0.1], [-0.4, x + 1, 0.1], `x + 1 = ${x + 1}`, [-1.6, 0.3, 0], null, 'armado'),
+        cota('fondo', [x + 2.5, 0.05, -x - n], [x + 2.5, 0.05, 0], `x + n = ${x + n}`, [1.7, 0.35, 0], null, 'armado'),
         cota('x', [0, 0.05, 0.5], [x, 0.05, 0.5], `x = ${x} dm`, [0, 0.35, 1.1], null, 'suelto')],
       rotulos: rs,
       alt: `Una caja de ${medidas.join(' × ')} dm partida en ocho bloques. Juntos ocupan ${volumen} dm³.`,
@@ -132,8 +133,9 @@
         cota('x', [0, 0.05, 0.6], [x, 0.05, 0.6], `x = ${x} dm`, [0, 0.45, 1.6], 'c-o', 'suelto')],
       rotulos: ['suelto', 'armado'].flatMap(v => {
         const a = v === 'armado', X = a ? [0, l1, b1, u1] : [0, l0, b0, u0], H = a ? L : Le, eq = (c, q) => `${co(cx[c])}${q} = ${partes[c]}`;
-        return [rot(`${v}c`, eq(0, 'x³'), [X[0] + H / 2, L + 0.9, -H / 2], v), rot(`${v}l`, eq(1, 'x²'), [X[1] + H / 2, L + 0.9, -0.5], v),
-          rot(`${v}b`, eq(2, 'x'), [X[2] + 0.5, 2.1, -0.5], v), rot(`${v}u`, '1', [X[3] + 0.5, 2.1, -0.5], v)];
+        // Con n = 1 la barra dice solo «x»: «x = 5» se leería como la medida, que ya está en la cota.
+        return [rot(`${v}c`, eq(0, 'x³'), [X[0] + H / 2, L + 0.9, -H / 2], v, null, a ? null : 'c'), rot(`${v}l`, eq(1, 'x²'), [X[1] + H / 2, L + 0.9, -0.5], v, null, a ? null : 'l'),
+          rot(`${v}b`, n === 1 ? 'x' : eq(2, 'x'), [X[2] + 0.5, 2.1, -0.5], v, null, a ? null : 'b'), rot(`${v}u`, '1', [X[3] + 0.5, 2.1, -0.5], v, null, a ? null : 'u')];
       }),
       alt: `Un cubo, una losa, una barra y un cubito con ${L} dm en cada medida que lleva x: se arman con ${cx[0]} ${cx[0] === 1 ? 'cubo' : 'cubos'}, ${cx[1]} ${cx[1] === 1 ? 'losa' : 'losas'} y ${cx[2]} ${cx[2] === 1 ? 'barra' : 'barras'} de lado ${x} dm, y 1 cubito. Ocupan ${volumen} dm³.`,
     };
@@ -159,6 +161,12 @@
     const mueve = r.piezas.filter(p => !p.fija), turnos = caso === 'pedido' || caso === 'letras', paso = (T1 - T0) / mueve.length;
     mueve.forEach((p, i) => { p.u0 = turnos ? T0 + i * paso : T0; p.u1 = turnos ? p.u0 + paso : T1; });
     r.caso = caso; r.x = x; r.n = n; r.suelto = t <= T0; r.armado = t >= T1;
+    // Los rótulos de las piezas las acompañan hasta que quedan juntas: así se lee qué pieza es qué término todo el camino.
+    for (const q of r.rotulos) if (q.sigue) {
+      const ps = r.piezas.filter(p => !p.fija && p.id.startsWith(q.sigue)); if (!ps.length) continue;
+      const d = [0, 1, 2].map(k => ps.reduce((s, p) => s + pose(p, t)[k] - p.de[k], 0) / ps.length);
+      q.en = q.en.map((v, k) => v + d[k]);
+    }
     const alto = { pedido: x / 2, letras: 3.6, producto: x / 2 + 1, comparar: x / 2, escala: n * x / 2 }[caso];
     const zc = { pedido: -x / 2, letras: -x / 2, producto: -(x + n) / 2, comparar: 0, escala: -n * x / 3 }[caso];
     r.datos = {
@@ -167,6 +175,8 @@
     };
     return r;
   }
-  const seVe = (q, d) => q.ver === 'siempre' || (q.ver === 'suelto' ? d.suelto : d.armado);
+  // Las medidas (cotas) se ven con las piezas quietas: sueltas o juntas. Los rótulos de las piezas, sin hueco: los de
+  // «suelto» hasta que terminan de juntarse y los de «armado» desde ahí.
+  const seVe = (q, d) => q.ver === 'siempre' || (q.rotulo ? (q.ver === 'armado') === d.armado : q.ver === 'suelto' ? d.suelto : d.armado);
   return { escena, pose, seVe, CASOS, Y, T0, T1 };
 });

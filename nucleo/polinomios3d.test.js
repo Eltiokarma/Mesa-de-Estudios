@@ -52,3 +52,25 @@ test('juntas, las piezas llenan la caja del producto, el cubo grande y el fondo 
     assert.deepEqual(lados({ caso: 'comparar', x, n }, p => p.id !== 'cubo'), [x, x, n]);
   }
 });
+
+test('los rótulos de las piezas las acompañan mientras se juntan, y siempre hay alguno a la vista', () => {
+  // A mano, «Un pedido» con x = 4, n = 2 y t = 100: las dos losas van de x = 5,7 (4 + 1,7) a x = 0 y no cambian de
+  // altura; sus centros en z pasan de −0,5 y −2,6 a 1,5 y 0,5: se corren 2 y 3,1, en promedio 2,55.
+  const r0 = M.escena({ caso: 'pedido', x: 4, n: 2, t: 0 }).rotulos.find(q => q.id === 'losa'), r1 = M.escena({ caso: 'pedido', x: 4, n: 2, t: 100 }).rotulos.find(q => q.id === 'losa');
+  r1.en.forEach((v, k) => assert.ok(Math.abs(v - r0.en[k] - [-5.7, 0, 2.55][k]) < 1e-9, `eje ${k}: ${v - r0.en[k]}`));
+  for (const v of TODOS) for (let t = 0; t <= 100; t += 5) {
+    const r = M.escena({ ...v, t }), ver = r.rotulos.filter(q => M.seVe(q, r.datos));
+    assert.ok(ver.length + r.cotas.filter(c => M.seVe(c, r.datos)).length >= 1 && (ver.length >= 1 || (v.caso === 'producto' && t >= M.T1)), `${JSON.stringify(v)} t=${t}`);   // armada, la caja lleva sus tres medidas
+    if (v.caso !== 'producto' && v.caso !== 'comparar') assert.equal(ver.every(q => q.ver === (t >= M.T1 ? 'armado' : 'suelto')), true);
+  }
+  // Las medidas no viajan: solo se ven con las piezas quietas.
+  const d = M.escena({ caso: 'pedido', x: 4, n: 2, t: 50 }).datos;
+  assert.equal(M.seVe(d.cotas.find(c => c.id === 'uno'), d), false);
+});
+
+test('«Producto»: ninguna medida lleva color de variable y el tercer factor se escribe con n', () => {
+  const r = M.escena({ caso: 'producto', x: 4, n: 2, t: 100 });
+  assert.deepEqual(r.cotas.map(c => c.color), [null, null, null, null]);
+  assert.equal(r.factores, '(x + 2)(x + 1)(x + n)'); assert.equal(r.cotas.find(c => c.id === 'fondo').texto, 'x + n = 6');   // 4 + 2
+  assert.equal(M.escena({ caso: 'escala', x: 5, n: 1, t: 0 }).rotulos.find(q => q.id === 'sueltob').texto, 'x');
+});

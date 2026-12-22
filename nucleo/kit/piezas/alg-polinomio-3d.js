@@ -56,9 +56,11 @@
       ]));
     }
     if (d.caso === 'letras') {
-      const l = [piso('piso', 1.8), caja('fierro', b + 1.9, 5.2, -5.6, 0.3, 10, 0.3), caja('fierro', b + 1.9, 5.2, -3, 0.3, 10, 0.3), caja('fierro', b + 1.9, 10, -4.3, 0.3, 0.3, 2.9), caja('fierro', b + 1.9, 5, -4.3, 0.25, 0.3, 2.6),
-        caja('fierro', b + 0.9, 0.2, -4.3, 1.8, 0.15, 2.9), cil('rueda', b + 2.3, 0.8, -5.9, 0.8, 0.4, { eje: 'z' }), cil('rueda', b + 2.3, 0.8, -2.7, 0.8, 0.4, { eje: 'z' })];
-      const f = [caja('pared', m, 6.5, z - 0.6, W + 4, 13, 0.4), caja('cortina', m, 5.4, z - 0.3, W * 0.8, 10.8, 0.3)];
+      // La carretilla va con el fondo: de costado taparía las cajas, justo cuando se comparan sus fondos.
+      const l = [piso('piso', 1.8)];
+      const f = [caja('fierro', b + 1.9, 5.2, -5.6, 0.3, 10, 0.3), caja('fierro', b + 1.9, 5.2, -3, 0.3, 10, 0.3), caja('fierro', b + 1.9, 10, -4.3, 0.3, 0.3, 2.9), caja('fierro', b + 1.9, 5, -4.3, 0.25, 0.3, 2.6),
+        caja('fierro', b + 0.9, 0.2, -4.3, 1.8, 0.15, 2.9), cil('rueda', b + 2.3, 0.8, -5.9, 0.8, 0.4, { eje: 'z' }), cil('rueda', b + 2.3, 0.8, -2.7, 0.8, 0.4, { eje: 'z' }),
+        caja('pared', m, 6.5, z - 0.6, W + 4, 13, 0.4), caja('cortina', m, 5.4, z - 0.3, W * 0.8, 10.8, 0.3)];
       for (let i = 0; i < 7; i++) f.push(caja('ranura', m, 1.2 + i * 1.5, z - 0.12, W * 0.8, 0.16, 0.1));
       return l.concat(fondo(f));
     }
@@ -195,7 +197,7 @@
       const q = grupo.userData.vivos, F = motor(); if (!q) return false;
       d.piezas.forEach((p, i) => q.piezas[i].position.set(...aEsc(d, F.pose(p, d.t))));
       d.cotas.forEach((c, i) => { q.cotas[i].visible = F.seVe(c, d); });
-      rotulos(d).forEach((r, i) => { q.etqs[i].ver = r.ver; q.etqs[i].el.style.visibility = r.ver ? '' : 'hidden'; });
+      rotulos(d).forEach((r, i) => { q.etqs[i].ver = r.ver; q.etqs[i].pos.set(...aEsc(d, r.en)); q.etqs[i].el.style.visibility = r.ver ? '' : 'hidden'; });
       return true;
     },
   };
