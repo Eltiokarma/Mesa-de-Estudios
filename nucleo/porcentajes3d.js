@@ -140,13 +140,16 @@
     const con = (n, i) => `${NOMBRE[i]}: ${f(n > i ? final[i] : base[i])}${u ? ` ${u}` : ''}`;
     // Cada rótulo va en su arista, fuera del cuerpo: el largo, delante; el ancho, a la derecha; el alto, a la izquierda.
     const z0 = o[2] + (e.centrada === 1 ? act[1] / 2 : 0), r = [
-      { en: [o[0] + act[0] / 2, o[1] + (e.baja ? sy * act[2] : 0) - e.sep * (e.baja ? 0.4 : caso === 'casas' ? -0.3 : 0.2), z0 + e.sep], texto: con(paso, 0), color: 'c-i' },
+      { en: [o[0] + act[0] / 2, o[1] + (e.baja ? sy * act[2] : 0) - e.sep * (e.baja ? 0.4 : 0.2), z0 + e.sep], texto: con(paso, 0), color: 'c-i' },
       { en: [o[0] + act[0] + e.sep, o[1] + (e.baja ? 0.5 : 0), z0 - act[1] / 2 - e.sep * 0.5], texto: con(paso, 1), color: 'c-i' },
       { en: [o[0] - e.sep * 0.6, o[1] + sy * act[2] / 2, z0 + e.sep * 0.4], texto: con(paso, 2), color: 'c-i' }];
     let dos = null;
     if (caso === 'casas') {
       const mB = conCambios(base, p, REVES, paso), a = 100 * vol / inicial, b = 100 * volumen(mB) / inicial;
       dos = { a: limpio(a), b: limpio(b), medidasB: mB };
+      // Dos casas: las tres medidas van juntas, delante de cada una, para no tapar las maquetas.
+      const juntas = (m, x) => ({ en: [x, -0.4, 2], texto: `${m.map(q => f(q)).join(' × ')} cm`, color: 'c-i' });
+      r.splice(0, 3, juntas(medidas, act[0] / 2), juntas(mB, e.X + e.act2[0] / 2));
       r.push({ en: [act[0] / 2, act[2] + 2, -act[1] / 2], texto: `A: ${f(vol)} ${u3}`, color: 'c-f' }, { en: [e.X + e.act2[0] / 2, e.act2[2] + 2, -e.act2[1] / 2], texto: `B: ${f(volumen(mB))} ${u3}`, color: 'c-f' });
     } else {
       r.push({ en: [o[0] + act[0] / 2, o[1] + (e.baja ? 0 : act[2]) + e.sep * 1.1, z0 - act[1] / 2], texto: `${f(vol)} ${u3}`, color: 'c-f' });
