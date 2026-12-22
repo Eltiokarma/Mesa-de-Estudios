@@ -93,6 +93,15 @@
     if (caso === 'torre') return n === 1 ? 'Columna: 1' : `Columna y brazos: ${g[0]} + 4 × ${g[1]}`;
     return sobran ? 'Un cubito con sus 6 caras pintadas' : `Caras pintadas: 3 en ${g[3]}, 2 en ${g[2]}, 1 en ${g[1]}, 0 en ${g[0]}`;
   }
+  // Las partes en una línea corta, para la lectura de la mesa.
+  function partes(caso, n) {
+    const { grupos: g, total, sobran } = cuenta(caso, n), u = pl(total, caso);
+    if (sobran) return 'Un cubito con sus 6 caras pintadas';
+    if (caso === 'cubo') return `${g[3]} con 3 · ${g[2]} con 2 · ${g[1]} con 1 · ${g[0]} sin pintar`;
+    if (n === 1 && caso !== 'andenes') return u;
+    if (caso === 'naranjas') return `${g.join('+')} = ${u}`;
+    return `${{ andenes: `3 × ${g[0]}`, andamio: `12 + ${n - 1} × ${g[1]}`, torre: `${g[0]} + 4 × ${g[1]}` }[caso]} = ${u}`;
+  }
   function etiquetas(caso, n, sep, ver, ps, c) {
     const out = [], de = (id, texto, p, color) => out.push({ id, texto, p, color });
     const pon = (q, dp) => suma(suma(q.p || q.a, q.lejos, sep), dp, 1);
@@ -128,5 +137,5 @@
     return Object.assign({ caso, n, sep, ver, piezas, desglose: desglose(caso, n), unidad: UNIDAD[caso], etiquetas: etiquetas(caso, n, sep, ver, ps, c),
       alt: `${QUE[caso]}, figura ${n}: ${pl(c.total, caso)}. ${n > 1 ? `La anterior tenía ${c.antes}; se agregaron ${c.agrega}. ` : ''}${desglose(caso, n)}. ${oculto[0].toUpperCase()}${oculto.slice(1)}.` }, c);
   }
-  return { CASOS, NMAX, UNIDAD, armar, cuenta, desglose, escena, pl };
+  return { CASOS, NMAX, UNIDAD, armar, cuenta, desglose, partes, escena, pl };
 });

@@ -30,6 +30,7 @@ test('las partes al desarmar', () => {
   assert.deepEqual(P.cuenta('cubo', 4).grupos, [8, 24, 24, 8]);
   assert.deepEqual(P.cuenta('torre', 4).grupos, [4, 6, 6, 6, 6]);
   assert.equal(P.desglose('torre', 4), 'Columna y brazos: 4 + 4 × 6');
+  assert.deepEqual(P.CASOS.map(c => P.partes(c, 4)), ['1+4+9+16 = 30 naranjas', '3 × 10 = 30 cubos', '12 + 3 × 8 = 36 tubos', '8 con 3 · 24 con 2 · 24 con 1 · 8 sin pintar', '4 + 4 × 6 = 28 cubos']);
 });
 test('ninguna pieza se encima con otra, ni armada ni desarmada, y todas se apoyan sobre el piso', () => {
   for (const caso of P.CASOS) for (const n of [1, 3, 6]) for (const sep of [0, 0.5, 1]) {

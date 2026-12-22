@@ -7052,7 +7052,8 @@
       "requiere": [
        "/nucleo/kit/piezas/rm-patrones.js",
        "/plantillas/cubitos-pintados/motor.js",
-       "/nucleo/kit/piezas/rm-cubitos-3d.js"
+       "/nucleo/patrones3d.js",
+       "/nucleo/kit/piezas/rm-patrones-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -7063,7 +7064,7 @@
        "cuenta-larga": "Casos chicos de una cuenta larga",
        "lo-que-se-repite": "Lo que se repite"
       },
-      "terminos": 48
+      "terminos": 50
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/razonamiento-inductivo.js"
     },
