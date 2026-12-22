@@ -2127,10 +2127,10 @@
   const par3 = q => ['(', { t: f(q[0], 1), v: 'c-i' }, '; ', { t: f(q[1], 1), v: 'c-o' }, ')'];
   const mesaReducir3d = {
     id: 'reducir-3d', titulo: 'P viaja al primer cuadrante', pieza: 'trig-reduccion-3d',
-    consigna: 'P, a 10 unidades del origen, viaja al primer cuadrante. Cambia φ y gira la figura para ver su camino.',
+    consigna: 'P, a 10 unidades del origen, viaja al primer cuadrante. Cambia φ, la parte aguda de θ, y gira la figura.',
     controles: [
       { id: 'caso', etiqueta: 'Objeto', opciones: [{ valor: 'rampa', texto: 'Rampa' }, { valor: 'cuaderno', texto: 'Cuaderno' }, { valor: 'quiosco', texto: 'Quiosco' }, { valor: 'mapa', texto: 'Mapa' }, { valor: 'servilleta', texto: 'Servilleta' }], inicio: 'rampa' },
-      { id: 'phi', etiqueta: 'φ', color: 'c-h', min: 5, max: 85, paso: 10, inicio: 35, unidad: '°', decimales: 0 },
+      { id: 'phi', etiqueta: 'φ', color: 'c-h', min: 15, max: 75, paso: 10, inicio: 35, unidad: '°', decimales: 0 },
       { id: 't', etiqueta: 'Avance', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 18, modo: 'rebota' } },
     ],
     dibujo: val => ({ datos: r3(val).datos, estado: {} }),
@@ -2303,7 +2303,7 @@
     },
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov).
     laboratorioIdeas: {
-      'reducir-3d': ['misma-razon', 'mayores-negativos', 'cofuncion'],
+      'reducir-3d': ['misma-razon', 'opuestos', 'mayores-negativos', 'cofuncion'],
       'cualquier-giro': ['mayores-negativos', 'misma-razon'],
       'siete-relaciones': ['cofuncion', 'opuestos'],
     },
