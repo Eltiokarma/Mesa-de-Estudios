@@ -20,8 +20,8 @@
   const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c' };
   // Colores de los objetos, apagados o claros: ninguno se confunde con un color de variable (lo comprueba la prueba).
   const OBJ = {
-    losa: '#d9e2e8', muro: '#cfc8bf', agua: '#5fa8dc', pasto: '#a9c08a', tierra: '#b7a58c', tronco: '#8d7660', hoja: '#8fb573', pared: '#ece3d3', puerta: '#8d9db0',
-    teja: '#dba793', madera: '#d0ab7c', plomo: '#4b5058', parquet: '#dcc6a6', manta: '#a9b8d8', almohada: '#fbf7ef', cielo: '#bfe0f5', cuadro: '#e3cf8f', arista: '#a79d92',
+    losa: '#d9e2e8', muro: '#cfc8bf', agua: '#5fa8dc', pasto: '#a9c08a', tierra: '#b7a58c', tronco: '#a4937f', hoja: '#8fb573', pared: '#ece3d3', puerta: '#8d9db0',
+    teja: '#dba793', madera: '#d0ab7c', plomo: '#3a3340', parquet: '#dcc6a6', manta: '#a9b8d8', almohada: '#fbf7ef', cielo: '#bfe0f5', cuadro: '#e3cf8f', arista: '#a79d92',
     cal: '#fbf8f2', franja: '#e39a92', luz: '#ffe27a', mar: '#7dbbe6', espuma: '#ffffff', vidrio: '#a9d5ee', acero: '#9aa4ae',
   };
   const lista = x => (Array.isArray(x) ? x : []);
