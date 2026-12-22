@@ -567,57 +567,11 @@
   // Mesa 3: la combustión con el oxígeno que el alumno quiera, de muy poco (hollín) a mucho (sobra O₂).
   const leerPocos = (k, o) => { const p = quemar(k, 2, o); return [`${f(2 * o, 0)} O₂ → `, [[p.co2, 'CO₂'], [p.co, 'CO'], [p.hollin, 'C (hollín)'], [p.h2o, 'H₂O'], [p.sobraO2, 'O₂']].filter(([x]) => x > 0).map(([x, t]) => `${f(x, 0)} ${t}`).join(' + ')]; };
 
-  // Mesa «Cuatro instalaciones por dentro» (Mesa 7, 22 dic 2026; docs/3d.md): torre de destilación, celda de flotación,
-  // celda de electrorrefinación y alto horno, abiertos por delante. Todo sale de nucleo/recursos3d.js.
-  const recursos3d = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/recursos3d.js') : self.Recursos3d);
-  const e3 = v => recursos3d().escena(v);
-  const mesaPlantas3d = {
-    id: 'plantas-3d', titulo: 'Cuatro instalaciones por dentro', pieza: 'quim-recursos-3d',
-    consigna: 'Elige una instalación y gírala. T mueve el plato de la torre; w y r cambian el cobre. Átomos y planchas van fuera de escala.',
-    controles: [
-      { id: 'caso', etiqueta: 'Instalación', opciones: [{ valor: 'torre', texto: 'Torre' }, { valor: 'flotacion', texto: 'Flotación' }, { valor: 'refino', texto: 'Electrólisis' }, { valor: 'horno', texto: 'Alto horno' }], inicio: 'torre' },
-      { id: 'T', etiqueta: 'T', color: 'c-h', min: 0, max: 400, paso: 25, inicio: 100, unidad: '°C', decimales: 0 },
-      { id: 'w', etiqueta: 'w', color: 'c-o', min: 1, max: 8, paso: 1, inicio: 2, unidad: '%', decimales: 0 },
-      { id: 'r', etiqueta: 'r', color: 'c-d', min: 50, max: 100, paso: 10, inicio: 90, unidad: '%', decimales: 0 },
-      { id: 't', etiqueta: 'avance', min: 0, max: 1, paso: 0.05, inicio: 0, decimales: 2, auto: { velocidad: 0.12, modo: 'repite' } },
-    ],
-    dibujo: v => ({ datos: e3(v).datos, estado: {} }),
-    lectura: v => {
-      const x = e3(v);
-      if (v.caso === 'torre') return ['Plato a ', { v: 'c-h', t: `${f(v.T, 0)} °C` }, `: ${x.hierven.length > 1 || x.hierven[0] === 'gases' ? 'hierven' : 'hierve'} ${x.hierven.map(n => `${{ gases: 'los', gasolina: 'la' }[n] || 'el'} ${n}`).join(' y ')}`];
-      if (v.caso === 'flotacion') return ['1 000 kg · ', w, ' · ', r, ` = ${f(x.sale, 0)} kg de cobre en la espuma`];
-      if (v.caso === 'refino') return [`Cu²⁺ + 2e⁻ → Cu: van ${f(x.dep, 1)} de ${f(x.sale, 0)} kg`];
-      return ['Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂'];
-    },
-    invitaciones: [
-      { texto: 'En la torre, busca un plato donde hiervan dos fracciones a la vez.',
-        logrado: v => v.caso === 'torre' && e3(v).hierven.length === 2,
-        bien: 'Sus intervalos se traslapan: en ese plato se juntan las dos.',
-        pista: 'Mueve T hasta que se marquen dos tanques.' },
-      { texto: 'En la flotación, logra que la espuma se lleve justo 30 kg de cobre.',
-        logrado: v => v.caso === 'flotacion' && Math.abs(e3(v).sale - 30) < 1e-9,
-        bien: 'La ley dice cuánto cobre hay; la recuperación, cuánto se saca. ¿Hay otra pareja?',
-        pista: 'Multiplica 1 000 kg por w y por r, los dos como fracción.' },
-      { texto: 'Guarda dos flotaciones con leyes distintas que den los mismos kilos en la espuma.',
-        logrado: (v, gs) => v.caso === 'flotacion' && gs.some(g => g.caso === 'flotacion' && g.w !== v.w && Math.abs(e3(g).sale - e3(v).sale) < 1e-9),
-        bien: 'Una mejor recuperación compensa una mena más pobre.',
-        pista: 'Si bajas w, sube r. Prueba con 4 % y 5 %.' },
-      { texto: 'En la electrólisis, pausa cuando se haya depositado la mitad del cobre.',
-        logrado: v => v.caso === 'refino' && Math.abs(v.t - 0.5) < 1e-9,
-        bien: 'El cátodo ganó lo mismo que perdió el ánodo: el cobre solo cambió de plancha.',
-        pista: 'Lleva el avance a la mitad y compara el grosor de las planchas.' },
-      { texto: 'En el alto horno, pausa cuando los dos átomos de hierro ya estén abajo.',
-        logrado: v => v.caso === 'horno' && e3(v).fe === 2,
-        bien: 'Cada CO se llevó un oxígeno del óxido: por eso hacen falta tres.',
-        pista: 'Mira el final del avance, cuando el CO₂ sale por arriba.' },
-    ],
-  };
-
   return {
     unidad: 'quimica.recursos-naturales',
     version: '0.2.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/quim-composicion.js', '/nucleo/recursos3d.js', '/nucleo/kit/piezas/quim-recursos-3d.js'],
+    requiere: ['/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/quim-composicion.js'],
     historia: {
       texto: 'Cuando creció la demanda de gasolina, la pregunta fue si bastaba separar lo que el petróleo ya traía o si había que transformar sus moléculas. En 1937 empezó a operar a gran escala el craqueo catalítico de Houdry, fruto de un trabajo industrial colectivo. Desde entonces una refinería separa y transforma; son operaciones distintas.',
       pregunta: '¿Alcanzaría la gasolina si solo se separara del crudo?',
@@ -656,17 +610,10 @@
         ejemplo: 'La calcopirita, CuFeS₂, da el cobre de muchas menas peruanas.', formas: ['mena', 'menas'], ver: ['ley del mineral'] },
       { termino: 'ley del mineral', def: 'Porcentaje de metal que trae la mena: cuántos kilos de metal hay en cada 100 kg de roca.',
         ejemplo: 'Ley 2 %: 1 000 kg de mena traen 20 kg de cobre.', formas: ['ley del mineral', 'ley de la mena'], ver: ['mena', 'recuperación'] },
-      { termino: 'flotación', def: 'Forma de concentrar un mineral: sus granos suben pegados a burbujas de aire y la roca se hunde.',
-        ver: ['mena', 'relave'] },
-      { termino: 'relave', def: 'Lo que queda de la mena después de concentrarla: roca molida, agua y el metal que no se recuperó.',
-        formas: ['relave', 'relaves'], ver: ['flotación', 'recuperación'] },
-      { termino: 'alto horno', def: 'Horno muy alto donde el CO que sale del coque le quita el oxígeno al óxido de hierro.', ver: ['coque'] },
-      { termino: 'coque', def: 'Carbón casi puro que se usa en el alto horno para producir el CO.', ver: ['alto horno'] },
       { termino: 'recuperación', def: 'Porcentaje del metal de la mena que el proceso logra sacar; el resto se pierde en los relaves.',
         ejemplo: 'De 20 kg con 90 %: salen 18 kg.', ver: ['ley del mineral'] },
     ],
     laboratorio: [
-      mesaPlantas3d,
       {
         id: 'dos-platos', titulo: 'Dos platos de la torre', pieza: 'recta',
         // Animación: el plato 2 recorre la torre solo (0 a 400 °C y vuelve); el tramo y lo que recoge cambian con él.
@@ -758,7 +705,6 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
-      'plantas-3d': ['mena-ley-metal', 'destilar-separa'],
       'dos-platos': ['destilar-separa'],
       'mena-barras': ['mena-ley-metal'],
       'oxigeno-libre': ['combustion'],

@@ -17,11 +17,10 @@
  * Duda que resuelve · por qué f(x − 2) va a la derecha y por qué el rango no siempre es todo ℝ.
  */
 (function (root, fabrica) {
-  const nodo = typeof module === 'object' && module.exports;
-  const def = fabrica(nodo ? require('../../../nucleo/kit/kit.js') : root.Kit, () => (nodo ? require('../../../nucleo/recipientes3d.js') : root.Recipientes3D));
-  if (nodo) module.exports = def;
+  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
+  if (typeof module === 'object' && module.exports) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, recipientes3d) {
+})(typeof self !== 'undefined' ? self : this, function (Kit) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   const x = { v: 'c-o', t: 'x' }, y = { v: 'c-i', t: 'y' }, h = { v: 'c-h', t: 'h' }, k = { v: 'c-d', t: 'k' };
@@ -716,37 +715,6 @@
   };
 
   // ---------- Laboratorio: juego libre, sin preguntas ----------
-  // Mesa 3D (Mesa 7, 22 dic 2026): cinco recipientes que se llenan. Entra el volumen V y sale la altura h; el recipiente fija
-  // el dominio (lo que cabe) y el rango (hasta dónde sube). Todo sale de nucleo/recipientes3d.js.
-  const rec = v => recipientes3d().escena(v);
-  const mesaRecipiente = {
-    id: 'recipiente-3d', titulo: 'El recipiente que dibuja su gráfica', pieza: 'alg-recipiente-3d',
-    consigna: 'El agua entra sola. Elige un recipiente, gíralo y mira cómo su forma cambia la curva de la altura h según el volumen V.',
-    controles: [
-      { id: 'caso', etiqueta: 'Recipiente', opciones: [['cilindro', 'Vaso'], ['cono', 'Cono'], ['florero', 'Florero'], ['botella', 'Botella'], ['piscina', 'Piscina']].map(([valor, texto]) => ({ valor, texto })) },
-      { id: 'V', etiqueta: 'V', color: 'c-o', min: 0, max: 4.5, paso: 0.1, inicio: 0.5, unidad: 'L', decimales: 1, auto: { velocidad: 0.5, modo: 'repite' } },
-    ],
-    dibujo: v => ({ datos: rec(v).datos, estado: {} }),
-    lectura: v => {
-      const r = rec(v), V = { v: 'c-o', t: `${f(r.v, 2)} L` };
-      return r.h === null ? ['V = ', V, ` no cabe: está fuera del dominio`] : ['Entran ', V, ' → sale una sola altura: ', { v: 'c-i', t: `${f(r.h, 1)} cm` }];
-    },
-    invitaciones: [
-      { texto: 'Llena el cono justo hasta la mitad de su altura: 12 cm.',
-        logrado: v => v.caso === 'cono' && Math.abs((rec(v).h || 0) - 12) < 0.05,
-        bien: 'Bastan 0,5 L de los 4 L: cerca de la punta cabe poca agua.', pista: 'Es mucho menos que la mitad del agua.' },
-      { texto: 'Llena la botella hasta el borde, sin que rebalse.',
-        logrado: v => v.caso === 'botella' && Math.abs(v.V - 3.3) < 0.01,
-        bien: 'Ahí terminan el dominio, en 3,3 L, y el rango, en 24 cm.', pista: 'Mira hasta dónde llega la barra naranja.' },
-      { texto: 'Echa en el vaso un volumen que no pertenezca al dominio.',
-        logrado: v => v.caso === 'cilindro' && rec(v).h === null,
-        bien: 'El vaso admite de 0 a 3 L. Para más agua, la función no da altura.', pista: 'Echa más agua de la que cabe.' },
-      { texto: 'Guarda dos recipientes con el mismo volumen y alturas distintas.',
-        logrado: (v, guardados) => rec(v).h !== null && guardados.some(g => g.caso === v.caso && Math.abs(g.V - v.V) < 0.01)
-          && guardados.some(g => g.caso !== v.caso && Math.abs(g.V - v.V) < 0.01 && rec(g).h !== null && Math.abs(rec(g).h - rec(v).h) > 0.5),
-        bien: 'Son dos funciones distintas. En cada una, ese volumen tiene una sola altura.', pista: 'Guarda un caso, cambia solo el recipiente y guarda otra vez.' },
-    ],
-  };
   // Mesa 1: la traslación completa, con h (que la idea 5 reserva) y tres curvas base; se arrastra el punto ancla.
   const BASES = { '√x': BASE, 'x²': xx => xx * xx, '|x|': xx => Math.abs(xx) };
   const ANCLA = { '√x': 'empieza', 'x²': 'vértice', '|x|': 'vértice' };
@@ -889,9 +857,9 @@
     unidad: 'algebra.funciones',
     version: '0.2.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/recipientes3d.js', '/nucleo/kit/piezas/alg-recipiente-3d.js'],
-    // Laboratorio: la mesa 3D de los recipientes y tres mesas en el plano, con gesto directo y más controles que los juegos de las ideas.
-    laboratorio: [mesaRecipiente, mesaTraslacion, mesaParabola, mesaPolinomio],
+    requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/alg-tabla.js'],
+    // Laboratorio: tres mesas propias, todas con gesto directo y más controles que los juegos de las ideas.
+    laboratorio: [mesaTraslacion, mesaParabola, mesaPolinomio],
     // Glosario por tema (docs/teoria.md §4d): las palabras que esta unidad estrena en álgebra.
     glosario: [
       { termino: 'función', formas: ['función', 'funciones'], def: 'Regla que a cada entrada permitida le asigna una sola salida.',
@@ -917,7 +885,6 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
-      'recipiente-3d': ['dominio-rango'],
       'trasladar': ['traslaciones'],
       'parabola': ['cuadratica'],
       'polinomio': ['polinomial'],

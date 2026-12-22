@@ -2204,51 +2204,7 @@
   const Q_MAX = CTR_LADO[2].max * Math.hypot(CTR_LADO[0].max, CTR_LADO[1].max);
   const CTR_GIRO = [{ id: 'g', etiqueta: 'θ', color: 'c-h', min: -720, max: 720, paso: 15, inicio: 135, unidad: '°', decimales: 0 }];
   const iguales = (a, b) => (a === null ? b === null : b !== null && Math.abs(a - b) < 1e-9);
-  // Mesa «Del faro al robot» (Mesa 7, 22 dic 2026; docs/3d.md): el lado final gira solo de 0° a θ y se detiene en P.
-  // r no cambia durante el giro; los signos los ponen x e y. Todo sale de nucleo/posicion3d.js.
-  const POS3 = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/posicion3d.js') : self.Posicion3D);
-  const p3 = val => POS3().escena(val);
-  const LUGARES = [{ valor: 'faro', texto: 'Faro' }, { valor: 'grua', texto: 'Grúa' }, { valor: 'molino', texto: 'Molino' }, { valor: 'robot', texto: 'Robot' }];
-  const mesaPosicion3d = {
-    id: 'posicion-3d', titulo: 'Del faro al robot', pieza: 'trig-posicion-3d',
-    consigna: 'Elige un lugar y mueve P. El lado final gira hasta P: mira qué signos cambian y qué pasa con r. Gira la escena.',
-    controles: [
-      { id: 'caso', etiqueta: 'Lugar', opciones: LUGARES, inicio: 'faro' },
-      { id: 'x', etiqueta: 'x', color: 'c-i', min: -4, max: 4, paso: 1, inicio: 4, decimales: 0 },
-      { id: 'y', etiqueta: 'y', color: 'c-o', min: -4, max: 4, paso: 1, inicio: 3, decimales: 0 },
-      { id: 't', etiqueta: 'giro', min: 0, max: 1, paso: 0.02, inicio: 0.8, decimales: 2, auto: { velocidad: 0.2, modo: 'repite' } },
-    ],
-    dibujo: val => ({ datos: p3(val).datos, estado: {} }),
-    lectura: val => {
-      const e = p3(val);
-      if (e.sinLado) return ['P en el origen: no hay lado final.'];
-      return [dI(e.datos.rotulos.x), ', ', dO(e.datos.rotulos.y), `, ${e.datos.rotulos.r}`, !e.llego ? ': girando' : e.cuad ? `: cuadrante ${POS3().ROM[e.cuad]}` : ': sobre un eje'];
-    },
-    invitaciones: [
-      { texto: 'Con el faro, ilumina un barco que esté a la izquierda y al fondo: cuadrante II.',
-        logrado: val => val.caso === 'faro' && p3(val).cuad === 2,
-        bien: 'Ahí x es negativa e y es positiva. Mira r: sigue siendo positivo.',
-        pista: 'Lleva x a un valor negativo y deja y positiva.' },
-      { texto: 'Con la grúa, deja la carga donde x e y sean negativas y r valga 5.',
-        logrado: val => val.caso === 'grua' && val.x < 0 && val.y < 0 && p3(val).r === 5,
-        bien: 'Al elevar al cuadrado se pierde el signo: 9 + 16 = 25, y r = 5.',
-        pista: 'Busca dos números cuyos cuadrados sumen 25.' },
-      { texto: 'En el molino, pon la cinta debajo del eje y a la derecha.',
-        logrado: val => val.caso === 'molino' && p3(val).cuad === 4,
-        bien: 'La cinta está sobre el suelo, pero y se mide desde el eje: es negativa.',
-        pista: 'El origen es el eje del molino, no el suelo.' },
-      { texto: 'Con el robot, logra que r sea 4 con x = 0 e y negativa.',
-        logrado: val => val.caso === 'robot' && val.x === 0 && val.y === -4,
-        bien: 'y = −4 y r = 4: r es una distancia, no una coordenada.',
-        pista: 'Si x = 0, toda la distancia está en el eje y.' },
-      { texto: 'Guarda dos puntos de distinto cuadrante con el mismo r.',
-        logrado: (val, gs) => { const a = p3(val); return a.cuad > 0 && gs.some(g => { const b = p3(g); return b.cuad > 0 && b.cuad !== a.cuad && Math.abs(a.r - b.r) < 1e-9; }); },
-        bien: 'La distancia al origen es la misma; el cuadrante cambia los signos de x e y.',
-        pista: 'Guarda un punto, cambia solo el signo de una coordenada y guarda otro.' },
-    ],
-  };
   const laboratorio = [
-    mesaPosicion3d,
     {
       id: 'seis-razones', titulo: 'Las seis razones de P', pieza: PZ,
       consigna: 'Arrastra P a cualquier punto, también sobre un eje, y elige la razón. Busca cuándo vale 0 y cuándo no está definida.',
@@ -2345,10 +2301,10 @@
   const ideas = [razones, signos, cuadrantales, giroHorario, coterminales];
   return {
     unidad: 'trigonometria.angulos-en-posicion-normal',
-    version: '0.3.0',
+    version: '0.2.1',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js', '/nucleo/posicion3d.js', '/nucleo/kit/piezas/trig-posicion-3d.js'],
+    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js'],
     letras: { 'θ': 'el ángulo en posición normal', 'α': 'otro ángulo del mismo problema', 'β': 'otro ángulo del mismo problema',
       P: 'un punto del lado final', Q: 'otro punto del lado final', x: 'la abscisa de P', y: 'la ordenada de P', r: 'el radio vector de P',
       n: 'un número entero de vueltas', a: 'una coordenada desconocida', m: 'una coordenada desconocida', O: 'el origen' },
@@ -2427,7 +2383,6 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov). giro-y-opuesto compara sen θ con sen(−θ), la
     // paridad que enseña «Reducción»: va a «Más mesas del tema» (lista vacía).
     laboratorioIdeas: {
-      'posicion-3d': ['razones-coordenadas', 'signos-cuadrante'],
       'seis-razones': ['razones-coordenadas'],
       'mismo-lado': ['razones-coordenadas'],
       'giro-y-opuesto': [],

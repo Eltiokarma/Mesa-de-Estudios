@@ -33,7 +33,7 @@ test('las seis ideas de la propuesta, en orden, y los ids que guardan avance', (
   assert.deepEqual(def.ideas.map(i => i.id), ['aceleracion', 'ecuaciones-mruv', 'pendiente-aceleracion', 'graficas-xt-at', 'caida-reposo', 'caida-libre']);
   assert.deepEqual(def.ideas.map(i => i.titulo), ['La aceleración', 'Las ecuaciones del MRUV', 'La gráfica velocidad–tiempo', 'Gráficas x–t y a–t',
     'Caída libre desde el reposo', 'Lanzamiento vertical']);
-  assert.deepEqual(def.laboratorio.map(m => m.id), ['fotos-3d', 'pista-libre', 'ida-vuelta', 'recta-vt'], 'la mesa 3D va primera (docs/3d.md)');
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['pista-libre', 'ida-vuelta', 'recta-vt'], 'la pista va primera (nucleo/teoria-retos.test.js)');
   // La partición del 18 nov sigue cayendo aquí: lo que Avance.migrar trae de la unidad vieja existe en esta.
   const V = 'fisica.movimiento-rectilineo', N = def.unidad;
   const est = { avanceV: 1, partidoV: 1, partidoExp: 1,

@@ -1795,60 +1795,6 @@
   };
 
   // ---------- Laboratorio (docs/teoria.md §4b y 4g), sin preguntas ----------
-  // Mesa 3D (Mesa 7, 22 dic 2026; docs/3d.md §3): el mostrador de los moles. Masas, moles, litros y porcentajes salen de
-  // nucleo/mol3d.js con el motor de la plantilla: la figura, la lectura y los retos usan el mismo número.
-  const mol3 = v => (typeof module === 'object' && module.exports ? require('../../../nucleo/mol3d.js') : self.Mol3D).escena(v);
-  const vol3 = mL => (mL >= 1000 ? `${f(mL / 1000, 1)} L` : `${f(mL, mL >= 10 ? 0 : 1)} mL`);
-  const igual3 = (a, b) => ['caso', 'sus', 'n', 'm'].every(k => a[k] === b[k]);
-  const mesaMoles3d = {
-    id: 'moles-3d', titulo: 'El mostrador de los moles', pieza: 'quim-mol-3d',
-    consigna: 'Elige escena y sustancia, y gira. Cada marca violeta es un mol. Las muestras van a escala entre sí; las moléculas del gas, agrandadas.',
-    controles: [
-      { id: 'caso', etiqueta: 'Escena', opciones: [{ valor: 'mostrador', texto: 'Iguales moles' }, { valor: 'masas', texto: 'Igual masa' }, { valor: 'gas', texto: 'Junto a un gas' },
-        { valor: 'lupa', texto: 'Con lupa' }, { valor: 'elementos', texto: 'Por elemento' }], inicio: 'mostrador' },
-      { id: 'sus', etiqueta: 'Sustancia', opciones: [{ valor: 'H2O', texto: 'Agua' }, { valor: 'NaCl', texto: 'Sal' }, { valor: 'Fe', texto: 'Hierro' },
-        { valor: 'C12H22O11', texto: 'Azúcar' }, { valor: 'Cu', texto: 'Cobre' }], inicio: 'H2O' },
-      { id: 'n', etiqueta: 'n (iguales moles y gas)', color: 'c-f', min: 0.5, max: 2, paso: 0.5, inicio: 1, unidad: 'mol', decimales: 1 },
-      { id: 'm', etiqueta: 'm (igual masa)', color: 'c-o', min: 10, max: 120, paso: 10, inicio: 100, unidad: 'g', decimales: 0 },
-      { id: 't', etiqueta: 't', min: 0, max: 8, paso: 0.05, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 0.5, modo: 'repite' } },
-    ],
-    dibujo: v => ({ datos: mol3(v).datos, estado: {} }),
-    lectura: v => {
-      const r = mol3(v), i = r.item;
-      if (r.caso === 'masas') return [Ms(`${v.m} g`), ` de ${i.nombre} ÷ `, Mm(`${f(i.masa / i.n, 1)} g/mol`), ' ≈ ', Mo(`${f(i.n, 2)} mol`)];
-      if (r.caso === 'gas') return [Mo(`${f(v.n, 1)} mol`), `: ${f(r.gas.litros, 1)} L de O₂, ${vol3(i.volumen)} de ${i.nombre}`];
-      if (r.caso === 'lupa') return [`${{ NaCl: 'Un par de iones', Fe: 'Un átomo', Cu: 'Un átomo' }[v.sus] || 'Una molécula'} de ${i.nombre}, 84 millones de veces más grande${v.sus === 'C12H22O11' ? ' (forma simplificada)' : ''}`];
-      if (r.caso === 'elementos') return [`Masa de ${i.nombre}: `, r.elementos.map(e => `${e.el} ${f(e.pct, 1)} %`).join(', ')];
-      return [Mo(`${f(v.n, 1)} mol`), ` de ${i.nombre}: `, Ms(`${f(i.masa, 1)} g`), `, ${vol3(i.volumen)}`];
-    },
-    invitaciones: [
-      { texto: 'Con iguales moles, elige la sustancia que más pesa.',
-        logrado: v => v.caso === 'mostrador' && mol3(v).items.every(i => i.masa <= mol3(v).item.masa),
-        bien: 'Hay las mismas partículas en cada balanza, pero cada molécula de azúcar pesa mucho más.',
-        pista: 'Compara los rótulos naranjas de las cinco balanzas.' },
-      { texto: 'Con igual masa, consigue justo 5 mol de agua.',
-        logrado: v => v.caso === 'masas' && v.sus === 'H2O' && Math.abs(mol3(v).item.n - 5) < 1e-9,
-        bien: 'La columna muestra cinco marcas: 90 g entre 18 g/mol dan 5 mol.',
-        pista: 'Cada mol de agua pesa 18 g: ¿cuánto pesan cinco?' },
-      { texto: 'Guarda dos sustancias con la misma masa y distinto número de moles.',
-        logrado: (v, gs) => v.caso === 'masas' && gs.some(q => igual3(q, v)) && gs.some(q => q.caso === 'masas' && q.m === v.m && Math.abs(mol3(q).item.n - mol3(v).item.n) > 1e-6),
-        bien: 'La misma masa no trae los mismos moles: a mayor masa molar, menos moles.',
-        pista: 'En «Igual masa», guarda una sustancia, elige otra sin mover m y guarda.' },
-      { texto: 'Llena una caja de 44,8 L con el gas.',
-        logrado: v => v.caso === 'gas' && Math.abs(mol3(v).gas.litros - 44.8) < 1e-9,
-        bien: 'Son 2 mol a 22,4 L cada uno. Eso vale para gases, no para el sólido.',
-        pista: 'A condiciones normales, cada mol de gas ocupa 22,4 L.' },
-      { texto: 'Con lupa, elige la partícula que ocupa casi lo mismo que la del hierro.',
-        logrado: v => v.caso === 'lupa' && v.sus === 'Cu',
-        bien: 'Por eso un mol de cada uno ocupa 7,1 mL, aunque el cobre pese más.',
-        pista: 'Gira y compara el tamaño de los cubos de vidrio.' },
-      { texto: 'Por elemento, busca un compuesto donde un elemento pase del 80 % de la masa.',
-        logrado: v => v.caso === 'elementos' && mol3(v).elementos.length > 1 && mol3(v).elementos.some(e => e.pct > 80),
-        bien: 'El oxígeno es 1 de cada 3 átomos del agua, pero casi toda su masa.',
-        pista: 'El hierro y el cobre no son compuestos: mira los otros tres.' },
-    ],
-  };
-
   // Mesa 1: dos isótopos cualesquiera en una barra de 100 %; el borde entre los tramos es la abundancia del liviano. Las
   // dos abundancias en carmín (porcentajes), como en la idea 1.
   const promIso = v => (v.p * v.a + (100 - v.p) * (v.a + v.d)) / 100;
@@ -1874,11 +1820,10 @@
 
   return {
     unidad: 'quimica.mol-y-composicion',
-    version: '0.3.0',
+    version: '0.2.1',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/plantillas/mol-composicion/motor.js', '/nucleo/elementos.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/balanza.js', '/nucleo/kit/piezas/quim-composicion.js', '/nucleo/kit/piezas/quim-mol.js',
-      '/nucleo/mol3d.js', '/nucleo/kit/piezas/quim-mol-3d.js'],
+    requiere: ['/plantillas/mol-composicion/motor.js', '/nucleo/elementos.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/balanza.js', '/nucleo/kit/piezas/quim-composicion.js', '/nucleo/kit/piezas/quim-mol.js'],
     // Tabla de letras (molde §0.4): cada letra con un solo significado en la unidad.
     letras: { n: 'cantidad de sustancia, en mol', m: 'masa de una muestra, en g', M: 'masa molar, en g/mol', N: 'número de entidades (no los neutrones)',
       k: 'veces que la empírica cabe en la molecular', x: 'átomos de carbono del hidrocarburo', y: 'átomos de hidrógeno del hidrocarburo',
@@ -1950,7 +1895,6 @@
     // Laboratorio (docs/teoria.md §4b), sin preguntas. La primera mesa saca el promedio de la lupa del cloro a cualquier par de
     // isótopos; la segunda pone lado a lado el % de átomos y el % de masa de una molécula que el alumno arma.
     laboratorio: [
-      mesaMoles3d,
       {
         id: 'isotopos', titulo: 'Dos isótopos en una barra', pieza: 'quim-composicion',
         consigna: 'La abundancia del isótopo liviano cambia sola, y la masa atómica la sigue. Elige las masas de los isótopos o mueve tú el borde.',
@@ -2016,7 +1960,6 @@
     // A qué idea pertenece cada mesa (docs/teoria.md 4g). La escena vieja (plantillas/mol-composicion) va a «Más mesas del
     // tema» con "rehacer": true en su plantilla.json.
     laboratorioIdeas: {
-      'moles-3d': ['mol-masa-molar', 'relaciones-en-formula', 'composicion-formula-empirica'],
       'isotopos': ['masa-atomica-promedio'],
       'atomos-o-masa': ['composicion-formula-empirica', 'formula-empirica-molecular'],
     },

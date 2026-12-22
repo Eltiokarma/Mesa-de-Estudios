@@ -205,8 +205,8 @@ test('los ejemplos de examen reparten la letra correcta y explican las otras cua
   assert.deepEqual(cuenta, { A: 5, B: 5, C: 5, D: 5, E: 5 });
 });
 
-test('laboratorio: la mesa 3D de los negocios, las cuatro de antes con sus ids, y cada una en su idea', () => {
-  assert.deepEqual(def.laboratorio.map(m => m.id), ['cinco-negocios', 'techo-z', 'nivel-libre', 'region-movil', 'semiplano-libre']);
+test('laboratorio: las cuatro mesas de antes, con sus ids, y cada una en su idea', () => {
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['techo-z', 'nivel-libre', 'region-movil', 'semiplano-libre']);
   for (const m of def.laboratorio) assert.ok(def.laboratorioIdeas[m.id].every(id => IDS.includes(id)));
 });
 

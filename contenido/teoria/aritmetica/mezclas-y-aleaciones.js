@@ -22,7 +22,7 @@
  * Letras (letras): C₁, C₂, P₁, P₂, Pm, Pv, G, L, K, x. La concentración va en palabras, con su «%». «×» y «÷», nunca «·».
  * Errores: AR15 (parcial en mezclas), AT-CUAL y MZ-* (hipótesis de esta unidad), en
  * docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md, «Mezclas y aleaciones (10 dic)».
- * Laboratorio: la mesa 3D «La media en equilibrio» (Mesa 7, 22 dic 2026); las ideas aportan además su juego.
+ * Sin laboratorio propio: cada idea aporta su juego.
  *
  * Ficha de tarea (diseno-y-animacion), idea 1:
  *   Promesa: hallar a cuánto sale cada kilo de una mezcla y saber hacia qué precio se acerca.
@@ -2288,50 +2288,6 @@
 
 
   // ====================================================================================================================
-  // ---------- Laboratorio: la media como balanza (Mesa 7, 22 dic 2026) ----------
-  // Todo número sale de nucleo/mezclas3d.js (pieza arit-mezclas-3d). Valores distintos de los de cada Predice.
-  const mezclas3d = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/mezclas3d.js') : self.Mezclas3D);
-  const m3 = val => mezclas3d().escena(val);
-  const LABORATORIO = [{
-    id: 'balanza-3d', titulo: 'La media en equilibrio', pieza: 'arit-mezclas-3d',
-    consigna: 'El apoyo camina hasta que la regla queda a nivel: ahí está el valor de la mezcla. Cambia las cantidades y gira.',
-    controles: [
-      { id: 'caso', etiqueta: 'Mezcla', opciones: [{ valor: 'cafe', texto: 'Café' }, { valor: 'jugo', texto: 'Refresco' }, { valor: 'pintura', texto: 'Pintura' }, { valor: 'oro', texto: 'Oro' }], inicio: 'cafe' },
-      { id: 'C1', etiqueta: 'Cantidad de la izquierda (C₁)', color: 'c-o', min: 1, max: 9, paso: 1, inicio: 3, decimales: 0 },
-      { id: 'C2', etiqueta: 'Cantidad de la derecha (C₂)', color: 'c-o', min: 1, max: 9, paso: 1, inicio: 6, decimales: 0 },
-      { id: 't', etiqueta: 'Camino del apoyo', min: 0, max: 1, paso: 0.02, inicio: 0, decimales: 2, auto: { velocidad: 0.18, modo: 'repite' } },
-    ],
-    dibujo: val => ({ datos: m3(val).datos, estado: {} }),
-    lectura: val => {
-      const r = m3(val);
-      if (!r.nivel) return [`La regla todavía cae a la ${r.tilt > 0 ? 'izquierda' : 'derecha'}`];
-      const que = { cafe: 'Cada kilo sale a ', jugo: 'Zumo en la mezcla: ', pintura: 'Azul en la mezcla: ', oro: 'La aleación es de ' }[r.caso];
-      return [que, F(r.valor), ...(r.caso === 'oro' ? [` (ley ${f3(r.media / 24)})`] : [])];
-    },
-    invitaciones: [
-      { texto: 'Mezcla los cafés para que cada kilo salga a S/ 33.',
-        logrado: val => val.caso === 'cafe' && Math.abs(m3(val).media - 33) < 1e-9,
-        bien: 'Va el triple del caro: 33 está a 3 de 36 y a 9 de 24.',
-        pista: 'S/ 33 está cerca de S/ 36: tiene que haber más del café de la derecha.' },
-      { texto: 'Lleva el apoyo lo más cerca que puedas de una punta de la regla.',
-        logrado: val => Math.min(m3(val).frac, 1 - m3(val).frac) < 0.1 + 1e-9,
-        bien: 'La media queda más cerca del ingrediente del que hay más.',
-        pista: 'Pon mucho de un ingrediente y muy poco del otro.' },
-      { texto: 'Guarda dos mezclas del mismo caso con cantidades distintas y la misma media.',
-        logrado: (val, gs) => { const igual = q => q.caso === val.caso && q.C1 === val.C1 && q.C2 === val.C2; return gs.some(igual) && gs.some(q => q.caso === val.caso && !igual(q) && Math.abs(m3(q).media - m3(val).media) < 1e-9); },
-        bien: 'Si las dos cantidades crecen en la misma razón, la media no cambia.',
-        pista: 'Guarda una mezcla, duplica las dos cantidades y guarda la otra.' },
-      { texto: 'Prepara una pintura con 20 % de azul.',
-        logrado: val => val.caso === 'pintura' && Math.abs(m3(val).media - 20) < 1e-9,
-        bien: 'Va el doble de blanca: 20 está a 20 de 0 y a 40 de 60.',
-        pista: 'El 20 está más cerca de 0 que de 60: hace falta más pintura blanca.' },
-      { texto: 'Funde los dos oros para obtener una aleación de 15 quilates.',
-        logrado: val => val.caso === 'oro' && Math.abs(m3(val).media - 15) < 1e-9,
-        bien: 'Va el triple del de 12: 15 dista 3 de 12 y 9 de 24.',
-        pista: 'Compara distancias: de 12 a 15 hay 3; de 15 a 24, 9.' },
-    ],
-  }];
-
   const GLOSARIO = [
     // Idea 1
     { termino: 'mezcla', formas: ['mezclas', 'mezcla'], def: 'Lo que resulta de juntar dos o más ingredientes en un solo montón o en un solo recipiente.',
@@ -2401,7 +2357,7 @@
     version: '0.2.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/arit-mezcla.js', '/nucleo/mezclas3d.js', '/nucleo/kit/piezas/arit-mezclas-3d.js'],
+    requiere: ['/nucleo/kit/piezas/arit-mezcla.js'],
     letras: {
       C_1: 'la cantidad del primer ingrediente (kilos, litros o gramos)',
       C_2: 'la cantidad del segundo ingrediente',
@@ -2417,8 +2373,6 @@
       K_1: 'los quilates de la primera pieza', K_2: 'los quilates de la segunda pieza',
     },
     glosario: GLOSARIO,
-    laboratorio: LABORATORIO,
-    laboratorioIdeas: { 'balanza-3d': ['precio-medio', 'concentracion', 'aspa', 'quilates'] },
     historia: {
       texto: 'Los problemas de mezclas son mucho más antiguos que la química moderna. En el siglo XIII, Yang Hui resolvió a su manera un problema de los Nueve capítulos: un cubo de jade y piedra, que pesan distinto: con su peso total se halla cuánto hay de cada uno. No usaban porcentajes ni nuestros símbolos, pero la estructura es la misma: cada parte aporta según cuánto hay de ella.',
       pregunta: '¿Cómo sabrías cuánto oro tiene una joya sin separarlo?',

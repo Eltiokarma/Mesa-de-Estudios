@@ -2280,38 +2280,7 @@
     ],
   });
   for (const k of ['mision', 'leyenda', 'minimo', 'voz']) delete mesaRango[k];
-  // Mesa «Cuatro cajas y su determinante» (Mesa 7, 22 dic 2026; docs/3d.md): columnas y det de nucleo/volumen3d.js.
-  const vol3 = v => (typeof module === 'object' && module.exports ? require('../../../nucleo/volumen3d.js') : self.Volumen3d).escena(v);
-  const mesaVolumen = {
-    id: 'cajas-volumen', titulo: 'Cuatro cajas y su determinante', pieza: 'alg-volumen-3d',
-    consigna: 'Elige un objeto, cambia su flecha w y gíralo con el dedo. Las flechas u, v y w son las columnas de A.',
-    controles: [
-      { id: 'caso', etiqueta: 'Objeto', opciones: [{ valor: 'cubos', texto: 'Cubos' }, { valor: 'mazo', texto: 'Mazo' }, { valor: 'carton', texto: 'Cartón' }, { valor: 'espejo', texto: 'Espejo' }], inicio: 'cubos' },
-      { id: 'n', etiqueta: 'Cambio de w', min: 0, max: 3, paso: 1, inicio: 1, decimales: 0 },
-    ],
-    dibujo: v => ({ datos: vol3(v).datos, estado: {} }),
-    lectura: v => {
-      const r = vol3(v), w = `w = (${r.w.map(x => f(x)).join('; ')})`;
-      if (r.caso === 'espejo') return [`${w}: det A = ${f(r.det)}; el del reflejo es\u00a0${f(r.detReflejo || 0)}`];
-      if (r.caso === 'cubos') return [`${w}: ${r.n} piso${r.n === 1 ? '' : 's'} de 6 cubos, det A = ${f(r.det)}`];
-      return [`${w}: det A = ${f(r.det)}`];
-    },
-    invitaciones: [
-      { texto: 'Apila cubos hasta que el determinante sea 18.', logrado: v => v.caso === 'cubos' && vol3(v).det === 18,
-        bien: 'Hay 18 cubos de lado 1: el determinante mide el volumen.', pista: 'Cada piso tiene 3 · 2 = 6 cubos.' },
-      { texto: 'Guarda dos mazos con distinta inclinación y compara sus determinantes.',
-        logrado: (v, gs) => gs.some(x => x.caso === 'mazo' && gs.some(y => y.caso === 'mazo' && x.n !== y.n)),
-        bien: 'Son los mismos naipes con la misma altura: el volumen sigue en 12.', pista: 'Guarda un mazo, cambia w y guarda otro.' },
-      { texto: 'Dobla el cartón hasta que el determinante sea 0.', logrado: v => v.caso === 'carton' && vol3(v).det === 0,
-        bien: 'Las tres columnas quedaron en el piso: la caja ya no encierra volumen.', pista: 'Acuesta w por completo.' },
-      { texto: 'Consigue un reflejo con determinante −8.', logrado: v => v.caso === 'espejo' && vol3(v).detReflejo === -8,
-        bien: 'El bloque y su reflejo tienen volumen 8: el espejo solo cambia el signo.', pista: 'Busca el bloque de volumen 8.' },
-      { texto: 'Guarda dos objetos distintos que tengan el mismo volumen, mayor que 0.',
-        logrado: (v, gs) => gs.some(x => gs.some(y => x.caso !== y.caso && vol3(x).det > 0 && vol3(x).det === vol3(y).det)),
-        bien: 'Formas distintas pueden encerrar el mismo volumen.', pista: 'El mazo siempre tiene volumen 12. ¿Qué otro objeto llega a 12?' },
-    ],
-  };
-  const LAB = [mesaVolumen, mesaCaja, columnasLibres, mesaInversa, mesaRango];
+  const LAB = [mesaCaja, columnasLibres, mesaInversa, mesaRango];
 
   // ---------- Glosario (por idea; ningún término dice la respuesta de la Predice de su idea) ----------
   const GLOSARIO = [
@@ -2437,7 +2406,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/alg-matriz.js', '/nucleo/kit/piezas/ejes.js', '/plantillas/matrices/motor.js', '/nucleo/kit/piezas/alg-columnas-3d.js', '/nucleo/volumen3d.js', '/nucleo/kit/piezas/alg-volumen-3d.js'],
+    requiere: ['/nucleo/kit/piezas/alg-matriz.js', '/nucleo/kit/piezas/ejes.js', '/plantillas/matrices/motor.js', '/nucleo/kit/piezas/alg-columnas-3d.js'],
     colores: COLORES,
     letras: LETRAS,
     historia: HISTORIA,
@@ -2446,7 +2415,6 @@
     glosarioSin: ['identidad'],
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea).
     laboratorioIdeas: {
-      'cajas-volumen': ['determinante-area'],
       'caja-columnas': ['determinante-area'],
       'columnas-libres': ['determinante-area'],
       'adjunta-inversa': ['inversa-adjunta'],

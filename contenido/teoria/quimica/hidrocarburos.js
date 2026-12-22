@@ -29,11 +29,11 @@
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
   // El motor de plantillas/hidrocarburos da las posiciones 3D de la mesa «El enlace que gira» (conformacion).
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/hidrocarburos/motor.js'), require('../../../nucleo/hidrocarburos3d.js'))
-    : fabrica(root.Kit, root.MotorHidrocarburos, root.Hidrocarburos3D);
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/hidrocarburos/motor.js'))
+    : fabrica(root.Kit, root.MotorHidrocarburos);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, MH, H3) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, MH) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   const nC = { v: 'c-i', t: 'n' };
@@ -1198,68 +1198,17 @@
     return { datos: { atomos: e.atomos, enlaces: e.enlaces, pares: [], total: null, vista: { giro: 0, inclinacion: 15 }, escala: 0.6, simbolos: true }, estado: { dipolos: false, pares: false } };
   };
 
-  // Mesa 3D «Modelos sobre la mesada» (Mesa 7, 22 dic 2026; docs/3d.md): cinco parejas de modelos de bolas y varillas.
-  // Todo sale de nucleo/hidrocarburos3d.js: la figura (pieza quim-hidrocarburos-3d), la lectura y los retos usan el mismo
-  // número. El giro avanza solo; la lámina de vidrio deja ver qué átomos están en un mismo plano.
-  const CASOS_3D = [{ valor: 'simple', texto: 'Simple y doble' }, { valor: 'lados', texto: 'Cis y trans' }, { valor: 'cadena', texto: 'Zigzag y ramas' },
-    { valor: 'recto', texto: 'Doble y triple' }, { valor: 'anillos', texto: 'Dos anillos' }];
-  const m3 = v => H3.escena(v);
-  const pm = x => ({ v: 'c-f', t: `${f(x, 0)} pm` }), gr = x => ({ v: 'c-d', t: `${f(x, 0)}°` });
-  const mesaModelos = {
-    id: 'modelos-sobre-la-mesada', titulo: 'Modelos sobre la mesada', pieza: 'quim-hidrocarburos-3d',
-    consigna: 'Elige una pareja de modelos y míralos girar. En el etano gira solo una mitad. Pon la lámina de vidrio: ¿cuál modelo cabe entero?',
-    controles: [
-      { id: 'caso', etiqueta: 'Modelos', opciones: CASOS_3D, inicio: 'simple' },
-      { id: 'giro', etiqueta: 'Giro', color: 'c-d', min: 0, max: 360, paso: 15, inicio: 0, unidad: '°', decimales: 0, auto: { velocidad: 24, modo: 'repite' } },
-      { id: 'lamina', etiqueta: 'Lámina plana', opciones: [{ valor: 'no', texto: 'Quitar' }, { valor: 'si', texto: 'Poner' }], inicio: 'no' },
-    ],
-    dibujo: v => ({ datos: m3(v).datos, estado: {} }),
-    lectura: v => {
-      const e = m3(v), [a, b] = e.moleculas;
-      if (e.lamina) return [`Átomos en la lámina: ${a.nombre.toLowerCase()}, ${a.enPlano} de ${a.total}; ${b.nombre.toLowerCase()}, ${b.enPlano} de ${b.total}`];
-      if (e.caso === 'simple') return ['Etano a ', gr(e.giro), `: ${a.forma}. El doble del eteno no gira`];
-      if (e.caso === 'lados') return ['Entre los CH₃: cis, ', pm(a.distancia), '; trans, ', pm(b.distancia)];
-      if (e.caso === 'cadena') return [`Los dos son ${a.formula}: hierven a ${f(a.teb, 1)} °C y ${f(b.teb, 1)} °C`];
-      if (e.caso === 'recto') return ['Ángulo H–C–C: eteno, ', gr(a.angulo), '; etino, ', gr(b.angulo)];
-      return ['Desnivel entre carbonos: benceno, ', pm(a.desnivel), '; ciclohexano, ', pm(b.desnivel)];
-    },
-    // Retos comprobados con el mismo motor que arma los modelos (docs/teoria.md §4d).
-    invitaciones: [
-      { texto: 'Pon la lámina donde los dos modelos quepan enteros en ella.',
-        logrado: v => { const e = m3(v); return e.lamina && e.moleculas.every(m => m.plano); },
-        bien: 'El eteno y el etino son planos: todos sus átomos caen en la lámina.',
-        pista: 'Busca una pareja en la que ningún carbono tenga cuatro enlaces simples.' },
-      { texto: 'Encuentra el anillo que no tiene ni un átomo en la lámina.',
-        logrado: v => { const e = m3(v); return e.lamina && e.moleculas.some(m => m.enPlano === 0); },
-        bien: 'El ciclohexano se dobla en silla para conservar ángulos de 109,5°. El benceno es plano.',
-        pista: 'Elige «Dos anillos», pon la lámina y míralos de costado.' },
-      { texto: 'Detén el etano con los H de arriba justo entre los de abajo.',
-        logrado: v => { const e = m3(v); return e.caso === 'simple' && e.moleculas[0].forma === 'alternada'; },
-        bien: 'Quedó alternado, y sigue siendo etano: girar un enlace simple no crea otra molécula.',
-        pista: 'Pausa el giro y llévalo a 60°, 180° o 300°.' },
-      { texto: 'Guarda dos parejas distintas en las que ambos modelos tengan la misma fórmula.',
-        logrado: (v, guardados) => new Set(guardados.filter(g => m3(g).mismaFormula).map(g => g.caso)).size >= 2,
-        bien: 'Son isómeros. En la cadena cambian las uniones; en cis y trans, solo el lado.',
-        pista: 'Toca cada modelo para ver su fórmula y compara las dos.' },
-      { texto: 'Guarda «Simple y doble» con dos giros distintos y compara el eteno.',
-        logrado: (v, guardados) => new Set(guardados.filter(g => g.caso === 'simple').map(g => g.giro % 360)).size >= 2,
-        bien: 'El eteno quedó igual: para girar su doble enlace habría que romper una parte.',
-        pista: 'Guarda un caso, cambia el giro y guarda otro.' },
-    ],
-  };
-
   return {
     unidad: 'quimica.hidrocarburos',
     version: '0.2.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/quim-molecula.js', '/plantillas/hidrocarburos/motor.js', '/nucleo/elementos.js', '/nucleo/kit/piezas/quim-molecula-3d.js',
-      '/nucleo/hidrocarburos3d.js', '/nucleo/kit/piezas/quim-hidrocarburos-3d.js'],
+    requiere: ['/nucleo/kit/piezas/quim-molecula.js', '/plantillas/hidrocarburos/motor.js', '/nucleo/elementos.js', '/nucleo/kit/piezas/quim-molecula-3d.js'],
     historia: {
       texto: 'Conocer la composición de una sustancia orgánica no bastaba para explicar sus propiedades: dos sustancias podían tener la misma fórmula y comportarse distinto. En 1874, van ’t Hoff propuso que los cuatro enlaces del carbono apuntan a los vértices de un tetraedro. Esa idea espacial ayudó a explicar los isómeros. Las fórmulas de cadenas que usamos hoy recogen esa historia.',
       pregunta: '¿Cómo pueden dos sustancias tener la misma fórmula y ser distintas?',
       fuente: { titulo: 'OpenStax, Organic Chemistry, §3.4 y §5.2', url: 'https://openstax.org/books/organic-chemistry/pages/3-4-naming-alkanes' },
     },
-    // Laboratorio (docs/teoria.md §4b): sin preguntas. Las tres 3D (los modelos sobre la mesada, el enlace que gira y el espejo que no encaja) van primero. La de la cadena es más rica que los juegos: junta fórmula
+    // Laboratorio (docs/teoria.md §4b): sin preguntas. Las dos 3D (el enlace que gira y el espejo que no encaja) van primero. La de la cadena es más rica que los juegos: junta fórmula
     // general, familias y anillos, con n de 1 a 8 y los casos que la idea no deja probar. La cuarta compara dos
     // estructuras cualesquiera. La lectura dice entradas y resultado, para que un caso guardado se lea solo.
     glosario: [
@@ -1303,9 +1252,6 @@
       { termino: 'alternada', formas: ['alternada', 'alternadas'],
         def: 'Conformación en la que los átomos de adelante caen entre los de atrás, a 60°: la más cómoda.',
         ver: ['eclipsada'] },
-      { termino: 'silla', formas: ['silla', 'en silla'],
-        def: 'Forma más estable del ciclohexano: sus carbonos suben y bajan por turnos, y el anillo no es plano.',
-        ejemplo: 'Cada carbono del ciclohexano conserva así sus ángulos de 109,5°.', ver: ['cicloalcano', 'conformación'] },
       { termino: 'anti', def: 'Conformación alternada del butano con sus dos CH₃ opuestos, a 180°: la más estable.', ver: ['gauche'] },
       { termino: 'gauche', def: 'Conformación alternada del butano con sus dos CH₃ a 60°, vecinos.', ver: ['anti'] },
       { termino: 'quiral', formas: ['quiral', 'quirales'],
@@ -1313,7 +1259,6 @@
         ejemplo: 'El CHFClBr, y también tu mano.', ver: ['isómero óptico'] },
     ],
     laboratorio: [
-      mesaModelos,
       {
         // Exploración libre en 3D (decisión de Gerson, 15 nov: sin predicciones; los retos son invitaciones).
         // Posiciones, φ, forma y distancia entre los CH₃ salen del motor de plantillas/hidrocarburos (conformacion).
@@ -1457,7 +1402,6 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
-      'modelos-sobre-la-mesada': ['carbono-enlaces', 'aromaticos', 'isomeros-estructurales', 'cis-trans-optica'],
       'enlace-que-gira': [],
       'espejo-no-encaja': ['cis-trans-optica'],
       'cadena-que-crece': ['carbono-enlaces', 'formulas-cadenas'],

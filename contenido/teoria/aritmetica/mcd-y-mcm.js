@@ -48,11 +48,11 @@
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
   // El motor de plantillas/fracciones llena la caja (MCD) y arma el cubo de ladrillos (MCM) de las mesas 3D (regla 1).
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/fracciones/motor.js'), () => require('../../../nucleo/mcdmcm3d.js'))
-    : fabrica(root.Kit, root.MotorFracciones, () => root.McdMcm3D);
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/fracciones/motor.js'))
+    : fabrica(root.Kit, root.MotorFracciones);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, MF, MM) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, MF) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   const SUPD = '⁰¹²³⁴⁵⁶⁷⁸⁹', sup = x => String(x).split('').map(c => SUPD[+c]).join('');
@@ -2640,11 +2640,36 @@
   const enRecta = (datos, fila, valor) => { const g = RECTA().geometria(datos); return { x: g.x(valor), y: g.filaY(fila) }; };
   const deRecta = (datos, px) => { const g = RECTA().geometria(datos), x0 = g.x(datos.min), x1 = g.x(datos.max); return datos.min + (px - x0) * (datos.max - datos.min) / (x1 - x0); };
 
-  // Mesas 3D (ronda 4, docs/3d.md): el MCD y el MCM de tres números, que en las cintas no se ven juntos. Los ladrillos los
-  // calcula el motor de plantillas/fracciones (MF.cuboDeLadrillos).
+  // Mesas 3D (ronda 4, docs/3d.md): el MCD y el MCM de tres números, que en las cintas no se ven juntos. La caja y los
+  // ladrillos los calcula el motor de plantillas/fracciones (MF.llenarCaja, MF.cuboDeLadrillos).
+  // Caja · Cambia: los lados y el cubo de prueba · Permanece: la caja punteada · Progresa: de sobrar a llenar justo ·
+  //   Se reserva: el turquesa, solo para cubos que llenan justo (dividen a los tres lados) · Debe verse: el cubo más
+  //   grande que llena es el MCD.
   // Ladrillos · Cambia: el ladrillo y el lado del cubo · Permanece: el cubo de alambre, en violeta (un múltiplo común) ·
   //   Progresa: los ladrillos de cada lado · Se reserva: el cierre justo · Debe verse: el cubo más chico es el MCM.
+  const llena = v => MF.llenarCaja(v.a, v.b, v.c, v.m);
   const cierra = v => MF.cuboDeLadrillos(v.a, v.b, v.c, v.L);
+  const ladosCaja = [
+    { id: 'a', etiqueta: 'largo', min: 2, max: 12, paso: 1, inicio: 12, unidad: 'cm', decimales: 0 },
+    { id: 'b', etiqueta: 'ancho', min: 2, max: 12, paso: 1, inicio: 8, unidad: 'cm', decimales: 0 },
+    { id: 'c', etiqueta: 'alto', min: 2, max: 8, paso: 1, inicio: 6, unidad: 'cm', decimales: 0 },
+  ];
+  function datosLlena(v) {
+    const r = llena(v);
+    return {
+      bloques: r.cubos.map(q => ({ x: q.x, y: q.y, z: q.z, w: r.m, h: r.m, d: r.m, g: 0 })),
+      grupos: [{ nombre: `cubos de ${r.m} cm`, color: r.justo ? 'c-i' : null, dice: `${r.cantidad} cubos de ${r.m} cm${r.justo ? ', llenan justo' : ''}` }],
+      marco: { x: 0, y: 0, z: 0, w: v.a, h: v.b, d: v.c },
+      // Cada medida junto a su lado, afuera de la caja (el margen crece con la caja, para no caer encima).
+      marcas: (o => [
+        { p: [v.a / 2, -o, 0], texto: `${v.a}` },
+        { p: [v.a + o, v.b * 0.6, 0], texto: `${v.b}` },
+        { p: [v.a + o, -o, v.c / 2], texto: `${v.c}` },
+      ])(0.6 + 0.12 * Math.max(v.a, v.b, v.c)),
+      hueco: 0.15 * Math.min(1, r.m / 2),
+      alt: `Caja de ${v.a} por ${v.b} por ${v.c} cm con cubos de ${r.m} cm: caben ${r.cantidad}` + (r.justo ? ' y la llenan justo.' : ' y sobra espacio.'),
+    };
+  }
   function datosLadrillos(v) {
     const r = cierra(v);
     return {
@@ -2663,69 +2688,34 @@
       alt: `Cubo de lado ${v.L} con ladrillos de ${v.a} por ${v.b} por ${v.c}: ` + (r.justo ? `cierra justo con ${f(r.ladrillos, 0)} ${r.ladrillos === 1 ? 'ladrillo' : 'ladrillos'}.` : `${r.sobra.map((x, k) => (x ? `${v.L} no es múltiplo de ${r.lados[k]}` : '')).filter(Boolean).join(' y ')}.`),
     };
   }
-  // Mesa «MCD y MCM en cinco escenas» (Mesa 7, 22 dic 2026; docs/3d.md): creció desde «La caja que se llena» y conserva su
-  // id y sus controles a, b, c y m (un caso guardado sin `caso` abre la caja). Tres escenas piden el MCD (el cubo, la
-  // loseta y cuántas bandejas) y dos el MCM (el cubo de ladrillos y el segundo en que coinciden los faros). La figura, la
-  // lectura y los retos salen de nucleo/mcdmcm3d.js, que calcula con el motor de plantillas/fracciones.
-  const ESCENAS3 = [{ valor: 'caja', texto: 'Caja' }, { valor: 'poza', texto: 'Poza' }, { valor: 'kits', texto: 'Bandejas' },
-    { valor: 'ladrillos', texto: 'Ladrillos' }, { valor: 'faros', texto: 'Faros' }];
-  const e3 = v => MM().escena(v), r3 = v => MM().cuenta(v.caso ? v : Object.assign({}, v, { caso: 'caja' }));
-  const tres = v => [v.a, v.b, v.c].sort((x, y) => x - y).join();
-  // Los cinco primeros retos son los de «La caja que se llena», en su lugar: el lector guarda los logros por posición.
-  const enCaja = v => (v.caso || 'caja') === 'caja';
   const mesaLlena = {
-    id: 'caja-que-se-llena', titulo: '¿MCD o MCM? Cinco escenas', pieza: 'arit-mcdmcm-3d',
-    consigna: 'Elige una escena, gírala y busca la medida que sirve para los tres números. En los faros, el tiempo va cuatro veces más rápido.',
-    controles: [
-      { id: 'caso', etiqueta: 'Escena', opciones: ESCENAS3, inicio: 'caja' },
-      { id: 'a', etiqueta: 'A', min: 2, max: 12, paso: 1, inicio: 12, decimales: 0 },
-      { id: 'b', etiqueta: 'B', min: 2, max: 12, paso: 1, inicio: 8, decimales: 0 },
-      { id: 'c', etiqueta: 'C', min: 2, max: 8, paso: 1, inicio: 6, decimales: 0 },
-      { id: 'm', etiqueta: 'Tu medida', min: 1, max: 60, paso: 1, inicio: 5, decimales: 0 },
-      { id: 't', etiqueta: 'Tiempo', min: 0, max: 60, paso: 0.5, inicio: 0, unidad: 's', decimales: 0, auto: { velocidad: 4, modo: 'repite' } },
-    ],
-    dibujo: v => ({ datos: e3(v).datos, estado: {} }),
-    lectura: v => {
-      const r = e3(v), x = r.exacto, M = r.mejor, p = r.partes, s = `${r.sobra[0]}, ${r.sobra[1]} y ${r.sobra[2]}`;
-      if (r.caso === 'caja' && !r.cantidad) return [`Cubos de ${r.m} cm: `, sb('no cabe ninguno')];
-      if (r.caso === 'poza' && p.includes(0)) return [`Losetas de ${r.m} dm: `, sb('no caben enteras')];
-      if (r.caso === 'caja') return x ? ['Cubos de ', dv(`${r.m} cm`), `: ${p.join(' × ')} = ${r.cantidad}, justo${M ? ' (MCD)' : ''}`] : [`Cubos de ${r.m} cm: sobran `, sb(`${s} cm`)];
-      if (r.caso === 'poza') return x ? [`${r.cantidad} losetas de `, dv(`${r.m} dm`), `, justo${M ? ' (MCD)' : ''}`] : [`Losetas de ${r.m} dm: sobran `, sb(`${s} dm`)];
-      if (r.caso === 'kits') return x ? [dv(plural(r.m, 'bandeja', 'bandejas')), `: ${p[0]}, ${p[1]} y ${p[2]} en cada una${M ? ' (MCD)' : ''}`] : [`${plural(r.m, 'bandeja', 'bandejas')}: sobran `, sb(s)];
-      if (r.caso === 'ladrillos') return x ? ['Cubo de ', ml(`${r.m} cm`), `: ${p.join(' × ')} = ${f(r.cantidad, 0)} ${r.cantidad === 1 ? 'ladrillo' : 'ladrillos'}${M ? ' (MCM)' : ''}`] : [`Cubo de ${r.m} cm: `, sb('no cierra')];
-      return x ? [`Van ${Math.floor(v.t)} s. Coinciden a los `, ml(`${r.m} s`), M ? ' (MCM)' : ''] : [`Van ${Math.floor(v.t)} s. A los ${r.m} s no coinciden los tres`];
-    },
+    id: 'caja-que-se-llena', titulo: 'La caja que se llena', pieza: 'ari-cubitos-3d',
+    consigna: 'Gira la caja con el dedo. Cambia sus lados y el lado de los cubos: busca cubos que la llenen sin dejar hueco.',
+    controles: ladosCaja.concat([{ id: 'm', etiqueta: 'Lado del cubo', color: 'c-i', min: 1, max: 12, paso: 1, inicio: 5, unidad: 'cm', decimales: 0 }]),
+    dibujo: v => ({ datos: datosLlena(v), estado: {} }),
+    lectura: v => { const r = llena(v); return [`Cubos de ${r.m}: caben ${r.porLado.join(' × ')} = ${r.cantidad}` + (r.esMcd ? ', justo: es el MCD' : r.justo ? ', llenan justo' : ', sobra espacio')]; },
     invitaciones: [
-      { texto: 'Llena justo la caja de 12 × 8 × 6 con los cubos más grandes posibles.',
-        testigo: [{ caso: 'caja', a: 12, b: 8, c: 6, m: 2, t: 12 }],
-        logrado: v => enCaja(v) && v.a === 12 && v.b === 8 && v.c === 6 && r3(v).mejor,
+      { texto: 'Llena la caja de 12 × 8 × 6 con los cubos más grandes posibles.',
+        logrado: v => v.a === 12 && v.b === 8 && v.c === 6 && llena(v).esMcd,
         bien: 'Lado 2: el mayor que divide a 12, a 8 y a 6. Es el MCD.',
         pista: 'Prueba lados que dividan a 12, a 8 y a 6. ¿Cuál es el mayor?' },
       { texto: 'Arma una caja cuyo MCD sea 4 y llénala con cubos de 4.',
-        testigo: [{ caso: 'caja', a: 12, b: 8, c: 4, m: 4, t: 12 }],
-        logrado: v => enCaja(v) && r3(v).mejor && v.m === 4,
+        logrado: v => llena(v).esMcd && v.m === 4,
         bien: 'Cubos de 4 dividen a los tres lados, y ninguno más grande lo hace.',
         pista: 'Usa lados que sean múltiplos de 4, como 8, 12 y 4.' },
       { texto: 'Llena justo una caja que no sea cubo usando solo dos cubos.',
-        testigo: [{ caso: 'caja', a: 12, b: 6, c: 6, m: 6, t: 12 }],
-        logrado: v => enCaja(v) && r3(v).exacto && r3(v).partes.reduce((x, y) => x * y, 1) === 2,
+        logrado: v => llena(v).justo && llena(v).cantidad === 2 && !(v.a === v.b && v.b === v.c),
         bien: 'Dos cubos: un lado mide el doble y los otros dos, justo el cubo.',
         pista: 'Busca lados como 12, 6 y 6, con cubos de 6.' },
       { texto: 'Haz que el cubo divida a dos lados y deje hueco solo en el tercero.',
-        testigo: [{ caso: 'caja', a: 12, b: 8, c: 6, m: 4, t: 12 }],
-        logrado: v => enCaja(v) && r3(v).partes.every(x => x > 0) && r3(v).sobra.filter(x => x > 0).length === 1,
+        logrado: v => llena(v).cantidad > 0 && llena(v).sobra.filter(x => x > 0).length === 1,
         bien: 'Basta un lado que el cubo no divida para que la caja no se llene.',
         pista: 'Mira cuál lado deja hueco y cambia solo ese.' },
       { texto: 'Guarda dos llenados justos de una caja: con el MCD y con cubos más chicos.',
-        testigo: [{ caso: 'caja', a: 12, b: 8, c: 6, m: 2, t: 12 }, { caso: 'caja', a: 12, b: 8, c: 6, m: 1, t: 12 }],
-        logrado: (v, g) => g.some(x => enCaja(x) && r3(x).mejor && g.some(y => enCaja(y) && x.a === y.a && x.b === y.b && x.c === y.c && r3(y).exacto && !r3(y).mejor)),
+        testigo: [{ a: 12, b: 8, c: 6, m: 2 }, { a: 12, b: 8, c: 6, m: 1 }],
+        logrado: (v, g) => g.some(x => g.some(y => x.a === y.a && x.b === y.b && x.c === y.c && llena(x).esMcd && llena(y).justo && !llena(y).esMcd)),
         bien: 'Todo divisor común llena; el MCD lo hace con menos cubos.',
         pista: 'Con 12, 8 y 6, guarda cubos de 2 y después de 1.' },
-      { texto: 'Con los mismos tres números, guarda una escena con su MCD y otra con su MCM.',
-        testigo: [{ caso: 'caja', a: 12, b: 8, c: 6, m: 2, t: 12 }, { caso: 'ladrillos', a: 12, b: 8, c: 6, m: 24, t: 12 }],
-        logrado: (v, g) => g.some(x => r3(x).tipo === 'mcd' && r3(x).mejor && g.some(y => r3(y).tipo === 'mcm' && r3(y).mejor && tres(x) === tres(y))),
-        bien: 'El MCD nunca pasa del menor de los tres; el MCM nunca baja del mayor.',
-        pista: 'Guarda la caja con su MCD. Después pasa a los ladrillos sin cambiar los números.' },
     ],
   };
   const mesaLadrillos = {
@@ -2853,7 +2843,7 @@
 
   return {
     unidad: 'aritmetica.mcd-y-mcm',
-    version: '0.4.0',
+    version: '0.3.2',
     calidad: 2,
     estado: 'completa',
     colores: COLORES,
@@ -2862,8 +2852,7 @@
       q: 'el cociente B ÷ MCD', r: 'el resto: lo que sobra', r_e: 'lo que falta para otro grupo (el resto por exceso)',
       L: 'hasta dónde se cuenta: el último número del tramo' },
     requiere: ['/nucleo/kit/piezas/arit-cintas.js', '/nucleo/kit/piezas/arit-boletos.js', '/nucleo/kit/piezas/arit-reparto.js', '/nucleo/kit/piezas/arit-tabla.js',
-      '/nucleo/kit/piezas/recta.js', '/plantillas/fracciones/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js',
-      '/nucleo/mcdmcm3d.js', '/nucleo/kit/piezas/arit-mcdmcm-3d.js'],
+      '/nucleo/kit/piezas/recta.js', '/plantillas/fracciones/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js'],
     glosario: [
       // De 2 a 4 palabras por idea, con su aproximación y tres ejemplos. «divisor», «múltiplo» y «resto» son de Las cuatro
       // operaciones; «PESI» y «factor primo», de Números primos: aquí no se definen. «máximo común divisor» se mudó aquí
@@ -2923,7 +2912,7 @@
     },
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov). Las ideas sin mesa propia aportan su juego.
     laboratorioIdeas: {
-      'caja-que-se-llena': ['mcd-cintas', 'mcm-coinciden'],
+      'caja-que-se-llena': ['mcd-cintas'],
       'ladrillos-cubo': ['mcm-coinciden'],
       'cintas-libres': ['mcd-cintas'],
       'tres-combis': ['mcm-coinciden'],

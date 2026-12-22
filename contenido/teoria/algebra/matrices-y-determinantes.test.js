@@ -197,8 +197,8 @@ test('las Predice: la correcta es la que da la cuenta', () => {
   assert.ok(simetrica[0][1][0] === simetrica[1][0][0], 'la correcta de la idea 2 es simétrica');
 });
 
-test('laboratorio: las cuatro mesas de antes, con sus ids, la de las cuatro cajas (Mesa 7), y cada una en su idea', () => {
-  assert.deepEqual(def.laboratorio.map(m => m.id).sort(), ['adjunta-inversa', 'caja-columnas', 'cajas-volumen', 'columnas-libres', 'rango-libre']);
+test('laboratorio: las cuatro mesas de antes, con sus ids, y cada una en su idea', () => {
+  assert.deepEqual(def.laboratorio.map(m => m.id).sort(), ['adjunta-inversa', 'caja-columnas', 'columnas-libres', 'rango-libre']);
   for (const [mesa, ideas] of Object.entries(def.laboratorioIdeas)) for (const i of ideas) assert.ok(IDS.includes(i), `${mesa} → ${i}`);
   for (const m of def.laboratorio) assert.ok((m.invitaciones || []).length >= 3, `${m.id}: retos`);
 });

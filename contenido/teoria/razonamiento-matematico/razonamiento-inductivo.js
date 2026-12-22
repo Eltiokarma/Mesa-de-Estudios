@@ -32,12 +32,12 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
-  // nucleo/patrones3d.js cuenta, pieza por pieza, los patrones de la mesa 3D «Cinco patrones que crecen».
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/patrones3d.js'))
-    : fabrica(root.Kit, root.Patrones3d);
+  // El motor de plantillas/cubitos-pintados cuenta, cubito por cubito, las caras pintadas de la mesa «El cubo que crece».
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/cubitos-pintados/motor.js'))
+    : fabrica(root.Kit, root.MotorCubitos);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, P3) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, MC) {
   'use strict';
   const f0 = x => Kit.formatear(x, 0);
   function azar(s) {
@@ -1986,55 +1986,56 @@
   ];
   repite.ejemplos = EJEMPLOS_REP;
   juntar('lo-que-se-repite', EJEMPLOS_REP, [kRep('pulsera', 'RVNB', K_P6)]);
-  // ---------- Cinco patrones que crecen y se desarman (Mesa 7, 22 dic: exploración libre en 3D, sin predicciones) ----------
-  // Naranjas del mercado, andenes, andamio, cubo pintado y torre. nucleo/patrones3d.js cuenta pieza por pieza (los cubos, con
-  // el motor de plantillas/cubitos-pintados) y la pieza rm-patrones-3d dibuja esas mismas piezas (regla 1). Reúne la mesa
-  // «El cubo que crece» (15 nov): conserva su id y sus controles n y sep, y un caso guardado antes se abre como cubo.
-  const PATRONES = [{ valor: 'naranjas', texto: 'Naranjas' }, { valor: 'andenes', texto: 'Andenes' }, { valor: 'andamio', texto: 'Andamio' },
-    { valor: 'cubo', texto: 'Cubo pintado' }, { valor: 'torre', texto: 'Torre' }];
-  const VER3 = [{ valor: 'paso', texto: 'Lo nuevo' }, { valor: 'dentro', texto: 'Lo escondido' }, { valor: 'todo', texto: 'Por partes' },
-    { valor: 3, texto: '3 caras' }, { valor: 2, texto: '2 caras' }, { valor: 1, texto: '1 cara' }];   // caras al aire (en el cubo, pintadas)
-  const caso3 = val => val.caso || 'cubo';
-  const cuenta3 = val => P3.cuenta(caso3(val), val.n);
-  const mesaPatrones = {
-    id: 'cubo-que-crece', titulo: 'Cinco patrones que crecen', pieza: 'rm-patrones-3d',
-    consigna: 'Elige un patrón: se desarma y se arma solo. Cambia n, mira qué se agrega y gira para ver lo que el dibujo esconde.',
+  // ---------- El cubo que crece (laboratorio 3D, 15 nov: exploración libre, sin predicciones) ----------
+  // Un cubo de n × n × n cubitos pintado por fuera. El motor de plantillas/cubitos-pintados cuenta, cubito por cubito,
+  // cuántas caras pintadas tiene cada uno; la pieza rm-cubitos-3d dibuja esas mismas caras (regla 1). Separar deja ver
+  // los de adentro; resaltar apaga los demás. La inducción: con n = 2, 3, 4… cada grupo crece a su manera.
+  const TONO_CARA = ['blanca', 'pintada', 'base'];
+  const pintadoDe = val => MC.pintado({ dims: [val.n, val.n, val.n] });
+  const cuantos = (val, k) => pintadoDe(val).cuenta[k];
+  const VER = [{ valor: -1, texto: 'Todos' }, { valor: 3, texto: '3 caras' }, { valor: 2, texto: '2 caras' }, { valor: 1, texto: '1 cara' }, { valor: 0, texto: 'Sin pintar' }];
+  function datosCubo(val) {
+    const r = pintadoDe(val), c = r.cuenta, n3 = val.n * val.n * val.n;
+    return {
+      celdas: r.celdas.map((p, i) => (val.ver === -1 || r.pintadas[i] === val.ver
+        ? { p, caras: r.porCara[i].map(x => ({ tono: TONO_CARA[x] })) } : { p, tono: 'tenue' })),
+      separar: val.sep / 4,
+      marcas: [{ p: [val.n / 2, -0.4, 0], texto: `n = ${val.n}`, color: 'c-o' }],
+      alt: `Cubo de ${val.n} × ${val.n} × ${val.n} = ${n3} cubitos, pintado por fuera: ${c[3]} con tres caras pintadas, ${c[2]} con dos, ${c[1]} con una y ${c[0]} sin pintar.`,
+    };
+  }
+  const mesaCubo = {
+    id: 'cubo-que-crece', titulo: 'El cubo que crece', pieza: 'rm-cubitos-3d',
+    consigna: 'Gira el cubo pintado con el dedo. Cambia el lado, sepáralo y resalta un grupo: mira cómo crece cada uno.',
     controles: [
-      { id: 'caso', etiqueta: 'Patrón', opciones: PATRONES, inicio: 'naranjas' },
-      { id: 'n', etiqueta: 'Figura (n)', color: 'c-o', min: 1, max: 6, paso: 1, inicio: 3, decimales: 0 },
-      { id: 'ver', etiqueta: 'Mostrar', opciones: VER3, inicio: 'paso' },
-      { id: 'sep', etiqueta: 'Desarmar', min: 0, max: 1, paso: 0.05, inicio: 0, decimales: 2, auto: { velocidad: 0.25, modo: 'rebota' } },
+      { id: 'n', etiqueta: 'Lado (n)', color: 'c-o', min: 2, max: 6, paso: 1, inicio: 3, decimales: 0 },
+      { id: 'sep', etiqueta: 'Separar', min: 0, max: 4, paso: 1, inicio: 0, decimales: 0 },
+      { id: 'ver', etiqueta: 'Resaltar', opciones: VER },
     ],
-    dibujo: val => ({ datos: P3.escena({ caso: caso3(val), n: val.n, sep: val.sep, ver: val.ver }), estado: {} }),
-    // La lectura sigue a lo que se muestra: lo que se agregó, lo que queda adentro o las partes al desarmar.
-    lectura: val => {
-      const caso = caso3(val), c = cuenta3(val), u = P3.pl(c.total, caso);
-      if (val.ver === 'dentro' || val.ver === 0) return [`${f0(c.dentro)} de ${u} ${caso === 'andamio' ? 'son de dos pisos' : caso === 'cubo' ? 'sin pintar' : 'por dentro'}`];
-      if (val.ver === 'paso') return [val.n === 1 ? `Figura 1: ${u}` : `Figura ${f0(val.n)}: ${f0(c.antes)} + ${f0(c.agrega)} = ${u}`];
-      if (val.ver > 0) { const k = P3.conCaras(caso, val.n, val.ver); return [k === null ? 'Las caras se cuentan en los patrones de cubos' : `${f0(k)} de ${u} con ${val.ver} ${val.ver === 1 ? 'cara' : 'caras'} ${caso === 'cubo' ? (val.ver === 1 ? 'pintada' : 'pintadas') : 'al aire'}`]; }
-      return [P3.partes(caso, val.n)];
-    },
-    // Retos comprobados con el mismo motor que ubica las piezas (docs/teoria.md §4d).
+    dibujo: val => ({ datos: datosCubo(val), estado: {} }),
+    lectura: val => { const c = pintadoDe(val).cuenta; return [`${c[3]} con 3 · ${c[2]} con 2 · ${c[1]} con 1 · ${c[0]} sin pintar`]; },
+    // Retos comprobados con el mismo motor que pinta las caras (docs/teoria.md §4d).
     invitaciones: [
-      { texto: 'Arma la pirámide de 55 naranjas.', logrado: val => caso3(val) === 'naranjas' && cuenta3(val).total === 55,
-        bien: 'Es la figura 5: a 30 se suma un piso de 25.', pista: 'Aumenta n y mira la primera suma.' },
-      { texto: 'Guarda dos figuras de un patrón que agrega siempre lo mismo.',
-        logrado: (val, g) => g.some(x => x.n > 1 && g.some(y => caso3(y) === caso3(x) && y.n > x.n && cuenta3(x).agrega === cuenta3(y).agrega)),
-        bien: 'El andamio suma 8 tubos por piso. Los otros agregan cada vez más.',
-        pista: 'Compara lo nuevo en las figuras 2 y 3 de cada patrón.' },
-      { texto: 'Con la misma n, mayor que 1, guarda dos patrones que tengan el mismo total.',
-        logrado: (val, g) => g.some(x => x.n > 1 && g.some(y => y.n === x.n && caso3(y) !== caso3(x) && cuenta3(x).total === cuenta3(y).total)),
-        bien: 'En la figura siguiente ya no coinciden: un caso igual no prueba la misma regla.',
-        pista: 'Prueba con los andenes en la figura 4 o en la 5.' },
-      { texto: 'En el cubo de lado 4, muestra los cubitos que quedaron sin pintura.',
-        logrado: val => caso3(val) === 'cubo' && val.n === 4 && val.ver === 'dentro',
-        bien: 'Son 8 cubitos interiores: un cubo de lado 2 escondido. Lado n − 2, siempre.', pista: 'Elige «Cubo pintado», n = 4 y «Lo escondido».' },
-      { texto: 'Busca un cubo con más cubitos de una cara pintada que de dos.',
-        logrado: val => caso3(val) === 'cubo' && cuenta3(val).grupos[1] > cuenta3(val).grupos[2],
-        bien: 'Desde lado 5 ganan las caras: un cuadrado crece más rápido que una recta.', pista: 'Elige «Por partes», agranda el cubo y compara los números.' },
-      { texto: 'Arma una torre con exactamente 4 cubos escondidos y muéstralos.',
-        logrado: val => caso3(val) === 'torre' && val.ver === 'dentro' && cuenta3(val).dentro === 4,
-        bien: 'La torre 5 esconde 4: toda su columna central, menos el cubo de la punta.', pista: 'Mira la columna del centro cuando los brazos se alejan.' },
+      { texto: 'En el cubo de lado 4, separa los cubitos y resalta los que no tienen pintura.',
+        logrado: val => val.n === 4 && val.sep >= 2 && val.ver === 0 && cuantos(val, 0) > 0,
+        bien: 'Son 8 cubitos interiores: un cubo de lado 2 escondido. Lado n − 2, siempre.',
+        pista: 'Lado 4, separa dos pasos o más y elige «Sin pintar».' },
+      { texto: 'Busca el cubo que tiene 36 cubitos con dos caras pintadas.',
+        logrado: val => cuantos(val, 2) === 36 && val.ver === 2,
+        bien: 'Viven en las 12 aristas, 3 en cada una: 12 · (n − 2) = 36.',
+        pista: 'Resalta «2 caras»: están en las aristas, sin contar las esquinas.' },
+      { texto: 'Encuentra un cubo sin ningún cubito de dos caras pintadas.',
+        logrado: val => cuantos(val, 2) === 0,
+        bien: 'Con lado 2 todo es esquina: los 8 cubitos tienen tres caras.',
+        pista: 'Achica el cubo lo más que puedas.' },
+      { texto: 'Haz que los de una cara pintada sean más que los de dos.',
+        logrado: val => cuantos(val, 1) > cuantos(val, 2),
+        bien: 'Desde lado 5 ganan las caras: un cuadrado crece más rápido que una recta.',
+        pista: 'Agranda el cubo y compara los dos números de la lectura.' },
+      { texto: 'Guarda los cubos de lado 3 y 4: ¿qué grupo creció más?',
+        logrado: (val, guardados) => guardados.some(x => x.n === 3) && guardados.some(x => x.n === 4),
+        bien: 'Las esquinas siguen en 8; los de una cara saltan de 6 a 24.',
+        pista: 'Guarda el de lado 3, sube a 4 y guarda otra vez.' },
     ],
   };
 
@@ -2161,13 +2162,7 @@
       formas: ['ciclo', 'ciclos'], ejemplos: ['En 3, 5, 3, 5, 3, 5 el ciclo es 3, 5.', 'Los días de la semana forman un ciclo de 7.', 'Una pulsera roja, negra, roja, negra tiene un ciclo de 2.'], ver: ['patrón'] },
     { termino: 'cifra de las unidades', def: 'La última cifra de un número, la de la derecha.', simple: 'El último dígito de un número.',
       ejemplos: ['La cifra de las unidades de 2026 es 6.', 'La de 7 × 8 = 56 es 6.', 'La de 120 es 0.'] },
-    // El laboratorio (mesa 3D)
-    { termino: 'andén', formas: ['andén', 'andenes'], simple: 'Cada escalón de tierra para sembrar en un cerro.',
-      def: 'Terraza de cultivo en la ladera de un cerro, sostenida por un muro; varias seguidas forman una escalera.',
-      ejemplos: ['En Moray hay andenes en forma de círculos.', 'Los andenes de Pisac bajan por la ladera como escalones.', 'En la mesa, cada andén es una columna de cubos más alta que la anterior.'] },
-    { termino: 'andamio', formas: ['andamio', 'andamios'], simple: 'La estructura de tubos donde se suben los albañiles.',
-      def: 'Armazón de tubos por pisos que se levanta junto a una obra para trabajar en altura.',
-      ejemplos: ['Para pintar una fachada alta se arma un andamio.', 'Entre dos pisos del andamio hay un solo marco de tubos, que es de los dos.', 'Se arma de abajo hacia arriba, un piso sobre otro.'] },
+    // El laboratorio (cubo pintado)
     { termino: 'cara pintada', formas: ['cara pintada', 'caras pintadas'], simple: 'La cara de un cubito que quedó por fuera.',
       def: 'Cara de un cubito que quedaba por fuera del cuerpo cuando se pintó; las de adentro quedan sin pintar.',
       ejemplos: ['En un cubo de 3 × 3 × 3, el cubito de una esquina tiene 3 caras pintadas.', 'Un cubito del medio de una cara tiene 1 cara pintada.', 'Las caras que tocan a otro cubito no se pintan.'], ver: ['cubito interior'] },
@@ -2179,15 +2174,15 @@
   const IDEAS = [figuras, tres, cada, arreglo, larga, repite];
   return {
     unidad: 'razonamiento-matematico.razonamiento-inductivo',
-    version: '0.5.0',
+    version: '0.4.1',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-patrones.js', '/plantillas/cubitos-pintados/motor.js', '/nucleo/patrones3d.js', '/nucleo/kit/piezas/rm-patrones-3d.js'],
+    requiere: ['/nucleo/kit/piezas/rm-patrones.js', '/plantillas/cubitos-pintados/motor.js', '/nucleo/kit/piezas/rm-cubitos-3d.js'],
     letras: { n: 'el número de la figura, de la fila o del caso' },
     glosario: GLOSARIO,
-    laboratorio: [mesaPatrones, mesaFosforos, mesaTorta, mesaLatas, mesaPulsera],
+    laboratorio: [mesaCubo, mesaFosforos, mesaTorta, mesaLatas, mesaPulsera],
     // A qué idea pertenece cada mesa (Gerson, 16 nov). La mesa de los impares que no empiezan en 1 salió con su idea.
-    laboratorioIdeas: { 'cubo-que-crece': ['figuras-que-crecen', 'tres-casos-no-prueban', 'cada-caso-con-su-lugar'], 'palitos-libres': ['figuras-que-crecen'], 'seis-puntos': ['tres-casos-no-prueban'],
+    laboratorioIdeas: { 'cubo-que-crece': ['cada-caso-con-su-lugar'], 'palitos-libres': ['figuras-que-crecen'], 'seis-puntos': ['tres-casos-no-prueban'],
       'latas-libres': ['arreglo-triangular'], 'pulsera-libre': ['lo-que-se-repite'] },
     historia: {
       texto: 'En 1739 y 1748, David Hume preguntó qué justifica pasar de lo observado a lo que no se ha observado. En matemática, la duda tiene un ejemplo famoso: n × n + n + 41 da números primos de n = 0 a n = 39, y falla en n = 40. Cuarenta casos no probaban nada.',

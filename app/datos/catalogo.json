@@ -269,10 +269,7 @@
        "/nucleo/kit/piezas/pista.js",
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/fis-combi.js",
-       "/nucleo/kit/piezas/fis-mruv.js",
-       "/plantillas/mruv/motor.js",
-       "/nucleo/mruv3d.js",
-       "/nucleo/kit/piezas/fis-mruv-3d.js"
+       "/nucleo/kit/piezas/fis-mruv.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -910,10 +907,7 @@
      "teoria": {
       "archivo": "/contenido/teoria/fisica/termodinamica.js",
       "requiere": [
-       "/nucleo/kit/piezas/fis-termo.js",
-       "/plantillas/termodinamica/motor.js",
-       "/nucleo/termo3d.js",
-       "/nucleo/kit/piezas/fis-termo-3d.js"
+       "/nucleo/kit/piezas/fis-termo.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -924,7 +918,7 @@
        "ciclo": "Ciclos y eficiencia",
        "maquina-termica": "Carnot y la segunda ley"
       },
-      "terminos": 46
+      "terminos": 45
      }
     },
     {
@@ -1186,9 +1180,7 @@
        "/nucleo/kit/piezas/recta.js",
        "/plantillas/ondas-electromagneticas/motor.js",
        "/nucleo/fisica3d.js",
-       "/nucleo/kit/piezas/fis-espacio-3d.js",
-       "/nucleo/ondasem3d.js",
-       "/nucleo/kit/piezas/fis-ondas-em-3d.js"
+       "/nucleo/kit/piezas/fis-espacio-3d.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -1197,7 +1189,7 @@
        "espectro": "El espectro es una regla",
        "cambio-de-medio": "Al entrar, f se queda"
       },
-      "terminos": 30
+      "terminos": 29
      }
     },
     {
@@ -1291,10 +1283,7 @@
       "requiere": [
        "/nucleo/kit/piezas/fis-fotones.js",
        "/nucleo/kit/piezas/ejes.js",
-       "/nucleo/kit/piezas/recta.js",
-       "/plantillas/fisica-moderna/motor.js",
-       "/nucleo/fotoelectrico3d.js",
-       "/nucleo/kit/piezas/fis-foto-3d.js"
+       "/nucleo/kit/piezas/recta.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -1305,7 +1294,7 @@
        "relatividad": "Cada reloj mide su tiempo",
        "incertidumbre": "Ubicar más es saber menos"
       },
-      "terminos": 45
+      "terminos": 41
      }
     }
    ]
@@ -1413,9 +1402,7 @@
        "/plantillas/materia-energia/motor.js",
        "/nucleo/kit/piezas/quim-particulas.js",
        "/nucleo/kit/piezas/quim-vasos.js",
-       "/nucleo/kit/piezas/quim-cocina.js",
-       "/nucleo/materia3d.js",
-       "/nucleo/kit/piezas/quim-materia-3d.js"
+       "/nucleo/kit/piezas/quim-cocina.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -1426,7 +1413,7 @@
        "masa-energia": "Poca masa, muchísima energía",
        "vida-media": "La mitad cada cierto tiempo"
       },
-      "terminos": 57
+      "terminos": 55
      },
      "apertura": "/contenido/aperturas/quimica/materia-y-energia.js"
     },
@@ -1802,9 +1789,7 @@
        "/nucleo/kit/piezas/quim-particulas.js",
        "/nucleo/kit/piezas/balanza.js",
        "/nucleo/kit/piezas/quim-composicion.js",
-       "/nucleo/kit/piezas/quim-mol.js",
-       "/nucleo/mol3d.js",
-       "/nucleo/kit/piezas/quim-mol-3d.js"
+       "/nucleo/kit/piezas/quim-mol.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -1815,7 +1800,7 @@
        "formula-empirica-molecular": "Fórmula empírica y molecular",
        "leyes-ponderales": "Leyes ponderales"
       },
-      "terminos": 53
+      "terminos": 52
      },
      "apertura": "/contenido/aperturas/quimica/mol-y-composicion.js"
     },
@@ -1873,7 +1858,7 @@
        "cambio-eo": "Electrones perdidos, electrones ganados",
        "ion-electron": "Ion-electrón: ácido y básico"
       },
-      "terminos": 54
+      "terminos": 53
      },
      "apertura": "/contenido/aperturas/quimica/reacciones-y-balance.js"
     },
@@ -1936,7 +1921,7 @@
        "pureza-rendimiento": "Pureza y rendimiento",
        "masa-equivalente": "Equivalente y masa equivalente"
       },
-      "terminos": 49
+      "terminos": 47
      }
     },
     {
@@ -1994,7 +1979,7 @@
        "graham": "El más liviano escapa primero",
        "gas-de-reaccion": "El gas de una reacción"
       },
-      "terminos": 42
+      "terminos": 41
      }
     },
     {
@@ -2381,9 +2366,7 @@
        "/nucleo/kit/piezas/quim-molecula.js",
        "/plantillas/hidrocarburos/motor.js",
        "/nucleo/elementos.js",
-       "/nucleo/kit/piezas/quim-molecula-3d.js",
-       "/nucleo/hidrocarburos3d.js",
-       "/nucleo/kit/piezas/quim-hidrocarburos-3d.js"
+       "/nucleo/kit/piezas/quim-molecula-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -2394,7 +2377,7 @@
        "cis-trans-optica": "Cis, trans y el espejo",
        "reacciones-organicas": "Qué enlace cambia en la reacción"
       },
-      "terminos": 46
+      "terminos": 45
      }
     },
     {
@@ -2437,10 +2420,7 @@
      "teoria": {
       "archivo": "/contenido/teoria/quimica/funciones-organicas.js",
       "requiere": [
-       "/nucleo/kit/piezas/quim-molecula.js",
-       "/plantillas/funciones-organicas/motor.js",
-       "/nucleo/organica3d.js",
-       "/nucleo/kit/piezas/quim-organica-3d.js"
+       "/nucleo/kit/piezas/quim-molecula.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -2553,9 +2533,7 @@
        "/nucleo/kit/piezas/recta.js",
        "/nucleo/kit/piezas/quim-cadena.js",
        "/nucleo/kit/piezas/quim-particulas.js",
-       "/nucleo/kit/piezas/quim-composicion.js",
-       "/nucleo/recursos3d.js",
-       "/nucleo/kit/piezas/quim-recursos-3d.js"
+       "/nucleo/kit/piezas/quim-composicion.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -2564,7 +2542,7 @@
        "combustion": "Con poco oxígeno sale CO",
        "mena-ley-metal": "La ley no es la pureza"
       },
-      "terminos": 44
+      "terminos": 37
      }
     },
     {
@@ -3296,9 +3274,7 @@
       "requiere": [
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/recta.js",
-       "/nucleo/kit/piezas/alg-tabla.js",
-       "/nucleo/recipientes3d.js",
-       "/nucleo/kit/piezas/alg-recipiente-3d.js"
+       "/nucleo/kit/piezas/alg-tabla.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -3309,7 +3285,7 @@
        "traslaciones": "Restar adentro corre a la derecha",
        "polinomial": "Raíces y extremos de un polinomio"
       },
-      "terminos": 40
+      "terminos": 38
      }
     },
     {
@@ -3410,7 +3386,7 @@
        "ecuaciones": "Resolver y revisar el argumento",
        "inecuaciones": "Base menor que 1 invierte"
       },
-      "terminos": 38
+      "terminos": 37
      }
     },
     {
@@ -3450,10 +3426,7 @@
      "teoria": {
       "archivo": "/contenido/teoria/algebra/numeros-complejos.js",
       "requiere": [
-       "/nucleo/kit/piezas/alg-complejo.js",
-       "/plantillas/numeros-complejos/motor.js",
-       "/nucleo/complejos3d.js",
-       "/nucleo/kit/piezas/alg-complejos-3d.js"
+       "/nucleo/kit/piezas/alg-complejo.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -3464,7 +3437,7 @@
        "raices": "Potencias y raíces",
        "regiones": "El módulo mide distancias"
       },
-      "terminos": 56
+      "terminos": 55
      }
     },
     {
@@ -3508,9 +3481,7 @@
        "/nucleo/kit/piezas/alg-matriz.js",
        "/nucleo/kit/piezas/ejes.js",
        "/plantillas/matrices/motor.js",
-       "/nucleo/kit/piezas/alg-columnas-3d.js",
-       "/nucleo/volumen3d.js",
-       "/nucleo/kit/piezas/alg-volumen-3d.js"
+       "/nucleo/kit/piezas/alg-columnas-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -3521,7 +3492,7 @@
        "inversa-adjunta": "La inversa deshace a A",
        "rango": "Rango: filas que aportan"
       },
-      "terminos": 45
+      "terminos": 44
      }
     },
     {
@@ -3566,9 +3537,7 @@
        "/nucleo/kit/piezas/alg-tabla.js",
        "/nucleo/kit/piezas/alg-sistema.js",
        "/plantillas/matrices/motor.js",
-       "/nucleo/kit/piezas/alg-planos-3d.js",
-       "/nucleo/sistemas3d.js",
-       "/nucleo/kit/piezas/alg-sistemas-3d.js"
+       "/nucleo/kit/piezas/alg-planos-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -3579,7 +3548,7 @@
        "gauss": "Tres incógnitas: Gauss",
        "no-lineal": "Sistemas no lineales"
       },
-      "terminos": 47
+      "terminos": 46
      }
     },
     {
@@ -3622,9 +3591,7 @@
        "/nucleo/kit/piezas/alg-region.js",
        "/nucleo/kit/piezas/ejes.js",
        "/plantillas/programacion-lineal/motor.js",
-       "/nucleo/kit/piezas/alg-techo-3d.js",
-       "/nucleo/planes3d.js",
-       "/nucleo/kit/piezas/alg-planes-3d.js"
+       "/nucleo/kit/piezas/alg-techo-3d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -3634,7 +3601,7 @@
        "recta-de-nivel": "El óptimo está en un vértice",
        "casos-especiales": "Empate, sin tope o vacía"
       },
-      "terminos": 39
+      "terminos": 38
      }
     },
     {
@@ -3734,7 +3701,7 @@
        "exponente-no-natural": "Exponente que no es natural",
        "potencia-trinomio": "La potencia de un trinomio"
       },
-      "terminos": 51
+      "terminos": 50
      },
      "apertura": "/contenido/aperturas/algebra/binomio-de-newton.js"
     }
@@ -4115,9 +4082,7 @@
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/mezclas-y-aleaciones.js",
       "requiere": [
-       "/nucleo/kit/piezas/arit-mezcla.js",
-       "/nucleo/mezclas3d.js",
-       "/nucleo/kit/piezas/arit-mezclas-3d.js"
+       "/nucleo/kit/piezas/arit-mezcla.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -4128,7 +4093,7 @@
        "venta": "Vender la mezcla",
        "quilates": "Aleaciones: ley y quilates"
       },
-      "terminos": 38
+      "terminos": 37
      }
     },
     {
@@ -4570,9 +4535,7 @@
        "/nucleo/kit/piezas/arit-tabla.js",
        "/nucleo/kit/piezas/recta.js",
        "/plantillas/fracciones/motor.js",
-       "/nucleo/kit/piezas/ari-cubitos-3d.js",
-       "/nucleo/mcdmcm3d.js",
-       "/nucleo/kit/piezas/arit-mcdmcm-3d.js"
+       "/nucleo/kit/piezas/ari-cubitos-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -5420,9 +5383,7 @@
       "archivo": "/contenido/teoria/geometria/areas-poligonales.js",
       "requiere": [
        "/nucleo/kit/piezas/geo-figura.js",
-       "/nucleo/kit/piezas/geo-objeto.js",
-       "/nucleo/areas3d.js",
-       "/nucleo/kit/piezas/geo-areas-3d.js"
+       "/nucleo/kit/piezas/geo-objeto.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -5432,7 +5393,7 @@
        "trapecios-y-trapezoides": "Trapecio y cuadrilátero cualquiera",
        "relaciones-cuadrilateros": "Mitades escondidas en cuadriláteros"
       },
-      "terminos": 59
+      "terminos": 54
      }
     },
     {
@@ -5540,7 +5501,7 @@
        "rectas-cruzadas": "Rectas cruzadas: ángulo y distancia",
        "triedro": "Ángulo triedro"
       },
-      "terminos": 75
+      "terminos": 74
      }
     },
     {
@@ -5990,9 +5951,7 @@
       "archivo": "/contenido/teoria/trigonometria/razones-trigonometricas-agudas.js",
       "requiere": [
        "/nucleo/kit/piezas/triangulo.js",
-       "/nucleo/kit/piezas/trig-objeto.js",
-       "/nucleo/razones3d.js",
-       "/nucleo/kit/piezas/trig-razones-3d.js"
+       "/nucleo/kit/piezas/trig-objeto.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -6086,9 +6045,7 @@
      "teoria": {
       "archivo": "/contenido/teoria/trigonometria/recta-en-el-plano.js",
       "requiere": [
-       "/nucleo/kit/piezas/trig-plano.js",
-       "/nucleo/recta3d.js",
-       "/nucleo/kit/piezas/trig-pendiente-3d.js"
+       "/nucleo/kit/piezas/trig-plano.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -6138,9 +6095,7 @@
       "archivo": "/contenido/teoria/trigonometria/angulos-en-posicion-normal.js",
       "requiere": [
        "/nucleo/kit/piezas/trig-plano.js",
-       "/nucleo/kit/piezas/trig-pos.js",
-       "/nucleo/posicion3d.js",
-       "/nucleo/kit/piezas/trig-posicion-3d.js"
+       "/nucleo/kit/piezas/trig-pos.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -6254,7 +6209,7 @@
        "variacion-cuadrantes": "Cómo varía cada línea",
        "areas-ct": "Áreas en la circunferencia"
       },
-      "terminos": 69
+      "terminos": 68
      }
     },
     {
@@ -6410,7 +6365,7 @@
        "angulo-mitad": "El signo de la mitad",
        "angulo-triple": "El triple y su cubo"
       },
-      "terminos": 51
+      "terminos": 50
      }
     },
     {
@@ -6504,9 +6459,7 @@
        "/nucleo/kit/piezas/trig-onda.js",
        "/nucleo/kit/piezas/trig-fn.js",
        "/plantillas/circunferencia-trig/motor.js",
-       "/nucleo/kit/piezas/trig-helice-3d.js",
-       "/nucleo/ondas3d.js",
-       "/nucleo/kit/piezas/trig-ondas-3d.js"
+       "/nucleo/kit/piezas/trig-helice-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -6517,7 +6470,7 @@
        "secante-copas": "Secante y cosecante: copas",
        "rango-tramo": "El rango en un tramo"
       },
-      "terminos": 65
+      "terminos": 64
      }
     },
     {
@@ -6797,9 +6750,7 @@
      "teoria": {
       "archivo": "/contenido/teoria/trigonometria/coordenadas-polares-y-complejos.js",
       "requiere": [
-       "/nucleo/kit/piezas/trig-plano.js",
-       "/nucleo/polares3d.js",
-       "/nucleo/kit/piezas/trig-polares-3d.js"
+       "/nucleo/kit/piezas/trig-plano.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -6809,7 +6760,7 @@
        "de-moivre": "De Moivre: potencias que giran",
        "exponencial": "La forma exponencial"
       },
-      "terminos": 38
+      "terminos": 37
      }
     }
    ]
@@ -7152,8 +7103,7 @@
       "requiere": [
        "/nucleo/kit/piezas/rm-patrones.js",
        "/plantillas/cubitos-pintados/motor.js",
-       "/nucleo/patrones3d.js",
-       "/nucleo/kit/piezas/rm-patrones-3d.js"
+       "/nucleo/kit/piezas/rm-cubitos-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -7164,7 +7114,7 @@
        "cuenta-larga": "Casos chicos de una cuenta larga",
        "lo-que-se-repite": "Lo que se repite"
       },
-      "terminos": 50
+      "terminos": 48
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/razonamiento-inductivo.js"
     },
@@ -7200,9 +7150,7 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/juegos-recreativos.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-juegos.js",
-       "/nucleo/recreativos3d.js",
-       "/nucleo/kit/piezas/rm-recreativos-3d.js"
+       "/nucleo/kit/piezas/rm-juegos.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -7213,7 +7161,7 @@
        "dado-que-rueda": "El dado que rueda",
        "cerillas": "Cerillas y cuadrados de todo tamaño"
       },
-      "terminos": 47
+      "terminos": 46
      }
     },
     {

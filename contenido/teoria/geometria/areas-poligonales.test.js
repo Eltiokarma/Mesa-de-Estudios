@@ -9,7 +9,6 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const Kit = require('../../../nucleo/kit/kit.js');
 const Teoria = require('../../../nucleo/teoria.js');
-require('../../../nucleo/kit/piezas/geo-areas-3d.js');
 const def = require('./areas-poligonales.js');
 
 const PO = Kit.piezas['geo-objeto'] || require('../../../nucleo/kit/piezas/geo-objeto.js');
@@ -341,18 +340,4 @@ test('«En el mundo»: hechos que la regla explica (sin historia de Cavalieri ni
   assert.ok(!hechos.some(h => /Cavalieri|Varignon|tangram|MacTutor/i.test(h)), hechos.join(' | '));
   assert.ok(/Código Civil/.test(hechos[1]) && /FEFCO/.test(hechos[2]) && /Training Manual 7/.test(hechos[3]) && /origami|Blintz/i.test(hechos[4]));
   assert.ok(/Peet/.test(hechos[0]));
-});
-
-test('mesa 3D «Superficies que se cortan»: va primera y cada reto se logra con lo pedido, no con el caso inicial', () => {
-  const m = def.laboratorio[0], ini = { caso: 'carpa', mira: 'lugar', b: 4, h: 4, corte: 0 }, v = x => Object.assign({}, ini, x);
-  assert.equal(m.id, 'superficies-3d');
-  const ok = (i, x, gs = []) => !!m.invitaciones[i].logrado(x, gs);
-  m.invitaciones.forEach((_, i) => assert.equal(ok(i, ini), false, `reto ${i + 1} ya logrado al abrir`));
-  assert.ok(ok(0, v({ mira: 'frente', h: 5 }))); assert.ok(!ok(0, v({ h: 5 })));
-  assert.ok(ok(1, v({ caso: 'techo', corte: 1 }))); assert.ok(!ok(1, v({ caso: 'techo', corte: 0.5 })));
-  const vela = v({ caso: 'vela' }), mural = v({ caso: 'mural' });
-  assert.ok(ok(2, mural, [vela, mural])); assert.ok(ok(2, vela, [mural, vela])); assert.ok(!ok(2, mural, [vela])); assert.ok(!ok(2, v({ caso: 'mural', h: 5 }), [vela, v({ caso: 'mural', h: 5 })]));
-  assert.ok(ok(3, v({ caso: 'cometa', corte: 0.5 })));
-  const t1 = v({ caso: 'techo' }), t2 = v({ caso: 'techo', b: 6, h: 3 });   // (8 + 4)·4÷2 = 24 y (10 + 6)·3÷2 = 24
-  assert.ok(ok(4, t2, [t1, t2])); assert.ok(!ok(4, t2, [t2]));
 });
