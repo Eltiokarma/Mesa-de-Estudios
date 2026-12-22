@@ -22,7 +22,7 @@
   if (nodo) module.exports = api;
 })(typeof self !== 'undefined' ? self : this, function (Kit) {
   'use strict';
-  const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c', 'c-f': '#6b3dbd' };
+  const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c' };
   // Colores de los objetos, claros o apagados: ninguno se confunde con un color de variable (lo comprueba la prueba).
   const OBJ = {
     patio: '#cfc8bd', pasto: '#b5c99a', arena: '#dccfb4', acero: '#9aa4ae', lona: '#e9c46a', lonaClara: '#fbf4e2', madera: '#d2b083', maderaOsc: '#8d7864',
@@ -90,7 +90,7 @@
       if (c.tipo === 'caras') for (const k of c.caras) { const q = k.map(gira); cosas.push([z(q) - (c.id === 'suelo' ? 50 : 0), `<polygon data-prueba="1" points="${pts(q)}" fill="${tinte(c)}"${c.opaco ? ` fill-opacity="${c.opaco}"` : ''}/>`]); }
       if (c.tipo === 'tramos') for (const t of c.tramos) { const q = t.map(gira); cosas.push([z(q) + 0.05, `<line x1="${n1(p2(q[0])[0])}" y1="${n1(p2(q[0])[1])}" x2="${n1(p2(q[1])[0])}" y2="${n1(p2(q[1])[1])}" stroke="${tinte(c)}" stroke-width="${n1(Math.max(1, c.r * 2 * 0.4 * E))}" stroke-linecap="round"/>`]); }
       if (c.tipo === 'bolas') for (const [o, r] of c.bolas) { const q = gira(o), p = p2(q); cosas.push([q[2], `<circle cx="${n1(p[0])}" cy="${n1(p[1])}" r="${n1(r * 0.4 * E)}" fill="${tinte(c)}"/>`]); }
-      if (c.tipo === 'sector') { const q = [c.en].concat(borde(c)).map(gira); cosas.push([z(q) + 0.1, `<polygon class="kit-angulo" points="${pts(q)}" fill="${tinte(c)}" fill-opacity="0.75"/>`]); }
+      if (c.tipo === 'sector') { const q = [c.en].concat(borde(c)).map(gira); cosas.push([z(q) + 0.1, `<polygon class="kit-angulo" points="${pts(q)}" fill="${tinte(c)}" fill-opacity="${c.opaco || 0.75}"/>`]); }
     }
     const rot = lista(d.rotulos).map(r => { const [x, y] = p2(gira(r.en)), w = r.texto.length * 7; return { r, x: Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, x)), y: Math.max(12, Math.min(H - 12, y)), w, h: 13 }; });
     const ys = separar(rot, H);

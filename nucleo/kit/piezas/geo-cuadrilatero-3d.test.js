@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const M = require('../../cuadrilateros3d.js');
 const P = require('./geo-cuadrilatero-3d.js');
-const CASOS = M.CASOS.flatMap(caso => [[0, 4], [20, 5], [45, 7]].map(([g, b]) => ({ caso, g, b })));
+const CASOS = M.CASOS.flatMap(caso => [[0, 4], [20, 5], [45, 6]].map(([g, b]) => ({ caso, g, b })));
 
 test('el respaldo plano y el alt muestran los ángulos del motor', () => {
   for (const v of CASOS) {

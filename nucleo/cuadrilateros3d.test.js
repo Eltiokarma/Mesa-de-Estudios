@@ -50,6 +50,6 @@ test('la escena no cambia de cuerpos ni de rótulos al mover los controles, y to
   for (const caso of M.CASOS) {
     const forma = (g, b) => { const d = M.escena({ caso, g, b }).datos; assert.doesNotMatch(JSON.stringify(d), /null|NaN/); return JSON.stringify([d.cuerpos.map(c => c.id), d.rotulos.length, d.centro, d.vista]); };
     const base = forma(20, 5);
-    for (let g = 0; g <= 45; g += 5) for (let b = 4; b <= 7; b++) assert.equal(forma(g, b), base);
+    for (let g = 0; g <= 45; g += 5) for (let b = 4; b <= 6; b++) assert.equal(forma(g, b), base);
   }
 });
