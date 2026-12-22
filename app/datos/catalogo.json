@@ -2362,7 +2362,9 @@
        "/nucleo/kit/piezas/quim-molecula.js",
        "/plantillas/hidrocarburos/motor.js",
        "/nucleo/elementos.js",
-       "/nucleo/kit/piezas/quim-molecula-3d.js"
+       "/nucleo/kit/piezas/quim-molecula-3d.js",
+       "/nucleo/hidrocarburos3d.js",
+       "/nucleo/kit/piezas/quim-hidrocarburos-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -2373,7 +2375,7 @@
        "cis-trans-optica": "Cis, trans y el espejo",
        "reacciones-organicas": "Qué enlace cambia en la reacción"
       },
-      "terminos": 45
+      "terminos": 46
      }
     },
     {
