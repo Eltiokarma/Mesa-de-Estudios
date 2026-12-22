@@ -7674,7 +7674,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/tablas-graficos-y-suficiencia.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-datos.js"
+       "/nucleo/kit/piezas/rm-datos.js",
+       "/nucleo/graficos3d.js",
+       "/nucleo/kit/piezas/rm-grafico-3d.js"
       ],
       "ideas": 6,
       "titulos": {
