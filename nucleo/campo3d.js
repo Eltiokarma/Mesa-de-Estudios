@@ -15,8 +15,8 @@
  *   - La FORMA de las líneas de campo de la espira, del solenoide y de las dos bobinas sale de la ley de Biot y Savart
  *     integrada aquí, tramo por tramo (biotSavart). Las pruebas comprueban que da lo mismo que las fórmulas del motor
  *     (centro de la espira, interior del solenoide, cable largo, par de bobinas separadas un radio).
- *   - El campo entre las dos bobinas que desvían al electrón: biotSavart de dos anillos de 100 vueltas (radio 4 cm,
- *     separados 4 cm). Ahí el campo es casi parejo; la trayectoria se calcula con ese valor como campo uniforme.
+ *   - El campo entre las dos bobinas que desvían al electrón: biotSavart de dos anillos de 50 vueltas (radio 5 cm,
+ *     separados 5 cm). Ahí el campo es casi parejo; la trayectoria se calcula con ese valor como campo uniforme.
  *
  * Coordenadas de la escena: centímetros, z hacia arriba, el tablero de la mesa de laboratorio en z = 0. Sin DOM: corre en
  * el navegador (window.Campo3D, con window.MotorMagnetismo ya cargado por `requiere`) y en Node.
@@ -291,7 +291,8 @@
         datos.flechas.push({ de: pos, a: pos.map((x, i) => x + LF * Fd[i]), color: 'c-h', rotulo: 'F', grosor: 0.9 });
       }
       datos.rotulos.push({ en: [-BOB.R * 0.75, -BOB.R * 0.75, BOB.z1 - 0.2], texto: `B = ${miliT(B)}`, color: 'c-i' });
-      if (th > 0) datos.rotulos.push({ en: [0, -r * 100 - 0.9, z0 - 0.7], texto: `r = ${f(r * 100, 2)} cm`, color: null });
+      // El radio se rotula bien por debajo del círculo: el nombre del electrón va bajo la bolita y pasaba por encima.
+      if (th > 0) datos.rotulos.push({ en: [0, -r * 100 - 0.9, Math.max(0.2, z0 - 2.3)], texto: `r = ${f(r * 100, 2)} cm`, color: null });
       if (th > 0) datos.radio = { de: [0, 0, z0], a: pts[0] };
       const forma = th === 0 ? 'recta' : th === 90 ? 'círculo' : 'hélice';
       Object.assign(med, { th, B, r, paso, T, F: MM.fuerzaModulo(MM.E_CARGA, ELEC.v, B, th).F, forma, sentidoGiro: w > 0 ? 'horario' : 'antihorario' });
@@ -307,12 +308,13 @@
       datos.carton = { z: PAR.carton, lado: 9 };
       for (const [cx, sb] of [[x1, sube1], [x2, sube2]]) for (const [r, z] of [[0.8, PAR.carton + 0.04], [1.5, PAR.carton + 0.04], [1.1, 6.6]]) datos.lineas.push({ puntos: circulo(cx, 0, r, z, sb), cerrada: true });
       // Fuerza por metro sobre cada cable: la misma en los dos; hacia el otro si se atraen.
-      // Largo proporcional a la fuerza (con 10 A, 1,9 cm: las dos flechas no se cruzan entre los cables).
+      // Largo proporcional a la fuerza (con 10 A, 1,9 cm: las dos flechas no se cruzan entre los cables). El rótulo F va
+      // debajo de la punta, sin tapar la flecha (con poca corriente la flecha es corta).
       const L = 1.9 * cp.porLargo / M().cablesParalelos(10, 10, PAR.d / 100).porLargo, zF = 5.2, hacia = cp.tipo === 'atraccion' ? 1 : -1;
       if (ph.encendida) {
         const k = ph.enciende;
-        datos.flechas.push({ de: [x1, 0, zF], a: [x1 + hacia * L * k, 0, zF], color: 'c-h', rotulo: 'F', rotuloEn: [x1 + hacia * (L * k + 0.7), 0, zF - 0.6], grosor: 1.3, crece: true });
-        datos.flechas.push({ de: [x2, 0, zF], a: [x2 - hacia * L * k, 0, zF], color: 'c-h', rotulo: 'F', rotuloEn: [x2 - hacia * (L * k + 0.7), 0, zF - 0.6], grosor: 1.3, crece: true });
+        datos.flechas.push({ de: [x1, 0, zF], a: [x1 + hacia * L * k, 0, zF], color: 'c-h', rotulo: 'F', rotuloEn: [x1 + hacia * (L * k + 0.7), 0, zF - 1.05], grosor: 1.3, crece: true });
+        datos.flechas.push({ de: [x2, 0, zF], a: [x2 - hacia * L * k, 0, zF], color: 'c-h', rotulo: 'F', rotuloEn: [x2 - hacia * (L * k + 0.7), 0, zF - 1.05], grosor: 1.3, crece: true });
         datos.rotulos.push({ en: [0, 0, zF + 1.9], texto: `${f(cp.porLargo * 1000, 2)} mN/m`, color: 'c-h' });
       }
       Object.assign(med, { porLargo: cp.porLargo, tipo: cp.tipo, iguales });

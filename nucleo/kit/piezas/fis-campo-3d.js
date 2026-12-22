@@ -502,10 +502,13 @@
         if (q.el) { q.el.style.visibility = ''; h.moverEtiqueta(q.el, f.rotuloEn ? V(f.rotuloEn) : a.clone().addScaledVector(u, 0.28), f.rotulo); }
       });
       lista(d.rotulos).forEach((r, i) => { if (vivos.rotulos[i]) h.moverEtiqueta(vivos.rotulos[i], V(r.en), r.texto); });
+      // El rótulo de la corriente de cada cable sigue al control (la forma no cambia al mover la corriente).
+      lista(d.cables).forEach((c, i) => { const el = vivos.etq && vivos.etq['cable' + i]; if (el && c.rotulo) h.moverEtiqueta(el, V(c.rotuloEn), c.rotulo); });
       if (vivos.electron && d.electron) {
         const p = V(d.electron.en);
         vivos.electron.bola.position.copy(p); vivos.electron.halo.position.copy(p);
-        h.moverEtiqueta(vivos.electron.el, p.clone().add(new T.Vector3(-0.55, -0.35, 0)), d.electron.rotulo);
+        // Debajo de la bolita: F es horizontal y v nunca baja, así el nombre no pisa sus rótulos.
+        h.moverEtiqueta(vivos.electron.el, p.clone().add(new T.Vector3(0, -0.62, 0)), d.electron.rotulo);
       }
       if (vivos.estela && d.trayecto) vivos.estela.geo.setDrawRange(0, cuantos(vivos.estela.geo, d.trayecto.hasta));
       // El campo quedó completo: una onda suave sale de la fuente del campo y las flechas de F laten.
