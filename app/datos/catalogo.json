@@ -1623,7 +1623,10 @@
        "/nucleo/kit/piezas/quim-particulas.js",
        "/nucleo/kit/piezas/quim-molecula.js",
        "/nucleo/kit/piezas/quim-enlace.js",
-       "/plantillas/enlace/motor.js"
+       "/plantillas/enlace/motor.js",
+       "/nucleo/enlace3d.js",
+       "/nucleo/kit/piezas/quim-red-3d.js",
+       "/nucleo/kit/piezas/quim-solido-3d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -1633,7 +1636,7 @@
        "dativo-excepciones": "Enlace dativo y excepciones al octeto",
        "resonancia": "Resonancia"
       },
-      "terminos": 56
+      "terminos": 57
      },
      "apertura": "/contenido/aperturas/quimica/enlace-quimico.js"
     },
