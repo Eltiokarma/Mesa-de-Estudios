@@ -27,7 +27,7 @@
     generar(rng) {
       const [dx, dy, c] = rng.elegir(TERNOS), sube = rng.moneda() ? 1 : -1;
       // Un extremo a cada lado del eje y: el avance obliga a mirar el signo.
-      const x1 = -rng.elegir(Array.from({ length: dx - 1 }, (_, i) => i + 1).filter(k => 2 * k !== dx)), y1 = sube > 0 ? rng.elegir([-3, -2, -1, 1, 2].filter(k => k + dy !== 0)) : rng.elegir([-2, -1, 1, 2, 3]) + dy;
+      const x1 = -rng.elegir(Array.from({ length: dx - 1 }, (_, i) => i + 1).filter(k => 2 * k !== dx && 3 * k !== 2 * dx)), y1 = sube > 0 ? rng.elegir([-3, -2, -1, 1, 2].filter(k => k + dy !== 0)) : rng.elegir([-2, -1, 1, 2, 3]) + dy;
       const A = [x1, y1], B = [x1 + dx, y1 + sube * dy], p = { O, A, B, C: [B[0], A[1]], E: [A[0], 0], F: [B[0], 0], W: [0, A[1]] };
       const eje = ejes(p, [A[0], B[0]], [A[1], B[1]]), falso = Math.abs(B[0] + x1);
       return { pide: `A es ${par(A)} y B es ${par(B)}. Halla la distancia AB.`, clave: `${par(A)}${par(B)}`,
@@ -41,7 +41,7 @@
           { pregunta: '¿Cuánto mide el cateto horizontal AC?', opciones: [
             { texto: `${dx}: va de ${ent(x1)} a ${ent(B[0])}`, bien: true },
             { texto: `${falso}: sale de restar ${Math.max(-x1, B[0])} − ${Math.min(-x1, B[0])}`, porque: `A y C están a los dos lados del eje y: de ${ent(x1)} a 0 hay ${-x1}, y de 0 a ${B[0]} hay ${B[0]}.` },
-            { texto: `${B[0]}: es la abscisa del punto B`, porque: `La abscisa cuenta desde el eje y. El cateto empieza antes, en ${ent(x1)}.` }],
+            { texto: `${B[0]}: es la coordenada x de B`, porque: `La coordenada x se cuenta desde el eje y. El cateto empieza antes, en ${ent(x1)}.` }],
           queda: { dibuja: [{ seg: ['A', 'C'], largo: String(dx) }, { seg: ['C', 'B'], largo: String(dy) }] } },
           { pregunta: '¿Qué es AB en el triángulo ACB?', opciones: [
             { texto: 'La hipotenusa', bien: true },
@@ -176,8 +176,12 @@
     generar(rng) {
       const [u0, v0] = rng.elegir([[3, 4], [4, 3], [5, 12], [12, 5], [6, 8], [8, 6], [2, 3], [3, 2], [1, 2], [2, 1], [4, 5], [2, 5]]), sx = rng.moneda() ? 1 : -1, sy = rng.moneda() ? 1 : -1, u = sx * u0, v = sy * v0, r = Math.hypot(u, v);
       // Ni T en un eje ni O cerca de la recta CT: en esos casos OT o la vertical también servirían.
-      const Z = [-3, -2, -1, 1, 2, 3], c = rng.elegir(Z.flatMap(a => Z.map(b => [a, b])).filter(([a, b]) => (a + u) * (b + v) !== 0 && Math.abs(a * v - b * u) > 0.45 * r * Math.hypot(a, b))), T = [c[0] + u, c[1] + v], t = 0.95;
+      const Z = [-3, -2, -1, 1, 2, 3], c = rng.elegir(Z.flatMap(a => Z.map(b => [a, b])).filter(([a, b]) => (a + u) * (b + v) !== 0 && Math.abs(a * v - b * u) > 0.45 * r * Math.hypot(a, b))), T = [c[0] + u, c[1] + v], t = 1.15;
       const p = { O, C: c, T, a: [T[0] - v * t, T[1] + u * t], b: [T[0] + v * t, T[1] - u * t], Q: [T[0], c[1]], K: [T[0], 0], N: [c[0], c[1] - sy * r] };
+      // El triángulo del radio (avance u, subida v), girado 90° y apoyado en la tangente: avance |v| y subida sb. Va del lado de T que no tapa al otro.
+      const av = Math.abs(v), sb = -u * Math.sign(v), lado = Math.sign(u), sube = z => (z > 0 ? 'sube' : 'baja');
+      Object.assign(p, { r1: [T[0] + lado * av, T[1]], s1: [T[0] + lado * av, T[1] + lado * sb], s2: [T[0] + lado * av, T[1] - lado * sb] });
+      const cateto = (a, b, n) => ({ seg: [a, b], punteado: true, sinPuntos: true, ...(n ? { largo: String(n) } : {}) });
       const eje = ejes(p, [c[0] - r, c[0] + r], [c[1] - r, c[1] + r]), g = mcd(u0, v0), fr = (n, d) => { const s = n * d < 0 ? '−' : '', A = Math.abs(n) / g, B = Math.abs(d) / g; return B === 1 ? `${s}${A}` : `${s}${A}/${B}`; };
       return { pide: `La circunferencia de centro C${par(c)} pasa por T${par(T)}. Halla la pendiente m de la tangente en T.`, clave: `${u}-${v}-${par(c)}`,
         figura: { gira: false, refleja: false, puntos: p, dibujo: [...eje, { circ: ['C', r] }, { seg: ['a', 'b'], sinPuntos: true }, { punto: 'C' }, { punto: 'T' }] },
@@ -196,8 +200,14 @@
             { texto: `${fr(v, u)}: lo que sube entre lo que avanza`, bien: true },
             { texto: `${fr(u, v)}: lo que avanza entre lo que sube`, porque: 'La pendiente es lo que sube por cada unidad que avanza: la subida va arriba.' },
             { texto: `${fr(-v, u)}: lo que sube, con el signo cambiado`, porque: `De C a T se avanza ${ent(u)} y se sube ${ent(v)}. El signo sale de esa división.` }],
-          queda: { dibuja: [{ seg: ['C', 'Q'], punteado: true, sinPuntos: true }, { seg: ['Q', 'T'], punteado: true, sinPuntos: true }, { poli: ['C', 'Q', 'T'] }] } }],
-        cierre: { texto: 'Al girar 90°, avance y subida se intercambian y uno cambia de signo. La fracción se invierte y cambia de signo.', ec: [M, ` = ${fr(-u, v)}`] },
+          queda: { dibuja: [cateto('C', 'Q', u0), cateto('Q', 'T', v0), { poli: ['C', 'Q', 'T'] }] } },
+          { pregunta: 'Giras ese triángulo 90° para apoyarlo en la tangente. ¿Cómo queda?', opciones: [
+            { texto: `Avanza ${av} y ${sube(sb)} ${u0}`, bien: true, dibuja: [cateto('T', 'r1'), cateto('r1', 's1'), { poli: ['T', 'r1', 's1'] }] },
+            { texto: `Avanza ${u0} y ${sube(u * v)} ${v0}`, dibuja: [{ poli: ['C', 'Q', 'T'] }, { poli: ['C', 'Q', 'T'] }], porque: 'Ese es el mismo triángulo, sin girar: su lado inclinado sigue al radio, no a la tangente.' },
+            { texto: `Avanza ${av} y ${sube(-sb)} ${u0}`, dibuja: [cateto('T', 'r1'), cateto('r1', 's2'), { poli: ['T', 'r1', 's2'] }], porque: 'Los catetos están bien cambiados, pero ese lado inclinado se abre hacia el otro lado: no cae sobre la tangente.' }],
+          queda: { dibuja: [cateto('T', 'r1', av), cateto('r1', 's1', u0), { poli: ['T', 'r1', 's1'] }] } }],
+        cierre: { texto: 'En el triángulo girado, el avance y la subida se intercambian y uno cambia de sentido. La pendiente es su subida entre su avance.',
+          ec: [M, ' = ', { frac: [ent(sb), String(av)] }, ...(g > 1 || av === g ? [` = ${fr(-u, v)}`] : [])] },
         comprobar: () => { const n = fr(-u, v).replace('−', '-').split('/'), m = +n[0] / (n[1] ? +n[1] : 1); let men = 1e9; for (let i = -400; i <= 400; i++) men = Math.min(men, G.dist(c, [T[0] + i / 50, T[1] + m * i / 50])); return cerca(men, r, 1e-6); } };
     } };
 
@@ -209,7 +219,7 @@
       // Se calcula de pie (x² = 4py) y, si toca, se acuesta (y² = 4px) cambiando las coordenadas de lugar.
       const L = (a, b) => (acost ? [b, a] : [a, b]), an = Math.max(x * 1.12, 2.4 * f), p = { V: O, F: L(0, f), P: L(sg * x, y), D: L(sg * x, -f), u: L(-an, -f), v: L(an, -f), H: L(0, y) };
       const n = 40, cur = []; for (let i = 0; i <= n; i++) { const t = -an + 2 * an * i / n; p[`k${i}`] = L(t, t * t / (4 * f)); if (i) cur.push([`k${i - 1}`, `k${i}`]); }
-      const eje = ejes(p, acost ? [-f, an * an / (4 * f)] : [-an, an], acost ? [-an, an] : [-f, an * an / (4 * f)]), l = acost ? 'abscisa' : 'ordenada', ej = acost ? 'y' : 'x';
+      const eje = ejes(p, acost ? [-f, an * an / (4 * f)] : [-an, an], acost ? [-an, an] : [-f, an * an / (4 * f)]), l = acost ? 'coordenada x' : 'ordenada', ej = acost ? 'y' : 'x';
       return { pide: `F es el foco de la parábola ${acost ? `y²\u00a0=\u00a0${4 * f}x` : `x²\u00a0=\u00a0${4 * f}y`}. Halla la distancia de P${par(p.P)} a F.`, clave: `${f}-${x}-${acost}`,
         figura: { gira: false, refleja: false, puntos: p, dibujo: [...eje, ...reja(cur), { punto: 'F' }, { punto: 'P' }] },
         pasos: [
