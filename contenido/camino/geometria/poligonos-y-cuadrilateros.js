@@ -33,12 +33,12 @@
             { texto: `${dif}, porque AE mide igual que BC`, bien: true },
             { texto: `${b}, porque ED mide igual que BC`, porque: 'El que mide igual que BC es AE, porque ABCE es un paralelogramo. ED es lo que queda de AD.' },
             { texto: `${dec(dif / 2)}, la mitad de lo que sobra de AD`, porque: 'Lo que sobra se parte en dos mitades cuando el trapecio es isósceles y trazas dos alturas. Aquí todo queda en ED.' }],
-          queda: { dibuja: [{ seg: ['E', 'D'], largo: String(dif) }, { ang: ['C', 'E', 'D'], t: gr(a) }] } },
+          queda: { dibuja: [{ seg: ['E', 'D'], largo: String(dif) }, { ang: ['C', 'E', 'D'], ...(recto ? {} : { t: gr(a) }) }] } },
           { pregunta: '¿Cómo es el triángulo ECD?', opciones: [
             { texto: 'Isósceles, con CD = ED', bien: !recto, porque: `El ángulo de E mide ${a}° y el de D, ${d}°. No son iguales: suman 90°, así que el de C es recto.` },
             { texto: 'Rectángulo, recto en C', bien: recto, porque: `El ángulo en C mide 180° − ${a}° − ${d}° = ${a}°, igual que el de E.` },
             { texto: 'Equilátero', porque: 'Para eso, los ángulos de E y de D tendrían que medir 60°.' }].map(o => { if (o.bien) delete o.porque; else delete o.bien; return o; }),
-          queda: { dibuja: [{ poli: ['E', 'C', 'D'] }, ...(recto ? [{ recto: ['E', 'C', 'D'] }] : [{ ang: ['E', 'C', 'D'], t: gr(a) }])] } }],
+          queda: { dibuja: [{ poli: ['E', 'C', 'D'] }, ...(recto ? [{ recto: ['E', 'C', 'D'] }] : [{ seg: ['C', 'D'], raya: 1 }, { seg: ['E', 'D'], raya: 1 }])] } }],
         cierre: recto ? { texto: `CE mide ${ab}, igual que AB. Con Pitágoras en ECD, sale el otro cateto.`, ec: [X, ' = ', { raiz: [cuad(dif), ' − ', cuad(ab)] }, ` = ${x}`] }
           : { texto: 'Frente a ángulos iguales hay lados iguales, así que x mide lo mismo que ED.', ec: [X, ` = ${b + dif} − ${b} = ${x}`] },
         comprobar: () => casi(G.dist(p.C, p.D), x) && casi(G.dist(p.A, p.B), G.dist(p.E, p.C)) && casi(p.B[1], p.C[1]) && Math.abs(G.angulo(p.B, p.A, p.D) - a) < 0.6 };
