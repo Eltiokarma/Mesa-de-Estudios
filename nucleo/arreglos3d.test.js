@@ -28,12 +28,13 @@ test('pelota: cada aro pasa por cuatro cruces; hay dos maneras de igualarlos', (
   // Con 8, 6 y 3: pares 2 + 8 = 10, 1 + 6 = 7, 6 + 3 = 9 → 7 + 9 = 16, 10 + 9 = 19, 10 + 7 = 17.
   assert.deepEqual(ev('pelota', 8, 6, 3).sumas, [16, 19, 17]);
 });
-test('yax: tres ejes que comparten el centro', () => {
+test('yax: tres palos que comparten el centro', () => {
   // 6 + 1 + 7 = 14; 5 + 2 + 7 = 14; 3 + 4 + 7 = 14.
   assert.deepEqual(ev('yax', 7, 5, 4).sumas, [14, 14, 14]);
   assert.deepEqual(todas('yax'), ['7,5,4']);
-  // Con centro 9 los ejes también empatan (16), pero 9 no está del 1 al 7.
-  assert.ok(ev('yax', 9, 5, 4).parejo && !ev('yax', 9, 5, 4).listo);
+  // Con centro 9 los palos también empatan (6 + 1 + 9 = 5 + 2 + 9 = 3 + 4 + 9 = 16), pero 9 no está del 1 al 7.
+  const n = ev('yax', 9, 5, 4);
+  assert.ok(n.parejo && !n.listo); assert.deepEqual(n.fuera, [9]); assert.deepEqual(n.sumas, [16, 16, 16]);
 });
 test('melones: cada uno vale la suma de los tres que lo sostienen', () => {
   // Abajo 3, 4, 6 en las esquinas y 1, 2, 5 entre ellas: 3 + 1 + 5 = 9; 4 + 1 + 2 = 7; 6 + 2 + 5 = 13; arriba 9 + 7 + 13 = 29.
@@ -63,4 +64,19 @@ test('la escena rotula lo que suma el motor', () => {
     e.lineas.forEach((l, i) => assert.equal(+l.texto.match(/\d+/)[0], r.sumas[i]));
     assert.ok(!r.listo && !/NaN|undefined/.test(JSON.stringify(e)));
   }
+});
+test('una suma solo lleva visto bueno cuando todo está en regla', () => {
+  const vistos = (caso, A, B, C) => M.escena({ caso, A, B, C }).lineas.filter(l => l.texto.includes('✓')).length;
+  // Yax con 9 en el centro: los tres palos suman 16, pero el 9 no va. Con 3 en el centro suman 10 y el 3 se repite.
+  assert.equal(vistos('yax', 9, 5, 4), 0); assert.equal(vistos('yax', 3, 5, 4), 0); assert.equal(vistos('yax', 7, 5, 4), 3);
+  // Pelota con 5, 1 y 6: los aros suman 14, pero se repiten el 1 y el 6.
+  assert.equal(vistos('pelota', 5, 1, 6), 0); assert.equal(vistos('pelota', 5, 3, 4), 3);
+  assert.equal(vistos('cubo', 3, 2, 7), 6); assert.equal(vistos('farol', 9, 2, 4), 6);
+  // Melones: cada uno por su cuenta. Con B = 5 cumplen el 9 (3 + 1 + 5) y el 13 (6 + 2 + 5), aunque falten los otros dos.
+  assert.equal(vistos('melones', 8, 5, 3), 2);
+});
+test('farol: la suma de la cara de arriba no queda bajo el asa', () => {
+  // El asa cruza la cara de arriba por la diagonal x = −z; el rótulo va sobre la otra diagonal, dentro de la cara (lado 1,07).
+  const arriba = M.FIG.farol.lineas.find(l => l.normal[1] === 1), [x, y, z] = arriba.en[0];
+  assert.ok(Math.abs(x + z) / Math.SQRT2 > 0.5 && Math.abs(x) < 1 && Math.abs(z) < 1 && y > 1.07);
 });

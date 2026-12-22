@@ -168,8 +168,15 @@
         sumas.forEach(({ l, el }) => {
           if (l.bola !== undefined) { pone(el, ve[l.bola], 21, bolas[l.bola].c.distanceTo(ojo) + 0.01, 7); return; }
           if (l.normal) { const p = V(l.en[0]); pone(el, ojo.clone().sub(p).normalize().dot(V(l.normal)) > 0.12 && libre(p) ? p : null); return; }
-          // Aros y ejes: el punto de la línea más cercano (en el yax, el más alto o, desde abajo, el más bajo) de los que se ven.
-          const ps = l.en.map(V).filter(libre).sort((a, b) => (d.caso === 'yax' ? (b.y - a.y) * Math.sign(ojo.y || 1) : a.distanceTo(ojo) - b.distanceTo(ojo))); pone(el, ps[0] || null);
+          // Aros y palos: el punto de la línea más cercano (en el yax, el más alto o, desde abajo, el más bajo) de los que se ven.
+          // En el yax la suma va sobre su propio palo, a media altura, para que se sepa de cuál es. Si el palo apunta casi a
+          // la cámara, ese tramo se ve muy corto y el rótulo no cabe entre las bolas: entonces va junto a una punta.
+          const orden = (a, b) => (d.caso === 'yax' ? (b.y - a.y) * Math.sign(ojo.y || 1) : a.distanceTo(ojo) - b.distanceTo(ojo));
+          const px = p => { const q = grupo.localToWorld(p.clone()).project(camara); return [q.x * W / 2, q.y * H / 2]; };
+          const largo = p => { const a = px(V([0, 0, 0])), b = px(p); return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+          let ps = l.en.map(V).filter(p => d.caso !== 'yax' || largo(p) > 0.13 * H).map(p => (d.caso === 'yax' ? hacia(p, 0.2) : p)).filter(libre).sort(orden);
+          if (!ps.length && d.caso === 'yax') ps = l.en.map(p => V(p).multiplyScalar(2.2)).filter(libre).sort(orden);
+          pone(el, ps[0] || null);
         });
         cajas.sort((a, b) => a.turno - b.turno);   // primero lo que está más cerca; las sumas de caras, aros y ejes ceden
         // Ya se sabe que se ven: van cerca de la cámara, para que la base no los atenúe al correrse.
