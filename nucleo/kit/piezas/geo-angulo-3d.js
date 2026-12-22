@@ -24,10 +24,10 @@
   };
   const NOCHE = { pared: '#6d6478', sombra: '#3a3344', velo: '#575064', rayo: '#cfc4d8', suelo: '#75684f', pasto: '#5c6f49', parquet: '#7a6047', madera: '#80633f' };
   const LUGAR = {
-    laptop: { K: 0.92, piso: 'madera', x: [-2.9, 2.9], alto: 3, zf: 2.4, vista: { giro: -34, inclinacion: 20 } },
-    grua: { K: 0.66, piso: 'suelo', x: [-3.4, 3.4], alto: 5.1, zf: 2.6, vista: { giro: -36, inclinacion: 14 } },
-    letreros: { K: 0.66, piso: 'pasto', x: [-3.1, 3.1], alto: 5, zf: 2.4, vista: { giro: -36, inclinacion: 14 } },
-    mampara: { K: 0.76, piso: 'parquet', x: [-3.1, 3.1], alto: 4, zf: 2.6, vista: { giro: -36, inclinacion: 16 } },
+    laptop: { K: 1, piso: 'madera', x: [-2.8, 2.8], alto: 2.7, zf: 2.4, vista: { giro: 30, inclinacion: 20 } },
+    grua: { K: 0.8, piso: 'suelo', x: [-3, 3], alto: 4.9, zf: 2.6, vista: { giro: 30, inclinacion: 13 } },
+    letreros: { K: 0.82, piso: 'pasto', x: [-2.8, 2.8], alto: 4.8, zf: 2.2, vista: { giro: 30, inclinacion: 13 } },
+    mampara: { K: 0.92, piso: 'parquet', x: [-2.8, 2.8], alto: 3.8, zf: 2.4, vista: { giro: 30, inclinacion: 15 } },
   };
   const X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1];
   const aEsc = (d, p) => { const l = LUGAR[d.caso], z = motor().PARED; return [p[0] * l.K, (p[1] - l.alto / 2) * l.K, (p[2] - (z + l.zf) / 2) * l.K]; };
@@ -53,7 +53,7 @@
       l.push(caja(en(d.O, por(d.u1, L * 0.36), por(w, an / 2), [0, 0.05, 0]), d.u1, w, L * 0.46, an * 0.84, 0.02, 'tecla'), caja(en(d.O, por(d.u1, L * 0.8), por(w, an / 2), [0, 0.05, 0]), d.u1, w, L * 0.26, an * 0.32, 0.02, 'carga'));
       l.push(caja(suma(c2, por(n, s * 0.01)), d.u2, w, L * 0.84, an * 0.88, 0.02, 'pantalla'));
       [[0.72, 0.5], [0.58, 0.62], [0.44, 0.4]].forEach(([y, t]) => l.push(caja(en(d.O, por(d.u2, L * y), por(w, an * (0.14 + t / 2)), por(n, s * 0.022)), d.u2, w, 0.07, an * t, 0.01, 'hoja')));
-      l.push(palo([-2.35, 0.24, -1.7], 0.24, 0.48, 'taza'), caja([2.3, 0.05, 1.5], X, Z, 0.8, 1.1, 0.1, 'taza'), caja([2.3, 0.11, 1.5], X, Z, 0.74, 1.04, 0.03, 'hoja'));
+      l.push(palo([-2.35, 0.24, -1.7], 0.24, 0.48, 'taza'), caja([1.9, 0.05, -2.35], X, Z, 0.8, 1.1, 0.1, 'taza'), caja([1.9, 0.11, -2.35], X, Z, 0.74, 1.04, 0.03, 'hoja'));
     } else if (d.caso === 'grua') {
       const h = d.h, w = M.cruz(h, Y), t = 0.13, barra = (a, b) => { const v = suma(b, por(a, -1)), k = Math.hypot(...v), e = por(v, 1 / k), q = M.unit(Math.abs(e[1]) < 0.95 ? M.cruz(e, Y) : M.cruz(e, w)); l.push(caja(suma(a, por(v, 0.5)), e, q, k, 0.045, 0.045, 'grua')); };
       // Una celosía: cuatro largueros y sus diagonales, alrededor de la línea que forma el lado del ángulo.
@@ -64,26 +64,26 @@
       };
       celosia([d.O[0], 0.25, d.O[2]], Y, h, d.O[1] - 0.25, 8);
       celosia(suma(d.O, por(d.u2, 0.15)), d.u2, M.cruz(d.u2, w), d.largo - 0.15, 7);
-      l.push(caja([d.O[0], 0.13, 0], h, w, 1, 1, 0.26, 'piedra'), caja(en(d.O, por(h, -0.42), [0, -0.05, 0]), h, w, 0.5, 0.5, 0.5, 'cabina'), caja(en(d.O, por(h, -0.68), [0, 0, 0]), h, w, 0.02, 0.34, 0.24, 'ventana'));
+      l.push(caja([d.O[0], 0.13, 0], h, w, 1, 1, 0.26, 'piedra'), caja(en(d.O, por(h, 0.4), [0, 0.52 - d.O[1], 0]), h, w, 0.46, 0.5, 0.52, 'cabina'), caja(en(d.O, por(h, 0.64), [0, 0.6 - d.O[1], 0]), h, w, 0.02, 0.36, 0.26, 'ventana'));
       const p = suma(d.O, por(d.u2, d.largo));
       l.push(caja(suma(p, [0, -0.22, 0]), X, Y, 0.03, 0.44, 0.03, 'cabina'), caja(suma(p, [0, -0.56, 0]), h, w, 0.36, 0.36, 0.26, 'carga'));
-      l.push(caja([2.5, 0.65, -1.9], X, Y, 1.1, 1.3, 1, 'edificio'));
-      for (const x of [2.2, 2.5, 2.8]) for (const y of [0.45, 0.95]) l.push(caja([x, y, -1.39], X, Y, 0.17, 0.26, 0.03, 'ventana', { muda: true }));
-      l.push(caja([-2.6, 0.1, 1.5], X, Z, 0.8, 0.5, 0.2, 'edificio'), caja([-2.6, 0.28, 1.5], X, Z, 0.5, 0.4, 0.16, 'edificio'));
+      l.push(caja([-2.3, 0.65, -1.9], X, Y, 1.1, 1.3, 1, 'edificio'));
+      for (const x of [-2.6, -2.3, -2]) for (const y of [0.45, 0.95]) l.push(caja([x, y, -1.39], X, Y, 0.17, 0.26, 0.03, 'ventana', { muda: true }));
+      l.push(caja([2.4, 0.1, 1.5], X, Z, 0.8, 0.5, 0.2, 'edificio'), caja([2.4, 0.28, 1.5], X, Z, 0.5, 0.4, 0.16, 'edificio'));
     } else if (d.caso === 'letreros') {
       const flecha = (O, u) => { const h = M.unit([u[0], 0, u[2]]), e2 = M.unit(M.cruz(M.cruz(h, Y), u)); l.push(prisma(O, u, e2, [[-0.3, -0.2], [d.largo - 0.35, -0.2], [d.largo, 0], [d.largo - 0.35, 0.2], [-0.3, 0.2]], 0.06, 'tabla')); };
       l.push(palo([d.O[0], 2.25, 0], 0.075, 4.5, 'poste'), palo([d.O[0], 0.08, 0], 0.4, 0.16, 'piedra'));
       flecha(d.O, d.u2); flecha(d.abajo.O, d.abajo.u2);
-      l.push(palo([2.3, 0.14, -1.8], 0.4, 0.28, 'piedra'), palo([-2.4, 0.2, -1.9], 0.55, 0.4, 'planta'), palo([-2.4, 0.5, -1.9], 0.35, 0.24, 'planta'), palo([2.1, 0.1, 1.5], 0.26, 0.2, 'piedra'));
+      l.push(palo([2.2, 0.14, -1.8], 0.4, 0.28, 'piedra'), palo([-2, 0.2, -1.9], 0.55, 0.4, 'planta'), palo([-2, 0.5, -1.9], 0.35, 0.24, 'planta'), palo([2.1, 0.1, 1.5], 0.26, 0.2, 'piedra'));
     } else {
       const { ancho: an, alto: al } = d.hoja, y = d.O[1];
       for (const e of [[-1, 0, 0], d.h]) {
         const m = por(e, an / 2);
-        l.push(caja([m[0], y, m[2]], e, Y, an, al, 0.03, 'vidrio', { claro: true }));
-        for (const k of [1, -1]) l.push(caja([m[0], y + k * al / 2, m[2]], e, Y, an, 0.09, 0.09, 'marco'));
-        l.push(caja([e[0] * an, y, e[2] * an], e, Y, 0.09, al + 0.09, 0.09, 'marco'));
+        l.push(caja([d.O[0] + m[0], y, m[2]], e, Y, an, al, 0.03, 'vidrio', { claro: true }));
+        for (const k of [1, -1]) l.push(caja([d.O[0] + m[0], y + k * al / 2, m[2]], e, Y, an, 0.09, 0.09, 'marco'));
+        l.push(caja([d.O[0] + e[0] * an, y, e[2] * an], e, Y, 0.09, al + 0.09, 0.09, 'marco'));
       }
-      l.push(palo([0, y, 0], 0.055, al + 0.12, 'marco'), palo([2.55, 0.22, -2], 0.28, 0.44, 'maceta'), palo([2.55, 0.68, -2], 0.42, 0.5, 'planta'), palo([2.55, 1.05, -2], 0.26, 0.3, 'planta'));
+      l.push(palo([d.O[0], y, 0], 0.055, al + 0.12, 'marco'), palo([-2.2, 0.22, -2], 0.28, 0.44, 'maceta'), palo([-2.2, 0.68, -2], 0.42, 0.5, 'planta'), palo([-2.2, 1.05, -2], 0.26, 0.3, 'planta'));
     }
     return l;
   }
@@ -93,8 +93,9 @@
     const punta = (O, u, k) => suma(O, por(u, k)), pega = p => suma(enPared(p), [0, 0, 0.03]);
     const lado = (O, u, k, color) => { m.lados.push({ de: O, a: punta(O, u, k), color }, { de: pega(O), a: pega(punta(O, u, k)), color: 'c-i', pared: true }); };
     const arco = (O, u, w, r, ang, color, marcasCada, texto, f) => {
-      m.arcos.push({ O, u, w, r, ang, color, cada: marcasCada });
-      m.rotulos.push({ p: M.enArco(O, u, w, r + 0.32, ang * (f || 0.5)), texto, color });
+      const pared = color === 'c-i';
+      m.arcos.push({ O, u, w, r, ang, color, cada: marcasCada, pared });
+      m.rotulos.push({ pared, p: M.enArco(O, u, w, r + 0.32, ang * (f || 0.5)), texto, color });
     };
     const rayo = p => m.rayos.push([p, pega(p)]);
     if (d.caso === 'mampara') {
@@ -108,7 +109,7 @@
       lado(O, d.u1, corto, 'c-h'); lado(O, d.u2, d.largo, 'c-h');
       arco(O, d.u1, d.u2, r, d.real, 'c-h', 10, G(d.real));
       arco(pega(O), proy(d.u1), proy(d.u2), r, d.sombra, 'c-i', 10, G(d.sombra));
-      if (d.abajo) { const b = d.abajo; lado(b.O, b.u1, corto, 'c-h'); lado(b.O, b.u2, d.largo, 'c-h'); arco(b.O, b.u1, b.u2, r, d.a, 'c-h', 10, G(d.a)); arco(pega(b.O), b.u1, b.u2, r, d.a, 'c-i', 10, G(d.a)); rayo(punta(b.O, b.u2, d.largo)); }
+      if (d.abajo) { const b = d.abajo; lado(b.O, b.u1, corto, 'c-h'); lado(b.O, b.u2, d.largo, 'c-h'); arco(b.O, b.u1, b.u2, r, d.a, 'c-h', 10, G(d.a), 0.8); arco(pega(b.O), b.u1, b.u2, r, d.a, 'c-i', 10, G(d.a)); rayo(punta(b.O, b.u2, d.largo)); }
       if (d.caso === 'laptop') rayo(punta(O, d.u1, corto));
     }
     if (d.caso === 'mampara') rayo(punta(d.O, d.u1, d.largo));
@@ -138,7 +139,7 @@
     return l;
   }
   const gajo = (k, r0, r1, a0, a1) => { const M = motor(), n = Math.max(2, Math.ceil(Math.abs(a1 - a0) / 6)), t = []; for (let i = 0; i < n; i++) { const p = (r, j) => M.enArco(k.O, k.u, k.w, r, a0 + (a1 - a0) * j / n), a = p(r0, i), b = p(r1, i), c = p(r1, i + 1), e = p(r0, i + 1); t.push(a, b, c); if (r0 > 0) t.push(a, c, e); } return t; };
-  const rayitas = k => { const M = motor(), t = []; if (k.cada) for (let g = 0; g <= 180; g += k.cada) t.push(M.enArco(k.O, k.u, k.w, k.r * (g % 30 ? 0.9 : 0.82), g), M.enArco(k.O, k.u, k.w, k.r, g)); return t; };
+  const rayitas = k => { const M = motor(), t = []; if (k.cada) for (let g = 0; g <= 180; g += k.cada) t.push(...gajo(k, k.r * (g % 30 ? 0.9 : 0.82), k.r, g - 0.7, g + 0.7)); return t; };
 
   // ---------- Respaldo plano ----------
   const r1 = x => Math.round(x * 10) / 10;
@@ -183,6 +184,9 @@
       const malla = (ps, mat) => { const g = new T.BufferGeometry().setFromPoints(ps.map(V)); g.computeVertexNormals(); return add(new T.Mesh(g, mat)); };
       const plano = (c, o) => new T.MeshBasicMaterial(Object.assign({ color: new T.Color(c), side: T.DoubleSide }, o));
       const cuadro = q => [q[0], q[1], q[2], q[0], q[2], q[3]];
+      // Lo que está en la pared (sombra y marcas) se ve solo por delante: por detrás taparía el objeto.
+      const frente = ps => { const t = []; for (let i = 0; i < ps.length; i += 3) { const [a, b, c] = ps.slice(i, i + 3); t.push(a, ...((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) < 0 ? [c, b] : [b, c])); } return t; };
+      const enMuro = (ps, c, o) => malla(frente(ps), plano(c, Object.assign({ side: T.FrontSide }, o)));
       const lineas = (ps, c, o) => add(new T.LineSegments(new T.BufferGeometry().setFromPoints(ps.map(V)), new T.LineBasicMaterial(Object.assign({ color: new T.Color(c) }, o))));
       // La pared y el piso tienen una sola cara: vistos por detrás o desde abajo no se dibujan y no tapan nada.
       const [x0, x1] = l.x;
@@ -190,24 +194,26 @@
       const piso = malla(cuadro([[x0, 0, l.zf], [x1, 0, l.zf], [x1, 0, z], [x0, 0, z]]), h.material(O[l.piso]));
       lineas([[x0, 0, z], [x1, 0, z], [x1, 0, z], [x1, l.alto, z], [x1, l.alto, z], [x0, l.alto, z], [x0, l.alto, z], [x0, 0, z]], O.rayo);
       const ss = solidos(d), abanico = p => p.slice(2).flatMap((_, i) => [p[0], p[i + 1], p[i + 2]]);
-      const sombra = (filtro, dz, c) => { const t = ss.filter(filtro).flatMap(s => abanico(M.contorno(vertices(s).flat())).map(p => [p[0], p[1], z + dz])); if (t.length) malla(t, plano(c)); };
+      const sombra = (filtro, dz, c) => { const t = ss.filter(filtro).flatMap(s => abanico(M.contorno(vertices(s).flat())).map(p => [p[0], p[1], z + dz])); if (t.length) enMuro(t, c); };
       sombra(s => s.claro, 0.008, O.velo); sombra(s => !s.claro && !s.muda, 0.016, O.sombra);
       const por = {}; ss.forEach(s => (por[s.mat] = por[s.mat] || []).push(...triangulos(s)));
       for (const k of Object.keys(por)) { const claro = k === 'vidrio', m = malla(por[k], h.material(O[k], claro ? { transparent: true, opacity: 0.26, depthWrite: false, side: T.DoubleSide } : {})); if (claro) m.renderOrder = 3; }
       const m = marcas(d), R = 0.055;
-      m.lados.forEach(k => { if (!k.pared) { add(h.barra(V(k.de), V(k.a), R * l.K, col(k.color))); return; } const u = M.unit(M.suma(k.a, M.por(k.de, -1))), n = [-u[1] * 0.04, u[0] * 0.04, 0], s = M.por(n, -1); malla(cuadro([M.suma(k.de, n), M.suma(k.a, n), M.suma(k.a, s), M.suma(k.de, s)]), plano(col('c-i'))); });
+      m.lados.forEach(k => { if (!k.pared) { add(h.barra(V(k.de), V(k.a), R * l.K, col(k.color))); return; } const u = M.unit(M.suma(k.a, M.por(k.de, -1))), n = [-u[1] * 0.04, u[0] * 0.04, 0], s = M.por(n, -1); enMuro(cuadro([M.suma(k.de, n), M.suma(k.a, n), M.suma(k.a, s), M.suma(k.de, s)]), col('c-i')); });
       m.arcos.forEach((k, i) => {
-        malla(gajo(k, 0, k.r, 0, k.ang), plano(col(k.color), { transparent: true, opacity: 0.3, depthWrite: false })).renderOrder = 4 + i;
-        malla(gajo(k, k.r - 0.05, k.r, 0, k.ang), plano(col(k.color)));
-        if (k.cada) { lineas(rayitas(k), col(k.color)); malla(gajo(k, k.r - 0.012, k.r, k.ang, 180), plano(col(k.color))); }
+        const pon = k.pared ? enMuro : (ps, c, o) => malla(ps, plano(c, o));
+        pon(gajo(k, 0, k.r, 0, k.ang), col(k.color), { transparent: true, opacity: 0.3, depthWrite: false }).renderOrder = 4 + i;
+        pon(gajo(k, k.r - 0.05, k.r, 0, k.ang).concat(rayitas(k), k.cada ? gajo(k, k.r - 0.015, k.r, k.ang, 180) : []), col(k.color));
       });
       // Los rayos de luz, a trazos.
       lineas(m.rayos.flatMap(([p, q]) => { const n = 16, t = []; for (let i = 0; i < n; i++) t.push([p[0], p[1], p[2] + (q[2] - p[2]) * i / n], [p[0], p[1], p[2] + (q[2] - p[2]) * (i + 0.55) / n]); return t; }), O.rayo);
-      const et = m.rotulos.map(r => ({ el: h.etiqueta(V(r.p), r.texto, { color: r.color }), base: V(r.p) }));
+      const et = m.rotulos.map(r => ({ el: h.etiqueta(V(r.p), r.texto, { color: r.color }), base: V(r.p), pared: r.pared }));
       // Antes de cada cuadro, también al girar con el dedo, se separan los rótulos que se pisan.
       piso.onBeforeRender = (rd, es, cam) => {
         const W = rd.domElement.clientWidth || 1, H = rd.domElement.clientHeight || 1, inv = new T.Matrix4().copy(grupo.matrixWorld).invert();
-        const n = et.map(r => { const v = r.base.clone().applyMatrix4(grupo.matrixWorld).project(cam); return { r, z: v.z, x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H, w: r.el.offsetWidth || 24, h: r.el.offsetHeight || 18 }; });
+        const detras = cam.position.clone().applyMatrix4(inv).z < aEsc(d, [0, 0, z])[2];
+        et.forEach(r => { r.el.style.visibility = r.pared && detras ? 'hidden' : ''; });
+        const n = et.filter(r => !(r.pared && detras)).map(r => { const v = r.base.clone().applyMatrix4(grupo.matrixWorld).project(cam); return { r, z: v.z, x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H, w: r.el.offsetWidth || 24, h: r.el.offsetHeight || 18 }; });
         for (const o of n) { o.x = Math.max(o.w / 2 + 2, Math.min(W - o.w / 2 - 2, o.x)); o.y = Math.max(o.h / 2 + 2, Math.min(H - o.h / 2 - 2, o.y)); }
         separar(n, H);
         for (const o of n) h.moverEtiqueta(o.r.el, new T.Vector3(o.x / W * 2 - 1, 1 - o.y / H * 2, o.z).unproject(cam).applyMatrix4(inv));

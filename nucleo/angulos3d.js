@@ -34,16 +34,16 @@
 
   function escena(v) {
     const { caso, a, g } = v, h = horiz(g), r = { caso, a, g, h };
-    if (caso === 'laptop') Object.assign(r, { O: [-0.75, 0.09, 0.5], u1: h, u2: suma(por(h, Math.cos(rad(a))), [0, Math.sin(rad(a)), 0]), largo: 1.75 });
-    else if (caso === 'grua') Object.assign(r, { O: [-0.7, 2.7, 0], u1: [0, -1, 0], u2: desdeArriba(180 - a, g), largo: 2.3 });
+    if (caso === 'laptop') Object.assign(r, { O: [-0.2, 0.09, 0.5], u1: h, u2: suma(por(h, Math.cos(rad(a))), [0, Math.sin(rad(a)), 0]), largo: 1.75 });
+    else if (caso === 'grua') Object.assign(r, { O: [0.2, 2.7, 0], u1: [0, -1, 0], u2: desdeArriba(180 - a, g), largo: 2.3 });
     else if (caso === 'letreros') {
       const b = desdeArriba(a, 0), c = desdeArriba(a, g);
-      Object.assign(r, { O: [-0.5, 3.2, 0], u1: [0, 1, 0], u2: c, largo: 1.75, abajo: { O: [-0.5, 1.75, 0], u1: [0, 1, 0], u2: b }, paralelos: angulo(b, c) < 1e-6, entre: angulo(b, c) });
+      Object.assign(r, { O: [0.5, 3.2, 0], u1: [0, 1, 0], u2: c, largo: 1.75, abajo: { O: [0.5, 1.75, 0], u1: [0, 1, 0], u2: b }, paralelos: angulo(b, c) < 1e-6, entre: angulo(b, c) });
     } else {
       const u1 = desdeArriba(180 - a, 180).map(x => x + 0), u2 = desdeArriba(a, g), ancho = 1.9, alto = 3.2;
       r.hoja = { ancho, alto };
       // La cinta llega hasta el borde de cada hoja.
-      Object.assign(r, { O: [0, 1.75, 0], u1, u2, largo: Math.min(ancho / Math.sin(rad(a)), alto / 2 / Math.max(1e-9, Math.abs(Math.cos(rad(a))))) });
+      Object.assign(r, { O: [0.5, 1.75, 0], u1, u2, largo: Math.min(ancho / Math.sin(rad(a)), alto / 2 / Math.max(1e-9, Math.abs(Math.cos(rad(a))))) });
     }
     r.real = angulo(r.u1, r.u2); r.sombra = angulo(proy(r.u1), proy(r.u2));
     return r;
