@@ -210,3 +210,21 @@ test('papel.json: cada «verificar» coincide con un cálculo propio', () => {
     assert.ok(Math.abs(r - v.espera) < 1e-3 * Math.max(1, Math.abs(v.espera)), `${q.id} (${v.tipo}): da ${r}, espera ${v.espera}`);
   }
 });
+
+// Por unidad (auditoría de respuestas, 22 dic): cada unidad recibe solo sus tipos; sin unidad, todos como antes.
+test('generar(semilla, { unidad }) da solo los tipos de esa unidad', () => {
+  const plantilla = require('./plantilla.json');
+  assert.deepEqual(Object.keys(gen.tiposPorUnidad).sort(), plantilla.unidades.slice().sort());
+  for (const [unidad, tipos] of Object.entries(gen.tiposPorUnidad)) {
+    const vistos = new Set();
+    for (let i = 0; i < 200; i++) {
+      const p = gen.generar(`u-${i}`, { unidad });
+      assert.ok(tipos.includes(p._datos.tipo), `${unidad}: salió ${p._datos.tipo}`);
+      assert.ok(p.alternativas.length >= 4);
+      vistos.add(p._datos.tipo);
+    }
+    assert.deepEqual([...vistos].sort(), tipos.slice().sort(), `${unidad}: faltan tipos`);
+  }
+  const todos = new Set(); for (let i = 0; i < 400; i++) todos.add(gen.generar(`t-${i}`)._datos.tipo);
+  assert.equal(todos.size, 8);
+});
