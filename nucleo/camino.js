@@ -195,13 +195,27 @@
   // Los plazos son una hipótesis, como los del repaso (nucleo/repaso.js): espaciar tiene respaldo, estos días no.
   const PLAZOS = [1, 3, 7, 21], RAPIDA = 2, SESION = 8, NUEVAS = 3;
   const sumarDias = (f, n) => new Date(Date.UTC(+f.slice(0, 4), +f.slice(5, 7) - 1, +f.slice(8, 10)) + n * 864e5).toISOString().slice(0, 10);
-  const ficha = (est, u, f) => { const c = est.camino = est.camino && typeof est.camino === 'object' ? est.camino : {}; const m = c[u] = c[u] || {}; return m[f] = m[f] || { mirada: false, vistos: 0, bien: 0, racha: 0, plazo: 0, toca: null }; };
-  const leer = (est, u, f) => ((est.camino || {})[u] || {})[f] || null;
-  function anotar(est, u, f, limpio, hoy) {
+  // Una ficha que llega rota (estado viejo, otra versión, una unión rara) se endereza: sin esto, vistos y racha quedan
+  // en NaN para siempre y la familia nunca se da por vista.
+  const esObj = x => !!x && typeof x === 'object' && !Array.isArray(x), entero = v => (Number.isFinite(+v) && +v > 0 ? Math.floor(+v) : 0);
+  const sana = x => { x.mirada = !!x.mirada; for (const k of ['vistos', 'bien', 'racha', 'plazo']) x[k] = entero(x[k]); x.toca = /^\d{4}-\d\d-\d\d$/.test(x.toca) ? x.toca : null; return x; };
+  const ficha = (est, u, f) => { const c = est.camino = esObj(est.camino) ? est.camino : {}; const m = c[u] = esObj(c[u]) ? c[u] : {}; return m[f] = sana(esObj(m[f]) ? m[f] : {}); };
+  const leer = (est, u, f) => { const x = ((esObj(est.camino) ? est.camino : {})[u] || {})[f]; return esObj(x) ? x : null; };
+  // cuenta: false en el caso que va pegado al «Mira». El alumno acaba de ver ese camino resuelto: acertar ahí suma
+  // vistos y bien, pero no racha (si no, «ya la ves» llegaba a los dos minutos de verla por primera vez).
+  function anotar(est, u, f, limpio, hoy, cuenta = true) {
     const x = ficha(est, u, f); x.vistos++;
-    if (limpio) { x.bien++; x.racha++; if (x.racha >= RAPIDA && (!x.toca || x.toca <= hoy)) { x.toca = sumarDias(hoy, PLAZOS[Math.min(x.plazo, PLAZOS.length - 1)]); x.plazo++; } }
+    if (limpio) { x.bien++; if (cuenta) { x.racha++; if (x.racha >= RAPIDA && (!x.toca || x.toca <= hoy)) { x.toca = sumarDias(hoy, PLAZOS[Math.min(x.plazo, PLAZOS.length - 1)]); x.plazo++; } } }
     else { x.racha = 0; x.plazo = 0; x.toca = hoy; }
     return x;
+  }
+  // Dónde vuelve la familia fallada: dos casos después, corrida hasta un lugar donde no quede pegada a otro caso de la
+  // misma familia. Si no hay tal lugar (una sola familia, o falló el último caso), dos casos después y ya.
+  function lugarDeVuelta(items, i, id) {
+    const de = k => (items[k] ? items[k].fam.id : null), desde = Math.min(i + 3, items.length);
+    for (let p = desde; p <= items.length; p++) if (de(p - 1) !== id && de(p) !== id) return p;
+    for (let p = desde - 1; p > i + 1; p--) if (de(p - 1) !== id && de(p) !== id) return p; // no hay lugar más allá: un caso después
+    return desde;
   }
   // «Ya la ves»: dos casos seguidos sin fallar. Desde ahí se pregunta solo la primera decisión (modo rápido).
   const dominada = x => !!x && x.racha >= RAPIDA;
@@ -371,5 +385,5 @@ const letras = caso.letras || letrasDe(ec);
     return m;
   }
 
-  return { ANCHO, ALTO, SESION, RAPIDA, G, angulo, dibujar, encuadre, armar, lienzo, expr, ficha, leer, anotar, dominada, sesion, evaluar, revisar, revisarCaso, TOPES };
+  return { ANCHO, ALTO, SESION, RAPIDA, G, angulo, dibujar, encuadre, armar, lienzo, expr, ficha, leer, anotar, lugarDeVuelta, dominada, sesion, evaluar, revisar, revisarCaso, TOPES };
 });
