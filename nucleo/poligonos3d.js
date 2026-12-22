@@ -44,7 +44,8 @@
   const VAR = (id, color, rotulo, de, a, etq) => ({ id, color, rotulo, de, a, etq: etq || medio(de, a) });
   // Rótulos fuera de las líneas: R pasa su vértice, ℓ pasa su lado y a queda al otro lado del centro.
   const lejos = (c, p, k) => mas(c, mas(p, c, -1), k);
-  const rot = (s, x) => `${s} ${ig(x)} ${f(x)}`;
+  // Cada rótulo lleva la unidad de su objeto (cm, m o dm), igual que la lectura.
+  const rot = (s, x, u) => `${s} ${ig(x)} ${f(x)} ${u}`;
 
   // ---------- Lápiz que rueda ----------
   const CARAS = 3;                                   // caras que avanza de t = 0 a t = 1
@@ -73,7 +74,7 @@
       solido('cuerpo', 'pintura', [an(z0, R), an(z1, R)], { arista: true }), solido('madera', 'madera', [an(z0, R * 0.98), an(z0 - 1.5 * R, R * 0.3)]),
       solido('punta', 'mina', [an(z0 - 1.5 * R, R * 0.3), an(z0 - 1.95 * R, R * 0.02)]), solido('tapa', 'madera', [an(z1, R * 0.9), an(z1 + 0.01 * R, R * 0.9)]),
     ], rejilla: { y: 0.002, x: [-ho, ho], z: [-3.3 * R, 2.5 * R] }, camino,
-    vars: [VAR('R', 'c-o', rot('R', R), c, P, mas(P, [-0.95 * R, 0.35 * R, 0.3 * R])), VAR('a', 'c-i', rot('a', a), c, M, mas(lejos(c, M, -0.5), [0, 0, 0.3 * R])), VAR('l', '', rot('ℓ', l), Q, Q2, mas(lejos(c, medio(Q, Q2), 1.5), [0, 0, 0.3 * R]))], orden: w,
+    vars: [VAR('R', 'c-o', rot('R', R, 'cm'), c, P, mas(P, [-0.95 * R, 0.35 * R, 0.3 * R])), VAR('a', 'c-i', rot('a', a, 'cm'), c, M, mas(lejos(c, M, -0.5), [0, 0, 0.3 * R])), VAR('l', '', rot('ℓ', l, 'cm'), Q, Q2, mas(lejos(c, medio(Q, Q2), 1.5), [0, 0, 0.3 * R]))], orden: w,
     alt: `Un lápiz de ${n} caras rueda sobre un cuaderno. Su centro está a ${f(q.y)} cm del papel: baja hasta ${f(a)} cm, la apotema, y sube hasta ${f(R)} cm, el radio.` };
   }
 
@@ -96,7 +97,7 @@
       bl('boca1', -0.55 * R, R + 0.1 * R, a, a + w, y0, y1), bl('boca2', -0.55 * R, R + 0.1 * R, b - w, b, y0, y1), bl('puente', 1.08 * R, 1.6 * R, b - w, a + w, y0, y1),
       bl('mango', 1.6 * R, 4.6 * R, (a + b) / 2 - 0.36 * R, (a + b) / 2 + 0.36 * R, y0 + 0.06 * R, y1 - 0.06 * R), bl('agarre', 2.7 * R, 4.75 * R, (a + b) / 2 - 0.42 * R, (a + b) / 2 + 0.42 * R, y0 + 0.02 * R, y1 - 0.02 * R),
     ].map(s => (s.id === 'agarre' ? Object.assign(s, { mat: 'agarre' }) : s)),
-    vars: [VAR('R', 'c-o', rot('R', R), c, v(2, R, tope), v(2, R * 1.45, tope + 0.1 * R)), VAR('a', 'c-i', rot('a', a), c, M, g(0.8 * R, tope + 0.1 * R, a * 0.55)), VAR('l', '', rot('ℓ', l), P, Q, g(0, tope, a + 0.7 * R))],
+    vars: [VAR('R', 'c-o', rot('R', R, 'cm'), c, v(2, R, tope), v(2, R * 1.45, tope + 0.1 * R)), VAR('a', 'c-i', rot('a', a, 'cm'), c, M, g(0.8 * R, tope + 0.1 * R, a * 0.55)), VAR('l', '', rot('ℓ', l, 'cm'), P, Q, g(0, tope, a + 0.7 * R))],
     alt: par ? `Una tuerca de ${n} lados en una llave. Las dos bocas aprietan caras paralelas, separadas ${f(2 * a)} cm: dos apotemas.`
       : `Una tuerca de ${n} lados y una llave que se sale: con ${n} lados no hay dos caras paralelas que apretar.` };
   }
@@ -124,7 +125,7 @@
     s.push(torno('ropa', 'ropa', [q.x, q.z], [[0.2, piso], [0.24, piso + 0.7], [0.2, piso + 1.2], [0.08, piso + 1.28]], 12), bola('cabeza', 'piel', [q.x, piso + 1.45, q.z], 0.17));
     const y = piso + 0.03, c = [0, y, 0], M = medio(v(1, y), v(2, y));
     return { R, a, l, distancia: q.d, u: q.u, area: n * l * a / 2, solidos: s, rayos: an(R, y - 0.01).map(p => [[0, y - 0.01, 0], p]),
-      vars: [VAR('R', 'c-o', rot('R', R), c, v(1, y), v(1, y, R * 1.35)), VAR('a', 'c-i', rot('a', a), c, M, [-0.5 * M[0], y + 0.1, -0.5 * M[2]]), VAR('l', '', rot('ℓ', l), v(1, y), v(2, y), mas([0, 0, 0], M, 1 + 0.75 / a)), VAR('d', '', '', c, [q.x, y, q.z])],
+      vars: [VAR('R', 'c-o', rot('R', R, 'm'), c, v(1, y), v(1, y, R * 1.35)), VAR('a', 'c-i', rot('a', a, 'm'), c, M, [-0.5 * M[0], y + 0.1, -0.5 * M[2]]), VAR('l', '', rot('ℓ', l, 'm'), v(1, y), v(2, y), mas([0, 0, 0], M, 1 + 0.75 / a)), VAR('d', '', '', c, [q.x, y, q.z])],
       alt: `Una glorieta de ${n} lados de ${f(l)} m. Una persona camina por el borde, a ${f(q.d)} m del centro: en las columnas la distancia es el radio, ${f(R)} m, y en el medio de cada lado, la apotema, ${f(a)} m.` };
   }
 
@@ -170,7 +171,7 @@
     const lados = []; caras.forEach(z => z.ps.forEach((p, i) => lados.push([p, z.ps[(i + 1) % n]])));
     return { R, a, l, interior: al, suma, hueco, cabe, cierra, puestas, poliedro: nombre, cerrado: listo, solidos: s,
       fantasma: nombre ? (listo ? aristas(lados, [0, y0 + l / (2 * cb), 0]) : []) : null,
-      vars: [VAR('R', 'c-o', rot('R', R), C, Z, lejos(C, Z, 1.35)), VAR('a', 'c-i', rot('a', a), C, medio(P, Q), lejos(C, medio(P, Q), -0.5)), VAR('l', '', rot('ℓ', l), P, Q, lejos(C, medio(P, Q), 1.4))],
+      vars: [VAR('R', 'c-o', rot('R', R, 'dm'), C, Z, lejos(C, Z, 1.35)), VAR('a', 'c-i', rot('a', a, 'dm'), C, medio(P, Q), lejos(C, medio(P, Q), -0.5)), VAR('l', '', rot('ℓ', l, 'dm'), P, Q, lejos(C, medio(P, Q), 1.4))],
       alt: !cabe ? `Losetas de ${n} lados alrededor de un punto: entran ${puestas}, y la siguiente ya no cabe.`
         : !cierra ? `${k} losetas de ${n} lados alrededor de un punto: sus ángulos suman 360° y cubren el piso sin hueco.`
           : `${k} losetas de ${n} lados alrededor de un punto dejan un hueco de ${f(hueco)}°. ${listo ? `Dobladas hacia arriba cierran la esquina de un ${nombre}.` : 'Al doblarlas hacia arriba, el hueco se cierra.'}` };
