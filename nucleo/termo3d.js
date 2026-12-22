@@ -12,7 +12,10 @@
  *           'motor'     un motor ideal entre un horno a 600 K y una tina de agua a 300 K, que sube una carga
  *     gas   'diatomico' (aire) o 'monoatomico' (helio)
  *     E     energía que entra (J): calor en los cilindros y en el motor, trabajo del brazo en el inflador
- *     t     de 0 a 1: la fracción de la energía que ya entró (en el motor, la fracción de una vuelta)
+ *     t     de 0 a 1: la fracción de la energía que ya entró (en el motor, la fracción de una vuelta). El reloj corre con
+ *           más decimales de los que se leen: las energías y el estado salen de t redondeado al centésimo (v.tn), así
+ *           lo que se lee cuadra (Q = ΔU + W con un decimal; en el motor, las dos mitades con dos). Lo que solo se
+ *           mueve (partículas, volante, carga) sigue a t tal cual.
  *   final(val) → la misma escena con t = 1.
  *
  * Unidades: kPa, L, K y J (1 kPa · 1 L = 1 J); medidas de la escena en metros. La cantidad de gas es la misma en todos los
@@ -66,7 +69,7 @@
     // En el inflador entra trabajo y nada de calor: ΔU = E, así que el estado se pide por su temperatura.
     const en = e => M.proceso(Object.assign({}, base, v.caso === 'inflador' ? { T2: T1 + e / (cv * nR) } : { Q: e }));
     const leer = p => ({ Q: p.Q, W: p.W, dU: p.dU, P2: p.final.P, V2: p.final.V, T2: p.final.T });
-    const r = leer(en(v.E * v.t)), todo = leer(en(v.E)), Tf = todo.T2;
+    const r = leer(en(v.E * v.tn)), todo = leer(en(v.E)), Tf = todo.T2;
     const entra = v.caso === 'inflador' ? { id: 'W', J: -r.W, rotulo: `−W = ${f(-r.W)} J` } : { id: 'Q', J: r.Q, rotulo: `Q = ${f(r.Q)} J` };
     const sale = v.caso === 'inflador' ? [{ id: 'dU', J: r.dU, rotulo: `ΔU = ${f(r.dU)} J` }]
       : [{ id: 'dU', J: r.dU, rotulo: `ΔU = ${f(r.dU)} J` }, { id: 'W', J: r.W, rotulo: `W = ${f(r.W)} J` }];
@@ -78,19 +81,20 @@
     };
   }
   function maquina(v) {
-    const r = motor().carnot({ Tc: T_CAL, Tf: T_FRIO, Qc: v.E }), Q = r.Qc * v.t, W = r.W * v.t, Qf = r.Qf * v.t;
+    const r = motor().carnot({ Tc: T_CAL, Tf: T_FRIO, Qc: v.E }), Q = r.Qc * v.tn, W = r.W * v.tn, Qf = r.Qf * v.tn;
     const giro = 2 * Math.PI * v.t;
     return {
-      Q, W, Qf, dU: 0, eta: r.eta, flujo: { Q: r.Qc, W: r.W, Qf: r.Qf }, entra: { id: 'Q', J: Q, rotulo: `Entra ${f(Q)} J` },
-      sale: [{ id: 'Qf', J: Qf, rotulo: `Echa ${f(Qf)} J` }, { id: 'W', J: W, rotulo: `W = ${f(W)} J` }],
+      Q, W, Qf, dU: 0, eta: r.eta, flujo: { Q: r.Qc, W: r.W, Qf: r.Qf }, entra: { id: 'Q', J: Q, rotulo: `Qcal = ${f(Q)} J` },
+      // Las letras de la unidad (Q_cal y Q_frío), las mismas que usa la lectura; las mitades, con dos decimales para que cuadren.
+      sale: [{ id: 'Qf', J: Qf, rotulo: `Qfrío = ${f(Qf, 2)} J` }, { id: 'W', J: W, rotulo: `W = ${f(W, 2)} J` }],
       motor: { giro, sube: SUBE * v.t, masa: r.W / (G * SUBE), biela: BIELA, tambor: R_TAMBOR },
       particulas: [], rotulos: { Tcal: `${T_CAL} K`, Tfrio: `${T_FRIO} K` },
     };
   }
   const GAS = { diatomico: 'aire', monoatomico: 'helio' };
   function alt(v, r) {
-    const g = GAS[v.gas], e = `${f(v.E * v.t)} J`;
-    if (v.caso === 'motor') return `Un motor ideal con ${g} recibe ${e} de calor de un horno a ${T_CAL} K, hace ${f(r.W)} J de trabajo al subir una carga y echa ${f(r.Qf)} J a una tina de agua a ${T_FRIO} K.`;
+    const g = GAS[v.gas], e = `${f(v.E * v.tn)} J`;
+    if (v.caso === 'motor') return `Un motor ideal con ${g} recibe ${e} de calor de un horno a ${T_CAL} K, hace ${f(r.W, 2)} J de trabajo al subir una carga y echa ${f(r.Qf, 2)} J a una tina de agua a ${T_FRIO} K.`;
     const fin = `El gas queda a ${f(r.T, 0)} K, ${f(r.P, 0)} kPa y ${f(r.V, 2)} L.`;
     return {
       libre: `Un cilindro con ${g} sobre una hornilla, con pesas en el pistón libre. Entran ${e} de calor: ${f(r.dU)} J suben su energía interna y ${f(r.W)} J levantan el pistón. ${fin}`,
@@ -102,6 +106,7 @@
   function escena(val) {
     const v = { caso: CASOS.includes(val.caso) ? val.caso : 'libre', gas: val.gas === 'monoatomico' ? 'monoatomico' : 'diatomico',
       E: Number(val.E) || 40, t: Math.min(1, Math.max(0, Number(val.t) || 0)) };
+    v.tn = Math.round(v.t * 100) / 100;
     const r = v.caso === 'motor' ? maquina(v) : cilindro(v);
     r.caso = v.caso;
     r.datos = { escena: v.caso, caso: v.caso, E: v.E, flujo: r.flujo, cil: r.cil || null, motor: r.motor || null, T: r.T === undefined ? null : r.T,
