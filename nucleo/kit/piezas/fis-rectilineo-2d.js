@@ -33,7 +33,7 @@
   const TINTA = 'currentColor', CF = 'var(--c-f)', CI = 'var(--c-i)', CO = 'var(--c-o)', PAPEL = 'var(--card)';
   const GRIS = p => `color-mix(in srgb, currentColor ${p}%, var(--card))`;
   const PASTO = '#7fb069', CERRO = '#b79b77', AGUA = '#4f9fd0', AMBAR = '#e9b949', ESC = 1.2;
-  const COTAS = { frente: 'separación', alcance: 'ventaja', tren: 'túnel', vuelta: 'hasta el mercado', rio: 'hasta el muelle' };
+  const COTAS = { frente: 'separación', alcance: 'ventaja', tren: 'túnel', vuelta: 'mercado', rio: 'muelle' };
 
   const escalas = d => {
     const [a, b] = d.rango;
@@ -60,7 +60,9 @@
   }
 
   // ---------- Objetos (dibujos de prueba). Origen en el frente del móvil, con las ruedas en y = 0; miran a la derecha. ----------
-  const rueda = (cx, r = 3.4) => `<circle cx="${cx}" cy="${-r + 0.6}" r="${r}" fill="${TINTA}"/><circle cx="${cx}" cy="${-r + 0.6}" r="${n(r * 0.36)}" fill="${PAPEL}"/>`;
+  // Las ruedas giran con lo avanzado: `giro` (en grados) lo pone objeto() según la posición del móvil.
+  let giro = 0;
+  const rueda = (cx, r = 3.4) => `<circle cx="${cx}" cy="${-r + 0.6}" r="${r}" fill="${TINTA}"/><path d="M${cx} ${n(-r + 0.6 - r * 0.72)}v${n(r * 1.44)}M${n(cx - r * 0.72)} ${-r + 0.6}h${n(r * 1.44)}" stroke="${PAPEL}" stroke-width="0.9" transform="rotate(${n(giro)} ${cx} ${-r + 0.6})"/>`;
   const OBJ = {
     bus: fondo => `<path d="M-34 -3V-14Q-34 -17 -31 -17H-7Q-1.5 -17 0 -10.5V-3Z" fill="${fondo}" stroke="${TINTA}" stroke-width="1.6" stroke-linejoin="round"/>`
       + [-31, -24, -17].map(x => `<rect x="${x}" y="-14.5" width="5.5" height="5" rx="1" fill="${TINTA}" fill-opacity="0.28"/>`).join('')
@@ -90,6 +92,7 @@
     return s;
   }
   const objeto = (tipo, x, y, dir, extra) => {
+    giro = (x / (3.4 * ESC)) * 180 / Math.PI % 360;
     const dib = tipo === 'tren' ? tren(extra) : tipo === 'bus2' ? OBJ.bus(AMBAR) : tipo === 'bus' ? OBJ.bus(PAPEL) : OBJ[tipo]();
     return `<g class="kit-objeto" data-objeto="${tipo}" data-prueba="si" transform="translate(${n(x)} ${n(y)}) scale(${tipo === 'tren' ? dir : n(dir * ESC)} ${tipo === 'tren' ? 1 : ESC})">${dib}</g>`;
   };
@@ -178,6 +181,8 @@
       s += objeto(m.tipo, x, m.tipo === 'bote' || m.tipo === 'tronco' ? y - 2 : y, dir, m.tipo === 'tren' ? ex(d.largoTren) - ex(0) : 0);
       const largo = m.tipo === 'tren' ? ex(d.largoTren) - ex(0) : m.tipo === 'moto' || m.tipo === 'tronco' ? 22 : 32;
       pilas.push({ cx: x - dir * Math.min(largo, 60) / 2, t: `${f(m.vAhora, 1)} m/s` });
+      // En la regla, la misma marca que en el eje x de la gráfica: ahí está el móvil.
+      s += `<path class="fis-marca-regla" d="M${n(x)} ${REGLA - 1.5}l-3.6 -6h7.2Z" fill="${m.tipo === 'bus2' || m.tipo === 'tronco' ? PAPEL : CF}" stroke="${CF}" stroke-width="1.4" stroke-linejoin="round"/>`;
     }
     // Los rótulos de velocidad van en una fila sobre los móviles; si se pisan, se separan hacia los lados.
     pilas.forEach(p => { p.w = anchoPila(p.t); p.cx = Math.max(6 + p.w / 2, Math.min(W - 6 - p.w / 2, p.cx)); });
@@ -228,14 +233,15 @@
       s += `<polyline class="fis-recta" data-movil="${m.id}" points="${p.map(([t, x]) => `${n(gt(t))},${n(gy(x))}`).join(' ')}" fill="none" stroke="${CF}" stroke-width="${m.punteada ? 2.4 : 3.2}" stroke-linecap="round" stroke-linejoin="round"${m.punteada ? ' stroke-dasharray="6 5"' : ''}/>`;
       for (let k = 0; k * 5 <= d.t + 1e-9; k++) s += `<circle cx="${n(gt(k * 5))}" cy="${n(gy(posicion(m.tramos, k * 5)))}" r="2.1" fill="${CI}"/>`;
       // El punto de ahora y su altura llevada al eje x: es la marca de la regla donde está el móvil.
-      s += `<path d="M${GX0} ${n(gy(u[1]))}H${n(xt)}" stroke="${CF}" stroke-opacity="0.5" stroke-width="1" stroke-dasharray="2 3"/><path d="M${GX0} ${n(gy(u[1]))}l-6 -3.4v6.8Z" fill="${CF}"/>`
+      s += `<path d="M${GX0} ${n(gy(u[1]))}H${n(xt)}" stroke="${CF}" stroke-opacity="0.5" stroke-width="1" stroke-dasharray="2 3"/><path d="M${GX0} ${n(gy(u[1]))}l-6 -3.6v7.2Z" fill="${m.punteada ? PAPEL : CF}" stroke="${CF}" stroke-width="1.4" stroke-linejoin="round"/>`
         + `<circle class="fis-punto" cx="${n(xt)}" cy="${n(gy(u[1]))}" r="4.6" fill="${m.punteada ? PAPEL : CF}" stroke="${m.punteada ? CF : PAPEL}" stroke-width="${m.punteada ? 2.2 : 1.6}"/>`;
     }
     // El instante que importa (encuentro, salida de la cola, vuelta, llegada), cuando ya pasó.
     const M = d.marca;
     if (M && M.ver && Number.isFinite(M.t) && M.t <= d.T + 1e-9) {
       const mx = gt(M.t), my = gy(M.x), der = mx < (GX0 + GX1) / 2, arriba = my > GY1 + 30;
-      s += `<circle cx="${n(mx)}" cy="${n(my)}" r="7.5" fill="none" stroke="${TINTA}" stroke-width="1.6"/>`
+      s += `<path d="M${n(mx)} ${n(my + 7.5)}V${GY0}" stroke="${CI}" stroke-width="1.4" stroke-dasharray="3 3"/><path d="M${n(mx - 7.5)} ${n(my)}H${GX0}" stroke="${CF}" stroke-width="1.4" stroke-dasharray="3 3"/>`
+        + `<circle cx="${n(mx)}" cy="${n(my)}" r="7.5" fill="none" stroke="${TINTA}" stroke-width="1.6"/>`
         + `<text x="${n(mx + (der ? 11 : -11))}" y="${n(my + (arriba ? -9 : 17))}" text-anchor="${der ? 'start' : 'end'}" font-size="12" font-weight="700" fill="${TINTA}" stroke="${PAPEL}" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">${M.texto}</text>`;
     }
     const tt = `t = ${f(d.t, 1)} s`, wt = anchoPila(tt);
