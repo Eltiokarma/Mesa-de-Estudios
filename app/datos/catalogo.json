@@ -5998,7 +5998,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/trigonometria/recta-en-el-plano.js",
       "requiere": [
-       "/nucleo/kit/piezas/trig-plano.js"
+       "/nucleo/kit/piezas/trig-plano.js",
+       "/nucleo/recta3d.js",
+       "/nucleo/kit/piezas/trig-pendiente-3d.js"
       ],
       "ideas": 6,
       "titulos": {
