@@ -24,6 +24,10 @@
  *     quimica.propiedades-periodicas (H 73, Li 60, C 122, O 141, F 328, Na 53, Si 134, P 72, S 200, Cl 349, K 48,
  *     Br 325). null: el átomo no forma un anión estable (He, Be, N, Ne, Mg, Ar, Mn, Zn, Kr). La unidad escribe la AE
  *     negativa cuando se libera energía; aquí se guarda la energía liberada (positiva) y la lectura pone el signo.
+ *     Cotejo (22 dic 2026; docs/investigacion/cotejo-datos-periodicos.md): el artículo de 1999 no se pudo abrir. Las 27
+ *     coinciden, al redondear, con el CRC Handbook 2014 según el paquete mendeleev 1.4.0, y 23 de ellas también con
+ *     pymatgen-core 2026.12.15, que trae medidas más nuevas. SIN RESOLVER: el Ga (41; el dato nuevo da 29). El Sc, el Ti
+ *     y el Cr cambian en 1 kJ/mol con el dato nuevo.
  *   - clase (metal, semimetal, no metal, gas noble): la de la unidad (glosario «semimetal»: B, Si, Ge, As, Sb, Te).
  *
  * Excepciones: dos vecinos (Z seguidos en un periodo, o uno debajo del otro en un grupo) en los que la propiedad va
