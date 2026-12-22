@@ -16,7 +16,10 @@ test('el respaldo es un SVG sano y puro, con los rótulos del motor', () => {
     const d = M.escena({ caso, phi, t }).datos, s = P.dibujar(d);
     assert.ok(s.startsWith('<svg') && !/NaN|undefined|Infinity/.test(s), `${caso} ${phi} ${t}`);
     assert.equal(s, P.dibujar(d));
-    assert.ok(s.includes(d.rotulos.theta) && s.includes(d.rotulos.alfa));
+    // α no se rotula en la servilleta al llegar (su ángulo quedó contra el eje y) ni en el quiosco mientras la tapa viaja.
+    const sinAlfa = (caso === 'servilleta' && d.llego) || (caso === 'quiosco' && !d.enInicio && !d.llego);
+    assert.ok(s.includes(d.rotulos.theta) && s.includes(d.rotulos.alfa) === !sinAlfa, `${caso} ${phi} ${t}: α`);
+    assert.equal(s.includes('kit-alfa'), !(caso === 'servilleta' && d.llego));
     if (t === 0) assert.ok(s.includes(d.rotulos.x) && s.includes(d.rotulos.y));
     if (t === 100) assert.ok(s.includes(d.rotulos.xf) && s.includes(d.rotulos.yf) && s.includes('P′'));
   }

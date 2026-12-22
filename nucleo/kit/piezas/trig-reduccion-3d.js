@@ -65,11 +65,15 @@
     const en = fin ? (x, y) => [x, y, 0.4] : L;
     // Todos por fuera del triángulo: x, al otro lado de su cateto; y, más allá; α, frente a su vértice; θ, donde no llega nada.
     const p0 = lugarP(d, [0, 0]), p1 = lugarP(d, d.giros), sube = (p, k, dh) => [p[0] * k, p[1] * k, p[2] + dh], dh = d.caso === 'rampa' ? 2.2 : 0.9;
-    out.push({ id: 'x', texto: fin ? r.xf : d.enInicio ? r.x : r.lx, color: 'c-i', en: cruza(d) ? [px / 2, py + 2.6, 0.4] : en(px / 2, -2.6 * sy) });
+    // En el quiosco, mientras la tapa viaja, x queda fijo en la pared, del lado donde no está el triángulo, y α se calla: de
+    // frente la tapa se ve como una franja y los rótulos la tapaban (revisión de la Mesa 8).
+    const viaje = d.caso === 'quiosco' && !d.enInicio && !d.llego;
+    out.push({ id: 'x', texto: fin ? r.xf : d.enInicio ? r.x : r.lx, color: 'c-i', en: cruza(d) ? [px / 2, py + 2.6, 0.4] : viaje ? [px / 2, d.giros[0] <= 90 ? 2.6 : -2.6, 0.4] : en(px / 2, -2.6 * sy) });
     out.push({ id: 'y', texto: fin ? r.yf : d.enInicio ? r.y : r.ly, color: 'c-o', en: cruza(d) ? [-4.9, py / 2, 0.4] : en(px + 4.9 * sx, py / 2) });
     out.push({ id: 'theta', texto: r.theta, color: 'c-h', en: d.caso === 'rampa' ? [...M().polar(530, 12.6), M().alturaRampa(530) + 1.5] : { cuaderno: [0, 13.4, 0.6], quiosco: [-6, -7, 0.6], mapa: [-6, 6.4, 0.6], servilleta: [0, 13.4, 0.6] }[d.caso] });
     const w = d.caso === 'rampa' ? d.Pf : p1, wo = d.caso === 'rampa' ? d.Pf : d.P, cw = cruza(d) ? [d.Pf[0], d.Pf[1]] : wo;
-    out.push({ id: 'alfa', texto: r.alfa, color: 'c-f', en: [-5 * w[0] / Math.abs(cw[0]), -2.7 * w[1] / Math.abs(cw[1]), 0.4] });
+    // En la servilleta, al llegar, el triángulo quedó volteado y su ángulo toca el eje y: ahí ya no se rotula α, que se mide hasta el eje x.
+    out.push({ id: 'alfa', texto: r.alfa, color: 'c-f', oculto: cruza(d) || viaje, en: [-5 * w[0] / Math.abs(cw[0]), -2.7 * w[1] / Math.abs(cw[1]), 0.4] });
     out.push({ id: 'P', texto: 'P', en: sube(p0, 1.1, dh) });
     out.push({ id: 'Pf', texto: 'P′', oculto: d.enInicio, en: sube(p1, 1.1, dh) });
     return out;
@@ -103,7 +107,7 @@
     linea([[0, 0, 0], [d.P[0], d.P[1], 0]], 'stroke="currentColor" stroke-dasharray="5 4"');
     linea([[0, 0, 0], [q[0], 0, 0]].map(mv), `stroke="${c(cruza(d) ? 'c-o' : 'c-i')}" stroke-width="3"`); linea([[q[0], 0, 0], [q[0], q[1], 0]].map(mv), `stroke="${c(cruza(d) ? 'c-i' : 'c-o')}" stroke-width="3"`);
     linea([[0, 0, 0], [q[0], q[1], 0]].map(mv), 'stroke="currentColor" stroke-width="2.4"');
-    linea(arcoTheta(d), `class="kit-theta" stroke="${c('c-h')}" stroke-width="2.6"`); linea(arcoAlfa(d).map(mv), `class="kit-alfa" stroke="${c('c-f')}" stroke-width="2.6"`);
+    linea(arcoTheta(d), `class="kit-theta" stroke="${c('c-h')}" stroke-width="2.6"`); if (!cruza(d)) linea(arcoAlfa(d).map(mv), `class="kit-alfa" stroke="${c('c-f')}" stroke-width="2.6"`);
     const rs = rotulos(d).filter(r => !r.oculto), cs = rs.map(r => { const p = p2(r.en), w = r.texto.length * 7; return { x: Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, p[0])), y: p[1], w, h: 14 }; });
     separar(cs, H).forEach((y, i) => o.push(`<text x="${n1(cs[i].x)}" y="${n1(y + 4)}" text-anchor="middle" font-size="13" font-weight="700" fill="${rs[i].color ? c(rs[i].color) : 'currentColor'}">${esc(rs[i].texto)}</text>`));
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(alt(d))} Vista plana." class="kit-svg" font-family="inherit">${o.join('')}</svg>`;
@@ -216,7 +220,7 @@
       // El triángulo: x, y, r y α. En las hojas viaja con su trozo; en la rampa queda abajo, donde el auto llega.
       const tri = d.caso === 'rampa' ? marco : zona[d.zona], q = d.caso === 'rampa' ? d.Pf : d.P, z = d.caso === 'rampa' ? 0.1 : 0;
       const bx = barra([0, 0, z], [q[0], 0, z], 0.22, C['c-i'], tri), by = barra([q[0], 0, z], [q[0], q[1], z], 0.22, C['c-o'], tri);
-      barra([0, 0, z], [q[0], q[1], z], 0.17, tinta, tri); tubo(arcoAlfa(d), 0.15, C['c-f'], tri);
+      barra([0, 0, z], [q[0], q[1], z], 0.17, tinta, tri); const arcoA = tubo(arcoAlfa(d), 0.15, C['c-f'], tri);
       const puntoP = bola(0.42, tinta, [q[0], q[1], z], tri);
       // La huella: dónde estaba P al comienzo, y su camino punteado.
       const claro = osc ? '#cbbfe0' : tinta;
@@ -250,7 +254,7 @@
         // z = 0,9 lo acerca a la cámara, delante de todo: ningún rótulo queda atenuado detrás de una hoja.
         separar(cs, H).forEach((y, i) => { np[i].y = 1 - 2 * y / H; np[i].z = 0.9; h.moverEtiqueta(vis[i].el, grupo.worldToLocal(np[i].unproject(camara))); });
       };
-      grupo.userData.vivos = { zona, etq, auto, bx, by, C };
+      grupo.userData.vivos = { zona, etq, auto, bx, by, arcoA, C };
       SPEC.mover(T, grupo, d, e, h);
       return { tocables: [], aria: alt(d) };
     },
@@ -262,7 +266,7 @@
         q.zona[z].matrix.makeBasis(new T.Vector3(...m.u), new T.Vector3(...m.v), new T.Vector3(...m.w)).setPosition(...m.o); q.zona[z].matrixWorldNeedsUpdate = true;
       }
       if (q.auto) { const a = d.theta - d.giros[0]; q.auto.rotation.z = rad(a); q.auto.position.z = M().alturaRampa(a) + 0.1; }
-      const c = cruza(d); q.bx.material.color.set(q.C[c ? 'c-o' : 'c-i']); q.by.material.color.set(q.C[c ? 'c-i' : 'c-o']);
+      const c = cruza(d); q.arcoA.visible = !c; q.bx.material.color.set(q.C[c ? 'c-o' : 'c-i']); q.by.material.color.set(q.C[c ? 'c-i' : 'c-o']);
       rotulos(d).forEach((r, i) => { const x = q.etq[i]; x.ver = !r.oculto; x.pos.set(...r.en); x.el.style.visibility = x.ver ? '' : 'hidden'; if (x.el.textContent !== r.texto) x.el.textContent = r.texto; });
       return true;
     },
