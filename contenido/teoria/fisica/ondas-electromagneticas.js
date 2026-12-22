@@ -485,7 +485,7 @@
     dibujo: val => ({ datos: o3(val).datos, estado: {} }),
     lectura: val => {
       const M = ondasem3d(), r = o3(val);
-      return [fr, ` = ${M.textoF(r.f)} · `, lam, ` = ${M.textoL(r.lambda)} · ${r.aEscala ? 'a escala' : 'no\u00a0a\u00a0escala'}`];
+      return [fr, ` = ${M.textoF(r.f)} · `, lam, ` =\u00a0${M.textoL(r.lambda).replace(' ', '\u00a0')} · ${r.aEscala ? 'a escala' : 'no\u00a0a\u00a0escala'}`];
     },
     invitaciones: [
       { texto: 'Pausa la onda cuando E valga cero en la ventana. ¿Cuánto vale B ahí?',

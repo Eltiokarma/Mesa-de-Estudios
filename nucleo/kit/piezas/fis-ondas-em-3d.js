@@ -332,7 +332,7 @@
       const S = v => v.add(new T.Vector3(0, SUBE, 0));
       h.moverEtiqueta(q.nE, S(V(nombre(d, 'E')))); h.moverEtiqueta(q.nB, S(V(nombre(d, 'B'))));
       h.moverEtiqueta(q.nK, S(p.clone().add(new T.Vector3(0.95, 0.16, 0))));
-      h.moverEtiqueta(q.nL, S(a.clone().lerp(b, 0.5).addScaledVector(V(d.dirE), 0.36)), d.rotuloL);
+      h.moverEtiqueta(q.nL, S(a.clone().lerp(b, 0.2).addScaledVector(V(d.dirE), 0.3).add(new T.Vector3(-0.45 * Math.abs(d.dirE[2]), 0, 0))), d.rotuloL);
       return true;
     },
   };
