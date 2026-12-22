@@ -8,9 +8,9 @@
  *
  *   escena({ caso, k }) → { datos, planos, r, coinciden }
  *     caso  'cuarto'    dos paredes y un techo inclinado: x = 2; y = 2; x + 2z = 6 + k         → un punto
- *           'libro'     dos tapas y una hoja: x − y = 0; x + y = 0; 2x + y = 0 + k             → el lomo (k = 0) o nada
+ *           'libro'     dos tapas y una hoja: x − y = 0; x + y = 0; 3x + y = 0 + k             → el lomo (k = 0) o nada
  *           'edificio'  dos pisos y un montacargas: z = 4; z = 2; z = 0 + k                    → nada
- *           'carpa'     dos lonas y una estera: −x + z = 2; x + z = 2; z = 0 + k               → nada, o la cumbre (k = 2)
+ *           'carpa'     dos lonas y una estera: −x + z = 2; x + z = 2; 2z = 0 + k              → nada, o la cumbre (k = 4)
  *           'panel'     el marco, las celdas y el vidrio: x + z = 2; 2x + 2z = 4; 3x + 3z = 6 + k → un plano (k = 0) o nada
  *     k     lo que se suma al total de la ecuación 3 (de 0 a 4): el plano 3 se mueve sin inclinarse.
  *     r     lo que da tresPlanos; coinciden: grupos de ecuaciones que son el mismo plano.
@@ -28,9 +28,9 @@
   const K_MAX = 4;
   const PLANOS = {
     cuarto: k => [[1, 0, 0, 2], [0, 1, 0, 2], [1, 0, 2, 6 + k]],
-    libro: k => [[1, -1, 0, 0], [1, 1, 0, 0], [2, 1, 0, k]],
+    libro: k => [[1, -1, 0, 0], [1, 1, 0, 0], [3, 1, 0, k]],
     edificio: k => [[0, 0, 1, 4], [0, 0, 1, 2], [0, 0, 1, k]],
-    carpa: k => [[-1, 0, 1, 2], [1, 0, 1, 2], [0, 0, 1, k]],
+    carpa: k => [[-1, 0, 1, 2], [1, 0, 1, 2], [0, 0, 2, k]],
     panel: k => [[1, 0, 1, 2], [2, 0, 2, 4], [3, 0, 3, 6 + k]],
   };
   // Hasta dónde se dibuja cada plano (los planos siguen sin fin): [mínimo, máximo] de x, y, z.
@@ -38,7 +38,7 @@
     cuarto: [[-2.4, 2.5], [-1.9, 2.5], [0, 5]],
     libro: [[-2.3, 2.3], [-2.3, 2.3], [0, 3]],
     edificio: [[-2.4, 2.4], [-1.8, 1.8], [-0.5, 4.5]],
-    carpa: [[-2.6, 2.6], [-1.9, 1.9], [-0.05, 4.1]],
+    carpa: [[-2.6, 2.6], [-1.9, 1.9], [-0.05, 2.6]],
     panel: [[-1.3, 1.6], [-1.7, 1.7], [0.4, 4.7]],
   };
   const f = x => { const r = Math.round(x * 100) / 100; return (Object.is(r, -0) ? 0 : r).toString().replace('-', '−').replace('.', ','); };
@@ -89,14 +89,14 @@
       caja([0.2, -0.7, 0.02], [1.9, 1.2, 0.04], 'colcha'),
     ],
     libro: k => {
-      const R2 = Math.SQRT1_2, L = 2.1, sep = [0.4 * k, 0.2 * k], u = [1 / Math.sqrt(5), -2 / Math.sqrt(5)];
+      const R2 = Math.SQRT1_2, L = 2.1, sep = [0.3 * k, 0.1 * k], u = [1 / Math.sqrt(10), -3 / Math.sqrt(10)];
       return [
         caja([0, -0.3, -0.09], [5.4, 4.6, 0.16], 'mesa'),
         caja([-R2 * L / 2, -R2 * L / 2, 1.3], [L, 0.07, 2.6], 'ec1', { giro: 45 }), caja([R2 * L / 2, -R2 * L / 2, 1.3], [L, 0.07, 2.6], 'ec2', { giro: -45 }),
-        caja([sep[0] + u[0] * 0.98, sep[1] + u[1] * 0.98, 1.3], [1.9, 0.03, 2.45], 'papel', { giro: -63.4349 }),
+        caja([sep[0] + u[0] * 1.1, sep[1] + u[1] * 1.1, 1.3], [1.8, 0.03, 2.45], 'papel', { giro: -71.5651 }),
         // Las hojas pegadas a cada tapa.
-        caja([-R2 * 0.98 + 0.06, -R2 * 0.98 - 0.06, 1.3], [1.9, 0.12, 2.45], 'papel', { giro: 45 }), caja([R2 * 0.98 - 0.06, -R2 * 0.98 - 0.06, 1.3], [1.9, 0.12, 2.45], 'papel', { giro: -45 }),
-        cil([2.05, 0.9, 0.35], 0.32, 0.7, 'loza', 0.36), cil([2.05, 0.9, 0.69], 0.3, 0.04, 'cafe'),
+        caja([-R2 * 1.1 + 0.06, -R2 * 1.1 - 0.06, 1.3], [1.7, 0.12, 2.45], 'papel', { giro: 45 }), caja([R2 * 1.1 - 0.06, -R2 * 1.1 - 0.06, 1.3], [1.7, 0.12, 2.45], 'papel', { giro: -45 }),
+        cil([2.25, -2, 0.33], 0.3, 0.66, 'loza', 0.34), cil([2.25, -2, 0.65], 0.29, 0.04, 'cafe'),
         caja([-1.7, -2.15, 0.04], [1.3, 0.09, 0.09], 'lapiz', { giro: 12 }), caja([-1.02, -2.005, 0.04], [0.14, 0.08, 0.08], 'maderaOsc', { giro: 12 }),
       ];
     },
@@ -141,11 +141,11 @@
   };
   // Dónde va el rótulo de cada ecuación: un punto de su plano, lejos de los otros rótulos.
   const ROTULO = {
-    cuarto: k => [[2, -1.5, 1.5], [-1.5, 2, 2.75], [-1.5, -1.2, (7.5 + k) / 2]],
-    libro: k => [[-1.55, -1.55, 2.2], [1.6, -1.6, 0.6], [0.4 * k + 0.8, 0.2 * k - 1.6, 2.8]],
-    edificio: k => [[-1.6, -1.8, 4], [1.6, -1.8, 2], [-0.2, -1.8, k]],
-    carpa: k => [[-1.7, -1.2, 0.3], [1.7, -1.2, 0.3], [0, -1.9, k]],
-    panel: k => [[-1.1, -1.5, 3.1], [0.1, 1.5, 1.9], [1.3, -1.5, 0.7 + k / 3]],
+    cuarto: k => { const x = Math.max(-0.6, k - 3.8); return [[2, -1.5, 1.5], [-1.5, 2, 4.6], [x, -1.4, (6 + k - x) / 2]]; },
+    libro: k => [[-1.55, -1.55, 2.2], [1.6, -1.6, 0.6], [0.3 * k + 0.55, 0.1 * k - 1.65, 2.8]],
+    edificio: k => [[-2.1, -1.8, 4], [2.2, -1.8, 2], [0.2, -1.8, k]],
+    carpa: k => [[-1.7, -1.9, 0.3], [1.7, -1.9, 0.3], [2.4, 1.5, k / 2]],
+    panel: k => [[-1.1, -1.5, 3.1], [0.4, 1.6, 1.6], [1.3, -1.5, 0.7 + k / 3]],
   };
   const QUE = {
     punto: r => `Comparten un punto: (${r.punto.map(f).join('; ')})`, recta: () => 'Comparten una recta: infinitas soluciones',

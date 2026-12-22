@@ -32,12 +32,12 @@
     adobe: '#e3c3a0', celda: '#3a4350',
   };
   const VISTA = {
-    cuarto: { giro: 24, inclinacion: 13 }, libro: { giro: 10, inclinacion: 26 }, edificio: { giro: 28, inclinacion: 14 },
-    carpa: { giro: -24, inclinacion: 14 }, panel: { giro: -32, inclinacion: 20 },
+    cuarto: { giro: 30, inclinacion: 22 }, libro: { giro: -6, inclinacion: 28 }, edificio: { giro: 28, inclinacion: 14 },
+    carpa: { giro: -22, inclinacion: 18 }, panel: { giro: -32, inclinacion: 20 },
   };
   const E = 0.5;
-  const ALTO = { cuarto: 2.3, libro: 1.3, edificio: 2.2, carpa: 1.75, panel: 1.35 };   // altura que queda al medio del cuadro
-  const DIST = { cuarto: 8.8, libro: 7.8, edificio: 9.2, carpa: 8.2, panel: 9.4 };
+  const ALTO = { cuarto: 2.2, libro: 1.2, edificio: 2.2, carpa: 1.1, panel: 0.95 };   // altura que queda al medio del cuadro
+  const DIST = { cuarto: 6.9, libro: 6, edificio: 7.6, carpa: 6.3, panel: 7.9 };
   const vistaDe = d => d.vista || VISTA[d.caso] || VISTA.cuarto;
   const escena = (d, p) => [p[0] * E, (p[2] - ALTO[d.caso]) * E, -p[1] * E];   // matemática (z arriba) → escena (y arriba)
   function girar(p, giro, inc) {
@@ -140,7 +140,7 @@
         for (const P of x.polis) for (let i = 1; i < P.length - 1; i++) pos.push(...escena(d, P[0]), ...escena(d, P[i]), ...escena(d, P[i + 1]));
         const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
         const junto = d.grupos.some(y => y.length > 1 && y.includes(x.ec));
-        const m = new T.Mesh(g, h.material(color(x.ec), { transparent: true, opacity: junto ? 0.55 : 0.34, side: T.DoubleSide, depthWrite: false }));
+        const m = new T.Mesh(g, h.material(color(x.ec), { transparent: true, opacity: junto ? 0.72 : 0.34, side: T.DoubleSide, depthWrite: false }));
         m.userData.dice = `Ecuación ${x.ec + 1}: ${d.planos[x.ec].ec} (${d.planos[x.ec].nombre}).`;
         grupo.add(m); tocables.push(m);
       }

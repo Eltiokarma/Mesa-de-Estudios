@@ -31,7 +31,7 @@ test('el respaldo marca lo común: punto, recta o nada', () => {
 });
 test('el alt dice las ecuaciones y qué comparten', () => {
   assert.match(P.alt(D('cuarto', 2)), /x \+ 2z = 8.*un punto: \(2; 2; 3\)/);
-  assert.match(P.alt(D('carpa', 2)), /z = 2\. Comparten una recta/);
+  assert.match(P.alt(D('carpa', 4)), /2z = 4\. Comparten una recta/);
   assert.match(P.alt(D('edificio', 0)), /ninguna solución/);
 });
 test('las franjas suman el área del polígono', () => {

@@ -3369,7 +3369,7 @@
        "ecuaciones": "Resolver y revisar el argumento",
        "inecuaciones": "Base menor que 1 invierte"
       },
-      "terminos": 37
+      "terminos": 38
      }
     },
     {
@@ -3420,7 +3420,7 @@
        "raices": "Potencias y raíces",
        "regiones": "El módulo mide distancias"
       },
-      "terminos": 55
+      "terminos": 56
      }
     },
     {
@@ -3475,7 +3475,7 @@
        "inversa-adjunta": "La inversa deshace a A",
        "rango": "Rango: filas que aportan"
       },
-      "terminos": 44
+      "terminos": 45
      }
     },
     {
@@ -3520,7 +3520,9 @@
        "/nucleo/kit/piezas/alg-tabla.js",
        "/nucleo/kit/piezas/alg-sistema.js",
        "/plantillas/matrices/motor.js",
-       "/nucleo/kit/piezas/alg-planos-3d.js"
+       "/nucleo/kit/piezas/alg-planos-3d.js",
+       "/nucleo/sistemas3d.js",
+       "/nucleo/kit/piezas/alg-sistemas-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -3531,7 +3533,7 @@
        "gauss": "Tres incógnitas: Gauss",
        "no-lineal": "Sistemas no lineales"
       },
-      "terminos": 46
+      "terminos": 47
      }
     },
     {
@@ -3584,7 +3586,7 @@
        "recta-de-nivel": "El óptimo está en un vértice",
        "casos-especiales": "Empate, sin tope o vacía"
       },
-      "terminos": 38
+      "terminos": 39
      }
     },
     {
@@ -3684,7 +3686,7 @@
        "exponente-no-natural": "Exponente que no es natural",
        "potencia-trinomio": "La potencia de un trinomio"
       },
-      "terminos": 50
+      "terminos": 51
      },
      "apertura": "/contenido/aperturas/algebra/binomio-de-newton.js"
     }
