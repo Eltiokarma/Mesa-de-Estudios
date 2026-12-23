@@ -1040,9 +1040,11 @@
     letras: { n: 'número de unidades en una cadena: azúcares o aminoácidos', M: 'masa molecular, en u', L: 'largo de la molécula en la maqueta, en nm', 'λ': 'longitud de onda de la luz que se absorbe, en nm', C: 'átomo de carbono', H: 'átomo de hidrógeno', O: 'átomo de oxígeno', N: 'átomo de nitrógeno' },
     requiere: ['/plantillas/biomoleculas-practica/motor.js', '/nucleo/kit/piezas/quim-molecula.js', '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/biomoleculas3d.js', '/nucleo/kit/piezas/quim-biomoleculas-3d.js'],
     historia: {
-      texto: 'Saber que una proteína está hecha de aminoácidos no dice en qué orden van. Desde 1943, Frederick Sanger cortó la insulina con reacciones controladas, separó los trozos y los identificó, hasta reconstruir su secuencia; lo contó en su conferencia Nobel de 1958. Romper enlaces, cambiar el plegado y medir una función resultaron ser preguntas distintas.',
+      texto: 'Saber que una proteína está hecha de aminoácidos no dice en qué orden van. Ese orden se llama secuencia. Frederick Sanger tuvo un papel decisivo en que hoy se pueda leer: creó técnicas para determinar la secuencia de las cadenas de los seres vivos, pieza por pieza. Romper enlaces, cambiar el plegado y leer el orden resultaron ser preguntas distintas.',
       pregunta: '¿Cómo sabrías el orden de las piezas de una cadena que no ves?',
-      fuente: { titulo: 'F. Sanger, conferencia Nobel (1958)', url: 'https://www.nobelprize.org/prizes/chemistry/1958/sanger/lecture/' },
+      // Segunda auditoría (23 dic): las fechas de la insulina (1943, Nobel de 1958) no se pudieron abrir en una fuente
+      // permitida y salieron. Lo que queda está en la entrada citada (sección sobre secuenciación).
+      fuente: { titulo: 'Stanford Encyclopedia of Philosophy, «Molecular Biology»', url: 'https://plato.stanford.edu/entries/molecular-biology/' },
     },
     // Laboratorio (docs/teoria.md §4b): sin preguntas. La primera mesa es más rica que los juegos: dos tipos de
     // bloque, hasta 8 y el anillo. La segunda arma una grasa con tres ácidos distintos; la tercera desliza el punto
