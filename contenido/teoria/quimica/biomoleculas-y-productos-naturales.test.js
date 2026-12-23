@@ -140,3 +140,8 @@ test('solo química: ni salud ni dosis', () => {
   const todo = []; const walk = o => { if (typeof o === 'string') todo.push(o); else if (o && typeof o === 'object') Object.values(o).forEach(walk); }; walk(U);
   for (const s of todo) assert.doesNotMatch(s, /saludable|nutritiv|medicin|remedio|dosis|enferm|orina|tóxic|deberías comer|recomend|escorbuto|malaria/i, s);
 });
+// Segunda auditoría (23 dic): el título se ve en la misma pantalla que la Predice y no puede contestarla.
+test('los títulos de las ideas no contestan su Predice', () => {
+  assert.doesNotMatch(idea(AZ).titulo + idea(AZ).pregunta, /suelta|agua/i);
+  assert.doesNotMatch(idea(PE).titulo, /cortar|desplegar|romp/i);
+});

@@ -172,8 +172,8 @@
   ];
   const azucares = {
     id: 'unir-azucares',
-    titulo: 'Cada unión de azúcares suelta agua',
-    pregunta: '¿Cuánto pesa una cadena de azúcares si al unirse pierden agua?',
+    titulo: 'Azúcares que se unen en cadena',
+    pregunta: '¿Cuánto pesa una cadena de azúcares, comparada con sus azúcares sueltos?',
     aprendizaje: 'En una cadena abierta hay una unión menos que azúcares, y por cada unión sale un agua, que se resta de la masa.',
     actividad: 'alargar una cadena de glucosas y contar sus enlaces, sus aguas y su masa.',
     temas: ['Carbohidratos'],
@@ -467,7 +467,7 @@
   ];
   const proteinas = {
     id: 'peptidos-plegado',
-    titulo: 'Desplegar no es cortar',
+    titulo: 'Proteínas: la cadena y su forma',
     pregunta: '¿Qué cambia en una proteína cuando pierde su forma y qué cambia cuando se corta?',
     aprendizaje: 'Una cadena abierta tiene un enlace peptídico menos que aminoácidos; perder la forma no quita ningún enlace y cortar uno consume un agua.',
     actividad: 'alargar una cadena de aminoácidos y comparar cuántos bloques, enlaces y aguas hay.',
