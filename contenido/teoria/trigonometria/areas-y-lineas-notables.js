@@ -929,8 +929,10 @@
         { texto: 'Es mucho mayor que el inradio, 2 cm: la exinscrita toca el lado a por fuera y se abre hacia las prolongaciones de los otros dos.' }],
       respuesta: [dO('rₐ = 12 cm')] },
     { nivel: 2, titulo: 'Los dos radios del equilátero', enunciado: ['¿Cuánto miden el inradio y el circunradio de un triángulo equilátero de 6 cm de lado?'],
-      datos: [DN.pr, DN.abcR, 'El área del equilátero de lado 6 es 9√3 cm²'],
-      solucion: [{ texto: 'El semiperímetro es 9:', ecuacion: [rr_, ' = ', { frac: ['9√3', '9'] }, ' = √3 cm'] },
+      // Segunda auditoría (23 dic): los Datos daban el área ya calculada (un paso hecho); ahora dan Herón y el área se halla.
+      datos: [DN.p, DN.heron, DN.pr, DN.abcR],
+      solucion: [{ texto: 'El semiperímetro es 9, y p menos cada lado da 3:', ecuacion: [SS, ' = ', { raiz: '9 · 3 · 3 · 3' }, ' = ', { raiz: '243' }, ' = 9√3 cm²'] },
+        { texto: 'Se despeja r de S = p · r:', ecuacion: [rr_, ' = ', { frac: ['9√3', '9'] }, ' = √3 cm'] },
         { texto: 'Con los tres lados de 6:', ecuacion: [RR, ' = ', { frac: ['6 · 6 · 6', '4 · 9√3'] }, ' = ', { frac: ['6', '√3'] }, ' = 2√3 cm'] },
         { texto: 'En el equilátero, R es el doble de r.' }],
       respuesta: [dO('r = √3 cm'), ' y ', dO('R = 2√3 cm')] },
@@ -1176,7 +1178,7 @@
   }
   const BIS = 35 / 13, TBIS = 40 * Math.sqrt(3) / 13;
   const chacraPredice = chacraFig(3.5, { cerco: false, mas: { angulos: { A: '60°' }, alt: 'La chacra de lados 5 y 8 metros que forman 60 grados en A, con el lado BC de 7 metros; todavía sin cerco' } });
-  chacraPredice.rotulos.push({ x: 3.5, y: -1.3, texto: 'a = 7 m' });
+  chacraPredice.rotulos.push({ x: 3.5, y: -1.3, texto: 'a = 7 m', color: 'i' }); // lado dado: turquesa, como b y c (regla 4)
   const chacraBis = (desde5) => {
     const d = chacraFig(BIS, { mas: { alt: 'El cerco por la bisectriz de A cae en D, a unos 2,69 metros de B y 4,31 de C: más cerca de B' } });
     d.arcos.push(arcoEn(TC.A, TC.B, [BIS, 0], 1.25, '30°'), arcoEn(TC.A, [BIS, 0], TC.C, 1.65, '30°'));
@@ -1582,8 +1584,8 @@
         { texto: 'Suman 49. 98 olvida la mitad; 24 cuenta un solo triángulo; 57 usa sen 53°; 39 junta 8 + 5 = 13 con un solo ángulo, 37°.' }],
       respuesta: [dF('49')] },
     { nivel: 3, titulo: 'El seno en un rectángulo', enunciado: ['Un rectángulo mide 8 cm por 6 cm. ¿Cuánto vale el seno del ángulo θ que forman sus diagonales?'],
-      alternativas: ['3/5', '4/5', '12/25', '24/25', '7/25'], datos: [DN.cuad, 'La diagonal de un rectángulo de 8 por 6 mide 10'],
-      solucion: [{ texto: 'El área es 48, y las dos diagonales miden 10:', ecuacion: ['48 = ', MEDIO, ' · 10 · 10 · sen ', AN.th, SEP, 'sen ', AN.th, ' = ', { frac: ['48', '50'] }, ' = ', { frac: ['24', '25'] }] },
+      alternativas: ['3/5', '4/5', '12/25', '24/25', '7/25'], datos: [DN.cuad, 'Las dos diagonales de un rectángulo miden lo mismo, y cada una es la hipotenusa de sus lados (Pitágoras)'],
+      solucion: [{ texto: 'El área es 8 · 6 = 48, y cada diagonal mide √(64 + 36) = 10:', ecuacion: ['48 = ', MEDIO, ' · 10 · 10 · sen ', AN.th, SEP, 'sen ', AN.th, ' = ', { frac: ['48', '50'] }, ' = ', { frac: ['24', '25'] }] },
         { texto: '3/5 y 4/5 son senos de los ángulos del rectángulo con su diagonal; 12/25 olvida el ½; 7/25 es el coseno.' }],
       respuesta: [dH('sen θ = 24/25')] },
     { nivel: 3, titulo: 'La mayor cometa', enunciado: ['Las diagonales de un cuadrilátero miden 6 cm y 8 cm. ¿Cuál es la mayor área que puede tener?'],
@@ -2076,9 +2078,11 @@
           { texto: 'Haz que la bisectriz y la mediana caigan en el mismo punto.',
             logrado: val => Math.abs(pieBis(val.b) - 4) < 1e-9,
             bien: 'Con b = c el triángulo es isósceles: bisectriz y mediana coinciden.' },
-          { texto: 'Pon D justo en el pie de la bisectriz.',
-            logrado: val => Math.abs(val.m - pieBis(val.b)) < 1e-9,
-            bien: 'Los trozos quedan en razón c : b; el lado corto se lleva el trozo corto.' },
+          // Segunda auditoría (23 dic): con el pie exacto solo se lograba con b = 5 u 11 (con el b de entrada, 7, el pie
+          // cae en 3,33 y D avanza de 0,25 en 0,25). Ahora vale la marca de D más cercana al pie, con cualquier b.
+          { texto: 'Pon D en el pie de la bisectriz, lo más cerca que puedas.',
+            logrado: val => Math.abs(val.m - pieBis(val.b)) <= 0.125 + 1e-9,
+            bien: 'En el pie, los trozos quedan en razón c : b: al lado corto, el trozo corto.' },
           { texto: 'Sin cambiar b, mueve D hasta la ceviana más corta.',
             logrado: val => { const t0 = cevianaT(val.b, val.m);
               // Mínimo de la grilla para ese b: ningún vecino de D (un paso de 0,25 a cada lado) da una ceviana más corta.

@@ -299,3 +299,40 @@ test('cierre: los ejemplos de nivel 3 de cevianas no repiten los de nivel 1 y 2,
   }
   assert.ok(!/uno de sus ángulos/.test(plano(idea('area-cuadrilatero').ejemplos[3].enunciado)));
 });
+
+// ---- Segunda auditoría (23 dic) ----
+test('segunda auditoría: todo reto del laboratorio se puede lograr desde donde abre la mesa, y ninguno abre logrado', () => {
+  for (const m of def.laboratorio) {
+    const ctr = m.controles, ini = Object.fromEntries(ctr.map(c => [c.id, c.inicio])), todos = [];
+    const rec = (k, val) => { if (k === ctr.length) return todos.push(val);
+      const c = ctr[k]; for (let v = c.min; v <= c.max + 1e-9; v += c.paso) rec(k + 1, Object.assign({}, val, { [c.id]: +v.toFixed(6) })); };
+    rec(0, {});
+    m.invitaciones.forEach((r, k) => {
+      if (r.logrado.length >= 2) return; // los de «guarda dos casos» se miden aparte
+      assert.ok(!r.logrado(ini, []), `${m.id} reto ${k + 1}: abre ya logrado`);
+      assert.ok(todos.some(v => r.logrado(v, [])), `${m.id} reto ${k + 1}: ninguna posición lo logra`);
+    });
+  }
+  // El pie de la bisectriz se alcanza con cualquier b, sin tener que cambiarlo (antes solo con b = 5 u 11).
+  const m3 = def.laboratorio.find(m => m.id === 'bisectriz-o-mediana'), reto = m3.invitaciones.find(r => /pie de la bisectriz/.test(r.texto));
+  const cb = m3.controles.find(c => c.id === 'b'), cm = m3.controles.find(c => c.id === 'm');
+  for (let b = cb.min; b <= cb.max + 1e-9; b += cb.paso) {
+    const ok = []; for (let m = cm.min; m <= cm.max + 1e-9; m += cm.paso) if (reto.logrado({ b, m }, [])) ok.push(m);
+    assert.ok(ok.length >= 1 && ok.length <= 2, `b = ${b}: el pie de la bisectriz se logra en ${ok.length} marcas`);
+    for (const m of ok) assert.ok(Math.abs(m - 8 * 5 / (5 + b)) <= 0.125 + 1e-9);
+  }
+});
+
+test('segunda auditoría: los Datos de un ejemplo no traen un paso ya hecho, y el lado a de la Predice de cevianas va en turquesa', () => {
+  for (const i of def.ideas) for (const e of i.ejemplos) for (const d of (e.datos || []).map(plano))
+    assert.ok(!/^(El área|La diagonal) de[^:]* (es|mide) \d/.test(d), `${i.id}: «${d}» es un resultado, no una herramienta`);
+  const rot = idea('cevianas').predice.dibujo.datos.rotulos.find(r => /^a = 7/.test(r.texto));
+  assert.equal(rot.color, 'i');
+});
+
+test('segunda auditoría: el papel de trig-oblicuangulos da sus Datos (pasa papel-datos con la unidad en calidad 2)', () => {
+  const R = require('../../../herramientas/papel-reglas.js');
+  const ficha = require('../../../plantillas/trig-oblicuangulos/plantilla.json'), papel = require('../../../plantillas/trig-oblicuangulos/papel.json');
+  assert.deepEqual(R.revisar({ id: 'trig-oblicuangulos', ficha, papel }, new Set([def.unidad])), []);
+  assert.equal(papel.problemas.length, 8);
+});
