@@ -114,7 +114,7 @@ test('nivel 3: cinco alternativas distintas, letras C, A, E, B, D y cada incorre
 test('Lee y Juega no adelantan la Predice; el dibujo de antes no trae la respuesta', () => {
   const lee = id => plano([idea(id).lee.tarjetas.map(t => [t.titulo, ' ', t.texto, ' ']), idea(id).juega.consigna]);
   assert.doesNotMatch(lee(AZ), /sale un agua|suelta|entra|cort|hidroli/); assert.doesNotMatch(lee(GR), /suelta|sale un agua|entra|cort|hidroli/);
-  assert.doesNotMatch(lee(PE), /desnaturaliz|calor/i); assert.doesNotMatch(lee(NA), /caroteno|eteno/);
+  assert.doesNotMatch(lee(PE), /desnaturaliz|calor/i); assert.doesNotMatch(lee(NA), /β-caroteno|eteno/);
   const t = d => plano(d.datos.textos.map(x => x.t));
   assert.doesNotMatch(t(idea(AZ).predice.dibujo), /H₂O|828/); assert.match(t(idea(AZ).predice.revelar), /828/);
   assert.doesNotMatch(t(idea(GR).predice.dibujo), /H₂O/); assert.match(t(idea(GR).predice.revelar), /entraron 3 H₂O/);
@@ -220,4 +220,10 @@ test('palabras que quedaban sin explicar: enzima, eteno, básico y producto natu
   assert.match(plano(idea(VI).ahoraTu.voz), /energía/);
   for (const i of U.ideas) for (const c of i.juega.controles) assert.notEqual(c.etiqueta, 't', i.id);
   for (const mesa of U.laboratorio) for (const c of mesa.controles || []) assert.ok(!['t', 'n'].includes(c.etiqueta), `${mesa.id}: ${c.id}`);
+});
+test('productos naturales: el juego deja ver los dobles alternados que la Predice relaciona con el color, sin hablar de color', () => {
+  const j = idea(NA).juega, t = plano([j.consigna, j.voz, j.mision.texto, j.lectura({ k: 'colorante', g: 0 }), j.lectura({ k: 'alcaloide', g: 0 })]);
+  assert.match(plano(j.consigna), /carotenoide.*dobles/); assert.match(plano(j.lectura({ k: 'colorante', g: 0 })), /se ven 3/);
+  assert.doesNotMatch(t, /color\b|visible|absorbe|nm\b/);
+  assert.equal(j.dibujo({ k: 'colorante', g: 0 }).datos.enlaces.filter(e => e.orden === 2).length, 3);
 });

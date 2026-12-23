@@ -778,7 +778,7 @@
   const RASGO = {
     alcaloide: { fig: () => mol(Object.assign(anillo(['CH', 'CH', 'CH', 'N', 'CH', 'CH']), { escala: 40, alto: 200, resaltos: [{ atomos: ['r3'], texto: 'N en el anillo' }] })), lee: 'Alcaloide (cafeína, quinina): N dentro de un anillo.' },
     polifenol: { fig: () => mol(Object.assign(anillo(['CH', 'CH', 'CH', 'C', 'C', 'CH'], { 3: 'OH', 4: 'OH' }), { escala: 36, alto: 220, resaltos: [{ atomos: ['s3', 's4'], texto: 'varios OH' }] })), lee: 'Polifenol (té, maíz morado): varios OH en anillos aromáticos.' },
-    colorante: { fig: () => tramo(), lee: 'Carotenoide (achiote, zanahoria): muchos dobles alternados.' },
+    colorante: { fig: () => tramo(), lee: 'Carotenoide (achiote, zanahoria): dobles alternados; se ven 3.' },
   };
   // Animación del juego: la molécula gira sola en el plano (15 s por vuelta). Afirmación de la pieza: la orientación en
   // el papel no cambia la molécula; el rasgo resaltado sigue ahí en cualquier giro. Gira alrededor del centro de sus
@@ -857,10 +857,12 @@
       ],
     },
     juega: {
-      consigna: 'La molécula gira en el papel. Elige una familia y busca qué parte de la estructura sigue igual en cada giro.',
+      // Cierre del 23 dic (lector en frío): el juego no preparaba su Predice (familias frente a color). Ahora pide mirar
+      // los dobles alternados del carotenoide, que es lo que la Predice relaciona después con el color; del color no dice nada.
+      consigna: 'La molécula gira. Elige una familia y busca qué parte sigue igual en cada giro. En el carotenoide, cuenta sus dobles alternados.',
       mision: { texto: 'Elige la familia con varios OH sobre un anillo aromático y espera media vuelta.', logrado: v => v.k === 'polifenol' && v.g >= 180, bien: 'Listo: los OH siguen sobre el anillo. Girar el dibujo no cambia la molécula.', pista: 'Lee el rasgo de cada familia. Después espera a que el giro pase de 180°.' },
       leyenda: [{ s: 'recuadro punteado', t: 'el rasgo de la familia' }, { s: 'dos rayas', t: 'doble enlace' }, { s: '…', t: 'la cadena sigue' }],
-      voz: 'Busca el rasgo de cada familia.',
+      voz: 'Busca el rasgo de cada familia. En el carotenoide, mira cuántos dobles van seguidos.',
       controles: [{ id: 'k', etiqueta: 'Familia', opciones: [{ valor: 'alcaloide', texto: 'Alcaloide' }, { valor: 'polifenol', texto: 'Polifenol' }, { valor: 'colorante', texto: 'Carotenoide' }] },
         { id: 'g', etiqueta: 'giro', min: 0, max: 360, paso: 15, inicio: 0, unidad: '°', decimales: 0, auto: { velocidad: 24 } }],
       dibujo: val => girar(RASGO[val.k].fig(), val.g),
