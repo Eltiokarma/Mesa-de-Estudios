@@ -229,6 +229,9 @@
       'filtrar-no-desinfecta': v => (v.c !== undefined ? null : { c: 'justa', e: entre(v.e, 1, 3, 1) }),   // la planta de antes coagulaba bien
       'polimeros-adicion': v => (v.m !== undefined ? null : { m: 'etileno', n: entre(v.n, 2, 4, 2) }),   // solo había etileno
     },
+    'quimica.recursos-naturales': {
+      octanaje: v => (v.m !== undefined ? null : { m: 'a', o: entre(v.o, 80, 100, 85) }),   // no había motor: abre en el A, con su octanaje
+    },
     // Etapa 18 (23 dic 2026): ocho unidades más. Cada regla dice qué conserva. Donde el id de la idea es también el de
     // una mesa propia (deícticos y emisor-destinatario), la regla mira la mesa del caso: solo toca `juego-<idea>`.
     // Dos entradas son de mesas propias que redujeron sus controles con el mismo id (`lineas-sueltas` y `cosenos-libre`):

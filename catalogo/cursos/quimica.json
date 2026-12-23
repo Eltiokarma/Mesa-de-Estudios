@@ -642,8 +642,8 @@
       },
       "potencial_visual": "bajo",
       "grado": 4,
-      "requiere": ["quimica.hidrocarburos", "quimica.reacciones-y-balance"],
-      "plantillas": ["quimica-ambiente", "quimica-conceptos", "estequiometria-admision"],
+      "requiere": ["quimica.hidrocarburos", "quimica.reacciones-y-balance", "quimica.estequiometria"],
+      "plantillas": ["recursos-naturales-practica", "quimica-ambiente", "quimica-conceptos", "estequiometria-admision"],
       "investigacion": "docs/investigacion/quimica-ambiente-ideas-erroneas.md"
     },
     {

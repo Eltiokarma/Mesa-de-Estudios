@@ -2610,7 +2610,7 @@
         "vida-media": "t"
        }
       },
-      "terminos": 51
+      "terminos": 52
      }
     },
     {
@@ -3060,9 +3060,11 @@
      "grado": 4,
      "requiere": [
       "quimica.hidrocarburos",
-      "quimica.reacciones-y-balance"
+      "quimica.reacciones-y-balance",
+      "quimica.estequiometria"
      ],
      "plantillas": [
+      "recursos-naturales-practica",
       "quimica-ambiente",
       "quimica-conceptos",
       "estequiometria-admision"
@@ -3070,30 +3072,32 @@
      "teoria": {
       "archivo": "/contenido/teoria/quimica/recursos-naturales.js",
       "requiere": [
+       "/nucleo/elementos.js",
        "/nucleo/kit/piezas/recta.js",
-       "/nucleo/kit/piezas/quim-cadena.js",
        "/nucleo/kit/piezas/quim-particulas.js",
        "/nucleo/kit/piezas/quim-composicion.js",
+       "/nucleo/kit/piezas/quim-recursos.js",
        "/nucleo/recursos3d.js",
-       "/nucleo/kit/piezas/quim-recursos-3d.js"
+       "/nucleo/kit/piezas/quim-recursos-3d.js",
+       "/plantillas/recursos-naturales-practica/motor.js"
       ],
       "ideas": 4,
       "titulos": {
-       "destilar-separa": "Destilar separa, craquear transforma",
-       "octanaje": "El octanaje es una comparación",
-       "combustion": "Con poco oxígeno sale CO",
-       "mena-ley-metal": "La ley no es la pureza"
+       "destilar-separa": "La torre de la refinería",
+       "octanaje": "El número de la gasolina",
+       "combustion": "La combustión y su oxígeno",
+       "mena-ley-metal": "De la roca al metal"
       },
       "lab": {
        "mesas": "plantas-3d dos-platos mena-barras oxigeno-libre juego-octanaje",
        "juegos": {
         "destilar-separa": "t",
-        "octanaje": "o",
+        "octanaje": "m o",
         "combustion": "k o t",
         "mena-ley-metal": "met ley rec"
        }
       },
-      "terminos": 45
+      "terminos": 62
      }
     },
     {
@@ -15309,6 +15313,7 @@
     "/plantillas/quimica-ambiente/papel.json"
    ],
    "rehacer": [
+    "quimica.recursos-naturales",
     "quimica.ambiente-y-quimica-aplicada"
    ]
   },
@@ -15539,6 +15544,28 @@
    "archivos": [
     "/plantillas/recta-en-el-plano-practica/generador.js",
     "/plantillas/recta-en-el-plano-practica/papel.json"
+   ]
+  },
+  "recursos-naturales-practica": {
+   "id": "recursos-naturales-practica",
+   "titulo": "Petróleo y recursos naturales",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "quimica.recursos-naturales"
+   ],
+   "url": "#/practica/recursos-naturales-practica",
+   "ideas": [
+    "destilar-separa",
+    "octanaje",
+    "combustion",
+    "mena-ley-metal"
+   ],
+   "papel": "/plantillas/recursos-naturales-practica/papel.json",
+   "archivos": [
+    "/plantillas/recursos-naturales-practica/generador.js",
+    "/plantillas/recursos-naturales-practica/papel.json"
    ]
   },
   "refraccion-snell": {

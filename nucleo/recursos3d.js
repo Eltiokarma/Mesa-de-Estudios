@@ -69,8 +69,8 @@
     for (let i = 0; i < 10; i++) { const g = i * 2.4 + 1, R = 0.35 + 0.055 * i; bolas.push({ p: [R * Math.cos(g), 0.8 - 0.6 * suave(v.t * 1.5 - i * 0.04), R * Math.sin(g)], r: 0.095, mat: 'roca' }); }
     const s = lado(c.sale), p = lado(c.pierde);
     return Object.assign(c, { suben, datos: { bolas, cajas: [{ en: [2.15, 0.02 + s / 2, 0.3], tam: [s, s, s], mat: 'cobre' }, { en: [-2.05, 0.02 + p / 2, 0.3], tam: [p, p, p].map(x => Math.max(x, 1e-3)), mat: 'cobre' }],
-      rotulos: [{ en: [2.15, s + 0.3, 0.3], texto: `espuma: ${num(c.sale)} kg`, color: 'c-d' }, { en: [-2.05, p + 0.3, 0.3], texto: `relaves: ${num(c.pierde)} kg` }, { en: [0, 2.6, 0], texto: `w = ${num(v.w)} %: ${num(c.roca)} kg de Cu`, color: 'c-o' }],
-      alt: `Celda de flotación abierta por delante. De 1 000 kg de mena con ley ${num(v.w)} % (${num(c.roca)} kg de cobre), la espuma se lleva ${num(c.sale)} kg y en los relaves quedan ${num(c.pierde)} kg.` } });
+      rotulos: [{ en: [2.15, s + 0.3, 0.3], texto: `espuma: ${num(c.sale)} kg`, color: 'c-f' }, { en: [-2.05, p + 0.3, 0.3], texto: `relaves: ${num(c.pierde)} kg` }, { en: [0, 2.6, 0], texto: `w = ${num(v.w)} %: ${num(c.roca)} kg de Cu`, color: 'c-o' }],
+      alt: `Celda de flotación abierta por delante. De 1000 kg de mena con ley ${num(v.w)} % (${num(c.roca)} kg de cobre), la espuma se lleva ${num(c.sale)} kg y en los relaves quedan ${num(c.pierde)} kg.` } });
   }
   const E0 = 0.42, EC = 0.05, KE = 0.36 / 30;             // espesores: ánodo y cátodo al empezar; por kilo depositado (hasta 30 kg: ley 3 %, r 100 %)
   const PARES = [-1.05, 0, 1.05];
