@@ -631,7 +631,10 @@
     "MG-periodo-sin-2pi": {
       "respaldo": "hipotesis",
       "describe": "Divide la masa entre la carga y el campo y olvida el 2π del período"
-    }
+    },
+    "RE-INVERSO": {"respaldo": "hipotesis", "describe": "Divide entre γ un tiempo que se alarga, o multiplica una longitud que se acorta"},
+    "RE-CUADRADO": {"respaldo": "hipotesis", "describe": "Multiplica o divide dos veces por γ"},
+    "RE-OPINION": {"respaldo": "hipotesis", "describe": "Cree que el reloj en movimiento marca lo mismo para quien lo ve pasar"}
   },
   "pares": [
     {
@@ -4090,6 +4093,75 @@
             "texto": "≈ 10,05 μs",
             "valor": 10.053096491487338,
             "error": "MG-periodo-crece-con-v"
+          }
+        ]
+      }
+    },
+    {
+      "par": "fm-01",
+      "plantilla": "relatividad",
+      "unidad": "fisica.fisica-moderna",
+      "nombreUnidad": "Física moderna",
+      "mide": "El reloj que está junto a los dos sucesos marca el tiempo propio; quien ve pasar la nave mide γ veces más",
+      "A": {
+        "enunciado": "Una nave pasa a 0,8c junto a una estación. En el reloj de la nave transcurren 12 h entre dos sucesos de su cabina. ¿Cuánto transcurre entre ellos para la estación? Datos: Δt = γ·Δt₀ y γ = 1/√(1 − v²/c²).",
+        "datos": {
+          "t0": 12,
+          "modelo": {
+            "b": 0.8
+          }
+        },
+        "opciones": [
+          {
+            "texto": "7,2 h",
+            "valor": 7.2,
+            "error": "RE-INVERSO"
+          },
+          {
+            "texto": "20 h",
+            "valor": 20.0,
+            "correcta": true
+          },
+          {
+            "texto": "12 h",
+            "valor": 12,
+            "error": "RE-OPINION"
+          },
+          {
+            "texto": "33,3333 h",
+            "valor": 33.3333,
+            "error": "RE-CUADRADO"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una nave pasa a 0,6c junto a una estación. En el reloj de la nave transcurren 16 h entre dos sucesos de su cabina. ¿Cuánto transcurre entre ellos para la estación? Datos: Δt = γ·Δt₀ y γ = 1/√(1 − v²/c²).",
+        "datos": {
+          "t0": 16,
+          "modelo": {
+            "b": 0.6
+          }
+        },
+        "opciones": [
+          {
+            "texto": "25 h",
+            "valor": 25.0,
+            "error": "RE-CUADRADO"
+          },
+          {
+            "texto": "16 h",
+            "valor": 16,
+            "error": "RE-OPINION"
+          },
+          {
+            "texto": "12,8 h",
+            "valor": 12.8,
+            "error": "RE-INVERSO"
+          },
+          {
+            "texto": "20 h",
+            "valor": 20.0,
+            "correcta": true
           }
         ]
       }
