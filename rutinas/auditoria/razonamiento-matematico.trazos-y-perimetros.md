@@ -155,4 +155,36 @@ Sigue pendiente: m7 (hueco en Juega a 390 px, cáscara de la app) y m9 (papel p8
 `herramientas/auditoria-lab/` con las medidas viejas de las mesas; y la lectura en frío independiente (capturas nuevas en
 `lector2/`).
 
+## Tercera ronda (23 dic): el lector en frío independiente
+
+El lector independiente rehízo todas las cuentas (momentos y 18 tarjetas): todas dan, y ninguna Predice queda regalada
+entera. Su lista está en `rutinas/frio/` con lo que se hizo en cada fila. Lo que toca a la auditoría:
+
+- **Regla 3, arcos:** la Predice quedaba a un paso (el juego escribía «suman 6π cm» sobre el mismo listón de 12 cm). Ahora
+  es un listón de 16 cm con un arco arriba y cuatro abajo (16π cm). Prueba: en ningún estado el juego termina su lectura
+  con la respuesta de su Predice (las seis ideas) ni escribe 8π o 16π. Resuelta aparte desde los diámetros del dibujo.
+- **Dibujo contra enunciado:** las estrellas van a una sola escala (prueba sobre todas las figuras con medidas en sus
+  tramos, 300 o más); la T de la Predice de la idea 3 también. La hormiga va pegada a su vértice (prueba: a menos de 0,8
+  unidades del vértice y a más de 0,45 de toda varilla). «En fila» y «en columna» se comprueban contra el dibujo en 600
+  casos.
+- **Regla 4:** en la idea 4 las medidas de las tarjetas iban en naranja y turquesa sin ser letras de ninguna fórmula, y el
+  4 del lado común salía en carmín. Ahora las medidas van en tinta (prueba).
+- **Datos que cambiaron:** «Cinco ramas» (idea 3) pasa a varillas de 2 a 6 cm, de A a E: 20 + 12 = 32 cm (una rama de
+  1 cm a escala no dejaba sitio a su medida); «Cinco listones» (idea 4) pasa a 2 × 1 cm: 30 − 2 · 4 = 22 cm. Los casos al
+  azar de estrellas ya no traen ramas de 1 cm. Las tres cuentas, rehechas aparte.
+- **Niveles:** «Pirámide escalonada» (sin entrantes) baja al nivel 2 y «Dos muescas» sube al 3 con sus alternativas (18,
+  26, 30, 36 y 34 cm; cada motivo comprobado). «Radio, no diámetro» baja al 2 y «Grande y dos medianos» sube al 3 (32π,
+  16π, 8π, 16π + 16 y 16π + 32 cm).
+- **Pieza `rm-trazos`:** la hoja deja adentro sus rótulos, `pared: false` para rejas que no son un rectángulo, la medida
+  de un entrante pasando su punta y la hormiga de 20 px. Pruebas en la unidad (borde de la hoja, vano de la pared, medida
+  fuera del terreno).
+
+Las 8 pruebas nuevas fallan con el código anterior (comprobado sobre una copia del commit previo). Cuentas, después: 90
+ejemplos, 0 diferencias; 2400 casos de semillas, 0; validador con `calidad: 2` simulada, 0 hallazgos; 111 pruebas en
+verde (unidad 25, piezas, mesa 3D, plantillas, papel, glosario, catálogo). `npm run catalogo` no cambia nada.
+
+Sigue pendiente: m7 (hueco en Juega a 390 px, cáscara de la app), m9 (papel p8 repite medidas), el barrido de
+`herramientas/auditoria-lab/` con las medidas viejas de las mesas, y el visto bueno de Gerson (objetos de prueba, y las
+decisiones tomadas por la sesión).
+
 **No se marcó `calidad: 2` ni se subió `VERSION`.**

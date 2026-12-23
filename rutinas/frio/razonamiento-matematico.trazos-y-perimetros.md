@@ -47,7 +47,35 @@ Filas 8 (punto suelto de la huerta) y 10 (figuras de la idea 4 sin medidas): cor
 salió (sin fuente leída); los de las ideas 2 y 5 se reescribieron con fuente leída. Capturas nuevas para el lector
 independiente: `e18out/razonamiento-matematico.trazos-y-perimetros/lector2/` (135 archivos, 18 tarjetas en `lector2/lector/`).
 
-## Falta
+## Lector en frío independiente (23 dic)
 
-Una ronda con un lector en frío independiente (subagente nuevo, `docs/metodo/unidad/lector-delegado.md`) sobre capturas
-nuevas. Sin esa ronda el filtro del lector no está cumplido.
+Un subagente nuevo leyó solo las capturas de `lector2/` (momentos de las seis ideas y 18 tarjetas). Rehízo todas las
+cuentas: todas dan. Ningún dibujo contradice de fondo su enunciado y nada regala entera una Predice. Lo que encontró y
+qué se hizo:
+
+| Dónde | Qué vio | Qué se hizo |
+|---|---|---|
+| Tarjeta 06 (estrella de cuatro ramas) | La varilla de 1 cm se ve más larga que la de 2 cm. | Corregido: las estrellas van a una sola escala. |
+| Idea 4, «Así se resuelve» | Dice «en fila» y dibuja una columna. | Corregido: «en columna, una sobre otra». |
+| Idea 3, «Así se resuelve» | La hormiga está sobre la varilla, no en F. | Corregido: va pegada a su vértice, fuera de las varillas. |
+| Idea 6, Juega y Predice | El juego ya escribe que los de abajo suman 6π y Faro pregunta eso. | Corregido: la Predice usa un listón de 16 cm con cuatro arcos abajo; el juego (12 cm) no la arma ni escribe 8π ni 16π; la pista es «Mira el diámetro de cada arco». |
+| Idea 3, Predice | La pista casi señala la varilla que se repite. | Corregido: «Cuenta primero las varillas de cada vértice». |
+| Reglas de las ideas 2 a 6 | Párrafo denso y T sin nombrar; trabalenguas y dibujo sin extremo par; c, a, b, h y D sin explicar; P con dos usos; la región semicircular sin aviso. | Corregido: textos rehechos (60 palabras o menos), letras en los dibujos de las ideas 5 y 6, dibujo de la idea 3 con extremos pares. |
+| Idea 4, Juega | El 4 va en rojo en la fórmula y en verde en el dibujo. | Corregido: las medidas van en tinta; el color queda para el lado común y el borde. |
+| Idea 4, «Ahora tú» | Dibujo muy chico, «1 cm» casi ilegible. | Corregido: figura más ancha, sin blanco de sobra, y el lado más corto de una pieza mide 14 px o más. |
+| Idea 5, «Ahora tú» | Los Datos traen h y no hay hueco. | Corregido: la fórmula con h solo si hay entrante. |
+| Idea 5, Predice | La marca «2 m» cae dentro del terreno. | Corregido: va dentro del hueco, con el número pasando su punta. |
+| Idea 1, Predice y tarjeta 03 | Un marco gris que sobresale y parece otra varilla. | Corregido: esas dos rejas van sin pared. |
+| Idea 2, Lee, Predice y Mira | Los «3 cm» quedan tachados por el borde de la hoja. | Corregido: la hoja deja adentro las medidas. |
+| Idea 3, «Ahora tú» | Salta mucho de dificultad. | Corregido: el primer caso es una estrella, como la T de la Predice. |
+| Tarjetas 04, 06 y 08 | No dice por qué se repite eso. | Corregido: el resuelto dice si quedan dos impares libres o si se unen todos. |
+| Tarjetas 11 y 12 | No dice que cada contacto mide 1 cm; lo corrido no está en el dibujo. | Corregido: «Se tocan en 3 tramos de 1 cm» y la medida de lo corrido en la figura. |
+| Tarjeta 14 | «8 cm» se salta la multiplicación. | Corregido: 2 · 2 · 2 = 8 cm. |
+| Tarjeta 15 | «Pirámide» en el título y «muro» en el enunciado; 25 m y 26 m sin explicación cierta. | Corregido: el enunciado dice pirámide escalonada; bajó al nivel 2, que no lleva alternativas (esos dos motivos no eran ciertos para esta figura). |
+| Tarjeta 18 | Sin medidas en el dibujo. | Corregido: el radio de 5 cm va rotulado. |
+| Tarjetas 10 a 15 | Los Datos no traen la fórmula. | Corregido. |
+| Niveles | La 14 más difícil que la 15; la 18 más fácil que la 17. | Corregido: se cambiaron de nivel. |
+| Idea 1, Juega | «Cruzadas sin soldar» antes de explicarse. | Sin cambio: lo explica la tercera tarjeta de Lee («Cruzar no es tocar»), que el lector no vio. |
+| Ideas 3 y 5 | La hormiga es muy chica; la huerta no parece huerta. | La hormiga se agrandó (20 px). La huerta sigue siendo un dibujo de prueba: lo decide Gerson (M4). |
+
+Las pantallas corregidas se volvieron a capturar y se miraron (claro a 390 px; muestra en oscuro y a 1280 px).
