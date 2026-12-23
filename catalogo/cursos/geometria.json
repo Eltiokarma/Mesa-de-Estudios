@@ -247,19 +247,18 @@
       "id": "geometria.prisma-y-piramide",
       "nombre": "Prisma y pirámide",
       "temas": [
-        "Prisma recto, oblicuo y regular",
-        "Paralelepípedos y cubo",
-        "Tronco de prisma",
+        "Prisma recto y paralelepípedo",
+        "Prisma oblicuo y sección recta",
         "Pirámide regular y apotema",
-        "Tronco de pirámide",
-        "Áreas y volúmenes",
-        "Semejanza de sólidos"
+        "Volumen de la pirámide",
+        "Tronco de pirámide y semejanza",
+        "Tronco de prisma"
       ],
       "universidades": {"uni": {"semanas": [16, 17]}, "unmsm": {"temas": [13, 14]}},
       "potencial_visual": "alto",
       "grado": 5,
       "requiere": ["geometria.poliedros", "geometria.areas-poligonales"],
-      "plantillas": ["ampliadora", "solidos", "geo-troncos-prismas"],
+      "plantillas": ["geo-prisma-piramide", "geo-troncos-prismas", "solidos", "ampliadora"],
       "investigacion": "docs/investigacion/geometria-ideas-erroneas.md"
     },
     {
@@ -277,7 +276,7 @@
       "potencial_visual": "alto",
       "grado": 5,
       "requiere": ["geometria.prisma-y-piramide", "geometria.longitud-y-areas-circulares"],
-      "plantillas": ["ampliadora", "solidos", "geo-revolucion"],
+      "plantillas": ["geo-cilindro-cono-esfera", "geo-revolucion", "solidos", "ampliadora"],
       "investigacion": "docs/investigacion/geometria-ideas-erroneas.md"
     },
     {

@@ -358,7 +358,7 @@
       "potencial_visual": "alto",
       "grado": 5,
       "requiere": ["fisica.magnetismo"],
-      "plantillas": ["induccion", "induccion-flujo"],
+      "plantillas": ["fis-induccion", "induccion", "induccion-flujo"],
       "investigacion": "docs/investigacion/electromagnetismo-moderna-ideas-erroneas.md"
     },
     {
@@ -392,7 +392,7 @@
       "potencial_visual": "alto",
       "grado": 5,
       "requiere": ["fisica.magnitudes-y-vectores"],
-      "plantillas": ["optica-lente-delgada", "optica-espejo-esferico", "refraccion-snell", "ondas-electromagneticas"],
+      "plantillas": ["fis-optica", "optica-lente-delgada", "optica-espejo-esferico", "refraccion-snell", "ondas-electromagneticas"],
       "investigacion": "docs/investigacion/optica-ideas-erroneas.md"
     },
     {
