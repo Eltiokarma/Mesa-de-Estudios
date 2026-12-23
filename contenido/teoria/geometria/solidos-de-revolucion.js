@@ -87,10 +87,11 @@
   }
   // Las opciones: la correcta y los errores que dan un valor distinto; siempre 4 si se puede. Un distractor a menos del
   // 2 % de la correcta, repetido o no positivo se deja fuera.
-  function ops(correcta, distractores, fmt = x => pi(x), n = 4) {
+  // Devuelve todas las alternativas válidas (con su valor en _v); conCuatro elige después las tres que van.
+  function ops(correcta, distractores, fmt = x => pi(x), n = Infinity) {
     const cv = typeof correcta === 'object' ? correcta : { valor: correcta, texto: fmt(correcta) };
     const vistos = new Set([cv.texto]);
-    const out = [{ id: 'c', texto: cv.texto, correcta: true }];
+    const out = [{ id: 'c', texto: cv.texto, correcta: true, _v: cv.valor }];
     for (const d of distractores) {
       if (d.valor !== undefined && cv.valor !== undefined) {
         if (!Number.isFinite(d.valor) || d.valor <= 0) continue;
@@ -99,15 +100,30 @@
       const txt = d.texto || fmt(d.valor);
       if (vistos.has(txt)) continue;
       vistos.add(txt);
-      out.push({ id: d.id, texto: txt, error: d.error, siFuera: d.siFuera });
+      out.push({ id: d.id, texto: txt, error: d.error, siFuera: d.siFuera, _v: d.valor });
     }
     return out.slice(0, n);
+  }
+  // Tres distractores elegidos para que la correcta no se adivine por tamaño (auditoría, 23 dic): se sortea cuántos quedan
+  // por debajo de la correcta, con pesos 15 %, 35 %, 35 % y 15 % (la mayor o la menor, menos a menudo que en medio, y
+  // ninguna posición por encima del 35 % o 40 % en la idea), entre los repartos que el caso permite.
+  const PESOS_RANGO = [0.15, 0.35, 0.35, 0.15];
+  function elegirTres(opciones, r) {
+    const [c, ...ds] = opciones, sin = o => { const x = Object.assign({}, o); delete x._v; return x; };
+    if (!Number.isFinite(c._v) || ds.some(d => !Number.isFinite(d._v))) return [c, ...ds.slice(0, 3)].map(sin);
+    const bajo = ds.filter(d => d._v < c._v), alto = ds.filter(d => d._v > c._v);
+    const posibles = [0, 1, 2, 3].filter(t => bajo.length >= t && alto.length >= 3 - t);
+    let x = r() * posibles.reduce((a, t) => a + PESOS_RANGO[t], 0), t = posibles[posibles.length - 1];
+    for (const k of posibles) { x -= PESOS_RANGO[k]; if (x < 0) { t = k; break; } }
+    const tomar = (l, m) => { const q = l.slice(), out = []; while (out.length < m) out.push(q.splice(r.ent(0, q.length - 1), 1)[0]); return out; };
+    const elegidos = new Set([...tomar(bajo, t), ...tomar(alto, 3 - t)]);
+    return [c, ...ds.filter(d => elegidos.has(d))].map(sin);
   }
   // «Ahora tú» no repite un ejemplo de su idea ni la predicción: firma de números y pregunta.
   const firmaDe = t => { const q = Kit.plano(t); return `${(q.match(/\d+(?:,\d+)?/g) || []).join(' ')}|${((q.match(/¿[^?]*\?/g) || []).pop() || '').replace(/\d+(?:,\d+)?/g, '#')}`; };
   const firmasDe = (ejs, mas = []) => new Set(ejs.map(e => firmaDe(e.enunciado)).concat(mas.map(firmaDe)));
   function conCuatro(caso, r, vetadas) {
-    for (let i = 0; i < 400; i++) { const c = caso(r); if (c && c.opciones.length >= 4 && !(vetadas && vetadas.has(firmaDe(c.pregunta)))) return c; }
+    for (let i = 0; i < 400; i++) { const c = caso(r); if (c && c.opciones.length >= 4 && !(vetadas && vetadas.has(firmaDe(c.pregunta)))) return Object.assign(c, { opciones: elegirTres(c.opciones, r) }); }
     throw new Error(`${caso.name}: no salieron cuatro opciones distintas`);
   }
   const pt = (id, p, o = {}) => Object.assign({ id, x: p[0], y: p[1], z: p[2] }, o);
@@ -123,6 +139,12 @@
   const enT = (y, r, t) => [r * Math.cos(t), y, r * Math.sin(t)];
   // Escala de una figura: el mayor de (ancho, alto) del sólido entra en «lugar» unidades del lienzo.
   const escalaDe = (ancho, alto, lugar = 3.6) => lugar / Math.max(ancho, alto * 1.05);
+  // La altura de un cono o un tronco, rotulada en una cota turquesa por fuera del sólido, a su izquierda (adentro, el
+  // borde inclinado cruzaba el rótulo: lector en frío, 23 dic).
+  function cotaAltura(d, p, x, y0, y1, texto) {
+    d.puntos.push(pt(p + 'Ha', [x, y0, 0], { sinPunto: true }), pt(p + 'Hb', [x, y1, 0], { sinPunto: true }));
+    d.segmentos.push({ de: p + 'Ha', a: p + 'Hb', color: 'i', grosor: 'variable', texto, lado: 1 });
+  }
 
   // ======================= Idea 1: cilindro y tronco de cilindro =======================
   // Cambia: la altura de la lata · Permanece: el radio, 4 cm · Progresa: etiqueta y capacidad · Se reserva: el doble de
@@ -172,18 +194,20 @@
   }
   // Tronco de cilindro de radio r, generatriz menor g1 (a la izquierda) y mayor g2 (a la derecha); o.m: el eje con la
   // altura promedio (rótulo o.m); o.r, o.g1, o.g2: rótulos.
+  // o.k, o.dx, o.pre: escala, corrimiento e ids, para ponerlo junto a otras piezas (la regla de la idea 1).
   function tronCilFig(r, ga, gb, alt, o = {}) {
-    const k = escalaDe(2 * r, gb), R = r * k, y0 = -gb * k / 2, gm = (ga + gb) / 2 * k, dg = (gb - ga) / 2 * k;
-    const top = Array.from({ length: 49 }, (_, i) => { const t = 2 * Math.PI * i / 48; return [R * Math.cos(t), y0 + gm + dg * Math.cos(t), R * Math.sin(t)]; });
+    const k = o.k || escalaDe(2 * r, gb), R = r * k, y0 = o.y0 ?? -gb * k / 2, gm = (ga + gb) / 2 * k, dg = (gb - ga) / 2 * k, dx = o.dx || 0, p = o.pre || '';
+    const mov = q => [q[0] + dx, q[1], q[2]];
+    const top = Array.from({ length: 49 }, (_, i) => { const t = 2 * Math.PI * i / 48; return mov([R * Math.cos(t), y0 + gm + dg * Math.cos(t), R * Math.sin(t)]); });
     const d = { alt, tresD: TD, vista: { x: [-2.4, 2.4], y: [-2.2, 2.2] },
-      puntos: [pt('O', [0, y0, 0], { sinPunto: true }), pt('Ra', [R, y0, 0], { sinPunto: true }), pt('L0', [-R, y0, 0], { sinPunto: true }), pt('L1', [-R, y0 + ga * k, 0], { sinPunto: true }),
-        pt('D0', [R, y0, 0], { sinPunto: true }), pt('D1', [R, y0 + gb * k, 0], { sinPunto: true }), pt('M1', [0, y0 + gm, 0], { sinPunto: true })],
-      curvas: [{ puntos: circ(y0, R), atras: true }, { puntos: top }],
-      regiones: [{ puntos: circ(y0, R), color: 'o', opacidad: 0.1, sinBorde: true }],
-      segmentos: [{ de: 'L0', a: 'L1', grosor: 'variable', texto: o.g1, lado: 1 }, { de: 'D0', a: 'D1', grosor: 'variable', texto: o.g2 }],
+      puntos: [pt(p + 'O', mov([0, y0, 0]), { sinPunto: true }), pt(p + 'Ra', mov([R, y0, 0]), { sinPunto: true }), pt(p + 'L0', mov([-R, y0, 0]), { sinPunto: true }), pt(p + 'L1', mov([-R, y0 + ga * k, 0]), { sinPunto: true }),
+        pt(p + 'D0', mov([R, y0, 0]), { sinPunto: true }), pt(p + 'D1', mov([R, y0 + gb * k, 0]), { sinPunto: true }), pt(p + 'M1', mov([0, y0 + gm, 0]), { sinPunto: true })],
+      curvas: [{ puntos: circ(y0, R).map(mov), atras: true }, { puntos: top }],
+      regiones: [{ puntos: circ(y0, R).map(mov), color: 'o', opacidad: 0.1, sinBorde: true }],
+      segmentos: [{ de: p + 'L0', a: p + 'L1', grosor: 'variable', texto: o.g1, lado: o.ladoG1 ?? 1 }, { de: p + 'D0', a: p + 'D1', grosor: 'variable', texto: o.g2 }],
       rotulos: [] };
-    if (o.r !== undefined) { d.segmentos.push({ de: 'O', a: 'Ra', color: 'o', discontinua: true }); if (o.r) d.rotulos.push(rotRadio(o.r, R, y0)); }
-    if (o.m !== undefined) d.segmentos.push({ de: 'O', a: 'M1', color: 'i', discontinua: true, texto: o.m || undefined, desde: o.mDesde });
+    if (o.r !== undefined) { d.segmentos.push({ de: p + 'O', a: p + 'Ra', color: 'o', discontinua: true }); if (o.r) d.rotulos.push(rotRadio(o.r, R, y0, dx)); }
+    if (o.m !== undefined) d.segmentos.push({ de: p + 'O', a: p + 'M1', color: 'i', discontinua: true, texto: o.m || undefined, desde: o.mDesde });
     return d;
   }
 
@@ -279,7 +303,7 @@
       enunciado: 'En un vaso cilíndrico de 5 cm de radio, con agua, se hunde por completo un cubo de 5 cm de arista y no se derrama nada. ¿Cuánto sube el agua?',
       datos: [D_V, 'Volumen del cubo de arista a: a³.'],
       alternativas: ['1/π cm', '5 cm', '25/π cm', '5/π cm'],
-      solucion: [{ texto: 'El agua sube lo que ocupa el cubo de 5 cm de arista, que tiene 125 cm³. Ese volumen es un cilindro de agua de radio 5 cm y altura s:', ecuacion: junto(['π · ', dO('5'), '² · s = 125', FL, 's = ', { frac: ['125', '25π'] }, ' = ', dF('5/π cm')]) },
+      solucion: [{ texto: 'El agua sube lo que ocupa el cubo de 5 cm de arista, que tiene 125 cm³. Ese volumen es un cilindro de agua de radio 5 cm, y su altura h es lo que sube:', ecuacion: junto(['π · ', dO('5'), '² · ', dI('h'), ' = 125', FL, dI('h'), ' = ', { frac: ['125', '25π'] }, ' = ', dF('5/π cm')]) },
         { texto: '5 cm olvida el π de la base; 25/π cm divide entre π · 5 y no entre π · 5²; 1/π cm divide entre π · 5³.' }],
       respuesta: [dF('5/π cm'), ', unos 1,6 cm'] },
     { nivel: 3, titulo: 'La etiqueta abierta',
@@ -385,7 +409,7 @@
       ], x => `${f(x)} L`),
       solucion: { texto: `El volumen es π · ${rr}² · ${h} ≈ ${f(cc)} cm³. En litros:`, ecuacion: junto([`${f(cc)} ÷ 1000 ≈ `, dF(`${f(L)} L`)]) } };
   }
-  const PRED1 = 'Otra lata tiene la misma altura que la del juego y el doble de radio. ¿Cuántas veces le cabe la leche de la primera?';
+  const PRED1 = 'Dos latas miden 10 cm de alto. La primera tiene 4 cm de radio, como la del juego; la otra, el doble de radio. ¿Cuántas veces le cabe a la otra la leche de la primera?';
   function resuelveCil(s) {
     const r = azar(s + 900);
     if (s % 2 === 0) {
@@ -422,12 +446,13 @@
 
   // En el mundo (idea 1). Wikipedia, «Drum (container)», que cita ISO 15750: el cilindro de 200 L mide por fuera 584 mm
   // de diámetro en los aros y 876 mm de alto; esas medidas dan unos 218,7 L, y por eso se llena a unos 200 L (cotejado
-  // con el buscador el 23 dic 2026). La cuenta de la pregunta la hace el código.
+  // con el buscador el 23 dic 2026; el auditor lo volvió a cotejar el 23 dic: 584 mm, 597 mm en los rebordes, 876 mm y
+  // 218,7 L). Con 58 cm y 88 cm por fuera, base por altura da unos 232 L: el texto ya no dice que esa cuenta dé 218 L.
   const MUNDO_CIL = {
     hecho: 'El cilindro de 200 litros no se llena hasta arriba',
     parrafos: [
-      'En muchas casas del Perú el agua se guarda en cilindros de 200 litros. Por fuera miden unos 58 cm de ancho y 88 cm de alto, y la norma ISO 15750 fija sus medidas.',
-      'Con base por altura, ese tambor encierra unos 218 litros, pero se vende como de 200 litros. La diferencia es el aire que se deja arriba, para que el agua no rebalse al moverlo.',
+      'En muchas casas del Perú el agua se guarda en cilindros de 200 litros. Por fuera miden unos 58 cm de ancho y 88 cm de alto; la norma ISO 15750 fija lo mínimo que les debe caber.',
+      'Llenos hasta el borde, les caben unos 218 litros, pero se venden como de 200 litros. La diferencia es el aire que se deja arriba, para que el agua no rebalse al moverlo. Con las medidas de afuera, base por altura da algo más: las paredes y los aros también ocupan lugar.',
     ],
     figura: fig(cilFig(29, 88, 'Un cilindro para guardar agua, de unos 58 cm de ancho y 88 cm de alto.', { tapa: true, h: '88 cm' })),
     pregunta: {
@@ -479,11 +504,11 @@
     },
     predice: {
       pregunta: PRED1,
-      datos: ['La lata del juego: 4 cm de radio y 10 cm de alto.', 'La otra lata: 8 cm de radio y 10 cm de alto.', 'Área de un círculo de 4 cm de radio: 16π cm².'],
+      datos: ['La primera lata: 4 cm de radio y 10 cm de alto.', 'La otra lata: 8 cm de radio y 10 cm de alto.', 'Área de un círculo de 4 cm de radio: 16π cm².'],
       voz: 'En el juego el radio no cambiaba. Ahora sí.',
       opciones: [
         { id: 'c', texto: 'Cuatro veces', correcta: true },
-        { id: 'lin', texto: 'Dos veces, como el radio', error: 'G-LIN', siFuera: 'Es cierto que el radio se duplica y que la altura no cambia. Pero la base crece en dos direcciones a la vez: es más ancha y más honda, y su área no es solo el doble.' },
+        { id: 'lin', texto: 'Dos veces, como el radio', error: 'G-LIN', siFuera: 'Es cierto que el radio se duplica y que la altura no cambia. Pero la base crece en dos direcciones a la vez, de lado a lado y de adelante atrás, y su área no es solo el doble.' },
         { id: 'tod', texto: 'Ocho veces, porque la lata creció', error: 'G-TOD', siFuera: 'Bien visto que crece más que el radio. Pero ocho sería si también se duplicara la altura, y aquí la altura es la misma.' },
         { id: 'igual', texto: 'Lo mismo, porque tienen la misma altura', error: 'G-CONST', siFuera: 'La altura sí es la misma, y en el juego lo que cabe dependía de ella. Pero también depende de la base, y esta base es mucho más ancha.' },
       ],
@@ -518,8 +543,10 @@
         { llave: junto([dF('V'), ' = π', { sup: [dO('r'), '2'] }, ' · ', { frac: [[g1, ' + ', g2], '2'] }]), nota: 'tronco de cilindro' }],
       condicion: 'el cilindro es recto, con las generatrices perpendiculares a las bases, y el corte inclinado no toca la base de abajo; en un cilindro inclinado, la altura es la distancia entre las bases y no la generatriz.',
       voz: 'El radio va al cuadrado; la altura, una vez.',
-      dibujo: fig(Object.assign({ alt: 'Un cilindro de radio r y altura h y, a su lado, su pared abierta: un rectángulo de 2πr de largo y h de ancho.', tresD: TD, vista: { x: [-3.2, 3.2], y: [-1.4, 1.4] } },
-        junta(cilPartes(1, 1.7, { k: 0.7, dx: -2.4, r: 'r', h: 'h', hIzq: true }), etiquetaAbierta(1, 1.7, 0.7, -1.35, { largo: '2πr', alto: 'h' })))),
+      // Con el tronco de cilindro a la derecha: sin él, g₁ y g₂ de la fórmula no se veían en ningún lado (lector en frío).
+      dibujo: fig(Object.assign({ alt: 'Un cilindro de radio r y altura h y, a su lado, su pared abierta: un rectángulo de 2πr de largo y h de ancho. A la derecha, un tronco de cilindro cortado en diagonal, con su generatriz menor g₁ y la mayor g₂.', tresD: TD, vista: { x: [-3.2, 6.4], y: [-1.4, 1.4] } },
+        junta(cilPartes(1, 1.7, { k: 0.7, dx: -2.4, r: 'r', h: 'h', hIzq: true }), etiquetaAbierta(1, 1.7, 0.7, -1.35, { largo: '2πr', alto: 'h' }),
+          (({ puntos, curvas, regiones, segmentos, rotulos }) => ({ puntos, curvas, regiones, segmentos, rotulos }))(tronCilFig(1, 1.6, 2.6, '', { k: 0.6, dx: 5.4, y0: -0.8, pre: 't', g1: 'g₁', g2: 'g₂' }))))),
     },
     mundo: MUNDO_CIL,
     resuelve: { pieza: GF, generar: resuelveCil },
@@ -543,7 +570,7 @@
     curvas: [{ puntos: circ(y0, R).map(mov), atras: true }], regiones: [], rotulos: [],
     segmentos: [{ de: p + 'V', a: p + 'T2', grosor: 'contorno' }, { de: p + 'V', a: p + 'T', grosor: o.g !== undefined ? 'variable' : 'contorno', texto: o.g || undefined }] };
     if (o.base) d.regiones.push({ puntos: circ(y0, R).map(mov), color: 'o', opacidad: 0.14, sinBorde: true });
-    if (o.h !== undefined) { d.segmentos.push({ de: p + 'V', a: p + 'O', color: 'i', discontinua: true, grosor: 'variable' }); if (o.h) d.rotulos.push({ x: dx - 0.1, y: y0 + H * 0.45, texto: o.h, color: 'i', ancla: 'end' }); }
+    if (o.h !== undefined) { d.segmentos.push({ de: p + 'V', a: p + 'O', color: 'i', discontinua: true, grosor: 'variable' }); if (o.h) cotaAltura(d, p, dx - R - 0.3, y0, ya, o.h); }
     if (o.r !== undefined) { d.segmentos.push({ de: p + 'O', a: p + 'Ra', color: 'o', discontinua: true }); if (o.r) d.rotulos.push(rotRadio(o.r, R, y0, dx)); }
     return d;
   }
@@ -551,15 +578,17 @@
     return Object.assign({ alt, tresD: TD, vista: o.vista || { x: [-2.4, 2.4], y: [-2.2, 2.2] } }, conoPartes(r, h, o));
   }
   // Tronco de cono a escala: base mayor R abajo, menor r arriba, altura h. La silueta es la del cono completo.
+  // o.bocaArriba: la base mayor va arriba (una maceta o un balde, como en su enunciado); si no, abajo.
   function troncoPartes(Rm, rm, h, o = {}) {
     const k = o.k || escalaDe(2 * Rm, h), A = Rm * k, a = rm * k, H = h * k, y0 = o.y0 ?? -H / 2, y1 = y0 + H, p = o.pre || '', dx = o.dx || 0;
-    const t = tangente(y0, y0 + H * Rm / (Rm - rm), A), mov = q => [q[0] + dx, q[1], q[2]];
-    const d = { puntos: [pt(p + 'O', mov([0, y0, 0]), { sinPunto: true }), pt(p + 'O1', mov([0, y1, 0]), { sinPunto: true }), pt(p + 'Ra', mov([A, y0, 0]), { sinPunto: true }), pt(p + 'ra', mov([a, y1, 0]), { sinPunto: true }),
-      pt(p + 'T', mov(enT(y0, A, t)), { sinPunto: true }), pt(p + 'T2', mov(enT(y0, A, Math.PI - t)), { sinPunto: true }), pt(p + 'U', mov(enT(y1, a, t)), { sinPunto: true }), pt(p + 'U2', mov(enT(y1, a, Math.PI - t)), { sinPunto: true })],
-    curvas: [{ puntos: circ(y0, A).map(mov), atras: true }, { puntos: circ(y1, a).map(mov) }], regiones: [], rotulos: [],
+    const up = !!o.bocaArriba, yA = up ? y1 : y0, ya = up ? y0 : y1;   // altura de la base mayor (A) y de la menor (a)
+    const t = tangente(yA, yA + (ya - yA) * Rm / (Rm - rm), A), mov = q => [q[0] + dx, q[1], q[2]];
+    const d = { puntos: [pt(p + 'O', mov([0, yA, 0]), { sinPunto: true }), pt(p + 'O1', mov([0, ya, 0]), { sinPunto: true }), pt(p + 'Ra', mov([A, yA, 0]), { sinPunto: true }), pt(p + 'ra', mov([a, ya, 0]), { sinPunto: true }),
+      pt(p + 'T', mov(enT(yA, A, t)), { sinPunto: true }), pt(p + 'T2', mov(enT(yA, A, Math.PI - t)), { sinPunto: true }), pt(p + 'U', mov(enT(ya, a, t)), { sinPunto: true }), pt(p + 'U2', mov(enT(ya, a, Math.PI - t)), { sinPunto: true })],
+    curvas: up ? [{ puntos: circ(y0, a).map(mov), atras: true }, { puntos: circ(y1, A).map(mov) }] : [{ puntos: circ(y0, A).map(mov), atras: true }, { puntos: circ(y1, a).map(mov) }], regiones: [], rotulos: [],
     segmentos: [{ de: p + 'U2', a: p + 'T2', grosor: 'contorno' }, { de: p + 'U', a: p + 'T', grosor: o.g !== undefined ? 'variable' : 'contorno', texto: o.g || undefined }] };
-    if (o.h !== undefined) { d.segmentos.push({ de: p + 'O1', a: p + 'O', color: 'i', discontinua: true, grosor: 'variable' }); if (o.h) d.rotulos.push({ x: dx - 0.1, y: y0 + H * 0.45, texto: o.h, color: 'i', ancla: 'end' }); }
-    if (o.R !== undefined) { d.segmentos.push({ de: p + 'O', a: p + 'Ra', color: 'o', discontinua: true }); if (o.R) d.rotulos.push(rotRadio(o.R, A, y0, dx)); }
+    if (o.h !== undefined) { d.segmentos.push({ de: p + 'O1', a: p + 'O', color: 'i', discontinua: true, grosor: 'variable' }); if (o.h) cotaAltura(d, p, dx - A - 0.3, y0, y1, o.h); }
+    if (o.R !== undefined) { d.segmentos.push({ de: p + 'O', a: p + 'Ra', color: 'o', discontinua: true }); if (o.R) d.rotulos.push(o.bocaArriba ? Object.assign(rotRadio(o.R, A, yA, dx), { z: -(A * 0.87 + 0.75) }) : rotRadio(o.R, A, yA, dx)); }   // boca arriba: el rótulo de la boca, por detrás (arriba), lejos del borde inclinado
     if (o.r !== undefined) d.segmentos.push({ de: p + 'O1', a: p + 'ra', color: 'o', discontinua: true, texto: o.r || undefined });
     return d;
   }
@@ -639,7 +668,7 @@
         { texto: 'El tronco es lo que queda:', ecuacion: junto([dF('V'), ' = 144π − 18π = ', dF('126π cm³')]) }],
       respuesta: [dF('126π cm³')] },
     { nivel: 2, titulo: 'Una maceta en litros',
-      figura: fig(troncoFigura(15, 10, 24, 'Una maceta con forma de tronco de cono: 30 cm de diámetro arriba, 20 cm abajo y 24 cm de alto. Se dibuja con la boca abajo.', { R: '15 cm', r: '10 cm', h: '24 cm' })),
+      figura: fig(troncoFigura(15, 10, 24, 'Una maceta con forma de tronco de cono: 30 cm de diámetro arriba, 20 cm abajo y 24 cm de alto, con la boca arriba.', { bocaArriba: true, R: '15 cm', r: '10 cm', h: '24 cm' })),
       enunciado: 'Una maceta tiene forma de tronco de cono: 30 cm de diámetro en la boca, 20 cm en el fondo y 24 cm de alto. ¿Cuántos litros de tierra le caben, más o menos?',
       datos: [D_VT, D_LITRO, D_PI],
       solucion: [{ texto: 'Los radios son 15 cm y 10 cm:', ecuacion: junto(['15² + 15 · 10 + 10² = 475']) },
@@ -720,7 +749,8 @@
         diam ? { id: 'diam', valor: 4 * V, error: 'G-RAD', siFuera: `Usaste el diámetro, ${2 * rr} cm, como radio: la base sale cuatro veces mayor, ${pi(4 * V)} cm³.` }
           : { id: 'sinc', valor: rr * h / 3, error: 'GE19', siFuera: `El radio va al cuadrado: π · ${rr}², no π · ${rr}. Sin elevar sale ${pi(rr * h / 3)} cm³.` },
         { id: 'sinc2', valor: rr * h / 3, error: 'GE19', siFuera: `El radio va al cuadrado: π · ${rr}², no π · ${rr}. Sin elevar sale ${pi(rr * h / 3)} cm³.` },
-      ], x => `${pi(x)} cm³`),
+        diam ? null : { id: 'cuarto', valor: V / 4, error: 'G-RAD', siFuera: `Partiste el radio entre 2, como si ${rr} cm fuera el diámetro: la base sale cuatro veces menor, ${pi(V / 4)} cm³. Te dieron el radio.` },
+      ].filter(Boolean), x => `${pi(x)} cm³`),
       solucion: { texto: diam ? `Con el radio, ${rr} cm:` : 'Un tercio de base por altura:', ecuacion: junto([dF('V'), ` = π · ${rr}² · ${h} ÷ 3 = `, dF(`${pi(V)} cm³`)]) } };
   }
   function casoPitagoras(r) {
@@ -731,10 +761,14 @@
     const malos = pide === 'g'
       ? [{ id: 'suma', valor: rr + h, error: 'G-ALT', siFuera: `Sumaste los catetos: ${rr} + ${h} = ${rr + h} cm. Se suman sus cuadrados y se saca la raíz.` },
         { id: 'h', valor: h, error: 'G-ALT', siFuera: `${h} cm es la altura, que va por dentro. La generatriz va por el borde y es más larga.` },
-        { id: 'resta', valor: Math.abs(h - rr), error: 'G-ALT', siFuera: `La generatriz es la hipotenusa: es más larga que el radio y que la altura, no su diferencia, ${Math.abs(h - rr)} cm.` }]
+        { id: 'resta', valor: Math.abs(h - rr), error: 'G-ALT', siFuera: `La generatriz es la hipotenusa: es más larga que el radio y que la altura, no su diferencia, ${Math.abs(h - rr)} cm.` },
+        { id: 'r', valor: rr, error: 'G-ALT', siFuera: `${rr} cm es el radio de la base. La generatriz va del vértice al borde y es más larga que el radio.` },
+        { id: 'sinraiz', valor: c * c, error: 'G-ALT', siFuera: `${c * c} es g², la suma de los cuadrados: falta sacar la raíz.` }]
       : [{ id: 'resta', valor: c - o1, error: 'G-ALT', siFuera: `Restaste sin cuadrados: ${c} − ${o1} = ${c - o1}. Se restan los cuadrados y se saca la raíz.` },
         { id: 'suma', valor: Math.sqrt(c * c + o1 * o1), texto: `√${c * c + o1 * o1} cm`, error: 'G-ALT', siFuera: `Sumaste los cuadrados y sale √${c * c + o1 * o1}, pero la generatriz ya es la hipotenusa: ${c}² − ${o1}², no ${c}² + ${o1}².` },
-        { id: 'g', valor: c, error: 'G-ALT', siFuera: `${c} cm es la generatriz, el borde. Lo que piden es un cateto, más corto.` }];
+        { id: 'g', valor: c, error: 'G-ALT', siFuera: `${c} cm es la generatriz, el borde. Lo que piden es un cateto, más corto.` },
+        { id: 'sinraiz', valor: val * val, error: 'G-ALT', siFuera: `${val * val} es el cuadrado de lo que piden: falta sacar la raíz.` },
+        { id: 'otro', valor: o1, error: 'G-ALT', siFuera: `${o1} cm es el otro dato que te dieron, no lo que piden. Sale de restar los cuadrados: ${c}² − ${o1}².` }];
     const nomLetra = { h: dI('h'), r: dO('r') }[pide];
     return { pregunta: `Un cono tiene ${dado}. ¿Cuánto mide ${nom}?`,
       datos: [D_G],
@@ -750,6 +784,8 @@
         { id: 'sinRr', valor: h * (Rm * Rm + rm * rm) / 3, error: 'GE-REV-TRONCO', siFuera: `Olvidaste el término del medio, ${Rm} · ${rm}: el paréntesis tiene tres sumandos. Sin él sale ${pi(h * (Rm * Rm + rm * rm) / 3)} cm³.` },
         { id: 'cuad', valor: h * (Rm + rm) ** 2 / 3, error: 'GE-REV-TRONCO', siFuera: `Usaste (${Rm} + ${rm})² = ${(Rm + rm) ** 2} y sale ${pi(h * (Rm + rm) ** 2 / 3)} cm³; el paréntesis es R² + Rr + r² = ${P}.` },
         { id: 'prom', valor: h * ((Rm + rm) / 2) ** 2, error: 'GE-REV-TRONCO', siFuera: `Tomaste un cilindro con el radio promedio, ${f((Rm + rm) / 2)} cm: sale ${pi(h * ((Rm + rm) / 2) ** 2)} cm³, un poco menos que el tronco.` },
+        { id: 'bases', valor: h * (Rm * Rm + rm * rm) / 2, error: 'GE-REV-TRONCO', siFuera: `Promediaste las dos bases y multiplicaste por la altura: sale ${pi(h * (Rm * Rm + rm * rm) / 2)} cm³, un poco más que el tronco. Eso no vale para un tronco de cono.` },
+        { id: 'chica', valor: h * rm * rm, error: 'GE-REV-TRONCO', siFuera: `Usaste solo la base chica, de ${rm} cm, como en un cilindro: sale ${pi(h * rm * rm)} cm³, que se queda corto.` },
       ], x => `${pi(x)} cm³`),
       solucion: { texto: `El paréntesis: ${Rm}² + ${Rm} · ${rm} + ${rm}² = ${P}.`, ecuacion: junto([dF('V'), ` = π · ${h} ÷ 3 · ${P} = `, dF(`${pi(V)} cm³`)]) } };
   }
@@ -774,10 +810,19 @@
         { id: 'solo', valor: rr * rr * H, error: 'GE-REV2', siFuera: `${pi(rr * rr * H)} m³ es solo el cilindro: falta el techo.` },
         { id: 'mitad', valor: rr * rr * H + rr * rr * h / 2, error: 'G-MED', siFuera: `El techo es un tercio de su cilindro, no la mitad: con la mitad sale ${pi(rr * rr * H + rr * rr * h / 2)} m³.` },
         { id: 'sinc', valor: rr * rr * H + rr * h / 3, error: 'GE19', siFuera: `En el techo, el radio va al cuadrado; sin elevar sale ${pi(rr * rr * H + rr * h / 3)} m³.` },
+        { id: 'todo3', valor: rr * rr * (H + h) / 3, error: 'G-BASE', siFuera: `El tercio es solo del techo, que es el cono. El cilindro va entero: dividiendo todo el silo entre 3 sale ${pi(rr * rr * (H + h) / 3)} m³.` },
       ], x => `${pi(x)} m³`),
       solucion: { texto: 'El cilindro más el techo:', ecuacion: junto([`π · ${rr}² · ${H} + π · ${rr}² · ${h} ÷ 3 = `, dF(`${pi(V)} m³`)]) } };
   }
-  const PRED2 = 'Un cucurucho y un vaso tienen la misma base y la misma altura. ¿Cuántos cucuruchos llenos de agua hacen falta para llenar el vaso?';
+  // Predice de la idea 2 (auditoría, 23 dic): ya no pregunta cuántos cucuruchos llenan el vaso, porque el torno lo da en su
+  // lectura («1/3 del cilindro» con el triángulo) y en un reto, y «La región que gira» en otro. Ahora compara un tronco de
+  // cono con el cilindro del radio promedio (en el tronco de cilindro de la idea 1 el promedio sí valía). Ninguna mesa
+  // arma un tronco de radio 6: el torno llega a radio 3.
+  const PRED2 = 'Una maceta tiene forma de tronco de cono, con radios de 6 cm y 2 cm y 3 cm de alto. Un vaso cilíndrico tiene el radio promedio, 4 cm, y la misma altura. ¿A cuál le cabe más?';
+  const KP2 = 0.2;   // escala común de la maceta y el vaso de la Predice
+  const macetaYVaso = (alt, o = {}) => Object.assign({ alt, tresD: TD, vista: { x: [-3.2, 2.6], y: [-1.1, 1.1] } },
+    junta(troncoPartes(6, 2, 3, { k: KP2, dx: -1.2, bocaArriba: true, R: '6 cm', r: '2 cm', h: '3 cm' }), cilPartes(4, 3, { k: KP2, dx: 1.5, pre: 'b', r: '4 cm', h: '3 cm' })),
+    o.rotulos ? { rotulos: o.rotulos } : {});
   const MACETAS = [[12, 8, 15], [10, 5, 12], [9, 6, 10], [20, 10, 30], [14, 7, 9], [8, 4, 21]];
   const CONOS_G = [[9, 15], [8, 17], [12, 13], [7, 25], [15, 17], [12, 20]];
   function resuelveCono(s) {
@@ -786,7 +831,7 @@
       return {
         enunciado: `Una maceta tiene forma de tronco de cono: ${2 * Rm} cm de diámetro en la boca, ${2 * rm} cm en el fondo y ${h} cm de alto. ¿Cuántos litros de tierra le caben, más o menos?`,
         datos: [D_VT, D_LITRO, D_PI],
-        dibujo: fig(troncoFigura(Rm, rm, h, `Una maceta de ${2 * Rm} cm de diámetro en la boca, ${2 * rm} cm en el fondo y ${h} cm de alto, dibujada con la boca abajo.`, { R: `${Rm} cm`, r: `${rm} cm`, h: `${h} cm` })),
+        dibujo: fig(troncoFigura(Rm, rm, h, `Una maceta de ${2 * Rm} cm de diámetro en la boca, ${2 * rm} cm en el fondo y ${h} cm de alto, con la boca arriba.`, { bocaArriba: true, R: `${Rm} cm`, r: `${rm} cm`, h: `${h} cm` })),
         pasos: [
           { tipo: 'pide', texto: 'Piden lo que cabe en un cono al que le falta la punta: el volumen de un tronco de cono, en litros.' },
           { tipo: 'datos', texto: `Los radios son la mitad de los diámetros: ${Rm} cm y ${rm} cm. La altura es ${h} cm.` },
@@ -870,35 +915,35 @@
     },
     predice: {
       pregunta: PRED2,
-      datos: ['El cucurucho y el vaso: 3 cm de radio y 8 cm de alto.', 'Lo que cabe en el vaso: π · 3² · 8 = 72π cm³.'],
-      voz: 'En el juego no viste volúmenes. Piensa en las formas.',
+      datos: ['La maceta: radios de 6 cm y 2 cm, y 3 cm de alto.', 'El vaso: 4 cm de radio y 3 cm de alto. Le caben π · 4² · 3 = 48π cm³.'],
+      voz: 'No viste volúmenes. ¿Qué gana la parte ancha y qué pierde la angosta?',
       opciones: [
-        { id: 'c', texto: 'Tres', correcta: true },
-        { id: 'med', texto: 'Dos: el cono es medio cilindro', error: 'G-MED', siFuera: 'Visto de frente, el cono es un triángulo y ocupa la mitad del rectángulo del vaso. Pero el sólido se angosta en todas las direcciones, no solo de lado.' },
-        { id: 'base', texto: 'Uno: tienen la misma base y altura', error: 'G-BASE', siFuera: 'Es verdad que comparten la base y la altura. Pero el cucurucho se angosta hasta la punta, y el vaso sigue igual de ancho hasta arriba.' },
-        { id: 'dep', texto: 'Depende de lo alto que sean', error: 'G-CONST', siFuera: 'Parece que un cono alto se parecería más a su vaso. Pero si los dos crecen juntos en altura, crecen igual: la comparación no cambia.' },
+        { id: 'c', texto: 'A la maceta, un poco más', correcta: true },
+        { id: 'prom', texto: 'Les cabe lo mismo: el radio promedio compensa', error: 'GE-REV-TRONCO', siFuera: 'En el tronco de cilindro el promedio sí valía, porque la altura crece pareja. Aquí lo que crece parejo es el radio, y el radio va al cuadrado: la parte ancha gana más de lo que pierde la angosta.' },
+        { id: 'vaso', texto: 'Al vaso, porque la maceta se angosta abajo', error: 'G-BASE', siFuera: 'Es cierto que abajo la maceta es más angosta que el vaso. Pero arriba es más ancha, y como el radio va al cuadrado, lo que gana arriba pesa más.' },
+        { id: 'doble', texto: 'A la maceta, el doble', error: 'G-TOD', siFuera: 'Bien que a la maceta le cabe más. Pero solo es más ancha en la parte de arriba: la diferencia es chica, no el doble.' },
       ],
-      dibujo: fig(Object.assign({ alt: 'Un cucurucho y un vaso con la misma base, de 3 cm de radio, y la misma altura, 8 cm.', tresD: TD, vista: { x: [-3.2, 3.2], y: [-1.9, 1.9] } },
-        junta(conoPartes(3, 8, { k: 0.38, dx: -1.6, pre: 'a', r: '3 cm', h: '8 cm' }), cilPartes(3, 8, { k: 0.38, dx: 1.6, pre: 'b', r: '3 cm', h: '8 cm' })))),
-      revelar: fig(Object.assign({ alt: 'El agua de un cucurucho vaciada en el vaso llega a un tercio de su altura.', tresD: TD, vista: { x: [-3.2, 3.2], y: [-1.9, 1.9] } },
-        junta(conoPartes(3, 8, { k: 0.38, dx: -1.6, pre: 'a', r: '3 cm', h: '8 cm' }), cilPartes(3, 8, { k: 0.38, dx: 1.6, pre: 'b', r: '3 cm' }), aguaHasta(3, 8, 0.38, 1 / 3, 1.6)))),
-      coincide: 'Coincide: un cucurucho llena un tercio del vaso, 24π de 72π cm³.',
-      noCoincide: 'Revisemos: un cucurucho lleno llega a un tercio del vaso. Hacen falta tres.',
+      dibujo: fig(macetaYVaso('Una maceta en forma de tronco de cono, de radios 6 cm y 2 cm y 3 cm de alto, con la boca arriba, junto a un vaso de 4 cm de radio y 3 cm de alto.')),
+      revelar: fig(macetaYVaso('La maceta y el vaso: a la maceta le caben 52π cm³ y al vaso, 48π cm³.',
+        { rotulos: [{ x: -1.2, y: 0.75, texto: '52π cm³', color: 'f' }, { x: 1.5, y: 0.75, texto: '48π cm³', color: 'f' }] })),
+      coincide: 'Coincide: a la maceta le caben π · 3 ÷ 3 · (36 + 12 + 4) = 52π cm³, un poco más que los 48π cm³ del vaso.',
+      noCoincide: 'Revisemos: a la maceta le caben π · 3 ÷ 3 · (36 + 12 + 4) = 52π cm³, y al vaso, 48π cm³. Le cabe un poco más a la maceta.',
     },
     mira: {
       pieza: GF,
       datos: (() => {
         const k = 0.38, base = junta(conoPartes(3, 8, { k, r: '3 cm', h: '8 cm' }), cilPartes(3, 8, { k, pre: 'c' }));
-        return Object.assign({ alt: 'Un cono dentro de su cilindro. Después, una pirámide de 6 lados dentro del cono y su prisma dentro del cilindro; luego de 12 lados; al final, el agua de un cono llega a un tercio del cilindro.', tresD: TD, vista: { x: [-2.4, 2.4], y: [-1.9, 1.9] } },
-          junta(tramo(base, '', 0, 4), inscritos(6, 3, 8, k, 'p', 1, 1), inscritos(12, 3, 8, k, 'q', 2, 2), tramo(aguaHasta(3, 8, k, 1 / 3), 'w', 3, 4)));
+        const mv = macetaYVaso('', { rotulos: [{ x: -1.2, y: 0.75, texto: '52π cm³', color: 'f' }, { x: 1.5, y: 0.75, texto: '48π cm³', color: 'f' }] });
+        return Object.assign({ alt: 'Un cono dentro de su cilindro. Después, una pirámide de 6 lados dentro del cono y su prisma dentro del cilindro; luego de 12 lados; después, el agua de un cono llega a un tercio del cilindro. Al final, la maceta de la pregunta junto al vaso del radio promedio.', tresD: TD, vista: { x: [-3.2, 2.6], y: [-1.9, 1.9] } },
+          junta(tramo(base, '', 0, 3), inscritos(6, 3, 8, k, 'p', 1, 1), inscritos(12, 3, 8, k, 'q', 2, 2), tramo(aguaHasta(3, 8, k, 1 / 3), 'w', 3, 3), tramo(mv, 'm', 4, 4)));
       })(),
       voz: 'Una pirámide es un tercio de su prisma; el cono, también.',
       pasos: [
         { estado: { corte: 0 }, texto: 'El cucurucho cabe justo en el vaso: comparten la base y la altura.' },
         { estado: { corte: 1 }, texto: 'Dentro del cono cabe una pirámide de seis lados, y dentro del vaso, su prisma. Ya sabes que la pirámide es un tercio de su prisma.', ecuacion: junto(['pirámide = ', { frac: ['1', '3'] }, ' prisma']) },
         { estado: { corte: 2 }, texto: 'Con doce lados, la pirámide casi llena el cono y el prisma casi llena el vaso. La razón sigue siendo un tercio.' },
-        { estado: { corte: 3 }, texto: 'Con muchísimos lados, la pirámide es el cono: el cono es un tercio del cilindro. 72π ÷ 3 = 24π cm³: caben tres cucuruchos.', ecuacion: junto([dF('V'), ' = ', { frac: [['π', { sup: [dO('r'), '2'] }, dI('h')], '3'] }]) },
-        { estado: { corte: 4 }, texto: 'Un tronco de cono es un cono grande menos la punta que se le corta. Restando los dos volúmenes sale su fórmula.', ecuacion: junto([dF('V'), ' = ', { frac: [['π', dI('h')], '3'] }, '(', { sup: [dO('R'), '2'] }, ' + ', dO('R'), dO('r'), ' + ', { sup: [dO('r'), '2'] }, ')']) },
+        { estado: { corte: 3 }, texto: 'Con muchísimos lados, la pirámide es el cono: el cono es un tercio del cilindro de su misma base y altura. Su agua llega a un tercio del vaso.', ecuacion: junto([dF('V'), ' = ', { frac: [['π', { sup: [dO('r'), '2'] }, dI('h')], '3'] }]) },
+        { estado: { corte: 4 }, texto: 'Un tronco es un cono grande menos su punta. A la maceta le caben 52π cm³, más que los 48π cm³ del vaso: el radio va al cuadrado y la parte ancha pesa más.', ecuacion: junto([dF('V'), ' = ', { frac: [['π', dI('h')], '3'] }, '(', { sup: [dO('R'), '2'] }, ' + ', dO('R'), dO('r'), ' + ', { sup: [dO('r'), '2'] }, ')']) },
       ],
     },
     regla: {
@@ -932,17 +977,18 @@
       regiones: [{ puntos: [[cx, cy, 0], ...arco], color: o.color || 'h', opacidad: o.opacidad ?? 0.2, sinBorde: true }],
       curvas: [{ puntos: arco, color: o.colorArco, grosor: o.colorArco ? 'variable' : undefined },
         { puntos: Array.from({ length: 25 }, (_, i) => { const t = U.rad(de + (a - de) * i / 24); return [cx + ra * Math.cos(t), cy + ra * Math.sin(t), 0]; }), grosor: 'fino' }],
-      segmentos: [{ de: p + 'V', a: p + 'A' }, { de: p + 'V', a: p + 'B' }], rotulos: [] };
-    // El radio del sector, rotulado a un lado (sobre los radios chocaba con el ángulo).
-    if (o.g) d.rotulos.push({ x: Math.min(P1[0], cx - G0 * 0.75) - 0.12, y: cy + 0.05, texto: o.g, ancla: 'end' });
+      segmentos: [{ de: p + 'V', a: p + 'A', texto: o.g || undefined, lado: 1 }, { de: p + 'V', a: p + 'B' }], rotulos: [] };
+    // El radio del sector va rotulado sobre su borde recto de la izquierda, por fuera del sector (suelto, lo cruzaba la circunferencia
+    // punteada y no se sabía a qué segmento iba: lector en frío, 23 dic).
     if (o.circulo) d.curvas.push({ puntos: Array.from({ length: 73 }, (_, i) => { const t = U.rad(5 * i); return [cx + G0 * Math.cos(t), cy + G0 * Math.sin(t), 0]; }), discontinua: true, grosor: 'fino' });
-    if (o.th) d.rotulos.push({ x: cx, y: cy - ra - 0.4, texto: o.th });
+    if (o.th) d.rotulos.push({ x: cx, y: cy - ra - 0.3, texto: o.th });
     return d;
   }
   // Sector solo, en 2D, a escala de su radio: para los ejemplos.
+  // La vista sale del sector: uno de más de 180° sube por encima de su vértice (el de 288° se salía del recuadro).
   function sectorFigura(g, th, alt, o = {}) {
-    const k = 1.9 / g;
-    return Object.assign({ alt, tresD: { giro: 0, alza: 0 }, vista: { x: [-2.4, 2.4], y: [-2.2, 1.6] } }, sectorPartes(g, th, k, 0, 1.0, o));
+    const k = 1.9 / g, d = sectorPartes(g, th, k, 0, 1.0, o), ys = d.regiones[0].puntos.map(q => q[1]);
+    return Object.assign({ alt, tresD: { giro: 0, alza: 0 }, vista: { x: [-2.4, 2.4], y: [Math.min(...ys) - 0.7, Math.max(...ys) + 0.3] } }, d);
   }
   // El sector y, a su lado, el cono que arma (misma escala): r = g · θ/360.
   function sectorYCono(g, th, alt, o = {}) {
@@ -955,7 +1001,8 @@
     const G = g * Rm / (Rm - rm), Gc = G - g, th = 360 * Rm / G, k = 1.9 / G, cy = 1.0, de = 270 - th / 2, a = 270 + th / 2;
     const arc = (rad, n = 48) => Array.from({ length: n + 1 }, (_, i) => { const t = U.rad(de + (a - de) * i / n); return [rad * k * Math.cos(t), cy + rad * k * Math.sin(t)]; });
     const ext = arc(G), int = arc(Gc);
-    return { alt, vista: { x: [-2.4, 2.4], y: [-1.6, 1.6] },
+    const ys = ext.concat(int).map(q => q[1]);   // la vista sale del trozo de corona (uno de más de 180° sube)
+    return { alt, vista: { x: [-2.4, 2.4], y: [Math.min(-1.6, Math.min(...ys) - 0.3), Math.max(1.6, Math.max(...ys) + 0.3)] },
       puntos: [pt('A', ext[0], { sinPunto: true }), pt('B', int[0], { sinPunto: true }), pt('C', ext[48], { sinPunto: true }), pt('D', int[48], { sinPunto: true })],
       regiones: [{ puntos: [...ext, ...int.slice().reverse()], color: 'h', opacidad: 0.2, sinBorde: true }],
       curvas: [{ puntos: ext }, { puntos: int }],
@@ -1132,7 +1179,9 @@
       solucion: { texto: 'La parte curva y la base:', ecuacion: junto([AT, ` = π · ${rr} · ${g} + π · ${rr}² = `, dA(`${pi(T)} cm²`)]) } };
   }
   function casoCorona3(r) {
-    const rm = r.ent(2, 6), Rm = rm + r.ent(2, 6), g = r.ent(4, 12), A = (Rm + rm) * g;
+    // La generatriz es más larga que la diferencia de los radios: si no, el tronco no existe (auditoría, 23 dic: salían
+    // radios 8 y 3 con generatriz 4).
+    const rm = r.ent(2, 6), Rm = rm + r.ent(2, 6), g = r.ent(Rm - rm + 1, 12), A = (Rm + rm) * g;
     return { pregunta: `${r.de(['Una pantalla de lámpara', 'Un balde sin fondo', 'Un embudo de papel'])} es un tronco de cono sin tapas de radios ${Rm} cm y ${rm} cm y generatriz de ${g} cm. ¿Cuánto material tiene su pared?`,
       datos: [D_ALT],
       opciones: ops({ valor: A, texto: `${pi(A)} cm²` }, [
@@ -1187,7 +1236,7 @@
       'Una cáscara de naranja no se puede aplanar sin romperla. A la esfera le pasa lo mismo: no hay manera de extenderla sobre una mesa sin estirarla o rasgarla.',
       'El cono y el cilindro sí se abren sin deformarse. Por eso muchos mapas proyectan la Tierra sobre un cono de papel que la envuelve y después lo abren: el mapa queda dibujado en un sector circular.',
     ],
-    figura: fig(sectorYCono(10, 180, 'Un sector de medio círculo y el cono que forma al enrollarse.', { g: '10 cm' })),
+    figura: fig(sectorYCono(10, 252, 'Un sector de papel de 10 cm de radio y el cono que forma al enrollarse: así se abre el cono de un mapa.', { g: 'g' })),
     pregunta: {
       texto: 'Un cono de papel para un mapa tiene 10 cm de generatriz y 5 cm de radio. Abierto, ¿qué parte de un círculo es?',
       opciones: [
@@ -1245,7 +1294,15 @@
         { id: 'todo', texto: '144π cm², todo el círculo', error: 'GE-REV-SECTOR', siFuera: 'Bien que la cartulina sale del círculo de 12 cm. Pero el gorro usa solo el sector, y lo demás se recorta.' },
       ],
       dibujo: fig(sectorYCono(12, 120, 'El sector de 12 cm de radio y 120° junto al gorro de 4 cm de radio que forma.', { g: '12 cm', th: '120°', r: '4 cm', circulo: true })),
-      revelar: fig(sectorYCono(12, 120, 'El sector de 120° es un tercio del círculo de cartulina: 48π de 144π cm².', { g: '12 cm', th: '120°', r: '4 cm', circulo: true })),
+      // El círculo de cartulina partido en tres sectores iguales de 120°: el del gorro es uno de ellos.
+      revelar: fig((() => {
+        const d = sectorYCono(12, 120, 'El círculo de cartulina partido en tres sectores iguales de 120°: el del gorro es uno de los tres, 48π de 144π cm².', { g: '12 cm', th: '120°', r: '4 cm', circulo: true });
+        const k = 1.45 / 12, cx = -1.6, cy = 1.2, G0 = 12 * k;
+        d.puntos.push(pt('sT', [cx, cy + G0, 0], { sinPunto: true }));
+        d.segmentos.push({ de: 'sV', a: 'sT', discontinua: true, grosor: 'fino' });
+        d.rotulos.push({ x: cx, y: cy - G0 * 0.62, texto: '48π cm²', color: 'h' });
+        return d;
+      })()),
       coincide: 'Coincide: 120° es un tercio del círculo, y un tercio de 144π es 48π cm².',
       noCoincide: 'Revisemos: el sector de 120° es un tercio del círculo de 144π cm². Su área es 48π cm².',
     },
@@ -1295,7 +1352,9 @@
     const k = (o.lugar || 1.7) / R, Rk = R * k, ang = y => U.grados(Math.asin(Math.max(-1, Math.min(1, y / R))));
     const d = { alt, vista: o.vista || { x: [-2.6, 2.6], y: [-2.1, 2.1] }, puntos: [pt('O', [0, 0], { sinPunto: !o.centro })],
       circulos: [{ centro: 'O', r: Rk }], regiones: [], segmentos: [], curvas: [], rotulos: [] };
-    if (o.tarro) d.segmentos.push({ de: 'T0', a: 'T1', discontinua: true, grosor: 'fino' }, { de: 'T2', a: 'T3', discontinua: true, grosor: 'fino' }, { de: 'T1', a: 'T3', discontinua: true, grosor: 'fino' }, { de: 'T0', a: 'T2', discontinua: true, grosor: 'fino' }),
+    // El tarro: paredes llenas, tapa y fondo punteados, y su nombre arriba (punteado entero no se reconocía: lector en frío).
+    if (o.tarro) d.segmentos.push({ de: 'T0', a: 'T1', grosor: 'fino' }, { de: 'T2', a: 'T3', grosor: 'fino' }, { de: 'T1', a: 'T3', discontinua: true, grosor: 'fino' }, { de: 'T0', a: 'T2', discontinua: true, grosor: 'fino' }),
+      d.rotulos.push({ x: -Rk, y: Rk + 0.22, texto: 'tarro', ancla: 'start' }),
       d.puntos.push(pt('T0', [-Rk, -Rk], { sinPunto: true }), pt('T1', [-Rk, Rk], { sinPunto: true }), pt('T2', [Rk, -Rk], { sinPunto: true }), pt('T3', [Rk, Rk], { sinPunto: true }));
     franjas.forEach(([y1, y2], i) => {
       const a = y1 * k, b = y2 * k, sa = Math.sqrt(Math.max(0, Rk * Rk - a * a)), sb = Math.sqrt(Math.max(0, Rk * Rk - b * b)), A = ang(y1), B = ang(y2);
@@ -1311,7 +1370,7 @@
       if (o.h) d.segmentos.push({ de: `h${i}a`, a: `h${i}b`, color: 'i', grosor: 'variable', texto: o.h[i] || undefined });
       if (o.cortes && o.cortes[i]) {
         const [ya, yb] = [y1, y2], cual = Math.abs(ya) < R - 1e-9 && (Math.abs(yb) >= R - 1e-9 || Math.abs(ya) <= Math.abs(yb)) ? 'a' : 'b';
-        d.segmentos.push({ de: `o${i}${cual}`, a: cual === 'a' ? `b${i}` : `e${i}`, color: 'o', discontinua: true, texto: o.cortes[i] });
+        d.segmentos.push({ de: `o${i}${cual}`, a: cual === 'a' ? `b${i}` : `e${i}`, color: 'o', discontinua: true, texto: o.cortes[i], lado: -1 });
       }
     });
     if (o.R) { const p = U.polar([0, 0], Rk, o.angR ?? 300); d.puntos.push(pt('RR', p, { sinPunto: true })); d.segmentos.push({ de: 'O', a: 'RR', color: 'o', texto: o.R }); }
@@ -1404,7 +1463,7 @@
       enunciado: 'El círculo máximo de una esfera tiene 9π cm² de área. ¿Cuánto mide la superficie de la esfera?',
       datos: [D_AE0, ['Área de un círculo de radio r: π', { sup: [dO('r'), '2'] }, '.']],
       alternativas: ['9π cm²', '18π cm²', '36π cm²', '27π cm²'],
-      solucion: [{ texto: 'El círculo máximo tiene el radio de la esfera: π', ecuacion: junto(['π', { sup: [dO('R'), '2'] }, ' = 9π', FL, dO('R'), ' = 3 cm']) },
+      solucion: [{ texto: 'El círculo máximo tiene el radio de la esfera:', ecuacion: junto(['π', { sup: [dO('R'), '2'] }, ' = 9π', FL, dO('R'), ' = 3 cm']) },
         { texto: 'La esfera mide 4π · 3² = 36π cm²: cuatro círculos máximos. 9π es el círculo; 18π, dos; 27π, tres.' }],
       respuesta: [dA('36π cm²')] },
     { nivel: 3, titulo: 'Un huso de 45°',
@@ -1577,7 +1636,7 @@
       ],
       controles: [{ id: 'h', etiqueta: 'grosor h', min: 1, max: 8, paso: 1, inicio: 2, unidad: 'cm', decimales: 0, color: 'c-i' }],
       dibujo: v => ({ datos: zonaCorte(5, [[-v.h / 2, v.h / 2]], `Corte de una naranja de 5 cm de radio en su tarro con una rodaja del medio de ${v.h} cm.`, { R: 'R', h: [`${v.h} cm`], tarro: true, banda: true }), estado: {} }),
-      lectura: v => [junto([dA('A'), ' = banda del tarro = 2π · 5 · ', dI(String(v.h)), ` = ${pi(10 * v.h)} cm²`])],
+      lectura: v => [junto([dA('A'), ' = 2π · 5 · ', dI(String(v.h)), ` = ${pi(10 * v.h)} cm²`])],
       minimo: 3,
     },
     predice: {
@@ -1599,6 +1658,21 @@
       pieza: GF,
       datos: (() => {
         const d = zonaCorte(5, [[-1, 1], [3, 5]], 'Corte de una naranja de 5 cm de radio en su tarro: la rodaja del medio y la tapa de la punta con sus bandas. Al final, la esfera entera y su tarro.', { R: '5 cm', h: ['2 cm', '2 cm'], tarro: true, banda: true });
+        // Una sola área en carmín por paso: la rodaja del medio (paso 1), la tapa (pasos 2 a 4, con la rodaja en tinta) y
+        // la esfera entera con su tarro de 10 cm (paso 5).
+        const de = (e, i) => { const m = /^(?:[abce](\d)|[hkm](\d)[ab])$/.exec(e.de || ''); return !!m && (m[1] || m[2]) === String(i); };
+        const [r0, r1] = d.regiones, [c0, c1, c2, c3] = d.curvas;
+        Object.assign(r0, { hasta: 0 }); Object.assign(c0, { hasta: 0 }); Object.assign(c1, { hasta: 0 });
+        d.regiones.push({ puntos: r0.puntos, opacidad: 0.08, sinBorde: true, desde: 1, hasta: 3 });
+        d.curvas.push({ puntos: c0.puntos, grosor: 'variable', desde: 1, hasta: 3 }, { puntos: c1.puntos, grosor: 'variable', desde: 1, hasta: 3 });
+        Object.assign(r1, { desde: 1, hasta: 3 }); for (const c of [c2, c3]) Object.assign(c, { desde: 1, hasta: 3 });
+        for (const e of d.segmentos) { if (de(e, 0)) e.hasta = 3; if (de(e, 1)) Object.assign(e, { desde: 1, hasta: 3 }); }
+        const Rk = 1.7;
+        d.puntos.push(pt('Z0', [Rk + 0.28, -Rk], { sinPunto: true }), pt('Z1', [Rk + 0.28, Rk], { sinPunto: true }));
+        d.regiones.push({ puntos: U.arco([0, 0], Rk, 0, 360, 72), color: 'h', opacidad: 0.13, sinBorde: true, desde: 4 });
+        d.circulos.push({ centro: 'O', r: Rk, color: 'h', grosor: 'variable', desde: 4 });
+        d.segmentos.push({ de: 'T0', a: 'T1', grosor: 'variable', desde: 4 }, { de: 'T2', a: 'T3', grosor: 'variable', desde: 4 },
+          { de: 'Z0', a: 'Z1', color: 'i', grosor: 'variable', texto: '10 cm', desde: 4 });
         return d;
       })(),
       voz: 'Más inclinada, pero más corta: se compensa justo.',
@@ -1622,7 +1696,7 @@
     resuelve: { pieza: GF, generar: resuelveZona },
     ahoraTu: {
       pieza: GF,
-      voz: 'La altura de la zona es la distancia entre los planos, no un radio.',
+      voz: 'Mira primero qué te piden: la esfera entera, una zona, un casquete o un huso.',
       generar(s) { return conCuatro([casoEsfera4, casoZona4, casoCasquete4, casoHuso4, casoRadio4][s % 5], azar(s + 7), firmasDe(EJ4, [PRED4])); },
     },
   };
@@ -1718,7 +1792,7 @@
       enunciado: 'En un vaso cilíndrico de 6 cm de radio, con agua, se hunde por completo una bola de 3 cm de radio. ¿Cuánto sube el agua?',
       datos: [D_VE, D_V],
       solucion: [{ texto: 'El agua sube lo que ocupa la bola:', ecuacion: junto([{ frac: ['4', '3'] }, 'π · 3³ = 36π cm³']) },
-        { texto: 'Ese volumen es un cilindro de agua de 6 cm de radio:', ecuacion: junto(['π · 6² · s = 36π', FL, 's = 1 cm']) }],
+        { texto: 'Ese volumen es un cilindro de agua de 6 cm de radio, y su altura h es lo que sube:', ecuacion: junto(['π · 6² · ', dI('h'), ' = 36π', FL, dI('h'), ' = 1 cm']) }],
       respuesta: ['1 cm'] },
     { nivel: 2, titulo: 'El radio desde el volumen',
       enunciado: 'Una esfera tiene un volumen de 288π cm³. ¿Cuál es su radio?',
@@ -1737,7 +1811,7 @@
       alternativas: ['72π cm³', '144π cm³', '216π cm³', '36π cm³'],
       solucion: [{ texto: 'El bol: ', ecuacion: junto([{ frac: ['2', '3'] }, 'π · 6³ = 144π cm³']) },
         { texto: 'El cono tiene 6 cm de radio y 6 cm de alto:', ecuacion: junto([{ frac: ['π · 6² · 6', '3'] }, ' = 72π cm³']) },
-        { texto: 'Queda 144π − 72π = 72π cm³. 144π cm³ es el bol vacío; 216π cm³ suma en lugar de restar; 36π cm³ resta el cono dos veces.' }],
+        { texto: 'Queda 144π − 72π = 72π cm³. 144π cm³ es el bol vacío; 216π cm³ suma en lugar de restar; 36π cm³ toma el cono como la mitad de su cilindro, 108π cm³.' }],
       respuesta: [dF('72π cm³')] },
     { nivel: 3, titulo: 'Un helado',
       enunciado: 'Un barquillo cónico de 3 cm de radio y 10 cm de alto está lleno de helado, y encima lleva media bola de helado del mismo radio. ¿Cuánto helado hay?',
@@ -1758,7 +1832,7 @@
       enunciado: 'Una pelota hueca de plástico mide 5 cm de radio por fuera y 4 cm por dentro. ¿Cuánto plástico tiene?',
       datos: [D_VE],
       alternativas: ['500π/3 cm³', '4π/3 cm³', '100π cm³', '244π/3 cm³'],
-      solucion: [{ texto: 'La esfera de afuera menos el hueco:', ecuacion: junto([{ frac: ['4', '3'] }, 'π(5³ − 4³) = ', { frac: ['4', '3'] }, 'π · 61 = ', dF('244π/3 cm³')]) },
+      solucion: [{ texto: 'La esfera de afuera menos el hueco:', ecuacion: junto([dF('V'), ' = ', { frac: ['4π(5³ − 4³)', '3'] }, ' = ', { frac: ['4π · 61', '3'] }, ' = ', dF('244π/3 cm³')]) },
         { texto: '500π/3 cm³ es la pelota maciza; 4π/3 cm³ resta los radios antes de elevar; 100π cm³ multiplica el área de afuera por 1 cm de grosor, que se pasa.' }],
       respuesta: [dF('244π/3 cm³'), ', unos 255,5 cm³'] },
     { nivel: 3, titulo: 'La esfera en el cubo',
@@ -1878,9 +1952,9 @@
       'La Luna tiene unos 1737 km de radio y la Tierra, unos 6371 km. El radio de la Tierra es algo menos de cuatro veces el de la Luna.',
       'Sin embargo, si la Tierra fuera hueca, adentro cabrían unas 50 lunas. El volumen crece con el cubo del radio, y eso multiplica cualquier diferencia de tamaño.',
     ],
-    figura: fig({ alt: 'La Tierra y la Luna dibujadas a escala: la Luna tiene un poco más de un cuarto del radio de la Tierra.', vista: { x: [-2.6, 2.6], y: [-1.7, 1.7] },
+    figura: fig({ alt: 'La Tierra y la Luna dibujadas a escala: la Luna tiene un poco más de un cuarto del radio de la Tierra.', vista: { x: [-2.6, 2.6], y: [-2.0, 1.7] },
       puntos: [pt('T', [-0.6, 0]), pt('L', [1.75, 0])], circulos: [{ centro: 'T', r: 1.5 }, { centro: 'L', r: 1.5 * 1737 / 6371 }],
-      rotulos: [{ x: -0.6, y: -1.62, texto: 'Tierra' }, { x: 1.75, y: -0.62, texto: 'Luna' }] }),
+      rotulos: [{ x: -0.6, y: -1.85, texto: 'Tierra' }, { x: 1.75, y: -0.7, texto: 'Luna' }] }),
     pregunta: {
       texto: 'Con un radio de unos 1737 km, ¿cuál es el volumen de la Luna, más o menos?',
       opciones: [
@@ -1944,14 +2018,14 @@
     },
     mira: {
       pieza: GF,
-      datos: cavalieri(5, 3, 'Media pelota de 5 cm de radio junto a un cilindro de 5 cm de radio y 5 cm de alto con un cono adentro de vértice abajo. Un plano a 3 cm de altura corta un círculo en la media pelota y un anillo entre el cilindro y el cono.',
-        { desde: 1, rotulos: [{ x: -1.6, y: 0.95, texto: 'media pelota' }, { x: 1.6, y: 0.95, texto: 'cilindro − cono' }] }),
+      datos: cavalieri(5, 3, 'Media pelota de 5 cm de radio junto a un tarro de 5 cm de radio y 5 cm de alto con un cono adentro de vértice abajo. Un plano a 3 cm de altura corta un círculo en la media pelota y un anillo entre el cilindro y el cono.',
+        { desde: 1, rotulos: [{ x: -1.6, y: 0.95, texto: 'media pelota' }, { x: 1.6, y: 0.95, texto: 'tarro − cono' }] }),
       voz: 'Mismos cortes a cada altura, mismo volumen.',
       pasos: [
-        { estado: { corte: 0 }, texto: 'A la izquierda, media pelota de radio R. A la derecha, un cilindro de radio R y altura R con un cono adentro, de punta abajo.' },
+        { estado: { corte: 0 }, texto: 'A la izquierda, media pelota de radio R. A la derecha, un tarro cilíndrico de radio R y altura R con un cono adentro, de punta abajo.' },
         { estado: { corte: 1 }, texto: 'A la altura d, la media pelota se corta en un círculo de radio r, con r² = R² − d²: su área es π(R² − d²).', ecuacion: junto(['π', { sup: [dO('r'), '2'] }, ' = π(', { sup: [dO('R'), '2'] }, ' − ', { sup: ['d', '2'] }, ')']) },
-        { estado: { corte: 2 }, texto: 'A la misma altura, el cono tiene radio d. Lo que queda entre el cilindro y el cono es un anillo de área πR² − πd²: la misma.', ecuacion: junto(['π', { sup: [dO('R'), '2'] }, ' − π', { sup: ['d', '2'] }]) },
-        { estado: { corte: 3 }, texto: 'Si a cada altura los cortes miden lo mismo, los volúmenes son iguales: es el principio de Cavalieri. La media pelota es el cilindro menos el cono.', ecuacion: junto(['π', { sup: [dO('R'), '3'] }, ' − ', { frac: ['1', '3'] }, 'π', { sup: [dO('R'), '3'] }, ' = ', { frac: ['2', '3'] }, 'π', { sup: [dO('R'), '3'] }]) },
+        { estado: { corte: 2 }, texto: 'A la misma altura, el cono tiene radio d. Lo que queda entre el tarro y el cono es un anillo de área πR² − πd²: la misma.', ecuacion: junto(['π', { sup: [dO('R'), '2'] }, ' − π', { sup: ['d', '2'] }]) },
+        { estado: { corte: 3 }, texto: 'Si a cada altura los cortes miden lo mismo, los volúmenes son iguales: es el principio de Cavalieri. La media pelota es el tarro menos el cono.', ecuacion: junto(['π', { sup: [dO('R'), '3'] }, ' − ', { frac: ['1', '3'] }, 'π', { sup: [dO('R'), '3'] }, ' = ', { frac: ['2', '3'] }, 'π', { sup: [dO('R'), '3'] }]) },
         { estado: { corte: 4 }, texto: 'La pelota entera es el doble, 4πR³/3. Su tarro, de altura 2R, tiene 2πR³: la pelota ocupa dos tercios.', ecuacion: junto([dF('V'), ' = ', { frac: ['4', '3'] }, 'π', { sup: [dO('R'), '3'] }]) },
       ],
     },
@@ -1993,7 +2067,11 @@
       puntos: [pt('E0', [0, -yE], { sinPunto: true }), pt('E1', [0, yE], { sinPunto: true }), pt('G', [d * k, 0], { rotulo: 'G', lado: 300 }), pt('H', [0, 0], { sinPunto: true })],
       regiones: [{ puntos: figura(1), color: 'h', opacidad: 0.25 }, { puntos: figura(-1), color: 'h', opacidad: 0.06, sinBorde: true }],
       curvas: [], rotulos: [{ x: 0.12, y: yE - 0.05, texto: 'eje', ancla: 'start' }],
-      segmentos: [{ de: 'E0', a: 'E1', discontinua: true, grosor: 'fino' }, { de: 'H', a: 'G', texto: o.d ?? 'd', lado: 1 }] };
+      segmentos: [{ de: 'E0', a: 'E1', discontinua: true, grosor: 'fino' }, { de: 'H', a: 'G', discontinua: true, grosor: 'fino' }] };
+    // La distancia d, en una cota por debajo de la región (sobre el radio H–G, el lado de la región cruzaba el rótulo).
+    const yd = Math.min(...figura(1).map(q => q[1])) - 0.3;
+    D.puntos.push(pt('Da', [0, yd], { sinPunto: true }), pt('Db', [d * k, yd], { sinPunto: true }));
+    D.segmentos.push({ de: 'Da', a: 'Db', texto: o.d ?? 'd' });
     D.curvas.push({ puntos: figura(1).concat([figura(1)[0]]) });
     if (o.camino) D.curvas.push({ puntos: U.arco([0, 0], 1, 0, 360, 48).map(p => [p[0] * d * k, p[1] * d * k * 0.08]), discontinua: true, grosor: 'fino' });
     if (o.medidas && forma.rect) {
@@ -2001,13 +2079,14 @@
       D.puntos.push(pt('R0', [x0, -h / 2 * k], { sinPunto: true }), pt('R1', [x1, -h / 2 * k], { sinPunto: true }), pt('R2', [x1, h / 2 * k], { sinPunto: true }));
       D.segmentos.push({ de: 'R0', a: 'R1', texto: o.medidas[0] }, { de: 'R1', a: 'R2', texto: o.medidas[1] });
     }
-    if (o.medidas && forma.circ) { D.puntos.push(pt('C1', [(d + forma.circ) * k, 0], { sinPunto: true })); D.segmentos.push({ de: 'G', a: 'C1', color: 'o', texto: o.medidas[0] }); }
+    // El radio del círculo, hacia arriba: hacia la derecha se montaba sobre la G.
+    if (o.medidas && forma.circ) { D.puntos.push(pt('C1', [d * k, forma.circ * k], { sinPunto: true })); D.segmentos.push({ de: 'G', a: 'C1', color: 'o', texto: o.medidas[0], lado: -1 }); }
     if (o.medidas && forma.tri) {
       const [b, h] = forma.tri, x0 = (d - b / 3) * k, y0 = -yc * k;
       D.puntos.push(pt('T0', [x0, y0], { sinPunto: true }), pt('T1', [x0 + b * k, y0], { sinPunto: true }), pt('T2', [x0, y0 + h * k], { sinPunto: true }));
       D.segmentos.push({ de: 'T0', a: 'T1', texto: o.medidas[0] }, { de: 'T0', a: 'T2', texto: o.medidas[1], lado: -1 });
     }
-    if (o.A) D.rotulos.push({ x: d * k, y: -alto * k / 2 - 0.35, texto: o.A, color: 'h' });
+    if (o.A) D.rotulos.push({ x: d * k, y: Math.max(...figura(1).map(q => q[1])) + 0.3, texto: o.A, color: 'h' });
     return D;
   }
 
@@ -2220,7 +2299,7 @@
     hecho: 'El plasma del reactor ITER tiene forma de rosquilla',
     parrafos: [
       'En el sur de Francia se construye ITER, un reactor experimental de fusión. Su plasma, un gas a más de cien millones de grados, se mantiene encerrado con imanes en forma de rosquilla.',
-      'La rosquilla tiene 6,2 m de radio mayor, del eje al centro del corte, y su corte mide 2 m de radio menor. Según la organización de ITER, el plasma ocupa unos 830 m³ de espacio.',
+      'La rosquilla tiene 6,2 m de radio mayor, del eje al centro del corte, y su corte mide 2 m de radio menor. Según ITER, el plasma ocupa unos 830 m³: más que con un corte redondo de 2 m de radio, porque su corte es más alto que ancho, con forma de D.',
     ],
     figura: fig(pappusCorte({ circ: 2 }, 6.2, 'Corte de una rosquilla con un círculo de 2 m de radio cuyo centro está a 6,2 m del eje.', { d: '6,2 m', medidas: ['2 m'] })),
     pregunta: {
@@ -2233,7 +2312,8 @@
       ],
       porque: 'V = π · 2² · 2π · 6,2 ≈ 490 m³. El plasma real tiene 830 m³ porque su corte no es un círculo: es más alto que ancho, como una D.',
     },
-    fuente: 'ITER Organization, «Facts & Figures» (iter.org): radio mayor 6,2 m, radio menor 2,0 m, volumen del plasma 830 m³.',
+    // El corte en D, 1,7 a 1,85 veces más alto que ancho: ITER Newsletter 9-10 (OIEA); Wikipedia, «Plasma shaping» (cotejado el 23 dic).
+    fuente: 'ITER, «Facts & Figures»: radios de 6,2 m y 2,0 m, plasma de 830 m³; ITER Newsletter 9-10 (OIEA): corte en forma de D.',
   };
 
   const pappIdea = {

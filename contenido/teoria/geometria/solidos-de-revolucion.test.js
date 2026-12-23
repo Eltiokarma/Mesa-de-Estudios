@@ -97,7 +97,9 @@ test('cada misión empieza sin cumplir y se cumple en un solo punto de su grilla
 test('cada predicción tiene una sola correcta, que sale de las cuentas escritas aquí; los distractores traen su error', () => {
   assert.equal(correcta(idea('cilindro').predice).texto.toLowerCase().includes('cuatro'), true);   // (2r)² = 4r²
   assert.equal((2 * 2) ** 1, 4);
-  assert.match(correcta(idea('cono').predice).texto, /tres/i);                                   // el cono es 1/3 del vaso
+  assert.match(correcta(idea('cono').predice).texto, /maceta, un poco más/i);                    // tronco 6, 2, 3 contra cilindro de radio 4
+  { const tronco = PI * 3 / 3 * (6 * 6 + 6 * 2 + 2 * 2), vaso = PI * 4 * 4 * 3, conoG = PI * 36 * 4.5 / 3, punta = PI * 4 * 1.5 / 3;
+    assert.ok(cerca(tronco, conoG - punta) && tronco > vaso && tronco < 1.2 * vaso); }             // 52π > 48π, por el cono grande menos la punta
   assert.ok(cerca(valor(correcta(idea('desarrollo').predice).texto), PI * 12 * 12 * 120 / 360)); // sector 12 cm, 120°: 48π
   assert.ok(cerca(PI * 12 * 12 * 120 / 360, PI * 4 * 12));                                      // = πrg del gorro de r 4
   assert.match(correcta(idea('zona-y-casquete').predice).texto, /cuatro/i);                       // 4π5² ÷ π5² = 4
@@ -116,7 +118,7 @@ test('cada predicción tiene una sola correcta, que sale de las cuentas escritas
 });
 
 test('el juego no muestra lo que responde su Predice (lectura, consigna y misión en toda la grilla)', () => {
-  const prohibido = { cilindro: [/cuatro veces/i, /doble de radio/i], cono: [/tres/i, /llena/i], desarrollo: [/48π/, /superficie|área/i], 'zona-y-casquete': [/100π/, /cuatro/i, /círculos/i],
+  const prohibido = { cilindro: [/cuatro veces/i, /doble de radio/i], cono: [/52π/, /48π/, /promedio/i, /maceta/i], desarrollo: [/48π/, /superficie|área/i], 'zona-y-casquete': [/100π/, /cuatro/i, /círculos/i],
     esfera: [/16π/, /anillo/i, /cono/i], pappus: [/π²/, /círculo/i] };
   for (const i of def.ideas) {
     const j = i.juega;
@@ -138,6 +140,12 @@ test('el laboratorio no adelanta las predicciones de sus ideas (el torno da los 
     const t = textos(m);
     assert.ok(!/16π|cuatro círculos|40π²|círculo y el anillo/.test(t), `${m.id}: ${t}`);
   }
+  // La Predice de la idea 2 ya no pregunta cuántos conos llenan su cilindro: el torno lo da («1/3 del cilindro» con el
+  // triángulo y su segundo reto) y «La región que gira» también. El tronco de la Predice (radio 6) no cabe en el torno.
+  const t2 = plano([idea('cono').predice.pregunta, idea('cono').predice.opciones.map(o => o.texto)]);
+  assert.ok(!/tercio|cucurucho|tres/i.test(t2), t2);
+  const torno = def.laboratorio.find(m => m.id === 'torno-3d');
+  assert.ok(torno.controles.find(c => c.id === 'r').max < 6);
   // La Predice de la idea 5 ya no pregunta qué parte del tarro ocupa la esfera.
   assert.ok(!/tercio/i.test(plano(idea('esfera').predice.opciones.map(o => o.texto))));
 });
@@ -300,4 +308,88 @@ test('dos áreas distintas no van las dos en carmín en un mismo momento o ejerc
     const areas = new Set(fichas(x).filter(f => f.v === 'c-h').map(simbolo).filter(s => /^A(_[A-Z])?$/.test(s)));
     assert.ok(areas.size <= 1, `${i.id} ${m}: ${[...areas].join(', ')} en carmín`);
   }
+});
+
+// ---------- Correcciones de la auditoría y del lector en frío (23 dic) ----------
+const enPi = t => valor(t);
+test('«Ahora tú» de cono: la correcta no se adivina por tamaño (por idea: extremos ≤ 25 %, ninguna posición > 45 %)', () => {
+  const rangos = [0, 0, 0, 0], N = 1000;
+  for (let s = 0; s < N; s++) {
+    const a = idea('cono').ahoraTu.generar(s), v = a.opciones.map(o => /√/.test(plano(o.texto)) ? Math.sqrt(+plano(o.texto).match(/√(\d+)/)[1]) : enPi(o.texto)), c = v[a.opciones.findIndex(o => o.correcta)];
+    rangos[v.filter(x => x < c - 1e-9).length]++;
+  }
+  assert.ok((rangos[0] + rangos[3]) / N <= 0.25, `extremos ${rangos}`);
+  assert.ok(Math.max(...rangos) / N <= 0.45, `posiciones ${rangos}`);
+  // Y en ninguna idea una posición pasa del 62 % (antes: 61 % en cono; las otras ideas quedan para la ronda siguiente).
+  for (const i of def.ideas) {
+    const r = [0, 0, 0, 0]; let n = 0;
+    for (let s = 0; s < 400; s++) { const a = i.ahoraTu.generar(s), v = a.opciones.map(o => enPi(o.texto)); if (!v.every(Number.isFinite)) continue; n++; r[v.filter(x => x < enPi(correcta(a).texto) - 1e-9).length]++; }
+    assert.ok(Math.max(...r) / n <= 0.62, `${i.id}: ${r}`);
+  }
+});
+
+test('un tronco de cono sin tapas siempre existe: su generatriz es mayor que la diferencia de los radios', () => {
+  for (let s = 0; s < 400; s++) {
+    const t = sinDuros(plano(idea('desarrollo').ahoraTu.generar(s).pregunta));
+    const m = /radios (\d+) cm y (\d+) cm y generatriz de (\d+) cm/.exec(t);
+    if (m) assert.ok(+m[3] > +m[1] - +m[2], t);
+  }
+});
+
+test('la maceta se dibuja con la boca (la base mayor) arriba, como dice su enunciado', () => {
+  const P = d => Object.fromEntries(d.puntos.map(p => [p.id, p]));
+  const casos = [idea('cono').ejemplos.find(e => /maceta/i.test(e.enunciado)).figura.datos];
+  for (let s = 0; s < 12; s += 2) casos.push(idea('cono').resuelve.generar(s).dibujo.datos);
+  for (const d of casos) {
+    const p = P(d);
+    assert.ok(p.Ra.y > p.ra.y, `boca abajo: ${d.alt}`);
+    assert.ok(p.Ra.x - p.O.x > p.ra.x - p.O1.x, d.alt);
+  }
+});
+
+test('la Predice del cono: maceta y vaso a la misma escala que sus datos (radios 6, 2 y 4; alto 3)', () => {
+  const d = idea('cono').predice.dibujo.datos, p = Object.fromEntries(d.puntos.map(q => [q.id, q]));
+  const k = (p.Ra.x - p.O.x) / 6;
+  assert.ok(cerca((p.ra.x - p.O1.x) / k, 2) && cerca((p.Ra.y - p.ra.y) / k, 3));
+  const xsV = d.curvas.flatMap(c => c.puntos).filter(q => q[0] > 0.5).map(q => q[0]);
+  assert.ok(cerca((Math.max(...xsV) - Math.min(...xsV)) / 2 / k, 4, 1e-3));
+});
+
+test('la altura de un cono o un tronco va en una cota por fuera del sólido, no cruzada por su borde', () => {
+  const d = idea('cono').juega.dibujo({ h: 7 }).datos, p = Object.fromEntries(d.puntos.map(q => [q.id, q]));
+  const cota = d.segmentos.find(s => s.color === 'i' && s.texto);
+  assert.ok(cota && p[cota.de].x < -(p.Ra.x - p.O.x), 'la cota está a la izquierda del borde de la base');
+});
+
+test('Mira de la zona: una sola área en carmín en cada paso, y la esfera entera recién en el último', () => {
+  const d = idea('zona-y-casquete').mira.datos, ve = (e, c) => (e.desde || 0) <= c && !(e.hasta < c);
+  for (let c = 0; c < 5; c++) {
+    const rojas = d.regiones.filter(e => e.color === 'h' && ve(e, c));
+    assert.equal(rojas.length, 1, `paso ${c + 1}`);
+  }
+  assert.ok(d.regiones.some(e => e.color === 'h' && e.desde === 4));
+});
+
+test('el desarrollo: el sector de un ejemplo cabe en su vista; la Predice revela los tres tercios; el mapa no dibuja la respuesta', () => {
+  for (const e of idea('desarrollo').ejemplos.filter(x => x.figura && x.figura.datos.regiones)) {
+    const d = e.figura.datos, ys = d.regiones.flatMap(r => r.puntos.map(q => q[1]));
+    assert.ok(Math.max(...ys) <= d.vista.y[1] && Math.min(...ys) >= d.vista.y[0], e.titulo);
+  }
+  const rev = idea('desarrollo').predice.revelar.datos;
+  assert.ok(rev.segmentos.length > idea('desarrollo').predice.dibujo.datos.segmentos.length);
+  assert.ok(!/medio círculo/.test(idea('desarrollo').mundo.figura.datos.alt));
+  const sv = idea('desarrollo').mundo.figura.datos;
+  const ang = q => Math.atan2(q.y - sv.puntos.find(p => p.id === 'sV').y, q.x - sv.puntos.find(p => p.id === 'sV').x);
+  const A = sv.puntos.find(p => p.id === 'sA'), B = sv.puntos.find(p => p.id === 'sB');
+  assert.ok(Math.abs(Math.abs(ang(A) - ang(B)) - Math.PI) > 0.2, 'el sector del mapa no es medio círculo');
+});
+
+test('textos del lector: sin la letra «s» suelta, la esfera dice «tarro», el tambor no cuenta 218 L con las medidas de afuera', () => {
+  for (const i of def.ideas) for (const e of i.ejemplos) assert.ok(!/· s =|"s = | s = /.test(sinDuros(JSON.stringify(e.solucion))), `${i.id}: ${e.titulo}`);
+  assert.ok(!/cilindro − cono/.test(JSON.stringify(idea('esfera').mira.datos.rotulos)));
+  assert.ok(!/Con base por altura, ese tambor encierra unos 218/.test(plano(idea('cilindro').mundo.parrafos)));
+  assert.ok(/forma de D/.test(plano(idea('pappus').mundo.parrafos)));
+  const bol = idea('esfera').ejemplos.find(e => e.titulo === 'Un cono en el bol');
+  assert.ok(/mitad de su cilindro/.test(JSON.stringify(bol.solucion)) && 144 - 108 === 36);
+  assert.ok(/g₁/.test(idea('cilindro').regla.dibujo.datos.alt));
 });
