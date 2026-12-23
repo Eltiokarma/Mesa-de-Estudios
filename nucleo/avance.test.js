@@ -2005,3 +2005,19 @@ test('migrar: los casos de «La caja que se estira» pasan a «La caja que gira�
   assert.equal(est.coleccion[0].valores.k, 5, 'una sola vez');
   const limpio = {}; A.migrar(limpio); assert.equal(limpio.mesaCajaRutasRM, undefined, 'sin nada que mudar no deja marca');
 });
+
+test('migrar: los casos de «El gráfico de la cooperativa» pasan a «El eje libre», con los dos retos que allá valen lo mismo', () => {
+  const U = 'razonamiento-verbal.textos-discontinuos';
+  const est = { teoria: { [U]: { lab: { mesa: 'clave', logradas: { clave: [0, 1, 2], 'eje-libre': [2] }, ayudas: { clave: { 1: 1, 2: 1 } } } } },
+    coleccion: [{ id: 'a', unidad: U, mesa: 'clave', valores: { min: 60 } }] };
+  A.migrar(est);
+  assert.deepEqual([est.coleccion[0].mesa, est.coleccion[0].valores], ['eje-libre', { min: 60, j: 88 }]);
+  const lab = est.teoria[U].lab;
+  assert.equal(lab.mesa, 'eje-libre');
+  assert.deepEqual(lab.logradas['eje-libre'], [2, 0, 4]);
+  assert.deepEqual(lab.ayudas['eje-libre'], { 4: 1 });
+  // Lo que cumplía el reto viejo cumple el nuevo: se comprueba con la mesa de verdad.
+  const mesa = require('../contenido/teoria/razonamiento-verbal/textos-discontinuos.js').laboratorio.find(m => m.id === 'eje-libre');
+  assert.equal(mesa.invitaciones[0].logrado({ min: 80, j: 88 }), true);
+  assert.equal(mesa.invitaciones[4].logrado({ min: 60, j: 88 }), true);
+});

@@ -42,7 +42,7 @@ Gerson dio el visto bueno a integrar la segunda etapa de la pantalla. «Juega» 
 
 ## Al 22 dic, noche: Mesas 1 a 6 revisadas, listas para `main` (rama `claude/confident-bohr-2ycbhy`, esperan el visto bueno)
 
-- **Qué es:** la revisión de las 34 mesas 3D de `integracion/mesas-1-a-6`, jugadas una por una en la app real (celular y computadora, claro y oscuro, giradas) con `herramientas/revision/jugar.js`. Informes por curso en `herramientas/revision/informes-mesas-1-a-6/`. La rama trae el `main` del 22 dic (Mesa 7, Mesa 8 y «Juega» y «Mira», v333) y sube la app a v334.
+- **Qué es:** la revisión de las 34 mesas 3D de `integracion/mesas-1-a-6`, jugadas una por una en la app real (celular y computadora, claro y oscuro, giradas) con `herramientas/revision/jugar.js`. Informes por curso en `herramientas/revision/informes-mesas-1-a-6/`. La rama trae el `main` del 22 dic (Mesa 7, Mesa 8 y «Juega» y «Mira», v333) y sube la app a v337 (23 dic: trae también «Ver el camino», los casos guardados y Práctica y simulacro, v336).
 - **Veredicto:** van las 34 (ninguna «no va»). Seis iban tal cual; el resto llevó mejoras, ya aplicadas y vueltas a jugar.
 - **Regla 3 (criterio de la Mesa 7):** ya no abren con el caso de una Predice ni escriben su regla: el patio (37°), los osciladores, «Red o moléculas» (diamante), el taller de ruedas (9 y 6 cm), el torno (reto 4), la sierra (reto 5), «Corta las esquinas» (tetraedro) y «Pilas en el banco» (Zn–Ag pasó a Zn–Ni, 0,51 V).
 - **Motores con el mismo nombre:** el de química pasó a `nucleo/disoluciones3d.js` (`Disoluciones3D`); `nucleo/soluciones3d.js` sigue siendo el de trigonometría (Mesa 8).
@@ -62,6 +62,24 @@ Gerson dio el visto bueno a integrar la segunda etapa de la pantalla. «Juega» 
 - **Por decidir (Gerson):** la afinidad electrónica del galio, 41 kJ/mol (la que está, CRC 2014) o 29 (dato más nuevo, sin fuente original abierta).
 - **Para integrar:** mezclar la rama en `main` después del visto bueno. `main` se publica solo en Vercel.
 
+## Al 22 dic: «Ver el camino», 35 unidades con práctica de reconocimiento (revisado; espera el visto bueno de Gerson)
+
+Pedido de Gerson: practicar, a fuerza de repetir, qué recta trazar, qué figura está escondida y qué teorema o identidad usar. La guía es `docs/ver-el-camino.md`. Se hizo en `claude/quirky-goodall-768ko6`; la versión revisada y unida con `main` está en `claude/dreamy-goodall-72527n`.
+
+- **Hecho:** familias de casos en 35 unidades: 14 de geometría plana, 14 de trigonometría y 7 de polinomios en álgebra. Cada familia genera casos distintos, y el validador comprueba el resultado con otro cálculo.
+- **Se entra** desde los Ejercicios de la unidad; en la página del curso hay una mezcla de las unidades que el alumno ya empezó.
+- **Revisión (22 dic):** seis revisores independientes. Se corrigieron 14 familias donde una opción marcada como falsa valía lo mismo que la correcta, el botón de confirmar que quedaba tapado en el celular y lo demás que está en las tarjetas `vc-*` (ronda 21). El validador ahora rechaza esos casos.
+- **No va a `main` sin el visto bueno de Gerson.** Regla del 22 dic: cada cuenta trabaja lo suyo; al publicar se usa la versión libre que siga a la v333 de «Juega» y «Mira».
+- **Por decidir (Gerson):** si el «Mira» (un ejemplo resuelto que se pasa con un botón) cumple la Regla 3 o pide una excepción escrita en `CLAUDE.md`.
+- **Sin comprobar:** en un celular real y con alumnos.
+- **Fuera:** las cuatro unidades de sólidos, porque el pedido fue el plano, y las que no tienen nada que reconocer. Tampoco hay familia de Stewart ni de Ptolomeo.
+
+## Al 22 dic: Mesa 8, 22 mesas 3D nuevas (en `main`, app v332)
+
+- **Hecho:** 22 unidades que no tenían 3D. Las otras 34 sin 3D se quedan en 2D, con su motivo (`docs/mesa-8.md`; el encargo para los agentes, en `docs/metodo/mesa-8.md`; las capturas se sacan con `herramientas/mesa-8/`).
+- **Revisadas y mejoradas** una por una antes de entrar; la decisión y las mejoras de cada una están en su tarjeta `m8-*` (ronda 20). Las ramas `mesa8/*` se conservan.
+- **Pendiente de la cáscara:** en las unidades que estrenan laboratorio, los casos guardados antes quedan bajo un id viejo (`app/teoria.js`, «como lo dejaste»).
+
 ## Al 22 dic: publicadas las 52 mesas de la Mesa 7 y la pantalla nueva del laboratorio
 
 - **En `main` (visto bueno de Gerson, 22 dic; app v331):** la pantalla nueva del laboratorio, las 52 mesas de la Mesa 7 con las correcciones de la auditoría (primero 28 y luego las otras 24) y la muestra 2D de MRU.
@@ -78,6 +96,13 @@ Gerson dio el visto bueno a integrar la segunda etapa de la pantalla. «Juega» 
 ## Al 22 dic: pantalla del laboratorio rehecha (ya en `main`)
 
 Gerson pidió rehacer la pestaña «Laboratorio» de la teoría: en computadora el dibujo se iba de la pantalla al mover los controles. Ahora es un banco de trabajo (dibujo y lectura fijos, barra de mesa, un solo botón principal, controles que no actúan apagados). El molde, la auditoría con sus números, lo que falta y la lista de fallas de las otras pestañas están en `docs/laboratorio.md`. App v330 en esa rama. Espera el visto bueno de Gerson para integrarse. Siguiente, cuando lo dé: llevar el mismo molde a «Juega» y «Mira» de cada idea, que tienen la misma falla.
+
+## Al 22 dic: auditoría de las respuestas (Práctica y simulacro), sin tocar la app
+
+- **Hecho:** `docs/auditoria-respuestas.md` (rama `claude/magical-meitner-qk1fki`): lo que ve el alumno al responder en Práctica y el resultado del simulacro, en cinco unidades, computadora y celular, con capturas en `docs/auditoria-respuestas/`. Herramienta: `herramientas/laboratorio/recorrer-respuestas.js`.
+- **Lo más grave:** «Otro problema» abre el problema nuevo a media página; en las prácticas con figura y alternativas la explicación queda tapada; el simulacro dice «sin pistas» y muestra la fórmula en «Datos»; el simulacro de Estática pregunta dinámica y gravitación (`dinamica-fuerzas` no filtra por unidad).
+- **Arreglado en la misma rama (visto bueno de Gerson; app v335, sin subir a `main` hasta que él avise):** esas cinco fallas. `nucleo/datos-problema.js` separa las fórmulas del recuadro «Datos»: en el simulacro no salen hasta la corrección (decisión de Gerson) y en la práctica van plegadas con las reglas del tema; los datos del caso y las convenciones quedan a la vista. `dinamica-fuerzas` reparte sus tipos por unidad. Detalle y medidas en el informe, «Arreglado después».
+- **Siguiente:** revisar los otros 17 generadores inscritos en varias unidades; que cada generador marque sus renglones de «Datos» (dato, convención o ayuda), para ocultar también las reglas dichas con palabras en el simulacro; las fallas medias del informe; y las propuestas 1 y 3 de `docs/pantallas.md`, que sigue fuera de `main`.
 
 ## Cómo arrancar una sesión nueva
 

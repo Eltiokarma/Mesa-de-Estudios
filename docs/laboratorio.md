@@ -118,3 +118,11 @@ En el celular, «Juega» empieza con la consigna y la misión (hay que leerlas a
 ## Las otras pestañas
 
 La auditoría de Ideas, Ejemplos, Glosario y los ejercicios, con lo que se arregló y las propuestas para Gerson, está en `docs/pantallas.md`.
+
+## Lo guardado en un juego que salió del laboratorio (22 dic)
+
+Cuando una mesa nueva ocupa una idea, el juego de esa idea sale del laboratorio. Si el alumno guardó casos ahí, el juego le vuelve a aparecer, solo a él, con sus casos; los demás ven el laboratorio de siempre. Vale para cualquier unidad y no hay que escribir nada al agregar una mesa.
+
+- El juego de una idea se guarda como `<idea>` o como `juego-<idea>`: los dos ids cuentan como el mismo juego, también con `laboratorioJuegos: 'id-de-idea'`. Si una mesa propia de la unidad usa ese id, el id es de la mesa.
+- No se reescribe lo guardado. La regla está en `Avance.juegosGuardados` (`nucleo/avance.js`) y `mesasDelAlumno` (`app/teoria.js`); la prueba, en `nucleo/juegos-guardados.test.js`.
+- Los juegos no traen retos. Una mesa **propia** que sale (con su id y sus retos) sí necesita su línea de `mesaRetirada` en `nucleo/avance.js`, y solo pasan los retos que en la mesa nueva valen lo mismo.

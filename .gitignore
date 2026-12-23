@@ -10,3 +10,4 @@ __pycache__/
 
 # Imágenes de la mesa de revisión: viven en el artifact, no en el repo
 herramientas/revision/img/
+capturas-respuestas/

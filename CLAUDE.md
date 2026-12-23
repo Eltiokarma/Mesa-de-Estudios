@@ -34,12 +34,14 @@ docs/temario-completo.md       las 152 unidades con ruta, gesto, tramo y campos 
 docs/recorrido.md              recorrido para los ocho alumnos ficticios: avance honesto (nucleo/avance.js), prueba del tema, retomar, «Terminar», colección y muestra
 docs/dos-entradas.md           decisión del 15 nov: una base, dos entradas (explorar o examen), gráficos que se adaptan y una unidad completa antes de tres
 docs/plan-calidad.md           plan vigente (16 nov): contrato «se entiende sin profesor», tres filtros, molde y orden por el árbol
+docs/reparto-cuentas.md        qué trabaja cada cuenta, qué archivos tienen dueño y en qué orden se entra a main (22 dic); léelo antes de empezar un bloque
 herramientas/revision/         mesa de revisión de Gerson (artifact con base de datos): cada cambio con su captura, Va / No va / comentario; las sesiones suben ahí lo que Gerson debe ver y leen sus respuestas (LEEME.md)
 docs/auditoria-laboratorio.md  auditoría del 22 dic: las 52 mesas 3D de la Mesa 7 (2D, 3D o las dos; problemas y correcciones), barrido del resto, la muestra 2D de MRU y el orden para pasar mesas a 2D; informes y herramientas en herramientas/auditoria-lab/
 docs/molde-unidad.md           receta paso a paso de una unidad terminada (17 nov, de Magnitudes y Vectores): datos, ejemplos, notación, dibujos, práctica, comprobación
 docs/teoria.md                 contrato de la teoría interactiva (molde de las 152 unidades; 4e: momentos «Lee» y «Así se resuelve»); fuentes investigadas en docs/teoria/
 contenido/teoria/<curso>/<unidad>.js  teoría de cada unidad (cinco momentos por idea); lector en app/teoria.js, formato en nucleo/teoria.js
 docs/laboratorio.md            molde de la pestaña «Laboratorio» (22 dic): banco de trabajo con el dibujo y la lectura fijos (también en «Juega» y «Mira»), barra de mesa, controles que no actúan; auditoría y barrido en herramientas/laboratorio/
+docs/ver-el-camino.md          «Ver el camino» (22 dic): práctica repetida de qué trazar, qué figura ver o qué identidad usar; contenido/camino/<curso>/<unidad>.js, nucleo/camino.js, app/camino.js
 docs/pantallas.md              auditoría de las otras pantallas (Ideas, Ejemplos, Glosario, ejercicios): lo arreglado y las propuestas para Gerson; herramientas/laboratorio/auditar-pantallas.js
 docs/3d.md                     molde del 3D: cuándo va, la pieza viva sobre nucleo/kit/vivo3d.js y la mesa 3D del laboratorio
 nucleo/glosario.js             glosario por tema: una definición por curso, términos tocables en la teoría; app/datos/glosario/<curso>.json lo arma npm run catalogo
@@ -47,6 +49,7 @@ docs/escena-viva.md            contrato del rediseño: el ejercicio se cuenta so
 nucleo/kit/                    kit común de escenas: trazo, línea de tiempo y piezas (barra-porcentaje)
 nucleo/mascota.js, app/mascotas/  hueco de mascotas Rive con respaldo SVG; probar.html para el diseñador
 nucleo/repaso.js, app/repaso.js  cola de repaso (versión R): preguntas de generadores en días distintos y mezcladas; estado en est.repaso
+nucleo/datos-problema.js       separa las fórmulas del recuadro «Datos» de un problema: ocultas en el simulacro, plegadas en la práctica (docs/auditoria-respuestas.md)
 nucleo/papel-opciones.js       alternativas de los problemas de papel calculadas por el motor (docs/papel-opciones.md; molde: gases)
 docs/ejercicios-7000.md        plan de la tanda de ejercicios (serán más de 10 000); validador en herramientas/validar-ejercicios.js
 docs/diseno.md                 sistema de diseño: colores de marca y de variables, componentes, celular y pantalla grande

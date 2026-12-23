@@ -139,3 +139,21 @@ def test_repaso_junta_los_textos_leidos():
 
 def test_sin_repaso_no_aparece():
     assert "repaso" not in unir({}, {}, "x")
+
+
+def test_camino_gana_la_ficha_con_mas_vistos_por_familia():
+    f = lambda vistos, racha, mirada=True: {"mirada": mirada, "vistos": vistos, "bien": vistos, "racha": racha, "plazo": 0, "toca": None}
+    srv = {"camino": {"u1": {"a": f(5, 3), "b": f(1, 1), "solo-srv": f(2, 2)}, "u2": {"c": f(1, 1)}}}
+    cli = {"camino": {"u1": {"a": f(2, 0), "b": f(1, 0), "nueva": f(0, 0, False)}, "u3": {"d": f(4, 2)}}}
+    u = unir(srv, cli, "x")["camino"]
+    assert u["u1"]["a"]["vistos"] == 5 and u["u1"]["a"]["racha"] == 3  # más vistos: la del servidor
+    assert u["u1"]["b"]["racha"] == 0  # empate: la del cliente
+    assert u["u1"]["solo-srv"] == srv["camino"]["u1"]["solo-srv"] and u["u1"]["nueva"] == cli["camino"]["u1"]["nueva"]
+    assert u["u2"] == srv["camino"]["u2"] and u["u3"] == cli["camino"]["u3"]
+
+
+def test_camino_mirada_vale_si_vale_en_un_lado_y_aguanta_basura():
+    u = unir({"camino": {"u": {"a": {"mirada": True, "vistos": 0}}}}, {"camino": {"u": {"a": {"mirada": False, "vistos": 0}, "rota": 7}}}, "x")
+    assert u["camino"]["u"] == {"a": {"mirada": True, "vistos": 0}}
+    assert unir({"camino": "x"}, {"camino": {"u": None}}, "x")["camino"] == {"u": {}}
+    assert "camino" not in unir({}, {}, "x")

@@ -138,6 +138,12 @@
     // (`nivel-libre`), que tiene la misma región y el mismo Z. Un p o un k negativo, que allá no existe, queda en 0.
     if (mesaRetirada(est, { marca: 'mesaTechoZPL', unidad: 'algebra.programacion-lineal', de: 'techo-z', a: 'nivel-libre',
       valores: v => ({ p: Math.max(0, Math.min(4, +v.p || 0)), q: Math.max(0, Math.min(4, +v.q || 0)), k: Math.max(0, Math.min(30, +v.k || 0)) }) })) cambio = true;
+    // Y en textos discontinuos: salió «El gráfico de la cooperativa» (`clave`), que repetía el juego de la idea 2; sus casos
+    // pasan a «El eje libre» con la venta de Juliaca de aquel gráfico (88 t). Pasan dos retos: el de las cuatro veces (eje
+    // desde 80 t) ya cumple «al menos tres veces», y el del eje a medio camino es el mismo. El de guardar dos ejes pide más
+    // allá: queda guardado sin mostrarse.
+    if (mesaRetirada(est, { marca: 'mesaClaveTD', unidad: 'razonamiento-verbal.textos-discontinuos', de: 'clave', a: 'eje-libre',
+      valores: v => ({ min: +v.min || 0, j: 88 }), retos: { 0: 0, 1: 4 } })) cambio = true;
     // Mesas 1 a 6 (22 dic 2026): en Rutas y visualización espacial salió «La caja que se estira» (`caja-que-crece`); sus
     // casos pasan a «La caja que gira» (`caja-que-gira`), que ahora llega a las mismas medidas (4 × 3 × 2): la caja
     // guardada es la misma caja, con la primera ruta (k = 1). Los retos son otros: no se pasa ninguno.
@@ -635,6 +641,28 @@
     for (const c of casos) { c.mesa = a; c.valores = valores(c.valores || {}); }
     return true;
   }
+  // Regla general (22 dic 2026) para los juegos de las ideas en el laboratorio. El juego de una idea es una mesa con el id
+  // de la idea o con `juego-<idea>`, según la unidad, y sale cuando una mesa nueva ocupa su idea. Aquí se dice, sin tocar lo
+  // guardado: con qué otro id pudo guardarse cada juego que sigue (`tambien`, idea → ids) y qué juegos tienen casos pero ya
+  // no tienen mesa (`vuelven`, ids de ideas): esos reaparecen solo para ese alumno (app/teoria.js). Un id que hoy es de una
+  // mesa propia de la unidad es de esa mesa, y un caso sin los controles del juego no es suyo. Los juegos no traen retos:
+  // nada que marcar ni que sumar.
+  function esCasoDeJuego(caso, idea) {
+    const v = caso && caso.valores;
+    return !!v && typeof v === 'object' && ((idea.juega && idea.juega.controles) || []).every(c => v[c.id] !== undefined);
+  }
+  function juegosGuardados(est, def, mesas) {
+    const propias = new Set((def.laboratorio || []).map(m => m.id)), hay = new Set(mesas.map(m => m.id));
+    const casos = (Array.isArray(est.coleccion) ? est.coleccion : []).filter(c => c && c.unidad === def.unidad);
+    const tambien = {}, vuelven = [];
+    for (const i of def.ideas) {
+      if (!i.juega) continue;
+      const ids = [i.id, `juego-${i.id}`].filter(id => !propias.has(id));
+      tambien[i.id] = ids;
+      if (!ids.some(id => hay.has(id)) && casos.some(c => ids.includes(c.mesa) && esCasoDeJuego(c, i))) vuelven.push(i.id);
+    }
+    return { tambien, vuelven };
+  }
   function sinHuella(est, de, { marca, ideas }) {
     if (est[marca] >= 1) return false;
     est[marca] = 1;
@@ -782,5 +810,5 @@
     return true;
   }
 
-  return { NIVELES, MIN_AYUDA, MIN_SOLO, indice, nivel, estudiadas, teoriaCompleta, migrar };
+  return { NIVELES, MIN_AYUDA, MIN_SOLO, indice, nivel, estudiadas, teoriaCompleta, migrar, juegosGuardados, esCasoDeJuego };
 });

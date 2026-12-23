@@ -197,6 +197,17 @@
     return mesas;
   };
 
+  // Las mesas de este alumno: las de la unidad y, además, los juegos que salieron del laboratorio y donde guardó casos
+  // (regla general: Avance.juegosGuardados). `suyo(mesa, caso)` dice si un caso es de esa mesa, también con su id anterior.
+  const mesasDelAlumno = (def, est) => {
+    const mesas = mesasDe(def), { tambien, vuelven } = Avance.juegosGuardados(est, def, mesas);
+    const propias = new Set((def.laboratorio || []).map(m => m.id));
+    for (const i of def.ideas) if (vuelven.includes(i.id)) mesas.push(juegoComoMesa(i, `juego-${i.id}`));
+    const deJuego = m => (propias.has(m.id) ? null : def.ideas.find(i => (tambien[i.id] || []).includes(m.id)));
+    const suyo = (m, c) => { if (c.mesa === m.id) return true; const i = deJuego(m); return !!i && tambien[i.id].includes(c.mesa) && Avance.esCasoDeJuego(c, i); };
+    return { mesas, suyo };
+  };
+
   // ---------- Lupa de una pieza viva (3D): el mismo lienzo pasa a pantalla completa y se acerca con − y + ----------
   // No se abre un segundo lienzo WebGL (el navegador admite pocos): se mueve el que ya está y al cerrar vuelve a su sitio.
   function abrirLupaViva(f, origen) {
@@ -1187,7 +1198,6 @@
     function laboratorio() {
       const raizL = $app.querySelector('.te-labo');
       const q = s => raizL.querySelector(s);
-      const mesas = mesasDe(def);
       const figL = q('.te-fig'), zonaL = q('.te-zona'), regL = q('.te-registro');
       const mascL = q('[data-mascota]'), diceL = q('.te-dice span');
       try { if (window.Mascota) Mascota.pose('reposo'); } catch (e) { /* nada */ }
@@ -1200,12 +1210,15 @@
       st.lab.logradas = st.lab.logradas || {};
       const est = ctx.est;
       est.coleccion = Array.isArray(est.coleccion) ? est.coleccion : [];
+      const { mesas, suyo } = mesasDelAlumno(def, est);
       const MAX_MESA = 6, MAX_TOTAL = 40;
       const pedido = sessionStorage.getItem('abrir-caso'); sessionStorage.removeItem('abrir-caso');
       const casoPedido = pedido && est.coleccion.find(x => x.id === pedido && x.unidad === u.id);
-      let actual = mesas.find(m => m.id === (casoPedido ? casoPedido.mesa : st.lab.mesa)) || mesas[0], jg = null, quitado = null, reemplazar = false;
+      // Un caso cuya mesa ya no existe no presta sus valores a otra mesa.
+      const mesaPedida = casoPedido && mesas.find(m => suyo(m, casoPedido));
+      let actual = mesaPedida || mesas.find(m => m.id === st.lab.mesa) || mesas[0], jg = null, quitado = null, reemplazar = false;
       const t0L = Date.now();
-      const deMesa = () => est.coleccion.filter(x => x.unidad === u.id && x.mesa === actual.id);
+      const deMesa = () => est.coleccion.filter(x => x.unidad === u.id && suyo(actual, x));
       const lecturaDe = v => { try { return actual.lectura ? E.html(actual.lectura(v)) : ''; } catch (e) { return ''; } };
       const dibujoDe = v => { const P = Kit.piezas[actual.pieza]; const d = actual.dibujo(v); return P.dibujar(d.datos, d.estado || {}); };
       // Selector de mesas (22 dic 2026): una barra con la mesa en curso y su idea; «Cambiar» abre la lista, agrupada por
@@ -1343,7 +1356,7 @@
             </figure>`).join('')}</div>` : '<p class="sub">Los casos que guardes quedan aquí, con su nombre, para volver a ellos otro día.</p>'}`;
       };
       const guardarCaso = (sobre) => {
-        const v = jg.valores(), n = est.coleccion.filter(x => x.unidad === u.id && x.mesa === actual.id).length;
+        const v = jg.valores(), n = deMesa().length;
         const caso = { id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), unidad: u.id, mesa: actual.id, valores: v,
           nombre: `Caso ${n + 1}`, fecha: new Date().toLocaleDateString('en-CA'), version: def.version };
         if (sobre) { const k = est.coleccion.findIndex(x => x.id === sobre); est.coleccion.splice(k, 1, Object.assign(caso, { nombre: est.coleccion[k].nombre })); }
@@ -1413,7 +1426,7 @@
         const cs = est.coleccion.find(x => x.id === r.dataset.renombrar);
         if (cs) { cs.nombre = r.value.trim().slice(0, 40) || cs.nombre; r.value = cs.nombre; ctx.guardar(); }
       });
-      abrir(actual, casoPedido ? casoPedido.valores : undefined);
+      abrir(actual, mesaPedida ? casoPedido.valores : undefined);
       // En el celular y la tableta, la cabecera del tema y las pestañas se comen la primera pantalla: al entrar, la página
       // baja hasta la barra de la mesa para que el dibujo y el primer control se vean sin desplazar nada.
       requestAnimationFrame(() => { if (!raizL.isConnected || matchMedia(ANCHA_LAB).matches) return;
