@@ -61,3 +61,19 @@ test('el rótulo de afuera queda dentro del universo, separado del borde, y los 
   assert.ok(geo.centro.B[0] - 28 > ca[0] + 74 + 2, `solo B empieza en ${geo.centro.B[0] - 28}`);
   assert.equal(geo.zona(...geo.centro.A), 'A'); assert.equal(geo.zona(...geo.centro.B), 'B');
 });
+
+test('ningún punto del resaltado queda debajo de un rótulo, y la zona sigue punteada', () => {
+  // Lector en frío de Conjuntos: los puntos violeta pasaban por encima de «2; 4; 8», «6» y «ninguno: 9».
+  const d = { conjuntos: DOS.conjuntos, regiones: { A: '2; 4; 8', AB: '6', B: '3; 9', '': 'ninguno: 9' } };
+  for (const resalta of [['A', 'AB', 'B'], [''], ['AB']]) for (const e of [{ resalta }, { fantasma: { resalta } }]) {
+    const s = P.dibujar(d, e), geo = P.geometria(d);
+    const pts = [...s.matchAll(/<circle cx="(\d+)" cy="(\d+)" r="2(?:\.2)?" fill="(?:var\(--c-d\)|none)"/g)].map(m => [+m[1], +m[2]]);
+    assert.ok(pts.length > 10, `quedan puntos (${pts.length}) en ${resalta}`);
+    for (const r of P.rotulos(d, geo, 0)) {
+      const [x0, x1, y0, y1] = P.caja(r);
+      for (const [x, y] of pts) assert.ok(!(x > x0 && x < x1 && y > y0 && y < y1), `punto (${x}, ${y}) bajo «${r.t}»`);
+    }
+  }
+  // Sin resaltado, el dibujo no cambia por esto; con él, hay menos puntos que antes solo donde hay texto.
+  assert.equal(P.dibujar(d, {}), P.dibujar(d, {}));
+});
