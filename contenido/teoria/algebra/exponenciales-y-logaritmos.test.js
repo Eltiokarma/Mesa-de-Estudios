@@ -245,3 +245,42 @@ test('«Ahora tú»: variedad de enunciados y los cuatro tipos por idea; y ningu
     assert.ok(qs.size >= 100, `${i.id}: ${qs.size} enunciados`);
   }
 });
+
+// ---------- Auditoría y lector en frío (23 dic 2026; rutinas/auditoria/ y rutinas/frio/ de esta unidad) ----------
+test('auditoría: la regla de la exponencial no dice que la salida se acerca a 0 solo con exponentes muy negativos', () => {
+  const t = plano(idea('exponencial').regla.texto);
+  assert.ok(!/con exponentes muy negativos se acerca a 0/.test(t), 'con base entre 0 y 1 es al revés');
+  assert.match(t, /se acerca a 0 hacia el lado donde la curva baja/);
+});
+test('auditoría: ninguna lectura de «Juega» une dos igualdades con « · » (se lee como un producto)', () => {
+  for (const i of def.ideas) {
+    const j = i.juega, vs = [Object.fromEntries(j.controles.map(c => [c.id, c.inicio]))];
+    for (const c of j.controles) for (const val of (c.opciones ? c.opciones.map(o => o.valor) : [c.min, c.max])) vs.push(Object.assign({}, vs[0], { [c.id]: val }));
+    for (const v of vs) { const t = plano(j.lectura(v)); assert.ok(!/=[^=]* · [^=]*=/.test(t) || i.id === 'logaritmo', `${i.id}: ${t}`); assert.ok(!/ · siguiente/.test(t), t); }
+  }
+});
+test('auditoría: en la función logarítmica, los dos ejes miden igual y la regla dibuja el reflejo con su base', () => {
+  const i = idea('logaritmica'), d = i.juega.dibujo({ b: '2', y: 1 }).datos;
+  const ejes = require('../../../nucleo/kit/piezas/ejes.js').geometria(d);
+  const px = Math.abs(ejes.X(1) - ejes.X(0)), py = Math.abs(ejes.Y(1) - ejes.Y(0));
+  assert.ok(Math.abs(px / py - 1) < 0.02, `escala x ${px} contra escala y ${py}`);
+  assert.ok(!/punto lleno/.test(plano(i.juega.consigna)), 'los dos puntos se dibujan huecos');
+  const r = i.regla.dibujo.datos, rot = r.curvas.map(c => c.rotulo);
+  assert.deepEqual(rot.slice(0, 3), ['y = x', '2ˣ', 'log₂ x']);
+  assert.match(plano(i.mira.pasos[0].texto), /y = log_2 \(x − 3\)/);
+  assert.match(plano(i.lee.tarjetas[1].texto), /naranja para x, turquesa para y/);
+});
+test('auditoría: la misión de la inecuación nombra el control que se mueve, y el punto de la base lleva rótulo', () => {
+  assert.match(plano(idea('inecuaciones').juega.mision.texto), /borde/);
+  assert.match(JSON.stringify(idea('exponencial').juega.dibujo({ b: '2', x: 2 }).datos), /\(1; b\)/);
+});
+test('auditoría: «En el mundo» no regala su pregunta, la sal no se llama A y la tasa dice que va como decimal', () => {
+  const e = idea('numero-e');
+  assert.ok(!/nueve lugares/.test(plano(e.mundo.parrafos)), 'el párrafo no cuenta los lugares de la coma');
+  assert.match(plano(e.regla.condicion), /como decimal/);
+  assert.equal(e.lee.tarjetas[0].dibujo.datos.n, 1, 'la primera tarjeta lleva su propio dibujo: un año de una sola parte');
+  const sal = idea('exponencial').ejemplos[13];
+  assert.ok(!/A gramos|A · /.test(plano([sal.enunciado, sal.alternativas])), 'A es también una alternativa');
+  assert.match(plano(idea('inecuaciones').mundo.fuente), /031-2010-SA/);
+  assert.match(plano(idea('inecuaciones').mundo.parrafos), /Perú/);
+});

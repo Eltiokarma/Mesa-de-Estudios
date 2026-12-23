@@ -156,6 +156,8 @@
   function porciento(rng) {
     const sube = rng.elegir([true, false]), p = rng.elegir(sube ? [10, 20, 50] : [10, 20, 40, 50]), n = rng.entero(2, 3), C = rng.elegir([1000, 2000, 3000, 5000, 8000]), k = (100 + (sube ? p : -p)) / 100, V = C * k ** n;
     if (Math.abs(V - Math.round(V)) > 1e-6) return null;
+    // Auditoría (23 dic): la cuenta lineal (el error EL9) no puede dar un precio negativo o nulo, ni quedar a menos del 2 % de la correcta.
+    const lineal = C * (1 + (k - 1) * n); if (lineal <= 0 || Math.abs(lineal - V) < 0.02 * V) return null;
     const cosa = sube ? 'Un terreno' : rng.elegir(['Una laptop', 'Una moto']);
     return {
       enunciado: [`${cosa} de S/ ${f(C)} ${sube ? 'aumenta' : 'pierde'} cada año el ${p} % de lo que vale en ese momento.`], pregunta: [`¿Cuánto vale después de ${n} años?`], datos: [sube ? D.gana : D.queda, D.factor], correcta: Math.round(V), antes: 'S/ ',
@@ -263,7 +265,7 @@
     };
   }
   function dosAnios(rng) {
-    const [r, n] = rng.elegir([[20, 2], [40, 2], [20, 1], [100, 2], [60, 2], [10, 2]]), C = rng.elegir([1000, 2000, 10000, 5000]), t = 2, i = r / n / 100, V = C * (1 + i) ** (n * t); if (n === 1 || Math.abs(V * 10 - Math.round(V * 10)) > 1e-6) return null;
+    const [r, n] = rng.elegir([[20, 2], [40, 2], [10, 2]]), C = rng.elegir([1000, 2000, 10000, 5000]), t = 2, i = r / n / 100, V = C * (1 + i) ** (n * t); if (n === 1 || Math.abs(V * 10 - Math.round(V * 10)) > 1e-6) return null;
     return {
       enunciado: [`Se depositan S/ ${f(C)} al ${r} % anual, y el interés se capitaliza cada semestre.`], pregunta: ['¿Cuánto hay al final de 2 años?'], datos: [D.partes, 'Un año tiene 2 semestres'], correcta: Math.round(V * 100) / 100, antes: 'S/ ',
       errores: [

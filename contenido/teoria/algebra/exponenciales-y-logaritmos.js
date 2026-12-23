@@ -194,7 +194,7 @@
     ln: 'ln es el logaritmo de base e',
     lnprop: 'ln cumple las mismas propiedades que los demás logaritmos',
     e: 'e ≈ 2,718 y e² ≈ 7,389',
-    partes: 'Con una tasa anual r repartida en n partes, cada parte multiplica por 1 + r/n',
+    partes: 'Tasa anual r en n partes: cada parte multiplica por 1 + r/n (r como decimal: 20 % es 0,2)',
     continuo: 'Capital C, tasa anual r y t años, capitalizando sin parar: al final hay C · e elevado a r · t',
     arg: 'El argumento de un logaritmo tiene que ser mayor que 0',
     raiz: 'Lo de adentro de una raíz cuadrada tiene que ser 0 o más',
@@ -299,8 +299,8 @@
       ['La **A** divide 20 entre 4. La **B** toma la mitad de los días. La **C** quita la cuarta parte de los días. La **D** retrocede un solo día, y ahí cubría la mitad.']], EX('Día 18'), { alt: ['Día 5', 'Día 10', 'Día 15', 'Día 19', 'Día 18'], L: 'E' }),
     ej(3, 'Potencias muy grandes', '¿Cuál es el mayor de estos números?', [DD.potpot], [['Todos se escriben con el mismo exponente, 10, y se comparan las bases.', '2^{30} = (2^{3})^{10} = 8^{10}', '3^{20} = (3^{2})^{10} = 9^{10}'],
       ['La **B** es 8¹⁰: gana en exponente, pero su base es menor. La **C** ya es 7¹⁰, la **D** es 5¹⁰ y la **E**, 6¹⁰.']], NU('3²⁰'), { alt: ['3²⁰', '2³⁰', '7¹⁰', '5¹⁰', '6¹⁰'], L: 'A' }),
-    ej(3, 'Se disuelve el 20 %', 'Cada minuto se disuelve el 20 % de la sal que queda. Si al inicio hay A gramos, ¿cuántos quedan sin disolver a los x minutos?', ['El 20 % es 0,20', DD.factor], [['Lo que queda cada minuto es el 80 %: ese es el factor.', '1 − 0,20 = 0,80'], ['Se repite x veces.', 'A · 0,8^{x}'],
-      ['La **A** usa la parte que se disuelve. La **B** la suma, y la sal crecería. La **D** resta siempre el 20 % del inicio. La **E** multiplica por x en vez de repetir el factor.']], SA('A · (0,8)ˣ'), { alt: ['A · (0,2)ˣ', 'A · (1,2)ˣ', 'A · (0,8)ˣ', 'A · (1 − 0,2x)', 'A · 0,8x'], L: 'C' }),
+    ej(3, 'Se disuelve el 20 %', 'Cada minuto se disuelve el 20 % de la sal que queda. Si al inicio hay 50 gramos, ¿cuántos gramos quedan sin disolver a los x minutos?', ['El 20 % es 0,20', DD.factor], [['Lo que queda cada minuto es el 80 %: ese es el factor.', '1 − 0,20 = 0,80'], ['Se repite x veces.', '50 · 0,8^{x}'],
+      ['La **A** usa la parte que se disuelve. La **B** la suma, y la sal crecería. La **D** resta siempre el 20 % del inicio. La **E** multiplica por x en vez de repetir el factor.']], SA('50 · (0,8)ˣ'), { alt: ['50 · (0,2)ˣ', '50 · (1,2)ˣ', '50 · (0,8)ˣ', '50 · (1 − 0,2x)', '50 · 0,8x'], L: 'C' }),
     ej(3, 'La diferencia de dos salidas', 'Si f(x) = 2^{x}, ¿a qué es igual f(x + 3) − f(x)?', ['Al multiplicar potencias de la misma base se suman los exponentes'], [['Sumar 3 al exponente es multiplicar por 2 tres veces.', '2^{x + 3} = 8 · 2^{x}'], ['A 8 veces algo se le quita una vez ese algo.', '8 · 2^{x} − 2^{x} = 7 · 2^{x}'],
       ['La **A** resta los exponentes, como en una división. La **C** olvida restar f(x). La **D** cree que sumar 3 arriba suma 3 a la salida. La **E** cree que 2³ es 6 y resta.']], SA('7 · 2ˣ'), { alt: ['8', '7 · 2ˣ', '8 · 2ˣ', '3', '5 · 2ˣ'], L: 'B' }),
   ];
@@ -346,10 +346,10 @@
       dibujo: v => {
         const B = BASES[v.b], s = B ** v.x;
         return { datos: ejesBase(-3, 3, -1, 9, { curvas: [{ puntos: muestra(expB(B), -3, 3, -1, 9), color: 'i' }],
-          puntos: [{ x: 1, y: B, color: 'f' }, ...(s <= 9 ? [{ x: v.x, y: s, color: 'i', rotulo: `(${f(v.x)}; ${salidaDe(v)})`, guias: true }] : [])],
+          puntos: [{ x: 1, y: B, color: 'f', ...(v.x === 1 ? {} : { rotulo: '(1; b)' }) }, ...(s <= 9 ? [{ x: v.x, y: s, color: 'i', rotulo: `(${f(v.x)}; ${salidaDe(v)})`, guias: true }] : [])],
           alt: `Gráfica de y = ${v.b} elevado a x, con el punto de x = ${f(v.x)}` }), estado: {} };
       },
-      lectura: v => [{ sup: [BA(v.b === '1/2' ? '(1/2)' : v.b), EX(f(v.x))] }, ' = ', SA(salidaDe(v)), ' · siguiente: × ', BA(v.b)],
+      lectura: v => [{ sup: [BA(v.b === '1/2' ? '(1/2)' : v.b), EX(f(v.x))] }, ' = ', SA(salidaDe(v)), '; el paso siguiente: × ', BA(v.b)],
       minimo: 4,
       // Dos manijas: el punto (x; bˣ) se arrastra a lo ancho (mueve x); el punto (1; b), a lo alto, elige la base.
       arrastres: [
@@ -381,7 +381,7 @@
       datos: { columnas: ['x', 'x²', '2ˣ', 'cambio de 2ˣ'], colorCol: ['o', null, 'i'],
         filas: [3, 4, 5, 6, 10].map((n, k) => [String(n), { t: f(n * n), desde: k + 1 }, { t: f(2 ** n), desde: k + 1, fuerte: n === 10, color: n === 10 ? 'i' : undefined }, { t: k === 0 ? '' : k < 4 ? '× 2' : '× 2, 4 veces', desde: k + 1 }]),
         resaltes: [{ f: 4, c: 0, ancho: 4, color: 'i', desde: 5 }], alt: 'Tabla de x² y 2 elevado a x de x = 3 a x = 10' },
-      voz: 'Mira la última columna: el cambio siempre es el mismo factor.',
+      voz: 'Compara las dos columnas, fila por fila.',
       pasos: [
         { estado: { corte: 1 }, texto: 'En x = 3, x² va adelante, pero por muy poco.', ecuacion: EC('3^{2} = 9', '2^{3} = 8') },
         { estado: { corte: 2 }, texto: 'Un paso después empatan. La potencia de 2 se duplicó; el cuadrado, no.', ecuacion: EC('4^{2} = 16', '2^{4} = 16') },
@@ -390,7 +390,7 @@
       ],
     },
     regla: {
-      texto: 'En y = bˣ, cada vez que x aumenta 1, la salida se multiplica por b, porque entra un factor más. Si b es mayor que 1, la función crece; si b está entre 0 y 1, decrece. La salida siempre es positiva: con exponentes muy negativos se acerca a 0, pero no llega. Todas estas curvas pasan por (0; 1).',
+      texto: 'En y = bˣ, cada vez que x aumenta 1, la salida se multiplica por b. Si b es mayor que 1, la función crece; si b está entre 0 y 1, decrece. La salida siempre es positiva: se acerca a 0 hacia el lado donde la curva baja, pero no llega. Todas estas curvas pasan por (0; 1).',
       ecuacion: [{ sup: [bb, [x, ' + 1']] }, ' = ', bb, ' · ', { sup: [bb, x] }, SEP, ...C('2^{3} = 2 · 2^{2} = 8')],
       condicion: 'b es positivo y distinto de 1. Con b = 1 la salida siempre es 1 y nada crece; con b negativo, muchas potencias, como la de exponente 1/2, no existen en los reales.',
       voz: 'Sumar 1 arriba es multiplicar por b.',
@@ -659,7 +659,7 @@
   const MUNDO_3 = {
     hecho: 'Google escondió el número e en un trámite',
     parrafos: ['En abril de 2004, Google presentó los papeles para vender acciones en la bolsa por primera vez. En uno de los cuadros había que escribir cuánto dinero esperaba reunir como máximo.',
-      ['La empresa no puso una cifra redonda, sino esta: ', { linea: ['2 718 281 828 dólares'] }, 'Son las diez primeras cifras del número e, con la coma corrida nueve lugares. Quien conoce ese número lo reconoce apenas ve cómo empieza la cifra.']],
+      ['La empresa no puso una cifra redonda, sino esta: ', { linea: ['2 718 281 828 dólares'] }, 'Son las diez primeras cifras del número e, que empieza 2,718281828, escritas sin la coma. Quien conoce ese número lo reconoce apenas ve cómo empieza la cifra.']],
     pregunta: { texto: 'Esa cifra es e multiplicado por una potencia de 10. ¿Por cuál, más o menos?',
       opciones: [{ id: 'c', texto: '10⁹, mil millones', correcta: true },
         { id: 'diez', texto: '10¹⁰, diez mil millones', error: 'TAL-MUNDO-CIFRAS', siFuera: 'Bien contar diez cifras. Pero la primera queda antes de la coma: la coma se corre nueve lugares, no diez.' },
@@ -678,7 +678,7 @@
     aprendizaje: 'El número e es la base que aparece cuando algo crece y se capitaliza sin parar; ln es su logaritmo.',
     actividad: 'Partir el año en más pedazos y mirar cuánto gana el total.',
     lee: { tarjetas: [
-      { titulo: 'Interés que gana interés', texto: 'Guardas S/ 100 en una caja de ahorros al 10 % anual. Al año hay S/ 110. Capitalizar es sumar ese interés al dinero, para que desde ahí también gane interés.', ecuacion: EC('100 · 1,1 = 110') },
+      { titulo: 'Interés que gana interés', texto: 'Guardas S/ 100 en una caja de ahorros al 10 % anual. Al año hay S/ 110. Capitalizar es sumar ese interés al dinero, para que desde ahí también gane interés.', ecuacion: EC('100 · 1,1 = 110'), pieza: 'alg-exponencial', dibujo: { datos: { objeto: 'anio', n: 1, factor: '× 1,1' }, estado: {} } },
       { titulo: 'El año en partes', texto: 'El interés se puede sumar una vez al año o en partes. Si la tasa anual r se reparte en n partes, a cada parte le toca r/n. Con 10 % en dos semestres, le toca 5 % a cada uno.', ecuacion: EC('100 · 1,05 · 1,05 = 110,25'), pieza: 'alg-exponencial', dibujo: { datos: { objeto: 'anio', n: 2, factor: '× 1,05' }, estado: {} } },
       { titulo: 'Un caso exagerado', texto: 'Ningún banco paga 100 % al año. Pero con esa tasa la cuenta queda muy limpia: cada parte suma 1/n de lo que hay. Vamos a usarla con S/ 1.', ecuacion: C('cada parte: × (1 + {1|n})') },
     ] },
@@ -712,7 +712,7 @@
       datos: { columnas: ['n', '(1 + 1/n)ⁿ', 'gana'], colorCol: ['o', 'i'],
         filas: [1, 10, 100, 1000, 1e6].map((n, k, l) => [f(n), { t: f(factor(n), 4), desde: k + 1 }, { t: k ? '+ ' + f(Math.round(factor(n) * 1e4) / 1e4 - Math.round(factor(l[k - 1]) * 1e4) / 1e4, 4) : '', desde: k + 1 }]),
         alt: 'Tabla de (1 + 1/n) a la n para n = 1, 10, 100, 1000 y un millón: se acerca a 2,7183' },
-      voz: 'Mira la columna de la derecha: lo que gana se achica.',
+      voz: 'Fíjate en cuánto gana el total en cada salto.',
       pasos: [
         { estado: { corte: 1 }, texto: 'Con una sola parte, el 100 % se suma una vez y el dinero se duplica.', ecuacion: ['(1 + 1)¹ = 2'] },
         { estado: { corte: 3 }, texto: 'Con 10 partes el total sube bastante. Con 100 sube otra vez, pero mucho menos.', ecuacion: EC(`${f(factor(10), 4)} − 2 = ${f(Math.round(factor(10) * 1e4) / 1e4 - 2, 4)}`, `${f(factor(100), 4)} − ${f(factor(10), 4)} = ${f(Math.round(factor(100) * 1e4) / 1e4 - Math.round(factor(10) * 1e4) / 1e4, 4)}`) },
@@ -723,19 +723,20 @@
     regla: {
       texto: 'Con 100 % anual repartido en n partes, el dinero se multiplica en el año por (1 + 1/n)ⁿ. Al crecer n, ese factor no crece sin tope: se acerca a e, que vale unos 2,718. El logaritmo de base e se llama logaritmo natural y se escribe ln. Como tienen la misma base, e y ln se deshacen.',
       ecuacion: EC('e ≈ 2,718', 'ln (e^{3}) = 3', 'e^{ln 5} = 5'),
-      condicion: 'la tasa es 100 % y el año se parte sin fin. Con otra tasa anual r y t años, el dinero se multiplica por e elevado a r · t.',
+      condicion: 'la tasa es 100 % y el año se parte sin fin. Con otra tasa anual r, escrita como decimal (10 % es 0,1), y t años, el dinero se multiplica por e elevado a r · t.',
       voz: 'ln pregunta: ¿e elevado a cuánto?',
       dibujo: { pieza: 'alg-tabla', datos: TABLA_E([['1', '2'], ['12', f(factor(12), 4)], ['365', f(factor(365), 4)], ['1 000 000', { t: f(factor(1e6), 4), fuerte: true, color: 'i' }]], 'Al crecer n, el total de S/ 1 se acerca a 2,718'), estado: {} },
     },
     mundo: MUNDO_3,
     resuelve: { generar: s => resolverCaso(TIPOS3, s) },
-    ahoraTu: { voz: '¿Hay que deshacer una e, o repartir un interés?', generar: s => ahoraCaso(TIPOS3, s) },
+    ahoraTu: { voz: 'Mira primero qué piden: un exponente de e o un total de dinero.', generar: s => ahoraCaso(TIPOS3, s) },
   };
 
   // ---------- Idea 4: la función logarítmica (ida y vuelta) ----------
   // Cambia: la base b y la altura y · Permanece: el espejo y = x · Progresa: el par (y; bʸ) y su reflejo (bʸ; y) · Se
   // reserva: el dominio con algo restado adentro (la predicción) · Debe verse: la curva del logaritmo nunca pisa el eje y.
-  const VENT4 = [-3, 9, -3, 9];
+  // Ventana con la misma escala en los dos ejes (el plano de «ejes» mide 254 × 170): así y = x queda a 45° y se ve el reflejo.
+  const VENT4 = [-3, 9, -3, 5];
   const NUM = (B, e) => pot(B, e);
   function casoCorte(r) {
     const B = r.uno([2, 3, 5, 10]), corr = r.variante % 2 === 0;
@@ -844,12 +845,12 @@
     actividad: 'Mover un punto de la exponencial y seguir a su reflejo.',
     lee: { tarjetas: [
       { titulo: 'Dos máquinas que se deshacen', texto: 'Una máquina recibe un exponente y da la potencia: entra 3, sale 8. Otra hace el camino de vuelta: entra 8 y devuelve 3. Si las pones en fila, sale lo mismo que entró. Una es la inversa de la otra.', pieza: 'alg-exponencial', dibujo: { datos: { objeto: 'vuelta' }, estado: {} } },
-      { titulo: 'La segunda tiene nombre', texto: C('La máquina de vuelta es la función logarítmica. Su entrada, x, es el número. Su salida, y, es el exponente. Las dos igualdades dicen lo mismo.'), ecuacion: EC('y = log_{2} x', '2^{y} = x') },
+      { titulo: 'La segunda tiene nombre', texto: C('La máquina de vuelta es la función logarítmica. Su entrada, x, es el número. Su salida, y, es el exponente. Desde aquí cada color sigue a su letra: naranja para x, turquesa para y. Las dos igualdades dicen lo mismo.'), ecuacion: EC('y = log_{2} x', '2^{y} = x') },
       { titulo: 'El espejo', texto: C('Cada punto de la exponencial tiene su pareja con los números cambiados de lugar. Por eso las dos gráficas son reflejo una de la otra en la recta y = x.'), pieza: 'alg-tabla', dibujo: { datos: { columnas: ['en y = 2ˣ', 'en y = log₂ x'], filas: [['(1; 2)', '(2; 1)'], ['(2; 4)', '(4; 2)'], ['(3; 8)', '(8; 3)']], alt: 'Tres puntos de 2 elevado a x y sus parejas en el logaritmo de base 2' }, estado: {} } },
     ] },
     ejemplos: EJEMPLOS_4,
     juega: {
-      consigna: C('La línea cortada es y = bˣ; la llena, y = log_{b} x. Elige b y cambia la altura y del punto lleno.'),
+      consigna: C('La línea cortada es y = bˣ; la llena, y = log_{b} x. Elige b y cambia la altura y del punto de la curva llena.'),
       mision: { texto: 'Haz que el logaritmo valga −1 cuando x es 1/3.', logrado: v => v.b === '3' && v.y === -1, bien: 'Listo: x sigue siendo positivo; lo negativo es la altura.', pista: '1/3 es una potencia. ¿De qué base, y con qué exponente?' },
       voz: 'Busca si la curva llena llega a pisar el eje vertical.',
       leyenda: [{ s: x, t: 'el número que recibe el logaritmo' }, { s: y, t: 'el exponente que devuelve' }, { s: bb, t: 'la base de las dos' }],
@@ -859,11 +860,11 @@
       ],
       dibujo: v => {
         const B = BASES[v.b], X = B ** v.y, cabe = X <= 9, [a, b, c, d] = VENT4;
-        return { datos: ejesBase(a, b, c, d, { curvas: [{ puntos: [[-3, -3], [9, 9]], discontinua: true }, { puntos: muestra(expB(B), a, b, c, d), color: 'f', discontinua: true }, { puntos: muestra(logB(B), 0.01, b, c, d, 400), color: 'i' }],
-          puntos: cabe ? [{ x: v.y, y: X, color: 'f', abierto: true }, { x: X, y: v.y, color: 'i', rotulo: `(${NUM(B, v.y)}; ${f(v.y)})`, guias: true }] : [],
+        return { datos: ejesBase(a, b, c, d, { curvas: [{ puntos: [[-3, -3], [5, 5]], discontinua: true }, { puntos: muestra(expB(B), a, b, c, d), color: 'f', discontinua: true }, { puntos: muestra(logB(B), 0.01, b, c, d, 400), color: 'i' }],
+          puntos: cabe ? [...(X <= d ? [{ x: v.y, y: X, color: 'f', abierto: true }] : []), { x: X, y: v.y, color: 'i', rotulo: `(${NUM(B, v.y)}; ${f(v.y)})`, guias: true }] : [],
           alt: `Las gráficas de ${v.b} elevado a x y del logaritmo de base ${v.b}, reflejadas en la recta y = x` }), estado: {} };
       },
-      lectura: v => { const N = NUM(BASES[v.b], v.y); return [{ sup: [BA(v.b), SA(f(v.y))] }, ' = ', EN(N), ' · ', { sub: ['log', BA(v.b)] }, ' ', EN(/\//.test(N) ? `(${N})` : N), ' = ', SA(f(v.y))]; },
+      lectura: v => { const N = NUM(BASES[v.b], v.y); return [{ sup: [BA(v.b), SA(f(v.y))] }, ' = ', EN(N), ', así que ', { sub: ['log', BA(v.b)] }, ' ', EN(/\//.test(N) ? `(${N})` : N), ' = ', SA(f(v.y))]; },
       minimo: 4,
       arrastres: [{ id: 'altura', etiqueta: 'punto de la curva del logaritmo', color: 'c-i',
         donde: v => { const g = lienzo(...VENT4), X = BASES[v.b] ** v.y; return { x: g.X(Math.min(X, 9)), y: g.Y(v.y) }; },
@@ -891,7 +892,7 @@
         alt: 'log en base 2 de x − 3: puntos (4; 0), (5; 1) y (7; 2), con una vertical en x = 3' }),
       voz: 'Vamos de derecha a izquierda, hasta que falle.',
       pasos: [
-        { estado: { corte: 1 }, texto: C('Con x = 7, 5 y 4, lo de adentro vale 4, 2 y 1. Son potencias de 2: el logaritmo existe.'), ecuacion: EC('log_{2} 4 = 2', 'log_{2} 2 = 1', 'log_{2} 1 = 0') },
+        { estado: { corte: 1 }, texto: C('La función es y = log_{2} (x − 3). Con x = 7, 5 y 4, lo de adentro vale 4, 2 y 1. Son potencias de 2: el logaritmo existe.'), ecuacion: EC('log_{2} 4 = 2', 'log_{2} 2 = 1', 'log_{2} 1 = 0') },
         { estado: { corte: 2 }, texto: C('Con x = 3, adentro queda 0. Ninguna potencia de 2 da 0. Con x menor que 3 queda un negativo, y tampoco hay.'), ecuacion: EC('3 − 3 = 0') },
         { estado: { corte: 3 }, texto: C('Entonces el argumento tiene que ser mayor que 0. La curva baja sin parar cerca de x = 3, pero no toca esa recta: es su asíntota.'), ecuacion: EC('x − 3 > 0', 'x > 3') },
       ],
@@ -901,7 +902,9 @@
       ecuacion: [y, ' = ', { sub: ['log', bb] }, ' ', x, SEP, { sup: [bb, y] }, ' = ', x, SEP, x, ' > 0'],
       condicion: 'b es positivo y distinto de 1. Si adentro hay una expresión, el que tiene que ser mayor que 0 es todo el argumento, no solo x.',
       voz: 'Adentro, positivo; afuera, cualquiera.',
-      dibujo: FIG(logB(2), [-2, 9, -4, 5], [{ x: 1, y: 0, rotulo: '(1; 0)' }, { x: 4, y: 2, rotulo: '(4; 2)', guias: true }]),
+      dibujo: FIG(null, VENT4, [{ x: 1, y: 0, rotulo: '(1; 0)' }, { x: 4, y: 2, rotulo: '(4; 2)', guias: true }], { curvas: [{ puntos: [[-3, -3], [5, 5]], discontinua: true, rotulo: 'y = x' },
+        { puntos: muestra(expB(2), ...VENT4), discontinua: true, rotulo: '2ˣ', en: [-3, 0.5] }, { puntos: muestra(logB(2), 0.01, 9, -3, 5, 400), color: 'i', rotulo: 'log₂ x' }],
+        alt: 'Las gráficas de 2 elevado a x y del logaritmo de base 2, reflejadas en la recta y = x; la del logaritmo pasa por (1; 0) y (4; 2)' }),
     },
     mundo: MUNDO_4,
     resuelve: { generar: s => resolverCaso(TIPOS4, s) },
@@ -971,7 +974,7 @@
     ej(3, 'Hallar la vida media', 'Quedan N = 80 · 2^{−t/6} gramos a las t horas. ¿A las cuántas horas quedan 5 gramos?', [DD.igualar, DD.negativo], [['Se deja sola la potencia.', '2^{−t/6} = {5|80} = {1|16}'], ['16 es 2⁴: se igualan los exponentes.', '{t|6} = 4', 't = 24'],
       ['La **A** da la división 80 entre 5. La **B** usa 2³. La **C** divide 6 entre 4. La **E** multiplica 5 · 6.']], '24 horas', { alt: ['16 horas', '18 horas', '1,5 horas', '24 horas', '30 horas'], L: 'D' }),
     ej(3, 'La incógnita en la base', 'Resuelve log_{x} 36 = 2.', ['La base de un logaritmo es positiva y distinta de 1'], [['Se escribe como potencia.', 'x^{2} = 36'], ['Salen 6 y −6, pero la base no puede ser negativa.', 'x = 6'],
-      ['La **A** deja los dos valores. La **C** divide 36 entre 2. La **D** solo guarda el negativo. La **E** eleva 36 al cuadrado.']], BA('x = 6'), { alt: ['x = 6 y x = −6', 'x = 6', 'x = 18', 'x = −6', 'x = 1296'], L: 'B' }),
+      ['La **A** deja los dos valores. La **C** divide 36 entre 2. La **D** solo guarda el negativo. La **E** eleva 36 al cuadrado.']], EX('x = 6'), { alt: ['x = 6 y x = −6', 'x = 6', 'x = 18', 'x = −6', 'x = 1296'], L: 'B' }),
     ej(3, 'El tiempo de una inversión', 'S/ 500 se multiplican por 1,2 cada año. Si log 2 ≈ 0,30 y log 1,2 ≈ 0,08, ¿en cuántos años hay S/ 1000?', [DD.pote, 'Si dos números positivos son iguales, sus logaritmos son iguales'], [['Se deja sola la potencia.', '500 · 1,2^{t} = 1000', '1,2^{t} = 2'], ['Se toma log a los dos lados.', 't · 0,08 = 0,30', 't = 3,75'],
       ['La **A** cree que con 20 % hacen falta 5 años, como si el aumento no creciera. La **B** divide 2 entre 1,2. La **C** resta los logaritmos. La **D** divide al revés.']], '3,75 años', { alt: ['5 años', '1,67 años', '0,22 años', '0,27 años', '3,75 años'], L: 'E' }),
   ];
@@ -1013,7 +1016,7 @@
       controles: [{ id: 'c', etiqueta: 'c', color: 'c-i', min: 1, max: 12, paso: 1, inicio: 4, decimales: 0 }],
       dibujo: v => { const X = Math.log2(v.c), e = Number.isInteger(X), [a, b, c, d] = VENT5;
         return { datos: ejesBase(a, b, c, d, { curvas: [{ puntos: [[a, v.c], [b, v.c]], color: 'i', discontinua: true }, { puntos: muestra(expB(2), a, b, c, d, 300) }], puntos: [{ x: X, y: v.c, color: 'o', guias: true, rotulo: `x ${e ? '=' : '≈'} ${f(X)}` }], alt: `La curva de 2 elevado a x corta la recta a la altura ${v.c} en x ${e ? '=' : '≈'} ${f(X)}` }), estado: {} }; },
-      lectura: v => { const X = Math.log2(v.c); return [{ sup: ['2', x] }, ' = ', SA(f(v.c)), ' · ', x, ' = ', { sub: ['log', '2'] }, ' ', SA(f(v.c)), Number.isInteger(X) ? ' = ' : ' ≈ ', EN(f(X))]; },
+      lectura: v => { const X = Math.log2(v.c); return [{ sup: ['2', x] }, ' = ', SA(f(v.c)), ' cuando ', x, ' = ', { sub: ['log', '2'] }, ' ', SA(f(v.c)), Number.isInteger(X) ? ' = ' : ' ≈ ', EN(f(X))]; },
       minimo: 4,
       arrastres: [{ id: 'altura', etiqueta: 'la recta a la altura c', color: 'c-i', donde: v => { const g = lienzo(...VENT5); return { x: g.X(4), y: g.Y(v.c) }; }, mover: pt => ({ c: ajusta(lienzo(...VENT5).aY(pt.y), 1, 1, 12) }) }],
     },
@@ -1118,17 +1121,20 @@
   ];
   // «En el mundo» 6: Code of Federal Regulations de EE. UU., título 21, sección 120.24, abierta el 23 dic 2026: «at a minimum, a 5
   // log (i.e., 10⁵) reduction … of the pertinent microorganism». Cuentas propias: (1/10)ⁿ ≤ 1/100 000.
+  // Cambiado en la auditoría (23 dic): antes citaba la norma de jugos de EE. UU. (21 CFR 120.24, «5 log»). Primero lo peruano:
+  // Reglamento de la Calidad del Agua para Consumo Humano, D. S. N.° 031-2010-SA, anexo II: pH de 6,5 a 8,5 (leído en la
+  // edición del Minsa de 2011). pH = −log₁₀ de los moles de iones de hidrógeno por litro, o sea (1/10) elevado al pH.
   const MUNDO_6 = {
-    hecho: 'La norma de los jugos se escribe con un logaritmo',
-    parrafos: ['En Estados Unidos, quien vende jugo envasado tiene que tratarlo para eliminar los microbios que enferman. La norma no pide «cero microbios», sino una bajada de «5 log» como mínimo en los microbios más peligrosos.',
-      ['Cada log deja la décima parte, así que con 5 log queda, a lo más, 1 de cada 100 000. Si n es la cantidad de logs, la norma dice: ', { linea: ['(1/10)ⁿ ≤ 1/100 000'] }, 'La base es menor que 1: para que quede menos, n tiene que ser mayor, y por eso n ≥ 5.']],
-    pregunta: { texto: 'Un tratamiento deja vivo 1 de cada 10 000 microbios. ¿Cumple la norma?',
-      opciones: [{ id: 'c', texto: 'No: son 4 log', correcta: true },
-        { id: 'si', texto: 'Sí: 10 000 es muchísimo', error: 'TAL-MUNDO-MUCHO', siFuera: 'Bien ver que elimina casi todo. Pero 10 000 es 10⁴: son 4 log, y se piden 5 como mínimo.' },
-        { id: 'menos', texto: 'Sí: 4 es menor que 5', error: 'EL6', siFuera: 'Bien contar 4 log. Pero menos log deja más microbios vivos: con 4 quedan diez veces más que con 5.' }],
-      porque: '1/10 000 es (1/10)⁴. Como 4 es menor que 5, quedan más microbios de los que se permiten.' },
-    fuente: 'Código de Regulaciones Federales de Estados Unidos, 21 CFR 120.24 (law.cornell.edu).',
-    voz: 'Esto pasa de verdad: la norma pone el exponente mínimo.',
+    hecho: 'El agua potable del Perú cumple una inecuación',
+    parrafos: ['En el Perú, el reglamento del agua para consumo humano le pone límites al pH: tiene que estar entre 6,5 y 8,5. El pH es un exponente: si vale n, en cada litro hay (1/10)ⁿ moles de iones de hidrógeno, que son los que le dan la acidez.',
+      ['Pedir que el agua no sea demasiado ácida es pedir que esos iones no pasen de cierta cantidad: ', { linea: [{ sup: ['(1/10)', 'n'] }, ' ≤ ', { sup: ['(1/10)', '6,5'] }] }, 'La base es menor que 1: para que haya menos iones, n tiene que ser mayor, y por eso n ≥ 6,5. El otro límite, 8,5, cuida el lado contrario: que el agua tampoco tenga demasiado pocos iones.']],
+    pregunta: { texto: 'Una muestra de agua tiene pH 5. ¿Cumple el límite de acidez?',
+      opciones: [{ id: 'c', texto: 'No: tiene más iones que el límite', correcta: true },
+        { id: 'menos', texto: 'Sí: 5 es menor que 6,5', error: 'EL6', siFuera: 'Bien comparar 5 con 6,5. Pero con base 1/10 un exponente menor da un número mayor: hay más iones, no menos.' },
+        { id: 'si', texto: 'Sí: (1/10)⁵ es muy poco', error: 'TAL-MUNDO-MUCHO', siFuera: 'Bien ver que es una cantidad chica. Pero el límite es más chico todavía: (1/10)⁵ es unas treinta veces esa cantidad.' }],
+      porque: 'Con base 1/10, un exponente menor da un número mayor. Como 5 es menor que 6,5, esa agua tiene más iones de hidrógeno que el límite: es demasiado ácida.' },
+    fuente: 'Ministerio de Salud del Perú, Reglamento de la Calidad del Agua para Consumo Humano, D. S. N.° 031-2010-SA, anexo II.',
+    voz: 'Esto pasa de verdad: el límite está en el exponente.',
   };
   const VENT6 = [-3, 3, -1, 10];
   const BASE6 = { '2': 2, '3': 3 };
@@ -1148,8 +1154,8 @@
     ] },
     ejemplos: EJEMPLOS_6,
     juega: {
-      consigna: C('Elige la base b y mueve la recta. El tramo naranja marca las x donde la curva pasa por encima de la recta.'),
-      mision: { texto: 'Pon la recta a la altura 1/3.', logrado: v => v.b === '3' && v.c === -1, bien: 'Listo: el borde quedó en −1, porque 3 elevado a −1 es 1/3.', pista: 'Una de las dos bases da 1/3 con exponente negativo.' },
+      consigna: C('Elige la base b y mueve el borde: la recta sube o baja con él. El tramo naranja marca dónde la curva pasa por encima.'),
+      mision: { texto: 'Mueve el borde hasta que la recta quede a la altura 1/3.', logrado: v => v.b === '3' && v.c === -1, bien: 'Listo: el borde quedó en −1, porque 3 elevado a −1 es 1/3.', pista: 'Una de las dos bases da 1/3 con exponente negativo.' },
       voz: 'Cuando la recta sube, mira hacia dónde se va el tramo.',
       leyenda: [{ s: x, t: 'el tramo que cumple' }, { s: y, t: 'la altura de la recta' }, { s: bb, t: 'la base de la curva' }],
       controles: [
@@ -1190,7 +1196,7 @@
     regla: {
       texto: 'Escribe los dos lados con la misma base y compara los exponentes. Si la base es mayor que 1, el sentido se conserva, porque la curva sube. Si está entre 0 y 1, se da vuelta, porque la curva baja. Con logaritmos es igual, y además cada argumento tiene que ser positivo.',
       ecuacion: EC('2^{x} > 2^{3} → x > 3', '(1/2)^{x} > (1/2)^{3} → x < 3', 'log_{2} x < 3 → 0 < x < 8'),
-      condicion: 'los dos lados tienen la misma base, positiva y distinta de 1. Si el otro lado es 0 o negativo no hay potencia con qué comparar: 2ˣ siempre es mayor que él.',
+      condicion: 'los dos lados tienen la misma base, positiva y distinta de 1. Si el otro lado es 0 o negativo, no se comparan exponentes: toda potencia de base positiva es mayor que él.',
       voz: 'Mira la base antes de mover el signo.',
       dibujo: FIG(expB(0.5), [-3, 4, -1, 9], [{ x: 3, y: 0.125, rotulo: '(3; 1/8)' }], { curvas: [{ puntos: muestra(expB(2), -3, 4, -1, 9, 300), rotulo: '2ˣ', en: [2.2, 7.6] }, { puntos: muestra(expB(0.5), -3, 4, -1, 9, 300), discontinua: true, rotulo: '(1/2)ˣ', en: [-1.8, 7.6] }, { puntos: [[0, 1], [0, 1]], color: 'i', rotulo: '(0; 1)', en: [0.75, 0.3] }], puntos: [{ x: 0, y: 1, color: 'i' }], alt: 'La curva de 2 elevado a x sube; la de un medio elevado a x baja; las dos pasan por (0; 1)' }),
     },
@@ -1451,6 +1457,7 @@
     unidad: 'algebra.exponenciales-y-logaritmos',
     version: '0.3.0',
     estado: 'completa',
+    calidad: 2,
     requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-exponencial.js', '/nucleo/exponencial3d.js', '/nucleo/kit/piezas/alg-exponencial-3d.js'],
     colores: COLORES,
     letras: LETRAS,

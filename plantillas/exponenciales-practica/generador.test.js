@@ -132,3 +132,17 @@ test('papel: 8 problemas de las seis ideas, cada uno con sus datos', () => {
   const ideas = new Set(papel.problemas.map((q, k) => gen.generar(`papel-${k + 1}`)._datos.idea));
   assert.equal(ideas.size, 6);
 });
+
+// Auditoría (23 dic 2026): un precio no sale negativo ni nulo en ninguna alternativa, la cuenta lineal no queda a menos
+// del 2 % de la correcta y un depósito no paga 60 % ni 100 % al año.
+test('auditoría: precios positivos, distractores separados y tasas creíbles', () => {
+  const soles = t => parseFloat(String(t).replace('S/ ', '').replace(/ /g, '').replace(',', '.').replace('−', '-'));
+  for (let s = 0; s < 600; s++) for (const idea of ['exponencial', 'numero-e']) {
+    const p = gen.generar(s, { idea });
+    if (p._datos.tipo === 'porciento') {
+      const c = soles(p.alternativas.find(a => a.correcta).texto);
+      for (const a of p.alternativas) { const v = soles(a.texto); assert.ok(v > 0, `${s}: ${a.texto}`); assert.ok(a.correcta || Math.abs(v - c) >= 0.02 * c, `${s}: ${a.texto} contra ${c}`); }
+    }
+    if (p._datos.tipo === 'dos-anios') assert.ok(p._datos.r <= 40, `${s}: ${p._datos.r} % anual`);
+  }
+});

@@ -7,7 +7,7 @@
  *
  * Objetos (datos.objeto):
  *   'cadena'  una persona avisa a 3 y cada una avisa a otras 3: 1, 3 y 9, con el número de cada ronda.
- *   'trozos'  una torta rectangular cortada en n trozos iguales (n = 2, 4, 8, 16 o 32). datos = { objeto: 'trozos', n: 8 }.
+ *   'trozos'  una torta redonda, vista desde arriba, cortada en n trozos iguales (n = 2, 4, 8, 16 o 32). datos = { objeto: 'trozos', n: 8 }.
  *   'anio'    la barra de un año en n partes iguales. datos = { objeto: 'anio', n: 2, factor: '× 1,05' }; con pide: true va
  *             «× ?» en cada parte.
  *   'vuelta'  dos máquinas en ida y vuelta. datos = { objeto: 'vuelta', b: 2, entra: '3', sale: '8', vuelve: '3' }.
@@ -51,12 +51,17 @@
     pon(textos, 296, 71, '× 3', { color: 'f', peso: 700, tam: 14 }); pon(textos, 296, 134, '× 3', { color: 'f', peso: 700, tam: 14 });
     return { textos, s, alt: 'Una persona avisa a 3; cada una avisa a otras 3: hay 1, 3 y 9 personas' };
   }
+  // Torta redonda vista desde arriba, sobre su bandeja: n cortes desde el centro dejan n trozos iguales (auditoría del
+  // 23 dic: la versión de rectángulos no se reconocía como torta).
   function gTrozos(d) {
-    const n = [2, 4, 8, 16, 32].includes(d.n) ? d.n : 8, k = Math.log2(n), cols = 2 ** Math.ceil(k / 2), filas = n / cols, textos = [];
-    const x0 = 50, y0 = 34, w = 220, h = 122, g = 6, cw = (w - g * (cols - 1)) / cols, ch = (h - g * (filas - 1)) / filas;
-    let s = caja(x0 - 14, y0 - 14, w + 28, h + 28, { grosor: 2.4, rx: 12 });
-    for (let i = 0; i < n; i++) { const x = x0 + (i % cols) * (cw + g), y = y0 + Math.floor(i / cols) * (ch + g); s += caja(x, y, cw, ch, { relleno: 0.12, grosor: 1.8, rx: 3 }) + circulo(x + cw / 2, y + ch / 2, 4, { grosor: 1.6 }); }
-    return { textos, s, alt: `Una bandeja con una torta cortada en ${n} trozos iguales` };
+    const n = [2, 4, 8, 16, 32].includes(d.n) ? d.n : 8, textos = [], cx = 160, cy = 95, r = 66;
+    let s = circulo(cx, cy, r + 16, { grosor: 2.4 }) + `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${T.color()}" fill-opacity="0.12" stroke="${T.color()}" stroke-width="2.2"/>`;
+    for (let i = 0; i < n; i++) {
+      const a = 2 * Math.PI * i / n - Math.PI / 2, m = a + Math.PI / n;
+      s += linea(`M${cx} ${cy}L${n2(cx + r * Math.cos(a))} ${n2(cy + r * Math.sin(a))}`, { grosor: 1.8 });
+      if (n <= 16) s += circulo(cx + r * 0.72 * Math.cos(m), cy + r * 0.72 * Math.sin(m), n <= 8 ? 4 : 3, { grosor: 1.4 });
+    }
+    return { textos, s, alt: `Una torta redonda en su bandeja, cortada en ${n} trozos iguales` };
   }
   function gAnio(d) {
     const n = Math.max(1, Math.min(12, d.n || 2)), textos = [], x0 = 20, w = 280, y = 78, h = 48; let s = '';

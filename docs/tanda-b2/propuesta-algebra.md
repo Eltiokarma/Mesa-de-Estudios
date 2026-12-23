@@ -59,9 +59,9 @@ Las dos plantillas viejas (`exponenciales-logaritmos` y `funciones-dominio-rango
 | numero-e | Google puso 2 718 281 828 dólares en su registro de 2004 | https://www.sec.gov/Archives/edgar/data/1288776/000119312504073639/ds1.htm | «$2,718,281,828» | sí |
 | logaritmica | Un cuarto de Microsoft midió unos −20 decibeles | https://www.guinnessworldrecords.com/news/2015/10/microsoft-lab-sets-new-record-for-the-worlds-quietest-place-399444 | «average background noise reading of an unimaginably quiet -20.35 dBA» | sí |
 | ecuaciones | La cafeína se reduce a la mitad en unas 5 horas | https://pmc.ncbi.nlm.nih.gov/articles/PMC10930107/ | «The mean half-life of caffeine in the plasma of healthy individuals is about 5 hours.» | sí |
-| inecuaciones | La norma de jugos de EE. UU. pide una bajada de 5 log | https://www.law.cornell.edu/cfr/text/21/120.24 | «at a minimum, a 5 log (i.e., 10⁵) reduction» | sí |
+| inecuaciones | En el Perú, el agua para consumo humano debe tener pH de 6,5 a 8,5 (cambiado en la auditoría: antes, la norma de jugos de EE. UU.) | https://app.inr.gob.pe/cajaherramientas/download/52581 (edición del Minsa, 2011, del D. S. N.° 031-2010-SA) | Anexo II: «pH · Valor de pH · 6,5 a 8,5» | sí |
 
-La norma de los jugos se leyó en la copia de la Universidad de Cornell, porque ecfr.gov redirige y no abrió.
+La norma de jugos (21 CFR 120.24, leída en law.cornell.edu) se comprobó en la auditoría y se cambió por la peruana del agua. El S-1 de Google y el artículo de la cafeína se volvieron a abrir el 23 dic (sec.gov con WebFetch; PMC10930107 por Europe PMC, porque pmc.ncbi.nlm.nih.gov pide verificación de navegador).
 
 ## Decisiones tomadas (Gerson revisa después)
 
@@ -70,4 +70,4 @@ La norma de los jugos se leyó en la copia de la Universidad de Cornell, porque 
 3. La inversa se da por conocida desde la unidad anterior; aquí solo se recuerda como «camino de vuelta».
 4. En la función logarítmica el color sigue a la letra (x naranja, y turquesa), no al papel de exponente.
 5. La práctica nueva va primero; las dos escenas viejas pasan a «Más mesas del tema».
-6. La idea 6 cita una norma de EE. UU., y el texto lo dice. No se buscó una norma peruana equivalente.
+6. La idea 6 citaba una norma de EE. UU.; la auditoría la cambió por el límite de pH del agua potable del Perú (D. S. N.° 031-2010-SA).

@@ -6,11 +6,11 @@
     {
       "id": "p1",
       "nivel": "básico",
-      "enunciado": "Una laptop de S/ 8000 pierde cada año el 50 % de lo que vale en ese momento. ¿Cuánto vale después de 3 años? Datos: Si algo pierde el p %, le queda el (100 − p) %. Si algo se multiplica por b en cada paso, después de n pasos quedó multiplicado por bⁿ. Alternativas: A) S/ 8000   B) S/ 1000   C) S/ 500   D) S/ −4000   E) S/ 2000",
-      "respuesta": "B) S/ 1000",
+      "enunciado": "Una laptop de S/ 5000 pierde cada año el 20 % de lo que vale en ese momento. ¿Cuánto vale después de 3 años? Datos: Si algo pierde el p %, le queda el (100 − p) %. Si algo se multiplica por b en cada paso, después de n pasos quedó multiplicado por bⁿ. Alternativas: A) S/ 5000   B) S/ 2560   C) S/ 40   D) S/ 2000   E) S/ 3200",
+      "respuesta": "B) S/ 2560",
       "pasos": [
-        "Cada año se multiplica por 0,5: 8000 · 0,5³.",
-        "Vale S/ 1000."
+        "Cada año se multiplica por 0,8: 5000 · 0,8³.",
+        "Vale S/ 2560."
       ]
     },
     {

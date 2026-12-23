@@ -47,7 +47,14 @@ test('todo texto cabe en el lienzo y ningún texto pisa a otro', () => {
 
 test('fiel: n trozos iguales, y barras con la altura de su valor', () => {
   const rects = d => [...P.dibujar(d).matchAll(/<rect [^>]*width="([\d.]+)" height="([\d.]+)"/g)].map(m => [+m[1], +m[2]]);
-  for (const n of [2, 4, 8, 16, 32]) { const r = rects({ objeto: 'trozos', n }).slice(1); assert.equal(r.length, n); assert.ok(r.every(q => q[0] === r[0][0] && q[1] === r[0][1])); }
+  // La torta es redonda (auditoría, 23 dic): n cortes desde el centro, con el mismo ángulo entre vecinos, y ningún rectángulo.
+  for (const n of [2, 4, 8, 16, 32]) {
+    const svg = P.dibujar({ objeto: 'trozos', n }), cortes = [...svg.matchAll(/d="M160 95L([\d.]+) ([\d.]+)"/g)].map(m => Math.atan2(+m[2] - 95, +m[1] - 160));
+    assert.equal(cortes.length, n, `trozos ${n}`); assert.ok(!/<rect /.test(svg), 'la torta no es de rectángulos');
+    const giro = cortes.map((a, i) => ((cortes[(i + 1) % n] - a + 4 * Math.PI) % (2 * Math.PI)));
+    assert.ok(giro.every(g => Math.abs(g - 2 * Math.PI / n) < 0.02), `trozos ${n}: ángulos iguales`);
+    assert.match(svg, /torta redonda/);
+  }
   const v = [1, 2, 4, 8, 16], h = rects({ objeto: 'barras', valores: v, umbral: 8 }).map(q => q[1]);
   v.forEach((u, i) => assert.ok(Math.abs(h[i] / h[4] - u / 16) < 0.01, `${u}: ${h[i]}`));
 });
