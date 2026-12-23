@@ -20,7 +20,7 @@
  *
  * Escenario (forma 2, tercera vuelta de la Mesa 1.0: «vida, atmósfera y color»): una maqueta de papel vegetal sobre una
  * base de corte cuadriculada (cuadros de 1, para contar las medidas) en una mesa de madera. La altura se lee en una regla
- * de su color (c-h) parada junto al sólido; la sección (c-o) lleva su nombre y su área. Al desplegar, el papel se abre
+ * de su color (c-i, el de h en la teoría) parada junto al sólido; la sección (c-o) lleva su nombre y su área. Al desplegar, el papel se abre
  * por sus dobleces hasta quedar plano en la base, con el área lateral y la de las bases. Vida: la plantilla se abre y se
  * cierra (no salta), la sección late cuando cambia de forma y la lámina de luz destella; al lograr un reto, chispas.
  * Con movimiento reducido o en modo ahorro, nada de eso se mueve. Texturas de lienzo, sin archivos.
@@ -221,7 +221,7 @@
   }
 
   function construirSolido(T, grupo, d, e, h, est) {
-    const oscuro = h.oscuro(), tinta = h.varCss('--ink', '#2d2340'), naranja = h.varCss('--c-o', '#a95300'), carmin = h.varCss('--c-h', '#c02a5c');
+    const oscuro = h.oscuro(), tinta = h.varCss('--ink', '#2d2340'), naranja = h.varCss('--c-o', '#a95300'), carmin = h.varCss('--c-i', '#07746e');   // la altura, en el color de h en la teoría (turquesa)
     const marca = h.varCss('--brand', '#7f5ae0'), tx = texturas(T, oscuro);
     const g = figura(d), so = g.so, m = g.m, s = g.seccion, y0 = -so.h / 2, abrir = abiertoDe(d);
     const quieto = !!h.ahorro || sinMovimiento() || typeof requestAnimationFrame !== 'function';
@@ -263,7 +263,7 @@
     vivos.etqLat = h.etiqueta(new T.Vector3(0, y0, 0), `${nLat} caras laterales: ${f(m.AL)}`);
     vivos.etqBas = h.etiqueta(new T.Vector3(0, y0, 0), so.arriba >= 0 ? `2 bases: ${f(m.B + m.b)}` : `base: ${f(m.B)}`);
 
-    // La regla: una tira de su color (c-h) parada junto al sólido, con marcas cada 0,5; la guía punteada llega a la punta.
+    // La regla: una tira de su color (c-i) parada junto al sólido, con marcas cada 0,5; la guía punteada llega a la punta.
     const [xr, zr] = reglaEn(so);
     const regla = new T.Group(); regla.name = 'regla';
     const cuerpo = new T.Mesh(new T.BoxGeometry(0.16, so.h, 0.04), h.material(carmin));
@@ -277,7 +277,7 @@
     const lg = new T.Line(guia, new T.LineDashedMaterial({ color: new T.Color(carmin), dashSize: 0.1, gapSize: 0.07 })); lg.computeLineDistances(); regla.add(lg);
     grupo.add(sinToque(regla)); vivos.regla = regla;
     // El rótulo de h va cerca de la punta de la regla: a media altura lo tapaba el de la sección (el plano parte de ahí).
-    vivos.etqH = h.etiqueta(new T.Vector3(xr + 0.12, so.h / 2 - 0.2, zr), `h = ${f(so.h)}`, { color: 'c-h' });
+    vivos.etqH = h.etiqueta(new T.Vector3(xr + 0.12, so.h / 2 - 0.2, zr), `h = ${f(so.h)}`, { color: 'c-i' });
     // El oblicuo: su arista lateral, más gruesa y rotulada: no es la altura.
     if (!so.recto) {
       const a0 = so.arista[0], a1 = so.arista[1];

@@ -2030,7 +2030,7 @@
   };
 
   // ======================= Laboratorio: juego libre, sin preguntas (mesas de las rondas anteriores, con sus ids) =======================
-  // Sólido en verde de las mesas viejas (el laboratorio no se toca: sus colores y figuras siguen como estaban).
+  // Sólido en verde de las mesas viejas (sus figuras siguen como estaban; los colores de las variables, los de la teoría).
   const solido = (P, pre, o = {}) => ({
     puntos: P.map((p, i) => pt(pre + i, p, { sinPunto: true, desde: o.desde, hasta: o.hasta })),
     solido: Object.assign({ caras: casco(P).map(c => c.map(i => pre + i)), color: o.color || 'd' }, o.desde !== undefined ? { desde: o.desde } : {}, o.hasta !== undefined ? { hasta: o.hasta } : {}),
@@ -2120,6 +2120,8 @@
   };
   // La pirámide más grande de la mesa: la misma cuenta con los máximos de lado y de altura.
   const VOL_MAX = volPir({ a: mesaEnPrisma.controles[0].max, h: mesaEnPrisma.controles[1].max });
+  // Colores (segunda auditoría, 23 dic): la altura va en turquesa (c-i), como h en toda la teoría; el lado de la base, en verde
+  // (como en «Pirámide dentro del prisma») y el del corte de arriba, en naranja (como la sección de «El prisma que se corta»).
   // Mesa 2, más rica que la idea 4: las dos bases y la altura libres. La base menor llega a 0 (pirámide) y a 3 con la
   // mayor en 3 (prisma): los dos casos límite. La lectura pone al lado el «promedio de bases por altura», que falla.
   const ET = 0.3, YT = -1.4, XA = 1.25;
@@ -2135,27 +2137,27 @@
       tresD: TD, vista: { x: [-1.8, 1.8], y: [-1.95, 1.6] },
       puntos: [...S.puntos, pt('h0', [XA, YT, 0], { sinPunto: true }), pt('h1', [XA, y1, 0], { sinPunto: true }), pt('c1', [Bm, y1, Bm], { sinPunto: true })],
       solidos: [S.solido],
-      segmentos: [{ de: 'S0', a: 'S1', color: 'o', grosor: 'variable', texto: f(v.a), lado: -1 }, { de: 'h0', a: 'h1', color: 'h', grosor: 'variable', texto: f(v.h), lado: -1 }],
-      rotulos: v.b > 0 ? [rot([0, y1 + 0.25, 0], f(v.b), 'i')] : [],
+      segmentos: [{ de: 'S0', a: 'S1', color: 'd', grosor: 'variable', texto: f(v.a), lado: -1 }, { de: 'h0', a: 'h1', color: 'i', grosor: 'variable', texto: f(v.h), lado: -1 }],
+      rotulos: v.b > 0 ? [rot([0, y1 + 0.25, 0], f(v.b), 'o')] : [],
     };
   };
   const mesaTronco = {
     id: 'tronco-libre', titulo: 'Tronco entre pirámide y prisma', pieza: 'geo-figura',
     consigna: 'Arrastra las dos esquinas y la altura. Lleva la base menor a 0 y a la mayor. ¿Cuándo acierta el promedio?',
     controles: [
-      { id: 'a', etiqueta: 'lado mayor', min: 3, max: 6, paso: 0.5, inicio: 4, unidad: '', decimales: 1, color: 'c-o' },
-      { id: 'b', etiqueta: 'lado menor', min: 0, max: 3, paso: 0.5, inicio: 2, unidad: '', decimales: 1, color: 'c-i' },
-      { id: 'h', etiqueta: 'altura', min: 2, max: 8, paso: 1, inicio: 6, unidad: '', decimales: 0, color: 'c-h' },
+      { id: 'a', etiqueta: 'lado mayor', min: 3, max: 6, paso: 0.5, inicio: 4, unidad: '', decimales: 1, color: 'c-d' },
+      { id: 'b', etiqueta: 'lado menor', min: 0, max: 3, paso: 0.5, inicio: 2, unidad: '', decimales: 1, color: 'c-o' },
+      { id: 'h', etiqueta: 'altura', min: 2, max: 8, paso: 1, inicio: 6, unidad: '', decimales: 0, color: 'c-i' },
     ],
     dibujo: v => ({ datos: troncoLibre(v), estado: {} }),
     arrastres: [
-      { id: 'esquina-mayor', etiqueta: 'esquina de la base mayor', color: 'c-o',
+      { id: 'esquina-mayor', etiqueta: 'esquina de la base mayor', color: 'c-d',
         donde: v => enPantalla(troncoLibre(v), [v.a * ET / 2, YT, v.a * ET / 2]),
         mover: (p, v) => ({ a: sobre(troncoLibre(v), [0, YT, 0], [ET / 2, YT, ET / 2], p) }) },
-      { id: 'esquina-menor', etiqueta: 'esquina de la base menor', color: 'c-i',
+      { id: 'esquina-menor', etiqueta: 'esquina de la base menor', color: 'c-o',
         donde: v => enPantalla(troncoLibre(v), [v.b * ET / 2, YT + v.h * ET, v.b * ET / 2]),
         mover: (p, v) => ({ b: sobre(troncoLibre(v), [0, YT + v.h * ET, 0], [ET / 2, YT + v.h * ET, ET / 2], p) }) },
-      { id: 'altura', etiqueta: 'tope de la altura', color: 'c-h',
+      { id: 'altura', etiqueta: 'tope de la altura', color: 'c-i',
         donde: v => enPantalla(troncoLibre(v), [XA, YT + v.h * ET, 0]),
         mover: (p, v) => ({ h: sobre(troncoLibre(v), [XA, YT, 0], [XA, YT + ET, 0], p) }) },
     ],
@@ -2209,7 +2211,7 @@
     controles: [
       { id: 'forma', etiqueta: 'Sólido', opciones: SOLIDOS.map(valor => ({ valor, texto: { cubo: 'Cubo', ladrillo: 'Ladrillo', 'prisma-3': 'Triangular', 'prisma-6': 'Hexagonal',
         oblicuo: 'Oblicuo', 'piramide-4': 'Pirámide', 'piramide-6': 'Pirámide hexagonal', tronco: 'Tronco' }[valor] })) },
-      { id: 'inc', etiqueta: 'Inclinación', color: 'c-i', min: 0, max: 80, paso: 5, inicio: 0, unidad: '°', decimales: 0 },
+      { id: 'inc', etiqueta: 'Inclinación', color: 'c-h', min: 0, max: 80, paso: 5, inicio: 0, unidad: '°', decimales: 0 },
       { id: 'giro', etiqueta: 'Giro', color: 'c-d', min: 0, max: 90, paso: 5, inicio: 0, unidad: '°', decimales: 0 },
       { id: 'd', etiqueta: 'Altura del plano', color: 'c-o', min: -2.2, max: 2.2, paso: 0.2, inicio: 0, decimales: 1 },
       { id: 'abrir', etiqueta: 'Desplegar', min: 0, max: 100, paso: 25, inicio: 0, unidad: '%', decimales: 0 },
@@ -2268,7 +2270,7 @@
       { id: 'ver', etiqueta: 'A la vista', opciones: [{ valor: 'todas', texto: 'las tres' }, { valor: '0', texto: 'naranja' }, { valor: '1', texto: 'turquesa' }, { valor: '2', texto: 'verde' }] },
     ],
     dibujo: v => ({ datos: { caja: CAJAS[v.forma], separar: v.separar / 100, ver: v.ver }, estado: {} }),
-    lectura: v => { const r = tres(v); return [`caja ${f(r.caja)}`, SEP, 'cada pirámide ', { v: 'c-h', t: f(r.piezas[0].volumen) }]; },
+    lectura: v => { const r = tres(v); return [`caja ${f(r.caja)}`, SEP, 'cada pirámide ', { v: 'c-f', t: f(r.piezas[0].volumen) }]; },
     invitaciones: [
       { texto: 'Separa del todo las tres pirámides del cubo.',
         logrado: v => v.forma === 'cubo' && v.separar === 100 && v.ver === 'todas',
