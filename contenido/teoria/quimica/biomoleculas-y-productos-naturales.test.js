@@ -182,3 +182,9 @@ test('laboratorio: la mesa de los dobles practica la idea 5, una unidad va en si
   assert.match(plano(m.lectura({ b: 'glc', n: 1, t: 0, anillo: false, c: 'abierta', f: 'abierta' })), /· 1 glucosa ·/);
   assert.ok(U.letras.L);
 });
+// Segunda auditoría (23 dic): «En el mundo» solo lleva datos leídos en una fuente abierta (SciELO Perú). Salieron los que
+// no se pudieron abrir: la cifra de las tablas del INS, el porcentaje de agua y la historia del escudo.
+test('«En el mundo»: sin los datos que no se pudieron cotejar', () => {
+  const t = plano(U.ideas.map(i => [i.mundo.hecho, i.mundo.parrafos, i.mundo.fuente]));
+  assert.doesNotMatch(t, /2,78|93|Instituto Nacional de Salud|[Ee]scudo|Bolívar|1825/);
+});
