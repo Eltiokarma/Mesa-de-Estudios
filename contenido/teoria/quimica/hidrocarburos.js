@@ -594,7 +594,7 @@
   const TIPOS3 = MP.TIPOS_POR_IDEA.aromaticos;
   const aromatico = {
     id: 'aromaticos',
-    titulo: 'El benceno y sus dobles repartidos',
+    titulo: 'El benceno y sus seis enlaces',
     pregunta: '¿Qué hace que un anillo sea aromático?',
     temas: ['Aromáticos'],
     pieza: 'quim-molecula',
