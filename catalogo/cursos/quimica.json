@@ -582,7 +582,7 @@
       "potencial_visual": "bajo",
       "grado": 4,
       "requiere": ["quimica.hidrocarburos"],
-      "plantillas": ["funciones-organicas", "molecula-grande", "quimica-conceptos", "nombre-polifuncional"],
+      "plantillas": ["funciones-organicas-practica", "funciones-organicas", "molecula-grande", "quimica-conceptos", "nombre-polifuncional"],
       "investigacion": "docs/investigacion/quimica-materia-nomenclatura-organica-ideas-erroneas.md"
     },
     {

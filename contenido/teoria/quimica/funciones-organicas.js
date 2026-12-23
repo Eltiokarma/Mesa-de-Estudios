@@ -18,6 +18,8 @@
  * localizador verde c-d; lo que el conteo animado está mirando, violeta c-f. Datos (no van al alumno): ebullición del etanol 78 °C y del metoximetano −24 °C (CRC
  * Handbook); nombres según IUPAC 2013 (P-44.1: la cadena principal lleva el grupo principal antes que el largo;
  * 2-etilbutan-1-ol), comprobados a mano. La amida casi no es básica (OpenStax Organic Chemistry §24.3).
+ * Rehecha el 23 dic 2026 (tanda B2, docs/tanda-b2/propuesta-quimica.md): pregunta, misión, Datos, 15 ejemplos, «En el
+ * mundo» y «Así se resuelve»/«Ahora tú» con la práctica (plantillas/funciones-organicas-practica).
  * Animación (decisión de Gerson, 15 nov: química se mueve sola): en las ideas 1 a 5 un control «Conteo» (paso 1)
  * avanza solo y revisa el entorno del grupo como lo haría el dedo: el O y sus vecinos, el carbono del C=O y los
  * suyos, el N y su carbono, o el inventario de átomos de los dos isómeros. En la idea 6 y en la mesa «El grupo que
@@ -25,10 +27,14 @@
  * de uno a otro, no se dibuja entre dos. Todo sale de las mismas estructuras (vecinos y rótulos), nada a mano.
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
-  if (typeof module === 'object' && module.exports) module.exports = def;
+  const nodo = typeof module === 'object' && module.exports;
+  // El motor de funciones-organicas-practica arma «Así se resuelve» y «Ahora tú» (los mismos casos de la práctica) y lee
+  // las fórmulas semidesarrolladas para dibujarlas.
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/funciones-organicas-practica/motor.js'))
+    : fabrica(root.Kit, root.MotorOrgPractica);
+  if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, MP) {
   'use strict';
   function azar(s) {
     let q = (s * 2654435761 + 12345) >>> 0;
@@ -143,6 +149,179 @@
   const NOMBRE_FAM = { alcohol: 'Alcohol', fenol: 'Fenol', eter: 'Éter', aldehido: 'Aldehído', cetona: 'Cetona', acido: 'Ácido carboxílico', ester: 'Éster', amina: 'Amina', amida: 'Amida', nitrilo: 'Nitrilo' };
   const vista = (k, extra) => una(MOL[k].m, MOL[k].g, NOMBRE_FAM[MOL[k].fam].toLowerCase(), extra);
 
+  // ---------- Dibujos de las fórmulas (ejemplos, «Así se resuelve», «Ahora tú» y «En el mundo») ----------
+  // Los átomos y las uniones los arma MP.dibujo leyendo la semidesarrollada: el dibujo no puede decir otra cosa que la fórmula.
+  const FIG = (est, extra = {}) => {
+    const xs = est.n.map(a => a.x), ys = est.n.map(a => a.y), w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys);
+    const escala = Math.min(42, Math.floor(232 / Math.max(w, 1)));
+    return Object.assign({ pieza: 'quim-molecula' }, figura([[est, 0, 0, '']], Object.assign({ escala, alto: Math.round(Math.max(100, h * escala + 80)) }, extra)));
+  };
+  const DIB = (s, extra) => FIG(MP.dibujo(s), extra);
+  const RING = (tipo, sust, oxo, extra) => FIG(MP.anillo(tipo, sust, oxo), extra);
+
+  // ---------- Ejemplos: un ejercicio de nivel 1 o 2, y uno de nivel 3 con cinco alternativas ----------
+  const LETRAS = ['A', 'B', 'C', 'D', 'E'], letra = L => ({ negrita: [L] });
+  const ej = (nivel, titulo, enunciado, datos, pasos, respuesta, figuraE) => Object.assign({ nivel, titulo, enunciado, datos,
+    solucion: pasos.map(p => (typeof p === 'string' ? { texto: p } : { texto: p[0], ecuacion: [p[1]] })), respuesta: [respuesta] }, figuraE ? { figura: figuraE } : {});
+  const ej3 = (titulo, enunciado, datos, pasos, bien, malas, L, figuraE) => {
+    const k = LETRAS.indexOf(L), lista = malas.map(([t, por]) => ({ t, por }));
+    lista.splice(k, 0, { t: bien });
+    if (lista.length !== 5 || new Set(lista.map(x => x.t)).size !== 5) throw new Error(`alternativas: ${lista.map(x => x.t).join(' | ')}`);
+    const expl = [];
+    [0, 1, 2, 3, 4].filter(i => i !== k).forEach((i, j) => expl.push(j === 0 ? 'La ' : j === 3 ? ', y la ' : '; la ', letra(LETRAS[i]), ` ${lista[i].por}`));
+    const e = ej(3, titulo, enunciado, datos, pasos, bien, figuraE);
+    return Object.assign(e, { alternativas: lista.map(x => x.t), solucion: [...e.solucion, { texto: [...expl, '.'] }], respuesta: [letra(L), ', ', bien] });
+  };
+
+  // ---------- De la práctica a «Ahora tú» y a «Así se resuelve» (motor de funciones-organicas-practica) ----------
+  const dibujoDe = o => (o._datos && o._datos.dibuja ? DIB(o._datos.dibuja) : null);
+  const caso = (tipos, s, banco) => { const tipo = tipos[((s % tipos.length) + tipos.length) % tipos.length]; return MP.construir(tipo, MP.crear(`org-teoria|${tipo}|${s}`), banco); };
+  function desdeGenerador(tipos, s) {
+    const o = caso(tipos, s, 'ahoraTu'), dib = dibujoDe(o);
+    return Object.assign({ pregunta: [...o.enunciado, ' ', ...o.pregunta], datos: o.datos.slice(),
+      opciones: [{ id: 'c', texto: o.correcta, correcta: true }, ...o.errores.map((e, i) => ({ id: `m${i}`, texto: e.texto, error: e.id, siFuera: e.explicacion }))],
+      solucion: { texto: o.solucion.slice(0, -1).join(' '), ecuacion: [o.solucion[o.solucion.length - 1]] } }, dib ? { dibujo: dib } : {});
+  }
+  // Con las listas propias del motor (banco «resuelve»): no repite ningún caso de «Ahora tú».
+  function resolverDesde(tipos, s) {
+    const o = caso(tipos, s, 'resuelve'), dib = dibujoDe(o);
+    return Object.assign({ enunciado: [...o.enunciado, ' ', ...o.pregunta, ...(o.lista ? [` Opciones: ${o.lista.map((x, i) => `${i + 1}) ${x}`).join('; ')}.`] : [])], datos: o.datos.slice(),
+      pasos: o.pasos.map(p => Object.assign({ tipo: p.tipo, texto: p.texto }, p.ecuacion ? { ecuacion: p.ecuacion } : {})), respuesta: o.respuesta }, dib ? { dibujo: dib } : {});
+  }
+  const D = MP.D;
+  const EJEMPLOS_OXI = [
+    ej(1, 'El alcohol de la farmacia', 'El etanol se escribe CH₃–CH₂–OH. ¿A qué familia pertenece?', [D.oxigeno], ['Su OH está unido a un carbono que solo tiene enlaces simples, y ahí no hay ningún anillo.'], 'Es un alcohol.', DIB('CH₃–CH₂–OH')),
+    ej(1, 'El oxígeno en el medio', 'El metoximetano es CH₃–O–CH₃. ¿A qué familia pertenece?', [D.oxigeno], ['El O está entre dos carbonos y no lleva ningún H.'], 'Es un éter.', DIB('CH₃–O–CH₃')),
+    ej(1, 'Un OH sobre un anillo', 'El fenol es C₆H₅–OH. ¿Por qué no se llama alcohol?', [D.oxigeno, D.anillos], ['El OH está unido directamente a un carbono del anillo de benceno, que es aromático. Esa unión define la familia de los fenoles.'], 'Porque el OH está en un anillo aromático: es un fenol.', DIB('C₆H₅–OH')),
+    ej(1, 'El carbono del OH', 'En el propan-2-ol, CH₃–CH(OH)–CH₃, ¿cuántos H lleva el carbono que tiene el OH?', [D.valencias], ['Ese carbono usa dos enlaces con los carbonos vecinos y uno con el O. Le queda un solo enlace.'], 'Lleva 1 H.', DIB('CH₃–CH(OH)–CH₃')),
+    ej(1, 'Los vecinos del oxígeno', 'En CH₃–CH₂–O–CH₂–CH₃, ¿a cuántos carbonos está unido el O y cuántos H lleva?', [D.oxigeno, D.valencias], ['El oxígeno forma dos enlaces, y aquí los dos van a carbonos. No le queda ninguno para un H.'], 'A 2 carbonos, sin H.', DIB('CH₃–CH₂–O–CH₂–CH₃')),
+    ej(2, 'Un anillo sin dobles', 'El ciclohexanol es un anillo de seis carbonos con solo enlaces simples y un OH. ¿Es un fenol?', [D.oxigeno, D.anillos], ['No basta con que haya un anillo: tiene que ser aromático. Este anillo no tiene dobles alternados, así que el OH está en un carbono de solo simples.'], 'No: es un alcohol.', RING('ciclohexano', { 3: 'OH' })),
+    ej(2, 'Un paso fuera del anillo', 'En C₆H₅–CH₂–OH hay un anillo de benceno y un OH. ¿A qué familia pertenece?', [D.oxigeno, D.anillos], ['El OH no toca el anillo: está en el CH₂, un carbono de solo enlaces simples. El anillo queda un carbono más allá.'], 'Es un alcohol.', DIB('C₆H₅–CH₂–OH')),
+    ej(2, 'La clase de un alcohol', 'En CH₃–CH(OH)–CH₂–CH₃, ¿el alcohol es primario, secundario o terciario?', [D.clase], ['El carbono del OH tiene a un lado el CH₃ y al otro el CH₂: toca dos carbonos.'], 'Es un alcohol secundario.', DIB('CH₃–CH(OH)–CH₂–CH₃')),
+    ej(2, 'Anillo y oxígeno', 'En C₆H₅–O–CH₃, ¿qué familia forma el oxígeno?', [D.oxigeno, D.anillos], ['Aunque haya un anillo de benceno, el O no lleva H: está entre el anillo y el CH₃. Un O entre dos carbonos es un éter.'], 'Es un éter.', DIB('C₆H₅–O–CH₃')),
+    ej(2, 'Contar los átomos', '¿Cuál es la fórmula molecular del metoxietano, CH₃–O–CH₂–CH₃?', [D.valencias], [['Sumo por grupos: hay tres carbonos, y los H son 3 del primer CH₃, 2 del CH₂ y 3 del último CH₃.', '3 + 2 + 3 = 8']], 'C₃H₈O', DIB('CH₃–O–CH₂–CH₃')),
+    ej3('El alcohol terciario', '¿Cuál de estos compuestos es un alcohol terciario?', [D.clase, D.oxigeno, D.anillos], ['Busco el carbono del OH que esté unido a tres carbonos.', 'En la C, ese carbono toca el CH₃ de arriba, el CH₃ del extremo y el CH₂.'],
+      'CH₃–C(CH₃)(OH)–CH₂–CH₃', [['CH₃–CH(OH)–CH(CH₃)–CH₃', 'es secundario: toca dos carbonos'], ['CH₃–CH₂–CH(CH₃)–CH₂–OH', 'es primario: el OH va en un CH₂ final'], ['CH₃–O–C(CH₃)₃', 'es un éter, no un alcohol'], ['C₆H₅–CH₂–OH', 'es primario: solo toca el anillo']], 'C'),
+    ej3('Contar grupos', 'En HO–CH₂–CH₂–O–C₆H₄–OH, ¿cuántos alcoholes, fenoles y éteres hay?', [D.oxigeno, 'C₆H₄ es un anillo de benceno con dos grupos unidos'], [['El primer O está en un CH₂: alcohol. El del medio, entre dos carbonos: éter. El último, en el anillo: fenol.', 'un alcohol, un éter y un fenol']],
+      '1 alcohol, 1 fenol y 1 éter', [['2 alcoholes, ningún fenol y 1 éter', 'cuenta como alcohol el OH del anillo'], ['Ningún alcohol, 2 fenoles y 1 éter', 'cuenta como fenol el OH del CH₂'], ['1 alcohol, 1 fenol y ningún éter', 'olvida el O del medio'], ['2 alcoholes, 1 fenol y ningún éter', 've el O del medio como otro OH']], 'A'),
+    ej3('Cuál es un fenol', '¿Cuál de estos compuestos es un fenol?', [D.oxigeno, D.anillos, 'C₆H₄ es un anillo de benceno con dos grupos unidos'], ['Un fenol tiene el OH unido directamente a un anillo aromático. Solo en la E pasa eso.'],
+      'HO–C₆H₄–CH₃', [['C₆H₅–CH₂–OH', 'es un alcohol: entre el OH y el anillo hay un CH₂'], ['C₆H₅–O–CH₃', 'es un éter: el O no lleva H'], ['C₆H₁₁–OH', 'es un alcohol: su anillo solo tiene simples'], ['C₆H₅–CH₂–CH₂–OH', 'es un alcohol: el OH está lejos del anillo']], 'E'),
+    ej3('Tres afirmaciones', 'En CH₃–CH(OH)–CH₂–O–CH₃: I. Tiene un alcohol secundario. II. Tiene un éter. III. El carbono del OH lleva dos H. ¿Cuál es la secuencia?', [D.clase, D.oxigeno, D.valencias], ['El carbono del OH toca dos carbonos: I es verdadera. El O del final está entre dos carbonos: II es verdadera. Ese carbono del OH lleva un solo H: III es falsa.'],
+      'VVF', [['VVV', 'le pone dos H a un carbono que ya tiene tres uniones'], ['VFF', 'no reconoce el éter'], ['FVF', 'cuenta el carbono del OH como primario'], ['VFV', 'niega el éter y le pone dos H al carbono']], 'B', DIB('CH₃–CH(OH)–CH₂–O–CH₃')),
+    ej3('Un alcohol con anillo', '¿Cuál es la fórmula molecular del ciclohexanol, C₆H₁₁–OH?', [D.anillos, D.valencias], [['El anillo aporta seis carbonos y once hidrógenos; el OH, un O y un H más.', '11 + 1 = 12']],
+      'C₆H₁₂O', [['C₆H₆O', 'es la fórmula del fenol, con anillo aromático'], ['C₆H₁₀O', 'le quita dos H a la molécula'], ['C₆H₁₁O', 'olvida el H del OH'], ['C₆H₁₄O', 'cuenta como si la cadena fuera abierta']], 'D', RING('ciclohexano', { 3: 'OH' })),
+  ];
+  const EJEMPLOS_CARB = [
+    ej(1, 'Con H al final', 'El etanal es CH₃–CHO. ¿A qué familia pertenece?', [D.carbonilo, D.cho], ['CHO es un carbono con un H y un doble enlace al O, en el extremo de la cadena.'], 'Es un aldehído.', DIB('CH₃–CHO')),
+    ej(1, 'El quitaesmalte', 'La propanona es CH₃–CO–CH₃. ¿A qué familia pertenece?', [D.carbonilo, D.cho], ['El carbono del C=O tiene un carbono a cada lado.'], 'Es una cetona.', DIB('CH₃–CO–CH₃')),
+    ej(1, 'Los H del carbonilo', 'En el propanal, CH₃–CH₂–CHO, ¿cuántos H lleva el carbono del C=O?', [D.cho, D.valencias], ['Ese carbono usa dos enlaces con el O y uno con el carbono vecino. Le queda uno para un H.'], 'Lleva 1 H.', DIB('CH₃–CH₂–CHO')),
+    ej(1, 'Los vecinos del carbonilo', 'En la butanona, CH₃–CO–CH₂–CH₃, ¿cuántos carbonos tiene unidos el carbono del C=O?', [D.cho], ['A un lado tiene el CH₃ y al otro el CH₂.'], 'Tiene 2 carbonos unidos.', DIB('CH₃–CO–CH₂–CH₃')),
+    ej(1, 'El aldehído más pequeño', 'El metanal se escribe H–CHO. ¿A qué familia pertenece, si su carbono no tiene carbonos al lado?', [D.carbonilo, D.cho], ['Basta con que el carbono del C=O lleve H: aquí lleva dos.'], 'Es un aldehído.', DIB('H–CHO')),
+    ej(2, 'Lo que dice el nombre', '¿Dónde está el C=O en el butanal y a qué familia pertenece?', [D.sufCarb, D.raices], ['«-al» es el sufijo de los aldehídos: el C=O va al final de la cadena de cuatro carbonos.'], 'En el extremo: es un aldehído.', DIB('CH₃–CH₂–CH₂–CHO')),
+    ej(2, 'Del nombre a la fórmula', 'Escribe la semidesarrollada de la pentan-2-ona.', [D.sufCarb, D.raices, D.cho], ['«Pent» son cinco carbonos y «-ona», cetona. El 2 dice que el C=O está en el segundo carbono.'], 'CH₃–CO–CH₂–CH₂–CH₃', DIB('CH₃–CO–CH₂–CH₂–CH₃')),
+    ej(2, 'La fórmula de la butanona', '¿Cuál es la fórmula molecular de la butanona?', [D.sufCarb, D.raices], [['Con cuatro carbonos, un alcano tendría diez hidrógenos. El C=O quita dos.', '2 · 4 + 2 − 2 = 8']], 'C₄H₈O', DIB('CH₃–CO–CH₂–CH₃')),
+    ej(2, 'Un C=O en un anillo', 'La ciclohexanona es un anillo de seis carbonos con un C=O. ¿Cuál es su fórmula molecular?', [D.carbonilo, D.valencias], [['Cinco carbonos del anillo llevan dos H y el del C=O, ninguno.', '5 · 2 = 10']], 'C₆H₁₀O', RING('ciclohexano', {}, 3)),
+    ej(2, 'El olor a almendra', 'El benzaldehído es C₆H₅–CHO. ¿A qué familia pertenece?', [D.carbonilo, D.cho, D.anillos], ['Su CHO cuelga del anillo de benceno. El carbono del C=O lleva un H.'], 'Es un aldehído.', DIB('C₆H₅–CHO')),
+    ej3('Cuál es un aldehído', '¿Cuál de estos compuestos es un aldehído?', [D.carbonilo, D.cho], ['Busco un C=O cuyo carbono lleve un H: se escribe CHO.'],
+      'CH₃–CH(CH₃)–CHO', [['CH₃–CO–CH₃', 'es una cetona: el C=O está entre dos carbonos'], ['CH₃–CH₂–OH', 'es un alcohol: no tiene C=O'], ['CH₃–CH₂–COOH', 'es un ácido: en ese carbono hay un OH'], ['CH₃–CH₂–O–CH₃', 'es un éter: el O tiene enlaces simples']], 'C'),
+    ej3('Dos carbonilos', 'En CH₃–CO–CH₂–CHO, ¿cuántos grupos aldehído y cuántos cetona hay?', [D.carbonilo, D.cho], [['Hay dos C=O. El del extremo se escribe CHO; el otro, CO, está entre dos carbonos.', 'un aldehído y una cetona']],
+      '1 aldehído y 1 cetona', [['2 aldehídos y ninguna cetona', 'cuenta como aldehído el CO del medio'], ['Ningún aldehído y 2 cetonas', 'cuenta como cetona el CHO'], ['1 alcohol y 1 cetona', 'lee CHO como un OH'], ['1 aldehído y 1 ácido', 'junta el CO con el H como si hubiera un OH']], 'A', DIB('CH₃–CO–CH₂–CHO')),
+    ej3('Encontrar la cetona', '¿Cuál de estos compuestos es una cetona de 5 carbonos con el C=O en el carbono 3?', [D.sufCarb, D.cho, D.raices], ['Cinco carbonos y el CO en el del medio: dos carbonos a cada lado.'],
+      'CH₃–CH₂–CO–CH₂–CH₃', [['CH₃–CH₂–CH₂–CH₂–CHO', 'es un aldehído de cinco carbonos'], ['CH₃–CO–CH₂–CH₂–CH₃', 'tiene el C=O en el carbono 2'], ['CH₃–CH₂–CO–CH₂–CH₂–CH₃', 'tiene seis carbonos'], ['CH₃–CH₂–CH(OH)–CH₂–CH₃', 'es un alcohol: tiene OH y no C=O']], 'E'),
+    ej3('Tres afirmaciones', 'Sobre CH₃–CH₂–CO–CH₂–CH₃: I. Es una cetona. II. El carbono del C=O lleva un H. III. Su fórmula molecular es C₅H₁₀O. ¿Cuál es la secuencia?', [D.carbonilo, D.cho, D.valencias], ['El C=O está entre dos carbonos: I es verdadera y II falsa. Contando, hay cinco carbonos, diez hidrógenos y un oxígeno: III es verdadera.'],
+      'VFV', [['VVV', 'le pone un H al carbono del medio'], ['FVV', 'la trata como aldehído'], ['VFF', 'cuenta mal los hidrógenos'], ['FFV', 'no ve la cetona']], 'B', DIB('CH₃–CH₂–CO–CH₂–CH₃')),
+    ej3('La masa de un aldehído', '¿Cuál es la masa molar del propanal, CH₃–CH₂–CHO, en g/mol?', [D.valencias, 'Masas molares, en g/mol: C, 12; H, 1; O, 16'], [['Cuento tres carbonos, seis hidrógenos y un oxígeno.', '3 · 12 + 6 · 1 + 16 = 58']],
+      '58 g/mol', [['60 g/mol', 'pone ocho H, como en un alcohol'], ['56 g/mol', 'quita dos H de más'], ['44 g/mol', 'es la masa del etanal, con un carbono menos'], ['74 g/mol', 'cuenta dos oxígenos']], 'D', DIB('CH₃–CH₂–CHO')),
+  ];
+  const EJEMPLOS_AC = [
+    ej(1, 'El ácido del vinagre', 'El ácido etanoico es CH₃–COOH. ¿A qué familia pertenece?', [D.acido], ['COOH es un carbono con un doble enlace al O y un OH a la vez.'], 'Es un ácido carboxílico.', DIB('CH₃–COOH')),
+    ej(1, 'Un O entre carbonos', '¿A qué familia pertenece CH₃–COO–CH₃?', [D.acido], ['En COO, el segundo O sigue a otro carbono: no tiene H.'], 'Es un éster.', DIB('CH₃–COO–CH₃')),
+    ej(1, 'El ácido más corto', 'El ácido metanoico se escribe H–COOH. ¿A qué familia pertenece?', [D.acido], ['Tiene el grupo COOH, aunque solo haya un carbono.'], 'Es un ácido carboxílico.', DIB('H–COOH')),
+    ej(1, 'Los oxígenos del ácido', 'En CH₃–CH₂–COOH, ¿cuántos O lleva el carbono del grupo ácido?', [D.acido, D.valencias], ['Uno con doble enlace y otro en el OH.'], 'Lleva 2 oxígenos.', DIB('CH₃–CH₂–COOH')),
+    ej(1, 'Un éster corto', '¿A qué familia pertenece H–COO–CH₃?', [D.acido], ['El carbono del C=O tiene un H a un lado y un O unido a un CH₃ al otro.'], 'Es un éster.', DIB('H–COO–CH₃')),
+    ej(2, 'Ponerle nombre a un ácido', '¿Cómo se llama CH₃–CH₂–CH₂–COOH?', [D.raices, 'El sufijo de un ácido carboxílico es -oico'], ['Hay cuatro carbonos, contando el del COOH: raíz «but». El sufijo del ácido es «-oico».'], 'Ácido butanoico.', DIB('CH₃–CH₂–CH₂–COOH')),
+    ej(2, 'Del ácido al éster', 'El ácido etanoico reacciona con metanol. ¿Cómo se llama el éster que se forma?', [D.ester, D.raices], ['El ácido da «etanoato» y el metanol da «de metilo».'], 'Etanoato de metilo.', DIB('CH₃–COO–CH₃')),
+    ej(2, 'Cortar un éster', '¿De qué ácido y de qué alcohol sale CH₃–CH₂–COO–CH₃?', [D.ester, D.acido, D.raices], ['El carbono del C=O y los que van con él forman el ácido de tres carbonos. Lo que sigue al O es un CH₃: el metanol.'], 'Del ácido propanoico y del metanol.', DIB('CH₃–CH₂–COO–CH₃')),
+    ej(2, 'La fórmula del éster', '¿Cuál es la fórmula molecular de CH₃–COO–CH₂–CH₃?', [D.valencias], [['Sumo cuatro carbonos y dos oxígenos; los hidrógenos vienen por grupos.', '3 + 2 + 3 = 8']], 'C₄H₈O₂', DIB('CH₃–COO–CH₂–CH₃')),
+    ej(2, 'Un ácido con anillo', 'El ácido benzoico es C₆H₅–COOH. ¿Es un fenol?', [D.acido, D.oxigeno, D.anillos], ['El OH no toca el anillo: pertenece al COOH, el grupo que decide la familia.'], 'No: es un ácido carboxílico.', DIB('C₆H₅–COOH')),
+    ej3('Cuál es un éster', '¿Cuál de estos compuestos es un éster?', [D.acido, D.carbonilo, D.oxigeno], ['Busco un C=O cuyo carbono tenga, además, un O que siga a otro carbono.'],
+      'CH₃–CH₂–COO–CH₂–CH₃', [['CH₃–CH₂–COOH', 'es un ácido: ese O lleva H'], ['CH₃–CO–CH₂–CH₃', 'es una cetona: no hay un segundo O'], ['CH₃–O–CH₂–CH₃', 'es un éter: no hay C=O'], ['CH₃–CH(OH)–CHO', 'es un aldehído con un alcohol: no hay COO']], 'C'),
+    ej3('Del éster a sus partes', 'El propanoato de etilo es CH₃–CH₂–COO–CH₂–CH₃. ¿De qué ácido y de qué alcohol se obtiene?', [D.ester, D.raices], ['El carbono del C=O es del ácido: van tres. Lo que sigue al O tiene dos.'],
+      'Ácido propanoico y etanol', [['Ácido etanoico y propan-1-ol', 'cambia los carbonos de un lado al otro'], ['Ácido propanoico y metanol', 'le quita un carbono al alcohol'], ['Ácido butanoico y etanol', 'mete un carbono del alcohol en el ácido'], ['Ácido propanoico y propan-1-ol', 'le pone un carbono de más al alcohol']], 'A', DIB('CH₃–CH₂–COO–CH₂–CH₃')),
+    ej3('El agua que sale', 'Se hacen reaccionar 3 mol de ácido etanoico con 3 mol de etanol, hasta agotarse. ¿Qué se forma, como máximo?', [D.ester, 'Cada molécula de ácido y cada molécula de alcohol dan un éster y un agua'], [['Cada pareja da una molécula de éster y una de agua.', '3 + 3 → 3 mol de éster + 3 mol de H₂O']],
+      '3 mol de éster y 3 mol de agua', [['3 mol de éster y 6 mol de agua', 'supone dos aguas por pareja'], ['6 mol de éster y 3 mol de agua', 'suma los dos reactivos como si cada uno diera un éster'], ['3 mol de éster, sin agua', 'olvida el agua que sale'], ['1 mol de éster y 1 mol de agua', 'da lo de una sola pareja']], 'E'),
+    ej3('La masa de un éster', '¿Cuál es la masa molar del etanoato de etilo, CH₃–COO–CH₂–CH₃?', ['Masas molares, en g/mol: C, 12; H, 1; O, 16', D.valencias], [['Cuento cuatro carbonos, ocho hidrógenos y dos oxígenos.', '4 · 12 + 8 · 1 + 2 · 16 = 88']],
+      '88 g/mol', [['106 g/mol', 'suma el ácido y el alcohol sin restar el agua'], ['70 g/mol', 'resta dos moléculas de agua'], ['86 g/mol', 'quita dos H de más'], ['90 g/mol', 'pone dos H de más']], 'B', DIB('CH₃–COO–CH₂–CH₃')),
+    ej3('Tres afirmaciones', 'Sobre CH₃–CH₂–COO–CH₃: I. Es un éster. II. Sale del ácido propanoico y del metanol. III. Su fórmula molecular es C₄H₁₀O₂. ¿Cuál es la secuencia?', [D.acido, D.ester, D.valencias], ['Tiene COO unido a otro carbono: I es verdadera. El lado del C=O tiene tres carbonos y el otro, uno: II es verdadera. Contando, salen ocho hidrógenos, no diez: III es falsa.'],
+      'VVF', [['VVV', 'no descuenta los dos H que quita el C=O'], ['VFF', 'reparte mal los carbonos'], ['FVF', 'la lee como ácido'], ['VFV', 'corta los carbonos al revés']], 'D', DIB('CH₃–CH₂–COO–CH₃')),
+  ];
+  const EJEMPLOS_NIT = [
+    ej(1, 'La más pequeña', '¿A qué familia pertenece CH₃–NH₂?', [D.nitrogeno], ['El N está unido a un carbono que no tiene C=O.'], 'Es una amina.', DIB('CH₃–NH₂')),
+    ej(1, 'Un C=O junto al N', '¿A qué familia pertenece CH₃–CONH₂?', [D.nitrogeno, D.cho], ['El N está unido al carbono de un C=O.'], 'Es una amida.', DIB('CH₃–CONH₂')),
+    ej(1, 'Un triple enlace', '¿A qué familia pertenece CH₃–C≡N?', [D.nitrogeno], ['El carbono y el N se unen con un enlace triple.'], 'Es un nitrilo.', DIB('CH₃–C≡N')),
+    ej(1, 'Carbonos que toca el N', 'En CH₃–NH–CH₃, ¿a cuántos carbonos está unido el N?', [D.valencias], ['Uno a cada lado, y le queda un enlace para el H.'], 'A 2 carbonos.', DIB('CH₃–NH–CH₃')),
+    ej(1, 'Los H del nitrógeno', 'En la etanamina, CH₃–CH₂–NH₂, ¿cuántos H lleva el N?', [D.valencias], ['El N forma tres enlaces y uno lo gasta con el carbono.'], 'Lleva 2 H.', DIB('CH₃–CH₂–NH₂')),
+    ej(2, 'Una amina con anillo', 'La anilina es C₆H₅–NH₂. ¿A qué familia pertenece?', [D.nitrogeno, D.anillos], ['El N está unido a un anillo de benceno, que no tiene ningún C=O.'], 'Es una amina.', DIB('C₆H₅–NH₂')),
+    ej(2, 'Amida con metilo', '¿A qué familia pertenece CH₃–CONH–CH₃?', [D.nitrogeno, D.cho], ['El N tiene a un lado el C=O y al otro un CH₃. Basta el C=O para que sea amida.'], 'Es una amida.', DIB('CH₃–CONH–CH₃')),
+    ej(2, 'La clase de una amina', '¿De qué clase es la amina CH₃–N(CH₃)–CH₃?', [D.claseN, D.valencias], ['El N tiene tres carbonos unidos y ningún H.'], 'Es una amina terciaria.', DIB('CH₃–N(CH₃)–CH₃')),
+    ej(2, 'El NH₂ en medio', '¿De qué clase es la amina CH₃–CH(NH₂)–CH₃?', [D.claseN], ['El N toca un solo carbono, aunque ese carbono esté en medio de la cadena.'], 'Es una amina primaria.', DIB('CH₃–CH(NH₂)–CH₃')),
+    ej(2, 'La fórmula de un nitrilo', '¿Cuál es la fórmula molecular de CH₃–CH₂–C≡N?', [D.valencias], [['Hay tres carbonos; el último no lleva H por el triple enlace.', '3 + 2 = 5 H']], 'C₃H₅N', DIB('CH₃–CH₂–C≡N')),
+    ej3('Cuál es una amida', '¿Cuál de estos compuestos es una amida?', [D.nitrogeno, D.cho], ['Busco un N unido directamente al carbono de un C=O.'],
+      'CH₃–CH₂–CH₂–CONH₂', [['CH₃–CH₂–NH₂', 'es una amina: no hay C=O'], ['CH₃–CO–CH₂–NH₂', 'es una amina: entre el N y el C=O hay un CH₂'], ['CH₃–CH₂–C≡N', 'es un nitrilo: hay un triple enlace'], ['CH₃–NH–CH₃', 'es una amina: no hay oxígeno']], 'C'),
+    ej3('Dos nitrógenos distintos', 'En NH₂–CH₂–CH₂–CONH₂, ¿qué grupos con nitrógeno hay?', [D.nitrogeno, D.cho], [['El N de la izquierda está en un CH₂, sin C=O: amina. El de la derecha está en el carbono del C=O: amida.', 'una amina y una amida']],
+      '1 amina y 1 amida', [['2 aminas', 'no mira el C=O del segundo N'], ['2 amidas', 'le atribuye el C=O a los dos N'], ['1 amina y 1 nitrilo', 'confunde el CONH₂ con un triple enlace'], ['1 amida y 1 cetona', 'separa el C=O de su N']], 'A', DIB('NH₂–CH₂–CH₂–CONH₂')),
+    ej3('Cuál es secundaria', '¿Cuál de estos compuestos es una amina secundaria?', [D.claseN, D.nitrogeno], ['Busco un N unido a dos carbonos y sin C=O al lado.'],
+      'CH₃–CH₂–NH–CH₂–CH₃', [['CH₃–CH(NH₂)–CH₂–CH₃', 'es primaria: el N toca un carbono'], ['CH₃–N(CH₃)–CH₂–CH₃', 'es terciaria: el N toca tres'], ['CH₃–CH₂–CONH–CH₃', 'no es amina: es una amida'], ['CH₃–CH₂–CH₂–NH₂', 'es primaria: el N toca un carbono']], 'E'),
+    ej3('La fórmula de una amida', '¿Cuál es la fórmula molecular de la propanamida, CH₃–CH₂–CONH₂?', [D.valencias], [['Cuento tres carbonos; los H son 3, 2 y 2.', '3 + 2 + 2 = 7']],
+      'C₃H₇NO', [['C₃H₉NO', 'pone los H como si el C=O fuera un enlace simple'], ['C₃H₉N', 'es la de la propanamina: no lleva el O'], ['C₃H₅NO', 'le quita dos H de más'], ['C₂H₅NO', 'no cuenta el carbono del C=O']], 'B', DIB('CH₃–CH₂–CONH₂')),
+    ej3('Tres afirmaciones', 'Sobre CH₃–CONH₂: I. Es una amina. II. Su N está unido al carbono de un C=O. III. Su fórmula es C₂H₅NO. ¿Cuál es la secuencia?', [D.nitrogeno, D.cho, D.valencias], ['El N está unido al carbono del C=O: es amida, así que I es falsa y II verdadera. Hay dos carbonos, cinco hidrógenos, un N y un O: III es verdadera.'],
+      'FVV', [['VVV', 'llama amina a todo NH₂'], ['FFV', 'no ve que el N toca el C=O'], ['FVF', 'cuenta mal los H'], ['VFF', 'lee el NH₂ como una amina suelta']], 'D', DIB('CH₃–CONH₂')),
+  ];
+  const EJEMPLOS_ISOM = [
+    ej(1, 'Misma fórmula, otro grupo', 'El etanol, CH₃–CH₂–OH, y el metoximetano, CH₃–O–CH₃, son C₂H₆O. ¿Qué relación tienen?', [D.isomeros, D.tiposIso], ['Los átomos son los mismos y los grupos, distintos: alcohol y éter.'], 'Son isómeros de función.', DIB('CH₃–O–CH₃')),
+    ej(1, 'Contar los átomos', '¿Cuál es la fórmula molecular del propanal, CH₃–CH₂–CHO?', [D.valencias], ['Tiene tres carbonos, seis hidrógenos y un oxígeno.'], 'C₃H₆O', DIB('CH₃–CH₂–CHO')),
+    ej(1, 'La otra con la misma cuenta', '¿Cuál es la fórmula molecular de la propanona, CH₃–CO–CH₃?', [D.valencias], ['También tiene tres carbonos, seis hidrógenos y un oxígeno, como el propanal.'], 'C₃H₆O', DIB('CH₃–CO–CH₃')),
+    ej(1, 'El OH cambia de sitio', 'El propan-1-ol, CH₃–CH₂–CH₂–OH, y el propan-2-ol, CH₃–CH(OH)–CH₃, son C₃H₈O. ¿Qué tipo de isómeros son?', [D.tiposIso], ['Los dos son alcoholes y tienen la misma cadena: cambia el carbono del OH.'], 'Isómeros de posición.', DIB('CH₃–CH(OH)–CH₃')),
+    ej(1, 'No todo lo parecido', '¿Son isómeros el ácido etanoico, CH₃–COOH, y el etanol, CH₃–CH₂–OH?', [D.isomeros, D.valencias], [['Sus fórmulas moleculares no coinciden.', 'C₂H₄O₂ y C₂H₆O']], 'No son isómeros.'),
+    ej(2, 'Ácido y éster', '¿Qué relación hay entre CH₃–CH₂–COOH y CH₃–COO–CH₃?', [D.isomeros, D.tiposIso, D.acido], ['Los dos son C₃H₆O₂, pero uno es un ácido y el otro un éster.'], 'Son isómeros de función.', DIB('CH₃–COO–CH₃')),
+    ej(2, 'La cadena se ramifica', '¿Qué tipo de isómeros son CH₃–CH₂–CH₂–CHO y CH₃–CH(CH₃)–CHO?', [D.tiposIso], ['Los dos son aldehídos C₄H₈O. Cambia la forma de la cadena de carbonos.'], 'Isómeros de cadena.', DIB('CH₃–CH(CH₃)–CHO')),
+    ej(2, 'Encuentra el éter', 'Escribe un éter que sea isómero de función del propan-1-ol, CH₃–CH₂–CH₂–OH.', [D.isomeros, D.oxigeno], [['Tiene que sumar C₃H₈O con el O entre dos carbonos: un CH₃ a un lado y un CH₂–CH₃ al otro.', 'CH₃–O–CH₂–CH₃']], 'CH₃–O–CH₂–CH₃, el metoxietano.', DIB('CH₃–O–CH₂–CH₃')),
+    ej(2, 'Encuentra la cetona', 'Escribe una cetona que sea isómero de función del butanal, CH₃–CH₂–CH₂–CHO.', [D.isomeros, D.carbonilo, D.cho], [['Con cuatro carbonos, el C=O puede ir al medio.', 'CH₃–CO–CH₂–CH₃']], 'La butanona, CH₃–CO–CH₂–CH₃.', DIB('CH₃–CO–CH₂–CH₃')),
+    ej(2, 'Dos cetonas', '¿Qué relación hay entre CH₃–CO–CH₂–CH₂–CH₃ y CH₃–CH₂–CO–CH₂–CH₃?', [D.tiposIso], ['Las dos son cetonas C₅H₁₀O: cambia el carbono del C=O.'], 'Son isómeros de posición.', DIB('CH₃–CH₂–CO–CH₂–CH₃')),
+    ej3('El otro C₄H₁₀O', '¿Cuál es un isómero de función de CH₃–CH₂–CH₂–CH₂–OH, C₄H₁₀O?', [D.isomeros, D.tiposIso, D.oxigeno], ['Un isómero de función necesita los mismos átomos y otro grupo: aquí, un éter de cuatro carbonos.'],
+      'CH₃–CH₂–O–CH₂–CH₃', [['CH₃–CH(OH)–CH₂–CH₃', 'es un alcohol: isómero de posición'], ['CH₃–CH(CH₃)–CH₂–OH', 'es un alcohol: isómero de cadena'], ['CH₃–CO–CH₂–CH₃', 'tiene C₄H₈O, con dos H menos'], ['CH₃–CH₂–CH₂–CHO', 'tiene C₄H₈O, con dos H menos']], 'C'),
+    ej3('Isómero del etanoato de etilo', '¿Cuál es un isómero de función de CH₃–COO–CH₂–CH₃, C₄H₈O₂?', [D.isomeros, D.tiposIso, D.acido], ['Busco otro grupo con C₄H₈O₂: un ácido de cuatro carbonos.'],
+      'CH₃–CH₂–CH₂–COOH', [['CH₃–CH₂–COO–CH₃', 'también es C₄H₈O₂, pero es un éster: mismo grupo'], ['H–COO–CH₂–CH₂–CH₃', 'también es un éster: mismo grupo'], ['CH₃–CO–CH₂–CH₃', 'tiene C₄H₈O, con un O menos'], ['CH₃–CH₂–CH₂–CH₂–OH', 'tiene C₄H₁₀O: otra fórmula']], 'A', DIB('CH₃–COO–CH₂–CH₃')),
+    ej3('Cuál par es de función', '¿Cuál de estos pares es de isómeros de función?', [D.isomeros, D.tiposIso], ['Reviso cada par: primero la fórmula, después el grupo. Solo en la E coinciden los átomos y cambia el grupo.'],
+      'CH₃–CH₂–COOH y H–COO–CH₂–CH₃', [['CH₃–CH₂–CH₂–OH y CH₃–CH(OH)–CH₃', 'es de posición: los dos son alcoholes'], ['CH₃–CH₂–CH₂–CHO y CH₃–CH(CH₃)–CHO', 'es de cadena: los dos son aldehídos'], ['CH₃–COOH y CH₃–CH₂–OH', 'no son isómeros: cambia la fórmula'], ['CH₃–CO–CH₃ y CH₃–CH(OH)–CH₃', 'no son isómeros: hay dos H de diferencia']], 'E'),
+    ej3('Tres afirmaciones', 'Con la fórmula C₃H₈O: I. Se puede armar un alcohol. II. Se puede armar un éter. III. Se puede armar un aldehído. ¿Cuál es la secuencia?', [D.isomeros, D.oxigeno, D.carbonilo, D.valencias], ['Con tres carbonos y ocho H hay alcoholes y un éter. Un aldehído necesita un C=O, que deja solo seis H.'],
+      'VVF', [['VVV', 'le pone un C=O a la fórmula sin contar los H'], ['VFF', 'no ve que el O puede ir entre carbonos'], ['FVF', 'olvida el OH'], ['VFV', 'cambia el éter por el aldehído']], 'B'),
+    ej3('Cuántas hay', '¿Cuántos compuestos distintos tienen la fórmula C₃H₈O y son alcoholes o éteres?', [D.isomeros, D.oxigeno, D.valencias], [['Con el OH: en el carbono 1 o en el 2. Con el O entre carbonos: un solo éter.', '2 + 1 = 3']],
+      '3 compuestos', [['1 compuesto', 'cuenta la fórmula como si fuera una sola molécula'], ['2 compuestos', 'olvida el éter'], ['4 compuestos', 'cuenta dos veces el OH de los extremos'], ['5 compuestos', 'cuenta el mismo éter escrito de dos maneras']], 'D'),
+  ];
+  const EJEMPLOS_NOM = [
+    ej(1, 'Un alcohol de tres carbonos', '¿Cómo se llama CH₃–CH₂–CH₂–OH?', [D.raices, D.sufijos, D.loc], ['Tres carbonos: «prop». El OH está en un extremo: carbono 1.'], 'Propan-1-ol.', DIB('CH₃–CH₂–CH₂–OH')),
+    ej(1, 'Un aldehído', '¿Cómo se llama CH₃–CH₂–CHO?', [D.raices, D.sufijos], ['Tres carbonos y un CHO al final: termina en «-al» y no necesita número.'], 'Propanal.', DIB('CH₃–CH₂–CHO')),
+    ej(1, 'Una cetona', '¿Cómo se llama CH₃–CO–CH₃?', [D.raices, D.sufijos, D.loc], ['Tres carbonos y el C=O en el del medio: la única posición posible.'], 'Propanona.', DIB('CH₃–CO–CH₃')),
+    ej(1, 'Un ácido', '¿Cómo se llama CH₃–CH₂–COOH?', [D.raices, D.sufijos], ['Tres carbonos contando el del COOH, y el sufijo «-oico».'], 'Ácido propanoico.', DIB('CH₃–CH₂–COOH')),
+    ej(1, 'Una amina', '¿Cómo se llama CH₃–CH₂–NH₂?', [D.raices, D.sufijos, D.loc], ['Dos carbonos, «et», y el sufijo «-amina».'], 'Etanamina.', DIB('CH₃–CH₂–NH₂')),
+    ej(2, 'El OH en el carbono 2', '¿Cómo se llama CH₃–CH(OH)–CH₂–CH₃?', [D.raices, D.nombres, D.loc], ['Numero desde el extremo más cercano al OH: queda en el carbono 2.'], 'Butan-2-ol.', DIB('CH₃–CH(OH)–CH₂–CH₃')),
+    ej(2, 'Una cetona larga', '¿Cómo se llama CH₃–CH₂–CH₂–CO–CH₃?', [D.raices, D.sufijos, D.loc], ['Son cinco carbonos. El C=O queda más cerca del extremo derecho: carbono 2.'], 'Pentan-2-ona.', DIB('CH₃–CH₂–CH₂–CO–CH₃')),
+    ej(2, 'Una amida', '¿Cómo se llama CH₃–CH₂–CH₂–CONH₂?', [D.raices, D.sufijos], ['Cuatro carbonos, contando el del C=O, y el sufijo «-amida».'], 'Butanamida.', DIB('CH₃–CH₂–CH₂–CONH₂')),
+    ej(2, 'Un nitrilo', '¿Cómo se llama CH₃–CH₂–CH₂–C≡N?', [D.raices, D.sufijos], ['El carbono del C≡N se cuenta: son cuatro, con el sufijo «-nitrilo».'], 'Butanonitrilo.', DIB('CH₃–CH₂–CH₂–C≡N')),
+    ej(2, 'El NH₂ en medio', '¿Cómo se llama CH₃–CH(NH₂)–CH₃?', [D.raices, D.sufijos, D.loc], ['Tres carbonos y el NH₂ en el del medio: carbono 2.'], 'Propan-2-amina.', DIB('CH₃–CH(NH₂)–CH₃')),
+    ej3('Con una rama', '¿Cuál es el nombre IUPAC de CH₃–CH(CH₃)–CH(OH)–CH₃?', [D.raices, D.nombres, D.ramas], ['La cadena principal tiene cuatro carbonos y lleva el OH. Numero desde el lado del OH: queda en el 2 y el metil en el 3.'],
+      '3-metilbutan-2-ol', [['2-metilbutan-3-ol', 'numera para la rama y no para el OH'], ['pentan-2-ol', 'mete la rama en la cadena principal'], ['2-metilbutan-2-ol', 'pone la rama y el OH en el mismo carbono'], ['3-metilbutan-3-ol', 'numera mal el OH']], 'C', DIB('CH₃–CH(CH₃)–CH(OH)–CH₃')),
+    ej3('La rama que engaña', '¿Cuál es el nombre IUPAC de CH₃–CH₂–CH₂–CH(CH₂–CH₃)–CH₂–OH?', [D.raices, D.nombres, D.ramas], ['La cadena principal debe llevar el OH: desde el CH₂–OH sale una fila de cinco carbonos, y del segundo cuelga un etil.'],
+      '2-etilpentan-1-ol', [['3-etilhexan-1-ol', 'cuenta la rama como parte de la cadena y agrega un carbono'], ['2-propilbutan-1-ol', 'elige la cadena más corta'], ['heptan-1-ol', 'ignora la rama'], ['2-metilpentan-1-ol', 'toma la rama como si tuviera un carbono']], 'A', DIB('CH₃–CH₂–CH₂–CH(CH₂–CH₃)–CH₂–OH')),
+    ej3('Una cetona ramificada', '¿Cuál es el nombre IUPAC de CH₃–CH(CH₃)–CH₂–CO–CH₃?', [D.raices, D.sufijos, D.ramas, D.loc], ['La cadena principal tiene cinco carbonos y lleva el C=O. Numero desde el lado del C=O: queda en el 2 y la rama en el 4.'],
+      '4-metilpentan-2-ona', [['2-metilpentan-4-ona', 'numera para la rama'], ['hexan-2-ona', 'mete la rama en la cadena'], ['4-metilpentan-2-ol', 'pone el sufijo de un alcohol'], ['4-metilpentanal', 'pone el sufijo de un aldehído']], 'E', DIB('CH₃–CH(CH₃)–CH₂–CO–CH₃')),
+    ej3('Del nombre a la fórmula', '¿Cuál es la fórmula del 2-metilbutan-2-ol?', [D.raices, D.nombres, D.ramas], ['Cadena de cuatro carbonos, con el OH y un metil en el carbono 2.'],
+      'CH₃–C(CH₃)(OH)–CH₂–CH₃', [['CH₃–CH(CH₃)–CH(OH)–CH₃', 'pone la rama y el OH en carbonos distintos'], ['CH₃–CH(CH₃)–CH₂–CH₂–OH', 'lleva el OH al extremo'], ['CH₃–CH₂–CH(CH₃)–CH₂–OH', 'es un alcohol con el OH en el carbono 1'], ['CH₃–C(CH₃)₂–OH', 'tiene una cadena de tres carbonos']], 'B'),
+    ej3('Cuál nombre va', '¿Qué nombre le toca a CH₃–CH₂–CO–CH₂–CH₂–CH₃?', [D.raices, D.sufijos, D.loc], ['Seis carbonos y un C=O. Numero desde la izquierda: queda en el 3.'],
+      'hexan-3-ona', [['hexan-4-ona', 'numera desde el extremo más lejano'], ['hexanal', 'lo lee como aldehído, pero el C=O no está al final'], ['pentan-3-ona', 'cuenta cinco carbonos'], ['hexan-3-ol', 'pone el sufijo de un alcohol']], 'D', DIB('CH₃–CH₂–CO–CH₂–CH₂–CH₃')),
+  ];
+
   // ---------- Animación: el conteo que avanza solo ----------
   // «Conteo» de paso 1 que avanza 1,5 pasos por segundo; durante la animación llega con decimales, así que el paso es
   // su parte entera y da la vuelta cuando se acaba la lista (fase). Los pasos salen de los vecinos de la estructura.
@@ -156,42 +335,6 @@
     const p = pasos[fase(r, pasos.length)];
     return { fig: p.fin ? vista(k, extra) : una(MOL[k].m, null, null, Object.assign({ resaltos: [{ atomos: p.at, color: 'f' }] }, extra)), p };
   }
-  // Caso de «Ahora tú»: una molécula dibujada y las familias del grupo como opciones.
-  function clasificar(s, lista, familias, si, porque, errores) {
-    const r = azar(s), k = lista[s % lista.length], m = MOL[k];
-    const ops = r.mezcla(familias.map(fam => (fam === m.fam ? { id: 'c', texto: NOMBRE_FAM[fam], correcta: true } : { id: fam, texto: NOMBRE_FAM[fam], error: errores[m.fam] || 'QM-GRUPO', siFuera: si[fam] })));
-    return {
-      pregunta: `¿A qué familia pertenece el ${m.nombre}?`,
-      dibujo: una(m.m, null),
-      opciones: ops,
-      solucion: { texto: porque[m.fam], ecuacion: [NOMBRE_FAM[m.fam]] },
-    };
-  }
-  // «Así se resuelve» de las ideas 1, 2 y 4: la misma lista de «Ahora tú», corrida 900 lugares. `mirar` lee la
-  // estructura (el átomo clave y sus vecinos) y devuelve qué se mira, qué se ve y la familia que eso da; la respuesta
-  // usa esa familia, y la prueba revisa que coincida con la de MOL.
-  const ART = { alcohol: 'un alcohol', fenol: 'un fenol', eter: 'un éter', aldehido: 'un aldehído', cetona: 'una cetona', amina: 'una amina', amida: 'una amida', nitrilo: 'un nitrilo' };
-  const yO = l => (l.length > 1 ? `${l.slice(0, -1).join(', ')} o ${l[l.length - 1]}` : l[0]);
-  // Artículo según el nombre: la propanona, la etanamida; el etanol, el metanal (los de esta unidad terminan en -a o no).
-  const elDe = nom => (/a$/.test(nom) ? 'la' : 'el'), delDe = nom => (/a$/.test(nom) ? 'de la' : 'del');
-  const may = x => x[0].toUpperCase() + x.slice(1);
-  function resolverClase(s, lista, familias, mirar, regla) {
-    const k = lista[(s + 900) % lista.length], m = MOL[k], v = mirar(m.m, k);
-    return {
-      enunciado: `¿A qué familia pertenece ${elDe(m.nombre)} ${m.nombre}: ${yO(familias.map(fm => NOMBRE_FAM[fm].toLowerCase()))}?`,
-      dibujo: una(m.m, null),
-      pasos: [
-        { tipo: 'pide', texto: `Piden la familia ${delDe(m.nombre)} ${m.nombre}. Para eso hay que hallar su grupo funcional.` },
-        { tipo: 'datos', texto: v.datos, dibujo: una(m.m, null, null, { resaltos: [{ atomos: v.at, color: 'f' }] }) },
-        { tipo: 'regla', texto: regla.texto, ecuacion: regla.ecuacion },
-        { tipo: 'aplica', texto: `${v.aplica} Es ${ART[v.fam]}.`, dibujo: vista(k) },
-        { tipo: 'sentido', texto: v.sentido },
-      ],
-      respuesta: `${may(elDe(m.nombre))} ${m.nombre} es ${ART[v.fam]}.`,
-    };
-  }
-  const plural = (n, uno, varios) => `${n === 1 ? 'un' : n} ${n === 1 ? uno : varios}`;
-
   // ---------- Idea 1: el OH y el O se leen con sus vecinos ----------
   // Cambia: dónde está el oxígeno · Permanece: el resalto del grupo y la escala · Progresa: OH en cadena, OH en anillo
   // aromático, O entre carbonos · Se reserva: el ciclohexanol (OH en anillo que no es aromático) · Debe verse: a qué
@@ -206,30 +349,16 @@
     for (const v of vecinos(m, O)) pasos.push({ at: [O, v.id], lee: `Vecino del O: ${v.t}, carbono ${/^r/.test(v.id) ? 'de anillo aromático' : 'de cadena'}.` });
     return pasos.concat({ fin: true, lee: GRUPO_O[k] });
   }
-  const LISTA_O = ['metanol', 'propan-2-ol', 'metoxietano', '4-metilfenol', 'ciclohexanol', 'metoxibenceno', 'propan-1-ol', 'etoxietano', 'fenol'];
   const vistaOViva = val => conMarca(val.k, pasosO(val.k), val.r, { alto: 230 });
-  // «Así se resuelve» de la idea 1: el O, si lleva H y qué carbonos tiene al lado (de cadena, de anillo aromático o de
-  // anillo con solo simples), leídos de la estructura.
-  function mirarO(m) {
-    const O = m.n.find(a => /^(O|OH|HO)$/.test(a.t)), conH = /H/.test(O.t), vs = vecinos(m, O.id);
-    const tipo = v => (!/^r/.test(v.id) ? 'cadena' : vecinos(m, v.id).some(w => w.orden === 2) ? 'aromatico' : 'anillo');
-    const dice = { cadena: ['un carbono de cadena', 'dos carbonos de cadena'], aromatico: ['un carbono de anillo aromático', 'dos carbonos de anillo aromático'], anillo: ['un carbono de anillo con solo enlaces simples', 'dos carbonos de anillo con solo simples'] };
-    const fam = !conH && vs.length === 2 ? 'eter' : vs.some(v => tipo(v) === 'aromatico') ? 'fenol' : 'alcohol';
-    const nO = elementos(m).O, tipos = vs.map(tipo);
-    const unido = tipos.length === 2 && tipos[0] === tipos[1] ? dice[tipos[0]][1] : tipos.map(x => dice[x][0]).join(' y a ');
-    return {
-      at: [O.id, ...vs.map(v => v.id)], fam,
-      datos: `El O ${conH ? 'lleva un H: es un OH' : 'no lleva H'}. Está unido a ${unido}.`,
-      aplica: { eter: 'El O está entre dos carbonos y no tiene H.', fenol: 'El OH está pegado a un anillo aromático.',
-        alcohol: tipo(vs[0]) === 'anillo' ? 'El OH está en un anillo, pero ese anillo no es aromático: solo tiene simples.' : 'El OH está en un carbono de cadena, con solo enlaces simples.' }[fam],
-      sentido: `Compruebo que no haya otro grupo: ${cuentaMol(m)} tiene ${nO === 1 ? 'un solo oxígeno' : `${nO} oxígenos`}, así que la familia sale de ${nO === 1 ? 'ese O' : 'sus O'}.`,
-    };
-  }
   const oxigeno = {
     id: 'alcohol-fenol-eter',
     titulo: 'El oxígeno y sus vecinos',
+    pregunta: '¿Qué familia forma un oxígeno según a qué esté unido?',
     temas: ['Grupos funcionales', 'Alcoholes, fenoles y éteres'],
     pieza: 'quim-molecula',
+    aprendizaje: 'El mismo oxígeno da un alcohol, un fenol o un éter según sus vecinos. Un alcohol, además, es primario, secundario o terciario.',
+    actividad: 'Cambiar de molécula y seguir al oxígeno y a sus vecinos.',
+    ejemplos: EJEMPLOS_OXI,
     // Lee (fase 2): familias, cómo se lee el dibujo y qué mirar. No dice qué hace aromático a un anillo ni qué familia
     // da un OH en un anillo (eso pregunta «Predice»).
     lee: {
@@ -242,6 +371,8 @@
     },
     juega: {
       consigna: 'Las tres tienen oxígeno. El conteo revisa solo a qué está unido el O. Elige otra molécula: los vecinos deciden la familia.',
+      mision: { texto: 'Encuentra la molécula que tiene el OH sobre un anillo aromático.', logrado: v => v.k === 'fenol', bien: 'Listo: ese OH está en un carbono del anillo aromático.', pista: 'Mira de qué clase es el carbono que acompaña al O.' },
+      leyenda: [{"s": {"v": "c-i", "t": "turquesa"}, "t": "grupo funcional"}, {"s": {"v": "c-h", "t": "O"}, "t": "oxígeno"}, {"s": {"v": "c-f", "t": "violeta"}, "t": "lo que el conteo está mirando"}],
       voz: 'No basta ver un O: revisa sus dos vecinos.',
       controles: [{ id: 'k', etiqueta: 'Molécula', opciones: Object.keys(GRUPO_O).map(k => ({ valor: k, texto: MOL[k].nombre })) }, conteo(3)],
       dibujo: val => vistaOViva(val).fig,
@@ -255,6 +386,7 @@
     },
     predice: {
       pregunta: 'El ciclohexanol tiene un OH unido a un anillo de seis carbonos, como el fenol. Pero su anillo solo tiene enlaces simples. ¿A qué familia pertenece?',
+      datos: ["Fenol: un OH unido a un carbono de anillo aromático, que tiene dobles y simples alternados", "Alcohol: un OH unido a un carbono con solo enlaces simples"],
       voz: 'Fíjate en el anillo, no solo en el OH.',
       opciones: [
         { id: 'c', texto: 'Alcohol: su anillo no es aromático', correcta: true },
@@ -280,32 +412,31 @@
       ],
     },
     regla: {
-      texto: 'Un grupo funcional es un patrón de átomos y uniones. Alcohol: OH en un carbono de solo simples. Fenol: OH en un anillo aromático. Éter: O entre dos carbonos.',
+      texto: 'Un grupo funcional es un patrón de átomos y uniones. Alcohol: OH en un carbono de solo simples. Fenol: OH en un anillo aromático. Éter: O entre dos carbonos. Un alcohol es primario, secundario o terciario según el carbono del OH toque uno, dos o tres carbonos.',
       ecuacion: [{ llave: ['R–OH'], nota: 'alcohol' }, '   ·   ', { llave: ['Ar–OH'], nota: 'fenol' }, '   ·   ', { llave: ['R–O–R′'], nota: 'éter' }],
       condicion: 'se mira todo el entorno del oxígeno, no solo que esté. R es una cadena de carbonos; Ar, un anillo aromático.',
       voz: 'Primero el O, después sus dos vecinos.',
     },
-    // Así se resuelve (fase 2): una molécula de la lista de «Ahora tú», clasificada mirando el O como en el juego.
-    resuelve: {
-      generar(s) {
-        return resolverClase(s, LISTA_O, ['alcohol', 'fenol', 'eter'], mirarO, {
-          texto: 'Busco el O y miro sus vecinos. OH en un carbono con solo simples: alcohol. OH en anillo aromático: fenol. O entre dos carbonos, sin H: éter.',
-          ecuacion: ['R–OH   ·   Ar–OH   ·   R–O–R′'],
-        });
+    mundo: {
+      hecho: "La gasolina lleva etanol",
+      parrafos: [
+        "Parte de la gasolina que se vende en el Perú es gasohol: gasolina mezclada con etanol. El reglamento de 2007 fijó en 7,8 % la parte de etanol, medida en volumen.",
+        "El reglamento usa etanol anhidro desnaturalizado: casi sin agua y mezclado con otra sustancia para que solo sirva como combustible.",
+      ],
+      figura: DIB('CH₃–CH₂–OH'),
+      pregunta: {
+        texto: "El etanol es CH₃–CH₂–OH. ¿A qué familia pertenece?",
+        opciones: [
+          {"id": "c", "texto": "Alcohol", "correcta": true},
+          {"id": "eter", "texto": "Éter", "error": "QM-O-ALCOHOL", "siFuera": "Sería éter si el O estuviera entre dos carbonos. En el etanol el O lleva un H."},
+          {"id": "fenol", "texto": "Fenol", "error": "QM-FENOL", "siFuera": "Sería fenol si el OH estuviera en un anillo aromático. El etanol no tiene anillo."},
+        ],
+        porque: "El OH está en un carbono con solo enlaces simples: es un alcohol.",
       },
+      fuente: "Decreto Supremo 021-2007-EM, art. 7: cdn.www.gob.pe/uploads/document/file/5969281/5137341-decreto-supremo-n-021-2007-em.pdf",
     },
-    ahoraTu: {
-      voz: 'Busca el O y revisa sus vecinos.',
-      generar(s) {
-        return clasificar(s, LISTA_O, ['alcohol', 'fenol', 'eter'], {
-          alcohol: 'Sería alcohol si el OH estuviera en un carbono con solo simples.',
-          fenol: 'Sería fenol si el OH estuviera en un anillo aromático.',
-          eter: 'Sería éter si el O estuviera entre dos carbonos, sin H.',
-        }, {
-          alcohol: 'El OH está en un carbono con solo enlaces simples.', fenol: 'El OH está unido a un anillo aromático.', eter: 'El O está entre dos carbonos y no lleva H.',
-        }, { alcohol: 'QM-FENOL', fenol: 'QM-FENOL', eter: 'QM-O-ALCOHOL' });
-      },
-    },
+    resuelve: { generar: s => resolverDesde(MP.TIPOS_POR_IDEA['alcohol-fenol-eter'], s) },
+    ahoraTu: { voz: 'Busca el O y revisa sus vecinos.', generar: s => desdeGenerador(MP.TIPOS_POR_IDEA['alcohol-fenol-eter'], s) },
   };
 
   // ---------- Idea 2: el carbonilo: aldehído o cetona ----------
@@ -330,25 +461,15 @@
     for (const v of vecinos(m, C).filter(x => x.id !== O)) pasos.push({ at: [C, v.id], lee: `Vecino del C=O: ${v.t}, ${QUE(v)}.` });
     return pasos.concat({ fin: true, lee: fin[k] });
   }
-  // «Así se resuelve» de la idea 2: el carbono del C=O, cuántos H lleva (en su rótulo y como vecinos) y cuántos
-  // carbonos tiene al lado, leídos de la estructura.
-  const LISTA_CO = ['etanal', 'propanona', 'butanal', 'butanona', 'pentan-2-ona', 'metanal', 'pentan-3-ona', 'propanal'];
-  function mirarCO(m, k) {
-    const O = oDe(k), C = vecinos(m, O)[0].id, t = rotulo(m, C), otros = vecinos(m, C).filter(v => v.id !== O);
-    const nH = (/^CH/.test(t) ? 1 : 0) + otros.filter(v => v.t === 'H').length, nC = otros.filter(v => /^C/.test(v.t)).length;
-    const fam = nH ? 'aldehido' : 'cetona', suf = MOL[k].nombre.endsWith('al') ? '-al' : '-ona';
-    return {
-      at: [C, O, ...otros.map(v => v.id)], fam,
-      datos: `El carbono del C=O ${nH ? `lleva ${plural(nH, 'H', 'H')}` : 'no lleva H'} y ${nC ? `tiene ${plural(nC, 'carbono vecino', 'carbonos vecinos')}` : 'no tiene carbonos vecinos'}.`,
-      aplica: fam === 'aldehido' ? 'Su carbono lleva H: el C=O está en el extremo de la cadena.' : 'Su carbono está entre dos carbonos: el C=O está en medio de la cadena.',
-      sentido: `El nombre lo confirma: ${MOL[k].nombre} termina en «${suf}», el sufijo ${suf === '-al' ? 'de los aldehídos' : 'de las cetonas'}.`,
-    };
-  }
   const carbonilo = {
     id: 'aldehido-cetona',
     titulo: 'El C=O: extremo o medio',
+    pregunta: '¿En qué se diferencian un aldehído y una cetona si los dos tienen C=O?',
     temas: ['Aldehídos y cetonas'],
     pieza: 'quim-molecula',
+    aprendizaje: 'El carbono del C=O con un H es de aldehído; con dos carbonos vecinos, de cetona.',
+    actividad: 'Correr el C=O por la cadena y contar lo que tiene al lado su carbono.',
+    ejemplos: EJEMPLOS_CARB,
     // Lee: el carbonilo, los sufijos y qué mirar. No dice qué familia da un C=O en un anillo (eso pregunta «Predice»).
     lee: {
       tarjetas: [
@@ -360,6 +481,8 @@
     },
     juega: {
       consigna: 'El conteo revisa solo qué más tiene el carbono del C=O: un H o dos carbonos. Corre el C=O y compara.',
+      mision: { texto: 'Deja el C=O entre dos carbonos, en la molécula de tres carbonos.', logrado: v => v.k === 'propanona', bien: 'Listo: un carbono a cada lado, es una cetona.', pista: 'En el medio de la cadena el carbono del C=O no lleva H.' },
+      leyenda: [{"s": {"v": "c-i", "t": "turquesa"}, "t": "grupo funcional"}, {"s": {"v": "c-h", "t": "O"}, "t": "oxígeno"}, {"s": {"v": "c-f", "t": "violeta"}, "t": "lo que el conteo está mirando"}],
       voz: 'Mira los vecinos del carbono del C=O.',
       controles: [{ id: 'k', etiqueta: 'Molécula', opciones: Object.keys(CARB).map(k => ({ valor: k, texto: MOL[k].nombre })) }, conteo(4)],
       dibujo: val => conMarca(val.k, pasosCO(val.k, CARB), val.r).fig,
@@ -373,6 +496,7 @@
     },
     predice: {
       pregunta: 'En un anillo de seis carbonos no hay extremos. Uno de esos carbonos está unido a un oxígeno con enlace doble, C=O. ¿A qué familia pertenece la molécula?',
+      datos: ["Aldehído: el carbono que tiene el doble enlace al oxígeno lleva un hidrógeno", "Cetona: ese mismo carbono está entre otros dos carbonos"],
       voz: 'Cuenta los vecinos del carbono del C=O.',
       opciones: [
         { id: 'c', texto: 'Una cetona: ese carbono tiene dos carbonos vecinos', correcta: true },
@@ -399,28 +523,29 @@
     regla: {
       texto: 'El carbonilo C=O es de aldehído si su carbono tiene un H (va en el extremo, -al) y de cetona si tiene dos carbonos vecinos (en medio, -ona).',
       ecuacion: [{ llave: ['R–CHO'], nota: 'aldehído, -al' }, '   ·   ', { llave: ['R–CO–R′'], nota: 'cetona, -ona' }],
-      condicion: 'el C=O no debe tener un O o un N unidos al mismo carbono: eso ya sería ácido, éster o amida.',
+      condicion: 'el carbono del C=O no debe tener además un O o un N: eso ya sería otra familia.',
       voz: 'Cuenta qué rodea al carbono del C=O.',
     },
-    // Así se resuelve: una molécula de la lista de «Ahora tú», clasificada por el carbono del C=O.
-    resuelve: {
-      generar(s) {
-        return resolverClase(s, LISTA_CO, ['aldehido', 'cetona', 'alcohol'], mirarCO, {
-          texto: 'Busco el C=O y miro su carbono. Si ese carbono lleva un H, es aldehído; si está entre dos carbonos, es cetona.',
-          ecuacion: ['R–CHO   ·   R–CO–R′'],
-        });
+    mundo: {
+      hecho: "El olor de la canela es de un aldehído",
+      parrafos: [
+        "La canela en rama que se hierve en la cocina huele sobre todo a cinamaldehído. La base de datos química de Estados Unidos lo llama el aldehído que le da a la canela su sabor y su olor.",
+        "Su fórmula es C₆H₅–CH=CH–CHO: un anillo de benceno, una cadena con un enlace doble y, al final, el grupo CHO.",
+      ],
+      figura: DIB('C₆H₅–CH=CH–CHO'),
+      pregunta: {
+        texto: "¿Qué parte de C₆H₅–CH=CH–CHO lo hace aldehído?",
+        opciones: [
+          {"id": "c", "texto": "El CHO del extremo", "correcta": true},
+          {"id": "anillo", "texto": "El anillo de benceno", "error": "QM-GRUPO", "siFuera": "El anillo dice que la molécula es aromática, no que sea un aldehído."},
+          {"id": "doble", "texto": "El enlace C=C de la cadena", "error": "QM-CARBONILO", "siFuera": "Un C=C no tiene oxígeno. El aldehído necesita un C=O con un H."},
+        ],
+        porque: "El CHO es un C=O cuyo carbono lleva un H.",
       },
+      fuente: "PubChem, cinamaldehído: pubchem.ncbi.nlm.nih.gov/compound/637511",
     },
-    ahoraTu: {
-      voz: 'Mira los vecinos del carbono del C=O.',
-      generar(s) {
-        return clasificar(s, LISTA_CO, ['aldehido', 'cetona', 'alcohol'], {
-          aldehido: 'Sería aldehído si el carbono del C=O llevara un H.',
-          cetona: 'Sería cetona si el carbono del C=O tuviera dos carbonos vecinos.',
-          alcohol: 'Sería alcohol si hubiera un OH con enlace simple, no un C=O.',
-        }, { aldehido: 'El carbono del C=O lleva un H: aldehído.', cetona: 'El carbono del C=O está entre dos carbonos: cetona.' }, { aldehido: 'QM-CARBONILO', cetona: 'QM-CARBONILO' });
-      },
-    },
+    resuelve: { generar: s => resolverDesde(MP.TIPOS_POR_IDEA['aldehido-cetona'], s) },
+    ahoraTu: { voz: 'Mira los vecinos del carbono del C=O.', generar: s => desdeGenerador(MP.TIPOS_POR_IDEA['aldehido-cetona'], s) },
   };
 
   // ---------- Idea 3: ácido, éster y el agua que sale ----------
@@ -429,32 +554,23 @@
   // átomos del agua.
   const ACID = { 'acido-etanoico': 'C=O con un OH en el mismo carbono: ácido carboxílico.', 'etanoato-de-metilo': 'C=O con un O que va a otro carbono: éster.', propanona: 'C=O sin O vecino: cetona, para comparar.' };
   function esterificacion(conProductos) {
-    const ac = est({ fila: ['CH₃', 'C', 'OH'], arriba: { 1: ['O', 2] } }), al = est({ fila: ['HO', 'CH₂', 'CH₃'] });
-    const es = est({ fila: ['CH₃', 'C', 'O', 'CH₂', 'CH₃'], arriba: { 1: ['O', 2] } }), ag = est({ fila: ['H₂O'] });
+    const ac = est({ fila: ['CH₃', 'C', 'OH'], arriba: { 1: ['O', 2] } }), al = est({ fila: ['HO', 'CH₂', 'CH₃'], dx: 1.5 });
+    const es = est({ fila: ['CH₃', 'C', 'O', 'CH₂', 'CH₃'], arriba: { 1: ['O', 2] }, dx: 1.5 }), ag = est({ fila: ['H₂O'] });
     const lista = [[ac, 0, 0, 'a'], [al, 3.7, 0, 'b']];
-    if (conProductos) lista.push([es, 0, 3.4, 'c'], [ag, 6.5, 3.4, 'd']);
+    if (conProductos) lista.push([es, 0, 3.4, 'c'], [ag, 7.45, 3.4, 'd']);
     const extra = { escala: 34, alto: 270, textos: [{ x: 3.1, y: -0.55, t: '+', peso: 700 }], flechas: [{ de: [3.1, 1.3], a: [3.1, 2.3] }], resaltos: [{ atomos: ['af2', 'bf0'], color: 'h', texto: 'OH + H' }] };
-    if (conProductos) extra.textos.push({ x: 5.75, y: 3.4, t: '+', peso: 700 });
+    if (conProductos) extra.textos.push({ x: 6.7, y: 3.4, t: '+', peso: 700 });
     return figura(lista, extra);
-  }
-  // Pares de «Ahora tú» y «Así se resuelve»: el nombre del ácido y su «-ato»; el del alcohol y su «-ilo». El orden es
-  // el largo de la cadena (1, 2, 3, 4 carbonos), y cadenasEster arma con él las tres estructuras.
-  const ACIDOS = [['metanoico', 'metanoato'], ['etanoico', 'etanoato'], ['propanoico', 'propanoato'], ['butanoico', 'butanoato']];
-  const ALCS = [['metanol', 'metilo'], ['etanol', 'etilo'], ['propan-1-ol', 'propilo']];
-  function cadenasEster(n, m) {
-    const ac = n === 1 ? ['H', 'C'] : ['CH₃', ...Array(n - 2).fill('CH₂'), 'C'], iC = ac.length - 1;
-    const al = Array.from({ length: m }, (_, k) => (k === m - 1 ? 'CH₃' : 'CH₂'));
-    return {
-      acido: est({ fila: [...ac, 'OH'], arriba: { [iC]: ['O', 2] } }),
-      alcohol: est({ fila: [...al.slice().reverse(), 'OH'] }),
-      ester: { m: est({ fila: [...ac, 'O', ...al], arriba: { [iC]: ['O', 2] } }), g: [`f${iC}`, `a${iC}`, `f${iC + 1}`] },
-    };
   }
   const acidos = {
     id: 'acido-ester',
     titulo: 'Ácido, éster y el agua',
+    pregunta: '¿Cómo se distinguen un ácido y un éster, y cómo se forman?',
     temas: ['Ácidos carboxílicos y ésteres'],
     pieza: 'quim-molecula',
+    aprendizaje: 'El ácido lleva OH junto al C=O; el éster, un O unido a otro carbono. Ácido más alcohol da éster y agua.',
+    actividad: 'Cambiar de molécula y mirar qué está unido al carbono del C=O.',
+    ejemplos: EJEMPLOS_AC,
     // Lee: vinagre, olores de fruta y qué mirar. No dice qué sale cuando se forma un éster (eso pregunta «Predice»).
     lee: {
       tarjetas: [
@@ -466,6 +582,8 @@
     },
     juega: {
       consigna: 'El conteo revisa solo qué está unido al carbono del C=O: un OH, un O que sigue a otro carbono, o solo carbonos.',
+      mision: { texto: 'Elige la molécula cuyo C=O tiene un O unido a otro carbono.', logrado: v => v.k === 'etanoato-de-metilo', bien: 'Listo: ese O sigue a un carbono, es un éster.', pista: 'Mira si el segundo O lleva H o continúa la cadena.' },
+      leyenda: [{"s": {"v": "c-i", "t": "turquesa"}, "t": "grupo funcional"}, {"s": {"v": "c-h", "t": "O"}, "t": "oxígeno"}, {"s": {"v": "c-f", "t": "violeta"}, "t": "lo que el conteo está mirando"}],
       voz: 'El vecino del C=O decide la familia.',
       controles: [{ id: 'k', etiqueta: 'Molécula', opciones: Object.keys(ACID).map(k => ({ valor: k, texto: MOL[k].nombre })) }, conteo(4)],
       dibujo: val => conMarca(val.k, pasosCO(val.k, ACID), val.r).fig,
@@ -476,6 +594,7 @@
     },
     predice: {
       pregunta: 'El ácido etanoico y el etanol se unen y forman un éster, el etanoato de etilo. ¿Sale alguna otra molécula?',
+      datos: ["Ácido etanoico: C₂H₄O₂. Etanol: C₂H₆O", "Etanoato de etilo, el éster que se forma: C₄H₈O₂"],
       voz: 'Haz el inventario de átomos antes y después.',
       opciones: [
         { id: 'c', texto: 'Sí: sale una molécula de agua', correcta: true },
@@ -511,48 +630,26 @@
       condicion: 'es un equilibrio con catalizador ácido y no llega al 100 %. Esta unión suelta agua; una adición, no.',
       voz: 'Al nombrar el éster, el ácido va primero.',
     },
-    // Así se resuelve: el mismo par ácido + alcohol de «Ahora tú» (las mismas listas), corrido 900 lugares. Las tres
-    // estructuras salen de los largos de cadena; las fórmulas las cuenta cuentaMol, para comprobar que sale agua.
-    resuelve: {
-      generar(s) {
-        const t = s + 900, i = t % 4, j = Math.floor(t / 4) % 3, [ac, sal] = ACIDOS[i], [alc, ilo] = ALCS[j], n = i + 1, m = j + 1;
-        const e = cadenasEster(n, m), fa = cuentaMol(e.acido), fb = cuentaMol(e.alcohol), fe = cuentaMol(e.ester.m);
-        const carb = x => (x === 1 ? 'un carbono' : `${x} carbonos`);
-        return {
-          enunciado: `El ácido ${ac} reacciona con el ${alc} y forma un éster y agua. ¿Cómo se llama el éster?`,
-          pasos: [
-            { tipo: 'pide', texto: `Piden el nombre del éster que forman el ácido ${ac} y el ${alc}.` },
-            { tipo: 'datos', texto: `El ácido ${ac} tiene ${carb(n)} y el ${alc}, ${carb(m)}. Al unirse, sueltan una molécula de agua.`, ecuacion: [`ácido ${ac} + ${alc} → éster + H₂O`] },
-            { tipo: 'regla', texto: 'El éster lleva dos palabras. Primero va la del ácido, con «-ato» en vez de «-ico». Después, «de» y el alcohol como grupo, con «-ilo».' },
-            { tipo: 'aplica', texto: `El ácido ${ac} da «${sal}». El ${alc} da «${ilo}». Se juntan en ese orden.`, ecuacion: [`${sal} de ${ilo}`],
-              dibujo: una(e.ester.m, e.ester.g, 'éster', { escala: 32, alto: 170 }) },
-            { tipo: 'sentido', texto: `Compruebo con los átomos: el éster tiene ${carb(n + m)}, los del ácido más los del alcohol, y entre los dos sueltan H₂O.`, ecuacion: [`${fa} + ${fb} → ${fe} + H₂O`] },
-          ],
-          respuesta: `${sal} de ${ilo}`,
-        };
+    mundo: {
+      hecho: "El diésel lleva ésteres",
+      parrafos: [
+        "Desde 2011, el diésel que se comercializa en el Perú debe ser Diesel B5: 95 partes de diésel y 5 de biodiesel, en volumen.",
+        "El reglamento define el biodiesel como un combustible de ésteres de ácidos grasos, que se obtiene de aceites vegetales o grasas animales.",
+      ],
+      figura: DIB('CH₃–CH₂–COO–CH₃'),
+      pregunta: {
+        texto: "El biodiesel está hecho de ésteres. ¿Cómo es el grupo de un éster?",
+        opciones: [
+          {"id": "c", "texto": "Un C=O con un O unido a otro carbono", "correcta": true},
+          {"id": "acido", "texto": "Un C=O con un OH", "error": "QM-ACIDO-ESTER", "siFuera": "Ese es el grupo de un ácido carboxílico: su O lleva H."},
+          {"id": "cetona", "texto": "Un C=O entre dos carbonos, sin otro O", "error": "QM-GRUPO", "siFuera": "Ese es el grupo de una cetona: tiene un solo oxígeno."},
+        ],
+        porque: "El éster es un COO unido a otro carbono. La figura muestra un éster pequeño; los del biodiesel tienen cadenas mucho más largas.",
       },
+      fuente: "Decreto Supremo 021-2007-EM, art. 4 y cronograma: cdn.www.gob.pe/uploads/document/file/5969281/5137341-decreto-supremo-n-021-2007-em.pdf",
     },
-    ahoraTu: {
-      voz: 'El ácido da la primera palabra; el alcohol, la segunda.',
-      generar(s) {
-        const r = azar(s), [ac, sal] = ACIDOS[s % 4], [alc, ilo] = ALCS[Math.floor(s / 4) % 3];
-        const raiz = x => x.replace(/(anoato|anoico)$/, '').replace(/ilo$/, '');
-        const alAcido = { metilo: 'metanoato', etilo: 'etanoato', propilo: 'propanoato' }[ilo], alAlc = { metanoato: 'metilo', etanoato: 'etilo', propanoato: 'propilo', butanoato: 'butilo' }[sal];
-        const ops = [{ id: 'c', texto: `${sal} de ${ilo}`, correcta: true }];
-        const malos = [
-          { id: 'cruzado', texto: `${alAcido} de ${alAlc}`, error: 'QM-ESTER-NOMBRE', siFuera: 'Ese nombre cambia los papeles: la parte «-ato» viene del ácido, no del alcohol.' },
-          { id: 'ol', texto: `${sal} de ${alc}`, error: 'QM-ESTER-NOMBRE', siFuera: 'El alcohol pierde su H y entra como grupo: se nombra con «-ilo».' },
-          { id: 'ico', texto: `ácido ${ac}`, error: 'QM-ESTER-NOMBRE', siFuera: 'Ese es el ácido de partida. El éster ya perdió el OH del ácido.' },
-        ];
-        for (const m of malos) if (!ops.some(o => o.texto === m.texto)) ops.push(m);
-        void raiz;
-        return {
-          pregunta: `El ácido ${ac} reacciona con el ${alc} y forma un éster y agua. ¿Cómo se llama el éster?`,
-          opciones: r.mezcla(ops),
-          solucion: { texto: `El ácido ${ac} da «${sal}»; el ${alc} da «de ${ilo}».`, ecuacion: [`${sal} de ${ilo}`] },
-        };
-      },
-    },
+    resuelve: { generar: s => resolverDesde(MP.TIPOS_POR_IDEA['acido-ester'], s) },
+    ahoraTu: { voz: 'El ácido da la primera palabra; el alcohol, la segunda.', generar: s => desdeGenerador(MP.TIPOS_POR_IDEA['acido-ester'], s) },
   };
 
   // ---------- Idea 4: amina, amida y nitrilo ----------
@@ -569,27 +666,15 @@
     else pasos.push({ at: [N, c.id], lee: `Su carbono: ${c.t}, de cadena, sin C=O.` });
     return pasos.concat({ fin: true, lee: NIT[k] });
   }
-  // «Así se resuelve» de la idea 4: el N, sus carbonos vecinos, con qué enlace y si alguno lleva un C=O.
-  const LISTA_N = ['metilamina', 'etanamida', 'etanonitrilo', 'dimetilamina', 'propanamida', 'propanonitrilo', 'n-metiletanamida', 'etilamina'];
-  function mirarN(m) {
-    const N = m.n.find(a => /N/.test(a.t)), cs = vecinos(m, N.id).filter(v => /^C/.test(v.t));
-    const triple = cs.some(v => v.orden === 3), co = cs.find(v => conCO(m, v.id));
-    const fam = triple ? 'nitrilo' : co ? 'amida' : 'amina', f = cuentaMol(m);
-    const ese = cs.length === 1 ? 'Ese carbono' : 'Uno de ellos';
-    return {
-      at: [N.id, ...cs.map(v => v.id), ...(co ? [vecinos(m, co.id).find(v => v.t === 'O').id] : [])], fam,
-      datos: `El N${N.t === 'N' ? '' : ` (${N.t})`} está unido a ${plural(cs.length, 'carbono', 'carbonos')}${triple ? ' con enlace triple' : ''}. ${triple ? 'No lleva H.' : co ? `${ese} lleva un C=O.` : cs.length === 1 ? 'Ese carbono no lleva C=O.' : 'Ninguno lleva C=O.'}`,
-      aplica: { nitrilo: 'El N tiene triple enlace con su carbono: C≡N.', amida: 'El N está unido al carbono de un C=O.', amina: 'El N está unido a carbonos de cadena, sin C=O al lado.' }[fam],
-      sentido: { nitrilo: `Compruebo: ${f} no tiene O, y al N no le queda lugar para un H. Solo puede ser el triple enlace.`,
-        amida: `Compruebo: el único O de ${f} está en el C=O pegado al N. Por eso no es amina, aunque tenga ${N.t}.`,
-        amina: `Compruebo: ${f} no tiene oxígeno, así que no puede haber un C=O junto al N.` }[fam],
-    };
-  }
   const nitrogeno = {
     id: 'amina-amida-nitrilo',
     titulo: 'El nitrógeno y su carbono',
+    pregunta: '¿Cuándo un nitrógeno es de amina, de amida o de nitrilo?',
     temas: ['Aminas, amidas y nitrilos'],
     pieza: 'quim-molecula',
+    aprendizaje: 'La familia sale del carbono vecino del N: sin C=O es amina, con C=O es amida y con triple enlace es nitrilo.',
+    actividad: 'Cambiar de molécula y revisar el carbono que acompaña al N.',
+    ejemplos: EJEMPLOS_NIT,
     // Lee: aminas en el mercado, nitrilos en los guantes y qué mirar. No dice qué hace al NH₂ de una amida (eso
     // pregunta «Predice»).
     lee: {
@@ -602,6 +687,8 @@
     },
     juega: {
       consigna: 'Las tres tienen nitrógeno. El conteo revisa solo a qué carbono está unido el N, con qué enlace y si ese carbono lleva C=O.',
+      mision: { texto: 'Elige la molécula cuyo N está junto a un C=O.', logrado: v => v.k === 'etanamida', bien: 'Listo: N unido al carbono de un C=O, es una amida.', pista: 'Busca un oxígeno cerca del nitrógeno.' },
+      leyenda: [{"s": {"v": "c-i", "t": "turquesa"}, "t": "grupo funcional"}, {"s": {"v": "c-o", "t": "N"}, "t": "nitrógeno"}, {"s": {"v": "c-f", "t": "violeta"}, "t": "lo que el conteo está mirando"}],
       voz: 'Revisa el carbono vecino del N.',
       controles: [{ id: 'k', etiqueta: 'Molécula', opciones: Object.keys(NIT).map(k => ({ valor: k, texto: MOL[k].nombre })) }, conteo(4)],
       dibujo: val => conMarca(val.k, pasosN(val.k), val.r).fig,
@@ -612,6 +699,7 @@
     },
     predice: {
       pregunta: 'La propanamida termina en NH₂, igual que la etanamina. ¿La propanamida es una amina?',
+      datos: ["Amina: nitrógeno unido a carbonos que no tienen doble enlace a un oxígeno", "Amida: nitrógeno unido a un carbono que tiene doble enlace a un oxígeno"],
       voz: 'Mira qué tiene el carbono vecino del NH₂.',
       opciones: [
         { id: 'c', texto: 'No: su N está junto a un C=O; es amida', correcta: true },
@@ -638,30 +726,31 @@
     regla: {
       // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q26): la amina también puede llevar
       // un anillo aromático (anilina); es NH₃ con uno o más H cambiados por grupos de carbono, y el NH₃ solo no es amina.
-      texto: 'Amina: amoniaco con uno o más H cambiados por grupos de carbono, de cadena o de anillo, sin C=O junto al N. Amida: N unido al carbono de un C=O. Nitrilo: N con triple enlace al carbono final.',
+      texto: 'Amina: amoniaco con uno o más H cambiados por grupos de carbono, de cadena o de anillo, sin C=O junto al N. Amida: N unido al carbono de un C=O. Nitrilo: N con triple enlace al carbono final. Una amina es primaria, secundaria o terciaria según el N esté unido a uno, dos o tres carbonos.',
       ecuacion: [{ llave: ['R–NH₂'], nota: 'amina' }, '   ·   ', { llave: ['R–CO–NH₂'], nota: 'amida' }, '   ·   ', { llave: ['R–C≡N'], nota: 'nitrilo' }],
       condicion: 'se mira el carbono vecino del N. Una amida y una amina con NH₂ no se comportan igual.',
       voz: 'NH₂ no basta: mira el carbono de al lado.',
     },
-    // Así se resuelve: una molécula de la lista de «Ahora tú», clasificada por el carbono vecino del N.
-    resuelve: {
-      generar(s) {
-        return resolverClase(s, LISTA_N, ['amina', 'amida', 'nitrilo'], mirarN, {
-          texto: 'Busco el N y miro su carbono. Triple enlace: nitrilo. Si ese carbono lleva un C=O: amida. Si sus carbonos, de cadena o de anillo, no llevan C=O ni triple enlace: amina.',
-          ecuacion: ['R–NH₂   ·   R–CO–NH₂   ·   R–C≡N'],
-        });
+    mundo: {
+      hecho: "El nailon repite un grupo amida",
+      parrafos: [
+        "El nailon es una poliamida: una molécula muy larga en la que el grupo amida se repite una y otra vez.",
+        "Como fibra se usa en muchas cosas, desde la ropa hasta las cuerdas.",
+      ],
+      figura: DIB('CH₃–CONH–CH₃'),
+      pregunta: {
+        texto: "En una poliamida, ¿cómo es el nitrógeno del grupo que se repite?",
+        opciones: [
+          {"id": "c", "texto": "Unido al carbono de un C=O", "correcta": true},
+          {"id": "amina", "texto": "Unido solo a carbonos sin C=O", "error": "QM-N-AMINA", "siFuera": "Así es una amina. El nailon es una poliamida: su N tiene al lado un C=O."},
+          {"id": "nitrilo", "texto": "Unido a un carbono con enlace triple", "error": "QM-N-AMINA", "siFuera": "Así es un nitrilo, no una amida."},
+        ],
+        porque: "En el grupo amida, el N está unido al carbono de un C=O. La figura muestra una amida pequeña.",
       },
+      fuente: "OpenStax, Organic Chemistry, 21.9: openstax.org/books/organic-chemistry/pages/21-9-polyamides-and-polyesters-step-growth-polymers",
     },
-    ahoraTu: {
-      voz: 'Encuentra el N y revisa su carbono vecino.',
-      generar(s) {
-        return clasificar(s, LISTA_N, ['amina', 'amida', 'nitrilo'], {
-          amina: 'Sería amina si el N estuviera unido solo a carbonos sin C=O, de cadena o de anillo, o a H.',
-          amida: 'Sería amida si el carbono vecino del N tuviera un C=O.',
-          nitrilo: 'Sería nitrilo si el N tuviera triple enlace con el carbono.',
-        }, { amina: 'El N está unido a carbonos de cadena, sin C=O al lado.', amida: 'El N está unido al carbono de un C=O.', nitrilo: 'El N tiene triple enlace con el carbono: C≡N.' }, { amina: 'QM-N-AMINA', amida: 'QM-N-AMINA', nitrilo: 'QM-N-AMINA' });
-      },
-    },
+    resuelve: { generar: s => resolverDesde(MP.TIPOS_POR_IDEA['amina-amida-nitrilo'], s) },
+    ahoraTu: { voz: 'Encuentra el N y revisa su carbono vecino.', generar: s => desdeGenerador(MP.TIPOS_POR_IDEA['amina-amida-nitrilo'], s) },
   };
 
   // ---------- Idea 5: isómeros de función ----------
@@ -702,26 +791,15 @@
     if (conPuentes) d.textos = [{ x: 4.4, y: 1.55, t: 'puente de H', color: 'i' }];
     return { datos: d, estado: {} };
   }
-  // Casos de «Ahora tú» y «Así se resuelve»: [molécula, su fórmula, isómero de función, otro, otro].
-  const CASOS_ISO = [
-    ['etanol', 'C₂H₆O', 'metoximetano', 'metanol', 'etanal'],
-    ['propanal', 'C₃H₆O', 'propanona', 'propan-1-ol', 'etanal'],
-    ['ácido propanoico', 'C₃H₆O₂', 'etanoato de metilo', 'ácido etanoico', 'propanal'],
-    ['propanona', 'C₃H₆O', 'propanal', 'butanona', 'propan-2-ol'],
-    ['butanal', 'C₄H₈O', 'butanona', 'propanal', 'butan-1-ol'],
-    ['ácido etanoico', 'C₂H₄O₂', 'metanoato de metilo', 'ácido propanoico', 'etanol'],
-    ['propan-1-ol', 'C₃H₈O', 'metoxietano', 'propan-2-ol', 'propanal'],
-  ];
-  // Para «Así se resuelve», cada nombre se busca en MOL (o aquí, el butan-1-ol, que no se dibuja en otro lado) y su
-  // fórmula se cuenta de la estructura: así el paso de las cuentas no usa fórmulas escritas a mano.
-  const EXTRA_ISO = { 'butan-1-ol': { m: est({ fila: ['CH₃', 'CH₂', 'CH₂', 'CH₂', 'OH'] }), fam: 'alcohol' } };
-  const porNombre = nom => EXTRA_ISO[nom] || MOL[Object.keys(MOL).find(k => MOL[k].nombre === nom)];
-  const famDe = nom => NOMBRE_FAM[porNombre(nom).fam].toLowerCase();
   const isomeria = {
     id: 'isomeria-funcion',
     titulo: 'Misma fórmula, otra familia',
+    pregunta: 'Si dos compuestos tienen la misma fórmula molecular, ¿son el mismo?',
     temas: ['Isomería de función'],
     pieza: 'quim-molecula',
+    aprendizaje: 'Isómeros de función: misma fórmula y distinto grupo. Se distinguen de los de posición y de cadena.',
+    actividad: 'Contar los átomos de dos moléculas y comparar sus grupos.',
+    ejemplos: EJEMPLOS_ISOM,
     // Lee: fórmula molecular, isómeros y qué mirar. No habla de ebullición ni de cómo se atraen las moléculas (eso
     // pregunta «Predice»).
     lee: {
@@ -734,6 +812,8 @@
     },
     juega: {
       consigna: 'El conteo cuenta solo los átomos de las dos, elemento por elemento. Elige otro par: mismo inventario, ¿mismo grupo funcional?',
+      mision: { texto: 'Encuentra el par en el que cada molécula tiene dos oxígenos.', logrado: v => v.k === 'c2h4o2', bien: 'Listo: un ácido y un éster con la misma fórmula.', pista: 'Mira cuántos O dice cada fórmula.' },
+      leyenda: [{"s": {"v": "c-i", "t": "turquesa"}, "t": "grupo funcional"}, {"s": {"v": "c-h", "t": "O"}, "t": "oxígeno"}, {"s": {"v": "c-f", "t": "violeta"}, "t": "átomos que se están contando"}],
       voz: 'Mismo inventario de átomos; mira dónde están.',
       controles: [{ id: 'k', etiqueta: 'Fórmula', opciones: Object.keys(PARES).map(k => ({ valor: k, texto: PARES[k].f })) }, conteo(4)],
       dibujo: val => parVivo(val).fig,
@@ -743,9 +823,10 @@
     },
     predice: {
       pregunta: 'El etanol hierve a 78 °C. El metoximetano tiene la misma fórmula, C₂H₆O. ¿Cómo es su punto de ebullición?',
+      datos: ["Las moléculas de etanol se atraen entre sí con puentes de hidrógeno: un H unido a O atrae el O de otra", "Hervir es separar las moléculas: mientras más se atraen, más temperatura hace falta"],
       voz: 'Piensa en qué une a las moléculas entre sí.',
       opciones: [
-        { id: 'c', texto: 'Mucho menor: −24 °C', correcta: true },
+        { id: 'c', texto: 'Mucho menor', correcta: true },
         { id: 'igual', texto: 'Igual: tiene los mismos átomos', error: 'FO1', siFuera: 'Sería igual si fueran la misma sustancia. El grupo distinto cambia cómo se atraen.' },
         { id: 'mayor', texto: 'Mayor: su O está en el centro', error: 'FO2', siFuera: 'Sería mayor si sus moléculas se unieran con más fuerza. Sin H en el O, no forman puentes.' },
       ],
@@ -767,50 +848,31 @@
       ],
     },
     regla: {
-      texto: 'Isómeros de función: misma fórmula molecular y distinto grupo funcional. Por eso tienen propiedades distintas, como la temperatura de ebullición.',
+      texto: 'Isómeros de función: misma fórmula molecular y distinto grupo funcional. Si el grupo es el mismo y cambia de carbono, son de posición; si cambia la forma de la cadena, son de cadena.',
       ecuacion: [{ llave: ['C₂H₆O'], nota: 'misma fórmula' }, '   ·   ', 'etanol: 78\u00a0°C', '   ·   ', 'metoximetano: −24\u00a0°C'],
       condicion: 'la comparación vale si el resto de la estructura es parecido. El grupo funcional no decide solo todas las propiedades.',
       voz: 'Misma fórmula no es misma sustancia.',
     },
-    // Así se resuelve: un caso de «Ahora tú» (CASOS_ISO), corrido 900 lugares. Las fórmulas se cuentan de las
-    // estructuras y cada candidato se descarta por su fórmula o por su familia.
-    resuelve: {
-      generar(s) {
-        const r = azar(s + 900), [mol, , bien, otro, mal] = CASOS_ISO[(s + 900) % CASOS_ISO.length];
-        const fm = nom => cuentaMol(porNombre(nom).m), meta = fm(mol), cands = r.mezcla([bien, otro, mal]);
-        const por = nom => (fm(nom) !== meta ? 'otra fórmula' : famDe(nom) === famDe(mol) ? `misma fórmula, pero también es ${famDe(nom)}` : `misma fórmula y es ${famDe(nom)}`);
-        const A = porNombre(mol), B = porNombre(bien);
-        return {
-          enunciado: `¿Cuál es un isómero de función ${delDe(mol)} ${mol}: ${cands.map(x => `${elDe(x)} ${x}`).join(', ').replace(/, ([^,]*)$/, ' o $1')}?`,
-          pasos: [
-            { tipo: 'pide', texto: `Piden cuál de los tres tiene los mismos átomos que ${elDe(mol)} ${mol}, pero otro grupo funcional.` },
-            { tipo: 'datos', texto: `Cuento los átomos de cada estructura. ${may(elDe(mol))} ${mol} es ${famDe(mol)}.`, ecuacion: [[mol, ...cands].map(x => `${x}: ${fm(x)}`).join('   ·   ')] },
-            { tipo: 'regla', texto: 'Un isómero de función tiene exactamente los mismos átomos y otro grupo funcional. Si sobra o falta un átomo, ya no es isómero.' },
-            { tipo: 'cuentas', texto: `Comparo con ${meta}. ${[mal, otro, bien].map(x => `${may(elDe(x))} ${x}: ${por(x)}.`).join(' ')}`,
-              dibujo: figura([[A.m, 0, 0, 'a'], [B.m, 0, 2.6, 'b']], { escala: 40, alto: 250,
-                resaltos: [{ atomos: A.g.map(x => 'a' + x), color: 'i', texto: famDe(mol) }, { atomos: B.g.map(x => 'b' + x), color: 'i', texto: famDe(bien) }] }) },
-            { tipo: 'sentido', texto: `Compruebo: ${elDe(mol)} ${mol} y ${elDe(bien)} ${bien} son los dos ${meta}, pero uno es ${famDe(mol)} y el otro, ${famDe(bien)}.` },
-          ],
-          respuesta: `${may(elDe(bien))} ${bien}, que también es ${meta}.`,
-        };
+    mundo: {
+      hecho: "Dos azúcares con la misma fórmula",
+      parrafos: [
+        "El azúcar de mesa está hecho de una unidad de glucosa y una de fructosa. Cada una, por separado, tiene la misma fórmula molecular que la otra: C₆H₁₂O₆.",
+        "La glucosa lleva un grupo aldehído y la fructosa, uno de cetona. Además, las dos llevan varios grupos OH repartidos a lo largo de la cadena.",
+      ],
+      figura: Object.assign({ pieza: 'quim-molecula' }, par('c3h6o')),
+      pregunta: {
+        texto: "La glucosa y la fructosa tienen C₆H₁₂O₆; una es aldehído y la otra, cetona. ¿Qué son entre sí?",
+        opciones: [
+          {"id": "c", "texto": "Isómeros de función", "correcta": true},
+          {"id": "pos", "texto": "Isómeros de posición", "error": "QM-ISO-POSICION", "siFuera": "En los de posición el grupo es el mismo y cambia de carbono. Aquí el grupo es otro."},
+          {"id": "misma", "texto": "La misma sustancia", "error": "FO3", "siFuera": "Tienen los mismos átomos, pero unidos de otra forma: son sustancias distintas."},
+        ],
+        porque: "Misma fórmula y distinto grupo: isómeros de función. La figura muestra el mismo caso con tres carbonos.",
       },
+      fuente: "OpenStax, Biology 2e, 3.2: openstax.org/books/biology-2e/pages/3-2-carbohydrates",
     },
-    ahoraTu: {
-      voz: 'Busca la misma fórmula con otro grupo.',
-      generar(s) {
-        const r = azar(s), [mol, fm, bien, otro, mal] = CASOS_ISO[s % CASOS_ISO.length];
-        const posicion = mol === 'propan-1-ol';
-        return {
-          pregunta: `¿Cuál es un isómero de función del ${mol} (${fm})?`,
-          opciones: r.mezcla([
-            { id: 'c', texto: `El ${bien}`, correcta: true },
-            { id: 'otro', texto: `El ${otro}`, error: posicion ? 'QM-ISO-POSICION' : 'FO3', siFuera: posicion ? 'El propan-2-ol tiene la misma fórmula, pero el mismo grupo: es isómero de posición.' : 'Ese compuesto tiene otro número de átomos o el mismo grupo: no es isómero de función.' },
-            { id: 'mal', texto: `El ${mal}`, error: 'FO3', siFuera: 'Ese compuesto tiene otra fórmula molecular. Un isómero necesita el mismo inventario de átomos.' },
-          ]),
-          solucion: { texto: `Tiene la misma fórmula, ${fm}, con otro grupo funcional.`, ecuacion: [`${mol} y ${bien}: ${fm}`] },
-        };
-      },
-    },
+    resuelve: { generar: s => resolverDesde(MP.TIPOS_POR_IDEA['isomeria-funcion'].slice(1), s) },
+    ahoraTu: { voz: 'Primero la fórmula; después, el grupo.', generar: s => desdeGenerador(MP.TIPOS_POR_IDEA['isomeria-funcion'], s) },
   };
 
   // ---------- Idea 6: nombrar: cadena principal, menor número y sufijo ----------
@@ -825,7 +887,6 @@
     const textos = [0, 1, 2, 3, 4].map(i => ({ x: i * 1.25, y: -0.95, t: String(desde === 'izq' ? i + 1 : 5 - i), color: 'd' }));
     return figura([[m, 0, 0, '']], { escala: 42, alto: 190, textos });
   }
-  const sufijo = n => ['', 'met', 'et', 'prop', 'but', 'pent', 'hex', 'hept'][n] + 'an';
   function rama() {
     // 2-etilbutan-1-ol: HO–CH₂–CH(CH₂CH₃)–CH₂–CH₃
     return { n: [
@@ -836,8 +897,12 @@
   const nombre = {
     id: 'nombrar-monofuncional',
     titulo: 'Cadena, número y sufijo',
+    pregunta: '¿Cómo se arma el nombre IUPAC de un compuesto con un solo grupo?',
     temas: ['Nomenclatura de compuestos monofuncionales'],
     pieza: 'quim-molecula',
+    aprendizaje: 'La cadena principal lleva el grupo, se numera para darle el número menor y el sufijo dice la familia.',
+    actividad: 'Correr el OH por la cadena y comparar los dos sentidos de numerar.',
+    ejemplos: EJEMPLOS_NOM,
     // Lee: cómo se lee un nombre, las raíces y qué mirar. No dice qué cadena es la principal (eso pregunta «Predice»).
     lee: {
       tarjetas: [
@@ -849,6 +914,8 @@
     },
     juega: {
       consigna: 'El OH recorre la cadena solo. Elige desde qué extremo numerar y mira: el nombre siempre usa el número menor.',
+      mision: { texto: 'Lleva el OH al carbono 4 y numera desde el lado que da el número menor.', logrado: v => Math.round(v.p) === 4 && v.d === 'der', bien: 'Listo: contando desde la derecha, el OH queda en el 2.', pista: 'Prueba los dos extremos y compara el número verde.' },
+      leyenda: [{"s": {"v": "c-d", "t": "número"}, "t": "carbono del OH"}, {"s": {"v": "c-h", "t": "O"}, "t": "oxígeno"}],
       voz: 'Prueba los dos extremos y compara el número del OH.',
       controles: [
         { id: 'p', etiqueta: 'OH en el carbono', min: 1, max: 5, paso: 1, inicio: 2, unidad: '', decimales: 0, color: 'c-d', auto: { velocidad: 1.5, modo: 'rebota' } },
@@ -865,6 +932,7 @@
     },
     predice: {
       pregunta: 'En HO–CH₂–CH(CH₂CH₃)–CH₂–CH₃, la cadena más larga tiene cinco carbonos pero no lleva el OH; otra de cuatro sí lo lleva. ¿Cuál es la cadena principal?',
+      datos: ["El sufijo -ol nombra el OH, y el número dice en qué carbono está", "Cada rama se nombra aparte, con el número del carbono donde cuelga"],
       voz: 'Piensa qué tiene que contener la cadena principal.',
       opciones: [
         { id: 'c', texto: 'La de cuatro carbonos, que lleva el OH', correcta: true },
@@ -893,55 +961,31 @@
       ],
     },
     regla: {
-      texto: 'Para nombrar: la cadena principal lleva el grupo; se numera para darle el menor número; las ramas van con su número; al final, el sufijo (-ol, -al, -ona, -oico).',
+      texto: 'Para nombrar: la cadena principal lleva el grupo; se numera para darle el menor número; las ramas van con su número (CH₃ es metil; CH₂–CH₃, etil); al final, el sufijo (-ol, -al, -ona, -oico).',
       ecuacion: [{ llave: ['2-etilbutan-', { v: 'c-d', t: '1' }, '-ol'], nota: 'rama, cadena, sufijo' }],
-      condicion: 'para un solo grupo funcional (IUPAC). Con varios grupos, dobles o empates hay reglas extra; la cadena más larga no basta.',
+      condicion: 'hay un solo grupo funcional (IUPAC). El número se omite si solo cabe una posición, como en propanona, y en -al y -oico. Con varios grupos, dobles o empates hay reglas extra; la cadena más larga no basta.',
       voz: 'Primero el grupo, después el largo.',
     },
-    // Así se resuelve: el mismo alcohol de «Ahora tú» (cadena de 3 a 6 y OH en cualquier carbono), con la semilla
-    // corrida 900. La cadena se arma igual que allá; los números verdes van desde el extremo más cercano al OH.
-    resuelve: {
-      generar(s) {
-        const r = azar(s + 900), n = 3 + (s % 4), p = r.ent(1, n), q = n + 1 - p, menor = Math.min(p, q);
-        const fila = Array.from({ length: n }, (_, i) => (i === 0 || i === n - 1 ? (i + 1 === p ? 'CH₂' : 'CH₃') : (i + 1 === p ? 'CH' : 'CH₂')));
-        const m = est({ fila, abajo: { [p - 1]: ['OH'] } }), izq = p <= q;
-        const numeros = Array.from({ length: n }, (_, i) => ({ x: i * 1.25, y: -0.95, t: String(izq ? i + 1 : n - i), color: 'd' }));
-        const L = { v: 'c-d', t: String(menor) };
-        return {
-          enunciado: `Este alcohol tiene una cadena de ${n} carbonos, sin ramas, y un solo OH. ¿Cuál es su nombre IUPAC?`,
-          dibujo: figura([[m, 0, 0, '']], { escala: 42, alto: 180 }),
-          pasos: [
-            { tipo: 'pide', texto: 'Piden el nombre: la raíz por los carbonos, el localizador del OH y el sufijo de la familia.' },
-            { tipo: 'datos', texto: `Cadena de ${n} carbonos con un OH. Contando desde la izquierda, el OH está en el ${p}; desde la derecha, en el ${q}.` },
-            { tipo: 'regla', texto: 'La cadena principal es la que lleva el OH. Se numera desde el extremo que le da al OH el número más chico, y se termina en «-ol».' },
-            { tipo: 'cuentas', texto: [`Raíz de ${n} carbonos: «${sufijo(n)}». El localizador es el menor de ${p} y ${q}: `, L, '.'],
-              ecuacion: [`mín(${p}, ${q}) = `, L, `   →   ${sufijo(n)}-`, L, '-ol'], dibujo: figura([[m, 0, 0, '']], { escala: 42, alto: 180, textos: numeros }) },
-            { tipo: 'sentido', texto: `Compruebo: ${p} + ${q} = ${p + q}, uno más que los carbonos, como debe ser al contar desde los dos lados. Me quedo con el menor.` },
-          ],
-          respuesta: [`${sufijo(n)}-`, L, '-ol'],
-        };
+    mundo: {
+      hecho: "El ácido del vinagre tiene dos nombres oficiales",
+      parrafos: [
+        "Con las reglas de esta unidad, el ácido de dos carbonos se llama ácido etanoico.",
+        "La IUPAC, en sus recomendaciones de 2013, mantiene además «ácido acético» y lo marca como el nombre preferido. Los dos nombres se refieren al mismo compuesto, cuya fórmula es CH₃–COOH.",
+      ],
+      figura: DIB('CH₃–COOH'),
+      pregunta: {
+        texto: "Con las reglas de la unidad, ¿cómo se llama CH₃–COOH?",
+        opciones: [
+          {"id": "c", "texto": "Ácido etanoico", "correcta": true},
+          {"id": "met", "texto": "Ácido metanoico", "error": "QM-CONTEO", "siFuera": "«Met» es un carbono. Hay dos, contando el del COOH."},
+          {"id": "al", "texto": "Etanal", "error": "QM-SUFIJO", "siFuera": "«-al» es para un aldehído, con CHO. Aquí hay COOH: «ácido …oico»."},
+        ],
+        porque: "Dos carbonos, «et», y el grupo COOH, «-oico».",
       },
+      fuente: "IUPAC, Blue Book 2013, P-65.1.1.1: iupac.qmul.ac.uk/BlueBook/P6.html",
     },
-    ahoraTu: {
-      voz: 'Numera desde el extremo más cercano al OH.',
-      generar(s) {
-        const r = azar(s), n = 3 + (s % 4), p = r.ent(1, n), menor = Math.min(p, n + 1 - p), otro = n + 1 - menor;
-        const fila = Array.from({ length: n }, (_, i) => (i === 0 || i === n - 1 ? (i + 1 === p ? 'CH₂' : 'CH₃') : (i + 1 === p ? 'CH' : 'CH₂')));
-        const m = est({ fila, abajo: { [p - 1]: ['OH'] } });
-        const nom = k => `${sufijo(n)}-${k}-ol`;
-        return {
-          pregunta: '¿Cuál es el nombre IUPAC de este alcohol?',
-          dibujo: figura([[m, 0, 0, '']], { escala: 42, alto: 180 }),
-          opciones: r.mezcla([
-            { id: 'c', texto: nom(menor), correcta: true },
-            { id: 'otro', texto: nom(otro), error: 'QM-LOCANTE', siFuera: 'Ese número sale al contar desde el otro extremo. Se cuenta desde el más cercano al OH.' },
-            { id: 'al', texto: `${sufijo(n)}al`, error: 'QM-SUFIJO', siFuera: '«-al» es para un aldehído, con C=O en el extremo. Aquí hay un OH: «-ol».' },
-            { id: 'largo', texto: `${sufijo(n + 1)}-${menor}-ol`, error: 'QM-CONTEO', siFuera: `Ese nombre cuenta ${n + 1} carbonos. La cadena tiene ${n}.` },
-          ].filter((o, i, l) => l.findIndex(x => x.texto === o.texto) === i)),
-          solucion: { texto: `Cadena de ${n} carbonos; el OH queda en el ${menor} contando desde el extremo más cercano.`, ecuacion: [nom(menor)] },
-        };
-      },
-    },
+    resuelve: { generar: s => resolverDesde(MP.TIPOS_POR_IDEA['nombrar-monofuncional'], s) },
+    ahoraTu: { voz: 'Numera desde el extremo más cercano al grupo.', generar: s => desdeGenerador(MP.TIPOS_POR_IDEA['nombrar-monofuncional'], s) },
   };
 
 
@@ -1029,9 +1073,10 @@
 
   return {
     unidad: 'quimica.funciones-organicas',
-    version: '0.2.0',
+    version: '0.3.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/quim-molecula.js', '/plantillas/funciones-organicas/motor.js', '/nucleo/organica3d.js', '/nucleo/kit/piezas/quim-organica-3d.js'],
+    letras: { R: 'una cadena de carbonos', 'R′': 'otra cadena de carbonos, igual o distinta', C: 'átomo de carbono', H: 'átomo de hidrógeno', O: 'átomo de oxígeno', N: 'átomo de nitrógeno' },
+    requiere: ['/plantillas/funciones-organicas-practica/motor.js', '/nucleo/kit/piezas/quim-molecula.js', '/plantillas/funciones-organicas/motor.js', '/nucleo/organica3d.js', '/nucleo/kit/piezas/quim-organica-3d.js'],
     historia: {
       texto: 'Para ordenar las sustancias orgánicas había que mirar más allá de la fórmula completa. En 1832, Liebig y Wöhler notaron que un grupo de átomos pasaba intacto de una sustancia a otra en varias reacciones. Esa búsqueda de partes que conservan su identidad llevó, con el tiempo, a la idea actual de grupo funcional: alcoholes, ácidos o amidas se comportan de forma parecida.',
       pregunta: '¿Qué parte de una molécula conviene mirar primero?',
@@ -1041,38 +1086,24 @@
     // cadenas de 3 a 6 y el nombre armado por el código, con dos manijas (el grupo y el extremo de la cadena).
     // La segunda junta todas las moléculas de la unidad que comparten fórmula. La lectura dice entradas y resultado.
     glosario: [
-      { termino: 'grupo funcional', def: 'Átomo o grupo de átomos que decide cómo reacciona una molécula orgánica y a qué familia pertenece.',
-        ejemplo: 'El OH hace del etanol, CH₃CH₂OH, un alcohol.', formas: ['grupo funcional', 'grupos funcionales'], ver: ['alcohol'] },
-      { termino: 'alcohol', def: 'Compuesto orgánico con un OH unido a un carbono de enlaces simples, no a un anillo aromático.',
-        ejemplo: 'Etanol, CH₃CH₂OH: fórmula C₂H₆O.', ver: ['fenol', 'grupo funcional'] },
-      { termino: 'fenol', def: 'Compuesto con un OH unido directamente a un anillo aromático.',
-        ejemplo: 'El más simple es C₆H₅OH.', ver: ['aromático', 'alcohol'] },
-      { termino: 'éter', def: 'Compuesto con un oxígeno entre dos carbonos: C–O–C.',
-        ejemplo: 'Metoximetano, CH₃OCH₃: misma fórmula que el etanol, C₂H₆O.', ver: ['isómero de función'] },
-      { termino: 'carbonilo', def: 'Grupo C=O: un carbono unido a un oxígeno por un enlace doble.',
-        ver: ['aldehído', 'cetona'] },
-      { termino: 'aldehído', def: 'Compuesto con el C=O en el extremo de la cadena, con un H en ese mismo carbono.',
-        ejemplo: 'Propanal, CH₃CH₂CHO: fórmula C₃H₆O.', ver: ['cetona', 'carbonilo'] },
-      { termino: 'cetona', def: 'Compuesto con el C=O en medio de la cadena, entre dos carbonos.',
-        ejemplo: 'Propanona o acetona, CH₃COCH₃: también C₃H₆O.', ver: ['aldehído', 'carbonilo'] },
-      { termino: 'ácido carboxílico', def: 'Compuesto con el grupo COOH: un C=O y un OH en el mismo carbono.',
-        ejemplo: 'Ácido etanoico, CH₃COOH: el ácido del vinagre.', formas: ['ácido carboxílico', 'ácidos carboxílicos'], ver: ['éster'] },
-      { termino: 'éster', def: 'Compuesto que sale de un ácido carboxílico y un alcohol al soltar agua; su grupo es COO entre carbonos.',
-        ejemplo: 'Metanoato de metilo, HCOOCH₃: C₂H₄O₂, como el ácido etanoico.', ver: ['ácido carboxílico'] },
-      { termino: 'amina', def: 'Compuesto derivado del amoniaco: un nitrógeno unido a uno, dos o tres carbonos.',
-        ejemplo: 'Metilamina, CH₃NH₂.', ver: ['amida'] },
-      { termino: 'amida', def: 'Compuesto con un nitrógeno unido al carbono de un C=O.',
-        ejemplo: 'Etanamida, CH₃CONH₂.', ver: ['amina', 'carbonilo'] },
-      { termino: 'nitrilo', def: 'Compuesto con un carbono unido a un nitrógeno por un enlace triple: C≡N.',
-        ejemplo: 'Etanonitrilo, CH₃CN.' },
-      { termino: 'isómero de función', def: 'Compuestos con la misma fórmula molecular y distinto grupo funcional.',
-        ejemplo: 'Etanol y metoximetano: los dos son C₂H₆O.', formas: ['isómeros de función', 'isómero de función'], ver: ['isómero', 'grupo funcional'] },
-      { termino: 'sufijo', def: 'Terminación del nombre que dice la familia: -ol, -al, -ona, -amina.',
-        ejemplo: 'Propanona: la terminación -ona avisa que es cetona.', ver: ['localizador'] },
-      { termino: 'localizador', def: 'Número del nombre que dice en qué carbono está el grupo; se usa el menor posible.',
-        ejemplo: 'Butan-2-ol: el OH está en el carbono 2.', formas: ['localizador', 'localizadores'], ver: ['sufijo'] },
-      { termino: 'IUPAC', def: 'Unión Internacional de Química Pura y Aplicada: fija las reglas para nombrar las sustancias en todo el mundo.',
-        ejemplo: 'Su nombre para la acetona es propanona.', ver: ['sufijo', 'localizador'] },
+      {"termino": "grupo funcional", "simple": "Los átomos que dicen a qué familia pertenece una molécula.", "def": "Átomo o grupo de átomos que decide cómo reacciona una molécula orgánica y a qué familia pertenece.", "ejemplos": ["El OH del etanol, CH₃–CH₂–OH.", "El C=O de la propanona, CH₃–CO–CH₃.", "El NH₂ de la etanamina, CH₃–CH₂–NH₂."], "ver": ["alcohol"], "formas": ["grupo funcional", "grupos funcionales"]},
+      {"termino": "alcohol", "simple": "Un OH en un carbono de enlaces simples.", "def": "Compuesto con un OH en un carbono de enlaces simples. Primario, secundario o terciario según sus carbonos vecinos.", "ejemplos": ["Etanol, CH₃–CH₂–OH: primario.", "Propan-2-ol, CH₃–CH(OH)–CH₃: secundario.", "2-metilpropan-2-ol, CH₃–C(CH₃)(OH)–CH₃: terciario."], "ver": ["fenol", "grupo funcional"], "formas": ["alcohol", "alcoholes"]},
+      {"termino": "fenol", "simple": "Un OH sobre un anillo aromático.", "def": "Compuesto con un OH unido directamente a un anillo aromático.", "ejemplos": ["Fenol, C₆H₅–OH.", "4-metilfenol, HO–C₆H₄–CH₃.", "Benceno con dos OH, HO–C₆H₄–OH."], "ver": ["alcohol"], "formas": ["fenol", "fenoles"]},
+      {"termino": "éter", "simple": "Un oxígeno entre dos carbonos.", "def": "Compuesto con un oxígeno entre dos carbonos: C–O–C.", "ejemplos": ["Metoximetano, CH₃–O–CH₃.", "Metoxietano, CH₃–O–CH₂–CH₃.", "Metoxibenceno, C₆H₅–O–CH₃."], "ver": ["isómero de función"], "formas": ["éter", "éteres"]},
+      {"termino": "carbonilo", "simple": "Un carbono con doble enlace a un oxígeno.", "def": "Grupo C=O: un carbono unido a un oxígeno por un enlace doble.", "ejemplos": ["El C=O del etanal, CH₃–CHO.", "El C=O de la propanona, CH₃–CO–CH₃.", "El C=O del ácido etanoico, CH₃–COOH."], "ver": ["aldehído", "cetona"]},
+      {"termino": "aldehído", "simple": "Un C=O con H, al final de la cadena.", "def": "Compuesto con el C=O en el extremo de la cadena, con un H en ese mismo carbono.", "ejemplos": ["Metanal, H–CHO.", "Etanal, CH₃–CHO.", "Propanal, CH₃–CH₂–CHO."], "ver": ["cetona", "carbonilo"], "formas": ["aldehído", "aldehídos"]},
+      {"termino": "cetona", "simple": "Un C=O entre dos carbonos.", "def": "Compuesto con el C=O en medio de la cadena, entre dos carbonos.", "ejemplos": ["Propanona, CH₃–CO–CH₃.", "Butanona, CH₃–CO–CH₂–CH₃.", "Pentan-3-ona, CH₃–CH₂–CO–CH₂–CH₃."], "ver": ["aldehído", "carbonilo"], "formas": ["cetona", "cetonas"]},
+      {"termino": "ácido carboxílico", "simple": "Un C=O con un OH en el mismo carbono.", "def": "Compuesto con el grupo COOH: un C=O y un OH en el mismo carbono.", "ejemplos": ["Ácido metanoico, H–COOH.", "Ácido etanoico, CH₃–COOH.", "Ácido propanoico, CH₃–CH₂–COOH."], "ver": ["éster"], "formas": ["ácido carboxílico", "ácidos carboxílicos"]},
+      {"termino": "éster", "simple": "Un C=O con un O que sigue a otro carbono.", "def": "Compuesto cuyo nombre tiene una parte de un ácido y otra de un alcohol; su grupo es COO entre carbonos.", "ejemplos": ["Metanoato de metilo, H–COO–CH₃.", "Etanoato de metilo, CH₃–COO–CH₃.", "Etanoato de etilo, CH₃–COO–CH₂–CH₃."], "ver": ["ácido carboxílico"], "formas": ["éster", "ésteres"]},
+      {"termino": "amina", "simple": "Un nitrógeno unido a carbonos, sin C=O al lado.", "def": "Derivada del amoniaco: nitrógeno unido a carbonos, sin C=O. Primaria, secundaria o terciaria según cuántos.", "ejemplos": ["Metanamina, CH₃–NH₂: primaria.", "N-metilmetanamina, CH₃–NH–CH₃: secundaria.", "Etanamina, CH₃–CH₂–NH₂: primaria."], "ver": ["amida"], "formas": ["amina", "aminas"]},
+      {"termino": "amida", "simple": "Un nitrógeno junto a un C=O.", "def": "Compuesto con un nitrógeno unido al carbono de un C=O.", "ejemplos": ["Metanamida, H–CONH₂.", "Etanamida, CH₃–CONH₂.", "Propanamida, CH₃–CH₂–CONH₂."], "ver": ["amina", "carbonilo"], "formas": ["amida", "amidas"]},
+      {"termino": "nitrilo", "simple": "Un carbono unido a un nitrógeno con enlace triple.", "def": "Compuesto con el grupo C≡N.", "ejemplos": ["Etanonitrilo, CH₃–C≡N.", "Propanonitrilo, CH₃–CH₂–C≡N.", "Butanonitrilo, CH₃–CH₂–CH₂–C≡N."], "ver": ["amida"], "formas": ["nitrilo", "nitrilos"]},
+      {"termino": "isómero de función", "simple": "Misma fórmula molecular y distinto grupo funcional.", "def": "Compuestos con la misma fórmula molecular y distinto grupo funcional.", "ejemplos": ["Etanol y metoximetano: C₂H₆O.", "Propanal y propanona: C₃H₆O.", "Ácido etanoico y metanoato de metilo: C₂H₄O₂."], "ver": ["isomería de posición", "isomería de cadena"], "formas": ["isómero de función", "isómeros de función"]},
+      {"termino": "isomería de posición", "simple": "El mismo grupo, en otro carbono.", "def": "Isómeros con la misma cadena y el mismo grupo, unido a carbonos distintos.", "ejemplos": ["Propan-1-ol y propan-2-ol.", "Pentan-2-ona y pentan-3-ona.", "Butan-1-ol y butan-2-ol."], "ver": ["isómero de función"], "formas": ["isómeros de posición", "isomería de posición"]},
+      {"termino": "isomería de cadena", "simple": "Los mismos átomos con otra forma de cadena.", "def": "Isómeros con el mismo grupo y distinta cadena de carbonos.", "ejemplos": ["Butanal y 2-metilpropanal.", "Ácido butanoico y ácido 2-metilpropanoico.", "Butan-1-ol y 2-metilpropan-1-ol."], "ver": ["isómero de función"], "formas": ["isómeros de cadena", "isomería de cadena"]},
+      {"termino": "sufijo", "simple": "La terminación del nombre, que dice la familia.", "def": "Terminación del nombre que indica la familia del compuesto.", "ejemplos": ["«-ol»: alcohol.", "«-al»: aldehído.", "«-ona»: cetona."], "ver": ["localizador"], "formas": ["sufijo", "sufijos"]},
+      {"termino": "localizador", "simple": "El número que dice en qué carbono está el grupo.", "def": "Número del carbono del grupo, antes del sufijo. Se omite si solo cabe una posición.", "ejemplos": ["El 2 en propan-2-ol.", "El 2 en pentan-2-ona.", "El 1 en propan-1-ol."], "ver": ["sufijo"], "formas": ["localizador", "localizadores"]},
+      {"termino": "IUPAC", "simple": "La unión de químicos que fija las reglas de los nombres.", "def": "Unión Internacional de Química Pura y Aplicada: fija las reglas para nombrar los compuestos.", "ejemplos": ["Etanol es un nombre IUPAC.", "Propanona es un nombre IUPAC.", "«Ácido acético» es un nombre que la IUPAC conserva."], "ver": ["sufijo"]},
     ],
     laboratorio: [
       mesaOlores,

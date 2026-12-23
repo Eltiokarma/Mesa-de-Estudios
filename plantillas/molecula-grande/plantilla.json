@@ -8,6 +8,7 @@
     "quimica.hidrocarburos"
   ],
   "estado": "borrador",
+  "rehacer": ["quimica.funciones-organicas"],
   "version": "0.2.0",
   "escena": "index.html",
   "motor": "motor.js",
