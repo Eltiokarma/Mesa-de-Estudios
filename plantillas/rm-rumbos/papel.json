@@ -6,6 +6,7 @@
       "id": "p1",
       "nivel": "básico",
       "enunciado": "Una lancha sale del muelle, recorre 12 km hacia el norte y luego 10 km con rumbo S 53° E. ¿A qué distancia del muelle termina y qué rumbo debe seguir para volver en línea recta?",
+      "datos": ["Un rumbo como N 37° E se mide desde el norte, girando hacia el este.", "Triángulo de 37° y 53°: catetos 3k (frente a 37°) y 4k; hipotenusa 5k."],
       "respuesta": "10 km; rumbo S 53° O.",
       "pasos": [
         "El segundo tramo, 10 km al S 53° E, se parte con el 3-4-5: el cateto junto a los 53° (sobre el eje norte-sur) es 6 km al sur y el otro, 8 km al este.",
@@ -19,6 +20,7 @@
       "id": "p2",
       "nivel": "intermedio",
       "enunciado": "Un pastor sale de su cabaña: camina 4√2 km con rumbo N 45° O, luego 10 km hacia el este y por último 5 km con rumbo S 37° E. ¿Dónde termina, respecto de la cabaña?",
+      "datos": ["Un rumbo como N 37° E se mide desde el norte, girando hacia el este.", "Triángulo de 45°: catetos k y k; hipotenusa k√2.", "Triángulo de 37° y 53°: catetos 3k (frente a 37°) y 4k; hipotenusa 5k."],
       "respuesta": "9 km al este de la cabaña.",
       "pasos": [
         "4√2 km al N 45° O: 4 km al oeste y 4 km al norte.",
@@ -33,6 +35,7 @@
       "id": "p3",
       "nivel": "intermedio",
       "enunciado": "Dos camionetas salen a la vez de Juliaca: una con rumbo N 37° E a 10 km/h y otra con rumbo S 53° E a 15 km/h, las dos en línea recta. ¿Qué distancia las separa al cabo de 2 horas?",
+      "datos": ["Un rumbo como N 37° E se mide desde el norte, girando hacia el este.", "Distancia = rapidez × tiempo.", "Pitágoras: en un triángulo rectángulo, a² + b² = c²."],
       "respuesta": "10√13 km.",
       "pasos": [
         "En 2 horas recorren 20 km y 30 km.",
@@ -46,6 +49,7 @@
       "id": "p4",
       "nivel": "avanzado",
       "enunciado": "Dos lanchas salen juntas del muelle: A con rumbo N 30° E a 15 km/h y B con rumbo S 30° E. Al cabo de 2 horas están a 70 km una de la otra. ¿Cuál es la rapidez de B?",
+      "datos": ["Un rumbo como N 37° E se mide desde el norte, girando hacia el este.", "Distancia = rapidez × tiempo.", "Ley de cosenos: c² = a² + b² − 2ab · cos C.", "cos 120° = −1/2."],
       "respuesta": "25 km/h.",
       "pasos": [
         "Entre N 30° E (azimut 30°) y S 30° E (azimut 150°) hay 120°.",
@@ -59,6 +63,7 @@
       "id": "p5",
       "nivel": "intermedio",
       "enunciado": "Ana, Beto, Carla y Diego están en las esquinas de una cancha cuadrada, en ese orden. Vistos desde Ana, Beto está al N 15° E y Diego al S 75° E. ¿Qué rumbo sigue Ana para ir hacia Carla? ¿Y Beto para ir hacia Diego?",
+      "datos": ["Un rumbo como N 37° E se mide desde el norte, girando hacia el este.", "La diagonal de un cuadrado parte en dos el ángulo de 90° de la esquina."],
       "respuesta": "Ana: N 60° E. Beto: S 30° E.",
       "pasos": [
         "De Beto a Diego, vistos desde Ana, se gira 90° en sentido horario (de 15° a 105° de azimut).",
@@ -74,6 +79,7 @@
       "id": "p6",
       "nivel": "intermedio",
       "enunciado": "Desde la plaza, la posta está a 10 km al N 37° E y el colegio a 14 km al este. ¿Qué rumbo hay que seguir para ir de la posta al colegio, y qué distancia hay?",
+      "datos": ["Un rumbo como N 37° E se mide desde el norte, girando hacia el este.", "Triángulo de 37° y 53°: catetos 3k (frente a 37°) y 4k; hipotenusa 5k.", "Triángulo de 45°: catetos k y k; hipotenusa k√2."],
       "respuesta": "S 45° E; 8√2 km.",
       "pasos": [
         "La posta está 6 km al este y 8 km al norte de la plaza; el colegio, 14 km al este.",
@@ -87,6 +93,7 @@
       "id": "p7",
       "nivel": "avanzado",
       "enunciado": "Una avioneta vuela 100 km con rumbo N 60° E y después 100 km con rumbo S 60° E. ¿A qué distancia del aeródromo queda y con qué rumbo debe volver?",
+      "datos": ["Un rumbo como N 37° E se mide desde el norte, girando hacia el este.", "Triángulo de 30° y 60°: catetos k (frente a 30°) y k√3; hipotenusa 2k."],
       "respuesta": "100√3 km; rumbo oeste.",
       "pasos": [
         "Cada tramo de 100 km con 60° desde el eje norte-sur da 50 km sobre ese eje y 50√3 km sobre el este-oeste.",
@@ -99,6 +106,7 @@
       "id": "p8",
       "nivel": "básico",
       "enunciado": "En algunos libros se escribe «E 37° N». ¿Es el mismo rumbo que N 37° E? Si no, ¿cómo se escribe con el ángulo medido desde el norte?",
+      "datos": ["Un rumbo como N 37° E se mide desde el norte, girando hacia el este.", "Entre el norte y el este hay 90°."],
       "respuesta": "No: E 37° N se mide desde el este, y es N 53° E.",
       "pasos": [
         "E 37° N: se parte del este y se giran 37° hacia el norte.",
@@ -111,6 +119,7 @@
       "id": "p9",
       "nivel": "intermedio",
       "enunciado": "Dos ciclistas, A y B, salen a la vez de la plaza. A va 10 km hacia el este y luego 20 km con rumbo N 37° E. B va 12 km hacia el norte y luego 22 km hacia el este. Al detenerse, ¿a qué distancia queda B de A? (Usa el triángulo 3-4-5 para 37°).",
+      "datos": ["Un rumbo como N 37° E se mide desde el norte, girando hacia el este.", "Triángulo de 37° y 53°: catetos 3k (frente a 37°) y 4k; hipotenusa 5k.", "Pitágoras: en un triángulo rectángulo, a² + b² = c²."],
       "respuesta": "4 km",
       "pasos": [
         "A: los 20 km al N 37° E son 12 km al este y 16 km al norte. Posición final: 10 + 12 = 22 km al este y 16 km al norte.",
@@ -124,6 +133,7 @@
       "id": "p10",
       "nivel": "intermedio",
       "enunciado": "Una pastora sale de su cabaña: camina 60 m hacia el oeste y luego 50 m con rumbo N 37° E. ¿A qué distancia y con qué rumbo queda del punto de partida, visto desde la cabaña? (Usa el triángulo 3-4-5 para 37°).",
+      "datos": ["Un rumbo como N 37° E se mide desde el norte, girando hacia el este.", "Triángulo de 37° y 53°: catetos 3k (frente a 37°) y 4k; hipotenusa 5k."],
       "respuesta": "50 m al N 37° O",
       "pasos": [
         "Los 50 m al N 37° E son 30 m al este y 40 m al norte.",

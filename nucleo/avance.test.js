@@ -2522,3 +2522,23 @@ test('Etapa 18, Áreas y líneas notables rehecha: predicciones viejas sin huell
   assert.equal(est.marcadas[U], '2026-11-20', '«Ya la estudié» no se toca');
   assert.equal(A.migrar(est), false, 'una sola vez');
 });
+
+// 23 dic (tanda B3): Traslados y puntos cardinales, rehecha con sus tres ids; cambió la Predice de la torre y la del número.
+test('Tanda B3, Traslados y puntos cardinales rehecha: se borran una vez las dos predicciones que cambiaron; la que pregunta lo mismo se queda', () => {
+  const U = 'razonamiento-matematico.traslados-y-puntos-cardinales';
+  const est = { avanceV: 1, marcadas: { [U]: '2026-11-20' }, teoria: { [U]: { ideas: Object.fromEntries(['camino-y-flecha', 'torre-que-se-muda', 'pasar-un-numero'].map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  A.migrar(est);
+  const ideas = est.teoria[U].ideas;
+  assert.equal(est.prediccionTRA, 1);
+  assert.equal(ideas['camino-y-flecha'].prediccion, 'c', 'la misma pregunta: la respuesta vale');
+  assert.equal(ideas['torre-que-se-muda'].prediccion, undefined);
+  assert.equal(ideas['pasar-un-numero'].prediccion, undefined);
+  assert.ok(Object.values(ideas).every(i => i.hecha), 'las ideas siguen hechas');
+  assert.equal(est.marcadas[U], '2026-11-20', '«Ya la estudié» se queda');
+  ideas['torre-que-se-muda'].prediccion = 'doble';
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  assert.equal(ideas['torre-que-se-muda'].prediccion, 'doble', 'la respuesta nueva no se borra');
+  const huella = { avanceV: 1, teoria: { [U]: { ideas: { 'torre-que-se-muda': { hecha: true, prediccion: 'c', prediccionDe: 'h1' } } } } };
+  A.migrar(huella);
+  assert.equal(huella.teoria[U].ideas['torre-que-se-muda'].prediccion, 'c', 'con huella: la revisa la app');
+});

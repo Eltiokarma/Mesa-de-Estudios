@@ -7,6 +7,7 @@
       "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "básico",
       "enunciado": "Un tanque grande está lleno con 9 L de aceite y hay dos jarras vacías de 5 L y 4 L, todos sin marcas. No hay caño ni desagüe: solo se puede pasar aceite de un recipiente a otro hasta que el primero se vacíe o el segundo se llene. ¿Cuántos trasvases, como mínimo, hacen falta para que en el tanque quede exactamente 1 L?",
+      "datos": ["Capacidades: 9 L, 5 L y 4 L. Solo el tanque de 9 L empieza lleno.", "Un trasvase termina cuando un recipiente se vacía o el otro se llena."],
       "respuesta": "3 trasvases.",
       "pasos": [
         "Anota (tanque, jarra de 5, jarra de 4). Al inicio: (9; 0; 0).",
@@ -25,6 +26,7 @@
       "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "básico",
       "enunciado": "Hay un caño, un desagüe y dos jarras vacías sin marcas, de 4 L y 9 L. Llenar una jarra con el caño, vaciarla en el desagüe o pasar agua de una a otra (hasta vaciar la primera o llenar la segunda) cuenta, cada una, como una operación. ¿Cuántas operaciones, como mínimo, hacen falta para tener exactamente 6 L en una jarra?",
+      "datos": ["Capacidades: 4 L y 9 L. Las dos jarras empiezan vacías.", "Llenar, vaciar o pasar agua cuenta como una operación."],
       "respuesta": "8 operaciones.",
       "pasos": [
         "Anota (jarra de 4, jarra de 9). Al inicio: (0; 0).",
@@ -43,6 +45,7 @@
       "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "intermedio",
       "enunciado": "Con un caño, un desagüe y dos jarras vacías sin marcas de 5 L y 7 L, se quiere tener exactamente 1 L en una jarra. Llenar con el caño y vaciar en el desagüe no se cuentan; solo cuenta como trasvase pasar agua de una jarra a la otra. ¿Cuántos trasvases, como mínimo, hacen falta?",
+      "datos": ["Capacidades: 5 L y 7 L. Las dos jarras empiezan vacías.", "Solo se cuenta pasar agua de una jarra a la otra."],
       "respuesta": "4 trasvases.",
       "pasos": [
         "Anota (jarra de 5, jarra de 7). Llenar la de 5 (no cuenta) y pasarla a la de 7: (0; 5), 1 trasvase.",
@@ -60,6 +63,7 @@
       "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "intermedio",
       "enunciado": "Un balde lleno tiene 10 L de chicha y hay dos jarras vacías de 7 L y 3 L, sin marcas. Solo se puede trasvasar (hasta vaciar un recipiente o llenar el otro). ¿Cuántos trasvases, como mínimo, hacen falta para que algún recipiente tenga exactamente 5 L?",
+      "datos": ["Capacidades: 10 L, 7 L y 3 L. Solo el balde de 10 L empieza lleno.", "Un trasvase termina cuando un recipiente se vacía o el otro se llena."],
       "respuesta": "8 trasvases.",
       "pasos": [
         "Anota (balde, jarra de 7, jarra de 3). Al inicio: (10; 0; 0).",
@@ -78,6 +82,7 @@
       "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "avanzado",
       "enunciado": "Un bidón lleno tiene 12 L de agua y hay dos jarras vacías de 7 L y 5 L, todos sin marcas. Solo se puede trasvasar. ¿Cuántos trasvases, como mínimo, hacen falta para repartir el agua en dos partes iguales, 6 L en el bidón y 6 L en la jarra de 7 L?",
+      "datos": ["Capacidades: 12 L, 7 L y 5 L. Solo el bidón de 12 L empieza lleno.", "Un trasvase termina cuando un recipiente se vacía o el otro se llena."],
       "respuesta": "11 trasvases.",
       "pasos": [
         "Anota (bidón, jarra de 7, jarra de 5). Al inicio: (12; 0; 0).",
@@ -96,6 +101,7 @@
       "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "intermedio",
       "enunciado": "Un porongo lleno tiene 12 L de leche y hay tres jarras vacías de 7 L, 4 L y 2 L, todos sin marcas. Solo se puede trasvasar. ¿Cuántos trasvases, como mínimo, hacen falta para que en el porongo queden exactamente 11 L?",
+      "datos": ["Capacidades: 12 L, 7 L, 4 L y 2 L. Solo el porongo de 12 L empieza lleno.", "Un trasvase termina cuando un recipiente se vacía o el otro se llena."],
       "respuesta": "5 trasvases.",
       "pasos": [
         "Anota (porongo, 7, 4, 2). Al inicio: (12; 0; 0; 0).",

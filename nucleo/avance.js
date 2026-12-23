@@ -390,6 +390,11 @@
       // su bomba (aₙ₊₁ = aₙ/2 + β): abre como empieza el juego.
       recurrencia: v => (v.b !== undefined ? null : { a1: 1000, b: 400 }),
     },
+    // Tanda B3 (23 dic): el juego de la torre sumó «Momento». Un caso de antes trae solo los discos y se abre con la torre
+    // entera en A, como se veía.
+    'razonamiento-matematico.traslados-y-puntos-cardinales': {
+      'torre-que-se-muda': v => (v.fase !== undefined ? null : { n: v.n, fase: 'inicio' }),
+    },
   };
   function juegosCambiados(est) {
     let cambio = false;
@@ -968,6 +973,11 @@
     // (docs/etapa18/propuesta-trigonometria.areas-y-lineas-notables.md). No sumó ideas: «Ya la estudié» se queda como está.
     { u: 'trigonometria.areas-y-lineas-notables', p: 'prediccionARL',
       cambian: ['area-dos-lados', 'heron-semiangulos', 'area-y-radios', 'cevianas', 'area-cuadrilatero'] },
+    // Tanda B3 (23 dic): Traslados y puntos cardinales conservó sus tres ids. La torre y el número que pasa traen otra
+    // Predice; la de lo caminado pregunta lo mismo y sigue valiendo (docs/tanda-b3/propuesta-traslados-y-puntos-cardinales.md).
+    // No sumó ideas: «Ya la estudié» se queda como está.
+    { u: 'razonamiento-matematico.traslados-y-puntos-cardinales', p: 'prediccionTRA',
+      cambian: ['torre-que-se-muda', 'pasar-un-numero'] },
   ];
   // Borra, una sola vez (su marca), las predicciones guardadas sin huella de las ideas que se rehicieron con otra
   // predicción y conservaron su id. Las que traen huella (prediccionDe) las revisa la app al abrir la idea.

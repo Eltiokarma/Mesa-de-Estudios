@@ -1,0 +1,89 @@
+{
+  "titulo": "Rumbos, torres y números que cambian de grupo: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Una torre de Hanói de 4 discos se muda con 15 movimientos como mínimo. ¿Cuál es el mínimo si se le agrega un disco más grande debajo? Datos: Un disco por movimiento, tres palos y nunca uno grande sobre uno chico. Alternativas: A) 31 movimientos   B) 32 movimientos   C) 30 movimientos   D) 16 movimientos   E) 46 movimientos",
+      "respuesta": "A) 31 movimientos",
+      "pasos": [
+        "Los 4 de encima se mudan dos veces y el disco nuevo, una.",
+        "Mínimo = 2 · 15 + 1 = 31 movimientos."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Un corral tiene 52 ovejas y otro tiene 26. ¿Cuántas ovejas pasan del primer corral al segundo para que queden iguales? Datos: Si pasan p de un grupo al otro, la diferencia cambia en 2 · p. Alternativas: A) 11 ovejas   B) 39 ovejas   C) 13 ovejas   D) 26 ovejas   E) 15 ovejas",
+      "respuesta": "C) 13 ovejas",
+      "pasos": [
+        "La diferencia es 52 − 26 = 26.",
+        "Pasa la mitad: 26 ÷ 2 = 13 ovejas."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Un robot sale de su base y avanza 8 pasos al norte, 3 al este y 1 al sur. ¿Qué tramos lo regresan a la salida con el menor recorrido, si solo avanza por los cuatro rumbos? Datos: Norte y sur son contrarios. Este y oeste también. Alternativas: A) 7 pasos al sur y 3 pasos al oeste   B) 8 pasos al norte y 3 pasos al este   C) 7 pasos al norte y 3 pasos al este   D) 7 pasos al norte y 3 pasos al oeste   E) 9 pasos al norte y 3 pasos al este",
+      "respuesta": "A) 7 pasos al sur y 3 pasos al oeste",
+      "pasos": [
+        "El norte y el sur se restan: 8 − 1 = 7.",
+        "Termina 7 pasos al norte y 3 pasos al este de la salida.",
+        "Para regresar se invierten los dos rumbos: 7 pasos al sur y 3 pasos al oeste."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Mateo mudó una torre de Hanói con 1023 movimientos, el mínimo posible. ¿Cuántos discos tenía la torre? Datos: Un disco por movimiento, tres palos y nunca uno grande sobre uno chico. Mínimo con n discos: 2ⁿ − 1 movimientos. Alternativas: A) 12 discos   B) 10 discos   C) 11 discos   D) 9 discos   E) 8 discos",
+      "respuesta": "B) 10 discos",
+      "pasos": [
+        "1023 + 1 = 1024, que es 2 multiplicado 10 veces.",
+        "La torre tenía 10 discos."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "El grupo 1 tiene las fichas 3, 11, 6 y 9. El grupo 2 tiene las fichas 2, 15, 1 y 5. ¿Qué ficha pasa del grupo 1 al grupo 2 para que las dos sumas queden iguales? Datos: Si pasan p de un grupo al otro, la diferencia cambia en 2 · p. Alternativas: A) La ficha 9   B) La ficha 6   C) La ficha 3   D) La ficha 11",
+      "respuesta": "C) La ficha 3",
+      "pasos": [
+        "Las sumas son 29 y 23: la diferencia es 6.",
+        "Pasa la mitad: 6 ÷ 2 = 3, la ficha 3."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "En un plano, la flecha del norte apunta a la derecha de la hoja. Un perro sale de su casa y en el plano avanza 6 metros a la derecha, 7 hacia abajo y 3 a la izquierda. ¿Dónde termina, visto desde la salida? Datos: De cara al norte, el este queda a la derecha y el oeste, a la izquierda. Alternativas: A) 6 metros al norte y 7 metros al oeste   B) 9 metros al norte y 7 metros al este   C) 7 metros al sur y 3 metros al este   D) 3 metros al norte y 7 metros al este   E) 6 metros al sur y 7 metros al oeste",
+      "respuesta": "D) 3 metros al norte y 7 metros al este",
+      "pasos": [
+        "Con la flecha del norte, los tramos son 6 metros al norte, 7 al este y 3 al sur.",
+        "El norte y el sur se restan: 6 − 3 = 3.",
+        "Termina 3 metros al norte y 7 metros al este de la salida."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Rosa muda una torre de Hanói de 4 discos con el mínimo de movimientos. ¿Cuántos movimientos hace antes de mover el disco más grande? Datos: Un disco por movimiento, tres palos y nunca uno grande sobre uno chico. Mínimo con n discos: 2ⁿ − 1 movimientos. Alternativas: A) 15 movimientos   B) 9 movimientos   C) 3 movimientos   D) 8 movimientos   E) 7 movimientos",
+      "respuesta": "E) 7 movimientos",
+      "pasos": [
+        "Antes hay que mudar los 3 discos de encima.",
+        "Eso cuesta 2 multiplicado 3 veces, menos 1: 8 − 1 = 7 movimientos."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Una caja tiene 39 naranjas y otra tiene 27. ¿Cuántas naranjas pasan de la primera caja a la segunda para que la segunda tenga 10 más que la primera? Datos: Si pasan p de un grupo al otro, la diferencia cambia en 2 · p. Alternativas: A) 16 naranjas   B) 6 naranjas   C) 1 naranja   D) 11 naranjas   E) 22 naranjas",
+      "respuesta": "D) 11 naranjas",
+      "pasos": [
+        "La diferencia es 39 − 27 = 12. Tiene que bajar a 0 y abrirse 10 al otro lado: cambia 22.",
+        "Pasa la mitad: 22 ÷ 2 = 11 naranjas."
+      ]
+    }
+  ]
+}
