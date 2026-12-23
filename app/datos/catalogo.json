@@ -396,7 +396,7 @@
        "mcuv": "MCUV: el giro que acelera",
        "dos-aceleraciones": "Aceleración tangencial y total"
       },
-      "terminos": 37
+      "terminos": 38
      },
      "apertura": "/contenido/aperturas/fisica/movimiento-circular.js"
     },
@@ -565,7 +565,7 @@
        "leyes-de-kepler": "Leyes de Kepler",
        "escape": "Rapidez de escape"
       },
-      "terminos": 70
+      "terminos": 71
      },
      "apertura": "/contenido/aperturas/fisica/gravitacion.js"
     },
@@ -669,7 +669,7 @@
        "restitucion": "Coeficiente de restitución",
        "centro-masa": "Centro de masa"
       },
-      "terminos": 58
+      "terminos": 59
      },
      "apertura": "/contenido/aperturas/fisica/impulso-y-choques.js"
     },
@@ -754,6 +754,7 @@
       "fisica.oscilaciones"
      ],
      "plantillas": [
+      "fis-ondas",
       "ondas",
       "ondas-llegadas"
      ],
@@ -761,18 +762,20 @@
       "archivo": "/contenido/teoria/fisica/ondas-mecanicas.js",
       "requiere": [
        "/nucleo/kit/piezas/ejes.js",
+       "/nucleo/kit/piezas/fis-cuerda.js",
        "/plantillas/ondas/motor.js",
        "/nucleo/kit/piezas/fis-ondas-3d.js"
       ],
-      "ideas": 5,
+      "ideas": 6,
       "titulos": {
-       "la-cresta-avanza": "La forma viaja, la cuerda no",
-       "funcion-de-onda": "v = λf: el medio manda",
-       "rapidez-cuerda": "Tensión y masa deciden v",
-       "ondas-estacionarias": "Solo caben medias ondas",
-       "intensidad-decibeles": "Los decibeles no se suman"
+       "la-cresta-avanza": "Qué viaja en una onda",
+       "lambda-y-frecuencia": "Longitud de onda y frecuencia",
+       "funcion-de-onda": "Función de onda",
+       "rapidez-cuerda": "Rapidez en una cuerda",
+       "ondas-estacionarias": "Ondas estacionarias",
+       "intensidad-decibeles": "Intensidad y decibeles"
       },
-      "terminos": 34
+      "terminos": 58
      }
     },
     {
@@ -1147,7 +1150,7 @@
        "generador": "Alterna: pico y eficaz",
        "transformador": "Las vueltas fijan el voltaje"
       },
-      "terminos": 37
+      "terminos": 38
      }
     },
     {
@@ -1199,7 +1202,7 @@
        "espectro": "El espectro es una regla",
        "cambio-de-medio": "Al entrar, f se queda"
       },
-      "terminos": 30
+      "terminos": 31
      }
     },
     {
@@ -1307,7 +1310,7 @@
        "relatividad": "Cada reloj mide su tiempo",
        "incertidumbre": "Ubicar más es saber menos"
       },
-      "terminos": 45
+      "terminos": 46
      }
     }
    ]
@@ -5934,7 +5937,7 @@
        "radian": "El radián: un radio de arco",
        "formula-general": "S, C y R: fórmula general"
       },
-      "terminos": 40
+      "terminos": 41
      },
      "apertura": "/contenido/aperturas/trigonometria/angulo-trigonometrico.js"
     },
@@ -5982,7 +5985,7 @@
        "vueltas-rueda": "Número de vueltas de una rueda",
        "faja-y-eje": "Ruedas unidas: faja y eje"
       },
-      "terminos": 45
+      "terminos": 46
      },
      "apertura": "/contenido/aperturas/trigonometria/longitud-de-arco-y-sector.js"
     },
@@ -6032,7 +6035,7 @@
        "aproximados": "Los ángulos de 37° y 53°",
        "complementarias": "Complementarias y recíprocas"
       },
-      "terminos": 48
+      "terminos": 50
      },
      "apertura": "/contenido/aperturas/trigonometria/razones-trigonometricas-agudas.js"
     },
@@ -6082,7 +6085,7 @@
        "dos-angulos": "Dos ángulos hacia la misma punta",
        "angulo-observacion": "Ángulo de observación"
       },
-      "terminos": 45
+      "terminos": 47
      },
      "apertura": "/contenido/aperturas/trigonometria/triangulos-rectangulos.js"
     },
@@ -6129,7 +6132,7 @@
        "ecuaciones": "Tres ecuaciones, una recta",
        "paralelas-perpendiculares": "Paralelas, perpendiculares y distancia"
       },
-      "terminos": 37
+      "terminos": 39
      }
     },
     {
@@ -6180,7 +6183,7 @@
        "giro-horario": "El giro horario va con menos",
        "coterminales-negativos": "Más vueltas, mismo lado final"
       },
-      "terminos": 59
+      "terminos": 61
      },
      "apertura": "/contenido/aperturas/trigonometria/angulos-en-posicion-normal.js"
     },
@@ -6231,7 +6234,7 @@
        "mayores-negativos": "Primero se quitan las vueltas",
        "cofuncion": "Con 90° y 270°, la cofunción"
       },
-      "terminos": 59
+      "terminos": 60
      },
      "apertura": "/contenido/aperturas/trigonometria/reduccion-al-primer-cuadrante.js"
     },
@@ -6286,7 +6289,7 @@
        "variacion-cuadrantes": "Cómo varía cada línea",
        "areas-ct": "Áreas en la circunferencia"
       },
-      "terminos": 69
+      "terminos": 71
      }
     },
     {
@@ -6337,7 +6340,7 @@
        "simplificar-demostrar": "Demostrar no es probar valores",
        "auxiliares": "El término doble"
       },
-      "terminos": 55
+      "terminos": 56
      }
     },
     {
@@ -6394,7 +6397,7 @@
        "tres-angulos": "Tres ángulos que suman 180°",
        "una-sola-onda": "Dos aportes, una sola diagonal"
       },
-      "terminos": 56
+      "terminos": 57
      }
     },
     {
@@ -6444,7 +6447,7 @@
        "angulo-mitad": "El signo de la mitad",
        "angulo-triple": "El triple y su cubo"
       },
-      "terminos": 51
+      "terminos": 52
      }
     },
     {
@@ -6551,7 +6554,7 @@
        "secante-copas": "Secante y cosecante: copas",
        "rango-tramo": "El rango en un tramo"
       },
-      "terminos": 65
+      "terminos": 66
      }
     },
     {
@@ -6603,7 +6606,7 @@
        "grafica-reflejo": "Dominio, rango y gráfica",
        "componer": "Componer sin cancelar a ciegas"
       },
-      "terminos": 67
+      "terminos": 68
      }
     },
     {
@@ -6706,7 +6709,7 @@
        "proyecciones-tangentes": "La base, suma de dos sombras",
        "rumbos": "Rumbo: desde norte o sur"
       },
-      "terminos": 37
+      "terminos": 38
      }
     },
     {
@@ -6738,23 +6741,25 @@
       "trigonometria.triangulos-oblicuangulos"
      ],
      "plantillas": [
+      "trig-areas",
       "caso-ambiguo",
       "trig-oblicuangulos"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/trigonometria/areas-y-lineas-notables.js",
       "requiere": [
-       "/nucleo/kit/piezas/trig-plano.js"
+       "/nucleo/kit/piezas/trig-plano.js",
+       "/nucleo/kit/piezas/trig-area.js"
       ],
       "ideas": 5,
       "titulos": {
-       "area-dos-lados": "El área sigue al seno",
-       "heron-semiangulos": "Herón: solo con los lados",
-       "area-y-radios": "Tres radios, una misma área",
-       "cevianas": "El largo de una ceviana",
-       "area-cuadrilatero": "Un cuadrilátero, dos diagonales"
+       "area-dos-lados": "Dos lados y su ángulo",
+       "heron-semiangulos": "Herón: solo los tres lados",
+       "area-y-radios": "Tres radios para una área",
+       "cevianas": "Cevianas: partir el triángulo",
+       "area-cuadrilatero": "Cuadrilátero con dos diagonales"
       },
-      "terminos": 37
+      "terminos": 53
      }
     },
     {
@@ -6801,7 +6806,7 @@
        "recta-tangente": "Tocar una sola vez",
        "rotacion-ecuacion-general": "Girar los ejes, no la curva"
       },
-      "terminos": 45
+      "terminos": 46
      }
     },
     {
@@ -7829,7 +7834,7 @@
        "definicion-defectuosa": "Cuando la definición no define",
        "definicion-en-texto": "La definición dentro del texto"
       },
-      "terminos": 39
+      "terminos": 38
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/definiciones.js"
     },
@@ -7877,7 +7882,7 @@
        "sinonimo-antonimo": "Sinónimos y antónimos en un rasgo",
        "puente-justa": "La oración puente justa"
       },
-      "terminos": 29
+      "terminos": 28
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/analogias.js"
     },
@@ -8051,7 +8056,7 @@
        "cierre": "Lo que cierra el texto",
        "descartar-ordenes": "Descartar órdenes en el examen"
       },
-      "terminos": 32
+      "terminos": 31
      }
     },
     {
@@ -8100,7 +8105,7 @@
        "conocido-y-nuevo": "Lo conocido trae lo nuevo",
        "incluir": "La oración que falta"
       },
-      "terminos": 40
+      "terminos": 39
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/cohesion-y-coherencia.js"
     },
@@ -8242,7 +8247,7 @@
        "relaciones": "Unir las ideas con su relación",
        "sintesis": "Sintetizar sin borrar voces"
       },
-      "terminos": 37
+      "terminos": 36
      }
     },
     {
@@ -8338,7 +8343,7 @@
        "implicito": "Lo que se da por supuesto",
        "intencion-global": "La intención sale del todo"
       },
-      "terminos": 29
+      "terminos": 28
      }
     },
     {
@@ -8382,7 +8387,7 @@
        "alcance": "Todos, algunos, ninguno",
        "idea-principal": "Chocar con la idea principal"
       },
-      "terminos": 32
+      "terminos": 31
      }
     },
     {
@@ -8426,7 +8431,7 @@
        "mundos-posibles": "Qué queda en otro mundo",
        "criterio-del-autor": "Lo que el autor aprobaría"
       },
-      "terminos": 31
+      "terminos": 30
      }
     },
     {
@@ -8459,21 +8464,24 @@
       "razonamiento-verbal.tipologia-textual"
      ],
      "plantillas": [
+      "argumentos-y-debate",
       "lectura-verbal",
       "textos-dialecticos"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/textos-argumentativos-y-dialecticos.js",
       "requiere": [
+       "/nucleo/kit/piezas/rv-soporte.js",
        "/nucleo/kit/piezas/rv-texto.js"
       ],
-      "ideas": 3,
+      "ideas": 4,
       "titulos": {
        "tesis-razones": "La tesis y sus razones",
+       "objecion-y-respuesta": "La objeción y su respuesta",
        "cuestion-y-posturas": "Dos autores, una cuestión",
        "tesis-antitesis-sintesis": "Tesis, antítesis y síntesis"
       },
-      "terminos": 28
+      "terminos": 38
      }
     },
     {
@@ -8498,22 +8506,27 @@
      },
      "potencial_visual": "bajo",
      "grado": 3,
-     "requiere": [],
+     "requiere": [
+      "razonamiento-verbal.tipologia-textual"
+     ],
      "plantillas": [
+      "situacion-comunicativa",
       "texto-contexto"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/texto-y-contexto.js",
       "requiere": [
+       "/nucleo/kit/piezas/rv-soporte.js",
        "/nucleo/kit/piezas/rv-texto.js"
       ],
-      "ideas": 3,
+      "ideas": 4,
       "titulos": {
+       "emisor-destinatario": "Quién escribe y para quién",
        "deicticos": "Aquí, mañana y nosotros",
-       "emisor-destinatario": "Quién habla y a quién",
+       "registro": "El trato cambia con quien lee",
        "misma-frase": "La misma frase, otra acción"
       },
-      "terminos": 18
+      "terminos": 25
      }
     },
     {
@@ -8739,6 +8752,28 @@
    "archivos": [
     "/plantillas/areas-volumenes/generador.js",
     "/plantillas/areas-volumenes/papel.json"
+   ]
+  },
+  "argumentos-y-debate": {
+   "id": "argumentos-y-debate",
+   "titulo": "Argumentos y debate: la tesis y sus razones; lo que el autor cita y concede; la cuestión de dos textos; la síntesis",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-verbal.textos-argumentativos-y-dialecticos"
+   ],
+   "url": "#/practica/argumentos-y-debate",
+   "ideas": [
+    "tesis-razones",
+    "objecion-y-respuesta",
+    "cuestion-y-posturas",
+    "tesis-antitesis-sintesis"
+   ],
+   "papel": "/plantillas/argumentos-y-debate/papel.json",
+   "archivos": [
+    "/plantillas/argumentos-y-debate/generador.js",
+    "/plantillas/argumentos-y-debate/papel.json"
    ]
   },
   "arreglos-giros": {
@@ -10651,6 +10686,30 @@
     "/plantillas/fis-mruv/papel.json"
    ]
   },
+  "fis-ondas": {
+   "id": "fis-ondas",
+   "titulo": "Ondas mecánicas y sonido",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "fisica.ondas-mecanicas"
+   ],
+   "url": "#/practica/fis-ondas",
+   "ideas": [
+    "la-cresta-avanza",
+    "lambda-y-frecuencia",
+    "funcion-de-onda",
+    "rapidez-cuerda",
+    "ondas-estacionarias",
+    "intensidad-decibeles"
+   ],
+   "papel": "/plantillas/fis-ondas/papel.json",
+   "archivos": [
+    "/plantillas/fis-ondas/generador.js",
+    "/plantillas/fis-ondas/papel.json"
+   ]
+  },
   "fis-oscilaciones": {
    "id": "fis-oscilaciones",
    "titulo": "Movimiento armónico simple",
@@ -11797,6 +11856,19 @@
     "/contenido/razonamiento-verbal/ejercicios/e020.json",
     "/contenido/razonamiento-verbal/ejercicios/e021.json",
     "/plantillas/lectura-verbal/papel.json"
+   ],
+   "rehacer": [
+    "razonamiento-verbal.definiciones",
+    "razonamiento-verbal.analogias",
+    "razonamiento-verbal.sentido-contextual",
+    "razonamiento-verbal.conectores",
+    "razonamiento-verbal.cohesion-y-coherencia",
+    "razonamiento-verbal.plan-de-redaccion",
+    "razonamiento-verbal.eliminacion-de-oraciones",
+    "razonamiento-verbal.inferencias",
+    "razonamiento-verbal.compatibilidad",
+    "razonamiento-verbal.extrapolacion",
+    "razonamiento-verbal.textos-argumentativos-y-dialecticos"
    ]
   },
   "limitante-particulas": {
@@ -12460,7 +12532,8 @@
     "/plantillas/ondas/index.html",
     "/plantillas/ondas/motor.js",
     "/plantillas/ondas/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "ondas-electromagneticas": {
    "id": "ondas-electromagneticas",
@@ -13297,6 +13370,9 @@
     "/contenido/razonamiento-verbal/textos/t038.json",
     "/contenido/razonamiento-verbal/textos/t056.json",
     "/plantillas/resumen-sintesis/papel.json"
+   ],
+   "rehacer": [
+    "razonamiento-verbal.resumen-y-sintesis"
    ]
   },
   "resumen-y-sintesis": {
@@ -14083,6 +14159,28 @@
     "/plantillas/sistemas-practica/papel.json"
    ]
   },
+  "situacion-comunicativa": {
+   "id": "situacion-comunicativa",
+   "titulo": "Situación comunicativa: quién escribe y para quién; hoy, mañana y nosotros; el trato; lo que hace la frase",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-verbal.texto-y-contexto"
+   ],
+   "url": "#/practica/situacion-comunicativa",
+   "ideas": [
+    "emisor-destinatario",
+    "deicticos",
+    "registro",
+    "misma-frase"
+   ],
+   "papel": "/plantillas/situacion-comunicativa/papel.json",
+   "archivos": [
+    "/plantillas/situacion-comunicativa/generador.js",
+    "/plantillas/situacion-comunicativa/papel.json"
+   ]
+  },
   "solidos": {
    "id": "solidos",
    "titulo": "El sólido que se abre: prisma, pirámide, cilindro, cono y esfera",
@@ -14370,7 +14468,8 @@
     "/contenido/razonamiento-verbal/textos/t046.json",
     "/contenido/razonamiento-verbal/textos/t057.json",
     "/plantillas/texto-contexto/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "textos-dialecticos": {
    "id": "textos-dialecticos",
@@ -14442,7 +14541,8 @@
     "/contenido/razonamiento-verbal/textos/t162.json",
     "/contenido/razonamiento-verbal/textos/t163.json",
     "/plantillas/textos-dialecticos/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "textos-discontinuos": {
    "id": "textos-discontinuos",
@@ -14470,7 +14570,8 @@
     "/contenido/razonamiento-verbal/textos/t133.json",
     "/contenido/razonamiento-verbal/textos/t174.json",
     "/plantillas/textos-discontinuos/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "textos-filosoficos-cientificos": {
    "id": "textos-filosoficos-cientificos",
@@ -14521,6 +14622,9 @@
     "/contenido/razonamiento-verbal/textos/t034.json",
     "/contenido/razonamiento-verbal/textos/t055.json",
     "/plantillas/tipologia-textual/papel.json"
+   ],
+   "rehacer": [
+    "razonamiento-verbal.tipologia-textual"
    ]
   },
   "tipos-de-texto": {
@@ -14705,6 +14809,29 @@
    "archivos": [
     "/plantillas/trig-arco-sector/generador.js",
     "/plantillas/trig-arco-sector/papel.json"
+   ]
+  },
+  "trig-areas": {
+   "id": "trig-areas",
+   "titulo": "Áreas y líneas notables",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "trigonometria.areas-y-lineas-notables"
+   ],
+   "url": "#/practica/trig-areas",
+   "ideas": [
+    "area-dos-lados",
+    "heron-semiangulos",
+    "area-y-radios",
+    "cevianas",
+    "area-cuadrilatero"
+   ],
+   "papel": "/plantillas/trig-areas/papel.json",
+   "archivos": [
+    "/plantillas/trig-areas/generador.js",
+    "/plantillas/trig-areas/papel.json"
    ]
   },
   "trig-circunferencia": {

@@ -6120,6 +6120,30 @@
     "TR16-resta-de-cosenos-lineal": {
      "respaldo": "hipotesis",
      "describe": "Reparte el coseno en la resta: cos α − cos β = cos(α − β)"
+    },
+    "ARL-NO-COMPRENDIDO": {
+     "respaldo": "hipotesis",
+     "describe": "Usa en S = (1/2) · b · c · sen un ángulo que no está entre los dos lados dados"
+    },
+    "ARL-SIN-MITAD": {
+     "respaldo": "hipotesis",
+     "describe": "Olvida el 1/2 de la fórmula del área con dos lados y el ángulo comprendido"
+    },
+    "T-SEM": {
+     "respaldo": "parcial",
+     "describe": "Usa el perímetro donde la fórmula pide el semiperímetro"
+    },
+    "ARL-CIRCUNRADIO": {
+     "respaldo": "hipotesis",
+     "describe": "Confunde el radio de la circunferencia inscrita con el de la circunscrita (abc/4S)"
+    },
+    "ARL-RADIO-INVERTIDO": {
+     "respaldo": "hipotesis",
+     "describe": "Despeja al revés S = p · r y da p/S"
+    },
+    "TR25": {
+     "respaldo": "parcial",
+     "describe": "Calcula el área como la mitad del producto de dos lados, como si el ángulo entre ellos fuera recto"
     }
    },
    "pares": [
