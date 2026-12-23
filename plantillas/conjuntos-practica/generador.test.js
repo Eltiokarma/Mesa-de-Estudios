@@ -238,3 +238,26 @@ test('propios habla de frutas o de útiles según el banco, y «pares» no ofrec
     }
   }
 });
+
+// Auditoría del 23 dic: la forma «¿cuál de estos pares pertenece a A × B?» no salía nunca (con tres distractores, la
+// correcta era siempre la más parecida a todas y el armado la descartaba). Ahora salen las dos formas, la correcta es
+// el único par con el primero en A y el segundo en B, y cada explicación nombra el lugar que de verdad falla.
+test('pares: salen las dos formas, y en «pertenece» solo la correcta está en A × B', () => {
+  const M = require('./motor.js'), cuenta = { cuenta: 0, pertenece: 0 };
+  for (let s = 0; s < 300; s++) for (const b of ['resuelve', 'ahoraTu']) {
+    const p = M.construir('pares', M.crear(`cartesiano|${b}|${s}`), b), d = p._datos;
+    cuenta[d.forma]++;
+    if (d.forma !== 'pertenece') continue;
+    const par = t => plano(t).match(/^\((\d+); (\d+)\)$/).slice(1).map(Number), en = ([x, y]) => d.A.includes(x) && d.B.includes(y);
+    assert.equal(en(par(p.correcta)), true, `${b} ${s}`);
+    assert.ok(p.errores.length >= 3);
+    for (const e of p.errores) {
+      const [x, y] = par(e.texto);
+      assert.equal(en([x, y]), false, `${b} ${s}: ${plano(e.texto)} sí está en A × B`);
+      const ex = plano(e.explicacion);
+      if (/no es de A/.test(ex)) { assert.match(ex, new RegExp(`y ${x} no es de A`)); assert.ok(!d.A.includes(x)); }
+      else { assert.match(ex, new RegExp(`y ${y} no es de B`)); assert.ok(!d.B.includes(y)); }
+    }
+  }
+  assert.ok(cuenta.pertenece > 150 && cuenta.cuenta > 150, JSON.stringify(cuenta));
+});

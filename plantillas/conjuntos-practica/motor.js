@@ -660,11 +660,18 @@
       const a = rng.elegir(A), b = rng.elegir(B.filter(y => !A.includes(y) || y !== a));
       if (b === undefined || A.includes(b) && B.includes(a)) return null;
       const c = `(${a}; ${b})`, otrosA = A.filter(z => z !== a), otrosB = B.filter(z => z !== b);
+      // Cada par equivocado falla en un lugar: se ofrece solo si de verdad no está en A × B, y su explicación dice qué
+      // lugar falla. Con solo tres (el volteado, dos de A, dos de B) la correcta era siempre la más parecida a todas y
+      // el armado la descartaba: esta forma no salía nunca (auditoría, 23 dic). Por eso hay cinco candidatos.
+      const falla = (x, y) => (!A.includes(x) ? `el primero debe ser de A, y ${x} no es de A` : `el segundo debe ser de B, y ${y} no es de B`);
+      const cand = (id, x, y, bien) => (x === undefined || y === undefined || (A.includes(x) && B.includes(y)) ? null : err(id, `(${x}; ${y})`, `${bien} Pero ${falla(x, y)}.`));
       const errores = [
-        err('CJ-14', `(${b}; ${a})`, `Bien usar un número de cada conjunto. Pero en A × B el primero es de A: (${b}; ${a}) tiene el primero de B.`),
-        otrosA.length ? err('CJX-DOS-DE-A', `(${a}; ${otrosA[0]})`, `Bien empezar con un elemento de A. Pero el segundo debe ser de B, y ${otrosA[0]} ${B.includes(otrosA[0]) ? 'también es de B… revisa' : 'no es de B'}.`) : null,
-        otrosB.length ? err('CJX-DOS-DE-B', `(${otrosB[0]}; ${b})`, `Bien terminar con un elemento de B. Pero el primero debe ser de A, y ${otrosB[0]} no es de A.`) : null,
-      ].filter(e => e && !(e.texto === `(${a}; ${otrosA[0]})` && B.includes(otrosA[0])) && !(e.texto === `(${otrosB[0]}; ${b})` && A.includes(otrosB[0])));
+        cand('CJ-14', b, a, 'Bien usar un número de cada conjunto.'),
+        cand('CJX-DOS-DE-A', a, otrosA[0], 'Bien empezar con un elemento de A.'),
+        cand('CJX-DOS-DE-B', otrosB[0], b, 'Bien terminar con un elemento de B.'),
+        cand('CJ-14', otrosB[0], otrosA[0], 'Bien usar un número de cada conjunto.'),
+        cand('CJX-DOS-DE-A', otrosA[0], otrosA[1] !== undefined ? otrosA[1] : a, 'Bien empezar con un elemento de A.'),
+      ];
       return {
         enunciado: ['Sean ', LA(), ` = ${llaves(A)} y `, LB(), ` = ${llaves(B)}.`], pregunta: ['¿Cuál de estos pares pertenece a ', LA(), ' × ', LB(), '?'],
         datos: [D.prod], correcta: c, clave: c, errores,
