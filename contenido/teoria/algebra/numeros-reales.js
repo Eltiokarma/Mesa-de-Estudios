@@ -17,7 +17,7 @@
  *   - naranja (c-o): a, el primer número que se compara o el extremo izquierdo; A; S; el intervalo dado de x (idea 4);
  *   - turquesa (c-i): b, el segundo número o el extremo derecho; B; las cotas superiores;
  *   - violeta (c-f): x, el número cualquiera; el resultado de una operación y lo que se pide;
- *   - tinta: k, m, c y d. Ni carmín ni verde (la prueba propia lo comprueba).
+ *   - tinta: k, m y c. Ni carmín ni verde (la prueba propia lo comprueba).
  *
  * Errores: NR-01 (entre dos decimales próximos no hay otro; documentado: Vamvakoussi y Vosniadou, 2004) y NR-05 a NR-13
  * (hipótesis) de docs/investigacion/etapas-17-20/algebra.numeros-reales.md. Los TRE-* son hipótesis de diseño (los de
@@ -1699,7 +1699,7 @@
     x: 'un número real cualquiera; en los juegos, el número que recorre un intervalo',
     a: 'el primer número que se compara; en un intervalo, el extremo izquierdo',
     b: 'el segundo número que se compara; en un intervalo, el extremo derecho',
-    c: 'otro número, que se compara o se suma; en la idea 5, el número suelto del conjunto S', d: 'otro número, que se compara con c',
+    c: 'otro número, que se compara o se suma; en la idea 5, el número suelto del conjunto S',
     k: 'el factor que multiplica', m: 'el número que se suma',
     p: 'un número conocido, como un extremo; en el ejemplo del mercado, el precio de la papa',
     q: 'un número conocido, como un extremo; en el ejemplo del mercado, el precio del olluco',
