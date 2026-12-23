@@ -162,6 +162,12 @@ no se carga ni aparece en «Tus casos de esta mesa», y Luma dice «Tu caso “M
 es cierto. No hay aviso de «mesa que cambió» ni se oculta. Es un botón que no abre lo que promete: queda para el dueño de
 `app/app.js` y `app/teoria.js` (capturas `lab/huerfano-1-perfil.png` y `lab/huerfano-2-lab.png` en la carpeta de salida).
 
+### Tercera pasada (23 dic): segunda lectura en frío
+
+Ninguna cuenta mala ni dibujo contra su enunciado. Las correcciones, una por una, están en
+`rutinas/frio/aritmetica.conjuntos.md` («Lectura 2»): pistas de las Predice, marcas y leyendas, dos «En el mundo»
+(Venn y GeoJSON), palabras comunes del glosario, tarjetas 01, 03, 10, 11 y 13, datos del motor y la letra de la opción.
+
 ### Pendiente
 
 - El botón «Abrir ›» de los casos de `tres-conjuntos` (arriba). Es de `app/`.
@@ -169,6 +175,7 @@ es cierto. No hay aviso de «mesa que cambió» ni se oculta. Es un botón que n
 - La tómbola del Lee 1 no se reconoce sin el texto; las credenciales usan el dibujo de las loncheras. Son dibujos de
   prueba: esperan la revisión de Gerson (M4 del plan).
 - Cuatro tipos de «Ahora tú» sin variantes siguen pidiendo lo mismo que su resuelto, con otros números.
+- «en total» sigue en algunos enunciados del motor y sale subrayado por el glosario (ahí sí es el todo).
 - No se marcó `calidad: 2` ni se subió `VERSION`.
 
 ### Pruebas, después
