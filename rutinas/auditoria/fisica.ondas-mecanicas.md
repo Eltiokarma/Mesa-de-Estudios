@@ -250,11 +250,43 @@ con la pesa y el vibrador con su rótulo están como dice el cierre anterior.
 - Menores sin tocar: idea 6, ejemplo 11, la explicación de la alternativa B no lleva a su valor; ejemplo 14,
   alternativa E, explicación poco clara; «1 700 Hz» junto a «4080» (formato común del kit).
 
-### Lector en frío
+### Segunda ronda (23 dic, tras las decisiones delegadas por Gerson y el lector en frío 2)
 
-No se pudo lanzar un lector nuevo: esta sesión no tiene la herramienta para crear subagentes. Las capturas del lector
-están listas (momentos y ejemplos, claro, celular). Lo que cambió después del primer lector y falta leer en frío: «En el
-mundo» de las ideas 4 y 5 y «Ahora tú» de la idea 6.
+Decisiones anotadas (delegación de Gerson): los 343 m/s se quedan, con «a unos 20 °C» en el texto del murciélago;
+Jones y Holderied, NOAA y NIOSH valen con el cotejo del cierre anterior; Mersenne y Galileo en los «En el mundo» de las
+ideas 4 y 5, va; `ondas-llegadas` y la escena `ondas` quedan anotadas y no se rehacen ahora; los dibujos de prueba se
+quedan.
 
-**Merece calidad 2:** todavía no. La teoría pasa el validador y las cuentas, pero falta el lector en frío sobre lo que
-cambió, y Gerson tiene que ver los dos «En el mundo» nuevos.
+- **NIOSH:** el cierre anterior solo cotejó el límite de 85 dBA en 8 h y el cambio de 3 dB, no el mecanismo. La frase
+  quedó «puede dañar el oído», sin las células del oído interno. «dBA» se explica ahí mismo («decibeles medidos con un
+  ajuste que imita al oído»; es la definición de la unidad, sin fuente propia).
+- **Regla 4 en el laboratorio:** λ pasó de verde a violeta en las cuatro mesas y en la pieza 3D (marca, topes y rótulo);
+  t dejó el carmín, que compartía con f; A va en turquesa (control y rótulo 3D); β en violeta en la lectura de los
+  parlantes; la lectura de la guitarra separa con «;» en vez de «·». El verde ya no se usa en la unidad. Con prueba
+  (`ondas-mecanicas.test.js` y `fis-ondas-3d.test.js`).
+- **Menores de la idea 6:** ejemplo 11, la alternativa B se explica como «cree que 10 dB más es el doble de
+  intensidad»; ejemplo 14, la alternativa E pasó a 0,16π · 10¹² W, que sale de dejar I = 10¹⁰ W/m² sin multiplicar por
+  el umbral.
+- **Lector en frío 2** (lanzado por el coordinador sobre las capturas corregidas; informe y respuestas en
+  `rutinas/frio/fisica.ondas-mecanicas.md`): todas sus cuentas dan. Se corrigió lo que regalaba respuestas («En el
+  mundo» de la idea 5, Predice de la idea 2), los saltos («En el mundo» de la idea 4, «Ahora tú» de las ideas 2 y 4) y
+  las palabras sin explicar.
+- **Pantalla:** abiertas en oscuro celular Juega, Predice, Mira y Regla de las ideas 1 a 4 (con lo de la primera ronda,
+  las seis ideas quedan vistas en oscuro); el laboratorio en claro y oscuro, ancha, con λ violeta y t sin color; y, tras
+  las correcciones del lector, en claro: Predice y Regla de las ideas 1 y 2, Regla de la 3, «En el mundo» de la 4 y la
+  5, Regla de la 5 y «Ahora tú» de la 6 con las semillas 10 (4 máquinas: Datos con log 2 ≈ 0,3) y 3 (opción «0,8 dB»);
+  en oscuro: Juega de la 3, Predice, Regla y «En el mundo» de la 6 y «Ahora tú» con 4 máquinas.
+- **Pruebas:** 151 en verde (unidad, práctica, piezas, glosario, papel y `herramientas/laboratorio`);
+  `teoria.test.js` de la unidad en verde; validador con `calidad: 2` simulada, 0; 2400 casos recalculados, 0 fallos;
+  ecuaciones a 390 px, todo cabe.
+
+Con esto, de la lista «Queda para Gerson» de arriba salen el color de λ, los menores de la idea 6 y las decisiones de
+fuentes. Siguen: `ondas-llegadas` y la escena `ondas` con el molde viejo; ver los dos «En el mundo» nuevos.
+
+De otro dueño, solo anotado: en Juega, la lectura con fórmula se parte en dos renglones en el celular (ideas 1, 4 y 6);
+el glosario del curso subraya palabras comunes por las formas de términos de otras unidades («mide» de medir, «instante»,
+«brazos» de brazo de palanca, «liso» de superficie lisa). En esta unidad se quitaron «brazos», «instante» y «liso» de
+los textos; «mide» se queda.
+
+**Merece calidad 2:** sí, con dos salvedades para Gerson: que vea los «En el mundo» de las ideas 4 y 5, y que las
+correcciones del lector 2 no pasaron por un tercer lector (las miró el auditor en pantalla).

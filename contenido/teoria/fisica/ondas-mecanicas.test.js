@@ -225,3 +225,24 @@ test('ejemplos de decibeles: cada alternativa errada sale del error que dice la 
   const taller = ej.find(e => /taller/.test(plano(e.enunciado)));
   assert.doesNotMatch(plano(taller.solucion.map(s => s.texto)), /70 \+ 70/);
 });
+
+// Lector en frío 2 (23 dic): lo que regalaba la respuesta y las palabras sin explicar.
+test('lector 2: ninguna pregunta se responde con su propio texto, y las palabras nuevas se explican donde salen', () => {
+  const idea = id => def.ideas.find(i => i.id === id);
+  const p2 = idea('lambda-y-frecuencia').predice;
+  assert.ok(p2.opciones.filter(o => /f = 2 Hz/.test(o.texto)).length <= 2, 'la mayoría de opciones no delata que f sigue igual');
+  assert.ok(!p2.opciones.some(o => /[Mm]isma f/.test(o.texto)) && !p2.datos.some(d => /mano igual/.test(plano(d))));
+  const m5 = idea('ondas-estacionarias').mundo, ok5 = m5.pregunta.opciones.find(o => o.correcta).texto;
+  assert.equal(ok5, '330 Hz');
+  assert.doesNotMatch(m5.hecho + plano(m5.parrafos), /330|triplic|duplic|doble/, 'el texto no trae la respuesta');
+  const m4 = idea('rapidez-cuerda').mundo;
+  assert.match(plano(m4.parrafos), /frecuencia es más baja y suena más grave/);
+  assert.match(plano(m4.parrafos), /raíz cuadrada/);
+  assert.match(plano(idea('la-cresta-avanza').predice.pregunta), /apretón de espiras, la compresión/);
+  assert.match(idea('lambda-y-frecuencia').regla.texto, /de cresta a valle hay la mitad/);
+  assert.match(idea('ondas-estacionarias').regla.texto, /resuena, vibra fuerte.*nodos.*la fundamental, la de un vientre/);
+  assert.match(idea('ondas-estacionarias').juega.mision.texto, /vientres: tres zonas/);
+  assert.match(idea('funcion-de-onda').regla.condicion, /una vuelta entera es 2π.*se llama armónica/);
+  assert.match(idea('intensidad-decibeles').regla.texto, /umbral de audición/);
+  for (const i of def.ideas) assert.doesNotMatch(plano(i.mundo.parrafos) + plano(i.predice.pregunta) + plano(i.predice.datos), /brazos|instante|\blis[oa]s?\b|propio ruido/, i.id);
+});

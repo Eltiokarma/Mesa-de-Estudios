@@ -329,15 +329,15 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'Un resorte largo está estirado sobre el piso. Una mano lo empuja a lo largo y regresa, y una compresión corre por el resorte. ¿Qué hace la espira pintada cuando pasa la compresión?',
-      datos: ['El resorte está estirado sobre un piso liso', 'La mano empuja a lo largo del resorte y vuelve a su lugar, una sola vez', 'La espira pintada está entre la mano y el otro extremo del resorte'],
+      pregunta: 'Un resorte largo está estirado sobre el piso. Una mano lo empuja a lo largo y regresa, y un apretón de espiras, la compresión, corre por el resorte. ¿Qué hace la espira pintada cuando pasa la compresión?',
+      datos: ['El resorte está estirado sobre el piso', 'La mano empuja a lo largo del resorte y vuelve a su lugar, una sola vez', 'La espira pintada está entre la mano y el otro extremo del resorte'],
       opciones: [
         { id: 'c', texto: 'Se corre un poco a lo largo y vuelve a su lugar', correcta: true },
         { id: 'viaja', texto: 'Viaja con la compresión hasta el otro extremo', error: 'ON5',
           siFuera: 'Lo que viaja es la compresión: un apretón que pasa de espira en espira. Cada espira solo se corre un poco y vuelve.' },
         { id: 'sube', texto: 'Sube y baja, como el lazo de la soga', error: 'OND-COSTADO',
           siFuera: 'En la soga, la mano subía y bajaba. Aquí la mano empuja a lo largo, y las espiras se mueven en esa misma dirección.' },
-        { id: 'quieta', texto: 'Se queda quieta: solo pasa la forma', error: 'OND-QUIETA',
+        { id: 'quieta', texto: 'No se mueve nada: la compresión pasa sin mover las espiras', error: 'OND-QUIETA',
           siFuera: 'La forma pasa porque cada espira empuja a la siguiente. Para eso, la espira pintada tiene que moverse un poco.' },
       ],
       dibujo: resorteFig(0.35, { avance: { texto: 'la compresión avanza', color: 'o' }, textos: [{ x: 160, y: 188, t: '¿qué hace la espira pintada?', ancla: 'middle' }] }),
@@ -362,8 +362,8 @@
       ],
     },
     regla: {
-      texto: 'Una onda mecánica es una perturbación que viaja por un medio y lleva energía, no el medio: cada pedazo oscila cerca de su lugar. Si oscila de costado a la dirección de avance, la onda es transversal; si oscila a lo largo, es longitudinal. En un medio parejo, la forma avanza con rapidez constante.',
-      ecuacion: [V, ' = d / Δt'],
+      texto: 'Una onda mecánica es una perturbación: un movimiento que cada pedazo del medio pasa al siguiente. Lleva energía, pero no se lleva el medio: cada pedazo oscila cerca de su lugar. Si oscila de costado a la dirección de avance, la onda es transversal; si oscila a lo largo, longitudinal. En un medio parejo, la forma avanza con rapidez constante.',
+      ecuacion: [V, ' = d / Δt: distancia entre tiempo'],
       condicion: 'el medio es parejo en todo el tramo: el mismo material, igual de tenso y del mismo grosor de punta a punta.',
       voz: 'Viaja la forma; cada pedazo del medio se queda cerca de su lugar.',
       dibujo: soga1(0.5, { fantasmasLazo: [-2], avance: { texto: 'v = 2 m/s', color: 'o' } }),
@@ -371,7 +371,7 @@
     mundo: {
       hecho: 'La ola del estadio avanza unos 20 asientos por segundo',
       parrafos: [
-        'En los estadios, la ola empieza cuando unas pocas personas se paran y levantan los brazos. Sus vecinos las imitan un instante después, se paran y se vuelven a sentar, y así la ola recorre toda la tribuna.',
+        'En los estadios, la ola empieza cuando unas pocas personas se paran y levantan las manos. Sus vecinos las imitan un momento después, se paran y se vuelven a sentar, y así la ola recorre toda la tribuna.',
         'Un equipo de físicos midió olas en videos de partidos y encontró que avanzan unos 20 asientos por segundo, cerca de 12 m/s. Lo que da la vuelta al estadio es la forma: cada persona termina sentada en su mismo asiento.',
       ],
       pregunta: {
@@ -697,15 +697,15 @@
     },
     predice: {
       pregunta: 'La soga delgada se ata a una más gruesa, donde la onda va a la mitad de rapidez. ¿Cómo es la onda en la soga gruesa?',
-      datos: [['En la soga delgada: ', V, ' = 2 m/s, ', FR, ' = 2 Hz y ', LAM, ' = 1 m'], ['En la soga gruesa: ', V, ' = 1 m/s'], 'Ana sigue moviendo la mano igual'],
+      datos: [['En la soga delgada: ', V, ' = 2 m/s, ', FR, ' = 2 Hz y ', LAM, ' = 1 m'], ['En la soga gruesa: ', V, ' = 1 m/s']],
       opciones: [
-        { id: 'c', texto: 'Misma f = 2 Hz y λ = 0,5 m', correcta: true },
-        { id: 'fcambia', texto: 'f = 1 Hz y la misma λ = 1 m', error: 'ON2',
+        { id: 'c', texto: 'f = 2 Hz y λ = 0,5 m', correcta: true },
+        { id: 'fcambia', texto: 'f = 1 Hz y λ = 1 m', error: 'ON2',
           siFuera: 'La frecuencia la pone la mano: cada cresta que llega al nudo pasa a la gruesa al mismo ritmo. Lo que se acorta es λ.' },
-        { id: 'igual', texto: 'Misma f = 2 Hz y misma λ = 1 m', error: 'OND-IGUAL',
+        { id: 'igual', texto: 'f = 2 Hz y λ = 1 m', error: 'OND-IGUAL',
           siFuera: 'Con la misma f y la misma λ, la onda iría a 2 m/s, y en la gruesa va a 1 m/s. Algo tiene que cambiar.' },
-        { id: 'alreves', texto: 'Misma f = 2 Hz y λ = 2 m', error: 'ON4',
-          siFuera: 'λ = 2 m sería la de una soga más rápida. La gruesa es más lenta: en cada período la onda avanza menos.' },
+        { id: 'alreves', texto: 'f = 1 Hz y λ = 2 m', error: 'ON4',
+          siFuera: 'La mano pone la frecuencia, que sigue en 2 Hz. Y λ = 2 m sería de una soga más rápida: en la gruesa la onda avanza menos en cada período.' },
       ],
       dibujo: dosSogas(false, { textos: [{ x: 100, y: 34, t: 'v = 2 m/s', ancla: 'middle', color: 'o' }, { x: 230, y: 34, t: 'v = 1 m/s', ancla: 'middle', color: 'o' }, { x: 230, y: 130, t: '¿f y λ?', ancla: 'middle' }] }),
       revelar: dosSogas(true, { textos: [{ x: 100, y: 22, t: 'f = 2 Hz', ancla: 'middle', color: 'h' }, { x: 230, y: 22, t: 'f = 2 Hz', ancla: 'middle', color: 'h' }] }),
@@ -729,7 +729,7 @@
       ],
     },
     regla: {
-      texto: 'La longitud de onda λ es la distancia entre dos crestas seguidas, y la onda la avanza en cada período. Por eso v = λ · f. La fuente decide la frecuencia; el medio, la rapidez; y λ se acomoda. Al pasar a otro medio, f no cambia: cambian v y λ.',
+      texto: 'La longitud de onda λ es la distancia entre dos crestas seguidas; de cresta a valle hay la mitad. La onda avanza λ en cada período: por eso v = λ · f. La fuente, aquí la mano, decide la frecuencia; el medio, la rapidez; y λ se acomoda. Al pasar a otro medio, f no cambia: cambian v y λ.',
       ecuacion: [V, ' = ', LAM, ' · ', FR, '   ;   ', FR, ' = 1 / T'],
       condicion: 'la fuente oscila con una frecuencia fija y, dentro de cada medio, la onda va con la misma rapidez en todos sus puntos.',
       voz: 'La mano pone f, la soga pone v, y λ se acomoda.',
@@ -1035,8 +1035,8 @@
       },
       voz: '¿Qué cambia el signo: lo rápido que va, o hacia dónde?',
       leyenda: [
-        { s: 'k', t: 'número de onda; rad/m: radianes por metro' },
-        { s: 'ω', t: 'frecuencia angular; rad/s: radianes por segundo' },
+        { s: 'k', t: 'número de onda: ángulo por metro (rad/m)' },
+        { s: 'ω', t: 'frecuencia angular: ángulo por segundo (rad/s)' },
         { s: V, t: 'rapidez con que avanza la onda' },
         { s: YY, t: 'altura de cada punto de la soga' },
       ],
@@ -1087,7 +1087,7 @@
     regla: {
       texto: 'En y = A · sen(k · x − ω · t), el número de x es k = 2π/λ, y el de t es ω = 2π · f. La onda avanza con v = ω/k: hacia +x si los signos son opuestos, hacia −x si son iguales. La gráfica y–x es una foto; la y–t, la película de un punto.',
       ecuacion: ['k = ', frac('2π', LAM), '   ;   ω = 2π · ', FR, '   ;   ', V, ' = ', frac('ω', 'k')],
-      condicion: 'x va en metros, t en segundos y el ángulo de adentro en radianes; la onda es armónica y no pierde amplitud al avanzar.',
+      condicion: 'x va en metros, t en segundos y el ángulo de adentro en radianes, donde una vuelta entera es 2π; la onda tiene la forma del seno (se llama armónica) y no pierde amplitud al avanzar.',
       voz: 'k da las crestas, ω da el ritmo, y su cociente da la rapidez.',
       dibujo: soga3({ k: 2, w: 4, s: '−', t: 0 }, { avance: { texto: 'v = ω/k = 2 m/s', color: 'o' }, textos: [] }),
     },
@@ -1444,11 +1444,11 @@
     mundo: {
       hecho: 'Una cuerda más pesada suena más grave',
       parrafos: [
-        'En el siglo XVII, el fraile francés Marin Mersenne publicó las leyes de la cuerda que vibra. Una de ellas dice que, con el mismo largo y la misma tensión, una cuerda más gruesa o de un material más pesado vibra con menos frecuencia.',
-        'La rapidez de la onda lo explica: con más masa por metro, la onda corre más despacio por la cuerda. Una cuerda entorchada, que lleva un alambre enrollado encima, tiene más masa por metro que una lisa del mismo largo.',
+        'En el siglo XVII, el fraile francés Marin Mersenne publicó las leyes de la cuerda que vibra. Con el mismo largo y la misma tensión, una cuerda más pesada vibra menos veces por segundo: su frecuencia es más baja y suena más grave. Mersenne halló cuánto: la frecuencia baja con la raíz cuadrada del peso de la cuerda.',
+        'La rapidez de la onda lo explica: con más masa por metro, la onda corre más despacio, tarda más en ir y volver por la cuerda, y la cuerda vibra menos veces por segundo. Una cuerda entorchada lleva un alambre enrollado encima, que le da más masa por metro.',
       ],
       pregunta: {
-        texto: 'Dos cuerdas tienen la misma tensión, y la entorchada tiene 9 veces más masa por metro que la lisa. ¿Cómo es la rapidez de su onda?',
+        texto: 'Dos cuerdas tienen la misma tensión, y la entorchada tiene 9 veces más masa por metro que la otra. ¿Cómo es la rapidez de su onda?',
         opciones: [
           { id: 'c', texto: 'La tercera parte', correcta: true },
           { id: 'novena', texto: 'La novena parte', error: 'OND-SIN-RAIZ',
@@ -1524,7 +1524,7 @@
         };
         if (q.tipo === 1) return {
           pregunta: [`¿Con qué tensión F hay que tensar una cuerda de ${f(q.mu, 3)} kg/m para que sus ondas corran a `, V, `\u00a0=\u00a0${q.v} m/s?`],
-          datos: [D.cuerda],
+          datos: [D.cuerda, 'Para sacar F de la raíz, se elevan los dos lados al cuadrado'],
           opciones: opciones(q.F, [
             { id: 'mv', valor: q.mu * q.v, error: 'OND-SIN-CUADRADO', siFuera: t => `Multiplicar por μ está bien, pero la rapidez va al cuadrado. Sin elevarla sale ${t}.` },
             { id: 'v2', valor: q.v * q.v, error: 'OND-SIN-MU', siFuera: t => `Elevar la rapidez al cuadrado está bien, pero falta multiplicar por μ. Sin ella sale ${t}.` },
@@ -1734,7 +1734,7 @@
       pieza: 'fis-cuerda',
       consigna: 'Un vibrador mueve una cuerda de guitarra fija en sus dos extremos. Cambia su frecuencia y mira cuándo la cuerda vibra fuerte.',
       mision: {
-        texto: 'Haz que la cuerda vibre con tres vientres.',
+        texto: 'Haz que la cuerda vibre con tres vientres: tres zonas que se mueven mucho.',
         // Una sola manera en la grilla de 50 Hz: f = 300 Hz = 3 · f₁ (f₁ = 120/(2 · 0,6) = 100 Hz).
         logrado: val => Math.abs(val.f - 300) < 1e-9,
         bien: 'Listo: a 300 Hz caben tres medias ondas en la cuerda.',
@@ -1786,30 +1786,30 @@
       ],
     },
     regla: {
-      texto: 'Una onda que llega a un extremo fijo se refleja invertida, y la que va y la que vuelve se superponen: sus alturas se suman. En una cuerda fija solo resuenan las ondas que llenan el largo con medias ondas enteras. Con n vientres, L = n · λ/2, y la frecuencia es n veces la fundamental.',
+      texto: 'Una onda que llega a un extremo fijo vuelve invertida, y las dos se superponen: sus alturas se suman. La cuerda fija solo resuena, vibra fuerte, si en ella cabe un número entero de medias ondas. Los puntos quietos son nodos. Con n vientres, L = n · λ/2, y la frecuencia es n veces la fundamental, la de un vientre.',
       ecuacion: [LL, ' = n · ', frac(LAM, '2'), '   ;   ', FN, ' = n · ', V, ' / (2 · ', LL, ')'],
       condicion: 'los dos extremos de la cuerda están fijos y la cuerda es pareja, con la misma tensión y masa por metro en todo su largo.',
-      voz: 'Solo caben medias ondas enteras: por eso cada cuerda tiene sus notas.',
+      voz: 'Solo cabe un número entero de medias ondas: por eso cada cuerda tiene sus notas.',
       dibujo: fija(3, { textos: [{ x: 8, y: 22, t: 'n = 3:  L = 3 · λ/2' }] }),
     },
     mundo: {
-      hecho: 'Media cuerda vibra al doble de frecuencia',
+      hecho: 'A menos largo de cuerda, más frecuencia',
       parrafos: [
         'En el siglo XVII, Galileo y el fraile Marin Mersenne estudiaron cuerdas que vibran. Encontraron que, con la misma cuerda y la misma tensión, la frecuencia es inversamente proporcional al largo: a menos largo, más frecuencia.',
-        'La regla de esta idea lo explica: si se pisa una cuerda justo en su mitad, la onda corre igual de rápido, pero la media onda tiene que caber en la mitad del largo, y la frecuencia fundamental se duplica.',
+        'La regla de esta idea lo explica: si se pisa una cuerda para que vibre solo una parte, la onda corre igual de rápido, pero la media onda tiene que caber en un largo menor, y la cuerda vibra más veces por segundo.',
       ],
       pregunta: {
-        texto: 'Una cuerda suena a 110 Hz. Si la pisas justo en su mitad, con la misma tensión, ¿a qué frecuencia suena la mitad que vibra?',
+        texto: 'Una cuerda suena a 110 Hz. Si la pisas de modo que vibre solo la tercera parte de su largo, con la misma tensión, ¿a qué frecuencia suena?',
         opciones: [
-          { id: 'c', texto: '220 Hz', correcta: true },
-          { id: 'baja', texto: '55 Hz', error: 'OND-LARGO-INV',
-            siFuera: 'Más corta no suena más grave: con la mitad del largo, la media onda es más corta y la frecuencia sube, no baja a 55 Hz.' },
+          { id: 'c', texto: '330 Hz', correcta: true },
+          { id: 'baja', texto: 'Unos 37 Hz', error: 'OND-LARGO-INV',
+            siFuera: 'Más corta no suena más grave: con la tercera parte del largo, la media onda es más corta y la frecuencia sube, no baja a 110/3.' },
           { id: 'igual', texto: '110 Hz', error: 'OND-LAMBDA',
-            siFuera: 'La rapidez es la misma, pero λ se acortó a la mitad. Con 110 Hz, la cuerda corta no tendría su media onda.' },
-          { id: 'cuatro', texto: '440 Hz', error: 'OND-CUADRADO',
-            siFuera: 'Que suba está bien, pero va con 1/L, no con 1/L²: la mitad del largo duplica la frecuencia, y 440 Hz la cuadruplica.' },
+            siFuera: 'La rapidez es la misma, pero λ se acortó a la tercera parte. Con 110 Hz, la cuerda corta no tendría su media onda.' },
+          { id: 'cuatro', texto: '990 Hz', error: 'OND-CUADRADO',
+            siFuera: 'Que suba está bien, pero va con 1/L, no con 1/L²: la tercera parte del largo triplica la frecuencia, y 990 Hz la multiplica por 9.' },
         ],
-        porque: 'f₁ = v/(2L): con la misma v y la mitad de L, la frecuencia se duplica: 2 · 110 = 220 Hz.',
+        porque: 'f₁ = v/(2L): con la misma v y la tercera parte de L, la frecuencia se triplica: 3 · 110 = 330 Hz.',
       },
       fuente: 'MacTutor (Universidad de St Andrews): biografía de Marin Mersenne, y Archibald, «Mathematics and Music» (Galileo).',
     },
@@ -1822,7 +1822,7 @@
           datos: [D.estac],
           dibujo: fija(q.n, { textos: [{ x: 160, y: 22, t: `L = ${m_(q.L)}`, ancla: 'middle' }] }, { L: q.L, v: q.v }),
           pasos: [
-            { tipo: 'pide', texto: `Piden la frecuencia del modo de ${q.n} vientres.` },
+            { tipo: 'pide', texto: `Piden la frecuencia con que la cuerda vibra con ${q.n} vientres.` },
             { tipo: 'datos', texto: `El largo, ${m_(q.L)}; la rapidez, ${q.v} m/s; y n = ${q.n}.` },
             { tipo: 'regla', texto: 'En la cuerda fija caben n medias ondas, y la frecuencia es n veces la fundamental.', ecuacion: [FN, ' = n · ', V, ' / (2 · ', LL, ')'] },
             { tipo: 'cuentas', texto: 'Primero la fundamental y después el modo:', ecuacion: [F1, ` = ${q.v} / (2 · ${f(q.L)}) = ${f(q.fn / q.n, 1)} Hz`, '   ;   ', FN, ` = ${q.n} · ${f(q.fn / q.n, 1)} = `, cf(`${f(q.fn, 1)} Hz`)] },
@@ -1880,7 +1880,7 @@
           opciones: opciones(q.lam, [
             { id: 'sindos', valor: q.L / q.n, error: 'OND-SIN-DOS', siFuera: t => `Repartir el largo entre los vientres está bien, pero cada vientre es media onda. Sin el 2 sale ${t}.` },
             { id: 'nodos', valor: 2 * q.L / (q.n + 1), error: 'OND-NODOS', siFuera: t => `La fórmula está bien, pero n cuenta vientres, no nodos. Con n + 1 sale ${t}.` },
-            { id: 'fund', valor: 2 * q.L, error: 'OND-FUNDAMENTAL', siFuera: t => `${t} es la λ del modo de un vientre. Con ${q.n} vientres caben más medias ondas.` },
+            { id: 'fund', valor: 2 * q.L, error: 'OND-FUNDAMENTAL', siFuera: t => `${t} es la λ de la cuerda con un solo vientre. Con ${q.n} vientres caben más medias ondas.` },
           ], mm),
           solucion: { texto: 'El largo son n medias ondas:', ecuacion: [LAM, ` = 2 · ${f(q.L)} / ${q.n} = `, cl(mm(q.lam))] },
         };
@@ -1946,7 +1946,7 @@
       respuesta: [II, ' = ', cI('0,02 W/m²')] },
     { nivel: 2, titulo: 'Dos máquinas iguales',
       figura: parl(5, {}, { beta: 70, sinR: true }),
-      enunciado: ['Una máquina se oye con 70 dB. A su lado se enciende otra igual, con su propio ruido. ¿Qué nivel ', BB, ' se oye con las dos?'],
+      enunciado: ['Una máquina se oye con 70 dB. A su lado se enciende otra igual, con un ruido distinto. ¿Qué nivel ', BB, ' se oye con las dos?'],
       datos: [D.beta, D.suma, D.log],
       solucion: [
         { texto: 'Con dos, la intensidad se duplica; el nivel sube 10 · log 2:', ecuacion: [BB, ' = 70 + 10 · log 2 ≈ 70 + 3 = ', cb('73 dB')] },
@@ -1954,7 +1954,7 @@
       respuesta: [BB, ' ≈ ', cb('73 dB')] },
     { nivel: 2, titulo: 'Diez parlantes',
       figura: parl(5, {}, { beta: 75, sinR: true }),
-      enunciado: ['Un parlante se oye con 75 dB. ¿Qué nivel ', BB, ' se oye con diez parlantes iguales, cada uno con su propio ruido?'],
+      enunciado: ['Un parlante se oye con 75 dB. ¿Qué nivel ', BB, ' se oye con diez parlantes iguales, cada uno con un ruido distinto?'],
       datos: [D.beta, D.suma],
       solucion: [{ texto: 'Diez veces la intensidad suman 10 · log 10 = 10 dB:', ecuacion: [BB, ' = 75 + 10 = ', cb('85 dB')] }],
       respuesta: [BB, ' = ', cb('85 dB')] },
@@ -1983,7 +1983,7 @@
       respuesta: [BB, ' = ', cb('60 dB')] },
     // Nivel 3: correctas en A, B, C, D y E (una en cada letra en esta idea).
     { nivel: 3, titulo: 'El límite del taller',
-      enunciado: ['En un taller, cada máquina se oye con 70 dB, y cada una tiene su propio ruido. Si el nivel no debe pasar de 80 dB, ¿cuántas máquinas se pueden encender a la vez?'],
+      enunciado: ['En un taller, cada máquina se oye con 70 dB, y cada una suena con un ruido distinto. Si el nivel no debe pasar de 80 dB, ¿cuántas máquinas se pueden encender a la vez?'],
       alternativas: ['10', '2', '8', '100'],
       datos: [D.beta, D.suma],
       solucion: [
@@ -2056,9 +2056,9 @@
     actividad: 'Alejarse de un parlante y leer el sonómetro.',
     lee: {
       tarjetas: [
-        { titulo: 'La onda lleva energía', texto: ['El parlante empuja el aire, y esa energía viaja con la onda. La intensidad ', II, ' es la energía que cruza cada metro cuadrado en un segundo, en W/m².'],
+        { titulo: 'La onda lleva energía', texto: ['El parlante empuja el aire, y esa energía viaja con la onda. La intensidad ', II, ' es la energía que cruza cada metro cuadrado en un segundo, en watts por metro cuadrado (W/m²).'],
           dibujo: parl(4, {}, { sin: true }) },
-        { titulo: 'Una esfera que crece', texto: ['La energía de cada segundo, la potencia P, se reparte en una esfera de radio ', RR, '. Lejos, la esfera es más grande y a cada metro cuadrado le toca menos.'],
+        { titulo: 'Una esfera que crece', texto: ['La energía de cada segundo, la potencia P, se reparte en una esfera de radio ', RR, ', que tiene un área de 4π · ', RR, '². Lejos, la esfera es más grande y a cada metro cuadrado le toca menos.'],
           ecuacion: [II, ' = ', frac('P', ['4π · ', RR, '²'])] },
         { titulo: 'Los decibeles', texto: ['El sonido más débil que se oye, el umbral, tiene 10⁻¹² W/m²; otros son millones de veces más intensos. Para no usar números tan distintos, el nivel ', BB, ' cuenta cuántas veces se multiplica por 10 la intensidad del umbral, y da 10 dB por cada vez.'],
           ecuacion: [BB, ' = 10 · log', frac(II, I0)] },
@@ -2091,8 +2091,8 @@
     },
     predice: {
       // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F08): los +3 dB valen para fuentes con sonidos distintos (no la misma señal) e igual intensidad donde estás.
-      pregunta: 'Donde estás, un parlante da 60 dB de ruido. A su lado se enciende otro parlante igual, con su propio ruido, que también te llega con 60 dB. ¿Qué nivel oyes ahora?',
-      datos: ['Cada parlante, solo, te llega con 60 dB', 'Cada uno tiene su propio ruido'],
+      pregunta: 'Donde estás, un parlante da 60 dB de ruido. A su lado se enciende otro parlante igual, que suena con un ruido distinto y también te llega con 60 dB. ¿Qué nivel oyes ahora?',
+      datos: ['Cada parlante, solo, te llega con 60 dB', 'Los dos ruidos son distintos: no suenan al mismo compás'],
       opciones: [
         { id: 'c', texto: 'Unos 63 dB', correcta: true },
         { id: 'suma', texto: '120 dB', error: 'SO-SUMA', siFuera: 'Lo que se duplica es la intensidad, la energía por segundo. Los dB miden su logaritmo.' },
@@ -2109,7 +2109,7 @@
       pieza: 'fis-cuerda',
       datos: { pasos: [parl(1).datos, parl(1).datos, parl(2).datos, parl(10).datos, parl(10, { sonometro: '≈ 63 dB' }, { beta: 63 }).datos] },
       pasos: [
-        { estado: { paso: 0 }, texto: 'Este parlante emite 0,0004π W. A 1 m, esa potencia se reparte en una esfera de 4π m².', ecuacion: [II, ' = ', frac('0,0004π', '4π · 1²'), ` = ${diez(-4)} W/m²`] },
+        { estado: { paso: 0 }, texto: 'Este parlante emite 0,0004π W. A 1 m, esa potencia se reparte en una esfera de área 4π · 1² = 4π m².', ecuacion: [II, ' = ', frac('0,0004π', '4π · 1²'), ` = ${diez(-4)} W/m²`] },
         { estado: { paso: 1 }, texto: 'El nivel compara esa intensidad con el umbral de audición: es 10⁸ veces más.', ecuacion: [BB, ' = 10 · log', frac(diez(-4), diez(-12)), ' = 10 · 8 = 80 dB'] },
         { estado: { paso: 2 }, texto: 'Al doble de distancia, la esfera tiene cuatro veces más área: llega la cuarta parte de la intensidad, y el nivel baja unos 6 dB.', ecuacion: ['10 · log 4 ≈ 6 dB'] },
         { estado: { paso: 3 }, texto: 'A 10 m llega cien veces menos intensidad. Cien es 10 · 10: el nivel baja 10 dB dos veces, 20 dB.', ecuacion: [BB, ' = 80 − 20 = 60 dB'] },
@@ -2117,16 +2117,16 @@
       ],
     },
     regla: {
-      texto: 'La onda lleva energía. Una fuente pequeña de potencia P la reparte en una esfera, y la intensidad baja con el cuadrado de la distancia. El nivel en decibeles es 10 veces el logaritmo de I entre el umbral. Varias fuentes con ruidos distintos suman sus intensidades, y la intensidad va con el cuadrado de la amplitud.',
+      texto: 'La onda lleva energía. Una fuente pequeña de potencia P la reparte en una esfera, y la intensidad baja con el cuadrado de la distancia. El nivel en decibeles es 10 veces el logaritmo de I entre el umbral de audición I₀. Fuentes con ruidos distintos suman sus intensidades, y la intensidad va con el cuadrado de la amplitud.',
       ecuacion: [II, ' = ', frac('P', ['4π · ', RR, '²']), '   ;   ', BB, ' = 10 · log', frac(II, I0), '   ;   ', I0, ' = 10⁻¹² W/m²'],
-      condicion: 'la fuente es pequeña, suena igual hacia todos lados y el aire no absorbe energía; el oído no siente en proporción a I.',
+      condicion: 'la fuente es pequeña, suena igual hacia todos lados y el aire no absorbe energía en el camino.',
       voz: 'Por cada vez que la intensidad se multiplica por 10, suben 10 dB.',
       dibujo: parl(10, { textos: [{ x: 160, y: 22, t: 'a 1 m: 80 dB;  a 10 m: 60 dB', ancla: 'middle' }] }),
     },
     mundo: {
       hecho: 'Tres decibeles más, la mitad del tiempo',
       parrafos: [
-        'En Estados Unidos, el instituto de salud laboral NIOSH recomienda que un trabajador no pase más de ocho horas al día expuesto a 85 dBA. Pasar más tiempo ahí, o estar con un nivel más alto, puede dañar el oído.',
+        'En Estados Unidos, el instituto de salud laboral NIOSH recomienda que un trabajador no pase más de ocho horas al día expuesto a 85 dBA, que son decibeles medidos con un ajuste que imita al oído. Pasar más tiempo ahí, o estar con un nivel más alto, puede dañar el oído.',
         'Cada 3 dB más, el tiempo permitido se reduce a la mitad: a 88 dBA, cuatro horas; a 91 dBA, dos horas. La razón está en la energía: 3 dB más son casi el doble de intensidad que llega al oído.',
       ],
       pregunta: {
@@ -2179,7 +2179,7 @@
         }
         const aprox = q.N === 2;
         return {
-          enunciado: [`Una máquina se oye con ${q.b} dB. ¿Qué nivel `, BB, ` se oye con ${q.N} máquinas iguales, cada una con su propio ruido?`],
+          enunciado: [`Una máquina se oye con ${q.b} dB. ¿Qué nivel `, BB, ` se oye con ${q.N} máquinas iguales, cada una con un ruido distinto?`],
           datos: aprox ? [D.beta, D.suma, D.log] : [D.beta, D.suma],
           dibujo: parl(5, {}, { beta: q.b, sinR: true }),
           pasos: [
@@ -2221,7 +2221,7 @@
         // Con N = 2 o 4 hace falta log 2 ≈ 0,3 (va en Datos) y la respuesta es aproximada (segunda auditoría, 23 dic).
         const exactoN = q.N !== 2 && q.N !== 4;
         return {
-          pregunta: [`Una máquina se oye con ${q.b} dB. ¿Qué nivel `, BB, ` se oye con ${q.N} máquinas iguales, cada una con su propio ruido?`],
+          pregunta: [`Una máquina se oye con ${q.b} dB. ¿Qué nivel `, BB, ` se oye con ${q.N} máquinas iguales, cada una con un ruido distinto?`],
           datos: exactoN ? [D.beta, D.suma] : [D.beta, D.suma, D.log],
           opciones: opciones(q.bT, [
             { id: 'suma', valor: q.N * q.b, error: 'SO-SUMA', siFuera: t => `Se suman las intensidades, no los decibeles. Sumando los dB sale ${t}.` },

@@ -152,10 +152,268 @@ Lo que el lector señaló, y cómo quedó (detalle y pruebas en `rutinas/auditor
 - **Sin cambio:** en el ejemplo 14 de la idea 1 el dibujo es solo una raya (no confunde); el ejemplo 01 trae
   v = d/Δt aunque la respuesta sea «nada» (es la herramienta que lleva a ver que la forma avanza y el lazo no).
 
-## Segunda auditoría (23 dic)
+## Lector en frío 2 (23 dic, segunda auditoría)
 
-No hubo lector nuevo: la sesión de la segunda auditoría no pudo lanzar subagentes. Queda pendiente una lectura en frío
-de lo que cambió después de la ronda 1: «En el mundo» de las ideas 4 (ahora «Una cuerda más pesada suena más grave») y
-5 («Media cuerda vibra al doble de frecuencia»), y «Ahora tú» de la idea 6. El auditor miró esas tres pantallas en
-claro y en oscuro (no cuenta como lectura independiente): se leen completas y no adelantan la Predice. Lo que la ronda 1
-dice corregido se comprobó en pantalla: lo está.
+Lo lanzó el coordinador sobre las capturas de celular en claro ya corregidas (48 momentos). Su informe completo:
+
+### Lector en frío 2 — Ondas mecánicas y sonido (capturas «claro-cel-», vista2)
+
+Leí las 48 capturas de celular en tema claro, idea por idea y del momento 1 al 8. Solo vi imágenes. En «Lee» la captura muestra solo la tarjeta 1 de 3; las tarjetas 2 y 3 no las vi, así que una palabra que marco como «sin explicar» podría estar explicada ahí.
+
+**Cuentas:** rehice todas las que se ven y todas dan. No encontré ninguna que no cierre.
+
+**Aviso sobre el encargo:** en «8-ahora-tú» de intensidad-decibeles **no aparece el dato log 2 ≈ 0,3**. El problema que se ve (100 dB a 1 m, ¿cuánto a 10 m?) no lo necesita.
+
+---
+
+### 1. Qué viaja en una onda (la-cresta-avanza)
+
+**1 Lee.** Entendí: Ana agita una soga atada a un poste; la forma de crestas y valles que corre es la onda y la soga es el medio. Dibujo: cresta naranja en x = 0,5 m, valles en 1,5 y 3,5, cresta en 2,5.
+- Me trabó: hay un moñito verde en x = 1,5 m que la tarjeta 1 no nombra (después lo llaman «lazo»).
+
+**2 Juega.** Entendí: muevo el reloj y la cresta avanza a 2 m/s; el lazo solo sube y baja. Cuenta: cresta = 0,5 + 2·t; en t = 0 da 0,5 m. Para la misión, 0,5 + 2t = 1,5, o sea t = 0,5 s.
+- Me trabó: la lectura sale partida en dos renglones («cresta: 0,5 + 2 · t =» / «0,5 m; lazo: y = −2 cm»); el resultado queda en el renglón de abajo, pegado al dato del lazo, y cuesta leerlo.
+
+**3 Predice.** Entendí: ahora es un resorte; preguntan qué hace la espira pintada cuando pasa la compresión.
+- Me trabó: «compresión» no se explica; se adivina por el dibujo (espiras apretadas).
+- Me trabó: B («Se queda quieta: solo pasa la forma») y D («Se corre un poco y vuelve») me parecieron las dos defendibles; en el juego la frase que queda es «viaja la forma».
+- «liso» está subrayado como término en «piso liso»; no supe si importa.
+
+**4 Mira.** Entendí: foto 1 de 5, cresta en 0,5 m, lazo en 1,5 m abajo en un valle. Coincide con el dibujo.
+
+**5 Regla.** Entendí: la onda lleva energía, no el medio; transversal si oscila de costado, longitudinal si a lo largo; v = d/Δt. Dibujo: cresta en 1,5 m con el lazo arriba (t = 0,5 s; 0,5 + 2·0,5 = 1,5).
+- Me trabó: «perturbación» sin explicar.
+- Me trabó: en v = d/Δt no dice qué es d ni qué es Δt.
+- Me trabó: el punto naranja de la cresta queda encima del lazo verde, y hay un círculo punteado verde debajo sin rótulo (supongo que es dónde estaba el lazo).
+
+**6 Mundo.** Entendí: la ola del estadio; unos 20 asientos por segundo, cerca de 12 m/s; cada persona queda en su asiento. Cuenta: 540 / 20 = 27 s (A). Los distractores salen de 540·20 = 10 800.
+- «brazos» e «instante» están subrayados como términos de glosario; raro para palabras comunes.
+
+**7 Así se resuelve.** Entendí: pulso en una manguera. Cuenta: (2,5 − 0,5) / (1,4 − 1) = 2 / 0,4 = 5 m/s. El dibujo (lleno en 0,5; punteado en 2,5) coincide.
+
+**8 Ahora tú.** Cuenta: 3,6 / 4 = 0,9 s (A). Sin trabas.
+
+### 2. Longitud de onda y frecuencia (lambda-y-frecuencia)
+
+**1 Lee.** Entendí: λ es la distancia de cresta a cresta, en metros. Dibujo: λ = 2 m de 0,5 a 2,5. Bien.
+
+**2 Juega.** Entendí: cambio la frecuencia de la mano; la soga va a 2 m/s. Cuenta: λ = 2/1 = 2 m. Misión: 0,5 = 2/f, f = 4 Hz.
+- Me trabó: «Hz» aparece sin decir cómo se lee (la leyenda dice «oscilaciones por segundo», pero no que eso es el hertz).
+- La fórmula λ = v/f ya está escrita en el juego, antes de la regla.
+
+**3 Predice.** Entendí: la soga delgada se ata a una gruesa donde la onda va a la mitad. Cuenta: λ = 1/2 = 0,5 m (A).
+- Me trabó (regala): el dato «Ana sigue moviendo la mano igual» y que tres de las cuatro opciones empiecen con «Misma f = 2 Hz» ya dicen que f no cambia. Con la fórmula del juego, lo que queda es dividir.
+- En el dibujo dice «λ₁» y en los datos «λ» sin subíndice.
+
+**4 Mira.** Cuenta: λ = v·T = 2·1 = 2 m. Bien. «período T» se explica ahí mismo.
+
+**5 Regla.** Entendí: v = λ·f, f = 1/T; la fuente decide f, el medio v, y λ se acomoda. Dibujo: f = 2 Hz, λ = 1 m, v = 2 m/s (1·2 = 2).
+- Me trabó: «la fuente» no se dice qué es (supongo la mano).
+- «la onda la avanza en cada período» tuve que leerlo dos veces.
+
+**6 Mundo.** Entendí: murciélagos, sonido a 343 m/s. Cuenta: 343 / 68 600 = 0,005 m = 5 mm (A). 68 600/343 = 200; 343·68 600 ≈ 23 530 km.
+- La fórmula λ = v/f queda suelta en medio del texto, sin números.
+
+**7 Así se resuelve.** Cuenta: 30 cm = 0,3 m; v = 0,3·6 = 1,8 m/s. El dibujo (λ = 30 cm) coincide.
+
+**8 Ahora tú.** Cuenta: de cresta a valle 5 m, entonces λ = 10 m; T = 2 s; v = 10/2 = 5 m/s (C).
+- Me trabó (paso que salta): que de cresta a valle sea media λ no lo dijo ninguna pantalla que vi; solo «de cresta a cresta o de valle a valle». Casi marco 2,5 m/s.
+
+### 3. Función de onda (funcion-de-onda)
+
+**1 Lee.** Entendí: una fórmula da la altura y de cada punto según x y t. y = 2·sen(2π·x − 4π·t).
+- Me trabó: en la tarjeta 1 no dice qué son A, k ni ω. Y «sen» con π adentro: en el cole uso sen con grados.
+- Me trabó: el rótulo «2 cm» está arriba a la izquierda con un corchetito «]» muy chico; no se reconoce que marca la altura de la cresta.
+
+**2 Juega.** Cuenta: v = ω/k = 4π/2π = 2 m/s. Misión (hacia −x a 4 m/s): signo «+» y, por ejemplo, k = π con ω = 4π, o k = 2π con ω = 8π.
+- Me trabó: «rad/m» y «rad/s» solo se leen («radianes por metro»), no se dice qué es un radián.
+- «número de onda» y «frecuencia angular» están en la leyenda repitiendo el nombre, sin decir qué miden.
+
+**3 Predice.** Entendí: gráfica y–t de un solo punto. Leo el período: 0,5 s. Cuenta: λ = v·T = 4·0,5 = 2 m (B).
+- No regala nada. El rótulo «t (s)» queda apretado debajo del «1,5».
+
+**4 Mira.** Cuenta: λ = 2π/k = 2π/2π = 1 m. El dibujo (de 1,25 a 2,25) coincide.
+
+**5 Regla.** Entendí: k = 2π/λ, ω = 2π·f, v = ω/k; signos opuestos va a +x, iguales a −x. Comprobé: (2π·f)/(2π/λ) = λ·f. Bien.
+- Me trabó: «la onda es armónica» sin explicar.
+- «el ángulo de adentro en radianes» lo entendí a medias.
+
+**6 Mundo.** Entendí: boyas que graban «la película de un punto» del mar; el tsunami va a unos 200 m/s. Cuenta: 20 min = 1200 s; λ = 200·1200 = 240 000 m = 240 km (A).
+- Lo resolví con λ = v·T de la idea 2, no con la regla de esta idea (k, ω). Dice «Explícalo con la regla» y no vi cuál de las tres usar.
+
+**7 Así se resuelve.** Cuenta: v = 20π/4π = 5 m/s (y va hacia −x por el «+»). Dibujo: λ = 0,5 m, bien.
+- Acá y va en metros (0,02); antes iba en centímetros. Lo dice, pero cambia.
+
+**8 Ahora tú.** Cuenta: v = 10π/5π = 2 m/s; en 3 s, 6 m (A). Sin trabas.
+
+### 4. Rapidez en una cuerda (rapidez-cuerda)
+
+**1 Lee.** Entendí: la soga pasa por una polea y sostiene una pesa; esa fuerza es la tensión F (algunos libros la llaman T, aquí T es el período). Dibujo claro.
+
+**2 Juega.** Cuenta: v = √(16/0,01) = √1600 = 40 m/s; a 0,05 s el pulso va por 40·0,05 = 2 m (el dibujo lo pone en 2). Misión: 6 m en 0,1 s es v = 60; F = 60²·0,01 = 36 N.
+- Me trabó: la fórmula se parte mal: «v = √(F / μ) = √(16» y abajo «/ 0,01) = 40 m/s».
+- Me trabó: μ = 0,01 no trae unidad en esta pantalla, y «N» no se explica.
+
+**3 Predice.** Cuenta: μ cuatro veces, v = 40/√4 = 20 m/s (A). El distractor 10 sale de dividir entre 4. No regala.
+
+**4 Mira.** Cuenta: √(16/0,01) = √1600 = 40 m/s; x = 2 m a 0,05 s. Bien.
+
+**5 Regla.** Cuenta del dibujo: √(36/0,01) = √3600 = 60 m/s. Bien.
+- Me trabó: «crece con la raíz de la tensión y baja con la raíz de la masa por metro»; la segunda mitad la leí dos veces.
+- «El golpe de la mano, alto o rápido»; en el juego los botones decían «Suave / Fuerte».
+- El pulso del dibujo está en x = 3 m y no dice a qué tiempo.
+
+**6 Mundo (Mersenne).**
+- ¿Se entiende? En general sí: un fraile del siglo XVII publicó leyes de la cuerda; a igual largo y tensión, la más gruesa o pesada vibra con menos frecuencia. «Cuerda entorchada» se explica ahí mismo.
+- Me trabó: «vibra con menos frecuencia» se puede leer como «vibra menos seguido / rara vez».
+- Me trabó: el título dice «suena más grave» y ninguna pantalla que vi dice que grave es frecuencia baja.
+- Me trabó (paso que salta): «La rapidez de la onda lo explica: con más masa por metro, la onda corre más despacio». Falta por qué ir más despacio da menos frecuencia. Eso recién sale en la idea 5 (f = v/2L), que todavía no vi.
+- ¿Viene al caso? Sí: es la misma μ de la regla.
+- ¿Una sola respuesta que sale del texto? Una sola, sí: 9 veces la masa por metro, v = 1/√9 = la tercera parte (D). Pero sale de la fórmula de la regla, no del texto: el texto solo dice «más despacio», que descarta B y C y deja A y D.
+- «lisa» está subrayada como término de glosario, y aquí quiere decir «sin alambre enrollado».
+
+**7 Así se resuelve.** Cuenta: √(50/0,02) = √2500 = 50 m/s. El pulso del dibujo está en 1,5 m, sin tiempo.
+
+**8 Ahora tú.** Cuenta: F = v²·μ = 1600·0,05 = 80 N (B).
+- Paso que salta: hay que despejar F elevando al cuadrado; el ejemplo de antes solo aplicaba la fórmula directa.
+
+### 5. Ondas estacionarias (ondas-estacionarias)
+
+**1 Lee.** Entendí: la onda llega al extremo fijo, rebota y vuelve invertida (reflexión).
+- Me trabó: el dibujo muestra a la vez el pulso que llega (lleno, arriba, en 2,6 m) y el que vuelve (punteado, abajo, en 1,4 m); no supe si son el mismo instante o un antes y después.
+
+**2 Juega.** Entendí: un vibrador mueve una cuerda de 0,6 m; solo con ciertas frecuencias vibra fuerte. A 50 Hz «no cabe un número entero de vientres».
+- Me trabó: «vientres» está en la misión antes de explicarse (la leyenda de abajo dice «zonas que más se mueven»).
+- La leyenda trae «n» pero en la pantalla no hay ninguna n.
+- No puedo calcular la misión de antemano (no dan v); hay que tantear. Por la pantalla siguiente (1 vientre a 100 Hz) serían 300 Hz.
+
+**3 Predice.** Cuenta: tensión por 4, rapidez por √4 = 2, frecuencia por 2: 200 Hz (D).
+- Hay que juntar la regla de la idea 4 con «misma forma, mismo largo». No regala.
+- El enunciado dice «cuádruple de fuerza» y los datos «tensión».
+
+**4 Mira.** Entendí: el pulso vuelve invertido porque la soga jala el poste hacia arriba y el poste la jala hacia abajo. Claro.
+
+**5 Regla.** Cuenta del dibujo: n = 3, L = 0,6 m, λ = 2·0,6/3 = 0,4 m; puntos quietos en 0,2 y 0,4, coincide.
+- Me trabó: «resuenan» y «la fundamental» sin explicar aquí.
+- Me trabó: «medias ondas enteras»: media y entera a la vez me confundió.
+- Los puntos que no se mueven (circulitos) no tienen nombre.
+- El subíndice de fₙ no se explica.
+
+**6 Mundo (Galileo y Mersenne).**
+- ¿Se entiende? Sí. «Inversamente proporcional al largo» viene aclarado al toque («a menos largo, más frecuencia»). «Pisar la cuerda» se entiende si has visto una guitarra.
+- ¿Viene al caso? Sí: es fₙ = n·v/(2L) con L a la mitad.
+- ¿Una sola respuesta que sale del texto? Sí: 110 Hz pisada a la mitad son 220 Hz (A). Pero el título («Media cuerda vibra al doble de frecuencia») y la última frase («la frecuencia fundamental se duplica») ya dan la respuesta: solo hay que multiplicar por 2, sin usar la regla.
+- «frecuencia fundamental» recién acá sale subrayada; en la regla era «la fundamental», sin marca.
+
+**7 Así se resuelve.** Cuenta: f₂ = 2·240/(2·0,8) = 300 Hz. Dibujo: punto quieto en 0,4 m, bien.
+- Me trabó: «la frecuencia del modo de 2 vientres»: «modo» no salió antes.
+
+**8 Ahora tú.** Cuenta: λ = 2L/n = 2·2,4/3 = 1,6 m (D). El dibujo deja leerlo: dos vientres van de 0 a 1,6 m.
+- La regla del eje salta de 2 a 2,4 con un tramo más corto; se entiende.
+
+### 6. Intensidad y decibeles (intensidad-decibeles)
+
+**1 Lee.** Entendí: el parlante empuja el aire; la intensidad I es la energía que cruza cada metro cuadrado en un segundo, en W/m².
+- Me trabó: «W» no se dice qué es.
+- El muñeco con un aparato en la mano no tiene rótulo (después lo llaman sonómetro).
+
+**2 Juega.** Cuenta: I = 10⁻⁴/1² = 10⁻⁴ W/m²; β = 10·log(10⁻⁴/10⁻¹²) = 80 dB. Misión: 60 dB es I = 10⁻⁶, r = 10 m.
+- Me trabó: «sonómetro» y «dB» aparecen sin explicación en esta pantalla.
+- Me trabó: la fórmula se parte: «I = 10⁻⁴ / r² =» y abajo «10⁻⁴ W/m²; β = 80 dB».
+- La leyenda dice «energía por metro cuadrado»; le falta «en cada segundo», que sí estaba en la lectura.
+
+**3 Predice.** Entendí: dos parlantes iguales, cada uno llega con 60 dB. Cuenta (hecha después de ver la regla): doble intensidad, +10·log 2 ≈ +3: unos 63 dB (B).
+- Me trabó: «con su propio ruido» no entendí a qué viene.
+- En esta pantalla no hay cómo calcularlo (está bien, es predicción).
+
+**4 Mira.** Cuenta: I = 0,0004π/(4π·1²) = 0,0001 = 10⁻⁴ W/m². Bien.
+- Me trabó: «se reparte en una esfera de 4π m²»: no dice que el área de la esfera es 4π·r².
+
+**5 Regla.** Cuenta del dibujo: a 10 m, I = 10⁻⁴/100 = 10⁻⁶; β = 10·log(10⁶) = 60 dB. Bien. Tilo: por 10 en intensidad, +10 dB. Bien.
+- Me trabó: «el umbral» (I₀) no se dice de qué es.
+- Me trabó: «la intensidad va con el cuadrado de la amplitud» cae de golpe; no salió en ninguna pantalla que vi.
+- Me trabó: en «Vale si», «el oído no siente en proporción a I» no parece una condición y no la entendí.
+- «Varias fuentes con ruidos distintos»: otra vez no sé qué quiere decir «distintos».
+
+**6 Mundo.** Entendí: NIOSH: 8 h a 85 dBA; cada 3 dB más, la mitad del tiempo. Cuenta: 85 son 8 h, 88 son 4 h, 91 son 2 h, 94 es 1 h (D). 3 dB es 10^0,3 ≈ 2 veces la intensidad. Una sola respuesta, sale del texto.
+- Me trabó: «dBA» con A, sin explicar la diferencia con dB.
+
+**7 Así se resuelve.** Cuenta: β = 10·log(10⁻⁵/10⁻¹²) = 10·7 = 70 dB.
+- El dibujo no tiene ningún rótulo (ni distancia ni nivel); no aporta.
+- En los datos, la fórmula se corta dentro del paréntesis: «log(I» y abajo «/ I₀)».
+
+**8 Ahora tú.** Problema: a 1 m el nivel es 100 dB, ¿cuánto a 10 m?
+Cuenta: a 10 veces la distancia la intensidad es 100 veces menor; 10·log(1/100) = −20 dB; 100 − 20 = 80 dB (A). Camino largo: I(1 m) = 10⁻², I(10 m) = 10⁻⁴, β = 10·log(10⁸) = 80 dB.
+- **El dato «log 2 ≈ 0,3» no está en esta pantalla.** Los datos son solo β = 10·log(I/I₀), I₀ = 10⁻¹² W/m² e I = P/(4π·r²). Para este problema alcanza: solo se usan potencias de 10.
+- No dan P, y la fórmula con P hace pensar que hay que hallarlo; se resuelve sin P.
+
+---
+
+### Lo que me trabó (lista corta)
+
+Ninguna cuenta falla. El dato log 2 ≈ 0,3 no aparece en la captura de intensidad-decibeles · 8.
+
+1. intensidad-decibeles · 8 ahora tú: no figura «log 2 ≈ 0,3»; el problema (100 dB a 1 m, a 10 m) sale con potencias de 10 y da 80 dB. La fórmula con P hace creer que falta P.
+2. rapidez-cuerda · 6 mundo: salta el paso de «la onda corre más despacio» a «menos frecuencia» (eso es de la idea 5).
+3. rapidez-cuerda · 6 mundo: «vibra con menos frecuencia» se lee como «menos seguido»; «grave» no se relaciona con frecuencia baja.
+4. rapidez-cuerda · 6 mundo: la respuesta (la tercera parte) es única, pero sale de la fórmula, no del texto.
+5. ondas-estacionarias · 6 mundo: el título y la última frase («se duplica») ya dan la respuesta (220 Hz).
+6. lambda-y-frecuencia · 3 predice: «Ana sigue moviendo la mano igual» y tres opciones con «Misma f» regalan que f no cambia; λ = v/f ya estaba en el juego.
+7. lambda-y-frecuencia · 8 ahora tú: que de cresta a valle sea media λ no se dijo antes.
+8. la-cresta-avanza · 3 predice: «compresión» sin explicar; B y D parecen las dos defendibles.
+9. la-cresta-avanza · 5 regla: «perturbación», «d» y «Δt» sin explicar; punto de la cresta encima del lazo y círculo punteado sin rótulo.
+10. la-cresta-avanza · 2 juega: lectura partida en dos renglones.
+11. la-cresta-avanza · 1 lee: el moñito verde (lazo) sin nombre en la tarjeta 1.
+12. funcion-de-onda · 1 lee: A, k, ω y «sen» con π sin explicar en la tarjeta 1; rótulo «2 cm» con un corchetito que no se reconoce.
+13. funcion-de-onda · 2 juega: «rad/m» y «rad/s» sin decir qué es un radián; «número de onda» y «frecuencia angular» sin decir qué miden.
+14. funcion-de-onda · 5 regla: «armónica» sin explicar.
+15. funcion-de-onda · 6 mundo: se resuelve con λ = v·T de la idea 2, no con la regla de esta idea.
+16. rapidez-cuerda · 2 juega: fórmula partida («√(16» / «/ 0,01)»); μ sin unidad; «N» sin explicar.
+17. rapidez-cuerda · 5 regla: «baja con la raíz de la masa por metro» cuesta; «alto o rápido» frente a «Suave / Fuerte» del juego.
+18. rapidez-cuerda · 8 ahora tú: despejar F al cuadrado no se mostró en el ejemplo.
+19. ondas-estacionarias · 1 lee: pulso que llega y pulso que vuelve dibujados a la vez; no se sabe si es el mismo instante.
+20. ondas-estacionarias · 2 juega: «vientres» en la misión antes de explicarse; «n» en la leyenda sin n en pantalla.
+21. ondas-estacionarias · 5 regla: «resuenan», «la fundamental» y «medias ondas enteras» sin explicar; los puntos quietos no tienen nombre.
+22. ondas-estacionarias · 7 resuelve: «modo» aparece por primera vez.
+23. intensidad-decibeles · 1 lee y 2 juega: «W», «sonómetro» y «dB» sin explicar en esas pantallas; fórmula del juego partida.
+24. intensidad-decibeles · 3 predice: «con su propio ruido» no se entiende.
+25. intensidad-decibeles · 4 mira: «esfera de 4π m²» sin decir que el área es 4π·r².
+26. intensidad-decibeles · 5 regla: «umbral» sin decir de qué; «cuadrado de la amplitud» cae de golpe; «el oído no siente en proporción a I» no se entiende.
+27. intensidad-decibeles · 6 mundo: «dBA» sin explicar.
+28. intensidad-decibeles · 7 resuelve: dibujo sin rótulos; fórmula cortada dentro del paréntesis.
+29. Varias pantallas: palabras comunes subrayadas como glosario («brazos», «instante», «liso / lisa», «mide»).
+
+
+## Correcciones de la ronda 2 (23 dic, segundo auditor)
+
+- **1 (idea 6, «Ahora tú», log 2):** la captura del lector era otra semilla. Visto en pantalla con la semilla 10
+  (4 máquinas): los Datos traen «log 2 ≈ 0,3».
+- **2, 3 y 4 (idea 4, «En el mundo»):** el texto dice «vibra menos veces por segundo: su frecuencia es más baja y suena
+  más grave», da el puente («tarda más en ir y volver por la cuerda») y la ley de Mersenne con la raíz cuadrada, de
+  modo que la respuesta sale del texto. «lisa» pasó a «la otra».
+- **5 (idea 5, «En el mundo»):** título «A menos largo de cuerda, más frecuencia»; el texto ya no dice «se duplica», y
+  la pregunta pide la tercera parte del largo (330 Hz), que no está dicha.
+- **6 (idea 2, Predice):** fuera «Ana sigue moviendo la mano igual»; las opciones son dos con f = 2 Hz y dos con
+  f = 1 Hz, sin «Misma».
+- **7 (idea 2, «Ahora tú»):** la Regla dice «de cresta a valle hay la mitad».
+- **8 (idea 1, Predice):** «un apretón de espiras, la compresión»; la opción B ahora es «No se mueve nada: la
+  compresión pasa sin mover las espiras», que ya no se confunde con la correcta.
+- **9 (idea 1, Regla):** «perturbación: un movimiento que cada pedazo del medio pasa al siguiente»; la ecuación dice
+  «distancia entre tiempo». El punto sobre el lazo y el círculo punteado no se tocaron (menor).
+- **13 y 14 (idea 3):** la leyenda dice qué miden k y ω («ángulo por metro», «ángulo por segundo»); «Vale si» explica
+  radianes («una vuelta entera es 2π») y armónica («la forma del seno»).
+- **18 (idea 4, «Ahora tú»):** el tipo que pide F trae el Dato «Para sacar F de la raíz, se elevan los dos lados al
+  cuadrado».
+- **20, 21 y 22 (idea 5):** la misión explica vientres («tres zonas que se mueven mucho»); la Regla dice «resuena,
+  vibra fuerte», nombra los nodos y «la fundamental, la de un vientre», y habla de «un número entero de medias ondas»;
+  «modo» salió de «Así se resuelve» y de «Ahora tú».
+- **23 a 27 (idea 6):** «watts por metro cuadrado (W/m²)»; «una esfera de radio r, que tiene un área de 4π · r²», también
+  en Mira; «con un ruido distinto» y «no suenan al mismo compás» en vez de «con su propio ruido»; «umbral de audición
+  I₀»; «Vale si» sin la frase del oído; «dBA» explicado.
+- **29 (glosario):** «brazos», «instante» y «liso» ya no están en los textos de la unidad; los términos son de otras
+  unidades del curso («mide» se queda).
+- **Sin cambio, anotado:** 10, 16 y 23, las fórmulas de Juega partidas en dos renglones (es de la app, otro dueño);
+  11 y 12, lo que explican las tarjetas 2 y 3 de Lee, que el lector no vio; 15, «En el mundo» de la idea 3 se resuelve
+  con λ = v · T; 17 y 19; 28, el dibujo sin rótulos de «Así se resuelve» de la idea 6 (decisión del primer cierre).
+
+Estas correcciones no pasaron por un tercer lector: las miró el auditor en pantalla, en claro y en oscuro.
