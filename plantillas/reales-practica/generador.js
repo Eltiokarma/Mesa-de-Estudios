@@ -358,7 +358,8 @@
       errores.push(
         eI('NR-09', OPS['∩']([A], [B]), t => `Bien mirar lo común. Pero ${t} es A ∩ B; A ∪ B junta todo lo que está en A o en B.`),
         eI('TRE-COPIA', [B], t => `Bien que B es parte de la unión. Pero también entra lo de A; ${t} es solo B.`));
-      if (R.length === 2) errores.push(eI('TRE-SIN-HUECO', [T(R[0].a, R[0].ca, R[1].b, R[1].cb)], t => `Bien los extremos de afuera. Pero entre ${f(A.b)} y ${f(B.a)} hay números que no están en A ni en B; ${t} los mete.`));
+      if (R.length === 2) errores.push(eI('TRE-SIN-HUECO', [T(R[0].a, R[0].ca, R[1].b, R[1].cb)], t => (A.b === B.a ? `Bien los extremos de afuera. Pero el ${f(A.b)} no está en A ni en B; ${t} lo mete.`
+        : `Bien los extremos de afuera. Pero entre ${f(A.b)} y ${f(B.a)} hay números que no están en A ni en B; ${t} los mete.`)));
       else errores.push(eI('TRE-COPIA', [A], t => `Bien que A es parte de la unión. Pero también entra lo de B; ${t} es solo A.`));
     }
     if (op === '−') errores.push(
@@ -405,12 +406,12 @@
       m ? et('TRE-SIN-M', iv(f(k * I.a), I.ca, f(k * I.b), I.cb), t => `Bien multiplicar los extremos por ${f(k)}. Pero falta sumar ${f(m)} a los dos; ${t} no lo suma.`) : null,
       m ? et('TRE-UN-EXTREMO', iv(f(vp), I.ca, f(k * I.b), I.cb), t => `Bien el ${f(vp)}. Pero el ${f(m)} se suma también al otro extremo; ${t} no.`) : null,
       et('TRE-CORCHETE', iv(f(vp), !I.ca, f(vq), !I.cb), t => `Bien los números ${f(vp)} y ${f(vq)}. Pero con k positivo cada corchete se queda; ${t} los cambia.`),
-      et('TRE-SIN-K', iv(f(I.a + m), I.ca, f(I.b + m), I.cb), t => `Bien sumar ${f(m)}. Pero antes se multiplica por ${f(k)}; ${t} no.`),
+      et('TRE-SIN-K', iv(f(I.a + m), I.ca, f(I.b + m), I.cb), t => (m ? `Bien sumar ${f(m)}. Pero antes se multiplica por ${f(k)}; ${t} no.` : `Bien mirar los extremos de x. Pero falta multiplicarlos por ${f(k)}; ${t} es el intervalo de x.`)),
     ] : [
       et('TRE-CORCHETE', iv(f(vq), I.ca, f(vp), I.cb), t => `Bien el orden de los números. Pero cada corchete viaja con su número; ${t} los deja en su sitio.`),
-      et('TRE-SIGNO', iv(f(-k * I.a + m), I.ca, f(-k * I.b + m), I.cb), t => `Bien sumar ${f(m)}. Pero se multiplica por ${f(k)}, con su signo; ${t} no.`),
+      et('TRE-SIGNO', iv(f(-k * I.a + m), I.ca, f(-k * I.b + m), I.cb), t => `${m ? `Bien sumar ${f(m)}` : 'Bien multiplicar cada extremo'}. Pero se multiplica por ${f(k)}, con su signo; ${t} no.`),
       m ? et('TRE-SIN-M', iv(f(k * I.b), I.cb, f(k * I.a), I.ca), t => `Bien multiplicar y dar vuelta. Pero falta sumar ${f(m)} a los dos extremos; ${t} no lo suma.`) : null,
-      et('TRE-SIN-K', iv(f(I.a + m), I.ca, f(I.b + m), I.cb), t => `Bien sumar ${f(m)}. Pero antes se multiplica por ${f(k)}; ${t} no.`),
+      et('TRE-SIN-K', iv(f(I.a + m), I.ca, f(I.b + m), I.cb), t => (m ? `Bien sumar ${f(m)}. Pero antes se multiplica por ${f(k)}; ${t} no.` : `Bien mirar los extremos de x. Pero falta multiplicarlos por ${f(k)}; ${t} es el intervalo de x.`)),
     ];
     return {
       enunciado: [`El número x está en ${trozo(I)}.`], pregunta: [`¿En qué intervalo está ${E}?`],

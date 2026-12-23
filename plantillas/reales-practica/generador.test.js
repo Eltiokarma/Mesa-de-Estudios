@@ -181,3 +181,19 @@ test('papel: 8 problemas de las cinco ideas, cada uno con sus datos', () => {
   const ideas = new Set(papel.problemas.map((q, k) => gen.generar(`papel-${k + 1}`)._datos.idea));
   assert.equal(ideas.size, 5);
 });
+
+// Auditoría del 23 dic: dos explicaciones que salían rotas.
+test('explicaciones sin «entre 3 y 3 hay números» (tramos que se tocan) ni «Bien sumar 0» (m = 0), en 3000 semillas por idea', () => {
+  let tocan = 0, sinM = 0;
+  for (const idea of ['intervalos', 'acotar']) for (let s = 0; s < 3000; s++) {
+    const p = gen.generar(s, { idea });
+    for (const a of p.alternativas) {
+      const e = (a.error && a.error.explicacion) || '';
+      assert.ok(!/entre (\S+) y \1 hay/.test(e), `${idea} ${s}: ${e}`);
+      assert.ok(!/Bien sumar 0\./.test(e), `${idea} ${s}: ${e}`);
+      if (/no está en A ni en B; .* lo mete/.test(e)) tocan++;
+      if (/Bien mirar los extremos de x/.test(e)) sinM++;
+    }
+  }
+  assert.ok(tocan > 0 && sinM > 0, 'los dos casos se dan');
+});

@@ -275,3 +275,55 @@ test('reto «A ∩ B sea un solo número»: no se cumple con un intervalo reduci
   assert.ok(!r.logrado({ a1: 2, b1: 2, a2: 0, b2: 5, ext: 'cc', op: '∩' }, []), 'A = {2} dentro de B no es tocarse');
   assert.ok(!r.logrado({ a1: -1, b1: 3, a2: 3, b2: 5, ext: 'ca', op: '∩' }, []), 'B abierto en el 3: ∅');
 });
+
+test('lector en frío (23 dic): la práctica de la idea 1 abre con el tipo de su regla, y la voz no habla de multiplicar', () => {
+  const O = idea('orden');
+  assert.equal(O.ahoraTu.generar(0)._v.tipo, 'afin');
+  assert.equal(O.resuelve.generar(0)._v.tipo, 'afin');
+  assert.ok(!/multiplica/.test(O.ahoraTu.voz), 'un tercio de los casos ordena números: ahí no se multiplica nada');
+});
+
+test('x es violeta en toda la unidad: el eje de cada recta y ningún rótulo «x» en naranja', () => {
+  const rectas = [];
+  const mira = o => { if (!o || typeof o !== 'object') return; if (Array.isArray(o)) return o.forEach(mira); if (Array.isArray(o.elementos) && o.min !== undefined) rectas.push(o); Object.values(o).forEach(mira); };
+  for (const i of def.ideas) {
+    mira([i.predice, i.mira, i.regla, i.ejemplos]);
+    for (const v of Teoria.grilla(i.juega.controles).slice(0, 60)) mira(i.juega.dibujo(v));
+    for (let s = 0; s < 40; s++) mira([i.ahoraTu.generar(s), i.resuelve.generar(s)]);
+  }
+  for (const M of def.laboratorio.filter(m => m.pieza === 'recta')) mira(M.dibujo(inicioDe(M)));
+  assert.ok(rectas.length > 100);
+  for (const r of rectas) {
+    assert.equal(r.color, 'f', `eje con color ${r.color}: ${r.alt}`);
+    for (const e of r.elementos) assert.ok(!(e.rotulo === 'x' && e.color !== 'f'), `rótulo «x» en ${e.color}: ${r.alt}`);
+  }
+  assert.ok(!fichas(idea('acotar').juega.leyenda).some(x => x.t === 'x' && x.v !== 'c-f'), 'leyenda de la idea 4: x en otro color');
+});
+
+test('opciones y explicaciones sin tropiezos: intervalos bien ordenados, sin «entre 3 y 3» ni «de el»', () => {
+  for (const i of def.ideas) for (let s = 0; s < SEMILLAS; s++) {
+    const c = i.ahoraTu.generar(s), r = i.resuelve.generar(s);
+    const textos = [c.solucion.texto, ...c.opciones.map(o => o.siFuera), ...r.pasos.map(p => p.texto)].map(plano).join(' · ');
+    assert.ok(!/entre (\S+) y \1 hay/.test(textos), `${i.id} ${s}: ${textos.match(/entre (\S+) y \1 hay.{0,40}/)}`);
+    assert.ok(!/\b(de|a) el \d|\b(de|a) el −/.test(textos), `${i.id} ${s}: «de el»`);
+    // Solo el error «no ordena de menor a mayor» puede traer un intervalo al revés.
+    for (const o of c.opciones) if (/^[⟨[].*[⟩\]]$/.test(plano(o.texto)) && !['sin-vuelta', 'orden', 'cerrado'].includes(o.id)) assert.ok(leer(plano(o.texto)), `${i.id} ${s} (${o.id}): ${plano(o.texto)} está mal escrito`);
+  }
+});
+
+test('idea 5: en el juego, b y c llevan su letra, y el ejemplo «Un conjunto sin techo» no usa una k sin presentar', () => {
+  const A5 = idea('acotados'), d = A5.juega.dibujo({ b: 3, c: 1 }).datos;
+  assert.deepEqual(d.elementos.filter(e => e.tipo === 'punto' && e.rotulo).map(e => e.rotulo).sort(), ['b', 'c']);
+  assert.ok(!/\bk\b/.test(plano(A5.ejemplos.find(e => e.titulo === 'Un conjunto sin techo').solucion.map(p => p.texto))));
+});
+
+test('idea 3: los ejemplos con dos tramos acotados traen la recta con los dos, sin el resultado', () => {
+  const con = idea('intervalos').ejemplos.filter(e => e.figura && e.figura.pieza === 'recta');
+  assert.ok(con.length >= 9, `${con.length} ejemplos con recta`);
+  for (const e of con) {
+    assert.equal(e.figura.datos.elementos.length, 2, e.titulo);
+    assert.ok(e.figura.datos.elementos.every(x => x.color !== 'f'), `${e.titulo}: la figura trae el resultado`);
+    const r = plano(e.respuesta).replace(/^[A-E], /, '');
+    if (/[;∅]/.test(r)) assert.ok(!plano(e.figura.datos.elementos.map(x => x.rotulo)).includes(r) && !e.figura.datos.alt.includes(r), `${e.titulo}: la figura dice ${r}`);
+  }
+});

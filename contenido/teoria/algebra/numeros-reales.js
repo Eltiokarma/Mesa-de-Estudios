@@ -147,8 +147,8 @@
     union: 'A ∪ B: los números que están en A, en B o en los dos',
     menos: 'A − B: los números de A que no están en B',
     compl: 'A′: los números reales que no están en A',
-    extremos: 'Si x está entre p y q, kx + m está entre kp + m y kq + m',
-    inverso: 'Si 0 < p ≤ x ≤ q, entonces 1/q ≤ 1/x ≤ 1/p',
+    extremos: 'Si x está en un intervalo, kx + m está entre los valores que toma en los dos extremos',
+    inverso: 'Entre números positivos, el mayor tiene el inverso menor: 3 < 4, pero 1/3 > 1/4',
     cota: 'Una cota superior de S es un número que ningún elemento de S supera',
     supremo: 'El supremo de S es la menor de sus cotas superiores; si pertenece a S, es su máximo',
     medio: 'El punto medio de p y q es (p + q)/2, y está entre los dos',
@@ -282,7 +282,9 @@
       _v: { tipo: 'sumarDos', p1, q1, p2, q2, resta },
     };
   }
-  const TIPOS1 = [casoOrdenar, casoAfin, casoSumarDos];
+  // El primero es el de la regla (multiplicar por un negativo invierte): el lector en frío del 23 dic sintió «otro tema»
+  // cuando «Así se resuelve» y «Ahora tú» abrían ordenando decimales.
+  const TIPOS1 = [casoAfin, casoSumarDos, casoOrdenar];
 
   // Ejemplos de la idea 1. Cuentas rehechas aparte (scratchpad etapa18/numeros-reales/cuentas-ejemplos.js). Letras de
   // nivel 3: C, E, B, A, D.
@@ -398,7 +400,7 @@
     pregunta: '¿Qué operaciones conservan el orden entre dos números y cuáles lo invierten?',
     temas: ['Axiomas de cuerpo y de orden', 'Desigualdades'],
     pieza: 'recta',
-    aprendizaje: 'Sumar, restar o multiplicar por un positivo conserva el orden; un negativo lo invierte; dos desigualdades iguales se suman, pero no se restan.',
+    aprendizaje: 'Sumar, restar o multiplicar por un positivo conserva el orden; un negativo lo invierte; dos desigualdades del mismo sentido se suman, pero no se restan.',
     actividad: 'Multiplicar dos números por un mismo factor y ver si cambian de lugar.',
     // Lee: el menor está a la izquierda, también entre negativos; no toca restar de un número (la predicción).
     lee: {
@@ -422,8 +424,8 @@
       voz: 'Prueba también con k = 0 y mira dónde quedan los dos.',
       leyenda: [{ s: a, t: 'el primer número' }, { s: b, t: 'el segundo número' }, { s: 'k', t: 'el factor que multiplica a los dos' }],
       controles: [
-        { id: 'a', etiqueta: 'a =', color: 'c-o', min: -4, max: 4, paso: 1, inicio: -1, decimales: 0 },
-        { id: 'b', etiqueta: 'b =', color: 'c-i', min: -4, max: 4, paso: 1, inicio: 2, decimales: 0 },
+        { id: 'a', etiqueta: 'a =', color: 'c-o', min: -4, max: 4, paso: 1, inicio: -2, decimales: 0 },
+        { id: 'b', etiqueta: 'b =', color: 'c-i', min: -4, max: 4, paso: 1, inicio: 3, decimales: 0 },
         { id: 'k', etiqueta: 'Factor k =', min: -3, max: 3, paso: 1, inicio: 2, decimales: 0 },
       ],
       dibujo: v => ({ datos: juego1(v), estado: {} }),
@@ -471,7 +473,7 @@
         'a = −1 y b = 2 abajo; 5 − a = 6 y 5 − b = 3 arriba: el orden se invirtió', { filas: 2 }), estado: {} },
     },
     resuelve: { pieza: 'recta', generar: s => resolverCaso(TIPOS1, s) },
-    ahoraTu: { pieza: 'recta', voz: 'Mira el signo del número que multiplica antes de comparar.', generar: s => ahoraCaso(TIPOS1, s) },
+    ahoraTu: { pieza: 'recta', voz: 'Piensa en la recta: el menor queda a la izquierda.', generar: s => ahoraCaso(TIPOS1, s) },
   };
 
   // ---------- Idea 2: intervalos (la ficha de un taller) ----------
@@ -721,7 +723,7 @@
       tarjetas: [
         { titulo: 'La ficha del taller', texto: 'En un taller de costura, la ficha pide cintas desde 12 cm hasta 16 cm. Sirven 12 cm, 13,5 cm y 16 cm, y también 14,25 cm: un intervalo junta todos los números entre dos extremos, no solo los enteros.',
           pieza: 'alg-reales', dibujo: { datos: { objeto: 'ficha', titulo: 'TALLER', lineas: ['Cintas: desde 12 cm', 'hasta 16 cm'] }, estado: {} } },
-        { titulo: 'Corchetes', texto: 'El corchete [ o ] dice que el extremo entra, y ⟨ o ⟩ dice que no entra. Así, [12; 16] tiene al 12 y al 16, y ⟨12; 16⟩ los deja fuera. En la recta, un círculo lleno entra y uno vacío no.',
+        { titulo: 'Corchetes', texto: 'El corchete [ o ] dice que el extremo entra, y ⟨ o ⟩ dice que no entra. Así, [12; 16] tiene al 12 y al 16, y ⟨12; 16⟩ los deja fuera. En la recta, un círculo lleno entra y uno vacío no. El signo ∈ se lee «pertenece a», y ⇔, «es lo mismo que».',
           ecuacion: ['12 ≤ x ≤ 16  ⇔  x ∈ [12; 16]'] },
         { titulo: 'Qué mirar al jugar', texto: 'En el juego mueves los dos extremos y decides si cada uno entra. Lee abajo cómo se escribe el tramo con sus corchetes.' },
       ],
@@ -773,8 +775,8 @@
       datos: recta(-2, 10, [
         { tipo: 'punto', x: 4, color: 'f', fila: 1, rotulo: '4 cumple', desde: 1 },
         { tipo: 'intervalo', a: 4, b: null, ca: true, color: 'f', fila: 1, rotulo: '', desde: 2 },
-        { tipo: 'intervalo', a: null, b: 1, cb: false, color: 'o', fila: 2, rotulo: 'x < 1', desde: 4 },
-      ], 'El tramo [4; +∞⟩ en violeta; abajo, en naranja, ⟨−∞; 1⟩', { filas: 2, enunciado: PRED2 }),
+        { tipo: 'intervalo', a: null, b: 1, cb: false, color: 'f', fila: 2, rotulo: 'x < 1', desde: 4 },
+      ], 'El tramo [4; +∞⟩ en violeta; arriba, el tramo ⟨−∞; 1⟩', { filas: 2, enunciado: PRED2 }),
       voz: 'Busquemos el primer número y el último.',
       pasos: [
         { estado: { corte: 1 }, texto: 'El 4 cumple, porque 4 ≥ 4: entra en el tramo y se dibuja con círculo lleno.', ecuacion: ['4 ≥ 4'] },
@@ -817,7 +819,7 @@
     { tipo: 'intervalo', a: A.a, b: A.b, ca: A.ca, cb: A.cb, color: 'o', fila: 3, rotulo: 'A' },
     { tipo: 'intervalo', a: B.a, b: B.b, ca: B.ca, cb: B.cb, color: 'i', fila: 2, rotulo: 'B' },
     ...(R ? trozos(R, 'f', 1, rot) : []),
-  ], `A = ${trozo(A)} y B = ${trozo(B)}${R ? `; ${rot} = ${conjunto(R)}` : ''}`, { filas: 3, color: 'o' });
+  ], `A = ${trozo(A)} y B = ${trozo(B)}${R ? `; ${rot} = ${conjunto(R)}` : ''}`, { filas: 3 });
   const extremosDe = R => R.flatMap(I => [I.a, I.b]).filter(v => v !== null);
   const detalle = (R, A, B, op) => extremosDe(R).slice(0, 2).map(v => `el ${f(v)} ${estaL(R, v) ? 'entra' : 'no entra'} (${esta(A, v) ? 'está' : 'no está'} en A y ${esta(B, v) ? 'está' : 'no está'} en B)`).join('; ');
 
@@ -833,7 +835,8 @@
     }
     if (op === '∪') {
       malas.push({ id: 'inter', texto: conjunto(inter([A], [B])), error: 'NR-09', siFuera: 'Bien mirar los dos intervalos. Pero eso es A ∩ B: A ∪ B junta todo lo que está en A o en B.' });
-      if (R.length === 2) malas.push({ id: 'sin-hueco', texto: trozo(T(R[0].a, R[0].ca, R[1].b, R[1].cb)), error: 'TRE-SIN-HUECO', siFuera: `Bien los extremos de afuera. Pero entre ${f(R[0].b)} y ${f(R[1].a)} hay un hueco: esos números no están en A ni en B.` });
+      if (R.length === 2) malas.push({ id: 'sin-hueco', texto: trozo(T(R[0].a, R[0].ca, R[1].b, R[1].cb)), error: 'TRE-SIN-HUECO', siFuera: R[0].b === R[1].a ? `Bien los extremos de afuera. Pero el ${f(R[0].b)} no está en A ni en B: la unión se parte ahí.`
+        : `Bien los extremos de afuera. Pero entre ${f(R[0].b)} y ${f(R[1].a)} hay un hueco: esos números no están en A ni en B.` });
       malas.push({ id: 'copia', texto: trozo(B), error: 'TRE-COPIA', siFuera: `Bien que B es parte de la unión. Pero también entra lo de A: el ${f(testigo([A], [B]))} está en A y no en B.` });
     }
     if (op === '−') {
@@ -898,6 +901,12 @@
   }
   const TIPOS3 = [casoInter, casoUnion, casoDiferencia, casoComplemento];
 
+  // Los dos intervalos del enunciado en la recta, sin el resultado (el lector en frío del 23 dic pidió la recta en las
+  // tarjetas de operaciones). Con nombre («A», «B») si el enunciado los nombra; si no, cada uno con su escritura.
+  const FIG2 = (I, J, nombres) => ({ pieza: 'recta', estado: {}, datos: recta(Math.min(I.a, J.a) - 2, Math.max(I.b, J.b) + 2, [
+    { tipo: 'intervalo', a: I.a, b: I.b, ca: I.ca, cb: I.cb, color: 'o', fila: 2, rotulo: nombres ? 'A' : trozo(I) },
+    { tipo: 'intervalo', a: J.a, b: J.b, ca: J.ca, cb: J.cb, color: 'i', fila: 1, rotulo: nombres ? 'B' : trozo(J) },
+  ], `${nombres ? 'A = ' : ''}${trozo(I)} arriba y ${nombres ? 'B = ' : ''}${trozo(J)} abajo, en la misma recta`, { filas: 2 }) });
   // Ejemplos de la idea 3. Letras de nivel 3: B, D, A, E, C.
   const EJEMPLOS_3 = [
     { nivel: 1, titulo: 'Los dos talleres',
@@ -906,15 +915,15 @@
       solucion: [{ texto: 'Ir a los dos es estar en los dos intervalos a la vez: lo común va del 14 al 16, con los dos.', ecuacion: ['[12; 16] ∩ [14; 18] = [14; 16]'] }],
       respuesta: [RES('[14; 16]'), ': de 14 a 16 años.'] },
     { nivel: 1, titulo: 'Una unión que se junta',
-      enunciado: ['¿Cuánto es [−2; 1] ∪ [0; 4⟩?'], datos: [DD.union, DD.corchete],
+      enunciado: ['¿Cuánto es [−2; 1] ∪ [0; 4⟩?'], datos: [DD.union, DD.corchete], figura: FIG2(T(-2, 1, 1, 1), T(0, 1, 4, 0)),
       solucion: [{ texto: 'Los dos tramos se pisan entre 0 y 1, así que la unión es un solo tramo, del −2 al 4.', ecuacion: ['[−2; 1] ∪ [0; 4⟩ = [−2; 4⟩'] }],
       respuesta: [RES('[−2; 4⟩')] },
     { nivel: 1, titulo: 'Lo común de dos tramos',
-      enunciado: ['¿Cuánto es ⟨1; 6] ∩ [3; 8⟩?'], datos: [DD.inter, DD.corchete],
+      enunciado: ['¿Cuánto es ⟨1; 6] ∩ [3; 8⟩?'], datos: [DD.inter, DD.corchete], figura: FIG2(T(1, 0, 6, 1), T(3, 1, 8, 0)),
       solucion: [{ texto: 'Lo común empieza en el 3, que está en los dos, y termina en el 6, que también está en los dos.', ecuacion: ['⟨1; 6] ∩ [3; 8⟩ = [3; 6]'] }],
       respuesta: [RES('[3; 6]')] },
     { nivel: 1, titulo: 'Quitar un pedazo',
-      enunciado: ['¿Cuánto es [0; 5] − [3; 7]?'], datos: [DD.menos, DD.corchete],
+      enunciado: ['¿Cuánto es [0; 5] − [3; 7]?'], datos: [DD.menos, DD.corchete], figura: FIG2(T(0, 1, 5, 1), T(3, 1, 7, 1)),
       solucion: [{ texto: 'A [0; 5] se le quita todo lo que está en [3; 7]: el 3 se va, así que el resultado llega hasta el 3 sin tocarlo.', ecuacion: ['[0; 5] − [3; 7] = [0; 3⟩'] }],
       respuesta: [RES('[0; 3⟩')] },
     { nivel: 1, titulo: 'El complemento de un tramo',
@@ -922,15 +931,15 @@
       solucion: [{ texto: 'Fuera de A quedan los mayores que 2. El 2 está en A, así que no entra en A′.', ecuacion: ['A′ = ⟨2; +∞⟩'] }],
       respuesta: [RES('⟨2; +∞⟩')] },
     { nivel: 2, titulo: 'Una unión con hueco',
-      enunciado: ['¿Cuánto es ⟨−3; −1] ∪ [2; 4⟩?'], datos: [DD.union],
+      enunciado: ['¿Cuánto es ⟨−3; −1] ∪ [2; 4⟩?'], datos: [DD.union], figura: FIG2(T(-3, 0, -1, 1), T(2, 1, 4, 0)),
       solucion: [{ texto: 'Entre −1 y 2 hay números que no están en ninguno de los dos, así que la unión queda en dos tramos.', ecuacion: ['⟨−3; −1] ∪ [2; 4⟩'] }],
       respuesta: [RES('⟨−3; −1] ∪ [2; 4⟩'), ': no se puede juntar.'] },
     { nivel: 2, titulo: 'Dos tramos disjuntos',
-      enunciado: ['¿Cuánto es [1; 3⟩ ∩ [3; 6]?'], datos: [DD.inter, DD.corchete],
+      enunciado: ['¿Cuánto es [1; 3⟩ ∩ [3; 6]?'], datos: [DD.inter, DD.corchete], figura: FIG2(T(1, 1, 3, 0), T(3, 1, 6, 1)),
       solucion: [{ texto: 'El único candidato es el 3, que está en [3; 6] pero no en [1; 3⟩. No queda ningún número común: los tramos son disjuntos.', ecuacion: ['[1; 3⟩ ∩ [3; 6] = ∅'] }],
       respuesta: [RES('∅')] },
     { nivel: 2, titulo: 'Un agujero en el medio',
-      enunciado: ['¿Cuánto es [−4; 4] − ⟨−1; 1⟩?'], datos: [DD.menos, DD.corchete],
+      enunciado: ['¿Cuánto es [−4; 4] − ⟨−1; 1⟩?'], datos: [DD.menos, DD.corchete], figura: FIG2(T(-4, 1, 4, 1), T(-1, 0, 1, 0)),
       solucion: [{ texto: 'Se quita el pedazo del medio, sin sus extremos: el −1 y el 1 no estaban en ⟨−1; 1⟩, así que se quedan.', ecuacion: ['[−4; −1] ∪ [1; 4]'] }],
       respuesta: [RES('[−4; −1] ∪ [1; 4]')] },
     { nivel: 2, titulo: 'Lo que queda afuera',
@@ -945,7 +954,7 @@
     { nivel: 3, titulo: 'Una diferencia',
       enunciado: ['Si ', IA('A'), ' = [−3; 4⟩ y ', IB('B'), ' = ⟨1; 6], ¿cuánto es A − B?'],
       alternativas: ['[−3; 1⟩', '[−3; 1]', '[4; 6]', '⟨1; 4⟩', '[−4; −2⟩'],
-      datos: [DD.menos, DD.corchete],
+      datos: [DD.menos, DD.corchete], figura: FIG2(T(-3, 1, 4, 0), T(1, 0, 6, 1), true),
       solucion: [
         { texto: 'A − B deja lo de A que no está en B. El 1 está en A y no en B, porque B empieza con ⟨: el 1 se queda.', ecuacion: ['A − B = [−3; 1]'] },
         { texto: ['La ', letra('A'), ' deja fuera al 1. La ', letra('C'), ' calcula B − A, y la ', letra('D'), ' calcula A ∩ B.'] },
@@ -965,7 +974,7 @@
     { nivel: 3, titulo: 'Contar en la intersección',
       enunciado: ['Si ', IA('A'), ' = ⟨−5; 3] y ', IB('B'), ' = [−1; 7⟩, ¿cuántos números enteros tiene A ∩ B?'],
       alternativas: ['5', '4', '11', '8', '3'],
-      datos: [DD.inter, DD.entero],
+      datos: [DD.inter, DD.entero], figura: FIG2(T(-5, 0, 3, 1), T(-1, 1, 7, 0), true),
       solucion: [
         { texto: 'Lo común va del −1 al 3, y los dos extremos entran.', ecuacion: ['A ∩ B = [−1; 3]', SEP, '3 − (−1) + 1 = 5'] },
         { texto: ['La ', letra('B'), ' solo resta los extremos: 3 − (−1) = 4. La ', letra('C'), ' cuenta los de A ∪ B.'] },
@@ -985,7 +994,7 @@
     { nivel: 3, titulo: 'Con complemento adentro',
       enunciado: ['Si ', IA('A'), ' = [0; 6] y ', IB('B'), ' = [2; 4], ¿cuánto es A ∩ B′?'],
       alternativas: ['[2; 4]', '[0; 2] ∪ [4; 6]', '[0; 2⟩ ∪ ⟨4; 6]', '⟨−∞; 2⟩ ∪ ⟨4; +∞⟩', '[0; 6]'],
-      datos: [DD.inter, DD.compl],
+      datos: [DD.inter, DD.compl], figura: FIG2(T(0, 1, 6, 1), T(2, 1, 4, 1), true),
       solucion: [
         { texto: 'B′ = ⟨−∞; 2⟩ ∪ ⟨4; +∞⟩. Lo común con A son los dos pedazos de A que quedan fuera de B.', ecuacion: ['A ∩ B′ = [0; 2⟩ ∪ ⟨4; 6]'] },
         { texto: ['La ', letra('A'), ' es A ∩ B. La ', letra('B'), ' deja el 2 y el 4, que están en B. La ', letra('D'), ' es solo B′.'] },
@@ -1001,12 +1010,12 @@
     { tipo: 'intervalo', a: -1, b: 3, ca: false, cb: true, color: 'o', fila: 3, rotulo: 'A' },
     ...trozos(B3(v), 'i', 2, 'B'),
     ...trozos(R3(v), 'f', 1, opTxt(v.op)),
-  ], `A = ⟨−1; 3], B = ${conjunto(B3(v))}; ${opTxt(v.op)} = ${conjunto(R3(v))}`, { filas: 3, color: 'o' });
+  ], `A = ⟨−1; 3], B = ${conjunto(B3(v))}; ${opTxt(v.op)} = ${conjunto(R3(v))}`, { filas: 3 });
   const PREDA = T(-1, false, 3, true), PREDB = T(3, false, 5, false);
   const pred3 = extra => recta(-3, 7, [
     { tipo: 'intervalo', a: -1, b: 3, ca: false, cb: true, color: 'o', fila: 3, rotulo: 'A' },
     { tipo: 'intervalo', a: 3, b: 5, ca: false, cb: false, color: 'i', fila: 2, rotulo: 'B' }, ...extra,
-  ], `A = ${trozo(PREDA)} y B = ${trozo(PREDB)}${extra.length ? '; el 3 está en A y no en B: A ∩ B = ∅' : ''}`, { filas: 3, color: 'o' });
+  ], `A = ${trozo(PREDA)} y B = ${trozo(PREDB)}${extra.length ? '; el 3 está en A y no en B: A ∩ B = ∅' : ''}`, { filas: 3 });
   const MIRA_B = T(2, true, 5, false);
   const intervalos = {
     id: 'intervalos',
@@ -1022,7 +1031,7 @@
       tarjetas: [
         { titulo: 'Dos talleres', texto: 'Un colegio ofrece dos talleres: dibujo admite de 12 a 16 años, y ajedrez, de 14 a 18. Quien tiene 15 años puede ir a los dos; quien tiene 13, solo a dibujo, y quien tiene 17, solo a ajedrez.',
           pieza: 'alg-reales', dibujo: { datos: { objeto: 'letreros', carteles: [{ titulo: 'DIBUJO', lineas: ['De 12 a 16 años'] }, { titulo: 'AJEDREZ', lineas: ['De 14 a 18 años'] }] }, estado: {} } },
-        { titulo: 'Cuatro operaciones', texto: 'A ∩ B junta lo que está en los dos, y A ∪ B lo que está en alguno. A − B, la diferencia de conjuntos, deja lo de A que no está en B; A′ es todo lo que no está en A.',
+        { titulo: 'Cuatro operaciones', texto: 'A ∩ B deja lo que está en los dos, y A ∪ B junta lo que está en alguno. A − B, la diferencia de conjuntos, deja lo de A que no está en B; A′ es todo lo que no está en A.',
           ecuacion: ['[12; 16] ∩ [14; 18] = [14; 16]'] },
         { titulo: 'Qué mirar al jugar', texto: 'En el juego, A queda fija y tú mueves el inicio m de B. Mira cómo cambia el resultado y qué pasa con cada extremo.' },
       ],
@@ -1048,7 +1057,7 @@
     },
     predice: {
       pregunta: ['Si ', IA('A'), ' = ⟨−1; 3] y ', IB('B'), ' = ⟨3; 5⟩, ¿cuánto es ', IA('A'), ' ∩ ', IB('B'), '?'],
-      datos: ['A ∩ B: los números que están en A y en B a la vez', 'A va de −1 a 3, y B, de 3 a 5'],
+      datos: ['A ∩ B: los números que están en A y en B a la vez', 'A va de −1 a 3, y B, de 3 a 5', '∅ es el conjunto vacío, sin ningún número; {3} es el conjunto que solo tiene al 3'],
       voz: 'Mira con cuidado el número donde se tocan.',
       opciones: [
         { id: 'c', texto: '∅', correcta: true },
@@ -1068,7 +1077,7 @@
         ...trozos(inter([A3], [MIRA_B]), 'f', 3, 'A ∩ B', 1),
         ...trozos(union([A3], [MIRA_B]), 'f', 2, 'A ∪ B', 2),
         ...trozos(menos([A3], [MIRA_B]), 'f', 1, 'A − B', 3),
-      ], 'A = ⟨−1; 3] y B = [2; 5⟩; A ∩ B = [2; 3], A ∪ B = ⟨−1; 5⟩ y A − B = ⟨−1; 2⟩', { filas: 5, color: 'o' }),
+      ], 'A = ⟨−1; 3] y B = [2; 5⟩; A ∩ B = [2; 3], A ∪ B = ⟨−1; 5⟩ y A − B = ⟨−1; 2⟩', { filas: 5 }),
       voz: 'Revisemos cada extremo con dos preguntas: ¿está en A? ¿Está en B?',
       pasos: [
         { estado: { corte: 1 }, texto: 'Con B = [2; 5⟩, lo común va del 2 al 3. El 2 está en los dos, y el 3 también.', ecuacion: ['A ∩ B = [2; 3]'] },
@@ -1080,13 +1089,13 @@
     regla: {
       texto: 'A ∩ B guarda los números que están en los dos, y A ∪ B los que están en alguno. A − B quita de A lo que está en B, y A′ es lo que no está en A. Cada extremo se decide aparte: entra si cumple la operación.',
       ecuacion: ['⟨−1; 3] ∩ [2; 5⟩ = ', { llave: ['[2; 3]'], nota: 'en los dos', color: 'c-f' }],
-      condicion: 'cada extremo se revisa aparte; si no queda ningún número, el resultado es ∅.',
+      condicion: 'A y B son conjuntos de números reales; si no queda ningún número, el resultado es ∅.',
       voz: 'Pregunta por cada extremo: ¿está en A? ¿Está en B?',
       dibujo: { pieza: 'recta', datos: recta(-4, 7, [
         { tipo: 'intervalo', a: -1, b: 3, ca: false, cb: true, color: 'o', fila: 3, rotulo: 'A' },
         { tipo: 'intervalo', a: 2, b: 5, ca: true, cb: false, color: 'i', fila: 2, rotulo: 'B' },
         { tipo: 'intervalo', a: 2, b: 3, ca: true, cb: true, color: 'f', fila: 1, rotulo: 'A ∩ B' },
-      ], 'A = ⟨−1; 3], B = [2; 5⟩ y A ∩ B = [2; 3]', { filas: 3, color: 'o' }), estado: {} },
+      ], 'A = ⟨−1; 3], B = [2; 5⟩ y A ∩ B = [2; 3]', { filas: 3 }), estado: {} },
     },
     resuelve: { pieza: 'recta', generar: s => resolverCaso(TIPOS3, s) },
     ahoraTu: { pieza: 'recta', voz: 'Pregunta por cada extremo si está en A y si está en B.', generar: s => ahoraCaso(TIPOS3, s) },
@@ -1112,7 +1121,9 @@
     const bien = k > 0 ? iv(f(vp), cp, f(vq), cq) : iv(f(vq), cq, f(vp), cp);
     const malas = k > 0 ? [
       { id: 'sin-m', texto: iv(f(k * p), cp, f(k * q), cq), error: 'TRE-SIN-M', siFuera: `Bien multiplicar los extremos por ${f(k)}. Pero falta sumar ${f(m)} a los dos: ${f(k * p)} + ${par(m)} = ${f(vp)}.` },
-      { id: 'un-extremo', texto: iv(f(vp), cp, f(k * q), cq), error: 'TRE-UN-EXTREMO', siFuera: `Bien el ${f(vp)}. Pero el ${f(m)} se suma también al otro extremo: ${f(k * q)} + ${par(m)} = ${f(vq)}.` },
+      // Suma m a un solo extremo: al de arriba si m es positivo y al de abajo si es negativo, para que el intervalo no quede al revés.
+      m > 0 ? { id: 'un-extremo', texto: iv(f(k * p), cp, f(vq), cq), error: 'TRE-UN-EXTREMO', siFuera: `Bien el ${f(vq)}. Pero el ${f(m)} se suma también al otro extremo: ${f(k * p)} + ${par(m)} = ${f(vp)}.` }
+        : { id: 'un-extremo', texto: iv(f(vp), cp, f(k * q), cq), error: 'TRE-UN-EXTREMO', siFuera: `Bien el ${f(vp)}. Pero el ${f(m)} se suma también al otro extremo: ${f(k * q)} + ${par(m)} = ${f(vq)}.` },
       { id: 'corchete', texto: iv(f(vp), !cp, f(vq), !cq), error: 'TRE-CORCHETE', siFuera: `Bien los números ${f(vp)} y ${f(vq)}. Pero con k positivo cada corchete se queda: el ${f(vp)} sale del ${f(p)}, que ${cp ? 'entra' : 'no entra'}.` },
     ] : [
       { id: 'sin-vuelta', texto: iv(f(vp), cp, f(vq), cq), error: 'TRE-SIN-VUELTA', siFuera: `Bien los números ${f(vp)} y ${f(vq)}. Pero ${f(vq)} es menor que ${f(vp)}, y un intervalo se escribe de menor a mayor.` },
@@ -1298,10 +1309,10 @@
   const X4 = T(1, true, 3, false);
   const R4 = v => (v.k === 0 ? [T(v.m, 1, v.m, 1)] : v.k > 0 ? [T(v.k + v.m, true, 3 * v.k + v.m, false)] : [T(3 * v.k + v.m, false, v.k + v.m, true)]);
   const juego4 = v => recta(-14, 14, [
-    { tipo: 'intervalo', a: 1, b: 3, ca: true, cb: false, color: 'o', fila: 2, rotulo: 'x' },
+    { tipo: 'intervalo', a: 1, b: 3, ca: true, cb: false, color: 'o', fila: 2, rotulo: '[1; 3⟩' },
     ...trozos(R4(v), 'f', 1, linTxt(v.k, v.m)),
   ], `x recorre [1; 3⟩; ${linTxt(v.k, v.m)} recorre ${conjunto(R4(v))}`, { filas: 2, cada: 4 });
-  const PRED4 = (extra, alt) => recta(0, 6, [{ tipo: 'intervalo', a: 2, b: 5, ca: true, cb: true, color: 'o', fila: 2, rotulo: 'x' }, ...extra], alt, { filas: 2 });
+  const PRED4 = (extra, alt) => recta(0, 6, [{ tipo: 'intervalo', a: 2, b: 5, ca: true, cb: true, color: 'o', fila: 2, rotulo: '[2; 5]' }, ...extra], alt, { filas: 2 });
   const acotar = {
     id: 'acotar',
     titulo: 'Dónde cae una expresión',
@@ -1329,7 +1340,7 @@
         bien: 'Listo: con k = −2, los extremos cambiaron de lugar con sus corchetes.',
       },
       voz: 'Prueba un k negativo y mira qué pasa con los corchetes.',
-      leyenda: [{ s: IX('x'), t: 'el número, que recorre [1; 3⟩' }, { s: RES('kx + m'), t: 'la expresión, con sus extremos' }, { s: 'k', t: 'el número que multiplica a x' }],
+      leyenda: [{ s: IX('[1; 3⟩'), t: 'el intervalo que recorre x' }, { s: RES('kx + m'), t: 'la expresión, con sus extremos' }, { s: 'k', t: 'el número que multiplica a x' }, { s: 'm', t: 'el número que se suma' }],
       controles: [
         { id: 'k', etiqueta: 'k =', min: -3, max: 3, paso: 1, inicio: 2, decimales: 0 },
         { id: 'm', etiqueta: 'm =', min: -4, max: 4, paso: 1, inicio: 0, decimales: 0 },
@@ -1356,8 +1367,8 @@
     },
     mira: {
       datos: recta(0, 1, [
-        { tipo: 'punto', x: 0.5, color: 'f', fila: 3, rotulo: 'x = 2', desde: 1 }, { tipo: 'punto', x: 0.2, color: 'f', fila: 3, rotulo: 'x = 5', desde: 1 },
-        { tipo: 'punto', x: 0.25, color: 'f', fila: 2, rotulo: 'x = 4', desde: 2 },
+        { tipo: 'punto', x: 0.5, color: 'f', fila: 3, rotulo: '1/2', desde: 1 }, { tipo: 'punto', x: 0.2, color: 'f', fila: 3, rotulo: '1/5', desde: 1 },
+        { tipo: 'punto', x: 0.25, color: 'f', fila: 2, rotulo: '1/4', desde: 2 },
         { tipo: 'intervalo', a: 0.2, b: 0.5, ca: true, cb: true, color: 'f', fila: 1, rotulo: '1/x', desde: 3 },
       ], 'Valores de 1/x en la recta de 0 a 1: 0,5 con x = 2, 0,25 con x = 4 y 0,2 con x = 5; 1/x recorre [0,2; 0,5]', { filas: 3, paso: 0.1, cada: 1, decimales: 1, variable: '1/x' }),
       voz: 'Probemos x en los extremos y en el medio.',
@@ -1369,7 +1380,7 @@
       ],
     },
     regla: {
-      texto: 'Si x está en un intervalo, kx + m está entre los valores de sus extremos. Con k positivo, el orden se queda; con k negativo, los extremos y sus corchetes cambian de lugar. Con 0 < p ≤ x ≤ q, el inverso 1/x va de 1/q a 1/p.',
+      texto: 'Si x está en un intervalo, kx + m está entre los valores de sus extremos. Con k positivo, el orden se queda; con k negativo, los extremos y sus corchetes cambian de lugar. Entre positivos, el inverso 1/x baja cuando x crece: el extremo mayor de x da el menor de 1/x.',
       ecuacion: ['2 ≤ x ≤ 5  ⇒  ', { llave: ['1/5 ≤ 1/x ≤ 1/2'], nota: 'se da vuelta', color: 'c-f' }],
       condicion: 'para 1/x, el intervalo de x no contiene el 0.',
       voz: 'Calcula en cada extremo y escribe de menor a mayor.',
@@ -1427,7 +1438,7 @@
       pregunta: ['¿Cuál es el supremo de ', SS('S'), ` = ${S}?`],
       datos: [DD.cota, DD.supremo],
       opciones: distintas(ops),
-      solucion: { texto: `Ningún elemento de S supera a ${f(sup)}, y cualquier número menor sí queda por debajo de ${sup === c ? `el ${f(c)}` : 'algún elemento de S'}.`, ecuacion: [`sup S = ${f(sup)}`] },
+      solucion: { texto: `Ningún elemento de S supera a ${f(sup)}, y cualquier número menor sí queda por debajo ${sup === c ? `del ${f(c)}` : 'de algún elemento de S'}.`, ecuacion: [`sup S = ${f(sup)}`] },
       pasos: [
         { tipo: 'pide', texto: 'Piden la menor de las cotas superiores de S.' },
         { tipo: 'datos', texto: `S junta el intervalo ${trozo(A)} y el número ${f(c)}.` },
@@ -1528,7 +1539,7 @@
       respuesta: [RES('5'), ', y S no tiene máximo.'] },
     { nivel: 2, titulo: 'Un conjunto sin techo',
       enunciado: ['¿Tiene alguna cota superior ', SS('S'), ' = ⟨0; +∞⟩?'], datos: [DD.cota, DD.infinito],
-      solucion: [{ texto: 'Si k es positivo, k + 1 está en S y supera a k; si no lo es, el 1 está en S y lo supera. Ningún número es cota superior.' }],
+      solucion: [{ texto: 'Prueba con cualquier número. Si es positivo, ese número más 1 está en S y lo supera. Si es 0 o negativo, el 1 está en S y lo supera. Ningún número es cota superior.' }],
       respuesta: [RES('No'), ': S no es acotado.'] },
     { nivel: 2, titulo: 'Ínfimo y mínimo',
       enunciado: ['¿Cuál es el ínfimo de ', SS('S'), ' = ⟨2; 7]? ¿Tiene mínimo?'], datos: ['El ínfimo de S es la mayor de sus cotas inferiores', 'El mínimo es el menor elemento de S'],
@@ -1591,10 +1602,12 @@
   ];
 
   const sup5 = v => Math.max(v.b, v.c);
+  // b y c llevan su letra sobre su punto (el lector en frío del 23 dic no sabía cuál círculo era cuál); S va escrito arriba.
   const juego5 = v => recta(-1, 7, [
-    ...trozos(union([T(0, 1, v.b, 1)], [T(v.c, 1, v.c, 1)]), 'o', 2, 'S'),
+    ...trozos(union([T(0, 1, v.b, 1)], [T(v.c, 1, v.c, 1)]), 'o', 2, ''),
+    { tipo: 'punto', x: v.b, color: 'o', fila: 2, rotulo: 'b' }, { tipo: 'punto', x: v.c, color: 'o', fila: 2, rotulo: v.c === v.b ? '' : 'c' },
     { tipo: 'intervalo', a: sup5(v), b: null, ca: true, color: 'i', fila: 1, rotulo: 'cotas' },
-  ], `S = ${conjunto(union([T(0, 1, v.b, 1)], [T(v.c, 1, v.c, 1)]))}; las cotas superiores empiezan en ${f(sup5(v))}`, { filas: 2 });
+  ], `S = ${conjunto(union([T(0, 1, v.b, 1)], [T(v.c, 1, v.c, 1)]))}; las cotas superiores empiezan en ${f(sup5(v))}`, { filas: 2, enunciado: [[`S = [0; ${f(v.b)}] ∪ {${f(v.c)}}`, 'o']] });
   const pred5 = extra => recta(0.8, 1.05, [{ tipo: 'intervalo', a: null, b: 1, cb: false, color: 'o', fila: 2, rotulo: '⟨0; 1⟩ visto de cerca' }, ...extra],
     extra.length ? 'Entre 0,99 y 1 hay otro número del intervalo: 0,995' : 'El final del intervalo ⟨0; 1⟩, visto de cerca', { filas: 2, paso: 0.05, cada: 1, decimales: 2 });
   const XS = [0.8, 0.9, 0.95, 0.975];
@@ -1611,7 +1624,7 @@
       tarjetas: [
         { titulo: 'Las tiras de cinta', texto: 'En una mercería, cada tira de cinta mide menos de 1 m. Ninguna supera 1 m, ni 1,5 m, ni 2 m: cada uno de esos números es una cota superior de los largos, porque queda por encima de todos.',
           pieza: 'alg-reales', dibujo: { datos: { objeto: 'cinta', rotulo: 'Tira: menos de 1 m' }, estado: {} } },
-        { titulo: 'Supremo y máximo', texto: 'Una cota superior de S es un número que ningún elemento de S supera. La menor de ellas es el supremo. El máximo es el mayor elemento de S, y tiene que estar en S.',
+        { titulo: 'Supremo y máximo', texto: 'Una cota superior de S es un número que ningún elemento de S supera. La menor de ellas es el supremo, que se escribe sup S. El máximo, máx S, es el mayor elemento de S, y tiene que estar en S.',
           ecuacion: ['S = [0; 3]  ⇒  sup S = máx S = 3'] },
         { titulo: 'Qué mirar al jugar', texto: 'En el juego, S junta el tramo [0; b] y un número suelto c. Mira dónde empiezan las cotas superiores, en turquesa, cuando mueves cada uno.' },
       ],
@@ -1627,7 +1640,7 @@
       voz: 'Mira qué elemento de S queda más a la derecha.',
       leyenda: [{ s: SS('S'), t: 'el conjunto [0; b] ∪ {c}' }, { s: CS('cotas'), t: 'las cotas superiores de S' }],
       controles: [
-        { id: 'b', etiqueta: 'b =', color: 'c-o', min: 1, max: 5, paso: 1, inicio: 2, decimales: 0 },
+        { id: 'b', etiqueta: 'b =', color: 'c-o', min: 1, max: 5, paso: 1, inicio: 3, decimales: 0 },
         { id: 'c', etiqueta: 'c =', color: 'c-o', min: 0, max: 6, paso: 1, inicio: 1, decimales: 0 },
       ],
       dibujo: v => ({ datos: juego5(v), estado: {} }),
@@ -1640,7 +1653,7 @@
     },
     predice: {
       pregunta: ['¿Cuál es el mayor elemento del intervalo ', SS('⟨0; 1⟩'), '?'],
-      datos: ['El mayor elemento tiene que estar en el intervalo', 'El 1 lleva ⟩'],
+      datos: ['El mayor elemento tiene que estar en el intervalo', 'El 1 lleva ⟩: no está en el intervalo'],
       voz: 'Piensa si hay otro número del intervalo más cerca del 1.',
       opciones: [
         { id: 'c', texto: 'No tiene mayor elemento', correcta: true },
@@ -1686,7 +1699,7 @@
     x: 'un número real cualquiera; en los juegos, el número que recorre un intervalo',
     a: 'el primer número que se compara; en un intervalo, el extremo izquierdo',
     b: 'el segundo número que se compara; en un intervalo, el extremo derecho',
-    c: 'otro número, que se compara con d', d: 'otro número, que se compara con c',
+    c: 'otro número, que se compara o se suma; en la idea 5, el número suelto del conjunto S', d: 'otro número, que se compara con c',
     k: 'el factor que multiplica', m: 'el número que se suma',
     p: 'un número conocido, como un extremo; en el ejemplo del mercado, el precio de la papa',
     q: 'un número conocido, como un extremo; en el ejemplo del mercado, el precio del olluco',
@@ -1773,7 +1786,7 @@
   const rectaDosI = val => {
     const { LI, LJ, R } = dosI(val);
     return recta(-5, 7, [...trozos(LI, 'o', 3, `A = ${conjunto(LI)}`), ...trozos(LJ, 'i', 2, `B = ${conjunto(LJ)}`), ...trozos(R, 'f', 1, val.op === '−' ? 'A − B' : `A ${val.op} B`)],
-      `A = ${conjunto(LI)}, B = ${conjunto(LJ)}; A ${val.op} B = ${conjunto(R)}`, { filas: 3, color: 'o' });
+      `A = ${conjunto(LI)}, B = ${conjunto(LJ)}; A ${val.op} B = ${conjunto(R)}`, { filas: 3 });
   };
   const extremoDe = (id, color, fila, etiqueta) => ({
     id: id.replace(/\d/, m => `-${m}`), etiqueta, color,
@@ -1787,7 +1800,7 @@
       { tipo: 'intervalo', a: val.p, b: val.q, ca: cp, cb: cq, color: 'o', rotulo: 'S', fila: 1 },
       { tipo: 'intervalo', a: null, b: val.p, cb: true, color: null, rotulo: 'cotas inferiores', fila: 2 },
       { tipo: 'intervalo', a: val.q, b: null, ca: true, color: 'i', rotulo: 'cotas superiores', fila: 2 },
-    ], `S = ${trozo(T(val.p, cp, val.q, cq))}: ínfimo ${f(val.p)}, supremo ${f(val.q)}`, { filas: 2, color: 'o' });
+    ], `S = ${trozo(T(val.p, cp, val.q, cq))}: ínfimo ${f(val.p)}, supremo ${f(val.q)}`, { filas: 2 });
   };
   // Mesa 3 (sin idea: «Más mesas del tema»): la tabla de una operación inventada. Su idea salió de la unidad (la enseña
   // Diagramas de flujo, de RM); la mesa se queda para jugar. Las reglas se definen en los reales y la tabla de 0 a 3 es
