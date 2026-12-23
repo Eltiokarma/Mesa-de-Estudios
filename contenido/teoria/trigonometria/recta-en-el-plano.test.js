@@ -196,3 +196,50 @@ test('un color por magnitud: horizontal turquesa, vertical naranja, ángulos car
   const d = R.escena({ caso: 'teleferico', dx: 5, dy: 2 }).datos, col = id => d.rotulos.find(x => x.id === id).color;
   assert.deepEqual(['dx', 'dy', 'm', 'theta'].map(col), ['c-i', 'c-o', 'c-f', 'c-h']);
 });
+
+// ---- Auditoría del 23 dic (rutinas/auditoria/trigonometria.recta-en-el-plano.md) ----
+test('Predice no trae la fórmula de su regla (contrato, punto 13)', () => {
+  const datos = id => idea(id).predice.datos.map(plano).join(' | ');
+  assert.ok(!/raíz|cuadrados/.test(datos('distancia')), datos('distancia'));
+  assert.ok(!/mitad|valor absoluto|Área/.test(datos('baricentro-area')), datos('baricentro-area'));
+});
+
+test('un código de error nombra un solo error: quien da el avance sin sumarlo al punto de partida es SOLO-AVANCE', () => {
+  const porCodigo = {};
+  for (const i of def.ideas) {
+    for (let s = 0; s < 200; s++) for (const o of i.ahoraTu.generar(s).opciones.filter(x => !x.correcta)) {
+      const e = plano(o.siFuera);
+      assert.equal(/falta sumar(lo a)? (la|las) (x|y|coordenadas) de/.test(e), o.error === 'SOLO-AVANCE', `${i.id} ${s} ${o.id} (${o.error}): ${e}`);
+      (porCodigo[o.error] = porCodigo[o.error] || new Set()).add(o.id);
+    }
+    for (const o of i.mundo.pregunta.opciones.filter(x => !x.correcta)) (porCodigo[o.error] = porCodigo[o.error] || new Set()).add(`mundo-${i.id}-${o.id}`);
+  }
+  // Antes, DIST-SUMA cubría siete errores distintos (un cateto, un tramo, el camino directo…) y AREA-CAJA, seis.
+  for (const [c, ids] of Object.entries(porCodigo)) assert.ok(ids.size <= 3, `${c} se usa para ${ids.size} distractores distintos: ${[...ids].join(', ')}`);
+  assert.deepEqual([...porCodigo['DIST-UN-CATETO']].sort(), ['mundo-distancia-lado', 'uno']);
+});
+
+test('«El dibujo no está a escala» solo va donde hay dibujo', () => {
+  for (const i of def.ideas) i.ejemplos.forEach((e, k) => assert.equal(e.datos.some(d => /dibujo/.test(plano(d))), !!e.figura, `${i.id}, ejemplo ${k + 1}`));
+});
+
+test('la solución no repite una fracción que ya está escrita («4/3 = 4/3»)', () => {
+  const i = idea('pendiente');
+  for (let s = 0; s < 200; s++) for (const c of [i.ahoraTu.generar(s), i.resuelve.generar(s)]) {
+    const t = (c.solucion ? [c.solucion.ecuacion] : c.pasos.map(p => p.ecuacion)).filter(Boolean).map(plano).join(' ; ').replace(/[\s()]/g, '');
+    assert.ok(!/=(−?\d+\/\d+)=\1(;|$)/.test(t), `${s}: ${t}`);
+  }
+});
+
+test('lector, ronda 1: si la cuenta usa tan 45° = 1, los Datos lo traen; Mira tiene su propia voz', () => {
+  for (const i of def.ideas) {
+    const casos = i.ejemplos.map(e => ({ t: [e.enunciado, ...(e.pasos || []).flatMap(p => [p.texto, p.ecuacion])], d: e.datos }));
+    for (let s = 0; s < 200; s++) for (const c of [i.ahoraTu.generar(s), i.resuelve.generar(s)]) casos.push({ t: [c.pregunta], d: c.datos });
+    for (const c of casos) {
+      const t = c.t.filter(Boolean).map(plano).join(' '), d = c.d.map(plano).join(' | ');
+      // El ejemplo que pregunta justo cuánto vale tan 45° no lo trae: sería dar la respuesta.
+      if (/inclinación (es )?de (45|135)°|tan 135°|era de 45°/.test(t) && !/inclinación de 45°\. ¿Cuál es su pendiente\?/.test(t)) assert.ok(/tan 45° = 1/.test(d), `${i.id}: ${t.slice(0, 90)} → ${d}`);
+    }
+    assert.ok(i.mira.voz && !/conservando/.test(i.mira.voz), i.id);
+  }
+});

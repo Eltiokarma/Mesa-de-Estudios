@@ -11596,7 +11596,8 @@
     "/plantillas/geometria-analitica/papel.json"
    ],
    "rehacer": [
-    "geometria.geometria-analitica"
+    "geometria.geometria-analitica",
+    "trigonometria.recta-en-el-plano"
    ]
   },
   "geometria-analitica-practica": {

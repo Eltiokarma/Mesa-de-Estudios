@@ -150,3 +150,21 @@ test('papel: 8 problemas de las seis ideas, cada uno con sus datos', () => {
   const ideas = new Set(papel.problemas.map((q, k) => gen.generar(`papel-${k + 1}`)._datos.idea));
   assert.equal(ideas.size, 6);
 });
+
+// Auditoría del 23 dic: un código nombra un solo error (antes DIST-SIGNO era también «falta el otro avance» y AREA-CAJA,
+// «falta el otro triángulo»).
+test('códigos de error: el que da el avance sin sumarlo es SOLO-AVANCE, y ningún código junta errores de dos ideas', () => {
+  const ideas = {};
+  for (let s = 0; s < 2000; s++) {
+    const p = gen.generar(s);
+    for (const a of p.alternativas.filter(x => !x.correcta)) {
+      const e = a.error.explicacion;
+      assert.equal(/falta sumarlo a/.test(e), a.error.id === 'SOLO-AVANCE', `semilla ${s} (${a.error.id}): ${e}`);
+      if (/falta el otro|falta el lado/.test(e)) assert.match(a.error.id, /^(DIST-UN-CATETO|DIST-UN-TRAMO|AREA-UN-TRIANGULO)$/, `semilla ${s}: ${e}`);
+      (ideas[a.error.id] = ideas[a.error.id] || new Set()).add(p._datos.idea);
+    }
+  }
+  // Los códigos de una familia se quedan en su idea, salvo los que nombran un error que no depende del tema.
+  const comunes = /^(SOLO-AVANCE|DIV-MEDIO|PEND-SIGNO|PEND-INVERSA|ECU-B-PUNTO|ECU-SIGNO|PAR-PERP|PERP-SIGNO)$/;
+  for (const [c, l] of Object.entries(ideas)) assert.ok(l.size === 1 || comunes.test(c), `${c} sale en ${[...l].join(', ')}`);
+});

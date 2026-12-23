@@ -14,7 +14,8 @@
  *
  * Colores, solo en la solución y los de la teoría: lo horizontal turquesa (x: i), lo vertical naranja (y: o), los ángulos
  * carmín (h: h) y lo pedido violeta (p: f). Datos (contrato, punto 13): definiciones y reglas, nunca el paso hecho.
- * Errores: los códigos son los de la teoría, hipótesis sin medir. La práctica no repite ninguna Predice de la unidad.
+ * Errores: los códigos son los de la teoría, hipótesis sin medir, y cada uno nombra un solo error (auditoría del 23 dic).
+ * La práctica no repite ninguna Predice de la unidad.
  * Cuentas rehechas por otro camino en generador.test.js.
  */
 (function (root, fabrica) {
@@ -164,9 +165,9 @@
       errores: [
         en('DIST-SUMA', p + q, `hallar los avances ${f(p)} y ${f(q)}`, 'se sumaron, y eso mide el camino por las calles'),
         en('DIST-SIN-RAIZ', d * d, 'sumar los cuadrados', 'falta sacar la raíz'),
-        en('DIST-SUMA', Math.abs(p - q), `hallar los avances ${f(p)} y ${f(q)}`, 'se restaron entre sí'),
-        en('DIST-SIGNO', Math.max(p, q), 'hallar un avance', 'falta el otro'),
-        en('DIST-SIGNO', Math.min(p, q), 'hallar un avance', 'falta el otro'),
+        en('DIST-RESTA', Math.abs(p - q), `hallar los avances ${f(p)} y ${f(q)}`, 'se restaron entre sí'),
+        en('DIST-UN-CATETO', Math.max(p, q), 'hallar un avance', 'falta el otro'),
+        en('DIST-UN-CATETO', Math.min(p, q), 'hallar un avance', 'falta el otro'),
       ],
       solucion: [['Los avances miden ', Tx(f(p)), ' y ', Ty(f(q)), `, y ${f(p)}² + ${f(q)}² = ${f(d * d)}.`], ['La distancia es ', Tp(f(d)), ` ${u}.`]], _datos: { A, B },
     };
@@ -177,10 +178,10 @@
       enunciado: [`Una chacra triangular tiene sus esquinas en ${pt(...A)}, ${pt(...B)} y ${pt(...C)}, con las coordenadas en metros.`], pregunta: ['¿Cuánto mide el cerco que la rodea?'], datos: [D.dist], correcta: 2 * d + 2 * p, despues: ' m',
       errores: [
         en('DIST-SUMA', 4 * p + 2 * q, 'sumar los tres lados', 'en los lados inclinados se sumaron los avances, y falta usar Pitágoras'),
-        en('DIST-SIGNO', 2 * d, 'hallar los dos lados inclinados', 'falta el lado horizontal'),
-        en('DIST-SIGNO', d + 2 * p, 'hallar un lado inclinado y el horizontal', 'falta el otro lado inclinado'),
+        en('DIST-UN-TRAMO', 2 * d, 'hallar los dos lados inclinados', 'falta el lado horizontal'),
+        en('DIST-UN-TRAMO', d + 2 * p, 'hallar un lado inclinado y el horizontal', 'falta el otro lado inclinado'),
         en('DIST-SUMA', 2 * p + 2 * q, `usar los avances ${f(p)} y ${f(q)}`, 'los lados inclinados miden más que cualquiera de los dos'),
-        en('DIST-SUMA', p * q, 'usar la base y la altura', 'eso es el área, y el cerco es el perímetro'),
+        en('PERIM-AREA', p * q, 'usar la base y la altura', 'eso es el área, y el cerco es el perímetro'),
       ],
       solucion: [['El lado horizontal mide ', Tx(f(2 * p)), `. Cada lado inclinado mide √(${f(p)}² + ${f(q)}²) = ${f(d)}.`], [`${f(2 * p)} + ${f(d)} + ${f(d)} = `, Tp(f(2 * d + 2 * p)), ' m.']], _datos: { A, B, C },
     };
@@ -193,9 +194,9 @@
       errores: [
         en('DIV-MEDIO', (a + c) / 2, 'buscar un punto entre las dos casas', 'esa es la x del punto medio, que no está sobre el eje x'),
         en('DIST-SIGNO', -t, 'igualar las dos distancias', 'la x salió con el signo cambiado'),
-        en('DIST-SIGNO', n / (c - a), 'igualar las dos distancias', 'falta dividir entre 2'),
-        en('DIST-SUMA', c + a, 'usar las x de las dos casas', 'sumarlas no toma en cuenta las y'),
-        en('DIST-SUMA', c - a, 'hallar el avance horizontal', 'esa es la separación de las casas, no un lugar del eje'),
+        en('EQUI-SIN-DIVIDIR', n / (c - a), 'igualar las dos distancias', 'falta dividir entre 2'),
+        en('EQUI-SOLO-X', c + a, 'usar las x de las dos casas', 'sumarlas no toma en cuenta las y'),
+        en('EQUI-SOLO-X', c - a, 'hallar el avance horizontal', 'esa es la separación de las casas, no un lugar del eje'),
         en('DIST-SIGNO', (c * c - a * a - d * d + b * b) / (2 * (c - a)), 'igualar los cuadrados de las distancias', 'los cuadrados de las y se restaron al revés'),
       ],
       solucion: [[`El poste está en (x; 0). Los cuadrados de las distancias son iguales: (x${mas(-a)})² + ${f(b * b)} = (x${mas(-c)})² + ${f(d * d)}.`], [`Al desarrollar, los x² se cancelan y queda ${f(2 * (c - a))}x = ${f(n)}. Entonces x = `, Tp(f(t)), '.']], _datos: { a, b, c, d },
@@ -209,10 +210,10 @@
       enunciado: [`M${pt(...M)} es el punto medio de AB, y A es ${pt(...A)}.`], pregunta: ['¿Cuáles son las coordenadas de B?'], datos: [D.medio], correcta: pt(...B),
       errores: [
         (A[0] + M[0]) % 2 === 0 && (A[1] + M[1]) % 2 === 0 ? et('DIV-MEDIO', pt((A[0] + M[0]) / 2, (A[1] + M[1]) / 2), 'usar un promedio', 'se promediaron A y M, y el punto medio ya es M') : null,
-        et('DIV-MEDIO', pt(M[0] - A[0], M[1] - A[1]), 'hallar cuánto se avanza de A a M', 'falta sumarlo a M'),
-        et('DIV-MEDIO', pt(2 * A[0] - M[0], 2 * A[1] - M[1]), 'repetir el mismo avance', 'se repitió desde A hacia el lado contrario'),
-        et('DIV-MEDIO', pt(B[0], 2 * M[1] + A[1]), 'hallar la x de B', 'en la y se sumó la de A en lugar de restarla'),
-        et('DIV-MEDIO', pt(2 * M[0] + A[0], B[1]), 'hallar la y de B', 'en la x se sumó la de A en lugar de restarla'),
+        et('SOLO-AVANCE', pt(M[0] - A[0], M[1] - A[1]), 'hallar cuánto se avanza de A a M', 'falta sumarlo a M'),
+        et('EXT-LADO-CONTRARIO', pt(2 * A[0] - M[0], 2 * A[1] - M[1]), 'repetir el mismo avance', 'se repitió desde A hacia el lado contrario'),
+        et('EXT-SIGNO', pt(B[0], 2 * M[1] + A[1]), 'hallar la x de B', 'en la y se sumó la de A en lugar de restarla'),
+        et('EXT-SIGNO', pt(2 * M[0] + A[0], B[1]), 'hallar la y de B', 'en la x se sumó la de A en lugar de restarla'),
       ],
       solucion: [['De A a M la x cambia ', Tx(f(M[0] - A[0])), ' y la y, ', Ty(f(M[1] - A[1])), '.'], ['De M a B cambian lo mismo: B = ', Tp(pt(...B)), '.']], _datos: { A, M },
     };
@@ -226,7 +227,7 @@
       errores: [
         et('DIV-PESOS', pt(A[0] + q * a, A[1] + q * b), `partir el segmento en ${n}`, `los números de la razón se cambiaron: ese punto deja ${q} partes del lado de A`),
         n % 2 === 0 || (Number.isInteger((A[0] + B[0]) / 2) && Number.isInteger((A[1] + B[1]) / 2)) ? et('DIV-MEDIO', pt((A[0] + B[0]) / 2, (A[1] + B[1]) / 2), 'promediar los extremos', 'ese es el punto medio, y los dos tramos no son iguales') : null,
-        et('DIV-TERCIO', pt(p * a, p * b), 'hallar el avance desde A', 'falta sumarlo a las coordenadas de A'),
+        et('SOLO-AVANCE', pt(p * a, p * b), 'hallar el avance desde A', 'falta sumarlo a las coordenadas de A'),
         et('DIV-PESOS', pt(X[0], A[1] + q * b), 'hallar la x de P', 'en la y se cambiaron los números de la razón'),
         et('DIV-PESOS', pt(A[0] + q * a, X[1]), 'hallar la y de P', 'en la x se cambiaron los números de la razón'),
       ],
@@ -238,11 +239,11 @@
     return {
       enunciado: [`P${pt(...X)} está en el segmento AB, con A${pt(...A)} y AP : PB = ${p} : ${q}.`], pregunta: ['¿Cuáles son las coordenadas de B?'], datos: [D.razon], correcta: pt(...B),
       errores: [
-        et('DIV-PESOS', pt(X[0] + p * a, X[1] + p * b), 'seguir más allá de P', 'se avanzó lo mismo que de A a P, y los dos tramos no son iguales'),
-        et('DIV-PESOS', pt(A[0] + q * a, A[1] + q * b), `hallar que cada parte avanza (${f(a)}; ${f(b)})`, `las ${q} partes se contaron desde A, y van desde P`),
-        et('DIV-PESOS', pt(X[0] + n * a, X[1] + n * b), `hallar que cada parte avanza (${f(a)}; ${f(b)})`, `las ${n} partes se contaron desde P, y van desde A`),
-        et('DIV-TERCIO', pt(X[0] + a, X[1] + b), 'avanzar desde P', `se avanzó una sola parte, y son ${q}`),
-        et('DIV-TERCIO', pt(q * a, q * b), 'hallar el avance de P a B', 'falta sumarlo a las coordenadas de P'),
+        et('DIV-MEDIO', pt(X[0] + p * a, X[1] + p * b), 'seguir más allá de P', 'se avanzó lo mismo que de A a P, y los dos tramos no son iguales'),
+        et('DIV-DESDE-OTRO', pt(A[0] + q * a, A[1] + q * b), `hallar que cada parte avanza (${f(a)}; ${f(b)})`, `las ${q} partes se contaron desde A, y van desde P`),
+        et('DIV-DESDE-OTRO', pt(X[0] + n * a, X[1] + n * b), `hallar que cada parte avanza (${f(a)}; ${f(b)})`, `las ${n} partes se contaron desde P, y van desde A`),
+        et('DIV-UNA-PARTE', pt(X[0] + a, X[1] + b), 'avanzar desde P', `se avanzó una sola parte, y son ${q}`),
+        et('SOLO-AVANCE', pt(q * a, q * b), 'hallar el avance de P a B', 'falta sumarlo a las coordenadas de P'),
       ],
       solucion: [[`De A a P hay ${p} ${p === 1 ? 'parte' : 'partes'}. Cada parte avanza `, Tx(f(a)), ' en x y ', Ty(f(b)), ' en y.'], [`De P a B hay ${q} ${q === 1 ? 'parte' : 'partes'} más: B = `, Tp(pt(...B)), '.']], _datos: { A, X, p, q },
     };
@@ -277,7 +278,7 @@
         en('AREA-CAJA', caja / 2, 'tomar la mitad de un rectángulo', 'eso vale solo si un lado del triángulo es un lado del rectángulo'),
         en('AREA-CRUZ', Math.abs(u[0] * w[1] + w[0] * u[1]) / 2, 'multiplicar en cruz y tomar la mitad', 'los productos se sumaron, y se restan'),
         en('AREA-CRUZ', Math.abs(u[0] * w[1]) / 2, 'multiplicar en cruz y tomar la mitad', 'falta restar el otro producto'),
-        en('AREA-MITAD', S / 2, 'restar los productos cruzados', 'se tomó la mitad dos veces'),
+        en('AREA-MITAD-DOBLE', S / 2, 'restar los productos cruzados', 'se tomó la mitad dos veces'),
       ].filter(e => e && e.valor > 0),
       solucion: [['Desde el primer vértice, los lados avanzan ', `${pt(...u)} y ${pt(...w)}.`], [`${f(u[0])} · ${par(w[1])} − ${par(w[0])} · ${par(u[1])} = ${f(d)}. La mitad de ${f(Math.abs(d))} es `, Tp(f(S)), ' m².']], _datos: { V },
     };
@@ -290,10 +291,10 @@
       enunciado: [`Un lote tiene cuatro esquinas. En orden, son ${pt(...A)}, ${pt(...B)}, ${pt(...C)} y ${pt(...E)}, con las coordenadas en metros.`], pregunta: ['¿Cuál es su área?'], datos: [D.area, D.diag], correcta: S, despues: ' m²',
       errores: [
         en('AREA-MITAD', 2 * S, 'sumar los dos determinantes', 'falta tomar la mitad'),
-        en('AREA-CAJA', d1 / 2, 'hallar el área de un triángulo', 'falta el otro lado de la diagonal'),
-        en('AREA-CAJA', d2 / 2, 'hallar el área de un triángulo', 'falta el otro lado de la diagonal'),
+        en('AREA-UN-TRIANGULO', d1 / 2, 'hallar el área de un triángulo', 'falta el otro lado de la diagonal'),
+        en('AREA-UN-TRIANGULO', d2 / 2, 'hallar el área de un triángulo', 'falta el otro lado de la diagonal'),
         en('AREA-CAJA', caja, 'encerrar el lote en un rectángulo', 'el lote no lo llena'),
-        en('AREA-SIN-ABS', Math.abs(d1 - d2) / 2, 'partir el lote en dos triángulos', 'las áreas se restaron, y se suman'),
+        en('AREA-RESTA', Math.abs(d1 - d2) / 2, 'partir el lote en dos triángulos', 'las áreas se restaron, y se suman'),
       ],
       solucion: [[`Una diagonal lo parte en dos triángulos. Sus determinantes, desde ${pt(...A)}, son ${f(d1)} y ${f(d2)}.`], [`(${f(d1)} + ${f(d2)}) ÷ 2 = `, Tp(f(S)), ' m².']], _datos: { V: [A, B, C, E] },
     };
@@ -311,9 +312,9 @@
         et('PEND-SIGNO', gr(180 - t), `hallar el ángulo agudo de ${gr(ag)}`, `con pendiente ${t > 90 ? 'negativa la recta baja' : 'positiva la recta sube'}, y en ese ángulo pasa lo contrario`),
         t > 90 ? et('INCL-NEGATIVA', gr(-ag), `hallar el ángulo agudo de ${gr(ag)}`, 'la inclinación va de 0° a 180° y nunca es negativa') : null,
         ag !== 45 ? et('INCL-COMPLEMENTO', gr(t > 90 ? 90 + ag : 90 - ag), 'buscar una tangente conocida', 'ese ángulo tiene la tangente inversa') : null,
-        et('INCL-COMPLEMENTO', gr(90), 'pensar en un ángulo', 'solo una recta vertical tiene esa inclinación'),
-        ag !== 45 ? et('INCL-PROPORCIONAL', gr(t > 90 ? 135 : 45), 'fijarse en el signo', 'con esa inclinación la pendiente es 1 o −1') : et('INCL-PROPORCIONAL', gr(t > 90 ? 179 : 1), 'fijarse en el signo', 'la pendiente se tomó como si fueran grados'),
-        ag === 45 ? et('INCL-COMPLEMENTO', gr(t > 90 ? 120 : 60), 'fijarse en el signo', 'el tamaño de esa tangente es √3') : null,
+        et('INCL-RECTO', gr(90), 'pensar en un ángulo', 'solo una recta vertical tiene esa inclinación'),
+        ag !== 45 ? et('INCL-OTRA-TANGENTE', gr(t > 90 ? 135 : 45), 'fijarse en el signo', 'con esa inclinación la pendiente es 1 o −1') : et('PEND-GRADOS', gr(t > 90 ? 179 : 1), 'fijarse en el signo', 'la pendiente se tomó como si fueran grados'),
+        ag === 45 ? et('INCL-OTRA-TANGENTE', gr(t > 90 ? 120 : 60), 'fijarse en el signo', 'el tamaño de esa tangente es √3') : null,
       ],
       solucion: [[`El ángulo agudo con tangente ${m.replace('−', '')} es ${gr(ag)}.`], t > 90 ? [`Como la pendiente es negativa, la inclinación es 180° − ${gr(ag)} = `, Th(gr(t)), '.'] : ['La pendiente es positiva, así que la inclinación es ', Th(gr(t)), '.']], _datos: { m, t },
     };
@@ -326,9 +327,9 @@
       errores: [
         et('PEND-SIGNO', gr(180 - t), 'hallar el tamaño de la pendiente', `se perdió su signo: de A a B la recta ${w > 0 ? 'sube' : 'baja'}`),
         t > 90 ? et('INCL-NEGATIVA', gr(-ag), `hallar la pendiente, ${m}`, 'la inclinación va de 0° a 180° y nunca es negativa') : null,
-        ap ? et('PEND-INVERSA', gr(t > 90 ? 90 + ag : 90 - ag), 'usar los dos avances', 'se dividió el horizontal entre el vertical') : et('INCL-PROPORCIONAL', gr(t > 90 ? 120 : 60), 'fijarse en el signo', 'el tamaño de esa tangente es √3'),
-        et('INCL-COMPLEMENTO', gr(90), 'pensar en un ángulo', 'solo una recta vertical tiene esa inclinación'),
-        !ap ? et('INCL-COMPLEMENTO', gr(t > 90 ? 150 : 30), 'fijarse en el signo', 'el tamaño de esa tangente es √3/3') : et('INCL-PROPORCIONAL', gr(t > 90 ? 135 : 45), 'fijarse en el signo', 'en esa inclinación los dos avances son iguales'),
+        ap ? et('PEND-INVERSA', gr(t > 90 ? 90 + ag : 90 - ag), 'usar los dos avances', 'se dividió el horizontal entre el vertical') : et('INCL-OTRA-TANGENTE', gr(t > 90 ? 120 : 60), 'fijarse en el signo', 'el tamaño de esa tangente es √3'),
+        et('INCL-RECTO', gr(90), 'pensar en un ángulo', 'solo una recta vertical tiene esa inclinación'),
+        !ap ? et('INCL-OTRA-TANGENTE', gr(t > 90 ? 150 : 30), 'fijarse en el signo', 'el tamaño de esa tangente es √3/3') : et('INCL-OTRA-TANGENTE', gr(t > 90 ? 135 : 45), 'fijarse en el signo', 'en esa inclinación los dos avances son iguales'),
       ],
       solucion: [['La pendiente es ', Ty(f(k * w)), ' ÷ ', Tx(f(k * u)), ` = ${m}.`], [t > 90 ? `Es negativa: la inclinación es 180° − ${gr(ag)} ${ap ? '≈' : '='} ` : `El ángulo con esa tangente ${ap ? 'es aproximadamente' : 'es'} `, Th(gr(t)), '.']], _datos: { A, B },
     };
@@ -339,11 +340,11 @@
       enunciado: [`La recta que pasa por A${pt(...A)} y B(n; ${f(y)}) tiene una inclinación de ${gr(t)}.`], pregunta: [`¿Cuánto vale n${ap ? ', aproximadamente' : ''}?`], datos: ap ? [D.pend, D.tan, D.t37, D.supl] : [D.pend, D.tan, D.not, D.supl], correcta: n,
       errores: [
         en('PEND-SIGNO', A[0] - k * u, `hallar que el avance horizontal mide ${f(k * u)}`, 'se fue hacia el otro lado de A, y ahí la pendiente tendría el signo contrario'),
-        en('PEND-SOLO-DY', k * u, 'hallar el avance horizontal', `falta sumarlo a la x de A, ${f(A[0])}`),
-        ap ? en('PEND-INVERSA', A[0] + k * Math.abs(w) * Math.abs(w) / u, 'partir de la x de A', 'se usó la pendiente al revés') : en('PEND-SOLO-DY', A[0] + 2 * k, 'partir de la x de A', 'se avanzó el doble de lo que cambia la y'),
-        en('PEND-SOLO-DY', A[0] + k * w, 'hallar el avance vertical', 'se sumó a la x sin dividirlo entre la pendiente'),
-        en('PEND-SOLO-DY', y, 'usar el punto B', 'esa es su y'),
-        en('PEND-SOLO-DY', A[0] + k * u + (w > 0 ? 1 : 2) * u, 'partir de la x de A', 'se avanzó de más: con ese n la inclinación sale menos empinada'),
+        en('SOLO-AVANCE', k * u, 'hallar el avance horizontal', `falta sumarlo a la x de A, ${f(A[0])}`),
+        ap ? en('PEND-INVERSA', A[0] + k * Math.abs(w) * Math.abs(w) / u, 'partir de la x de A', 'se usó la pendiente al revés') : en('PEND-AVANCE-MAL', A[0] + 2 * k, 'partir de la x de A', 'se avanzó el doble de lo que cambia la y'),
+        en('PEND-SIN-DIVIDIR', A[0] + k * w, 'hallar el avance vertical', 'se sumó a la x sin dividirlo entre la pendiente'),
+        en('COPIA-DATO', y, 'usar el punto B', 'esa es su y'),
+        en('PEND-AVANCE-MAL', A[0] + k * u + (w > 0 ? 1 : 2) * u, 'partir de la x de A', 'se avanzó de más: con ese n la inclinación sale menos empinada'),
       ],
       solucion: [[`La pendiente es tan ${gr(t)} ${ap ? '≈' : '='} ${frac(w, u)}, y la y cambia `, Ty(f(k * w)), '.'], [`El avance horizontal es ${f(k * w)} ÷ ${/\//.test(frac(w, u)) ? `(${frac(w, u)})` : par(w)} = `, Tx(f(k * u)), `. Entonces n = ${f(A[0])} + ${f(k * u)} = `, Tp(f(n)), '.']], _datos: { A, y, t },
     };
@@ -358,7 +359,7 @@
         et('ECU-M-GENERAL', f(A), 'mirar el número que va con x', 'todavía no se despejó la y'),
         et('PEND-SIGNO', frac(A, B), 'dividir entre el número que va con y', 'el término con x no cambió de signo al pasar de lado'),
         et('PEND-INVERSA', frac(-B, A), 'cambiar el signo', 'se dividió al revés'),
-        et('ECU-B-PUNTO', frac(-C, B), 'despejar la y', 'ese es el corte con el eje y'),
+        et('ECU-CORTE-POR-M', frac(-C, B), 'despejar la y', 'ese es el corte con el eje y'),
         et('ECU-M-GENERAL', f(-A), 'pasar el término con x al otro lado', `falta dividir entre ${f(B)}`),
       ],
       solucion: [[`Se despeja y: ${B < 0 ? '−' : ''}${ter(B, 'y')} = ${A > 0 ? '−' : ''}${ter(A, 'x')}${mas(-C)}.`], [`Al dividir entre ${f(B)}, el número de la x es `, Tp(frac(-A, B)), '.']], _datos: { A, B, C },
@@ -383,10 +384,10 @@
     return {
       enunciado: [`Una recta pasa por A${pt(...A)} y B${pt(...B)}.`], pregunta: ['¿En qué punto corta al eje x?'], datos: [D.ejes, D.pend, D.mb], correcta: pt(c, 0),
       errores: [
-        et('ECU-INVIERTE', pt(0, b), 'hallar la ecuación', 'ese es el corte con el eje y'),
+        et('CORTE-OTRO-EJE', pt(0, b), 'hallar la ecuación', 'ese es el corte con el eje y'),
         et('ECU-SIGNO', pt(-c, 0), 'poner y = 0', 'al despejar x se perdió un signo'),
-        et('ECU-INVIERTE', pt(0, c), 'hallar el número del corte', 'en el eje x, la que vale 0 es la y'),
-        et('ECU-B-PUNTO', pt(b, 0), 'hallar el corte con el eje y', 'ese número se puso como x, y falta dividirlo entre la pendiente'),
+        et('CORTE-OTRO-EJE', pt(0, c), 'hallar el número del corte', 'en el eje x, la que vale 0 es la y'),
+        et('CORTE-B-COMO-X', pt(b, 0), 'hallar el corte con el eje y', 'ese número se puso como x, y falta dividirlo entre la pendiente'),
         Number.isInteger((A[0] + B[0]) / 2) ? et('DIV-MEDIO', pt((A[0] + B[0]) / 2, 0), 'buscar un punto entre A y B', 'esa es la x del punto medio, y la recta corta al eje en otro lugar') : null,
       ],
       solucion: [[`La pendiente es ${f(m * (k + u))} ÷ ${f(k + u)} = ${f(m)}. Desde A hay que cambiar la y en ${f(m * u)} para llegar a 0.`], [`Eso toma un avance horizontal de ${f(u)}: x = ${f(A[0])} + ${f(u)} = `, Tx(f(c)), '. El punto es ', Tp(pt(c, 0)), '.']], _datos: { A, B },
@@ -402,7 +403,7 @@
         et('PAR-PERP', frac(w, u), 'hallar la pendiente de r', 'esa es la de una paralela'),
         et('PERP-INVERSA', frac(-w, u), 'cambiar el signo de la pendiente de r', 'falta invertir la fracción'),
         et('PERP-SIGNO', frac(u, w), 'invertir la pendiente de r', 'falta cambiar el signo'),
-        et('PERP-SIGNO', '−1', 'recordar el número −1', 'ese es el producto de las dos pendientes'),
+        et('PERP-PRODUCTO', '−1', 'recordar el número −1', 'ese es el producto de las dos pendientes'),
       ],
       solucion: [['La pendiente de r es ', Ty(f(k * w)), ' ÷ ', Tx(f(k * u)), ` = ${frac(w, u)}.`], ['Se invierte y se cambia el signo: ', Tp(frac(-u, w)), '.']], _datos: { A, B },
     };
@@ -417,8 +418,8 @@
         t1 && t1 !== ag ? et('ANG-UNA', gr(t1), 'hallar la primera inclinación', 'ese ángulo es con el eje x') : null,
         t2 !== ag ? et('ANG-UNA', gr(t2), 'hallar la segunda inclinación', 'ese ángulo es con el eje x') : null,
         t1 + t2 < 180 && t1 + t2 !== ag ? et('ANG-SUMA', gr(t1 + t2), 'hallar las dos inclinaciones', 'se sumaron, y el giro de una a otra es su diferencia') : null,
-        ag % 30 ? et('ANG-SUMA', gr(ag === 15 ? 30 : ag + 15), 'restar inclinaciones', 'una de las dos no corresponde a su pendiente') : et('ANG-SUMA', gr(ag + 15), 'restar inclinaciones', 'una de las dos no corresponde a su pendiente'),
-        et('ANG-UNA', gr(90 - ag), 'buscar un ángulo agudo', 'ese es el complemento del que forman las rectas'),
+        ag % 30 ? et('ANG-INCLINACION', gr(ag === 15 ? 30 : ag + 15), 'restar inclinaciones', 'una de las dos no corresponde a su pendiente') : et('ANG-INCLINACION', gr(ag + 15), 'restar inclinaciones', 'una de las dos no corresponde a su pendiente'),
+        et('ANG-COMPLEMENTO', gr(90 - ag), 'buscar un ángulo agudo', 'ese es el complemento del que forman las rectas'),
       ],
       solucion: [['Las inclinaciones son ', Th(gr(t1)), ' y ', Th(gr(t2)), `. Su diferencia es ${gr(d)}.`], d > 90 ? [`Pasa de 90°, así que el agudo es 180° − ${gr(d)} = `, Tp(gr(ag)), '.'] : ['Es menor que 90°, así que el ángulo agudo es ', Tp(gr(ag)), '.']], _datos: { m1, m2 },
     };
@@ -432,7 +433,7 @@
         para ? et('ECU-B-PUNTO', ec(m, 1, b0 === y ? -b0 : y), 'usar la misma pendiente', 'el último número no es el corte de la segunda calle') : et('PAR-PERP', ec(m, 1, otro), 'hacer que pase por el punto', 'esa es la paralela'),
         para ? et('ECU-SIGNO', ec(m, 1, y + m * x), 'usar la misma pendiente', 'al despejar b, el producto se sumó en lugar de restarse') : et('PERP-SIGNO', ec(1, m, y - x / m), 'invertir la pendiente', 'falta cambiarle el signo'),
         para ? et('PERP-SIGNO', ec(-m, 1, y + m * x), 'hacer que pase por el punto', 'la pendiente cambió de signo, y en una paralela es la misma') : et('PERP-INVERSA', ec(-m, 1, y + m * x), 'cambiar el signo de la pendiente', 'falta invertirla'),
-        para ? et('PAR-PERP', ec(-1, m, b0), 'usar las dos pendientes', 'esa recta es perpendicular a la primera') : et('ECU-B-PUNTO', ec(-1, m, b0), 'hallar la pendiente', 'el corte se copió de la primera calle, y así no pasa por el punto'),
+        para ? et('PAR-PERP', ec(-1, m, b0), 'usar las dos pendientes', 'esa recta es perpendicular a la primera') : et('ECU-COPIA-CORTE', ec(-1, m, b0), 'hallar la pendiente', 'el corte se copió de la primera calle, y así no pasa por el punto'),
         para ? null : et('ECU-B-PUNTO', ec(-1, m, y), 'hallar la pendiente', `${f(y)} es la y del punto, no el corte con el eje y`),
       ],
       solucion: [[para ? `La pendiente es la misma, ${f(m)}.` : `La pendiente se invierte y cambia de signo: ${frac(-1, m)}.`], [`El punto cumple la ecuación: ${f(y)} = ${para ? f(m) : `(${frac(-1, m)})`} · ${par(x)} + b, y b = ${f(b)}. La recta es `, Tp(para ? ec(m, 1, b) : ec(-1, m, b)), '.']], _datos: { m, b0, x, y, para },
@@ -446,10 +447,10 @@
       errores: [
         en('DIST-SIN-NORMA', val, 'reemplazar el punto en la ecuación', `falta dividir entre ${n}`),
         en('DIST-SUMA-COEF', val / (p + q), 'reemplazar el punto en la ecuación', `se dividió entre ${f(p)} + ${f(q)}, y va la raíz de la suma de sus cuadrados`),
-        en('DIST-CORTE', Math.abs(A * x + B * y) / n, `dividir entre ${n}`, `falta contar el ${f(C)} de la ecuación`),
-        en('DIST-CORTE', val / q, 'reemplazar el punto en la ecuación', 'eso mide el camino vertical, y el más corto es el perpendicular'),
-        en('DIST-CORTE', Math.abs(A * x - B * y + C) / n, `dividir entre ${n}`, 'el término con y se tomó con el signo contrario'),
-        en('DIST-CORTE', val / p, 'reemplazar el punto en la ecuación', 'eso mide el camino horizontal, y el más corto es el perpendicular'),
+        en('DIST-SIN-C', Math.abs(A * x + B * y) / n, `dividir entre ${n}`, `falta contar el ${f(C)} de la ecuación`),
+        en('DIST-NO-PERP', val / q, 'reemplazar el punto en la ecuación', 'eso mide el camino vertical, y el más corto es el perpendicular'),
+        en('DIST-SIGNO-TERMINO', Math.abs(A * x - B * y + C) / n, `dividir entre ${n}`, 'el término con y se tomó con el signo contrario'),
+        en('DIST-NO-PERP', val / p, 'reemplazar el punto en la ecuación', 'eso mide el camino horizontal, y el más corto es el perpendicular'),
       ].filter(e => e && e.valor > 0),
       solucion: [[`Se reemplaza el punto: ${f(A)} · ${par(x)} ${B < 0 ? '−' : '+'} ${f(q)} · ${par(y)}${mas(C)} = ${f(A * x + B * y + C)}.`], [`Se divide su valor absoluto entre √(${f(p)}² + ${f(q)}²) = ${n}: `, Tp(f(k)), ' km.']], _datos: { A, B, C, x, y },
     };
