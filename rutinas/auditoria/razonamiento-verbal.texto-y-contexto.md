@@ -184,3 +184,16 @@ cortado, encimado ni ilegible.
 
 Pruebas: `texto-y-contexto.test.js` 58/58 (4 nuevas, fallan con la versión anterior), `situacion-comunicativa` 45/45
 (2 nuevas y 16 casos más), `teoria.test.js` de la unidad 1/1, validador con calidad 2 simulada: 0.
+
+### Revisor a ciegas de los 16 mensajes nuevos (23 dic)
+
+Un revisor independiente los leyó sin la clave: acertó los 16, clave única y fechas bien. Corregido lo que señaló:
+`cuota` («Hasta el día después de leer el mensaje» era verdadero si se leía el viernes 20: ahora Bruno lo lee el domingo
+22 y la trampa es «Hasta el lunes 23 de noviembre»; la trampa del jueves 19 abre con «Bien que quisiste fijar la
+palabra»); `tia` («tiita», sin tilde); `cita` (la versión «le cuento que mi papá está mal» era un pedido indirecto
+según la idea 4: ahora pide el horario; «dame una cita…, ¿ya?» pasa a la familia de la mezcla de registros, y «Doc…
+Chau» abre con «Es cierto que pide lo mismo»); `lluvia` («junto a la puerta del patio»); `plaza` pasa a `libro` (el
+papel aparece dentro de un libro usado; trampa «En la tienda donde Dany compró el libro»); `terminal` (el cuerpo dice
+que lo pegó una empleada); `tarjeta` («ahijada Samanta»). El generador acepta un comienzo propio por trampa (cuarto
+elemento). Medición repetida (azar 22 %): emisor-destinatario 15 a 27 %; deícticos 14 a 29 %; registro 13 a 31 %;
+misma-frase 14 a 30 %. Pruebas: `situacion-comunicativa` 46/46 (una nueva, falla con la versión anterior).

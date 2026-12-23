@@ -63,7 +63,7 @@
   const RESPALDO = { RV8: 'parcial', RV49: 'parcial' };
 
   // R(idea, id, nombre, cuerpo, pregunta, bien, porque, malas): un mensaje con su pregunta. cuerpo: el mensaje tal
-  // como se muestra (dónde está, quién lo pega o lo reenvía, la fecha y el texto). malas = [[familia, texto, por]].
+  // como se muestra (dónde está, quién lo pega o lo reenvía, la fecha y el texto). malas = [[familia, texto, por, abre]]; `abre` (opcional): el comienzo propio, cuando el de la familia no calza.
   function R(idea, id, nombre, cuerpo, pregunta, bien, porque, malas) {
     const todas = [bien, ...malas.map(m => m[1])];
     if (malas.length !== 4) falla(`${id}: cuatro trampas`);
@@ -73,12 +73,13 @@
     if (new Set(malas.map(m => FAM[m[0]] && FAM[m[0]].cod)).size !== 4) falla(`${id}: dos trampas con el mismo código`);
     if (!/\?$/.test(pregunta) || palabras(pregunta) > 30) falla(`${id}: la pregunta`);
     if (/(^|[^\p{L}])(De|Para):/u.test(cuerpo.join(' '))) falla(`${id}: el mensaje no muestra «De:» ni «Para:»`);
-    for (const [f, t, por] of malas) {
+    for (const [f, t, por, abre] of malas) {
       if (!FAM[f]) falla(`${id}: familia ${f}`);
-      if (!/\.$/.test(por) || /(^|[^\p{L}])pero([^\p{L}]|$)/u.test(por) || palabras(`${FAM[f].abre}, pero ${por}`) > 40) falla(`${id}: el porqué de «${t}»`);
+      if (!/\.$/.test(por) || /(^|[^\p{L}])pero([^\p{L}]|$)/u.test(por) || palabras(`${abre || FAM[f].abre}, pero ${por}`) > 40) falla(`${id}: el porqué de «${t}»`);
+      if (abre && !/^(Bien|Es cierto)/.test(abre)) falla(`${id}: el comienzo propio de «${t}»`);
     }
     if (!/\.$/.test(porque)) falla(`${id}: el porqué de la respuesta`);
-    return { idea, id, nombre, cuerpo, pregunta, bien, porque, malas: malas.map(([f, t, por]) => ({ f, t, por, cod: FAM[f].cod })) };
+    return { idea, id, nombre, cuerpo, pregunta, bien, porque, malas: malas.map(([f, t, por, abre]) => Object.assign({ f, t, por, cod: FAM[f].cod }, abre ? { abre } : {})) };
   }
 
   // ---------------- El banco: ocho mensajes por idea (ninguno de la teoría; cuatro más por idea en la segunda auditoría, 23 dic) ----------------
@@ -125,13 +126,13 @@
           ['nada', 'No se sabe: el saludo no tiene firma', 'el saludo dice quién lo manda: «su hija Silvia».'],
         ]),
       R('emisor-destinatario', 'terminal', 'Aviso en el terminal',
-        ['Papel pegado en la ventanilla de una empresa de buses, en el terminal de Puno.',
+        ['Papel que una empleada pegó en la ventanilla de una empresa de buses, en el terminal de Puno.',
           'Dice: «Pasajeros a Arequipa: el bus de las 10 de la noche sale del andén 4. La empresa».'],
         '¿A quién se dirige el papel?', 'A quienes viajan a Arequipa',
         'el saludo los nombra: «Pasajeros a Arequipa». La empresa firma, y quien pasa por ahí solo lo lee.', [
           ['lector', 'A todo el que pasa por el terminal de Puno', 'cualquiera puede leerlo; el saludo nombra solo a los pasajeros a Arequipa.'],
           ['cambio', 'A la empresa de buses', 'la empresa firma el papel: es quien lo escribe.'],
-          ['porta', 'A quien atiende en la ventanilla, que lo pegó', 'pegarlo no lo hace destinatario: el papel saluda a los pasajeros.'],
+          ['porta', 'A la empleada de la ventanilla, que lo pegó', 'pegarlo no lo hace destinatario: el papel saluda a los pasajeros.'],
           ['ext', 'Al chofer del bus de las 10', 'el papel no nombra a ningún chofer; saluda a los pasajeros.'],
         ]),
       R('emisor-destinatario', 'dictado', 'Carta dictada',
@@ -146,13 +147,13 @@
         ]),
       R('emisor-destinatario', 'tarjeta', 'Tarjeta de quince años',
         ['Tarjeta que llegó dentro de un regalo, a la casa de la familia Ticona.',
-          'Dice: «Para mi ahijado Samuel, en sus quince años. Dile a tu mamá que la visito en julio. Tu madrina, Olga».'],
-        '¿A quién se dirige la tarjeta?', 'A Samuel, el ahijado de Olga',
-        'la tarjeta empieza «Para mi ahijado Samuel» y le habla de tú: «dile», «tu mamá».', [
-          ['menc', 'A la mamá de Samuel, a quien Olga visitará', 'a la mamá se la nombra; el recado se lo encarga a Samuel.'],
+          'Dice: «Para mi ahijada Samanta, en sus quince años. Dile a tu mamá que la visito en julio. Tu madrina, Olga».'],
+        '¿A quién se dirige la tarjeta?', 'A Samanta, la ahijada de Olga',
+        'la tarjeta empieza «Para mi ahijada Samanta» y le habla de tú: «dile», «tu mamá».', [
+          ['menc', 'A la mamá de Samanta, a quien Olga visitará', 'a la mamá se la nombra; el recado se lo encarga a Samanta.'],
           ['cambio', 'A la madrina Olga', 'Olga firma: es quien escribe la tarjeta.'],
-          ['lector', 'A la familia Ticona, que recibe el regalo en su casa', 'la familia puede leerla; la tarjeta dice «para mi ahijado Samuel».'],
-          ['mun', 'A los invitados de la fiesta de quince años', 'la tarjeta no habla de invitados; nombra a Samuel.'],
+          ['lector', 'A la familia Ticona, que recibe el regalo en su casa', 'la familia puede leerla; la tarjeta dice «para mi ahijada Samanta».'],
+          ['mun', 'A los invitados de la fiesta de quince años', 'la tarjeta no habla de invitados; nombra a Samanta.'],
         ]),
       R('emisor-destinatario', 'pizarra', 'Recado en la pizarra',
         ['Pizarra de la sala de profesores. La auxiliar Rosa copió un recado que el director le dictó por teléfono.',
@@ -216,12 +217,12 @@
           ['nada', 'No se sabe: el papelito no dice qué día', 'el papelito trae su fecha arriba: lunes 3 de agosto.'],
           ['mun', 'El sábado, cuando la gente está en casa', 'el papelito dice «pasado mañana», no el sábado.'],
         ]),
-      R('deicticos', 'plaza', 'Papel en la plaza',
-        ['Papel sin firma ni dirección que Dany encuentra tirado en la plaza de Lampa.',
+      R('deicticos', 'libro', 'Papel en un libro',
+        ['Papel sin firma ni dirección que Dany encuentra dentro de un libro usado que compró.',
           'Dice: «Te espero aquí a las 5. No faltes».'],
         '¿Dónde es «aquí» en el papel?', 'No se sabe: el papel no dice dónde',
-        '«aquí» es el lugar de quien escribe, y el papel, tirado y sin dirección, no dice cuál es.', [
-          ['lee', 'En la plaza de Lampa, donde Dany lo encontró', 'ese es el lugar donde se lee; «aquí» es donde estaba quien lo escribió, y el papel no lo dice.'],
+        '«aquí» es el lugar de quien escribe, y el papel, sin firma ni dirección, no dice cuál es.', [
+          ['lee', 'En la tienda donde Dany compró el libro', 'ese es el lugar donde aparece el papel; «aquí» es donde estaba quien lo escribió, y el papel no lo dice.'],
           ['inv', 'En la casa de quien lo escribió', 'el papel no dice que se escribió en una casa.'],
           ['mun', 'En el colegio de Dany', 'el papel no nombra ningún colegio.'],
           ['ext', 'En el mismo lugar de su cita anterior', 'el papel no habla de ninguna cita anterior.'],
@@ -237,13 +238,13 @@
           ['mun', 'Toda la semana del 9 al 15, como en las campañas', 'el aviso dice «hoy y mañana», no toda la semana.'],
         ]),
       R('deicticos', 'cuota', 'Mensaje del comité',
-        ['Chat «Promoción». Mensaje de Álex, del viernes 20 de noviembre.',
+        ['Chat «Promoción». Mensaje de Álex, del viernes 20 de noviembre. Bruno lo lee el domingo 22.',
           'Dice: «Nosotros, los del comité, compramos los pasajes ayer. Ustedes tienen hasta mañana para pagar su cuota».'],
         '¿Hasta qué día se paga la cuota?', 'Hasta el sábado 21 de noviembre',
         '«mañana» se cuenta desde el viernes 20, cuando escribió Álex: un día después, el sábado 21.', [
           ['dia', 'Hasta el viernes 20 de noviembre', 'ese es el día del mensaje; «mañana» es el siguiente.'],
-          ['ext', 'Hasta el jueves 19, cuando compraron los pasajes', 'el jueves 19 es «ayer», el día de la compra; la cuota es hasta «mañana».'],
-          ['lee', 'Hasta el día después de leer el mensaje', '«mañana» se cuenta desde el viernes 20, cuando escribió Álex.'],
+          ['inv', 'Hasta el jueves 19, cuando compraron los pasajes', 'el jueves 19 es «ayer», el día de la compra; la cuota es hasta «mañana».'],
+          ['lee', 'Hasta el lunes 23 de noviembre', 'ese día sale de contar desde el domingo 22, cuando Bruno lo lee; «mañana» se cuenta desde el viernes 20.'],
           ['nada', 'No se sabe: Álex no dice hasta cuándo', 'Álex dice «hasta mañana», y el chat muestra la fecha: viernes 20.'],
         ]),
     ],
@@ -291,19 +292,19 @@
         ['Marta quiere escribirle al doctor Chura, a quien no conoce, para pedirle una cita para su papá.'],
         '¿Qué mensaje calza con esa situación?', 'Doctor Chura: ¿podría darle una cita a mi papá? Gracias',
         'a alguien que no conoce se le escribe con distancia: «doctor» y «¿podría?», de usted, y sigue pidiendo la cita.', [
-          ['calza', 'Doc, ¿le das una cita a mi papá? Chau', '«doc», el tú y «chau» son de confianza: no calzan con alguien que no conoce.'],
-          ['pide', 'Doctor Chura: le cuento que mi papá está mal. Gracias', 'esa versión ya no pide la cita: solo cuenta que su papá está mal.'],
+          ['form', 'Doc, ¿le das una cita a mi papá? Chau', '«doc», el tú y «chau» son de confianza: no calzan con alguien que no conoce.', 'Es cierto que pide lo mismo'],
+          ['pide', 'Doctor Chura: ¿podría decirme a qué hora atiende? Gracias', 'esa versión pide el horario, no la cita.'],
           ['cambio', 'Papá: ¿podría usted sacar una cita con el doctor?', 'ese mensaje va para el papá; Marta le escribe al doctor.'],
-          ['mun', 'Doctor Chura: dame una cita para mi papá, ¿ya?', '«dame» y «¿ya?» son de confianza: no calzan con el «doctor Chura» del saludo.'],
+          ['calza', 'Doctor Chura: dame una cita para mi papá, ¿ya?', '«dame» y «¿ya?» son de confianza y no calzan con el «doctor Chura» del saludo: mezcla registros.'],
         ]),
       R('registro', 'tia', 'Mensaje a la tía',
         ['Chat de Yuli con su tía.',
-          'Dice: «Tiíta, ¿me guardas un poquito de tu chicharrón? Paso a las 3. ¡Besos!».'],
-        '¿Qué registro usa Yuli, y qué lo muestra?', 'Informal: «tiíta», el tú y «besos»',
-        'saluda «Tiíta», la trata de tú («¿me guardas?») y se despide con «¡Besos!»: todo es de confianza.', [
-          ['form', 'Informal, porque el chicharrón no es un asunto serio', 'el asunto no marca el registro; lo marcan «tiíta», el tú y «besos».'],
-          ['calza', 'Formal: saluda y se despide', 'tener saludo y despedida no lo hace formal: «tiíta» y «besos» son de confianza.'],
-          ['mun', 'Formal, porque a los mayores se les escribe así', 'la razón está en el mensaje: «tiíta» y «¿me guardas?» son de confianza.'],
+          'Dice: «Tiita, ¿me guardas un poquito de tu chicharrón? Paso a las 3. ¡Besos!».'],
+        '¿Qué registro usa Yuli, y qué lo muestra?', 'Informal: «tiita», el tú y «besos»',
+        'saluda «Tiita», la trata de tú («¿me guardas?») y se despide con «¡Besos!»: todo es de confianza.', [
+          ['form', 'Informal, porque el chicharrón no es un asunto serio', 'el asunto no marca el registro; lo marcan «tiita», el tú y «besos».'],
+          ['calza', 'Formal: saluda y se despide', 'tener saludo y despedida no lo hace formal: «tiita» y «besos» son de confianza.'],
+          ['mun', 'Formal, porque a los mayores se les escribe así', 'la razón está en el mensaje: «tiita» y «¿me guardas?» son de confianza.'],
           ['ext', 'Informal, porque Yuli está apurada', 'nada en el mensaje dice que esté apurada.'],
         ]),
       R('registro', 'agua', 'Queja por el agua',
@@ -365,7 +366,7 @@
           ['mun', 'Le pregunta la hora', 'no pregunta nada; reclama.'],
         ]),
       R('misma-frase', 'lluvia', 'La ropa tendida',
-        ['Empieza a llover. La mamá de Nico ve la ropa tendida en el patio y le dice a su hijo, que está junto a la puerta: «Nico, está lloviendo».'],
+        ['Empieza a llover. La mamá de Nico ve la ropa tendida en el patio y le dice a su hijo, que está junto a la puerta del patio: «Nico, está lloviendo».'],
         '¿Qué hace la mamá con esa frase?', 'Le pide que recoja la ropa',
         'con la ropa tendida y Nico junto a la puerta, decirle que llueve es pedirle que la recoja.', [
           ['lit', 'Le informa cómo está el clima', 'eso dicen las palabras; con la ropa tendida, le pide recogerla.'],
@@ -427,7 +428,7 @@
     const tipo = pap ? pap[0] : rng.elegir(TIPOS_POR_IDEA[TIPOS_POR_IDEA[o.idea] ? o.idea : rng.elegir(IDEAS)]);
     const idea = IDEA_DE[tipo], examen = NIVEL_T[tipo] === 3, it = pap ? BANCO[idea].find(x => x.id === pap[1]) : rng.elegir(BANCO[idea]);
     const malas = examen ? it.malas : rng.barajar(it.malas.slice()).slice(0, 3);
-    const errores = malas.map(m => ({ clave: m.f, texto: m.t, id: m.cod, explicacion: `${FAM[m.f].abre}, pero ${m.por}`, respaldo: RESPALDO[m.cod] || 'hipotesis', fuente: FUENTE }));
+    const errores = malas.map(m => ({ clave: m.f, texto: m.t, id: m.cod, explicacion: `${m.abre || FAM[m.f].abre}, pero ${m.por}`, respaldo: RESPALDO[m.cod] || 'hipotesis', fuente: FUENTE }));
     const alternativas = P.armarTexto({ correcta: { clave: 'bien', texto: it.bien }, errores, rng });
     return {
       id: `${ID}#${semilla}`, variables: {},

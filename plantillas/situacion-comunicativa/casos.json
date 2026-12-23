@@ -42,7 +42,7 @@
     "item": "tarjeta"
    },
    "esperado": {
-    "texto": "A Samuel, el ahijado de Olga"
+    "texto": "A Samanta, la ahijada de Olga"
    }
   },
   {
@@ -138,7 +138,7 @@
    "idea": "deicticos",
    "entrada": {
     "tipo": "deictico-examen",
-    "item": "plaza"
+    "item": "libro"
    },
    "esperado": {
     "texto": "No se sabe: el papel no dice dónde"
@@ -207,7 +207,7 @@
     "item": "tia"
    },
    "esperado": {
-    "texto": "Informal: «tiíta», el tú y «besos»"
+    "texto": "Informal: «tiita», el tú y «besos»"
    }
   },
   {

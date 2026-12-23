@@ -16,9 +16,9 @@ const CLAVE = {
   licencia: 'señor alcalde y atentamente', cuaderno: 'me prestas tu cuaderno', alquiler: 'de tú con su hermano', entrenador: 'jugadoras con mucha confianza',
   'papel-hig': 'más papel', sencillo: 'no con billete', comida: 'los llama', tarde: 'ironía',
   // Segunda auditoría (23 dic): cuatro mensajes más por idea (decisión de la tarjeta e18-tyc), leídos uno por uno.
-  terminal: 'viajan a arequipa', dictado: 'abuela paulina', tarjeta: 'ahijado de olga', pizarra: 'director salas',
-  repartidor: 'miércoles 5 de agosto', plaza: 'no dice dónde', gripe: 'viernes 13', cuota: 'sábado 21',
-  cita: 'podría darle una cita', tia: 'informal tiíta', agua: 'encargado del servicio', autorizacion: 'lo que piden',
+  terminal: 'viajan a arequipa', dictado: 'abuela paulina', tarjeta: 'ahijada de olga', pizarra: 'director salas',
+  repartidor: 'miércoles 5 de agosto', libro: 'no dice dónde', gripe: 'viernes 13', cuota: 'sábado 21',
+  cita: 'podría darle una cita', tia: 'informal tiita', agua: 'encargado del servicio', autorizacion: 'lo que piden',
   lluvia: 'le pide que recoja', jarabe: 'pidió saber', paraguas: 'ofrece caminar', olla: 'advierte',
 };
 const items = Object.values(gen.BANCO).flat();
@@ -63,10 +63,11 @@ test('fechas: los días de la semana de 2026 y las cuentas de «mañana», «pas
   assert.deepEqual(mas(8, 4, 2), [8, 6]); assert.equal(dia(8, 6), 'jueves');
   assert.equal(dia(3, 12), 'jueves'); assert.equal(dia(3, 13), 'viernes'); assert.equal(dia(3, 14), 'sábado'); assert.equal(dia(3, 15), 'domingo');
   assert.equal(dia(11, 20), 'viernes'); assert.deepEqual(mas(11, 20, 1), [11, 21]); assert.equal(dia(11, 21), 'sábado'); assert.equal(dia(11, 19), 'jueves');
+  assert.equal(dia(11, 22), 'domingo'); assert.deepEqual(mas(11, 22, 1), [11, 23]); assert.equal(dia(11, 23), 'lunes');
   const txt = JSON.stringify(gen.BANCO.deicticos);
   for (const s of ['miércoles 8 de julio', 'sábado 11 de julio', 'martes 9 de junio', 'jueves 11, dos días', 'miércoles 10 de junio', 'lunes 15 de junio', 'viernes 2 de octubre', 'jueves 1 de octubre', 'miércoles 30 de setiembre',
     'lunes 3 de agosto', 'miércoles 5 de agosto', 'jueves 6 de agosto', 'martes 4 de agosto', 'sábado 14 de marzo', 'jueves 12 de marzo', 'jueves 12 y el viernes 13 de marzo',
-    'sábado 14 y el domingo 15 de marzo', 'viernes 20 de noviembre', 'sábado 21 de noviembre', 'jueves 19']) assert.ok(txt.includes(s), s);
+    'sábado 14 y el domingo 15 de marzo', 'viernes 20 de noviembre', 'sábado 21 de noviembre', 'jueves 19', 'domingo 22', 'lunes 23 de noviembre']) assert.ok(txt.includes(s), s);
 });
 
 test('cada idea tiene sus tipos, salen los dos niveles, todos los ítems y códigos distintos en cada problema', () => {
@@ -182,4 +183,16 @@ test('ninguna trampa es un condicional que se cumple («…, si lo pegó el mart
 // El nombre del mensaje no repite el comienzo de su cuerpo («Chat de 3.º C. Chat de 3.º C. Mensaje de…»).
 test('el nombre de un mensaje no se repite al empezar su cuerpo', () => {
   for (const it of items) assert.ok(!it.cuerpo[0].startsWith(it.nombre), `${it.id}: «${it.nombre}» sale dos veces seguidas`);
+});
+
+// Revisor a ciegas de los 16 mensajes nuevos (23 dic). Cada cosa falla con la versión anterior.
+test('revisor: sin trampas que dependen de cuándo se lee, sin «tiíta», y la versión que «solo cuenta» no es trampa de registro', () => {
+  const todo = JSON.stringify(items);
+  assert.ok(!/después de leer el mensaje'?"/.test(JSON.stringify(gen.BANCO.deicticos.find(i => i.id === 'cuota'))), 'cuota: «el día después de leer» es verdadero si se lee el viernes 20');
+  assert.ok(/Bruno lo lee el domingo 22/.test(todo) && /Hasta el lunes 23 de noviembre/.test(todo));
+  assert.ok(!/ti[ií]íta|tiíta/i.test(todo), '«tiita» va sin tilde');
+  const cita = gen.BANCO.registro.find(i => i.id === 'cita');
+  for (const m of cita.malas) assert.ok(!/le cuento que/.test(m.t), '«le cuento que mi papá está mal» es un pedido indirecto (idea 4)');
+  for (const it of items) for (const m of it.malas) if (/¿ya\?/.test(m.t) && /^(Doctor|Señor)/.test(m.t)) assert.equal(m.f, 'calza', `${it.id}: la mezcla de registros va en su familia`);
+  for (let s = 0; s < 300; s++) for (const a of gen.generar(s, { idea: 'deicticos' }).alternativas) if (a.error && /jueves 19/.test(a.texto)) assert.ok(!/^Es cierto que podría ser/.test(a.error.explicacion));
 });
