@@ -195,7 +195,7 @@
       alternativas: [108, 48, 180, 14, 90], correcta: 90, errores: { 108: 6 * 6 * 3, 48: 4 * 4 * 3, 180: 5 * 6 * 6, 14: 5 + 6 + 3 },
       solucion: [e1('La primera cifra no puede ser 0: tiene 5 opciones. La del medio tiene las 6. La última debe ser 1, 3 o 5: tiene 3.'), e1('Son tres etapas seguidas.', ['5 · 6 · 3 = ', R(90)])],
       explica: '**A** deja empezar con 0: 6 · 6 · 3; **B** no deja repetir cifras: así quedan 48; **C** no pide que sea impar: 5 · 6 · 6, y **D** suma las opciones: 5 + 6 + 3.', respuesta: [R('90 números')] }),
-    ejemplo({ nivel: 3, titulo: 'Cierres que no van', enunciado: 'Un taller hace estuches de 5 modelos. Tres modelos aceptan 4 cierres distintos; los otros dos aceptan solo 2 cierres. ¿Cuántos estuches distintos puede hacer?', datos: [D_YO, D_CASOS],
+    ejemplo({ nivel: 3, titulo: 'Modelos con menos cierres', enunciado: 'Un taller hace estuches de 5 modelos. Tres modelos aceptan 4 cierres distintos; los otros dos aceptan solo 2 cierres. ¿Cuántos estuches distintos puede hacer?', datos: [D_YO, D_CASOS],
       alternativas: [20, 16, 30, 12, 11], correcta: 16, errores: { 20: 5 * 4, 30: 5 * 6, 12: 3 * 4, 11: 3 + 4 + 2 + 2 },
       solucion: [e1('No todos los modelos tienen los mismos cierres. Por eso se separan en dos casos.', ['3 · 4 = 12', SEP, '2 · 2 = 4']), e1('Un estuche está en un solo caso: se suman.', ['12 + 4 = ', R(16)])],
       explica: '**A** da los 4 cierres a los cinco modelos: 5 · 4; **C** junta los cierres: 5 · 6; **D** olvida los dos últimos modelos: 12, y **E** suma los cuatro números: 11.', respuesta: [R('16 estuches')] }),
@@ -211,7 +211,7 @@
     aprendizaje: 'Si un resultado se completa en etapas seguidas, las opciones se multiplican; si se elige una sola cosa entre grupos separados, se suman.',
     actividad: 'Armar la carta de un restaurante y contar sus menús.',
     lee: { tarjetas: [
-      { titulo: 'La carta del mediodía', texto: 'Un restaurante de Juliaca ofrece entradas y segundos. El menú trae una entrada y un segundo. La dueña quiere saber cuántos menús distintos puede servir, y escribirlos uno por uno cansa.' },
+      { titulo: 'La carta del mediodía', texto: 'Un restaurante de Juliaca ofrece entradas, como la sopa, y segundos, como el lomo. El menú trae una entrada y un segundo. La dueña quiere saber cuántos menús distintos puede servir, y escribirlos uno por uno cansa.' },
       { titulo: 'Qué es un resultado', texto: 'Antes de contar, se dice qué se cuenta. Aquí, cada resultado es un menú completo: una entrada con un segundo. Una sopa sola todavía no es un menú. Dos menús son distintos si cambia la entrada, si cambia el segundo o si cambian los dos.' },
       { titulo: 'Una bandeja por menú', texto: 'Al jugar vas a ver una tabla. Cada fila es una entrada y cada columna es un segundo. En cada cruce hay una bandeja con los dos platos. Agrega platos y fíjate cuántas bandejas aparecen cada vez.', pieza: PZ, dibujo: fig(menusF({ e: 1, s: 2 })) },
     ] },
@@ -257,7 +257,7 @@
       ],
     },
     regla: {
-      texto: 'Primero di qué es un resultado completo. Si se arma en etapas seguidas, y cada etapa ofrece la misma cantidad de opciones, se multiplican: es el principio de multiplicación. Si se elige una sola cosa entre grupos separados, se suman: es el principio de adición. Si la cantidad cambia según el caso, se cuenta cada caso y se suma.',
+      texto: 'Primero di qué es un resultado completo. Si se arma en etapas seguidas, y lo elegido en una no cambia cuántas opciones tiene la siguiente, se multiplican: es el principio de multiplicación. Si se elige una sola cosa entre grupos separados, se suman: es el principio de adición. Si cambia según el caso, se cuenta cada caso y se suma.',
       ecuacion: ['sopa y segundo: ', O(4), ' · ', I(6), ' = ', R(24), SEP, 'sopa o segundo: ', O(4), ' + ', I(6), ' = ', R(10)],
       condicion: 'los grupos que se suman no comparten ninguna opción. Si una opción está en los dos, quedaría contada dos veces: hay que quitarla una vez.',
       voz: 'Una cosa y luego otra: por. Una sola cosa: más.', dibujo: fig({ escenas: [platosF(4, 6), { escena: 'cuadro', m: 4, k: 6 }] }),
@@ -266,9 +266,9 @@
     // which means in total there are 8 blood groups». https://www.nhs.uk/conditions/blood-groups/
     mundo: {
       hecho: 'Tu tipo de sangre es uno de ocho',
-      parrafos: ['El tipo de sangre se escribe siempre con dos datos juntos. El primero es el grupo: A, B, AB u O. El segundo es el signo del factor Rh, una proteína que puede estar o faltar en los glóbulos rojos: positivo o negativo.', ['Los 4 grupos pueden ser positivos o negativos, y por eso los bancos de sangre separan ocho tipos:', { linea: [O(4), ' · ', I(2), ' = ', R(8)] }, 'Antes de una transfusión se revisan los dos datos, porque no basta con que coincida uno.']],
+      parrafos: ['El tipo de sangre se escribe siempre con dos datos juntos. El primero es el grupo: A, B, AB u O. El segundo es el signo Rh, positivo o negativo: dice si cierta proteína está o falta en los glóbulos rojos.', ['Los 4 grupos pueden ser positivos o negativos, y por eso los bancos de sangre separan ocho tipos:', { linea: [O(4), ' · ', I(2), ' = ', R(8)] }, 'Antes de una transfusión se revisan los dos datos, porque no basta con que coincida uno.']],
       figura: { pieza: 'arit-tabla', datos: { columnas: ['grupo', { t: 'positivo', color: 'i' }, { t: 'negativo', color: 'i' }], cabeza: true, filasMax: 4, filas: ['A', 'B', 'AB', 'O'].map(g => [{ t: g, color: 'o' }, { t: `${g}+`, color: 'f' }, { t: `${g}−`, color: 'f' }]) }, estado: {} },
-      pregunta: { texto: 'Un laboratorio guarda cada muestra según su tipo de sangre y si el donante es adulto o menor de edad. ¿Cuántas clases de muestra distingue?', opciones: [
+      pregunta: { texto: 'Un laboratorio guarda cada muestra según su tipo de sangre y según si la persona es adulta o menor de edad. ¿Cuántas clases de muestra distingue?', opciones: [
         { id: 'c', texto: '16 clases', correcta: true },
         { id: 'suma', texto: '10 clases', error: 'AT-Y-O', siFuera: 'Contaste bien los 8 tipos y las 2 edades, pero 10 los suma. Cada muestra lleva los dos datos a la vez.' },
         { id: 'ocho', texto: '8 clases', error: 'AT-UN-GRUPO', siFuera: 'Los tipos de sangre siguen siendo 8. Pero ahora cada tipo se separa, además, en adultos y menores.' }],
@@ -437,7 +437,7 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'La clave de un candado tiene 3 cifras. Una cifra se puede repetir, como en 505, y la clave puede empezar con 0. ¿Cuántas claves distintas hay?',
+      pregunta: 'La clave de un candado tiene 3 cifras, una en cada rueda. Una cifra se puede repetir, como en 505, y la clave puede empezar con 0. ¿Cuántas claves distintas hay?',
       datos: ['Del 0 al 9 hay 10 cifras.', 'Importa el orden: 123 y 321 son claves distintas.'],
       voz: '¿Una cifra usada se puede volver a usar?',
       opciones: [
@@ -455,13 +455,15 @@
       datos: { escenas: [
         { ...claves(1, [10]), hasta: 1, zona: 0 }, { ...claves(2, [10, 10]), desde: 2, hasta: 2, zona: 0 }, { ...claves(3, [10, 10, 10]), desde: 3, zona: 0 },
         { ...claves(3, [10, 9, 8]), arriba: 'sin repetir', desde: 4, hasta: 4, zona: 1 },
-        { escena: 'casillas', arriba: 'cuatro libros en cuatro lugares', cs: [4, 3, 2, 1].map((t, i) => ({ t: String(t), sub: orden(4)[i] })), desde: 5, zona: 1 }] },
+        { escena: 'casillas', arriba: 'cuatro libros en cuatro lugares', cs: [4, 3, 2, 1].map((t, i) => ({ t: String(t), sub: orden(4)[i] })), desde: 5, hasta: 5, zona: 1 },
+        { escena: 'casillas', arriba: 'seis corredores en tres puestos', cs: [6, 5, 4].map((t, i) => ({ t: String(t), sub: orden(3)[i] })), desde: 6, zona: 1 }] },
       pasos: [
         { estado: { corte: 1 }, texto: 'La primera rueda puede mostrar cualquiera de las 10 cifras.' },
         { estado: { corte: 2 }, texto: 'La segunda también tiene 10, porque la cifra usada se puede repetir. Por cada cifra de la primera hay 10 parejas.', ecuacion: ['10 · 10 = 100'] },
         { estado: { corte: 3 }, texto: 'Con la tercera rueda pasa lo mismo: cada pareja sigue de 10 maneras.', ecuacion: ['10 · 10 · 10 = ', { sup: ['10', '3'] }, ' = ', R('1000')] },
         { estado: { corte: 4 }, texto: 'Si no se pudiera repetir, la segunda perdería una cifra y la tercera, dos. Es lo que pasaba en el podio.', ecuacion: ['10 · 9 · 8 = ', R(720)] },
         { estado: { corte: 5 }, texto: 'Si hay tantos puestos como objetos, la cuenta baja hasta 1. Se escribe con un signo: 4! se lee «cuatro factorial».', ecuacion: ['4! = 4 · 3 · 2 · 1 = ', R(24)] },
+        { estado: { corte: 6 }, texto: 'En el podio de 6 corredores la cuenta se detiene antes, en el tercer puesto. Es 6! sin su parte final, que es 3!. Esa parte se quita dividiendo.', ecuacion: ['6 · 5 · 4 = ', fr('6!', '3!'), ' = ', R(120)] },
       ],
     },
     regla: {
@@ -586,7 +588,7 @@
       solucion: [e1('Si solo se pudiera girar, sería una ronda.', ['(5 − 1)! = 24']), e1('Al voltearla, cada ronda se ve como su reflejo: las dos son la misma pulsera.', ['24 ÷ ', H(2), ' = ', R(12)])], respuesta: [R('12 pulseras')] }),
     ejemplo({ nivel: 2, titulo: 'Dos rondas a la vez', enunciado: 'En el patio, 4 niños hacen una ronda y 5 niñas hacen otra. ¿De cuántas formas distintas pueden quedar las dos rondas?', datos: [D_GIRO, D_RONDA],
       solucion: [e1('Cada ronda se cuenta por separado.', ['3! = 6', SEP, '4! = 24']), e1('Cada ronda de niños puede darse con cada ronda de niñas: son dos etapas y se multiplican.', ['6 · 24 = ', R(144)])], respuesta: [R('144 formas')] }),
-    ejemplo({ nivel: 2, titulo: 'La silla de la abuela', enunciado: 'En una mesa redonda, la abuela siempre usa la silla que está junto a la puerta. Otras 5 personas ocupan los demás asientos. ¿De cuántas formas?', datos: [D_FACT], figura: ronda([{ orden: ['A', '?', '?', '?', '?', '?'], marca: ['A'] }]),
+    ejemplo({ nivel: 2, titulo: 'La silla de la abuela', enunciado: 'En una mesa redonda, la abuela siempre usa la silla que está junto a la puerta. Otras 5 personas ocupan los demás asientos. ¿De cuántas formas?', datos: [D_FACT, 'En el dibujo, A es la abuela.'], figura: ronda([{ orden: ['A', '?', '?', '?', '?', '?'], marca: ['A'] }]),
       solucion: [e1('La abuela ya está fija en su silla, y desde ella los otros 5 asientos quedan distinguidos.'), e1('Se ordenan las otras 5 personas.', ['5! = ', R(120)])], respuesta: [R('120 formas')] }),
     ejemplo({ nivel: 2, titulo: 'Fila contra ronda', enunciado: 'Cinco personas pueden ponerse en fila o hacer una ronda. ¿Cuántas formas más hay en fila que en ronda?', datos: ['En fila: n! formas.', D_RONDA],
       solucion: [e1('Se calcula cada cantidad.', ['5! = 120', SEP, '4! = 24']), e1('Se comparan restando.', ['120 − 24 = ', R(96)])], respuesta: [R('96 formas más')] }),
@@ -605,11 +607,11 @@
       alternativas: [120, 720, 60, 360, 30], correcta: 60, errores: { 120: fact(5), 720: fact(6), 360: fact(6) / 2, 30: fact(5) / 4 },
       solucion: [e1('Sin voltear, son las rondas de 6 cuentas.', ['(6 − 1)! = 120']), e1('Al voltear la pulsera, dos rondas que son reflejo una de la otra quedan iguales.', ['120 ÷ ', H(2), ' = ', R(60)])],
       explica: '**A** no junta la pulsera con su reverso: 120; **B** cuenta filas: 6! = 720; **D** junta los reversos, pero no los giros: 720 ÷ 2 = 360, y **E** divide dos veces entre 2: da 30.', respuesta: [R('60 pulseras')] }),
-    ejemplo({ nivel: 3, titulo: 'Un asiento vacío', enunciado: 'Una mesa redonda tiene 6 asientos iguales y se sientan 5 personas. ¿De cuántas formas distintas pueden quedar, contando dónde cae el asiento vacío?', datos: [D_GIRO, D_RONDA], figura: ronda([{ orden: ['?', '?', '?', '?', '?', ''] }]),
+    ejemplo({ nivel: 3, titulo: 'Un asiento vacío', enunciado: 'Una mesa redonda tiene 6 asientos iguales. Se sientan 5 personas y un asiento queda vacío. ¿De cuántas formas distintas pueden quedar?', datos: [D_RONDA], figura: ronda([{ orden: ['?', '?', '?', '?', '?', ''] }]),
       alternativas: [24, 720, 144, 120, 60], correcta: 120, errores: { 24: fact(4), 720: fact(6), 144: 24 * 6, 60: 120 / 2 },
       solucion: [e1('El asiento vacío es único: se distingue de las personas. La mesa se cuenta como una ronda de 6 cosas distintas.'), e1('Se fija el asiento vacío y se ordenan las 5 personas.', ['(6 − 1)! = 5! = ', R(120)])],
-      explica: '**A** olvida el asiento vacío: 4! = 24; **B** cuenta una fila de 6: da 720; **C** pone el vacío en 6 sitios, y entre 5 personas solo hay 5: 24 · 6 = 144, y **E** junta las mesas con su reflejo: 60.', respuesta: [R('120 formas')] }),
-    ejemplo({ nivel: 3, titulo: 'Llega una persona más', enunciado: 'Un grupo hace una ronda. Llega una persona más y la cantidad de rondas posibles queda multiplicada por 6. ¿Cuántas personas había al comienzo?', datos: [D_RONDA, 'n es la cantidad de personas del comienzo.', 'n! ÷ (n − 1)! = n'],
+      explica: '**A** olvida el asiento vacío: 4! = 24; **B** cuenta una fila de 6: da 720; **C** cuenta las rondas de 5 personas y mete el asiento vacío en 6 huecos, pero entre 5 personas hay solo 5 huecos: 24 · 6 = 144, y **E** junta las mesas con su reflejo: 60.', respuesta: [R('120 formas')] }),
+    ejemplo({ nivel: 3, titulo: 'Llega una persona más', enunciado: 'Un grupo hace una ronda. Llega una persona más y la cantidad de rondas posibles queda multiplicada por 6. ¿Cuántas personas había al comienzo?', datos: [D_RONDA, 'n es la cantidad de personas del comienzo.', D_FACT],
       alternativas: [7, 6, 5, 120, 720], correcta: 6, errores: { 7: 6 + 1, 5: 6 - 1, 120: fact(5), 720: fact(6) },
       solucion: [e1('Al comienzo había (n − 1)! rondas. Con una persona más hay n!.', ['n! ÷ (n − 1)! = ', n]), e1('Ese cociente es la cantidad por la que se multiplicó.', [n, ' = ', R(6)])],
       explica: '**A** da las personas que hay después de la llegada, 7; **C** resta la persona fija: da 5; **D** da las rondas que había con 6 personas: 5! = 120, y **E** da las rondas que hay con 7: 6! = 720.', respuesta: [R('6 personas')] }),
@@ -629,9 +631,9 @@
       pieza: PZ, consigna: 'Las mesas se ven desde arriba y todos miran al centro. Gira tu mesa o cambia el orden, y compara los vecinos de A.',
       mision: { texto: 'Logra que A tenga los mismos dos vecinos del modelo, pero cambiados de lado.', logrado: v => v.orden === 'DCB', bien: 'Listo: los vecinos de A cambiaron de lado. Es el reflejo, y es otra ronda.', pista: 'En el modelo, B está a la izquierda de A. Pásalo al otro lado.' },
       voz: 'Al girar, ¿alguien cambia de vecino?',
-      leyenda: [{ s: H('A'), t: 'la persona que sirve para comparar' }, { s: O('B'), t: 'B, C y D: los demás amigos' }],
+      leyenda: [{ s: H('A'), t: 'la persona que sirve para comparar' }, { s: O('B C D'), t: 'los demás amigos' }],
       controles: [
-        { id: 'orden', etiqueta: 'Después de A van', opciones: ORD4.map(t => ({ valor: t, texto: t.split('').join(' ') })), inicio: 'BCD' },
+        { id: 'orden', etiqueta: 'Desde A, como gira el reloj', opciones: ORD4.map(t => ({ valor: t, texto: t.split('').join(' ') })), inicio: 'BCD' },
         { id: 'g', etiqueta: 'Girar asientos', min: 0, max: 3, paso: 1, inicio: 1, decimales: 0 },
       ],
       dibujo: v => ({ datos: { escena: 'ronda', mesas: [{ orden: ['A', 'B', 'C', 'D'], rotulo: 'modelo', marca: ['A'] }, { orden: miMesa(v), rotulo: 'tu mesa', marca: ['A'] }] }, estado: {} }),
@@ -653,7 +655,7 @@
       noCoincide: 'Revisemos: gira una mesa de 5 personas. ¿Cuántas veces la contarías si la leyeras como fila?',
     },
     mira: {
-      pieza: PZ, voz: 'Cinco dibujos, una sola ronda.',
+      pieza: PZ, voz: 'De la fila a la ronda.',
       datos: { escenas: [
         { escena: 'fila', personas: cinco.map(t => ({ t })), hasta: 1, zona: 0 },
         { escena: 'ronda', mesas: [0, 1, 2, 3, 4].map(g => ({ orden: girar(cinco, g), marca: ['A'] })), desde: 2, hasta: 2, zona: 0 },
@@ -666,7 +668,7 @@
     },
     regla: {
       texto: 'En una permutación circular (una ronda), girar a todos no da otra forma. Cada ronda aparece una vez por asiento entre las filas: por eso se divide entre n. Es lo mismo que dejar fija a una persona y ordenar a las demás. Si los asientos tienen número, girar sí cambia algo, y la cuenta es n!.',
-      ecuacion: [sub('P', 'c'), ' = ', fr([n, '!'], [H('n')]), ' = (', n, ' − 1)!', SEP, 'con 5: 4! = ', R(24)],
+      ecuacion: [sub('P', 'c'), ' = ', fr([n, '!'], [n]), ' = (', n, ' − 1)!', SEP, 'con 5: 4! = ', R(24)],
       condicion: 'las personas son distintas y solo girar da la misma forma. En una pulsera, que también se voltea, cada ronda se junta con su reflejo: ahí se divide, además, entre 2.',
       voz: 'Fija a una persona y ordena a las demás.', dibujo: ronda([{ orden: ['A', '?', '?', '?', '?'], marca: ['A'], rotulo: 'una fija y 4 por ordenar' }]),
     },
@@ -839,7 +841,7 @@
       { titulo: 'Con número y sin número', texto: 'Al jugar puedes poner un número pequeño en las fichas repetidas, para saber cuál es cuál. Después quítalo. Fíjate qué palabras se vuelven iguales cuando los números desaparecen.', pieza: PZ, dibujo: fig({ escena: 'letras', fichas: [{ t: 'A', sub: '₁', c: 'h' }, { t: 'L', c: 'o' }, { t: 'A', sub: '₂', c: 'h' }] }) },
     ] },
     juega: {
-      pieza: PZ, consigna: 'Siempre hay cuatro fichas. Elige cuántas llevan A y cuántas L, y si las repetidas tienen un número para distinguirlas.',
+      pieza: PZ, consigna: 'Siempre hay cuatro fichas. Elige cuántas llevan A y cuántas L (las demás, O o S), y si las repetidas llevan un número para distinguirlas.',
       mision: { texto: 'Consigue que solo queden 6 palabras distintas en la lista.', logrado: v => v.num === 'no' && nPal(palJuego(v)) === 6, bien: 'Listo: con dos A y dos L, cada palabra juntaba 4 órdenes de fichas.', pista: 'Mientras más fichas sean iguales, menos palabras quedan. Recuerda quitarles el número.' },
       voz: 'Quita los números y mira qué se junta.',
       leyenda: [{ s: O('letras'), t: 'fichas que no se repiten' }, { s: H('repetidas'), t: 'fichas iguales entre sí' }, { s: R('palabras'), t: 'lo que se puede leer en la fila' }],
@@ -867,7 +869,7 @@
       noCoincide: 'Revisemos: si las tres A llevaran número, ¿cuántas filas se leerían igual al borrarlo?',
     },
     mira: {
-      pieza: PZ, voz: 'Seis filas de fichas, una sola palabra.',
+      pieza: PZ, voz: 'Muchas filas de fichas, una sola palabra.',
       datos: { escenas: [
         { ...fichasPal('BANANA', true), zona: 0 },
         { escena: 'palabras', ps: seis, columnas: 3, c: 'h', desde: 2, hasta: 2, zona: 1 },
@@ -1064,7 +1066,7 @@
       noCoincide: 'Revisemos: toma a tres vecinos, A, B y C. ¿En cuántos órdenes los podrías nombrar?',
     },
     mira: {
-      pieza: PZ, voz: 'Seis órdenes, un solo comité.',
+      pieza: PZ, voz: 'Primero con orden; después, sin orden.',
       datos: { escenas: [
         { escena: 'casillas', cs: [9, 8, 7].map((t, i) => ({ t: String(t), sub: orden(3)[i] })), zona: 0 },
         { escena: 'palabras', ps: abc, columnas: 3, c: 'h', desde: 2, zona: 1 },
@@ -1181,8 +1183,8 @@
   const EJ6 = [
     ejemplo({ nivel: 1, titulo: 'Dos tomos juntos', enunciado: 'En un estante se ordenan 3 libros distintos: los dos tomos de una novela y un diccionario. Los tomos deben ir juntos, en cualquier orden. ¿De cuántas formas?', datos: [D_JUNTOS],
       solucion: [e1('El bloque de tomos y el diccionario son 2 piezas. Dentro del bloque, los tomos tienen 2 órdenes.', ['2! · ', H('2!'), ' = 2 · 2 = ', R(4)])], respuesta: [R('4 formas')] }),
-    ejemplo({ nivel: 1, titulo: 'Dos que no van juntos', enunciado: 'Cuatro personas hacen fila. Dos de ellas están peleadas y no quieren ir una al lado de la otra. ¿De cuántas formas puede quedar la fila?', datos: [D_TOTAL, 'De las 24 filas, en 12 las dos van juntas.'],
-      solucion: [e1('Una fila las tiene juntas o separadas. Del total se quitan las que no sirven.', ['24 − 12 = ', R(12)])], respuesta: [R('12 formas')] }),
+    ejemplo({ nivel: 1, titulo: 'Dos que no van juntos', enunciado: 'Cuatro personas hacen fila. Dos de ellas están peleadas y no quieren ir una al lado de la otra. ¿De cuántas formas puede quedar la fila?', datos: [D_TOTAL, D_JUNTOS, D_FACT],
+      solucion: [e1('Sin condición son 4! filas. Con las dos juntas hay 3 piezas, y ellas tienen 2 órdenes.', ['4! = 24', SEP, '3! · ', H('2'), ' = 12']), e1('Una fila las tiene juntas o separadas. Del total se quitan las que no sirven.', ['24 − 12 = ', R(12)])], respuesta: [R('12 formas')] }),
     ejemplo({ nivel: 1, titulo: 'Al menos una cara', enunciado: 'Se lanza una moneda 3 veces y se anota lo que sale, en orden. ¿Cuántos registros tienen al menos una cara?', datos: [D_ALM, D_TOTAL],
       solucion: [e1('Hay 8 registros en total. El único que no cumple es sello, sello, sello.', ['2 · 2 · 2 − 1 = ', R(7)])], respuesta: [R('7 registros')] }),
     ejemplo({ nivel: 1, titulo: 'La capitana siempre juega', enunciado: 'De 6 jugadoras se eligen 3 para un partido, sin puestos. La capitana tiene que jugar. ¿Cuántos equipos distintos se pueden formar?', datos: [D_COMB, D_VAR],
@@ -1230,7 +1232,7 @@
     lee: { tarjetas: [
       { titulo: 'La foto del salón', texto: 'Ana, Beto, Ceci y Dani se ponen en fila para una foto. Ana y Beto quieren salir juntos, uno al lado del otro. No importa quién va a la izquierda. Ahora solo sirven algunas filas, y no se puede contar como antes.' },
       { titulo: 'Condiciones frecuentes', texto: 'Otras condiciones piden que dos personas no queden juntas, que alguien esté siempre o que haya al menos una mujer. Al menos una quiere decir una o más. Antes de contar, prueba con un resultado y di si cumple o no.' },
-      { titulo: 'Qué puedes mover', texto: 'Al jugar vas a ver la fila desde el frente. La línea punteada encierra a Ana y Beto, que no se separan. Puedes mover a los dos juntos, cambiar quién va primero y ordenar a Ceci y Dani.', pieza: PZ, dibujo: fig(enBloque(['A', 'B', 'C'], 0, 1, 'juntos')) },
+      { titulo: 'Qué puedes mover', texto: 'Al jugar vas a ver la fila desde el frente. La línea punteada encierra a Ana y Beto, que no se separan. Puedes mover a los dos juntos, cambiar quién va primero y ordenar a Ceci y Dani.', pieza: PZ, dibujo: fig(enBloque(['A', 'B', 'C', 'D'], 0, 1, 'juntos')) },
     ] },
     juega: {
       pieza: PZ, consigna: 'Ana (A) y Beto (B) no se separan. Mueve a la pareja, cambia su orden y ordena a Ceci (C) y a Dani (D).',
@@ -1248,7 +1250,7 @@
     },
     predice: {
       pregunta: 'Cinco amigos se ponen en fila. Ana y Beto quieren salir juntos, en cualquier orden entre ellos. ¿De cuántas formas puede quedar la fila?',
-      datos: ['Sin condiciones, 5 personas se ordenan de 120 formas.'],
+      datos: ['Sin condiciones, 5 personas se ordenan de 120 formas.', 'Los otros tres amigos son Ceci, Dani y Eli.'],
       voz: 'Si van juntos, ¿cuántas piezas ordenas?',
       opciones: [
         { id: 'c', texto: '48 formas', correcta: true },
@@ -1281,6 +1283,9 @@
     },
     // NHGRI (EE. UU.), glosario en español, «Codón», abierto el 23 dic 2026: «Hay 64 codones diferentes: 61 especifican aminoácidos
     // y 3 se usan como señales de detención». https://www.genome.gov/es/genetics-glossary/Codon
+    // Auditoría (23 dic): las cuatro letras están en «ARN» del mismo glosario («una de cuatro bases: adenina (A), uracilo (U),
+    // citosina (C) o guanina (G)», …/genetics-glossary/ARN) y los 20 aminoácidos en «Aminoácido» («Hay 20 aminoácidos distintos»,
+    // …/genetics-glossary/Aminoacido). Las dos páginas se abrieron ese día.
     mundo: {
       hecho: 'Tus células leen palabras de tres letras',
       parrafos: ['Las células fabrican proteínas siguiendo un mensaje escrito con solo cuatro letras: A, C, G y U. Lo leen de tres en tres, y cada grupo de tres letras se llama codón; las letras se pueden repetir y el orden importa.', ['No todos los codones indican qué pieza agregar: 3 de ellos avisan que la proteína ya terminó. Los demás se cuentan quitando esos del total:', { linea: ['4 · 4 · 4 − ', H(3), ' = 64 − 3 = ', R(61)] }, 'Con esas 61 palabras se nombran solo 20 piezas, los aminoácidos: varias palabras dicen lo mismo.']],
@@ -1289,7 +1294,7 @@
         { id: 'sin', texto: '27 codones', error: 'AT-COMPLEMENTO', siFuera: 'Contaste bien 3 · 3 · 3 = 27, pero esos son los que no tienen ninguna A. Se piden justamente los otros.' },
         { id: 'tres', texto: '48 codones', error: 'AT-DOBLE', siFuera: 'Pusiste una A en cada uno de los tres lugares: 3 · 16 = 48. Los codones con dos o tres A quedan contados más de una vez.' }],
         porque: 'Sin ninguna A quedan 3 letras por lugar, 27 codones; al quitarlos de los 64 quedan 37.' },
-      fuente: 'Instituto Nacional de Investigación del Genoma Humano (EE. UU.), glosario en español, «Codón»',
+      fuente: 'Instituto Nacional de Investigación del Genoma Humano (EE. UU.), glosario en español, «Codón», «ARN» y «Aminoácido»',
     },
     ejemplos: EJ6,
     resuelve: {
@@ -1495,6 +1500,7 @@
     unidad: 'aritmetica.analisis-combinatorio',
     version: '1.0.0',
     estado: 'completa',
+    calidad: 2,
     requiere: ['/nucleo/kit/piezas/arit-conteo.js', '/nucleo/kit/piezas/arit-tabla.js', '/plantillas/probabilidad-dados/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js', '/nucleo/conteo3d.js', '/nucleo/kit/piezas/ari-conteo-3d.js'],
     // Glosario por tema (docs/teoria.md, 4d). «Variación» aquí es la de contar; la «variación porcentual» es de porcentajes.
     // Palabras que el curso define para otra cosa (el varón y la mujer de una mezcla, los términos de una proporción, la

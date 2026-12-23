@@ -145,3 +145,52 @@ test('los casos guardados en «El menú» siguen valiendo: mismos controles y un
   assert.deepEqual(m.controles.map(c => [c.id, c.min, c.max]), [['e', 1, 4], ['s', 1, 4]]);
   assert.equal(m.dibujo({ e: 3, s: 4 }).datos.entradas.length * m.dibujo({ e: 3, s: 4 }).datos.segundos.length, 12);
 });
+
+// ---------- Auditoría (23 dic 2026): cada corrección con su prueba (rutinas/auditoria/aritmetica.analisis-combinatorio.md) ----------
+const liso = x => (x == null ? '' : typeof x === 'string' || typeof x === 'number' ? String(x) : Array.isArray(x) ? x.map(liso).join('') : x.frac ? `${liso(x.frac[0])}/${liso(x.frac[1])}` : x.sub ? liso(x.sub[0]) + liso(x.sub[1]) : x.sup ? liso(x.sup[0]) + liso(x.sup[1]) : x.negrita ? liso(x.negrita) : 't' in x ? liso(x.t) : x.linea ? liso(x.linea) : '');
+const ideaA = id => def.ideas.find(i => i.id === id);
+const ejA = (id, titulo) => ideaA(id).ejemplos.find(e => e.titulo === titulo);
+
+test('auditoría: la fórmula n! ÷ (n − r)! de la regla de variaciones se ve antes, en Mira, con el mismo caso (6, 3)', () => {
+  const i = ideaA('variaciones'), ultimo = i.mira.pasos[i.mira.pasos.length - 1];
+  assert.match(liso(ultimo.ecuacion), /6 · 5 · 4 = 6!\/3! = 120/);
+  assert.match(liso(i.regla.ecuacion), /6 · 5 · 4 = 120/);
+  assert.ok(i.mira.pasos.length <= 7);
+});
+
+test('auditoría: la regla de los principios no se lee como «todas las etapas tienen la misma cantidad»', () => {
+  assert.doesNotMatch(ideaA('principios').regla.texto, /cada etapa ofrece la misma cantidad/);
+  assert.match(ideaA('principios').regla.texto, /no cambia cuántas opciones tiene la siguiente/);
+});
+
+test('auditoría: los Datos no traen el paso hecho («en 12 las dos van juntas», n! ÷ (n − 1)! = n)', () => {
+  const a = ejA('restricciones', 'Dos que no van juntos'), b = ejA('circular', 'Llega una persona más');
+  assert.ok(!a.datos.some(d => /\b12\b|\b24\b/.test(liso(d))), 'el ejemplo calcula 24 y 12 en su resuelto');
+  assert.match(a.solucion.map(p => liso(p.ecuacion)).join(' '), /4! = 24.*3! · 2 = 12.*24 − 12 = 12/);
+  assert.ok(!b.datos.some(d => /n! ÷ \(n − 1\)! = n/.test(liso(d))));
+});
+
+test('auditoría y lector: una letra, un color en la regla de la ronda; el dibujo de Lee trae a los cuatro; nadie sin nombre', () => {
+  const colores = new Set(); (function ir(x) { if (Array.isArray(x)) x.forEach(ir); else if (x && typeof x === 'object') { if (x.t === 'n' && x.v) colores.add(x.v); Object.values(x).forEach(ir); } })(ideaA('circular').regla.ecuacion);
+  assert.deepEqual([...colores], ['c-o']);
+  const lee = ideaA('restricciones').lee.tarjetas.find(t => t.dibujo);
+  assert.equal(lee.dibujo.datos.personas.length, 4);
+  assert.match(ideaA('restricciones').predice.datos.join(' '), /Ceci, Dani y Eli/);
+  assert.match(ejA('circular', 'La silla de la abuela').datos.join(' '), /A es la abuela/);
+});
+
+test('auditoría y lector: «En el mundo» sin donantes menores de edad ni «factor» tocable; la fuente del codón nombra sus tres páginas', () => {
+  const m = ideaA('principios').mundo;
+  assert.doesNotMatch(liso(m.pregunta.texto), /donante/);
+  assert.doesNotMatch(liso(m.parrafos), /factor/);
+  assert.match(ideaA('restricciones').mundo.fuente, /«Codón», «ARN» y «Aminoácido»/);
+});
+
+test('lector: la voz de Mira no cuenta lo que todavía no se ve, y la tarjeta del asiento vacío tiene una sola lectura', () => {
+  assert.doesNotMatch(ideaA('repeticion').mira.voz, /Seis filas/);
+  assert.doesNotMatch(ideaA('circular').mira.voz, /Cinco dibujos/);
+  assert.doesNotMatch(ideaA('combinaciones').mira.voz, /Seis órdenes/);
+  const e = ejA('circular', 'Un asiento vacío');
+  assert.doesNotMatch(e.enunciado, /contando dónde cae/);
+  assert.equal(e.datos.length, 1);
+});

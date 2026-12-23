@@ -69,6 +69,9 @@
     };
   }
   const ent = (rng, lo, hi) => rng.entero(lo, hi);
+  // La pregunta nombra lo que se cuenta, con su género: «¿Cuántas mesas distintas puede haber?» (auditoría, 23 dic).
+  const FEM = /^(canastas|mesas|mochilas)/;
+  const cuantos = (u, antes = '') => { const q = `${FEM.test(u) ? 'cuántas' : 'cuántos'} ${u} ${FEM.test(u) ? 'distintas' : 'distintos'} puede haber?`; return antes ? `${antes}¿${q}` : `¿${q[0].toUpperCase()}${q.slice(1)}`; };
 
   // ---------- Idea 1 ----------
   function tCanasta(rng) {
@@ -83,13 +86,13 @@
         e('AT-Y-O', a * b + c, t => `${t} multiplica las dos primeras y suma la tercera, que también se combina con cada pareja.`),
         e('AR17', 2 * r, t => `${t} cuenta cada resultado dos veces, como si importara qué se elige primero.`),
         e('AT-Y-O', a * (b + c), t => `${t} suma la segunda y la tercera clase, como si se eligiera solo una de las dos.`)],
-      enunciado: `${en}. Hay ${a} ${x}, ${b} ${y} y ${c} ${z}, y todo se puede combinar.`, pregunta: `¿Cuántos resultados distintos (${u}) puede haber?`,
+      enunciado: `${en}. Hay ${a} ${x}, ${b} ${y} y ${c} ${z}, y todo se puede combinar.`, pregunta: cuantos(u),
       solucion: ['Son tres elecciones seguidas, una de cada clase: se multiplican.', `${a} × ${b} × ${c} = ${f(r)}.`] });
   }
   function tPlatoBebida(rng) {
     const [en, x, y, z, u] = rng.elegir([
       ['Un desayuno lleva un pan y una sola bebida, caliente o fría', 'panes', 'bebidas calientes', 'bebidas frías', 'desayunos'],
-      ['Un número de baile lleva una canción y un solo vestuario, de costa o de sierra', 'canciones', 'vestuarios de costa', 'vestuarios de sierra', 'números'],
+      ['Un número de baile lleva una canción y un solo vestuario, de costa o de sierra', 'canciones', 'vestuarios de costa', 'vestuarios de sierra', 'números de baile'],
       ['Un ramo lleva un florero y una sola clase de flor, blanca o roja', 'floreros', 'clases de flor blanca', 'clases de flor roja', 'ramos'],
     ]), a = ent(rng, 3, 7), b = ent(rng, 2, 6), c = ent(rng, 2, 6), r = a * (b + c);
     return cerrar(rng, { datos: { tipo: 'plato-bebida', a, b, c }, datos_: [D.yo], correcta: r, u,
@@ -98,7 +101,7 @@
         e('AT-Y-O', a * b + c, t => `${t} combina la primera elección solo con uno de los dos grupos.`),
         e('AT-UN-GRUPO', a * Math.max(b, c), t => `${t} cuenta solo uno de los dos grupos de la segunda elección.`),
         e('AR17', 2 * r, t => `${t} cuenta cada resultado dos veces, como si importara qué se elige primero.`)],
-      enunciado: `${en}. Hay ${a} ${x}, ${b} ${y} y ${c} ${z}.`, pregunta: `¿Cuántos resultados distintos (${u}) puede haber?`,
+      enunciado: `${en}. Hay ${a} ${x}, ${b} ${y} y ${c} ${z}.`, pregunta: cuantos(u),
       solucion: [`La segunda elección es una sola cosa: ${b} + ${c} = ${b + c} opciones.`, `Con la primera forma dos etapas seguidas: ${a} × ${b + c} = ${f(r)}.`] });
   }
   function tDosLineas(rng) {
@@ -115,7 +118,7 @@
         e('AT-Y-O', a + b + c + d, t => `${t} suma las cuatro cantidades, y dentro de cada clase hay dos etapas seguidas.`),
         e('AT-UN-GRUPO', c * d, t => `${t} cuenta solo la segunda clase.`)],
       enunciado: `${en}. Para las primeras hay ${a} ${x} y ${b} ${y}; para las otras, ${c} ${x} y ${d} ${y}.`.replace(/Para las primeras(.*)para las otras/, /panes|carnés/.test(u) ? 'Para los primeros$1para los otros' : 'Para las primeras$1para las otras'),
-      pregunta: `Sin mezclar las dos clases, ¿cuántos resultados distintos (${u}) puede haber?`,
+      pregunta: cuantos(u, 'Sin mezclar las dos clases, '),
       solucion: [`Primera clase: ${a} × ${b} = ${a * b}. Segunda clase: ${c} × ${d} = ${c * d}.`, `Cada resultado es de una sola clase: ${a * b} + ${c * d} = ${r}.`] });
   }
   // ---------- Idea 2 ----------
@@ -133,7 +136,7 @@
   }
   function tClave(rng) {
     const r = ent(rng, 3, 4), n = ent(rng, 3, 8), x = n ** r;
-    const [en, u] = rng.elegir([['Una alarma se apaga pulsando, en orden, botones de un teclado', 'claves'], ['Una pulsera de papel lleva una tira de sellos en orden, de izquierda a derecha', 'tiras'], ['Un tambor repite una serie de golpes, y cada golpe es de un tipo', 'series']]);
+    const [en, u] = rng.elegir([['Una alarma se apaga pulsando, en orden, botones de un teclado', 'claves'], ['Una cinta de papel recta lleva una tira de sellos en orden, de izquierda a derecha', 'tiras'], ['Un tambor repite una serie de golpes, y cada golpe es de un tipo', 'series']]);
     const que = { claves: ['botones distintos', 'pulsaciones'], tiras: ['sellos distintos', 'lugares'], series: ['tipos de golpe', 'golpes'] }[u];
     return cerrar(rng, { datos: { tipo: 'clave', n, r }, datos_: [D.po, D.va], correcta: x, u,
       errores: [e('AR19', r <= n ? V(n, r) : 0, t => `${t} no deja repetir, y el enunciado sí lo permite.`),

@@ -91,3 +91,14 @@ test('la forma no delata la correcta', () => {
 });
 
 probarGenerador(gen, { semillas: 300, recalcular: p => leer(p).r, igual: (a, b) => a === b });
+
+// Auditoría (23 dic 2026): en esta unidad «pulsera» quiere decir aro que se gira y se voltea; una clave en fila no la nombra.
+// Y la pregunta dice qué se cuenta, sin «resultados distintos (…)».
+test('auditoría: ninguna clave en fila se llama pulsera y la pregunta nombra lo que se cuenta', () => {
+  for (let s = 1; s <= 600; s++) {
+    const p = gen.generar(s), t = `${plano(p.enunciado)} ${plano(p.pregunta)}`;
+    if (p._datos.tipo === 'clave') assert.doesNotMatch(t, /pulsera/i, t);
+    assert.doesNotMatch(t, /resultados distintos \(/, t);
+    assert.doesNotMatch(t, /Cuántos (canastas|mesas|mochilas)|Cuántas (viajes|ramos|panes|carnés|desayunos|números)/i, t);
+  }
+});
