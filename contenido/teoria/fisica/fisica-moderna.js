@@ -27,11 +27,12 @@
   const SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻' };
   const exp10 = x => Math.floor(Math.log10(Math.abs(x)) + 1e-9);
   // Número en notación científica como texto («6,25 × 10¹⁵»); si el exponente es chico, el número solo.
+  // Los números sin potencia llevan las mismas cifras que los otros (dec + 1): 316 y 0,0316, no 315,87 ni 0,03.
   function cient(x, dec = 2) {
     if (x === 0) return '0';
     let e = exp10(x), m = Number((x / Math.pow(10, e)).toFixed(dec));
     if (m >= 10) { m /= 10; e += 1; }
-    if (e >= -2 && e <= 3) return f(x, dec);
+    if (e >= -2 && e <= 3) return f(x, Math.max(0, dec - e));
     const pot = '10' + String(e).split('').map(ch => SUP[ch]).join('');
     return m === 1 ? pot : `${f(m, dec)} × ${pot}`;
   }
@@ -40,10 +41,17 @@
   function cientP(x, dec = 2) {
     let e = exp10(x), m = Number((x / Math.pow(10, e)).toFixed(dec));
     if (m >= 10) { m /= 10; e += 1; }
-    if (e >= -2 && e <= 3) return [f(x, dec)];
+    if (e >= -2 && e <= 3) return [f(x, Math.max(0, dec - e))];
     return m === 1 ? [diez(e)] : [`${f(m, dec)} × `, diez(e)];
   }
   const EJ = () => Kit.piezas.ejes;
+  // Lector en frío (23 dic): un control animado pasa por valores con más cifras que las que muestra. La figura y la
+  // lectura calculan con el valor que se ve (redondeado a los decimales del control): la cuenta del alumno sale igual.
+  const visto = juega => {
+    const ver = val => { const o = Object.assign({}, val); for (const c of juega.controles) if (typeof o[c.id] === 'number') o[c.id] = Number(o[c.id].toFixed(c.decimales || 0)); return o; };
+    const { dibujo, lectura } = juega;
+    return Object.assign({}, juega, { dibujo: val => dibujo(ver(val), val), lectura: val => lectura(ver(val)) });
+  };
   function azar(s) {
     let q = (s * 2654435761 + 12345) >>> 0;
     const r = () => { q = (q + 0x6D2B79F5) >>> 0; let z = q; z = Math.imul(z ^ (z >>> 15), z | 1); z ^= z + Math.imul(z ^ (z >>> 7), z | 61); return ((z ^ (z >>> 14)) >>> 0) / 4294967296; };
@@ -82,9 +90,9 @@
     foto: ['Efecto fotoeléctrico: ', K, ' = h', fr, ' − ', phi],
     frena: ['Potencial de frenado: e·V₀ = ', K],
     pot: ['Haz de una sola frecuencia: P = ', N, '·E; intensidad I = P/A'],
-    wien: ['Ley de Wien: ', lmax, '·', T, ' = 2,9 × 10⁻³ m·K'],
+    wien: ['Ley de Wien: ', lmax, '·', T, ' = b, con b = 2,9 × 10⁻³ m·K = 2,9 × 10⁶ nm·K'],
     kelvin: 'Temperatura en kelvin = temperatura en °C + 273',
-    rx: ['Rayos X: ', lmin, ' = hc/(e', V, ')'],
+    rx: ['Rayos X: ', lmin, ' = hc/(e·', V, ')'],
     laser: 'Láser: E₂ − E₁ = hc/λ',
     gamma: ['γ = 1/√(1 − ', vv, '²/c²)'],
     tiempo: [dt, ' = γ·', dt0],
@@ -138,7 +146,7 @@
       [['La esfera pierde electrones hasta que su potencial frena a los siguientes:', [sub('V', '0'), ' = ', frac('1240', '248'), ' − 2,3 = 2,7 V']], ['Queda positiva, con la carga:', ['Q = ', frac('2,7 · 0,18', ['9 × ', diez(9)]), ' = ', neg('5,4 × 10⁻¹¹ C')]], ['A usa los 5 eV del fotón sin restar φ; C usa φ en vez de Kmáx; D deja el radio en centímetros; E divide al revés k y R.']],
       ['La ', neg('B'), ': 5,4 × 10⁻¹¹ C'], { alternativas: ['10⁻¹⁰ C', '5,4 × 10⁻¹¹ C', '4,6 × 10⁻¹¹ C', '5,4 × 10⁻⁹ C', '1,35 × 10¹¹ C'] }),
     E(3, 'Doblar la energía cinética', ['Un metal con f₀ = 5 × 10¹⁴ Hz recibe luz de 10¹⁵ Hz. ¿Con qué frecuencia la energía cinética máxima sería el doble?'], [D.foto, D.heV],
-      [['Con f = 10¹⁵ Hz sobra h por la diferencia f − f₀:', ['4,14 × ', diez(-15), ' · 5 × ', diez(14), ' = 2,07 eV']], ['Para el doble, la diferencia f − f₀ se duplica:', [fr, ' = 5 × ', diez(14), ' + 2 · 5 × ', diez(14), ' = ', neg('1,5 × 10¹⁵ Hz')]], ['B dobla la frecuencia y olvida el umbral; C suma además el umbral a esa frecuencia doble; D dobla la frecuencia umbral, que es la que ya había; E la deja igual con más brillo, que no sirve.']],
+      [['La energía del fotón es hf y la salida cuesta hf₀. Lo que sobra es h por la resta f − f₀, y eso es Kmáx:', [K, ' = ','4,14 × ', diez(-15), ' · 5 × ', diez(14), ' = 2,07 eV']], ['Para que Kmáx sea el doble, la resta f − f₀ tiene que ser el doble:', [fr, ' = 5 × ', diez(14), ' + 2 · 5 × ', diez(14), ' = ', neg('1,5 × 10¹⁵ Hz')]], ['B dobla la frecuencia y olvida el umbral; C suma además el umbral a esa frecuencia doble; D dobla la frecuencia umbral, que es la que ya había; E la deja igual con más brillo, que no sirve.']],
       ['La ', neg('A'), ': 1,5 × 10¹⁵ Hz'], { alternativas: ['1,5 × 10¹⁵ Hz', '2 × 10¹⁵ Hz', '2,5 × 10¹⁵ Hz', '10¹⁵ Hz', '10¹⁵ Hz con más brillo'] }),
     E(3, '¿Cuál es verdad?', ['Un metal de φ = 2 eV recibe primero luz A, de 6 × 10¹⁴ Hz, y luego luz B, de 9 × 10¹⁴ Hz. ¿Qué afirmación es verdadera?'], [D.foto, D.heV],
       [['Se halla cada energía cinética:', ['A: ', K, ' ≈ 2,48 − 2 = 0,48 eV']], ['Y con la otra luz:', ['B: ', K, ' ≈ 3,73 − 2 = 1,73 eV']], ['La de B es unas 3,6 veces la de A, aunque la frecuencia solo creció 1,5 veces. A usa la razón de frecuencias; B olvida que 6 × 10¹⁴ Hz ya supera el umbral; C y D dan al brillo o al color lo que no hacen.']],
@@ -158,12 +166,12 @@
     aprendizaje: 'El color fija la energía de cada electrón; el brillo, cuántos salen.',
     actividad: 'Cambiar el color y el brillo de una lámpara sobre una placa de sodio.',
     lee: { tarjetas: [
-      { titulo: 'Luz en paquetes', texto: ['La luz llega en paquetes llamados fotones. Cada fotón trae una energía que depende de su frecuencia ', fr, ': E = h', fr, ', donde h es la constante de Planck.'] },
-      { titulo: 'La puerta de salida', texto: ['Los electrones de un metal están retenidos. La energía mínima para sacar uno es la función trabajo, ', phi, '. Se mide en electronvoltios (eV), una unidad muy chica: 1 eV = 1,6 × 10⁻¹⁹ J.'], dibujo: FIG(foto(8, 2).datos, 'fis-fotones') },
+      { titulo: 'Luz en paquetes', texto: ['La luz llega en paquetes llamados fotones. La energía E de cada fotón es su frecuencia, ', fr, ', multiplicada por la constante de Planck, h.'], ecuacion: ['E = h', fr] },
+      { titulo: 'La puerta de salida', texto: ['Los electrones de un metal están retenidos. La energía mínima para sacar uno es la función trabajo, ', phi, '. Se mide en electronvoltios (eV), una unidad muy chica.'], ecuacion: ['1 eV = 1,6 × ', diez(-19), ' J'], dibujo: FIG(foto(8, 2).datos, 'fis-fotones') },
       { titulo: 'Qué mirar al jugar', texto: ['Una lámpara ilumina una placa de sodio. Cambia el color (la frecuencia) y el brillo, por separado, y mira las flechas de los electrones: cuántas son y qué tan largas.'] },
     ] },
     ejemplos: EJ1,
-    juega: {
+    juega: visto({
       consigna: 'Una lámpara ilumina una placa de sodio. La frecuencia sube y baja sola: mira cómo cambian las flechas de los electrones. Cambia el brillo.',
       voz: 'Fíjate qué control alarga las flechas y cuál suma electrones.',
       mision: { texto: 'Con el brillo en 1, consigue electrones con más de 2 eV.', logrado: val => val.b === 1 && eV(val.f) - PHI > 2,
@@ -177,7 +185,7 @@
       // Bajo el umbral (hf < φ) no sale ningún electrón: la lectura no muestra una K negativa.
       lectura: val => ['hf ≈ ', f(eV(val.f), 2), ' eV · ', ...(eV(val.f) > PHI ? [K, ` ≈ ${f(eV(val.f) - PHI, 2)}\u00a0eV`] : ['no salen electrones'])],
       minimo: 3,
-    },
+    }),
     predice: {
       pregunta: 'Luz roja de 4,5 × 10¹⁴ Hz no saca electrones del sodio. Pones una lámpara roja diez veces más brillante. ¿Qué pasa?',
       datos: ['Cada fotón de esa luz roja trae 1,86 eV', 'El sodio tiene función trabajo de 2,3 eV'],
@@ -207,11 +215,11 @@
         { estado: { corte: 2 }, texto: 'En la gráfica es una recta. Su pendiente es la constante de Planck, la misma para todo metal.', ecuacion: ['h = 6,63 × ', diez(-34), ' J·s ≈ 4,14 × ', diez(-15), ' eV·s'] },
         { estado: { corte: 3 }, texto: 'En el umbral, el fotón paga la salida y no sobra nada. Por debajo, no sale nadie.', ecuacion: [sub(fr, '0'), ' = ', frac(phi, 'h'), ' ≈ 5,6 × ', diez(14), ' Hz'] },
         { estado: { corte: 4 }, texto: 'Prolongada, la recta corta el eje vertical en −φ.', ecuacion: [phi, ' = 2,3 eV (sodio)'] },
-        { estado: { corte: 4 }, texto: 'Un voltaje al revés que detiene hasta al más rápido se llama potencial de frenado, V₀.', ecuacion: ['e·', sub('V', '0'), ' = ', K] },
+        { estado: { corte: 4 }, texto: 'El voltaje al revés que detiene hasta al más rápido es el potencial de frenado, V₀. La letra e es la carga del electrón.', ecuacion: ['e·', sub('V', '0'), ' = ', K] },
       ],
     },
     regla: {
-      texto: 'Cada electrón absorbe un fotón entero. Paga la función trabajo φ y le queda el resto como energía cinética máxima. Un voltaje en contra, V₀, los frena a todos.',
+      texto: 'Cada electrón absorbe un fotón entero. Paga la función trabajo φ y le queda el resto como energía cinética máxima. Un voltaje en contra, V₀, frena a todos los electrones, de carga e.',
       ecuacion: [K, ' = ', { llave: ['h', fr], nota: 'lo que trae', color: 'c-h' }, ' − ', { llave: [phi], nota: 'lo que paga', color: 'c-i' }, '   ·   ', sub(fr, '0'), ' = ', frac(phi, 'h'), '   ·   ', 'e·', sub('V', '0'), ' = ', K],
       condicion: 'f es mayor que f₀. El brillo cambia cuántos fotones llegan y cuántos electrones salen, no Kmáx.',
     },
@@ -274,7 +282,7 @@
 
   // ---------- Idea 2: potencia e intensidad, en fotones ----------
   const fotJ = lamNm => HC / lamNm * EV;
-  const haz = (lamNm, n, rot) => ({ datos: { fotones: n, onda: ondaPx(lamNm), placa: false, colores: { N: 'f' }, rotulos: { foton: rot } }, estado: {} });
+  const haz = (lamNm, n, rot) => ({ datos: { fotones: n, onda: ondaPx(lamNm), placa: false, fuente: 'láser', colores: { N: 'f', f: 'tinta' }, rotulos: { foton: rot } }, estado: {} });
   const EJ2 = [
     E(1, 'Un fotón en joules', ['Un fotón verde de 532 nm, ¿cuántos joules trae?'], [D.foton, D.hc, D.ev],
       [['Primero en electronvoltios:', ['E = ', frac('1240', '532'), ' ≈ 2,33 eV']], ['Después se pasa a joules:', ['E ≈ 2,33 · 1,6 × ', diez(-19), ' ≈ ', neg('3,73 × 10⁻¹⁹ J')]]], ['E ≈ ', neg('3,73 × 10⁻¹⁹ J')]),
@@ -291,11 +299,11 @@
     E(2, 'La antena de un celular', ['Un celular emite 1 W de ondas de 900 MHz. ¿Cuántos fotones por segundo son?'], [D.h, D.foton, D.pot, '1 MHz = 10⁶ Hz'],
       [['La energía de cada fotón de 900 MHz:', ['E = 6,63 × ', diez(-34), ' · 9 × ', diez(8), ' ≈ 5,97 × ', diez(-25), ' J']], ['Con 1 J cada segundo:', [N, ' = ', frac('1', ['5,97 × ', diez(-25)]), ' ≈ ', neg('1,7 × 10²⁴')]]], [N, ' ≈ ', neg('1,7 × 10²⁴'), ' por segundo']),
     E(2, 'Cuánto tarda', ['Un láser de 620 nm y 1 mW, ¿cuánto tarda en emitir 10¹⁸ fotones?'], [D.foton, D.hc, D.ev, D.pot],
-      [['Cada fotón trae 3,2 × 10⁻¹⁹ J, así que todos suman:', ['Energía = ', diez(18), ' · 3,2 × ', diez(-19), ' = 0,32 J']], ['Con 10⁻³ J cada segundo:', ['t = ', frac('0,32', diez(-3)), ' = ', neg('320 s')]]], ['t = ', neg('320 s')]),
+      [['Cada fotón trae 2 eV, que son 3,2 × 10⁻¹⁹ J:', ['E = ', frac('1240', '620'), ' = 2 eV']], ['Todos juntos suman:', ['Energía = ', diez(18), ' · 3,2 × ', diez(-19), ' = 0,32 J']], ['Con 10⁻³ J cada segundo:', ['t = ', frac('0,32', diez(-3)), ' = ', neg('320 s')]]], ['t = ', neg('320 s')]),
     E(2, 'La intensidad', ['Un haz de 3 mW cae en una mancha de 2 mm². ¿Qué intensidad tiene?'], [D.pot, '1 mm² = 10⁻⁶ m²'],
       [['La potencia se reparte en el área:', ['I = ', frac(['3 × ', diez(-3)], ['2 × ', diez(-6)]), ' = ', neg('1500 W/m²')]]], ['I = ', neg('1500 W/m²')]),
     E(2, 'Los que llegan al detector', ['Un detector de 1 cm² recibe 3,2 W/m² de luz de 620 nm. ¿Cuántos fotones le llegan cada segundo?'], [D.foton, D.hc, D.ev, D.pot, '1 cm² = 10⁻⁴ m²'],
-      [['La potencia sobre el detector:', ['P = 3,2 · ', diez(-4), ' = 3,2 × ', diez(-4), ' W']], ['Entre la energía de cada fotón:', [N, ' = ', frac(['3,2 × ', diez(-4)], ['3,2 × ', diez(-19)]), ' = ', neg('10¹⁵')]]], [N, ' = ', neg('10¹⁵'), ' por segundo']),
+      [['La potencia sobre el detector:', ['P = 3,2 · ', diez(-4), ' = 3,2 × ', diez(-4), ' W']], ['Cada fotón de 620 nm trae 2 eV, que son 3,2 × 10⁻¹⁹ J. Se divide entre esa energía:', [N, ' = ', frac(['3,2 × ', diez(-4)], ['3,2 × ', diez(-19)]), ' = ', neg('10¹⁵')]]], [N, ' = ', neg('10¹⁵'), ' por segundo']),
     E(3, 'Igual potencia, dos colores', ['Dos láseres emiten la misma potencia: uno de 400 nm y otro de 600 nm. ¿Cuántas veces más fotones emite el de 600 nm?'], [D.foton, D.pot],
       [['La energía de cada fotón es inversa a λ, así que el de 600 nm lleva menos:', [frac([sub(N, '600')], [sub(N, '400')]), ' = ', frac('600', '400'), ' = ', neg('1,5')]], ['B pone la razón al revés; C supone igual número; D eleva al cuadrado; E suma las longitudes y divide por 400.']],
       ['La ', neg('A'), ': 1,5 veces'], { alternativas: ['1,5', '0,67', '1', '2,25', '2,5'] }),
@@ -328,7 +336,7 @@
       { titulo: 'Qué mirar al jugar', texto: ['El láser verde emite paquetes iguales. Sube su potencia y deja correr el tiempo: mira cuántos paquetes llegan al detector y si cambia la energía de cada uno.'], dibujo: FIG(haz(532, 4, 'láser verde').datos, 'fis-fotones') },
     ] },
     ejemplos: EJ2,
-    juega: {
+    juega: visto({
       consigna: 'Un láser verde de 532 nm apunta a un detector; los paquetes corren en cámara lenta. Sube su potencia y mira cuántos llegan.',
       voz: 'El tamaño de cada paquete no cambia; mira cuántos hay.',
       mision: { texto: 'Haz que en 1 s lleguen más de 10¹⁶ fotones.', logrado: val => val.P * 1e-3 / fotJ(532) * val.t > 1e16,
@@ -339,10 +347,11 @@
         { id: 't', etiqueta: 't', min: 0, max: 1, paso: 0.05, inicio: 0, unidad: 's', decimales: 2, auto: { velocidad: 0.25 } },
       ],
       // Animación (15 nov): el haz corre (dato avance de fis-fotones) y la lectura cuenta los que llegaron: N·t.
-      dibujo: val => { const d = haz(532, 2 * val.P, `verde: ${f(HC / 532, 2)} eV cada uno`); d.datos.avance = 512 * val.t; return d; },
-      lectura: val => [N, ` ≈ ${cient(val.P * 1e-3 / fotJ(532))} por segundo · en ${f(val.t, 2)}\u00a0s: ${cient(val.P * 1e-3 / fotJ(532) * val.t)}`],
+      dibujo: (val, vivo) => { const d = haz(532, 2 * val.P, `verde: ${f(HC / 532, 2)} eV cada uno`); d.datos.avance = 512 * vivo.t; return d; },
+      // N va con las tres cifras que se leen, para que N·t salga con la cuenta del alumno.
+      lectura: val => { const n = Number((val.P * 1e-3 / fotJ(532)).toPrecision(3)); return [N, ` ≈ ${cient(n)} por segundo · en ${f(val.t, 2)}\u00a0s: ${cient(n * val.t)}`]; },
       minimo: 3,
-    },
+    }),
     predice: {
       pregunta: 'Un láser rojo (650 nm) y uno azul (450 nm) tienen la misma potencia, 1 mW. ¿Cuál emite más fotones por segundo?',
       datos: ['1 mW son 10⁻³ J cada segundo', 'Un fotón rojo de 650 nm trae 1,91 eV y uno azul de 450 nm, 2,76 eV'],
@@ -358,13 +367,13 @@
     mira: {
       datos: haz(650, 10, `rojo: ${f(HC / 650, 2)} eV`).datos,
       pasos: [
-        { estado: {}, texto: 'Cada fotón rojo lleva hc/λ.', ecuacion: ['E = ', frac('1240', '650'), ` ≈ ${f(HC / 650, 2)} eV ≈ `, ...cientP(fotJ(650)), ' J'] },
+        { estado: {}, texto: 'Un fotón lleva h por c entre λ: la constante de Planck por la rapidez de la luz, entre su longitud de onda. En eV·nm, hc vale 1240.', ecuacion: ['E = ', frac('1240', '650'), ` ≈ ${f(HC / 650, 2)} eV ≈ `, ...cientP(fotJ(650)), ' J'] },
         { estado: {}, texto: '1 mW son 10⁻³ J cada segundo, repartidos en fotones.', ecuacion: [N, ' = ', frac('P', 'E'), ' ≈ ', ...cientP(1e-3 / fotJ(650)), ' por segundo'] },
         { estado: {}, texto: 'El azul lleva más por fotón: le bastan menos.', ecuacion: [N, ' azul ≈ ', ...cientP(1e-3 / fotJ(450)), ' por segundo'] },
       ],
     },
     regla: {
-      texto: 'La potencia de la luz es el número de fotones por segundo por la energía de cada uno. La intensidad reparte esa potencia en el área.',
+      texto: 'La potencia de la luz es el número de fotones por segundo por la energía de cada uno. La intensidad, I, reparte esa potencia en el área A donde cae.',
       ecuacion: ['P = ', { llave: [N], nota: 'cuántos', color: 'c-f' }, ' · ', { llave: ['h', fr], nota: 'cada fotón', color: 'c-h' }, '   ·   ', 'I = ', frac('P', 'A')],
       condicion: 'la luz es de una sola frecuencia y N cuenta fotones por segundo, con la energía de cada fotón en joules.',
     },
@@ -442,14 +451,14 @@
   const curvaT = (Tk, desde) => {
     const lm = WIEN / Tk, pico = planck(lm, Tk), pts = [];
     for (let k = 1; k <= 90; k++) { const l = k * 3000 / 90; pts.push([l, planck(l, Tk) / pico]); }
-    return { curva: { puntos: pts, color: 'h', desde }, punto: { x: lm, y: 1, color: 'i', rotulo: `λmáx = ${f(lm, 0)} nm`, guias: true, desde } };
+    return { curva: { puntos: pts, color: 'h', desde }, punto: { x: lm, y: 1, color: 'i', rotulo: `λmáx ≈ ${f(lm, 0)} nm`, guias: true, desde } };
   };
   const negro = (Tks, extra = {}) => {
     const cs = Tks.map(t => curvaT(t));
     return Object.assign({
       x: { min: 0, max: 3000, paso: 500, nombre: 'λ', unidad: 'nm', decimales: 0 },
-      y: { min: 0, max: 1.6, paso: 0.4, nombre: 'I relativa', decimales: 1 },
-      curvas: [{ puntos: [[400, 0], [400, 1.6]], color: 'tinta', discontinua: true, rotulo: 'visible', en: [720, 1.42] }, { puntos: [[700, 0], [700, 1.6]], color: 'tinta', discontinua: true }].concat(cs.map(c => c.curva)),
+      y: { min: 0, max: 1.6, paso: 0.4, nombre: 'Luz, relativa al pico', decimales: 1 },
+      curvas: [{ puntos: [[400, 0], [400, 1.6]], color: 'tinta', discontinua: true, rotulo: 'visible', en: [770, 1.27] }, { puntos: [[700, 0], [700, 1.6]], color: 'tinta', discontinua: true }].concat(cs.map(c => c.curva)),
       puntos: cs.map(c => c.punto),
     }, extra);
   };
@@ -484,7 +493,7 @@
       [['A pico más corto, mayor temperatura:', [frac(['2,9 × ', diez(6)], '450'), ' ≈ 6444 K']], ['Las otras dan unos 5000 K y 4143 K. A invierte el orden; B cree que el pico no depende de la temperatura; D y E confunden pico con brillo total.']],
       ['La ', neg('C'), ': es la más caliente'], { alternativas: ['Es la más fría', 'Están las tres a la misma temperatura', 'Es la más caliente', 'Es la que más brilla, sin duda', 'Es la de menor tamaño'] }),
     E(3, 'Energía del paquete en el pico', ['Una estrella está a 6000 K. ¿Qué energía lleva un paquete de la longitud de onda de su pico?'], [D.wien, D.foton, D.hc],
-      [['Primero el pico:', [lmax, ' = ', frac(['2,9 × ', diez(6)], '6000'), ' ≈ 483 nm']], ['Después la energía del paquete:', ['E ≈ ', frac('1240', '483,3'), ' ≈ ', neg('2,57 eV')]], ['A usa 6000 K como longitud en nm; B usa b con las unidades en m; C divide la temperatura entre hc; D multiplica por la temperatura.']],
+      [['Primero el pico:', [lmax, ' = ', frac(['2,9 × ', diez(6)], '6000'), ' ≈ 483 nm']], ['Después la energía del paquete:', ['E ≈ ', frac('1240', '483,3'), ' ≈ ', neg('2,57 eV')]], ['A usa 6000 K como longitud en nm; B usa 2,9 × 10⁻³, la constante en m·K, y toma el resultado como nm; C divide la temperatura entre hc; D multiplica por la temperatura.']],
       ['La ', neg('E'), ': 2,57 eV'], { alternativas: ['0,21 eV', '2,6 × 10⁹ eV', '4,84 eV', '7,44 × 10⁶ eV', '2,57 eV'] }),
     E(3, 'Cuánto se calentó', ['El pico de un filamento pasa de 1000 nm a 800 nm. ¿En cuántos kelvin subió su temperatura?'], [D.wien],
       [['Las temperaturas son:', [frac(['2,9 × ', diez(6)], '1000'), ' = 2900 K', '   ·   ', frac(['2,9 × ', diez(6)], '800'), ' = 3625 K']], ['La subida es 3625 − 2900 = 725 K. A da la temperatura final; C la inicial; D restó las longitudes; E multiplica de más la subida por 0,8.']],
@@ -509,7 +518,7 @@
       { titulo: 'Qué mirar al jugar', texto: ['Cambia la temperatura y sigue al punto del pico: hacia dónde se mueve respecto de la franja visible.'] },
     ] },
     ejemplos: EJ3,
-    juega: {
+    juega: visto({
       consigna: 'La curva muestra cómo reparte su luz un cuerpo negro, relativa a su propio pico. Su temperatura sube y baja sola: mira el pico.',
       voz: 'Sigue al punto del pico respecto de la franja visible.',
       mision: { texto: 'Pon el pico dentro del visible, por debajo de 500 nm.', logrado: val => WIEN / val.T < 500 && WIEN / val.T > 400,
@@ -517,12 +526,12 @@
       leyenda: [{ s: T, t: 'temperatura del cuerpo, en kelvin' }, { s: lmax, t: 'longitud de onda del pico' }, { s: 'λ', t: 'longitud de onda de la luz' }],
       controles: [{ id: 'T', etiqueta: 'T', color: 'c-h', min: 3000, max: 7000, paso: 1000, inicio: 5000, unidad: 'K', decimales: 0, auto: { velocidad: 1000, modo: 'rebota' } }],
       dibujo: val => ({ datos: negro([val.T]), estado: {} }),
-      lectura: val => [lmax, `\u00a0=\u00a02,9\u00a0×\u00a010⁶\u00a0/\u00a0${f(val.T, 0)} ≈\u00a0${f(WIEN / val.T, 0)}\u00a0nm`],
+      lectura: val => ['Con ', T, `\u00a0=\u00a0${f(val.T, 0)}\u00a0K, `, lmax, `\u00a0≈\u00a0${f(WIEN / val.T, 0)}\u00a0nm`],
       minimo: 3,
       arrastres: [{ id: 'pico', etiqueta: 'pico de la curva', color: 'c-i',
         donde: val => { const g = EJ().geometria(negro([val.T])); return { x: g.X(WIEN / val.T), y: g.Y(1) }; },
         mover: (pt, val) => ({ T: WIEN / Math.max(1, EJ().geometria(negro([val.T])).Xi(pt.x)) }) }],
-    },
+    }),
     predice: {
       pregunta: ['Un horno de cerámica está a ', T, ' = 1000 K. ¿En qué zona del espectro está el pico de su radiación?'],
       datos: ['Luz visible: entre 400 y 700 nm', 'Infrarrojo: más de 700 nm; ultravioleta: menos de 400 nm'],
@@ -534,19 +543,19 @@
       ],
       dibujo: { datos: negro([]), estado: {} },
       revelar: { datos: negro([1000]), estado: {} },
-      coincide: 'Coincide: 2,9 × 10⁶ / 1000 = 2900 nm, lejos de la franja visible.',
+      coincide: 'Coincide: el pico está en 2900 nm, lejos de la franja visible.',
     },
     mira: {
       datos: negro([5800], { curvas: negro([5800]).curvas.map((c, i) => Object.assign({}, c, { desde: i < 2 ? 0 : 1 })), puntos: [Object.assign({}, curvaT(5800).punto, { desde: 2 })] }),
       pasos: [
         { estado: { corte: 1 }, texto: 'El Sol se parece a un cuerpo negro a unos 5800 K.', ecuacion: [T, ' = 5800 K'] },
-        { estado: { corte: 2 }, texto: 'Wien: el pico por la temperatura es constante. El del Sol cae en el visible.', ecuacion: [lmax, ' = ', frac(['2,9 × ', diez(6), ' nm·K'], '5800 K'), ` = ${f(WIEN / 5800, 0)} nm`] },
-        { estado: { corte: 2 }, texto: 'Planck explicó la forma de la curva: la energía sale en paquetes, y los de onda corta son escasos.', ecuacion: ['E = h', fr, ' = hc/λ'] },
+        { estado: { corte: 2 }, texto: 'Ley de Wien: λ del pico por temperatura da siempre 2,9 × 10⁶ nm·K. El pico del Sol cae en el visible.', ecuacion: [lmax, ' = ', frac(['2,9 × ', diez(6), ' nm·K'], '5800 K'), ` = ${f(WIEN / 5800, 0)} nm`] },
+        { estado: { corte: 2 }, texto: 'Planck explicó la forma de la curva: la energía sale en paquetes, y los de onda corta son escasos.', ecuacion: ['E = hf = hc/λ'] },
       ],
     },
     regla: {
-      texto: 'Ley de Wien: un cuerpo negro más caliente emite con el pico a menor longitud de onda. La forma de la curva se explica con energía en paquetes hf, como propuso Planck.',
-      ecuacion: [lmax, ' · ', T, ' = 2,9 × ', diez(-3), ' m·K', '   ·   ', 'E = ', { llave: ['h', fr], nota: 'un paquete', color: 'c-h' }],
+      texto: 'Ley de Wien: un cuerpo negro más caliente emite con el pico a menor longitud de onda. La forma de la curva se explica con energía en paquetes: cada uno lleva h por su frecuencia f, como propuso Planck.',
+      ecuacion: [lmax, ' · ', T, ' = 2,9 × ', diez(-3), ' m·K', '   ·   ', 'E = ', { llave: ['hf'], nota: 'un paquete' }],
       condicion: 'el cuerpo es ideal (absorbe toda la luz) y la temperatura va en kelvin. Los cuerpos reales se acercan a esta curva.',
     },
     mundo: {
@@ -633,17 +642,20 @@
     for (let k = 0; k <= 80; k++) { const l = k * 120 / 80; pts.push([l, l > lm ? (l / lm - 1) / (l * l) / mx : 0]); }
     return Object.assign({
       x: { min: 0, max: 120, paso: 20, nombre: 'λ', unidad: 'pm', decimales: 0 },
-      y: { min: 0, max: 1.2, paso: 0.4, nombre: 'I relativa', decimales: 1 },
+      y: { min: 0, max: 1.2, paso: 0.4, nombre: 'Luz, relativa al pico', decimales: 1 },
       curvas: [{ puntos: pts, color: 'i' }],
-      puntos: [{ x: lm, y: 0, color: 'f', rotulo: `λmín = ${f(lm, 1)} pm`, desde: extra.desdeMin || 0 }],
+      puntos: [{ x: lm, y: 0, color: 'f', rotulo: `λmín ≈ ${f(lm, 1)} pm`, desde: extra.desdeMin || 0 }],
     }, extra.datos || {});
   };
-  const niveles = dos => ({
+  // Los niveles sobre un eje de energía. El fotón va como un tramo del largo de su energía (sin flecha: no es el salto);
+  // la flecha queda solo para el átomo que baja.
+  const niveles = caso => ({
     datos: {
-      min: 0, max: 2.5, paso: 0.5, cada: 1, variable: 'E (eV)', color: 'f', filas: 3, decimales: 1,
-      elementos: [{ tipo: 'punto', x: 0, color: 'tinta', rotulo: 'E₁', fila: 0 }, { tipo: 'punto', x: 1.96, color: 'tinta', rotulo: 'E₂', fila: 0 },
-        { tipo: 'salto', a: 1.96, b: 0, color: 'f', rotulo: dos ? 'fotón que llega' : 'fotón que llega: 633 nm', fila: 1 }]
-        .concat(dos ? [{ tipo: 'salto', a: 1.96, b: 0, color: 'f', rotulo: 'fotón copia: 633 nm, misma fase', fila: 2 }] : []),
+      min: 0, max: 2.5, paso: 0.5, cada: 1, variable: 'Energía del átomo (eV)', filas: 3, decimales: 1,
+      elementos: [{ tipo: 'punto', x: 0, color: 'tinta', rotulo: 'E₁', fila: 0 }, { tipo: 'punto', x: 1.96, color: 'tinta', rotulo: caso === 'baja' ? 'E₂' : 'E₂: el átomo', fila: 0 }]
+        .concat(caso === 'baja' ? [{ tipo: 'salto', a: 1.96, b: 0, color: 'f', rotulo: 'el átomo baja y sale un fotón', fila: 1 }]
+          : [{ tipo: 'distancia', a: 0, b: 1.96, color: 'f', rotulo: 'fotón que pasa: 1,96 eV', fila: 1 }])
+        .concat(caso === 'copia' ? [{ tipo: 'distancia', a: 0, b: 1.96, color: 'f', rotulo: 'fotón nuevo: 1,96 eV', fila: 2 }] : []),
     }, estado: {},
   });
   const E2E1 = [sub('E', '2'), ' − ', sub('E', '1')];
@@ -659,7 +671,7 @@
     E(1, 'Un fotón copia', ['Un fotón de 532 nm pasa junto a un átomo excitado y lo hace emitir. ¿Cómo es el fotón nuevo?'], ['Emisión estimulada: el fotón nuevo copia al que pasa'],
       [['Copia la longitud de onda, la dirección y la fase: es la base del haz ordenado.']], ['De ', neg('532 nm'), ', igual al que pasó']),
     E(2, 'El voltaje desde el borde', ['El espectro de un tubo empieza en 62 pm. ¿Qué voltaje usa?'], [D.rx, D.hc],
-      [['62 pm son 0,062 nm, y se despeja la energía:', ['e', V, ' = ', frac('1240', '0,062'), ' = 20 000 eV']], ['Como cada electrón gana 1 eV por volt:', [V, ' = ', neg('20 kV')]]], [V, ' = ', neg('20 kV')]),
+      [['62 pm son 0,062 nm, y se despeja la energía:', ['e·', V, ' = ', frac('1240', '0,062'), ' = 20 000 eV']], ['Como cada electrón gana 1 eV por volt:', [V, ' = ', neg('20 kV')]]], [V, ' = ', neg('20 kV')]),
     E(2, 'Entre dos niveles', ['Un átomo baja de E₂ = −1,5 eV a E₁ = −3,4 eV. ¿Qué longitud de onda emite?'], [D.laser, D.hc],
       [['La diferencia de niveles:', [...E2E1, ' = −1,5 − (−3,4) = 1,9 eV']], ['Y la longitud de onda:', ['λ = ', frac('1240', '1,9'), ' ≈ ', neg('653 nm')]]], ['λ ≈ ', neg('653 nm')]),
     E(2, 'La frecuencia más alta', ['¿Cuál es la mayor frecuencia de los rayos X de un tubo de 41,4 kV?'], [D.heV, 'Energía del fotón: E = hf'],
@@ -677,7 +689,7 @@
     E(3, 'Fotones de un láser', ['Un láser de 620 nm emite 5 mW. ¿Cuántos fotones estimulados salen cada segundo, aproximadamente?'], [D.foton, D.hc, D.ev, D.pot],
       [['Cada fotón trae 2 eV = 3,2 × 10⁻¹⁹ J:', [N, ' = ', frac(['5 × ', diez(-3)], ['3,2 × ', diez(-19)]), ' ≈ ', neg('1,56 × 10¹⁶')]], ['A usa eV como J; B multiplica; D olvida el mW; E usa 620 como energía en eV.']],
       ['La ', neg('C'), ': 1,56 × 10¹⁶'], { alternativas: ['2,5 × 10⁻³', '1,6 × 10⁻²¹', '1,56 × 10¹⁶', '1,56 × 10¹⁹', '5 × 10¹³'] }),
-    E(3, 'Láser y foco', ['¿Qué distingue a un láser de un foco común?'], ['Emisión estimulada: un fotón provoca otro idéntico'],
+    E(3, 'Láser y foco', ['¿Qué distingue a un láser de un foco común?'], ['El láser funciona por emisión estimulada', 'En un foco común, los átomos calientes emiten por su cuenta'],
       [['En el láser, los fotones salen copiados unos de otros: igual color, dirección y fase. En un foco cada átomo emite por su cuenta. A, C, D y E atribuyen al láser una velocidad, una carga, una energía por fotón o un origen que no tiene.']],
       [neg('B'), ': Sus fotones salen iguales y en fase'], { alternativas: ['Su luz viaja más rápido que la del foco', 'Sus fotones salen iguales y en fase', 'Sus fotones tienen carga eléctrica', 'Cada fotón suyo trae infinita energía', 'No usa átomos para emitir'] }),
     E(3, 'Acortar el borde', ['Con 25 kV un tubo tiene cierto borde. ¿Qué voltaje lo lleva a la tercera parte?'], [D.rx],
@@ -692,15 +704,15 @@
     pregunta: '¿Qué fija la energía del fotón en un tubo de rayos X y en un láser?',
     temas: ['Rayos X', 'Láser'],
     pieza: 'ejes',
-    aprendizaje: 'El fotón lleva la energía del salto: como máximo eV, o justo E₂ − E₁.',
+    aprendizaje: 'El fotón lleva la energía del salto: como máximo la que dio el voltaje, o justo E₂ − E₁.',
     actividad: 'Cambiar el voltaje de un tubo de rayos X y mirar dónde empieza el espectro.',
     lee: { tarjetas: [
       { titulo: 'El tubo de rayos X', texto: ['Un voltaje ', V, ' acelera electrones que frenan contra un metal. Al frenar, emiten fotones de rayos X. Un electrón que pasa por 1 V gana 1 eV.'], dibujo: FIG(espectroX(30)) },
-      { titulo: 'El salto de un átomo', texto: ['Un átomo tiene niveles de energía. Al bajar de un nivel alto, E₂, a uno bajo, E₁, emite un fotón con la diferencia. En un láser, casi todos bajan el mismo salto.'], dibujo: Object.assign({ pieza: 'recta' }, niveles(false)) },
+      { titulo: 'El salto de un átomo', texto: ['Un átomo tiene niveles de energía. Al bajar de un nivel alto, E₂, a uno bajo, E₁, emite un fotón con la diferencia. En un láser, casi todos bajan el mismo salto.'], dibujo: Object.assign({ pieza: 'recta' }, niveles('baja')) },
       { titulo: 'Qué mirar al jugar', texto: ['El espectro muestra cuánta luz de cada longitud de onda sale del tubo. Cambia el voltaje y sigue el borde de la izquierda: la longitud de onda más corta.'] },
     ] },
     ejemplos: EJ4,
-    juega: {
+    juega: visto({
       consigna: 'En un tubo de rayos X, electrones acelerados por un voltaje frenan contra un metal. El voltaje cambia solo: mira dónde empieza el espectro.',
       voz: 'Mira el borde izquierdo de la curva.',
       mision: { texto: 'Haz que el borde del espectro quede por debajo de 30 pm.', logrado: val => HC / val.V < 30,
@@ -708,12 +720,12 @@
       leyenda: [{ s: V, t: 'voltaje que acelera los electrones' }, { s: lmin, t: 'longitud de onda más corta' }, { s: 'λ', t: 'longitud de onda de los rayos X' }],
       controles: [{ id: 'V', etiqueta: 'V', color: 'c-i', min: 20, max: 60, paso: 10, inicio: 30, unidad: 'kV', decimales: 0, auto: { velocidad: 10, modo: 'rebota' } }],
       dibujo: val => ({ datos: espectroX(val.V), estado: {} }),
-      lectura: val => [lmin, ' = 1240 / ', V, ` ≈ ${f(HC / val.V, 1)}\u00a0pm`],
+      lectura: val => ['Con ', V, `\u00a0=\u00a0${f(val.V, 0)}\u00a0kV, `, lmin, `\u00a0≈\u00a0${f(HC / val.V, 1)}\u00a0pm`],
       minimo: 3,
       arrastres: [{ id: 'borde', etiqueta: 'borde λ mínima del espectro', color: 'c-f',
         donde: val => { const g = EJ().geometria(espectroX(val.V)); return { x: g.X(HC / val.V), y: g.Y(0) }; },
         mover: (pt, val) => ({ V: HC / Math.max(1, EJ().geometria(espectroX(val.V)).Xi(pt.x)) }) }],
-    },
+    }),
     predice: {
       pieza: 'recta',
       pregunta: 'En un láser de helio-neón, un fotón de 633 nm pasa junto a un átomo excitado y provoca que emita. ¿Cómo es el fotón nuevo?',
@@ -725,22 +737,22 @@
         { id: 'doble', texto: 'Con el doble de energía', error: 'LS-DOBLE', siFuera: 'Se duplica la luz, no la energía de cada fotón: los dos llevan E₂ − E₁.' },
         { id: 'absorbe', texto: 'Ninguno: el átomo lo absorbe', error: 'LS-ABSORBE', siFuera: 'Lo absorbería un átomo en E₁. Este ya está arriba, en E₂.' },
       ],
-      dibujo: niveles(false),
-      revelar: niveles(true),
+      dibujo: niveles('pasa'),
+      revelar: niveles('copia'),
       coincide: 'Coincide: así se suman fotones iguales y el haz del láser crece.',
     },
     mira: {
       datos: espectroX(40, { desdeMin: 2 }),
       pasos: [
-        { estado: { corte: 1 }, texto: 'Con 40 kV, cada electrón llega con 40 000 eV.', ecuacion: ['E = e', V, ' = 4 × ', diez(4), ' eV'] },
+        { estado: { corte: 1 }, texto: 'Con 40 kV, cada electrón llega con 40 000 eV.', ecuacion: ['E = e·', V, ' = 40 000 eV'] },
         { estado: { corte: 2 }, texto: 'Como máximo, da toda su energía a un solo fotón: ese tiene la longitud de onda mínima.', ecuacion: [lmin, ' = ', frac('1240 eV·nm', '40 000 eV'), ' = 31 pm'] },
         { estado: { corte: 2 }, texto: 'Si al frenar reparte su energía, salen fotones de menos energía y el espectro es continuo.', ecuacion: ['λ > ', lmin] },
         { estado: { corte: 2 }, texto: 'En el láser, en cambio, el salto entre dos niveles fija una sola longitud de onda.', ecuacion: ['λ = ', frac('hc', [...E2E1])] },
       ],
     },
     regla: {
-      texto: 'Un fotón lleva la energía del salto que lo produce. En rayos X, como máximo eV; en un láser, exactamente E₂ − E₁, copiada por emisión estimulada.',
-      ecuacion: [lmin, ' = ', frac('hc', ['e', V]), '   ·   ', 'λ láser = ', frac('hc', [...E2E1])],
+      texto: 'Un fotón lleva la energía del salto que lo produce. En rayos X, como máximo la que el voltaje dio al electrón: e por V. En un láser, exactamente E₂ − E₁, copiada por emisión estimulada.',
+      ecuacion: [lmin, ' = ', frac('hc', ['e·', V]), '   ·   ', 'λ láser = ', frac('hc', [...E2E1])],
       condicion: 'el láser mantiene más átomos arriba que abajo (inversión de población); si no, absorbe más de lo que emite.',
     },
     mundo: {
@@ -768,7 +780,7 @@
           const kv = caso(RES4, v), lm = HC / kv;
           return { enunciado: [`Un tubo de rayos X trabaja con ${kv} kV. ¿Cuál es su longitud de onda mínima?`], datos: [D.rx, D.hc],
             pasos: [paso('pide', 'Piden la longitud de onda más corta del espectro.'), paso('datos', `El voltaje es ${kv} kV, o sea ${f(kv * 1000, 0)} V.`),
-              paso('regla', 'El fotón más corto se lleva toda la energía del electrón.', [lmin, ' = ', frac('hc', ['e', V])]),
+              paso('regla', 'El fotón más corto se lleva toda la energía del electrón.', [lmin, ' = ', frac('hc', ['e·', V])]),
               paso('cuentas', 'Se divide y se pasa a picómetros:', [lmin, ' = ', frac('1240', f(kv * 1000, 0)), ` nm ≈ ${f(lm, 1)} pm`]),
               paso('sentido', 'Es una longitud parecida al tamaño de un átomo o menor: por eso atraviesan la piel.')],
             respuesta: [lmin, ' ≈ ', neg(`${f(lm, 1)} pm`)] };
@@ -785,8 +797,8 @@
         const lm = caso(RES4V, v), kv = HC / lm;
         return { enunciado: [`El espectro de un tubo empieza en ${f(lm, 1)} pm. ¿Qué voltaje usa?`], datos: [D.rx, D.hc],
           pasos: [paso('pide', 'Piden el voltaje del tubo.'), paso('datos', `El borde está en ${f(lm, 1)} pm.`),
-            paso('regla', 'Se despeja la energía del electrón.', ['e', V, ' = ', frac('hc', lmin)]),
-            paso('cuentas', 'Con la longitud en nm:', ['e', V, ' = ', frac('1240', f(lm / 1000, 4)), ` eV ≈ ${f(kv * 1000, 0)} eV`]),
+            paso('regla', 'Se despeja la energía del electrón.', ['e·', V, ' = ', frac('hc', lmin)]),
+            paso('cuentas', 'Con la longitud en nm:', ['e·', V, ' = ', frac('1240', f(lm / 1000, 4)), ` eV ≈ ${f(kv * 1000, 0)} eV`]),
             paso('sentido', 'Un borde más corto pide más voltaje.')],
           respuesta: [V, ' ≈ ', neg(`${f(kv, 0)} kV`)] };
       },
@@ -802,7 +814,7 @@
             opciones: opciones(lm, [
               { id: 'nm', valor: lm * 1000, error: 'RX-UNIDAD', siFuera: t => `${t} olvida que son kilovoltios: mil veces de más.` },
               { id: 'por', valor: HC * kv / 1000, error: 'RX-POR', siFuera: t => `Así sale ${t}: multiplicaste; a más voltaje, λ más corta.` },
-              { id: 'mitad', valor: lm / 2, error: 'LS-DOBLE', siFuera: t => `${t} supone que el fotón lleva el doble de energía; el máximo es eV.` },
+              { id: 'mitad', valor: lm / 2, error: 'LS-DOBLE', siFuera: t => `${t} supone que el fotón lleva el doble de energía; el máximo es la carga e por V.` },
             ], v => `${f(v, 1)} pm`),
             solucion: { texto: 'hc entre la energía del electrón.', ecuacion: [lmin, ' = ', frac('1240', f(kv * 1000, 0)), ` nm ≈ ${f(lm, 1)} pm`] },
           };
@@ -832,8 +844,8 @@
     for (let k = 0; k <= 60; k++) { const b = k * 0.95 / 60; c.push([b, gam(b)]); }
     return Object.assign({
       x: { min: 0, max: 1, paso: 0.2, nombre: 'v/c', decimales: 1, color: 'h' },
-      y: { min: 1, max: 3.4, paso: 0.4, nombre: 'γ', decimales: 1 },
-      curvas: [{ puntos: c, color: 'tinta' }, { puntos: [[1, 1], [1, 3.4]], color: 'tinta', discontinua: true, rotulo: 'c', en: [0.93, 3.2] }],
+      y: { min: 1, max: 3.5, paso: 0.5, cada: 1, nombre: 'γ', decimales: 1 },
+      curvas: [{ puntos: c, color: 'tinta' }, { puntos: [[1, 1], [1, 3.5]], color: 'tinta', discontinua: true, rotulo: 'c', en: [0.93, 3.2] }],
       puntos: pts,
     }, extra);
   };
@@ -869,7 +881,7 @@
       [['Primero γ:', ['γ = 1/√0,0784 = 25/7']], ['El reloj de Nadia marca el tiempo propio:', [dt0, ' = ', frac('25', '25/7'), ' = ', neg('7 años')]], ['A multiplica por γ; B resta 25 − 24; C usa 0,96; E no usa γ.']],
       ['La ', neg('D'), ': 7 años'], { alternativas: ['89,3 años', '1 año', '24 años', '7 años', '25 años'] }),
     E(3, 'El reloj visto por Nadia', ['Nadia pasa a 0,6c. Beto mide que 1 h del reloj de Nadia dura 1,25 h. ¿Cuánto le mide Nadia a 1 h del reloj de Beto?'], [D.gamma, D.tiempo],
-      [['Para Nadia, el que se mueve es Beto a 0,6c: también le mide 1,25 h.', ['γ = 1,25 para los dos']], ['B cree que un reloj gana y el otro pierde; C usa 1/γ²; D y E tratan a un marco como el verdadero.']],
+      [['Para Nadia, el que se mueve es Beto a 0,6c: también le mide 1,25 h.', ['γ = 1,25 para los dos']], ['B cree que un reloj gana y el otro pierde; C usa 1/γ²; D y E creen que uno de los dos tiene el tiempo verdadero.']],
       ['La ', neg('A'), ': 1,25 h'], { alternativas: ['1,25 h', '0,8 h', '0,64 h', '1 h, porque Nadia está quieta', 'Depende de quién tenga razón'] }),
     E(3, 'Cruzar la estación', ['Dos balizas de la estación están a 600 km según Beto. Nadia pasa a 0,8c. ¿Cuánto tarda en cruzarlas según su propio reloj? (c = 300 000 km/s)'], [D.gamma, D.largo],
       [['Para Nadia, la distancia se acorta:', ['L = ', frac('600', '5/3'), ' = 360 km']], ['A 0,8c (240 000 km/s):', ['t = ', frac('360', '240 000'), ' s = ', neg('1,5 ms')]], ['A usa los 600 km sin acortar (2,5 ms); B multiplica por γ; C usa c como rapidez; D usa los 600 km y además c.']],
@@ -893,23 +905,25 @@
       { titulo: 'Qué mirar al jugar', texto: ['Cambia la rapidez v de la nave. La lectura dice cuánto dura, para Beto, un segundo del reloj de Nadia. El factor γ es esa razón.'] },
     ] },
     ejemplos: EJ5,
-    juega: {
+    juega: visto({
       consigna: 'Nadia pasa junto a la estación de Beto y su rapidez cambia sola. Lee cuánto dura, para Beto, un segundo de su reloj.',
       voz: 'Fíjate en lo poco que cambia γ hasta la mitad de c.',
       mision: { texto: 'Haz que 1 s de Nadia dure más de 2 s para Beto.', logrado: val => gam(val.b) > 2,
         bien: 'Solo muy cerca de c pasa del doble.', pista: 'Sube la rapidez casi hasta c.' },
       leyenda: [{ s: vv, t: 'rapidez de la nave, como parte de c' }, { s: 'γ', t: 'factor de Lorentz, sin unidad' }, { s: 'c', t: 'rapidez de la luz' }],
       controles: [{ id: 'b', etiqueta: 'v', color: 'c-h', min: 0, max: 0.9, paso: 0.1, inicio: 0.5, unidad: 'c', decimales: 2, auto: { velocidad: 0.2, modo: 'rebota' } }],
-      dibujo: val => ({ datos: curvaG([{ x: val.b, y: gam(val.b), color: 'o', rotulo: `γ = ${f(gam(val.b), 3)}`, guias: true }]), estado: {} }),
+      dibujo: val => ({ datos: curvaG([{ x: val.b, y: gam(val.b), color: 'o', guias: true }],
+        // El valor va fijo arriba a la izquierda: junto al punto cruzaría la curva.
+        { curvas: curvaG([]).curvas.concat([{ puntos: [[val.b, gam(val.b)], [val.b, gam(val.b)]], color: 'o', rotulo: `γ ≈ ${f(gam(val.b), 3)}`, en: [0.04, 2.9] }]) }), estado: {} }),
       lectura: val => ['1\u00a0s de Nadia dura ', f(gam(val.b), 3), ' s para Beto'],
       minimo: 3,
       arrastres: [{ id: 'punto', etiqueta: 'punto sobre la curva de γ', color: 'c-h',
         donde: val => { const g = EJ().geometria(curvaG([])); return { x: g.X(val.b), y: g.Y(gam(val.b)) }; },
         mover: pt => ({ b: EJ().geometria(curvaG([])).Xi(pt.x) }) }],
-    },
+    }),
     predice: {
       pregunta: 'Nadia pasa a 0,6c. Beto mide que el reloj de ella va 1,25 veces más lento. ¿Qué nota Nadia al mirar su propio reloj?',
-      datos: ['El reloj de Nadia está quieto respecto de ella', 'Beto compara ese reloj con los suyos, que están en la estación'],
+      datos: ['Nadia lleva el reloj consigo, dentro de la nave', 'Beto compara ese reloj con los suyos, que están en la estación'],
       opciones: [
         { id: 'c', texto: 'Nada raro: para ella marcha normal', correcta: true },
         { id: 'lento', texto: 'Que va 1,25 veces más lento', error: 'RE-OBSERVADOR', siFuera: 'Ese es el resultado que mide Beto. Nadia está quieta respecto de su reloj.' },
@@ -918,7 +932,7 @@
       ],
       dibujo: { datos: curvaG([{ x: 0.6, y: 1.25, color: 'o', rotulo: 'Beto: γ = 1,25', guias: true }]), estado: {} },
       revelar: { datos: curvaG([{ x: 0.6, y: 1.25, color: 'o', rotulo: 'Beto: γ = 1,25', guias: true }], { curvas: curvaG([]).curvas.concat([{ puntos: [[0, 1], [0.01, 1]], color: 'i', rotulo: 'Nadia: γ = 1', en: [0.03, 2.9] }]) }), estado: {} },
-      coincide: 'Coincide: en su marco, Nadia está quieta y su reloj mide su tiempo propio.',
+      coincide: 'Coincide: Nadia y su reloj viajan juntos, y él marca su tiempo propio.',
     },
     mira: {
       datos: curvaG([{ x: 0.6, y: 1.25, color: 'o', rotulo: 'γ = 1,25', guias: true, desde: 1 }]),
@@ -927,11 +941,11 @@
         { estado: { corte: 1 }, texto: 'Entre dos parpadeos, el reloj de Nadia marca 4 s: es el tiempo propio.', ecuacion: [dt0, ' = 4 s'] },
         { estado: { corte: 1 }, texto: 'Beto, que ve pasar la nave, mide más tiempo entre los mismos parpadeos.', ecuacion: [dt, ' = γ·', dt0, ' = 5 s'] },
         { estado: { corte: 1 }, texto: 'La nave de 10 m en reposo, Beto la mide más corta en la dirección del viaje.', ecuacion: ['L = ', frac(sub('L', '0'), 'γ'), ' = 8 m'] },
-        { estado: { corte: 1 }, texto: 'La energía también cambia: la energía en reposo es la que tiene una masa m aun quieta.', ecuacion: ['E = γmc²', '   ·   ', sub('E', '0'), ' = mc²', '   ·   ', 'K = E − ', sub('E', '0')] },
+        { estado: { corte: 1 }, texto: 'Un cuerpo de masa m tiene energía aun quieto: E₀. Moviéndose tiene más, E, y la diferencia es su energía cinética, K.', ecuacion: ['E = γmc²', '   ·   ', sub('E', '0'), ' = mc²', '   ·   ', 'K = E − ', sub('E', '0')] },
       ],
     },
     regla: {
-      texto: 'Para quien ve moverse el reloj, el intervalo se alarga en el factor γ; una longitud en la dirección del viaje se acorta en γ. La energía cinética es la energía total menos la de reposo.',
+      texto: 'Para quien ve moverse el reloj, el intervalo se alarga en el factor γ; una longitud en la dirección del viaje se acorta en γ. La energía cinética K de un cuerpo de masa m es su energía total menos la de reposo.',
       ecuacion: [dt, ' = γ·', { llave: [dt0], nota: 'tiempo propio', color: 'c-i' }, '   ·   ', 'L = ', frac(sub('L', '0'), 'γ'), '   ·   ', 'γ = 1/', { raiz: ['1 − ', sup(vv, '2'), '/', sup('c', '2')] }, '   ·   ', 'K = (γ − 1)mc²'],
       condicion: 'los dos observadores se mueven uno respecto del otro en línea recta y con rapidez constante. Δt₀ separa dos sucesos que pasan en el mismo sitio para el reloj, y L₀ es el largo medido donde la regla está quieta.',
     },
@@ -950,7 +964,7 @@
         ],
         porque: 'El tiempo propio es 3 µs y el laboratorio lo mide alargado en γ: 10 por 3 µs.',
       },
-      fuente: 'CERN Courier: «Frank Krienen: a talent for ingenious invention» (64 µs, valor de diseño) y «Muon ring could act as a neutrino factory» (2,2 µs).',
+      fuente: 'CERN Courier: «Frank Krienen: a talent for ingenious invention» (64 µs, valor de diseño) y «Muon ring…» (2,2 µs).',
     },
     resuelve: {
       pieza: 'ejes',
@@ -1014,7 +1028,7 @@
     return Object.assign({
       x: { min: 0, max: 2, paso: 0.4, nombre: 'Δx', unidad: 'nm', decimales: 1, color: 'i' },
       y: { min: 0, max: 350, paso: 50, nombre: 'Δv mín', unidad: 'km/s', decimales: 0, color: 'o' },
-      curvas: [{ puntos: c, color: 'o' }],
+      curvas: [{ puntos: c, color: 'o', rotulo: 'electrón', en: [0.5, 190] }],
       puntos: pts,
     }, extra);
   };
@@ -1069,11 +1083,11 @@
     actividad: 'Apretar la región donde está un electrón y mirar su velocidad.',
     lee: { tarjetas: [
       { titulo: 'La dispersión', texto: ['Prepara muchos electrones iguales y mide dónde está cada uno: los resultados no salen idénticos. Δx es cuánto se dispersan; Δp, cuánto se dispersa su cantidad de movimiento.'] },
-      { titulo: 'La constante reducida', texto: ['Aquí aparece ħ («hache barra»), que es h dividida entre 2π: ħ = 1,055 × 10⁻³⁴ J·s. La cantidad de movimiento es p = m·v.'] },
+      { titulo: 'La constante reducida', texto: ['Aquí aparece ħ («hache barra»), que es la constante de Planck, h, dividida entre 2π. La cantidad de movimiento, p, es la masa por la velocidad.'], ecuacion: ['ħ = 1,055 × ', diez(-34), ' J·s', '   ·   ', 'p = m·v'] },
       { titulo: 'Qué mirar al jugar', texto: ['Achica y agranda el ancho Δx de la región donde está un electrón. La lectura da la menor dispersión posible de su velocidad.'] },
     ] },
     ejemplos: EJ6,
-    juega: {
+    juega: visto({
       consigna: 'Un electrón está encerrado en una región de ancho Δx, que se achica y se agranda sola. Lee la menor dispersión posible de su velocidad.',
       voz: 'Mira qué pasa con la curva cuando Δx se acerca a cero.',
       mision: { texto: 'Haz que Δv mínima pase de 200 km/s.', logrado: val => dvMin(val.x) / 1000 > 200,
@@ -1086,7 +1100,7 @@
       arrastres: [{ id: 'punto', etiqueta: 'punto sobre la curva (ancho Δx)', color: 'c-i',
         donde: val => { const g = EJ().geometria(curvaI([])); return { x: g.X(val.x), y: g.Y(dvMin(val.x) / 1000) }; },
         mover: pt => ({ x: EJ().geometria(curvaI([])).Xi(pt.x) }) }],
-    },
+    }),
     predice: {
       pregunta: 'Ubicas un electrón y una pelota de 0,1 kg, los dos con Δx = 1 nm. ¿En cuál importa la dispersión mínima de su velocidad?',
       datos: ['Masa del electrón: 9,11 × 10⁻³¹ kg', 'Masa de la pelota: 0,1 kg'],
@@ -1097,13 +1111,15 @@
         { id: 'ninguno', texto: 'En ninguno, con un buen instrumento', error: 'IN-INSTRUMENTO', siFuera: 'Un mejor instrumento quita errores de medida. Este límite viene de la propia partícula.' },
       ],
       dibujo: { datos: curvaI([]), estado: {} },
-      revelar: { datos: curvaI([{ x: 1, y: dvMin(1) / 1000, color: 'o', rotulo: `electrón: ${f(dvMin(1) / 1000, 0)} km/s`, guias: true }, { x: 1, y: 0, color: 'tinta', rotulo: `pelota: ${cient(dvMin(1, 0.1))} m/s` }]), estado: {} },
+      revelar: { datos: curvaI([{ x: 1, y: dvMin(1) / 1000, color: 'o', guias: true }, { x: 1, y: 0, color: 'tinta' }],
+        // Los dos valores van arriba, en su color: junto a los puntos taparían la curva.
+        { curvas: [Object.assign({}, curvaI([]).curvas[0], { rotulo: `electrón: ${f(dvMin(1) / 1000, 0)} km/s` }), { puntos: [[1, 0], [1, 0]], color: 'tinta', rotulo: `pelota: ${cient(dvMin(1, 0.1))} m/s`, en: [0.3, 262] }] }), estado: {} },
       coincide: 'Coincide: para la pelota la dispersión es tan chica que no se nota; para el electrón, enorme.',
     },
     mira: {
       datos: curvaI([{ x: 1, y: dvMin(1) / 1000, color: 'o', rotulo: `${f(dvMin(1) / 1000, 0)} km/s`, guias: true, desde: 2 }]),
       pasos: [
-        { estado: { corte: 1 }, texto: 'El producto de las dos dispersiones tiene un piso.', ecuacion: [dx, ' · Δp ≥ ', frac('ħ', '2'), ' ≈ ', ...cientP(HBAR / 2, 1), ' J·s'] },
+        { estado: { corte: 1 }, texto: 'El producto de las dos dispersiones tiene un piso, ħ/2. La letra ħ («hache barra») es h entre 2π.', ecuacion: [dx, ' · Δp ≥ ', frac('ħ', '2'), ' ≈ ', ...cientP(HBAR / 2, 1), ' J·s'] },
         { estado: { corte: 2 }, texto: 'Con Δx = 1 nm, el menor Δp posible:', ecuacion: ['Δp ≥ ', frac(['1,055 × ', diez(-34)], ['2 · ', diez(-9)]), ' ≈ ', ...cientP(HBAR / 2e-9, 1), ' kg·m/s'] },
         { estado: { corte: 2 }, texto: 'Para el electrón, eso es una dispersión enorme de velocidad.', ecuacion: [dv, ' = ', frac('Δp', 'mₑ'), ` ≈ ${f(dvMin(1) / 1000, 0)} km/s`] },
       ],
@@ -1221,12 +1237,12 @@
     ],
     dibujo: val => ({ datos: foto3(val).datos, estado: {} }),
     lectura: val => {
-      const r = foto3(val), e = x => `${f(x, 2)}\u00a0eV`, hf = ['h', fr, ` = ${e(r.E)}`];
+      const r = foto3(val), e = x => `${f(x, 2)}\u00a0eV`, hf = ['h', fr, ` ≈ ${e(r.E)}`];
       if (r.caso === 'tres') return [...hf, r.salen.length === 3 ? ': salen de los tres' : r.salen.length ? `: salen de ${r.salen.join(' y ')}` : ': no salen electrones'];
-      if (r.caso === 'reflector') return ['Reflector: ', K, ` = ${e(r.kReflector)} · lamparita: `, ...(r.k > 0 ? [K, ` = ${e(r.k)}`] : ['no salen electrones'])];
-      if (r.caso === 'zinc') return r.k > 0 ? [K, ` = ${e(r.k)}: las laminillas se cierran`] : [...hf, ': no alcanza, siguen abiertas'];
-      if (r.caso === 'freno') return r.k > 0 ? [K, ` = ${e(r.k)}: ${r.llega ? 'algunos llegan al colector' : 'todos dan la vuelta'}`] : [...hf, ': no salen electrones'];
-      return !r.sirve ? [...hf, ': no salen electrones'] : [K, ` = ${e(r.k)}: ${r.tapado ? 'la caja corta la corriente' : 'hay corriente'}`];
+      if (r.caso === 'reflector') return ['Reflector: ', K, ` ≈ ${e(r.kReflector)} · lamparita: `, ...(r.k > 0 ? [K, ` ≈ ${e(r.k)}`] : ['no salen electrones'])];
+      if (r.caso === 'zinc') return r.k > 0 ? [K, ` ≈ ${e(r.k)}: las laminillas se cierran`] : [...hf, ': no alcanza, siguen abiertas'];
+      if (r.caso === 'freno') return r.k > 0 ? [K, ` ≈ ${e(r.k)}: ${r.llega ? 'algunos llegan al colector' : 'todos dan la vuelta'}`] : [...hf, ': no salen electrones'];
+      return !r.sirve ? [...hf, ': no salen electrones'] : [K, ` ≈ ${e(r.k)}: ${r.tapado ? 'la caja corta la corriente' : 'hay corriente'}`];
     },
     invitaciones: [
       // Hasta el 22 dic este reto era el caso de la Predice de la idea 1 (reflector rojo bajo el umbral, a todo brillo).
@@ -1307,7 +1323,7 @@
         ejemplos: ['Un láser la mantiene con energía que le llega de fuera.', 'Sin ella, el haz se absorbe.', 'En equilibrio térmico no ocurre.'], ver: ['láser'] },
       { termino: 'relatividad especial', formas: ['relatividad especial', 'relatividad'], def: 'Teoría de Einstein (1905): las leyes y la rapidez de la luz son iguales para todo observador sin aceleración.',
         simple: 'Las reglas para quienes se mueven a ritmo constante.', ejemplos: ['Muones rápidos viven más.', 'Los satélites deben corregir sus relojes.', 'La energía en reposo, E₀ = mc².'], ver: ['tiempo propio', 'rapidez de la luz'] },
-      { termino: 'tiempo propio', simbolo: 'Δt₀', medida: 's', def: 'Tiempo que marca un reloj que está junto a los dos sucesos. Es el menor entre todos los marcos.',
+      { termino: 'tiempo propio', simbolo: 'Δt₀', medida: 's', def: 'Tiempo que marca un reloj que está junto a los dos sucesos. Ningún otro observador mide menos.',
         simple: 'El tiempo del reloj que viaja con la cosa.', ejemplos: ['Nave a 0,6c: 4 s propios son 5 s para la estación.', 'La vida del muón en reposo, 2,2 µs.', 'El pulso de Nadia medido por su propio reloj.'], ver: ['relatividad especial'] },
       { termino: 'longitud propia', simbolo: 'L₀', medida: 'm', def: 'Largo de un objeto medido por quien está quieto junto a él.',
         simple: 'El largo que mide quien va con el objeto.', ejemplos: ['El largo de una nave para su tripulación.', 'El andén para quien espera en él.', 'Es la mayor que se puede medir.'], ver: ['tiempo propio'] },
@@ -1320,7 +1336,7 @@
     // metal a elección y el brillo en 0, y el horno que se vuelve estrella comparado con el Sol.
     laboratorio: [
       mesaFoto3d,
-      {
+      visto({
         id: 'dos-metales', titulo: 'Dos metales, dos rectas', pieza: 'ejes',
         consigna: 'La frecuencia corre sola. Elige dos metales: ¿de cuál salen electrones primero? Compara las pendientes.',
         controles: [
@@ -1347,7 +1363,7 @@
             logrado: val => val.a !== val.b && Math.abs(phiDe(val.a) - phiDe(val.b)) <= 0.1 + 1e-9,
             bien: 'Misma pendiente para todos: solo cambia dónde arranca cada recta.' },
         ],
-      },
+      }),
       {
         id: 'lampara-libre', titulo: 'Lámpara, metal y brillo', pieza: 'fis-fotones',
         consigna: 'Elige el metal, la frecuencia y el brillo, también brillo 0. Busca el color más bajo que todavía arranca electrones.',
@@ -1357,7 +1373,7 @@
           { id: 'b', etiqueta: 'Brillo', color: 'c-d', min: 0, max: 4, paso: 1, inicio: 2, unidad: '', decimales: 0 },
         ],
         dibujo: val => lamparaLibre(val),
-        lectura: val => { const km = eV(val.f) - phiDe(val.m); return [`${val.m}: hf = ${f(eV(val.f), 2)}\u00a0eV · `, K, km > 0 && val.b ? ` = ${f(km, 2)}\u00a0eV` : ': no salen']; },
+        lectura: val => { const km = eV(val.f) - phiDe(val.m); return [`${val.m}: hf ≈ ${f(eV(val.f), 2)}\u00a0eV · `, K, km > 0 && val.b ? ` ≈ ${f(km, 2)}\u00a0eV` : ': no salen']; },
         invitaciones: [
           { texto: 'Con el brillo al máximo, logra que no salga ningún electrón.',
             logrado: val => val.b === 4 && lamparaLibre(val).datos.electrones === 0,
@@ -1379,7 +1395,7 @@
         consigna: 'Corre el pico de la curva desde 1000 K hasta 10 000 K. La curva gris es el Sol, para comparar.',
         controles: [{ id: 'T', etiqueta: 'T', color: 'c-h', min: 1000, max: 10000, paso: 500, inicio: 3000, unidad: 'K', decimales: 0 }],
         dibujo: val => ({ datos: hornoSol(val.T), estado: {} }),
-        lectura: val => [T, ` = ${f(val.T, 0)}\u00a0K → `, lmax, ` = ${f(WIEN / val.T, 0)}\u00a0nm`],
+        lectura: val => [T, ` = ${f(val.T, 0)}\u00a0K → `, lmax, ` ≈ ${f(WIEN / val.T, 0)}\u00a0nm`],
         arrastres: [{ id: 'pico', etiqueta: 'pico de la curva', color: 'c-h',
           donde: val => { const g = EJ().geometria(hornoSol(val.T)); return { x: g.X(WIEN / val.T), y: g.Y(1) }; },
           mover: (pt, val) => ({ T: WIEN / Math.max(1, EJ().geometria(hornoSol(val.T)).Xi(pt.x)) }) }],

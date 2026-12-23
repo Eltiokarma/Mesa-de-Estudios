@@ -160,16 +160,16 @@
     carbonilo: 'Aldehído: el carbono del C=O lleva H. Cetona: ese carbono está entre dos carbonos',
     cho: 'CHO: carbono con H y doble enlace al O. CO: carbono con doble enlace al O',
     raices: 'met 1, et 2, prop 3, but 4, pent 5, hex 6, hept 7, oct 8, non 9 carbonos',
-    sufCarb: 'Aldehído: termina en -al. Cetona: termina en -ona, con el número del carbono del C=O',
+    sufCarb: 'Aldehído: termina en ‑al. Cetona: termina en ‑ona, con el número del carbono del C=O',
     acido: 'En un ácido carboxílico, el C=O lleva un OH (COOH). En un éster, lleva un O unido a otro carbono',
-    ester: 'Éster: primera palabra, del ácido, con -ato; segunda, «de» y el alcohol con -ilo',
+    ester: 'Éster: primera palabra, del ácido, con ‑ato; segunda, «de» y el alcohol con ‑ilo',
     nitrogeno: 'Amina: N unido a C sin C=O. Amida: N unido al carbono de un C=O. Nitrilo: C≡N',
     claseN: 'Clase: primaria, secundaria o terciaria, según el N esté unido a uno, dos o tres carbonos',
     isomeros: 'Isómeros: misma fórmula molecular y distintas uniones entre átomos',
     tiposIso: 'De función: otro grupo. De posición: mismo grupo en otro carbono. De cadena: otra cadena de carbonos',
     valencias: 'Cada C forma cuatro enlaces; cada O, dos; cada N, tres; cada H, uno',
-    nombres: 'La cadena principal lleva el grupo; se numera para darle el número menor. Sufijo de alcohol: -ol',
-    sufijos: 'Sufijos: -ol alcohol, -al aldehído, -ona cetona, -oico ácido, -amina, -amida, -nitrilo',
+    nombres: 'La cadena principal lleva el grupo; se numera para darle el número menor. Sufijo de alcohol: ‑ol',
+    sufijos: 'Sufijos: ‑ol alcohol, ‑al aldehído, ‑ona cetona, ‑oico ácido, ‑amina, ‑amida, ‑nitrilo',
     ramas: 'Ramas: CH₃ es metil y CH₂–CH₃ es etil. Llevan el número del carbono donde cuelgan',
     loc: 'El número va antes del sufijo, como en but-2-eno; se omite si solo cabe una posición',
   };
@@ -214,7 +214,8 @@
       respuesta: t(k), _datos: { s, k, dibuja: s } }, 'clase-alcohol');
   }
   const VARIOS_O = {
-    ahoraTu: [['HO–CH₂–CH₂–O–CH₃', 1, 0, 1], ['HO–C₆H₄–CH₂–OH', 1, 1, 0], ['CH₃–O–CH₂–CH(OH)–CH₂–OH', 2, 0, 1], ['HO–C₆H₄–O–CH₃', 0, 1, 1], ['CH₃–O–CH₂–O–CH₃', 0, 0, 2], ['HO–CH₂–CH(OH)–CH₂–OH', 3, 0, 0], ['CH₃–O–C₆H₄–CH₂–OH', 1, 0, 1]],
+    ahoraTu: [['HO–CH₂–CH₂–O–CH₃', 1, 0, 1], ['HO–C₆H₄–CH₂–OH', 1, 1, 0], ['CH₃–O–CH₂–CH(OH)–CH₂–OH', 2, 0, 1], ['HO–C₆H₄–O–CH₃', 0, 1, 1], ['CH₃–O–CH₂–O–CH₃', 0, 0, 2], ['HO–CH₂–CH(OH)–CH₂–OH', 3, 0, 0], ['CH₃–O–C₆H₄–CH₂–OH', 1, 0, 1],
+      ['CH₃–CH₂–O–CH₂–CH(OH)–CH₃', 1, 0, 1], ['HO–CH₂–CH₂–O–CH₂–CH₂–OH', 2, 0, 1], ['CH₃–O–CH₂–CH₂–CH₂–OH', 1, 0, 1]],
     resuelve: [['HO–CH₂–CH₂–OH', 2, 0, 0], ['CH₃–CH₂–O–CH₂–CH₂–OH', 1, 0, 1], ['HO–C₆H₄–O–CH₂–CH₃', 0, 1, 1], ['HO–C₆H₄–CH₂–CH₂–OH', 1, 1, 0]],
   };
   const triple = (a, b, c) => `alcohol: ${a} · fenol: ${b} · éter: ${c}`;
@@ -251,11 +252,11 @@
   const carb = (n, p) => (p === 1 ? aldehido(n) : cetona(n, p));
   function formulaDeNombre(rng, banco) {
     const [n, p] = rng.elegir(PEDIR[banco]), bien = carb(n, p), t = x => x;
-    const errores = [p === 1 ? n >= 3 && err('QM-CARBONILO', cetona(n, 2).s, 'Ahí el C=O está en medio: es una cetona, con sufijo -ona.') : err('QM-CARBONILO', aldehido(n).s, 'Ahí el C=O está en el extremo: es un aldehído, con sufijo -al.'),
+    const errores = [p === 1 ? n >= 3 && err('QM-CARBONILO', cetona(n, 2).s, 'Ahí el C=O está en medio: es una cetona, con sufijo ‑ona.') : err('QM-CARBONILO', aldehido(n).s, 'Ahí el C=O está en el extremo: es un aldehído, con sufijo ‑al.'),
       p > 1 && n >= 5 && menor(n, p === 2 ? 3 : 2) !== menor(n, p) && err('QM-LOCANTE', cetona(n, p === 2 ? 3 : 2).s, 'El C=O está en otro carbono: no es el que dice el nombre.'),
       err('QM-CONTEO', carb(n + 1, p).s, `Esa fórmula tiene ${n + 1} carbonos, uno más de los que pide la raíz.`),
       err('QM-CONTEO', n > 3 && p <= n - 2 ? carb(n - 1, p).s : carb(n + 2, p).s, 'El número de carbonos de esa fórmula no es el que pide la raíz.'),
-      err('QM-SUFIJO', cadena(n, Math.min(p, n), 'oh'), 'Ese compuesto tiene un OH: es un alcohol, con sufijo -ol.')];
+      err('QM-SUFIJO', cadena(n, Math.min(p, n), 'oh'), 'Ese compuesto tiene un OH: es un alcohol, con sufijo ‑ol.')];
     return caso({ correcta: t(bien.s), errores, enunciado: [`Se quiere escribir la semidesarrollada de ${bien.nom}.`], pregunta: ['¿Cuál es?'], datos: [D.raices, D.sufCarb, D.cho],
       solucion: [`La raíz pide ${n} carbonos; el sufijo y el número, dónde está el C=O.`, bien.s],
       pasos: [paso('pide', `Piden la fórmula de ${bien.nom}.`), paso('datos', `${mayus(bien.nom)}: raíz «${RAIZ[n]}», ${n} carbonos.`), paso('regla', 'El sufijo dice la familia; el número, el carbono del C=O.'),
@@ -268,8 +269,8 @@
     const errores = [err('QM-H-CARBONILO', molecular(n, 2 * n + 2, 1), 'Contaste como si el enlace con el O fuera simple. El C=O quita dos H.'), err('QM-H-CARBONILO', molecular(n, 2 * n - 2, 1), 'Quitaste cuatro H: el C=O quita solo dos.'),
       n > 1 && err('QM-CONTEO', molecular(n - 1, 2 * n - 2, 1), 'No contaste el carbono del C=O: también es de la cadena.'), err('QM-OXIGENO', molecular(n, 2 * n, 2), 'Contaste dos oxígenos. El grupo tiene uno.'), err('QM-CONTEO', molecular(n + 1, 2 * n + 2, 1), `Pusiste un carbono de más: la raíz dice ${n}.`)];
     return caso({ correcta: bien, errores, enunciado: [`Se trata de ${x.nom}.`], pregunta: ['¿Cuál es su fórmula molecular?'], datos: [D.raices, D.sufCarb, D.valencias],
-      solucion: [`Son ${n} carbonos; un alcano tendría ${2 * n + 2} H y el C=O quita 2.`, `2 · ${n} + 2 − 2 = ${2 * n}   →   ${bien}`],
-      pasos: [paso('pide', `Piden la fórmula molecular de ${x.nom}.`), paso('datos', `La raíz es «${RAIZ[n]}»: ${n} carbonos, con un C=O.`, x.s), paso('regla', 'Parto del alcano, 2n + 2 H, y resto 2 H por el doble enlace con el O.'),
+      solucion: [`Son ${n} carbonos; con solo enlaces simples llevarían ${2 * n + 2} H y el C=O quita 2.`, `2 · ${n} + 2 − 2 = ${2 * n}   →   ${bien}`],
+      pasos: [paso('pide', `Piden la fórmula molecular de ${x.nom}.`), paso('datos', `La raíz es «${RAIZ[n]}»: ${n} carbonos, con un C=O.`, x.s), paso('regla', 'Una cadena de n carbonos con solo enlaces simples lleva 2n + 2 H. Resto 2 H por el doble enlace con el O.'),
         paso('cuentas', `Reemplazo n por ${n} y pongo un oxígeno.`, `2 · ${n} + 2 − 2 = ${2 * n}   →   ${bien}`), paso('sentido', 'Sumo los H de la semidesarrollada y me da lo mismo.')],
       respuesta: bien, _datos: { n, p, s: x.s } }, 'molecular-carbonilo');
   }
@@ -298,13 +299,13 @@
   function nombreEster(rng, banco) {
     const [n, m] = rng.elegir(PARES_E[banco]), x = ester(n, m), ac = acido(n).nom, al = alcoholLargo(m), t = x.nom;
     const errores = [n !== m && err('QM-ESTER-NOMBRE', ester(m, n).nom, 'Cambiaste los papeles: la primera palabra sale del ácido y la segunda, del alcohol.'),
-      err('QM-ESTER-NOMBRE', `${RAIZ[n]}anoato de ${al}`, 'El alcohol entra como grupo: se nombra con -ilo, no con su nombre de alcohol.'),
-      err('QM-ESTER-NOMBRE', `${RAIZ[n]}anoico de ${RAIZ[m]}ilo`, 'En el éster, el nombre del ácido cambia «-oico» por «-oato».'),
+      err('QM-ESTER-NOMBRE', `${RAIZ[n]}anoato de ${al}`, 'El alcohol entra como grupo: se nombra con ‑ilo, no con su nombre de alcohol.'),
+      err('QM-ESTER-NOMBRE', `${RAIZ[n]}anoico de ${RAIZ[m]}ilo`, 'En el éster, el nombre del ácido cambia «‑oico» por «‑oato».'),
       err('QM-CONTEO', ester(n + 1, m).nom, `La parte del ácido tiene ${n} ${n === 1 ? 'carbono' : 'carbonos'}, contando el del C=O, no ${n + 1}.`),
       err('QM-CONTEO', ester(n, m + 1).nom, `El alcohol tiene ${m} ${m === 1 ? 'carbono' : 'carbonos'}, no ${m + 1}.`)];
     return caso({ correcta: t, errores, enunciado: [`El ${ac} reacciona con ${al} en medio ácido y se forma un éster.`], pregunta: ['¿Cómo se llama el éster?'], datos: [D.ester, D.raices],
       solucion: [`El ácido da «${RAIZ[n]}anoato» y el alcohol, «de ${RAIZ[m]}ilo». Además sale agua.`, fl(`${acido(n).s} + ${al}`, `${t} + H₂O`)],
-      pasos: [paso('pide', `Piden el nombre del éster de ${ac} y ${al}.`), paso('datos', `El ácido tiene ${n} ${n === 1 ? 'carbono' : 'carbonos'} y el alcohol, ${m}.`), paso('regla', 'Primera palabra: el ácido con -ato. Segunda: «de» y el alcohol con -ilo.'),
+      pasos: [paso('pide', `Piden el nombre del éster de ${ac} y ${al}.`), paso('datos', `El ácido tiene ${n} ${n === 1 ? 'carbono' : 'carbonos'} y el alcohol, ${m}.`), paso('regla', 'Primera palabra: el ácido con ‑ato. Segunda: «de» y el alcohol con ‑ilo.'),
         paso('aplica', 'Se juntan en ese orden; el agua que sale no entra en el nombre.', fl(`${acido(n).s} + ${al}`, `${t} + H₂O`)), paso('sentido', `El éster queda con ${n + m} carbonos: la suma de los dos.`)],
       respuesta: t, _datos: { n, m, s: x.s } }, 'nombre-ester');
   }
@@ -355,8 +356,9 @@
       respuesta: t(k), _datos: { s, k, dibuja: s } }, 'clase-amina');
   }
   const VARIOS_N = {
-    ahoraTu: [['NH₂–CH₂–CONH₂', 1, 1, 0], ['NH₂–CH₂–C≡N', 1, 0, 1], ['NH₂–CO–CH₂–CH₂–C≡N', 0, 1, 1], ['NH₂–CH₂–CH₂–NH₂', 2, 0, 0], ['NH₂–CO–CH₂–NH–CH₃', 1, 1, 0], ['N≡C–CH₂–CONH–CH₃', 0, 1, 1]],
-    resuelve: [['NH₂–CH₂–CH₂–CONH₂', 1, 1, 0], ['CH₃–NH–CH₂–C≡N', 1, 0, 1], ['NH₂–CO–CH₂–CO–NH₂', 0, 2, 0]],
+    ahoraTu: [['NH₂–CH₂–CONH₂', 1, 1, 0], ['NH₂–CH₂–C≡N', 1, 0, 1], ['NH₂–CO–CH₂–CH₂–C≡N', 0, 1, 1], ['NH₂–CH₂–CH₂–NH₂', 2, 0, 0], ['NH₂–CO–CH₂–NH–CH₃', 1, 1, 0], ['N≡C–CH₂–CONH–CH₃', 0, 1, 1],
+      ['CH₃–NH–CH₂–CONH₂', 1, 1, 0], ['NH₂–CH₂–CH₂–C≡N', 1, 0, 1], ['CH₃–CONH–CH₂–C≡N', 0, 1, 1]],
+    resuelve: [['NH₂–CH₂–CH₂–CONH₂', 1, 1, 0], ['CH₃–NH–CH₂–C≡N', 1, 0, 1], ['NH₂–CO–CH₂–CO–NH₂', 0, 2, 0], ['CH₃–CH(NH₂)–CONH₂', 1, 1, 0]],
   };
   const tripleN = (a, b, c) => `amina: ${a} · amida: ${b} · nitrilo: ${c}`;
   function cuentaN(rng, banco) {
@@ -375,7 +377,8 @@
   // ---------- Idea 5 ----------
   const par = (a, b) => `${a}  y  ${b}`;
   const FUNC = {
-    ahoraTu: [['CH₃–CH₂–OH', 'CH₃–O–CH₃'], ['CH₃–CH₂–CHO', 'CH₃–CO–CH₃'], ['CH₃–CH₂–COOH', 'CH₃–COO–CH₃'], ['CH₃–CH₂–CH₂–OH', 'CH₃–O–CH₂–CH₃'], ['CH₃–CH₂–CH₂–CHO', 'CH₃–CO–CH₂–CH₃'], ['CH₃–COOH', 'H–COO–CH₃']],
+    ahoraTu: [['CH₃–CH₂–OH', 'CH₃–O–CH₃'], ['CH₃–CH₂–CHO', 'CH₃–CO–CH₃'], ['CH₃–CH₂–COOH', 'CH₃–COO–CH₃'], ['CH₃–CH₂–CH₂–OH', 'CH₃–O–CH₂–CH₃'], ['CH₃–CH₂–CH₂–CHO', 'CH₃–CO–CH₂–CH₃'], ['CH₃–COOH', 'H–COO–CH₃'],
+      ['CH₃–CH(CH₃)–CHO', 'CH₃–CO–CH₂–CH₃'], ['CH₃–CH(OH)–CH₃', 'CH₃–O–CH₂–CH₃'], ['CH₃–CH₂–COOH', 'H–COO–CH₂–CH₃'], ['CH₃–CH(CH₃)–COOH', 'CH₃–CH₂–COO–CH₃']],
     resuelve: [['CH₃–CH₂–CH₂–CH₂–OH', 'CH₃–CH₂–O–CH₂–CH₃'], ['CH₃–CH₂–CH₂–COOH', 'CH₃–CH₂–COO–CH₃'], ['CH₃–CH₂–CH₂–CH₂–CHO', 'CH₃–CO–CH₂–CH₂–CH₃']],
   };
   const POS = [['CH₃–CH₂–CH₂–OH', 'CH₃–CH(OH)–CH₃'], ['CH₃–CO–CH₂–CH₂–CH₃', 'CH₃–CH₂–CO–CH₂–CH₃'], ['CH₃–CH₂–CH₂–NH₂', 'CH₃–CH(NH₂)–CH₃'], ['CH₃–CH₂–CH₂–CH₂–OH', 'CH₃–CH₂–CH(OH)–CH₃']];
@@ -404,7 +407,8 @@
       respuesta: t, _datos: { a, b, q } }, 'tipo-isomeria');
   }
   const DE = {
-    ahoraTu: [['CH₃–CH₂–OH', 'CH₃–O–CH₃'], ['CH₃–CO–CH₃', 'CH₃–CH₂–CHO'], ['CH₃–COO–CH₃', 'CH₃–CH₂–COOH'], ['CH₃–O–CH₂–CH₃', 'CH₃–CH(OH)–CH₃'], ['CH₃–CH₂–CH₂–CHO', 'CH₃–CO–CH₂–CH₃'], ['H–COO–CH₃', 'CH₃–COOH']],
+    ahoraTu: [['CH₃–CH₂–OH', 'CH₃–O–CH₃'], ['CH₃–CO–CH₃', 'CH₃–CH₂–CHO'], ['CH₃–COO–CH₃', 'CH₃–CH₂–COOH'], ['CH₃–O–CH₂–CH₃', 'CH₃–CH(OH)–CH₃'], ['CH₃–CH₂–CH₂–CHO', 'CH₃–CO–CH₂–CH₃'], ['H–COO–CH₃', 'CH₃–COOH'],
+      ['CH₃–CH₂–CHO', 'CH₃–CO–CH₃'], ['CH₃–COOH', 'H–COO–CH₃'], ['CH₃–CH₂–COOH', 'CH₃–COO–CH₃'], ['CH₃–CH(OH)–CH₃', 'CH₃–O–CH₂–CH₃']],
     resuelve: [['CH₃–CH₂–O–CH₂–CH₃', 'CH₃–CH₂–CH₂–CH₂–OH'], ['CH₃–CH₂–COO–CH₃', 'CH₃–CH₂–CH₂–COOH'], ['CH₃–CO–CH₂–CH₂–CH₃', 'CH₃–CH₂–CH₂–CH₂–CHO']],
   };
   // Distractores de cada X: mismo grupo (posición o cadena) u otro número de átomos.
@@ -415,6 +419,10 @@
     'CH₃–O–CH₂–CH₃': ['CH₃–O–CH₃', 'CH₃–CH₂–CHO', 'CH₃–CO–CH₃', 'CH₃–CH₂–CH₂–CH₂–OH'],
     'CH₃–CH₂–CH₂–CHO': ['CH₃–CH(CH₃)–CHO', 'CH₃–CH₂–CHO', 'CH₃–CH₂–CH₂–CH₂–OH', 'CH₃–CH₂–CH₂–COOH'],
     'H–COO–CH₃': ['H–COOH', 'CH₃–CH₂–OH', 'CH₃–CHO', 'CH₃–CH₂–COOH'],
+    'CH₃–CH₂–CHO': ['CH₃–CHO', 'CH₃–CH₂–CH₂–CHO', 'CH₃–CH₂–CH₂–OH', 'CH₃–CH₂–COOH'],
+    'CH₃–COOH': ['H–COOH', 'CH₃–CH₂–COOH', 'CH₃–CHO', 'CH₃–CH₂–OH'],
+    'CH₃–CH₂–COOH': ['CH₃–COOH', 'CH₃–CH₂–CHO', 'CH₃–CH₂–CH₂–COOH', 'CH₃–CH₂–CH₂–OH'],
+    'CH₃–CH(OH)–CH₃': ['CH₃–CH₂–CH₂–OH', 'CH₃–CO–CH₃', 'CH₃–O–CH₃', 'CH₃–CH₂–OH'],
     'CH₃–CH₂–O–CH₂–CH₃': ['CH₃–O–CH₂–CH₂–CH₃', 'CH₃–CH₂–CH₂–CHO', 'CH₃–CO–CH₂–CH₃', 'CH₃–CH₂–CH₂–OH'],
     'CH₃–CH₂–COO–CH₃': ['CH₃–COO–CH₂–CH₃', 'CH₃–CH₂–COOH', 'CH₃–CH₂–CH₂–CHO', 'CH₃–CH₂–O–CH₂–CH₃'],
     'CH₃–CO–CH₂–CH₂–CH₃': ['CH₃–CH₂–CO–CH₂–CH₃', 'CH₃–CH₂–CH₂–CH₂–CH₂–OH', 'CH₃–CO–CH₂–CH₃', 'CH₃–CH₂–CH₂–CH₂–COOH'],
@@ -437,12 +445,12 @@
   const ALC = { ahoraTu: [[3, 1], [3, 2], [4, 2], [5, 2], [5, 3], [4, 1], [6, 3], [6, 2]], resuelve: [[5, 4], [7, 2], [6, 5], [7, 5]] };
   function nombreAlcohol(rng, banco) {
     const [n, p] = rng.elegir(ALC[banco]), s = cadena(n, p, 'oh'), bien = nomAlcohol(n, p), otro = menor(n, p), otroLoc = otro === 1 ? n : n + 1 - otro;
-    const errores = [err('QM-LOCANTE', `${RAIZ[n]}an-${otroLoc}-ol`, 'Ese número sale al numerar desde el otro extremo. Se elige el menor.'), err('QM-SUFIJO', `${RAIZ[n]}anal`, '«-al» es de un aldehído, con C=O al final. Aquí hay un OH: «-ol».'),
+    const errores = [err('QM-LOCANTE', `${RAIZ[n]}an-${otroLoc}-ol`, 'Ese número sale al numerar desde el otro extremo. Se elige el menor.'), err('QM-SUFIJO', `${RAIZ[n]}anal`, '«‑al» es de un aldehído, con C=O al final. Aquí hay un OH: «‑ol».'),
       err('QM-CONTEO', `${RAIZ[n + 1]}an-${otro}-ol`, `Ese nombre cuenta ${n + 1} carbonos. La cadena tiene ${n}.`), n > 3 && otro <= Math.ceil((n - 1) / 2) && err('QM-CONTEO', `${RAIZ[n - 1]}an-${otro}-ol`, `Ese nombre cuenta ${n - 1} carbonos. La cadena tiene ${n}.`), err('QM-CONTEO', `${RAIZ[n + 2]}an-${otro}-ol`, `Ese nombre cuenta ${n + 2} carbonos. La cadena tiene ${n}.`),
-      err('QM-SUFIJO', `${RAIZ[n]}an-${otro}-ona`, '«-ona» es de una cetona. Aquí hay un OH: «-ol».')];
+      err('QM-SUFIJO', `${RAIZ[n]}an-${otro}-ona`, '«‑ona» es de una cetona. Aquí hay un OH: «‑ol».')];
     return caso({ correcta: bien, errores, enunciado: [`Este alcohol es ${s}.`], pregunta: ['¿Cuál es su nombre IUPAC?'], datos: [D.raices, D.nombres, D.loc],
       solucion: [`Cadena de ${n} carbonos; el OH queda en el ${otro} contando desde el extremo más cercano.`, fl(`${s}`, `${bien}`)],
-      pasos: [paso('pide', 'Piden el nombre: raíz, número del OH y sufijo.'), paso('datos', `La cadena es ${s}.`), paso('regla', 'Numero desde el extremo que le da al OH el número menor y termino en -ol.'),
+      pasos: [paso('pide', 'Piden el nombre: raíz, número del OH y sufijo.'), paso('datos', `La cadena es ${s}.`), paso('regla', 'Numero desde el extremo que le da al OH el número menor y termino en ‑ol.'),
         paso('cuentas', `Son ${n} carbonos: «${RAIZ[n]}». El OH queda en el ${otro}.`, fl(`${s}`, `${bien}`)), paso('sentido', `Desde el otro extremo sería el ${n + 1 - otro}: me quedo con el menor.`)],
       respuesta: bien, _datos: { n, p, s, dibuja: s } }, 'nombre-alcohol');
   }
@@ -465,22 +473,26 @@
     return caso({ correcta: bien, errores: errores.filter(e => e && e.texto !== bien), enunciado: [`Este compuesto es ${x.s}.`], pregunta: ['¿Cuál es su nombre IUPAC?'], datos: [D.raices, D.sufijos, D.loc],
       solucion: [`Es ${UN[x.fam]} de ${n} carbonos, contando el del grupo.`, fl(`${x.s}`, `${bien}`)],
       pasos: [paso('pide', 'Piden el nombre: la raíz según los carbonos y el sufijo según la familia.'), paso('datos', `La fórmula es ${x.s}.`), paso('regla', 'Identifico el grupo, cuento la cadena (incluido su carbono) y pongo el número si hace falta.'),
-        paso('cuentas', `Son ${n} carbonos: «${RAIZ[n]}», y el grupo es de ${UN[x.fam]}.`, fl(`${x.s}`, `${bien}`)), paso('sentido', `El sufijo «-${SUFIJOS[x.fam]}» avisa la familia.`)],
+        paso('cuentas', `Son ${n} carbonos: «${RAIZ[n]}», y el grupo es de ${UN[x.fam]}.`, fl(`${x.s}`, `${bien}`)), paso('sentido', `El sufijo «‑${SUFIJOS[x.fam]}» avisa la familia.`)],
       respuesta: bien, _datos: { t, n, p: p || 1, s: x.s, dibuja: x.s } }, 'nombre-funcion');
   }
   // Alcoholes ramificados: [fórmula, nombre, errores: [texto, explicación]].
   const RAMAS = {
     ahoraTu: [
       ['CH₃–CH₂–CH(CH₂–CH₃)–CH₂–OH', '2-etilbutan-1-ol', [['3-etilbutan-4-ol', 'Numeraste desde el extremo más lejano al OH.'], ['3-metilpentan-1-ol', 'Contaste la cadena más larga aunque no lleva el OH.'], ['2-metilbutan-1-ol', 'La rama tiene dos carbonos: es etil, no metil.'], ['hexan-1-ol', 'Ignoraste la rama: hay un carbono que cuelga.']]],
-      ['CH₃–CH(CH₃)–CH₂–OH', '2-metilpropan-1-ol', [['2-metilpropan-3-ol', 'Numeraste desde el extremo más lejano al OH.'], ['butan-1-ol', 'Ignoraste la ramificación: la cadena principal tiene tres carbonos.'], ['1-metilpropan-1-ol', 'La rama está en el carbono 2, no en el 1.'], ['2-etilpropan-1-ol', 'La rama tiene un solo carbono: es metil.']]],
+      ['CH₃–CH(CH₃)–CH₂–OH', '2-metilpropan-1-ol', [['2-metilpropan-3-ol', 'Numeraste desde el extremo más lejano al OH.'], ['butan-1-ol', 'Ignoraste la ramificación: la cadena principal tiene tres carbonos.'], ['1-metilpropan-1-ol', 'La rama está en el carbono 2, no en el 1.'], ['2-etilpropan-1-ol', 'La rama tiene un solo carbono: es metil.'], ['2-metilpropan-2-ol', 'El OH está en el extremo: carbono 1.']]],
       ['CH₃–CH(CH₃)–CH(OH)–CH₃', '3-metilbutan-2-ol', [['2-metilbutan-3-ol', 'Numeraste para la rama: manda el OH, que debe quedar en el número menor.'], ['pentan-2-ol', 'Ignoraste la rama.'], ['3-metilbutan-3-ol', 'El OH está en el carbono 2 de la cadena.'], ['2-metilbutan-2-ol', 'El OH y la rama no están en el mismo carbono.']]],
       ['CH₃–C(CH₃)(OH)–CH₂–CH₃', '2-metilbutan-2-ol', [['3-metilbutan-3-ol', 'Numeraste desde el extremo más lejano al OH.'], ['pentan-2-ol', 'Ignoraste la rama: la cadena principal tiene cuatro carbonos.'], ['2-metilbutan-1-ol', 'El OH está en el mismo carbono que la rama, el 2.'], ['2-etilpropan-2-ol', 'Hay una cadena de cuatro carbonos que pasa por el carbono del OH: es la principal.']]],
       ['CH₃–CH(CH₃)–CH₂–CH(OH)–CH₃', '4-metilpentan-2-ol', [['2-metilpentan-4-ol', 'Numeraste para la rama: el OH debe llevar el número menor.'], ['hexan-2-ol', 'Ignoraste la rama.'], ['4-metilpentan-4-ol', 'El OH está en el carbono 2.'], ['4-etilpentan-2-ol', 'La rama tiene un solo carbono: es metil.']]],
+      ['CH₃–CH₂–CH(CH₃)–CH(OH)–CH₃', '3-metilpentan-2-ol', [['3-metilpentan-4-ol', 'Numeraste desde el extremo más lejano al OH.'], ['hexan-2-ol', 'Ignoraste la rama.'], ['2-metilpentan-3-ol', 'Cruzaste los números: el 2 es del OH y el 3, de la rama.'], ['3-etilpentan-2-ol', 'La rama tiene un solo carbono: es metil.']]],
+      ['CH₃–C(CH₃)(OH)–CH₂–CH₂–CH₃', '2-metilpentan-2-ol', [['4-metilpentan-4-ol', 'Numeraste desde el extremo más lejano al OH.'], ['hexan-2-ol', 'Ignoraste la rama.'], ['2-metilpentan-1-ol', 'El OH está en el mismo carbono que la rama, el 2.'], ['2-etilpentan-2-ol', 'La rama tiene un solo carbono: es metil.']]],
+      ['CH₃–CH(CH₃)–CH₂–CH₂–CH₂–OH', '4-metilpentan-1-ol', [['2-metilpentan-5-ol', 'Numeraste para la rama: el OH debe llevar el número menor.'], ['hexan-1-ol', 'Ignoraste la rama.'], ['4-metilpentan-2-ol', 'El OH está en el extremo: carbono 1.'], ['4-etilpentan-1-ol', 'La rama tiene un solo carbono: es metil.']]],
+      ['CH₃–CH₂–CH₂–CH(CH₃)–CH₂–OH', '2-metilpentan-1-ol', [['4-metilpentan-5-ol', 'Numeraste desde el extremo más lejano al OH.'], ['hexan-1-ol', 'Ignoraste la rama.'], ['3-metilpentan-1-ol', 'La rama está en el carbono 2, no en el 3.'], ['2-etilpentan-1-ol', 'La rama tiene un solo carbono: es metil.']]],
     ],
     resuelve: [
-      ['CH₃–CH₂–CH(CH₂–CH₃)–CH(OH)–CH₃', '3-etilpentan-2-ol', [['3-etilpentan-4-ol', 'Numeraste desde el extremo más lejano al OH.'], ['3-metilhexan-2-ol', 'La rama tiene dos carbonos: es etil.'], ['heptan-2-ol', 'Ignoraste la rama.']]],
+      ['CH₃–CH₂–CH(CH₂–CH₃)–CH(OH)–CH₃', '3-etilpentan-2-ol', [['3-etilpentan-4-ol', 'Numeraste desde el extremo más lejano al OH.'], ['3-metilhexan-2-ol', 'La rama tiene dos carbonos: es etil.'], ['heptan-2-ol', 'Ignoraste la rama.'], ['3-etilpentan-1-ol', 'El OH está en el carbono 2, no en el extremo.']]],
       ['CH₃–CH(CH₃)–CH₂–CH₂–OH', '3-metilbutan-1-ol', [['2-metilbutan-4-ol', 'Numeraste para la rama: el OH debe llevar el número menor.'], ['pentan-1-ol', 'Ignoraste la rama.'], ['3-metilbutan-2-ol', 'El OH está en el extremo: carbono 1.']]],
-      ['CH₃–CH₂–CH(CH₃)–CH₂–OH', '2-metilbutan-1-ol', [['3-metilbutan-4-ol', 'Numeraste desde el extremo más lejano al OH.'], ['pentan-1-ol', 'Ignoraste la rama.'], ['2-etilpropan-1-ol', 'La cadena más larga que lleva el OH tiene cuatro carbonos.']]],
+      ['CH₃–CH₂–CH(CH₃)–CH₂–OH', '2-metilbutan-1-ol', [['3-metilbutan-4-ol', 'Numeraste desde el extremo más lejano al OH.'], ['pentan-1-ol', 'Ignoraste la rama.'], ['2-etilpropan-1-ol', 'La cadena más larga que lleva el OH tiene cuatro carbonos.'], ['2-metilbutan-2-ol', 'El OH está en el extremo: carbono 1.']]],
     ],
   };
   function nombreRamificado(rng, banco) {

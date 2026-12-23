@@ -27,7 +27,7 @@
     },
     {
       "id": "cuenta-o-1",
-      "semilla": "caso-cuenta-o",
+      "semilla": "caso-cuenta-o-11",
       "entrada": {
         "idea": "alcohol-fenol-eter",
         "tipo": "cuenta-o"
@@ -135,7 +135,7 @@
     },
     {
       "id": "cuenta-n-1",
-      "semilla": "caso-cuenta-n",
+      "semilla": "caso-cuenta-n-11",
       "entrada": {
         "idea": "amina-amida-nitrilo",
         "tipo": "cuenta-n"
@@ -147,7 +147,7 @@
     },
     {
       "id": "par-isomeros-1",
-      "semilla": "caso-par-isomeros",
+      "semilla": "caso-par-isomeros-6",
       "entrada": {
         "idea": "isomeria-funcion",
         "tipo": "par-isomeros"
@@ -207,7 +207,7 @@
     },
     {
       "id": "nombre-ramificado-1",
-      "semilla": "caso-nombre-ramificado",
+      "semilla": "caso-nombre-ramificado-5",
       "entrada": {
         "idea": "nombrar-monofuncional",
         "tipo": "nombre-ramificado"

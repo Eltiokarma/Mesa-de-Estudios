@@ -16,6 +16,8 @@
  *   electrones: 0..6,          // cuántos electrones salen
  *   k: 0..1,                   // energía cinética relativa (largo de la flecha)
  *   rotulos: { foton: 'hf = 2,9 eV', placa: 'φ = 2,3 eV', e: 'Kmax = 0,6 eV', nota: 'no salen electrones' },
+ *   fuente: 'láser',           // opcional (23 dic): el rótulo de la fuente; 'láser' cambia el foco redondo por un tubo.
+ *                              // Sin él, «lámpara», como siempre
  *   colores: { f: 'h', K: 'o', phi: 'i', N: 'd' },
  *   avance: px                 // opcional (ronda 5, animación): cuánto corrió el haz; cada paquete avanza esos px hacia
  *                              // la placa y, al llegar, vuelve a salir de la lámpara (sin azar: la figura sigue pura).
@@ -49,10 +51,12 @@
     const ve = k => !Number.isFinite(estado.paso) || estado.paso >= k;
     const n = Math.max(0, Math.min(12, Math.round(d.fotones || 0))), onda = Math.max(6, Math.min(30, d.onda || 14));
     let s = '';
-    // Lámpara.
-    s += `<circle cx="${LX}" cy="${LY}" r="16" fill="var(--card)" stroke="currentColor" stroke-width="2"/>`;
-    for (let k = -2; k <= 2; k++) { const a = k * 0.35; s += T.linea(LX + 20 * Math.cos(a), LY + 20 * Math.sin(a), LX + 27 * Math.cos(a), LY + 27 * Math.sin(a), { grosor: 2 }); }
-    s += T.rotulo(LX, LY + 36, 'lámpara', { ancla: 'middle' });
+    // Lámpara, o el tubo del láser.
+    const laser = d.fuente === 'láser';
+    if (laser) s += `<rect x="${LX - 26}" y="${LY - 11}" width="46" height="22" rx="4" fill="var(--card)" stroke="currentColor" stroke-width="2"/><rect x="${LX + 20}" y="${LY - 5}" width="7" height="10" rx="1" fill="currentColor"/>`;
+    else s += `<circle cx="${LX}" cy="${LY}" r="16" fill="var(--card)" stroke="currentColor" stroke-width="2"/>`;
+    if (!laser) for (let k = -2; k <= 2; k++) { const a = k * 0.35; s += T.linea(LX + 20 * Math.cos(a), LY + 20 * Math.sin(a), LX + 27 * Math.cos(a), LY + 27 * Math.sin(a), { grosor: 2 }); }
+    s += T.rotulo(LX, LY + 36, d.fuente || 'lámpara', { ancla: 'middle' });
     if (ve(1)) {
       const corre = x => (d.avance === undefined ? x : 78 + (((x - 78 + d.avance) % 128) + 128) % 128);
       for (let i = 0; i < n; i++) s += paquete(corre(LUGAR[i][0]), LUGAR[i][1], onda, C.f);
@@ -80,7 +84,7 @@
 
   function alt(d) {
     const R = d.rotulos || {};
-    return `Lámpara que manda ${Math.round(d.fotones || 0)} paquetes de luz${R.foton ? ` (${R.foton})` : ''} hacia ${d.placa === false ? 'un detector' : `una placa de metal${R.placa ? ` (${R.placa})` : ''}`}`
+    return `${d.fuente === 'láser' ? 'Láser' : 'Lámpara'} que manda ${Math.round(d.fotones || 0)} paquetes de luz${R.foton ? ` (${R.foton})` : ''} hacia ${d.placa === false ? 'un detector' : `una placa de metal${R.placa ? ` (${R.placa})` : ''}`}`
       + (d.placa === false ? '.' : (d.electrones ? `; salen ${Math.round(d.electrones)} electrones${R.e ? ` con ${R.e}` : ''}.` : '; no sale ningún electrón.'));
   }
 

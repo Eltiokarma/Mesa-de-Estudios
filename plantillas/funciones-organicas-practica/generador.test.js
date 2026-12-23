@@ -93,3 +93,9 @@ test('datos: líneas de 22 palabras o menos, sin consejos ni la respuesta; nada 
 test('casos.json: respuestas escritas a mano', () => {
   for (const c of casos.casos) { const p = gen.generar(c.semilla, c.entrada); assert.equal(`${plano(p.enunciado)} ${plano(p.pregunta)}`, c.problema); assert.equal(p.respuesta.valor, c.esperado.respuesta); }
 });
+test('variedad: los tipos con listas cortas llegan a 8 casos distintos o más en «Ahora tú»', () => {
+  for (const tipo of ['cuenta-o', 'cuenta-n', 'par-isomeros', 'isomero-de', 'nombre-ramificado']) {
+    const v = new Set(Array.from({ length: 600 }, (_, s) => { const o = M.construir(tipo, M.crear(`v${s}`), 'ahoraTu'); return JSON.stringify([o._datos.s, o._datos.a, o._datos.b, o._datos.x]); }));
+    assert.ok(v.size >= 8, `${tipo}: ${v.size}`);
+  }
+});

@@ -83,3 +83,23 @@ Miré las 48 pantallas de momentos (6 ideas) y las 18 tarjetas. De Lee, Mira y �
 13. Tarjeta 13: remite al «propanal» y a «la otra» que no están.
 14. Idea 3, La regla: «adición» sin explicar. Idea 3, Ahora tú: consejo de Bruna sobre nombres en una pregunta de familia.
 15. Idea 2: R' sin explicar.
+
+## Correcciones de la ronda 1
+
+23 dic 2026. Corrector distinto del constructor y del lector.
+
+**Corregido**
+- Tarjeta 14, su gemela de la cetona y la de la pentan-2-ona: el dibujo ya no muestra la respuesta (1).
+- Tarjeta 05: los H se cuentan carbono por carbono, sin «alcano» (2). La práctica tampoco usa esa palabra.
+- Idea 3: la regla dice que salen el OH del ácido y el H del alcohol, y en el dibujo el marco encierra solo eso (3). «Adición» se cambió por palabras (14).
+- Idea 5: «Vale si» continúa la frase y se dice cuándo sirve comparar puntos de ebullición (4).
+- Fuentes con título y sitio; las direcciones completas están en docs/tanda-b2/propuesta-quimica.md (5).
+- «Anillo aromático» se define en Lee (8); el control dice «Paso del conteo» y la leyenda avisa que el turquesa sale al terminar (9); sufijos con guion que no se parte (10); consigna de la idea 6 (11); «etanoico» frente a «acético» (12); tarjeta 13 (13); consejo de Bruna en la idea 3 (14); R y R′ (15).
+- Auditoría: m3 (también el etanol de Mira, idea 1), m4 (los cinco tipos llegan a 8 casos distintos o más; cuatro casos de casos.json cambiaron de semilla, no de respuesta) y m5.
+
+**Sin cambiar, con su motivo**
+- Datos de las Predice 1 y 2 y de las tarjetas 01, 07 y 10 (6): son las reglas que hacen falta para resolver; sin ellas la pregunta pediría algo que todavía no se enseña.
+- Manija que tapa un átomo (7): la pone la app en todas las unidades.
+- «Metoximetano» en Juega (8): es el nombre de la molécula que se elige; no se pide leerlo.
+
+**Tema oscuro (celular y ancha):** vistas las ideas 1, 3, 5 y 6 en Juega, Predice, Mira y La regla, y el revelado de la Predice de la idea 3.

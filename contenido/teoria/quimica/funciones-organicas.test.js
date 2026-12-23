@@ -128,3 +128,17 @@ test('auditoría (23 dic 2026): la Predice de la esterificación no delata el ag
   for (const i of U.ideas) assert.ok(!/^(es |la comparación vale si)/.test(i.regla.condicion), i.id);
   assert.ok(!(idea('nombrar-monofuncional').mira.datos.resaltos.some(x => x.color === 'o')));
 });
+test('lector en frío (23 dic 2026): el dibujo no da la respuesta, los sufijos no se parten y las fuentes no traen direcciones', () => {
+  const formula = f => (f ? f.datos.atomos.map(a => a.t).join('') : '');
+  const dib = s => MP.dibujo(s).n.map(a => a.t).join('');
+  for (const [id, k, s] of [['isomeria-funcion', 7, 'CH₃–O–CH₂–CH₃'], ['isomeria-funcion', 8, 'CH₃–CO–CH₂–CH₃'], ['aldehido-cetona', 6, 'CH₃–CO–CH₂–CH₂–CH₃']]) {
+    assert.ok(res(id, k).includes(s), id); assert.notEqual(formula(idea(id).ejemplos[k].figura), dib(s), `${id} ${k}`);
+  }
+  assert.equal(fm('CH₃–CO–CH₂–CH₃'), res('aldehido-cetona', 7));
+  const suelto = /(^|[\s«(])-(?:ilo|nitrilo|al|ato|oico|ona|ol|amina|amida)\b/;
+  const walk = o => { if (typeof o === 'string') assert.doesNotMatch(o, suelto, o); else if (o && typeof o === 'object') Object.values(o).forEach(walk); };
+  walk(U.ideas);
+  for (const i of U.ideas) { for (let s = 0; s < 200; s++) { walk(i.resuelve.generar(s)); walk(i.ahoraTu.generar(s)); } assert.doesNotMatch(i.mundo.fuente, /\.(com|org|gov|uk|pe)\/|https?:/, i.id); }
+  const r = idea('acido-ester').regla.texto; assert.ok(/OH del ácido/.test(r) && /H del alcohol/.test(r));
+  for (const id of ['alcohol-fenol-eter', 'aldehido-cetona']) assert.ok(idea(id).mira.pasos.some(p => /R′ son/.test(p.texto)), id);
+});

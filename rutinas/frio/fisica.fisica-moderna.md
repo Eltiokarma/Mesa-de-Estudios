@@ -98,3 +98,25 @@ Ninguna de las 18 trae dibujo. Rehíce todas las cuentas: los resultados y los d
 13. Idea 3, Juega y tarjeta 07: 2,9 × 10⁶ sin decir que es nm·K.
 14. Idea 3, Lee y Juega: rótulos encimados en la gráfica; «pico más corto» es ambiguo.
 15. Letras sin explicar: e (idea 1, La regla), h y c (idea 2, Mira), I relativa (ideas 3 y 4), K y m (idea 5, La regla), ħ (idea 6, Mira).
+
+## Correcciones de la ronda 1
+
+23 dic 2026. Corrector distinto del constructor y del lector.
+
+**Corregido**
+- Deslizadores animados: la lectura y los rótulos se calculan con el valor que muestra el control (1).
+- Idea 2: el tubo dice «láser» y la onda va en tinta, sin color de otra variable; «detector» se explica. Idea 4, Predice: el eje dice «Energía del átomo (eV)» y el fotón es un tramo, no una flecha.
+- Letras dichas en palabras: b, e, h, c, K, m, E₀ y ħ; el eje de las ideas 3 y 4 dice «Luz, relativa al pico». La constante de Wien lleva su unidad, nm·K, y e por V se escribe «e·V».
+- Tarjetas 03, 05 y 09 reescritas; los Datos de la tarjeta 12 y de la Predice de la idea 5 ya no dan la respuesta.
+- Idea 5: el eje γ rotula el 1 desde el que empieza y el valor de γ va arriba, sin cruzar la curva. Idea 6: la curva dice «electrón» y el revelado de la Predice ya no tapa la curva.
+- «visible» va dentro de la gráfica, separado del nombre del eje; λmáx y λmín llevan ≈; tres cifras en los números sin potencia; la fuente de la idea 5 entra en el tope.
+
+**Sin cambiar, con su motivo**
+- Deslizadores P y t en morado: es el color por defecto de la app y no queda uno libre que no choque con otra variable.
+- «Arrastra los círculos» y las manijas sobre los átomos son de la app, no de la unidad.
+- Título «Más caliente, pico más corto»: el aprendizaje y la regla dicen que lo corto es λ.
+- Tubo, nave, relojes y región dibujados: piden dibujos grandes, fuera de esta ronda.
+- Datos con la fórmula (tarjetas 01, 13, 14 y 16): el recuadro trae las fórmulas por contrato.
+- «Kmáx =» en la mesa 3D: vive en nucleo/fotoelectrico3d.js.
+
+**Tema oscuro (celular y ancha):** ideas 1 a 6 vistas en Juega, Predice, Mira y La regla; el revelado de la Predice, en las ideas 1, 4, 5 y 6. Sin otros choques.

@@ -142,3 +142,29 @@ test('auditoría (23 dic 2026): voltios con voltios, el dibujo no delata y el es
   }
   assert.equal(def.calidad, 2);
 });
+
+test('lector en frío (23 dic 2026): la lectura y el dibujo salen del valor que muestra el control', () => {
+  const j = id => idea(id).juega, lee = (id, val) => plano(j(id).lectura(val)).replace(/\u00a0/g, ' ');
+  // Valores de media animación: el control muestra 33 kV, 0,56c, 0,06 s y 8,4.
+  assert.match(lee('rayos-x-laser', { V: 32.5 }), /33 kV.*≈ 37,6 pm/);
+  assert.match(lee('relatividad', { b: 0.5561 }), /1,207/);
+  assert.match(lee('fotones', { P: 2, t: 0.061 }), /5,36 × 10¹⁵ por segundo · en 0,06 s: 3,22 × 10¹⁴/);
+  assert.match(lee('fotoelectrico', { f: 8.42, b: 2 }), /3,48 eV/);
+  const d = j('relatividad').dibujo({ b: 0.5561 }).datos;
+  assert.equal(d.puntos[0].x, 0.56);
+  assert.ok(d.curvas.some(c => /1,207/.test(c.rotulo || '')));
+  // Las cifras de los números sin potencia: 316 m/s, no 315,87.
+  const t = JSON.stringify(Array.from({ length: 24 }, (_, s) => idea('incertidumbre').ahoraTu.generar(s)));
+  assert.match(t, /"316 m\/s"/);
+  assert.ok(!/315,87/.test(t));
+});
+
+test('lector en frío (23 dic 2026): el láser no se dibuja como lámpara y los Datos no regalan la respuesta', () => {
+  const fot = idea('fotones');
+  for (const x of [fot.juega.dibujo({ P: 2, t: 0 }), fot.predice.dibujo, fot.predice.revelar, { datos: fot.mira.datos }]) assert.equal(x.datos.fuente, 'láser');
+  assert.ok(!/quieto/.test(plano(idea('relatividad').predice.datos)));
+  assert.ok(!/idéntico/.test(plano(idea('rayos-x-laser').ejemplos.find(e => e.titulo === 'Láser y foco').datos)));
+  // El eje de γ rotula el 1, donde empieza.
+  const y = idea('relatividad').juega.dibujo({ b: 0 }).datos.y;
+  assert.equal(Math.round(y.min / y.paso) % y.cada, 0);
+});

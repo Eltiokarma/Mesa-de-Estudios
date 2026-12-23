@@ -2394,7 +2394,7 @@
       "titulos": {
        "carbono-enlaces": "Cuatro enlaces por carbono",
        "formulas-cadenas": "Una molécula, varias fórmulas",
-       "aromaticos": "El benceno y sus dobles repartidos",
+       "aromaticos": "El benceno y sus seis enlaces",
        "isomeros-estructurales": "Mismos átomos, otras uniones",
        "cis-trans-optica": "Cis, trans y el espejo",
        "reacciones-organicas": "Qué enlace cambia en la reacción"
@@ -2458,7 +2458,7 @@
        "isomeria-funcion": "Misma fórmula, otra familia",
        "nombrar-monofuncional": "Cadena, número y sufijo"
       },
-      "terminos": 48
+      "terminos": 46
      }
     },
     {
