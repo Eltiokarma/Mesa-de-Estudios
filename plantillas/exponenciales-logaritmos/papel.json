@@ -5,7 +5,8 @@
     {
       "id": "p1",
       "nivel": "básico",
-      "enunciado": "Calcula, sin calculadora, log₃ 81 + log₃(1/9) − log₃ 1.",
+      "enunciado": "Calcula, sin calculadora, log₃ 81 + log₃(1/9) − log₃ 1. Datos: El logaritmo de N en base b es el exponente que lleva b para dar N.",
+      "unidades": ["algebra.exponenciales-y-logaritmos"],
       "respuesta": "Vale 2.",
       "pasos": [
         "Como 81 = 3 · 3 · 3 · 3, son cuatro saltos de ×3 desde 1, así que log₃ 81 = 4.",
@@ -19,7 +20,8 @@
     {
       "id": "p2",
       "nivel": "básico",
-      "enunciado": "Si f(x) = 5ˣ, halla f⁻¹(125) y f⁻¹(1/5). ¿Por qué punto pasa la gráfica de f⁻¹ que corresponde al punto (2; 25) de f?",
+      "enunciado": "Si f(x) = 5ˣ, halla f⁻¹(125) y f⁻¹(1/5). ¿Por qué punto pasa la gráfica de f⁻¹ que corresponde al punto (2; 25) de f? Datos: f⁻¹ es la inversa de f: si f lleva a en b, f⁻¹ lleva b en a.",
+      "unidades": ["algebra.tipos-de-funciones-e-inversa"],
       "respuesta": "f⁻¹(125) = 3 y f⁻¹(1/5) = −1. Pasa por (25; 2).",
       "pasos": [
         "La inversa de f(x) = 5ˣ es f⁻¹(x) = log₅ x: devuelve el exponente.",
@@ -33,7 +35,8 @@
     {
       "id": "p3",
       "nivel": "básico",
-      "enunciado": "Calcula log₂₇ 9.",
+      "enunciado": "Calcula log₂₇ 9. Datos: El logaritmo de N en base b es el exponente que lleva b para dar N.",
+      "unidades": ["algebra.exponenciales-y-logaritmos"],
       "respuesta": "Vale 2/3.",
       "pasos": [
         "Las dos son potencias de 3: 27 = 3³ y 9 = 3². Con el cambio de base, log₂₇ 9 = log₃ 9 / log₃ 27 = 2/3.",
@@ -46,7 +49,8 @@
     {
       "id": "p4",
       "nivel": "intermedio",
-      "enunciado": "Resuelve 8^(x − 1) = 4^(x + 1).",
+      "enunciado": "Resuelve 8^(x − 1) = 4^(x + 1). Datos: Si dos potencias de la misma base son iguales, sus exponentes son iguales.",
+      "unidades": ["algebra.exponenciales-y-logaritmos"],
       "respuesta": "x = 5.",
       "pasos": [
         "Las bases son distintas: no se pueden igualar los exponentes todavía. Se escribe todo en base 2: 8 = 2³ y 4 = 2².",
@@ -59,7 +63,8 @@
     {
       "id": "p5",
       "nivel": "intermedio",
-      "enunciado": "Resuelve 9ˣ − 4 · 3ˣ + 3 = 0.",
+      "enunciado": "Resuelve 9ˣ − 4 · 3ˣ + 3 = 0. Datos: 9ˣ es el cuadrado de 3ˣ.",
+      "unidades": ["algebra.exponenciales-y-logaritmos"],
       "respuesta": "x = 0 y x = 1.",
       "pasos": [
         "Como 9ˣ = (3²)ˣ = (3ˣ)², con u = 3ˣ la ecuación queda u² − 4u + 3 = 0.",
@@ -71,7 +76,8 @@
     {
       "id": "p6",
       "nivel": "intermedio",
-      "enunciado": "Resuelve log₃(x + 1) + log₃(x − 1) = 1.",
+      "enunciado": "Resuelve log₃(x + 1) + log₃(x − 1) = 1. Datos: La suma de logaritmos de igual base es el logaritmo del producto. El argumento de un logaritmo es mayor que 0.",
+      "unidades": ["algebra.exponenciales-y-logaritmos"],
       "respuesta": "x = 2.",
       "pasos": [
         "Primero el dominio: x + 1 > 0 y x − 1 > 0, así que x > 1.",
@@ -84,7 +90,8 @@
     {
       "id": "p7",
       "nivel": "intermedio",
-      "enunciado": "Resuelve la inecuación (1/3)ˣ ≤ 9.",
+      "enunciado": "Resuelve la inecuación (1/3)ˣ ≤ 9. Datos: Con base entre 0 y 1, a mayor exponente, menor potencia.",
+      "unidades": ["algebra.exponenciales-y-logaritmos"],
       "respuesta": "x ≥ −2, o sea [−2; +∞⟩.",
       "pasos": [
         "9 = (1/3)⁻², porque (1/3)⁻² = 3² = 9. La inecuación es (1/3)ˣ ≤ (1/3)⁻².",
@@ -96,7 +103,8 @@
     {
       "id": "p8",
       "nivel": "básico",
-      "enunciado": "Un cultivo empieza con 200 bacterias y se triplica cada 2 horas. ¿Cuántas bacterias hay a las 8 horas?",
+      "enunciado": "Un cultivo empieza con 200 bacterias y se triplica cada 2 horas. ¿Cuántas bacterias hay a las 8 horas? Datos: Si algo se multiplica por b en cada paso, después de n pasos quedó multiplicado por bⁿ.",
+      "unidades": ["algebra.exponenciales-y-logaritmos"],
       "respuesta": "16 200 bacterias.",
       "pasos": [
         "En 8 horas hay 8/2 = 4 periodos de 2 horas. En cada periodo la cantidad se multiplica por 3.",
@@ -108,7 +116,8 @@
     {
       "id": "p9",
       "nivel": "intermedio",
-      "enunciado": "Un medicamento se elimina del cuerpo con una vida media de 6 horas. Si se toman 120 mg, ¿cuánto queda a las 18 horas? ¿Y a las 24 horas?",
+      "enunciado": "Un medicamento se elimina del cuerpo con una vida media de 6 horas. Si se toman 120 mg, ¿cuánto queda a las 18 horas? ¿Y a las 24 horas? Datos: Vida media: el tiempo en que la cantidad se reduce a la mitad.",
+      "unidades": ["algebra.exponenciales-y-logaritmos"],
       "respuesta": "15 mg a las 18 horas y 7,5 mg a las 24 horas.",
       "pasos": [
         "Cada 6 horas queda la mitad: 120 → 60 → 30 → 15 → 7,5.",
@@ -121,7 +130,8 @@
     {
       "id": "p10",
       "nivel": "avanzado",
-      "enunciado": "Sabiendo que log₂ a = 5 y log₂ b = 2, calcula log₂(a² · b) y log₂(a/b).",
+      "enunciado": "Sabiendo que log₂ a = 5 y log₂ b = 2, calcula log₂(a² · b) y log₂(a/b). Datos: El logaritmo de un producto es una suma; el de un cociente, una resta; el exponente baja a multiplicar.",
+      "unidades": ["algebra.exponenciales-y-logaritmos"],
       "respuesta": "log₂(a² · b) = 12 y log₂(a/b) = 3.",
       "pasos": [
         "log₂(a²) = 2 · log₂ a = 10. No es (log₂ a)² = 25.",

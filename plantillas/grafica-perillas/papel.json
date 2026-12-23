@@ -6,7 +6,7 @@
       "id": "p1",
       "unidades": ["algebra.funciones"],
       "nivel": "básico",
-      "enunciado": "La gráfica de y = x² se mueve hasta quedar como y = (x + 3)² − 4. a) ¿Dónde queda el vértice y cuánto se movió en cada dirección? b) ¿Dónde corta a los ejes?",
+      "enunciado": "La gráfica de y = x² se mueve hasta quedar como y = (x + 3)² − 4. a) ¿Dónde queda el vértice y cuánto se movió en cada dirección? b) ¿Dónde corta a los ejes? Datos: y = f(x − h) + k mueve la gráfica h en horizontal y k en vertical. En el eje x, y = 0; en el eje y, x = 0.",
       "respuesta": "a) En (−3; −4): 3 unidades a la izquierda y 4 hacia abajo. b) Al eje x en x = −5 y x = −1; al eje y en y = 5.",
       "pasos": [
         "x + 3 = x − (−3): el corrimiento horizontal es −3, o sea 3 a la izquierda. El vértice está donde lo de adentro vale 0: x = −3.",
@@ -24,7 +24,7 @@
       "id": "p2",
       "unidades": ["algebra.funciones"],
       "nivel": "básico",
-      "enunciado": "Si f(x) = x² − 3, calcula f(2 + 1) y compáralo con f(2) + 1. ¿Son iguales?",
+      "enunciado": "Si f(x) = x² − 3, calcula f(2 + 1) y compáralo con f(2) + 1. ¿Son iguales? Datos: f(2) es la salida de f cuando x = 2.",
       "respuesta": "f(2 + 1) = 6 y f(2) + 1 = 2. No son iguales.",
       "pasos": [
         "f(2 + 1) = f(3): primero se suma y después se aplica f. f(3) = 3² − 3 = 6.",
@@ -37,7 +37,7 @@
       "id": "p3",
       "unidades": ["algebra.funciones"],
       "nivel": "básico",
-      "enunciado": "Halla el dominio y el rango de g(x) = √(x − 2) + 1.",
+      "enunciado": "Halla el dominio y el rango de g(x) = √(x − 2) + 1. Datos: Lo de adentro de una raíz cuadrada tiene que ser 0 o más. Una raíz cuadrada nunca da un número negativo.",
       "respuesta": "Dominio [2; +∞⟩; rango [1; +∞⟩.",
       "pasos": [
         "La raíz cuadrada pide que lo de adentro no sea negativo: x − 2 ≥ 0, x ≥ 2. Dominio: [2; +∞⟩.",

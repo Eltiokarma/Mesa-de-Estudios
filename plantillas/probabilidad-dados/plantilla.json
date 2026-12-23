@@ -14,5 +14,5 @@
   "casos": "casos.json",
   "pruebas": "motor.test.js",
   "papel": "papel.json",
-  "rehacer": ["razonamiento-matematico.juegos-recreativos"]
+  "rehacer": ["razonamiento-matematico.juegos-recreativos", "aritmetica.analisis-combinatorio"]
 }

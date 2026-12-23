@@ -1,0 +1,203 @@
+{
+  "nota": "Respuestas calculadas a mano leyendo cada enunciado, sin usar el generador.",
+  "casos": [
+    {
+      "id": "kmax-1",
+      "semilla": "caso-kmax",
+      "entrada": {
+        "idea": "fotoelectrico",
+        "tipo": "kmax"
+      },
+      "esperado": {
+        "respuesta": "0,2 eV"
+      }
+    },
+    {
+      "id": "lambda-umbral-1",
+      "semilla": "caso-lambda-umbral",
+      "entrada": {
+        "idea": "fotoelectrico",
+        "tipo": "lambda-umbral"
+      },
+      "esperado": {
+        "respuesta": "310 nm"
+      }
+    },
+    {
+      "id": "frenado-1",
+      "semilla": "caso-frenado",
+      "entrada": {
+        "idea": "fotoelectrico",
+        "tipo": "frenado"
+      },
+      "esperado": {
+        "respuesta": "2,7 V"
+      }
+    },
+    {
+      "id": "energia-foton-1",
+      "semilla": "caso-energia-foton",
+      "entrada": {
+        "idea": "fotones",
+        "tipo": "energia-foton"
+      },
+      "esperado": {
+        "respuesta": "2,48 × 10⁻¹⁹ J"
+      }
+    },
+    {
+      "id": "por-segundo-1",
+      "semilla": "caso-por-segundo",
+      "entrada": {
+        "idea": "fotones",
+        "tipo": "por-segundo"
+      },
+      "esperado": {
+        "respuesta": "2,04 × 10¹⁵"
+      }
+    },
+    {
+      "id": "razon-fotones-1",
+      "semilla": "caso-razon-fotones",
+      "entrada": {
+        "idea": "fotones",
+        "tipo": "razon-fotones"
+      },
+      "esperado": {
+        "respuesta": "0,67 veces"
+      }
+    },
+    {
+      "id": "pico-1",
+      "semilla": "caso-pico",
+      "entrada": {
+        "idea": "cuerpo-negro",
+        "tipo": "pico"
+      },
+      "esperado": {
+        "respuesta": "580 nm"
+      }
+    },
+    {
+      "id": "temperatura-1",
+      "semilla": "caso-temperatura",
+      "entrada": {
+        "idea": "cuerpo-negro",
+        "tipo": "temperatura"
+      },
+      "esperado": {
+        "respuesta": "5800 K"
+      }
+    },
+    {
+      "id": "paquete-pico-1",
+      "semilla": "caso-paquete-pico",
+      "entrada": {
+        "idea": "cuerpo-negro",
+        "tipo": "paquete-pico"
+      },
+      "esperado": {
+        "respuesta": "1,71 eV"
+      }
+    },
+    {
+      "id": "borde-1",
+      "semilla": "caso-borde",
+      "entrada": {
+        "idea": "rayos-x-laser",
+        "tipo": "borde"
+      },
+      "esperado": {
+        "respuesta": "49,6 pm"
+      }
+    },
+    {
+      "id": "salto-laser-1",
+      "semilla": "caso-salto-laser",
+      "entrada": {
+        "idea": "rayos-x-laser",
+        "tipo": "salto-laser"
+      },
+      "esperado": {
+        "respuesta": "449 nm"
+      }
+    },
+    {
+      "id": "voltaje-1",
+      "semilla": "caso-voltaje",
+      "entrada": {
+        "idea": "rayos-x-laser",
+        "tipo": "voltaje"
+      },
+      "esperado": {
+        "respuesta": "40 kV"
+      }
+    },
+    {
+      "id": "dilata-1",
+      "semilla": "caso-dilata",
+      "entrada": {
+        "idea": "relatividad",
+        "tipo": "dilata"
+      },
+      "esperado": {
+        "respuesta": "125 años"
+      }
+    },
+    {
+      "id": "contrae-1",
+      "semilla": "caso-contrae",
+      "entrada": {
+        "idea": "relatividad",
+        "tipo": "contrae"
+      },
+      "esperado": {
+        "respuesta": "7 m"
+      }
+    },
+    {
+      "id": "rapidez-1",
+      "semilla": "caso-rapidez",
+      "entrada": {
+        "idea": "relatividad",
+        "tipo": "rapidez"
+      },
+      "esperado": {
+        "respuesta": "0,6c"
+      }
+    },
+    {
+      "id": "delta-p-1",
+      "semilla": "caso-delta-p",
+      "entrada": {
+        "idea": "incertidumbre",
+        "tipo": "delta-p"
+      },
+      "esperado": {
+        "respuesta": "1,32 × 10⁻²⁵ kg·m/s"
+      }
+    },
+    {
+      "id": "delta-v-1",
+      "semilla": "caso-delta-v",
+      "entrada": {
+        "idea": "incertidumbre",
+        "tipo": "delta-v"
+      },
+      "esperado": {
+        "respuesta": "1,16 × 10⁵ m/s"
+      }
+    },
+    {
+      "id": "delta-x-1",
+      "semilla": "caso-delta-x",
+      "entrada": {
+        "idea": "incertidumbre",
+        "tipo": "delta-x"
+      },
+      "esperado": {
+        "respuesta": "2,9 × 10⁻⁹ m"
+      }
+    }
+  ]
+}
