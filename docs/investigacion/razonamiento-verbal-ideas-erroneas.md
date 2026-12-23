@@ -338,6 +338,37 @@ Agregados en la etapa 16 (10 dic 2026) para la unidad «Extrapolación y lectura
 | RVX2 | **Quitada la condición o la causa, se da por caído el resultado.** | «Si llueve, la feria pasa al coliseo»: sin lluvia, «la feria no va al coliseo, seguro». | Sin estudio encontrado; vecino de RVR3. | Hipótesis (ligada a RVR3) | — |
 | RVX3 | **Al imaginar un cambio, se cambia también lo que el cambio no toca.** | «Si el pasaje no hubiera subido»: «tampoco habría llovido los domingos». | Sin estudio encontrado; vecino de RV63. | Hipótesis (ligada a RV63) | — |
 
+### Texto y contexto (códigos RVH, etapa 18)
+
+Hipótesis de la investigación previa de la unidad (docs/investigacion/etapas-17-20/razonamiento-verbal.texto-y-contexto.md), sin estudio que las mida en postulantes; se usan en `contenido/teoria/razonamiento-verbal/texto-y-contexto.js` y en `plantillas/situacion-comunicativa`.
+
+| Código | Idea errónea | Ejemplo | Dato | Respaldo | Fuente |
+| --- | --- | --- | --- | --- | --- |
+| RVH1 | **Se toma por emisor a quien pega, lleva o reenvía el mensaje.** | El guardián pegó el aviso de la posta: «lo escribió el guardián». | Sin estudio encontrado; vecino de RV50. | Hipótesis (ligada a RV50) | — |
+| RVH2 | **Se toma por destinatario a cualquiera que pueda leer el mensaje.** | Un mensaje reenviado al chat de primos: «va para los primos». | Sin estudio encontrado; vecino de RV51. | Hipótesis (ligada a RV51) | — |
+| RVH3 | **Se cambian los papeles: el emisor por el destinatario o al revés.** | «Vecino del tercer piso: […] Los del quinto piso»: «va para los del quinto». | Sin estudio encontrado. | Hipótesis | — |
+| RVH4 | **Se fija un deíctico (hoy, mañana, aquí, nosotros) desde quien lee y no desde quien escribe.** | «Mañana no hay clases», leído dos días después: «no hay clases el día después de leerlo». | Sin estudio encontrado. | Hipótesis | — |
+| RVH5 | **Se fija un deíctico con un dato que el mensaje no da.** | «Volvemos en tres días», sin fecha: «el viernes, si lo pegó el martes». | Sin estudio encontrado; vecino de RV7. | Hipótesis (ligada a RV7) | — |
+| RVH6 | **Se cuenta desde la fecha del mensaje, pero con un día de más o de menos.** | Escrito el martes, «pasado mañana»: «el miércoles». | Sin estudio encontrado. | Hipótesis | — |
+| RVH7 | **Se cree que al cambiar el registro cambia lo que se pide.** | La misma solicitud, de usted y de tú: «en la segunda pide otra cosa». | Sin estudio encontrado. | Hipótesis | — |
+| RVH8 | **Se juzga el registro por el tema del mensaje y no por su trato.** | «Es formal porque una licencia es un asunto serio». | Sin estudio encontrado. | Hipótesis | — |
+| RVH9 | **Se juzga el registro por una sola marca, sin ver si las demás calzan con quien lee.** | «Es informal porque dice "mi puesto de jugos"», en una carta con «Señor alcalde» y «Atentamente». | Sin estudio encontrado. | Hipótesis | — |
+
+### Textos argumentativos y dialécticos (códigos RVB, etapa 18)
+
+Hipótesis de la unidad (docs/etapa18/propuesta-razonamiento-verbal.textos-argumentativos-y-dialecticos.md), sin estudio que las mida en postulantes; se usan en `contenido/teoria/razonamiento-verbal/textos-argumentativos-y-dialecticos.js`.
+
+| Código | Idea errónea | Ejemplo | Dato | Respaldo | Fuente |
+| --- | --- | --- | --- | --- | --- |
+| RVB1 | **Se toma por razón la misma tesis dicha con otras palabras.** | «El taller debe seguir»: razón elegida, «porque conviene que continúe». | Sin estudio encontrado; vecino de RV42. | Hipótesis (ligada a RV42) | — |
+| RVB2 | **Se toma por tesis lo que el autor concede de paso.** | «Es verdad que el bus cuesta más, pero es más seguro»: tesis elegida, «el bus cuesta más». | Sin estudio encontrado; vecino de RV53. | Hipótesis (ligada a RV53) | — |
+| RVB3 | **Se cree que el autor rechaza lo que en realidad concede.** | «Es verdad que el comedor es ruidoso, pero…»: «el autor dice que el comedor no es ruidoso». | Sin estudio encontrado. | Hipótesis | — |
+| RVB4 | **Se da por hecho que dos posturas opuestas no coinciden en nada.** | Dos textos sobre el paradero que quieren ordenar las combis: «no coinciden en nada». | Sin estudio encontrado; vecino de RV61. | Hipótesis (ligada a RV61) | — |
+| RVB5 | **Se toma por síntesis una salida que repite uno de los lados.** | Tesis «celular libre», antítesis «sin celular»: síntesis elegida, «que cada uno lo use cuando quiera». | Sin estudio encontrado; vecino de RV62. | Hipótesis (ligada a RV62) | — |
+| RVB6 | **Se toma por síntesis la suma de las dos posturas, aunque se contradigan.** | «Que haya concurso y que no lo haya». | Sin estudio encontrado. | Hipótesis | — |
+| RVB7 | **Se cree que todo texto dialéctico debe cerrar con un acuerdo.** | Un debate que deja las razones a la vista sin decidir: «falta la síntesis, está incompleto». | Sin estudio encontrado. | Hipótesis | — |
+| RVB8 | **Se cree que la postura que va al final es la que tiene razón.** | Dos posturas expuestas por igual: «gana la segunda, porque va al último». | Sin estudio encontrado. | Hipótesis | — |
+
 ## Lo que no tiene respaldo (todavía)
 
 Errores que suponemos en los ítems de academia, sin estudio que los mida. Cada uno se liga a un error con algo de respaldo:

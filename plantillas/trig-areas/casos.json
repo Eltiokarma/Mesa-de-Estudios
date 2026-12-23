@@ -1,0 +1,637 @@
+{
+  "plantilla": "trig-areas",
+  "nota": "entrada.pregunta y entrada.alternativas son las del generador; esperado.texto es la única alternativa que acepta el juez.",
+  "verificacion": "juez.js (22 dic 2026, Etapa 18) lee la pregunta como texto, arma la figura con coordenadas (con 37° y 53° del triángulo 3-4-5, como en el examen) y la mide: cordón para áreas, corte de bisectrices o mediatrices para los centros, distancia a una recta para radios y alturas; no usa el generador ni la unidad para calcular.",
+  "casos": [
+    {
+      "semilla": "caso-al-area-1",
+      "opciones": {
+        "tipo": "al-area"
+      },
+      "entrada": {
+        "idea": "area-dos-lados",
+        "tipo": "al-area",
+        "nivel": 1,
+        "pregunta": "Dos lados de un triángulo miden b = 7 cm y c = 6 cm, y el ángulo entre ellos es A = 143°. ¿Cuánto mide su área S?",
+        "alternativas": [
+          "84/5 cm²",
+          "126/5 cm²",
+          "21 cm²",
+          "63/5 cm²"
+        ]
+      },
+      "esperado": {
+        "texto": "63/5 cm²"
+      }
+    },
+    {
+      "semilla": "caso-al-area-2",
+      "opciones": {
+        "tipo": "al-area"
+      },
+      "entrada": {
+        "idea": "area-dos-lados",
+        "tipo": "al-area",
+        "nivel": 1,
+        "pregunta": "Dos lados de un triángulo miden b = 8 cm y c = 7 cm, y el ángulo entre ellos es A = 37°. ¿Cuánto mide su área S?",
+        "alternativas": [
+          "168/5 cm²",
+          "112/5 cm²",
+          "28 cm²",
+          "84/5 cm²"
+        ]
+      },
+      "esperado": {
+        "texto": "84/5 cm²"
+      }
+    },
+    {
+      "semilla": "caso-al-angulo-1",
+      "opciones": {
+        "tipo": "al-angulo"
+      },
+      "entrada": {
+        "idea": "area-dos-lados",
+        "tipo": "al-angulo",
+        "nivel": 2,
+        "pregunta": "Dos lados de un triángulo miden b = 13 cm y c = 14 cm, y su área es S = 91√3/2 cm². ¿Cuánto puede medir el ángulo A entre ellos?",
+        "alternativas": [
+          "30° o 150°",
+          "60° o 120°",
+          "Solo 60°",
+          "Solo 120°"
+        ]
+      },
+      "esperado": {
+        "texto": "60° o 120°"
+      }
+    },
+    {
+      "semilla": "caso-al-angulo-2",
+      "opciones": {
+        "tipo": "al-angulo"
+      },
+      "entrada": {
+        "idea": "area-dos-lados",
+        "tipo": "al-angulo",
+        "nivel": 2,
+        "pregunta": "Dos lados de un triángulo miden b = 7 cm y c = 14 cm, y su área es S = 49/2 cm². ¿Cuánto puede medir el ángulo A entre ellos?",
+        "alternativas": [
+          "Solo 150°",
+          "60° o 120°",
+          "Solo 30°",
+          "30° o 150°"
+        ]
+      },
+      "esperado": {
+        "texto": "30° o 150°"
+      }
+    },
+    {
+      "semilla": "caso-al-incluido-1",
+      "opciones": {
+        "tipo": "al-incluido"
+      },
+      "entrada": {
+        "idea": "area-dos-lados",
+        "tipo": "al-incluido",
+        "nivel": 3,
+        "pregunta": "En el triángulo ABC, b = 4 cm, c = 8 cm, B = 30° y C = 90°. ¿Cuánto mide su área S?",
+        "alternativas": [
+          "8 cm²",
+          "16 cm²",
+          "8√3 cm²",
+          "16√3 cm²"
+        ]
+      },
+      "esperado": {
+        "texto": "8√3 cm²"
+      }
+    },
+    {
+      "semilla": "caso-al-incluido-2",
+      "opciones": {
+        "tipo": "al-incluido"
+      },
+      "entrada": {
+        "idea": "area-dos-lados",
+        "tipo": "al-incluido",
+        "nivel": 3,
+        "pregunta": "En el triángulo ABC, b = 12 cm, c = 20 cm, B = 37° y C = 90°. ¿Cuánto mide su área S?",
+        "alternativas": [
+          "120 cm²",
+          "192 cm²",
+          "72 cm²",
+          "96 cm²"
+        ]
+      },
+      "esperado": {
+        "texto": "96 cm²"
+      }
+    },
+    {
+      "semilla": "caso-he-area-1",
+      "opciones": {
+        "tipo": "he-area"
+      },
+      "entrada": {
+        "idea": "heron-semiangulos",
+        "tipo": "he-area",
+        "nivel": 1,
+        "pregunta": "Un terreno triangular tiene lados de 5 m, 8 m y 5 m. ¿Cuánto mide su área S?",
+        "alternativas": [
+          "144 m²",
+          "12 m²",
+          "4 m²",
+          "25/2 m²"
+        ]
+      },
+      "esperado": {
+        "texto": "12 m²"
+      }
+    },
+    {
+      "semilla": "caso-he-area-2",
+      "opciones": {
+        "tipo": "he-area"
+      },
+      "entrada": {
+        "idea": "heron-semiangulos",
+        "tipo": "he-area",
+        "nivel": 1,
+        "pregunta": "Un terreno triangular tiene lados de 5 m, 5 m y 6 m. ¿Cuánto mide su área S?",
+        "alternativas": [
+          "25/2 m²",
+          "3√2 m²",
+          "12 m²",
+          "44√10 m²"
+        ]
+      },
+      "esperado": {
+        "texto": "12 m²"
+      }
+    },
+    {
+      "semilla": "caso-he-mitad-1",
+      "opciones": {
+        "tipo": "he-mitad"
+      },
+      "entrada": {
+        "idea": "heron-semiangulos",
+        "tipo": "he-mitad",
+        "nivel": 2,
+        "pregunta": "En un triángulo de lados a = 15, b = 14 y c = 13, ¿cuánto vale tan(A/2)?",
+        "alternativas": [
+          "1/2",
+          "2/3",
+          "4/9",
+          "3/2"
+        ]
+      },
+      "esperado": {
+        "texto": "2/3"
+      }
+    },
+    {
+      "semilla": "caso-he-mitad-2",
+      "opciones": {
+        "tipo": "he-mitad"
+      },
+      "entrada": {
+        "idea": "heron-semiangulos",
+        "tipo": "he-mitad",
+        "nivel": 2,
+        "pregunta": "En un triángulo de lados a = 12, b = 13 y c = 5, ¿cuánto vale tan(A/2)?",
+        "alternativas": [
+          "2/3",
+          "4/9",
+          "3/2",
+          "1/5"
+        ]
+      },
+      "esperado": {
+        "texto": "2/3"
+      }
+    },
+    {
+      "semilla": "caso-he-altura-1",
+      "opciones": {
+        "tipo": "he-altura"
+      },
+      "entrada": {
+        "idea": "heron-semiangulos",
+        "tipo": "he-altura",
+        "nivel": 3,
+        "pregunta": "Un triángulo tiene lados de 15 m, 13 m y 14 m. ¿Cuánto mide la altura h trazada sobre el lado de 15 m?",
+        "alternativas": [
+          "5,6 m",
+          "12,92 m",
+          "8 m",
+          "11,2 m"
+        ]
+      },
+      "esperado": {
+        "texto": "11,2 m"
+      }
+    },
+    {
+      "semilla": "caso-he-altura-2",
+      "opciones": {
+        "tipo": "he-altura"
+      },
+      "entrada": {
+        "idea": "heron-semiangulos",
+        "tipo": "he-altura",
+        "nivel": 3,
+        "pregunta": "Un triángulo tiene lados de 8 m, 15 m y 17 m. ¿Cuánto mide la altura h trazada sobre el lado de 8 m?",
+        "alternativas": [
+          "15 m",
+          "7,5 m",
+          "8 m",
+          "6 m"
+        ]
+      },
+      "esperado": {
+        "texto": "15 m"
+      }
+    },
+    {
+      "semilla": "caso-ra-in-1",
+      "opciones": {
+        "tipo": "ra-in"
+      },
+      "entrada": {
+        "idea": "area-y-radios",
+        "tipo": "ra-in",
+        "nivel": 1,
+        "pregunta": "Una plaza triangular tiene lados de 13 m, 12 m y 5 m. ¿Cuánto mide el radio r de la pileta que toca sus tres bordes?",
+        "alternativas": [
+          "1 m",
+          "6,5 m",
+          "2 m",
+          "0,5 m"
+        ]
+      },
+      "esperado": {
+        "texto": "2 m"
+      }
+    },
+    {
+      "semilla": "caso-ra-in-2",
+      "opciones": {
+        "tipo": "ra-in"
+      },
+      "entrada": {
+        "idea": "area-y-radios",
+        "tipo": "ra-in",
+        "nivel": 1,
+        "pregunta": "Una plaza triangular tiene lados de 17 m, 15 m y 8 m. ¿Cuánto mide el radio r de la pileta que toca sus tres bordes?",
+        "alternativas": [
+          "8,5 m",
+          "3 m",
+          "1,5 m",
+          "1/3 m"
+        ]
+      },
+      "esperado": {
+        "texto": "3 m"
+      }
+    },
+    {
+      "semilla": "caso-ra-circ-1",
+      "opciones": {
+        "tipo": "ra-circ"
+      },
+      "entrada": {
+        "idea": "area-y-radios",
+        "tipo": "ra-circ",
+        "nivel": 2,
+        "pregunta": "Un triángulo de lados 17 cm, 15 cm y 8 cm tiene área de 60 cm². ¿Cuánto mide el radio R de la circunferencia que pasa por sus vértices?",
+        "alternativas": [
+          "3 cm",
+          "17 cm",
+          "8,5 cm",
+          "34 cm"
+        ]
+      },
+      "esperado": {
+        "texto": "8,5 cm"
+      }
+    },
+    {
+      "semilla": "caso-ra-circ-2",
+      "opciones": {
+        "tipo": "ra-circ"
+      },
+      "entrada": {
+        "idea": "area-y-radios",
+        "tipo": "ra-circ",
+        "nivel": 2,
+        "pregunta": "Un triángulo de lados 5 cm, 8 cm y 5 cm tiene área de 12 cm². ¿Cuánto mide el radio R de la circunferencia que pasa por sus vértices?",
+        "alternativas": [
+          "25/3 cm",
+          "25/6 cm",
+          "4/3 cm",
+          "50/3 cm"
+        ]
+      },
+      "esperado": {
+        "texto": "25/6 cm"
+      }
+    },
+    {
+      "semilla": "caso-ra-ex-1",
+      "opciones": {
+        "tipo": "ra-ex"
+      },
+      "entrada": {
+        "idea": "area-y-radios",
+        "tipo": "ra-ex",
+        "nivel": 3,
+        "pregunta": "Un triángulo tiene lados a = 4 cm, b = 15 cm y c = 13 cm. ¿Cuánto mide el exradio rₐ, el del lado a?",
+        "alternativas": [
+          "6 cm",
+          "1,5 cm",
+          "24 cm",
+          "2 cm"
+        ]
+      },
+      "esperado": {
+        "texto": "2 cm"
+      }
+    },
+    {
+      "semilla": "caso-ra-ex-2",
+      "opciones": {
+        "tipo": "ra-ex"
+      },
+      "entrada": {
+        "idea": "area-y-radios",
+        "tipo": "ra-ex",
+        "nivel": 3,
+        "pregunta": "Un triángulo tiene lados a = 13 cm, b = 14 cm y c = 15 cm. ¿Cuánto mide el exradio rₐ, el del lado a?",
+        "alternativas": [
+          "10,5 cm",
+          "12 cm",
+          "84/13 cm",
+          "4 cm"
+        ]
+      },
+      "esperado": {
+        "texto": "10,5 cm"
+      }
+    },
+    {
+      "semilla": "caso-ce-pie-1",
+      "opciones": {
+        "tipo": "ce-pie"
+      },
+      "entrada": {
+        "idea": "cevianas",
+        "tipo": "ce-pie",
+        "nivel": 1,
+        "pregunta": "En el triángulo ABC, AB = c = 8 cm, AC = b = 12 cm y BC = a = 5 cm. La bisectriz de A corta a BC en D. ¿Cuánto mide BD?",
+        "alternativas": [
+          "3 cm",
+          "3,33 cm",
+          "2 cm",
+          "2,5 cm"
+        ]
+      },
+      "esperado": {
+        "texto": "2 cm"
+      }
+    },
+    {
+      "semilla": "caso-ce-pie-2",
+      "opciones": {
+        "tipo": "ce-pie"
+      },
+      "entrada": {
+        "idea": "cevianas",
+        "tipo": "ce-pie",
+        "nivel": 1,
+        "pregunta": "En el triángulo ABC, AB = c = 4 cm, AC = b = 12 cm y BC = a = 12 cm. La bisectriz de A corta a BC en D. ¿Cuánto mide BD?",
+        "alternativas": [
+          "9 cm",
+          "6 cm",
+          "3 cm",
+          "4 cm"
+        ]
+      },
+      "esperado": {
+        "texto": "3 cm"
+      }
+    },
+    {
+      "semilla": "caso-ce-bis-1",
+      "opciones": {
+        "tipo": "ce-bis"
+      },
+      "entrada": {
+        "idea": "cevianas",
+        "tipo": "ce-bis",
+        "nivel": 2,
+        "pregunta": "En el triángulo ABC, b = 10 cm, c = 8 cm y A = 120°. ¿Cuánto mide la bisectriz t de A?",
+        "alternativas": [
+          "20/9 cm",
+          "40√3/9 cm",
+          "40/9 cm",
+          "80/9 cm"
+        ]
+      },
+      "esperado": {
+        "texto": "40/9 cm"
+      }
+    },
+    {
+      "semilla": "caso-ce-bis-2",
+      "opciones": {
+        "tipo": "ce-bis"
+      },
+      "entrada": {
+        "idea": "cevianas",
+        "tipo": "ce-bis",
+        "nivel": 2,
+        "pregunta": "En el triángulo ABC, b = 11 cm, c = 8 cm y A = 120°. ¿Cuánto mide la bisectriz t de A?",
+        "alternativas": [
+          "44/19 cm",
+          "176/19 cm",
+          "88√3/19 cm",
+          "88/19 cm"
+        ]
+      },
+      "esperado": {
+        "texto": "88/19 cm"
+      }
+    },
+    {
+      "semilla": "caso-ce-cos-1",
+      "opciones": {
+        "tipo": "ce-cos"
+      },
+      "entrada": {
+        "idea": "cevianas",
+        "tipo": "ce-cos",
+        "nivel": 3,
+        "pregunta": "En el triángulo ABC, AB = 7 m y el ángulo B mide 60°. El punto D está sobre BC, a 2 m de B. ¿Cuánto mide la ceviana AD?",
+        "alternativas": [
+          "√39 m",
+          "√46 m",
+          "√67 m",
+          "√53 m"
+        ]
+      },
+      "esperado": {
+        "texto": "√39 m"
+      }
+    },
+    {
+      "semilla": "caso-ce-cos-2",
+      "opciones": {
+        "tipo": "ce-cos"
+      },
+      "entrada": {
+        "idea": "cevianas",
+        "tipo": "ce-cos",
+        "nivel": 3,
+        "pregunta": "En el triángulo ABC, AB = 9 m y el ángulo B mide 60°. El punto D está sobre BC, a 4 m de B. ¿Cuánto mide la ceviana AD?",
+        "alternativas": [
+          "√133 m",
+          "√97 m",
+          "√79 m",
+          "√61 m"
+        ]
+      },
+      "esperado": {
+        "texto": "√61 m"
+      }
+    },
+    {
+      "semilla": "caso-cu-area-1",
+      "opciones": {
+        "tipo": "cu-area"
+      },
+      "entrada": {
+        "idea": "area-cuadrilatero",
+        "tipo": "cu-area",
+        "nivel": 1,
+        "pregunta": "Las diagonales de un cuadrilátero miden d₁ = 14 cm y d₂ = 7 cm, y forman θ = 53°. ¿Cuánto mide su área S?",
+        "alternativas": [
+          "147/5 cm²",
+          "392/5 cm²",
+          "49 cm²",
+          "196/5 cm²"
+        ]
+      },
+      "esperado": {
+        "texto": "196/5 cm²"
+      }
+    },
+    {
+      "semilla": "caso-cu-area-2",
+      "opciones": {
+        "tipo": "cu-area"
+      },
+      "entrada": {
+        "idea": "area-cuadrilatero",
+        "tipo": "cu-area",
+        "nivel": 1,
+        "pregunta": "Las diagonales de un cuadrilátero miden d₁ = 18 cm y d₂ = 20 cm, y forman θ = 120°. ¿Cuánto mide su área S?",
+        "alternativas": [
+          "180√3 cm²",
+          "90√3 cm²",
+          "180 cm²",
+          "90 cm²"
+        ]
+      },
+      "esperado": {
+        "texto": "90√3 cm²"
+      }
+    },
+    {
+      "semilla": "caso-cu-despeja-1",
+      "opciones": {
+        "tipo": "cu-despeja"
+      },
+      "entrada": {
+        "idea": "area-cuadrilatero",
+        "tipo": "cu-despeja",
+        "nivel": 2,
+        "pregunta": "Un cuadrilátero tiene área S = 21 cm². Sus diagonales forman θ = 143° y una mide d₁ = 10 cm. ¿Cuánto mide la otra, d₂?",
+        "alternativas": [
+          "4,2 cm",
+          "5,25 cm",
+          "3,5 cm",
+          "7 cm"
+        ]
+      },
+      "esperado": {
+        "texto": "7 cm"
+      }
+    },
+    {
+      "semilla": "caso-cu-despeja-2",
+      "opciones": {
+        "tipo": "cu-despeja"
+      },
+      "entrada": {
+        "idea": "area-cuadrilatero",
+        "tipo": "cu-despeja",
+        "nivel": 2,
+        "pregunta": "Un cuadrilátero tiene área S = 16 cm². Sus diagonales forman θ = 53° y una mide d₁ = 8 cm. ¿Cuánto mide la otra, d₂?",
+        "alternativas": [
+          "6,667 cm",
+          "2,5 cm",
+          "5 cm",
+          "4 cm"
+        ]
+      },
+      "esperado": {
+        "texto": "5 cm"
+      }
+    },
+    {
+      "semilla": "caso-cu-dos-1",
+      "opciones": {
+        "tipo": "cu-dos"
+      },
+      "entrada": {
+        "idea": "area-cuadrilatero",
+        "tipo": "cu-dos",
+        "nivel": 3,
+        "pregunta": "En el cuadrilátero KLMN, la diagonal KM mide 14 cm. KL = 6 cm forma 53° con KM, y KN = 3 cm forma 30° con KM. ¿Cuánto mide su área S?",
+        "alternativas": [
+          "50,4 cm²",
+          "33,6 cm²",
+          "88,2 cm²",
+          "44,1 cm²"
+        ]
+      },
+      "esperado": {
+        "texto": "44,1 cm²"
+      }
+    },
+    {
+      "semilla": "caso-cu-dos-2",
+      "opciones": {
+        "tipo": "cu-dos"
+      },
+      "entrada": {
+        "idea": "area-cuadrilatero",
+        "tipo": "cu-dos",
+        "nivel": 3,
+        "pregunta": "En el cuadrilátero KLMN, la diagonal KM mide 10 cm. KL = 9 cm forma 90° con KM, y KN = 8 cm forma 53° con KM. ¿Cuánto mide su área S?",
+        "alternativas": [
+          "77 cm²",
+          "154 cm²",
+          "45 cm²",
+          "85 cm²"
+        ]
+      },
+      "esperado": {
+        "texto": "77 cm²"
+      }
+    }
+  ]
+}

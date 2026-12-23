@@ -76,7 +76,12 @@
       const [ax, ay] = pt(t1, r), [bx, by] = pt(t2, r);
       s = `<path d="M${T.n(ax)} ${T.n(ay)}A${r} ${r} 0 0 ${dt > 0 ? 1 : 0} ${T.n(bx)} ${T.n(by)}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round"/>`;
     }
-    if (an.texto) {
+    if (an.texto && an.fuera) {
+      // Opción «fuera» (etapa 18): el rótulo va del otro lado del vértice, pasando su letra. Para un ángulo agudo junto a un
+      // lado corto, donde el rótulo de adentro caía sobre el vértice vecino y se leía como suyo.
+      const [tx, ty] = pt(t1 + dt / 2 + Math.PI, 40);
+      s += T.rotulo(tx, ty + 6, an.texto, { color: an.color, ancla: 'middle', peso: 700 });
+    } else if (an.texto) {
       // Sobre la bisectriz, lo bastante lejos para que el rótulo entero quepa entre los dos lados.
       const mitad = Math.max(rad(6), Math.min(rad(90), Math.abs(dt) / 2));
       const rr = Math.max(r + 16, (T.ancho(an.texto, T.TEXTO, 700) / 2 + 4) / Math.sin(mitad));

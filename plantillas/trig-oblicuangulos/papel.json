@@ -6,6 +6,9 @@
       "id": "p1",
       "nivel": "básico",
       "enunciado": "Un terreno triangular ABC tiene AB = 5 m, BC = 16 m y CA = 19 m. Un alambre va de A a un punto D del lado BC y mide 7 m. ¿Cuánto mide BD?",
+      "datos": [
+        "Ley de cosenos: a² = b² + c² − 2bc cos A, y lo mismo con los otros lados"
+      ],
       "respuesta": "3 m.",
       "pasos": [
         "Con los tres lados: cos B = (AB² + BC² − CA²)/(2 · AB · BC) = (25 + 256 − 361)/160 = −1/2. B es obtuso (120°).",
@@ -18,6 +21,10 @@
       "id": "p2",
       "nivel": "básico",
       "enunciado": "Desde el pie de un faro, un barco está a 3 km y otro a 5 km, y las direcciones hacia ellos forman 120°. ¿Qué distancia hay entre los barcos?",
+      "datos": [
+        "Ley de cosenos: a² = b² + c² − 2bc cos A, y lo mismo con los otros lados",
+        "cos 120° = −1/2"
+      ],
       "respuesta": "7 km.",
       "pasos": [
         "Ley de cosenos con el ángulo entre las dos distancias: D² = 3² + 5² − 2 · 3 · 5 · cos 120°.",
@@ -30,6 +37,11 @@
       "id": "p3",
       "nivel": "intermedio",
       "enunciado": "Desde la luz de un faro, a 24 m sobre el mar, se ven dos barcos con ángulos de depresión de tangentes 3/4 y 1/2. Vistas desde el pie del faro, las direcciones hacia los barcos forman 60°. ¿Qué distancia separa a los barcos?",
+      "datos": [
+        "La tangente del ángulo de depresión es la altura entre la distancia horizontal",
+        "Ley de cosenos: a² = b² + c² − 2bc cos A, y lo mismo con los otros lados",
+        "cos 60° = 1/2"
+      ],
       "respuesta": "16√7 m.",
       "pasos": [
         "Distancias horizontales: 24 ÷ (3/4) = 32 m y 24 ÷ (1/2) = 48 m (altura por la cotangente).",
@@ -42,6 +54,11 @@
       "id": "p4",
       "nivel": "intermedio",
       "enunciado": "En el triángulo ABC, a = 9, b = 3 y el ángulo C mide 60°. ¿Cuánto vale tan((A − B)/2)?",
+      "datos": [
+        "Ley de tangentes: (a − b)/(a + b) = tan((A − B)/2) / tan((A + B)/2)",
+        "A + B + C = 180° en todo triángulo",
+        "tan 60° = √3"
+      ],
       "respuesta": "√3/2.",
       "pasos": [
         "(A + B)/2 = 90° − 30° = 60°, así que tan((A + B)/2) = √3.",
@@ -54,6 +71,10 @@
       "id": "p5",
       "nivel": "intermedio",
       "enunciado": "En el triángulo ABC, recto en A, los catetos miden AB = 12 cm y AC = 6 cm. La bisectriz del ángulo recto corta la hipotenusa en D. ¿Cuánto mide AD?",
+      "datos": [
+        "S = ½ b c sen A, con A el ángulo comprendido entre b y c",
+        "sen 45° = √2/2; sen 90° = 1"
+      ],
       "respuesta": "4√2 cm.",
       "pasos": [
         "Las áreas de ABD y ADC suman la de ABC, y cada parte tiene un ángulo de 45° en A.",
@@ -66,6 +87,12 @@
       "id": "p6",
       "nivel": "avanzado",
       "enunciado": "Un terreno triangular tiene 36 m de perímetro y dos de sus ángulos miden 37° y 53°. Usa la ley de senos con el circunradio R para hallar su área.",
+      "datos": [
+        "Ley de senos: a/sen A = b/sen B = c/sen C = 2R, con R el circunradio",
+        "S = ½ b c sen A, con A el ángulo comprendido entre b y c",
+        "sen 37° = 3/5; sen 53° = 4/5; sen 90° = 1",
+        "37° y 53°: los ángulos del triángulo 3-4-5, redondeados (convención del examen)"
+      ],
       "respuesta": "54 m².",
       "pasos": [
         "El tercer ángulo mide 90°. Lados: 2R · sen 37°, 2R · sen 53° y 2R · sen 90°, que suman 2R(3/5 + 4/5 + 1) = 2R · 12/5 en total.",
@@ -78,6 +105,11 @@
       "id": "p7",
       "nivel": "avanzado",
       "enunciado": "Un triángulo ABC tiene el ángulo A de 120° y un área de 4√3 cm². Los lados AB y AC pueden variar. ¿Cuál es la menor longitud posible del lado BC?",
+      "datos": [
+        "S = ½ b c sen A, con A el ángulo comprendido entre b y c",
+        "Ley de cosenos: a² = b² + c² − 2bc cos A, y lo mismo con los otros lados",
+        "sen 120° = √3/2; cos 120° = −1/2"
+      ],
       "respuesta": "4√3 cm (cuando AB = AC = 4 cm).",
       "pasos": [
         "Área: (1/2) · b · c · sen 120° = 4√3, así que b · c · (√3/2) = 8√3 y b · c = 16.",
@@ -90,6 +122,10 @@
       "id": "p8",
       "nivel": "avanzado",
       "enunciado": "Una hoja rectangular ABCD tiene AB = 8 cm y BC = 4 cm. Se dobla para que C caiga sobre A; el doblez corta AB en E. Con la hoja desdoblada, ¿cuánto mide AE y cuánto vale el coseno del ángulo AEC?",
+      "datos": [
+        "Teorema de Pitágoras: en un triángulo rectángulo, hipotenusa² = cateto² + cateto²",
+        "cos(180° − x) = −cos x"
+      ],
       "respuesta": "AE = 5 cm y cos AEC = −3/5.",
       "pasos": [
         "Todo punto del doblez está a la misma distancia de A que de C: AE = EC = x.",

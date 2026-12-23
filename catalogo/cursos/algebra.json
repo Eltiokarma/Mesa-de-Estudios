@@ -35,16 +35,17 @@
       "temas": [
         "Axiomas de cuerpo y de orden",
         "Desigualdades",
+        "Intervalos",
         "Intervalos y sus operaciones",
-        "Conjuntos acotados y densidad",
-        "Operaciones binarias y tablas"
+        "Acotar expresiones",
+        "Conjuntos acotados y densidad"
       ],
       "universidades": {"uni": {"semanas": [2, 3]}, "unmsm": {"temas": [1]}},
       "potencial_visual": "medio",
       "grado": 3,
       "requiere": ["algebra.logica-y-conjuntos"],
-      "plantillas": ["numeros-reales", "inecuaciones-planteo"],
-      "investigacion": null
+      "plantillas": ["reales-practica", "numeros-reales", "inecuaciones-planteo"],
+      "investigacion": "docs/investigacion/etapas-17-20/algebra.numeros-reales.md"
     },
     {
       "id": "algebra.exponentes-y-productos-notables",

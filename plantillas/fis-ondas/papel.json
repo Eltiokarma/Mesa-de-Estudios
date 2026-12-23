@@ -1,0 +1,87 @@
+{
+  "titulo": "Ondas mecánicas y sonido: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Ana da un tirón a una soga tensa de 9 m, y el pulso corre por ella a 10 m/s. ¿Cuánto tarda el pulso en llegar al otro extremo? Datos: A rapidez constante: distancia = rapidez · tiempo. Alternativas: A) 1,11 s   B) 0,9 s   C) 1,8 s   D) 90 s",
+      "respuesta": "B) 0,9 s",
+      "pasos": [
+        "El pulso avanza a rapidez constante; el tiempo es la distancia entre la rapidez.",
+        "t = 9 / 10 = 0,9 s."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "En una soga, las crestas quedan a 40 cm una de otra, y la mano se mueve con 2 Hz. ¿Con qué rapidez avanza la onda, en m/s? Datos: Rapidez de una onda: v = λ · f; período: T = 1/f. 1 m = 100 cm. Alternativas: A) 0,8 m/s   B) 5 m/s   C) 80 m/s   D) 0,2 m/s",
+      "respuesta": "A) 0,8 m/s",
+      "pasos": [
+        "En metros, λ = 0,4 m. En cada segundo pasan 2 longitudes de onda.",
+        "v = 0,4 · 2 = 0,8 m/s."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Una onda es y = 0,1 · sen(5π · x + 12π · t), en metros y segundos. ¿Con qué rapidez avanza? Datos: y = A · sen(k · x − ω · t): k = 2π/λ, ω = 2π · f, v = ω/k. Alternativas: A) 2,4 m/s   B) 6 m/s   C) 0,42 m/s   D) 0,4 m/s",
+      "respuesta": "A) 2,4 m/s",
+      "pasos": [
+        "El número de x es k = 5π rad/m; el de t, ω = 12π rad/s.",
+        "v = ω/k = 2,4 m/s, hacia −x."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Una cuerda de 0,005 kg/m está tensa con 50 N. ¿Con qué rapidez corre una onda por ella? Datos: Rapidez en una cuerda tensa: v = √(F/μ). Alternativas: A) 100 m/s   B) 0,5 m/s   C) 10 000 m/s   D) 0,01 m/s",
+      "respuesta": "A) 100 m/s",
+      "pasos": [
+        "F/μ = 50 / 0,005 = 10 000.",
+        "v = √10 000 = 100 m/s."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Una cuerda de 0,8 m, fija en sus dos extremos, lleva ondas a 100 m/s. ¿Cuál es su frecuencia fundamental, con un solo vientre? Datos: Cuerda fija: L = n · λ/2 y fₙ = n · v/(2L), con n vientres. Alternativas: A) 125 Hz   B) 160 Hz   C) 31,25 Hz   D) 62,5 Hz",
+      "respuesta": "D) 62,5 Hz",
+      "pasos": [
+        "Con un vientre cabe media onda: λ = 2 · 0,8 = 1,6 m.",
+        "f₁ = 100 / 1,6 = 62,5 Hz."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "A una persona le llega un sonido con I = 10⁻⁷ W/m². ¿Cuál es su nivel de intensidad? Datos: Nivel de intensidad: β = 10 · log(I/I₀), con I₀ = 10⁻¹² W/m². Alternativas: A) 70 dB   B) 100 dB   C) 5 dB   D) 50 dB",
+      "respuesta": "D) 50 dB",
+      "pasos": [
+        "I/I₀ = 10⁻⁷ / 10⁻¹² = 10⁵.",
+        "β = 10 · log 10⁵ = 10 · 5 = 50 dB."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Por una soga avanza una onda a 8 m/s y con 5 Hz. Un lazo amarrado a la soga sube y baja con amplitud 2 cm. ¿Qué distancia recorre el lazo en 5 s? Datos: En un vaivén completo, un punto sube y baja: recorre 4 veces la amplitud. Rapidez de una onda: v = λ · f; período: T = 1/f. Alternativas: A) 8 cm   B) 4 000 cm   C) 100 cm   D) 200 cm",
+      "respuesta": "D) 200 cm",
+      "pasos": [
+        "Con 5 Hz, en 5 s el lazo hace 25 vaivenes; en cada uno recorre 4 · 2 = 8 cm.",
+        "25 · 8 = 200 cm, y sigue en el mismo lugar de la soga."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "La onda de una cuerda de 0,002 kg/m es y = 0,02 · sen(2π · x − 100π · t), en metros y segundos. ¿Con qué tensión está tensa la cuerda? Datos: y = A · sen(k · x − ω · t): k = 2π/λ, ω = 2π · f, v = ω/k. Rapidez en una cuerda tensa: v = √(F/μ). Alternativas: A) 1 250 000 N   B) 2 500 N   C) 5 N   D) 0,1 N",
+      "respuesta": "C) 5 N",
+      "pasos": [
+        "v = ω/k = 100π / 2π = 50 m/s.",
+        "De v = √(F/μ): F = μ · v² = 0,002 · 2 500 = 5 N."
+      ]
+    }
+  ]
+}

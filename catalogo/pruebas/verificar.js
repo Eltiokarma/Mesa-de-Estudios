@@ -746,6 +746,31 @@ const V = {
     const f = (a, b) => a + 2 * b, dentro = f(d.q, d.s);
     return { correcta: f(d.p, dentro), errores: { 'DF-10-cambia-el-orden': f(dentro, d.p), 'DF-12-agrupa-distinto': f(f(d.p, d.q), d.s), 'DF-08-como-suma': d.p + d.q + d.s } };
   },
+  // tp-01 y tp-02 (etapa 18, 22 dic): Trazos de figuras y perímetros, a la reserva. tp-01 rearma la ventana con su cruz
+  // como rejilla de 3 × 3 y empareja los impares por fuerza bruta (Floyd); tp-02 cuenta los bordes de cuadrito sueltos.
+  'tp-01': d => {
+    // La ventana a × b con su cruz: nueve soldaduras en una rejilla de 3 × 3 (fila, columna) y doce tramos.
+    const P = [], T = [];
+    for (let f = 0; f < 3; f++) for (let c = 0; c < 3; c++) P.push([f, c]);
+    const id = (f, c) => f * 3 + c;
+    for (let f = 0; f < 3; f++) for (let c = 0; c < 2; c++) T.push([id(f, c), id(f, c + 1), d.a / 2]);
+    for (let f = 0; f < 2; f++) for (let c = 0; c < 3; c++) T.push([id(f, c), id(f + 1, c), d.b / 2]);
+    const L = T.reduce((s, t) => s + t[2], 0), g = P.map(() => 0), D = P.map((_, i) => P.map((_, j) => (i === j ? 0 : Infinity)));
+    for (const [i, j, l] of T) { g[i]++; g[j]++; D[i][j] = D[j][i] = Math.min(D[i][j], l); }
+    for (let k = 0; k < 9; k++) for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) D[i][j] = Math.min(D[i][j], D[i][k] + D[k][j]);
+    const par = S => { if (!S.length) return 0; let m = Infinity; for (let k = 1; k < S.length; k++) m = Math.min(m, D[S[0]][S[k]] + par(S.filter((_, x) => x !== 0 && x !== k))); return m; };
+    const imp = g.map((x, i) => (x % 2 ? i : -1)).filter(i => i >= 0), ini = id(0, 0), fin = id(2, 2);
+    const fijos = imp.concat([ini, fin].filter(x => !imp.includes(x))).filter(x => !(imp.includes(x) && (x === ini || x === fin)));
+    let libre = Infinity; for (let i = 0; i < imp.length; i++) for (let j = i + 1; j < imp.length; j++) libre = Math.min(libre, par(imp.filter((_, k) => k !== i && k !== j)));
+    return { correcta: L + par(fijos), errores: { 'TP-17-sin-repetir': L, 'TP-16-extremos-libres': L + libre, 'TP-18-repite-todo': 2 * L } };
+  },
+  'tp-02': d => {
+    // n fichas de a × b (a el lado largo) pegadas en fila por sus lados de b: se cuentan los bordes de cuadrito sueltos.
+    const vistos = new Map();
+    for (let k = 0; k < d.n; k++) for (let i = 0; i < d.a; i++) for (let j = 0; j < d.b; j++) for (const e of [`h${k * d.a + i},${j}`, `h${k * d.a + i},${j + 1}`, `v${k * d.a + i},${j}`, `v${k * d.a + i + 1},${j}`]) vistos.set(e, (vistos.get(e) || 0) + 1);
+    const P = [...vistos.values()].filter(x => x === 1).length, suelto = d.n * 2 * (d.a + d.b);
+    return { correcta: P, errores: { 'TP-04-sin-restar': suelto, 'TP-04-resta-una-vez': suelto - (d.n - 1) * d.b, 'TP-01-area': d.n * d.a * d.b } };
+  },
   // tg-01 y tg-02 (reserva, 10 dic, etapa 16: «Tablas, gráficos y suficiencia de datos»). Sin motor: los aprobados se
   // cuentan alumno por alumno y los empates se buscan probando cuántos partidos, de todas las parejas, repartieron 2 puntos.
   'tg-01': d => {
@@ -961,8 +986,8 @@ const V = {
     return { correcta: r.valor, errores: { 'AL9-modulo-suma-partes': e.sumaPartes.num.re, 'CX10-raiz-de-la-suma': e.raizDeSuma.num.re, 'CX11-sin-raiz': e.sinRaiz.num.re } }; },
   'cx-02': d => { const r = motor('numeros-complejos').potenciaI({ n: d.n }), e = r.errores;
     return { correcta: r.texto, errores: { 'CX2-i-cubo-es-i': e.cicloTres.texto, 'CX3-usa-el-cociente': e.cociente.texto, 'CX4-ciclo-corrido': e.corrido.texto } }; },
-  're-01': d => { const r = motor('numeros-reales').absoluto({ a: d.a, op: '≤', r: d.r }), e = r.errores;
-    return { correcta: r.texto, errores: { 'AL22-quitar-las-barras': e.sinBarras.texto, 'NR5-dentro-por-fuera': e.alReves.texto, 'NR6-distancia-desde-menos-a': e.otroCentro.texto } }; },
+  're-01': d => { const r = motor('numeros-reales').operar({ A: d.A, B: d.B, op: 'diferencia' }), e = r.errores;
+    return { correcta: r.texto, errores: { 'NR3-diferencia-como-interseccion': e.comoInterseccion.texto, 'NR4-deja-el-extremo-que-b-quita': e.corchetes.texto, 'NR3-diferencia-al-reves': e.alReves.texto } }; },
   're-02': d => { const r = motor('numeros-reales').imagen({ A: d.A, f: { tipo: 'afin', k: d.k, t: d.t } }), e = r.errores;
     return { correcta: r.texto, errores: { 'AL20-no-invertir-con-negativo': e.sinVoltear.texto, 'NR20-ordena-sin-voltear-corchetes': e.corchetesSinVoltear.texto, 'NR22-olvida-sumar': e.sinSumar.texto } }; },
   'po-01': d => { const r = motor('polinomios').teoremaResto({ coefs: d.coefs, divisor: d.divisor }), e = r.errores;
@@ -1398,6 +1423,15 @@ const V = {
     const E = (Math.sin(R(d.p)) - Math.sin(R(d.q))) / (Math.cos(R(d.p)) + Math.cos(R(d.q)));
     if (Math.abs(E - Math.tan(R(h))) > 1e-9) throw new Error('el cociente no es la tangente de la semidiferencia');
     return { correcta: `tan ${h}°`, errores: { 'TT2-semidiferencia-por-semisuma': `tan ${(d.p + d.q) / 2}°`, 'TT4-no-divide-entre-2': `tan ${d.p - d.q}°`, 'TT3-cot-por-tan': `cot ${h}°` } }; },
+  // tob-01 y tob-02 (reserva, 23 dic, Etapa 18: «Triángulos oblicuángulos»). Cuentas aparte, sin el generador: tob-01 con
+  // Math.cos de 120°; tob-02 pone el triángulo en coordenadas (B en el origen, C en (a, 0)), corta las dos rectas que salen
+  // de B y de C con sus tangentes (convención del examen: tan 37° = 3/4, tan 53° = 4/3) y lee la altura como la ordenada de A.
+  'tob-01': d => { const lado = s => Math.sqrt(d.b ** 2 + d.c ** 2 - 2 * s * d.b * d.c * Math.cos(d.A * PI / 180));
+    return { correcta: lado(1), errores: { 'TR24-signo': lado(-1), 'TR24-sin-termino': lado(0), 'suma-de-lados': d.b + d.c } }; },
+  'tob-02': d => { const tan = g => ({ 37: 3 / 4, 53: 4 / 3, 45: 1 })[g], sen = g => ({ 37: 3 / 5, 53: 4 / 5 })[g];
+    // A está en y = x · tan B y en y = (a − x) · tan C: x = a · tan C / (tan B + tan C).
+    const x = d.a * tan(d.C) / (tan(d.B) + tan(d.C)), h = x * tan(d.B);
+    return { correcta: h, errores: { 'ALT-MITAD': d.a / 2, 'ALT-MEDIO': d.a / 2 * tan(d.B), 'ALT-HIPOTENUSA': d.a * sen(d.B) } }; },
 
   // lp-01 y lp-02 (reserva, 10 dic, Etapa 17: «Lógica proposicional»; las formas ya tienen 10 pares). Ítems de la práctica
   // logica-practica, verificados aquí sin su motor: lp-01 lee la fórmula con un analizador propio y recorre las 8 filas;
@@ -1421,6 +1455,23 @@ const V = {
       if (!impar) pares++;
     }
     return { correcta: contra, errores: { 'LP-olvida-que-1-no-es-primo': uno, 'LP-antecedente-falso-tambien-falla': contra + pares, 'LP-cuenta-los-que-cumplen': cumplen } };
+  },
+
+  // cj-01 y cj-02 (reserva, 22 dic, Etapa 18: «Conjuntos»). Ítems de la práctica conjuntos-practica, verificados aquí sin
+  // su motor: cj-01 arma las ocho regiones desde el centro y cuenta a cada persona según en cuántos grupos está; cj-02 llena
+  // las cuatro casillas de la tabla de Carroll y comprueba que filas y columnas sumen sus totales.
+  'cj-01': d => {
+    const ab = d.pab - d.x, ac = d.pac - d.x, bc = d.pbc - d.x;
+    if (Math.min(ab, ac, bc) < 0) throw new Error('una pareja tiene menos que el centro');
+    const enDos = [ab, ac, bc].reduce((a, b) => a + b, 0), enTres = d.x;
+    return { correcta: enDos, errores: { 'CJ-parejas-con-el-centro': d.pab + d.pac + d.pbc, 'CJ-exactamente-como-al-menos': enDos + enTres, 'CJ-una-sola-pareja': ab } };
+  },
+  'cj-02': d => {
+    // Filas: con la característica 1 (H) o sin ella; columnas: con la característica 2 (S) o sin ella.
+    const t = [[d.hs, d.H - d.hs], [d.S - d.hs, 0]];
+    t[1][1] = d.T - t[0][0] - t[0][1] - t[1][0];
+    if (t.flat().some(x => x < 0) || t[0][0] + t[1][0] !== d.S || t[1][0] + t[1][1] !== d.T - d.H) throw new Error('la tabla no cierra');
+    return { correcta: t[1][1], errores: { 'CJ-carroll-casilla-vecina': t[1][0], 'CJ-carroll-otra-fila': t[0][1], 'CJ-carroll-olvida-una-condicion': d.T - d.S } };
   },
 
   // cp-01 y cp-02: coordenadas-polares (reserva).
@@ -1729,6 +1780,27 @@ const V = {
     let x = null;
     for (let dia = 0; dia <= 30 * 24 && x === null; dia++) if (d.V1 * (d.t1 * 30 - dia) + d.V2 * (d.t2 * 30 - dia) === 0) x = dia / 30;
     return { correcta: x, errores: { 'promedia-los-plazos': (d.t1 + d.t2) / 2, 'suma-los-plazos': d.t1 + d.t2, 'plazo-de-la-letra-mayor': d.V1 > d.V2 ? d.t1 : d.t2 } };
+  },
+
+  // arl-01 y arl-02 (reserva, 22 dic, Etapa 18: «Áreas y líneas notables»). Ítems de la práctica trig-areas, verificados
+  // sin su generador: el triángulo se arma con coordenadas y el área sale del cordón (shoelace); el inradio, de la distancia
+  // del incentro (promedio de los vértices pesado por los lados opuestos) a un lado; el circunradio, del circuncentro.
+  'arl-01': d => {
+    // Isósceles: A en el origen, B y C a distancia l, con el ángulo en A = 180 − 2B entre ellas.
+    const A = 180 - 2 * d.B, ang = g => g * PI / 180, P = [[0, 0], [d.l, 0], [d.l * Math.cos(ang(A)), d.l * Math.sin(ang(A))]];
+    const S = Math.abs(P.reduce((s, p, i) => { const q = P[(i + 1) % 3]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
+    const conSeno = g => d.l * d.l * Math.sin(ang(g)) / 2;
+    // Texto como lo escribe el examen: k√3 si el valor es un entero por √3, o el entero.
+    const txt = v => { const k = v / Math.sqrt(3); return (Math.abs(k - Math.round(k)) < 1e-9 ? `${Math.round(k)}√3` : `${Math.round(v)}`) + ' cm²'; };
+    return { correcta: txt(S), errores: { 'ARL-NO-COMPRENDIDO': txt(conSeno(d.B)), 'ARL-SIN-MITAD': txt(2 * S), TR25: txt(d.l * d.l / 2) } };
+  },
+  'arl-02': d => {
+    // B en el origen, C en (a, 0); A por los dos círculos de radios c (desde B) y b (desde C).
+    const x = (d.a * d.a + d.c * d.c - d.b * d.b) / (2 * d.a), y = Math.sqrt(d.c * d.c - x * x), A = [x, y], B = [0, 0], C = [d.a, 0];
+    const S = d.a * y / 2, P = d.a + d.b + d.c;
+    const I = [(d.a * A[0] + d.b * B[0] + d.c * C[0]) / P, (d.a * A[1] + d.b * B[1] + d.c * C[1]) / P], r = I[1];
+    const ox = d.a / 2, oy = (x * x + y * y - d.a * x) / (2 * y), R = Math.hypot(ox, oy);
+    return { correcta: r, errores: { 'T-SEM': S / P, 'ARL-CIRCUNRADIO': R, 'ARL-RADIO-INVERTIDO': (P / 2) / S } };
   },
   // qui-32 y qui-33 (23 dic, tanda B2: «Funciones orgánicas»; reserva: las formas ya tienen 10 pares). Se resuelven con el
   // lector de fórmulas de las pruebas de la práctica (valencias y vecinos), no con el motor que arma sus casos.

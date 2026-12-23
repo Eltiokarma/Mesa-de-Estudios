@@ -43,3 +43,37 @@ test('sin NaN ni colores fijos; texto de 14 o más; alto fijo; puro', () => {
 });
 
 test('alt cuenta las zonas', () => assert.match(P.alt(DOS), /zona A∩B: 3/));
+
+test('el rótulo de afuera queda dentro del universo, separado del borde, y los de «solo A» y «solo B» no tocan al otro aro', () => {
+  // Lector en frío de Conjuntos (etapa 18): «1; 5; 7» salía montado sobre el borde y el «8» de «2; 4; 8» tocaba el aro B.
+  for (const d of [DOS, TRES]) {
+    const s = P.dibujar(Object.assign({}, d, { regiones: Object.assign({}, d.regiones, { '': '(A ∪ B)′' }) }), { paso: 1 });
+    const m = s.match(/<text[^>]*x="([\d.]+)"[^>]*y="([\d.]+)"[^>]*text-anchor="end"[^>]*>\(A ∪ B\)′<|<text[^>]*text-anchor="end"[^>]*x="([\d.]+)"[^>]*y="([\d.]+)"[^>]*>\(A ∪ B\)′</);
+    assert.ok(m, 'el rótulo de afuera está');
+    const x = +(m[1] || m[3]), y = +(m[2] || m[4]);
+    assert.ok(y <= 238 - 4 - 10, `línea de base ${y}: a 10 o más del borde de abajo`);
+    assert.ok(x <= 320 - 4 - 10, `fin del texto ${x}: a 10 o más del borde derecho`);
+    assert.equal(P.geometria(d).zona(x, y), '', 'cae fuera de los aros');
+  }
+  const geo = P.geometria(DOS), [ca, cb] = [[124, 124], [196, 124]];
+  // Un rótulo de 56 de ancho («2; 4; 8» a 14 px) centrado en «solo A» no llega al aro B, ni el de «solo B» al aro A.
+  assert.ok(geo.centro.A[0] + 28 < cb[0] - 74 - 2, `solo A termina en ${geo.centro.A[0] + 28}`);
+  assert.ok(geo.centro.B[0] - 28 > ca[0] + 74 + 2, `solo B empieza en ${geo.centro.B[0] - 28}`);
+  assert.equal(geo.zona(...geo.centro.A), 'A'); assert.equal(geo.zona(...geo.centro.B), 'B');
+});
+
+test('ningún punto del resaltado queda debajo de un rótulo, y la zona sigue punteada', () => {
+  // Lector en frío de Conjuntos: los puntos violeta pasaban por encima de «2; 4; 8», «6» y «ninguno: 9».
+  const d = { conjuntos: DOS.conjuntos, regiones: { A: '2; 4; 8', AB: '6', B: '3; 9', '': 'ninguno: 9' } };
+  for (const resalta of [['A', 'AB', 'B'], [''], ['AB']]) for (const e of [{ resalta }, { fantasma: { resalta } }]) {
+    const s = P.dibujar(d, e), geo = P.geometria(d);
+    const pts = [...s.matchAll(/<circle cx="(\d+)" cy="(\d+)" r="2(?:\.2)?" fill="(?:var\(--c-d\)|none)"/g)].map(m => [+m[1], +m[2]]);
+    assert.ok(pts.length > 10, `quedan puntos (${pts.length}) en ${resalta}`);
+    for (const r of P.rotulos(d, geo, 0)) {
+      const [x0, x1, y0, y1] = P.caja(r);
+      for (const [x, y] of pts) assert.ok(!(x > x0 && x < x1 && y > y0 && y < y1), `punto (${x}, ${y}) bajo «${r.t}»`);
+    }
+  }
+  // Sin resaltado, el dibujo no cambia por esto; con él, hay menos puntos que antes solo donde hay texto.
+  assert.equal(P.dibujar(d, {}), P.dibujar(d, {}));
+});
