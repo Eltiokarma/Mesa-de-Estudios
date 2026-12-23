@@ -603,6 +603,27 @@
     // la nueva le queda por hacer.
     { u: 'aritmetica.logica-proposicional', p: 'prediccionLP', e: 'estudiadaLP',
       cambian: ['conectivos', 'condicional', 'tautologia', 'de-morgan', 'cuantificadores'], antes: ['conectivos', 'condicional', 'tautologia', 'de-morgan', 'cuantificadores'] },
+    // Etapa 18 (22 dic): Números reales conservó orden (con otra Predice), intervalos y acotados (misma pregunta y mismos
+    // ids de opción, con la notación ⟨a; b⟩); perdió tabla-operacion (la enseña Diagramas de flujo) y sumó notacion y
+    // acotar (docs/etapa18/propuesta-algebra.md). Quien terminó las cuatro de antes conserva «Ya la estudié».
+    { u: 'algebra.numeros-reales', p: 'prediccionNRE', e: 'estudiadaNRE',
+      cambian: ['orden'], antes: ['orden', 'intervalos', 'acotados', 'tabla-operacion'] },
+    // Etapa 18 (22 dic): Conjuntos conservó sus cinco ids (pertenencia, operaciones, conteo, potencia y cartesiano), los
+    // cinco con otra Predice, y sumó tres-grupos (docs/etapa18/propuesta-aritmetica.md). Quien terminó las cinco de antes
+    // conserva «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'aritmetica.conjuntos', p: 'prediccionCJ', e: 'estudiadaCJ',
+      cambian: ['pertenencia', 'operaciones', 'conteo', 'potencia', 'cartesiano'], antes: ['pertenencia', 'operaciones', 'conteo', 'potencia', 'cartesiano'] },
+    // Etapa 18 (22 dic): Trazos de figuras y perímetros conservó un-solo-trazo, recorrido-minimo, deslizar-lados y
+    // arcos-que-suman, los cuatro con otra Predice, y sumó extremos-fijos y piezas-juntas
+    // (docs/etapa18/propuesta-razonamiento-matematico.md, decisión 2). Quien terminó las cuatro de antes conserva «Ya la
+    // estudié»; las dos nuevas le quedan por hacer.
+    { u: 'razonamiento-matematico.trazos-y-perimetros', p: 'prediccionTYP', e: 'estudiadaTYP',
+      cambian: ['un-solo-trazo', 'recorrido-minimo', 'deslizar-lados', 'arcos-que-suman'], antes: ['un-solo-trazo', 'recorrido-minimo', 'deslizar-lados', 'arcos-que-suman'] },
+    // Etapa 18 (23 dic): Triángulos oblicuángulos conservó sus cinco ids (ley-de-senos, caso-ambiguo, ley-de-cosenos,
+    // proyecciones-tangentes y rumbos), los cinco con otra Predice, y sumó que-ley (docs/etapa18/propuesta-trigonometria.md).
+    // Quien terminó las cinco de antes conserva «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'trigonometria.triangulos-oblicuangulos', p: 'prediccionTOB', e: 'estudiadaTOB',
+      cambian: ['ley-de-senos', 'caso-ambiguo', 'ley-de-cosenos', 'proyecciones-tangentes', 'rumbos'], antes: ['ley-de-senos', 'caso-ambiguo', 'ley-de-cosenos', 'proyecciones-tangentes', 'rumbos'] },
   ];
   // Borra, una sola vez (su marca), las predicciones guardadas sin huella de las ideas que se rehicieron con otra
   // predicción y conservaron su id. Las que traen huella (prediccionDe) las revisa la app al abrir la idea.
