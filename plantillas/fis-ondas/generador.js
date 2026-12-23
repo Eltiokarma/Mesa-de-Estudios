@@ -17,7 +17,7 @@
  *   ondas-estacionarias   fundamental (1) f₁ = v/(2L) · modo (2) fₙ con n vientres · tensionModo (3) F desde L, μ, n y f
  *   intensidad-decibeles  nivel (1) β desde I · distancia (2) β a otra distancia · fuentes (3) N fuentes iguales
  *
- * Colores (los de la unidad): v e I naranja, λ y β violeta, f carmín, y, A, L y r turquesa; T, F y μ sin color.
+ * Colores (los de la unidad): v e I naranja, λ y β violeta, f carmín, y, A y r turquesa; L, T, F y μ sin color (L en tinta, como en la unidad).
  * Ninguna explicación nombra una letra de alternativa. Datos (contrato, punto 13): la fórmula de cada idea y las
  * equivalencias; nunca la respuesta. Errores: códigos ON*, OND-* y SO-* de la unidad, hipótesis de diseño descritas en
  * docs/investigacion/momento-gravitacion-ondas-ideas-erroneas.md («Ondas mecánicas, etapa 18»).
@@ -49,7 +49,7 @@
   };
 
   const VARS = { v: { nombre: 'la rapidez de la onda', color: 'o' }, lam: { nombre: 'la longitud de onda', color: 'f' }, f: { nombre: 'la frecuencia', color: 'h' },
-    y: { nombre: 'la altura de cada punto', color: 'i' }, A: { nombre: 'la amplitud', color: 'i' }, L: { nombre: 'el largo de la cuerda', color: 'i' },
+    y: { nombre: 'la altura de cada punto', color: 'i' }, A: { nombre: 'la amplitud', color: 'i' },
     r: { nombre: 'la distancia a la fuente', color: 'i' }, I: { nombre: 'la intensidad', color: 'o' }, b: { nombre: 'el nivel de intensidad', color: 'f' } };
   const e = (id, valor, explicar, texto) => ({ id, valor, explicar, texto });
 
@@ -134,7 +134,7 @@
     const d = rng.elegir([6, 8, 9, 12, 15, 18, 20, 24, 30]), vv = rng.elegir([2, 3, 4, 5, 6, 8, 10, 12]), t = d / vv;
     if (!exacto(t)) return null;
     return {
-      enunciado: ['Ana da un tirón a una soga tensa de ', v('L', `${d} m`), ', y el pulso corre por ella a ', v('v', `${vv} m/s`), '.'],
+      enunciado: ['Ana da un tirón a una soga tensa de ', `${d} m`, ', y el pulso corre por ella a ', v('v', `${vv} m/s`), '.'],
       pregunta: ['¿Cuánto tarda el pulso en llegar al otro extremo?'], datos: [D.rapidez], correcta: t, fmt: u('s'), unidad: 's',
       errores: [
         e('OND-MULTIPLICA', d * vv, x => `Usar la distancia y la rapidez está bien, pero el tiempo es distancia entre rapidez. Multiplicando sale ${x}.`),
@@ -208,16 +208,18 @@
     };
   }
   const MEDIOS = [['el aire', 340], ['el agua', 1500], ['el acero', 5000], ['el aire caliente', 350], ['el vidrio', 4500]];
+  // «a el» y «de el» se contraen: «pasa al acero», «la del acero».
+  const a_ = m => (m.startsWith('el ') ? `al ${m.slice(3)}` : `a ${m}`), de_ = m => (m.startsWith('el ') ? `del ${m.slice(3)}` : `de ${m}`);
   function cambioMedio(rng) {
     const [m1, v1] = rng.elegir(MEDIOS), [m2, v2] = rng.elegir(MEDIOS), fr = rng.elegir([100, 200, 250, 500, 1000]);
     if (m1 === m2) return null;
     const l1 = v1 / fr, l2 = v2 / fr;
     if (!exacto(l1) || !exacto(l2)) return null;
     return {
-      enunciado: ['Un diapasón hace sonar ', v('f', `${fr} Hz`), ` en ${m1}, donde el sonido va a ${v1} m/s y su `, v('lam', 'longitud de onda'), ` es ${f(l1)} m. El sonido pasa a ${m2}, donde va a ${v2} m/s.`],
+      enunciado: ['Un diapasón hace sonar ', v('f', `${fr} Hz`), ` en ${m1}, donde el sonido va a ${v1} m/s y su `, v('lam', 'longitud de onda'), ` es ${f(l1)} m. El sonido pasa ${a_(m2)}, donde va a ${v2} m/s.`],
       pregunta: ['¿Qué ', v('lam', 'longitud de onda'), ` tiene en ${m2}?`], datos: [D.vlf, D.medio], correcta: l2, fmt: u('m'), unidad: 'm',
       errores: [
-        e('OND-IGUAL', l1, x => `Que la frecuencia siga igual está bien, pero la rapidez cambió, y con ella λ. ${x} es la de ${m1}.`),
+        e('OND-IGUAL', l1, x => `Que la frecuencia siga igual está bien, pero la rapidez cambió, y con ella λ. ${x} es la ${de_(m1)}.`),
         e('OND-RAZON-INV', l1 * v1 / v2, x => `Usar la razón de rapideces está bien, pero al revés: más rápido, crestas más separadas. Así sale ${x}.`),
         e('OND-INVIERTE', fr / v2, x => `Usar la rapidez nueva está bien, pero λ es v entre f, no f entre v. Al revés sale ${x}.`),
       ],
@@ -296,7 +298,7 @@
     const mu = mg / 1000 / L, vv = Math.sqrt(F / mu);
     if (!exacto(mu, 4) || !exacto(vv) || vv < 10 || vv > 400) return null;
     return {
-      enunciado: ['Una cuerda de ', v('L', `${f(L)} m`), ` y ${mg} g se tensa con ${F} N.`],
+      enunciado: ['Una cuerda de ', `${f(L)} m`, ` y ${mg} g se tensa con ${F} N.`],
       pregunta: ['¿Con qué ', v('v', 'rapidez'), ' corre una onda por ella?'], datos: [D.cuerda, D.mu, D.gramo], correcta: vv, fmt: u('m/s'), unidad: 'm/s',
       errores: [
         e('OND-GRAMOS', Math.sqrt(F / (mg / L)), x => `Dividir la masa entre el largo está bien, pero la masa va en kilogramos. Con ${mg} g sin pasar sale ${x}.`),
@@ -329,7 +331,7 @@
     const L = rng.elegir([0.25, 0.4, 0.5, 0.8, 1, 1.2, 1.5, 2]), vv = rng.elegir([80, 100, 160, 200, 240, 300, 400]), f1 = vv / (2 * L);
     if (!exacto(f1) || (L === 0.6 && vv === 120)) return null;
     return {
-      enunciado: ['Una cuerda de ', v('L', `${f(L)} m`), ', fija en sus dos extremos, lleva ondas a ', v('v', `${vv} m/s`), '.'],
+      enunciado: ['Una cuerda de ', `${f(L)} m`, ', fija en sus dos extremos, lleva ondas a ', v('v', `${vv} m/s`), '.'],
       pregunta: ['¿Cuál es su ', v('f', 'frecuencia fundamental'), ', con un solo vientre?'], datos: [D.estac], correcta: f1, fmt: u('Hz'), unidad: 'Hz',
       errores: [
         e('OND-SIN-DOS', vv / L, x => `Dividir la rapidez entre el largo está bien, pero un vientre es media onda: λ = 2L. Sin el 2 sale ${x}.`),
@@ -344,7 +346,7 @@
     const L = rng.elegir([0.4, 0.5, 0.75, 1, 1.5, 2]), vv = rng.elegir([60, 100, 150, 200, 300]), n = rng.elegir([2, 3, 4, 5]), fn = n * vv / (2 * L);
     if (!exacto(fn) || (L === 0.6 && vv === 120)) return null;
     return {
-      enunciado: ['Una cuerda de ', v('L', `${f(L)} m`), ', fija en sus dos extremos, lleva ondas a ', v('v', `${vv} m/s`), `. Vibra con ${n} vientres.`],
+      enunciado: ['Una cuerda de ', `${f(L)} m`, ', fija en sus dos extremos, lleva ondas a ', v('v', `${vv} m/s`), `. Vibra con ${n} vientres.`],
       pregunta: ['¿Con qué ', v('f', 'frecuencia'), ' vibra?'], datos: [D.estac], correcta: fn, fmt: u('Hz'), unidad: 'Hz',
       errores: [
         e('OND-SIN-DOS', n * vv / L, x => `Multiplicar por n está bien, pero cada vientre es media onda: falta el 2 de 2L. Sin él sale ${x}.`),
@@ -360,7 +362,7 @@
     const vv = 2 * L * fr / n, F = mu * vv * vv;
     if (!exacto(vv) || !exacto(F, 3) || F < 1 || F > 2000 || (L === 0.6 && vv === 120)) return null;
     return {
-      enunciado: ['Una cuerda de ', v('L', `${f(L)} m`), ` y ${f(mu, 3)} kg/m, fija en sus dos extremos, vibra con ${n === 1 ? 'un vientre' : `${n} vientres`} a `, v('f', `${fr} Hz`), '.'],
+      enunciado: ['Una cuerda de ', `${f(L)} m`, ` y ${f(mu, 3)} kg/m, fija en sus dos extremos, vibra con ${n === 1 ? 'un vientre' : `${n} vientres`} a `, v('f', `${fr} Hz`), '.'],
       pregunta: ['¿Con qué tensión está tensa?'], datos: [D.estac, D.cuerda], correcta: F, fmt: u('N', 3), unidad: 'N',
       errores: [
         n > 1 ? e('OND-FUNDAMENTAL', mu * (2 * L * fr) ** 2, x => `F = μ · v² está bien, pero con ${n} vientres λ = 2L/${n}, no 2L. Sin dividir entre ${n} sale ${x}.`)
@@ -381,7 +383,7 @@
       pregunta: ['¿Cuál es su ', v('b', 'nivel de intensidad'), '?'], datos: [D.beta], correcta: b, fmt: u('dB', 0), unidad: 'dB',
       errores: [
         e('SO-SIN-DIEZ', ex + 12, x => `El logaritmo está bien, pero falta multiplicar por 10. Sin el 10 sale ${x}.`),
-        e('SO-SIN-UMBRAL', -10 * ex, x => `El 10 · log está bien, pero antes se divide entre el umbral, ${diez(-12)} W/m². Sin él sale ${x}.`),
+        e('SO-SIN-UMBRAL', -10 * ex, x => `El 10 · log está bien, pero antes se divide entre el umbral, ${diez(-12)} W/m². Sin él, y sin el signo del exponente, sale ${x}.`),
         e('SO-VEINTE', 20 * (ex + 12), x => `Dividir entre el umbral está bien, pero el nivel va con 10 · log, no con 20 · log. Con 20 sale ${x}.`),
       ],
       solucion: [[`I/I₀ = ${diez(ex)} / ${diez(-12)} = ${diez(ex + 12)}.`], [v('b', `β = 10 · log ${diez(ex + 12)} = 10 · ${ex + 12} = ${b} dB`), '.']],
@@ -397,7 +399,7 @@
       pregunta: ['¿Qué ', v('b', 'nivel'), ' llega a ', v('r', `${r2} m`), '?'], datos: k === 2 ? [D.beta, D.esfera, D.log] : [D.beta, D.esfera], correcta: b2, fmt: u('dB', 0), unidad: 'dB',
       errores: [
         e('SO-UNO-SOBRE-R', b1 - baja / 2, x => `Que el nivel baje está bien, pero la intensidad va con 1/r², no con 1/r. Con 1/r sale ${x}.`),
-        e('SO-PROPORCION', b1 / k, x => `Que el nivel baje está bien, pero los decibeles no se dividen entre ${k}: es la intensidad la que baja ${k * k} veces. Dividiendo los dB sale ${x}.`),
+        e('SO-PROPORCION', b1 / k, x => `Que el nivel baje está bien, pero los decibeles no se dividen entre ${k}: es la intensidad la que baja ${k * k} veces. Dividiendo los dB sale ${x}.`, `${f(b1 / k, 1)} dB`),
         e('SO-IGUAL', b1, x => `${x} supone que el nivel no cambia; lejos llega menos energía por metro cuadrado, y el nivel baja.`),
       ],
       solucion: [[`A ${k} veces la distancia, la intensidad es ${k * k} veces menor.`], [`El nivel baja 10 · log ${k * k} ${k === 2 ? '≈' : '='} ${f(baja, 0)} dB: `, v('b', `β ${k === 2 ? '≈' : '='} ${b1} − ${f(baja, 0)} = ${f(b2, 0)} dB`), '.']],
