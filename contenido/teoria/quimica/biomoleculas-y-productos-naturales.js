@@ -140,12 +140,21 @@
 
   // ---------- Idea 1: unir azúcares suelta agua ----------
   // Cambia: cuántas glucosas se unen · Permanece: 180 por glucosa, 18 por agua · Progresa: n bloques, n − 1 enlaces,
-  // n − 1 aguas · Se reserva: dos azúcares de otra masa (xilosa) · Debe verse: un agua bajo cada enlace.
+  // n − 1 aguas · Se reserva: cortar una cadena con agua (xilosa) · Debe verse: un agua bajo cada enlace.
   const GLU = MP.AZUCAR.glucosa.M, AGUA = MP.AGUA, XIL = MP.AZUCAR.xilosa.M;
   const masaPoli = n => MP.masaCadena(GLU, n);
   const azucarViva = val => mol(cadenaViva(Array(Math.round(val.n)).fill('Glc'), val.t));
-  const parXil = extra => mol(Object.assign(cadena(['Xil', 'Xil'], { aguas: false, paso: 2.4 }), { textos: [{ x: 0, y: 0.95, t: `${XIL} u`, color: 'o' }, { x: 2.4, y: 0.95, t: `${XIL} u`, color: 'o' }, { x: 1.2, y: -0.7, t: 'enlace', color: 'd' },
-    { x: 1.2, y: 1.95, t: 'Xil: xilosa, C₅H₁₀O₅' }, ...extra] }));
+  // La Predice (segunda auditoría, 23 dic): cortar una cadena, que ni «Lee», ni el juego ni las mesas muestran. Antes: seis
+  // xilosas en fila. Después: dos trozos de tres, con el agua que entró en el corte. Las masas se recalculan en la prueba.
+  const seisXil = cortada => {
+    const paso = 1.3, hueco = cortada ? 0.9 : 0;
+    const c = cortada ? juntar(cadena(rep('Xil', 3), { aguas: false, paso, pref: 'a' }), cadena(rep('Xil', 3), { aguas: false, paso, pref: 'b', x0: 3 * paso + hueco }))
+      : cadena(rep('Xil', 6), { aguas: false, paso });
+    const medio = (5 * paso + hueco) / 2;
+    c.textos = cortada ? [{ x: medio, y: -0.85, t: '+ H₂O', color: 'h' }, { x: medio, y: 1.05, t: `${MP.masaCadena(XIL, 6)} + ${AGUA} = ${2 * MP.masaCadena(XIL, 3)} u`, color: 'o' }] : [];
+    c.textos.push({ x: medio, y: cortada ? 2.0 : 1.05, t: 'Xil: xilosa' });
+    return mol(Object.assign(c, { escala: 30, alto: 150 }));
+  };
   const DGlc = MP.DAzucar(MP.AZUCAR.glucosa), promedio = n => f(masaPoli(n) / n, 1);
   const EJEMPLOS_AZU = [
     ej(1, 'La maltosa', 'La maltosa se forma cuando dos glucosas se unen con un enlace glucosídico. ¿Cuántas moléculas de agua salen?', [D.enlGluc], ['Entre dos azúcares hay una sola unión, y en cada unión sale un agua.'], 'Sale 1 molécula de agua.', filaDe(rep('Glc', 2))),
@@ -178,7 +187,7 @@
     actividad: 'alargar una cadena de glucosas y contar sus enlaces, sus aguas y su masa.',
     temas: ['Carbohidratos'],
     pieza: 'quim-molecula',
-    // Lee: contexto y vocabulario. No dice qué pasa con la masa al unir (eso se predice con la xilosa).
+    // Lee: contexto y vocabulario. No dice qué pasa con la masa al unir ni al cortar (cortar es lo que se predice).
     lee: {
       tarjetas: [
         { titulo: 'Azúcares de todos los días', texto: 'El azúcar de mesa, el almidón de la papa y del chuño, y la celulosa de las plantas están hechos de azúcares simples unidos entre sí. A todos ellos se les llama carbohidratos.' },
@@ -204,19 +213,19 @@
         mover: (pt, val) => ({ n: cercana([1, 2, 3, 4, 5, 6], v => sobre(azucarViva(v), `u${v.n - 1}`), pt, val, 'n') }) }],
     },
     predice: {
-      pregunta: ['La xilosa es un azúcar que abunda en la madera. Dos xilosas sueltas se unen con un enlace glucosídico. ¿Cuál es la masa molecular ', MV, ' de la molécula que se forma?'],
-      datos: [`Xilosa, C₅H₁₀O₅: ${XIL} u`, D.agua],
-      voz: 'Piensa qué entra y qué sale cuando se unen.',
+      pregunta: 'Una cadena abierta de seis xilosas se calienta en agua con una enzima y se parte en dos cadenas de tres. ¿Qué pasa con la masa total: la de los dos trozos juntos comparada con la de la cadena entera?',
+      datos: ['Xil: xilosa, un azúcar que abunda en la madera', D.agua],
+      voz: 'Piensa qué hace falta para cortar un enlace.',
       opciones: [
-        { id: 'c', texto: `${2 * XIL - AGUA} u`, correcta: true },
-        { id: 'suma', texto: `${2 * XIL} u`, error: 'BMH5', siFuera: 'Sumaste bien las dos xilosas. Sería así si se juntaran sin perder nada, pero en la unión sale una molécula de agua.' },
-        { id: 'mas', texto: `${2 * XIL + AGUA} u`, error: 'BM9', siFuera: 'Es cierto que el agua cuenta. Pero sale de la unión, así que su masa se resta.' },
-        { id: 'doble', texto: `${2 * XIL - 2 * AGUA} u`, error: 'QM-DOS-AGUAS', siFuera: 'Es cierto que se resta agua. Restaste dos, una por azúcar, y una sola unión suelta una sola agua.' },
+        { id: 'c', texto: `Sube ${AGUA} u: en el corte entra un agua`, correcta: true },
+        { id: 'igual', texto: 'No cambia: son las mismas seis xilosas', error: 'BM9', siFuera: 'Es cierto que siguen siendo seis xilosas. Pero el enlace no se corta solo: lo corta una molécula de agua, que queda repartida entre los dos trozos.' },
+        { id: 'baja', texto: `Baja ${AGUA} u: al cortar sale un agua`, error: 'BM9', siFuera: 'Es cierto que hay un agua de por medio. Salió cuando el enlace se formó; para cortarlo tiene que volver a entrar.' },
+        { id: 'doble', texto: `Sube ${2 * AGUA} u: entra un agua por cada trozo`, error: 'BMH6', siFuera: 'Es cierto que entra agua. Pero entra una por cada enlace cortado, y para dejar dos trozos se cortó uno solo.' },
       ],
-      dibujo: parXil([]),
-      revelar: parXil([{ x: 1.2, y: 0.8, t: 'H₂O', color: 'h' }, { x: 1.2, y: 2.9, t: `${XIL} + ${XIL} − ${AGUA} = ${2 * XIL - AGUA} u`, color: 'o' }]),
-      coincide: `Coincide: se unen dos xilosas, sale un agua y quedan ${2 * XIL - AGUA} u.`,
-      noCoincide: `Al unirse sale un agua: ${XIL} + ${XIL} − ${AGUA} = ${2 * XIL - AGUA} u.`,
+      dibujo: seisXil(false),
+      revelar: seisXil(true),
+      coincide: `Coincide: para cortar el enlace entra un agua, y los dos trozos juntos pesan ${AGUA} u más.`,
+      noCoincide: `Cortar un enlace gasta un agua, que queda repartida entre los dos trozos: juntos pesan ${AGUA} u más que la cadena.`,
     },
     mira: {
       datos: mol(juntar(
@@ -229,6 +238,7 @@
         { estado: { corte: 1 }, texto: 'Hay dos glucosas sueltas, de 180 u cada una.', ecuacion: ['2 · 180 = 360 u'] },
         { estado: { corte: 2 }, texto: 'Al unirse se forma un enlace glucosídico y sale un agua. Lo que queda es la maltosa.', ecuacion: ['360 − 18 = 342 u'] },
         { estado: { corte: 3 }, texto: 'Con cuatro glucosas hay tres enlaces, así que salen tres aguas.', ecuacion: [MV, ` = 4 · 180 − 3 · 18 = ${masaPoli(4)} u`] },
+        { estado: { corte: 3 }, texto: 'Al revés, para cortar un enlace entra un agua. Si esta cadena se parte en dos, los trozos juntos pesan 18 u más.', ecuacion: [`${masaPoli(4)} + 18 = ${masaPoli(4) + 18} u`] },
         { estado: { corte: 3 }, texto: 'El almidón y la celulosa son cadenas de muchas glucosas. Se distinguen por la manera en que se une cada una con la siguiente.' },
       ],
     },
@@ -264,7 +274,7 @@
 
   // ---------- Idea 2: una grasa es glicerol con tres ácidos grasos ----------
   // Cambia: el tipo de ácido graso · Permanece: el glicerol con sus tres uniones éster · Progresa: de saturado (recto)
-  // a insaturado (con codo cis) · Se reserva: el glicerol con solo dos ácidos · Debe verse: una unión, un agua.
+  // a insaturado (con codo cis) · Se reserva: cortar la grasa con agua (segunda auditoría, 23 dic: el juego ya mostraba el glicerol con dos ácidos) · Debe verse: una unión, un agua.
   // `cad` es la cadena pegada al C del COOH: la fórmula del ácido menos COOH, con los C e H del motor.
   const ACIDOS = {};
   for (const k of ['palmitico', 'estearico', 'oleico', 'laurico', 'miristico', 'linoleico', 'linolenico']) {
@@ -369,19 +379,19 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'Una molécula de glicerol se une con solo dos moléculas de ácido palmítico, y no llega ninguna más. ¿Cuántas moléculas de agua salen?',
-      datos: ['Glicerol: tres grupos OH', 'Ácido palmítico: un grupo COOH, que se une a un OH del glicerol'],
-      voz: 'Cuenta cuántas uniones se forman esta vez.',
+      pregunta: 'Una enzima corta con agua una grasa de tres ácidos palmíticos, hasta dejar sueltos el glicerol y los tres ácidos. ¿Cuántas moléculas de agua entran por cada molécula de grasa?',
+      datos: ['Línea verde: unión éster entre el glicerol y un ácido graso', 'C₁₅H₃₁: la cadena de carbonos del ácido palmítico'],
+      voz: 'Cuenta las uniones que hay que cortar.',
       opciones: [
-        { id: 'c', texto: 'Dos: una por cada éster', correcta: true },
-        { id: 'tres', texto: 'Tres: el glicerol tiene tres OH', error: 'BMH6', siFuera: 'Es cierto que tiene tres OH. Pero el agua sale cuando un OH se une con un ácido, y uno de los tres se quedó libre.' },
-        { id: 'una', texto: 'Una: se forma una sola molécula', error: 'BMH6', siFuera: 'Es cierto que queda una sola molécula. El agua se cuenta por unión, y aquí se formaron dos.' },
-        { id: 'cero', texto: 'Ninguna: las piezas solo se suman', error: 'QM-AGUA', siFuera: 'Así pasa en una adición, como la del eteno con el hidrógeno. Un éster se forma soltando un agua.' },
+        { id: 'c', texto: 'Tres: una por cada éster', correcta: true },
+        { id: 'una', texto: 'Una: se rompe una sola molécula', error: 'BMH6', siFuera: 'Es cierto que es una sola molécula de grasa. Pero tiene tres uniones éster, y cada una se corta con su propia agua.' },
+        { id: 'cuatro', texto: 'Cuatro: una por cada pieza que queda', error: 'BMH6', siFuera: 'Es cierto que quedan cuatro piezas. Pero el agua entra en los cortes, y para soltar tres ácidos bastan tres.' },
+        { id: 'cero', texto: 'Ninguna: al separarse, el agua sale', error: 'BM9', siFuera: 'Es cierto que hay agua de por medio. Salió cuando se formaron los ésteres; para cortarlos tiene que volver a entrar.' },
       ],
-      dibujo: sueltas(['palmitico', 'palmitico']),
-      revelar: GL(['palmitico', 'palmitico', null], { aguas: true }),
-      coincide: 'Coincide: dos ésteres, dos aguas, y un OH queda libre.',
-      noCoincide: 'Se formaron dos ésteres y cada uno soltó un agua. El tercer OH quedó libre.',
+      dibujo: GL(['palmitico', 'palmitico', 'palmitico']),
+      revelar: (() => { const s = sueltas(['palmitico', 'palmitico', 'palmitico']); s.datos.textos.push({ x: 2.6, y: 2 * FILA + 2.0, t: 'entraron 3 H₂O', color: 'h' }); s.datos.alto = 260; return s; })(),
+      coincide: 'Coincide: se cortan tres ésteres y entran tres aguas.',
+      noCoincide: 'La grasa tiene tres ésteres. Cada uno se corta con un agua: entran tres.',
     },
     mira: {
       datos: (() => {
@@ -396,10 +406,11 @@
         { estado: { corte: 2 }, texto: 'Cada OH se une con el COOH de un ácido graso. Esa unión, en verde, es un éster.', ecuacion: ['3 ácidos palmíticos: 3 · 256 = 768 u'] },
         { estado: { corte: 3 }, texto: 'Cada unión suelta un agua. Con tres ácidos salen tres.', ecuacion: ['3 · 18 = 54 u'] },
         { estado: { corte: 4 }, texto: 'La masa de la grasa es la suma de las cuatro piezas menos la de las aguas.', ecuacion: [MV, ` = 92 + 768 − 54 = ${masaGrasa('palmitico')} u`] },
+        { estado: { corte: 4 }, texto: 'Al revés, para separar la grasa en sus piezas entra un agua por cada éster que se corta.', ecuacion: [`${masaGrasa('palmitico')} + 54 = 860 u`] },
       ],
     },
     regla: {
-      texto: 'Un OH del glicerol y el COOH de un ácido graso forman un éster y sueltan un agua. Una grasa o un aceite lleva tres ácidos: tiene tres ésteres y soltó tres aguas. Las cadenas sin dobles se juntan bien y la grasa suele ser sólida; con dobles cis suele ser líquida.',
+      texto: 'Un OH del glicerol y el COOH de un ácido graso forman un éster y sueltan un agua. Una grasa o un aceite lleva tres ácidos: tiene tres ésteres y soltó tres aguas. Para hidrolizarla entran otras tres. Las cadenas sin dobles se juntan bien y la grasa suele ser sólida; con dobles cis suele ser líquida.',
       ecuacion: [MV, ' = ', { llave: [String(GLIC)], nota: 'glicerol' }, ' + ', { llave: [{ sub: [MV, '1'] }, ' + ', { sub: [MV, '2'] }, ' + ', { sub: [MV, '3'] }], nota: 'los tres ácidos', color: 'c-o' }, ' − ', { llave: ['3 · 18'], nota: 'tres aguas', color: 'c-h' }],
       condicion: 'el glicerol se unió con tres ácidos grasos. Si solo llegan dos, salen dos aguas y queda un OH libre. Una grasa no es un polímero, porque no repite una unidad. Las ceras y el colesterol son lípidos, pero no se arman con glicerol.',
       voz: 'Un ácido, un éster, un agua.',
@@ -1031,7 +1042,7 @@
       { termino: 'enlace glucosídico', simple: 'La unión entre dos azúcares.', def: 'Unión entre dos azúcares a través de un átomo de oxígeno.',
         formas: ['enlace glucosídico', 'enlaces glucosídicos'], ejemplos: ['Maltosa: un enlace entre dos glucosas.', 'Sacarosa: un enlace entre una glucosa y una fructosa.', 'Rafinosa: tres azúcares en fila, con dos enlaces.'], ver: ['hidrólisis', 'monosacárido'] },
       { termino: 'hidrólisis', simple: 'Cortar un enlace con una molécula de agua.', def: 'Ruptura de un enlace en la que entra una molécula de agua por cada enlace cortado.',
-        formas: ['hidrólisis', 'hidrolizar', 'hidrolizarla', 'hidroliza', 'hidrolizarse'], ejemplos: ['Maltosa + H₂O → dos glucosas: 342 + 18 = 360 u.', 'Un tripéptido + 2 H₂O → tres aminoácidos.', 'Una grasa + 3 H₂O → glicerol y tres ácidos grasos.'], ver: ['enlace glucosídico', 'enlace peptídico'] },
+        formas: ['hidrólisis', 'hidrolizar', 'hidrolizarla', 'hidroliza', 'hidrolizarse'], ejemplos: ['Maltosa + H₂O → dos glucosas.', 'Un tripéptido + 2 H₂O → tres aminoácidos.', 'Una cadena de 10 glucosas + 9 H₂O → 10 glucosas sueltas.'], ver: ['enlace glucosídico', 'enlace peptídico'] },
       { termino: 'polímero', def: 'Molécula grande hecha de muchas unidades pequeñas, iguales o parecidas, unidas en cadena.',
         formas: ['polímero', 'polímeros'], ejemplos: ['Almidón: sus unidades son glucosas.', 'Celulosa: también de glucosas.', 'Una proteína: sus unidades son aminoácidos.'], ver: ['monosacárido', 'proteína'] },
       { termino: 'almidón', def: 'Polímero de glucosas en el que las plantas guardan energía. Sus cadenas se enrollan en hélice.',

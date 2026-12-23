@@ -25,7 +25,7 @@ test('pasa el validador con calidad 2 y cubre los temas del catálogo', () => {
   assert.deepEqual(T.problemas(Object.assign({}, U, { calidad: 2 }), { temas, semillas: 120 }), []);
 });
 test('conserva los ids de ideas, controles, opciones de Predice y mesas', () => {
-  const ops = { [AZ]: 'c,suma,mas,doble', [GR]: 'c,una,cero', [PE]: 'c,rompe,agua', [VI]: 'c,igual,mas', [NA]: 'c,eteno,natural' };
+  const ops = { [AZ]: 'c,igual,baja,doble', [GR]: 'c,una,cuatro,cero', [PE]: 'c,rompe,agua', [VI]: 'c,igual,mas', [NA]: 'c,eteno,natural' };
   const con = { [AZ]: 'n,t', [GR]: 'k,t', [PE]: 'n,t', [VI]: 'k,t', [NA]: 'k,g' };
   assert.deepEqual(U.ideas.map(i => i.id), [AZ, GR, PE, VI, NA]);
   for (const i of U.ideas) {
@@ -51,7 +51,10 @@ test('misiones: no se cumplen al abrir y se alcanzan con los controles', () => {
   }
 });
 test('azúcares: Predice y ejemplos, recalculados átomo por átomo', () => {
-  assert.equal(plano(idea(AZ).predice.opciones.find(o => o.correcta).texto), `${masa(cadena([XIL, XIL]))} u`);
+  // Predice: seis xilosas partidas en dos trozos de tres. Los trozos juntos pesan un agua más que la cadena.
+  const seis = masa(cadena(veces(XIL, 6))), tres = masa(cadena(veces(XIL, 3)));
+  assert.equal(2 * tres - seis, 18); assert.match(plano(idea(AZ).predice.opciones.find(o => o.correcta).texto), /^Sube 18 u/);
+  assert.ok(idea(AZ).predice.revelar.datos.textos.some(x => x.t === `${seis} + 18 = ${2 * tres} u`));
   trae(AZ, 3, masa(comp(GLC))); trae(AZ, 6, masa(cadena(veces(GLC, 3)))); trae(AZ, 7, 2 * masa(comp(GLC)));
   trae(AZ, 8, masa(cadena(veces(XIL, 4)))); trae(AZ, 9, masa(cadena(veces(GLC, 3))));
   trae(AZ, 10, 11 * masa(comp(GLC)) - masa(cadena(veces(GLC, 11))));
@@ -110,11 +113,13 @@ test('nivel 3: cinco alternativas distintas, letras C, A, E, B, D y cada incorre
 });
 test('Lee y Juega no adelantan la Predice; el dibujo de antes no trae la respuesta', () => {
   const lee = id => plano([idea(id).lee.tarjetas.map(t => [t.titulo, ' ', t.texto, ' ']), idea(id).juega.consigna]);
-  assert.doesNotMatch(lee(AZ), /sale un agua|suelta|282/); assert.doesNotMatch(lee(GR), /suelta|sale un agua/);
+  assert.doesNotMatch(lee(AZ), /sale un agua|suelta|entra|cort|hidroli/); assert.doesNotMatch(lee(GR), /suelta|sale un agua|entra|cort|hidroli/);
   assert.doesNotMatch(lee(PE), /desnaturaliz|calor/i); assert.doesNotMatch(lee(NA), /caroteno|eteno/);
   const t = d => plano(d.datos.textos.map(x => x.t));
-  assert.doesNotMatch(t(idea(AZ).predice.dibujo), /H₂O|282/); assert.match(t(idea(AZ).predice.revelar), /282/);
-  assert.equal((t(idea(GR).predice.revelar).match(/H₂O/g) || []).length, 2);
+  assert.doesNotMatch(t(idea(AZ).predice.dibujo), /H₂O|828/); assert.match(t(idea(AZ).predice.revelar), /828/);
+  assert.doesNotMatch(t(idea(GR).predice.dibujo), /H₂O/); assert.match(t(idea(GR).predice.revelar), /entraron 3 H₂O/);
+  // Ni el juego ni las mesas del laboratorio cortan nada: en sus lecturas solo se forman uniones.
+  for (const m of U.laboratorio) assert.doesNotMatch(plano([m.consigna, (m.invitaciones || []).map(r => [r.texto, r.bien, r.pista || ''])]), /hidroli|entra un agua|entran .* aguas/i, m.id);
   assert.match(idea(VI).predice.dibujo.datos.alt, /4 de 8/); assert.match(idea(VI).predice.revelar.datos.alt, /8 de 8 moléculas están en la capa de aceite/);
 });
 test('«Ahora tú» y «Así se resuelve»: una correcta, sin texto crudo y sin repetir enunciado, en 400 semillas', () => {
