@@ -127,3 +127,20 @@ Leí como alumno de 5.º de Juliaca, solo con las capturas en claro y en celular
 | 8 | Tarjetas 05, 06 y 09 | 05: el paso (x + 3)(x − 3) = x² − 9 y x² − 9 = 16 a la vista (el dibujo no se agregó). 06: Datos con «De dos números con suma fija, el mayor producto se da cuando son iguales». 09: la cuenta de Herón, √(18 · 9 · 8 · 1) = √1296 = 36. Tarjeta 12: cos 60° y cos 120° juntos en Datos, para que no regale el ángulo. |
 | 9 | Cevianas, misión: ¿BD = 3,5? | Comprobado: el deslizador va de 0,5 en 0,5 desde 0,5; 3,5 está. Sin cambio. |
 | 10 | Estacas muy chicas | Estaca nueva de 7 × 17 px con punta y cabeza (prueba de la pieza: cada estaca toca su vértice). La cola de la cometa se nombra en «Lee». |
+
+## Segunda lectura (23 dic, segunda auditoría)
+
+La sesión de la segunda auditoría no tenía cómo lanzar un subagente lector: la lectura la hizo el mismo auditor sobre las
+capturas en claro de celular (momentos de las 5 ideas y tarjetas de ejemplos), antes de leer este informe. No es un lector
+en frío de verdad; falta una pasada con un lector que no conozca la unidad.
+
+Lo que trabó:
+- **Idea 3, Predice:** «84 m²», «7 m» y «24 m» de la plaza alargada siguen amontonados (ya lo dijo la ronda 1). Queda.
+- **Idea 4, Predice:** «a = 7 m» en tinta junto a b y c en turquesa: parecía otra cosa. Corregido (turquesa).
+- **Idea 4, Mira, paso 1:** «h» toca el lado c. Queda.
+- **Idea 2, regla:** «B» encima de «5» en la base se lee «B5». Queda.
+- **Idea 3, ejemplo 7, e idea 5, ejemplo 14:** los Datos daban el resultado de un paso. Corregido.
+- **Laboratorio:** el ángulo A en naranja y S en carmín, al revés de lo que se acaba de aprender; «h = 5,2» pegado al círculo
+  de B. No se tocó (ver la auditoría, M3). El reto del pie de la bisectriz no se podía lograr sin cambiar b: corregido.
+
+Lo de la ronda 1 marcado como corregido (filas 1 a 6 de la tabla de arriba) se ve corregido en las capturas nuevas.
