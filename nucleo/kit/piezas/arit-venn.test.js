@@ -43,3 +43,21 @@ test('sin NaN ni colores fijos; texto de 14 o más; alto fijo; puro', () => {
 });
 
 test('alt cuenta las zonas', () => assert.match(P.alt(DOS), /zona A∩B: 3/));
+
+test('el rótulo de afuera queda dentro del universo, separado del borde, y los de «solo A» y «solo B» no tocan al otro aro', () => {
+  // Lector en frío de Conjuntos (etapa 18): «1; 5; 7» salía montado sobre el borde y el «8» de «2; 4; 8» tocaba el aro B.
+  for (const d of [DOS, TRES]) {
+    const s = P.dibujar(Object.assign({}, d, { regiones: Object.assign({}, d.regiones, { '': '(A ∪ B)′' }) }), { paso: 1 });
+    const m = s.match(/<text[^>]*x="([\d.]+)"[^>]*y="([\d.]+)"[^>]*text-anchor="end"[^>]*>\(A ∪ B\)′<|<text[^>]*text-anchor="end"[^>]*x="([\d.]+)"[^>]*y="([\d.]+)"[^>]*>\(A ∪ B\)′</);
+    assert.ok(m, 'el rótulo de afuera está');
+    const x = +(m[1] || m[3]), y = +(m[2] || m[4]);
+    assert.ok(y <= 238 - 4 - 10, `línea de base ${y}: a 10 o más del borde de abajo`);
+    assert.ok(x <= 320 - 4 - 10, `fin del texto ${x}: a 10 o más del borde derecho`);
+    assert.equal(P.geometria(d).zona(x, y), '', 'cae fuera de los aros');
+  }
+  const geo = P.geometria(DOS), [ca, cb] = [[124, 124], [196, 124]];
+  // Un rótulo de 56 de ancho («2; 4; 8» a 14 px) centrado en «solo A» no llega al aro B, ni el de «solo B» al aro A.
+  assert.ok(geo.centro.A[0] + 28 < cb[0] - 74 - 2, `solo A termina en ${geo.centro.A[0] + 28}`);
+  assert.ok(geo.centro.B[0] - 28 > ca[0] + 74 + 2, `solo B empieza en ${geo.centro.B[0] - 28}`);
+  assert.equal(geo.zona(...geo.centro.A), 'A'); assert.equal(geo.zona(...geo.centro.B), 'B');
+});

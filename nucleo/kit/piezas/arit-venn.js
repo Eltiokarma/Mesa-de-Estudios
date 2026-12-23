@@ -49,7 +49,15 @@
     }
     const centro = {};
     for (const z in suma) centro[z] = [suma[z][0] / suma[z][2], suma[z][1] / suma[z][2]];
-    centro[''] = [W - M - 10, H - M - 10];
+    // Con dos aros, lo de «solo A» y «solo B» se centra en la parte ancha de su media luna (a la altura de los
+    // centros), no en su centroide, que se corre hacia el otro aro y deja el rótulo pegado a él.
+    if (n === 2) {
+      const [a, b] = g.c;
+      centro[nombres[0]] = [(a[0] - g.r + b[0] - g.r) / 2, a[1]];
+      centro[nombres[1]] = [(a[0] + g.r + b[0] + g.r) / 2, b[1]];
+    }
+    // Lo de afuera va en la esquina de abajo, separado del borde del universo (su línea de base queda 12 px arriba).
+    centro[''] = [W - M - 12, H - M - 18];
     return { n, g, nombres, zona, centro };
   }
 
