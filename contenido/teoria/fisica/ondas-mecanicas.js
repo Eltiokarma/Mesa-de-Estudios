@@ -2629,6 +2629,7 @@
   return {
     unidad: 'fisica.ondas-mecanicas',
     version: '1.0.0',
+    calidad: 2,
     estado: 'completa',
     letras: LETRAS,
     requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/fis-cuerda.js', '/plantillas/ondas/motor.js', '/nucleo/kit/piezas/fis-ondas-3d.js'],

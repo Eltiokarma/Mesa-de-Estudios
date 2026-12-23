@@ -1960,6 +1960,7 @@
   return {
     unidad: 'algebra.numeros-reales',
     version: '0.3.0',
+    calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-reales.js'],
     colores: COLORES,

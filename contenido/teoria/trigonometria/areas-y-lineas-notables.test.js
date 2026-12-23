@@ -244,7 +244,7 @@ test('el laboratorio se conserva: las tres mesas, sus ids y su agrupación por i
   assert.deepEqual(def.laboratorio.map(m => m.id), ['lados-y-angulo', 'heron-sin-cierre', 'bisectriz-o-mediana']);
   assert.deepEqual(def.laboratorioIdeas, { 'lados-y-angulo': ['area-dos-lados'], 'heron-sin-cierre': ['heron-semiangulos'], 'bisectriz-o-mediana': ['cevianas'] });
   assert.deepEqual(def.ideas.map(i => i.id), ['area-dos-lados', 'heron-semiangulos', 'area-y-radios', 'cevianas', 'area-cuadrilatero']);
-  assert.equal(def.calidad, undefined, 'la marca de calidad la pone la sesión que integra');
+  assert.equal(def.calidad, 2, 'calidad 2: la marcó la sesión que integró (23 dic), tras la auditoría y el lector en frío');
 });
 
 test('los ítems de la prueba del curso (arl-01, arl-02) no salen en la unidad', () => {

@@ -2466,6 +2466,7 @@
   return {
     unidad: 'trigonometria.triangulos-oblicuangulos',
     version: '0.2.0',
+    calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/triangulo.js', '/plantillas/trig-angulos-verticales/motor.js', '/nucleo/kit/piezas/trig-campo-3d.js'],
     letras: { A: 'un vértice del triángulo y la medida de su ángulo', B: 'un vértice del triángulo y la medida de su ángulo', C: 'un vértice del triángulo y la medida de su ángulo', a: 'el lado opuesto al ángulo A', b: 'el lado opuesto al ángulo B', c: 'el lado opuesto al ángulo C', h: 'una altura del triángulo', 'θ': 'el ángulo de un rumbo', N: 'el norte', S: 'el sur', E: 'el este', O: 'el oeste, o el puerto de partida' },

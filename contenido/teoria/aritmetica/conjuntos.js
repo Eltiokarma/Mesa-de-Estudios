@@ -1562,6 +1562,7 @@
   return {
     unidad: 'aritmetica.conjuntos',
     version: '0.3.0',
+    calidad: 2,
     estado: 'completa',
     requiere: ['/plantillas/conjuntos-practica/motor.js', '/nucleo/kit/piezas/arit-feria.js', '/nucleo/kit/piezas/arit-venn.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/conjuntos3d.js', '/nucleo/kit/piezas/ari-conjuntos-3d.js'],
     letras: {

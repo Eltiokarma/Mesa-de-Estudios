@@ -2057,6 +2057,7 @@
   return {
     unidad: 'razonamiento-matematico.trazos-y-perimetros',
     version: '0.3.0',
+    calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/rm-trazos.js', '/nucleo/kit/piezas/rm-plano.js', '/nucleo/trazos3d.js', '/nucleo/kit/piezas/rm-trazo-3d.js'],
     // Las letras de la unidad (docs/teoria.md §5): una magnitud por letra, siempre con el mismo color.

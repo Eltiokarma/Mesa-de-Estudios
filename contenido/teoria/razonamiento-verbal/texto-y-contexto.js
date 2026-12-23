@@ -1662,6 +1662,7 @@
   return {
     unidad: 'razonamiento-verbal.texto-y-contexto',
     version: '0.3.0',
+    calidad: 2,
     estado: 'completa',
     // rv-soporte: los mensajes de las ideas; rv-texto: las tres mesas del laboratorio, que no cambian en la etapa 18.
     requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/nucleo/kit/piezas/rv-texto.js'],

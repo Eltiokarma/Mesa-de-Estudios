@@ -1753,11 +1753,6 @@
   };
   const GLOSARIO = [
     // Idea 1
-    { termino: 'ángulo comprendido', formas: ['ángulo comprendido', 'ángulos comprendidos'],
-      def: 'El ángulo que forman dos lados de un triángulo en la esquina donde se juntan.',
-      simple: 'El ángulo que queda entre los dos lados que se usan.',
-      ejemplos: ['Entre los lados b y c está el ángulo A.', 'Entre a y c está el ángulo B.', 'En la laptop, entre la base y la pantalla está el ángulo de la bisagra.'],
-      ver: ['área'] },
     { termino: 'área', formas: ['área', 'áreas'],
       def: 'Cuánta superficie encierra una figura plana; se mide en unidades al cuadrado, como cm² o m².',
       simple: 'Cuánto espacio plano queda dentro de la figura.',
@@ -2096,6 +2091,7 @@
   return {
     unidad: 'trigonometria.areas-y-lineas-notables',
     version: '0.2.0',
+    calidad: 2,
     estado: 'completa',
     letras: LETRAS,
     requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-area.js'],

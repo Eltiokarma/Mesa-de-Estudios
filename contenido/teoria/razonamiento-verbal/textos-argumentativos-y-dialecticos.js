@@ -1946,6 +1946,7 @@
   return {
     unidad: 'razonamiento-verbal.textos-argumentativos-y-dialecticos',
     version: '0.3.0',
+    calidad: 2,
     estado: 'completa',
     // rv-soporte, para las ideas; rv-texto, para las tres mesas del laboratorio, que no cambian en la etapa 18.
     requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/nucleo/kit/piezas/rv-texto.js'],
