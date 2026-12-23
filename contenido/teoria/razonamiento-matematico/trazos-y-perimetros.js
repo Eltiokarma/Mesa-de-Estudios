@@ -385,25 +385,7 @@
       condicion: 'la figura está en una sola pieza: dos partes separadas no salen de un trazo aunque todos sus vértices sean pares.',
       voz: 'Los impares dicen dónde empezar.',
     },
-    // En el mundo (docs/teoria.md, 4k): los dibujos de arena sona (Angola), de una sola línea que se cruza consigo misma.
-    mundo: {
-      hecho: 'En Angola se dibujan figuras de una sola línea',
-      parrafos: [
-        'Entre los chokwe, en el noreste de Angola, los narradores dibujan en la arena figuras llamadas sona mientras cuentan una historia. Muchas se trazan con una sola línea que no se levanta y que vuelve al punto donde empezó.',
-        'Esas líneas se cruzan muchas veces consigo mismas, y aun así no repiten ningún pedazo. Un cruce no es un vértice: la línea pasa de largo, entra por un lado y sale por el otro, como la brocha bajo una diagonal sin soldar.',
-      ],
-      pregunta: {
-        texto: 'Si en un sona marcaras como punto cada cruce, ¿cuántos pedazos de línea llegarían a cada uno de esos puntos?',
-        opciones: [
-          { id: 'c', texto: '4, un número par', correcta: true },
-          { id: 'dos', texto: '2, porque la línea pasa una vez', error: 'TP-11', siFuera: 'Bien que la línea pasa por ahí. Pero en un cruce pasa dos veces, con un pedazo que llega y otro que se va.' },
-          { id: 'tres', texto: '3, porque es un cruce', error: 'TP-12', siFuera: 'Bien que el cruce junta varios pedazos. Pero la línea pasa dos veces, y cada paso tiene entrada y salida.' },
-        ],
-        porque: 'En cada cruce la línea pasa dos veces, y cada paso usa un pedazo para llegar y otro para irse: 4 pedazos, un número par. Por eso la línea puede volver a su inicio.',
-      },
-      // Auditoría (23 dic): la ficha del libro está en archive.org (MAA, 1999); su texto no se pudo abrir desde la sesión.
-      fuente: 'P. Gerdes, Geometry from Africa (Mathematical Association of America, 1999), sobre los sona de los chokwe.',
-    },
+    // Sin «En el mundo»: los sona de los chokwe salieron el 23 dic; el libro citado no se pudo abrir para cotejarlo.
     ejemplos: null,
     resuelve: {
       pieza: PZ,
@@ -725,12 +707,12 @@
       condicion: 'lo repetido son los caminos más cortos entre impares, y se cuenta su largo, no cuántos tramos son.',
       voz: 'Se repite lo más corto.',
     },
-    // En el mundo (4k): el problema del cartero de Kwan Mei-Ko (1962).
+    // En el mundo (4k): el problema del cartero de Kwan Mei-Ko (1960).
     mundo: {
       hecho: 'Un cartero no quiere caminar de más',
       parrafos: [
-        'A comienzos de la década de 1960, el matemático chino Kwan Mei-Ko se preguntó cómo un cartero recorre todas las calles de su zona y vuelve a la oficina caminando lo menos posible. Por eso se lo llama el problema del cartero chino.',
-        'La respuesta es la de la ventana: se ubican las esquinas impares, donde llega un número impar de calles, y se repiten las cuadras más cortas que las unen de dos en dos. Lo mismo usan hoy los camiones de basura y las barredoras.',
+        'En 1960, el matemático chino Kwan Mei-Ko se preguntó cómo un cartero recorre todas las calles de su zona y vuelve a la oficina caminando lo menos posible. Por eso se lo llama el problema del cartero chino.',
+        'La respuesta es la de la ventana: se ubican las esquinas impares, donde llega un número impar de calles, y se repiten las cuadras más cortas que las unen de dos en dos. De ese problema salieron los de rutas de vehículos, como los de las entregas.',
       ],
       pregunta: {
         texto: 'Si una zona no tiene ninguna esquina impar, ¿cuántas cuadras repite el cartero?',
@@ -741,9 +723,9 @@
         ],
         porque: 'Sin esquinas impares, en cada esquina hay una calle para salir por cada calle que llega. El cartero recorre todo una sola vez y termina donde empezó.',
       },
-      // Auditoría (23 dic): no verificado desde la sesión. El párrafo dice «a comienzos de la década de 1960» y no un año,
-      // porque la cita es la traducción al inglés y falta cotejar la fecha del original.
-      fuente: 'Kwan Mei-Ko, «Graphic programming using odd or even points», Chinese Mathematics 1 (1962).',
+      // Fuente leída (23 dic): arXiv:2311.17772, introducción: Kwan Mei-Ko estudió primero el problema, en 1960 (Acta
+      // Mathematica Sinica 10, 263; en inglés, Chinese Mathematics 1, 273, 1962); de él salen las rutas de vehículos.
+      fuente: 'A. Banerjee y otros, arXiv:2311.17772 (2023), que citan a Kwan Mei-Ko, Acta Mathematica Sinica 10 (1960).',
     },
     ejemplos: null,
     resuelve: {
@@ -930,25 +912,7 @@
       condicion: 'el inicio y el final son distintos; si son el mismo punto, todos los vértices deben quedar pares.',
       voz: 'Fija los extremos antes de repetir.',
     },
-    // En el mundo (4k): los puentes de Königsberg hoy.
-    mundo: {
-      hecho: 'Los puentes de Königsberg ya se pueden cruzar',
-      parrafos: [
-        'La ciudad de Euler hoy se llama Kaliningrado, y la guerra y las obras cambiaron sus puentes. De los siete de antes quedan pocos, y se construyeron otros nuevos.',
-        'Con los puentes de hoy, según los recuentos que circulan, dos zonas de la ciudad reciben un número impar de puentes. Entonces un paseo que cruce cada puente una vez existe, pero empieza en una de esas zonas y termina en la otra.',
-      ],
-      pregunta: {
-        texto: 'Un turista quiere cruzar cada puente una vez y volver a su hotel. ¿Puede hacerlo sin repetir ningún puente?',
-        opciones: [
-          { id: 'c', texto: 'No, con dos zonas impares', correcta: true },
-          { id: 'si', texto: 'Sí, si empieza en una zona impar', error: 'TP-16', siFuera: 'Bien que empieza en una zona impar. Pero así termina en la otra, no en su hotel: volver pide cero zonas impares.' },
-          { id: 'depende', texto: 'Sí, si cruza rápido', error: 'TP-12', siFuera: 'Bien que piensas en el paseo. Pero lo que decide es cuántos puentes llegan a cada zona, no la velocidad.' },
-        ],
-        porque: 'Volver al punto de partida sin repetir pide que todas las zonas reciban un número par de puentes. Con dos impares, el paseo empieza en una y termina en la otra.',
-      },
-      // Auditoría (23 dic): NO verificado y sin fuente primaria. Queda para Gerson: conseguir una fuente o cambiar el hecho.
-      fuente: 'Recuentos de divulgación sobre los puentes de Kaliningrado (sin fuente primaria abierta).',
-    },
+    // Sin «En el mundo»: el hecho de los puentes de Kaliningrado no tenía fuente que se pudiera leer y se quitó (23 dic).
     ejemplos: null,
     resuelve: {
       pieza: PZ,
@@ -1061,6 +1025,11 @@
     return h.map(([i, j]) => [[i, j], [i + 1, j]]).concat(v.map(([i, j]) => [[i, j], [i, j + 1]]));
   }
   const largoComun = rects => comunes(rects).length;
+  // Medidas de una pieza sobre la figura: el ancho bajo la pieza de más abajo y el alto junto a la de más a la izquierda.
+  const cotasPieza = rects => {
+    const abajo = rects.slice().sort((p, q) => (q[1] + q[3]) - (p[1] + p[3]) || p[0] - q[0])[0], izq = rects.slice().sort((p, q) => p[0] - q[0] || p[1] - q[1])[0];
+    return [[[abajo[0], abajo[1] + abajo[3]], [abajo[0] + abajo[2], abajo[1] + abajo[3]], cm(abajo[2]), 'o', 1], [[izq[0], izq[1]], [izq[0], izq[1] + izq[3]], cm(izq[3]), 'i', 1]];
+  };
 
   // ====================================================================================================================
   // ---------- Idea 4: el lado común no es borde ----------
@@ -1192,7 +1161,7 @@
       pieza: PZ,
       generar(s) {
         const r = azar(s + 900), c = caso4(r, ['fila', 'bloque', 'escalera'][s % 3], 'r');
-        return { enunciado: enun4(c), datos: [D_REGLA4, D_PC], dibujo: figPiezas(c.R, {}), pasos: pasos4(c), respuesta: [F(cm(c.C.P))] };
+        return { enunciado: enun4(c), datos: [D_REGLA4, D_PC], dibujo: figPiezas(c.R, { cotas: cotasPieza(c.R) }), pasos: pasos4(c), respuesta: [F(cm(c.C.P))] };
       },
     },
     // Ahora tú, por tipos (semilla % 3): 0 fila · 1 bloque · 2 escalera con contacto parcial.
@@ -1201,7 +1170,7 @@
       voz: 'Busca los lados donde se tocan.',
       generar(s) {
         const r = azar(s), c = caso4(r, ['fila', 'bloque', 'escalera'][s % 3], 'a');
-        return { pregunta: enun4(c), datos: [D_REGLA4, D_PC], dibujo: figPiezas(c.R, {}), opciones: opsNum(c.C.P, distractores4(c)),
+        return { pregunta: enun4(c), datos: [D_REGLA4, D_PC], dibujo: figPiezas(c.R, { cotas: cotasPieza(c.R) }), opciones: opsNum(c.C.P, distractores4(c)),
           solucion: { texto: `Las piezas suman ${cm(c.suma)} de borde y los lados comunes, ${cm(c.c)}: P = ${num(c.suma)} − 2 · ${num(c.c)} = ${cm(c.C.P)}.`, dibujo: figPiezas(c.R, { comun: true, borde: true }) } };
       },
     },
@@ -1217,7 +1186,7 @@
     const cc = { R: o.R, C, suma, c };
     const mot = { suma: 'suma los bordes de las piezas sin restar nada', una: 'resta cada lado común una sola vez', caja: 'toma el rectángulo que encierra la figura', area: 'cuenta el área, no el borde' };
     const alts = o.letra ? altsNum(C.P, distractores4(cc).map(d => [d.valor, mot[d.id]]).concat(o.extra || []), o.letra) : undefined;
-    return armar({ nivel: o.nivel, titulo: o.titulo, enun: `${o.enun} ¿Cuál es el perímetro de la figura?`, datos: [D_REGLA4], figura: figPiezas(o.R, { objeto: o.objeto }),
+    return armar({ nivel: o.nivel, titulo: o.titulo, enun: `${o.enun} ¿Cuál es el perímetro de la figura?`, datos: [D_REGLA4], figura: figPiezas(o.R, { objeto: o.objeto, cotas: cotasPieza(o.R) }),
       resp: cm(C.P), espera: o.espera, alts, letra: o.letra,
       sol: [
         { texto: `Las ${o.R.length} piezas sueltas suman ${cm(suma)} de borde; los lados comunes suman ${cm(c)}.` },
@@ -1237,8 +1206,8 @@
     ej4({ nivel: 2, titulo: 'Cinco listones en fila', espera: '42 cm', enun: 'Cinco listones de 4 × 1 cm se pegan en fila por sus lados de 1 cm.', R: [0, 1, 2, 3, 4].map(k => [4 * k, 0, 4, 1]) }),
     ej4({ nivel: 3, titulo: 'La cruz de cinco', espera: '24 cm', letra: 'C', enun: 'Cinco cuadrados de 2 cm forman una cruz: uno al centro y uno pegado a cada lado.', R: cuad([[1, 0], [0, 1], [1, 1], [2, 1], [1, 2]], 2), extra: [[36, 'resta un solo lado común']] }),
     ej4({ nivel: 3, titulo: 'Bloque de cuatro tarjetas', espera: '32 cm', letra: 'A', enun: 'Cuatro tarjetas de 5 × 3 cm forman un bloque de 2 filas y 2 columnas.', R: [[0, 0, 5, 3], [5, 0, 5, 3], [0, 3, 5, 3], [5, 3, 5, 3]], objeto: 'mural', extra: [[38, 'resta tres lados comunes, como en una fila']] }),
-    ej4({ nivel: 3, titulo: 'Seis cuadritos', espera: '10 cm', letra: 'E', enun: 'Seis cuadrados de 1 cm forman un bloque de 2 filas y 3 columnas.', R: cuad([[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]], 1), extra: [[12, 'cuenta también un lado común de adentro']] }),
-    ej4({ nivel: 3, titulo: 'Escalera de cuatro', espera: '26 cm', letra: 'B', enun: 'Cuatro cuadrados de 2 cm forman una escalera: cada uno está corrido 1 cm a la derecha del de arriba.', R: [[0, 0, 2, 2], [1, 2, 2, 2], [2, 4, 2, 2], [3, 6, 2, 2]], extra: [[30, 'resta un solo lado común']] }),
+    ej4({ nivel: 3, titulo: 'Bloque de ocho listones', espera: '20 cm', letra: 'E', enun: 'Ocho listones de 3 × 1 cm forman un bloque de 4 filas y 2 columnas.', R: [0, 1, 2, 3].flatMap(j => [[0, j, 3, 1], [3, j, 3, 1]]), extra: [[28, 'resta solo los lados comunes de 3 cm y olvida los de 1 cm']] }),
+    ej4({ nivel: 3, titulo: 'Zigzag de cuatro', espera: '42 cm', letra: 'B', enun: 'Cuatro cuadrados de 3 cm se pegan uno sobre otro en zigzag: el segundo y el cuarto están corridos 2 cm a la derecha del primero y del tercero.', R: [[0, 0, 3, 3], [2, 3, 3, 3], [0, 6, 3, 3], [2, 9, 3, 3]], extra: [[46, 'resta un solo lado común'], [30, 'resta 3 cm por cada unión, como si se tocaran por todo el lado']] }),
     ej4({ nivel: 3, titulo: 'La U de cinco', espera: '36 cm', letra: 'D', enun: 'Cinco cuadrados de 3 cm forman una U: tres abajo en fila y uno encima de cada extremo.', R: cuad([[0, 0], [2, 0], [0, 1], [1, 1], [2, 1]], 3) }),
   ];
   juntas.ejemplos = EJEMPLOS_4;
@@ -1250,7 +1219,8 @@
   // el entrante de 2 m (Predice: 36 m). · Debe verse: los tramos corridos, horizontales en naranja y verticales en
   // turquesa.
   function escalonada(a, b, n, x1 = 0.4 * a) {
-    const pts = [[0, b], [0, 0], [x1, 0]];
+    // El lado de arriba va de un tirón hasta el primer escalón: un punto en x1 quedaba alineado y se veía como un vértice de más.
+    const pts = [[0, b], [0, 0]];
     for (let i = 0; i < n; i++) pts.push([x1 + ((a - x1) * (i + 1)) / n, (b * i) / n], [x1 + ((a - x1) * (i + 1)) / n, (b * (i + 1)) / n]);
     pts.pop();
     pts.push([a, b]);
@@ -1390,25 +1360,26 @@
       condicion: 'todos los lados son horizontales o verticales; un lado inclinado no se traslada así.',
       voz: 'Primero traslada, después suma los entrantes.',
     },
-    // En el mundo (4k): el damero del centro de Lima y la distancia del taxista.
+    // En el mundo (4k): la ciudad en cuadrícula y la distancia del taxista.
     mundo: {
-      hecho: 'En el centro de Lima, todos los caminos miden igual',
+      hecho: 'En una ciudad en cuadrícula, todos los caminos miden igual',
       parrafos: [
-        'El centro de Lima se trazó en 1535 como un damero, con calles rectas que se cruzan en ángulo recto. Para ir de una esquina a otra solo se avanza por cuadras horizontales y verticales.',
-        'Si nunca retrocedes, todos esos caminos miden lo mismo: las cuadras horizontales suman el ancho y las verticales, el alto, como los escalones trasladados. Los matemáticos llaman a esa medida la distancia del taxista.',
+        'Piensa en una ciudad de calles rectas que se cruzan en ángulo recto, como una cuadrícula. Para ir de una esquina a otra, un taxi solo avanza por cuadras horizontales y verticales.',
+        'Si nunca retrocedes, todos esos caminos miden lo mismo: las cuadras horizontales suman el ancho y las verticales, el alto, como los escalones trasladados. Los matemáticos llaman a esa medida la distancia del taxista: lo que avanza a lo ancho más lo que avanza a lo alto.',
       ],
       pregunta: {
         texto: 'Para ir 3 cuadras al este y 4 al norte sin retroceder, ¿cuántas cuadras camina una persona?',
         opciones: [
           { id: 'c', texto: '7 cuadras, por cualquier camino', correcta: true },
-          { id: 'cinco', texto: '5 cuadras, en línea recta', error: 'TP-10', siFuera: 'Bien la distancia en línea recta. Pero en un damero no se cruza por dentro de las manzanas: se camina por las calles.' },
+          { id: 'cinco', texto: '5 cuadras, en línea recta', error: 'TP-10', siFuera: 'Bien la distancia en línea recta. Pero en una cuadrícula no se cruza por dentro de las manzanas: se camina por las calles.' },
           { id: 'depende', texto: 'Depende del camino', error: 'TP-06', siFuera: 'Bien que hay muchos caminos. Pero si nunca retrocedes, las cuadras al este siempre suman 3 y al norte, 4.' },
         ],
         porque: 'Las cuadras al este suman 3 y las cuadras al norte suman 4, en el orden que sea: 3 + 4 = 7 cuadras.',
       },
-      // Auditoría (23 dic): MacTutor (biografía de Menger) cita a L. Golland, «Karl Menger and taxicab geometry», Math.
-      // Mag. 63 (1990); el año 1952 y el trazo de 1535 no se pudieron cotejar desde la sesión.
-      fuente: 'Trazo fundacional de Lima (1535); K. Menger nombró la geometría del taxista (1952).',
+      // Fuente leída (23 dic): arXiv:1101.2920, p. 1: en la geometría del taxista uno se mueve por líneas horizontales y
+      // verticales, como un taxi por una ciudad de trazo perfecto, y la distancia es |x2 − x1| + |y2 − y1|. Lima (1535) y
+      // Menger (1952) salieron: no se pudieron cotejar.
+      fuente: 'K. P. Thompson, «Arbitrary Sectioning of Angles in Taxicab Geometry», arXiv:1101.2920 (2011).',
     },
     ejemplos: null,
     resuelve: {
@@ -1700,9 +1671,10 @@
   ];
   arcos.ejemplos = EJEMPLOS_6;
   const HISTORIA = {
-    texto: 'En la década de 1730, Euler estudió si se podían cruzar los siete puentes de Königsberg una sola vez cada uno. Cambió las orillas por puntos y los puentes por líneas, y dejó de lado las distancias: importaba cómo se conectaban. Hoy se llama recorrido euleriano al que usa cada línea una sola vez. Medir un borde es otra pregunta.',
+    texto: 'En 1736, Euler publicó la solución del problema de los puentes de Königsberg: mostró que no se podían cruzar los siete puentes en un solo paseo. En el título habla de una «geometría de la posición»: una geometría donde la distancia no importa, solo cómo se conectan las cosas. Su resultado es la regla de los vértices impares. Medir un borde es otra pregunta.',
     pregunta: '¿Qué importa más: el largo o las conexiones?',
-    fuente: { titulo: 'Euler, Solutio problematis ad geometriam situs pertinentis · texto original y traducción', url: 'https://www.cantab.net/users/michael.behrend/repubs/maze_maths/pages/euler_en.html' },
+    // Fuente leída (23 dic): MacTutor, «A history of Topology»: el artículo de 1736, su título y lo que demuestra.
+    fuente: { titulo: 'MacTutor (Universidad de St Andrews), «A history of Topology»: Euler y los puentes de Königsberg, 1736', url: 'https://mathshistory.st-andrews.ac.uk/HistTopics/Topology_in_mathematics/' },
   };
   const IDEAS = [unTrazo, minimo2, extremos, juntas, deslizar, arcos];
   // ====================================================================================================================
@@ -1814,7 +1786,10 @@
   // Mesa 1: la casa con dos líneas sueltas cuyas puntas se llevan a cualquier punto. Cada punta cambia la paridad de
   // dos puntos; casos raros: una línea repetida, o dos líneas que dejan 0 impares.
   const NOMBRES = { a: 'A', b: 'B', c: 'C', d: 'D', e: 'E' };
-  const OPS_P = CASA.n.map(n => ({ valor: n.id, texto: NOMBRES[n.id] }));
+  // Las puntas no llegan a C: así ninguna línea suelta puede ser la diagonal A–C, la única que le falta a la casa para
+  // volverse la reja del Predice de la idea 1 (regla 3).
+  const PUNTAS = CASA.n.filter(n => n.id !== 'c');
+  const OPS_P = PUNTAS.map(n => ({ valor: n.id, texto: NOMBRES[n.id] }));
   const extras = val => [[val.a1, val.b1], [val.a2, val.b2]].filter(([a, b]) => a !== b);
   const datosSueltas = val => {
     const A = analizar(CASA.n, CASA.a.concat(extras(val))), base = dibujoGrafo(CASA.n, CASA.a, true);
@@ -1826,7 +1801,7 @@
   const posNodo = id => CASA.n.find(n => n.id === id);
   const analizarSueltas = val => analizar(CASA.n, CASA.a.concat(extras(val)));
   // El máximo de vértices impares que permiten las dos líneas sueltas, buscado entre todas las puntas posibles.
-  const MAX_IMPARES = (() => { const ids = CASA.n.map(n => n.id); let m = 0;
+  const MAX_IMPARES = (() => { const ids = PUNTAS.map(n => n.id); let m = 0;
     for (const a1 of ids) for (const b1 of ids) for (const a2 of ids) for (const b2 of ids) m = Math.max(m, analizarSueltas({ a1, b1, a2, b2 }).impares);
     return m; })();
   // La manija va un poco hacia adentro del punto, en dirección a la otra punta, para no tapar el número.
@@ -1836,7 +1811,7 @@
     mover: (pt, val) => {
       const [x, y] = aUnid(datosSueltas(val), pt);
       let mejor = val[ctl], dmin = Infinity;
-      for (const n of CASA.n) {
+      for (const n of PUNTAS) {
         const prueba = Object.assign({}, val, { [ctl]: n.id }), p = aUnid(datosSueltas(val), manijaPunta(k, ctl, otra).donde(prueba)), dd = Math.hypot(p[0] - x, p[1] - y) - (n.id === val[ctl] ? 1e-6 : 0);
         if (dd < dmin) { dmin = dd; mejor = n.id; }
       }
@@ -1844,7 +1819,7 @@
     } });
   const mesaSueltas = {
     id: 'lineas-sueltas', titulo: 'Dos líneas sueltas', pieza: 'rm-plano',
-    consigna: 'A la casa se le agregan dos líneas turquesa. Lleva sus puntas a otros puntos y mira cómo cambian los impares.',
+    consigna: 'A la casa se le agregan dos líneas turquesa. Lleva sus puntas a A, B, D o E y mira cómo cambian los impares.',
     controles: [
       { id: 'a1', etiqueta: 'Línea 1 desde', opciones: OPS_P, inicio: 'd' }, { id: 'b1', etiqueta: 'Línea 1 hasta', opciones: OPS_P, inicio: 'e' },
       { id: 'a2', etiqueta: 'Línea 2 desde', opciones: OPS_P, inicio: 'a' }, { id: 'b2', etiqueta: 'Línea 2 hasta', opciones: OPS_P, inicio: 'a' },

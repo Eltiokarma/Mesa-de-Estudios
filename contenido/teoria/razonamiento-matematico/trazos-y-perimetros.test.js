@@ -217,6 +217,17 @@ test('el laboratorio no adelanta ninguna Predice (regla 3)', () => {
   // no tiene sus impares en las dos esquinas de abajo.
   const casa = mesa('lineas-sueltas').dibujo({ a1: 'a', b1: 'a', a2: 'a', b2: 'a' }).datos;
   assert.notDeepEqual(casa.nodos.filter(n => n.color === 'o').map(n => n.id).sort(), ['c', 'd']);
+  // Y no se puede rearmar con las líneas sueltas: en ningún estado de los controles la figura tiene los ocho tramos de la
+  // reja (los cuatro lados, las dos diagonales y el techo). Los arrastres tampoco llevan una punta a C.
+  const REJA = ['ab', 'bc', 'cd', 'ad', 'ac', 'bd', 'ae', 'be'];
+  for (const v of estadosMesa(mesa('lineas-sueltas'))) {
+    const tramos = new Set(mesa('lineas-sueltas').dibujo(v).datos.aristas.map(e => [e.de, e.a].sort().join('')));
+    assert.ok(!REJA.every(t => tramos.has(t)), JSON.stringify(v));
+  }
+  const ini = inicioMesa(mesa('lineas-sueltas'));
+  for (const arr of mesa('lineas-sueltas').arrastres) for (let x = 0; x <= 400; x += 20) for (let y = 0; y <= 300; y += 20) {
+    assert.ok(!Object.values(arr.mover([x, y], ini)).includes('c'), `${arr.id} llega a C`);
+  }
 });
 
 test('el laboratorio: ningún reto está cumplido al abrir, todos se pueden cumplir y las medidas salen del dibujo', () => {
@@ -263,4 +274,54 @@ test('los motivos de las incorrectas dicen la cuenta que de verdad da ese númer
   // Medio círculo de radio 5: 5π + 20 cuenta dos veces el diámetro de 10 cm.
   const medio = idea('arcos-que-suman').ejemplos.find(e => /medio círculo de 5 cm de radio/.test(plano(e.enunciado)));
   assert.match(medio.solucion.map(p => plano(p.texto)).join(' '), /5π \+ 20 cm cuenta el diámetro dos veces/);
+});
+
+// ---------- Cierre de la auditoría (23 dic): datos del mundo solo con fuente leída, figuras y niveles ----------
+test('«En el mundo» y la historia: solo quedan hechos con fuente leída', () => {
+  assert.deepEqual(def.ideas.filter(i => i.mundo).map(i => i.id), ['recorrido-minimo', 'deslizar-lados']);
+  const todo = JSON.stringify([def.ideas.map(i => [i.lee, i.predice, i.mira, i.regla, i.mundo]), def.historia]);
+  // Lo que no se pudo cotejar salió del texto: Kaliningrado, los sona, el trazo de Lima de 1535, Menger 1952 y «1962».
+  assert.ok(!/Kaliningrado|chokwe|\bsona\b|Gerdes|1535|Lima|Menger|1952|1962|cantab/i.test(todo));
+  const cartero = idea('recorrido-minimo').mundo;
+  assert.match(cartero.parrafos[0], /^En 1960, el matemático chino Kwan Mei-Ko/);
+  assert.match(cartero.fuente, /arXiv:2311\.17772/);
+  assert.ok(cartero.fuente.length <= 140);
+  // La pregunta del cartero se responde con la regla: sin impares no se repite nada.
+  assert.equal(correcta(cartero.pregunta.opciones), 'Ninguna');
+  const taxi = idea('deslizar-lados').mundo;
+  assert.match(taxi.fuente, /arXiv:1101\.2920/);
+  // 3 cuadras al este y 4 al norte: 3 + 4 = 7; en línea recta, √(9 + 16) = 5.
+  assert.match(correcta(taxi.pregunta.opciones), /^7 cuadras/);
+  assert.ok(taxi.pregunta.opciones.some(o => /^5 cuadras/.test(o.texto) && !o.correcta));
+  assert.match(def.historia.texto, /^En 1736, Euler publicó/);
+  assert.match(def.historia.fuente.url, /^https:\/\/mathshistory\.st-andrews\.ac\.uk\/HistTopics\/Topology_in_mathematics\/$/);
+});
+
+test('las figuras de cercos no traen puntos alineados que parezcan un vértice de más', () => {
+  const i5 = idea('deslizar-lados');
+  const figuras = [i5.lee.tarjetas[0].dibujo, i5.predice.dibujo, i5.regla.dibujo].concat([1, 2, 3, 4, 5, 6].map(n => i5.juega.dibujo({ n, ver: 'no' })))
+    .concat(i5.ejemplos.map(e => e.figura)).concat(Array.from({ length: 60 }, (_, s) => i5.ahoraTu.generar(s + 1).dibujo)).concat(Array.from({ length: 60 }, (_, s) => i5.resuelve.generar(s + 1).dibujo));
+  for (const f of figuras) {
+    const p = f.datos.regiones[0].puntos;
+    p.forEach((b, k) => {
+      const a = p[(k + p.length - 1) % p.length], c = p[(k + 1) % p.length];
+      const alineado = Math.abs((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])) < 1e-9;
+      assert.ok(!alineado, `punto alineado ${JSON.stringify(b)} en ${JSON.stringify(p).slice(0, 120)}`);
+    });
+  }
+});
+
+test('idea 4: las figuras traen las medidas de una pieza, y los ejemplos de nivel 3 no repiten un problema de nivel 2', () => {
+  const i4 = idea('piezas-juntas');
+  for (const f of i4.ejemplos.map(e => e.figura).concat(Array.from({ length: 40 }, (_, s) => i4.ahoraTu.generar(s + 1).dibujo), Array.from({ length: 40 }, (_, s) => i4.resuelve.generar(s + 1).dibujo))) {
+    assert.equal(f.datos.cotas.length, 2);
+    assert.ok(f.datos.cotas.every(c => /^\d+(,\d+)? cm$/.test(c.t)));
+  }
+  // El mismo enunciado con otros números no cuenta como un problema nuevo.
+  const molde = e => plano(e.enunciado).replace(/\d+(,\d+)?/g, 'N').replace(/Tres|Cuatro|Cinco|Seis|Ocho/g, 'N');
+  const n2 = new Set(i4.ejemplos.filter(e => e.nivel === 2).map(molde));
+  for (const e of i4.ejemplos.filter(e => e.nivel === 3)) assert.ok(!n2.has(molde(e)), e.titulo);
+  // Los dos ejemplos nuevos, contados por cuadritos.
+  assert.equal(piezasAparte([0, 1, 2, 3].flatMap(j => [[0, j, 3, 1], [3, j, 3, 1]])), 20);
+  assert.equal(piezasAparte([[0, 0, 3, 3], [2, 3, 3, 3], [0, 6, 3, 3], [2, 9, 3, 3]]), 42);
 });
