@@ -50,11 +50,12 @@
   // calcula con el encuadre del dibujo del valor actual. Con un control de opciones, la manija elige la opción cuya
   // manija (dibujada en su propio encuadre) queda más cerca del dedo: sobre su propio punto, devuelve la misma.
   const QM = () => Kit.piezas['quim-molecula'];
-  // La manija va 22 px hacia afuera del átomo (lejos del centro de la figura) para no tapar su rótulo.
+  // La manija va 28 px hacia afuera del átomo (lejos del centro de la figura): con 22 tapaba el subíndice de CH₃.
   const enFigura = (dib, id) => {
     const d = dib.datos, g = QM().encuadre(d), a = d.atomos.find(x => x.id === id);
     const x = g.X(a.x), y = g.Y(a.y), vx = x - 160, vy = y - g.alto / 2, L = Math.hypot(vx, vy);
-    return L < 1 ? { x, y: y + 22 } : { x: x + 22 * vx / L, y: y + 22 * vy / L };
+    const sep = Math.abs(x + 28 * vx / (L || 1) - 160) > 154 ? 22 : 28; // en la cadena más larga no sale del dibujo
+    return L < 1 ? { x, y: y + 28 } : { x: x + sep * vx / L, y: y + sep * vy / L };
   };
   const cercana = (valores, donde, pt, val, id, medida) => {
     const dist = medida || ((p, q) => Math.hypot(p.x - q.x, p.y - q.y));
@@ -352,7 +353,7 @@
         ],
         porque: 'El doble ocupa dos de los cuatro lugares de cada carbono. Quedan dos para hidrógenos en cada uno: cuatro en total.',
       },
-      fuente: 'OpenStax, Biology 2e, sección 30.6: el etileno, C₂H₄, y la maduración de los frutos.',
+      fuente: 'OpenStax, Biology 2e, 30.6: openstax.org/books/biology-2e/pages/30-6-plant-sensory-systems-and-responses',
     },
     resuelve: { generar: s => resolverDesde(TIPOS1, s, true) },
     ahoraTu: { voz: 'Cuenta los enlaces de cada carbono.', generar: s => desdeGenerador(TIPOS1, s, true) },
@@ -538,7 +539,7 @@
         ],
         porque: 'La vaporización separa moléculas, no átomos. Cada molécula sigue teniendo sus cuatro carbonos y sus diez hidrógenos, unidos igual.',
       },
-      fuente: 'EIA (EE. UU.), Hydrocarbon gas liquids explained: propano y butanos, gases a presión normal y líquidos a mayor presión.',
+      fuente: 'EIA (EE. UU.), «Hydrocarbon gas liquids explained»: eia.gov/energyexplained/hydrocarbon-gas-liquids',
     },
     resuelve: { generar: s => resolverDesde(TIPOS2, s) },
     ahoraTu: { voz: 'Compara siempre con la cadena abierta.', generar: s => desdeGenerador(TIPOS2, s) },
@@ -666,7 +667,7 @@
       hecho: 'La gasolina tiene un límite de benceno',
       parrafos: [
         'La gasolina es una mezcla de muchos hidrocarburos, y entre ellos hay aromáticos como el tolueno y el benceno. El benceno preocupa más que los otros: respirarlo durante mucho tiempo puede causar cáncer.',
-        'Por eso muchos países limitan cuánto benceno puede llevar la gasolina. En Estados Unidos, desde 2011, el benceno debe ser en promedio 0,62 % de su volumen o menos. Es una de las razones para no usar gasolina como disolvente ni para lavarse las manos.',
+        'Por eso las normas limitan cuánto benceno puede llevar la gasolina. En el Perú, las gasolinas Regular y Premium pueden tener como máximo 2\u00a0% de su volumen: 2\u00a0mL de benceno en cada 100\u00a0mL.',
       ],
       figura: Object.assign({ pieza: 'quim-molecula' }, vistaAnillo('tolueno')),
       pregunta: {
@@ -678,7 +679,7 @@
         ],
         porque: 'El tolueno es C₆H₅–CH₃: su anillo tiene los 6 electrones π repartidos, y el CH₃ que cuelga no cambia eso.',
       },
-      fuente: 'EPA (EE. UU.): Gasoline Mobile Source Air Toxics (0,62 % desde 2011) y ficha Benzene (cancerígeno humano).',
+      fuente: 'MINEM, R. M. 469-2021 (busquedas.elperuano.pe); ATSDR, «Benceno» (atsdr.cdc.gov/es/toxfaqs/es_tfacts3.html)',
     },
     resuelve: { generar: s => resolverDesde(TIPOS3, s) },
     ahoraTu: { voz: 'Busca primero el anillo de benceno.', generar: s => desdeGenerador(TIPOS3, s) },
@@ -812,7 +813,7 @@
     mundo: {
       hecho: 'La escala de la gasolina termina en un isómero',
       parrafos: [
-        'Cada gasolina tiene un número, el octanaje, que en los autos suele pasar de 90. Dice cuánto aguanta la gasolina ser comprimida en el motor sin encenderse antes de tiempo, porque cuando se adelanta el motor golpetea y se daña.',
+        'Cada gasolina tiene un número, el octanaje: en el Perú, la Regular tiene al menos 90 y la Premium, 95. Dice cuánto aguanta la gasolina ser comprimida en el motor sin encenderse antes de tiempo, porque cuando se adelanta el motor golpetea y se daña.',
         'La escala se hizo con dos hidrocarburos puros, uno en cada extremo. Al heptano, una cadena de siete carbonos en fila que se enciende muy fácil, se le dio 0. Al isooctano, que tiene ocho carbonos y tres ramas, se le dio 100: las ramas cambian mucho la manera de arder.',
       ],
       figura: DIB('CH₃–C(CH₃)₂–CH₂–CH(CH₃)–CH₃'),
@@ -825,7 +826,7 @@
         ],
         porque: 'El octano también es C₈H₁₈: los mismos átomos, con los ocho carbonos en una sola fila y sin ramas.',
       },
-      fuente: 'EIA (EE. UU.), Gasoline explained: octanaje 100 para el isooctano y 0 para el heptano normal.',
+      fuente: 'EIA (eia.gov/energyexplained/gasoline/octane-in-depth.php) y MINEM, R. M. 469-2021 (busquedas.elperuano.pe)',
     },
     resuelve: { generar: s => resolverDesde(TIPOS4, s) },
     ahoraTu: { voz: 'Cuenta átomos primero; después compara uniones.', generar: s => desdeGenerador(TIPOS4, s) },
@@ -867,9 +868,11 @@
     pasos.push({ fin: true, lee: ALQ[k].lee });
     return pasos;
   }
+  // El marco abarca también el carbono de los dos grupos; sin él, el borde pasaba por encima de su letra.
+  const conSuC = ids => (ids.length < 2 ? ids : [ids[0] === 'g0' ? 'a' : 'b', ...ids]);
   const vistaAlqViva = val => {
     const pasos = revisaAlq(val.k), p = pasos[fase(val.r, pasos.length)];
-    return { fig: figura([mover(alqueno(ALQ[val.k].g, null), 0, 0, '')], Object.assign({ escala: 48, alto: 170 }, p.fin ? {} : { resaltos: [{ atomos: p.atomos, color: 'f' }, ...(p.y ? [{ atomos: p.y, color: 'f' }] : [])] })), p };
+    return { fig: figura([mover(alqueno(ALQ[val.k].g, null), 0, 0, '')], Object.assign({ escala: 48, alto: 170 }, p.fin ? {} : { resaltos: [{ atomos: conSuC(p.atomos), color: 'f' }, ...(p.y ? [{ atomos: p.y, color: 'f' }] : [])] })), p };
   };
   const QUIRAL = (izq) => {
     const s = izq ? 1 : -1;
@@ -958,8 +961,8 @@
         { atomos: [{ id: 'e1', t: '', x: 2.8, y: 2.6, desde: 3 }, { id: 'e2', t: '', x: 2.8, y: 4.4, desde: 3 }], enlaces: [{ a: 'e1', b: 'e2', orden: 1, discontinuo: true, desde: 3 }] },
       ], {
         escala: 34,
-        textos: [{ x: 0.65, y: 1.5, t: 'cis', desde: 1 }, { x: 4.95, y: 1.5, t: 'trans', desde: 1 }, { x: 2.8, y: 2.3, t: 'espejo', desde: 3 }],
-        resaltos: [{ atomos: ['ag0', 'ag1'], color: 'f', desde: 2 }, { atomos: ['ag2', 'ag3'], color: 'f', desde: 2 }],
+        textos: [{ x: 0.65, y: 1.68, t: 'cis', desde: 1 }, { x: 4.95, y: 1.68, t: 'trans', desde: 1 }, { x: 2.8, y: 2.3, t: 'espejo', desde: 3 }],
+        resaltos: [{ atomos: ['aa', 'ag0', 'ag1'], color: 'f', desde: 2 }, { atomos: ['ab', 'ag2', 'ag3'], color: 'f', desde: 2 }],
       }).datos,
       voz: 'Revisemos qué condición tiene cada caso.',
       pasos: [
@@ -982,7 +985,7 @@
       hecho: 'Una grasa trans nació siendo un aceite cis',
       parrafos: [
         'Los aceites de cocina tienen cadenas largas de carbono con enlaces dobles, casi todos cis. El cis dobla la cadena, y las cadenas dobladas no se acomodan bien juntas: por eso el aceite es líquido.',
-        'Para endurecer un aceite, la industria le agrega hidrógeno en presencia de un metal. Si la reacción queda a medias, parte de los dobles que sobran pasa a trans: la cadena queda más recta. Esas grasas trans aumentan el riesgo de enfermedades del corazón. La OMS pide que no pasen de 2 g por cada 100 g de grasa.',
+        'Para endurecer un aceite, la industria le agrega hidrógeno en presencia de un metal. Si la reacción queda a medias, parte de los dobles que sobran pasa a trans: la cadena queda más recta. Esas grasas trans aumentan el riesgo de enfermedades del corazón. La OMS pide que no pasen de 2\u00a0g por cada 100\u00a0g de grasa.',
       ],
       pregunta: {
         texto: 'Una cadena de aceite tiene un tramo …CH₂–CH=CH–CH₂… ¿Por qué ese tramo puede ser cis o trans?',
@@ -993,7 +996,7 @@
         ],
         porque: 'En los dos carbonos del doble los grupos son distintos, un H y un trozo de cadena. Los dos H pueden quedar del mismo lado o en lados opuestos.',
       },
-      fuente: 'OMS, Trans fat: límite de 2 g por 100 g de grasa. OpenStax Biology 2e, 3.3: cis, trans e hidrogenación.',
+      fuente: 'OMS (who.int/news-room/fact-sheets/detail/trans-fat) y OpenStax, Biology 2e (openstax.org/books/biology-2e/pages/3-3-lipids)',
     },
     resuelve: { generar: s => resolverDesde(TIPOS5, s, true) },
     ahoraTu: { voz: 'Revisa los grupos de cada carbono.', generar: s => desdeGenerador(TIPOS5, s, true) },
@@ -1009,7 +1012,7 @@
     // partes: estructuras y '+', en orden; cada estructura empieza donde terminó el rótulo anterior.
     const out = []; let x = 0, k = 0; const textos = [];
     for (const p of partes) {
-      if (p === '+') { textos.push(Object.assign({ x: x + 0.3, y, t: '+', peso: 700 }, extra)); x += 0.6; continue; }
+      if (p === '+') { textos.push(Object.assign({ x: x + 0.4, y, t: '+', peso: 700 }, extra)); x += 0.8; continue; }
       const izq = Math.min(...p.n.map(a => a[2] - medio(a[1]))), der = Math.max(...p.n.map(a => a[2] + medio(a[1])));
       out.push(mover(p, x - izq, y, `${pref}${k++}`, extra)); x += der - izq;
     }
@@ -1040,7 +1043,7 @@
     const desplaza = (fl, dx) => fl.partes.forEach(p => p.atomos.forEach(a => { a.x += dx; })) || fl.textos.forEach(t => { t.x += dx; });
     const W = Math.max(R.ancho, P.ancho);
     desplaza(R, (W - R.ancho) / 2); desplaza(P, (W - P.ancho) / 2);
-    const fig = figura([...R.partes, ...P.partes], Object.assign({ escala: 36, alto: 190, flechas: [{ de: [W / 2, 0.55], a: [W / 2, 1.85] }], textos: [...R.textos, ...P.textos] }, extra));
+    const fig = figura([...R.partes, ...P.partes], Object.assign({ escala: 36, alto: 190, flechas: [{ de: [W / 2, 0.55], a: [W / 2, 1.75] }], textos: [...R.textos, ...P.textos] }, extra));
     return fig;
   }
   // Animación: el conteo hace el inventario de la reacción, elemento por elemento (arriba contra abajo) y al final
@@ -1190,7 +1193,7 @@
         ],
         porque: 'Un CO lleva un átomo de oxígeno y un CO₂ lleva dos. Con poco oxígeno no alcanza para que todos los carbonos tomen dos.',
       },
-      fuente: 'EPA (EE. UU.), Carbon monoxide’s impact on indoor air quality: cocinas y estufas de gas sin ventilación.',
+      fuente: 'EPA (EE. UU.), monóxido de carbono: epa.gov/indoor-air-quality-iaq/carbon-monoxides-impact-indoor-air-quality',
     },
     resuelve: { generar: s => resolverDesde(TIPOS6, s) },
     ahoraTu: { voz: 'Compara reactivos y productos.', generar: s => desdeGenerador(TIPOS6, s) },

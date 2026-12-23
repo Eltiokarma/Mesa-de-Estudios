@@ -185,13 +185,13 @@
     abre: 'Con a > 0 la parábola abre hacia arriba; con a < 0, hacia abajo',
     simetria: 'La parábola es simétrica respecto de la vertical que pasa por su vértice',
     ingreso: 'Lo que se cobra es el precio de cada una por la cantidad que se vende',
-    piso: '⌊x⌋ es el mayor entero que no pasa de x',
+    piso: '⌊x⌋ es el mayor entero que no pasa de\u00a0x',
     pisoN: '⌊x⌋ = n se cumple cuando n ≤ x < n + 1',
     abs: '|x| es la distancia de x al 0',
     sgn: 'sgn(x) da 1 si x > 0, 0 si x = 0 y −1 si x < 0',
     raizDef: '√x es el número que no es negativo y que, al cuadrado, da x',
-    comp: '(f∘g)(x) = f(g(x)) y (g∘f)(x) = g(f(x))',
-    oper: '(f + g)(x) = f(x) + g(x); (f − g)(x) = f(x) − g(x); (f · g)(x) = f(x) · g(x)',
+    comp: '(f∘g)\u2060(x) = f\u2060(g(x)) y (g∘f)\u2060(x) = g\u2060(f(x))',
+    oper: '(f + g)\u2060(x) = f(x) + g(x); (f − g)\u2060(x) = f(x) − g(x); (f · g)\u2060(x) = f(x) · g(x)',
     domComp: 'x tiene que estar en el dominio de g, y g(x), en el de f',
     mover: 'y = f(x − h) + k mueve la gráfica h en horizontal y k en vertical',
     voltear: '−f(x) cambia el signo de y; f(−x) cambia el signo de x',
@@ -317,14 +317,14 @@
   // Temperature is only defined for temperatures at or below 50°F and wind speeds above 3 mph» (50 °F = 10 °C; 3 mph ≈ 4,8 km/h).
   const MUNDO_1 = {
     hecho: 'La fórmula de la sensación de frío no acepta calor',
-    parrafos: ['Cuando hay viento, el mismo aire frío se siente más frío todavía. El servicio del clima de Estados Unidos usa una función: entran la temperatura del aire y la rapidez del viento, y sale la temperatura que siente la piel.',
-      'Pero esa función también tiene su dominio, como cualquier otra. Solo está definida con aire a 10 °C o menos y viento de más de unos 5 km/h. Una madrugada de helada en Puno, con viento, está en ese dominio. Un mediodía en la playa no lo está: el número que diera la calculadora no significaría nada.'],
+    parrafos: ['Cuando hay viento, el mismo aire frío se siente más frío todavía. El servicio del clima de Estados Unidos usa una función: entran la temperatura del aire y la rapidez del viento, y sale la temperatura que sienten las personas.',
+      'Pero esa función también tiene su dominio, como cualquier otra. Solo está definida con aire a 10\u00a0°C o menos y viento de más de unos 5\u00a0km/h. Una madrugada de helada en Puno, con viento, está en ese dominio. Un mediodía en la playa no lo está: el número que diera la calculadora no significaría nada.'],
     pregunta: { texto: 'En Piura hay 30 °C y sopla un viento de 20 km/h. ¿Qué sensación de frío le toca con esa función?',
       opciones: [{ id: 'c', texto: 'Ninguna: 30 °C no está en su dominio', correcta: true },
-        { id: 'cero', texto: '0 °C, porque no hace frío', error: 'TAL-MUNDO-CERO', siFuera: 'Bien ver que no hace frío. Pero 0 °C es una salida, y muy fría. Fuera del dominio no hay salida, ni siquiera el 0.' },
-        { id: 'igual', texto: '30 °C, la misma del aire', error: 'TAL-MUNDO-IGUAL', siFuera: 'Bien ver que el viento no la vuelve fría. Pero la función no da 30 °C: a esa entrada no le asigna ninguna salida.' }],
-      porque: 'La función solo acepta 10 °C o menos. Como 30 °C es más que 10 °C, está fuera del dominio y no le toca ninguna salida.' },
-    fuente: 'National Weather Service (EE. UU.), preguntas frecuentes sobre el frío (weather.gov/safety/cold-faqs).',
+        { id: 'cero', texto: '0\u00a0°C, porque no hace frío', error: 'TAL-MUNDO-CERO', siFuera: 'Bien ver que no hace frío. Pero 0\u00a0°C es una salida, y muy fría. Fuera del dominio no hay salida, ni siquiera el 0.' },
+        { id: 'igual', texto: '30\u00a0°C, la misma del aire', error: 'TAL-MUNDO-IGUAL', siFuera: 'Bien ver que el viento no la vuelve fría. Pero la función no da 30\u00a0°C: a esa entrada no le asigna ninguna salida.' }],
+      porque: 'La función solo acepta 10\u00a0°C o menos. Como 30\u00a0°C es más que 10\u00a0°C, está fuera del dominio y no le toca ninguna salida.' },
+    fuente: 'National Weather Service (EE. UU.), preguntas frecuentes sobre el frío: weather.gov/safety/cold-faqs',
     voz: 'Esto pasa de verdad: una fórmula también tiene su dominio.',
   };
   const dominioRango = {
@@ -497,14 +497,14 @@
   // modelo de los libros (carga repartida a lo ancho); la página no lo dice, y el texto lo cuenta como un cálculo.
   const MUNDO_2 = {
     hecho: 'El cable de un puente colgante baja hasta la mitad',
-    parrafos: ['En el puente Golden Gate, en San Francisco, hay 1280 m entre las dos torres. De una a otra cuelgan los cables que sostienen la pista. Como la pista pesa casi lo mismo en cada metro, en los cálculos el cable se trata como una parábola que abre hacia arriba.',
+    parrafos: ['En el puente Golden Gate, en San Francisco, hay 1280 m entre las dos torres. De una a otra cuelgan los cables que sostienen la pista. Como la pista pesa casi lo mismo en cada metro, el cable toma una forma muy parecida a una parábola que abre hacia arriba.',
       'Las dos torres tienen la misma altura, así que son dos puntos simétricos. Por eso no hace falta medir el cable para saber dónde baja más: es en el eje de simetría.'],
     pregunta: { texto: 'En otro puente colgante, las torres iguales están en x = 100 m y en x = 700 m. ¿En qué valor de x está el punto más bajo del cable?',
       opciones: [{ id: 'c', texto: 'x = 400 m', correcta: true },
-        { id: 'resta', texto: 'x = 300 m', error: 'TAL-MITAD-RESTA', siFuera: 'Bien hallar la mitad de la separación: 600 entre 2 es 300. Pero esos 300 m se cuentan desde la primera torre, que está en 100.' },
-        { id: 'suma', texto: 'x = 800 m', error: 'TAL-MITAD-SUMA', siFuera: 'Bien sumar las dos posiciones. Pero falta dividir entre 2: el punto x = 800 m queda fuera del puente.' }],
+        { id: 'resta', texto: 'x = 300\u00a0m', error: 'TAL-MITAD-RESTA', siFuera: 'Bien hallar la mitad de la separación: 600 entre 2 es 300. Pero esos 300\u00a0m se cuentan desde la primera torre, que está en 100.' },
+        { id: 'suma', texto: 'x = 800\u00a0m', error: 'TAL-MITAD-SUMA', siFuera: 'Bien sumar las dos posiciones. Pero falta dividir entre 2: el punto x = 800\u00a0m queda fuera del puente.' }],
       porque: 'Las torres están a la misma altura, así que el vértice queda a mitad de camino: (100 + 700) entre 2 es 400.' },
-    fuente: 'Golden Gate Bridge District, estadísticas de diseño y construcción (goldengate.org): 1280 m entre torres.',
+    fuente: 'Golden Gate Bridge (goldengate.org, «Design & Construction Stats»); la parábola: plus.maths.org/content/outer-space-bridging-gap',
     voz: 'Esto pasa de verdad: la simetría ahorra medir.',
   };
   const cuadratica = {
@@ -704,10 +704,10 @@
         { id: 'trunca', texto: '−3', error: 'TAL-PISO-TRUNCA', siFuera: 'Bien querer quitar los decimales: eso hace la orden int. Pero −3 es mayor que −3,5, y el piso no puede pasarse.' },
         { id: 'exacta', texto: '−3,5', error: 'TAL-PISO-ENTERO', siFuera: 'Bien dividir: −7 entre 2 es −3,5. Pero el piso es siempre un entero, y falta bajar al de la izquierda.' }],
       porque: '−3,5 está entre −4 y −3. El mayor entero que no pasa de −3,5 es −4.' },
-    fuente: 'Manual de Python 3, «Built-in Types» (docs.python.org).',
+    fuente: 'Manual de Python 3, «Built-in Types»: docs.python.org/3/library/stdtypes.html',
     voz: 'Esto pasa de verdad: una unidad de diferencia rompe un programa.',
   };
-  const rectaPiso = (min, max, filas, elementos) => ({ min, max, paso: 1, decimales: 0, variable: 'x', color: 'o', filas, elementos });
+  const rectaPiso = (min, max, filas, elementos) => ({ min, max, paso: 1, decimales: 0, variable: 'x', variableAlFinal: true, color: 'o', filas, elementos });
   const especiales = {
     id: 'especiales',
     titulo: 'Cuatro funciones especiales',
@@ -887,10 +887,10 @@
       ['Para 212 °F, primero se resta 32 y se divide entre 1,8:', { linea: ['(212 − 32) ÷ 1,8 = 100'] }, 'Son 100 °C. Ese resultado entra en la segunda función, que suma 273,15:', { linea: ['100 + 273,15 = 373,15'] }]],
     pregunta: { texto: 'Un termómetro marca 50 °F. ¿Cuántos kelvin son?',
       opciones: [{ id: 'c', texto: '283,15 K', correcta: true },
-        { id: 'medio', texto: '10 K', error: 'TAL-COMP-MEDIO', siFuera: 'Bien el primer paso: (50 − 32) entre 1,8 es 10. Pero esos son grados Celsius; falta la segunda función, que suma 273,15.' },
-        { id: 'orden', texto: '161,75 K', error: 'TAL-COMP-ORDEN', siFuera: 'Bien usar las dos funciones. Pero en el otro orden: sumar 273,15 a los 50 °F mezcla escalas. Primero se pasa a Celsius.' }],
-      porque: 'Primero, (50 − 32) entre 1,8 da 10 °C. Después, 10 + 273,15 da 283,15 K. El orden no se puede cambiar.' },
-    fuente: 'NIST (EE. UU.), Special Publication 811, apéndice B.8.',
+        { id: 'medio', texto: '10\u00a0K', error: 'TAL-COMP-MEDIO', siFuera: 'Bien el primer paso: (50 − 32) entre 1,8 es 10. Pero esos son grados Celsius; falta la segunda función, que suma 273,15.' },
+        { id: 'orden', texto: '161,75\u00a0K', error: 'TAL-COMP-ORDEN', siFuera: 'Bien usar las dos funciones. Pero en el otro orden: sumar 273,15 a los 50\u00a0°F mezcla escalas. Primero se pasa a Celsius.' }],
+      porque: 'Primero, (50 − 32) entre 1,8 da 10\u00a0°C. Después, 10 + 273,15 da 283,15\u00a0K. El orden no se puede cambiar.' },
+    fuente: 'NIST (EE. UU.), Special Publication 811, apéndice B.8: nist.gov/pml/special-publication-811',
     voz: 'Esto pasa de verdad: la salida de una fórmula entra en otra.',
   };
   const composicion = {
@@ -1050,11 +1050,11 @@
     ej(3, 'Tres cambios en un punto', 'El punto (4; −1) está en y = f(x). ¿A qué punto pasa en y = −f(x + 1) + 3?', [DD.mover, DD.voltear], [['A f le tiene que llegar 4.', 'x + 1 = 4', 'x = 3'], ['La salida −1 cambia de signo y después se suma 3.', '−(−1) + 3 = 4'],
       ['La **A** va a la derecha. La **B** olvida voltear: −1 + 3.'], ['La **D** hace las dos cosas mal. La **E** cambia también el signo de la entrada.']], PC('(3; 4)'), { alt: ['(5; 4)', '(3; 2)', '(3; 4)', '(5; 2)', '(−3; 4)'], L: 'C' }),
     ej(3, 'Los cortes de una V', 'La gráfica de y = |x − 3| − 2 corta el eje x en dos puntos. ¿Cuánto suman sus valores de x?', ['En el eje x, y = 0', DD.abs], [['Se busca lo que está a distancia 2 de 3.', '|x − 3| = 2', '3 − 2 = 1', '3 + 2 = 5'], ['Se suman; también es el doble del 3 del vértice.', '1 + 5 = 6'],
-      ['La **A** lee el vértice en −3. La **B** y la **E** dan un solo corte, el 5 o el 1.'], ['La **C** resta: 5 − 1.']], PC('6'), { alt: ['−6', '5', '4', '6', '1'], L: 'D' }),
+      ['La **A** lee el vértice en −3. La **B** y la **E** dan un solo corte, el 5 o el\u00a01.'], ['La **C** resta: 5 − 1.']], PC('6'), { alt: ['−6', '5', '4', '6', '1'], L: 'D' }),
     ej(3, 'Mover y después voltear', 'La curva y = √(x) se mueve 2 a la izquierda y después se voltea sobre el eje x. ¿Cuál es su ecuación?', [DD.mover, DD.voltear], [['Dos a la izquierda: x + 2 adentro.', 'y = √(x + 2)'], ['Espejo en el eje x: el menos va delante de toda la raíz.', 'y = −√(x + 2)'],
       ['La **A** voltea sobre el eje y. La **C** la mueve a la derecha. La **D** olvida voltear. La **E** sube 2 en vez de moverla a lo ancho.']], SA('y = −√(x + 2)'), { alt: ['y = √(−x + 2)', 'y = −√(x + 2)', 'y = −√(x − 2)', 'y = √(x + 2)', 'y = −√(x) + 2'], L: 'B' }),
   ];
-  // «En el mundo» 5: NOAA (EE. UU.), oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html, abierto el 22 dic
+  // «En el mundo» 5: NOAA (EE. UU.), «Tides and Water Levels», lección «The Lunar Day» (oceanservice.noaa.gov)
   // 2026: «a lunar day is 24 hours and 50 minutes»; «High tides occur 12 hours and 25 minutes apart». La gráfica de mañana se
   // cuenta como «casi la misma, 50 minutos después»: las alturas cambian un poco de un día a otro.
   const MUNDO_5 = {
@@ -1066,7 +1066,7 @@
         { id: 'antes', texto: '2:10 p. m.', error: 'AL28', siFuera: 'Bien usar los 50 minutos. Pero x − 50 no adelanta la marea: x tiene que ser 50 más para dar la misma altura que hoy.' },
         { id: 'igual', texto: '3:00 p. m.', error: 'TAL-REFLEJO-NADA', siFuera: 'Bien ver que la altura se repite casi igual. Pero el ciclo dura 24 horas y 50 minutos, no 24 horas justas.' }],
       porque: 'Restar 50 adentro corre la gráfica 50 minutos a la derecha: lo que hoy pasó a las 3:00 p. m., mañana pasa a las 3:50 p. m.' },
-    fuente: 'NOAA (EE. UU.), «Tides and Water Levels: Frequency of Tides — The Lunar Day».',
+    fuente: 'NOAA (EE. UU.), «Tides and Water Levels», lección «The Lunar Day» (oceanservice.noaa.gov)',
     voz: 'Esto pasa de verdad: la misma curva, un poco después.',
   };
   const traslaciones = {
@@ -1260,7 +1260,7 @@
         { id: 'doble', texto: '2 veces', error: 'TAL-LINEAL', siFuera: 'Bien si la función fuera lineal: el doble da el doble. Pero la rapidez va al cubo, y el 2 también se eleva al cubo.' },
         { id: 'seis', texto: '6 veces', error: 'TAL-CUBO-TRIPLE', siFuera: 'Bien usar el 3. Pero elevar al cubo no es multiplicar por 3: 2 · 3 = 6, y 2³ es 2 · 2 · 2.' }],
       porque: 'La rapidez va al cubo: si se duplica, la potencia se multiplica por 2³, que es 8.' },
-    fuente: 'Departamento de Energía de EE. UU., WINDExchange, «Small Wind Handbook» (energy.gov).',
+    fuente: 'Departamento de Energía de EE. UU., WINDExchange, «Small Wind Guidebook» (energy.gov)',
     voz: 'Esto pasa de verdad: el mayor exponente manda.',
   };
   const PRED6 = cubica([1, -1, 2], -1);

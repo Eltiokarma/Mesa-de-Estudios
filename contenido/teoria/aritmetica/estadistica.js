@@ -258,7 +258,7 @@
         { id: 'muestra', texto: 'Las 36 594 viviendas visitadas', error: 'AT-MUESTRA-POBLACION', siFuera: 'Esas son las que se observan: la muestra. La población es el grupo del que se quiere saber.' },
         { id: 'urbana', texto: 'Las 24 242 viviendas urbanas', error: 'AT-MUESTRA-POBLACION', siFuera: 'Esas son solo una parte de la muestra: faltan las rurales y todas las que no se visitaron.' }],
         porque: 'La encuesta quiere describir a todo el país con lo que responde una parte. Por eso importa tanto cómo se elige esa parte.' },
-      fuente: 'INEI, Encuesta Nacional de Hogares 2024, ficha técnica: tamaño de la muestra',
+      fuente: 'INEI, Encuesta Nacional de Hogares 2024, ficha técnica (proyectos.inei.gob.pe)',
       // https://proyectos.inei.gob.pe/iinei/srienaho/Descarga/DocumentosMetodologicos/2024-63/01_Ficha_Tecnica.pdf
     },
     ejemplos: EJ1,
@@ -467,7 +467,7 @@
         { id: 'nueve', texto: '9 veces', error: 'AT-AREA', siFuera: 'Con 9 veces el ancho, el área quedaría 81 veces más grande: exageraría muchísimo.' },
         { id: 'mitad', texto: '4,5 veces', error: 'AT-AREA', siFuera: 'Partir 9 entre 2 no deshace un cuadrado. Con 4,5 veces el ancho, el área crecería unas 20 veces.' }],
         porque: 'El área crece con el cuadrado del ancho, y 3 por 3 es 9.' },
-      fuente: 'W. Playfair, The Statistical Breviary (1801), explicación de las láminas — Internet Archive',
+      fuente: 'W. Playfair, The Statistical Breviary (1801), explicación de las láminas: archive.org/details/statisticalbrev00playgoog',
       // https://archive.org/details/statisticalbrev00playgoog
     },
     ejemplos: EJ2,
@@ -673,7 +673,7 @@
         { id: 'media', texto: '126 700 dólares', error: 'AT-MEDIA-MITAD', siFuera: 'Esa es la media: reparte el dinero por igual. No tiene por qué dejar la mitad de los hogares a cada lado.' },
         { id: 'entre', texto: '107 080 dólares', error: 'AT-MEDIANA-RANGO', siFuera: 'Ese es el punto medio entre los dos números. Ya hay uno que parte en dos la fila de hogares.' }],
         porque: 'La mediana es la que parte la fila ordenada en dos mitades.' },
-      fuente: 'U.S. Census Bureau, Historical Income Tables, tabla H-6: ingreso mediano y medio de los hogares',
+      fuente: 'Censo de EE. UU., tabla H-6: www2.census.gov/programs-surveys/cps/tables/time-series/historical-income-households/h06ar.xlsx',
       // https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-income-households/h06ar.xlsx
     },
     ejemplos: EJ3,
@@ -879,7 +879,7 @@
         { id: 'igual', texto: 'Los dos igual', error: 'AR15', siFuera: 'Subieron el mismo porcentaje, pero las familias gastan más en pan y cereales: ese aumento pesa más.' },
         { id: 'frutas', texto: 'Las frutas', error: 'AT-INVIERTE', siFuera: 'Las frutas pesan menos en el gasto: 2,6 contra 4,4.' }],
         porque: 'A igual aumento, empuja más el que tiene más peso.' },
-      fuente: 'INEI, Variación de los indicadores de precios de la economía, enero de 2025: ponderaciones nacionales',
+      fuente: 'INEI, Variación de los indicadores de precios de la economía, enero de 2025, ponderaciones del cuadro nacional (inei.gob.pe)',
       // https://www.inei.gob.pe/media/MenuRecursivo/boletines/02informetecnicovariaciondelosindicadoresdepreciosdelaeconomiaenero2025.pdf
     },
     ejemplos: EJ4,
@@ -1090,10 +1090,10 @@
       parrafos: ['Para saber si un adolescente crece como se espera, en los centros de salud se compara su estatura con una tabla de la Organización Mundial de la Salud. La tabla no da una sola estatura «correcta»: da percentiles.', 'Para las chicas de 17 años, el percentil 25 es 158,3 cm, el 50 es 162,9 cm y el 75 es 167,4 cm.'],
       pregunta: { texto: 'Según esa tabla, ¿qué parte de las chicas de 17 años mide entre 158,3 y 167,4 cm?', opciones: [
         { id: 'c', texto: 'La mitad', correcta: true },
-        { id: 'tres', texto: 'Tres de cada cuatro', error: 'AT-F-ACUMULADA', siFuera: 'Esa es la parte que mide menos de 167,4 cm. Falta quitar a las que miden menos de 158,3.' },
-        { id: 'cuarta', texto: 'La cuarta parte', error: 'AT-LADO', siFuera: 'La cuarta parte mide menos de 158,3 cm. Entre los dos valores hay dos cuartas partes.' }],
+        { id: 'tres', texto: 'Tres de cada cuatro', error: 'AT-F-ACUMULADA', siFuera: 'Esa es la parte que mide menos de 167,4\u00a0cm. Falta quitar a las que miden menos de 158,3.' },
+        { id: 'cuarta', texto: 'La cuarta parte', error: 'AT-LADO', siFuera: 'La cuarta parte mide menos de 158,3\u00a0cm. Entre los dos valores hay dos cuartas partes.' }],
         porque: 'Son el primer cuartil y el tercero: entre ellos está la mitad central del grupo.' },
-      fuente: 'Organización Mundial de la Salud, referencia de crecimiento de 5 a 19 años: estatura para la edad',
+      fuente: 'OMS, estatura para la edad: who.int/tools/growth-reference-data-for-5to19-years/indicators/height-for-age',
       // https://www.who.int/tools/growth-reference-data-for-5to19-years/indicators/height-for-age
     },
     ejemplos: EJ5,
@@ -1301,7 +1301,7 @@
         { id: 'si', texto: 'Sí: su desviación estándar es mayor', error: 'AT-CV', siFuera: 'Es mayor en centímetros, pero los chicos también son más altos. Falta comparar cada desviación con la media de su grupo.' },
         { id: 'media', texto: 'Sí: su media es mayor', error: 'AT-MEDIA-DISPERSION', siFuera: 'La media dice qué tan altos son, no cuánto se diferencian entre ellos.' }],
         porque: 'Con esos números, el coeficiente de variación es cerca de 4,1 % en las chicas y de 4,3 % en los chicos.' },
-      fuente: 'Organización Mundial de la Salud, referencia de crecimiento de 5 a 19 años: estatura para la edad (el CV se calculó aquí)',
+      fuente: 'OMS (el CV se calculó aquí): who.int/tools/growth-reference-data-for-5to19-years/indicators/height-for-age',
       // https://www.who.int/tools/growth-reference-data-for-5to19-years/indicators/height-for-age
     },
     ejemplos: EJ6,
@@ -1389,13 +1389,13 @@
     const el = puntos(xs, 'o', 2);
     if (!o.sinMedia) el.push({ tipo: 'punto', x: m, color: 'f', rotulo: `x̄ = ${fm(m)}`, fila: 1, desde: o.dMedia || 0 });
     if (!o.sinMediana) el.push({ tipo: 'punto', x: me, color: 'h', rotulo: `Me = ${fm(me)}`, fila: 0, desde: o.dMediana || 0 });
-    return { min: 0, max, paso: 1, cada: 5, decimales: 2, filas: 4, variable: 'x', color: 'o', elementos: el };
+    return { min: 0, max, paso: 1, cada: 5, decimales: 2, filas: 4, variable: 'x', variableAlFinal: true, color: 'o', elementos: el };
   };
   const rectaDispersion = (xs, o = {}) => {
     const m = media(xs), el = puntos(xs, 'o', 1);
     el.push({ tipo: 'punto', x: m, color: 'f', rotulo: `x̄ = ${fm(m)}`, fila: 0 });
     if (o.distancias) xs.forEach((v, k) => { if (v !== m) el.push({ tipo: 'distancia', a: Math.min(v, m), b: Math.max(v, m), color: 'i', rotulo: fm(Math.abs(v - m)), fila: 2 + (k % 2), desde: 1 }); });
-    return { min: Math.floor(Math.min(...xs, m) - 1), max: Math.ceil(Math.max(...xs, m) + 1), paso: 1, cada: 2, decimales: 2, filas: 3, variable: 'x', color: 'o', elementos: el };
+    return { min: Math.floor(Math.min(...xs, m) - 1), max: Math.ceil(Math.max(...xs, m) + 1), paso: 1, cada: 2, decimales: 2, filas: 3, variable: 'x', variableAlFinal: true, color: 'o', elementos: el };
   };
   // ---------- Laboratorio ----------
   // Más rico que los juegos: cinco datos que se mueven todos (aparece y desaparece la moda); las cuatro barras a la vez,
@@ -1511,7 +1511,8 @@
       ],
       arrastres: [0, 1, 2, 3].map(k => ({
         id: `barra-${k}`, etiqueta: `techo de la barra de ${NOMBRES[k]}`, color: 'c-i',
-        donde: v => { const g = EJES().geometria(barrasLab(v)); return { x: g.X(k + 1), y: g.Y(v[`f${k}`]) }; },
+        // En la esquina del techo: en el centro, el círculo tapaba el número de las barras bajas.
+        donde: v => { const g = EJES().geometria(barrasLab(v)); return { x: g.X(k + 1.35), y: g.Y(v[`f${k}`]) }; },
         mover: (pt, v) => ({ [`f${k}`]: inversa(EJES().geometria(barrasLab(v)).Y, 0, 14)(pt.y) }),
       })),
     },
