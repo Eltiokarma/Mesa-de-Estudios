@@ -283,3 +283,32 @@ test('auditoría: «Ahora tú» del caso ambiguo no llama «no rectángulo» a u
     assert.ok(Math.abs(+m[3].replace(',', '.') * C(+m[1]) - +m[2] * S(+m[1])) > 1e-9, `semilla ${s}: ${m[0]} es rectángulo en C`);
   }
 });
+
+test('lector en frío: «Así se resuelve» de cosenos rotula cada ruta con el largo que dice el enunciado', () => {
+  for (let s = 0; s < 32; s++) {
+    const r = idea('ley-de-cosenos').resuelve.generar(s), e = plano(r.enunciado), m = /Una recorre (\d+) km hasta Q y la otra, (\d+) km hasta P/.exec(e);
+    assert.ok(m, e);
+    const d = r.dibujo.datos, P = n => d.puntos.find(p => p.id === n), largo = (u, v) => Math.hypot(P(u).x - P(v).x, P(u).y - P(v).y);
+    const lado = (u, v) => d.lados.find(l => (l.de === u && l.a === v) || (l.de === v && l.a === u));
+    assert.equal(plano(lado('M', 'Q').texto), `${m[1]} km`, `semilla ${s}: MQ`);
+    assert.equal(plano(lado('M', 'P').texto), `${m[2]} km`, `semilla ${s}: MP`);
+    assert.ok(cerca(largo('M', 'Q') / largo('M', 'P'), m[1] / m[2], 1e-3), `semilla ${s}: el dibujo no guarda la proporción`);
+  }
+});
+
+test('lector en frío: la regla de rumbos cubre los cuatro casos de «Ahora tú» (también norte y sur hacia lados opuestos)', () => {
+  const r = plano(idea('rumbos').regla.texto);
+  assert.match(r, /180° menos la suma/); assert.match(r, /180° menos la resta/);
+  assert.ok(!/…/.test(plano(idea('rumbos').regla.ecuacion)), 'la ecuación de la regla no deja la cuenta en puntos suspensivos');
+  // Cuenta propia: el ángulo entre dos rumbos, por la regla escrita, coincide con el de sus direcciones.
+  const dirG = (l, t, h) => (l === 'N' ? (h === 'E' ? t : -t) : (h === 'E' ? 180 - t : 180 + t));
+  const regla = (a, b) => { const mismaLinea = a[0] === b[0], mismoLado = a[2] === b[2], x = mismoLado ? (mismaLinea ? Math.abs(a[1] - b[1]) : a[1] + b[1]) : (mismaLinea ? a[1] + b[1] : Math.abs(a[1] - b[1])); return mismaLinea ? x : 180 - x; };
+  for (const a of [['N', 20, 'E'], ['S', 50, 'O'], ['N', 70, 'O'], ['S', 10, 'E']]) for (const b of [['N', 50, 'E'], ['S', 70, 'E'], ['S', 30, 'O'], ['N', 40, 'O']]) {
+    let d = Math.abs(dirG(...a) - dirG(...b)) % 360; if (d > 180) d = 360 - d;
+    assert.equal(regla(a, b), d, `${a.join(' ')} y ${b.join(' ')}`);
+  }
+});
+
+test('lector en frío: cada «Vale si» empieza por una condición, no por un consejo', () => {
+  for (const i of def.ideas) assert.ok(!/^(Para |Lo mismo|Con dos ángulos)/.test(i.regla.condicion), `${i.id}: «${i.regla.condicion}»`);
+});

@@ -1126,7 +1126,7 @@
       enunciado: 'En un triángulo oblicuángulo, A = 37°, b = 8 y a = 6. ¿Cuánto mide el ángulo C?',
       datos: [LS_DATO, senos(37, 53), SUMA180],
       solucion: [{ texto: ['Pareja completa: ', aa, ' con ', AA, '.'], ecuacion: junto(['sen ', BB, ' = ', frac('8 · 3/5', '6'), ' = ', frac('4', '5')]) },
-        { texto: ['Con ', BB, ' = 53°, el ángulo C mediría 90°: ese triángulo es rectángulo. Como es oblicuángulo, ', BB, ' = 127°.'], ecuacion: junto([CC, ' = 180° − 37° − 127° = ', dH('16°')]) }],
+        { texto: ['Con ', BB, ' = 53°, el ángulo C mediría 90°: ese triángulo es rectángulo. Como es oblicuángulo, ', BB, ' es el otro valor con el mismo seno: 180° − 53° = 127°.'], ecuacion: junto([CC, ' = 180° − 37° − 127° = ', dH('16°')]) }],
       respuesta: [CC, ' = ', dH('16°')] },
     { nivel: 2, titulo: 'Con A obtuso',
       enunciado: 'En un triángulo, A = 120°, b = 6 y a = 5. ¿Cuántos triángulos cumplen esos datos?',
@@ -1279,7 +1279,7 @@
     regla: {
       texto: 'Caso ambiguo: con dos lados y el ángulo A opuesto a uno de ellos (LLA), compara a con la altura h = b · sen A y con b. Si a < h, no hay triángulo; si a = h, hay uno rectángulo; si h < a < b, hay dos, con B y con 180° − B; si a ≥ b, hay uno.',
       ecuacion: [junto(['h = ', bb, ' · sen ', AA]), SEP, junto([BB, '  o  180° − ', BB])],
-      condicion: 'Para A agudo. Si A es obtuso, hay un triángulo solo si a > b.',
+      condicion: 'A es agudo. Con A obtuso solo hay triángulo, y uno solo, si a > b.',
       voz: 'La calculadora da un ángulo; el otro lo buscas tú.',
     },
     resuelve: { pieza: PL, generar: resuelve2 },
@@ -1417,7 +1417,7 @@
   const RES3 = [{ b: 3, c: 8, A: 60, a: 7 }, { b: 7, c: 8, A: 120, a: 13 }, { b: 8, c: 15, A: 60, a: 13 }, { b: 5, c: 16, A: 120, a: 19 }];
   function resuelve3(sem) {
     const R = RES3[sem % RES3.length], k = [1, 2, 1, 3][Math.floor(sem / RES3.length) % 4], b = R.b * k, c = R.c * k, a = R.a * k;
-    const dib = todo => fig({ v: ['M', 'P', 'Q'], g: [R.A, anguloB(R.A, b, c)], base: c, rot: { M: `${R.A}°`, p: `${c} km`, q: `${b} km`, m: todo ? `${a} km` : '?' }, col: { m: 'o', p: null, q: null } });
+    const dib = todo => fig({ v: ['M', 'P', 'Q'], g: [R.A, anguloB(R.A, b, c)], base: c, rot: { M: `${R.A}°`, p: `${b} km`, q: `${c} km`, m: todo ? `${a} km` : '?' }, col: { m: 'o', p: null, q: null } });
     // La raíz entera va con «=» (√289 = 17), no con «≈».
     const h2 = b * b + c * c, pit = Number.isInteger(Math.sqrt(h2)) ? `√${h2} = ${Math.sqrt(h2)} km` : `√${h2} ≈ ${f(Math.sqrt(h2))} km`;
     return {
@@ -1509,7 +1509,7 @@
     regla: {
       texto: 'Ley de cosenos: con dos lados y el ángulo comprendido entre ellos (o con los tres lados), el lado de enfrente sale de Pitágoras con una corrección, −2bc cos A. Si A es agudo, la corrección resta; si es obtuso, suma; si es recto, queda Pitágoras.',
       ecuacion: [sup2(aa), ' = ', sup2(bb), ' + ', sup2(cc), ' ', { llave: ['− 2', bb, cc, ' cos ', AA], nota: 'la corrección', color: 'c-h' }],
-      condicion: 'A es el ángulo entre b y c. Para hallar A, se despeja cos A.',
+      condicion: 'A es el ángulo entre b y c, y a es el lado de enfrente. Con los tres lados, de ahí se despeja cos A.',
       voz: 'Sin pareja completa, la ley de cosenos.',
       dibujo: fig({ g: [50, 65], rot: { A: 'A', a: 'a', b: 'b', c: 'c' } }),
     },
@@ -1734,7 +1734,7 @@
     regla: {
       texto: 'Mira los datos antes de elegir. Si conoces un lado y su ángulo opuesto (una pareja completa), usa la ley de senos. Si no hay pareja (dos lados y el ángulo entre ellos, o tres lados), la ley de cosenos. Si hay dos ángulos notables sobre un lado conocido, baja la altura desde el tercer vértice.',
       ecuacion: ['pareja completa → senos', SEP, 'sin pareja → cosenos', SEP, 'dos notables → altura'],
-      condicion: 'Con dos ángulos, el tercero sale de la suma de 180° y completa una pareja.',
+      condicion: 'Se conocen tres datos del triángulo y al menos uno es un lado. Con dos ángulos, el tercero sale de 180° y completa una pareja.',
       voz: 'La figura te dice qué ley usar: mírala primero.',
     },
     resuelve: { pieza: TRI, generar: resuelve4 },
@@ -1961,9 +1961,9 @@
       ],
     },
     regla: {
-      texto: 'Ley de proyecciones: cada lado es la suma de las sombras de los otros dos sobre él. Si un ángulo es obtuso, su coseno es negativo y esa sombra resta. Ley de tangentes: la razón (a − b)/(a + b) es igual a tan ((A − B)/2) entre tan ((A + B)/2).',
+      texto: 'Ley de proyecciones: cada lado es la suma de las sombras de los otros dos sobre él; con un ángulo obtuso, esa sombra resta. Ley de tangentes: con dos lados y su ángulo, da la diferencia de los otros dos ángulos: (a − b)/(a + b) es igual a tan ((A − B)/2) entre tan ((A + B)/2).',
       ecuacion: [cc, ' = ', aa, ' cos ', BB, ' + ', bb, ' cos ', AA, SEP, LT],
-      condicion: 'Lo mismo vale para a y b. En tangentes, (A + B)/2 = 90° − C/2.',
+      condicion: 'A y B son los ángulos en los extremos de c; lo mismo vale para a y b. En tangentes, (A + B)/2 = 90° − C/2.',
       voz: 'Dos sombras forman un lado.',
     },
     resuelve: { pieza: TRI, generar: resuelve5 },
@@ -2205,8 +2205,8 @@
       ],
     },
     regla: {
-      texto: 'El rumbo N θ E se mide desde el norte, girando θ hacia el este. Para el ángulo entre dos rutas, dibuja la línea norte-sur: desde la misma línea y hacia el mismo lado, se restan; hacia lados opuestos, se suman; una al norte y otra al sur, se completa a 180°.',
-      ecuacion: ['N θ E', SEP, 'mismo lado: resta', SEP, 'lados opuestos: suma', SEP, 'norte y sur: 180° − …'],
+      texto: 'El rumbo N θ E se mide desde el norte, girando θ hacia el este. Dos rutas que nacen en el norte (o en el sur): hacia el mismo lado se restan; hacia lados opuestos se suman. Una del norte y otra del sur: 180° menos la suma (mismo lado) o 180° menos la resta (lados opuestos).',
+      ecuacion: ['N θ E', SEP, 'las dos del norte: resta o suma', SEP, 'norte y sur: 180° − suma, o 180° − resta'],
       condicion: 'θ va de 0° a 90° y toca siempre la línea norte-sur.',
       voz: 'Primero la línea norte-sur; después los ángulos.',
     },
