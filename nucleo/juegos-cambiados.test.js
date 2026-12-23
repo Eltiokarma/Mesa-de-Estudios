@@ -13,6 +13,8 @@ const VIEJOS = {
     repeticion: { p: ['SOL', 'ANA', 'OSO', 'PAPA', 'CASA', 'LOLA'] }, combinaciones: { n: rango(3, 5), r: rango(1, 3) } },
   'geometria.geometria-analitica': { 'distancia-y-division': { raz: ['1:1', '1:2', '2:1', '1:3', '3:1'] }, 'pendiente-y-recta': { bx: rango(-2, 5), by: rango(-4, 4) },
     'distancia-punto-recta': { x: rango(-5, 5), y: rango(-4, 4) }, parabola: { p: rango(0.5, 2, 0.5), t: rango(-4, 4) }, elipse: { t: rango(0, 330, 30) } },
+  // Tanda B3 (main v336)
+  'quimica.ambiente-y-quimica-aplicada': { 'filtrar-no-desinfecta': { e: rango(1, 3) }, 'polimeros-adicion': { n: rango(2, 4) } },
 };
 const combinar = o => Object.entries(o).reduce((l, [k, vs]) => l.flatMap(x => vs.map(v => Object.assign({}, x, { [k]: v }))), [{}]);
 
@@ -20,6 +22,7 @@ test('todo caso viejo queda dentro de los controles del juego nuevo, se dibuja, 
   let n = 0;
   for (const [u, ideas] of Object.entries(VIEJOS)) {
     const def = require(`../contenido/teoria/${u.replace('.', '/')}.js`);
+    for (const r of def.requiere || []) require('..' + r);   // las piezas que cuentan en la lectura
     assert.deepEqual(Object.keys(A.JUEGOS_CAMBIADOS[u]).sort(), Object.keys(ideas).sort());
     for (const [id, ctl] of Object.entries(ideas)) {
       assert.ok(!def.laboratorio.some(m => m.id === id || m.id === `juego-${id}`), `${u}/${id}: ese id es de una mesa propia`);

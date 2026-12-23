@@ -1,0 +1,24 @@
+{
+  "id": "ambiente-y-quimica-aplicada-practica",
+  "titulo": "Ambiente y química aplicada",
+  "formato": "predicciones",
+  "unidades": [
+    "quimica.ambiente-y-quimica-aplicada"
+  ],
+  "temas": [
+    "Ecosistemas y contaminantes",
+    "Efecto invernadero",
+    "Smog y lluvia ácida",
+    "Capa de ozono",
+    "Contaminación y potabilización del agua",
+    "Eutrofización",
+    "Reciclaje y tecnologías limpias",
+    "Nanotecnología, polímeros y corrosión (solo UNI)"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}
