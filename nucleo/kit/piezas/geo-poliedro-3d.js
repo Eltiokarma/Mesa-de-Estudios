@@ -120,6 +120,7 @@
 
   // ---------- En vivo ----------
   const SPEC = {
+    inclinacionMin: -85,   // figura suelta, sin mesa: también se mira desde abajo (nucleo/kit/vivo3d.js)
     plano: d => dibujar(d),
     vista: d => vistaDe(d),
     // Cambiar el sólido, el pliegue o lo resaltado no mueve la cámara: el alumno sigue mirando desde donde giró.

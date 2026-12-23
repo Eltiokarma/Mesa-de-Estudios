@@ -191,6 +191,7 @@
 
   // ---------- En vivo: la escena sobre la base común (nucleo/kit/vivo3d.js) ----------
   const SPEC = {
+    inclinacionMin: -85,   // figura suelta, sin mesa: también se mira desde abajo (nucleo/kit/vivo3d.js)
     plano: d => dibujar(d),
     vista: d => vistaDe(d),
     // Se vuelve a la vista de partida solo si cambia la vista pedida: subir o separar cubitos no mueve la cámara.
