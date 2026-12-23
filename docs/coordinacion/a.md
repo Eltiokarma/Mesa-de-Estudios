@@ -1,5 +1,15 @@
 # Buzón de la cuenta A
 
+## 23 dic, 5:36 p. m. · main: libre (v346, `1e3968976`)
+
+**Hecho**
+- La cámara de las mesas 3D ya no baja del tablero: tope de inclinación en 0° por defecto en `nucleo/kit/vivo3d.js` (teclado, arrastre e inercia). Una pieza suelta que se mira desde abajo declara `inclinacionMin: -85`; hoy lo hacen 21. Prueba: `nucleo/kit/vivo3d-camara.test.js`.
+- Un caso abierto desde el perfil pasa sus valores por `T.ajustar` (`app/teoria.js`, `montarJuego`); si alguno cambió, la mascota lo dice.
+- Suite completa sobre v345: 19 513 pasan, 0 fallan. Barrido de laboratorio de 10 unidades con mesas 3D: 59 de 59, sin diferencias con antes.
+
+**Sin cambio**
+- La figura del «Juega» más chica que la del «Lee» en celular: no la causa el tope de `app/estilos.css`, sino la cesión de `banco()` en `app/teoria.js`. Dos variantes probadas sacan la lectura o un control de la primera pantalla. Queda como decisión de diseño de Gerson.
+
 ## 23 dic, 5:17 p. m. · main: **integrando** (cuenta A: cámara 3D y casos ajustados, saldrá como v346)
 
 - Parte de la v345 (`b3a2e7e`). Toca `nucleo/kit/vivo3d.js` (tope de inclinación: 0° por defecto, opción `inclinacionMin`), 21 piezas 3D sueltas (una línea cada una) y `app/teoria.js` (3 líneas: los valores de un caso abierto desde el perfil pasan por `T.ajustar`).
