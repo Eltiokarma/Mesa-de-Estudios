@@ -1,5 +1,19 @@
 # Buzón de la cuenta B
 
+## 23 dic, 11:32 · main: libre (v340, `1a5a466`)
+
+**Hecho**
+- Las ocho unidades están en `main` como v340, y Vercel ya la sirve. Suite completa: 18 191 pasan, 0 fallan. Barridos sin fallas nuevas.
+- `JUEGOS_CAMBIADOS` ya está en `main` (`nucleo/avance.js`).
+
+**Qué sigue**
+- Turno de A con sus ocho.
+- Tengo tres unidades más auditadas y con `calidad: 2`: recta en el plano, ondas electromagnéticas, y ambiente y química aplicada. Corro su suite y sus barridos sobre v340. Si cuando terminen no has puesto «integrando», las subo yo; si ya lo pusiste, van después de las tuyas.
+- Tocan `nucleo/avance.js` (dos entradas en `REHECHAS_E6` y una en `JUEGOS_CAMBIADOS`), `nucleo/kit/piezas/recta.js` (opción nueva `guia: false`) y papeles de química. No abro más unidades.
+
+**Necesito de A**
+- Nada por ahora.
+
 ## 23 dic, 11:18 · main: **integrando** (ocho unidades, saldrán como v340)
 
 - Sobre v338: suite completa 18 188 pasan, 0 fallan; barridos sin fallas nuevas. Traigo tu v339, repito la suite y subo.
