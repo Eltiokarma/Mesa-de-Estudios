@@ -7,6 +7,9 @@
   // «A_y» del texto de un generador se ve como A con subíndice y (no hay «y» subíndice en Unicode: «ᵧ» es una gamma).
   const conSub = h => h.replace(/([A-Za-zÁÉÍÓÚáéíóúα-ωΑ-Ω\)])_((?:[0-9]{0,3}[A-Z][A-Z0-9]{0,13}|[0-9]{0,3}[a-z][a-z0-9]{0,13}|[0-9]{1,3})(?:,(?:[0-9]{0,3}[A-Z][A-Z0-9]{0,13}|[0-9]{0,3}[a-z][a-z0-9]{0,13}|[0-9]{1,3}))*(?:\([A-Za-z0-9]{1,3}\))?)/g, '$1<sub>$2</sub>');
   const cajaDatos = (d, esc) => (Array.isArray(d) ? (d.length ? `<div class="te-datos"><p class="te-datos-et">Datos</p><ul>${d.map(x => `<li>${conSub(esc(x))}</li>`).join('')}</ul></div>` : '') : d ? `<p class="sub">${esc(d)}</p>` : '');
+  // En el simulacro (decisión de Gerson, 22 dic: es «sin pistas») las fórmulas del recuadro no se muestran hasta la
+  // corrección; los datos del caso y las convenciones del examen quedan a la vista. nucleo/datos-problema.js las separa.
+  const partirDatos = d => (Array.isArray(d) && window.DatosProblema ? DatosProblema.partir(d) : { visibles: d, formulas: [] });
 const $app = document.getElementById('app');
 const $nav = document.getElementById('nav');
 const CLAVE = 'lab-v1';
@@ -698,7 +701,7 @@ async function vExamen(c, u) {
     $app.innerHTML = `${cabUnidad(c, u, 'Exámenes')}
       <div class="ex-puntos" aria-hidden="true">${preguntas.map((_, k) => `<span class="${k === i ? 'aqui' : ''}${resp[k] ? ' resp' : ''}"></span>`).join('')}</div>
       <article class="card practica ex-preg"><div class="etq-p">Pregunta ${i + 1} de ${preguntas.length}</div>
-        <p class="enun">${textoPlano(p.enunciado, esc)}</p>${cajaDatos(p.datos, esc)}
+        <p class="enun">${textoPlano(p.enunciado, esc)}</p>${cajaDatos(partirDatos(p.datos).visibles, esc)}
         ${p.figura && typeof p.figura.svg === 'string' && /^<svg[\s>]/.test(p.figura.svg) ? `<figure class="fig-gen" role="img" aria-label="${esc(p.figura.alt || 'Figura del problema')}">${p.figura.svg}</figure>` : ''}
         <p class="preg">${textoPlano(p.pregunta, esc)}</p>
         <div class="alts" role="group" aria-label="Alternativas">${p.alternativas.map(a => `<button type="button" class="alt${resp[i] === a.letra ? ' on' : ''}" data-letra="${a.letra}" aria-pressed="${resp[i] === a.letra}"><span class="letra">${a.letra}</span><span>${esc(a.texto)}</span></button>`).join('')}</div>
@@ -748,7 +751,7 @@ async function vExamen(c, u) {
           <p class="enun">${textoPlano(p.enunciado, esc)} <b>${textoPlano(p.pregunta, esc)}</b></p>
           <p>${a && !a.correcta ? `Marcaste: ${esc(a.texto)}. ` : ''}La correcta: <b>${esc(ok.texto)}</b>.</p>
           ${a && !a.correcta && a.error && a.error.explicacion ? `<div class="retro malo"><p style="margin:0">${esc(a.error.explicacion)}</p></div>` : ''}
-          ${Array.isArray(p.solucion) && p.solucion.length ? `<details><summary>Solución paso a paso</summary><ol class="sol">${p.solucion.map(q => `<li>${textoPlano(q, esc)}</li>`).join('')}</ol></details>` : ''}
+          ${Array.isArray(p.solucion) && p.solucion.length ? `<details><summary>Solución paso a paso</summary>${(f => (f.length ? `<div class="te-datos"><p class="te-datos-et">${f.length === 1 ? 'Fórmula' : 'Fórmulas'}</p><ul>${f.map(x => `<li>${conSub(esc(x))}</li>`).join('')}</ul></div>` : ''))(partirDatos(p.datos).formulas)}<ol class="sol">${p.solucion.map(q => `<li>${textoPlano(q, esc)}</li>`).join('')}</ol></details>` : ''}
         </article>`; }).join('')}</div>`;
     // El enlace apunta a la misma ruta: se vuelve a pintar a mano, con un intento nuevo.
     document.getElementById('otro').onclick = e => { e.preventDefault(); window.scrollTo(0, 0); vExamen(c, u); };
