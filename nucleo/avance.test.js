@@ -1364,6 +1364,20 @@ test('Tanda B1, Estadística rehecha: predicciones viejas borradas una vez; lo h
   assert.equal(A.migrar(est), false, 'una sola vez');
 });
 
+// 23 dic (tanda B3): Recta en el plano, rehecha: conserva sus seis ids; dos traen otra Predice.
+test('Tanda B3, Recta en el plano rehecha: solo se borran las dos predicciones que cambiaron, una vez', () => {
+  const U = 'trigonometria.recta-en-el-plano';
+  const seis = ['distancia', 'division', 'baricentro-area', 'pendiente', 'ecuaciones', 'paralelas-perpendiculares'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-15' }, teoria: { [U]: { ideas: Object.fromEntries(seis.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  A.migrar(est);
+  assert.equal(est.prediccionRPL, 1);
+  for (const id of seis) {
+    assert.equal(est.teoria[U].ideas[id].prediccion, ['pendiente', 'paralelas-perpendiculares'].includes(id) ? undefined : 'c', id);
+    assert.equal(est.teoria[U].ideas[id].hecha, true, `${id}: la idea sigue hecha`);
+  }
+  assert.equal(A.migrar(est), false, 'una sola vez');
+});
+
 // 23 dic (tanda B2): Análisis combinatorio, rehecha: las cinco ideas de antes con otra Predice; entra restricciones.
 test('Tanda B2, Análisis combinatorio rehecha: predicciones viejas borradas una vez; «Ya la estudié» a quien terminó las cinco', () => {
   const U = 'aritmetica.analisis-combinatorio';

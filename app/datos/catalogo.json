@@ -6018,7 +6018,7 @@
        "vueltas-rueda": "Número de vueltas de una rueda",
        "faja-y-eje": "Ruedas unidas: faja y eje"
       },
-      "terminos": 45
+      "terminos": 46
      },
      "apertura": "/contenido/aperturas/trigonometria/longitud-de-arco-y-sector.js"
     },
@@ -6068,7 +6068,7 @@
        "aproximados": "Los ángulos de 37° y 53°",
        "complementarias": "Complementarias y recíprocas"
       },
-      "terminos": 48
+      "terminos": 49
      },
      "apertura": "/contenido/aperturas/trigonometria/razones-trigonometricas-agudas.js",
      "camino": "/contenido/camino/trigonometria/razones-trigonometricas-agudas.js"
@@ -6119,7 +6119,7 @@
        "dos-angulos": "Dos ángulos hacia la misma punta",
        "angulo-observacion": "Ángulo de observación"
       },
-      "terminos": 45
+      "terminos": 46
      },
      "apertura": "/contenido/aperturas/trigonometria/triangulos-rectangulos.js",
      "camino": "/contenido/camino/trigonometria/triangulos-rectangulos.js"
@@ -6149,11 +6149,13 @@
       "algebra.ecuaciones-lineales-y-cuadraticas"
      ],
      "plantillas": [
+      "recta-en-el-plano-practica",
       "geometria-analitica"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/trigonometria/recta-en-el-plano.js",
       "requiere": [
+       "/nucleo/kit/piezas/geo-figura.js",
        "/nucleo/kit/piezas/trig-plano.js",
        "/nucleo/recta3d.js",
        "/nucleo/kit/piezas/trig-pendiente-3d.js"
@@ -6161,13 +6163,13 @@
       "ideas": 6,
       "titulos": {
        "distancia": "La distancia es una hipotenusa",
-       "division": "Promedio con pesos cruzados",
-       "baricentro-area": "Caja menos esquinas",
-       "pendiente": "Lo que sube por paso",
-       "ecuaciones": "Tres ecuaciones, una recta",
-       "paralelas-perpendiculares": "Paralelas, perpendiculares y distancia"
+       "division": "Dividir un segmento con pesos",
+       "baricentro-area": "Baricentro y área con coordenadas",
+       "pendiente": "La pendiente es una tangente",
+       "ecuaciones": "Las formas de la ecuación",
+       "paralelas-perpendiculares": "Paralelas, perpendiculares y ángulos"
       },
-      "terminos": 37
+      "terminos": 51
      }
     },
     {
@@ -6218,7 +6220,7 @@
        "giro-horario": "El giro horario va con menos",
        "coterminales-negativos": "Más vueltas, mismo lado final"
       },
-      "terminos": 59
+      "terminos": 60
      },
      "apertura": "/contenido/aperturas/trigonometria/angulos-en-posicion-normal.js",
      "camino": "/contenido/camino/trigonometria/angulos-en-posicion-normal.js"
@@ -6270,7 +6272,7 @@
        "mayores-negativos": "Primero se quitan las vueltas",
        "cofuncion": "Con 90° y 270°, la cofunción"
       },
-      "terminos": 59
+      "terminos": 60
      },
      "apertura": "/contenido/aperturas/trigonometria/reduccion-al-primer-cuadrante.js",
      "camino": "/contenido/camino/trigonometria/reduccion-al-primer-cuadrante.js"
@@ -6326,7 +6328,7 @@
        "variacion-cuadrantes": "Cómo varía cada línea",
        "areas-ct": "Áreas en la circunferencia"
       },
-      "terminos": 69
+      "terminos": 70
      },
      "camino": "/contenido/camino/trigonometria/circunferencia-trigonometrica.js"
     },
@@ -6378,7 +6380,7 @@
        "simplificar-demostrar": "Demostrar no es probar valores",
        "auxiliares": "El término doble"
       },
-      "terminos": 55
+      "terminos": 56
      },
      "camino": "/contenido/camino/trigonometria/identidades-fundamentales.js"
     },
@@ -6436,7 +6438,7 @@
        "tres-angulos": "Tres ángulos que suman 180°",
        "una-sola-onda": "Dos aportes, una sola diagonal"
       },
-      "terminos": 56
+      "terminos": 57
      },
      "camino": "/contenido/camino/trigonometria/arcos-compuestos.js"
     },
@@ -6487,7 +6489,7 @@
        "angulo-mitad": "El signo de la mitad",
        "angulo-triple": "El triple y su cubo"
       },
-      "terminos": 51
+      "terminos": 52
      },
      "camino": "/contenido/camino/trigonometria/arcos-multiples.js"
     },
@@ -6537,7 +6539,7 @@
        "cadena-flechas": "Sumas con paso constante",
        "doblar-y-doblar": "Productos que se doblan"
       },
-      "terminos": 63
+      "terminos": 64
      },
      "camino": "/contenido/camino/trigonometria/transformaciones-trigonometricas.js"
     },
@@ -6649,7 +6651,7 @@
        "grafica-reflejo": "Dominio, rango y gráfica",
        "componer": "Componer sin cancelar a ciegas"
       },
-      "terminos": 67
+      "terminos": 68
      },
      "camino": "/contenido/camino/trigonometria/funciones-trigonometricas-inversas.js"
     },
@@ -6703,7 +6705,7 @@
        "argumento": "El ángulo de adentro: sen 2x",
        "factorizar": "Factorizar sin dividir"
       },
-      "terminos": 48
+      "terminos": 49
      },
      "camino": "/contenido/camino/trigonometria/ecuaciones-trigonometricas.js"
     },
@@ -6754,7 +6756,7 @@
        "proyecciones-tangentes": "La base, suma de dos sombras",
        "rumbos": "Rumbo: desde norte o sur"
       },
-      "terminos": 37
+      "terminos": 38
      },
      "camino": "/contenido/camino/trigonometria/triangulos-oblicuangulos.js"
     },
@@ -6803,7 +6805,7 @@
        "cevianas": "El largo de una ceviana",
        "area-cuadrilatero": "Un cuadrilátero, dos diagonales"
       },
-      "terminos": 37
+      "terminos": 39
      },
      "camino": "/contenido/camino/trigonometria/areas-y-lineas-notables.js"
     },
@@ -13453,6 +13455,30 @@
    "archivos": [
     "/plantillas/reacciones-practica/generador.js",
     "/plantillas/reacciones-practica/papel.json"
+   ]
+  },
+  "recta-en-el-plano-practica": {
+   "id": "recta-en-el-plano-practica",
+   "titulo": "La recta en el plano: práctica",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "trigonometria.recta-en-el-plano"
+   ],
+   "url": "#/practica/recta-en-el-plano-practica",
+   "ideas": [
+    "distancia",
+    "division",
+    "baricentro-area",
+    "pendiente",
+    "ecuaciones",
+    "paralelas-perpendiculares"
+   ],
+   "papel": "/plantillas/recta-en-el-plano-practica/papel.json",
+   "archivos": [
+    "/plantillas/recta-en-el-plano-practica/generador.js",
+    "/plantillas/recta-en-el-plano-practica/papel.json"
    ]
   },
   "refraccion-snell": {

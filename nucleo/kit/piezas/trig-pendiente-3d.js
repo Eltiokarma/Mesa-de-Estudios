@@ -7,7 +7,7 @@
  * datos = { escena, caso, dx, dy, vista, distancia, centro, solidos, moviles: [{ en, giro, partes }], lineas: [{ id, de, a,
  *   color, grosor }], arco: [puntos], base: { de, a } | null, recto: [puntos] | undefined, rotulos: [{ id, en, texto, color }], alt }
  * Las líneas se ven a través de los objetos (son la medida, no parte del lugar). Un color por variable: Δx turquesa,
- * Δy carmesí, m y θ naranja. Los objetos son de prueba (data-prueba en el respaldo), armados con código.
+ * Δy naranja, θ carmesí y m violeta. Los objetos son de prueba (data-prueba en el respaldo), armados con código.
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
@@ -19,7 +19,7 @@
 })(typeof self !== 'undefined' ? self : this, function (Kit) {
   'use strict';
   const rad = g => g * Math.PI / 180;
-  const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c' };
+  const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c', 'c-f': '#6b3dbd' };
   // Colores del lugar, apagados: ninguno se confunde con el color de una variable (lo comprueba la prueba).
   const OBJ = {
     pasto: '#b5c79a', hoja: '#8fae78', tronco: '#857a70', cerro: '#a3aab5', nieve: '#f4f6f8', acero: '#b3bcc6', aceroOsc: '#454c57',
@@ -97,7 +97,7 @@
     }
     if (d.base) partes.push(`<polyline points="${pts([d.base.de, d.base.a].map(p2))}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>`);
     for (const l of lista(d.lineas)) partes.push(`<polyline class="kit-linea-${l.id}" points="${pts([l.de, l.a].map(p2))}" fill="none" stroke="${col(l.color)}" stroke-width="${n(3.2 * l.grosor)}" stroke-linecap="round"/>`);
-    if (lista(d.arco).length) partes.push(`<polyline class="kit-arco" points="${pts(d.arco.map(p2))}" fill="none" stroke="${col('c-o')}" stroke-width="2"/>`);
+    if (lista(d.arco).length) partes.push(`<polyline class="kit-arco" points="${pts(d.arco.map(p2))}" fill="none" stroke="${col('c-h')}" stroke-width="2"/>`);
     if (d.recto) partes.push(`<polyline points="${pts(d.recto.map(p2))}" fill="none" stroke="currentColor" stroke-width="2"/>`);
     const cajas = lista(d.rotulos).map(r => { const q = p2(r.en), w = r.texto.length * 7; return { x: Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, q[0])), y: q[1], w, h: 14 }; });
     separar(cajas).forEach((y, i) => { const r = d.rotulos[i]; partes.push(`<text x="${n(cajas[i].x)}" y="${n(y + 4)}" text-anchor="middle" fill="${col(r.color)}" font-size="12" font-weight="700">${esc(r.texto)}</text>`); });
@@ -141,7 +141,7 @@
       const raya = (a, b, r, c, orden) => sobre(entre(new T.Mesh(new T.CylinderGeometry(r, r, a.distanceTo(b), 10), plana(c)), a, b), orden);
       if (d.base) raya(V(d.base.de), V(d.base.a), 0.012, tinta, 9);
       lista(d.lineas).forEach((l, i) => raya(V(l.de), V(l.a), 0.034 * l.grosor, color(l.color), 10 + i));
-      if (lista(d.arco).length > 1) sobre(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(d.arco.map(V)), 24, 0.018, 8), plana(color('c-o'))), 15);
+      if (lista(d.arco).length > 1) sobre(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(d.arco.map(V)), 24, 0.018, 8), plana(color('c-h'))), 15);
       if (d.recto) d.recto.slice(1).forEach((p, i) => raya(V(d.recto[i]), V(p), 0.016, tinta, 16));
       // Las medidas se ven a través de los objetos, y sus rótulos también: al girar quedaban detrás del vidrio o de la
       // figura y el kit los atenuaba hasta no leerse (auditoría del 22 dic). Esta opacidad gana a la clase «tapado».
