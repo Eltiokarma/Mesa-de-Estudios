@@ -420,3 +420,24 @@ test('«Así se resuelve» de la lata: el paso de sentido compara bien la pared 
   }
   assert.ok(vistos.size >= 2, 'la prueba vio latas altas y latas chatas');
 });
+
+// Segunda auditoría (23 dic), Regla 4: las mesas usan los colores de la teoría. El área (A) en carmín y el volumen en
+// violeta en toda lectura que los colorea; r en naranja y h en turquesa en los controles; ningún control pinta de
+// naranja o carmín una distancia al eje.
+test('laboratorio: los colores de las mesas son los de la teoría (V violeta, A carmín, r naranja, h turquesa)', () => {
+  const fichasDe = x => (Array.isArray(x) ? x.flatMap(fichasDe) : x && typeof x === 'object' && x.v ? [x] : []);
+  for (const m of def.laboratorio) {
+    const v0 = Object.fromEntries(m.controles.map(c => [c.id, c.inicio ?? c.opciones[0].valor]));
+    const estados = [v0].concat(m.controles.filter(c => c.max !== undefined).map(c => Object.assign({}, v0, { [c.id]: c.max })));
+    for (const v of estados) for (const fi of fichasDe(m.lectura(v))) {
+      const t = sinDuros(plano(fi.t));
+      if (/^V\b/.test(t)) assert.equal(fi.v, 'c-f', `${m.id}: «${t}»`);
+      if (/^A\b/.test(t)) assert.equal(fi.v, 'c-h', `${m.id}: «${t}»`);
+    }
+    for (const c of m.controles) {
+      if (/^radio/.test(c.etiqueta)) assert.equal(c.color, 'c-o', `${m.id}: ${c.etiqueta}`);
+      if (/^altura h|^altura$|^espesor/.test(c.etiqueta)) assert.equal(c.color, 'c-i', `${m.id}: ${c.etiqueta}`);
+      if (/distancia/.test(c.etiqueta)) assert.equal(c.color, undefined, `${m.id}: ${c.etiqueta}`);
+    }
+  }
+});

@@ -2482,6 +2482,9 @@
       ejemplos: ['Una rosquilla y una cámara de llanta tienen forma de toro.', 'Un círculo de radio 1 con su centro a 4 del eje engendra 8π².', 'Si el eje toca el círculo, el agujero del toro se cierra.'] },
   ];
   // ======================= Figuras de las mesas del laboratorio (de la versión 0.2.0) =======================
+  // Colores de las mesas, los de la teoría (segunda auditoría, 23 dic): r y R naranja, h turquesa, V violeta, áreas (y la
+  // región que gira, que es un área) carmín; g, d, G, el eje y el camino del centroide, en tinta. El giro θ de las mesas
+  // 3D va en verde, que la teoría no usa para otra cosa.
   const SEP_LAB = '   ·   ';
   // Se reserva: radio 3 y altura 4 · Debe verse: el área lateral usa g; el volumen usa h.
   const conoFig = (r, h, o = {}) => {
@@ -2504,31 +2507,31 @@
       alt: o.alt || `Corte de una esfera de radio 5 con una franja de espesor ${h}: la zona y la banda del cilindro que la envuelve tienen la misma área, 2π · 5 · ${h} = ${pi(10 * h)}`,
       vista: { x: [-3.4, 3.4], y: [-2.7, 2.7] },
       puntos: [pt('O', [0, 0], { rotulo: 'O', lado: 200 }), pt('a0', [-R - 0.5, a], { sinPunto: true }), pt('a1', [R + 0.5, a], { sinPunto: true }), pt('b0', [-R - 0.5, b], { sinPunto: true }), pt('b1', [R + 0.5, b], { sinPunto: true }),
-        pt('c0', [-R, -R], { sinPunto: true }), pt('c1', [-R, R], { sinPunto: true }), pt('d0', [R, -R], { sinPunto: true }), pt('d1', [R, R], { sinPunto: true }), pt('k0', [R + 0.3, a], { sinPunto: true }), pt('k1', [R + 0.3, b], { sinPunto: true })],
+        pt('c0', [-R, -R], { sinPunto: true }), pt('c1', [-R, R], { sinPunto: true }), pt('d0', [R, -R], { sinPunto: true }), pt('d1', [R, R], { sinPunto: true }), pt('k0', [-R - 0.3, a], { sinPunto: true }), pt('k1', [-R - 0.3, b], { sinPunto: true })],
       circulos: [{ centro: 'O', r: R, grosor: 'contorno' }],
       arcos: [{ centro: [0, 0], r: R, de: angA, a: angB, color: 'h', grosor: 'variable' }, { centro: [0, 0], r: R, de: 180 - angB, a: 180 - angA, color: 'h', grosor: 'variable' }],
       regiones: [{ puntos: [[-sa, a], [sa, a], ...U.arco([0, 0], R, angA, angB, 20), ...U.arco([0, 0], R, 180 - angB, 180 - angA, 20)].filter(Boolean), color: 'h', opacidad: 0.12 },
         { puntos: [[R, a], [R, b], [R + 0.05, b], [R + 0.05, a]], color: 'i', opacidad: 0.6 }],
-      segmentos: [{ de: 'a0', a: 'a1', grosor: 'fino', discontinua: true }, { de: 'b0', a: 'b1', grosor: 'fino', discontinua: true }, { de: 'c0', a: 'c1', color: 'i', discontinua: true, grosor: 'fino' }, { de: 'd0', a: 'd1', color: 'i', discontinua: true, grosor: 'fino' },
-        { de: 'k0', a: 'k1', color: 'i', grosor: 'variable', texto: `${f(h)}` }],
+      segmentos: [{ de: 'a0', a: 'a1', grosor: 'fino', discontinua: true }, { de: 'b0', a: 'b1', grosor: 'fino', discontinua: true }, { de: 'c0', a: 'c1', discontinua: true, grosor: 'fino' }, { de: 'd0', a: 'd1', discontinua: true, grosor: 'fino' },
+        { de: 'k0', a: 'k1', color: 'i', grosor: 'variable', texto: `${f(h)}`, lado: 1 }],
     };
   };
-  const EZ = 2.2 / 5;
+  const EZ = 2.2 / 5, ZX = 2.7;   // ZX: los tiradores de los planos, a la derecha; la cota del espesor va a la izquierda (los tiradores la tapaban)
   const zonaArrastre = (id, h, color) => Object.assign({ id: 'plano-bajo', etiqueta: 'plano de abajo de la franja' }, color ? { color } : {}, {
-    donde: v => enPantalla(zonaFig(v[id], typeof h === 'number' ? h : v[h]), [2.7, v[id] * EZ]),
+    donde: v => enPantalla(zonaFig(v[id], typeof h === 'number' ? h : v[h]), [ZX, v[id] * EZ]),
     mover: (p, v) => ({ [id]: alPlano(zonaFig(v[id], typeof h === 'number' ? h : v[h]), p)[1] / EZ }) });
   // Se reserva: el cuadrado de lado 2 a 3 del eje · Debe verse: volumen = área por camino del centroide.
   const pappFig = (d, o = {}) => {
-    const a = o.a ?? 1.2, k = o.pasos || {}, c = o.circulo;
+    const a = o.a ?? 1.2, k = o.pasos || {}, c = o.circulo, yd = -Math.max(a / 2, 0.28 * d) - 0.3;   // yd: la cota de d, bajo la región y bajo la vuelta de G
     return {
       alt: o.alt || `Región ${c ? 'circular' : 'cuadrada'} cuyo centro está a ${f(d)} del eje; al girar, el centro recorre 2π · ${f(d)}`,
       vista: { x: [-4.6, 4.6], y: [-2.6, 2.6] },
-      puntos: [pt('E0', [0, -2.4], { sinPunto: true }), pt('E1', [0, 2.4], { sinPunto: true, rotulo: 'eje', lado: 90 }), pt('G', [d, 0], { rotulo: 'G', lado: 90, color: 'h' }), pt('H', [0, 0], { sinPunto: true }), pt('Gm', [-d, 0], { sinPunto: true, desde: k.g ?? 99 })],
-      regiones: c ? [{ puntos: U.arco([d, 0], a / 2, 0, 360, 36), color: 'o', opacidad: 0.3, sinBorde: false }, { puntos: U.arco([-d, 0], a / 2, 0, 360, 36), color: 'o', opacidad: 0.08, discontinua: true, desde: k.g ?? 99 }]
-        : [{ puntos: [[d - a / 2, -a / 2], [d + a / 2, -a / 2], [d + a / 2, a / 2], [d - a / 2, a / 2]], color: 'o', opacidad: 0.3, sinBorde: false }, { puntos: [[-d - a / 2, -a / 2], [-d + a / 2, -a / 2], [-d + a / 2, a / 2], [-d - a / 2, a / 2]], color: 'o', opacidad: 0.08, discontinua: true, desde: k.g ?? 99 }],
-      curvas: [{ puntos: U.arco([0, 0], 1, 0, 360, 48).map(p => [p[0] * d, p[1] * d * 0.28]), color: 'h', discontinua: true, desde: k.g ?? 99 }],
-      segmentos: [{ de: 'E0', a: 'E1', color: 'i', grosor: 'variable', discontinua: true }, { de: 'H', a: 'G', color: 'h', texto: o.d ?? 'd', lado: -1 }],
-      rotulos: o.A ? [{ x: d, y: -a / 2 - 0.45, texto: o.A, color: 'o' }] : [],
+      puntos: [pt('E0', [0, -2.4], { sinPunto: true }), pt('E1', [0, 2.4], { sinPunto: true, rotulo: 'eje', lado: 90 }), pt('G', [d, 0], { rotulo: 'G', lado: 315 }), pt('H', [0, 0], { sinPunto: true }), pt('Da', [0, yd], { sinPunto: true }), pt('Db', [d, yd], { sinPunto: true }), pt('Gm', [-d, 0], { sinPunto: true, desde: k.g ?? 99 })],
+      regiones: c ? [{ puntos: U.arco([d, 0], a / 2, 0, 360, 36), color: 'h', opacidad: 0.3, sinBorde: false }, { puntos: U.arco([-d, 0], a / 2, 0, 360, 36), color: 'h', opacidad: 0.08, discontinua: true, desde: k.g ?? 99 }]
+        : [{ puntos: [[d - a / 2, -a / 2], [d + a / 2, -a / 2], [d + a / 2, a / 2], [d - a / 2, a / 2]], color: 'h', opacidad: 0.3, sinBorde: false }, { puntos: [[-d - a / 2, -a / 2], [-d + a / 2, -a / 2], [-d + a / 2, a / 2], [-d - a / 2, a / 2]], color: 'h', opacidad: 0.08, discontinua: true, desde: k.g ?? 99 }],
+      curvas: [{ puntos: U.arco([0, 0], 1, 0, 360, 48).map(p => [p[0] * d, p[1] * d * 0.28]), discontinua: true, desde: k.g ?? 99 }],
+      segmentos: [{ de: 'E0', a: 'E1', grosor: 'variable', discontinua: true }, { de: 'H', a: 'G', discontinua: true, grosor: 'fino' }, { de: 'Da', a: 'Db', texto: o.d ?? 'd', lado: 1 }],
+      rotulos: o.A ? [{ x: d, y: -a / 2 - 0.45, texto: o.A, color: 'h' }] : [],
     };
   };
   // ---------- Laboratorio: juego libre, sin preguntas ----------
@@ -2587,22 +2590,23 @@
     consigna: 'Elige la forma. Arrastra G y el borde de arriba. Acerca la región hasta que cruce el eje.',
     controles: [
       { id: 'forma', etiqueta: 'región', opciones: [{ valor: 'cuadrado', texto: 'cuadrado' }, { valor: 'circulo', texto: 'círculo' }] },
-      { id: 'a', etiqueta: 'lado o diámetro', min: 0.5, max: 2.5, paso: 0.5, inicio: 2, unidad: '', decimales: 1, color: 'c-o' },
-      { id: 'd', etiqueta: 'distancia de G al eje', min: 0.5, max: 3.5, paso: 0.25, inicio: 2, unidad: '', decimales: 2, color: 'c-h' },
+      { id: 'a', etiqueta: 'lado o diámetro', min: 0.5, max: 2.5, paso: 0.5, inicio: 2, unidad: '', decimales: 1, color: 'c-h' },
+      { id: 'd', etiqueta: 'distancia de G al eje', min: 0.5, max: 3.5, paso: 0.25, inicio: 2, unidad: '', decimales: 2 },
     ],
     dibujo: v => ({ datos: pappLibre(v), estado: {} }),
     arrastres: [
-      { id: 'centro-g', etiqueta: 'centro G de la región', color: 'c-h',
+      { id: 'centro-g', etiqueta: 'centro G de la región',
         donde: v => enPantalla(pappLibre(v), [v.d, 0]),
         mover: (p, v) => ({ d: alPlano(pappLibre(v), p)[0] }) },
-      { id: 'borde', etiqueta: 'borde de arriba de la región', color: 'c-o',
+      { id: 'borde', etiqueta: 'borde de arriba de la región', color: 'c-h',
         donde: v => enPantalla(pappLibre(v), [v.d, v.a / 2]),
         mover: (p, v) => ({ a: 2 * alPlano(pappLibre(v), p)[1] }) },
     ],
     lectura: v => {
       const m = pappMedidas(v);
-      if (m.cruza) return [nb(`A = ${m.circ ? pi(m.A) : f(m.A)}`), SEP_LAB, nb('cruza el eje: Pappus no vale')];
-      return [nb(`A = ${m.circ ? pi(m.A) : f(m.A)}`), SEP_LAB, nb(`V = ${m.circ ? pi2(m.V) : pi(m.V)}`)];
+      const A = { v: 'c-h', t: nb(`A = ${m.circ ? pi(m.A) : f(m.A)}`) };   // el área en carmín y el volumen en violeta, como en la teoría
+      if (m.cruza) return [A, SEP_LAB, nb('cruza el eje: Pappus no vale')];
+      return [A, SEP_LAB, { v: 'c-f', t: nb(`V = ${m.circ ? pi2(m.V) : pi(m.V)}`) }];
     },
     // Retos: se comprueban con pappMedidas, la misma cuenta de la lectura. V es el coeficiente de π (cuadrado) o de
     // π² (círculo); para comparar las dos formas se pasa a número con volReal.
@@ -2638,7 +2642,7 @@
     ],
     dibujo: v => ({ datos: zonaFig(v.y, v.h), estado: {} }),
     arrastres: [zonaArrastre('y', 'h'), { id: 'plano-alto', etiqueta: 'plano de arriba de la franja', color: 'c-i',
-      donde: v => enPantalla(zonaFig(v.y, v.h), [2.7, (v.y + v.h) * EZ]),
+      donde: v => enPantalla(zonaFig(v.y, v.h), [ZX, (v.y + v.h) * EZ]),
       mover: (p, v) => ({ h: alPlano(zonaFig(v.y, v.h), p)[1] / EZ - v.y }) }],
     lectura: v => [nb(`${esCasquete(v) ? 'casquete' : 'zona'} = 2π · 5 · ${v.h} = ${pi(zonaArea(v))}`)],
     // Retos: se comprueban con esCasquete y zonaArea, las mismas cuentas de la lectura (el área en múltiplos de π).
@@ -2669,11 +2673,11 @@
     controles: [
       { id: 'region', etiqueta: 'Región', opciones: [{ valor: 'rectangulo', texto: 'rectángulo' }, { valor: 'triangulo', texto: 'triángulo' },
         { valor: 'semicirculo', texto: 'semicírculo' }, { valor: 'circulo', texto: 'círculo' }] },
-      { id: 'd', etiqueta: 'distancia al eje', color: 'c-o', min: 0, max: 2, paso: 0.5, inicio: 0, decimales: 1 },
+      { id: 'd', etiqueta: 'distancia al eje', min: 0, max: 2, paso: 0.5, inicio: 0, decimales: 1 },
       { id: 'grados', etiqueta: 'giro', color: 'c-d', min: 0, max: 360, paso: 30, inicio: 90, unidad: '°', decimales: 0 },
     ],
     dibujo: v => ({ datos: { region: v.region, d: v.d, grados: v.grados }, estado: {} }),
-    lectura: v => { const r = rev(v); return [{ v: 'c-h', t: `V = ${f(r.volumen)}` }, SEP_LAB, r.entero ? r.solido : `${f(v.grados, 0)}° de 360°`]; },
+    lectura: v => { const r = rev(v); return [{ v: 'c-f', t: `V = ${f(r.volumen)}` }, SEP_LAB, r.entero ? r.solido : `${f(v.grados, 0)}° de 360°`]; },
     invitaciones: [
       { texto: 'Arma una esfera completa.',
         logrado: v => rev(v).entero && rev(v).solido === 'esfera',
@@ -2706,22 +2710,22 @@
   const completo = (v, caso, solido) => v.caso === caso && v.th === 360 && (!solido || tor(v).solido === solido);
   const mesaTorno = {
     id: 'torno-3d', titulo: 'El torno', pieza: 'geo-torno-3d',
-    consigna: 'Mira cómo la región barre el sólido y llena la probeta. Cambia la región; arrastra r, h y el tirador rojo.',
+    consigna: 'Mira cómo la región barre el sólido y llena la probeta. Cambia la región; arrastra r, h y el tirador verde.',
     controles: [
       { id: 'caso', etiqueta: 'Región', opciones: [{ valor: 'rectangulo', texto: 'rectángulo' }, { valor: 'triangulo', texto: 'triángulo' },
         { valor: 'semielipse', texto: 'media elipse' }, { valor: 'trapecio', texto: 'trapecio' }, { valor: 'anillo', texto: 'rectángulo apartado' }] },
       { id: 'r', etiqueta: 'radio r', color: 'c-o', min: 0.5, max: 3, paso: 0.5, inicio: 2, unidad: '', decimales: 1 },
       { id: 'h', etiqueta: 'altura h', color: 'c-i', min: 1, max: 6, paso: 0.5, inicio: 3, unidad: '', decimales: 1 },
-      { id: 'th', etiqueta: 'giro θ', color: 'c-h', min: 0, max: 360, paso: 15, inicio: 0, unidad: '°', decimales: 0,
+      { id: 'th', etiqueta: 'giro θ', color: 'c-d', min: 0, max: 360, paso: 15, inicio: 0, unidad: '°', decimales: 0,
         auto: { velocidad: 30, modo: 'repite' } },
     ],
     dibujo: v => ({ datos: { caso: v.caso, r: v.r, h: v.h, grados: v.th }, estado: {} }),
     lectura: v => {
       const t = tor(v), P = k => { const x = TR().enPi(k); return x[0] === '≈' ? x : `= ${x}`; };
-      const V = { v: 'c-f', t: nb(`V ${P(t.Vg)}`) }, A = { v: 'c-d', t: nb(`A ${P(t.Ag)}`) };
+      const V = { v: 'c-f', t: nb(`V ${P(t.Vg)}`) }, A = { v: 'c-h', t: nb(`A ${P(t.Ag)}`) };
       // Vuelta entera: qué parte del cilindro que lo envuelve (πr²h) ocupa el sólido, como en la probeta.
       if (t.entero) return [nb(t.solido), SEP_LAB, { v: 'c-f', t: nb(`V ${P(t.Vg)}: ${t.parte === 1 ? 'todo el' : `${TR().fraccion(t.parte)} del`} cilindro`) }, SEP_LAB, A];
-      return [{ v: 'c-h', t: nb(`θ = ${f(v.th, 0)}°`) }, SEP_LAB, V, SEP_LAB, A];
+      return [{ v: 'c-d', t: nb(`θ = ${f(v.th, 0)}°`) }, SEP_LAB, V, SEP_LAB, A];
     },
     // Retos: cada uno se comprueba con tor (nucleo/torno3d.js), la misma cuenta de la lectura y de la pieza.
     invitaciones: [
