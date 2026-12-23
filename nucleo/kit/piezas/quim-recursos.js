@@ -50,6 +50,7 @@
     (d.fracciones || []).forEach((x, i) => {
       const y1 = x.a === null ? 12 : yDe(x.a), y2 = x.b === null ? 194 : yDe(x.b), si = cubre(x, t), xb = TX + TA + 10 + (i % 2) * 14;
       s += `<rect class="rec-tramo${si ? ' rec-activo' : ''}" x="${xb}" y="${n(y1)}" width="9" height="${n(y2 - y1)}" rx="2" fill="${si ? 'var(--c-h)' : INK}" fill-opacity="${si ? 0.75 : 0.18}" stroke="currentColor" stroke-width="1.2"/>`;
+      s += T.linea(xb + 10, (y1 + y2) / 2, TX + TA + 39, (y1 + y2) / 2, { grosor: 1, opacidad: 0.5, clase: 'rec-guia' });
       s += txt(TX + TA + 42, (y1 + y2) / 2 + 5, x.n, { ancla: 'start', peso: si ? 700 : 400, clase: si ? 'rec-recoge' : '' });
     });
     s += T.linea(TX, y, TX + TA, y, { color: 'h', grosor: 3.5, clase: 'rec-plato' });
@@ -67,7 +68,7 @@
     let s = '', y = 0;
     if (P.includes('separa')) {
       if (ve(1)) { s += txt(48, 16, 'crudo: mezcla', { peso: 700 }) + caja(4, 26, 92, 70, { f: 0.04 }); for (const [x, yy, c] of EN_CRUDO) s += cadena(x, yy, c, 3.5, { nuevo: nv(1) }); }
-      if (ve(1)) s += via('M116 98V34Q116 24 126 24H128Q138 24 138 34V98Z', { relleno: 0.08 }) + txt(127, 114, 'torre') + T.flecha(97, 62, 115, 62);
+      if (ve(1)) s += via('M116 98V34Q116 24 126 24H128Q138 24 138 34V98Z', { relleno: 0.08 }) + txt(116, 114, 'torre') + T.flecha(97, 62, 115, 62);
       ESTANTES.forEach(([nom, c], i) => { const ys = 34 + 30 * i;
         if (ve(d.duda ? 1 : 2)) { s += T.linea(139, ys + 10, 314, ys + 10, { grosor: 1.5, opacidad: 0.5 }) + txt(146, ys + 4, nom, { ancla: 'start', peso: 600 });
           s += d.duda ? txt(268, ys + 4, '?', { peso: 700, clase: 'rec-duda' }) : cadena(222, ys, c, 3.1, { nuevo: nv(2) }) + cadena(271, ys, c, 3.1, { nuevo: nv(2) }); } });
@@ -153,7 +154,7 @@
     let s = caja(70, 118, 44, 56, { f: 0.08 }) + txt(92, 192, 'vela') + via('M92 118V106', { g: 3 });
     s += via('M92 114C66 104 78 62 92 22C106 62 118 104 92 114Z', { relleno: 0.08 }) + via('M92 112C80 108 80 92 92 80C104 92 104 108 92 112Z', { relleno: 0.4 });
     for (const [x, y] of [[92, 34], [89, 44], [95, 50], [90, 58], [97, 64], [87, 68]]) s += bola(x, y, 1.8, { clase: 'rec-hollin' });
-    s += via('M104 48H150M104 100H150', { g: 1.5 }) + txt(154, 46, 'zona amarilla:', { ancla: 'start', peso: 700 }) + txt(154, 64, 'hollín que brilla', { ancla: 'start' }) + txt(154, 98, 'zona azul,', { ancla: 'start', peso: 700 }) + txt(154, 116, 'junto a la mecha', { ancla: 'start' });
+    s += via('M104 48H150M104 100H150', { g: 1.5 }) + txt(154, 46, 'la punta:', { ancla: 'start', peso: 700 }) + txt(154, 64, 'hollín que brilla', { ancla: 'start' }) + txt(154, 98, 'la base,', { ancla: 'start', peso: 700 }) + txt(154, 116, 'junto a la mecha', { ancla: 'start' });
     return T.svg(W, 200, s, { alt: alt(d) });
   }
   const cubo = (x, y, l, o) => { const p = l * 0.35; return via(`M${n(x)} ${n(y)}h${n(l)}v${n(-l)}h${n(-l)}Z`, Object.assign({ relleno: 0.18 }, o)) + via(`M${n(x)} ${n(y - l)}l${n(p)} ${n(-p)}h${n(l)}l${n(-p)} ${n(p)}M${n(x + l)} ${n(y)}l${n(p)} ${n(-p)}v${n(-l)}`, o); };
@@ -171,7 +172,7 @@
     if (d.modo === 'sobre') { const P = Kit.piezas[d.base.pieza]; return `${{ hornilla: 'Hornilla de gas natural', brasa: 'Brasero con carbón', mena: 'De la mena al metal' }[d.objeto]}. ${P.alt ? P.alt(d.base.datos) : ''}`; }
     if (d.modo === 'ruta') return `Ruta: ${d.filas.map(f => f.map(q => `${q.a}${q.b ? ` (${q.b})` : ''}`).join(', luego ')).join('. ')}.`;
     if (d.modo === 'ficha') return `${d.titulo}: ${d.lineas.map(l => l.join(' ')).join('; ')}.`;
-    if (d.modo === 'vela') return 'Una vela encendida: junto a la mecha, una zona azul; arriba, una zona amarilla con hollín que brilla.';
+    if (d.modo === 'vela') return 'Una vela encendida: abajo, la base de la llama, junto a la mecha; arriba, la punta, con hollín que brilla.';
     return `Un cubo grande de 1000 kg de mena y, a la misma escala, el cubo pequeño de ${d.metal} que sale de él.`;
   }
   function dibujar(d, estado = {}) {

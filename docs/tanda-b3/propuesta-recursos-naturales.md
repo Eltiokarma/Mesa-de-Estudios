@@ -1,8 +1,8 @@
 # Propuesta: quimica.recursos-naturales (tanda B3, 23 dic 2026)
 
-Unidad rehecha en `contenido/teoria/quimica/recursos-naturales.js` (0.3.0). Sin `calidad: 2`: la marca espera la
-auditoría. Los ids de la unidad, de las cuatro ideas, de las cuatro mesas, de los controles y de las opciones de «Predice»
-no cambian, y tampoco sus preguntas, así que no hace falta `REHECHAS_E6`. Un juego suma un control (ver «Lo guardado»).
+Unidad rehecha en `contenido/teoria/quimica/recursos-naturales.js` (0.3.0). Auditada el 23 dic
+(`rutinas/auditoria/quimica.recursos-naturales.md`, `rutinas/frio/quimica.recursos-naturales.md`); lleva `calidad: 2`. Los ids de la unidad, de las cuatro ideas, de las cuatro mesas, de los controles y de las opciones de «Predice»
+no cambian (la Predice de `octanaje` suma la opción `menos`), y tampoco sus preguntas, así que no hace falta `REHECHAS_E6`. Un juego suma un control (ver «Lo guardado»).
 
 ## Las cuatro ideas
 
@@ -68,8 +68,10 @@ Verde de 2024 y 2025 en su propio sitio. La mancha de la cuchara no es un dato c
 4. El CO se trata como química: qué se forma y por qué. El único aviso es que es tóxico, en el glosario.
 5. El reparto del oxígeno (primero el agua, después el carbono) se presenta como balance global, no como el orden real de la
    llama. El papel p4 de `quimica-ambiente` se reescribió igual.
-6. «Más de 99,9 %» para el cobre refinado viene de la unidad anterior. No se halló hoy una fuente primaria que lo diga con
-   esa cifra: **conviene que el auditor lo confirme**.
+6. «Más de 99,9 %» para el cobre refinado viene de la unidad anterior. El auditor abrió su fuente primaria el 23 dic:
+   Southern Copper Corporation, Form 10-K de 2025 (https://southerncoppercorp.com/wp-content/uploads/2026/02/10k2025.pdf):
+   «…to produce copper cathodes containing approximately 99.99% copper» y «The refinery produces grade A copper cathode of
+   99.998% purity» (refinería de Ilo). La cifra se queda.
 7. La mezcla de gasolinas se promedia por litros y la regla avisa que es un modelo.
 8. La unidad pide ahora también `quimica.estequiometria`, porque usa masas molares.
 9. Los objetos (torre, surtidor, motor, hornilla, vela, íconos de la ruta) son SVG de prueba, en

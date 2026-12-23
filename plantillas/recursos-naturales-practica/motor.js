@@ -93,16 +93,20 @@
     transforma: { ahoraTu: ['Partir C₁₂H₂₆ en C₇H₁₆ y C₅H₁₀', 'Quemar parte del gas en el horno de la torre', 'Convertir heptano en un isómero ramificado', 'Unir dos moléculas de C₄H₈ en una de C₈H₁₆'], resuelve: ['Convertir hexano en benceno e hidrógeno', 'Romper residuo pesado con calor y catalizador'] },
   };
   const RAZON = {
-    'Recoger en un plato lo que se condensa a 170 °C': 'solo cambia el estado: lo que era vapor se vuelve líquido', 'Quitar por reposo el agua que viene con el crudo': 'el agua y el crudo salen como estaban, cada uno por su lado', 'Destilar otra vez el residuo, con menos presión': 'con menos presión hierve antes, pero sus moléculas son las mismas', 'Dejar salir los gases por el tope de la torre': 'los gases ya venían en el crudo', 'Filtrar la arena que trae el crudo': 'la arena y el crudo salen como estaban', 'Enfriar el vapor de la torre para recoger gasolina': 'el vapor se vuelve líquido con las mismas moléculas',
+    'Recoger en un plato lo que se condensa a 170 °C': 'solo cambia el estado, porque lo que era vapor se vuelve líquido', 'Quitar por reposo el agua que viene con el crudo': 'el agua y el crudo salen como estaban, cada uno por su lado', 'Destilar otra vez el residuo, con menos presión': 'con menos presión hierve antes, pero sus moléculas son las mismas', 'Dejar salir los gases por el tope de la torre': 'los gases ya venían en el crudo', 'Filtrar la arena que trae el crudo': 'la arena y el crudo salen como estaban', 'Enfriar el vapor de la torre para recoger gasolina': 'el vapor se vuelve líquido con las mismas moléculas',
     'Partir C₁₂H₂₆ en C₇H₁₆ y C₅H₁₀': 'aparecen dos moléculas que no estaban', 'Quemar parte del gas en el horno de la torre': 'el gas se vuelve CO₂ y H₂O', 'Convertir heptano en un isómero ramificado': 'los mismos átomos quedan unidos de otra manera', 'Unir dos moléculas de C₄H₈ en una de C₈H₁₆': 'dos moléculas forman una nueva', 'Convertir hexano en benceno e hidrógeno': 'salen dos sustancias que no estaban', 'Romper residuo pesado con calor y catalizador': 'las cadenas largas se rompen en otras más cortas',
   };
   function fracProceso(rng, banco) {
     const pide = rng.elegir(['separa', 'transforma']), otro = pide === 'separa' ? 'transforma' : 'separa', q = rng.elegir(PROCESO[pide][banco]);
     const errores = rng.barajar([...PROCESO[otro].ahoraTu, ...(banco === 'resuelve' ? PROCESO[otro].resuelve : [])]).slice(0, 4).map(t => err('QA13', t, `${pide === 'separa' ? 'Aquí hay reacción' : 'Aquí nada reacciona'}: ${RAZON[t]}.`));
-    return caso({ correcta: q, errores, enunciado: [banco === 'resuelve' ? 'En una planta de petróleo se hacen cinco operaciones distintas.' : 'Una refinería hace varias operaciones con el crudo y sus fracciones.'], pregunta: [pide === 'separa' ? '¿Cuál de estas operaciones solo separa?' : '¿Cuál de estas operaciones transforma moléculas?'], datos: [D.sep],
+    // En «Así se resuelve» no hay alternativas: el enunciado nombra las tres operaciones que se comparan (auditoría, 23 dic).
+    const alCerrar = banco !== 'resuelve' ? null : (o, r) => { const otras = o.errores.slice(0, 2).map(e => e.texto), ops = r.barajar([q, ...otras]).map(t => t[0].toLowerCase() + t.slice(1));
+      o.enunciado = [`Una refinería hace tres operaciones: ${ops[0]}; ${ops[1]}, y ${ops[2]}.`];
+      o.pasos[4] = paso('sentido', `En cambio, en «${otras[0][0].toLowerCase() + otras[0].slice(1)}» ${RAZON[otras[0]]}.`); };
+    return caso({ correcta: q, errores, alCerrar, enunciado: ['Una refinería hace varias operaciones con el crudo y sus fracciones.'], pregunta: [pide === 'separa' ? '¿Cuál de estas operaciones solo separa?' : '¿Cuál de estas operaciones transforma moléculas?'], datos: [D.sep],
       solucion: [`Comparo lo que entra con lo que sale. En esa operación, ${RAZON[q]}.`, pide === 'separa' ? 'mismas moléculas → separa' : 'moléculas nuevas → transforma'],
       pasos: [paso('pide', pide === 'separa' ? 'Piden la operación que reparte lo que había, sin fabricar nada nuevo.' : 'Piden la operación en la que ocurre una reacción química.'), paso('datos', 'De cada operación se sabe qué entra y qué sale.'), paso('regla', 'Comparo las moléculas de antes con las de después. Si son las mismas, la operación separa; si hay alguna nueva, transforma.', 'moléculas de antes ↔ moléculas de después'),
-        paso('aplica', `«${q}»: ${RAZON[q]}.`), paso('sentido', `Lo comparo con «${errores[0].texto}», que no es: ${RAZON[errores[0].texto]}.`)],
+        paso('aplica', `«${q}»: ${RAZON[q]}.`), paso('sentido', `En cambio, en «${errores[0].texto[0].toLowerCase() + errores[0].texto.slice(1)}» ${RAZON[errores[0].texto]}.`)],
       _datos: { pide, sub: pide, q } }, 'frac-proceso');
   }
   // Craqueo de un alcano en un alcano más chico y un alqueno: CₙH₂ₙ₊₂ → C_aH₂ₐ₊₂ + C_bH₂b.
@@ -146,7 +150,7 @@
       : [err('QM-OCTANO-ENERGIA', `La de ${n(o)} entrega más energía por litro que la de ${n(q)}`, 'La energía por litro depende de la composición y de la densidad. El octanaje no la mide.'), err('QM-OCTANO-PORCENTAJE', `La de ${n(o)} tiene ${n(o - q)} % más de octano que la de ${n(q)}`, 'El número no cuenta el octano de la gasolina: la compara con una mezcla patrón.'), err('QM-OCTANO-ENCIENDE', `La de ${n(o)} se enciende sola con más facilidad que la de ${n(q)}`, 'Es al revés: más octanaje quiere decir que aguanta más compresión sin encenderse sola.'), err('QM-OCTANO-PUREZA', `La de ${n(o)} trae menos impurezas que la de ${n(q)}`, 'El octanaje no mide impurezas. Eso lo dicen otros ensayos.')];
     return caso({ correcta: ok, errores, enunciado: [sub === 'uno' ? `En un grifo se vende una gasolina de ${n(o)} octanos.` : `En un grifo se venden una gasolina de ${n(q)} octanos y otra de ${n(o)}.`], pregunta: [sub === 'uno' ? '¿Qué afirma ese número?' : '¿Qué se puede afirmar con esos dos números?'], datos: [D.oct, D.det],
       solucion: ['El octanaje sale de una comparación: se busca qué mezcla de isooctano y heptano detona igual. Solo habla de cuánto resiste a encenderse sola.', sub === 'uno' ? `octanaje ${n(o)} ↔ ${n(o)} % de isooctano en la mezcla patrón` : `${n(o)} > ${n(q)} → resiste más la detonación`],
-      pasos: [paso('pide', sub === 'uno' ? 'Piden qué quiere decir el número del grifo.' : 'Piden qué se puede comparar con los dos octanajes y nada más.'), paso('datos', sub === 'uno' ? `El octanaje es ${n(o)}.` : `Los octanajes son ${n(q)} y ${n(o)}.`), paso('regla', 'El octanaje mide una sola cosa: cuánto resiste la gasolina a encenderse sola cuando la comprimen. Lo mide contra la mezcla patrón.', '0: heptano · 100: isooctano'), paso('aplica', `De ahí sale una sola afirmación correcta: ${ok[0].toLowerCase()}${ok.slice(1)}.`), paso('sentido', 'Las otras hablan de energía, de composición o de pureza. Para saberlo harían falta otras medidas.')],
+      pasos: [paso('pide', sub === 'uno' ? 'Piden qué quiere decir el número del grifo.' : 'Piden qué se puede comparar con los dos octanajes y nada más.'), paso('datos', sub === 'uno' ? `El octanaje es ${n(o)}.` : `Los octanajes son ${n(q)} y ${n(o)}.`), paso('regla', 'El octanaje mide una sola cosa: cuánto resiste la gasolina a encenderse sola cuando la comprimen. Lo mide contra la mezcla patrón.', '0: heptano · 100: isooctano'), paso('aplica', sub === 'uno' ? `El ${n(o)} dice que la gasolina ${ok[0].toLowerCase()}${ok.slice(1)}.` : `Como ${n(o)} es mayor que ${n(q)}, ${ok[0].toLowerCase()}${ok.slice(1)}.`), paso('sentido', 'El número no dice nada de la energía, de la composición ni de la pureza de la gasolina. Para saberlo harían falta otras medidas.')],
       _datos: { o, q, sub } }, 'oct-afirma');
   }
   function octMotor(rng, banco) {
@@ -277,10 +281,11 @@
     for (let k = 0; k < 300; k++) {
       const o = CONSTRUIR[tipo](rng, banco), vistos = new Set([o.correcta]), pool = [];
       for (const e of rng.barajar(o.errores.filter(Boolean))) if (!vistos.has(e.texto) && !pegado(o.correcta, e.texto)) { vistos.add(e.texto); pool.push(e); }
-      if (o.lista) o.lista = rng.barajar(o.lista);
+      const alCerrar = o.alCerrar; delete o.alCerrar;
       const sub = pool.length >= 3 ? elegirSinFuga(o.correcta, pool) : null;
-      if (sub) { o.errores = sub; return o; }
-      if (CONCEPTO.has(tipo) && pool.length >= 3) { o.errores = pool.slice(0, 4); return o; }
+      if (sub) o.errores = sub; else if (CONCEPTO.has(tipo) && pool.length >= 3) o.errores = pool.slice(0, 4); else continue;
+      if (alCerrar) alCerrar(o, rng);
+      return o;
     }
     throw new Error(`${ID}: no se pudo construir ${tipo}`);
   }

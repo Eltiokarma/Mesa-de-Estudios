@@ -32,7 +32,8 @@
  * En la torre, cada plato recoge lo que se condensa ahí; los gases salen por arriba sin condensarse y el residuo sale
  * líquido por el fondo, sin haber hervido. Por eso los textos dicen «se recoge» y no «hierve» para un plato.
  * Fuentes (no van al alumno; abiertas el 23 dic 2026, con su frase en la propuesta): Petroperú, NASA, informe técnico de
- * Cerro Verde (SEC) y Science History Institute.
+ * Cerro Verde (SEC) y Science History Institute. El «más de 99,9 %» del cobre refinado (Predice de la idea 4): Southern
+ * Copper Corporation, Form 10-K de 2025: cátodos de «approximately 99.99% copper» y refinería de Ilo, «99.998% purity».
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
@@ -99,7 +100,7 @@
   const EJ1 = [
     ej(1, 'Un solo plato', 'El plato de una torre está a 100 °C. ¿Qué fracción se recoge ahí?', [D.frac], ['Los gases salen antes, porque a 100 °C siguen siendo vapor. El queroseno se condensa desde 150 °C. A 100 °C solo cae el tramo de la gasolina.'], 'Gasolina'),
     ej(1, 'Un olor que llega lejos', 'Se derraman gasolina y aceite de motor. ¿Cuál de los dos es más volátil, si el olor de la gasolina llega enseguida?', [D.vol], ['Para que algo huela, sus moléculas tienen que llegar por el aire a la nariz. La gasolina pasa a vapor antes que el aceite.'], 'La gasolina'),
-    ej(1, 'Lo que sale por el tope', '¿Qué fracción llega hasta el tope de la torre sin volverse líquida?', [D.frac], ['El tope es la parte más fría, pero sigue más caliente que 30 °C. Lo que hierve por debajo de esa temperatura no se condensa en ningún plato.'], 'Los gases'),
+    ej(1, 'Lo que sale por el tope', '¿Qué fracción llega hasta el tope de la torre sin volverse líquida?', [D.frac], ['Según los Datos, los gases hierven hasta 30 °C. Los demás tramos empiezan en 30 °C o más arriba, así que en ningún plato se recoge lo que hierve por debajo: sigue como vapor hasta el tope.'], 'Los gases'),
     ej(1, 'Café colado', 'Se cuela un café y los granos se quedan en el filtro. ¿El filtro separa o transforma?', [D.sep], ['Los granos y la bebida ya estaban en la jarra. El filtro solo los pone en lugares distintos.'], 'Separa'),
     ej(1, 'Cuenta los carbonos', 'Al craquear C₁₀H₂₂ salen C₈H₁₈ y otra molécula. ¿Cuántos carbonos tiene la otra?', [D.craq], [['Los carbonos no se pierden: los que faltan están en la otra molécula.', '10 − 8 = 2']], '2 carbonos'),
     ej(2, 'Un plato a 180 °C', 'Un plato de la torre está a 180 °C. ¿Qué se recoge en él?', [D.frac], ['Reviso los tramos: 180 está entre 30 y 200, el de la gasolina.', 'También está entre 150 y 275, el del queroseno. Se recogen las dos.'], 'Gasolina y queroseno'),
@@ -185,7 +186,7 @@
         'En la refinería de Talara, el crudo pasa por una torre. Lo que queda en el fondo va a otra torre, que trabaja con menos presión para que hierva antes, y aun así deja un residuo muy pesado.',
         'Ese último residuo entra a una unidad llamada flexicoking, prevista para 22 600 barriles por día. De ella salen gas, nafta, que sirve para hacer gasolina, y gasoil.',
       ],
-      figura: rec({ modo: 'ruta', filas: [[{ icono: 'torre', a: 'dos torres' }, { icono: 'barril', a: 'residuo' }, { icono: 'planta', a: 'calor', b: 'flexicoking' }, { icono: 'barril', a: 'nafta', b: 'y gas' }]] }),
+      figura: rec({ modo: 'ruta', filas: [[{ icono: 'torre', a: 'las torres' }, { icono: 'barril', a: 'residuo' }, { icono: 'planta', a: 'flexicoking' }, { icono: 'barril', a: 'nafta', b: 'y gas' }]] }),
       pregunta: {
         texto: 'El residuo ya había pasado por dos torres. ¿Qué hizo la unidad con él?',
         opciones: [
@@ -198,7 +199,7 @@
       fuente: 'Petroperú, Ampliación de la Refinería Talara: tecnologías del nuevo esquema de refinación, 2019. petroperu.com.pe',
     },
     resuelve: { generar: resolverDesde('destilar-separa') },
-    ahoraTu: { voz: 'Fíjate si alguna molécula cambió.', generar: desdeGenerador('destilar-separa') },
+    ahoraTu: { voz: 'Lee los Datos antes de elegir.', generar: desdeGenerador('destilar-separa') },
   };
 
   // ---------- Idea 2: el número de la gasolina ----------
@@ -252,7 +253,7 @@
       consigna: 'Cambia el motor y el octanaje: ¿cuándo golpea?',
       mision: { texto: 'Halla el menor octanaje que no golpea en el motor C.', logrado: v => v.m === 'c' && v.o === 95, bien: 'El motor C comprime más y pide 95. Más octanaje no le hace falta.', pista: 'Elige el motor C, pausa y baja de cinco en cinco.' },
       voz: 'Mira el pistón: el C comprime más.',
-      leyenda: [{ s: '●', t: 'isooctano, 5 % del volumen' }, { s: '○', t: 'heptano, 5 % del volumen' }],
+      leyenda: [{ s: '●', t: 'cada uno es 5 % de isooctano' }, { s: '○', t: 'cada uno es 5 % de heptano' }],
       controles: [
         { id: 'm', etiqueta: 'Motor', opciones: [{ valor: 'a', texto: 'A' }, { valor: 'b', texto: 'B' }, { valor: 'c', texto: 'C' }] },
         { id: 'o', etiqueta: 'Octanaje', min: 80, max: 100, paso: 5, inicio: 85, decimales: 0, auto: { velocidad: 4, modo: 'rebota' } },
@@ -265,7 +266,7 @@
     predice: {
       pregunta: 'Una gasolina de 95 octanos y otra de 90 octanos, en el mismo auto. ¿Cuál entrega más energía por litro al quemarse?',
       datos: [D.oct, D.det],
-      voz: 'Separa dos preguntas: cuándo detona y cuánta energía trae.',
+      voz: 'Piensa en cómo se obtiene ese número.',
       opciones: [
         { id: 'c', texto: 'Con esos números no se puede saber', correcta: true },
         { id: 'energia', texto: 'La de 95: más octanos, más energía', error: 'QM-OCTANO-ENERGIA', siFuera: 'Más octanos sí resisten más la detonación. Pero la energía de cada litro depende de qué hidrocarburos trae y de su densidad, y el número no lo dice.' },
@@ -297,7 +298,7 @@
     mundo: {
       hecho: 'La gasolina regular admite hasta 45 % de aromáticos',
       parrafos: [
-        'La hoja técnica del gasohol regular de Petroperú pide 91 octanos como mínimo. También pone topes: hasta 45 % del volumen pueden ser aromáticos, como el tolueno, y hasta 25 %, olefinas, que son hidrocarburos con doble enlace.',
+        'El gasohol regular es gasolina regular con un poco de alcohol. La hoja técnica de Petroperú le pide 91 octanos como mínimo. También pone topes: hasta 45 % del volumen pueden ser aromáticos, como el tolueno, y hasta 25 %, olefinas, que son hidrocarburos con doble enlace.',
         'Un laboratorio analiza una muestra: tiene 40 % de aromáticos y marca 91 octanos.',
       ],
       figura: rec({ modo: 'ficha', titulo: 'Gasohol regular', lineas: [['octanaje', 'mínimo 91'], ['aromáticos', 'hasta 45 %'], ['olefinas', 'hasta 25 %']] }),
@@ -383,7 +384,7 @@
       [['100 L', 'usa un O₂ por cada CH₄'], ['42 L', 'da el oxígeno y no el aire'], ['21 L', 'iguala el aire con el gas'], ['8,8 L', 'multiplica por 0,21 en lugar de dividir']], 'A'),
     ej3('¿Cuál es incompleta?', '¿Qué ecuación muestra una combustión incompleta y está balanceada?', [D.glob], ['Descarto la completa, que no da CO ni carbono. En las demás cuento átomos: solo la última tiene 2 C, 8 H y 6 O a cada lado.'], '2 CH₄ + 3 O₂ → 2 CO + 4 H₂O',
       [['CH₄ + 2 O₂ → CO₂ + 2 H₂O', 'está balanceada, pero es completa'], ['CH₄ + O₂ → CO + 2 H₂O', 'tiene 2 O antes y 3 después'], ['2 CH₄ + 3 O₂ → 2 CO₂ + 4 H₂O', 'tiene 6 O antes y 8 después'], ['CH₄ + O₂ → C + H₂O', 'pierde hidrógeno y oxígeno']], 'E'),
-    ej3('Dos gases en un balón', 'Una mezcla tiene 3 mol de CH₄ y 2 mol de C₃H₈. ¿Cuántos mol de O₂ pide para quemarse por completo?', [D.comp, D.o2], [['Cada CH₄ pide 2 O₂ y cada C₃H₈, 5.', '3 · 2 + 2 · 5 = 16 mol']], '16 mol',
+    ej3('Dos gases en un balón', 'Una mezcla tiene 3 mol de CH₄ y 2 mol de C₃H₈. ¿Cuántos mol de O₂ pide para quemarse por completo?', [D.comp, D.o2], ['Cada C pide un O₂ y cada cuatro H, otro. El CH₄ pide 1 + 1 = 2 O₂, y el C₃H₈, 3 + 2 = 5.', ['Multiplico por los mol de cada gas y sumo.', '3 · 2 + 2 · 5 = 16 mol']], '16 mol',
       [['9 mol', 'cuenta solo los carbonos y olvida el hidrógeno'], ['17,5 mol', 'promedia 2 y 5 sin mirar cuánto hay de cada gas'], ['25 mol', 'trata los 5 mol como propano'], ['32 mol', 'cuenta átomos de O y no moléculas']], 'B'),
     ej3('Carbono que quedó en CO', 'Se queman 64 g de CH₄ y salen 154 g de CO₂. El resto del carbono salió como CO. ¿Qué porcentaje del carbono fue?', ['Masas molares: CH₄, 16 g/mol; CO₂, 44 g/mol', 'Cada CH₄, cada CO₂ y cada CO tienen un C'], [['Entran 64/16 = 4 mol de C y llegan a CO₂ 154/44 = 3,5 mol.', '4 − 3,5 = 0,5 mol'], ['Lo comparo con los 4 mol.', '0,5 / 4 = 12,5 %']], '12,5 %',
       [['87,5 %', 'da la parte que llegó a CO₂'], ['50 %', 'lee 0,5 mol como si fuera un porcentaje'], ['41,6 %', 'divide las masas sin pasarlas a mol'], ['3,5 %', 'da los mol de CO₂']], 'D'),
@@ -409,7 +410,7 @@
     },
     juega: {
       consigna: 'Cambia el combustible y el oxígeno: ¿qué sobra al final?',
-      mision: { texto: 'Haz que sobre una sola molécula de O₂.', logrado: v => quemadas(dec1(v.t)) === 2 && O2sin(v) === 1, bien: 'El carbón usa 2 de las 3 moléculas: no lleva hidrógeno que quemar.', pista: 'Con oxígeno de sobra, compara los dos combustibles al final.' },
+      mision: { texto: 'Haz que sobre un solo O₂.', logrado: v => quemadas(dec1(v.t)) === 2 && O2sin(v) === 1, bien: 'El carbón usa 2 de las 3 moléculas: no lleva hidrógeno que quemar.', pista: 'Con oxígeno de sobra, compara los dos combustibles al final.' },
       voz: 'Sigue a los carbonos: ¿dónde terminan?',
       leyenda: [{ s: '→', t: 'lo que se quema pasa a la derecha' }],
       controles: [
@@ -450,8 +451,11 @@
       ],
     },
     regla: {
-      texto: 'Cuenta los oxígenos. En la combustión completa, cada C pide dos átomos de O y cada par de H pide uno; como el O₂ trae dos, se divide entre 2. Si faltan, el agua se lleva su parte y el carbono se queda con menos: aparecen CO y hollín.',
+      texto: 'Cuenta los oxígenos. En la combustión completa, cada C pide dos átomos de O y cada par de H pide uno. Esa suma se divide entre 2, porque cada O₂ trae dos átomos. Si faltan, el agua se lleva su parte y el carbono se queda con menos: aparecen CO y hollín.',
       ecuacion: [{ llave: ['CH₄ + 2 O₂ → CO₂ + 2 H₂O'], nota: '4 átomos de O a cada lado' }],
+      // Dibujo propio: una molécula de CH₄ con sus 2 O₂, el caso de la ecuación (auditoría, 23 dic).
+      dibujo: { pieza: 'quim-particulas', datos: lupa([{ titulo: 'Antes', forma: 'caja', particulas: [{ e: 'CH4', n: 1 }, { e: 'O2', n: 2 }] }, { titulo: 'Después', forma: 'caja', particulas: [{ e: 'CO2', n: 1 }, { e: 'H2O', n: 2 }] }], { flechas: true,
+        alt: 'Antes: 1 CH₄ y 2 O₂. Después: 1 CO₂ y 2 H₂O. Hay 4 átomos de oxígeno a cada lado.' }).datos },
       condicion: 'el gas natural se toma como metano y el carbón como carbono. Las ecuaciones son balances globales: una llama real con poco oxígeno da a la vez CO₂, CO, hollín y agua.',
       voz: 'Reparte el oxígeno átomo por átomo.',
     },
@@ -522,7 +526,7 @@
     ej3('CO para un alto horno', '¿Qué masa de CO hace falta para obtener 560 kg de hierro a partir de Fe₂O₃?', [D.fe, D.mfe], [['Por cada 2 · 56 = 112 kg de Fe se gastan 3 · 28 = 84 kg de CO.', '560 · 84/112 = 420 kg']], '420 kg',
       [['140 kg', 'usa un CO por cada Fe₂O₃'], ['240 kg', 'da la masa de oxígeno que se retira'], ['280 kg', 'usa un CO por cada Fe'], ['840 kg', 'usa tres CO por cada Fe']], 'D'),
   ];
-  const COBRE = (p, d = [0, 0, 0, 0]) => [{ icono: 'roca', a: 'mena', b: '1 % Cu', desde: d[0] }, { icono: 'concentrado', a: 'flotación', desde: d[1] }, { icono: 'horno', a: 'fundición', desde: d[2] }, { icono: 'celda', a: 'refinación', b: p, desde: d[3] }];
+  const COBRE = (p, d = [0, 0, 0, 0]) => [{ icono: 'roca', a: 'mena', b: '1 % Cu', desde: d[0] }, { icono: 'concentrado', a: 'flotación', b: 'concentra', desde: d[1] }, { icono: 'horno', a: 'fundición', desde: d[2] }, { icono: 'celda', a: 'refinación', b: p, desde: d[3] }];
   const mena = {
     id: 'mena-ley-metal',
     titulo: 'De la roca al metal',
@@ -560,7 +564,7 @@
     predice: {
       pregunta: 'Una mena de cobre tiene ley de 1 %. Después de concentrarla, fundirla y refinarla por electrólisis, ¿qué pureza tiene el cobre que sale?',
       datos: ['Pureza: parte del metal obtenido que es cobre', 'Refinar por electrólisis: pasar el cobre de una plancha impura a otra limpia'],
-      voz: 'Separa lo que mide la ley de lo que mide la pureza.',
+      voz: 'Piensa en qué queda de la roca al final.',
       opciones: [
         { id: 'c', texto: 'Más de 99,9 %: casi todo es cobre', correcta: true },
         { id: 'uno', texto: '1 %, como la ley de la mena', error: 'QM-LEY-PUREZA', siFuera: 'El 1 % compara el cobre con toda la roca. La roca se quedó en el camino y ya no cuenta.' },
@@ -587,6 +591,8 @@
     regla: {
       texto: 'La ley, w, dice qué parte de la mena es metal, y la recuperación, r, qué parte de ese metal se saca. Para hallar los kilos se multiplica por las dos, en fracción. Ninguna de las dos dice qué tan puro sale el metal.',
       ecuacion: [{ sub: [m, 'metal'] }, ' = ', { sub: [m, 'mena'] }, ' · ', w, ' · ', r],
+      // Dibujo propio: solo la ruta del cobre, que es de lo que habla el texto (lector en frío, 23 dic).
+      dibujo: { datos: { modo: 'ruta', filas: [COBRE('> 99,9 %')] } },
       condicion: 'la ley se refiere a toda la mena y la recuperación, solo al metal que había en ella. Los dos porcentajes se pasan a fracción antes de multiplicar.',
       voz: 'La ley habla de la roca; la pureza, del metal.',
     },
@@ -675,6 +681,7 @@
   return {
     unidad: 'quimica.recursos-naturales',
     version: '0.3.0',
+    calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/elementos.js', '/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/quim-composicion.js', '/nucleo/kit/piezas/quim-recursos.js', '/nucleo/recursos3d.js', '/nucleo/kit/piezas/quim-recursos-3d.js', '/plantillas/recursos-naturales-practica/motor.js'],
     letras: { T: 'temperatura de un plato, en grados Celsius', m: 'masa, en kilogramos', w: 'ley: parte de la mena que es metal', r: 'recuperación: parte de ese metal que se saca', t: 'tiempo, en segundos', e: 'electrón' },

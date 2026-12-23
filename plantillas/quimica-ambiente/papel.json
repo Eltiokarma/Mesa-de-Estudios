@@ -22,7 +22,7 @@
     },
     {
       "id": "p2",
-      "datos": ["C₃H₈ + 5O₂ → 3CO₂ + 4H₂O", "Masas molares: C₃H₈, 44 g/mol; CO₂, 44 g/mol; O₂, 32 g/mol"],
+      "datos": ["Combustión completa: todo el C pasa a CO₂ y todo el H, a H₂O", "Masas molares: C₃H₈, 44 g/mol; CO₂, 44 g/mol; O₂, 32 g/mol"],
       "unidades": ["quimica.recursos-naturales"],
       "nivel": "básico",
       "enunciado": "Una familia gasta un balón de 10 kg de propano (C₃H₈) al mes. Si todo se quema por completo, ¿cuántos kilogramos de CO₂ salen a la cocina y de ahí al aire? ¿Y cuántos kilogramos de O₂ se usaron?",
@@ -39,7 +39,7 @@
     },
     {
       "id": "p3",
-      "datos": ["2C₈H₁₈ + 25O₂ → 16CO₂ + 18H₂O", "Masas molares: C₈H₁₈, 114 g/mol; CO₂, 44 g/mol"],
+      "datos": ["Combustión completa: todo el C pasa a CO₂ y todo el H, a H₂O", "Masas molares: C₈H₁₈, 114 g/mol; CO₂, 44 g/mol"],
       "unidades": ["quimica.recursos-naturales"],
       "nivel": "intermedio",
       "enunciado": "Una mototaxi gasta 5 L de gasolina en un día. Toma la gasolina como octano (C₈H₁₈) de 0,70 g/mL y su combustión como completa. ¿Cuántos kilogramos de CO₂ echa al aire ese día?",

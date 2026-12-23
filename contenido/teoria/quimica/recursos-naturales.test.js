@@ -105,3 +105,25 @@ test('«Así se resuelve» no trae los números de «Ahora tú» en la misma pos
   const nums = x => (plano(x).match(/\d[\d ,]*/g) || []).join('|');
   for (const i of U.ideas) for (let s = 0; s < 120; s++) { const a = nums(i.resuelve.generar(s).enunciado); if (a) assert.notEqual(a, nums(i.ahoraTu.generar(s).pregunta), `${i.id} ${s}`); }
 });
+
+// ---------- Auditoría (23 dic 2026) ----------
+test('la regla de la combustión dibuja el caso de su ecuación, no el de «Mira»', () => {
+  const i = idea('combustion'), fr = T.figuraRegla(i), s = Kit.piezas[fr.pieza].dibujar(fr.datos, fr.estado), ec = plano(i.regla.ecuacion);
+  const rot = [...s.matchAll(/>(\d+) (CH₄|O₂|CO₂|CO|H₂O)</g)].map(m => `${m[1]} ${m[2]}`).sort();
+  assert.deepEqual(rot, ['1 CH₄', '1 CO₂', '2 H₂O', '2 O₂']);
+  assert.ok(ec.startsWith('CH₄ + 2 O₂ → CO₂ + 2 H₂O'), ec);
+});
+test('«Así se resuelve» no habla de operaciones ni de alternativas que el alumno no ve', () => {
+  for (const i of U.ideas) for (let s = 0; s < 200; s++) { const r = i.resuelve.generar(s), e = plano(r.enunciado), t = plano(r.pasos.map(p => p.texto));
+    assert.doesNotMatch(e + t, /cinco operaciones|[Ll]as otras hablan|afirmación correcta/, `${i.id} ${s}`);
+    if (/estas operaciones/.test(e)) { assert.ok(e.toLowerCase().includes(r.respuesta.toLowerCase()), `${i.id} ${s}: ${e}`); assert.equal(e.split(';').length, 2, e); assert.ok(e.split(/\s+/).length <= 40, e); } }
+});
+test('la voz de «Predice» no nombra lo que se predice, y la misión de la combustión cabe en un renglón', () => {
+  assert.doesNotMatch(idea('octanaje').predice.voz, /energía/i); assert.doesNotMatch(idea('mena-ley-metal').predice.voz, /pureza|puro/i);
+  assert.ok(idea('combustion').juega.mision.texto.length <= 31, idea('combustion').juega.mision.texto);
+});
+test('papel compartido: los Datos de un problema de esta unidad no traen la ecuación que el problema hace balancear', () => {
+  for (const id of ['quimica-ambiente', 'quimica-conceptos', 'estequiometria-admision']) { const p = require(`../../../plantillas/${id}/papel.json`), pl = require(`../../../plantillas/${id}/plantilla.json`);
+    for (const x of p.problemas.filter(q => (q.unidades || pl.unidades).includes(U.unidad))) { assert.ok(x.datos && x.datos.length, `${id} ${x.id}: sin Datos`);
+      for (const d of x.datos) if (d.includes('→')) assert.ok(x.enunciado.replace(/\s/g, '').includes(d.replace(/\s/g, '')), `${id} ${x.id}: ${d}`); } }
+});
