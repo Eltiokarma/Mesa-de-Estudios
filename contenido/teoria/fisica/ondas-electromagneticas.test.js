@@ -163,3 +163,33 @@ test('las misiones no están cumplidas al empezar y se pueden cumplir', () => {
     assert.ok(barrer(0, {}), i.id);
   }
 });
+
+// Auditoría del 23 dic (rutinas/auditoria/fisica.ondas-electromagneticas.md).
+test('auditoría: el glosario no responde Predice, el visible llega a 700 nm, el resuelto llega al final y λ va en verde', () => {
+  const [oem, , esp] = def.ideas;
+  const glos = t => limpio(def.glosario.find(g => g.termino === t).ejemplos.map(x => [x, ' ']));
+  assert.ok(!/\b3 m\b/.test(glos('ondas de radio')), 'la FM de 3 m es la respuesta de la Predice del espectro');
+  assert.ok(!/satélite/.test(glos('vacío')), 'la señal al satélite es la Predice de la primera idea');
+  assert.ok(!/250 nm/.test(glos('ultravioleta')), 'los 250 nm son la pregunta de «En el mundo»');
+  const nm = u => numero(esp.juega.lectura({ banda: 'vis', u })) * 1e9;
+  assert.ok(nm(0) > 395 && nm(1) < 710, `visible de ${nm(0)} a ${nm(1)} nm`);
+  const ej = oem.ejemplos.find(e => /intensidad de un haz/.test(e.titulo));
+  assert.match(limpio(ej.solucion.map(l => [l.ecuacion || '', ' '])), /53,1 W\/m²/, 'el resuelto escribe la última cuenta');
+  const orden = esp.ejemplos.find(e => /De la larga a la corta/.test(e.titulo));
+  assert.ok(!/radio, microondas/i.test(limpio(orden.datos.map(x => [x, ' ']))), 'los Datos no traen la lista ya ordenada');
+  const regla = esp.juega.dibujo({ banda: 'radio', u: 0.5 }).datos.elementos;
+  assert.ok(regla.filter(e => e.tipo === 'intervalo').every(e => e.guia === false), 'las guías cruzaban los rótulos');
+  assert.equal(regla.find(e => e.tipo === 'punto').color, 'd', 'λ va en verde, no en el naranja de E');
+  assert.ok(!/ciclos/.test(esp.juega.mision.texto));
+  assert.ok(!/mitad de rapidez/.test(def.ideas[1].juega.consigna));
+});
+
+const RECTA = require('../../../nucleo/kit/piezas/recta.js');
+// 23 dic: un intervalo con guia: false no dibuja sus guías (regla del espectro); sin la marca, todo sale igual.
+test('pieza recta: guia: false quita las guías del intervalo y nada más', () => {
+  const d = g => ({ min: 0, max: 10, paso: 1, filas: 2, elementos: [{ tipo: 'intervalo', a: 2, b: 5, ca: true, cb: false, color: 'd', rotulo: 'banda', fila: 1, ...g }] });
+  const con = RECTA.dibujar(d({}), {}), sin = RECTA.dibujar(d({ guia: false }), {});
+  const guias = s => (s.match(/stroke-dasharray/g) || []).length;
+  assert.ok(guias(con) - guias(sin) === 2, `${guias(con)} y ${guias(sin)}`);
+  assert.equal(RECTA.dibujar(d({ guia: true }), {}), con);
+});

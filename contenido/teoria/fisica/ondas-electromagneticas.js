@@ -95,7 +95,7 @@
     dv: 'Distancia recorrida en el medio: d = v·t',
   };
   const Ej = (nivel, titulo, enunciado, datos, lineas, respuesta, extra = {}) => Object.assign({ nivel, titulo, enunciado: [].concat(enunciado), datos,
-    solucion: lineas.map(([texto, ecuacion]) => (ecuacion ? { texto, ecuacion } : { texto })), respuesta: [].concat(respuesta) }, extra);
+    solucion: lineas.map(l => { if (l.length > 2) throw new Error(`«${titulo}»: una línea del resuelto lleva un texto y una sola ecuación`); const [texto, ecuacion] = l; return ecuacion ? { texto, ecuacion } : { texto }; }), respuesta: [].concat(respuesta) }, extra);
   const paso = (tipo, texto, ecuacion) => (ecuacion ? { tipo, texto, ecuacion } : { tipo, texto });
 
   // ---------- Idea 1: E y B van juntos y cruzados ----------
@@ -141,7 +141,7 @@
       [['El campo magnético sigue al eléctrico: si uno se triplica, el otro también.'], ['La intensidad depende del cuadrado de la amplitud:', ['3² = 9']], ['A olvida el cuadrado; B deja quieto el campo magnético; C también eleva al cuadrado el campo magnético; D confunde 3² con 3 · 2.']],
       ['La ', neg('E'), ': B₀ se triplica e I se hace 9 veces mayor'], { alternativas: ['Las dos se triplican', 'B₀ no cambia e I se hace 9 veces mayor', 'Las dos se hacen 9 veces mayores', 'B₀ se triplica e I se hace 6 veces mayor', 'B₀ se triplica e I se hace 9 veces mayor'] }),
     Ej(3, 'La intensidad de un haz', ['La luz de un haz llega a una pared con ', E0, ' = 200 V/m. ¿Cuál es su intensidad media?'], [['Intensidad media: I = ½·c·ε₀·', E0, '²'], D.c, 'Constante eléctrica del vacío: ε₀ = 8,85 × 10⁻¹² C²/(N·m²)'],
-      [['Primero, el cuadrado de la amplitud:', ['200² = 40 000']], ['Después, el producto, por partes:', ['3 × 10⁸ · 8,85 × 10⁻¹² = 0,002655'], ['0,002655 · 40 000 = 106,2'], ['I = ½ · 106,2 = ', neg('53,1 W/m²')]], ['A olvida el ½; C no eleva al cuadrado; D divide dos veces entre 2; E olvida multiplicar por c.']],
+      [['El cuadrado de 200 es 40 000. Aparte, c por la constante eléctrica:', ['3 × 10⁸ · 8,85 × 10⁻¹² = 0,002655']], ['Ese resultado, por el cuadrado de la amplitud:', ['0,002655 · 40 000 = 106,2']], ['Falta la mitad:', ['I = ½ · 106,2 = ', neg('53,1 W/m²')]], ['A olvida el ½; C no eleva al cuadrado; D divide dos veces entre 2; E olvida multiplicar por c.']],
       ['La ', neg('B'), ': 53,1 W/m²'], { alternativas: ['106,2 W/m²', '53,1 W/m²', '0,27 W/m²', '26,55 W/m²', '1,77 × 10⁻⁷ W/m²'] }),
     Ej(3, '¿Cuál es verdadera?', ['Sobre una onda de radio que viaja por el vacío, ¿qué afirmación es verdadera?'], [D.eb],
       [['Los campos crecen y se anulan a la vez, y forman 90° entre sí y con el avance.'], ['A confunde la radio con el sonido; B describe campos que se turnan, pero van en fase; C pone los campos en la misma dirección; E lee la curva como un camino: su altura es el valor del campo, no un recorrido.']],
@@ -379,12 +379,12 @@
     lee: { tarjetas: [
       { titulo: 'Rápida, pero no instantánea', texto: ['Cuando enciendes un foco, la luz parece llegar en el acto. En realidad demora, aunque muy poco: cruza un cuarto de 3 m en una cienmillonésima de segundo. La demora se empieza a notar cuando la distancia es de miles de kilómetros.'] },
       { titulo: 'La letra c', texto: ['La rapidez de la luz en el vacío se escribe con la letra c y vale 300 000 km/s, que son 3 × 10⁸ m/s. Con ella se calcula el tiempo de un viaje igual que con un auto: la distancia entre la rapidez.'] },
-      { titulo: 'Qué mirar al jugar', texto: ['Vas a mandar un pulso, que es un destello corto, hacia un satélite o hacia la Luna. La gráfica pone el tiempo, t, en el eje horizontal y la distancia recorrida, d, en el vertical. Compara qué cambia cuando eliges otra onda y cuando eliges otro destino.'] },
+      { titulo: 'Qué mirar al jugar', texto: ['Vas a mandar un pulso, que es un destello corto, hacia un satélite o hacia la Luna. La gráfica pone el tiempo, t, en el eje horizontal y la distancia recorrida, d, en el vertical. Compara qué cambia cuando eliges otra onda y cuando eliges otro destino.'], dibujo: { datos: rectaC(), estado: {} } },
     ] },
     ejemplos: pega(EJ2),
     juega: {
-      consigna: 'Elige qué onda envías y a dónde, y mírala viajar a mitad de rapidez. La recta muestra cuánto avanza en el vacío.',
-      voz: 'Cambia el tipo de onda y fíjate si el punto se mueve.',
+      consigna: 'Elige qué onda envías y a dónde, y mírala viajar en cámara lenta. La recta muestra cuánto avanza en el vacío.',
+      voz: 'Cambia el tipo de onda y fíjate si cambia el tiempo de llegada.',
       mision: { texto: 'Haz que un pulso de rayos X llegue a su destino en menos de 0,1 s.', logrado: val => val.tipo === 'x' && DESTINOS[val.dest].d / C < 0.1 && val.dest !== 'geo' && val.t >= DESTINOS[val.dest].d / C,
         bien: 'El satélite GPS está mucho más cerca que la Luna: llega en 0,067 s.', pista: 'Prueba el destino más cercano y deja correr el tiempo.' },
       leyenda: [{ s: 't', t: 'tiempo desde que sale el pulso' }, { s: 'd', t: 'distancia que ya recorrió' }, { s: 'c', t: 'rapidez de la luz en el vacío' }],
@@ -420,7 +420,7 @@
         { estado: { corte: 1 }, texto: 'En el vacío, toda onda electromagnética recorre 3 × 10⁸ m cada segundo. Por eso una sola recta sirve para todas.', ecuacion: ['c = 3 × 10⁸ m/s'] },
         { estado: { corte: 2 }, texto: 'El tiempo es la distancia entre la rapidez. A la Luna hay 3,84 × 10⁸ m.', ecuacion: ['t = ', frac('3,84 × 10⁸', '3 × 10⁸'), ' = 1,28 s'] },
         { estado: { corte: 2 }, texto: 'Si la señal rebota y regresa, como el eco de un radar, recorre el doble y tarda el doble.', ecuacion: ['2 · 1,28 = 2,56 s'] },
-        { estado: { corte: 2 }, texto: 'La radio y los rayos X se diferencian en λ y en f: si una es grande, la otra es pequeña, y su producto siempre da c.', ecuacion: [lam, '·', fr, ' = c'] },
+        { estado: { corte: 2 }, texto: 'La radio y los rayos X difieren en la longitud de onda, λ, y en la frecuencia, f: cuántas ondas pasan por segundo. Si una es grande, la otra es pequeña: su producto da c.', ecuacion: [lam, '·', fr, ' = c'] },
       ],
     },
     regla: {
@@ -494,17 +494,17 @@
   const BANDAS = [
     { id: 'radio', texto: 'radio', a: 0, b: 3 },
     { id: 'micro', texto: 'microondas', a: -3, b: 0 },
-    { id: 'ir', texto: 'infrarrojo', a: -6.1, b: -3 },
-    { id: 'vis', texto: 'visible', a: -6.4, b: -6.1 },
+    { id: 'ir', texto: 'infrarrojo', a: -6.15, b: -3 },
+    { id: 'vis', texto: 'visible', a: -6.4, b: -6.15 },   // de 400 a 700 nm (hasta el 23 dic llegaba a 794 nm)
     { id: 'uv', texto: 'ultravioleta', a: -8, b: -6.4 },
     { id: 'x', texto: 'rayos X', a: -11, b: -8 },
     { id: 'g', texto: 'gamma', a: -12, b: -11 },
   ];
   const reglaEsp = (marca, extra = {}) => Object.assign({
     min: -12, max: 3, paso: 1, cada: 3, variable: 'log λ', color: 'd', filas: 4, decimales: 0,
-    elementos: BANDAS.filter(b => b.id !== 'vis').map((b, i) => ({ tipo: 'intervalo', a: b.a, b: b.b, ca: true, cb: false, color: 'd', rotulo: b.texto, fila: i % 2, desde: 0 }))
-      .concat([{ tipo: 'intervalo', a: -6.4, b: -6.1, ca: true, cb: true, color: 'h', rotulo: 'visible', fila: 2, desde: 0 }])
-      .concat(marca !== undefined ? [{ tipo: 'punto', x: Math.log10(marca), color: 'o', rotulo: 'λ', fila: 3, desde: 0 }] : []),
+    elementos: BANDAS.filter(b => b.id !== 'vis').map((b, i) => ({ tipo: 'intervalo', a: b.a, b: b.b, ca: true, cb: false, color: 'd', rotulo: b.texto, fila: i % 2, desde: 0, guia: false }))
+      .concat([{ tipo: 'intervalo', a: -6.4, b: -6.15, ca: true, cb: true, color: 'h', rotulo: 'visible', fila: 2, desde: 0, guia: false }])
+      .concat(marca !== undefined ? [{ tipo: 'punto', x: Math.log10(marca), color: 'd', rotulo: 'λ', fila: 3, desde: 0 }] : []),
   }, extra);
   const lamEnBanda = val => { const b = BANDAS.find(x => x.id === val.banda); return 10 ** (b.a + (val.u === undefined ? 0.5 : val.u) * (b.b - b.a)); };
   const LAMF = [lam, ' = ', frac('c', fr)], FLAM = [fr, ' = ', frac('c', lam)];
@@ -513,8 +513,8 @@
       [['Se pasa a hertz y se divide c entre la frecuencia:', [lam, ' = ', frac('3 × 10⁸', '6 × 10⁸'), ' = ', neg('0,5 m')]]], [lam, ' = ', neg('0,5 m')]),
     Ej(1, 'La frecuencia de una onda', ['Una onda de radio tiene ', lam, ' = 1,5 m. ¿Cuál es su frecuencia?'], [D.onda, D.c],
       [['Se despeja la frecuencia: c entre la longitud de onda.', [fr, ' = ', frac('3 × 10⁸', '1,5'), ' = ', neg('2 × 10⁸ Hz')]], ['Son 200 MHz.']], [fr, ' = ', neg('2 × 10⁸ Hz')]),
-    Ej(1, 'De la larga a la corta', ['Ordena de mayor a menor longitud de onda: rayos X, microondas, luz visible y radio.'], ['Orden del espectro, de λ larga a corta: radio, microondas, infrarrojo, visible, ultravioleta, rayos X, gamma'],
-      [['Basta ubicar las cuatro en la lista y conservar el orden.']], [neg('Radio, microondas, visible, rayos X')]),
+    Ej(1, 'De la larga a la corta', ['Ordena de mayor a menor longitud de onda: rayos X, microondas, luz visible y radio.'], ['Radio: más de 1 m', 'Microondas: de 1 mm a 1 m', D.vis, 'Rayos X: de 0,01 a 10 nm', D.nm, '1 mm = 10⁻³ m'],
+      [['Se pasan todas a metros para comparar. La radio mide más de 1 m; las microondas, de 10⁻³ m a 1 m; la luz visible, cerca de 5 × 10⁻⁷ m; los rayos X, 10⁻⁸ m o menos.'], ['De la mayor a la menor quedan en ese mismo orden.']], [neg('Radio, microondas, visible, rayos X')]),
     Ej(1, 'En qué banda cae', ['Una onda tiene ', lam, ' = 10⁻¹⁰ m, el tamaño de un átomo. ¿A qué banda del espectro pertenece?'], ['Rayos X: de 10⁻¹¹ a 10⁻⁸ m', 'Ultravioleta: de 10⁻⁸ a 4 × 10⁻⁷ m'],
       [['El exponente −10 está entre −11 y −8, así que cae en la banda de los rayos X.']], [neg('A los rayos X')]),
     Ej(1, '¿Se ve o no se ve?', ['Una cámara de seguridad alumbra de noche con luz de 850 nm. ¿La ve una persona?'], [D.vis],
@@ -569,25 +569,25 @@
     actividad: 'Recorrer las bandas del espectro y leer la frecuencia de cada una.',
     lee: { tarjetas: [
       { titulo: 'Siete nombres, una sola onda', texto: ['La señal de una emisora, el calor de una brasa, la luz y los rayos X parecen cosas distintas. Todas son campos eléctricos y magnéticos que oscilan. Ordenadas por su longitud de onda forman el espectro electromagnético, que se divide en siete bandas.'] },
-      { titulo: 'Una regla de potencias de diez', texto: ['Una onda de radio puede medir cientos de metros; una de rayos X, menos que un átomo. Para que quepan juntas, la regla marca solo el exponente: −6 quiere decir 10⁻⁶ m, que es una millonésima de metro. De una marca a la siguiente, la onda se hace diez veces más larga.'], dibujo: { datos: reglaEsp(), estado: {} } },
+      { titulo: 'Una regla de potencias de diez', texto: ['Una onda de radio puede medir cientos de metros; una de rayos X, menos que un átomo. Para que quepan juntas, la regla marca solo el exponente de diez y se llama «log λ»: −6 es 10⁻⁶ m. De una marca a la siguiente, la onda es diez veces más larga. Cada banda va del punto lleno al hueco.'], dibujo: { datos: reglaEsp(), estado: {} } },
       { titulo: 'Unidades que vas a ver', texto: ['La frecuencia, ', fr, ', dice cuántas ondas pasan cada segundo y se mide en hertz (Hz). Un kilohertz (kHz) son 10³ Hz; un megahertz (MHz), 10⁶ Hz; un gigahertz (GHz), 10⁹ Hz. La luz se mide en nanómetros: 1 nm es 10⁻⁹ m.'] },
     ] },
     ejemplos: pega(EJ3),
     juega: {
       consigna: 'La regla marca λ por su exponente de diez: −6 es 10⁻⁶ m. El punto recorre la banda elegida: lee su frecuencia.',
       voz: 'Fíjate en lo angosta que es la franja visible.',
-      mision: { texto: 'Encuentra una onda de más de 10²⁰ ciclos por segundo.', logrado: val => C / lamEnBanda(val) > 1e20,
+      mision: { texto: 'Encuentra una onda de más de 10²⁰ Hz.', logrado: val => C / lamEnBanda(val) > 1e20,
         bien: 'Está en la banda gamma, en el extremo de las ondas más cortas.', pista: 'Compara la frecuencia en las dos puntas de la regla.' },
       leyenda: [{ s: lam, t: 'longitud de onda' }, { s: fr, t: 'frecuencia: ondas por segundo' }, { s: 'log λ', t: 'exponente de diez de la longitud de onda' }],
       controles: [
         { id: 'banda', etiqueta: 'Banda', opciones: BANDAS.map(b => ({ valor: b.id, texto: b.texto })) },
-        { id: 'u', etiqueta: 'recorrido', min: 0, max: 1, paso: 0.25, inicio: 0.5, decimales: 2, auto: { velocidad: 0.3, modo: 'rebota' } },
+        { id: 'u', etiqueta: 'lugar en la banda', min: 0, max: 1, paso: 0.25, inicio: 0.5, decimales: 2, auto: { velocidad: 0.3, modo: 'rebota' } },
       ],
       dibujo: val => ({ datos: reglaEsp(lamEnBanda(val)), estado: {} }),
       lectura: val => { const L = lamEnBanda({ banda: val.banda, u: Math.round(val.u * 100) / 100 }); return lec([lam, ` ≈ ${cient(L)} m · `, fr, ` ≈ ${cient(C / L)} Hz`]); },
       minimo: 3,
       // Corre el punto λ por la regla: la banda es la que lo contiene (el control de opciones sigue al dedo).
-      arrastres: [{ id: 'lambda', etiqueta: 'punto λ sobre la regla', color: 'c-o',
+      arrastres: [{ id: 'lambda', etiqueta: 'punto λ sobre la regla', color: 'c-d',
         donde: val => { const d = reglaEsp(lamEnBanda(val)), g = RECTA().geometria(d); return { x: g.x(Math.log10(lamEnBanda(val))), y: g.filaY(3) }; },
         mover: pt => ({ banda: bandaDe(logDe(pt)).id }) }],
     },
@@ -614,9 +614,9 @@
       ],
     },
     regla: {
-      texto: 'El espectro electromagnético ordena todas estas ondas por su longitud de onda: radio, microondas, infrarrojo, luz visible, ultravioleta, rayos X y gamma. Como el producto de la longitud de onda y la frecuencia siempre es c, a menor longitud de onda le toca mayor frecuencia.',
+      texto: 'El espectro electromagnético ordena todas estas ondas por su longitud de onda: radio, microondas, infrarrojo, luz visible, ultravioleta, rayos X y gamma. Como el producto de la longitud de onda y la frecuencia siempre es c, a menor longitud de onda le toca mayor frecuencia. Los límites entre bandas son acuerdos, porque el espectro es continuo.',
       ecuacion: [...LAMF, '   ·   ', ...FLAM],
-      condicion: 'la onda viaja en el vacío o en el aire, y todo está en metros y hertz. En otro medio, el producto da la rapidez de ese medio. Los límites entre bandas son acuerdos: el espectro es continuo.',
+      condicion: 'la onda viaja en el vacío o en el aire, y todo está en metros y hertz. En otro medio, el producto da la rapidez de ese medio.',
     },
     mundo: {
       hecho: 'El ozono frena las ondas ultravioletas más cortas',
@@ -633,7 +633,7 @@
         ],
         porque: 'Dividir 3 × 10⁸ entre 1,2 × 10¹⁵ da 2,5 × 10⁻⁷ m, que son 250 nm. Está entre 100 y 280 nm, la parte que se absorbe por completo.',
       },
-      fuente: 'Senamhi, pronóstico del índice UV (gob.pe); CDC, «Ultraviolet Radiation» (cdc.gov).',
+      fuente: 'Senamhi, pronóstico del índice UV (gob.pe); CDC, «Ultraviolet Radiation» (cdc.gov); OMS, «Ultraviolet radiation» (who.int).',
     },
     resuelve: {
       generar(s) {
@@ -713,7 +713,7 @@
       [['Se despeja la rapidez: c entre el índice.', ['v = ', frac('3 × 10⁸', '1,5'), ' = ', neg('2 × 10⁸ m/s')]]], ['v = ', neg('2 × 10⁸ m/s')]),
     Ej(1, 'Medir el índice', ['En un líquido, la luz avanza a 2,5 × 10⁸ m/s. ¿Cuál es el índice de refracción del líquido?'], [D.n, D.c],
       [['Se comparan las dos rapideces:', ['n = ', frac('3 × 10⁸', '2,5 × 10⁸'), ' = ', neg('1,2')]], ['No lleva unidad: es un cociente de rapideces.']], ['n = ', neg('1,2')]),
-    Ej(1, 'La onda dentro del agua', ['Una luz de ', lam0, ' = 650 nm en el aire entra a un líquido de n = 1,3. ¿Cuánto mide su onda ahí dentro?'], [D.ln],
+    Ej(1, 'La onda dentro de un líquido', ['Una luz de ', lam0, ' = 650 nm en el aire entra a un líquido de n = 1,3. ¿Cuánto mide su onda ahí dentro?'], [D.ln],
       [['Se divide entre el índice:', [lam, ' = ', frac('650', '1,3'), ' = ', neg('500 nm')]]], [lam, ' = ', neg('500 nm')]),
     Ej(1, 'Ondas por segundo', ['Una luz de ', fr, ' = 5 × 10¹⁴ Hz pasa del aire a un vidrio de n = 1,5. ¿Cuál es su frecuencia dentro del vidrio?'], [D.n],
       [['Cada cresta que llega a la superficie la cruza. Pasan tantas por segundo antes como después, así que el índice no interviene.']], [fr, ' = ', neg('5 × 10¹⁴ Hz')]),
@@ -738,7 +738,7 @@
     Ej(3, 'La demora de la fibra', ['Un mensaje recorre 900 km por una fibra de n = 1,5. ¿Cuánto más tarda que si fuera por el vacío?'], [D.n, D.dv, D.c, '1 ms = 10⁻³ s'],
       [['Por el vacío:', [frac('9 × 10⁵', '3 × 10⁸'), ' = 3 ms']], ['Por la fibra, a 2 × 10⁸ m/s:', [frac('9 × 10⁵', '2 × 10⁸'), ' = 4,5 ms']], ['La diferencia es 1,5 ms.'], ['A da el tiempo por la fibra; C da el tiempo por el vacío; D suma los dos; E usa metros en vez de kilómetros.']],
       ['La ', neg('B'), ': 1,5 ms'], { alternativas: ['4,5 ms', '1,5 ms', '3 ms', '7,5 ms', '0,0015 ms'] }),
-    Ej(3, 'Cuántas ondas más', ['En 1 mm de aire caben cierto número de ondas de una luz de 500 nm. ¿Cuántas más caben en 1 mm de vidrio de n = 1,5?'], [D.ln, '1 mm = 10⁶ nm'],
+    Ej(3, 'Cuántas ondas más', ['En 1 mm de aire cabe cierto número de ondas de una luz de 500 nm. ¿Cuántas más caben en 1 mm de vidrio de n = 1,5?'], [D.ln, '1 mm = 10⁶ nm'],
       [['En el aire caben:', [frac('10⁶', '500'), ' = 2000']], ['En el vidrio cada onda es 1,5 veces más corta, así que caben 1,5 veces más:', ['1,5 · 2000 = 3000']], ['Son 1000 más.'], ['B da el total del vidrio; C, el del aire; D divide 2000 entre 1,5; E cree que caben las mismas.']],
       ['La ', neg('A'), ': 1000 ondas más'], { alternativas: ['1000', '3000', '2000', '1333', 'Ninguna más'] }),
     Ej(3, '¿Cuál es verdadera?', ['Un rayo de luz pasa del aire al vidrio. ¿Qué afirmación es verdadera?'], [D.n, D.vf],
@@ -766,7 +766,7 @@
     lee: { tarjetas: [
       { titulo: 'La luz también se frena', texto: ['En el vacío, la luz avanza 3 × 10⁸ m cada segundo. En el agua, en el vidrio o en el aceite avanza menos, porque el material responde a los campos de la onda y la retrasa. En el aire la diferencia es tan pequeña que no se toma en cuenta.'] },
       { titulo: 'El índice de refracción', texto: ['El índice de refracción, n, dice cuántas veces más lenta va la luz en un material que en el vacío. El agua tiene 1,33; un vidrio común, alrededor de 1,5; el diamante, 2,4. Cuanto mayor es el índice, más despacio avanza la luz.'] },
-      { titulo: 'Qué mirar al jugar', texto: ['La luz llega por el aire, a la izquierda, y entra a un material a la derecha de la línea punteada. La longitud de onda en el aire se escribe ', lam0, '; dentro del material, ', lam, '. Compara las crestas a los dos lados.'] },
+      { titulo: 'Qué mirar al jugar', texto: ['La luz llega por el aire, a la izquierda, y entra a un material a la derecha de la línea punteada. La longitud de onda en el aire se escribe ', lam0, '; dentro del material, ', lam, '. Compara las crestas a los dos lados.'], dibujo: { datos: medio(700, 1.4), estado: {} } },
     ] },
     ejemplos: pega(EJ4),
     juega: {
@@ -792,14 +792,14 @@
       pregunta: 'Luz roja pasa del aire al agua. ¿Qué se mantiene igual?',
       datos: ['Índice del agua: 1,33', 'Cada cresta que llega a la superficie del agua sigue su camino dentro'],
       opciones: [
-        { id: 'c', texto: 'Su frecuencia, y por eso su color', correcta: true },
+        { id: 'c', texto: 'Su frecuencia', correcta: true },
         { id: 'v', texto: 'Su rapidez', error: 'ME-RAPIDEZ', siFuera: 'La rapidez es la misma para todas las ondas en el vacío. En el agua, de índice 1,33, la luz avanza 1,33 veces más lento.' },
         { id: 'l', texto: 'Su longitud de onda', error: 'ME-FREC', siFuera: 'Se mantendría si la rapidez no cambiara. Al frenar, cada cresta avanza menos antes de que entre la siguiente, y las crestas se juntan.' },
         { id: 'nada', texto: 'Nada: cambian las tres', error: 'ME-FREC', siFuera: 'La longitud de onda y la rapidez sí cambian. Pero las crestas no se crean ni se pierden en la superficie: entran tantas por segundo como llegan.' },
       ],
       dibujo: { datos: medio(700, 1.33, false), estado: {} },
       revelar: { datos: medio(700, 1.33, true), estado: {} },
-      coincide: 'Coincide: cada cresta que llega a la superficie la cruza, así que pasan las mismas por segundo.',
+      coincide: 'Coincide: cada cresta que llega a la superficie la cruza, así que pasan las mismas por segundo. Por eso tampoco cambia el color.',
     },
     mira: {
       datos: Object.assign(medio(600, 1.5, false), { puntos: [{ x: 0.6, y: -1.8, color: 'd', rotulo: 'λ₀ = 600 nm', desde: 1 }, { x: 10.6, y: -1.8, color: 'd', rotulo: 'λ = 400 nm', desde: 3 }] }),
@@ -905,8 +905,8 @@
   const crestaN = a => Math.floor(10 / a - 0.25);   // la cresta de más a la derecha que cabe con n = 1
 
   // Mesa «regla continua»: λ en potencias de diez, de 10⁻¹² m a 10³ m, con la banda que le toca y su frecuencia.
-  const nombreBanda = lg => (lg >= -6.4 && lg < -6.1 ? 'visible' : bandaDe(lg).texto);
-  const reglaLibre = val => ({ datos: Object.assign(reglaEsp(), { elementos: reglaEsp().elementos.concat([{ tipo: 'punto', x: val.lg, color: 'o', rotulo: 'λ', fila: 3 }]) }), estado: {} });
+  const nombreBanda = lg => (lg >= -6.4 && lg < -6.15 ? 'visible' : bandaDe(lg).texto);
+  const reglaLibre = val => ({ datos: Object.assign(reglaEsp(), { elementos: reglaEsp().elementos.concat([{ tipo: 'punto', x: val.lg, color: 'd', rotulo: 'λ', fila: 3 }]) }), estado: {} });
 
   // E y B que avanzan (laboratorio 3D, 15 nov: exploración libre, sin predicciones). Desde la ronda 5 la onda avanza
   // sola (t con auto, en cámara lenta: 1 s de pantalla son 2,5 ns) y fis-espacio-3d la mueve sin rearmar (forma y mover). f, el período, B₀ y el valor de E en el origen los calcula el motor de
@@ -993,6 +993,7 @@
   return {
     unidad: 'fisica.ondas-electromagneticas',
     version: '0.3.0',
+    calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/fis-onda-em.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/recta.js',
       '/plantillas/ondas-electromagneticas/motor.js', '/nucleo/fisica3d.js', '/nucleo/kit/piezas/fis-espacio-3d.js',
@@ -1009,7 +1010,7 @@
       { termino: 'en fase', def: 'Dos oscilaciones que llegan a su máximo y pasan por cero a la vez.', simple: 'Suben, bajan y se anulan juntas.',
         ejemplos: ['El campo eléctrico y el magnético de una onda.', 'Dos niños que se columpian a la par.', 'Dos relojes que hacen tic a la vez.'], ver: ['onda electromagnética'] },
       { termino: 'vacío', def: 'Espacio donde casi no hay materia, ni siquiera aire.', simple: 'Lugar sin aire ni otro material.',
-        ejemplos: ['El espacio entre la Tierra y la Luna.', 'La pared doble de un termo, de donde se sacó el aire.', 'El camino de una señal hasta un satélite.'], ver: ['rapidez de la luz'] },
+        ejemplos: ['El espacio entre la Tierra y la Luna.', 'La pared doble de un termo, de donde se sacó el aire.', 'El interior de un envase sellado al vacío, casi sin aire.'], ver: ['rapidez de la luz'] },
       { termino: 'rapidez de la luz', simbolo: 'c', medida: 'm/s', def: 'Lo que avanza la luz cada segundo en el vacío: 3 × 10⁸ m/s.', simple: '300 000 km en cada segundo.',
         ejemplos: ['A la Luna, 3,84 × 10⁸ m, la luz tarda 1,28 s.', 'Del Sol a la Tierra tarda unos 500 s.', 'En un segundo daría más de 7 vueltas a la Tierra.'], ver: ['vacío', 'índice de refracción'] },
       { termino: 'año luz', formas: ['año luz', 'años luz'], def: 'Distancia que recorre la luz en un año: unos 9,5 × 10¹⁵ m. Es una distancia, no un tiempo.', simple: 'Lo que la luz avanza en un año.',
@@ -1019,13 +1020,13 @@
       { termino: 'luz visible', def: 'La franja del espectro que ve el ojo: longitudes de onda de unos 400 a 700 nm.', simple: 'La parte del espectro que vemos.',
         formas: ['luz visible', 'visible'], ejemplos: ['Rojo: unos 700 nm.', 'Verde: unos 530 nm.', 'Violeta: unos 400 nm.'], ver: ['infrarrojo', 'ultravioleta'] },
       { termino: 'ondas de radio', def: 'Las ondas electromagnéticas más largas, de más de un metro. Llevan las señales de AM y FM.',
-        formas: ['ondas de radio', 'onda de radio'], ejemplos: ['Una AM de 1 MHz mide 300 m.', 'Una emisora FM mide unos 3 m.', 'El radar de Jicamarca trabaja en esta banda.'], ver: ['espectro electromagnético'] },
+        formas: ['ondas de radio', 'onda de radio'], ejemplos: ['Una AM de 1 MHz mide 300 m.', 'La de un radio de mano de 150 MHz mide 2 m.', 'El radar de Jicamarca trabaja en esta banda.'], ver: ['espectro electromagnético'] },
       { termino: 'microondas', def: 'Ondas de un milímetro a un metro de largo. Las usan el horno, el wifi y los radares.',
         ejemplos: ['El horno: 2,45 GHz, unos 12 cm.', 'Un wifi de 5 GHz: 6 cm.', 'Un radar de 24 GHz: 1,25 cm.'], ver: ['espectro electromagnético'] },
       { termino: 'infrarrojo', def: 'Ondas más largas que la luz roja y más cortas que las microondas. No se ven.', simple: 'Ondas algo más largas que la luz roja.',
         formas: ['infrarrojo', 'infrarrojos', 'infrarroja'], ejemplos: ['La señal del control remoto del televisor.', 'El calor que llega de una brasa sin tocarla.', 'La luz de una fibra óptica, de unos 1550 nm.'], ver: ['luz visible'] },
       { termino: 'ultravioleta', def: 'Ondas más cortas que la luz violeta. No se ven y pueden quemar la piel.', simple: 'Ondas algo más cortas que la luz violeta.',
-        formas: ['ultravioleta', 'ultravioletas'], ejemplos: ['La parte del Sol que quema sin que se vea.', 'La lámpara que revela marcas en un billete.', 'Una onda de 250 nm, que el ozono absorbe.'], ver: ['luz visible'] },
+        formas: ['ultravioleta', 'ultravioletas'], ejemplos: ['La parte del Sol que quema sin que se vea.', 'La lámpara que revela marcas en un billete.', 'Una onda de 300 nm, más corta que la violeta.'], ver: ['luz visible'] },
       { termino: 'rayos gamma', def: 'Las ondas electromagnéticas más cortas y de mayor frecuencia. Salen de los núcleos de los átomos.',
         formas: ['rayos gamma', 'gamma'], ejemplos: ['Los que emite el cobalto-60.', 'Una onda de 10⁻¹² m.', 'Los que se usan para esterilizar material médico.'], ver: ['espectro electromagnético'] },
       { termino: 'índice de refracción', simbolo: 'n', def: 'Cuántas veces más lenta va la luz en un medio que en el vacío: n = c/v.', simple: 'Cuántas veces frena la luz un material.',
@@ -1053,7 +1054,7 @@
             bien: 'Del milímetro al metro: aquí viven el horno y el wifi.' },
           { texto: 'Sal de la franja visible hacia el lado de mayor frecuencia.',
             logrado: val => nombreBanda(val.lg) === 'ultravioleta',
-            bien: 'Ultravioleta: más energía que el violeta. Por eso quema la piel.' },
+            bien: 'Ultravioleta: onda más corta que la violeta. No se ve, pero puede quemar la piel.' },
           { texto: 'Pon el punto donde la frecuencia valga 3 × 10¹⁴ Hz.',
             logrado: val => Math.abs(C / Math.pow(10, val.lg) / 3e14 - 1) < 1e-9,
             bien: 'Un micrómetro, justo pasando el rojo: infrarrojo, el que sentimos como calor.' },
