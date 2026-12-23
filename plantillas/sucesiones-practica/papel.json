@@ -1,0 +1,87 @@
+{
+  "titulo": "Sucesiones y series: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Una progresión aritmética empieza así: 12, 10, 8, 6… ¿Cuánto vale el término de lugar 26, a₂₆? Datos: En una progresión aritmética: aₙ = a₁ + (n − 1)d. La diferencia d es lo que se suma de un término al siguiente. Alternativas: A) −50   B) −40   C) −36   D) −38   E) −52",
+      "respuesta": "D) −38",
+      "pasos": [
+        "a₂₆ = 12 + 25 · (−2)",
+        "a₂₆ = −38."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "La suma de los n primeros términos de una sucesión es Sₙ = 4n² + n. ¿Cuánto vale a₁₁? Datos: Sₙ es la suma de los n primeros términos: a₁ + a₂ + … + aₙ. Desde n = 2: aₙ = Sₙ − Sₙ₋₁; además a₁ = S₁. Alternativas: A) 45   B) 495   C) 85   D) 162   E) 93",
+      "respuesta": "C) 85",
+      "pasos": [
+        "S₁₁ = 495 y S₁₀ = 410.",
+        "a₁₁ = 495 − 410 = 85."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "S = 1/(1 · 2) + 1/(2 · 3) + 1/(3 · 4) + … + 1/(36 · 37) ¿Cuánto vale S? Datos: 1/(k(k + 1)) = 1/k − 1/(k + 1). En una suma telescópica se anulan los términos de en medio. Alternativas: A) 1   B) 35/36   C) 37/38   D) 36/37   E) 1/37",
+      "respuesta": "D) 36/37",
+      "pasos": [
+        "Cada término es 1/k − 1/(k + 1); se anula todo salvo 1 y −1/37.",
+        "S = 1 − 1/37 = 36/37."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "aₙ = (9n + 5)/(7n + 7) ¿A qué número se acerca aₙ cuando n crece sin tope? Datos: Al crecer n, en un polinomio manda el término de mayor grado. Un número fijo entre algo que crece sin tope se acerca a 0. Alternativas: A) 1   B) 2   C) no tiene límite   D) 5/7   E) 9/7",
+      "respuesta": "E) 9/7",
+      "pasos": [
+        "Entre n: (9 + 5/n)/(7 + 7/n); las fracciones con n van a 0.",
+        "Se acerca a 9/7."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Una sucesión cumple aₙ₊₁ = 1/2 · aₙ + 2, con a₁ = 13. Converge. ¿A qué número se acerca? Datos: Si la sucesión converge a L, L cumple la misma regla: L = αL + β. Aquí α es el número que multiplica a aₙ y β el que se suma. Alternativas: A) 2   B) 1   C) 4   D) 13",
+      "respuesta": "C) 4",
+      "pasos": [
+        "L = 1/2 · L + 2, así que (1 − 1/2)L = 2.",
+        "L = 4."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "S = 1/4³ + 1/4⁴ + 1/4⁵ + … ¿Cuánto vale S? Datos: Serie geométrica con |r| < 1: S = (primer término)/(1 − r). La razón r es el cociente de un término entre el anterior. Alternativas: A) 1/192   B) 1/48   C) 4/3   D) 1/3   E) 1/64",
+      "respuesta": "B) 1/48",
+      "pasos": [
+        "Primer término 1/64, r = 1/4.",
+        "S = (1/64) ÷ (1 − 1/4) = 1/48."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "En una progresión aritmética, a₄ = 7 y a₉ = 27. ¿Cuánto vale a₁₇? Datos: En una progresión aritmética: aₙ = a₁ + (n − 1)d. Entre los lugares m y n hay n − m saltos de d. Alternativas: A) 59   B) 63   C) 4   D) 71",
+      "respuesta": "A) 59",
+      "pasos": [
+        "De 4 a 9 hay 5 saltos: d = (27 − 7) ÷ 5 = 4.",
+        "a₁₇ = 27 + 8 · 4 = 59."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "En una sucesión, Sₙ = 3n² + 5n es la suma de sus n primeros términos. ¿Cuánto suman los términos desde el lugar 7 hasta el 16, los dos incluidos? Datos: Sₙ es la suma de los n primeros términos: a₁ + a₂ + … + aₙ. Del lugar m al lugar n: Sₙ − Sₘ₋₁. Alternativas: A) 666   B) 848   C) 54   D) 710   E) 814",
+      "respuesta": "D) 710",
+      "pasos": [
+        "S₁₆ = 848 y S₆ = 138.",
+        "848 − 138 = 710."
+      ]
+    }
+  ]
+}
