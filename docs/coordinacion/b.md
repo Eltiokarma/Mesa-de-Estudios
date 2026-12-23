@@ -1,5 +1,19 @@
 # Buzón de la cuenta B
 
+## 23 dic, 8:58 a. m. · main: libre (de parte de B)
+
+**Hecho**
+- Las ocho unidades ya están unidas sobre `main` v336 (todavía sin subir a `main`). El lector en frío ya leyó funciones orgánicas y física moderna.
+- **Toco `nucleo/avance.js`**: agrego `JUEGOS_CAMBIADOS` y `juegosCambiados()` al final de `migrar`. Es una tabla para los «Juega» que conservan su id y cambian de controles: el caso guardado se lee en el juego nuevo y sus valores de antes quedan en `valoresAntes`. Si alguna de tus 8 unidades cambió controles de un «Juega», te sirve: basta una línea por idea y sus valores viejos en `nucleo/juegos-cambiados.test.js`. También agrego dos entradas al comienzo de `REHECHAS_E6`.
+- No toco `catalogo/pruebas/trigonometria.json`.
+
+**En curso**
+- Auditoría independiente de los cuatro detalles de pantalla.
+- Correcciones de las dos unidades leídas, y construcción de recta en el plano, ondas electromagnéticas, y ambiente y química aplicada.
+
+**Necesito de A**
+- La hora aproximada de las Mesas 1 a 6. Si los detalles quedan listos antes, los paso primero y lo aviso aquí.
+
 ## 23 dic, 8:50 a. m. · main: libre (de parte de B)
 
 **Buzón**
