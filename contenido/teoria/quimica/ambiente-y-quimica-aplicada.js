@@ -68,7 +68,7 @@
 
   // ---------- De la práctica a «Ahora tú» y a «Así se resuelve» ----------
   const dibujoDe = o => (o._datos && o._datos.tipo === 'area-cubo' ? amb({ modo: 'cubo', a: o._datos.a, k: o._datos.k, barras: false }) : null);
-  const caso = (idea, s, banco) => { const tipos = MP.TIPOS_POR_IDEA[idea], tipo = tipos[((s % tipos.length) + tipos.length) % tipos.length]; return MP.construir(tipo, MP.crear(`ambiente-teoria|${tipo}|${s}`), banco); };
+  const caso = (idea, s, banco) => { const tipos = MP.TIPOS_POR_IDEA[idea], tipo = tipos[((s % tipos.length) + tipos.length) % tipos.length]; return MP.construir(tipo, MP.crear(`ambiente-teoria|${tipo}|${banco === 'resuelve' ? 'asi|' : ''}${s}`), banco); };
   const desdeGenerador = idea => s => {
     const o = caso(idea, s, 'ahoraTu'), dib = dibujoDe(o);
     return Object.assign({ pregunta: [...o.enunciado, ' ', ...o.pregunta], datos: o.datos.slice(),
@@ -112,7 +112,7 @@
     ej(1, 'El calor que sube del suelo', '¿Qué radiación emite el suelo tibio y absorbe el CO₂: la ultravioleta o la infrarroja?', ['Ultravioleta: la emite el Sol. Infrarroja: la emiten los cuerpos tibios'], ['El suelo no está tan caliente como para emitir ultravioleta. Emite infrarrojo, y ese es el que el CO₂ absorbe.'], 'La infrarroja'),
     ej(2, 'Una chimenea, dos cadenas', 'Una central quema carbón que contiene azufre, y por su chimenea salen CO₂ y SO₂. ¿A qué problema contribuye cada gas?', [D.inv, D.llu], ['El CO₂ absorbe infrarrojo y se acumula: va al efecto invernadero.', 'El SO₂ forma ácido sulfúrico en el aire: va a la lluvia ácida. Una sola fuente alimenta dos cadenas distintas.'], 'CO₂: efecto invernadero; SO₂: lluvia ácida'),
     ej(2, 'De óxido a ácido', 'En las nubes, el SO₃ reacciona con agua y se forma un solo producto. ¿Cuál es su fórmula?', ['Reactivos: una molécula de SO₃ y una de H₂O'], ['Si hay un solo producto, tiene que llevar todos los átomos de los dos reactivos.', ['Junto un S, los cuatro O y los dos H.', 'SO₃ + H₂O → H₂SO₄']], 'H₂SO₄'),
-    ej(2, 'El cloro que vuelve', 'Un átomo de Cl rompe una molécula de O₃ en cada ciclo y al final queda libre otra vez. Tras 500 ciclos, ¿cuántas de O₃ rompió y cuántos Cl quedan?', ['En cada ciclo se gasta un O₃ y el Cl se recupera'], ['Cada ciclo gasta un O₃ nuevo, así que son 500.', 'El Cl no se gasta: es un catalizador. Al final sigue el mismo átomo.'], '500 moléculas de O₃, y queda 1 Cl'),
+    ej(2, 'El cloro que vuelve', 'Un átomo de Cl rompe una molécula de O₃ en cada ciclo y al final queda libre otra vez. Tras 500 ciclos, ¿cuántas de O₃ rompió y cuántos Cl quedan?', ['Catalizador: sustancia que acelera una reacción y no se gasta en ella'], ['Cada ciclo gasta un O₃ nuevo, así que son 500.', 'El Cl no se gasta: es un catalizador. Al final sigue el mismo átomo.'], '500 moléculas de O₃, y queda 1 Cl'),
     ej(2, 'Lo que escapa', 'Una fundición produce 200 t de SO₂ al día y captura el 95 %. ¿Cuántas toneladas salen al aire?', ['Capturar el 95 % es retener 95 de cada 100 t'], [['Si se captura el 95 %, escapa el 5 %.', '200 · 0,05 = 10 t']], '10 t'),
     ej(2, 'El azufre del SO₂', '¿Cuántas toneladas de azufre hay en 128 t de SO₂?', ['Masas molares: S, 32 g/mol; SO₂, 64 g/mol'], ['En cada 64 t de SO₂ hay 32 t de azufre: exactamente la mitad.', ['Tomo la mitad de la masa.', '128 · 32 / 64 = 64 t']], '64 t'),
     ej3('Una medida para dos problemas', 'Una ciudad quiere reducir a la vez el smog y la lluvia ácida. ¿Qué emisión participa en las dos cadenas?', [D.smog, D.llu], ['En el smog, la luz del sol hace reaccionar los NOₓ. En la lluvia ácida, los NOₓ forman HNO₃ con el agua. Son la misma sustancia en dos cadenas.'], 'NOₓ',
@@ -171,14 +171,14 @@
         // Errores reales (1 dic, mesa er-rehacer): QA18 · BQ36. Opción agregada: las dos incorrectas de antes tienen respaldo (QA1, QA2).
         { id: 'escape', texto: 'No: lo causa sobre todo el calor que sale de los escapes', error: 'QA18', siFuera: 'Es cierto que el agujero no es la causa y que los autos aportan. Pero aportan por su CO₂, que retiene el infrarrojo de la Tierra; el calor del escape pesa muy poco frente a eso.' },
       ],
-      dibujo: cadena([col('ozono'), { titulo: 'Efecto invernadero', color: 'o', nodos: [] }]),
+      dibujo: cadena([col('ozono'), { titulo: 'Efecto invernadero', color: 'o', nodos: ['?', '?', '?', '?'].map(t => ({ texto: t })) }]),
       revelar: cadena([col('ozono'), col('invernadero')]),
       coincide: 'Coincide: en una cadena llega más ultravioleta; en la otra se retiene infrarrojo.',
       noCoincide: 'El ozono filtra ultravioleta. El calentamiento es infrarrojo retenido por el CO₂.',
     },
     mira: {
       datos: { columnas: [{ titulo: 'Cloro en la estratosfera', color: 'i', nodos: [
-        { texto: 'Cl + O₃ → ClO + O₂', desde: 1 }, { texto: 'ClO + O → Cl + O₂', desde: 2 }, { texto: 'el Cl vuelve y ataca otro O₃', desde: 3 }, { texto: 'neto: O₃ + O → 2 O₂', desde: 4 }] }] },
+        { texto: 'Cl + O₃ → ClO + O₂', desde: 1 }, { texto: 'ClO + O → Cl + O₂', desde: 2 }, { texto: 'el Cl vuelve y ataca otro O₃', desde: 3 }, { texto: 'en total: O₃ + O → 2 O₂', desde: 4 }] }] },
       voz: 'Sigamos a un solo átomo de cloro.',
       pasos: [
         { estado: { corte: 1 }, texto: 'Un átomo de cloro, Cl, choca con una molécula de ozono y le quita un oxígeno. Queda oxígeno común, O₂.', ecuacion: ['Cl + O₃ → ClO + O₂'] },
@@ -188,7 +188,8 @@
       ],
     },
     regla: {
-      texto: 'Un contaminante se describe con cuatro eslabones: la fuente, el gas, el cambio que sufre en el aire y el daño que deja. El efecto invernadero retiene infrarrojo; la pérdida de ozono deja pasar ultravioleta. Son cadenas distintas.',
+      texto: 'Un contaminante se describe con su cadena: la fuente suelta un gas, el gas sufre un cambio en el aire y ese cambio deja un daño. El efecto invernadero retiene infrarrojo; la pérdida de ozono deja pasar ultravioleta. Son cadenas distintas.',
+      // Tres términos: con «fuente →» delante, a 390 px la flecha quedaba al final del renglón y «daño» solo abajo.
       ecuacion: ['gas → cambio → daño'],
       condicion: 'se sigue la cadena completa de cada problema. Una misma sustancia puede estar en dos cadenas, como los CFC, y hacer algo distinto en cada una.',
       voz: 'Antes de culpar a un gas, arma su cadena.',
@@ -245,7 +246,7 @@
   ];
   const agua = {
     id: 'filtrar-no-desinfecta',
-    titulo: 'Agua clara no es segura',
+    titulo: 'Las etapas del agua potable',
     pregunta: '¿Qué quita cada etapa de una planta de agua?',
     temas: ['Contaminación y potabilización del agua'],
     pieza: 'quim-ambiente',
@@ -278,7 +279,7 @@
     predice: {
       pregunta: 'Después de filtrar, el agua del río sale transparente. ¿Ya se puede tomar?',
       datos: ['Filtrar: hacer pasar el agua por capas de arena', 'Microbio: ser vivo que solo se ve con microscopio'],
-      voz: 'Piensa en qué puede haber que tus ojos no ven.',
+      voz: 'Piensa en todo lo que traía el agua del río.',
       opciones: [
         { id: 'c', texto: 'No: puede llevar microbios y falta desinfectar', correcta: true },
         { id: 'clara', texto: 'Sí: si es transparente, está limpia', error: 'QA16', siFuera: 'Que sea transparente dice que casi no quedan partículas. Un microbio es tan pequeño que miles de ellos caben en una gota sin enturbiarla.' },
@@ -359,7 +360,7 @@
   ];
   const eutro = {
     id: 'eutrofizacion',
-    titulo: 'Más nutrientes, menos oxígeno',
+    titulo: 'Un lago con demasiados nutrientes',
     pregunta: '¿Por qué demasiado alimento daña a un lago?',
     temas: ['Eutrofización'],
     pieza: 'quim-ambiente',
@@ -377,7 +378,7 @@
     },
     juega: {
       consigna: 'Cambia los nutrientes y cuenta las algas en la semana 6.',
-      mision: { texto: 'Encuentra con qué nutrientes el fondo de la laguna deja de verse.', logrado: v => v.n === 'muchos', bien: 'Con muchos nutrientes, las algas se duplican cada semana y tapan todo.', pista: 'Espera hasta la semana 6 con cada opción.' },
+      mision: { texto: 'Encuentra con qué nutrientes el fondo de la laguna deja de verse.', logrado: v => v.n === 'muchos', bien: 'Con muchos nutrientes, las algas se duplican cada semana hasta tapar el fondo.', pista: 'Espera hasta la semana 6 con cada opción.' },
       voz: 'Compara la semana 6 con cada opción.',
       leyenda: [{ s: { v: 'c-d', t: '●' }, t: 'alga de la maqueta' }],
       controles: [
@@ -451,7 +452,7 @@
   const EJ4 = [
     ej(1, 'Cartón que llega', 'De 200 kg de cartón desechado se recolecta el 70 %. ¿Cuántos kilos llegan a la planta?', [D.rec], [['Tomo 70 de cada 100 kg.', '200 · 0,70 = 140 kg']], '140 kg'),
     ej(1, 'Lo que descarta la planta', 'Una planta recibe 80 kg de botellas y descarta 12 kg de etiquetas y suciedad. ¿Qué porcentaje de lo recibido recupera?', [D.recu], [['Recupera lo que no descarta.', '80 − 12 = 68 kg'], ['Lo comparo con lo recibido.', '68 / 80 = 0,85']], '85 %'),
-    ej(1, 'Una palabra en el envase', 'Un envase dice «reciclable». ¿Eso asegura que volverá como material?', ['Reciclable: que se puede reciclar'], ['La palabra dice lo que se puede hacer, no lo que se hizo. Si nadie lo recolecta, termina en un botadero con etiqueta y todo.'], 'No: solo dice que se puede reciclar'),
+    ej(1, 'Una palabra en el envase', 'Un envase dice «reciclable». ¿Eso asegura que volverá como material?', ['Reciclar: convertir un material usado en material nuevo'], ['La palabra dice lo que se puede hacer, no lo que se hizo. Si nadie lo recolecta, termina en un botadero con etiqueta y todo.'], 'No: solo dice que se puede reciclar'),
     ej(1, 'Se recolecta todo', 'Un colegio recolecta el 100 % de sus latas y la planta recupera el 60 % de lo que recibe. ¿Qué porcentaje de las latas vuelve?', [D.rec, D.recu], ['Como llega todo, lo único que quita es la planta. Vuelve el mismo 60 %.'], '60 %'),
     ej(1, 'Los kilos que faltaron', 'De 500 kg de vidrio desechado se recolecta el 35 %. ¿Cuántos kilos nunca llegan a la planta?', [D.rec], [['Si llega el 35 %, no llega el 65 %.', '500 · 0,65 = 325 kg']], '325 kg'),
     ej(2, 'Papel de una oficina', 'Se desechan 800 kg de papel, se recolecta la mitad y la planta recupera el 90 % de lo que recibe. ¿Cuántos kilos vuelven?', [D.rec, D.recu], [['Hallo los kilos que llegan.', '800 · 0,50 = 400 kg'], ['El 90 % se toma de esos 400.', '400 · 0,90 = 360 kg']], '360 kg', { pieza: 'barra-porcentaje', datos: Object.assign({}, barra(50, 90).datos, { total: 800, tramos: [{ tipo: 'descuento', pct: 50, color: 'o' }] }), estado: { corte: 1 } }),
@@ -635,7 +636,7 @@
   ];
   const polimeros = {
     id: 'polimeros-adicion',
-    titulo: 'No toda unión suelta agua',
+    titulo: 'Cómo se arma un plástico',
     pregunta: '¿Qué pasa con los átomos cuando se forma un plástico?',
     temas: ['Nanotecnología, polímeros y corrosión (solo UNI)'],
     pieza: 'quim-molecula',
@@ -706,7 +707,7 @@
       hecho: 'El teflón se arma como la bolsa del mercado',
       parrafos: [
         'El teflón es el plástico que cubre muchas sartenes para que la comida no se pegue. Su monómero se parece al etileno, pero lleva cuatro átomos de flúor donde el etileno lleva cuatro de hidrógeno: CF₂=CF₂.',
-        'La manera de unirse es la misma en los dos. Cambia el átomo que cuelga de la cadena, y con él cambia el material: uno sirve para bolsas y botellas; el otro, para empaques y capas antiadherentes.',
+        'La manera de unirse es la misma en los dos. Cambia el átomo que cuelga de la cadena, y con él cambia el material: uno sirve para bolsas y botellas; el otro, para juntas que sellan tuberías y capas antiadherentes.',
       ],
       pregunta: {
         texto: '¿Qué parte de la molécula CF₂=CF₂ le permite engancharse a otras iguales?',
@@ -720,7 +721,7 @@
       fuente: 'OpenStax, Organic Chemistry, sección 8.10, tabla 8.1',
     },
     resuelve: { generar: resolverDesde('polimeros-adicion') },
-    ahoraTu: { voz: 'Decide si la unión suelta agua.', generar: desdeGenerador('polimeros-adicion') },
+    ahoraTu: { voz: 'Fíjate si la unión es por adición o por condensación.', generar: desdeGenerador('polimeros-adicion') },
   };
 
   // ---------- Idea 6: la superficie manda (nanoescala y corrosión) ----------
@@ -743,7 +744,7 @@
     ej(1, 'Un clavo en aceite', 'Un clavo limpio y seco se guarda cubierto de aceite. ¿Se formará herrumbre?', [D.herr], ['El aceite tapa la superficie: ni el agua ni el oxígeno del aire llegan al hierro.'], 'No'),
     ej(2, 'Doce cortes', 'Un cubo de 1 cm de arista se corta en cubitos iguales, con 12 partes en cada arista. ¿Cuánto suma el área de los cubitos?', [D.cubo], [['Entero tiene seis caras de 1 cm².', '6 · 1 = 6 cm²'], ['Con 12 partes por arista, el área se multiplica por 12.', '6 · 12 = 72 cm²']], '72 cm²'),
     ej(2, 'Del área a los cortes', 'Un cubo de 2 cm de arista se cortó en cubitos iguales que suman 240 cm² de área. ¿En cuántas partes se cortó cada arista?', [D.cubo], [['El cubo entero tenía 24 cm².', '6 · 2² = 24 cm²'], ['El área creció tantas veces como partes hay en cada arista.', '240 / 24 = 10']], '10 partes'),
-    ej(2, 'Hasta la micra', 'Un cubo de 1 cm de arista se corta en 10⁴ partes por arista. ¿Cuántos nanómetros mide la arista de cada cubito?', ['1 cm = 10⁷ nm; 1 µm = 10³ nm'], [['Paso el centímetro a nanómetros y lo reparto.', '10⁷ / 10⁴ = 10³ nm']], '1000 nm'),
+    ej(2, 'Diez mil cortes', 'Un cubo de 1 cm de arista se corta en 10⁴ partes por arista. ¿Cuántos nanómetros mide la arista de cada cubito?', ['1 cm = 10⁷ nm; 1 µm = 10³ nm'], [['Paso el centímetro a nanómetros y lo reparto.', '10⁷ / 10⁴ = 10³ nm']], '1000 nm'),
     ej(2, 'Un solo corte', 'Un cubo de 10 cm de arista se parte por la mitad, con un corte paralelo a una cara. ¿Cuánto suma ahora el área de las dos piezas?', [D.cubo], [['El cubo entero tenía seis caras de 100 cm².', '6 · 100 = 600 cm²'], ['El corte deja dos caras nuevas, una en cada pieza.', '600 + 2 · 100 = 800 cm²']], '800 cm²'),
     ej(2, 'Pintar la reja', '¿Por qué una reja de hierro pintada tarda más en oxidarse que una sin pintar?', [D.herr], ['La corrosión ocurre en la superficie del metal.', 'La pintura se pone en medio y no deja que el agua y el oxígeno toquen el hierro. Donde se raya, empieza la herrumbre.'], 'Porque la pintura separa el hierro del agua y del oxígeno'),
     ej3('De 2 cm a 1 mm', 'Un cubo de 2 cm de arista se corta en cubitos de 0,1 cm. ¿Cuánto suma el área de todos los cubitos?', [D.cubo], [['Hallo en cuántas partes quedó cada arista.', '2 / 0,1 = 20'], ['El área del cubo entero, 24 cm², se multiplica por 20.', '24 · 20 = 480 cm²']], '480 cm²',
@@ -783,7 +784,7 @@
       leyenda: [{ s: { v: 'c-o', t: '▬' }, t: 'área de todos los cubitos' }, { s: '▬', t: 'volumen de material' }],
       controles: [{ id: 'k', etiqueta: 'k', min: 1, max: 10, paso: 1, inicio: 1, decimales: 0, auto: { velocidad: 2, modo: 'rebota' } }],
       dibujo: val => cubo(cortes(val.k)),
-      lectura: val => { const k = cortes(val.k); return [`k = ${k} · ${f(k ** 3, 0)} ${k > 1 ? 'cubitos' : 'cubo'} · `, A, ` = ${f(6 * k, 0)}\u00a0cm²`]; },
+      lectura: val => { const k = cortes(val.k); return [`k = ${k} → ${f(k ** 3, 0)} ${k > 1 ? 'cubitos' : 'cubo'}, `, A, ` = ${f(6 * k, 0)}\u00a0cm²`]; },
       minimo: 3,
       // Se agarra la punta de la barra del área y se estira: más larga, más cortes. El volumen no responde, y eso es lo
       // que hay que ver.
@@ -829,8 +830,8 @@
     mundo: {
       hecho: 'El polvo de azúcar o de harina puede explotar',
       parrafos: [
-        'Un bloque de azúcar no arde con facilidad, pero ese mismo azúcar convertido en polvo fino y suspendido en el aire de una fábrica puede arder en un instante. En 2008, una explosión de polvo de azúcar mató a 14 trabajadores en Georgia, Estados Unidos.',
-        'La agencia de seguridad laboral de ese país advierte que casi cualquier material que arde lo hace muy rápido si está muy dividido. En su lista de materiales de riesgo están el azúcar, la harina, el almidón y las especias.',
+        'Un terrón de azúcar no arde con facilidad, ni siquiera cuando se le acerca un fósforo. Ese mismo azúcar, convertido en polvo fino y suspendido en el aire de una fábrica, puede arder en un instante y causar una explosión.',
+        'La agencia de seguridad laboral de Estados Unidos advierte que cualquier material que arde lo hace muy rápido si está muy dividido. En su lista de materiales de riesgo están el azúcar, la harina, el almidón y las especias.',
       ],
       pregunta: {
         texto: '¿Qué tiene el azúcar en polvo que no tiene la misma masa en un bloque?',
@@ -934,6 +935,7 @@
   return {
     unidad: 'quimica.ambiente-y-quimica-aplicada',
     version: '0.3.0',
+    calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/barra-porcentaje.js', '/nucleo/kit/piezas/quim-molecula.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/cielo3d.js', '/nucleo/kit/piezas/quim-ambiente-3d.js', '/nucleo/kit/piezas/quim-ambiente.js', '/plantillas/ambiente-y-quimica-aplicada-practica/motor.js'],
     letras: { m: 'masa, en kilogramos', A: 'área total, en centímetros cuadrados', a: 'arista de un cubo', k: 'número de partes en que se corta cada arista', n: 'número de monómeros de una cadena', R: 'el resto de la molécula', t: 'tiempo' },

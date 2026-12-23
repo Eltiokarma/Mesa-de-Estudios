@@ -46,7 +46,7 @@ test('la lectura cuenta lo mismo que el dibujo', () => {
   // Los átomos de la cadena se cuentan en los rótulos del dibujo.
   for (const m of ['etileno', 'propileno', 'vinilo']) for (const k of [2, 3, 4]) { const f = idea('polimeros-adicion').juega.dibujo({ m, n: k }).datos.atomos.map(a => a.t).join(''); const q = e => { let t = 0; for (const [, x, y] of f.matchAll(/(Cl|C(?!l)|H)([₀-₉]?)/g)) if (x === e) t += y ? DIG.indexOf(y) : 1; return t; };
     const esp = ['C', 'H', 'Cl'].filter(e => q(e)).map(e => `${q(e)} ${e}`); for (const e of esp) assert.ok(L('polimeros-adicion', { m, n: k }).includes(e), `${m} ${k}: ${e}`); }
-  assert.equal(L('superficie-nano-corrosion', { k: 5 }), 'k = 5 · 125 cubitos · A = 30\u00a0cm²');
+  assert.equal(L('superficie-nano-corrosion', { k: 5 }), 'k = 5 → 125 cubitos, A = 30\u00a0cm²');
 });
 test('textos: sin guion bajo, NaN ni undefined, en 400 semillas de cada momento generado', () => {
   for (const i of U.ideas) for (let s = 0; s < 400; s++) { const a = i.ahoraTu.generar(s), r = i.resuelve.generar(s); assert.equal(a.opciones.filter(o => o.correcta).length, 1); assert.ok(a.opciones.length >= 4 && a.datos.length); assert.doesNotMatch(plano([a.pregunta, a.opciones.map(o => [o.texto, o.siFuera || '']), a.solucion.texto, a.solucion.ecuacion, r.enunciado, r.pasos.map(p => [p.texto, p.ecuacion || '']), r.respuesta]), /_|\^|NaN|undefined|\[object/); }
@@ -100,4 +100,26 @@ test('se conservan las ideas, las opciones de Predice, los controles y las tres 
 });
 test('«En el mundo»: cada idea cita su fuente por título, sin dirección larga', () => {
   for (const i of U.ideas) { assert.ok(i.mundo.fuente.length > 20); assert.doesNotMatch(i.mundo.fuente, /https?:|\/\S+\/\S+/); }
+});
+// Auditoría (23 dic 2026)
+test('el título de una idea no responde su Predice, y «En el mundo» no cuenta accidentes con muertos', () => {
+  const veda = { 'filtrar-no-desinfecta': /segur|clara/i, eutrofizacion: /oxígeno|O₂/i, 'polimeros-adicion': /agua|suelta|libera/i };
+  for (const [id, re] of Object.entries(veda)) assert.doesNotMatch(idea(id).titulo, re, id);
+  for (const i of U.ideas) assert.doesNotMatch(plano([i.mundo.hecho, i.mundo.parrafos, i.mundo.pregunta.porque]), /mató|muert|fallec|murieron/i, i.id);
+});
+test('la regla de la idea 1 no anuncia más eslabones de los que muestra su fórmula, y la lectura del cubo no separa números con «·»', () => {
+  const r = idea('cadenas-del-aire').regla; assert.equal(plano(r.ecuacion).split('→').length, 3); assert.doesNotMatch(plano(r.texto), /cuatro eslabones/);
+  for (let k = 1; k <= 10; k++) assert.doesNotMatch(plano(idea('superficie-nano-corrosion').juega.lectura({ k })), /\d · \d/);
+});
+test('«Así se resuelve» no trae los números de «Ahora tú» en la misma posición (lector en frío, ronda 1)', () => {
+  const nums = x => (plano(x).match(/\d[\d ,]*/g) || []).join('|');
+  // En el reciclaje los dos bancos sacan sus números del mismo azar: con la misma semilla salían iguales (700 kg, 90 % y 75 %).
+  const i = idea('reciclaje-flujos'); for (let s = 0; s < 120; s++) assert.notEqual(nums(i.resuelve.generar(s).enunciado), nums(i.ahoraTu.generar(s).pregunta), `${s}: ${plano(i.resuelve.generar(s).enunciado)}`);
+});
+test('lector en frío: los Datos de dos ejemplos no dicen la respuesta, y la Predice de la idea 1 marca la columna por llenar', () => {
+  assert.doesNotMatch(plano(E('cadenas-del-aire', 7).datos), /se recupera|se gasta un O₃/); assert.doesNotMatch(plano(E('reciclaje-flujos', 2).datos), /se puede reciclar/);
+  assert.deepEqual(idea('cadenas-del-aire').predice.dibujo.datos.columnas[1].nodos.map(n => n.texto), ['?', '?', '?', '?']);
+});
+test('la práctica de una idea no usa palabras del glosario que estrena otra idea posterior (cambiaría el Resumen)', () => {
+  for (const b of ['ahoraTu', 'resuelve']) for (const t of ['aire-cadena', 'aire-reduce', 'aire-acido']) for (let s = 0; s < 80; s++) { const o = MP.construir(t, MP.crear(`g|${s}`), b); assert.doesNotMatch(plano([o.enunciado, o.pregunta, o.solucion, o.pasos.map(p => p.texto), o.errores.map(e => [e.texto, e.explicacion])]), /nutriente|coagulante|flóculo|monómero|nanómetro|corrosión|compost|reciclaje/i, `${t} ${s}`); }
 });

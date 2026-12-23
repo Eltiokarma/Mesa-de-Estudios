@@ -6,7 +6,8 @@
  *   lago:   una laguna en corte con algas, peces, el fondo y, si se pide, el O₂ disuelto, las algas muertas y las bacterias.
  *   cubo:   un cubo cortado en k partes por arista y dos barras: su área total (crece) y su volumen (no cambia).
  *
- * Afirmación de la figura: lo que se cuenta en el dibujo es lo que dice la lectura (planta(), algas() y areaCubo() dan los
+ * En la planta cada grano se dibuja una sola vez, donde está en esa etapa (auditoría, 23 dic: antes el mismo flóculo salía en
+ * los tres tanques). Afirmación de la figura: lo que se cuenta en el dibujo es lo que dice la lectura (planta(), algas() y areaCubo() dan los
  * dos). Nada está a escala: un grano, un alga o una bacteria del dibujo valen por muchísimos.
  *
  * datos = { modo: 'planta', etapa: 1|2|3, dosis: 'nada'|'poca'|'justa', lupa: null|'activos'|'inactivos', alt }
@@ -57,9 +58,10 @@
       s += camino(`M${x} ${TQ.y}V${base}H${x + TQ.w}V${TQ.y}`, { g: aca ? 2.6 : 1.6 });
       if (i) s += T.flecha(x - 9, 88, x - 1, 88, { grosor: 1.6 });
       if (!ya) return;
-      if (i === 0) { p.flocs && puntos(p.flocs, x + 12, tope + 12, TQ.w - 24, base - tope - 24, 3).forEach(([a, b]) => { s += floculo(a, b); }); puntos(p.sueltos, x + 6, tope + 8, TQ.w - 12, base - tope - 16, 11).forEach(([a, b]) => { s += grano(a, b); }); }
-      if (i === 1) { for (let k = 0; k < p.flocs - 1; k++) s += floculo(x + 12 + 12 * k, base - 8); if (p.flocs) s += floculo(x + 45, tope + 26); puntos(p.sueltos, x + 6, tope + 8, TQ.w - 12, base - tope - 30, 17).forEach(([a, b]) => { s += grano(a, b); }); }
-      if (i === 2) { if (p.flocs) s += floculo(x + 34, TQ.arena - 5); puntos(Math.ceil(p.sueltos / 2), x + 6, tope + 8, TQ.w - 12, TQ.arena - tope - 18, 5).forEach(([a, b]) => { s += grano(a, b); }); }
+      // Cada grano se dibuja una sola vez, donde está en esa etapa: el tanque que el agua ya dejó queda sin granos.
+      if (i === 0 && et === 1) { p.flocs && puntos(p.flocs, x + 12, tope + 12, TQ.w - 24, base - tope - 24, 3).forEach(([a, b]) => { s += floculo(a, b); }); puntos(p.sueltos, x + 6, tope + 8, TQ.w - 12, base - tope - 16, 11).forEach(([a, b]) => { s += grano(a, b); }); }
+      if (i === 1) { for (let k = 0; k < p.flocs - 1; k++) s += floculo(x + 12 + 12 * k, base - 8); if (et === 2) { if (p.flocs) s += floculo(x + 45, tope + 26); puntos(p.sueltos, x + 6, tope + 8, TQ.w - 12, base - tope - 30, 17).forEach(([a, b]) => { s += grano(a, b); }); } }
+      if (i === 2 && p.flocs) s += floculo(x + 34, TQ.arena - 5);
     });
     // El vaso: lo que sale de la arena. Los granos que siguen en el agua se cuentan aquí.
     const vx = 262, vw = 48, vy = 84, vb = base;
@@ -101,11 +103,14 @@
     s += T.linea(LG.x0, LG.y, LG.x1, LG.y, { grosor: 2.4 }) + camino(`M${LG.x0} 34V${LG.fondo}H${LG.x1}V34`, { g: 2 });
     if (!esc) return [178, s];
     // La cadena: el desagüe con sus nutrientes arriba y la reserva de O₂ abajo, para contarla.
-    if (c >= 1) s += camino('M8 14H44V24H8Z', { g: 1.8, relleno: tinta, op: 0.12 }) + T.flecha(50, 20, 76, 38, { grosor: 1.8 }) + T.rotulo(84, 24, 'nitratos y fosfatos', { tam: 14, peso: 600 });
+    if (c >= 1) s += camino('M8 14H44V24H8Z', { g: 1.8, relleno: tinta, op: 0.12 }) + T.flecha(50, 20, 76, 38, { grosor: 1.8 }) + T.rotulo(84, 24, 'desagüe: nitratos y fosfatos', { tam: 14, peso: 600 });
     const queda = c >= 5 ? 1 : c >= 4 ? 3 : 10;
     s += T.rotulo(8, 200, 'O₂ disuelto:', { tam: 14, peso: 600, color: 'i' });
     for (let i = 0; i < 10; i++) s += i < queda ? o2(108 + 21 * i, 195) : `<g class="amb-o2-falta">${circ(105 + 21 * i, 195, 3.2, tinta, { hueco: true, g: 0.8 })}${circ(111 + 21 * i, 195, 3.2, tinta, { hueco: true, g: 0.8 })}</g>`;
-    return [210, s];
+    // Leyenda de lo que aparece en el fondo (lector en frío, 23 dic: no se sabía cuáles eran las bacterias).
+    if (c >= 3) s += circ(14, 221, 2.7, tinta, { op: 0.55 }) + T.rotulo(24, 226, 'algas muertas', { tam: 14 });
+    if (c >= 4) s += `<rect x="150" y="218" width="12" height="6" rx="3" fill="${col('f')}" fill-opacity="0.35" stroke="${col('f')}" stroke-width="1.8"/>` + T.rotulo(170, 226, 'bacterias', { tam: 14, color: 'f' });
+    return [236, s];
   }
   function altLago(d, corte = 0) {
     if (!d.escena) { const m = algas(d.nutrientes || 'pocos', d.semana || 0); return `Laguna en corte con ${m} algas y tres peces; el fondo ${seVe(m) ? 'se ve' : 'ya no se ve'}.`; }

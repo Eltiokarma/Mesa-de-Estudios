@@ -96,7 +96,7 @@
   // Qué emisión reducir para cortar un problema.
   const REDUCE = {
     ahoraTu: [['En una zona, la lluvia cae con pH 4,3 y daña las hojas de los cultivos', 'lluvia'], ['Una ciudad entre cerros amanece limpia, pero en las tardes de sol su aire irrita los ojos', 'smog'], ['Una estación de la Antártida mide que cada primavera llega más ultravioleta al suelo', 'ozono'], ['La temperatura media de la Tierra sube década tras década', 'invernadero'], ['Las estatuas de mármol de una plaza se gastan por la lluvia, que cae ácida', 'lluvia']],
-    resuelve: [['Un bosque pierde nutrientes del suelo porque la lluvia cae con pH 4,5', 'lluvia'], ['A las tres de la tarde de un día de sol, el O₃ junto al suelo de una ciudad llega a su máximo', 'smog'], ['Sobre la Antártida, cada primavera el ozono de la estratosfera baja', 'ozono']],
+    resuelve: [['Los árboles de un bosque se debilitan porque la lluvia cae con pH 4,5', 'lluvia'], ['A las tres de la tarde de un día de sol, el O₃ junto al suelo de una ciudad llega a su máximo', 'smog'], ['Sobre la Antártida, cada primavera el ozono de la estratosfera baja', 'ozono']],
   };
   const EMI = { lluvia: ['SO₂ y NOₓ', 'forman ácidos con el agua del aire'], smog: ['NOₓ y vapores orgánicos', 'forman O₃ junto al suelo con la luz del sol'], ozono: ['CFC', 'sueltan en la estratosfera el cloro que rompe el O₃'], invernadero: ['CO₂ y CH₄', 'absorben el infrarrojo de la Tierra'] };
   function aireReduce(rng, banco) {
@@ -147,8 +147,8 @@
   }
   // Una planta que se salta una etapa: qué queda en el agua.
   const FALTA = {
-    ahoraTu: [['coagula, sedimenta y filtra, pero no usa cloro', 'cloro'], ['sedimenta, filtra y clora, pero no agrega coagulante', 'coagulante'], ['coagula, sedimenta, filtra y clora un río que trae plomo disuelto', 'disuelto'], ['filtra dos veces el agua, en dos lechos de arena, y no la desinfecta', 'cloro'], ['clora y filtra un agua muy turbia sin haber juntado antes la arcilla fina', 'coagulante']],
-    resuelve: [['deja reposar el agua, la filtra y la envía al pueblo', 'cloro'], ['potabiliza con todas las etapas el agua de un pozo con arsénico disuelto', 'disuelto'], ['filtra y clora, aunque se quedó sin sulfato de aluminio, su coagulante', 'coagulante']],
+    ahoraTu: [['coagula, sedimenta y filtra, pero no usa cloro', 'cloro'], ['sedimenta, filtra y clora, pero no agrega coagulante', 'coagulante'], ['coagula, sedimenta, filtra y clora un río que trae plomo disuelto', 'disuelto'], ['coagula, sedimenta y filtra dos veces, en dos lechos de arena, pero no desinfecta', 'cloro'], ['clora y filtra un agua muy turbia sin haber juntado antes la arcilla fina', 'coagulante']],
+    resuelve: [['agrega coagulante, deja reposar el agua, la filtra y la envía al pueblo sin clorarla', 'cloro'], ['potabiliza con todas las etapas el agua de un pozo con cobre disuelto', 'disuelto'], ['filtra y clora, aunque se quedó sin sulfato de aluminio, su coagulante', 'coagulante']],
   };
   const RIESGO = { cloro: 'Microbios que no se ven', coagulante: 'Arcilla fina que la enturbia', disuelto: 'Un metal disuelto' };
   function aguaFalta(rng, banco) {
@@ -166,7 +166,7 @@
   // Cloro que reaccionó en un tanque: (agregado − residual) · volumen.
   function aguaCloro(rng, banco) {
     const V = rng.elegir(banco === 'resuelve' ? [600, 1500, 3000] : [200, 400, 500, 800, 1000, 2000]), c = rng.elegir([1.5, 2, 2.5, 3]), r = rng.elegir([0.5, 0.6, 0.8, 1]), g = V >= 1000, v = (c - r) * V, t = x => (g ? `${n(x / 1000)} g` : `${n(x)} mg`);
-    const errores = [err('QM-CLORO-TODO-REACCIONA', t(c * V), `Esa es toda la masa de cloro que se agregó. Parte sigue en el agua: ${n(r)} mg en cada litro.`), err('QM-CLORO-RESIDUAL', t(r * V), 'Esa es la masa que quedó en el agua, el cloro residual. Piden la que reaccionó.'), err('QM-CLORO-SUMA', t((c + r) * V), 'Eso suma las dos concentraciones. Lo que reaccionó es la diferencia entre lo agregado y lo que quedó.'), err('QM-SIN-VOLUMEN', g ? `${n(c - r)} g` : `${n(c - r)} mg`, 'Esa es la diferencia en un solo litro. Falta multiplicarla por los litros del tanque.')];
+    const errores = [err('QM-CLORO-TODO-REACCIONA', t(c * V), `Esa es toda la masa de cloro que se agregó. Parte sigue en el agua: ${n(r)} mg en cada litro.`), err('QM-CLORO-RESIDUAL', t(r * V), 'Esa es la masa que quedó en el agua, el cloro residual. Piden la que reaccionó.'), err('QM-CLORO-SUMA', t((c + r) * V), 'Eso suma las dos concentraciones. Lo que reaccionó es la diferencia entre lo agregado y lo que quedó.'), err('QM-SIN-VOLUMEN', `${n(c - r)} mg`, 'Esa es la diferencia en un solo litro. Falta multiplicarla por los litros del tanque.')];
     return caso({ correcta: t(v), errores, enunciado: [`A un tanque de ${n(V)} L de agua filtrada se le agregan ${n(c)} mg/L de cloro. Media hora después ${r === 1 ? 'queda' : 'quedan'} ${n(r)} mg/L de cloro libre.`], pregunta: ['¿Qué masa de cloro reaccionó?'], datos: [D.mgl, ...(g ? ['1 g = 1000 mg'] : [])],
       solucion: [`En cada litro reaccionó la diferencia: ${n(c)} − ${n(r)} = ${n(c - r)} mg. Se multiplica por los litros del tanque.`, `(${n(c)} − ${n(r)}) · ${n(V)} = ${n(v)} mg${g ? ` = ${t(v)}` : ''}`],
       pasos: [paso('pide', 'Piden la masa de cloro que se gastó al reaccionar, no la que se agregó.'), paso('datos', `En cada litro había ${n(c)} mg y ${r === 1 ? 'quedó' : 'quedaron'} ${n(r)} mg. El tanque tiene ${n(V)} L.`), paso('regla', 'Lo que reaccionó en un litro es lo agregado menos lo que quedó. En todo el tanque, eso se repite en cada litro.', 'masa que reaccionó = (agregado − residual) · volumen'),
@@ -351,10 +351,13 @@
   Object.assign(NIVEL, { 'poli-condensa': 2 });
   // Los tipos de concepto tienen alternativas de texto fijo: si todas las mezclas se parecen, valen las cuatro primeras.
   const CONCEPTO = new Set(['aire-cadena', 'aire-reduce', 'agua-etapa', 'agua-falta', 'eutro-orden', 'eutro-vertido', 'corrosion-caso', 'poli-monomero']);
+  // Un distractor a menos del 2 % de la correcta (mismo formato y unidad) no se distingue al resolver con redondeo: se quita.
+  const medida = t => { const m = /^(\d[\d ]*(?:,\d+)?) (\S.*)$/.exec(String(t)); return m ? [parseFloat(m[1].replace(/ /g, '').replace(',', '.')), m[2]] : null; };
+  const pegado = (a, b) => { const x = medida(a), y = medida(b); return !!(x && y && x[1] === y[1] && Math.abs(x[0] - y[0]) <= 0.02 * Math.abs(x[0])); };
   function construir(tipo, rng, banco = 'ahoraTu') {
     for (let k = 0; k < 300; k++) {
       const o = CONSTRUIR[tipo](rng, banco), vistos = new Set([o.correcta]), pool = [];
-      for (const e of rng.barajar(o.errores.filter(Boolean))) if (!vistos.has(e.texto)) { vistos.add(e.texto); pool.push(e); }
+      for (const e of rng.barajar(o.errores.filter(Boolean))) if (!vistos.has(e.texto) && !pegado(o.correcta, e.texto)) { vistos.add(e.texto); pool.push(e); }
       if (o.lista) o.lista = rng.barajar(o.lista);
       const sub = pool.length >= 3 ? elegirSinFuga(o.correcta, pool) : null;
       if (sub) { o.errores = sub; return o; }
@@ -362,5 +365,5 @@
     }
     throw new Error(`${ID}: no se pudo construir ${tipo}`);
   }
-  return { ID, UNIDAD, VARS, crear, n, pot, pl, D, CONSTRUIR, construir, TIPOS_POR_IDEA, NIVEL, IDEA_DE, AIRE_CASOS, AGUA, EUTRO, MONO };
+  return { ID, UNIDAD, VARS, crear, n, pot, pl, D, CONSTRUIR, construir, pegado, TIPOS_POR_IDEA, NIVEL, IDEA_DE, AIRE_CASOS, AGUA, EUTRO, MONO };
 });

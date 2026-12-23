@@ -28,7 +28,7 @@ function esperado(p) {
     case 'aire-reduce': return busca([[/pH|ácida/, 'SO₂ y NOₓ'], [/sol,? /, 'NOₓ y vapores orgánicos'], [/Antártida/, 'CFC'], [/temperatura media/, 'CO₂ y CH₄']], q);
     case 'aire-acido': { const m = v[0], mol = m / masa('SO₂'); return `${co(mol * masa('H₂SO₄'))} ${/ t de/.test(q) ? 't' : 'kg'}`; }
     case 'agua-etapa': return busca([[/disuelt|sal del/, 'Ninguna: está disuelto'], [/bacterias|virus|parásitos/, 'Desinfectar con cloro'], [/arena que arrastra|flóculos|hojas|grumos/, 'Sedimentar y filtrar']], q);
-    case 'agua-falta': return busca([[/disuelto/, 'Un metal disuelto'], [/no usa cloro|no la desinfecta|la envía/, 'Microbios que no se ven'], [/no agrega coagulante|sin haber juntado|se quedó sin/, 'Arcilla fina que la enturbia']], q);
+    case 'agua-falta': return busca([[/disuelto/, 'Un metal disuelto'], [/no usa cloro|no desinfecta|sin clorarla/, 'Microbios que no se ven'], [/no agrega coagulante|sin haber juntado|se quedó sin/, 'Arcilla fina que la enturbia']], q);
     case 'agua-cloro': { const [V, c, r] = v, mg = c * V - r * V; return V >= 1000 ? `${co(mg / 1000)} g` : `${co(mg)} mg`; }
     case 'eutro-orden': { const ref = /«(.+)»/.exec(pr)[1], i = ORDEN.indexOf(ref); return ORDEN[/después/.test(pr) ? i + 1 : i - 1]; }
     case 'eutro-vertido': { const si = p.alternativas.filter(a => /Desagüe|Fertilizante|Detergente|Estiércol|Guano|abonada|camal/.test(a.texto)); assert.equal(si.length, 1); return si[0].texto; }
@@ -93,4 +93,22 @@ test('los errores con número valen lo que dice su código, rehechos aquí', () 
 test('casos.json: respuestas escritas a mano', () => {
   assert.equal(new Set(casos.casos.map(c => c.entrada.tipo)).size, gen.TIPOS.length);
   for (const c of casos.casos) { const p = gen.generar(c.semilla, c.entrada); assert.equal(`${plano(p.enunciado)} ${plano(p.pregunta)}`, c.problema); assert.equal(p.respuesta.valor, c.esperado.respuesta); }
+});
+// Auditoría (23 dic 2026)
+test('ningún distractor numérico queda a menos del 2 % de la correcta', () => {
+  const med = t => { const m = /^(\d[\d ]*(?:,\d+)?) (\S.*)$/.exec(t); return m ? [parseFloat(m[1].replace(/ /g, '').replace(',', '.')), m[2]] : null; };
+  for (const tipo of gen.TIPOS) for (const b of ['ahoraTu', 'resuelve']) for (let s = 0; s < 300; s++) {
+    const o = M.construir(tipo, M.crear(`dos|${s}`), b), c = med(o.correcta); if (!c) continue;
+    for (const e of o.errores) { const x = med(e.texto); if (x && x[1] === c[1]) assert.ok(Math.abs(x[0] - c[0]) > 0.02 * c[0], `${tipo} ${s}: ${o.correcta} / ${e.texto}`); }
+  }
+});
+test('agua-falta: toda planta sin cloro sí coagula (queda un solo riesgo), y el metal es un metal', () => {
+  for (const b of ['ahoraTu', 'resuelve']) for (let s = 0; s < 200; s++) {
+    const o = M.construir('agua-falta', M.crear(`falta|${s}`), b), e = plano(o.enunciado);
+    if (o.correcta === 'Microbios que no se ven') assert.match(e, /coagula/, e);
+    if (o.correcta === 'Un metal disuelto') assert.match(e, /plomo|cobre/, e);
+  }
+});
+test('agua-cloro: lo que reaccionó en un solo litro va en miligramos', () => {
+  for (let s = 0; s < 300; s++) { const o = M.construir('agua-cloro', M.crear(`cl|${s}`)), e = o.errores.find(x => x.id === 'QM-SIN-VOLUMEN'); if (e) assert.match(e.texto, / mg$/); }
 });

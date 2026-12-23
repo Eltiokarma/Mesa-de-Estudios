@@ -25,7 +25,8 @@ test('planta: los 24 granos se conservan y los que salen se cuentan en el vaso',
     const p = P.planta(d), s = P.dibujar(d);
     assert.equal(p.asentados + p.filtrados + p.enAgua, 24); assert.equal(4 * p.flocs + p.sueltos, 24);
     assert.equal(cuenta(s, 'amb-sale'), d.etapa === 3 ? p.enAgua : 0);
-    if (d.etapa === 1) { assert.equal(cuenta(s, 'amb-floculo'), p.flocs); assert.equal(cuenta(s, 'amb-grano'), 24); }
+    // Cada grano se dibuja una sola vez en toda la planta, en cualquier etapa (auditoría, 23 dic).
+    assert.equal(cuenta(s, 'amb-floculo'), p.flocs, JSON.stringify(d)); assert.equal(cuenta(s, 'amb-grano'), 24, JSON.stringify(d));
     assert.equal(cuenta(s, 'amb-microbio'), d.lupa ? 5 : 0);
   }
   assert.deepEqual(['nada', 'poca', 'justa'].map(dosis => P.planta({ dosis, etapa: 3 }).enAgua), [24, 12, 0]);
@@ -45,4 +46,10 @@ test('cubo: la barra mide el área, el volumen no se mueve y los cortes son 6(k 
   const ancho = (s, c) => +new RegExp(`class="${c}"[^>]*?\\swidth="([\\d.]+)"`).exec(s)[1];
   const base = P.dibujar({ modo: 'cubo', a: 1, k: 1 });
   for (let k = 1; k <= 10; k++) { const s = P.dibujar({ modo: 'cubo', a: 1, k }); assert.equal(P.areaCubo(1, k), k ** 3 * 6 / k ** 2 > 0 ? 6 * k : 0); assert.ok(Math.abs(ancho(s, 'amb-area') / ancho(base, 'amb-area') - k) < 0.01); assert.equal(ancho(s, 'amb-volumen'), ancho(base, 'amb-volumen')); assert.equal(cuenta(s, 'amb-corte'), 6 * (k - 1)); assert.ok(Math.abs(P.extremo({ a: 1, k }).x - 14 - ancho(s, 'amb-area')) < 0.01); }
+});
+test('lago por pasos: el desagüe, las algas muertas y las bacterias llevan su rótulo (lector en frío, 23 dic)', () => {
+  const D = { modo: 'lago', escena: true }, s = c => P.dibujar(D, { corte: c });
+  assert.match(s(1), /desagüe: nitratos y fosfatos/); assert.doesNotMatch(s(2), /algas muertas|bacterias/);
+  assert.match(s(3), />algas muertas</); assert.doesNotMatch(s(3), />bacterias</); assert.match(s(4), />bacterias</);
+  for (let c = 0; c <= 5; c++) assert.match(s(c), /viewBox="0 0 320 236"/);
 });
