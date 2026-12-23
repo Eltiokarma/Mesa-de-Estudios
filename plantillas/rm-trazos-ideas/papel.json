@@ -1,0 +1,94 @@
+{
+  "titulo": "Trazos y perímetros: vértices impares, recorridos mínimos, piezas pegadas, cercos y arcos: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Una ventana de 6 × 4 cm tiene su cruz, que une los puntos medios de los lados. Sus tramos: AE = 3 cm, EB = 3 cm, DF = 3 cm, FC = 3 cm, AH = 2 cm, HD = 2 cm, BG = 2 cm, GC = 2 cm, EO = 2 cm, OF = 2 cm, HO = 3 cm, OG = 3 cm. Se dibuja sin levantar el lápiz, con inicio y final libres. ¿Cuál es el menor recorrido del lápiz? Datos: Recorrido = todas las líneas + lo repetido. Repetir un tramo suma una línea a sus dos puntas. Alternativas: A) 34 cm   B) 35 cm   C) 40 cm   D) 60 cm",
+      "respuesta": "A) 34 cm",
+      "pasos": [
+        "Todas las líneas suman 30 cm; impares: E, F, G y H.",
+        "Lo menos que se repite: 4 cm. T = 30 + 4 = 34 cm.",
+        "Respuesta: 34 cm."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Una estructura de alambre de 8 × 5 cm tiene una barra que la parten en 2 paños iguales. Sus tramos: AB = 4 cm, DE = 4 cm, BC = 4 cm, EF = 4 cm, AD = 5 cm, BE = 5 cm, CF = 5 cm. Una hormiga empieza en F y termina en E. ¿Cuál es la menor longitud que recorre para pasar por todas las varillas? Datos: Recorrido = todas las líneas + lo repetido. Repetir un tramo suma una línea a sus dos puntas. Alternativas: A) 62 cm   B) 31 cm   C) 40 cm   D) 41 cm   E) 36 cm",
+      "respuesta": "C) 40 cm",
+      "pasos": [
+        "Todas las líneas suman 31 cm; impares: B y E.",
+        "Lo menos que se repite: 9 cm. T = 31 + 9 = 40 cm.",
+        "Respuesta: 40 cm."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "6 piezas rectangulares de 5 × 2 cm se pegan en fila por sus lados de 5 cm. ¿Cuál es el perímetro de la figura que forman? Datos: Perímetro: largo del borde de afuera. Alternativas: A) 59 cm   B) 60 cm   C) 84 cm   D) 34 cm",
+      "respuesta": "D) 34 cm",
+      "pasos": [
+        "Las piezas sueltas suman 84 cm de borde; los lados comunes, 25 cm.",
+        "P = 84 − 2 · 25 = 34 cm.",
+        "Respuesta: 34 cm."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Un terreno tiene forma de escalera de 4 gradas: mide 13 m de ancho abajo y 7 m de alto. ¿Cuántos metros de cerco rodean el terreno? Datos: Perímetro: largo del borde de afuera. Alternativas: A) 35 m   B) 38 m   C) 20 m   D) 40 m",
+      "respuesta": "D) 40 m",
+      "pasos": [
+        "Los tramos que llegan al borde completan el rectángulo: 2 · (13 + 7) = 40 m.",
+        "No hay entrantes: P = 40 m.",
+        "Respuesta: 40 m."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Sobre un segmento de 20 cm se dibujan 5 semicircunferencias iguales, una tras otra. ¿Cuánto mide el alambre de todos los arcos? Datos: Semicircunferencia de diámetro d: π · d / 2. Alternativas: A) 5π + 20 cm   B) 20π + 20 cm   C) 10π cm   D) 10π + 40 cm   E) 20π cm",
+      "respuesta": "C) 10π cm",
+      "pasos": [
+        "Lo curvo mide 10π cm.",
+        "Respuesta: 10π cm."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Una figura tiene seis puntos, de A a F, y estas líneas: AB, AD, BC, BE, BF, CD, DE, FA. Donde dos líneas se cruzan sin punto no hay vértice. ¿Desde qué vértice se debe empezar para dibujarla de un solo trazo? Datos: Un vértice impar recibe 1, 3 o 5 líneas. Un cruce sin punto no es vértice. Alternativas: A) Desde cualquier vértice   B) No sale sin repetir   C) Desde A o desde D   D) Desde B o desde C   E) Desde F",
+      "respuesta": "C) Desde A o desde D",
+      "pasos": [
+        "Cuento las líneas de cada vértice: A: 3, B: 4, C: 2, D: 3, E: 2, F: 2.",
+        "Impares: A y D.",
+        "Respuesta: Desde A o desde D."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Una ventana de 12 × 8 cm tiene su cruz, que une los puntos medios de los lados. Sus tramos: AE = 6 cm, EB = 6 cm, DF = 6 cm, FC = 6 cm, AH = 4 cm, HD = 4 cm, BG = 4 cm, GC = 4 cm, EO = 4 cm, OF = 4 cm, HO = 6 cm, OG = 6 cm. Se dibuja sin levantar el lápiz y vuelve a su punto de partida. ¿Cuál es el menor recorrido del lápiz? Datos: Recorrido = todas las líneas + lo repetido. Repetir un tramo suma una línea a sus dos puntas. Alternativas: A) 60 cm   B) 80 cm   C) 81 cm   D) 68 cm",
+      "respuesta": "B) 80 cm",
+      "pasos": [
+        "Todas las líneas suman 60 cm; impares: E, F, G y H.",
+        "Lo menos que se repite: 20 cm. T = 60 + 20 = 80 cm.",
+        "Respuesta: 80 cm."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "De un punto O salen 4 varillas: OA = 1 cm, OB = 3 cm, OC = 5 cm, OD = 6 cm. Sus tramos: OA = 1 cm, OB = 3 cm, OC = 5 cm, OD = 6 cm. Una hormiga empieza en O y termina en A. ¿Cuál es la menor longitud que recorre para pasar por todas las varillas? Datos: Recorrido = todas las líneas + lo repetido. Repetir un tramo suma una línea a sus dos puntas. Alternativas: A) 15 cm   B) 29 cm   C) 30 cm   D) 19 cm",
+      "respuesta": "B) 29 cm",
+      "pasos": [
+        "Todas las líneas suman 15 cm; impares: A, B, C y D.",
+        "Lo menos que se repite: 14 cm. T = 15 + 14 = 29 cm.",
+        "Respuesta: 29 cm."
+      ]
+    }
+  ]
+}
