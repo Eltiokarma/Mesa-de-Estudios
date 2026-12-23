@@ -740,6 +740,31 @@ const V = {
     const f = (a, b) => a + 2 * b, dentro = f(d.q, d.s);
     return { correcta: f(d.p, dentro), errores: { 'DF-10-cambia-el-orden': f(dentro, d.p), 'DF-12-agrupa-distinto': f(f(d.p, d.q), d.s), 'DF-08-como-suma': d.p + d.q + d.s } };
   },
+  // tp-01 y tp-02 (etapa 18, 22 dic): Trazos de figuras y perímetros, a la reserva. tp-01 rearma la ventana con su cruz
+  // como rejilla de 3 × 3 y empareja los impares por fuerza bruta (Floyd); tp-02 cuenta los bordes de cuadrito sueltos.
+  'tp-01': d => {
+    // La ventana a × b con su cruz: nueve soldaduras en una rejilla de 3 × 3 (fila, columna) y doce tramos.
+    const P = [], T = [];
+    for (let f = 0; f < 3; f++) for (let c = 0; c < 3; c++) P.push([f, c]);
+    const id = (f, c) => f * 3 + c;
+    for (let f = 0; f < 3; f++) for (let c = 0; c < 2; c++) T.push([id(f, c), id(f, c + 1), d.a / 2]);
+    for (let f = 0; f < 2; f++) for (let c = 0; c < 3; c++) T.push([id(f, c), id(f + 1, c), d.b / 2]);
+    const L = T.reduce((s, t) => s + t[2], 0), g = P.map(() => 0), D = P.map((_, i) => P.map((_, j) => (i === j ? 0 : Infinity)));
+    for (const [i, j, l] of T) { g[i]++; g[j]++; D[i][j] = D[j][i] = Math.min(D[i][j], l); }
+    for (let k = 0; k < 9; k++) for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) D[i][j] = Math.min(D[i][j], D[i][k] + D[k][j]);
+    const par = S => { if (!S.length) return 0; let m = Infinity; for (let k = 1; k < S.length; k++) m = Math.min(m, D[S[0]][S[k]] + par(S.filter((_, x) => x !== 0 && x !== k))); return m; };
+    const imp = g.map((x, i) => (x % 2 ? i : -1)).filter(i => i >= 0), ini = id(0, 0), fin = id(2, 2);
+    const fijos = imp.concat([ini, fin].filter(x => !imp.includes(x))).filter(x => !(imp.includes(x) && (x === ini || x === fin)));
+    let libre = Infinity; for (let i = 0; i < imp.length; i++) for (let j = i + 1; j < imp.length; j++) libre = Math.min(libre, par(imp.filter((_, k) => k !== i && k !== j)));
+    return { correcta: L + par(fijos), errores: { 'TP-17-sin-repetir': L, 'TP-16-extremos-libres': L + libre, 'TP-18-repite-todo': 2 * L } };
+  },
+  'tp-02': d => {
+    // n fichas de a × b (a el lado largo) pegadas en fila por sus lados de b: se cuentan los bordes de cuadrito sueltos.
+    const vistos = new Map();
+    for (let k = 0; k < d.n; k++) for (let i = 0; i < d.a; i++) for (let j = 0; j < d.b; j++) for (const e of [`h${k * d.a + i},${j}`, `h${k * d.a + i},${j + 1}`, `v${k * d.a + i},${j}`, `v${k * d.a + i + 1},${j}`]) vistos.set(e, (vistos.get(e) || 0) + 1);
+    const P = [...vistos.values()].filter(x => x === 1).length, suelto = d.n * 2 * (d.a + d.b);
+    return { correcta: P, errores: { 'TP-04-sin-restar': suelto, 'TP-04-resta-una-vez': suelto - (d.n - 1) * d.b, 'TP-01-area': d.n * d.a * d.b } };
+  },
   // tg-01 y tg-02 (reserva, 10 dic, etapa 16: «Tablas, gráficos y suficiencia de datos»). Sin motor: los aprobados se
   // cuentan alumno por alumno y los empates se buscan probando cuántos partidos, de todas las parejas, repartieron 2 puntos.
   'tg-01': d => {
@@ -1392,6 +1417,15 @@ const V = {
     const E = (Math.sin(R(d.p)) - Math.sin(R(d.q))) / (Math.cos(R(d.p)) + Math.cos(R(d.q)));
     if (Math.abs(E - Math.tan(R(h))) > 1e-9) throw new Error('el cociente no es la tangente de la semidiferencia');
     return { correcta: `tan ${h}°`, errores: { 'TT2-semidiferencia-por-semisuma': `tan ${(d.p + d.q) / 2}°`, 'TT4-no-divide-entre-2': `tan ${d.p - d.q}°`, 'TT3-cot-por-tan': `cot ${h}°` } }; },
+  // tob-01 y tob-02 (reserva, 23 dic, Etapa 18: «Triángulos oblicuángulos»). Cuentas aparte, sin el generador: tob-01 con
+  // Math.cos de 120°; tob-02 pone el triángulo en coordenadas (B en el origen, C en (a, 0)), corta las dos rectas que salen
+  // de B y de C con sus tangentes (convención del examen: tan 37° = 3/4, tan 53° = 4/3) y lee la altura como la ordenada de A.
+  'tob-01': d => { const lado = s => Math.sqrt(d.b ** 2 + d.c ** 2 - 2 * s * d.b * d.c * Math.cos(d.A * PI / 180));
+    return { correcta: lado(1), errores: { 'TR24-signo': lado(-1), 'TR24-sin-termino': lado(0), 'suma-de-lados': d.b + d.c } }; },
+  'tob-02': d => { const tan = g => ({ 37: 3 / 4, 53: 4 / 3, 45: 1 })[g], sen = g => ({ 37: 3 / 5, 53: 4 / 5 })[g];
+    // A está en y = x · tan B y en y = (a − x) · tan C: x = a · tan C / (tan B + tan C).
+    const x = d.a * tan(d.C) / (tan(d.B) + tan(d.C)), h = x * tan(d.B);
+    return { correcta: h, errores: { 'ALT-MITAD': d.a / 2, 'ALT-MEDIO': d.a / 2 * tan(d.B), 'ALT-HIPOTENUSA': d.a * sen(d.B) } }; },
 
   // lp-01 y lp-02 (reserva, 10 dic, Etapa 17: «Lógica proposicional»; las formas ya tienen 10 pares). Ítems de la práctica
   // logica-practica, verificados aquí sin su motor: lp-01 lee la fórmula con un analizador propio y recorre las 8 filas;
@@ -1415,6 +1449,23 @@ const V = {
       if (!impar) pares++;
     }
     return { correcta: contra, errores: { 'LP-olvida-que-1-no-es-primo': uno, 'LP-antecedente-falso-tambien-falla': contra + pares, 'LP-cuenta-los-que-cumplen': cumplen } };
+  },
+
+  // cj-01 y cj-02 (reserva, 22 dic, Etapa 18: «Conjuntos»). Ítems de la práctica conjuntos-practica, verificados aquí sin
+  // su motor: cj-01 arma las ocho regiones desde el centro y cuenta a cada persona según en cuántos grupos está; cj-02 llena
+  // las cuatro casillas de la tabla de Carroll y comprueba que filas y columnas sumen sus totales.
+  'cj-01': d => {
+    const ab = d.pab - d.x, ac = d.pac - d.x, bc = d.pbc - d.x;
+    if (Math.min(ab, ac, bc) < 0) throw new Error('una pareja tiene menos que el centro');
+    const enDos = [ab, ac, bc].reduce((a, b) => a + b, 0), enTres = d.x;
+    return { correcta: enDos, errores: { 'CJ-parejas-con-el-centro': d.pab + d.pac + d.pbc, 'CJ-exactamente-como-al-menos': enDos + enTres, 'CJ-una-sola-pareja': ab } };
+  },
+  'cj-02': d => {
+    // Filas: con la característica 1 (H) o sin ella; columnas: con la característica 2 (S) o sin ella.
+    const t = [[d.hs, d.H - d.hs], [d.S - d.hs, 0]];
+    t[1][1] = d.T - t[0][0] - t[0][1] - t[1][0];
+    if (t.flat().some(x => x < 0) || t[0][0] + t[1][0] !== d.S || t[1][0] + t[1][1] !== d.T - d.H) throw new Error('la tabla no cierra');
+    return { correcta: t[1][1], errores: { 'CJ-carroll-casilla-vecina': t[1][0], 'CJ-carroll-otra-fila': t[0][1], 'CJ-carroll-olvida-una-condicion': d.T - d.S } };
   },
 
   // cp-01 y cp-02: coordenadas-polares (reserva).

@@ -57,8 +57,8 @@
       "potencial_visual": "alto",
       "grado": 3,
       "requiere": ["aritmetica.logica-proposicional"],
-      "plantillas": ["conjuntos", "porcentajes-planteo"],
-      "investigacion": null
+      "plantillas": ["conjuntos-practica", "conjuntos", "porcentajes-planteo"],
+      "investigacion": "docs/investigacion/etapas-17-20/aritmetica.conjuntos.md"
     },
     {
       "id": "aritmetica.razones-y-proporciones",

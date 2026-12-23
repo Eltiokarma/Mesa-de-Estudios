@@ -1,0 +1,21 @@
+{
+  "id": "reales-practica",
+  "titulo": "Números reales e intervalos",
+  "formato": "predicciones",
+  "unidades": [
+    "algebra.numeros-reales"
+  ],
+  "temas": [
+    "Desigualdades",
+    "Intervalos",
+    "Intervalos y sus operaciones",
+    "Acotar expresiones",
+    "Conjuntos acotados y densidad"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

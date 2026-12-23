@@ -1,0 +1,285 @@
+{
+  "plantilla": "rm-trazos-ideas",
+  "tolerancia": 1e-9,
+  "nota": "Un caso por tipo (18), con la idea de la teoría a la que sirve.",
+  "verificacion": "Etapa 18 (22 dic 2026): los 18 casos se resolvieron aparte desde su entrada, sin el generador (Python con fracciones exactas): las redes rearmadas con sus medidas, Dijkstra con heap y emparejamiento por máscara de bits para los recorridos, conteo de bordes de cuadritos para las piezas, suma de lados para los cercos y diámetros entre dos para los arcos. 18/18 coinciden.",
+  "casos": [
+    {
+      "semilla": "caso-0",
+      "opciones": {
+        "tipo": "decide"
+      },
+      "entrada": {
+        "idea": "un-solo-trazo",
+        "tipo": "decide",
+        "lineas": [
+          "AD",
+          "AE",
+          "BC",
+          "BF",
+          "CE",
+          "FA"
+        ]
+      },
+      "esperado": "abierto"
+    },
+    {
+      "semilla": "caso-1",
+      "opciones": {
+        "tipo": "desde"
+      },
+      "entrada": {
+        "idea": "un-solo-trazo",
+        "tipo": "desde",
+        "lineas": [
+          "AB",
+          "AD",
+          "AE",
+          "BC",
+          "CE"
+        ]
+      },
+      "esperado": "imp"
+    },
+    {
+      "semilla": "caso-2",
+      "opciones": {
+        "tipo": "cuantos"
+      },
+      "entrada": {
+        "idea": "un-solo-trazo",
+        "tipo": "cuantos",
+        "lineas": [
+          "AE",
+          "BC",
+          "CD",
+          "CE",
+          "DE"
+        ]
+      },
+      "esperado": 4
+    },
+    {
+      "semilla": "caso-3",
+      "opciones": {
+        "tipo": "abierto"
+      },
+      "entrada": {
+        "idea": "recorrido-minimo",
+        "tipo": "abierto",
+        "forma": "cruz",
+        "a": 10,
+        "b": 6
+      },
+      "esperado": 54
+    },
+    {
+      "semilla": "caso-4",
+      "opciones": {
+        "tipo": "cerrado"
+      },
+      "entrada": {
+        "idea": "recorrido-minimo",
+        "tipo": "cerrado",
+        "forma": "cruz",
+        "a": 8,
+        "b": 4
+      },
+      "esperado": 48
+    },
+    {
+      "semilla": "caso-5",
+      "opciones": {
+        "tipo": "panos"
+      },
+      "entrada": {
+        "idea": "recorrido-minimo",
+        "tipo": "panos",
+        "n": 2,
+        "a": 4,
+        "b": 3,
+        "modo": "cerrado"
+      },
+      "esperado": 20
+    },
+    {
+      "semilla": "caso-6",
+      "opciones": {
+        "tipo": "fijos-panos"
+      },
+      "entrada": {
+        "idea": "extremos-fijos",
+        "tipo": "fijos-panos",
+        "n": 3,
+        "a": 12,
+        "b": 5,
+        "ini": "H",
+        "fin": "B"
+      },
+      "esperado": 57
+    },
+    {
+      "semilla": "caso-7",
+      "opciones": {
+        "tipo": "fijos-estrella"
+      },
+      "entrada": {
+        "idea": "extremos-fijos",
+        "tipo": "fijos-estrella",
+        "ramas": [
+          1,
+          3,
+          5,
+          6
+        ],
+        "ini": "D",
+        "fin": "A"
+      },
+      "esperado": 23
+    },
+    {
+      "semilla": "caso-8",
+      "opciones": {
+        "tipo": "fijos-diagonales"
+      },
+      "entrada": {
+        "idea": "extremos-fijos",
+        "tipo": "fijos-diagonales",
+        "a": 12,
+        "b": 9,
+        "m": 7.5,
+        "ini": "D",
+        "fin": "O"
+      },
+      "esperado": 88.5
+    },
+    {
+      "semilla": "caso-9",
+      "opciones": {
+        "tipo": "fila"
+      },
+      "entrada": {
+        "idea": "piezas-juntas",
+        "tipo": "fila",
+        "n": 6,
+        "a": 7,
+        "b": 3,
+        "lado": "a"
+      },
+      "esperado": 50
+    },
+    {
+      "semilla": "caso-10",
+      "opciones": {
+        "tipo": "bloque"
+      },
+      "entrada": {
+        "idea": "piezas-juntas",
+        "tipo": "bloque",
+        "f": 3,
+        "c": 2,
+        "a": 6,
+        "b": 3
+      },
+      "esperado": 42
+    },
+    {
+      "semilla": "caso-11",
+      "opciones": {
+        "tipo": "escalera"
+      },
+      "entrada": {
+        "idea": "piezas-juntas",
+        "tipo": "escalera",
+        "n": 5,
+        "l": 6,
+        "s": 5
+      },
+      "esperado": 112
+    },
+    {
+      "semilla": "caso-12",
+      "opciones": {
+        "tipo": "cerco-escalera"
+      },
+      "entrada": {
+        "idea": "deslizar-lados",
+        "tipo": "cerco-escalera",
+        "a": 5,
+        "b": 6,
+        "n": 5
+      },
+      "esperado": 22
+    },
+    {
+      "semilla": "caso-13",
+      "opciones": {
+        "tipo": "muesca"
+      },
+      "entrada": {
+        "idea": "deslizar-lados",
+        "tipo": "muesca",
+        "a": 7,
+        "b": 6,
+        "x": 4,
+        "w": 2,
+        "h": 4
+      },
+      "esperado": 34
+    },
+    {
+      "semilla": "caso-14",
+      "opciones": {
+        "tipo": "letra-u"
+      },
+      "entrada": {
+        "idea": "deslizar-lados",
+        "tipo": "letra-u",
+        "a": 12,
+        "b": 6,
+        "w": 9,
+        "h": 2
+      },
+      "esperado": 40
+    },
+    {
+      "semilla": "caso-15",
+      "opciones": {
+        "tipo": "arcos"
+      },
+      "entrada": {
+        "idea": "arcos-que-suman",
+        "tipo": "arcos",
+        "D": 6,
+        "n": 2,
+        "arriba": false
+      },
+      "esperado": "3|0"
+    },
+    {
+      "semilla": "caso-16",
+      "opciones": {
+        "tipo": "region"
+      },
+      "entrada": {
+        "idea": "arcos-que-suman",
+        "tipo": "region",
+        "D": 16
+      },
+      "esperado": "8|16"
+    },
+    {
+      "semilla": "caso-17",
+      "opciones": {
+        "tipo": "pista"
+      },
+      "entrada": {
+        "idea": "arcos-que-suman",
+        "tipo": "pista",
+        "a": 10,
+        "b": 4
+      },
+      "esperado": "4|20"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "trig-leyes-triangulo",
+  "titulo": "Leyes del triángulo oblicuángulo",
+  "formato": "predicciones",
+  "unidades": [
+    "trigonometria.triangulos-oblicuangulos"
+  ],
+  "temas": [
+    "Ley de senos",
+    "Caso ambiguo",
+    "Ley de cosenos",
+    "Qué ley usar",
+    "Leyes de proyecciones y de tangentes",
+    "Rumbos"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}
