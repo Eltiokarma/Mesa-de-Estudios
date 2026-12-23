@@ -303,7 +303,7 @@
     { nivel: 3, titulo: 'Aceite sobre agua',
       enunciado: ['Una capa de aceite (n = 1,5) flota sobre agua (n = 4/3). Un rayo baja del aire al aceite con ', T1, ' = 53° y sigue hasta el agua. ¿Qué ángulo forma con la normal dentro del agua?'],
       alternativas: ['53°', 'Unos 32°', 'Unos 24°', '37°', 'Unos 64°'],
-      datos: [D.snell, D.sen37],
+      datos: [D.snell, D.aire, D.sen37],
       solucion: [
         { texto: 'En cada cara, n · sen θ se conserva. Del aire al agua el producto no cambia, sin importar el aceite:', ecuacion: ['1 · 0,8 = ', frac('4', '3'), ' · sen θ  →  sen θ = 0,6'] },
         { texto: ['El ángulo en el agua es ', neg('37°'), '. 53° supone que no se desvía. Unos 32° es el ángulo dentro del aceite. Unos 24° divide entre los dos índices. Unos 64° pone 53° dentro del aceite.'] },
@@ -340,7 +340,7 @@
       ? [`Con un transportador se mide que un rayo llega desde el aire formando ${90 - q.a}° con la superficie de un bloque y que, adentro, forma ${90 - q.b}° con la superficie. ¿Cuál es el índice del bloque?`]
       : [`La luz pasa de un medio donde viaja a ${f(q.v1)} × 10⁸ m/s a otro donde viaja a ${f(q.v2)} × 10⁸ m/s. Llega con `, T1, ` = ${q.a}°. ¿Cuánto vale `, T2, '?']);
   const datosSnell = q => (q.tipo === 0 ? [D.snell, ...(q.n1 === 1 || q.n2 === 1 ? [D.aire] : []), ...(q.n1 === 4 / 3 || q.n2 === 4 / 3 ? [D.agua] : []), ...datosSen(q.a, q.b)]
-    : q.tipo === 1 ? [D.snell, D.normal, ...datosSen(q.a, q.b)] : [D.snell, D.n, ...datosSen(q.a, q.b)]);
+    : q.tipo === 1 ? [D.snell, D.aire, D.normal, ...datosSen(q.a, q.b)] : [D.snell, D.n, ...datosSen(q.a, q.b)]);
   const nFmt = x => (Math.abs(x - Math.sqrt(3)) < 1e-9 ? '√3 ≈ 1,73' : Math.abs(x - Math.SQRT2) < 1e-9 ? '√2 ≈ 1,41' : Math.abs(x - 4 / 3) < 1e-9 ? '4/3 ≈ 1,33' : f(x, 2));
 
   const snell = {
@@ -582,8 +582,8 @@
         lineas: [{ puntos: [[0, -3.6], [-2.7, 0]], grosor: 2 }, { puntos: [[0, -3.6], [2.7, 0]], grosor: 2 }, { puntos: [[0, -3.6], [0, 0]], punteada: true, grosor: 1.2 }],
         puntos: [{ x: 0, y: -3.6, r: 5 }], cotas: [{ de: [0, 0.5], a: [2.7, 0.5], texto: 'R = ?' }, { de: [0.5, -3.6], a: [0.5, 0], texto: 'h = 2 m' }],
         alt: 'Un foco en el fondo de un estanque; dos rayos suben inclinados y marcan el borde del círculo por donde sale la luz, de radio R.' }),
-      enunciado: ['Un foco está en el fondo de un estanque, a 2 m de profundidad, en un líquido de índice 5/3. La luz solo sale por un círculo de la superficie. ¿Cuál es su radio R?'],
-      datos: [D.critico, D.sen37, D.tan37, 'En el borde del círculo, el rayo llega con el ángulo crítico'],
+      enunciado: ['Un foco está en el fondo de un estanque, a 2 m de profundidad, en un líquido de índice 5/3. La luz solo sale al aire por un círculo de la superficie. ¿Cuál es su radio R?'],
+      datos: [D.critico, D.aire, D.sen37, D.tan37, 'En el borde del círculo, el rayo llega con el ángulo crítico'],
       solucion: [
         { texto: 'Primero el ángulo crítico:', ecuacion: ['sen ', TC, ' = ', frac('1', '5/3'), ' = 0,6  →  ', TC, ' = 37°'] },
         { texto: 'El radio es el cateto opuesto a θc, y la profundidad, el cateto vecino:', ecuacion: ['R = 2 · tan 37° = 2 · ', frac('3', '4'), ' = ', neg('1,5 m')] },
@@ -611,7 +611,7 @@
       respuesta: ['x = ', neg('8 cm')] },
     { nivel: 2, titulo: 'Un prisma que refleja',
       enunciado: ['Un rayo entra sin desviarse a un prisma de vidrio (n = 1,5) y llega a su cara inclinada formando 45° con la normal. Afuera hay aire. ¿Sale por esa cara?'],
-      datos: [D.critico, TABLA_CRIT, D.pasa],
+      datos: [D.critico, D.aire, TABLA_CRIT, D.pasa],
       solucion: [
         { texto: 'El ángulo crítico del vidrio con el aire:', ecuacion: ['sen ', TC, ' = ', frac('1', '1,5'), ' ≈ 0,67  →  ', TC, ' ≈ 41,8°'] },
         { texto: 'El rayo llega con 45°, más que 41,8°: no sale y se refleja toda. Así trabajan los prismas de unos binoculares.' },
@@ -628,7 +628,7 @@
     { nivel: 3, titulo: 'El brillo del diamante',
       enunciado: ['El índice del diamante es 2,42. ¿Cuál es el ángulo crítico de la luz que va del diamante al aire?'],
       alternativas: ['Unos 66°', 'Unos 42°', '90°', 'Unos 24°', 'Unos 49°'],
-      datos: [D.critico, TABLA_CRIT],
+      datos: [D.critico, D.aire, TABLA_CRIT],
       solucion: [
         { texto: 'Con el aire afuera:', ecuacion: ['sen ', TC, ' = ', frac('1', '2,42'), ' ≈ 0,41  →  ', TC, ' ≈ ', pH('24,4°')] },
         { texto: 'Unos 66° se mide desde la superficie; unos 42° es el del vidrio y unos 49°, el del agua; 90° es el ángulo de afuera, no el crítico.' },
@@ -644,9 +644,9 @@
       ],
       respuesta: [neg('B'), ', I y III'] },
     { nivel: 3, titulo: 'El círculo de luz del estanque',
-      enunciado: ['Un foco está a 4,5 m de profundidad en un estanque con un líquido de índice 5/4. ¿Cuál es el radio del círculo por donde sale la luz?'],
+      enunciado: ['Un foco está a 4,5 m de profundidad en un estanque con un líquido de índice 5/4. ¿Cuál es el radio del círculo por donde sale la luz al aire?'],
       alternativas: ['6 m', 'Unos 3,4 m', '7,5 m', '4,5 m', '3,6 m'],
-      datos: [D.critico, D.sen37, D.tan37],
+      datos: [D.critico, D.aire, D.sen37, D.tan37],
       solucion: [
         { texto: 'El ángulo crítico:', ecuacion: ['sen ', TC, ' = ', frac('1', '5/4'), ' = 0,8  →  ', TC, ' = 53°'] },
         { texto: 'El radio es el cateto opuesto a θc:', ecuacion: ['R = 4,5 · tan 53° = 4,5 · ', frac('4', '3'), ' = ', neg('6 m')] },
@@ -695,8 +695,8 @@
   }
   const enunTotal = q => (q.tipo === 0 ? [`La luz va de un medio de índice ${nPal(q.n1)} hacia ${afuera(q.n2)}. ¿Cuál es su ángulo crítico?`]
     : q.tipo === 1 ? [`La luz que va de un material hacia ${afuera(q.n2)} tiene un ángulo crítico de ${q.c}°. ¿Cuál es el índice del material?`]
-      : [`Un foco está a ${f(q.h)} m de profundidad en un estanque con un líquido de índice ${nPal(q.n)}. ¿Cuál es el radio del círculo por donde sale la luz?`]);
-  const datosTotal = q => [D.critico, ...(q.tipo !== 2 && q.n2 === 1 ? [D.aire] : []), ...datosSen(q.c), ...(q.tipo === 2 ? [D.tan37, 'tan 45° = 1'] : [])];
+      : [`Un foco está a ${f(q.h)} m de profundidad en un estanque con un líquido de índice ${nPal(q.n)}. ¿Cuál es el radio del círculo por donde sale la luz al aire?`]);
+  const datosTotal = q => [D.critico, ...(q.n2 === 1 ? [D.aire] : []), ...datosSen(q.c), ...(q.tipo === 2 ? [D.tan37, 'tan 45° = 1'] : [])];
   const nFmt2 = x => (Math.abs(x - 5 / 3) < 1e-9 ? '5/3 ≈ 1,67' : Math.abs(x - Math.SQRT2) < 1e-9 ? '√2 ≈ 1,41' : Math.abs(x - 2 / Math.sqrt(3)) < 1e-9 ? '2/√3 ≈ 1,15' : Math.abs(x - 20 / 9) < 1e-9 ? '20/9 ≈ 2,22' : f(x, 2));
 
   const totalIdea = {
