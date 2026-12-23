@@ -36,3 +36,10 @@ Las figuras corregidas se volvieron a capturar y se miraron (claro, oscuro y 136
 Corregido de lo que había quedado: tarjetas 08, 11 y 13; niveles (06 más difícil que 05, 17 más difícil que 16); el
 arco del compás sobre «a = 3,6» y «a = 4,5». Capturas nuevas de la versión corregida para un segundo lector:
 `/tmp/claude-0/s/621114454648/scratchpad/e18out/trigonometria.triangulos-oblicuangulos/lector2` (tarjetas en `/tmp/claude-0/s/621114454648/scratchpad/e18out/trigonometria.triangulos-oblicuangulos/lector2/lector`).
+
+## Segundo lector (23 dic) y tercera pasada
+
+Un segundo lector miró la versión corregida (`/tmp/claude-0/s/621114454648/scratchpad/e18out/trigonometria.triangulos-oblicuangulos/lector2`; informe en `/tmp/claude-0/s/621114454648/scratchpad/e18out/trigonometria.triangulos-oblicuangulos/lector-informe-2.md`): ninguna cuenta mala
+ni dibujo que contradiga su enunciado. Lo que anotó (rótulos de ángulo leídos en otro vértice, la tarjeta 04, textos de
+senos, que-ley, rumbos y cosenos, tarjetas 10 y 12, niveles de proyecciones) se corrigió; el detalle está en la
+auditoría, «Tercera pasada». Capturas de la versión final: `/tmp/claude-0/s/621114454648/scratchpad/e18out/trigonometria.triangulos-oblicuangulos/lector3` (tarjetas en `/tmp/claude-0/s/621114454648/scratchpad/e18out/trigonometria.triangulos-oblicuangulos/lector3/lector`).

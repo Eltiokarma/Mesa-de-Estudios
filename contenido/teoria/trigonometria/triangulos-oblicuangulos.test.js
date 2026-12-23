@@ -79,7 +79,7 @@ const ESPERADO = {
   'que-ley#11': 'El lado c, con la ley de cosenos', 'que-ley#12': ley.senos(8, 45, 30), 'que-ley#13': 28 / (4 / 3 + 1),
   'que-ley#14': ley.senos(6, 45, 60), 'que-ley#15': Math.acos((9 + 64 - 49) / 48) / RAD,
   'proyecciones-tangentes#1': 15 * C(16) + 7 * C(37), 'proyecciones-tangentes#2': 4 * C(120) + 4 * Math.sqrt(3) * C(30),
-  'proyecciones-tangentes#3': 4 / 10 * Math.sqrt(3), 'proyecciones-tangentes#4': 2 / 8, 'proyecciones-tangentes#5': 9,
+  'proyecciones-tangentes#3': 9, 'proyecciones-tangentes#4': 2 / 8, 'proyecciones-tangentes#5': 4 / 10 * Math.sqrt(3),
   'proyecciones-tangentes#6': 2 / 8 * T30, 'proyecciones-tangentes#7': 90, 'proyecciones-tangentes#8': 10 * 3 / 5 + 17 * 15 / 17,
   'proyecciones-tangentes#9': (5 - 8 / 2) / 7, 'proyecciones-tangentes#10': 4 / 14 * 4 / 3, 'proyecciones-tangentes#11': 9 / 6,
   'proyecciones-tangentes#12': 5 + 7 + 8, 'proyecciones-tangentes#13': 45 + 37, 'proyecciones-tangentes#14': 10 * C(30) + 5 * Math.SQRT2 * C(135),
@@ -248,7 +248,7 @@ test('auditoría: la figura de la Predice del caso ambiguo no muestra los dos co
 });
 
 test('auditoría: en las figuras de rumbos ninguna letra nombra dos puntos, y el texto usa las de la figura', () => {
-  const letras = d => d.rotulos.map(r => r.texto).concat(d.puntos.map(p => p.rotulo));
+  const letras = d => d.rotulos.map(r => r.texto).concat(d.puntos.map(p => p.rotulo)).filter(Boolean).map(t => t.replace(/ \(.*\)$/, ''));
   const figs = [['Mira', idea('rumbos').mira.datos, idea('rumbos').mira.pasos.map(p => plano(p.texto) + ' ' + plano(p.ecuacion)).join(' ')]];
   for (let s = 0; s < 16; s++) { const r = idea('rumbos').resuelve.generar(s); figs.push([`resuelve ${s}`, r.dibujo.datos, plano(r.enunciado) + ' ' + r.pasos.map(p => plano(p.texto) + ' ' + plano(p.ecuacion || '')).join(' ')]); }
   for (const [donde, d, texto] of figs) {
@@ -298,11 +298,12 @@ test('lector en frío: «Así se resuelve» de cosenos rotula cada ruta con el l
 
 test('lector en frío: la regla de rumbos cubre los cuatro casos de «Ahora tú» (también norte y sur hacia lados opuestos)', () => {
   const r = plano(idea('rumbos').regla.texto);
-  assert.match(r, /180° menos la suma/); assert.match(r, /180° menos la resta/);
+  assert.match(r, /180° − θ del norte/); assert.match(r, /mismo lado, se restan/); assert.match(r, /lados opuestos, se suman/);
   assert.ok(!/…/.test(plano(idea('rumbos').regla.ecuacion)), 'la ecuación de la regla no deja la cuenta en puntos suspensivos');
   // Cuenta propia: el ángulo entre dos rumbos, por la regla escrita, coincide con el de sus direcciones.
   const dirG = (l, t, h) => (l === 'N' ? (h === 'E' ? t : -t) : (h === 'E' ? 180 - t : 180 + t));
-  const regla = (a, b) => { const mismaLinea = a[0] === b[0], mismoLado = a[2] === b[2], x = mismoLado ? (mismaLinea ? Math.abs(a[1] - b[1]) : a[1] + b[1]) : (mismaLinea ? a[1] + b[1] : Math.abs(a[1] - b[1])); return mismaLinea ? x : 180 - x; };
+  // La regla escrita: las dos desde el norte (S θ es 180° − θ); mismo lado, resta; lados opuestos, suma (y 360° − suma si pasa de 180°).
+  const regla = (a, b) => { const n = r => (r[0] === 'N' ? r[1] : 180 - r[1]), x = a[2] === b[2] ? Math.abs(n(a) - n(b)) : n(a) + n(b); return x > 180 ? 360 - x : x; };
   for (const a of [['N', 20, 'E'], ['S', 50, 'O'], ['N', 70, 'O'], ['S', 10, 'E']]) for (const b of [['N', 50, 'E'], ['S', 70, 'E'], ['S', 30, 'O'], ['N', 40, 'O']]) {
     let d = Math.abs(dirG(...a) - dirG(...b)) % 360; if (d > 180) d = 360 - d;
     assert.equal(regla(a, b), d, `${a.join(' ')} y ${b.join(' ')}`);
@@ -331,7 +332,9 @@ test('segunda pasada del lector: resueltos que no saltan pasos, Datos que no reg
   // 11: los pasos entre 4h√3/3 = 40 y h = 30/√3.
   assert.match(sol(ej('que-ley', 8)), /h√3 = 30/);
   // 13: Datos no trae hecha la semisuma.
-  assert.ok(!ej('proyecciones-tangentes', 3).datos.some(d => /= 60°/.test(plano(d))));
+  assert.ok(!ej('proyecciones-tangentes', 5).datos.some(d => /= 60°/.test(plano(d))) && !ej('proyecciones-tangentes', 6).datos.some(d => /= 30°/.test(plano(d))));
+  // Niveles de proyecciones: la tangente de la semidiferencia ya no es el tercer ejemplo (era más difícil que el octavo).
+  assert.ok(!/tan/.test(plano(ej('proyecciones-tangentes', 3).enunciado)));
   // Ejemplo 15 de proyecciones: se resuelve con la ley que listan sus Datos.
   const e15 = ej('proyecciones-tangentes', 15);
   assert.ok(!e15.datos.some(d => /Ley de senos/.test(plano(d))) && /sombras/.test(sol(e15)));
@@ -350,4 +353,34 @@ test('segunda pasada del lector: resueltos que no saltan pasos, Datos que no reg
   // tob-02: cada forma da las tangentes que usa.
   const tob = require('../../../catalogo/pruebas/trigonometria.json'), par = tob.pares.concat(tob.reserva || []).find(x => (x.par || x.id) === 'tob-02');
   assert.match(par.A.enunciado, /tan 45° = 1/); assert.match(par.B.enunciado, /tan 53° = 4\/3/);
+});
+
+test('tercera pasada: rótulos de ángulo junto a su vértice, y figuras que no regalan «¿cuántos?»', () => {
+  // Triángulo muy obtuso (127°, 37°, 16°): el rótulo del ángulo agudo de la base va fuera, no apilado junto a A.
+  for (const d of [idea('proyecciones-tangentes').predice.revelar.datos, idea('proyecciones-tangentes').mira.datos]) {
+    const B = d.angulos.find(a => a.en === 'B' && a.texto === '37°'), A = d.angulos.find(a => a.en === 'A' && a.texto === '127°');
+    assert.ok(B && B.fuera && A && !A.fuera);
+  }
+  // Un triángulo corriente no cambia.
+  assert.ok(idea('ley-de-senos').regla.dibujo.datos.angulos.every(a => !a.fuera));
+  // La pieza: con «fuera», el rótulo queda del otro lado del vértice (más lejos del vértice vecino que el propio vértice).
+  const Kit = require('../../../nucleo/kit/kit.js'), pz = Kit.piezas.triangulo, d = idea('proyecciones-tangentes').mira.datos;
+  const svg = pz.dibujar(d, { final: true }), xs = [...svg.matchAll(/<text[^>]*x="([\d.]+)"[^>]*>(?:<[^>]+>)*37°/g)].map(m => +m[1]);
+  const xB = +(/<text[^>]*x="([\d.]+)"[^>]*>(?:<[^>]+>)*B</.exec(svg) || [])[1], xA = +(/<text[^>]*x="([\d.]+)"[^>]*>(?:<[^>]+>)*A</.exec(svg) || [])[1];
+  if (xs.length && xB && xA) assert.ok(Math.abs(xs[0] - xA) > Math.abs(xB - xA), `37° en x=${xs[0]}, A en ${xA}, B en ${xB}`);
+  // Caso ambiguo: con un corte cerca de A, el «30°» va a la izquierda de A; los ejemplos de «¿cuántos?» no dibujan cortes.
+  const pr = idea('caso-ambiguo').predice.revelar.datos;
+  assert.ok(pr.rotulos.some(r => r.texto === '30°' && r.x < 0) && pr.rotulos.some(r => r.texto === '143°' && r.y < 0));
+  for (const e of idea('caso-ambiguo').ejemplos) if (/¿Cuántos triángulos/.test(plano(e.enunciado)) && e.figura) {
+    assert.ok(!e.figura.datos.puntos.some(p => /^B/.test(p.rotulo || '')), `«${e.titulo}»: la figura dibuja los cortes`);
+    assert.equal(e.figura.datos.arcos.length, 1, e.titulo);
+  }
+  // Rumbos: el nombre de cada bote va más allá de la punta y el rótulo del tramo AB, del lado de afuera.
+  const r = idea('rumbos').resuelve.generar(0).dibujo.datos, dist = q => Math.hypot(q.x, q.y);
+  for (const n of r.rotulos.filter(q => /^[AB] \(/.test(q.texto))) assert.ok(r.puntos.some(p => dist(n) > dist(p) && Math.abs(Math.atan2(n.y, n.x) - Math.atan2(p.y, p.x)) < 0.2), n.texto);
+  // Textos: senos dice los dos modos de jugar y B no empieza en el tope; que-ley dice cuáles son los notables.
+  const j = idea('ley-de-senos').juega, cB = j.controles.find(c => c.id === 'B');
+  assert.match(plano(j.consigna), /mueve los ángulos A y B/); assert.ok(cB.inicio < cB.max);
+  assert.match(plano(idea('que-ley').juega.mision.texto), /30°, 45° o 60°/);
+  for (const i of def.ideas) for (const e of i.ejemplos) { const t = e.solucion.map(s => plano(s.texto) + plano(s.ecuacion || '')).join(' '); assert.ok(!/θ/.test(t) || /Sea θ|θ =|N θ|θ hacia/.test(t), `${i.id} «${e.titulo}»: θ sin definir`); }
 });

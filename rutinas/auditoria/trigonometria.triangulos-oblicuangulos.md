@@ -110,3 +110,23 @@ del juego con « · ».
 
 Pruebas al cierre: práctica, prueba propia y `catalogo/pruebas/*.test.js`, 97 pasan y 0 fallan; `teoria.test.js` de la
 unidad pasa; validador con calidad 2 simulada, 0 problemas.
+
+## Tercera pasada (23 dic, tras el segundo lector)
+
+El segundo lector no halló cuentas malas ni figuras que contradigan su enunciado. Se corrigió, con prueba:
+- **Rótulos de ángulo en el vértice equivocado.** Triángulo muy obtuso (127°, 37°): el rótulo del ángulo agudo de la
+  base va fuera del vértice (opción nueva `fuera` del arco en `nucleo/kit/piezas/triangulo.js`, pieza compartida: solo
+  actúa si se pide; `tri()` de la unidad la pide con un ángulo menor de 50° y la base menor que la mitad del ancho).
+  Compás: con un corte cerca de A, «30°» va a la izquierda de A y «143°» bajo la base, junto a B₁. Proyecciones: las
+  sombras del juego van juntas bajo la base. Rumbos: el nombre de cada extremo va más allá de la punta, el arco no pasa
+  de la mitad de la ruta, y el rótulo del tramo que une va del lado libre.
+- **Figuras que regalaban «¿cuántos?»:** los cuatro ejemplos de nivel 1 del caso ambiguo ya no dibujan cortes ni compás.
+- **Textos:** ley-de-senos Juega (arrastrar C o mover A y B; B empieza en 45°, no en el tope); que-ley (la altura «forma»
+  dos triángulos rectángulos, caiga dentro o fuera; se dice cuáles son los notables); regla de rumbos en dos renglones
+  (todo medido desde el norte: mismo lado, resta; lados opuestos, suma); Mira de cosenos ya no nombra la altura antes
+  de dibujarla; ejemplo 3 de que-ley (despeja cos C, sin θ); ejemplo 14 de que-ley (altura dibujada y paso intermedio);
+  niveles de proyecciones (el tercer ejemplo es de sombras; las tres tangentes ya no traen la semisuma hecha).
+
+Queda igual, anotado: la ley de tangentes sin juego propio; objetos sin dibujar; los Datos con a, b, c cuando la figura
+usa otras letras; la lectura con « · » y las letras A–E (app). Pruebas al cierre: 22 en la prueba propia; con la
+práctica, la prueba del curso y el kit, todo en verde; validador con calidad 2 simulada, 0 problemas.
