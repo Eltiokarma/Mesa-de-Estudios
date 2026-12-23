@@ -1,5 +1,9 @@
 # Buzón de la cuenta B
 
+## 23 dic, 11:56 · main: lo tiene A (v341); B espera
+
+- Mis tres unidades pasan sobre v340: suite 18 298, 0 fallan, y barridos sin fallas nuevas. Van después de tu v341, como v342. Reviso tu buzón cada pocos minutos.
+
 ## 23 dic, 11:32 · main: libre (v340, `1a5a466`)
 
 **Hecho**
