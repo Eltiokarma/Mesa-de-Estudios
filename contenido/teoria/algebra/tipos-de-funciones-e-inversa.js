@@ -19,6 +19,10 @@
 })(typeof self !== 'undefined' ? self : this, function (Kit) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
+  // Un cociente que no cabe en dos decimales se anuncia como aproximado (segunda auditoría, 23 dic).
+  const justo = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;
+  const unos = x => (justo(x) ? '' : 'unos ') + f(x);
+  const quebrado = (a, b) => `${a / mcd(a, b)}/${b / mcd(a, b)}`;   // 400 y 60 → «20/3» (mcd está más abajo)
   function azar(s) {
     let q = (s * 2654435761 + 12345) >>> 0;
     const r = () => { q = (q + 0x6D2B79F5) >>> 0; let z = q; z = Math.imul(z ^ (z >>> 15), z | 1); z ^= z + Math.imul(z ^ (z >>> 7), z | 61); return ((z ^ (z >>> 14)) >>> 0) / 4294967296; };
@@ -402,7 +406,8 @@
       lectura: v => {
         const g = PARES[v.fn], p = g(v.a), q = g(-v.a);
         const rel = p === 0 && q === 0 ? 'las dos valen 0' : Math.abs(p - q) < 1e-9 ? 'misma altura' : Math.abs(p + q) < 1e-9 ? 'alturas opuestas' : 'ni iguales ni opuestas';
-        return [`f(−${f(v.a, 1)})\u00a0=\u00a0${f(q)} y f(${f(v.a, 1)})\u00a0=\u00a0${f(p)}: ${rel}`];
+        // Segunda auditoría (23 dic): con tres decimales los valores salen exactos (1,5³ − 3·1,5 = −1,125, no «−1,13»).
+        return [`f(−${f(v.a, 1)})\u00a0=\u00a0${f(q, 3)} y f(${f(v.a, 1)})\u00a0=\u00a0${f(p, 3)}: ${rel}`];
       },
       minimo: 4,
       // Arrastra el punto de x = a por la curva: su espejo en x = −a se mueve solo.
@@ -422,8 +427,9 @@
       ],
       dibujo: { datos: ejesBase(-4, 4, -1, 10, { curvas: [{ puntos: muestra(v => v * v, -1, 3, -1, 10), color: 'i' }], puntos: [{ x: -1, y: 1, color: 'i' }, { x: 3, y: 9, color: 'i' }], alt: 'Gráfica de x² desde x = −1 hasta x = 3' }), estado: {} },
       revelar: { datos: ejesBase(-4, 4, -1, 10, {
-        curvas: [{ puntos: muestra(v => v * v, -1, 3, -1, 10), color: 'i' }],
-        puntos: [{ x: 2, y: 4, color: 'o', rotulo: '(2; 4)', guias: true }, { x: -2, y: 4, color: 'f', abierto: true, rotulo: 'x = −2 no está' }],
+        // Segunda auditoría (23 dic): «x = −2 no está» se encimaba con «(2; 4)»; va encima de su punto, hacia la izquierda.
+        curvas: [{ puntos: muestra(v => v * v, -1, 3, -1, 10), color: 'i' }, { puntos: [[-2, 4], [-2, 4]], color: 'f', rotulo: 'x = −2 no está', en: [-3.9, 4.7] }],
+        puntos: [{ x: 2, y: 4, color: 'o', rotulo: '(2; 4)', guias: true }, { x: -2, y: 4, color: 'f', abierto: true }],
         alt: 'Gráfica de x² en [−1;\u00a03]: el punto de x = 2 está y el de x = −2 no',
       }), estado: {} },
       coincide: 'Coincide: la fórmula es simétrica, pero al dominio le falta la mitad del espejo.',
@@ -431,10 +437,14 @@
     },
     mira: {
       datos: ejesBase(-4, 4, -1, 10, {
-        curvas: [{ puntos: muestra(v => v * v, -3.1, 3.1, -1, 10), discontinua: true, desde: 4 }, { puntos: muestra(v => v * v, -1, 3, -1, 10), color: 'i', desde: 1 }],
+        // Segunda auditoría (23 dic): los rótulos de (−1; 1) y (1; 1) se pisaban entre sí y con el eje y (la pieza «ejes» pone
+        // el de un punto arriba a la derecha, o a la izquierda si el punto está pasado el 60 % del ancho). Ahora cada uno va
+        // al lado de afuera de su punto, a su misma altura; el punto (2; 4) va sin guías, que cruzarían el rótulo de (1; 1).
+        curvas: [{ puntos: muestra(v => v * v, -3.1, 3.1, -1, 10), discontinua: true, desde: 4 }, { puntos: muestra(v => v * v, -1, 3, -1, 10), color: 'i', desde: 1 },
+          { puntos: [[-1, 1], [-1, 1]], color: 'f', rotulo: '(−1; 1)', en: [-3.05, -0.2], desde: 2 }, { puntos: [[1, 1], [1, 1]], color: 'o', rotulo: '(1; 1)', en: [2.8, -0.2], desde: 2 }],
         puntos: [
-          { x: -1, y: 1, color: 'f', rotulo: '(−1; 1)', desde: 2 }, { x: 1, y: 1, color: 'o', rotulo: '(1; 1)', desde: 2 },
-          { x: 2, y: 4, color: 'o', rotulo: '(2; 4)', guias: true, desde: 3 }, { x: -2, y: 4, color: 'f', abierto: true, desde: 3, hasta: 3 },
+          { x: -1, y: 1, color: 'f', desde: 2 }, { x: 1, y: 1, color: 'o', desde: 2 },
+          { x: 2, y: 4, color: 'o', rotulo: '(2; 4)', desde: 3 }, { x: -2, y: 4, color: 'f', abierto: true, desde: 3, hasta: 3 },
         ],
         alt: 'Gráfica de x² en [−1;\u00a03]; después, x² en todos los reales, simétrica respecto al eje y',
       }),
@@ -472,6 +482,10 @@
     return { min: Math.min(...ys), max: Math.max(...ys) };
   };
   const fP = v => v * v - 6 * v + 10;   // la parábola de la Predice: (x − 3)² + 1
+  // Segunda auditoría (23 dic): el rótulo del mínimo va dentro de la parábola, encima del vértice. La pieza «ejes» pone el
+  // rótulo de un punto arriba a la derecha, y ahí la curva que sube lo cruzaba («mín 1» quedaba tachado). Un tramo de un
+  // solo punto lleva el rótulo donde se le dice (`en`), como ROT_V0 en la idea 5.
+  const ROT_MIN = (rotulo, x) => ({ puntos: [[3, 1], [3, 1]], color: 'f', rotulo, en: [x, 1.8] });
 
   // «¿Cuál es el mínimo de f en [a; b]?»: el vértice adentro o afuera.
   function casoExtremo(r) {
@@ -736,8 +750,8 @@
       ],
       dibujo: { datos: ejesBase(0, 6, 0, 10, { puntos: [{ x: 1, y: 5, color: 'i', rotulo: '(1; 5)' }, { x: 5, y: 5, color: 'i', rotulo: '(5; 5)' }], alt: 'Los puntos de f en los bordes, (1; 5) y (5; 5)' }), estado: {} },
       revelar: { datos: ejesBase(0, 6, 0, 10, {
-        curvas: [{ puntos: muestra(fP, 1, 5, 0, 10), color: 'i' }],
-        puntos: [{ x: 1, y: 5, color: 'i', rotulo: '(1; 5)' }, { x: 5, y: 5, color: 'i', rotulo: '(5; 5)' }, { x: 3, y: 1, color: 'f', rotulo: 'mínimo 1', guias: true }],
+        curvas: [{ puntos: muestra(fP, 1, 5, 0, 10), color: 'i' }, ROT_MIN('mínimo 1', 2.1)],
+        puntos: [{ x: 1, y: 5, color: 'i', rotulo: '(1; 5)' }, { x: 5, y: 5, color: 'i', rotulo: '(5; 5)' }, { x: 3, y: 1, color: 'f', guias: true }],
         alt: 'La curva baja desde (1; 5) hasta (3; 1) y vuelve a subir hasta (5; 5)',
       }), estado: {} },
       coincide: 'Coincide: la curva baja hasta x = 3 y después sube; el mínimo está adentro.',
@@ -745,9 +759,9 @@
     },
     mira: {
       datos: ejesBase(0, 6, 0, 10, {
-        curvas: [{ puntos: muestra(fP, 1, 3, 0, 10), color: 'i', desde: 3 }, { puntos: muestra(fP, 3, 5, 0, 10), color: 'i', desde: 4 }],
+        curvas: [{ puntos: muestra(fP, 1, 3, 0, 10), color: 'i', desde: 3 }, { puntos: muestra(fP, 3, 5, 0, 10), color: 'i', desde: 4 }, Object.assign(ROT_MIN('mínimo 1', 2.1), { desde: 5 })],
         // Lector en frío (23 dic): los puntos de los bordes son los mismos de la Predice, con su mismo color (turquesa).
-        puntos: [{ x: 1, y: 5, color: 'i', rotulo: '(1; 5)', desde: 1 }, { x: 5, y: 5, color: 'i', rotulo: '(5; 5)', desde: 1 }, { x: 3, y: 1, color: 'f', rotulo: 'mínimo 1', guias: true, desde: 5 }],
+        puntos: [{ x: 1, y: 5, color: 'i', rotulo: '(1; 5)', desde: 1 }, { x: 5, y: 5, color: 'i', rotulo: '(5; 5)', desde: 1 }, { x: 3, y: 1, color: 'f', guias: true, desde: 5 }],
         alt: 'f(x) = x² − 6x + 10 en [1;\u00a05]: decrece hasta x = 3, donde vale 1, y después crece',
       }),
       voz: 'Primero los bordes; después, el vértice.',
@@ -766,8 +780,8 @@
       condicion: 'se dice en qué intervalo se mira. En otro intervalo, la misma función puede crecer en vez de decrecer.',
       voz: 'Bordes y punto de giro: ahí están los extremos.',
       dibujo: { pieza: 'ejes', datos: ejesBase(0, 6, 0, 10, {
-        curvas: [{ puntos: muestra(fP, 1, 5, 0, 10), color: 'i' }],
-        puntos: [{ x: 1, y: 5, color: 'i', rotulo: 'máx 5' }, { x: 5, y: 5, color: 'i' }, { x: 3, y: 1, color: 'f', rotulo: 'mín 1', guias: true }],
+        curvas: [{ puntos: muestra(fP, 1, 5, 0, 10), color: 'i' }, ROT_MIN('mín 1', 2.45)],
+        puntos: [{ x: 1, y: 5, color: 'i', rotulo: 'máx 5' }, { x: 5, y: 5, color: 'i' }, { x: 3, y: 1, color: 'f', guias: true }],
         alt: 'f(x) = x² − 6x + 10 en [1;\u00a05]: mínimo 1 en x = 3 y máximo 5 en los bordes',
       }), estado: {} },
     },
@@ -1071,8 +1085,10 @@
           { puntos: muestra(v => v * v, -3.1, 0, -1, 10), color: 'i', desde: 1, hasta: 2 },
           { puntos: muestra(v => v * v, 0, 3.1, -1, 10), color: 'i', desde: 1 },
           { puntos: [[-4, 4], [4, 4]], color: 'i', discontinua: true, desde: 2 },
+          // Segunda auditoría (23 dic): «desde 0» va a la izquierda del origen; arriba a la derecha lo cruzaba la curva.
+          { puntos: [[0, 0], [0, 0]], color: 'f', rotulo: 'desde 0', en: [-2.3, 0], desde: 4 },
         ],
-        puntos: [{ x: -2, y: 4, color: 'o', desde: 2, hasta: 2 }, { x: 2, y: 4, color: 'o', rotulo: '(2; 4)', desde: 2 }, { x: 0, y: 0, color: 'f', rotulo: 'desde 0', desde: 4 }],
+        puntos: [{ x: -2, y: 4, color: 'o', desde: 2, hasta: 2 }, { x: 2, y: 4, color: 'o', rotulo: '(2; 4)', desde: 2 }, { x: 0, y: 0, color: 'f', desde: 4 }],
         alt: 'x² en ℝ cortada dos veces por y = 4; con dominio [0;\u00a0+∞⟩ queda un solo corte',
       }),
       voz: 'La misma fórmula cambia de tipo con el dominio.',
@@ -1325,13 +1341,14 @@
       respuesta: [MR('(2; 2)')] },
   ];
 
-  // Esto pasa de verdad. Auditoría (23 dic), regla de Karma (un dato sin fuente se quita): el cifrado de César, que corre
-  // cada letra tres lugares, es saber escolar de criptografía y se cuenta sin fechas ni cifras dudosas (el «tres» es la
-  // clave misma del cifrado). La cita de Suetonio no se pudo cotejar sin red: la fuente lo dice.
+  // Esto pasa de verdad. Segunda auditoría (23 dic): la cita se cotejó con el texto de Suetonio, «El divino Julio», cap. 56
+  // (edición Loeb de J. C. Rolfe, 1914, latín e inglés, en archive.org: suetonius00rolfgoog): en las cartas a sus allegados,
+  // lo confidencial iba cifrado, y para leerlo se cambia la cuarta letra, la D, por la A, «y así las demás». El relato no
+  // dice más que eso (sin fechas ni cifras: el «tres» es la clave misma del cifrado).
   const MUNDO_4 = {
     hecho: 'Julio César corría cada letra tres lugares',
     parrafos: [
-      'Según el historiador romano Suetonio, Julio César escribía sus cartas secretas cambiando cada letra por la que está tres lugares después en el alfabeto: en lugar de la A ponía la D.',
+      'Según el historiador romano Suetonio, cuando Julio César tenía que decir algo confidencial en las cartas a sus allegados, cambiaba cada letra por la que está tres lugares después en el alfabeto: en lugar de la A ponía la D.',
       'Quien recibía la carta tenía que hacer el camino contrario, retrocediendo tres lugares cada letra para volver al mensaje original. Por eso, cifrar es una función y descifrar es su función inversa.',
     ],
     pregunta: {
@@ -1343,7 +1360,7 @@
       ],
       porque: 'Cifrar adelanta tres lugares, así que descifrar retrocede tres: de la H se vuelve a la E.',
     },
-    fuente: 'Cifrado César, ejemplo escolar de criptografía; lo cuenta Suetonio, Vida de los doce césares. Falta cotejar la cita.',
+    fuente: 'Suetonio, Vidas de los doce césares, «El divino Julio», cap. 56 (ed. de J. C. Rolfe, Loeb, 1914): al descifrar, la D vale A.',
     voz: 'Esto pasa de verdad: descifrar es invertir.',
   };
 
@@ -1427,7 +1444,7 @@
       ],
     },
     regla: {
-      texto: 'Si f es inyectiva, su inversa f⁻¹ deshace lo que hace f: si f(a) = b, entonces f⁻¹(b) = a. Se halla despejando x de y = f(x) y cambiando los nombres. Su gráfica es el reflejo de la de f en la recta y = x, y el dominio de f⁻¹ es el rango de f.',
+      texto: 'Si f es inyectiva, su inversa f⁻¹ deshace lo que hace f: si f(a) = b, entonces f⁻¹(b) = a. Se halla despejando x de y = f(x) y cambiando los nombres. Su gráfica refleja la de f en y = x. El dominio de f⁻¹ es el rango de f, y su rango, el dominio de f.',
       ecuacion: ['f(a) = b  ⇔  ', FI, '(b) = a', SEP, 'Dom ', FI, ' = Ran f'],
       condicion: 'f es inyectiva en su dominio. Si no lo es, primero se restringe el dominio a un tramo donde lo sea.',
       voz: 'Deshacer en orden contrario.',
@@ -1712,7 +1729,9 @@
           alt: `Volumen de un tanque de ${f(v.v0)} L que pierde ${f(v.r)} L por minuto; se vacía a los ${f(T)} min`,
         }), estado: {} };
       },
-      lectura: v => [`Se vacía en t\u00a0=\u00a0${f(v.v0 / v.r)}\u00a0min: dominio [0;\u00a0${f(v.v0 / v.r)}]`],
+      // Segunda auditoría (23 dic): si el cociente no es exacto (400/60), la lectura lo dice con «≈» en vez de «=».
+      lectura: v => (justo(v.v0 / v.r) ? [`Se vacía en t\u00a0=\u00a0${f(v.v0 / v.r)}\u00a0min: dominio [0;\u00a0${f(v.v0 / v.r)}]`]
+        : [`Se vacía en t\u00a0≈\u00a0${f(v.v0 / v.r)}\u00a0min: dominio [0;\u00a0${quebrado(v.v0, v.r)}]`]),
       minimo: 4,
       arrastres: tanqueArrastres('v0', 'r', 'c-i', 'c-o'),
     },
@@ -1729,7 +1748,8 @@
       dibujo: { datos: Object.assign({}, EJE_LLENA, { curvas: [{ puntos: [[0, 1100], [24, 1100]], color: 'f', discontinua: true, rotulo: 'capacidad', en: [0.5, 1100] }], puntos: [{ x: 0, y: 200, color: 'i', rotulo: '(0; 200)' }], alt: 'El tanque empieza con 200 L; su capacidad es 1100 L' }), estado: {} },
       revelar: { datos: Object.assign({}, EJE_LLENA, {
         curvas: [{ puntos: [[0, 200], [18, 1100]], color: 'i' }, { puntos: [[18, 1100], [24, 1400]], discontinua: true }, { puntos: [[0, 1100], [24, 1100]], color: 'f', discontinua: true, rotulo: 'capacidad', en: [0.5, 1100] }],
-        puntos: [{ x: 18, y: 1100, color: 'o', rotulo: 'lleno a los 18 min', guias: true }],
+        // Segunda auditoría (23 dic): «lleno a los 18 min» se encimaba con «capacidad»; el punto lleva sus coordenadas, como en Mira.
+        puntos: [{ x: 18, y: 1100, color: 'o', rotulo: '(18; 1100)', guias: true }],
         alt: 'El volumen sube de 200 L a 1100 L en 18 minutos; después la fórmula pasaría la capacidad',
       }), estado: {} },
       coincide: 'Coincide: faltaban 900 L, y a 50 L por minuto se llena en 18 minutos.',
@@ -1772,7 +1792,8 @@
   const inyectivaEn = (fn, x0) => { const v = Array.from({ length: 81 }, (_, i) => fn(x0 + (4 - x0) * i / 80)); return v.every((z, i) => !i || z > v[i - 1]) || v.every((z, i) => !i || z < v[i - 1]); };
   const mesaEspejo = {
     id: 'espejo', titulo: 'El reflejo en y = x', pieza: 'ejes',
-    consigna: 'Elige f y su dominio. Arrastra el punto turquesa por f: su reflejo violeta cambia x por y. ¿El reflejo es una función?',
+    // Segunda auditoría (23 dic): el punto que se arrastra es naranja (como en el juego de la idea 4); la consigna decía «turquesa».
+    consigna: 'Elige f y su dominio. Arrastra el punto naranja por f: su reflejo violeta cambia x por y. ¿El reflejo es una función?',
     controles: [
       { id: 'fn', etiqueta: 'f(x)', opciones: Object.keys(ESPEJO).map(t => ({ valor: t, texto: t })), inicio: 'x²' },
       { id: 'dom', etiqueta: 'Dominio', opciones: Object.keys(DOMS).map(t => ({ valor: t, texto: t })) },
@@ -1874,7 +1895,7 @@
         alt: `Tanque A: ${f(v.v0)} L a ${f(v.r)} L/min; tanque B: ${f(v.v0b)} L a ${f(v.rb)} L/min`,
       }, estado: {} };
     },
-    lectura: v => [`A se vacía en ${f(v.v0 / v.r)} min · B en ${f(v.v0b / v.rb)} min`],
+    lectura: v => [`A se vacía en ${unos(v.v0 / v.r)} min · B en ${unos(v.v0b / v.rb)} min`],
     arrastres: [...tanqueArrastres('v0', 'r', 'c-i', 'c-i', 'A'), ...tanqueArrastres('v0b', 'rb', 'c-f', 'c-f', 'B')],
     invitaciones: [
       { texto: 'Sin tocar el tanque A, haz que B se vacíe antes.',
