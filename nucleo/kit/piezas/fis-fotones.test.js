@@ -44,3 +44,14 @@ test('avance: los paquetes corren hacia la placa y vuelven a salir de la lámpar
   // Cada tren de onda (trazo de 2,5) empieza 15 px antes de su centro, que va de 78 a 206 px.
   for (const m of con(300).matchAll(/<path d="M([\d.]+) [^"]*" fill="none" [^>]*stroke-width="2.5"/g)) assert.ok(+m[1] >= 62 && +m[1] <= 192, 'dentro del haz');
 });
+
+// 23 dic (lector en frío de Física moderna): la fuente puede ser un láser; sin el dato, la figura es la de siempre.
+test('fuente: «láser» cambia el rótulo, la figura y el alt; sin el dato sigue la lámpara', () => {
+  const D0 = { fotones: 4, onda: 14, placa: false };
+  const lampara = P.dibujar(D0), laser = P.dibujar(Object.assign({ fuente: 'láser' }, D0));
+  assert.match(lampara, />lámpara</);
+  assert.match(laser, />láser</);
+  assert.ok(!/lámpara|NaN|undefined/i.test(laser));
+  assert.match(P.alt(Object.assign({ fuente: 'láser' }, D0)), /^Láser/);
+  assert.equal(paquetes(laser), 4);
+});

@@ -1,0 +1,22 @@
+{
+  "id": "analisis-combinatorio",
+  "titulo": "Análisis combinatorio: etapas, puestos, rondas, letras repetidas, grupos y condiciones",
+  "formato": "predicciones",
+  "unidades": [
+    "aritmetica.analisis-combinatorio"
+  ],
+  "temas": [
+    "Principios de adición y multiplicación",
+    "Factorial",
+    "Variaciones",
+    "Permutaciones lineales y circulares",
+    "Permutaciones con repetición",
+    "Combinaciones"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

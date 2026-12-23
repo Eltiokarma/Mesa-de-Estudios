@@ -1,0 +1,461 @@
+{
+  "nota": "Respuestas escritas a mano leyendo cada enunciado, sin usar el motor.",
+  "casos": [
+    {
+      "id": "hibridacion-carbono-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "carbono-enlaces",
+        "tipo": "hibridacion-carbono"
+      },
+      "problema": "En CH₂=CH–C≡CH, cuenta los carbonos de izquierda a derecha. ¿Qué hibridación y qué ángulos tiene el segundo carbono?",
+      "esperado": {
+        "respuesta": "sp², con ángulos de 120°"
+      }
+    },
+    {
+      "id": "hibridacion-carbono-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "carbono-enlaces",
+        "tipo": "hibridacion-carbono"
+      },
+      "problema": "En CH≡C–CH₂–CH₃, cuenta los carbonos de izquierda a derecha. ¿Qué hibridación y qué ángulos tiene el tercer carbono?",
+      "esperado": {
+        "respuesta": "sp³, con ángulos de 109,5°"
+      }
+    },
+    {
+      "id": "familia-formula-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "carbono-enlaces",
+        "tipo": "familia-formula"
+      },
+      "problema": "Un alcano de cadena abierta tiene solo enlaces simples, y su molécula lleva 18 átomos de hidrógeno. ¿Cuántos átomos de carbono tiene?",
+      "esperado": {
+        "respuesta": "8 carbonos"
+      }
+    },
+    {
+      "id": "familia-formula-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "carbono-enlaces",
+        "tipo": "familia-formula"
+      },
+      "problema": "Una cadena abierta de 5 carbonos tiene solo enlaces simples. ¿Cuál es su fórmula molecular?",
+      "esperado": {
+        "respuesta": "C₅H₁₂"
+      }
+    },
+    {
+      "id": "sigma-pi-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "carbono-enlaces",
+        "tipo": "sigma-pi"
+      },
+      "problema": "La fórmula semidesarrollada de un hidrocarburo es CH₂=C(CH₃)–CH=CH₂. ¿Cuántos enlaces σ y cuántos enlaces π tiene su molécula?",
+      "esperado": {
+        "respuesta": "12 σ y 2 π"
+      }
+    },
+    {
+      "id": "sigma-pi-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "carbono-enlaces",
+        "tipo": "sigma-pi"
+      },
+      "problema": "La fórmula semidesarrollada de un hidrocarburo es CH₂=CH–CH=CH₂. ¿Cuántos enlaces σ y cuántos enlaces π tiene su molécula?",
+      "esperado": {
+        "respuesta": "9 σ y 2 π"
+      }
+    },
+    {
+      "id": "semi-molecular-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "formulas-cadenas",
+        "tipo": "semi-molecular"
+      },
+      "problema": "La fórmula semidesarrollada de un alcano es CH₃–CH₂–CH(CH₂–CH₃)–CH₂–CH₃. ¿Cuál es su fórmula molecular?",
+      "esperado": {
+        "respuesta": "C₇H₁₆"
+      }
+    },
+    {
+      "id": "semi-molecular-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "formulas-cadenas",
+        "tipo": "semi-molecular"
+      },
+      "problema": "La fórmula semidesarrollada de un alcano es CH₃–C(CH₃)₂–CH₂–CH₃. ¿Cuál es su fórmula molecular?",
+      "esperado": {
+        "respuesta": "C₆H₁₄"
+      }
+    },
+    {
+      "id": "anillo-formula-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "formulas-cadenas",
+        "tipo": "anillo-formula"
+      },
+      "problema": "Un hidrocarburo de 7 carbonos tiene un anillo con dos enlaces dobles; los demás son simples. ¿Cuál es su fórmula molecular?",
+      "esperado": {
+        "respuesta": "C₇H₁₀"
+      }
+    },
+    {
+      "id": "anillo-formula-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "formulas-cadenas",
+        "tipo": "anillo-formula"
+      },
+      "problema": "Un hidrocarburo de 7 carbonos tiene dos anillos y solo enlaces simples. ¿Cuál es su fórmula molecular?",
+      "esperado": {
+        "respuesta": "C₇H₁₂"
+      }
+    },
+    {
+      "id": "faltan-h-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "formulas-cadenas",
+        "tipo": "faltan-h"
+      },
+      "problema": "Un hidrocarburo tiene la fórmula C₉H₁₂, tiene dos anillos y no lleva enlaces triples. ¿Cuántos enlaces dobles tiene su molécula?",
+      "esperado": {
+        "respuesta": "2 dobles"
+      }
+    },
+    {
+      "id": "faltan-h-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "formulas-cadenas",
+        "tipo": "faltan-h"
+      },
+      "problema": "Un hidrocarburo tiene la fórmula C₁₀H₁₆, tiene dos anillos y no lleva enlaces triples. ¿Cuántos enlaces dobles tiene su molécula?",
+      "esperado": {
+        "respuesta": "1 doble"
+      }
+    },
+    {
+      "id": "cual-aromatico-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "aromaticos",
+        "tipo": "cual-aromatico"
+      },
+      "problema": "Estos hidrocarburos se parecen. ¿Cuál de ellos es aromático?",
+      "esperado": {
+        "respuesta": "El propilbenceno: C₆H₅–CH₂–CH₂–CH₃"
+      }
+    },
+    {
+      "id": "cual-aromatico-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "aromaticos",
+        "tipo": "cual-aromatico"
+      },
+      "problema": "Estos hidrocarburos se parecen. ¿Cuál de ellos es aromático?",
+      "esperado": {
+        "respuesta": "El etilbenceno: C₆H₅–CH₂–CH₃"
+      }
+    },
+    {
+      "id": "electrones-pi-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "aromaticos",
+        "tipo": "electrones-pi"
+      },
+      "problema": "El fenilacetileno, C₆H₅–C≡CH, se dibuja con un anillo de benceno, con tres dobles, y un triple en la cadena. ¿Cuántos electrones π tiene su molécula?",
+      "esperado": {
+        "respuesta": "10 electrones π"
+      }
+    },
+    {
+      "id": "electrones-pi-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "aromaticos",
+        "tipo": "electrones-pi"
+      },
+      "problema": "El estireno, C₆H₅–CH=CH₂, se dibuja con un anillo de benceno, con tres dobles, y un doble en la cadena. ¿Cuántos electrones π tiene su molécula?",
+      "esperado": {
+        "respuesta": "8 electrones π"
+      }
+    },
+    {
+      "id": "conteo-aromatico-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "aromaticos",
+        "tipo": "conteo-aromatico"
+      },
+      "problema": "El propilbenceno es C₆H₅–CH₂–CH₂–CH₃. ¿Cuántos carbonos sp² y cuántos enlaces C–H tiene su molécula?",
+      "esperado": {
+        "respuesta": "6 carbonos sp² y 12 enlaces C–H"
+      }
+    },
+    {
+      "id": "conteo-aromatico-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "aromaticos",
+        "tipo": "conteo-aromatico"
+      },
+      "problema": "El tolueno es C₆H₅–CH₃. ¿Cuántos carbonos sp² y cuántos enlaces C–H tiene su molécula?",
+      "esperado": {
+        "respuesta": "6 carbonos sp² y 8 enlaces C–H"
+      }
+    },
+    {
+      "id": "cual-isomero-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "isomeros-estructurales",
+        "tipo": "cual-isomero"
+      },
+      "problema": "Un hidrocarburo es CH₂=CH–CH₂–CH₃. ¿Cuál de estas estructuras es un isómero suyo?",
+      "esperado": {
+        "respuesta": "CH₃–CH=CH–CH₃"
+      }
+    },
+    {
+      "id": "cual-isomero-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "isomeros-estructurales",
+        "tipo": "cual-isomero"
+      },
+      "problema": "Un hidrocarburo es CH₃–CH₂–CH₂–CH₂–CH₃. ¿Cuál de estas estructuras es un isómero suyo?",
+      "esperado": {
+        "respuesta": "CH₃–C(CH₃)₂–CH₃"
+      }
+    },
+    {
+      "id": "nombre-cadena-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "isomeros-estructurales",
+        "tipo": "nombre-cadena"
+      },
+      "problema": "La fórmula semidesarrollada de un hidrocarburo es CH₃–CH₂–CH=CH–CH₃. ¿Cuál es su nombre?",
+      "esperado": {
+        "respuesta": "pent-2-eno"
+      }
+    },
+    {
+      "id": "nombre-cadena-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "isomeros-estructurales",
+        "tipo": "nombre-cadena"
+      },
+      "problema": "La fórmula semidesarrollada de un hidrocarburo es CH₃–CH(CH₂–CH₃)–CH₂–CH₃. ¿Cuál es su nombre?",
+      "esperado": {
+        "respuesta": "3-metilpentano"
+      }
+    },
+    {
+      "id": "isomero-por-nombre-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "isomeros-estructurales",
+        "tipo": "isomero-por-nombre"
+      },
+      "problema": "Se busca un isómero del hex-1-eno. ¿Cuál de estos compuestos lo es?",
+      "esperado": {
+        "respuesta": "ciclohexano"
+      }
+    },
+    {
+      "id": "isomero-por-nombre-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "isomeros-estructurales",
+        "tipo": "isomero-por-nombre"
+      },
+      "problema": "Se busca un isómero del 3-metilhexano. ¿Cuál de estos compuestos lo es?",
+      "esperado": {
+        "respuesta": "2-metilhexano"
+      }
+    },
+    {
+      "id": "revisa-doble-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "cis-trans-optica",
+        "tipo": "revisa-doble"
+      },
+      "problema": "El 1,1-dicloroeteno es CCl₂=CH₂. ¿Tiene isómeros cis y trans?",
+      "esperado": {
+        "respuesta": "No: un carbono del doble lleva dos grupos iguales"
+      }
+    },
+    {
+      "id": "revisa-doble-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "cis-trans-optica",
+        "tipo": "revisa-doble"
+      },
+      "problema": "El pent-2-eno es CH₃–CH=CH–CH₂–CH₃. ¿Tiene isómeros cis y trans?",
+      "esperado": {
+        "respuesta": "Sí: cada carbono del doble lleva dos grupos distintos"
+      }
+    },
+    {
+      "id": "cual-cis-trans-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "cis-trans-optica",
+        "tipo": "cual-cis-trans"
+      },
+      "problema": "Entre estos compuestos, uno solo existe como cis y como trans. ¿Cuál es?",
+      "esperado": {
+        "respuesta": "CH₃–CH=CH–CH(CH₃)–CH₃"
+      }
+    },
+    {
+      "id": "cual-cis-trans-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "cis-trans-optica",
+        "tipo": "cual-cis-trans"
+      },
+      "problema": "Entre estos compuestos, uno solo existe como cis y como trans. ¿Cuál es?",
+      "esperado": {
+        "respuesta": "CHCl=CHCl"
+      }
+    },
+    {
+      "id": "carbono-quiral-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "cis-trans-optica",
+        "tipo": "carbono-quiral"
+      },
+      "problema": "Entre estos compuestos, uno solo tiene un carbono quiral. ¿Cuál es?",
+      "esperado": {
+        "respuesta": "CH₃–CHCl–CH₂–CH₂–CH₃"
+      }
+    },
+    {
+      "id": "carbono-quiral-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "cis-trans-optica",
+        "tipo": "carbono-quiral"
+      },
+      "problema": "Entre estos compuestos, uno solo tiene un carbono quiral. ¿Cuál es?",
+      "esperado": {
+        "respuesta": "CH₃–CHBr–CH₂–CH₃"
+      }
+    },
+    {
+      "id": "tipo-reaccion-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "reacciones-organicas",
+        "tipo": "tipo-reaccion"
+      },
+      "problema": "Observa la reacción: CH₃–CH(OH)–CH₃ → CH₂=CH–CH₃ + H₂O. ¿Qué tipo de reacción es?",
+      "esperado": {
+        "respuesta": "Eliminación"
+      }
+    },
+    {
+      "id": "tipo-reaccion-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "reacciones-organicas",
+        "tipo": "tipo-reaccion"
+      },
+      "problema": "Observa la reacción: CH₃–CH₂Br + KOH → CH₂=CH₂ + KBr + H₂O. ¿Qué tipo de reacción es?",
+      "esperado": {
+        "respuesta": "Eliminación"
+      }
+    },
+    {
+      "id": "producto-adicion-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "reacciones-organicas",
+        "tipo": "producto-adicion"
+      },
+      "problema": "El hex-3-eno, C₆H₁₂, tiene un enlace doble. Reacciona con Br₂ por adición. ¿Cuál es la fórmula molecular del producto?",
+      "esperado": {
+        "respuesta": "C₆H₁₂Br₂"
+      }
+    },
+    {
+      "id": "producto-adicion-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "reacciones-organicas",
+        "tipo": "producto-adicion"
+      },
+      "problema": "El propeno, C₃H₆, tiene un enlace doble. Reacciona con Cl₂ por adición. ¿Cuál es la fórmula molecular del producto?",
+      "esperado": {
+        "respuesta": "C₃H₆Cl₂"
+      }
+    },
+    {
+      "id": "moles-h2-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "reacciones-organicas",
+        "tipo": "moles-h2"
+      },
+      "problema": "Se hidrogenan por completo 2 mol de CH≡C–C≡CH: todos sus enlaces entre carbonos quedan simples. ¿Cuántos moles de H₂ se consumen?",
+      "esperado": {
+        "respuesta": "8 mol de H₂"
+      }
+    },
+    {
+      "id": "moles-h2-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "reacciones-organicas",
+        "tipo": "moles-h2"
+      },
+      "problema": "Se hidrogenan por completo 2 mol de CH₃–C≡CH: todos sus enlaces entre carbonos quedan simples. ¿Cuántos moles de H₂ se consumen?",
+      "esperado": {
+        "respuesta": "4 mol de H₂"
+      }
+    },
+    {
+      "id": "combustion-o2-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "reacciones-organicas",
+        "tipo": "combustion-o2"
+      },
+      "problema": "El etino, C₂H₂, se quema por completo. Se tiene 1 mol. ¿Cuántos moles de O₂ se consumen?",
+      "esperado": {
+        "respuesta": "2,5 mol de O₂"
+      }
+    },
+    {
+      "id": "combustion-o2-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "reacciones-organicas",
+        "tipo": "combustion-o2"
+      },
+      "problema": "El eteno, C₂H₄, se quema por completo. Se tiene 1 mol. ¿Cuántos moles de O₂ se consumen?",
+      "esperado": {
+        "respuesta": "3 mol de O₂"
+      }
+    }
+  ]
+}

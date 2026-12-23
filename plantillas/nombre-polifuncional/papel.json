@@ -4,6 +4,7 @@
   "problemas": [
     {
       "id": "p1",
+      "unidades": ["quimica.funciones-organicas"],
       "nivel": "básico",
       "enunciado": "Escribe el nombre IUPAC de CH₃–CH(OH)–CH₂–CH₂–COOH.",
       "respuesta": "ácido 4-hidroxipentanoico",
@@ -17,6 +18,7 @@
     },
     {
       "id": "p2",
+      "unidades": ["quimica.funciones-organicas"],
       "nivel": "básico",
       "enunciado": "Escribe el nombre IUPAC de CH₃–CO–CH₂–CH(OH)–CH₂–CH₃. ¿Por qué no se llama «4-oxohexan-2-ol»?",
       "respuesta": "4-hidroxihexan-2-ona. No es «4-oxohexan-2-ol» porque la cetona tiene más prioridad que el alcohol: da el sufijo -ona y el –OH va como prefijo.",
@@ -30,6 +32,7 @@
     },
     {
       "id": "p3",
+      "unidades": ["quimica.funciones-organicas"],
       "nivel": "intermedio",
       "enunciado": "Una molécula tiene la fórmula HOOC–CH₂–CH(COOH)–CH(OH)–CH₂–COOH. a) ¿Cuántos carbonos tiene su cadena principal? b) Escribe su nombre IUPAC.",
       "respuesta": "a) 4 carbonos. b) ácido 3-hidroxibutano-1,2,4-tricarboxílico.",
@@ -46,6 +49,7 @@
     },
     {
       "id": "p4",
+      "unidades": ["quimica.funciones-organicas"],
       "nivel": "avanzado",
       "enunciado": "Escribe el nombre IUPAC de HOCH₂–CH₂–C≡C–CH=CH–CH(OH)–CH₃. Un compañero numeró desde la derecha «para que el doble enlace tenga el número más bajo». ¿Qué nombre escribió y por qué está mal?",
       "respuesta": "oct-5-en-3-ino-1,7-diol. El compañero escribió oct-3-en-5-ino-2,8-diol: está mal porque primero se numera para el grupo principal (los –OH: 1,7 es menor que 2,8); los enlaces múltiples deciden solo si los –OH empatan.",
@@ -60,6 +64,7 @@
     },
     {
       "id": "p5",
+      "unidades": ["quimica.biomoleculas-y-productos-naturales"],
       "nivel": "intermedio",
       "enunciado": "Un azúcar del ADN, en su forma abierta, es OHC–CH₂–CH(OH)–CH(OH)–CH₂OH. Escribe su nombre IUPAC como polihidroxialdehído (sin estereoquímica).",
       "respuesta": "3,4,5-trihidroxipentanal",
@@ -73,6 +78,7 @@
     },
     {
       "id": "p6",
+      "unidades": ["quimica.funciones-organicas"],
       "nivel": "intermedio",
       "enunciado": "Escribe el nombre IUPAC del aminoácido HOOC–CH(NH₂)–CH₂–CH₂–C₆H₅. ¿Por qué el sustituyente se llama fenil y no bencil?",
       "respuesta": "ácido 2-amino-4-fenilbutanoico. Es fenil porque es C₆H₅– solo; bencil sería C₆H₅–CH₂–, y aquí ese CH₂ ya es parte de la cadena.",
@@ -86,6 +92,7 @@
     },
     {
       "id": "p7",
+      "unidades": ["quimica.funciones-organicas"],
       "nivel": "intermedio",
       "enunciado": "Un anillo de benceno se escribe C(COOH)=CH–CH=C(OH)–CH=C(CH₃)– (el último C se une al primero). Escribe el nombre IUPAC del ácido.",
       "respuesta": "ácido 4-hidroxi-2-metilbenzoico",
@@ -99,6 +106,7 @@
     },
     {
       "id": "p8",
+      "unidades": ["quimica.funciones-organicas"],
       "nivel": "básico",
       "enunciado": "a) ¿Qué clase de amina es (CH₃)₂CH–NH–CH₃? b) El éster CH₃–CH₂–COO–CH₂–CH(CH₃)₂, ¿de qué ácido y de qué alcohol se obtiene?",
       "respuesta": "a) Amina secundaria. b) Del ácido propanoico y del 2-metilpropan-1-ol.",
@@ -114,6 +122,7 @@
     },
     {
       "id": "p9",
+      "unidades": ["quimica.funciones-organicas"],
       "nivel": "intermedio",
       "enunciado": "En la secuencia butano → butan-1-ol → butanal → ácido butanoico, el carbono del extremo se oxida. Da su número de oxidación y su hibridación en cada compuesto.",
       "respuesta": "butano −3 y sp³; butan-1-ol −1 y sp³; butanal +1 y sp²; ácido butanoico +3 y sp².",
@@ -132,6 +141,7 @@
     },
     {
       "id": "p10",
+      "unidades": ["quimica.funciones-organicas"],
       "nivel": "avanzado",
       "enunciado": "Escribe el nombre IUPAC de HOOC–CH(CH₃)–CH(CH₂–CH₃)–CH₃. Ojo: la línea escrita no tiene por qué ser la cadena principal.",
       "respuesta": "ácido 2,3-dimetilpentanoico",

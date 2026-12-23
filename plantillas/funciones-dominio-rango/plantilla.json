@@ -6,6 +6,7 @@
     "algebra.funciones",
     "algebra.exponenciales-y-logaritmos"
   ],
+  "rehacer": ["algebra.funciones", "algebra.exponenciales-y-logaritmos"],
   "estado": "borrador",
   "version": "0.2.0",
   "generador": "generador.js",

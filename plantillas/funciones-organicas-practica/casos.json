@@ -1,0 +1,221 @@
+{
+  "nota": "Respuestas escritas a mano leyendo cada enunciado, sin usar el motor.",
+  "casos": [
+    {
+      "id": "familia-oxigeno-1",
+      "semilla": "caso-familia-oxigeno",
+      "entrada": {
+        "idea": "alcohol-fenol-eter",
+        "tipo": "familia-oxigeno"
+      },
+      "problema": "Esta es la fórmula de un compuesto: HO–C₆H₄–CH₃. ¿A qué familia pertenece?",
+      "esperado": {
+        "respuesta": "Fenol"
+      }
+    },
+    {
+      "id": "clase-alcohol-1",
+      "semilla": "caso-clase-alcohol",
+      "entrada": {
+        "idea": "alcohol-fenol-eter",
+        "tipo": "clase-alcohol"
+      },
+      "problema": "Este alcohol es CH₃–CH₂–OH. ¿De qué clase es?",
+      "esperado": {
+        "respuesta": "Alcohol primario"
+      }
+    },
+    {
+      "id": "cuenta-o-1",
+      "semilla": "caso-cuenta-o-11",
+      "entrada": {
+        "idea": "alcohol-fenol-eter",
+        "tipo": "cuenta-o"
+      },
+      "problema": "Este compuesto tiene varios oxígenos: HO–C₆H₄–O–CH₃. ¿Cuántos grupos de cada tipo tiene?",
+      "esperado": {
+        "respuesta": "alcohol: 0 · fenol: 1 · éter: 1"
+      }
+    },
+    {
+      "id": "cual-carbonilo-1",
+      "semilla": "caso-cual-carbonilo",
+      "entrada": {
+        "idea": "aldehido-cetona",
+        "tipo": "cual-carbonilo"
+      },
+      "problema": "Un compuesto tiene la fórmula CH₃–CH(CH₃)–CHO. ¿A qué familia pertenece?",
+      "esperado": {
+        "respuesta": "Aldehído"
+      }
+    },
+    {
+      "id": "formula-de-nombre-1",
+      "semilla": "caso-formula-de-nombre",
+      "entrada": {
+        "idea": "aldehido-cetona",
+        "tipo": "formula-de-nombre"
+      },
+      "problema": "Se quiere escribir la semidesarrollada de pentanal. ¿Cuál es?",
+      "esperado": {
+        "respuesta": "CH₃–CH₂–CH₂–CH₂–CHO"
+      }
+    },
+    {
+      "id": "molecular-carbonilo-1",
+      "semilla": "caso-molecular-carbonilo",
+      "entrada": {
+        "idea": "aldehido-cetona",
+        "tipo": "molecular-carbonilo"
+      },
+      "problema": "Se trata de etanal. ¿Cuál es su fórmula molecular?",
+      "esperado": {
+        "respuesta": "C₂H₄O"
+      }
+    },
+    {
+      "id": "acido-o-ester-1",
+      "semilla": "caso-acido-o-ester",
+      "entrada": {
+        "idea": "acido-ester",
+        "tipo": "acido-o-ester"
+      },
+      "problema": "Una etiqueta de laboratorio muestra C₆H₅–COO–CH₃. ¿A qué familia pertenece ese compuesto?",
+      "esperado": {
+        "respuesta": "Éster"
+      }
+    },
+    {
+      "id": "nombre-ester-1",
+      "semilla": "caso-nombre-ester",
+      "entrada": {
+        "idea": "acido-ester",
+        "tipo": "nombre-ester"
+      },
+      "problema": "El ácido propanoico reacciona con etanol en medio ácido y se forma un éster. ¿Cómo se llama el éster?",
+      "esperado": {
+        "respuesta": "propanoato de etilo"
+      }
+    },
+    {
+      "id": "partes-ester-1",
+      "semilla": "caso-partes-ester",
+      "entrada": {
+        "idea": "acido-ester",
+        "tipo": "partes-ester"
+      },
+      "problema": "Un éster tiene la fórmula CH₃–CH₂–COO–CH₃. ¿De qué ácido y de qué alcohol se obtiene?",
+      "esperado": {
+        "respuesta": "ácido propanoico y metanol"
+      }
+    },
+    {
+      "id": "familia-nitrogeno-1",
+      "semilla": "caso-familia-nitrogeno",
+      "entrada": {
+        "idea": "amina-amida-nitrilo",
+        "tipo": "familia-nitrogeno"
+      },
+      "problema": "Un compuesto con nitrógeno es CH₃–CONH₂. ¿A qué familia pertenece?",
+      "esperado": {
+        "respuesta": "Amida"
+      }
+    },
+    {
+      "id": "clase-amina-1",
+      "semilla": "caso-clase-amina",
+      "entrada": {
+        "idea": "amina-amida-nitrilo",
+        "tipo": "clase-amina"
+      },
+      "problema": "Una amina tiene la fórmula CH₃–CH(NH₂)–CH₃. ¿De qué clase es?",
+      "esperado": {
+        "respuesta": "Amina primaria"
+      }
+    },
+    {
+      "id": "cuenta-n-1",
+      "semilla": "caso-cuenta-n-11",
+      "entrada": {
+        "idea": "amina-amida-nitrilo",
+        "tipo": "cuenta-n"
+      },
+      "problema": "Un compuesto con varios nitrógenos es NH₂–CH₂–CONH₂. ¿Cuántos grupos de cada tipo tiene?",
+      "esperado": {
+        "respuesta": "amina: 1 · amida: 1 · nitrilo: 0"
+      }
+    },
+    {
+      "id": "par-isomeros-1",
+      "semilla": "caso-par-isomeros-6",
+      "entrada": {
+        "idea": "isomeria-funcion",
+        "tipo": "par-isomeros"
+      },
+      "problema": "Se comparan cuatro pares de compuestos. ¿Cuál par es de isómeros de función?",
+      "esperado": {
+        "respuesta": "CH₃–CH₂–COOH  y  CH₃–COO–CH₃"
+      }
+    },
+    {
+      "id": "tipo-isomeria-1",
+      "semilla": "caso-tipo-isomeria",
+      "entrada": {
+        "idea": "isomeria-funcion",
+        "tipo": "tipo-isomeria"
+      },
+      "problema": "Los compuestos son CH₃–CH₂–CH₂–COOH y CH₃–CH(CH₃)–COOH. ¿Qué relación hay entre ellos?",
+      "esperado": {
+        "respuesta": "Isómeros de cadena"
+      }
+    },
+    {
+      "id": "isomero-de-1",
+      "semilla": "caso-isomero-de",
+      "entrada": {
+        "idea": "isomeria-funcion",
+        "tipo": "isomero-de"
+      },
+      "problema": "Se busca un isómero de función de CH₃–CH₂–OH. ¿Cuál es?",
+      "esperado": {
+        "respuesta": "CH₃–O–CH₃"
+      }
+    },
+    {
+      "id": "nombre-alcohol-1",
+      "semilla": "caso-nombre-alcohol",
+      "entrada": {
+        "idea": "nombrar-monofuncional",
+        "tipo": "nombre-alcohol"
+      },
+      "problema": "Este alcohol es CH₃–CH(OH)–CH₃. ¿Cuál es su nombre IUPAC?",
+      "esperado": {
+        "respuesta": "propan-2-ol"
+      }
+    },
+    {
+      "id": "nombre-funcion-1",
+      "semilla": "caso-nombre-funcion",
+      "entrada": {
+        "idea": "nombrar-monofuncional",
+        "tipo": "nombre-funcion"
+      },
+      "problema": "Este compuesto es CH₃–CH₂–CH₂–CH₂–COOH. ¿Cuál es su nombre IUPAC?",
+      "esperado": {
+        "respuesta": "ácido pentanoico"
+      }
+    },
+    {
+      "id": "nombre-ramificado-1",
+      "semilla": "caso-nombre-ramificado-5",
+      "entrada": {
+        "idea": "nombrar-monofuncional",
+        "tipo": "nombre-ramificado"
+      },
+      "problema": "Nombra este alcohol ramificado: CH₃–C(CH₃)(OH)–CH₂–CH₃. ¿Cuál es su nombre IUPAC?",
+      "esperado": {
+        "respuesta": "2-metilbutan-2-ol"
+      }
+    }
+  ]
+}

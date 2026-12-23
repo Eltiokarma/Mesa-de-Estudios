@@ -1,0 +1,22 @@
+{
+  "id": "funciones-practica",
+  "titulo": "Funciones y sus gráficas",
+  "formato": "predicciones",
+  "unidades": [
+    "algebra.funciones"
+  ],
+  "temas": [
+    "Dominio y rango",
+    "Funciones lineal y cuadrática",
+    "Valor absoluto, raíz cuadrada, signo y máximo entero",
+    "Operaciones y composición de funciones",
+    "Traslaciones y reflexiones de gráficas",
+    "Gráfica de una función polinomial"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

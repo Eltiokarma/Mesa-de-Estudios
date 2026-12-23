@@ -163,9 +163,75 @@
       valores: v => ({ k: +v.k === 3 ? 4 : 1 }), retos: { 0: 1 } })) cambio = true;
     if (mesaRetirada(est, { marca: 'mesaAmistadTFC', unidad: 'razonamiento-verbal.textos-filosoficos-y-cientificos', de: 'amistad', a: 'amigo',
       valores: () => ({ k: 1 }) })) cambio = true;
+    // Mesas 1 a 6 (22 dic 2026): en Rutas y visualización espacial salió «La caja que se estira» (`caja-que-crece`); sus
+    // casos pasan a «La caja que gira» (`caja-que-gira`), que ahora llega a las mismas medidas (4 × 3 × 2): la caja
+    // guardada es la misma caja, con la primera ruta (k = 1). Los retos son otros: no se pasa ninguno.
+    if (mesaRetirada(est, { marca: 'mesaCajaRutasRM', unidad: 'razonamiento-matematico.rutas-y-visualizacion-espacial', de: 'caja-que-crece', a: 'caja-que-gira',
+      valores: v => { const e = (x, max) => Math.max(1, Math.min(max, Math.round(+x) || 1)); return { a: e(v.a, 4), b: e(v.b, 3), c: e(v.c, 2), k: 1 }; } })) cambio = true;
+    if (juegosCambiados(est)) cambio = true;
+    return cambio;
+  }
+  // 23 dic 2026: juegos de una idea que siguen con su id pero con otros controles (la unidad se rehízo). Un caso guardado
+  // con los controles viejos dejaba de verse, o abría con un valor que ya no existe. Aquí cada idea dice cómo se lee un
+  // caso viejo en el juego nuevo, o { mesa, valores } si solo una mesa libre lo muestra tal cual; devuelve null si el caso ya es del juego nuevo. Los
+  // valores de antes quedan en `valoresAntes`: nada se borra. No lleva marca: aplicarla otra vez no cambia nada.
+  const entre = (v, a, b, si) => { const n = v === undefined || v === null || v === '' ? NaN : +v; return Number.isFinite(n) ? Math.max(a, Math.min(b, n)) : si; };
+  const JUEGOS_CAMBIADOS = {
+    'aritmetica.estadistica': {
+      graficos: v => (v.p !== undefined ? null : { mesa: 'cuatro-barras', valores: { f0: entre(v.c, 2, 14, 8), f1: 5, f2: 3, f3: 4 } }),   // las cuatro barras de antes
+      centrales: v => (v.orden !== undefined ? null : v.u > 20 ? { mesa: 'cinco-datos', valores: { x1: 2, x2: 4, x3: 4, x4: 9, x5: entre(v.u, 1, 30, 5) } }
+        : { u: entre(v.u, 1, 20, 5), orden: 'no' }),
+      dispersion: v => (v.b !== undefined ? null : { a: entre(v.a, 0, 8, 6), b: entre(v.a, 0, 8, 6) / 2 }),   // los de adentro estaban a la mitad
+    },
+    'algebra.exponenciales-y-logaritmos': {
+      // El punto rotulado era (b; 1). La base 1/2 salió: (1/2; 1) en ella es (1/2; −1) en base 2.
+      logaritmica: v => (v.y !== undefined ? null : v.b === '1/2' ? { b: '2', y: -1 } : { b: v.b === '3' ? '3' : '2', y: 1 }),
+      // Las bases eran los números 2 y 3; ahora son textos. Sin esto, «Abrir» devolvía la base 3 a la 2.
+      inecuaciones: v => (typeof v.b !== 'number' ? null : { b: String(v.b), c: entre(v.c, -1, 2, 1) }),
+    },
+    'aritmetica.analisis-combinatorio': {
+      variaciones: v => { const w = { n: entre(v.n, 4, 7, 4), r: entre(v.r, 1, 4, 2) }; return w.n === v.n && w.r === v.r ? null
+        : { mesa: 'casilleros-libres', valores: { n: entre(v.n, 2, 10, 5), r: entre(v.r, 1, 6, 2), rep: 'no' } }; },
+      circular: v => (v.orden !== undefined ? null : { orden: 'BCD', g: 1 }),   // la misma ronda, girada
+      repeticion: v => (v.a !== undefined ? null
+        : Object.assign({ num: 'no' }, { ANA: { a: 2, l: 1 }, OSO: { a: 2, l: 1 }, CASA: { a: 2, l: 1 }, PAPA: { a: 2, l: 2 }, LOLA: { a: 1, l: 2 } }[v.p] || { a: 1, l: 1 })),
+      combinaciones: v => { const w = { n: entre(v.n, 4, 6, 4), r: entre(v.r, 1, 4, 2) }; return w.n === v.n && w.r === v.r ? null
+        : { mesa: 'grupos-ordenes', valores: { n: entre(v.n, 1, 8, 4), r: entre(v.r, 0, 8, 2) } }; },
+    },
+    'geometria.geometria-analitica': {
+      'distancia-y-division': v => (v.t !== undefined ? null : { mesa: 'reparto-libre', valores: { ax: -4, ay: -2, bx: 4, by: 4, m: +String(v.raz || '1:1').split(':')[0], k: +String(v.raz || '1:1').split(':')[1] } }),
+      // Con bx = −2 la recta era vertical, por A(−2; −1); el juego nuevo ya no la permite.
+      'pendiente-y-recta': v => (v.bx === undefined || v.bx >= -1 ? null : { mesa: 'recta-y-punto', valores: { ax: -2, ay: -1, bx: -2, by: +v.by === -1 ? 0 : entre(v.by, -4, 4, 3), px: -1, py: 3 } }),
+      // La recta era 3x + 4y − 12 = 0, por (0; 3) y (4; 0), y lo que se guardaba era el punto P.
+      'distancia-punto-recta': v => (v.q !== undefined ? null : { mesa: 'recta-y-punto', valores: { ax: 0, ay: 3, bx: 4, by: 0, px: entre(v.x, -5, 5, -2), py: entre(v.y, -4, 4, -2) } }),
+      parabola: v => (v.p === undefined || v.p <= 1.5 ? null : { p: 1.5, t: entre(v.t, -4, 4, 2) }),
+      elipse: v => (v.c !== undefined ? null : { mesa: 'elipse-libre', valores: { a: 5, b: 3, t: entre(v.t, 0, 345, 60) } }),   // c era 4
+    },
+  };
+  function juegosCambiados(est) {
+    let cambio = false;
+    for (const c of Array.isArray(est.coleccion) ? est.coleccion : []) {
+      const de = c && JUEGOS_CAMBIADOS[c.unidad], idea = de && String(c.mesa || '').replace(/^juego-/, '');
+      if (!de || !Object.prototype.hasOwnProperty.call(de, idea) || !c.valores || typeof c.valores !== 'object') continue;
+      const w = de[idea](c.valores);
+      if (!w) continue;
+      if (c.valoresAntes === undefined) c.valoresAntes = c.valores;
+      // Si el juego nuevo no puede mostrar el caso y una mesa libre sí, el caso se muda a esa mesa.
+      if (w.mesa) { c.mesaAntes = c.mesa; c.mesa = w.mesa; c.valores = w.valores; } else c.valores = w;
+      cambio = true;
+    }
     return cambio;
   }
   const REHECHAS_E6 = [
+    // Tanda B1 (22 dic): Estadística conservó sus seis ids, los seis con otra Predice, sin sumar ideas
+    // (docs/tanda-b1/propuesta-aritmetica.md): «Ya la estudié» no se toca.
+    { u: 'aritmetica.estadistica', p: 'prediccionED',
+      cambian: ['tabla-frecuencias', 'graficos', 'centrales', 'ponderada', 'cuartiles', 'dispersion'] },
+    // Tanda B2 (23 dic): Análisis combinatorio conservó sus cinco ids, los cinco con otra Predice, y sumó restricciones
+    // (docs/tanda-b2/propuesta-aritmetica.md). Quien terminó las cinco de antes conserva «Ya la estudié».
+    { u: 'aritmetica.analisis-combinatorio', p: 'prediccionCB', e: 'estudiadaCB',
+      cambian: ['principios', 'variaciones', 'circular', 'repeticion', 'combinaciones'],
+      antes: ['principios', 'variaciones', 'circular', 'repeticion', 'combinaciones'] },
     // Etapa 14 (3 dic): Inferencias conservó necesaria-probable, implicito e intencion-global, los tres con otra
     // Predice, y sumó dicho-o-inferido (docs/etapa14/propuesta-razonamiento-verbal.md, decisión 1). Quien terminó las
     // tres de antes conserva «Ya la estudié»; la nueva le queda por hacer.
@@ -843,5 +909,5 @@
     return true;
   }
 
-  return { NIVELES, MIN_AYUDA, MIN_SOLO, indice, nivel, estudiadas, teoriaCompleta, migrar, juegosGuardados, esCasoDeJuego };
+  return { NIVELES, MIN_AYUDA, MIN_SOLO, indice, nivel, estudiadas, teoriaCompleta, migrar, juegosGuardados, esCasoDeJuego, JUEGOS_CAMBIADOS };
 });

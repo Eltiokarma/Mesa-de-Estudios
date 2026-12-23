@@ -162,7 +162,9 @@
        "/nucleo/kit/piezas/fis-fuerzas.js",
        "/plantillas/vectores/motor.js",
        "/nucleo/fisica3d.js",
-       "/nucleo/kit/piezas/fis-espacio-3d.js"
+       "/nucleo/kit/piezas/fis-espacio-3d.js",
+       "/nucleo/vectores3d.js",
+       "/nucleo/kit/piezas/fis-vectores-3d.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -171,7 +173,7 @@
        "resultante": "Suma de vectores",
        "productos": "Productos"
       },
-      "terminos": 42
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/fisica/vectores.js"
     },
@@ -228,7 +230,7 @@
        "encuentro": "Encuentros y alcances",
        "velocidad-relativa": "Velocidad relativa"
       },
-      "terminos": 31
+      "terminos": 32
      },
      "apertura": "/contenido/aperturas/fisica/movimiento-rectilineo.js"
     },
@@ -285,7 +287,7 @@
        "caida-reposo": "Caída libre desde el reposo",
        "caida-libre": "Lanzamiento vertical"
       },
-      "terminos": 43
+      "terminos": 44
      },
      "apertura": "/contenido/aperturas/fisica/mruv-y-caida-libre.js"
     },
@@ -325,7 +327,9 @@
        "/nucleo/kit/piezas/ejes.js",
        "/plantillas/tiro-parabolico/motor.js",
        "/nucleo/fisica3d.js",
-       "/nucleo/kit/piezas/fis-espacio-3d.js"
+       "/nucleo/kit/piezas/fis-espacio-3d.js",
+       "/nucleo/tiro3d.js",
+       "/nucleo/kit/piezas/fis-patio-3d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -396,7 +400,7 @@
        "mcuv": "MCUV: el giro que acelera",
        "dos-aceleraciones": "Aceleración tangencial y total"
       },
-      "terminos": 37
+      "terminos": 38
      },
      "apertura": "/contenido/aperturas/fisica/movimiento-circular.js"
     },
@@ -605,7 +609,9 @@
       "archivo": "/contenido/teoria/fisica/trabajo-y-energia.js",
       "requiere": [
        "/nucleo/kit/piezas/fis-estatica.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/ejes.js",
+       "/plantillas/energia/motor.js",
+       "/nucleo/kit/piezas/fis-pista-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -616,7 +622,7 @@
        "energia-y-rozamiento": "Energía con rozamiento",
        "potencia-y-eficiencia": "Potencia y eficiencia"
       },
-      "terminos": 64
+      "terminos": 66
      },
      "apertura": "/contenido/aperturas/fisica/trabajo-y-energia.js"
     },
@@ -658,7 +664,9 @@
       "archivo": "/contenido/teoria/fisica/impulso-y-choques.js",
       "requiere": [
        "/nucleo/kit/piezas/fis-estatica.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/ejes.js",
+       "/plantillas/choques/motor.js",
+       "/nucleo/kit/piezas/fis-mesa-aire-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -669,7 +677,7 @@
        "restitucion": "Coeficiente de restitución",
        "centro-masa": "Centro de masa"
       },
-      "terminos": 58
+      "terminos": 61
      },
      "apertura": "/contenido/aperturas/fisica/impulso-y-choques.js"
     },
@@ -711,7 +719,10 @@
       "archivo": "/contenido/teoria/fisica/oscilaciones.js",
       "requiere": [
        "/nucleo/kit/piezas/fis-mas.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/ejes.js",
+       "/plantillas/mas/motor.js",
+       "/nucleo/osciladores3d.js",
+       "/nucleo/kit/piezas/fis-oscilador-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -722,7 +733,7 @@
        "pendulo": "Péndulo simple",
        "energia-mas": "Energía en el MAS"
       },
-      "terminos": 61
+      "terminos": 63
      }
     },
     {
@@ -772,7 +783,7 @@
        "ondas-estacionarias": "Solo caben medias ondas",
        "intensidad-decibeles": "Los decibeles no se suman"
       },
-      "terminos": 34
+      "terminos": 35
      }
     },
     {
@@ -811,7 +822,10 @@
      "teoria": {
       "archivo": "/contenido/teoria/fisica/fluidos.js",
       "requiere": [
-       "/nucleo/kit/piezas/fis-fluidos.js"
+       "/nucleo/kit/piezas/fis-fluidos.js",
+       "/plantillas/fluidos/motor.js",
+       "/nucleo/flotacion3d.js",
+       "/nucleo/kit/piezas/fis-flota-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -1029,7 +1043,10 @@
      "teoria": {
       "archivo": "/contenido/teoria/fisica/corriente-y-circuitos.js",
       "requiere": [
-       "/nucleo/kit/piezas/fis-electrico.js"
+       "/nucleo/kit/piezas/fis-electrico.js",
+       "/plantillas/circuitos-cc/motor.js",
+       "/nucleo/circuitos3d.js",
+       "/nucleo/kit/piezas/fis-tablero-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -1082,7 +1099,9 @@
        "/nucleo/kit/piezas/fis-iman.js",
        "/plantillas/magnetismo/motor.js",
        "/nucleo/fisica3d.js",
-       "/nucleo/kit/piezas/fis-espacio-3d.js"
+       "/nucleo/kit/piezas/fis-espacio-3d.js",
+       "/nucleo/campo3d.js",
+       "/nucleo/kit/piezas/fis-campo-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -1136,7 +1155,9 @@
        "/nucleo/kit/piezas/fis-espira.js",
        "/plantillas/induccion/motor.js",
        "/nucleo/fisica3d.js",
-       "/nucleo/kit/piezas/fis-espacio-3d.js"
+       "/nucleo/kit/piezas/fis-espacio-3d.js",
+       "/nucleo/induccion3d.js",
+       "/nucleo/kit/piezas/fis-induccion-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -1147,7 +1168,7 @@
        "generador": "Alterna: pico y eficaz",
        "transformador": "Las vueltas fijan el voltaje"
       },
-      "terminos": 37
+      "terminos": 39
      }
     },
     {
@@ -1240,7 +1261,9 @@
       "archivo": "/contenido/teoria/fisica/optica-geometrica.js",
       "requiere": [
        "/nucleo/kit/piezas/fis-interfaz.js",
-       "/nucleo/kit/piezas/fis-banco-optico.js"
+       "/nucleo/kit/piezas/fis-banco-optico.js",
+       "/nucleo/optica3d.js",
+       "/nucleo/kit/piezas/fis-optica-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -1286,7 +1309,8 @@
      ],
      "plantillas": [
       "fisica-moderna",
-      "relatividad"
+      "relatividad",
+      "fisica-moderna-practica"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/fisica/fisica-moderna.js",
@@ -1307,7 +1331,7 @@
        "relatividad": "Cada reloj mide su tiempo",
        "incertidumbre": "Ubicar más es saber menos"
       },
-      "terminos": 45
+      "terminos": 63
      }
     }
    ]
@@ -1534,7 +1558,10 @@
       "archivo": "/contenido/teoria/quimica/tabla-periodica.js",
       "requiere": [
        "/nucleo/kit/piezas/quim-tira.js",
-       "/nucleo/kit/piezas/quim-molecula.js"
+       "/nucleo/kit/piezas/quim-molecula.js",
+       "/plantillas/atomo-y-tabla/motor.js",
+       "/nucleo/periodica3d.js",
+       "/nucleo/kit/piezas/quim-tabla-3d.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -1543,7 +1570,7 @@
        "bloques-transicion": "Bloques y metales de transición",
        "metales-no-metales": "Metales, no metales y semimetales"
       },
-      "terminos": 44
+      "terminos": 49
      },
      "apertura": "/contenido/aperturas/quimica/tabla-periodica.js"
     },
@@ -1581,7 +1608,9 @@
       "requiere": [
        "/nucleo/kit/piezas/quim-tabla.js",
        "/nucleo/kit/piezas/quim-tira.js",
-       "/nucleo/kit/piezas/quim-molecula.js"
+       "/nucleo/kit/piezas/quim-molecula.js",
+       "/nucleo/tendencias3d.js",
+       "/nucleo/kit/piezas/quim-relieve-3d.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -1636,7 +1665,10 @@
        "/nucleo/kit/piezas/quim-particulas.js",
        "/nucleo/kit/piezas/quim-molecula.js",
        "/nucleo/kit/piezas/quim-enlace.js",
-       "/plantillas/enlace/motor.js"
+       "/plantillas/enlace/motor.js",
+       "/nucleo/enlace3d.js",
+       "/nucleo/kit/piezas/quim-red-3d.js",
+       "/nucleo/kit/piezas/quim-solido-3d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -1646,7 +1678,7 @@
        "dativo-excepciones": "Enlace dativo y excepciones al octeto",
        "resonancia": "Resonancia"
       },
-      "terminos": 56
+      "terminos": 57
      },
      "apertura": "/contenido/aperturas/quimica/enlace-quimico.js"
     },
@@ -1688,7 +1720,9 @@
        "/nucleo/kit/piezas/quim-molecula-3d.js",
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/quim-enlace.js",
-       "/plantillas/enlace/motor.js"
+       "/plantillas/enlace/motor.js",
+       "/nucleo/trepev3d.js",
+       "/nucleo/kit/piezas/quim-regiones-3d.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -1921,13 +1955,16 @@
       "requiere": [
        "/plantillas/balance-reacciones/motor.js",
        "/plantillas/mol-composicion/motor.js",
+       "/plantillas/limitante-particulas/motor.js",
+       "/nucleo/quimica3d.js",
        "/nucleo/elementos.js",
        "/nucleo/kit/piezas/quim-particulas.js",
        "/nucleo/kit/piezas/quim-cadena.js",
        "/nucleo/kit/piezas/barra-porcentaje.js",
        "/nucleo/kit/piezas/quim-fichas.js",
        "/nucleo/kit/piezas/quim-reaccion.js",
-       "/nucleo/kit/piezas/quim-estequio.js"
+       "/nucleo/kit/piezas/quim-estequio.js",
+       "/nucleo/kit/piezas/quim-reactor-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -1981,11 +2018,13 @@
       "archivo": "/contenido/teoria/quimica/gases.js",
       "requiere": [
        "/plantillas/gases/motor.js",
+       "/nucleo/gases3d.js",
        "/nucleo/elementos.js",
        "/nucleo/kit/piezas/quim-particulas.js",
        "/nucleo/kit/piezas/quim-gases.js",
        "/nucleo/kit/piezas/quim-cadena.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/ejes.js",
+       "/nucleo/kit/piezas/quim-cilindro-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -2103,7 +2142,9 @@
        "/nucleo/elementos.js",
        "/nucleo/kit/piezas/quim-particulas.js",
        "/nucleo/kit/piezas/quim-soluciones.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/ejes.js",
+       "/nucleo/disoluciones3d.js",
+       "/nucleo/kit/piezas/quim-soluciones-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -2114,7 +2155,7 @@
        "diluir-y-retirar": "Diluir, retirar y mezclar",
        "estequiometria-solucion": "Reaccionar en solución"
       },
-      "terminos": 60
+      "terminos": 61
      }
     },
     {
@@ -2157,7 +2198,9 @@
        "/plantillas/cinetica/motor.js",
        "/plantillas/cinetica-practica/motor.js",
        "/nucleo/kit/piezas/ejes.js",
-       "/nucleo/kit/piezas/quim-cinetica.js"
+       "/nucleo/kit/piezas/quim-cinetica.js",
+       "/nucleo/choques3d.js",
+       "/nucleo/kit/piezas/quim-choques-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -2211,7 +2254,10 @@
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/quim-particulas.js",
        "/nucleo/kit/piezas/recta.js",
-       "/nucleo/kit/piezas/quim-equilibrio.js"
+       "/nucleo/kit/piezas/quim-equilibrio.js",
+       "/nucleo/elementos.js",
+       "/nucleo/equilibrio3d.js",
+       "/nucleo/kit/piezas/quim-equilibrio-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -2269,7 +2315,9 @@
        "/nucleo/kit/piezas/recta.js",
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/quim-acidos.js",
-       "/nucleo/kit/piezas/quim-soluciones.js"
+       "/nucleo/kit/piezas/quim-soluciones.js",
+       "/nucleo/acidos3d.js",
+       "/nucleo/kit/piezas/quim-ph-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -2326,7 +2374,9 @@
        "/plantillas/electroquimica-practica/motor.js",
        "/nucleo/kit/piezas/quim-celda.js",
        "/nucleo/kit/piezas/quim-electro.js",
-       "/nucleo/kit/piezas/recta.js"
+       "/nucleo/kit/piezas/recta.js",
+       "/nucleo/electro3d.js",
+       "/nucleo/kit/piezas/quim-electro-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -2337,7 +2387,7 @@
        "electrolisis-faraday": "La carga decide la masa",
        "pourbaix": "El diagrama de Pourbaix"
       },
-      "terminos": 53
+      "terminos": 55
      }
     },
     {
@@ -2372,6 +2422,7 @@
       "quimica.geometria-molecular"
      ],
      "plantillas": [
+      "hidrocarburos-practica",
       "hidrocarburos",
       "molecula-grande",
       "quimica-conceptos",
@@ -2382,6 +2433,7 @@
       "requiere": [
        "/nucleo/kit/piezas/quim-molecula.js",
        "/plantillas/hidrocarburos/motor.js",
+       "/plantillas/hidrocarburos-practica/motor.js",
        "/nucleo/elementos.js",
        "/nucleo/kit/piezas/quim-molecula-3d.js",
        "/nucleo/hidrocarburos3d.js",
@@ -2391,12 +2443,12 @@
       "titulos": {
        "carbono-enlaces": "Cuatro enlaces por carbono",
        "formulas-cadenas": "Una molécula, varias fórmulas",
-       "aromaticos": "El benceno y sus dobles repartidos",
+       "aromaticos": "El benceno y sus seis enlaces",
        "isomeros-estructurales": "Mismos átomos, otras uniones",
        "cis-trans-optica": "Cis, trans y el espejo",
        "reacciones-organicas": "Qué enlace cambia en la reacción"
       },
-      "terminos": 46
+      "terminos": 59
      }
     },
     {
@@ -2431,6 +2483,7 @@
       "quimica.hidrocarburos"
      ],
      "plantillas": [
+      "funciones-organicas-practica",
       "funciones-organicas",
       "molecula-grande",
       "quimica-conceptos",
@@ -2439,6 +2492,7 @@
      "teoria": {
       "archivo": "/contenido/teoria/quimica/funciones-organicas.js",
       "requiere": [
+       "/plantillas/funciones-organicas-practica/motor.js",
        "/nucleo/kit/piezas/quim-molecula.js",
        "/plantillas/funciones-organicas/motor.js",
        "/nucleo/organica3d.js",
@@ -2453,7 +2507,7 @@
        "isomeria-funcion": "Misma fórmula, otra familia",
        "nombrar-monofuncional": "Cadena, número y sufijo"
       },
-      "terminos": 36
+      "terminos": 46
      }
     },
     {
@@ -2566,7 +2620,7 @@
        "combustion": "Con poco oxígeno sale CO",
        "mena-ley-metal": "La ley no es la pureza"
       },
-      "terminos": 44
+      "terminos": 45
      }
     },
     {
@@ -2723,7 +2777,7 @@
        "cuantificadores": "Cuantificadores y contraejemplo",
        "certezas": "Juegos lógicos y certezas"
       },
-      "terminos": 34
+      "terminos": 35
      }
     },
     {
@@ -2872,7 +2926,7 @@
        "radicales-dobles": "Dos números que suman y multiplican",
        "racionalizar": "Racionalizar es multiplicar por uno"
       },
-      "terminos": 42
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/algebra/productos-notables.js",
      "camino": "/contenido/camino/algebra/productos-notables.js"
@@ -2981,7 +3035,7 @@
        "puntos-criticos": "Puntos críticos",
        "fraccionarias": "Inecuación fraccionaria"
       },
-      "terminos": 52
+      "terminos": 51
      }
     },
     {
@@ -3036,7 +3090,7 @@
        "radical-ecuacion": "Ecuación con radicales",
        "radical-inecuacion": "Inecuación con radicales"
       },
-      "terminos": 45
+      "terminos": 49
      }
     },
     {
@@ -3089,7 +3143,7 @@
        "igualdad": "Polinomios idénticos",
        "operaciones": "Multiplicar polinomios"
       },
-      "terminos": 48
+      "terminos": 50
      },
      "apertura": "/contenido/aperturas/algebra/polinomios.js",
      "camino": "/contenido/camino/algebra/polinomios.js"
@@ -3146,7 +3200,7 @@
        "teorema-resto": "Teorema del resto",
        "cocientes-notables": "Cocientes notables"
       },
-      "terminos": 42
+      "terminos": 45
      },
      "apertura": "/contenido/aperturas/algebra/division-de-polinomios.js",
      "camino": "/contenido/camino/algebra/division-de-polinomios.js"
@@ -3205,7 +3259,7 @@
        "teorema-factor": "Divisores binómicos y teorema del factor",
        "mcd-mcm": "MCD y MCM de polinomios"
       },
-      "terminos": 57
+      "terminos": 60
      },
      "apertura": "/contenido/aperturas/algebra/factorizacion.js",
      "camino": "/contenido/camino/algebra/factorizacion.js"
@@ -3267,7 +3321,7 @@
        "cambio-de-variable": "Bicuadradas y recíprocas",
        "binomica": "Ecuaciones de dos términos"
       },
-      "terminos": 79
+      "terminos": 80
      },
      "apertura": "/contenido/aperturas/algebra/ecuaciones-polinomiales.js",
      "camino": "/contenido/camino/algebra/ecuaciones-polinomiales.js"
@@ -3304,6 +3358,7 @@
       "algebra.ecuaciones-lineales-y-cuadraticas"
      ],
      "plantillas": [
+      "funciones-practica",
       "grafica-perillas",
       "funciones-dominio-rango"
      ],
@@ -3313,19 +3368,20 @@
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/recta.js",
        "/nucleo/kit/piezas/alg-tabla.js",
+       "/nucleo/kit/piezas/alg-funcion.js",
        "/nucleo/recipientes3d.js",
        "/nucleo/kit/piezas/alg-recipiente-3d.js"
       ],
       "ideas": 6,
       "titulos": {
-       "dominio-rango": "Entradas permitidas, salidas obtenidas",
-       "cuadratica": "El vértice, a mitad de camino",
-       "especiales": "El piso de un negativo",
-       "composicion": "Primero g, después f",
-       "traslaciones": "Restar adentro corre a la derecha",
-       "polinomial": "Raíces y extremos de un polinomio"
+       "dominio-rango": "Dominio y rango",
+       "cuadratica": "Recta y vértice de la parábola",
+       "especiales": "Cuatro funciones especiales",
+       "composicion": "Función compuesta",
+       "traslaciones": "Mover y voltear gráficas",
+       "polinomial": "Raíces y término principal"
       },
-      "terminos": 40
+      "terminos": 54
      }
     },
     {
@@ -3376,7 +3432,7 @@
        "inversa": "La función inversa",
        "modelacion": "Un modelo tiene su dominio"
       },
-      "terminos": 60
+      "terminos": 61
      }
     },
     {
@@ -3408,6 +3464,7 @@
       "algebra.tipos-de-funciones-e-inversa"
      ],
      "plantillas": [
+      "exponenciales-practica",
       "exponenciales-logaritmos",
       "funciones-dominio-rango"
      ],
@@ -3416,6 +3473,7 @@
       "requiere": [
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/alg-tabla.js",
+       "/nucleo/kit/piezas/alg-exponencial.js",
        "/nucleo/exponencial3d.js",
        "/nucleo/kit/piezas/alg-exponencial-3d.js"
       ],
@@ -3424,11 +3482,11 @@
        "exponencial": "Cada paso multiplica por b",
        "logaritmo": "El logaritmo es un exponente",
        "numero-e": "El número e aparece solo",
-       "logaritmica": "El logaritmo pide positivos",
-       "ecuaciones": "Resolver y revisar el argumento",
-       "inecuaciones": "Base menor que 1 invierte"
+       "logaritmica": "La función logarítmica",
+       "ecuaciones": "Hallar el exponente que falta",
+       "inecuaciones": "Qué exponentes pasan del límite"
       },
-      "terminos": 38
+      "terminos": 51
      }
     },
     {
@@ -3482,7 +3540,7 @@
        "raices": "Potencias y raíces",
        "regiones": "El módulo mide distancias"
       },
-      "terminos": 57
+      "terminos": 58
      }
     },
     {
@@ -3539,7 +3597,7 @@
        "inversa-adjunta": "La inversa deshace a A",
        "rango": "Rango: filas que aportan"
       },
-      "terminos": 45
+      "terminos": 46
      }
     },
     {
@@ -3597,7 +3655,7 @@
        "gauss": "Tres incógnitas: Gauss",
        "no-lineal": "Sistemas no lineales"
       },
-      "terminos": 47
+      "terminos": 48
      }
     },
     {
@@ -3702,7 +3760,7 @@
        "recurrencia": "Cada término sale del anterior",
        "serie-geometrica": "La suma infinita es un límite"
       },
-      "terminos": 44
+      "terminos": 46
      }
     },
     {
@@ -3755,7 +3813,7 @@
        "exponente-no-natural": "Exponente que no es natural",
        "potencia-trinomio": "La potencia de un trinomio"
       },
-      "terminos": 51
+      "terminos": 52
      },
      "apertura": "/contenido/aperturas/algebra/binomio-de-newton.js",
      "camino": "/contenido/camino/algebra/binomio-de-newton.js"
@@ -4193,12 +4251,14 @@
       "aritmetica.porcentajes"
      ],
      "plantillas": [
+      "estadistica",
       "fracciones",
       "estadistica-datos"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/estadistica.js",
       "requiere": [
+       "/nucleo/kit/piezas/arit-datos.js",
        "/nucleo/kit/piezas/arit-tabla.js",
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/recta.js",
@@ -4207,14 +4267,14 @@
       ],
       "ideas": 6,
       "titulos": {
-       "tabla-frecuencias": "Contar, dividir, acumular",
-       "graficos": "Barras y sectores",
+       "tabla-frecuencias": "De los papelitos a la tabla",
+       "graficos": "Barras, sectores e histogramas",
        "centrales": "Media, mediana y moda",
-       "ponderada": "Cuando cada dato pesa distinto",
-       "cuartiles": "Cortar los datos en cuartos",
+       "ponderada": "Cuando no todos cuentan igual",
+       "cuartiles": "Cuartiles y percentiles",
        "dispersion": "Qué tan lejos de la media"
       },
-      "terminos": 36
+      "terminos": 43
      }
     },
     {
@@ -4247,28 +4307,30 @@
       "aritmetica.cuatro-operaciones"
      ],
      "plantillas": [
+      "analisis-combinatorio",
       "probabilidad-dados",
       "probabilidad-conteo"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/analisis-combinatorio.js",
       "requiere": [
+       "/nucleo/kit/piezas/arit-conteo.js",
        "/nucleo/kit/piezas/arit-tabla.js",
-       "/nucleo/kit/piezas/arit-fichas.js",
        "/plantillas/probabilidad-dados/motor.js",
        "/nucleo/kit/piezas/ari-cubitos-3d.js",
        "/nucleo/conteo3d.js",
        "/nucleo/kit/piezas/ari-conteo-3d.js"
       ],
-      "ideas": 5,
+      "ideas": 6,
       "titulos": {
-       "principios": "«Y» multiplica, «o» suma",
-       "variaciones": "Cada puesto, una opción menos",
-       "circular": "En ronda, girar no cambia nada",
-       "repeticion": "Letras iguales, palabras iguales",
-       "combinaciones": "Elegir no es ordenar"
+       "principios": "Contar sin hacer la lista",
+       "variaciones": "Puestos con orden",
+       "circular": "Alrededor de una mesa redonda",
+       "repeticion": "Letras que se repiten",
+       "combinaciones": "Elegir un grupo sin cargos",
+       "restricciones": "Contar con una condición"
       },
-      "terminos": 20
+      "terminos": 27
      }
     },
     {
@@ -4312,7 +4374,9 @@
        "/nucleo/kit/piezas/arit-tabla.js",
        "/nucleo/kit/piezas/arit-tiras.js",
        "/plantillas/probabilidad-dados/motor.js",
-       "/nucleo/kit/piezas/ari-cubitos-3d.js"
+       "/nucleo/kit/piezas/ari-cubitos-3d.js",
+       "/nucleo/azar3d.js",
+       "/nucleo/kit/piezas/ari-mesa-azar-3d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -4322,7 +4386,7 @@
        "bayes": "De dónde viene un fallado",
        "esperanza": "El promedio a la larga"
       },
-      "terminos": 29
+      "terminos": 31
      }
     },
     {
@@ -4992,7 +5056,7 @@
        "lineas-notables": "Líneas notables",
        "angulo-de-bisectrices": "Ángulos entre bisectrices"
       },
-      "terminos": 73
+      "terminos": 74
      },
      "apertura": "/contenido/aperturas/geometria/triangulos.js",
      "camino": "/contenido/camino/geometria/triangulos.js"
@@ -5213,7 +5277,7 @@
        "area-y-escala": "Áreas de figuras semejantes",
        "ceva-menelao": "Teoremas de Ceva y Menelao"
       },
-      "terminos": 69
+      "terminos": 70
      },
      "apertura": "/contenido/aperturas/geometria/proporcionalidad-y-semejanza.js",
      "camino": "/contenido/camino/geometria/proporcionalidad-y-semejanza.js"
@@ -5268,7 +5332,7 @@
        "excentro": "El excentro y la exinscrita",
        "euler": "La recta de Euler"
       },
-      "terminos": 82
+      "terminos": 83
      },
      "apertura": "/contenido/aperturas/geometria/puntos-notables.js",
      "camino": "/contenido/camino/geometria/puntos-notables.js"
@@ -5327,7 +5391,7 @@
        "potencia": "Cuerdas, secantes y tangente",
        "ptolomeo": "Diagonales del cuadrilátero inscrito"
       },
-      "terminos": 89
+      "terminos": 90
      },
      "camino": "/contenido/camino/geometria/relaciones-metricas.js"
     },
@@ -5380,7 +5444,7 @@
        "dos-n-lados": "De n lados a 2n lados",
        "seccion-aurea": "La razón áurea del pentágono"
       },
-      "terminos": 65
+      "terminos": 66
      },
      "camino": "/contenido/camino/geometria/poligonos-regulares.js"
     },
@@ -5426,7 +5490,7 @@
        "dos-reflejos": "Dos reflejos seguidos",
        "simetria-plano": "Reflejo en un plano"
       },
-      "terminos": 63
+      "terminos": 64
      },
      "camino": "/contenido/camino/geometria/simetria.js"
     },
@@ -5535,7 +5599,7 @@
        "segmento-y-corona": "Corona y segmento circular",
        "trapecio-circular-y-lunulas": "Regiones con varias piezas"
       },
-      "terminos": 58
+      "terminos": 59
      },
      "camino": "/contenido/camino/geometria/longitud-y-areas-circulares.js"
     },
@@ -5631,7 +5695,8 @@
       "requiere": [
        "/nucleo/kit/piezas/geo-figura.js",
        "/nucleo/solidos3d.js",
-       "/nucleo/kit/piezas/geo-poliedro-3d.js"
+       "/nucleo/kit/piezas/geo-poliedro-3d.js",
+       "/nucleo/kit/piezas/geo-esquinas-3d.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -5684,8 +5749,9 @@
       "archivo": "/contenido/teoria/geometria/prisma-y-piramide.js",
       "requiere": [
        "/nucleo/kit/piezas/geo-figura.js",
-       "/nucleo/kit/piezas/geo-corte-3d.js",
        "/nucleo/solidos3d.js",
+       "/nucleo/prismas3d.js",
+       "/nucleo/kit/piezas/geo-corte-3d.js",
        "/nucleo/kit/piezas/geo-piramides-3d.js"
       ],
       "ideas": 6,
@@ -5697,7 +5763,7 @@
        "tronco-de-prisma": "Corte oblicuo: el promedio",
        "semejanza-de-solidos": "Escala al cubo"
       },
-      "terminos": 48
+      "terminos": 52
      }
     },
     {
@@ -5742,7 +5808,9 @@
       "requiere": [
        "/nucleo/kit/piezas/geo-figura.js",
        "/nucleo/solidos3d.js",
-       "/nucleo/kit/piezas/geo-revolucion-3d.js"
+       "/nucleo/kit/piezas/geo-revolucion-3d.js",
+       "/nucleo/torno3d.js",
+       "/nucleo/kit/piezas/geo-torno-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -5753,7 +5821,7 @@
        "zona-y-casquete": "Franjas de igual área",
        "pappus": "Lo que recorre el centro"
       },
-      "terminos": 38
+      "terminos": 40
      }
     },
     {
@@ -5783,6 +5851,7 @@
       "algebra.ecuaciones-lineales-y-cuadraticas"
      ],
      "plantillas": [
+      "geometria-analitica-practica",
       "geometria-analitica",
       "conicas",
       "geo-analitica"
@@ -5791,19 +5860,20 @@
       "archivo": "/contenido/teoria/geometria/geometria-analitica.js",
       "requiere": [
        "/nucleo/kit/piezas/geo-figura.js",
+       "/nucleo/kit/piezas/geo-lugar.js",
        "/nucleo/analitica3d.js",
        "/nucleo/kit/piezas/geo-analitica-3d.js"
       ],
       "ideas": 6,
       "titulos": {
        "distancia-y-division": "Distancia y reparto de un segmento",
-       "pendiente-y-recta": "Cuánto sube por cada paso",
-       "distancia-punto-recta": "El camino más corto",
-       "circunferencia": "Todos a la misma distancia",
-       "parabola": "Equidistante de foco y directriz",
-       "elipse": "La suma que no cambia"
+       "pendiente-y-recta": "Pendiente y ecuación de la recta",
+       "distancia-punto-recta": "Distancia de punto a recta",
+       "circunferencia": "Ecuación de la circunferencia",
+       "parabola": "La parábola y su foco",
+       "elipse": "La elipse y sus dos focos"
       },
-      "terminos": 37
+      "terminos": 52
      },
      "camino": "/contenido/camino/geometria/geometria-analitica.js"
     },
@@ -5995,7 +6065,9 @@
       "archivo": "/contenido/teoria/trigonometria/longitud-de-arco-y-sector.js",
       "requiere": [
        "/nucleo/kit/piezas/trig-arco.js",
-       "/nucleo/kit/piezas/trig-plano.js"
+       "/nucleo/kit/piezas/trig-plano.js",
+       "/nucleo/enrollar3d.js",
+       "/nucleo/kit/piezas/trig-enrollar-3d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -6302,7 +6374,9 @@
       "requiere": [
        "/nucleo/kit/piezas/trig-plano.js",
        "/nucleo/kit/piezas/trig-pos.js",
-       "/nucleo/kit/piezas/trig-ct.js"
+       "/nucleo/kit/piezas/trig-ct.js",
+       "/plantillas/circunferencia-trig/motor.js",
+       "/nucleo/kit/piezas/trig-noria-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -6313,7 +6387,7 @@
        "variacion-cuadrantes": "Cómo varía cada línea",
        "areas-ct": "Áreas en la circunferencia"
       },
-      "terminos": 69
+      "terminos": 74
      },
      "camino": "/contenido/camino/trigonometria/circunferencia-trigonometrica.js"
     },
@@ -6365,7 +6439,7 @@
        "simplificar-demostrar": "Demostrar no es probar valores",
        "auxiliares": "El término doble"
       },
-      "terminos": 55
+      "terminos": 56
      },
      "camino": "/contenido/camino/trigonometria/identidades-fundamentales.js"
     },
@@ -6423,7 +6497,7 @@
        "tres-angulos": "Tres ángulos que suman 180°",
        "una-sola-onda": "Dos aportes, una sola diagonal"
       },
-      "terminos": 56
+      "terminos": 57
      },
      "camino": "/contenido/camino/trigonometria/arcos-compuestos.js"
     },
@@ -6474,7 +6548,7 @@
        "angulo-mitad": "El signo de la mitad",
        "angulo-triple": "El triple y su cubo"
       },
-      "terminos": 51
+      "terminos": 52
      },
      "camino": "/contenido/camino/trigonometria/arcos-multiples.js"
     },
@@ -6524,7 +6598,7 @@
        "cadena-flechas": "Sumas con paso constante",
        "doblar-y-doblar": "Productos que se doblan"
       },
-      "terminos": 63
+      "terminos": 64
      },
      "camino": "/contenido/camino/trigonometria/transformaciones-trigonometricas.js"
     },
@@ -6583,7 +6657,7 @@
        "secante-copas": "Secante y cosecante: copas",
        "rango-tramo": "El rango en un tramo"
       },
-      "terminos": 65
+      "terminos": 66
      },
      "camino": "/contenido/camino/trigonometria/funciones-trigonometricas.js"
     },
@@ -6636,7 +6710,7 @@
        "grafica-reflejo": "Dominio, rango y gráfica",
        "componer": "Componer sin cancelar a ciegas"
       },
-      "terminos": 67
+      "terminos": 68
      },
      "camino": "/contenido/camino/trigonometria/funciones-trigonometricas-inversas.js"
     },
@@ -6690,7 +6764,7 @@
        "argumento": "El ángulo de adentro: sen 2x",
        "factorizar": "Factorizar sin dividir"
       },
-      "terminos": 48
+      "terminos": 49
      },
      "camino": "/contenido/camino/trigonometria/ecuaciones-trigonometricas.js"
     },
@@ -6828,7 +6902,9 @@
       "requiere": [
        "/nucleo/kit/piezas/trig-plano.js",
        "/plantillas/conicas/motor.js",
-       "/nucleo/kit/piezas/trig-cono-3d.js"
+       "/nucleo/kit/piezas/trig-cono-3d.js",
+       "/nucleo/dandelin3d.js",
+       "/nucleo/kit/piezas/trig-dandelin-3d.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -6838,7 +6914,7 @@
        "recta-tangente": "Tocar una sola vez",
        "rotacion-ecuacion-general": "Girar los ejes, no la curva"
       },
-      "terminos": 45
+      "terminos": 47
      }
     },
     {
@@ -6977,7 +7053,7 @@
        "si-entonces": "Si llueve, la pista se moja",
        "parentesco": "Subir y bajar por el árbol"
       },
-      "terminos": 34
+      "terminos": 36
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/razonamiento-deductivo.js"
     },
@@ -7070,7 +7146,7 @@
        "orden-circular": "La mesa redonda",
        "mesa-cuadrada": "Frente a frente"
       },
-      "terminos": 54
+      "terminos": 56
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/ordenamiento-de-informacion.js"
     },
@@ -7112,7 +7188,7 @@
        "verdad-y-mentira": "Una verdad y una mentira",
        "cuantos-mienten": "¿Cuántos mienten?"
       },
-      "terminos": 33
+      "terminos": 35
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/verdades-y-mentiras.js"
     },
@@ -7196,7 +7272,7 @@
        "producto-magico": "Cuando las líneas multiplican",
        "piramide-de-sumas": "La pirámide de sumas"
       },
-      "terminos": 37
+      "terminos": 38
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/arreglos-numericos.js"
     },
@@ -7324,7 +7400,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/cronometria-y-calendarios.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-cronos.js"
+       "/nucleo/kit/piezas/rm-cronos.js",
+       "/plantillas/relojes-calendarios/motor.js",
+       "/nucleo/kit/piezas/rm-reloj-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -7335,7 +7413,7 @@
        "dia-de-la-semana": "Las semanas completas no cuentan",
        "bisiestos": "Uno o dos días por año"
       },
-      "terminos": 38
+      "terminos": 40
      }
     },
     {
@@ -7379,7 +7457,7 @@
        "parejas": "Parejas y sumas",
        "llaves": "Llaves y candados"
       },
-      "terminos": 44
+      "terminos": 45
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/certezas.js"
     },
@@ -7448,7 +7526,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/ruedas-poleas-engranajes.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-plano.js"
+       "/nucleo/kit/piezas/rm-plano.js",
+       "/nucleo/engranajes3d.js",
+       "/nucleo/kit/piezas/rm-engranajes-3d.js"
       ],
       "ideas": 3,
       "titulos": {
@@ -7456,7 +7536,7 @@
        "faja": "La faja lleva el mismo borde",
        "mismo-eje": "En un mismo eje, mismas vueltas"
       },
-      "terminos": 24
+      "terminos": 29
      }
     },
     {
@@ -7539,7 +7619,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/cortes-y-pesadas.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-pesadas.js"
+       "/nucleo/kit/piezas/rm-pesadas.js",
+       "/plantillas/cortes-pesadas/motor.js",
+       "/nucleo/kit/piezas/rm-balanza-3d.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -7550,7 +7632,7 @@
        "sacar-una-cantidad": "Una pesada parte un montón",
        "minimo-de-pesadas": "Cada pesada deja un tercio"
       },
-      "terminos": 47
+      "terminos": 50
      }
     },
     {
@@ -7633,7 +7715,9 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/transformaciones-de-figuras.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-plano.js"
+       "/nucleo/kit/piezas/rm-plano.js",
+       "/nucleo/transformaciones3d.js",
+       "/nucleo/kit/piezas/rm-fichas-3d.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -7642,7 +7726,7 @@
        "rodamiento": "Lo que recorre el centro",
        "area-barrida": "El área que barre un giro"
       },
-      "terminos": 35
+      "terminos": 41
      }
     },
     {
@@ -7682,7 +7766,9 @@
        "/nucleo/kit/piezas/rm-tablero.js",
        "/nucleo/kit/piezas/rm-plano.js",
        "/plantillas/cubitos-pintados/motor.js",
-       "/nucleo/kit/piezas/rm-cubitos-3d.js"
+       "/nucleo/kit/piezas/rm-cubitos-3d.js",
+       "/nucleo/espacial3d.js",
+       "/nucleo/kit/piezas/rm-taller-3d.js"
       ],
       "ideas": 3,
       "titulos": {
@@ -7690,7 +7776,7 @@
        "rutas-en-el-espacio": "Rutas por las aristas",
        "vistas": "Dos vistas, varias pilas"
       },
-      "terminos": 20
+      "terminos": 24
      }
     },
     {
@@ -8709,6 +8795,30 @@
     "geometria.longitud-y-areas-circulares"
    ]
   },
+  "analisis-combinatorio": {
+   "id": "analisis-combinatorio",
+   "titulo": "Análisis combinatorio: etapas, puestos, rondas, letras repetidas, grupos y condiciones",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "aritmetica.analisis-combinatorio"
+   ],
+   "url": "#/practica/analisis-combinatorio",
+   "ideas": [
+    "principios",
+    "variaciones",
+    "circular",
+    "repeticion",
+    "combinaciones",
+    "restricciones"
+   ],
+   "papel": "/plantillas/analisis-combinatorio/papel.json",
+   "archivos": [
+    "/plantillas/analisis-combinatorio/generador.js",
+    "/plantillas/analisis-combinatorio/papel.json"
+   ]
+  },
   "analisis-dimensional": {
    "id": "analisis-dimensional",
    "titulo": "La balanza de dimensiones",
@@ -9586,6 +9696,9 @@
     "/plantillas/conicas/index.html",
     "/plantillas/conicas/motor.js",
     "/plantillas/conicas/papel.json"
+   ],
+   "rehacer": [
+    "geometria.geometria-analitica"
    ]
   },
   "conjuntos": {
@@ -10227,6 +10340,30 @@
    ],
    "rehacer": true
   },
+  "estadistica": {
+   "id": "estadistica",
+   "titulo": "Estadística descriptiva: tablas, gráficos, promedios, cuartiles y dispersión",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "aritmetica.estadistica"
+   ],
+   "url": "#/practica/estadistica",
+   "ideas": [
+    "tabla-frecuencias",
+    "graficos",
+    "centrales",
+    "ponderada",
+    "cuartiles",
+    "dispersion"
+   ],
+   "papel": "/plantillas/estadistica/papel.json",
+   "archivos": [
+    "/plantillas/estadistica/generador.js",
+    "/plantillas/estadistica/papel.json"
+   ]
+  },
   "estadistica-datos": {
    "id": "estadistica-datos",
    "titulo": "Promedios y estadística",
@@ -10241,7 +10378,8 @@
    "archivos": [
     "/plantillas/estadistica-datos/generador.js",
     "/plantillas/estadistica-datos/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "estatica": {
    "id": "estatica",
@@ -10339,6 +10477,33 @@
     "/plantillas/exponenciales-logaritmos/index.html",
     "/plantillas/exponenciales-logaritmos/motor.js",
     "/plantillas/exponenciales-logaritmos/papel.json"
+   ],
+   "rehacer": [
+    "algebra.exponenciales-y-logaritmos"
+   ]
+  },
+  "exponenciales-practica": {
+   "id": "exponenciales-practica",
+   "titulo": "Exponenciales y logaritmos",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "algebra.exponenciales-y-logaritmos"
+   ],
+   "url": "#/practica/exponenciales-practica",
+   "ideas": [
+    "exponencial",
+    "logaritmo",
+    "numero-e",
+    "logaritmica",
+    "ecuaciones",
+    "inecuaciones"
+   ],
+   "papel": "/plantillas/exponenciales-practica/papel.json",
+   "archivos": [
+    "/plantillas/exponenciales-practica/generador.js",
+    "/plantillas/exponenciales-practica/papel.json"
    ]
   },
   "exponentes-radicales": {
@@ -10781,6 +10946,31 @@
     "/plantillas/fisica-moderna/index.html",
     "/plantillas/fisica-moderna/motor.js",
     "/plantillas/fisica-moderna/papel.json"
+   ],
+   "rehacer": true
+  },
+  "fisica-moderna-practica": {
+   "id": "fisica-moderna-practica",
+   "titulo": "Física moderna",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "fisica.fisica-moderna"
+   ],
+   "url": "#/practica/fisica-moderna-practica",
+   "ideas": [
+    "fotoelectrico",
+    "fotones",
+    "cuerpo-negro",
+    "rayos-x-laser",
+    "relatividad",
+    "incertidumbre"
+   ],
+   "papel": "/plantillas/fisica-moderna-practica/papel.json",
+   "archivos": [
+    "/plantillas/fisica-moderna-practica/generador.js",
+    "/plantillas/fisica-moderna-practica/papel.json"
    ]
   },
   "fluidos": {
@@ -10837,6 +11027,7 @@
     "/plantillas/fracciones/papel.json"
    ],
    "rehacer": [
+    "aritmetica.estadistica",
     "aritmetica.mcd-y-mcm",
     "aritmetica.numeros-racionales"
    ]
@@ -10872,6 +11063,10 @@
    "archivos": [
     "/plantillas/funciones-dominio-rango/generador.js",
     "/plantillas/funciones-dominio-rango/papel.json"
+   ],
+   "rehacer": [
+    "algebra.funciones",
+    "algebra.exponenciales-y-logaritmos"
    ]
   },
   "funciones-organicas": {
@@ -10889,6 +11084,55 @@
     "/plantillas/funciones-organicas/index.html",
     "/plantillas/funciones-organicas/motor.js",
     "/plantillas/funciones-organicas/papel.json"
+   ],
+   "rehacer": true
+  },
+  "funciones-organicas-practica": {
+   "id": "funciones-organicas-practica",
+   "titulo": "Funciones orgánicas",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "quimica.funciones-organicas"
+   ],
+   "url": "#/practica/funciones-organicas-practica",
+   "ideas": [
+    "alcohol-fenol-eter",
+    "aldehido-cetona",
+    "acido-ester",
+    "amina-amida-nitrilo",
+    "isomeria-funcion",
+    "nombrar-monofuncional"
+   ],
+   "papel": "/plantillas/funciones-organicas-practica/papel.json",
+   "archivos": [
+    "/plantillas/funciones-organicas-practica/generador.js",
+    "/plantillas/funciones-organicas-practica/papel.json"
+   ]
+  },
+  "funciones-practica": {
+   "id": "funciones-practica",
+   "titulo": "Funciones y sus gráficas",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "algebra.funciones"
+   ],
+   "url": "#/practica/funciones-practica",
+   "ideas": [
+    "dominio-rango",
+    "cuadratica",
+    "especiales",
+    "composicion",
+    "traslaciones",
+    "polinomial"
+   ],
+   "papel": "/plantillas/funciones-practica/papel.json",
+   "archivos": [
+    "/plantillas/funciones-practica/generador.js",
+    "/plantillas/funciones-practica/papel.json"
    ]
   },
   "funciones-trig-inversas": {
@@ -10967,6 +11211,9 @@
    "archivos": [
     "/plantillas/geo-analitica/generador.js",
     "/plantillas/geo-analitica/papel.json"
+   ],
+   "rehacer": [
+    "geometria.geometria-analitica"
    ]
   },
   "geo-areas-circulares": {
@@ -11424,6 +11671,33 @@
     "/plantillas/geometria-analitica/index.html",
     "/plantillas/geometria-analitica/motor.js",
     "/plantillas/geometria-analitica/papel.json"
+   ],
+   "rehacer": [
+    "geometria.geometria-analitica"
+   ]
+  },
+  "geometria-analitica-practica": {
+   "id": "geometria-analitica-practica",
+   "titulo": "Geometría analítica: práctica",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "geometria.geometria-analitica"
+   ],
+   "url": "#/practica/geometria-analitica-practica",
+   "ideas": [
+    "distancia-y-division",
+    "pendiente-y-recta",
+    "distancia-punto-recta",
+    "circunferencia",
+    "parabola",
+    "elipse"
+   ],
+   "papel": "/plantillas/geometria-analitica-practica/papel.json",
+   "archivos": [
+    "/plantillas/geometria-analitica-practica/generador.js",
+    "/plantillas/geometria-analitica-practica/papel.json"
    ]
   },
   "geometria-espacio": {
@@ -11488,6 +11762,7 @@
     "/plantillas/grafica-perillas/papel.json"
    ],
    "rehacer": [
+    "algebra.funciones",
     "algebra.tipos-de-funciones-e-inversa",
     "algebra.inecuaciones",
     "algebra.valor-absoluto-y-radicales"
@@ -11526,6 +11801,31 @@
     "/plantillas/hidrocarburos/index.html",
     "/plantillas/hidrocarburos/motor.js",
     "/plantillas/hidrocarburos/papel.json"
+   ],
+   "rehacer": true
+  },
+  "hidrocarburos-practica": {
+   "id": "hidrocarburos-practica",
+   "titulo": "Hidrocarburos",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "quimica.hidrocarburos"
+   ],
+   "url": "#/practica/hidrocarburos-practica",
+   "ideas": [
+    "carbono-enlaces",
+    "formulas-cadenas",
+    "aromaticos",
+    "isomeros-estructurales",
+    "cis-trans-optica",
+    "reacciones-organicas"
+   ],
+   "papel": "/plantillas/hidrocarburos-practica/papel.json",
+   "archivos": [
+    "/plantillas/hidrocarburos-practica/generador.js",
+    "/plantillas/hidrocarburos-practica/papel.json"
    ]
   },
   "identidades-trig": {
@@ -12298,6 +12598,9 @@
     "/plantillas/molecula-grande/motor.js",
     "/plantillas/molecula-grande/moleculas.js",
     "/plantillas/molecula-grande/papel.json"
+   ],
+   "rehacer": [
+    "quimica.funciones-organicas"
    ]
   },
   "movimiento-circular": {
@@ -12369,6 +12672,9 @@
    "archivos": [
     "/plantillas/nombre-polifuncional/generador.js",
     "/plantillas/nombre-polifuncional/papel.json"
+   ],
+   "rehacer": [
+    "quimica.funciones-organicas"
    ]
   },
   "nomenclatura-inorganica": {
@@ -12936,6 +13242,9 @@
    "archivos": [
     "/plantillas/probabilidad-conteo/generador.js",
     "/plantillas/probabilidad-conteo/papel.json"
+   ],
+   "rehacer": [
+    "aritmetica.analisis-combinatorio"
    ]
   },
   "probabilidad-dados": {
@@ -12957,7 +13266,8 @@
     "/plantillas/probabilidad-dados/papel.json"
    ],
    "rehacer": [
-    "razonamiento-matematico.juegos-recreativos"
+    "razonamiento-matematico.juegos-recreativos",
+    "aritmetica.analisis-combinatorio"
    ]
   },
   "productos-notables": {

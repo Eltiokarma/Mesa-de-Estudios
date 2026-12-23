@@ -210,7 +210,7 @@
       "potencial_visual": "alto",
       "grado": 4,
       "requiere": ["algebra.numeros-reales", "algebra.ecuaciones-lineales-y-cuadraticas"],
-      "plantillas": ["grafica-perillas", "funciones-dominio-rango"],
+      "plantillas": ["funciones-practica", "grafica-perillas", "funciones-dominio-rango"],
       "investigacion": "docs/investigacion/algebra-funciones-ideas-erroneas.md"
     },
     {
@@ -245,7 +245,7 @@
       "potencial_visual": "alto",
       "grado": 5,
       "requiere": ["algebra.tipos-de-funciones-e-inversa"],
-      "plantillas": ["exponenciales-logaritmos", "funciones-dominio-rango"],
+      "plantillas": ["exponenciales-practica", "exponenciales-logaritmos", "funciones-dominio-rango"],
       "investigacion": "docs/investigacion/algebra-funciones-ideas-erroneas.md"
     },
     {

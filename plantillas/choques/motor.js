@@ -31,6 +31,18 @@
  *   explosion({ m1, m2, v2, V })           un cuerpo de masa m1 + m2 que va a V (0: en reposo) se parte; el trozo 2
  *                                          sale a v2. Da v1, la Ec que aparece y estado(t, x1, x2) con el
  *                                          centro de masa, que sigue a V.
+ *   mesa({ m1, m2, r1, r2, x1, y1, x2, y2, v1x, v1y, v2x, v2y, e, borde })  dos discos sobre una mesa de aire (sin
+ *                                          roce): se mueven en línea recta, se tocan cuando sus centros están a r1 + r2 y
+ *                                          chocan a lo largo de la línea de centros con restitución e (la componente
+ *                                          tangente no cambia). Da el instante del choque, la normal (n, de 1 hacia 2),
+ *                                          las velocidades finales, p y Ec del sistema antes y después, el ángulo entre
+ *                                          las salidas, la p de cada disco antes y después (partes) y
+ *                                          estado(t) → { x1, y1, x2, y2, v1x… , xcm, ycm, choco, fin }.
+ *                                          Con borde { xmin, xmax, ymin, ymax }, la toma se congela en tFin, cuando el
+ *                                          primer disco toca el borde (después del choque, si chocan).
+ *   retroceso({ m1, m2, v2, x1, x2, t0, r1, r2, borde })  cañón (1) en reposo que dispara la bala (2) a v2 en t0: el
+ *                                          cañón retrocede a v1 = −m2·v2/m1 (explosion con V = 0). estado(t) con la misma
+ *                                          forma que mesa() (y = 0) y la misma congelación en el borde.
  *   pendulo({ mb, v, M, L })               péndulo balístico: la bala mb a v se incrusta en el bloque M colgado.
  *                                          Choque (conserva p) y subida (conserva energía): V, h, Ec perdida y,
  *                                          si se da el largo L del hilo, el ángulo θ con cos θ = 1 − h/L.
@@ -166,6 +178,94 @@
     return Object.assign(r, { juntos: false, w1x: w1.x, w1y: w1.y, w2x: wx, w2y: wy, w2: w, angw2: angulo(wx, wy), EcDespues,
       EcPerdida: limpio(EcAntes - EcDespues), elastico: Math.abs(EcAntes - EcDespues) < 1e-9 * Math.max(1, EcAntes),
       errores: { restaModulos: limpio((r.p1 + r.p2 - m1 * Math.hypot(w1.x, w1.y)) / m2) } });
+  }
+
+  // ---------- Mesa de aire: dos discos en un plano, en el tiempo ----------
+  // Instante en que un disco que sale de (x, y) a (vx, vy) toca el borde (su orilla, no su centro). Infinity si no se mueve.
+  function tBorde(x, y, vx, vy, r, b) {
+    let t = Infinity;
+    if (vx > EPS) t = Math.min(t, (b.xmax - r - x) / vx); else if (vx < -EPS) t = Math.min(t, (b.xmin + r - x) / vx);
+    if (vy > EPS) t = Math.min(t, (b.ymax - r - y) / vy); else if (vy < -EPS) t = Math.min(t, (b.ymin + r - y) / vy);
+    return Math.max(0, t);
+  }
+  function mesa(o) {
+    const m1 = pos(o.m1, 'masa 1'), m2 = pos(o.m2, 'masa 2'), r1 = pos(o.r1, 'radio 1'), r2 = pos(o.r2, 'radio 2');
+    const x1 = num(o.x1, 'x1'), y1 = num(o.y1 || 0, 'y1'), x2 = num(o.x2, 'x2'), y2 = num(o.y2 || 0, 'y2');
+    const u1 = { x: num(o.v1x || 0, 'v1x'), y: num(o.v1y || 0, 'v1y') }, u2 = { x: num(o.v2x || 0, 'v2x'), y: num(o.v2y || 0, 'v2y') };
+    const e = restitucion(o.e), M = m1 + m2, R = r1 + r2;
+    const dx = x2 - x1, dy = y2 - y1;
+    if (Math.hypot(dx, dy) < R - EPS) throw new Error('los discos empiezan encimados');
+    // Contacto: |d + w·t| = R, con w = u2 − u1 (la raíz menor, si se acercan).
+    const wx = u2.x - u1.x, wy = u2.y - u1.y, a = wx * wx + wy * wy, bq = 2 * (dx * wx + dy * wy), c = dx * dx + dy * dy - R * R;
+    const disc = bq * bq - 4 * a * c;
+    let tChoque = null;
+    if (a > EPS && bq < -EPS && disc >= 0) tChoque = limpio((-bq - Math.sqrt(disc)) / (2 * a));
+    const chocan = tChoque !== null;
+    let n = { x: 1, y: 0 }, f1 = u1, f2 = u2, contacto = null;
+    if (chocan) {
+      const cx = dx + wx * tChoque, cy = dy + wy * tChoque, L = Math.hypot(cx, cy);
+      n = { x: limpio(cx / L), y: limpio(cy / L) };
+      const a1 = u1.x * n.x + u1.y * n.y, a2 = u2.x * n.x + u2.y * n.y;
+      const b1 = (m1 * a1 + m2 * a2 - m2 * e * (a1 - a2)) / M, b2 = (m1 * a1 + m2 * a2 + m1 * e * (a1 - a2)) / M;
+      f1 = { x: limpio(u1.x + (b1 - a1) * n.x), y: limpio(u1.y + (b1 - a1) * n.y) };
+      f2 = { x: limpio(u2.x + (b2 - a2) * n.x), y: limpio(u2.y + (b2 - a2) * n.y) };
+      const p1x = x1 + u1.x * tChoque, p1y = y1 + u1.y * tChoque;
+      contacto = { x: limpio(p1x + r1 * n.x), y: limpio(p1y + r1 * n.y) };
+    }
+    const EcAntes = limpio(ec(m1, Math.hypot(u1.x, u1.y)) + ec(m2, Math.hypot(u2.x, u2.y)));
+    const EcDespues = limpio(ec(m1, Math.hypot(f1.x, f1.y)) + ec(m2, Math.hypot(f2.x, f2.y)));
+    const s1 = Math.hypot(f1.x, f1.y), s2 = Math.hypot(f2.x, f2.y);
+    const anguloSalida = chocan && s1 > EPS && s2 > EPS
+      ? limpio(Math.acos(Math.max(-1, Math.min(1, (f1.x * f2.x + f1.y * f2.y) / (s1 * s2)))) * 180 / Math.PI) : null;
+    const pos0 = t => {
+      const antes = !chocan || t <= tChoque, s = antes ? t : t - tChoque;
+      const a1x = antes ? x1 : x1 + u1.x * tChoque, a1y = antes ? y1 : y1 + u1.y * tChoque;
+      const a2x = antes ? x2 : x2 + u2.x * tChoque, a2y = antes ? y2 : y2 + u2.y * tChoque;
+      const g1 = antes ? u1 : f1, g2 = antes ? u2 : f2;
+      return { x1: a1x + g1.x * s, y1: a1y + g1.y * s, x2: a2x + g2.x * s, y2: a2y + g2.y * s, v1x: g1.x, v1y: g1.y, v2x: g2.x, v2y: g2.y, choco: !antes };
+    };
+    // Congelar la toma cuando el primer disco toca el borde (después del choque, si lo hay).
+    let tFin = Infinity;
+    if (o.borde) {
+      // Desde el choque, con las velocidades de después (pos0 en tChoque todavía da las de antes).
+      const b = o.borde, t0 = chocan ? tChoque : 0, q = pos0(t0), g1 = chocan ? f1 : u1, g2 = chocan ? f2 : u2;
+      const ta = tBorde(q.x1, q.y1, g1.x, g1.y, r1, b), tb = tBorde(q.x2, q.y2, g2.x, g2.y, r2, b);
+      tFin = limpio(t0 + Math.min(ta, tb));
+    }
+    function estado(t) {
+      const fin = t >= tFin, q = pos0(Math.min(num(t, 't'), tFin));
+      return Object.assign(q, { xcm: (m1 * q.x1 + m2 * q.x2) / M, ycm: (m1 * q.y1 + m2 * q.y2) / M, fin });
+    }
+    return { chocan, tChoque, tFin, e, M, n, contacto, v1fx: f1.x, v1fy: f1.y, v2fx: f2.x, v2fy: f2.y, v1f: limpio(s1), v2f: limpio(s2),
+      juntos: chocan && e === 0,
+      pAntes: { x: limpio(m1 * u1.x + m2 * u2.x), y: limpio(m1 * u1.y + m2 * u2.y) },
+      pDespues: { x: limpio(m1 * f1.x + m2 * f2.x), y: limpio(m1 * f1.y + m2 * f2.y) },
+      vcm: { x: limpio((m1 * u1.x + m2 * u2.x) / M), y: limpio((m1 * u1.y + m2 * u2.y) / M) },
+      EcAntes, EcDespues, EcPerdida: limpio(EcAntes - EcDespues), fraccionPerdida: EcAntes > EPS ? limpio((EcAntes - EcDespues) / EcAntes) : 0,
+      // La cantidad de movimiento de cada disco, antes y después (para ponerlas punta con cola).
+      partes: { antes: [{ x: limpio(m1 * u1.x), y: limpio(m1 * u1.y) }, { x: limpio(m2 * u2.x), y: limpio(m2 * u2.y) }],
+        despues: [{ x: limpio(m1 * f1.x), y: limpio(m1 * f1.y) }, { x: limpio(m2 * f2.x), y: limpio(m2 * f2.y) }] },
+      anguloSalida, estado };
+  }
+  // Cañón en reposo que dispara una bala en t0 (explosión con V = 0), en el tiempo y sobre la misma mesa.
+  function retroceso(o) {
+    const m1 = pos(o.m1, 'masa del cañón'), m2 = pos(o.m2, 'masa de la bala'), v2 = num(o.v2, 'rapidez de la bala');
+    const x1 = num(o.x1, 'x1'), x2 = num(o.x2, 'x2'), t0 = num(o.t0 || 0, 't0'), M = m1 + m2;
+    const ex = explosion({ m1, m2, v2, V: 0 });
+    let tFin = Infinity;
+    if (o.borde) {
+      const r1 = pos(o.r1, 'radio 1'), r2 = pos(o.r2, 'radio 2');
+      tFin = limpio(t0 + Math.min(tBorde(x1, 0, ex.v1, 0, r1, o.borde), tBorde(x2, 0, v2, 0, r2, o.borde)));
+    }
+    function estado(t) {
+      const tt = Math.min(num(t, 't'), tFin), s = Math.max(0, tt - t0), choco = tt > t0;
+      const X1 = x1 + ex.v1 * s, X2 = x2 + v2 * s;
+      return { x1: X1, y1: 0, x2: X2, y2: 0, v1x: choco ? ex.v1 : 0, v1y: 0, v2x: choco ? v2 : 0, v2y: 0, choco,
+        xcm: (m1 * X1 + m2 * X2) / M, ycm: 0, fin: t >= tFin };
+    }
+    return { tChoque: t0, tFin, v1: ex.v1, v2, pAntes: { x: 0, y: 0 }, pDespues: { x: ex.pDespues, y: 0 }, p1: ex.p1, p2: ex.p2,
+      EcAntes: 0, EcDespues: ex.EcDespues, EcLiberada: ex.EcLiberada, Ec1: ex.Ec1, Ec2: ex.Ec2, contacto: { x: x2, y: 0 },
+      partes: { antes: [{ x: 0, y: 0 }, { x: 0, y: 0 }], despues: [{ x: ex.p1, y: 0 }, { x: ex.p2, y: 0 }] }, estado };
   }
 
   // ---------- Impulso ----------
@@ -304,5 +404,5 @@
     } };
   }
 
-  return { G, NOTABLES, trig, choque, escenario, choque2D, pared, rebotePiso, impulso, pulso, areaFt, centroMasa, explosion, pendulo, penduloInverso };
+  return { G, NOTABLES, trig, choque, escenario, choque2D, mesa, retroceso, pared, rebotePiso, impulso, pulso, areaFt, centroMasa, explosion, pendulo, penduloInverso };
 });

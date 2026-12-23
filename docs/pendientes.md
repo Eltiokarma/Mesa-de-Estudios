@@ -40,6 +40,38 @@ Las tres etapas se terminaron en paralelo, una sesión por etapa, con el mismo m
 
 Gerson dio el visto bueno a integrar la segunda etapa de la pantalla. «Juega» y «Mira» de cada idea usan el banco del laboratorio (847 de 847 ideas pasan el barrido, salvo «Mira» de Tangente del ángulo doble en 360×780); Lápiz y papel va en bloques y se arreglaron la cabecera y la píldora en celular. Suite entera en verde sobre `13d7e93`, ya con la Mesa 8 de `main` (17 292 pruebas, en tres trozos); barrido de control en 1366×768 y 360×780: laboratorio 828 de 828, «Juega» 847 de 847, «Mira» 847 y 846. Molde y números: `docs/laboratorio.md`. **Falta que Gerson elija** entre las ocho propuestas de las otras pestañas (`docs/pantallas.md`): solución plegada en Ejemplos, datos plegados en práctica y simulacro, alternativas plegadas en Lápiz y papel, ancho de Ideas y de Ejercicios en computadora, y el nombre de «Más mesas del tema».
 
+## Al 23 dic: detalles de pantalla (v338) y ocho unidades más con `calidad: 2` (v340), en `main`
+
+Las dos cosas las auditó alguien que no las construyó.
+
+- **Detalles de pantalla (v338):** en celular, la letra de los dibujos del laboratorio, «Juega» y «Mira» se agranda y la pregunta ya no queda tapada. Informe: `rutinas/auditoria/pantalla-cuatro-detalles.md`. Precio aceptado por Gerson: en 12 mesas y 3 «Juega» el primer control queda más abajo.
+- **Ocho unidades:** funciones, estadística, hidrocarburos, exponenciales y logaritmos, análisis combinatorio, geometría analítica, funciones orgánicas y física moderna. Decisiones: `docs/tanda-b1/decisiones.md` y `docs/tanda-b2/decisiones.md`.
+- **Casos guardados:** si una unidad rehecha conserva el id de un «Juega» pero cambia sus controles, se agrega una fila a `JUEGOS_CAMBIADOS` (`nucleo/avance.js`) y su caso a `nucleo/juegos-cambiados.test.js`. Sin eso, lo guardado abre con otro valor o no se ve (`rutinas/auditoria/casos-guardados-juegos.md`).
+
+## Al 23 dic: Mesas 1 a 6 revisadas, en `main` (app v337)
+
+Publicadas el 23 dic por delegación de Gerson (se publica sin su visto bueno si lo auditó otro, la suite y los barridos no salen peor que en `main`, nadie pierde lo guardado y entra una integración a la vez). Sobre `main` v336: suite 17 915 en verde; barrido de laboratorio 832 de 832 mesas, «Juega» 847 de 847 ideas y «Mira» 847 de 847 salvo la excepción que ya tenía `main` (Tangente del ángulo doble a 360 px).
+
+- **Qué es:** la revisión de las 34 mesas 3D de `integracion/mesas-1-a-6`, jugadas una por una en la app real (celular y computadora, claro y oscuro, giradas) con `herramientas/revision/jugar.js`. Informes por curso en `herramientas/revision/informes-mesas-1-a-6/`. La rama trae el `main` del 22 dic (Mesa 7, Mesa 8 y «Juega» y «Mira», v333) y sube la app a v337 (23 dic: trae también «Ver el camino», los casos guardados y Práctica y simulacro, v336).
+- **Veredicto:** van las 34 (ninguna «no va»). Seis iban tal cual; el resto llevó mejoras, ya aplicadas y vueltas a jugar.
+- **Regla 3 (criterio de la Mesa 7):** ya no abren con el caso de una Predice ni escriben su regla: el patio (37°), los osciladores, «Red o moléculas» (diamante), el taller de ruedas (9 y 6 cm), el torno (reto 4), la sierra (reto 5), «Corta las esquinas» (tetraedro) y «Pilas en el banco» (Zn–Ag pasó a Zn–Ni, 0,51 V).
+- **Motores con el mismo nombre:** el de química pasó a `nucleo/disoluciones3d.js` (`Disoluciones3D`); `nucleo/soluciones3d.js` sigue siendo el de trigonometría (Mesa 8).
+- **Casos guardados de la mesa que salió:** «La caja que se estira» (`caja-que-crece`) ya no está; sus casos pasan a «La caja que gira», que se amplió a 4 × 3 × 2 para no recortar ninguna caja (`mesaCajaRutasRM` en `nucleo/avance.js`, con su prueba). Los retos no se pasan.
+- **Orden de entrada a `main` (acordado con la otra cuenta):** «Ver el camino», los casos guardados, Mesas 1 a 6 y al final la tabla periódica. Al juntar: suite completa y `herramientas/laboratorio/barrer.js` con `--que` laboratorio, juega y mira (22 dic, sobre v334: 832 de 832 mesas y 847 de 847 ideas pasan).
+- **Sin resolver, marcado:** la afinidad electrónica del galio sigue en 41 kJ/mol (CRC 2014); el artículo de la medida nueva no se pudo abrir desde la sesión.
+- **Por decidir (Gerson, en la Mesa de revisión):** mesas cuyo corazón coincide con una Predice (magnetismo, inducción, maqueta de tendencias, óptica idea 4, vectores idea 4, torno idea 4, sierra ideas 1 y 6): cambiar la Predice o aceptar. Candidatas a pasar a 2D: tablero de focos, mesa de aire, reloj de pared, noria y «La barrera» de choques.
+- **Siguiente:** cambiar las Predice de las mesas cuyo corazón coincide con una (sin inducción, que se rehace en otra sesión). `integracion/mesas-1-a-6` no se reescribe (de ella parte `historia/tabla-periodica`).
+
+## Al 22 dic: las 34 mesas 3D de Mesa 1 a Mesa 6, juntas (rama `integracion/mesas-1-a-6`; la revisó la rama de arriba)
+
+- **Hecho:** las 34 ramas aprobadas (`mesa1/`, `mesa2/`, `mesa3/`, `mesa5/` y `mesa6/`) mezcladas sobre el `main` del 22 dic, con la pantalla nueva del laboratorio. App v331. Entran 33 mesas nuevas (electroquímica trae dos) y crecen «El prisma que se corta» y la mesa del sector; sale `caja-que-crece` (visto bueno de Gerson en la mesa de revisión).
+- **Un solo arrastre 3D:** `manijas` y el evento `kit3d:arrastra` (`docs/3d.md` §2; prueba `nucleo/kit/vivo3d-arrastre.test.js`). Las ramas traían cuatro variantes.
+- **Cambios pedidos:** la sombra de «La varilla y el diedro» ya no va en verde; A×B va en violeta en «Flechas en el espacio»; electroquímica se partió en «Pilas en el banco» y «Cubas en el banco» (vuelve a revisión); las columnas de la tabla periódica ya no van en verde.
+- **Datos periódicos:** `docs/investigacion/cotejo-datos-periodicos.md`. Los artículos originales no se pudieron abrir; se cotejó con compilaciones. Queda marcado lo que no se resolvió.
+- **Moneda falsa (Gerson, 22 dic: «iguala a la teoría»):** en «La sierra y la balanza» ahora pesa más. La escena vieja `plantillas/cortes-pesadas/index.html` y su papel siguen con una más liviana, dicho en su enunciado.
+- **Por decidir (Gerson):** la afinidad electrónica del galio, 41 kJ/mol (la que está, CRC 2014) o 29 (dato más nuevo, sin fuente original abierta).
+- **Para integrar:** mezclar la rama en `main` después del visto bueno. `main` se publica solo en Vercel.
+
 ## Al 22 dic: «Ver el camino», 35 unidades con práctica de reconocimiento (revisado; espera el visto bueno de Gerson)
 
 Pedido de Gerson: practicar, a fuerza de repetir, qué recta trazar, qué figura está escondida y qué teorema o identidad usar. La guía es `docs/ver-el-camino.md`. Se hizo en `claude/quirky-goodall-768ko6`; la versión revisada y unida con `main` está en `claude/dreamy-goodall-72527n`.

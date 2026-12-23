@@ -134,6 +134,14 @@
     return gramosA / r.M[A] / a[0] * b[0] * r.M[B];
   }
 
+  // Masa total de una mezcla (cantidades en mol, o en moléculas para dar unidades de masa atómica, u): la suma de cada
+  // cantidad por su masa molar. Sirve para la balanza del recipiente cerrado: a lo largo del avance no cambia.
+  function masa(r, cantidades) {
+    let s = 0;
+    for (const [, f] of [...r.reactivos, ...r.productos]) s += Number(cantidades[f] || 0) * r.M[f];
+    return s;
+  }
+
   // Producto formado contra la cantidad de un reactivo (los demás fijos): sube en recta y se aplana.
   // Devuelve el punto de quiebre (la cantidad del reactivo en que deja de ser limitante).
   function quiebre(r, cantidades, reactivo, producto) {
@@ -143,5 +151,5 @@
     return { cantidad: xiMax * cR, producto: xiMax * cP };
   }
 
-  return { MASAS, atomos, masaMolar, balance, reaccion, avance, maximo, porParticulas, porMasas, gramosQueReaccionan, quiebre };
+  return { MASAS, atomos, masaMolar, balance, reaccion, avance, maximo, porParticulas, porMasas, gramosQueReaccionan, quiebre, masa };
 });
