@@ -165,6 +165,8 @@
   // caso viejo en el juego nuevo, o { mesa, valores } si solo una mesa libre lo muestra tal cual; devuelve null si el caso ya es del juego nuevo. Los
   // valores de antes quedan en `valoresAntes`: nada se borra. No lleva marca: aplicarla otra vez no cambia nada.
   const entre = (v, a, b, si) => { const n = v === undefined || v === null || v === '' ? NaN : +v; return Number.isFinite(n) ? Math.max(a, Math.min(b, n)) : si; };
+  // Lo mismo, llevado además al paso del control nuevo (cuando el paso de antes no cae en la grilla de hoy).
+  const enPaso = (v, a, b, p, si) => Math.round((a + Math.round((entre(v, a, b, si) - a) / p) * p) * 1e6) / 1e6;
   const JUEGOS_CAMBIADOS = {
     'aritmetica.estadistica': {
       graficos: v => (v.p !== undefined ? null : { mesa: 'cuatro-barras', valores: { f0: entre(v.c, 2, 14, 8), f1: 5, f2: 3, f3: 4 } }),   // las cuatro barras de antes
@@ -196,13 +198,83 @@
       parabola: v => (v.p === undefined || v.p <= 1.5 ? null : { p: 1.5, t: entre(v.t, -4, 4, 2) }),
       elipse: v => (v.c !== undefined ? null : { mesa: 'elipse-libre', valores: { a: 5, b: 3, t: entre(v.t, 0, 345, 60) } }),   // c era 4
     },
+    // Etapa 18 (23 dic 2026): ocho unidades más. Cada regla dice qué conserva. Donde el id de la idea es también el de
+    // una mesa propia (deícticos y emisor-destinatario), la regla mira la mesa del caso: solo toca `juego-<idea>`.
+    'algebra.numeros-reales': {
+      // El factor c es hoy k (de −2 a 2: un −3 queda en −2, con el mismo signo y el mismo orden); no se sumaba nada: m = 0.
+      orden: v => (v.k !== undefined ? null : { a: enPaso(v.a, -4, 4, 1, -2), b: enPaso(v.b, -4, 4, 1, 3), k: enPaso(v.c, -2, 2, 1, 2), m: 0 }),
+      // S era [0; b] o [0; b⟩, con cotas desde b. Hoy S = [0; b] ∪ {c}: con c = 0 es el mismo tramo y las mismas cotas (el extremo abierto no pasa).
+      acotados: v => (v.c !== undefined ? null : { b: enPaso(v.b, 1, 5, 1, 3), c: 0 }),
+    },
+    'aritmetica.conjuntos': {
+      // U era del 1 al 9 con B fijo; hoy es una tómbola del 1 al 20. Solo «x es par» sigue; lo demás abre como empieza el juego.
+      pertenencia: v => (v.x !== undefined ? null : { c: 'par', x: 7 }),
+      // La misma operación, sin la sonda; la unión y la diferencia simétrica ya no están: abre en la primera.
+      operaciones: v => (v.z === undefined ? null : { o: ['A ∩ B', 'A − B', 'B − A', 'A′'].includes(v.o) ? v.o : 'A ∩ B' }),
+      // Mismos grupos (fútbol y vóley); «los dos» llega hoy hasta 4.
+      conteo: v => (v.x > 4 ? { a: enPaso(v.a, 4, 20, 1, 14), b: enPaso(v.b, 4, 20, 1, 9), x: 4 } : null),
+      // Cuántos elementos tiene A (el vacío ya no está: queda en 1), con la primera lonchera, la vacía.
+      potencia: v => (v.i !== undefined ? null : { k: enPaso(v.k, 1, 3, 1, 2), i: 1 }),
+      // n(A) filas y n(B) columnas: hoy platos y bebidas. Los casos mudados de `pares-orden` ya traen p: no se tocan.
+      cartesiano: v => (v.p !== undefined ? null : { p: enPaso(v.a, 1, 4, 1, 2), b: enPaso(v.b, 1, 4, 1, 2) }),
+    },
+    'razonamiento-matematico.trazos-y-perimetros': {
+      // Los mismos impares: el cuadrado (0) es el marco; una diagonal (2); dos diagonales (4) es la barra con la diagonal.
+      // La figura en dos partes no tiene par: abre como empieza el juego.
+      'un-solo-trazo': v => (v.dis !== undefined ? null : { dis: { cuadrado: 'marco', diagonal: 'diagonal', sobre: 'cruz' }[v.fig] || 'marco', ini: 'A' }),
+      // La misma ventana de 6 × 4 cm y el mismo tramo repetido, con otro nombre.
+      'recorrido-minimo': v => { const w = { tc: 'medio', tcu: 'vertical', lcr: 'horizontal' }[v.rep]; return w ? { rep: w } : null; },
+      // Las mismas gradas en 10 × 6, con los tramos en su sitio.
+      'deslizar-lados': v => (v.ver !== undefined ? null : { n: enPaso(v.n, 1, 6, 1, 2), ver: 'no' }),
+      // El mismo listón de 12 cm; con 5 arcos el diámetro no era exacto y ya no se ofrece: pasa a 6.
+      'arcos-que-suman': v => ([1, 2, 3, 4, 6].includes(v.n) ? null : { n: v.n >= 5 ? 6 : 2 }),
+    },
+    'trigonometria.triangulos-oblicuangulos': {
+      // Los mismos ángulos A y B: el triángulo tiene la misma forma. El tamaño (R) ya no se elige.
+      'ley-de-senos': v => (v.R === undefined ? null : { A: enPaso(v.A, 20, 110, 5, 50), B: enPaso(v.B, 20, 60, 5, 45) }),
+      // El mismo lado a contra b = 6 (el ángulo pasó de 35° a 30°). Solo a = 1,5 queda fuera: pasa a 2, que tampoco alcanza la base.
+      'caso-ambiguo': v => (v.a < 2 ? { a: 2 } : null),
+      // La misma base de 6 con sus dos ángulos; A llega hoy hasta 50° y B empieza en 35°.
+      'proyecciones-tangentes': v => { const w = { A: enPaso(v.A, 25, 50, 5, 40), B: enPaso(v.B, 35, 115, 5, 60) }; return w.A === v.A && w.B === v.B ? null : w; },
+    },
+    'fisica.ondas-mecanicas': {
+      // La misma onda (la cresta va por 0,5 + 2t): el reloj pasa al paso de 0,05 s más cercano.
+      'la-cresta-avanza': v => { const t = enPaso(v.t, 0, 1.75, 0.05, 0); return t === v.t ? null : { t }; },
+      // La onda iba hacia +x a 2 m/s con frecuencia f: k = πf y ω = 2πf, con el signo −. Solo hay f = 1, 2 y 4 Hz: va la más cercana.
+      'funcion-de-onda': v => { if (v.k !== undefined) return null; const k = v.f < 1.5 ? 1 : v.f < 3 ? 2 : 4; return { k, w: 2 * k, s: '−', t: v.t <= 0.25 ? enPaso(v.t, 0, 0.25, 0.025, 0) : 0 }; },
+      // La misma rapidez √(T/μ): la soga de hoy es la delgada (0,01 kg/m), así que la gruesa pide la cuarta parte de la tensión.
+      'rapidez-cuerda': v => (v.F !== undefined ? null : { F: enPaso(entre(v.T, 10, 90, 16) / (v.mu === 0.04 ? 4 : 1), 4, 100, 4, 16), g: 'suave' }),
+      // El mismo modo: n vientres salen hoy con f = n · 100 Hz.
+      'ondas-estacionarias': v => (v.f !== undefined ? null : { f: 100 * enPaso(v.n, 1, 4, 1, 1) }),
+    },
+    'razonamiento-verbal.texto-y-contexto': {
+      // El juego de antes es hoy, tal cual, la mesa del mismo nombre: el caso de `juego-<idea>` se muda a ella sin cambiar nada.
+      deicticos: (v, mesa) => (mesa !== 'juego-deicticos' || v.f !== undefined || v.k === undefined ? null
+        : { mesa: 'deicticos', valores: { k: ['a', 'b', 'c'].includes(v.k) ? v.k : 'a', w: ['n', 'm', 'q'].includes(v.w) ? v.w : 'm' } }),
+      'emisor-destinatario': (v, mesa) => (mesa !== 'juego-emisor-destinatario' || v.k === undefined ? null
+        : { mesa: 'emisor-destinatario', valores: { k: ['directora', 'amiga', 'grupo'].includes(v.k) ? v.k : 'directora', p: ['s', 'p', 'x', 'f'].includes(v.p) ? v.p : 's' } }),
+      // Otra frase, pero lo mismo que hace en cada situación: pedir, informar o advertir.
+      'misma-frase': v => { const w = { clase: 'mama', llamada: 'amigo', viaje: 'guardian' }[v.k]; return w ? { k: w } : null; },
+    },
+    'razonamiento-verbal.textos-argumentativos-y-dialecticos': {
+      // Otro debate, la misma mirada: la cuestión es hoy «c» (ahí se ve la postura de A y la de B); lo común conserva su valor.
+      'cuestion-y-posturas': v => (['cuestion', 'a', 'b'].includes(v.k) ? { k: 'c' } : null),
+      // El mismo debate del celular: «integra» y «repite» conservan su valor; juntar las dos sin resolver es hoy «pega».
+      'tesis-antitesis-sintesis': v => (v.k === 'junta' ? { k: 'pega' } : null),
+    },
+    'trigonometria.areas-y-lineas-notables': {
+      // Tres triángulos fijos (13-14-15, 5-5-6 y 4-5-6) y tres radios: ninguno cabe en lados de 6 a 10. Abre como empieza el juego.
+      'area-y-radios': v => (v.tri === undefined ? null : { a: 7, b: 8, c: 9 }),
+      // El pie D partía la base de 8 en m y 8 − m; hoy la base mide 7: D queda en la misma proporción (el punto medio sigue en el medio).
+      cevianas: v => (v.d !== undefined ? null : { d: enPaso(7 * entre(v.m, 1, 7, 2) / 8, 0.5, 6.5, 0.5, 2) }),
+    },
   };
   function juegosCambiados(est) {
     let cambio = false;
     for (const c of Array.isArray(est.coleccion) ? est.coleccion : []) {
       const de = c && JUEGOS_CAMBIADOS[c.unidad], idea = de && String(c.mesa || '').replace(/^juego-/, '');
       if (!de || !Object.prototype.hasOwnProperty.call(de, idea) || !c.valores || typeof c.valores !== 'object') continue;
-      const w = de[idea](c.valores);
+      const w = de[idea](c.valores, c.mesa);
       if (!w) continue;
       if (c.valoresAntes === undefined) c.valoresAntes = c.valores;
       // Si el juego nuevo no puede mostrar el caso y una mesa libre sí, el caso se muda a esa mesa.
