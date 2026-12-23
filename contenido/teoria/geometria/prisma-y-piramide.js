@@ -407,7 +407,7 @@
         sentido: pide === 'V' ? 'El volumen va en cm³: cuenta cubitos de 1 cm de arista.' : 'Un área va en cm²: cuenta cuadraditos de 1 cm de lado.' },
       respuesta: [dF(u(val))] };
   }
-  const OBJ_ECHADO = [['Una barra de chocolate', 'cm'], ['Un bloque de queso', 'cm'], ['Una carpa', 'm'], ['Una caseta de perro', 'm']];
+  const OBJ_ECHADO = [['Una barra de chocolate', 'cm'], ['Un bloque de queso', 'cm'], ['Una carpa', 'm'], ['Un galpón', 'm']];
   function echado1(r) {
     const [m2_, ht, lado] = r.de([[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [5, 12, 13], [12, 5, 13]]), w = 2 * m2_;
     const [obj, u] = r.de(OBJ_ECHADO), L = u === 'm' ? r.ent(3, 9) : r.ent(10, 30);
@@ -432,7 +432,7 @@
   }
   const CAJAS4 = [[1, 2, 2, 3], [2, 3, 6, 7], [1, 4, 8, 9], [4, 4, 7, 9], [2, 6, 9, 11], [3, 4, 12, 13], [2, 10, 11, 15], [6, 6, 7, 11], [4, 8, 8, 12], [2, 5, 14, 15]];
   function caja1(r) {
-    const [a, b, c, Dg] = r.de(CAJAS4), pide = r.de(['V', 'AT', 'D']), obj = r.de(['Una caja', 'Un cajón', 'Una pecera cerrada', 'Un ladrillo de juguete']);
+    const [a, b, c, Dg] = r.de(CAJAS4), pide = r.de(['V', 'AT', 'D']), obj = r.de(['Una caja', 'Una cajita de cartón', 'Un bloque de madera', 'Un ladrillo de juguete']);
     const V_ = a * b * c, AT_ = 2 * (a * b + b * c + a * c);
     const val = { V: V_, AT: AT_, D: Dg }[pide], u = { V: cm3, AT: cm2, D: cm }[pide];
     const que = { V: 'su volumen', AT: 'su área total', D: 'su diagonal, de una esquina a la opuesta' }[pide];
@@ -1057,7 +1057,10 @@
         sentido: `La altura, ${h}, es menor que la arista, ${e}.` }, respuesta: [dF(cm(h))] };
   }
   function otra3(r) {
-    const [nom, n] = r.de([['un triángulo equilátero', 3], ['un hexágono regular', 6], ['un pentágono regular', 5]]), l = r.ent(2, 9), ap = r.ent(3, 12), p = n * l / 2, AL_ = p * ap;
+    const [nom, n] = r.de([['un triángulo equilátero', 3], ['un hexágono regular', 6], ['un pentágono regular', 5]]), l = r.ent(2, 9);
+    // La apotema de la pirámide es la hipotenusa de h y r: tiene que ser más larga que la apotema de la base (con un
+    // pentágono de 8 cm de lado, r ≈ 5,5 cm: una apotema de 4 cm no existe; segunda auditoría, 23 dic).
+    const rBase = l / (2 * Math.tan(Math.PI / n)), ap = r.ent(Math.max(3, Math.floor(rBase) + 1), 12), p = n * l / 2, AL_ = p * ap;
     return { pregunta: `Una pirámide regular tiene por base ${nom} de ${l} cm de lado, y su apotema mide ${ap} cm. ¿Cuánto mide su área lateral?`,
       datos: [D.alPir], opciones: ops(AL_, [
         { id: 'per', valor: 2 * AL_, error: 'GE-PP2', siFuera: 'Usaste el perímetro entero. Cada cara es un triángulo: la mitad de base por altura.' },
