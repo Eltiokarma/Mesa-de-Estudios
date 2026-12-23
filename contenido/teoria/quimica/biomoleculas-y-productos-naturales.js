@@ -1053,6 +1053,10 @@
     // Laboratorio (docs/teoria.md §4b): sin preguntas. La primera mesa es más rica que los juegos: dos tipos de
     // bloque, hasta 8 y el anillo. La segunda arma una grasa con tres ácidos distintos; la tercera desliza el punto
     // por las mediciones de color. La lectura dice entradas y resultado, para que un caso guardado se lea solo.
+    // Lector en frío (23 dic): estas palabras del curso tienen aquí otro sentido («grupo OH» no es una columna de la tabla,
+    // «bloque Glc» no es una zona de la tabla, «ácido graso saturado» no es una solución saturada, «en qué orden van» no es
+    // un orden de reacción, «hidrólisis parcial» no es una presión parcial). No se marcan: su definición confundiría.
+    glosarioSin: ['grupo', 'bloque', 'solución saturada', 'orden de reacción', 'presión parcial'],
     glosario: [
       { termino: 'carbohidrato', simple: 'Un azúcar, o una cadena de azúcares.', def: 'Azúcar simple o molécula hecha de azúcares simples unidos entre sí.',
         formas: ['carbohidrato', 'carbohidratos'], ejemplos: ['Glucosa: un azúcar simple.', 'Sacarosa, el azúcar de mesa: dos azúcares unidos.', 'Almidón: una cadena de muchas glucosas.'], ver: ['monosacárido', 'almidón'] },
