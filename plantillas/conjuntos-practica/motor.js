@@ -101,6 +101,7 @@
   // ---- Datos que se repiten (herramientas, no el paso hecho; contrato, punto 13) ----
   const D = {
     n: 'n(A): el número de elementos distintos de A. Un elemento repetido en la lista se cuenta una vez.',
+    nCorto: 'n(A): cuántos elementos tiene el conjunto A.',
     tal: '«/» se lee «tal que»: {x / …} reúne los x que cumplen lo que sigue.',
     N: 'ℕ: los números naturales 0, 1, 2, 3, …',
     Z: 'ℤ: los números enteros …, −2, −1, 0, 1, 2, …',
@@ -118,7 +119,7 @@
     nUnion: 'n(A ∪ B) = n(A) + n(B) − n(A ∩ B)',
     nDif: 'n(A − B) = n(A) − n(A ∩ B)',
     ninguno: 'Los que no están en ningún grupo: n(U) − n(A ∪ B).',
-    carroll: 'Diagrama de Carroll: cada casilla es una región; cada fila y cada columna suman su total.',
+    carroll: 'Diagrama de Carroll: cada casilla es una región; cada fila y cada columna tienen su suma al final.',
     nUnion3: 'Unión de tres: se suman los tres grupos, se restan las tres parejas y se suma el centro.',
     nUnion3F: 'n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A ∩ B) − n(A ∩ C) − n(B ∩ C) + n(A ∩ B ∩ C)',
     incl: 'Cada dato de dos grupos, como n(A ∩ B), cuenta también a los que están en los tres.',
@@ -165,7 +166,8 @@
     const suma = base.reduce((t, x) => t + x, 0), unaVez = base.filter(x => !rep.includes(x)).length;
     return {
       enunciado: ['El encargado de la tómbola escribió el conjunto de los números que salieron así: ', LA(), ` = {${lista.map(num).join('; ')}}.`],
-      pregunta: ['¿Cuánto vale n(', LA(), ')?'], datos: [D.n], correcta: String(k), clave: String(k),
+      // En «Ahora tú» el dato no dice que el repetido cuenta una vez: es lo que se pregunta.
+      pregunta: ['¿Cuánto vale n(', LA(), ')?'], datos: [banco === 'resuelve' ? D.n : D.nCorto], correcta: String(k), clave: String(k),
       errores: [
         err('CJ-04', String(lista.length), `Bien contar lo que está escrito. Pero ${pl(rep.length, 'número aparece', 'números aparecen')} dos veces, y un elemento se cuenta una sola vez: contando cada escritura, así sale ${lista.length}.`),
         err('CJX-SUMA', String(suma), `Bien quedarte con los números distintos. Pero n(A) cuenta cuántos son, no cuánto suman: la suma da ${suma}.`),
@@ -552,8 +554,9 @@
     nAB: r.ab + r.abc, nAC: r.ac + r.abc, nBC: r.bc + r.abc, uno: r.a + r.b + r.c, dos: r.ab + r.ac + r.bc, tres: r.abc,
     union: r.a + r.b + r.c + r.ab + r.ac + r.bc + r.abc, U: r.a + r.b + r.c + r.ab + r.ac + r.bc + r.abc + r.fuera });
   const venn3 = r => ({ escena: 'venn3', regiones: { A: String(r.a), B: String(r.b), C: String(r.c), AB: String(r.ab), AC: String(r.ac), BC: String(r.bc), ABC: String(r.abc), '': String(r.fuera) } });
-  function regiones(rng) {
-    const r = regionesAzar(rng), k = cuentas3(r), pide = rng.elegir(['nA', 'nAB', 'dos', 'alMenosDos', 'soloA']);
+  function regiones(rng, banco) {
+    // «Solo en A» se lee directo del diagrama: queda como caso resuelto, no como pregunta de «Ahora tú».
+    const r = regionesAzar(rng), k = cuentas3(r), pide = rng.elegir(banco === 'resuelve' ? ['nA', 'nAB', 'dos', 'alMenosDos', 'soloA'] : ['nA', 'nAB', 'dos', 'alMenosDos']);
     const val = { nA: k.nA, nAB: k.nAB, dos: k.dos, alMenosDos: k.dos + k.tres, soloA: r.a }[pide];
     const pideT = { nA: ['Piden n(', LA(), '): todo el aro de ', LA(), '.'], nAB: ['Piden n(', LA(), ' ∩ ', LB(), '): los que están en ', LA(), ' y en ', LB(), ', con o sin ', LC(), '.'], dos: ['Piden los que están en exactamente dos talleres.'], alMenosDos: ['Piden los que están en dos o en tres talleres.'], soloA: ['Piden los que están en ', LA(), ' y en ningún otro.'] }[pide];
     const q = { nA: ['¿Cuánto vale n(', LA(), ')?'], nAB: ['¿Cuánto vale n(', LA(), ' ∩ ', LB(), ')?'], dos: ['¿Cuántos están en exactamente dos talleres?'], alMenosDos: ['¿Cuántos están en al menos dos talleres?'], soloA: ['¿Cuántos están solo en ', LA(), '?'] }[pide];
@@ -578,8 +581,9 @@
     return {
       enunciado: ['En los talleres ', LA(), ', ', LB(), ' y ', LC(), ` hay estos alumnos: solo en A, ${r.a}; solo en B, ${r.b}; solo en C, ${r.c}; solo en A y B, ${r.ab}; solo en A y C, ${r.ac}; solo en B y C, ${r.bc}; en los tres, ${r.abc}.`], pregunta: q,
       // Con el diagrama a la vista (teoría), el enunciado no repite las siete regiones.
-      enunciadoCorto: ['El diagrama muestra cuántos alumnos hay en cada región de los talleres ', LA(), ', ', LB(), ' y ', LC(), '.'],
-      datos: [D.exacto, 'n(A): todos los que están en el aro A, en cualquiera de sus regiones.'], correcta: String(val), clave: String(val), errores,
+      enunciadoCorto: ['El diagrama trae cuántos alumnos hay en cada región de los talleres ', LA(), ', ', LB(), ' y ', LC(), '.'],
+      // El dato es el de lo que se pide, no el de otra pregunta (lector en frío 2).
+      datos: [{ nA: 'n(A): todos los que están en el aro A, en cualquiera de sus regiones.', nAB: 'n(A ∩ B): los que están en A y en B, estén o no en C.', dos: D.exacto, alMenosDos: D.exacto, soloA: 'Solo en A: los de A que no están en B ni en C.' }[pide]], correcta: String(val), clave: String(val), errores,
       pasos: [paso('pide', pideT), paso('datos', ['Cada número del diagrama es una región, sin repetir a nadie.']),
         paso('regla', ['Se suman las regiones que cumplen lo que se pide.']), paso('cuentas', ['Las regiones que cumplen:'], ec),
         paso('sentido', [`Todas las regiones de adentro suman ${k.union}; la respuesta es una parte.`])],
