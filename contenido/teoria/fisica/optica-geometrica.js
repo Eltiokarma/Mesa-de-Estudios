@@ -303,7 +303,7 @@
     { nivel: 3, titulo: 'Aceite sobre agua',
       enunciado: ['Una capa de aceite (n = 1,5) flota sobre agua (n = 4/3). Un rayo baja del aire al aceite con ', T1, ' = 53° y sigue hasta el agua. ¿Qué ángulo forma con la normal dentro del agua?'],
       alternativas: ['53°', 'Unos 32°', 'Unos 24°', '37°', 'Unos 64°'],
-      datos: [D.snell, D.sen37],
+      datos: [D.snell, D.aire, D.sen37],
       solucion: [
         { texto: 'En cada cara, n · sen θ se conserva. Del aire al agua el producto no cambia, sin importar el aceite:', ecuacion: ['1 · 0,8 = ', frac('4', '3'), ' · sen θ  →  sen θ = 0,6'] },
         { texto: ['El ángulo en el agua es ', neg('37°'), '. 53° supone que no se desvía. Unos 32° es el ángulo dentro del aceite. Unos 24° divide entre los dos índices. Unos 64° pone 53° dentro del aceite.'] },
@@ -340,7 +340,7 @@
       ? [`Con un transportador se mide que un rayo llega desde el aire formando ${90 - q.a}° con la superficie de un bloque y que, adentro, forma ${90 - q.b}° con la superficie. ¿Cuál es el índice del bloque?`]
       : [`La luz pasa de un medio donde viaja a ${f(q.v1)} × 10⁸ m/s a otro donde viaja a ${f(q.v2)} × 10⁸ m/s. Llega con `, T1, ` = ${q.a}°. ¿Cuánto vale `, T2, '?']);
   const datosSnell = q => (q.tipo === 0 ? [D.snell, ...(q.n1 === 1 || q.n2 === 1 ? [D.aire] : []), ...(q.n1 === 4 / 3 || q.n2 === 4 / 3 ? [D.agua] : []), ...datosSen(q.a, q.b)]
-    : q.tipo === 1 ? [D.snell, D.normal, ...datosSen(q.a, q.b)] : [D.snell, D.n, ...datosSen(q.a, q.b)]);
+    : q.tipo === 1 ? [D.snell, D.aire, D.normal, ...datosSen(q.a, q.b)] : [D.snell, D.n, ...datosSen(q.a, q.b)]);
   const nFmt = x => (Math.abs(x - Math.sqrt(3)) < 1e-9 ? '√3 ≈ 1,73' : Math.abs(x - Math.SQRT2) < 1e-9 ? '√2 ≈ 1,41' : Math.abs(x - 4 / 3) < 1e-9 ? '4/3 ≈ 1,33' : f(x, 2));
 
   const snell = {
@@ -426,7 +426,7 @@
       hecho: 'El Sol se ve aunque ya se ocultó',
       parrafos: [
         'El aire es más denso cerca del suelo, así que su índice de refracción crece a medida que la luz baja por la atmósfera. Por eso la luz del Sol no llega en línea recta: se dobla poco a poco mientras atraviesa el aire.',
-        'Al atardecer, esa desviación levanta la imagen del Sol unos 34 minutos de arco, algo más que el ancho del Sol en el cielo. Cuando su borde parece tocar el horizonte, el Sol ya está, en realidad, por debajo de él.',
+        'Al atardecer, esa desviación levanta la imagen del Sol algo más de medio grado, un poco más que el ancho del Sol en el cielo. Cuando su borde parece tocar el horizonte, el Sol ya está, en realidad, por debajo de él.',
       ],
       pregunta: {
         texto: 'Si la Tierra no tuviera atmósfera, ¿el Sol se ocultaría antes o después que ahora?',
@@ -435,11 +435,11 @@
           { id: 'despues', texto: 'Después: sin aire, la luz llega más lejos', error: 'OG-ALCANCE',
             siFuera: 'Es cierto que el aire absorbe un poco de luz. Pero lo que retrasa la puesta es que el aire dobla la luz, y sin aire nada la doblaría.' },
           { id: 'igual', texto: 'A la misma hora: el aire no cambia nada', error: 'R1',
-            siFuera: 'Es cierto que el aire desvía muy poco la luz. Pero esos 34 minutos de arco bastan para ver el Sol unos minutos más.' },
+            siFuera: 'Es cierto que el aire desvía muy poco la luz. Pero ese medio grado basta para ver el Sol unos minutos más.' },
         ],
         porque: 'La atmósfera dobla la luz y nos muestra el Sol más alto de lo que está. Sin ese doblez, lo veríamos en su lugar real, que ya está más abajo.',
       },
-      fuente: 'U.S. Naval Observatory, «Rise, Set, and Twilight Definitions»: refracción de unos 34′ en el horizonte.',
+      fuente: 'A. Jenkins, «The Sun’s position in the sky», arXiv:1208.1043: en el horizonte, el Sol está unos 0,6° más abajo de donde se ve.',
     },
     resuelve: {
       pieza: 'fis-optica',
@@ -582,8 +582,8 @@
         lineas: [{ puntos: [[0, -3.6], [-2.7, 0]], grosor: 2 }, { puntos: [[0, -3.6], [2.7, 0]], grosor: 2 }, { puntos: [[0, -3.6], [0, 0]], punteada: true, grosor: 1.2 }],
         puntos: [{ x: 0, y: -3.6, r: 5 }], cotas: [{ de: [0, 0.5], a: [2.7, 0.5], texto: 'R = ?' }, { de: [0.5, -3.6], a: [0.5, 0], texto: 'h = 2 m' }],
         alt: 'Un foco en el fondo de un estanque; dos rayos suben inclinados y marcan el borde del círculo por donde sale la luz, de radio R.' }),
-      enunciado: ['Un foco está en el fondo de un estanque, a 2 m de profundidad, en un líquido de índice 5/3. La luz solo sale por un círculo de la superficie. ¿Cuál es su radio R?'],
-      datos: [D.critico, D.sen37, D.tan37, 'En el borde del círculo, el rayo llega con el ángulo crítico'],
+      enunciado: ['Un foco está en el fondo de un estanque, a 2 m de profundidad, en un líquido de índice 5/3. La luz solo sale al aire por un círculo de la superficie. ¿Cuál es su radio R?'],
+      datos: [D.critico, D.aire, D.sen37, D.tan37, 'En el borde del círculo, el rayo llega con el ángulo crítico'],
       solucion: [
         { texto: 'Primero el ángulo crítico:', ecuacion: ['sen ', TC, ' = ', frac('1', '5/3'), ' = 0,6  →  ', TC, ' = 37°'] },
         { texto: 'El radio es el cateto opuesto a θc, y la profundidad, el cateto vecino:', ecuacion: ['R = 2 · tan 37° = 2 · ', frac('3', '4'), ' = ', neg('1,5 m')] },
@@ -611,7 +611,7 @@
       respuesta: ['x = ', neg('8 cm')] },
     { nivel: 2, titulo: 'Un prisma que refleja',
       enunciado: ['Un rayo entra sin desviarse a un prisma de vidrio (n = 1,5) y llega a su cara inclinada formando 45° con la normal. Afuera hay aire. ¿Sale por esa cara?'],
-      datos: [D.critico, TABLA_CRIT, D.pasa],
+      datos: [D.critico, D.aire, TABLA_CRIT, D.pasa],
       solucion: [
         { texto: 'El ángulo crítico del vidrio con el aire:', ecuacion: ['sen ', TC, ' = ', frac('1', '1,5'), ' ≈ 0,67  →  ', TC, ' ≈ 41,8°'] },
         { texto: 'El rayo llega con 45°, más que 41,8°: no sale y se refleja toda. Así trabajan los prismas de unos binoculares.' },
@@ -628,7 +628,7 @@
     { nivel: 3, titulo: 'El brillo del diamante',
       enunciado: ['El índice del diamante es 2,42. ¿Cuál es el ángulo crítico de la luz que va del diamante al aire?'],
       alternativas: ['Unos 66°', 'Unos 42°', '90°', 'Unos 24°', 'Unos 49°'],
-      datos: [D.critico, TABLA_CRIT],
+      datos: [D.critico, D.aire, TABLA_CRIT],
       solucion: [
         { texto: 'Con el aire afuera:', ecuacion: ['sen ', TC, ' = ', frac('1', '2,42'), ' ≈ 0,41  →  ', TC, ' ≈ ', pH('24,4°')] },
         { texto: 'Unos 66° se mide desde la superficie; unos 42° es el del vidrio y unos 49°, el del agua; 90° es el ángulo de afuera, no el crítico.' },
@@ -644,9 +644,9 @@
       ],
       respuesta: [neg('B'), ', I y III'] },
     { nivel: 3, titulo: 'El círculo de luz del estanque',
-      enunciado: ['Un foco está a 4,5 m de profundidad en un estanque con un líquido de índice 5/4. ¿Cuál es el radio del círculo por donde sale la luz?'],
+      enunciado: ['Un foco está a 4,5 m de profundidad en un estanque con un líquido de índice 5/4. ¿Cuál es el radio del círculo por donde sale la luz al aire?'],
       alternativas: ['6 m', 'Unos 3,4 m', '7,5 m', '4,5 m', '3,6 m'],
-      datos: [D.critico, D.sen37, D.tan37],
+      datos: [D.critico, D.aire, D.sen37, D.tan37],
       solucion: [
         { texto: 'El ángulo crítico:', ecuacion: ['sen ', TC, ' = ', frac('1', '5/4'), ' = 0,8  →  ', TC, ' = 53°'] },
         { texto: 'El radio es el cateto opuesto a θc:', ecuacion: ['R = 4,5 · tan 53° = 4,5 · ', frac('4', '3'), ' = ', neg('6 m')] },
@@ -695,8 +695,8 @@
   }
   const enunTotal = q => (q.tipo === 0 ? [`La luz va de un medio de índice ${nPal(q.n1)} hacia ${afuera(q.n2)}. ¿Cuál es su ángulo crítico?`]
     : q.tipo === 1 ? [`La luz que va de un material hacia ${afuera(q.n2)} tiene un ángulo crítico de ${q.c}°. ¿Cuál es el índice del material?`]
-      : [`Un foco está a ${f(q.h)} m de profundidad en un estanque con un líquido de índice ${nPal(q.n)}. ¿Cuál es el radio del círculo por donde sale la luz?`]);
-  const datosTotal = q => [D.critico, ...(q.tipo !== 2 && q.n2 === 1 ? [D.aire] : []), ...datosSen(q.c), ...(q.tipo === 2 ? [D.tan37, 'tan 45° = 1'] : [])];
+      : [`Un foco está a ${f(q.h)} m de profundidad en un estanque con un líquido de índice ${nPal(q.n)}. ¿Cuál es el radio del círculo por donde sale la luz al aire?`]);
+  const datosTotal = q => [D.critico, ...(q.tipo === 2 || q.n2 === 1 ? [D.aire] : []), ...datosSen(q.c), ...(q.tipo === 2 ? [D.tan37, 'tan 45° = 1'] : [])];
   const nFmt2 = x => (Math.abs(x - 5 / 3) < 1e-9 ? '5/3 ≈ 1,67' : Math.abs(x - Math.SQRT2) < 1e-9 ? '√2 ≈ 1,41' : Math.abs(x - 2 / Math.sqrt(3)) < 1e-9 ? '2/√3 ≈ 1,15' : Math.abs(x - 20 / 9) < 1e-9 ? '20/9 ≈ 2,22' : f(x, 2));
 
   const totalIdea = {
@@ -778,7 +778,7 @@
       hecho: 'La luz viaja atrapada dentro de la fibra óptica',
       parrafos: [
         'Una fibra óptica es un hilo de vidrio casi tan fino como un cabello, envuelto en otra capa de vidrio con un índice un poco menor. La luz entra por un extremo y choca con la pared del hilo con un ángulo mayor que el crítico.',
-        'En cada choque la luz vuelve entera al núcleo, así que avanza en zigzag aunque el hilo se curve. Por fibras así viaja el internet de la Red Dorsal Nacional, que según el MTC tiene más de 13 500 km y llega a 180 capitales de provincia.',
+        'En cada choque la luz vuelve entera al núcleo, así que avanza en zigzag aunque el hilo se curve. Por fibras así viaja el internet de la Red Dorsal Nacional, que según el MTC tiene unos 13 500 km y llega a 180 capitales de provincia.',
       ],
       pregunta: {
         texto: 'Si la capa que envuelve al hilo tuviera más índice que el hilo, ¿la luz seguiría atrapada?',
@@ -791,7 +791,7 @@
         ],
         porque: 'El ángulo crítico existe solo si la luz va hacia un medio de menor índice. Con una capa de mayor índice, la luz pasaría a la capa en cada choque.',
       },
-      fuente: 'MTC, presentación a la Comisión de Transportes del Congreso (2023): 13 640 km y 180 capitales de provincia.',
+      fuente: 'T. Anaya y otros, «Escuelas rurales en el Perú», Educación 30(58), 2021 (SciELO Perú), con datos del MTC: 13 500 km y 180 capitales.',
     },
     resuelve: {
       pieza: 'fis-optica',
@@ -957,7 +957,11 @@
     if (Number.isFinite(fv)) for (const xF of espejo ? [fv] : [fv, -fv]) {
       const x = espejo ? -xF : xF;
       // La «F» va justo debajo del foco, a unos 17 px: ahí queda el hueco entre los dos rayos que se abren desde el foco.
-      if (x > v.x0 + 0.5 && x < v.x1 - 0.5) { datos.puntos.push({ x, y: 0, r: 3.5, color: 'i' }); datos.textos.push({ x, y: -17 / escala(v), t: 'F', color: 'i', peso: 700 }); }
+      // En la lente, el foco del otro lado tiene debajo los tres rayos que ya cruzaron (segunda auditoría: la «F» salía
+      // tachada): en la lente convergente, su letra va arriba y a la derecha del punto, donde no pasa ninguno.
+      const otroLado = !espejo && fv > 0 && x > 0 && o.rayos !== false;
+      if (x > v.x0 + 0.5 && x < v.x1 - 0.5) { datos.puntos.push({ x, y: 0, r: 3.5, color: 'i' });
+        datos.textos.push(otroLado ? { x: x + 6 / escala(v), y: 6 / escala(v), t: 'F', color: 'i', peso: 700, ancla: 'start' } : { x: !espejo && fv < 0 && x > 0 ? x - 7 / escala(v) : x, y: (!espejo && fv < 0 && x > 0 ? -27 : -17) / escala(v), t: 'F', color: 'i', peso: 700 }); }
     }
     if (im && !o.oculta) {
       const xi = X(im.di), hi = im.m * o.h;
@@ -1242,7 +1246,7 @@
         ],
         porque: 'En un espejo plano, la imagen está siempre tan lejos detrás del espejo como el objeto delante. Cada centímetro que el actor se acercaba, el fantasma también se acercaba.',
       },
-      fuente: 'History of Science Museum, Universidad de Oxford, «Pepper’s Ghost: how it works»; Royal Polytechnic, Londres, 1862.',
+      fuente: 'J. H. Pepper, The True History of the Ghost (1890), en archive.org: Royal Polytechnic, Londres, Navidad de 1862.',
     },
     resuelve: {
       pieza: 'fis-optica',
@@ -1587,7 +1591,7 @@
         ],
         porque: 'La imagen del espejo plano tiene el mismo tamaño que el objeto, así que el conductor juzga bien a qué distancia viene un auto. El convexo achica y hace parecer lejos lo que está cerca.',
       },
-      fuente: '49 CFR 571.111 (FMVSS 111), espejos retrovisores: el espejo convexo del lado del pasajero lleva ese aviso.',
+      fuente: '49 CFR 571.111 (FMVSS 111), S5.4.2, leído en archive.org: el espejo convexo del lado del pasajero lleva ese aviso.',
     },
     resuelve: {
       pieza: 'fis-optica',
@@ -1824,7 +1828,7 @@
       tarjetas: [
         { titulo: 'Dos clases de lentes', texto: ['Una lente convergente es más gruesa en el centro que en los bordes, como una lupa, y junta en su foco los rayos que llegan paralelos. Una lente divergente es más delgada en el centro y los separa.'],
           dibujo: FIG({ vista: { x0: -22, x1: 22, y0: -12, y1: 12 }, lineas: [{ puntos: [[-21.7, 0], [21.7, 0]], grosor: 1, op: 0.45 },
-            ...[5, 2.5, -2.5, -5].map(y => ({ puntos: [[-21, y], [0, y], [21, y - 21 * y / 10]], grosor: 1.5, puntas: [0.3, 0.75] }))],
+            ...[6, 3.5, -3.5, -6].map(y => ({ puntos: [[-21, y], [0, y], [21, y - 21 * y / 10]], grosor: 1.5, puntas: [0.3, 0.75] }))],
             lentes: [{ x: 0, y: 0, alto: 16, tipo: 'convergente' }], puntos: [{ x: 10, y: 0, r: 3.5, color: 'i' }, { x: -10, y: 0, r: 3.5, color: 'i' }],
             textos: [{ x: 10, y: -1.7, t: 'F', color: 'i', peso: 700 }, { x: -10, y: -1.7, t: 'F', color: 'i', peso: 700 }],
             alt: 'Cuatro rayos paralelos atraviesan una lente convergente y se juntan en su foco, al otro lado.' }) },
@@ -1898,7 +1902,7 @@
       hecho: 'Tu retina recibe el mundo de cabeza',
       parrafos: [
         'El ojo funciona como una cámara: la córnea y el cristalino forman una lente convergente, y la retina, al fondo del ojo, hace de pantalla. La imagen que se forma en la retina es real y está invertida.',
-        'Johannes Kepler lo explicó en 1604, en un libro sobre óptica, y dijo que enderezar esa imagen no era un problema de la luz. Hoy se sabe que el cerebro interpreta la imagen invertida y nos hace ver el mundo derecho.',
+        'Johannes Kepler lo explicó en 1604, en un libro sobre óptica: fue la primera explicación correcta de cómo funciona el ojo. Hoy se sabe que el cerebro interpreta la imagen invertida y nos hace ver el mundo derecho.',
       ],
       pregunta: {
         texto: 'Para formar en la retina la imagen real de un objeto lejano, ¿qué tipo de lente es el ojo?',
@@ -1911,7 +1915,7 @@
         ],
         porque: 'Solo una lente convergente junta en un punto los rayos que salen de un punto del objeto. Por eso la imagen de la retina es real, como la de un proyector en la pared.',
       },
-      fuente: 'J. Kepler, Ad Vitellionem Paralipomena (1604); D. C. Lindberg, Theories of Vision from al-Kindi to Kepler (1976).',
+      fuente: 'MacTutor (Universidad de St Andrews), biografía de Johannes Kepler: Ad Vitellionem paralipomena (1604) y la imagen invertida en la retina.',
     },
     resuelve: {
       pieza: 'fis-optica',
@@ -1993,7 +1997,9 @@
     for (const y of ys) {
       lineas.push({ puntos: [[v.x0 + 0.5, y], [0, y]], grosor: 1.6, puntas: [0.5] });
       if (o.oculta) continue;
-      const x2 = v.x1 - 0.3, s = recorta(v, [0, y], [x2, y - y * x2 / fv]);
+      // Con la regla debajo (vista V6), un haz que se abre mucho después del foco se corta antes de llegar a ella.
+      const tope = v === V6 && !o.preg && fv > 0 ? fv * (1 + (alto / 2 + 1.5) / Math.abs(y)) : Infinity;
+      const x2 = Math.min(v.x1 - 0.3, tope), s = recorta(v, [0, y], [x2, y - y * x2 / fv]);
       if (s) lineas.push({ puntos: s, grosor: 1.6, puntas: [0.35] });
       if (fv < 0) { const a = recorta(v, [0, y], [fv, 0]); if (a) lineas.push({ puntos: a, grosor: 1.2, punteada: true, op: 0.8 }); }
     }
@@ -2003,6 +2009,17 @@
       d.puntos.push({ x: fv, y: 0, r: 3.5, color: 'i' });
       d.cotas.push({ de: [0, -alto / 2 - 2.5], a: [fv, -alto / 2 - 2.5], texto: o.rotF || `f = ${f(fv, 1)} cm`, color: 'i', lado: -1,
         ancla: Math.abs(fv) * escala(v) < 80 ? 'start' : undefined });
+    }
+    // Regla en centímetros bajo la lente (segunda auditoría, 23 dic). En celular, la app achica la figura fija de «Juega»
+    // (a 390 × 844, al 85 % de la de «Lee»), y un foco de 25 cm medía en pantalla casi lo mismo que el de 20 cm de la
+    // tarjeta anterior. Con la regla, cada foco se lee contra sus marcas, que se achican con él.
+    if (v === V6 && !o.preg) {
+      const yR = -alto / 2 - 11;
+      d.lineas.push({ puntos: [[0, yR], [50, yR]], grosor: 1, op: 0.6 });
+      for (let x = 0; x <= 50; x += 10) {
+        d.lineas.push({ puntos: [[x, yR], [x, yR + 1.4]], grosor: 1, op: 0.6 });
+        d.textos.push({ x, y: yR - 3.6, t: x === 50 ? '50 cm' : String(x), ancla: 'middle', tam: 11, peso: 500 });
+      }
     }
     // La pregunta de un ejemplo: flecha corta de largo fijo desde la lente, que no dice dónde cae el foco.
     if (o.preg) d.flechas = [{ de: [0, alto / 2 + 1], ang: 0, px: 40, color: 'i', punteada: true, texto: o.preg }];
@@ -2258,7 +2275,7 @@
     mundo: {
       hecho: 'La córnea es la lente más fuerte del ojo',
       parrafos: [
-        'El ojo humano relajado tiene en total unas 60 dioptrías, y unas 43 las pone la córnea, la capa transparente del frente. El cristalino, que está detrás, aporta el resto y cambia de forma para enfocar de cerca.',
+        'De toda la potencia con que el ojo humano enfoca la luz, unas dos terceras partes las pone la córnea, la capa transparente del frente. El cristalino, que está detrás, aporta el resto y cambia de forma para enfocar de cerca.',
         'La córnea es tan potente porque su cara de adelante toca el aire, y la luz pasa del aire a un tejido de índice cercano a 1,38. El cristalino, en cambio, está rodeado de líquidos de índice parecido al suyo, y por eso dobla menos la luz.',
       ],
       pregunta: {
@@ -2272,7 +2289,7 @@
         ],
         porque: 'El índice del agua es muy parecido al de la córnea, así que la luz casi no se dobla al entrar al ojo. Una máscara deja aire delante de la córnea y le devuelve su potencia.',
       },
-      fuente: 'J. E. Greivenkamp, Field Guide to Geometrical Optics, SPIE (2004): el ojo y sus potencias.',
+      fuente: '«Light and living matter», arXiv:2612.01287: la córnea, de índice 1,376, da unos dos tercios de la potencia del ojo.',
     },
     resuelve: {
       pieza: 'fis-optica',
@@ -2451,14 +2468,14 @@
 
   // =====================================================================================================================
   // Laboratorio: las cuatro mesas de antes, sin cambios (la etapa no toca el laboratorio; las escenas 3D son de la Mesa 3.0).
-  // Su código va tal cual, con sus letras y su paleta viejas (dₒ carmín, dᵢ verde), en un bloque propio para que sus
-  // nombres no choquen con los de la teoría rehecha. La mesa «fabricante» conserva el juego viejo de la idea 6.
+  // Su código va en un bloque propio para que sus nombres no choquen con los de la teoría rehecha; sus colores son los
+  // de la teoría (regla 4, segunda auditoría: dₒ naranja, dᵢ violeta, f turquesa, θc carmín; θ entre espejos, verde). La mesa «fabricante» conserva el juego viejo de la idea 6.
   // =====================================================================================================================
   const LAB = (() => {
-    const t1 = { sub: [{ v: 'c-o', t: 'θ' }, '1'] }, t2 = { sub: [{ v: 'c-i', t: 'θ' }, '2'] }, tc = { sub: [{ v: 'c-o', t: 'θ' }, 'c'] };
-    const dO = { sub: [{ v: 'c-h', t: 'd' }, 'o'] }, dI = { sub: [{ v: 'c-d', t: 'd' }, 'i'] }, fF = { v: 'c-i', t: 'f' };
+    const t1 = { sub: [{ v: 'c-o', t: 'θ' }, '1'] }, t2 = { sub: [{ v: 'c-i', t: 'θ' }, '2'] }, tc = { sub: [{ v: 'c-h', t: 'θ' }, 'c'] };
+    const dO = { sub: [{ v: 'c-o', t: 'd' }, 'o'] }, dI = { sub: [{ v: 'c-f', t: 'd' }, 'i'] }, fF = { v: 'c-i', t: 'f' };
     const n1 = { sub: ['n', '1'] }, n2 = { sub: ['n', '2'] };
-    const COL = { o: 'h', i: 'd', f: 'i', r: 'tinta' };
+    const COL = { o: 'o', i: 'f', f: 'i', r: 'tinta' };
     const rad = g => g * Math.PI / 180, grad = r => r * 180 / Math.PI;
     const refracta = (na, nb, a) => { const s = na * Math.sin(rad(a)) / nb; return s > 1 ? null : grad(Math.asin(s)); };
     const INT = () => Kit.piezas['fis-interfaz'], BANCO = () => Kit.piezas['fis-banco-optico'];
@@ -2470,7 +2487,6 @@
     const hDe = (datos, pt) => (BANCO().constantes.EJE - pt.y) / BANCO().geometria(datos).sy;
     const imgEsp = (fv, d0, h) => { const di = 1 / (1 / fv - 1 / d0); return { d: di, h: -h * di / d0 }; };
     const fFab = (n, R, nm = 1) => 1 / ((n / nm - 1) * (2 / R));
-    const haz = (fv, R, alc = 40) => ({ datos: { tipo: 'lente', f: fv, alcance: alc, alto: 6, colores: COL, haz: [4, 2, -2, -4], grosor: Math.min(1, 10 / R), rotulos: { f: `f = ${f(fv, 1)} cm` } }, estado: {} });
     // El juego de la idea 6 antes de la etapa 19: la mesa «fabricante» lo sigue usando.
     const JUEGA_FAB_VIEJO = {
         consigna: 'Un haz paralelo atraviesa una lente biconvexa en el aire. El radio de sus caras cambia solo: mira el foco. Cambia el índice del vidrio.',
@@ -2479,12 +2495,14 @@
           { id: 'R', etiqueta: 'R', min: 10, max: 40, paso: 10, inicio: 20, unidad: 'cm', decimales: 0, auto: { velocidad: 8, modo: 'rebota' } },
           { id: 'n', etiqueta: 'n', min: 1.4, max: 1.8, paso: 0.1, inicio: 1.5, unidad: '', decimales: 1 },
         ],
-        dibujo: val => haz(fFab(val.n, val.R), val.R, 45),
+        // Segunda auditoría (23 dic): la mesa usa el dibujo de la teoría (el de «Juega»), con la cota de f bajo la lente y
+        // la regla en centímetros. En el banco viejo, «F» quedaba encima de «f = 20 cm» y un rayo cruzaba la otra «F».
+        dibujo: val => juegoFab(val),
         lectura: val => { const fv = fFab(val.n, val.R); return [fF, ` = ${f(fv, 1)}\u00a0cm · P = ${f(100 / fv, 1)}\u00a0D`]; },
         minimo: 3,
     };
     // Mesas del laboratorio.
-    const MEDIOS_LAB = { aire: 1, agua: 1.33, vidrio: 1.5, diamante: 2.42 };
+    const MEDIOS_LAB = { aire: 1, agua: 4 / 3, vidrio: 1.5, diamante: 2.42 };   // agua: 4/3, como en la teoría (se rotula 1,33)
     // El menor ángulo crítico entre todas las parejas de medios de la mesa (para el reto del extremo).
     const N_LAB = Object.values(MEDIOS_LAB);
     const CRIT_MIN = Math.min(...N_LAB.flatMap(na => N_LAB.filter(nb => nb < na).map(nb => grad(Math.asin(nb / na)))));
@@ -2514,7 +2532,7 @@
     // ángulo, espejo cóncavo (con la vela lejos y dentro del foco), retrovisor, lupa, proyector, lente divergente y pecera.
     // Todo lo calcula nucleo/optica3d.js (1/f = 1/dₒ + 1/dᵢ, m = −dᵢ/dₒ; imágenes de dos espejos reflejando; Snell en el
     // agua); el control t es el camino de la luz desde la llama (se mueve solo); los retos miran la imagen, no t.
-    const thS = { v: 'c-f', t: 'θ' };
+    const thS = { v: 'c-d', t: 'θ' };
     const escDe = v => O3.escena({ caso: v.caso, o: v.o, f: v.f, th: Number(v.th) });
     const cm = x => `${f(x, Math.abs(x - Math.round(x)) < 1e-9 ? 0 : 1)} cm`;
     const vela = v => {
@@ -2578,9 +2596,9 @@
           consigna: 'Elige un caso y mira cómo viaja la luz de la vela. Acerca o aleja la vela; gira para ver los rayos.',
           controles: [
             { id: 'caso', etiqueta: 'Caso', inicio: 'proyector', opciones: O3.ORDEN.map(k => ({ valor: k, texto: O3.CASOS[k].nombre })) },
-            { id: 'o', etiqueta: 'dₒ', color: 'c-h', min: 5, max: 40, paso: 1, inicio: 15, unidad: 'cm', decimales: 0 },
+            { id: 'o', etiqueta: 'dₒ', color: 'c-o', min: 5, max: 40, paso: 1, inicio: 15, unidad: 'cm', decimales: 0 },
             { id: 'f', etiqueta: '|f|', color: 'c-i', min: 5, max: 20, paso: 5, inicio: 10, unidad: 'cm', decimales: 0 },
-            { id: 'th', etiqueta: 'θ entre espejos', color: 'c-f', inicio: '60', opciones: ['120', '90', '72', '60', '45', '30'].map(k => ({ valor: k, texto: `${k}°` })) },
+            { id: 'th', etiqueta: 'θ entre espejos', color: 'c-d', inicio: '60', opciones: ['120', '90', '72', '60', '45', '30'].map(k => ({ valor: k, texto: `${k}°` })) },
             { id: 't', etiqueta: 'Luz', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 20 } },
           ],
           dibujo: vela,
@@ -2599,9 +2617,9 @@
             { texto: 'Con dos espejos, consigue ver siete imágenes de la vela.', logrado: v => escDe(v).elem === 'dos' && escDe(v).n === 7,
               bien: 'Con 45°, la vuelta tiene 8 cuñas: la vela y 7 imágenes.', pista: 'Elige «Dos espejos» y cierra el ángulo.',
               testigo: [{ caso: 'dos', o: 12, f: 10, th: '45', t: 100 }] },
-            { texto: 'En la pecera, haz que la moneda parezca subir 8 cm o más.', logrado: v => { const e = escDe(v); return e.elem === 'agua' && e.o + e.img.i >= 8 - 1e-9; },
+            { texto: 'En la pecera, haz que la moneda parezca subir 9 cm o más.', logrado: v => { const e = escDe(v); return e.elem === 'agua' && e.o + e.img.i >= 9 - 1e-9; },
               bien: 'Siempre se ve a 3/4 de su hondura: más honda, más sube.', pista: 'Elige la pecera y baja más la moneda.',
-              testigo: [{ caso: 'pecera', o: 33, f: 10, th: '60', t: 100 }] },
+              testigo: [{ caso: 'pecera', o: 36, f: 10, th: '60', t: 100 }] },
             { texto: 'Guarda dos imágenes virtuales derechas: una más grande y otra más pequeña.',
               logrado: (v, g) => { const tipoDe = x => { const i = imgDe(x); return i.enFoco || i.real ? '' : i.m > 1 + 1e-9 ? 'mayor' : i.m < 1 - 1e-9 ? 'menor' : ''; };
                 return g.some(a => tipoDe(a) === 'mayor') && g.some(b => tipoDe(b) === 'menor'); },
@@ -2614,8 +2632,10 @@
           consigna: 'El rayo gira solo. Elige el medio de arriba y el de abajo. ¿En qué casos queda atrapado?',
           controles: [
             { id: 'a', etiqueta: 'θ₁', color: 'c-o', min: 0, max: 85, paso: 1, inicio: 50, unidad: '°', decimales: 0, auto: { velocidad: 15, modo: 'rebota' } },
-            { id: 'm1', etiqueta: 'Arriba', inicio: 'vidrio', opciones: Object.keys(MEDIOS_LAB).map(k => ({ valor: k, texto: k })) },
-            { id: 'm2', etiqueta: 'Abajo', opciones: Object.keys(MEDIOS_LAB).map(k => ({ valor: k, texto: k })) },
+            // Arranca del aire al agua (segunda auditoría, regla 3): la mesa abría del vidrio al aire con 50°, ya en reflexión
+            // total, que es la respuesta del Predice de la idea 2. Ahora la reflexión total se encuentra explorando.
+            { id: 'm1', etiqueta: 'Arriba', inicio: 'aire', opciones: Object.keys(MEDIOS_LAB).map(k => ({ valor: k, texto: k })) },
+            { id: 'm2', etiqueta: 'Abajo', inicio: 'agua', opciones: Object.keys(MEDIOS_LAB).map(k => ({ valor: k, texto: k })) },
           ],
           dibujo: val => frontera(val),
           lectura: val => {
@@ -2647,7 +2667,7 @@
           controles: [
             { id: 'e', etiqueta: 'Elemento', opciones: [{ valor: 'lente+', texto: 'lente convergente' }, { valor: 'lente-', texto: 'lente divergente' }, { valor: 'espejo+', texto: 'espejo cóncavo' }, { valor: 'espejo-', texto: 'espejo convexo' }] },
             { id: 'f', etiqueta: '|f|', color: 'c-i', min: 5, max: 15, paso: 5, inicio: 10, unidad: 'cm', decimales: 0 },
-            { id: 'd', etiqueta: 'dₒ', color: 'c-h', min: 2, max: 36, paso: 1, inicio: 25, unidad: 'cm', decimales: 0 },
+            { id: 'd', etiqueta: 'dₒ', color: 'c-o', min: 2, max: 36, paso: 1, inicio: 25, unidad: 'cm', decimales: 0 },
             { id: 'h', etiqueta: 'alto', min: 1, max: 4, paso: 0.5, inicio: 2, unidad: 'cm', decimales: 1 },
           ],
           dibujo: val => bancoLibre(val),
@@ -2657,7 +2677,7 @@
             const im = imgEsp(fv, val.d, val.h);
             return [dO, ` = ${f(val.d, 0)} cm: `, dI, ` = ${f(im.d, 1)} cm · m = ${f(-im.d / val.d, 2)}`];
           },
-          arrastres: [{ id: 'objeto', etiqueta: 'punta del objeto (distancia y altura)', color: 'c-h',
+          arrastres: [{ id: 'objeto', etiqueta: 'punta del objeto (distancia y altura)', color: 'c-o',
             donde: val => puntaObjeto(bancoLibre(val).datos),
             mover: (pt, val) => ({ d: dDe(bancoLibre(val).datos, pt), h: hDe(bancoLibre(val).datos, pt) }) }],
           invitaciones: [
@@ -2677,7 +2697,7 @@
               bien: 'Mismo aumento con la misma ecuación. Cambia de qué lado queda la imagen.' },
           ],
         },
-        Object.assign({ id: 'fabricante', titulo: 'Curvatura, índice y foco', pieza: 'fis-banco-optico', invitaciones: [
+        Object.assign({ id: 'fabricante', titulo: 'Curvatura, índice y foco', pieza: 'fis-optica', invitaciones: [
           { texto: 'Consigue una lente de 10 dioptrías.',
             logrado: val => Math.abs(100 / fFab(val.n, val.R) - 10) < 1e-6,
             bien: 'f = 10 cm: caras curvas y vidrio común ya hacen una lupa fuerte.' },
@@ -2696,7 +2716,7 @@
       historia: {
         texto: 'Explicar la visión obligaba a separar lo que hace el ojo de lo que hace la luz. En el siglo XI, Ibn al-Haytham combinó geometría y experimentos para estudiar reflexión y refracción, discutiendo a los autores griegos. Su Libro de óptica se tradujo al latín y siguió leyéndose siglos después.',
         pregunta: '¿Cómo probarías que la luz va del objeto al ojo y no al revés?',
-        fuente: { titulo: 'UNESCO — Ibn al-Haytham’s scientific method', url: 'https://www.unesco.org/en/articles/ibn-al-haythams-scientific-method' },
+        fuente: { titulo: 'MacTutor (Universidad de St Andrews): Abu Ali al-Hasan ibn al-Haytham', url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Al-Haytham/' },
       },
       // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
       // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».

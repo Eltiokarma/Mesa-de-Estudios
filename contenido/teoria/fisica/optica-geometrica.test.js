@@ -266,6 +266,13 @@ test('fabricante: Lee y Juega usan la misma vista, y un foco mayor se dibuja má
   for (const l of lee) assert.deepEqual(l.vista, j.dibujo({ R: 20, n: 1.5 }).datos.vista);
   const largo = c => Math.abs(c.a[0] - c.de[0]);
   assert.ok(largo(cota({ R: 30, n: 1.6 })) > largo(cota({ R: 20, n: 1.5 })), 'f = 25 cm se dibuja más corto que f = 20 cm');
+  // Segunda auditoría (23 dic): la app achica la figura fija de «Juega» en celular, así que la escala se lee en una regla
+  // con marcas cada 10 cm, de 0 a 50 cm, que va en «Lee», «Juega», «Mira» y la regla (no en los ejemplos con pregunta).
+  const marcas = d => d.textos.map(t => t.t).filter(t => /^\d+( cm)?$/.test(t));
+  for (const d of [...lee, j.dibujo({ R: 30, n: 1.6 }).datos, j.dibujo({ R: 40, n: 1.4 }).datos, datosDe(idea('fabricante').regla.dibujo)]) assert.deepEqual(marcas(d), ['0', '10', '20', '30', '40', '50 cm']);
+  const foco = j.dibujo({ R: 30, n: 1.6 }).datos.puntos[0];
+  assert.ok(Math.abs(foco.x - 25) < 1e-9, 'el foco cae sobre la marca de 25 cm de la regla (la lente está en 0)');
+  for (const e of idea('fabricante').ejemplos.filter(x => x.figura || x.dibujo)) assert.deepEqual(marcas(datosDe(e.figura || e.dibujo)), []);
 });
 
 test('Datos: la idea 4 no habla de lentes y el espejo plano no da la respuesta', () => {
@@ -281,4 +288,92 @@ test('Predice 4: antes de responder, el dibujo es el caso viejo, tenue y marcado
   const d = idea('espejo-concavo').predice.dibujo.datos, t = plano((d.textos || []).map(x => x.t));
   assert.ok(/antes: f = 10 cm/.test(t) && /\?/.test(t), t);
   assert.ok(d.velas.filter(v => v.imagen).every(v => v.tenue));
+});
+
+// Segunda auditoría (23 dic): las mesas usan los colores de la teoría (regla 4): dₒ naranja, dᵢ violeta, f turquesa,
+// θc carmín. El θ entre dos espejos es otra magnitud y va en verde, que la teoría no usa.
+test('laboratorio: las mesas pintan cada magnitud con el color de la teoría', () => {
+  const color = (m, id) => D.laboratorio.find(x => x.id === m).controles.find(c => c.id === id).color;
+  assert.equal(color('vela-imagenes', 'o'), 'c-o');
+  assert.equal(color('vela-imagenes', 'f'), 'c-i');
+  assert.equal(color('vela-imagenes', 'th'), 'c-d');
+  assert.equal(color('banco-libre', 'd'), 'c-o');
+  assert.equal(color('banco-libre', 'f'), 'c-i');
+  const vistos = new Map();
+  const mirar = x => { if (Array.isArray(x)) x.forEach(mirar); else if (x && typeof x === 'object') {
+    if (x.sub && x.sub[0] && x.sub[0].v) { vistos.set(`${x.sub[0].t}${x.sub[1]}`, x.sub[0].v); return; }
+    if (x.v && typeof x.t === 'string') vistos.set(x.t, x.v);
+    Object.values(x).forEach(mirar); } };
+  const banco = D.laboratorio.find(x => x.id === 'banco-libre'), frontera = D.laboratorio.find(x => x.id === 'frontera-libre');
+  mirar(banco.lectura({ e: 'lente+', f: 10, d: 25, h: 2 }));
+  mirar(frontera.lectura({ a: 50, m1: 'vidrio', m2: 'aire' }));
+  mirar(mesa.lectura({ caso: 'proyector', o: 15, f: 10, th: '60', t: 100 }));
+  mirar(mesa.lectura({ caso: 'dos', o: 12, f: 10, th: '60', t: 100 }));
+  assert.deepEqual(Object.fromEntries(vistos), { 'do': 'c-o', 'di': 'c-f', 'θ1': 'c-o', 'θc': 'c-h', 'θ': 'c-d' });
+  require('../../../nucleo/kit/piezas/fis-banco-optico.js');
+  assert.deepEqual(banco.dibujo({ e: 'lente+', f: 10, d: 25, h: 2 }).datos.colores, { o: 'o', i: 'f', f: 'i', r: 'tinta' });
+});
+
+// Segunda auditoría (23 dic), regla 3: la mesa de las ideas 1 y 2 no abre mostrando la reflexión total (la respuesta del
+// Predice de la idea 2); el alumno la encuentra al cambiar los medios.
+test('laboratorio: «Dos medios a elección» abre con un rayo que pasa, no en reflexión total', () => {
+  const m = D.laboratorio.find(x => x.id === 'frontera-libre');
+  const ini = Object.fromEntries(m.controles.map(c => [c.id, c.inicio !== undefined ? c.inicio : c.opciones[0].valor]));
+  assert.deepEqual(ini, { a: 50, m1: 'aire', m2: 'agua' });
+  const l = JSON.stringify(m.lectura(ini));
+  assert.ok(!/reflexión total/.test(l), l);
+});
+
+// Segunda auditoría (23 dic): en la mesa «Curvatura, índice y foco», la «F» quedaba encima de «f = 20 cm» y un rayo
+// cruzaba la otra «F». La mesa usa ahora el dibujo de la teoría; esta prueba recorre todos los valores de sus controles.
+test('laboratorio: en «Curvatura, índice y foco» ningún rótulo se encima con otro ni lo cruza un rayo', () => {
+  const mesa = D.laboratorio.find(x => x.id === 'fabricante'), [cR, cN] = ['R', 'n'].map(id => mesa.controles.find(c => c.id === id));
+  assert.equal(mesa.pieza, 'fis-optica');
+  let casos = 0;
+  for (let R = cR.min; R <= cR.max + 1e-9; R += cR.paso) for (let k = 0; cN.min + k * cN.paso <= cN.max + 1e-9; k++) {
+    const n = +(cN.min + k * cN.paso).toFixed(1), fig = mesa.dibujo({ R, n }), d = fig.datos, v = d.vista, fv = R / (2 * (n - 1)), donde = `R = ${R}, n = ${n}`;
+    casos++;
+    assert.equal(fig.pieza || mesa.pieza, 'fis-optica', donde);
+    const esc = Math.min(308 / (v.x1 - v.x0), 218 / (v.y1 - v.y0));   // px por cm, la de la pieza
+    assert.ok(!d.textos.some(t => t.t === 'F'), `${donde}: el foco se nombra una sola vez, con la cota de f`);
+    assert.equal(d.cotas.length, 1, donde);
+    const cota = d.cotas[0];
+    assert.match(cota.texto, /^f = [\d,]+ cm$/, donde);
+    assert.ok(Math.abs(cota.a[0] - fv) < 1e-9 && cota.de[0] === 0, `${donde}: la cota va de la lente al foco`);
+    // Cajas de los rótulos, en cm: los textos sueltos (n, R, marcas de la regla) y el de la cota, que va debajo de su línea.
+    const caja = (x, y, t, ancla, tam = 13) => { const w = t.length * tam * 0.6 / esc, h = tam / esc, x0 = ancla === 'middle' ? x - w / 2 : ancla === 'end' ? x - w : x;
+      return { t, x0, x1: x0 + w, y0: y - h / 2, y1: y + h / 2 }; };
+    const cajas = d.textos.map(t => caja(t.x, t.y, t.t, t.ancla, t.tam));
+    cajas.push(cota.ancla === 'start' ? caja(0, cota.de[1] - 14 / esc, cota.texto, 'start') : caja(fv / 2, cota.de[1] - 14 / esc, cota.texto, 'middle'));
+    for (let i = 0; i < cajas.length; i++) for (let j = i + 1; j < cajas.length; j++) {
+      const a = cajas[i], b = cajas[j];
+      assert.ok(a.x1 <= b.x0 || b.x1 <= a.x0 || a.y1 <= b.y0 || b.y1 <= a.y0, `${donde}: «${a.t}» se encima con «${b.t}»`);
+    }
+    // Los rayos (trazos gruesos) no pasan por ninguna caja ni por la línea de la cota; se muestrean cada 0,25 cm.
+    for (const l of d.lineas.filter(x => (x.grosor || 0) >= 1.5)) for (let s = 0; s + 1 < l.puntos.length; s++) {
+      const [p, q] = [l.puntos[s], l.puntos[s + 1]], pasos = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 0.25));
+      for (let u = 0; u <= pasos; u++) {
+        const x = p[0] + (q[0] - p[0]) * u / pasos, y = p[1] + (q[1] - p[1]) * u / pasos;
+        for (const c of cajas) assert.ok(!(x > c.x0 && x < c.x1 && y > c.y0 && y < c.y1), `${donde}: un rayo cruza «${c.t}»`);
+        assert.ok(y > cota.de[1] + 0.5, `${donde}: un rayo baja hasta la cota de f`);
+      }
+    }
+    for (const c of cajas) assert.ok(c.x0 >= v.x0 && c.x1 <= v.x1 && c.y0 >= v.y0 && c.y1 <= v.y1, `${donde}: «${c.t}» se sale del marco`);
+  }
+  assert.equal(casos, 20);
+});
+
+// Segunda auditoría (23 dic): el motor 3D usaba n = 1,33 y la mesa leía 24,1 cm para una moneda a 32 cm, mientras la
+// teoría y el reto dicen «3/4 de su hondura». El agua vale 4/3 en toda la unidad, también en «Dos medios a elección».
+test('laboratorio: el agua vale 4/3 en las mesas, y la pecera lee 3/4 de la hondura como dice su reto', () => {
+  const pecera = { caso: 'pecera', o: 32, f: 10, th: '60', t: 100 };
+  assert.match(plano(mesa.lectura(pecera)), /Se ve a 24 cm de profundidad, no a 32 cm/);
+  for (const o of [5, 12, 20, 36, 40]) assert.ok(Math.abs(mesa.dibujo({ ...pecera, o }).datos.esc.img.i + 0.75 * o) < 1e-9, `o = ${o}`);
+  const reto = mesa.invitaciones.find(i => /pecera/.test(i.texto));
+  assert.match(reto.bien, /3\/4 de su hondura/);
+  assert.equal(reto.logrado(pecera, [pecera]), false, 'el reto no se cumple con la moneda donde abre la pecera');
+  assert.equal(reto.logrado({ ...pecera, o: 36 }, []), true, '36 − 27 = 9 cm');
+  const frontera = D.laboratorio.find(x => x.id === 'frontera-libre');
+  assert.match(plano(frontera.lectura({ a: 50, m1: 'agua', m2: 'aire' })), /48,6°/, 'el ángulo crítico del agua, el de la teoría');
+  assert.ok(Math.abs(frontera.dibujo({ a: 53, m1: 'aire', m2: 'agua' }).datos.t2 - Math.asin(0.75 * Math.sin(53 * Math.PI / 180)) * 180 / Math.PI) < 1e-9, 'aire → agua: sen θ₂ = 3/4 · sen θ₁');
 });
