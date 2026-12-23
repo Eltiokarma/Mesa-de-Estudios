@@ -8,7 +8,7 @@
     "quimica.hidrocarburos"
   ],
   "estado": "borrador",
-  "rehacer": ["quimica.funciones-organicas"],
+  "rehacer": ["quimica.funciones-organicas", "quimica.biomoleculas-y-productos-naturales"],
   "version": "0.1.0",
   "generador": "generador.js",
   "casos": "casos.json",

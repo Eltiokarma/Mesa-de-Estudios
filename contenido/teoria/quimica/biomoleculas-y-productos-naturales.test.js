@@ -1,0 +1,142 @@
+// Prueba propia de «Biomoléculas y productos naturales». La unidad se comprueba como si ya llevara `calidad: 2`. Las masas
+// se recalculan aquí desde las fórmulas y armando la molécula unión por unión, sin usar el motor de la práctica.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const T = require('../../../nucleo/teoria.js');
+const U = require('./biomoleculas-y-productos-naturales.js');
+const CAT = require('../../../catalogo/cursos/quimica.json');
+for (const r of U.requiere) require('../../..' + r);
+
+const plano = x => (x === null || x === undefined ? '' : typeof x === 'string' ? x : Array.isArray(x) ? x.map(plano).join('') : x.v ? x.t : x.negrita ? plano(x.negrita) : x.llave ? plano(x.llave) : x.linea ? plano(x.linea) : x.sub ? plano(x.sub) : Object.values(x).map(plano).join(' '));
+const idea = id => U.ideas.find(i => i.id === id), res = (id, k) => plano(idea(id).ejemplos[k - 1].respuesta);
+const AZ = 'unir-azucares', GR = 'grasas-trigliceridos', PE = 'peptidos-plegado', VI = 'vitaminas-solubilidad', NA = 'productos-naturales';
+// Composición [C, H, O, N] leída de la fórmula; unir dos moléculas quita H₂O.
+const comp = f => 'CHON'.split('').map(e => { const m = f.match(new RegExp(`${e}([₀-₉]*)`)); return m ? Number([...m[1]].map(d => '₀₁₂₃₄₅₆₇₈₉'.indexOf(d)).join('') || 1) : 0; });
+const masa = c => 12 * c[0] + c[1] + 16 * c[2] + 14 * c[3];
+const unir = (a, b) => a.map((x, i) => x + b[i] - [0, 2, 1, 0][i]);
+const cadena = fs => fs.map(comp).reduce(unir);
+const veces = (f, n) => Array(n).fill(f);
+const GLC = 'C₆H₁₂O₆', XIL = 'C₅H₁₀O₅', GLI = 'C₃H₈O₃', PAL = 'C₁₆H₃₂O₂', EST = 'C₁₈H₃₆O₂', OLE = 'C₁₈H₃₄O₂', LAU = 'C₁₂H₂₄O₂';
+const GLY = 'C₂H₅NO₂', ALA = 'C₃H₇NO₂', SER = 'C₃H₇NO₃', VAL = 'C₅H₁₁NO₂';
+const trae = (id, k, n) => assert.match(res(id, k).replace(/\s/g, ''), new RegExp(`(^|\\D)${n}(\\D|$)`), `${id} ${k}: ${res(id, k)} no trae ${n}`);
+
+test('pasa el validador con calidad 2 y cubre los temas del catálogo', () => {
+  const temas = CAT.unidades.find(u => u.id === U.unidad).temas;
+  assert.deepEqual(T.problemas(Object.assign({}, U, { calidad: 2 }), { temas, semillas: 120 }), []);
+});
+test('conserva los ids de ideas, controles, opciones de Predice y mesas', () => {
+  const ops = { [AZ]: 'c,suma,mas,doble', [GR]: 'c,una,cero', [PE]: 'c,rompe,agua', [VI]: 'c,igual,mas', [NA]: 'c,eteno,natural' };
+  const con = { [AZ]: 'n,t', [GR]: 'k,t', [PE]: 'n,t', [VI]: 'k,t', [NA]: 'k,g' };
+  assert.deepEqual(U.ideas.map(i => i.id), [AZ, GR, PE, VI, NA]);
+  for (const i of U.ideas) {
+    for (const o of ops[i.id].split(',')) assert.ok(i.predice.opciones.some(x => x.id === o), `${i.id} ${o}`);
+    assert.equal(i.juega.controles.map(c => c.id).join(), con[i.id]);
+  }
+  assert.deepEqual(U.laboratorio.map(m => m.id), ['alimento-3d', 'polimero', 'grasa-mixta', 'dobles-y-color']);
+  assert.deepEqual(Object.keys(U.laboratorioIdeas), U.laboratorio.map(m => m.id));
+});
+test('cada idea: 15 ejemplos, pregunta, misión, datos y «En el mundo» con fuente sin dirección', () => {
+  for (const i of U.ideas) {
+    assert.deepEqual([1, 2, 3].map(n => i.ejemplos.filter(e => e.nivel === n).length), [5, 5, 5], i.id);
+    assert.ok(i.pregunta && i.juega.mision && i.predice.datos.length && i.mundo.figura, i.id);
+    assert.doesNotMatch(i.mundo.fuente, /https?:|\.(com|org|gov|uk|pe)\b/, i.id);
+  }
+});
+test('misiones: no se cumplen al abrir y se alcanzan con los controles', () => {
+  for (const i of U.ideas) {
+    const cs = i.juega.controles, ini = Object.fromEntries(cs.map(c => [c.id, c.opciones ? c.opciones[0].valor : c.inicio]));
+    assert.ok(!i.juega.mision.logrado(ini), i.id);
+    const vals = c => (c.opciones ? c.opciones.map(o => o.valor) : Array.from({ length: Math.round((c.max - c.min) / c.paso) + 1 }, (_, k) => c.min + k * c.paso));
+    assert.ok(cs.reduce((l, c) => l.flatMap(v => vals(c).map(x => Object.assign({}, v, { [c.id]: x }))), [{}]).some(v => i.juega.mision.logrado(v)), i.id);
+  }
+});
+test('azúcares: Predice y ejemplos, recalculados átomo por átomo', () => {
+  assert.equal(plano(idea(AZ).predice.opciones.find(o => o.correcta).texto), `${masa(cadena([XIL, XIL]))} u`);
+  trae(AZ, 3, masa(comp(GLC))); trae(AZ, 6, masa(cadena(veces(GLC, 3)))); trae(AZ, 7, 2 * masa(comp(GLC)));
+  trae(AZ, 8, masa(cadena(veces(XIL, 4)))); trae(AZ, 9, masa(cadena(veces(GLC, 3))));
+  trae(AZ, 10, 11 * masa(comp(GLC)) - masa(cadena(veces(GLC, 11))));
+  assert.equal(masa(cadena(veces(GLC, 7))), 1152); trae(AZ, 11, 7);
+  const tri = cadena(veces(GLC, 3)); assert.equal(res(AZ, 12), 'A, C₁₈H₃₂O₁₆'); assert.deepEqual(comp('C₁₈H₃₂O₁₆'), tri);
+  assert.equal(masa(cadena(veces(GLC, 8))), 1314); assert.ok(res(AZ, 13).endsWith('VFV'));
+  trae(AZ, 14, 2 * masa(cadena(veces(GLC, 5)))); trae(AZ, 15, masa(cadena(veces(GLC, 6))) - 18);
+  assert.equal(((180 * 100 - 99 * 18) / 100 - 162).toFixed(2), '0.18', 'la masa promedio se acerca a 162 u');
+});
+test('grasas: cada masa, recalculada desde las fórmulas', () => {
+  trae(GR, 1, masa(comp(GLI))); trae(GR, 6, masa(cadena([GLI, PAL, PAL, PAL]))); trae(GR, 7, masa(cadena([GLI, PAL, EST, OLE])));
+  trae(GR, 8, masa(cadena([GLI, LAU, LAU]))); assert.equal(masa(cadena([GLI, EST, EST, EST])), 890);
+  trae(GR, 9, masa(comp(GLI)) + 3 * masa(comp(EST))); assert.equal(masa(cadena([GLI, PAL, PAL, OLE])), 832); trae(GR, 10, masa(comp(OLE)));
+  assert.equal(masa(cadena([GLI, ...veces('C₁₄H₂₈O₂', 3)])), 722); trae(GR, 11, masa(comp('C₁₄H₂₈O₂')));
+  assert.deepEqual(comp(res(GR, 14).slice(3)), cadena([GLI, PAL, PAL, PAL]));
+  assert.equal(masa(cadena([GLI, EST, EST, OLE])), 888); assert.ok(res(GR, 15).includes('Palmítico, esteárico y oleico'));
+});
+test('grasas: la cadena escrita en el dibujo más COOH da la fórmula del ácido', () => {
+  const D = idea(GR).juega.dibujo;
+  for (const [k, f] of [['palmitico', PAL], ['estearico', EST], ['oleico', OLE]]) {
+    const cad = D({ k, t: 8 }).datos.atomos.find(a => a.id === 'k0').t, c = comp(cad);
+    assert.deepEqual([c[0] + 1, c[1] + 1], comp(f).slice(0, 2), k);
+  }
+  const lin = idea('grasas-trigliceridos').mundo.figura.datos;
+  assert.equal(lin.atomos.find(a => a.id === 'k0').t, 'C₁₇H₂₉');   // linolénico C₁₈H₃₀O₂, tres dobles
+  assert.ok(lin.textos.some(t => /3 dobles cis/.test(t.t)));
+});
+test('péptidos: masas y enlaces recalculados', () => {
+  trae(PE, 6, masa(cadena([GLY, ALA]))); trae(PE, 7, masa(cadena([GLY, ALA, SER]))); assert.equal(masa(cadena([VAL, ALA])), 188);
+  trae(PE, 9, masa(comp(VAL)) + masa(comp(ALA))); assert.equal(masa(cadena([GLY, VAL, ALA])), 245); assert.match(res(PE, 11), /Valina, 117/);
+  trae(PE, 14, masa(cadena(veces(GLY, 10)))); trae(PE, 8, 21 - 1 + 30 - 1); trae(PE, 15, 2 * 140 + 2 * 145);
+});
+test('vitaminas: fórmulas de C y OH, y energía por gramo', () => {
+  trae(VI, 3, 370); trae(VI, 4, 204); trae(VI, 7, 20 * 17 + 5 * 17 + 2 * 37); trae(VI, 10, (710 - 340) / 37); trae(VI, 12, 510 + 170 + 296); trae(VI, 14, 200);
+  // Al reposar, las liposolubles quedan todas en el aceite y las hidrosolubles, en el agua.
+  for (const [k, w] of [['A', 0], ['D', 0], ['C', 8], ['B12', 8]]) assert.ok(plano(idea(VI).juega.lectura({ k, t: 8 })).endsWith(`${w} en agua`), k);
+});
+test('productos naturales: la serie más larga de dobles, contada en la fórmula', () => {
+  // Serie: grupos de «=» separados por un solo «–» entre dos CH.
+  const serie = s => Math.max(...s.split('–CH₂–').map(p => (p.match(/=/g) || []).length));
+  const e = idea(NA).ejemplos[10], m = Math.max(...e.alternativas.map(serie));
+  assert.deepEqual(e.alternativas.filter(a => serie(a) === m), [res(NA, 11).slice(3)]);
+  assert.equal(serie('CH₂=CH–CH₂–CH=CH₂'), 1);
+  assert.deepEqual(idea(NA).ejemplos[13].alternativas.filter(a => parseInt(a, 10) < 400), [res(NA, 14).slice(3)]);
+});
+test('nivel 3: cinco alternativas distintas, letras C, A, E, B, D y cada incorrecta explicada', () => {
+  for (const i of U.ideas) {
+    const n3 = i.ejemplos.filter(e => e.nivel === 3);
+    assert.equal(n3.map(e => plano(e.respuesta)[0]).join(''), 'CAEBD', i.id);
+    for (const e of n3) {
+      const l = plano(e.respuesta)[0], x = plano(e.solucion[e.solucion.length - 1].texto);
+      assert.equal(new Set(e.alternativas).size, 5); assert.equal(`${l}, ${e.alternativas['ABCDE'.indexOf(l)]}`, plano(e.respuesta));
+      for (const o of 'ABCDE'.replace(l, '')) assert.match(x, new RegExp(`[Ll]a ${o} `), `${i.id}: ${x}`);
+    }
+  }
+});
+test('Lee y Juega no adelantan la Predice; el dibujo de antes no trae la respuesta', () => {
+  const lee = id => plano([idea(id).lee.tarjetas.map(t => [t.titulo, ' ', t.texto, ' ']), idea(id).juega.consigna]);
+  assert.doesNotMatch(lee(AZ), /sale un agua|suelta|282/); assert.doesNotMatch(lee(GR), /suelta|sale un agua/);
+  assert.doesNotMatch(lee(PE), /desnaturaliz|calor/i); assert.doesNotMatch(lee(NA), /caroteno|eteno/);
+  const t = d => plano(d.datos.textos.map(x => x.t));
+  assert.doesNotMatch(t(idea(AZ).predice.dibujo), /H₂O|282/); assert.match(t(idea(AZ).predice.revelar), /282/);
+  assert.equal((t(idea(GR).predice.revelar).match(/H₂O/g) || []).length, 2);
+  assert.match(idea(VI).predice.dibujo.datos.alt, /4 de 8/); assert.match(idea(VI).predice.revelar.datos.alt, /8 de 8 moléculas están en la capa de aceite/);
+});
+test('«Ahora tú» y «Así se resuelve»: una correcta, sin texto crudo y sin repetir enunciado, en 400 semillas', () => {
+  for (const i of U.ideas) {
+    const at = new Set(), rs = new Set();
+    for (let s = 0; s < 400; s++) {
+      const a = i.ahoraTu.generar(s), r = i.resuelve.generar(s);
+      assert.equal(a.opciones.filter(o => o.correcta).length, 1); assert.equal(new Set(a.opciones.map(o => plano(o.texto))).size, a.opciones.length); assert.ok(a.opciones.length >= 4);
+      assert.doesNotMatch(plano([a.pregunta, a.datos, a.opciones.map(o => [o.texto, o.siFuera || '']), a.solucion.texto, a.solucion.ecuacion, r.enunciado, r.datos, r.pasos.map(p => [p.texto, p.ecuacion || '']), r.respuesta]), /[_^]|NaN|undefined|null|object/);
+      at.add(plano([a.pregunta, i.id === NA ? a.opciones.map(o => o.texto) : ''])); rs.add(plano(r.enunciado));
+    }
+    assert.ok(at.size >= 12, `${i.id}: ${at.size}`); for (const x of rs) assert.ok(!at.has(x), x);
+  }
+});
+test('dibujos de moléculas: cada enlace une átomos que existen y la figura cabe en 262 px', () => {
+  for (const i of U.ideas) for (const f of [...i.ejemplos.map(e => e.figura), i.mundo.figura].filter(f => f && f.datos.atomos && f.datos.enlaces)) {
+    const A = f.datos.atomos;
+    for (const e of f.datos.enlaces) assert.ok(A.some(a => a.id === e.a) && A.some(a => a.id === e.b), i.id);
+    const xs = A.map(a => a.x * f.datos.escala); assert.ok(Math.max(...xs) - Math.min(...xs) <= 262, `${i.id}: ${A.map(a => a.t)}`);
+  }
+});
+test('solo química: ni salud ni dosis', () => {
+  const todo = []; const walk = o => { if (typeof o === 'string') todo.push(o); else if (o && typeof o === 'object') Object.values(o).forEach(walk); }; walk(U);
+  for (const s of todo) assert.doesNotMatch(s, /saludable|nutritiv|medicin|remedio|dosis|enferm|orina|tóxic|deberías comer|recomend|escorbuto|malaria/i, s);
+});

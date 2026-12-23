@@ -19,6 +19,7 @@
     "quimica.funciones-organicas",
     "quimica.soluciones"
   ],
+  "rehacer": ["quimica.biomoleculas-y-productos-naturales"],
   "estado": "borrador",
   "version": "0.2.0",
   "generador": "generador.js",
