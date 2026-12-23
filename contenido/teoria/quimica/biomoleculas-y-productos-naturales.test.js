@@ -203,3 +203,8 @@ test('proteínas: ni «Lee» ni los datos ni la voz de la Predice dicen qué uni
   assert.match(plano(idea(PE).mira.pasos[0].texto), /débiles.*fuertes/);   // «Mira» sí lo explica
   assert.doesNotMatch(plano(idea(PE).regla.condicion), /insulina/);
 });
+test('vitaminas, Predice: las tres opciones con el mismo molde («…, porque…») y largo parecido', () => {
+  const t = idea(VI).predice.opciones.map(o => plano(o.texto)), n = t.map(x => x.split(/\s+/).length);
+  for (const x of t) assert.match(x, /, porque /);
+  assert.ok(Math.max(...n) - Math.min(...n) <= 2, n.join(','));
+});

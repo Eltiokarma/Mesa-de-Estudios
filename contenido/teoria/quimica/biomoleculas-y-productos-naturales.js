@@ -685,7 +685,7 @@
       voz: 'Mira cuál de sus partes es más grande.',
       pieza: 'quim-particulas',
       opciones: [
-        { id: 'c', texto: 'Casi toda en el aceite', correcta: true },
+        { id: 'c', texto: 'Casi toda en el aceite, porque tiene 29 carbonos', correcta: true },
         { id: 'igual', texto: 'Mitad y mitad, porque tiene las dos partes', error: 'QM-SOLUBLE', siFuera: 'Es cierto que tiene las dos partes, pero no pesan igual: hay un OH para 29 carbonos. La parte grande decide.' },
         { id: 'mas', texto: 'Casi toda en el agua, porque tiene un OH', error: 'QM-SOLUBLE', siFuera: 'Es cierto que el OH atrae al agua. Uno solo no alcanza para arrastrar 29 carbonos que casi no la atraen.' },
       ],
