@@ -16,6 +16,7 @@ for (const t1 of [-10, -8, -3, 0, 4, 10]) for (const t2 of [-10, -6, -2, 0, 7, 1
 MUESTRAS.push({ objeto: 'letreros', carteles: [{ titulo: 'DIBUJO', lineas: ['De 12 a 16 años'] }] });
 MUESTRAS.push({ objeto: 'ficha', titulo: 'FÁBRICA', lineas: ['Piezas de más de 49,5 mm', 'y de menos de 50,5 mm', 'Las demás se reciclan'] });
 MUESTRAS.push({ objeto: 'balanza', pantalla: '12,75 kg', precio: 'Papa: S/ 3 el kilo' });
+for (const tramo of [[12, 16], [0, 20], [3, 4], [16, 12]]) MUESTRAS.push({ objeto: 'ficha', tramo });
 const deTeoria = [];
 for (const i of def.ideas) {
   const add = (fg, pieza) => { if (fg && (fg.pieza || pieza) === 'alg-reales') deTeoria.push(fg.datos); };
@@ -55,4 +56,15 @@ test('fiel: el líquido de cada termómetro llega a su lectura, y la lectura dic
     const fmt = t => `${t < 0 ? '−' : ''}${Math.abs(t)} °C`;
     assert.ok(g.textos.some(q => q.txt === fmt(t1) && q.color === 'o') && g.textos.some(q => q.txt === fmt(t2) && q.color === 'i'), 'cada lectura con su color');
   }
+});
+
+test('ficha con tramo: la cinta va de una medida a la otra sobre la regla, con sus dos números; sin tramo, no hay cinta', () => {
+  const X = c => +(26 + c * 13.4).toFixed(2);
+  for (const [p, q] of [[12, 16], [3, 4], [0, 20]]) {
+    const d = { objeto: 'ficha', tramo: [p, q] }, svg = P.dibujar(d), g = P.geometria(d);
+    assert.ok(svg.includes(`<rect x="${X(p)}" y="170" width="${+(X(q) - X(p)).toFixed(2)}"`), `cinta de ${p} a ${q}`);
+    for (const c of [p, q]) assert.ok(g.textos.some(t => t.txt === String(c) && t.color === 'o' && Math.abs(t.x - X(c)) < 0.01), `rótulo ${c}`);
+    assert.match(svg, new RegExp(`cinta de ${p} cm a ${q} cm`));
+  }
+  assert.ok(!/y="170"/.test(P.dibujar({ objeto: 'ficha' })));
 });
