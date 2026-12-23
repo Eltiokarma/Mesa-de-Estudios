@@ -19,6 +19,10 @@
 })(typeof self !== 'undefined' ? self : this, function (Kit) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
+  // Un cociente que no cabe en dos decimales se anuncia como aproximado (segunda auditoría, 23 dic).
+  const justo = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;
+  const unos = x => (justo(x) ? '' : 'unos ') + f(x);
+  const quebrado = (a, b) => `${a / mcd(a, b)}/${b / mcd(a, b)}`;   // 400 y 60 → «20/3» (mcd está más abajo)
   function azar(s) {
     let q = (s * 2654435761 + 12345) >>> 0;
     const r = () => { q = (q + 0x6D2B79F5) >>> 0; let z = q; z = Math.imul(z ^ (z >>> 15), z | 1); z ^= z + Math.imul(z ^ (z >>> 7), z | 61); return ((z ^ (z >>> 14)) >>> 0) / 4294967296; };
@@ -402,7 +406,8 @@
       lectura: v => {
         const g = PARES[v.fn], p = g(v.a), q = g(-v.a);
         const rel = p === 0 && q === 0 ? 'las dos valen 0' : Math.abs(p - q) < 1e-9 ? 'misma altura' : Math.abs(p + q) < 1e-9 ? 'alturas opuestas' : 'ni iguales ni opuestas';
-        return [`f(−${f(v.a, 1)})\u00a0=\u00a0${f(q)} y f(${f(v.a, 1)})\u00a0=\u00a0${f(p)}: ${rel}`];
+        // Segunda auditoría (23 dic): con tres decimales los valores salen exactos (1,5³ − 3·1,5 = −1,125, no «−1,13»).
+        return [`f(−${f(v.a, 1)})\u00a0=\u00a0${f(q, 3)} y f(${f(v.a, 1)})\u00a0=\u00a0${f(p, 3)}: ${rel}`];
       },
       minimo: 4,
       // Arrastra el punto de x = a por la curva: su espejo en x = −a se mueve solo.
@@ -472,6 +477,10 @@
     return { min: Math.min(...ys), max: Math.max(...ys) };
   };
   const fP = v => v * v - 6 * v + 10;   // la parábola de la Predice: (x − 3)² + 1
+  // Segunda auditoría (23 dic): el rótulo del mínimo va dentro de la parábola, encima del vértice. La pieza «ejes» pone el
+  // rótulo de un punto arriba a la derecha, y ahí la curva que sube lo cruzaba («mín 1» quedaba tachado). Un tramo de un
+  // solo punto lleva el rótulo donde se le dice (`en`), como ROT_V0 en la idea 5.
+  const ROT_MIN = (rotulo, x) => ({ puntos: [[3, 1], [3, 1]], color: 'f', rotulo, en: [x, 1.8] });
 
   // «¿Cuál es el mínimo de f en [a; b]?»: el vértice adentro o afuera.
   function casoExtremo(r) {
@@ -736,8 +745,8 @@
       ],
       dibujo: { datos: ejesBase(0, 6, 0, 10, { puntos: [{ x: 1, y: 5, color: 'i', rotulo: '(1; 5)' }, { x: 5, y: 5, color: 'i', rotulo: '(5; 5)' }], alt: 'Los puntos de f en los bordes, (1; 5) y (5; 5)' }), estado: {} },
       revelar: { datos: ejesBase(0, 6, 0, 10, {
-        curvas: [{ puntos: muestra(fP, 1, 5, 0, 10), color: 'i' }],
-        puntos: [{ x: 1, y: 5, color: 'i', rotulo: '(1; 5)' }, { x: 5, y: 5, color: 'i', rotulo: '(5; 5)' }, { x: 3, y: 1, color: 'f', rotulo: 'mínimo 1', guias: true }],
+        curvas: [{ puntos: muestra(fP, 1, 5, 0, 10), color: 'i' }, ROT_MIN('mínimo 1', 2.1)],
+        puntos: [{ x: 1, y: 5, color: 'i', rotulo: '(1; 5)' }, { x: 5, y: 5, color: 'i', rotulo: '(5; 5)' }, { x: 3, y: 1, color: 'f', guias: true }],
         alt: 'La curva baja desde (1; 5) hasta (3; 1) y vuelve a subir hasta (5; 5)',
       }), estado: {} },
       coincide: 'Coincide: la curva baja hasta x = 3 y después sube; el mínimo está adentro.',
@@ -745,9 +754,9 @@
     },
     mira: {
       datos: ejesBase(0, 6, 0, 10, {
-        curvas: [{ puntos: muestra(fP, 1, 3, 0, 10), color: 'i', desde: 3 }, { puntos: muestra(fP, 3, 5, 0, 10), color: 'i', desde: 4 }],
+        curvas: [{ puntos: muestra(fP, 1, 3, 0, 10), color: 'i', desde: 3 }, { puntos: muestra(fP, 3, 5, 0, 10), color: 'i', desde: 4 }, Object.assign(ROT_MIN('mínimo 1', 2.1), { desde: 5 })],
         // Lector en frío (23 dic): los puntos de los bordes son los mismos de la Predice, con su mismo color (turquesa).
-        puntos: [{ x: 1, y: 5, color: 'i', rotulo: '(1; 5)', desde: 1 }, { x: 5, y: 5, color: 'i', rotulo: '(5; 5)', desde: 1 }, { x: 3, y: 1, color: 'f', rotulo: 'mínimo 1', guias: true, desde: 5 }],
+        puntos: [{ x: 1, y: 5, color: 'i', rotulo: '(1; 5)', desde: 1 }, { x: 5, y: 5, color: 'i', rotulo: '(5; 5)', desde: 1 }, { x: 3, y: 1, color: 'f', guias: true, desde: 5 }],
         alt: 'f(x) = x² − 6x + 10 en [1;\u00a05]: decrece hasta x = 3, donde vale 1, y después crece',
       }),
       voz: 'Primero los bordes; después, el vértice.',
@@ -766,8 +775,8 @@
       condicion: 'se dice en qué intervalo se mira. En otro intervalo, la misma función puede crecer en vez de decrecer.',
       voz: 'Bordes y punto de giro: ahí están los extremos.',
       dibujo: { pieza: 'ejes', datos: ejesBase(0, 6, 0, 10, {
-        curvas: [{ puntos: muestra(fP, 1, 5, 0, 10), color: 'i' }],
-        puntos: [{ x: 1, y: 5, color: 'i', rotulo: 'máx 5' }, { x: 5, y: 5, color: 'i' }, { x: 3, y: 1, color: 'f', rotulo: 'mín 1', guias: true }],
+        curvas: [{ puntos: muestra(fP, 1, 5, 0, 10), color: 'i' }, ROT_MIN('mín 1', 2.45)],
+        puntos: [{ x: 1, y: 5, color: 'i', rotulo: 'máx 5' }, { x: 5, y: 5, color: 'i' }, { x: 3, y: 1, color: 'f', guias: true }],
         alt: 'f(x) = x² − 6x + 10 en [1;\u00a05]: mínimo 1 en x = 3 y máximo 5 en los bordes',
       }), estado: {} },
     },
@@ -1713,7 +1722,9 @@
           alt: `Volumen de un tanque de ${f(v.v0)} L que pierde ${f(v.r)} L por minuto; se vacía a los ${f(T)} min`,
         }), estado: {} };
       },
-      lectura: v => [`Se vacía en t\u00a0=\u00a0${f(v.v0 / v.r)}\u00a0min: dominio [0;\u00a0${f(v.v0 / v.r)}]`],
+      // Segunda auditoría (23 dic): si el cociente no es exacto (400/60), la lectura lo dice con «≈» en vez de «=».
+      lectura: v => (justo(v.v0 / v.r) ? [`Se vacía en t\u00a0=\u00a0${f(v.v0 / v.r)}\u00a0min: dominio [0;\u00a0${f(v.v0 / v.r)}]`]
+        : [`Se vacía en t\u00a0≈\u00a0${f(v.v0 / v.r)}\u00a0min: dominio [0;\u00a0${quebrado(v.v0, v.r)}]`]),
       minimo: 4,
       arrastres: tanqueArrastres('v0', 'r', 'c-i', 'c-o'),
     },
@@ -1875,7 +1886,7 @@
         alt: `Tanque A: ${f(v.v0)} L a ${f(v.r)} L/min; tanque B: ${f(v.v0b)} L a ${f(v.rb)} L/min`,
       }, estado: {} };
     },
-    lectura: v => [`A se vacía en ${f(v.v0 / v.r)} min · B en ${f(v.v0b / v.rb)} min`],
+    lectura: v => [`A se vacía en ${unos(v.v0 / v.r)} min · B en ${unos(v.v0b / v.rb)} min`],
     arrastres: [...tanqueArrastres('v0', 'r', 'c-i', 'c-i', 'A'), ...tanqueArrastres('v0b', 'rb', 'c-f', 'c-f', 'B')],
     invitaciones: [
       { texto: 'Sin tocar el tanque A, haz que B se vacíe antes.',

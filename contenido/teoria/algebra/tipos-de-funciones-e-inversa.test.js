@@ -368,3 +368,30 @@ test('regla de Karma: «En el mundo» sin cifras ni fechas, y con la fuente cote
     assert.ok(!/\d/.test(i.mundo.parrafos.join(' ') + i.mundo.hecho), 'sin dígitos en el relato');
   }
 });
+
+// Segunda auditoría (23 dic 2026). Cada prueba falla con la versión anterior.
+test('auditoría 2: las lecturas no redondean con «=» (1,5³ − 3·1,5 = −1,125; 400/60 no es 6,67)', () => {
+  const J = id => def.ideas.find(i => i.id === id).juega;
+  assert.match(J('paridad').lectura({ fn: 'x³ − 3x', a: 1.5 })[0], /f\(−1,5\)\u00a0=\u00a01,125 y f\(1,5\)\u00a0=\u00a0−1,125/);
+  const m = J('modelacion');
+  assert.match(m.lectura({ v0: 400, r: 60 })[0], /t\u00a0≈\u00a06,67\u00a0min: dominio \[0;\u00a020\/3\]/);
+  assert.match(m.lectura({ v0: 400, r: 40 })[0], /t\u00a0=\u00a010\u00a0min: dominio \[0;\u00a010\]/);
+  for (const v0 of [200, 300, 400, 500, 600]) for (const r of [20, 40, 60, 80]) {
+    const t = m.lectura({ v0, r })[0], exacto = Number.isInteger(v0 * 100 / r);
+    assert.equal(/≈/.test(t), !exacto, t);
+  }
+  const lab = def.laboratorio.find(x => x.id === 'dos-tanques');
+  assert.match(lab.lectura({ v0: 600, r: 70, v0b: 300, rb: 20 })[0], /A se vacía en unos 8,57 min · B en 15 min/);
+});
+
+test('auditoría 2: el rótulo del mínimo no queda tachado por la curva (va dentro de la parábola, encima del vértice)', () => {
+  const I = def.ideas.find(i => i.id === 'monotona');
+  for (const [donde, datos] of [['revelar', I.predice.revelar.datos], ['mira', I.mira.datos], ['regla', I.regla.dibujo.datos]]) {
+    assert.ok(!datos.puntos.some(p => p.rotulo && /m[ií]n/.test(p.rotulo)), `${donde}: el punto del mínimo no lleva el rótulo`);
+    const r = datos.curvas.find(c => c.rotulo && /m[ií]n/.test(c.rotulo));
+    assert.ok(r && r.en, `${donde}: rótulo con su lugar`);
+    // El rótulo ocupa de en[0] a en[0] + ancho (unos 0,22 de x por letra) y queda a más de 0,25 de cada rama a su altura.
+    const ancho = r.rotulo.length * 0.22, y = r.en[1] + 0.6, rama = Math.sqrt(y - 1);
+    assert.ok(r.en[0] > 3 - rama + 0.25 && r.en[0] + ancho < 3 + rama - 0.25, `${donde}: «${r.rotulo}» cabe entre las dos ramas`);
+  }
+});
