@@ -252,12 +252,13 @@
     else if (tipo === 1) { a = h; ok = 1; }
     else if (tipo === 2) { a = Math.floor(h) + 1 + rr.ent(0, Math.max(0, b - Math.floor(h) - 3)); if (a >= b) a = b - 1; ok = 3; }
     else { a = b + rr.uno([0, 2, 5]); ok = 2; }
-    if (!(a > 0) || (tipo === 2 && !(a > h && a < b))) return casoCaCuantos(rr);
+    // Si a = b · tan A, el único triángulo es rectángulo en C (15, 20 y 53° dan 15-20-25): «Uno, no rectángulo» sería falso.
+    if (!(a > 0) || (tipo === 2 && !(a > h && a < b)) || (ok === 2 && A !== 120 && Math.abs(a - b * sv(A) / cv_(A)) < 1e-9)) return casoCaCuantos(rr);
     const txt = CUANTOS[ok];
     const exp = {
       0: A === 120 ? `Con A obtuso, a tiene que ser el lado mayor; ${fx(a)} no pasa de ${b}.` : `a = ${fx(a)} no llega a la altura h = ${b} · sen ${A}° = ${fx(h)}: el compás no toca la base.`,
       1: `a = ${fx(a)} es justo la altura h = ${b} · sen ${A}°: el compás toca la base en un punto.`,
-      2: A === 120 ? `Con A obtuso y a = ${fx(a)} mayor que b = ${b}, el compás corta la base una vez del lado útil.` : `a = ${fx(a)} no es menor que b = ${b}: el segundo corte cae detrás de A.`,
+      2: A === 120 ? `Con A obtuso y a = ${fx(a)} mayor que b = ${b}, el compás corta la base una vez del lado útil.` : `a = ${fx(a)} no es menor que b = ${b}: el segundo corte cae ${a === b ? 'justo en A' : 'detrás de A'}.`,
       3: `h = ${fx(h)} < a = ${fx(a)} < b = ${b}: el compás corta la base dos veces, del mismo lado de A.`,
     };
     const err = { 0: 'LS-NINGUNO', 1: 'LS-TOCA', 2: 'LS-INVERSA', 3: 'LS-SEGUNDO-SIEMPRE' };
@@ -363,7 +364,7 @@
     const cosTx = `${num < 0 ? '−' : ''}${Math.abs(num) / g}/${2 * b * c / g}`;
     return {
       pregunta: `Los lados de un triángulo miden a = ${a}, b = ${b} y c = ${c}. ¿Cuánto mide el ángulo A, frente al lado a?`,
-      datos: [LC_DATO, T.A === 37 ? cosenos(37) : cosenos(60, 120)],
+      datos: [LC_DATO, T.A === 37 ? cosenos(37, 53) : cosenos(60, 120)],
       opciones: opcionesDe(T.A, [
         { id: 'signo', valor: 180 - T.A, error: 'LC-SIGNO', siFuera: `${180 - T.A}° tiene el coseno con el signo cambiado: cos A = ${cosTx}.` },
         { id: 'recto', valor: 90, error: 'LC-PITAGORAS', siFuera: `90° supone Pitágoras: ${b}² + ${c}² = ${b * b + c * c} no es ${a}² = ${a * a}.` },
@@ -384,7 +385,7 @@
       : `a² = b² + c² ${F.v < 0 ? '−' : '+'} ${F.k}bc`;
     return {
       pregunta: `En un triángulo ABC se cumple ${expr}. ¿Cuánto mide el ángulo A?`,
-      datos: [LC_DATO, prod ? '(b + c)² = b² + 2bc + c².' : cosenos(F.A)],
+      datos: [LC_DATO, prod ? '(b + c)² = b² + 2bc + c².' : cosenos(Math.min(F.A, 180 - F.A), Math.max(F.A, 180 - F.A))],
       opciones: opcionesDe(F.A, [
         { id: 'signo', valor: 180 - F.A, error: 'LC-SIGNO', siFuera: `${180 - F.A}° sale si se olvida que la ley trae −2bc cos A: el signo de cos A cambia.` },
         { id: 'complemento', valor: 90 - F.A > 0 ? 90 - F.A : F.A - 90, error: 'LC-COS', siFuera: 'Ese ángulo tiene ese valor como seno, no como coseno.' },
@@ -429,7 +430,7 @@
       0: 'La ley de senos pide un lado con su ángulo opuesto, los dos conocidos.',
       1: 'La ley de cosenos sirve cuando hay dos lados y el ángulo entre ellos, o los tres lados.',
       2: 'Pitágoras pide un ángulo de 90°, y aquí no hay ninguno.',
-      3: 'Con tres datos que incluyen un lado, el triángulo ya queda decidido.',
+      3: 'Con estos tres datos el triángulo queda decidido: lo que piden se puede calcular.',
     };
     return {
       pregunta: `En un triángulo se conocen ${D.d}. ¿Con qué se halla ${D.p}?`,
@@ -597,8 +598,15 @@
     este: (r1, r2, v) => `${v}° mide un rumbo desde el este; los rumbos se miden desde la línea norte-sur.`,
   };
   // Cómo se arma el ángulo entre dos rumbos que salen del mismo punto, dicho en palabras.
-  const comoEntre = (r1, r2) => (r1[0] === r2[0] ? (r1[2] === r2[2] ? 'Los dos nacen en la misma línea y van hacia el mismo lado: se restan.' : 'Nacen en la misma línea y van hacia lados opuestos: se suman.')
-    : (r1[2] === r2[2] ? 'Uno nace en el norte y otro en el sur, hacia el mismo lado: lo que falta para 180°.' : 'Uno nace en el norte y otro en el sur, hacia lados opuestos: 180° menos la resta.'));
+  // Es el camino de la regla: los dos rumbos medidos desde el norte (S θ queda a 180° − θ); mismo lado, resta; lados opuestos, suma.
+  const comoEntre = (r1, r2) => {
+    const n = r => (r[0] === 'N' ? r[1] : 180 - r[1]), di = r => `${r[0]} ${r[1]}° ${r[2]} a ${r[0] === 'N' ? '' : `180° − ${r[1]}° = `}${n(r)}°`, a = n(r1), b = n(r2);
+    // Si las dos nacen en el sur, se miden desde el sur: la misma regla, sin pasar por 180°.
+    if (r1[0] === 'S' && r2[0] === 'S') return `Desde el sur: ${r1.join(' ').replace(/(\d+)/, '$1°')} a ${r1[1]}° y ${r2.join(' ').replace(/(\d+)/, '$1°')} a ${r2[1]}°. ${r1[2] === r2[2] ? `Mismo lado: ${Math.max(r1[1], r2[1])}° − ${Math.min(r1[1], r2[1])}° = ${Math.abs(r1[1] - r2[1])}°.` : `Lados opuestos: ${r1[1]}° + ${r2[1]}° = ${r1[1] + r2[1]}°.`}`;
+    const cabeza = `Desde el norte: ${di(r1)} y ${di(r2)}.`;
+    if (r1[2] === r2[2]) return `${cabeza} Mismo lado: ${Math.max(a, b)}° − ${Math.min(a, b)}° = ${Math.abs(a - b)}°.`;
+    return a + b <= 180 ? `${cabeza} Lados opuestos: ${a}° + ${b}° = ${a + b}°.` : `${cabeza} Lados opuestos: ${a}° + ${b}° = ${a + b}°; pasa de 180°: 360° − ${a + b}° = ${360 - a - b}°.`;
+  };
   // ru-angulo (nivel 1): el ángulo entre dos rumbos que salen del mismo punto.
   function casoRuAngulo(rr) {
     let r1, r2, v;
@@ -618,7 +626,7 @@
       pregunta: `Desde un puerto salen dos lanchas: una con rumbo ${rumboTxt(...r1)} y otra con rumbo ${rumboTxt(...r2)}. ¿Qué ángulo forman sus rutas?`,
       datos: ['El rumbo N θ E se mide desde el norte, girando θ hacia el este.', 'Del norte al sur hay 180°.'],
       opciones: opcionesDe(v, errores, x => `${fx(x)}°`),
-      solucion: { texto: `Se dibuja la línea norte-sur en el puerto. ${como}`, ecuacion: junto(['ángulo = ', dH(`${fx(v)}°`)]) },
+      solucion: { texto: como, ecuacion: junto(['ángulo = ', dH(`${fx(v)}°`)]) },
       fig: { rumbos: [r1, r2] },
     };
   }
@@ -678,7 +686,7 @@
         { id: 'resta', valor: d2 - d1, error: 'LC-SUMA', siFuera: `${d2 - d1} km resta los recorridos: eso sería con las dos lanchas en la misma ruta.` },
         { id: 'angulo', valor: lc(malAng), error: 'RUMBO-RESTA', siFuera: malAng > 0 && malAng < 180 ? `${conAprox(exT(lc(malAng)), lc(malAng))} usa ${malAng}° entre las rutas; mira las líneas norte-sur.` : null },
       ].filter(x => x.siFuera), x => `${conAprox(exT(x), x)} km`),
-      solucion: { texto: `Primero el ángulo entre las rutas. ${comoEntre(r1, r2)} Da ${A}°. Después, ley de cosenos con los dos recorridos y ese ángulo.`,
+      solucion: { texto: `${comoEntre(r1, r2)} Con ese ángulo y los dos recorridos, ley de cosenos.`,
         ecuacion: junto([`d² = ${d1 * d1} + ${d2 * d2} − 2 · ${d1} · ${d2} · (${cosT(A)}) = ${dist * dist}  ⇒  d = `, neg(`${dist} km`)]) },
       fig: { rumbos: [r1, r2], largos: [d1, d2] },
     };

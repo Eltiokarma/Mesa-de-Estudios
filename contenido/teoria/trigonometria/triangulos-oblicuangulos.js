@@ -245,12 +245,13 @@
     else if (tipo === 1) { a = h; ok = 1; }
     else if (tipo === 2) { a = Math.floor(h) + 1 + rr.ent(0, Math.max(0, b - Math.floor(h) - 3)); if (a >= b) a = b - 1; ok = 3; }
     else { a = b + rr.uno([0, 2, 5]); ok = 2; }
-    if (!(a > 0) || (tipo === 2 && !(a > h && a < b))) return casoCaCuantos(rr);
+    // Si a = b · tan A, el único triángulo es rectángulo en C (15, 20 y 53° dan 15-20-25): «Uno, no rectángulo» sería falso.
+    if (!(a > 0) || (tipo === 2 && !(a > h && a < b)) || (ok === 2 && A !== 120 && Math.abs(a - b * sv(A) / cv_(A)) < 1e-9)) return casoCaCuantos(rr);
     const txt = CUANTOS[ok];
     const exp = {
       0: A === 120 ? `Con A obtuso, a tiene que ser el lado mayor; ${fx(a)} no pasa de ${b}.` : `a = ${fx(a)} no llega a la altura h = ${b} · sen ${A}° = ${fx(h)}: el compás no toca la base.`,
       1: `a = ${fx(a)} es justo la altura h = ${b} · sen ${A}°: el compás toca la base en un punto.`,
-      2: A === 120 ? `Con A obtuso y a = ${fx(a)} mayor que b = ${b}, el compás corta la base una vez del lado útil.` : `a = ${fx(a)} no es menor que b = ${b}: el segundo corte cae detrás de A.`,
+      2: A === 120 ? `Con A obtuso y a = ${fx(a)} mayor que b = ${b}, el compás corta la base una vez del lado útil.` : `a = ${fx(a)} no es menor que b = ${b}: el segundo corte cae ${a === b ? 'justo en A' : 'detrás de A'}.`,
       3: `h = ${fx(h)} < a = ${fx(a)} < b = ${b}: el compás corta la base dos veces, del mismo lado de A.`,
     };
     const err = { 0: 'LS-NINGUNO', 1: 'LS-TOCA', 2: 'LS-INVERSA', 3: 'LS-SEGUNDO-SIEMPRE' };
@@ -356,7 +357,7 @@
     const cosTx = `${num < 0 ? '−' : ''}${Math.abs(num) / g}/${2 * b * c / g}`;
     return {
       pregunta: `Los lados de un triángulo miden a = ${a}, b = ${b} y c = ${c}. ¿Cuánto mide el ángulo A, frente al lado a?`,
-      datos: [LC_DATO, T.A === 37 ? cosenos(37) : cosenos(60, 120)],
+      datos: [LC_DATO, T.A === 37 ? cosenos(37, 53) : cosenos(60, 120)],
       opciones: opcionesDe(T.A, [
         { id: 'signo', valor: 180 - T.A, error: 'LC-SIGNO', siFuera: `${180 - T.A}° tiene el coseno con el signo cambiado: cos A = ${cosTx}.` },
         { id: 'recto', valor: 90, error: 'LC-PITAGORAS', siFuera: `90° supone Pitágoras: ${b}² + ${c}² = ${b * b + c * c} no es ${a}² = ${a * a}.` },
@@ -377,7 +378,7 @@
       : `a² = b² + c² ${F.v < 0 ? '−' : '+'} ${F.k}bc`;
     return {
       pregunta: `En un triángulo ABC se cumple ${expr}. ¿Cuánto mide el ángulo A?`,
-      datos: [LC_DATO, prod ? '(b + c)² = b² + 2bc + c².' : cosenos(F.A)],
+      datos: [LC_DATO, prod ? '(b + c)² = b² + 2bc + c².' : cosenos(Math.min(F.A, 180 - F.A), Math.max(F.A, 180 - F.A))],
       opciones: opcionesDe(F.A, [
         { id: 'signo', valor: 180 - F.A, error: 'LC-SIGNO', siFuera: `${180 - F.A}° sale si se olvida que la ley trae −2bc cos A: el signo de cos A cambia.` },
         { id: 'complemento', valor: 90 - F.A > 0 ? 90 - F.A : F.A - 90, error: 'LC-COS', siFuera: 'Ese ángulo tiene ese valor como seno, no como coseno.' },
@@ -422,7 +423,7 @@
       0: 'La ley de senos pide un lado con su ángulo opuesto, los dos conocidos.',
       1: 'La ley de cosenos sirve cuando hay dos lados y el ángulo entre ellos, o los tres lados.',
       2: 'Pitágoras pide un ángulo de 90°, y aquí no hay ninguno.',
-      3: 'Con tres datos que incluyen un lado, el triángulo ya queda decidido.',
+      3: 'Con estos tres datos el triángulo queda decidido: lo que piden se puede calcular.',
     };
     return {
       pregunta: `En un triángulo se conocen ${D.d}. ¿Con qué se halla ${D.p}?`,
@@ -590,8 +591,15 @@
     este: (r1, r2, v) => `${v}° mide un rumbo desde el este; los rumbos se miden desde la línea norte-sur.`,
   };
   // Cómo se arma el ángulo entre dos rumbos que salen del mismo punto, dicho en palabras.
-  const comoEntre = (r1, r2) => (r1[0] === r2[0] ? (r1[2] === r2[2] ? 'Los dos nacen en la misma línea y van hacia el mismo lado: se restan.' : 'Nacen en la misma línea y van hacia lados opuestos: se suman.')
-    : (r1[2] === r2[2] ? 'Uno nace en el norte y otro en el sur, hacia el mismo lado: lo que falta para 180°.' : 'Uno nace en el norte y otro en el sur, hacia lados opuestos: 180° menos la resta.'));
+  // Es el camino de la regla: los dos rumbos medidos desde el norte (S θ queda a 180° − θ); mismo lado, resta; lados opuestos, suma.
+  const comoEntre = (r1, r2) => {
+    const n = r => (r[0] === 'N' ? r[1] : 180 - r[1]), di = r => `${r[0]} ${r[1]}° ${r[2]} a ${r[0] === 'N' ? '' : `180° − ${r[1]}° = `}${n(r)}°`, a = n(r1), b = n(r2);
+    // Si las dos nacen en el sur, se miden desde el sur: la misma regla, sin pasar por 180°.
+    if (r1[0] === 'S' && r2[0] === 'S') return `Desde el sur: ${r1.join(' ').replace(/(\d+)/, '$1°')} a ${r1[1]}° y ${r2.join(' ').replace(/(\d+)/, '$1°')} a ${r2[1]}°. ${r1[2] === r2[2] ? `Mismo lado: ${Math.max(r1[1], r2[1])}° − ${Math.min(r1[1], r2[1])}° = ${Math.abs(r1[1] - r2[1])}°.` : `Lados opuestos: ${r1[1]}° + ${r2[1]}° = ${r1[1] + r2[1]}°.`}`;
+    const cabeza = `Desde el norte: ${di(r1)} y ${di(r2)}.`;
+    if (r1[2] === r2[2]) return `${cabeza} Mismo lado: ${Math.max(a, b)}° − ${Math.min(a, b)}° = ${Math.abs(a - b)}°.`;
+    return a + b <= 180 ? `${cabeza} Lados opuestos: ${a}° + ${b}° = ${a + b}°.` : `${cabeza} Lados opuestos: ${a}° + ${b}° = ${a + b}°; pasa de 180°: 360° − ${a + b}° = ${360 - a - b}°.`;
+  };
   // ru-angulo (nivel 1): el ángulo entre dos rumbos que salen del mismo punto.
   function casoRuAngulo(rr) {
     let r1, r2, v;
@@ -611,7 +619,7 @@
       pregunta: `Desde un puerto salen dos lanchas: una con rumbo ${rumboTxt(...r1)} y otra con rumbo ${rumboTxt(...r2)}. ¿Qué ángulo forman sus rutas?`,
       datos: ['El rumbo N θ E se mide desde el norte, girando θ hacia el este.', 'Del norte al sur hay 180°.'],
       opciones: opcionesDe(v, errores, x => `${fx(x)}°`),
-      solucion: { texto: `Se dibuja la línea norte-sur en el puerto. ${como}`, ecuacion: junto(['ángulo = ', dH(`${fx(v)}°`)]) },
+      solucion: { texto: como, ecuacion: junto(['ángulo = ', dH(`${fx(v)}°`)]) },
       fig: { rumbos: [r1, r2] },
     };
   }
@@ -671,7 +679,7 @@
         { id: 'resta', valor: d2 - d1, error: 'LC-SUMA', siFuera: `${d2 - d1} km resta los recorridos: eso sería con las dos lanchas en la misma ruta.` },
         { id: 'angulo', valor: lc(malAng), error: 'RUMBO-RESTA', siFuera: malAng > 0 && malAng < 180 ? `${conAprox(exT(lc(malAng)), lc(malAng))} usa ${malAng}° entre las rutas; mira las líneas norte-sur.` : null },
       ].filter(x => x.siFuera), x => `${conAprox(exT(x), x)} km`),
-      solucion: { texto: `Primero el ángulo entre las rutas. ${comoEntre(r1, r2)} Da ${A}°. Después, ley de cosenos con los dos recorridos y ese ángulo.`,
+      solucion: { texto: `${comoEntre(r1, r2)} Con ese ángulo y los dos recorridos, ley de cosenos.`,
         ecuacion: junto([`d² = ${d1 * d1} + ${d2 * d2} − 2 · ${d1} · ${d2} · (${cosT(A)}) = ${dist * dist}  ⇒  d = `, neg(`${dist} km`)]) },
       fig: { rumbos: [r1, r2], largos: [d1, d2] },
     };
@@ -698,7 +706,10 @@
     const lados = [lado(P, Q, R), lado(Q, R, P), lado(P, R, Q)];
     const angulos = [];
     const entre = { [P]: [Q, R], [Q]: [P, R], [R]: [P, Q] };
-    for (const V of [P, Q, R]) if (rot[V] !== undefined) angulos.push({ en: V, de: entre[V][0], a: entre[V][1], texto: rot[V], color: 'h', paso: pas[V] || 0 });
+    // Un ángulo agudo de la base, con la base corta frente al ancho de la figura: su rótulo va fuera del vértice (dentro
+    // caía junto al otro vértice de la base: «127°» y «37°» apilados en A).
+    const ancho = Math.max(base, xy[R][0]) - Math.min(0, xy[R][0]), fuera = V => V !== R && (V === P ? gL : gR) < 50 && base / ancho < 0.5;
+    for (const V of [P, Q, R]) if (rot[V] !== undefined) angulos.push(Object.assign({ en: V, de: entre[V][0], a: entre[V][1], texto: rot[V], color: 'h', paso: pas[V] || 0 }, fuera(V) ? { fuera: true } : {}));
     if (o.altura) {
       const H = o.altura.pie || 'H', Hx = xy[R][0], pa = o.altura.paso || 0;
       puntos.push({ id: H, x: Hx, y: 0, rotulo: H, paso: pa });
@@ -707,8 +718,14 @@
       if (Hx > base + 1e-9) lados.push({ de: Q, a: H, horizontal: true, paso: pa });
       angulos.push({ en: H, de: Hx < base / 2 ? Q : P, a: R, paso: pa });
     }
-    const extra = o.extra || {};
-    return { puntos: puntos.concat(extra.puntos || []), lados: lados.concat(extra.lados || []), angulos: angulos.concat(extra.angulos || []), cotas: extra.cotas || [] };
+    const extra = o.extra || {}, cotas = (extra.cotas || []).slice();
+    // Con la altura dentro de la base, la medida de la base va en una cota por debajo: pegada al lado, la letra H la tapaba
+    // y parecía medir solo un tramo (lector en frío, etapa 18).
+    if (o.altura && xy[R][0] > 1e-9 && xy[R][0] < base - 1e-9 && lados[0].texto !== undefined && lados[0].texto !== '') {
+      cotas.push({ de: P, a: Q, texto: lados[0].texto, color: lados[0].color, lado: 1, dist: o.altura.cota || 30, paso: lados[0].paso });
+      lados[0] = Object.assign({}, lados[0], { texto: undefined });
+    }
+    return { puntos: puntos.concat(extra.puntos || []), lados: lados.concat(extra.lados || []), angulos: angulos.concat(extra.angulos || []), cotas };
   }
   const fig = (o, estado = {}) => ({ pieza: TRI, datos: tri(o), estado });
   // Las coordenadas del vértice de arriba (para las manijas del juego y los puntos extra).
@@ -835,7 +852,7 @@
         { texto: ['Se cancela sen B (no es cero):'], ecuacion: junto(['6 = 8 cos B  ⇒  cos B = ', frac('3', '4')]) },
         { texto: ['3/2 es a/b sin el 2 del ángulo doble; 2/3, b/a; 4/3 invierte la respuesta; 3 multiplica por 2 en vez de dividir.'] }],
       respuesta: [letra(ALT1.doble, '3/4'), ', cos B = 3/4'] },
-    { nivel: 3, titulo: 'La ceviana',
+    { nivel: 3, titulo: 'Un punto sobre BC',
       figura: fig({ v: ['B', 'C', 'A'], g: [30, 45], rot: { B: '30°' }, extra: (() => {
         const Ap = cima(30, 45);
         return { puntos: [{ id: 'D', x: Ap[0] - Ap[1], y: 0, rotulo: 'D' }], lados: [{ de: 'A', a: 'D', texto: '8' }, { de: 'B', a: 'A', texto: '?' }], angulos: [{ en: 'D', de: 'C', a: 'A', texto: '45°', color: 'h' }] };
@@ -874,7 +891,7 @@
   // «Así se resuelve» de la idea 1: el globo visto desde dos puntos en línea (37° y 53°) o el bote entre dos muelles.
   const RES1 = [
     { obj: 'globo', d: [14, 21, 28, 35] },
-    { obj: 'muelles', d: [20, 30, 40, 50] },
+    { obj: 'muelles', d: [20, 30, 40, 60] },
   ];
   function resuelve1(sem) {
     const rr = azar(sem + 900), c = RES1[sem % RES1.length], d = rr.uno(c.d);
@@ -933,7 +950,7 @@
     ejemplos: EJEMPLOS_1,
     juega: {
       pieza: TRI,
-      consigna: 'Arrastra el vértice C. La lectura divide cada lado entre el seno del ángulo que tiene enfrente.',
+      consigna: 'Arrastra el vértice C o mueve los ángulos A y B. La lectura divide cada lado entre el seno del ángulo que tiene enfrente.',
       mision: {
         texto: 'Haz que el lado a mida el doble que el lado b.',
         logrado: v => Math.abs(sen(v.A) / sen(v.B) - 2) < 1e-9,
@@ -951,7 +968,7 @@
       ],
       controles: [
         { id: 'A', etiqueta: 'A', color: 'c-h', min: 20, max: 110, paso: 5, inicio: 50, unidad: '°', decimales: 0 },
-        { id: 'B', etiqueta: 'B', color: 'c-h', min: 20, max: 60, paso: 5, inicio: 60, unidad: '°', decimales: 0 },
+        { id: 'B', etiqueta: 'B', color: 'c-h', min: 20, max: 60, paso: 5, inicio: 45, unidad: '°', decimales: 0 },
       ],
       dibujo: v => ({ datos: juegoLS(v), estado: {} }),
       lectura: v => { const r = f(razonLS(v), 1); return [aa, '/sen ', AA, ` ≈ ${r} · `, bb, '/sen ', BB, ` ≈ ${r} · `, cc, '/sen ', CC, ` ≈ ${r}`]; },
@@ -1023,7 +1040,9 @@
   // El arco del compás por debajo de C, recortado para no salir de la ventana (la pieza no recorta).
   function arcoCompas(Cp, av, L, desde) {
     const lim = (k, sg) => sg * acos(Math.max(-1, Math.min(1, k)));
-    const de = Math.max(-172, lim((-0.7 - Cp[0]) / av, -1)), hasta = Math.min(-8, lim((L - 0.3 - Cp[0]) / av, -1));
+    // El arco pasa 14° de cada corte y no sube más (como mucho hasta −40° y −140°): más largo, cruzaba los rótulos de a y de b.
+    const corte = av > Cp[1] ? asen(Cp[1] / av) : 90;
+    const de = Math.max(-172, lim((-0.7 - Cp[0]) / av, -1), Math.min(-140, -180 + corte - 14)), hasta = Math.min(-8, lim((L - 0.3 - Cp[0]) / av, -1), Math.max(-40, -corte + 14));
     const piso = (-1.1 - Cp[1]) / av, base = { cx: Cp[0], cy: Cp[1], r: av, espiral: 0, flecha: false, color: 'o', grosor: 'contorno', desde };
     if (piso <= -1) return [Object.assign({ de, a: hasta }, base)];
     const t = asen(piso);
@@ -1035,20 +1054,25 @@
     const Cp = Pp(bv, Ad), h = bv * sen(Ad), x0 = bv * cos(Ad), D = av * av - h * h;
     const xs = D < -1e-9 ? [] : Math.abs(D) < 1e-9 ? [x0] : [x0 - Math.sqrt(D), x0 + Math.sqrt(D)].filter(x => x > 1e-9);
     const L = o.L || Math.max(bv * cos(Ad) + av + 1, 2 * bv * cos(Ad) + 1), alto = o.alto || h + 1.2, n = [-sen(Ad), cos(Ad)];
+    // o.solo: solo el triángulo del último corte, sin el arco del compás. o.nada: ni cortes ni arco (los ejemplos de «¿cuántos?»).
+    const ver = o.nada ? [] : o.solo ? xs.slice(-1) : xs;
+    // Si un corte queda cerca de A, el rótulo del ángulo va a la izquierda de A (dentro se leía como ángulo de B₁).
+    const apretado = ver.some(x => x < 0.8 * bv), rotA = o.rotA === undefined ? `${f(Ad)}°` : o.rotA, izq = apretado ? 0.13 * L : 0;
     const datos = {
-      ejes: false, ventana: { x: [-0.8, L], y: [-1.3, alto] },
+      ejes: false, ventana: { x: [-0.8 - izq, L], y: [-1.3, alto] },
       segmentos: [{ de: [0, 0], a: [L - 0.3, 0], grosor: 'contorno' }, { de: [0, 0], a: Cp, color: 'i' },
         { de: Cp, a: [x0, 0], discontinua: true, desde: o.dh || 0 }],
-      arcos: [angulo([0, 0], [1, 0], Cp, 0.18 * bv, 'h', o.rotA === undefined ? `${f(Ad)}°` : o.rotA), ...arcoCompas(Cp, av, L, o.dc || 0)],
+      arcos: [angulo([0, 0], [1, 0], Cp, 0.18 * bv, 'h', apretado ? '' : rotA), ...(o.solo || o.nada ? [] : arcoCompas(Cp, av, L, o.dc || 0))],
       puntos: [{ x: Cp[0], y: Cp[1], rotulo: 'C', lado: 'n' }],
-      rotulos: [{ x: -0.35, y: -0.6, texto: 'A' }, { x: bv / 2 * cos(Ad) + 0.12 * bv * n[0], y: bv / 2 * sen(Ad) + 0.12 * bv * n[1], texto: o.rotB === undefined ? `b = ${f(bv)}` : o.rotB, color: 'i', ancla: 'end' },
+      rotulos: [{ x: -0.35, y: -0.6, texto: 'A' }, ...(apretado ? [{ x: -0.3, y: 0.3, texto: rotA, color: 'h', ancla: 'end' }] : []), { x: bv / 2 * cos(Ad) + 0.12 * bv * n[0], y: bv / 2 * sen(Ad) + 0.12 * bv * n[1], texto: o.rotB === undefined ? `b = ${f(bv)}` : o.rotB, color: 'i', ancla: 'end' },
         { x: x0 - 0.2, y: 0.45 * h, texto: 'h', ancla: 'end', desde: o.dh || 0 }],
-      alt: `Ángulo A de ${f(Ad)} grados, lado b = ${f(bv)}, altura ${f(h)} y un compás de radio a = ${f(av)} desde C: ${xs.length === 0 ? 'no toca la base' : xs.length === 1 ? 'un triángulo' : 'dos triángulos'}`,
+      alt: o.solo ? `Triángulo ABC con ángulo A de ${f(Ad)} grados, lado b = ${f(bv)}, lado a = ${f(av)} y la altura desde C`
+        : `Ángulo A de ${f(Ad)} grados, lado b = ${f(bv)}, altura ${f(h)} y un compás de radio a = ${f(av)} desde C: ${xs.length === 0 ? 'no toca la base' : xs.length === 1 ? 'un triángulo' : 'dos triángulos'}`,
     };
-    xs.forEach((x, k) => {
-      const dd = o.dt ? o.dt[k] : 0, ult = k === xs.length - 1;
+    ver.forEach((x, k) => {
+      const dd = o.dt ? o.dt[k] : 0, ult = k === ver.length - 1;
       datos.segmentos.push({ de: Cp, a: [x, 0], color: 'o', rotulo: ult ? (o.rotA_ === undefined ? `a = ${f(av)}` : o.rotA_) : '', desde: dd });
-      datos.puntos.push({ x, y: 0, rotulo: xs.length === 2 ? `B${k ? '₂' : '₁'}` : 'B', lado: 's', desde: dd });
+      datos.puntos.push({ x, y: 0, rotulo: ver.length === 2 ? `B${k ? '₂' : '₁'}` : 'B', lado: 's', desde: dd });
     });
     return { datos, xs, Cp };
   }
@@ -1071,30 +1095,30 @@
     dos: ['a > 6', '0 < a < 6', '6 < a < 12', 'a < 12', 'a = 6'],
     obtuso: ['21°', '127°', '37°', '143°', '74°'],
     cobtuso: ['127°', '111°', '37°', '74°', '53°'],
-    minimo: ['4', '5', '6', '10', '11'],
+    minimo: ['4', '5', '6', '7', '14'],
     suma: ['10', '2,8', '16', '12,8', '7,2'],
   };
   const figC = (Ad, bv, av, o = {}) => ({ pieza: PL, datos: compas(Ad, bv, av, o).datos, estado: {} });
   const EJEMPLOS_2 = [
-    { nivel: 1, titulo: 'El compás no llega', figura: figC(30, 10, 4, { rotA_: 'a = 4' }),
+    { nivel: 1, titulo: 'El compás no llega', figura: figC(30, 10, 4, { nada: true }),
       enunciado: 'En un triángulo, A = 30°, b = 10 y a = 4. ¿Cuántos triángulos cumplen esos datos?',
       datos: [D_H, senos(30)],
       solucion: [{ texto: ['La altura desde C es la distancia más corta de C a la base.'], ecuacion: junto(['h = 10 · sen 30° = 5']) },
         { texto: [aa, ' = 4 es menor que h = 5: el lado ', aa, ' no alcanza la base.'], ecuacion: junto(['4 < 5  ⇒  ningún triángulo']) }],
       respuesta: ['Ninguno.'] },
-    { nivel: 1, titulo: 'Justo la altura', figura: figC(30, 10, 5),
+    { nivel: 1, titulo: 'Justo la altura', figura: figC(30, 10, 5, { nada: true }),
       enunciado: 'En un triángulo, A = 30°, b = 10 y a = 5. ¿Cuántos triángulos cumplen esos datos?',
       datos: [D_H, senos(30)],
       solucion: [{ texto: ['La altura mide h = 10 · sen 30° = 5, igual que ', aa, '.'], ecuacion: junto([aa, ' = h = 5']) },
         { texto: ['El lado ', aa, ' toca la base en un solo punto, el pie de la altura: el ángulo en B es recto.'], ecuacion: junto([BB, ' = 90°']) }],
       respuesta: ['Uno, rectángulo en B.'] },
-    { nivel: 1, titulo: 'Entre la altura y b', figura: figC(30, 10, 7),
+    { nivel: 1, titulo: 'Entre la altura y b', figura: figC(30, 10, 7, { nada: true }),
       enunciado: 'En un triángulo, A = 30°, b = 10 y a = 7. ¿Cuántos triángulos cumplen esos datos?',
       datos: [D_H, senos(30)],
       solucion: [{ texto: ['La altura mide 5. El lado ', aa, ' = 7 la supera, pero es menor que ', bb, ' = 10.'], ecuacion: junto(['5 < 7 < 10']) },
         { texto: ['El compás corta la base dos veces, las dos del lado de B: hay dos triángulos distintos con los mismos datos.'], ecuacion: junto(['dos triángulos']) }],
       respuesta: ['Dos.'] },
-    { nivel: 1, titulo: 'Mayor que b', figura: figC(30, 10, 12),
+    { nivel: 1, titulo: 'Mayor que b', figura: figC(30, 10, 12, { nada: true }),
       enunciado: 'En un triángulo, A = 30°, b = 10 y a = 12. ¿Cuántos triángulos cumplen esos datos?',
       datos: [D_H, senos(30)],
       solucion: [{ texto: [aa, ' = 12 es mayor que ', bb, ' = 10: el compás corta la base una vez a cada lado de A.'], ecuacion: junto(['12 > 10']) },
@@ -1122,7 +1146,7 @@
       enunciado: 'En un triángulo oblicuángulo, A = 37°, b = 8 y a = 6. ¿Cuánto mide el ángulo C?',
       datos: [LS_DATO, senos(37, 53), SUMA180],
       solucion: [{ texto: ['Pareja completa: ', aa, ' con ', AA, '.'], ecuacion: junto(['sen ', BB, ' = ', frac('8 · 3/5', '6'), ' = ', frac('4', '5')]) },
-        { texto: ['Con ', BB, ' = 53°, el ángulo C mediría 90°: ese triángulo es rectángulo. Como es oblicuángulo, ', BB, ' = 127°.'], ecuacion: junto([CC, ' = 180° − 37° − 127° = ', dH('16°')]) }],
+        { texto: ['Con ', BB, ' = 53°, el ángulo C mediría 90°: ese triángulo es rectángulo. Como es oblicuángulo, ', BB, ' es el otro valor con el mismo seno: 180° − 53° = 127°.'], ecuacion: junto([CC, ' = 180° − 37° − 127° = ', dH('16°')]) }],
       respuesta: [CC, ' = ', dH('16°')] },
     { nivel: 2, titulo: 'Con A obtuso',
       enunciado: 'En un triángulo, A = 120°, b = 6 y a = 5. ¿Cuántos triángulos cumplen esos datos?',
@@ -1159,13 +1183,14 @@
         { texto: ['Con 53°, ', CC, ' = 180° − 16° − 53° = 111°, obtuso. Con 127°, ', CC, ' = 37°, agudo. Queda ', BB, ' = 53°.'], ecuacion: junto([BB, ' = 53°']) },
         { texto: ['127° es el otro B; 111° y 37° son valores de C; 74° = 90° − 16° supone C recto.'] }],
       respuesta: [letra(ALT2.cobtuso, '53°'), ', ', BB, ' = 53°'] },
-    { nivel: 3, titulo: 'El menor lado a',
-      enunciado: 'En un triángulo, A = 30° y b = 10. ¿Cuál es el menor valor entero de a para que exista al menos un triángulo?',
+    { nivel: 3, titulo: '¿Cuántos lados a sirven?',
+      enunciado: 'En un triángulo, A = 37° y b = 15. ¿Cuántos valores enteros de a dan dos triángulos distintos?',
       alternativas: ALT2.minimo,
-      datos: [D_H, senos(30)],
-      solucion: [{ texto: ['La altura mide h = 10 · sen 30° = 5. Con ', aa, ' = 5 el lado toca la base: hay un triángulo, rectángulo.'], ecuacion: junto([aa, ' ≥ 5']) },
-        { texto: ['4 no llega a la base; 6 ya da dos triángulos, pero no es el menor; 10 es el lado b; 11 pide a > b, que no hace falta.'] }],
-      respuesta: [letra(ALT2.minimo, '5'), ', ', aa, ' = 5'] },
+      datos: [D_H, senos(37)],
+      solucion: [{ texto: ['La altura mide h = 15 · sen 37° = 9. Hay dos triángulos cuando ', aa, ' pasa la altura y no llega a ', bb, '.'], ecuacion: junto(['9 < ', aa, ' < 15']) },
+        { texto: ['Los enteros entre 9 y 15, sin contarlos, son 10, 11, 12, 13 y 14.'], ecuacion: junto(['5 valores']) },
+        { texto: ['4 deja fuera uno de los cinco; 6 cuenta también a = 9, que toca la base una sola vez; 7 cuenta además a = 15, que da un solo triángulo; 14 cuenta todos los enteros menores que 15.'] }],
+      respuesta: [letra(ALT2.minimo, '5'), ', 5 valores'] },
     { nivel: 3, titulo: 'La suma de los dos c',
       enunciado: 'En un triángulo, A = 37°, b = 8 y a = 6. Hay dos triángulos posibles. ¿Cuánto suman los dos valores del lado c?',
       alternativas: ALT2.suma,
@@ -1178,7 +1203,7 @@
   // «Así se resuelve» de la idea 2: con un dato que decide (B obtuso), el ángulo C. Configuraciones propias (no las de
   // «Ahora tú»).
   function resuelve2(sem) {
-    const k = [1, 2, 3, 4][sem % 4], A = 30, b = 4 * k * Math.sqrt(3), a = 4 * k;
+    const k = [1, 2, 3, 5][sem % 4], A = 30, b = 4 * k * Math.sqrt(3), a = 4 * k;
     const btxt = `${4 * k}√3`, atxt = `${4 * k}`;
     const dib = todo => figC(30, b, a, { rotB: `b = ${btxt}`, rotA_: `a = ${atxt}` });
     return {
@@ -1247,9 +1272,10 @@
         { id: 'c-primero', texto: 'Sí: otro con B ≈ 113°', error: 'LS-SUPLE-MAL', siFuera: 'Bien que hay otro. Pero 113° es el ángulo C del primero; el otro B tiene el mismo seno que 37°.' },
         { id: 'ninguno', texto: 'No: a es menor que b', error: 'LS-NINGUNO', siFuera: 'Que a sea menor que b no impide el triángulo: basta que a pase la altura, 6 cm.' },
       ],
-      dibujo: figC(30, 12, 10, { rotB: 'b = 12 cm', rotA_: 'a = 10 cm', L: 20, alto: 7.8 }),
+      dibujo: figC(30, 12, 10, { rotB: 'b = 12 cm', rotA_: 'a = 10 cm', L: 20, alto: 7.8, solo: true }),
       revelar: (() => { const r = compas(30, 12, 10, { rotB: 'b = 12 cm', rotA_: 'a = 10 cm', L: 20, alto: 7.8 }); const [x1, x2] = r.xs;
-        r.datos.arcos.push(angulo([x1, 0], [0, 0], r.Cp, 1.1, 'h', '143°'), angulo([x2, 0], [0, 0], r.Cp, 1.1, 'h', '37°'));
+        r.datos.arcos.push(angulo([x1, 0], [0, 0], r.Cp, 1.1, 'h', ''), angulo([x2, 0], [0, 0], r.Cp, 1.1, 'h', '37°'));
+        r.datos.rotulos.push({ x: x1 + 0.9, y: -1.25, texto: '143°', color: 'h', ancla: 'start' }); // bajo la base, junto a B₁: arriba flotaba sobre A
         return { pieza: PL, datos: r.datos, estado: {} }; })(),
       coincide: 'Coincide: B₁ ≈ 143° y B₂ ≈ 37° tienen el mismo seno, 3/5.',
       noCoincide: 'Revisemos con el compás: corta la base dos veces.',
@@ -1257,7 +1283,8 @@
     mira: (() => {
       const r = compas(30, 12, 10, { rotB: 'b = 12 cm', rotA_: 'a = 10 cm', L: 20, alto: 7.8, dh: 1, dc: 2, dt: [3, 2] });
       const [x1, x2] = r.xs;
-      r.datos.arcos.push(Object.assign(angulo([x2, 0], [0, 0], r.Cp, 1.1, 'h', '37°'), { desde: 2 }), Object.assign(angulo([x1, 0], [0, 0], r.Cp, 1.1, 'h', '143°'), { desde: 4 }));
+      r.datos.arcos.push(Object.assign(angulo([x2, 0], [0, 0], r.Cp, 1.1, 'h', '37°'), { desde: 2 }), Object.assign(angulo([x1, 0], [0, 0], r.Cp, 1.1, 'h', ''), { desde: 4 }));
+      r.datos.rotulos.push({ x: x1 + 0.9, y: -1.25, texto: '143°', color: 'h', ancla: 'start', desde: 4 });
       r.datos.segmentos.push({ de: [x1, 0], a: [x2, 0], color: 'o', grosor: 'contorno', desde: 3 });
       return {
         pieza: PL,
@@ -1275,7 +1302,7 @@
     regla: {
       texto: 'Caso ambiguo: con dos lados y el ángulo A opuesto a uno de ellos (LLA), compara a con la altura h = b · sen A y con b. Si a < h, no hay triángulo; si a = h, hay uno rectángulo; si h < a < b, hay dos, con B y con 180° − B; si a ≥ b, hay uno.',
       ecuacion: [junto(['h = ', bb, ' · sen ', AA]), SEP, junto([BB, '  o  180° − ', BB])],
-      condicion: 'Para A agudo. Si A es obtuso, hay un triángulo solo si a > b.',
+      condicion: 'A es agudo. Con A obtuso solo hay triángulo, y uno solo, si a > b.',
       voz: 'La calculadora da un ángulo; el otro lo buscas tú.',
     },
     resuelve: { pieza: PL, generar: resuelve2 },
@@ -1351,8 +1378,9 @@
     { nivel: 2, titulo: 'El ángulo mayor', figura: figLC(120, 3, 5, { a: '7', b: '3', c: '5' }, { dib: true }),
       enunciado: 'Los lados de un triángulo miden 3, 5 y 7. ¿Cuánto mide su ángulo mayor?' + NO_ESC,
       datos: [LC_DATO, cosenos(60, 120), 'En todo triángulo, el ángulo mayor está frente al lado mayor.'],
-      solucion: [{ texto: ['El ángulo mayor está frente al lado de 7.'], ecuacion: junto(['cos θ = ', frac('9 + 25 − 49', '2 · 3 · 5'), ' = ', frac('−15', '30'), ' = −', frac('1', '2')]) },
-        { texto: ['Coseno negativo: es obtuso.'], ecuacion: junto(['θ = ', dH('120°')]) }],
+      solucion: [{ texto: ['El ángulo mayor está frente al lado de 7: es ', AA, ', con ', aa, ' = 7. Se escribe la ley de cosenos con los tres lados.'], ecuacion: junto(['49 = 9 + 25 − 2 · 3 · 5 · cos ', AA]) },
+        { texto: ['Se despeja cos ', AA, ': pasa el 34 restando y el −30 dividiendo.'], ecuacion: junto(['cos ', AA, ' = ', frac('49 − 34', '−30'), ' = −', frac('1', '2')]) },
+        { texto: ['Coseno negativo: es obtuso.'], ecuacion: junto([AA, ' = ', dH('120°')]) }],
       respuesta: [dH('120°')] },
     { nivel: 2, titulo: '¿Agudo u obtuso?',
       enunciado: 'Los lados de un triángulo miden 4, 5 y 7. ¿Su ángulo mayor es agudo, recto u obtuso?',
@@ -1399,7 +1427,7 @@
         { texto: ['√34 ≈ 5,83: el mayor entero es 5.'], ecuacion: junto(['x ≤ 5']) },
         { texto: ['7 solo mira que 3 + 5 = 8; 6 se pasa de √34; 8 es la suma y no forma triángulo; 4 cumple, pero no es el mayor.'] }],
       respuesta: [letra(ALT3.maximo, '5'), ', 5'] },
-    { nivel: 3, titulo: 'La ceviana', figura: fig({ v: ['B', 'C', 'A'], g: [60, anguloB(60, 5, 8)], base: 8, rot: { B: '60°', c: '5' },
+    { nivel: 3, titulo: 'Un punto D en la base', figura: fig({ v: ['B', 'C', 'A'], g: [60, anguloB(60, 5, 8)], base: 8, rot: { B: '60°', c: '5' },
         extra: { puntos: [{ id: 'D', x: 3, y: 0, rotulo: 'D' }], lados: [{ de: 'A', a: 'D', visual: true, texto: '?' }], cotas: [{ de: 'B', a: 'D', texto: '3', lado: -1, dist: 18 }] } }),
       enunciado: 'En el triángulo ABC, AB = 5, el ángulo B mide 60° y el punto D está sobre BC con BD = 3. ¿Cuánto mide AD?',
       alternativas: ALT3.ceviana,
@@ -1413,7 +1441,9 @@
   const RES3 = [{ b: 3, c: 8, A: 60, a: 7 }, { b: 7, c: 8, A: 120, a: 13 }, { b: 8, c: 15, A: 60, a: 13 }, { b: 5, c: 16, A: 120, a: 19 }];
   function resuelve3(sem) {
     const R = RES3[sem % RES3.length], k = [1, 2, 1, 3][Math.floor(sem / RES3.length) % 4], b = R.b * k, c = R.c * k, a = R.a * k;
-    const dib = todo => fig({ v: ['M', 'P', 'Q'], g: [R.A, anguloB(R.A, b, c)], base: c, rot: { M: `${R.A}°`, p: `${c} km`, q: `${b} km`, m: todo ? `${a} km` : '?' }, col: { m: 'o', p: null, q: null } });
+    const dib = todo => fig({ v: ['M', 'P', 'Q'], g: [R.A, anguloB(R.A, b, c)], base: c, rot: { M: `${R.A}°`, p: `${b} km`, q: `${c} km`, m: todo ? `${a} km` : '?' }, col: { m: 'o', p: null, q: null } });
+    // La raíz entera va con «=» (√289 = 17), no con «≈».
+    const h2 = b * b + c * c, pit = Number.isInteger(Math.sqrt(h2)) ? `√${h2} = ${Math.sqrt(h2)} km` : `√${h2} ≈ ${f(Math.sqrt(h2))} km`;
     return {
       enunciado: jN(`Dos lanchas salen de un muelle M por rutas rectas que forman ${R.A}°. Una recorre ${b} km hasta Q y la otra, ${c} km hasta P. ¿Qué distancia hay entre las lanchas?`),
       datos: [LC_DATO, cosenos(R.A)],
@@ -1423,7 +1453,7 @@
         { tipo: 'datos', texto: [`Se conocen dos lados, MQ = ${b} km y MP = ${c} km, y el ángulo entre ellos, M = ${R.A}°. PQ está frente a M.`] },
         { tipo: 'regla', texto: ['No hay pareja completa: ley de cosenos, con el ángulo comprendido.'], ecuacion: junto(['PQ² = MQ² + MP² − 2 · MQ · MP · cos M']) },
         { tipo: 'cuentas', texto: ['Se reemplaza:'], ecuacion: junto([`PQ² = ${b * b} + ${c * c} − 2 · ${b} · ${c} · (${cosT(R.A)}) = ${a * a}  ⇒  PQ = `, dO(`${a} km`)]), dibujo: dib(true) },
-        { tipo: 'sentido', texto: [R.A > 90 ? `Tiene sentido: con un ángulo obtuso, PQ (${a} km) pasa lo que daría Pitágoras, √${b * b + c * c} ≈ ${f(Math.sqrt(b * b + c * c))} km.` : `Tiene sentido: con un ángulo agudo, PQ (${a} km) queda bajo lo que daría Pitágoras, √${b * b + c * c} ≈ ${f(Math.sqrt(b * b + c * c))} km.`] },
+        { tipo: 'sentido', texto: [R.A > 90 ? `Tiene sentido: con un ángulo obtuso, PQ (${a} km) pasa lo que daría Pitágoras, ${pit}.` : `Tiene sentido: con un ángulo agudo, PQ (${a} km) queda bajo lo que daría Pitágoras, ${pit}.`] },
       ],
       respuesta: [dO(`${a} km`)],
     };
@@ -1490,7 +1520,7 @@
         pieza: TRI,
         datos: tri({ g: [120, B], base: 5, rot: { A: '120°', b: '3', c: '5' }, altura: { pie: 'H', texto: 'h', paso: 1 },
           extra: { angulos: [{ en: 'A', de: 'H', a: 'C', texto: '60°', color: 'h', paso: 1 }], lados: [{ de: 'B', a: 'C', color: 'o', texto: 'a = 7', paso: 4 }], cotas: [{ de: 'H', a: 'A', texto: '1,5', lado: -1, dist: 16, paso: 2 }] } }),
-        voz: 'La altura cae afuera: la base se alarga.',
+        voz: 'Sin pareja completa, una altura deja ver la cuenta.',
         pasos: [
           { estado: { paso: 0 }, texto: ['Se conocen ', bb, ' = 3, ', cc, ' = 5 y el ángulo entre ellos. Ningún lado tiene enfrente un ángulo conocido.'], ecuacion: junto([AA, ' = 120°']) },
           { estado: { paso: 1 }, texto: ['Desde C se baja la altura h. Cae fuera, a la izquierda de A; el ángulo de afuera en A mide 60°.'], ecuacion: junto(['h = 3 · sen 60° = ', frac('3√3', '2')]) },
@@ -1503,7 +1533,7 @@
     regla: {
       texto: 'Ley de cosenos: con dos lados y el ángulo comprendido entre ellos (o con los tres lados), el lado de enfrente sale de Pitágoras con una corrección, −2bc cos A. Si A es agudo, la corrección resta; si es obtuso, suma; si es recto, queda Pitágoras.',
       ecuacion: [sup2(aa), ' = ', sup2(bb), ' + ', sup2(cc), ' ', { llave: ['− 2', bb, cc, ' cos ', AA], nota: 'la corrección', color: 'c-h' }],
-      condicion: 'A es el ángulo entre b y c. Para hallar A, se despeja cos A.',
+      condicion: 'A es el ángulo entre b y c, y a es el lado de enfrente. Con los tres lados, de ahí se despeja cos A.',
       voz: 'Sin pareja completa, la ley de cosenos.',
       dibujo: fig({ g: [50, 65], rot: { A: 'A', a: 'a', b: 'b', c: 'c' } }),
     },
@@ -1560,7 +1590,7 @@
     { nivel: 1, titulo: 'Tres lados', figura: fig({ g: [acos((16 + 49 - 36) / 56), acos((49 + 36 - 16) / 84)], base: 7, rot: { a: '6', b: '4', c: '7' } }),
       enunciado: 'Los lados de un triángulo miden 4, 6 y 7. ¿Con qué ley se halla su ángulo mayor?',
       datos: [D_SENOS, D_COSENOS],
-      solucion: [{ texto: ['No se conoce ningún ángulo, así que no hay pareja completa. El ángulo mayor está frente al lado de 7, y con los tres lados se despeja su coseno.'], ecuacion: junto(['cos θ = ', frac('16 + 36 − 49', '2 · 4 · 6')]) }],
+      solucion: [{ texto: ['No se conoce ningún ángulo, así que no hay pareja completa. El ángulo mayor está frente al lado de 7, es C, y la ley de cosenos se escribe igual con cualquier lado: c² = a² + b² − 2ab cos C. De ahí se despeja su coseno.'], ecuacion: junto(['cos C = ', frac('36 + 16 − 49', '2 · 6 · 4')]) }],
       respuesta: ['Con la ley de cosenos.'] },
     { nivel: 1, titulo: 'Dos ángulos y un lado', figura: fig({ g: [35, 80], rot: { A: '35°', B: '80°', c: '10', a: '?' } }),
       enunciado: 'En un triángulo se conocen A = 35°, B = 80° y el lado c = 10, entre ellos. ¿Qué se calcula primero para hallar el lado a?',
@@ -1589,7 +1619,8 @@
       enunciado: jN('Dos personas, P y Q, están a 40 m una de otra, a lados opuestos de una torre. P ve la punta T con 30° de elevación; Q, con 60°. ¿Cuánto mide la torre?'),
       datos: [tanDato(30, 60)],
       solucion: [{ texto: ['La torre es la altura del triángulo PQT y cae entre P y Q. Desde cada persona, la distancia al pie es la altura entre la tangente.'], ecuacion: junto(['PH = h√3', SEP, 'HQ = ', frac('h√3', '3')]) },
-        { texto: ['Los dos tramos suman 40 m.'], ecuacion: junto([frac('4h√3', '3'), ' = 40  ⇒  h = ', frac('30', '√3'), ' = 10√3 m ≈ 17,32 m']) }],
+        { texto: ['Los dos tramos suman 40 m. Con el mismo denominador, h√3 es 3h√3/3.'], ecuacion: junto(['h√3 + ', frac('h√3', '3'), ' = ', frac('4h√3', '3'), ' = 40']) },
+        { texto: ['Se despeja h√3 y después h; para quitar la raíz de abajo se multiplica arriba y abajo por √3.'], ecuacion: junto(['h√3 = 30  ⇒  h = ', frac('30', '√3'), ' = ', frac('30√3', '3'), ' = 10√3 m ≈ 17,32 m']) }],
       respuesta: ['10√3 m ≈ 17,32 m'] },
     { nivel: 2, titulo: 'La altura cae afuera', figura: figB(135, 30, { B: '135°', C: '30°', a: '6√3 − 6' }, { altura: { pie: 'H', texto: '?' }, extra: { angulos: [] } }),
       enunciado: 'En el triángulo ABC, B = 135°, C = 30° y BC = 6√3 − 6. ¿Cuánto mide la altura desde A?',
@@ -1615,7 +1646,7 @@
       alternativas: ALT4.pareja,
       datos: [D_SENOS, senos(45, 30)],
       solucion: [{ texto: ['AC está frente a B: AC y B forman una pareja completa. AB está frente a C.'], ecuacion: junto(['AB = 8 · ', frac('1/2', '√2/2'), ' = 4√2 ≈ 5,66']) },
-        { texto: ['8√2 invierte los senos; 4 multiplica por sen 30° sin dividir; 4√3 empareja AC con 60°; 8 supone el triángulo isósceles.'] }],
+        { texto: ['8√2 invierte los senos; 4 multiplica por sen 30° sin dividir; 4√3 = 8 · sen 60° usa un ángulo que el triángulo no tiene; 8 supone el triángulo isósceles.'] }],
       respuesta: [letra(ALT4.pareja, '4√2'), ', AB = 4√2'] },
     { nivel: 3, titulo: 'La altura entre 37° y 45°', figura: figB(37, 45, { B: '37°', C: '45°', a: '28' }, { altura: { pie: 'H', texto: '?' } }),
       enunciado: 'En el triángulo ABC, B = 37°, C = 45° y BC = 28. ¿Cuánto mide la altura desde A?',
@@ -1624,19 +1655,19 @@
       solucion: [{ texto: ['BH = h/tan 37° = 4h/3 y HC = h/tan 45° = h.'], ecuacion: junto([frac('4h', '3'), ' + h = ', frac('7h', '3'), ' = 28  ⇒  h = 12']) },
         { texto: ['14 supone que la altura cae en el medio; 16,8 = 28 · sen 37° toma BC como hipotenusa; 21 = 28 · tan 37° y 28 = 28 · tan 45° toman toda la base como cateto.'] }],
       respuesta: [letra(ALT4.altura, '12'), ', h = 12'] },
-    { nivel: 3, titulo: 'Dos notables desde A', figura: figB(60, 45, { B: '60°', C: '45°', c: '6', b: '?' }),
+    { nivel: 3, titulo: 'Dos notables desde A', figura: figB(60, 45, { B: '60°', C: '45°', c: '6', b: '?' }, { altura: { pie: 'H', texto: 'h' } }),
       enunciado: 'En el triángulo ABC, B = 60°, C = 45° y AB = 6. ¿Cuánto mide AC?',
       alternativas: ALT4.dosnotables,
       datos: [senos(60, 45)],
       solucion: [{ texto: ['La altura desde A deja un triángulo de 60° (con AB de hipotenusa) y uno de 45° (con AC de hipotenusa).'], ecuacion: junto(['h = 6 · sen 60° = 3√3']) },
-        { texto: ['En el de 45°, AC es la hipotenusa.'], ecuacion: junto(['AC = ', frac('3√3', 'sen 45°'), ' = 3√3 · √2 = 3√6 ≈ 7,35']) },
+        { texto: ['En el de 45°, AC es la hipotenusa.'], ecuacion: junto(['AC = ', frac('3√3', 'sen 45°'), ' = 3√3 · ', frac('2', '√2'), ' = 3√3 · √2 = 3√6 ≈ 7,35']) },
         { texto: ['3√2 = 6 · sen 45° usa el otro ángulo; 6√2 = 6/sen 45° también; 3√3 es la altura; 6 supone el triángulo isósceles.'] }],
       respuesta: [letra(ALT4.dosnotables, '3√6'), ', AC = 3√6'] },
     { nivel: 3, titulo: 'Una lámina de tres lados',
       enunciado: jN('Una lámina triangular tiene lados de 3 cm, 7 cm y 8 cm. ¿Cuánto mide el ángulo frente al lado de 7 cm?'),
       alternativas: ALT4.lamina,
       datos: [D_COSENOS, cosenos(60, 120)],
-      solucion: [{ texto: ['Tres lados y ningún ángulo: ley de cosenos.'], ecuacion: junto(['cos θ = ', frac('9 + 64 − 49', '2 · 3 · 8'), ' = ', frac('24', '48'), ' = ', frac('1', '2')]) },
+      solucion: [{ texto: ['Tres lados y ningún ángulo: ley de cosenos. Sea θ el ángulo frente al lado de 7 cm: 49 = 9 + 64 − 2 · 3 · 8 · cos θ.'], ecuacion: junto(['cos θ = ', frac('9 + 64 − 49', '2 · 3 · 8'), ' = ', frac('24', '48'), ' = ', frac('1', '2')]) },
         { texto: ['θ = 60°. 120° cambia el signo; 90° supone Pitágoras; 30° y 45° tienen otro coseno.'], ecuacion: junto(['θ = 60°']) }],
       respuesta: [letra(ALT4.lamina, '60°'), ', 60°'] },
   ];
@@ -1669,17 +1700,17 @@
     lee: {
       tarjetas: [
         { titulo: 'Primero, mirar', texto: 'Antes de escribir una fórmula, mira qué datos marca la figura: qué lados, qué ángulos y cuáles están uno frente al otro.' },
-        { titulo: 'Una línea que ayuda', texto: 'A veces conviene agregar un trazo auxiliar: una altura parte el triángulo en dos triángulos rectángulos. Si sus ángulos son notables, todo sale con las razones que ya conoces.',
+        { titulo: 'Una línea que ayuda', texto: 'A veces conviene agregar un trazo auxiliar: una altura forma dos triángulos rectángulos, caiga dentro o fuera del triángulo. Si sus ángulos son notables (30°, 37°, 45°, 53° o 60°), todo sale con las razones que ya conoces.',
           pieza: TRI, dibujo: { datos: juegoAlt('C'), estado: {} } },
-        { titulo: 'Qué mirar al jugar', texto: 'Vas a elegir desde qué vértice baja la altura. Mira los ángulos de los dos triángulos rectángulos que se forman.' },
+        { titulo: 'Qué mirar al jugar', texto: 'Vas a elegir desde qué vértice baja la altura. Mira los ángulos de los dos triángulos rectángulos que se forman; si la altura cae afuera, uno contiene al otro.' },
       ],
     },
     ejemplos: EJEMPLOS_4,
     juega: {
       pieza: TRI,
-      consigna: ['Elige desde qué vértice baja la altura h. La lectura dice los ángulos de los dos triángulos rectángulos que quedan.'],
+      consigna: ['Elige desde qué vértice baja la altura h. La lectura dice los ángulos de los dos triángulos rectángulos que forma.'],
       mision: {
-        texto: 'Baja la altura que parte el triángulo en dos triángulos notables.',
+        texto: 'Baja la altura que forma dos triángulos con ángulos notables (30°, 45° o 60°).',
         logrado: v => v.desde === 'A',
         bien: 'Desde A, el vértice del ángulo que no es notable: quedan dos triángulos notables.',
         pista: 'Prueba desde el vértice del ángulo mayor.',
@@ -1714,8 +1745,8 @@
     },
     mira: {
       pieza: TRI,
-      datos: tri({ v: ['B', 'C', 'A'], g: [53, 45], rot: { B: '53°', C: '45°', a: '14 cm' }, altura: { pie: 'H', texto: 'h', paso: 1 },
-        extra: { cotas: [{ de: 'B', a: 'H', texto: '3h/4', lado: -1, dist: 18, paso: 2 }, { de: 'H', a: 'C', texto: 'h', lado: -1, dist: 18, paso: 2 }] } }),
+      datos: tri({ v: ['B', 'C', 'A'], g: [53, 45], rot: { B: '53°', C: '45°', a: '14 cm' }, altura: { pie: 'H', texto: 'h', paso: 1, cota: 58 },
+        extra: { cotas: [{ de: 'B', a: 'H', texto: '3h/4', lado: 1, dist: 30, paso: 2 }, { de: 'H', a: 'C', texto: 'h', lado: 1, dist: 30, paso: 2 }] } }),
       voz: 'Primero se miran los datos; después se elige.',
       pasos: [
         { estado: { paso: 0 }, texto: ['Se conoce BC y los ángulos de sus dos extremos. Para la altura no hay pareja completa, y 53° y 45° son notables.'], ecuacion: junto([BB, ' = 53°', SEP, CC, ' = 45°', SEP, 'BC = 14 cm']) },
@@ -1728,7 +1759,7 @@
     regla: {
       texto: 'Mira los datos antes de elegir. Si conoces un lado y su ángulo opuesto (una pareja completa), usa la ley de senos. Si no hay pareja (dos lados y el ángulo entre ellos, o tres lados), la ley de cosenos. Si hay dos ángulos notables sobre un lado conocido, baja la altura desde el tercer vértice.',
       ecuacion: ['pareja completa → senos', SEP, 'sin pareja → cosenos', SEP, 'dos notables → altura'],
-      condicion: 'Con dos ángulos, el tercero sale de la suma de 180° y completa una pareja.',
+      condicion: 'Se conocen tres datos del triángulo y al menos uno es un lado. Con dos ángulos, el tercero sale de 180° y completa una pareja.',
       voz: 'La figura te dice qué ley usar: mírala primero.',
     },
     resuelve: { pieza: TRI, generar: resuelve4 },
@@ -1745,10 +1776,10 @@
   // · Debe verse: que la suma con signo siempre da c.
   function juegoLP(v) {
     const B0 = 6, [x, y] = cima(v.A, v.B, B0), a = Math.hypot(B0 - x, y), b = Math.hypot(x, y);
-    const d = tri({ g: [v.A, v.B], base: B0, rot: { A: `${v.A}°`, B: `${v.B}°`, c: 'c = 6' }, altura: { pie: 'H', texto: '' },
+    const d = tri({ g: [v.A, v.B], base: B0, rot: { A: `${v.A}°`, B: `${v.B}°`, c: 'c = 6' }, altura: { pie: 'H', texto: '', cota: 56 },
       extra: { cotas: [
-        { de: x < 0 ? 'H' : 'A', a: x < 0 ? 'A' : 'H', texto: `${f(b * cos(v.A), 1)}`, color: 'i', lado: -1, dist: 16 },
-        { de: x > B0 ? 'B' : 'H', a: x > B0 ? 'H' : 'B', texto: `${f(a * cos(v.B), 1)}`, color: 'o', lado: -1, dist: 34 },
+        { de: x < 0 ? 'H' : 'A', a: x < 0 ? 'A' : 'H', texto: `${f(b * cos(v.A), 1)}`, color: 'i', lado: 1, dist: 30 },
+        { de: x > B0 ? 'B' : 'H', a: x > B0 ? 'H' : 'B', texto: `${f(a * cos(v.B), 1)}`, color: 'o', lado: 1, dist: x < 0 || x > B0 ? 56 : 30 },
       ] } });
     return d;
   }
@@ -1775,28 +1806,28 @@
         { texto: ['La sombra de ', bb, ' suma:'], ecuacion: junto([bb, ' cos ', AA, ' = 4√3 · ', frac('√3', '2'), ' = 6']) },
         { texto: ['Se juntan las dos sombras:'], ecuacion: junto([cc, ' = −2 + 6 = ', neg('4')]) }],
       respuesta: [cc, ' = ', neg('4')] },
-    { nivel: 1, titulo: 'La tangente de la semidiferencia',
-      enunciado: 'En el triángulo ABC, a = 7, b = 3 y C = 60°. ¿Cuánto vale tan ((A − B)/2)?',
-      datos: [LT_DATO, '(A + B)/2 = 90° − C/2 = 60°; tan 60° = √3.'],
-      solucion: [{ texto: ['(A + B)/2 sale de C; se despeja la tangente de la semidiferencia.'],
-        ecuacion: junto(['tan ((A − B)/2) = ', frac('7 − 3', '7 + 3'), ' · √3 = ', neg('2√3/5'), ' ≈ 0,69']) }],
-      respuesta: [neg('2√3/5'), ' ≈ 0,69'] },
-    { nivel: 1, titulo: 'Con un ángulo recto',
-      enunciado: 'En el triángulo ABC, a = 5, b = 3 y C = 90°. ¿Cuánto vale tan ((A − B)/2)?',
-      datos: [LT_DATO, '(A + B)/2 = 45°; tan 45° = 1.'],
-      solucion: [{ texto: ['Con C = 90°, la semisuma es 45° y su tangente vale 1.'],
-        ecuacion: junto(['tan ((A − B)/2) = ', frac('5 − 3', '5 + 3'), ' · 1 = ', neg('1/4')]) }],
-      respuesta: [neg('1/4')] },
     { nivel: 1, titulo: 'Sin calcular ningún ángulo',
       enunciado: 'En el triángulo ABC, b = 9. ¿Cuánto vale a cos C + c cos A?',
       datos: [LP_DATO, 'Lo mismo vale para cada lado: b = a cos C + c cos A.'],
       solucion: [{ texto: ['Son las sombras de ', aa, ' y de ', cc, ' sobre el lado ', bb, ': juntas forman ', bb, '.'],
         ecuacion: junto(['a cos C + c cos A = ', bb, ' = ', neg('9')]) }],
       respuesta: [neg('9')] },
+    { nivel: 1, titulo: 'Con un ángulo recto',
+      enunciado: 'En el triángulo ABC, a = 5, b = 3 y C = 90°. ¿Cuánto vale tan ((A − B)/2)?',
+      datos: [LT_DATO, 'Los ángulos de un triángulo suman 180°.', 'tan 45° = 1.'],
+      solucion: [{ texto: ['Con C = 90°, A + B = 90°: su mitad, (A + B)/2, mide 45°, y su tangente vale 1.'],
+        ecuacion: junto(['tan ((A − B)/2) = ', frac('5 − 3', '5 + 3'), ' · 1 = ', neg('1/4')]) }],
+      respuesta: [neg('1/4')] },
+    { nivel: 1, titulo: 'La tangente de la semidiferencia',
+      enunciado: 'En el triángulo ABC, a = 7, b = 3 y C = 60°. ¿Cuánto vale tan ((A − B)/2)?',
+      datos: [LT_DATO, 'Los ángulos de un triángulo suman 180°.', 'tan 60° = √3.'],
+      solucion: [{ texto: ['A + B = 180° − 60° = 120°: su mitad, (A + B)/2, mide 60°. Se despeja la tangente de (A − B)/2.'],
+        ecuacion: junto(['tan ((A − B)/2) = ', frac('7 − 3', '7 + 3'), ' · √3 = ', neg('2√3/5'), ' ≈ 0,69']) }],
+      respuesta: [neg('2√3/5'), ' ≈ 0,69'] },
     { nivel: 2, titulo: 'Otra semidiferencia',
       enunciado: 'En el triángulo ABC, a = 5, b = 3 y C = 120°. ¿Cuánto vale tan ((A − B)/2)?',
-      datos: [LT_DATO, '(A + B)/2 = 90° − C/2 = 30°; tan 30° = √3/3.'],
-      solucion: [{ texto: ['Con C = 120°, la semisuma de A y B es 30°.'],
+      datos: [LT_DATO, 'Los ángulos de un triángulo suman 180°.', 'tan 30° = √3/3.'],
+      solucion: [{ texto: ['A + B = 180° − 120° = 60°: su mitad, (A + B)/2, mide 30°.'],
         ecuacion: junto(['tan ((A − B)/2) = ', frac('2', '8'), ' · ', frac('√3', '3'), ' = ', neg('√3/12'), ' ≈ 0,14']) }],
       respuesta: [neg('√3/12'), ' ≈ 0,14'] },
     { nivel: 2, titulo: 'Los dos ángulos con tangentes', figura: fig({ g: [DIB(90), DIB(30)], base: 2 * Math.sqrt(3), rot: { C: '60°', a: '2b', b: 'b', A: '?', B: '?' } }),
@@ -1855,9 +1886,9 @@
     { nivel: 3, titulo: '¿Qué triángulo es?',
       enunciado: 'En el triángulo ABC se cumple b cos C = c cos B. ¿Qué tipo de triángulo es?',
       alternativas: ALT5.forma,
-      datos: [LP_DATO, 'Ley de senos: b/sen B = c/sen C.', 'sen (B − C) = sen B cos C − cos B sen C.'],
-      solucion: [{ texto: ['Por la ley de senos, b y c son proporcionales a sen B y sen C.'], ecuacion: junto(['sen B cos C − cos B sen C = 0  ⇒  sen (B − C) = 0']) },
-        { texto: ['B − C = 0: B = C, y los lados de enfrente son iguales.'], ecuacion: junto(['b = c']) },
+      datos: [LP_DATO, 'Lo mismo vale sobre el lado a: a = b cos C + c cos B.'],
+      solucion: [{ texto: ['Sobre el lado a caen dos sombras, b cos C y c cos B, y suman a. Si son iguales, cada una mide a/2: la altura desde A cae en el punto medio de BC.'], ecuacion: junto(['b cos C = c cos B = ', frac('a', '2')]) },
+        { texto: ['Los dos triángulos rectángulos que deja esa altura tienen los mismos catetos: sus hipotenusas, AC y AB, son iguales.'], ecuacion: junto(['b = c']) },
         { texto: ['Equilátero pide además a = b; rectángulo en A, obtusángulo o escaleno no salen de la igualdad.'] }],
       respuesta: [letra(ALT5.forma, 'Isósceles, con b = c'), ', isósceles, con b = c'] },
   ];
@@ -1942,9 +1973,9 @@
       pieza: TRI,
       datos: tri({ g: [127, 37], base: 7, rot: { A: '127°', B: '37°', a: '20', b: '15' }, altura: { pie: 'H', texto: 'h', paso: 1 },
         extra: { angulos: [{ en: 'A', de: 'H', a: 'C', texto: '53°', color: 'h', paso: 2 }], cotas: [
-          { de: 'H', a: 'A', texto: '9', color: 'i', lado: -1, dist: 16, paso: 2 },
-          { de: 'H', a: 'B', texto: '16', color: 'o', lado: -1, dist: 34, paso: 3 },
-          { de: 'A', a: 'B', texto: 'c = 7', lado: 1, dist: 14, paso: 4 }] } }),
+          { de: 'H', a: 'A', texto: '9', color: 'i', lado: 1, dist: 30, paso: 2 },
+          { de: 'H', a: 'B', texto: '16', color: 'o', lado: 1, dist: 58, paso: 3 },
+          { de: 'A', a: 'B', texto: 'c = 7', lado: 1, dist: 30, paso: 4 }] } }),
       voz: 'La sombra de b cae afuera: resta.',
       pasos: [
         { estado: { paso: 0 }, texto: ['Se conocen ', aa, ', ', bb, ' y los ángulos en los extremos de ', cc, '. ', AA, ' es obtuso.'], ecuacion: junto([AA, ' = 127°', SEP, BB, ' = 37°']) },
@@ -1955,9 +1986,9 @@
       ],
     },
     regla: {
-      texto: 'Ley de proyecciones: cada lado es la suma de las sombras de los otros dos sobre él. Si un ángulo es obtuso, su coseno es negativo y esa sombra resta. Ley de tangentes: la razón (a − b)/(a + b) es igual a tan ((A − B)/2) entre tan ((A + B)/2).',
+      texto: 'Ley de proyecciones: cada lado es la suma de las sombras de los otros dos sobre él; con un ángulo obtuso, esa sombra resta. Ley de tangentes: con dos lados y su ángulo, da la diferencia de los otros dos ángulos: (a − b)/(a + b) es igual a tan ((A − B)/2) entre tan ((A + B)/2).',
       ecuacion: [cc, ' = ', aa, ' cos ', BB, ' + ', bb, ' cos ', AA, SEP, LT],
-      condicion: 'Lo mismo vale para a y b. En tangentes, (A + B)/2 = 90° − C/2.',
+      condicion: 'A y B son los ángulos en los extremos de c; lo mismo vale para a y b. En tangentes, (A + B)/2 = 90° − C/2.',
       voz: 'Dos sombras forman un lado.',
     },
     resuelve: { pieza: TRI, generar: resuelve5 },
@@ -1973,7 +2004,7 @@
   // primer bote con rumbo N 40° E. · Progresa: el ángulo entre las dos rutas, que se arma con la línea norte-sur.
   // · Se reserva: un rumbo al norte y otro al sur (la predicción). · Debe verse: que los rumbos nunca se miden
   // desde el este.
-  // La figura de rumbos: líneas norte-sur y este-oeste por el puerto O, cada ruta con su arco desde el norte o el sur.
+  // La figura de rumbos: líneas norte-sur y este-oeste por el puerto P, cada ruta con su arco desde el norte o el sur.
   // o.largos: el largo de cada ruta; o.rot: rótulo de cada ruta; o.arcos: rótulo de cada arco (null lo oculta);
   // o.entre: rótulo del ángulo entre las dos primeras rutas; o.une: rótulo del tramo entre los extremos; o.desde: pasos.
   const COL_RUTA = ['i', 'o'];
@@ -1988,16 +2019,32 @@
         { de: [-1.15 * M, 0], a: [1.15 * M, 0], discontinua: true },
         ...rs.map((r, k) => ({ de: [0, 0], a: pts[k], color: COL_RUTA[k], punta: true, rotulo: o.rot ? o.rot[k] : '', desde: ds['r' + k] || 0 })),
       ],
-      arcos: rs.map((r, k) => ({ cx: 0, cy: 0, de: r[0] === 'N' ? 90 : -90, a: estandar(...r), r: (0.5 + 0.25 * k) * M, color: 'h', espiral: 0,
+      arcos: rs.map((r, k) => ({ cx: 0, cy: 0, de: r[0] === 'N' ? 90 : -90, a: estandar(...r), r: o.nombres ? Math.min((0.36 + 0.14 * k) * M, 0.45 * L[k]) : (0.5 + 0.25 * k) * M, color: 'h', espiral: 0,
         rotulo: o.arcos && o.arcos[k] !== undefined ? (o.arcos[k] === null ? '' : o.arcos[k]) : `${fx(r[1])}°`, desde: ds['a' + k] || 0 })),
       rotulos: [{ x: 0, y: 1.22 * M, texto: 'N' }, { x: 0, y: -1.28 * M, texto: 'S' }, { x: 1.22 * M, y: -0.03 * M, texto: 'E', ancla: 'start' },
         { x: -1.22 * M, y: -0.03 * M, texto: 'O', ancla: 'end' }, { x: -0.06 * M, y: -0.1 * M, texto: o.origen || 'P', ancla: 'end' }],
       puntos: [],
       alt: `Rutas desde el punto ${o.origen || 'P'} con rumbo ${rs.map(r => rumboTxt(...r)).join(' y ')}`,
     };
-    if (o.entre !== undefined && rs.length > 1) d.arcos.push(Object.assign(angulo([0, 0], pts[0], pts[1], 0.26 * M, 'h', o.entre), { desde: ds.entre || 0 }));
-    if (o.une !== undefined && rs.length > 1) d.segmentos.push({ de: pts[0], a: pts[1], discontinua: true, rotulo: o.une, desde: ds.une || 0 });
-    if (o.nombres) rs.forEach((r, k) => d.puntos.push({ x: pts[k][0], y: pts[k][1], rotulo: o.nombres[k], lado: pts[k][1] >= 0 ? 'n' : 's', desde: ds['r' + k] || 0 }));
+    if (o.entre !== undefined && rs.length > 1) d.arcos.push(Object.assign(angulo([0, 0], pts[0], pts[1], (o.rot && !o.arcos ? 0.15 : 0.26) * M, 'h', o.entre), { desde: ds.entre || 0 }));
+    // El rótulo del tramo que une los extremos va del lado de afuera (lejos del origen), para que no caiga sobre un eje.
+    if (o.une !== undefined && rs.length > 1) {
+      const m = [(pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2], lm = Math.hypot(m[0], m[1]) || 1;
+      d.segmentos.push({ de: pts[0], a: pts[1], discontinua: true, desde: ds.une || 0 });
+      // Perpendicular al tramo, hacia afuera; si cae sobre el eje este-oeste, sube un poco.
+      const t = [pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]], lt = Math.hypot(t[0], t[1]) || 1, sg = ((-t[1] * m[0] + t[0] * m[1]) >= 0 ? 1 : -1) * (!o.nombres && lm > 0.6 * M ? -1 : 1), // en los ejemplos, con el tramo lejos del origen, hacia adentro: afuera están los arcos
+         nn = [-t[1] / lt * sg, t[0] / lt * sg];
+      let qy = m[1] + 0.15 * M * nn[1] - 0.04 * M; if (Math.abs(qy + 0.04 * M) < 0.13 * M) qy = (m[1] <= 0 ? -0.2 : 0.14) * M;
+      d.rotulos.push({ x: m[0] + 0.15 * M * nn[0], y: qy, texto: o.une, ancla: nn[0] > 0.3 ? 'start' : nn[0] < -0.3 ? 'end' : 'middle', desde: ds.une || 0 });
+    }
+    // El nombre de cada extremo va más allá de la punta, siguiendo la ruta: encima tapaba los arcos.
+    if (o.nombres) rs.forEach((r, k) => {
+      const u = [pts[k][0] / L[k], pts[k][1] / L[k]], q = [pts[k][0] + 0.13 * M * u[0], pts[k][1] + 0.13 * M * u[1] - 0.04 * M];
+      d.puntos.push({ x: pts[k][0], y: pts[k][1], desde: ds['r' + k] || 0 });
+      // Un rótulo largo no cabe a un lado de la punta: va centrado, encima o debajo de ella.
+      const largo = o.nombres[k].length > 10;
+      d.rotulos.push({ x: largo ? pts[k][0] : q[0], y: largo ? pts[k][1] + (u[1] >= 0 ? 0.14 : -0.24) * M : q[1], texto: o.nombres[k], ancla: largo ? 'middle' : u[0] > 0.25 ? 'start' : u[0] < -0.25 ? 'end' : 'middle', desde: ds['r' + k] || 0 });
+    });
     return d;
   }
   const figR = (rs, o) => ({ pieza: PL, datos: rumbosFig(rs, o), estado: {} });
@@ -2012,7 +2059,7 @@
   };
   const R_DATO = 'El rumbo N θ E se mide desde el norte, girando θ hacia el este.';
   const EJEMPLOS_6 = [
-    { nivel: 1, titulo: 'Del este al rumbo', figura: figR([['N', 35, 'E']], { arcos: [null], rot: ['55° sobre el este'] }),
+    { nivel: 1, titulo: 'Del este al rumbo', figura: figR([['N', 35, 'E']], { arcos: [null], nombres: ['55° sobre el este'] }),
       enunciado: 'Un barco avanza en una dirección que forma 55° con el este, hacia el norte. ¿Cuál es su rumbo?',
       datos: [R_DATO],
       solucion: [{ texto: ['El rumbo se mide desde el norte. Del norte al este hay 90°: al norte le faltan 90° − 55°.'], ecuacion: junto(['90° − 55° = 35°  ⇒  rumbo ', dH('N 35° E')]) }],
@@ -2030,7 +2077,7 @@
     { nivel: 1, titulo: 'Uno al norte, otro al sur', figura: figR([['N', 50, 'E'], ['S', 30, 'E']], { entre: '?' }),
       enunciado: 'Desde un puerto salen dos botes: uno con rumbo N 50° E y otro con rumbo S 30° E. ¿Qué ángulo forman sus rutas?',
       datos: [R_DATO, 'Del norte al sur hay 180°.'],
-      solucion: [{ texto: ['Uno nace en el norte y el otro en el sur, los dos hacia el este. De la línea norte-sur (180°) se quitan los dos rumbos.'], ecuacion: junto(['180° − 50° − 30° = ', dH('100°')]) }],
+      solucion: [{ texto: ['Los dos se miden desde el norte: S 30° E queda a 180° − 30° = 150°. Van hacia el mismo lado, el este: se restan.'], ecuacion: junto(['150° − 50° = ', dH('100°')]) }],
       respuesta: [dH('100°')] },
     { nivel: 1, titulo: 'El rumbo de regreso', figura: figR([['N', 40, 'E']], { nombres: ['B'], origen: 'A' }),
       enunciado: 'Desde A, el punto B se ve con rumbo N 40° E. ¿Con qué rumbo se ve A desde B?',
@@ -2040,7 +2087,7 @@
     { nivel: 2, titulo: 'La distancia entre lanchas', figura: figR([['N', 25, 'E'], ['S', 35, 'E']], { largos: [3, 5], rot: ['3 km', '5 km'], entre: '', une: '?' }),
       enunciado: 'Desde un puerto, una lancha recorre 3 km con rumbo N 25° E y otra, 5 km con rumbo S 35° E. ¿Qué distancia las separa?',
       datos: [R_DATO, LC_DATO, cosenos(120)],
-      solucion: [{ texto: ['Primero el ángulo entre las rutas: una al norte y otra al sur, hacia el este.'], ecuacion: junto(['180° − 25° − 35° = 120°']) },
+      solucion: [{ texto: ['Primero el ángulo entre las rutas. Desde el norte, S 35° E queda a 180° − 35° = 145°. Las dos van hacia el este: se restan.'], ecuacion: junto(['145° − 25° = 120°']) },
         { texto: ['Después, ley de cosenos con 3, 5 y 120°.'], ecuacion: junto(['d² = 9 + 25 − 2 · 3 · 5 · (−', frac('1', '2'), ') = 49  ⇒  d = ', neg('7 km')]) }],
       respuesta: [neg('7 km')] },
     { nivel: 2, titulo: 'Un recorrido con giro', figura: { pieza: PL, datos: (() => { const C = Pp(8, estandar('N', 40, 'E')), B = Pp(3, estandar('S', 20, 'E'), C[0], C[1]);
@@ -2054,12 +2101,13 @@
       solucion: [{ texto: ['En C se dibuja la línea norte-sur. Visto desde C, A está con rumbo S 40° O; B, con rumbo S 20° E. Los dos nacen en el sur, hacia lados opuestos: se suman.'], ecuacion: junto(['ángulo ACB = 40° + 20° = 60°']) },
         { texto: ['Ley de cosenos con 8, 3 y 60°.'], ecuacion: junto(['AB² = 64 + 9 − 2 · 8 · 3 · ', frac('1', '2'), ' = 49  ⇒  AB = ', neg('7 km')]) }],
       respuesta: [neg('7 km')] },
-    { nivel: 2, titulo: 'Una ruta perpendicular', figura: figR([['N', 35, 'O'], ['N', 55, 'E']], { arcos: ['35°', null], entre: '90°' }),
-      enunciado: 'Un bote navega con rumbo N 35° O. Otro sale del mismo puerto en una ruta perpendicular, hacia el noreste. ¿Cuál es su rumbo?',
-      datos: [R_DATO],
-      solucion: [{ texto: ['Las rutas forman 90°. Del lado oeste del norte hay 35°; lo que falta va del lado este.'], ecuacion: junto(['90° − 35° = 55°  ⇒  ', dH('N 55° E')]) }],
-      respuesta: [dH('N 55° E')] },
-    { nivel: 2, titulo: 'Al sur del oeste', figura: figR([['S', 70, 'O']], { arcos: [null], rot: ['20° bajo el oeste'] }),
+    { nivel: 2, titulo: 'Un giro que cruza el norte', figura: figR([['N', 35, 'O'], ['S', 65, 'E']], { arcos: ['35°', null], entre: '150°' }),
+      enunciado: 'Un bote navega con rumbo N 35° O. Otro sale del mismo puerto por una ruta que forma 150° con la primera, girando en sentido horario. ¿Cuál es su rumbo?',
+      datos: [R_DATO, 'Sentido horario: del norte hacia el este.'],
+      solucion: [{ texto: ['De los 150°, los primeros 35° llegan hasta el norte. Quedan 115° desde el norte hacia el este.'], ecuacion: junto(['150° − 35° = 115°']) },
+        { texto: ['115° pasa del este, que está a 90°: la ruta queda del lado sur y se mide desde el sur.'], ecuacion: junto(['180° − 115° = 65°  ⇒  ', dH('S 65° E')]) }],
+      respuesta: [dH('S 65° E')] },
+    { nivel: 2, titulo: 'Al sur del oeste', figura: figR([['S', 70, 'O']], { arcos: [null], nombres: ['20° bajo el oeste'] }),
       enunciado: 'Una avioneta vuela en una dirección que forma 20° con el oeste, hacia el sur. ¿Cuál es su rumbo?',
       datos: ['El rumbo S θ O se mide desde el sur, girando θ hacia el oeste.'],
       solucion: [{ texto: ['Va al sur y al oeste. Desde el sur hasta el oeste hay 90°: se quitan los 20° que faltan.'], ecuacion: junto(['90° − 20° = 70°  ⇒  ', dH('S 70° O')]) }],
@@ -2067,14 +2115,14 @@
     { nivel: 2, titulo: 'Rutas en ángulo recto', figura: figR([['N', 30, 'E'], ['S', 60, 'E']], { largos: [6, 8], rot: ['6 km', '8 km'], entre: '', une: '?' }),
       enunciado: 'Desde un puerto, un bote recorre 6 km con rumbo N 30° E y otro, 8 km con rumbo S 60° E. ¿Qué distancia los separa?',
       datos: [R_DATO, 'Del norte al sur hay 180°.'],
-      solucion: [{ texto: ['El ángulo entre las rutas es 180° − 30° − 60° = 90°: basta Pitágoras.'], ecuacion: junto(['d² = 36 + 64 = 100  ⇒  d = ', neg('10 km')]) }],
+      solucion: [{ texto: ['Desde el norte, S 60° E queda a 180° − 60° = 120°. Las dos van hacia el este: 120° − 30° = 90°. Con 90°, basta Pitágoras.'], ecuacion: junto(['d² = 36 + 64 = 100  ⇒  d = ', neg('10 km')]) }],
       respuesta: [neg('10 km')] },
     { nivel: 3, titulo: 'Sur y norte hacia el oeste', figura: figR([['S', 15, 'O'], ['N', 45, 'O']], { entre: '?' }),
       enunciado: 'Desde un faro se ven dos barcos: uno con rumbo S 15° O y otro con rumbo N 45° O. ¿Qué ángulo forman las dos visuales?',
       alternativas: ALT6.angulo,
       datos: [R_DATO, 'Del norte al sur hay 180°.'],
-      solucion: [{ texto: ['Uno nace en el sur y el otro en el norte, los dos hacia el oeste.'], ecuacion: junto(['180° − 15° − 45° = 120°']) },
-        { texto: ['30° resta los rumbos; 60° los suma; 150° solo quita 30°; 105° quita 75°: ninguno parte de la línea norte-sur completa.'] }],
+      solucion: [{ texto: ['Los dos se miden desde el norte: S 15° O queda a 180° − 15° = 165°. Van hacia el mismo lado, el oeste: se restan.'], ecuacion: junto(['165° − 45° = 120°']) },
+        { texto: ['30° resta los rumbos; 60° los suma; 150° solo quita 30°; 105° quita 75°: ninguno mide los dos rumbos desde el norte.'] }],
       respuesta: [letra(ALT6.angulo, '120°'), ', 120°'] },
     { nivel: 3, titulo: 'Un barco frente a la costa', figura: fig({ v: ['A', 'B', 'C'], g: [45, 30], base: 10, rot: { A: '45°', B: '30°', c: '10 km' }, altura: { pie: 'H', texto: '?' }, col: { c: null } }),
       enunciado: jN('B está 10 km al este de A, en una costa recta. Desde A, un barco C se ve con rumbo N 45° E; desde B, con rumbo N 60° O. ¿A qué distancia de la costa está el barco?'),
@@ -2089,7 +2137,7 @@
       alternativas: ALT6.giro,
       datos: [R_DATO, 'Sentido horario: del norte hacia el este.'],
       solucion: [{ texto: ['Medido desde el norte en sentido horario, estaba a 30°; tras el giro, a 120°. Pasa el este (90°): queda a 60° del sur, hacia el este.'], ecuacion: junto(['180° − 120° = 60°  ⇒  S 60° E']) },
-        { texto: ['N 60° E gira al revés; S 30° E mide desde el este; N 120° E no es un rumbo; S 60° O cruza al oeste.'] }],
+        { texto: ['N 60° E sale de 90° − 30°, sin pasar del este; S 30° E mide desde el este; N 120° E no es un rumbo; S 60° O cruza al oeste.'] }],
       respuesta: [letra(ALT6.giro, 'S 60° E'), ', S 60° E'] },
     { nivel: 3, titulo: 'Dos lanchas al norte', figura: figR([['N', 20, 'E'], ['N', 40, 'O']], { largos: [5, 8], rot: ['5 km', '8 km'], entre: '', une: '?' }),
       enunciado: 'Desde un puerto, una lancha recorre 5 km con rumbo N 20° E y otra, 8 km con rumbo N 40° O. ¿Qué distancia las separa?',
@@ -2113,19 +2161,18 @@
   ];
   function resuelve6(sem) {
     const R = RES6[sem % RES6.length], k = [1, 2][Math.floor(sem / RES6.length) % 2], [p, q, A, dd] = R.T, d1 = p * k, d2 = q * k, d = dd * k;
-    const dib = todo => figR([R.r1, R.r2], { largos: [d1, d2], rot: [`${d1} km`, `${d2} km`], entre: `${A}°`, une: todo ? `${d} km` : '?', nombres: ['P', 'Q'] });
-    const como = R.r1[0] === R.r2[0] ? `Las dos nacen en el ${R.r1[0] === 'N' ? 'norte' : 'sur'}, hacia lados opuestos: ${R.r1[1]}° + ${R.r2[1]}° = ${A}°.`
-      : `Una nace en el norte y otra en el sur, hacia el mismo lado: 180° − ${R.r1[1]}° − ${R.r2[1]}° = ${A}°.`;
+    const dib = todo => figR([R.r1, R.r2], { largos: [d1, d2], entre: `${A}°`, une: todo ? `${d} km` : '?', nombres: [`A (${d1} km)`, `B (${d2} km)`] });
+    const como = comoEntre(R.r1, R.r2);
     return {
-      enunciado: jN(`Desde un puerto O, un bote P recorre ${d1} km con rumbo ${rumboTxt(...R.r1)} y otro bote Q, ${d2} km con rumbo ${rumboTxt(...R.r2)}. ¿Qué distancia separa a los botes?`),
+      enunciado: jN(`Desde un puerto P, un bote A recorre ${d1} km con rumbo ${rumboTxt(...R.r1)} y otro bote B, ${d2} km con rumbo ${rumboTxt(...R.r2)}. ¿Qué distancia separa a los botes?`),
       datos: [R_DATO, LC_DATO, cosenos(A)],
       dibujo: dib(false),
       pasos: [
-        { tipo: 'pide', texto: ['Piden PQ, la distancia entre los botes.'] },
-        { tipo: 'datos', texto: [`Se conocen OP = ${d1} km, OQ = ${d2} km y los dos rumbos. Falta el ángulo POQ, entre las rutas.`] },
-        { tipo: 'regla', texto: [`El ángulo se arma con la línea norte-sur del puerto. ${como}`], ecuacion: junto(['ángulo POQ = ', dH(`${A}°`)]) },
-        { tipo: 'cuentas', texto: ['Dos lados y el ángulo entre ellos: ley de cosenos.'], ecuacion: junto([`PQ² = ${d1 * d1} + ${d2 * d2} − 2 · ${d1} · ${d2} · (${cosT(A)}) = ${d * d}  ⇒  PQ = `, neg(`${d} km`)]), dibujo: dib(true) },
-        { tipo: 'sentido', texto: [`Tiene sentido: PQ (${d} km) es menor que la suma de los recorridos (${d1 + d2} km) y ${A > 90 ? 'mayor' : 'menor'} que lo que daría Pitágoras, porque el ángulo es ${A > 90 ? 'obtuso' : 'agudo'}.`] },
+        { tipo: 'pide', texto: ['Piden AB, la distancia entre los botes.'] },
+        { tipo: 'datos', texto: [`Se conocen PA = ${d1} km, PB = ${d2} km y los dos rumbos. Falta el ángulo APB, entre las rutas.`] },
+        { tipo: 'regla', texto: [`El ángulo se arma con la línea norte-sur del puerto. ${como}`], ecuacion: junto(['ángulo APB = ', dH(`${A}°`)]) },
+        { tipo: 'cuentas', texto: ['Dos lados y el ángulo entre ellos: ley de cosenos.'], ecuacion: junto([`AB² = ${d1 * d1} + ${d2 * d2} − 2 · ${d1} · ${d2} · (${cosT(A)}) = ${d * d}  ⇒  AB = `, neg(`${d} km`)]), dibujo: dib(true) },
+        { tipo: 'sentido', texto: [`Tiene sentido: AB (${d} km) es menor que la suma de los recorridos (${d1 + d2} km) y ${A > 90 ? 'mayor' : 'menor'} que lo que daría Pitágoras, porque el ángulo es ${A > 90 ? 'obtuso' : 'agudo'}.`] },
       ],
       respuesta: [neg(`${d} km`)],
     };
@@ -2176,32 +2223,32 @@
       voz: 'Uno nace en el norte y el otro en el sur.',
       opciones: [
         { id: 'c', texto: '60°', correcta: true },
-        { id: 'resta', texto: '20°', error: 'RUMBO-RESTA', siFuera: 'Restar vale si los dos nacen en la misma línea. Aquí uno nace en el norte y el otro en el sur.' },
-        { id: 'suma', texto: '120°', error: 'RUMBO-SUMA', siFuera: 'Sumar vale si el norte queda entre las dos rutas. Aquí lo que queda entre ellas es el este.' },
+        { id: 'resta', texto: '20°', error: 'RUMBO-RESTA', siFuera: 'Se restan los rumbos medidos desde el norte. S 70° E se mide desde el sur: desde el norte está a 110°.' },
+        { id: 'suma', texto: '120°', error: 'RUMBO-SUMA', siFuera: 'Sumar vale si las rutas van hacia lados opuestos. Aquí las dos van hacia el este.' },
         { id: 'este', texto: '110°', error: 'RUMBO-ESTE', siFuera: 'Eso mide 70° desde el este. El rumbo S 70° E se mide desde el sur.' },
       ],
-      dibujo: figR([['N', 50, 'E'], ['S', 70, 'E']], { arcos: [null, null], rot: ['N 50° E', 'S 70° E'], entre: '?' }),
+      dibujo: figR([['N', 50, 'E'], ['S', 70, 'E']], { arcos: [null, null], nombres: ['N 50° E', 'S 70° E'], entre: '?' }),
       revelar: figR([['N', 50, 'E'], ['S', 70, 'E']], { entre: '60°' }),
-      coincide: 'Coincide: 180° − 50° − 70° = 60°.',
-      noCoincide: 'Revisemos con la línea norte-sur completa.',
+      coincide: 'Coincide: desde el norte, S 70° E está a 110°, y 110° − 50° = 60°.',
+      noCoincide: 'Revisemos midiendo los dos rumbos desde el norte.',
     },
     mira: {
       pieza: PL,
-      datos: rumbosFig([['N', 50, 'E'], ['S', 70, 'E']], { largos: [8, 5], rot: ['8 km', '5 km'], entre: '60°', une: '7 km', nombres: ['P', 'Q'],
+      datos: rumbosFig([['N', 50, 'E'], ['S', 70, 'E']], { largos: [8, 5], entre: '60°', une: '7 km', nombres: ['A (8 km)', 'B (5 km)'],
         desde: { a0: 1, a1: 2, entre: 3, une: 4 } }),
       voz: 'La línea norte-sur es la regla para medir.',
       pasos: [
-        { estado: { corte: 0 }, texto: ['El bote P va 8 km con rumbo N 50° E; el bote Q, 5 km con rumbo S 70° E. Se dibuja la línea norte-sur en el puerto.'], ecuacion: junto(['N–S: 180°']) },
-        { estado: { corte: 1 }, texto: ['El rumbo de P se mide desde el norte: 50° hacia el este.'], ecuacion: junto(['desde N: 50°']) },
-        { estado: { corte: 2 }, texto: ['El rumbo de Q se mide desde el sur: 70° hacia el este.'], ecuacion: junto(['desde S: 70°']) },
-        { estado: { corte: 3 }, texto: ['Entre las dos rutas queda lo que falta de la línea norte-sur.'], ecuacion: junto(['ángulo POQ = 180° − 50° − 70° = ', dH('60°')]) },
-        { estado: { corte: 4 }, texto: ['Con ese ángulo y los dos recorridos, la ley de cosenos da la distancia entre los botes.'], ecuacion: junto(['PQ² = 64 + 25 − 2 · 8 · 5 · ', frac('1', '2'), ' = 49  ⇒  PQ = 7 km']) },
+        { estado: { corte: 0 }, texto: ['Desde el puerto P, el bote A va 8 km con rumbo N 50° E; el bote B, 5 km con rumbo S 70° E. Se dibuja la línea norte-sur en el puerto.'], ecuacion: junto(['N–S: 180°']) },
+        { estado: { corte: 1 }, texto: ['El rumbo de A se mide desde el norte: 50° hacia el este.'], ecuacion: junto(['desde N: 50°']) },
+        { estado: { corte: 2 }, texto: ['El rumbo de B nace en el sur: 70° hacia el este. Desde el norte, eso es 180° − 70°.'], ecuacion: junto(['desde N: 180° − 70° = 110°']) },
+        { estado: { corte: 3 }, texto: ['Las dos rutas van hacia el este, el mismo lado: los dos ángulos desde el norte se restan.'], ecuacion: junto(['ángulo APB = 110° − 50° = ', dH('60°')]) },
+        { estado: { corte: 4 }, texto: ['Con ese ángulo y los dos recorridos, la ley de cosenos da la distancia entre los botes.'], ecuacion: junto(['AB² = 64 + 25 − 2 · 8 · 5 · ', frac('1', '2'), ' = 49  ⇒  AB = 7 km']) },
       ],
     },
     regla: {
-      texto: 'El rumbo N θ E se mide desde el norte, girando θ hacia el este. Para el ángulo entre dos rutas, dibuja la línea norte-sur: desde la misma línea y hacia el mismo lado, se restan; hacia lados opuestos, se suman; una al norte y otra al sur, se completa a 180°.',
-      ecuacion: ['N θ E', SEP, 'mismo lado: resta', SEP, 'lados opuestos: suma', SEP, 'norte y sur: 180° − …'],
-      condicion: 'θ va de 0° a 90° y toca siempre la línea norte-sur.',
+      texto: 'El rumbo N θ E se mide desde el norte, girando θ hacia el este. Para el ángulo entre dos rutas, mide las dos desde el norte: una ruta S θ E está a 180° − θ del norte. Hacia el mismo lado, se restan. Hacia lados opuestos, se suman; si la suma pasa de 180°, se resta de 360°.',
+      ecuacion: ['S θ E: a 180° − θ del norte', SEP, 'mismo lado: resta', SEP, 'lados opuestos: suma'],
+      condicion: 'θ va de 0° a 90° y toca siempre la línea norte-sur. Si las dos rutas nacen en el sur, se miden igual desde el sur.',
       voz: 'Primero la línea norte-sur; después los ángulos.',
     },
     resuelve: { pieza: PL, generar: resuelve6 },
@@ -2359,7 +2406,7 @@
     { termino: 'ángulos suplementarios', formas: ['ángulos suplementarios', 'suplementarios', 'suplementario', 'suplemento'],
       simple: 'Dos ángulos que suman 180°; tienen el mismo seno.',
       def: 'Dos ángulos que suman 180°. Tienen el mismo seno: sen (180° − x) = sen x.',
-      ejemplos: ['37° y 143° son suplementarios.', 'El suplemento de 45° es 135°.', 'sen 150° = sen 30° = 1/2.'],
+      ejemplos: ['53° y 127° son suplementarios.', 'El suplemento de 45° es 135°.', 'sen 150° = sen 30° = 1/2.'],
       ver: ['caso ambiguo'] },
     { termino: 'ley de cosenos', formas: ['ley de cosenos', 'ley de los cosenos'],
       simple: 'Pitágoras con una corrección para cualquier triángulo.',
@@ -2434,8 +2481,9 @@
         consigna: 'Arrastra C para cambiar el ángulo A y el lado b; arrastra B para cambiar c. Compara a con Pitágoras.',
         controles: [
           { id: 'A', etiqueta: 'A', color: 'c-h', min: 10, max: 150, paso: 5, inicio: 100, unidad: '°', decimales: 0 },
-          { id: 'b', etiqueta: 'b', color: 'c-i', min: 2, max: 8, paso: 0.5, inicio: 4, decimales: 1 },
-          { id: 'c', etiqueta: 'c', min: 2, max: 8, paso: 0.5, inicio: 6, decimales: 1 },
+          // b y c desde 4 (auditoría, etapa 18): con 3 y 5 y A = 120° la mesa mostraba a = 7, la respuesta de la Predice de la idea 3.
+          { id: 'b', etiqueta: 'b', color: 'c-i', min: 4, max: 8, paso: 0.5, inicio: 4, decimales: 1 },
+          { id: 'c', etiqueta: 'c', min: 4, max: 8, paso: 0.5, inicio: 6, decimales: 1 },
         ],
         dibujo: val => ({ datos: mesaLC(val.A, val.b, val.c), estado: {} }),
         lectura: val => {
@@ -2492,7 +2540,7 @@
             bien: 'a quedó bajo la altura h = b sen A: sen B pasaría de 1.' },
           { texto: 'Logra un solo triángulo con a mayor o igual que b.',
             logrado: val => val.a >= val.b - 1e-9 && mesaCompas(val.A, val.b, val.a).Bs.length === 1,
-            bien: 'Con a ≥ b el segundo corte cae detrás de A: queda uno solo.' },
+            bien: 'Con a ≥ b el segundo corte cae en A o detrás de A: queda uno solo.' },
           { texto: 'Con A = 60° y b = 6, busca el menor a que forme triángulo.',
             logrado: val => val.A === 60 && val.b === 6 && mesaCompas(60, 6, val.a).Bs.length > 0 && mesaCompas(60, 6, val.a - 0.25).Bs.length === 0,
             bien: 'Justo por encima de la altura: un poco menos y el compás no llega.' },

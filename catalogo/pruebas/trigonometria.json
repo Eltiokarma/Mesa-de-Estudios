@@ -3102,7 +3102,7 @@
       "unidad": "trigonometria.triangulos-oblicuangulos",
       "mide": "Visión de la altura: la perpendicular desde A parte la base en dos triángulos rectángulos notables, h/tan B + h/tan C = BC",
       "A": {
-        "enunciado": "Desde dos puntos B y C de la misma orilla de un río, separados 70 m, se ve un árbol A de la otra orilla: el ángulo ABC mide 37° y el ángulo ACB, 45°. ¿A qué distancia de la orilla de B y C está el árbol? (tan 37° = 3/4, sen 37° = 3/5)",
+        "enunciado": "Desde dos puntos B y C de la misma orilla de un río, separados 70 m, se ve un árbol A de la otra orilla: el ángulo ABC mide 37° y el ángulo ACB, 45°. ¿A qué distancia de la orilla de B y C está el árbol? (tan 37° = 3/4, tan 45° = 1, sen 37° = 3/5)",
         "datos": {
           "B": 37,
           "C": 45,
@@ -3132,7 +3132,7 @@
         ]
       },
       "B": {
-        "enunciado": "Desde dos puntos B y C de la misma orilla de un río, separados 50 m, se ve una torre A de la otra orilla: el ángulo ABC mide 37° y el ángulo ACB, 53°. ¿A qué distancia de la orilla de B y C está la torre? (tan 37° = 3/4, sen 37° = 3/5)",
+        "enunciado": "Desde dos puntos B y C de la misma orilla de un río, separados 50 m, se ve una torre A de la otra orilla: el ángulo ABC mide 37° y el ángulo ACB, 53°. ¿A qué distancia de la orilla de B y C está la torre? (tan 37° = 3/4, tan 53° = 4/3, sen 37° = 3/5)",
         "datos": {
           "B": 37,
           "C": 53,

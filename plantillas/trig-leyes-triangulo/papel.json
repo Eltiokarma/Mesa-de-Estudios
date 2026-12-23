@@ -19,7 +19,7 @@
       "enunciado": "Con las leyes de los Datos; el dibujo, si lo haces, no tiene que estar a escala. En un triángulo, A = 37°, b = 10 y a = 10. ¿Cuántos triángulos cumplen esos datos? Datos: sen 37° = 3/5 (convención del examen). La altura desde C mide h = b · sen A. Alternativas: A) Dos   B) Uno, no rectángulo   C) Uno, rectángulo en B   D) Ninguno",
       "respuesta": "B) Uno, no rectángulo",
       "pasos": [
-        "a = 10 no es menor que b = 10: el segundo corte cae detrás de A.",
+        "a = 10 no es menor que b = 10: el segundo corte cae justo en A.",
         "h = 10 · sen 37° = 6"
       ]
     },
@@ -36,11 +36,11 @@
     {
       "id": "p4",
       "nivel": "intermedio",
-      "enunciado": "Con las leyes de los Datos; el dibujo, si lo haces, no tiene que estar a escala. En el triángulo ABC, B = 37°, C = 45° y BC = 28. ¿Cuánto mide la altura que baja desde A? Datos: tan 37° = 3/4 y tan 45° = 1 (convención del examen). Alternativas: A) 14   B) 16,8   C) 21   D) 12",
-      "respuesta": "D) 12",
+      "enunciado": "Con las leyes de los Datos; el dibujo, si lo haces, no tiene que estar a escala. En el triángulo ABC, B = 37°, C = 45° y BC = 35. ¿Cuánto mide la altura que baja desde A? Datos: tan 37° = 3/4 y tan 45° = 1 (convención del examen). Alternativas: A) 17,5   B) 21   C) 26,25   D) 15",
+      "respuesta": "D) 15",
       "pasos": [
         "La altura h parte BC en BH = h/tan 37° y HC = h/tan 45°: dos triángulos rectángulos con ángulos notables.",
-        "h · (4/3 + 1) = 28  ⇒  h = 12"
+        "h · (4/3 + 1) = 35  ⇒  h = 15"
       ]
     },
     {
@@ -59,14 +59,14 @@
       "enunciado": "Con las leyes de los Datos; el dibujo, si lo haces, no tiene que estar a escala. Desde un puerto salen dos lanchas: una con rumbo S 10° E y otra con rumbo S 55° O. ¿Qué ángulo forman sus rutas? Datos: El rumbo N θ E se mide desde el norte, girando θ hacia el este. Del norte al sur hay 180°. Alternativas: A) 65°   B) 25°   C) 115°   D) 45°",
       "respuesta": "A) 65°",
       "pasos": [
-        "Se dibuja la línea norte-sur en el puerto. Nacen en la misma línea y van hacia lados opuestos: se suman.",
+        "Desde el sur: S 10° E a 10° y S 55° O a 55°. Lados opuestos: 10° + 55° = 65°.",
         "ángulo = 65°"
       ]
     },
     {
       "id": "p7",
       "nivel": "avanzado",
-      "enunciado": "Con las leyes de los Datos; el dibujo, si lo haces, no tiene que estar a escala. Los lados de un triángulo miden a = 5, b = 5 y c = 8. ¿Cuánto mide el ángulo A, frente al lado a? Datos: Ley de cosenos: a² = b² + c² − 2bc cos A. cos 37° = 4/5 (convención del examen). Alternativas: A) 90°   B) 45°   C) 37°   D) 53°",
+      "enunciado": "Con las leyes de los Datos; el dibujo, si lo haces, no tiene que estar a escala. Los lados de un triángulo miden a = 5, b = 5 y c = 8. ¿Cuánto mide el ángulo A, frente al lado a? Datos: Ley de cosenos: a² = b² + c² − 2bc cos A. cos 37° = 4/5 y cos 53° = 3/5 (convención del examen). Alternativas: A) 90°   B) 45°   C) 37°   D) 53°",
       "respuesta": "C) 37°",
       "pasos": [
         "Se despeja cos A de la ley de cosenos.",
@@ -79,7 +79,7 @@
       "enunciado": "Con las leyes de los Datos; el dibujo, si lo haces, no tiene que estar a escala. Desde un puerto, una lancha recorre 6 km con rumbo N 40° O y otra, 10 km con rumbo S 20° O. ¿Qué distancia las separa? Datos: Ley de cosenos: a² = b² + c² − 2bc cos A. cos 120° = −cos 60° = −1/2. Del norte al sur hay 180°. Alternativas: A) 2√19 ≈ 8,72 km   B) 14 km   C) 16 km   D) 2√34 ≈ 11,66 km",
       "respuesta": "B) 14 km",
       "pasos": [
-        "Primero el ángulo entre las rutas. Uno nace en el norte y otro en el sur, hacia el mismo lado: lo que falta para 180°. Da 120°. Después, ley de cosenos con los dos recorridos y ese ángulo.",
+        "Desde el norte: N 40° O a 40° y S 20° O a 180° − 20° = 160°. Mismo lado: 160° − 40° = 120°. Con ese ángulo y los dos recorridos, ley de cosenos.",
         "d² = 36 + 100 − 2 · 6 · 10 · (−1/2) = 196  ⇒  d = 14 km"
       ]
     }
