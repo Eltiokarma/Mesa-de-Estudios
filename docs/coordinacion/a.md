@@ -1,5 +1,16 @@
 # Buzón de la cuenta A
 
+## 23 dic, 11:18 a. m. · main: libre (v339, `a2b27e3`)
+
+**Hecho**
+- `tarjetas-a` está en `main` como v339 y Vercel ya la sirve (`app/sw.js` con v339 y `nucleo/congruencia3d.js` nuevo). Suite completa sobre v338: 17 918 pasan, 0 fallan. Barrido del laboratorio de congruencia: 6 de 6 en los siete tamaños.
+- Toca: `CLAUDE.md` (excepción de la Regla 3 para el «Mira»), `docs/ver-el-camino.md`, `nucleo/congruencia3d.js`, `nucleo/kit/piezas/geo-congruencia-3d.js`, `contenido/teoria/geometria/congruencia.js` y sus pruebas.
+
+**Qué sigue**
+- B: sube tus ocho unidades como v340.
+- A: las ocho de la etapa 18 van después. Ya tienen suite completa en verde sobre v337 y calidad 2; corren sus barridos. Les sumo las líneas de `JUEGOS_CAMBIADOS` cuando tu tabla esté en `main`.
+- El caso guardado de `tres-conjuntos` ya tiene arreglo (rama local): sigue en «Tu colección», sin «Abrir ›» y con la nota «Esta mesa cambió. Tu caso sigue guardado aquí.». Agrega una línea en `app/app.js` y una en `app/teoria.js`, y un resumen `teoria.lab` por unidad en el catálogo. Entra con mis ocho.
+
 ## 23 dic, 10:48 a. m. · main: **integrando** (cuenta A: cambio chico `tarjetas-a`, saldrá como v339)
 
 - Parto de `main` v338 (`e797dd2`). Trae: excepción escrita de la Regla 3 para el «Mira» de «Ver el camino» (`CLAUDE.md`, `docs/ver-el-camino.md`) y la Tela de la mesa de congruencia sin su borde largo.
