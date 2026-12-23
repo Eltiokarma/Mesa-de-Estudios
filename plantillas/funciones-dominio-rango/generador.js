@@ -36,6 +36,12 @@
   const v = P.v, F = x => P.formatear(x, 2);
   const TIPOS = ['composicion', 'area-entero-abs', 'costo-recipiente', 'rango-exp-abs', 'dominio-radicales',
     'racional-simplificable', 'inyectiva-restringir', 'clasificar-verbal', 'monotonia-vf', 'log-entero', 'logistico', 'dominio-log'];
+  // Lo que cada unidad enseña (el mismo reparto que nucleo/repaso-tipos.js). Sin unidad, todos: los casos fijos no cambian.
+  // Inyectividad, sobreyectividad y monotonía son de Tipos de funciones, que tiene su práctica (etapa 19, 23 dic 2026).
+  const TIPOS_POR_UNIDAD = {
+    'algebra.funciones': ['racional-simplificable', 'rango-exp-abs', 'dominio-radicales', 'area-entero-abs', 'composicion'],
+    'algebra.exponenciales-y-logaritmos': ['log-entero', 'logistico', 'dominio-log'],
+  };
 
   // Error numérico (armar) y de texto (armarTexto).
   const en = (id, valor, explicacion, respaldo = 'hipotesis', fuente = null) => ({ id, valor, explicacion, respaldo, fuente });
@@ -116,9 +122,10 @@
   const R = [pz(-INF, INF)];
 
   // ---------- Generación ----------
-  function generar(semilla) {
+  function generar(semilla, opciones) {
+    const unidad = typeof opciones === 'string' ? opciones : opciones && opciones.unidad;
     const rng = Azar.crear(`${ID}|` + semilla);
-    const tipo = rng.elegir(TIPOS);
+    const tipo = rng.elegir(TIPOS_POR_UNIDAD[unidad] || TIPOS);
     for (let intento = 0; intento < 2000; intento++) {
       const d = SORTEO[tipo](rng);
       if (!d) continue;
@@ -840,5 +847,5 @@
       ] };
   };
 
-  return { id: ID, titulo: 'Dominio, rango y composición de funciones', generar, resolver, TIPOS, _conj: { conj, pz, sinPunto, inter } };
+  return { id: ID, titulo: 'Dominio, rango y composición de funciones', generar, resolver, TIPOS, TIPOS_POR_UNIDAD, _conj: { conj, pz, sinPunto, inter } };
 });
