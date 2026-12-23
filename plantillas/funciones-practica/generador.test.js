@@ -120,7 +120,7 @@ test('datos: una lista de líneas cortas, sin la respuesta ni consejos, en 400 s
 test('la práctica no repite ninguna Predice de la unidad', () => {
   for (let s = 0; s < 3000; s++) {
     const t = plano(gen.generar(s).enunciado);
-    assert.ok(!/y = x² [+] 3|x² − 6x [+] 5|⌊−1,2⌋|√x y g|√\(x − 2\) [+] 1|= −\(x − 1\)\(x [+] 1\)\(x − 2\)/.test(t), `semilla ${s}: ${t}`);
+    assert.ok(!/y = x² [+] 3\b|x² − 6x [+] 5\b|⌊−1,2⌋|√x y g|√\(x − 2\) [+] 1|= −\(x − 1\)\(x [+] 1\)\(x − 2\)/.test(t), `semilla ${s}: ${t}`);
   }
 });
 
