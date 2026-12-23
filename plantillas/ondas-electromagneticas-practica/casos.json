@@ -1,0 +1,137 @@
+{
+  "nota": "Respuestas calculadas a mano leyendo cada enunciado, sin usar el generador.",
+  "casos": [
+    {
+      "id": "campo-b-1",
+      "semilla": "caso-campo-b",
+      "entrada": {
+        "idea": "campos-cruzados",
+        "tipo": "campo-b"
+      },
+      "esperado": {
+        "respuesta": "5 × 10⁻⁸ T"
+      }
+    },
+    {
+      "id": "campo-e-1",
+      "semilla": "caso-campo-e",
+      "entrada": {
+        "idea": "campos-cruzados",
+        "tipo": "campo-e"
+      },
+      "esperado": {
+        "respuesta": "60 V/m"
+      }
+    },
+    {
+      "id": "en-un-punto-1",
+      "semilla": "caso-en-un-punto",
+      "entrada": {
+        "idea": "campos-cruzados",
+        "tipo": "en-un-punto"
+      },
+      "esperado": {
+        "respuesta": "8 × 10⁻⁷ T"
+      }
+    },
+    {
+      "id": "viaje-1",
+      "semilla": "caso-viaje",
+      "entrada": {
+        "idea": "todas-a-c",
+        "tipo": "viaje"
+      },
+      "esperado": {
+        "respuesta": "360 s"
+      }
+    },
+    {
+      "id": "eco-1",
+      "semilla": "caso-eco",
+      "entrada": {
+        "idea": "todas-a-c",
+        "tipo": "eco"
+      },
+      "esperado": {
+        "respuesta": "1,2 × 10⁴ m"
+      }
+    },
+    {
+      "id": "dos-ecos-1",
+      "semilla": "caso-dos-ecos",
+      "entrada": {
+        "idea": "todas-a-c",
+        "tipo": "dos-ecos"
+      },
+      "esperado": {
+        "respuesta": "240 m/s"
+      }
+    },
+    {
+      "id": "lambda-de-f-1",
+      "semilla": "caso-lambda-de-f",
+      "entrada": {
+        "idea": "espectro",
+        "tipo": "lambda-de-f"
+      },
+      "esperado": {
+        "respuesta": "12 m"
+      }
+    },
+    {
+      "id": "antena-1",
+      "semilla": "caso-antena",
+      "entrada": {
+        "idea": "espectro",
+        "tipo": "antena"
+      },
+      "esperado": {
+        "respuesta": "3,75 m"
+      }
+    },
+    {
+      "id": "cuantas-ondas-1",
+      "semilla": "caso-cuantas-ondas",
+      "entrada": {
+        "idea": "espectro",
+        "tipo": "cuantas-ondas"
+      },
+      "esperado": {
+        "respuesta": "15 000 ondas"
+      }
+    },
+    {
+      "id": "lambda-medio-1",
+      "semilla": "caso-lambda-medio",
+      "entrada": {
+        "idea": "cambio-de-medio",
+        "tipo": "lambda-medio"
+      },
+      "esperado": {
+        "respuesta": "440 nm"
+      }
+    },
+    {
+      "id": "tiempo-medio-1",
+      "semilla": "caso-tiempo-medio",
+      "entrada": {
+        "idea": "cambio-de-medio",
+        "tipo": "tiempo-medio"
+      },
+      "esperado": {
+        "respuesta": "1,25 × 10⁻⁵ s"
+      }
+    },
+    {
+      "id": "entre-medios-1",
+      "semilla": "caso-entre-medios",
+      "entrada": {
+        "idea": "cambio-de-medio",
+        "tipo": "entre-medios"
+      },
+      "esperado": {
+        "respuesta": "360 nm"
+      }
+    }
+  ]
+}

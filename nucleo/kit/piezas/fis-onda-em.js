@@ -1,6 +1,6 @@
 /*
  * Pieza «fis-onda-em» (física, ondas electromagnéticas): una onda plana vista en perspectiva oblicua. El campo
- * eléctrico oscila en el plano vertical; el magnético, en el plano que va hacia el fondo; los dos avanzan sobre el
+ * eléctrico oscila en el plano vertical; el magnético, en el plano que va del fondo a quien mira; los dos avanzan sobre el
  * mismo eje.
  *
  * Afirmación de la figura: E y B son perpendiculares entre sí y al avance, y tienen sus crestas en el mismo lugar.
@@ -50,7 +50,7 @@
     const C = Object.assign({}, BASE, d.colores || {}), ve = k => !Number.isFinite(estado.paso) || estado.paso >= k;
     const { a, L, pE, pB } = puntos(d);
     let s = '';
-    // Planos de referencia, tenues: el vertical (de E) y el que va al fondo (de B).
+    // Planos de referencia, tenues: el vertical (de E) y el que va del fondo a quien mira (de B).
     s += `<path d="M${X0} ${EJE - AMAX - 6}L${X1} ${EJE - AMAX - 6}L${X1} ${EJE + AMAX * 0.3}L${X0} ${EJE + AMAX * 0.3}Z" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.25"/>`;
     const dz = [PZ[0] * AMAX * 0.85, PZ[1] * AMAX * 0.85];
     s += `<path d="M${T.n(X0 - dz[0])} ${T.n(EJE - dz[1])}L${T.n(X1 - dz[0])} ${T.n(EJE - dz[1])}L${T.n(X1 + dz[0])} ${T.n(EJE + dz[1])}L${T.n(X0 + dz[0])} ${T.n(EJE + dz[1])}Z" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.25"/>`;
@@ -61,7 +61,7 @@
     }
     // Eje de avance con su flecha.
     s += T.flecha(X0 - 10, EJE, X1 + 24, EJE, { grosor: T.GROSOR.contorno });
-    s += T.rotulo(X1 + 24, EJE + 22, 'avance', { ancla: 'end' });
+    s += T.rotulo(X1 + 24, EJE + AMAX + 20, 'avance →', { ancla: 'end' })   // debajo de la curva: sobre el eje la tapaba;
     if (ve(1)) {
       for (let k = 0; k <= 96; k += 3) { const p = pE[k]; s += T.linea(p[0], EJE, p[0], p[1], { grosor: 1, color: C.E, opacidad: 0.55 }); }
       s += `<path class="kit-aparece" d="${camino(pE)}" fill="none" stroke="${T.color(C.E)}" stroke-width="3" stroke-linejoin="round"/>`;
@@ -76,8 +76,8 @@
       s += T.flecha(xc, EJE, bx, by, { grosor: T.GROSOR.variable, color: C.B }) + T.rotulo(bx - 4, by + 18, 'B', { color: C.B, peso: 700, ancla: 'end' });
     }
     if (ve(3) && Number.isFinite(estado.paso)) {
-      s += T.linea(xc, EJE - AMAX - 10, xc, EJE + AMAX * 0.6, { discontinua: true, grosor: 1 });
-      s += T.rotulo(xc + 6, EJE + AMAX * 0.6 + 14, 'crestas juntas', { peso: 600 });
+      s += T.linea(xc, EJE - AMAX - 10, xc, EJE + AMAX + 6, { discontinua: true, grosor: 1 });
+      s += T.rotulo(xc + 6, EJE + AMAX + 20, 'crestas juntas', { peso: 600 });
     }
     if (d.rotuloL && ve(3)) {
       const y = 18;
@@ -89,7 +89,7 @@
   }
 
   function alt(d) {
-    return `Onda electromagnética que avanza hacia la derecha: el campo eléctrico oscila arriba y abajo y el magnético hacia el fondo, perpendiculares, con las crestas en el mismo lugar; caben ${Kit.formatear(d.ciclos || 2, 1)} longitudes de onda${d.nota ? `; ${d.nota}` : ''}.`;
+    return `Onda electromagnética que avanza hacia la derecha: el campo eléctrico oscila arriba y abajo y el magnético, entre el fondo y quien mira, perpendiculares, con las crestas en el mismo lugar; caben ${Kit.formatear(d.ciclos || 2, 1)} longitudes de onda${d.nota ? `; ${d.nota}` : ''}.`;
   }
 
   return { id: 'fis-onda-em', dibujar, alt, puntos, constantes: { W, ALTO, X0, X1, EJE } };
