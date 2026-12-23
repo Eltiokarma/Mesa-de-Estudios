@@ -142,3 +142,151 @@ Pruebas: `ondas-mecanicas.test.js` y `fis-cuerda.test.js` (14), `contenido/teori
 
 Decidido por la sesión, Gerson revisa después: L en tinta (antes turquesa); los dos parlantes de la Predice 6 a 10 m; el
 sentido de la onda no se dibuja en «Así se resuelve» de la idea 3 porque es lo que se pregunta.
+
+## Segunda auditoría (23 dic)
+
+Auditoría independiente, hecha después del cierre anterior y sin leer su informe hasta el final. Árbol
+`e18/fisica.ondas-mecanicas`. No se marcó `calidad: 2` ni se subió `VERSION`.
+
+### Qué se rehízo
+
+- **90 ejemplos**, uno por uno: la respuesta y cada distractor, con el error que dice su explicación. Todos cuadran.
+- **«Así se resuelve» y «Ahora tú»**: 2400 casos (200 semillas, 6 ideas, 2 momentos) recalculados por un camino aparte,
+  leyendo los números del enunciado ya armado (el período se mide en la curva): 0 fallos; cuatro opciones, una correcta,
+  sin valores repetidos.
+- **Práctica `fis-ondas`**: 3000 semillas recalculadas desde sus datos: 0 fallos.
+- **Momentos**: las cuentas de Mira y de las seis preguntas de «En el mundo» (27 s; 5 mm; 240 km; la tercera parte;
+  220 Hz; una hora).
+- **Laboratorio**: los retos de las cuatro mesas en toda la grilla de controles. Ninguno se cumple al entrar ni con el
+  inicio guardado, y todos tienen un estado que los cumple.
+- **Validador con `calidad: 2` simulada** (200 semillas): 0. **Regla del papel simulada**: 0 en las tres plantillas
+  (`ondas` queda exenta por `rehacer: true`). **Ecuaciones a 390 px**: 60 pantallas, 527 renglones, todo cabe.
+- **Regla 3**: ninguna Predice queda adelantada por Lee, Juega ni «En el mundo». **Regla 1**: las cuentas salen de
+  funciones del archivo y del motor de las piezas; no hay números escritos a mano en las soluciones generadas.
+
+### Hallazgos y cómo quedaron
+
+Graves: ninguno.
+
+Medios:
+
+- **S1. Citas sin cotejar (regla de Gerson, 23 dic: un dato sin fuente se quita).** Los «En el mundo» de las ideas 4 y
+  5 citaban a Fletcher y Rossing, que no se pudo abrir (el libro está en archive.org con préstamo restringido). Se
+  reescribieron con lo que sí sostiene una fuente abierta: las leyes de Mersenne de la cuerda que vibra (MacTutor,
+  biografía de Mersenne) y la relación inversa entre largo y frecuencia (MacTutor, Archibald, «Mathematics and Music»,
+  sobre Galileo). Salieron «las tres cuerdas graves son entorchadas», «el alambre agrega masa sin volver tiesa la
+  cuerda», «el traste 12 está justo a la mitad» y «la quinta cuerda, la, suena a 110 Hz»; la pregunta de la idea 5
+  conserva sus números como ejercicio, sin presentarlos como dato de una guitarra.
+- **S2. Otros datos sin fuente.** «Miden minuto a minuto» (boyas, idea 3) pasó a «miden»; «el oído capta … hasta más de
+  1 W/m²» (Lee, idea 6) pasó a hablar solo del umbral; en el glosario, «una conversación da cerca de 10⁻⁶ W/m²», «un
+  susurro, unos 30 dB» y «las tres cuerdas graves» se cambiaron por ejemplos de cuenta.
+- **S3. «Ahora tú», idea 6, con 4 máquinas:** los Datos no traían `log 2 ≈ 0,3` y la solución ponía «=». Ahora el dato
+  va con 2 y con 4, y la solución usa «≈».
+- **S4. Distractor que mentía su valor:** al dividir los decibeles entre 100, la opción mostraba «1 dB» para 0,6 y
+  0,8 dB, y la explicación decía «sale 1 dB». Ahora muestra el valor con un decimal (teoría y `fis-ondas`).
+- **S5. `ondas-llegadas` sin Datos:** todos sus problemas salían con `datos: ''`. Ahora cada tipo trae sus líneas
+  (distancia = rapidez · tiempo; v = λ · f y qué pone la fuente; la forma de la onda con k, ω y v = ω/k; el sentido; las
+  definiciones de transversal y longitudinal).
+- **S6. Correcciones del cierre anterior que quedaron a medias en la práctica:** `fis-ondas` decía «pasa a el vidrio»
+  y «la de el acero», y seguía pintando L en turquesa cuando la unidad la pasó a tinta. Corregido.
+- **S7. Laboratorio, mesa «guitarra», reto 1:** el `bien` decía «Solo cambió f», falso si se guardan dos cuerdas
+  distintas con la misma rapidez (40 N y 0,04 kg/m; 10 N y 0,01 kg/m). Ahora: «Misma rapidez, otra frecuencia: …».
+
+Menores corregidos: la explicación de SO-SIN-UMBRAL decía «sin él sale 100 dB» cuando la cuenta sin el umbral da
+−100 dB; ahora dice «sin él, y sin el signo del exponente».
+
+Lo que el cierre anterior dice corregido (A1–A5, M1–M13, B1–B11) se comprobó en pantalla y en las pruebas: lo está,
+salvo lo anotado en S6.
+
+### Pruebas nuevas
+
+- `ondas-mecanicas.test.js`: log 2 en Datos con 2 o 4 máquinas y el distractor sin redondear (400 semillas); ninguna
+  fuente sin cotejar ni las frases retiradas; el `bien` del reto de la guitarra con dos cuerdas distintas.
+- `fis-ondas/generador.test.js`: L sin color; ningún «a el» ni «de el» y ninguna alternativa cuyo texto no sea su
+  valor (3000 semillas).
+- `ondas-llegadas/generador.test.js`: Datos como lista de líneas, con la fórmula de cada tipo y sin la respuesta
+  (400 semillas).
+
+Resultado: 148 pruebas de la unidad, su práctica, sus piezas, el glosario y la regla del papel, en verde (antes 128
+sin las dos últimas); `teoria.test.js` de la unidad en verde. `npm run catalogo` regeneró `app/datos/glosario/fisica.json`
+(solo cambian tres entradas de esta unidad).
+
+### Datos del mundo real y su fuente
+
+| Dato | Fuente | Estado |
+|---|---|---|
+| La ola del estadio: unos 20 asientos por segundo, cerca de 12 m/s, medida en videos | Farkas, Helbing y Vicsek (2002), Nature 419: 131 | **Cotejado en esta auditoría** (arXiv cond-mat/0210073: «12 m/s (20 seats/s)», 14 olas en video) |
+| Leyes de la cuerda: la frecuencia baja con el grosor y el peso de la cuerda, y va con 1/largo | MacTutor, biografía de Mersenne; Archibald, «Mathematics and Music» | **Cotejado en esta auditoría** (las dos páginas abiertas) |
+| Historia de la unidad | MacTutor, Archibald | **Cotejado** (misma página) |
+| Murciélagos: chillidos de decenas de miles de hertz, ecolocalización | Jones y Holderied (2007), Proc. R. Soc. B 274: 905-912 | Cotejada la cita por el cierre anterior; **el texto no se pudo abrir desde esta red** |
+| Rapidez del sonido en el aire, unos 343 m/s | sin fuente propia (valor de tabla a 20 °C) | no verificado; dato escolar corriente |
+| Tsunami: unos 200 m/s en mar profundo, decenas de minutos entre crestas, sensores de fondo con boyas | NOAA, «Tsunami Characteristics» y red DART | Cotejado por el cierre anterior; **no recotejado** (noaa.gov no alcanza desde esta red) |
+| NIOSH: 85 dBA en 8 horas, la mitad del tiempo cada 3 dB | NIOSH (1998), 98-126 | Cotejado por el cierre anterior; **no recotejado** (cdc.gov no alcanza). El «daña de a pocos las células del oído interno» no tiene cotejo |
+| Una cuerda entorchada lleva un alambre enrollado y tiene más masa por metro | sin fuente (definición del glosario) | no verificado; es la definición del objeto, no una cifra |
+| Umbral de audición, 10⁻¹² W/m² | convención de la fórmula de decibeles | no es un dato medido: es el I₀ de la definición |
+| Fletcher y Rossing, The Physics of Musical Instruments | — | **Retirada**: no se pudo cotejar |
+
+### Pantalla
+
+Abiertas y miradas: en oscuro (celular), Juega, Predice, Mira y Regla de las ideas 5 y 6, «En el mundo» de las ideas
+4 y 5, «Ahora tú» de la 6 y el glosario; en oscuro y ancha, Juega de las ideas 3 y 5, Predice de la 2, Mira de la 1 y
+el laboratorio; en claro y ancha, Juega, Predice, Mira y Regla de las ideas 4 y 6 y el laboratorio. Nada cortado ni
+encimado; los colores de las magnitudes se distinguen sobre el fondo oscuro; los dos parlantes, el sonómetro, la polea
+con la pesa y el vibrador con su rótulo están como dice el cierre anterior.
+
+### Queda para Gerson
+
+- **Decidido por la sesión, Gerson revisa después:** los «En el mundo» de las ideas 4 y 5 ahora cuentan a Mersenne y a
+  Galileo en vez de la guitarra (era lo que se podía sostener con una fuente abierta). Si consigue el Fletcher y
+  Rossing u otra fuente, se puede volver a la guitarra.
+- Las fuentes de Jones y Holderied, NOAA y NIOSH no se pudieron abrir en esta auditoría: valen por el cotejo del cierre
+  anterior. La frase del daño al oído interno y los 343 m/s no tienen cotejo propio: decidir si se quitan.
+- `ondas-llegadas` sigue con el molde viejo: verde para «lo que se pide», carmín para Δt, explicaciones en tuteo
+  («Tomaste…») y rapideces de sismo poco realistas (onda S a 6 km/s). Pide rehacerse, no un parche.
+- La escena `ondas` (marcada `rehacer`) usa T como tensión, al revés que la unidad, y su problema de papel 9 es de
+  tubos, que la unidad no enseña.
+- En el laboratorio λ va en verde y en la teoría en violeta (herencia de la Mesa 4, no se tocó).
+- Los dibujos de prueba (polea, pesa, vibrador, sonómetro) se quedan como están (tarjeta e18-om).
+- Menores sin tocar: idea 6, ejemplo 11, la explicación de la alternativa B no lleva a su valor; ejemplo 14,
+  alternativa E, explicación poco clara; «1 700 Hz» junto a «4080» (formato común del kit).
+
+### Segunda ronda (23 dic, tras las decisiones delegadas por Gerson y el lector en frío 2)
+
+Decisiones anotadas (delegación de Gerson): los 343 m/s se quedan, con «a unos 20 °C» en el texto del murciélago;
+Jones y Holderied, NOAA y NIOSH valen con el cotejo del cierre anterior; Mersenne y Galileo en los «En el mundo» de las
+ideas 4 y 5, va; `ondas-llegadas` y la escena `ondas` quedan anotadas y no se rehacen ahora; los dibujos de prueba se
+quedan.
+
+- **NIOSH:** el cierre anterior solo cotejó el límite de 85 dBA en 8 h y el cambio de 3 dB, no el mecanismo. La frase
+  quedó «puede dañar el oído», sin las células del oído interno. «dBA» se explica ahí mismo («decibeles medidos con un
+  ajuste que imita al oído»; es la definición de la unidad, sin fuente propia).
+- **Regla 4 en el laboratorio:** λ pasó de verde a violeta en las cuatro mesas y en la pieza 3D (marca, topes y rótulo);
+  t dejó el carmín, que compartía con f; A va en turquesa (control y rótulo 3D); β en violeta en la lectura de los
+  parlantes; la lectura de la guitarra separa con «;» en vez de «·». El verde ya no se usa en la unidad. Con prueba
+  (`ondas-mecanicas.test.js` y `fis-ondas-3d.test.js`).
+- **Menores de la idea 6:** ejemplo 11, la alternativa B se explica como «cree que 10 dB más es el doble de
+  intensidad»; ejemplo 14, la alternativa E pasó a 0,16π · 10¹² W, que sale de dejar I = 10¹⁰ W/m² sin multiplicar por
+  el umbral.
+- **Lector en frío 2** (lanzado por el coordinador sobre las capturas corregidas; informe y respuestas en
+  `rutinas/frio/fisica.ondas-mecanicas.md`): todas sus cuentas dan. Se corrigió lo que regalaba respuestas («En el
+  mundo» de la idea 5, Predice de la idea 2), los saltos («En el mundo» de la idea 4, «Ahora tú» de las ideas 2 y 4) y
+  las palabras sin explicar.
+- **Pantalla:** abiertas en oscuro celular Juega, Predice, Mira y Regla de las ideas 1 a 4 (con lo de la primera ronda,
+  las seis ideas quedan vistas en oscuro); el laboratorio en claro y oscuro, ancha, con λ violeta y t sin color; y, tras
+  las correcciones del lector, en claro: Predice y Regla de las ideas 1 y 2, Regla de la 3, «En el mundo» de la 4 y la
+  5, Regla de la 5 y «Ahora tú» de la 6 con las semillas 10 (4 máquinas: Datos con log 2 ≈ 0,3) y 3 (opción «0,8 dB»);
+  en oscuro: Juega de la 3, Predice, Regla y «En el mundo» de la 6 y «Ahora tú» con 4 máquinas.
+- **Pruebas:** 151 en verde (unidad, práctica, piezas, glosario, papel y `herramientas/laboratorio`);
+  `teoria.test.js` de la unidad en verde; validador con `calidad: 2` simulada, 0; 2400 casos recalculados, 0 fallos;
+  ecuaciones a 390 px, todo cabe.
+
+Con esto, de la lista «Queda para Gerson» de arriba salen el color de λ, los menores de la idea 6 y las decisiones de
+fuentes. Siguen: `ondas-llegadas` y la escena `ondas` con el molde viejo; ver los dos «En el mundo» nuevos.
+
+De otro dueño, solo anotado: en Juega, la lectura con fórmula se parte en dos renglones en el celular (ideas 1, 4 y 6);
+el glosario del curso subraya palabras comunes por las formas de términos de otras unidades («mide» de medir, «instante»,
+«brazos» de brazo de palanca, «liso» de superficie lisa). En esta unidad se quitaron «brazos», «instante» y «liso» de
+los textos; «mide» se queda.
+
+**Merece calidad 2:** sí, con dos salvedades para Gerson: que vea los «En el mundo» de las ideas 4 y 5, y que las
+correcciones del lector 2 no pasaron por un tercer lector (las miró el auditor en pantalla).

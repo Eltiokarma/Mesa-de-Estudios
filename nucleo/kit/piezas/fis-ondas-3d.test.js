@@ -37,7 +37,8 @@ test('cada caso, en todo el bucle, da un SVG sano y puro con la λ del motor', (
     assert.equal(s, P.dibujar(datos({ caso, f, t })));
     const r = M.mesa3d({ caso, f, A: 0.06, t });
     assert.ok(P.alt(d).includes(`λ = ${Kit.formatear(r.lambda, 2)} m`), P.alt(d));
-    if (r.marcas.length) assert.match(s, /var\(--c-d/);                       // la marca de λ, verde
+    if (r.marcas.length) assert.match(s, /var\(--c-f/);                       // la marca de λ, violeta como en la teoría
+    assert.doesNotMatch(s, /var\(--c-d/);                                    // el verde no se usa en la unidad
     if (caso !== 'fija') assert.match(s, /var\(--c-o/);                       // la flecha de v, naranja
   }
 });

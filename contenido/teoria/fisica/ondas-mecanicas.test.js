@@ -157,3 +157,92 @@ test('ejemplos de la idea 2 con su λ dibujada: 2,5 m, 1,2 m (cresta a valle 0,6
   assert.ok(Math.abs(lamDe(ej[7]) - 2) < 0.05, `ejemplo 8: ${lamDe(ej[7])}`);
   assert.equal(crestas(ej[7].figura.datos.perfil).length, 5);
 });
+
+// ---- Segunda auditoría (23 dic 2026) ----
+test('«Ahora tú» de decibeles: con 2 o 4 máquinas va log 2 en Datos, y ninguna alternativa redondea su valor', () => {
+  const idea = def.ideas.find(i => i.id === 'intensidad-decibeles');
+  let conLog = 0, decimales = 0;
+  for (let s = 1; s <= 400; s++) {
+    const c = idea.ahoraTu.generar(s), e = plano(c.pregunta).replace(/\u00a0/g, ' ');
+    const m = e.match(/con (\d+) máquinas/);
+    if (m && (m[1] === '2' || m[1] === '4')) {
+      conLog++;
+      assert.ok(c.datos.some(d => /log 2 ≈ 0,3/.test(plano(d))), `semilla ${s}: falta log 2 en Datos`);
+      assert.match(plano(c.solucion.ecuacion), /≈/, `semilla ${s}: la respuesta con log 2 es aproximada`);
+    }
+    const d = e.match(/el nivel es (\d+) dB.*llega a ([\d\s]+) m/), r1 = e.match(/^A ([\d,]+)/);
+    if (d && r1) {
+      const k = Number(d[2].replace(/\s/g, '')) / Number(r1[1].replace(',', '.')), mitad = Number(d[1]) / k;
+      const op = c.opciones.find(o => o.error === 'SO-PROPORCION');
+      if (op) { assert.equal(plano(op.texto).replace(/\u00a0/g, ' '), `${fm(mitad, 1)} dB`, `semilla ${s}`); if (!Number.isInteger(mitad)) decimales++; }
+    }
+  }
+  assert.ok(conLog > 20 && decimales > 5, 'la prueba miró los dos casos');
+});
+
+test('fuentes de «En el mundo»: ninguna cita sin cotejar (Gerson, 23 dic: un dato sin fuente se quita)', () => {
+  for (const i of def.ideas) {
+    assert.ok(i.mundo && i.mundo.fuente, i.id);
+    assert.doesNotMatch(i.mundo.fuente, /Fletcher|Rossing/, `${i.id}: cita que no se pudo cotejar`);
+    assert.doesNotMatch(plano(i.mundo.parrafos) + plano(i.mundo.pregunta.texto), /traste 12|tres cuerdas graves|minuto a minuto/, i.id);
+  }
+});
+
+test('laboratorio «guitarra»: el «bien» del primer reto vale también con dos cuerdas distintas de igual rapidez', () => {
+  const mesa = def.laboratorio.find(m => m.id === 'guitarra'), reto = mesa.invitaciones[0];
+  const a = { T: 40, mu: 0.04, f: 50, t: 0 }, b = { T: 10, mu: 0.01, f: 25, t: 0 };   // las dos a 31,6 m/s
+  assert.ok(reto.logrado(b, [a, b]), 'el reto se cumple con dos cuerdas distintas');
+  assert.doesNotMatch(reto.bien, /Solo cambió f/);
+});
+
+test('laboratorio con los colores de la teoría (regla 4): λ y β violeta, v naranja, f carmín, y y A turquesa, t sin color', () => {
+  const COLOR = { 'λ': 'c-f', 'β': 'c-f', v: 'c-o', f: 'c-h', y: 'c-i' };
+  const piezas = x => (Array.isArray(x) ? x.flatMap(piezas) : x && typeof x === 'object' && x.v ? [x] : []);
+  let vistas = 0;
+  for (const m of def.laboratorio) {
+    const ini = Object.fromEntries(m.controles.map(c => [c.id, c.inicio]));
+    for (const c of m.controles) {
+      if (c.id === 't') assert.equal(c.color, undefined, `${m.id}: t compartía el carmín de f`);
+      if (c.id === 'f') assert.equal(c.color, 'c-h', m.id);
+      if (c.id === 'A') assert.equal(c.color, 'c-i', m.id);
+    }
+    assert.doesNotMatch(m.consigna, /verde/, m.id);
+    if (typeof m.lectura !== 'function') continue;
+    const l = m.lectura(ini);
+    assert.doesNotMatch(plano(l), /[\d\s] · [A-Za-zλβ]/, `${m.id}: «·» como separador`);
+    for (const p of piezas(l)) { vistas++; assert.equal(p.v, COLOR[p.t], `${m.id}: ${p.t}`); }
+  }
+  assert.ok(vistas >= 5, 'la prueba miró las lecturas');
+  const fuente = require('node:fs').readFileSync(require.resolve('./ondas-mecanicas.js'), 'utf8');
+  assert.doesNotMatch(fuente, /'c-d'|color: 'd'/, 'el verde no se usa en la unidad');
+});
+
+test('ejemplos de decibeles: cada alternativa errada sale del error que dice la solución', () => {
+  const ej = def.ideas.find(i => i.id === 'intensidad-decibeles').ejemplos;
+  const bocina = ej.find(e => /bocina/.test(plano(e.enunciado)));
+  assert.ok(bocina.alternativas.includes('0,16π · 10¹² W'));            // I = 10¹⁰ W/m² sin el umbral: 10¹⁰ · 16π
+  assert.equal(1e10 * 16, 0.16e12);
+  const taller = ej.find(e => /taller/.test(plano(e.enunciado)));
+  assert.doesNotMatch(plano(taller.solucion.map(s => s.texto)), /70 \+ 70/);
+});
+
+// Lector en frío 2 (23 dic): lo que regalaba la respuesta y las palabras sin explicar.
+test('lector 2: ninguna pregunta se responde con su propio texto, y las palabras nuevas se explican donde salen', () => {
+  const idea = id => def.ideas.find(i => i.id === id);
+  const p2 = idea('lambda-y-frecuencia').predice;
+  assert.ok(p2.opciones.filter(o => /f = 2 Hz/.test(o.texto)).length <= 2, 'la mayoría de opciones no delata que f sigue igual');
+  assert.ok(!p2.opciones.some(o => /[Mm]isma f/.test(o.texto)) && !p2.datos.some(d => /mano igual/.test(plano(d))));
+  const m5 = idea('ondas-estacionarias').mundo, ok5 = m5.pregunta.opciones.find(o => o.correcta).texto;
+  assert.equal(ok5, '330 Hz');
+  assert.doesNotMatch(m5.hecho + plano(m5.parrafos), /330|triplic|duplic|doble/, 'el texto no trae la respuesta');
+  const m4 = idea('rapidez-cuerda').mundo;
+  assert.match(plano(m4.parrafos), /frecuencia es más baja y suena más grave/);
+  assert.match(plano(m4.parrafos), /raíz cuadrada/);
+  assert.match(plano(idea('la-cresta-avanza').predice.pregunta), /apretón de espiras, la compresión/);
+  assert.match(idea('lambda-y-frecuencia').regla.texto, /de cresta a valle hay la mitad/);
+  assert.match(idea('ondas-estacionarias').regla.texto, /resuena, vibra fuerte.*nodos.*la fundamental, la de un vientre/);
+  assert.match(idea('ondas-estacionarias').juega.mision.texto, /vientres: tres zonas/);
+  assert.match(idea('funcion-de-onda').regla.condicion, /una vuelta entera es 2π.*se llama armónica/);
+  assert.match(idea('intensidad-decibeles').regla.texto, /umbral de audición/);
+  for (const i of def.ideas) assert.doesNotMatch(plano(i.mundo.parrafos) + plano(i.predice.pregunta) + plano(i.predice.datos), /brazos|instante|\blis[oa]s?\b|propio ruido/, i.id);
+});

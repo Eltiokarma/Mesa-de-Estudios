@@ -78,18 +78,37 @@
     return particulas(rng, semilla);
   }
 
+  // Datos de cada problema (contrato, punto 13; segunda auditoría de la etapa 18, 23 dic 2026): las fórmulas que el
+  // alumno necesita, como lista de líneas; nunca el paso hecho ni la respuesta.
+  const D = {
+    mru: 'A rapidez constante: distancia = rapidez · tiempo',
+    km: '1 km = 1000 m',
+    vlf: 'Rapidez de una onda: v = λ · f',
+    medio: 'La frecuencia la pone la fuente; la rapidez, el medio',
+    funcion: 'y = A · sen(k · x − ω · t): k = 2π/λ, ω = 2π · f, v = ω/k',
+    sentido: 'Con signos opuestos en k · x y ω · t, la onda avanza hacia +x; con signos iguales, hacia −x',
+    trans: 'Transversal: el medio oscila de costado a la dirección en que avanza la onda',
+    long: 'Longitudinal: el medio oscila a lo largo de esa dirección',
+  };
+  function datosDe(d) {
+    if (d.tipo === 'llegadas') return d.sub === 'trueno' ? [D.mru, D.km] : [D.mru];
+    if (d.tipo === 'medio') return [D.mru, D.vlf, D.medio];
+    if (d.tipo === 'funcion') return d.sub === 'sentido' ? [D.funcion, D.sentido] : d.sub === 'distancia' ? [D.funcion, D.mru] : [D.funcion];
+    return [D.trans, D.long];
+  }
+
   function cerrar(rng, semilla, o) {
     const alternativas = P.armar({ correcta: o.correcta, errores: o.errores.filter(e => razonable(e.valor, o.correcta, e.id)), rng, texto: x => `${f(x)} ${o.unidad}` });
     if (masLimpia(alternativas)) return null; // la correcta no debe ser la única redonda
     return {
-      id: `${ID}#${semilla}`, variables: o.variables, enunciado: o.enunciado, pregunta: o.pregunta, datos: '',
+      id: `${ID}#${semilla}`, variables: o.variables, enunciado: o.enunciado, pregunta: o.pregunta, datos: datosDe(o.datos),
       alternativas, solucion: o.solucion, respuesta: { valor: o.correcta, unidad: o.unidad }, _datos: o.datos,
     };
   }
   function cerrarTexto(rng, semilla, o) {
     const alternativas = P.armarTexto({ correcta: o.correcta, errores: o.errores.filter(e => e.rapidez === undefined || razonable(e.rapidez, o.rapidez)), rng });
     return {
-      id: `${ID}#${semilla}`, variables: o.variables, enunciado: o.enunciado, pregunta: o.pregunta, datos: '',
+      id: `${ID}#${semilla}`, variables: o.variables, enunciado: o.enunciado, pregunta: o.pregunta, datos: datosDe(o.datos),
       alternativas, solucion: o.solucion, respuesta: { valor: o.correcta.clave, texto: o.correcta.texto, unidad: '' }, _datos: o.datos,
     };
   }

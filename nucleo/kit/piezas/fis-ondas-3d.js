@@ -26,12 +26,12 @@
  *   fuente,                       // la mano, la paleta o la boya: cuánto se corrió (m)
  *   A,                            // la amplitud de la fuente (m): aclara el agua en las crestas
  *   P: { x, y } | { x0, x },      // el punto marcado (turquesa, como y)
- *   marcas: [{ de, a, alto, texto }],      // las de λ (verde): de y a en m; alto, la amplitud local (m)
+ *   marcas: [{ de, a, alto, texto }],      // las de λ (violeta): de y a en m; alto, la amplitud local (m)
  *   rot: { f, v, v2, A, P, n }    // textos de los rótulos (ya con sus números)
  *   vista, alt
  * }
  *
- * Colores (regla 4, los de la unidad): y y el punto P en turquesa (c-i); v naranja (c-o); λ verde (c-d); f rojo (c-h),
+ * Colores (regla 4, los de la unidad): y y el punto P en turquesa (c-i); v naranja (c-o); λ violeta (c-f); f rojo (c-h),
  * en el anillo de la fuente y su rótulo. Los objetos llevan su color de objeto real, lejos de los de variable: soga de
  * algodón crudo, madera, acero, agua azul, piedra gris; nodos y envolvente en tinta.
  *
@@ -125,7 +125,7 @@
       if (d.caso === 'fija') for (const s of [1, -1]) lineas.push({ puntos: lista(d.envolvente).map(p => p2([X(d, p[0]), s * Y(d, p[1]), 0])), color: null, punteado: true });
       if (d.P) puntos.push({ en: p2([X(d, d.P.x), Y(d, d.P.y), 0]), color: 'c-i', texto: d.rot && d.rot.P });
     }
-    for (const m of lista(d.marcas)) { const q = marcaEn(d, m); lineas.push({ puntos: [p2(q.de), p2(q.a)], color: 'c-d' }); rotulos.push({ en: p2([(q.de[0] + q.a[0]) / 2, q.de[1] + 0.12, 0]), texto: m.texto, color: 'c-d' }); }
+    for (const m of lista(d.marcas)) { const q = marcaEn(d, m); lineas.push({ puntos: [p2(q.de), p2(q.a)], color: 'c-f' }); rotulos.push({ en: p2([(q.de[0] + q.a[0]) / 2, q.de[1] + 0.12, 0]), texto: m.texto, color: 'c-f' }); }
     for (const fl of lugares(d).flechas) { lineas.push({ puntos: [p2(fl.de), p2(fl.a)], color: 'c-o', flecha: true }); if (fl.texto) rotulos.push({ en: p2(fl.a), texto: fl.texto, color: 'c-o' }); }
     if (d.rot && d.rot.f) rotulos.push({ en: p2([d.caso === 'estanque' ? 0 : X(d, 0), techo(d) + 0.2, 0]), texto: d.rot.f, color: 'c-h' });
     return { W, H: Hh, lineas, rotulos, puntos };
@@ -235,7 +235,7 @@
         tocables.push(bola); u.fuente = boya;
       }
       if (d.rot && d.rot.f) u.rot.f = h.etiqueta(new T.Vector3(0, techo(d) + 0.25, 0), d.rot.f, { color: 'c-h' });
-      if (d.rot && d.rot.A) u.rot.A = h.etiqueta(new T.Vector3(0, 0, 0), d.rot.A, {});
+      if (d.rot && d.rot.A) u.rot.A = h.etiqueta(new T.Vector3(0, 0, 0), d.rot.A, { color: 'c-i' });
 
       // ---- Cada medio ----
       if (d.caso === 'soga') {
@@ -318,12 +318,12 @@
         }
         if (d.rot && d.rot.P) u.rot.P = h.etiqueta(new T.Vector3(0, 0, 0), d.rot.P, { color: 'c-i' });
       }
-      // ---- Marcas de λ (verde): barra y dos topes ----
+      // ---- Marcas de λ (violeta): barra y dos topes ----
       for (let k = 0; k < ranuras(d); k++) {
-        const barra = new T.Mesh(new T.CylinderGeometry(0.016, 0.016, 1, 8), mat(vc('c-d'))); barra.rotation.z = Math.PI / 2;
-        const topes = [0, 1].map(() => new T.Mesh(new T.CylinderGeometry(0.016, 0.016, 0.22, 8), mat(vc('c-d'))));
+        const barra = new T.Mesh(new T.CylinderGeometry(0.016, 0.016, 1, 8), mat(vc('c-f'))); barra.rotation.z = Math.PI / 2;
+        const topes = [0, 1].map(() => new T.Mesh(new T.CylinderGeometry(0.016, 0.016, 0.22, 8), mat(vc('c-f'))));
         grupo.add(barra); topes.forEach(t => grupo.add(t));
-        u.marcas.push({ barra, topes, el: h.etiqueta(new T.Vector3(0, 0, 0), '', { color: 'c-d' }) });
+        u.marcas.push({ barra, topes, el: h.etiqueta(new T.Vector3(0, 0, 0), '', { color: 'c-f' }) });
       }
       // ---- Flechas de v (naranja), fijas ----
       for (const fl of lugares(d).flechas) {

@@ -121,8 +121,8 @@ test('cada error trae código, respaldo de hipótesis y fuente; la explicación 
   for (const id of ids) assert.ok(informe.includes(id), `${id} no está en ${FUENTE}`);
 });
 
-test('un color por magnitud, el de la unidad: v e I naranja, λ y β violeta, f carmín, y, A, L y r turquesa', () => {
-  const COLOR = { v: 'o', I: 'o', lam: 'f', b: 'f', f: 'h', y: 'i', A: 'i', L: 'i', r: 'i' };
+test('un color por magnitud, el de la unidad: v e I naranja, λ y β violeta, f carmín, y, A y r turquesa; L en tinta', () => {
+  const COLOR = { v: 'o', I: 'o', lam: 'f', b: 'f', f: 'h', y: 'i', A: 'i', r: 'i' };
   for (let s = 0; s < 1000; s++) {
     const p = gen.generar(s);
     for (const [k, x] of Object.entries(p.variables)) assert.equal(x.color, COLOR[k], `semilla ${s}: ${k}`);
@@ -161,5 +161,19 @@ test('ningún error da la correcta y los casos son posibles', () => {
     if (['vCuerda', 'masaLargo'].includes(d.tipo)) assert.ok(p.respuesta.valor >= 10 && p.respuesta.valor <= 400, `${d.tipo} ${s}: ${p.respuesta.valor} m/s`);
     if (['tensionFn', 'tensionModo'].includes(d.tipo)) assert.ok(p.respuesta.valor >= 1 && p.respuesta.valor <= 2000, `${d.tipo} ${s}: ${p.respuesta.valor} N`);
     if (d.tipo === 'distancia') assert.ok(p.respuesta.valor > 0, `${d.tipo} ${s}`);
+  }
+});
+
+// Segunda auditoría (23 dic 2026).
+test('ningún texto dice «a el» ni «de el», y ninguna alternativa redondea su valor a otro número', () => {
+  const plano = x => (Array.isArray(x) ? x.map(plano).join('') : x && typeof x === 'object' ? plano(x.t) : String(x));
+  for (let s = 0; s < 3000; s++) {
+    const p = gen.generar(s);
+    const textos = [plano(p.enunciado), plano(p.pregunta), ...p.solucion.map(plano), ...p.alternativas.map(a => (a.error ? a.error.explicacion : ''))];
+    for (const t of textos) assert.doesNotMatch(t, /\b(a|de) el\b/, `semilla ${s}: ${t}`);
+    for (const a of p.alternativas) {
+      const n = parseFloat(a.texto.replace(/[\s\u00a0\u202f]/g, '').replace(',', '.'));
+      assert.ok(Math.abs(n - a.valor) <= 0.006 * Math.max(1, Math.abs(a.valor)), `semilla ${s}: «${a.texto}» no es ${a.valor}`);
+    }
   }
 });
