@@ -528,6 +528,54 @@
     "TAL-DOBLE-suma-en-vez-de-multiplicar": {
      "respaldo": "hipotesis",
      "describe": "Suma dos casos por elemento (2n) en vez de multiplicarlos (2 elevado a n)"
+    },
+    "TFI-INV-DIRECTA-calcula-f": {
+     "respaldo": "hipotesis",
+     "describe": "Para hallar f⁻¹(q) reemplaza q en la fórmula de f: calcula f(q)"
+    },
+    "TFI-INV-MULTIPLICA-multiplica-en-vez-de-dividir": {
+     "respaldo": "hipotesis",
+     "describe": "Deshace la resta pero vuelve a multiplicar por la pendiente en lugar de dividir"
+    },
+    "TFI-INV-RECIPROCO-calcula-1-entre-f": {
+     "respaldo": "parcial",
+     "describe": "Lee el −1 de f⁻¹ como exponente y calcula 1/f(q) (docs/investigacion/etapa20/algebra.tipos-de-funciones-e-inversa.md, por verificar en el original)"
+    },
+    "TFI-EXT-BORDE-evalua-solo-el-borde": {
+     "respaldo": "hipotesis",
+     "describe": "Busca el mínimo solo en los bordes del intervalo y no mira el vértice que está adentro"
+    },
+    "TFI-VERT-ENTRADA-da-la-x-del-vertice": {
+     "respaldo": "hipotesis",
+     "describe": "Halla el vértice y responde su entrada x en lugar de la salida f(x)"
+    },
+    "TFI-MIN-MAX-da-el-maximo": {
+     "respaldo": "hipotesis",
+     "describe": "Responde el mayor valor de la función en el intervalo cuando se pide el menor"
+    },
+    "SYS-SN-ES-AN-da-la-suma": {
+     "respaldo": "hipotesis",
+     "describe": "Responde Sₙ, la suma de los n primeros, cuando se pide el término aₙ"
+    },
+    "SYS-RESTA-SIGUIENTE-da-el-termino-siguiente": {
+     "respaldo": "hipotesis",
+     "describe": "Resta Sₙ₊₁ − Sₙ, que es el término n + 1, en vez de Sₙ − Sₙ₋₁"
+    },
+    "SYS-POT-da-la-potencia-sola": {
+     "respaldo": "hipotesis",
+     "describe": "De Sₙ = bⁿ − 1 toma solo la potencia bⁿ⁻¹ y olvida restar las dos sumas"
+    },
+    "SYS-LIM-INV-divide-al-reves": {
+     "respaldo": "hipotesis",
+     "describe": "Divide el coeficiente de abajo entre el de arriba: da el límite invertido"
+    },
+    "SYS-LIM-N1-reemplaza-n-por-1": {
+     "respaldo": "hipotesis",
+     "describe": "Reemplaza n = 1 y responde el primer término en vez del límite"
+    },
+    "SYS-LIM-CERO-todo-se-va-a-cero": {
+     "respaldo": "hipotesis",
+     "describe": "Cree que todo cociente con n arriba y abajo se acerca a 0"
     }
    },
    "pares": [

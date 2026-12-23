@@ -3357,26 +3357,26 @@
       "algebra.funciones"
      ],
      "plantillas": [
-      "grafica-perillas",
-      "exponenciales-logaritmos",
-      "funciones-dominio-rango"
+      "tipos-funciones-practica",
+      "grafica-perillas"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/algebra/tipos-de-funciones-e-inversa.js",
       "requiere": [
        "/nucleo/kit/piezas/ejes.js",
+       "/nucleo/kit/piezas/alg-tipos.js",
        "/nucleo/laminas3d.js",
        "/nucleo/kit/piezas/alg-lamina-3d.js"
       ],
       "ideas": 5,
       "titulos": {
-       "paridad": "Par, impar y su espejo",
+       "paridad": "Funciones par e impar",
        "monotona": "Sube, baja y queda acotada",
-       "inyectiva": "Una recta horizontal decide",
-       "inversa": "La inversa deshace",
+       "inyectiva": "Inyectiva, sobreyectiva, biyectiva",
+       "inversa": "La función inversa",
        "modelacion": "Un modelo tiene su dominio"
       },
-      "terminos": 37
+      "terminos": 60
      }
     },
     {
@@ -3482,7 +3482,7 @@
        "raices": "Potencias y raíces",
        "regiones": "El módulo mide distancias"
       },
-      "terminos": 56
+      "terminos": 57
      }
     },
     {
@@ -3651,7 +3651,7 @@
        "recta-de-nivel": "El óptimo está en un vértice",
        "casos-especiales": "Empate, sin tope o vacía"
       },
-      "terminos": 39
+      "terminos": 40
      }
     },
     {
@@ -3681,26 +3681,28 @@
       "aritmetica.sucesiones-y-series"
      ],
      "plantillas": [
-      "sucesiones"
+      "sucesiones",
+      "sucesiones-practica"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/algebra/sucesiones-y-series.js",
       "requiere": [
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/alg-tabla.js",
+       "/nucleo/kit/piezas/arit-sucesion.js",
        "/nucleo/series3d.js",
        "/nucleo/kit/piezas/alg-series-3d.js"
       ],
       "ideas": 6,
       "titulos": {
-       "progresiones": "Sumar lo mismo o multiplicar",
-       "limite": "Acercarse sin llegar",
-       "recurrencia": "Cada término sale de anteriores",
-       "gauss": "Al derecho y al revés",
+       "progresiones": "Tres términos en progresión",
+       "suma-parcial": "La suma hasta el lugar n",
        "telescopica": "Lo de en medio se cancela",
+       "limite": "Hacia dónde va una sucesión",
+       "recurrencia": "Cada término sale del anterior",
        "serie-geometrica": "La suma infinita es un límite"
       },
-      "terminos": 24
+      "terminos": 44
      }
     },
     {
@@ -8277,7 +8279,7 @@
        "relaciones": "Unir las ideas con su relación",
        "sintesis": "Sintetizar sin borrar voces"
       },
-      "terminos": 37
+      "terminos": 36
      }
     },
     {
@@ -8417,7 +8419,7 @@
        "alcance": "Todos, algunos, ninguno",
        "idea-principal": "Chocar con la idea principal"
       },
-      "terminos": 32
+      "terminos": 33
      }
     },
     {
@@ -8461,7 +8463,7 @@
        "mundos-posibles": "Qué queda en otro mundo",
        "criterio-del-autor": "Lo que el autor aprobaría"
       },
-      "terminos": 31
+      "terminos": 30
      }
     },
     {
@@ -8508,7 +8510,7 @@
        "cuestion-y-posturas": "Dos autores, una cuestión",
        "tesis-antitesis-sintesis": "Tesis, antítesis y síntesis"
       },
-      "terminos": 28
+      "terminos": 27
      }
     },
     {
@@ -8571,19 +8573,22 @@
       "razonamiento-verbal.tipologia-textual"
      ],
      "plantillas": [
+      "textos-filosoficos-y-cientificos",
       "textos-filosoficos-cientificos"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/textos-filosoficos-y-cientificos.js",
       "requiere": [
-       "/nucleo/kit/piezas/rv-texto.js"
+       "/nucleo/kit/piezas/rv-soporte.js"
       ],
-      "ideas": 2,
+      "ideas": 4,
       "titulos": {
-       "texto-cientifico": "Dato, método, explicación y límite",
-       "texto-filosofico": "Pregunta, término, tesis y objeción"
+       "texto-cientifico": "Lo observado y lo propuesto",
+       "metodo": "La comparación decide",
+       "texto-filosofico": "El sentido que fija el autor",
+       "contraejemplo": "El caso que pone a prueba"
       },
-      "terminos": 28
+      "terminos": 34
      }
     },
     {
@@ -8607,23 +8612,28 @@
      "potencial_visual": "bajo",
      "grado": 3,
      "requiere": [
-      "razonamiento-verbal.tema-e-idea-principal"
+      "razonamiento-verbal.tema-e-idea-principal",
+      "razonamiento-verbal.sentido-contextual",
+      "razonamiento-verbal.inferencias"
      ],
      "plantillas": [
+      "ingles-por-idea",
       "lectura-ingles"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/lectura-en-ingles.js",
       "requiere": [
-       "/nucleo/kit/piezas/rv-texto.js"
+       "/nucleo/kit/piezas/rv-soporte.js"
       ],
-      "ideas": 3,
+      "ideas": 5,
       "titulos": {
-       "palabras-que-enganan": "Palabras que engañan",
-       "main-idea": "Main idea y summary",
-       "stated-or-not": "Dicho, contradicho o no dicho"
+       "palabras-que-enganan": "La palabra en su oración",
+       "palabras-pequenas": "Las palabras pequeñas",
+       "main-idea": "Main idea, title y purpose",
+       "stated-or-not": "True, false o not stated",
+       "infer": "Lo que el texto sugiere"
       },
-      "terminos": 25
+      "terminos": 39
      }
     }
    ]
@@ -10321,8 +10331,7 @@
    "estado": "borrador",
    "version": "0.1.0",
    "unidades": [
-    "algebra.exponenciales-y-logaritmos",
-    "algebra.tipos-de-funciones-e-inversa"
+    "algebra.exponenciales-y-logaritmos"
    ],
    "url": "/plantillas/exponenciales-logaritmos/index.html",
    "papel": "/plantillas/exponenciales-logaritmos/papel.json",
@@ -10856,7 +10865,6 @@
    "version": "0.2.0",
    "unidades": [
     "algebra.funciones",
-    "algebra.tipos-de-funciones-e-inversa",
     "algebra.exponenciales-y-logaritmos"
    ],
    "url": "#/practica/funciones-dominio-rango",
@@ -11480,6 +11488,7 @@
     "/plantillas/grafica-perillas/papel.json"
    ],
    "rehacer": [
+    "algebra.tipos-de-funciones-e-inversa",
     "algebra.inecuaciones",
     "algebra.valor-absoluto-y-radicales"
    ]
@@ -11660,6 +11669,29 @@
    "archivos": [
     "/plantillas/inferencias/generador.js",
     "/plantillas/inferencias/papel.json"
+   ]
+  },
+  "ingles-por-idea": {
+   "id": "ingles-por-idea",
+   "titulo": "Inglés por idea: la palabra en su oración, las palabras pequeñas, main idea, true o not stated, y lo que el texto sugiere",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-verbal.lectura-en-ingles"
+   ],
+   "url": "#/practica/ingles-por-idea",
+   "ideas": [
+    "palabras-que-enganan",
+    "palabras-pequenas",
+    "main-idea",
+    "stated-or-not",
+    "infer"
+   ],
+   "papel": "/plantillas/ingles-por-idea/papel.json",
+   "archivos": [
+    "/plantillas/ingles-por-idea/generador.js",
+    "/plantillas/ingles-por-idea/papel.json"
    ]
   },
   "interes": {
@@ -14220,7 +14252,32 @@
    ],
    "rehacer": [
     "razonamiento-matematico.razonamiento-inductivo",
-    "aritmetica.sucesiones-y-series"
+    "aritmetica.sucesiones-y-series",
+    "algebra.sucesiones-y-series"
+   ]
+  },
+  "sucesiones-practica": {
+   "id": "sucesiones-practica",
+   "titulo": "Sucesiones y series",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "algebra.sucesiones-y-series"
+   ],
+   "url": "#/practica/sucesiones-practica",
+   "ideas": [
+    "progresiones",
+    "suma-parcial",
+    "telescopica",
+    "limite",
+    "recurrencia",
+    "serie-geometrica"
+   ],
+   "papel": "/plantillas/sucesiones-practica/papel.json",
+   "archivos": [
+    "/plantillas/sucesiones-practica/generador.js",
+    "/plantillas/sucesiones-practica/papel.json"
    ]
   },
   "sucesiones-series": {
@@ -14532,6 +14589,28 @@
     "/plantillas/textos-filosoficos-cientificos/papel.json"
    ]
   },
+  "textos-filosoficos-y-cientificos": {
+   "id": "textos-filosoficos-y-cientificos",
+   "titulo": "Textos filosóficos y científicos: lo observado y lo propuesto, la comparación, el sentido del autor y el contraejemplo",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-verbal.textos-filosoficos-y-cientificos"
+   ],
+   "url": "#/practica/textos-filosoficos-y-cientificos",
+   "ideas": [
+    "texto-cientifico",
+    "metodo",
+    "texto-filosofico",
+    "contraejemplo"
+   ],
+   "papel": "/plantillas/textos-filosoficos-y-cientificos/papel.json",
+   "archivos": [
+    "/plantillas/textos-filosoficos-y-cientificos/generador.js",
+    "/plantillas/textos-filosoficos-y-cientificos/papel.json"
+   ]
+  },
   "tipologia-textual": {
    "id": "tipologia-textual",
    "titulo": "¿Qué clase de texto es?",
@@ -14579,6 +14658,29 @@
    "archivos": [
     "/plantillas/tipos-de-texto/generador.js",
     "/plantillas/tipos-de-texto/papel.json"
+   ]
+  },
+  "tipos-funciones-practica": {
+   "id": "tipos-funciones-practica",
+   "titulo": "Tipos de funciones e inversa",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "algebra.tipos-de-funciones-e-inversa"
+   ],
+   "url": "#/practica/tipos-funciones-practica",
+   "ideas": [
+    "paridad",
+    "monotona",
+    "inyectiva",
+    "inversa",
+    "modelacion"
+   ],
+   "papel": "/plantillas/tipos-funciones-practica/papel.json",
+   "archivos": [
+    "/plantillas/tipos-funciones-practica/generador.js",
+    "/plantillas/tipos-funciones-practica/papel.json"
    ]
   },
   "tiro-parabolico": {
