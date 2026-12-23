@@ -134,7 +134,7 @@ const CLAVE = {
   'Book exchange': 'once a month', // «the last Saturday of each month»
   'My hen laid six eggs this week.': 'share some of her eggs',
   'Bus timetable': 'only window 3 sells',
-  'Science project': 'kept one plant away from light',
+  'Science project': 'One cup stayed away from the light',
   // Idea 5: lo que el texto sugiere
   'Note from Mom': 'not be home at lunchtime',
   'I finished my homework at midnight.': 'sleepy',
@@ -144,10 +144,10 @@ const CLAVE = {
   'Bakery hours': 'bakes bread twice a day',
   'Who has a ladder?': 'get his cat down',
   'Field trip list': 'mostly outdoors',
-  'I am at the market.': 'make soup',
+  'I am at the market.': 'buying things for a soup',
   'Library quiet zone': 'bother readers',
   'My mom bought me new football shoes.': 'bad condition',
-  'Mensaje de Nelly': 'miss practice',
+  'Mensaje de Nelly': 'practice is after school',
   'Snack sale': 'need money',
   'Mensaje de Jorge': 'no electricity',
   'Exam day': 'nobody arriving at 7:45', // 7:45 es después de 7:30
@@ -157,10 +157,10 @@ const CLAVE = {
   'Garden note': 'grew during',
   'Mensaje de Marco': 'very cold this morning',
   'The coach called my name for the final.': 'chose daniela to play',
-  'Closed for repairs': 'other bathrooms',
+  'Closed for repairs': 'another bathroom',
   'I have been waiting for the combi for forty minutes.': 'starts soon',
   'Our new teacher': 'talk with quechua speakers',
-  'Lost wallet': 'was honest',
+  'Lost wallet': 'acted honestly',
 };
 // El nombre del texto: el título de su hoja (en la hoja del simulacro, después de «lugar ·»); un chat no lleva título.
 const firma = d => { const h = d.hojas[0]; return d.soporte === 'simulacro' ? h.titulo.split(' · ').slice(1).join(' · ') : (h.titulo || h.oraciones[0].t); };
@@ -444,4 +444,15 @@ test('lector: «retired» no basta para «does not fish anymore»; ninguna opci�
   assert.ok(!/does not fish anymore/.test(visible));
   assert.ok(!/big final/.test(visible));
   assert.ok(!/staying with us every week/.test(visible), '«us» no tiene a quién referirse en una opción');
+});
+
+// 23 dic (segunda auditoría de la etapa 19, auditor independiente). Cada prueba falla con la versión anterior.
+const VISIBLE2 = () => [...opcionesTodas().map(o => o.texto), ...TODOS.flatMap(x => x.ops || [])].join(' | ');
+test('auditoría 2: la correcta no dice más que el texto (un baño, no varios; comprar para la sopa; el vaso, no la planta; sin «today»)', () => {
+  const v = VISIBLE2();
+  assert.ok(!/other bathrooms/.test(v), 'el aviso nombra un solo baño más: «the one on the first floor»');
+  assert.ok(!/Gloria is going to make soup/.test(v), 'el mensaje no dice quién cocina');
+  assert.ok(!/kept one plant/.test(v), 'el texto habla de vasos con frijoles, no de plantas');
+  assert.ok(!/miss practice today/.test(v), '«today» no está en el mensaje, y faltar ya está dicho: no se infiere');
+  assert.ok(!/honest with the wallet/.test(v), 'inglés: «acted honestly»');
 });

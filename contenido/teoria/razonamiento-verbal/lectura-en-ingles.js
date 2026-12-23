@@ -1310,7 +1310,7 @@
     Q(D('Science project', ['cuaderno', 'Cuaderno de ciencias de 3.º', 'Jhon', 'su profesora'], [
       'We planted beans in two cups.',
       'One cup was near the window and the other was in a dark box.',
-    ]), null, 'A box kept one plant away from light', 'la oración 2 dice que el otro vaso estaba en una caja oscura: con otras palabras, la caja lo dejó sin luz.', [
+    ]), null, 'One cup stayed away from the light', 'la oración 2 dice que el otro vaso estaba en una caja oscura: con otras palabras, un vaso se quedó sin luz.', [
       ['con', 'Both cups were in the dark box', 'la oración 2 dice que solo uno estaba en la caja oscura.'],
       ['nd', 'The beans in the box died', 'el texto no dice qué pasó con las plantas.'],
       ['mun', 'Beans in a cup need water to grow', 'es algo que uno sabe; el texto no habla de agua.'],
@@ -1587,7 +1587,7 @@
     Q(D('Closed for repairs', ['puerta', 'Puerta del baño del segundo piso', 'la dirección', 'los alumnos'], [
       'This bathroom is closed for repairs.',
       'Please use the one on the first floor.',
-    ]), null, 'The school has other bathrooms', '«use the one on the first floor» da a entender que hay otro baño, en el primer piso.', [
+    ]), null, 'The school has another bathroom', '«use the one on the first floor» da a entender que hay otro baño, en el primer piso.', [
       ['cau', 'A student broke the bathroom', 'el aviso no dice quién lo dañó.'],
       ['alc', 'Every bathroom in the school is closed', 'el aviso manda usar el del primer piso.'],
       ['ext', 'The repairs will take one month', 'el aviso no dice cuánto durarán.'],
@@ -1612,7 +1612,7 @@
       'A woman found a wallet near stand 12.',
       'She gave it to the market office.',
       'The owner can ask for it there.',
-    ]), null, 'The woman was honest with the wallet', 'si la entregó a la oficina del mercado, no se la quedó: actuó con honradez.', [
+    ]), null, 'The woman acted honestly', 'si la entregó a la oficina del mercado, no se la quedó: actuó con honradez.', [
       ['ext', 'The wallet had a lot of money', 'el aviso no dice qué tenía la billetera.'],
       ['cau', 'She returned it to get a reward', 'el aviso no da su motivo.'],
       ['con', 'The owner already has the wallet from the office', 'la oración 3 dice que el dueño todavía puede ir a pedirla.'],
@@ -1672,7 +1672,7 @@
     Q(D('Mensaje de Gloria', ['mensaje', 'Chat de la familia', 'Gloria'], [
       'I am at the market.',
       'Do we need anything else for the soup?',
-    ]), null, 'Gloria is going to make soup', 'si pregunta qué más falta para la sopa, la van a preparar.', [
+    ]), null, 'Gloria is buying things for a soup', 'si está en el mercado y pregunta qué más falta para la sopa, está comprando lo que la sopa lleva.', [
       ['con', 'Gloria is at home now', 'la oración 1 dice que está en el mercado.'],
       ['mun', 'Soup is the family\'s favorite meal', 'el mensaje no dice qué les gusta más.'],
     ]),
@@ -1695,7 +1695,7 @@
     Q(D('Mensaje de Nelly', ['mensaje', 'Chat de 5.º B', 'Nelly'], [
       'My grandmother is in the hospital.',
       'I will visit her after school, so I can\'t come to practice.',
-    ]), null, 'Nelly will miss practice today', 'si después de clases va a visitar a su abuela, ese día no va al entrenamiento.', [
+    ]), null, 'Nelly\'s practice is after school', 'si la visita después de clases no la deja ir al entrenamiento, el entrenamiento también es después de clases.', [
       ['ext', 'Nelly\'s grandmother is very sick', 'el mensaje no dice qué tan grave está.'],
       ['cau', 'Her grandmother fell in the market', 'el mensaje no dice por qué está en el hospital.'],
       ['mun', 'Hospitals let visitors in only at night', 'el mensaje no habla de horarios del hospital.'],
