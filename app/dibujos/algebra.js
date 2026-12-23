@@ -13,7 +13,7 @@ D.registrar('algebra', {
   // Un intervalo es un trozo de la recta: un extremo entra y el otro no.
   'algebra.numeros-reales': P =>
     recta(P, 66) + P.ac('M44 66H116') + P.c(44, 66, 7, 'tn') + P.c(116, 66, 7, 'b')
-    + P.t(44, 98, 'a', 18) + P.t(116, 98, 'b', 18) + P.t(44, 44, '[', 26) + P.t(116, 44, ')', 26),
+    + P.t(44, 98, 'a', 18) + P.t(116, 98, 'b', 18) + P.t(44, 44, '[', 26) + P.t(116, 44, '⟩', 26),
   // Una hoja doblada tres veces: 2³ = 8 capas; el exponente cuenta los dobleces (17 nov, al partir la unidad).
   'algebra.exponentes-y-productos-notables': P => {
     let r = P.r(16, 22, 50, 72, 'b', 2) + P.r(16, 22, 25, 18, 'a', 2);

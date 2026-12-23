@@ -4,6 +4,7 @@
   "problemas": [
     {
       "id": "p1",
+      "unidades": ["razonamiento-matematico.trazos-y-perimetros"],
       "nivel": "básico",
       "enunciado": "Se dibuja un rectángulo y una de sus diagonales. ¿Se puede dibujar la figura completa sin levantar el lápiz y sin pasar dos veces por la misma línea? Si se puede, ¿dónde hay que empezar?",
       "respuesta": "Sí. Hay que empezar en un extremo de la diagonal; se termina en el otro.",
@@ -17,6 +18,7 @@
     },
     {
       "id": "p2",
+      "unidades": ["razonamiento-matematico.trazos-y-perimetros"],
       "nivel": "intermedio",
       "enunciado": "Una ventana tiene 9 vidrios cuadrados iguales, en 3 filas y 3 columnas, separados por un marco de líneas rectas. ¿Cuántos trazos, como mínimo, hacen falta para dibujar todo el marco sin pasar dos veces por la misma línea?",
       "respuesta": "4 trazos.",
@@ -194,6 +196,7 @@
     },
     {
       "id": "p3",
+      "unidades": ["razonamiento-matematico.trazos-y-perimetros"],
       "nivel": "básico",
       "enunciado": "Un terreno rectangular de 6 m por 4 m está dividido en dos partes iguales por una cerca que une los puntos medios de los lados de 6 m. Un vigilante quiere caminar por todas las cercas. ¿Cuántos metros camina como mínimo si puede terminar donde quiera? ¿Y si debe volver al punto de partida?",
       "respuesta": "24 m si puede terminar donde quiera; 28 m si debe volver al inicio.",
@@ -285,6 +288,7 @@
     },
     {
       "id": "p4",
+      "unidades": ["razonamiento-matematico.trazos-y-perimetros"],
       "nivel": "intermedio",
       "enunciado": "Un parque cuadrado de 4 m de lado tiene dos senderos interiores que unen los puntos medios de los lados opuestos y se cruzan en el centro. Un jardinero debe pasar por todos los senderos y por todo el borde. ¿Cuántos metros camina como mínimo si puede terminar donde quiera?",
       "respuesta": "28 m.",
@@ -363,6 +367,7 @@
     },
     {
       "id": "p5",
+      "unidades": ["razonamiento-matematico.trazos-y-perimetros"],
       "nivel": "básico",
       "enunciado": "Una figura tiene forma de escalera con 5 escalones. Su base mide 10 m y su lado vertical más alto, 7 m. Todos los ángulos son rectos y no tiene entrantes. ¿Cuál es su perímetro?",
       "respuesta": "34 m.",
@@ -420,6 +425,7 @@
     },
     {
       "id": "p6",
+      "unidades": ["razonamiento-matematico.trazos-y-perimetros"],
       "nivel": "intermedio",
       "enunciado": "A una plancha rectangular de 12 cm por 5 cm se le corta, en el borde de arriba, un entrante rectangular de 4 cm de ancho y 3 cm de hondo. ¿Cuál es el perímetro de la plancha que queda?",
       "respuesta": "40 cm.",
@@ -477,6 +483,7 @@
     },
     {
       "id": "p7",
+      "unidades": ["razonamiento-matematico.trazos-y-perimetros"],
       "nivel": "intermedio",
       "enunciado": "Sobre un segmento de 20 cm se dibuja, hacia arriba, un semicírculo que lo tiene como diámetro. Hacia abajo se dibujan 4 semicírculos iguales, uno al lado del otro, que cubren el mismo segmento. ¿Cuál es el perímetro de la figura que forman los arcos?",
       "respuesta": "20π cm (unos 62,8 cm).",
@@ -529,6 +536,7 @@
     },
     {
       "id": "p8",
+      "unidades": ["razonamiento-matematico.rutas-y-visualizacion-espacial"],
       "nivel": "básico",
       "enunciado": "Para ir de su casa al colegio, Rosa camina 5 cuadras hacia el este y 2 cuadras hacia el norte por un plano de calles en cuadrícula, sin retroceder nunca. ¿Cuántos caminos distintos de la menor longitud puede seguir?",
       "respuesta": "21 caminos.",
@@ -590,6 +598,7 @@
     },
     {
       "id": "p9",
+      "unidades": ["razonamiento-matematico.rutas-y-visualizacion-espacial"],
       "nivel": "avanzado",
       "enunciado": "En un plano de 4 cuadras hacia el este y 2 hacia el norte se cierra por obras el cruce que está a 2 cuadras al este y 1 al norte de la salida. ¿Cuántos caminos de la menor longitud quedan para ir de una esquina a la opuesta?",
       "respuesta": "6 caminos.",
@@ -642,6 +651,7 @@
     },
     {
       "id": "p10",
+      "unidades": ["razonamiento-matematico.rutas-y-visualizacion-espacial"],
       "nivel": "avanzado",
       "enunciado": "Una caja cerrada mide 12 cm de largo, 5 cm de ancho y 4 cm de alto. Una hormiga está en una esquina de abajo y quiere llegar a la esquina de arriba más alejada caminando por la superficie. ¿Cuál es la menor distancia que recorre?",
       "respuesta": "15 cm.",

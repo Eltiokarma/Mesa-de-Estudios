@@ -4,6 +4,7 @@
   "problemas": [
     {
       "id": "p1",
+      "unidades": ["razonamiento-matematico.rutas-y-visualizacion-espacial"],
       "nivel": "avanzado",
       "enunciado": "Con 8 cubitos de alambre se arma un cubo de 2 × 2 × 2, pero se saca el cubito de arriba que está adelante a la derecha. Una hormiga va de la esquina de abajo, adelante a la izquierda, a la esquina de arriba, atrás a la derecha, y solo avanza (derecha, fondo o arriba). ¿Cuántas rutas tiene?",
       "respuesta": "84 rutas.",
@@ -454,6 +455,7 @@
     },
     {
       "id": "p2",
+      "unidades": ["razonamiento-matematico.rutas-y-visualizacion-espacial"],
       "nivel": "intermedio",
       "enunciado": "Una pirámide de base cuadrada está hecha con hilos: los 4 lados de la base y las 4 aristas que suben a la punta. Una araña va de una esquina de la base a la punta sin pasar dos veces por el mismo punto. ¿Cuántas rutas distintas puede seguir?",
       "respuesta": "7 rutas.",
@@ -543,6 +545,7 @@
     },
     {
       "id": "p3",
+      "unidades": ["razonamiento-matematico.rutas-y-visualizacion-espacial"],
       "nivel": "intermedio",
       "enunciado": "Un adorno de alambre tiene una circunferencia y un hexágono regular inscrito en ella: entre cada dos vértices vecinos hay un lado recto y un arco. Se va de un vértice al opuesto sin pasar dos veces por el mismo punto. ¿Cuántas rutas hay? Da la suma de las cifras del total.",
       "respuesta": "16 rutas; la suma de cifras es 7.",
@@ -633,6 +636,7 @@
     },
     {
       "id": "p4",
+      "unidades": ["razonamiento-matematico.rutas-y-visualizacion-espacial"],
       "nivel": "básico",
       "enunciado": "Una pirámide de base cuadrada ABCD está hecha con hilos: los 4 lados de la base y las 4 aristas que suben a la punta V. Una araña va de A a B, la esquina vecina, pasando exactamente una vez por cada uno de los 5 puntos (A, B, C, D y V). ¿Cuántas rutas puede seguir?",
       "respuesta": "3 rutas.",
@@ -730,6 +734,7 @@
     },
     {
       "id": "p5",
+      "unidades": ["razonamiento-matematico.rutas-y-visualizacion-espacial"],
       "nivel": "intermedio",
       "enunciado": "Una reja tiene 5 cuadraditos en una fila. Se va de la esquina de abajo a la izquierda a la de arriba a la derecha por las líneas de la reja, en cualquier dirección pero sin pasar dos veces por el mismo punto. ¿Cuántas rutas hay? (Prueba con 1, 2 y 3 cuadraditos.)",
       "respuesta": "32 rutas.",
@@ -801,6 +806,7 @@
     },
     {
       "id": "p6",
+      "unidades": ["razonamiento-matematico.rutas-y-visualizacion-espacial"],
       "nivel": "intermedio",
       "enunciado": "Un tubo mide 10 cm de alto y su contorno mide 8 cm. Una cinta sale de un punto del borde de abajo, da 3 vueltas al tubo y llega al punto del borde de arriba que está justo encima. ¿Cuánto mide como mínimo la cinta?",
       "respuesta": "26 cm.",
@@ -867,6 +873,7 @@
     },
     {
       "id": "p7",
+      "unidades": ["razonamiento-matematico.rutas-y-visualizacion-espacial"],
       "nivel": "avanzado",
       "enunciado": "Un vaso sin tapa tiene un contorno de 16 cm. Una hormiga está por fuera, 2 cm debajo del borde. Por dentro, del lado opuesto, hay una gota de miel 4 cm debajo del borde. ¿Cuánto mide el camino más corto de la hormiga a la miel?",
       "respuesta": "10 cm.",
@@ -934,6 +941,7 @@
     },
     {
       "id": "p8",
+      "unidades": ["razonamiento-matematico.rutas-y-visualizacion-espacial"],
       "nivel": "avanzado",
       "enunciado": "Un tarro cerrado con tapa mide 5 cm de radio y 6 cm de alto. Una hormiga camina por fuera, desde un punto del borde de abajo hasta el punto del borde de arriba diametralmente opuesto. Compara dos caminos: subir derecho y cruzar la tapa por el diámetro, o dar media vuelta por el costado subiendo en diagonal. ¿Cuál es más corto y cuánto mide?",
       "respuesta": "Por la tapa: 16 cm (por el costado mide √(36 + 25π²) ≈ 16,8 cm).",
@@ -973,6 +981,7 @@
     },
     {
       "id": "p9",
+      "unidades": ["razonamiento-matematico.rutas-y-visualizacion-espacial"],
       "nivel": "avanzado",
       "enunciado": "Dos latas iguales, de 2 cm de radio y 6 cm de alto, están paradas y se tocan a lo largo de una recta. Una hormiga sale del borde de abajo de la primera lata, del lado opuesto al contacto, y llega al borde de arriba de la segunda, también del lado opuesto. ¿Cuánto mide su camino más corto?",
       "respuesta": "2√(9 + 4π²) cm (unos 13,9 cm).",
@@ -1037,6 +1046,7 @@
     },
     {
       "id": "p10",
+      "unidades": ["razonamiento-matematico.rutas-y-visualizacion-espacial"],
       "nivel": "avanzado",
       "enunciado": "Un tronco de pirámide de alambre tiene una base de abajo cuadrada de 6 cm de lado, una de arriba de 2 cm de lado y cuatro aristas laterales de 5 cm. Una hormiga va de una esquina de abajo a la esquina de arriba más alejada sin pasar dos veces por el mismo alambre. ¿Cuál es el recorrido más largo que puede hacer?",
       "respuesta": "39 cm.",

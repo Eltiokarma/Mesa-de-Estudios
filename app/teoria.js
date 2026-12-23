@@ -1466,6 +1466,7 @@
       requestAnimationFrame(() => { if (!raizL.isConnected || matchMedia(ANCHA_LAB).matches) return;
         const y = raizL.getBoundingClientRect().top + scrollY - 6; if (y > 40) scrollTo(0, y); });
       if (casoPedido) diceL.textContent = `Tu caso «${casoPedido.nombre}» está como lo dejaste.`;
+      if (casoPedido && !mesaPedida) diceL.textContent = `La mesa de tu caso «${casoPedido.nombre}» cambió. Sigue guardado en tu perfil.`;   // sin mesa no se abrió nada
     }
 
     // El juego: controles con − y +, barra y opciones; manijas sobre la figura; lectura en vivo; casos distintos probados.

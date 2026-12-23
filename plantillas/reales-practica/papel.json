@@ -1,0 +1,87 @@
+{
+  "titulo": "Números reales e intervalos: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Los números x cumplen −4 < x ≤ −2. ¿Qué intervalo forman? Datos: Con [ o ] el extremo entra en el intervalo; con ⟨ o ⟩, no entra. Alternativas: A) ⟨−4; +∞⟩   B) [−4; −2⟩   C) ⟨−4; −2]   D) ⟨−4; −2⟩   E) [−4; −2]",
+      "respuesta": "C) ⟨−4; −2]",
+      "pasos": [
+        "El −4 no entra: ⟨; el −2 entra: ].",
+        "x ∈ ⟨−4; −2]."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Los intervalos son A = [−5; 1⟩ y B = ⟨−1; 5⟩. ¿Cuánto es A ∩ B? Datos: A ∩ B: los números que están en A y en B a la vez. Con [ o ] el extremo entra en el intervalo; con ⟨ o ⟩, no entra. Alternativas: A) [−1; 1]   B) ⟨−1; 5⟩   C) [−5; 5⟩   D) ⟨−1; 1⟩   E) [−5; 1⟩",
+      "respuesta": "D) ⟨−1; 1⟩",
+      "pasos": [
+        "Lo común; cada extremo entra si está en A y en B.",
+        "A ∩ B = ⟨−1; 1⟩."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "El número x está en [−2; 0]. ¿En qué intervalo está 4x − 8? Datos: Si x está en un intervalo, kx + m está entre los valores que toma en los extremos. Multiplicar los dos lados por un positivo conserva el sentido de la desigualdad. Alternativas: A) [−16; −8]   B) [−8; 0]   C) ⟨−16; −8⟩   D) [−16; 0]",
+      "respuesta": "A) [−16; −8]",
+      "pasos": [
+        "En x = −2 vale −16, y en x = 0 vale −8.",
+        "4x − 8 ∈ [−16; −8]."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Los números son 4,5; −3; −1,5; −2. ¿Cuál es el menor? Datos: En la recta numérica, el menor de dos números queda a la izquierda. Alternativas: A) 4,5   B) −1,5   C) −3   D) −2",
+      "respuesta": "C) −3",
+      "pasos": [
+        "En la recta, el que queda más a la izquierda es −3; entre dos negativos, el más alejado del 0 es el menor.",
+        "El menor es −3."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "El conjunto es S = ⟨−3; 1⟩ ∪ {3}. ¿Cuál es su supremo? Datos: Una cota superior de S es un número que ningún elemento de S supera. El supremo de S es la menor de sus cotas superiores; si pertenece a S, es su máximo. Alternativas: A) 2   B) 3   C) 4   D) 1   E) −3",
+      "respuesta": "B) 3",
+      "pasos": [
+        "El elemento más a la derecha llega hasta 3; las cotas superiores empiezan ahí, esté o no en S.",
+        "sup S = 3."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "El número x está en ⟨−4; 0⟩. ¿En qué intervalo está −2x − 1? Datos: Si x está en un intervalo, kx + m está entre los valores que toma en los extremos. Multiplicar los dos lados por un negativo invierte el sentido: < pasa a >. Alternativas: A) ⟨0; 8⟩   B) ⟨−9; −1⟩   C) ⟨−5; −1⟩   D) ⟨−1; 7⟩",
+      "respuesta": "D) ⟨−1; 7⟩",
+      "pasos": [
+        "En x = −4 vale 7, y en x = 0 vale −1; con k negativo, los extremos se dan vuelta con sus corchetes.",
+        "−2x − 1 ∈ ⟨−1; 7⟩."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "El intervalo es ⟨−6; −3]. ¿Cuánto suman los números enteros que tiene? Datos: Con [ o ] el extremo entra en el intervalo; con ⟨ o ⟩, no entra. Los enteros son …, −2, −1, 0, 1, 2, …. Alternativas: A) −9   B) −18   C) 3   D) 0   E) −12",
+      "respuesta": "E) −12",
+      "pasos": [
+        "Los enteros van del −5 al −3: −5, −4 y −3.",
+        "La suma es −12."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Los intervalos son A = ⟨−5; −1] y B = [−4; 4]. ¿Cuánto es (A ∩ B)′? Datos: A ∩ B: los números que están en A y en B a la vez. A′: los números reales que no están en A. ∞ no es un número, así que el lado del infinito va siempre con ⟨ o con ⟩. Alternativas: A) ⟨−∞; −4⟩ ∪ ⟨−1; +∞⟩   B) [−∞; −4⟩ ∪ ⟨−1; +∞]   C) ⟨−∞; −5] ∪ ⟨4; +∞⟩   D) [−4; −1]",
+      "respuesta": "A) ⟨−∞; −4⟩ ∪ ⟨−1; +∞⟩",
+      "pasos": [
+        "A ∩ B = [−4; −1]. El complemento son los dos tramos de afuera, y cada extremo cambia de corchete.",
+        "(A ∩ B)′ = ⟨−∞; −4⟩ ∪ ⟨−1; +∞⟩."
+      ]
+    }
+  ]
+}
