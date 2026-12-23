@@ -523,3 +523,8 @@ test('casos guardados: lo que se guardó en `palabras` y en `stated` cae en mesa
   assert.equal(pal.opciones.find(o => o.valor === mud('a')).texto, 'Actually');
   assert.equal(pal.opciones.find(o => o.valor === mud('b')).texto, 'library');
 });
+test('auditoría 2: la historia solo trae la fecha cotejada (2001, ficha del libro en archive.org) y su fuente es la que se abrió', () => {
+  assert.match(def.historia.texto, /En 2001, el Consejo de Europa/);
+  assert.deepEqual(def.historia.texto.match(/\b(1[5-9]|20)\d\d\b/g), ['2001'], 'ninguna otra fecha sin cotejar');
+  assert.match(def.historia.fuente.url, /^https:\/\/archive\.org\/details\/commoneuropeanfr0000unse$/);
+});

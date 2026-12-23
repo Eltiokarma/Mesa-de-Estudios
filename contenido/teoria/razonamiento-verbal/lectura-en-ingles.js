@@ -1917,9 +1917,9 @@
     letras: {},
     requiere: ['/nucleo/kit/piezas/rv-soporte.js'],
     historia: {
-      texto: 'En 2001, el Consejo de Europa publicó el Marco común europeo de referencia para las lenguas. Describe lo que una persona puede hacer con un idioma, no solo qué gramática sabe, y en 2020 se amplió. Entender la idea de un aviso y ubicar un dato son tareas distintas.',
+      texto: 'En 2001, el Consejo de Europa publicó el Marco común europeo de referencia para las lenguas. Describe lo que una persona puede hacer con un idioma, no solo qué gramática sabe, y después se amplió con descriptores nuevos. Entender la idea de un aviso y ubicar un dato son tareas distintas.',
       pregunta: '¿Entender cada palabra es entender el texto?',
-      fuente: { titulo: 'Consejo de Europa: Marco común europeo de referencia para las lenguas (2001) y su volumen complementario (2020)', url: 'https://www.coe.int/en/web/common-european-framework-reference-languages' },
+      fuente: { titulo: 'Council of Europe: Common European Framework of Reference for Languages: Learning, Teaching, Assessment (Cambridge University Press, 2001)', url: 'https://archive.org/details/commoneuropeanfr0000unse' },
     },
     glosario: [...G_1, ...G_2, ...G_3, ...G_4, ...G_5],
     laboratorio: [
