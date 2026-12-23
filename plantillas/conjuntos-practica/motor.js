@@ -653,6 +653,7 @@
   // =====================================================================================================================
   // ---- Idea 6: pares ordenados y producto cartesiano ----
   const PLATOS = ['arroz', 'sopa', 'ceviche', 'lentejas', 'tallarín', 'cau cau'], BEBIDAS = ['chicha', 'agua', 'emoliente', 'limonada', 'refresco', 'té'];
+  const enLista3 = xs => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} o ${xs[xs.length - 1]}` : xs[0]);
   function pares(rng, banco) {
     if (rng.moneda()) {
       const A = orden(rng.barajar(Array.from({ length: 9 }, (_, i) => i + (banco === 'resuelve' ? 1 : 2))).slice(0, rng.entero(2, 4)));
@@ -673,7 +674,9 @@
         cand('CJX-DOS-DE-A', otrosA[0], otrosA[1] !== undefined ? otrosA[1] : a, 'Bien empezar con un elemento de A.'),
       ];
       return {
-        enunciado: ['Sean ', LA(), ` = ${llaves(A)} y `, LB(), ` = ${llaves(B)}.`], pregunta: ['¿Cuál de estos pares pertenece a ', LA(), ' × ', LB(), '?'],
+        // En «Así se resuelve» no hay alternativas a la vista: la pregunta trae los tres pares entre los que se elige.
+        enunciado: ['Sean ', LA(), ` = ${llaves(A)} y `, LB(), ` = ${llaves(B)}.`],
+        pregunta: ['¿Cuál de estos pares pertenece a ', LA(), ' × ', LB(), ...(banco === 'resuelve' ? [`: ${enLista3([c, ...errores.filter(Boolean).slice(0, 2).map(e => e.texto)].sort())}?`] : ['?'])],
         datos: [D.prod], correcta: c, clave: c, errores,
         pasos: [paso('pide', ['Piden un par de ', LA(), ' × ', LB(), '.']), paso('datos', ['Primer lugar: un elemento de ', LA(), '. Segundo lugar: uno de ', LB(), '.']),
           paso('regla', [D.prod]), paso('cuentas', [`${a} ∈ `, LA(), ` y ${b} ∈ `, LB(), '.'], [R(c), ' ∈ ', LA(), ' × ', LB()]),

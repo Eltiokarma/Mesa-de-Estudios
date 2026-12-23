@@ -248,6 +248,12 @@ test('pares: salen las dos formas, y en «pertenece» solo la correcta está en 
     const p = M.construir('pares', M.crear(`cartesiano|${b}|${s}`), b), d = p._datos;
     cuenta[d.forma]++;
     if (d.forma !== 'pertenece') continue;
+    // En el banco resuelto la pregunta trae los pares entre los que se elige: uno solo de ellos está en A × B.
+    if (b === 'resuelve') {
+      const lista = [...plano(p.pregunta).matchAll(/\((\d+); (\d+)\)/g)].map(m => [+m[1], +m[2]]);
+      assert.equal(lista.length, 3, plano(p.pregunta));
+      assert.equal(lista.filter(([x, y]) => d.A.includes(x) && d.B.includes(y)).length, 1, plano(p.pregunta));
+    } else assert.match(plano(p.pregunta), /A × B\?$/);
     const par = t => plano(t).match(/^\((\d+); (\d+)\)$/).slice(1).map(Number), en = ([x, y]) => d.A.includes(x) && d.B.includes(y);
     assert.equal(en(par(p.correcta)), true, `${b} ${s}`);
     assert.ok(p.errores.length >= 3);
