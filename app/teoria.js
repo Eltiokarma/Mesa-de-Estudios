@@ -326,7 +326,7 @@
     const altoLegible = dib => {
       if (!dib || dib.tagName === 'CANVAS') return 0;
       let px = Infinity;
-      for (const t of dib.querySelectorAll('text')) { const m = t.textContent.trim() && t.getScreenCTM(), k = m ? parseFloat(getComputedStyle(t).fontSize) * Math.abs(m.a) : 0; if (k > 1 && k < px) px = k; }
+      for (const t of dib.querySelectorAll('text')) { const m = t.textContent.trim() && t.getScreenCTM(), k = m ? parseFloat(getComputedStyle(t).fontSize) * Math.hypot(m.a, m.b) : 0; if (k > 1 && k < px) px = k; }
       return px < Infinity ? Math.ceil(dib.getBoundingClientRect().height * LETRA_MIN / px) : 0;
     };
     const pisoNav = () => { const n = document.querySelector('#nav'), r = n && n.getBoundingClientRect(); return r && r.top > innerHeight / 2 ? r.top : innerHeight; };
@@ -535,7 +535,8 @@
           t.scrollLeft = pos;
         }
       }
-      const mirar = () => { t.classList.toggle('mas-der', t.scrollLeft + t.clientWidth < t.scrollWidth - 4); t.classList.toggle('mas-izq', t.scrollLeft > 4); };
+      // El difuminado de la izquierda no va encima de la idea actual: le borraba el número.
+      const mirar = () => { const d = on ? on.offsetLeft - t.offsetLeft - t.scrollLeft : Infinity; t.classList.toggle('mas-der', t.scrollLeft + t.clientWidth < t.scrollWidth - 4); t.classList.toggle('mas-izq', t.scrollLeft > 4 && !(d > -4 && d < t.clientWidth * 0.18)); };
       mirar(); t.addEventListener('scroll', mirar, { passive: true });
     });
 

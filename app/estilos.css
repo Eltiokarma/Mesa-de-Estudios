@@ -926,6 +926,8 @@ input[type=file]{font:inherit;max-width:100%}
 .ec-rad svg{position:absolute;left:0;top:1px;width:100%;height:calc(100% - 1px);overflow:visible}
 .ec-rad path{fill:none;stroke:currentColor;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round}
 .ec-bajo{align-self:baseline;display:inline-block;border-top:2px solid currentColor;padding:4px 2px 0;line-height:1.25}
+/* En 1/√2 la raya de la raíz se pegaba a la de la fracción. */
+.ec-den .ec-raiz{margin-top:3px}
 .ec-ind{display:grid;grid-template-rows:1fr 1fr;font-size:.62em;line-height:1;margin-right:-.42em;position:relative;z-index:1}
 .ec-ind-n{grid-row:1;align-self:end;padding:0 .08em .12em 0}
 .ec-ind .ec-v{padding:0 1px}
