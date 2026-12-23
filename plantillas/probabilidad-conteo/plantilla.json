@@ -11,5 +11,6 @@
   "generador": "generador.js",
   "casos": "casos.json",
   "pruebas": "generador.test.js",
-  "papel": "papel.json"
+  "papel": "papel.json",
+  "rehacer": ["aritmetica.analisis-combinatorio"]
 }

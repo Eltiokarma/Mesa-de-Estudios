@@ -1,0 +1,87 @@
+{
+  "titulo": "Hidrocarburos: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "En CH₃–CH=CH–CH₃, cuenta los carbonos de izquierda a derecha. ¿Qué hibridación y qué ángulos tiene el tercer carbono? Datos: Cada carbono forma cuatro enlaces y cada hidrógeno, uno. Carbono con solo enlaces simples: sp³. Con un enlace doble: sp². Con un triple: sp. Ángulos entre enlaces: sp³, 109,5°; sp², 120°; sp, 180°. Alternativas: A) sp², con ángulos de 109,5°   B) sp², con ángulos de 120°   C) sp³, con ángulos de 120°   D) sp³, con ángulos de 109,5°   E) sp, con ángulos de 180°",
+      "respuesta": "B) sp², con ángulos de 120°",
+      "pasos": [
+        "El tercer carbono tiene un enlace doble. Lo que tengan sus vecinos no cambia su forma.",
+        "un enlace doble → sp², 120°"
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "La fórmula semidesarrollada de un alcano es CH₃–CH₂–CH(CH₃)–CH₂–CH₃. ¿Cuál es su fórmula molecular? Datos: Un grupo entre paréntesis cuelga del carbono que está justo antes. Cada carbono forma cuatro enlaces y cada hidrógeno, uno. Alternativas: A) C₆H₁₄   B) C₅H₁₁   C) C₅H₁₄   D) C₆H₂₄   E) C₆H₁₅",
+      "respuesta": "A) C₆H₁₄",
+      "pasos": [
+        "Hay 5 carbonos en la fila y 1 en las ramas. Los H se suman grupo por grupo.",
+        "H = 3 · 3 + 2 · 2 + 1 · 1 = 14 → C₆H₁₄"
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Estos hidrocarburos se parecen. ¿Cuál de ellos es aromático? Datos: Aromático, en estos casos: tiene un anillo de benceno, plano y con 6 electrones π repartidos. C₆H₅– es el anillo del benceno, C₆H₆, con un H menos en el carbono donde se une. Cada enlace π tiene 2 electrones. Alternativas: A) El hexa-1,3,5-trieno: CH₂=CH–CH=CH–CH=CH₂   B) El propilbenceno: C₆H₅–CH₂–CH₂–CH₃   C) El ciclohexeno: anillo de seis con un doble   D) El metilciclohexano: anillo de seis CH₂ con CH₃   E) El hexano: CH₃–CH₂–CH₂–CH₂–CH₂–CH₃",
+      "respuesta": "B) El propilbenceno: C₆H₅–CH₂–CH₂–CH₃",
+      "pasos": [
+        "Lleva C₆H₅–, un anillo de benceno. Una cadena de tres carbonos cuelga afuera y no rompe el reparto de los 6 electrones π.",
+        "C₆H₅–CH₂–CH₂–CH₃ → anillo de benceno"
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "La fórmula semidesarrollada de un hidrocarburo es CH₃–C(CH₃)₂–CH₂–CH₃. ¿Cuál es su nombre? Datos: Cadena de 3 C: prop-; de 4: but-; de 5: pent-; de 6: hex-; de 7: hept-. Ramas: –CH₃ es metil y –CH₂–CH₃ es etil. Dos metil: dimetil. La cadena se numera desde el extremo que da a las ramas los números más bajos. Alternativas: A) 2-etilbutano   B) 2,2-dimetilbutano   C) 2-dimetilbutano   D) hexano   E) 3,3-dimetilbutano",
+      "respuesta": "B) 2,2-dimetilbutano",
+      "pasos": [
+        "La fila más larga tiene 4 carbonos y solo tiene enlaces simples: termina en -ano. Con la numeración más baja, lleva dos metil en el 2.",
+        "CH₃–C(CH₃)₂–CH₂–CH₃ → 2,2-dimetilbutano"
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Entre estos compuestos, uno solo existe como cis y como trans. ¿Cuál es? Datos: Hay dos isómeros, cis y trans, si cada carbono del doble enlace lleva dos grupos distintos. Un grupo es todo lo que cuelga de ese enlace, no solo el primer átomo. Alternativas: A) CH₂Cl–CH₂Cl   B) CHCl=CHCl   C) CH₃–CH₂–CH₂–CH₃   D) CH₂=C(CH₃)–CH₂–CH₃   E) CH₃–C≡C–CH₃",
+      "respuesta": "B) CHCl=CHCl",
+      "pasos": [
+        "Tiene un enlace doble y en cada carbono del doble los dos grupos son distintos: un H y otro que no es H.",
+        "Cl ≠ H;  Cl ≠ H"
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Se hidrogenan por completo 5 mol de CH≡C–C≡CH: todos sus enlaces entre carbonos quedan simples. ¿Cuántos moles de H₂ se consumen? Datos: Cada enlace π que se abre recibe 1 molécula de H₂. Un enlace doble tiene 1 enlace π; uno triple, 2. Alternativas: A) 40 mol de H₂   B) 25 mol de H₂   C) 10 mol de H₂   D) 5 mol de H₂   E) 20 mol de H₂",
+      "respuesta": "E) 20 mol de H₂",
+      "pasos": [
+        "Cada molécula tiene 2 triples: 4 enlaces π. Recibe 4 moléculas de H₂, y hay 5 mol.",
+        "4 · 5 = 20 mol"
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "La fórmula semidesarrollada de un hidrocarburo es CH₃–CH=CH–CH₂–CH₃. ¿Cuántos enlaces σ y cuántos enlaces π tiene su molécula? Datos: Enlace simple: 1 σ. Enlace doble: 1 σ y 1 π. Enlace triple: 1 σ y 2 π. Cada carbono forma cuatro enlaces y cada hidrógeno, uno. Alternativas: A) 13 σ y 2 π   B) 14 σ y 1 π   C) 14 σ y 2 π   D) 15 σ y 0 π   E) 4 σ y 1 π",
+      "respuesta": "B) 14 σ y 1 π",
+      "pasos": [
+        "Hay 10 uniones C–H y 4 uniones entre carbonos: cada una tiene un σ. Los π salen de 1 enlace doble.",
+        "σ: 10 + 4 = 14;  π: 1"
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "El etino, C₂H₂, se quema por completo. Se tiene 1 mol. ¿Cuántos moles de O₂ se consumen? Datos: Combustión completa: todo el C pasa a CO₂ y todo el H pasa a H₂O. Cada CO₂ lleva 2 átomos de O; cada H₂O, 1; cada O₂, 2. Alternativas: A) 2 mol de O₂   B) 4 mol de O₂   C) 0,5 mol de O₂   D) 3 mol de O₂   E) 2,5 mol de O₂",
+      "respuesta": "E) 2,5 mol de O₂",
+      "pasos": [
+        "Por cada mol se forman 2 CO₂ y 1 H₂O, con 4 + 1 = 5 átomos de O. Son 2,5 O₂.",
+        "2,5 · 1 = 2,5 mol"
+      ]
+    }
+  ]
+}

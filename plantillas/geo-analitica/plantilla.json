@@ -5,6 +5,7 @@
   "unidades": [
     "geometria.geometria-analitica"
   ],
+  "rehacer": ["geometria.geometria-analitica"],
   "estado": "borrador",
   "version": "0.1.0",
   "generador": "generador.js",

@@ -13,6 +13,10 @@
     "docs/investigacion/quimica-ambiente-ideas-erroneas.md"
   ],
   "errores": {
+    "QM-ISO-POSICION": {"respaldo": "hipotesis", "describe": "Toma un isómero de posición como si fuera de función"},
+    "FO3": {"respaldo": "documentado", "describe": "Cree que basta un número parecido de átomos o un grupo distinto para ser isómeros de función"},
+    "QM-N-AMINA": {"respaldo": "hipotesis", "describe": "Llama amina a todo compuesto con NH₂ sin mirar el carbono vecino"},
+    "QM-N-NITRILO": {"respaldo": "hipotesis", "describe": "Confunde el triple enlace del nitrilo con el grupo amida"},
     "QM-MEQ-SIN-FACTOR": {"respaldo": "hipotesis", "describe": "Olvida multiplicar por la carga del ion o por cuántos iones trae cada unidad de la sal"},
     "QU1-EQ-POR-MEQ": {"respaldo": "hipotesis", "describe": "Da equivalentes donde se piden miliequivalentes: el número sale mil veces más chico"},
     "QM-MEQ-DOBLE": {"respaldo": "hipotesis", "describe": "Multiplica por la carga y además por el subíndice, aunque uno de los dos sea 1"},
@@ -2726,6 +2730,130 @@
           }
         ]
       }
+    },
+    {
+     "par": "qui-32",
+     "plantilla": "funciones-organicas-practica",
+     "unidad": "quimica.funciones-organicas",
+     "nombreUnidad": "Funciones orgánicas",
+     "mide": "Isómero de función: misma fórmula molecular y otro grupo, no otra posición ni menos hidrógenos",
+     "A": {
+      "enunciado": "¿Cuál de estos compuestos es un isómero de función de CH₃–CH₂–CH₂–OH?",
+      "datos": {
+       "x": "CH₃–CH₂–CH₂–OH",
+       "cands": [
+        "CH₃–CH(OH)–CH₃",
+        "CH₃–O–CH₂–CH₃",
+        "CH₃–CH₂–CHO"
+       ]
+      },
+      "opciones": [
+       {
+        "texto": "CH₃–CH(OH)–CH₃",
+        "clave": "CH₃–CH(OH)–CH₃",
+        "error": "QM-ISO-POSICION"
+       },
+       {
+        "texto": "CH₃–O–CH₂–CH₃",
+        "clave": "CH₃–O–CH₂–CH₃",
+        "correcta": true
+       },
+       {
+        "texto": "CH₃–CH₂–CHO",
+        "clave": "CH₃–CH₂–CHO",
+        "error": "FO3"
+       }
+      ]
+     },
+     "B": {
+      "enunciado": "¿Cuál de estos compuestos es un isómero de función de CH₃–CH₂–CH₂–CH₂–OH?",
+      "datos": {
+       "x": "CH₃–CH₂–CH₂–CH₂–OH",
+       "cands": [
+        "CH₃–CH₂–CH₂–CHO",
+        "CH₃–CH(OH)–CH₂–CH₃",
+        "CH₃–CH₂–O–CH₂–CH₃"
+       ]
+      },
+      "opciones": [
+       {
+        "texto": "CH₃–CH₂–CH₂–CHO",
+        "clave": "CH₃–CH₂–CH₂–CHO",
+        "error": "FO3"
+       },
+       {
+        "texto": "CH₃–CH(OH)–CH₂–CH₃",
+        "clave": "CH₃–CH(OH)–CH₂–CH₃",
+        "error": "QM-ISO-POSICION"
+       },
+       {
+        "texto": "CH₃–CH₂–O–CH₂–CH₃",
+        "clave": "CH₃–CH₂–O–CH₂–CH₃",
+        "correcta": true
+       }
+      ]
+     }
+    },
+    {
+     "par": "qui-33",
+     "plantilla": "funciones-organicas-practica",
+     "unidad": "quimica.funciones-organicas",
+     "nombreUnidad": "Funciones orgánicas",
+     "mide": "Amida frente a amina y nitrilo: decide el carbono unido al nitrógeno",
+     "A": {
+      "enunciado": "Un laboratorio tiene tres frascos con compuestos nitrogenados. ¿Cuál contiene una amida?",
+      "datos": {
+       "cands": [
+        "CH₃–CH₂–C≡N",
+        "CH₃–CH₂–CONH₂",
+        "CH₃–CO–CH₂–NH₂"
+       ]
+      },
+      "opciones": [
+       {
+        "texto": "CH₃–CH₂–C≡N",
+        "clave": "CH₃–CH₂–C≡N",
+        "error": "QM-N-NITRILO"
+       },
+       {
+        "texto": "CH₃–CH₂–CONH₂",
+        "clave": "CH₃–CH₂–CONH₂",
+        "correcta": true
+       },
+       {
+        "texto": "CH₃–CO–CH₂–NH₂",
+        "clave": "CH₃–CO–CH₂–NH₂",
+        "error": "QM-N-AMINA"
+       }
+      ]
+     },
+     "B": {
+      "enunciado": "En una repisa hay tres compuestos con nitrógeno. ¿Cuál de ellos es una amida?",
+      "datos": {
+       "cands": [
+        "CH₃–CO–CH₂–CH₂–NH₂",
+        "CH₃–CH₂–CH₂–C≡N",
+        "CH₃–CH₂–CH₂–CONH₂"
+       ]
+      },
+      "opciones": [
+       {
+        "texto": "CH₃–CO–CH₂–CH₂–NH₂",
+        "clave": "CH₃–CO–CH₂–CH₂–NH₂",
+        "error": "QM-N-AMINA"
+       },
+       {
+        "texto": "CH₃–CH₂–CH₂–C≡N",
+        "clave": "CH₃–CH₂–CH₂–C≡N",
+        "error": "QM-N-NITRILO"
+       },
+       {
+        "texto": "CH₃–CH₂–CH₂–CONH₂",
+        "clave": "CH₃–CH₂–CH₂–CONH₂",
+        "correcta": true
+       }
+      ]
+     }
     }
   ]
 }

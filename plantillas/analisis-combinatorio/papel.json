@@ -1,0 +1,117 @@
+{
+  "titulo": "Análisis combinatorio: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Armado desde el generador del módulo con una semilla por problema (gen.generar(«papel-<idea>-<n>», { idea })), para que cada idea de la unidad tenga papel (tanda B2, 23 dic 2026).",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Un número de baile lleva una canción y un solo vestuario, de costa o de sierra. Hay 6 canciones, 2 vestuarios de costa y 4 vestuarios de sierra. ¿Cuántos números de baile distintos puede haber? Datos: Etapas seguidas: se multiplican. Una sola elección entre grupos separados: se suman. Alternativas: A) 16 números de baile   B) 24 números de baile   C) 36 números de baile   D) 48 números de baile   E) 12 números de baile",
+      "respuesta": "C) 36 números de baile",
+      "pasos": [
+        "La segunda elección es una sola cosa: 2 + 4 = 6 opciones.",
+        "Con la primera forma dos etapas seguidas: 6 × 6 = 36.",
+        "Respuesta: 36 números de baile."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "intermedio",
+      "enunciado": "Una panadería hace panes dulces y salados. Para los primeros hay 2 masas y 3 rellenos; para los otros, 3 masas y 3 rellenos. Sin mezclar las dos clases, ¿cuántos panes distintos puede haber? Datos: Etapas seguidas: se multiplican. Una sola elección entre grupos separados: se suman. Alternativas: A) 30 panes   B) 6 panes   C) 11 panes   D) 15 panes   E) 54 panes",
+      "respuesta": "D) 15 panes",
+      "pasos": [
+        "Primera clase: 2 × 3 = 6. Segunda clase: 3 × 3 = 9.",
+        "Cada resultado es de una sola clase: 6 + 9 = 15.",
+        "Respuesta: 15 panes."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Hay 9 actores para 4 papeles distintos de una obra. Nadie ocupa más de un lugar y todos los lugares se llenan. ¿De cuántas formas se pueden repartir? Datos: V(n, r) = n × (n − 1) × …, con r factores: con orden y sin repetir. Alternativas: A) 126 formas   B) 3024 formas   C) 6561 formas   D) 36 formas   E) 362 880 formas",
+      "respuesta": "B) 3024 formas",
+      "pasos": [
+        "Cada lugar tiene una opción menos que el anterior.",
+        "V(9, 4) = 9 × 8 × 7 × 6 = 3024.",
+        "Respuesta: 3024 formas."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Se usan las cifras del 0 al 4, y se pueden repetir. ¿Cuántos números de tres cifras se pueden escribir? Datos: Un número de tres cifras no empieza con 0. Con orden y si se puede repetir: n × n × …, con r factores. Alternativas: A) 100 números   B) 64 números   C) 125 números   D) 48 números de baile   E) 14 números",
+      "respuesta": "A) 100 números",
+      "pasos": [
+        "La primera cifra no puede ser 0: 4 opciones. Las otras dos tienen 5 cada una.",
+        "4 × 5 × 5 = 100.",
+        "Respuesta: 100 números."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Se ponen 7 dijes distintos en una pulsera cerrada. El aro se puede girar y voltear. ¿De cuántas formas distintas puede quedar? Datos: Aro de n objetos distintos, que se gira y se voltea: (n − 1)! ÷ 2 formas. Alternativas: A) 2520 formas   B) 360 formas   C) 720 formas   D) 120 formas   E) 5040 formas",
+      "respuesta": "B) 360 formas",
+      "pasos": [
+        "Por los giros se fija un objeto: (7 − 1)! = 720.",
+        "Al voltearlo, cada orden se junta con su reflejo: 720 ÷ 2 = 360.",
+        "Respuesta: 360 formas."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Se ordenan las 6 letras de TOMATE, usando todas. ¿Cuántas palabras distintas se pueden formar? Datos: n objetos con a iguales de una clase y b de otra: n! ÷ (a! × b!). Vale cualquier palabra, aunque no tenga sentido. Alternativas: A) 120 palabras   B) 720 palabras   C) 36 palabras   D) 180 palabras   E) 360 palabras",
+      "respuesta": "E) 360 palabras",
+      "pasos": [
+        "Se repiten: T, 2 veces. Cambiarlas entre sí no da otra palabra.",
+        "6! ÷ 2! = 360.",
+        "Respuesta: 360 palabras."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "intermedio",
+      "enunciado": "Una patrulla va de la comisaría al estadio: avanza 5 cuadras al este y 4 al sur, en el orden que quiera y sin retroceder. ¿Cuántos caminos distintos puede seguir? Datos: Cada camino es una fila de pasos hacia el este y hacia el sur. n objetos con a iguales de una clase y b de otra: n! ÷ (a! × b!). Alternativas: A) 3024 caminos   B) 362 880 caminos   C) 9 caminos   D) 126 caminos   E) 20 caminos",
+      "respuesta": "D) 126 caminos",
+      "pasos": [
+        "Todo camino tiene 9 pasos: 5 al este y 4 al sur. Solo cambia el orden.",
+        "9! ÷ (5! × 4!) = 126.",
+        "Respuesta: 126 caminos."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "intermedio",
+      "enunciado": "Una delegación lleva 3 atletas y 2 nadadores, sin importar el orden. Hay 5 atletas y 6 nadadores para elegir y nadie se repite. ¿De cuántas formas se puede hacer la elección? Datos: C(n, r) = n! ÷ (r! × (n − r)!): sin orden y sin repetir. Etapas seguidas: se multiplican. Una sola elección entre grupos separados: se suman. Alternativas: A) 462 formas   B) 25 formas   C) 150 formas   D) 10 formas   E) 1800 formas",
+      "respuesta": "C) 150 formas",
+      "pasos": [
+        "C(5, 3) = 10 y C(6, 2) = 15.",
+        "Van las dos partes: se multiplican. 10 × 15 = 150.",
+        "Respuesta: 150 formas."
+      ]
+    },
+    {
+      "id": "p9",
+      "nivel": "avanzado",
+      "enunciado": "6 animales de un zoológico van en jaulas seguidas, una por animal. El puma y la llama no pueden quedar seguidos. ¿De cuántas formas se pueden ordenar? Datos: Los que cumplen = todos − los que no cumplen. Los que van juntos se cuentan como una pieza, y se multiplica por sus órdenes internos. Alternativas: A) 240 formas   B) 120 formas   C) 480 formas   D) 720 formas   E) 600 formas",
+      "respuesta": "C) 480 formas",
+      "pasos": [
+        "En total hay 6! = 720. Seguidos: 5! × 2 = 240.",
+        "720 − 240 = 480.",
+        "Respuesta: 480 formas."
+      ]
+    },
+    {
+      "id": "p10",
+      "nivel": "avanzado",
+      "enunciado": "De una caja con 6 focos buenos y 2 focos malos, todos distintos, se eligen 2, sin importar el orden. ¿Cuántos grupos tienen al menos un foco malo? Datos: Al menos uno quiere decir uno o más. C(n, r) = n! ÷ (r! × (n − r)!): sin orden y sin repetir. Los que cumplen = todos − los que no cumplen. Alternativas: A) 14 grupos   B) 28 grupos   C) 15 grupos   D) 13 grupos   E) 12 grupos",
+      "respuesta": "D) 13 grupos",
+      "pasos": [
+        "En total hay C(8, 2) = 28. No cumplen los que solo tienen focos buenos: C(6, 2) = 15.",
+        "28 − 15 = 13.",
+        "Respuesta: 13 grupos."
+      ]
+    }
+  ]
+}

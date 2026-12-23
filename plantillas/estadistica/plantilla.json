@@ -1,0 +1,23 @@
+{
+  "id": "estadistica",
+  "titulo": "Estadística descriptiva: tablas, gráficos, promedios, cuartiles y dispersión",
+  "formato": "predicciones",
+  "unidades": [
+    "aritmetica.estadistica"
+  ],
+  "temas": [
+    "Población, muestra y variables",
+    "Tablas de frecuencias",
+    "Gráficos estadísticos",
+    "Media, mediana y moda",
+    "Medias ponderada, geométrica y armónica",
+    "Cuartiles y percentiles",
+    "Varianza, desviación estándar y coeficiente de variación"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

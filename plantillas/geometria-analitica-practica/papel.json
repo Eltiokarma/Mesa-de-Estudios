@@ -1,0 +1,87 @@
+{
+  "titulo": "Geometría analítica: práctica: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "En un plano, el poste está en (−1; −3) y la casa, en (2; 1), con las coordenadas en m. ¿Qué distancia hay entre los dos puntos? Datos: La distancia es la raíz de la suma de los cuadrados de los dos avances. Alternativas: A) 7 m   B) 25 m   C) 3 m   D) 5 m   E) 1 m",
+      "respuesta": "D) 5 m",
+      "pasos": [
+        "Los avances son 3 y 4, y 3² + 4² = 25.",
+        "La distancia es 5 m."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "El borde de una pileta circular sigue la ecuación (x − 5)² + (y + 4)² = 4. ¿Cuáles son su centro y su radio? Datos: Centro (h; k) y radio r: (x − h)² + (y − k)² = r². Alternativas: A) (5; −4) y 2   B) (−5; −4) y 2   C) (−5; 4) y 4   D) (−5; 4) y 2   E) (−4; 5) y 2",
+      "respuesta": "A) (5; −4) y 2",
+      "pasos": [
+        "Los paréntesis valen 0 en x = 5 e y = −4, y √4 = 2.",
+        "El centro es (5; −4) y el radio, 2."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Una parábola tiene la ecuación x² = 6y. ¿Cuánto mide el camino más corto del foco a la directriz? Datos: Vértice en el origen, abre hacia arriba: x² = 4py; p va del vértice al foco. La directriz está a p del vértice, del lado contrario al foco. Alternativas: A) 12   B) 4,5   C) 6   D) 3   E) 0,75",
+      "respuesta": "D) 3",
+      "pasos": [
+        "4p = 6, así que p = 1,5. El vértice está a la mitad entre el foco y la directriz.",
+        "2 · 1,5 = 3."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Un bus va en línea recta del paradero A(6; 5) al paradero B(16; 0). Ya recorrió 1/5 del camino. ¿En qué punto está? Datos: Avance: coordenada de llegada menos coordenada de partida. Alternativas: A) (8; 4)   B) (2; −1)   C) (16; 4)   D) (14; 1)",
+      "respuesta": "A) (8; 4)",
+      "pasos": [
+        "De A a B se avanza 10 y −5. 1/5 de eso es 2 y −1.",
+        "Está en (8; 4)."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Los puntos (−3; −3), (6; −15) y (12; k) están en una misma recta. ¿Cuánto vale k? Datos: La pendiente es lo que cambia y entre lo que cambia x. En una recta, la pendiente es la misma entre dos puntos cualesquiera. Alternativas: A) −27   B) −23   C) −9   D) −11   E) −8",
+      "respuesta": "B) −23",
+      "pasos": [
+        "De un punto al otro, y cambia −12 mientras x aumenta 9. En los 6 que siguen, y cambia −8.",
+        "k = −15 − 8 = −23."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "En un parque hay una pista con forma de elipse, de ecuación x²/16 + y²/25 = 1, con las medidas en m. En cada foco hay un farol. ¿Qué distancia hay entre los dos faroles? Datos: En la elipse, c² = a² − b²; a es el semieje mayor y c va del centro a un foco. Alternativas: A) 9 m   B) 8 m   C) 3 m   D) 10 m   E) 6 m",
+      "respuesta": "E) 6 m",
+      "pasos": [
+        "c² = 25 − 16 = 9, así que c = 3.",
+        "2 · 3 = 6. Hay 6 m."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Un triángulo tiene un vértice en (−2; 4). El lado opuesto mide 11 y está en la recta 5x + 12y − 64 = 0. ¿Cuál es el área del triángulo? Datos: Distancia de (x; y) a Ax + By + C = 0: |Ax + By + C| entre √(A² + B²). Área de un triángulo: base por altura, entre 2. Alternativas: A) 6,5   B) 11   C) 2   D) 22   E) 13",
+      "respuesta": "B) 11",
+      "pasos": [
+        "La altura es la distancia del vértice a la recta: 26 ÷ 13 = 2.",
+        "11 · 2 ÷ 2 = 11."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Desde el punto (−9; 18) se traza una tangente a la circunferencia (x + 1)² + (y − 3)² = 64. ¿Cuánto mide el tramo del punto al contacto? Datos: Centro (h; k) y radio r: (x − h)² + (y − k)² = r². La tangente es perpendicular al radio en el punto de contacto. La distancia es la raíz de la suma de los cuadrados de los dos avances. Alternativas: A) 8   B) 15   C) 9   D) 17   E) 25",
+      "respuesta": "B) 15",
+      "pasos": [
+        "Del punto al centro hay 17, y el radio es 8. Son la hipotenusa y un cateto.",
+        "√(17² − 8²) = 15."
+      ]
+    }
+  ]
+}

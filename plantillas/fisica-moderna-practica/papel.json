@@ -1,0 +1,87 @@
+{
+  "titulo": "Física moderna: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Luz de 248 nm ilumina un metal de φ = 2,2 eV. ¿Cuál es la energía cinética máxima de los electrones? Datos: hc = 1240 eV·nm. Efecto fotoeléctrico: Kmáx = hf − φ. Fotón: E = hf = hc/λ. Alternativas: A) 7,2 eV   B) 5 eV   C) 3,9 eV   D) 2,2 eV   E) 2,8 eV",
+      "respuesta": "E) 2,8 eV",
+      "pasos": [
+        "El fotón trae 1240/248 ≈ 5 eV.",
+        "Kmáx ≈ 5 − 2,2 ≈ 2,8 eV"
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Una luz tiene longitud de onda de 620 nm. ¿Cuántos joules trae cada fotón? Datos: hc = 1240 eV·nm. 1 eV = 1,6 × 10⁻¹⁹ J. Fotón: E = hf = hc/λ. Alternativas: A) 1,23 × 10⁻¹³ J   B) 3,21 × 10⁻²⁸ J   C) 3,2 × 10⁻¹⁶ J   D) 2 J   E) 3,2 × 10⁻¹⁹ J",
+      "respuesta": "E) 3,2 × 10⁻¹⁹ J",
+      "pasos": [
+        "En eV: 1240/620 ≈ 2.",
+        "E ≈ 3,2 × 10⁻¹⁹ J"
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Un cuerpo negro está a 2000 K. ¿En qué longitud de onda está el pico de su radiación? Datos: Ley de Wien: λmáx·T = 2,9 × 10⁻³ m·K. Alternativas: A) 1450 nm   B) 5800 nm   C) 2900 nm   D) 1679 nm   E) 725 nm",
+      "respuesta": "A) 1450 nm",
+      "pasos": [
+        "Wien: λmáx = b/T, con b = 2,9 × 10⁶ nm·K.",
+        "λmáx = 2,9 × 10⁶/2000 ≈ 1450 nm"
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Un tubo de rayos X funciona con 100 kV. ¿Cuál es la longitud de onda mínima de sus rayos X? Datos: hc = 1240 eV·nm. Rayos X: λmín = hc/(eV). Alternativas: A) 12 400 pm   B) 12,4 pm   C) 6,2 pm   D) 124 pm   E) 24,8 pm",
+      "respuesta": "B) 12,4 pm",
+      "pasos": [
+        "El electrón puede dar toda su energía a un fotón.",
+        "λmín = 1240/100000 nm ≈ 12,4 pm"
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Una nave de 50 m (medida en reposo) pasa a 0,8c. ¿Qué longitud le mide un observador en tierra? Datos: γ = 1/√(1 − v²/c²). L = L₀/γ. Alternativas: A) 30 m   B) 10 m   C) 50 m   D) 83,33 m   E) 18 m",
+      "respuesta": "A) 30 m",
+      "pasos": [
+        "γ ≈ 1,667.",
+        "L = L₀/γ ≈ 30 m"
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Se ubica un protón con Δx = 5 nm. ¿Cuál es la menor dispersión de su velocidad? Datos: Δx·Δp ≥ ħ/2, con ħ = 1,055 × 10⁻³⁴ J·s. Cantidad de movimiento: p = m·v. Masa del protón: 1,67 × 10⁻²⁷ kg. Alternativas: A) 39,69 m/s   B) 12,63 m/s   C) 3,16 m/s   D) 6,32 m/s   E) 1,05 × 10⁻²⁶ m/s",
+      "respuesta": "D) 6,32 m/s",
+      "pasos": [
+        "Δp mínima y luego se divide entre la masa.",
+        "Δv ≥ ħ/(2mΔx) ≈ 6,32 m/s"
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Luz de 150 nm cae sobre un metal de φ = 2,3 eV en una celda. ¿Qué potencial de frenado detiene a los electrones más rápidos? Datos: hc = 1240 eV·nm. Efecto fotoeléctrico: Kmáx = hf − φ. Potencial de frenado: e·V₀ = Kmáx. Alternativas: A) 10,57 V   B) 2,3 V   C) 2,98 V   D) 5,97 V   E) 8,27 V",
+      "respuesta": "D) 5,97 V",
+      "pasos": [
+        "Kmáx ≈ 1240/150 − 2,3 ≈ 5,97 eV.",
+        "e·V₀ = Kmáx, así que V₀ ≈ 5,97 V"
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Para el laboratorio, un muón en vuelo vive 5/3 veces lo que vive en reposo. ¿A qué rapidez se mueve? Datos: γ = 1/√(1 − v²/c²). Δt = γ·Δt₀. Alternativas: A) 0,4c   B) 0,67c   C) 0,8c   D) 0,6c   E) 0,64c",
+      "respuesta": "C) 0,8c",
+      "pasos": [
+        "La razón de vidas es γ = 5/3.",
+        "v/c = √(1 − 1/γ²) ≈ 0,8"
+      ]
+    }
+  ]
+}

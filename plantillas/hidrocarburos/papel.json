@@ -6,6 +6,7 @@
       "id": "p1",
       "nivel": "básico",
       "enunciado": "Nombra el alcano CH₃–CH₂–CH(CH₃)–CH₂–CH₂–CH₃ y escribe su fórmula molecular.",
+      "datos": ["Cadena de 3 C: prop-; de 4: but-; de 5: pent-; de 6: hex-. Ramas: –CH₃, metil; –CH₂–CH₃, etil", "La cadena se numera desde el extremo que da a las ramas los números más bajos", "Cadena abierta con solo enlaces simples: CₙH₂ₙ₊₂, con n carbonos"],
       "respuesta": "3-metilhexano, C₇H₁₆.",
       "pasos": [
         "La cadena más larga tiene 6 carbonos en fila: hexano. El CH₃ entre paréntesis es una rama: metil.",
@@ -22,6 +23,7 @@
       "id": "p2",
       "nivel": "intermedio",
       "enunciado": "Nombra (CH₃)₂CH–CH(CH₃)–CH₂–CH₃. Ojo: el primer grupo, (CH₃)₂CH–, tiene dos metilos colgando del mismo carbono.",
+      "datos": ["Cadena de 3 C: prop-; de 4: but-; de 5: pent-; de 6: hex-. Ramas: –CH₃, metil; –CH₂–CH₃, etil", "La cadena se numera desde el extremo que da a las ramas los números más bajos"],
       "respuesta": "2,3-dimetilpentano.",
       "pasos": [
         "Dibuja el esqueleto: uno de los dos CH₃ del (CH₃)₂CH– forma parte de la cadena más larga. La cadena tiene 5 carbonos: pentano.",
@@ -37,6 +39,7 @@
       "id": "p3",
       "nivel": "intermedio",
       "enunciado": "¿Cuántos alcanos distintos tienen la fórmula C₆H₁₄? Nómbralos.",
+      "datos": ["Isómeros: la misma fórmula molecular, con los átomos unidos o ubicados de otra manera", "Cadena de 3 C: prop-; de 4: but-; de 5: pent-; de 6: hex-. Ramas: –CH₃, metil; –CH₂–CH₃, etil"],
       "respuesta": "5: hexano, 2-metilpentano, 3-metilpentano, 2,2-dimetilbutano y 2,3-dimetilbutano.",
       "pasos": [
         "Cadena de 6: hexano.",
@@ -53,6 +56,7 @@
       "id": "p4",
       "nivel": "básico",
       "enunciado": "¿Cuáles de estos alquenos tienen isómeros cis y trans? pent-2-eno, 2-metilbut-2-eno, hex-3-eno y but-1-eno.",
+      "datos": ["Los nombres dicen dónde empieza el doble: pent-2-eno, entre el carbono 2 y el 3", "Hay cis y trans si cada carbono del doble enlace lleva dos grupos distintos"],
       "respuesta": "El pent-2-eno y el hex-3-eno.",
       "pasos": [
         "Hay cis-trans solo si cada carbono del doble enlace tiene dos grupos distintos.",
@@ -71,6 +75,7 @@
       "id": "p5",
       "nivel": "intermedio",
       "enunciado": "Nombra CH₂=C(CH₃)–CH₂–CH₃. ¿Por qué no se llama 3-metilbut-3-eno?",
+      "datos": ["Cadena de 3 C: prop-; de 4: but-; de 5: pent-; de 6: hex-. Ramas: –CH₃, metil; –CH₂–CH₃, etil", "Si hay un enlace doble, la cadena lo contiene y se numera desde el extremo más cercano a él"],
       "respuesta": "2-metilbut-1-eno (en la forma anterior, 2-metil-1-buteno). Se numera desde el lado del doble enlace.",
       "pasos": [
         "La cadena principal pasa por el doble enlace y tiene 4 carbonos: buteno.",
@@ -86,6 +91,7 @@
       "id": "p6",
       "nivel": "intermedio",
       "enunciado": "En la molécula CH₂=CH–C≡CH, di la hibridación de cada carbono, de izquierda a derecha, y cuenta los enlaces sigma y pi.",
+      "datos": ["Con solo enlaces simples: sp³; con un doble: sp²; con un triple: sp", "Simple: 1 σ. Doble: 1 σ y 1 π. Triple: 1 σ y 2 π. Los C–H también son σ"],
       "respuesta": "sp², sp², sp, sp; 7 enlaces σ y 3 enlaces π.",
       "pasos": [
         "Los dos carbonos del doble enlace son sp² (ángulos de 120°); los dos del triple son sp (180°).",
@@ -102,6 +108,7 @@
       "id": "p7",
       "nivel": "básico",
       "enunciado": "En CH₃–CH(CH₃)–CH(C₂H₅)–CH₂–CH₃, ¿cuántos carbonos primarios, secundarios, terciarios y cuaternarios hay? ¿Cómo se llama?",
+      "datos": ["Un carbono es primario, secundario, terciario o cuaternario si está unido a 1, 2, 3 o 4 carbonos", "Cadena de 3 C: prop-; de 4: but-; de 5: pent-; de 6: hex-. Ramas: –CH₃, metil; –CH₂–CH₃, etil", "La cadena se numera desde el extremo que da a las ramas los números más bajos"],
       "respuesta": "4 primarios, 2 secundarios, 2 terciarios y ningún cuaternario. Es el 3-etil-2-metilpentano.",
       "pasos": [
         "Un carbono es primario, secundario, terciario o cuaternario según cuántos carbonos tiene unidos: 1, 2, 3 o 4.",
@@ -118,6 +125,7 @@
       "id": "p8",
       "nivel": "intermedio",
       "enunciado": "Ordena de mayor a menor punto de ebullición: 2,2-dimetilbutano, hexano y 2-metilpentano. Explica sin hacer cuentas.",
+      "datos": ["Los tres son C₆H₁₄: la misma masa molar", "Entre moléculas no polares actúan fuerzas de dispersión: crecen si las moléculas se tocan en más superficie"],
       "respuesta": "Hexano (68,7 °C) > 2-metilpentano (60,3 °C) > 2,2-dimetilbutano (49,7 °C), según la tabla.",
       "pasos": [
         "Los tres son C₆H₁₄: tienen la misma masa. La diferencia está en la forma.",
@@ -134,6 +142,7 @@
       "id": "p9",
       "nivel": "avanzado",
       "enunciado": "Un hidrocarburo tiene la fórmula C₆H₁₀. ¿Cuántas insaturaciones tiene? Da tres tipos de compuesto que podrían tener esa fórmula.",
+      "datos": ["Cadena abierta con solo enlaces simples: CₙH₂ₙ₊₂, con n carbonos", "Insaturaciones: pares de H que faltan para llegar a 2n + 2. Cada anillo o enlace π cuenta como una"],
       "respuesta": "2 insaturaciones. Puede ser un alquino (hex-1-ino), un dieno (hexa-1,3-dieno) o un cicloalqueno (ciclohexeno).",
       "pasos": [
         "Insaturaciones = (2C + 2 − H) / 2 = (12 + 2 − 10) / 2 = 2.",
@@ -153,6 +162,7 @@
       "id": "p10",
       "nivel": "avanzado",
       "enunciado": "¿Cuántos isómeros con la fórmula C₄H₈ hay, contando los cis-trans y los cíclicos? Nómbralos.",
+      "datos": ["Isómeros: la misma fórmula molecular, con los átomos unidos o ubicados de otra manera", "Hay cis y trans si cada carbono del doble enlace lleva dos grupos distintos"],
       "respuesta": "6: but-1-eno, cis-but-2-eno, trans-but-2-eno, 2-metilpropeno, ciclobutano y metilciclopropano.",
       "pasos": [
         "C₄H₈ es CₙH₂ₙ: un doble enlace o un anillo.",

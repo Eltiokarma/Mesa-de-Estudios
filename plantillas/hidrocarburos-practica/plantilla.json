@@ -1,0 +1,24 @@
+{
+  "id": "hidrocarburos-practica",
+  "titulo": "Hidrocarburos",
+  "formato": "predicciones",
+  "unidades": [
+    "quimica.hidrocarburos"
+  ],
+  "temas": [
+    "El carbono e hibridación",
+    "Tipos de fórmulas y cadenas",
+    "Alcanos, alquenos y alquinos",
+    "Cicloalcanos",
+    "Aromáticos",
+    "Isomería estructural y geométrica",
+    "Isomería óptica (solo San Marcos)",
+    "Tipos de reacciones orgánicas"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

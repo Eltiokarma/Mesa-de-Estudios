@@ -4,6 +4,7 @@
   "problemas": [
     {
       "id": "p1",
+      "unidades": ["quimica.funciones-organicas"],
       "nivel": "básico",
       "enunciado": "El ácido oleico del aceite de oliva es CH₃(CH₂)₇CH=CH(CH₂)₇COOH. ¿Cuántos de sus carbonos son sp² y cuántos sp³?",
       "respuesta": "3 sp² y 15 sp³.",
@@ -19,8 +20,10 @@
     },
     {
       "id": "p2",
+      "unidades": ["quimica.hidrocarburos"],
       "nivel": "básico",
       "enunciado": "El β-caroteno de la zanahoria, C₄₀H₅₆, tiene 11 dobles enlaces C=C (9 en la cadena y uno en cada anillo) y ningún otro enlace múltiple. ¿Cuántos enlaces π y cuántos electrones π tiene? ¿Es un hidrocarburo? ¿Cuál es su masa molar?",
+      "datos": ["Cada enlace doble tiene 1 enlace π, y cada enlace π, 2 electrones", "Hidrocarburo: solo tiene carbono e hidrógeno", "Masas molares, en g/mol: C, 12; H, 1"],
       "respuesta": "11 enlaces π y 22 electrones π; sí es un hidrocarburo (solo C y H); 536 g/mol.",
       "pasos": [
         "Cada doble enlace tiene un σ y un π: 11 dobles dan 11 enlaces π.",
@@ -35,6 +38,7 @@
     },
     {
       "id": "p3",
+      "unidades": ["quimica.funciones-organicas"],
       "nivel": "intermedio",
       "enunciado": "La alicina del ajo es CH₂=CH–CH₂–S(=O)–S–CH₂–CH=CH₂. Cuenta sus enlaces σ y π y sus enlaces polares. En la estructura escrita con S=O (como en el examen), ¿cuántos electrones rodean a cada S y cuál no cumple el octeto?",
       "respuesta": "18 σ y 3 π; 2 enlaces polares (los dos del S=O); el S unido al O tiene 10 electrones (octeto expandido).",
@@ -51,6 +55,7 @@
     },
     {
       "id": "p4",
+      "unidades": ["quimica.biomoleculas-y-productos-naturales"],
       "nivel": "intermedio",
       "enunciado": "La glucosa abierta es CHO–CHOH–CHOH–CHOH–CHOH–CH₂OH. ¿Cuántos carbonos quirales tiene? ¿Qué grupos funcionales tiene y cuál es el principal?",
       "respuesta": "4 carbonos quirales (C2 a C5); un aldehído (el principal) y cinco alcoholes: uno primario (C6) y cuatro secundarios.",
@@ -67,6 +72,7 @@
     },
     {
       "id": "p5",
+      "unidades": ["quimica.funciones-organicas"],
       "nivel": "intermedio",
       "enunciado": "El ácido cítrico es HOOC–CH₂–C(OH)(COOH)–CH₂–COOH. ¿Su carbono central es quiral? ¿Qué clase de alcohol tiene y cuántos carbonos sp² hay?",
       "respuesta": "No es quiral; es un alcohol terciario; 3 carbonos sp² (los de los tres COOH).",
@@ -83,6 +89,7 @@
     },
     {
       "id": "p6",
+      "unidades": ["quimica.biomoleculas-y-productos-naturales"],
       "nivel": "intermedio",
       "enunciado": "La vitamina A pasa de retinol (termina en –CH₂OH) a retinal (–CHO) y a ácido retinoico (–COOH). Halla el número de oxidación del carbono del grupo en cada uno y di si cada paso es oxidación o reducción.",
       "respuesta": "−1, +1 y +3. Los dos pasos son oxidaciones.",
@@ -100,6 +107,7 @@
     },
     {
       "id": "p7",
+      "unidades": ["quimica.funciones-organicas"],
       "nivel": "avanzado",
       "enunciado": "En el músculo sin oxígeno, el ácido pirúvico, CH₃–CO–COOH, se convierte en ácido láctico, CH₃–CH(OH)–COOH. ¿Qué le pasa al número de oxidación del carbono del medio? ¿Aparece algún carbono quiral?",
       "respuesta": "Pasa de +2 a 0: es una reducción. Sí: el carbono del medio del ácido láctico es quiral.",
@@ -117,6 +125,7 @@
     },
     {
       "id": "p8",
+      "unidades": ["quimica.biomoleculas-y-productos-naturales"],
       "nivel": "intermedio",
       "enunciado": "La fenilalanina es C₆H₅–CH₂–CH(NH₂)–COOH, con pKa 1,83 (carboxilo) y 9,13 (amino). ¿Qué forma predomina y qué carga tiene a pH 1, a pH 7,4 (la sangre) y a pH 12?",
       "respuesta": "pH 1: catión (NH₃⁺ y COOH), +1. pH 7,4: zwitterión (NH₃⁺ y COO⁻), 0. pH 12: anión (NH₂ y COO⁻), −1.",
@@ -134,6 +143,7 @@
     },
     {
       "id": "p9",
+      "unidades": ["quimica.biomoleculas-y-productos-naturales"],
       "nivel": "avanzado",
       "enunciado": "La tiroxina, C₁₅H₁₁I₄NO₄, tiene un grupo COOH, un NH₂, un OH unido a un anillo aromático, un O que une dos anillos (éter) y cuatro I unidos a carbonos del anillo. ¿Cuántos pares de electrones libres tiene en total?",
       "respuesta": "21 pares libres: 8 de los oxígenos, 1 del nitrógeno y 12 de los yodos.",
