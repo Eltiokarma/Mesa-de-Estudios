@@ -86,15 +86,22 @@ Ninguno.
 
 ## En el mundo: datos y fuentes
 
-| Dato | Fuente citada | Cotejo |
+Regla de Gerson (delegada, 23 dic): un dato sin fuente leída se quita. En la primera pasada no se pudieron abrir Spotify,
+Dean (NCBI), Meta ni Hunt; esos cuatro «En el mundo» se cambiaron por hechos con fuente abierta, leída en la red de la
+sesión. La tabla es lo que quedó.
+
+| Idea | Dato | Fuente leída |
 |---|---|---|
-| Oyentes mensuales: personas distintas en 28 días | Spotify for Artists, «Monthly listeners» | No verificado (host no permitido) |
-| Controles de 8 a 12 interruptores; 4096 códigos con 12; un aparato los prueba en segundos (2015) | S. Kamkar, OpenSesame | **Verificado** en el README del repositorio samyk/opensesame (GitHub) |
-| Antígenos A y B y grupos sanguíneos | L. Dean, Blood Groups and Red Cell Antigens, NCBI (2005), cap. 5 | No verificado (host no permitido) |
-| Más de 3000 millones de personas al día en las aplicaciones de Meta (2024) | Meta, informes trimestrales 2024 | No verificado |
-| Luces roja, verde y azul: amarillo, cian, magenta | Hunt, The Reproduction of Colour, 6.ª ed. (2004), cap. 1 | No verificado |
-| GeoJSON guarda [longitud, latitud] | IETF, RFC 7946, §3.1.1 | El documento existe (archive.org, ítem rfc7946); el texto de la sección no se pudo abrir: no verificado |
-| Historia: Cantor, series trigonométricas, tamaños de infinito | O’Connor y Robertson, MacTutor | **Verificado** en mathshistory.st-andrews.ac.uk/Biographies/Cantor/ |
+| 1 | GitHub muestra el tráfico de un proyecto de los últimos 14 días, con vistas y visitantes únicos | GitHub Docs, «Viewing traffic to a repository» (repositorio github/docs). La ayuda nombra los dos números; qué cuenta cada uno es el sentido corriente de sus nombres |
+| 2 | Controles de 8 a 12 interruptores; 4096 códigos con 12; un aparato los prueba en segundos (2015) | S. Kamkar, OpenSesame, README del repositorio samyk/opensesame |
+| 3 | John Venn, matemático y lógico inglés; Symbolic Logic (1881); sus diagramas muestran uniones e intersecciones; sombrea las zonas vacías | MacTutor, «John Venn»; Stanford Encyclopedia of Philosophy, «Diagrams» |
+| 4 | Charles Dodgson, profesor de matemática, es Lewis Carroll; Alicia (1865); El juego de la lógica; diagramas cuadrados donde el complemento tiene su región | MacTutor, «Charles Dodgson»; SEP, «Diagrams». El año del libro no se escribe: las dos fuentes no coinciden |
+| 5 | En la web un color son tres números (rojo, verde, azul) de 0 a 255; amarillo 255 255 0, cian 0 255 255, magenta 255 0 255, blanco 255 255 255 | W3C, CSS Color Module Level 4, tabla de colores con nombre (repositorio w3c/csswg-drafts) |
+| 6 | GeoJSON guarda longitud y latitud, «exactamente en ese orden» | RFC 7946 §3.1.1, leída en el borrador del IETF (repositorio geojson/draft-geojson, «Position»). Salió el dato de Lima, que no tenía fuente |
+| Historia | Cantor, series trigonométricas, tamaños de infinito | MacTutor, «Georg Cantor» |
+
+Sin fuente leída: ninguno. Las preguntas de cada «En el mundo» se rehicieron con el hecho nuevo y sus cuentas están en
+la prueba «cada “En el mundo” cita una fuente leída…».
 
 ## Encargo extra: lo guardado en las mesas que salieron
 
@@ -132,15 +139,29 @@ el laboratorio no los abre), `lab.mesa` caía a la primera mesa, y `logradas` y 
 Decidido por la sesión, Gerson revisa después: los nombres nuevos de frutas, platos y bebidas; «ninguno: N» en la región
 de afuera; la regla 5 con números en vez de letras.
 
+### Segunda pasada (23 dic, por encargo del coordinador)
+
+| Qué | Cómo quedó | Prueba |
+|---|---|---|
+| Fuentes | Cuatro «En el mundo» cambiados y uno recortado (tabla de arriba) | `conjuntos.test.js`: «cada “En el mundo” cita una fuente leída…» |
+| Tarjetas de tres conjuntos sin dibujo («Solo en un aro», «Solo ajedrez») | Diagrama con el centro y un «?» en lo pedido | «“Ahora tú” no pide lo mismo…» (segunda parte) |
+| Puntos violeta sobre los números | `arit-venn` no pone puntos debajo de un rótulo | `arit-venn.test.js`: «ningún punto del resaltado queda debajo de un rótulo…» |
+| «Ahora tú» repetía la pregunta del resuelto | Si el tipo tiene variantes y salió la misma del resuelto de esa semilla, toma otro caso hasta que pida otra cosa. Sin variantes (no cambia): subconjuntos, afirmaciones, inclusión y Carroll | «“Ahora tú” no pide lo mismo que “Así se resuelve”…» (200 semillas por idea) |
+| Hallazgo nuevo (medio): la forma «¿cuál de estos pares pertenece a A × B?» no salía nunca | Con tres distractores la correcta era siempre la más parecida a todas y el armado la descartaba; el tipo «pares» solo daba «cuántos pedidos». Ahora hay cinco candidatos, cada uno con el lugar que falla. `casos.json`: semilla 7 de pares pasa a «(3; 1)», recalculada a mano (A = {3; 6; 7}, B = {1; 3; 5; 9}). `papel.json` regenerado: sin cambios | `generador.test.js`: «pares: salen las dos formas…» |
+
+**`tres-conjuntos` en la app (v336), comprobado con un caso guardado.** En el Perfil, «Tu colección» lo lista con su
+botón «Abrir ›». El botón lleva al laboratorio de Conjuntos, que abre la primera mesa («Conjuntos en el espacio»): el caso
+no se carga ni aparece en «Tus casos de esta mesa», y Luma dice «Tu caso “Mi caso de tres” está como lo dejaste», que no
+es cierto. No hay aviso de «mesa que cambió» ni se oculta. Es un botón que no abre lo que promete: queda para el dueño de
+`app/app.js` y `app/teoria.js` (capturas `lab/huerfano-1-perfil.png` y `lab/huerfano-2-lab.png` en la carpeta de salida).
+
 ### Pendiente
 
-- Los casos de `tres-conjuntos` en «Tu colección» (arriba). Es de `app/app.js`.
+- El botón «Abrir ›» de los casos de `tres-conjuntos` (arriba). Es de `app/`.
 - El texto del «Resuelto» llega al filo derecho de la tarjeta en siete ejemplos: es de `app/estilos.css`, no se tocó.
-- En la mesa de conteo, los puntos violeta de la zona de afuera pasan por debajo de «ninguno: 9» (se lee; ensucia).
-- Tarjetas de tres conjuntos de nivel 2 y 3 sin diagrama; la tómbola del Lee 1 no se reconoce sin el texto; las
-  credenciales usan el dibujo de las loncheras. Son dibujos: esperan la revisión de Gerson (M4 del plan).
-- «Ahora tú» repite el tipo de «Así se resuelve» con otros números y los mismos datos: así es el formato.
-- Fuentes no verificadas: Spotify, Dean (NCBI), Meta, Hunt y el texto de la RFC 7946.
+- La tómbola del Lee 1 no se reconoce sin el texto; las credenciales usan el dibujo de las loncheras. Son dibujos de
+  prueba: esperan la revisión de Gerson (M4 del plan).
+- Cuatro tipos de «Ahora tú» sin variantes siguen pidiendo lo mismo que su resuelto, con otros números.
 - No se marcó `calidad: 2` ni se subió `VERSION`.
 
 ### Pruebas, después

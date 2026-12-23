@@ -16,12 +16,12 @@ salida de la sesión (`lector-informe.md`). Resolvió todo por su cuenta: **ning
 | Idea 2 · Mira | Un «2» suelto | Corregido: «1 fruta: 2 loncheras» |
 | Idea 2 · Regla | La P de P(A) y la P de la fruta, juntas | Corregido: ya no hay fruta P |
 | Idea 3 · Juega, Mira, Regla | «1; 5; 7» y «(A ∪ B)′» sobre el borde; el «8» toca el aro | Corregido en `arit-venn` |
-| Idea 3 · Juega, Mira | Los puntos violeta pasan sobre los números | Pendiente (menor) |
+| Idea 3 · Juega, Mira | Los puntos violeta pasan sobre los números | Corregido en `arit-venn`: ningún punto debajo de un rótulo |
 | Idea 3 · Regla | El «Vale si» no es una condición y mete A Δ B de golpe | Corregido: condición reescrita |
 | Idea 3 · Predice | Datos y marcas dejan la respuesta casi contada | Se deja: lo que se predice es si el 6 cuenta una vez |
 | Idea 4 · Predice, Mira | Un «0» sin nombre sobre el borde | Corregido: «ninguno: 0», dentro del universo |
 | Idea 4 · Lee | Las credenciales son el dibujo de las loncheras | Pendiente (dibujo) |
-| Idea 4 · Resuelve, Ahora tú | La fórmula del dato no dice quién es A y quién B; «Ahora tú» repite el tipo | Pendiente: así es el formato del motor |
+| Idea 4 · Resuelve, Ahora tú | La fórmula del dato no dice quién es A y quién B; «Ahora tú» repite el tipo | Corregido en parte: «Ahora tú» ya no pide lo mismo que el resuelto cuando el tipo tiene variantes |
 | Idea 5 · Juega | «las parejas, 6, 5 y 4»; misión ambigua | Corregido: cada pareja con su número; misión reescrita |
 | Idea 5 · Regla | Letras a, b, c, x, y, z, w sin uso | Corregido: el diagrama del Predice ya lleno |
 | Idea 5 · Resuelve, Ahora tú | «5» y «0» sin nombre; «Empieza por el centro» no sirve para «solo en A» | Corregido: «ninguno: 5»; voz «Ubica cada dato en su región.» |
@@ -35,9 +35,9 @@ salida de la sesión (`lector-informe.md`). Resolvió todo por su cuenta: **ning
 | Tarjeta 08 | El dato define A − B y piden B − A | Corregido: dato propio |
 | Tarjeta 10 | El dato usa A ∪ B y el problema no tiene A ni B | Corregido |
 | Tarjeta 11 | El título promete una tabla | Corregido: «Dos datos cruzados» |
-| Tarjetas 14 y 15 | Tres grupos sin dibujo | Pendiente |
+| Tarjetas 14 y 15 | Tres grupos sin dibujo | Corregido: diagrama con el centro y un «?» en lo pedido |
 | Tarjeta 18 | Primera oración enredada; distractor D | Corregido: se listan los dos productos |
 | Siete tarjetas | El texto del «Resuelto» llega al filo derecho | Solo se reporta: es de `app/estilos.css` |
 
-No se hizo una segunda lectura en frío después de las correcciones; se miraron las capturas nuevas (claro, oscuro y
-ancha) de las pantallas tocadas.
+Después de las correcciones cambiaron además cuatro «En el mundo» (fuentes leídas). Las capturas para la segunda lectura
+en frío quedaron en la carpeta `lector2` de la salida de la sesión; la lanza el coordinador.
