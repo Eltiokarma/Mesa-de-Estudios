@@ -6,9 +6,8 @@
     "fisica.optica-geometrica",
     "fisica.ondas-electromagneticas"
   ],
-  "rehacer": ["fisica.ondas-electromagneticas"],
+  "rehacer": ["fisica.ondas-electromagneticas", "fisica.optica-geometrica"],
   "estado": "borrador",
-  "rehacer": ["fisica.optica-geometrica"],
   "version": "0.1.0",
   "generador": "generador.js",
   "casos": "casos.json",

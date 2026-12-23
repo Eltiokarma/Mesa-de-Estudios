@@ -14718,6 +14718,7 @@
     "/plantillas/ondas-electromagneticas/papel.json"
    ],
    "rehacer": [
+    "fisica.ondas-electromagneticas",
     "fisica.optica-geometrica"
    ]
   },
@@ -15521,6 +15522,7 @@
     "/plantillas/refraccion-snell/papel.json"
    ],
    "rehacer": [
+    "fisica.ondas-electromagneticas",
     "fisica.optica-geometrica"
    ]
   },
