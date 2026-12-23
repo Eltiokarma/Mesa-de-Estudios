@@ -40,6 +40,14 @@ Las tres etapas se terminaron en paralelo, una sesión por etapa, con el mismo m
 
 Gerson dio el visto bueno a integrar la segunda etapa de la pantalla. «Juega» y «Mira» de cada idea usan el banco del laboratorio (847 de 847 ideas pasan el barrido, salvo «Mira» de Tangente del ángulo doble en 360×780); Lápiz y papel va en bloques y se arreglaron la cabecera y la píldora en celular. Suite entera en verde sobre `13d7e93`, ya con la Mesa 8 de `main` (17 292 pruebas, en tres trozos); barrido de control en 1366×768 y 360×780: laboratorio 828 de 828, «Juega» 847 de 847, «Mira» 847 y 846. Molde y números: `docs/laboratorio.md`. **Falta que Gerson elija** entre las ocho propuestas de las otras pestañas (`docs/pantallas.md`): solución plegada en Ejemplos, datos plegados en práctica y simulacro, alternativas plegadas en Lápiz y papel, ancho de Ideas y de Ejercicios en computadora, y el nombre de «Más mesas del tema».
 
+## Al 23 dic: detalles de pantalla (v338) y ocho unidades más con `calidad: 2`
+
+Las dos cosas las auditó alguien que no las construyó.
+
+- **Detalles de pantalla (v338):** en celular, la letra de los dibujos del laboratorio, «Juega» y «Mira» se agranda y la pregunta ya no queda tapada. Informe: `rutinas/auditoria/pantalla-cuatro-detalles.md`. Precio aceptado por Gerson: en 12 mesas y 3 «Juega» el primer control queda más abajo.
+- **Ocho unidades:** funciones, estadística, hidrocarburos, exponenciales y logaritmos, análisis combinatorio, geometría analítica, funciones orgánicas y física moderna. Decisiones: `docs/tanda-b1/decisiones.md` y `docs/tanda-b2/decisiones.md`.
+- **Casos guardados:** si una unidad rehecha conserva el id de un «Juega» pero cambia sus controles, se agrega una fila a `JUEGOS_CAMBIADOS` (`nucleo/avance.js`) y su caso a `nucleo/juegos-cambiados.test.js`. Sin eso, lo guardado abre con otro valor o no se ve (`rutinas/auditoria/casos-guardados-juegos.md`).
+
 ## Al 23 dic: Mesas 1 a 6 revisadas, en `main` (app v337)
 
 Publicadas el 23 dic por delegación de Gerson (se publica sin su visto bueno si lo auditó otro, la suite y los barridos no salen peor que en `main`, nadie pierde lo guardado y entra una integración a la vez). Sobre `main` v336: suite 17 915 en verde; barrido de laboratorio 832 de 832 mesas, «Juega» 847 de 847 ideas y «Mira» 847 de 847 salvo la excepción que ya tenía `main` (Tangente del ángulo doble a 360 px).
