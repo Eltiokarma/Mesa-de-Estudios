@@ -109,7 +109,7 @@ const CLAVE = {
   'Nota del permiso': 'saluda',
   'Mensaje de Rafo': 'amigo',
   'La constancia': 'solicito mi',
-  'La cita del abuelo': 'Solo el trato',
+  'La cita del abuelo': '^El trato',
   'Papel en el aula': '=A sus alumnos, con trato cercano',
   'Mensaje al dueño': '=A don Fermín, de usted',
   // Idea 4: la misma frase, otra acción
@@ -456,4 +456,29 @@ test('ronda 1: el dibujo de «La regla» solo usa colores que su fórmula explic
     const formula = new Set(i.regla.ecuacion.filter(x => x && x.v).map(x => x.v));
     for (const c of usados) assert.ok(formula.has(c), `${i.id}: ${c} sin leyenda`);
   }
+});
+
+// Segunda auditoría (23 dic). Cada prueba falla con la versión anterior.
+const IDEAS_2 = require('./texto-y-contexto.js').ideas;
+const plano2 = x => (typeof x === 'string' ? x : Array.isArray(x) ? x.map(plano2).join('') : x && x.t !== undefined ? String(x.t) : x && x.texto !== undefined ? plano2(x.texto) : '');
+test('segunda auditoría: un dato del mundo sin cotejar no se afirma (la firma de Carter en el disco de las Voyager)', () => {
+  const m = IDEAS_2[0].mundo;
+  assert.ok(!/firm/i.test(JSON.stringify([m.parrafos, m.pregunta])), 'el disco «firmado» no se pudo cotejar: se quita');
+});
+test('segunda auditoría: «Cartel de la bodega» no deja defender «el día en que alguien lo lee» (el cartel ya está guardado)', () => {
+  const e = IDEAS_2[1].ejemplos.find(x => x.titulo === 'Cartel de la bodega');
+  assert.match(e.enunciado, /guardado/);
+  assert.match(e.figura.datos.lugar, /Depósito/);
+});
+test('segunda auditoría: quien firma y el verbo concuerdan, y «el trato» no dice que todo lo demás quedó igual', () => {
+  const todo = JSON.stringify(IDEAS_2.map(i => [i.ejemplos, Array.from({ length: 6 }, (_, s) => i.ahoraTu.generar(s)), Array.from({ length: 4 }, (_, s) => i.resuelve.generar(s))]));
+  assert.ok(!/dejé el recibo/.test(todo), 'firma una familia: «dejamos»');
+  assert.ok(!/lo demás,? (es )?igual|nada más'/.test(todo) && !/de usted pasa a tú, nada más/.test(todo), 'también cambia el saludo: se afirma solo que el pedido es igual');
+  assert.ok(!/(papel|aviso|nota|afiche|cartelito|mensaje|reenviad[oa]|comillas) firma «/.test(todo), '«el aviso firma» no: lleva la firma');
+  assert.ok(!/le da el papel que no tiene/.test(todo), '«papel» se confunde con la hoja');
+});
+test('segunda auditoría: la mesa «Quién habla y a quién» no dice que Lucía pide lo mismo (a la amiga le pide ayuda), y el laboratorio no usa «referente»', () => {
+  const lab = JSON.stringify(require('./texto-y-contexto.js').laboratorio, (k, v) => (typeof v === 'function' ? String(v) : v));
+  assert.ok(!/pide lo mismo|Lo que pide es igual|El pedido es el mismo en las tres/.test(lab));
+  assert.ok(!/referente/.test(lab.replace(/\/\/[^\n]*/g, '')), '«referente» es de Cohesión y coherencia');
 });
