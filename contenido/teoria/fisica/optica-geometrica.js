@@ -958,10 +958,10 @@
       const x = espejo ? -xF : xF;
       // La «F» va justo debajo del foco, a unos 17 px: ahí queda el hueco entre los dos rayos que se abren desde el foco.
       // En la lente, el foco del otro lado tiene debajo los tres rayos que ya cruzaron (segunda auditoría: la «F» salía
-      // tachada): su letra va arriba y a la derecha del punto, donde no pasa ninguno.
-      const otroLado = !espejo && x > 0 && o.rayos !== false;
+      // tachada): en la lente convergente, su letra va arriba y a la derecha del punto, donde no pasa ninguno.
+      const otroLado = !espejo && fv > 0 && x > 0 && o.rayos !== false;
       if (x > v.x0 + 0.5 && x < v.x1 - 0.5) { datos.puntos.push({ x, y: 0, r: 3.5, color: 'i' });
-        datos.textos.push(otroLado ? { x: x + 6 / escala(v), y: 6 / escala(v), t: 'F', color: 'i', peso: 700, ancla: 'start' } : { x, y: -17 / escala(v), t: 'F', color: 'i', peso: 700 }); }
+        datos.textos.push(otroLado ? { x: x + 6 / escala(v), y: 6 / escala(v), t: 'F', color: 'i', peso: 700, ancla: 'start' } : { x: !espejo && fv < 0 && x > 0 ? x - 7 / escala(v) : x, y: (!espejo && fv < 0 && x > 0 ? -27 : -17) / escala(v), t: 'F', color: 'i', peso: 700 }); }
     }
     if (im && !o.oculta) {
       const xi = X(im.di), hi = im.m * o.h;
