@@ -189,6 +189,10 @@
     if (!(def.laboratorio && def.laboratorio.length)) return def.ideas.map(i => Object.assign(juegoComoMesa(i, i.id), { titulo: i.titulo }));
     const mapa = def.laboratorioIdeas || {};
     const mesas = def.laboratorio.map(m => Object.assign({}, m, { ideas: mapa[m.id] || [] }));
+    // laboratorioJuegos: 'id-de-idea' (Mesa 1.0, 15 dic 2026): la unidad no tenía laboratorio y sus juegos ya se guardaron
+    // en la colección y en los retos con el id de la idea. Cada idea sigue aportando su juego con ese id, aunque una mesa
+    // nueva también la practique: así nada de lo guardado se pierde.
+    if (def.laboratorioJuegos === 'id-de-idea') { for (const i of def.ideas) mesas.push(juegoComoMesa(i, i.id)); return mesas; }
     for (const i of def.ideas) if (!mesas.some(m => m.ideas.includes(i.id))) mesas.push(juegoComoMesa(i, `juego-${i.id}`));
     return mesas;
   };
@@ -319,7 +323,16 @@
   //   todo: true si lo primero tiene que entrar completo (el texto de un paso), no solo sus primeros 96 px
   const ANCHA_LAB = '(min-width:1080px),(min-width:600px) and (max-height:520px)';
   function banco({ raiz, vista, lec, fig, ancha, primero, arriba, piso, todo }) {
-    let lecMax = 0, vivo = true, techo = Infinity;
+    let lecMax = 0, vivo = true, techo = Infinity, legible = 0, subible = null;
+    // El alto con que la letra más chica del dibujo plano mide LETRA_MIN px (23 dic: en el celular bajaba a 9 px o menos).
+    // Solo crece, como el de la lectura, para que el dibujo no baile mientras se mueve un control.
+    const LETRA_MIN = 11;
+    const altoLegible = dib => {
+      if (!dib || dib.tagName === 'CANVAS') return 0;
+      let px = Infinity;
+      for (const t of dib.querySelectorAll('text')) { const m = t.textContent.trim() && t.getScreenCTM(), k = m ? parseFloat(getComputedStyle(t).fontSize) * Math.hypot(m.a, m.b) : 0; if (k > 1 && k < px) px = k; }
+      return px < Infinity ? Math.ceil(dib.getBoundingClientRect().height * LETRA_MIN / px) : 0;
+    };
     const pisoNav = () => { const n = document.querySelector('#nav'), r = n && n.getBoundingClientRect(); return r && r.top > innerHeight / 2 ? r.top : innerHeight; };
     const medir = () => {
       if (!vivo || !raiz.isConnected) return;
@@ -337,10 +350,17 @@
       // larga), el dibujo cede lo que falta. Un dibujo plano no baja de 200 px ni pierde más de la cuarta parte de su
       // alto; una escena 3D, de 220 px de lienzo (más su pie con «Vista inicial»).
       const pri = !an && primero && primero(), dib = fig.querySelector('svg, canvas');
+      // La letra manda sobre las dos medidas: si con algo más de alto se lee, el dibujo llega hasta la mitad de la pantalla;
+      // y no cede ante el control más de lo que la letra aguanta.
+      if (!an) { legible = Math.max(legible, altoLegible(dib)); if (legible > tope && legible <= innerHeight * 0.5) poner(Math.min(legible, techo)); }
       if (pri && dib) {
         const falta = pri.getBoundingClientRect().top + (todo ? pri.offsetHeight : Math.min(pri.offsetHeight, 96)) - raiz.getBoundingClientRect().top + 6 - (piso ? piso() : pisoNav());
         const pie3d = fig.querySelector('.kit-3d-pie'), alto0 = (dib.tagName === 'CANVAS' ? fig : dib).getBoundingClientRect().height;
-        const minimo = dib.tagName === 'CANVAS' ? 220 + (pie3d ? pie3d.offsetHeight : 0) : Math.max(200, alto0 * 0.75);   // ni tan chico que no se lea
+        // En «Mira» el texto del paso va primero: la página sube hasta dejar el dibujo arriba (subirTarjeta) y, si ni así
+        // entra, el dibujo cede lo que falta aunque la letra quede chica.
+        if (subible === null) subible = Math.max(0, vista.offsetTop - raiz.offsetTop);
+        const lee = Math.min(legible, alto0, todo ? alto0 - falta + subible - 6 : Infinity);
+        const minimo = dib.tagName === 'CANVAS' ? 220 + (pie3d ? pie3d.offsetHeight : 0) : Math.max(200, alto0 * 0.75, lee);   // ni tan chico que no se lea
         if (falta > 0) poner(Math.max(minimo, alto0 - falta));
       }
       minimoUltimo = dib ? (dib.tagName === 'CANVAS' ? 220 + ((fig.querySelector('.kit-3d-pie') || {}).offsetHeight || 0) : 200) : 200;
@@ -362,7 +382,7 @@
     if (ro) { ro.observe(lec); ro.observe(vista); }
     addEventListener('resize', medir);
     return { medir, caber,
-      reiniciar() { lecMax = 0; raiz.style.removeProperty('--lab-lec'); },
+      reiniciar() { lecMax = 0; legible = 0; raiz.style.removeProperty('--lab-lec'); },
       soltar() { vivo = false; removeEventListener('resize', medir); if (ro) ro.disconnect(); for (const k of ['--lab-fig', '--lab-lec', '--lab-vista']) raiz.style.removeProperty(k); } };
   }
 
@@ -508,8 +528,19 @@
     if (idea) requestAnimationFrame(() => {
       const t = $app.querySelector('.te-ideas'); if (!t) return;
       const on = t.querySelector('.te-chip.on');
-      if (on && on.offsetLeft + on.offsetWidth > t.clientWidth) t.scrollLeft = on.offsetLeft + on.offsetWidth - t.clientWidth + 24;
-      const mirar = () => { t.classList.toggle('mas-der', t.scrollLeft + t.clientWidth < t.scrollWidth - 4); t.classList.toggle('mas-izq', t.scrollLeft > 4); };
+      if (!matchMedia('(max-width:600px)').matches) { if (on && on.offsetLeft + on.offsetWidth > t.clientWidth) t.scrollLeft = on.offsetLeft + on.offsetWidth - t.clientWidth + 24; }
+      else {
+        // Celular: la tira empieza en una idea entera; al llegar al final, la primera que asomaba quedaba cortada por la mitad.
+        // El 18 % es el difuminado de la derecha (estilos).
+        const izq = e => e.offsetLeft - t.offsetLeft, x = on ? izq(on) + on.offsetWidth - t.clientWidth + (on.nextElementSibling ? t.clientWidth * 0.18 : 2) : 0;
+        if (x > 2 && t.scrollWidth > t.clientWidth + 1) {
+          const pos = izq([...t.children].find(e => izq(e) >= x) || on), falta = pos - (t.scrollWidth - t.clientWidth);
+          if (falta > 0) t.style.paddingRight = `${falta + 2}px`;
+          t.scrollLeft = pos;
+        }
+      }
+      // El difuminado de la izquierda no va encima de la idea actual: le borraba el número.
+      const mirar = () => { const d = on ? on.offsetLeft - t.offsetLeft - t.scrollLeft : Infinity; t.classList.toggle('mas-der', t.scrollLeft + t.clientWidth < t.scrollWidth - 4); t.classList.toggle('mas-izq', t.scrollLeft > 4 && !(d > -4 && d < t.clientWidth * 0.18)); };
       mirar(); t.addEventListener('scroll', mirar, { passive: true });
     });
 
@@ -642,6 +673,13 @@
           if (y > 40 && Math.abs(scrollY - y) > 2) scrollTo(0, y); };
         requestAnimationFrame(subirTarjeta);
       }
+      // «Predice» en una columna: la barra fija tapaba el final de la pregunta. La página sube hasta que se lee entera,
+      // pero sin pasar del comienzo de la figura (en verbal, la figura es el texto que hay que leer primero).
+      if (m === 'predice' && !si.prediccion && !matchMedia(ANCHA_IDEA).matches) requestAnimationFrame(() => {
+        const preg = raiz.isConnected && raiz.dataset.m === m && zona.querySelector('.te-preg'); if (!preg) return;
+        const y0 = raiz.getBoundingClientRect().top + scrollY - 6, tope = cajaF.getBoundingClientRect().top + scrollY - 6;
+        const y = Math.min(tope, Math.max(y0, preg.getBoundingClientRect().bottom + scrollY - (innerHeight - 76 - $('.te-accion').offsetHeight - 32)));
+        if (y > 40) scrollTo(0, y); });
       const foco = zona.querySelector('h3,[data-foco]');
       if (foco && document.activeElement && document.activeElement !== document.body) foco.focus({ preventScroll: true });
     };
@@ -1469,6 +1507,7 @@
       const aviso = () => avisoJuego({ minimo: o.minimo, probados: probados.size, mision: !!mis, lograda: misionHecha(),
         valores: ctr.some(c => !c.opciones) || !ctr.length, opciones: ctr.some(c => c.opciones) });
       const pintarJ = (contar = true) => {
+        T.acotar(ctr, vals);      // un control con tope (su máximo depende de otro) nunca lo pasa
         const P = Kit.piezas[j.pieza || o.piezaPorDefecto], dib = j.dibujo(vals);
         // Pieza viva (montar, como quim-molecula-3d): se monta una vez y después solo se actualiza; las demás, SVG.
         if (P.montar) {
@@ -1511,7 +1550,9 @@
           if (!el) continue;
           if (c.opciones) el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(String(vals[c.id]) === b.dataset.v)));
           else {
-            el.querySelector('input').value = vals[c.id];
+            const inp = el.querySelector('input');
+            if (typeof c.tope === 'function') { const t = String(T.ajustar(c, c.tope(vals))); if (inp.max !== t) inp.max = t; }
+            inp.value = vals[c.id];
             // Solo el texto del número (nodeValue): cambiar los nodos dispararía el marcado del glosario en cada cuadro.
             const out = el.querySelector('output'), txt = valorPlano(c, vals[c.id]);
             if (out.childNodes.length === 1 && out.firstChild.nodeType === 3) { if (out.firstChild.nodeValue !== txt) out.firstChild.nodeValue = txt; }
@@ -1584,7 +1625,8 @@
         if (anim && cambio && anim.ids.some(k => k in cambio)) anim.pausar();      // arrastrar lo animado lo detiene
         for (const [k, v] of Object.entries(cambio || {})) {
           const c = ctr.find(x => x.id === k); if (!c) continue;
-          const nv = T.ajustar(c, v);
+          let nv = T.ajustar(c, v);
+          if (!c.opciones && typeof c.tope === 'function') nv = Math.min(nv, T.ajustar(c, c.tope(Object.assign({}, vals, cambio))));
           if (nv !== vals[k]) { vals[k] = nv; cambio_ = true; }
         }
         return cambio_;
@@ -1623,6 +1665,23 @@
         if (aplicar({ [c.id]: c.opciones[(k + 1) % c.opciones.length].valor })) { tocar(); pintarJ(true); }
       };
       f.addEventListener('click', enToque);
+      // Arrastre dentro de una pieza 3D (nucleo/kit/vivo3d.js, manijas): un solo evento, kit3d:arrastra. La pieza avisa el
+      // punto del dedo y la mesa dice qué controles cambian (arrastres3d: { id, etiqueta, mover(punto, valores) }), con su
+      // motor; o la pieza ya trae los controles que pide el gesto (detail.cambio). Como una manija SVG: pausa lo animado y
+      // cuenta el caso al soltar; si la pieza lo pide (detail.sigue), lo animado que tomó el dedo sigue solo al soltar.
+      const arr3 = j.arrastres3d || [];
+      let tomo3 = false;
+      const en3d = e => {
+        const d = e.detail || {}, a = arr3.find(x => x.id === d.id);
+        if (d.punto && !a) return;
+        let c = d.cambio || null;
+        if (d.punto) { try { c = a.mover(d.punto, Object.assign({}, vals)); } catch (err) { c = null; } }
+        tocar();
+        if (anim && anim.corre() && c && anim.ids.some(k => k in c)) tomo3 = true;   // si ya estaba en pausa, sigue en pausa
+        if (c && aplicar(c)) pintarJ(false);
+        if (d.fin) { pintarJ(true); if (d.sigue && tomo3 && anim) anim.seguir(); tomo3 = false; }
+      };
+      f.addEventListener('kit3d:arrastra', en3d);
       // ---------- Animación (decisión de Gerson, 15 nov: física y química se mueven solas) ----------
       // Un control con `auto: { velocidad, modo }` (el tiempo t, un ángulo que gira…) avanza solo apenas se abre la
       // pantalla, sin apretar nada. La figura, la gráfica y los números de la lectura se mueven con él. Se pausa con su
@@ -1699,7 +1758,8 @@
         const alGirar = () => { if (pista.some(q => q.alGirar || q.c.id === 'giro')) pausar(); };
         f.addEventListener('kit3d:gira', alGirar);
         rotulo(); arrancar();
-        anim = { ids: autos.map(c => c.id), id: autos[0].id, pausar,
+        anim = { ids: autos.map(c => c.id), id: autos[0].id, pausar, corre: () => corriendo,
+          seguir() { if (!corriendo && !reducido()) { corriendo = true; rotulo(); arrancar(); } },
           destruir() { corriendo = false; if (raf) cancelAnimationFrame(raf); if (io) io.disconnect(); document.removeEventListener('visibilitychange', alVolver); f.removeEventListener('kit3d:gira', alGirar); } };
       }
       const enInput = e => {
@@ -1729,6 +1789,7 @@
           if (roFig) roFig.disconnect();
           if (slotC) { slotC.hidden = true; slotC.textContent = ''; }
           if (misEl && misEl.parentNode !== z) misEl.remove();
+          f.removeEventListener('kit3d:arrastra', en3d);
           f.removeEventListener('pointerdown', abajo); f.removeEventListener('pointermove', mueve);
           f.removeEventListener('pointerup', arriba); f.removeEventListener('pointercancel', arriba);
           f.removeEventListener('touchstart', sinScroll); f.removeEventListener('click', enToque); f.classList.remove('con-manijas', 'arrastrando', 'sin-tocar');

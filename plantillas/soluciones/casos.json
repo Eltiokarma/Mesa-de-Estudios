@@ -8,7 +8,8 @@
     { "nombre": "Masas molares de academia", "fn": "masaMolar", "args": ["NaCl"], "espera": { "valor": 58.5 },
       "tambien": [ { "args": ["NaOH"], "espera": { "valor": 40 } }, { "args": ["H2SO4"], "espera": { "valor": 98 } }, { "args": ["HCl"], "espera": { "valor": 36.5 } },
                    { "args": ["C6H12O6"], "espera": { "valor": 180 } }, { "args": ["C12H22O11"], "espera": { "valor": 342 } }, { "args": ["CH3COOH"], "espera": { "valor": 60 } },
-                   { "args": ["NaClO"], "espera": { "valor": 74.5 } }, { "args": ["H2O"], "espera": { "valor": 18 } }, { "args": ["C2H5OH"], "espera": { "valor": 46 } } ] },
+                   { "args": ["NaClO"], "espera": { "valor": 74.5 } }, { "args": ["H2O"], "espera": { "valor": 18 } }, { "args": ["C2H5OH"], "espera": { "valor": 46 } },
+                   { "args": ["CuSO4"], "espera": { "valor": 159.5 } }, { "args": ["KNO3"], "espera": { "valor": 101 } } ] },
 
     { "nombre": "Fila 'Solución · % en masa': 20 g de NaCl en 80 g de agua → 20 % (sobre el solvente daría 25 %)",
       "fn": "solucion", "args": [{ "soluto": "NaCl", "g": 20, "gSolvente": 80 }],

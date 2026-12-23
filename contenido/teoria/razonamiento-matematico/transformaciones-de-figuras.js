@@ -551,11 +551,107 @@
   };
   const mayorArea = una(() => Math.max(...casosDe(mesaBarre.controles).map(areaBarre)));
 
+  // ---------- Mesa 5: «Fichas sobre la mesa» (17 dic 2026) ----------
+  // Una mesa de trabajo en 3D (rm-fichas-3d) con cinco casos: una ficha que se gira hasta calzar en su meta, otra que solo
+  // calza si se voltea (con un espejo de pie que muestra su reflejo), una que pide los dos movimientos, una copa de
+  // fósforos que se da vuelta moviendo solo dos palitos y una hoja doblada dos veces que se corta y se abre sola. Todo lo
+  // calcula nucleo/transformaciones3d.js (ficha, copa, huecos); la pieza dibuja lo que recibe.
+  const TR = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/transformaciones3d.js') : self.Transformaciones);
+  const FICHAS = () => Kit.piezas['rm-fichas-3d'];
+  const valT = v => ({ g: v.g, v: v.v === 'volteada' ? 1 : 0, x: v.x, y: v.y });
+  const esFicha = c => c === 'giro' || c === 'espejo' || c === 'dos';
+  const copaDe = v => TR().copa(valT(v)), papelDe = v => TR().huecos(valT(v)), fichaDe = v => TR().ficha(v.caso, valT(v));
+  const NOMBRE_CASO = { giro: 'Girar', espejo: 'Voltear', dos: 'Dos movimientos', fosforos: 'Fósforos', papel: 'Papel doblado' };
+  function datosFichas(v) {
+    const t = TR(), base = { caso: v.caso, tablero: t.TABLERO };
+    if (esFicha(v.caso)) {
+      const F = fichaDe(v);
+      return Object.assign(base, { ficha: Object.assign({}, F, { pieza: t.PIEZAS[F.pieza] }), rotulos: { ficha: v.v === 'volteada' ? 'tu ficha (volteada)' : 'tu ficha', meta: 'meta' },
+        alt: `Ficha de ${F.celdas.length} casillas girada ${v.g}° ${v.v === 'volteada' ? 'y volteada' : 'boca arriba'}, con la esquina roja en la columna ${F.marcada[0] + 1}, fila ${F.marcada[1] + 1}. `
+          + (F.calza ? 'Calza en la meta.' : 'No calza en la meta.') + (F.espejo ? ` En el espejo, su reflejo ${F.reflejoEnMeta ? 'cae justo en la meta' : 'no cae en la meta'}.` : '') });
+    }
+    if (v.caso === 'fosforos') {
+      const C = copaDe(v);
+      return Object.assign(base, { copa: C, alt: `Copa de 4 fósforos con una aceituna dentro. La copa nueva está ${C.alReves ? 'al revés' : 'derecha o de lado'}: se quedan ${4 - C.mover} fósforos y se mueven ${C.mover}; la aceituna queda ${C.fuera ? 'fuera' : 'dentro'}.` });
+    }
+    const P = papelDe(v);
+    return Object.assign(base, { papel: P, alt: `Hoja doblada dos veces con un corte de 3 casillas. Al abrirla hay ${P.casillas} casillas cortadas en ${P.piezas} ${P.piezas === 1 ? 'hueco' : 'huecos'}${P.calza ? ', igual que la meta' : ''}.` });
+  }
+  const copaResuelta = g => g.caso === 'fosforos' && (k => k.alReves && k.mover === 2 && k.fuera)(copaDe(g));
+  const mesaFichas = {
+    id: 'fichas-sobre-la-mesa', titulo: 'Fichas sobre la mesa', pieza: 'rm-fichas-3d',
+    consigna: 'Elige un caso. Gira la mesa con el dedo, arrastra la ficha o la copa naranja, y usa los botones para girar, voltear y mover.',
+    controles: [
+      { id: 'caso', etiqueta: 'Caso', inicio: 'giro', opciones: Object.keys(NOMBRE_CASO).map(k => ({ valor: k, texto: NOMBRE_CASO[k] })) },
+      { id: 'g', etiqueta: 'Girar (horario)', min: 0, max: 270, paso: 90, inicio: 0, unidad: '°', decimales: 0, color: 'c-h' },
+      { id: 'v', etiqueta: 'Cara', inicio: 'arriba', opciones: [{ valor: 'arriba', texto: 'Boca arriba' }, { valor: 'volteada', texto: 'Volteada' }] },
+      { id: 'x', etiqueta: 'Mover a la derecha', min: 0, max: 6, paso: 1, inicio: 0, decimales: 0 },
+      { id: 'y', etiqueta: 'Mover hacia abajo', min: 0, max: 3, paso: 1, inicio: 0, decimales: 0 },
+    ],
+    // El dedo sobre la ficha (o la copa nueva) la lleva por el tapete: el motor da su ancho y alto, y la esquina queda
+    // donde el centro de la figura cae bajo el dedo.
+    arrastres3d: [
+      { id: 'ficha', etiqueta: 'la ficha', mover: (p, v) => {
+        if (!esFicha(v.caso)) return {};
+        const t = TR(), c = t.transformar(t.PIEZAS[t.CASOS[v.caso].pieza], v.g, valT(v).v), [cc, ff] = FICHAS().aCasilla({ caso: v.caso, tablero: t.TABLERO }, p);
+        const w = Math.max(...c.map(q => q[0])) + 1, h = Math.max(...c.map(q => q[1])) + 1;
+        return { x: Math.max(0, Math.min(6, Math.round(cc - w / 2))), y: Math.max(0, Math.min(3, Math.round(ff - h / 2))) };
+      } },
+      { id: 'copa', etiqueta: 'la copa nueva', mover: (p, v) => {
+        if (v.caso !== 'fosforos') return {};
+        const t = TR(), b = t.transformarPalitos(t.COPA.palitos, v.g, valT(v).v).flat(), [cc, ff] = FICHAS().aCasilla({ caso: 'fosforos' }, p);
+        const w = Math.max(...b.map(q => q[0])), h = Math.max(...b.map(q => q[1]));
+        return { x: Math.max(0, Math.min(6, Math.round(cc - w / 2))), y: Math.max(0, Math.min(3, Math.round(ff - h / 2))) };
+      } },
+    ],
+    dibujo: v => ({ datos: datosFichas(v), estado: {} }),
+    lectura: v => {
+      if (esFicha(v.caso)) {
+        const F = fichaDe(v), fin = F.calza ? { v: 'c-o', t: '¡calza!' } : F.reflejoEnMeta ? 'su reflejo calza' : 'no calza';
+        return [{ v: 'c-h', t: `Giro ${v.g}°` }, v.v === 'volteada' ? ', volteada' : ', boca arriba', ' · orientación ', F.invertida ? 'invertida' : 'original', ' · ', fin];
+      }
+      if (v.caso === 'fosforos') {
+        const C = copaDe(v);
+        return [{ v: 'c-o', t: C.alReves ? 'Copa al revés' : 'Copa sin voltear' }, ' · se mueven ', { v: 'c-h', t: `${C.mover} fósforos` }, C.fuera ? ' · aceituna fuera' : ''];
+      }
+      const P = papelDe(v);
+      return ['Un corte, ', { v: 'c-h', t: `${P.casillas} casillas` }, ` abiertas en ${P.piezas} ${P.piezas === 1 ? 'hueco' : 'huecos'}`, P.calza ? ' · ¡como la meta!' : ''];
+    },
+    // Retos: cada uno se comprueba con el motor que da lo que se dibuja (ficha, copa, huecos).
+    invitaciones: [
+      { texto: 'En «Girar», calza la ficha en la meta sin voltearla.',
+        logrado: v => v.caso === 'giro' && fichaDe(v).calza,
+        bien: 'Un cuarto de vuelta horario: la esquina roja pasó de la izquierda a la derecha.',
+        pista: 'Sigue la esquina roja: ¿dónde está en la meta?' },
+      { texto: 'En «Voltear», calza la ficha en la meta. ¿Basta con girarla?',
+        logrado: v => v.caso === 'espejo' && fichaDe(v).calza,
+        bien: 'Ningún giro alcanza: voltearla da su imagen en el espejo, con la orientación invertida.',
+        pista: 'Mira su reflejo en el espejo y prueba «Volteada».' },
+      { texto: 'En «Dos movimientos», calza la ficha en la meta.',
+        logrado: v => v.caso === 'dos' && fichaDe(v).calza,
+        bien: 'Volteada y girada 90°: ningún movimiento solo alcanzaba.',
+        pista: 'Primero mira si la meta tiene la orientación de la ficha o la invertida.' },
+      { texto: 'En «Fósforos», da vuelta la copa moviendo solo 2 fósforos y deja la aceituna fuera.',
+        logrado: v => copaResuelta(v),
+        bien: 'Dos palitos se quedan con otro papel: una pared se vuelve pie, y el pie, pared.',
+        pista: 'Gira la copa naranja 180° y córrela hasta que su pie caiga sobre una pared turquesa.' },
+      { texto: 'En «Fósforos», guarda dos copas al revés: una que mueva 2 fósforos y otra más.',
+        logrado: (v, guardados) => guardados.some(copaResuelta) && guardados.some(g => g.caso === 'fosforos' && (k => k.alReves && k.mover > 2)(copaDe(g))),
+        bien: 'La misma copa en otro lugar: dónde la pones decide cuántos fósforos mueves.',
+        pista: 'Guarda la copa al revés en dos lugares distintos.',
+        testigo: [{ caso: 'fosforos', g: 180, v: 'arriba', x: 2, y: 0 }, { caso: 'fosforos', g: 180, v: 'arriba', x: 6, y: 3 }] },
+      { texto: 'En «Papel doblado», corta para que al abrir quede el hueco en cruz de la meta.',
+        logrado: v => v.caso === 'papel' && papelDe(v).calza,
+        bien: 'La muesca toca los dos dobleces: sus cuatro reflejos se juntan en una sola cruz.',
+        pista: 'Lleva el corte a la esquina donde se cruzan los dos dobleces.' },
+    ],
+  };
+
   return {
     unidad: 'razonamiento-matematico.transformaciones-de-figuras',
     version: '0.2.0',
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-plano.js'],
+    requiere: ['/nucleo/kit/piezas/rm-plano.js', '/nucleo/transformaciones3d.js', '/nucleo/kit/piezas/rm-fichas-3d.js'],
     // Glosario (docs/teoria.md, 4d): las palabras que esta unidad estrena en el curso. «Reflejo» viene de Máximos y
     // mínimos; «perímetro», «circunferencia» y «radio», de unidades anteriores.
     glosario: [
@@ -582,12 +678,16 @@
       { termino: 'sector', def: 'Parte de un círculo limitada por dos radios y el arco entre ellos, como una tajada de torta.',
         formas: ['sector', 'sectores'], ejemplo: 'Radio 6 y 90°: un cuarto de círculo, 9π cm².', ver: ['radio'] },
       { termino: 'disección', def: 'Cortar una figura en piezas que se reacomodan para formar otra, con la misma área.' },
+      { termino: 'voltear', def: 'Dar vuelta una figura como una carta: queda su imagen en un espejo, con la orientación invertida.',
+        formas: ['voltear', 'volteada', 'voltearla', 'volteo'], ver: ['orientación', 'reflejo'] },
+      { termino: 'doblez', def: 'Línea por donde se dobla un papel. Al abrirlo, lo cortado aparece reflejado a cada lado de esa línea.',
+        formas: ['doblez', 'dobleces'] },
       { termino: 'equilátero', def: 'Triángulo que tiene sus tres lados iguales, y también sus tres ángulos.',
         formas: ['equilátero', 'equiláteros'] },
     ],
-    // Laboratorio: dos movimientos seguidos, la moneda alrededor de discos de varios tamaños y el segmento con el punto
+    // Laboratorio: las fichas sobre la mesa (3D, cinco casos), dos movimientos seguidos, la moneda alrededor de discos de varios tamaños y el segmento con el punto
     // fijo que se corre.
-    laboratorio: [mesaDos, mesaDisco, mesaBarre],
+    laboratorio: [mesaFichas, mesaDos, mesaDisco, mesaBarre],
     historia: {
       texto: 'En 1905, Henry Dudeney mostró una disección articulada: cuatro piezas que forman un triángulo equilátero o un cuadrado. Cambiar la disposición conservaba el área. Eso no significa que todo movimiento conserve también el perímetro o la orientación: hay que mirar qué transformación se aplicó.',
       pregunta: '¿Qué se conserva cuando una figura se mueve?',
@@ -596,6 +696,7 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
+      'fichas-sobre-la-mesa': ['mover-sin-deformar'],
       'dos-movimientos': ['mover-sin-deformar'],
       'moneda-y-disco': ['rodamiento'],
       'punto-fijo-movil': ['area-barrida'],

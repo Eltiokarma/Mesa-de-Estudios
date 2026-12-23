@@ -212,6 +212,11 @@
         else if (c.inicio < c.min || c.inicio > c.max) mal(d, `control ${c.id}: inicio fuera de rango`);
         else if (Math.abs(ajustar(c, c.inicio) - c.inicio) > 1e-9) mal(d, `control ${c.id}: inicio ${c.inicio} no cae en la grilla min + k·paso`);
         if (c.color && !Ecuacion.COLORES.includes(c.color)) mal(d, `control ${c.id}: color ${c.color}`);
+        if (c.tope !== undefined && !c.opciones) {
+          const t = typeof c.tope === 'function' ? c.tope(inicio(j)) : NaN;
+          if (!(t >= c.min && t <= c.max)) mal(d, `control ${c.id}: tope(valores) debe dar un número entre min y max`);
+          else if (c.inicio > t) mal(d, `control ${c.id}: inicio por encima de su tope`);
+        }
       }
       if (typeof j.dibujo !== 'function') { mal(d, 'dibujo(valores) debe ser una función'); return; }
       const base = inicio(j);
@@ -220,6 +225,7 @@
         if (c.opciones) for (const op of c.opciones) casos.push(Object.assign({}, base, { [c.id]: op.valor }));
         else casos.push(Object.assign({}, base, { [c.id]: c.min }), Object.assign({}, base, { [c.id]: c.max }));
       }
+      for (const v of casos) acotar(ctr, v);
       for (const v of casos) {
         dibujaCon(`${d} ${JSON.stringify(v)}`, j.dibujo(v), j.pieza || piezaPorDefecto);
         if (typeof j.lectura === 'function') {
@@ -257,6 +263,22 @@
           for (const [k, val] of Object.entries(quieto)) {
             const c = ctr.find(x => x.id === k);
             if (c && !c.opciones && Math.abs(ajustar(c, val) - v[k]) > 1e-9) mal(da, `en ${JSON.stringify(v)} la manija no está donde dice su valor (${k}: ${v[k]} → ${ajustar(c, val)})`);
+          }
+        }
+      }
+      // Arrastres 3D (Mesa 1.0): la pieza viva manda el punto del dedo sobre el plano de su manija; mover da controles.
+      for (const ar of j.arrastres3d || []) {
+        const da = `${d} arrastre 3D ${ar && ar.id}`;
+        if (!ar || !/^[a-z0-9-]+$/i.test(ar.id || '') || typeof ar.mover !== 'function') { mal(da, 'necesita id y mover(punto, valores)'); continue; }
+        if (!ar.etiqueta) mal(da, 'sin etiqueta (la lee el lector de pantalla)');
+        for (const v of casos) for (const [x, y] of [[0, 1], [1, 0], [0, -1], [-1, 0], [0.6, -0.8], [0, 0]]) {
+          let cambio;
+          try { cambio = ar.mover({ x, y, z: 0 }, Object.assign({}, v)); } catch (err) { mal(da, `mover falló: ${err.message}`); break; }
+          if (!cambio || typeof cambio !== 'object') { mal(da, 'mover debe devolver un objeto { control: valor }'); break; }
+          for (const [k, val] of Object.entries(cambio)) {
+            const c = ctr.find(q => q.id === k);
+            if (!c) mal(da, `mover cambia «${k}», que no es un control (todo arrastre necesita su alternativa con − y +)`);
+            else if (!c.opciones && !Number.isFinite(val)) mal(da, `mover da ${k} = ${val}`);
           }
         }
       }
@@ -355,7 +377,7 @@
       if (inv.testigo !== undefined) {
         const t = Array.isArray(inv.testigo) ? inv.testigo : null;
         if (!t || !t.length || t.length > 6) { mal(di, 'testigo: lista de 1 a 6 casos { control: valor }'); return; }
-        for (const v of t) for (const c of ctr) if (!v || v[c.id] === undefined || ajustar(c, v[c.id]) !== v[c.id]) { mal(di, `testigo: ${JSON.stringify(v)} no es un caso de la grilla (${c.id})`); return; }
+        for (const v of t) for (const c of ctr) if (!v || v[c.id] === undefined || ajustar(c, v[c.id]) !== v[c.id] || acotar(ctr, Object.assign({}, v))[c.id] !== v[c.id]) { mal(di, `testigo: ${JSON.stringify(v)} no es un caso de la grilla (${c.id})`); return; }
         if (!ok(t[t.length - 1], t)) mal(di, `el testigo no la cumple («${inv.texto}»)`);
         return;
       }
@@ -402,6 +424,9 @@
     if (def.laboratorio !== undefined) {
       if (!Array.isArray(def.laboratorio) || !def.laboratorio.length || def.laboratorio.length > 5) mal(def.unidad, 'laboratorio: de 1 a 5 mesas (una puede ser la mesa 3D)');
       const mids = new Set();
+      // laboratorioJuegos: 'id-de-idea': los juegos de las ideas son mesas con el id de su idea (app/teoria.js, mesasDe).
+      if (def.laboratorioJuegos !== undefined && def.laboratorioJuegos !== 'id-de-idea') mal(def.unidad, "laboratorioJuegos: solo 'id-de-idea'");
+      if (def.laboratorioJuegos === 'id-de-idea') for (const i of def.ideas || []) if (i && i.id) mids.add(i.id);
       for (const [k, mesa] of (Array.isArray(def.laboratorio) ? def.laboratorio : []).entries()) {
         const dm = `laboratorio ${k + 1} (${mesa && mesa.id})`;
         if (!mesa || !/^[a-z0-9-]+$/.test(mesa.id || '') || mids.has(mesa.id)) { mal(dm, 'id inválido o repetido'); continue; }
@@ -718,7 +743,22 @@
 
   // Todos los casos de la grilla de controles; si son más de 20 000, una muestra fija (misma semilla siempre).
   // La usan el validador de retos y el «Muéstrame» del laboratorio (app/teoria.js).
+  // Un control numérico puede traer `tope(valores) → número`: su máximo depende de otro control (Mesa 1.0, 16 dic: las
+  // esquinas que se pueden cortar dependen del sólido elegido). acotar baja el valor al tope; la grilla no trae los
+  // casos que lo pasan (no existen para el alumno).
+  function acotar(ctr, v) {
+    for (const c of ctr || []) if (!c.opciones && typeof c.tope === 'function') {
+      const t = ajustar(c, c.tope(v));
+      if (v[c.id] > t) v[c.id] = t;
+    }
+    return v;
+  }
   function grilla(ctr) {
+    const casos = grillaToda(ctr);
+    return ctr.some(c => !c.opciones && typeof c.tope === 'function')
+      ? casos.filter(v => ctr.every(c => c.opciones || typeof c.tope !== 'function' || v[c.id] <= ajustar(c, c.tope(v)))) : casos;
+  }
+  function grillaToda(ctr) {
     const dom = ctr.map(c => c.opciones ? c.opciones.map(o => o.valor)
       : Array.from({ length: Math.floor((c.max - c.min) / c.paso + 1e-9) + 1 }, (_, k) => ajustar(c, c.min + k * c.paso)));
     const total = dom.reduce((n, d) => n * d.length, 1);
@@ -757,8 +797,8 @@
     // La misión y los retos también cuentan: un control que no cambia el dibujo pero sí decide si se cumplen, actúa.
     const metas = [juego && juego.mision].concat((juego && juego.invitaciones) || []).filter(x => x && typeof x.logrado === 'function');
     const memo = new Map();
-    const firma = v => {
-      const k = JSON.stringify(v);
+    const firma = v0 => {
+      const v = acotar(ctr, Object.assign({}, v0)), k = JSON.stringify(v);   // con tope, el caso que ve el alumno
       if (!memo.has(k)) { let f = null; try {
         f = JSON.stringify([juego.dibujo(v), juego.lectura ? juego.lectura(v) : '', arr.map(a => a.donde(v)),
           metas.map(x => { try { return x.logrado(v, [], juego) === true; } catch (e) { return null; } })], (kk, x) => (typeof x === 'function' ? '' : x));
@@ -828,6 +868,6 @@
 
   // Las faltas de una unidad con calidad 2 que una excepción con fecha deja pasar (la lista de pendientes de la unidad).
   const pendientes = (def, o = {}) => (def && def.calidad >= 2 && Reglas ? Reglas.aplicar(def, o, api).pendientes.map(h => `${h.donde}: [${h.regla}] ${h.que} (pendiente desde ${h.fecha}: ${h.motivo})`) : []);
-  const api = { unidad, unidades, problemas, pendientes, plano, inicio, ajustar, grilla, actuan, barajar, ordenAhoraTu, figuraRegla, ejemplosAbiertos, numerosDe, textoSVG, textoMundo, PERSONAJES, ACTUACION, PRESUPUESTO, MOMENTOS, momentosDe, PASOS_RESUELTO, palabras };
+  const api = { unidad, unidades, problemas, pendientes, plano, inicio, ajustar, acotar, grilla, actuan, barajar, ordenAhoraTu, figuraRegla, ejemplosAbiertos, numerosDe, textoSVG, textoMundo, PERSONAJES, ACTUACION, PRESUPUESTO, MOMENTOS, momentosDe, PASOS_RESUELTO, palabras };
   return api;
 });

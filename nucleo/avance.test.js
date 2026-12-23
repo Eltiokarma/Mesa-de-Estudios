@@ -2013,6 +2013,31 @@ test('migrar: los casos guardados en «El techo de Z» pasan a «Z que gira y se
   assert.equal(est.teoria[U].lab.logradas['nivel-libre'], undefined, 'ningún reto aparece logrado en la mesa destino');
 });
 
+// Mesas 1 a 6 (22 dic 2026): «La caja que se estira» (`caja-que-crece`) salió de Rutas y visualización espacial; sus
+// casos se mudan a «La caja que gira», que llega a las mismas medidas. La caja no se recorta y ningún reto pasa.
+test('migrar: los casos de «La caja que se estira» pasan a «La caja que gira» con la misma caja y la ruta 1', () => {
+  const U = 'razonamiento-matematico.rutas-y-visualizacion-espacial';
+  const est = { teoria: { [U]: { lab: { mesa: 'caja-que-crece', logradas: { 'caja-que-crece': [0, 1, 3], 'caja-que-gira': [2] }, ayudas: { 'caja-que-crece': { 1: 2 } } } } },
+    coleccion: [{ id: 'x', unidad: U, mesa: 'caja-que-crece', valores: { a: 4, b: 3, c: 1 }, nombre: 'La de 280' },
+      { id: 'y', unidad: U, mesa: 'caja-que-gira', valores: { a: 2, b: 2, c: 1, k: 7 } },
+      { id: 'z', unidad: U, mesa: 'caja-que-crece', valores: { a: 2, b: 1, c: 2 } },
+      { id: 'w', unidad: 'aritmetica.mcd-y-mcm', mesa: 'caja-que-crece', valores: { a: 1 } }] };
+  A.migrar(est);
+  assert.deepEqual(est.coleccion[0], { id: 'x', unidad: U, mesa: 'caja-que-gira', valores: { a: 4, b: 3, c: 1, k: 1 }, nombre: 'La de 280' }, 'la caja de 4 × 3 × 1 sigue siendo de 4 × 3 × 1');
+  assert.deepEqual(est.coleccion[1].valores, { a: 2, b: 2, c: 1, k: 7 }, 'lo de la mesa nueva no se toca');
+  assert.deepEqual(est.coleccion[2], { id: 'z', unidad: U, mesa: 'caja-que-gira', valores: { a: 2, b: 1, c: 2, k: 1 } });
+  assert.equal(est.coleccion[3].mesa, 'caja-que-crece', 'otra unidad no se toca');
+  const lab = est.teoria[U].lab;
+  assert.equal(lab.mesa, 'caja-que-gira');
+  assert.deepEqual(lab.logradas, { 'caja-que-crece': [0, 1, 3], 'caja-que-gira': [2] }, 'ningún reto aparece logrado en la mesa nueva sin haberse hecho');
+  assert.equal(lab.ayudas['caja-que-gira'], undefined, 'tampoco las ayudas');
+  assert.equal(est.mesaCajaRutasRM, 1);
+  est.coleccion[0].valores.k = 5;
+  A.migrar(est);
+  assert.equal(est.coleccion[0].valores.k, 5, 'una sola vez');
+  const limpio = {}; A.migrar(limpio); assert.equal(limpio.mesaCajaRutasRM, undefined, 'sin nada que mudar no deja marca');
+});
+
 test('migrar: los casos de «El gráfico de la cooperativa» pasan a «El eje libre», con los dos retos que allá valen lo mismo', () => {
   const U = 'razonamiento-verbal.textos-discontinuos';
   const est = { teoria: { [U]: { lab: { mesa: 'clave', logradas: { clave: [0, 1, 2], 'eje-libre': [2] }, ayudas: { clave: { 1: 1, 2: 1 } } } } },

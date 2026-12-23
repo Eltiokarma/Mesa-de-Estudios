@@ -27,11 +27,11 @@
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
   const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/equilibrio-quimico/motor.js'),
-    require('../../../plantillas/equilibrio-practica/motor.js'))
-    : fabrica(root.Kit, root.MotorEquilibrio, root.MotorEquilibrioPractica);
+    require('../../../plantillas/equilibrio-practica/motor.js'), require('../../../nucleo/equilibrio3d.js'))
+    : fabrica(root.Kit, root.MotorEquilibrio, root.MotorEquilibrioPractica, root.Equilibrio3D);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, MQ, MP) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, MQ, MP, E3) {
   'use strict';
   const idx = (s, k) => ((s % k) + k) % k;
   const letra = L => ({ negrita: [L] });
@@ -745,7 +745,64 @@
   ];
 
   // ---------- Laboratorio: una mesa sin preguntas ----------
-  const LAB = [{
+  // Mesa 3D (Mesa 5, 17 dic 2026, docs/3d.md): el recipiente donde la reacción va y vuelve, animado. Las cantidades, Q,
+  // Kc y las moléculas salen de nucleo/equilibrio3d.js (que usa este mismo motor de la plantilla); la figura, la lectura
+  // y los retos leen el mismo instante. Concentración naranja, Kc violeta, volumen turquesa, temperatura carmín, Q en tinta.
+  const E3v = v => E3.instante(v);
+  const HACIA3 = I => {
+    const R = I.reaccion;
+    return I.fase === 'equilibrio' ? null : I.sentido === 'directa' ? `avanza hacia ${E3.lado(R, R._prod)}` : `retrocede hacia ${E3.lado(R, R._reac)}`;
+  };
+  const lecturaRecipiente = v => {
+    const I = E3v(v), q = E3.cifras(I.Q);
+    if (I.fase === 'equilibrio') return ['Q = ', Kc, ` = ${E3.cifras(I.K)}: equilibrio; ida y vuelta igual de rápidas`];
+    return [`Q = ${q} ${I.Q < I.K ? '<' : '>'} `, Kc, ` = ${E3.cifras(I.K)}: ${HACIA3(I)}`];
+  };
+  const MESA3D = {
+    id: 'recipiente-vivo', titulo: 'El recipiente que va y vuelve', pieza: 'quim-equilibrio-3d',
+    consigna: 'Gira el recipiente, elige la reacción y qué cambia a los 10 s. Corre en cámara lenta: mira la gráfica y la aguja de Q.',
+    controles: [
+      { id: 'r', etiqueta: 'Reacción', opciones: [{ valor: 'no2', texto: 'N₂O₄ ⇌ 2 NO₂ (absorbe calor)' }, { valor: 'nh3', texto: 'N₂ + 3 H₂ ⇌ 2 NH₃ (libera calor)' },
+        { valor: 'hi', texto: 'H₂ + I₂ ⇌ 2 HI (libera calor)' }] },
+      { id: 'c', etiqueta: 'A los 10 s', opciones: E3.CAMBIOS.map(x => ({ valor: x.valor, texto: x.texto })) },
+      { id: 't', etiqueta: 'tiempo', min: 0, max: 24, paso: 0.1, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 1, modo: 'repite' } },
+    ],
+    dibujo: v => ({ datos: E3.escena(v).datos, estado: {} }),
+    lectura: lecturaRecipiente,
+    invitaciones: [
+      { texto: 'Pausa con la mezcla ya en equilibrio y mira el recipiente: ¿se quedó quieto?',
+        logrado: v => v.c === 'nada' && E3v(v).fase === 'equilibrio', pista: 'Espera a que la aguja de Q llegue a la marca de Kc y toca Pausa.',
+        bien: 'Siguen naciendo moléculas en los dos sentidos, igual de rápido: por eso nada cambia.' },
+      { texto: 'Agrega reactivo y pausa mientras la aguja de Q sigue a la izquierda de Kc.',
+        logrado: v => { const I = E3v(v); return v.c === 'agrega' && I.despues && I.sentido === 'directa' && I.Q < 0.9 * I.K; },
+        bien: 'Sobra reactivo: Q es menor que Kc y la mezcla forma más producto.' },
+      { texto: 'Reduce a la mitad el volumen del N₂O₄ y pausa cuando vuelva al equilibrio.',
+        logrado: v => { const I = E3v(v); return v.r === 'no2' && v.c === 'comprime' && v.t >= 11 && I.fase === 'equilibrio'; },
+        bien: 'Ahora hay más N₂O₄: gana el lado con menos moles de gas.' },
+      { texto: 'Reduce a la mitad el volumen del HI y pausa justo después del cambio.',
+        logrado: v => { const I = E3v(v); return v.r === 'hi' && v.c === 'comprime' && v.t >= 10 && v.t <= 12 && I.fase === 'equilibrio'; },
+        bien: 'Dos moles de gas a cada lado: Q no cambia y la mezcla no se desplaza.' },
+      { texto: 'Calienta el N₂O₄ y el amoniaco; guarda los dos ya en equilibrio.',
+        logrado: (v, g) => {
+          const ok = (x, r) => { if (x.r !== r || x.c !== 'calienta') return false; const I = E3v(x); return I.despues && I.fase === 'equilibrio'; };
+          const todos = [v, ...g];
+          return (ok(v, 'no2') || ok(v, 'nh3')) && todos.some(x => ok(x, 'no2')) && todos.some(x => ok(x, 'nh3'));
+        },
+        testigo: [{ r: 'no2', c: 'calienta', t: 20 }, { r: 'nh3', c: 'calienta', t: 20 }],
+        bien: 'Kc subió en el N₂O₄ y bajó en el amoniaco: gana el sentido que absorbe calor.' },
+      { texto: 'Guarda la misma reacción en el mismo instante, con y sin catalizador, cuando solo una llegó.',
+        logrado: (v, g) => {
+          const todos = [v, ...g], par = x => todos.find(y => y.r === x.r && y.t === x.t && y.c === (x.c === 'cataliza' ? 'nada' : 'cataliza'));
+          if (v.c !== 'nada' && v.c !== 'cataliza') return false;
+          const o = par(v); if (!o) return false;
+          const con = v.c === 'cataliza' ? v : o, sin = v.c === 'cataliza' ? o : v;
+          return E3v(con).fase === 'equilibrio' && E3v(sin).fase !== 'equilibrio';
+        },
+        testigo: [{ r: 'no2', c: 'nada', t: 4 }, { r: 'no2', c: 'cataliza', t: 4 }],
+        bien: 'Con catalizador llega antes, pero al mismo equilibrio: Kc no cambia.' },
+    ],
+  };
+  const LAB = [MESA3D, {
     id: 'mezcla-libre', titulo: 'Arma la mezcla y compara', pieza: 'recta',
     consigna: 'Arma una mezcla de N₂O₄ y NO₂ y elige la temperatura. Mira de qué lado de Kc cae Q.',
     controles: [
@@ -776,12 +833,13 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/plantillas/equilibrio-quimico/motor.js', '/plantillas/equilibrio-practica/motor.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/quim-equilibrio.js'],
+    requiere: ['/plantillas/equilibrio-quimico/motor.js', '/plantillas/equilibrio-practica/motor.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/quim-equilibrio.js',
+      '/nucleo/elementos.js', '/nucleo/equilibrio3d.js', '/nucleo/kit/piezas/quim-equilibrio-3d.js'],
     letras: LETRAS_U,
     historia: HISTORIA,
     glosario: GLOSARIO,
     laboratorio: LAB,
-    laboratorioIdeas: { 'mezcla-libre': ['cociente-q', 'le-chatelier'] },
+    laboratorioIdeas: { 'recipiente-vivo': ['equilibrio-dinamico', 'cociente-q', 'le-chatelier'], 'mezcla-libre': ['cociente-q', 'le-chatelier'] },
     ideas: [dinamico, constante, cociente, tabla, presiones, chatelier],
     _probar: { P3, P4, K0, K120, EQ0, KP5, TUBOS, valoresDe, juntos, en, quieto, vol6, tras, pintar, VEQ },
   };

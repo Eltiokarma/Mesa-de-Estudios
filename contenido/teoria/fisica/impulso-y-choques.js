@@ -9,10 +9,12 @@
  * Las pruebas independientes recalculan cada respuesta y distractor en 400 semillas.
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
-  if (typeof module === 'object' && module.exports) module.exports = def;
+  // El motor de la mesa de aire (Mesa 5) se pide al usarlo: en la app llega por `requiere` (window.MotorChoques).
+  const nodo = typeof module === 'object' && module.exports;
+  const def = fabrica(nodo ? require('../../../nucleo/kit/kit.js') : root.Kit, () => (nodo ? require('../../../plantillas/choques/motor.js') : root.MotorChoques));
+  if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, motorChoques) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   const v = { v: 'c-o', t: 'v' }, p = { v: 'c-i', t: 'p' }, F = { v: 'c-h', t: 'F' }, t = { v: 'c-d', t: 't' };
@@ -1901,6 +1903,107 @@
     };
   })();
 
+  // ---- Mesa «La mesa de aire» (Mesa 5, 17 dic 2026; pieza fis-mesa-aire-3d) ----
+  // Cinco casos sobre una mesa de aire, sin roce: rebotan (elástico), se pegan, de frente (se pegan), el cañón que retrocede
+  // y el billar. Todo sale de plantillas/choques/motor.js (mesa y retroceso, con sus casos): dónde está cada disco en cada t,
+  // su velocidad, la p de cada uno antes y después, la P total y la Ec. La toma se congela cuando un disco llega al borde.
+  // t corre en cámara lenta (velocidad 0,5: dos segundos de pantalla por cada segundo de la mesa).
+  const CASOS_MA = [{ valor: 'rebotan', texto: 'Rebotan' }, { valor: 'pegan', texto: 'Se pegan' }, { valor: 'frente', texto: 'De frente' },
+    { valor: 'canon', texto: 'Cañón' }, { valor: 'billar', texto: 'Billar' }];
+  const BORDE_MA = { xmin: -3, xmax: 3, ymin: -1.5, ymax: 1.5 };
+  const radioMA = m => 0.22 * Math.cbrt(m) + 0.07;
+  const cacheMA = new Map();
+  const escenaMA = val => {
+    const k = [val.caso, val.mA, val.mB, val.v].join('|');
+    let s = cacheMA.get(k);
+    if (s) return s;
+    const M = motorChoques(), rA = radioMA(val.mA), rB = val.caso === 'canon' ? 0.14 : radioMA(val.mB);
+    if (val.caso === 'canon') s = M.retroceso({ m1: val.mA, m2: val.mB, v2: val.v, x1: -0.4, x2: -0.4 + rA + 0.42, t0: 0.4, r1: rA, r2: rB, borde: BORDE_MA });
+    else {
+      const o = { m1: val.mA, m2: val.mB, r1: rA, r2: rB, x1: -2.3, x2: -0.6, v1x: val.v, e: val.caso === 'pegan' || val.caso === 'frente' ? 0 : 1, borde: BORDE_MA };
+      if (val.caso === 'frente') Object.assign(o, { x1: -1.6, x2: 1.6, v2x: -val.v });
+      if (val.caso === 'billar') Object.assign(o, { x2: 0, y1: -(rA + rB) / 2 });
+      s = M.mesa(o);
+    }
+    s = Object.assign({}, s, { rA, rB, ahora: t => { const q = s.estado(t); return { q, EcHoy: q.choco ? s.EcDespues : s.EcAntes, P: q.choco ? s.pDespues : s.pAntes }; } });
+    if (cacheMA.size > 300) cacheMA.clear();
+    cacheMA.set(k, s);
+    return s;
+  };
+  const modMA = p => Math.hypot(p.x, p.y);
+  const MA_TESTIGO = { caso: 'rebotan', mA: 2, mB: 2, v: 2, t: 0 };
+  const guardadoMA = (val, gs) => gs.some(g => ['caso', 'mA', 'mB', 'v'].every(c => g[c] === val[c]));
+  const mesaAire = {
+    id: 'mesa-de-aire', titulo: 'La mesa de aire', pieza: 'fis-mesa-aire-3d',
+    consigna: 'Elige un caso: los discos se mueven solos, en cámara lenta. Cambia masas y rapidez con − y +, y gira la mesa. Compara antes y ahora.',
+    controles: [
+      { id: 'caso', etiqueta: 'Caso', opciones: CASOS_MA, inicio: 'rebotan' },
+      { id: 'mA', etiqueta: 'Masa de A, mA', color: 'c-f', min: 1, max: 4, paso: 1, inicio: 2, unidad: 'kg', decimales: 0 },
+      { id: 'mB', etiqueta: 'Masa de B, mB', color: 'c-f', min: 1, max: 4, paso: 1, inicio: 2, unidad: 'kg', decimales: 0 },
+      { id: 'v', etiqueta: 'Rapidez de lanzamiento, v', color: 'c-o', min: 1, max: 4, paso: 0.5, inicio: 2, unidad: 'm/s', decimales: 1 },
+      { id: 't', etiqueta: 't', color: 'c-d', min: 0, max: 3, paso: 0.05, inicio: 0, unidad: 's', decimales: 2, auto: { velocidad: 0.5, modo: 'repite' } },
+    ],
+    dibujo: val => {
+      const s = escenaMA(val), { q, EcHoy, P } = s.ahora(val.t), canon = val.caso === 'canon';
+      const huellas = [[], []];
+      // Huella: un punto cada 1/16 s de la mesa, hasta el instante actual (más separados, más rápido).
+      for (let k = 0; k < 48 && k / 16 <= val.t + 1e-9; k++) { const e = s.estado(k / 16); huellas[0].push([e.x1, e.y1]); huellas[1].push([e.x2, e.y2]); }
+      const ds = val.t - s.tChoque, chispa = s.tChoque !== null && ds >= 0 && ds <= 0.3 && s.contacto ? { x: s.contacto.x, y: s.contacto.y, s: ds / 0.3 } : null;
+      const nombre = CASOS_MA.find(c => c.valor === val.caso).texto;
+      return { datos: {
+        caso: val.caso, vista: { giro: 0, inclinacion: 38 }, mesa: BORDE_MA,
+        discos: [
+          { x: q.x1, y: q.y1, r: s.rA, vx: q.v1x, vy: q.v1y, cuerpo: canon ? 'canon' : 'disco', rotulo: `A · ${f(val.mA, 0)} kg` },
+          { x: q.x2, y: q.y2, r: s.rB, vx: q.v2x, vy: q.v2y, cuerpo: canon ? 'bala' : 'disco', rotulo: `B · ${f(val.mB, 0)} kg` },
+        ],
+        huellas, cm: { x: q.xcm, y: q.ycm }, P, chispa,
+        pizarra: { antes: { p: s.partes.antes, Ec: s.EcAntes }, ahora: { p: q.choco ? s.partes.despues : s.partes.antes, Ec: EcHoy }, despues: { p: s.partes.despues, Ec: s.EcDespues } },
+        rotulos: { antes: `Ec ${f(s.EcAntes, 1)} J`, ahora: `Ec ${f(EcHoy, 1)} J`, Pantes: `P = ${f(modMA(s.pAntes), 1)} kg·m/s`, P: `P = ${f(modMA(P), 1)} kg·m/s` },
+        alt: `Mesa de aire, caso «${nombre}»: A de ${f(val.mA, 0)} kg y B de ${f(val.mB, 0)} kg, lanzamiento a ${f(val.v, 1)} m/s. `
+          + `Cantidad de movimiento total ${f(modMA(s.pAntes), 1)} kg·m/s antes y ${f(modMA(s.pDespues), 1)} kg·m/s después; `
+          + `energía cinética de ${f(s.EcAntes, 1)} J a ${f(s.EcDespues, 1)} J. A los ${f(val.t, 2)} s, ${q.choco ? 'ya chocaron' : 'todavía no chocan'}.`,
+      } };
+    },
+    lectura: val => {
+      const s = escenaMA(val), { q, EcHoy, P } = s.ahora(val.t), Pq = { v: 'c-i', t: 'P' };
+      if (!q.choco) return [val.caso === 'canon' ? 'Listo para disparar · ' : 'Se acercan · ', Pq, ` = ${f(modMA(P), 1)} kg·m/s · `, crEC, ` = ${f(EcHoy, 1)} J`];
+      return [Pq, `: ${f(modMA(s.pAntes), 1)} → ${f(modMA(P), 1)} kg·m/s · `, crEC, `: ${f(s.EcAntes, 1)} → ${f(EcHoy, 1)} J`];
+    },
+    leyenda: [{ s: { v: 'c-f', t: 'm' }, t: 'masa de cada disco' }, { s: { v: 'c-o', t: 'v' }, t: 'velocidad: la flecha sobre cada disco' },
+      { s: { v: 'c-i', t: 'P' }, t: 'cantidad de movimiento total: la de A más la de B, punta con cola' }, { s: crEC, t: 'energía cinética total: la barra' }],
+    invitaciones: [
+      { texto: 'En «Rebotan», haz que B salga más rápido de lo que llegó A.',
+        logrado: val => val.caso === 'rebotan' && escenaMA(val).v2fx > val.v + 1e-9,
+        bien: 'Un A más pesado empuja más: B sale a 2 · mA · v / (mA + mB).',
+        pista: 'Prueba con A mucho más pesado que B.',
+        testigo: [Object.assign({}, MA_TESTIGO, { mA: 4, mB: 1 })] },
+      { texto: 'En «Se pegan», pierde justo la mitad de la energía cinética.',
+        logrado: val => val.caso === 'pegan' && Math.abs(escenaMA(val).fraccionPerdida - 0.5) < 1e-9,
+        bien: 'Con masas iguales se pierde mB / (mA + mB): la mitad. La P total no cambió.',
+        pista: 'La fracción que se pierde depende solo de las masas.',
+        testigo: [Object.assign({}, MA_TESTIGO, { caso: 'pegan' })] },
+      { texto: 'En «De frente», haz que queden quietos después del choque.',
+        logrado: val => val.caso === 'frente' && escenaMA(val).v1f === 0 && escenaMA(val).v2f === 0,
+        bien: 'Sus p eran opuestas: P total cero antes y después. Toda la Ec se volvió calor.',
+        pista: 'Los dos llegan con la misma rapidez: ¿qué masas dan p opuestas iguales?',
+        testigo: [Object.assign({}, MA_TESTIGO, { caso: 'frente' })] },
+      { texto: 'Haz que el cañón retroceda a 1 m/s.',
+        logrado: val => val.caso === 'canon' && Math.abs(escenaMA(val).v1 + 1) < 1e-9,
+        bien: 'El cañón lleva la p opuesta a la bala: mA · 1 = mB · v.',
+        pista: 'El cañón retrocede a mB · v / mA.',
+        testigo: [Object.assign({}, MA_TESTIGO, { caso: 'canon', mA: 4, mB: 1, v: 4 })] },
+      { texto: 'En el billar, haz que A y B salgan en ángulo recto.',
+        logrado: val => val.caso === 'billar' && Math.abs(escenaMA(val).anguloSalida - 90) < 1e-6,
+        bien: 'Masas iguales y sin perder Ec: salen a 90°. Mira el triángulo de p.',
+        pista: 'Mira qué pasa cuando las dos bolas tienen la misma masa.',
+        testigo: [Object.assign({}, MA_TESTIGO, { caso: 'billar' })] },
+      { texto: 'Guarda «Rebotan» y «Se pegan» con las mismas masas y rapidez.',
+        logrado: (val, gs) => ['rebotan', 'pegan'].includes(val.caso) && guardadoMA(val, gs)
+          && gs.some(g => ['rebotan', 'pegan'].includes(g.caso) && g.caso !== val.caso && g.mA === val.mA && g.mB === val.mB && g.v === val.v),
+        bien: 'La misma P en los dos. Solo al pegarse se pierde Ec: la barra baja.',
+        testigo: [Object.assign({}, MA_TESTIGO), Object.assign({}, MA_TESTIGO, { caso: 'pegan' })] },
+    ] };
+
   return {
     unidad: 'fisica.impulso-y-choques', version: '0.4.0', calidad: 2, estado: 'completa',
     letras: {
@@ -1965,7 +2068,7 @@
   "m_total": "masa total del sistema",
   "c": "compresión del resorte"
 },
-    requiere: ["/nucleo/kit/piezas/fis-estatica.js","/nucleo/kit/piezas/ejes.js"],
+    requiere: ["/nucleo/kit/piezas/fis-estatica.js","/nucleo/kit/piezas/ejes.js","/plantillas/choques/motor.js","/nucleo/kit/piezas/fis-mesa-aire-3d.js"],
     glosario: [
   {
     "termino": "cantidad de movimiento",
@@ -2188,14 +2291,44 @@
       "Una carga mayor da más participación a su posición.",
       "Dos cargas iguales dan la misma participación a sus posiciones."
     ]
+  },
+  {
+    "termino": "mesa de aire",
+    "formas": [
+      "mesa de aire"
+    ],
+    "simple": "Una mesa que sopla aire por agujeritos para que los discos casi no rocen.",
+    "def": "Superficie con agujeros por donde sale aire; los discos flotan sobre él y se mueven casi sin rozamiento.",
+    "ejemplos": [
+      "En una mesa de aire, un disco empujado sigue en línea recta.",
+      "Dos discos de una mesa de aire chocan sin que el roce cambie su movimiento.",
+      "El juego de hockey de aire usa una mesa de aire."
+    ]
+  },
+  {
+    "termino": "retroceso",
+    "formas": [
+      "retroceso",
+      "retrocede",
+      "retroceda"
+    ],
+    "idea": "conservacion",
+    "simple": "El movimiento hacia atrás de lo que lanza algo hacia adelante.",
+    "def": "Movimiento contrario al de lo que se lanza; si todo estaba en reposo, las cantidades de movimiento suman cero.",
+    "ejemplos": [
+      "Un cañón retrocede al disparar una bala.",
+      "Una patinadora retrocede al lanzar una pelota pesada.",
+      "Un bote retrocede cuando alguien salta a la orilla."
+    ]
   }
 ],
     laboratorio: [
+      mesaAire,
       mesaDe('impulso-paleta', 'Paleta y pelota', 'impulso'),
       mesaDe('choques-acoplados', 'Carritos con acople', 'elastico-inelastico'),
       mesaDe('centro-posiciones', 'Carritos sobre la pista', 'centro-masa'),
     ],
-    laboratorioIdeas: { 'impulso-paleta': ['impulso'], 'choques-acoplados': ['elastico-inelastico'], 'centro-posiciones': ['centro-masa'] },
+    laboratorioIdeas: { 'mesa-de-aire': ['conservacion', 'elastico-inelastico'], 'impulso-paleta': ['impulso'], 'choques-acoplados': ['elastico-inelastico'], 'centro-posiciones': ['centro-masa'] },
     historia: {
       texto: 'Una pelota llega a una paleta y cambia su movimiento. Para estudiar ese intervalo elegimos primero el cuerpo o conjunto de cuerpos. Después comparamos las velocidades antes y después, y revisamos qué fuerzas actúan desde afuera. En un choque también distinguimos la energía cinética de la energía total: una parte puede convertirse en deformación o calor.',
       pregunta: '¿Qué cambia cuando ampliamos el sistema que estamos estudiando?',
