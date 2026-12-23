@@ -357,6 +357,35 @@
       // La misma distancia de G al eje; las medias (1,5; 2,5; 3,5) pasan al entero de arriba.
       pappus: v => (v.d === undefined || Number.isInteger(v.d) ? null : { d: enPaso(v.d, 1, 7, 1, 2) }),
     },
+    // Etapa 19, tanda 1 (23 dic 2026): tres unidades más (en Tipos de funciones e inversa todo caso viejo sigue valiendo).
+    'razonamiento-verbal.textos-filosoficos-y-cientificos': {
+      // El informe de los huertos es hoy el cuaderno de las lombrices, con el mismo control (oración 1 a 4): el caso de antes
+      // se reconoce por la versión con que se guardó. Se conserva la oración que solo propone (la 3 es hoy la 4); las demás
+      // (dato, método y límite) no tienen par y quedan en la 1, que es un dato observado. Igual que la mesa «informe».
+      'texto-cientifico': (v, mesa, c) => (!versionMenor(c && c.version, '0.3.0') || (c && c.valoresAntes !== undefined) ? null : { k: +v.k === 3 ? 4 : 1 }),
+      // Las cinco marcas del texto de la amistad (pregunta, término, tesis, objeción y respuesta) son hoy cuatro casos que
+      // se prueban contra la definición: ninguna tiene par. Abre como empieza el juego (caso 1), igual que la mesa «amistad».
+      'texto-filosofico': (v, mesa, c) => (!versionMenor(c && c.version, '0.3.0') || (c && c.valoresAntes !== undefined) ? null : { k: 1 }),
+    },
+    'razonamiento-verbal.lectura-en-ingles': {
+      // La idea tiene hoy mesa propia con su id, y el juego es esa mesa: el caso queda en ella. «Actually» (a) y «library» (b)
+      // siguen en el aviso; «used to» y «few» no, y quedan en «library». Leída como la palabra parecida, que es como abre.
+      'palabras-que-enganan': (v, mesa) => { if (v.s !== undefined) return null; const w = { k: v.k === 'a' ? 2 : 1, s: 'par' };
+        return mesa === 'palabras-que-enganan' ? w : { mesa: 'palabras-que-enganan', valores: w }; },
+      // La misma pregunta (qué propuesta cubre las tres oraciones) en la mesa propia de la idea: la que cubre todo es A; el
+      // detalle, B; la primera oración, C; la demasiado general, D. La oración que se miraba (f) ya no se elige.
+      'main-idea': (v, mesa) => { if (v.p !== undefined) return null; const w = { p: { main: 'A', detalle: 'B', primera: 'C', general: 'D' }[v.k] || 'B' };
+        return mesa === 'main-idea' ? w : { mesa: 'main-idea', valores: w }; },
+    },
+    'algebra.sucesiones-y-series': {
+      // La misma sucesión, por sus tres primeros términos: a₁, a₁ + k, a₁ + 2k, o a₁, a₁ · k, a₁ · k². El juego llega a 16:
+      // el tercer término de 2 · 3² = 18 y de 3 · 3² = 27 queda en 16 (esas dos ya no se leen como geométricas).
+      progresiones: v => { if (v.tipo === undefined) return null; const a1 = enPaso(v.a1, 1, 3, 1, 1), k = enPaso(v.k, 2, 3, 1, 2);
+        return v.tipo === 'multiplica' ? { a1, a2: a1 * k, a3: Math.min(16, a1 * k * k) } : { a1, a2: a1 + k, a3: a1 + 2 * k }; },
+      // Dos términos iniciales que se sumaban (cada término, la suma de los dos anteriores) no tienen par en el tanque con
+      // su bomba (aₙ₊₁ = aₙ/2 + β): abre como empieza el juego.
+      recurrencia: v => (v.b !== undefined ? null : { a1: 1000, b: 400 }),
+    },
   };
   function juegosCambiados(est) {
     let cambio = false;

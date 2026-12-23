@@ -33,6 +33,8 @@ const SALIERON = { 'semejanza-de-solidos': { t: rango(0.25, 1, 0.25) }, paralele
 const OTRAS = ['aritmetica.estadistica', 'algebra.exponenciales-y-logaritmos', 'aritmetica.analisis-combinatorio', 'geometria.geometria-analitica',
   'algebra.numeros-reales', 'aritmetica.conjuntos', 'razonamiento-matematico.trazos-y-perimetros', 'trigonometria.triangulos-oblicuangulos',
   'fisica.ondas-mecanicas', 'razonamiento-verbal.texto-y-contexto', 'razonamiento-verbal.textos-argumentativos-y-dialecticos', 'trigonometria.areas-y-lineas-notables'];
+// Las de la tanda 1 de la etapa 19 (juegos-cambiados-e19b.test.js).
+const E19B = ['razonamiento-verbal.textos-filosoficos-y-cientificos', 'razonamiento-verbal.lectura-en-ingles', 'algebra.sucesiones-y-series'];
 const combinar = o => Object.entries(o).reduce((l, [k, vs]) => l.flatMap(x => vs.map(v => Object.assign({}, x, { [k]: v }))), [{}]);
 const unidad = u => require(`../contenido/teoria/${u.replace('.', '/')}.js`);
 const plano = x => (typeof x === 'string' ? x : Array.isArray(x) ? x.map(plano).join('') : x && typeof x === 'object' ? plano(x.t !== undefined ? x.t : Object.values(x)) : x === undefined || x === null ? '' : String(x));
@@ -54,7 +56,7 @@ const mesasHoy = def => A.labDeUnidad(def).mesas.split(' ').map(id => ({ id }));
 const destinoDe = (def, c) => def.laboratorio.find(m => m.id === c.mesa) || (def.ideas.find(i => i.id === c.mesa.replace(/^juego-/, '')) || {}).juega;
 
 test('las reglas son las de la etapa 19 más las de antes, una por idea de VIEJOS (y la del juego que se muda a «escala»)', () => {
-  assert.deepEqual(Object.keys(A.JUEGOS_CAMBIADOS).sort(), OTRAS.concat(Object.keys(VIEJOS)).sort());
+  assert.deepEqual(Object.keys(A.JUEGOS_CAMBIADOS).sort(), OTRAS.concat(Object.keys(VIEJOS), E19B).sort());
   for (const [u, ideas] of Object.entries(VIEJOS)) {
     assert.deepEqual(Object.keys(A.JUEGOS_CAMBIADOS[u]).sort(), Object.keys(ideas).concat(u === PP ? ['semejanza-de-solidos'] : []).sort(), u);
     for (const id of Object.keys(ideas)) assert.ok(unidad(u).ideas.find(i => i.id === id).juega, `${u}/${id}: la idea sigue con su juego`);
