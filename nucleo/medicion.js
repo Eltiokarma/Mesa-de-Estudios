@@ -42,6 +42,9 @@
  *   marca autoevaluacion 'si' (me salió), 'no' o 'nose', y el evento NO lleva correcta. No es acierto medido y
  *   resumirRepaso lo cuenta aparte.
  *   { tipo: 'repaso', aciertos, total, nose, tipoBien, ms }   una al terminar la tanda
+ * «Ver el camino» (app/camino.js, 22 dic 2026):
+ *   { tipo: 'camino-item', curso, unidad, familia, problema, correcta, rapido, fallos: '1:opción | 2:no lo ve', ms }   una por caso
+ *   { tipo: 'camino', curso, unidad, aciertos, total, ms }   una al terminar la sesión (unidad vacía en la mezcla del curso)
  * Todos llevan además: t (fecha ISO), alumno (id anónimo), grado, colegio, version.
  */
 (function (root, fabrica) {
@@ -63,7 +66,9 @@
     // Cola de repaso (13 nov 2026).
     'paso', 'atraso', 'desde', 'tipoOpcion', 'tipoBien',
     // De dónde salió la pregunta del repaso y, en los problemas de papel, lo que marcó el alumno (14 nov 2026).
-    'fuente', 'autoevaluacion'];
+    'fuente', 'autoevaluacion',
+    // «Ver el camino» (22 dic 2026): la familia del caso, si fue en modo rápido y en qué pasos falló.
+    'familia', 'rapido', 'fallos'];
 
   // «No sé» de un evento: true o un número en los nuevos; nada en los de antes (cuenta como 0).
   const noseDe = e => (e.nose === true || e.nose === 'true' ? 1 : Number(e.nose) || 0);

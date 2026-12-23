@@ -8,6 +8,8 @@ Reglas:
 - `uni`, `grado`, `tema`, `nombre`: gana el cliente.
 - `repaso` (cola de repaso, nucleo/repaso.js): por unidad gana la ficha con más `hechos`; si empatan, la de `ultimo`
   más reciente; si también, la del cliente. `desde` se queda con la fecha más antigua y `leidos` se junta.
+- `camino` («Ver el camino», nucleo/camino.js): por familia gana la ficha con más `vistos`; si empatan, la del cliente.
+  `mirada` vale si vale en cualquiera de los dos lados.
 - `alumno`: siempre el id seudónimo de la cuenta.
 Lo que el contrato no nombra: gana el cliente si lo trae; si no, se conserva el del servidor.
 """
@@ -125,6 +127,30 @@ def _unir_repaso(srv, cli) -> dict:
     return out
 
 
+def _unir_camino(srv, cli) -> dict:
+    srv = srv if isinstance(srv, dict) else {}
+    cli = cli if isinstance(cli, dict) else {}
+    out = {}
+    for un in {**srv, **cli}:
+        a = srv.get(un) if isinstance(srv.get(un), dict) else {}
+        b = cli.get(un) if isinstance(cli.get(un), dict) else {}
+        out[un] = {}
+        for f in {**a, **b}:
+            x = a.get(f) if isinstance(a.get(f), dict) else None
+            y = b.get(f) if isinstance(b.get(f), dict) else None
+            if x is None and y is None:
+                continue
+            if x is not None and y is not None:
+                vx, vy = (v.get("vistos") if _num(v.get("vistos")) else 0 for v in (x, y))
+                g = copy.deepcopy(x if vx > vy else y)
+                if x.get("mirada") or y.get("mirada"):
+                    g["mirada"] = True
+            else:
+                g = copy.deepcopy(y if y is not None else x)
+            out[un][f] = g
+    return out
+
+
 def unir(servidor: dict | None, cliente: dict | None, alumno: str) -> dict:
     srv = copy.deepcopy(servidor) if isinstance(servidor, dict) else {}
     cli = copy.deepcopy(cliente) if isinstance(cliente, dict) else {}
@@ -138,5 +164,7 @@ def unir(servidor: dict | None, cliente: dict | None, alumno: str) -> dict:
     out["dias"] = _unir_dias(srv.get("dias"), cli.get("dias"))
     if "repaso" in srv or "repaso" in cli:
         out["repaso"] = _unir_repaso(srv.get("repaso"), cli.get("repaso"))
+    if srv.get("camino") or cli.get("camino"):
+        out["camino"] = _unir_camino(srv.get("camino"), cli.get("camino"))
     out["alumno"] = alumno
     return out

@@ -78,6 +78,24 @@
     }
     return u;
   }
+  // «Ver el camino» (nucleo/camino.js; misma regla que servidor/app/union.py): por familia gana la ficha con más
+  // vistos; si empatan, la del cliente. mirada vale si vale en cualquiera de los dos lados.
+  function unirCamino(s, c) {
+    s = esObj(s) ? s : {}; c = esObj(c) ? c : {};
+    const u = {};
+    for (const un of new Set([...Object.keys(s), ...Object.keys(c)])) {
+      const a = esObj(s[un]) ? s[un] : {}, b = esObj(c[un]) ? c[un] : {};
+      u[un] = {};
+      for (const f of new Set([...Object.keys(a), ...Object.keys(b)])) {
+        const x = esObj(a[f]) ? a[f] : null, y = esObj(b[f]) ? b[f] : null;
+        if (!x && !y) continue;
+        const g = copia(x && y ? ((Number(x.vistos) || 0) > (Number(y.vistos) || 0) ? x : y) : (y || x));
+        if (x && y && (x.mirada || y.mirada)) g.mirada = true;
+        u[un][f] = g;
+      }
+    }
+    return u;
+  }
   // servidor y cliente son dos est; la respuesta es otro objeto (no toca los de entrada).
   function unirEst(servidor, cliente) {
     const s = esObj(servidor) ? servidor : {}, c = esObj(cliente) ? cliente : {};
@@ -92,6 +110,7 @@
     }
     u.dias = [...new Set([...(s.dias || []), ...(c.dias || [])])].sort();
     if (s.repaso || c.repaso) u.repaso = unirRepaso(s.repaso, c.repaso);
+    if (s.camino || c.camino) u.camino = unirCamino(s.camino, c.camino);
     if (s.alumno) u.alumno = s.alumno;
     return u;
   }
