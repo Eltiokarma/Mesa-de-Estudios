@@ -110,7 +110,82 @@ test('Conjuntos: la mesa de conteo reparte U en cuatro regiones que suman n(U), 
     const w = Object.assign({}, base, v), d = m.dibujo(w).datos.regiones, lec = plano(m.lectura(w));
     const x = Math.min(w.x, w.a, w.b);
     if (w.a + w.b - x > w.u) { assert.match(lec, /más que/); continue; }
-    assert.equal(+d.A + +d.AB + +d.B + +d[''], w.u, JSON.stringify(w));
+    // La región de afuera lleva su nombre («ninguno: 3»): un número suelto en la esquina no decía qué contaba.
+    assert.match(d[''], /^ninguno: \d+$/);
+    assert.equal(+d.A + +d.AB + +d.B + +d[''].replace('ninguno: ', ''), w.u, JSON.stringify(w));
     assert.equal(+d.A + +d.AB, w.a); assert.equal(+d.B + +d.AB, w.b);
   }
+});
+
+// ---------- Correcciones de la auditoría y del lector en frío (23 dic) ----------
+const textoDe = x => plano(x).replace(/\u00a0/g, ' ');
+const idea = id => def.ideas.find(i => i.id === id);
+
+test('Conjuntos: la Predice 1 y el glosario no adelantan que los repetidos cuentan una vez', () => {
+  const p = idea('pertenencia').predice;
+  assert.doesNotMatch(p.datos.join(' '), /distint/);
+  assert.match(p.datos.join(' '), /n\(B\)/);
+  const card = def.glosario.find(g => g.termino === 'cardinal');
+  assert.doesNotMatch(card.simple, /distint/);
+  for (const e of card.ejemplos) { const m = e.match(/\{([^}]*)\}/); if (m) { const xs = m[1].split(';').map(t => t.trim()); assert.equal(new Set(xs).size, xs.length, e); } }
+  // Y el de «par ordenado» no responde la Predice 6 (¿es lo mismo en otro orden?).
+  assert.doesNotMatch(def.glosario.find(g => g.termino === 'par ordenado').ejemplos.join(' '), /≠/);
+});
+
+test('Conjuntos: las iniciales de frutas, platos y bebidas no repiten ninguna letra de la unidad', () => {
+  // La P es de P(A); a, b, c y d son las de los pares (a; b) y (c; d); A, B, C, U y x ya tienen dueño.
+  const tomadas = new Set([...Object.keys(def.letras), 'c', 'd']);
+  const e = idea('potencia');
+  const frutas = [e.predice.dibujo, e.regla.dibujo, { datos: e.mira.datos }, e.lee.tarjetas[0].dibujo].flatMap(d => d.datos.frutas.map(f => f.t));
+  for (const f of frutas) assert.ok(!tomadas.has(f), `fruta ${f}`);
+  assert.equal(new Set(e.predice.dibujo.datos.frutas.map(f => f.t)).size, 5);
+  const c = idea('cartesiano');
+  for (const v of Teoria.grilla(c.juega.controles)) {
+    const d = c.juega.dibujo(Object.assign({}, Teoria.inicio(c.juega), v)).datos;
+    const nombres = [...d.columnas, ...d.filas.map(f => f[0])].map(x => x.t).filter(Boolean);
+    const ini = nombres.map(t => t[0]);
+    assert.equal(new Set(ini).size, ini.length, nombres.join(' '));
+    for (const i of ini) assert.ok(!tomadas.has(i), `inicial ${i} de ${nombres.join(' ')}`);
+  }
+});
+
+test('Conjuntos: en el juego de las loncheras, «Lonchera k» es la k-ésima del dibujo y la misión no viene cumplida', () => {
+  const j = idea('potencia').juega, base = Teoria.inicio(j);
+  for (const v of Teoria.grilla(j.controles)) {
+    const w = Object.assign({}, base, v), ls = j.dibujo(w).datos.loncheras, k = ls.findIndex(l => l.marco);
+    assert.equal(k + 1, Math.min(w.i, ls.length), JSON.stringify(w));
+    assert.equal(ls.length, 2 ** w.k);
+    assert.match(textoDe(j.lectura(w)), new RegExp(`hay ${2 ** w.k} loncheras`));
+  }
+  assert.equal(j.mision.logrado(base), false);
+  assert.equal(j.mision.logrado({ k: 3, i: 1 }), true);
+  assert.deepEqual(j.dibujo({ k: 3, i: 1 }).datos.loncheras[0].frutas, []);
+});
+
+test('Conjuntos: la regla de tres conjuntos no trae letras sin dueño y la del producto no se contradice', () => {
+  const r = idea('tres-grupos').regla.dibujo.datos.regiones;
+  for (const t of Object.values(r)) assert.doesNotMatch(String(t), /[a-z]/, `región «${t}»`);
+  assert.deepEqual(r, { AB: String(8 - 3), AC: String(7 - 3), BC: String(5 - 3), ABC: '3' });
+  assert.doesNotMatch(idea('cartesiano').regla.condicion, /son distintos/);
+  // La misión del juego de tres conjuntos dice qué región es, sin «solo en ajedrez y teatro».
+  assert.doesNotMatch(idea('tres-grupos').juega.mision.texto, /solo en/);
+  assert.match(idea('tres-grupos').juega.consigna, /A y B, 6; A y C, 5; B y C, 4/);
+});
+
+test('Conjuntos: los retos de la mesa de conteo no escriben la fórmula que la Predice 4 pregunta', () => {
+  const m = def.laboratorio.find(x => x.id === 'conteo-universo');
+  for (const r of m.invitaciones.slice(0, 2)) assert.doesNotMatch(r.bien, /n\(A\) \+ n\(B\)/, r.bien);
+});
+
+test('Conjuntos: la mesa 3D escribe con «;» y cada reto se cumple con su testigo guardado, y no antes', () => {
+  const m = def.laboratorio[0], base = Teoria.inicio(m);
+  for (const r of m.invitaciones) {
+    for (const t of [r.texto, r.bien, r.pista]) assert.doesNotMatch(t, /\([^)]*,[^)]*\)|\{[^}]*,[^}]*\}/, t);
+    assert.equal(r.logrado(base, []), false, `«${r.texto}» no viene cumplido`);
+    const ult = r.testigo[r.testigo.length - 1];
+    assert.equal(r.logrado(ult, []), false, `«${r.texto}» pide guardar`);
+    assert.equal(r.logrado(ult, r.testigo), true, `«${r.texto}» se cumple con su testigo`);
+  }
+  for (const v of Teoria.grilla(m.controles)) assert.doesNotMatch(textoDe(m.lectura(Object.assign({}, base, v))), /\([^)]*,[^)]*\)|\{[^}]*,[^}]*\}/);
+  assert.match(m.invitaciones[2].texto, /\(3; x; calle\)/);
 });
