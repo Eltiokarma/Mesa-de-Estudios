@@ -482,16 +482,16 @@
   // En el mundo (idea 1). ISO 668: contenedor de 20 pies de 6,058 m × 2,438 m × 2,591 m por fuera; el de 40 pies mide
   // 12,192 m de largo con el mismo frente. TEU: la unidad de carga de un contenedor de 20 pies (comprobado con el buscador,
   // 23 dic 2026). Cuentas: 6,058 · 2,438 · 2,591 ≈ 38,3 m³; 12,192 ÷ 6,058 ≈ 2,01.
-  const CONT = { L: 6.058, a: 2.438, c: 2.591 };
+  const CONT = { L: 6.096, a: 2.438, c: 2.438 };   // 20 pies por 8 pies por 8 pies (1 pie = 0,3048 m)
   const MUNDO1 = {
     hecho: 'Los barcos cuentan su carga en cajas de 20 pies',
     parrafos: [
-      `Casi todo lo que llega por mar al puerto del Callao viaja en contenedores, cajas de acero con medidas fijadas por la norma ISO 668. El más común mide por fuera unos ${f(CONT.L)} m de largo, ${f(CONT.a)} m de ancho y ${f(CONT.c)} m de alto.`,
+      `Buena parte de la carga que cruza el mar viaja en contenedores: cajas de acero de medidas iguales en todo el mundo. El más común mide 20 pies de largo y 8 pies de ancho y de alto: unos ${f(CONT.L, 1)} m por ${f(CONT.a)} m por ${f(CONT.c)} m.`,
       `Como el frente es siempre el mismo, lo que cambia de un contenedor a otro es el largo. Por eso puertos y barcos miden su capacidad en TEU: un TEU es lo que ocupa una de esas cajas, unos ${f(CONT.L * CONT.a * CONT.c, 0)} m³ por fuera.`,
     ],
-    figura: fig(cajaFig(6.058, 2.438, 2.591, { e: 0.42, ta: '6,06 m', tb: '2,44 m', tc: '2,59 m', tresD: { giro: -24, alza: 20 }, alt: 'Un contenedor de 20 pies: una caja de unos 6,06 m de largo, 2,44 m de ancho y 2,59 m de alto.' })),
+    figura: fig(cajaFig(CONT.L, CONT.a, CONT.c, { e: 0.42, ta: '6,1 m', tb: '2,44 m', tc: '2,44 m', tresD: { giro: -24, alza: 20 }, alt: 'Un contenedor de 20 pies: una caja de unos 6,1 m de largo, 2,44 m de ancho y 2,44 m de alto.' })),
     pregunta: {
-      texto: 'Un contenedor de 40 pies tiene el mismo frente y unos 12,2 m de largo. ¿Cuántos TEU cuenta?',
+      texto: 'Un contenedor de 40 pies tiene el mismo frente y el doble de largo, unos 12,2 m. ¿Cuántos TEU cuenta?',
       opciones: [
         { id: 'c', texto: '2', correcta: true },
         { id: 'cuatro', texto: '4', error: 'GE2', siFuera: 'Pensaste bien que crece al doble de largo. Pero el frente, que es la base, no cambia: solo se duplica una medida, y el volumen también.' },
@@ -500,7 +500,7 @@
       ],
       porque: 'El contenedor es un prisma echado: su base es el frente y su altura, el largo. Con la misma base y el doble de largo, el volumen es el doble: 2 TEU.',
     },
-    fuente: 'ISO 668:2020, «Series 1 freight containers: classification, dimensions and ratings».',
+    fuente: 'Informes DTIC ADA198819 (1986) y ADA215502 (1989), en archive.org: contenedor de 8 × 8 × 20 pies y TEU.',
   };
 
   const prismaIdea = {
@@ -802,7 +802,7 @@
       ],
       porque: 'La altura es el cateto opuesto al ángulo de 75°: 114 = arista · sen 75°. La arista es 114 ÷ 0,97 ≈ 118 m.',
     },
-    fuente: 'Wikipedia, «Puerta de Europa» (torres KIO, Madrid).',
+    fuente: '«Imágenes de Madrid» (1995) y «Spain builds: arquitectura en España 1975-2005» (2006), en archive.org.',
   };
 
   const oblIdea = {
@@ -1074,21 +1074,21 @@
   const MUNDO3 = {
     hecho: 'La pirámide de vidrio del Louvre',
     parrafos: [
-      'La entrada principal del museo del Louvre, en París, es una pirámide de vidrio y acero diseñada por el arquitecto Ieoh Ming Pei. Se inauguró en 1989 y es una pirámide regular de base cuadrada.',
-      'Según el museo, su base mide unos 35 m de lado y su altura, unos 21 m. Los paneles de vidrio cubren las cuatro caras: para pedirlos, lo que importa es la apotema de cada cara.',
+      'En el patio del museo del Louvre, en París, se levanta una pirámide de vidrio diseñada por el arquitecto Ieoh Ming Pei. Se inauguró en 1989 y es una pirámide regular de base cuadrada.',
+      'Su base mide unos 35 m de lado y su altura, unos 21,6 m. Los paneles de vidrio cubren las cuatro caras: para pedirlos, lo que importa es la apotema de cada cara.',
     ],
-    figura: fig(pirFig(35, 21, { esc: 0.07, lado: '35 m', h: dI('21 m'), r: '17,5 m', ap: dO('Ap'), alt: 'La pirámide del Louvre: base cuadrada de 35 m de lado y 21 m de altura, con la apotema de una cara.' })),
+    figura: fig(pirFig(35, 21.6, { esc: 0.07, lado: '35 m', h: dI('21,6 m'), r: '17,5 m', ap: dO('Ap'), alt: 'La pirámide del Louvre: base cuadrada de 35 m de lado y 21,6 m de altura, con la apotema de una cara.' })),
     pregunta: {
       texto: '¿Cuánto mide, más o menos, la apotema de cada cara de la pirámide del Louvre?',
       opciones: [
-        { id: 'c', texto: '≈ 27 m', correcta: true },
-        { id: 'h', texto: '21 m', error: 'GE21', siFuera: 'Esa es la altura, a plomo. La apotema sube por la cara inclinada: es más larga.' },
-        { id: 'arista', texto: '≈ 32 m', error: 'GE-PP1', siFuera: 'Esa es la arista lateral, que llega a un vértice. La apotema llega al medio del lado, a 17,5 m del centro.' },
-        { id: 'suma', texto: '38,5 m', error: 'GE19', siFuera: 'Sumaste 21 y 17,5. La hipotenusa sale con Pitágoras, no sumando los catetos.' },
+        { id: 'c', texto: '≈ 28 m', correcta: true },
+        { id: 'h', texto: '21,6 m', error: 'GE21', siFuera: 'Esa es la altura, a plomo. La apotema sube por la cara inclinada: es más larga.' },
+        { id: 'arista', texto: '≈ 33 m', error: 'GE-PP1', siFuera: 'Esa es la arista lateral, que llega a un vértice. La apotema llega al medio del lado, a 17,5 m del centro.' },
+        { id: 'suma', texto: '39,1 m', error: 'GE19', siFuera: 'Sumaste 21,6 y 17,5. La hipotenusa sale con Pitágoras, no sumando los catetos.' },
       ],
-      porque: 'La altura de 21 m y la mitad del lado, 17,5 m, son los catetos: √(21² + 17,5²) ≈ 27,3 m.',
+      porque: 'La altura de 21,6 m y la mitad del lado, 17,5 m, son los catetos: √(21,6² + 17,5²) ≈ 27,8 m.',
     },
-    fuente: 'Museo del Louvre, «The Pyramid», louvre.fr.',
+    fuente: '«Histoire Tle S» (2014) y guía «Paris» (2013), en archive.org: 21,64 m de alto y unos 35 m de lado.',
   };
 
   const pirIdea = {
@@ -1376,16 +1376,16 @@
   const TIPOS4 = [base4, apotema4, trasvase4];
   const PRED4 = 'Un molde de pirámide regular de base cuadrada de 6 cm de lado y 9 cm de alto se llena de agua y se vacía en una caja de la misma base. ¿Hasta qué altura sube el agua?';
 
-  // En el mundo (idea 4). Gran Pirámide de Guiza: base de unos 230,3 m de lado, altura original de unos 146,6 m,
-  // volumen de unos 2,6 millones de m³ (Wikipedia, con Petrie; comprobado con el buscador, 23 dic 2026).
-  // Cuentas: 230² · 146,6 ÷ 3 ≈ 2 585 000; sin dividir ≈ 7 755 000; ÷ 2 ≈ 3 878 000.
+  // En el mundo (idea 4). Gran Pirámide de Guiza: base de unos 230,3 m de lado, altura original de unos 146,7 m (5776 pulgadas, Petrie),
+  // volumen de unos 2,6 millones de m³ y unos 2 300 000 bloques de 50 × 50 × 28 pulgadas (Petrie, leído en archive.org, 23 dic 2026).
+  // Cuentas: 230² · 146,7 ÷ 3 ≈ 2 587 000; sin dividir ≈ 7 760 000; ÷ 2 ≈ 3 880 000.
   const MUNDO4 = {
     hecho: 'Keops: una montaña de piedra con forma de pirámide',
     parrafos: [
-      'La Gran Pirámide de Guiza, en Egipto, se terminó hace unos 4500 años. Cuando era nueva medía unos 146,6 m de alto, y su base cuadrada tiene unos 230 m de lado.',
+      'La Gran Pirámide de Guiza, en Egipto, se construyó hace más de 4500 años. Cuando era nueva medía unos 146,7 m de alto, y su base cuadrada tiene unos 230 m de lado.',
       'Por dentro es casi toda de bloques de piedra caliza y granito. Saber su volumen sirve para estimar cuántos bloques se movieron: con un poco más de un metro cúbico por bloque, se habla de más de dos millones.',
     ],
-    figura: fig(pirFig(230, 146.6, { esc: 0.011, lado: '230 m', h: dI('146,6 m'), hLado: -1, alt: 'La Gran Pirámide: base cuadrada de unos 230 m de lado y unos 146,6 m de altura.' })),
+    figura: fig(pirFig(230, 146.7, { esc: 0.011, lado: '230 m', h: dI('146,7 m'), hLado: -1, alt: 'La Gran Pirámide: base cuadrada de unos 230 m de lado y unos 146,7 m de altura.' })),
     pregunta: {
       texto: '¿Cuál es, más o menos, el volumen de la Gran Pirámide?',
       opciones: [
@@ -1394,9 +1394,9 @@
         { id: 'mitad', texto: '≈ 3,9 millones de m³', error: 'GE-PP6', siFuera: 'Dividiste entre 2, como en un triángulo. En un sólido, la pirámide es un tercio del prisma.' },
         { id: 'base', texto: '≈ 53 000 m³', error: 'GE14', siFuera: 'Ese número es el área de la base, en m². Falta multiplicar por la altura y dividir entre 3.' },
       ],
-      porque: 'Base por altura entre 3: 230² · 146,6 ÷ 3 ≈ 2,6 millones de m³.',
+      porque: 'Base por altura entre 3: 230² · 146,7 ÷ 3 ≈ 2,6 millones de m³.',
     },
-    fuente: 'Wikipedia, «Gran Pirámide de Guiza» (medidas de W. M. F. Petrie).',
+    fuente: 'W. M. F. Petrie, «The Pyramids and Temples of Gizeh» (1883), en archive.org; la fecha, de MacTutor.',
   };
 
   const volIdea = {
@@ -1676,7 +1676,7 @@
       ],
       porque: 'El peso crece 3³ = 27 veces y el área del hueso 3² = 9 veces: cada cm² carga 27 ÷ 9 = 3 veces más.',
     },
-    fuente: 'G. Galilei, «Discursos en torno a dos nuevas ciencias» (1638), segunda jornada.',
+    fuente: 'G. Galilei, «Dos nuevas ciencias» (1638), segunda jornada; traducción de Crew y De Salvio, en archive.org.',
   };
 
   const troncoIdea = {
