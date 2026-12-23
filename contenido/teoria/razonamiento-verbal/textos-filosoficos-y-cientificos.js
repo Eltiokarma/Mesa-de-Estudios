@@ -1628,7 +1628,7 @@
     id: 'cuanto-dice', titulo: '¿Cuánto puede decir el informe?', pieza: 'rv-soporte',
     consigna: 'Cambia el método, la conclusión y su alcance. Mira cuándo el informe respalda la conclusión y cuándo dice de más.',
     voz: 'La conclusión no puede ir más allá del método.',
-    leyenda: [{ s: cubre('turquesa'), t: 'lo que respalda la conclusión' }, { s: prop('naranja'), t: 'lo que falta o se excede' }],
+    leyenda: [{ s: cubre('turquesa'), t: 'lo que respalda la conclusión' }, { s: prop('naranja'), t: 'lo que falta o dice de más' }, { s: justo('violeta'), t: 'la conclusión, cuando está respaldada' }],
     controles: [
       { id: 'metodo', etiqueta: 'Método', opciones: [{ valor: 'compara', texto: 'compara' }, { valor: 'no', texto: 'no compara' }], inicio: 'compara' },
       { id: 'verbo', etiqueta: 'Conclusión', opciones: [{ valor: 'juntos', texto: 'van juntos' }, { valor: 'quiza', texto: 'quizá' }, { valor: 'causa', texto: 'hace' }], inicio: 'juntos' },

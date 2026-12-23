@@ -539,3 +539,15 @@ test('segunda auditoría · mudanza: «cuanto-dice» conserva id, controles, val
   assert.deepEqual(I3.juega.lectura({ k: 5 }), I3.juega.lectura({ k: 1 }));
   for (const k of [1, 2, 3, 4]) assert.doesNotThrow(() => { IDEAS[0].juega.dibujo({ k }); IDEAS[0].juega.lectura({ k }); });
 });
+
+// Segunda auditoría (23 dic), regla 4: en la mesa «cuanto-dice» la conclusión respaldada se pinta de violeta, pero la
+// leyenda solo nombraba turquesa y naranja (y decía «se excede» donde la mesa dice «dice de más»).
+test('segunda auditoría: toda mesa que pinta de violeta lo nombra en su leyenda', () => {
+  for (const m of def.laboratorio) {
+    const combos = m.controles.reduce((a, c) => a.flatMap(x => c.opciones.map(o => Object.assign({}, x, { [c.id]: o.valor }))), [{}]);
+    const usa = v => combos.some(c => Object.values((m.dibujo(c).estado || {}).marcas || {}).includes(v));
+    const leyenda = m.leyenda.map(l => plano(l.s));
+    for (const [v, nombre] of [['i', 'turquesa'], ['o', 'naranja'], ['f', 'violeta']]) if (usa(v)) assert.ok(leyenda.includes(nombre), `${m.id}: pinta de ${nombre} y la leyenda no lo dice`);
+  }
+  assert.ok(!/se excede/.test(JSON.stringify(def.laboratorio.map(m => m.leyenda))));
+});
