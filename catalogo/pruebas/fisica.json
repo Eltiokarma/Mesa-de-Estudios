@@ -631,6 +631,54 @@
     "MG-periodo-sin-2pi": {
       "respaldo": "hipotesis",
       "describe": "Divide la masa entre la carga y el campo y olvida el 2π del período"
+    },
+    "IEM-corriente-sube-con-voltaje": {
+      "respaldo": "hipotesis",
+      "describe": "Cree que la corriente sube y baja con el voltaje en un transformador, como si la potencia no se conservara"
+    },
+    "IEM-corriente-no-cambia": {
+      "respaldo": "hipotesis",
+      "describe": "Cree que la corriente que entra al transformador es la misma que sale, como si pasara de una bobina a otra"
+    },
+    "IEM-razon-dos-veces": {
+      "respaldo": "hipotesis",
+      "describe": "Aplica la razón de voltajes dos veces al pasar la corriente de un lado al otro del transformador"
+    },
+    "IEM-barra-sin-largo": {
+      "respaldo": "hipotesis",
+      "describe": "Calcula la fem de la barra como B·v, sin el largo de la barra"
+    },
+    "IEM-potencia-por-R": {
+      "respaldo": "hipotesis",
+      "describe": "Multiplica el cuadrado de la fem por la resistencia en vez de dividir"
+    },
+    "IEM-potencia-es-corriente": {
+      "respaldo": "hipotesis",
+      "describe": "Divide la fem entre la resistencia, que da la corriente, y la toma como la potencia"
+    },
+    "OG-imagen-sin-signo": {
+      "respaldo": "hipotesis",
+      "describe": "Despeja bien la distancia de la imagen, pero le quita el signo y la cree real, al otro lado de la lente"
+    },
+    "OG-suma-inversas": {
+      "respaldo": "hipotesis",
+      "describe": "Al despejar 1/dᵢ suma 1/dₒ en vez de restarla"
+    },
+    "OG-resta-distancias": {
+      "respaldo": "hipotesis",
+      "describe": "Resta la distancia focal de la del objeto en vez de usar las inversas"
+    },
+    "OG-potencia-sin-signo": {
+      "respaldo": "hipotesis",
+      "describe": "Suma las potencias de dos lentes, pero toma positiva la de la lente divergente"
+    },
+    "OG-potencia-en-cm": {
+      "respaldo": "hipotesis",
+      "describe": "Invierte los focos en centímetros, no en metros, y da la potencia cien veces menor"
+    },
+    "OG-suma-focos": {
+      "respaldo": "hipotesis",
+      "describe": "Suma las distancias focales de las dos lentes y después invierte esa suma"
     }
   },
   "pares": [
@@ -4090,6 +4138,272 @@
             "texto": "≈ 10,05 μs",
             "valor": 10.053096491487338,
             "error": "MG-periodo-crece-con-v"
+          }
+        ]
+      }
+    },
+    {
+      "par": "iem-01",
+      "plantilla": "fis-induccion",
+      "unidad": "fisica.induccion-electromagnetica",
+      "nombreUnidad": "Inducción electromagnética",
+      "mide": "En un transformador ideal la potencia se conserva: si el voltaje baja, la corriente sube en la misma razón, y del lado de alto voltaje circula poca corriente",
+      "A": {
+        "enunciado": "El cargador de un teléfono lleva un transformador ideal que baja 220 V a 11 V y entrega 2 A al teléfono. ¿Qué corriente toma el cargador de la red? Datos: en un transformador ideal, V_p·I_p = V_s·I_s.",
+        "datos": {
+          "Vp": 220,
+          "Vs": 11,
+          "Is": 2
+        },
+        "opciones": [
+          {
+            "texto": "40 A",
+            "valor": 40,
+            "error": "IEM-corriente-sube-con-voltaje"
+          },
+          {
+            "texto": "0,1 A",
+            "valor": 0.1,
+            "correcta": true
+          },
+          {
+            "texto": "0,005 A",
+            "valor": 0.005,
+            "error": "IEM-razon-dos-veces"
+          },
+          {
+            "texto": "2 A",
+            "valor": 2,
+            "error": "IEM-corriente-no-cambia"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una lámpara de taller lleva un transformador ideal que baja 220 V a 22 V y entrega 5 A a su foco. ¿Qué corriente toma la lámpara de la red? Datos: en un transformador ideal, V_p·I_p = V_s·I_s.",
+        "datos": {
+          "Vp": 220,
+          "Vs": 22,
+          "Is": 5
+        },
+        "opciones": [
+          {
+            "texto": "5 A",
+            "valor": 5,
+            "error": "IEM-corriente-no-cambia"
+          },
+          {
+            "texto": "0,05 A",
+            "valor": 0.05,
+            "error": "IEM-razon-dos-veces"
+          },
+          {
+            "texto": "0,5 A",
+            "valor": 0.5,
+            "correcta": true
+          },
+          {
+            "texto": "50 A",
+            "valor": 50,
+            "error": "IEM-corriente-sube-con-voltaje"
+          }
+        ]
+      }
+    },
+    {
+      "par": "iem-02",
+      "plantilla": "fis-induccion",
+      "unidad": "fisica.induccion-electromagnetica",
+      "nombreUnidad": "Inducción electromagnética",
+      "mide": "La barra que corre sobre rieles es una pila: su fem B·ℓ·v, con el largo en metros, empuja una corriente que calienta la resistencia con P = ε²/R",
+      "A": {
+        "enunciado": "Dos rieles de cobre, unidos en un extremo por una resistencia de 2 Ω, están dentro de un imán grande cuyo campo de 0,4 T los cruza de arriba abajo. Una varilla de 40 cm se desliza sobre ellos a 10 m/s. ¿Qué potencia se disipa en la resistencia? Datos: ε = B·ℓ·v; I = ε/R; P = I²·R; 1 m = 100 cm.",
+        "datos": {
+          "Lcm": 40,
+          "v": 10,
+          "R": 2,
+          "B": 0.4
+        },
+        "opciones": [
+          {
+            "texto": "1,28 W",
+            "valor": 1.28,
+            "correcta": true
+          },
+          {
+            "texto": "8 W",
+            "valor": 8,
+            "error": "IEM-barra-sin-largo"
+          },
+          {
+            "texto": "0,8 W",
+            "valor": 0.8,
+            "error": "IEM-potencia-es-corriente"
+          },
+          {
+            "texto": "5,12 W",
+            "valor": 5.12,
+            "error": "IEM-potencia-por-R"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Dos rieles de cobre, unidos en un extremo por una resistencia de 2 Ω, están dentro de un imán grande cuyo campo de 0,5 T los cruza de arriba abajo. Una varilla de 40 cm se desliza sobre ellos a 6 m/s. ¿Qué potencia se disipa en la resistencia? Datos: ε = B·ℓ·v; I = ε/R; P = I²·R; 1 m = 100 cm.",
+        "datos": {
+          "Lcm": 40,
+          "v": 6,
+          "R": 2,
+          "B": 0.5
+        },
+        "opciones": [
+          {
+            "texto": "2,88 W",
+            "valor": 2.88,
+            "error": "IEM-potencia-por-R"
+          },
+          {
+            "texto": "0,6 W",
+            "valor": 0.6,
+            "error": "IEM-potencia-es-corriente"
+          },
+          {
+            "texto": "4,5 W",
+            "valor": 4.5,
+            "error": "IEM-barra-sin-largo"
+          },
+          {
+            "texto": "0,72 W",
+            "valor": 0.72,
+            "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "og-01",
+      "plantilla": "optica-lente-delgada",
+      "unidad": "fisica.optica-geometrica",
+      "nombreUnidad": "Óptica geométrica",
+      "mide": "Con el objeto entre la lupa y su foco, la imagen es virtual: la ecuación de la lente da una distancia negativa, del lado del objeto",
+      "A": {
+        "enunciado": "Una lupa tiene distancia focal de 12 cm y se pone a 8 cm de una estampilla. ¿A qué distancia de la lupa queda la imagen, con su signo? Datos: 1/f = 1/dₒ + 1/dᵢ; dᵢ < 0: imagen virtual, del lado del objeto.",
+        "datos": {
+          "o": 8,
+          "f": 12
+        },
+        "opciones": [
+          {
+            "texto": "24 cm",
+            "valor": 24,
+            "error": "OG-imagen-sin-signo"
+          },
+          {
+            "texto": "−24 cm",
+            "valor": -24,
+            "correcta": true
+          },
+          {
+            "texto": "4,8 cm",
+            "valor": 4.8,
+            "error": "OG-suma-inversas"
+          },
+          {
+            "texto": "−4 cm",
+            "valor": -4,
+            "error": "OG-resta-distancias"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una lupa tiene distancia focal de 15 cm y se pone a 10 cm de una hoja impresa. ¿A qué distancia de la lupa queda la imagen, con su signo? Datos: 1/f = 1/dₒ + 1/dᵢ; dᵢ < 0: imagen virtual, del lado del objeto.",
+        "datos": {
+          "o": 10,
+          "f": 15
+        },
+        "opciones": [
+          {
+            "texto": "6 cm",
+            "valor": 6,
+            "error": "OG-suma-inversas"
+          },
+          {
+            "texto": "−5 cm",
+            "valor": -5,
+            "error": "OG-resta-distancias"
+          },
+          {
+            "texto": "−30 cm",
+            "valor": -30,
+            "correcta": true
+          },
+          {
+            "texto": "30 cm",
+            "valor": 30,
+            "error": "OG-imagen-sin-signo"
+          }
+        ]
+      }
+    },
+    {
+      "par": "og-02",
+      "plantilla": "fis-optica",
+      "unidad": "fisica.optica-geometrica",
+      "nombreUnidad": "Óptica geométrica",
+      "mide": "Dos lentes delgadas juntas suman sus potencias, con el foco en metros y la potencia de la divergente negativa",
+      "A": {
+        "enunciado": "Una lente convergente de 25 cm de distancia focal se pega a una divergente de −50 cm. ¿Cuál es la potencia del par? Datos: P = 1/f, con f en metros; dos lentes delgadas juntas suman sus potencias; 1 cm = 0,01 m.",
+        "datos": {
+          "f1": 25,
+          "f2": -50
+        },
+        "opciones": [
+          {
+            "texto": "6 D",
+            "valor": 6,
+            "error": "OG-potencia-sin-signo"
+          },
+          {
+            "texto": "−4 D",
+            "valor": -4,
+            "error": "OG-suma-focos"
+          },
+          {
+            "texto": "0,02 D",
+            "valor": 0.02,
+            "error": "OG-potencia-en-cm"
+          },
+          {
+            "texto": "2 D",
+            "valor": 2,
+            "correcta": true
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una lente convergente de 20 cm de distancia focal se pega a una divergente de −100 cm. ¿Cuál es la potencia del par? Datos: P = 1/f, con f en metros; dos lentes delgadas juntas suman sus potencias; 1 cm = 0,01 m.",
+        "datos": {
+          "f1": 20,
+          "f2": -100
+        },
+        "opciones": [
+          {
+            "texto": "4 D",
+            "valor": 4,
+            "correcta": true
+          },
+          {
+            "texto": "0,04 D",
+            "valor": 0.04,
+            "error": "OG-potencia-en-cm"
+          },
+          {
+            "texto": "6 D",
+            "valor": 6,
+            "error": "OG-potencia-sin-signo"
+          },
+          {
+            "texto": "−1,25 D",
+            "valor": -1.25,
+            "error": "OG-suma-focos"
           }
         ]
       }

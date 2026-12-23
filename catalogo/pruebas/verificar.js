@@ -1724,6 +1724,28 @@ const V = {
     for (let dia = 0; dia <= 30 * 24 && x === null; dia++) if (d.V1 * (d.t1 * 30 - dia) + d.V2 * (d.t2 * 30 - dia) === 0) x = dia / 30;
     return { correcta: x, errores: { 'promedia-los-plazos': (d.t1 + d.t2) / 2, 'suma-los-plazos': d.t1 + d.t2, 'plazo-de-la-letra-mayor': d.V1 > d.V2 ? d.t1 : d.t2 } };
   },
+  // prp-01 y prp-02 (23 dic, etapa 19, Prisma y pirámide; reserva). geo-prisma-piramide es un generador sin motor: aquí se
+  // calcula aparte. prp-01: la pirámide con coordenadas (punta en (0, 0, h), vértice de la base en (ℓ/2, ℓ/2, 0)); la
+  // altura sale de la arista y la distancia del centro al vértice. prp-02: el tronco de prisma partido en tres pirámides
+  // de base triangular (B · h ÷ 3 cada una, una por arista), que suman B · (a + b + c) ÷ 3.
+  'prp-01': d => { const R = Math.hypot(d.l / 2, d.l / 2), h = Math.sqrt(d.e * d.e - R * R);
+    return { correcta: Math.round(h * 1e9) / 1e9, errores: { 'GE-PP1-mitad': Math.sqrt(d.e * d.e - (d.l / 2) ** 2), GE21: d.e, GE19: d.e - d.l / 2 } }; },
+  'prp-02': d => { const V = [d.a, d.b, d.c].reduce((s, x) => s + d.B * x / 3, 0);
+    return { correcta: V, errores: { 'GE-PP4-mayor': d.B * Math.max(d.a, d.b, d.c), 'GE-PP4-menor': d.B * Math.min(d.a, d.b, d.c), 'GE-PP4-suma': d.B * (d.a + d.b + d.c) } }; },
+  // iem-01 e iem-02 (23 dic, etapa 19, Inducción electromagnética; reserva). El motor de la escena induccion da el
+  // transformador (iem-01: se toma el secundario como entrada, con las vueltas en la razón de los voltajes, y su «Is» es
+  // la corriente de la red) y la barra sobre rieles (iem-02: fem e I de femMovimiento; P = ε·I).
+  'iem-01': d => { const t = motor('induccion').transformador(d.Vs, d.Vp, d.Vs, d.Is);
+    return { correcta: t.Is, errores: { 'IEM-corriente-sube-con-voltaje': t.errores.razonInvertida.Is, 'IEM-corriente-no-cambia': t.errores.sinCambio.Is,
+      'IEM-razon-dos-veces': t.Is * d.Vs / d.Vp } }; },
+  'iem-02': d => { const m = motor('induccion').femMovimiento(d.B, d.Lcm / 100, d.v, d.R), sinL = m.errores.sinL;
+    return { correcta: m.fem * m.I, errores: { 'IEM-barra-sin-largo': sinL * sinL / d.R, 'IEM-potencia-por-R': m.fem * m.fem * d.R, 'IEM-potencia-es-corriente': m.I } }; },
+  // og-01 y og-02 (23 dic, etapa 19, Óptica geométrica; reserva). og-01: el motor de la escena optica-lente-delgada da la
+  // imagen de la lupa (i < 0: virtual). og-02: sin motor; las potencias de las dos lentes, con f en metros, se suman.
+  'og-01': d => { const im = motor('optica-lente-delgada').imagen(d.o, d.f, 1);
+    return { correcta: im.i, errores: { 'OG-imagen-sin-signo': -im.i, 'OG-suma-inversas': 1 / (1 / d.f + 1 / d.o), 'OG-resta-distancias': d.o - d.f } }; },
+  'og-02': d => { const P = 100 / d.f1 + 100 / d.f2;
+    return { correcta: P, errores: { 'OG-potencia-sin-signo': 100 / d.f1 + Math.abs(100 / d.f2), 'OG-potencia-en-cm': P / 100, 'OG-suma-focos': 100 / (d.f1 + d.f2) } }; },
 };
 
 module.exports = { verificadores: V, num };

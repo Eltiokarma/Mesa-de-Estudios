@@ -321,7 +321,13 @@
     "GE-POLI9-centro-cara-propia": {
       "respaldo": "hipotesis",
       "describe": "Confunde la cara que contiene al vértice con la que no lo contiene: da la mitad de la diagonal de una cara, a√2/2"
-    }
+    },
+    "GE-PP1-mitad": {"respaldo": "hipotesis", "describe": "Para la altura desde la arista lateral usa la mitad del lado de la base en vez de la semidiagonal: llega al medio de un lado, no al vértice"},
+    "GE21": {"respaldo": "documentado", "describe": "Toma un segmento inclinado (la arista lateral) como si fuera la altura perpendicular"},
+    "GE19": {"respaldo": "documentado", "describe": "En un triángulo rectángulo resta o suma las medidas en vez de sus cuadrados"},
+    "GE-PP4-mayor": {"respaldo": "hipotesis", "describe": "En un tronco de prisma usa la arista mayor como altura del prisma"},
+    "GE-PP4-menor": {"respaldo": "hipotesis", "describe": "En un tronco de prisma usa la arista menor como altura del prisma"},
+    "GE-PP4-suma": {"respaldo": "hipotesis", "describe": "En un tronco de prisma suma las tres aristas y no divide entre 3"}
   },
   "pares": [
     {
@@ -3257,6 +3263,8 @@
           }
         ]
       }
-    }
+    },
+    {"par": "prp-01", "plantilla": "geo-prisma-piramide", "unidad": "geometria.prisma-y-piramide", "mide": "La altura de una pirámide regular desde su arista lateral: la arista llega a un vértice, así que el otro cateto es la semidiagonal de la base; ni la mitad del lado, ni la arista, ni una resta de medidas", "A": {"enunciado": "El techo de un quiosco es una pirámide regular de base cuadrada. Cada borde de la base mide 12 m y cada viga que sube de una esquina a la punta mide 19 m. ¿A qué altura sobre la base queda la punta?", "datos": {"l": 12, "e": 19}, "opciones": [{"texto": "√325 m", "valor": 18.027756377319946, "error": "GE-PP1-mitad"}, {"texto": "17 m", "valor": 17, "correcta": true}, {"texto": "19 m", "valor": 19, "error": "GE21"}, {"texto": "13 m", "valor": 13, "error": "GE19"}]}, "B": {"enunciado": "El techo de una caseta es una pirámide regular de base cuadrada. Cada borde de la base mide 20 m y cada viga que sube de una esquina a la punta mide 27 m. ¿A qué altura sobre la base queda la punta?", "datos": {"l": 20, "e": 27}, "opciones": [{"texto": "27 m", "valor": 27, "error": "GE21"}, {"texto": "17 m", "valor": 17, "error": "GE19"}, {"texto": "23 m", "valor": 23, "correcta": true}, {"texto": "√629 m", "valor": 25.079872407968907, "error": "GE-PP1-mitad"}]}},
+    {"par": "prp-02", "plantilla": "geo-prisma-piramide", "unidad": "geometria.prisma-y-piramide", "mide": "El volumen de un tronco de prisma triangular recto es la base por el promedio de sus tres aristas; ni la arista mayor, ni la menor, ni la suma sin dividir", "A": {"enunciado": "Un bloque de tecnopor con forma de prisma recto de base triangular, de 14 cm² de base, se corta en bisel. Sus tres aristas verticales quedan de 3 cm, 6 cm y 9 cm. ¿Cuánto tecnopor queda?", "datos": {"B": 14, "a": 3, "b": 6, "c": 9}, "opciones": [{"texto": "126 cm³", "valor": 126, "error": "GE-PP4-mayor"}, {"texto": "84 cm³", "valor": 84, "correcta": true}, {"texto": "252 cm³", "valor": 252, "error": "GE-PP4-suma"}, {"texto": "42 cm³", "valor": 42, "error": "GE-PP4-menor"}]}, "B": {"enunciado": "Un bloque de tecnopor con forma de prisma recto de base triangular, de 9 cm² de base, se corta en bisel. Sus tres aristas verticales quedan de 3 cm, 4 cm y 8 cm. ¿Cuánto tecnopor queda?", "datos": {"B": 9, "a": 3, "b": 4, "c": 8}, "opciones": [{"texto": "27 cm³", "valor": 27, "error": "GE-PP4-menor"}, {"texto": "135 cm³", "valor": 135, "error": "GE-PP4-suma"}, {"texto": "72 cm³", "valor": 72, "error": "GE-PP4-mayor"}, {"texto": "45 cm³", "valor": 45, "correcta": true}]}}
   ]
 }
