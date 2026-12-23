@@ -290,6 +290,13 @@
     { u: 'fisica.oscilaciones', p: 'prediccionOS', e: 'estudiadaOS',
       cambian: ['aceleracion-al-centro', 'graficas-mas', 'periodo-resorte', 'pendulo', 'energia-mas'],
       antes: ['aceleracion-al-centro', 'graficas-mas', 'periodo-resorte', 'pendulo', 'energia-mas'] },
+    // Etapa 18 (22 dic): Ondas mecánicas y sonido conservó sus cinco ids; la-cresta-avanza, funcion-de-onda y
+    // ondas-estacionarias tienen otra Predice (rapidez-cuerda e intensidad-decibeles conservan la suya), y sumó
+    // lambda-y-frecuencia (docs/etapa18/propuesta-fisica.ondas-mecanicas.md). Quien terminó las cinco de antes conserva
+    // «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'fisica.ondas-mecanicas', p: 'prediccionOM', e: 'estudiadaOM',
+      cambian: ['la-cresta-avanza', 'funcion-de-onda', 'ondas-estacionarias'],
+      antes: ['la-cresta-avanza', 'funcion-de-onda', 'rapidez-cuerda', 'ondas-estacionarias', 'intensidad-decibeles'] },
     // Etapa 11 (1 dic): Razonamiento numérico conservó falsa-suposicion, regresivo, criptoaritmetica y suficiencia con otra
     // Predice, quitó edades y moviles (son de Planteo de ecuaciones) y sumó puntaje y rondas
     // (docs/etapa11/propuesta-aritmetica.md, decisión 6). Quien terminó las seis de antes conserva «Ya la estudié».
@@ -566,6 +573,11 @@
     // conserva «Ya la estudié»; la nueva le queda por hacer.
     { u: 'razonamiento-verbal.textos-discontinuos', p: 'prediccionTXD', e: 'estudiadaTXD',
       cambian: ['tabla', 'escala', 'texto-y-grafico'], antes: ['tabla', 'escala', 'texto-y-grafico'] },
+    // Etapa 18 (22 dic): Texto y contexto conservó emisor-destinatario, deicticos y misma-frase, los tres con otra
+    // Predice, y sumó registro (docs/etapa18/propuesta-razonamiento-verbal.texto-y-contexto.md). Quien terminó las tres
+    // de antes conserva «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'razonamiento-verbal.texto-y-contexto', p: 'prediccionTYC', e: 'estudiadaTYC',
+      cambian: ['deicticos', 'emisor-destinatario', 'misma-frase'], antes: ['deicticos', 'emisor-destinatario', 'misma-frase'] },
     // Etapa 17 (10 dic): Transformaciones trigonométricas conservó sus cuatro ids, todos con otra Predice, y sumó
     // restas-producto y cocientes (docs/etapa17/propuesta-trigonometria.md, decisión 1). Quien terminó las cuatro de
     // antes conserva «Ya la estudié»; las dos nuevas le quedan por hacer.
@@ -603,6 +615,16 @@
     // la nueva le queda por hacer.
     { u: 'aritmetica.logica-proposicional', p: 'prediccionLP', e: 'estudiadaLP',
       cambian: ['conectivos', 'condicional', 'tautologia', 'de-morgan', 'cuantificadores'], antes: ['conectivos', 'condicional', 'tautologia', 'de-morgan', 'cuantificadores'] },
+    // Etapa 18 (22 dic): Textos argumentativos y dialécticos conservó tesis-razones, cuestion-y-posturas y
+    // tesis-antitesis-sintesis, los tres con otra Predice, y sumó objecion-y-respuesta
+    // (docs/etapa18/propuesta-razonamiento-verbal.textos-argumentativos-y-dialecticos.md). Quien terminó las tres de
+    // antes conserva «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'razonamiento-verbal.textos-argumentativos-y-dialecticos', p: 'prediccionTAD', e: 'estudiadaTAD',
+      cambian: ['tesis-razones', 'cuestion-y-posturas', 'tesis-antitesis-sintesis'], antes: ['tesis-razones', 'cuestion-y-posturas', 'tesis-antitesis-sintesis'] },
+    // Etapa 18 (22 dic): Áreas y líneas notables conservó sus cinco ids, todos con otra Predice
+    // (docs/etapa18/propuesta-trigonometria.areas-y-lineas-notables.md). No sumó ideas: «Ya la estudié» se queda como está.
+    { u: 'trigonometria.areas-y-lineas-notables', p: 'prediccionARL',
+      cambian: ['area-dos-lados', 'heron-semiangulos', 'area-y-radios', 'cevianas', 'area-cuadrilatero'] },
   ];
   // Borra, una sola vez (su marca), las predicciones guardadas sin huella de las ideas que se rehicieron con otra
   // predicción y conservaron su id. Las que traen huella (prediccionDe) las revisa la app al abrir la idea.
