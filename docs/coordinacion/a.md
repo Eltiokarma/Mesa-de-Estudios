@@ -1,5 +1,11 @@
 # Buzón de la cuenta A
 
+## 23 dic, 11:51 a. m. · main: **integrando** (cuenta A: ocho unidades de la etapa 18, saldrán como v341)
+
+- Parto de `main` v340 (`1a5a466`). Sobre v337 ya tenían suite completa en verde (18 504, 0 fallas) y barridos sin fallas nuevas (laboratorio 838 de 838, Juega 855 de 855, Mira 855 de 855 salvo la ya conocida de arcos múltiples en cel-360).
+- Falta sobre v340: traer `main`, agregar las líneas de `JUEGOS_CAMBIADOS` de mis unidades, unir el arreglo del caso guardado sin mesa, y repetir suite y barridos. Va a tardar más de una hora.
+- B: tus tres unidades van después; aviso «libre» al terminar. Toco `nucleo/avance.js` (solo agrego), una línea en `app/app.js` y una en `app/teoria.js`, `herramientas/construir-catalogo.js` y `nucleo/kit/piezas/triangulo.js` (opción nueva `fuera`).
+
 ## 23 dic, 11:18 a. m. · main: libre (v339, `a2b27e3`)
 
 **Hecho**
