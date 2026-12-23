@@ -2069,10 +2069,14 @@
           logrado: (val, gs) => (val.g === 90 || val.g === 180) && (gs || []).some(a => a.r === val.r && a.g === 270 - val.g),
           bien: 'Doble ángulo, doble arco: la boca mide el doble.',
           testigo: [{ g: 90, r: 24, t: 100 }, { g: 180, r: 24, t: 100 }] },
-        { texto: 'Guarda dos conos del mismo ángulo: uno con cuatro veces el papel del otro.',
-          logrado: (val, gs) => (gs || []).some(a => a.g === val.g && (casi(cono3d(a).cono.A, 4 * cono3d(val).cono.A) || casi(cono3d(val).cono.A, 4 * cono3d(a).cono.A))),
-          bien: 'El doble de radio da cuatro veces el área: r entra dos veces en A.',
-          testigo: [{ g: 120, r: 12, t: 100 }, { g: 120, r: 24, t: 100 }] },
+        // Reto de alturas (23 dic 2026): el anterior («uno con cuatro veces el papel del otro») daba la respuesta de la
+        // Predice de la idea 2. Con el mismo r, el doble exacto de altura no sale en la grilla; «más del doble» sale con
+        // 330° frente a 210° o menos (r = 30 cm: 26,0 cm con 180° y 12,0 cm con 330°).
+        { texto: 'Guarda dos conos con el mismo radio r: uno más del doble de alto.',
+          logrado: (val, gs) => (gs || []).some(a => a.r === val.r && (cono3d(a).cono.h >= 2 * cono3d(val).cono.h || cono3d(val).cono.h >= 2 * cono3d(a).cono.h)),
+          bien: 'Mismo radio: con más ángulo, la boca se ensancha y el cono queda más bajo.',
+          pista: 'Con r = 30 cm, guarda el cono de 180° y después el de 330°.',
+          testigo: [{ g: 180, r: 30, t: 100 }, { g: 330, r: 30, t: 100 }] },
         { texto: 'Haz una pantalla de lámpara de menos de 10 cm de alto.',
           logrado: val => cono3d(val).objeto === 'lampara' && cono3d(val).cono.h < 10,
           bien: 'Casi todo el círculo: el papel apenas se levanta y el cono queda chato.',
