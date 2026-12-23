@@ -172,9 +172,11 @@ el nivel 3 el mismo lugar no repite letra entre ideas.
    que integra dos posturas. Va con `local: true`, que existe para las palabras de dos sentidos. Descartado: llamarla
    «propuesta integradora» (San Marcos dice «síntesis»).
 6. **Plantilla nueva `argumentos-y-debate`** en vez de rehacer el banco de lectura; cuando exista, `textos-dialecticos`
-   queda con `"rehacer": true` y la unidad entra en la lista `rehacer` de `lectura-verbal`. **Pendiente (22 dic):** la
-   plantilla no se hizo en esta pasada; mientras tanto las dos fichas viejas siguen sin marca, para que la unidad no
-   se quede sin práctica en Ejercicios.
+   queda con `"rehacer": true` y la unidad entra en la lista `rehacer` de `lectura-verbal`. **Hecho (23 dic):** la
+   plantilla existe (16 textos, juez `CLAVE` en su prueba, fugas por idea medidas) y va primera en la ficha;
+   `textos-dialecticos` lleva `"rehacer": true` y la unidad entró en la lista de `lectura-verbal`. Para que esas marcas
+   llegaran a la app, `herramientas/construir-catalogo.js` copia ahora `rehacer` también en los módulos de lectura (antes
+   solo en escenas y prácticas: la lista de `lectura-verbal` de las otras diez unidades tampoco llegaba).
 7. **«En el mundo» verificado solo de memoria y por búsqueda.** Si la red de la sesión no abre las fuentes, los cuatro
    hechos van con cautela («se atribuye», «casi no») y hay que cotejarlos en su fuente antes de `calidad: 2`.
 8. **Sin ítems para la prueba del curso** (verbal no tiene `catalogo/pruebas/razonamiento-verbal.json`).
