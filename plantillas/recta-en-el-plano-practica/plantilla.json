@@ -1,0 +1,22 @@
+{
+  "id": "recta-en-el-plano-practica",
+  "titulo": "La recta en el plano: práctica",
+  "formato": "predicciones",
+  "unidades": [
+    "trigonometria.recta-en-el-plano"
+  ],
+  "temas": [
+    "Distancia entre dos puntos",
+    "División de un segmento y punto medio",
+    "Baricentro y área con coordenadas",
+    "Pendiente e inclinación",
+    "Ecuaciones de la recta",
+    "Paralelas, perpendiculares y distancia a una recta"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}
