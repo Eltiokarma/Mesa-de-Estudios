@@ -1,0 +1,22 @@
+{
+  "id": "geo-prisma-piramide",
+  "titulo": "Prisma y pirámide",
+  "formato": "predicciones",
+  "unidades": [
+    "geometria.prisma-y-piramide"
+  ],
+  "temas": [
+    "Prisma recto y paralelepípedo",
+    "Prisma oblicuo y sección recta",
+    "Pirámide regular y apotema",
+    "Volumen de la pirámide",
+    "Tronco de pirámide y semejanza",
+    "Tronco de prisma"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

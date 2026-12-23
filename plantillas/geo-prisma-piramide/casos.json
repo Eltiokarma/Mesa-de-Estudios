@@ -1,0 +1,140 @@
+{
+  "plantilla": "geo-prisma-piramide",
+  "tolerancia": 1e-9,
+  "nota": "Un caso por tipo. Longitudes en cm, áreas en cm², volúmenes en cm³. «texto» es lo que ve el alumno.",
+  "verificacion": "Calculados con un script de Python aparte (no usa el generador, 23 dic 2026): las caras del prisma una por una, la apotema y la arista de la pirámide con distancias entre puntos, el seno de 37° como asin(3/5), el tronco con su fórmula y el tronco de prisma con el promedio de sus aristas.",
+  "casos": [
+    {
+      "semilla": "caso-forro",
+      "opciones": {
+        "tipo": "forro"
+      },
+      "enunciado": "Un prisma recto de base cuadrada de 2 cm de lado mide 4 cm de alto. ¿Cuánto mide su área total?",
+      "esperado": {
+        "valor": 40,
+        "texto": "40 cm²"
+      }
+    },
+    {
+      "semilla": "caso-carton",
+      "opciones": {
+        "tipo": "carton"
+      },
+      "enunciado": "De un cartón de 20 cm por 16 cm se corta un cuadradito de 2 cm de lado en cada esquina y se doblan los bordes para armar una caja sin tapa. ¿Cuál es su volumen?",
+      "esperado": {
+        "valor": 384,
+        "texto": "384 cm³"
+      }
+    },
+    {
+      "semilla": "caso-seccion",
+      "opciones": {
+        "tipo": "seccion"
+      },
+      "enunciado": "La sección recta de un prisma oblicuo es un hexágono regular de 5 cm de lado, y sus aristas laterales miden 12 cm. ¿Cuánto mide su área lateral?",
+      "esperado": {
+        "valor": 360,
+        "texto": "360 cm²"
+      }
+    },
+    {
+      "semilla": "caso-inclinado",
+      "opciones": {
+        "tipo": "inclinado"
+      },
+      "enunciado": "Una caja de base 6 cm por 4 cm se inclina hasta que sus aristas laterales, de 20 cm, forman 37° con la mesa. ¿Cuál es su volumen?",
+      "esperado": {
+        "valor": 288,
+        "texto": "288 cm³"
+      }
+    },
+    {
+      "semilla": "caso-apotema",
+      "opciones": {
+        "tipo": "apotema"
+      },
+      "enunciado": "Una pirámide regular de base cuadrada tiene 6 cm de lado de base y 4 cm de altura. ¿Cuánto mide su área lateral?",
+      "esperado": {
+        "valor": 60,
+        "texto": "60 cm²"
+      }
+    },
+    {
+      "semilla": "caso-arista",
+      "opciones": {
+        "tipo": "arista"
+      },
+      "enunciado": "Una pirámide regular de base cuadrada tiene 16 cm de lado de base y aristas laterales de 18 cm. ¿Cuánto mide su altura?",
+      "esperado": {
+        "valor": 14,
+        "texto": "14 cm"
+      }
+    },
+    {
+      "semilla": "caso-tercio",
+      "opciones": {
+        "tipo": "tercio"
+      },
+      "enunciado": "Una pirámide de base rectangular de 9 cm por 6 cm mide 3 cm de altura. ¿Cuál es su volumen?",
+      "esperado": {
+        "valor": 54,
+        "texto": "54 cm³"
+      }
+    },
+    {
+      "semilla": "caso-trasvase",
+      "opciones": {
+        "tipo": "trasvase"
+      },
+      "enunciado": "Un molde de pirámide de base cuadrada de 6 cm de lado y 18 cm de alto, lleno de agua, se vacía en una caja de base cuadrada de 12 cm de lado. ¿Hasta qué altura sube el agua?",
+      "esperado": {
+        "valor": 1.5,
+        "texto": "1,5 cm"
+      }
+    },
+    {
+      "semilla": "caso-escala",
+      "opciones": {
+        "tipo": "escala"
+      },
+      "enunciado": "Una pirámide de 32 cm³ se corta paralela a la base a 1/2 de su altura, medidos desde la punta. ¿Cuál es el volumen del tronco de abajo?",
+      "esperado": {
+        "valor": 28,
+        "texto": "28 cm³"
+      }
+    },
+    {
+      "semilla": "caso-tronco",
+      "opciones": {
+        "tipo": "tronco"
+      },
+      "enunciado": "Un tronco de pirámide tiene bases cuadradas de 7 cm y 4 cm de lado, y 6 cm de altura. ¿Cuál es su volumen?",
+      "esperado": {
+        "valor": 186,
+        "texto": "186 cm³"
+      }
+    },
+    {
+      "semilla": "caso-promedio",
+      "opciones": {
+        "tipo": "promedio"
+      },
+      "enunciado": "Un tronco de prisma triangular recto tiene una base de 12 cm² y aristas laterales de 5 cm, 7 cm y 9 cm. ¿Cuál es su volumen?",
+      "esperado": {
+        "valor": 84,
+        "texto": "84 cm³"
+      }
+    },
+    {
+      "semilla": "caso-falta",
+      "opciones": {
+        "tipo": "falta"
+      },
+      "enunciado": "Un tronco de prisma triangular recto de base 6 cm² mide 40 cm³. Dos de sus aristas miden 6 cm y 8 cm. ¿Cuánto mide la tercera?",
+      "esperado": {
+        "valor": 6,
+        "texto": "6 cm"
+      }
+    }
+  ]
+}
