@@ -6,7 +6,7 @@
     {
       "id": "p1",
       "nivel": "básico",
-      "enunciado": "Vacunas en Taraco. Papel en la puerta de la posta de Taraco. Lo pegó el guardián, don Néstor. Dice: «Señoras madres de familia: el jueves vacunamos a los niños menores de cinco años. Traigan el carné. La enfermera, Lidia Mamani». ¿Quién escribe el aviso? Datos: Emisor: quien escribe el mensaje. Destinatario: a quien se dirige el mensaje. Firma: el nombre de quien escribe, al final del mensaje. Alternativas: A) Don Néstor, el guardián que lo pegó   B) Las señoras madres de familia   C) La enfermera Lidia Mamani, que firma al final del aviso   D) No se sabe: el papel no tiene nombre",
+      "enunciado": "Vacunas en Taraco. Papel en la puerta de la posta de Taraco. Lo pegó el guardián, don Néstor. Dice: «Señoras madres de familia: el jueves vacunamos a los niños menores de cinco años. Traigan el carné. La enfermera, Lidia Mamani». ¿Quién escribe el aviso? Datos: Emisor: quien produce el mensaje; firma o habla con «yo». Destinatario: a quien se dirige el mensaje. Firma: el nombre de quien produce el mensaje, al final. Alternativas: A) Don Néstor, el guardián que lo pegó   B) Las señoras madres de familia   C) La enfermera Lidia Mamani, que firma al final del aviso   D) No se sabe: el papel no tiene nombre",
       "respuesta": "C) La enfermera Lidia Mamani, que firma al final del aviso",
       "pasos": [
         "El aviso termina con su firma: «La enfermera, Lidia Mamani». Don Néstor solo lo pegó."
@@ -42,7 +42,7 @@
     {
       "id": "p5",
       "nivel": "intermedio",
-      "enunciado": "Pregunta del simulacro. Saludo en la radio. La locutora Maribel lee al aire, en una radio de Juli, este saludo. Dice: «Para la familia Condori: feliz aniversario. Los quiere su hija Silvia, desde Arequipa». ¿Quién es la emisora del saludo? Datos: Emisor: quien escribe el mensaje. Destinatario: a quien se dirige el mensaje. Firma: el nombre de quien escribe, al final del mensaje. Alternativas: A) No se sabe: el saludo no tiene firma   B) La familia que cumple aniversario   C) La radio, que escribe los saludos al aire   D) Su hija Silvia   E) La locutora que pone la voz",
+      "enunciado": "Pregunta del simulacro. Saludo en la radio. La locutora Maribel lee al aire, en una radio de Juli, este saludo. Dice: «Para la familia Condori: feliz aniversario. Los quiere su hija Silvia, desde Arequipa». ¿Quién es el emisor del saludo? Datos: Emisor: quien produce el mensaje; firma o habla con «yo». Destinatario: a quien se dirige el mensaje. Firma: el nombre de quien produce el mensaje, al final. Alternativas: A) No se sabe: el saludo no tiene firma   B) La familia que cumple aniversario   C) La radio, que escribe los saludos al aire   D) Su hija Silvia   E) La locutora que pone la voz",
       "respuesta": "D) Su hija Silvia",
       "pasos": [
         "El saludo dice quién lo manda: «Los quiere su hija Silvia». Maribel solo lo lee al aire."

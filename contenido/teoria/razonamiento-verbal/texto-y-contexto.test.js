@@ -32,7 +32,7 @@ const LETRAS = 'ABCDE';
 // correcta si y solo si trae ese trozo.
 const CLAVE = {
   // Idea 1: quién escribe y para quién
-  'Mensaje de la Dirección': '^A los delegados', // Predice: se publica en el chat de delegados y les pide recoger
+  'Mensaje de la Dirección': '^A los cuatro alumnos', // Predice: el chat es de cuatro alumnos, uno por aula, y les pide recoger
   'Aviso de la posta': 'madres de familia',
   'Mensaje de Carla': 'Carla escribe',
   'Papel en la combi': 'pasajeros',
@@ -75,7 +75,7 @@ const CLAVE = {
   'Aviso de la biblioteca': 'no tiene fecha',
   'Carta de Elisa': '=En Arequipa; el 1 de abril',
   'Aviso del grifo': '1 de noviembre',
-  'Mensaje del entrenador': '1 de marzo', // 2026 no es bisiesto
+  'Mensaje del entrenador': '1 de setiembre', // agosto tiene 31 días (antes, 28 de febrero sin año: ¿bisiesto?)
   'Papel en el puesto': 'Condori',
   'Postal desde Cusco': '=El 2 de enero',
   'Mensaje del barrio': '^Por el jirón Lima, el 11',
@@ -206,7 +206,7 @@ const FECHAS = {
   'Mensaje reenviado': ['14 de mayo', 1], 'Mensaje de Yeni': ['30 de abril', 1], 'Mensaje de la tía': ['31 de julio', 1],
   'Papel del consultorio': ['5 de marzo', 1], 'Mensaje de Wilber': ['2 de enero', -1], 'Papel en la sastrería': ['30 de noviembre', 2],
   'Mensaje de la comisión': ['14 de febrero', 1], 'Carta de Elisa': ['31 de marzo', 1], 'Aviso del grifo': ['31 de octubre', 1],
-  'Mensaje del entrenador': ['28 de febrero', 1], 'Postal desde Cusco': ['3 de enero', -1], 'Mensaje del barrio': ['10 de setiembre', 1],
+  'Mensaje del entrenador': ['31 de agosto', 1], 'Postal desde Cusco': ['3 de enero', -1], 'Mensaje del barrio': ['10 de setiembre', 1],
   'Mensaje del abuelo': ['31 de diciembre', 1], 'Papel en la academia': ['20 de agosto', 0], 'Mensaje de Erika': ['30 de junio', 2],
   'Mensaje de la delegada': ['1 de abril', -1], 'Papel en la peluquería': ['24 de junio', 0],
 };
@@ -339,7 +339,7 @@ test('las hojas de nivel 3 no repiten letra en el mismo lugar entre ideas, y «A
 test('R1: el glosario y las tarjetas de «Lee» no traen la respuesta de ninguna predicción', () => {
   const g = def.glosario.map(e => [e.simple, e.def, ...(e.ejemplos || [])].join(' ')).join(' ').toLowerCase();
   const lee = IDEAS.map(i => plano(i.lee.tarjetas.map(t => [t.titulo, t.texto]))).join(' ').toLowerCase();
-  for (const t of [g, lee]) for (const w of ['delegados', 'sillustani', '15 de mayo', 'rosa', 'luis', 'joaquín', 'quien enseña', 'tareas', 'sal', 'mozo']) {
+  for (const t of [g, lee]) for (const w of ['delegados', 'cuatro alumnos', 'sillustani', '15 de mayo', 'rosa', 'luis', 'joaquín', 'quien enseña', 'tareas', 'sal', 'mozo']) {
     assert.ok(!new RegExp(`(^|[^\\p{L}])${w}($|[^\\p{L}])`, 'u').test(t), w);
   }
   // Ni la misión ni la leyenda del juego nombran la respuesta de su predicción.
@@ -406,4 +406,54 @@ test('los códigos de error de todas las trampas están registrados, y los nuevo
   }
   for (const c of cods) assert.ok(codigos[c], c);
   for (let n = 1; n <= 9; n++) assert.ok(codigos[`RVH${n}`], `RVH${n}`);
+});
+
+// Auditoría (23 dic): la respuesta de una predicción no se lee tal cual en el mensaje. Ninguna palabra de cinco letras o
+// más de la buena aparece en el mensaje (su lugar, su título y su texto). Con el chat «Delegados de aula» y la buena «A los
+// delegados de cada aula», fallaba.
+test('Predice de la idea 1: la buena no se lee tal cual en el mensaje', () => {
+  const I = IDEAS.find(i => i.id === 'emisor-destinatario'), d = I.predice.dibujo.datos;
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const msg = norm([d.lugar, d.nombre, ...d.hojas.flatMap(h => [h.titulo || '', ...h.oraciones.map(o => o.t)])].join(' '));
+  const buena = I.predice.opciones.find(o => o.correcta).texto;
+  for (const w of norm(buena).split(/[^a-z0-9]+/).filter(w => w.length >= 5)) assert.ok(!msg.includes(w), `«${w}» está en el mensaje`);
+});
+
+// Lector en frío, ronda 1 (23 dic): cada arreglo con su prueba.
+test('ronda 1: una definición de emisor (quien produce el mensaje), la misma en la teoría y en la práctica', () => {
+  const gen = require('../../../plantillas/situacion-comunicativa/generador.js');
+  const I = IDEAS.find(i => i.id === 'emisor-destinatario');
+  const d = I.resuelve.generar(0).datos;
+  assert.ok(/^Emisor: quien produce/.test(d[0]), d[0]);
+  assert.deepEqual(gen.generar(0, { idea: 'emisor-destinatario' }).datos, d);
+});
+
+test('ronda 1: ninguna fecha de fin de febrero sin año (¿bisiesto?), ni en la teoría ni en la práctica', () => {
+  const gen = require('../../../plantillas/situacion-comunicativa/generador.js');
+  const t = JSON.stringify(IDEAS.map(i => [i.ejemplos, [0, 1, 2, 3].map(s => [i.resuelve.generar(s), i.ahoraTu.generar(s)])])) + JSON.stringify(gen.BANCO);
+  assert.ok(!/2[89] de febrero/.test(t));
+});
+
+test('ronda 1: las lecturas de nivel 1 no empiezan con comillas (se ven «««…»)', () => {
+  for (const i of IDEAS) for (const e of i.ejemplos.filter(e => e.nivel === 1)) assert.ok(!/^«/.test(e.figura.datos.frase.t), e.figura.datos.frase.t);
+});
+
+test('ronda 1: «El puente» cambia de usted a tú, como dice su resuelto', () => {
+  const e = IDEAS.find(i => i.id === 'registro').ejemplos.find(x => x.titulo === 'El puente');
+  const v2 = e.figura.datos.hojas[1].oraciones.map(o => o.t).join(' ');
+  assert.ok(/\b(Oye|arregla)\b/.test(v2) && !/\b(Oiga|arregle)\b/.test(v2), v2);
+});
+
+test('ronda 1: ningún mensaje lleva el nombre de la mascota (Iris), y «En el mundo» de la idea 3 no se contradice en las fechas', () => {
+  assert.ok(!/\bIris\b/.test(JSON.stringify(IDEAS.map(i => [i.ejemplos, [0, 1, 2, 3, 4, 5].map(s => i.ahoraTu.generar(s))]))));
+  const m = IDEAS.find(i => i.id === 'registro').mundo.parrafos.join(' ');
+  assert.ok(!(/cuatro siglos/.test(m) && /XVII/.test(m)));
+});
+
+test('ronda 1: el dibujo de «La regla» solo usa colores que su fórmula explica', () => {
+  for (const i of IDEAS) {
+    const usados = new Set(Object.values((i.regla.dibujo.estado || {}).marcas || {}).map(c => `c-${c}`));
+    const formula = new Set(i.regla.ecuacion.filter(x => x && x.v).map(x => x.v));
+    for (const c of usados) assert.ok(formula.has(c), `${i.id}: ${c} sin leyenda`);
+  }
 });

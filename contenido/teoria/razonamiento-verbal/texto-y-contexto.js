@@ -223,11 +223,11 @@
   // (Ana, que lo reenvía) a quien lo firma (la tutora) y a quien se dirige el saludo (los padres). Se reserva: separar
   // al destinatario de alguien que el aviso nombra (la predicción). Debe verse: la línea del mensaje que da cada papel.
   const I1 = {
-    id: 'emisor-destinatario', preg: '¿Quién escribe el mensaje y para quién?', juzga: '¿esto es lo que muestra el mensaje? ¿Por qué?', etq: 'Lectura',
+    id: 'emisor-destinatario', preg: '¿Quién escribe el mensaje y para quién?', juzga: '¿es correcta esta lectura? ¿Por qué?', etq: 'Lectura',
     si: 'es lo que muestra el mensaje', vozAhora: 'Otro mensaje. Busca la firma y el saludo.',
     pide: 'Piden un papel del mensaje: quién lo escribe o a quién se dirige. Hay que hallarlo en sus marcas, no en quién lo tiene.',
-    reglaCorta: 'El emisor firma o habla en primera persona; el destinatario es a quien saluda y a quien le pide algo. Quien lo pega, lleva o reenvía no es su autor.',
-    datos: ['Emisor: quien escribe el mensaje.', 'Destinatario: a quien se dirige el mensaje.', 'Firma: el nombre de quien escribe, al final del mensaje.'],
+    reglaCorta: 'El emisor firma o habla en primera persona; el destinatario es a quien saluda y a quien le pide algo. Quien lo pega, lo teclea por otro o lo reenvía no es su autor.',
+    datos: ['Emisor: quien produce el mensaje; firma o habla con «yo».', 'Destinatario: a quien se dirige el mensaje.', 'Firma: el nombre de quien produce el mensaje, al final.'],
   };
 
   // El juego: un mensaje que la delegada reenvía al chat del aula.
@@ -237,13 +237,13 @@
   ]);
   // Qué es cada persona en el mensaje y qué línea lo muestra (s1, la línea de Ana; s2 a s5, el mensaje reenviado).
   const PAPEL_1 = {
-    ana: { linea: 's1', c: 'o', papel: 'reenvía el mensaje; no lo escribió', ver: 'Ana' },
+    ana: { linea: 's1', c: 'o', papel: 'escribe la línea de arriba; lo de la tutora, lo reenvía', ver: 'Ana' },
     elena: { linea: 's5', c: 'f', papel: 'emisora: firma el mensaje', ver: 'Elena' },
     padres: { linea: 's2', c: 'f', papel: 'destinatarios: el saludo los nombra', ver: 'Los padres' },
     ramos: { linea: 's4', c: 'o', papel: 'solo se le nombra: no escribe ni recibe', ver: 'Ramos' },
   };
   const JUEGO_1 = {
-    consigna: 'Ana reenvió este mensaje al chat de las familias. Elige a una persona y mira qué papel tiene en el mensaje.',
+    consigna: 'Ana reenvió este mensaje al chat de las familias. Elige a una persona y mira qué papel tiene en el mensaje de la tutora.',
     mision: { texto: 'Averigua quién escribió el mensaje que Ana reenvió.', logrado: val => val.p === 'elena',
       bien: 'Lo escribió la tutora, Elena Quispe: su nombre va en la firma. Ana solo lo reenvió.' },
     voz: 'Quien lo envía no siempre lo escribió.',
@@ -258,13 +258,15 @@
 
   // La predicción: un mensaje sin saludo que nombra a un grupo y se dirige a otro; el destinatario sale del chat donde se
   // publica y de a quién se le pide algo (nadie lo nombra tal cual). El juego no tenía ese caso.
-  const AVISO_1 = D('Mensaje de la Dirección', 'mensaje', 'Delegados de aula · 2026', [
+  // Auditoría (23 dic): el chat se llamaba «Delegados de aula» y la buena repetía ese nombre; ahora el chat es de los
+  // representantes de cuatro aulas, y hay que inferir que son cuatro alumnos (tienen compañeros) y que el pedido es para ellos.
+  const AVISO_1 = D('Mensaje de la Dirección', 'mensaje', 'Representantes · 5.º A, B, C y D', [
     ['Dirección del colegio', ['Recojan hoy, en la dirección, las fichas del paseo a Sillustani.', 'Repártanlas a sus compañeros antes del viernes.']],
   ]);
-  const P1 = Q(AVISO_1, '¿A quién le pide algo este mensaje?', 'A los delegados de cada aula',
-    'el mensaje va al chat de los delegados, y a quienes lo leen ahí les pide recoger y repartir las fichas.', [
-      ['menc', 'A los compañeros de cada aula', 'el mensaje los nombra porque recibirán las fichas; quienes deben recogerlas son los del chat, los delegados.'],
-      ['tema', 'A los alumnos que van a Sillustani', 'el paseo es el tema; el mensaje se publica en el chat de los delegados.'],
+  const P1 = Q(AVISO_1, '¿A quién le pide algo este mensaje?', 'A los cuatro alumnos del chat',
+    'el chat es de cuatro alumnos, uno por aula, y a quienes lo leen ahí les pide recoger y repartir las fichas.', [
+      ['menc', 'A los compañeros de cada aula', 'ellos recibirán las fichas; recogerlas les toca a los cuatro alumnos del chat.', { abre: 'Es cierto que el mensaje nombra a los compañeros' }],
+      ['tema', 'A todos los alumnos que van al paseo', 'el paseo es el tema; el mensaje se publica en un chat de cuatro alumnos, uno por aula.'],
       ['cambio', 'A la Dirección', 'la Dirección escribe el mensaje: es la emisora, no a quien se le pide.'],
     ]);
 
@@ -313,7 +315,7 @@
       ['Pedro', ['«Hijos y nietos: el domingo cocino timpu. Vengan a las 12. Su abuela Juana»']],
     ]), '¿Quién es la emisora del mensaje entre comillas?', 'La abuela Juana',
       'el mensaje entre comillas firma «Su abuela Juana», y Pedro dice que ella le pidió escribirlo.', [
-        ['porta', 'Pedro, que lo escribe en el grupo', 'Pedro solo lo pasa al grupo: dice que su abuela le pidió escribirlo.'],
+        ['porta', 'Pedro, que lo escribe en el grupo', 'Pedro solo lo teclea por ella: las palabras y la firma son de su abuela.'],
         ['cambio', 'Los hijos y nietos', 'el saludo «Hijos y nietos:» los nombra como destinatarios.'],
         ['tema', 'Quien cocina el timpu', 'el timpu es el tema; quien firma es la abuela Juana.'],
       ]),
@@ -447,20 +449,20 @@
       ]),
     Q(D('Mensaje de la prima', 'mensaje', 'Chat con Fiorella', [
       ['Fiorella', ['Prima, mi mamá pregunta si tu papá ya vendió la camioneta.']],
-    ]), '¿Quién escribe el mensaje?', 'Fiorella, la prima',
-      'el mensaje va con el nombre de Fiorella y habla en primera persona: «mi mamá».', [
-        ['menc', 'La mamá de Fiorella', 'la mamá es quien pregunta; el mensaje la cita, y lo escribe Fiorella.'],
-        ['cambio', 'La prima que recibe el chat', 'a ella le habla el mensaje: «Prima», «tu papá».'],
+    ]), '¿Quién es el emisor del mensaje?', 'Fiorella, que cuenta lo que pregunta su mamá',
+      'el mensaje va con el nombre de Fiorella y habla en primera persona: «mi mamá». Son sus palabras.', [
+        ['menc', 'La mamá de Fiorella', 'la pregunta es de la mamá; el mensaje la cuenta con palabras de Fiorella: «mi mamá pregunta».'],
+        ['cambio', 'Quien recibe el chat', 'a ella le habla el mensaje: «Prima», «tu papá».'],
         ['tema', 'El papá que vende la camioneta', 'la camioneta es el tema; el papá no escribe.'],
         ['nada', 'No se sabe: no lleva firma', 'en un chat, el nombre de arriba dice quién escribe: Fiorella.'],
       ]),
-    Q(D('Carta de la alcaldía', 'folleto', 'Carta del concejo de Acora', [[null, ['Señor presidente de la comunidad de Jayu Jayu:', 'el puente nuevo se entrega el 30 de este mes.', 'Le pido avisar a los comuneros.', 'Alcalde de Acora']]]),
+    Q(D('Carta de la alcaldía', 'folleto', 'Carta del concejo de Ácora', [[null, ['Señor presidente de la comunidad de Jayu Jayu:', 'el puente nuevo se entrega el 30 de este mes.', 'Le pido avisar a los comuneros.', 'Alcalde de Ácora']]]),
       '¿A quién se dirige la carta?', 'Al presidente de la comunidad',
       'la carta saluda «Señor presidente de la comunidad» y le pide a él avisar.', [
         ['menc', 'A los comuneros de Jayu Jayu', 'a los comuneros se les avisará después; la carta se dirige al presidente.'],
-        ['cambio', 'Al alcalde de Acora', 'el alcalde firma la carta: la escribe él.'],
+        ['cambio', 'Al alcalde de Ácora', 'el alcalde firma la carta: la escribe él.'],
         ['tema', 'A quienes construyen el puente', 'el puente es el tema; el saludo nombra al presidente.'],
-        ['lector', 'A todos los que viven en Acora', 'el saludo nombra a una sola persona: el presidente de la comunidad.'],
+        ['lector', 'A todos los que viven en Ácora', 'el saludo nombra a una sola persona: el presidente de la comunidad.'],
       ]),
   ];
 
@@ -505,16 +507,16 @@
     ejemplos: P_1.ejemplos,
     juega: JUEGO_1,
     predice: prediceDe(P1, 'Este mensaje llegó a un chat del colegio. ¿A quién le pide algo?', 'Elige antes de ver: después lo comprobamos.',
-      { marcas: { c1: 'f', c2: 'o' }, fondo: true }, 'Coincide: el chat es el de los delegados, y a ellos les pide recoger las fichas; los compañeros solo las recibirán.'),
+      { marcas: { c1: 'f', c2: 'o' }, fondo: true }, 'Coincide: el chat es de cuatro alumnos, uno por aula, y a ellos les pide recoger las fichas; los compañeros solo las recibirán.'),
     mira: {
       datos: figDoc(AVISO_1),
       voz: 'Mira dónde se publica y a quién se le pide.',
       pasos: [
         { estado: marcar(['s1'], 'i', { nuevo: ['s1'] }), texto: 'Arriba va quien escribe: la Dirección del colegio. Su mensaje no saluda a nadie, pero pide algo: «recojan» las fichas.',
           ecuacion: [cubre('recojan'), ' → ¿a quiénes?'] },
-        { estado: marcar(['s1'], 'f', { nuevo: ['s1'] }), texto: 'El mensaje está en el chat «Delegados de aula». Quienes lo leen ahí son los delegados, y a ellos les pide recoger y repartir: ellos son los destinatarios.',
-          ecuacion: [cubre('recojan'), ' → ', justo('los delegados')] },
-        { estado: marcar(['s2'], 'o', { marcas: { s1: 'f', s2: 'o' }, nuevo: ['s2'] }), texto: 'Los compañeros también aparecen: recibirán las fichas de manos de los delegados. El mensaje habla de ellos, pero no les habla a ellos.',
+        { estado: marcar(['s1'], 'f', { nuevo: ['s1'] }), texto: 'El chat es de los representantes de cuatro aulas: cuatro alumnos, los delegados, que tienen compañeros. Quienes lo leen ahí son ellos, y a ellos les pide recoger y repartir: son los destinatarios.',
+          ecuacion: [cubre('recojan'), ' → ', justo('los del chat')] },
+        { estado: marcar(['s2'], 'o', { marcas: { s1: 'f', s2: 'o' }, nuevo: ['s2'] }), texto: 'Los compañeros también aparecen: recibirán las fichas de manos de esos cuatro alumnos. El mensaje habla de ellos, pero no les habla a ellos.',
           ecuacion: [prop('compañeros'), ': solo se les nombra'] },
       ],
     },
@@ -523,7 +525,7 @@
       ecuacion: [cubre('firma'), ' → ', justo('emisor'), ' · ', cubre('saludo o pedido'), ' → ', justo('destinatario')],
       voz: 'Tener el mensaje no es haberlo escrito.',
       condicion: 'buscas los papeles en las marcas del mensaje: la firma, el saludo, el lugar donde se publica y a quién se le pide algo.',
-      dibujo: fig(figDoc(AVISO_1), marcar([], 'f', { marcas: { s1: 'f', s2: 'o' } })),
+      dibujo: fig(figDoc(AVISO_1), marcar([], 'i', { marcas: { s1: 'i' } })),
     },
     mundo: MUNDO_1,
     resuelve: P_1.resuelve,
@@ -536,7 +538,7 @@
   // un mensaje reenviado con dos fechas (la predicción). Debe verse: el dato que llena cada palabra, o que no hay dato.
   // Las fechas son del calendario de 2026 y salen de F(); la prueba de la unidad las rehace con su propia cuenta.
   const I2 = {
-    id: 'deicticos', preg: '¿A qué apunta la palabra del mensaje?', juzga: '¿esto es lo que dice el mensaje? ¿Por qué?', etq: 'Lectura',
+    id: 'deicticos', preg: '¿A qué apunta la palabra del mensaje?', juzga: '¿es correcta esta lectura? ¿Por qué?', etq: 'Lectura',
     si: 'es lo que dice el mensaje', vozAhora: 'Otro mensaje. ¿Desde qué día y desde dónde se escribió?',
     pide: 'Piden qué día, qué lugar o qué personas señala una palabra como «mañana», «aquí» o «nosotros».',
     reglaCorta: 'Esas palabras se llenan desde quien escribe: su fecha, su lugar y su grupo. Si el mensaje no da el dato, no se puede saber.',
@@ -548,7 +550,7 @@
     'Hoy no atendemos.', 'Volvemos mañana a las 8:00.', 'Los esperamos aquí, en el local de la junta.', `Nosotros, la directiva · ${F(9, 5)}`]]]);
   // Qué llena cada palabra: con la firma (s4), o sin ella. «aquí» lo fija el mismo papel (s3).
   const PALABRA_2 = {
-    hoy: { ver: 'hoy', linea: 's1', con: F(9, 5), dato: 's4' },
+    hoy: { ver: 'hoy', linea: 's1', con: F(9, 5), dato: 's4', como: 'el día de la firma' },
     man: { ver: 'mañana', linea: 's2', con: F(9, 5, 1), dato: 's4' },
     aqui: { ver: 'aquí', linea: 's3', con: 'el local de la junta', dato: 's3', siempre: true },
     nos: { ver: 'nosotros', linea: 's4', con: 'la directiva de la junta', dato: 's4' },
@@ -571,6 +573,9 @@
     },
     lectura: val => {
       const x = PALABRA_2[val.w];
+      // «hoy» señala el mismo día de la firma: el violeta va en «el día de la firma» y la fecha sigue sin el violeta
+      // (lector en frío, 23 dic: la fecha salía turquesa en el papel y violeta abajo).
+      if ((val.f === 'con' || x.siempre) && x.como) return [prop(`«${x.ver}»`), ' = ', justo(x.como), `: ${x.con}`];
       return val.f === 'con' || x.siempre ? [prop(`«${x.ver}»`), ' = ', justo(x.con)] : [prop(`«${x.ver}»`), ': sin la firma, ', cubre('no se sabe')];
     },
     minimo: 3,
@@ -589,12 +594,12 @@
     ]);
 
   const RES_2 = [
-    [Q(D('Mensaje del entrenador', 'mensaje', 'Equipo de atletismo', [[`Profe Hugo · ${F(28, 1)}`, ['Mañana entrenamos a las 7:00 en la pista de siempre.']]]),
-      `Lees el mensaje el ${F(28, 1, 2)}. ¿Qué día es el entrenamiento?`, `El ${F(28, 1, 1)}`,
-      `el mensaje es del ${F(28, 1)}; febrero de 2026 termina ese día, así que «mañana» es el ${F(28, 1, 1)}.`, [
-        ['dia', `El ${F(28, 1, -1)}`, `ese es un día antes del mensaje; «mañana» es un día después del ${F(28, 1)}.`],
-        ['lee', `El ${F(28, 1, 3)}`, `esa cuenta sale del día en que lo lees; se cuenta desde el ${F(28, 1)}, cuando escribió el profe.`],
-        ['nada', 'Imposible saberlo: falta la fecha', `el chat muestra la fecha del mensaje: ${F(28, 1)}.`],
+    [Q(D('Mensaje del entrenador', 'mensaje', 'Equipo de atletismo', [[`Profe Hugo · ${F(31, 7)}`, ['Mañana entrenamos a las 7:00 en la pista de siempre.']]]),
+      `Lees el mensaje el ${F(31, 7, 2)}. ¿Qué día es el entrenamiento?`, `El ${F(31, 7, 1)}`,
+      `el mensaje es del ${F(31, 7)}; agosto termina ese día, así que «mañana» es el ${F(31, 7, 1)}.`, [
+        ['dia', `El ${F(31, 7, -1)}`, `ese es un día antes del mensaje; «mañana» es un día después del ${F(31, 7)}.`],
+        ['lee', `El ${F(31, 7, 3)}`, `esa cuenta sale del día en que lo lees; se cuenta desde el ${F(31, 7)}, cuando escribió el profe.`],
+        ['nada', 'Imposible saberlo: falta la fecha', `el chat muestra la fecha del mensaje: ${F(31, 7)}.`],
         ['inv', 'El domingo, día de entrenar', 'el mensaje no nombra ningún día de la semana.'],
       ]), 'C'],
     [Q(D('Papel en el puesto', 'puerta', 'Puesto 14 del mercado Unión', [[null, ['Nosotros, los del puesto 14, nos mudamos al pabellón B.', 'Aquí atendemos hasta el viernes.', 'Familia Condori']]]),
@@ -656,7 +661,7 @@
       '¿Dónde se vende el queso?', 'En la chacra Los Pinos, donde está el cartel',
       '«aquí» es el lugar del cartel, y el cartel está en la tranquera de la chacra Los Pinos.', [
         ['inv', 'En el mercado de Juliaca', 'el cartel no nombra ningún mercado.'],
-        ['menc', 'En la casa de la señora Benita', 'la señora Benita es por quien hay que preguntar; el cartel no dice dónde vive.'],
+        ['menc', 'En la casa de la señora Benita, en el pueblo', 'la señora Benita es por quien hay que preguntar; «aquí» es donde está el cartel, en la chacra.'],
         ['nada', 'No se sabe: no dice dónde', '«aquí» se fija con el lugar del cartel: la chacra Los Pinos.'],
       ]),
     Q(D('Mensaje de la delegada', 'mensaje', '5.º A', [[`Nadia · ${F(1, 3)}`, ['Ayer la tutora dijo que el examen es el lunes.']]]),
@@ -678,15 +683,15 @@
         ['dia', `El «mañana» de Yeni es el ${F(30, 3, 2)}.`, `ese es un día de más: el siguiente al ${F(30, 3)} es el ${F(30, 3, 1)}.`],
       ]), 'dia'],
     [Q(D('Nota del grupo', 'cuaderno', 'Cuaderno de Comunicación', [[null, ['Nosotros traemos la cartulina y tú traes los plumones.', 'Grupo 4: Liz, Omar y Ruth']]]),
-      null, '«Nosotros» son Liz, Omar y Ruth.', 'la nota firma «Grupo 4: Liz, Omar y Ruth», y «nosotros» incluye a quienes escriben.', [
-        ['lee', '«Nosotros» incluye a quien lee la nota.', 'a quien lee le dice «tú traes»: no está en «nosotros».', { abre: 'Bien que pensaste en alguien que está frente a la nota' }],
+      null, 'En la nota, «nosotros» son Liz, Omar y Ruth.', 'la nota firma «Grupo 4: Liz, Omar y Ruth», y «nosotros» incluye a quienes escriben.', [
+        ['lee', 'En la nota, «nosotros» incluye a quien la lee.', 'a quien lee le dice «tú traes»: no está en «nosotros».', { abre: 'Bien que pensaste en alguien que está frente a la nota' }],
       ]), 'lee'],
     [Q(D('Papel en el taller', 'puerta', 'Puerta del taller de bicicletas', [[null, ['Vuelvo en una hora.', 'Don Mario']]]),
       null, '«En una hora» no se puede fijar con el papel.', 'el papel no dice a qué hora se pegó: «en una hora» queda indeterminado.', [
-        ['inv', '«En una hora» quiere decir a las 11:00.', 'el papel no dice a qué hora se pegó, así que no da las 11:00 ni otra hora.'],
+        ['inv', 'En el papel, «en una hora» quiere decir a las 11:00.', 'el papel no dice a qué hora se pegó, así que no da las 11:00 ni otra hora.'],
       ]), 'inv'],
     [Q(D('Aviso de la feria', 'mural', 'Mural del colegio Santa Rosa', [[null, ['Aquí, en el patio del colegio, será la feria de ciencias.', 'Comité de la feria']]]),
-      null, '«Aquí» es el patio del colegio Santa Rosa.', 'el mismo aviso dice «aquí, en el patio del colegio», y está en el mural del Santa Rosa.', [
+      null, 'En el aviso, «aquí» es el patio del colegio Santa Rosa.', 'el mismo aviso dice «aquí, en el patio del colegio», y está en el mural del Santa Rosa.', [
         ['lee', '«Aquí» es el lugar donde está quien lee.', 'el aviso fija «aquí» con «en el patio del colegio».'],
       ]), 'c'],
   ];
@@ -772,7 +777,7 @@
   const MUNDO_2 = {
     hecho: 'Un papel que esperó 131 años',
     parrafos: [
-      'En enero de 2018, una mujer encontró una botella vieja entre la arena de una playa de Australia. Adentro había un papel enrollado, escrito a mano en alemán, con una fecha: 12 de junio de 1886.',
+      'En enero de 2018, una mujer encontró una botella vieja entre la arena de una playa de Australia. Adentro había un formulario enrollado, en alemán y llenado a mano, con una fecha: 12 de junio de 1886.',
       'El papel salió de un barco alemán, el Paula, que estudiaba las corrientes del mar. Los expertos revisaron el diario del barco y comprobaron que ese día la tripulación había lanzado una botella al mar.',
     ],
     pregunta: {
@@ -825,7 +830,7 @@
       ecuacion: [prop('deíctico'), ' + ', cubre('fecha, lugar o firma'), ' → ', justo('día, lugar o personas')],
       voz: 'Cuenta desde quien escribió, no desde ti.',
       condicion: 'el mensaje trae la fecha, el lugar o la firma de quien escribe; si no los trae, la palabra queda sin fijar.',
-      dibujo: fig(figDoc(ROSA), marcar([], 'f', { marcas: { s1: 'i', s2: 'f' } })),
+      dibujo: fig(figDoc(ROSA), marcar([], 'i', { marcas: { s1: 'i', s2: 'o' } })),
     },
     mundo: MUNDO_2,
     resuelve: P_2.resuelve,
@@ -837,7 +842,7 @@
   // Progresa: de una marca suelta a las tres que calzan con la directora. Se reserva: deducir el destinatario de una
   // nota sin saludo con nombre, solo por su trato y su pedido (la predicción). Debe verse: qué marca no calza.
   const I3 = {
-    id: 'registro', preg: '¿Qué muestra el trato del mensaje?', juzga: '¿esto es lo que muestra el mensaje? ¿Por qué?', etq: 'Lectura',
+    id: 'registro', preg: '¿Qué muestra el trato del mensaje?', juzga: '¿es correcta esta lectura? ¿Por qué?', etq: 'Lectura',
     si: 'es lo que muestra el mensaje', vozAhora: 'Otro mensaje. Mira el saludo, el trato y la despedida.',
     pide: 'Piden leer el trato del mensaje: a quién se escribe, con cuánta distancia, o qué versión calza con quien lee.',
     reglaCorta: 'El saludo, el usted o el tú y la despedida dicen a quién se escribe y con cuánta distancia. Lo que se pide no cambia con el registro.',
@@ -925,12 +930,12 @@
   ];
 
   const AHORA_3 = [
-    Q(D('Nota del permiso', 'cuaderno', 'Agenda escolar de Iris', [[null, ['Profesor Daniel: le pido permiso para que Iris salga a las 12:00.', 'Gracias. Ana, mamá de Iris']]]),
-      '¿A quién se dirige la nota?', 'Al profesor que saluda la nota',
+    Q(D('Nota del permiso', 'cuaderno', 'Agenda escolar de Nayeli', [[null, ['Profesor Daniel: le pido permiso para que Nayeli salga a las 12:00.', 'Gracias. Elva, mamá de Nayeli']]]),
+      '¿A quién se dirige la nota, y con qué trato?', 'Al profesor que saluda la nota, de usted',
       'el saludo nombra al profesor Daniel, y «le pido» lo trata de usted.', [
-        ['menc', 'A Iris, que sale temprano', 'Iris es de quien habla la nota; el saludo es para el profesor.'],
-        ['cambio', 'A Ana, la mamá de Iris', 'Ana firma la nota: la escribe ella.'],
-        ['lector', 'A todos los profesores de Iris', 'el saludo nombra a uno solo: el profesor Daniel.'],
+        ['menc', 'A Nayeli, que sale temprano', 'Nayeli es de quien habla la nota; el saludo es para el profesor.'],
+        ['cambio', 'A Elva, la mamá de Nayeli', 'Elva firma la nota: la escribe ella.'],
+        ['lector', 'A todos los profesores de Nayeli, de usted', 'el saludo nombra a uno solo: el profesor Daniel.'],
       ]),
     Q(D('Mensaje de Rafo', 'mensaje', 'Chat con Lucho', [['Rafo', ['Pata, ¿vamos al partido mañana? Yo invito la gaseosa.']]]),
       '¿Qué registro usa Rafo?', 'Informal: le habla como a un amigo',
@@ -982,9 +987,9 @@
       ]), 'form'],
     [Q(D('El puente', 'cuaderno', 'Borrador de la junta vecinal', [
       ['Versión 1', ['Señor alcalde: le pedimos arreglar el puente de la comunidad.', 'Atentamente, los vecinos']],
-      ['Versión 2', ['Oiga, alcalde: arregle el puente de la comunidad, pues.', 'Los vecinos']],
-    ]), null, 'Las dos piden lo mismo: arreglar el puente.', 'cambia el trato, pero las dos piden arreglar el puente de la comunidad.', [
-        ['pide', 'La segunda pide otra cosa que la primera.', 'las dos piden arreglar el puente de la comunidad; cambia solo el trato.'],
+      ['Versión 2', ['Oye, alcalde: arregla el puente de la comunidad, pues.', 'Los vecinos']],
+    ]), null, 'Las dos piden lo mismo: arreglar el puente.', 'cambian el saludo, el trato (de usted a tú) y la despedida, pero las dos piden arreglar el puente de la comunidad.', [
+        ['pide', 'La segunda pide otra cosa que la primera.', 'las dos piden arreglar el puente de la comunidad; cambia solo cómo lo piden.'],
       ]), 'pide'],
     [Q(D('Mensaje a la abuela', 'mensaje', 'Chat con la abuela', [['Flor', ['Abuelita linda: ¿me guardas un plato de mazamorra? Te quiero. Tu nieta Flor']]]),
       null, 'Flor le escribe a su abuela con trato de tú.', '«¿me guardas?» y «te quiero» son trato de tú, de confianza.', [
@@ -1005,7 +1010,7 @@
     Q(D('Espérame', 'cuaderno', 'Tarea de Comunicación', [['La situación', ['Le escribes a tu mejor amigo, Jhon, para que te espere a la salida.']]]),
       '¿Qué versión calza con la situación?', '¡Jhon, espérame a la salida, ya!',
       'a un amigo se le escribe con confianza: su nombre, el tú y «ya».', [
-        ['form', 'Estimado Jhon: le ruego esperarme a la salida.', '«estimado» y «le ruego» son formales: no calzan con un amigo.', { abre: 'Es cierto que pide lo mismo' }],
+        ['form', 'Estimado Jhon: le ruego esperarme a la salida.', '«estimado» y «le ruego» son formales: no calzan con un amigo.', { abre: 'Es cierto que pide lo mismo', trampa: 'pide lo mismo; pero con «estimado» y «le ruego», una distancia que no calza con un amigo.' }],
         ['calza', 'Señor Jhon: espérame a la salida, ¿ya?', '«señor» marca distancia y «espérame» es de tú: mezcla registros.'],
       ]),
     Q(D('La carpa', 'cuaderno', 'Borrador de la familia Ticona', [
@@ -1048,7 +1053,7 @@
       ]),
     Q(D('El patio', 'cuaderno', 'Tarea de Comunicación', [['La situación', ['El delegado de 5.º C le escribe al director para pedir el patio el viernes.']]]),
       '¿Qué versión calza con la situación?', 'Señor director: solicitamos usar el patio el viernes. 5.º C',
-      'al director se le escribe formal: «señor», usted y «atentamente».', [
+      'al director se le escribe con distancia: «señor director» y «solicitamos», y se le pide permiso.', [
         ['calza', 'Señor director: préstanos el patio el viernes, porfa. 5.º C', '«préstanos» y «porfa» son de confianza: no calzan con «señor director».'],
         ['form', 'Querido director: ¿nos prestas el patio el viernes? 5.º C', '«querido» y el tú son de confianza: no calzan con el director.', { abre: 'Es cierto que pide lo mismo' }],
         ['pide', 'Señor director: le contamos que el viernes hay partido. 5.º C', 'esa versión ya no pide el patio: solo cuenta que hay partido.', { abre: 'Bien que elegiste un trato de usted' }],
@@ -1076,12 +1081,13 @@
 
   // «En el mundo» de la idea 3. Verificado (22 dic, búsqueda web: RAE y ASALE, Diccionario panhispánico de dudas,
   // entrada «usted», rae.es/dpd/usted): «usted» viene de la contracción de «vuestra merced»; tomó su forma definitiva
-  // a principios del siglo XVII, y por su origen se conjuga en tercera persona.
+  // a principios del siglo XVII, y por su origen se conjuga en tercera persona. Auditoría (23 dic): «vuestra merced» ya
+  // se usaba en el siglo XVI (el texto decía «hace cuatro siglos», que choca con el siglo XVII).
   const MUNDO_3 = {
     hecho: 'De «vuestra merced» a «usted»',
     parrafos: [
-      'Hace unos cuatro siglos, en castellano se trataba con respeto a una persona llamándola «vuestra merced». De tanto decirla, la expresión se fue gastando, y a comienzos del siglo XVII ya había quedado en «usted».',
-      'Por ese origen, «usted» se conjuga como «él» o «ella»: se dice «usted puede», no «usted puedes». Tratar a alguien de usted es, en el fondo, hablarle con la distancia de quien nombra a otra persona.',
+      'Hace unos cinco siglos, en castellano se trataba con respeto a una persona llamándola «vuestra merced». De tanto decirla, la expresión se fue gastando, y en el siglo XVII ya se decía «usted».',
+      'Por ese origen, «usted» se conjuga como «él» o «ella», igual que «vuestra merced»: se dice «usted puede», no «usted puedes», aunque se le hable a quien está delante.',
     ],
     pregunta: {
       texto: '¿Por qué se dice «usted puede» y no «usted puedes»?',
@@ -1133,7 +1139,7 @@
       ecuacion: [cubre('saludo'), ' + ', cubre('trato'), ' + ', cubre('despedida'), ' → ', justo('registro')],
       voz: 'El trato dice a quién; el pedido, qué.',
       condicion: 'juzgas el registro por las marcas del trato, todas juntas, y no por el tema del mensaje.',
-      dibujo: fig(figDoc(NOTA_3), marcar([], 'f', { marcas: { s1: 'i', s3: 'f', s2: 'o' } })),
+      dibujo: fig(figDoc(NOTA_3), marcar([], 'i', { marcas: { s1: 'i', s3: 'i', s4: 'i' } })),
     },
     mundo: MUNDO_3,
     resuelve: P_3.resuelve,
@@ -1145,7 +1151,7 @@
   // informar la hora a pedir, a apurar y a avisar un cierre. Se reserva: una pregunta que es un pedido (la predicción).
   // Debe verse: la línea de la situación que decide qué hace la frase.
   const I4 = {
-    id: 'misma-frase', preg: '¿Qué hace la frase en su situación?', juzga: '¿esto es lo que hace la frase? ¿Por qué?', etq: 'Lectura',
+    id: 'misma-frase', preg: '¿Qué hace la frase en su situación?', juzga: '¿es correcta esta lectura de la frase? ¿Por qué?', etq: 'Lectura',
     si: 'es lo que hace la frase', vozAhora: 'Otra frase. ¿Quién la dice, a quién y ante qué?',
     pide: 'Piden qué hace una frase en su situación: pedir, avisar, reclamar, ofrecer o solo informar.',
     reglaCorta: 'Lo que hace una frase se lee con su situación: quién la dice, a quién y ante qué. Las mismas palabras pueden pedir, avisar o reclamar.',
@@ -1185,7 +1191,7 @@
     ]);
 
   const RES_4 = [
-    [Q(S('El viento helado', 'Casa de la abuela, en Acora', ['Sopla un viento helado.', 'El nieto acaba de entrar, y la abuela le dice:'], 'La puerta está abierta.'),
+    [Q(S('El viento helado', 'Casa de la abuela, en Ácora', ['Sopla un viento helado.', 'El nieto acaba de entrar, y la abuela le dice:'], 'La puerta está abierta.'),
       null, 'Le pide que cierre la puerta',
       'con el viento helado y el nieto recién llegado, la frase no describe: le pide cerrar la puerta.', [
         ['lit', 'Le informa cómo está la puerta', 'con el viento helado, decirle cómo está la puerta es pedirle que la cierre.'],
@@ -1302,7 +1308,7 @@
     Q(S('La bicicleta', 'Casa de los Mamani', ['Pedro le pide prestada su bicicleta a su hermana.', 'La vez pasada se la devolvió sin frenos. Ella le responde:'], 'La última vez me la devolviste sin frenos.'),
       null, 'Le niega el préstamo, con una razón',
       'Pedro le pide la bicicleta: recordarle los frenos es decirle que no.', [
-        ['lit', 'Solo le cuenta lo que pasó con los frenos', 'Pedro ya lo sabe: lo trae para negarle el préstamo.'],
+        ['lit', 'Solo le cuenta lo que pasó con los frenos', 'Pedro ya lo sabe: ella se lo recuerda para negarle el préstamo.'],
         ['ext', 'Le pide plata para los frenos', 'la frase no pide plata.'],
       ]),
     Q(S('El cumpleaños', 'Casa de Lucía', ['Es el cumpleaños de Lucía.', 'Su amiga llega a la fiesta con un regalo y le dice:'], '¡Feliz cumpleaños, Lucía!'),
@@ -1368,14 +1374,14 @@
     hecho: '«Houston, hemos tenido un problema»',
     parrafos: [
       'El 13 de abril de 1970, camino a la Luna, estalló un tanque de oxígeno de la nave Apolo 13. El astronauta Jack Swigert llamó por radio al centro de control: «Houston, hemos tenido un problema».',
-      'Dicha con calma, la frase parece apenas un simple informe de la nave. En esa situación, a más de 300 000 kilómetros de la Tierra, era un pedido urgente de ayuda, y en Houston lo entendieron así: cuatro días después, los tres astronautas volvieron vivos.',
+      'Dicha con calma y en pasado, la frase parece contar algo que ya terminó. Pero la nave seguía dañada, a más de 300 000 kilómetros de la Tierra: era un aviso de emergencia a quienes podían ayudar, y en Houston lo entendieron así: cuatro días después, los tres astronautas volvieron vivos.',
     ],
     pregunta: {
       texto: '¿Qué hacía la frase de Swigert en esa situación?',
       opciones: [
-        { id: 'c', texto: 'Pedía ayuda urgente al centro de control', correcta: true },
-        { id: 'e1', texto: 'Solo informaba que algo había pasado', error: 'RV49', siFuera: 'Es cierto que eso dicen las palabras, pero con la nave dañada lejos de la Tierra, avisar el problema era pedir ayuda.' },
-        { id: 'e2', texto: 'Se quejaba de cómo estaba hecha la nave', error: 'RV7', siFuera: 'Es cierto que la nave falló, pero la frase no culpa a nadie: avisa del problema para pedir ayuda.' },
+        { id: 'c', texto: 'Avisaba de una emergencia para pedir ayuda', correcta: true },
+        { id: 'e1', texto: 'Contaba un problema que ya estaba resuelto', error: 'RV49', siFuera: 'Es cierto que «hemos tenido» está en pasado, pero el problema no estaba resuelto: la nave seguía dañada y lejos de la Tierra.' },
+        { id: 'e2', texto: 'Se quejaba de cómo estaba hecha la nave espacial', error: 'RV7', siFuera: 'Es cierto que la nave falló, pero la frase no culpa a nadie: avisa del problema para pedir ayuda.' },
       ],
       porque: 'Con la nave dañada lejos de la Tierra, avisar el problema era pedir ayuda, y así lo entendió Houston.',
     },
@@ -1596,14 +1602,14 @@
   // ---------- Glosario, historia y cierre ----------
   const G_1 = [
     { termino: 'emisor', def: 'Quien produce un mensaje: la persona o la institución que lo escribe o lo dice.',
-      simple: 'Quien escribe el mensaje.',
-      ejemplos: ['En una carta, el emisor suele firmar al final.', 'Si el municipio firma un aviso, el municipio es su emisor.', 'Quien reenvía un mensaje no se vuelve su emisor.'],
+      simple: 'De quien son las palabras del mensaje.',
+      ejemplos: ['En una carta, el emisor suele firmar al final.', 'Si un hijo teclea lo que le dicta su papá, el emisor es el papá.', 'Quien reenvía un mensaje no se vuelve su emisor.'],
       formas: ['emisor', 'emisora', 'emisores'], ver: ['destinatario', 'firma'] },
     { termino: 'destinatario', def: 'La persona o el grupo al que se dirige un mensaje; no es cualquiera que lo lea o lo nombre.',
       simple: 'A quien se dirige el mensaje.',
       ejemplos: ['En «Querida abuela: te extraño», la destinataria es la abuela.', 'Un aviso que empieza «Señores vecinos:» tiene a los vecinos como destinatarios.', 'Un mensaje puede tener un destinatario o un grupo entero.'],
       formas: ['destinatario', 'destinatarios', 'destinataria', 'destinatarias'], ver: ['emisor'] },
-    { termino: 'firma', def: 'El nombre de quien escribe, puesto al final del mensaje para decir que es suyo.',
+    { termino: 'firma', def: 'El nombre de quien produce el mensaje, puesto al final del mensaje para decir que es suyo.',
       simple: 'El nombre al pie de un mensaje.',
       ejemplos: ['La firma de una carta va después de la despedida.', 'Un aviso del colegio puede firmarlo «La Dirección».', 'En un chat, el nombre de arriba hace de firma.'],
       formas: ['firma', 'firmas', 'firmar', 'firmado', 'firmada', 'firmó', 'firman', 'firmaron'], ver: ['emisor'] },

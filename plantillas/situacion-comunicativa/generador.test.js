@@ -13,7 +13,7 @@ const { probarGenerador, probarFugas } = require('../../nucleo/probar-generador.
 const CLAVE = {
   posta: 'enfermera lidia', ajedrez: 'juegan en ese club', perro: 'vecino del tercer', radio: 'su hija silvia',
   bodega: 'no dice cuándo', limpieza: 'jueves 11 dos días', danza: 'de 4º b que firman', campeonato: 'jueves 1 de octubre',
-  licencia: 'señor alcalde y atentamente', cuaderno: 'me prestas tu cuaderno', alquiler: 'de tú con su hermano', entrenador: 'de tú y con confianza',
+  licencia: 'señor alcalde y atentamente', cuaderno: 'me prestas tu cuaderno', alquiler: 'de tú con su hermano', entrenador: 'jugadoras con mucha confianza',
   'papel-hig': 'más papel', sencillo: 'no con billete', comida: 'los llama', tarde: 'ironía',
 };
 const items = Object.values(gen.BANCO).flat();
@@ -149,3 +149,14 @@ test('por idea, ninguna regla de forma acierta más que el azar + 10 ni menos qu
   }
 });
 
+
+// Auditoría (23 dic): tres trampas del banco chocaban con la unidad o con la gramática.
+// «¿Tienes tu cuaderno?» es un pedido indirecto (idea 4: «¿Tiene sal?»), no puede ser la trampa literal; «traigan» es de
+// ustedes y sirve con confianza o con distancia, no prueba el tú; «emisora» también nombra a una radio.
+test('el banco no contradice a la unidad: sin «¿tienes…?» de trampa, sin «traigan» como prueba del trato, sin «emisora»', () => {
+  for (const it of items) {
+    for (const m of it.malas) assert.ok(!/¿\s*tienes?\b/i.test(m.t), `${it.id}: «${m.t}» es un pedido indirecto`);
+    assert.ok(!/traigan/.test([it.porque, ...it.malas.map(m => m.por)].join(' ')), `${it.id}: «traigan» no marca el trato`);
+    assert.ok(!/emisora/.test(it.pregunta), `${it.id}: «emisora» se confunde con una radio`);
+  }
+});

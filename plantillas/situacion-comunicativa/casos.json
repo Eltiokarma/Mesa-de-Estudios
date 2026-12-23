@@ -9,7 +9,7 @@
     "item": "perro"
    },
    "esperado": {
-    "texto": "Al vecino del tercer piso, no a cualquiera"
+    "texto": "Al vecino del tercer piso, dueño del perro"
    }
   },
   {
@@ -108,7 +108,7 @@
     "item": "entrenador"
    },
    "esperado": {
-    "texto": "A sus jugadoras, de tú y con confianza"
+    "texto": "A sus jugadoras, con mucha confianza"
    }
   },
   {

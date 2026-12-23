@@ -36,7 +36,7 @@
 
   // ---------------- Datos: los mismos de la teoría ----------------
   const DATOS = {
-    'emisor-destinatario': ['Emisor: quien escribe el mensaje.', 'Destinatario: a quien se dirige el mensaje.', 'Firma: el nombre de quien escribe, al final del mensaje.'],
+    'emisor-destinatario': ['Emisor: quien produce el mensaje; firma o habla con «yo».', 'Destinatario: a quien se dirige el mensaje.', 'Firma: el nombre de quien produce el mensaje, al final.'],
     deicticos: ['Deíctico: palabra como hoy, mañana, aquí o nosotros.', 'Fecha del mensaje: el día en que se escribió.', 'Indeterminado: que no se puede fijar con lo que da el mensaje.'],
     registro: ['Trato: de usted, con distancia, o de tú, con confianza.', 'Registro: lo formal o informal de un mensaje.', 'Formal: «estimada», usted y «atentamente». Informal: apodos, tú y «chau».'],
     'misma-frase': ['Acto de habla: lo que se hace al decir algo.', 'Pedido indirecto: un pedido dicho como pregunta o como dato.', 'Situación: quién dice la frase, a quién y ante qué.'],
@@ -107,7 +107,7 @@
       R('emisor-destinatario', 'perro', 'Papel bajo la puerta',
         ['Papel que alguien pasó bajo la puerta de un departamento.',
           'Dice: «Vecino del tercer piso: su perro ladra de noche y no dormimos. Le pedimos que lo cuide. Los del quinto piso».'],
-        '¿A quién se dirige el papel?', 'Al vecino del tercer piso, no a cualquiera',
+        '¿A quién se dirige el papel?', 'Al vecino del tercer piso, dueño del perro',
         'el saludo lo nombra: «Vecino del tercer piso», y le habla de usted: «su perro», «le pedimos».', [
           ['cambio', 'A los vecinos del quinto piso', 'los del quinto piso firman: son quienes escriben.'],
           ['menc', 'Al perro que ladra en la noche', 'el papel habla del perro; no le habla a él.'],
@@ -117,7 +117,7 @@
       R('emisor-destinatario', 'radio', 'Saludo en la radio',
         ['La locutora Maribel lee al aire, en una radio de Juli, este saludo.',
           'Dice: «Para la familia Condori: feliz aniversario. Los quiere su hija Silvia, desde Arequipa».'],
-        '¿Quién es la emisora del saludo?', 'Su hija Silvia',
+        '¿Quién es el emisor del saludo?', 'Su hija Silvia',
         'el saludo dice quién lo manda: «Los quiere su hija Silvia». Maribel solo lo lee al aire.', [
           ['porta', 'La locutora que pone la voz', 'leerlo al aire no es escribirlo: lo manda Silvia.'],
           ['cambio', 'La familia que cumple aniversario', 'a la familia se dirige el saludo; es la destinataria.'],
@@ -180,12 +180,12 @@
         ]),
       R('registro', 'cuaderno', 'Pedido a una amiga',
         ['Kiara quiere pedirle a su amiga Fabi, de su misma aula, el cuaderno de Química.'],
-        '¿Qué mensaje calza con quien lo lee?', 'Fabi, ¿me prestas tu cuaderno?',
+        '¿Qué mensaje le escribe Kiara a Fabi, con el trato que calza entre amigas?', 'Fabi, ¿me prestas tu cuaderno?',
         'a una amiga del aula se le habla de tú y sin saludo de carta: «¿me prestas?».', [
           ['calza', 'Estimada Fabi: le ruego prestarme su cuaderno. Atentamente, Kiara', 'el usted y «atentamente» ponen una distancia que no hay entre amigas.'],
           ['form', 'Señorita Fabi: solicito su cuaderno de Química', 'el pedido es el mismo, y el trato de usted no calza con una amiga.'],
           ['pide', 'Fabi, ¿me prestas tu chompa? Te la devuelvo mañana', 'cambia el pedido: ya no es el cuaderno, es la chompa.'],
-          ['lit', 'Fabi, ¿tienes tu cuaderno de Química?', 'solo pregunta si lo tiene; no pide que se lo preste.'],
+          ['cambio', 'Profesora, ¿Fabi me podría prestar su cuaderno?', 'ese mensaje se lo dice a la profesora; quien presta el cuaderno es Fabi.'],
         ]),
       R('registro', 'alquiler', 'Dos mensajes de Óscar',
         ['Óscar escribe dos mensajes. Al dueño del cuarto: «Señor Paredes: le pago el alquiler el lunes. Disculpe la demora».',
@@ -200,11 +200,11 @@
       R('registro', 'entrenador', 'Nota del entrenador',
         ['Nota del entrenador del equipo de vóley.',
           'Dice: «Chicas, mañana entrenamos temprano. Traigan agua y no lleguen tarde, ¿ya? Profe Rubén».'],
-        '¿A quién le escribe el entrenador, y con qué trato?', 'A sus jugadoras, de tú y con confianza',
-        'dice «Chicas», «traigan» y «¿ya?»: les habla con confianza, como a un grupo que conoce.', [
-          ['cambio', 'A otro profe, con trato de usted', 'el saludo dice «Chicas»; y «traigan» no es trato de usted.'],
+        '¿A quién le escribe el entrenador, y con qué trato?', 'A sus jugadoras, con mucha confianza',
+        'saluda «Chicas», cierra con «¿ya?» y firma «Profe Rubén»: les habla con confianza, como a un grupo que conoce.', [
+          ['cambio', 'A otro profe, con distancia', 'el saludo dice «Chicas», y «¿ya?» no guarda distancia.'],
           ['form', 'A las chicas, con trato formal porque es el profe', 'quien escribe no fija el registro; lo muestran «Chicas» y «¿ya?».'],
-          ['lector', 'A quien lea la nota, de usted', 'la nota nombra a «Chicas», y «traigan» no es trato de usted.'],
+          ['lector', 'A quien lea la nota, con distancia', 'la nota nombra a «Chicas», y «¿ya?» y «Profe Rubén» son de confianza.'],
           ['tema', 'A los papás, porque habla de llegar temprano', 'el tema no dice a quién va; el saludo dice «Chicas».'],
         ]),
     ],
