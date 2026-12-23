@@ -81,19 +81,20 @@
     const arriba = segsDe(d.arriba);
     if (arriba.length) ponTexto(textos, 'arriba', W / 2, M + 14, arriba, 'middle');
     objetos.push(caja('ciclista', 150, 38, 172, 60));
-    ponTexto(textos, 'sube', 70, 156, [['sube', 'o', 700]], 'middle');
-    ponTexto(textos, 'baja', 248, 166, [['baja', 'i', 700]], 'middle');
-    ponTexto(textos, 'km', 300, 188, [['distancia recorrida', null, 400]], 'end', 12);
+    // Segunda auditoría (23 dic), Regla 4: el perfil entero es la salida (la altura) y va en su color; «sube» y «baja» son
+    // rótulos, sin color de variable. Cada eje lleva el color de su variable: la distancia es la entrada.
+    ponTexto(textos, 'sube', 70, 156, [['sube', null, 700]], 'middle');
+    ponTexto(textos, 'baja', 248, 166, [['baja', null, 700]], 'middle');
+    ponTexto(textos, 'km', 300, 188, [['distancia recorrida', 'o', 400]], 'end', 12);
     // Lector en frío (23 dic): el eje vertical también lleva su nombre.
-    ponTexto(textos, 'alto', 20, 40, [['altura', null, 400]], 'start', 12);
+    ponTexto(textos, 'alto', 20, 40, [['altura', 'i', 400]], 'start', 12);
     return { tipo: 'ruta', d, objetos, textos };
   }
   function dibRuta(g) {
     let s = `<path d="M${R_PTS.map(p => `${n2(p[0])} ${n2(p[1])}`).join('L')}L300 176L20 176Z" fill="currentColor" fill-opacity="0.08"/>`;
     // Los dos ejes del perfil: altura (vertical) y distancia recorrida (horizontal), con su flecha.
     s += `<path d="M12 178V48M8 54L12 46L16 54M12 178H306M300 174L308 178L300 182" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>`;
-    s += linea(R_PTS.slice(0, 4), 'o', 3.2);
-    s += linea(R_PTS.slice(3), 'i', 3.2);
+    s += linea(R_PTS, 'i', 3.2);
     // El ciclista en la cumbre: dos ruedas y el cuerpo.
     s += `<circle cx="154" cy="56" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="168" cy="56" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/>`;
     s += `<path d="M154 56L160 48L168 56M160 48L163 42" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="164" cy="40" r="2.4" fill="currentColor"/>`;

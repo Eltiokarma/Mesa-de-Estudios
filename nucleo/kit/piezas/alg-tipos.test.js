@@ -86,3 +86,12 @@ test('lector: el puente se lee como puente y la ruta nombra sus dos ejes', () =>
   const ruta = P.geometria({ objeto: 'ruta' }).textos.map(t => t.txt);
   assert.ok(ruta.includes('altura') && ruta.includes('distancia recorrida'), ruta.join(' · '));
 });
+
+// Segunda auditoría (23 dic 2026), Regla 4 (un color por variable): en el perfil de la ruta, la altura es la salida y la
+// distancia es la entrada. «sube» y «baja» no son variables: no llevan el color de ninguna. Falla con la pieza anterior,
+// que pintaba la subida con el color de la entrada.
+test('auditoría 2: la ruta pinta la altura con el color de la salida y la distancia con el de la entrada', () => {
+  const t = Object.fromEntries(P.geometria({ objeto: 'ruta' }).textos.map(x => [x.txt, x.segs[0][1]]));
+  assert.equal(t.altura, 'i'); assert.equal(t['distancia recorrida'], 'o');
+  assert.equal(t.sube, null); assert.equal(t.baja, null);
+});
