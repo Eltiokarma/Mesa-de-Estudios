@@ -293,3 +293,14 @@ probarViva(gen, {
     }
   },
 });
+
+test('cada unidad recibe solo sus tipos, todos, y son los del repaso', () => {
+  const tabla = require('../../nucleo/repaso-tipos.js').TABLA['funciones-dominio-rango'];
+  for (const [unidad, tipos] of Object.entries(gen.TIPOS_POR_UNIDAD)) {
+    assert.deepEqual(Object.keys(tabla).filter(t => tabla[t] === unidad).sort(), [...tipos].sort(), unidad);
+    const vistos = new Set();
+    for (let s = 0; s < 300; s++) vistos.add(gen.generar(s, { unidad })._datos.tipo);
+    assert.deepEqual([...vistos].sort(), [...tipos].sort(), unidad);
+  }
+  assert.deepEqual(gen.generar(7), gen.generar(7, {}), 'sin unidad no cambia nada');
+});
