@@ -22,7 +22,8 @@
  *   tramos: [{ de: [x, y], a: [x, y], color, grueso, discontinua, desde, hasta }]
  *   arcos: [{ cx, cy, r, arriba, vertical, lado, color, grueso, discontinua, desde, hasta }]   semicircunferencias sobre
  *          y = cy (con vertical: true, sobre x = cx, hacia la derecha con lado 1 o a la izquierda con lado −1)
- *   cotas: [{ de: [x, y], a: [x, y], t, color, lado: 1|-1, sep, desde, hasta }]  medida de un tramo entero, en cota
+ *   cotas: [{ de: [x, y], a: [x, y], t, color, lado: 1|-1, sep, txt: 'punta', desde, hasta }]  medida de un tramo entero, en cota
+ *   pared: false   la reja va sin su pared (rejas que no son un rectángulo)
  *   flechas: [{ de: [x, y], a: [x, y], color, desde, hasta }]
  *   textos: [{ x, y, t, color, ancla, desde, hasta }]
  *   hormiga: [x, y]
@@ -68,13 +69,18 @@
     if (!o || !b) return '';
     let s = '';
     const lim = (v, a, z) => Math.max(a, Math.min(z, v));
-    if (o === 'reja') {
+    if (o === 'reja' && d.pared === false) {
+      // Una reja que no es rectangular (o son dos marcos) va sin pared: el vano dibujado parecía una varilla más.
+      // Quedan las soldaduras, un nudo en cada vértice.
+      for (const nd of d.nodos || []) s += `<circle cx="${n(g.X(nd.x))}" cy="${n(g.Y(nd.y))}" r="7" fill="currentColor" fill-opacity="0.18" data-caja="si"/>`;
+    } else if (o === 'reja') {
       // La pared alrededor de la ventana: un marco de ladrillos (hileras) y el vano claro detrás de las varillas.
       const m = 12, x0 = lim(b.x0 - m, 5, W), x1 = lim(b.x1 + m, 0, W - 5), y0 = lim(b.y0 - m, 5, 1e4), y1 = lim(b.y1 + m, 0, g.base + PAD - 5);
       s += `<rect x="${n(x0)}" y="${n(y0)}" width="${n(x1 - x0)}" height="${n(y1 - y0)}" rx="3" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-width="1" stroke-opacity="0.4" data-caja="si"/>`;
       s += `<rect x="${n(b.x0)}" y="${n(b.y0)}" width="${n(b.x1 - b.x0)}" height="${n(b.y1 - b.y0)}" fill="var(--card)" data-caja="si"/>`;
     } else if (o === 'hoja') {
-      const m = 14, x0 = lim(b.x0 - m, 5, W), x1 = lim(b.x1 + m, 0, W - 5), y0 = lim(b.y0 - m, 5, 1e4), y1 = lim(b.y1 + m, 0, g.base + PAD - 5);
+      // La hoja deja adentro las medidas y los nombres que van junto a los tramos: su borde no tacha ningún rótulo.
+      const mx = 62, my = 35, x0 = lim(b.x0 - mx, 5, W), x1 = lim(b.x1 + mx, 0, W - 8), y0 = lim(b.y0 - my, 5, 1e4), y1 = lim(b.y1 + my, 0, g.base + PAD - 8);
       s += `<rect x="${n(x0 + 3)}" y="${n(y0 + 3)}" width="${n(x1 - x0)}" height="${n(y1 - y0)}" rx="2" fill="currentColor" fill-opacity="0.08" data-caja="si"/>`;
       s += `<rect x="${n(x0)}" y="${n(y0)}" width="${n(x1 - x0)}" height="${n(y1 - y0)}" rx="2" fill="var(--card)" stroke="currentColor" stroke-width="1" stroke-opacity="0.45" data-caja="si"/>`;
       for (let y = y0 + 12; y < y1 - 4; y += 14) s += `<line x1="${n(x0 + 4)}" y1="${n(y)}" x2="${n(x1 - 4)}" y2="${n(y)}" stroke="var(--c-i)" stroke-width="1" stroke-opacity="0.18" data-caja="si"/>`;
@@ -95,10 +101,11 @@
     return s ? `<g data-objeto="${o}" data-prueba="si">${s}</g>` : '';
   }
   function hormiga(x, y) {
-    // Tres bolitas (cabeza, tórax, abdomen) y seis patas: 14 px de largo.
+    // Tres bolitas (cabeza con antenas, tórax, abdomen) y seis patas: 20 px de largo.
     let s = '';
-    for (const [dx, r] of [[-6, 2.4], [-1, 2], [5, 3.4]]) s += `<circle cx="${n(x + dx)}" cy="${n(y)}" r="${r}" fill="currentColor"/>`;
-    for (const dx of [-3, -1, 1]) s += linea(x + dx, y, x + dx - 2, y - 5, { g: 1 }) + linea(x + dx, y, x + dx - 2, y + 5, { g: 1 });
+    for (const [dx, r] of [[-8, 3.2], [-2, 2.6], [6, 4.6]]) s += `<circle cx="${n(x + dx)}" cy="${n(y)}" r="${r}" fill="currentColor"/>`;
+    for (const dx of [-4, -2, 0]) s += linea(x + dx, y, x + dx - 3, y - 7, { g: 1.3 }) + linea(x + dx, y, x + dx - 3, y + 7, { g: 1.3 });
+    s += linea(x - 9, y - 2, x - 13, y - 6, { g: 1 }) + linea(x - 9, y + 2, x - 13, y + 6, { g: 1 });
     return `<g data-objeto="hormiga" data-prueba="si">${s}</g>`;
   }
 
@@ -150,14 +157,16 @@
     const x1 = g.X(c.de[0]), y1 = g.Y(c.de[1]), x2 = g.X(c.a[0]), y2 = g.Y(c.a[1]);
     const L = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / L, ny = (x2 - x1) / L, lado = c.lado || 1, sep = (c.sep === undefined ? 12 : c.sep) * lado;
     const mx = (x1 + x2) / 2 + nx * sep, my = (y1 + y2) / 2 + ny * sep;
+    // c.txt elige el primer lugar que se prueba: 'punta' pone la medida pasando la punta de arriba (cota vertical).
+    const orden = l => (c.txt === 'punta' ? [l[2], l[0], l[1], l[3]] : l);
     if (Math.abs(ny) > 0.7) {
       const fuera = ny * lado > 0;
       return [{ x: mx, y: my + (fuera ? 20 : -8), ancla: 'middle' }, { x: mx, y: my + (fuera ? -8 : 20), ancla: 'middle' },
         { x: Math.max(x1, x2) + 8, y: my + 5, ancla: 'start' }, { x: Math.min(x1, x2) - 8, y: my + 5, ancla: 'end' }];
     }
     const der = nx * lado > 0, top = Math.min(y1, y2) + ny * 0, bot = Math.max(y1, y2);
-    return [{ x: mx + (der ? 9 : -9), y: my + 5, ancla: der ? 'start' : 'end' }, { x: mx + (der ? -9 : 9), y: my + 5, ancla: der ? 'end' : 'start' },
-      { x: mx, y: top - 8, ancla: 'middle' }, { x: mx, y: bot + 20, ancla: 'middle' }];
+    return orden([{ x: mx + (der ? 9 : -9), y: my + 5, ancla: der ? 'start' : 'end' }, { x: mx + (der ? -9 : 9), y: my + 5, ancla: der ? 'end' : 'start' },
+      { x: mx, y: top - 8, ancla: 'middle' }, { x: mx, y: bot + 20, ancla: 'middle' }]);
   }
   function semiPts(g, a) {
     const pts = [];
@@ -242,7 +251,7 @@
       seg(x1 + nx * (sep + 5), y1 + ny * (sep + 5), x2 + nx * (sep - 5), y2 + ny * (sep - 5), 1.5);
     }
     for (const nd of d.nodos || []) circs.push({ x: g.X(nd.x), y: g.Y(nd.y), r: nd.num !== undefined ? R_NUM + 1.5 : 5 });
-    if (d.hormiga) cajas.push({ x0: g.X(d.hormiga[0]) - 10, y0: g.Y(d.hormiga[1]) - 6, x1: g.X(d.hormiga[0]) + 10, y1: g.Y(d.hormiga[1]) + 6 });
+    if (d.hormiga) cajas.push({ x0: g.X(d.hormiga[0]) - 14, y0: g.Y(d.hormiga[1]) - 8, x1: g.X(d.hormiga[0]) + 11, y1: g.Y(d.hormiga[1]) + 8 });
     for (const t of d.textos || []) cajas.push(cajaTxt({ x: g.X(t.x), y: g.Y(t.y) + 5, ancla: t.ancla || 'middle' }, t.t, t.peso || 700));
     if (d.pie) cajas.push(cajaTxt({ x: W / 2, y: g.base + PAD / 2 + 18, ancla: 'middle' }, d.pie, 700));
     return { segs, circs, cajas };

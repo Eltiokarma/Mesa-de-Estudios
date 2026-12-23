@@ -149,7 +149,7 @@ test('ningún rótulo pisa a otro rótulo ni a un trazo (salvo los marcos que lo
       for (const f of fs) if (toca(txt[i], f)) malos.push(`${donde} (corte ${c}): «${txt[i].txt}» pisa un ${f.tag}`);
     }
   }
-  assert.deepEqual(malos.slice(0, 12), [], `${malos.length} choques`);
+  assert.deepEqual([...new Set(malos.map(m => m.replace(/ \(corte \d\)/, "")))].slice(0, 30), [], `${malos.length} choques`);
 });
 
 module.exports = { formas, toca };
