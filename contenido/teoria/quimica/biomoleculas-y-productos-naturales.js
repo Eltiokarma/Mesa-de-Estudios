@@ -195,7 +195,7 @@
     lee: {
       tarjetas: [
         { titulo: 'Azúcares de todos los días', texto: 'El azúcar de mesa, el almidón de la papa y del chuño, y la celulosa de las plantas están hechos de azúcares simples unidos entre sí. A todos ellos se les llama carbohidratos.' },
-        { titulo: 'El azúcar simple', texto: 'Un monosacárido es un azúcar simple, como la glucosa o la fructosa. Las dos tienen la fórmula C₆H₁₂O₆, aunque sus átomos están ordenados de otra manera. Su masa se calcula sumando los átomos:',
+        { titulo: 'El azúcar simple', texto: 'Un monosacárido es un azúcar simple, como la glucosa o la fructosa. Las dos tienen la fórmula C₆H₁₂O₆, aunque sus átomos están ordenados de otra manera. Su masa se calcula sumando las de sus átomos (C: 12 u, H: 1 u, O: 16 u):',
           ecuacion: [`6 · 12 + 12 · 1 + 6 · 16 = ${GLU} u`] },
         { titulo: 'Qué mirar', texto: 'En el juego, cada bloque Glc es una glucosa y la línea verde que une dos bloques es un enlace glucosídico. Las cadenas largas de muchos bloques iguales, como el almidón, se llaman polímeros.' },
       ],
