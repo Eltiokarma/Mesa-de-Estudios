@@ -259,7 +259,7 @@
       "potencial_visual": "alto",
       "grado": 5,
       "requiere": ["trigonometria.triangulos-rectangulos", "trigonometria.reduccion-al-primer-cuadrante"],
-      "plantillas": ["caso-ambiguo", "trig-oblicuangulos"],
+      "plantillas": ["trig-leyes-triangulo", "caso-ambiguo"],
       "investigacion": "docs/investigacion/trigonometria-ideas-erroneas.md"
     },
     {

@@ -4,6 +4,7 @@
   "problemas": [
     {
       "id": "p1",
+      "unidades": ["trigonometria.triangulos-oblicuangulos"],
       "nivel": "básico",
       "enunciado": "Dos lados de un triángulo miden 3 cm y 8 cm, y el ángulo entre ellos mide 60°. ¿Cuánto mide el tercer lado?",
       "respuesta": "7 cm.",
@@ -16,6 +17,7 @@
     },
     {
       "id": "p2",
+      "unidades": ["trigonometria.triangulos-oblicuangulos"],
       "nivel": "básico",
       "enunciado": "Los lados de un triángulo miden 5, 7 y 8. ¿Cuánto mide el ángulo opuesto al lado de 7?",
       "respuesta": "60°.",
@@ -28,6 +30,7 @@
     },
     {
       "id": "p3",
+      "unidades": ["trigonometria.triangulos-oblicuangulos"],
       "nivel": "intermedio",
       "enunciado": "Dos caminos rectos salen de un mismo punto formando un ángulo de 120°. Una persona camina 6 km por uno y otra 10 km por el otro. ¿A qué distancia en línea recta quedan una de la otra?",
       "respuesta": "14 km.",
@@ -40,6 +43,7 @@
     },
     {
       "id": "p4",
+      "unidades": ["trigonometria.triangulos-oblicuangulos"],
       "nivel": "básico",
       "enunciado": "En un triángulo ABC, a = 12, A = 30° y B = 53°. ¿Cuánto mide b?",
       "respuesta": "b = 19,2.",
@@ -52,6 +56,7 @@
     },
     {
       "id": "p5",
+      "unidades": ["trigonometria.triangulos-oblicuangulos"],
       "nivel": "intermedio",
       "enunciado": "Un triángulo está inscrito en una circunferencia. Uno de sus lados mide 6 cm y el ángulo opuesto a ese lado mide 45°. ¿Cuál es el radio de la circunferencia?",
       "respuesta": "3√2 cm, unos 4,24 cm.",
@@ -64,6 +69,7 @@
     },
     {
       "id": "p6",
+      "unidades": ["trigonometria.triangulos-oblicuangulos"],
       "nivel": "intermedio",
       "enunciado": "En un triángulo ABC se sabe que A = 30°, b = 12 y a = 7. ¿Cuántos triángulos cumplen esos datos y cuánto puede medir el ángulo B?",
       "respuesta": "Dos triángulos: sen B = 6/7, con B ≈ 59,0° o B ≈ 121,0°.",
@@ -77,6 +83,7 @@
     },
     {
       "id": "p7",
+      "unidades": ["trigonometria.triangulos-oblicuangulos"],
       "nivel": "intermedio",
       "enunciado": "¿Existe un triángulo con A = 53°, b = 10 y a = 7?",
       "respuesta": "No: la altura desde C mide 8 y el lado a = 7 no alcanza la base.",
@@ -89,6 +96,7 @@
     },
     {
       "id": "p8",
+      "unidades": ["trigonometria.triangulos-oblicuangulos"],
       "nivel": "intermedio",
       "enunciado": "En un triángulo ABC, A = 45°, b = 6 y a = 8. ¿Cuántos triángulos hay? Halla B.",
       "respuesta": "Uno solo, con sen B = 3√2/8, es decir, B ≈ 32,0°.",
@@ -101,6 +109,7 @@
     },
     {
       "id": "p9",
+      "unidades": ["trigonometria.areas-y-lineas-notables"],
       "nivel": "básico",
       "enunciado": "Un terreno triangular tiene dos lados de 8 m y 5 m que forman un ángulo de 150°. ¿Cuál es su área?",
       "respuesta": "10 m².",
@@ -113,6 +122,7 @@
     },
     {
       "id": "p10",
+      "unidades": ["trigonometria.areas-y-lineas-notables"],
       "nivel": "avanzado",
       "enunciado": "Los lados de un triángulo miden 13, 14 y 15. Halla su área y el radio R de su circunferencia circunscrita.",
       "respuesta": "Área 84; R = 65/8 = 8,125.",
