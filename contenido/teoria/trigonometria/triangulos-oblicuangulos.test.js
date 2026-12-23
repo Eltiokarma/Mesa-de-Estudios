@@ -384,3 +384,32 @@ test('tercera pasada: rótulos de ángulo junto a su vértice, y figuras que no 
   assert.match(plano(idea('que-ley').juega.mision.texto), /30°, 45° o 60°/);
   for (const i of def.ideas) for (const e of i.ejemplos) { const t = e.solucion.map(s => plano(s.texto) + plano(s.ecuacion || '')).join(' '); assert.ok(!/θ/.test(t) || /Sea θ|θ =|N θ|θ hacia/.test(t), `${i.id} «${e.titulo}»: θ sin definir`); }
 });
+
+test('rumbos: un solo camino (el de la regla) en Predice, Mira, «Ahora tú» y «Así se resuelve»; la regla no inventa «N 110° E»', () => {
+  const r = idea('rumbos'), ec = plano(r.regla.ecuacion);
+  assert.ok(!/N \(180/.test(ec) && /S θ E: a 180° − θ del norte/.test(ec), ec);
+  const mira = r.mira.pasos.map(p => plano(p.texto) + ' ' + plano(p.ecuacion)).join(' ');
+  assert.match(mira, /110° − 50° = 60°/); assert.ok(!/180° − 50° − 70°/.test(mira + plano(r.predice.coincide)));
+  // «Ahora tú» y «Así se resuelve»: la explicación mide desde el norte y su cuenta final da el ángulo entre las direcciones.
+  const dirG = (l, t, h) => (l === 'N' ? (h === 'E' ? t : -t) : (h === 'E' ? 180 - t : 180 + t));
+  let vistos = 0;
+  for (let s = 0; s < 300; s++) {
+    const p = r.ahoraTu.generar(s), q = plano(p.pregunta), m = /rumbo ([NS]) (\d+)° ([EO]) y otra con rumbo ([NS]) (\d+)° ([EO])\. ¿Qué ángulo/.exec(q);
+    if (!m) continue;
+    vistos++;
+    let d = Math.abs(dirG(m[1], +m[2], m[3]) - dirG(m[4], +m[5], m[6])) % 360; if (d > 180) d = 360 - d;
+    const t = plano(p.solucion.texto);
+    assert.match(t, /Desde el (norte|sur)/, `semilla ${s}`);
+    assert.ok(new RegExp(`= ${d}°\\.$`).test(t), `semilla ${s}: «${t}» no termina en ${d}°`);
+    assert.ok(!/lo que falta para 180°|180° menos la resta/.test(t));
+  }
+  assert.ok(vistos > 50);
+  for (let s = 0; s < 16; s++) assert.match(r.resuelve.generar(s).pasos.map(p => plano(p.texto)).join(' '), /Desde el (norte|sur)/);
+});
+
+test('rumbos: ningún ejemplo explica el ángulo con «180° − a − b» (otro camino que el de la regla)', () => {
+  for (const e of idea('rumbos').ejemplos) {
+    const t = e.solucion.map(s => plano(s.texto) + ' ' + plano(s.ecuacion || '')).join(' ');
+    assert.ok(!/180° − \d+° − \d+°/.test(t), `«${e.titulo}»: ${t.slice(0, 120)}`);
+  }
+});

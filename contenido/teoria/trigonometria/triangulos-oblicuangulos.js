@@ -591,8 +591,15 @@
     este: (r1, r2, v) => `${v}° mide un rumbo desde el este; los rumbos se miden desde la línea norte-sur.`,
   };
   // Cómo se arma el ángulo entre dos rumbos que salen del mismo punto, dicho en palabras.
-  const comoEntre = (r1, r2) => (r1[0] === r2[0] ? (r1[2] === r2[2] ? 'Los dos nacen en la misma línea y van hacia el mismo lado: se restan.' : 'Nacen en la misma línea y van hacia lados opuestos: se suman.')
-    : (r1[2] === r2[2] ? 'Uno nace en el norte y otro en el sur, hacia el mismo lado: lo que falta para 180°.' : 'Uno nace en el norte y otro en el sur, hacia lados opuestos: 180° menos la resta.'));
+  // Es el camino de la regla: los dos rumbos medidos desde el norte (S θ queda a 180° − θ); mismo lado, resta; lados opuestos, suma.
+  const comoEntre = (r1, r2) => {
+    const n = r => (r[0] === 'N' ? r[1] : 180 - r[1]), di = r => `${r[0]} ${r[1]}° ${r[2]} a ${r[0] === 'N' ? '' : `180° − ${r[1]}° = `}${n(r)}°`, a = n(r1), b = n(r2);
+    // Si las dos nacen en el sur, se miden desde el sur: la misma regla, sin pasar por 180°.
+    if (r1[0] === 'S' && r2[0] === 'S') return `Desde el sur: ${r1.join(' ').replace(/(\d+)/, '$1°')} a ${r1[1]}° y ${r2.join(' ').replace(/(\d+)/, '$1°')} a ${r2[1]}°. ${r1[2] === r2[2] ? `Mismo lado: ${Math.max(r1[1], r2[1])}° − ${Math.min(r1[1], r2[1])}° = ${Math.abs(r1[1] - r2[1])}°.` : `Lados opuestos: ${r1[1]}° + ${r2[1]}° = ${r1[1] + r2[1]}°.`}`;
+    const cabeza = `Desde el norte: ${di(r1)} y ${di(r2)}.`;
+    if (r1[2] === r2[2]) return `${cabeza} Mismo lado: ${Math.max(a, b)}° − ${Math.min(a, b)}° = ${Math.abs(a - b)}°.`;
+    return a + b <= 180 ? `${cabeza} Lados opuestos: ${a}° + ${b}° = ${a + b}°.` : `${cabeza} Lados opuestos: ${a}° + ${b}° = ${a + b}°; pasa de 180°: 360° − ${a + b}° = ${360 - a - b}°.`;
+  };
   // ru-angulo (nivel 1): el ángulo entre dos rumbos que salen del mismo punto.
   function casoRuAngulo(rr) {
     let r1, r2, v;
@@ -612,7 +619,7 @@
       pregunta: `Desde un puerto salen dos lanchas: una con rumbo ${rumboTxt(...r1)} y otra con rumbo ${rumboTxt(...r2)}. ¿Qué ángulo forman sus rutas?`,
       datos: ['El rumbo N θ E se mide desde el norte, girando θ hacia el este.', 'Del norte al sur hay 180°.'],
       opciones: opcionesDe(v, errores, x => `${fx(x)}°`),
-      solucion: { texto: `Se dibuja la línea norte-sur en el puerto. ${como}`, ecuacion: junto(['ángulo = ', dH(`${fx(v)}°`)]) },
+      solucion: { texto: como, ecuacion: junto(['ángulo = ', dH(`${fx(v)}°`)]) },
       fig: { rumbos: [r1, r2] },
     };
   }
@@ -672,7 +679,7 @@
         { id: 'resta', valor: d2 - d1, error: 'LC-SUMA', siFuera: `${d2 - d1} km resta los recorridos: eso sería con las dos lanchas en la misma ruta.` },
         { id: 'angulo', valor: lc(malAng), error: 'RUMBO-RESTA', siFuera: malAng > 0 && malAng < 180 ? `${conAprox(exT(lc(malAng)), lc(malAng))} usa ${malAng}° entre las rutas; mira las líneas norte-sur.` : null },
       ].filter(x => x.siFuera), x => `${conAprox(exT(x), x)} km`),
-      solucion: { texto: `Primero el ángulo entre las rutas. ${comoEntre(r1, r2)} Da ${A}°. Después, ley de cosenos con los dos recorridos y ese ángulo.`,
+      solucion: { texto: `${comoEntre(r1, r2)} Con ese ángulo y los dos recorridos, ley de cosenos.`,
         ecuacion: junto([`d² = ${d1 * d1} + ${d2 * d2} − 2 · ${d1} · ${d2} · (${cosT(A)}) = ${dist * dist}  ⇒  d = `, neg(`${dist} km`)]) },
       fig: { rumbos: [r1, r2], largos: [d1, d2] },
     };
@@ -2070,7 +2077,7 @@
     { nivel: 1, titulo: 'Uno al norte, otro al sur', figura: figR([['N', 50, 'E'], ['S', 30, 'E']], { entre: '?' }),
       enunciado: 'Desde un puerto salen dos botes: uno con rumbo N 50° E y otro con rumbo S 30° E. ¿Qué ángulo forman sus rutas?',
       datos: [R_DATO, 'Del norte al sur hay 180°.'],
-      solucion: [{ texto: ['Uno nace en el norte y el otro en el sur, los dos hacia el este. De la línea norte-sur (180°) se quitan los dos rumbos.'], ecuacion: junto(['180° − 50° − 30° = ', dH('100°')]) }],
+      solucion: [{ texto: ['Los dos se miden desde el norte: S 30° E queda a 180° − 30° = 150°. Van hacia el mismo lado, el este: se restan.'], ecuacion: junto(['150° − 50° = ', dH('100°')]) }],
       respuesta: [dH('100°')] },
     { nivel: 1, titulo: 'El rumbo de regreso', figura: figR([['N', 40, 'E']], { nombres: ['B'], origen: 'A' }),
       enunciado: 'Desde A, el punto B se ve con rumbo N 40° E. ¿Con qué rumbo se ve A desde B?',
@@ -2080,7 +2087,7 @@
     { nivel: 2, titulo: 'La distancia entre lanchas', figura: figR([['N', 25, 'E'], ['S', 35, 'E']], { largos: [3, 5], rot: ['3 km', '5 km'], entre: '', une: '?' }),
       enunciado: 'Desde un puerto, una lancha recorre 3 km con rumbo N 25° E y otra, 5 km con rumbo S 35° E. ¿Qué distancia las separa?',
       datos: [R_DATO, LC_DATO, cosenos(120)],
-      solucion: [{ texto: ['Primero el ángulo entre las rutas: una al norte y otra al sur, hacia el este.'], ecuacion: junto(['180° − 25° − 35° = 120°']) },
+      solucion: [{ texto: ['Primero el ángulo entre las rutas. Desde el norte, S 35° E queda a 180° − 35° = 145°. Las dos van hacia el este: se restan.'], ecuacion: junto(['145° − 25° = 120°']) },
         { texto: ['Después, ley de cosenos con 3, 5 y 120°.'], ecuacion: junto(['d² = 9 + 25 − 2 · 3 · 5 · (−', frac('1', '2'), ') = 49  ⇒  d = ', neg('7 km')]) }],
       respuesta: [neg('7 km')] },
     { nivel: 2, titulo: 'Un recorrido con giro', figura: { pieza: PL, datos: (() => { const C = Pp(8, estandar('N', 40, 'E')), B = Pp(3, estandar('S', 20, 'E'), C[0], C[1]);
@@ -2108,14 +2115,14 @@
     { nivel: 2, titulo: 'Rutas en ángulo recto', figura: figR([['N', 30, 'E'], ['S', 60, 'E']], { largos: [6, 8], rot: ['6 km', '8 km'], entre: '', une: '?' }),
       enunciado: 'Desde un puerto, un bote recorre 6 km con rumbo N 30° E y otro, 8 km con rumbo S 60° E. ¿Qué distancia los separa?',
       datos: [R_DATO, 'Del norte al sur hay 180°.'],
-      solucion: [{ texto: ['El ángulo entre las rutas es 180° − 30° − 60° = 90°: basta Pitágoras.'], ecuacion: junto(['d² = 36 + 64 = 100  ⇒  d = ', neg('10 km')]) }],
+      solucion: [{ texto: ['Desde el norte, S 60° E queda a 180° − 60° = 120°. Las dos van hacia el este: 120° − 30° = 90°. Con 90°, basta Pitágoras.'], ecuacion: junto(['d² = 36 + 64 = 100  ⇒  d = ', neg('10 km')]) }],
       respuesta: [neg('10 km')] },
     { nivel: 3, titulo: 'Sur y norte hacia el oeste', figura: figR([['S', 15, 'O'], ['N', 45, 'O']], { entre: '?' }),
       enunciado: 'Desde un faro se ven dos barcos: uno con rumbo S 15° O y otro con rumbo N 45° O. ¿Qué ángulo forman las dos visuales?',
       alternativas: ALT6.angulo,
       datos: [R_DATO, 'Del norte al sur hay 180°.'],
-      solucion: [{ texto: ['Uno nace en el sur y el otro en el norte, los dos hacia el oeste.'], ecuacion: junto(['180° − 15° − 45° = 120°']) },
-        { texto: ['30° resta los rumbos; 60° los suma; 150° solo quita 30°; 105° quita 75°: ninguno parte de la línea norte-sur completa.'] }],
+      solucion: [{ texto: ['Los dos se miden desde el norte: S 15° O queda a 180° − 15° = 165°. Van hacia el mismo lado, el oeste: se restan.'], ecuacion: junto(['165° − 45° = 120°']) },
+        { texto: ['30° resta los rumbos; 60° los suma; 150° solo quita 30°; 105° quita 75°: ninguno mide los dos rumbos desde el norte.'] }],
       respuesta: [letra(ALT6.angulo, '120°'), ', 120°'] },
     { nivel: 3, titulo: 'Un barco frente a la costa', figura: fig({ v: ['A', 'B', 'C'], g: [45, 30], base: 10, rot: { A: '45°', B: '30°', c: '10 km' }, altura: { pie: 'H', texto: '?' }, col: { c: null } }),
       enunciado: jN('B está 10 km al este de A, en una costa recta. Desde A, un barco C se ve con rumbo N 45° E; desde B, con rumbo N 60° O. ¿A qué distancia de la costa está el barco?'),
@@ -2155,8 +2162,7 @@
   function resuelve6(sem) {
     const R = RES6[sem % RES6.length], k = [1, 2][Math.floor(sem / RES6.length) % 2], [p, q, A, dd] = R.T, d1 = p * k, d2 = q * k, d = dd * k;
     const dib = todo => figR([R.r1, R.r2], { largos: [d1, d2], entre: `${A}°`, une: todo ? `${d} km` : '?', nombres: [`A (${d1} km)`, `B (${d2} km)`] });
-    const como = R.r1[0] === R.r2[0] ? `Las dos nacen en el ${R.r1[0] === 'N' ? 'norte' : 'sur'}, hacia lados opuestos: ${R.r1[1]}° + ${R.r2[1]}° = ${A}°.`
-      : `Una nace en el norte y otra en el sur, hacia el mismo lado: 180° − ${R.r1[1]}° − ${R.r2[1]}° = ${A}°.`;
+    const como = comoEntre(R.r1, R.r2);
     return {
       enunciado: jN(`Desde un puerto P, un bote A recorre ${d1} km con rumbo ${rumboTxt(...R.r1)} y otro bote B, ${d2} km con rumbo ${rumboTxt(...R.r2)}. ¿Qué distancia separa a los botes?`),
       datos: [R_DATO, LC_DATO, cosenos(A)],
@@ -2217,14 +2223,14 @@
       voz: 'Uno nace en el norte y el otro en el sur.',
       opciones: [
         { id: 'c', texto: '60°', correcta: true },
-        { id: 'resta', texto: '20°', error: 'RUMBO-RESTA', siFuera: 'Restar vale si los dos nacen en la misma línea. Aquí uno nace en el norte y el otro en el sur.' },
-        { id: 'suma', texto: '120°', error: 'RUMBO-SUMA', siFuera: 'Sumar vale si el norte queda entre las dos rutas. Aquí lo que queda entre ellas es el este.' },
+        { id: 'resta', texto: '20°', error: 'RUMBO-RESTA', siFuera: 'Se restan los rumbos medidos desde el norte. S 70° E se mide desde el sur: desde el norte está a 110°.' },
+        { id: 'suma', texto: '120°', error: 'RUMBO-SUMA', siFuera: 'Sumar vale si las rutas van hacia lados opuestos. Aquí las dos van hacia el este.' },
         { id: 'este', texto: '110°', error: 'RUMBO-ESTE', siFuera: 'Eso mide 70° desde el este. El rumbo S 70° E se mide desde el sur.' },
       ],
       dibujo: figR([['N', 50, 'E'], ['S', 70, 'E']], { arcos: [null, null], nombres: ['N 50° E', 'S 70° E'], entre: '?' }),
       revelar: figR([['N', 50, 'E'], ['S', 70, 'E']], { entre: '60°' }),
-      coincide: 'Coincide: 180° − 50° − 70° = 60°.',
-      noCoincide: 'Revisemos con la línea norte-sur completa.',
+      coincide: 'Coincide: desde el norte, S 70° E está a 110°, y 110° − 50° = 60°.',
+      noCoincide: 'Revisemos midiendo los dos rumbos desde el norte.',
     },
     mira: {
       pieza: PL,
@@ -2234,15 +2240,15 @@
       pasos: [
         { estado: { corte: 0 }, texto: ['Desde el puerto P, el bote A va 8 km con rumbo N 50° E; el bote B, 5 km con rumbo S 70° E. Se dibuja la línea norte-sur en el puerto.'], ecuacion: junto(['N–S: 180°']) },
         { estado: { corte: 1 }, texto: ['El rumbo de A se mide desde el norte: 50° hacia el este.'], ecuacion: junto(['desde N: 50°']) },
-        { estado: { corte: 2 }, texto: ['El rumbo de B se mide desde el sur: 70° hacia el este.'], ecuacion: junto(['desde S: 70°']) },
-        { estado: { corte: 3 }, texto: ['Entre las dos rutas queda lo que falta de la línea norte-sur.'], ecuacion: junto(['ángulo APB = 180° − 50° − 70° = ', dH('60°')]) },
+        { estado: { corte: 2 }, texto: ['El rumbo de B nace en el sur: 70° hacia el este. Desde el norte, eso es 180° − 70°.'], ecuacion: junto(['desde N: 180° − 70° = 110°']) },
+        { estado: { corte: 3 }, texto: ['Las dos rutas van hacia el este, el mismo lado: los dos ángulos desde el norte se restan.'], ecuacion: junto(['ángulo APB = 110° − 50° = ', dH('60°')]) },
         { estado: { corte: 4 }, texto: ['Con ese ángulo y los dos recorridos, la ley de cosenos da la distancia entre los botes.'], ecuacion: junto(['AB² = 64 + 25 − 2 · 8 · 5 · ', frac('1', '2'), ' = 49  ⇒  AB = 7 km']) },
       ],
     },
     regla: {
       texto: 'El rumbo N θ E se mide desde el norte, girando θ hacia el este. Para el ángulo entre dos rutas, mide las dos desde el norte: una ruta S θ E está a 180° − θ del norte. Hacia el mismo lado, se restan. Hacia lados opuestos, se suman; si la suma pasa de 180°, se resta de 360°.',
-      ecuacion: ['S θ E = N (180° − θ) E', SEP, 'mismo lado: resta', SEP, 'lados opuestos: suma'],
-      condicion: 'θ va de 0° a 90° y toca siempre la línea norte-sur.',
+      ecuacion: ['S θ E: a 180° − θ del norte', SEP, 'mismo lado: resta', SEP, 'lados opuestos: suma'],
+      condicion: 'θ va de 0° a 90° y toca siempre la línea norte-sur. Si las dos rutas nacen en el sur, se miden igual desde el sur.',
       voz: 'Primero la línea norte-sur; después los ángulos.',
     },
     resuelve: { pieza: PL, generar: resuelve6 },

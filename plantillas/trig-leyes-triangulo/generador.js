@@ -598,8 +598,15 @@
     este: (r1, r2, v) => `${v}° mide un rumbo desde el este; los rumbos se miden desde la línea norte-sur.`,
   };
   // Cómo se arma el ángulo entre dos rumbos que salen del mismo punto, dicho en palabras.
-  const comoEntre = (r1, r2) => (r1[0] === r2[0] ? (r1[2] === r2[2] ? 'Los dos nacen en la misma línea y van hacia el mismo lado: se restan.' : 'Nacen en la misma línea y van hacia lados opuestos: se suman.')
-    : (r1[2] === r2[2] ? 'Uno nace en el norte y otro en el sur, hacia el mismo lado: lo que falta para 180°.' : 'Uno nace en el norte y otro en el sur, hacia lados opuestos: 180° menos la resta.'));
+  // Es el camino de la regla: los dos rumbos medidos desde el norte (S θ queda a 180° − θ); mismo lado, resta; lados opuestos, suma.
+  const comoEntre = (r1, r2) => {
+    const n = r => (r[0] === 'N' ? r[1] : 180 - r[1]), di = r => `${r[0]} ${r[1]}° ${r[2]} a ${r[0] === 'N' ? '' : `180° − ${r[1]}° = `}${n(r)}°`, a = n(r1), b = n(r2);
+    // Si las dos nacen en el sur, se miden desde el sur: la misma regla, sin pasar por 180°.
+    if (r1[0] === 'S' && r2[0] === 'S') return `Desde el sur: ${r1.join(' ').replace(/(\d+)/, '$1°')} a ${r1[1]}° y ${r2.join(' ').replace(/(\d+)/, '$1°')} a ${r2[1]}°. ${r1[2] === r2[2] ? `Mismo lado: ${Math.max(r1[1], r2[1])}° − ${Math.min(r1[1], r2[1])}° = ${Math.abs(r1[1] - r2[1])}°.` : `Lados opuestos: ${r1[1]}° + ${r2[1]}° = ${r1[1] + r2[1]}°.`}`;
+    const cabeza = `Desde el norte: ${di(r1)} y ${di(r2)}.`;
+    if (r1[2] === r2[2]) return `${cabeza} Mismo lado: ${Math.max(a, b)}° − ${Math.min(a, b)}° = ${Math.abs(a - b)}°.`;
+    return a + b <= 180 ? `${cabeza} Lados opuestos: ${a}° + ${b}° = ${a + b}°.` : `${cabeza} Lados opuestos: ${a}° + ${b}° = ${a + b}°; pasa de 180°: 360° − ${a + b}° = ${360 - a - b}°.`;
+  };
   // ru-angulo (nivel 1): el ángulo entre dos rumbos que salen del mismo punto.
   function casoRuAngulo(rr) {
     let r1, r2, v;
@@ -619,7 +626,7 @@
       pregunta: `Desde un puerto salen dos lanchas: una con rumbo ${rumboTxt(...r1)} y otra con rumbo ${rumboTxt(...r2)}. ¿Qué ángulo forman sus rutas?`,
       datos: ['El rumbo N θ E se mide desde el norte, girando θ hacia el este.', 'Del norte al sur hay 180°.'],
       opciones: opcionesDe(v, errores, x => `${fx(x)}°`),
-      solucion: { texto: `Se dibuja la línea norte-sur en el puerto. ${como}`, ecuacion: junto(['ángulo = ', dH(`${fx(v)}°`)]) },
+      solucion: { texto: como, ecuacion: junto(['ángulo = ', dH(`${fx(v)}°`)]) },
       fig: { rumbos: [r1, r2] },
     };
   }
@@ -679,7 +686,7 @@
         { id: 'resta', valor: d2 - d1, error: 'LC-SUMA', siFuera: `${d2 - d1} km resta los recorridos: eso sería con las dos lanchas en la misma ruta.` },
         { id: 'angulo', valor: lc(malAng), error: 'RUMBO-RESTA', siFuera: malAng > 0 && malAng < 180 ? `${conAprox(exT(lc(malAng)), lc(malAng))} usa ${malAng}° entre las rutas; mira las líneas norte-sur.` : null },
       ].filter(x => x.siFuera), x => `${conAprox(exT(x), x)} km`),
-      solucion: { texto: `Primero el ángulo entre las rutas. ${comoEntre(r1, r2)} Da ${A}°. Después, ley de cosenos con los dos recorridos y ese ángulo.`,
+      solucion: { texto: `${comoEntre(r1, r2)} Con ese ángulo y los dos recorridos, ley de cosenos.`,
         ecuacion: junto([`d² = ${d1 * d1} + ${d2 * d2} − 2 · ${d1} · ${d2} · (${cosT(A)}) = ${dist * dist}  ⇒  d = `, neg(`${dist} km`)]) },
       fig: { rumbos: [r1, r2], largos: [d1, d2] },
     };

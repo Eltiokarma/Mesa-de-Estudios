@@ -130,3 +130,10 @@ El segundo lector no halló cuentas malas ni figuras que contradigan su enunciad
 Queda igual, anotado: la ley de tangentes sin juego propio; objetos sin dibujar; los Datos con a, b, c cuando la figura
 usa otras letras; la lectura con « · » y las letras A–E (app). Pruebas al cierre: 22 en la prueba propia; con la
 práctica, la prueba del curso y el kit, todo en verde; validador con calidad 2 simulada, 0 problemas.
+
+## Cierre: un solo camino en rumbos (23 dic)
+
+La caja de la regla dice «S θ E: a 180° − θ del norte» (antes «= N (180° − θ) E», que no es un rumbo). Predice, Mira
+(110° − 50° = 60°), «Ahora tú», «Así se resuelve», los ejemplos 4, 6, 10 y 11 y el papel p6 y p8 explican el ángulo por
+el camino de la regla: los dos rumbos desde el norte; mismo lado, resta; lados opuestos, suma. Si las dos rutas nacen en
+el sur se miden desde el sur (lo dice el «Vale si»). Cambio igual en la práctica. Prueba propia: 24 pruebas.

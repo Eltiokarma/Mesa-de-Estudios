@@ -59,7 +59,7 @@
       "enunciado": "Con las leyes de los Datos; el dibujo, si lo haces, no tiene que estar a escala. Desde un puerto salen dos lanchas: una con rumbo S 10° E y otra con rumbo S 55° O. ¿Qué ángulo forman sus rutas? Datos: El rumbo N θ E se mide desde el norte, girando θ hacia el este. Del norte al sur hay 180°. Alternativas: A) 65°   B) 25°   C) 115°   D) 45°",
       "respuesta": "A) 65°",
       "pasos": [
-        "Se dibuja la línea norte-sur en el puerto. Nacen en la misma línea y van hacia lados opuestos: se suman.",
+        "Desde el sur: S 10° E a 10° y S 55° O a 55°. Lados opuestos: 10° + 55° = 65°.",
         "ángulo = 65°"
       ]
     },
@@ -79,7 +79,7 @@
       "enunciado": "Con las leyes de los Datos; el dibujo, si lo haces, no tiene que estar a escala. Desde un puerto, una lancha recorre 6 km con rumbo N 40° O y otra, 10 km con rumbo S 20° O. ¿Qué distancia las separa? Datos: Ley de cosenos: a² = b² + c² − 2bc cos A. cos 120° = −cos 60° = −1/2. Del norte al sur hay 180°. Alternativas: A) 2√19 ≈ 8,72 km   B) 14 km   C) 16 km   D) 2√34 ≈ 11,66 km",
       "respuesta": "B) 14 km",
       "pasos": [
-        "Primero el ángulo entre las rutas. Uno nace en el norte y otro en el sur, hacia el mismo lado: lo que falta para 180°. Da 120°. Después, ley de cosenos con los dos recorridos y ese ángulo.",
+        "Desde el norte: N 40° O a 40° y S 20° O a 180° − 20° = 160°. Mismo lado: 160° − 40° = 120°. Con ese ángulo y los dos recorridos, ley de cosenos.",
         "d² = 36 + 100 − 2 · 6 · 10 · (−1/2) = 196  ⇒  d = 14 km"
       ]
     }
