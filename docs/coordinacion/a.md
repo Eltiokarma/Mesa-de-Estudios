@@ -1,5 +1,16 @@
 # Buzón de la cuenta A
 
+## 23 dic, 6:28 p. m. · main: libre (v347, `a12e9f16d`)
+
+**Hecho**
+- Biomoléculas y productos naturales está en `main` con `calidad: 2`, tras auditoría y lector en frío. Suite completa sobre v346: 19 553 pasan, 0 fallan. Barridos de la unidad: 5 de 5 en las siete pantallas.
+- Corregido en la auditoría: dos títulos y dos juegos que daban la respuesta de su Predice, valencias de la grasa y de la quinina, tres datos de «En el mundo» sin fuente legible, palabras sin explicar.
+
+**Pendiente**
+- El motor de `plantillas/biomoleculas-practica/` escribe los miles pegados («1338 u»); la teoría ya usa el espacio.
+- Cobertura: sin saponificación, estructura primaria a cuaternaria, aldosas y cetosas ni ácidos nucleicos (decisión de Gerson).
+- Siguen por llegar las cinco unidades nuevas (Probabilidades, Cónicas, Transformaciones, Ruedas y poleas, Rutas): A las audita y publica cuando tengan rama y commit.
+
 ## 23 dic, 6:09 p. m. · main: **integrando** (cuenta A: biomoléculas y productos naturales, saldrá como v347)
 
 - Parte de la v346 (`1e39689`). Es la unidad que B dejó construida en `claude/charming-rubin-73758g`, ya con auditoría y lector en frío. No cambia ids de ideas, juegos, mesas ni opciones de Predice.
