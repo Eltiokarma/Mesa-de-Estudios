@@ -30,3 +30,9 @@ lanzar subagentes). Su informe completo: `/tmp/claude-0/s/621114454648/scratchpa
   la 16.
 
 Las figuras corregidas se volvieron a capturar y se miraron (claro, oscuro y 1366): `/tmp/claude-0/s/621114454648/scratchpad/e18out/trigonometria.triangulos-oblicuangulos/despues`, `despues2`, `despues3`.
+
+## Segunda pasada (23 dic)
+
+Corregido de lo que había quedado: tarjetas 08, 11 y 13; niveles (06 más difícil que 05, 17 más difícil que 16); el
+arco del compás sobre «a = 3,6» y «a = 4,5». Capturas nuevas de la versión corregida para un segundo lector:
+`/tmp/claude-0/s/621114454648/scratchpad/e18out/trigonometria.triangulos-oblicuangulos/lector2` (tarjetas en `/tmp/claude-0/s/621114454648/scratchpad/e18out/trigonometria.triangulos-oblicuangulos/lector2/lector`).
