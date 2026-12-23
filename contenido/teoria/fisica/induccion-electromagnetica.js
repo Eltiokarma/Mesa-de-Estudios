@@ -14,8 +14,8 @@
  *   5 `generador` «Generador y valor eficaz» .... una bobina con manivela entre dos imanes; su fem contra el tiempo.
  *   6 `transformador` «Transformador» ........... un núcleo de hierro con dos bobinas.
  * La mesa 3D «Donde nace la corriente» (donde-nace-3d) muestra el imán quieto, el imán que se aleja, la varilla que se
- * detiene y la pila del transformador: por eso ninguna Predice pregunta ya por esos casos. Las mesas del laboratorio no se
- * tocan (su código va igual, con sus constantes de color de antes: Φ verde y ε carmín; ver la propuesta, decisión 3).
+ * detiene y la pila del transformador: por eso ninguna Predice pregunta ya por esos casos. Las mesas del laboratorio usan
+ * la paleta de la teoría desde la segunda auditoría (23 dic): Φ violeta, ε naranja y v en tinta, también en las dos mesas 3D.
  *
  * REGLA 1 (la física vive en el motor): flujos, fem, corrientes, sentidos de Lenz, picos, eficaces y voltajes de los
  * juegos, de Predice, de «Así se resuelve» y de «Ahora tú» salen de plantillas/induccion/motor.js (flujo, flujoPlano,
@@ -131,9 +131,9 @@
   // cos y sen de academia (37° y 53° con el 3-4-5), los mismos del motor.
   const cosG = g => M.cosGrados ? M.cosGrados(g) : Math.cos(g * Math.PI / 180);
   const senG = g => M.senGrados(g);
-  // Constantes de color de las mesas del laboratorio (no se tocan: Φ verde y ε carmín, como en nucleo/induccion3d.js).
-  const B = c('i', 'B'), Phi = { v: 'c-d', t: 'Φ' }, eps = { v: 'c-h', t: 'ε' };
-  const COL = { B: 'i', v: 'o', I: 'tinta', e: 'h', Bi: 'tinta' };
+  // Letras de las lecturas del laboratorio: las mismas de la teoría (regla 4; segunda auditoría, 23 dic: antes Φ iba verde
+  // y ε carmín en las mesas). La mesa de la barra usa los colores de la idea 4 (COL4).
+  const B = BB, Phi = FI, eps = EP;
 
   // =====================================================================================================================
   // Idea 1: flujo magnético. Una espira rectangular vista de canto en el campo vertical de un imán grande. Las espiras de
@@ -2102,19 +2102,19 @@
   const femLibre = val => val.B * val.l * val.v;
   const barraLibre = val => {
     const e = femLibre(val), P = e * e / RES;
-    return { datos: { modo: 'barra', colores: COL, barra: { largo: 10, x: 4, l: val.l, sentido: val.s, v: val.v, escalaV: EV, corriente: sentidoI(val), brillo: Math.min(1, P / 6.25) }, rotulo: `ε = ${f(Math.abs(e), 2)} V` }, estado: {} };
+    return { datos: { modo: 'barra', colores: COL4, barra: { largo: 10, x: 4, l: val.l, sentido: val.s, v: val.v, escalaV: EV, corriente: sentidoI(val), brillo: Math.min(1, P / 6.25) }, rotulo: `ε = ${f(Math.abs(e), 2)} V` }, estado: {} };
   };
 
   // La espira y su sombra (laboratorio 3D, 15 nov: exploración libre, sin predicciones). Φ = B·A·cos θ lo calcula el motor
-  // de plantillas/induccion (flujo) a través de nucleo/fisica3d.js. La sombra verde de la espira en el piso, que el campo
+  // de plantillas/induccion (flujo) a través de nucleo/fisica3d.js. La sombra violeta de la espira en el piso, que el campo
   // vertical atraviesa, mide A·|cos θ|: el flujo es B por esa sombra, con signo.
   const esp3 = val => F3.espira(val);
   const igual = (a, b) => Math.abs(a - b) < 1e-9;
   const mesaSombra = {
     id: 'espira-sombra-3d', titulo: 'La espira y su sombra', pieza: 'fis-espacio-3d',
-    consigna: 'La espira se inclina sola: mira su sombra verde en el piso, que es lo que cruza el campo. Gira la escena con el dedo.',
+    consigna: 'La espira se inclina sola: mira su sombra violeta en el piso, que es lo que cruza el campo. Gira la escena con el dedo.',
     controles: [
-      { id: 'th', etiqueta: 'Inclinación θ', min: 0, max: 180, paso: 15, inicio: 30, unidad: '°', decimales: 0, auto: { velocidad: 30, modo: 'rebota' } },
+      { id: 'th', etiqueta: 'Inclinación θ', color: 'c-h', min: 0, max: 180, paso: 15, inicio: 30, unidad: '°', decimales: 0, auto: { velocidad: 30, modo: 'rebota' } },
       { id: 'B', etiqueta: 'B', color: 'c-i', min: 0.2, max: 1, paso: 0.2, inicio: 0.6, unidad: 'T', decimales: 1 },
       { id: 'A', etiqueta: 'Área A', min: 0.04, max: 0.16, paso: 0.04, inicio: 0.08, unidad: 'm²', decimales: 2 },
     ],
@@ -2124,7 +2124,7 @@
       { texto: 'Gira la espira hasta que el campo no la cruce.',
         logrado: val => igual(esp3(val).Phi, 0),
         bien: 'De canto, su sombra es una raya: Φ = 0 aunque B siga igual.',
-        pista: 'Mira la sombra verde del piso y haz que desaparezca.' },
+        pista: 'Mira la sombra violeta del piso y haz que desaparezca.' },
       { texto: 'Consigue el flujo más grande que permite la mesa.',
         logrado: (val, g, mesa) => igual(esp3(val).Phi, mesa.controles[1].max * mesa.controles[2].max),
         bien: 'Espira grande, campo fuerte y de frente: cos 0° = 1.' },
@@ -2180,7 +2180,7 @@
     consigna: 'Elige un montaje; se mueve solo, en cámara lenta. Mira cuándo se enciende el foco o se mueve la aguja. Gira la escena.',
     controles: [
       { id: 'caso', etiqueta: 'Montaje', opciones: I3.CASOS, inicio: 'iman' },
-      { id: 'v', etiqueta: 'Rapidez, v', color: 'c-o', min: 1, max: 4, paso: 1, inicio: 2, unidad: 'm/s', decimales: 0 },
+      { id: 'v', etiqueta: 'Rapidez, v', min: 1, max: 4, paso: 1, inicio: 2, unidad: 'm/s', decimales: 0 },
       { id: 'N', etiqueta: 'Vueltas, N', min: 100, max: 400, paso: 100, inicio: 200, decimales: 0 },
       { id: 't', etiqueta: 't', min: 0, max: 4, paso: 0.05, inicio: 0, unidad: 's', decimales: 2, auto: { velocidad: 1, modo: 'repite' } },
     ],
@@ -2351,7 +2351,7 @@
         id: 'barra-libre', titulo: 'Rieles con todo suelto', pieza: 'fis-espira',
         consigna: 'Estira la flecha de v hacia adelante o hacia atrás. Cambia B, su sentido y el largo de la barra. Mira hacia dónde va I.',
         controles: [
-          { id: 'v', etiqueta: 'v', color: 'c-o', min: -5, max: 5, paso: 1, inicio: 3, unidad: 'm/s', decimales: 0 },
+          { id: 'v', etiqueta: 'v', min: -5, max: 5, paso: 1, inicio: 3, unidad: 'm/s', decimales: 0 },
           { id: 'B', etiqueta: 'B', color: 'c-i', min: 0.2, max: 1, paso: 0.2, inicio: 0.6, unidad: 'T', decimales: 1 },
           { id: 'l', etiqueta: 'ℓ', min: 0.2, max: 1, paso: 0.2, inicio: 0.6, unidad: 'm', decimales: 1 },
           { id: 's', etiqueta: 'B', opciones: [{ valor: 'entra', texto: 'entra (⊗)' }, { valor: 'sale', texto: 'sale (⊙)' }] },
@@ -2361,7 +2361,7 @@
           const e = femLibre(val), sube = sentidoI(val);
           return [eps, ` = ${f(Math.abs(e), 2)}\u00a0V · I = ${f(Math.abs(e) / RES, 2)}\u00a0A`, sube ? (sube === 'arriba' ? ' que sube' : ' que baja') : ''];
         },
-        arrastres: [{ id: 'rapidez', etiqueta: 'punta de la flecha de v', color: 'c-o',
+        arrastres: [{ id: 'rapidez', etiqueta: 'punta de la flecha de v',
           donde: val => ESP().geometria(barraLibre(val).datos).puntaV(val.v === 0 ? 1e-9 : val.v),
           mover: (pt, val) => ({ v: ESP().geometria(barraLibre(val).datos).vDe(pt) }) }],
         invitaciones: [

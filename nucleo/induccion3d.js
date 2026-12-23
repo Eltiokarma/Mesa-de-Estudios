@@ -162,14 +162,14 @@
       cargas: cargasEn(bob, false, avance, 7),
       flechas: [],
       rotulos: [
-        { en: [1.5, -2, BOB.z + BOB.r + 3.4], texto: `Φ = ${f(me.Phi * 1e3, 3)} mWb`, color: 'c-d' },
-        { en: [G[0] - 0.5, G[1], 6.4], texto: `ε = ${f(me.fem, 2)} V`, color: 'c-h' },
+        { en: [1.5, -2, BOB.z + BOB.r + 3.4], texto: `Φ = ${f(me.Phi * 1e3, 3)} mWb`, color: 'c-f' },
+        { en: [G[0] - 0.5, G[1], 6.4], texto: `ε = ${f(me.fem, 2)} V`, color: 'c-o' },
       ],
       alt: '',
     };
     // La flecha de v va siempre (oculta con el imán quieto): así la animación no rearma la escena.
     const sv = me.vd > 0 ? 1 : -1, lv = 1.2 + 2.2 * Math.min(1, Math.abs(me.vd) / 6), xv = sv > 0 ? xp + IMAN.largo + 0.6 : xp - 0.6;
-    datos.flechas.push({ de: [xv, 0, IMAN.z + 1.8], a: [xv + sv * lv, 0, IMAN.z + 1.8], color: 'c-o', rotulo: 'v', oculta: Math.abs(me.vd) < 1e-6 });
+    datos.flechas.push({ de: [xv, 0, IMAN.z + 1.8], a: [xv + sv * lv, 0, IMAN.z + 1.8], color: 'tinta', rotulo: 'v', oculta: Math.abs(me.vd) < 1e-6 });
     const cara = me.lenz && Math.abs(me.I) > 1e-4;
     datos.rotulos.push({ en: [BOB.x1 + 1.2, -1, BOB.z - BOB.r - 1.4], texto: cara ? `cara ${me.lenz.cara}: ${me.lenz.fuerza}` : '', color: 'tinta', oculta: !cara });
     const que = me.quieto ? (me.dentro ? 'El imán quieto dentro de la bobina: el flujo no cambia y la aguja marca cero.' : 'El imán quieto lejos de la bobina: no hay corriente.')
@@ -213,10 +213,10 @@
       cargas,
       polos: [{ en: [-5, 0, GEN.z + 4.8], texto: 'N' }, { en: [5, 0, GEN.z + 4.8], texto: 'S' }],
       // v es la rapidez del chorro de agua (la flecha naranja va sobre el chorro).
-      flechas: [{ de: [-rR - 4, yR - 3, GEN.z + rR + 2.4], a: [-rR - 4 + 1.6 + 1.1 * v, yR - 3, GEN.z + rR + 2.4], color: 'c-o', rotulo: `v chorro = ${f(v, 0)} m/s` }],
+      flechas: [{ de: [-rR - 4, yR - 3, GEN.z + rR + 2.4], a: [-rR - 4 + 1.6 + 1.1 * v, yR - 3, GEN.z + rR + 2.4], color: 'tinta', rotulo: `v chorro = ${f(v, 0)} m/s` }],
       rotulos: [
-        { en: [0, -s - 2.5, 1.2], texto: `Φ = ${f(me.Phi * 1e3, 2)} mWb`, color: 'c-d' },
-        { en: [10, -6, 6.4], texto: `ε = ${f(me.fem, 2)} V`, color: 'c-h' },
+        { en: [0, -s - 2.5, 1.2], texto: `Φ = ${f(me.Phi * 1e3, 2)} mWb`, color: 'c-f' },
+        { en: [10, -6, 6.4], texto: `ε = ${f(me.fem, 2)} V`, color: 'c-o' },
       ],
     };
     datos.alt = `Una turbina de agua hace girar una espira de ${N} vueltas entre los polos de un imán, a ${f(me.f, 1)} vueltas por segundo (en cámara lenta). Ahora Φ = ${f(me.Phi * 1e3, 2)} mWb y ε = ${f(me.fem, 2)} V; el pico es ${f(me.femPico, 2)} V, cuando la espira queda paralela al campo y el foco brilla más.`;
@@ -249,10 +249,10 @@
       foco: { en: [-2.4, 0, 0], brillo: lim(Math.abs(me.fem) / 0.6, 0, 1) },
       flujo: [{ tipo: 'rect', esquinas: [[0, -y, 0.7], [x, -y, 0.7], [x, y, 0.7], [0, y, 0.7]], k: 0.8 }],
       cargas: cargasEn(camino, true, avance, 4),
-      flechas: [{ de: [x + 1, -y - 3, z + 0.6], a: [x + 1 + 2.5 + 1.5 * v, -y - 3, z + 0.6], color: 'c-o', rotulo: `v = ${f(v, 0)} m/s`, oculta: me.quieto }],
+      flechas: [{ de: [x + 1, -y - 3, z + 0.6], a: [x + 1 + 2.5 + 1.5 * v, -y - 3, z + 0.6], color: 'tinta', rotulo: `v = ${f(v, 0)} m/s`, oculta: me.quieto }],
       rotulos: [
-        { en: [x / 2, 0, 3.4], texto: `Φ = ${f(me.Phi, 3)} Wb`, color: 'c-d' },
-        { en: [-2.4, 0, 7.4], texto: `ε = ${f(me.fem, 2)} V`, color: 'c-h' },
+        { en: [x / 2, 0, 3.4], texto: `Φ = ${f(me.Phi, 3)} Wb`, color: 'c-f' },
+        { en: [-2.4, 0, 7.4], texto: `ε = ${f(me.fem, 2)} V`, color: 'c-o' },
         { en: [40, 5, 15.2], texto: 'B', color: 'c-i' },
       ],
     };
@@ -291,10 +291,10 @@
       foco: { en: [0, 0, 0], grupo: 'movil', brillo: lim(Math.abs(me.fem) / 8, 0, 1), chico: true },
       flujo: [{ tipo: 'rect', esquinas: xb > xa ? [[xa, -s, z + 0.1], [xb, -s, z + 0.1], [xb, s, z + 0.1], [xa, s, z + 0.1]] : [[x, -s, z], [x, -s, z], [x, s, z], [x, s, z]], k: 0.85 }],
       cargas: cargasEn(camino, true, avance, 5).map(p => [p[0] + x, p[1], p[2] + z + 0.35]),
-      flechas: [{ de: [x + ENT.lado + 1, 0, z + 1], a: [x + ENT.lado + 3.5 + 1.2 * v, 0, z + 1], color: 'c-o', rotulo: `v = ${f(v, 0)} m/s`, oculta: x >= ENT.xf }],
+      flechas: [{ de: [x + ENT.lado + 1, 0, z + 1], a: [x + ENT.lado + 3.5 + 1.2 * v, 0, z + 1], color: 'tinta', rotulo: `v = ${f(v, 0)} m/s`, oculta: x >= ENT.xf }],
       rotulos: [
-        { en: [x - 0.5, 0, z + 5.2], texto: `ε = ${f(me.fem, 2)} V`, color: 'c-h' },
-        { en: [x + s, -s - 6, z], texto: `Φ = ${f(me.Phi * 1e3, 2)} mWb`, color: 'c-d' },
+        { en: [x - 0.5, 0, z + 5.2], texto: `ε = ${f(me.fem, 2)} V`, color: 'c-o' },
+        { en: [x + s, -s - 6, z], texto: `Φ = ${f(me.Phi * 1e3, 2)} mWb`, color: 'c-f' },
         { en: [21, 6, 12.4], texto: 'B', color: 'c-i' },
       ],
     };
@@ -336,7 +336,7 @@
     const sec = helice('z', [PATA.der, 0, 0], PATA.z1, PATA.z0, 2.3, vs, -1);
     const Qref = 400 * (bat ? BAT.PhiF : medTrafo(400, 0).PhiMax) / (bat ? BAT.R : TRA.R);
     const avS = 40 * me.Q / Qref, avP = -avS * N / TRA.Np;
-    // Marcas del flujo (Φ, verde) sobre la cara del núcleo: el sentido sigue al signo de Φ y el tamaño, a |Φ|.
+    // Marcas del flujo (Φ, violeta) sobre la cara del núcleo: el sentido sigue al signo de Φ y el tamaño, a |Φ|.
     const cx = [PATA.izq, PATA.der], cz = [NUC.z0 + NUC.g / 2, NUC.z1 - NUC.g / 2], y = -NUC.g / 2 - 0.15, k = lim(me.Phi / me.PhiMax, -1, 1);
     const marcas = [
       { en: [cx[0], y, 9], dir: [0, 0, 1] }, { en: [0, y, cz[1]], dir: [1, 0, 0] },
@@ -362,8 +362,8 @@
       rotulos: [
         { en: [PATA.izq - 4.6, -2, PATA.z1 + 0.4], texto: `Np = ${TRA.Np}`, color: 'tinta' },
         { en: [PATA.der + 4.6, -2, PATA.z1 + 0.4], texto: `Ns = ${N}`, color: 'tinta' },
-        { en: [13.5, -6.6, 7]  , texto: bat ? `ε = ${f(me.fem, 1)} V` : `Vs = ${f(me.Vs, 0)} V`, color: 'c-h' },
-        { en: [0, -2, NUC.z1 + 1.8], texto: `Φ = ${f(me.Phi * 1e3, 2)} mWb`, color: 'c-d' },
+        { en: [13.5, -6.6, 7]  , texto: bat ? `ε = ${f(me.fem, 1)} V` : `Vs = ${f(me.Vs, 0)} V`, color: 'c-o' },
+        { en: [0, -2, NUC.z1 + 1.8], texto: `Φ = ${f(me.Phi * 1e3, 2)} mWb`, color: 'c-f' },
         bat ? { en: [-17, 2, 7.2], texto: `${BAT.V} V continua`, color: 'tinta' } : { en: [-17, 2, 7.2], texto: `${TRA.Vp} V alterna`, color: 'tinta' },
       ],
     };
