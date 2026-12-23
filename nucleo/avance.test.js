@@ -1392,6 +1392,19 @@ test('Tanda B3, Ondas electromagnéticas rehecha: se vuelve a preguntar solo tod
   assert.equal(A.migrar(est), false, 'una sola vez');
 });
 
+// 23 dic (tanda B3): Biomoléculas, rehecha: tres ideas con otra Predice; péptidos y productos naturales conservan la suya.
+test('Tanda B3, Biomoléculas rehecha: se borran una vez las tres predicciones que cambiaron; lo demás se conserva', () => {
+  const U = 'quimica.biomoleculas-y-productos-naturales';
+  const cambian = ['unir-azucares', 'grasas-trigliceridos', 'vitaminas-solubilidad'], siguen = ['peptidos-plegado', 'productos-naturales'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-15' }, teoria: { [U]: { ideas: Object.fromEntries([...cambian, ...siguen].map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  A.migrar(est);
+  assert.equal(est.prediccionBM, 1);
+  for (const id of cambian) assert.equal(est.teoria[U].ideas[id].prediccion, undefined, `${id}: otra Predice, se vuelve a preguntar`);
+  for (const id of siguen) assert.equal(est.teoria[U].ideas[id].prediccion, 'c', `${id}: misma Predice, se conserva`);
+  for (const id of [...cambian, ...siguen]) assert.equal(est.teoria[U].ideas[id].hecha, true, `${id}: la idea sigue hecha`);
+  assert.equal(A.migrar(est), false, 'una sola vez');
+});
+
 // 23 dic (tanda B2): Análisis combinatorio, rehecha: las cinco ideas de antes con otra Predice; entra restricciones.
 test('Tanda B2, Análisis combinatorio rehecha: predicciones viejas borradas una vez; «Ya la estudié» a quien terminó las cinco', () => {
   const U = 'aritmetica.analisis-combinatorio';

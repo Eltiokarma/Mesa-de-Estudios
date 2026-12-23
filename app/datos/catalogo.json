@@ -2543,6 +2543,7 @@
       "quimica.funciones-organicas"
      ],
      "plantillas": [
+      "biomoleculas-practica",
       "biomoleculas",
       "quimica-conceptos",
       "estequiometria-admision",
@@ -2552,6 +2553,7 @@
      "teoria": {
       "archivo": "/contenido/teoria/quimica/biomoleculas-y-productos-naturales.js",
       "requiere": [
+       "/plantillas/biomoleculas-practica/motor.js",
        "/nucleo/kit/piezas/quim-molecula.js",
        "/nucleo/kit/piezas/quim-cadena.js",
        "/nucleo/kit/piezas/quim-particulas.js",
@@ -2567,7 +2569,7 @@
        "vitaminas-solubilidad": "Vitaminas: en grasa o en agua",
        "productos-naturales": "Familias por estructura, no por origen"
       },
-      "terminos": 41
+      "terminos": 47
      }
     },
     {
@@ -9038,6 +9040,32 @@
     "/plantillas/biomoleculas/index.html",
     "/plantillas/biomoleculas/motor.js",
     "/plantillas/biomoleculas/papel.json"
+   ],
+   "rehacer": [
+    "quimica.biomoleculas-y-productos-naturales"
+   ]
+  },
+  "biomoleculas-practica": {
+   "id": "biomoleculas-practica",
+   "titulo": "Biomoléculas y productos naturales",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "quimica.biomoleculas-y-productos-naturales"
+   ],
+   "url": "#/practica/biomoleculas-practica",
+   "ideas": [
+    "unir-azucares",
+    "grasas-trigliceridos",
+    "peptidos-plegado",
+    "vitaminas-solubilidad",
+    "productos-naturales"
+   ],
+   "papel": "/plantillas/biomoleculas-practica/papel.json",
+   "archivos": [
+    "/plantillas/biomoleculas-practica/generador.js",
+    "/plantillas/biomoleculas-practica/papel.json"
    ]
   },
   "calor-escalas": {
@@ -10438,7 +10466,8 @@
     "/plantillas/estequiometria-admision/papel.json"
    ],
    "rehacer": [
-    "quimica.estequiometria"
+    "quimica.estequiometria",
+    "quimica.biomoleculas-y-productos-naturales"
    ]
   },
   "estequiometria-limitante": {
@@ -12599,7 +12628,8 @@
     "/plantillas/molecula-grande/papel.json"
    ],
    "rehacer": [
-    "quimica.funciones-organicas"
+    "quimica.funciones-organicas",
+    "quimica.biomoleculas-y-productos-naturales"
    ]
   },
   "movimiento-circular": {
@@ -12673,7 +12703,8 @@
     "/plantillas/nombre-polifuncional/papel.json"
    ],
    "rehacer": [
-    "quimica.funciones-organicas"
+    "quimica.funciones-organicas",
+    "quimica.biomoleculas-y-productos-naturales"
    ]
   },
   "nomenclatura-inorganica": {
@@ -13431,6 +13462,9 @@
    "archivos": [
     "/plantillas/quimica-conceptos/generador.js",
     "/plantillas/quimica-conceptos/papel.json"
+   ],
+   "rehacer": [
+    "quimica.biomoleculas-y-productos-naturales"
    ]
   },
   "racionales": {

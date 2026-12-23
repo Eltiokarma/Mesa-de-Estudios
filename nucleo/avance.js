@@ -214,6 +214,10 @@
     // Tanda B3 (23 dic): Ondas electromagnéticas conservó sus cuatro ids; solo todas-a-c cambió de Predice, porque el juego
     // ya mostraba rayos X y radio llegando juntos a la Luna (docs/tanda-b3/propuesta-ondas-electromagneticas.md).
     { u: 'fisica.ondas-electromagneticas', p: 'prediccionOEM', cambian: ['todas-a-c'] },
+    // Tanda B3 (23 dic): Biomoléculas conservó sus cinco ids; tres tienen otra Predice, sin sumar ideas
+    // (docs/tanda-b3/propuesta-biomoleculas-y-productos-naturales.md): «Ya la estudié» no se toca.
+    { u: 'quimica.biomoleculas-y-productos-naturales', p: 'prediccionBM',
+      cambian: ['unir-azucares', 'grasas-trigliceridos', 'vitaminas-solubilidad'] },
     // Tanda B1 (22 dic): Estadística conservó sus seis ids, los seis con otra Predice, sin sumar ideas
     // (docs/tanda-b1/propuesta-aritmetica.md): «Ya la estudié» no se toca.
     { u: 'aritmetica.estadistica', p: 'prediccionED',
