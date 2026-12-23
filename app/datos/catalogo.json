@@ -1199,7 +1199,8 @@
      ],
      "plantillas": [
       "ondas-electromagneticas",
-      "refraccion-snell"
+      "refraccion-snell",
+      "ondas-electromagneticas-practica"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/fisica/ondas-electromagneticas.js",
@@ -1216,11 +1217,11 @@
       "ideas": 4,
       "titulos": {
        "campos-cruzados": "E y B, juntos y cruzados",
-       "todas-a-c": "Todas viajan a c",
+       "todas-a-c": "Cuánto tarda una señal en llegar",
        "espectro": "El espectro es una regla",
-       "cambio-de-medio": "Al entrar, f se queda"
+       "cambio-de-medio": "La luz entra a otro medio"
       },
-      "terminos": 30
+      "terminos": 50
      }
     },
     {
@@ -1331,7 +1332,7 @@
        "relatividad": "Cada reloj mide su tiempo",
        "incertidumbre": "Ubicar más es saber menos"
       },
-      "terminos": 63
+      "terminos": 65
      }
     }
    ]
@@ -12849,6 +12850,31 @@
     "/plantillas/ondas-electromagneticas/index.html",
     "/plantillas/ondas-electromagneticas/motor.js",
     "/plantillas/ondas-electromagneticas/papel.json"
+   ],
+   "rehacer": [
+    "fisica.ondas-electromagneticas"
+   ]
+  },
+  "ondas-electromagneticas-practica": {
+   "id": "ondas-electromagneticas-practica",
+   "titulo": "Ondas electromagnéticas",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "fisica.ondas-electromagneticas"
+   ],
+   "url": "#/practica/ondas-electromagneticas-practica",
+   "ideas": [
+    "campos-cruzados",
+    "todas-a-c",
+    "espectro",
+    "cambio-de-medio"
+   ],
+   "papel": "/plantillas/ondas-electromagneticas-practica/papel.json",
+   "archivos": [
+    "/plantillas/ondas-electromagneticas-practica/generador.js",
+    "/plantillas/ondas-electromagneticas-practica/papel.json"
    ]
   },
   "ondas-llegadas": {
@@ -13598,6 +13624,9 @@
    "archivos": [
     "/plantillas/refraccion-snell/generador.js",
     "/plantillas/refraccion-snell/papel.json"
+   ],
+   "rehacer": [
+    "fisica.ondas-electromagneticas"
    ]
   },
   "regla-de-tres": {

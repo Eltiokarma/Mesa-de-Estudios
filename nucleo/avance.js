@@ -211,6 +211,9 @@
     // Tanda B3 (23 dic): Recta en el plano conservó sus seis ids; solo pendiente y paralelas-perpendiculares tienen otra
     // Predice (docs/tanda-b3/propuesta-recta-en-el-plano.md). No suma ideas: «Ya la estudié» no se toca.
     { u: 'trigonometria.recta-en-el-plano', p: 'prediccionRPL', cambian: ['pendiente', 'paralelas-perpendiculares'] },
+    // Tanda B3 (23 dic): Ondas electromagnéticas conservó sus cuatro ids; solo todas-a-c cambió de Predice, porque el juego
+    // ya mostraba rayos X y radio llegando juntos a la Luna (docs/tanda-b3/propuesta-ondas-electromagneticas.md).
+    { u: 'fisica.ondas-electromagneticas', p: 'prediccionOEM', cambian: ['todas-a-c'] },
     // Tanda B1 (22 dic): Estadística conservó sus seis ids, los seis con otra Predice, sin sumar ideas
     // (docs/tanda-b1/propuesta-aritmetica.md): «Ya la estudié» no se toca.
     { u: 'aritmetica.estadistica', p: 'prediccionED',

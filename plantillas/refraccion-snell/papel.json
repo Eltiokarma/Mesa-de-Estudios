@@ -4,6 +4,7 @@
   "problemas": [
     {
       "id": "rs-p1",
+      "unidades": ["fisica.optica-geometrica"],
       "nivel": 1,
       "enunciado": "Un rayo pasa del aire al agua (n = 4/3) con 53° de incidencia. ¿Qué ángulo forma el rayo refractado con la normal? ¿Se acerca o se aleja de la normal?",
       "respuesta": "37°; se acerca a la normal.",
@@ -12,6 +13,7 @@
     },
     {
       "id": "rs-p2",
+      "unidades": ["fisica.ondas-electromagneticas"],
       "nivel": 1,
       "enunciado": "En un bloque de acrílico la luz viaja a 2 × 10⁸ m/s. ¿Cuál es su índice de refracción?",
       "respuesta": "n = 3/2.",
@@ -20,6 +22,7 @@
     },
     {
       "id": "rs-p3",
+      "unidades": ["fisica.optica-geometrica"],
       "nivel": 2,
       "enunciado": "Con un transportador se mide que un rayo que pasa del aire a un vidrio forma 30° con la superficie del vidrio, y que el rayo refractado forma 60° con esa misma superficie. Halla el índice del vidrio.",
       "respuesta": "n = √3.",
@@ -28,6 +31,7 @@
     },
     {
       "id": "rs-p4",
+      "unidades": ["fisica.optica-geometrica"],
       "nivel": 2,
       "enunciado": "Un rayo viaja por un vidrio de índice 5/3 hacia el aire. Halla el ángulo límite. Si el rayo llega con 30°, ¿sale? ¿Y si llega con 53°?",
       "respuesta": "L = 37°. Con 30° sale (sen r = 5/6); con 53° no sale: reflexión total.",
@@ -36,6 +40,7 @@
     },
     {
       "id": "rs-p5",
+      "unidades": ["fisica.ondas-electromagneticas"],
       "nivel": 2,
       "enunciado": "Una luz de 600 nm (en el aire) entra al agua (n = 4/3). ¿Cuál es su longitud de onda dentro del agua? ¿Cambia su frecuencia?",
       "respuesta": "450 nm; la frecuencia no cambia.",
@@ -44,6 +49,7 @@
     },
     {
       "id": "rs-p6",
+      "unidades": ["fisica.optica-geometrica"],
       "nivel": 3,
       "enunciado": "En el fondo de una piscina de 2 m de profundidad, llena de un líquido de índice 5/4, hay un foco pequeño. ¿Cuál es el radio del círculo de la superficie por el que sale luz al aire?",
       "respuesta": "R = 8/3 m ≈ 2,67 m.",
@@ -52,6 +58,7 @@
     },
     {
       "id": "rs-p7",
+      "unidades": ["fisica.optica-geometrica"],
       "nivel": 3,
       "enunciado": "Un rayo pasa del aire a un plástico con 60° de incidencia y se refracta con 30°. Luego, otro rayo viaja por ese plástico y pasa a un aceite de índice √2 con 45° de incidencia. ¿Con qué ángulo se refracta en el aceite?",
       "respuesta": "60°.",
@@ -60,6 +67,7 @@
     },
     {
       "id": "rs-p8",
+      "unidades": ["fisica.optica-geometrica"],
       "nivel": 1,
       "enunciado": "Una moneda está a 1,2 m de profundidad en el agua (n = 4/3). Vista casi en vertical desde el aire, ¿a qué profundidad parece estar?",
       "respuesta": "0,9 m.",

@@ -374,7 +374,7 @@
       "potencial_visual": "bajo",
       "grado": 5,
       "requiere": ["fisica.ondas-mecanicas"],
-      "plantillas": ["ondas-electromagneticas", "refraccion-snell"],
+      "plantillas": ["ondas-electromagneticas", "refraccion-snell", "ondas-electromagneticas-practica"],
       "investigacion": "docs/investigacion/ondas-electromagneticas-ideas-erroneas.md"
     },
     {

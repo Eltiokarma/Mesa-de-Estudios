@@ -1378,6 +1378,20 @@ test('Tanda B3, Recta en el plano rehecha: solo se borran las dos predicciones q
   assert.equal(A.migrar(est), false, 'una sola vez');
 });
 
+// 23 dic (tanda B3): Ondas electromagnéticas: solo todas-a-c cambia de Predice.
+test('Tanda B3, Ondas electromagnéticas rehecha: se vuelve a preguntar solo todas-a-c; lo hecho se conserva', () => {
+  const U = 'fisica.ondas-electromagneticas';
+  const antes = ['campos-cruzados', 'todas-a-c', 'espectro', 'cambio-de-medio'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-15' }, teoria: { [U]: { ideas: Object.fromEntries(antes.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  A.migrar(est);
+  assert.equal(est.prediccionOEM, 1);
+  for (const id of antes) {
+    assert.equal(est.teoria[U].ideas[id].prediccion, id === 'todas-a-c' ? undefined : 'c', id);
+    assert.equal(est.teoria[U].ideas[id].hecha, true, `${id}: la idea sigue hecha`);
+  }
+  assert.equal(A.migrar(est), false, 'una sola vez');
+});
+
 // 23 dic (tanda B2): Análisis combinatorio, rehecha: las cinco ideas de antes con otra Predice; entra restricciones.
 test('Tanda B2, Análisis combinatorio rehecha: predicciones viejas borradas una vez; «Ya la estudié» a quien terminó las cinco', () => {
   const U = 'aritmetica.analisis-combinatorio';
