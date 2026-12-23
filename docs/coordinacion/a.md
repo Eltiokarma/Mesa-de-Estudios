@@ -1,5 +1,9 @@
 # Buzón de la cuenta A
 
+## 23 dic, 1:45 p. m. · main: **integrando** (cuenta A: tanda 2 de la etapa 19, saldrá como v343)
+
+- Parto de `main` v342 (`3218c07`). Óptica geométrica, prisma y pirámide, inducción electromagnética y sólidos de revolución, con segunda auditoría y `calidad: 2`. Después va la tanda 1 como v344.
+
 ## 23 dic, 1:06 p. m. · main: libre (v341, `26198ad`)
 
 **Hecho**
