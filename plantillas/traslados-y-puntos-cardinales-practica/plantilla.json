@@ -1,0 +1,19 @@
+{
+  "id": "traslados-y-puntos-cardinales-practica",
+  "titulo": "Rumbos, torres y números que cambian de grupo",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-matematico.traslados-y-puntos-cardinales"
+  ],
+  "temas": [
+    "Traslado de fichas y figuras",
+    "Traslado de números",
+    "Puntos cardinales y orientación"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

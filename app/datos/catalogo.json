@@ -8370,7 +8370,7 @@
         "parentesco": "c"
        }
       },
-      "terminos": 37
+      "terminos": 38
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/razonamiento-deductivo.js"
     },
@@ -8431,7 +8431,7 @@
         "arcos-que-suman": "n"
        }
       },
-      "terminos": 44
+      "terminos": 43
      }
     },
     {
@@ -8489,7 +8489,7 @@
         "mesa-cuadrada": "s"
        }
       },
-      "terminos": 56
+      "terminos": 57
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/ordenamiento-de-informacion.js"
     },
@@ -8565,6 +8565,7 @@
      "grado": 3,
      "requiere": [],
      "plantillas": [
+      "traslados-y-puntos-cardinales-practica",
       "traslados-sucesos",
       "rm-trasvases",
       "rm-movimientos",
@@ -8573,8 +8574,7 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/traslados-y-puntos-cardinales.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-plano.js",
-       "/nucleo/kit/piezas/rm-fichas.js",
+       "/nucleo/kit/piezas/rm-traslados.js",
        "/nucleo/rutas3d.js",
        "/nucleo/kit/piezas/rm-rutas-3d.js"
       ],
@@ -8582,17 +8582,17 @@
       "titulos": {
        "camino-y-flecha": "Lo caminado y dónde terminas",
        "torre-que-se-muda": "La torre que se muda",
-       "pasar-un-numero": "Pasar un número, mover el doble"
+       "pasar-un-numero": "Un número cambia de grupo"
       },
       "lab": {
        "mesas": "ruta-en-la-maqueta paseo-de-cuatro-tramos mudanza-paso-a-paso pasar-dos-numeros",
        "juegos": {
         "camino-y-flecha": "e n",
-        "torre-que-se-muda": "n",
+        "torre-que-se-muda": "n fase",
         "pasar-un-numero": "p"
        }
       },
-      "terminos": 29
+      "terminos": 37
      }
     },
     {
@@ -8701,7 +8701,7 @@
         "lo-que-se-repite": "k"
        }
       },
-      "terminos": 51
+      "terminos": 50
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/razonamiento-inductivo.js"
     },
@@ -8819,7 +8819,7 @@
         "bisiestos": "n"
        }
       },
-      "terminos": 39
+      "terminos": 38
      }
     },
     {
@@ -9028,7 +9028,7 @@
         "reflejo": "x"
        }
       },
-      "terminos": 54
+      "terminos": 55
      }
     },
     {
@@ -17121,6 +17121,27 @@
    ],
    "rehacer": [
     "razonamiento-matematico.frecuencia-de-sucesos"
+   ]
+  },
+  "traslados-y-puntos-cardinales-practica": {
+   "id": "traslados-y-puntos-cardinales-practica",
+   "titulo": "Rumbos, torres y números que cambian de grupo",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-matematico.traslados-y-puntos-cardinales"
+   ],
+   "url": "#/practica/traslados-y-puntos-cardinales-practica",
+   "ideas": [
+    "camino-y-flecha",
+    "torre-que-se-muda",
+    "pasar-un-numero"
+   ],
+   "papel": "/plantillas/traslados-y-puntos-cardinales-practica/papel.json",
+   "archivos": [
+    "/plantillas/traslados-y-puntos-cardinales-practica/generador.js",
+    "/plantillas/traslados-y-puntos-cardinales-practica/papel.json"
    ]
   },
   "trazos-rutas": {

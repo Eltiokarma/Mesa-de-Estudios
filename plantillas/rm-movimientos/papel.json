@@ -7,6 +7,7 @@
       "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "básico",
       "enunciado": "Un papá y una mamá, de 80 kg cada uno, y sus hijos Juan y Lucía, de 40 kg cada uno, quieren cruzar un río en una canoa que soporta 80 kg como máximo. Todos saben remar y en cada cruce alguien tiene que remar. Cada cruce, de ida o de vuelta, es un viaje. ¿Cuántos viajes, como mínimo, se necesitan para que todos queden en la otra orilla?",
+      "datos": ["Pesos: 80 kg cada adulto y 40 kg cada hijo.", "La canoa soporta 80 kg como máximo.", "Cada cruce, de ida o de vuelta, cuenta como un viaje."],
       "respuesta": "9 viajes.",
       "pasos": [
         "Un adulto solo llena la canoa, así que cada adulto cruza solo y alguien tiene que traer la canoa de vuelta.",
@@ -59,6 +60,7 @@
       "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "intermedio",
       "enunciado": "Un campesino y su hija deben cruzar un río con un perro, un gato y un cuy. En la canoa caben 2 a la vez y solo reman el campesino y su hija. Si en una orilla no queda ninguna persona, el perro ataca al gato y el gato ataca al cuy. Cada cruce, de ida o de vuelta, es un viaje. ¿Cuántos viajes, como mínimo, se necesitan?",
+      "datos": ["En la canoa caben 2 a la vez y siempre va una persona remando.", "Sin una persona en la orilla, no pueden quedar juntos el perro y el gato, ni el gato y el cuy."],
       "respuesta": "7 viajes.",
       "pasos": [
         "El peligro está en el gato: no puede quedar sin una persona junto al perro ni junto al cuy. Con dos remeros, uno puede quedarse cuidando mientras el otro rema.",
@@ -233,6 +235,7 @@
       "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "básico",
       "enunciado": "Un tubo acostado, abierto por sus dos extremos, tiene cuatro bolas en este orden, de izquierda a derecha: 2, 1, 4, 3. Un movimiento es sacar una bola por un extremo y dejarla en la mesa, o meter una bola de la mesa por un extremo. ¿Cuántos movimientos, como mínimo, hacen falta para que queden 1, 2, 3, 4?",
+      "datos": ["Orden inicial, de izquierda a derecha: 2, 1, 4, 3.", "Sacar una bola es un movimiento; meterla es otro.", "Se puede usar cualquiera de los dos extremos."],
       "respuesta": "6 movimientos.",
       "pasos": [
         "Sacar por la izquierda la 2, la 1 y la 4: en el tubo queda (3) (3 movimientos).",
@@ -272,6 +275,7 @@
       "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "intermedio",
       "enunciado": "Un tubo de ensayo, cerrado por abajo, tiene cuatro bolas en este orden, de arriba hacia abajo: 1, 3, 2, 4. Solo se puede sacar la bola de arriba y dejarla en la mesa, o meter una bola de la mesa por arriba; cada cosa es un movimiento. ¿Cuántos movimientos, como mínimo, hacen falta para que queden 1, 2, 3, 4 de arriba hacia abajo?",
+      "datos": ["Orden inicial, de arriba hacia abajo: 1, 3, 2, 4.", "Sacar una bola es un movimiento; meterla es otro.", "Solo se usa la boca de arriba."],
       "respuesta": "6 movimientos.",
       "pasos": [
         "La 4 ya está al fondo: no se toca.",
@@ -311,6 +315,7 @@
       "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "avanzado",
       "enunciado": "Una fila de 8 casillas tiene tres fichas blancas, tres negras y dos casillas vacías al final: B B B N N N · ·. En cada movimiento se toman dos fichas que estén juntas y se llevan, sin cambiar su orden, a dos casillas vacías que estén juntas. ¿Cuántos movimientos, como mínimo, hacen falta para que las fichas queden en casillas seguidas, alternadas (da igual con qué color empiecen)?",
+      "datos": ["Fila inicial: B B B N N N y dos casillas vacías.", "En cada movimiento viajan dos fichas juntas, sin cambiar su orden."],
       "respuesta": "4 movimientos.",
       "pasos": [
         "Las casillas 1 y 2 (B B) pasan a la 7 y la 8: · · B N N N B B.",
@@ -342,6 +347,7 @@
       "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "avanzado",
       "enunciado": "Un recipiente alto, abierto por arriba (P), guarda 5 bolos numerados. De arriba hacia abajo están así: 2, 3, 5, 1, 4. En el costado hay dos bocas: Q, a la altura del 3.er lugar, y R, a la altura del 5.º (contando desde arriba). Una operación consiste en sacar el bolo que está a la altura de Q o de R e introducirlo enseguida por P, de modo que queda encima de todos; los bolos que estaban más arriba bajan un lugar y los de abajo no se mueven. ¿Cuántas operaciones, como mínimo, hacen falta para que los bolos queden, de arriba hacia abajo, 1, 2, 3, 4, 5?",
+      "datos": ["Orden inicial, de arriba hacia abajo: 2, 3, 5, 1, 4.", "Q está a la altura del 3.er lugar y R, a la del 5.º.", "Cada operación saca un bolo por Q o por R y lo mete por P."],
       "respuesta": "4 operaciones.",
       "pasos": [
         "Anota la pila de arriba hacia abajo después de cada operación.",
