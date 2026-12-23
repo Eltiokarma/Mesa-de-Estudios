@@ -41,10 +41,10 @@
 
   // ---------- Cadenas de bloques (monosacáridos o aminoácidos) ----------
   // n bloques en fila cada `paso`; enlaces en verde; un H₂O bajo cada enlace (o ninguno). pref separa varias cadenas.
-  function cadena(rotulos, { y = 0, paso = 1.6, pref = 'u', aguas = true, desde, hasta, x0 = 0 } = {}) {
+  function cadena(rotulos, { y = 0, paso = 1.6, pref = 'u', aguas = true, unidas = true, desde, hasta, x0 = 0 } = {}) {
     const extra = o => Object.assign(o, desde !== undefined ? { desde } : {}, hasta !== undefined ? { hasta } : {});
     const atomos = rotulos.map((t, i) => extra({ id: `${pref}${i}`, t, x: x0 + i * paso, y, color: 'i' }));
-    const enlaces = rotulos.slice(1).map((_, i) => extra({ a: `${pref}${i}`, b: `${pref}${i + 1}`, orden: 1, color: 'd' }));
+    const enlaces = unidas ? rotulos.slice(1).map((_, i) => extra({ a: `${pref}${i}`, b: `${pref}${i + 1}`, orden: 1, color: 'd' })) : [];
     const textos = aguas ? rotulos.slice(1).map((_, i) => extra({ x: x0 + (i + 0.5) * paso, y: y + 1.05, t: 'H₂O', color: 'h' })) : [];
     return { atomos, enlaces, textos };
   }
@@ -233,7 +233,8 @@
     },
     mira: {
       datos: mol(juntar(
-        cadena(['Glc', 'Glc'], { aguas: false, desde: 1, hasta: 1, pref: 'a', paso: 2.4 }),
+        // Lector en frío (23 dic): en el paso 1 las dos glucosas van sin línea verde, porque el texto dice «sueltas».
+        cadena(['Glc', 'Glc'], { aguas: false, unidas: false, desde: 1, hasta: 1, pref: 'a', paso: 2.4 }),
         cadena(['Glc', 'Glc'], { desde: 2, pref: 'b' }),
         cadena(['Glc', 'Glc', 'Glc', 'Glc'], { y: 2.6, desde: 3, pref: 'c', x0: -1.6 }),
       )).datos,
