@@ -1504,14 +1504,14 @@
     A: { t: 'Mayra missed the bus to the fair.', usa: [1, 2, 3], ok: true, dice: 'sale de juntar 1, 2 y 3' },
     B: { t: 'Mayra got up late this morning.', usa: [2], ok: false, dice: 'el texto no dice por qué llegó tarde' },
     C: { t: 'Mayra did not want to go to the fair.', usa: [], ok: false, dice: 'el texto no dice qué quería' },
-    D: { t: 'Nobody went to the book fair.', usa: [1], ok: false, dice: 'el bus salió: alguien fue' },
+    D: { t: 'Nobody went to the book fair.', usa: [1], ok: false, choca: true, dice: 'el bus salió: alguien fue' },
   };
   const JUEGO_5 = {
     consigna: 'Mayra escribió esto en el chat de su salón. Elige una conclusión y mira si sale de juntar sus oraciones.',
     mision: { texto: 'Halla la conclusión que sale de juntar las tres oraciones.', logrado: val => val.c === 'A',
       bien: 'El bus salió a las 8:00 y ella llegó a las 8:15: lo perdió.' },
     voz: '¿Sale del texto o lo pones tú?',
-    leyenda: [{ s: cubre('turquesa'), t: 'las oraciones que se juntan' }, { s: prop('naranja'), t: 'lo que va más lejos' }],
+    leyenda: [{ s: cubre('turquesa'), t: 'las oraciones que se juntan' }, { s: prop('naranja'), t: 'lo que va más lejos o choca' }],
     controles: [
       { id: 'c', etiqueta: 'Conclusión', opciones: Object.keys(CON5).map(x => ({ valor: x, texto: x })), inicio: 'C' },
     ],
@@ -1520,7 +1520,7 @@
       c.usa.forEach(n => { marcas[`s${n}`] = 'i'; });
       return { datos: figDoc(FERIA, 's', { etiqueta: `Conclusión ${val.c}`, t: c.t }), estado: { marcas, fondo: true } };
     },
-    lectura: val => { const c = CON5[val.c]; return [(c.ok ? justo : prop)(c.ok ? 'Sale' : 'Va más lejos'), `: ${c.dice}`]; },
+    lectura: val => { const c = CON5[val.c]; return [(c.ok ? justo : prop)(c.ok ? 'Sale' : c.choca ? 'Choca con la 1' : 'Va más lejos'), `: ${c.dice}`]; },
     minimo: 3,
   };
 

@@ -463,3 +463,12 @@ test('auditoría 2: la main idea de «Volunteers wanted» cubre las tres oracion
   assert.match(buena, /read to children/); assert.match(buena, /Saturdays/); assert.match(buena, /certificate/);
   assert.notEqual(limpio(e.figura.datos.hojas[0].oraciones[0].t).indexOf(limpio(buena)), 0, 'copiar el comienzo es la trampa RV4 de esta idea');
 });
+test('auditoría 2: en el juego de la idea 5, la conclusión que choca con una oración no se lee «va más lejos» (el reto de la mesa pide «la que choca»)', () => {
+  const j = IDEA('infer').juega, mesa = def.laboratorio.find(m => m.id === 'infer');
+  const reto = mesa.invitaciones.find(i => /choca/.test(i.texto));
+  for (const c of ['A', 'B', 'C', 'D']) {
+    const t = plano(j.lectura({ c }));
+    assert.equal(/^Choca/.test(t), !!reto.logrado({ c }, []), `${c}: ${t}`);
+  }
+  assert.match(j.leyenda.map(l => l.t).join(' '), /choca/);
+});
