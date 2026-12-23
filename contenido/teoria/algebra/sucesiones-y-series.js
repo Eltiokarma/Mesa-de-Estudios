@@ -2119,10 +2119,10 @@
       return [Sn(String(e.n)), ` = ${S3().sumandos(e)} = ${S3().fr(e.suma)}${fin}`];
     },
     invitaciones: [
-      { texto: 'Extiende los cubos por completo hasta formar un piso cuadrado de lado 10.',
+      { texto: 'Extiende todos los cubos hasta formar un cuadrado de lado 10.',
         logrado: v => v.caso === 'cubos' && esc3(v).lado === 10 && v.s >= 0.96,
-        bien: '1 + 8 + 27 + 64 = 100 cubitos, y el piso tiene 10 · 10 = 100.',
-        pista: 'El lado del piso aparece en verde. Pausa y lleva «Desarmar» hasta 1.' },
+        bien: '1 + 8 + 27 + 64 = 100 cubitos, y el cuadrado tiene 10 · 10 = 100.',
+        pista: 'El lado del cuadrado aparece en verde. Pausa y lleva «Desarmar» hasta 1.' },
       { texto: 'En «Capas», consigue que la última capa tenga 61 cubitos.',
         logrado: v => v.caso === 'capas' && esc3(v).terminos[v.n - 1][0] === 61,
         bien: 'Al cubo de 125 cubitos le quitas el de 64 y queda esa capa: 61.',
@@ -2168,7 +2168,7 @@
       return { datos: ejes(31, S.y0, S.y1, {
         puntos: ps,
         areas: [{ puntos: [[0, S.L - val.e], [31, S.L - val.e], [31, S.L + val.e], [0, S.L + val.e]], color: 'f', cerrada: true }],
-        curvas: [{ puntos: [[0, S.L], [31, S.L]], color: 'f', discontinua: true }, ...(N <= 30 ? [{ puntos: [[N, S.y0], [N, S.y1]], color: 'f', discontinua: true, rotulo: `n = ${N}`, en: [N, S.y0] }] : [])],
+        curvas: [{ puntos: [[0, S.L], [31, S.L]], color: 'f', discontinua: true }, ...(N <= 30 ? [{ puntos: [[N, S.y0], [N, S.y1]], color: 'f', discontinua: true, rotulo: `n = ${N}`, en: [N > 17 ? N - 0.7 : N + 0.7, S.y0] }] : [])],
         alt: `Treinta términos de aₙ = ${val.s} y la banda de ancho ${f(val.e)} alrededor de ${f(S.L)}`,
       }), estado: {} };
     },
