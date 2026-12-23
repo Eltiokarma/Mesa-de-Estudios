@@ -60,6 +60,8 @@ test('laboratorio: montarJuego ajusta los valores que recibe al rango de hoy', (
   const T = require('../nucleo/teoria.js');
   const c = require('../contenido/teoria/aritmetica/conjuntos.js').laboratorio.find(x => x.id === 'conteo-universo').controles.find(x => x.id === 'u');
   assert.equal(T.ajustar(c, 90), c.max);
+  // Y la mascota no dice «está como lo dejaste» de un caso que se ajustó.
+  assert.match(src, /como lo dejaste\.`;\n[^\n]*\n      if \(mesaPedida && Object\.entries\(casoPedido\.valores \|\| \{\}\)\.some\(\(\[k, x\]\) => jg\.valores\(\)\[k\] !== x\)\) diceL\.textContent = `Tu caso «\$\{casoPedido\.nombre\}» se ajustó a lo que la mesa permite hoy\.`;/);
 });
 
 test('glosario: la comilla o el signo que abre va pegado al término, como la puntuación que cierra', () => {

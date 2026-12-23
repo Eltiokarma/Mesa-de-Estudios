@@ -1466,6 +1466,8 @@
       requestAnimationFrame(() => { if (!raizL.isConnected || matchMedia(ANCHA_LAB).matches) return;
         const y = raizL.getBoundingClientRect().top + scrollY - 6; if (y > 40) scrollTo(0, y); });
       if (casoPedido) diceL.textContent = `Tu caso «${casoPedido.nombre}» está como lo dejaste.`;
+      // Si algún valor ya no cabía en su control, montarJuego lo ajustó: la mascota no dice que está como lo dejó.
+      if (mesaPedida && Object.entries(casoPedido.valores || {}).some(([k, x]) => jg.valores()[k] !== x)) diceL.textContent = `Tu caso «${casoPedido.nombre}» se ajustó a lo que la mesa permite hoy.`;
       if (casoPedido && !mesaPedida) diceL.textContent = `La mesa de tu caso «${casoPedido.nombre}» cambió. Sigue guardado en tu perfil.`;   // sin mesa no se abrió nada
     }
 
