@@ -2060,6 +2060,48 @@ test('migrar: los casos de «El gráfico de la cooperativa» pasan a «El eje li
   assert.equal(mesa.invitaciones[4].logrado({ min: 60, j: 88 }), true);
 });
 
+test('migrar: los casos de «Pares en los dos órdenes» de Conjuntos pasan al juego de la idea cartesiano, dentro de sus rangos', () => {
+  const U = 'aritmetica.conjuntos';
+  const est = { teoria: { [U]: { lab: { mesa: 'pares-orden', logradas: { 'pares-orden': [0, 2], 'tres-conjuntos': [1], 'conteo-universo': [3] }, ayudas: { 'pares-orden': { 1: 2 } } } } },
+    coleccion: [{ id: 'a', unidad: U, mesa: 'pares-orden', valores: { a: 3, b: 2, orden: 'BA' }, nombre: 'Mi tabla' },
+      { id: 'b', unidad: U, mesa: 'pares-orden', valores: { a: 9, b: 0, orden: 'AB' } },
+      { id: 'c', unidad: U, mesa: 'tres-conjuntos', valores: { o: '(A ∪ B) − C', z: 'AB' } },
+      { id: 'd', unidad: U, mesa: 'conteo-universo', valores: { u: 40, a: 22, b: 15, x: 6 } },
+      { id: 'e', unidad: 'algebra.funciones', mesa: 'pares-orden', valores: { a: 1, b: 1 } }] };
+  A.migrar(est);
+  assert.deepEqual(est.coleccion[0], { id: 'a', unidad: U, mesa: 'juego-cartesiano', valores: { p: 3, b: 2 }, nombre: 'Mi tabla' });
+  assert.deepEqual([est.coleccion[1].mesa, est.coleccion[1].valores], ['juego-cartesiano', { p: 4, b: 1 }], 'fuera de rango queda en el borde');
+  assert.deepEqual(est.coleccion[2], { id: 'c', unidad: U, mesa: 'tres-conjuntos', valores: { o: '(A ∪ B) − C', z: 'AB' } }, '«Tres conjuntos» no tiene mesa a dónde ir: no se toca');
+  assert.deepEqual(est.coleccion[3].valores, { u: 40, a: 22, b: 15, x: 6 }, 'la mesa que sigue no se toca');
+  assert.equal(est.coleccion[4].mesa, 'pares-orden', 'otra unidad no se toca');
+  const lab = est.teoria[U].lab;
+  assert.equal(lab.mesa, 'juego-cartesiano');
+  assert.deepEqual(lab.logradas, { 'pares-orden': [0, 2], 'tres-conjuntos': [1], 'conteo-universo': [3] }, 'ningún reto aparece logrado donde no se hizo');
+  assert.deepEqual(lab.ayudas, { 'pares-orden': { 1: 2 } });
+  assert.equal(est.mesaParesCJ, 1);
+  // Con la unidad de verdad: los valores caben en los controles del juego, el caso es de ese juego, y el juego (que no
+  // está en el laboratorio porque la mesa 3D cubre la idea) vuelve para este alumno; el de tres conjuntos no vuelve.
+  const def = require('../contenido/teoria/aritmetica/conjuntos.js'), idea = def.ideas.find(i => i.id === 'cartesiano');
+  assert.ok(!def.laboratorio.some(m => ['pares-orden', 'tres-conjuntos', 'juego-cartesiano', 'cartesiano'].includes(m.id)));
+  for (const c of est.coleccion.slice(0, 2)) {
+    assert.equal(A.esCasoDeJuego(c, idea), true);
+    for (const k of idea.juega.controles) assert.ok(c.valores[k.id] >= k.min && c.valores[k.id] <= k.max && Number.isInteger(c.valores[k.id]), `${k.id} = ${c.valores[k.id]}`);
+    assert.deepEqual(Object.keys(c.valores).sort(), idea.juega.controles.map(k => k.id).sort());
+    const d = idea.juega.dibujo(c.valores).datos;
+    assert.equal(d.filas.length, c.valores.p); assert.equal(d.columnas.length - 1, c.valores.b);
+  }
+  const sinJuego = def.laboratorio.concat([{ id: 'juego-operaciones' }, { id: 'juego-tres-grupos' }]);
+  assert.deepEqual(A.juegosGuardados(est, def, sinJuego).vuelven, ['cartesiano']);
+  assert.deepEqual(A.juegosGuardados({ coleccion: [est.coleccion[2]] }, def, sinJuego).vuelven, [], 'un caso de «Tres conjuntos» no hace volver ningún juego');
+  // La misión del juego no queda cumplida por la mudanza salvo que los valores la cumplan de verdad (3 · 2 no es 12).
+  assert.equal(idea.juega.mision.logrado(est.coleccion[0].valores), false);
+  est.coleccion[0].valores.p = 1;
+  A.migrar(est);
+  assert.equal(est.coleccion[0].valores.p, 1, 'una sola vez');
+  const limpio = { coleccion: [{ id: 'c', unidad: U, mesa: 'tres-conjuntos', valores: { o: 'A ∩ B ∩ C', z: 'ABC' } }] };
+  A.migrar(limpio); assert.equal(limpio.mesaParesCJ, undefined, 'sin nada que mudar no deja marca');
+});
+
 // 22 dic (etapa 18): Números reales conservó orden (otra Predice), intervalos y acotados (misma pregunta), perdió
 // tabla-operacion y sumó notacion y acotar.
 test('Etapa 18, Números reales rehecha: solo orden vuelve a preguntar; «Ya la estudié» a quien terminó las cuatro de antes', () => {

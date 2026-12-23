@@ -144,6 +144,14 @@
     // allá: queda guardado sin mostrarse.
     if (mesaRetirada(est, { marca: 'mesaClaveTD', unidad: 'razonamiento-verbal.textos-discontinuos', de: 'clave', a: 'eje-libre',
       valores: v => ({ min: +v.min || 0, j: 88 }), retos: { 0: 0, 1: 4 } })) cambio = true;
+    // 23 dic 2026 (etapa 18): Conjuntos se rehízo y su laboratorio dejó dos mesas. «Pares en los dos órdenes»
+    // (`pares-orden`) era la mesa de la idea `cartesiano`; su escena, la tabla de platos por bebidas, es hoy el juego de esa
+    // idea. Sus casos pasan a `juego-cartesiano` (vuelve solo para quien tiene casos: juegosGuardados) con cuántos platos y
+    // cuántas bebidas, dentro de 1 a 4. El orden (A × B o B × A) no pasa: el juego solo arma A × B. Los juegos no traen
+    // retos, así que los logros de la mesa vieja se quedan guardados sin mostrarse. La otra mesa que salió, «Tres conjuntos»
+    // (`tres-conjuntos`), no tiene a dónde ir (una operación con tres conjuntos y una zona): sus casos no se tocan.
+    if (mesaRetirada(est, { marca: 'mesaParesCJ', unidad: 'aritmetica.conjuntos', de: 'pares-orden', a: 'juego-cartesiano',
+      valores: v => { const de1a4 = x => Math.max(1, Math.min(4, Math.round(+x) || 1)); return { p: de1a4(v.a), b: de1a4(v.b) }; } })) cambio = true;
     return cambio;
   }
   const REHECHAS_E6 = [
