@@ -93,5 +93,23 @@ test('Datos de 22 palabras o menos; texto sin decimales con punto; ninguna incor
   }
 });
 
+// Auditoría (23 dic 2026): en «meta», la explicación de una incorrecta decía «así el primero sigue con más», y con una
+// diferencia menor que la pedida eso era falso. Lo que una explicación afirma del resultado se comprueba pasando de uno en uno.
+test('«meta»: ninguna explicación dice que un grupo «sigue con más» o «queda igual» si con ese valor no pasa', () => {
+  let vistos = 0;
+  for (let s = 0; s < 400; s++) {
+    const p = gen.generar(s, { tipo: 'meta' }), { a, b, m } = p._datos;
+    for (const x of p.alternativas) {
+      if (x.correcta) continue;
+      const fa = a - x.valor, fb = b + x.valor, e = x.error.explicacion;
+      if (/sigue con más/.test(e)) assert.ok(fa > fb, `${s}: «${e}» con ${x.valor}: quedan ${fa} y ${fb}`);
+      if (/quedan iguales/.test(e)) { assert.equal(fa, fb, `${s}: «${e}»`); vistos++; }
+      const c = /tiene que cambiar (\d+), no (\d+)/.exec(e);
+      if (c) { assert.equal(+c[1], a - b + m, `${s}: ${e}`); assert.equal(+c[2], 2 * x.valor, `${s}: ${e}`); vistos++; }
+    }
+  }
+  assert.ok(vistos > 300);
+});
+
 probarFugas(gen, { semillas: 1800 });
 probarGenerador(gen, { semillas: 400, recalcular, igual });

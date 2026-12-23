@@ -102,7 +102,7 @@
       "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "intermedio",
       "enunciado": "Desde la puerta del mercado, Rosa camina 18 cuadras al sur, después 8 al oeste y después 3 al norte. Todas las cuadras miden lo mismo. ¿A cuántas cuadras queda, en línea recta, de la puerta del mercado, y hacia qué dirección?",
-      "datos": ["Todas las cuadras miden lo mismo.", "Los rumbos contrarios se restan.", "Pitágoras: en un triángulo rectángulo, a² + b² = c²."],
+      "datos": ["Todas las cuadras miden lo mismo.", "Norte y sur son rumbos contrarios; este y oeste, también.", "Pitágoras: en un triángulo rectángulo, a² + b² = c²."],
       "respuesta": "A 17 cuadras, hacia el suroeste.",
       "pasos": [
         "De norte a sur: 18 al sur y 3 al norte dejan 18 − 3 = 15 al sur.",

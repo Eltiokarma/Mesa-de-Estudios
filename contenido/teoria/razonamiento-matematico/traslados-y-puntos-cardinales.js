@@ -121,9 +121,9 @@
   const calles = (tramos, extra = {}) => ({ pieza: PZ, estado: {}, datos: Object.assign({ escena: 'calles', tramos: tramos.map(([dir, n]) => ({ dir, n })) }, extra) });
   const leer = tramos => lista(tramos.map(([dir, n], i) => (i ? `${num(n)} al ${NOMBRE[dir]}` : `${cuadras(n)} al ${NOMBRE[dir]}`)));
   const HACIA = { arriba: 'hacia arriba', der: 'a la derecha', abajo: 'hacia abajo', izq: 'a la izquierda' };
-  const D_NETOS = 'x: lo que queda de este a oeste. y: lo que queda de norte a sur.';
+  const D_NETOS = 'x: lo que sobra al restar este y oeste. y: lo que sobra al restar norte y sur.';
   const D_RECTA = 'd = √(x² + y²): la línea recta de la salida al final.';
-  const D_GIRO = 'La flecha N marca el norte. El sur va en contra.';
+  const D_GIRO = 'La flecha N marca el norte. De cara al norte, el este queda a la derecha.';
   const pit = (x, y) => [Q('d'), ' = ', { raiz: [{ sup: [num(Math.abs(x)), '2'] }, ' + ', { sup: [num(Math.abs(y)), '2'] }] }];
   const JUEGO1 = v => calles([['E', v.e], ['N', v.n]], { ancho: 9, alto: 7, sal: [1, 6], medio: true });
   const PRED1 = [['E', 3], ['N', 4], ['O', 3]], MIRA1 = [['E', 6], ['N', 4], ['O', 3]];
@@ -269,7 +269,7 @@
         { id: 'camino', texto: '10 cuadras', error: 'RMT-TRS-1', siFuera: '10 cuadras es lo que pedaleó en total. Pero el tramo al oeste la devuelve hacia la calle de donde salió.' },
         { id: 'cinco', texto: '5 cuadras', error: 'RMT-TRS-2', siFuera: '5 cuadras es la línea recta después de los dos primeros tramos. Falta el tercero, que la mueve al oeste.' },
         { id: 'c', texto: '4 cuadras', correcta: true },
-        { id: 'resta', texto: '2 cuadras', error: 'RMT-TRS-3', siFuera: 'Restaste tramos de calles que se cruzan. Solo se restan los rumbos contrarios: este con oeste.' },
+        { id: 'resta', texto: '2 cuadras', error: 'RMT-TRS-3', siFuera: 'Le quitaste las 3 del oeste a las 5 de la línea recta: 5 − 3 = 2. Pero ese tramo no va sobre la línea recta: deshace las 3 al este.' },
       ],
       // El dibujo trae los dos primeros tramos: con el tercero ya se vería dónde termina.
       dibujo: calles(PRED1.slice(0, 2), { recta: false, final: false, ancho: 9, alto: 6, sal: [3, 5], reservaPie: true }),
@@ -280,7 +280,7 @@
     mira: {
       pieza: PZ,
       datos: calles(MIRA1, { ancho: 9, alto: 6, porPasos: true, netos: true, rotNetos: ['x = 3', 'y = 4'], desdeNetos: 4, desdeRecta: 5, rotRecta: 'd' }).datos,
-      voz: 'Este y oeste se restan entre sí.',
+      voz: 'Mira qué tramo deshace a otro.',
       pasos: [
         { estado: { corte: 2 }, texto: 'Rosa avanza 6 cuadras al este y 4 al norte.', ecuacion: [O('L'), ' = 6 + 4 = 10'] },
         { estado: { corte: 3 }, texto: 'Después vuelve 3 al oeste. Lo recorrido crece, pero ella se acerca a la salida.', ecuacion: [O('L'), ' = 10 + 3 = 13'] },
@@ -289,7 +289,7 @@
       ],
     },
     regla: {
-      texto: 'Resta los rumbos contrarios: lo que queda de este a oeste es x, y lo que queda de norte a sur es y. La línea recta, d, es la hipotenusa del triángulo de lados x e y. Para regresar a la salida, se anda x e y con los rumbos contrarios.',
+      texto: 'Resta los rumbos contrarios: este con oeste, y norte con sur. Lo que sobra entre este y oeste es x; lo que sobra entre norte y sur es y. La línea recta, d, es la hipotenusa del triángulo de lados x e y. Para regresar a la salida, se anda x e y con los rumbos contrarios.',
       ecuacion: [Q('d'), ' = ', { raiz: [{ sup: ['x', '2'] }, ' + ', { sup: ['y', '2'] }] }],
       dibujo: calles(MIRA1, { ancho: 9, alto: 6, netos: true, rotNetos: ['x', 'y'], rotRecta: 'd' }),
       condicion: 'los tramos van solo por los cuatro rumbos y se miden en la misma unidad.',
@@ -299,7 +299,7 @@
       hecho: 'Una hormiga que vuelve a casa en línea recta',
       parrafos: [
         'La hormiga del desierto Cataglyphis fortis busca comida dando muchas vueltas lejos de su nido. Cuando la encuentra, no regresa por el mismo camino torcido: vuelve por una ruta recta.',
-        'Dos investigadores mostraron en 1988 que, mientras camina, la hormiga va llevando la cuenta de dónde está respecto del nido. Junta los tramos de la ida, igual que tú juntas los rumbos de Rosa, y con eso sabe hacia dónde volver.',
+        'Dos investigadores mostraron en 1988 que, mientras camina, la hormiga va llevando la cuenta de dónde está respecto del nido. Junta los tramos de la ida de un modo aproximado, parecido a como tú juntas los rumbos de Rosa, y con eso sabe hacia dónde volver.',
       ],
       figura: HORMIGA,
       pregunta: {
@@ -312,7 +312,7 @@
         porque: 'Los lados del triángulo miden 6 m y 8 m. Su hipotenusa es √(36 + 64) = 10 m.',
       },
       // Fuente abierta el 23 dic 2026: el resumen dice que «integrate their tortuous outbound routes and return home along
-      // straight (inbound) routes». El artículo no da metros en el resumen: los 6 m y 8 m de la pregunta son inventados y propios.
+      // straight (inbound) routes», y que la hormiga no hace la suma exacta sino una aproximación. El artículo no da metros en el resumen: los 6 m y 8 m de la pregunta son inventados y propios.
       fuente: 'M. Müller y R. Wehner, «Path integration in desert ants», PNAS, 1988 (en PubMed Central).',
     },
     ejemplos: null,
@@ -352,7 +352,7 @@
       sol: [{ texto: 'Norte y sur son rumbos contrarios: se restan.', ecuacion: [Q('d'), ' = 9 − 4 = ', Q('5 cuadras')] }] }),
     ej1({ nivel: 1, titulo: 'Dos rumbos que se cruzan', que: 'd', espera: '10 cuadras', tr: [['E', 8], ['N', 6]], enun: 'Rosa avanza 8 cuadras al este y 6 al norte. ¿A cuántas cuadras de la salida termina, en línea recta?',
       sol: [{ texto: 'Ningún tramo deshace a otro: x = 8 e y = 6.', ecuacion: pit(8, 6).concat([' = ', Q('10 cuadras')]) }] }),
-    ej1({ nivel: 1, titulo: 'Todo lo que pedaleó', que: 'L', espera: '9 cuadras', tr: [['E', 4], ['S', 2], ['O', 3]], enun: 'Rosa avanza 4 cuadras al este, 2 al sur y 3 al oeste. ¿Cuántas cuadras pedaleó?', datos: ['L: lo recorrido, la suma de todos los tramos.'],
+    ej1({ nivel: 1, titulo: 'Todo lo que pedaleó', que: 'L', espera: '9 cuadras', tr: [['E', 4], ['S', 2], ['O', 3]], enun: 'Rosa avanza 4 cuadras al este, 2 al sur y 3 al oeste. ¿Cuántas cuadras pedaleó?',
       sol: [{ texto: 'Lo recorrido suma todos los tramos, sin mirar su rumbo.', ecuacion: [O('L'), ' = 4 + 2 + 3 = ', O('9 cuadras')] }] }),
     ej1({ nivel: 1, titulo: 'Dónde quedó el perro', que: 'final', espera: '3 cuadras al norte y 3 al oeste', tr: [['O', 5], ['N', 3], ['E', 2]], enun: 'Un perro sale de su casa y anda 5 cuadras al oeste, 3 al norte y 2 al este. ¿Dónde queda, visto desde su casa?',
       sol: [{ texto: 'Oeste y este se restan: 5 − 2 = 3 al oeste. Al norte quedan las 3.' }] }),
@@ -383,7 +383,7 @@
     ej1({ nivel: 3, titulo: 'Cinco tramos seguidos', que: 'd', espera: '5 cuadras', letra: 'A', tr: [['E', 6], ['N', 2], ['E', 2], ['S', 5], ['O', 4]], enun: 'Rosa avanza 6 cuadras al este, 2 al norte, 2 al este, 5 al sur y 4 al oeste. ¿A cuántas cuadras de la salida termina, en línea recta?',
       alts: [['5 cuadras'], ['7 cuadras', 'suma 4 y 3'], ['√65 cuadras', 'suma las 5 y 2 de norte y sur'], ['√73 cuadras', 'olvida el tramo al oeste'], ['19 cuadras', 'es lo recorrido']],
       sol: [{ texto: 'Al este quedan 6 + 2 − 4 = 4 cuadras. Al sur quedan 5 − 2 = 3.', ecuacion: pit(4, 3).concat([' = ', Q('5 cuadras')]) }] }),
-    ej1({ nivel: 3, titulo: 'De vuelta al depósito', que: 'regreso', espera: '5 cuadras al sur y 3 al este', letra: 'D', tr: [['O', 7], ['N', 7], ['E', 4], ['S', 2]], enun: 'Rosa avanza 7 cuadras al oeste, 7 al norte, 4 al este y 2 al sur. ¿Qué tramos la regresan a la salida con el menor recorrido?', datos: ['Las calles van de norte a sur y de este a oeste.'],
+    ej1({ nivel: 3, titulo: 'De vuelta a la salida', que: 'regreso', espera: '5 cuadras al sur y 3 al este', letra: 'D', tr: [['O', 7], ['N', 7], ['E', 4], ['S', 2]], enun: 'Rosa avanza 7 cuadras al oeste, 7 al norte, 4 al este y 2 al sur. ¿Qué tramos la regresan a la salida con el menor recorrido?', datos: ['Las calles van de norte a sur y de este a oeste.'],
       alts: [['5 cuadras al norte y 3 al oeste', 'es dónde está, no cómo vuelve'], ['7 cuadras al sur y 7 al este', 'olvida los dos últimos tramos'], ['5 cuadras al sur y 3 al oeste', 'invierte solo un rumbo'], ['5 cuadras al sur y 3 al este'], ['9 cuadras al sur y 11 al este', 'suma los rumbos contrarios']],
       sol: [{ texto: 'Quedó 7 − 2 = 5 cuadras al norte y 7 − 4 = 3 al oeste. Para volver, se invierten los dos rumbos.' }] }),
     ej1({ nivel: 3, titulo: 'Con el norte hacia abajo', que: 'final', espera: '4 cuadras al sur y 2 al este', letra: 'C', tr: [['S', 6], ['E', 2], ['N', 2]], enun: 'Rosa sigue el camino naranja desde la salida. La flecha N apunta hacia abajo de la hoja. ¿Dónde termina, vista desde la salida?', datos: [D_GIRO, 'Los números son cuadras.'], fig: { norte: 'abajo', sinRumbo: true },
@@ -405,6 +405,7 @@
   const FASES = { inicio: 'Inicio', grande: 'Pasa el grande', fin: 'Final' };
   const hechos2 = v => (v.fase === 'fin' ? minMov(v.n) : v.fase === 'grande' ? minMov(v.n - 1) : 0);
   const JUEGO2 = v => torre(v.fase === 'inicio' ? [enTorre(v.n), [], []] : v.fase === 'grande' ? [[v.n], enTorre(v.n - 1), []] : [[], [], enTorre(v.n)], v.n, { tope: 5, mueve: v.fase === 'grande' ? [0, 2] : undefined });
+  const SOBRE = 12, sobre = q => ({ x: q.x, y: q.y - SOBRE });   // la manija de la cima, encima del disco
   const segundos = s => plural(s, 'segundo', 'segundos');
   // Incorrectas con número: positivas, distintas y a más de 2,5 % de la correcta.
   function opsNum(v, ds, u) {
@@ -496,7 +497,7 @@
       pieza: PZ,
       consigna: 'Cambia los discos y el momento. Cuenta los movimientos.',
       mision: {
-        texto: 'Muestra una torre de 4 discos justo cuando va a pasar el grande.',
+        texto: 'Muestra 4 discos justo cuando va a pasar el grande.',
         logrado: v => v.n === 4 && v.fase === 'grande',
         bien: ['Listo: los 3 de encima esperan en B, y el palo C está libre.'],
       },
@@ -512,10 +513,11 @@
       dibujo: JUEGO2,
       lectura: v => ['Movimientos hechos: ', F(hechos2(v)), ` de ${minMov(v.n)}`],
       minimo: 4,
-      // La cima de la torre se sube o se baja donde está la torre entera (o, a la mitad, en los de encima): cada piso es un disco.
+      // La cima de la torre se sube o se baja donde está la torre entera (o, a la mitad, en los de encima, que son n − 1): cada
+      // piso es un disco. La manija va en el palo, justo encima del último disco, para no tapar su número (lector en frío, 23 dic).
       arrastres: [{ id: 'cima', etiqueta: 'cima de la torre', color: 'c-h',
-        donde: v => { const g = Kit.piezas[PZ].geometria(JUEGO2(v).datos); return v.fase === 'grande' ? g.cima(0, 1) : g.cima(v.fase === 'fin' ? 2 : 0, v.n); },
-        mover: (pt, v) => { if (v.fase === 'grande') return {}; const g = Kit.piezas[PZ].geometria(JUEGO2(v).datos); return { n: (g.piso - pt.y) / g.dh }; } }],
+        donde: v => { const g = Kit.piezas[PZ].geometria(JUEGO2(v).datos); return sobre(v.fase === 'grande' ? g.cima(1, v.n - 1) : g.cima(v.fase === 'fin' ? 2 : 0, v.n)); },
+        mover: (pt, v) => { const g = Kit.piezas[PZ].geometria(JUEGO2(v).datos); return { n: (g.piso - pt.y - SOBRE) / g.dh + (v.fase === 'grande' ? 1 : 0) }; } }],
     },
     predice: {
       pregunta: 'Con 5 discos el mínimo es 31 movimientos. Pones un disco más grande debajo de todos. ¿Cuál es el mínimo con 6 discos?',
@@ -570,7 +572,7 @@
       // Fuente abierta el 23 dic 2026 (traducción de la hoja original, páginas 1 y 2): «At one move per second it requires more
       // than four minutes to move a tower of eight disks»; «18 446 744 073 709 551 615 which would require more than five billion
       // centuries» (billion inglés: mil millones). Cuenta aparte: 2⁶⁴ − 1 segundos son unos 5,8 mil millones de siglos.
-      fuente: 'Hoja de instrucciones de La Tour d’Hanoï (1883), traducida por P. Stockmeyer, College of William & Mary.',
+      fuente: 'Hoja de instrucciones de La Tour d’Hanoï (1883), en la versión en inglés que publica P. Stockmeyer, College of William & Mary.',
     },
     ejemplos: null,
     resuelve: {
@@ -605,7 +607,7 @@
     CUENTAS.push(Object.assign({ idea: 2, titulo: o.titulo, respuesta: resp }, o.cta));
     if (o.cta.tipo === 'faltan') USADOS.add(`faltan ${o.cta.n} ${o.cta.k}`);
     if (o.cta.tipo === 'tiempo' || o.cta.tipo === 'discos') USADOS.add(`${o.cta.tipo} ${o.cta.n} ${o.cta.s}`);
-    return armar(Object.assign({ resp, color: ['movimientos', 'movimiento'].includes(resp.split(' ')[1]) ? F : null, datos: [D_TORRE, D_TN], figura: o.sinFig ? undefined : torre([enTorre(o.cta.n), [], []], o.cta.n, { tope: o.cta.n }) }, o));
+    return armar(Object.assign({ resp, color: ['movimientos', 'movimiento'].includes(resp.split(' ')[1]) ? F : null, datos: [D_TORRE, D_TN], figura: o.sinFig ? undefined : torre([enTorre(o.cta.n), [], []], o.cta.n, Object.assign({ tope: o.cta.n }, o.cta.tipo === 'faltan' ? { pie: 'La torre antes de empezar' } : {})) }, o));
   }
   const mv = v => plural(v, 'movimiento', 'movimientos'), di = v => plural(v, 'disco', 'discos');
   hanoi.ejemplos = [
@@ -614,7 +616,7 @@
     ej2({ nivel: 1, titulo: 'De dos a tres discos', espera: '7 movimientos', u: mv, cta: { tipo: 'min', n: 3 }, enun: 'Mudar 2 discos cuesta 3 movimientos como mínimo. ¿Cuánto cuesta mudar 3 discos?',
       sol: [{ texto: 'Los 2 de encima se mudan dos veces y el grande, una.', ecuacion: [TN(3), ' = 2 · 3 + 1 = ', F('7')] }] }),
     ej2({ nivel: 1, titulo: 'El turno del disco grande', espera: '1 vez', u: v => (v === 1 ? '1 vez' : `${v} veces`), cta: { tipo: 'grandeVeces', n: 4 }, enun: 'En la mudanza mínima de una torre de 4 discos, ¿cuántas veces se mueve el disco grande?', datos: [D_TORRE],
-      sol: [{ texto: 'Pasa de A a C cuando los otros 3 esperan en B. No se vuelve a mover.' }] }),
+      sol: [{ texto: 'Pasa de A a C cuando los otros 3 esperan en B. Ahí ya quedó en su sitio, debajo de todos, y no se mueve más.' }] }),
     ej2({ nivel: 1, titulo: 'Con la potencia de 2', espera: '127 movimientos', u: mv, cta: { tipo: 'min', n: 7 }, enun: '¿Cuál es el mínimo de movimientos para mudar una torre de 7 discos?', datos: [D_TORRE, D_POT],
       sol: [{ texto: 'La potencia de 2 lleva como exponente la cantidad de discos.', ecuacion: [TN(7), ' = ', { sup: ['2', '7'] }, ' − 1 = 128 − 1 = ', F('127')] }] }),
     ej2({ nivel: 1, titulo: 'Un disco menos', espera: '255 movimientos', u: mv, cta: { tipo: 'min', n: 8 }, enun: 'Mudar una torre de 9 discos pide 511 movimientos como mínimo. ¿Cuántos pide una de 8?',
@@ -664,7 +666,7 @@
   // Manija de la carta que pasó a Beto: sobre la fila de Ana elige la carta más cercana (de las que se pueden pasar).
   function manijaPasa(datosDe, ctl, valores, posEnBeto, id = 'ficha-que-pasa', A = ANA) {
     return { id, etiqueta: 'carta que pasa de Ana a Beto', color: 'c-i',
-      donde: v => { const q = Kit.piezas[PZ].geometria(datosDe(v)).filas[1][posEnBeto(v)]; return { x: q.cx, y: q.cy }; },
+      donde: v => { const q = Kit.piezas[PZ].geometria(datosDe(v)).filas[1][posEnBeto(v)]; return { x: 2 * q.cx - q.x, y: q.y }; },   // esquina de arriba a la derecha: no tapa el número
       mover: (pt, v) => {
         const g = Kit.piezas[PZ].geometria(datosDe(v)), yA = g.filas[0][0].cy, yB = g.filas[1][0].cy;
         if (pt.y > (yA + yB) / 2) return { [ctl]: v[ctl] };
@@ -769,7 +771,7 @@
     },
     juega: {
       pieza: PZ,
-      consigna: 'Ana tenía 30 puntos y Beto, 18. Elige qué carta le pasa.',
+      consigna: 'Antes, Ana tenía 30 puntos y Beto, 18. Elige qué carta pasa.',
       mision: {
         texto: 'Deja a Beto con 6 más que Ana.',
         logrado: v => suma(BETO) + v.p - (suma(ANA) - v.p) === 6,
@@ -864,16 +866,18 @@
   // cta: { sa, sb, pide, … } para rehacer la cuenta aparte pasando de uno en uno hasta que se cumpla lo pedido.
   function ej3(o) {
     const c = o.cta, D = c.sa - c.sb;
-    const v = { igualar: () => D / 2, queda: () => Math.abs(D - 2 * c.p), habia: () => 2 * c.p, meta: () => (D + c.m) / 2, sigue: () => (D - c.m) / 2, inicioAna: () => c.fin + c.p, cambio: () => D / 2 + c.b, dos: () => D / 4, cuatro: () => D / 8, puede: () => (D % 2 ? 'No, la diferencia es impar' : 'Sí') }[c.pide]();
+    const v = { igualar: () => D / 2, queda: () => Math.abs(D - 2 * c.p), quedaDos: () => Math.abs(D - 2 * (c.p - c.q)), habia: () => 2 * c.p, meta: () => (D + c.m) / 2, sigue: () => (D - c.m) / 2, inicioAna: () => c.fin + c.p, cambio: () => D / 2 + c.b, dos: () => D / 4, cuatro: () => D / 8, puede: () => (D % 2 ? 'No, la diferencia es impar' : 'Sí') }[c.pide]();
     const resp = o.u ? o.u(v) : num(v);
     if (o.a) USADOS.add(clave3(o.a, o.b));
     if (c.pide === 'meta') USADOS.add(`meta ${c.sa} ${c.sb} ${c.m}`);
     if (c.pide === 'cambio') USADOS.add(`cambio ${c.sa} ${c.sb} ${c.b}`);
     CUENTAS.push(Object.assign({ idea: 3, titulo: o.titulo, respuesta: resp }, c, o.a ? { a: o.a, b2: o.b } : {}));
     if (o.a && (suma(o.a) !== c.sa || suma(o.b) !== c.sb)) throw new Error(`ejemplo «${o.titulo}»: las cartas no suman ${c.sa} y ${c.sb}`);
-    return armar(Object.assign({ resp, color: ['igualar', 'meta', 'sigue', 'cambio', 'dos', 'cuatro'].includes(c.pide) ? Q : ['queda', 'habia'].includes(c.pide) ? O : null, datos: [D_PASA], figura: o.sinFig ? undefined : o.a ? cartas(o.a, o.b, { verDif: false }) : barras(c.sa, c.sb) }, o));
+    return armar(Object.assign({ resp, color: ['igualar', 'meta', 'sigue', 'cambio', 'dos', 'cuatro'].includes(c.pide) ? Q : ['queda', 'quedaDos', 'habia'].includes(c.pide) ? O : null, datos: [D_PASA], figura: o.sinFig ? undefined : o.a ? cartas(o.a, o.b, conSumas(o) ? { verDif: false } : { verSumas: false, barras: false }) : barras(c.sa, c.sb) }, o));
   }
   const D_SUMAS = (a, b) => `Ana suma ${a} puntos y Beto suma ${b}.`;
+  // Si los Datos no dan las sumas, la figura tampoco las escribe ni las dibuja en barras: sumarlas es parte del ejercicio.
+  const conSumas = o => (o.datos || []).some(d => /suma \d/.test(d));
   numeros.ejemplos = [
     ej3({ nivel: 1, titulo: 'La carta que iguala', espera: '5', cta: { pide: 'igualar', sa: 21, sb: 11 }, a: [10, 5, 6], b: [7, 4], enun: 'Ana tiene las cartas 10, 5 y 6. Beto tiene 7 y 4. ¿Qué carta pasa Ana a Beto para que las dos sumas queden iguales?', datos: [D_SUMAS(21, 11), D_PASA],
       sol: [{ texto: 'La diferencia es 21 − 11 = 10. Pasa la mitad.', ecuacion: [Q('p'), ' = 10 ÷ 2 = ', Q('5')] }] }),
@@ -904,9 +908,9 @@
     ej3({ nivel: 3, titulo: 'Soles entre hermanas', espera: 'S/ 15', letra: 'A', u: v => `S/ ${v}`, cta: { pide: 'meta', sa: 52, sb: 32, m: 10 }, enun: 'Ana tiene S/ 52 y su hermana Eva, S/ 32. ¿Cuánto le da Ana a Eva para que Eva quede con S/ 10 más que ella?', datos: ['Si Ana da p soles, la diferencia cambia en 2 · p.'], sinFig: true,
       alts: [['S/ 15'], ['S/ 5', 'resta 20 − 10 antes de dividir'], ['S/ 10', 'solo las iguala'], ['S/ 20', 'es toda la diferencia'], ['S/ 30', 'olvida dividir entre 2']],
       sol: [{ texto: 'La diferencia es S/ 20 y cambia 20 + 10 = 30.', ecuacion: [Q('p'), ' = 30 ÷ 2 = ', Q('15')] }] }),
-    ej3({ nivel: 3, titulo: 'Doce puntos de una vez', espera: '14 puntos', letra: 'D', u: puntos, cta: { pide: 'queda', sa: 29, sb: 19, p: 12 }, enun: 'Ana tiene 29 puntos y Beto, 19. Ana le pasa 12 puntos. ¿Cuál es ahora la diferencia entre los dos?',
-      alts: [['2 puntos', 'resta 12 − 10'], ['10 puntos', 'es la diferencia del inicio'], ['22 puntos', 'suma 10 + 12'], ['14 puntos'], ['24 puntos', 'es lo que cambió']],
-      sol: [{ texto: 'Ana queda con 17 y Beto con 31.', ecuacion: [O('diferencia'), ' = 31 − 17 = ', O('14')] }] }),
+    ej3({ nivel: 3, titulo: 'Doce de ida, cinco de vuelta', espera: '4 puntos', letra: 'D', u: puntos, cta: { pide: 'quedaDos', sa: 29, sb: 19, p: 12, q: 5 }, enun: 'Ana tiene 29 puntos y Beto, 19. Ana le pasa 12 puntos y después Beto le devuelve 5. ¿Cuál es ahora la diferencia entre los dos?',
+      alts: [['3 puntos', 'resta 10 − 7: cuenta una sola vez lo que pasó'], ['10 puntos', 'es la diferencia del inicio'], ['14 puntos', 'olvida los 5 que vuelven'], ['4 puntos'], ['24 puntos', 'suma 10 + 14 en vez de restar']],
+      sol: [{ texto: 'Ana queda con 29 − 12 + 5 = 22 y Beto con 19 + 12 − 5 = 26.', ecuacion: [O('diferencia'), ' = 26 − 22 = ', O('4')] }] }),
     ej3({ nivel: 3, titulo: 'Cuatro cartas iguales', espera: '4 puntos', letra: 'B', u: puntos, cta: { pide: 'cuatro', sa: 47, sb: 15 }, enun: 'Ana tiene 47 puntos y Beto, 15. Ana le pasa cuatro cartas del mismo valor y quedan iguales. ¿Cuántos puntos vale cada carta?',
       alts: [['2 puntos', 'reparte entre 8 lo que ya era la mitad'], ['4 puntos'], ['8 puntos', 'reparte toda la diferencia entre 4'], ['16 puntos', 'es lo que pasan las cuatro juntas'], ['32 puntos', 'es toda la diferencia']],
       sol: [{ texto: 'La diferencia es 32: pasan 16 puntos en total. Son cuatro cartas: 16 ÷ 4 = 4.' }] }),
@@ -939,23 +943,23 @@
     invitaciones: [
       { texto: 'Haz que el mototaxi termine justo al norte de la salida.',
         logrado: val => { const r = r3(val); return r.caso === 'ciudad' && r.neto[0] === 0 && r.neto[1] > 0; },
-        bien: 'Lo andado al este y al oeste se anuló: el neto es solo norte.',
+        bien: 'Lo andado al este y al oeste se anuló: solo queda lo andado al norte.',
         pista: 'Lo que avanza al este tiene que deshacerse al oeste.' },
       { texto: 'Lleva la lancha a 5 km exactos del faro, en línea recta.',
         logrado: val => { const r = r3(val); return r.caso === 'barco' && r.d2 === 25; },
-        bien: 'Netos de 4 al este y 3 al sur: la flecha es la hipotenusa, 5.',
-        pista: 'Busca dos netos que formen un triángulo con hipotenusa 5.' },
+        bien: 'Quedan 4 al este y 3 al sur: la flecha es la hipotenusa, 5.',
+        pista: 'Busca dos lados que formen un triángulo con hipotenusa 5.' },
       { texto: 'Deja el dron, ya en el aire, a 3 cuadras exactas de la salida.',
         logrado: val => { const r = r3(val); return r.caso === 'dron' && r.neto[2] > 0 && r.d2 === 9; },
-        bien: 'Tres netos: 2² + 2² + 1² = 9. Desde arriba, el mapa esconde la altura.',
-        pista: 'Los cuadrados de los tres netos tienen que sumar 9.' },
+        bien: 'Quedan 2, 2 y 1: 2² + 2² + 1² = 9. Desde arriba, el mapa esconde la altura.',
+        pista: 'Los cuadrados de lo que queda en cada dirección tienen que sumar 9.' },
       { texto: 'Detén el día cuando la sombra apunte justo al sur.',
         logrado: val => { const r = r3(val); return r.caso === 'sombra' && r.sombra.hacia === 'sur'; },
         bien: 'Es mediodía de marzo en el sur del Perú: la sombra apunta al sur.',
         pista: 'Pausa cuando la sombra esté más corta.' },
       { texto: 'Guarda dos viajes del mototaxi con el mismo final y distinto camino.',
         logrado: (val, gs) => gs.some((a, i) => gs.some((b, j) => j > i && a.caso === 'ciudad' && b.caso === 'ciudad' && !mismaRuta(a, b) && r3(a).camino !== r3(b).camino && r3(a).neto.join() === r3(b).neto.join())),
-        bien: 'El final solo depende de los netos, no de cuánto se anduvo.',
+        bien: 'El final solo depende de lo que queda en cada eje, no de cuánto se anduvo.',
         pista: 'Guarda uno; luego suma 1 al este y 1 al oeste, y guarda el otro.' },
     ],
   };
@@ -1009,13 +1013,13 @@
         bien: 'Mucho camino, flecha cero: este y oeste se anularon, y norte y sur también.' },
       { texto: 'Termina a 5 cuadras exactas de la salida, en línea recta.',
         logrado: val => dist2Paseo(val) === 25,
-        bien: 'Netos de 4 y 3: la flecha es la hipotenusa, 5. ¿Hay otro camino?' },
+        bien: 'Quedan 4 y 3: la flecha es la hipotenusa, 5. ¿Hay otro camino?' },
       { texto: 'Busca el camino más largo que termine a solo 1 cuadra de la salida.',
         logrado: val => dist2Paseo(val) === 1 && caminoPaseo(val) === MAYOR_A_UNA,
         bien: `${MAYOR_A_UNA} cuadras caminadas para quedar a 1. Lo caminado no dice dónde terminas.` },
       { texto: 'Guarda dos caminos de distinto largo que terminen en el mismo punto.',
         logrado: (val, guardados) => guardados.some((a, i) => guardados.some((b, j) => j > i && mismoFinal(a, b) && caminoPaseo(a) !== caminoPaseo(b))),
-        bien: 'Mismo final, distinto largo: el final solo depende de los netos.' },
+        bien: 'Mismo final, distinto largo: el final solo depende de lo que queda en cada eje.' },
     ],
   };
   // Mesa 2: la mudanza paso a paso. Se elige la torre (arrastrando su cima) y el paso de la solución mínima: se ve
@@ -1046,8 +1050,8 @@
     lectura: val => ['Movimiento ', F(Math.min(val.k, minMov(val.n))), ` de ${minMov(val.n)}`, '   ·   ', H('el grande'), ` pasa en el ${minMov(val.n - 1) + 1}`],
     // La cima de la torre se arrastra solo antes de empezar (movimiento 0); después, la torre está repartida.
     arrastres: [{ id: 'cima', etiqueta: 'cima de la torre', color: 'c-h',
-      donde: val => Kit.piezas[PZ].geometria(datosMudanza(val)).cima(0, estadoTorre(val.n, Math.min(val.k, minMov(val.n)))[0].length),
-      mover: (pt, val) => { if (val.k > 0) return {}; const g = Kit.piezas[PZ].geometria(datosMudanza(val)); return { n: (g.piso - pt.y) / g.dh }; } }],
+      donde: val => sobre(Kit.piezas[PZ].geometria(datosMudanza(val)).cima(0, estadoTorre(val.n, Math.min(val.k, minMov(val.n)))[0].length)),
+      mover: (pt, val) => { if (val.k > 0) return {}; const g = Kit.piezas[PZ].geometria(datosMudanza(val)); return { n: (g.piso - pt.y - SOBRE) / g.dh }; } }],
     // Retos: el estado de los palos sale de la misma solución mínima que dibuja la mesa (movidas, estadoTorre).
     invitaciones: [
       { texto: 'Detente justo en el movimiento en que pasa el disco grande.',
@@ -1143,14 +1147,15 @@
   return {
     unidad: 'razonamiento-matematico.traslados-y-puntos-cardinales',
     version: '0.3.0',
+    calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/rm-traslados.js', '/nucleo/rutas3d.js', '/nucleo/kit/piezas/rm-rutas-3d.js'],
     // Las letras de la unidad (docs/teoria.md §5): una magnitud por letra, siempre con el mismo color.
     letras: {
       L: 'lo recorrido: la suma de todos los tramos',
       d: 'la línea recta de la salida al final',
-      x: 'lo que queda de este a oeste después de restar',
-      y: 'lo que queda de norte a sur después de restar',
+      x: 'lo que sobra al restar este y oeste',
+      y: 'lo que sobra al restar norte y sur',
       N: 'el norte', S: 'el sur', E: 'el este', O: 'el oeste',
       n: 'la cantidad de discos de la torre',
       T: 'T(n): los movimientos mínimos de una torre de n discos',
@@ -1161,7 +1166,7 @@
     // Laboratorio: la ruta en la maqueta (3D), el paseo de cuatro tramos que puede volver a la salida, la mudanza paso a paso y pasar dos números.
     laboratorio: [mesaRutas3d, mesaPaseo, mesaMudanza, mesaDos],
     historia: {
-      texto: 'Los navegantes calculaban su posición «por estima»: anotaban el rumbo con la brújula y la rapidez con una cuerda llamada corredera, y corregían por las corrientes. Con eso sabían dónde estaban sin ver la costa. Sumar cuadras en un plano es una versión sencilla del mismo problema: un recorrido largo puede terminar cerca de la salida.',
+      texto: 'Los navegantes calculaban su posición «por estima»: anotaban el rumbo con la brújula y la rapidez con un instrumento llamado corredera, y corregían por las corrientes. Con eso sabían dónde estaban sin ver la costa. Sumar cuadras en un plano es una versión sencilla del mismo problema: un recorrido largo puede terminar cerca de la salida.',
       pregunta: '¿Por qué un viaje largo puede acabar cerca de casa?',
       fuente: { titulo: 'Navigational Arts · Whipple Museum, Cambridge', url: 'https://www.whipplemuseum.cam.ac.uk/explore-whipple-collections/astronomy-and-empire/navigational-arts' },
     },

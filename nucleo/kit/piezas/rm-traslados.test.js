@@ -109,6 +109,7 @@ test('las cartas: el total no cambia al pasar, y lo que dice el dibujo es la sum
   for (const { donde, datos } of TODAS) if (datos.escena === 'cartas' && datos.ana) for (const v of datos.versiones || [{}]) {
     const d = Object.assign({}, datos, v), s = P.dibujar(Object.assign({}, d, { versiones: undefined }), {});
     const pasa = d.pasa || [], a = [...s.matchAll(/(Ana|Beto) suma (\d+)</g)].map(m => +m[2]), sum = xs => xs.reduce((x, y) => x + y, 0);
-    assert.deepEqual(a, [sum(d.ana) - sum(pasa), sum(d.beto) + sum(pasa)], donde);
+    // Con verSumas: false (auditoría, 23 dic) el dibujo no escribe ninguna suma: sumar es parte del ejercicio.
+    assert.deepEqual(a, d.verSumas === false ? [] : [sum(d.ana) - sum(pasa), sum(d.beto) + sum(pasa)], donde);
   }
 });

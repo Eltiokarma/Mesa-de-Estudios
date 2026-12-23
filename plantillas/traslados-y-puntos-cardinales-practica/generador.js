@@ -179,7 +179,7 @@
       const p = rng.entero(5, 22), m = 2 * rng.entero(1, 6), D = 2 * p - m, b = rng.entero(10, 40), a = b + D;
       if (D < 4 || D === m) return null;
       return { _datos: { tipo, a, b, m }, enunciado: [`${g.a} tiene ${a} ${g.u} y ${g.b} tiene ${b}.`], pregunta: [`¿${cu} ${g.u} pasan ${g.de} para que ${dseg} tenga ${m} más que ${dela}?`], datos: [PASA], respuesta: { valor: p },
-        alternativas: armar({ correcta: p, rng, texto: T, errores: rng.barajar([h('RMT-TRS-12', D / 2, `Con eso quedan iguales. Falta que ${dseg} tenga ${m} más.`), h('RMT-TRS-8', D + m, 'Es todo lo que debe cambiar la diferencia. Se pasa la mitad.'), h('RMT-TRS-12', D / 2 + m, `Iguala y después pasa ${m} más, pero esos ${m} abren una diferencia de ${2 * m}.`), h('RMT-TRS-12', Math.abs(D - m) / 2, `Resta ${m} en vez de sumarlos: así ${dela} sigue con más.`)]) }),
+        alternativas: armar({ correcta: p, rng, texto: T, errores: rng.barajar([h('RMT-TRS-12', D / 2, `Con eso quedan iguales. Falta que ${dseg} tenga ${m} más.`), h('RMT-TRS-8', D + m, 'Es todo lo que debe cambiar la diferencia. Se pasa la mitad.'), h('RMT-TRS-12', D / 2 + m, `Iguala y después pasa ${m} más, pero esos ${m} abren una diferencia de ${2 * m}.`), h('RMT-TRS-12', Math.abs(D - m) / 2, `Resta ${D} y ${m} en vez de sumarlos. La diferencia tiene que cambiar ${D + m}, no ${Math.abs(D - m)}.`)]) }),
         solucion: [[`La diferencia es ${a} − ${b} = ${D}. Tiene que bajar a 0 y abrirse ${m} al otro lado: cambia ${D + m}.`], [`Pasa la mitad: ${D + m} ÷ 2 = `, v('r', T(p)), '.']] };
     }
     if (tipo === 'intercambio') {

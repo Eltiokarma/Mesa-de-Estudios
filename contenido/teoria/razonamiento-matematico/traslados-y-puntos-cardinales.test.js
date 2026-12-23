@@ -80,7 +80,7 @@ test('45 ejemplos: 15 por idea, 5 por nivel, y cada respuesta sale de la cuenta 
         tiempo: () => `${buscar(c.n).min * c.s} segundos`, max: () => { let n = 1; while (buscar(n + 1).min <= c.tope) n++; return `${n} discos`; }, mas: () => mv(buscar(c.n).min - buscar(c.n - 1).min), dos: () => mv(buscar(c.n).min + buscar(c.m).min) }[c.tipo]();
     }
     const s = /^S\//.test(c.respuesta) ? k => `S/ ${k}` : c.a ? String : k => `${k} puntos`, ig = (a, b) => a === b;
-    return { igualar: () => s(pasar(c.sa, c.sb, ig)), queda: () => s(Math.abs(c.sa - c.p - (c.sb + c.p))), habia: () => { for (let D = 0; ; D++) if (100 + D - c.p === 100 + c.p) return s(D); }, meta: () => s(pasar(c.sa, c.sb, (a, b) => b - a === c.m)),
+    return { igualar: () => s(pasar(c.sa, c.sb, ig)), queda: () => s(Math.abs(c.sa - c.p - (c.sb + c.p))), quedaDos: () => { let x = c.sa, y = c.sb; for (let i = 0; i < c.p; i++) { x--; y++; } for (let i = 0; i < c.q; i++) { x++; y--; } return s(Math.abs(x - y)); }, habia: () => { for (let D = 0; ; D++) if (100 + D - c.p === 100 + c.p) return s(D); }, meta: () => s(pasar(c.sa, c.sb, (a, b) => b - a === c.m)),
       sigue: () => s(pasar(c.sa, c.sb, (a, b) => a - b === c.m)), inicioAna: () => { let a = c.fin; for (let i = 0; i < c.p; i++) a++; return s(a); }, dos: () => s(pasar(c.sa, c.sb, ig) / 2), cuatro: () => s(pasar(c.sa, c.sb, ig) / 4),
       cambio: () => s(pasar(c.sa + c.b, c.sb - c.b, ig)), puede: () => (c.a.some(v => c.sa - v === c.sb + v) ? 'Sí' : 'No, la diferencia es impar') }[c.pide]();
   };
@@ -210,6 +210,49 @@ test('las mesas: lecturas con la cuenta aparte, retos posibles y ningún caso ig
   assert.ok(Math.max(...Teoria.grilla(mudanza.controles).map(v => v.n)) < 6);
   for (const m of [paseo, mudanza, dos]) for (const r of m.invitaciones) if (r.logrado.length < 2) assert.ok(Teoria.grilla(m.controles).some(v => r.logrado(v, [])), r.texto);
   assert.ok(!Teoria.grilla(dos.controles).some(v => v.p1 === 4), 'la carta de la predicción no está en la mesa');
+});
+
+// Auditoría (23 dic 2026).
+test('auditoría: la figura no hace la suma que el resuelto pide, cada incorrecta de Predice dice su cuenta y el texto no usa «neto»', () => {
+  // Con cartas y sin las sumas en Datos, la figura no las escribe ni las dibuja en barras.
+  for (const e of I3.ejemplos) {
+    if (!e.figura || !e.figura.datos.ana) continue;
+    const dan = e.datos.some(d => /suma \d/.test(d)), f = e.figura.datos;
+    assert.equal(f.verSumas !== false && f.barras !== false, dan, e.titulo);
+    if (!dan) assert.ok(!/suma \d/.test(require('../../../nucleo/kit/kit.js').piezas[e.figura.pieza].dibujar(f, e.figura.estado || {}).replace(/<title>.*?<\/title>|aria-label="[^"]*"/g, '')), e.titulo);
+  }
+  assert.equal(I3.ejemplos.filter(e => e.figura && e.figura.datos.verSumas === false).length, 2);
+  // «2 cuadras» sale de quitarle el tramo al oeste a la línea recta de los dos primeros: la explicación lo dice con su cuenta.
+  const dos = I1.predice.opciones.find(o => o.id === 'resta');
+  assert.equal(dos.texto, '2 cuadras'); assert.match(dos.siFuera, /5 − 3 = 2/);
+  // El plano girado: los Datos dicen de qué lado queda el este.
+  for (let s = 2; s < 60; s += 3) assert.ok(I1.ahoraTu.generar(s).datos.some(d => /el este queda a la derecha/.test(d)));
+  // La palabra de la unidad es «lo que queda»; «neto» no se presenta en ninguna parte.
+  const textos = [];
+  for (const m of U.laboratorio) { textos.push(m.consigna); for (const r of m.invitaciones) textos.push(r.texto, r.bien, r.pista || ''); }
+  for (const i of U.ideas) textos.push(plano(i.regla.texto), plano(i.juega.mision.texto), plano(i.juega.mision.bien));
+  assert.deepEqual(textos.filter(t => /\bnetos?\b/i.test(t)), []);
+  // La hormiga no hace la suma exacta (resumen de Müller y Wehner, 1988): el texto no dice «igual que tú».
+  assert.ok(!/igual que tú/.test(I1.mundo.parrafos.join(' ')));
+});
+
+// Lector en frío, ronda 1 (23 dic 2026).
+test('lector en frío: las manijas no tapan números, la consigna no contradice la figura y la voz de Mira vale en todos sus pasos', () => {
+  const Kit = require('../../../nucleo/kit/kit.js'), G = d => Kit.piezas['rm-traslados'].geometria(d);
+  // La carta que pasó: la manija va en su esquina, no sobre el número.
+  for (const p of [3, 5, 7, 9]) { const v = { p }, q = G(I3.juega.dibujo(v).datos).filas[1][3], m = I3.juega.arrastres[0].donde(v); assert.ok(Math.hypot(m.x - q.cx, m.y - q.cy) > 18, `carta ${p}`); assert.deepEqual(I3.juega.arrastres[0].mover(m, v), { p }); }
+  // La cima de la torre: la manija queda encima del último disco y, al soltarla donde está, no cambia nada. A la mitad también actúa.
+  for (const fase of ['inicio', 'grande', 'fin']) for (let n = 1; n <= 5; n++) {
+    const v = { n, fase }, g = G(I2.juega.dibujo(v).datos), a = I2.juega.arrastres[0], m = a.donde(v), k = fase === 'grande' ? n - 1 : n;
+    assert.ok(m.y <= g.piso - k * g.dh - 10 && m.y >= 0, `${fase} ${n}`);
+    assert.equal(Math.round(a.mover(m, v).n), n, `${fase} ${n}`);
+    assert.equal(Math.round(a.mover({ x: m.x, y: m.y - g.dh }, v).n), n + 1, `${fase} ${n}: un piso más arriba`);
+  }
+  assert.ok(!/tenía 30 puntos y Beto, 18\. Elige qué carta le pasa/.test(I3.juega.consigna)); assert.match(I3.juega.consigna, /^Antes,/);
+  assert.ok(!/oeste/.test(I1.mira.voz), 'el primer paso de Mira todavía no tiene tramo al oeste');
+  const h = Kit.piezas['rm-traslados'].dibujar({ escena: 'hormiga' }, {});
+  for (const r of ['hormiga', 'comida', 'nido', 'ida', 'vuelta']) assert.ok(h.includes(`>${r}<`), r);
+  assert.ok(I2.ejemplos.filter(e => /Ya hizo/.test(e.enunciado)).every(e => e.figura.datos.pie === 'La torre antes de empezar'));
 });
 
 // Mesa 3D «La ruta en la maqueta»: cada reto se logra con un caso resuelto a mano y no con el inicial.

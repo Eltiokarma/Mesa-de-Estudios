@@ -278,13 +278,15 @@
   function dibujarHormiga() {
     const P = [[40, 150], [70, 96], [116, 122], [136, 60], [184, 92], [206, 40], [262, 62]];
     let s = '<rect x="4" y="4" width="312" height="182" rx="10" fill="currentColor" fill-opacity="0.05"/>';
-    for (const [x, y] of [[90, 40], [250, 140], [170, 160], [290, 110], [30, 60]]) s += `<path d="M${x - 8} ${y}L${x} ${y - 4}L${x + 8} ${y}" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>`;
     s += `<path d="M${P.map(p => p.join(' ')).join('L')}" fill="none" stroke="var(--c-o)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
     s += T.flecha(256, 70, 54, 147, { color: 'i', grosor: 3 });
     s += `<ellipse cx="40" cy="154" rx="13" ry="7" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="2"/>`;
-    const a = P[P.length - 1];
-    s += `<g stroke="currentColor" stroke-width="1.5" stroke-linecap="round">${[-6, 0, 6].map(k => `<line x1="${n(a[0] + k)}" y1="${n(a[1])}" x2="${n(a[0] + k - 3)}" y2="${n(a[1] - 9)}"/><line x1="${n(a[0] + k)}" y1="${n(a[1])}" x2="${n(a[0] + k + 3)}" y2="${n(a[1] + 9)}"/>`).join('')}</g><circle cx="${a[0] - 8}" cy="${a[1]}" r="5" fill="currentColor"/><circle cx="${a[0]}" cy="${a[1]}" r="3.5" fill="currentColor"/><circle cx="${a[0] + 8}" cy="${a[1]}" r="4.5" fill="currentColor"/>`;
-    s += T.rotulo(40, 178, 'nido', { peso: 700, ancla: 'middle' }) + T.rotulo(262, 40, 'comida', { peso: 700, ancla: 'middle' }) + T.rotulo(64, 30, 'ida', { color: 'o', peso: 700 }) + T.rotulo(176, 132, 'vuelta', { color: 'i', peso: 700 });
+    // La comida, al final de la ida: unas migas. La hormiga va aparte, ya de vuelta sobre la línea recta (lector en frío, 23 dic:
+    // dibujada junto al rótulo «comida» se tomaba por la comida).
+    const a = P[P.length - 1], h = [175, 101];
+    s += [[-7, 2, 3], [0, -3, 3.5], [7, 3, 3], [2, 5, 2.5]].map(([dx, dy, r]) => `<circle cx="${a[0] + dx}" cy="${a[1] + dy}" r="${r}" fill="currentColor" fill-opacity="0.55"/>`).join('');
+    s += `<g stroke="currentColor" stroke-width="1.5" stroke-linecap="round">${[-6, 0, 6].map(k => `<line x1="${n(h[0] + k)}" y1="${n(h[1])}" x2="${n(h[0] + k - 3)}" y2="${n(h[1] - 9)}"/><line x1="${n(h[0] + k)}" y1="${n(h[1])}" x2="${n(h[0] + k + 3)}" y2="${n(h[1] + 9)}"/>`).join('')}</g><circle cx="${h[0] - 8}" cy="${h[1]}" r="5" fill="currentColor"/><circle cx="${h[0]}" cy="${h[1]}" r="3.5" fill="currentColor"/><circle cx="${h[0] + 8}" cy="${h[1]}" r="4.5" fill="currentColor"/>`;
+    s += T.rotulo(40, 178, 'nido', { peso: 700, ancla: 'middle' }) + T.rotulo(262, 40, 'comida', { peso: 700, ancla: 'middle' }) + T.rotulo(64, 30, 'ida', { color: 'o', peso: 700 }) + T.rotulo(100, 156, 'vuelta', { color: 'i', peso: 700 }) + T.rotulo(192, 119, 'hormiga', { peso: 700 });
     return T.svg(W, 190, `<g data-objeto="hormiga" data-prueba="si">${s}</g>`, { alt: alt({ escena: 'hormiga' }) });
   }
 
