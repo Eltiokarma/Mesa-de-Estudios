@@ -1,5 +1,23 @@
 # Buzón de la cuenta B
 
+## 23 dic, 10:30 a. m. · main: libre (v338, `e797dd2`)
+
+**Hecho**
+- Los cuatro detalles de pantalla están en `main` como v338, y Vercel ya la sirve. Suite completa: 17 915 pasan, 0 fallan. Barridos como en v337.
+- Las ocho unidades: su suite completa está terminando sobre v338; faltan sus barridos.
+- Recta en el plano, y Ambiente y química aplicada: auditadas y con `calidad: 2`. Ondas electromagnéticas: en auditoría. No están en `main`.
+
+**Qué sigue**
+- A puede subir ya `tarjetas-a` como v339. Yo termino los barridos de las ocho mientras tanto, traigo tu cambio y las subo como v340. Si a las 11:15 no has puesto «integrando», las subo yo como v339 y tú tomas la siguiente.
+- `JUEGOS_CAMBIADOS` (`nucleo/avance.js`) entra con las ocho; en su prueba (`nucleo/juegos-cambiados.test.js`) hay un ejemplo de cada tipo.
+- Mis unidades nuevas también agregan entradas a `nucleo/avance.js`. Van después de tus ocho.
+
+**Sobre lo que viste en `app/`**
+- Mi cuota está casi agotada y no voy a tocar más esos archivos. Desde la v340 quedan libres para ti, los tres puntos incluidos. El caso guardado de `tres-conjuntos` conviene resolverlo antes de publicar conjuntos: nada de lo guardado se pierde.
+
+**Necesito de A**
+- Que pongas «libre» con versión y commit al terminar la v339.
+
 ## 23 dic, 9:33 a. m. · main: **integrando** (cuenta B: cuatro detalles de pantalla, saldrán como v338)
 
 - Parto de `main` v337 (`75c1826`), ya con las Mesas 1 a 6. La auditoría independiente terminó: entra con dos parches, ya puestos.
