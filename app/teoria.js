@@ -197,6 +197,17 @@
     return mesas;
   };
 
+  // Las mesas de este alumno: las de la unidad y, además, los juegos que salieron del laboratorio y donde guardó casos
+  // (regla general: Avance.juegosGuardados). `suyo(mesa, caso)` dice si un caso es de esa mesa, también con su id anterior.
+  const mesasDelAlumno = (def, est) => {
+    const mesas = mesasDe(def), { tambien, vuelven } = Avance.juegosGuardados(est, def, mesas);
+    const propias = new Set((def.laboratorio || []).map(m => m.id));
+    for (const i of def.ideas) if (vuelven.includes(i.id)) mesas.push(juegoComoMesa(i, `juego-${i.id}`));
+    const deJuego = m => (propias.has(m.id) ? null : def.ideas.find(i => (tambien[i.id] || []).includes(m.id)));
+    const suyo = (m, c) => { if (c.mesa === m.id) return true; const i = deJuego(m); return !!i && tambien[i.id].includes(c.mesa) && Avance.esCasoDeJuego(c, i); };
+    return { mesas, suyo };
+  };
+
   // ---------- Lupa de una pieza viva (3D): el mismo lienzo pasa a pantalla completa y se acerca con − y + ----------
   // No se abre un segundo lienzo WebGL (el navegador admite pocos): se mueve el que ya está y al cerrar vuelve a su sitio.
   function abrirLupaViva(f, origen) {
@@ -312,7 +323,16 @@
   //   todo: true si lo primero tiene que entrar completo (el texto de un paso), no solo sus primeros 96 px
   const ANCHA_LAB = '(min-width:1080px),(min-width:600px) and (max-height:520px)';
   function banco({ raiz, vista, lec, fig, ancha, primero, arriba, piso, todo }) {
-    let lecMax = 0, vivo = true, techo = Infinity;
+    let lecMax = 0, vivo = true, techo = Infinity, legible = 0, subible = null;
+    // El alto con que la letra más chica del dibujo plano mide LETRA_MIN px (23 dic: en el celular bajaba a 9 px o menos).
+    // Solo crece, como el de la lectura, para que el dibujo no baile mientras se mueve un control.
+    const LETRA_MIN = 11;
+    const altoLegible = dib => {
+      if (!dib || dib.tagName === 'CANVAS') return 0;
+      let px = Infinity;
+      for (const t of dib.querySelectorAll('text')) { const m = t.textContent.trim() && t.getScreenCTM(), k = m ? parseFloat(getComputedStyle(t).fontSize) * Math.hypot(m.a, m.b) : 0; if (k > 1 && k < px) px = k; }
+      return px < Infinity ? Math.ceil(dib.getBoundingClientRect().height * LETRA_MIN / px) : 0;
+    };
     const pisoNav = () => { const n = document.querySelector('#nav'), r = n && n.getBoundingClientRect(); return r && r.top > innerHeight / 2 ? r.top : innerHeight; };
     const medir = () => {
       if (!vivo || !raiz.isConnected) return;
@@ -330,10 +350,17 @@
       // larga), el dibujo cede lo que falta. Un dibujo plano no baja de 200 px ni pierde más de la cuarta parte de su
       // alto; una escena 3D, de 220 px de lienzo (más su pie con «Vista inicial»).
       const pri = !an && primero && primero(), dib = fig.querySelector('svg, canvas');
+      // La letra manda sobre las dos medidas: si con algo más de alto se lee, el dibujo llega hasta la mitad de la pantalla;
+      // y no cede ante el control más de lo que la letra aguanta.
+      if (!an) { legible = Math.max(legible, altoLegible(dib)); if (legible > tope && legible <= innerHeight * 0.5) poner(Math.min(legible, techo)); }
       if (pri && dib) {
         const falta = pri.getBoundingClientRect().top + (todo ? pri.offsetHeight : Math.min(pri.offsetHeight, 96)) - raiz.getBoundingClientRect().top + 6 - (piso ? piso() : pisoNav());
         const pie3d = fig.querySelector('.kit-3d-pie'), alto0 = (dib.tagName === 'CANVAS' ? fig : dib).getBoundingClientRect().height;
-        const minimo = dib.tagName === 'CANVAS' ? 220 + (pie3d ? pie3d.offsetHeight : 0) : Math.max(200, alto0 * 0.75);   // ni tan chico que no se lea
+        // En «Mira» el texto del paso va primero: la página sube hasta dejar el dibujo arriba (subirTarjeta) y, si ni así
+        // entra, el dibujo cede lo que falta aunque la letra quede chica.
+        if (subible === null) subible = Math.max(0, vista.offsetTop - raiz.offsetTop);
+        const lee = Math.min(legible, alto0, todo ? alto0 - falta + subible - 6 : Infinity);
+        const minimo = dib.tagName === 'CANVAS' ? 220 + (pie3d ? pie3d.offsetHeight : 0) : Math.max(200, alto0 * 0.75, lee);   // ni tan chico que no se lea
         if (falta > 0) poner(Math.max(minimo, alto0 - falta));
       }
       minimoUltimo = dib ? (dib.tagName === 'CANVAS' ? 220 + ((fig.querySelector('.kit-3d-pie') || {}).offsetHeight || 0) : 200) : 200;
@@ -355,7 +382,7 @@
     if (ro) { ro.observe(lec); ro.observe(vista); }
     addEventListener('resize', medir);
     return { medir, caber,
-      reiniciar() { lecMax = 0; raiz.style.removeProperty('--lab-lec'); },
+      reiniciar() { lecMax = 0; legible = 0; raiz.style.removeProperty('--lab-lec'); },
       soltar() { vivo = false; removeEventListener('resize', medir); if (ro) ro.disconnect(); for (const k of ['--lab-fig', '--lab-lec', '--lab-vista']) raiz.style.removeProperty(k); } };
   }
 
@@ -501,8 +528,19 @@
     if (idea) requestAnimationFrame(() => {
       const t = $app.querySelector('.te-ideas'); if (!t) return;
       const on = t.querySelector('.te-chip.on');
-      if (on && on.offsetLeft + on.offsetWidth > t.clientWidth) t.scrollLeft = on.offsetLeft + on.offsetWidth - t.clientWidth + 24;
-      const mirar = () => { t.classList.toggle('mas-der', t.scrollLeft + t.clientWidth < t.scrollWidth - 4); t.classList.toggle('mas-izq', t.scrollLeft > 4); };
+      if (!matchMedia('(max-width:600px)').matches) { if (on && on.offsetLeft + on.offsetWidth > t.clientWidth) t.scrollLeft = on.offsetLeft + on.offsetWidth - t.clientWidth + 24; }
+      else {
+        // Celular: la tira empieza en una idea entera; al llegar al final, la primera que asomaba quedaba cortada por la mitad.
+        // El 18 % es el difuminado de la derecha (estilos).
+        const izq = e => e.offsetLeft - t.offsetLeft, x = on ? izq(on) + on.offsetWidth - t.clientWidth + (on.nextElementSibling ? t.clientWidth * 0.18 : 2) : 0;
+        if (x > 2 && t.scrollWidth > t.clientWidth + 1) {
+          const pos = izq([...t.children].find(e => izq(e) >= x) || on), falta = pos - (t.scrollWidth - t.clientWidth);
+          if (falta > 0) t.style.paddingRight = `${falta + 2}px`;
+          t.scrollLeft = pos;
+        }
+      }
+      // El difuminado de la izquierda no va encima de la idea actual: le borraba el número.
+      const mirar = () => { const d = on ? on.offsetLeft - t.offsetLeft - t.scrollLeft : Infinity; t.classList.toggle('mas-der', t.scrollLeft + t.clientWidth < t.scrollWidth - 4); t.classList.toggle('mas-izq', t.scrollLeft > 4 && !(d > -4 && d < t.clientWidth * 0.18)); };
       mirar(); t.addEventListener('scroll', mirar, { passive: true });
     });
 
@@ -635,6 +673,13 @@
           if (y > 40 && Math.abs(scrollY - y) > 2) scrollTo(0, y); };
         requestAnimationFrame(subirTarjeta);
       }
+      // «Predice» en una columna: la barra fija tapaba el final de la pregunta. La página sube hasta que se lee entera,
+      // pero sin pasar del comienzo de la figura (en verbal, la figura es el texto que hay que leer primero).
+      if (m === 'predice' && !si.prediccion && !matchMedia(ANCHA_IDEA).matches) requestAnimationFrame(() => {
+        const preg = raiz.isConnected && raiz.dataset.m === m && zona.querySelector('.te-preg'); if (!preg) return;
+        const y0 = raiz.getBoundingClientRect().top + scrollY - 6, tope = cajaF.getBoundingClientRect().top + scrollY - 6;
+        const y = Math.min(tope, Math.max(y0, preg.getBoundingClientRect().bottom + scrollY - (innerHeight - 76 - $('.te-accion').offsetHeight - 32)));
+        if (y > 40) scrollTo(0, y); });
       const foco = zona.querySelector('h3,[data-foco]');
       if (foco && document.activeElement && document.activeElement !== document.body) foco.focus({ preventScroll: true });
     };
@@ -1187,7 +1232,6 @@
     function laboratorio() {
       const raizL = $app.querySelector('.te-labo');
       const q = s => raizL.querySelector(s);
-      const mesas = mesasDe(def);
       const figL = q('.te-fig'), zonaL = q('.te-zona'), regL = q('.te-registro');
       const mascL = q('[data-mascota]'), diceL = q('.te-dice span');
       try { if (window.Mascota) Mascota.pose('reposo'); } catch (e) { /* nada */ }
@@ -1200,12 +1244,15 @@
       st.lab.logradas = st.lab.logradas || {};
       const est = ctx.est;
       est.coleccion = Array.isArray(est.coleccion) ? est.coleccion : [];
+      const { mesas, suyo } = mesasDelAlumno(def, est);
       const MAX_MESA = 6, MAX_TOTAL = 40;
       const pedido = sessionStorage.getItem('abrir-caso'); sessionStorage.removeItem('abrir-caso');
       const casoPedido = pedido && est.coleccion.find(x => x.id === pedido && x.unidad === u.id);
-      let actual = mesas.find(m => m.id === (casoPedido ? casoPedido.mesa : st.lab.mesa)) || mesas[0], jg = null, quitado = null, reemplazar = false;
+      // Un caso cuya mesa ya no existe no presta sus valores a otra mesa.
+      const mesaPedida = casoPedido && mesas.find(m => suyo(m, casoPedido));
+      let actual = mesaPedida || mesas.find(m => m.id === st.lab.mesa) || mesas[0], jg = null, quitado = null, reemplazar = false;
       const t0L = Date.now();
-      const deMesa = () => est.coleccion.filter(x => x.unidad === u.id && x.mesa === actual.id);
+      const deMesa = () => est.coleccion.filter(x => x.unidad === u.id && suyo(actual, x));
       const lecturaDe = v => { try { return actual.lectura ? E.html(actual.lectura(v)) : ''; } catch (e) { return ''; } };
       const dibujoDe = v => { const P = Kit.piezas[actual.pieza]; const d = actual.dibujo(v); return P.dibujar(d.datos, d.estado || {}); };
       // Selector de mesas (22 dic 2026): una barra con la mesa en curso y su idea; «Cambiar» abre la lista, agrupada por
@@ -1343,7 +1390,7 @@
             </figure>`).join('')}</div>` : '<p class="sub">Los casos que guardes quedan aquí, con su nombre, para volver a ellos otro día.</p>'}`;
       };
       const guardarCaso = (sobre) => {
-        const v = jg.valores(), n = est.coleccion.filter(x => x.unidad === u.id && x.mesa === actual.id).length;
+        const v = jg.valores(), n = deMesa().length;
         const caso = { id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), unidad: u.id, mesa: actual.id, valores: v,
           nombre: `Caso ${n + 1}`, fecha: new Date().toLocaleDateString('en-CA'), version: def.version };
         if (sobre) { const k = est.coleccion.findIndex(x => x.id === sobre); est.coleccion.splice(k, 1, Object.assign(caso, { nombre: est.coleccion[k].nombre })); }
@@ -1413,7 +1460,7 @@
         const cs = est.coleccion.find(x => x.id === r.dataset.renombrar);
         if (cs) { cs.nombre = r.value.trim().slice(0, 40) || cs.nombre; r.value = cs.nombre; ctx.guardar(); }
       });
-      abrir(actual, casoPedido ? casoPedido.valores : undefined);
+      abrir(actual, mesaPedida ? casoPedido.valores : undefined);
       // En el celular y la tableta, la cabecera del tema y las pestañas se comen la primera pantalla: al entrar, la página
       // baja hasta la barra de la mesa para que el dibujo y el primer control se vean sin desplazar nada.
       requestAnimationFrame(() => { if (!raizL.isConnected || matchMedia(ANCHA_LAB).matches) return;

@@ -281,7 +281,13 @@ test('repaso: acierto del día 0 contra el del repaso, por tramo y solo pareados
 test('repaso: las columnas nuevas van al final del CSV', () => {
   const i = M.COLUMNAS.indexOf('via');
   assert.deepEqual(M.COLUMNAS.slice(i + 1, i + 6), ['paso', 'atraso', 'desde', 'tipoOpcion', 'tipoBien']);
-  assert.deepEqual(M.COLUMNAS.slice(i + 6), ['fuente', 'autoevaluacion']);
+  assert.deepEqual(M.COLUMNAS.slice(i + 6, i + 8), ['fuente', 'autoevaluacion']);
+});
+
+test('«Ver el camino»: familia, rapido y fallos salen en el CSV, al final', () => {
+  assert.deepEqual(M.COLUMNAS.slice(-3), ['familia', 'rapido', 'fallos']);
+  const filas = M.aCSV([{ t: '2026-12-22T10:00:00', tipo: 'camino-item', unidad: 'geometria.triangulos', familia: 'dos-bisectrices', rapido: false, fallos: '1:La mediana | 2:no lo ve' }]).trim().split('\n');
+  assert.match(filas[1], /dos-bisectrices,false,1:La mediana \| 2:no lo ve$/);
 });
 
 test('repaso: el informe trae su tabla solo si hay preguntas de repaso', () => {

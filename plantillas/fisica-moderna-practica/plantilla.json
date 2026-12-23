@@ -1,0 +1,23 @@
+{
+  "id": "fisica-moderna-practica",
+  "titulo": "Física moderna",
+  "formato": "predicciones",
+  "unidades": [
+    "fisica.fisica-moderna"
+  ],
+  "temas": [
+    "Efecto fotoeléctrico",
+    "Fotones: potencia e intensidad",
+    "Radiación del cuerpo negro y Planck",
+    "Rayos X",
+    "Láser",
+    "Relatividad especial (solo San Marcos)",
+    "Principio de incertidumbre"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

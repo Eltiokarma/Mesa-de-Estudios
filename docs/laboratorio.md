@@ -7,7 +7,7 @@
 La pantalla es un banco de trabajo con tres zonas, en este orden de atención:
 
 1. **Barra de la mesa** (`.lab-mesa`). Un renglón chico dice «Mesa 4 de 6 · Idea 3 · Rozamiento estático y cinético»; debajo, el nombre de la mesa con «Cambiar» y dos flechas para pasar a la mesa vecina. «Cambiar» abre la lista agrupada por idea (lo que pidió Gerson el 16 nov), pero cada mesa sale una sola vez: bajo su primera idea, con «también de las ideas 5 y 6» al lado. Una idea cuya mesa está bajo otra dice «Se juega en «…» (idea 2)», sin repetir el botón. El juego propio de una idea se llama «El juego de esta idea».
-2. **La vista** (`.lab-vista`): el dibujo y, pegada debajo, su lectura. Queda fija mientras se mueven los controles: a la izquierda en pantalla ancha, arriba en celular y tableta. El alto máximo del dibujo (`--lab-fig`) lo calcula `medirVista()` para que dibujo, lectura y controles entren juntos; el alto reservado para la lectura solo crece, así el dibujo no baila al deslizar. Las escenas 3D leen ese mismo tope (`nucleo/kit/vivo3d.js`).
+2. **La vista** (`.lab-vista`): el dibujo y, pegada debajo, su lectura. Queda fija mientras se mueven los controles: a la izquierda en pantalla ancha, arriba en celular y tableta. El alto máximo del dibujo (`--lab-fig`) lo calcula `medirVista()` para que dibujo, lectura y controles entren juntos; el alto reservado para la lectura solo crece, así el dibujo no baila al deslizar. Las escenas 3D leen ese mismo tope (`nucleo/kit/vivo3d.js`). En una columna la letra manda (23 dic): el alto parte en 42 % de la pantalla, sube hasta la mitad si con eso la letra más chica llega a 11 px, y no cede ante el control más de lo que la letra aguanta. La cuenta está en `banco()` de `app/teoria.js`; los `42dvh` de los estilos son solo el valor de arranque.
 3. **El panel** (`.lab-panel`): la consigna, el aviso de arrastre, los controles, la leyenda de símbolos, el reto y, al final, «Guardar este caso» (el único botón principal) con «Volver al inicio» al lado. Los casos guardados y la mascota van debajo del banco.
 
 Reglas del molde:
@@ -118,3 +118,11 @@ En el celular, «Juega» empieza con la consigna y la misión (hay que leerlas a
 ## Las otras pestañas
 
 La auditoría de Ideas, Ejemplos, Glosario y los ejercicios, con lo que se arregló y las propuestas para Gerson, está en `docs/pantallas.md`.
+
+## Lo guardado en un juego que salió del laboratorio (22 dic)
+
+Cuando una mesa nueva ocupa una idea, el juego de esa idea sale del laboratorio. Si el alumno guardó casos ahí, el juego le vuelve a aparecer, solo a él, con sus casos; los demás ven el laboratorio de siempre. Vale para cualquier unidad y no hay que escribir nada al agregar una mesa.
+
+- El juego de una idea se guarda como `<idea>` o como `juego-<idea>`: los dos ids cuentan como el mismo juego, también con `laboratorioJuegos: 'id-de-idea'`. Si una mesa propia de la unidad usa ese id, el id es de la mesa.
+- No se reescribe lo guardado. La regla está en `Avance.juegosGuardados` (`nucleo/avance.js`) y `mesasDelAlumno` (`app/teoria.js`); la prueba, en `nucleo/juegos-guardados.test.js`.
+- Los juegos no traen retos. Una mesa **propia** que sale (con su id y sus retos) sí necesita su línea de `mesaRetirada` en `nucleo/avance.js`, y solo pasan los retos que en la mesa nueva valen lo mismo.

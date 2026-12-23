@@ -5,7 +5,8 @@
     {
       "id": "p1",
       "nivel": "básico",
-      "enunciado": "Halla el perímetro del triángulo de vértices A(−1; −1), B(5; −1) y C(5; 7).",
+      "unidades": ["geometria.geometria-analitica"],
+      "enunciado": "Halla el perímetro del triángulo de vértices A(−1; −1), B(5; −1) y C(5; 7). Datos: La distancia es la raíz de la suma de los cuadrados de los dos avances.",
       "respuesta": "24 u.",
       "pasos": [
         "AB es horizontal: d(A, B) = 5 − (−1) = 6.",
@@ -60,7 +61,8 @@
     {
       "id": "p2",
       "nivel": "básico",
-      "enunciado": "M(2; −1) es el punto medio del segmento AB y A(−3; 4). Halla las coordenadas de B.",
+      "unidades": ["geometria.geometria-analitica"],
+      "enunciado": "M(2; −1) es el punto medio del segmento AB y A(−3; 4). Halla las coordenadas de B. Datos: El punto medio tiene por coordenadas los promedios de las de los extremos.",
       "respuesta": "B(7; −6).",
       "pasos": [
         "El punto medio es el promedio: (−3 + x)/2 = 2 y (4 + y)/2 = −1.",
@@ -75,7 +77,8 @@
     {
       "id": "p3",
       "nivel": "intermedio",
-      "enunciado": "El punto P está en el segmento AB, con A(−4; 1) y B(6; 6), y cumple AP : PB = 2 : 3. Halla P.",
+      "unidades": ["geometria.geometria-analitica"],
+      "enunciado": "El punto P está en el segmento AB, con A(−4; 1) y B(6; 6), y cumple AP : PB = 2 : 3. Halla P. Datos: La razón AP : PB compara los tramos en ese orden, desde A.",
       "respuesta": "P(0; 3).",
       "pasos": [
         "AP : PB = 2 : 3 parte el segmento en 2 + 3 = 5 partes iguales; P está a 2 de esas 5 partes desde A.",
@@ -127,6 +130,7 @@
     {
       "id": "p4",
       "nivel": "básico",
+      "unidades": ["trigonometria.recta-en-el-plano"],
       "enunciado": "Una recta pasa por A(−1; −2) y B(2; 1). Halla su pendiente y su ángulo de inclinación.",
       "respuesta": "m = 1; el ángulo de inclinación es 45°.",
       "pasos": [
@@ -170,7 +174,8 @@
     {
       "id": "p5",
       "nivel": "intermedio",
-      "enunciado": "Halla la ecuación general de la recta que pasa por A(−2; 3) y B(4; −1), y los puntos donde corta a los ejes.",
+      "unidades": ["trigonometria.recta-en-el-plano", "geometria.geometria-analitica"],
+      "enunciado": "Halla la ecuación general de la recta que pasa por A(−2; 3) y B(4; −1), y los puntos donde corta a los ejes. Datos: La pendiente es lo que cambia y entre lo que cambia x. En el eje x, y = 0; en el eje y, x = 0.",
       "respuesta": "2x + 3y − 5 = 0. Corta al eje x en (5/2; 0) y al eje y en (0; 5/3).",
       "pasos": [
         "m = (−1 − 3)/(4 − (−2)) = −4/6 = −2/3.",
@@ -222,6 +227,7 @@
     {
       "id": "p6",
       "nivel": "intermedio",
+      "unidades": ["trigonometria.recta-en-el-plano"],
       "enunciado": "Halla la ecuación de la recta que pasa por P(3; −1) y es perpendicular a L: 2x − 3y + 6 = 0.",
       "respuesta": "3x + 2y − 7 = 0.",
       "pasos": [
@@ -274,6 +280,7 @@
     {
       "id": "p7",
       "nivel": "intermedio",
+      "unidades": ["trigonometria.recta-en-el-plano"],
       "enunciado": "¿Para qué valor de k la recta kx + 2y − 1 = 0 es perpendicular a 3x − y + 4 = 0?",
       "respuesta": "k = 2/3.",
       "pasos": [
@@ -289,7 +296,8 @@
     {
       "id": "p8",
       "nivel": "intermedio",
-      "enunciado": "Calcula la distancia del punto P(4; 1) a la recta L: x − 2y + 3 = 0.",
+      "unidades": ["trigonometria.recta-en-el-plano", "geometria.geometria-analitica"],
+      "enunciado": "Calcula la distancia del punto P(4; 1) a la recta L: x − 2y + 3 = 0. Datos: Distancia de (x; y) a Ax + By + C = 0: |Ax + By + C| entre √(A² + B²).",
       "respuesta": "√5 u.",
       "pasos": [
         "d = |Ax₀ + By₀ + C|/√(A² + B²) = |4 − 2 + 3|/√(1 + 4) = 5/√5.",
@@ -341,7 +349,8 @@
     {
       "id": "p9",
       "nivel": "intermedio",
-      "enunciado": "Halla el área del cuadrilátero de vértices A(−2; −1), B(4; −2), C(5; 3) y D(−1; 4).",
+      "unidades": ["geometria.geometria-analitica"],
+      "enunciado": "Halla el área del cuadrilátero de vértices A(−2; −1), B(4; −2), C(5; 3) y D(−1; 4). Datos: El área de un polígono se halla sumando triángulos, o encerrándolo en un rectángulo y restando lo que sobra.",
       "respuesta": "31 u².",
       "pasos": [
         "Escribe los vértices en orden, recorriendo el borde (A, B, C, D), y repite A al final.",
@@ -385,7 +394,8 @@
     {
       "id": "p10",
       "nivel": "avanzado",
-      "enunciado": "Halla la ecuación de la circunferencia que tiene como diámetro el segmento de extremos A(−1; 2) y B(5; −6).",
+      "unidades": ["geometria.geometria-analitica"],
+      "enunciado": "Halla la ecuación de la circunferencia que tiene como diámetro el segmento de extremos A(−1; 2) y B(5; −6). Datos: El punto medio tiene por coordenadas los promedios de las de los extremos. Centro (h; k) y radio r: (x − h)² + (y − k)² = r².",
       "respuesta": "(x − 2)² + (y + 2)² = 25, o sea x² + y² − 4x + 4y − 17 = 0.",
       "pasos": [
         "El centro es el punto medio del diámetro: ((−1 + 5)/2; (2 − 6)/2) = (2; −2).",

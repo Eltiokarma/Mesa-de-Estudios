@@ -5,7 +5,8 @@
     {
       "id": "p1",
       "nivel": "básico",
-      "enunciado": "Halla el centro y el radio de la circunferencia x² + y² + 10x − 4y + 13 = 0.",
+      "unidades": ["trigonometria.conicas", "geometria.geometria-analitica"],
+      "enunciado": "Halla el centro y el radio de la circunferencia x² + y² + 10x − 4y + 13 = 0. Datos: Centro (h; k) y radio r: (x − h)² + (y − k)² = r².",
       "respuesta": "Centro (−5; 2) y radio 4.",
       "pasos": [
         "Agrupa: (x² + 10x) + (y² − 4y) = −13.",
@@ -46,7 +47,8 @@
     {
       "id": "p2",
       "nivel": "básico",
-      "enunciado": "Para la parábola (x + 1)² = 12(y − 3), halla el vértice, el foco, la directriz y la longitud del lado recto.",
+      "unidades": ["trigonometria.conicas", "geometria.geometria-analitica"],
+      "enunciado": "Para la parábola (x + 1)² = 12(y − 3), halla el vértice, el foco, la directriz y la longitud del lado recto. Datos: Vértice en (h; k): (x − h)² = 4p(y − k) si abre hacia arriba, (y − k)² = 4p(x − h) si abre a la derecha; p va del vértice al foco. La directriz está a p del vértice, del otro lado. El lado recto mide 4p.",
       "respuesta": "V(−1; 3), F(−1; 6), directriz y = 0 y LR = 12.",
       "pasos": [
         "La variable al cuadrado es x: el eje de la parábola es vertical. Vértice (−1; 3).",
@@ -123,7 +125,8 @@
     {
       "id": "p3",
       "nivel": "básico",
-      "enunciado": "Halla la ecuación de la parábola cuyo foco es F(−3; 0) y cuya directriz es la recta x = 3.",
+      "unidades": ["trigonometria.conicas", "geometria.geometria-analitica"],
+      "enunciado": "Halla la ecuación de la parábola cuyo foco es F(−3; 0) y cuya directriz es la recta x = 3. Datos: Vértice en (h; k): (x − h)² = 4p(y − k) si abre hacia arriba, (y − k)² = 4p(x − h) si abre a la derecha; p va del vértice al foco. La directriz está a p del vértice, del otro lado.",
       "respuesta": "y² = −12x.",
       "pasos": [
         "El vértice está en el medio del foco y la directriz: V(0; 0).",
@@ -174,6 +177,7 @@
     {
       "id": "p4",
       "nivel": "básico",
+      "unidades": ["trigonometria.conicas"],
       "enunciado": "En la elipse x²/169 + y²/144 = 1, halla los focos, la excentricidad y el lado recto.",
       "respuesta": "Focos (±5; 0), e = 5/13 y LR = 288/13.",
       "pasos": [
@@ -294,7 +298,8 @@
     {
       "id": "p5",
       "nivel": "intermedio",
-      "enunciado": "Una elipse tiene centro en el origen, focos (±6; 0) y eje mayor de longitud 20. Halla su ecuación y su excentricidad.",
+      "unidades": ["trigonometria.conicas", "geometria.geometria-analitica"],
+      "enunciado": "Una elipse tiene centro en el origen, focos (±6; 0) y eje mayor de longitud 20. Halla su ecuación y su excentricidad. Datos: En la elipse, c² = a² − b²; a es el semieje mayor, c va del centro a un foco y la excentricidad es c/a.",
       "respuesta": "x²/100 + y²/64 = 1 y e = 3/5.",
       "pasos": [
         "El eje mayor mide 2a = 20, así que a = 10; la distancia del centro a un foco es c = 6.",
@@ -379,7 +384,8 @@
     {
       "id": "p6",
       "nivel": "intermedio",
-      "enunciado": "En la elipse (x − 1)²/16 + (y − 2)²/25 = 1, halla los vértices, los focos y la excentricidad.",
+      "unidades": ["trigonometria.conicas", "geometria.geometria-analitica"],
+      "enunciado": "En la elipse (x − 1)²/16 + (y − 2)²/25 = 1, halla los vértices, los focos y la excentricidad. Datos: En la elipse, c² = a² − b²; a es el semieje mayor, c va del centro a un foco y la excentricidad es c/a. Con centro (h; k), en lugar de x va x − h y en lugar de y va y − k.",
       "respuesta": "Vértices (1; 7) y (1; −3); focos (1; 5) y (1; −1); e = 3/5.",
       "pasos": [
         "Centro (1; 2). El denominador mayor, 25, está bajo y: el eje mayor es vertical, con a = 5 y b = 4.",
@@ -464,6 +470,7 @@
     {
       "id": "p7",
       "nivel": "intermedio",
+      "unidades": ["trigonometria.conicas"],
       "enunciado": "En la hipérbola x²/144 − y²/25 = 1, halla los focos, la excentricidad y las asíntotas.",
       "respuesta": "Focos (±13; 0), e = 13/12 y asíntotas y = ±(5/12)x.",
       "pasos": [
@@ -566,6 +573,7 @@
     {
       "id": "p8",
       "nivel": "intermedio",
+      "unidades": ["trigonometria.conicas"],
       "enunciado": "En la hipérbola y²/9 − x²/16 = 1, halla los vértices, los focos y las asíntotas.",
       "respuesta": "Vértices (0; ±3), focos (0; ±5) y asíntotas y = ±(3/4)x.",
       "pasos": [
@@ -651,6 +659,7 @@
     {
       "id": "p9",
       "nivel": "avanzado",
+      "unidades": ["trigonometria.conicas"],
       "enunciado": "Identifica la cónica 9x² + 4y² − 18x + 16y − 11 = 0 y halla su centro, sus vértices y sus focos.",
       "respuesta": "Es una elipse de centro (1; −2), vértices (1; 1) y (1; −5), y focos (1; −2 + √5) y (1; −2 − √5).",
       "pasos": [
@@ -751,6 +760,7 @@
     {
       "id": "p10",
       "nivel": "avanzado",
+      "unidades": ["trigonometria.conicas"],
       "enunciado": "Identifica la cónica y² − 6y − 8x + 1 = 0 y halla su vértice, su foco y su directriz.",
       "respuesta": "Es una parábola con V(−1; 3), F(1; 3) y directriz x = −3.",
       "pasos": [

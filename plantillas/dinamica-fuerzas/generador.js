@@ -58,7 +58,17 @@
   const NOTABLES = 'Usa sen 37° = 3/5 y cos 37° = 4/5 (sen 53° = 4/5, cos 53° = 3/5)';
   let notables = NOTABLES;
 
-  function generar(semilla) {
+  // Qué tipos sirve a cada unidad del catálogo (auditoría de respuestas, 22 dic, S2: el simulacro de Estática sacaba el
+  // carrusel, la combi que acelera y el astronauta). generar(semilla, { unidad }) elige solo entre los tipos de esa
+  // unidad; sin unidad (o con una que no está aquí), entre todos, como antes.
+  const TIPOS_POR_UNIDAD = {
+    'fisica.dinamica': ['plataforma', 'motriz', 'peralte', 'astro', 'resorte', 'tabla'],
+    'fisica.estatica': ['escalera'],
+    'fisica.gravitacion': ['gravitatoria', 'astro'],
+  };
+  function generar(semilla, opciones) {
+    const unidad = typeof opciones === 'string' ? opciones : opciones && opciones.unidad;
+    const permitidos = TIPOS_POR_UNIDAD[unidad];
     const rng = Azar.crear('dinamica-fuerzas|' + semilla);
     const [tipo, sub] = rng.elegir([
       ['plataforma', 'omega'], ['plataforma', 'mu'], ['plataforma', 'radio'], ['plataforma', 'radio'],
@@ -68,7 +78,7 @@
       ['resorte', 'instante'], ['resorte', 'instante'], ['resorte', 'estiramiento'],
       ['tabla', 'rapidez'], ['tabla', 'rapidez'], ['tabla', 'distancia'],
       ['escalera', 'roce'], ['escalera', 'roce'], ['escalera', 'reaccion'], ['escalera', 'maximo'],
-      ['gravitatoria', 'nulo'], ['gravitatoria', 'nulo'], ['gravitatoria', 'neta']]);
+      ['gravitatoria', 'nulo'], ['gravitatoria', 'nulo'], ['gravitatoria', 'neta']].filter(x => !permitidos || permitidos.includes(x[0])));
     for (let intento = 0; intento < 5000; intento++) {
       const pr = CONSTRUIR[tipo](rng, semilla, sub);
       if (pr && pr.alternativas.length >= 4) return pr;
@@ -710,5 +720,5 @@
   }
 
   const CONSTRUIR = { plataforma, motriz, peralte, astro, resorte, tabla, escalera, gravitatoria };
-  return { id: 'dinamica-fuerzas', titulo: 'La plataforma que gira', generar };
+  return { id: 'dinamica-fuerzas', titulo: 'La plataforma que gira', generar, tiposPorUnidad: TIPOS_POR_UNIDAD };
 });

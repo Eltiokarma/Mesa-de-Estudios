@@ -1,0 +1,117 @@
+{
+  "titulo": "Estadística descriptiva: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Armado desde el generador del módulo con una semilla por problema (gen.generar(«papel-<idea>-<n>», { idea })), para que cada idea de la unidad tenga papel (tanda B1, 22 dic 2026).",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "En una biblioteca se anotó cuántos libros pidió cada lector. Las frecuencias de 0, 1, 2, 3 y 4 son 2, 4, 6, 8 y 5 lectores, en ese orden. ¿Qué porcentaje de los casos tiene exactamente 2? Datos: porcentaje = frecuencia ÷ total × 100. Alternativas: A) 76 %   B) 24 %   C) 48 %   D) 6 %",
+      "respuesta": "B) 24 %",
+      "pasos": [
+        "En total hay 2 + 4 + 6 + 8 + 5 = 25 lectores.",
+        "6 ÷ 25 × 100 = 24.",
+        "Respuesta: 24 %."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Un taller reparó 90 celulares. A los de pantalla rota les tocan 100° en un gráfico de sectores. ¿Cuántos son? Datos: ángulo del sector = frecuencia ÷ total × 360°. Alternativas: A) 90 celulares   B) 65 celulares   C) 100 celulares   D) 25 celulares   E) 50 celulares",
+      "respuesta": "D) 25 celulares",
+      "pasos": [
+        "La tajada es 100 ÷ 360 del total.",
+        "90 × 100 ÷ 360 = 25.",
+        "Respuesta: 25 celulares."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Un agricultor anotó cuántos sacos llenó cada día: 17, 17, 10, 18, 5, 17. ¿Cuál es la media? Datos: media = suma de los datos ÷ cuántos son. Alternativas: A) 14 sacos   B) 11,5 sacos   C) 12,5 sacos   D) 17 sacos",
+      "respuesta": "A) 14 sacos",
+      "pasos": [
+        "Los 6 datos suman 84.",
+        "84 ÷ 6 = 14.",
+        "Respuesta: 14 sacos."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Una nadadora anotó cuántas vueltas dio en cada práctica: 31, 14, 30, 18, 29, 21, 27. ¿Cuál es la mediana? Datos: mediana: el dato del centro, ya ordenados; con una cantidad par, la media de los dos del centro. Alternativas: A) 18 vueltas   B) 29 vueltas   C) 27 vueltas   D) 22,5 vueltas   E) 21 vueltas",
+      "respuesta": "C) 27 vueltas",
+      "pasos": [
+        "Ordenados: 14, 18, 21, 27, 29, 30, 31.",
+        "El dato del centro es el número 4: 27.",
+        "Respuesta: 27 vueltas."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Un grifo vendió 300 galones a S/ 15 y 500 galones a S/ 19. ¿A cuánto vendió, en promedio, cada galón? Datos: media ponderada = suma de (dato × peso) ÷ suma de los pesos. Alternativas: A) S/ 17   B) S/ 19   C) S/ 16,50   D) S/ 15   E) S/ 17,50",
+      "respuesta": "E) S/ 17,50",
+      "pasos": [
+        "300 × 15 + 500 × 19 = 14 000.",
+        "14 000 ÷ 800 = 17,5.",
+        "Respuesta: S/ 17,50."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "En un puesto de salud se anotó cuántas vacunas le faltan a cada niño. Las frecuencias de 0, 1, 2, 3 y 4 son 4, 11, 9, 8 y 6 niños, en ese orden. ¿En cuántos casos el número es a lo más 2? Datos: «A lo más k» incluye k y los menores; «al menos k», k y los mayores. Alternativas: A) 9 niños   B) 15 niños   C) 23 niños   D) 24 niños   E) 38 niños",
+      "respuesta": "D) 24 niños",
+      "pasos": [
+        "Se suman las filas de 0 a 2.",
+        "4 + 11 + 9 = 24.",
+        "Respuesta: 24 niños."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "intermedio",
+      "enunciado": "Las distancias de unas casas al colegio, en cuadras, son, ya en orden, 6, 10, 18, 22, 26, 30, 34, 42, 46. ¿Cuál es el tercer cuartil? Datos: El cuartil k está en el lugar k × (n + 1) ÷ 4 de los datos ordenados. Si el lugar cae entre dos datos, se avanza entre ellos la parte decimal. Alternativas: A) 38 cuadras   B) 14 cuadras   C) 34 cuadras   D) 42 cuadras   E) 26 cuadras",
+      "respuesta": "A) 38 cuadras",
+      "pasos": [
+        "El lugar es 3 × (9 + 1) ÷ 4 = 7,5: entre 34 y 42.",
+        "34 + 0,5 × 8 = 38.",
+        "Respuesta: 38 cuadras."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Una moto recorre 240 km a 40 km/h y regresa por la misma carretera a 120 km/h. ¿Cuál es su rapidez media en todo el viaje? Datos: rapidez media = distancia total ÷ tiempo total. tiempo = distancia ÷ rapidez. Alternativas: A) 30 km/h   B) 60 km/h   C) 100 km/h   D) 80 km/h   E) 40 km/h",
+      "respuesta": "B) 60 km/h",
+      "pasos": [
+        "Tarda 240 ÷ 40 = 6 h y 240 ÷ 120 = 2 h.",
+        "480 ÷ 8 = 60.",
+        "Respuesta: 60 km/h."
+      ]
+    },
+    {
+      "id": "p9",
+      "nivel": "avanzado",
+      "enunciado": "De los alumnos de una región se eligió una muestra y se midió su salto, en decímetros: 17, 19, 21, 16, 17. ¿Cuál es la varianza muestral? Datos: varianza muestral = suma de los cuadrados de las distancias a la media ÷ (n − 1). Alternativas: A) 2   B) 16   C) 4   D) 18   E) 3,2",
+      "respuesta": "C) 4",
+      "pasos": [
+        "La media es 18. Los cuadrados de las distancias suman 1 + 1 + 9 + 4 + 1 = 16.",
+        "16 ÷ 4 = 4.",
+        "Respuesta: 4."
+      ]
+    },
+    {
+      "id": "p10",
+      "nivel": "avanzado",
+      "enunciado": "La desviación estándar de unas medidas es 5 cm. Después, cada medida se multiplica por 5 y se le suma 15 cm. ¿Cuál es la nueva desviación estándar? Datos: La desviación estándar mide qué tan lejos de la media están los datos. Alternativas: A) 5 cm   B) 20 cm   C) 125 cm   D) 25 cm   E) 40 cm",
+      "respuesta": "D) 25 cm",
+      "pasos": [
+        "Sumar 15 mueve a todos los datos y a la media por igual: no cambia las distancias.",
+        "Multiplicar por 5 multiplica las distancias: 5 × 5 = 25.",
+        "Respuesta: 25 cm."
+      ]
+    }
+  ]
+}

@@ -44,10 +44,10 @@
       c.push({ id: `tubo${i}`, tipo: 'caja', en: [x / 2, 0.3, z / 2], tam: [3.7, 0.3, 0.3], ry: -a, mat: 'metal' },
         { id: `agua${i}`, tipo: 'cil', en: [x, 0.3 + n * ALTO / 2, z], tam: [1.8, n * ALTO, 1.8], mat: 'agua' },
         { id: `vaso${i}`, tipo: 'cil', en: [x, 0.3 + 5 * ALTO, z], tam: [2, 10 * ALTO, 2], mat: 'vidrio', opaco: 0.22 },
-        { id: `nivel${i}`, tipo: 'aro', en: [x, 0.3 + m * ALTO, z], tam: [2.1, 2.1, 2.1], color: 'c-d', oculto: !listo });
+        { id: `nivel${i}`, tipo: 'aro', en: [x, 0.3 + m * ALTO, z], tam: [2.1, 2.1, 2.1], color: 'c-f', oculto: !listo });
       r.push({ en: [x, 0.3 + 10 * ALTO + 0.6, z], texto: `${f(n, 1)} cm`, color: 'c-o' });
     });
-    r.push({ en: [0, 2.2, 0], texto: `x̄ = ${f(m)} cm`, color: 'c-d', oculto: !listo });
+    r.push({ en: [0, 2.2, 0], texto: `x̄ = ${f(m)} cm`, color: 'c-f', oculto: !listo });
     return { c, r, niveles, listo, vista: { giro: 20, inclinacion: 24 }, centro: [0, 3, 0], escala: 0.4,
       alt: `Cinco vasos iguales unidos por tubos, con ${xs.join(', ')} cm de agua. ${listo ? `El nivel quedó parejo en ${f(m)} cm, la media.` : 'El agua pasa de los más llenos a los más vacíos.'}` };
   }
@@ -59,14 +59,14 @@
     const en = (s, h, z) => [p - 5 + (s - p) * Math.cos(ang) - h * Math.sin(ang), y0 + (s - p) * Math.sin(ang) + h * Math.cos(ang), z];
     const c = [{ id: 'pasto', tipo: 'caja', en: [0, -0.2, 0], tam: [12, 0.4, 7], mat: 'pasto' },
       { id: 'tronco', tipo: 'cil', en: [-4.6, 1.3, -2.7], tam: [0.5, 2.6, 0.5], mat: 'maderaOsc' }, { id: 'copa', tipo: 'esf', en: [-4.6, 3.7, -2.7], tam: [2.3, 2.6, 1.6], mat: 'hoja' },
-      { id: 'apoyo', tipo: 'cuna', en: [p - 5, (y0 - 0.12) / 2, 0], tam: [1.7, y0 - 0.12, 2.6], color: 'c-d' },
+      { id: 'apoyo', tipo: 'cuna', en: [p - 5, (y0 - 0.12) / 2, 0], tam: [1.7, y0 - 0.12, 2.6], color: 'c-f' },
       { id: 'tabla', tipo: 'caja', en: en(5, 0, 0), tam: [10.6, 0.22, 3.4], rz: ang, mat: 'madera' }];
     const r = [];
     for (let s = 0; s <= 10; s++) c.push({ id: `marca${s}`, tipo: 'caja', en: en(s, 0.12, 0), tam: [0.06, 0.03, 3.4], rz: ang, mat: 'maderaOsc' });
     const vistos = {};
     xs.forEach((x, i) => { const k = vistos[x] = (vistos[x] || 0) + 1, n = cuenta(xs, x); c.push({ id: `costal${i}`, tipo: 'esf', en: en(x, 0.6, (k - (n + 1) / 2) * 1.08), tam: [0.95, 1, 1.05], rz: ang, mat: 'costal' });
       if (k === 1) r.push({ en: en(x, 1.7, 0), texto: n > 1 ? `${x} (${n} costales)` : `${x}`, color: 'c-o' }); });
-    r.push({ en: [p - 5, -0.3, 3.6], texto: `apoyo en ${f(p, 1)}`, color: 'c-d' });
+    r.push({ en: [p - 5, -0.3, 3.6], texto: `apoyo en ${f(p, 1)}`, color: 'c-f' });
     return { c, r, p, angulo: ang, listo, vista: { giro: -7, inclinacion: 13 }, centro: [0, 1.8, 0], escala: 0.4,
       alt: `Cinco costales iguales en las marcas ${xs.join(', ')} de una tabla. Con el apoyo en ${f(p, 1)}, ${listo ? 'queda horizontal: es la media' : `baja el lado ${dif > 0 ? 'derecho' : 'izquierdo'}`}.` };
   }
@@ -108,12 +108,12 @@
         const k = vistos[x] = (vistos[x] || 0) + 1, X = (x - 10) / 2, z = z0 + (k - (cuenta(xs, x) + 1) / 2) * 0.95;
         c.push({ id: `cuerpo${n}${i}`, tipo: 'cil', en: [X, 1.05, z], tam: [0.42, 0.8, 0.42], color: 'c-o' }, { id: `pierna${n}${i}`, tipo: 'cil', en: [X, 0.35, z], tam: [0.36, 0.65, 0.36], mat: 'pantalon' },
           { id: `cara${n}${i}`, tipo: 'esf', en: [X, 1.72, z], tam: [0.5, 0.56, 0.5], mat: 'piel' }, { id: `pelo${n}${i}`, tipo: 'esf', en: [X, 1.84, z - 0.05], tam: [0.53, 0.42, 0.52], mat: 'pelo' });
-        if (x !== 10) { c.push({ id: `desvio${n}${i}`, tipo: 'caja', en: [X * s / 2, 0.08, z], tam: [Math.max(1e-3, Math.abs(X) * s), 0.08, 0.18], color: 'c-f', oculto: s <= 0 }); if (n === 'B' || i === 0 || i === 4) r.push({ en: [X, 2.5, z], texto: `${x}`, color: 'c-o' }); }
+        if (x !== 10) { c.push({ id: `desvio${n}${i}`, tipo: 'caja', en: [X * s / 2, 0.08, z], tam: [Math.max(1e-3, Math.abs(X) * s), 0.08, 0.18], color: 'c-i', oculto: s <= 0 }); if (n === 'B' || i === 0 || i === 4) r.push({ en: [X, 2.5, z], texto: `${x}`, color: 'c-o' }); }
       });
-      r.push({ en: [n === 'A' ? -3.8 : 3.8, 0.1, z0 + (n === 'A' ? 0.9 : 1)], texto: listo ? `${n}: σ = ${f(sigma(xs))}` : `Salón ${n}`, color: listo ? 'c-f' : null });
+      r.push({ en: [n === 'A' ? -3.8 : 3.8, 0.1, z0 + (n === 'A' ? 0.9 : 1)], texto: listo ? `${n}: σ = ${f(sigma(xs))}` : `Salón ${n}`, color: listo ? 'c-i' : null });
     });
-    c.push({ id: 'media', tipo: 'caja', en: [0, 0.06, 0], tam: [0.14, 0.06, 9.2], color: 'c-d' });
-    r.push({ en: [0, 0.1, 4.8], texto: 'x̄ = 10', color: 'c-d' });
+    c.push({ id: 'media', tipo: 'caja', en: [0, 0.06, 0], tam: [0.14, 0.06, 9.2], color: 'c-f' });
+    r.push({ en: [0, 0.1, 4.8], texto: 'x̄ = 10', color: 'c-f' });
     return { c, r, B, listo, vista: { giro: -34, inclinacion: 42 }, centro: [0, 0.5, 0], escala: 0.4,
       alt: `Dos salones con media 10. Notas del A: ${SALON_A.join(', ')}; del B: ${B.join(', ')}. ${listo ? `σ vale ${f(sigma(SALON_A))} en A y ${f(sigma(B))} en B.` : 'Se miden las distancias a la media.'}` };
   }

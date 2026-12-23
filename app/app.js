@@ -7,6 +7,9 @@
   // «A_y» del texto de un generador se ve como A con subíndice y (no hay «y» subíndice en Unicode: «ᵧ» es una gamma).
   const conSub = h => h.replace(/([A-Za-zÁÉÍÓÚáéíóúα-ωΑ-Ω\)])_((?:[0-9]{0,3}[A-Z][A-Z0-9]{0,13}|[0-9]{0,3}[a-z][a-z0-9]{0,13}|[0-9]{1,3})(?:,(?:[0-9]{0,3}[A-Z][A-Z0-9]{0,13}|[0-9]{0,3}[a-z][a-z0-9]{0,13}|[0-9]{1,3}))*(?:\([A-Za-z0-9]{1,3}\))?)/g, '$1<sub>$2</sub>');
   const cajaDatos = (d, esc) => (Array.isArray(d) ? (d.length ? `<div class="te-datos"><p class="te-datos-et">Datos</p><ul>${d.map(x => `<li>${conSub(esc(x))}</li>`).join('')}</ul></div>` : '') : d ? `<p class="sub">${esc(d)}</p>` : '');
+  // En el simulacro (decisión de Gerson, 22 dic: es «sin pistas») las fórmulas del recuadro no se muestran hasta la
+  // corrección; los datos del caso y las convenciones del examen quedan a la vista. nucleo/datos-problema.js las separa.
+  const partirDatos = d => (Array.isArray(d) && window.DatosProblema ? DatosProblema.partir(d) : { visibles: d, formulas: [] });
 const $app = document.getElementById('app');
 const $nav = document.getElementById('nav');
 const CLAVE = 'lab-v1';
@@ -411,6 +414,7 @@ function vCurso(id) {
     <span class="barra" aria-hidden="true"><i style="width:${pc}%"></i></span>
     <div class="chips"><button class="chip${todas ? '' : ' on'}" data-todas="0">${esc(UNI_CORTA[est.uni] || 'Mi universidad')}</button><button class="chip${todas ? ' on' : ''}" data-todas="1">Todos los temas</button></div></header>
     ${sigue}
+    ${c.unidades.some(u => u.camino) ? puertaCamino(c.id, c.unidades.some(u => Object.values((est.camino || {})[u.id] || {}).some(f => f && f.mirada)) ? 'Casos mezclados de los temas que ya practicaste' : 'Practica qué ver primero. Empieza por el primer tema') : ''}
     <p class="mapa-guia">Cada rama va <b>de lo básico a lo complejo</b>: un tema se apoya en el que tiene arriba, unido por la línea. Un tema con candado <b>se abre</b> cuando estudias el de arriba o apruebas su prueba del tema. Lo que viene de otro curso es un consejo: no cierra nada.</p>
     <div class="mapa" style="${Ilus.tinte(c.id)}">${ramas}</div>
     ${PC || lec ? `<div class="pruebas-curso">${PC ? PC.tarjeta(ctxPrueba(), c.id) : ''}${lec ? tarjetaLectura(lec, c) : ''}</div>` : ''}`;
@@ -605,6 +609,9 @@ const ICONO_FORMATO = {
   predicciones: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>',
   lectura: '<path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v13"/>',
 };
+// Puerta de «Ver el camino» en la página de ejercicios de la unidad y en la del curso (casos mezclados).
+const puertaCamino = (id, detalle) => `<a class="card cm-puerta" href="#/camino/${esc(id)}"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><path d="M6 36L22 8L38 36Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 8V36" stroke="var(--c-h)" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/></svg>
+  <span><b>Ver el camino</b><span class="d">${esc(detalle)}</span></span><span aria-hidden="true">›</span></a>`;
 function vEjercicios(c, u) {
   // Práctica por idea (18 nov): si el generador trae tipos por idea y la unidad tiene teoría, un enlace por idea que la
   // unidad enseña, con su título; abre #/practica/<id>/<unidad>/<idea>.
@@ -630,6 +637,7 @@ function vEjercicios(c, u) {
   const porRehacer = p => p.rehacer === true || (Array.isArray(p.rehacer) && p.rehacer.includes(u.id));
   const hoy = pl.filter(p => !porRehacer(p)), mas = pl.filter(porRehacer);
   $app.innerHTML = `${cabUnidad(c, u, 'Ejercicios')}
+    ${u.camino ? puertaCamino(u.id, 'Practica qué ver primero, antes de hacer cuentas') : ''}
     ${pl.length ? `${hoy.length ? `<div class="lista ejercicios aparece">${hoy.map(fila).join('')}</div>` : ''}
       ${mas.length ? `<h2 class="ej-mas">Más mesas del tema</h2><div class="lista ejercicios aparece">${mas.map(fila).join('')}</div>` : ''}`
       : `<div class="vacio">${Ilus.gatoDormido('width="140"')}<p>Este tema todavía no tiene ejercicios. Estamos haciéndolos; mientras, puedes dejarle una pregunta a tu profesor.</p>
@@ -693,7 +701,7 @@ async function vExamen(c, u) {
     $app.innerHTML = `${cabUnidad(c, u, 'Exámenes')}
       <div class="ex-puntos" aria-hidden="true">${preguntas.map((_, k) => `<span class="${k === i ? 'aqui' : ''}${resp[k] ? ' resp' : ''}"></span>`).join('')}</div>
       <article class="card practica ex-preg"><div class="etq-p">Pregunta ${i + 1} de ${preguntas.length}</div>
-        <p class="enun">${textoPlano(p.enunciado, esc)}</p>${cajaDatos(p.datos, esc)}
+        <p class="enun">${textoPlano(p.enunciado, esc)}</p>${cajaDatos(partirDatos(p.datos).visibles, esc)}
         ${p.figura && typeof p.figura.svg === 'string' && /^<svg[\s>]/.test(p.figura.svg) ? `<figure class="fig-gen" role="img" aria-label="${esc(p.figura.alt || 'Figura del problema')}">${p.figura.svg}</figure>` : ''}
         <p class="preg">${textoPlano(p.pregunta, esc)}</p>
         <div class="alts" role="group" aria-label="Alternativas">${p.alternativas.map(a => `<button type="button" class="alt${resp[i] === a.letra ? ' on' : ''}" data-letra="${a.letra}" aria-pressed="${resp[i] === a.letra}"><span class="letra">${a.letra}</span><span>${esc(a.texto)}</span></button>`).join('')}</div>
@@ -743,7 +751,7 @@ async function vExamen(c, u) {
           <p class="enun">${textoPlano(p.enunciado, esc)} <b>${textoPlano(p.pregunta, esc)}</b></p>
           <p>${a && !a.correcta ? `Marcaste: ${esc(a.texto)}. ` : ''}La correcta: <b>${esc(ok.texto)}</b>.</p>
           ${a && !a.correcta && a.error && a.error.explicacion ? `<div class="retro malo"><p style="margin:0">${esc(a.error.explicacion)}</p></div>` : ''}
-          ${Array.isArray(p.solucion) && p.solucion.length ? `<details><summary>Solución paso a paso</summary><ol class="sol">${p.solucion.map(q => `<li>${textoPlano(q, esc)}</li>`).join('')}</ol></details>` : ''}
+          ${Array.isArray(p.solucion) && p.solucion.length ? `<details><summary>Solución paso a paso</summary>${(f => (f.length ? `<div class="te-datos"><p class="te-datos-et">${f.length === 1 ? 'Fórmula' : 'Fórmulas'}</p><ul>${f.map(x => `<li>${conSub(esc(x))}</li>`).join('')}</ul></div>` : ''))(partirDatos(p.datos).formulas)}<ol class="sol">${p.solucion.map(q => `<li>${textoPlano(q, esc)}</li>`).join('')}</ol></details>` : ''}
         </article>`; }).join('')}</div>`;
     // El enlace apunta a la misma ruta: se vuelve a pintar a mano, con un intento nuevo.
     document.getElementById('otro').onclick = e => { e.preventDefault(); window.scrollTo(0, 0); vExamen(c, u); };
@@ -1367,6 +1375,8 @@ const MODULOS = {
   teoria: ['/app/teoria.js'],
   // Apertura de la portada de la unidad (el archivo de cada unidad se carga aparte: u.apertura).
   apertura: ['/nucleo/ecuacion.js', '/app/apertura.js'],
+  // «Ver el camino» (docs/ver-el-camino.md): el archivo de cada unidad se carga aparte (u.camino).
+  camino: ['/nucleo/azar.js', '/nucleo/ecuacion.js', '/nucleo/camino.js', '/app/camino.js'],
   repaso: ['/nucleo/azar.js', '/nucleo/predicciones.js', '/nucleo/convencion.js', '/nucleo/lectura.js', '/nucleo/papel-opciones.js', '/app/lectura.js', '/app/repaso.js'],
 };
 const scripts = {};
@@ -1426,6 +1436,10 @@ function render() {
   if (ruta === 'repaso') {
     sembrarRepaso();
     return cuandoListo(modulo('repaso'), () => RepasoVista.vista({ $app, cat, est, esc, guardar, registrar, marcarDia, cursoDeUnidad, fuentesDe: fuentesRepaso, script }));
+  }
+  if (ruta === 'camino') {
+    $nav.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.ruta === 'cursos'));
+    return cuandoListo(modulo('camino'), () => CaminoVista.vista({ $app, cat, est, esc, guardar, registrar, marcarDia, script, abierta: id => { const c = cursoDeUnidad(id); return !c || estadoUnidad(c, id).abierta; } }, decodeURIComponent(arg || '')));
   }
   if (ruta === 'lectura') {
     return cuandoListo(modulo('lectura'), () => LecturaVista.vista({ $app, cat, est, esc, guardar, registrar, marcarDia }, decodeURIComponent(arg || ''), decodeURIComponent(location.hash.split('/')[3] || '')));

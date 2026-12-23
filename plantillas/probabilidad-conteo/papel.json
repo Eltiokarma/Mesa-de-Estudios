@@ -17,7 +17,14 @@
         "sub": "uno",
         "n": 6,
         "a": 3
-      }
+      },
+      "unidades": [
+        "aritmetica.analisis-combinatorio"
+      ],
+      "datos": [
+        "Los que van juntos se cuentan como una pieza.",
+        "n! = n · (n − 1) · … · 1."
+      ]
     },
     {
       "id": "p2",
@@ -35,7 +42,14 @@
         "n": 7,
         "a": 2,
         "b": 3
-      }
+      },
+      "unidades": [
+        "aritmetica.analisis-combinatorio"
+      ],
+      "datos": [
+        "Los que van juntos se cuentan como una pieza.",
+        "Ronda de n piezas distintas: (n − 1)! formas. El reflejo cuenta como otra forma."
+      ]
     },
     {
       "id": "p3",
@@ -52,7 +66,10 @@
         "sub": "pareja",
         "lugar": "fila",
         "n": 5
-      }
+      },
+      "unidades": [
+        "aritmetica.probabilidades"
+      ]
     },
     {
       "id": "p4",
@@ -72,7 +89,10 @@
           2,
           3
         ]
-      }
+      },
+      "unidades": [
+        "aritmetica.probabilidades"
+      ]
     },
     {
       "id": "p5",
@@ -97,7 +117,10 @@
         ],
         "condicion": "no",
         "causa": 1
-      }
+      },
+      "unidades": [
+        "aritmetica.probabilidades"
+      ]
     },
     {
       "id": "p6",
@@ -124,7 +147,10 @@
         ],
         "condicion": "si",
         "causa": 2
-      }
+      },
+      "unidades": [
+        "aritmetica.probabilidades"
+      ]
     },
     {
       "id": "p7",
@@ -154,7 +180,10 @@
           ]
         ],
         "k": 2
-      }
+      },
+      "unidades": [
+        "aritmetica.probabilidades"
+      ]
     },
     {
       "id": "p8",
@@ -175,7 +204,10 @@
           4
         ],
         "k": 3
-      }
+      },
+      "unidades": [
+        "aritmetica.probabilidades"
+      ]
     },
     {
       "id": "p9",
@@ -198,7 +230,10 @@
           2,
           4
         ]
-      }
+      },
+      "unidades": [
+        "aritmetica.probabilidades"
+      ]
     },
     {
       "id": "p10",
@@ -221,7 +256,10 @@
           1,
           2
         ]
-      }
+      },
+      "unidades": [
+        "aritmetica.probabilidades"
+      ]
     }
   ]
 }

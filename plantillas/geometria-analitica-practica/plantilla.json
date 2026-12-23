@@ -1,0 +1,22 @@
+{
+  "id": "geometria-analitica-practica",
+  "titulo": "Geometría analítica: práctica",
+  "formato": "predicciones",
+  "unidades": [
+    "geometria.geometria-analitica"
+  ],
+  "temas": [
+    "Distancia y punto que divide un segmento",
+    "Pendiente y ecuación de la recta",
+    "Distancia de un punto a una recta",
+    "Ecuación de la circunferencia",
+    "Parábola",
+    "Elipse"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

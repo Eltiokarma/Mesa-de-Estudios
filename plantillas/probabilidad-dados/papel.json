@@ -97,7 +97,7 @@
       "unidades": ["aritmetica.analisis-combinatorio"],
       "nivel": "intermedio",
       "enunciado": "En un aula de 9 alumnos se elige una comisión de 4. a) ¿Cuántas comisiones distintas hay? b) ¿Y si los 4 tienen cargos distintos (presidente, secretario, tesorero y vocal)?",
-      "respuesta": "a) 126; b) 3024.",
+      "datos": ["C(n, r) = n! ÷ (r! · (n − r)!): sin orden.", "V(n, r) = n · (n − 1) · …, con r factores: con orden."], "respuesta": "a) 126; b) 3024.",
       "pasos": [
         "a) Sin cargos, el orden no importa: C(9, 4) = (9 · 8 · 7 · 6)/(4 · 3 · 2 · 1) = 3024/24 = 126.",
         "b) Con cargos, el orden sí importa: V(9, 4) = 9 · 8 · 7 · 6 = 3024.",
@@ -131,7 +131,7 @@
       "unidades": ["aritmetica.analisis-combinatorio"],
       "nivel": "intermedio",
       "enunciado": "Un grupo tiene 5 mujeres y 4 hombres. ¿De cuántas maneras se puede formar un comité de 3 personas en el que haya al menos una mujer?",
-      "respuesta": "80.",
+      "datos": ["Al menos una quiere decir una o más.", "C(n, r) = n! ÷ (r! · (n − r)!)."], "respuesta": "80.",
       "pasos": [
         "Sin restricción: C(9, 3) = 84 comités.",
         "Los que no tienen ninguna mujer son de 3 hombres: C(4, 3) = 4.",
@@ -172,7 +172,7 @@
       "unidades": ["aritmetica.analisis-combinatorio"],
       "nivel": "intermedio",
       "enunciado": "Una clave tiene 4 dígitos (del 0 al 9). ¿Cuántas claves hay si los dígitos se pueden repetir? ¿Y si no se pueden repetir?",
-      "respuesta": "10 000 con repetición y 5040 sin repetición.",
+      "datos": ["El orden de los dígitos importa y la clave puede empezar con 0."], "respuesta": "10 000 con repetición y 5040 sin repetición.",
       "pasos": [
         "Con repetición: cada posición tiene 10 opciones: 10 · 10 · 10 · 10 = 10 000 (principio de multiplicación).",
         "Sin repetición: 10 · 9 · 8 · 7 = 5040.",
@@ -200,7 +200,7 @@
       "unidades": ["aritmetica.analisis-combinatorio"],
       "nivel": "intermedio",
       "enunciado": "Seis amigos se sientan alrededor de una mesa redonda. ¿De cuántas maneras pueden hacerlo? ¿Y si dos de ellos quieren sentarse juntos?",
-      "respuesta": "120; con los dos juntos, 48.",
+      "datos": ["Ronda de n personas distintas: (n − 1)! formas. Girar no da otra forma; el reflejo sí."], "respuesta": "120; con los dos juntos, 48.",
       "pasos": [
         "En una mesa redonda, girar a todos un asiento no cambia el arreglo: se fija a uno y se ordena al resto. (6 − 1)! = 5! = 120. En fila serían 6! = 720.",
         "Juntos: se amarran como un solo bloque. Quedan 5 «personas» en ronda: (5 − 1)! = 24, y dentro del bloque se pueden ordenar de 2 maneras: 24 · 2 = 48."
@@ -232,7 +232,7 @@
       "unidades": ["aritmetica.analisis-combinatorio"],
       "nivel": "intermedio",
       "enunciado": "¿Cuántas palabras distintas (con o sin sentido) se pueden formar con todas las letras de MANZANA?",
-      "respuesta": "420.",
+      "datos": ["n objetos con a iguales de una clase y b de otra: n! ÷ (a! · b!)."], "respuesta": "420.",
       "pasos": [
         "MANZANA tiene 7 letras: la A se repite 3 veces, la N 2 veces, y la M y la Z una vez.",
         "Si todas fueran distintas habría 7! = 5040. Pero cambiar entre sí las tres A no da una palabra nueva (3! = 6 maneras), ni cambiar las dos N (2! = 2).",

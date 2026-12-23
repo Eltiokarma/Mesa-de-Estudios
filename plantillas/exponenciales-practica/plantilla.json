@@ -1,0 +1,22 @@
+{
+  "id": "exponenciales-practica",
+  "titulo": "Exponenciales y logaritmos",
+  "formato": "predicciones",
+  "unidades": [
+    "algebra.exponenciales-y-logaritmos"
+  ],
+  "temas": [
+    "Función exponencial",
+    "Logaritmo y propiedades",
+    "El número e",
+    "Función logarítmica",
+    "Ecuaciones exponenciales y logarítmicas",
+    "Inecuaciones exponenciales y logarítmicas"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

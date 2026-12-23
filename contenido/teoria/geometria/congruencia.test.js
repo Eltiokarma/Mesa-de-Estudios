@@ -723,3 +723,23 @@ test('auditoría B5 y B6: los Datos no traen la cuenta hecha (8 ÷ √2) y la ci
   const cinta = e6.find(e => e.titulo === 'La cinta del albañil');
   assert.ok(cinta.datos.some(d => /3k/.test(plano(d))));
 });
+
+test('mesa de las piezas: la tela no escribe su borde largo ni la razón (Regla 3: sería la regla k√2 de la Predice de la idea 6)', () => {
+  const mesa = def.laboratorio.find(m => m.id === 'escuadras'), piezaM = Kit.piezas['geo-congruencia-3d'];
+  const coma = x => String(Math.round(x * 10) / 10).replace('.', ',');
+  for (let k = 1; k <= 6; k++) for (const [giro, volteo] of [[90, 0], [270, 0], [0, 180], [30, 60]]) {
+    const v = { tipo: '45-45', k, giro, volteo }, largo = coma(k * Math.SQRT2);                 // k = 6: 6 × 1,4142 = 8,49 → «8,5»
+    const lee = plano(mesa.lectura(v)), d = mesa.dibujo(v).datos;
+    assert.match(lee, new RegExp(`^Bordes cortos de ${k} y ${k}\\scm: `), lee);
+    for (const s of [lee, piezaM.dibujar(d), piezaM.alt(d)]) assert.ok(!s.includes(largo) && !/≈|√|1,41/.test(s), `k = ${k}: ${s.slice(0, 80)}`);
+    assert.ok(Teoria.palabras(mesa.lectura(v)) <= 12, lee);
+  }
+  // Ningún texto fijo de la mesa da el largo de la tela (6√2 = 8,49) ni la razón.
+  for (const s of [mesa.consigna, mesa.titulo, ...mesa.invitaciones.flatMap(r => [r.texto, r.bien, r.pista || ''])].map(plano)) assert.ok(!/8,5|8,49|√2|1,41/.test(s), s);
+  const r1 = mesa.invitaciones[0];
+  assert.equal(plano(r1.texto), 'Arma una pieza de tela, la de 45°, con bordes cortos de 6 cm.');
+  assert.ok(r1.logrado({ tipo: '45-45', k: 6, giro: 90, volteo: 0 }, []) && !r1.logrado({ tipo: '45-45', k: 5, giro: 90, volteo: 0 }, []) && !r1.logrado({ tipo: '30-60', k: 6, giro: 90, volteo: 0 }, []));
+  // Los otros tres casos siguen con sus tres bordes.
+  assert.match(plano(mesa.lectura({ tipo: '37-53', k: 2, giro: 90, volteo: 0 })), /^6, 8 y 10\scm: /);
+  assert.match(plano(mesa.lectura({ tipo: 'techo', k: 3, giro: 90, volteo: 0 })), /^9, 12 y 15\scm: /);
+});
