@@ -2,7 +2,8 @@
  * Pieza «trig-polares-3d» (Mesa 7, 22 dic 2026; docs/3d.md §2, §6 y §7): el largo r y el giro θ en tres lugares.
  * Un radar de barco en el mar de noche, una grúa torre en una obra y una escalera de caracol cuyos escalones son las
  * potencias de un complejo. No calcula (regla 1): los puntos, la antena, la pluma y los escalones los da
- * nucleo/polares3d.js. Colores: θ naranja (c-o), r verde (c-d), x e y turquesa (c-i), número de escalón rojo (c-h).
+ * nucleo/polares3d.js. Colores (tanda B3, 23 dic): r y |z| naranja (c-o), θ carmín (c-h), x e y turquesa (c-i); el número de
+ * escalón, en tinta.
  * Los objetos son de prueba (data-prueba en el respaldo), armados con código.
  */
 (function (root, fabrica) {
@@ -38,7 +39,7 @@
     if (d.caso === 'escalera') { const q = d.ps[d.k]; return [[[q.x, q.y, escalon(q) + 0.62], `z${sup(q.k)}${q.k === 1 ? ' = z' : ''}: ${f(q.largo)} y ${f(q.giro)}°`, null], [[1.95, 0, 0.05], '0°', null]]; }
     const g = d.caso === 'grua', u = g ? 10 : 1, uni = g ? 'm' : 'km';
     // x e y no llevan rótulo: sus tramos turquesa se leen en la lectura, y con cuatro rótulos se tapaba la figura.
-    return [[pol(d.r + 0.35, d.th, 0.75), `r = ${f(d.r * u)} ${uni}`, 'c-d'], [pol(1.5, -75, 0.05), `θ = ${f(d.th)}°`, 'c-o'], [[4.3, 0, 0.05], '0°', null]];
+    return [[pol(d.r + 0.35, d.th, 0.75), `r = ${f(d.r * u)} ${uni}`, 'c-o'], [pol(1.5, -75, 0.05), `θ = ${f(d.th)}°`, 'c-h'], [[4.3, 0, 0.05], '0°', null]];
   }
   const sup = k => String(k).replace(/\d/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
 
@@ -53,11 +54,11 @@
     s.push(linea([[0, 0, 0], [R, 0, 0]], 'currentColor', 1.5));
     if (d.caso === 'escalera') {
       s.push(linea([[0, 0, 0], [0, 0, 7 * ALTO]], OBJ.poste, 6));
-      for (const q of d.ps) s.push(linea([[0, 0, escalon(q)], [q.x, q.y, escalon(q)]], OBJ.madera, 8, ' data-prueba="1"'), linea([[0, 0, escalon(q)], [q.x, q.y, escalon(q)]], col('c-d'), 2.5));
+      for (const q of d.ps) s.push(linea([[0, 0, escalon(q)], [q.x, q.y, escalon(q)]], OBJ.madera, 8, ' data-prueba="1"'), linea([[0, 0, escalon(q)], [q.x, q.y, escalon(q)]], col('c-o'), 2.5));
     } else {
       if (d.caso === 'grua') s.push(linea([[0, 0, 0], [0, 0, 3.2]], OBJ.amarillo, 8, ' data-prueba="1"'), linea([pol(-1.2, d.pluma, PLUMA), pol(4.3, d.pluma, PLUMA)], OBJ.amarillo, 5), linea([pol(d.carro, d.pluma, PLUMA), pol(d.carro, d.pluma, d.alto)], OBJ.cable, 1.5));
       else s.push(linea([[0, 0, 0], pol(4.4, d.haz)], OBJ.haz, 5));
-      s.push(linea([[0, 0, 0], [d.x, 0, 0], [d.x, d.y, 0]], col('c-i'), 2, ' stroke-dasharray="5 4"'), linea(arco(0.8, 0, d.th), col('c-o'), 3), linea([[0, 0, 0], [d.x, d.y, 0]], col('c-d'), 3.5));
+      s.push(linea([[0, 0, 0], [d.x, 0, 0], [d.x, d.y, 0]], col('c-i'), 2, ' stroke-dasharray="5 4"'), linea(arco(0.8, 0, d.th), col('c-h'), 3), linea([[0, 0, 0], [d.x, d.y, 0]], col('c-o'), 3.5));
       const q = p2([d.x, d.y, 0]); s.push(`<circle data-prueba="1" cx="${q[0]}" cy="${q[1]}" r="6" fill="${d.caso === 'radar' ? OBJ.rojo : OBJ.ladrillo}" stroke="currentColor"/>`);
     }
     const cs = rotulos(d).map(([p, t, c]) => ({ x: p2(p)[0], y: p2(p)[1], w: t.length * 7, h: 14, t, c }));
@@ -108,14 +109,14 @@
           const sh = new T.Shape(); sh.moveTo(0, -0.05 * k); sh.lineTo(p.largo * k, -0.2 * k); sh.lineTo(p.largo * k, 0.2 * k); sh.lineTo(0, 0.05 * k);
           const geo = new T.ExtrudeGeometry(sh, { depth: 0.06 * k, bevelEnabled: false }); geo.rotateX(-Math.PI / 2); geo.translate(0, -0.06 * k, 0);
           g.add(new T.Mesh(geo, mat(OBJ.madera)));
-          const l = new T.Mesh(new T.BoxGeometry(p.largo * k, 0.03 * k, 0.05 * k), mat(cv('c-d'))); l.position.set(p.largo * k / 2, 0.015 * k, 0); g.add(l);
+          const l = new T.Mesh(new T.BoxGeometry(p.largo * k, 0.03 * k, 0.05 * k), mat(cv('c-o'))); l.position.set(p.largo * k / 2, 0.015 * k, 0); g.add(l);
           dice(g, `Escalón ${p.k}: es z${sup(p.k)}, mide ${f(p.largo)} y está girado ${f(p.giro)}°.`);
           pon(new T.SphereGeometry(0.05 * k, 12, 8), cv('c-i'), [p.x, p.y, 0.05]);   // la potencia, vista en el plano del piso
           if (p.k > 1) { const a = d.ps[p.k - 2]; tubo([a.x, a.y, 0.03], [p.x, p.y, 0.03], 0.014, cv('c-i')); }
           return g;
         });
-        // El giro θ que agrega cada escalón: un sector naranja que acompaña a la persona.
-        q.sector = sector(0.5, 0, Math.max(0.5, d.th), cv('c-o'), 0.75);
+        // El giro θ que agrega cada escalón: un sector carmín que acompaña a la persona.
+        q.sector = sector(0.5, 0, Math.max(0.5, d.th), cv('c-h'), 0.75);
         q.persona = grupoEn([0, 0, 0]);
         cil([0, 0, 0.17], 0.05, 0.085, 0.3, OBJ.persona, q.persona); pon(new T.SphereGeometry(0.075 * k, h.SEG, 12), OBJ.piel, [0, 0, 0.4], q.persona);
       } else {
@@ -123,8 +124,8 @@
         cil([0, 0, -0.06], 4.5, 4.5, 0.12, oscurece(radar ? OBJ.mar : OBJ.tierra));
         for (const r of [1, 2, 3, 4]) aro(r, radar ? (osc ? '#7f9bb0' : OBJ.aro) : OBJ.loza);
         tubo([0, 0, 0.03], [4.4, 0, 0.03], 0.025, tinta);
-        if (d.th > 0) { const s = sector(0.8, 0, d.th, cv('c-o'), 0.6); s.position.copy(V([0, 0, 0.04])); }
-        tubo([0, 0, 0.07], [d.x, d.y, 0.07], 0.04, cv('c-d'));
+        if (d.th > 0) { const s = sector(0.8, 0, d.th, cv('c-h'), 0.6); s.position.copy(V([0, 0, 0.04])); }
+        tubo([0, 0, 0.07], [d.x, d.y, 0.07], 0.04, cv('c-o'));
         if (Math.abs(d.y) > 1e-6 && Math.abs(d.x) > 1e-6) { tubo([0, 0, 0.06], [d.x, 0, 0.06], 0.03, cv('c-i')); tubo([d.x, 0, 0.06], [d.x, d.y, 0.06], 0.03, cv('c-i')); }
         const barco = (g, L, c) => {
           const sh = new T.Shape(); sh.moveTo(-L, -0.3 * L); sh.lineTo(0.45 * L, -0.3 * L); sh.lineTo(L, 0); sh.lineTo(0.45 * L, 0.3 * L); sh.lineTo(-L, 0.3 * L);

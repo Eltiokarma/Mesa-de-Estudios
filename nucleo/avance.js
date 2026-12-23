@@ -414,6 +414,9 @@
     return cambio;
   }
   const REHECHAS_E6 = [
+    // Tanda B3 (23 dic): Coordenadas polares y complejos conservó sus cinco ids; solo de-moivre tiene otra Predice, porque la
+    // de antes ya salía en Álgebra (docs/tanda-b3/propuesta-coordenadas-polares-y-complejos.md). No suma ideas.
+    { u: 'trigonometria.coordenadas-polares-y-complejos', p: 'prediccionCPC', cambian: ['de-moivre'] },
     // Tanda B3 (23 dic): Recta en el plano conservó sus seis ids; solo pendiente y paralelas-perpendiculares tienen otra
     // Predice (docs/tanda-b3/propuesta-recta-en-el-plano.md). No suma ideas: «Ya la estudié» no se toca.
     { u: 'trigonometria.recta-en-el-plano', p: 'prediccionRPL', cambian: ['pendiente', 'paralelas-perpendiculares'] },
