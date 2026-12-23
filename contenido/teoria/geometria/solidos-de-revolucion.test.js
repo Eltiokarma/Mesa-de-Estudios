@@ -402,3 +402,21 @@ test('«Ahora tú»: dos alternativas nunca valen lo mismo, tampoco si una va es
     vs.forEach((a, i) => vs.forEach((b, j) => { if (i < j && Number.isFinite(a) && Number.isFinite(b)) assert.ok(!cerca(a, b, 1e-9), `${id} semilla ${s}: dos alternativas valen ${a}`); }));
   }
 });
+
+// Segunda auditoría (23 dic): el «sentido» decía siempre «la pared es lo que más lámina lleva, porque la lata es más
+// alta que ancha», también con latas chatas (14 cm de diámetro y 6 cm de alto: pared 84π, bases 98π).
+test('«Así se resuelve» de la lata: el paso de sentido compara bien la pared con las dos bases', () => {
+  let vistos = new Set();
+  for (let s = 0; s < 200; s += 2) {
+    const c = idea('cilindro').resuelve.generar(s), q = sinDuros(plano(c.enunciado));
+    if (!/lata cerrada/.test(q)) continue;
+    const [d, h] = nums(c.enunciado), r = d / 2, t = sinDuros(plano(c.pasos.at(-1).texto));
+    const pared = 2 * r * h, bases = 2 * r * r;
+    if (pared > bases) assert.match(t, /La pared lleva más lámina que las dos bases/, `semilla ${s}`);
+    else if (pared === bases) assert.match(t, /tanta lámina como/, `semilla ${s}`);
+    else assert.match(t, /Las dos bases juntas llevan más lámina que la pared/, `semilla ${s}`);
+    assert.doesNotMatch(t, /más alta que ancha/);
+    vistos.add(Math.sign(pared - bases));
+  }
+  assert.ok(vistos.size >= 2, 'la prueba vio latas altas y latas chatas');
+});

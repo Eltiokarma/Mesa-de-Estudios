@@ -423,7 +423,8 @@
           { tipo: 'datos', texto: `El diámetro es ${2 * rr} cm, así que el radio mide ${rr} cm. La altura es ${h} cm.` },
           { tipo: 'regla', texto: 'La pared abierta es un rectángulo de 2πr por h; la tapa y el fondo son dos círculos de radio r.', ecuacion: junto([AT, ' = 2π', dO('r'), dI('h'), ' + 2π', { sup: [dO('r'), '2'] }]) },
           { tipo: 'cuentas', texto: 'La pared y las dos bases, y después se suman:', ecuacion: junto([`2π · ${rr} · ${h} = ${pi(lat)}`, Y, `2π · ${rr}² = ${pi(bas)}`, FL, AT, ' = ', dA(`${pi(lat + bas)} cm²`)]) },
-          { tipo: 'sentido', texto: `Son unos ${f((lat + bas) * Math.PI, 0)} cm². La pared es lo que más lámina lleva, porque la lata es más alta que ancha.` },
+          // La pared (2πrh) lleva más que las dos bases (2πr²) solo si la altura pasa del radio: se dice lo que toca en cada caso.
+          { tipo: 'sentido', texto: `Son unos ${f((lat + bas) * Math.PI, 0)} cm². ${h > rr ? `La pared lleva más lámina que las dos bases juntas, porque la altura, ${h} cm, es mayor que el radio, ${rr} cm.` : h === rr ? 'La pared lleva tanta lámina como las dos bases juntas, porque la altura es igual al radio.' : `Las dos bases juntas llevan más lámina que la pared, porque el radio, ${rr} cm, es mayor que la altura, ${h} cm.`}` },
         ],
         respuesta: [dA(`${pi(lat + bas)} cm²`)],
       };
