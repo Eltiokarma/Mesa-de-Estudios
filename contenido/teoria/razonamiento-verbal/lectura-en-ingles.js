@@ -1504,7 +1504,7 @@
     A: { t: 'Mayra missed the bus to the fair.', usa: [1, 2, 3], ok: true, dice: 'sale de juntar 1, 2 y 3' },
     B: { t: 'Mayra got up late this morning.', usa: [2], ok: false, dice: 'el texto no dice por qué llegó tarde' },
     C: { t: 'Mayra did not want to go to the fair.', usa: [], ok: false, dice: 'el texto no dice qué quería' },
-    D: { t: 'Nobody went to the book fair.', usa: [1], ok: false, choca: true, dice: 'el bus salió: alguien fue' },
+    D: { t: 'Nobody went to the book fair.', usa: [1], ok: false, choca: true, dice: 'el bus sí salió hacia la feria' },
   };
   const JUEGO_5 = {
     consigna: 'Mayra escribió esto en el chat de su salón. Elige una conclusión y mira si sale de juntar sus oraciones.',
