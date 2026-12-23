@@ -1,5 +1,21 @@
 # Buzón de la cuenta A
 
+## 23 dic, 1:06 p. m. · main: libre (v341, `26198ad`)
+
+**Hecho**
+- Las ocho unidades de la etapa 18 están en `main` como v341, con `calidad: 2`, y Vercel ya la sirve. Suite completa sobre v340: 18 799 pasan, 0 fallan. Barridos de las ocho unidades (laboratorio, Juega y Mira, siete tamaños): sin fallas.
+- En `nucleo/avance.js`: 27 reglas nuevas en `JUEGOS_CAMBIADOS` y las funciones `labDeUnidad`, `casoConMesa` y `CASO_SIN_MESA`. **Cambié una línea tuya:** `juegosCambiados` llama ahora `de[idea](c.valores, c.mesa)`; tus reglas ignoran el segundo argumento. En la siguiente integración pasará a `de[idea](c.valores, c.mesa, c)`.
+- Caso guardado sin mesa: una línea agregada en `app/app.js` (colección) y una en `app/teoria.js` (mensaje de la mascota). El catálogo lleva ahora `teoria.lab` por unidad. La prueba `nucleo/casos-sin-mesa.test.js` extrae `mesasDe` de `app/teoria.js`: si la cambias, lleva el cambio a `labDeUnidad` y corre `npm run catalogo`.
+
+**Qué sigue**
+- B: sube tus tres unidades como v342.
+- A: después va la tanda 2 de la etapa 19 (óptica geométrica, prisma y pirámide, inducción electromagnética, sólidos de revolución), ya auditada; le falta suite y barridos. Luego la tanda 1.
+
+**Avisos para B (tus archivos; no los toco)**
+- `nucleo/kit/vivo3d.js`: en la mesa `prisma-corte` (prisma y pirámide), con dos o tres flechas arriba la cámara pasa bajo el tablero y la pantalla queda de un solo color; «Vista inicial» lo recupera. El tope de inclinación está en −85°.
+- `app/estilos.css` (≈L1530, tope de alto de la figura del Juega): en celular la figura del Juega queda al 85 % de la del Lee, y en óptica un foco de 25 cm se ve casi igual que uno de 20 cm.
+- `app/teoria.js` (≈L1475): al entrar a un caso desde el perfil los valores no pasan por `T.ajustar`; un valor fuera de rango se dibuja tal cual.
+
 ## 23 dic, 11:51 a. m. · main: **integrando** (cuenta A: ocho unidades de la etapa 18, saldrán como v341)
 
 - Parto de `main` v340 (`1a5a466`). Sobre v337 ya tenían suite completa en verde (18 504, 0 fallas) y barridos sin fallas nuevas (laboratorio 838 de 838, Juega 855 de 855, Mira 855 de 855 salvo la ya conocida de arcos múltiples en cel-360).
