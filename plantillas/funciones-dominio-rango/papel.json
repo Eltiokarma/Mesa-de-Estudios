@@ -68,50 +68,6 @@
       }
     },
     {
-      "id": "p4",
-      "nivel": "intermedio",
-      "unidades": [
-        "algebra.tipos-de-funciones-e-inversa"
-      ],
-      "enunciado": "La función f: [−2; 3] → [m; n], f(x) = 2^(|x − 1|) + 3, es sobreyectiva. Halla m + n.",
-      "respuesta": "15.",
-      "pasos": [
-        "Sobreyectiva quiere decir que [m; n] es el rango de f en [−2; 3].",
-        "El exponente |x − 1| vale 0 en x = 1 (dentro del intervalo) y crece al alejarse: en x = −2 vale 3 y en x = 3 vale 2.",
-        "Con base 2 > 1: m = 2⁰ + 3 = 4 y n = 2³ + 3 = 11. Entonces m + n = 15. Si solo se evalúa en los bordes, saldría f(−2) + f(3) = 11 + 7 = 18."
-      ],
-      "datos": {
-        "tipo": "rango-exp-abs",
-        "sub": "sobre",
-        "base": "2",
-        "a": 1,
-        "c": 3,
-        "p": -2,
-        "q": 3
-      }
-    },
-    {
-      "id": "p5",
-      "nivel": "intermedio",
-      "unidades": [
-        "algebra.tipos-de-funciones-e-inversa"
-      ],
-      "enunciado": "La función g(x) = x² − 4x − 5, con dominio [a; +∞⟩, es inyectiva. ¿Cuál es el menor valor posible de a?",
-      "respuesta": "2.",
-      "pasos": [
-        "Una parábola que abre hacia arriba baja hasta su vértice y luego sube: es inyectiva solo a un lado del vértice.",
-        "El vértice está en x = −(−4)/2 = 2.",
-        "En [a; +∞⟩ no debe quedar parte que baje: a ≥ 2. El menor es a = 2. Las raíces (−1 y 5) no son lo que importa aquí."
-      ],
-      "datos": {
-        "tipo": "inyectiva-restringir",
-        "sub": "minimo",
-        "u": -1,
-        "w": 5,
-        "sentido": "der"
-      }
-    },
-    {
       "id": "p6",
       "nivel": "intermedio",
       "unidades": [

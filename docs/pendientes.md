@@ -40,6 +40,13 @@ Las tres etapas se terminaron en paralelo, una sesión por etapa, con el mismo m
 
 Gerson dio el visto bueno a integrar la segunda etapa de la pantalla. «Juega» y «Mira» de cada idea usan el banco del laboratorio (847 de 847 ideas pasan el barrido, salvo «Mira» de Tangente del ángulo doble en 360×780); Lápiz y papel va en bloques y se arreglaron la cabecera y la píldora en celular. Suite entera en verde sobre `13d7e93`, ya con la Mesa 8 de `main` (17 292 pruebas, en tres trozos); barrido de control en 1366×768 y 360×780: laboratorio 828 de 828, «Juega» 847 de 847, «Mira» 847 y 846. Molde y números: `docs/laboratorio.md`. **Falta que Gerson elija** entre las ocho propuestas de las otras pestañas (`docs/pantallas.md`): solución plegada en Ejemplos, datos plegados en práctica y simulacro, alternativas plegadas en Lápiz y papel, ancho de Ideas y de Ejercicios en computadora, y el nombre de «Más mesas del tema».
 
+## Al 23 dic: tanda B3, tres unidades más con `calidad: 2` (v342), en `main`
+
+- **Listas:** recta en el plano, ondas electromagnéticas, y ambiente y química aplicada. Auditadas y leídas en frío; informes en `rutinas/auditoria/` y `rutinas/frio/`, propuestas con sus decisiones en `docs/tanda-b3/`.
+- **A medias:** biomoléculas y productos naturales, solo en la rama `claude/charming-rubin-73758g`. Está construida, sin auditar; lo que falta está en `docs/tanda-b3/propuesta-biomoleculas-y-productos-naturales.md` de esa rama.
+- **Sin empezar:** recursos naturales, traslados y puntos cardinales, y coordenadas polares y complejos. Tienen investigación en `docs/investigacion/` (etapas 20 a 22).
+- **Gasto por unidad:** construirla cuesta cerca de 20 USD, y auditarla con Fable, entre 25 y 34.
+
 ## Al 23 dic: detalles de pantalla (v338) y ocho unidades más con `calidad: 2` (v340), en `main`
 
 Las dos cosas las auditó alguien que no las construyó.
@@ -60,7 +67,7 @@ Publicadas el 23 dic por delegación de Gerson (se publica sin su visto bueno si
 - **Orden de entrada a `main` (acordado con la otra cuenta):** «Ver el camino», los casos guardados, Mesas 1 a 6 y al final la tabla periódica. Al juntar: suite completa y `herramientas/laboratorio/barrer.js` con `--que` laboratorio, juega y mira (22 dic, sobre v334: 832 de 832 mesas y 847 de 847 ideas pasan).
 - **Sin resolver, marcado:** la afinidad electrónica del galio sigue en 41 kJ/mol (CRC 2014); el artículo de la medida nueva no se pudo abrir desde la sesión.
 - **Por decidir (Gerson, en la Mesa de revisión):** mesas cuyo corazón coincide con una Predice (magnetismo, inducción, maqueta de tendencias, óptica idea 4, vectores idea 4, torno idea 4, sierra ideas 1 y 6): cambiar la Predice o aceptar. Candidatas a pasar a 2D: tablero de focos, mesa de aire, reloj de pared, noria y «La barrera» de choques.
-- **Siguiente:** cambiar las Predice de las mesas cuyo corazón coincide con una (sin inducción, que se rehace en otra sesión). `integracion/mesas-1-a-6` no se reescribe (de ella parte `historia/tabla-periodica`).
+- **Predice cambiadas (23 dic, app v345):** donde la mesa mostraba la respuesta se cambió la pregunta, no la mesa: magnetismo (ideas 2, 4 y 6), vectores (idea 4), propiedades periódicas (idea 1), cortes y pesadas (ideas 1 y 6) y el reto 5 del sector. Quedan fuera inducción, óptica y sólidos de revolución, que se rehacen en otra sesión. Las mesas siguen mostrando la regla general; la Predice pide aplicarla a un caso que ninguna muestra. `integracion/mesas-1-a-6` no se reescribe (de ella parte `historia/tabla-periodica`).
 
 ## Al 22 dic: las 34 mesas 3D de Mesa 1 a Mesa 6, juntas (rama `integracion/mesas-1-a-6`; la revisó la rama de arriba)
 

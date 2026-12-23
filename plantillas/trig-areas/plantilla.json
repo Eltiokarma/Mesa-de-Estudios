@@ -1,0 +1,21 @@
+{
+  "id": "trig-areas",
+  "titulo": "Áreas y líneas notables",
+  "formato": "predicciones",
+  "unidades": [
+    "trigonometria.areas-y-lineas-notables"
+  ],
+  "temas": [
+    "Área con dos lados y el ángulo comprendido",
+    "Fórmula de Herón y semiángulos",
+    "Inradio, circunradio y exradio",
+    "Bisectriz, mediana y cevianas",
+    "Área de un cuadrilátero por sus diagonales"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

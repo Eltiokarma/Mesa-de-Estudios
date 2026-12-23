@@ -1,0 +1,388 @@
+{
+ "plantilla": "trig-leyes-triangulo",
+ "nota": "entrada.pregunta y entrada.alternativas son las del generador; esperado.texto es la única alternativa que acepta el juez.",
+ "verificacion": "node casos.js (scratchpad de la Etapa 18, 23 dic 2026): juez.js lee la pregunta como texto y la resuelve con Math.sin y Math.cos (convención del examen para 16°, 37°, 53° y 74°), cuenta los triángulos del caso ambiguo por fuerza bruta y mide los rumbos desde el norte; no usa el generador ni la unidad para calcular.",
+ "casos": [
+  {
+   "semilla": "caso-ls-lado-1",
+   "opciones": {
+    "tipo": "ls-lado"
+   },
+   "entrada": {
+    "idea": "ley-de-senos",
+    "tipo": "ls-lado",
+    "nivel": 1,
+    "pregunta": "En un triángulo, A = 127°, B = 37° y el lado a mide 15 cm. ¿Cuánto mide el lado b?",
+    "alternativas": [
+     "20 cm",
+     "5,25 cm",
+     "11,25 cm",
+     "9 cm"
+    ]
+   },
+   "esperado": {
+    "texto": "11,25 cm"
+   }
+  },
+  {
+   "semilla": "caso-ls-ala-1",
+   "opciones": {
+    "tipo": "ls-ala"
+   },
+   "entrada": {
+    "idea": "ley-de-senos",
+    "tipo": "ls-ala",
+    "nivel": 2,
+    "pregunta": "En un triángulo ABC, A = 127°, B = 37° y el lado AB mide 20 m. ¿Cuánto mide el lado BC?",
+    "alternativas": [
+     "158,75 m",
+     "80/3 m ≈ 26,67 m",
+     "7 m",
+     "300/7 m ≈ 42,86 m",
+     "400/7 m ≈ 57,14 m"
+    ]
+   },
+   "esperado": {
+    "texto": "400/7 m ≈ 57,14 m"
+   }
+  },
+  {
+   "semilla": "caso-ls-razon-1",
+   "opciones": {
+    "tipo": "ls-razon"
+   },
+   "entrada": {
+    "idea": "ley-de-senos",
+    "tipo": "ls-razon",
+    "nivel": 3,
+    "pregunta": "En un triángulo, sen A : sen B : sen C = 5 : 6 : 7 y el perímetro mide 72 cm. ¿Cuánto mide el lado mayor?",
+    "alternativas": [
+     "24 cm",
+     "7 cm",
+     "56 cm",
+     "28 cm"
+    ]
+   },
+   "esperado": {
+    "texto": "28 cm"
+   }
+  },
+  {
+   "semilla": "caso-ca-cuantos-1",
+   "opciones": {
+    "tipo": "ca-cuantos"
+   },
+   "entrada": {
+    "idea": "caso-ambiguo",
+    "tipo": "ca-cuantos",
+    "nivel": 1,
+    "pregunta": "En un triángulo, A = 53°, b = 25 y a = 18. ¿Cuántos triángulos cumplen esos datos?",
+    "alternativas": [
+     "Uno, rectángulo en B",
+     "Ninguno",
+     "Uno, no rectángulo",
+     "Dos"
+    ]
+   },
+   "esperado": {
+    "texto": "Ninguno"
+   }
+  },
+  {
+   "semilla": "caso-ca-segundo-1",
+   "opciones": {
+    "tipo": "ca-segundo"
+   },
+   "entrada": {
+    "idea": "caso-ambiguo",
+    "tipo": "ca-segundo",
+    "nivel": 2,
+    "pregunta": "En un triángulo, A = 30°, b = 4√2 y a = 4. Con la ley de senos sale sen B = √2/2 y la calculadora da B = 45°. ¿Cuál es el otro valor posible de B?",
+    "alternativas": [
+     "45°",
+     "105°",
+     "135°",
+     "90°",
+     "75°"
+    ]
+   },
+   "esperado": {
+    "texto": "135°"
+   }
+  },
+  {
+   "semilla": "caso-ca-unico-1",
+   "opciones": {
+    "tipo": "ca-unico"
+   },
+   "entrada": {
+    "idea": "caso-ambiguo",
+    "tipo": "ca-unico",
+    "nivel": 3,
+    "pregunta": "En un triángulo, A = 37°, b = 8, a = 6 y el ángulo B es obtuso. ¿Cuánto mide el ángulo C?",
+    "alternativas": [
+     "16°",
+     "90°",
+     "53°",
+     "127°"
+    ]
+   },
+   "esperado": {
+    "texto": "16°"
+   }
+  },
+  {
+   "semilla": "caso-lc-lado-1",
+   "opciones": {
+    "tipo": "lc-lado"
+   },
+   "entrada": {
+    "idea": "ley-de-cosenos",
+    "tipo": "lc-lado",
+    "nivel": 1,
+    "pregunta": "En un triángulo, b = 2, c = 5 y el ángulo A entre ellos mide 37°. ¿Cuánto mide el lado a?",
+    "alternativas": [
+     "√13 ≈ 3,61",
+     "3√5 ≈ 6,71",
+     "√29 ≈ 5,39",
+     "13"
+    ]
+   },
+   "esperado": {
+    "texto": "√13 ≈ 3,61"
+   }
+  },
+  {
+   "semilla": "caso-lc-angulo-1",
+   "opciones": {
+    "tipo": "lc-angulo"
+   },
+   "entrada": {
+    "idea": "ley-de-cosenos",
+    "tipo": "lc-angulo",
+    "nivel": 2,
+    "pregunta": "Los lados de un triángulo miden a = 14, b = 6 y c = 10. ¿Cuánto mide el ángulo A, frente al lado a?",
+    "alternativas": [
+     "120°",
+     "45°",
+     "90°",
+     "150°"
+    ]
+   },
+   "esperado": {
+    "texto": "120°"
+   }
+  },
+  {
+   "semilla": "caso-lc-forma-1",
+   "opciones": {
+    "tipo": "lc-forma"
+   },
+   "entrada": {
+    "idea": "ley-de-cosenos",
+    "tipo": "lc-forma",
+    "nivel": 3,
+    "pregunta": "En un triángulo ABC se cumple a² = b² + c² + bc. ¿Cuánto mide el ángulo A?",
+    "alternativas": [
+     "30°",
+     "120°",
+     "90°",
+     "45°"
+    ]
+   },
+   "esperado": {
+    "texto": "120°"
+   }
+  },
+  {
+   "semilla": "caso-ql-cual-1",
+   "opciones": {
+    "tipo": "ql-cual"
+   },
+   "entrada": {
+    "idea": "que-ley",
+    "tipo": "ql-cual",
+    "nivel": 1,
+    "pregunta": "En un triángulo se conocen B = 50°, C = 60° y a = 11. ¿Con qué se halla el lado c?",
+    "alternativas": [
+     "Ley de senos",
+     "Ley de cosenos",
+     "Pitágoras",
+     "Ninguna: faltan datos"
+    ]
+   },
+   "esperado": {
+    "texto": "Ley de senos"
+   }
+  },
+  {
+   "semilla": "caso-ql-altura-1",
+   "opciones": {
+    "tipo": "ql-altura"
+   },
+   "entrada": {
+    "idea": "que-ley",
+    "tipo": "ql-altura",
+    "nivel": 2,
+    "pregunta": "En el triángulo ABC, B = 45°, C = 37° y BC = 21. ¿Cuánto mide la altura que baja desde A?",
+    "alternativas": [
+     "9",
+     "15,75",
+     "10,5",
+     "21√2/2 ≈ 14,85"
+    ]
+   },
+   "esperado": {
+    "texto": "9"
+   }
+  },
+  {
+   "semilla": "caso-ql-examen-1",
+   "opciones": {
+    "tipo": "ql-examen"
+   },
+   "entrada": {
+    "idea": "que-ley",
+    "tipo": "ql-examen",
+    "nivel": 3,
+    "pregunta": "En el triángulo ABC, B = 45°, C = 30° y AB = 8√2. ¿Cuánto mide AC?",
+    "alternativas": [
+     "8√3 ≈ 13,86",
+     "8√2 ≈ 11,31",
+     "4",
+     "16"
+    ]
+   },
+   "esperado": {
+    "texto": "16"
+   }
+  },
+  {
+   "semilla": "caso-pt-proy-1",
+   "opciones": {
+    "tipo": "pt-proy"
+   },
+   "entrada": {
+    "idea": "proyecciones-tangentes",
+    "tipo": "pt-proy",
+    "nivel": 1,
+    "pregunta": "En el triángulo ABC, a = 21, b = 45, A = 16° y B = 37°. ¿Cuánto mide el lado c?",
+    "alternativas": [
+     "43,2",
+     "66",
+     "25,2",
+     "60",
+     "16,8"
+    ]
+   },
+   "esperado": {
+    "texto": "60"
+   }
+  },
+  {
+   "semilla": "caso-pt-tan-1",
+   "opciones": {
+    "tipo": "pt-tan"
+   },
+   "entrada": {
+    "idea": "proyecciones-tangentes",
+    "tipo": "pt-tan",
+    "nivel": 2,
+    "pregunta": "En el triángulo ABC, a = 4, b = 1 y C = 74°. ¿Cuánto vale tan ((A − B)/2)?",
+    "alternativas": [
+     "3/5",
+     "20/9",
+     "4/5",
+     "9/20"
+    ]
+   },
+   "esperado": {
+    "texto": "4/5"
+   }
+  },
+  {
+   "semilla": "caso-pt-forma-1",
+   "opciones": {
+    "tipo": "pt-forma"
+   },
+   "entrada": {
+    "idea": "proyecciones-tangentes",
+    "tipo": "pt-forma",
+    "nivel": 3,
+    "pregunta": "En el triángulo ABC, a = 6, b = 9 y c = 8. ¿Cuánto vale E = a(cos B + cos C) + b(cos A + cos C) + c(cos A + cos B)?",
+    "alternativas": [
+     "3",
+     "23/2",
+     "23",
+     "46"
+    ]
+   },
+   "esperado": {
+    "texto": "23"
+   }
+  },
+  {
+   "semilla": "caso-ru-angulo-1",
+   "opciones": {
+    "tipo": "ru-angulo"
+   },
+   "entrada": {
+    "idea": "rumbos",
+    "tipo": "ru-angulo",
+    "nivel": 1,
+    "pregunta": "Desde un puerto salen dos lanchas: una con rumbo N 35° O y otra con rumbo S 40° O. ¿Qué ángulo forman sus rutas?",
+    "alternativas": [
+     "5°",
+     "75°",
+     "105°",
+     "15°"
+    ]
+   },
+   "esperado": {
+    "texto": "105°"
+   }
+  },
+  {
+   "semilla": "caso-ru-rumbo-1",
+   "opciones": {
+    "tipo": "ru-rumbo"
+   },
+   "entrada": {
+    "idea": "rumbos",
+    "tipo": "ru-rumbo",
+    "nivel": 2,
+    "pregunta": "Desde un faro F, un barco B se ve con rumbo S 80° E. ¿Con qué rumbo se ve el faro desde el barco?",
+    "alternativas": [
+     "S 80° E",
+     "N 10° O",
+     "S 80° O",
+     "N 80° O"
+    ]
+   },
+   "esperado": {
+    "texto": "N 80° O"
+   }
+  },
+  {
+   "semilla": "caso-ru-distancia-1",
+   "opciones": {
+    "tipo": "ru-distancia"
+   },
+   "entrada": {
+    "idea": "rumbos",
+    "tipo": "ru-distancia",
+    "nivel": 3,
+    "pregunta": "Desde un puerto, una lancha recorre 7 km con rumbo S 80° E y otra, 8 km con rumbo N 20° O. ¿Qué distancia las separa?",
+    "alternativas": [
+     "√57 ≈ 7,55 km",
+     "1 km",
+     "15 km",
+     "13 km"
+    ]
+   },
+   "esperado": {
+    "texto": "13 km"
+   }
+  }
+ ]
+}

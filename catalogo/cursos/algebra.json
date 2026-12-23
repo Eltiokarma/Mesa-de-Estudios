@@ -35,16 +35,17 @@
       "temas": [
         "Axiomas de cuerpo y de orden",
         "Desigualdades",
+        "Intervalos",
         "Intervalos y sus operaciones",
-        "Conjuntos acotados y densidad",
-        "Operaciones binarias y tablas"
+        "Acotar expresiones",
+        "Conjuntos acotados y densidad"
       ],
       "universidades": {"uni": {"semanas": [2, 3]}, "unmsm": {"temas": [1]}},
       "potencial_visual": "medio",
       "grado": 3,
       "requiere": ["algebra.logica-y-conjuntos"],
-      "plantillas": ["numeros-reales", "inecuaciones-planteo"],
-      "investigacion": null
+      "plantillas": ["reales-practica", "numeros-reales", "inecuaciones-planteo"],
+      "investigacion": "docs/investigacion/etapas-17-20/algebra.numeros-reales.md"
     },
     {
       "id": "algebra.exponentes-y-productos-notables",
@@ -227,7 +228,7 @@
       "potencial_visual": "alto",
       "grado": 5,
       "requiere": ["algebra.funciones"],
-      "plantillas": ["grafica-perillas", "exponenciales-logaritmos", "funciones-dominio-rango"],
+      "plantillas": ["tipos-funciones-practica", "grafica-perillas"],
       "investigacion": "docs/investigacion/algebra-funciones-ideas-erroneas.md"
     },
     {
@@ -334,7 +335,7 @@
       "potencial_visual": "medio",
       "grado": 5,
       "requiere": ["algebra.funciones", "aritmetica.sucesiones-y-series"],
-      "plantillas": ["sucesiones"],
+      "plantillas": ["sucesiones", "sucesiones-practica"],
       "investigacion": null
     },
     {

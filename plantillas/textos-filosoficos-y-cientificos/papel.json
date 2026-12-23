@@ -1,0 +1,79 @@
+{
+  "titulo": "Textos filosóficos y científicos: lo observado y lo propuesto, la comparación, el sentido del autor y el contraejemplo: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Los colibríes. Cuaderno del club de ciencias. De: un alumno de 4.º. Durante un mes contamos los colibríes que visitan el jardín del colegio. Llegaron más en las mañanas que en las tardes. Creemos que buscan las flores recién abiertas. ¿Qué presenta el texto como comprobado? Datos: Observación: lo que se vio, se contó o se midió; el texto la cuenta como un hecho. Hipótesis: explicación propuesta que todavía no se comprobó; suele ir con «quizá», «podría» o «creemos». Alternativas: A) Que en las tardes los colibríes duermen en los árboles del patio.   B) Que van de mañana porque buscan las flores recién abiertas.   C) Que de mañana hubo más visitas.   D) Que ningún colibrí visita el jardín del colegio en las tardes.",
+      "respuesta": "C) Que de mañana hubo más visitas.",
+      "pasos": [
+        "El conteo de un mes muestra más colibríes en las mañanas; lo de las flores es lo que el club cree."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Los frijoles y la lluvia. Mural de biología. De: el club de biología. Regamos diez macetas de frijol con agua de lluvia y diez con agua del caño. Las de lluvia crecieron más. Las de lluvia estaban junto a la ventana; las otras, al fondo del aula. ¿Qué le falta al estudio para saber la causa del cambio? Datos: Grupo de comparación: un grupo parecido al estudiado que no recibe lo que se quiere probar. Una sola diferencia: si los grupos difieren en dos cosas, no se sabe cuál produjo el efecto. Alcance: lo que halla un estudio vale para el grupo y el lugar en que se hizo. Alternativas: A) Que las macetas de lluvia y del caño tengan la misma luz.   B) Que rieguen todas las plantas con agua de lluvia.   C) Que expliquen por qué el agua de lluvia es mejor.   D) Que rieguen los frijoles dos veces por semana.",
+      "respuesta": "A) Que las macetas de lluvia y del caño tengan la misma luz.",
+      "pasos": [
+        "Además del agua, cambió el lugar: con la ventana, no se sabe qué hizo crecer más a los frijoles."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "El vecino. Columna del periódico del barrio. De: un profesor jubilado. Para muchos, vecino es el que vive al lado. Yo llamo vecino a quien cuida la calle como si fuera suya. Hay quien vive al lado y no es vecino. ¿Qué entiende el autor por «vecino»? Datos: Sentido del autor: lo que el autor dice que entiende por una palabra en su texto. Uso común: lo que la palabra suele querer decir en la vida diaria; el autor puede dejarlo de lado. Alternativas: A) A todo el que vive en la misma calle.   B) Al que vive al lado y paga sus arbitrios.   C) A don Pedro, que vive al lado y barre la calle.   D) A quien protege lo que comparte con otros.",
+      "respuesta": "D) A quien protege lo que comparte con otros.",
+      "pasos": [
+        "Él lo dice con «yo llamo vecino a»; vivir al lado no basta."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "El cerro nublado. Dicho de la familia. De: la abuela. Cuando el cerro se nubla por la tarde, al día siguiente llueve. ¿Qué caso pondría a prueba la afirmación? Datos: Afirmación universal: dice que algo vale para todos los de un grupo; la anuncian «todo», «ningún» o «siempre que». Contraejemplo: un caso que cumple la condición y no tiene el resultado; basta uno para mostrar que no vale para todos. Alternativas: A) Un día de lluvia sin nubes en la tarde anterior.   B) Una tarde nublada en el cerro seguida de un día sin lluvia.   C) No se puede probar un dicho con un solo día.   D) Una tarde nublada y lluvia al día siguiente.",
+      "respuesta": "B) Una tarde nublada en el cerro seguida de un día sin lluvia.",
+      "pasos": [
+        "Cumple la condición, el cerro nublado, y no el resultado: no llovió."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Pregunta del simulacro. El puquio. Informe de la junta de regantes. De: la junta de regantes. Este año, el puquio de la comunidad dio menos agua que el año pasado. Quizá se deba a que se talaron los queñuales de la ladera. El próximo año mediremos también un puquio sin tala. ¿Qué presenta el texto como comprobado? Datos: Observación: lo que se vio, se contó o se midió; el texto la cuenta como un hecho. Hipótesis: explicación propuesta que todavía no se comprobó; suele ir con «quizá», «podría» o «creemos». Alternativas: A) Que los queñuales de la ladera dan leña y sombra a la comunidad.   B) Que la tala de los queñuales secó el puquio.   C) Que todos los puquios sin queñuales se secan.   D) No se puede decir nada hasta medir el otro puquio.   E) Que dio menos agua; si fue por la tala, no se sabe.",
+      "respuesta": "E) Que dio menos agua; si fue por la tala, no se sabe.",
+      "pasos": [
+        "Que dio menos agua se midió; la tala va con «quizá», y por eso medirán otro puquio."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Pregunta del simulacro. Los lentes. Estudio de la posta. De: la posta de salud. Sesenta alumnos que no veían bien la pizarra se repartieron por sorteo en dos grupos. Uno recibió lentes en marzo; el otro, en julio. Hasta julio, las notas subieron más en el primer grupo. ¿Qué permite concluir el estudio, tal como se hizo? Datos: Grupo de comparación: un grupo parecido al estudiado que no recibe lo que se quiere probar. Una sola diferencia: si los grupos difieren en dos cosas, no se sabe cuál produjo el efecto. Alcance: lo que halla un estudio vale para el grupo y el lugar en que se hizo. Alternativas: A) No se sabe nada, porque un sorteo puede fallar.   B) Que los lentes ayudaron a subir sus notas.   C) Que los lentes suben las notas de todos los alumnos.   D) Que leer de la pizarra cansa la vista.   E) Que no sirve: le falta un grupo sin lentes.",
+      "respuesta": "B) Que los lentes ayudaron a subir sus notas.",
+      "pasos": [
+        "El sorteo hizo parecidos a los grupos, y la diferencia entre ellos fueron los lentes."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Pregunta del simulacro. Lo justo. Diálogo escrito por un alumno. De: Ernesto, alumno de 5.º. Muchos dicen que es justo dar a todos lo mismo. En este diálogo, justo es dar a cada uno lo que necesita. A veces, lo mismo para todos no es justo. Caso: «En la posta, al niño con fiebre lo atienden antes que al que llegó por un control.» ¿Qué diría el autor de este caso? Datos: Sentido del autor: lo que el autor dice que entiende por una palabra en su texto. Uso común: lo que la palabra suele querer decir en la vida diaria; el autor puede dejarlo de lado. Alternativas: A) Que siempre hay que atender primero al más grave.   B) Que no es justo: todos deben esperar igual.   C) No se sabe sin conocer al otro niño.   D) No se puede llamar injusto: cada uno recibe lo que necesita.   E) Que la fiebre en un niño es peligrosa.",
+      "respuesta": "D) No se puede llamar injusto: cada uno recibe lo que necesita.",
+      "pasos": [
+        "En su diálogo, justo es dar a cada uno lo que necesita, y el niño con fiebre necesita más."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Pregunta del simulacro. El ajedrez. Folleto del club de ajedrez. De: el club de ajedrez. Todo el que juega ajedrez cada día mejora en matemática. Caso: «Iván no juega ajedrez y mejoró en matemática.» ¿Qué muestra este caso sobre la afirmación? Datos: Afirmación universal: dice que algo vale para todos los de un grupo; la anuncian «todo», «ningún» o «siempre que». Contraejemplo: un caso que cumple la condición y no tiene el resultado; basta uno para mostrar que no vale para todos. Alternativas: A) No se puede decir nada sin ver sus notas.   B) Que la desmiente, porque mejoró sin ajedrez.   C) No se puede usar en contra: Iván no juega.   D) Que la confirma, porque Iván mejoró.   E) Que nadie necesita ajedrez para mejorar.",
+      "respuesta": "C) No se puede usar en contra: Iván no juega.",
+      "pasos": [
+        "El folleto habla de quien juega cada día, e Iván no juega."
+      ]
+    }
+  ]
+}

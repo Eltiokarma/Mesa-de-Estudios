@@ -1,0 +1,336 @@
+{
+  "plantilla": "fis-induccion",
+  "nota": "Un caso por tipo (18). generar(semilla, opciones) da el problema; entrada son los datos del caso y esperado, la respuesta (número o clave del sentido).",
+  "verificacion": "Las respuestas se rehicieron con un oráculo aparte (fórmulas escritas de nuevo, π ≈ 3,14 como en los Datos, cosenos 37° = 4/5 y 53° = 3/5), que solo lee las entradas del caso; generador.test.js lo repite en 400 semillas por tipo. Los tres casos de Lenz se revisaron a mano con la regla de la mano derecha.",
+  "casos": [
+    {
+      "semilla": 0,
+      "opciones": {
+        "tipo": "flujo"
+      },
+      "entrada": {
+        "idea": "flujo",
+        "tipo": "flujo",
+        "nivel": 1,
+        "B": 0.5,
+        "cm": 1500,
+        "th": 53
+      },
+      "esperado": {
+        "respuesta": 0.045,
+        "unidad": "Wb"
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "tipo": "flujo-plano"
+      },
+      "entrada": {
+        "idea": "flujo",
+        "tipo": "flujo-plano",
+        "nivel": 2,
+        "B": 0.8,
+        "A": 2,
+        "al": 37
+      },
+      "esperado": {
+        "respuesta": 0.96,
+        "unidad": "Wb"
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "tipo": "flujo-cambio"
+      },
+      "entrada": {
+        "idea": "flujo",
+        "tipo": "flujo-cambio",
+        "nivel": 3,
+        "B": 0.8,
+        "A": 0.25,
+        "t0": 0,
+        "t1": 120
+      },
+      "esperado": {
+        "respuesta": 0.30000000000000004,
+        "unidad": "Wb"
+      }
+    },
+    {
+      "semilla": 3,
+      "opciones": {
+        "tipo": "fem-media"
+      },
+      "entrada": {
+        "idea": "faraday",
+        "tipo": "fem-media",
+        "nivel": 1,
+        "N": 100,
+        "F0": 0.4,
+        "F1": 0.7,
+        "dt": 2
+      },
+      "esperado": {
+        "respuesta": 14.999999999999996,
+        "unidad": "V"
+      }
+    },
+    {
+      "semilla": 4,
+      "opciones": {
+        "tipo": "fem-campo"
+      },
+      "entrada": {
+        "idea": "faraday",
+        "tipo": "fem-campo",
+        "nivel": 2,
+        "N": 100,
+        "cm": 500,
+        "B0": 0.1,
+        "B1": 1,
+        "ms": 20
+      },
+      "esperado": {
+        "respuesta": 225,
+        "unidad": "V"
+      }
+    },
+    {
+      "semilla": 5,
+      "opciones": {
+        "tipo": "fem-corriente"
+      },
+      "entrada": {
+        "idea": "faraday",
+        "tipo": "fem-corriente",
+        "nivel": 3,
+        "N": 100,
+        "F0": 0.1,
+        "dF": 0.2,
+        "dt": 0.1,
+        "R": 5
+      },
+      "esperado": {
+        "respuesta": 40,
+        "unidad": "A"
+      }
+    },
+    {
+      "semilla": 6,
+      "opciones": {
+        "tipo": "sentido-campo"
+      },
+      "entrada": {
+        "idea": "lenz",
+        "tipo": "sentido-campo",
+        "nivel": 1,
+        "campo": "entra",
+        "cambio": "baja"
+      },
+      "esperado": {
+        "respuesta": "horario",
+        "unidad": ""
+      }
+    },
+    {
+      "semilla": 7,
+      "opciones": {
+        "tipo": "iman"
+      },
+      "entrada": {
+        "idea": "lenz",
+        "tipo": "iman",
+        "nivel": 2,
+        "polo": "sur",
+        "mueve": "aleja"
+      },
+      "esperado": {
+        "respuesta": "atrae",
+        "unidad": ""
+      }
+    },
+    {
+      "semilla": 8,
+      "opciones": {
+        "tipo": "region"
+      },
+      "entrada": {
+        "idea": "lenz",
+        "tipo": "region",
+        "nivel": 3,
+        "campo": "sale",
+        "lugar": "entra"
+      },
+      "esperado": {
+        "respuesta": "horario",
+        "unidad": ""
+      }
+    },
+    {
+      "semilla": 9,
+      "opciones": {
+        "tipo": "barra-fem"
+      },
+      "entrada": {
+        "idea": "barra-movil",
+        "tipo": "barra-fem",
+        "nivel": 1,
+        "B": 0.2,
+        "cm": 80,
+        "v": 4
+      },
+      "esperado": {
+        "respuesta": 0.64,
+        "unidad": "V"
+      }
+    },
+    {
+      "semilla": 10,
+      "opciones": {
+        "tipo": "barra-corriente"
+      },
+      "entrada": {
+        "idea": "barra-movil",
+        "tipo": "barra-corriente",
+        "nivel": 2,
+        "B": 0.4,
+        "cm": 40,
+        "v": 5,
+        "R": 1
+      },
+      "esperado": {
+        "respuesta": 0.8,
+        "unidad": "A"
+      }
+    },
+    {
+      "semilla": 11,
+      "opciones": {
+        "tipo": "barra-fuerza"
+      },
+      "entrada": {
+        "idea": "barra-movil",
+        "tipo": "barra-fuerza",
+        "nivel": 3,
+        "B": 0.2,
+        "cm": 40,
+        "v": 10,
+        "R": 2
+      },
+      "esperado": {
+        "respuesta": 0.032000000000000015,
+        "unidad": "N"
+      }
+    },
+    {
+      "semilla": 12,
+      "opciones": {
+        "tipo": "eficaz"
+      },
+      "entrada": {
+        "idea": "generador",
+        "tipo": "eficaz",
+        "nivel": 1,
+        "X": 240,
+        "V": 0
+      },
+      "esperado": {
+        "respuesta": 240,
+        "unidad": "A"
+      }
+    },
+    {
+      "semilla": 13,
+      "opciones": {
+        "tipo": "pico"
+      },
+      "entrada": {
+        "idea": "generador",
+        "tipo": "pico",
+        "nivel": 2,
+        "N": 200,
+        "B": 0.2,
+        "A": 0.1,
+        "fr": 20
+      },
+      "esperado": {
+        "respuesta": 502.40000000000003,
+        "unidad": "V"
+      }
+    },
+    {
+      "semilla": 14,
+      "opciones": {
+        "tipo": "corriente-eficaz"
+      },
+      "entrada": {
+        "idea": "generador",
+        "tipo": "corriente-eficaz",
+        "nivel": 3,
+        "X": 200,
+        "R": 40
+      },
+      "esperado": {
+        "respuesta": 5,
+        "unidad": "A"
+      }
+    },
+    {
+      "semilla": 15,
+      "opciones": {
+        "tipo": "trafo-voltaje"
+      },
+      "entrada": {
+        "idea": "transformador",
+        "tipo": "trafo-voltaje",
+        "nivel": 1,
+        "np": 2000,
+        "ns": 500,
+        "Vp": 110
+      },
+      "esperado": {
+        "respuesta": 27.5,
+        "unidad": "V"
+      }
+    },
+    {
+      "semilla": 16,
+      "opciones": {
+        "tipo": "trafo-corriente"
+      },
+      "entrada": {
+        "idea": "transformador",
+        "tipo": "trafo-corriente",
+        "nivel": 2,
+        "np": 400,
+        "ns": 800,
+        "Vp": 220,
+        "Ip": 0.5
+      },
+      "esperado": {
+        "respuesta": 0.25,
+        "unidad": "A"
+      }
+    },
+    {
+      "semilla": 17,
+      "opciones": {
+        "tipo": "trafo-vueltas"
+      },
+      "entrada": {
+        "idea": "transformador",
+        "tipo": "trafo-vueltas",
+        "nivel": 3,
+        "np": 200,
+        "ns": 800,
+        "Vp": 440
+      },
+      "esperado": {
+        "respuesta": 800,
+        "unidad": "vueltas"
+      }
+    }
+  ]
+}

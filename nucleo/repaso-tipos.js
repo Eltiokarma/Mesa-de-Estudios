@@ -52,8 +52,9 @@
     'estequiometria-admision': todo(Q + 'estequiometria', ['grasa', 'termo', 'hidroxido', 'mineral', 'redox', 'flotacion', 'atomos']),
     // 19 nov (etapa 7, docs/etapa7/propuesta-aritmetica.md): fracciones-problemas deja de servir a MCD y MCM (la unidad
     // tiene su práctica mcd-mcm, por idea). Queda solo para Números racionales: ya no es mixto y sale de la tabla.
+    // 23 dic (etapa 19, docs/etapa19/propuesta-algebra-funciones-inversa.md): funciones-dominio-rango deja de servir a Tipos
+    // de funciones e inversa (tiene su práctica tipos-funciones-practica, por idea); sus cuatro tipos quedan sin fila.
     'funciones-dominio-rango': { ...todo(AL + 'funciones', ['racional-simplificable', 'rango-exp-abs', 'dominio-radicales', 'area-entero-abs', 'composicion']),
-      ...todo(AL + 'tipos-de-funciones-e-inversa', ['inyectiva-restringir', 'clasificar-verbal', 'costo-recipiente', 'monotonia-vf']),
       ...todo(AL + 'exponenciales-y-logaritmos', ['log-entero', 'logistico', 'dominio-log']) },
     // 19 nov (etapa 6): geo-areas-circulares deja de servir a Longitud de arco (tiene su práctica trig-arco-sector): ya no
     // es mixto y sale de la tabla.
@@ -120,7 +121,8 @@
     // práctica es trig-fundamentales); sus tipos suma-k y cofuncion quedan sin unidad, fuera del repaso.
     // 10 dic (etapa 15, docs/etapa15/propuesta-trigonometria.md, decisión 5): trig-identidades sale también de Arcos compuestos (su
     // práctica es trig-compuestos) y queda solo en Arcos múltiples: ya no es mixto y su fila sale.
-    'trig-oblicuangulos': { ...todo(T + 'triangulos-oblicuangulos', ['circunradio', 'faro', 'ley-tangentes']), ...todo(T + 'areas-y-lineas-notables', ['lado-minimo', 'ceviana', 'areas']) },
+    // 23 dic (etapa 18, docs/etapa18/propuesta-trigonometria.md): trig-oblicuangulos sale de Triángulos oblicuángulos (su
+    // práctica es trig-leyes-triangulo) y queda solo en Áreas y líneas notables: ya no es mixto y su fila sale.
     'velocidad-relativa': { ...todo(F + 'movimiento-rectilineo', ['cruce', 'marco', 'idavuelta']), botes: F + 'impulso-y-choques', bote: F + 'vectores' },
   };
 

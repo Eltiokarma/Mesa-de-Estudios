@@ -35,7 +35,9 @@
   else root.Optica3D = api;
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const N_AGUA = 1.33;
+  // 4/3, el índice del agua de toda la teoría de la unidad (segunda auditoría, 23 dic: con 1,33 la mesa leía 24,1 cm
+  // donde la teoría y el reto dicen 3/4 de la hondura).
+  const N_AGUA = 4 / 3;
   const H = 5;              // alto de la vela hasta la punta de la llama (cm)
   const A = 7;              // radio de la lente o del espejo (cm)
   const XMAX = 60, HMAX = 16;   // la imagen se dibuja si cabe: |x| ≤ 60 cm y |alto| ≤ 16 cm

@@ -15,8 +15,8 @@
  * }
  * estado = {} (no se usa).
  *
- * Colores (regla 4, los de la unidad): la vela y dₒ, rojo (c-h); la imagen y dᵢ, verde (c-d); los focos F, turquesa
- * (c-i); el ángulo θ entre los dos espejos, violeta (c-f, libre en la unidad). Los rayos van en tinta, como en el banco
+ * Colores (regla 4, los de la unidad): la vela y dₒ, naranja (c-o); la imagen y dᵢ, violeta (c-f); los focos F, turquesa
+ * (c-i); el ángulo θ entre los dos espejos, verde (c-d, libre en la unidad). Los rayos van en tinta, como en el banco
  * 2D (fis-banco-optico); la prolongación hacia una imagen virtual, punteada.
  *
  * El lugar (Mesa 3.0, con lo que pidió Karma en la tercera vuelta de Mesa 1.0: atmósfera, color y que se explique
@@ -97,7 +97,7 @@
     else if (e.elem === 'dos') {
       const L = e.o * 1.5;
       for (const a of [e.th / 2, -e.th / 2]) s += linea([0, 0, 0], [L * Math.sin(rad(a)), 0, L * Math.cos(rad(a))], { g: 3, op: 0.75 });
-      e.imagenes.forEach(im => { s += vela([im.x, 0, im.z], e.h, 'c-d', true); });
+      e.imagenes.forEach(im => { s += vela([im.x, 0, im.z], e.h, 'c-f', true); });
     } else s += linea([-20, 0, 0], [20, 0, 0], { g: 2, op: 0.5 });
     for (const r of e.rayos) {
       for (let k = 1; k < r.luz.length; k++) s += linea(r.luz[k - 1], r.luz[k], { g: 1.2, op: r.tipo === 'cono' ? 0.4 : 0.85 });
@@ -105,10 +105,10 @@
     }
     if (e.elem === 'agua') {
       const P = p2(e.objeto), Q = p2(e.imagenEn);
-      s += `<ellipse cx="${n(P[0])}" cy="${n(P[1])}" rx="9" ry="3" fill="var(--c-h)"/><ellipse cx="${n(Q[0])}" cy="${n(Q[1])}" rx="9" ry="3" fill="var(--c-d)" fill-opacity="0.6"/>`;
+      s += `<ellipse cx="${n(P[0])}" cy="${n(P[1])}" rx="9" ry="3" fill="var(--c-o)"/><ellipse cx="${n(Q[0])}" cy="${n(Q[1])}" rx="9" ry="3" fill="var(--c-f)" fill-opacity="0.6"/>`;
     } else if (e.elem !== 'dos' || true) {
-      s += vela(e.objeto, e.h, 'c-h', false);
-      if (e.cabe && e.imagenEn && e.elem !== 'dos') s += vela(e.imagenEn, e.altoImg, 'c-d', !e.img.real);
+      s += vela(e.objeto, e.h, 'c-o', false);
+      if (e.cabe && e.imagenEn && e.elem !== 'dos') s += vela(e.imagenEn, e.altoImg, 'c-f', !e.img.real);
     }
     const r = d.rotulos || {};
     if (r.dO) { const P = p2(e.elem === 'agua' ? e.objeto : e.punta); s += T.rotulo(P[0], P[1] - 10, r.dO, { ancla: 'middle', color: 'h', peso: 700 }); }
@@ -236,7 +236,7 @@
 
   function construir(T, grupo, d, e0, h) {
     const e = d.esc, osc = h.oscuro(), M = MUNDO[osc ? 'oscuro' : 'claro'], tipo = tipoDe(e.elem);
-    const tinta = h.varCss('--ink', '#2d2340'), cH = h.varCss('--c-h', '#c02a5c'), cD = h.varCss('--c-d', '#3d6b0c'), cI = h.varCss('--c-i', '#07746e'), cF = h.varCss('--c-f', '#6b3dbd');
+    const tinta = h.varCss('--ink', '#2d2340'), cO = h.varCss('--c-o', '#a95300'), cF = h.varCss('--c-f', '#6b3dbd'), cI = h.varCss('--c-i', '#07746e'), cD = h.varCss('--c-d', '#3d6b0c');
     const extras = !h.ahorro && !reducido();
     const u = { forma: forma(d), tramos: tramosDe(d), formada: null, visibles: null };
     grupo.userData.optica = u;
@@ -272,7 +272,7 @@
     // ---- La vela (objeto) ----
     let objeto = null;
     if (e.elem !== 'agua') {
-      objeto = vela(T, h, cH, e.h, { llama: llamaMat, cuerpo: { emissive: new T.Color(cH).multiplyScalar(0.18) } });
+      objeto = vela(T, h, cO, e.h, { llama: llamaMat, cuerpo: { emissive: new T.Color(cO).multiplyScalar(0.18) } });
       objeto.position.copy(P(e.objeto)); grupo.add(objeto);
       objeto.userData.tipo = 'vela'; objeto.userData.cuerpo.userData.tipo = 'vela'; tocables.push(objeto.userData.cuerpo);
       if (tipo === 'curvo') poste(e.objeto[0], 0, -0.1);
@@ -407,25 +407,25 @@
         }
         grupo.add(sinToque(piedra));
       }
-      const moneda = new T.Mesh(new T.CylinderGeometry(2.4 * S, 2.4 * S, 0.5 * S, 24), h.material(cH, { shininess: 90 }));
+      const moneda = new T.Mesh(new T.CylinderGeometry(2.4 * S, 2.4 * S, 0.5 * S, 24), h.material(cO, { shininess: 90 }));
       moneda.position.copy(P(e.objeto)); grupo.add(moneda); moneda.userData.tipo = 'moneda'; tocables.push(moneda); u.moneda = moneda;
       charco.scale.set(3.6, 2.2, 1); charco.position.copy(P([0, 0.06, 0])); grupo.add(charco);
     }
 
-    // ---- La imagen (verde) ----
+    // ---- La imagen (violeta) ----
     if (e.elem === 'dos') {
       u.imagenes = e.imagenes.map(im => {
-        const g = vela(T, h, cD, e.h, { cuerpo: { transparent: true, opacity: 0.7 }, llama: new T.MeshBasicMaterial({ color: new T.Color(M.llama), transparent: true, opacity: 0.6 }) });
+        const g = vela(T, h, cF, e.h, { cuerpo: { transparent: true, opacity: 0.7 }, llama: new T.MeshBasicMaterial({ color: new T.Color(M.llama), transparent: true, opacity: 0.6 }) });
         g.position.copy(P([im.x, 0, im.z])); grupo.add(g); g.userData.cuerpo.userData.tipo = 'imagen'; tocables.push(g.userData.cuerpo);
         return g;
       });
     } else if (e.cabe && e.imagenEn && e.elem !== 'agua') {
       const op = e.img.real ? 1 : 0.6;
-      const g = vela(T, h, cD, e.altoImg, { cuerpo: { transparent: true, opacity: op }, llama: new T.MeshBasicMaterial({ color: new T.Color(M.llama), transparent: true, opacity: op }) });
+      const g = vela(T, h, cF, e.altoImg, { cuerpo: { transparent: true, opacity: op }, llama: new T.MeshBasicMaterial({ color: new T.Color(M.llama), transparent: true, opacity: op }) });
       g.position.copy(P(e.imagenEn)); grupo.add(g); g.userData.cuerpo.userData.tipo = 'imagen'; tocables.push(g.userData.cuerpo);
       u.imagen = g; u.opImg = op;
     } else if (e.elem === 'agua') {
-      const g = new T.Mesh(new T.CylinderGeometry(2.4 * S, 2.4 * S, 0.5 * S, 24), h.material(cD, { transparent: true, opacity: 0.85, emissive: new T.Color(cD).multiplyScalar(0.2) }));
+      const g = new T.Mesh(new T.CylinderGeometry(2.4 * S, 2.4 * S, 0.5 * S, 24), h.material(cF, { transparent: true, opacity: 0.85, emissive: new T.Color(cF).multiplyScalar(0.2) }));
       g.position.copy(P(e.imagenEn)); grupo.add(g); g.userData.tipo = 'imagen'; tocables.push(g);
       u.imagen = g; u.opImg = 0.85;
     }
@@ -466,7 +466,7 @@
     u.rastro.instanceMatrix.needsUpdate = true;
     if (u.cunas) u.cunas.forEach((c, k) => ponerTramo(T, u.rayas, u.virt.length + k, d, c[0], c[1], 1, tmp));
 
-    // ---- Medidas: dₒ (rojo) y dᵢ (verde) como reglas sobre la mesa o junto a la pecera, con su número ----
+    // ---- Medidas: dₒ (naranja) y dᵢ (violeta) como reglas sobre la mesa o junto a la pecera, con su número ----
     const regla = (a, b, color) => {
       const g = new T.Group(), A2 = P(a), B2 = P(b), v = B2.clone().sub(A2), l = v.length();
       if (l < 1e-4) return g;
@@ -478,24 +478,24 @@
     const R = d.rotulos || {}, etq = [];
     if (tipo === 'curvo' || e.elem === 'plano') {
       const yR = tipo === 'curvo' ? mesaY + 1.2 : 0.3, zR = tipo === 'curvo' ? 4.5 : 6;
-      regla([e.objeto[0], yR, zR], [0, yR, zR], cH);
-      if (R.dO) etq.push([[e.objeto[0] / 2, yR + 1.5, zR], R.dO, 'c-h']);
+      regla([e.objeto[0], yR, zR], [0, yR, zR], cO);
+      if (R.dO) etq.push([[e.objeto[0] / 2, yR + 1.5, zR], R.dO, 'c-o']);
       if (e.cabe && e.imagenEn) {
-        regla([0, yR, zR + 3], [e.imagenEn[0], yR, zR + 3], cD);
-        if (R.dI) etq.push([[e.imagenEn[0] / 2, yR - 1.6, zR + 3], R.dI, 'c-d']);
+        regla([0, yR, zR + 3], [e.imagenEn[0], yR, zR + 3], cF);
+        if (R.dI) etq.push([[e.imagenEn[0] / 2, yR - 1.6, zR + 3], R.dI, 'c-f']);
       }
     } else if (e.elem === 'agua') {
       const x = -21, z = 11.2;
-      regla([x, 0, z], [x, e.objeto[1], z], cH); regla([x - 2.5, 0, z], [x - 2.5, e.imagenEn[1], z], cD);
-      if (R.dO) etq.push([[x + 1, e.objeto[1] * 0.78, z], R.dO, 'c-h']);
-      if (R.dI) etq.push([[x - 2, e.imagenEn[1] * 0.45, z], R.dI, 'c-d']);
+      regla([x, 0, z], [x, e.objeto[1], z], cO); regla([x - 2.5, 0, z], [x - 2.5, e.imagenEn[1], z], cF);
+      if (R.dO) etq.push([[x + 1, e.objeto[1] * 0.78, z], R.dO, 'c-o']);
+      if (R.dI) etq.push([[x - 2, e.imagenEn[1] * 0.45, z], R.dI, 'c-f']);
     } else if (e.elem === 'dos') {
-      regla([0, 0.3, 0], e.objeto.map((c, k) => (k === 1 ? 0.3 : c)), cH);
-      if (R.dO) etq.push([[3.2, 0.3, e.o * 0.55], R.dO, 'c-h']);
-      if (R.th) etq.push([[0, 0.5, 3.2], R.th, 'c-f']);
+      regla([0, 0.3, 0], e.objeto.map((c, k) => (k === 1 ? 0.3 : c)), cO);
+      if (R.dO) etq.push([[3.2, 0.3, e.o * 0.55], R.dO, 'c-o']);
+      if (R.th) etq.push([[0, 0.5, 3.2], R.th, 'c-d']);
       if (R.n) etq.push([[-e.o - 6, 0.5, -e.o * 0.25], R.n, null]);
-      // El arco de θ en la mesa, en violeta.
-      const arco = new T.Mesh(new T.TorusGeometry(4 * S, 0.22 * S, 6, 24, rad(e.th)), h.material(cF));
+      // El arco de θ en la mesa, en verde.
+      const arco = new T.Mesh(new T.TorusGeometry(4 * S, 0.22 * S, 6, 24, rad(e.th)), h.material(cD));
       // El toro va en el plano xy desde +x; girado a la mesa, el ángulo φ cae en (cos φ, 0, −sen φ): de −90° − θ/2 a −90° + θ/2.
       arco.rotation.set(-Math.PI / 2, 0, rad(-90 - e.th / 2));
       arco.position.copy(P([0, 0.4, 0])); grupo.add(arco);

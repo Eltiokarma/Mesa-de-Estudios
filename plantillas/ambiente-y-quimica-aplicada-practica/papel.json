@@ -1,0 +1,87 @@
+{
+  "titulo": "Ambiente y química aplicada: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "En una zona, la lluvia cae con pH 4,3 y daña las hojas de los cultivos. ¿Qué emisión hay que reducir para cortar la causa? Datos: Efecto invernadero: gases que absorben el infrarrojo que emite la Tierra. Capa de ozono: O₃ de la estratosfera, que filtra el ultravioleta. Lluvia ácida: agua con ácidos formados en el aire, con pH menor que 5,6. Smog fotoquímico: O₃ y otros irritantes formados junto al suelo con luz solar. Alternativas: A) O₃   B) CO₂ y CH₄   C) SO₂ y NOₓ   D) CFC   E) CO",
+      "respuesta": "C) SO₂ y NOₓ",
+      "pasos": [
+        "El problema es la lluvia ácida. Lo causan sustancias que forman ácidos con el agua del aire.",
+        "SO₂ y NOₓ → lluvia ácida"
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Una planta sedimenta, filtra y clora, pero no agrega coagulante. ¿Qué riesgo principal queda en el agua que reparte? Datos: En el agua puede haber partículas sueltas, microbios y sustancias disueltas. Coagulante: sustancia que junta la arcilla fina en grumos, los flóculos. Alternativas: A) Un metal disuelto   B) Microbios que no se ven   C) Arcilla fina que la enturbia   D) Ninguno: sale lista para beber   E) Flóculos en el caño",
+      "respuesta": "C) Arcilla fina que la enturbia",
+      "pasos": [
+        "Reviso cada clase por separado. En esta planta, la arcilla fina no se juntó en flóculos, y suelta casi no se asienta ni queda en la arena.",
+        "sin coagulante → queda arcilla fina"
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "A una laguna llegan varios vertidos, en poca cantidad, y el agua se pone verde de algas. ¿Cuál de ellos lo explica? Datos: Nutrientes de las algas: compuestos con nitrógeno o con fósforo. Alternativas: A) Sal de mesa   B) Arena de una obra   C) Agua caliente   D) Fertilizante con nitratos   E) Aceite de motor",
+      "respuesta": "D) Fertilizante con nitratos",
+      "pasos": [
+        "Hay que buscar un nutriente. Fertilizante con nitratos: aporta nitrógeno. Los demás pueden dañar la laguna, pero por otro camino.",
+        "nitrógeno → más algas"
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "De 600 kg de latas de aluminio desechados se recolecta el 50 %. Al final vuelven 285 kg como material. ¿Qué porcentaje de lo que recibe recupera la planta? Datos: Recolectado: parte de lo desechado que llega a la planta. Recuperado: parte de lo que llegó a la planta que sale como material nuevo. Alternativas: A) 95 %   B) 2,5 %   C) 47,5 %   D) 5 %   E) 50 %",
+      "respuesta": "A) 95 %",
+      "pasos": [
+        "La planta recibe 600 · 0,5 = 300 kg. Se compara lo que vuelve con esa masa.",
+        "285 / 300 = 0,95 = 95 %"
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Por condensación se unen 6 moléculas de alanina en una sola cadena abierta. ¿Qué masa molar tiene la cadena? Datos: Condensación: cada unión entre dos piezas suelta una molécula de H₂O, de 18 g/mol. Masa molar de la alanina: 89 g/mol. Alternativas: A) 516 g/mol   B) 624 g/mol   C) 444 g/mol   D) 534 g/mol   E) 426 g/mol",
+      "respuesta": "C) 444 g/mol",
+      "pasos": [
+        "Con 6 piezas en fila hay 5 uniones, y cada una suelta un H₂O.",
+        "6 · 89 − 5 · 18 = 444 g/mol"
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Un cubo de 1 cm de arista se corta en cubitos iguales, con 6 partes en cada arista. ¿Cuánto suma el área de todos los cubitos? Datos: Área de un cubo de arista a: 6a². Con 6 partes por arista salen 6 · 6 · 6 cubitos. Alternativas: A) 216 cm²   B) 6 cm²   C) 1296 cm²   D) 0,17 cm²   E) 36 cm²",
+      "respuesta": "E) 36 cm²",
+      "pasos": [
+        "Hay 216 cubitos y cada uno tiene 36 veces menos área que el entero. El área total queda multiplicada por 6.",
+        "6 · 1² · 6 = 36 cm²"
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Una fundición atrapa 80 kg de SO₂ antes de que salga por la chimenea y lo convierte todo en ácido sulfúrico. ¿Qué masa de H₂SO₄ obtiene? Datos: Reacción total: 2 SO₂ + O₂ + 2 H₂O → 2 H₂SO₄. Masas molares: SO₂, 64 g/mol; H₂SO₄, 98 g/mol. Alternativas: A) 80 kg   B) 52,2 kg   C) 122,5 kg   D) 245 kg   E) 40 kg",
+      "respuesta": "C) 122,5 kg",
+      "pasos": [
+        "Cada SO₂ da un H₂SO₄, porque los dos llevan un átomo de S. Por cada 64 de SO₂ salen 98 de ácido.",
+        "80 · 98/64 = 122,5 kg"
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Un trozo de hierro de 11,2 g se oxida por completo y todo queda como Fe₂O₃ seco. ¿Qué masa de oxígeno se le unió? Datos: Reacción: 4 Fe + 3 O₂ → 2 Fe₂O₃. Masas molares: Fe, 56 g/mol; O, 16 g/mol; Fe₂O₃, 160 g/mol. Alternativas: A) 9,6 g   B) 4,8 g   C) 1,6 g   D) 11,2 g   E) 0 g: el hierro se gasta",
+      "respuesta": "B) 4,8 g",
+      "pasos": [
+        "En Fe₂O₃, a cada 112 g de hierro le tocan 3 · 16 = 48 g de oxígeno.",
+        "11,2 · 48/112 = 4,8 g"
+      ]
+    }
+  ]
+}

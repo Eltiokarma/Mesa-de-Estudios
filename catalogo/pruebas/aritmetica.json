@@ -602,6 +602,30 @@
     "LP-cuenta-los-que-cumplen": {
       "respaldo": "hipotesis",
       "describe": "Cuenta los elementos que cumplen la propiedad en vez de los que no la cumplen"
+    },
+    "CJ-parejas-con-el-centro": {
+      "respaldo": "hipotesis",
+      "describe": "Suma los datos de las tres parejas sin quitarles a los que están en los tres grupos (CJ-11 y CJX-PARES-INCLUSIVOS, investigación de Conjuntos)"
+    },
+    "CJ-exactamente-como-al-menos": {
+      "respaldo": "hipotesis",
+      "describe": "Toma «exactamente dos» por «al menos dos» y suma a los del centro (CJ-11, investigación de Conjuntos)"
+    },
+    "CJ-una-sola-pareja": {
+      "respaldo": "hipotesis",
+      "describe": "Quita el centro de una pareja y olvida las otras dos"
+    },
+    "CJ-carroll-casilla-vecina": {
+      "respaldo": "hipotesis",
+      "describe": "En una tabla de dos características, responde con la casilla vecina de la misma fila o columna"
+    },
+    "CJ-carroll-otra-fila": {
+      "respaldo": "hipotesis",
+      "describe": "En una tabla de dos características, resta dentro de la otra fila: da la casilla del otro grupo"
+    },
+    "CJ-carroll-olvida-una-condicion": {
+      "respaldo": "hipotesis",
+      "describe": "Usa una sola de las dos características: resta del total sin mirar el otro grupo"
     }
   },
   "pares": [
@@ -4009,6 +4033,144 @@
             "texto": "17 elementos",
             "valor": 17,
             "error": "LP-cuenta-los-que-cumplen"
+          }
+        ]
+      }
+    },
+    {
+      "par": "cj-01",
+      "plantilla": "conjuntos-practica",
+      "unidad": "aritmetica.conjuntos",
+      "nombreUnidad": "Conjuntos",
+      "mide": "Exactamente dos de tres grupos desde los datos de las parejas: a cada pareja se le quita el centro antes de sumar",
+      "A": {
+        "enunciado": "En un colegio, 14 estudiantes practican natación y básquet, 11 practican natación y atletismo, y 9 practican básquet y atletismo. En cada uno de esos datos están los 4 que practican los tres. ¿Cuántos practican exactamente dos de esos deportes?",
+        "datos": {
+          "pab": 14,
+          "pac": 11,
+          "pbc": 9,
+          "x": 4
+        },
+        "opciones": [
+          {
+            "texto": "34 estudiantes",
+            "valor": 34,
+            "error": "CJ-parejas-con-el-centro"
+          },
+          {
+            "texto": "22 estudiantes",
+            "valor": 22,
+            "correcta": true
+          },
+          {
+            "texto": "10 estudiantes",
+            "valor": 10,
+            "error": "CJ-una-sola-pareja"
+          },
+          {
+            "texto": "26 estudiantes",
+            "valor": 26,
+            "error": "CJ-exactamente-como-al-menos"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "En un club escolar, 12 estudiantes participan en ajedrez y oratoria, 10 participan en ajedrez y robótica, y 8 participan en oratoria y robótica. En cada uno de esos datos están los 3 que participan en los tres. ¿Cuántos participan en exactamente dos de esas actividades?",
+        "datos": {
+          "pab": 12,
+          "pac": 10,
+          "pbc": 8,
+          "x": 3
+        },
+        "opciones": [
+          {
+            "texto": "9 estudiantes",
+            "valor": 9,
+            "error": "CJ-una-sola-pareja"
+          },
+          {
+            "texto": "24 estudiantes",
+            "valor": 24,
+            "error": "CJ-exactamente-como-al-menos"
+          },
+          {
+            "texto": "21 estudiantes",
+            "valor": 21,
+            "correcta": true
+          },
+          {
+            "texto": "30 estudiantes",
+            "valor": 30,
+            "error": "CJ-parejas-con-el-centro"
+          }
+        ]
+      }
+    },
+    {
+      "par": "cj-02",
+      "plantilla": "conjuntos-practica",
+      "unidad": "aritmetica.conjuntos",
+      "nombreUnidad": "Conjuntos",
+      "mide": "Diagrama de Carroll: la casilla que falta sale del total de su fila y de la casilla vecina, no del total general",
+      "A": {
+        "enunciado": "En una promoción de 45 estudiantes, 20 son del turno mañana. 18 estudiantes llevan el taller de robótica, y 7 de ellos son del turno mañana. ¿Cuántos estudiantes del turno tarde no llevan robótica?",
+        "datos": {
+          "T": 45,
+          "H": 20,
+          "S": 18,
+          "hs": 7
+        },
+        "opciones": [
+          {
+            "texto": "13 estudiantes",
+            "valor": 13,
+            "error": "CJ-carroll-otra-fila"
+          },
+          {
+            "texto": "14 estudiantes",
+            "valor": 14,
+            "correcta": true
+          },
+          {
+            "texto": "27 estudiantes",
+            "valor": 27,
+            "error": "CJ-carroll-olvida-una-condicion"
+          },
+          {
+            "texto": "11 estudiantes",
+            "valor": 11,
+            "error": "CJ-carroll-casilla-vecina"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "En una academia de 52 postulantes, 24 vienen de colegio público. 19 postulantes reciben beca, y 6 de ellos vienen de colegio público. ¿Cuántos postulantes de colegio privado no reciben beca?",
+        "datos": {
+          "T": 52,
+          "H": 24,
+          "S": 19,
+          "hs": 6
+        },
+        "opciones": [
+          {
+            "texto": "33 postulantes",
+            "valor": 33,
+            "error": "CJ-carroll-olvida-una-condicion"
+          },
+          {
+            "texto": "13 postulantes",
+            "valor": 13,
+            "error": "CJ-carroll-casilla-vecina"
+          },
+          {
+            "texto": "18 postulantes",
+            "valor": 18,
+            "error": "CJ-carroll-otra-fila"
+          },
+          {
+            "texto": "15 postulantes",
+            "valor": 15,
+            "correcta": true
           }
         ]
       }

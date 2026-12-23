@@ -93,10 +93,10 @@
     datos.caras.push({ puntos: esq, color: 'tinta', opacidad: 0.12 });
     datos.trazos.push({ puntos: esq, color: 'tinta', cerrado: true });
     const sombra = esq.map(p => [p[0], p[1], PISO]);
-    if (Math.abs(r.cos) > 1e-9) datos.caras.push({ puntos: sombra, color: 'c-d', opacidad: 0.4 });
-    else datos.trazos.push({ puntos: [sombra[0], sombra[1]], color: 'c-d' });
+    if (Math.abs(r.cos) > 1e-9) datos.caras.push({ puntos: sombra, color: 'c-f', opacidad: 0.4 });
+    else datos.trazos.push({ puntos: [sombra[0], sombra[1]], color: 'c-f' });
     datos.flechas.push({ de: [0, 0, 0], a: [0, -1.3 * sn, 1.3 * c], color: 'tinta', rotulo: 'n', grosor: 0.6 });
-    datos.rotulos.push({ en: [s + 0.5, s * c, PISO], texto: 'Φ', color: 'c-d' });
+    datos.rotulos.push({ en: [s + 0.5, s * c, PISO], texto: 'Φ', color: 'c-f' });
     datos.alt = `Espira de ${f(v.A)} m² inclinada ${f(v.th, 0)}° respecto del campo vertical B de ${f(v.B, 1)} T: `
       + `su sombra en el piso es lo que cruza el campo; flujo Φ = ${f(r.Phi, 3)} Wb.`;
     return { datos, Phi: r.Phi, cos: r.cos, sombra: v.A * Math.abs(r.cos) };

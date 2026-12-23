@@ -1,0 +1,79 @@
+{
+  "titulo": "Inglés por idea: la palabra en su oración, las palabras pequeñas, main idea, true o not stated, y lo que el texto sugiere: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Helpers needed. Mural del colegio, en Puno. De: la dirección. We need students to assist the teachers on Sports Day. They will carry water and help the younger children. ¿Qué quiere decir «assist» en este texto? Datos: Cognado: palabra inglesa que se parece a una española y significa lo mismo. Falso amigo: palabra inglesa que se parece a una española y significa otra cosa. Una palabra de varios sentidos toma el que encaja con las palabras de su oración. Alternativas: A) Competir   B) Asistir como público   C) Ayudar a los profesores   D) Llegar temprano",
+      "respuesta": "C) Ayudar a los profesores",
+      "pasos": [
+        "La oración 2 dice qué harán: cargar agua y ayudar a los más pequeños; eso es ayudar a los profesores."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Market news. Mensaje en el chat de las caseras. De: doña Marta. Few people came to the market this morning. It was raining very hard. ¿Qué dice el texto en inglés? Datos: Not y never niegan el verbo que acompañan. All: todos; most: la mayoría; some: algunos; a few: unos cuantos; few: pocos, casi ninguno; no: ninguno. Used to con un verbo: algo que pasaba y ya no pasa. Will con un verbo: algo que va a pasar. Alternativas: A) Esta mañana vinieron unas cuantas personas al mercado   B) Casi nadie fue al mercado esta mañana   C) El mercado no abrió esta mañana   D) Mañana vendrán pocas personas al mercado",
+      "respuesta": "B) Casi nadie fue al mercado esta mañana",
+      "pasos": [
+        "«few» es pocos, casi nadie, y «came … this morning» dice que fue esta mañana."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Save water. Folleto de la empresa de agua. De: la empresa de agua. In July there is less water in the reservoir. Please close the tap while you brush your teeth. Small actions can save many liters. What is the main purpose of the text? Datos: Main idea: lo que el texto entero dice de su tema, en una oración. Title: el nombre del texto; dice su tema en pocas palabras. Purpose: para qué se escribió el texto, como informar, invitar, pedir o avisar. Alternativas: A) To sell a new kind of water tap   B) To ask people to save water   C) To explain how children should brush   D) To say that there is more water in July",
+      "respuesta": "B) To ask people to save water",
+      "pasos": [
+        "El folleto explica que en julio hay menos agua y pide gestos para ahorrarla."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Art workshop. Puerta de la casa de la cultura. De: la casa de la cultura. Free painting workshop for children from 8 to 12. Classes are on Saturdays at 3:00. Which statement is true, according to the text? Datos: True: una oración del texto lo dice, con esas palabras o con otras. False: una oración del texto dice lo contrario. Not stated: ninguna oración del texto lo dice ni lo niega. Alternativas: A) The painting workshop costs 5 soles   B) The teacher gives paint to each child   C) Children of 10 can join the free workshop   D) Every child in town must go to the painting workshop",
+      "respuesta": "C) Children of 10 can join the free workshop",
+      "pasos": [
+        "La oración 1 dice que es para niños de 8 a 12, y 10 está entre esas edades."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Mensaje de Teo. Mensaje en el chat de la familia. De: Teo. I finished second in the math contest! Only Andrea from Puno got more points than me. What can be inferred from the text? Datos: Infer: sacar algo que el texto no escribe, pero que sale de sus oraciones. Suggest: dar a entender algo sin decirlo con todas las palabras. Most likely: lo más probable, según lo que dice el texto. Alternativas: A) Teo lost because the test was unfair   B) Teo will study engineering   C) Andrea won the math contest   D) Contests in Puno are very hard",
+      "respuesta": "C) Andrea won the math contest",
+      "pasos": [
+        "Si Teo quedó segundo y solo Andrea sacó más puntos, ella quedó primera."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Pregunta del simulacro. Bus seats. Mensaje en el chat de la promoción. De: el delegado. Is there room for one more person on the bus to Lampa? My cousin wants to come with us. ¿Qué quiere decir «room» en este texto? Datos: Cognado: palabra inglesa que se parece a una española y significa lo mismo. Falso amigo: palabra inglesa que se parece a una española y significa otra cosa. Una palabra de varios sentidos toma el que encaja con las palabras de su oración. Alternativas: A) Pasaje   B) Sitio   C) Un asiento reservado   D) Un cuarto de la casa   E) El primo que quiere viajar",
+      "respuesta": "B) Sitio",
+      "pasos": [
+        "Se pregunta si cabe una persona más en el bus: «room» es espacio, sitio."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Pregunta del simulacro. School band. Mural del colegio, en Juliaca. De: el profesor de música. Our school band will play at the Candelaria festival. We practice every afternoon after classes. New members are welcome, even if they cannot play yet. What is the main idea of the text? Datos: Main idea: lo que el texto entero dice de su tema, en una oración. Title: el nombre del texto; dice su tema en pocas palabras. Purpose: para qué se escribió el texto, como informar, invitar, pedir o avisar. Alternativas: A) The band invites new members as it prepares for the festival   B) The band will play at the Candelaria   C) Music is part of festivals in Peru   D) The band will travel to other cities to play   E) The band practices each afternoon after school",
+      "respuesta": "A) The band invites new members as it prepares for the festival",
+      "pasos": [
+        "Cubre las tres oraciones: la banda tocará en la fiesta, ensaya cada tarde e invita a nuevos miembros."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Pregunta del simulacro. Pool hours. Entrada del coliseo, en Puno. De: la municipalidad. The pool opens at 6:00 and closes at 20:00. You must take a shower before you swim. Which statement is false, according to the text? Datos: True: una oración del texto lo dice, con esas palabras o con otras. False: una oración del texto dice lo contrario. Not stated: ninguna oración del texto lo dice ni lo niega. Alternativas: A) The pool is open all night   B) Swimmers must shower first   C) Swimming is good exercise   D) You can swim there from 6:00 to 20:00   E) The pool has a small café for visitors",
+      "respuesta": "A) The pool is open all night",
+      "pasos": [
+        "La oración 1 dice que cierra a las 20:00: eso choca con abrir toda la noche."
+      ]
+    }
+  ]
+}

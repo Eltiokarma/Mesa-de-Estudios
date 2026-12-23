@@ -8,9 +8,9 @@
  *
  * El lugar: un banco de madera de un taller de electricidad con un tablero perforado detrás, del que cuelgan alambre y
  * herramientas; en la central, una ventana a los Andes. Objetos dibujados por la sesión como prueba (Gerson decide si
- * los cambia). Colores (los de la unidad): B turquesa (c-i, las líneas de campo), Φ verde (c-d, lo que el campo cruza:
- * el disco de la bobina, el área del circuito, las flechas del flujo en el núcleo), ε carmín (c-h, la fem y la traza del
- * osciloscopio), v naranja (c-o). La corriente va en tinta clara: puntos que avanzan por el alambre en su sentido. Lo
+ * los cambia). Colores (los de la unidad): B turquesa (c-i, las líneas de campo), Φ violeta (c-f, lo que el campo cruza:
+ * el disco de la bobina, el área del circuito, las flechas del flujo en el núcleo), ε naranja (c-o, la fem y la traza del
+ * osciloscopio); v, en tinta, como en la teoría (23 dic: antes Φ verde, ε carmín y v naranja). La corriente va en tinta clara: puntos que avanzan por el alambre en su sentido. Lo
  * demás en tonos neutros (madera, cartón, cobre esmaltado oscuro, acero, vidrio), sin acercarse a esos colores.
  *
  * Vida (sin exagerar ninguna medida): el foco se enciende y calienta lo que lo rodea solo mientras el flujo cambia; la
@@ -39,7 +39,7 @@
 })(typeof self !== 'undefined' ? self : this, function (Kit) {
   'use strict';
   const rad = g => g * Math.PI / 180;
-  const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c', 'c-d': '#3d6b0c' };
+  const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c', 'c-d': '#3d6b0c', 'c-f': '#6b3dbd' };
   const lista = x => (Array.isArray(x) ? x : []);
   const vistaDe = d => d.vista || { giro: -24, inclinacion: 20 };
   const aTres = p => [p[0], p[2], -p[1]];                       // física (z arriba) → three.js (y arriba)
@@ -100,7 +100,7 @@
   const texto = (p, t, c, dx = 6, dy = -6) => `<text x="${n(p[0] + dx)}" y="${n(p[1] + dy)}" fill="${col(c)}" font-size="13" font-weight="700" paint-order="stroke" stroke="var(--card, #fff)" stroke-width="3">${esc(t)}</text>`;
   function dibujar(d) {
     const P = plano(d), s = [];
-    for (const f of P.flujo) s.push(`<polygon points="${pl(f)}" fill="${col('c-d')}" fill-opacity="0.28"/>`);
+    for (const f of P.flujo) s.push(`<polygon points="${pl(f)}" fill="${col('c-f')}" fill-opacity="0.28"/>`);
     for (const l of P.lineas) s.push(`<polyline points="${pl(l)}" fill="none" stroke="${col('c-i')}" stroke-opacity="0.55" stroke-width="1.2"/>`);
     for (const c of P.cajas) s.push(`<polygon points="${pl(c.slice(4))}" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-opacity="0.6"/>`);
     for (const b of P.bobinas) s.push(`<polyline points="${pl(b)}" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.6"/>`);
@@ -495,9 +495,9 @@
         grupo.add(dice(m, 'Núcleo de hierro: lleva el flujo de una bobina a la otra.'));
         const base = cajaM(V([0, 0, 0]).add(new T.Vector3(0, 0.5 * k, 0)), [N0.x1 - N0.x0 + 4, g2 + 3, 1], h.material(P.madera)); grupo.add(base);
       }
-      // Flechas del flujo en el núcleo (Φ, verde): siete conos que cambian de sentido y de tamaño con Φ.
+      // Flechas del flujo en el núcleo (Φ, violeta): siete conos que cambian de sentido y de tamaño con Φ.
       if (lista(d.marcas).length) {
-        const im = new T.InstancedMesh(new T.ConeGeometry(1.05 * k, 2.4 * k, 12), h.material(colorVar('c-d'), { shininess: 30 }), d.marcas.length);
+        const im = new T.InstancedMesh(new T.ConeGeometry(1.05 * k, 2.4 * k, 12), h.material(colorVar('c-f'), { shininess: 30 }), d.marcas.length);
         grupo.add(sinToque(im)); vivos.marcas = im;
       }
       // Fuente: el tomacorriente de la pared (220 V) o una batería de 12 V.
@@ -519,20 +519,20 @@
         const mango = cilindro(L([S.largo, 0, 0]), L([S.largo + 0.2, 0, 1.6]), 0.3 * k, h.material(P.forro)); en(S.grupo, mango);
       }
 
-      // Lo que el campo cruza (Φ, verde): disco dentro de la bobina o rectángulo de área. Se actualiza en cada cuadro.
+      // Lo que el campo cruza (Φ, violeta): disco dentro de la bobina o rectángulo de área. Se actualiza en cada cuadro.
       vivos.flujo = lista(d.flujo).map(fl => {
         const geo = new T.BufferGeometry(), nv = fl.tipo === 'disco' ? 25 : 4;
         geo.setAttribute('position', new T.Float32BufferAttribute(new Array(nv * 3).fill(0), 3));
         const idx = []; if (fl.tipo === 'disco') for (let i = 1; i < 24; i++) idx.push(0, i, i + 1); else idx.push(0, 1, 2, 0, 2, 3);
         if (fl.tipo === 'disco') idx.push(0, 24, 1);
         geo.setIndex(idx);
-        const m = new T.Mesh(geo, new T.MeshBasicMaterial({ color: new T.Color(colorVar('c-d')), transparent: true, opacity: 0.4, side: T.DoubleSide, depthWrite: false }));
+        const m = new T.Mesh(geo, new T.MeshBasicMaterial({ color: new T.Color(colorVar('c-f')), transparent: true, opacity: 0.4, side: T.DoubleSide, depthWrite: false }));
         m.renderOrder = 1; m.raycast = () => {}; en(fl.grupo, m);
         // El disco de la bobina va dentro de las vueltas: se dibuja «en rayos X» (sin prueba de profundidad) y con su
-        // borde verde, para que se vea entre el alambre aunque el flujo sea chico.
+        // borde violeta, para que se vea entre el alambre aunque el flujo sea chico.
         if (fl.tipo === 'disco') {
           m.material.depthTest = false; m.renderOrder = 5;
-          const aro = new T.Mesh(new T.TorusGeometry(fl.r * k, 0.11 * k, 8, 40), new T.MeshBasicMaterial({ color: new T.Color(colorVar('c-d')), transparent: true, opacity: 0.9, depthTest: false, depthWrite: false }));
+          const aro = new T.Mesh(new T.TorusGeometry(fl.r * k, 0.11 * k, 8, 40), new T.MeshBasicMaterial({ color: new T.Color(colorVar('c-f')), transparent: true, opacity: 0.9, depthTest: false, depthWrite: false }));
           aro.renderOrder = 6; aro.position.copy(V(fl.centro)); aro.rotation.y = Math.PI / 2; grupo.add(sinToque(aro));
         }
         return { m, tipo: fl.tipo, grupo: fl.grupo };
@@ -553,7 +553,7 @@
         if (!h.ahorro) { luz = new T.PointLight(new T.Color(P.luz), 0, 9 * k / 0.2, 1.6); luz.position.copy(P0(3.6 * chico)); en(Fo.grupo, luz); }
         vivos.foco = { fil, halo, luz, vidrio, chico, frio: new T.Color(P.filamentoFrio), caliente: new T.Color(P.luz) };
       }
-      // Osciloscopio: caja, pantalla oscura con rejilla y la traza de ε (carmín) que se dibuja hasta t.
+      // Osciloscopio: caja, pantalla oscura con rejilla y la traza de ε (naranja) que se dibuja hasta t.
       if (d.osci) {
         const O = d.osci, w = O.ancho, a = O.alto;
         const cuerpo = cajaM(V([O.en[0], O.en[1], 0]), [w + 1.4, 3.2, a + 1.6], brillante(P.osci, { shininess: 40 })); grupo.add(dice(cuerpo, 'Osciloscopio: dibuja la fem en el tiempo.'));
@@ -571,7 +571,7 @@
           if (i) idx.push(2 * i - 2, 2 * i - 1, 2 * i, 2 * i - 1, 2 * i + 1, 2 * i);
         });
         const tg = new T.BufferGeometry(); tg.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); tg.setIndex(idx);
-        const traza = new T.Mesh(tg, new T.MeshBasicMaterial({ color: new T.Color(colorVar('c-h')), side: T.DoubleSide })); grupo.add(sinToque(traza));
+        const traza = new T.Mesh(tg, new T.MeshBasicMaterial({ color: new T.Color(colorVar('c-o')), side: T.DoubleSide })); grupo.add(sinToque(traza));
         const punto = new T.Mesh(new T.SphereGeometry(0.26 * k, 12, 8), new T.MeshBasicMaterial({ color: new T.Color(oscuro ? '#ffffff' : '#fff4f7') })); grupo.add(sinToque(punto));
         vivos.osci = { traza, punto, O, w, a, z0, yP };
       }
@@ -599,7 +599,7 @@
     },
   };
 
-  // Lo que cambia en cada cuadro: los marcos que se mueven, la aguja, el foco, el área verde, la traza, las cargas,
+  // Lo que cambia en cada cuadro: los marcos que se mueven, la aguja, el foco, el área violeta, la traza, las cargas,
   // las flechas del flujo, las flechas de v y los rótulos.
   function aplicar(T, grupo, d, h) {
     const vivos = grupo.userData.vivos, k = d.escala || 0.2, V = p => new T.Vector3(...aEscena(d, p)), L = p => new T.Vector3(...aTres(p.map(x => x * k)));

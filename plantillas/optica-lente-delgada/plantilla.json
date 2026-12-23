@@ -6,6 +6,7 @@
     "fisica.optica-geometrica"
   ],
   "estado": "borrador",
+  "rehacer": true,
   "version": "0.3.0",
   "escena": "index.html",
   "motor": "motor.js",

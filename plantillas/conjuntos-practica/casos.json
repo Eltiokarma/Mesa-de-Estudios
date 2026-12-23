@@ -1,0 +1,367 @@
+{
+ "plantilla": "conjuntos-practica",
+ "nota": "Dos semillas por tipo; generar(semilla, { idea, tipo }). respuesta: el texto de la alternativa correcta.",
+ "verificacion": "Script aparte (22 dic 2026, scratchpad etapa18/conjuntos/verificar.py): de cada caso se toman el texto del problema y, donde el texto no basta, sus _datos; la respuesta se calcula con conjuntos de Python (unión, intersección, diferencia, complemento y diferencia simétrica con un analizador propio de la expresión), fuerza bruta de subconjuntos y de pares, igualdades con U = {1; 2; 3; 4} probadas en todos los pares que cumplen la condición, y las ocho regiones de tres conjuntos llenadas desde el centro, sin el generador ni el motor. Cada respuesta tiene que estar entre las alternativas.",
+ "casos": [
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "pertenencia",
+    "tipo": "cardinal"
+   },
+   "esperado": {
+    "respuesta": "12"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "pertenencia",
+    "tipo": "cardinal"
+   },
+   "esperado": {
+    "respuesta": "12"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "pertenencia",
+    "tipo": "extension"
+   },
+   "esperado": {
+    "respuesta": "4"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "pertenencia",
+    "tipo": "extension"
+   },
+   "esperado": {
+    "respuesta": "14"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "pertenencia",
+    "tipo": "afirmaciones"
+   },
+   "esperado": {
+    "respuesta": "I y II"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "pertenencia",
+    "tipo": "afirmaciones"
+   },
+   "esperado": {
+    "respuesta": "Solo I"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "potencia",
+    "tipo": "subconjuntos"
+   },
+   "esperado": {
+    "respuesta": "32"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "potencia",
+    "tipo": "subconjuntos"
+   },
+   "esperado": {
+    "respuesta": "8"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "potencia",
+    "tipo": "propios"
+   },
+   "esperado": {
+    "respuesta": "30"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "potencia",
+    "tipo": "propios"
+   },
+   "esperado": {
+    "respuesta": "8"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "potencia",
+    "tipo": "inclusion"
+   },
+   "esperado": {
+    "respuesta": "3"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "potencia",
+    "tipo": "inclusion"
+   },
+   "esperado": {
+    "respuesta": "3"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "operaciones",
+    "tipo": "opera"
+   },
+   "esperado": {
+    "respuesta": "{4; 5; 6; 7; 12}"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "operaciones",
+    "tipo": "opera"
+   },
+   "esperado": {
+    "respuesta": "{3; 5; 11}"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "operaciones",
+    "tipo": "complemento"
+   },
+   "esperado": {
+    "respuesta": "{5; 6; 7; 8; 9; 10}"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "operaciones",
+    "tipo": "complemento"
+   },
+   "esperado": {
+    "respuesta": "{4; 8; 10}"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "operaciones",
+    "tipo": "simplifica"
+   },
+   "esperado": {
+    "respuesta": "A"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "operaciones",
+    "tipo": "simplifica"
+   },
+   "esperado": {
+    "respuesta": "U"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "conteo",
+    "tipo": "union"
+   },
+   "esperado": {
+    "respuesta": "18"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "conteo",
+    "tipo": "union"
+   },
+   "esperado": {
+    "respuesta": "15"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "conteo",
+    "tipo": "ninguno"
+   },
+   "esperado": {
+    "respuesta": "6"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "conteo",
+    "tipo": "ninguno"
+   },
+   "esperado": {
+    "respuesta": "14"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "conteo",
+    "tipo": "carroll"
+   },
+   "esperado": {
+    "respuesta": "8"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "conteo",
+    "tipo": "carroll"
+   },
+   "esperado": {
+    "respuesta": "14"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "tres-grupos",
+    "tipo": "regiones"
+   },
+   "esperado": {
+    "respuesta": "11"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "tres-grupos",
+    "tipo": "regiones"
+   },
+   "esperado": {
+    "respuesta": "12"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "tres-grupos",
+    "tipo": "exactos"
+   },
+   "esperado": {
+    "respuesta": "16"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "tres-grupos",
+    "tipo": "exactos"
+   },
+   "esperado": {
+    "respuesta": "18"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "tres-grupos",
+    "tipo": "union3"
+   },
+   "esperado": {
+    "respuesta": "9"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "tres-grupos",
+    "tipo": "union3"
+   },
+   "esperado": {
+    "respuesta": "10"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "cartesiano",
+    "tipo": "pares"
+   },
+   "esperado": {
+    "respuesta": "15"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "cartesiano",
+    "tipo": "pares"
+   },
+   "esperado": {
+    "respuesta": "(3; 1)"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "cartesiano",
+    "tipo": "igualdad"
+   },
+   "esperado": {
+    "respuesta": "8"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "cartesiano",
+    "tipo": "igualdad"
+   },
+   "esperado": {
+    "respuesta": "27"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "cartesiano",
+    "tipo": "producto"
+   },
+   "esperado": {
+    "respuesta": "6"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "cartesiano",
+    "tipo": "producto"
+   },
+   "esperado": {
+    "respuesta": "12"
+   }
+  }
+ ]
+}

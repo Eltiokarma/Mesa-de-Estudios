@@ -217,17 +217,17 @@
      "respaldo": "hipotesis",
      "describe": "Corre el ciclo de las potencias de i un lugar (i⁰ = i)"
     },
-    "AL22-quitar-las-barras": {
-     "respaldo": "parcial",
-     "describe": "Quita las barras del valor absoluto: |x − a| ≤ r como x ≤ a + r"
-    },
-    "NR5-dentro-por-fuera": {
+    "NR3-diferencia-como-interseccion": {
      "respaldo": "hipotesis",
-     "describe": "Confunde «a lo más r de a» con los dos rayos de afuera"
+     "describe": "En A − B se queda con lo que A y B comparten, en vez de quitarlo"
     },
-    "NR6-distancia-desde-menos-a": {
+    "NR4-deja-el-extremo-que-b-quita": {
      "respaldo": "hipotesis",
-     "describe": "Mide la distancia desde −a: cambia el signo del centro"
+     "describe": "En A − B deja con corchete un extremo que B contenía"
+    },
+    "NR3-diferencia-al-reves": {
+     "respaldo": "hipotesis",
+     "describe": "Calcula B − A en vez de A − B"
     },
     "AL20-no-invertir-con-negativo": {
      "respaldo": "hipotesis",
@@ -528,6 +528,54 @@
     "TAL-DOBLE-suma-en-vez-de-multiplicar": {
      "respaldo": "hipotesis",
      "describe": "Suma dos casos por elemento (2n) en vez de multiplicarlos (2 elevado a n)"
+    },
+    "TFI-INV-DIRECTA-calcula-f": {
+     "respaldo": "hipotesis",
+     "describe": "Para hallar f⁻¹(q) reemplaza q en la fórmula de f: calcula f(q)"
+    },
+    "TFI-INV-MULTIPLICA-multiplica-en-vez-de-dividir": {
+     "respaldo": "hipotesis",
+     "describe": "Deshace la resta pero vuelve a multiplicar por la pendiente en lugar de dividir"
+    },
+    "TFI-INV-RECIPROCO-calcula-1-entre-f": {
+     "respaldo": "parcial",
+     "describe": "Lee el −1 de f⁻¹ como exponente y calcula 1/f(q) (docs/investigacion/etapa20/algebra.tipos-de-funciones-e-inversa.md, por verificar en el original)"
+    },
+    "TFI-EXT-BORDE-evalua-solo-el-borde": {
+     "respaldo": "hipotesis",
+     "describe": "Busca el mínimo solo en los bordes del intervalo y no mira el vértice que está adentro"
+    },
+    "TFI-VERT-ENTRADA-da-la-x-del-vertice": {
+     "respaldo": "hipotesis",
+     "describe": "Halla el vértice y responde su entrada x en lugar de la salida f(x)"
+    },
+    "TFI-MIN-MAX-da-el-maximo": {
+     "respaldo": "hipotesis",
+     "describe": "Responde el mayor valor de la función en el intervalo cuando se pide el menor"
+    },
+    "SYS-SN-ES-AN-da-la-suma": {
+     "respaldo": "hipotesis",
+     "describe": "Responde Sₙ, la suma de los n primeros, cuando se pide el término aₙ"
+    },
+    "SYS-RESTA-SIGUIENTE-da-el-termino-siguiente": {
+     "respaldo": "hipotesis",
+     "describe": "Resta Sₙ₊₁ − Sₙ, que es el término n + 1, en vez de Sₙ − Sₙ₋₁"
+    },
+    "SYS-POT-da-la-potencia-sola": {
+     "respaldo": "hipotesis",
+     "describe": "De Sₙ = bⁿ − 1 toma solo la potencia bⁿ⁻¹ y olvida restar las dos sumas"
+    },
+    "SYS-LIM-INV-divide-al-reves": {
+     "respaldo": "hipotesis",
+     "describe": "Divide el coeficiente de abajo entre el de arriba: da el límite invertido"
+    },
+    "SYS-LIM-N1-reemplaza-n-por-1": {
+     "respaldo": "hipotesis",
+     "describe": "Reemplaza n = 1 y responde el primer término en vez del límite"
+    },
+    "SYS-LIM-CERO-todo-se-va-a-cero": {
+     "respaldo": "hipotesis",
+     "describe": "Cree que todo cociente con n arriba y abajo se acerca a 0"
     }
    },
    "pares": [
@@ -1543,6 +1591,30 @@
     "LP-cuenta-los-que-cumplen": {
      "respaldo": "hipotesis",
      "describe": "Cuenta los elementos que cumplen la propiedad en vez de los que no la cumplen"
+    },
+    "CJ-parejas-con-el-centro": {
+     "respaldo": "hipotesis",
+     "describe": "Suma los datos de las tres parejas sin quitarles a los que están en los tres grupos (CJ-11 y CJX-PARES-INCLUSIVOS, investigación de Conjuntos)"
+    },
+    "CJ-exactamente-como-al-menos": {
+     "respaldo": "hipotesis",
+     "describe": "Toma «exactamente dos» por «al menos dos» y suma a los del centro (CJ-11, investigación de Conjuntos)"
+    },
+    "CJ-una-sola-pareja": {
+     "respaldo": "hipotesis",
+     "describe": "Quita el centro de una pareja y olvida las otras dos"
+    },
+    "CJ-carroll-casilla-vecina": {
+     "respaldo": "hipotesis",
+     "describe": "En una tabla de dos características, responde con la casilla vecina de la misma fila o columna"
+    },
+    "CJ-carroll-otra-fila": {
+     "respaldo": "hipotesis",
+     "describe": "En una tabla de dos características, resta dentro de la otra fila: da la casilla del otro grupo"
+    },
+    "CJ-carroll-olvida-una-condicion": {
+     "respaldo": "hipotesis",
+     "describe": "Usa una sola de las dos características: resta del total sin mirar el otro grupo"
     }
    },
    "pares": [
@@ -2600,6 +2672,54 @@
     "RE-OPINION": {
      "respaldo": "hipotesis",
      "describe": "Cree que el reloj en movimiento marca lo mismo para quien lo ve pasar"
+    },
+    "IEM-corriente-sube-con-voltaje": {
+     "respaldo": "hipotesis",
+     "describe": "Cree que la corriente sube y baja con el voltaje en un transformador, como si la potencia no se conservara"
+    },
+    "IEM-corriente-no-cambia": {
+     "respaldo": "hipotesis",
+     "describe": "Cree que la corriente que entra al transformador es la misma que sale, como si pasara de una bobina a otra"
+    },
+    "IEM-razon-dos-veces": {
+     "respaldo": "hipotesis",
+     "describe": "Aplica la razón de voltajes dos veces al pasar la corriente de un lado al otro del transformador"
+    },
+    "IEM-barra-sin-largo": {
+     "respaldo": "hipotesis",
+     "describe": "Calcula la fem de la barra como B·v, sin el largo de la barra"
+    },
+    "IEM-potencia-por-R": {
+     "respaldo": "hipotesis",
+     "describe": "Multiplica el cuadrado de la fem por la resistencia en vez de dividir"
+    },
+    "IEM-potencia-es-corriente": {
+     "respaldo": "hipotesis",
+     "describe": "Divide la fem entre la resistencia, que da la corriente, y la toma como la potencia"
+    },
+    "OG-imagen-sin-signo": {
+     "respaldo": "hipotesis",
+     "describe": "Despeja bien la distancia de la imagen, pero le quita el signo y la cree real, al otro lado de la lente"
+    },
+    "OG-suma-inversas": {
+     "respaldo": "hipotesis",
+     "describe": "Al despejar 1/dᵢ suma 1/dₒ en vez de restarla"
+    },
+    "OG-resta-distancias": {
+     "respaldo": "hipotesis",
+     "describe": "Resta la distancia focal de la del objeto en vez de usar las inversas"
+    },
+    "OG-potencia-sin-signo": {
+     "respaldo": "hipotesis",
+     "describe": "Suma las potencias de dos lentes, pero toma positiva la de la lente divergente"
+    },
+    "OG-potencia-en-cm": {
+     "respaldo": "hipotesis",
+     "describe": "Invierte los focos en centímetros, no en metros, y da la potencia cien veces menor"
+    },
+    "OG-suma-focos": {
+     "respaldo": "hipotesis",
+     "describe": "Suma las distancias focales de las dos lentes y después invierte esa suma"
     }
    },
    "pares": [
@@ -3545,6 +3665,30 @@
     "GE-POLI9-centro-cara-propia": {
      "respaldo": "hipotesis",
      "describe": "Confunde la cara que contiene al vértice con la que no lo contiene: da la mitad de la diagonal de una cara, a√2/2"
+    },
+    "GE-PP1-mitad": {
+     "respaldo": "hipotesis",
+     "describe": "Para la altura desde la arista lateral usa la mitad del lado de la base en vez de la semidiagonal: llega al medio de un lado, no al vértice"
+    },
+    "GE21": {
+     "respaldo": "documentado",
+     "describe": "Toma un segmento inclinado (la arista lateral) como si fuera la altura perpendicular"
+    },
+    "GE19": {
+     "respaldo": "documentado",
+     "describe": "En un triángulo rectángulo resta o suma las medidas en vez de sus cuadrados"
+    },
+    "GE-PP4-mayor": {
+     "respaldo": "hipotesis",
+     "describe": "En un tronco de prisma usa la arista mayor como altura del prisma"
+    },
+    "GE-PP4-menor": {
+     "respaldo": "hipotesis",
+     "describe": "En un tronco de prisma usa la arista menor como altura del prisma"
+    },
+    "GE-PP4-suma": {
+     "respaldo": "hipotesis",
+     "describe": "En un tronco de prisma suma las tres aristas y no divide entre 3"
     }
    },
    "pares": [
@@ -5285,6 +5429,30 @@
     "DF-08-como-suma": {
      "respaldo": "hipotesis",
      "describe": "Lee el operador definido como una suma de los tres números"
+    },
+    "TP-17-sin-repetir": {
+     "respaldo": "hipotesis",
+     "describe": "Suma todas las varillas una vez, sin repetir nada, aunque hay vértices impares que no pueden quedar"
+    },
+    "TP-16-extremos-libres": {
+     "respaldo": "hipotesis",
+     "describe": "Elige el inicio y el final que más convienen y olvida que el enunciado los fija"
+    },
+    "TP-18-repite-todo": {
+     "respaldo": "hipotesis",
+     "describe": "Repite todas las varillas en vez de solo los caminos que unen impares"
+    },
+    "TP-04-sin-restar": {
+     "respaldo": "hipotesis",
+     "describe": "Suma el borde de cada pieza suelta: cuenta también los lados que quedaron pegados"
+    },
+    "TP-04-resta-una-vez": {
+     "respaldo": "hipotesis",
+     "describe": "Resta cada lado pegado una sola vez, aunque era borde de las dos piezas"
+    },
+    "TP-01-area": {
+     "respaldo": "parcial",
+     "describe": "Calcula el área (cuenta cuadritos) en vez del contorno"
     }
    },
    "pares": [
@@ -6148,6 +6316,42 @@
     "TR16-resta-de-cosenos-lineal": {
      "respaldo": "hipotesis",
      "describe": "Reparte el coseno en la resta: cos α − cos β = cos(α − β)"
+    },
+    "ALT-MITAD": {
+     "respaldo": "hipotesis",
+     "describe": "Supone que la altura cae en el medio de la base, como si el triángulo fuera isósceles"
+    },
+    "ALT-MEDIO": {
+     "respaldo": "hipotesis",
+     "describe": "Supone que la altura cae en el medio de la base y usa la tangente de B con esa mitad"
+    },
+    "ALT-HIPOTENUSA": {
+     "respaldo": "hipotesis",
+     "describe": "Toma la base como hipotenusa de un triángulo rectángulo: h = BC · sen B"
+    },
+    "ARL-NO-COMPRENDIDO": {
+     "respaldo": "hipotesis",
+     "describe": "Usa en S = (1/2) · b · c · sen un ángulo que no está entre los dos lados dados"
+    },
+    "ARL-SIN-MITAD": {
+     "respaldo": "hipotesis",
+     "describe": "Olvida el 1/2 de la fórmula del área con dos lados y el ángulo comprendido"
+    },
+    "T-SEM": {
+     "respaldo": "parcial",
+     "describe": "Usa el perímetro donde la fórmula pide el semiperímetro"
+    },
+    "ARL-CIRCUNRADIO": {
+     "respaldo": "hipotesis",
+     "describe": "Confunde el radio de la circunferencia inscrita con el de la circunscrita (abc/4S)"
+    },
+    "ARL-RADIO-INVERTIDO": {
+     "respaldo": "hipotesis",
+     "describe": "Despeja al revés S = p · r y da p/S"
+    },
+    "TR25": {
+     "respaldo": "parcial",
+     "describe": "Calcula el área como la mitad del producto de dos lados, como si el ángulo entre ellos fuera recto"
     }
    },
    "pares": [

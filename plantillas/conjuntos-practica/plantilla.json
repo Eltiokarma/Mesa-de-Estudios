@@ -1,0 +1,24 @@
+{
+  "id": "conjuntos-practica",
+  "titulo": "Conjuntos",
+  "formato": "predicciones",
+  "unidades": [
+    "aritmetica.conjuntos"
+  ],
+  "temas": [
+    "Determinación de conjuntos",
+    "Pertenencia e inclusión",
+    "Conjuntos especiales",
+    "Conjunto potencia",
+    "Operaciones con conjuntos",
+    "Diagramas de Venn y Carroll",
+    "Producto cartesiano"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "motor": "motor.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

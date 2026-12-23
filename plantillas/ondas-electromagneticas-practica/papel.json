@@ -1,0 +1,87 @@
+{
+  "titulo": "Ondas electromagnéticas: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "En el vacío, el campo eléctrico de una onda llega a 120 V/m. ¿Cuál es el mayor valor de su campo magnético? Datos: En el vacío: E = c·B, en cada punto y en cada instante. Rapidez de la luz: c = 3 × 10⁸ m/s. Alternativas: A) 4 × 10⁻⁶ T   B) 120 T   C) 1,33 × 10⁻¹⁵ T   D) 4 × 10⁻⁷ T   E) 3,6 × 10¹⁰ T",
+      "respuesta": "D) 4 × 10⁻⁷ T",
+      "pasos": [
+        "El campo eléctrico es c veces el magnético: se divide entre c.",
+        "B = 120/(3 × 10⁸) = 4 × 10⁻⁷ T"
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "La luz del Sol va hacia Marte, a 2,28 × 10¹¹ m de distancia. ¿Cuánto tarda en recorrer esa distancia? Datos: Distancia recorrida: d = c·t. Rapidez de la luz: c = 3 × 10⁸ m/s. Alternativas: A) 1520 s   B) 1,32 × 10⁻³ s   C) 6,71 × 10⁸ s   D) 7600 s   E) 760 s",
+      "respuesta": "E) 760 s",
+      "pasos": [
+        "El tiempo es la distancia entre la rapidez.",
+        "t = 2,28 × 10¹¹/(3 × 10⁸) = 760 s"
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Una señal tiene una frecuencia de 500 kHz. ¿Cuál es su longitud de onda en el aire? Datos: c = λ·f. Rapidez de la luz: c = 3 × 10⁸ m/s. 1 kHz = 10³ Hz. Alternativas: A) 1,67 × 10⁻³ m   B) 6000 m   C) 600 m   D) 6 × 10⁵ m   E) 1,5 × 10¹⁴ m",
+      "respuesta": "C) 600 m",
+      "pasos": [
+        "En hertz: 5 × 10⁵ Hz.",
+        "λ = 3 × 10⁸/(5 × 10⁵) = 600 m"
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Una luz de 540 nm en el aire entra a un material de índice 1,2. ¿Cuánto mide su onda dentro del material? Datos: λ = λ₀/n, con λ₀ la longitud de onda en el aire. Alternativas: A) 450 nm   B) 540 nm   C) 375 nm   D) 648 nm   E) 108 nm",
+      "respuesta": "A) 450 nm",
+      "pasos": [
+        "La onda se acorta tantas veces como dice el índice.",
+        "λ = 540/1,2 = 450 nm"
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Un radar apunta a un cerro. El eco vuelve 6 × 10⁻⁴ s después de salir el pulso. ¿A qué distancia está? Datos: Distancia recorrida: d = c·t. Rapidez de la luz: c = 3 × 10⁸ m/s. Un eco recorre dos veces la distancia al objeto. Alternativas: A) 0,102 m   B) 4,5 × 10⁴ m   C) 5 × 10¹¹ m   D) 9 × 10⁴ m   E) 1,8 × 10⁵ m",
+      "respuesta": "D) 9 × 10⁴ m",
+      "pasos": [
+        "Ida y vuelta: 3 × 10⁸ · 6 × 10⁻⁴ = 1,8 × 10⁵ m.",
+        "La distancia es la mitad: 9 × 10⁴ m"
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "La luz recorre 12 000 m dentro de un material de índice 1,5. ¿Cuánto tarda? Datos: Índice de refracción: n = c/v. Distancia recorrida en el medio: d = v·t. Rapidez de la luz: c = 3 × 10⁸ m/s. Alternativas: A) 4 × 10⁻⁵ s   B) 1,2 × 10⁻⁴ s   C) 9 × 10⁻⁵ s   D) 6 × 10⁻⁵ s   E) 2,67 × 10⁻⁵ s",
+      "respuesta": "D) 6 × 10⁻⁵ s",
+      "pasos": [
+        "v = 3 × 10⁸/1,5 = 2 × 10⁸ m/s.",
+        "t = 12 000/(2 × 10⁸) = 6 × 10⁻⁵ s"
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Una luz tiene una frecuencia de 6 × 10¹⁴ Hz y viaja en el aire. ¿Cuántas ondas completas caben en 3 mm? Datos: c = λ·f. Rapidez de la luz: c = 3 × 10⁸ m/s. 1 mm = 10⁻³ m. Alternativas: A) 2000 ondas   B) 600 ondas   C) 60 000 ondas   D) 6 ondas   E) 6000 ondas",
+      "respuesta": "E) 6000 ondas",
+      "pasos": [
+        "λ = c/f = 5 × 10⁻⁷ m.",
+        "3 × 10⁻³ entre 5 × 10⁻⁷ son 6000 ondas"
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Dentro de un material de índice 1,6, una luz mide 300 nm. Pasa a otro de índice 1,2. ¿Cuánto mide su onda en el segundo material? Datos: λ = λ₀/n, con λ₀ la longitud de onda en el aire. Alternativas: A) 250 nm   B) 400 nm   C) 300 nm   D) 480 nm   E) 225 nm",
+      "respuesta": "B) 400 nm",
+      "pasos": [
+        "En el aire mediría 1,6 · 300 = 480 nm.",
+        "En el segundo: 480/1,2 = 400 nm"
+      ]
+    }
+  ]
+}
