@@ -101,3 +101,23 @@ cambios); pruebas de la unidad, la práctica, `nucleo/avance.test.js` y `conteni
   una pieza que no existe. Queda para Gerson.
 - **Ejemplos sin figura** (casi todos: lector) y **el triángulo del ejemplo 14 de progresiones**: el molde pide figura
   sin la respuesta cuando ayuda; aquí son cuentas con números. Se dejan.
+
+## Segunda auditoría (23 dic 2026, auditor independiente)
+
+Cuentas rehechas con scripts propios que solo leen el texto: 4 800 problemas de «Ahora tú» y «Así se resuelve» (400
+semillas por idea), 2 400 de la práctica y los 18 casos, 0 fallas; los 90 ejemplos, las 6 Predice y los retos de las
+mesas, a mano. Jugada en la app (390 claro y oscuro, 1280): los 6 Juega, las 6 mesas y las tarjetas con figura.
+
+| Qué se encontró | Qué se hizo |
+| --- | --- |
+| «Juega» de la recurrencia: 60 líneas de cuadrícula (paso 20 en un eje de 0 a 1200) | El eje va de 200 en 200 |
+| Mira y regla del límite: la banda empezaba en n = 15 (los puntos entran en n = 17) y su rótulo quedaba tachado por la línea de 6 | Banda desde 16,5; eje hasta 7 y rótulo entre dos líneas |
+| Regla de la recurrencia: «con α igual a 1 o más… no se acercan a L», pero con α = 1 no existe L = β/(1 − α) | «Con α = 1 no hay valor fijo: cada paso suma β» |
+| Mesas: n en turquesa (3D), r y d sin su turquesa, puntos de la banda que pasaban a violeta, la suma de la geométrica en naranja al revelar la Predice de la serie | Colores de la teoría: n en tinta, r y d turquesa, términos naranja, sumas violeta |
+| Mesa de la banda: «n = N» pisado por su línea. Reto de los cubos: «piso» y «completo» abrían términos de otro glosario («máximo entero») | Rótulo al costado de la línea; el reto dice «cuadrado» |
+| Práctica: «(−2)aₙ» frente a «−2aₙ» de la teoría | «−2aₙ» |
+| Historia: una frase sin respaldo en su fuente | Reescrita con lo que dice MacTutor (Cauchy, primer estudio riguroso de la convergencia; Cours d'analyse, 1821, para la École Polytechnique) |
+
+Queda: la mesa 3D usa verde para el lado y rojo para el hueco (pieza compartida `alg-series-3d`, no se tocó); en la regla
+del límite, «lím rⁿ = 0» se parte después de «lím» a 390 px (lo decide la app); ejemplos sin figura (se entienden sin
+ella; el triángulo del ejemplo 14 de progresiones pediría una pieza que no existe).
