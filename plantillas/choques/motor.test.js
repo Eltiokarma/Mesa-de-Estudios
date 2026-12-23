@@ -220,3 +220,37 @@ test('papel.json: entre 5 y 10 problemas, con respuesta, pasos y verificación',
 for (const p of (papel && papel.problemas) || []) test(`papel ${p.id}: la respuesta coincide con el motor`, () => {
   for (const v of p.verificar) comprobar(v.fn, v.args, v.espera, p.id);
 });
+
+// 3. Mesa de aire (Mesa 5, 17 dic 2026): la mesa del laboratorio dibuja lo que da mesa() y retroceso().
+test('mesa de aire en una recta: da lo mismo que choque()', () => {
+  for (const o of choques()) {
+    if (o.v1 <= o.v2) continue;
+    const s = motor.mesa({ m1: o.m1, m2: o.m2, r1: 0.2, r2: 0.3, x1: -2, x2: 0, v1x: o.v1, v2x: o.v2, e: o.e }), r = motor.choque(o);
+    assert.equal(s.chocan, true);
+    cerca(s.v1fx, r.v1f, 'v1f', 1e-9); cerca(s.v2fx, r.v2f, 'v2f', 1e-9); cerca(s.EcPerdida, r.EcPerdida, 'Ec perdida', 1e-9);
+    cerca(s.tChoque, 1.5 / (o.v1 - o.v2), 'tChoque', 1e-9);
+  }
+});
+test('mesa de aire en un plano: p se conserva, la Ec no crece y los discos no se atraviesan', () => {
+  for (const m1 of [1, 2, 4]) for (const m2 of [1, 3]) for (const b of [0, 0.1, 0.25, 0.4]) for (const e of [0, 0.5, 1]) {
+    const s = motor.mesa({ m1, m2, r1: 0.25, r2: 0.25, x1: -2, y1: -b, x2: 0, y2: 0, v1x: 2, e, borde: { xmin: -3, xmax: 3, ymin: -1.5, ymax: 1.5 } });
+    assert.equal(s.chocan, true);
+    cerca(s.pDespues.x, s.pAntes.x, 'px', 1e-9); cerca(s.pDespues.y, s.pAntes.y, 'py', 1e-9);
+    assert.ok(s.EcDespues <= s.EcAntes + 1e-9);
+    if (e === 1) cerca(s.EcDespues, s.EcAntes, 'elástico', 1e-9);
+    if (e === 1 && m1 === m2 && b > 0) cerca(s.anguloSalida, 90, 'iguales: salen en ángulo recto', 1e-6);
+    for (let t = 0; t <= 4; t += 0.02) {
+      const q = s.estado(t);
+      assert.ok(Math.hypot(q.x2 - q.x1, q.y2 - q.y1) >= 0.5 - 1e-9, `no se atraviesan a t = ${t}`);
+      cerca(q.xcm, -2 * m1 / (m1 + m2) + s.vcm.x * Math.min(t, s.tFin), 'xcm a velocidad constante', 1e-9);
+      for (const [x, y] of [[q.x1, q.y1], [q.x2, q.y2]]) assert.ok(x >= -2.75 - 1e-9 && x <= 2.75 + 1e-9 && y >= -1.25 - 1e-9 && y <= 1.25 + 1e-9, 'dentro de la mesa');
+    }
+  }
+});
+test('retroceso: p total cero en todo instante y el centro de masa no se mueve', () => {
+  for (const m1 of [2, 4, 8]) for (const m2 of [0.5, 1, 2]) for (const v2 of [2, 5]) {
+    const s = motor.retroceso({ m1, m2, v2, x1: 0, x2: 0.5, t0: 0.4, r1: 0.3, r2: 0.1, borde: { xmin: -3, xmax: 3, ymin: -1.5, ymax: 1.5 } });
+    cerca(m1 * s.v1 + m2 * v2, 0, 'p', 1e-9);
+    for (let t = 0; t <= 3; t += 0.05) cerca(s.estado(t).xcm, 0.5 * m2 / (m1 + m2), 'xcm quieto', 1e-9);
+  }
+});

@@ -40,8 +40,8 @@ test('la unidad conserva su id con el movimiento parabólico; el giro vive en fi
   assert.equal(circular.unidad, 'fisica.movimiento-circular');
   assert.deepEqual(def.ideas.map(i => i.id), ['un-reloj-dos-ejes', 'velocidad-en-vuelo', 'tiro-oblicuo', 'altura-y-alcance', 'ecuaciones-en-el-plano']);
   assert.deepEqual(def.ideas.map(i => i.titulo), ['Tiro horizontal: dos movimientos', 'La velocidad en cada instante', 'Lanzar con ángulo', 'Altura máxima y alcance', 'Ecuaciones del movimiento en el plano']);
-  assert.deepEqual(def.laboratorioIdeas, { 'dos-sombras-3d': ['tiro-oblicuo'], 'tiro-libre': ['altura-y-alcance'] });
-  assert.deepEqual(def.laboratorio.map(m => m.id), ['dos-sombras-3d', 'tiro-libre']);
+  assert.deepEqual(def.laboratorioIdeas, { 'patio-3d': ['un-reloj-dos-ejes', 'tiro-oblicuo'], 'dos-sombras-3d': ['tiro-oblicuo'], 'tiro-libre': ['altura-y-alcance'] });
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['patio-3d', 'dos-sombras-3d', 'tiro-libre']);
   assert.equal(def.calidad, 2, 'cerrada el 19 nov tras el lector en frío y el auditor');
   // Ninguna palabra se define en las dos; «altura máxima» sigue siendo de MRUV y caída libre.
   const aqui = new Set(def.glosario.map(g => Glosario.clave(g.termino)));

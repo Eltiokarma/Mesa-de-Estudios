@@ -122,8 +122,9 @@ test('las figuras pintan cada flecha con el color de su letra, y el verde nunca 
     for (const x of vs) {
       if (d.pieza === 'fis-dron') for (const v of x.drones || []) assert.ok(!v.color || v.color === 'f', `${d.donde}: el vuelo del dron en ${v.color}`);
       for (const fl of [...(x.flechas || []), ...(x.resultante ? [x.resultante] : [])]) {
-        const l = letra(fl.rotulo);
-        if (l && l in PIEZA && fl.color) { flechas++; assert.equal(fl.color, PIEZA[l], `${d.donde}: ${fl.rotulo} en ${fl.color}`); }
+        // A⃗ × B⃗ es otra flecha (violeta, como en «Productos»): su rótulo empieza con A pero no es A. Las mesas 3D usan «c-o».
+        const l = /×/.test(fl.rotulo || '') ? null : letra(fl.rotulo), color = String(fl.color || '').replace(/^c-/, '');
+        if (l && l in PIEZA && color) { flechas++; assert.equal(color, PIEZA[l], `${d.donde}: ${fl.rotulo} en ${fl.color}`); }
       }
       if (x.resultante && x.resultante.color) assert.notEqual(x.resultante.color, 'd', `${d.donde}: resultante verde`);
       for (const a of x.angulos || []) assert.ok(!a.color || a.color === 'h', `${d.donde}: ángulo «${a.texto}» en ${a.color}`);
