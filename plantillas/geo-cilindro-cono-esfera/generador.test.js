@@ -87,3 +87,11 @@ test('una sola correcta, ninguna a menos del 2 %, sin repetidas, sin NaN y la re
     assert.ok(!/NaN|undefined|\[object Object\]|Infinity/.test(todo), `${tipo} ${s}: texto roto`);
   }
 });
+
+// Segunda auditoría (23 dic): en 4 de cada 10 casos la bola tenía el mismo radio que el balde.
+test('«sube»: la bola es más angosta que el balde', () => {
+  for (let s = 0; s < 200; s++) {
+    const p = gen.generar(`bola-${s}`, { tipo: 'sube' }), [Rc, Rb] = numeros(plano(p.enunciado));
+    assert.ok(Rb < Rc, `semilla ${s}: bola de ${Rb} cm en balde de ${Rc} cm`);
+  }
+});

@@ -164,7 +164,8 @@
   }
   function sube(rng) {
     let Rc, Rb, s;
-    do { Rc = rng.entero(3, 15); Rb = rng.entero(1, Rc); s = 4 * Rb ** 3 / (3 * Rc * Rc); } while (Math.abs(s * 100 - Math.round(s * 100)) > 1e-9 || s > 2 * Rb);
+    // La bola es más angosta que el balde (Rb < Rc): con el mismo radio no se hundiría sola (segunda auditoría, 23 dic).
+    do { Rc = rng.entero(3, 15); Rb = rng.entero(1, Rc - 1); s = 4 * Rb ** 3 / (3 * Rc * Rc); } while (Math.abs(s * 100 - Math.round(s * 100)) > 1e-9 || s > 2 * Rb);
     return { enunciado: [`En un balde cilíndrico de ${Rc} cm de radio, con agua, se hunde por completo una bola de ${Rb} cm de radio.`], pregunta: ['¿Cuánto sube el agua?'],
       datos: [D.ve, D.v], valor: s, forma: 'num', u: 'cm',
       errores: [er('GE20', 3 * s, 'Olvida dividir entre 3 el volumen de la bola.'), er('GE19', 2 * s, 'Usa un círculo del balde de diámetro igual a su radio.'),
