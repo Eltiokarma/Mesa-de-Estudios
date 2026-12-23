@@ -7,7 +7,7 @@ const en = (caso, k, i, s = 0.5) => C.escena({ caso, k, s, t: (i + 0.5) / { lonc
 test('loncheras: la lista completa de subconjuntos, escrita a mano', () => {
   // Con naranja y agua: nada, solo naranja, solo agua, las dos = 4. Con manzana, esas 4 y las mismas 4 con manzana = 8.
   assert.deepEqual(C.subconjuntos(1).map(x => C.llaves(x.xs)), ['∅', '{naranja}']);
-  assert.deepEqual(C.subconjuntos(3).map(x => C.llaves(x.xs)), ['∅', '{naranja}', '{agua}', '{naranja, agua}', '{manzana}', '{naranja, manzana}', '{agua, manzana}', '{naranja, agua, manzana}']);
+  assert.deepEqual(C.subconjuntos(3).map(x => C.llaves(x.xs)), ['∅', '{naranja}', '{agua}', '{naranja; agua}', '{manzana}', '{naranja; manzana}', '{agua; manzana}', '{naranja; agua; manzana}']);
   // Cada elemento está en la mitad de las 8 loncheras: 4 naranjas, 4 botellas y 4 manzanas dibujadas.
   const cs = en('loncheras', 3, 0).datos.cuerpos;
   for (const x of ['naranja', 'agua', 'manzana']) assert.equal(cs.filter(c => c.id.endsWith(`-${x}`)).length, 4, x);
@@ -18,14 +18,14 @@ test('loncheras: las que se unen por una varilla difieren en un elemento, y las 
   const cs = en('loncheras', 3, 0).datos.cuerpos, lugar = m => cs.find(c => c.id === `l${m}-fondo`).en;
   const distintas = (a, b) => [0, 1, 2].filter(i => Math.abs(lugar(a)[i] - lugar(b)[i]) > 1e-9).length;
   assert.equal(distintas(0, 1), 1);   // ∅ y {naranja}
-  assert.equal(distintas(5, 2), 3);   // {naranja, manzana} (1 + 4) y {agua} (2): cambian las tres direcciones
+  assert.equal(distintas(5, 2), 3);   // {naranja; manzana} (1 + 4) y {agua} (2): cambian las tres direcciones
 });
 test('edificio: 3 pisos, 3 columnas y 2 lados', () => {
   // 3; 3 · 3 = 9; 3 · 3 · 2 = 18, sin repetidos.
   [3, 9, 18].forEach((n, j) => { const ts = C.trios(j + 1); assert.equal(ts.length, n); assert.equal(new Set(ts.map(x => x.nombre)).size, n); });
   assert.equal(C.trios(1)[2].nombre, '3');
-  assert.equal(C.trios(2)[4].nombre, '(2, y)');       // 9 en filas de 3: el quinto está en la segunda fila, al medio
-  assert.equal(C.trios(3)[17].nombre, '(3, z, jardín)');
+  assert.equal(C.trios(2)[4].nombre, '(2; y)');       // 9 en filas de 3: el quinto está en la segunda fila, al medio
+  assert.equal(C.trios(3)[17].nombre, '(3; z; jardín)');
   // El departamento del jardín está justo detrás del de la calle: misma x, misma altura, z negativa.
   const cs = en('edificio', 3, 0).datos.cuerpos, f = id => cs.find(c => c.id === id).en;
   assert.deepEqual(f('d200').slice(0, 2), f('d201').slice(0, 2)); assert.ok(f('d200')[2] > 0 && f('d201')[2] < 0);
@@ -90,4 +90,20 @@ test('la tapa de la lonchera queda más baja que la naranja y la manzana, para q
   const cs = en('loncheras', 3, 7).datos.cuerpos, tope = id => { const c = cs.find(x => x.id === id); return c.en[1] + c.tam[1] / 2; };
   // Lonchera 0, en y = 0: tapa 0,30 + 0,07 = 0,37; naranja 0,27 + 0,19 = 0,46; manzana (lonchera 7) no se compara por estar arriba.
   assert.ok(Math.abs(tope('l1-tapa') - 0.37) < 1e-9); assert.ok(Math.abs(tope('l1-naranja') - 0.46) < 1e-9);
+});
+
+test('la notación es la de la teoría: «;» entre elementos y entre los lugares de un trío, nunca coma', () => {
+  // Etapa 18 (tarjeta e18-cj): la mesa 3D escribe {1; 2} y (a; b; c) igual que las seis ideas de la unidad.
+  for (const caso of C.CASOS) for (const k of [1, 2, 3]) for (let t = 0; t <= 1.0001; t += 0.02) {
+    const e = C.escena({ caso, k, s: 0.5, t });
+    const textos = [e.sel.nombre, ...e.datos.rotulos.map(r => r.texto)];
+    for (const x of textos) assert.doesNotMatch(String(x), /,/, `${caso} k=${k} t=${t.toFixed(2)}: «${x}»`);
+    if (caso === 'loncheras' || caso === 'edificio') assert.doesNotMatch(e.datos.alt.replace(/, en la parte de atrás/, ''), /[{(][^})]*,/, e.datos.alt);
+  }
+  assert.equal(C.escena({ caso: 'loncheras', k: 3, s: 0.5, t: 0.64 }).sel.nombre, '{naranja; manzana}');
+  assert.equal(C.escena({ caso: 'edificio', k: 3, s: 0.5, t: 0.86 }).sel.nombre, '(3; x; jardín)');
+  assert.equal(C.escena({ caso: 'edificio', k: 2, s: 0.5, t: 0 }).sel.nombre, '(1; x)');
+  // Los talleres son los de la idea 5: A danza, B ajedrez, C teatro.
+  assert.deepEqual(C.TALLERES, ['danza', 'ajedrez', 'teatro']);
+  assert.deepEqual(C.escena({ caso: 'talleres', k: 3, s: 0.5, t: 0 }).datos.rotulos.slice(0, 3).map(r => r.texto), ['A: danza', 'B: ajedrez', 'C: teatro']);
 });
