@@ -1997,7 +1997,9 @@
     for (const y of ys) {
       lineas.push({ puntos: [[v.x0 + 0.5, y], [0, y]], grosor: 1.6, puntas: [0.5] });
       if (o.oculta) continue;
-      const x2 = v.x1 - 0.3, s = recorta(v, [0, y], [x2, y - y * x2 / fv]);
+      // Con la regla debajo (vista V6), un haz que se abre mucho después del foco se corta antes de llegar a ella.
+      const tope = v === V6 && !o.preg && fv > 0 ? fv * (1 + (alto / 2 + 1.5) / Math.abs(y)) : Infinity;
+      const x2 = Math.min(v.x1 - 0.3, tope), s = recorta(v, [0, y], [x2, y - y * x2 / fv]);
       if (s) lineas.push({ puntos: s, grosor: 1.6, puntas: [0.35] });
       if (fv < 0) { const a = recorta(v, [0, y], [fv, 0]); if (a) lineas.push({ puntos: a, grosor: 1.2, punteada: true, op: 0.8 }); }
     }
