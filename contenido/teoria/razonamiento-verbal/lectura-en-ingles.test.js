@@ -95,7 +95,7 @@ const CLAVE = {
   'Quiet, please': 'to be quiet',
   'I ride my bike to school every day.': 'fast and cheap',
   'Saturday fair': 'at low prices',
-  'Volunteers wanted': 'volunteers to read to children',
+  'Volunteers wanted': 'on Saturdays and get a certificate',
   'Mensaje de Sonia': 'class visit',
   'Park meeting': 'has a new day',
   'Healthy break': 'eat better',
@@ -455,4 +455,11 @@ test('auditoría 2: la correcta no dice más que el texto (un baño, no varios; 
   assert.ok(!/kept one plant/.test(v), 'el texto habla de vasos con frijoles, no de plantas');
   assert.ok(!/miss practice today/.test(v), '«today» no está en el mensaje, y faltar ya está dicho: no se infiere');
   assert.ok(!/honest with the wallet/.test(v), 'inglés: «acted honestly»');
+});
+test('auditoría 2: la main idea de «Volunteers wanted» cubre las tres oraciones, como dice su solución (no copia la primera)', () => {
+  const e = IDEA('main-idea').ejemplos.find(x => x.titulo === 'Volunteers wanted');
+  const buena = e.alternativas[LETRAS.indexOf(plano(e.respuesta)[0])];
+  assert.match(plano(e.solucion[0].texto), /las tres oraciones/);
+  assert.match(buena, /read to children/); assert.match(buena, /Saturdays/); assert.match(buena, /certificate/);
+  assert.notEqual(limpio(e.figura.datos.hojas[0].oraciones[0].t).indexOf(limpio(buena)), 0, 'copiar el comienzo es la trampa RV4 de esta idea');
 });

@@ -1081,10 +1081,10 @@
       'The library needs volunteers to read stories to children.',
       'Sessions are on Saturdays from 10:00 to 11:00.',
       'Volunteers will get a certificate at the end of the year.',
-    ]), null, 'The library needs volunteers to read to children', 'junta las tres oraciones: lo que se busca, cuándo son las lecturas y lo que reciben quienes ayudan.', [
+    ]), null, 'Volunteers read to children on Saturdays and get a certificate', 'junta las tres oraciones: lo que se busca, cuándo son las lecturas y lo que reciben quienes ayudan.', [
       ['deta', 'Volunteers will receive a certificate', 'es verdad en la oración 3; es lo que reciben, no lo principal.'],
       ['gen', 'Reading is important for children', 'serviría para cualquier texto sobre lectura.'],
-      ['agr', 'The library will sell books for children', 'el aviso no vende nada.'],
+      ['agr', 'The library will sell books for children on Saturdays at 10:00', 'el aviso no vende nada.'],
       ['con', 'The library reads stories to adults on Sundays', 'el aviso habla de niños y de los sábados.'],
     ]),
     Q(D('Mensaje de Sonia', ['mensaje', 'Chat de 5.º D', 'Sonia'], [
