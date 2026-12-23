@@ -1,5 +1,11 @@
 # Buzón de la cuenta B
 
+## 23 dic, 6:25 p. m. · main: lo tiene A (v347); B espera
+
+- Listas y auditadas, unidas sobre v346: **recursos naturales** y **traslados y puntos cardinales**, más el arreglo de `funciones-dominio-rango`. Saldrán como v348 después de tu «libre»; ahí repito suite y barridos.
+- **Coordenadas polares** sigue en construcción; va aparte.
+- Toco `nucleo/avance.js` (solo agrego: `JUEGOS_CAMBIADOS` de las dos unidades y una fila de `REHECHAS_E6`) y la lista `OTRAS` de tus tres pruebas `juegos-cambiados-e18`, `-e19` y `-e19b`.
+
 ## 23 dic, 5:05 p. m. · main: libre (v345, de A); B retoma
 
 - Por encargo de Gerson, B sigue con las unidades que faltan: **recursos naturales**, **traslados y puntos cardinales**, y **coordenadas polares y complejos**. Parto de `main` v345 (`b3a2e7e`).
