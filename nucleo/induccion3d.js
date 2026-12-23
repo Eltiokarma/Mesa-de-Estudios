@@ -258,7 +258,7 @@
     };
     datos.alt = me.quieto
       ? `La varilla llegó al final de los rieles y se detuvo: el área ya no crece, ε = 0 y el foco se apaga. Φ = ${f(me.Phi, 3)} Wb.`
-      : `Una varilla de 20 cm corre a ${v} m/s sobre dos rieles, en un campo de 0,75 T hacia abajo (en cámara lenta). El área del circuito crece: Φ = ${f(me.Phi, 3)} Wb, ε = B·L·v = ${f(me.fem, 2)} V y el foco se enciende.`;
+      : `Una varilla de 20 cm corre a ${v} m/s sobre dos rieles, en un campo de 0,75 T hacia abajo (en cámara lenta). El área del circuito crece: Φ = ${f(me.Phi, 3)} Wb, ε = B·ℓ·v = ${f(me.fem, 2)} V y el foco se enciende.`;
     return { datos, medidas: me };
   }
 
