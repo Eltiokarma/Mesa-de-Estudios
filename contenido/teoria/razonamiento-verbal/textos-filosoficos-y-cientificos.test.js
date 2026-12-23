@@ -410,11 +410,28 @@ test('auditoría: el comienzo de cada «siFuera» calza con su opción y el porq
   }
 });
 
-test('auditoría: «En el mundo» y la historia sin años ni cifras sin cotejar (regla de Karma: un dato sin fuente se quita)', () => {
-  const textos = [...IDEAS.flatMap(i => [...i.mundo.parrafos, i.mundo.pregunta.texto, ...i.mundo.pregunta.opciones.map(o => `${o.texto} ${o.siFuera || ''}`), i.mundo.pregunta.porque]), def.historia.texto];
-  for (const t of textos) assert.ok(!/\d/.test(t), t);
-  for (const i of IDEAS) assert.ok(/falta cotejar/.test(i.mundo.fuente), i.mundo.fuente);
-  assert.ok(!/Oldenburg|doce|seis parejas|tres páginas/.test(JSON.stringify(textos)));
+// Segunda auditoría (23 dic): cada dato se cotejó en una fuente abierta y leída (archive.org, plato.stanford.edu,
+// mathshistory.st-andrews.ac.uk; los pasajes están citados en los comentarios de la unidad). Nada queda «por cotejar»:
+// las únicas cifras que se ven son las cotejadas, y lo que la fuente no dice no sale.
+test('segunda auditoría: «En el mundo» y la historia, cotejados: solo las cifras de su fuente y ninguna mención «por cotejar»', () => {
+  const textoDe = i => [...i.mundo.parrafos, i.mundo.pregunta.texto, ...i.mundo.pregunta.opciones.map(o => `${o.texto} ${o.siFuera || ''}`), i.mundo.pregunta.porque].join(' ');
+  const COTEJADAS = [['1912', '1950'], ['1747'], [], ['1963']];
+  const FUENTE = [/archive\.org/, /archive\.org/, /Stanford Encyclopedia of Philosophy/, /Stanford Encyclopedia of Philosophy/];
+  IDEAS.forEach((i, k) => {
+    assert.deepEqual([...new Set(textoDe(i).match(/\d+/g) || [])].sort(), COTEJADAS[k], `idea ${k + 1}: cifras`);
+    assert.match(i.mundo.fuente, FUENTE[k]);
+    assert.ok(!/cotejar|saber escolar/i.test(i.mundo.fuente), i.mundo.fuente);
+    assert.ok(i.mundo.fuente.length <= 140, `idea ${k + 1}: fuente de ${i.mundo.fuente.length} caracteres`);
+  });
+  assert.deepEqual(def.historia.texto.match(/\d+/g), ['1665']);
+  assert.match(def.historia.fuente.url, /^https:\/\/mathshistory\.st-andrews\.ac\.uk\/Societies\/RS\/$/);
+  assert.ok(!/cotejar|wikipedia/i.test(JSON.stringify(def.historia.fuente)));
+  const todo = `${IDEAS.map(textoDe).join(' ')} ${def.historia.texto}`;
+  // Lo que las fuentes leídas no dicen (o desmienten) no vuelve: la definición «aceptada durante mucho tiempo» (la SEP la
+  // llama una ficción cómoda), Gettier «estadounidense», la amistad «más duradera» y «una de las primeras revistas».
+  for (const re of [/Durante mucho tiempo/, /estadounidense/, /más duradera/, /primeras revistas/, /muchos enfermos, /, /siglo XX\b|siglo XVII/]) assert.ok(!re.test(todo), String(re));
+  // Lind: doce enfermos en seis parejas, la misma comida (Treatise, parte II, cap. IV).
+  assert.match(textoDe(IDEAS[1]), /doce enfermos.*misma comida.*seis parejas/);
 });
 
 // Ronda 1 del lector en frío (23 dic; rutinas/frio/razonamiento-verbal.textos-filosoficos-y-cientificos.md).

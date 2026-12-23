@@ -492,17 +492,19 @@
     ], 'H'),
   ];
 
-  // «En el mundo» de la idea 1 (docs/teoria.md, 4k). Hecho muy conocido, sin cotejo en la fuente en esta sesión (no hay
-  // red): Alfred Wegener presentó en 1912 la idea de que los continentes se desplazan (libro de 1915); apoyaba su idea en
-  // el encaje de las costas de Sudamérica y África y en fósiles iguales a los dos lados del Atlántico; no pudo explicar
-  // qué fuerza los movía, y la idea se aceptó décadas después, con los estudios del fondo del mar (tectónica de placas).
-  // Auditoría del 23 dic (regla de Karma: un dato sin fuente se quita): sin red para cotejar, se cuenta sin fechas ni
-  // cifras, solo lo que es saber escolar o muy establecido; las fechas y cifras de arriba no se muestran al alumno.
+  // «En el mundo» de la idea 1 (docs/teoria.md, 4k). Cotejado en la segunda auditoría (23 dic) con dos fuentes leídas en
+  // archive.org: (a) Kious y Tilling, «This Dynamic Earth: The Story of Plate Tectonics» (USGS; archive.org, ítem
+  // ost-earth-sciences-dynamic): Wegener, meteorólogo alemán, presentó la deriva en 1912; se apoyó en el encaje de
+  // Sudamérica y África y en fósiles de plantas y animales en las costas que calzan; la propuesta «was not well
+  // received» y su «fatal weakness» fue no poder decir qué fuerzas movían los continentes; desde la década de 1950,
+  // pruebas nuevas (entre ellas, las del fondo del océano) reabrieron el debate y llevaron a la tectónica de placas.
+  // (b) Wegener, «Die Entstehung der Kontinente und Ozeane», 4.ª ed., 1929 (archive.org, ítem Entstehung1929): primera
+  // exposición el 6 de enero de 1912; él mismo dice que de la cuestión de las fuerzas solo hay resuelta una parte.
   const MUNDO_1 = {
     hecho: 'Wegener y los continentes que se mueven',
     parrafos: [
-      'A comienzos del siglo XX, el científico alemán Alfred Wegener propuso que los continentes se mueven muy despacio. Se apoyaba en observaciones: las costas de Sudamérica y África encajan como piezas, y a los dos lados del océano se hallan fósiles de las mismas plantas y animales.',
-      'Lo que no podía mostrar era qué fuerza mueve los continentes, y muchos geólogos no aceptaron su explicación. Décadas después, los estudios del fondo del mar le dieron apoyo. Hoy esa idea forma parte de lo que se llama tectónica de placas.',
+      'En 1912, el meteorólogo alemán Alfred Wegener propuso que los continentes se mueven muy despacio. Se apoyaba en observaciones: las costas de Sudamérica y África encajan como piezas, y en las dos orillas se hallan fósiles de las mismas plantas y animales.',
+      'Lo que no podía mostrar era qué fuerza mueve los continentes, y su propuesta fue mal recibida. Desde la década de 1950, los estudios del fondo del mar reabrieron el debate. De esas pruebas nuevas salió la teoría que hoy se llama tectónica de placas.',
     ],
     pregunta: {
       texto: 'Con lo que se sabía en tiempos de Wegener, ¿qué parte de su idea era una hipótesis?',
@@ -513,7 +515,7 @@
       ],
       porque: 'Las costas y los fósiles se podían observar. Que los continentes se movieran era la explicación que él proponía, y le faltaba mostrar qué los movía.',
     },
-    fuente: 'Saber escolar de secundaria: la deriva continental de Wegener y la tectónica de placas. Sin fechas: falta cotejarlo en su fuente.',
+    fuente: 'Kious y Tilling, This Dynamic Earth (USGS), y Wegener, Die Entstehung der Kontinente und Ozeane (1929); leídos en archive.org.',
   };
 
   const P_1 = piezas(I1, L1_1, L2_1, L3_1, ['B', 'A', 'C', 'A', 'B'], ['A', 'B', 'C', 'D', 'E'], 10, RES_1, AHORA_1);
@@ -810,28 +812,28 @@
     ]),
   ];
 
-  // «En el mundo» de la idea 2. Hecho muy conocido, sin cotejo en la fuente en esta sesión (no hay red): en 1747, a
-  // bordo del Salisbury, James Lind repartió a doce marineros con escorbuto en seis parejas, cada una con un remedio
-  // distinto y la misma comida; la pareja que recibió naranjas y limones mejoró mucho antes. Lo publicó en 1753
-  // (A Treatise of the Scurvy). Se cuenta sin cifras de días.
-  // Auditoría del 23 dic (regla de Karma: un dato sin fuente se quita): sin red para cotejar, se cuenta sin fechas ni
-  // cifras, solo lo que es saber escolar o muy establecido; las fechas y cifras de arriba no se muestran al alumno.
+  // «En el mundo» de la idea 2. Cotejado en la segunda auditoría (23 dic) con el propio libro de Lind, leído en
+  // archive.org (ítem treatisescurvyt00lind, «A treatise of the scurvy», edición de 1753, parte II, cap. IV): «On the
+  // 20th of May 1747, I took twelve patients in the scurvy, on board the Salisbury at sea. Their cases were as similar as
+  // I could have them» (encías podridas, manchas, lasitud, debilidad de rodillas); «one diet common to all»; de dos en
+  // dos: sidra, elixir de vitriolo, vinagre, agua de mar, dos naranjas y un limón al día, y un electuario; «the most
+  // sudden and visible good effects were perceived from the use of the oranges and lemons». Se cuenta sin cita textual.
   const MUNDO_2 = {
     hecho: 'Los limones de James Lind',
     parrafos: [
-      'Hace más de dos siglos, en un barco inglés, el médico James Lind atendía a marineros con escorbuto, una enfermedad que da cansancio y sangrado de encías. Juntó a varios enfermos parecidos, les dio la misma comida y los separó en grupos pequeños.',
-      'Cada grupo recibió un remedio distinto, como vinagre o agua de mar. El grupo que recibió naranjas y limones fue el que mejoró mucho antes. Años después, Lind contó su comparación en un libro sobre el escorbuto.',
+      'En 1747, en el barco Salisbury, el médico James Lind atendía a marineros con escorbuto, una enfermedad que daña las encías y deja sin fuerzas. Eligió a doce enfermos tan parecidos como pudo, les dio la misma comida y los separó en seis parejas.',
+      'Cada pareja recibió un remedio distinto, como sidra, vinagre o agua de mar. La pareja que recibió naranjas y limones fue la que mejoró más rápido y más a la vista. Después, Lind contó su comparación en un tratado sobre el escorbuto.',
     ],
     pregunta: {
-      texto: '¿Por qué la comparación de Lind permitía sospechar de los cítricos?',
+      texto: '¿Por qué la comparación de Lind apuntaba a los cítricos como remedio?',
       opciones: [
-        { id: 'c', texto: 'Porque los grupos se parecían y cambiaba el remedio', correcta: true },
-        { id: 'e1', texto: 'Porque probó con muchos enfermos', error: 'RV67', siFuera: 'Es cierto que el estudio midió algo, pero lo que lo hizo útil no fue el número: fue que los grupos solo se diferenciaban en el remedio.' },
-        { id: 'e2', texto: 'Porque probó que los cítricos curan cualquier enfermedad', error: 'RV11', siFuera: 'Bien que partiste de lo que encontró Lind, pero su comparación era de escorbuto, con unos pocos marineros: no habla de cualquier enfermedad.' },
+        { id: 'c', texto: 'Porque las parejas se parecían y cambiaba el remedio', correcta: true },
+        { id: 'e1', texto: 'Porque probó con muchos enfermos', error: 'RV67', siFuera: 'Es cierto que el estudio midió algo, pero fueron solo doce enfermos: lo que lo hizo útil fue que las parejas se diferenciaban nada más en el remedio.' },
+        { id: 'e2', texto: 'Porque probó que los cítricos curan cualquier enfermedad', error: 'RV11', siFuera: 'Bien que partiste de lo que encontró Lind, pero su comparación era de escorbuto, con doce marineros: no habla de cualquier enfermedad.' },
       ],
-      porque: 'Los enfermos eran parecidos y comían lo mismo; entre los grupos solo cambiaba el remedio. Por eso la mejora apuntaba a los cítricos.',
+      porque: 'Los enfermos eran parecidos y comían lo mismo; entre las parejas solo cambiaba el remedio. Por eso la mejora apuntaba a los cítricos.',
     },
-    fuente: 'Historia de la medicina: la comparación de James Lind con enfermos de escorbuto. Sin fechas ni cifras: falta cotejarla en su fuente.',
+    fuente: 'James Lind, A Treatise of the Scurvy (edición de 1753), parte II, capítulo IV; leído en archive.org.',
   };
 
   const P_2 = piezas(I2, L1_2, L2_2, L3_2, ['A', 'C', 'B', 'C', 'A'], ['C', 'D', 'E', 'A', 'B'], 10, RES_2, AHORA_2);
@@ -1139,27 +1141,29 @@
     ], S3('vecino')),
   ];
 
-  // «En el mundo» de la idea 3. Hecho muy conocido, sin cotejo en la fuente en esta sesión (no hay red): en la Ética a
-  // Nicómaco (libro VIII), Aristóteles distingue tres clases de amistad: por utilidad, por placer y por el bien del otro
-  // (la de los buenos), y llama amistad perfecta a la tercera. Se cuenta sin cita textual.
-  // Auditoría del 23 dic (regla de Karma: un dato sin fuente se quita): sin red para cotejar, se cuenta sin fechas ni
-  // cifras, solo lo que es saber escolar o muy establecido; las fechas y cifras de arriba no se muestran al alumno.
+  // «En el mundo» de la idea 3. Cotejado en la segunda auditoría (23 dic) con la Stanford Encyclopedia of Philosophy,
+  // «Aristotle's Ethics», sección 9 «Friendship» (plato.stanford.edu/entries/aristotle-ethics/): los libros VIII y IX de
+  // la Ética tratan de la amistad; tres clases, por «goodness, pleasure, and advantage»; solo en la amistad basada en el
+  // carácter hay «a desire to benefit the other person for the sake of the other person»; esa es la «perfect» y las
+  // otras dos, «imperfect»: se sostienen porque cada uno ve en el otro una fuente de provecho o de placer, y quienes las
+  // tienen «are ready to break off their association abruptly». Que la tercera sea «la más duradera» no está en esa
+  // entrada: se quitó. Se cuenta sin cita textual.
   const MUNDO_3 = {
     hecho: 'Las tres amistades de Aristóteles',
     parrafos: [
-      'En la antigua Grecia, el filósofo Aristóteles escribió sobre la amistad en un libro de ética. Distinguió tres clases: la amistad por lo útil, la amistad por lo agradable y la amistad que busca el bien del otro.',
-      'Las dos primeras, decía, se acaban cuando se acaba el provecho o el gusto. A la tercera, en cambio, la consideró la amistad completa y la más duradera. Así, la palabra «amigo» quedaba con un sentido más exigente que el de todos los días.',
+      'En la antigua Grecia, el filósofo Aristóteles dedicó a la amistad dos libros de su Ética a Nicómaco. Distinguió tres clases: la amistad por lo útil, la amistad por lo agradable y la amistad que busca el bien del otro por el otro mismo.',
+      'A las dos primeras las consideró incompletas: se sostienen mientras cada uno saca del otro provecho o gusto, y se rompen con facilidad. A la tercera, en cambio, la consideró la amistad completa. Así, la palabra «amigo» quedaba con un sentido más exigente que el de todos los días.',
     ],
     pregunta: {
       texto: 'Con el sentido más exigente de Aristóteles, ¿quién es amigo completo?',
       opciones: [
         { id: 'c', texto: 'Quien busca el bien del otro por el otro', correcta: true },
-        { id: 'e1', texto: 'Quien nos ayuda cuando le conviene', error: 'RV33', siFuera: 'Es cierto que esa idea aparece en el texto, pero esa es la amistad por lo útil, que se acaba con el provecho.' },
+        { id: 'e1', texto: 'Quien nos ayuda cuando le conviene', error: 'RV33', siFuera: 'Es cierto que esa idea aparece en el texto, pero esa es la amistad por lo útil, que dura mientras dura el provecho.' },
         { id: 'e2', texto: 'Quien la pasa bien con nosotros en las fiestas', error: 'RV56', siFuera: 'Es cierto que eso podría ser un caso, pero es la amistad por lo agradable: no la completa.' },
       ],
       porque: 'Aristóteles llama completa a la amistad que busca el bien del otro; las otras dos duran lo que duran el provecho o el gusto.',
     },
-    fuente: 'Aristóteles, Ética a Nicómaco, libros VIII y IX (la amistad). Sin cita textual; falta cotejarlo en su fuente.',
+    fuente: 'Stanford Encyclopedia of Philosophy, «Aristotle\'s Ethics», sección 9: la amistad en los libros VIII y IX de la Ética a Nicómaco.',
   };
 
   const P_3 = piezas(I3, L1_3, L2_3, L3_3, ['C', 'B', 'A', 'B', 'C'], ['E', 'A', 'B', 'C', 'D'], 10, RES_3, AHORA_3);
@@ -1446,17 +1450,19 @@
     ], 'D'),
   ];
 
-  // «En el mundo» de la idea 4. Hecho muy conocido, sin cotejo en la fuente en esta sesión (no hay red): en 1963,
-  // Edmund Gettier publicó un artículo de unas tres páginas con dos casos en que alguien tiene una creencia verdadera y
-  // justificada que no es conocimiento; con ellos puso a prueba la definición del conocimiento como creencia verdadera
-  // y justificada. Se cuenta sin cita textual ni el detalle de sus casos.
-  // Auditoría del 23 dic (regla de Karma: un dato sin fuente se quita): sin red para cotejar, se cuenta sin fechas ni
-  // cifras, solo lo que es saber escolar o muy establecido; las fechas y cifras de arriba no se muestran al alumno.
+  // «En el mundo» de la idea 4. Cotejado en la segunda auditoría (23 dic) con la Stanford Encyclopedia of Philosophy,
+  // «The Analysis of Knowledge» (plato.stanford.edu/entries/knowledge-analysis/), secciones 1 y 3: el análisis de tres
+  // partes dice que la creencia verdadera y justificada es necesaria y suficiente para saber; la entrada avisa que es
+  // «a bit of a convenient fiction» decir que ese análisis «tradicional» fue alguna vez muy aceptado (por eso ya no se
+  // dice «durante mucho tiempo, varios filósofos aceptaron»); Gettier, 1963, «Is Justified True Belief Knowledge?»,
+  // Analysis 23(6): 121-123 (tres páginas), «presented two cases»; en uno, la creencia resulta verdadera «by the
+  // sheerest coincidence»; desde entonces esos contraejemplos se conocen como «Gettier cases». Que Gettier fuera
+  // estadounidense no está en la entrada: se quitó. Sin cita textual ni el detalle de sus casos.
   const MUNDO_4 = {
     hecho: 'Los casos de Gettier',
     parrafos: [
-      'Durante mucho tiempo, varios filósofos aceptaron una definición del saber: sabes algo si lo crees, es verdad y tienes buenas razones para creerlo. La definición parecía valer para todos los casos que se les ocurrían.',
-      'En el siglo XX, el filósofo estadounidense Edmund Gettier publicó un artículo muy breve. Describía casos en que alguien cumple las tres condiciones y, aun así, acierta por pura suerte, de modo que no diríamos que sabe.',
+      'Una definición muy discutida del saber pone tres condiciones: sabes algo si lo crees, si es verdad y si tienes buenas razones para creerlo. Dicha así, vale para todos: todo el que cumple las tres condiciones sabe.',
+      'En 1963, el filósofo Edmund Gettier publicó un artículo de tres páginas con dos casos. En ellos alguien cumple las tres condiciones y, aun así, acierta por pura coincidencia, de modo que no diríamos que sabe. Desde entonces, a los casos de ese tipo se les llama «casos de Gettier».',
     ],
     pregunta: {
       texto: '¿Qué hicieron los casos de Gettier con aquella definición del saber?',
@@ -1467,7 +1473,7 @@
       ],
       porque: 'La definición decía que todo el que cumple las tres condiciones sabe. Un caso que las cumple y no es saber basta para mostrar que no vale para todos.',
     },
-    fuente: 'Edmund Gettier, «Is Justified True Belief Knowledge?», en la revista Analysis. Sin fecha ni cifras: falta cotejarlo en su fuente.',
+    fuente: 'Stanford Encyclopedia of Philosophy, «The Analysis of Knowledge», secciones 1 y 3; Gettier (1963), Analysis 23(6): 121-123.',
   };
 
   const P_4 = piezas(I4, L1_4, L2_4, L3_4, ['B', 'C', 'A', 'A', 'B'], ['B', 'C', 'D', 'E', 'A'], 10, RES_4, AHORA_4);
@@ -1573,12 +1579,16 @@
       formas: ['contraejemplo', 'contraejemplos'], ver: ['afirmación universal'] },
   ];
 
-  // La historia: en 1665 la Royal Society de Londres empezó a publicar Philosophical Transactions, editada por Henry
-  // Oldenburg, con cartas e informes de observaciones y experimentos; se la cuenta entre las primeras revistas científicas.
+  // La historia. Cotejada en la segunda auditoría (23 dic) con MacTutor (Universidad de St Andrews), «The Royal Society»
+  // (mathshistory.st-andrews.ac.uk/Societies/RS/): la Sociedad «valued experimental work very highly»; «soon decided
+  // that it needed a publication to record its work»; en 1665 su Consejo aprobó que las Philosophical Transactions,
+  // «to be composed by Mr Oldenburg» (uno de sus secretarios), se imprimieran «the first Monday of every month». Que
+  // fuera «una de las primeras revistas científicas» y que reuniera cartas «para que otros pudieran revisarlo» no está
+  // en esa página: se quitó.
   const HISTORIA = {
-    texto: 'En el siglo XVII, la Royal Society de Londres empezó a publicar Philosophical Transactions, una de las primeras revistas científicas. Reunía cartas de estudiosos que contaban lo que habían observado y cómo lo habían hecho, para que otros pudieran revisarlo. Desde entonces, un texto científico no solo cuenta un resultado: cuenta también cómo se obtuvo.',
+    texto: 'En 1665, la Royal Society de Londres, una sociedad que daba mucho valor a los experimentos, decidió imprimir cada mes las Philosophical Transactions, preparadas por su secretario Henry Oldenburg. Quería una publicación que dejara registro de su trabajo. Los textos científicos de hoy hacen lo mismo: dejan por escrito qué se observó y cómo se obtuvo.',
     pregunta: '¿Por qué un estudio cuenta cómo se hizo?',
-    fuente: { titulo: 'Philosophical Transactions of the Royal Society (sin cotejar en su fuente)', url: 'https://en.wikipedia.org/wiki/Philosophical_Transactions_of_the_Royal_Society' },
+    fuente: { titulo: 'MacTutor (Universidad de St Andrews): «The Royal Society»', url: 'https://mathshistory.st-andrews.ac.uk/Societies/RS/' },
   };
 
   // ---------- Laboratorio: una mesa por idea (dos en la idea 2), con el juego sin la misión y sus retos ----------
