@@ -7143,7 +7143,7 @@
         "formula-general": "s"
        }
       },
-      "terminos": 41
+      "terminos": 42
      },
      "apertura": "/contenido/aperturas/trigonometria/angulo-trigonometrico.js"
     },
@@ -7203,7 +7203,7 @@
         "faja-y-eje": "n1 r2"
        }
       },
-      "terminos": 46
+      "terminos": 47
      },
      "apertura": "/contenido/aperturas/trigonometria/longitud-de-arco-y-sector.js"
     },
@@ -7263,7 +7263,7 @@
         "complementarias": "g"
        }
       },
-      "terminos": 51
+      "terminos": 52
      },
      "apertura": "/contenido/aperturas/trigonometria/razones-trigonometricas-agudas.js",
      "camino": "/contenido/camino/trigonometria/razones-trigonometricas-agudas.js"
@@ -7324,7 +7324,7 @@
         "angulo-observacion": "d"
        }
       },
-      "terminos": 49
+      "terminos": 50
      },
      "apertura": "/contenido/aperturas/trigonometria/triangulos-rectangulos.js",
      "camino": "/contenido/camino/trigonometria/triangulos-rectangulos.js"
@@ -7385,7 +7385,7 @@
         "paralelas-perpendiculares": "m"
        }
       },
-      "terminos": 54
+      "terminos": 55
      }
     },
     {
@@ -7508,7 +7508,7 @@
         "cofuncion": "p"
        }
       },
-      "terminos": 62
+      "terminos": 63
      },
      "apertura": "/contenido/aperturas/trigonometria/reduccion-al-primer-cuadrante.js",
      "camino": "/contenido/camino/trigonometria/reduccion-al-primer-cuadrante.js"
@@ -7577,7 +7577,7 @@
         "areas-ct": "g"
        }
       },
-      "terminos": 78
+      "terminos": 79
      },
      "camino": "/contenido/camino/trigonometria/circunferencia-trigonometrica.js"
     },
@@ -7768,7 +7768,7 @@
         "angulo-triple": "x"
        }
       },
-      "terminos": 54
+      "terminos": 55
      },
      "camino": "/contenido/camino/trigonometria/arcos-multiples.js"
     },
@@ -7899,7 +7899,7 @@
         "rango-tramo": "b"
        }
       },
-      "terminos": 67
+      "terminos": 68
      },
      "camino": "/contenido/camino/trigonometria/funciones-trigonometricas.js"
     },
@@ -7963,7 +7963,7 @@
         "componer": "g"
        }
       },
-      "terminos": 72
+      "terminos": 73
      },
      "camino": "/contenido/camino/trigonometria/funciones-trigonometricas-inversas.js"
     },
@@ -8091,7 +8091,7 @@
         "rumbos": "t q"
        }
       },
-      "terminos": 60
+      "terminos": 61
      },
      "camino": "/contenido/camino/trigonometria/triangulos-oblicuangulos.js"
     },
@@ -8237,6 +8237,7 @@
       "algebra.numeros-complejos"
      ],
      "plantillas": [
+      "coordenadas-polares-y-complejos-practica",
       "coordenadas-polares",
       "trig-polares"
      ],
@@ -8244,15 +8245,16 @@
       "archivo": "/contenido/teoria/trigonometria/coordenadas-polares-y-complejos.js",
       "requiere": [
        "/nucleo/kit/piezas/trig-plano.js",
+       "/nucleo/kit/piezas/trig-polares.js",
        "/nucleo/polares3d.js",
        "/nucleo/kit/piezas/trig-polares-3d.js"
       ],
       "ideas": 5,
       "titulos": {
-       "polar-punto": "Un punto, muchos nombres",
-       "argumento": "El cuadrante decide el argumento",
-       "multiplicar": "Multiplicar es girar y estirar",
-       "de-moivre": "De Moivre: potencias que giran",
+       "polar-punto": "Ubicar con distancia y giro",
+       "argumento": "El argumento de un complejo",
+       "multiplicar": "Multiplicar en forma trigonométrica",
+       "de-moivre": "Potencias de un complejo",
        "exponencial": "La forma exponencial"
       },
       "lab": {
@@ -8265,7 +8267,7 @@
         "exponencial": "m g"
        }
       },
-      "terminos": 38
+      "terminos": 55
      }
     }
    ]
@@ -11529,6 +11531,32 @@
     "/plantillas/coordenadas-polares/index.html",
     "/plantillas/coordenadas-polares/motor.js",
     "/plantillas/coordenadas-polares/papel.json"
+   ],
+   "rehacer": [
+    "trigonometria.coordenadas-polares-y-complejos"
+   ]
+  },
+  "coordenadas-polares-y-complejos-practica": {
+   "id": "coordenadas-polares-y-complejos-practica",
+   "titulo": "Coordenadas polares y complejos: práctica",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "trigonometria.coordenadas-polares-y-complejos"
+   ],
+   "url": "#/practica/coordenadas-polares-y-complejos-practica",
+   "ideas": [
+    "polar-punto",
+    "argumento",
+    "multiplicar",
+    "de-moivre",
+    "exponencial"
+   ],
+   "papel": "/plantillas/coordenadas-polares-y-complejos-practica/papel.json",
+   "archivos": [
+    "/plantillas/coordenadas-polares-y-complejos-practica/generador.js",
+    "/plantillas/coordenadas-polares-y-complejos-practica/papel.json"
    ]
   },
   "cortes-pesadas": {
@@ -17483,6 +17511,9 @@
    "archivos": [
     "/plantillas/trig-polares/generador.js",
     "/plantillas/trig-polares/papel.json"
+   ],
+   "rehacer": [
+    "trigonometria.coordenadas-polares-y-complejos"
    ]
   },
   "trig-posicion-normal": {

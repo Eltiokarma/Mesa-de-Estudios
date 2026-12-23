@@ -1378,6 +1378,19 @@ test('Tanda B3, Recta en el plano rehecha: solo se borran las dos predicciones q
   assert.equal(A.migrar(est), false, 'una sola vez');
 });
 
+test('Tanda B3, Coordenadas polares y complejos rehecha: solo se borra la predicción de las potencias, una vez', () => {
+  const U = 'trigonometria.coordenadas-polares-y-complejos';
+  const cinco = ['polar-punto', 'argumento', 'multiplicar', 'de-moivre', 'exponencial'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-15' }, teoria: { [U]: { ideas: Object.fromEntries(cinco.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  A.migrar(est);
+  assert.equal(est.prediccionCPC, 1);
+  for (const id of cinco) {
+    assert.equal(est.teoria[U].ideas[id].prediccion, id === 'de-moivre' ? undefined : 'c', id);
+    assert.equal(est.teoria[U].ideas[id].hecha, true, `${id}: la idea sigue hecha`);
+  }
+  assert.equal(A.migrar(est), false, 'una sola vez');
+});
+
 // 23 dic (tanda B3): Ondas electromagnéticas: solo todas-a-c cambia de Predice.
 test('Tanda B3, Ondas electromagnéticas rehecha: se vuelve a preguntar solo todas-a-c; lo hecho se conserva', () => {
   const U = 'fisica.ondas-electromagneticas';

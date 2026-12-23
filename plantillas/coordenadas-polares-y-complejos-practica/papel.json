@@ -1,0 +1,92 @@
+{
+  "titulo": "Coordenadas polares y complejos: práctica: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "El radar de un puerto ve un barco en el punto polar (14; 60°), con la distancia en km y el aparato en el polo. ¿Cuáles son sus coordenadas cartesianas? Datos: x = r cos θ, y = r sen θ. sen 30° = cos 60° = 1/2, sen 45° = cos 45° = √2/2, sen 60° = cos 30° = √3/2. Con ángulo de referencia α, θ es 180° − α (II), 180° + α (III) o 360° − α (IV). Alternativas: A) (7; 7√3)   B) (−7; 7√3)   C) (7; −7√3)   D) (1/2; √3/2)   E) (7√3; 7)",
+      "respuesta": "A) (7; 7√3)",
+      "pasos": [
+        "x = 14 · cos 60° = 7, con el signo del cuadrante I.",
+        "y = 14 · sen 60° = 7√3. El punto es (7; 7√3)."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "z = 5 cis 155° y w = 2 cis 140°. ¿Cuánto vale z · w, con el argumento entre 0° y 360°? Datos: Al multiplicar, los módulos se multiplican y los argumentos se suman. Un giro de 360° deja todo en el mismo lugar. Alternativas: A) 10 cis 295°   B) 7 cis 100°   C) 10 cis 100°   D) 7 cis 295°   E) 10 cis 15°",
+      "respuesta": "A) 10 cis 295°",
+      "pasos": [
+        "Los módulos se multiplican: 5 · 2 = 10.",
+        "Los giros se suman: 155° + 140° = 295°.",
+        "z · w = 10 cis 295°."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Un complejo está escrito como z = 10e^(iπ/3). ¿Cuál es z en la forma a + bi? Datos: e^(iθ) es e elevado a iθ, y r · e^(iθ) = r cis θ, con θ en radianes. π rad = 180°. sen 30° = cos 60° = 1/2, sen 45° = cos 45° = √2/2, sen 60° = cos 30° = √3/2. Alternativas: A) 5 − 5√3 i   B) 5 + 5√3 i   C) 1/2 + (√3/2)i   D) −5 + 5√3 i",
+      "respuesta": "B) 5 + 5√3 i",
+      "pasos": [
+        "El exponente es un giro de π/3 rad = 60°.",
+        "z = 10 (cos 60° + i sen 60°), en el cuadrante I.",
+        "z = 5 + 5√3 i."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "En un mapa polar, una estación de bus está en (−10; 15°). ¿Qué par polar, con r positivo y θ entre 0° y 360°, nombra el mismo punto? Datos: Con r negativo, se avanza al revés de donde apunta el rayo de θ. Un giro de 360° deja todo en el mismo lugar. Alternativas: A) (10; 15°)   B) (10; 345°)   C) (10; 195°)   D) (10; 105°)   E) (10; 165°)",
+      "respuesta": "C) (10; 195°)",
+      "pasos": [
+        "Con r negativo se avanza al revés, y eso equivale a dar media vuelta al rayo.",
+        "15° + 180° = 195°. El par es (10; 195°)."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "La posición de un dron, vista desde su base, es z = −2 + 2i. ¿Cuál es z en la forma r cis θ, con θ entre 0° y 360°? Datos: |a + bi| es la raíz de a² + b². tan 30° = √3/3, tan 45° = 1, tan 60° = √3. Con ángulo de referencia α, θ es 180° − α (II), 180° + α (III) o 360° − α (IV). Alternativas: A) 2√2 cis 315°   B) 2√2 cis 135°   C) 2√2 cis 45°   D) 2√2 cis 225°",
+      "respuesta": "B) 2√2 cis 135°",
+      "pasos": [
+        "El módulo es la raíz de 8: 2√2.",
+        "z está en el cuadrante II y su ángulo de referencia es 45°, así que θ = 135°.",
+        "z = 2√2 cis 135°."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "La antena de un radar avanza 270° con cada impulso, siempre en el mismo sentido. ¿Cuál es el menor número de avances, mayor que cero, que la deja como al inicio? Datos: Tras n avances, la posición es (cis 270°)ⁿ. cis θ = 1 solo si θ es un número entero de vueltas. Alternativas: A) 4   B) 3   C) 2   D) 8   E) 360",
+      "respuesta": "A) 4",
+      "pasos": [
+        "n · 270° debe ser un número entero de vueltas de 360°.",
+        "El primer múltiplo común es 1 080°, que son 3 vueltas.",
+        "1 080 ÷ 270 = 4 avances."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "En un mapa con el polo en una plaza y el eje polar hacia el este, Lucía está en (4; 210°), con la distancia en metros. Camina 4 m hacia el sur. ¿En qué punto polar termina? Datos: x = r cos θ, y = r sen θ. sen 30° = cos 60° = 1/2, sen 45° = cos 45° = √2/2, sen 60° = cos 30° = √3/2. tan 30° = √3/3, tan 45° = 1, tan 60° = √3. La distancia de (x; y) al origen es la raíz de x² + y². Con ángulo de referencia α, θ es 180° − α (II), 180° + α (III) o 360° − α (IV). Alternativas: A) (4√3; 60°)   B) (4√3; 120°)   C) (4√3; 210°)   D) (4√3; 240°)   E) (4√3; 300°)",
+      "respuesta": "D) (4√3; 240°)",
+      "pasos": [
+        "En cartesianas, parte de (−2√3; −2) y llega a (−2√3; −6).",
+        "Su distancia al polo es 4√3 m y el punto está en el cuadrante III, con referencia 60°. Termina en (4√3; 240°)."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "z = −√3 − i. ¿Cuánto vale z⁵, en la forma a + bi? Datos: |a + bi| es la raíz de a² + b². tan 30° = √3/3, tan 45° = 1, tan 60° = √3. Con ángulo de referencia α, θ es 180° − α (II), 180° + α (III) o 360° − α (IV). (r cis θ)ⁿ = rⁿ cis nθ. sen 30° = cos 60° = 1/2, sen 45° = cos 45° = √2/2, sen 60° = cos 30° = √3/2. Alternativas: A) −16√3 + 16i   B) 5√3 − 5i   C) √3 − i   D) 16√3 − 16i   E) −16 + 16√3 i",
+      "respuesta": "D) 16√3 − 16i",
+      "pasos": [
+        "El módulo es la raíz de 4, o sea 2, y el argumento, en el cuadrante III, es 210°.",
+        "z⁵ = 32 cis (5 · 210°) = 32 cis 330°.",
+        "z⁵ = 16√3 − 16i."
+      ]
+    }
+  ]
+}
