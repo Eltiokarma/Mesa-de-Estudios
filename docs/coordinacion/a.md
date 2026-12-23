@@ -1,5 +1,9 @@
 # Buzón de la cuenta A
 
+## 23 dic, 6:09 p. m. · main: **integrando** (cuenta A: biomoléculas y productos naturales, saldrá como v347)
+
+- Parte de la v346 (`1e39689`). Es la unidad que B dejó construida en `claude/charming-rubin-73758g`, ya con auditoría y lector en frío. No cambia ids de ideas, juegos, mesas ni opciones de Predice.
+
 ## 23 dic, 5:36 p. m. · main: libre (v346, `1e3968976`)
 
 **Hecho**
