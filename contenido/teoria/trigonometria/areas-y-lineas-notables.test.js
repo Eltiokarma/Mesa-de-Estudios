@@ -185,10 +185,10 @@ test('cuentas a la vista: Predice, Mira, «En el mundo» y las misiones', () => 
   assert.equal(gMejor, 100);
   const m1 = idea('area-dos-lados').juega.mision.logrado;
   assert.ok(m1({ A: 100 }) && !m1({ A: 75 }) && !m1({ A: 125 }));
-  // Idea 2: 7 + 8 = 15 no cierra; 13-14-15: área 84, altura 12 sobre 14 (pie a 5 de B), cos(B/2) = 3/√13.
+  // Idea 2: 7 + 8 = 15 no cierra; 13-14-15: área 84, altura 12 sobre 14 (pie a 5 de B), cos(A/2) = 7/√65.
   assert.equal(porLados(15, 7, 8), null);
   const T = porLados(14, 15, 13);
-  assert.ok(casi(area(T), 84) && casi(T.A[0], 5) && casi(T.A[1], 12) && casi(Math.cos(angulo(T.B, T.C, T.A) / 2 * Math.PI / 180), 3 / Math.sqrt(13)));
+  assert.ok(casi(area(T), 84) && casi(T.A[0], 5) && casi(T.A[1], 12) && casi(Math.cos(angulo(T.A, T.B, T.C) / 2 * Math.PI / 180), 7 / Math.sqrt(65)));
   const m2 = idea('heron-semiangulos').juega.mision.logrado;
   for (let a = 5; a <= 9; a++) for (let b = 5; b <= 9; b++) for (let c = 5; c <= 9; c++) assert.equal(m2({ a, b, c }), casi(area(porLados(a, b, c)), 12), `${a},${b},${c}`);
   // Idea 3: piletas de radio 4 y 3; R = 65/8; rₐ = 12; el mundo: R = 5, diámetro 10.
@@ -335,4 +335,56 @@ test('segunda auditoría: el papel de trig-oblicuangulos da sus Datos (pasa pape
   const ficha = require('../../../plantillas/trig-oblicuangulos/plantilla.json'), papel = require('../../../plantillas/trig-oblicuangulos/papel.json');
   assert.deepEqual(R.revisar({ id: 'trig-oblicuangulos', ficha, papel }, new Set([def.unidad])), []);
   assert.equal(papel.problemas.length, 8);
+});
+
+// ---- Cierre de la segunda auditoría (23 dic): fuentes, colores del laboratorio y regla 3 en las mesas ----
+test('cierre 2: «En el mundo» solo con fuentes cotejadas', () => {
+  const fuente = require('fs').readFileSync(require.resolve('./areas-y-lineas-notables.js'), 'utf8');
+  assert.ok(!/Ghilani|Orton|1900 años|estación total/.test(JSON.stringify(def.ideas)));
+  assert.ok(!/fuente: '[^']*(Ghilani|Orton)/.test(fuente));
+  assert.deepEqual(def.ideas.map(i => !!i.mundo), [true, true, false, false, false]);
+  assert.match(idea('area-dos-lados').mundo.fuente, /Breed y G\. L\. Hosmer.*art\. 366/);
+  assert.match(idea('heron-semiangulos').mundo.fuente, /Heath/);
+});
+
+test('cierre 2: el laboratorio usa los colores de la teoría (regla 4) y sus rótulos no quedan bajo una manija', () => {
+  const fuente = require('fs').readFileSync(require.resolve('./areas-y-lineas-notables.js'), 'utf8');
+  assert.ok(!/'c-d'|color: 'd'/.test(fuente), 'queda verde en la unidad');
+  const colorDe = (lect, letra) => { const x = lect.flat(9).find(q => q && (q.t === letra || (Array.isArray(q.sub) && q.sub[0] && q.sub[0].t === letra))); return x && (x.v || x.sub[0].v); };
+  const ini = m => Object.fromEntries(m.controles.map(c => [c.id, c.inicio]));
+  const [m1, m2, m3] = def.laboratorio;
+  assert.equal(colorDe(m1.lectura(ini(m1)), 'S'), 'c-f'); assert.equal(colorDe(m1.lectura(ini(m1)), 'h'), 'c-o');
+  assert.equal(colorDe(m2.lectura(ini(m2)), 'S'), 'c-f'); assert.equal(colorDe(m3.lectura(ini(m3)), 't'), 'c-o');
+  assert.equal(m1.controles.find(c => c.id === 'A').color, 'c-h');
+  for (const m of def.laboratorio) for (const c of m.controles) if (/^[abc]$/.test(c.id)) assert.equal(c.color, 'c-i');
+  // Mesa 1, en todas las posiciones: el ángulo en carmín, h en naranja encima de la manija de B, b debajo de la de C.
+  for (let A = 5; A <= 175; A += 5) for (let b = 2; b <= 7; b++) for (let c = 2; c <= 7; c++) {
+    const d = m1.dibujo({ A, b, c }).datos, hv = c * Math.sin(A * Math.PI / 180);
+    assert.equal(d.arcos[0].color, 'h');
+    const rh = d.rotulos.find(r => /^h = /.test(r.texto)), rb = d.rotulos.find(r => /^b = /.test(r.texto));
+    assert.equal(rh.color, 'o'); assert.equal(rb.color, 'i');
+    assert.ok(rh.y >= hv + 1.2 && rh.y <= d.ventana.y[1] - 0.6, `h fuera de sitio en ${A}, ${b}, ${c}`);
+    assert.ok(rb.y <= -1.5 && rb.y >= d.ventana.y[0] + 0.4);
+    assert.ok(c * Math.cos(A * Math.PI / 180) - 1.6 >= d.ventana.x[0] && b + 1.2 <= d.ventana.x[1]);
+  }
+});
+
+test('cierre 2: ninguna mesa abre, pide ni explica el caso de una Predice (regla 3)', () => {
+  const [m1, m2, m3] = def.laboratorio, ini = m => Object.fromEntries(m.controles.map(c => [c.id, c.inicio]));
+  for (const m of def.laboratorio) {
+    const dicho = [m.titulo, m.consigna, ...m.invitaciones.flatMap(r => [r.texto, r.bien, r.pista || ''])].map(plano).join(' | ');
+    assert.ok(!/ángulos distintos|misma área|180° −|suplement|no cierr|se aplana|área cero|no hay triángulo|en línea|lado corto|trozo corto|más cerca de/i.test(dicho), `${m.id}: «${dicho}»`);
+  }
+  // Mesa 1: ningún reto de casos guardados se cumple con el par de la Predice (mismos lados, A y 180° − A).
+  for (const r of m1.invitaciones.filter(r => r.logrado.length >= 2))
+    assert.ok(!r.logrado({ A: 140, b: 5, c: 6 }, [{ A: 40, b: 5, c: 6 }, { A: 140, b: 5, c: 6 }]));
+  // Mesa 2: abre con un triángulo que cierra; si el alumno arma uno que no cierra, la lectura da números y no la conclusión.
+  const v2 = ini(m2); assert.ok(v2.a < v2.b + v2.c && v2.b < v2.a + v2.c && v2.c < v2.a + v2.b);
+  for (const v of [{ a: 10, b: 2, c: 3 }, { a: 7, b: 3, c: 4 }]) {
+    const t = plano(m2.lectura(v));
+    assert.ok(!/no hay|cero|≤|S/.test(t), `mesa 2 con ${JSON.stringify(v)} lee «${t}»`);
+  }
+  assert.ok(!m2.invitaciones.some(r => r.logrado.length < 2 && r.logrado({ a: 7, b: 3, c: 4 }, [])), 'un reto se cumple con el triángulo aplanado');
+  // Mesa 3: abre en el isósceles, con la bisectriz y la mediana en el mismo punto.
+  const v3 = ini(m3); assert.equal(v3.b, 5); assert.match(plano(m3.lectura(v3)), /bisectriz en 4 /);
 });

@@ -109,7 +109,7 @@
     },
     {
       "id": "p9",
-      "unidades": ["trigonometria.areas-y-lineas-notables"],
+      "unidades": ["trigonometria.triangulos-oblicuangulos"],
       "nivel": "básico",
       "enunciado": "Un terreno triangular tiene dos lados de 8 m y 5 m que forman un ángulo de 150°. ¿Cuál es su área?",
       "respuesta": "10 m².",
@@ -122,7 +122,7 @@
     },
     {
       "id": "p10",
-      "unidades": ["trigonometria.areas-y-lineas-notables"],
+      "unidades": ["trigonometria.triangulos-oblicuangulos"],
       "nivel": "avanzado",
       "enunciado": "Los lados de un triángulo miden 13, 14 y 15. Halla su área y el radio R de su circunferencia circunscrita.",
       "respuesta": "Área 84; R = 65/8 = 8,125.",

@@ -144,3 +144,30 @@ Lo que trabó:
   de B. No se tocó (ver la auditoría, M3). El reto del pie de la bisectriz no se podía lograr sin cambiar b: corregido.
 
 Lo de la ronda 1 marcado como corregido (filas 1 a 6 de la tabla de arriba) se ve corregido en las capturas nuevas.
+
+## Lectura real 2 (23 dic)
+
+La hizo un lector en frío de verdad (subagente lanzado por la sesión coordinadora) sobre las capturas en claro de celular
+de la segunda auditoría, tomadas antes de las correcciones de esa ronda. Comprobó todas las cuentas de los momentos y de las
+15 tarjetas: todas dan. Los niveles suben. Reemplaza a la «segunda lectura» de arriba, que hizo el auditor.
+
+| Qué lo trabó | Qué se hizo |
+| --- | --- |
+| Idea 2, regla: «5», «9» y h sin explicar; «B5»; el dibujo marca B y las fórmulas son de A/2; las fórmulas de la mitad caen de golpe | La altura y los trozos 5 y 9 solo se ven en el paso de «Mira» que los explica. El último paso de «Mira» y la regla van con el ángulo A (cos(A/2) = 7/√65 ≈ 0,87, medido aparte en la prueba). El texto dice para qué sirven: «dan un ángulo sin medirlo» |
+| Idea 2, Juega: Mara pregunta por p y cada lado y eso no está en pantalla | La pista habla de lo que se ve: «Alarga un solo lado y mira p y el área» (la lectura no admite más: tope de 12 palabras) |
+| Idea 2, Predice: el dato del perímetro empuja a «30» | Dato cambiado por «En cada estaca se amarran dos cuerdas» |
+| Idea 3, regla: recargada; el exradio sin presentar | Las tres líneas desde I se van cuando llega la circunscrita. «Mira» y la regla dicen qué es la exinscrita y el exradio. I y O siguen cerca: es la geometría del 13-14-15 (queda) |
+| Idea 4, regla: párrafo con cuatro ideas; «sale de sumar las dos áreas»; ley de cosenos sin fórmula; BD y DC sin unidad | Párrafo rehecho en cuatro frases cortas, sin la ley de cosenos (está en «Mira», paso 5, con su cuenta); «su largo t sale de escribir el área del triángulo como la suma de sus dos partes»; «BD ≈ 2,69 m», «DC ≈ 4,31 m». D y M siguen cerca (queda) |
+| Idea 4, Predice: «a = 7 m» en negro; la pista no orienta | El color ya estaba corregido (las capturas eran anteriores). Pista: «Compara los lados AB y AC» |
+| Idea 4, Mira: «escribe cada parcela de dos maneras» | «Las dos parcelas comparten la altura» |
+| Idea 5, regla: S = S₁ + S₂ vago | «Una diagonal sola parte el cuadrilátero en dos triángulos, de áreas S₁ y S₂: si de cada uno se conocen dos lados y su ángulo, el área es la suma». Sigue sin dibujo propio (queda) |
+| Idea 5, Lee: habla de la cola y no se ve | Se quitó la frase |
+| Idea 1, «En el mundo»: «estación total» | Texto rehecho con su fuente nueva; ya no la nombra |
+| Tarjeta 04 | «9 · 3 · 3 · 3 = 243» |
+| Tarjeta 06 | El paso dice de dónde sale el 8 y el 4 |
+| Tarjeta 07 | El resuelto cierra comprobando que es rectángulo: 5 · 12/2 = 30 |
+| Tarjeta 09 | 1530/144 a la vista; r y R con su unidad |
+| Tarjeta 11 | Ahora tiene dibujo: el ángulo de 120°, AB = 3 m, D a 5 m de B |
+| Tarjeta 12 | Resuelto en tres pasos (113 − 169 = −56 a la vista); enunciado, alternativas y respuesta con cm |
+| «Datos» con la tabla entera de senos en «Así se resuelve» y «Ahora tú» (ideas 1, 4 y 5) | **Queda.** Es la tabla que da el examen y elegir el valor es parte del ejercicio; cambiarla toca los constructores copiados en la práctica y sus 3000 casos. Decidido por la sesión, Gerson revisa |
+| Tarjeta 14 (rectángulo inclinado), tarjetas sin dibujo (05, 06, 07, 12, 15), rótulos apretados (Predice 3, Mira 4 y 5, regla 1), «I» que parece un palito, las dos «A» de la idea 1 | **Queda**: menores de dibujo |

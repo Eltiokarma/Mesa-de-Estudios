@@ -3,8 +3,7 @@
   "titulo": "El compás del caso ambiguo: ley de senos y de cosenos",
   "formato": "escena",
   "unidades": [
-    "trigonometria.triangulos-oblicuangulos",
-    "trigonometria.areas-y-lineas-notables"
+    "trigonometria.triangulos-oblicuangulos"
   ],
   "estado": "borrador",
   "rehacer": true,

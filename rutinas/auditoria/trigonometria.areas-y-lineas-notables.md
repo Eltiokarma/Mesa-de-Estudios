@@ -252,3 +252,33 @@ en ancho no hay nada cortado ni ilegible; lo encimado es lo de B4 a B6 y lo del 
 - Unidad: 14 pruebas (3 nuevas), pieza 6, práctica `trig-areas` y `trig-oblicuangulos`: 72 de 72 en verde.
 - `contenido/teoria/teoria.test.js` con el patrón de la unidad: 1 de 1. Reglas de papel y catálogo: 68 de 68.
 - Validador con `calidad: 2` simulada, 60 y 200 semillas: 0 avisos.
+
+### Cierre de la segunda auditoría (23 dic, segunda ronda)
+
+Encargo de la sesión coordinadora (Gerson delegó: lo dudoso se decide con la opción recomendada y se anota; un dato sin
+fuente se quita). Esta ronda cambia lo que la sección de arriba dejó «para Gerson».
+
+- **Fuentes.** Idea 1: salió Ghilani y Wolf (no cotejable) y entró una fuente cotejada en su texto: Breed y Hosmer, *The
+  Principles and Practice of Surveying* (Wiley, 1906), art. 366, «Area by Triangles», pp. 336-337, en archive.org
+  (`principlesandpr00hosmgoog`): el instrumento en medio del campo, los ángulos entre las esquinas y «Area = ½ a b sin C».
+  El texto ya no habla de la «estación total» ni del «error de un grado». Idea 2: «Hace unos 1900 años» pasó a «En la
+  Antigüedad» (Heath dedica un apartado a la fecha de Herón, que está en disputa). Idea 3: **se quitó «En el mundo»** (el
+  dato de las vasijas, de Orton y Hughes, no se pudo cotejar). Quedan dos «En el mundo», los dos con fuente cotejada.
+- **M3, colores del laboratorio (regla 4).** Las tres mesas llevan los colores de la teoría: ángulos en carmín, lados en
+  turquesa, largos calculados (h, t, el punto D) en naranja y S en violeta; p va sin color, como en la teoría. Ya no hay
+  verde en la unidad. Los colores eran de la propia unidad (no de una pieza compartida). En la mesa 1, «h = …» va encima de
+  la manija de B y «b = …» debajo de la de C; la ventana creció para que quepan en todas las posiciones.
+- **M4, regla 3 en las mesas.** Mesa 1: la consigna ya no pide «dos ángulos de igual área» y el reto de casos guardados
+  pasó a «mismo ángulo, lados distintos e igual área». Mesa 2: ahora se llama «Herón con tres lados»; salieron los retos de
+  «lados que no cierren» y «p menos el lado mayor justo cero», entró «p menos el lado mayor valga 2», y la lectura de un
+  caso que no cierra da los números sin la conclusión. Mesa 3 (no estaba en el encargo; mismo criterio): abre en el
+  isósceles, el primer reto pide separar la bisectriz de la mediana y ningún texto dice hacia qué lado cae el pie. El
+  alumno puede armar los tres casos; la mesa no los abre, no los pide y no los explica.
+- **Ejercicio compartido.** `caso-ambiguo` salió de la ficha de esta unidad: se quitó de `plantillas/caso-ambiguo/plantilla.json`
+  y de `catalogo/cursos/trigonometria.json`; sus problemas p9 y p10 quedaron con la etiqueta de Triángulos oblicuángulos, la
+  única unidad de la plantilla (que la conserva en su ficha); `npm run catalogo`.
+- **Lector en frío real** (informe en `rutinas/frio/`): corregido lo que pesaba; ver ahí.
+
+Pruebas nuevas: «cierre 2» (fuentes; colores y rótulos del laboratorio en todas las posiciones de la mesa 1; regla 3 en las
+tres mesas). Decidido por la sesión, Gerson revisa después: quitar el «En el mundo» de la idea 3 en vez de buscarle otro
+dato; el cambio de retos y de nombre de la mesa 2; la mesa 3 abre en el isósceles.
