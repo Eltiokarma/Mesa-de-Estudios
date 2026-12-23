@@ -1,0 +1,314 @@
+{
+  "plantilla": "fis-optica",
+  "nota": "Un caso por tipo (18). generar(semilla, opciones) da el problema; entrada son los datos del caso y esperado, la respuesta.",
+  "verificacion": "Las respuestas se rehicieron con un oráculo aparte (fórmulas escritas de nuevo, con los senos de tabla del examen), que solo lee las entradas del caso; generador.test.js lo repite en 400 semillas por tipo.",
+  "casos": [
+    {
+      "semilla": 0,
+      "opciones": {
+        "tipo": "rapidez"
+      },
+      "entrada": {
+        "idea": "snell",
+        "tipo": "rapidez",
+        "nivel": 1,
+        "n": 1.6
+      },
+      "esperado": {
+        "respuesta": 187500,
+        "unidad": "km/s"
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "tipo": "snell-indice"
+      },
+      "entrada": {
+        "idea": "snell",
+        "tipo": "snell-indice",
+        "nivel": 2,
+        "a": 45,
+        "b": 30
+      },
+      "esperado": {
+        "respuesta": 1.4142135623730951,
+        "unidad": ""
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "tipo": "snell-sale"
+      },
+      "entrada": {
+        "idea": "snell",
+        "tipo": "snell-sale",
+        "nivel": 3,
+        "n": 1.5,
+        "a": 30
+      },
+      "esperado": {
+        "respuesta": 0.75,
+        "unidad": ""
+      }
+    },
+    {
+      "semilla": 3,
+      "opciones": {
+        "tipo": "critico-seno"
+      },
+      "entrada": {
+        "idea": "reflexion-total",
+        "tipo": "critico-seno",
+        "nivel": 1,
+        "n1": 1.5,
+        "n2": 1.2
+      },
+      "esperado": {
+        "respuesta": 0.7999999999999999,
+        "unidad": ""
+      }
+    },
+    {
+      "semilla": 4,
+      "opciones": {
+        "tipo": "critico-indice"
+      },
+      "entrada": {
+        "idea": "reflexion-total",
+        "tipo": "critico-indice",
+        "nivel": 2,
+        "c": 30,
+        "n2": 1.2
+      },
+      "esperado": {
+        "respuesta": 2.4,
+        "unidad": ""
+      }
+    },
+    {
+      "semilla": 5,
+      "opciones": {
+        "tipo": "circulo"
+      },
+      "entrada": {
+        "idea": "reflexion-total",
+        "tipo": "circulo",
+        "nivel": 3,
+        "n": 1.6666666666666667,
+        "h": 1.5
+      },
+      "esperado": {
+        "respuesta": 1.1249999999999998,
+        "unidad": "m"
+      }
+    },
+    {
+      "semilla": 6,
+      "opciones": {
+        "tipo": "plano-distancia"
+      },
+      "entrada": {
+        "idea": "espejo-plano",
+        "tipo": "plano-distancia",
+        "nivel": 1,
+        "x": 2.5,
+        "y": 0.5,
+        "va": 1
+      },
+      "esperado": {
+        "respuesta": 4,
+        "unidad": "m"
+      }
+    },
+    {
+      "semilla": 7,
+      "opciones": {
+        "tipo": "plano-altura"
+      },
+      "entrada": {
+        "idea": "espejo-plano",
+        "tipo": "plano-altura",
+        "nivel": 2,
+        "H": 1.7,
+        "lejos": 1
+      },
+      "esperado": {
+        "respuesta": 0.85,
+        "unidad": "m"
+      }
+    },
+    {
+      "semilla": 8,
+      "opciones": {
+        "tipo": "plano-rapidez"
+      },
+      "entrada": {
+        "idea": "espejo-plano",
+        "tipo": "plano-rapidez",
+        "nivel": 3,
+        "v": 0.8
+      },
+      "esperado": {
+        "respuesta": 1.6,
+        "unidad": "m/s"
+      }
+    },
+    {
+      "semilla": 9,
+      "opciones": {
+        "tipo": "espejo-imagen"
+      },
+      "entrada": {
+        "idea": "espejo-concavo",
+        "tipo": "espejo-imagen",
+        "nivel": 1,
+        "fv": 20,
+        "d": 12
+      },
+      "esperado": {
+        "respuesta": -30.000000000000007,
+        "unidad": "cm"
+      }
+    },
+    {
+      "semilla": 10,
+      "opciones": {
+        "tipo": "espejo-convexo"
+      },
+      "entrada": {
+        "idea": "espejo-concavo",
+        "tipo": "espejo-convexo",
+        "nivel": 2,
+        "R": 60,
+        "d": 60
+      },
+      "esperado": {
+        "respuesta": -20,
+        "unidad": "cm"
+      }
+    },
+    {
+      "semilla": 11,
+      "opciones": {
+        "tipo": "espejo-altura"
+      },
+      "entrada": {
+        "idea": "espejo-concavo",
+        "tipo": "espejo-altura",
+        "nivel": 3,
+        "fv": 12,
+        "d": 20,
+        "h": 2.5
+      },
+      "esperado": {
+        "respuesta": -3.750000000000001,
+        "unidad": "cm"
+      }
+    },
+    {
+      "semilla": 12,
+      "opciones": {
+        "tipo": "lente-imagen"
+      },
+      "entrada": {
+        "idea": "lente-delgada",
+        "tipo": "lente-imagen",
+        "nivel": 1,
+        "fv": 8,
+        "d": 18
+      },
+      "esperado": {
+        "respuesta": 14.399999999999999,
+        "unidad": "cm"
+      }
+    },
+    {
+      "semilla": 13,
+      "opciones": {
+        "tipo": "lente-divergente"
+      },
+      "entrada": {
+        "idea": "lente-delgada",
+        "tipo": "lente-divergente",
+        "nivel": 2,
+        "fv": -30,
+        "d": 60
+      },
+      "esperado": {
+        "respuesta": -20,
+        "unidad": "cm"
+      }
+    },
+    {
+      "semilla": 14,
+      "opciones": {
+        "tipo": "lente-objeto"
+      },
+      "entrada": {
+        "idea": "lente-delgada",
+        "tipo": "lente-objeto",
+        "nivel": 3,
+        "fv": 15,
+        "m": 5
+      },
+      "esperado": {
+        "respuesta": 18,
+        "unidad": "cm"
+      }
+    },
+    {
+      "semilla": 15,
+      "opciones": {
+        "tipo": "fab-foco"
+      },
+      "entrada": {
+        "idea": "fabricante",
+        "tipo": "fab-foco",
+        "nivel": 1,
+        "n": 1.4,
+        "R1": 40,
+        "R2": 40
+      },
+      "esperado": {
+        "respuesta": 50.00000000000001,
+        "unidad": "cm"
+      }
+    },
+    {
+      "semilla": 16,
+      "opciones": {
+        "tipo": "fab-potencia"
+      },
+      "entrada": {
+        "idea": "fabricante",
+        "tipo": "fab-potencia",
+        "nivel": 2,
+        "n": 1.8,
+        "R": 10
+      },
+      "esperado": {
+        "respuesta": 16,
+        "unidad": "D"
+      }
+    },
+    {
+      "semilla": 17,
+      "opciones": {
+        "tipo": "fab-suma"
+      },
+      "entrada": {
+        "idea": "fabricante",
+        "tipo": "fab-suma",
+        "nivel": 3,
+        "f1": 40,
+        "f2": -100
+      },
+      "esperado": {
+        "respuesta": 66.66666666666667,
+        "unidad": "cm"
+      }
+    }
+  ]
+}

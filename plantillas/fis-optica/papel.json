@@ -1,0 +1,81 @@
+{
+  "titulo": "Óptica geométrica: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Un rayo pasa del aire a un plástico. Llega con θ₁ = 74° y dentro del plástico forma θ₂ = 53° con la normal. ¿Cuál es el índice de refracción del plástico? Datos: Ley de Snell: n₁ · sen θ₁ = n₂ · sen θ₂, con los ángulos medidos desde la normal. Índice del aire: 1. sen 74° = 0,96; sen 53° = 0,8. Alternativas: A) ≈ 0,46   B) ≈ 1,4   C) 1,2   D) ≈ 0,83",
+      "respuesta": "C) 1,2",
+      "pasos": [
+        "n = sen 74° / sen 53° = 1,2"
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "La luz va de un material de índice 2,5 hacia otro de índice 1,5. ¿Cuánto vale el seno del ángulo crítico? Datos: Ángulo crítico, hacia un medio de índice menor: sen θc = n₂ / n₁. Alternativas: A) ≈ 1,67   B) 0,6   C) 0,4   D) 1",
+      "respuesta": "B) 0,6",
+      "pasos": [
+        "sen θc = 1,5 / 2,5 = 0,6"
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Estás a 2,5 m de un espejo plano y retrocedes 0,5 m. ¿A qué distancia de tu imagen quedas? Datos: Espejo plano: distancia de la imagen al espejo = distancia del objeto al espejo. Alternativas: A) 3 m   B) 5,5 m   C) 6 m   D) 5 m",
+      "respuesta": "C) 6 m",
+      "pasos": [
+        "2 · (2,5 + 0,5) = 6 m"
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Un objeto está a 36 cm de un espejo cóncavo de f = 15 cm. ¿A qué distancia queda su imagen, con su signo? Datos: Espejo o lente delgada: 1/f = 1/dₒ + 1/dᵢ. Alternativas: A) ≈ 10,59 cm   B) ≈ −25,71 cm   C) ≈ 25,71 cm   D) 21 cm",
+      "respuesta": "C) ≈ 25,71 cm",
+      "pasos": [
+        "1/dᵢ = 1/15 − 1/36, así que dᵢ ≈ 25,71 cm"
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Un objeto está a 45 cm de una lente convergente de f = 20 cm. ¿A qué distancia queda su imagen, con su signo? Datos: Espejo o lente delgada: 1/f = 1/dₒ + 1/dᵢ. Alternativas: A) ≈ 13,85 cm   B) −36 cm   C) 25 cm   D) 36 cm",
+      "respuesta": "D) 36 cm",
+      "pasos": [
+        "1/dᵢ = 1/20 − 1/45, así que dᵢ = 36 cm"
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Una lente biconvexa de índice 1,5 tiene sus dos caras de radio 20 cm. ¿Cuál es su distancia focal en el aire? Datos: Fabricante, en el aire: 1/f = (n − 1)(1/R₁ + 1/R₂); R < 0 en una cara cóncava. Alternativas: A) ≈ 6,67 cm   B) 20 cm   C) 10 cm   D) 40 cm",
+      "respuesta": "B) 20 cm",
+      "pasos": [
+        "1/f = 0,5 · (1/20 + 1/20), así que f = 20 cm"
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Una lámpara está a 4,5 m de profundidad en un estanque con un líquido de índice 5/3. ¿Qué radio tiene el círculo de la superficie por donde sale su luz? Datos: Ángulo crítico, hacia un medio de índice menor: sen θc = n₂ / n₁. Índice del aire: 1. tan 37° = 3/4; tan 53° = 4/3. Alternativas: A) 6,75 m   B) 2,7 m   C) ≈ 3,38 m   D) 6 m",
+      "respuesta": "C) ≈ 3,38 m",
+      "pasos": [
+        "sen θc = 1 / 5/3 = 0,6, así que θc = 37°",
+        "r = 4,5 · tan 37° ≈ 3,38 m"
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Una lente convergente de f = 8 cm debe dar en una pantalla una imagen 3 veces más alta que el objeto. ¿A qué distancia de la lente va el objeto? Datos: Espejo o lente delgada: 1/f = 1/dₒ + 1/dᵢ. Aumento: m = −dᵢ/dₒ = hᵢ/hₒ. Alternativas: A) 32 cm   B) ≈ 10,67 cm   C) ≈ 5,33 cm   D) 24 cm",
+      "respuesta": "B) ≈ 10,67 cm",
+      "pasos": [
+        "En una pantalla, m = −3: dᵢ = 3 · dₒ.",
+        "1/8 = 4/(3 · dₒ), así que dₒ ≈ 10,67 cm"
+      ]
+    }
+  ]
+}
