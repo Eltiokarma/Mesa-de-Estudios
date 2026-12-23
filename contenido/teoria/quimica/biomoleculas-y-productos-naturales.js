@@ -373,7 +373,7 @@
       tarjetas: [
         { titulo: 'Grasas y aceites', texto: 'La manteca es sólida y el aceite de cocina es líquido, pero los dos son lípidos. Así se llama a las sustancias de los seres vivos que no se mezclan con el agua.' },
         { titulo: 'Las piezas', texto: 'Una grasa se arma con dos tipos de piezas. Una es el glicerol, C₃H₈O₃, que tiene tres grupos OH. La otra son los ácidos grasos, cadenas largas de carbono con un grupo COOH en la punta.' },
-        { titulo: 'Con dobles o sin dobles', texto: 'Un ácido graso saturado solo tiene enlaces simples entre sus carbonos y su cadena es recta. Si tiene un doble enlace cis, su cadena se dobla en ese punto y se acomoda peor junto a las otras.' },
+        { titulo: 'Con dobles o sin dobles', texto: 'Un ácido graso saturado solo tiene enlaces simples entre sus carbonos y su cadena es recta. Si tiene algún doble enlace, es insaturado. Cuando el doble es cis, la cadena se dobla en ese punto y se acomoda peor junto a las otras.' },
       ],
     },
     juega: {
