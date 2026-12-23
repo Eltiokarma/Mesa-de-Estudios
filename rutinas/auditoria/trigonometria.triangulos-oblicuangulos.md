@@ -99,7 +99,7 @@ Cuatro commits en la rama `e18/trigonometria.triangulos-oblicuangulos`. Pruebas:
 
 Corregido, con prueba en la prueba propia: el ejemplo 15 de proyecciones se resuelve ahora con la ley de proyecciones
 (las dos sombras sobre a miden a/2: la altura es mediana); tob-02 da tan 45° = 1 (forma A) y tan 53° = 4/3 (forma B);
-papel p4 pasa a BC = 35 (h = 15), ya no repite el ejemplo 13 de que-ley. De las tarjetas del lector: 08 (despeje de
+el ejemplo 13 de que-ley pasa a BC = 42 (h = 18) para no repetir el papel p4, que arma `herramientas/papel-generador.js` (BC = 28) y no se edita a mano. De las tarjetas del lector: 08 (despeje de
 cos A a la vista, sin θ), 11 (pasos hasta h = 30/√3), 13 (Datos sin la semisuma hecha); niveles: el ejemplo 14 del caso
 ambiguo cuenta los enteros a que dan dos triángulos (A = 37°, b = 15: cinco) y el 8 de rumbos gira 150° cruzando el
 norte y el este (S 65° E); el arco del compás pasa 14° de cada corte y ya no cruza «a = …» ni «b = …».

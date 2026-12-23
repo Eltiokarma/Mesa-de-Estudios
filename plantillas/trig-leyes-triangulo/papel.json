@@ -36,11 +36,11 @@
     {
       "id": "p4",
       "nivel": "intermedio",
-      "enunciado": "Con las leyes de los Datos; el dibujo, si lo haces, no tiene que estar a escala. En el triángulo ABC, B = 37°, C = 45° y BC = 35. ¿Cuánto mide la altura que baja desde A? Datos: tan 37° = 3/4 y tan 45° = 1 (convención del examen). Alternativas: A) 17,5   B) 21   C) 26,25   D) 15",
-      "respuesta": "D) 15",
+      "enunciado": "Con las leyes de los Datos; el dibujo, si lo haces, no tiene que estar a escala. En el triángulo ABC, B = 37°, C = 45° y BC = 28. ¿Cuánto mide la altura que baja desde A? Datos: tan 37° = 3/4 y tan 45° = 1 (convención del examen). Alternativas: A) 14   B) 16,8   C) 21   D) 12",
+      "respuesta": "D) 12",
       "pasos": [
         "La altura h parte BC en BH = h/tan 37° y HC = h/tan 45°: dos triángulos rectángulos con ángulos notables.",
-        "h · (4/3 + 1) = 35  ⇒  h = 15"
+        "h · (4/3 + 1) = 28  ⇒  h = 12"
       ]
     },
     {
