@@ -124,7 +124,7 @@
         solucion: ['La energía del salto va entera a un fotón.', `λ = 1240/${num(dE)} ≈ ${num(l, 0)} nm`], _datos: { dE } });
     },
     voltaje(r) {
-      const lp = r.elegir([15.5, 24.8, 31, 41.33, 62, 124]), kv = HC / lp, v = x => `${num(x, 0)} kV`;
+      const lp = r.elegir([15.5, 24.8, 31, 41.33, 62, 124]), kv = HC / lp, v = x => `${num(x, x < 1 ? 2 : 0)} kV`;
       return caso(kv, [['RX-UNIDAD', kv / 1000, 'Tomaste los picómetros como si fueran nanómetros.'], ['RX-POR', lp * 1.24, 'Multiplicaste en vez de dividir.'], ['LS-DOBLE', kv / 2, 'Partiste de la mitad de la energía.'], ['FM-CUENTA', kv * 2, 'Partiste del doble de la energía.']], v, {
         enunciado: [`El espectro de un tubo de rayos X empieza en ${num(lp)} pm.`], pregunta: ['¿Qué voltaje usa el tubo?'], datos: [D.hc, D.rx],
         solucion: [`Con λmín en nm: eV = 1240/${num(lp / 1000, 5)}.`, `V ≈ ${num(kv, 0)} kV`], _datos: { lp } });

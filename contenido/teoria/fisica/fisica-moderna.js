@@ -162,7 +162,7 @@
     ] },
     ejemplos: EJ1,
     juega: {
-      consigna: 'Una lámpara ilumina una placa de sodio. La frecuencia de la luz sube y baja sola: mira cuándo salen electrones. Cambia el brillo.',
+      consigna: 'Una lámpara ilumina una placa de sodio. La frecuencia de la luz sube y baja sola: mira cómo cambian las flechas de los electrones. Cambia el brillo.',
       voz: 'Fíjate qué control alarga las flechas y cuál suma electrones.',
       mision: { texto: 'Con el brillo en 1, consigue electrones con más de 2 eV.', logrado: val => val.b === 1 && eV(val.f) - PHI > 2,
         bien: 'Con un solo nivel de brillo ya salen electrones rápidos.', pista: 'Baja el brillo y sube la frecuencia.' },
@@ -185,7 +185,7 @@
         { id: 'espera', texto: 'Salen si esperas un rato', error: 'FE-ESPERA', siFuera: 'Juntar energía de a pocos sería cierto con una onda continua. Cada electrón toma un solo paquete.' },
         { id: 'lentos', texto: 'Salen, pero muy lentos', error: 'FM3', siFuera: 'Saldrían lentos justo por encima del umbral. Por debajo, ninguno sale.' },
       ],
-      dibujo: foto(4.5, 4, { paso: 2 }),
+      dibujo: foto(4.5, 1, { paso: 2 }),
       revelar: foto(4.5, 4),
       coincide: 'Coincide: por debajo de la frecuencia umbral, ningún brillo arranca electrones.',
     },
@@ -194,13 +194,16 @@
       datos: {
         x: { min: 0, max: 12, paso: 2, nombre: 'f', unidad: '×10¹⁴ Hz', decimales: 0, color: 'h' },
         y: { min: -2.5, max: 3, paso: 1, nombre: 'Kmáx', unidad: 'eV', decimales: 0, color: 'o' },
-        curvas: [{ puntos: [[PHI / eV(1), 0], [12, eV(12) - PHI]], color: 'o', desde: 1 }, { puntos: [[0, -PHI], [PHI / eV(1), 0]], color: 'o', discontinua: true, desde: 4 }],
-        puntos: [{ x: PHI / eV(1), y: 0, color: 'h', rotulo: `f₀ = ${f(PHI / eV(1), 2)}`, desde: 3 }, { x: 0, y: -PHI, color: 'i', rotulo: '−φ = −2,3 eV', desde: 4 }],
+        curvas: [{ puntos: [[PHI / eV(1), 0], [12, eV(12) - PHI]], color: 'o', desde: 1 }, { puntos: [[0, -PHI], [PHI / eV(1), 0]], color: 'o', discontinua: true, desde: 4 },
+          // Los rótulos van en curvas de un punto: así quedan lejos de la recta, que pasa por los dos cortes.
+          { puntos: [[PHI / eV(1), 0], [PHI / eV(1), 0]], color: 'h', rotulo: `f₀ ≈ ${f(PHI / eV(1), 1)}`, en: [1.8, 0.1], desde: 3 },
+          { puntos: [[0, -PHI], [0, -PHI]], color: 'i', rotulo: '−φ = −2,3 eV', en: [2.6, -2.35], desde: 4 }],
+        puntos: [{ x: PHI / eV(1), y: 0, color: 'h', desde: 3 }, { x: 0, y: -PHI, color: 'i', desde: 4 }],
       },
       pasos: [
         { estado: { corte: 1 }, texto: 'Cada electrón toma un fotón: lo que trae, menos lo que gasta en salir, es su energía cinética máxima.', ecuacion: [K, ' = h', fr, ' − ', phi] },
         { estado: { corte: 2 }, texto: 'En la gráfica es una recta. Su pendiente es la constante de Planck, la misma para todo metal.', ecuacion: ['h = 6,63 × ', diez(-34), ' J·s ≈ 4,14 × ', diez(-15), ' eV·s'] },
-        { estado: { corte: 3 }, texto: 'En el umbral, el fotón paga la salida y no sobra nada. Por debajo, no sale nadie.', ecuacion: [sub(fr, '0'), ' = ', frac(phi, 'h'), ' ≈ 5,55 × ', diez(14), ' Hz'] },
+        { estado: { corte: 3 }, texto: 'En el umbral, el fotón paga la salida y no sobra nada. Por debajo, no sale nadie.', ecuacion: [sub(fr, '0'), ' = ', frac(phi, 'h'), ' ≈ 5,6 × ', diez(14), ' Hz'] },
         { estado: { corte: 4 }, texto: 'Prolongada, la recta corta el eje vertical en −φ.', ecuacion: [phi, ' = 2,3 eV (sodio)'] },
         { estado: { corte: 4 }, texto: 'Un voltaje al revés que detiene hasta al más rápido se llama potencial de frenado, V₀.', ecuacion: ['e·', sub('V', '0'), ' = ', K] },
       ],
@@ -256,12 +259,12 @@
           datos: [D.foton, D.hc, D.foto, D.frena],
           dibujo: dib,
           opciones: opciones(Km, [
-            { id: 'suma', valor: En + ph, error: 'FE-SUMA', siFuera: t => `Sumar φ da ${t}; el electrón la gasta para salir.` },
-            { id: 'sin', valor: En, error: 'FE-SIN-PHI', siFuera: t => `${t} es toda la energía del fotón; falta pagar φ.` },
-            { id: 'phi', valor: ph, error: 'FM3', siFuera: t => `${t} es la función trabajo del metal, lo que se paga, no lo que sobra.` },
-            { id: 'dif', valor: En - ph / 2, error: 'FE-MEDIO', siFuera: t => `${t} resta solo parte de φ.` },
+            { id: 'suma', valor: En + ph, error: 'FE-SUMA', siFuera: t => v ? `Sumar φ da ${t}; el electrón la gasta para salir.` : `${t} sale de sumar φ; el electrón la gasta para salir.` },
+            { id: 'sin', valor: En, error: 'FE-SIN-PHI', siFuera: t => v ? `${t} es toda la energía del fotón; falta pagar φ.` : `${t} frenaría a un electrón con toda la energía del fotón (${f(En, 2)} eV); falta pagar φ.` },
+            { id: 'phi', valor: ph, error: 'FM3', siFuera: t => v ? `${t} es la función trabajo del metal, lo que se paga, no lo que sobra.` : `${t} corresponde a la función trabajo (${f(ph, 1)} eV): lo que se paga, no lo que sobra.` },
+            { id: 'dif', valor: En - ph / 2, error: 'FE-MEDIO', siFuera: t => v ? `${t} resta solo parte de φ.` : `${t} sale de restar solo parte de φ.` },
           ], x => `${f(x, 2)} ${v ? 'eV' : 'V'}`),
-          solucion: { texto: 'Energía del fotón menos la función trabajo.', ecuacion: [K, ` ≈ ${f(En, 2)} − ${f(ph, 1)} ≈ ${f(Km, 2)} eV`] },
+          solucion: { texto: v ? 'Energía del fotón menos la función trabajo.' : ['Al fotón se le resta φ. Cada eV se frena con un voltio: ', sub('V', '0'), ` ≈ ${f(Km, 2)} V.`], ecuacion: [K, ` ≈ ${f(En, 2)} − ${f(ph, 1)} ≈ ${f(Km, 2)} eV`] },
         };
       },
     },
@@ -487,6 +490,7 @@
   ];
   const RES3L = [['el metal de un herrero', 1450], ['una estrella como Sirio', 9700], ['un soplete', 3200]];
   const RES3T = [['una estrella', 290], ['una lámpara halógena', 870], ['una brasa apagada', 2000]];
+  const deQue = que => /^el /.test(que) ? `del ${que.slice(3)}` : `de ${que}`;
   const AHORA3 = [['l', 'una estrella roja', 3000], ['T', 'una estrella azul', 10000], ['l', 'el filamento de un foco', 2900], ['T', 'el Sol', 5800], ['l', 'la piel humana', 310], ['T', 'una brasa', 1200],
     ['l', 'una estrella naranja', 4500], ['T', 'el hierro al rojo blanco', 1800], ['l', 'un horno de vidrio', 1600], ['T', 'una estrella amarilla', 5500]];
   const cuerpo = {
@@ -513,7 +517,7 @@
       dibujo: val => ({ datos: negro([val.T]), estado: {} }),
       lectura: val => [lmax, ` = 2,9 × 10⁶ / ${f(val.T, 0)} ≈ ${f(WIEN / val.T, 0)}\u00a0nm`],
       minimo: 3,
-      arrastres: [{ id: 'pico', etiqueta: 'pico de la curva', color: 'c-h',
+      arrastres: [{ id: 'pico', etiqueta: 'pico de la curva', color: 'c-i',
         donde: val => { const g = EJ().geometria(negro([val.T])); return { x: g.X(WIEN / val.T), y: g.Y(1) }; },
         mover: (pt, val) => ({ T: WIEN / Math.max(1, EJ().geometria(negro([val.T])).Xi(pt.x)) }) }],
     },
@@ -523,7 +527,7 @@
       opciones: [
         { id: 'c', texto: 'En el infrarrojo', correcta: true },
         { id: 'rojo', texto: 'En el rojo visible: se ve rojizo', error: 'CN-ROJO', siFuera: 'El brillo rojizo que vemos es la cola visible. El pico está más allá, en λ larga.' },
-        { id: 'uv', texto: 'En el ultravioleta', error: 'CN-UV', siFuera: 'El ultravioleta sería el pico de algo mucho más caliente que el Sol.' },
+        { id: 'uv', texto: 'En el ultravioleta', error: 'CN-UV', siFuera: 'El ultravioleta sería el pico de algo más caliente que el Sol, a más de 7250 K.' },
         { id: 'nada', texto: 'No emite: no está en llamas', error: 'CN-POR', siFuera: 'Todo cuerpo con temperatura emite. A 1000 K, casi todo en infrarrojo.' },
       ],
       dibujo: { datos: negro([]), estado: {} },
@@ -566,7 +570,7 @@
         const tipo = ((s % 3) + 3) % 3, v = Math.floor(s / 3);
         if (tipo === 0) {
           const [que, Tk] = caso(RES3L, v), lm = WIEN / Tk;
-          return { enunciado: [`¿Dónde cae el pico de la radiación de ${que}, a ${f(Tk, 0)} K?`], datos: [D.wien], dibujo: { datos: negro([]), estado: {} },
+          return { enunciado: [`¿Dónde cae el pico de la radiación ${deQue(que)}, a ${f(Tk, 0)} K?`], datos: [D.wien], dibujo: { datos: negro([]), estado: {} },
             pasos: [paso('pide', 'Piden la longitud de onda del pico.'), paso('datos', `La temperatura es ${f(Tk, 0)} K, ya en kelvin.`),
               paso('regla', 'La ley de Wien: el pico por la temperatura es la constante b.', [lmax, ' = ', frac('b', T)]),
               paso('cuentas', 'Con b en nm·K:', [lmax, ' = ', frac(['2,9 × ', diez(6)], f(Tk, 0)), ` ≈ ${f(lm, 0)} nm`]),
@@ -575,7 +579,7 @@
         }
         if (tipo === 1) {
           const [que, lm] = caso(RES3T, v), Tk = WIEN / lm;
-          return { enunciado: [`El pico de ${que} está en ${f(lm, 0)} nm. ¿A qué temperatura está?`], datos: [D.wien],
+          return { enunciado: [`El pico ${deQue(que)} está en ${f(lm, 0)} nm. ¿A qué temperatura está?`], datos: [D.wien],
             pasos: [paso('pide', 'Piden la temperatura, en kelvin.'), paso('datos', `El pico está en ${f(lm, 0)} nm.`),
               paso('regla', 'Se despeja la temperatura de la ley de Wien.', [T, ' = ', frac('b', lmax)]),
               paso('cuentas', 'Con b en nm·K:', [T, ' = ', frac(['2,9 × ', diez(6)], f(lm, 0)), ` ≈ ${f(Tk, 0)} K`]),
@@ -606,7 +610,7 @@
         };
         const lp = Math.round(lm), Tr = WIEN / lp;
         return {
-          pregunta: ['El pico de la radiación de ', que, ' está en ', lmax, ` = ${f(lp, 0)} nm. ¿A qué temperatura está?`],
+          pregunta: [`El pico de la radiación ${deQue(que)} está en `, lmax, ` = ${f(lp, 0)} nm. ¿A qué temperatura está?`],
           datos: [D.wien],
           opciones: opciones(Tr, [
             { id: 'celsius', valor: Tr - 273, error: 'CN-CELSIUS', siFuera: t => `${t} está en °C; Wien da kelvin.` },
@@ -704,7 +708,7 @@
       dibujo: val => ({ datos: espectroX(val.V), estado: {} }),
       lectura: val => [lmin, ' = 1240 / ', V, ` ≈ ${f(HC / val.V, 1)}\u00a0pm`],
       minimo: 3,
-      arrastres: [{ id: 'borde', etiqueta: 'borde λ mínima del espectro', color: 'c-i',
+      arrastres: [{ id: 'borde', etiqueta: 'borde λ mínima del espectro', color: 'c-f',
         donde: val => { const g = EJ().geometria(espectroX(val.V)); return { x: g.X(HC / val.V), y: g.Y(0) }; },
         mover: (pt, val) => ({ V: HC / Math.max(1, EJ().geometria(espectroX(val.V)).Xi(pt.x)) }) }],
     },
@@ -925,15 +929,15 @@
       ],
     },
     regla: {
-      texto: 'Un intervalo que no se mide en reposo se alarga en el factor γ; una longitud en la dirección del viaje se acorta en γ. La energía cinética es la energía total menos la de reposo.',
+      texto: 'Para quien ve moverse el reloj, el intervalo se alarga en el factor γ; una longitud en la dirección del viaje se acorta en γ. La energía cinética es la energía total menos la de reposo.',
       ecuacion: [dt, ' = γ·', { llave: [dt0], nota: 'tiempo propio', color: 'c-i' }, '   ·   ', 'L = ', frac(sub('L', '0'), 'γ'), '   ·   ', 'γ = 1/', { raiz: ['1 − ', sup(vv, '2'), '/', sup('c', '2')] }, '   ·   ', 'K = (γ − 1)mc²'],
-      condicion: 'los marcos son inerciales. Δt₀ separa dos sucesos que pasan en el mismo sitio para el reloj, y L₀ es el largo medido donde la regla está quieta; L sale de marcar sus dos extremos a la vez.',
+      condicion: 'los dos observadores se mueven uno respecto del otro en línea recta y con rapidez constante. Δt₀ separa dos sucesos que pasan en el mismo sitio para el reloj, y L₀ es el largo medido donde la regla está quieta.',
     },
     mundo: {
       hecho: 'Un anillo que alargó la vida del muón',
       parrafos: [
         'El muón es una partícula parecida al electrón, pero inestable: en reposo vive en promedio 2,2 millonésimas de segundo.',
-        'En el laboratorio CERN, en Suiza, se hizo girar muones muy rápidos en un anillo magnético. Vivieron en promedio unos 64 millonésimas de segundo, unas 29 veces más, tal como predice la relatividad.',
+        'En el laboratorio CERN, en Suiza, se hizo girar muones muy rápidos en un anillo magnético. Allí su vida media era de unas 64 millonésimas de segundo, unas 29 veces más, tal como predice la relatividad.',
       ],
       pregunta: {
         texto: 'Una partícula vive 3 µs en reposo y pasa con γ = 10. ¿Cuánto vive para el laboratorio?',
@@ -944,7 +948,7 @@
         ],
         porque: 'El tiempo propio es 3 µs y el laboratorio lo mide alargado en γ: 10 por 3 µs.',
       },
-      fuente: 'CERN Courier, «At rest, a muon lives on average for approximately 2.2 µs»; anillo de muones del CERN.',
+      fuente: 'CERN Courier: «Frank Krienen: a talent for ingenious invention» (64 µs) y «Muon ring could act as a neutrino factory» (2,2 µs).',
     },
     resuelve: {
       pieza: 'ejes',
@@ -1042,7 +1046,7 @@
     E(3, 'El electrón rápido', ['Un electrón tiene Δv = 10⁵ m/s. ¿Cuál es la menor Δx compatible?'], [D.inc, D.mom, D.me],
       [['Δp y luego Δx:', ['Δp = 9,11 × ', diez(-31), ' · ', diez(5), ' = 9,11 × ', diez(-26), ' kg·m/s']], ['Con esa Δp se despeja la posición:', [dx, ' ≥ ', frac(['1,055 × ', diez(-34)], ['2 · 9,11 × ', diez(-26)]), ' ≈ ', neg('0,58 nm')]], ['A olvida el 2; C usa h; D olvida la masa; E olvida los prefijos.']],
       ['La ', neg('B'), ': 0,58 nm'], { alternativas: ['1,16 nm', '0,58 nm', '3,6 nm', '5,3 × 10⁻⁴⁰ m', '0,58 m'] }),
-    E(3, 'Con 1 % de error', ['Un electrón va a 2 × 10⁶ m/s y se conoce su velocidad con 1 % de dispersión. ¿Cuál es la menor Δx?'], [D.inc, D.mom, D.me],
+    E(3, 'Con 1 % de dispersión', ['Un electrón va a 2 × 10⁶ m/s y se conoce su velocidad con 1 % de dispersión. ¿Cuál es la menor Δx?'], [D.inc, D.mom, D.me],
       [['La dispersión es el 1 % de la velocidad:', [dv, ' = 0,01 · 2 × ', diez(6), ' = 2 × ', diez(4), ' m/s']], ['Δp = mΔv ≈ 1,82 × 10⁻²⁶ kg·m/s', [dx, ' ≥ ', frac(['1,055 × ', diez(-34)], ['2 · 1,822 × ', diez(-26)]), ' ≈ ', neg('2,9 nm')]], ['A usa la velocidad entera; B olvida el 2; D usa h; E multiplica por 100.']],
       ['La ', neg('C'), ': 2,9 nm'], { alternativas: ['29 pm', '5,8 nm', '2,9 nm', '18,2 nm', '290 nm'] }),
     E(3, '¿Qué dice el principio?', ['¿Qué afirmación describe bien el principio de incertidumbre?'], [D.inc],
@@ -1088,7 +1092,7 @@
         { id: 'c', texto: 'Solo en el electrón', correcta: true },
         { id: 'pelota', texto: 'En la pelota: es más grande', error: 'IN-DIRECTA', siFuera: 'Más masa da más cantidad de movimiento, pero Δv = Δp/m: la masa grande la hace diminuta.' },
         { id: 'igual', texto: 'En los dos por igual', error: 'IN-DIRECTA', siFuera: 'El mínimo de Δp es igual para los dos; Δv no, porque sus masas son muy distintas.' },
-        { id: 'ninguno', texto: 'En ninguno, con un buen instrumento', error: 'IN-INSTRUMENTO', siFuera: 'Un mejor instrumento quita errores de medida. Este límite viene del propio estado.' },
+        { id: 'ninguno', texto: 'En ninguno, con un buen instrumento', error: 'IN-INSTRUMENTO', siFuera: 'Un mejor instrumento quita errores de medida. Este límite viene de la propia partícula.' },
       ],
       dibujo: { datos: curvaI([]), estado: {} },
       revelar: { datos: curvaI([{ x: 1, y: dvMin(1) / 1000, color: 'o', rotulo: `electrón: ${f(dvMin(1) / 1000, 0)} km/s`, guias: true }, { x: 1, y: 0, color: 'i', rotulo: `pelota: ${cient(dvMin(1, 0.1))} m/s` }]), estado: {} },
@@ -1103,9 +1107,9 @@
       ],
     },
     regla: {
-      texto: 'Principio de incertidumbre: no se puede preparar un estado con posición y cantidad de movimiento tan definidas como uno quiera: el producto de sus dispersiones tiene un mínimo.',
+      texto: 'Principio de incertidumbre: no se puede preparar una partícula con posición y cantidad de movimiento tan definidas como uno quiera: el producto de sus dispersiones tiene un mínimo.',
       ecuacion: [dx, ' · Δp ≥ ', { llave: [frac('ħ', '2')], nota: 'el piso' }, '   ·   ', 'ħ = ', frac('h', '2π')],
-      condicion: 'Δx y Δp son dispersiones del estado de la partícula. Vale aunque el instrumento sea perfecto.',
+      condicion: 'Δx y Δp son las dispersiones de muchas partículas preparadas igual, no errores del instrumento.',
     },
     mundo: {
       hecho: 'Los detectores de ondas gravitacionales aprietan la luz',
@@ -1256,6 +1260,7 @@
     unidad: 'fisica.fisica-moderna',
     version: '0.3.0',
     estado: 'completa',
+    calidad: 2,
     letras: { h: 'constante de Planck', c: 'rapidez de la luz', e: 'carga del electrón, en valor absoluto', f: 'frecuencia', 'f₀': 'frecuencia umbral',
       K: 'energía cinética', 'K_máx': 'energía cinética máxima de los electrones', 'φ': 'función trabajo', 'λ': 'longitud de onda', 'λ₀': 'longitud de onda umbral',
       'λ_máx': 'longitud de onda del pico', 'λ_mín': 'longitud de onda mínima de los rayos X', 'V₀': 'potencial de frenado', V: 'voltaje', N: 'fotones por segundo',

@@ -128,3 +128,17 @@ test('las misiones no están cumplidas al empezar y se pueden cumplir', () => {
     assert.ok(se, i.id);
   }
 });
+
+test('auditoría (23 dic 2026): voltios con voltios, el dibujo no delata y el español contrae', () => {
+  const [foto, , cuerpo] = def.ideas;
+  for (let s = 1; s < 20; s += 2) {
+    const c = foto.ahoraTu.generar(s);
+    for (const o of c.opciones.filter(x => x.siFuera)) assert.ok(!/^[\d,]+\s?V es (toda|la función)/.test(o.siFuera), o.siFuera);
+    assert.match(JSON.stringify(c.solucion.texto), /voltio/);
+  }
+  assert.notDeepEqual(foto.predice.dibujo.datos, foto.predice.revelar.datos);
+  for (let s = 0; s < 40; s++) for (const g of [cuerpo.resuelve, cuerpo.ahoraTu]) {
+    assert.ok(!/\bde el\b/.test(JSON.stringify(g.generar(s))), String(s));
+  }
+  assert.equal(def.calidad, 2);
+});
