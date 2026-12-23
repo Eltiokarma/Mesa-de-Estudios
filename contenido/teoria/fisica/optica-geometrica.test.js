@@ -362,3 +362,18 @@ test('laboratorio: en «Curvatura, índice y foco» ningún rótulo se encima co
   }
   assert.equal(casos, 20);
 });
+
+// Segunda auditoría (23 dic): el motor 3D usaba n = 1,33 y la mesa leía 24,1 cm para una moneda a 32 cm, mientras la
+// teoría y el reto dicen «3/4 de su hondura». El agua vale 4/3 en toda la unidad, también en «Dos medios a elección».
+test('laboratorio: el agua vale 4/3 en las mesas, y la pecera lee 3/4 de la hondura como dice su reto', () => {
+  const pecera = { caso: 'pecera', o: 32, f: 10, th: '60', t: 100 };
+  assert.match(plano(mesa.lectura(pecera)), /Se ve a 24 cm de profundidad, no a 32 cm/);
+  for (const o of [5, 12, 20, 36, 40]) assert.ok(Math.abs(mesa.dibujo({ ...pecera, o }).datos.esc.img.i + 0.75 * o) < 1e-9, `o = ${o}`);
+  const reto = mesa.invitaciones.find(i => /pecera/.test(i.texto));
+  assert.match(reto.bien, /3\/4 de su hondura/);
+  assert.equal(reto.logrado(pecera, [pecera]), false, 'el reto no se cumple con la moneda donde abre la pecera');
+  assert.equal(reto.logrado({ ...pecera, o: 36 }, []), true, '36 − 27 = 9 cm');
+  const frontera = D.laboratorio.find(x => x.id === 'frontera-libre');
+  assert.match(plano(frontera.lectura({ a: 50, m1: 'agua', m2: 'aire' })), /48,6°/, 'el ángulo crítico del agua, el de la teoría');
+  assert.ok(Math.abs(frontera.dibujo({ a: 53, m1: 'aire', m2: 'agua' }).datos.t2 - Math.asin(0.75 * Math.sin(53 * Math.PI / 180)) * 180 / Math.PI) < 1e-9, 'aire → agua: sen θ₂ = 3/4 · sen θ₁');
+});

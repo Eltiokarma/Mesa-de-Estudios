@@ -2502,7 +2502,7 @@
         minimo: 3,
     };
     // Mesas del laboratorio.
-    const MEDIOS_LAB = { aire: 1, agua: 1.33, vidrio: 1.5, diamante: 2.42 };
+    const MEDIOS_LAB = { aire: 1, agua: 4 / 3, vidrio: 1.5, diamante: 2.42 };   // agua: 4/3, como en la teoría (se rotula 1,33)
     // El menor ángulo crítico entre todas las parejas de medios de la mesa (para el reto del extremo).
     const N_LAB = Object.values(MEDIOS_LAB);
     const CRIT_MIN = Math.min(...N_LAB.flatMap(na => N_LAB.filter(nb => nb < na).map(nb => grad(Math.asin(nb / na)))));
@@ -2617,9 +2617,9 @@
             { texto: 'Con dos espejos, consigue ver siete imágenes de la vela.', logrado: v => escDe(v).elem === 'dos' && escDe(v).n === 7,
               bien: 'Con 45°, la vuelta tiene 8 cuñas: la vela y 7 imágenes.', pista: 'Elige «Dos espejos» y cierra el ángulo.',
               testigo: [{ caso: 'dos', o: 12, f: 10, th: '45', t: 100 }] },
-            { texto: 'En la pecera, haz que la moneda parezca subir 8 cm o más.', logrado: v => { const e = escDe(v); return e.elem === 'agua' && e.o + e.img.i >= 8 - 1e-9; },
+            { texto: 'En la pecera, haz que la moneda parezca subir 9 cm o más.', logrado: v => { const e = escDe(v); return e.elem === 'agua' && e.o + e.img.i >= 9 - 1e-9; },
               bien: 'Siempre se ve a 3/4 de su hondura: más honda, más sube.', pista: 'Elige la pecera y baja más la moneda.',
-              testigo: [{ caso: 'pecera', o: 33, f: 10, th: '60', t: 100 }] },
+              testigo: [{ caso: 'pecera', o: 36, f: 10, th: '60', t: 100 }] },
             { texto: 'Guarda dos imágenes virtuales derechas: una más grande y otra más pequeña.',
               logrado: (v, g) => { const tipoDe = x => { const i = imgDe(x); return i.enFoco || i.real ? '' : i.m > 1 + 1e-9 ? 'mayor' : i.m < 1 - 1e-9 ? 'menor' : ''; };
                 return g.some(a => tipoDe(a) === 'mayor') && g.some(b => tipoDe(b) === 'menor'); },
