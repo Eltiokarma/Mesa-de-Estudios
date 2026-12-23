@@ -289,14 +289,14 @@
       tipo === 'propios' ? err('CJX-QUITA-DOS', String(T - 2), `Bien quitar el conjunto completo. Pero el vacío sí es propio: quitando también ∅, así sale ${T - 2}.`)
         : tipo === 'propiosNoVacios' ? err('CJ-06', String(T - 1), `Bien quitar uno de los dos. Pero piden propios y no vacíos: hay que quitar el conjunto completo y ∅. Quitando solo uno, así sale ${T - 1}.`)
           : err('CJX-QUITA-UNO', String(T - 1), `Bien partir de los ${T}. Pero no se quita solo uno: cada subconjunto con ${x} tiene su pareja sin ${x}. Quitando uno, así sale ${T - 1}.`),
-      err('CJX-DOBLE', String(2 * k), `Bien contar ${k} útiles. Pero el número de subconjuntos es 2 elevado a ${k}, no ${k} por 2: así sale ${2 * k}.`),
+      err('CJX-DOBLE', String(2 * k), `Bien contar ${k} ${banco === 'resuelve' ? 'frutas' : 'útiles'}. Pero el número de subconjuntos es 2 elevado a ${k}, no ${k} por 2: así sale ${2 * k}.`),
       tipo.startsWith('propios') ? err('CJX-CUADRADO', String(k * k - (tipo === 'propios' ? 1 : 2)), `Bien quitar ${tipo === 'propios' ? 'el conjunto completo' : 'el completo y ∅'}. Pero tomaste ${k} por ${k} en vez de 2 elevado a ${k}: así sale ${k * k - (tipo === 'propios' ? 1 : 2)}.`)
         : err('CJX-SIN-X', String(2 ** (k - 2)), `Bien dejar fijo a ${x}. Pero los otros ${k - 1} elementos pueden entrar o no: son 2 elevado a ${k - 1}, no a ${k - 2}, que da ${2 ** (k - 2)}.`),
     ];
     const ec = { propios: [`${pot(2, k)} − 1 = `, R(val)], propiosNoVacios: [`${pot(2, k)} − 2 = `, R(val)], conX: [`${pot(2, k - 1)} = `, R(val)], sinX: [`${pot(2, k - 1)} = `, R(val)] }[tipo];
     const regla = tipo.startsWith('propios') ? 'Hay 2 elevado a n(A) subconjuntos; se quitan los que la pregunta no admite.' : `Si ${x} está fijo, los otros ${k - 1} elementos entran o no entran.`;
     return {
-      enunciado: [`El kit de útiles es `, LA(), ` = {${cosas.join('; ')}}.`], pregunta: [`¿Cuántos ${que} tiene `, LA(), '?'],
+      enunciado: [banco === 'resuelve' ? 'La canasta de frutas es ' : 'El kit de útiles es ', LA(), ` = {${cosas.join('; ')}}.`], pregunta: [`¿Cuántos ${que} tiene `, LA(), '?'],
       datos: tipo.startsWith('propios') ? [D.pot, D.propio, D.vacioSub] : [D.pot, D.sub], correcta: String(val), clave: String(val), errores,
       pasos: [paso('pide', [`Piden cuántos ${que} tiene `, LA(), '.']), paso('datos', ['n(', LA(), `) = ${k}: hay ${pot(2, k)} = ${T} subconjuntos en total.`]),
         paso('regla', [regla]), paso('cuentas', [tipo === 'propios' ? 'Se quita el mismo conjunto:' : tipo === 'propiosNoVacios' ? 'Se quitan el mismo conjunto y ∅:' : `Se cuentan los subconjuntos de los otros ${k - 1}:`], ec),
@@ -680,7 +680,9 @@
       datos: [D.prod, D.nProd], correcta: String(c), clave: String(c),
       errores: [err('CJ-13', String(np + nb), `Bien contar platos y bebidas. Pero cada plato va con cada bebida: sumando, así sale ${np + nb}.`),
         err('CJ-14', String(2 * c), `Bien multiplicar ${np} · ${nb}. Pero (plato; bebida) ya tiene su orden: contando también el par al revés, así sale ${2 * c}.`),
-        err('CJX-POTENCIA', String(2 ** np * nb === c ? c + 1 : np ** nb), `Bien combinar platos y bebidas. Pero no es ${np} elevado a ${nb}: así sale ${np ** nb === c ? c + 1 : np ** nb}.`)],
+        // Con 2 platos y 2 bebidas, 2 elevado a 2 da lo mismo que 2 · 2: ese distractor no se ofrece (antes el valor y la
+        // explicación usaban condiciones distintas).
+        np ** nb === c ? null : err('CJX-POTENCIA', String(np ** nb), `Bien combinar platos y bebidas. Pero no es ${np} elevado a ${nb}: así sale ${np ** nb}.`)],
       pasos: [paso('pide', ['Piden n(', LA(), ' × ', LB(), '): cuántos pares (plato; bebida).']), paso('datos', ['n(', LA(), `) = ${np} platos y n(`, LB(), `) = ${nb} bebidas.`]),
         paso('regla', [D.nProd]), paso('cuentas', ['Cada plato abre una fila de bebidas:'], [`${np} · ${nb} = `, R(c)]), paso('sentido', [`Son ${np} filas de ${nb} pedidos.`])],
       respuesta: [R(c), ' pedidos'], _datos: { np, nb, forma: 'cuenta' },
