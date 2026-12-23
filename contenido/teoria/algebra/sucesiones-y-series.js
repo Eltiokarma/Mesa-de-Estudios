@@ -1750,7 +1750,7 @@
     regla: {
       texto: 'En una recurrencia aₙ₊₁ = αaₙ + β, el valor fijo L cumple L = αL + β, o sea L = β/(1 − α). Lo que falta para L se multiplica por α en cada paso; si α está entre −1 y 1, se achica y los términos se acercan a L.',
       ecuacion: [L, ' = ', { frac: ['β', ['1 − ', al]] }, SEP, an('n + 1'), ' − ', L, ' = ', al, '(', an('n'), ' − ', L, ')'],
-      condicion: 'α está entre −1 y 1. Con α igual a 1 o más, o igual a −1 o menos, los términos no se acercan a L, salvo que empiecen en L.',
+      condicion: 'α está entre −1 y 1. Con α mayor que 1, o igual a −1 o menos, los términos no se acercan a L, salvo que empiecen en L. Con α = 1 no hay valor fijo: cada paso suma β.',
       voz: 'El valor fijo cumple la misma regla.',
     },
     resuelve: { generar(s) { const r = azar(s + 900); return resuelto(caso([casoTerminos, casoFijo, casoFibo, casoBeta][s % 4], r, true)); } },
