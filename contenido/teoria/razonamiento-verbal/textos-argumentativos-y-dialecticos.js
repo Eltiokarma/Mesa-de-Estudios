@@ -102,7 +102,7 @@
   const FAM = {
     tema: { cod: 'RV65', abre: 'Bien que buscaste de qué trata el texto', trampa: 'nombra el asunto del texto; pero no dice qué sostiene el autor sobre él.' },
     razon: { cod: 'RV42', abre: 'Es cierto que el autor dice eso', trampa: 'es una oración del autor; pero apoya a otra: responde «¿por qué?».' },
-    inicio: { cod: 'RV4', abre: 'Es cierto que el texto empieza por ahí', trampa: 'es la primera oración; pero solo presenta el caso, no lo que el autor pide aceptar.' },
+    inicio: { cod: 'RV4', abre: 'Es cierto que el texto empieza por ahí', trampa: 'es la primera oración; pero presenta el caso: no es lo que el autor pide aceptar.' },
     abs: { cod: 'RV11', abre: 'Bien que fuiste a lo que dice el texto', trampa: 'parte de lo que dice el texto; pero lo estira a todos, a siempre o a nadie.' },
     ext: { cod: 'RV7', abre: 'Es cierto que podría pensarse', trampa: 'suena a algo que el autor diría; pero el texto no lo dice.' },
     circ: { cod: 'RVB1', abre: 'Bien que fuiste a lo que defiende el autor', trampa: 'repite lo que el autor defiende con otras palabras; pero no dice por qué.' },
@@ -468,7 +468,7 @@
       'En la noche, los perros rompen las bolsas.',
       'El camión pasa recién a las seis y media de la mañana.',
     ]), '¿Qué razón da la junta para su pedido?', 'Que en la noche los perros rompen las bolsas',
-    'la 2 responde «¿por qué no sacar la basura antes?»: en la noche, los perros rompen las bolsas.', [
+    'la 2 responde «¿por qué no sacar la basura antes?»: los perros rompen las bolsas. La 3 da otra razón: el camión pasa recién a las seis y media.', [
       ['circ', 'Que la basura no debe sacarse antes de las seis de la mañana', 'eso es el pedido mismo, dicho otra vez: no dice por qué.'],
     ]), 'circ'],
     [Q(T('Carta del club de Ciencias', ['folleto', 'Boletín del colegio', 'el club de Ciencias', 'la dirección'], [
@@ -1357,13 +1357,13 @@
       'Al terminar, los asistentes votan saliendo por una de dos puertas: la del sí o la del no. Así se ve qué lado convenció más, aunque los dos hayan hablado de lo mismo.',
     ],
     pregunta: {
-      texto: 'En la Oxford Union, la moción es «Esta casa cree que las tareas sobran». ¿Qué papel cumple esa frase en el debate?',
+      texto: 'En la Oxford Union, la moción es «Esta casa cree que las tareas sobran». Un equipo la defiende y el otro la ataca. ¿Cuál es la cuestión de ese debate?',
       opciones: [
-        { id: 'c', texto: 'Es lo que un equipo defiende y el otro ataca', correcta: true },
-        { id: 'e1', texto: 'Es la tesis de un solo equipo', error: 'RV60', siFuera: 'Es cierto que un equipo la defiende, pero el otro responde la misma frase en contra: es lo que discuten los dos.' },
-        { id: 'e2', texto: 'Es aquello en que los dos equipos coinciden', error: 'RV61', siFuera: 'Bien que buscaste lo que une a los equipos, pero sobre la moción no coinciden: uno dice sí y el otro no.' },
+        { id: 'c', texto: 'Si las tareas sobran', correcta: true },
+        { id: 'e1', texto: 'Que las tareas sobran', error: 'RV60', siFuera: 'Es cierto que un equipo defiende eso, pero es la respuesta de un solo lado: la cuestión es la pregunta que los dos responden distinto.' },
+        { id: 'e2', texto: 'Las tareas del colegio', error: 'RV2', siFuera: 'Es cierto que los dos equipos hablan de eso, pero es tan amplio que ahí cabrían muchos otros debates.' },
       ],
-      porque: 'Los dos equipos hablan de la misma moción: uno la defiende y el otro la ataca, y el público vota sí o no.',
+      porque: 'Un equipo responde que sí y el otro que no a la misma pregunta: ¿sobran las tareas? Al final, el público vota sí o no.',
     },
     fuente: 'Oxford Union Society, historia de la sociedad (fundada en 1823).',
   };
@@ -1592,7 +1592,7 @@
       ['pega', 'Entregar las tareas impresas y a mano a la vez', 'junta las dos posturas tal cual, y se contradicen.'],
     ]), 'pega'],
     [Q(T('El horario de los talleres', ['folleto', 'Boletín del colegio', 'la coordinadora de talleres', 'los padres de familia'], [
-      'Unos padres quieren los talleres en la mañana del sábado.',
+      'Unos padres quieren los talleres en la mañana del sábado, porque entre semana trabajan hasta tarde.',
       'Otros los prefieren los miércoles en la tarde, para no perder el fin de semana.',
       'La coordinadora no decide: deja las dos razones para la reunión de padres.',
     ]), '¿Cómo cierra el boletín el debate de los talleres?', 'Sin acuerdo, con las razones de cada lado claras',
@@ -1619,7 +1619,7 @@
       ['pega', 'Abrir la biblioteca en el recreo y dejarla cerrada', 'junta las dos posturas tal cual, y se contradicen.'],
     ]),
     Q(T('La feria gastronómica', ['folleto', 'Boletín del colegio', 'el comité de la feria', 'los padres de familia'], [
-      'Unos padres quieren que la feria sea en el patio del colegio.',
+      'Unos padres quieren que la feria sea en el patio del colegio, que ya tiene mesas y agua.',
       'Otros prefieren la plaza del barrio, donde pasa más gente.',
       'El comité no decide: llevará las dos razones a la asamblea.',
     ]), '¿Cómo cierra el comité el debate de la feria?', 'Sin acuerdo, con las razones a la vista',
@@ -1662,13 +1662,13 @@
     'recoge la razón de A, hablar inglés, y la de B, el poco tiempo: la parte oral es corta.', [
       ['repite', 'Que el examen sea solo oral, sin límite de tiempo', 'eso repite el texto A y deja fuera la razón de B: el tiempo.'],
       ['pega', 'Que el examen sea solo oral y solo escrito', 'junta las dos posturas tal cual, y se contradicen.'],
-      ['ext', 'Que haya menos alumnos por aula', 'no recoge a ningún lado: cambia de asunto.'],
+      ['ext', 'Que el examen se tome en otro salón', 'no recoge a ningún lado: cambia de asunto.'],
       ['abs', 'Que ningún curso tenga examen', 'ninguno de los dos lados pide eso.'],
     ]),
     Q(T('El nombre de la promoción', ['mensaje', 'Grupo de la promoción', 'la comisión de la promoción', 'los alumnos de 5.º'], [
-      'Unos quieren llamar a la promoción con el nombre del profesor que se jubila.',
-      'Otros prefieren el nombre de un sabio de Puno.',
-      'Las dos propuestas buscan honrar a alguien que nos enseñó.',
+      'Unos quieren llamar a la promoción con el nombre del profesor que se jubila, porque nos enseñó cinco años.',
+      'Otros prefieren el nombre de un sabio de Puno, para recordar de dónde somos.',
+      'Las dos propuestas buscan honrar a alguien.',
       'La comisión no elige: las dos razones irán a votación.',
     ]), '¿Cómo cierra la comisión el debate del nombre?', 'Sin acuerdo, con las razones de cada lado claras',
     'la 4 no elige ni junta: las dos razones irán a votación. Es un desacuerdo razonado.', [
@@ -1705,7 +1705,7 @@
     'recoge la razón de A, entrenar sin gente, y la de B, que los niños naden: cada uno tiene su parte.', [
       ['repite', 'Que la piscina sea solo del club en las mañanas', 'eso repite el texto A y deja fuera la razón de B.'],
       ['pega', 'Que esté vacía y llena de familias a la vez', 'junta las dos posturas tal cual, y se contradicen.'],
-      ['ext', 'Construir otra piscina en el barrio', 'no recoge a ningún lado: cambia de asunto.'],
+      ['ext', 'Bajar el precio de la entrada a la piscina', 'no recoge a ningún lado: cambia de asunto.'],
       ['abs', 'Que nadie nade en las mañanas', 'ninguno de los dos lados pide eso.'],
     ]),
   ];
