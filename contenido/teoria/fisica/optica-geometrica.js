@@ -2487,7 +2487,6 @@
     const hDe = (datos, pt) => (BANCO().constantes.EJE - pt.y) / BANCO().geometria(datos).sy;
     const imgEsp = (fv, d0, h) => { const di = 1 / (1 / fv - 1 / d0); return { d: di, h: -h * di / d0 }; };
     const fFab = (n, R, nm = 1) => 1 / ((n / nm - 1) * (2 / R));
-    const haz = (fv, R, alc = 40) => ({ datos: { tipo: 'lente', f: fv, alcance: alc, alto: 6, colores: COL, haz: [4, 2, -2, -4], grosor: Math.min(1, 10 / R), rotulos: { f: `f = ${f(fv, 1)} cm` } }, estado: {} });
     // El juego de la idea 6 antes de la etapa 19: la mesa «fabricante» lo sigue usando.
     const JUEGA_FAB_VIEJO = {
         consigna: 'Un haz paralelo atraviesa una lente biconvexa en el aire. El radio de sus caras cambia solo: mira el foco. Cambia el índice del vidrio.',
@@ -2496,7 +2495,9 @@
           { id: 'R', etiqueta: 'R', min: 10, max: 40, paso: 10, inicio: 20, unidad: 'cm', decimales: 0, auto: { velocidad: 8, modo: 'rebota' } },
           { id: 'n', etiqueta: 'n', min: 1.4, max: 1.8, paso: 0.1, inicio: 1.5, unidad: '', decimales: 1 },
         ],
-        dibujo: val => haz(fFab(val.n, val.R), val.R, 45),
+        // Segunda auditoría (23 dic): la mesa usa el dibujo de la teoría (el de «Juega»), con la cota de f bajo la lente y
+        // la regla en centímetros. En el banco viejo, «F» quedaba encima de «f = 20 cm» y un rayo cruzaba la otra «F».
+        dibujo: val => juegoFab(val),
         lectura: val => { const fv = fFab(val.n, val.R); return [fF, ` = ${f(fv, 1)}\u00a0cm · P = ${f(100 / fv, 1)}\u00a0D`]; },
         minimo: 3,
     };
@@ -2696,7 +2697,7 @@
               bien: 'Mismo aumento con la misma ecuación. Cambia de qué lado queda la imagen.' },
           ],
         },
-        Object.assign({ id: 'fabricante', titulo: 'Curvatura, índice y foco', pieza: 'fis-banco-optico', invitaciones: [
+        Object.assign({ id: 'fabricante', titulo: 'Curvatura, índice y foco', pieza: 'fis-optica', invitaciones: [
           { texto: 'Consigue una lente de 10 dioptrías.',
             logrado: val => Math.abs(100 / fFab(val.n, val.R) - 10) < 1e-6,
             bien: 'f = 10 cm: caras curvas y vidrio común ya hacen una lupa fuerte.' },

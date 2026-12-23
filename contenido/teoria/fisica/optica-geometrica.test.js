@@ -323,3 +323,42 @@ test('laboratorio: «Dos medios a elección» abre con un rayo que pasa, no en r
   const l = JSON.stringify(m.lectura(ini));
   assert.ok(!/reflexión total/.test(l), l);
 });
+
+// Segunda auditoría (23 dic): en la mesa «Curvatura, índice y foco», la «F» quedaba encima de «f = 20 cm» y un rayo
+// cruzaba la otra «F». La mesa usa ahora el dibujo de la teoría; esta prueba recorre todos los valores de sus controles.
+test('laboratorio: en «Curvatura, índice y foco» ningún rótulo se encima con otro ni lo cruza un rayo', () => {
+  const mesa = D.laboratorio.find(x => x.id === 'fabricante'), [cR, cN] = ['R', 'n'].map(id => mesa.controles.find(c => c.id === id));
+  assert.equal(mesa.pieza, 'fis-optica');
+  let casos = 0;
+  for (let R = cR.min; R <= cR.max + 1e-9; R += cR.paso) for (let k = 0; cN.min + k * cN.paso <= cN.max + 1e-9; k++) {
+    const n = +(cN.min + k * cN.paso).toFixed(1), fig = mesa.dibujo({ R, n }), d = fig.datos, v = d.vista, fv = R / (2 * (n - 1)), donde = `R = ${R}, n = ${n}`;
+    casos++;
+    assert.equal(fig.pieza || mesa.pieza, 'fis-optica', donde);
+    const esc = Math.min(308 / (v.x1 - v.x0), 218 / (v.y1 - v.y0));   // px por cm, la de la pieza
+    assert.ok(!d.textos.some(t => t.t === 'F'), `${donde}: el foco se nombra una sola vez, con la cota de f`);
+    assert.equal(d.cotas.length, 1, donde);
+    const cota = d.cotas[0];
+    assert.match(cota.texto, /^f = [\d,]+ cm$/, donde);
+    assert.ok(Math.abs(cota.a[0] - fv) < 1e-9 && cota.de[0] === 0, `${donde}: la cota va de la lente al foco`);
+    // Cajas de los rótulos, en cm: los textos sueltos (n, R, marcas de la regla) y el de la cota, que va debajo de su línea.
+    const caja = (x, y, t, ancla, tam = 13) => { const w = t.length * tam * 0.6 / esc, h = tam / esc, x0 = ancla === 'middle' ? x - w / 2 : ancla === 'end' ? x - w : x;
+      return { t, x0, x1: x0 + w, y0: y - h / 2, y1: y + h / 2 }; };
+    const cajas = d.textos.map(t => caja(t.x, t.y, t.t, t.ancla, t.tam));
+    cajas.push(cota.ancla === 'start' ? caja(0, cota.de[1] - 14 / esc, cota.texto, 'start') : caja(fv / 2, cota.de[1] - 14 / esc, cota.texto, 'middle'));
+    for (let i = 0; i < cajas.length; i++) for (let j = i + 1; j < cajas.length; j++) {
+      const a = cajas[i], b = cajas[j];
+      assert.ok(a.x1 <= b.x0 || b.x1 <= a.x0 || a.y1 <= b.y0 || b.y1 <= a.y0, `${donde}: «${a.t}» se encima con «${b.t}»`);
+    }
+    // Los rayos (trazos gruesos) no pasan por ninguna caja ni por la línea de la cota; se muestrean cada 0,25 cm.
+    for (const l of d.lineas.filter(x => (x.grosor || 0) >= 1.5)) for (let s = 0; s + 1 < l.puntos.length; s++) {
+      const [p, q] = [l.puntos[s], l.puntos[s + 1]], pasos = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 0.25));
+      for (let u = 0; u <= pasos; u++) {
+        const x = p[0] + (q[0] - p[0]) * u / pasos, y = p[1] + (q[1] - p[1]) * u / pasos;
+        for (const c of cajas) assert.ok(!(x > c.x0 && x < c.x1 && y > c.y0 && y < c.y1), `${donde}: un rayo cruza «${c.t}»`);
+        assert.ok(y > cota.de[1] + 0.5, `${donde}: un rayo baja hasta la cota de f`);
+      }
+    }
+    for (const c of cajas) assert.ok(c.x0 >= v.x0 && c.x1 <= v.x1 && c.y0 >= v.y0 && c.y1 <= v.y1, `${donde}: «${c.t}» se sale del marco`);
+  }
+  assert.equal(casos, 20);
+});
