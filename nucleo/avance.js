@@ -157,6 +157,11 @@
     // (`tres-conjuntos`), no tiene a dónde ir (una operación con tres conjuntos y una zona): sus casos no se tocan.
     if (mesaRetirada(est, { marca: 'mesaParesCJ', unidad: 'aritmetica.conjuntos', de: 'pares-orden', a: 'juego-cartesiano',
       valores: v => { const de1a4 = x => Math.max(1, Math.min(4, Math.round(+x) || 1)); return { p: de1a4(v.a), b: de1a4(v.b) }; } })) cambio = true;
+    // 23 dic 2026 (etapa 19, tanda 2): en Inducción, dos retos de mesa conservan su posición y hoy piden otra cosa: el 4.º
+    // de «espira-sombra-3d» (era dejar el flujo a la mitad; hoy, igual de grande y negativo) y el 3.º de «espira-gira» (era
+    // lograr 0,15 Wb; hoy, 45° con el campo al máximo). Los logros se guardan por posición: quien logró el de antes
+    // aparecería con el de hoy logrado. Ese logro, y la ayuda vista, salen de la lista y quedan en `retosAntes`.
+    if (retoCambiado(est, { marca: 'retosIE19', unidad: 'fisica.induccion-electromagnetica', retos: { 'espira-sombra-3d': [3], 'espira-gira': [2] } })) cambio = true;
     if (juegosCambiados(est)) cambio = true;
     return cambio;
   }
@@ -911,6 +916,23 @@
       }
     }
     for (const c of casos) { c.mesa = a; c.valores = valores(c.valores || {}); }
+    return true;
+  }
+  // Retos de mesa que cambiaron de contenido sin cambiar de posición (`retos`: mesa → posiciones). Lo logrado y lo visto con
+  // ayuda se guardan por posición (lab.logradas y lab.ayudas), así que lo de antes contaría para un reto que el alumno no
+  // ha hecho. Una sola vez (marca): saca esas posiciones y las deja en lab.retosAntes, para que nada se borre.
+  function retoCambiado(est, { marca, unidad, retos }) {
+    if (est[marca] >= 1) return false;
+    est[marca] = 1;
+    const lab = est.teoria && est.teoria[unidad] && est.teoria[unidad].lab;
+    for (const [mesa, cuales] of Object.entries(lab ? retos : {})) {
+      const l = lab.logradas && lab.logradas[mesa], ay = lab.ayudas && lab.ayudas[mesa], antes = { logradas: [], ayudas: {} };
+      for (const k of cuales) {
+        if (Array.isArray(l) && l.includes(k)) { l.splice(l.indexOf(k), 1); antes.logradas.push(k); }
+        if (ay && typeof ay === 'object' && ay[k] !== undefined) { antes.ayudas[k] = ay[k]; delete ay[k]; }
+      }
+      if (antes.logradas.length || Object.keys(antes.ayudas).length) (lab.retosAntes = lab.retosAntes || {})[mesa] = antes;
+    }
     return true;
   }
   // Regla general (22 dic 2026) para los juegos de las ideas en el laboratorio. El juego de una idea es una mesa con el id
