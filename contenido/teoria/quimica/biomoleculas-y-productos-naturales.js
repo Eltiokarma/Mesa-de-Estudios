@@ -847,7 +847,7 @@
     lee: {
       tarjetas: [
         { titulo: 'Química de las plantas', texto: 'Las plantas fabrican miles de sustancias: la cafeína del café, el rojo del achiote, el morado del maíz de la chicha morada. A estas sustancias se las llama productos naturales.' },
-        { titulo: 'Familias por estructura', texto: 'Los químicos no las agrupan por la planta de donde salen. Las agrupan por un rasgo de su estructura, que puede ser un átomo, un grupo o una forma que se repite en toda la familia.' },
+        { titulo: 'Familias por estructura', texto: 'Los químicos no las agrupan por la planta de donde salen. Las agrupan por un rasgo de su estructura, que puede ser un átomo, un grupo o una forma que se repite en toda la familia. Una de esas formas es el anillo aromático, como el del benceno.' },
         { titulo: 'Dobles alternados', texto: 'En una cadena de dobles alternados, los enlaces van doble, simple, doble, simple. En el dibujo, cada doble enlace se ve como dos rayas entre dos átomos.' },
         { titulo: 'Luz y color', texto: 'La luz visible tiene longitudes de onda λ de 400 a 700 nm. Si una sustancia absorbe una parte de esa luz, el resto llega al ojo y la vemos de color. La luz de menos de 400 nm es ultravioleta y no la vemos.' },
       ],
