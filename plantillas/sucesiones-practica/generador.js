@@ -393,7 +393,7 @@
     const a = [a1]; while (a.length < k + 1) a.push(p * a[a.length - 1] + q);
     if (new Set(a).size < a.length) return null;
     return {
-      enunciado: ['Una sucesión cumple aₙ₊₁ = ', p < 0 ? `(${neg(p)})` : `${p}`, 'aₙ', q < 0 ? ` − ${-q}` : ` + ${q}`, ', con ', TA(1), ` = ${neg(a1)}.`],
+      enunciado: ['Una sucesión cumple aₙ₊₁ = ', neg(p), 'aₙ', q < 0 ? ` − ${-q}` : ` + ${q}`, ', con ', TA(1), ` = ${neg(a1)}.`],
       pregunta: ['¿Cuánto vale ', TA(k), '?'],
       datos: [D.rec, 'aₙ₊₁ es el término que sigue a aₙ'], correcta: Fr(a[k - 1]),
       errores: [

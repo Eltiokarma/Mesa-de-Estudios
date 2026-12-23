@@ -122,7 +122,7 @@
   const PIEZA = id => Kit.piezas[id];
   const lienzoDe = datos => { const g = PIEZA('ejes').geometria(datos); return { X: g.X, Y: g.Y, aX: invLineal(g.X, datos.x.min, datos.x.max), aY: invLineal(g.Y, datos.y.min, datos.y.max) }; };
   const ejes = (xmax, ymin, ymax, extra) => {
-    const sp = ymax - ymin, paso = sp > 60 ? 20 : sp > 25 ? 10 : sp > 10 ? 5 : sp > 4 ? 1 : 0.5;
+    const sp = ymax - ymin, paso = sp > 600 ? 200 : sp > 60 ? 20 : sp > 25 ? 10 : sp > 10 ? 5 : sp > 4 ? 1 : 0.5;
     return Object.assign({
       x: { min: 0, max: xmax, paso: xmax > 30 ? 10 : xmax > 12 ? 2 : 1, nombre: 'n', decimales: 0 },
       y: { min: Math.floor(ymin / paso) * paso, max: Math.ceil(ymax / paso) * paso, paso, nombre: 'aₙ', decimales: paso < 1 ? 1 : 0, color: 'o' },
@@ -1411,13 +1411,13 @@
       noCoincide: 'Revisemos: cuando n es muy grande, los números sueltos casi no cuentan. Divide arriba y abajo entre n.',
     },
     mira: {
-      datos: ejes(21, 0, 6, {
+      datos: ejes(21, 0, 7, {
         puntos: puntosDe(PRED, 20).map(p => Object.assign(p, { desde: 0 })),
         // «L = 5» va a la izquierda y «a menos de 0,5» sobre el borde de arriba de la banda: en el centro de la banda los dos
         // rótulos se encimaban con la línea punteada (lector en frío, 23 dic).
         curvas: [{ puntos: [[0, 5], [21, 5]], color: 'f', discontinua: true, rotulo: 'L = 5', en: [0.6, 5], desde: 2 },
-          { puntos: [[15, 5.5], [21, 5.5]], color: 'f', rotulo: 'a menos de 0,5', en: [21, 5.6], desde: 3 }],
-        areas: [banda(5, 0.5, 15, 21, '', 3)],
+          { puntos: [[16.5, 5.5], [21, 5.5]], color: 'f', rotulo: 'a menos de 0,5', en: [21, 6.12], desde: 3 }],
+        areas: [banda(5, 0.5, 16.5, 21, '', 3)],
         alt: 'aₙ = (5n + 1)/(n + 2): crece, no pasa de 5, y desde n = 17 queda a menos de 0,5 de 5',
       }),
       voz: 'Con n grande, mandan 5n y n.',
@@ -1750,7 +1750,7 @@
     regla: {
       texto: 'En una recurrencia aₙ₊₁ = αaₙ + β, el valor fijo L cumple L = αL + β, o sea L = β/(1 − α). Lo que falta para L se multiplica por α en cada paso; si α está entre −1 y 1, se achica y los términos se acercan a L.',
       ecuacion: [L, ' = ', { frac: ['β', ['1 − ', al]] }, SEP, an('n + 1'), ' − ', L, ' = ', al, '(', an('n'), ' − ', L, ')'],
-      condicion: 'α está entre −1 y 1. Con α igual a 1 o más, o igual a −1 o menos, los términos no se acercan a L, salvo que empiecen en L.',
+      condicion: 'α está entre −1 y 1. Con α mayor que 1, o igual a −1 o menos, los términos no se acercan a L, salvo que empiecen en L. Con α = 1 no hay valor fijo: cada paso suma β.',
       voz: 'El valor fijo cumple la misma regla.',
     },
     resuelve: { generar(s) { const r = azar(s + 900); return resuelto(caso([casoTerminos, casoFijo, casoFibo, casoBeta][s % 4], r, true)); } },
@@ -2050,7 +2050,7 @@
       // Antes de responder, el eje llega a n = 9: con 64, cuatro puntos quedaban perdidos en un eje vacío (lector, 23 dic).
       const datos = con => ejesS(con ? 64 : 9, con ? 5 : 3, {
         puntos: (con ? marcas : [1, 2, 4, 8]).map(m => ({ x: m, y: H[m - 1], color: 'f', rotulo: con && m >= 16 ? f(H[m - 1], 1) : undefined })),
-        curvas: con ? [{ puntos: [[0, 2], [64, 2]], color: 'o', discontinua: true, rotulo: 'geométrica: 2' }] : [],
+        curvas: con ? [{ puntos: [[0, 2], [64, 2]], color: 'f', discontinua: true, rotulo: 'geométrica: 2' }] : [],
         alt: con ? 'Sumas de la armónica en n = 1, 2, 4, …, 64: siguen subiendo y pasan de 4' : 'Sumas de la armónica hasta n = 8',
       });
       return {
@@ -2110,7 +2110,7 @@
     consigna: 'Cada grupo naranja es un término de la suma. Cambia n, desarma el objeto y gíralo.',
     controles: [
       { id: 'caso', etiqueta: 'Objeto', opciones: [{ valor: 'cubos', texto: 'Cubos' }, { valor: 'capas', texto: 'Capas' }, { valor: 'mitades', texto: 'Mitades' }, { valor: 'reparto', texto: 'Queso' }, { valor: 'adorno', texto: 'Adorno' }] },
-      { id: 'n', etiqueta: 'n', color: 'c-i', min: 2, max: 5, paso: 1, inicio: 3, decimales: 0 },
+      { id: 'n', etiqueta: 'n', min: 2, max: 5, paso: 1, inicio: 3, decimales: 0 },
       { id: 's', etiqueta: 'Desarmar', min: 0, max: 1, paso: 0.02, inicio: 0, decimales: 2, auto: { velocidad: 0.14, modo: 'rebota' } },
     ],
     dibujo: v => ({ datos: esc3(v).datos, estado: {} }),
@@ -2119,10 +2119,10 @@
       return [Sn(String(e.n)), ` = ${S3().sumandos(e)} = ${S3().fr(e.suma)}${fin}`];
     },
     invitaciones: [
-      { texto: 'Extiende los cubos por completo hasta formar un piso cuadrado de lado 10.',
+      { texto: 'Extiende todos los cubos hasta formar un cuadrado de lado 10.',
         logrado: v => v.caso === 'cubos' && esc3(v).lado === 10 && v.s >= 0.96,
-        bien: '1 + 8 + 27 + 64 = 100 cubitos, y el piso tiene 10 · 10 = 100.',
-        pista: 'El lado del piso aparece en verde. Pausa y lleva «Desarmar» hasta 1.' },
+        bien: '1 + 8 + 27 + 64 = 100 cubitos, y el cuadrado tiene 10 · 10 = 100.',
+        pista: 'El lado del cuadrado aparece en verde. Pausa y lleva «Desarmar» hasta 1.' },
       { texto: 'En «Capas», consigue que la última capa tenga 61 cubitos.',
         logrado: v => v.caso === 'capas' && esc3(v).terminos[v.n - 1][0] === 61,
         bien: 'Al cubo de 125 cubitos le quitas el de 64 y queda esa capa: 61.',
@@ -2164,11 +2164,11 @@
     ],
     dibujo: val => {
       const S = SUC_BANDA[val.s], N = desdeN(S, val.e);
-      const ps = Array.from({ length: 30 }, (_, k) => ({ x: k + 1, y: S.a(k + 1), color: k + 1 >= N ? 'f' : 'o' }));
+      const ps = Array.from({ length: 30 }, (_, k) => ({ x: k + 1, y: S.a(k + 1), color: 'o' }));
       return { datos: ejes(31, S.y0, S.y1, {
         puntos: ps,
         areas: [{ puntos: [[0, S.L - val.e], [31, S.L - val.e], [31, S.L + val.e], [0, S.L + val.e]], color: 'f', cerrada: true }],
-        curvas: [{ puntos: [[0, S.L], [31, S.L]], color: 'f', discontinua: true }, ...(N <= 30 ? [{ puntos: [[N, S.y0], [N, S.y1]], color: 'f', discontinua: true, rotulo: `n = ${N}`, en: [N, S.y0] }] : [])],
+        curvas: [{ puntos: [[0, S.L], [31, S.L]], color: 'f', discontinua: true }, ...(N <= 30 ? [{ puntos: [[N, S.y0], [N, S.y1]], color: 'f', discontinua: true, rotulo: `n = ${N}`, en: [N > 17 ? N - 0.7 : N + 0.7, S.y0] }] : [])],
         alt: `Treinta términos de aₙ = ${val.s} y la banda de ancho ${f(val.e)} alrededor de ${f(S.L)}`,
       }), estado: {} };
     },
@@ -2200,7 +2200,7 @@
     consigna: 'Elige a₁ y arrastra S₂ = a₁ + a₁r para cambiar la razón. ¿Para qué razones las sumas se detienen en una altura?',
     controles: [
       { id: 'a1', etiqueta: 'a₁', color: 'c-o', min: 1, max: 3, paso: 1, inicio: 2, decimales: 0 },
-      { id: 'r', etiqueta: 'r', min: -1.2, max: 1.2, paso: 0.1, inicio: 0.5, decimales: 1 },
+      { id: 'r', etiqueta: 'r', color: 'c-i', min: -1.2, max: 1.2, paso: 0.1, inicio: 0.5, decimales: 1 },
     ],
     dibujo: val => {
       let acc = 0;
@@ -2247,7 +2247,7 @@
     consigna: 'Arrastra el primer término y el sexto: la diferencia d sale de los dos. Mira los seis términos y su suma.',
     controles: [
       { id: 'a1', etiqueta: 'a₁', color: 'c-o', min: 0, max: 5, paso: 1, inicio: 2, decimales: 0 },
-      { id: 'd', etiqueta: 'd', min: -2, max: 2, paso: 1, inicio: 1, decimales: 0 },
+      { id: 'd', etiqueta: 'd', color: 'c-i', min: -2, max: 2, paso: 1, inicio: 1, decimales: 0 },
     ],
     dibujo: val => {
       const ps = [1, 2, 3, 4, 5, 6].map(m => ({ x: m, y: val.a1 + (m - 1) * val.d, color: 'o' }));
@@ -2356,7 +2356,7 @@
       ejemplos: ['Su término de lugar 5 es 1/5.', 'Su cuarta suma parcial es 25/12.', 'No es geométrica: 1/2 ÷ 1 no es igual a 1/3 ÷ 1/2.'] },
   ];
   const HISTORIA = {
-    texto: 'Las series infinitas resultaron muy útiles para calcular, pero sumar infinitos términos con las reglas de las sumas finitas podía llevar a errores. En su Curso de análisis de 1821, Cauchy impulsó estudiar la convergencia de forma explícita. La pregunta que queda es qué significa sumar infinitos términos: se mira la sucesión de sumas parciales y su límite.',
+    texto: 'Cauchy fue el primero en estudiar con rigor las condiciones para que una serie infinita converja. Su Curso de análisis, de 1821, lo escribió para los estudiantes de la Escuela Politécnica. La pregunta que queda es qué significa sumar infinitos términos: se mira la sucesión de sumas parciales y su límite.',
     pregunta: '¿Se puede sumar algo que nunca termina?',
     fuente: { titulo: 'O’Connor y Robertson, Augustin-Louis Cauchy — MacTutor', url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Cauchy/' },
   };

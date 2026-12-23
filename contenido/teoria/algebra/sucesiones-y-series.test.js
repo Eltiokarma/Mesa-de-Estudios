@@ -321,3 +321,35 @@ test('figuras: rótulos que no se enciman (límite), leyenda en la regla de la s
   assert.ok(ideaC('recurrencia').lee.tarjetas[0].dibujo, 'el tanque se dibuja');
   assert.ok(ideaC('limite').lee.tarjetas[0].dibujo.datos.curvas.some(c => c.rotulo === 'pared'));
 });
+
+// ---------- Segunda auditoría (23 dic 2026): lo que encontró el auditor independiente ----------
+test('segunda auditoría: la banda del límite empieza donde los puntos ya están adentro y su rótulo va entre dos líneas de la cuadrícula', () => {
+  const m = ideaC('limite').mira.datos, a = n => (5 * n + 1) / (n + 2);
+  const x0 = m.areas[0].puntos[0][0];
+  assert.ok(Math.abs(5 - a(Math.ceil(x0))) < 0.5 && Math.abs(5 - a(Math.floor(x0))) >= 0.5, `la banda empieza en ${x0}`);
+  const r = m.curvas.find(c => c.rotulo === 'a menos de 0,5');
+  assert.ok(r.en[1] > 6 && m.y.max >= 7, 'el rótulo va sobre la línea de 6, con sitio hasta la de 7');
+});
+test('segunda auditoría: los ejes con cientos de unidades no dibujan decenas de líneas', () => {
+  const d = ideaC('recurrencia').juega.dibujo({ a1: 1000, b: 400 }).datos;
+  assert.ok((d.y.max - d.y.min) / d.y.paso <= 12, `la cuadrícula tiene ${(d.y.max - d.y.min) / d.y.paso} líneas`);
+});
+test('segunda auditoría: con α = 1 la regla de la recurrencia no habla de un valor fijo que no existe', () => {
+  assert.match(ideaC('recurrencia').regla.condicion, /Con α = 1 no hay valor fijo/);
+  assert.doesNotMatch(ideaC('recurrencia').regla.condicion, /igual a 1 o más/);
+});
+test('segunda auditoría: las mesas usan los colores de la teoría (n en tinta, r y d turquesa, términos naranja)', () => {
+  const mesa = id => def.laboratorio.find(m => m.id === id), ctl = (m, id) => mesa(m).controles.find(c => c.id === id);
+  assert.equal(ctl('sumas-3d', 'n').color, undefined);
+  assert.equal(ctl('razon', 'r').color, 'c-i');
+  assert.equal(ctl('aritmetica', 'd').color, 'c-i');
+  for (const e of [0.05, 0.2, 1]) assert.ok(mesa('banda').dibujo({ s: '3 − 2/n', e }).datos.puntos.every(p => p.color === 'o'), 'los términos no cambian de color al entrar en la banda');
+  const rev = ideaC('serie-geometrica').predice.revelar.datos;
+  assert.ok(rev.curvas.every(c => c.color !== 'o'), 'la suma de la geométrica no va en el naranja de los términos');
+});
+test('segunda auditoría: el reto de los cubos no usa palabras que enlazan a otro glosario; la historia dice lo de su fuente', () => {
+  const r = def.laboratorio.find(m => m.id === 'sumas-3d').invitaciones[0];
+  assert.doesNotMatch(`${r.texto} ${r.bien} ${r.pista}`, /\bpiso\b|\bcompleto\b/);
+  assert.match(def.historia.texto, /Cauchy fue el primero en estudiar con rigor/);
+  assert.match(def.historia.fuente.url, /mathshistory\.st-andrews\.ac\.uk\/Biographies\/Cauchy/);
+});
