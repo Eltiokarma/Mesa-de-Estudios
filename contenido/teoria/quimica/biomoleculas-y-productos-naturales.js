@@ -495,12 +495,14 @@
     actividad: 'alargar una cadena de aminoácidos y comparar cuántos bloques, enlaces y aguas hay.',
     temas: ['Aminoácidos y proteínas'],
     pieza: 'quim-molecula',
-    // Lee: contexto, bloques y plegado. No dice qué hace el calor con la cadena (eso se predice con el huevo).
+    // Lee: contexto, bloques y plegado. No dice qué hace el calor con la cadena (eso se predice con el huevo). Cierre del
+    // 23 dic (lector en frío): tampoco dice qué sostiene la forma ni cuál unión es fuerte y cuál débil; antes lo decían la
+    // tarjeta 3, los dos datos y la voz de la Predice, y la dejaban servida. Eso lo cuenta «Mira».
     lee: {
       tarjetas: [
         { titulo: 'Proteínas en tu plato', texto: 'La quinua, el huevo, el queso y el cuy tienen muchas proteínas. Una proteína es una molécula muy larga, con decenas o cientos de piezas unidas en fila.' },
         { titulo: 'Bloques y enlaces', texto: 'Las piezas de una proteína se llaman aminoácidos, y una cadena corta de ellos es un péptido. Entre dos aminoácidos vecinos hay un enlace peptídico: en el juego es la línea verde entre dos bloques.' },
-        { titulo: 'La cadena se pliega', texto: 'Una proteína larga no queda estirada, sino plegada en una forma propia. La sostienen atracciones débiles entre partes de la cadena que quedan cerca. En los dibujos van con línea punteada.' },
+        { titulo: 'La cadena se pliega', texto: 'Una proteína larga no queda estirada, sino plegada en una forma propia, y de esa forma depende lo que hace. En los dibujos, una línea punteada une dos partes de la cadena que quedaron cerca al plegarse.' },
       ],
     },
     juega: {
@@ -519,8 +521,8 @@
     },
     predice: {
       pregunta: 'Al cocinar un huevo, la clara pasa de transparente a blanca y sus proteínas pierden la forma que tenían. ¿Qué pasa con sus enlaces peptídicos?',
-      datos: ['Línea verde: enlace peptídico, una unión fuerte entre dos aminoácidos', 'Línea punteada: atracción débil entre partes de la cadena que quedan cerca'],
-      voz: 'Separa la forma de la cadena misma.',
+      datos: ['Línea verde: enlace peptídico entre dos aminoácidos', 'Línea punteada: dos partes de la cadena que quedan cerca en la proteína plegada'],
+      voz: 'Piensa qué le hace el calor a la proteína.',
       opciones: [
         { id: 'c', texto: 'Siguen enteros: solo cambia el plegado', correcta: true },
         { id: 'rompe', texto: 'Se rompen: quedan aminoácidos sueltos', error: 'BMH1', siFuera: 'Es cierto que el calor cambia la proteína. Pero solo vence las atracciones débiles; para cortar enlaces peptídicos hace falta agua, con ácido o con una enzima.' },
@@ -542,7 +544,7 @@
       })(),
       voz: 'Comparemos plegar, desplegar y cortar.',
       pasos: [
-        { estado: { corte: 1 }, texto: 'La proteína está plegada. Las atracciones débiles, punteadas, sostienen su forma.', ecuacion: ['5 enlaces peptídicos'] },
+        { estado: { corte: 1 }, texto: 'La proteína está plegada. Lo que sostiene su forma son atracciones débiles entre partes de la cadena, las punteadas. Los enlaces peptídicos, en verde, son uniones mucho más fuertes.', ecuacion: ['5 enlaces peptídicos'] },
         { estado: { corte: 2 }, texto: 'Cuando la proteína pierde su forma, se dice que se desnaturaliza: se van las atracciones punteadas y la cadena se abre. Los enlaces verdes siguen todos.', ecuacion: ['5 enlaces peptídicos'] },
         { estado: { corte: 3 }, texto: 'Al hidrolizarse entra un agua por cada enlace y lo corta. Quedan los aminoácidos sueltos.', ecuacion: ['5 enlaces + 5 H₂O → 6 aminoácidos'] },
       ],
@@ -550,7 +552,7 @@
     regla: {
       texto: 'En una cadena abierta hay un enlace peptídico menos que aminoácidos, y cada enlace soltó un agua al formarse. Con varias cadenas, se resta uno por cada una. Desnaturalizar cambia la forma y no corta enlaces. Hidrolizar los corta, y entra un agua por cada enlace cortado.',
       ecuacion: ['enlaces = ', nV, ' − cadenas', '   ·   ', MV, ' = ', { llave: ['suma'], nota: 'los aminoácidos' }, ' − ', { llave: ['18 · enlaces'], nota: 'aguas que salen', color: 'c-h' }],
-      condicion: 'las cadenas son abiertas y se cuentan los aminoácidos de todas juntas. Las uniones entre dos cadenas, como las de azufre de la insulina, no son enlaces peptídicos y no entran en la cuenta.',
+      condicion: 'las cadenas son abiertas y se cuentan los aminoácidos de todas juntas. Las uniones entre dos cadenas, que pueden ser de átomos de azufre, no son enlaces peptídicos y no entran en la cuenta.',
       voz: 'La forma y la cadena son dos preguntas distintas.',
     },
     mundo: {

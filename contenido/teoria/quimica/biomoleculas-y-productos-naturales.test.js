@@ -195,3 +195,11 @@ test('vitaminas: título y pregunta anuncian solubilidad y energía; Mira y la r
   assert.doesNotMatch(i.titulo + i.pregunta, /carbonos|OH|polar/);   // no dicen qué decide: eso es la Predice
   assert.match(plano(i.mira.pasos[i.mira.pasos.length - 1].texto), /^Además/); assert.match(plano(i.regla.texto), /Además, ninguna vitamina/);
 });
+test('proteínas: ni «Lee» ni los datos ni la voz de la Predice dicen qué unión es fuerte y cuál débil', () => {
+  const p = idea(PE).predice, antes = plano([idea(PE).lee, idea(PE).juega.consigna, idea(PE).juega.mision.texto, p.pregunta, p.datos, p.voz]);
+  assert.doesNotMatch(antes, /débil|fuerte|sostien|forma de la cadena misma/i);
+  assert.deepEqual(p.opciones.map(o => o.id), ['c', 'rompe', 'agua']);   // mismos ids y mismo sentido: sin mudanza
+  assert.match(plano(p.opciones[0].texto), /^Siguen enteros/);
+  assert.match(plano(idea(PE).mira.pasos[0].texto), /débiles.*fuertes/);   // «Mira» sí lo explica
+  assert.doesNotMatch(plano(idea(PE).regla.condicion), /insulina/);
+});
