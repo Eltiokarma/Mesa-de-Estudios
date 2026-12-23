@@ -1,0 +1,269 @@
+{
+ "descripcion": "Casos de plantillas/textos-filosoficos-y-cientificos (etapa 19, 23 dic; uno por cada texto del banco, seis por idea). La entrada (tipo e ítem) la da el generador con esa semilla; la respuesta esperada se escribió aparte, leyendo cada texto del banco con su pregunta: la única alternativa defendible, no la marca del generador.",
+ "casos": [
+  {
+   "semilla": "caso-16",
+   "idea": "texto-cientifico",
+   "entrada": {
+    "tipo": "observado-examen",
+    "item": "heladas"
+   },
+   "esperado": {
+    "texto": "Que en estos inviernos hubo más noches de helada que antes."
+   }
+  },
+  {
+   "semilla": "caso-56",
+   "idea": "texto-cientifico",
+   "entrada": {
+    "tipo": "observado",
+    "item": "colibries"
+   },
+   "esperado": {
+    "texto": "Que de mañana hubo más visitas."
+   }
+  },
+  {
+   "semilla": "caso-12",
+   "idea": "texto-cientifico",
+   "entrada": {
+    "tipo": "observado-examen",
+    "item": "puquio"
+   },
+   "esperado": {
+    "texto": "Que dio menos agua; si fue por la tala, no se sabe."
+   }
+  },
+  {
+   "semilla": "caso-76",
+   "idea": "texto-cientifico",
+   "entrada": {
+    "tipo": "observado-examen",
+    "item": "fibra"
+   },
+   "esperado": {
+    "texto": "Que en la segunda esquila hubo más fibra por alpaca."
+   }
+  },
+  {
+   "semilla": "caso-0",
+   "idea": "texto-cientifico",
+   "entrada": {
+    "tipo": "observado-examen",
+    "item": "maiz"
+   },
+   "esperado": {
+    "texto": "Que quizá la lluvia llegó en el mejor momento."
+   }
+  },
+  {
+   "semilla": "caso-32",
+   "idea": "texto-cientifico",
+   "entrada": {
+    "tipo": "observado-examen",
+    "item": "sapos"
+   },
+   "esperado": {
+    "texto": "Que el agua turbia aleja a los sapos de la orilla."
+   }
+  },
+  {
+   "semilla": "caso-45",
+   "idea": "metodo",
+   "entrada": {
+    "tipo": "comparar",
+    "item": "tutoria"
+   },
+   "esperado": {
+    "texto": "Que los que fueron a la tutoría subieron sus notas."
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "idea": "metodo",
+   "entrada": {
+    "tipo": "comparar",
+    "item": "compost"
+   },
+   "esperado": {
+    "texto": "Que el compost hizo pesar más a esas lechugas."
+   }
+  },
+  {
+   "semilla": "caso-13",
+   "idea": "metodo",
+   "entrada": {
+    "tipo": "comparar",
+    "item": "desayuno"
+   },
+   "esperado": {
+    "texto": "Que cambie una sola cosa a la vez."
+   }
+  },
+  {
+   "semilla": "caso-21",
+   "idea": "metodo",
+   "entrada": {
+    "tipo": "comparar-examen",
+    "item": "lentes"
+   },
+   "esperado": {
+    "texto": "Que los lentes ayudaron a subir sus notas."
+   }
+  },
+  {
+   "semilla": "caso-9",
+   "idea": "metodo",
+   "entrada": {
+    "tipo": "comparar-examen",
+    "item": "cancha"
+   },
+   "esperado": {
+    "texto": "Que hay menos robos allí; la causa no se sabe."
+   }
+  },
+  {
+   "semilla": "caso-17",
+   "idea": "metodo",
+   "entrada": {
+    "tipo": "comparar",
+    "item": "frijoles"
+   },
+   "esperado": {
+    "texto": "Que las macetas de lluvia y del caño tengan la misma luz."
+   }
+  },
+  {
+   "semilla": "caso-2",
+   "idea": "texto-filosofico",
+   "entrada": {
+    "tipo": "sentido",
+    "item": "pobre"
+   },
+   "esperado": {
+    "texto": "Que es pobre, aunque tenga mucho dinero."
+   }
+  },
+  {
+   "semilla": "caso-18",
+   "idea": "texto-filosofico",
+   "entrada": {
+    "tipo": "sentido",
+    "item": "vecino"
+   },
+   "esperado": {
+    "texto": "A quien protege lo que comparte con otros."
+   }
+  },
+  {
+   "semilla": "caso-10",
+   "idea": "texto-filosofico",
+   "entrada": {
+    "tipo": "sentido-examen",
+    "item": "fiesta"
+   },
+   "esperado": {
+    "texto": "Que es una fiesta: celebran algo que les importa."
+   }
+  },
+  {
+   "semilla": "caso-26",
+   "idea": "texto-filosofico",
+   "entrada": {
+    "tipo": "sentido-examen",
+    "item": "campeon"
+   },
+   "esperado": {
+    "texto": "A quien se supera a sí mismo."
+   }
+  },
+  {
+   "semilla": "caso-42",
+   "idea": "texto-filosofico",
+   "entrada": {
+    "tipo": "sentido-examen",
+    "item": "regalo"
+   },
+   "esperado": {
+    "texto": "Que el niño le hizo un regalo a su vecina."
+   }
+  },
+  {
+   "semilla": "caso-6",
+   "idea": "texto-filosofico",
+   "entrada": {
+    "tipo": "sentido-examen",
+    "item": "justo"
+   },
+   "esperado": {
+    "texto": "No se puede llamar injusto: cada uno recibe lo que necesita."
+   }
+  },
+  {
+   "semilla": "caso-11",
+   "idea": "contraejemplo",
+   "entrada": {
+    "tipo": "prueba",
+    "item": "papa"
+   },
+   "esperado": {
+    "texto": "Una de Juli que salió aguada en la olla."
+   }
+  },
+  {
+   "semilla": "caso-7",
+   "idea": "contraejemplo",
+   "entrada": {
+    "tipo": "prueba-examen",
+    "item": "tarde"
+   },
+   "esperado": {
+    "texto": "Que Ana desmiente a la tutora."
+   }
+  },
+  {
+   "semilla": "caso-15",
+   "idea": "contraejemplo",
+   "entrada": {
+    "tipo": "prueba-examen",
+    "item": "perro"
+   },
+   "esperado": {
+    "texto": "Un perro viejo que ladra mucho."
+   }
+  },
+  {
+   "semilla": "caso-3",
+   "idea": "contraejemplo",
+   "entrada": {
+    "tipo": "prueba",
+    "item": "horno"
+   },
+   "esperado": {
+    "texto": "Que esa taza queda fuera de la regla."
+   }
+  },
+  {
+   "semilla": "caso-43",
+   "idea": "contraejemplo",
+   "entrada": {
+    "tipo": "prueba",
+    "item": "cerro"
+   },
+   "esperado": {
+    "texto": "Una tarde nublada en el cerro seguida de un día sin lluvia."
+   }
+  },
+  {
+   "semilla": "caso-67",
+   "idea": "contraejemplo",
+   "entrada": {
+    "tipo": "prueba-examen",
+    "item": "ajedrez"
+   },
+   "esperado": {
+    "texto": "No se puede usar en contra: Iván no juega."
+   }
+  }
+ ]
+}
