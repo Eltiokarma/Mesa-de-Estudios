@@ -150,3 +150,25 @@ test('los títulos de las ideas no contestan su Predice', () => {
   assert.doesNotMatch(idea(AZ).titulo + idea(AZ).pregunta, /suelta|agua/i);
   assert.doesNotMatch(idea(PE).titulo, /cortar|desplegar|romp/i);
 });
+// Segunda auditoría (23 dic): valencias en el juego de la grasa. Antes de unirse, cada pieza está entera.
+test('grasas, juego: antes de unirse hay OH y HOOC; unidas, O–C(=O) y un agua por éster', () => {
+  const D = idea(GR).juega.dibujo, rot = d => d.datos.atomos.map(a => a.t), cuenta = (l, x) => l.filter(y => y === x).length;
+  const antes = rot(D({ k: 'palmitico', t: 0 })), despues = D({ k: 'palmitico', t: 6 });
+  assert.equal(cuenta(antes, 'OH'), 3); assert.equal(cuenta(antes, 'HOOC'), 3); assert.equal(cuenta(antes, 'O'), 0);
+  assert.equal(cuenta(rot(despues), 'OH') + cuenta(rot(despues), 'HOOC'), 0); assert.equal(cuenta(rot(despues), 'O'), 6);
+  assert.equal(despues.datos.enlaces.filter(e => e.color === 'd').length, 3); assert.equal(despues.datos.textos.filter(x => x.t === '+ H₂O').length, 3);
+  // A medias: las unidas ya son éster y la que falta sigue entera.
+  const medio = D({ k: 'oleico', t: 3.5 }), r = rot(medio), verdes = medio.datos.enlaces.filter(e => e.color === 'd').length;
+  assert.equal(cuenta(r, 'OH'), 3 - verdes); assert.equal(cuenta(r, 'HOOC'), 3 - verdes);
+});
+// Segunda auditoría (23 dic): la quinina es 6-metoxiquinolina con la cadena en el carbono 4. Cada átomo del anillo doble
+// cumple su valencia (C, 4; N, 3) y los dos sustituyentes salen de los carbonos 4 y 6.
+test('quinina de «En el mundo»: valencias y posiciones de los sustituyentes', () => {
+  const d = idea(NA).mundo.figura.datos, grado = {}, vec = {};
+  for (const e of d.enlaces) for (const [x, y] of [[e.a, e.b], [e.b, e.a]]) { grado[x] = (grado[x] || 0) + e.orden; (vec[x] = vec[x] || []).push(y); }
+  for (const a of d.atomos.filter(x => x.t !== '…')) assert.equal(grado[a.id] + (a.t === 'CH' ? 1 : 0), a.t === 'N' ? 3 : 4, a.id);
+  const N = d.atomos.find(a => a.t === 'N').id, sust = d.atomos.filter(a => a.t === '…').map(a => vec[a.id][0]);
+  // Distancia en enlaces desde el N, por el anillo: el carbono 4 queda a 3 y el carbono 6, a 4 (N1–C8a–C4a–C5–C6).
+  const dist = desde => { const q = [[desde, 0]], v = { [desde]: 0 }; while (q.length) { const [x, k] = q.shift(); for (const y of vec[x]) if (v[y] === undefined && d.atomos.find(a => a.id === y).t !== '…') { v[y] = k + 1; q.push([y, k + 1]); } } return v; };
+  assert.deepEqual(sust.map(s => dist(N)[s]).sort(), [3, 4]);
+});

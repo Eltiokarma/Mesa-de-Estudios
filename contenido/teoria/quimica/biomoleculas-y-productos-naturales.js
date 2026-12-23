@@ -143,7 +143,8 @@
   // n − 1 aguas · Se reserva: cortar una cadena con agua (xilosa) · Debe verse: un agua bajo cada enlace.
   const GLU = MP.AZUCAR.glucosa.M, AGUA = MP.AGUA, XIL = MP.AZUCAR.xilosa.M;
   const masaPoli = n => MP.masaCadena(GLU, n);
-  const azucarViva = val => mol(cadenaViva(Array(Math.round(val.n)).fill('Glc'), val.t));
+  // Escala 32 (segunda auditoría, 23 dic): con seis bloques a 36 la cadena tocaba los dos bordes del dibujo en el celular.
+  const azucarViva = val => mol(Object.assign(cadenaViva(Array(Math.round(val.n)).fill('Glc'), val.t), { escala: 32 }));
   // La Predice (segunda auditoría, 23 dic): cortar una cadena, que ni «Lee», ni el juego ni las mesas muestran. Antes: seis
   // xilosas en fila. Después: dos trozos de tres, con el agua que entró en el corte. Las masas se recalculan en la prueba.
   const seisXil = cortada => {
@@ -318,10 +319,16 @@
     for (let i = 0; i < 3; i++) {
       const q = qU(s, i), dx = 1.0 * (1 - suave(q / TOCA));
       for (const a of g.atomos) if (a.id === `c${i}` || a.id === `k${i}` || a.id === `d${i}`) a.x += dx;
-      if (q < TOCA - 1e-9) g.enlaces = g.enlaces.filter(e => !(e.a === `o${i}` && e.b === `c${i}`));
-      else g.textos.push({ x: 5.3 + 0.6 * suave((q - TOCA) / (1 - TOCA)), y: i * FILA, t: '+ H₂O', color: 'h' });
+      // Antes de tocarse, cada pieza está entera (segunda auditoría, 23 dic: se veía un O sin su H y un C con tres
+      // enlaces): el glicerol con su OH y el ácido como HOOC–cadena. Al unirse, el OH del ácido y el H del glicerol
+      // se van en el agua y queda O–C(=O).
+      if (q < TOCA - 1e-9) {
+        g.enlaces = g.enlaces.filter(e => !(e.a === `o${i}` && e.b === `c${i}`) && !(e.a === `c${i}` && e.b === `d${i}`));
+        g.atomos = g.atomos.filter(a => a.id !== `d${i}`);
+        for (const a of g.atomos) { if (a.id === `o${i}`) { a.t = 'OH'; a.x = 1.25; } if (a.id === `c${i}`) a.t = 'HOOC'; }
+      } else g.textos.push({ x: 5.3 + 0.6 * suave((q - TOCA) / (1 - TOCA)), y: i * FILA, t: '+ H₂O', color: 'h' });
     }
-    g.textos.push({ x: 5.9, y: 0, t: '', hasta: -1 }, { x: 2.6, y: 2 * FILA + 0.9, t: '', hasta: -1 });
+    g.textos.push({ x: 5.9, y: 0, t: '', hasta: -1 }, { x: 2.6, y: 2 * FILA + 0.9, t: '', hasta: -1 }, { x: 2.3, y: -1.1, t: '', hasta: -1 });
     return mol(Object.assign(g, { escala: 32, alto: 240 }));
   }
   const DGlic = `Glicerol, C₃H₈O₃: ${GLIC} u`, DAc = k => MP.DGraso(MP.GRASO[k]);
@@ -452,7 +459,7 @@
     enlaces.push(ex({ a: 'p0', b: 'p5', discontinuo: true }), ex({ a: 'p1', b: 'p4', discontinuo: true }));
     return { atomos, enlaces, textos: [] };
   }
-  const peptidoVivo = val => mol(cadenaViva(SEC.slice(0, Math.round(val.n)), val.t, { paso: 1.5 }));
+  const peptidoVivo = val => mol(Object.assign(cadenaViva(SEC.slice(0, Math.round(val.n)), val.t, { paso: 1.5 }), { escala: 32 }));
   const mAA = sec => sec.map(k => `${AA[k]} u`), DAA = sec => sec.map(k => `${k}: ${AA[k]} u`).join('; ');
   const EJEMPLOS_PEP = [
     ej(1, 'Dos aminoácidos', 'Una glicina (Gly) se une con una alanina (Ala). ¿Cuántas moléculas de agua salen?', [D.enlPep], ['Entre dos aminoácidos hay un solo enlace peptídico, y al formarse sale un agua.'], 'Sale 1 molécula de agua.', filaDe(['Gly', 'Ala'])),
@@ -778,7 +785,11 @@
     const toda = r => r.atomos.length === d.atomos.length;
     const nombres = (d.resaltos || []).filter(r => r.texto && !toda(r)).map(r => {
       const as = d.atomos.filter(q => r.atomos.includes(q.id)), mx = as.reduce((x, q) => x + q.x, 0) / as.length - cx, my = as.reduce((x, q) => x + q.y, 0) / as.length - cy, L = Math.hypot(mx, my) || 1;
-      return { x: cx + mx / L * (lejos + 1.1), y: cy + my / L * (lejos + 1.1), t: r.texto, color: r.color, peso: 700 };
+      // El rótulo se centra en su punto: hacia los lados se aleja además medio ancho (unos 0,26 por letra), para que
+      // no caiga sobre el marco del rasgo cuando el giro lo deja a la izquierda o a la derecha.
+      const medio = 0.26 * r.texto.length / 2, k = Math.cos(a), s = Math.sin(a), ux = (mx * k - my * s) / L;
+      const dx = ux * medio * k, dy = -ux * medio * s;   // medio ancho en la dirección del rasgo ya girado, escrito antes del giro
+      return { x: cx + mx / L * (lejos + 1.1) + dx, y: cy + my / L * (lejos + 1.1) + dy, t: r.texto, color: r.color, peso: 700 };
     });
     const resaltos = (d.resaltos || []).filter(r => !toda(r)).map(r => Object.assign({}, r, { texto: undefined }));
     return { datos: Object.assign({}, d, { atomos: d.atomos.map(rot), textos: [...(d.textos || []), ...nombres].map(rot), resaltos, escala: Math.min(d.escala, 32), alto: 250 }), estado: {} };
@@ -787,11 +798,12 @@
   function anilloQuinina() {
     const R = 1.1, h = R * Math.sqrt(3) / 2, at = [], en = [];
     const izq = [[0, -R], [h, -R / 2], [h, R / 2], [0, R], [-h, R / 2], [-h, -R / 2]], der = [[2 * h, -R], [3 * h, -R / 2], [3 * h, R / 2], [2 * h, R]];
-    izq.forEach(([x, y], i) => at.push({ id: `a${i}`, t: i === 1 || i === 2 ? 'C' : i === 4 ? 'C' : 'CH', x, y }));
+    // El sustituyente del anillo sin N va en el carbono 6 de la quinolina (a5: a0 es el 5, vecino del carbono compartido a1).
+    izq.forEach(([x, y], i) => at.push({ id: `a${i}`, t: i === 1 || i === 2 ? 'C' : i === 5 ? 'C' : 'CH', x, y }));
     der.forEach(([x, y], i) => at.push({ id: `b${i}`, t: ['C', 'CH', 'CH', 'N'][i], x, y }));
     const P = [['a0', 'a1', 1], ['a1', 'a2', 2], ['a2', 'a3', 1], ['a3', 'a4', 2], ['a4', 'a5', 1], ['a5', 'a0', 2], ['a1', 'b0', 1], ['b0', 'b1', 2], ['b1', 'b2', 1], ['b2', 'b3', 2], ['b3', 'a2', 1]];
     for (const [a, b, o] of P) en.push({ a, b, orden: o });
-    at.push({ id: 'z', t: '…', x: 2 * h, y: -R - 1.05 }, { id: 'y', t: '…', x: -h - 0.95, y: R / 2 + 0.55 }); en.push({ a: 'b0', b: 'z', orden: 1 }, { a: 'a4', b: 'y', orden: 1 });
+    at.push({ id: 'z', t: '…', x: 2 * h, y: -R - 1.05 }, { id: 'y', t: '…', x: -h - 0.95, y: -R / 2 - 0.55 }); en.push({ a: 'b0', b: 'z', orden: 1 }, { a: 'a5', b: 'y', orden: 1 });
     return mol({ atomos: at, enlaces: en, escala: 36, alto: 200, resaltos: [{ atomos: ['b3'], texto: 'N en un anillo' }], textos: [] });
   }
   const sinMarca = k => { const x = RASGO[k].fig(); return { datos: Object.assign({}, x.datos, { resaltos: [], escala: 32, alto: 170 }), estado: {} }; };
