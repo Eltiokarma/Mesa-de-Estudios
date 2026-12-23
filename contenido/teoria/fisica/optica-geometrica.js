@@ -696,7 +696,7 @@
   const enunTotal = q => (q.tipo === 0 ? [`La luz va de un medio de índice ${nPal(q.n1)} hacia ${afuera(q.n2)}. ¿Cuál es su ángulo crítico?`]
     : q.tipo === 1 ? [`La luz que va de un material hacia ${afuera(q.n2)} tiene un ángulo crítico de ${q.c}°. ¿Cuál es el índice del material?`]
       : [`Un foco está a ${f(q.h)} m de profundidad en un estanque con un líquido de índice ${nPal(q.n)}. ¿Cuál es el radio del círculo por donde sale la luz al aire?`]);
-  const datosTotal = q => [D.critico, ...(q.n2 === 1 ? [D.aire] : []), ...datosSen(q.c), ...(q.tipo === 2 ? [D.tan37, 'tan 45° = 1'] : [])];
+  const datosTotal = q => [D.critico, ...(q.tipo === 2 || q.n2 === 1 ? [D.aire] : []), ...datosSen(q.c), ...(q.tipo === 2 ? [D.tan37, 'tan 45° = 1'] : [])];
   const nFmt2 = x => (Math.abs(x - 5 / 3) < 1e-9 ? '5/3 ≈ 1,67' : Math.abs(x - Math.SQRT2) < 1e-9 ? '√2 ≈ 1,41' : Math.abs(x - 2 / Math.sqrt(3)) < 1e-9 ? '2/√3 ≈ 1,15' : Math.abs(x - 20 / 9) < 1e-9 ? '20/9 ≈ 2,22' : f(x, 2));
 
   const totalIdea = {
