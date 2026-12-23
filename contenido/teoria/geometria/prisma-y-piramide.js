@@ -906,6 +906,9 @@
       puntos: [...S.puntos, pt('O', O, { sinPunto: true }), pt('M', M, { sinPunto: true })], solidos: [S.solido], regiones: regs, segmentos: segs,
     };
   }
+  // La carpa de la Predice es baja (8 m de lado y 3 m de alto): vista desde más arriba, la base se abre y el rótulo de r
+  // no queda tachado por el lado de adelante (segunda auditoría, 23 dic).
+  const TD3B = { giro: -22, alza: 32 };
   const L3 = 6;
   const VISTA3 = vistaDe([[-1.2, -1.6, 1.2], [1.2, -1.6, 1.2], [1.2, -1.6, -1.2], [-1.2, -1.6, -1.2], [0, 1.6, 0]], { giro: -22, alza: 16 }, 0.5, 0.3);
   const ap3 = h => Math.hypot(h, L3 / 2);
@@ -1077,7 +1080,7 @@
       'En el patio del museo del Louvre, en París, se levanta una pirámide de vidrio diseñada por el arquitecto Ieoh Ming Pei. Se inauguró en 1989 y es una pirámide regular de base cuadrada.',
       'Su base mide unos 35 m de lado y su altura, unos 21,6 m. Los paneles de vidrio cubren las cuatro caras: para pedirlos, lo que importa es la apotema de cada cara.',
     ],
-    figura: fig(pirFig(35, 21.6, { esc: 0.07, lado: '35 m', h: dI('21,6 m'), r: '17,5 m', ap: dO('Ap'), alt: 'La pirámide del Louvre: base cuadrada de 35 m de lado y 21,6 m de altura, con la apotema de una cara.' })),
+    figura: fig(pirFig(35, 21.6, { esc: 0.07, tresD: TD3B, lado: '35 m', h: dI('21,6 m'), r: '17,5 m', ap: dO('Ap'), alt: 'La pirámide del Louvre: base cuadrada de 35 m de lado y 21,6 m de altura, con la apotema de una cara.' })),
     pregunta: {
       texto: '¿Cuánto mide, más o menos, la apotema de cada cara de la pirámide del Louvre?',
       opciones: [
@@ -1135,13 +1138,13 @@
         { id: 'piso', texto: '144 m²', error: 'GE-PP2', siFuera: 'Sumaste el piso de 64 m². La lona cubre solo las cuatro caras del techo.' },
       ],
       dibujo: fig(pirFig(8, 3, { esc: 0.34, lado: '8 m', h: dI('3 m'), alt: 'Una carpa con techo de pirámide regular de base cuadrada de 8 m de lado y 3 m de altura.' })),
-      revelar: fig(pirFig(8, 3, { esc: 0.34, lado: '8 m', h: dI('3 m'), r: '4 m', ap: dO('Ap = 5 m'), cara: true, alt: 'La misma pirámide con la apotema de 5 m sobre una cara sombreada.' })),
+      revelar: fig(pirFig(8, 3, { esc: 0.34, lado: '8 m', h: dI('3 m'), r: '4 m', tresD: TD3B, ap: dO('Ap = 5 m'), cara: true, alt: 'La misma pirámide con la apotema de 5 m sobre una cara sombreada.' })),
       coincide: 'Coincide: la apotema mide 5 m, cada cara 8 · 5 ÷ 2 = 20 m², y son 4. En total, 80 m².',
       noCoincide: 'Revisemos: cada cara sube por la apotema, √(3² + 4²) = 5 m. Cuatro caras de 20 m²: 80 m².',
     },
     mira: {
       pieza: GF,
-      datos: pirFig(8, 3, { esc: 0.34, lado: '8 m', h: dI('3 m'), r: '4 m', ap: dO('Ap'), cara: true, pasos: { r: 1, ap: 2, cara: 3 }, alt: 'La pirámide de la carpa: la altura, la apotema de la base, la apotema y una cara sombreada.' }),
+      datos: pirFig(8, 3, { esc: 0.34, lado: '8 m', h: dI('3 m'), r: '4 m', tresD: TD3B, ap: dO('Ap'), cara: true, pasos: { r: 1, ap: 2, cara: 3 }, alt: 'La pirámide de la carpa: la altura, la apotema de la base, la apotema y una cara sombreada.' }),
       voz: 'Primero el triángulo de adentro; después, las caras.',
       pasos: [
         { estado: { corte: 0 }, texto: 'La altura de 3 m está adentro de la carpa. Ninguna cara sube por ella.' },
@@ -1767,7 +1770,7 @@
     const y = h => -2.6 + h * s, Pt = P0.map((p, i) => [p[0], y(hs[i]), p[2]]), m = (hs[0] + hs[1] + hs[2]) / 3;
     const S = cuerpo([...P0, ...Pt], 'S'), segs = [], regs = [{ puntos: Pt, opacidad: 0.18 }];
     if (o.base) segs.push({ de: 'S0', a: 'S1', grosor: 'fino', texto: tx(o.base[0]) }, { de: 'S0', a: 'S2', grosor: 'fino', texto: tx(o.base[1]) });
-    (o.rot || []).forEach((t, i) => { if (t != null) segs.push({ de: 'S' + i, a: 'S' + (i + 3), color: 'i', grosor: 'variable', texto: tx(t), lado: i === 0 ? -1 : 1 }); });
+    (o.rot || []).forEach((t, i) => { if (t != null) segs.push({ de: 'S' + i, a: 'S' + (i + 3), color: 'i', grosor: 'variable', texto: tx(t), lado: 1 }); });
     if (o.m !== undefined) segs.push({ de: 'G', a: 'Gt', color: 'i', grosor: 'variable', discontinua: true, texto: tx(o.m) || undefined, lado: 1 });
     if (o.recto) regs.push({ puntos: P0.map(p => [p[0], y(m), p[2]]), color: 'i', opacidad: 0.14 });
     return {
