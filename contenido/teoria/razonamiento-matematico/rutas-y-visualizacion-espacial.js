@@ -497,7 +497,7 @@
   const nRuta = val => indiceRuta(val) + 1;
   const fact3 = (a, b, c) => { const F = n => (n <= 1 ? 1 : n * F(n - 1)); return F(a + b + c) / (F(a) * F(b) * F(c)); };
   // La lista y la fórmula de la regla tienen que decir lo mismo en toda la mesa (si no, la mesa no se arma).
-  for (let a = 1; a <= 3; a++) for (let b = 1; b <= 2; b++) for (let c = 1; c <= 2; c++) {
+  for (let a = 1; a <= 4; a++) for (let b = 1; b <= 3; b++) for (let c = 1; c <= 2; c++) {
     if (rutasDe(a, b, c).length !== fact3(a, b, c)) throw new Error(`rutas de ${a} × ${b} × ${c}: la lista no da la fórmula`);
   }
   function datosCaja3d(val) {
@@ -514,9 +514,11 @@
   const mesaCaja3d = {
     id: 'caja-que-gira', titulo: 'La caja que gira', pieza: 'rm-cubitos-3d',
     consigna: 'Gira la caja con el dedo y sigue la ruta de A a B. Cambia la ruta y las medidas de la caja.',
+    // Medidas hasta 4 × 3 × 2 (22 dic 2026): las mismas de «La caja que se estira», la mesa plana que salió; así los
+    // casos guardados allá se mudan aquí sin recortarse (nucleo/avance.js, mesaCajaRutasRM).
     controles: [
-      { id: 'a', etiqueta: 'Ancho', color: 'c-o', min: 1, max: 3, paso: 1, inicio: 1, decimales: 0 },
-      { id: 'b', etiqueta: 'Alto', color: 'c-o', min: 1, max: 2, paso: 1, inicio: 1, decimales: 0 },
+      { id: 'a', etiqueta: 'Ancho', color: 'c-o', min: 1, max: 4, paso: 1, inicio: 1, decimales: 0 },
+      { id: 'b', etiqueta: 'Alto', color: 'c-o', min: 1, max: 3, paso: 1, inicio: 1, decimales: 0 },
       { id: 'c', etiqueta: 'Fondo', color: 'c-o', min: 1, max: 2, paso: 1, inicio: 1, decimales: 0 },
       { id: 'k', etiqueta: 'Ruta', color: 'c-o', min: 1, max: 12, paso: 1, inicio: 1, decimales: 0 },
     ],
@@ -530,12 +532,12 @@
         pista: 'Caja 1 × 1 × 1: cambia la ruta hasta leer «fondo, arriba, derecha».' },
       { texto: 'Arma una caja con exactamente 30 rutas mínimas.',
         logrado: val => rutasLista(val).length === 30,
-        bien: 'Cinco pasos: 2 a la derecha, 2 arriba y 1 al fondo. 5! / (2! · 2!) = 30.',
+        bien: 'Con 2, 2 y 1: 5! / (2! · 2!) = 30. También con 4, 1 y 1.',
         pista: 'Prueba con dos medidas iguales a 2.' },
       { texto: 'Busca una ruta que suba hasta arriba antes de dar otro paso.',
-        logrado: val => val.b === 2 && rutaDe(val).startsWith('zz'),
+        logrado: val => val.b >= 2 && rutaDe(val).startsWith('z'.repeat(val.b)),
         bien: 'Toda la subida primero: después solo queda moverse por el techo.',
-        pista: 'Pon el alto en 2 y recorre las rutas hasta ver dos «arriba» al inicio.' },
+        pista: 'Con alto 2, ancho 1 y fondo 1, busca la ruta que empieza con dos «arriba».' },
       { texto: 'Guarda dos rutas distintas de la misma caja.',
         logrado: (val, guardados) => guardados.some(x => guardados.some(y => x.a === y.a && x.b === y.b && x.c === y.c && rutaDe(x) !== rutaDe(y))),
         bien: 'Los mismos pasos en otro orden: cada ruta es una permutación.',
