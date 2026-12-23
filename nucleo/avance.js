@@ -167,6 +167,9 @@
   const entre = (v, a, b, si) => { const n = v === undefined || v === null || v === '' ? NaN : +v; return Number.isFinite(n) ? Math.max(a, Math.min(b, n)) : si; };
   // Lo mismo, llevado además al paso del control nuevo (cuando el paso de antes no cae en la grilla de hoy).
   const enPaso = (v, a, b, p, si) => Math.round((a + Math.round((entre(v, a, b, si) - a) / p) * p) * 1e6) / 1e6;
+  // ¿El caso se guardó con una versión de la unidad anterior a `hoy`? (cada caso lleva la versión de su unidad; sin ella es de antes).
+  const versionMenor = (x, hoy) => { const a = String(x || '0').split('.').map(Number), b = hoy.split('.').map(Number);
+    for (let k = 0; k < 3; k++) if ((a[k] || 0) !== (b[k] || 0)) return (a[k] || 0) < (b[k] || 0); return false; };
   const JUEGOS_CAMBIADOS = {
     'aritmetica.estadistica': {
       graficos: v => (v.p !== undefined ? null : { mesa: 'cuatro-barras', valores: { f0: entre(v.c, 2, 14, 8), f1: 5, f2: 3, f3: 4 } }),   // las cuatro barras de antes
@@ -280,13 +283,63 @@
       // El pie D partía la base de 8 en m y 8 − m; hoy la base mide 7: D queda en la misma proporción (el punto medio sigue en el medio).
       cevianas: v => (v.d !== undefined ? null : { d: enPaso(7 * entre(v.m, 1, 7, 2) / 8, 0.5, 6.5, 0.5, 2) }),
     },
+    // Etapa 19, tanda 2 (23 dic 2026): cuatro unidades más. Cada regla dice qué conserva.
+    'fisica.optica-geometrica': {
+      // El mismo rayo y el mismo material; el láser ya no apunta por la normal (0°): pasa a 10°, lo más cerca.
+      snell: v => (v.a < 10 ? { a: 10, m: ['agua', 'vidrio', 'diamante'].includes(v.m) ? v.m : 'agua' } : null),
+      // La luz salía del vidrio (1,5) o del diamante (2,42); hoy sale del agua (4/3). Se conserva el rayo que sale al aire: el
+      // mismo θ₂, al medio grado más cercano. Si no salía (reflexión total), queda en 48°, casi rasante: hoy el juego no pasa de ahí.
+      'reflexion-total': v => { if (v.m === undefined) return null; const s = (v.m === 'diamante' ? 2.42 : 1.5) * Math.sin(entre(v.a, 0, 40, 20) * Math.PI / 180);
+        return { a: s >= 1 ? 48 : enPaso(Math.asin(0.75 * s) * 180 / Math.PI, 0, 48, 0.5, 20) }; },
+      // El espejo era de f = 8 cm y hoy es de f = 10 cm, con el mismo control: el caso de antes se reconoce por la versión con
+      // que se guardó. La vela queda a la misma distancia medida en focos (dₒ · 10/8): la imagen sale del mismo tipo y con
+      // el mismo aumento (36 cm daría 45 y queda en 40, el tope).
+      'espejo-concavo': (v, mesa, c) => (!versionMenor(c && c.version, '0.2.0') || (c && c.valoresAntes !== undefined) ? null : { d: enPaso(1.25 * entre(v.d, 12, 36, 24), 14, 40, 1, 32) }),
+      // La misma lente de f = 10 cm; la vela llega hoy hasta 35 cm: la de 40 queda en 35.
+      'lente-delgada': v => (v.d > 35 ? { d: 35 } : null),
+    },
+    'geometria.prisma-y-piramide': {
+      // El prisma que se inclinaba es hoy el juego de la idea «prisma oblicuo», con el mismo ángulo θ (allá no cambia la
+      // arista; aquí no cambiaba la altura). El juego de esta idea es ahora una caja recta: el caso se muda a aquel.
+      prisma: v => (v.base !== undefined || v.th === undefined ? null : { mesa: 'juego-prisma-oblicuo', valores: { th: enPaso(v.th, 30, 90, 15, 60) } }),
+      // La misma pirámide de lado 4 y altura 6: el lado menor b lo deja el corte a 6b/4 de la punta (al entero más cercano).
+      'tronco-de-piramide': v => (v.h1 !== undefined ? null : { h1: enPaso(1.5 * entre(v.b, 1, 3.5, 2), 1, 6, 1, 4) }),
+      // La idea salió; su juego (la razón k de alturas) es, tal cual, la mesa «Escala al cubo»: el caso se muda a ella.
+      'semejanza-de-solidos': v => (v.t === undefined ? null : { mesa: 'escala', valores: { t: enPaso(v.t, 0.25, 1, 0.25, 0.75) } }),
+    },
+    'fisica.induccion-electromagnetica': {
+      // El imán que se acercaba es hoy un campo que sube: el polo N es el campo que entra y el S, el que sale, con la corriente
+      // que se opone al aumento (lo que mostraba la espira). El imán que se aleja o quieto no tiene par: abre como empieza el juego.
+      lenz: v => (v.campo !== undefined ? null : v.mueve !== 'acerca' ? { campo: 'entra', corr: 'horaria' }
+        : v.polo === 'S' ? { campo: 'sale', corr: 'horaria' } : { campo: 'entra', corr: 'antihoraria' }),
+      // Los mismos giros por segundo y el mismo instante: la onda va por el mismo punto. El pico ya no se elige (sale de las
+      // vueltas de alambre y hoy es de pocos voltios): N abre como empieza el juego.
+      generador: v => (v.N !== undefined ? null : { N: 200, fr: enPaso(v.fr, 1, 4, 1, 1), t: enPaso(v.t, 0, 1, 0.01, 0) }),
+      // El primario llega hoy a 400 vueltas y el secundario a 800. Con Np = 500 se conserva la razón Ns/Np (el mismo voltaje
+      // de salida, o el más cercano); un secundario de 900 o 1000 queda en 800.
+      transformador: v => { if (!(v.np > 400 || v.ns > 800)) return null; const np = enPaso(v.np, 100, 400, 100, 200);
+        return { np, ns: enPaso(entre(v.ns, 100, 1000, 400) * np / entre(v.np, 100, 500, 200), 100, 800, 100, 400) }; },
+    },
+    'geometria.solidos-de-revolucion': {
+      // El tronco de cilindro (radio 1,5) valía lo que un cilindro recto con la generatriz media: esa altura, en la misma
+      // proporción con el radio de hoy (4 cm), al entero más cercano.
+      cilindro: v => (v.h !== undefined ? null : { h: enPaso((entre(v.g1, 1, 3, 1.5) + entre(v.g2, 3, 4, 3.5)) / 2 * 4 / 1.5, 4, 12, 1, 6) }),
+      // El mismo ángulo del sector, 360° · r/g, al múltiplo de 30° más cercano.
+      desarrollo: v => (v.th !== undefined ? null : { th: enPaso(360 * entre(v.r, 1, 4, 3) / entre(v.g, 5, 8, 5), 30, 330, 30, 150) }),
+      // La esfera dentro de su cilindro (radio R) no tiene par en la pelota que se corta: abre como empieza el juego.
+      esfera: v => (v.d !== undefined ? null : { d: 1 }),
+      // La franja medía siempre 2 de alto y su área (20π) no dependía de dónde estaba: hoy es la rodaja de grosor 2.
+      'zona-y-casquete': v => (v.h !== undefined ? null : { h: 2 }),
+      // La misma distancia de G al eje; las medias (1,5; 2,5; 3,5) pasan al entero de arriba.
+      pappus: v => (v.d === undefined || Number.isInteger(v.d) ? null : { d: enPaso(v.d, 1, 7, 1, 2) }),
+    },
   };
   function juegosCambiados(est) {
     let cambio = false;
     for (const c of Array.isArray(est.coleccion) ? est.coleccion : []) {
       const de = c && JUEGOS_CAMBIADOS[c.unidad], idea = de && String(c.mesa || '').replace(/^juego-/, '');
       if (!de || !Object.prototype.hasOwnProperty.call(de, idea) || !c.valores || typeof c.valores !== 'object') continue;
-      const w = de[idea](c.valores, c.mesa);
+      const w = de[idea](c.valores, c.mesa, c);
       if (!w) continue;
       if (c.valoresAntes === undefined) c.valoresAntes = c.valores;
       // Si el juego nuevo no puede mostrar el caso y una mesa libre sí, el caso se muda a esa mesa.
