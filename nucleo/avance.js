@@ -144,6 +144,49 @@
     // allá: queda guardado sin mostrarse.
     if (mesaRetirada(est, { marca: 'mesaClaveTD', unidad: 'razonamiento-verbal.textos-discontinuos', de: 'clave', a: 'eje-libre',
       valores: v => ({ min: +v.min || 0, j: 88 }), retos: { 0: 0, 1: 4 } })) cambio = true;
+    if (juegosCambiados(est)) cambio = true;
+    return cambio;
+  }
+  // 23 dic 2026: juegos de una idea que siguen con su id pero con otros controles (la unidad se rehízo). Un caso guardado
+  // con los controles viejos dejaba de verse, o abría con un valor que ya no existe. Aquí cada idea dice cómo se lee un
+  // caso viejo en el juego nuevo (el más parecido que existe); devuelve null si el caso ya es del juego nuevo. Los
+  // valores de antes quedan en `valoresAntes`: nada se borra. No lleva marca: aplicarla otra vez no cambia nada.
+  const entre = (v, a, b, si) => { const n = v === undefined || v === null || v === '' ? NaN : +v; return Number.isFinite(n) ? Math.max(a, Math.min(b, n)) : si; };
+  const JUEGOS_CAMBIADOS = {
+    'aritmetica.estadistica': {
+      graficos: v => (v.p !== undefined ? null : { c: entre(v.c, 2, 14, 8), p: 5 }),   // «a pie» era 5, fijo
+      centrales: v => (v.orden !== undefined ? null : { u: entre(v.u, 1, 20, 5), orden: 'no' }),
+      dispersion: v => (v.b !== undefined ? null : { a: entre(v.a, 0, 8, 6), b: entre(v.a, 0, 8, 6) / 2 }),   // los de adentro estaban a la mitad
+    },
+    'algebra.exponenciales-y-logaritmos': {
+      // El punto rotulado era (b; 1). La base 1/2 salió: (1/2; 1) en ella es (1/2; −1) en base 2.
+      logaritmica: v => (v.y !== undefined ? null : v.b === '1/2' ? { b: '2', y: -1 } : { b: v.b === '3' ? '3' : '2', y: 1 }),
+    },
+    'aritmetica.analisis-combinatorio': {
+      variaciones: v => { const w = { n: entre(v.n, 4, 7, 4), r: entre(v.r, 1, 4, 2) }; return w.n === v.n && w.r === v.r ? null : w; },
+      circular: v => (v.orden !== undefined ? null : { orden: 'BCD', g: 1 }),   // la misma ronda, girada
+      repeticion: v => (v.a !== undefined ? null
+        : Object.assign({ num: 'no' }, { ANA: { a: 2, l: 1 }, OSO: { a: 2, l: 1 }, CASA: { a: 2, l: 1 }, PAPA: { a: 2, l: 2 }, LOLA: { a: 1, l: 2 } }[v.p] || { a: 1, l: 1 })),
+      combinaciones: v => { const w = { n: entre(v.n, 4, 6, 4), r: entre(v.r, 1, 4, 2) }; return w.n === v.n && w.r === v.r ? null : w; },
+    },
+    'geometria.geometria-analitica': {
+      'distancia-y-division': v => (v.t !== undefined ? null : { t: { '1:1': 4, '1:2': 3, '2:1': 5, '1:3': 2, '3:1': 6 }[v.raz] || 4 }),   // de 8 tramos
+      'pendiente-y-recta': v => (v.bx === undefined || v.bx >= -1 ? null : { bx: -1, by: entre(v.by, -4, 4, 3) }),
+      'distancia-punto-recta': v => (v.q !== undefined ? null : { q: 0 }),   // la perpendicular, que era lo que se guardaba
+      parabola: v => (v.p === undefined || v.p <= 1.5 ? null : { p: 1.5, t: entre(v.t, -4, 4, 2) }),
+      elipse: v => (v.c !== undefined ? null : { c: 3, t: entre(v.t, 0, 330, 30) }),
+    },
+  };
+  function juegosCambiados(est) {
+    let cambio = false;
+    for (const c of Array.isArray(est.coleccion) ? est.coleccion : []) {
+      const de = c && JUEGOS_CAMBIADOS[c.unidad], idea = de && String(c.mesa || '').replace(/^juego-/, '');
+      if (!de || !Object.prototype.hasOwnProperty.call(de, idea) || !c.valores || typeof c.valores !== 'object') continue;
+      const w = de[idea](c.valores);
+      if (!w) continue;
+      if (c.valoresAntes === undefined) c.valoresAntes = c.valores;
+      c.valores = w; cambio = true;
+    }
     return cambio;
   }
   const REHECHAS_E6 = [
@@ -814,5 +857,5 @@
     return true;
   }
 
-  return { NIVELES, MIN_AYUDA, MIN_SOLO, indice, nivel, estudiadas, teoriaCompleta, migrar, juegosGuardados, esCasoDeJuego };
+  return { NIVELES, MIN_AYUDA, MIN_SOLO, indice, nivel, estudiadas, teoriaCompleta, migrar, juegosGuardados, esCasoDeJuego, JUEGOS_CAMBIADOS };
 });

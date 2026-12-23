@@ -58,26 +58,26 @@
     kmax(r) {
       const phi = r.elegir([2.1, 2.2, 2.3, 2.9]), lam = r.elegir([200, 248, 310, 400]), E = HC / lam, K = E - phi;
       return caso(K, [['FE-SIN-PHI', E, 'Esa es la energía del fotón: falta restar la función trabajo.'], ['FE-SUMA', E + phi, 'Sumaste la función trabajo; el electrón la gasta.'],
-        ['FM3', phi, 'Esa es la función trabajo, lo que se paga.'], ['FE-MEDIO', E - phi / 2, 'Restaste solo la mitad de la función trabajo.']], eV, {
+        ['FE-SOLO-PHI', phi, 'Esa es la función trabajo, lo que se paga.'], ['FE-MEDIO', E - phi / 2, 'Restaste solo la mitad de la función trabajo.']], eV, {
         enunciado: [`Luz de ${lam} nm ilumina un metal de φ = ${num(phi)} eV.`], pregunta: ['¿Cuál es la energía cinética máxima de los electrones?'], datos: [D.hc, D.foto, D.foton],
         solucion: [`El fotón trae 1240/${lam} ≈ ${num(E)} eV.`, `Kmáx ≈ ${num(E)} − ${num(phi)} ≈ ${num(K)} eV`], _datos: { lam, phi } });
     },
     'lambda-umbral'(r) {
       const phi = r.elegir([2, 2.48, 3.1, 4, 4.96]), lam = HC / phi;
-      return caso(lam, [['FM3', phi * 1240 / 4, 'Multiplicaste en vez de dividir.'], ['FE-MEDIO', lam / 2, 'Usaste el doble de la función trabajo.'], ['FE-SUMA', lam * 2, 'Usaste la mitad de la función trabajo.'],
+      return caso(lam, [['FE-POR', phi * 1240 / 4, 'Multiplicaste en vez de dividir.'], ['FE-MEDIO', lam / 2, 'Usaste el doble de la función trabajo.'], ['FE-SUMA', lam * 2, 'Usaste la mitad de la función trabajo.'],
         ['FT-EV', phi / HC * 1e6, 'Dividiste al revés.']], nm, {
         enunciado: [`Un metal tiene función trabajo de ${num(phi)} eV.`], pregunta: ['¿Cuál es la mayor longitud de onda que le arranca electrones?'], datos: [D.hc, D.foto, D.foton],
         solucion: ['En el umbral el fotón trae justo φ.', `λ₀ = 1240/${num(phi)} ≈ ${num(lam, 0)} nm`], _datos: { phi } });
     },
     frenado(r) {
       const phi = r.elegir([2.1, 2.3, 2.9, 4.3]), lam = r.elegir([150, 200, 248]), E = HC / lam, K = E - phi, v = x => `${num(x)} V`;
-      return caso(K, [['FE-SIN-PHI', E, 'Usaste la energía del fotón sin restar φ.'], ['FE-SUMA', E + phi, 'Sumaste φ en vez de restarla.'], ['FM3', phi, 'Ese es φ en voltios, no lo que sobra.'], ['FE-MEDIO', K / 2, 'El potencial de frenado es Kmáx entre e, no la mitad.']], v, {
+      return caso(K, [['FE-SIN-PHI', E, 'Usaste la energía del fotón sin restar φ.'], ['FE-SUMA', E + phi, 'Sumaste φ en vez de restarla.'], ['FE-SOLO-PHI', phi, 'Ese es φ en voltios, no lo que sobra.'], ['FE-MEDIO', K / 2, 'El potencial de frenado es Kmáx entre e, no la mitad.']], v, {
         enunciado: [`Luz de ${lam} nm cae sobre un metal de φ = ${num(phi)} eV en una celda.`], pregunta: ['¿Qué potencial de frenado detiene a los electrones más rápidos?'], datos: [D.hc, D.foto, D.frena],
         solucion: [`Kmáx ≈ 1240/${lam} − ${num(phi)} ≈ ${num(K)} eV.`, `e·V₀ = Kmáx, así que V₀ ≈ ${num(K)} V`], _datos: { lam, phi } });
     },
     'energia-foton'(r) {
       const lam = r.elegir([310, 400, 496, 620, 800]), E = HC / lam * EV, j = x => `${cient(x)} J`;
-      return caso(E, [['FT-EV', HC / lam, 'Dejaste la energía en eV como si fueran joules.'], ['FT-SIN-F', HC * lam * EV, 'Multiplicaste hc por λ.'], ['FT-IGUAL', H * 3e8 / lam, 'Usaste la longitud de onda sin pasar a metros.'], ['ES-UNIDAD', E * 1000, 'Te salió mil veces más: revisa los nanómetros.']], j, {
+      return caso(E, [['FT-EV', HC / lam, 'Dejaste la energía en eV como si fueran joules.'], ['FT-SIN-F', HC * lam * EV, 'Multiplicaste hc por λ.'], ['ES-UNIDAD', H * 3e8 / lam, 'Usaste la longitud de onda sin pasar a metros.'], ['ES-UNIDAD', E * 1000, 'Te salió mil veces más: revisa los nanómetros.']], j, {
         enunciado: [`Una luz tiene longitud de onda de ${lam} nm.`], pregunta: ['¿Cuántos joules trae cada fotón?'], datos: [D.hc, D.ev, D.foton],
         solucion: [`En eV: 1240/${lam} ≈ ${num(HC / lam)}.`, `E ≈ ${cient(E)} J`], _datos: { lam } });
     },
@@ -107,7 +107,7 @@
     },
     'paquete-pico'(r) {
       const T = r.elegir([2000, 2900, 4000, 5000, 5800, 6000, 10000]), l = 2.9e6 / T, E = HC / l;
-      return caso(E, [['CN-CELSIUS', HC / (2.9e6 / (T - 273)), 'Usaste °C en la ley de Wien.'], ['CN-POR', T / HC, 'Dividiste la temperatura entre hc.'], ['ES-UNIDAD', HC / T, 'Usaste la temperatura como si fuera la longitud de onda.'], ['FM-CUENTA', E * 2, 'Te salió el doble: revisa hc/λ.']], eV, {
+      return caso(E, [['CN-CELSIUS', HC / (2.9e6 / (T - 273)), 'Usaste °C en la ley de Wien.'], ['FM-CUENTA', T / HC, 'Dividiste la temperatura entre hc.'], ['ES-UNIDAD', HC / T, 'Usaste la temperatura como si fuera la longitud de onda.'], ['FM-CUENTA', E * 2, 'Te salió el doble: revisa hc/λ.']], eV, {
         enunciado: [`Un cuerpo negro está a ${T} K.`], pregunta: ['¿Qué energía tiene un fotón de la longitud de onda de su pico?'], datos: [D.wien, D.hc, D.foton],
         solucion: [`El pico: λmáx ≈ ${num(l, 0)} nm.`, `E = 1240/λmáx ≈ ${num(E)} eV`], _datos: { T } });
     },
@@ -131,19 +131,19 @@
     },
     dilata(r) {
       const [b, bt] = r.elegir([[0.6, '0,6'], [0.8, '0,8'], [0.28, '0,28'], [0.96, '0,96']]), g = 1 / Math.sqrt(1 - b * b), t0 = r.elegir([7, 14, 21, 28, 35, 42]), t = g * t0, a = x => `${num(x)} años`;
-      return caso(t, [['RE-INVERSO', t0 / g, 'Dividiste entre γ: así se acortan las longitudes.'], ['RE-CUADRADO', t0 * g * g, 'Multiplicaste dos veces por γ.'], ['RE-OPINION', t0, 'Ese es el tiempo propio, el de la nave.'], ['FM-CUENTA', t0 * (1 + b), 'γ no se suma a la rapidez; se calcula con la raíz.']], a, {
+      return caso(t, [['RE-INVERSO', t0 / g, 'Dividiste entre γ: así se acortan las longitudes.'], ['RE-CUADRADO', t0 * g * g, 'Multiplicaste dos veces por γ.'], ['RE-SIN-GAMMA', t0, 'Ese es el tiempo propio, el de la nave.'], ['FM-CUENTA', t0 * (1 + b), 'γ no se suma a la rapidez; se calcula con la raíz.']], a, {
         enunciado: [`Una nave viaja a ${bt}c respecto de la Tierra. En su reloj pasan ${t0} años.`], pregunta: ['¿Cuánto pasa para un observador en la Tierra?'], datos: [D.gamma, D.tiempo],
         solucion: [`γ ≈ ${num(g, 3)}.`, `Δt = γ·Δt₀ ≈ ${num(t)} años`], _datos: { b, t0 } });
     },
     contrae(r) {
       const [b, bt] = r.elegir([[0.6, '0,6'], [0.8, '0,8'], [0.28, '0,28'], [0.96, '0,96']]), g = 1 / Math.sqrt(1 - b * b), L0 = r.elegir([25, 50, 75, 100, 125, 250]), L = L0 / g, m = x => `${num(x)} m`;
-      return caso(L, [['RE-INVERSO', L0 * g, 'Multiplicaste por γ: así se alargan los tiempos.'], ['RE-CUADRADO', L0 / (g * g), 'Dividiste dos veces entre γ.'], ['RE-OPINION', L0, 'Ese es el largo propio, el de la nave.'], ['FM-CUENTA', L0 * (1 - b), 'La longitud no baja en la proporción de la rapidez.']], m, {
+      return caso(L, [['RE-INVERSO', L0 * g, 'Multiplicaste por γ: así se alargan los tiempos.'], ['RE-CUADRADO', L0 / (g * g), 'Dividiste dos veces entre γ.'], ['RE-SIN-GAMMA', L0, 'Ese es el largo propio, el de la nave.'], ['FM-CUENTA', L0 * (1 - b), 'La longitud no baja en la proporción de la rapidez.']], m, {
         enunciado: [`Una nave de ${L0} m (medida en reposo) pasa a ${bt}c.`], pregunta: ['¿Qué longitud le mide un observador en tierra?'], datos: [D.gamma, D.largo],
         solucion: [`γ ≈ ${num(g, 3)}.`, `L = L₀/γ ≈ ${num(L)} m`], _datos: { b, L0 } });
     },
     rapidez(r) {
       const [gn, gd, b] = r.elegir([[5, 4, 0.6], [5, 3, 0.8], [25, 24, 0.28], [25, 7, 0.96], [13, 12, 5 / 13], [13, 5, 12 / 13], [17, 8, 15 / 17], [17, 15, 8 / 17]]), g = gn / gd, c = x => `${num(x, 2)}c`;
-      return caso(b, [['RE-INVERSO', 1 / g, 'Tomaste 1/γ como si fuera la rapidez.'], ['RE-CUADRADO', b * b, 'Olvidaste sacar la raíz.'], ['RE-OPINION', g - 1, 'Restaste 1 a γ: eso no es una rapidez.'], ['FM-CUENTA', 1 - 1 / g, 'Restaste 1/γ sin elevar al cuadrado.'], ['FM-CUENTA', (1 + b) / 2, 'Promediaste sin usar la fórmula.']], c, {
+      return caso(b, [['RE-INVERSO', 1 / g, 'Tomaste 1/γ como si fuera la rapidez.'], ['RE-CUADRADO', b * b, 'Olvidaste sacar la raíz.'], ['RE-RESTA', g - 1, 'Restaste 1 a γ: eso no es una rapidez.'], ['FM-CUENTA', 1 - 1 / g, 'Restaste 1/γ sin elevar al cuadrado.'], ['FM-CUENTA', (1 + b) / 2, 'Promediaste sin usar la fórmula.']], c, {
         enunciado: [`Para el laboratorio, un muón en vuelo vive ${gn}/${gd} veces lo que vive en reposo.`], pregunta: ['¿A qué rapidez se mueve?'], datos: [D.gamma, D.tiempo],
         solucion: [`La razón de vidas es γ = ${gn}/${gd}.`, `v/c = √(1 − 1/γ²) ≈ ${num(b)}`], _datos: { gn, gd } });
     },
@@ -155,13 +155,13 @@
     },
     'delta-v'(r) {
       const x = r.elegir([0.1, 0.5, 1, 2, 5]), [m, que, dm] = r.elegir([[ME, 'un electrón', D.me], [MP, 'un protón', D.mp]]), v = HBAR / (2 * m * x * 1e-9), f = t => `${cient(t)} m/s`;
-      return caso(v, [['IN-SIN-2', 2 * v, 'Olvidaste el 2 de ħ/2.'], ['IN-H', v * 2 * Math.PI, 'Usaste h en vez de ħ.'], ['IN-DIRECTA', v * m, 'Ese es Δp: falta dividir entre la masa.'], ['FM-CUENTA', v / 2, 'Te salió la mitad.']], f, {
+      return caso(v, [['IN-SIN-2', 2 * v, 'Olvidaste el 2 de ħ/2.'], ['IN-H', v * 2 * Math.PI, 'Usaste h en vez de ħ.'], ['IN-SIN-MASA', v * m, 'Ese es Δp: falta dividir entre la masa.'], ['FM-CUENTA', v / 2, 'Te salió la mitad.']], f, {
         enunciado: [`Se ubica ${que} con Δx = ${num(x)} nm.`], pregunta: ['¿Cuál es la menor dispersión de su velocidad?'], datos: [D.inc, D.mom, dm],
         solucion: ['Δp mínima y luego se divide entre la masa.', `Δv ≥ ħ/(2mΔx) ≈ ${cient(v)} m/s`], _datos: { x, m } });
     },
     'delta-x'(r) {
       const dv = r.elegir([1000, 5000, 20000, 1e5, 5e5]), [m, que, dm] = r.elegir([[ME, 'un electrón', D.me], [MP, 'un protón', D.mp]]), x = HBAR / (2 * m * dv), f = t => `${cient(t)} m`;
-      return caso(x, [['IN-SIN-2', 2 * x, 'Olvidaste el 2 de ħ/2.'], ['IN-H', x * 2 * Math.PI, 'Usaste h en vez de ħ.'], ['IN-DIRECTA', HBAR / (2 * dv), 'Olvidaste la masa.'], ['FM-CUENTA', x * 10, 'Te salió diez veces más: revisa las potencias de 10.'], ['FM-CUENTA', x / 2, 'Te salió la mitad.']], f, {
+      return caso(x, [['IN-SIN-2', 2 * x, 'Olvidaste el 2 de ħ/2.'], ['IN-H', x * 2 * Math.PI, 'Usaste h en vez de ħ.'], ['IN-SIN-MASA', HBAR / (2 * dv), 'Olvidaste la masa.'], ['FM-CUENTA', x * 10, 'Te salió diez veces más: revisa las potencias de 10.'], ['FM-CUENTA', x / 2, 'Te salió la mitad.']], f, {
         enunciado: [`Se quiere que ${que} tenga Δv no mayor que ${cient(dv)} m/s.`], pregunta: ['¿Cuál es la menor Δx que lo permite?'], datos: [D.inc, D.mom, dm],
         solucion: ['Se despeja Δx con Δp = mΔv.', `Δx ≥ ħ/(2mΔv) ≈ ${cient(x)} m`], _datos: { dv, m } });
     },

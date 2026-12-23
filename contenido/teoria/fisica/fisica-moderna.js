@@ -99,11 +99,13 @@
     solucion: lineas.map(([texto, ecuacion]) => (ecuacion ? { texto, ecuacion } : { texto })), respuesta: [].concat(respuesta) }, extra);
   const paso = (tipo, texto, ecuacion) => (ecuacion ? { tipo, texto, ecuacion } : { tipo, texto });
 
+  const igR = x => (Math.abs(x * 100 - Math.round(x * 100)) < 1e-6 ? '=' : '≈');   // «=» solo si las dos cifras son exactas
+
   // ---------- Idea 1: el efecto fotoeléctrico ----------
   const PHI = 2.3;
   const foto = (f14, brillo, o = {}) => {
     const En = eV(f14), Km = Math.max(0, En - PHI), sale = En > PHI;
-    return { datos: { fotones: 3 * brillo, onda: ondaPx(3e8 / (f14 * 1e14) * 1e9), electrones: sale ? brillo : 0, k: Km / 2.7, colores: { N: 'f' }, rotulos: { foton: `hf = ${f(En, 2)} eV`, placa: 'sodio: φ = 2,3 eV', e: `Kmáx = ${f(Km, 2)} eV`, nota: 'no salen electrones' } }, estado: o.paso ? { paso: o.paso } : {} };
+    return { datos: { fotones: 3 * brillo, onda: ondaPx(3e8 / (f14 * 1e14) * 1e9), electrones: sale ? brillo : 0, k: Km / 2.7, colores: { N: 'f' }, rotulos: { foton: `hf ${igR(En)} ${f(En, 2)} eV`, placa: 'sodio: φ = 2,3 eV', e: `Kmáx ${igR(Km)} ${f(Km, 2)} eV`, nota: 'no salen electrones' } }, estado: o.paso ? { paso: o.paso } : {} };
   };
   const EJ1 = [
     E(1, 'La energía de un fotón', ['Una luz violeta tiene λ = 400 nm. ¿Qué energía trae cada uno de sus fotones?'], [D.foton, D.hc],
@@ -261,7 +263,7 @@
           opciones: opciones(Km, [
             { id: 'suma', valor: En + ph, error: 'FE-SUMA', siFuera: t => v ? `Sumar φ da ${t}; el electrón la gasta para salir.` : `${t} sale de sumar φ; el electrón la gasta para salir.` },
             { id: 'sin', valor: En, error: 'FE-SIN-PHI', siFuera: t => v ? `${t} es toda la energía del fotón; falta pagar φ.` : `${t} frenaría a un electrón con toda la energía del fotón (${f(En, 2)} eV); falta pagar φ.` },
-            { id: 'phi', valor: ph, error: 'FM3', siFuera: t => v ? `${t} es la función trabajo del metal, lo que se paga, no lo que sobra.` : `${t} corresponde a la función trabajo (${f(ph, 1)} eV): lo que se paga, no lo que sobra.` },
+            { id: 'phi', valor: ph, error: 'FE-SOLO-PHI', siFuera: t => v ? `${t} es la función trabajo del metal, lo que se paga, no lo que sobra.` : `${t} corresponde a la función trabajo (${f(ph, 1)} eV): lo que se paga, no lo que sobra.` },
             { id: 'dif', valor: En - ph / 2, error: 'FE-MEDIO', siFuera: t => v ? `${t} resta solo parte de φ.` : `${t} sale de restar solo parte de φ.` },
           ], x => `${f(x, 2)} ${v ? 'eV' : 'V'}`),
           solucion: { texto: v ? 'Energía del fotón menos la función trabajo.' : ['Al fotón se le resta φ. Cada eV se frena con un voltio: ', sub('V', '0'), ` ≈ ${f(Km, 2)} V.`], ecuacion: [K, ` ≈ ${f(En, 2)} − ${f(ph, 1)} ≈ ${f(Km, 2)} eV`] },
@@ -364,7 +366,7 @@
     regla: {
       texto: 'La potencia de la luz es el número de fotones por segundo por la energía de cada uno. La intensidad reparte esa potencia en el área.',
       ecuacion: ['P = ', { llave: [N], nota: 'cuántos', color: 'c-f' }, ' · ', { llave: ['h', fr], nota: 'cada fotón', color: 'c-h' }, '   ·   ', 'I = ', frac('P', 'A')],
-      condicion: 'la luz es de una sola frecuencia y N cuenta fotones por segundo. Con E en eV, se pasa a joules antes de dividir.',
+      condicion: 'la luz es de una sola frecuencia y N cuenta fotones por segundo, con la energía de cada fotón en joules.',
     },
     mundo: {
       hecho: 'El ojo llega a notar un solo fotón',
@@ -446,8 +448,8 @@
     const cs = Tks.map(t => curvaT(t));
     return Object.assign({
       x: { min: 0, max: 3000, paso: 500, nombre: 'λ', unidad: 'nm', decimales: 0 },
-      y: { min: 0, max: 1.2, paso: 0.4, nombre: 'I relativa', decimales: 1 },
-      curvas: [{ puntos: [[400, 0], [400, 1.2]], color: 'tinta', discontinua: true, rotulo: 'visible', en: [720, 1.1] }, { puntos: [[700, 0], [700, 1.2]], color: 'tinta', discontinua: true }].concat(cs.map(c => c.curva)),
+      y: { min: 0, max: 1.6, paso: 0.4, nombre: 'I relativa', decimales: 1 },
+      curvas: [{ puntos: [[400, 0], [400, 1.6]], color: 'tinta', discontinua: true, rotulo: 'visible', en: [720, 1.42] }, { puntos: [[700, 0], [700, 1.6]], color: 'tinta', discontinua: true }].concat(cs.map(c => c.curva)),
       puntos: cs.map(c => c.punto),
     }, extra);
   };
@@ -515,7 +517,7 @@
       leyenda: [{ s: T, t: 'temperatura del cuerpo, en kelvin' }, { s: lmax, t: 'longitud de onda del pico' }, { s: 'λ', t: 'longitud de onda de la luz' }],
       controles: [{ id: 'T', etiqueta: 'T', color: 'c-h', min: 3000, max: 7000, paso: 1000, inicio: 5000, unidad: 'K', decimales: 0, auto: { velocidad: 1000, modo: 'rebota' } }],
       dibujo: val => ({ datos: negro([val.T]), estado: {} }),
-      lectura: val => [lmax, ` = 2,9 × 10⁶ / ${f(val.T, 0)} ≈ ${f(WIEN / val.T, 0)}\u00a0nm`],
+      lectura: val => [lmax, `\u00a0=\u00a02,9\u00a0×\u00a010⁶\u00a0/\u00a0${f(val.T, 0)} ≈\u00a0${f(WIEN / val.T, 0)}\u00a0nm`],
       minimo: 3,
       arrastres: [{ id: 'pico', etiqueta: 'pico de la curva', color: 'c-i',
         donde: val => { const g = EJ().geometria(negro([val.T])); return { x: g.X(WIEN / val.T), y: g.Y(1) }; },
@@ -528,7 +530,7 @@
         { id: 'c', texto: 'En el infrarrojo', correcta: true },
         { id: 'rojo', texto: 'En el rojo visible: se ve rojizo', error: 'CN-ROJO', siFuera: 'El brillo rojizo que vemos es la cola visible. El pico está más allá, en λ larga.' },
         { id: 'uv', texto: 'En el ultravioleta', error: 'CN-UV', siFuera: 'El ultravioleta sería el pico de algo más caliente que el Sol, a más de 7250 K.' },
-        { id: 'nada', texto: 'No emite: no está en llamas', error: 'CN-POR', siFuera: 'Todo cuerpo con temperatura emite. A 1000 K, casi todo en infrarrojo.' },
+        { id: 'nada', texto: 'No emite: no está en llamas', error: 'CN-LLAMA', siFuera: 'Todo cuerpo con temperatura emite. A 1000 K, casi todo en infrarrojo.' },
       ],
       dibujo: { datos: negro([]), estado: {} },
       revelar: { datos: negro([1000]), estado: {} },
@@ -558,7 +560,7 @@
         opciones: [
           { id: 'c', texto: 'Se duplicaría', correcta: true },
           { id: 'mitad', texto: 'Quedaría a la mitad', error: 'CN-POR', siFuera: 'Al revés: temperatura y longitud de onda del pico son inversas.' },
-          { id: 'igual', texto: 'No cambiaría', error: 'CN-UV', siFuera: 'El pico depende de la temperatura; si ella cambia, él también.' },
+          { id: 'igual', texto: 'No cambiaría', error: 'CN-FIJO', siFuera: 'El pico depende de la temperatura; si ella cambia, él también.' },
         ],
         porque: 'El producto del pico por la temperatura es fijo: con la mitad de temperatura, el pico tiene el doble de longitud.',
       },
@@ -910,7 +912,7 @@
       datos: ['El reloj de Nadia está quieto respecto de ella', 'Beto compara ese reloj con los suyos, que están en la estación'],
       opciones: [
         { id: 'c', texto: 'Nada raro: para ella marcha normal', correcta: true },
-        { id: 'lento', texto: 'Que va 1,25 veces más lento', error: 'RE-OPINION', siFuera: 'Ese es el resultado que mide Beto. Nadia está quieta respecto de su reloj.' },
+        { id: 'lento', texto: 'Que va 1,25 veces más lento', error: 'RE-OBSERVADOR', siFuera: 'Ese es el resultado que mide Beto. Nadia está quieta respecto de su reloj.' },
         { id: 'rapido', texto: 'Que va 1,25 veces más rápido', error: 'RE-INVERSO', siFuera: 'Rápido o lento se compara entre observadores. Para ella, su reloj marca el tiempo propio.' },
         { id: 'opinion', texto: 'Depende de cómo quiera verlo', error: 'RE-OPINION', siFuera: 'Cada observador mide algo distinto, pero con reglas fijas: no es cuestión de gusto.' },
       ],
@@ -934,21 +936,21 @@
       condicion: 'los dos observadores se mueven uno respecto del otro en línea recta y con rapidez constante. Δt₀ separa dos sucesos que pasan en el mismo sitio para el reloj, y L₀ es el largo medido donde la regla está quieta.',
     },
     mundo: {
-      hecho: 'Un anillo que alargó la vida del muón',
+      hecho: 'Un anillo pensado para alargar la vida del muón',
       parrafos: [
         'El muón es una partícula parecida al electrón, pero inestable: en reposo vive en promedio 2,2 millonésimas de segundo.',
-        'En el laboratorio CERN, en Suiza, se hizo girar muones muy rápidos en un anillo magnético. Allí su vida media era de unas 64 millonésimas de segundo, unas 29 veces más, tal como predice la relatividad.',
+        'En el laboratorio CERN, en Suiza, se construyó un anillo magnético para hacerlos girar muy rápido. Se diseñó para que, medida desde el laboratorio, su vida media fuera de 64 millonésimas de segundo. Es unas 29 veces más: lo que predice la relatividad a esa rapidez.',
       ],
       pregunta: {
         texto: 'Una partícula vive 3 µs en reposo y pasa con γ = 10. ¿Cuánto vive para el laboratorio?',
         opciones: [
           { id: 'c', texto: '30 µs', correcta: true },
           { id: 'div', texto: '0,3 µs', error: 'RE-INVERSO', siFuera: 'Dividiste entre γ; el laboratorio mide más tiempo que el reloj de la partícula.' },
-          { id: 'suma', texto: '13 µs', error: 'RE-OPINION', siFuera: 'Sumaste 3 y 10; γ multiplica al tiempo propio.' },
+          { id: 'suma', texto: '13 µs', error: 'RE-SUMA', siFuera: 'Sumaste 3 y 10; γ multiplica al tiempo propio.' },
         ],
         porque: 'El tiempo propio es 3 µs y el laboratorio lo mide alargado en γ: 10 por 3 µs.',
       },
-      fuente: 'CERN Courier: «Frank Krienen: a talent for ingenious invention» (64 µs) y «Muon ring could act as a neutrino factory» (2,2 µs).',
+      fuente: 'CERN Courier: «Frank Krienen: a talent for ingenious invention» (64 µs, valor de diseño) y «Muon ring could act as a neutrino factory» (2,2 µs).',
     },
     resuelve: {
       pieza: 'ejes',
@@ -983,7 +985,7 @@
           opciones: opciones(x * g, [
             { id: 'inv', valor: x / g, error: 'RE-INVERSO', siFuera: t => `Así sale ${t}: dividiste entre γ; así se acortan las longitudes, no los tiempos.` },
             { id: 'cuad', valor: x * g * g, error: 'RE-CUADRADO', siFuera: t => `Así sale ${t}: multiplicaste dos veces por γ.` },
-            { id: 'igual', valor: x, error: 'RE-OPINION', siFuera: t => `${t} es el tiempo propio, el que mide Nadia.` },
+            { id: 'igual', valor: x, error: 'RE-SIN-GAMMA', siFuera: t => `${t} es el tiempo propio, el que mide Nadia.` },
           ], v => `${f(v, 2)} min`),
           solucion: { texto: `Con γ ≈ ${gt}, el tiempo se alarga.`, ecuacion: [dt, ` ≈ ${gt} · ${f(x, 0)} ≈ ${f(x * g, 2)} min`] },
         };
@@ -993,7 +995,7 @@
           opciones: opciones(x / g, [
             { id: 'inv', valor: x * g, error: 'RE-INVERSO', siFuera: t => `Así sale ${t}: multiplicaste por γ; así se alargan los tiempos, no las longitudes.` },
             { id: 'cuad', valor: x / (g * g), error: 'RE-CUADRADO', siFuera: t => `Así sale ${t}: dividiste dos veces entre γ.` },
-            { id: 'igual', valor: x, error: 'RE-OPINION', siFuera: t => `${t} es el largo propio, el que mide Nadia.` },
+            { id: 'igual', valor: x, error: 'RE-SIN-GAMMA', siFuera: t => `${t} es el largo propio, el que mide Nadia.` },
           ], v => `${f(v, 2)} m`),
           solucion: { texto: `Con γ ≈ ${gt}, la longitud se acorta.`, ecuacion: ['L ≈ ', frac(f(x, 0), gt), ` ≈ ${f(x / g, 2)} m`] },
         };
@@ -1095,7 +1097,7 @@
         { id: 'ninguno', texto: 'En ninguno, con un buen instrumento', error: 'IN-INSTRUMENTO', siFuera: 'Un mejor instrumento quita errores de medida. Este límite viene de la propia partícula.' },
       ],
       dibujo: { datos: curvaI([]), estado: {} },
-      revelar: { datos: curvaI([{ x: 1, y: dvMin(1) / 1000, color: 'o', rotulo: `electrón: ${f(dvMin(1) / 1000, 0)} km/s`, guias: true }, { x: 1, y: 0, color: 'i', rotulo: `pelota: ${cient(dvMin(1, 0.1))} m/s` }]), estado: {} },
+      revelar: { datos: curvaI([{ x: 1, y: dvMin(1) / 1000, color: 'o', rotulo: `electrón: ${f(dvMin(1) / 1000, 0)} km/s`, guias: true }, { x: 1, y: 0, color: 'tinta', rotulo: `pelota: ${cient(dvMin(1, 0.1))} m/s` }]), estado: {} },
       coincide: 'Coincide: para la pelota la dispersión es tan chica que no se nota; para el electrón, enorme.',
     },
     mira: {
@@ -1192,7 +1194,7 @@
   };
   const lamparaLibre = val => {
     const E = eV(val.f), ph = phiDe(val.m), Km = Math.max(0, E - ph), sale = E > ph && val.b > 0;
-    return { datos: { fotones: 3 * val.b, onda: ondaPx(3e8 / (val.f * 1e14) * 1e9), electrones: sale ? val.b : 0, k: Km / 4, rotulos: { foton: `hf = ${f(E, 2)} eV`, placa: `${val.m}: φ = ${f(ph, 1)} eV`, e: `Kmáx = ${f(Km, 2)} eV`, nota: 'no salen electrones' } }, estado: {} };
+    return { datos: { fotones: 3 * val.b, onda: ondaPx(3e8 / (val.f * 1e14) * 1e9), electrones: sale ? val.b : 0, k: Km / 4, rotulos: { foton: `hf ${igR(E)} ${f(E, 2)} eV`, placa: `${val.m}: φ = ${f(ph, 1)} eV`, e: `Kmáx ${igR(Km)} ${f(Km, 2)} eV`, nota: 'no salen electrones' } }, estado: {} };
   };
   const hornoSol = Tk => {
     const d = negro([Tk]), sol = curvaT(5800).curva;
