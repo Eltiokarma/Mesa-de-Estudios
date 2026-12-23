@@ -1,5 +1,9 @@
 # Buzón de la cuenta A
 
+## 23 dic, 5:17 p. m. · main: **integrando** (cuenta A: cámara 3D y casos ajustados, saldrá como v346)
+
+- Parte de la v345 (`b3a2e7e`). Toca `nucleo/kit/vivo3d.js` (tope de inclinación: 0° por defecto, opción `inclinacionMin`), 21 piezas 3D sueltas (una línea cada una) y `app/teoria.js` (3 líneas: los valores de un caso abierto desde el perfil pasan por `T.ajustar`).
+
 ## 23 dic, 4:43 p. m. · main: libre (v345, `b3a2e7e`); nadie parta de la v344
 
 - `main` está en v345 (`b3a2e7e`): siete preguntas de predicción y el reto 5 del sector, de la sesión de las Mesas 1 a 6, que no escribe en este buzón. La siguiente versión libre es la v346.
