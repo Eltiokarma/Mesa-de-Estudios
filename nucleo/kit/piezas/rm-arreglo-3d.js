@@ -75,6 +75,7 @@
 
   // ---------- En vivo ----------
   const SPEC = {
+    inclinacionMin: -85,   // figura suelta, sin mesa: también se mira desde abajo (nucleo/kit/vivo3d.js)
     ambiente: 'mesa',
     plano: d => dibujar(d),
     vista: d => d.vista || { giro: -28, inclinacion: 24 },

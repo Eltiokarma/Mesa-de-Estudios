@@ -128,6 +128,7 @@
     d.rotulos.forEach((r, i) => { const el = u.rotulos[i]; if (!el) return; h.moverEtiqueta(el, new T.Vector3(...aEscena(r.pos))); el.style.opacity = r.vis > 0.5 ? '' : '0'; });
   }
   const SPEC = {
+    inclinacionMin: -85,   // figura suelta, sin mesa: también se mira desde abajo (nucleo/kit/vivo3d.js)
     plano: d => dibujar(d),
     vista: d => vistaDe(d),
     clave: d => d.especie,

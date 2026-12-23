@@ -1466,6 +1466,8 @@
       requestAnimationFrame(() => { if (!raizL.isConnected || matchMedia(ANCHA_LAB).matches) return;
         const y = raizL.getBoundingClientRect().top + scrollY - 6; if (y > 40) scrollTo(0, y); });
       if (casoPedido) diceL.textContent = `Tu caso «${casoPedido.nombre}» está como lo dejaste.`;
+      // Si algún valor ya no cabía en su control, montarJuego lo ajustó: la mascota no dice que está como lo dejó.
+      if (mesaPedida && Object.entries(casoPedido.valores || {}).some(([k, x]) => jg.valores()[k] !== x)) diceL.textContent = `Tu caso «${casoPedido.nombre}» se ajustó a lo que la mesa permite hoy.`;
       if (casoPedido && !mesaPedida) diceL.textContent = `La mesa de tu caso «${casoPedido.nombre}» cambió. Sigue guardado en tu perfil.`;   // sin mesa no se abrió nada
     }
 
@@ -1474,6 +1476,8 @@
       const { fig: f, zona: z, lectura: lec } = o;
       const vals = Object.assign(T.inicio(j), o.valores || {}), probados = new Set();
       const ctr = j.controles || [], arr = j.arrastres || [];
+      // Un caso guardado con un valor que hoy no cabe en su control se ajusta, igual que en `fijar` (el dibujo y el control dicen lo mismo).
+      if (o.valores) for (const c of ctr) if (o.valores[c.id] !== undefined) vals[c.id] = T.ajustar(c, o.valores[c.id]);
       // La consigna va en su lugar arriba de la figura, si la pantalla lo tiene (idea y laboratorio).
       const consignaHTML = typeof j.consigna === 'string' ? esc(j.consigna) : E.html(j.consigna);
       const slotC = f.closest('.te-idea, .te-labo') && f.closest('.te-idea, .te-labo').querySelector('.te-consigna-arriba');

@@ -88,6 +88,7 @@
   // Cuántos de los índices (crecientes) quedan por debajo de n: los puntos de ese signo que ya se ven.
   function contar(indices, n) { let lo = 0, hi = indices.length; while (lo < hi) { const m = (lo + hi) >> 1; if (indices[m] < n) lo = m + 1; else hi = m; } return lo; }
   const SPEC = {
+    inclinacionMin: -85,   // figura suelta, sin mesa: también se mira desde abajo (nucleo/kit/vivo3d.js)
     plano: d => dibujar(d),
     vista: d => vistaDe(d),
     clave: d => JSON.stringify([d.nombre, d.vista || null]),

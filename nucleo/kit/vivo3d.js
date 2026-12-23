@@ -36,6 +36,8 @@
  *     distancia?: 7.2 | (datos) → número   distancia de la cámara; como función, el encuadre sigue a los datos (un
  *                                          desarrollo abierto ocupa más que el sólido cerrado). distMin y distMax, en
  *     distMin?, distMax?                   proporción a ella si no se dan.
+ *     inclinacionMin?: número            hasta dónde baja la cámara al girar (grados; por defecto 0: nunca bajo el tablero).
+ *                                          Una figura suelta, sin mesa, que se mira también desde abajo pone −85.
  *     ambiente?: 'mesa' | { suelo, entrada, inercia, pulso, respiro }   atmósfera de las mesas (Mesa 1.0): luz de
  *                                          estudio, sombra de contacto, fondo con viñeta, brillo y movimiento del marco
  *                                          (nucleo/kit/ambiente3d.js; docs/3d.md, «Atmósfera de las mesas»). Opcional.
@@ -129,6 +131,10 @@
     let grupo = new T.Group(); escena.add(grupo);
     let vista = { giro: 30, inclinacion: 20 }, giro = 30, inc = 20, tocables = [], manijas = [], formaActual = null, datosActual = null;
     const SEG = ah ? 12 : 24;
+    // Tope de inclinación hacia abajo (23 dic 2026): la cámara no baja del plano del tablero (0°), para que al girar no quede
+    // la pantalla tapada por la mesa vista desde abajo. Nunca corta la vista de partida de la pieza ni la que dejó una
+    // animación (i): quien empieza mirando desde abajo puede volver ahí. spec.inclinacionMin lo cambia (hasta −85).
+    const incMin = i => Math.min(typeof spec.inclinacionMin === 'number' ? Math.max(-85, spec.inclinacionMin) : 0, vista.inclinacion, i);
 
     let pend = false;
     // Rótulos (ronda 4, pedidos de química, geometría, álgebra y aritmética): siempre dentro del lienzo (no ensanchan la
@@ -172,7 +178,7 @@
     // Atmósfera opcional (spec.ambiente): cambia las luces, viste los materiales y mueve el marco (ambiente3d.js).
     const amb = spec.ambiente && root.Kit && root.Kit.ambiente3d ? root.Kit.ambiente3d.crear(T, { escena, caja, cv, pie, ahorro: ah, oscuro,
       leer: () => ({ giro, inc, dist }),
-      fijar: v => { if (v.giro !== undefined) giro = v.giro; if (v.inc !== undefined) inc = v.inc; if (v.dist !== undefined) dist = v.dist; pedir(); },
+      fijar: v => { if (v.giro !== undefined) giro = v.giro; if (v.inc !== undefined) inc = Math.max(incMin(inc), v.inc); if (v.dist !== undefined) dist = v.dist; pedir(); },
       pedir }, spec) : null;
     if (amb) spec = amb.envolver(spec);
 
@@ -226,7 +232,7 @@
     cv.addEventListener('keydown', ev => {
       const k = ev.key;
       if (k === 'ArrowLeft') giro -= 15; else if (k === 'ArrowRight') giro += 15;
-      else if (k === 'ArrowUp') inc = Math.max(-85, inc - 15); else if (k === 'ArrowDown') inc = Math.min(85, inc + 15);
+      else if (k === 'ArrowUp') inc = Math.max(incMin(inc), inc - 15); else if (k === 'ArrowDown') inc = Math.min(85, inc + 15);
       else if (k === '+' || k === '=') { acercar(1.15); ev.preventDefault(); return; }
       else if (k === '-') { acercar(1 / 1.15); ev.preventDefault(); return; }
       else if (k === 'Home') { inicio(); ev.preventDefault(); return; } else return;
@@ -290,7 +296,7 @@
       const dx = ev.clientX - abajo.x, dy = ev.clientY - abajo.y;
       if (!abajo.movio && Math.hypot(dx, dy) < 6) return;
       if (!abajo.movio) caja.dispatchEvent(new CustomEvent('kit3d:gira', { bubbles: true }));   // el juego pausa lo que gira solo
-      abajo.movio = true; giro = abajo.g + dx * 0.6; inc = Math.max(-85, Math.min(85, abajo.i + dy * 0.6)); pedir();
+      abajo.movio = true; giro = abajo.g + dx * 0.6; inc = Math.max(incMin(abajo.i), Math.min(85, abajo.i + dy * 0.6)); pedir();
     });
     const soltarDedo = ev => {
       dedos.delete(ev.pointerId); if (dedos.size < 2) pellizco = null;

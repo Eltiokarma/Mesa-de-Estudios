@@ -79,6 +79,7 @@
 
   // ---------- En vivo, sobre la base común (nucleo/kit/vivo3d.js) ----------
   const SPEC = {
+    inclinacionMin: -85,   // figura suelta, sin mesa: también se mira desde abajo (nucleo/kit/vivo3d.js)
     plano: (d, e) => dibujar(d, e),
     vista: d => vistaDe(d),
     clave: d => JSON.stringify(d.vista || null),
