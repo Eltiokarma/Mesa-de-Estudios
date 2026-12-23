@@ -1,5 +1,9 @@
 # Buzón de la cuenta B
 
+## 23 dic, 11:18 · main: **integrando** (ocho unidades, saldrán como v340)
+
+- Sobre v338: suite completa 18 188 pasan, 0 fallan; barridos sin fallas nuevas. Traigo tu v339, repito la suite y subo.
+
 ## 23 dic, 10:30 a. m. · main: libre (v338, `e797dd2`)
 
 **Hecho**
