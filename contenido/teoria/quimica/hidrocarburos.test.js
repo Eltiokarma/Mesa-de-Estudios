@@ -95,3 +95,32 @@ test('color: en las ideas 1 y 5 los dobles van en tinta, sin rojo junto al verde
 test('las cinco mesas del laboratorio siguen con sus ids y su idea', () => {
   assert.deepEqual(U.laboratorio.map(m => m.id), ['modelos-sobre-la-mesada', 'enlace-que-gira', 'espejo-no-encaja', 'cadena-que-crece', 'a-contra-b']); assert.deepEqual(Object.keys(U.laboratorioIdeas).sort(), U.laboratorio.map(m => m.id).sort());
 });
+// Auditoría final (23 dic 2026). Cada prueba falla con la versión anterior de la unidad.
+test('auditoría: la predicción de la idea 4 no dice que la figura es el pentano', () => {
+  const p = idea('isomeros-estructurales').predice, q = plano(p.pregunta);
+  assert.ok(!/es el pentano/.test(q), q); assert.ok(/pentano en fila/.test(q));
+  assert.equal(p.dibujo.datos.atomos.filter(a => /^C/.test(a.t)).length, 5);
+});
+test('auditoría: «Una cadena que dobla» se dibuja como está escrita, sin estirar la cadena de siete', () => {
+  const e = E('isomeros-estructurales', 7), d = e.figura.datos, fila = d.atomos.filter(a => /^k/.test(a.id)), rama = d.atomos.filter(a => /^q/.test(a.id));
+  assert.equal(res('isomeros-estructurales', 7), '3-metilheptano');
+  assert.deepEqual(fila.map(a => a.t), ['CH₃', 'CH', 'CH₂', 'CH₂', 'CH₂', 'CH₃']); assert.deepEqual(rama.map(a => a.t), ['CH₂', 'CH₃']);
+  // La fila escrita va de izquierda a derecha y la rama cuelga hacia abajo del segundo carbono: lo mismo que dice el resuelto.
+  fila.forEach((a, i) => { if (i) assert.ok(a.x > fila[i - 1].x); }); rama.forEach(a => { assert.equal(a.x, fila[1].x); assert.ok(a.y > fila[1].y); });
+  // El dibujo es la misma molécula que la fórmula: 8 C, 18 H, y el carbono de la rama con tres vecinos.
+  const H = t => { const m = /^CH?([₀-₉]?)$/.exec(t); return /H/.test(t) ? (m[1] ? DIG.indexOf(m[1]) : 1) : 0; };
+  assert.equal(CH(d.atomos.length, d.atomos.reduce((t, a) => t + H(a.t), 0)), fm('CH₃–CH(CH₂–CH₃)–CH₂–CH₂–CH₂–CH₃'));
+  for (const a of d.atomos) assert.equal(H(a.t) + d.enlaces.filter(x => x.a === a.id || x.b === a.id).length, 4, a.id);
+});
+test('auditoría: el espejo de «Mira» (idea 5) es una línea discontinua, no una flecha de dos puntas', () => {
+  const d = idea('cis-trans-optica').mira.datos;
+  assert.equal((d.flechas || []).filter(f => f.doble).length, 0);
+  const l = d.enlaces.filter(e => e.discontinuo); assert.equal(l.length, 1);
+  const [a, b] = [l[0].a, l[0].b].map(id => d.atomos.find(x => x.id === id)); assert.equal(a.t + b.t, ''); assert.equal(a.x, b.x); assert.equal(a.desde, 3);
+  assert.ok(d.textos.some(t => t.t === 'espejo' && t.x === a.x));
+});
+test('auditoría: «etil» como en Datos, raíces en el ejemplo de los nombres y flecha (no «=») en las reacciones', () => {
+  const todo = JSON.stringify(U.ideas.map(i => [i.ejemplos, i.predice, i.mira, i.regla]));
+  assert.ok(!/etilo/.test(todo)); assert.ok(!/ = C₂H₆/.test(todo));
+  assert.ok(E('cis-trans-optica', 13).datos.some(x => /pent-/.test(plano(x))));
+});

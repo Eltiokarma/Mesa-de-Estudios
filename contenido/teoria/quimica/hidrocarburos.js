@@ -712,6 +712,9 @@
     if (k < fila.length) fig.datos.resaltos = [{ atomos: fila.slice(0, k + 1), color: 'f' }];
     return { fig, k, fila };
   }
+  // «Una cadena que dobla» (lector en frío y auditoría, 23 dic 2026): el dibujo va como está escrita la fórmula, con
+  // seis en fila y el CH₂–CH₃ colgando. DIB la estiraba con los siete en fila y regalaba la cadena principal.
+  const COMO_ESCRITA = (() => { const z = zig(['CH₃', 'CH', 'CH₂', 'CH₂', 'CH₂', 'CH₃']); z.n.push(['q0', 'CH₂', 1.15, 1.8], ['q1', 'CH₃', 1.15, 3.0]); z.e.push(['k1', 'q0'], ['q0', 'q1']); return z; })();
   const EJEMPLOS_ISO = [
     ej(1, '¿Son isómeros?', 'El butano, CH₃–CH₂–CH₂–CH₃, y el metilpropano, CH₃–CH(CH₃)–CH₃, ¿son isómeros?', [D.iso], ['Los dos tienen 4 C y 10 H. En el butano ningún carbono está unido a más de otros dos; en el metilpropano, el del medio está unido a tres.'], 'Sí: C₄H₁₀ los dos, con otras uniones'),
     ej(1, 'Una fila de siete', 'Un alcano de cadena lineal tiene 7 carbonos. ¿Cómo se llama?', [D.raiz6], ['La raíz dice cuántos carbonos tiene la cadena: siete es hept-. La terminación dice qué enlaces tiene: solo simples es -ano.'], 'Heptano'),
@@ -720,7 +723,7 @@
     ej(1, 'Del nombre a la fórmula', '¿Cuántos carbonos tiene en total una molécula de 2-metilpentano?', [D.raices, D.ramas], [['«Pentano» dice que la cadena tiene 5 carbonos, y «metil», que cuelga uno más.', '5 + 1 = 6']], '6 carbonos'),
     ej(2, 'Dos ramas iguales', '¿Cómo se llama CH₃–CH(CH₃)–CH(CH₃)–CH₃?', [D.raices, D.ramas, D.num], ['La fila más larga tiene 4 carbonos: butano. Cuelgan dos grupos CH₃, uno del carbono 2 y otro del 3.', 'Las ramas iguales se juntan con di-, después de sus dos números.'], '2,3-dimetilbutano', DIB('CH₃–CH(CH₃)–CH(CH₃)–CH₃')),
     ej(2, 'Nombre, carbonos e hidrógenos', '¿Cuál es la fórmula molecular del 3-etilhexano?', [D.raices, D.ramas, 'Un alcano de n carbonos, con ramas o sin ellas, tiene 2n + 2 átomos de H'], [['La cadena tiene 6 carbonos y la rama etil, 2.', '6 + 2 = 8 C'], ['Es un alcano con ramas: sigue cumpliendo la fórmula general.', 'H = 2 · 8 + 2 = 18']], 'C₈H₁₈'),
-    ej(2, 'Una cadena que dobla', '¿Cómo se llama CH₃–CH(CH₂–CH₃)–CH₂–CH₂–CH₂–CH₃?', [D.raiz6, D.ramas, D.num], ['La fila escrita tiene 6 carbonos, pero entrando por el CH₂–CH₃ del paréntesis se recorren 7: la cadena es heptano.', 'Así, lo que cuelga es el CH₃ de la izquierda. Desde el extremo más cercano, está en el carbono 3.'], '3-metilheptano', DIB('CH₃–CH(CH₂–CH₃)–CH₂–CH₂–CH₂–CH₃')),
+    ej(2, 'Una cadena que dobla', '¿Cómo se llama CH₃–CH(CH₂–CH₃)–CH₂–CH₂–CH₂–CH₃?', [D.raiz6, D.ramas, D.num], ['La fila escrita tiene 6 carbonos, pero entrando por el CH₂–CH₃ del paréntesis se recorren 7: la cadena es heptano.', 'Así, lo que cuelga es el CH₃ de la izquierda. Desde el extremo más cercano, está en el carbono 3.'], '3-metilheptano', FIG(COMO_ESCRITA)),
     ej(2, 'Decir dónde va el doble', '¿Cómo se llama CH₃–CH₂–CH=CH–CH₂–CH₃?', [D.raices, D.eno], ['La cadena tiene 6 carbonos: hex-. Desde cualquiera de los dos extremos, el doble empieza en el carbono 3.', 'El número va justo antes de la terminación.'], 'Hex-3-eno', DIB('CH₃–CH₂–CH=CH–CH₂–CH₃')),
     ej(2, 'Isómeros de distinta familia', 'El propeno es CH₂=CH–CH₃ y el ciclopropano, un anillo de tres CH₂. ¿Son isómeros?', [D.iso], [['El propeno tiene 2 + 1 + 3 hidrógenos, y el anillo, tres veces 2. La fórmula coincide.', 'C₃H₆ = C₃H₆'], 'Las uniones no: uno es una cadena abierta con un doble y el otro, un anillo de enlaces simples. No hace falta ser de la misma familia.'], 'Sí: los dos son C₃H₆'),
     ej3('Todos los isómeros de C₆H₁₄', '¿Cuántos isómeros estructurales tienen la fórmula C₆H₁₄?', [D.iso, D.num], ['Voy acortando la fila. Con 6 en fila: hexano. Con 5: 2-metilpentano y 3-metilpentano. Con 4: 2,2-dimetilbutano y 2,3-dimetilbutano. Con 3 no alcanzan los lugares para colgar los demás.'], '5',
@@ -771,7 +774,8 @@
         mover: (pt, val) => ({ k: cercana(Object.keys(C5), v => enFigura(vistaC5(v), C5[v.k].mueve), pt, val, 'k') }) }],
     },
     predice: {
-      pregunta: 'Esta figura es el pentano dibujado con la cadena doblada. Comparada con el pentano en fila, ¿qué es?',
+      // Auditoría (23 dic 2026): antes decía «Esta figura es el pentano dibujado…», y eso ya era la respuesta.
+      pregunta: 'La figura muestra cinco carbonos unidos en una cadena que dobla. Comparada con el pentano en fila, ¿qué es?',
       datos: ['Pentano en fila: CH₃–CH₂–CH₂–CH₂–CH₃', D.iso],
       voz: 'Compara uniones, no la forma del dibujo.',
       opciones: [
@@ -889,8 +893,8 @@
       [['VVV', 'cree que todo enlace doble tiene cis y trans'], ['VFV', 'cambia las tres'], ['FVV', 'no ve que un carbono repite CH₃'], ['VVF', 'no ve los dos H del extremo']], 'A'),
     ej3('Más de un carbono quiral', '¿Cuántos carbonos quirales tiene CH₃–CHCl–CHBr–CH₃?', [D.quiral, D.grupo], ['Los dos CH₃ no pueden serlo. El segundo carbono lleva H, Cl, CH₃ y CHBr–CH₃: cuatro distintos. El tercero lleva H, Br, CH₃ y CHCl–CH₃: también.'], '2',
       [['0', 'cree que los dos CH₃ de la molécula ya son una repetición'], ['1', 'se detiene al encontrar el primero'], ['3', 'cuenta también un CH₃'], ['4', 'cuenta todos los carbonos']], 'E', DIBT('CH₃–CHCl–CHBr–CH₃')),
-    ej3('Un alcano quiral', '¿Cuál de estos alcanos tiene un carbono quiral?', [D.quiral, D.ramas], ['En el 2,3-dimetilpentano, el carbono 3 está unido a H, a un CH₃, a un CH₂–CH₃ y a un CH(CH₃)–CH₃: cuatro grupos distintos.'], '2,3-dimetilpentano',
-      [['2-metilhexano', 'tiene dos CH₃ iguales en el carbono 2'], ['3-metilpentano', 'tiene dos grupos etilo iguales en el carbono 3'], ['2,4-dimetilpentano', 'repite CH₃ en los carbonos 2 y 4'], ['2,2-dimetilbutano', 'tiene tres CH₃ iguales en el carbono 2']], 'B'),
+    ej3('Un alcano quiral', '¿Cuál de estos alcanos tiene un carbono quiral?', [D.quiral, D.raices, D.ramas], ['En el 2,3-dimetilpentano, el carbono 3 está unido a H, a un CH₃, a un CH₂–CH₃ y a un CH(CH₃)–CH₃: cuatro grupos distintos.'], '2,3-dimetilpentano',
+      [['2-metilhexano', 'tiene dos CH₃ iguales en el carbono 2'], ['3-metilpentano', 'tiene dos grupos etil iguales en el carbono 3'], ['2,4-dimetilpentano', 'repite CH₃ en los carbonos 2 y 4'], ['2,2-dimetilbutano', 'tiene tres CH₃ iguales en el carbono 2']], 'B'),
     ej3('Dos enlaces dobles', 'En el hexa-2,4-dieno, CH₃–CH=CH–CH=CH–CH₃, cada doble puede ser cis o trans. ¿Cuántos isómeros geométricos tiene?', [D.cis], ['Las combinaciones son cis-cis, trans-trans, cis-trans y trans-cis. Como los dos extremos de la cadena son iguales, cis-trans leído al revés es trans-cis: es la misma molécula.'], '3',
       [['1', 'cree que los dos dobles tienen que ser iguales y no distingue cis de trans'], ['2', 'solo cuenta los casos en que los dos son iguales'], ['4', 'cuenta cis-trans y trans-cis como dos moléculas'], ['6', 'suma tres por cada doble']], 'D', DIBT('CH₃–CH=CH–CH=CH–CH₃')),
   ];
@@ -950,10 +954,11 @@
       datos: figura([
         mover(alqueno(ALQ.cis.g, null), 0, 0, 'a', { desde: 1 }), mover(alqueno(ALQ.trans.g, null), 4.3, 0, 'b', { desde: 1 }),
         mover(QUIRAL(true), 1.0, 3.4, 'c', { desde: 3 }), mover(QUIRAL(false), 4.6, 3.4, 'd', { desde: 3 }),
+        // El espejo es una línea discontinua (lector en frío, 23 dic 2026: la flecha de dos puntas parecía una reacción).
+        { atomos: [{ id: 'e1', t: '', x: 2.8, y: 2.6, desde: 3 }, { id: 'e2', t: '', x: 2.8, y: 4.4, desde: 3 }], enlaces: [{ a: 'e1', b: 'e2', orden: 1, discontinuo: true, desde: 3 }] },
       ], {
         escala: 34,
         textos: [{ x: 0.65, y: 1.5, t: 'cis', desde: 1 }, { x: 4.95, y: 1.5, t: 'trans', desde: 1 }, { x: 2.8, y: 2.3, t: 'espejo', desde: 3 }],
-        flechas: [{ de: [2.8, 2.6], a: [2.8, 4.4], doble: true, desde: 3 }],
         resaltos: [{ atomos: ['ag0', 'ag1'], color: 'f', desde: 2 }, { atomos: ['ag2', 'ag3'], color: 'f', desde: 2 }],
       }).datos,
       voz: 'Revisemos qué condición tiene cada caso.',
@@ -1140,7 +1145,7 @@
         return figura([...R.partes, ...P.partes], { escala: 36, alto: 190, textos: [...R.textos, { x: R.ancho / 2, y: 3.2, t: 'C₂H₆O: nada sobra', color: 'o' }], flechas: [{ de: [R.ancho / 2, 0.55], a: [R.ancho / 2, 1.85] }] });
       })(),
       coincide: 'Coincide: es una adición; todos los átomos quedan en el etanol.',
-      noCoincide: 'Cuenta los átomos: C₂H₄ + H₂O = C₂H₆O. No sobra ninguno.',
+      noCoincide: 'Cuenta los átomos: C₂H₄ + H₂O → C₂H₆O. No sobra ninguno.',
     },
     mira: {
       datos: (() => {
@@ -1150,7 +1155,7 @@
         d.enlaces.forEach(e => { e.desde = e.a.startsWith('p') ? 3 : e.a.startsWith('r1') ? 2 : 1; });
         d.textos.forEach(t => { t.desde = 2; });
         d.flechas.forEach(fl => { fl.desde = 3; });
-        d.textos.push({ x: 1.6, y: 3.2, t: 'C₂H₄ + H₂ = C₂H₆', color: 'o', desde: 4 });
+        d.textos.push({ x: 1.6, y: 3.2, t: 'C₂H₄ + H₂ → C₂H₆', color: 'o', desde: 4 });
         return d;
       })(),
       voz: 'Sigamos el enlace doble paso a paso.',
