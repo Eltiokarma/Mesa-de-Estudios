@@ -214,3 +214,26 @@ test('Conjuntos: cada «En el mundo» cita una fuente leída, y su pregunta tien
   const magenta = [255, 0, 255], en = magenta.map(n => n > 0);
   assert.deepEqual(en, [true, false, true]); assert.match(op('tres-grupos', 'c'), /^R ∩ Z, sin V/);
 });
+
+test('Conjuntos: «Ahora tú» no pide lo mismo que «Así se resuelve» cuando el tipo tiene variantes', () => {
+  const M = require('../../../plantillas/conjuntos-practica/motor.js');
+  const SIN_VARIANTES = new Set(['subconjuntos', 'afirmaciones', 'inclusion', 'carroll']);
+  let comparados = 0;
+  for (const i of def.ideas) for (let s = 0; s < 200; s++) {
+    const tipo = M.TIPOS_POR_IDEA[i.id][s % 3];
+    if (SIN_VARIANTES.has(tipo)) continue;
+    const r = textoDe(i.resuelve.generar(s).enunciado), a = textoDe(i.ahoraTu.generar(s).pregunta);
+    // La pregunta (lo que va después del último punto del enunciado) o la forma del enunciado cambian.
+    const forma = t => t.replace(/−?\d+/g, '#').replace(/\{[^}]*\}/g, '{…}').replace(/\b(lápiz|regla|borrador|tijera|goma|compás|plumón|naranja|plátano|manzana|lúcuma|tuna|mandarina|pera)\b/g, '@');
+    assert.notEqual(forma(a), forma(r), `${i.id} s${s} (${tipo}): «${a}»`);
+    comparados++;
+  }
+  assert.ok(comparados > 700);
+  // Las tarjetas de tres conjuntos de nivel 2 y 3 que no traían dibujo, ahora con su diagrama (sin la respuesta).
+  for (const t of ['Solo en un aro', 'Solo ajedrez']) {
+    const e = idea('tres-grupos').ejemplos.find(x => x.titulo === t);
+    assert.ok(e.figura && e.figura.pieza === 'arit-venn', t);
+    assert.equal(Object.values(e.figura.datos.regiones).filter(x => x === '?').length, 1);
+    assert.ok(!Object.values(e.figura.datos.regiones).includes(String(t === 'Solo ajedrez' ? 14 : 10)));
+  }
+});

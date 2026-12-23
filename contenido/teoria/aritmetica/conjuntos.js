@@ -124,10 +124,17 @@
       return c;
     } };
   }
+  // Lo que pide un problema dentro de su tipo («solo A», «la unión», A − B…), si el tipo tiene variantes.
+  const pedido = o => { const d = o._datos || {}; return d.pide || d.forma || d.op || d.expr || null; };
   function ahoraDe(idea, voz, pieza) {
     const tipos = M.TIPOS_POR_IDEA[idea];
     return { pieza, voz, generar(s) {
-      const tipo = tipos[s % tipos.length], o = M.construir(tipo, M.crear(`${idea}|ahora|${s}`), 'ahoraTu');
+      const tipo = tipos[s % tipos.length];
+      let o = M.construir(tipo, M.crear(`${idea}|ahora|${s}`), 'ahoraTu');
+      // «Ahora tú» no repite la pregunta de «Así se resuelve» con otros números (lector en frío, 23 dic): si el tipo tiene
+      // variantes y salió la misma del resuelto de esa semilla, se toma otro caso hasta que pida otra cosa.
+      const visto = pedido(M.construir(tipo, M.crear(`${idea}|resuelve|${s}`), 'resuelve'));
+      for (let k = 1; visto && pedido(o) === visto && k <= 20; k++) o = M.construir(tipo, M.crear(`${idea}|ahora|${s}|${k}`), 'ahoraTu');
       const regla = o.pasos.find(p => p.tipo === 'regla'), cuentas = o.pasos.find(p => p.tipo === 'cuentas');
       const d0 = dibujoDe(o), c = { pregunta: col([...(d0 && o.enunciadoCorto || o.enunciado), ' ', ...o.pregunta]), datos: o.datos,
         opciones: [{ id: 'c', texto: o.correcta, correcta: true }, ...o.errores.map((e, k) => ({ id: `e${k + 1}`, texto: e.texto, error: e.id, siFuera: e.explicacion }))],
@@ -1134,7 +1141,8 @@
         respuesta: ['n(', A, ' ∪ ', B, ' ∪ ', C, ') = ', F('38')] }),
       ejemplo({ nivel: 2, titulo: 'Solo en un aro',
         enunciado: 'Se sabe que n(A) = 20, n(A ∩ B) = 7, n(A ∩ C) = 6 y n(A ∩ B ∩ C) = 3. ¿Cuántos están solo en A?',
-        datos: [D_INCL],
+        // El diagrama trae solo lo que el enunciado da directo (el centro) y marca lo que se pide.
+        datos: [D_INCL], figura: venn3({ A: '?', ABC: '3' }),
         solucion: [{ texto: 'Desde el centro: solo A y B tiene 7 − 3 = 4; solo A y C, 6 − 3 = 3.' }, { texto: 'Del aro A se quitan esas dos regiones y el centro.', ecuacion: ['20 − 4 − 3 − 3 = ', F('10')] }],
         respuesta: [F('10'), ' elementos'] }),
       ejemplo({ nivel: 2, titulo: 'Leer un diagrama completo',
@@ -1164,7 +1172,7 @@
         otras: [['43', 'no quita a los de los tres.'], ['55', 'quita solo a los de ninguno.'], ['45', 'no quita a los de ninguno.'], ['48', 'quita solo a los de exactamente dos.']] }),
       ejemplo({ nivel: 3, titulo: 'Solo ajedrez', pos: 4, correcta: '14',
         enunciado: 'En ajedrez hay 25 alumnos; 8 están también en danza, 6 también en teatro, y 3 en los tres talleres. ¿Cuántos están solo en ajedrez?',
-        datos: [D_INCL],
+        datos: ['En el diagrama, A es danza, B es ajedrez y C es teatro.', D_INCL], figura: venn3({ B: '?', ABC: '3' }),
         solucion: [{ texto: 'Desde el centro: solo ajedrez y danza, 8 − 3 = 5; solo ajedrez y teatro, 6 − 3 = 3.', ecuacion: ['25 − 5 − 3 − 3 = ', F('14')] }],
         otras: [['11', 'resta 8 y 6 enteros.'], ['17', 'olvida restar el centro.'], ['8', 'resta 25 − 8 − 6 − 3.'], ['22', 'resta solo el centro.']] }),
       ejemplo({ nivel: 3, titulo: 'Desde las regiones', pos: 0, correcta: '20',
