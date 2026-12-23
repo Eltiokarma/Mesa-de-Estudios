@@ -308,7 +308,16 @@
   //   todo: true si lo primero tiene que entrar completo (el texto de un paso), no solo sus primeros 96 px
   const ANCHA_LAB = '(min-width:1080px),(min-width:600px) and (max-height:520px)';
   function banco({ raiz, vista, lec, fig, ancha, primero, arriba, piso, todo }) {
-    let lecMax = 0, vivo = true, techo = Infinity;
+    let lecMax = 0, vivo = true, techo = Infinity, legible = 0;
+    // El alto con que la letra más chica del dibujo plano mide LETRA_MIN px (23 dic: en el celular bajaba a 9 px o menos).
+    // Solo crece, como el de la lectura, para que el dibujo no baile mientras se mueve un control.
+    const LETRA_MIN = 11;
+    const altoLegible = dib => {
+      if (!dib || dib.tagName === 'CANVAS') return 0;
+      let px = Infinity;
+      for (const t of dib.querySelectorAll('text')) { const m = t.textContent.trim() && t.getScreenCTM(), k = m ? parseFloat(getComputedStyle(t).fontSize) * Math.abs(m.a) : 0; if (k > 1 && k < px) px = k; }
+      return px < Infinity ? Math.ceil(dib.getBoundingClientRect().height * LETRA_MIN / px) : 0;
+    };
     const pisoNav = () => { const n = document.querySelector('#nav'), r = n && n.getBoundingClientRect(); return r && r.top > innerHeight / 2 ? r.top : innerHeight; };
     const medir = () => {
       if (!vivo || !raiz.isConnected) return;
@@ -326,10 +335,13 @@
       // larga), el dibujo cede lo que falta. Un dibujo plano no baja de 200 px ni pierde más de la cuarta parte de su
       // alto; una escena 3D, de 220 px de lienzo (más su pie con «Vista inicial»).
       const pri = !an && primero && primero(), dib = fig.querySelector('svg, canvas');
+      // La letra manda sobre las dos medidas: si con algo más de alto se lee, el dibujo llega hasta la mitad de la pantalla;
+      // y no cede ante el control más de lo que la letra aguanta.
+      if (!an) { legible = Math.max(legible, altoLegible(dib)); if (legible > tope && legible <= innerHeight * 0.5) poner(Math.min(legible, techo)); }
       if (pri && dib) {
         const falta = pri.getBoundingClientRect().top + (todo ? pri.offsetHeight : Math.min(pri.offsetHeight, 96)) - raiz.getBoundingClientRect().top + 6 - (piso ? piso() : pisoNav());
         const pie3d = fig.querySelector('.kit-3d-pie'), alto0 = (dib.tagName === 'CANVAS' ? fig : dib).getBoundingClientRect().height;
-        const minimo = dib.tagName === 'CANVAS' ? 220 + (pie3d ? pie3d.offsetHeight : 0) : Math.max(200, alto0 * 0.75);   // ni tan chico que no se lea
+        const minimo = dib.tagName === 'CANVAS' ? 220 + (pie3d ? pie3d.offsetHeight : 0) : Math.max(200, alto0 * 0.75, Math.min(legible, alto0));   // ni tan chico que no se lea
         if (falta > 0) poner(Math.max(minimo, alto0 - falta));
       }
       minimoUltimo = dib ? (dib.tagName === 'CANVAS' ? 220 + ((fig.querySelector('.kit-3d-pie') || {}).offsetHeight || 0) : 200) : 200;
@@ -351,7 +363,7 @@
     if (ro) { ro.observe(lec); ro.observe(vista); }
     addEventListener('resize', medir);
     return { medir, caber,
-      reiniciar() { lecMax = 0; raiz.style.removeProperty('--lab-lec'); },
+      reiniciar() { lecMax = 0; legible = 0; raiz.style.removeProperty('--lab-lec'); },
       soltar() { vivo = false; removeEventListener('resize', medir); if (ro) ro.disconnect(); for (const k of ['--lab-fig', '--lab-lec', '--lab-vista']) raiz.style.removeProperty(k); } };
   }
 
@@ -497,7 +509,13 @@
     if (idea) requestAnimationFrame(() => {
       const t = $app.querySelector('.te-ideas'); if (!t) return;
       const on = t.querySelector('.te-chip.on');
-      if (on && on.offsetLeft + on.offsetWidth > t.clientWidth) t.scrollLeft = on.offsetLeft + on.offsetWidth - t.clientWidth + 24;
+      // La tira empieza en una idea entera: al llegar al final, la primera que asomaba quedaba cortada por la mitad.
+      const izq = e => e.offsetLeft - t.offsetLeft, x = on ? izq(on) + on.offsetWidth - t.clientWidth + (on.nextElementSibling ? t.clientWidth * 0.18 : 2) : 0;   // 18 %: el difuminado de la derecha (estilos)
+      if (x > 2 && t.scrollWidth > t.clientWidth + 1) {
+        const pos = izq([...t.children].find(e => izq(e) >= x) || on), falta = pos - (t.scrollWidth - t.clientWidth);
+        if (falta > 0) t.style.paddingRight = `${falta + 2}px`;
+        t.scrollLeft = pos;
+      }
       const mirar = () => { t.classList.toggle('mas-der', t.scrollLeft + t.clientWidth < t.scrollWidth - 4); t.classList.toggle('mas-izq', t.scrollLeft > 4); };
       mirar(); t.addEventListener('scroll', mirar, { passive: true });
     });
@@ -631,6 +649,13 @@
           if (y > 40 && Math.abs(scrollY - y) > 2) scrollTo(0, y); };
         requestAnimationFrame(subirTarjeta);
       }
+      // «Predice» en una columna: la barra fija tapaba el final de la pregunta. La página sube hasta que se lee entera,
+      // pero sin pasar del comienzo de la figura (en verbal, la figura es el texto que hay que leer primero).
+      if (m === 'predice' && !si.prediccion && !matchMedia(ANCHA_IDEA).matches) requestAnimationFrame(() => {
+        const preg = raiz.isConnected && raiz.dataset.m === m && zona.querySelector('.te-preg'); if (!preg) return;
+        const y0 = raiz.getBoundingClientRect().top + scrollY - 6, tope = cajaF.getBoundingClientRect().top + scrollY - 6;
+        const y = Math.min(tope, Math.max(y0, preg.getBoundingClientRect().bottom + scrollY - (innerHeight - 76 - $('.te-accion').offsetHeight - 32)));
+        if (y > 40) scrollTo(0, y); });
       const foco = zona.querySelector('h3,[data-foco]');
       if (foco && document.activeElement && document.activeElement !== document.body) foco.focus({ preventScroll: true });
     };
