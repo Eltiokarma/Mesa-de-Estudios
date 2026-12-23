@@ -173,3 +173,112 @@ test('colores: un color por función, sin verde en la teoría rehecha', () => {
   const todo = JSON.stringify(D.ideas.map(i => [i.lee, i.ejemplos, i.predice, i.mira, i.regla]));
   assert.ok(!/c-d"/.test(todo), 'sin verde');
 });
+
+// ---- Cierre delegado (auditoría y lector en frío, 23 dic). Cada prueba falla con la versión de antes. ----
+const COLA = { 'reflexion-total': 'ahoraTu' };
+const datosDe = fig => (fig && fig.datos) || fig;
+
+test('ángulo crítico: el medio de afuera se nombra con su índice y la respuesta sale de ese índice', () => {
+  const nDe = t => (t === '5/3' ? 5 / 3 : t === '4/3' ? 4 / 3 : t === '√2' ? Math.SQRT2 : +t.replace(',', '.'));
+  let vistos = 0;
+  for (let s = 0; s < 400; s++) {
+    const c = idea('reflexion-total')[COLA['reflexion-total']].generar(s), p = plano(c.pregunta);
+    const m = /índice (\S+) hacia (el aire|el agua \(n = 4\/3\)|un plástico de índice (\S+))\. ¿Cuál es su ángulo crítico/.exec(p);
+    if (!m) continue;
+    vistos++;
+    const n1 = nDe(m[1]), n2 = m[2] === 'el aire' ? 1 : m[3] ? nDe(m[3]) : 4 / 3;
+    const bien = Math.asin(n2 / n1) * 180 / Math.PI, t = plano(c.opciones.find(o => o.correcta).texto);
+    assert.ok(Math.abs(bien - parseFloat(t.replace(/[^\d,]/g, '').replace(',', '.'))) < 0.5, `${p} → ${t}, debía ser ${bien.toFixed(1)}°`);
+  }
+  assert.ok(vistos > 50);
+});
+
+test('Ahora tú: ninguna opción repite el número de otra, ni con «unos» ni con «≈»', () => {
+  const num = t => { const m = t.replace(/\s/g, '').replace(/−/g, '-').match(/-?\d+(?:,\d+)?/g); return m ? +m[m.length - 1].replace(',', '.') : null; };
+  for (const i of D.ideas) for (let s = 0; s < 400; s++) {
+    const vs = i.ahoraTu.generar(s).opciones.map(o => num(plano(o.texto))).filter(v => v !== null);
+    for (let a = 0; a < vs.length; a++) for (let b = a + 1; b < vs.length; b++)
+      assert.ok(Math.abs(vs[a] - vs[b]) > 0.02 * Math.max(Math.abs(vs[a]), 1e-9), `${i.id}/${s}: ${vs}`);
+  }
+});
+
+test('ejemplos con pregunta en la figura: no dibujan rayos que se crucen en la respuesta ni la imagen', () => {
+  for (const id of ['espejo-concavo', 'lente-delgada', 'fabricante']) for (const e of idea(id).ejemplos) {
+    const d = datosDe(e.figura);
+    if (!d || !JSON.stringify(d).includes('?')) continue;
+    assert.ok(!(d.velas || []).some(v => v.imagen), `${id}: «${e.titulo}» dibuja la imagen`);
+    for (const l of d.lineas || []) assert.ok(l.puntos.every(p => Math.abs(p[1]) < 1e-9) || l.puntos.every(p => p[0] <= 0.01),
+      `${id}: «${e.titulo}» tiene un rayo después del espejo o la lente`);
+    assert.ok((d.flechas || []).length === 1 && !(d.textos || []).some(t => t.t.includes('?')), `${id}: «${e.titulo}»: la pregunta va en su flecha, no flotando`);
+  }
+});
+
+test('imagen real con trazo continuo y virtual punteada, en toda la unidad', () => {
+  const velas = [];
+  for (const i of D.ideas.slice(2, 5)) {
+    const ctl = i.juega.controles.find(c => c.id === 'd');
+    for (let d = ctl.min; d <= ctl.max; d += ctl.paso || 1) velas.push(...(i.juega.dibujo({ d }).datos.velas || []).filter(v => v.imagen).map(v => [v, i.id, d]));
+    for (const p of i.mira.datos.pasos) velas.push(...(p.velas || []).filter(v => v.imagen).map(v => [v, i.id, 'mira']));
+  }
+  for (const [v, id, d] of velas) {
+    const real = id === 'espejo-concavo' ? v.x < 0 : id === 'lente-delgada' ? v.x > 0 : false;
+    assert.equal(!!v.real, real, `${id} ${d}`);
+    const svg = Kit.piezas['fis-optica'].dibujar({ vista: { x0: -50, x1: 50, y0: -30, y1: 30 }, velas: [v] }, {});
+    assert.ok(svg.includes(`data-imagen="${real ? 'real' : 'virtual'}"`));
+  }
+  assert.ok(velas.some(x => x[0].real) && velas.some(x => !x[0].real));
+});
+
+test('espejo plano: los rayos no bajan del piso ni cruzan la vela, el espejo se apoya en el piso y el ojo está', () => {
+  for (let d = 2; d <= 14; d++) {
+    const g = idea('espejo-plano').juega.dibujo({ d }).datos, e = g.espejos[0];
+    assert.ok(Math.abs(e.y - e.alto / 2) < 1e-9, `d = ${d}: el espejo sigue bajo el piso`);
+    for (const l of g.lineas) for (const p of l.puntos) assert.ok(p[1] >= -1e-9, `d = ${d}: un rayo baja del piso`);
+    // Ningún rayo pasa por la vela (x = −d, de 0 a su alto) salvo por la punta de la llama.
+    const h = g.velas[0].alto;
+    for (const l of g.lineas.filter(x => !x.punteada && !x.puntos.every(q => Math.abs(q[1]) < 1e-9))) for (let k = 1; k < l.puntos.length; k++) {
+      const [a, b] = [l.puntos[k - 1], l.puntos[k]];
+      if ((a[0] + d) * (b[0] + d) >= 0) continue;
+      const y = a[1] + (b[1] - a[1]) * (-d - a[0]) / (b[0] - a[0]);
+      assert.ok(y > h - 1e-6, `d = ${d}: un rayo cruza la vela a la altura ${y}`);
+    }
+    if (d <= 8) assert.equal(g.ojos.length, 1, `d = ${d}: «tu ojo» sin ojo`);
+  }
+});
+
+test('la linterna y el láser quedan dentro de su medio a cualquier ángulo', () => {
+  for (const id of ['snell', 'reflexion-total']) for (let a = 5; a <= 85; a += 5) {
+    const g = idea(id).juega.dibujo({ a, m: idea(id).juega.controles.find(c => c.opciones)?.opciones[0].valor }).datos;
+    const fuente = (g.linternas || g.lasers)[0], largo = g.linternas ? 2.9 : 3.2, ang = fuente.ang * Math.PI / 180;
+    const cola = [fuente.x - largo * Math.cos(ang), fuente.y - largo * Math.sin(ang)], agua = g.medios[0];
+    for (const [x, y] of [[fuente.x, fuente.y], cola]) {
+      assert.ok(Math.sign(y) === Math.sign(fuente.y) || Math.abs(y) < 1e-9, `${id} a = ${a}: la fuente cruza la superficie`);
+      if (y < 0) assert.ok(y > agua.y0, `${id} a = ${a}: la linterna atraviesa el fondo`);
+    }
+  }
+});
+
+// Guarda (no es corrección): la vista ya era la misma. Lo que ve el lector sale del tamaño con que la app muestra cada
+// pantalla (app/estilos.css, cuenta B); queda anotado en rutinas/frio/fisica.optica-geometrica.md.
+test('fabricante: Lee y Juega usan la misma vista, y un foco mayor se dibuja más largo', () => {
+  const j = idea('fabricante').juega, cota = v => j.dibujo(v).datos.cotas[0];
+  const lee = idea('fabricante').lee.tarjetas.map(b => b.dibujo).filter(Boolean).map(datosDe);
+  for (const l of lee) assert.deepEqual(l.vista, j.dibujo({ R: 20, n: 1.5 }).datos.vista);
+  const largo = c => Math.abs(c.a[0] - c.de[0]);
+  assert.ok(largo(cota({ R: 30, n: 1.6 })) > largo(cota({ R: 20, n: 1.5 })), 'f = 25 cm se dibuja más corto que f = 20 cm');
+});
+
+test('Datos: la idea 4 no habla de lentes y el espejo plano no da la respuesta', () => {
+  const c = idea('espejo-concavo');
+  const todos = [...c.ejemplos.map(e => e.datos), ...[0, 1, 2, 3, 4, 5].map(s => [c.resuelve.generar(s).datos, c.ahoraTu.generar(s).datos])];
+  assert.ok(!/lente/i.test(plano(todos)), 'los Datos del espejo nombran lentes');
+  const p = idea('espejo-plano');
+  for (let s = 0; s < 30; s++) assert.ok(!/debe medir la mitad|mismo tamaño que el objeto/.test(plano(p.ahoraTu.generar(s).datos)), `plano ${s}`);
+  for (const e of p.ejemplos) assert.ok(!/debe medir la mitad|mismo tamaño que el objeto/.test(plano(e.datos)), e.titulo);
+});
+
+test('Predice 4: antes de responder, el dibujo es el caso viejo, tenue y marcado, con la pregunta', () => {
+  const d = idea('espejo-concavo').predice.dibujo.datos, t = plano((d.textos || []).map(x => x.t));
+  assert.ok(/antes: f = 10 cm/.test(t) && /\?/.test(t), t);
+  assert.ok(d.velas.filter(v => v.imagen).every(v => v.tenue));
+});

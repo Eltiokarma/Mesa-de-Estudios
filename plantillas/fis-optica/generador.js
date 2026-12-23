@@ -100,7 +100,9 @@
       paso(`v = 300 000 / ${f(c.n)}${igual(correcta)}${f(correcta, 0)} km/s`);
       error('OG-POR', 300000 * c.n, 'Bien usada la rapidez en el vacío, pero n = c / v: se divide entre el índice, no se multiplica.');
       error('OG-RESTA', 300000 / (c.n + 1), 'Bien dividida la rapidez en el vacío, pero entre n, no entre n + 1.');
-      error('OG-MENOS', 300000 * (2 - c.n), 'Bien pensado que la luz va más lenta, pero n no es lo que se le quita: v = c / n.');
+      // Con n ≥ 2, «quitarle n» daba una rapidez negativa (auditoría, 23 dic): ahí el error es dividir entre n − 1.
+      if (c.n < 1.8) error('OG-MENOS', 300000 * (2 - c.n), 'Bien pensado que la luz va más lenta, pero n no es lo que se le quita: v = c / n.');
+      else error('OG-UNO', 300000 / (c.n - 1), 'Bien dividida la rapidez en el vacío, pero entre n, no entre n − 1.');
     } else if (tipo === 'snell-indice') {
       datos.push(D.snell, D.aire, `${SEN_TXT[c.a]}; ${SEN_TXT[c.b]}.`);
       enunciado = ['Un rayo pasa del aire a un plástico. Llega con ', T1(`θ₁ = ${c.a}°`), ' y dentro del plástico forma ', T2(`θ₂ = ${c.b}°`), ' con la normal.'];
@@ -141,7 +143,8 @@
       else error('OG-ANGULO', 90 / c.c, 'Bien comparado con el ángulo rasante, pero se dividen senos, no grados.');
     } else if (tipo === 'circulo') {
       unidad = 'm'; const s = 1 / c.n, tan = s / Math.sqrt(1 - s * s), ang = c.n === 1.25 ? 53 : 37;
-      datos.push(D.critico, D.aire, D.tan);
+      // El ángulo crítico se busca por su seno: sin sen 37° y sen 53° no se llega a la tangente (auditoría, 23 dic).
+      datos.push(D.critico, D.aire, `${SEN_TXT[37]}; ${SEN_TXT[53]}.`, D.tan);
       enunciado = [`Una lámpara está a ${f(c.h)} m de profundidad en un estanque con un líquido de índice ${N_TXT(c.n)}.`];
       pregunta = ['¿Qué radio tiene el círculo de la superficie por donde sale su luz?'];
       correcta = c.h * tan;

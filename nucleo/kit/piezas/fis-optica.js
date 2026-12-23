@@ -17,13 +17,14 @@
  *   circulos   [{ c: [x, y], r, color?, grosor?, punteada?, relleno?, op? }]
  *   lasers     [{ x, y, ang }]   puntero láser: (x, y) es la boca y el cuerpo queda detrás, opuesto a ang
  *   linternas  [{ x, y, ang }]   linterna: (x, y) es la boca
- *   velas      [{ x, y, alto (cm; negativo, invertida), imagen?: true, tenue? }]   vela de pie sobre (x, y); la imagen va
- *              punteada; tenue: con menos brillo
+ *   velas      [{ x, y, alto (cm; negativo, invertida), imagen?: true, real?: true, tenue? }]   vela de pie sobre (x, y); la
+ *              imagen virtual va punteada y la real, con trazo continuo y sin relleno; tenue: con menos brillo
  *   ojos       [{ x, y, ang }]   un ojo que mira hacia ang
  *   personas   [{ x, y, alto, mira: 'izq'|'der' }]   una persona de pie sobre (x, y)
  *   puntos     [{ x, y, r?, color?, hueco? }]
  *   flechas    [{ de: [x, y], ang, largo (cm) | px, color?, grosor?, punteada?, texto?, dx?, dy?, ancla? }]
- *   cotas      [{ de, a, texto, lado?: 1|-1, color? }]   una medida con sus topes y su rótulo
+ *   cotas      [{ de, a, texto, lado?: 1|-1, color?, ancla?: 'end'|'start' }]   una medida con sus topes y su rótulo
+ *              (centrado, o apoyado en el extremo derecho o izquierdo)
  *   textos     [{ x, y, t, ancla?, color?, peso?, tam? }]
  * Para «Mira», datos = { pasos: [datos…] } con estado = { paso }.
  *
@@ -156,6 +157,9 @@
       // El rótulo va al costado de la medida, centrado en ella: lado 1, arriba (o a la derecha si la medida es vertical).
       const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, vertical = Math.abs(ux) < 0.35;
       if (vertical) s += txt(ctx, mx + lado * 8, my + 4.5, c.texto, { ancla: lado > 0 ? 'start' : 'end', tam: 12, color: c.color });
+      // ancla 'end' o 'start': el rótulo se apoya en el extremo derecho (o izquierdo) de la medida y no se centra, para
+      // que una medida corta junto a un espejo no lo empuje encima de lo que hay al otro lado.
+      else if (c.ancla === 'end' || c.ancla === 'start') s += txt(ctx, c.ancla === 'end' ? Math.max(x1, x2) - 4 : Math.min(x1, x2) + 4, my + (lado > 0 ? -8 : 17), c.texto, { ancla: c.ancla, tam: 12, color: c.color });
       else s += txt(ctx, mx, my + (lado > 0 ? -8 : 17), c.texto, { ancla: 'middle', tam: 12, color: c.color });
     }
     return s;
@@ -217,17 +221,18 @@
     for (const p of forma) marca(ctx, p[0], p[1], p[0], p[1]);
     return `<g data-prueba="${tipo}" data-ang="${n(o.ang)}"><path d="${camino(forma, true)}" fill="currentColor" fill-opacity="${tipo === 'linterna' ? 0.35 : 0.8}" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>${boton}</g>`;
   }
-  // Vela de pie sobre (x, y): cuerpo, mecha y llama. Con alto negativo, la vela va invertida (la imagen real). La imagen
-  // se dibuja con trazo punteado y sin relleno para que no se confunda con la vela de verdad.
+  // Vela de pie sobre (x, y): cuerpo, mecha y llama. Con alto negativo, la vela va invertida. Una imagen (imagen: true)
+  // va sin relleno: la real (real: true), con trazo continuo, porque la luz sí pasa por ella; la virtual, punteada, como
+  // las prolongaciones de los rayos (lector en frío, 23 dic: la real punteada parecía virtual).
   function vela(ctx, g, v) {
     const cx = g.X(v.x), y0 = g.Y(v.y), H = v.alto * g.k, s = Math.sign(H) || 1, A = Math.abs(H);
     const w = Math.max(5, Math.min(12, A * 0.24)), cuerpoH = A * 0.7, yTop = y0 - s * cuerpoH, llama = A * 0.3;
     const yL = yTop - s * llama;
-    const im = v.imagen, sty = im ? ' stroke-dasharray="3 2.5"' : '';
-    let out = `<g data-prueba="vela" data-alto="${n(v.alto)}"${im ? ' data-imagen="1"' : ''}${v.tenue ? ' opacity="0.45"' : ''}>`
+    const im = v.imagen, real = im && v.real, sty = im && !real ? ' stroke-dasharray="3 2.5"' : '';
+    let out = `<g data-prueba="vela" data-alto="${n(v.alto)}"${im ? ` data-imagen="${real ? 'real' : 'virtual'}"` : ''}${v.tenue ? ' opacity="0.45"' : ''}>`
       + `<rect x="${n(cx - w / 2)}" y="${n(Math.min(y0, yTop))}" width="${n(w)}" height="${n(cuerpoH)}" rx="1.5" fill="${im ? 'none' : 'var(--card)'}" stroke="currentColor" stroke-width="1.8"${sty}/>`
       + `<path d="M${n(cx)} ${n(yTop)}L${n(cx)} ${n(yTop - s * llama * 0.25)}" stroke="currentColor" stroke-width="1.4"/>`
-      + `<path d="M${n(cx)} ${n(yL)}C${n(cx + w * 0.55)} ${n(yL + s * llama * 0.45)} ${n(cx + w * 0.4)} ${n(yTop - s * llama * 0.15)} ${n(cx)} ${n(yTop - s * llama * 0.2)}C${n(cx - w * 0.4)} ${n(yTop - s * llama * 0.15)} ${n(cx - w * 0.55)} ${n(yL + s * llama * 0.45)} ${n(cx)} ${n(yL)}Z" fill="${im ? 'none' : 'currentColor'}" fill-opacity="0.55" stroke="currentColor" stroke-width="1.4"${sty}/></g>`;
+      + `<path d="M${n(cx)} ${n(yL)}C${n(cx + w * 0.55)} ${n(yL + s * llama * 0.45)} ${n(cx + w * 0.4)} ${n(yTop - s * llama * 0.15)} ${n(cx)} ${n(yTop - s * llama * 0.2)}C${n(cx - w * 0.4)} ${n(yTop - s * llama * 0.15)} ${n(cx - w * 0.55)} ${n(yL + s * llama * 0.45)} ${n(cx)} ${n(yL)}Z" fill="${im ? (real ? 'currentColor' : 'none') : 'currentColor'}" fill-opacity="${real ? 0.25 : 0.55}" stroke="currentColor" stroke-width="1.4"${sty}/></g>`;
     marca(ctx, cx - w / 2 - 1, Math.min(y0, yL), cx + w / 2 + 1, Math.max(y0, yL));
     return out;
   }

@@ -51,6 +51,8 @@
   }
   // Opciones de «Ahora tú»: la correcta y tres errores con valor distinto (la app las baraja). Cada siFuera recibe el
   // texto de su alternativa: así la explicación dice exactamente el valor que ese error produce.
+  // El último número que se lee en una alternativa (null si no tiene): «unos 36,9°» → 36,9; «√2 ≈ 1,41» → 1,41.
+  const num = t => { const m = String(t).replace(/\s/g, '').replace(/−/g, '-').match(/-?\d+(?:,\d+)?/g); return m ? +m[m.length - 1].replace(',', '.') : null; };
   function opciones(correcta, distractores, fmt) {
     const bien = typeof correcta === 'string' ? correcta : fmt(correcta), vistos = new Set([bien]);
     const ops = [{ id: 'c', texto: bien, correcta: true }];
@@ -59,7 +61,9 @@
       // Un valor que no se escribe exacto con esos decimales va con «unos» (lecciones, 15).
       const t0 = d.texto !== undefined ? d.texto : fmt(d.valor), m = String(t0).replace(/\s/g, '').replace('−', '-').match(/-?\d+(?:,\d+)?/);
       const t = d.texto === undefined && m && Math.abs(+m[0].replace(',', '.') - d.valor) > 1e-9 * Math.max(1, Math.abs(d.valor)) ? `unos ${t0}` : t0;
-      if (vistos.has(t)) continue;
+      // Tampoco dos opciones que digan casi lo mismo: «37°» y «unos 37°», o «√2 ≈ 1,41» y «1,41» (auditoría, 23 dic).
+      const v = num(t);
+      if (vistos.has(t) || (v !== null && ops.some(o => num(o.texto) !== null && Math.abs(num(o.texto) - v) <= 0.02 * Math.max(Math.abs(v), 1e-9)))) continue;
       vistos.add(t);
       ops.push({ id: d.id, texto: t, error: d.error, valor: d.valor, siFuera: typeof d.siFuera === 'function' ? d.siFuera(t) : d.siFuera });
     }
@@ -86,6 +90,7 @@
   const inv = R => (Number.isFinite(R) ? 1 / R : 0);
   const focoFab = (nL, nM, R1, R2) => 1 / ((nL / nM - 1) * (inv(R1) + inv(R2)));
   // Senos de la tabla que usa el examen (los de 37° y 53° son los del triángulo 3-4-5, aproximados).
+  const CRIT_MON = Math.asin(0.8) * GR, XMON = 6 * Math.tan(CRIT_MON * RAD);   // la moneda de los ejemplos: 53° y 8 cm
   const SEN = { 16: 0.28, 30: 0.5, 37: 0.6, 45: Math.SQRT1_2, 53: 0.8, 60: Math.sqrt(3) / 2, 74: 0.96, 90: 1 };
   const SEN_TXT = { 16: '0,28', 30: '1/2', 37: '0,6', 45: '√2/2', 53: '0,8', 60: '√3/2', 74: '0,96', 90: '1' };
 
@@ -119,10 +124,14 @@
     critico: ['sen ', TC, ' = ', N2, ' / ', N1, ', si la luz va hacia un medio de índice menor (', N2, ' < ', N1, ')'],
     pasa: 'Con un ángulo mayor que el crítico, la luz no sale: se refleja toda',
     plano: 'Espejo plano: la imagen queda tan lejos detrás del espejo como el objeto está delante',
-    mitad: 'Para verse entero en un espejo plano, el espejo debe medir la mitad de la altura de la persona',
+    // Antes decía «el espejo debe medir la mitad de la altura», que es la respuesta (lector en frío, 23 dic).
+    mitad: 'Cada punto del cuerpo se ve en el espejo a la mitad de la altura entre ese punto y los ojos',
     ecu: [frac('1', FF), ' = ', frac('1', DO), ' + ', frac('1', DI)],
     fR: [FF, ' = R / 2 en un espejo esférico de radio R'],
     signos: 'f es positiva si el espejo es cóncavo o la lente converge, y negativa si es convexo o la lente diverge',
+    // En la idea 4 todavía no hay lentes (lector en frío, 23 dic): su Datos solo habla de espejos.
+    signosE: 'f es positiva si el espejo es cóncavo y negativa si es convexo',
+    signosL: 'f es positiva si la lente converge y negativa si diverge',
     real: [DI, ' > 0: imagen real; ', DI, ' < 0: imagen virtual'],
     m: ['Aumento: m = −', DI, ' / ', DO, ' = ', HI, ' / ', HO, ' (m < 0: imagen invertida)'],
     fab: [frac('1', FF), ' = (', NL, ' / ', NM, ' − 1)(', frac('1', R1), ' + ', frac('1', R2), ')'],
@@ -146,20 +155,25 @@
   function frontera(o) {
     const s = o.desde === -1 ? -1 : 1, ta = o.ta, tb = o.tb;
     const angF = s > 0 ? 90 + ta : 270 - ta, angP = s > 0 ? -90 + tb : 90 - tb, angR = s > 0 ? 90 - ta : 270 + ta;
-    const F = polar(LR, angF), lineas = [{ puntos: [[0, 6.6], [0, -6.6]], punteada: true, grosor: 1.2, op: 0.7 }];
+    // La fuente se acerca al punto de llegada cuando el rayo va casi vertical: así el láser y la linterna caben enteros
+    // en su medio (lector en frío, 23 dic: la linterna se salía por el fondo de la piscina).
+    const largo = o.fuente === 'linterna' ? 2.9 : 3.2, LF = Math.min(LR, 6.2 / Math.max(Math.cos(ta * RAD), 1e-6) - largo);
+    const F = polar(LF, angF), lineas = [{ puntos: [[0, 6.6], [0, -6.6]], punteada: true, grosor: 1.2, op: 0.7 }];
     lineas.push({ puntos: [F, [0, 0]], grosor: 2.4, puntas: [0.55] });
     if (o.reflejado) lineas.push({ puntos: [[0, 0], polar(LR * (o.reflejado === 'todo' ? 1 : 0.85), angR)], grosor: o.reflejado === 'todo' ? 2.4 : 1.6, op: o.reflejado === 'todo' ? 1 : 0.55, puntas: [0.6] });
     if (tb !== null && tb !== undefined && !o.ocultaP) lineas.push({ puntos: [[0, 0], polar(LR, angP)], grosor: 2.4, puntas: [0.6] });
     // Cada rótulo va del lado de afuera de su rayo, lejos de la normal, para que ninguna línea lo cruce.
     const fuera = (borde, hacia) => borde + hacia * 16;
     const arcos = o.rotA === false ? [] : [{ c: [0, 0], r: 34, de: s > 0 ? 90 : 270 - ta, a: s > 0 ? 90 + ta : 270, color: o.colorA || 'o', texto: o.rotA, rt: 46,
-      en: s > 0 ? Math.min(fuera(90 + ta, 1), 168) : Math.max(fuera(270 - ta, -1), 192), ancla: 'end' }];
+      en: s > 0 ? (ta > 55 ? 90 + ta / 2 : Math.min(fuera(90 + ta, 1), 168)) : Math.max(fuera(270 - ta, -1), 192), ancla: 'end' }];
     if (tb !== null && tb !== undefined && !o.ocultaP && o.rotB !== false) arcos.push({ c: [0, 0], r: 30, de: s > 0 ? -90 : 90 - tb, a: s > 0 ? -90 + tb : 90, color: 'i', texto: o.rotB, rt: 44,
-      en: s > 0 ? Math.min(fuera(-90 + tb, 1), -12) : Math.max(fuera(90 - tb, -1), 12), ancla: 'start' });
+      // Un rayo de salida casi rasante deja el rótulo dentro del ángulo, entre la normal y el rayo.
+      en: s > 0 ? Math.min(fuera(-90 + tb, 1), -12) : tb > 55 ? 90 - tb / 2 : Math.max(fuera(90 - tb, -1), 12), ancla: 'start' });
     if (o.rotR) arcos.push({ c: [0, 0], r: 24, de: s > 0 ? 90 - ta : 270, a: s > 0 ? 90 : 270 + ta, texto: o.rotR, rt: 40,
       en: s > 0 ? Math.max(fuera(90 - ta, -1), 12) : Math.min(fuera(270 + ta, 1), 348), ancla: 'start' });
     const datos = { vista: V1, medios: [{ x0: -10, x1: 10, y0: -7, y1: 0 }], lineas, arcos,
-      textos: [{ x: -8.6, y: 0.8, t: o.arriba || 'aire', ancla: 'start' }, { x: -8.6, y: -0.85, t: o.abajo || 'agua', ancla: 'start' }].concat(o.textos || []),
+      // Los nombres de los medios van en las esquinas de la derecha, lejos de la fuente y de los rótulos de los ángulos.
+      textos: [{ x: 9, y: 6.2, t: o.arriba || 'aire', ancla: 'end' }, { x: 9, y: -6.3, t: o.abajo || 'agua', ancla: 'end' }].concat(o.textos || []),
       alt: o.alt };
     datos[o.fuente === 'linterna' ? 'linternas' : 'lasers'] = [{ x: F[0], y: F[1], ang: angF + 180 }];
     return FIG(datos);
@@ -226,7 +240,7 @@
       respuesta: ['n = ', neg('1,6')] },
     { nivel: 2, titulo: 'Con el transportador',
       enunciado: ['Con un transportador se mide que un rayo llega a un bloque de vidrio formando 30° con la superficie y que, adentro, forma 60° con la superficie. ¿Cuál es el índice del vidrio?'],
-      datos: [D.snell, D.normal, D.sen30],
+      datos: [D.snell, D.aire, D.normal, D.sen30],
       solucion: [
         { texto: 'Primero, los ángulos desde la normal:', ecuacion: [T1, ' = 90° − 30° = 60°', SEP, T2, ' = 90° − 60° = 30°'] },
         { texto: 'Después, Snell con el aire arriba:', ecuacion: ['n = ', frac('sen 60°', 'sen 30°'), ' = √3 ≈ ', neg('1,73')] },
@@ -242,7 +256,7 @@
       respuesta: [T2, ' = ', pI('30°')] },
     { nivel: 2, titulo: 'Reflejado y refractado en ángulo recto',
       enunciado: ['Un rayo llega del aire a un líquido con ', T1, ' = 53°. El rayo que rebota y el que entra forman 90° entre sí. ¿Cuál es el índice del líquido?'],
-      datos: [D.snell, D.reflejo, D.sen37],
+      datos: [D.snell, D.aire, D.reflejo, D.sen37],
       solucion: [
         { texto: 'El reflejado forma 53° con la normal. Entre él y el que entra hay 90°, así que el que entra forma con la normal:', ecuacion: [T2, ' = 180° − 53° − 90° = 37°'] },
         { texto: 'Snell:', ecuacion: ['n = ', frac('0,8', '0,6'), ' = ', frac('4', '3'), ' ≈ ', neg('1,33')] },
@@ -279,10 +293,10 @@
     { nivel: 3, titulo: 'Una lámina de vidrio',
       enunciado: ['Un rayo atraviesa una lámina de vidrio de caras paralelas (n = 1,5) que está en el aire. Entra con ', T1, ' = 37°. ¿Qué ángulo forma con la normal al salir por la otra cara?'],
       alternativas: ['Unos 24°', '37°', '53°', 'No sale', '0°'],
-      datos: [D.snell, D.sen37],
+      datos: [D.snell, D.aire, D.sen37],
       solucion: [
-        { texto: 'Al entrar, 1 · sen 37° = 1,5 · sen θ. En la otra cara, la luz llega con ese mismo θ, porque las caras son paralelas.' },
-        { texto: 'Al salir: 1,5 · sen θ = 1 · sen θ₃. El producto es el mismo de la primera cara, así que sen θ₃ = sen 37° y el rayo sale con ', ecuacion: ['θ₃ = ', neg('37°')] },
+        { texto: ['Al entrar, 1 · sen 37° = 1,5 · sen ', T2, '. En la otra cara, la luz llega con ese mismo ', T2, ', porque las caras son paralelas.'] },
+        { texto: ['Al salir: 1,5 · sen ', T2, ' = 1 · sen θ₃. El producto es el mismo de la primera cara, así que sen θ₃ = sen 37° y el rayo sale con:'], ecuacion: ['θ₃ = ', neg('37°')] },
         { texto: 'Unos 24° es el ángulo dentro del vidrio; 53° supone que se desvía más al salir; «no sale» y 0° no cumplen el producto n · sen θ.' },
       ],
       respuesta: [neg('B'), ', 37°: sale paralelo al rayo que entró'] },
@@ -391,7 +405,7 @@
         frontera({ ta: 53, tb: snellDe(1, 4 / 3, 53), reflejado: true, rotA: 'θ_{1} = 53°', rotB: 'θ_{2} = 37°', alt: 'El rayo entra al agua y se acerca a la normal: forma 37° con ella.' }).datos,
         frontera({ ta: 53, tb: snellDe(1, 4 / 3, 53), rotA: 'θ_{1} = 53°', rotB: 'θ_{2} = 37°', alt: 'El rayo que llega con 53° y el que entra con 37°, sin el reflejado.' }).datos,
         frontera({ desde: -1, ta: 37, tb: SALE, fuente: 'linterna', rotA: 'θ_{1} = 37°', rotB: `θ_{2} ≈ ${f(SALE, 0)}°`, alt: 'Desde el agua, con 37°, el rayo sale al aire alejándose de la normal: unos 53°.' }).datos,
-        frontera({ ta: 0.001, tb: 0.001, rotA: false, rotB: false, textos: [{ x: 2.6, y: 4.6, t: 'por la normal, sigue recto' }], alt: 'Un rayo que baja por la normal entra al agua sin desviarse.' }).datos,
+        frontera({ ta: 0.001, tb: 0.001, rotA: false, rotB: false, textos: [{ x: 1.5, y: 2.2, t: 'por la normal, sigue recto', ancla: 'start' }], alt: 'Un rayo que baja por la normal entra al agua sin desviarse.' }).datos,
       ] },
       pasos: [
         { estado: { paso: 0 }, texto: 'Una parte de la luz rebota. El rayo reflejado sale del otro lado de la normal, con el mismo ángulo que el rayo que llega.', ecuacion: ['ángulo del reflejado = ', T1] },
@@ -575,9 +589,21 @@
         { texto: 'El radio es el cateto opuesto a θc, y la profundidad, el cateto vecino:', ecuacion: ['R = 2 · tan 37° = 2 · ', frac('3', '4'), ' = ', neg('1,5 m')] },
       ],
       respuesta: ['R = ', neg('1,5 m')] },
+    // La moneda: θc = asen(4/5) y el rayo toca la superficie a 6 · tan θc del pie de la moneda.
     { nivel: 2, titulo: 'La moneda que deja de verse',
       enunciado: ['Una moneda está a 6 cm de profundidad en un líquido de índice 5/4. Desde la moneda, la luz sale por la superficie solo hasta cierta distancia horizontal. ¿Cuál es esa distancia?'],
-      datos: [D.critico, D.sen37, D.tan37],
+      datos: [D.critico, D.aire, D.sen37, D.tan37],
+      // Figura (lector en frío, 23 dic): la moneda, la profundidad y el último rayo que sale, rasante. El rayo va con su
+      // ángulo, calculado; la distancia horizontal queda como pregunta.
+      figura: FIG({ vista: { x0: -4, x1: 14, y0: -8.6, y1: 3.4 },
+        medios: [{ x0: -3.7, x1: 13.7, y0: -8.3, y1: 0, op: 0.12, texto: 'líquido (n = 5/4)', tx: 4.6, ty: -7.6 }],
+        rects: [{ x: 0, y: -6, w: 1.8, h: 0.4, relleno: 'card', grosor: 1.6 }],
+        lineas: [{ puntos: [[XMON, -2.6], [XMON, 2]], grosor: 1, punteada: true, op: 0.7 },
+          { puntos: [[0, -5.8], [XMON, 0], [13.6, 0]], grosor: 1.6, puntas: [0.3] }],
+        arcos: [{ c: [XMON, 0], r: 26, de: 270 - CRIT_MON, a: 270, color: 'h', texto: 'θ_{c}', en: 270 - CRIT_MON / 2 }],
+        cotas: [{ de: [-2.2, -6], a: [-2.2, 0], texto: '6 cm', lado: -1 }, { de: [0, 1.4], a: [XMON, 1.4], texto: 'x = ?', lado: 1 }],
+        textos: [{ x: 13.4, y: 2.4, t: 'aire', ancla: 'end' }, { x: 0, y: -7.1, t: 'moneda' }],
+        alt: 'Una moneda a 6 cm de profundidad; el último rayo que sale llega a la superficie con el ángulo crítico y sigue rasante. La distancia horizontal x es la pregunta.' }),
       solucion: [
         { texto: 'El último rayo que sale llega con el ángulo crítico:', ecuacion: ['sen ', TC, ' = ', frac('1', '5/4'), ' = 0,8  →  ', TC, ' = 53°'] },
         { texto: 'La distancia horizontal es el cateto opuesto:', ecuacion: ['x = 6 · tan 53° = 6 · ', frac('4', '3'), ' = ', neg('8 cm')] },
@@ -657,7 +683,10 @@
   const CIR_AT = [{ n: 5 / 3, c: 37, h: 8 }, { n: 1.25, c: 53, h: 6 }, { n: Math.SQRT2, c: 45, h: 5 }, { n: 5 / 3, c: 37, h: 12 }, { n: 1.25, c: 53, h: 9 }];
   const TAN = { 37: 0.75, 45: 1, 53: 4 / 3 }, TAN_TXT = { 37: '3/4', 45: '1', 53: '4/3' };
   const nPal = x => (Math.abs(x - 5 / 3) < 1e-9 ? '5/3' : Math.abs(x - 4 / 3) < 1e-9 ? '4/3' : Math.abs(x - Math.SQRT2) < 1e-9 ? '√2' : f(x, 2));
-  const afuera = n2 => (n2 === 1 ? 'el aire' : 'el agua (n = 4/3)');
+  // Cada medio con su nombre: antes todo n₂ ≠ 1 se llamaba «agua (n = 4/3)», también el de 1,2 (auditoría, 23 dic).
+  const afuera = n2 => (n2 === 1 ? 'el aire' : Math.abs(n2 - 4 / 3) < 1e-9 ? 'el agua (n = 4/3)' : `un plástico de índice ${nPal(n2)}`);
+  const sinArticulo = t => t.replace(/^el /, '');
+  const COS = { 37: 0.8, 45: Math.SQRT1_2, 53: 0.6, 60: 0.5, 30: Math.sqrt(3) / 2 };
   function casoTotal(tipo, r, resuelto) {
     if (tipo === 0) return Object.assign({ tipo }, r.de(resuelto ? CRIT_RES : CRIT_AT));
     if (tipo === 1) { const q = r.de(resuelto ? NDE_RES : NDE_AT); return Object.assign({ tipo, n: q.n2 / SEN[q.c] }, q); }
@@ -667,7 +696,7 @@
   const enunTotal = q => (q.tipo === 0 ? [`La luz va de un medio de índice ${nPal(q.n1)} hacia ${afuera(q.n2)}. ¿Cuál es su ángulo crítico?`]
     : q.tipo === 1 ? [`La luz que va de un material hacia ${afuera(q.n2)} tiene un ángulo crítico de ${q.c}°. ¿Cuál es el índice del material?`]
       : [`Un foco está a ${f(q.h)} m de profundidad en un estanque con un líquido de índice ${nPal(q.n)}. ¿Cuál es el radio del círculo por donde sale la luz?`]);
-  const datosTotal = q => [D.critico, ...(q.tipo === 1 || q.n2 === 1 ? [D.aire] : []), ...datosSen(q.c), ...(q.tipo === 2 ? [D.tan37, 'tan 45° = 1'] : [])];
+  const datosTotal = q => [D.critico, ...(q.tipo !== 2 && q.n2 === 1 ? [D.aire] : []), ...datosSen(q.c), ...(q.tipo === 2 ? [D.tan37, 'tan 45° = 1'] : [])];
   const nFmt2 = x => (Math.abs(x - 5 / 3) < 1e-9 ? '5/3 ≈ 1,67' : Math.abs(x - Math.SQRT2) < 1e-9 ? '√2 ≈ 1,41' : Math.abs(x - 2 / Math.sqrt(3)) < 1e-9 ? '2/√3 ≈ 1,15' : Math.abs(x - 20 / 9) < 1e-9 ? '20/9 ≈ 2,22' : f(x, 2));
 
   const totalIdea = {
@@ -815,7 +844,7 @@
           const err = [{ id: 'superficie', valor: 90 - q.c, error: 'SN-SUPERFICIE', siFuera: t => `Hallar el ángulo está bien, pero ${t} se mide desde la superficie; θc se mide desde la normal.` },
             { id: 'nohay', texto: 'No hay ángulo crítico', error: 'RT-NOHAY', siFuera: 'Es cierto que hacia un medio de mayor índice no hay ángulo crítico. Pero aquí el índice baja, y entonces sí hay.' }];
           if (q.n2 === 1) err.push({ id: 'rasante', texto: '90°', error: 'RT-RASANTE', siFuera: 'Es cierto que 90° aparece en el ángulo crítico. Pero es el ángulo de afuera, el del rayo rasante; θc es el de adentro.' });
-          else err.push({ id: 'aire', valor: Math.asin(1 / q.n1) * GR, error: 'RT-AIRE', siFuera: t => `Usar sen θc = n₂ / n₁ está bien, pero afuera hay agua, no aire. Con aire sale ${t}.` });
+          else err.push({ id: 'aire', valor: Math.asin(1 / q.n1) * GR, error: 'RT-AIRE', siFuera: t => `Usar sen θc = n₂ / n₁ está bien, pero afuera hay ${sinArticulo(afuera(q.n2))}, no aire. Con aire sale ${t}.` });
           err.push({ id: 'grados', valor: 90 * q.n2 / q.n1, error: 'SN-ANGULOS', siFuera: t => `Comparar los dos índices está bien, pero la proporción va con los senos, no con los ángulos. Con los ángulos sale ${t}.` });
           return { pregunta: enunTotal(q), datos: datosTotal(q), opciones: opciones(q.c, err, grados),
             solucion: { texto: 'El índice de afuera entre el de adentro:', ecuacion: ['sen ', TC, ` = ${nPal(q.n2)} / ${nPal(q.n1)} = ${SEN_TXT[q.c]}  →  `, TC, ' = ', pH(`${q.c}°`)] } };
@@ -824,8 +853,10 @@
           return { pregunta: enunTotal(q), datos: datosTotal(q),
             opciones: opciones(nFmt2(q.n), [
               { id: 'invertida', texto: f(SEN[q.c] / q.n2, 2), error: 'SN-INVERSA', siFuera: t => `Usar el ángulo crítico está bien, pero el índice de adentro va solo: n₁ = n₂ / sen θc. Al revés sale ${t}.` },
-              { id: 'coseno', texto: f(q.n2 / Math.cos(q.c * RAD), 2), error: 'SN-SUPERFICIE', siFuera: t => `Despejar n₁ está bien, pero con el seno del ángulo desde la normal. Con el coseno sale ${t}.` },
+              { id: 'coseno', texto: f(q.n2 / COS[q.c], 2), error: 'SN-SUPERFICIE', siFuera: t => `Despejar n₁ está bien, pero con el seno del ángulo desde la normal. Con el coseno sale ${t}.` },
               { id: 'producto', texto: f(q.n2 * SEN[q.c], 2), error: 'RT-PRODUCTO', siFuera: t => `Usar el índice de afuera está bien, pero se divide entre sen θc, no se multiplica. Multiplicado sale ${t}.` },
+              // Usar la tangente en lugar del seno: cubre los casos en que otro error repite valor (√2 con 45°, 0,8 con 53°).
+              { id: 'tangente', texto: f(q.n2 / (SEN[q.c] / COS[q.c]), 2), error: 'RT-TANGENTE', siFuera: t => `Dividir el índice de afuera entre una razón de θc está bien, pero es el seno, no la tangente. Con la tangente sale ${t}.` },
               { id: 'grados', texto: f(q.n2 * 90 / q.c, 2), error: 'SN-ANGULOS', siFuera: t => `Comparar con el rayo rasante de 90° está bien, pero se usan los senos, no los ángulos. Con los ángulos sale ${t}.` },
             ]),
             solucion: { texto: 'Se despeja el índice de adentro:', ecuacion: [N1, ' = ', frac(nPal(q.n2), SEN_TXT[q.c]), ' = ', neg(nFmt2(q.n))] } };
@@ -834,7 +865,7 @@
         return { pregunta: enunTotal(q), datos: datosTotal(q),
           opciones: opciones(q.R, [
             { id: 'complemento', valor: q.h / TAN[q.c], error: 'RT-TAN', siFuera: t => `Usar la tangente está bien, pero de θc, que está en el foco, frente al radio. Con el otro ángulo sale ${t}.` },
-            { id: 'hipotenusa', valor: q.h / Math.cos(q.c * RAD), error: 'RT-HIPOTENUSA', siFuera: t => `Hallar θc está bien, pero ${t} es el largo del rayo inclinado, no el radio.` },
+            { id: 'hipotenusa', valor: q.h / COS[q.c], error: 'RT-HIPOTENUSA', siFuera: t => `Hallar θc está bien, pero ${t} es el largo del rayo inclinado, no el radio.` },
             { id: 'seno', valor: q.h * SEN[q.c], error: 'RT-SENO', siFuera: t => `Hallar θc está bien, pero el radio es la profundidad por la tangente. Con el seno sale ${t}.` },
             { id: 'diametro', valor: 2 * q.R, error: 'RT-DIAMETRO', siFuera: t => `Usar la tangente de θc está bien, pero ${t} es el ancho del círculo; piden su radio.` },
           ], m),
@@ -864,10 +895,14 @@
   }
   // Rayos principales desde la punta de la vela (−d, h), en coordenadas de lente (lo de después del elemento, a la
   // derecha). fv = Infinity: espejo plano. Cada rayo: { y0 (donde toca el elemento), pendiente después }.
+  // Píxeles por centímetro de una vista en la pieza (320 × 230, margen 6).
+  const escala = v => Math.min(308 / (v.x1 - v.x0), 218 / (v.y1 - v.y0));
   function rayosPrincipales(fv, d, h) {
     if (!Number.isFinite(fv)) return [{ y0: h, k: 0 }, { y0: 0, k: -h / d }];
     const r = [{ y0: h, k: -h / fv }, { y0: 0, k: -h / d }];
-    if (Math.abs(d - fv) > 1e-9) r.push({ y0: -h * fv / (d - fv), k: 0 });
+    // El tercer rayo (por el foco) solo va si toca el espejo o la lente cerca del eje (|y₀| ≤ 1,6 h): con la vela cerca
+    // del foco tocaría muy lejos, alargaría el espejo hasta las cotas, y con dos rayos ya se ve dónde se cruzan.
+    if (Math.abs(d - fv) > 1e-9 && Math.abs(h * fv / (d - fv)) <= 1.6 * Math.abs(h)) r.push({ y0: -h * fv / (d - fv), k: 0 });
     return r;
   }
   // o = { tipo: 'plano'|'espejo'|'lente', fv, d, h, vista, rayos?, imagen?, cotas?: ['o','i','f'], tapa?, tenue?, pantalla?,
@@ -878,37 +913,72 @@
     const X = x => (espejo ? -x : x);   // de coordenadas de lente a la mesa
     const lineas = [{ puntos: [[v.x0 + 0.3, 0], [v.x1 - 0.3, 0]], grosor: 1, op: 0.45 }];
     const P = [-o.d, o.h];
-    if (o.rayos !== false) {
+    // Espejo plano (lector en frío, 23 dic): dos rayos de la punta de la llama que rebotan por encima del piso, uno de
+    // ellos hasta un ojo; sus prolongaciones (salvo con `oculta`) se juntan en la imagen. La pendiente no depende de dₒ,
+    // así que el ojo cabe en la vista con cualquier distancia del control.
+    const ojos = [];
+    if (o.tipo === 'plano' && o.rayos !== false) {
+      // Los dos rayos suben al espejo y rebotan hacia arriba: ninguno cruza la vela ni baja del piso.
+      const ka = 0.22, kb = 0.07, ya = o.h + ka * o.d, yb = o.h + kb * o.d, xe = -o.d - 6, ye = ya + ka * (o.d + 6);
+      const conOjo = xe > v.x0 + 1.2 && ye < v.y1 - 1;
+      for (const [y, k] of [[ya, ka], [yb, kb]]) {
+        lineas.push({ puntos: [P, [0, y]], grosor: 1.6, puntas: [0.55] });
+        const fin = k === ka && conOjo ? [[0, y], [xe + 0.9, ye - 0.9 * ka]] : (recorta(v, [0, y], [v.x0, y - k * v.x0]) || [[0, y], [0, y]]);
+        lineas.push({ puntos: fin, grosor: 1.6, puntas: [0.5] });
+        if (!o.oculta) lineas.push({ puntos: [[0, y], [o.d, o.h]], grosor: 1.2, punteada: true, op: 0.8 });
+      }
+      if (conOjo) ojos.push({ x: xe, y: ye, ang: Math.atan2(ya - ye, -xe) * GR });
+    } else if (o.rayos !== false) {
+      // Después del espejo o la lente, cada rayo llega un poco más allá de la imagen real (no hasta el borde), o se abre
+      // un trecho corto si la imagen es virtual: así los rayos no cruzan las cotas ni los rótulos de abajo (lector en
+      // frío, 23 dic). Sin imagen (la vela en el foco), los rayos paralelos llegan al borde.
+      const hasta = !im ? (espejo ? -v.x0 : v.x1) : im.di > 0 ? 1.3 * im.di : Math.max(0.8 * o.d, 1.2 * Math.abs(fv));
       for (const [i, r] of rayosPrincipales(fv, o.d, o.h).entries()) {
         if (o.tapa === 'arriba' && r.y0 > 0) continue;
         const antes = recorta(v, P, [0, r.y0]);
-        const xf = espejo ? -v.x0 : v.x1, despues = recorta(v, [X(0), r.y0], [X(xf), r.y0 + r.k * xf]);
+        const despues = recorta(v, [X(0), r.y0], [X(hasta), r.y0 + r.k * hasta]);
         if (antes) lineas.push({ puntos: antes, grosor: 1.6, puntas: [0.55] });
         if (despues) lineas.push({ puntos: despues, grosor: 1.6, puntas: [0.5] });
         if (im && im.di < 0) { const atras = recorta(v, [X(0), r.y0], [X(im.di), im.m * o.h]); if (atras) lineas.push({ puntos: atras, grosor: 1.2, punteada: true, op: 0.8 }); }
         if (o.unRayo && i === 0) break;
       }
     }
-    const datos = { vista: v, lineas, velas: [{ x: -o.d, y: 0, alto: o.h }], puntos: [], textos: (o.textos || []).slice(), cotas: [], rects: [] };
-    if (o.tipo === 'plano') datos.espejos = [{ x: 0, y: o.espejoY || 0, alto: o.alto || Math.max(2.4 * o.h, 6), tipo: 'plano', mira: 'izq' }];
-    else if (espejo) datos.espejos = [{ x: 0, y: 0, alto: o.alto || 2.8 * o.h, tipo: fv > 0 ? 'concavo' : 'convexo', mira: 'izq', curva: o.curva }];
-    else datos.lentes = [{ x: 0, y: 0, alto: o.alto || 2.8 * o.h, tipo: fv > 0 ? 'convergente' : 'divergente', tapa: o.tapa }];
+    const datos = { vista: v, lineas, ojos, velas: [{ x: -o.d, y: 0, alto: o.h }], puntos: [], textos: (o.textos || []).slice(), cotas: [], rects: [] };
+    // El espejo plano se apoya en el piso (y = 0): no sigue por debajo.
+    if (o.tipo === 'plano') { const alto = o.alto || Math.max(2.4 * o.h, 6); datos.espejos = [{ x: 0, y: alto / 2, alto, tipo: 'plano', mira: 'izq' }]; }
+    else {
+      // El espejo o la lente es tan alto como haga falta para que todo rayo dibujado lo toque.
+      const toques = o.rayos === false ? [] : rayosPrincipales(fv, o.d, o.h).map(r => Math.abs(r.y0));
+      const alto = o.alto || Math.max(2.8 * o.h, ...toques.map(y => 2 * y + 1));
+      if (espejo) datos.espejos = [{ x: 0, y: 0, alto, tipo: fv > 0 ? 'concavo' : 'convexo', mira: 'izq', curva: o.curva }];
+      else datos.lentes = [{ x: 0, y: 0, alto, tipo: fv > 0 ? 'convergente' : 'divergente', tapa: o.tapa }];
+    }
     // El espejo tiene un solo foco: delante si es cóncavo, detrás si es convexo. La lente tiene uno a cada lado.
     if (Number.isFinite(fv)) for (const xF of espejo ? [fv] : [fv, -fv]) {
       const x = espejo ? -xF : xF;
-      if (x > v.x0 + 0.5 && x < v.x1 - 0.5) { datos.puntos.push({ x, y: 0, r: 3.5, color: 'i' }); datos.textos.push({ x, y: -1.1 * (v.y1 - v.y0) / 24, t: 'F', color: 'i', peso: 700 }); }
+      // La «F» va justo debajo del foco, a unos 17 px: ahí queda el hueco entre los dos rayos que se abren desde el foco.
+      if (x > v.x0 + 0.5 && x < v.x1 - 0.5) { datos.puntos.push({ x, y: 0, r: 3.5, color: 'i' }); datos.textos.push({ x, y: -17 / escala(v), t: 'F', color: 'i', peso: 700 }); }
     }
     if (im && !o.oculta) {
       const xi = X(im.di), hi = im.m * o.h;
-      if (xi > v.x0 + 0.5 && xi < v.x1 - 0.5 && hi > v.y0 + 0.3 && hi < v.y1 - 0.3) datos.velas.push({ x: xi, y: 0, alto: hi, imagen: true, tenue: o.tenue });
+      if (xi > v.x0 + 0.5 && xi < v.x1 - 0.5 && hi > v.y0 + 0.3 && hi < v.y1 - 0.3) datos.velas.push({ x: xi, y: 0, alto: hi, imagen: true, real: im.di > 0, tenue: o.tenue });
       else datos.textos.push({ x: (v.x0 + v.x1) / 2, y: v.y0 + 1.2 * (v.y1 - v.y0) / 24, t: 'la imagen queda fuera del dibujo' });
     }
     if (im && o.pantalla && im.di > 0) datos.rects.push({ x: X(im.di) + 0.6, y: 0, w: 0.8, h: Math.min(v.y1 - v.y0 - 1, 2.8 * o.h), relleno: 'card', grosor: 1.6 });
-    const baja = -(v.y1 - v.y0) * 0.1;
+    // Las cotas van debajo de todo lo dibujado (rayos, imagen y espejo o lente), una debajo de la otra.
+    const k = escala(v);
+    let fondo = Math.min(0, ...lineas.flatMap(l => l.puntos.map(p => p[1])), ...datos.velas.map(x => Math.min(0, x.alto)), ...(datos.espejos || datos.lentes).map(e => e.y - e.alto / 2));
+    if (o.tipo === 'plano') fondo = 0;
+    const baja = Math.max(fondo - 9 / k, v.y0 + 48 / k), bajaI = baja - 24 / k;
     for (const k of o.cotas || []) {
-      if (k === 'o') datos.cotas.push({ de: [-o.d, baja], a: [0, baja], texto: o.rotO || `d_{o} = ${f(o.d, 1)} cm`, color: 'o', lado: -1 });
-      if (k === 'i' && im) datos.cotas.push({ de: [0, 2 * baja], a: [X(im.di), 2 * baja], texto: o.rotI || `d_{i} = ${f(im.di, 1)} cm`, color: 'f', lado: -1 });
+      // Una medida corta (menos de 90 px) apoya su rótulo en el extremo de afuera, para que no pise el espejo o la lente.
+      const pl = o.tipo === 'plano' || o.d * escala(v) < 90;
+      if (k === 'o') datos.cotas.push({ de: [-o.d, baja], a: [0, baja], texto: o.rotO || `d_{o} = ${f(o.d, 1)} cm`, color: 'o', lado: -1, ancla: pl ? 'end' : undefined });
+      if (k === 'i' && im) datos.cotas.push({ de: [0, bajaI], a: [X(im.di), bajaI], texto: o.rotI || `d_{i} = ${f(im.di, 1)} cm`, color: 'f', lado: -1, ancla: pl ? 'start' : undefined });
     }
+    // La pregunta de un ejemplo (lector en frío, 23 dic): una flecha punteada corta que sale del espejo o la lente hacia
+    // el lado donde se mide dᵢ, con su rótulo. Su largo es fijo (40 px): no dice dónde cae la imagen.
+    if (o.preg) datos.flechas = [{ de: [0, 1.2 * o.h], ang: espejo ? 180 : 0, px: 40, color: 'f', punteada: true, texto: o.preg }];
     datos.alt = o.alt;
     return FIG(datos);
   }
@@ -920,8 +990,8 @@
   // =====================================================================================================================
   const V3 = { x0: -16, x1: 16, y0: -5, y1: 12 };
   const H3 = 6;
-  const juegoPlano = val => banco({ tipo: 'plano', d: val.d, h: H3, vista: V3, espejoY: 3, alto: 13, cotas: ['o', 'i'], rotO: `d_{o} = ${f(val.d)} cm`, rotI: `${f(val.d)} cm detrás`,
-    textos: [{ x: val.d, y: H3 + 1.4, t: 'imagen' }],
+  const juegoPlano = val => banco({ tipo: 'plano', d: val.d, h: H3, vista: V3, alto: 11, cotas: ['o', 'i'], rotO: `d_{o} = ${f(val.d)} cm`, rotI: `${f(val.d)} cm detrás`,
+    textos: [{ x: Math.min(13.2, Math.max(3, val.d)), y: H3 + 1.4, t: 'imagen' }],
     alt: `Una vela a ${f(val.d)} cm de un espejo plano; su imagen, punteada, queda ${f(val.d)} cm detrás del espejo, derecha y del mismo alto.` });
   // Martina (1,60 m; ojos a 0,93 de su altura) frente a un espejo colgado entre 120 cm y 175 cm del piso. Ve un punto de
   // su cuerpo por la mitad de la altura entre ese punto y sus ojos: desde 2 · 120 − ojos hasta la cabeza, a cualquier D.
@@ -969,15 +1039,15 @@
       respuesta: [neg('3 m')] },
     { nivel: 1, titulo: 'El tamaño de la imagen',
       enunciado: ['Una persona de 1,6 m se para a 3 m de un espejo plano. ¿Cuánto mide su imagen?'],
-      datos: [D.plano, 'La imagen de un espejo plano tiene el mismo tamaño que el objeto'],
-      solucion: [{ texto: 'El espejo plano no agranda ni achica, sin importar la distancia: la imagen mide lo mismo que la persona.' }],
+      datos: [D.plano, 'Cada punto de la imagen queda frente a su punto del objeto, a la misma altura'],
+      solucion: [{ texto: 'La cabeza de la imagen queda a la altura de la cabeza, y sus pies, a la de los pies. Así, sin importar la distancia, la imagen mide lo mismo que la persona.' }],
       respuesta: [neg('1,6 m')] },
     { nivel: 1, titulo: '¿Se puede proyectar?',
       enunciado: ['Pones una hoja blanca detrás de un espejo plano, donde está la imagen de una vela. ¿Aparece la imagen en la hoja?'],
       datos: [D.plano, 'Una imagen virtual no se puede recoger en una pantalla'],
       solucion: [{ texto: 'Detrás del espejo no llega luz de la vela: los rayos solo parecen venir de allí. La imagen es virtual.' }],
       respuesta: [neg('No'), ': es una imagen virtual'] },
-    { nivel: 1, titulo: 'Un letrero en el espejo',
+    { nivel: 1, titulo: 'La mano que levantas',
       enunciado: ['Levantas la mano derecha frente a un espejo plano. ¿Qué mano levanta tu imagen, vista desde donde estás?'],
       datos: [D.plano, 'Cada punto de la imagen queda frente a su punto del objeto'],
       solucion: [{ texto: 'Tu mano derecha queda frente a su imagen, del mismo lado del espejo. Pero tu imagen te mira de frente: para ella, esa es su mano izquierda.' }],
@@ -985,7 +1055,9 @@
     { nivel: 2, titulo: 'El espejo de cuerpo entero',
       enunciado: ['Carlos mide 1,70 m. ¿Cuánto debe medir, como mínimo, un espejo de pared para que se vea entero?'],
       datos: [D.mitad],
-      solucion: [{ texto: 'Basta la mitad de su altura, a cualquier distancia:', ecuacion: [frac('1,70', '2'), ' = ', neg('0,85 m')] }],
+      solucion: [
+        { texto: 'Los pies se ven a la mitad entre los pies y los ojos; la coronilla, a la mitad entre los ojos y la coronilla. Entre esas dos marcas va la mitad de la altura, a cualquier distancia:', ecuacion: [frac('1,70', '2'), ' = ', neg('0,85 m')] },
+      ],
       respuesta: [neg('0,85 m')] },
     { nivel: 2, titulo: 'El borde de abajo del espejo',
       enunciado: ['Los ojos de Lucía están a 1,60 m del piso. ¿A qué altura debe estar el borde de abajo de un espejo de pared para que ella vea sus pies?'],
@@ -1018,7 +1090,7 @@
       alternativas: ['1,60 m', '0,80 m', '0,40 m', 'Depende de la distancia', '3,20 m'],
       datos: [D.mitad],
       solucion: [
-        { texto: 'Basta la mitad de su altura:', ecuacion: [frac('1,60', '2'), ' = ', neg('0,80 m')] },
+        { texto: 'Los pies se ven a la mitad entre los pies y los ojos; la coronilla, a la mitad entre los ojos y la coronilla. Entre las dos marcas va la mitad de su altura:', ecuacion: [frac('1,60', '2'), ' = ', neg('0,80 m')] },
         { texto: '1,60 m es su altura entera; 0,40 m es la cuarta parte; 3,20 m, el doble. «Depende de la distancia» falla porque alejarse no cambia la parte que cabe en el espejo.' },
       ],
       respuesta: [neg('B'), ', 0,80 m'] },
@@ -1089,7 +1161,7 @@
     lee: {
       tarjetas: [
         { titulo: 'Cómo ves en un espejo', texto: ['La luz de la vela rebota en el espejo y llega a tu ojo. Tu ojo no sabe que la luz rebotó: sigue los rayos en línea recta hacia atrás y ve la vela detrás del espejo.'],
-          dibujo: banco({ tipo: 'plano', d: 8, h: H3, vista: V3, espejoY: 3, alto: 13, textos: [{ x: 8, y: H3 + 1.4, t: 'imagen' }], alt: 'Una vela delante de un espejo plano; los rayos que rebotan, prolongados hacia atrás, llegan a la imagen punteada detrás del espejo.' }) },
+          dibujo: banco({ tipo: 'plano', d: 8, h: H3, vista: V3, alto: 11, textos: [{ x: 8, y: H3 + 1.4, t: 'imagen' }], alt: 'Una vela delante de un espejo plano; los rayos que rebotan, prolongados hacia atrás, llegan a la imagen punteada detrás del espejo.' }) },
         { titulo: 'Una imagen que no se toca', texto: ['Detrás del espejo no llega luz de la vela: solo parece que los rayos salen de allí. Una imagen así se llama imagen virtual, y no se puede recoger en una pantalla.'] },
       ],
     },
@@ -1134,8 +1206,8 @@
     mira: {
       pieza: 'fis-optica',
       datos: { pasos: [
-        banco({ tipo: 'plano', d: 8, h: H3, vista: V3, espejoY: 3, alto: 13, oculta: true, alt: 'Dos rayos salen de la punta de la llama y rebotan en el espejo con el mismo ángulo con que llegan.' }).datos,
-        banco({ tipo: 'plano', d: 8, h: H3, vista: V3, espejoY: 3, alto: 13, cotas: ['o', 'i'], rotO: 'd_{o} = 8 cm', rotI: '8 cm detrás', textos: [{ x: 8, y: H3 + 1.4, t: 'imagen' }], alt: 'Los rayos prolongados hacia atrás se juntan 8 cm detrás del espejo: allí está la imagen, derecha y del mismo alto.' }).datos,
+        banco({ tipo: 'plano', d: 8, h: H3, vista: V3, alto: 11, oculta: true, alt: 'Dos rayos salen de la punta de la llama y rebotan en el espejo con el mismo ángulo con que llegan.' }).datos,
+        banco({ tipo: 'plano', d: 8, h: H3, vista: V3, alto: 11, cotas: ['o', 'i'], rotO: 'd_{o} = 8 cm', rotI: '8 cm detrás', textos: [{ x: 8, y: H3 + 1.4, t: 'imagen' }], alt: 'Los rayos prolongados hacia atrás se juntan 8 cm detrás del espejo: allí está la imagen, derecha y del mismo alto.' }).datos,
         ropero(70, { alt: 'Martina cerca del espejo: se ve de la cintura para arriba.' }).datos,
         ropero(170, { alt: 'Martina lejos del espejo: se sigue viendo de la cintura para arriba.' }).datos,
       ] },
@@ -1151,7 +1223,7 @@
       ecuacion: ['distancia de la imagen = ', DO, SEP, 'espejo mínimo = ', frac('H', '2')],
       condicion: 'el espejo es plano y el objeto está delante de su cara que refleja.',
       voz: 'Igual de lejos, igual de alto, y del otro lado.',
-      dibujo: banco({ tipo: 'plano', d: 8, h: H3, vista: V3, espejoY: 3, alto: 13, cotas: ['o', 'i'], rotO: 'd_{o} = 8 cm', rotI: '8 cm detrás', textos: [{ x: 8, y: H3 + 1.4, t: 'imagen' }], alt: 'La vela a 8 cm del espejo y su imagen 8 cm detrás, derecha y del mismo alto.' }),
+      dibujo: banco({ tipo: 'plano', d: 8, h: H3, vista: V3, alto: 11, cotas: ['o', 'i'], rotO: 'd_{o} = 8 cm', rotI: '8 cm detrás', textos: [{ x: 8, y: H3 + 1.4, t: 'imagen' }], alt: 'La vela a 8 cm del espejo y su imagen 8 cm detrás, derecha y del mismo alto.' }),
     },
     mundo: {
       hecho: 'El fantasma de Pepper era una imagen en un vidrio',
@@ -1235,7 +1307,7 @@
               { id: 'cuarto', valor: q.H / 4, error: 'EP-CUARTO', siFuera: t => `Partir la altura está bien, pero en dos, no en cuatro: ${t} no deja ver los pies y la cabeza a la vez.` },
               { id: 'doble', valor: 2 * q.H, error: 'EP-DOBLE', siFuera: t => `Es cierto que entre la persona y su imagen hay el doble de distancia. Pero eso no dobla la altura del espejo: ${t} sobra.` },
             ], m),
-            solucion: { texto: 'La mitad de la altura, a cualquier distancia:', ecuacion: [frac(f(q.H), '2'), ' = ', neg(m(q.bien))] } };
+            solucion: { texto: 'Pies y coronilla se ven a la mitad entre cada uno y los ojos: el espejo mide la mitad de la altura, a cualquier distancia:', ecuacion: [frac(f(q.H), '2'), ' = ', neg(m(q.bien))] } };
         }
         return { pregunta: enunPlano(q), datos: datosPlano(q),
           opciones: opciones(q.bien, [
@@ -1254,7 +1326,7 @@
   // por otro más curvo, de f = 5 cm, con la vela quieta (Predice; EC-CRECE, EC-VIRTUAL y EC-SOLODO, hipótesis).
   // =====================================================================================================================
   const F4 = 10, H4 = 5;
-  const V4 = { x0: -44, x1: 6, y0: -17, y1: 15 };
+  const V4 = { x0: -44, x1: 6, y0: -25, y1: 7 };
   const V4B = { x0: -26, x1: 22, y0: -15, y1: 16 };
   const juegoEspejo = val => banco({ tipo: 'espejo', fv: F4, d: val.d, h: H4, vista: V4, cotas: ['o', 'i'],
     alt: (() => { const g = imagen(F4, val.d); return `Una vela a ${f(val.d)} cm de un espejo cóncavo de f = 10 cm; su imagen queda a ${f(g.di, 1)} cm, delante del espejo, invertida y ${-g.m > 1 ? 'más grande' : -g.m < 1 ? 'más pequeña' : 'del mismo alto'}.`; })() });
@@ -1263,7 +1335,10 @@
   // 3D del laboratorio muestra como caso propio la vela dentro del foco (Espejo de aumento), así que la Predice no la usa.
   const V4C = { x0: -26, x1: 6, y0: -13, y1: 12 };
   const curvoFig = revela => banco({ tipo: 'espejo', fv: revela ? 5 : F4, d: 20, h: H4, vista: V4C, curva: revela ? 1.4 : 0.6, cotas: revela ? ['o', 'i'] : ['o'],
-    rotO: 'd_{o} = 20 cm', oculta: false,
+    // Antes de responder, el dibujo es el caso de antes, marcado como tal y con la imagen tenue (auditoría, 23 dic): no
+    // se lee como «la imagen no cambia». La del espejo nuevo se ve recién al revelar.
+    rotO: 'd_{o} = 20 cm', oculta: false, tenue: !revela,
+    textos: revela ? [{ x: -25, y: 10.6, t: 'ahora: f = 5 cm', ancla: 'start', peso: 700 }] : [{ x: -25, y: 10.6, t: 'antes: f = 10 cm', ancla: 'start' }, { x: -25, y: 8.6, t: 'ahora: f = 5 cm → ¿imagen?', ancla: 'start', peso: 700 }],
     alt: revela ? 'Con el espejo más curvo, de f = 5 cm, los rayos se cruzan a unos 6,7 cm del espejo: la imagen real queda más cerca y mide un tercio de la vela.'
       : 'La vela a 20 cm de un espejo cóncavo de f = 10 cm: su imagen real, invertida y del mismo alto, queda también a 20 cm.' });
 
@@ -1274,16 +1349,16 @@
   const EJEMPLOS_ESPEJO = [
     { nivel: 1, titulo: 'La distancia focal',
       enunciado: ['Un espejo cóncavo sale de una esfera de radio R = 30 cm. ¿Cuál es su distancia focal?'],
-      datos: [D.fR, D.signos],
+      datos: [D.fR, D.signosE],
       solucion: [{ texto: 'La distancia focal es la mitad del radio, y en un cóncavo es positiva:', ecuacion: [FF, ' = ', frac('30', '2'), ' = ', pI('15 cm')] }],
       respuesta: [FF, ' = ', pI('15 cm')] },
     { nivel: 1, titulo: 'El signo de un convexo',
       enunciado: ['Un espejo convexo tiene radio de curvatura R = 40 cm. ¿Cuál es su distancia focal, con su signo?'],
-      datos: [D.fR, D.signos],
+      datos: [D.fR, D.signosE],
       solucion: [{ texto: 'La mitad del radio es 20 cm, y en un convexo f es negativa:', ecuacion: [FF, ' = −', frac('40', '2'), ' = ', pI('−20 cm')] }],
       respuesta: [FF, ' = ', pI('−20 cm')] },
     { nivel: 1, titulo: 'Dónde queda la imagen',
-      figura: banco({ tipo: 'espejo', fv: 10, d: 30, h: 4, vista: { x0: -34, x1: 6, y0: -12, y1: 14 }, oculta: true, cotas: ['o'], rotO: 'd_{o} = 30 cm', textos: [{ x: -15, y: 9, t: 'd_{i} = ?', color: 'f' }],
+      figura: banco({ tipo: 'espejo', fv: 10, d: 30, h: 4, vista: { x0: -34, x1: 6, y0: -12, y1: 14 }, oculta: true, rayos: false, cotas: ['o'], rotO: 'd_{o} = 30 cm', preg: 'd_{i} = ?',
         alt: 'Una vela a 30 cm de un espejo cóncavo con su foco a 10 cm; falta ubicar la imagen.' }),
       enunciado: ['Una vela está a 30 cm de un espejo cóncavo de ', FF, ' = 10 cm. ¿A qué distancia del espejo queda su imagen?'],
       datos: [D.ecu, D.real],
@@ -1315,7 +1390,7 @@
       respuesta: [DI, ' = ', pF('−20 cm'), ', m = ', neg('2'), ': virtual, derecha y el doble'] },
     { nivel: 2, titulo: 'El espejo de una tienda',
       enunciado: ['El espejo convexo de una tienda tiene R = 60 cm. Un cliente está a 60 cm de él. ¿Dónde queda su imagen?'],
-      datos: [D.fR, D.signos, D.ecu],
+      datos: [D.fR, D.signosE, D.ecu],
       solucion: [
         { texto: 'Convexo: f = −30 cm.', ecuacion: [frac('1', DI), ' = −', frac('1', '30'), ' − ', frac('1', '60'), ' = −', frac('3', '60')] },
         { texto: 'Se invierte:', ecuacion: [DI, ' = ', pF('−20 cm'), ': virtual, detrás del espejo'] },
@@ -1354,7 +1429,7 @@
     { nivel: 3, titulo: 'Un convexo no tiene f positiva',
       enunciado: ['Un espejo convexo tiene radio de curvatura 20 cm. Un objeto está a 15 cm de él. ¿Dónde queda su imagen?'],
       alternativas: ['30 cm', '−30 cm', '−6 cm', '6 cm', '−15 cm'],
-      datos: [D.fR, D.signos, D.ecu],
+      datos: [D.fR, D.signosE, D.ecu],
       solucion: [
         { texto: 'Convexo: f = −10 cm.', ecuacion: [frac('1', DI), ' = −', frac('1', '10'), ' − ', frac('1', '15'), ' = −', frac('5', '30'), '  →  ', DI, ' = ', pF('−6 cm')] },
         { texto: '30 cm toma f positiva; −30 cm, además, le cambia el signo; 6 cm pierde el signo; −15 cm sería un espejo plano.' },
@@ -1374,14 +1449,15 @@
       alternativas: ['10 cm', '20 cm', '45 cm', '60 cm', '5 cm'],
       datos: [D.ecu, D.m],
       solucion: [
-        { texto: ['Real y tres veces más alta: m = −3, así que ', DI, ' = 3 · ', DO, '.'], ecuacion: [frac('1', '15'), ' = ', frac('1', DO), ' + ', frac('1', ['3', DO]), ' = ', frac('4', ['3', DO]), '  →  ', DO, ' = ', pO('20 cm')] },
+        { texto: ['Real y tres veces más alta: m = −3, así que ', DI, ' = 3 · ', DO, '.'], ecuacion: [frac('1', '15'), ' = ', frac('1', DO), ' + ', frac('1', ['3', DO]), ' = ', frac('4', ['3', DO])] },
+        { texto: ['Se despeja ', DO, ': multiplicando en cruz, 3 · ', DO, ' = 4 · 15 = 60.'], ecuacion: [DO, ' = ', frac('60', '3'), ' = ', pO('20 cm')] },
         { texto: '10 cm da una imagen virtual tres veces mayor; 45 cm es 3f; 60 cm es la distancia de la imagen; 5 cm es f/3.' },
       ],
       respuesta: [neg('B'), ', 20 cm'] },
     { nivel: 3, titulo: 'El retrovisor del copiloto',
       enunciado: ['Un retrovisor convexo tiene R = 1,2 m. Un auto está a 3 m del espejo. ¿Dónde se ve su imagen?'],
       alternativas: ['0,5 m detrás', '0,75 m delante', 'Unos 0,86 m detrás', '3 m detrás', '0,6 m detrás'],
-      datos: [D.fR, D.signos, D.ecu],
+      datos: [D.fR, D.signosE, D.ecu],
       solucion: [
         { texto: 'Convexo: f = −0,6 m.', ecuacion: [frac('1', DI), ' = −', frac('1', '0,6'), ' − ', frac('1', '3'), ' = −2  →  ', DI, ' = ', pF('−0,5 m')] },
         { texto: '0,75 m delante toma f positiva; unos 0,86 m usa el radio como f; 3 m detrás sería un espejo plano; 0,6 m es el foco.' },
@@ -1406,7 +1482,7 @@
   const enunEspejo = q => (q.tipo === 0 ? ['Una vela está a ', `${f(q.d)} cm de un espejo cóncavo de `, FF, ` = ${f(q.fv)} cm. ¿A qué distancia del espejo queda su imagen?`]
     : q.tipo === 1 ? [`Un objeto está a ${f(q.d)} cm de un espejo convexo de radio de curvatura ${f(q.R)} cm. ¿Dónde queda su imagen?`]
       : [`Una vela de ${f(q.h)} cm está a ${f(q.d)} cm de un espejo cóncavo de `, FF, ` = ${f(q.fv)} cm. ¿Cuánto mide su imagen, con su signo?`]);
-  const datosEspejo = q => (q.tipo === 1 ? [D.fR, D.signos, D.ecu] : q.tipo === 2 ? [D.ecu, D.m] : [D.ecu, D.real]);
+  const datosEspejo = q => (q.tipo === 1 ? [D.fR, D.signosE, D.ecu] : q.tipo === 2 ? [D.ecu, D.m] : [D.ecu, D.real]);
   const cmS = x => `${f(x, 1)} cm`;
   // 1/dᵢ = 1/f − 1/dₒ, escrito con sus signos (f negativa: «−1/10 − 1/15»).
   const despejeDi = (fv, d) => [frac('1', DI), ' = ', fv < 0 ? '−' : '', frac('1', f(Math.abs(fv))), ' − ', frac('1', f(d))];
@@ -1473,14 +1549,14 @@
     mira: {
       pieza: 'fis-optica',
       datos: { pasos: [
-        banco({ tipo: 'espejo', fv: F4, d: 30, h: H4, vista: V4, oculta: true, alt: 'Tres rayos salen de la punta de la llama: el paralelo rebota por el foco, el que pasa por el foco rebota paralelo y el del centro rebota simétrico.' }).datos,
+        banco({ tipo: 'espejo', fv: F4, d: 30, h: H4, vista: V4, oculta: true, alt: 'Tres rayos salen de la punta de la llama: el paralelo rebota por el foco, el que pasa por el foco rebota paralelo y el que llega al vértice, el centro del espejo, rebota simétrico respecto al eje.' }).datos,
         banco({ tipo: 'espejo', fv: F4, d: 30, h: H4, vista: V4, cotas: ['o', 'i'], alt: 'Los tres rayos se cruzan a 15 cm del espejo: allí está la imagen real, invertida y de la mitad del alto.' }).datos,
         banco({ tipo: 'espejo', fv: 5, d: 20, h: H4, vista: V4C, curva: 1.4, cotas: ['o', 'i'], alt: 'Con un espejo más curvo, de f = 5 cm, y la vela a 20 cm, los rayos se cruzan a unos 6,7 cm: la imagen real mide un tercio.' }).datos,
         banco({ tipo: 'espejo', fv: F4, d: 6, h: H4, vista: V4B, cotas: ['o', 'i'], alt: 'Con la vela a 6 cm, los rayos se abren; sus prolongaciones se juntan 15 cm detrás del espejo.' }).datos,
         banco({ tipo: 'espejo', fv: -10, d: 30, h: H4, vista: { x0: -34, x1: 16, y0: -14, y1: 14 }, cotas: ['o', 'i'], alt: 'Un espejo convexo con su foco detrás: la imagen queda detrás, derecha y más pequeña.' }).datos,
       ] },
       pasos: [
-        { estado: { paso: 0 }, texto: 'De la punta de la llama salen tres rayos fáciles: el paralelo al eje rebota por el foco; el que pasa por el foco rebota paralelo; el que llega al centro rebota simétrico.' },
+        { estado: { paso: 0 }, texto: 'Tres rayos fáciles: el paralelo al eje rebota por el foco; el que pasa por el foco rebota paralelo; el que llega al vértice, el punto del medio del espejo, rebota simétrico respecto al eje.' },
         { estado: { paso: 1 }, texto: 'Donde se cruzan está la punta de la imagen: a 15 cm, invertida y de la mitad del alto. Es real.', ecuacion: [frac('1', '10'), ' = ', frac('1', '30'), ' + ', frac('1', '15'), SEP, 'm = −', frac('15', '30'), ' = −0,5'] },
         { estado: { paso: 2 }, texto: 'Un espejo más curvo tiene el foco más cerca y junta antes los rayos. Con f = 5 cm y la vela a 20 cm, la imagen real queda a unos 6,7 cm.', ecuacion: [frac('1', DI), ' = ', frac('1', '5'), ' − ', frac('1', '20'), ' = ', frac('3', '20'), '  →  ', DI, ' ≈ 6,7 cm', SEP, 'm = −', frac('1', '3')] },
         { estado: { paso: 3 }, texto: 'Con la vela dentro del foco, los rayos se abren al rebotar. Sus prolongaciones se juntan detrás del espejo: imagen virtual, derecha y mayor.', ecuacion: [frac('1', DI), ' = ', frac('1', '10'), ' − ', frac('1', '6'), '  →  ', DI, ' = −15 cm', SEP, 'm = 2,5'] },
@@ -1601,7 +1677,7 @@
   // (8, 6) → −24. Letras de nivel 3: A, D, B, C, E.
   const EJEMPLOS_LENTE = [
     { nivel: 1, titulo: 'La imagen de un proyector',
-      figura: banco({ tipo: 'lente', fv: 10, d: 12, h: 3, vista: { x0: -16, x1: 68, y0: -22, y1: 33 }, oculta: true, cotas: ['o'], rotO: 'd_{o} = 12 cm', textos: [{ x: 40, y: 8, t: 'd_{i} = ?', color: 'f' }],
+      figura: banco({ tipo: 'lente', fv: 10, d: 12, h: 3, vista: { x0: -15, x1: 15, y0: -9, y1: 9 }, oculta: true, rayos: false, cotas: ['o'], rotO: 'd_{o} = 12 cm', preg: 'd_{i} = ?',
         alt: 'Una vela a 12 cm de una lente convergente con sus focos a 10 cm; falta ubicar la imagen al otro lado.' }),
       enunciado: ['La diapositiva de un proyector está a 12 cm de una lente convergente de ', FF, ' = 10 cm. ¿A qué distancia de la lente se forma la imagen?'],
       datos: [D.ecu, D.real],
@@ -1625,12 +1701,12 @@
       respuesta: [DI, ' = ', pF('−10 cm'), ', m = ', neg('2'), ': virtual, derecha y el doble'] },
     { nivel: 1, titulo: 'Una lente divergente',
       enunciado: ['Una lente divergente tiene ', FF, ' = −20 cm. Un objeto está a 20 cm de ella. ¿Dónde queda su imagen?'],
-      datos: [D.ecu, D.signos],
+      datos: [D.ecu, D.signosL],
       solucion: [{ texto: 'Con f negativa:', ecuacion: [frac('1', DI), ' = −', frac('1', '20'), ' − ', frac('1', '20'), ' = −', frac('1', '10'), '  →  ', DI, ' = ', pF('−10 cm')] }, { texto: 'Virtual, del lado del objeto, derecha y de la mitad: m = 0,5.' }],
       respuesta: [DI, ' = ', pF('−10 cm')] },
     { nivel: 1, titulo: '¿Qué lente es?',
       enunciado: ['Una lente da, de cualquier objeto, una imagen virtual, derecha y más pequeña. ¿Es convergente o divergente?'],
-      datos: [D.signos, D.real],
+      datos: [D.signosL, D.real],
       solucion: [{ texto: 'Con f negativa, 1/dᵢ = 1/f − 1/dₒ siempre sale negativo: la imagen es virtual y menor para cualquier objeto. Una convergente da imágenes reales si el objeto está lejos.' }],
       respuesta: [neg('Divergente')] },
     { nivel: 2, titulo: 'La cámara de un celular',
@@ -1672,7 +1748,8 @@
       alternativas: ['15 cm', '37,5 cm', '12 cm', '60 cm', '24 cm'],
       datos: [D.ecu],
       solucion: [
-        { texto: ['Si ', DO, ' = x, la imagen está a 75 − x:'], ecuacion: [frac('1', 'x'), ' + ', frac('1', '75 − x'), ' = ', frac('1', '12'), '  →  x · (75 − x) = 900'] },
+        { texto: ['Si ', DO, ' = x, la imagen está a 75 − x:'], ecuacion: [frac('1', 'x'), ' + ', frac('1', '75 − x'), ' = ', frac('1', '12')] },
+        { texto: 'Se suman las fracciones de la izquierda, (75 − x + x) / (x · (75 − x)) = 75 / (x · (75 − x)), y se multiplica en cruz:', ecuacion: ['x · (75 − x) = 75 · 12 = 900'] },
         { texto: 'Las soluciones son 15 cm y 60 cm. La lente está más cerca de la vela, así que x = 15 cm.', ecuacion: ['15 · 60 = 900'] },
         { texto: '60 cm es la otra solución, con la lente más cerca de la pantalla; 37,5 cm es el medio; 12 cm es f, y 24 cm, 2f.' },
       ],
@@ -1689,10 +1766,10 @@
     { nivel: 3, titulo: 'Una lente divergente',
       enunciado: ['Una lente divergente tiene ', FF, ' = −15 cm. Un objeto está a 30 cm de ella. ¿Dónde queda su imagen?'],
       alternativas: ['30 cm', '−10 cm', '10 cm', '−30 cm', '−15 cm'],
-      datos: [D.ecu, D.signos],
+      datos: [D.ecu, D.signosL],
       solucion: [
         { texto: 'Con f negativa:', ecuacion: [frac('1', DI), ' = −', frac('1', '15'), ' − ', frac('1', '30'), ' = −', frac('3', '30'), '  →  ', DI, ' = ', pF('−10 cm')] },
-        { texto: '30 cm toma f positiva; 10 cm pierde el signo; −30 cm resta al revés, 1/dₒ − 1/f; −15 cm es el foco.' },
+        { texto: '30 cm toma f positiva; 10 cm pierde el signo; −30 cm suma 1/dₒ en lugar de restarlo; −15 cm es el foco.' },
       ],
       respuesta: [neg('B'), ', −10 cm'] },
     { nivel: 3, titulo: 'Cuatro veces más grande',
@@ -1700,7 +1777,8 @@
       alternativas: ['48 cm', '60 cm', '15 cm', '3 cm', '9 cm'],
       datos: [D.ecu, D.m],
       solucion: [
-        { texto: ['En una pantalla, la imagen es real: m = −4, así que ', DI, ' = 4 · ', DO, '.'], ecuacion: [frac('1', '12'), ' = ', frac('1', DO), ' + ', frac('1', ['4', DO]), ' = ', frac('5', ['4', DO]), '  →  ', DO, ' = ', pO('15 cm')] },
+        { texto: ['En una pantalla, la imagen es real: m = −4, así que ', DI, ' = 4 · ', DO, '.'], ecuacion: [frac('1', '12'), ' = ', frac('1', DO), ' + ', frac('1', ['4', DO]), ' = ', frac('5', ['4', DO])] },
+        { texto: ['Se despeja ', DO, ': multiplicando en cruz, 4 · ', DO, ' = 5 · 12 = 60.'], ecuacion: [DO, ' = ', frac('60', '4'), ' = ', pO('15 cm')] },
         { texto: '48 cm es 4f; 60 cm es la distancia de la imagen; 3 cm es f/4; 9 cm da una imagen virtual, que no sale en la pantalla.' },
       ],
       respuesta: [neg('C'), ', 15 cm'] },
@@ -1732,7 +1810,7 @@
   const veces = m => (m === 2 ? 'dos' : m === 3 ? 'tres' : m === 4 ? 'cuatro' : 'cinco');
   const enunLente = q => (q.tipo === 2 ? ['Una lente convergente de ', FF, ` = ${f(q.fv)} cm debe dar en una pantalla una imagen ${veces(q.m)} veces más alta que el objeto. ¿A qué distancia de la lente va el objeto?`]
     : [`Un objeto está a ${f(q.d)} cm de una lente ${q.tipo === 0 ? 'convergente' : 'divergente'} de `, FF, ` = ${f(q.fv)} cm. ¿Dónde queda su imagen?`]);
-  const datosLente = q => (q.tipo === 1 ? [D.ecu, D.signos] : q.tipo === 2 ? [D.ecu, D.m] : [D.ecu, D.real]);
+  const datosLente = q => (q.tipo === 1 ? [D.ecu, D.signosL] : q.tipo === 2 ? [D.ecu, D.m] : [D.ecu, D.real]);
 
   const lenteIdea = {
     id: 'lente-delgada',
@@ -1923,14 +2001,17 @@
       puntos: [], cotas: [], textos: (o.textos || []).slice(), medios: o.medio ? [o.medio] : [] };
     if (!o.oculta && fv > v.x0 + 0.5 && fv < v.x1 - 0.5) {
       d.puntos.push({ x: fv, y: 0, r: 3.5, color: 'i' });
-      d.cotas.push({ de: [0, -alto / 2 - 2.5], a: [fv, -alto / 2 - 2.5], texto: o.rotF || `f = ${f(fv, 1)} cm`, color: 'i', lado: -1 });
+      d.cotas.push({ de: [0, -alto / 2 - 2.5], a: [fv, -alto / 2 - 2.5], texto: o.rotF || `f = ${f(fv, 1)} cm`, color: 'i', lado: -1,
+        ancla: Math.abs(fv) * escala(v) < 80 ? 'start' : undefined });
     }
+    // La pregunta de un ejemplo: flecha corta de largo fijo desde la lente, que no dice dónde cae el foco.
+    if (o.preg) d.flechas = [{ de: [0, alto / 2 + 1], ang: 0, px: 40, color: 'i', punteada: true, texto: o.preg }];
     d.alt = o.alt;
     return FIG(d);
   }
   const grosorDe = R => Math.min(1, 10 / Math.abs(R));
   const juegoFab = val => { const fv = focoFab(val.n, 1, val.R, val.R);
-    return haz(fv, { grosor: grosorDe(val.R), textos: [{ x: -7, y: 10, t: `n = ${f(val.n, 1)}` }, { x: -7, y: -12.5, t: `R = ${f(val.R)} cm` }],
+    return haz(fv, { grosor: grosorDe(val.R), textos: [{ x: -7, y: 14, t: `n = ${f(val.n, 1)}` }, { x: -7, y: 10.5, t: `R = ${f(val.R)} cm` }],
       alt: `Una lente biconvexa de índice ${f(val.n, 1)} y caras de radio ${f(val.R)} cm junta el haz paralelo a ${f(fv, 1)} cm: su potencia es ${f(100 / fv, 1)} D.` }); };
   const N_AGUA6 = 4 / 3, F_AIRE = 10, F_AGUA = focoFab(1.5, N_AGUA6, 10, 10);   // la lupa de f = 10 cm tiene R = 10 cm
   const aguaMedio = { x0: V6B.x0 + 0.2, x1: V6B.x1 - 0.2, y0: V6B.y0 + 0.2, y1: V6B.y1 - 0.2, op: 0.12, texto: 'agua', tx: V6B.x0 + 4, ty: V6B.y1 - 3 };
@@ -1960,7 +2041,7 @@
       solucion: [{ texto: 'Se invierte la potencia:', ecuacion: [FF, ' = ', frac('1', '−2'), ' = ', pI('−0,5 m')] }, { texto: 'La distancia focal es negativa: son lentes divergentes, que se usan para la miopía.' }],
       respuesta: [FF, ' = ', pI('−0,5 m'), ': divergentes'] },
     { nivel: 1, titulo: 'Una lente biconvexa',
-      figura: haz(20, { grosor: 0.5, oculta: true, textos: [{ x: -7, y: 10, t: 'n = 1,5' }, { x: -7, y: -12.5, t: 'R = 20 cm' }, { x: 22, y: 5, t: 'f = ?', color: 'i' }],
+      figura: haz(20, { grosor: 0.5, oculta: true, textos: [{ x: -7, y: 14, t: 'n = 1,5' }, { x: -7, y: 10.5, t: 'R = 20 cm' }], preg: 'f = ?',
         alt: 'Una lente biconvexa de vidrio de índice 1,5, con caras de radio 20 cm; falta hallar dónde junta el haz.' }),
       enunciado: ['Una lente biconvexa de vidrio de índice 1,5 tiene sus dos caras de radio 20 cm. ¿Cuál es su distancia focal en el aire?'],
       datos: [D.fab, D.Rsig, D.aire],
@@ -2023,16 +2104,16 @@
       datos: [D.fab, D.Rsig, D.aire],
       solucion: [
         { texto: 'Los dos radios son positivos:', ecuacion: [frac('1', FF), ' = 0,5 · ', frac('2', '40'), ' = ', frac('1', '40'), '  →  ', FF, ' = ', pI('40 cm')] },
-        { texto: '20 cm es la mitad del radio, como en un espejo; 80 cm cuenta una sola cara; −40 cm toma los radios negativos; 26,7 cm usa n = 1,5 en vez de n − 1.' },
+        { texto: '20 cm es la mitad del radio, como en un espejo; 80 cm cuenta una sola cara; −40 cm toma los radios negativos; 26,7 cm usa n = 1,5 en vez de n − 1 y cuenta una sola cara.' },
       ],
       respuesta: [neg('C'), ', 40 cm'] },
     { nivel: 3, titulo: 'Un par de lentes',
       enunciado: ['Una lente de ', FF, ' = 25 cm se pega a una divergente de ', FF, ' = −40 cm. ¿Cuál es la potencia del par?'],
-      alternativas: ['−15 D', '6,5 D', '0,15 D', '−1,5 D', '1,5 D'],
+      alternativas: ['−15 D', '6,5 D', '0,015 D', '−1,5 D', '1,5 D'],
       datos: [D.suma, D.P, D.cm],
       solucion: [
         { texto: 'En metros, las potencias son 1/0,25 = 4 D y 1/(−0,4) = −2,5 D. Se suman:', ecuacion: [PP, ' = 4 + (−2,5) = ', pF('1,5 D')] },
-        { texto: '−15 D suma los focos en centímetros; 6,5 D olvida el signo de la divergente; 0,15 D no pasa a metros; −1,5 D cambia el signo del resultado.' },
+        { texto: '−15 D suma los focos en centímetros; 6,5 D olvida el signo de la divergente; 0,015 D suma 1/25 y −1/40 en centímetros, sin pasar a metros; −1,5 D cambia el signo del resultado.' },
       ],
       respuesta: [neg('E'), ', 1,5 D'] },
     { nivel: 3, titulo: 'Tres afirmaciones sobre la potencia',
@@ -2046,11 +2127,12 @@
       respuesta: [neg('A'), ', I y III'] },
     { nivel: 3, titulo: 'Una planoconvexa de índice 1,6',
       enunciado: ['Una lente planoconvexa de índice 1,6 tiene su cara curva de radio 15 cm. ¿Cuál es su potencia en el aire?'],
-      alternativas: ['8 D', '25 D', '2,5 D', '4 D', '6,7 D'],
-      datos: [D.fab, D.Rsig, D.P],
+      alternativas: ['8 D', '25 D', '10,7 D', '4 D', '6,7 D'],
+      datos: [D.fab, D.Rsig, D.P, D.aire],
       solucion: [
-        { texto: 'La cara plana no suma:', ecuacion: [frac('1', FF), ' = 0,6 · ', frac('1', '15'), ' = ', frac('1', '25'), '  →  ', FF, ' = 25 cm = 0,25 m', SEP, PP, ' = ', pF('4 D')] },
-        { texto: '8 D cuenta dos caras curvas; 25 D usa f en centímetros; 2,5 D invierte mal, como 0,25 · 10; unos 6,7 D salen de 1/0,15, el radio en vez del foco.' },
+        { texto: 'La cara plana tiene radio infinito: su 1/R es 0 y no suma.', ecuacion: [frac('1', FF), ' = 0,6 · ', frac('1', '15'), ' = ', frac('1', '25'), '  →  ', FF, ' = 25 cm'] },
+        { texto: 'En metros, f = 0,25 m:', ecuacion: [PP, ' = ', frac('1', '0,25'), ' = ', pF('4 D')] },
+        { texto: '8 D cuenta dos caras curvas; 25 D toma los 25 cm del foco como si fueran dioptrías; unos 10,7 D usan n = 1,6 en vez de n − 1; unos 6,7 D salen de 1/0,15, el radio en vez del foco.' },
       ],
       respuesta: [neg('D'), ', 4 D'] },
     { nivel: 3, titulo: 'Los anteojos de Pedro',
@@ -2149,16 +2231,21 @@
     mira: {
       pieza: 'fis-optica',
       datos: { pasos: [
-        haz(20, { grosor: 0.5, textos: [{ x: -7, y: 10, t: 'n = 1,5' }, { x: -7, y: -12.5, t: 'R = 20 cm' }], alt: 'Una lente biconvexa de índice 1,5 y caras de radio 20 cm junta el haz a 20 cm.' }).datos,
-        haz(10, { grosor: 1, textos: [{ x: -7, y: 10, t: 'n = 1,5' }, { x: -7, y: -12.5, t: 'R = 10 cm' }], alt: 'Con caras de radio 10 cm, más curvas, la misma lente junta el haz a 10 cm.' }).datos,
+        haz(20, { grosor: 0.5, textos: [{ x: -7, y: 14, t: 'n = 1,5' }, { x: -7, y: 10.5, t: 'R = 20 cm' }], alt: 'Una lente biconvexa de índice 1,5 y caras de radio 20 cm junta el haz a 20 cm.' }).datos,
+        haz(10, { grosor: 1, textos: [{ x: -7, y: 14, t: 'n = 1,5' }, { x: -7, y: 10.5, t: 'R = 10 cm' }], alt: 'Con caras de radio 10 cm, más curvas, la misma lente junta el haz a 10 cm.' }).datos,
         haz(F_AIRE, { vista: V6B, grosor: 1, alt: 'La lupa de f = 10 cm en el aire.' }).datos,
         haz(F_AGUA, { vista: V6B, grosor: 1, medio: aguaMedio, alt: 'La misma lupa en el agua junta el haz a 40 cm.' }).datos,
+        // Paso 5 (lector en frío, 23 dic): la bicóncava se ve antes de pedirla en «Ahora tú». Misma escala que V6.
+        haz(focoFab(1.5, 1, -20, -20), { vista: { x0: -30, x1: 40, y0: -25, y1: 25 }, grosor: 0.5, rotF: 'f = −20 cm',
+          textos: [{ x: -28, y: 14, t: 'n = 1,5', ancla: 'start' }, { x: -28, y: 10.5, t: 'R = −20 cm en las dos caras', ancla: 'start' }],
+          alt: 'Una lente bicóncava de índice 1,5 y caras de radio 20 cm abre el haz: los rayos parecen salir de un punto 20 cm antes de la lente.' }).datos,
       ] },
       pasos: [
         { estado: { paso: 0 }, texto: 'Con vidrio de índice 1,5 y caras de radio 20 cm, el haz se junta a 20 cm: la potencia es 5 D.', ecuacion: [frac('1', FF), ' = (1,5 − 1)(', frac('1', '20'), ' + ', frac('1', '20'), ') = ', frac('1', '20')] },
         { estado: { paso: 1 }, texto: 'Si las caras se curvan más, el radio baja a 10 cm y el foco se acerca a 10 cm: la potencia sube a 10 D.', ecuacion: [frac('1', FF), ' = 0,5 · ', frac('2', '10'), ' = ', frac('1', '10')] },
-        { estado: { paso: 2 }, texto: 'Lo que dobla la luz es la diferencia entre el vidrio y lo que lo rodea. En el aire, esa razón es 1,5 / 1 = 1,5.' },
-        { estado: { paso: 3 }, texto: 'En el agua, la razón baja a 1,5 / (4/3) = 1,125: la luz se dobla menos y el foco se aleja cuatro veces.', ecuacion: [frac('0,5', '0,125'), ' = 4', SEP, FF, ' = 4 · 10 = 40 cm'] },
+        { estado: { paso: 2 }, texto: 'Lo que cuenta es cuánto más grande es el índice del vidrio que el de lo que lo rodea: la razón menos 1. En el aire, 1,5 / 1 − 1 = 0,5.' },
+        { estado: { paso: 3 }, texto: 'En el agua, 1,5 / (4/3) − 1 = 0,125, cuatro veces menos que 0,5: la luz se dobla menos y el foco se aleja cuatro veces.', ecuacion: [frac('0,5', '0,125'), ' = 4', SEP, FF, ' = 4 · 10 = 40 cm'] },
+        { estado: { paso: 4 }, texto: 'Una lente bicóncava tiene las dos caras hundidas: sus dos radios son negativos y f sale negativa. Abre el haz, como si saliera de un punto antes de la lente: es divergente.', ecuacion: [frac('1', FF), ' = 0,5 · (−', frac('1', '20'), ' − ', frac('1', '20'), ') = −', frac('1', '20')] },
       ],
     },
     regla: {
@@ -2166,7 +2253,7 @@
       ecuacion: [frac('1', FF), ' = (', frac(NL, NM), ' − 1)(', frac('1', R1), ' + ', frac('1', R2), ')', SEP, PP, ' = ', frac('1', FF)],
       condicion: 'la lente es delgada, R es positivo en una cara convexa y f va en metros para P.',
       voz: 'Más curva, más potencia; más parecido al medio, menos.',
-      dibujo: haz(20, { grosor: 0.5, textos: [{ x: -7, y: 10, t: 'n = 1,5' }, { x: -7, y: -12.5, t: 'R = 20 cm' }], alt: 'La lente biconvexa de índice 1,5 y radio 20 cm junta el haz a 20 cm: 5 D.' }),
+      dibujo: haz(20, { grosor: 0.5, textos: [{ x: -7, y: 14, t: 'n = 1,5' }, { x: -7, y: 10.5, t: 'R = 20 cm' }], alt: 'La lente biconvexa de índice 1,5 y radio 20 cm junta el haz a 20 cm: 5 D.' }),
     },
     mundo: {
       hecho: 'La córnea es la lente más fuerte del ojo',

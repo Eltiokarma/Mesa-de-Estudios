@@ -119,3 +119,13 @@ test('fis-optica: el papel está al día y cubre seis ideas', () => {
   assert.equal(new Set(Array.from({ length: 8 }, (_, k) => G.generar(`papel-${k + 1}`)._datos.idea)).size, 6);
   for (const pr of papel.problemas) assert.match(pr.enunciado, / Datos: /);
 });
+
+// Auditoría (23 dic): el círculo de luz trae los senos para hallar θc, y la rapidez no ofrece valores negativos.
+test('fis-optica: el círculo da sen 37° y sen 53°, y la rapidez no tiene alternativas negativas', () => {
+  for (let s = 0; s < 200; s++) {
+    const c = G.generar(s, { tipo: 'circulo' });
+    assert.ok(c.datos.some(d => /sen 37° = 0,6/.test(plano(d))) && c.datos.some(d => /sen 53° = 0,8/.test(plano(d))), `circulo/${s}`);
+    const r = G.generar(s, { tipo: 'rapidez' });
+    for (const a of r.alternativas) assert.ok(!/[−-]\s*\d/.test(a.texto), `rapidez/${s}: ${a.texto}`);
+  }
+});

@@ -56,11 +56,14 @@ test('el arco de un ángulo empieza y termina en los ángulos que le dan', () =>
   assert.ok(Math.abs(ang(+m[1], +m[2]) - 90) < 0.5 && Math.abs(ang(+m[3], +m[4]) - 143) < 0.5);
 });
 
-test('la vela invertida queda bajo su base y la imagen va punteada y sin relleno', () => {
+test('la vela invertida queda bajo su base; la imagen virtual va punteada y la real, con trazo continuo', () => {
   const d = { vista: V, velas: [{ x: 0, y: 0, alto: -4, imagen: true }] }, g = P.geometria(d), f = P.cajas(d).formas[0];
   assert.ok(f.y0 >= g.Y(0) - 1 && f.y1 > g.Y(0) + 3 * g.k);
   const s = P.dibujar(d);
-  assert.match(s, /data-imagen="1"><rect [^>]*fill="none"[^>]*stroke-dasharray/);
+  assert.match(s, /data-imagen="virtual"><rect [^>]*fill="none"[^>]*stroke-dasharray/);
+  const r = P.dibujar({ vista: V, velas: [{ x: 0, y: 0, alto: -4, imagen: true, real: true }] });
+  assert.match(r, /data-imagen="real"><rect [^>]*fill="none"/);
+  assert.ok(!/stroke-dasharray/.test(r), 'la imagen real no va punteada');
 });
 
 test('sin NaN ni colores fijos, alto fijo, puro, con texto alternativo y marca de prueba', () => {
