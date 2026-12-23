@@ -411,7 +411,7 @@
     W(D('Restaurant', ['mensaje', 'Chat de la familia', 'Papá'], [
       'We finished lunch, so I asked the waiter for the [w:bill].', 'It was 48 soles.',
     ]), 'bill', 'La cuenta', 'al terminar de almorzar se pide lo que hay que pagar, 48 soles: la cuenta.', [
-      ['frec', 'Un billete', 'al mozo, después de almorzar, no se le pide un billete.'],
+      ['frec', 'Un billete', 'al mozo, después de almorzar, no se le pide un billete.', { abre: 'Es cierto que «bill» también puede ser un billete' }],
       ['cam', 'La carta', 'la carta se pide antes de comer, no después.'],
       ['det', 'El almuerzo', 'el almuerzo ya terminó; ahora se pide otra cosa.'],
     ]),
@@ -1231,7 +1231,7 @@
   ]);
   const P4 = Q(MUSEO, 'Which statement is false, according to the sign?', 'Visitors can go in on Mondays',
     'el cartel dice que abre de martes a domingo: el lunes está cerrado, y eso choca con el statement.', [
-      ['nd', 'The museum has a small café', 'el cartel no habla de ningún café, y lo que no se dice no es false: queda abierto.', { abre: 'Bien que notaste que el cartel no nombra un café' }],
+      ['nd', 'The museum has a small café', 'lo que no se dice no es false: queda abierto.', { abre: 'Bien que notaste que el cartel no nombra un café' }],
       ['par', 'Students with a card do not pay', '«Entrance is free» dice lo mismo con otras palabras: es true.'],
       ['neg', 'The museum is closed on Mondays', 'si abre de martes a domingo, el lunes cierra: es true.'],
     ]);
@@ -1793,7 +1793,7 @@
       formas: ['cognado', 'cognados'], ver: ['falso amigo'] },
     { termino: 'falso amigo', def: 'Palabra inglesa que se parece a una española pero significa otra cosa.',
       simple: 'Una palabra inglesa que se parece al español y dice otra cosa.',
-      ejemplos: ['«Library» es biblioteca, no librería.', '«Actually» es «en realidad», no «actualmente».', '«Carpet» es alfombra, no carpeta.'],
+      ejemplos: ['«Library» es biblioteca, no librería.', '«Soap» es jabón, no sopa.', '«Carpet» es alfombra, no carpeta.'],
       formas: ['falso amigo', 'falsos amigos'], ver: ['cognado'] },
   ];
   const G_2 = [

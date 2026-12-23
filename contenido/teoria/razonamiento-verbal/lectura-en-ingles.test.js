@@ -472,3 +472,11 @@ test('auditoría 2: en el juego de la idea 5, la conclusión que choca con una o
   }
   assert.match(j.leyenda.map(l => l.t).join(' '), /choca/);
 });
+test('auditoría 2: el glosario no da la misión del juego de la idea 1, y dos «siFuera» no repiten ni exageran', () => {
+  const fa = def.glosario.find(x => x.termino === 'falso amigo').ejemplos.join(' ');
+  assert.ok(!/Actually/.test(fa), 'la misión del juego de la idea 1 es leer «Actually»');
+  const cafe = IDEA('stated-or-not').predice.opciones.find(o => /café/.test(o.texto)).siFuera;
+  assert.equal((cafe.match(/café/g) || []).length, 1, cafe);
+  const bill = opcionesTodas().find(o => o.texto === 'Un billete').siFuera;
+  assert.ok(!/suele significar/.test(bill), '«bill» no suele ser «billete»: también puede serlo');
+});
