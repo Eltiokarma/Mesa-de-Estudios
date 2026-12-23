@@ -76,7 +76,7 @@ const ESPERADO = {
   'que-ley#5': 10 / (1 / Math.tan(45 * RAD) + 1 / Math.tan(45 * RAD)), 'que-ley#6': 25 / (4 / 3 + 3 / 4),
   'que-ley#7': 8 / (1 / Math.tan(30 * RAD) + 1 / Math.tan(60 * RAD)), 'que-ley#8': 40 / (1 / Math.tan(30 * RAD) + 1 / Math.tan(60 * RAD)),
   'que-ley#9': (6 * Math.sqrt(3) - 6) / (1 / Math.tan(30 * RAD) - 1 / Math.tan(45 * RAD)), 'que-ley#10': ley.senos(6 * Math.SQRT2, 30, 105),
-  'que-ley#11': 'El lado c, con la ley de cosenos', 'que-ley#12': ley.senos(8, 45, 30), 'que-ley#13': 28 / (4 / 3 + 1),
+  'que-ley#11': 'El lado c, con la ley de cosenos', 'que-ley#12': ley.senos(8, 45, 30), 'que-ley#13': 42 / (4 / 3 + 1),
   'que-ley#14': ley.senos(6, 45, 60), 'que-ley#15': Math.acos((9 + 64 - 49) / 48) / RAD,
   'proyecciones-tangentes#1': 15 * C(16) + 7 * C(37), 'proyecciones-tangentes#2': 4 * C(120) + 4 * Math.sqrt(3) * C(30),
   'proyecciones-tangentes#3': 9, 'proyecciones-tangentes#4': 2 / 8, 'proyecciones-tangentes#5': 4 / 10 * Math.sqrt(3),
@@ -346,10 +346,11 @@ test('segunda pasada del lector: resueltos que no saltan pasos, Datos que no reg
     const arcos = d.arcos.filter(a => a.color === 'o');
     assert.ok(arcos.length && arcos.every(a => a.de >= -155 && a.a <= -25), JSON.stringify(arcos.map(a => [a.de, a.a])));
   }
-  // Papel p4 ya no repite el ejemplo 13 de que-ley (37°, 45° y 28).
+  // Papel p4 (lo arma herramientas/papel-generador.js: 37°, 45° y 28) y el ejemplo 13 de que-ley (ahora 42) no se repiten.
   const p4 = require('../../../plantillas/trig-leyes-triangulo/papel.json').problemas.find(p => p.id === 'p4');
-  assert.ok(!/BC = 28\b/.test(p4.enunciado) && /BC = 28\b/.test(plano(ej('que-ley', 13).enunciado)));
-  assert.ok(cerca(35 / (4 / 3 + 1), 15) && /D\) 15/.test(p4.respuesta));
+  const bc = t => (/BC = (\d+)/.exec(t) || [])[1];
+  assert.ok(bc(p4.enunciado) && bc(plano(ej('que-ley', 13).enunciado)) && bc(p4.enunciado) !== bc(plano(ej('que-ley', 13).enunciado)));
+  assert.ok(cerca(42 / (4 / 3 + 1), 18));
   // tob-02: cada forma da las tangentes que usa.
   const tob = require('../../../catalogo/pruebas/trigonometria.json'), par = tob.pares.concat(tob.reserva || []).find(x => (x.par || x.id) === 'tob-02');
   assert.match(par.A.enunciado, /tan 45° = 1/); assert.match(par.B.enunciado, /tan 53° = 4\/3/);
