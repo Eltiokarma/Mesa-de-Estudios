@@ -60,7 +60,7 @@ const CLAVE = {
   "Las papas guardadas a la luz s": "sol", // ahora 5
   "Dejamos que cada alumno de 5.º": "recordaron", // Predice
   "Sembramos la misma papa en dos": "esa", // El riego por goteo (nivel 1)
-  "Le di a mi hijo jarabe de euca": "pasó", // El jarabe de la abuela (nivel 1)
+  "Le di a mi hijo jarabe de euca": "pasó", // El jarabe de eucalipto (nivel 1)
   "En 5.º A cambiamos la pizarra ": "cambiara", // La tiza y el polvo (nivel 1, Sí)
   "Abonamos con guano diez surcos": "esos", // El abono de guano (nivel 1, Sí)
   "Los niños que se inscribieron ": "Grupos", // El taller de lectura (nivel 1)

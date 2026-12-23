@@ -630,7 +630,7 @@
       ['abs', 'Que el goteo da más papa en cualquier chacra del Perú', 'la prueba se hizo en dos parcelas de Ácora; vale para esa prueba.'],
       ['nada', 'Nada: con dos parcelas no se puede concluir', 'las parcelas difieren solo en el riego: la diferencia sale del goteo.'],
     ]), 'abs'],
-    [Q(T('El jarabe de la abuela', ['mensaje', 'Grupo de padres de 2.º B', 'una mamá', 'los padres'], [
+    [Q(T('El jarabe de eucalipto', ['mensaje', 'Grupo de padres de 2.º B', 'una mamá', 'los padres'], [
       'Le di a mi hijo jarabe de eucalipto cuando le dio tos.', 'A los cuatro días ya no tosía.',
     ]), null, 'Que la tos se le pasó a los cuatro días', 'eso es lo que pasó. Sin un niño parecido que no tomara jarabe, no se sabe si la tos se habría ido igual.', [
       ['falta', 'Que el jarabe de eucalipto le quitó la tos', 'no hay con qué comparar: quizá la tos se habría ido igual en cuatro días.'],
