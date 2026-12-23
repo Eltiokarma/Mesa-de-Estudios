@@ -2042,7 +2042,7 @@
         "fuerzas-intermoleculares": "k T"
        }
       },
-      "terminos": 44
+      "terminos": 45
      },
      "apertura": "/contenido/aperturas/quimica/geometria-molecular.js"
     },
@@ -2112,7 +2112,7 @@
         "sales-acidas-basicas-hidratadas": "k"
        }
       },
-      "terminos": 42
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/quimica/nomenclatura-inorganica.js"
     },
@@ -2184,7 +2184,7 @@
         "leyes-ponderales": "g"
        }
       },
-      "terminos": 53
+      "terminos": 54
      },
      "apertura": "/contenido/aperturas/quimica/mol-y-composicion.js"
     },
@@ -2253,7 +2253,7 @@
         "ion-electron": "w h e"
        }
       },
-      "terminos": 54
+      "terminos": 56
      },
      "apertura": "/contenido/aperturas/quimica/reacciones-y-balance.js"
     },
@@ -2749,7 +2749,7 @@
         "titulacion": "v"
        }
       },
-      "terminos": 59
+      "terminos": 60
      }
     },
     {
@@ -2819,7 +2819,7 @@
         "pourbaix": "ph e"
        }
       },
-      "terminos": 55
+      "terminos": 56
      }
     },
     {
@@ -2891,7 +2891,7 @@
         "reacciones-organicas": "k r"
        }
       },
-      "terminos": 59
+      "terminos": 60
      }
     },
     {
@@ -2961,7 +2961,7 @@
         "nombrar-monofuncional": "p d"
        }
       },
-      "terminos": 46
+      "terminos": 47
      }
     },
     {
@@ -2996,6 +2996,7 @@
       "quimica.funciones-organicas"
      ],
      "plantillas": [
+      "biomoleculas-practica",
       "biomoleculas",
       "quimica-conceptos",
       "estequiometria-admision",
@@ -3005,6 +3006,7 @@
      "teoria": {
       "archivo": "/contenido/teoria/quimica/biomoleculas-y-productos-naturales.js",
       "requiere": [
+       "/plantillas/biomoleculas-practica/motor.js",
        "/nucleo/kit/piezas/quim-molecula.js",
        "/nucleo/kit/piezas/quim-cadena.js",
        "/nucleo/kit/piezas/quim-particulas.js",
@@ -3014,14 +3016,14 @@
       ],
       "ideas": 5,
       "titulos": {
-       "unir-azucares": "Cada unión de azúcares suelta agua",
+       "unir-azucares": "Azúcares que se unen en cadena",
        "grasas-trigliceridos": "Una grasa: glicerol y tres ácidos",
-       "peptidos-plegado": "Desplegar no es cortar",
-       "vitaminas-solubilidad": "Vitaminas: en grasa o en agua",
+       "peptidos-plegado": "Proteínas: la cadena y su forma",
+       "vitaminas-solubilidad": "Vitaminas: solubilidad y energía",
        "productos-naturales": "Familias por estructura, no por origen"
       },
       "lab": {
-       "mesas": "alimento-3d polimero grasa-mixta dobles-y-color juego-vitaminas-solubilidad juego-productos-naturales",
+       "mesas": "alimento-3d polimero grasa-mixta dobles-y-color juego-vitaminas-solubilidad",
        "juegos": {
         "unir-azucares": "n t",
         "grasas-trigliceridos": "k t",
@@ -3030,7 +3032,7 @@
         "productos-naturales": "k g"
        }
       },
-      "terminos": 41
+      "terminos": 46
      }
     },
     {
@@ -10756,6 +10758,32 @@
     "/plantillas/biomoleculas/index.html",
     "/plantillas/biomoleculas/motor.js",
     "/plantillas/biomoleculas/papel.json"
+   ],
+   "rehacer": [
+    "quimica.biomoleculas-y-productos-naturales"
+   ]
+  },
+  "biomoleculas-practica": {
+   "id": "biomoleculas-practica",
+   "titulo": "Biomoléculas y productos naturales",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "quimica.biomoleculas-y-productos-naturales"
+   ],
+   "url": "#/practica/biomoleculas-practica",
+   "ideas": [
+    "unir-azucares",
+    "grasas-trigliceridos",
+    "peptidos-plegado",
+    "vitaminas-solubilidad",
+    "productos-naturales"
+   ],
+   "papel": "/plantillas/biomoleculas-practica/papel.json",
+   "archivos": [
+    "/plantillas/biomoleculas-practica/generador.js",
+    "/plantillas/biomoleculas-practica/papel.json"
    ]
   },
   "calor-escalas": {
@@ -12184,7 +12212,8 @@
     "/plantillas/estequiometria-admision/papel.json"
    ],
    "rehacer": [
-    "quimica.estequiometria"
+    "quimica.estequiometria",
+    "quimica.biomoleculas-y-productos-naturales"
    ]
   },
   "estequiometria-limitante": {
@@ -14503,7 +14532,8 @@
     "/plantillas/molecula-grande/papel.json"
    ],
    "rehacer": [
-    "quimica.funciones-organicas"
+    "quimica.funciones-organicas",
+    "quimica.biomoleculas-y-productos-naturales"
    ]
   },
   "movimiento-circular": {
@@ -14577,7 +14607,8 @@
     "/plantillas/nombre-polifuncional/papel.json"
    ],
    "rehacer": [
-    "quimica.funciones-organicas"
+    "quimica.funciones-organicas",
+    "quimica.biomoleculas-y-productos-naturales"
    ]
   },
   "nomenclatura-inorganica": {
@@ -15345,6 +15376,9 @@
    "archivos": [
     "/plantillas/quimica-conceptos/generador.js",
     "/plantillas/quimica-conceptos/papel.json"
+   ],
+   "rehacer": [
+    "quimica.biomoleculas-y-productos-naturales"
    ]
   },
   "racionales": {

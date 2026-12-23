@@ -50,7 +50,7 @@ Gerson dio el visto bueno a integrar la segunda etapa de la pantalla. «Juega» 
 ## Al 23 dic: tanda B3, tres unidades más con `calidad: 2` (v342), en `main`
 
 - **Listas:** recta en el plano, ondas electromagnéticas, y ambiente y química aplicada. Auditadas y leídas en frío; informes en `rutinas/auditoria/` y `rutinas/frio/`, propuestas con sus decisiones en `docs/tanda-b3/`.
-- **A medias:** biomoléculas y productos naturales, solo en la rama `claude/charming-rubin-73758g`. Está construida, sin auditar; lo que falta está en `docs/tanda-b3/propuesta-biomoleculas-y-productos-naturales.md` de esa rama.
+- **Biomoléculas y productos naturales:** en `main` desde la v347 con `calidad: 2`, tras auditoría y lector en frío de la cuenta A (23 dic). Queda para Gerson: no trae saponificación, estructura primaria a cuaternaria, aldosas y cetosas ni ácidos nucleicos; el motor de su práctica escribe los miles pegados («1338 u»).
 - **Sin empezar:** recursos naturales, traslados y puntos cardinales, y coordenadas polares y complejos. Tienen investigación en `docs/investigacion/` (etapas 20 a 22).
 - **Gasto por unidad:** construirla cuesta cerca de 20 USD, y auditarla con Fable, entre 25 y 34.
 

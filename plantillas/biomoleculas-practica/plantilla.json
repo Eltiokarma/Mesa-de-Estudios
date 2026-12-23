@@ -1,0 +1,22 @@
+{
+  "id": "biomoleculas-practica",
+  "titulo": "Biomoléculas y productos naturales",
+  "formato": "predicciones",
+  "unidades": [
+    "quimica.biomoleculas-y-productos-naturales"
+  ],
+  "temas": [
+    "Carbohidratos",
+    "Lípidos",
+    "Aminoácidos y proteínas",
+    "Vitaminas",
+    "Alcaloides y polifenoles",
+    "Colorantes naturales"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

@@ -1,0 +1,87 @@
+{
+  "titulo": "Biomoléculas y productos naturales: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Se unen 4 fructosas en una cadena abierta. ¿Cuántos enlaces glucosídicos se forman y cuántas moléculas de agua salen? Datos: Enlace glucosídico: el que une dos azúcares. Cadena abierta: las unidades van en fila y las dos de los extremos no se unen entre sí. Alternativas: A) 3 enlaces y 0 aguas   B) 3 enlaces y 1 agua   C) 3 enlaces y 3 aguas   D) 4 enlaces y 4 aguas   E) 5 enlaces y 5 aguas",
+      "respuesta": "C) 3 enlaces y 3 aguas",
+      "pasos": [
+        "Entre 4 azúcares en fila hay una unión menos que azúcares, y cada unión suelta un agua.",
+        "4 − 1 = 3"
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Un péptido es una sola cadena abierta de 52 aminoácidos. ¿Cuántos enlaces peptídicos tiene y cuántas aguas salieron al formarlo? Datos: Enlace peptídico: el que une dos aminoácidos vecinos. Cadena abierta: las unidades van en fila y las dos de los extremos no se unen entre sí. Alternativas: A) 51 enlaces y 51 aguas   B) 51 enlaces y 102 aguas   C) 52 enlaces y 52 aguas   D) 51 enlaces y 1 agua   E) 53 enlaces y 53 aguas",
+      "respuesta": "A) 51 enlaces y 51 aguas",
+      "pasos": [
+        "52 aminoácidos en fila tienen una unión menos que aminoácidos; cada una suelta un agua.",
+        "52 − 1 = 51"
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Un laboratorio separa cinco vitaminas según el líquido que las disuelve. ¿Cuál de las cinco es liposoluble? Datos: Liposoluble: se disuelve en grasa. Hidrosoluble: se disuelve en agua. Alternativas: A) La vitamina C   B) La vitamina B₉   C) La vitamina E   D) La vitamina B₁₂   E) La vitamina B₆",
+      "respuesta": "C) La vitamina E",
+      "pasos": [
+        "Solo cuatro vitaminas se disuelven en grasa: A, D, E y K. La C y las del grupo B, en agua.",
+        "vitamina E: liposoluble"
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Una grasa se forma con glicerol, dos moléculas de ácido linoleico y una de ácido palmítico. ¿Cuál es su masa molecular M? Datos: Glicerol, C₃H₈O₃: 92 u. Ácido linoleico, C₁₈H₃₂O₂: 280 u. Ácido palmítico, C₁₆H₃₂O₂: 256 u. Agua, H₂O: 18 u. Alternativas: A) 762 u   B) 836 u   C) 908 u   D) 890 u   E) 854 u",
+      "respuesta": "E) 854 u",
+      "pasos": [
+        "Tres uniones éster sueltan tres aguas: se suman las cuatro piezas y se restan 54 u.",
+        "M = 92 + 2 · 280 + 256 − 3 · 18 = 854 u"
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "La riboflavina (vitamina B₂) tiene 17 carbonos y 4 grupos OH; el α-tocoferol (vitamina E), 29 carbonos y 1 grupo OH. ¿Cuál se disuelve mejor en aceite, y por qué? Datos: Los grupos OH atraen al agua; los carbonos con solo H se mezclan mejor con la grasa. Alternativas: A) La riboflavina: tiene menos carbonos por cada OH   B) Las dos igual: ambas son vitaminas   C) Las dos igual: ambas tienen grupos OH   D) La riboflavina: tiene menos carbonos en total   E) El α-tocoferol: tiene más carbonos por cada OH",
+      "respuesta": "E) El α-tocoferol: tiene más carbonos por cada OH",
+      "pasos": [
+        "Comparo los carbonos por cada OH. Donde hay más, manda la parte que se mezcla con la grasa.",
+        "29 ÷ 1 = 29   ·   17 ÷ 4 = 4,25"
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Una proteína es una sola cadena abierta de 140 aminoácidos. Se calienta y pierde su forma. Al final se cuentan 139 enlaces peptídicos. ¿Qué le pasó a la proteína? Datos: Desnaturalizar: la proteína pierde su forma. Hidrolizar: el agua corta enlaces peptídicos. Enlace peptídico: el que une dos aminoácidos vecinos. Alternativas: A) Desnaturalización: entraron 139 aguas   B) Hidrólisis: entraron 139 aguas   C) Hidrólisis: entró 1 agua   D) Desnaturalización: salieron 139 aguas   E) Desnaturalización: no entró agua",
+      "respuesta": "E) Desnaturalización: no entró agua",
+      "pasos": [
+        "Al inicio había tantos enlaces como al final, así que solo cambió la forma.",
+        "140 − 1 = 139"
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Una cadena abierta hecha solo de glucosas tiene masa molecular M = 1800 u. ¿Cuántas glucosas tiene? Datos: Glucosa, C₆H₁₂O₆: 180 u. Agua, H₂O: 18 u. Cadena abierta: las unidades van en fila y las dos de los extremos no se unen entre sí. Alternativas: A) 12 glucosas   B) 14 glucosas   C) 11 glucosas   D) 10 glucosas",
+      "respuesta": "C) 11 glucosas",
+      "pasos": [
+        "Quito el agua de los extremos, 18 u. Lo que queda son partes iguales de 180 − 18 = 162 u.",
+        "(1800 − 18) ÷ 162 = 11"
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Se comparan varias moléculas formadas solo por C e H. ¿Cuál absorbe luz de mayor longitud de onda λ? Datos: Dobles alternados: doble, simple, doble, simple… Un CH₂ entre dos dobles corta la serie. Alternativas: A) CH₂=CH–CH₂–CH=CH–CH=CH–CH₂–CH=CH₂   B) CH₂=CH–CH=CH–CH₂–CH=CH–CH=CH₂   C) CH₂=CH–CH=CH–CH=CH₂   D) CH₂=CH₂   E) CH₂=CH–CH=CH–CH₂–CH=CH₂",
+      "respuesta": "C) CH₂=CH–CH=CH–CH=CH₂",
+      "pasos": [
+        "Cuento en cada molécula los dobles alternados seguidos, sin pasar por un CH₂ del medio. Gana la serie más larga.",
+        "3 dobles alternados seguidos"
+      ]
+    }
+  ]
+}
