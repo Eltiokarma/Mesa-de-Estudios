@@ -57,3 +57,13 @@ test('barra con escalaV: la flecha de v crece con la rapidez y geometria la ubic
   assert.match(Pz.dibujar(sin), /<path d="M240.4 24L/, 'sin escalaV, la flecha mide 30 px como antes');
   assert.equal(punta(5), Pz.geometria(d(5)).puntaV(5).x, 'la punta dibujada es la de geometria');
 });
+
+// Etapa 19 (Inducción electromagnética): dos opciones nuevas, que no cambian lo que se dibujaba sin ellas.
+test('opciones F y colores.V: la flecha F aparece solo si se pide, y los voltajes del transformador toman colores.V', () => {
+  const sin = P.dibujar(BARRA(4)), con = P.dibujar({ ...BARRA(4), barra: { ...BARRA(4).barra, F: true } });
+  assert.ok(!/>F</.test(sin) && />F</.test(con), 'la F solo con barra.F');
+  assert.equal(P.dibujar(BARRA(4)), sin, 'sin F, igual que antes');
+  const naranja = P.dibujar({ ...TRAFO, colores: { V: 'o' } });
+  assert.ok(/var\(--c-o\)[^<]*>220 V|fill="var\(--c-o\)"/.test(naranja), 'vp y vs en naranja con colores.V');
+  assert.ok(!/NaN|undefined/.test(naranja));
+});

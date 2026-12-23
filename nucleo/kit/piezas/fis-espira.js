@@ -14,14 +14,15 @@
  *
  * datos = {
  *   modo: 'iman' | 'barra' | 'transformador',
- *   colores: { B: 'i', v: 'o', I: 'h', e: 'd', Bi: 'd' },  // tokens de la unidad (regla 4); otro texto = tinta
+ *   colores: { B: 'i', v: 'o', I: 'h', e: 'd', Bi: 'd' },  // tokens de la unidad (regla 4); otro texto = tinta; F y V, opcionales
  *   // iman
  *   iman: { x: 0..1, polo: 'N'|'S', mueve: 'acerca'|'aleja'|'quieto' },  // x: 0 lejos, 1 junto a la espira
  *   corriente: 'horario' | 'antihorario' | null,   // vista desde el imán (horario: ⊙ arriba, ⊗ abajo)
  *   inducido: 'izq' | 'der' | null,                // sentido del campo de la espira sobre el eje
  *   // barra
  *   barra: { largo: 10, x: 4, l: 0.5, sentido: 'entra'|'sale', v: 2, corriente: 'arriba'|'abajo'|null, brillo: 0..1,
- *            escalaV: 18 },   // opcional: px por m/s; con él, el largo de la flecha de v sigue a la rapidez
+ *            escalaV: 18,     // opcional: px por m/s; con él, el largo de la flecha de v sigue a la rapidez
+ *            F: true },       // opcional: la fuerza magnética sobre la barra, contra v (colores.F, tinta si falta)
  *   // transformador
  *   bobinas: { np: 100, ns: 400, vp: '220 V', vs: '880 V', ac: true },
  *   rotulo: 'ε = 0,6 V'                             // texto opcional bajo la figura (lo calcula quien llama)
@@ -117,6 +118,12 @@
       s += T.flecha(xb + sg * 8, ARR - 22, xb + sg * (8 + largo), ARR - 22, { grosor: T.GROSOR.variable, color: C.v });
       s += T.rotulo(xb + sg * (14 + largo), ARR - 17, 'v', { color: C.v, peso: 700, ancla: sg > 0 ? 'start' : 'end' });
     }
+    // Fuerza magnética sobre la barra (barra.F: true), contra su velocidad: la corriente inducida la frena (Lenz).
+    if (b.F && Number.isFinite(b.v) && b.v !== 0) {
+      const sg = -Math.sign(b.v), yF = ABA - 16;
+      s += T.flecha(xb + sg * 8, yF, xb + sg * 44, yF, { grosor: T.GROSOR.variable, color: C.F || 'tinta' });
+      s += T.rotulo(xb + sg * 50, yF + 5, 'F', { color: C.F || 'tinta', peso: 700, ancla: sg > 0 ? 'start' : 'end' });
+    }
     if (b.corriente === 'arriba' || b.corriente === 'abajo') {
       const sg = b.corriente === 'arriba' ? -1 : 1, xm = xb + 14;
       s += T.flecha(xm, (ARR + ABA) / 2 - sg * 22, xm, (ARR + ABA) / 2 + sg * 22, { grosor: T.GROSOR.variable, color: C.I });
@@ -146,8 +153,9 @@
     s += T.linea(224, 56, 290, 56, { color: C.I }) + T.linea(224, 144, 290, 144, { color: C.I });
     s += T.rotulo(4, 104, `Np = ${Kit.formatear(b.np || 0, 0)}`, { color: C.v, peso: 700 });
     s += T.rotulo(316, 104, `Ns = ${Kit.formatear(b.ns || 0, 0)}`, { color: C.I, peso: 700, ancla: 'end' });
-    if (b.vp && ve(1)) s += T.rotulo(30, 36, b.vp, { color: C.v, peso: 700 });
-    if (b.vs && ve(2)) s += T.rotulo(290, 36, b.vs, { color: C.I, peso: 700, ancla: 'end' });
+    // colores.V (opcional): el color de los voltajes Vp y Vs, si la unidad los pinta distinto de sus bobinas.
+    if (b.vp && ve(1)) s += T.rotulo(30, 36, b.vp, { color: C.V || C.v, peso: 700 });
+    if (b.vs && ve(2)) s += T.rotulo(290, 36, b.vs, { color: C.V || C.I, peso: 700, ancla: 'end' });
     s += T.rotulo(160, 186, b.ac === false ? 'corriente continua: el flujo no cambia' : 'corriente alterna: el flujo cambia', { ancla: 'middle', clase: 'kit-txt' });
     return s;
   }
