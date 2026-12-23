@@ -1840,10 +1840,12 @@
       id: 'dos-intervalos', titulo: 'Dos intervalos, cuatro extremos', pieza: 'recta',
       consigna: 'Arrastra los cuatro extremos de A y de B, elige cuáles entran y la operación. En violeta, el resultado.',
       controles: [
-        { id: 'a1', etiqueta: 'A desde', color: 'c-o', min: -5, max: 7, paso: 1, inicio: -1, decimales: 0 },
-        { id: 'b1', etiqueta: 'A hasta', color: 'c-o', min: -5, max: 7, paso: 1, inicio: 3, decimales: 0 },
-        { id: 'a2', etiqueta: 'B desde', color: 'c-i', min: -5, max: 7, paso: 1, inicio: 3, decimales: 0 },
-        { id: 'b2', etiqueta: 'B hasta', color: 'c-i', min: -5, max: 7, paso: 1, inicio: 5, decimales: 0 },
+        // Al abrir: A = [−4; 0] y B = ⟨−1; 6⟩, que se pisan (A ∩ B = ⟨−1; 0]). No abre con dos tramos que se tocan en un
+        // extremo: eso es la Predice de la idea 3, y el laboratorio se puede abrir antes (auditoría del 23 dic).
+        { id: 'a1', etiqueta: 'A desde', color: 'c-o', min: -5, max: 7, paso: 1, inicio: -4, decimales: 0 },
+        { id: 'b1', etiqueta: 'A hasta', color: 'c-o', min: -5, max: 7, paso: 1, inicio: 0, decimales: 0 },
+        { id: 'a2', etiqueta: 'B desde', color: 'c-i', min: -5, max: 7, paso: 1, inicio: -1, decimales: 0 },
+        { id: 'b2', etiqueta: 'B hasta', color: 'c-i', min: -5, max: 7, paso: 1, inicio: 6, decimales: 0 },
         { id: 'ext', etiqueta: 'Extremos', opciones: Object.entries(EXTREMOS).map(([k, [ea, eb]]) => ({ valor: k, texto: `A ${ea}, B ${eb}` })) },
         { id: 'op', etiqueta: 'Operación', opciones: [{ valor: '∩', texto: 'A ∩ B' }, { valor: '∪', texto: 'A ∪ B' }, { valor: '−', texto: 'A − B' }] },
       ],
@@ -1853,7 +1855,7 @@
       // Retos comprobados (docs/teoria.md §4d): miran el resultado que calcula dosI(), el mismo que pinta la recta.
       invitaciones: [
         { texto: 'Haz que A ∩ B sea un solo número.',
-          logrado: val => { const { R } = dosI(val); return val.op === '∩' && R.length === 1 && R[0].a === R[0].b; },
+          logrado: val => { const { R, I, J } = dosI(val); return val.op === '∩' && R.length === 1 && R[0].a === R[0].b && I.a < I.b && J.a < J.b && (R[0].a === I.a || R[0].a === I.b); },
           bien: 'Se tocan en un extremo que entra en los dos: queda un solo número.' },
         { texto: 'Consigue que A ∪ B quede partida en dos trozos.',
           logrado: val => val.op === '∪' && dosI(val).R.length === 2,
@@ -1874,12 +1876,14 @@
     },
     {
       id: 'supremo-infimo', titulo: 'Supremo, ínfimo, máximo y mínimo', pieza: 'recta',
-      consigna: 'Arrastra los dos extremos de S y decide si cada uno entra. Mira cuándo el supremo es también máximo.',
+      consigna: 'Arrastra los dos extremos de S y decide si cada uno entra. Lee abajo qué cambia y qué se queda igual.',
       controles: [
         { id: 'p', etiqueta: 'S desde', color: 'c-o', min: -4, max: 1, paso: 1, inicio: 0, decimales: 0 },
         { id: 'q', etiqueta: 'S hasta', color: 'c-o', min: 2, max: 6, paso: 1, inicio: 3, decimales: 0 },
         { id: 'cp', etiqueta: 'Inicio en S', opciones: [{ valor: 'si', texto: 'entra' }, { valor: 'no', texto: 'no entra' }] },
-        { id: 'cq', etiqueta: 'Final en S', opciones: [{ valor: 'no', texto: 'no entra' }, { valor: 'si', texto: 'entra' }] },
+        // Al abrir, los dos extremos entran: la mesa no muestra «sin máximo» hasta que el alumno saca un extremo (la Predice
+        // de la idea 5 pregunta justo eso, y el laboratorio se puede abrir antes; auditoría del 23 dic).
+        { id: 'cq', etiqueta: 'Final en S', opciones: [{ valor: 'si', texto: 'entra' }, { valor: 'no', texto: 'no entra' }] },
       ],
       dibujo: val => ({ datos: rectaSupInf(val), estado: {} }),
       lectura: val => [`ínf ${f(val.p)}${val.cp === 'si' ? ' = mín' : ', sin mínimo'} · sup ${f(val.q)}${val.cq === 'si' ? ' = máx' : ', sin máximo'}`],
@@ -1888,18 +1892,18 @@
         { id: 'hasta', etiqueta: 'final de S', color: 'c-o', donde: val => enRecta(rectaSupInf(val), val.q, 1), mover: (pt, val) => ({ q: deRecta(rectaSupInf(val), pt.x) }) },
       ],
       invitaciones: [
-        { texto: 'Haz que S no tenga máximo ni mínimo.',
+        { texto: 'Haz que ninguno de los dos extremos esté en S.',
           logrado: val => val.cp === 'no' && val.cq === 'no',
           bien: 'Sin máximo ni mínimo, pero acotado: el supremo y el ínfimo siguen ahí.' },
-        { texto: 'Consigue un ínfimo negativo que no sea mínimo.',
+        { texto: 'Consigue un ínfimo negativo que no esté en S.',
           logrado: val => val.p < 0 && val.cp === 'no',
-          bien: 'El extremo de abajo existe, pero no pertenece a S.' },
-        { texto: 'Haz que el supremo sea también máximo, con S de largo 5.',
+          bien: 'El ínfimo existe, pero no pertenece a S: por eso S no tiene mínimo.' },
+        { texto: 'Haz que el supremo esté en S, con S de largo 5.',
           logrado: val => val.cq === 'si' && val.q - val.p === 5,
           bien: 'El máximo es el supremo cuando ese extremo entra en S.' },
-        { texto: 'Guarda dos casos con el mismo supremo: uno con máximo y otro sin él.',
+        { texto: 'Guarda dos casos con el mismo supremo: en uno entra en S; en el otro, no.',
           logrado: (val, guardados) => guardados.some(g => g.q === val.q && g.cq !== val.cq) && guardados.some(g => g.q === val.q && g.cq === val.cq),
-          bien: 'El supremo no cambió; solo cambió si pertenece a S.' },
+          bien: 'El supremo no cambió; es máximo solo cuando pertenece a S.' },
       ],
     },
     TABLA_LIBRE,

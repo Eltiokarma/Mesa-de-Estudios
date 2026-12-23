@@ -250,3 +250,28 @@ test('la unidad carga sola y el ícono del catálogo usa ⟩', () => {
   assert.ok(linea && linea.includes("'⟩'"), 'el ícono de la unidad usa ⟩');
   assert.equal(def.unidad, 'algebra.numeros-reales');
 });
+
+// ---------- Auditoría del 23 dic ----------
+const inicioDe = m => Object.fromEntries(m.controles.map(c => [c.id, c.inicio !== undefined ? c.inicio : c.opciones[0].valor]));
+const mesa = id => def.laboratorio.find(m => m.id === id);
+
+test('el laboratorio, al abrir, no trae la respuesta de una Predice (se puede entrar antes de predecir)', () => {
+  // Idea 3: la Predice cruza dos tramos que se tocan en un extremo y da ∅. La mesa no abre con un ∅ ni con tramos que se tocan.
+  const M1 = mesa('dos-intervalos'), v1 = inicioDe(M1);
+  assert.ok(!/∅/.test(plano(M1.lectura(v1))), `dos-intervalos abre con ${plano(M1.lectura(v1))}`);
+  assert.ok(![v1.a1, v1.b1].includes(v1.a2) && ![v1.a1, v1.b1].includes(v1.b2), 'dos-intervalos abre con A y B tocándose en un extremo');
+  // Idea 5: la Predice pregunta por el mayor elemento de un tramo abierto. La mesa no lo dice al abrir, ni en lo que se lee
+  // antes de tocar nada (consigna y retos).
+  const M2 = mesa('supremo-infimo'), v2 = inicioDe(M2), SIN = /sin (máximo|mínimo)|no tenga (máximo|mínimo)|no tiene (máximo|mínimo)|sin él/i;
+  assert.ok(!SIN.test(plano(M2.lectura(v2))), `supremo-infimo abre con ${plano(M2.lectura(v2))}`);
+  assert.ok(!SIN.test(plano([M2.consigna, M2.invitaciones.map(r => r.texto)])), 'supremo-infimo: la consigna o un reto dice que falta el máximo');
+  // Ningún reto está cumplido al abrir.
+  for (const M of def.laboratorio) for (const r of M.invitaciones || []) assert.ok(!r.logrado(inicioDe(M), []), `${M.id}: «${r.texto}» cumplido al abrir`);
+});
+
+test('reto «A ∩ B sea un solo número»: no se cumple con un intervalo reducido a un punto (su «bien» habla de tocarse)', () => {
+  const r = mesa('dos-intervalos').invitaciones[0];
+  assert.ok(r.logrado({ a1: -1, b1: 3, a2: 3, b2: 5, ext: 'cc', op: '∩' }, []), 'tocándose en el 3, cerrados');
+  assert.ok(!r.logrado({ a1: 2, b1: 2, a2: 0, b2: 5, ext: 'cc', op: '∩' }, []), 'A = {2} dentro de B no es tocarse');
+  assert.ok(!r.logrado({ a1: -1, b1: 3, a2: 3, b2: 5, ext: 'ca', op: '∩' }, []), 'B abierto en el 3: ∅');
+});
