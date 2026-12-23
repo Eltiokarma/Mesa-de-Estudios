@@ -957,7 +957,11 @@
     if (Number.isFinite(fv)) for (const xF of espejo ? [fv] : [fv, -fv]) {
       const x = espejo ? -xF : xF;
       // La «F» va justo debajo del foco, a unos 17 px: ahí queda el hueco entre los dos rayos que se abren desde el foco.
-      if (x > v.x0 + 0.5 && x < v.x1 - 0.5) { datos.puntos.push({ x, y: 0, r: 3.5, color: 'i' }); datos.textos.push({ x, y: -17 / escala(v), t: 'F', color: 'i', peso: 700 }); }
+      // En la lente, el foco del otro lado tiene debajo los tres rayos que ya cruzaron (segunda auditoría: la «F» salía
+      // tachada): su letra va arriba y a la derecha del punto, donde no pasa ninguno.
+      const otroLado = !espejo && x > 0 && o.rayos !== false;
+      if (x > v.x0 + 0.5 && x < v.x1 - 0.5) { datos.puntos.push({ x, y: 0, r: 3.5, color: 'i' });
+        datos.textos.push(otroLado ? { x: x + 6 / escala(v), y: 6 / escala(v), t: 'F', color: 'i', peso: 700, ancla: 'start' } : { x, y: -17 / escala(v), t: 'F', color: 'i', peso: 700 }); }
     }
     if (im && !o.oculta) {
       const xi = X(im.di), hi = im.m * o.h;
@@ -1824,7 +1828,7 @@
       tarjetas: [
         { titulo: 'Dos clases de lentes', texto: ['Una lente convergente es más gruesa en el centro que en los bordes, como una lupa, y junta en su foco los rayos que llegan paralelos. Una lente divergente es más delgada en el centro y los separa.'],
           dibujo: FIG({ vista: { x0: -22, x1: 22, y0: -12, y1: 12 }, lineas: [{ puntos: [[-21.7, 0], [21.7, 0]], grosor: 1, op: 0.45 },
-            ...[5, 2.5, -2.5, -5].map(y => ({ puntos: [[-21, y], [0, y], [21, y - 21 * y / 10]], grosor: 1.5, puntas: [0.3, 0.75] }))],
+            ...[6, 3.5, -3.5, -6].map(y => ({ puntos: [[-21, y], [0, y], [21, y - 21 * y / 10]], grosor: 1.5, puntas: [0.3, 0.75] }))],
             lentes: [{ x: 0, y: 0, alto: 16, tipo: 'convergente' }], puntos: [{ x: 10, y: 0, r: 3.5, color: 'i' }, { x: -10, y: 0, r: 3.5, color: 'i' }],
             textos: [{ x: 10, y: -1.7, t: 'F', color: 'i', peso: 700 }, { x: -10, y: -1.7, t: 'F', color: 'i', peso: 700 }],
             alt: 'Cuatro rayos paralelos atraviesan una lente convergente y se juntan en su foco, al otro lado.' }) },
