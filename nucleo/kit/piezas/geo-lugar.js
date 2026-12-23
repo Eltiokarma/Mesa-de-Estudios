@@ -95,7 +95,7 @@
     s += linea(de(F1, P, F2), { color: 'f', grosor: 2.5 });
     for (const F of [F1, F2]) s += circulo(F[0], F[1], 6, { lleno: true, color: 'o' });
     s += circulo(P[0], P[1], 6, { lleno: true });
-    for (const [x, y] of [[150, 128], [98, 78], [222, 122], [130, 152], [190, 150]]) s += circulo(x, y, 3, { grosor: 1.5 }) + linea(`M${x} ${y + 3}v7`, { grosor: 1.5, opacidad: 0.6 });
+    for (const [x, y] of [[150, 128], [108, 124], [222, 122], [130, 152], [190, 150]]) s += circulo(x, y, 3, { grosor: 1.5 }) + linea(`M${x} ${y + 3}v7`, { grosor: 1.5, opacidad: 0.6 });
     return { textos, s, a, F1, F2, P, alt: 'Dos estacas F₁ y F₂ con una cuerda atada; el palo P la mantiene tensa y traza una elipse' };
   }
   const OBJETOS = { lancha: gLancha, rampa: gRampa, tuberia: gTuberia, cabra: gCabra, antena: gAntena, jardin: gJardin };

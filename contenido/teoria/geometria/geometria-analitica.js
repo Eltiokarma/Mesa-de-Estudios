@@ -34,7 +34,7 @@
   // C('d = √(3² + 4²)') → partes de nucleo/ecuacion.js: √( ) con su techo, {a¦b} como fracción. En la prosa se colorean
   // la x y la y de una ecuación (no la «y» que une); en las ecuaciones (EC), cada letra con el color de su magnitud.
   const BASE = '√\\(((?:[^()]|\\([^()]*\\))+)\\)|\\{((?:[^{}¦]|\\{[^{}]*\\})+)¦([^{}¦]+)\\}';
-  const PROSA = new RegExp(`${BASE}|((?<![A-Za-zÀ-ÿ])x(?![A-Za-zÀ-ÿ])|(?<![A-Za-zÀ-ÿ])y(?=²|\\)| [=+−] )|(?<=\\d|[(+−=] ?)y(?![A-Za-zÀ-ÿ]))`, 'g');
+  const PROSA = new RegExp(`${BASE}|((?<![A-Za-zÀ-ÿ])x(?![A-Za-zÀ-ÿ])|(?<![A-Za-zÀ-ÿ])y(?=²|\\)| [=+−] )|(?<=\\d|[(+−=] ?)y(?![A-Za-zÀ-ÿ])|(?<=(?<![A-Za-zÀ-ÿ])(?:la|las|con|Con) )y(?![A-Za-zÀ-ÿ²])|(?<=(?<![A-Za-zÀ-ÿ])eje )y(?![A-Za-zÀ-ÿ²]| \\d| a | el | la )|(?<![A-Za-zÀ-ÿ]|\\d )y(?= (?:vale|sube|baja|sola)(?![A-Za-zÀ-ÿ])))`, 'g');
   const ECUACION = new RegExp(`${BASE}|(Δx|Δy|PF₁|PF₂|PF|PD|(?<![A-Za-zÀ-ÿ])[xyhkdrp](?![A-Za-zÀ-ÿ])|(?<![A-Za-zÀ-ÿ])p(?=[xy]\\b)|(?<=\\dp|[ABm])[xy](?![A-Za-zÀ-ÿ]))`, 'g');
   const COLOR_LETRA = { x: AN, 'Δx': AN, h: AN, y: AL, 'Δy': AL, k: AL };
   function parte(t, patron) {
@@ -132,10 +132,10 @@
     ejes: 'Sobre el eje x, y vale 0; sobre el eje y, x vale 0',
     enRecta: 'Un punto está en una recta si cumple su ecuación',
     dpr: 'Distancia de un punto a Ax + By + C = 0: |Ax + By + C| entre √(A² + B²)',
-    absol: '|−7| = 7 y |7| = 7',
+    absol: '|−7| = 7 y |7| = 7: el valor absoluto quita el signo',
     tang: 'Una recta tangente a una circunferencia está del centro a una distancia igual al radio',
     circ: 'Circunferencia de centro (h; k) y radio r: (x − h)² + (y − k)² = r²',
-    completar: 'x² − 10x + 25 = (x − 5)², y x² + 10x + 25 = (x + 5)²',
+    completar: 'Por ejemplo, x² − 10x + 25 = (x − 5)², y x² + 10x + 25 = (x + 5)²',
     parV: 'Con vértice en el origen: x² = 4py abre arriba, e y² = 4px, a la derecha; p va del vértice al foco',
     parVT: 'Con el vértice en (h; k), en lugar de x va x − h, y en lugar de y va y − k',
     parDef: 'Cada punto de la parábola está tan lejos del foco como de la directriz',
@@ -354,14 +354,14 @@
     },
     regla: {
       texto: 'La distancia entre dos puntos es la hipotenusa del triángulo que forman sus dos avances. Para hallar el punto P que divide AB, se calcula qué fracción del camino es AP, t, y desde A se avanza esa fracción a lo ancho y a lo alto. En el punto medio, t vale un medio.',
-      ecuacion: EC('d = √(Δx² + Δy²)', 't = {AP¦AB}', 'A(2; 1), B(10; 5), AP : PB = 3 : 1', 't = {3¦3 + 1} = {3¦4}', 'x = 2 + {3¦4} · 8 = 8', 'y = 1 + {3¦4} · 4 = 4'),
+      ecuacion: EC('d = √(Δx² + Δy²)', 't = {AP¦AB}', 'A(2; 1), B(10; 5)', 'AP : PB = 3 : 1', 't = {3¦3 + 1} = {3¦4}', 'x = 2 + {3¦4} · 8 = 8', 'y = 1 + {3¦4} · 4 = 4'),
       condicion: 'P está entre A y B y la razón se lee desde A. Si P está más allá de B, el tramo AP es más largo que AB, y t pasa de 1.',
       voz: 'Primero la fracción del camino. Después, los avances.',
       dibujo: caminoEsc([2, 1], [10, 5], { Pp: [8, 4], P: 'P(8; 4)', partes: 4, alt: 'P(8; 4) está a tres cuartos del camino de A(2; 1) a B(10; 5)' }),
     },
     mundo: MUNDO_1,
     resuelve: { pieza: GF, generar: s => resolverCaso(TIPOS1, s) },
-    ahoraTu: { pieza: GF, voz: 'Busca los avances de A a B. ¿Qué fracción te piden?', generar: s => ahoraCaso(TIPOS1, s) },
+    ahoraTu: { pieza: GF, voz: 'Busca los avances de A a B. ¿Piden una distancia, un punto o una razón?', generar: s => ahoraCaso(TIPOS1, s) },
   };
 
   // ---------- Idea 2: pendiente y ecuación de la recta (la rampa) ----------
@@ -371,7 +371,7 @@
   function rectaFig(A, B, o = {}) {
     const Q = [B[0], A[1]], c = o.c || {}, sube = (B[1] - A[1]) * (B[0] - A[0]) >= 0;
     return Object.assign(o.base || marco([A, B]), { alt: o.alt,
-      puntos: [pt('A', A, { rotulo: o.A === undefined ? 'A' : o.A, lado: sube ? 135 : 225 }), pt('B', B, { rotulo: o.B === undefined ? 'B' : o.B, lado: sube ? 135 : 45 }), mudo('Q', Q), ...(o.mas || [])],
+      puntos: [pt('A', A, { rotulo: o.A === undefined ? 'A' : o.A, lado: o.ladoA || (sube ? 135 : 225) }), pt('B', B, { rotulo: o.B === undefined ? 'B' : o.B, lado: sube ? 135 : 45 }), mudo('Q', Q), ...(o.mas || [])],
       segmentos: [{ de: 'A', a: 'B', recta: true, grosor: 'variable', desde: c.r },
         ...(o.dx === undefined ? [] : [{ de: 'A', a: 'Q', color: 'o', grosor: 'variable', discontinua: true, texto: o.dx, lado: sube ? -1 : 1, desde: c.d }, { de: 'Q', a: 'B', color: 'i', grosor: 'variable', discontinua: true, texto: o.dy, lado: sube ? 1 : -1, desde: c.d }])],
     });
@@ -460,7 +460,7 @@
     ej(1, 'Con un punto y la pendiente', 'Una recta tiene pendiente 3 y pasa por (2; 5). ¿Cuál es su ecuación?', [DD.puntoPend], [['Lo que cambia y desde 5 es 3 veces lo que cambia x desde 2.', 'y − 5 = 3(x − 2)', '3x − y − 1 = 0']], RE('3x − y − 1 = 0')),
     ej(2, 'Con dos puntos', '¿Cuál es la ecuación de la recta que pasa por (1; 4) y (3; −2)?', [DD.pend, DD.puntoPend], [['Primero, la pendiente.', 'm = {−2 − 4¦3 − 1} = −3'], ['Después, un punto.', 'y − 4 = −3(x − 1)', '3x + y − 7 = 0']], RE('3x + y − 7 = 0')),
     ej(2, 'Dónde corta el eje x', '¿En qué punto corta la recta 2x − 5y − 10 = 0 al eje x?', [DD.ejes], [['En el eje x, y vale 0.', '2x − 10 = 0', 'x = 5'], ['El punto lleva primero la x y después la y.']], RE('(5; 0)')),
-    ej(2, 'La pendiente dentro de la ecuación', '¿Cuál es la pendiente de la recta 3x + 4y − 8 = 0?', ['En y = 2x + 7, la pendiente es 2'], [['Se deja y sola a un lado.', '4y = −3x + 8', 'y = −{3¦4}x + 2'], ['La pendiente es el número que va con x.']], RE('−3/4')),
+    ej(2, 'La pendiente dentro de la ecuación', '¿Cuál es la pendiente de la recta 3x + 4y − 8 = 0?', ['En y = 2x + 7, la pendiente es 2'], [['Se deja y sola a un lado.', '4y = −3x + 8', 'y = −{3¦4}x + 2'], ['La pendiente es el número que va con x: lo que cambia la y cuando x avanza 1.']], RE('−3/4')),
     ej(2, 'Una recta vertical', '¿Cuál es la ecuación de la recta que pasa por (−3; 1) y (−3; 6)?', [DD.enRecta], [['Los dos puntos tienen x = −3, y la y cambia. La recta es vertical y no tiene pendiente.'], ['Su ecuación dice lo único que todos sus puntos comparten.', 'x = −3']], RE('x = −3')),
     ej(2, 'La altura que falta', 'Una recta pasa por (1; 2) y tiene pendiente 2/3. ¿Cuánto vale y cuando x = 7?', [DD.pend], [['De x = 1 a x = 7 se avanza 6.', 'Δy = {2¦3} · 6 = 4'], ['Se suma a la altura de partida.', 'y = 2 + 4 = 6']], RE('6')),
     ej(3, 'Tres puntos en fila', 'Los puntos (1; 1), (3; 5) y (6; n) están en una misma recta. ¿Cuánto vale n?', [DD.pend], [['La pendiente es la misma en toda la recta.', 'm = {5 − 1¦3 − 1} = 2'], ['De x = 3 a x = 6 se avanza 3.', 'n = 5 + 2 · 3 = 11'],
@@ -470,7 +470,7 @@
       figura: FIG({ alt: 'Esquema: una recta que baja y corta los dos ejes; el triángulo que forma con ellos está sombreado', vista: { x: [-2, 9], y: [-2, 7] }, ejes: true, puntos: [mudo('O', [0, 0]), mudo('X', [7, 0]), mudo('Y', [0, 5.5])], regiones: [{ puntos: ['O', 'X', 'Y'], color: 'f', sinBorde: true }], segmentos: [{ de: 'Y', a: 'X', recta: true, grosor: 'variable' }] }) }),
     ej(3, 'El número que da la pendiente', 'La recta nx + 2y − 6 = 0 tiene pendiente 4. ¿Cuánto vale n?', ['En y = 2x + 7, la pendiente es 2'], [['Se deja y sola a un lado.', '2y = −nx + 6', 'y = −{n¦2}x + 3'], ['Se iguala con la pendiente.', '−{n¦2} = 4', 'n = −8'],
       ['El 8 pierde el signo al pasar nx al otro lado. El 4 cree que n es la pendiente, y el −4 solo le cambia el signo.'], ['El −2 divide 4 entre −2, en vez de multiplicar.']], RE('−8'), { alt: ['8', '−4', '4', '−2', '−8'] }),
-    ej(3, 'La vela que se consume', 'Una vela se acorta lo mismo cada hora. A las 2 h mide 14 cm y a las 5 h, 8 cm. ¿A qué hora de haberla encendido se acaba?', [DD.pend], [['La altura es una recta que pasa por (2; 14) y (5; 8).', 'm = {8 − 14¦5 − 2} = −2'], ['Desde las 5 h le quedan 8 cm, a 2 cm por hora: 4 horas más.', '5 + 4 = 9'],
+    ej(3, 'La vela que se consume', 'Una vela se acorta lo mismo cada hora. A las 2 horas de encenderla mide 14 cm y a las 5 horas, 8 cm. ¿Cuántas horas después de encenderla se acaba?', [DD.pend], [['La altura es una recta que pasa por (2; 14) y (5; 8).', 'm = {8 − 14¦5 − 2} = −2'], ['Desde las 5 h le quedan 8 cm, a 2 cm por hora: 4 horas más.', '5 + 4 = 9'],
       ['Las 7 h dividen 14 entre 2 y olvidan las 2 horas que ya pasaron. Las 4 h se cuentan desde las 5 h.'], ['El 18 es la altura en cm al encenderla, y el 8, la altura a las 5 h: ninguno es una hora.']], RE('9 h'), { alt: ['7 h', '9 h', '18 h', '4 h', '8 h'] }),
     ej(3, 'Por el medio de un segmento', 'Una recta pasa por el origen y por el punto medio del segmento que une (2; 7) con (6; 1). ¿Cuál es su ecuación?', [DD.medio, DD.pend], [['El punto medio es (4; 4).', '{2 + 6¦2} = 4', '{7 + 1¦2} = 4'], ['Desde (0; 0) avanza 4 y sube 4: la pendiente es 1.', 'y = x'],
       ['Las rectas y = 4 y x = 4 pasan por el punto medio, pero no por el origen.'], ['Con y = −x la recta baja. Con y = 4x, a x = 4 le toca 16.']], RE('y = x'), { alt: ['y = 4', 'x = 4', 'y = −x', 'y = x', 'y = 4x'] }),
@@ -534,7 +534,7 @@
     },
     mira: {
       datos: Object.assign(cuadricula([-2, 7], [-1, 6]), { alt: 'La recta que pasa por (1; 1) y (3; 5), con sus avances 2 y 4; después, la recta vertical x = 5',
-        puntos: [pt('A', [1, 1], { rotulo: '(1; 1)', lado: 200 }), pt('B', [3, 5], { rotulo: '(3; 5)', lado: 180 }), mudo('Q', [3, 1]), mudo('V', [5, 0], { desde: 4 }), mudo('W', [5, 5], { desde: 4 })],
+        puntos: [pt('A', [1, 1], { rotulo: '(1; 1)', lado: 315 }), pt('B', [3, 5], { rotulo: '(3; 5)', lado: 180 }), mudo('Q', [3, 1]), mudo('V', [5, 0], { desde: 4 }), mudo('W', [5, 5], { desde: 4 })],
         segmentos: [{ de: 'A', a: 'B', recta: true, grosor: 'variable' }, { de: 'A', a: 'Q', color: 'o', grosor: 'variable', discontinua: true, texto: '2', lado: -1, desde: 1 }, { de: 'Q', a: 'B', color: 'i', grosor: 'variable', discontinua: true, texto: '4', lado: -1, desde: 1 }, { de: 'V', a: 'W', recta: true, color: 'f', grosor: 'variable', desde: 4 }],
         rotulos: [{ x: 5.9, y: 5, texto: 'x = 5', color: 'f', desde: 4 }] }),
       pasos: [
@@ -549,7 +549,7 @@
       ecuacion: EC('m = {Δy¦Δx}', '(1; 3), (3; 7)', 'm = {7 − 3¦3 − 1} = 2', 'y − 3 = 2(x − 1)', '2x − y + 1 = 0'),
       condicion: 'los dos puntos tienen distinta x. Si tienen la misma, la recta es vertical: no hay pendiente, porque habría que dividir entre 0, y su ecuación es del tipo x = 5.',
       voz: 'Resta en el mismo orden arriba y abajo.',
-      dibujo: esRecta([1, 3], [3, 7], { A: '(1; 3)', B: '(3; 7)', dx: '2', dy: '4', base: cuadricula([-3, 7], [-1, 8]), alt: 'La recta por (1; 3) y (3; 7) avanza 2 y sube 4' }),
+      dibujo: esRecta([1, 3], [3, 7], { A: '(1; 3)', ladoA: 315, B: '(3; 7)', dx: '2', dy: '4', base: cuadricula([-3, 7], [-1, 8]), alt: 'La recta por (1; 3) y (3; 7) avanza 2 y sube 4' }),
     },
     mundo: MUNDO_2,
     resuelve: { pieza: GF, generar: s => resolverCaso(TIPOS2, s) },
@@ -612,7 +612,7 @@
         mal('cuad', f(d / c), 'GE19', 'restar los números sueltos', `se dividió entre ${f(c * c)}, y falta sacarle la raíz`),
         mal('coef', f(c * d / (A + Math.abs(B))), 'GE19', 'restar los números sueltos', `se dividió entre ${f(A)} + ${f(Math.abs(B))}, y va la raíz de la suma de sus cuadrados`)),
       sol: [`Las dos ecuaciones solo se diferencian en el número suelto. Se resta y se divide entre ${f(c)}.`, `d = {|${f(D2)} − ${pz(D1)}|¦√(${f(A * A)} + ${f(B * B)})} = {${f(c * d)}¦${f(c)}} = ${f(d)}`],
-      pasos: [P('pide', 'Piden el ancho entre dos rectas paralelas, medido en perpendicular.'), P('datos', 'Las dos ecuaciones tienen los mismos números con x y con y. Solo cambia el número suelto.', `${f(D1)} y ${f(D2)}`),
+      pasos: [P('pide', 'Piden el ancho entre dos rectas paralelas, medido en perpendicular.'), P('datos', `Las dos ecuaciones tienen los mismos números con x y con y. Solo cambia el número suelto: ${f(D1)} en la primera y ${f(D2)} en la segunda.`),
         P('regla', `En un punto de la primera recta, la parte con x e y vale ${f(-D1)}. Al ponerlo en la segunda ecuación queda la resta de los números sueltos.`, `${f(-D1)} + ${pz(D2)} = ${f(D2 - D1)}`), P('cuentas', 'Tomo el valor absoluto y divido.', `d = {${f(c * d)}¦${f(c)}} = ${f(d)}`),
         P('sentido', 'Da lo mismo empezar por la otra recta: la resta cambia de signo, pero su valor absoluto no.')],
       resp: RE(f(d)), _v: { tipo: 'paralelas', A, B, D1, D2 } };
@@ -650,7 +650,7 @@
   const EJEMPLOS_3 = [
     ej(1, 'A una recta horizontal', '¿Cuál es la distancia de (3; 7) a la recta y = 2?', ['La recta y = 2 es horizontal'], [['El camino más corto es vertical: solo cambia la y.', '7 − 2 = 5']], RE('5')),
     ej(1, 'A una recta vertical', '¿Cuál es la distancia de (−4; 1) a la recta x = 5?', ['La recta x = 5 es vertical'], [['El camino más corto es horizontal: solo cambia la x.', '5 − (−4) = 9']], RE('9')),
-    ej(1, 'Un punto de la recta', '¿Cuál es la distancia de (4; 3) a la recta 3x − 4y = 0?', [DD.dpr], [['Se reemplaza el punto.', '3 · 4 − 4 · 3 = 0'], ['Sale 0: el punto está en la recta, y su distancia a ella es 0.']], RE('0')),
+    ej(1, 'Reemplazar el punto', '¿Cuál es la distancia de (4; 3) a la recta 3x − 4y = 0?', [DD.dpr], [['Se reemplaza el punto.', '3 · 4 − 4 · 3 = 0'], ['Sale 0: el punto está en la recta, y su distancia a ella es 0.']], RE('0')),
     ej(1, 'La fórmula en una línea', '¿Cuál es la distancia de P(2; 1) a la recta 3x + 4y + 5 = 0?', [DD.dpr, NO_ESC], [['Se reemplaza P y se divide entre la raíz.', '3 · 2 + 4 · 1 + 5 = 15', 'd = {15¦√(9 + 16)} = 3']], RE('3'),
       { figura: FIG({ alt: 'Esquema: el punto P y el segmento perpendicular, d, hasta la recta', vista: { x: [0, 9], y: [0, 6] }, puntos: [pt('Pp', [5.5, 5], { rotulo: 'P', lado: 60 }), mudo('u', [0.5, 3]), mudo('v', [8.5, 0.5]), mudo('H', U.pie([5.5, 5], [0.5, 3], [8.5, 0.5]))], segmentos: [{ de: 'u', a: 'v', recta: true, grosor: 'variable' }, { de: 'Pp', a: 'H', color: 'f', grosor: 'variable', texto: 'd' }], angulos: [{ en: 'H', de: 'Pp', a: 'v', color: 'f' }] }) }),
     ej(1, 'Desde el origen', '¿Cuál es la distancia del origen a la recta 5x + 12y − 26 = 0?', [DD.dpr, DD.absol], [['Con x = 0 y y = 0 solo queda el número suelto.', 'd = {|−26|¦√(25 + 144)} = {26¦13} = 2']], RE('2')),
@@ -666,7 +666,7 @@
     ej(3, 'La altura de un triángulo', 'Un triángulo tiene la base sobre la recta que pasa por (0; 0) y (4; 3). El tercer vértice está en (1; 7). ¿Cuánto mide la altura sobre esa base?', [DD.pend, DD.dpr], [['La recta de la base tiene pendiente 3/4.', 'y = {3¦4}x', '3x − 4y = 0'], ['La altura es la distancia del vértice a ella.', '3 · 1 − 4 · 7 = −25', 'd = {25¦5} = 5'],
       ['El −5 olvida el valor absoluto, y el 25, dividir entre 5. El 7 es la y del vértice.'], ['El 6,25 mide en vertical hasta la recta.']], RE('5'), { alt: ['−5', '25', '7', '6,25', '5'] }),
     ej(3, 'La paralela más lejana', 'Hay dos rectas paralelas a 4x + 3y − 6 = 0 que están a 2 unidades de ella. ¿Cuál es la más alejada del origen?', [DD.dpr], [['Son 4x + 3y + n = 0, y su número suelto cumple:', '|n + 6| = 2 · 5 = 10', 'n = 4', 'n = −16'], ['Desde el origen: 4/5 y 16/5. La más lejana es la de −16.'],
-      ['La que tiene + 4 es la otra paralela, más cercana. Las de − 8 y − 4 suman y restan 2 al 6 sin multiplicarlo por 5.'], ['La de − 56 suma 2 · 25: no sacó la raíz.']], RE('4x + 3y − 16 = 0'), { alt: ['4x + 3y − 16 = 0', '4x + 3y + 4 = 0', '4x + 3y − 8 = 0', '4x + 3y − 4 = 0', '4x + 3y − 56 = 0'] }),
+      ['La que tiene + 4 es la otra paralela, más cercana. Las de − 8 y de − 4 suman y restan 2 al 6 sin multiplicarlo por 5.'], ['La de − 56 suma 2 · 25: no sacó la raíz.']], RE('4x + 3y − 16 = 0'), { alt: ['4x + 3y − 16 = 0', '4x + 3y + 4 = 0', '4x + 3y − 8 = 0', '4x + 3y − 4 = 0', '4x + 3y − 56 = 0'] }),
     ej(3, 'Un cuadrado entre paralelas', 'Dos lados opuestos de un cuadrado están en las rectas 3x + 4y − 2 = 0 y 6x + 8y + 26 = 0. ¿Cuál es el área del cuadrado?', [DD.dpr, 'Una ecuación dividida entre un mismo número representa la misma recta'], [['Se divide la segunda entre 2: así las dos tienen 3x + 4y.', '3x + 4y + 13 = 0'], ['El lado es la distancia entre ellas.', '{13 + 2¦√(9 + 16)} = 3', '3² = 9'],
       ['El 7,84 resta 26 y −2 sin igualar las ecuaciones: 2,8².'], ['El 3 es el lado, el 12, el perímetro, y el 225 no divide entre 5: 15².']], RE('9'), { alt: ['7,84', '3', '12', '9', '225'] }),
   ];
@@ -674,8 +674,8 @@
   // de gob.pe abierto el 23 dic 2026): «Anchos mínimos de fajas de servidumbres», 220 kV: 25 m, con la línea «ubicada
   // centralmente en dicha faja». La mitad, 12,5 m, es una cuenta nuestra.
   const MUNDO_3 = {
-    hecho: 'Una línea de alta tensión lleva una faja vacía debajo',
-    parrafos: ['Debajo de los cables de una línea de 220 000 voltios no se puede construir. El código eléctrico del Perú reserva una faja de terreno de 25 m de ancho como mínimo, con la línea justo en el centro, así que a cada lado quedan 12,5 m.',
+    hecho: 'Una línea de alta tensión lleva una faja reservada debajo',
+    parrafos: ['Una línea de 220 000 voltios necesita terreno libre a sus lados. El código eléctrico del Perú le reserva una faja de 25 m de ancho como mínimo, con la línea justo en el centro, así que a cada lado quedan 12,5 m. Salvo excepciones, dentro de esa faja no debe haber casas.',
       'Para saber si una casa está dentro de la faja no sirve medir por la calle ni en diagonal. Lo que cuenta es la distancia de un punto a una recta, medida en perpendicular a los cables.'],
     pregunta: { texto: 'En un plano en metros, la línea sigue la recta 3x + 4y = 0 y la esquina de una casa está en (8; 9). ¿Está dentro de la faja?',
       opciones: [{ id: 'c', texto: 'Sí: está a 12 m de la línea', correcta: true },
@@ -789,7 +789,7 @@
         mal('mitad', CR(2 * h, 2 * k, f(R)), 'GE-AN4', 'cambiar el signo de los números que van con x y con y', 'falta tomar su mitad'),
         mal('suelto', CR(h, k, Number.isInteger(Math.sqrt(Math.abs(q))) ? f(Math.sqrt(Math.abs(q))) : `√${f(Math.abs(q))}`), 'GE-AN4', 'hallar el centro', 'al número suelto le falta sumar los cuadrados que se completaron')),
       sol: ['Se completa un cuadrado con x y otro con y, y se suma lo mismo a la derecha.', `${circ(h, k, '').replace(/ = .*/, '')} = ${f(-q)} + ${f(h * h)}${k ? ` + ${f(k * k)}` : ''}`, circ(h, k, R * R)], dib: esCirc(h, k, R, { r: `${f(R)}`, g: 30, alt: `Circunferencia de centro ${par(h, k)} y radio ${f(R)}` }),
-      pasos: [P('pide', 'Piden el centro y el radio, que en esta ecuación no se ven.'), P('regla', 'Para que aparezcan, completo cuadrados. La mitad del número que va con x, al cuadrado, se suma a los dos lados; con y, lo mismo.', `(${f(h)})² = ${f(h * h)}`.replace(/^\((\d+)\)/, '$1'), ...(k ? [`(${f(k)})² = ${f(k * k)}`.replace(/^\((\d+)\)/, '$1')] : [])),
+      pasos: [P('pide', 'Piden el centro y el radio, que en esta ecuación no se ven.'), P('regla', 'Para que aparezcan, completo cuadrados. La mitad del número que va con x, al cuadrado, se suma a los dos lados; con y, lo mismo.', `(${f(-h)})² = ${f(h * h)}`.replace(/^\((\d+)\)/, '$1'), ...(k ? [`(${f(-k)})² = ${f(k * k)}`.replace(/^\((\d+)\)/, '$1')] : [])),
         P('cuentas', `Paso el ${f(q)} al otro lado, con el signo cambiado, y le sumo esos cuadrados.`, `${f(-q)} + ${f(h * h)}${k ? ` + ${f(k * k)}` : ''} = ${f(R * R)}`, circ(h, k, R * R)),
         P('cuentas', `Leo el centro con el signo contrario y saco la raíz de ${f(R * R)}.`, `C${par(h, k)}`, `r = ${f(R)}`), P('sentido', `El radio es positivo, y ${par(h + R, k)}, a ${f(R)} del centro, cumple la ecuación.`)],
       resp: RE(CR(h, k, f(R))), _v: { tipo: 'general', D: -2 * h, E: -2 * k, q } };
@@ -919,7 +919,7 @@
       ecuacion: EC('(x − h)² + (y − k)² = r²', 'x² + y² − 2x + 8y − 8 = 0', '(x − 1)² + (y + 4)² = 25', 'C(1; −4), r = 5'),
       condicion: 'a la derecha queda un número positivo. Si queda 0, un solo punto cumple la ecuación; si queda un negativo, ninguno la cumple.',
       voz: 'Lo que sumas a la izquierda, súmalo a la derecha.',
-      dibujo: esCirc(1, -4, 5, { base: cuadricula([-6, 8], [-10, 2]), C: 'C(1; −4)', r: '5', g: 20, alt: 'Circunferencia de centro (1; −4) y radio 5' }),
+      dibujo: esCirc(1, -4, 5, { base: cuadricula([-6, 8], [-10, 2]), C: 'C(1; −4)', lado: 335, r: '5', g: 20, alt: 'Circunferencia de centro (1; −4) y radio 5' }),
     },
     mundo: MUNDO_4,
     resuelve: { pieza: GF, generar: s => resolverCaso(TIPOS4, s) },
@@ -980,7 +980,7 @@
   function casoPlato(r) {
     const arco = r.variante >= 3;
     if (arco) {
-      const w = r.uno([4, 5, 10, 8]), j = r.uno([1, 2, 3, 4]), X = w * r.uno([0.25, 0.5, 0.75, 0.2, 0.4, 0.6, 0.8]), H = j * (w === 5 || w === 10 ? 5 : 8), Y = H - H * X * X / (w * w); if (!Number.isInteger(X) || Math.abs(Y * 100 - Math.round(Y * 100)) > 1e-9) return null;
+      const w = r.uno([4, 5, 10, 8]), j = r.uno([1, 2, 3, 4]), X = w * r.uno([0.25, 0.5, 0.75, 0.2, 0.4, 0.6, 0.8]), H = j * (w === 5 || w === 10 ? 5 : 8), Y = H - H * X * X / (w * w); if (!Number.isInteger(X) || H > 2 * w || Math.abs(Y * 100 - Math.round(Y * 100)) > 1e-9) return null;   // un arco más alto que ancho no se cree
       const u = v => `${f(v)} m`, obj = r.variante === 3 ? 'Un arco de puente' : 'La entrada de un túnel';
       return { pregunta: `${obj} tiene forma de parábola: mide ${f(2 * w)} m de ancho en el piso y ${f(H)} m de alto en el centro. ¿Qué altura tiene a ${f(X)} m del centro?`, datos: ['Con el origen en el piso, bajo el centro, y H la altura del centro: y = H − cx²'],
         ops: opciones(u(Y),
@@ -990,7 +990,7 @@
           mal('sin-cuad', u(H - X), 'GE-AN5', 'restar desde lo más alto', `se restaron los ${f(X)} m de avance como si fueran de altura`)),
         sol: [`En x = ${f(w)} la altura es 0. De ahí sale c; después se pone x = ${f(X)}.`, `c = {${f(H)}¦${f(w * w)}}`, `y = ${f(H)} − {${f(H)}¦${f(w * w)}} · ${f(X * X)} = ${f(Y)}`],
         pasos: [P('pide', `Piden la altura de la curva a ${f(X)} m del centro.`), P('datos', `Pongo el origen en el piso, bajo el centro. La curva abre hacia abajo desde ${f(H)} m.`, `y = ${f(H)} − cx²`), P('regla', `En el piso, a ${f(w)} m del centro, la altura es 0.`, `0 = ${f(H)} − c · ${f(w * w)}`, `c = {${f(H)}¦${f(w * w)}}`),
-          P('cuentas', `Reemplazo x = ${f(X)}.`, `y = ${f(H)} − {${f(H)}¦${f(w * w)}} · ${f(X * X)} = ${f(Y)}`), P('sentido', `A la mitad del ancho una parábola todavía está alta: ${f(Y)} m es más que los ${f(H * (1 - X / w))} m que daría una recta.`)],
+          P('cuentas', `Reemplazo x = ${f(X)}.`, `y = ${f(H)} − {${f(H)}¦${f(w * w)}} · ${f(X * X)} = ${f(Y)}`), P('sentido', `Una parábola baja despacio cerca del centro: ${f(Y)} m es más que los ${f(H * (1 - X / w))} m que daría una recta.`)],
         resp: RE(u(Y)), _v: { tipo: 'arco', w, H, X } };
     }
     const z = r.uno([0.5, 1, 2, 0.25]), p = r.uno([0.5, 1, 2, 3, 4, 1.5, 4.5]), w = Math.sqrt(4 * p * z); if (!Number.isInteger(w * 2) || w <= z || p === z || (w === 4 && z === 1) || (w === 2 && z === 0.5)) return null;
@@ -1025,7 +1025,7 @@
   const EJEMPLOS_5 = [
     ej(1, 'Una que abre hacia arriba', '¿Dónde está el foco de la parábola x² = 12y?', [DD.parV], [['El 12 es 4p.', 'p = {12¦4} = 3'], ['Abre hacia arriba, así que el foco está en el eje y.']], RE('(0; 3)')),
     ej(1, 'La directriz', '¿Cuál es la directriz de la parábola x² = 20y?', [DD.parV, DD.parDef], [['El 20 es 4p.', 'p = {20¦4} = 5'], ['La directriz está a 5 del vértice, debajo.', 'y = −5']], RE('y = −5')),
-    ej(1, 'Hacia dónde abre', '¿Hacia dónde abre la parábola y² = −4x?', [DD.parV, DD.signoP], [['La letra al cuadrado es y: el eje de la curva es el eje x. El signo menos la abre a la izquierda.']], RE('A la izquierda')),
+    ej(1, 'Hacia dónde abre', '¿Hacia dónde abre la parábola y² = −4x?', [DD.parV, 'Un signo menos delante del número abre la curva hacia el lado contrario'], [['La letra al cuadrado es y: el eje de la curva es el eje x. El signo menos la abre a la izquierda.']], RE('A la izquierda')),
     ej(1, 'La misma distancia', 'Un punto de una parábola está a 7 del foco. ¿A qué distancia está de la directriz?', [DD.parDef, NO_ESC], [['Es la definición de la curva: las dos distancias son iguales.', 'PF = PD = 7']], RE('7'),
       { figura: FIG({ alt: 'Esquema: un punto P de la parábola, unido con el foco F y con la directriz', vista: { x: [-5, 6], y: [-2, 6] }, puntos: [pt('F', [0, 1.5], { rotulo: 'F', color: 'o', lado: 180 }), pt('Pp', [4, paraY(1.5, 4)], { rotulo: 'P', lado: 60 }), mudo('D', [4, -1.5], {}), mudo('a', [-5, -1.5]), mudo('b', [6, -1.5])], curvas: [{ puntos: curvaPar(1.5, -5, 5.6), grosor: 'variable' }],
         segmentos: [{ de: 'a', a: 'b', recta: true, color: 'i', grosor: 'variable', discontinua: true }, { de: 'F', a: 'Pp', color: 'f', grosor: 'variable', texto: '7', lado: 1 }, { de: 'Pp', a: 'D', color: 'f', grosor: 'variable', texto: '?', lado: 1 }], angulos: [{ en: 'D', de: 'Pp', a: 'b' }] }) }),
@@ -1050,7 +1050,7 @@
   // with a 32-meters parabolic antenna was donated to the Geophysical Institute of Peru»; «Sicaya is situated on the central
   // part of Peru at 3,370 meters of altitude». Las medidas del plato de la pregunta son inventadas, y el texto lo dice.
   const MUNDO_5 = {
-    hecho: 'En Huancayo, una antena de teléfonos pasó a mirar estrellas',
+    hecho: 'Cerca de Huancayo hay una antena parabólica de 32 m',
     parrafos: ['En Sicaya, cerca de Huancayo y a 3370 m de altitud, hay una antena parabólica de 32 m de diámetro que se usó para las telecomunicaciones. Después la recibió el Instituto Geofísico del Perú para convertirla en un radiotelescopio, que escucha ondas de radio del espacio.',
       'El plato es enorme porque las señales del espacio llegan muy débiles. Las que entran paralelas a su eje rebotan y se juntan en el foco de la parábola.'],
     pregunta: { texto: 'Otro plato, más chico, mide 8 m de ancho y 1 m de profundidad. ¿A qué distancia de su fondo se juntan las señales?',
@@ -1062,8 +1062,8 @@
     voz: 'Esto pasa de verdad: en Junín hay una parábola gigante.',
   };
   const MP = cuadricula([-6, 6], [-2, 9]);
-  const jPar = v => manija(parFig(v.p, { base: MP, ladoF: v.t < 0 ? 20 : 160, ancho: Math.sqrt(4 * v.p * 9.4), alt: `Parábola con p = ${f(v.p)}; el punto P está a la misma distancia del foco que de la directriz`,
-    mas: [pt('Pp', [v.t, paraY(v.p, v.t)], { rotulo: 'P', lado: v.t < 0 ? 180 : 0 }), mudo('D', [v.t, -v.p]), mudo('D2', [v.t + 1, -v.p])], segs: [{ de: 'Pp', a: 'F', color: 'f', grosor: 'variable' }, { de: 'Pp', a: 'D', color: 'f', grosor: 'variable' }], angulos: [{ en: 'D', de: 'Pp', a: 'D2' }] }), 'F', 'Pp');
+  const jPar = v => manija(parFig(v.p, { base: MP, rotulos: [{ x: v.t > 0 ? -6 : 6, y: -v.p + 0.75, texto: 'directriz', color: 'i', ancla: v.t > 0 ? 'start' : 'end' }], ladoF: v.t < 0 ? 20 : 160, ancho: Math.sqrt(4 * v.p * 9.4), alt: `Parábola con p = ${f(v.p)}; el punto P está a la misma distancia del foco que de la directriz`,
+    mas: [pt('Pp', [v.t, paraY(v.p, v.t)], { rotulo: 'P', lado: v.t < 0 ? 180 : 0 }), mudo('D', [v.t, -v.p], { rotulo: 'D', lado: 270 }), mudo('D2', [v.t + 1, -v.p])], segs: [{ de: 'Pp', a: 'F', color: 'f', grosor: 'variable' }, { de: 'Pp', a: 'D', color: 'f', grosor: 'variable' }], angulos: [{ en: 'D', de: 'Pp', a: 'D2' }] }), 'F', 'Pp');
   const parIdea = {
     id: 'parabola',
     titulo: 'La parábola y su foco',
@@ -1093,7 +1093,7 @@
     predice: {
       pregunta: '¿Dónde está el foco de la parábola x² = 8y?',
       datos: ['El vértice está en (0; 0)', 'El punto (4; 2) está en la curva'],
-      voz: '¿Qué punto está a la misma distancia que la directriz?',
+      voz: 'El foco y la directriz están igual de lejos del vértice. Prueba con (4; 2).',
       opciones: [
         { id: 'c', texto: '(0; 2)', correcta: true },
         { id: 'ocho', texto: '(0; 8)', error: 'GE-AN5', siFuera: 'Bien ponerlo sobre el eje y. Pero 8 es 4p: con el foco ahí, (4; 2) estaría a más de 7 del foco y a 10 de la directriz.' },
@@ -1106,21 +1106,21 @@
       noCoincide: 'Revisemos: 8 es 4p, y p = 2. La curva abre hacia arriba, así que el foco es (0; 2). Desde ahí, el punto (4; 2) está a 4, igual que de la recta y = −2.',
     },
     mira: {
-      datos: parFig(2, { base: cuadricula([-6, 6], [-3, 5]), ancho: 6, c: { f: 1, d: 1 }, alt: 'La parábola x² = 8y, su foco (0; 2), su directriz y = −2 y el punto (4; 2), a 4 de los dos',
-        mas: [pt('Pp', [4, 2], { rotulo: '(4; 2)', lado: 60, desde: 2 }), mudo('D', [4, -2], { desde: 2 }), mudo('D2', [5, -2], { desde: 2 })], segs: [{ de: 'F', a: 'Pp', color: 'f', grosor: 'variable', texto: '4', desde: 2 }, { de: 'Pp', a: 'D', color: 'f', grosor: 'variable', texto: '4', desde: 2 }], angulos: [{ en: 'D', de: 'Pp', a: 'D2', desde: 2 }] }),
+      datos: parFig(2, { base: cuadricula([-6, 6], [-3, 5]), ancho: 6, c: { f: 1, d: 1 }, rotulos: [{ x: -6, y: -1.25, texto: 'directriz', color: 'i', ancla: 'start', desde: 1 }], alt: 'La parábola x² = 8y, su foco (0; 2), su directriz y = −2 y el punto (4; 2), a 4 de los dos',
+        mas: [pt('Pp', [4, 2], { rotulo: '(4; 2)', lado: 60, desde: 2 }), mudo('D', [4, -2], { rotulo: 'D', lado: 270, desde: 2 }), mudo('D2', [5, -2], { desde: 2 })], segs: [{ de: 'F', a: 'Pp', color: 'f', grosor: 'variable', texto: '4', desde: 2 }, { de: 'Pp', a: 'D', color: 'f', grosor: 'variable', texto: '4', desde: 2 }], angulos: [{ en: 'D', de: 'Pp', a: 'D2', desde: 2 }] }),
       pasos: [
         { estado: { corte: 1 }, texto: 'En x² = 8y, el 8 es 4p. El foco está a 2 del vértice, hacia arriba, y la directriz, a 2 hacia abajo.', ecuacion: EC('4p = 8', 'p = 2') },
         { estado: { corte: 2 }, texto: 'El punto (4; 2) está en la curva. Hasta el foco hay 4, y hasta la directriz, también 4.', ecuacion: EC('PF = 4 − 0 = 4', 'PD = 2 − (−2) = 4') },
-        { estado: { corte: 2 }, texto: 'El 4p sale de igualar las dos distancias al cuadrado en un punto cualquiera, (x; y).', ecuacion: EC('x² + (y − p)² = (y + p)²', 'x² = 4py') },
+        { estado: { corte: 2 }, texto: 'El 4p sale de igualar las dos distancias al cuadrado en un punto cualquiera, (x; y).', ecuacion: EC('x² + (y − p)² = (y + p)²', 'x² = (y + p)² − (y − p)²', 'x² = 4py') },
         { estado: { corte: 2 }, texto: 'Si el vértice pasa a (h; k), la curva es la misma, movida: en lugar de x va x − h, y en lugar de y va y − k.', ecuacion: EC('(x − h)² = 4p(y − k)') },
       ],
     },
     regla: {
-      texto: 'Cada punto de la parábola está tan lejos del foco como de la directriz. El foco está a p del vértice, del lado al que abre la curva, y la directriz, a p del otro lado. En la ecuación, el número que va con la letra sin cuadrado es 4p; si es negativo, abre hacia el lado contrario.',
+      texto: 'Cada punto de la parábola está tan lejos del foco como de la directriz. El foco está a p del vértice, del lado al que abre la curva, y la directriz, a p del otro lado. En la ecuación, el número que va con la letra sin cuadrado es 4p; con signo menos, abre hacia el lado contrario.',
       ecuacion: EC('x² = 4py', '(x − h)² = 4p(y − k)', '(x − 1)² = 12(y − 2)', '4p = 12, p = 3', 'V(1; 2), F(1; 5)', 'directriz: y = −1'),
       condicion: 'la letra al cuadrado es x: la curva abre hacia arriba o hacia abajo. Si es y, como en y² = 4px, abre a la derecha o a la izquierda, y el foco avanza en x.',
       voz: 'Mira qué letra está al cuadrado y divide entre 4.',
-      dibujo: FIG(parFig(3, { h: 1, k: 2, ancho: 6, F: 'F(1; 5)', ladoF: 340, base: cuadricula([-6, 8], [-2, 6]), alt: 'Parábola de vértice (1; 2), foco (1; 5) y directriz y = −1' })),
+      dibujo: FIG(parFig(3, { h: 1, k: 2, ancho: 6, F: 'F(1; 5)', ladoF: 340, base: cuadricula([-6, 8], [-2, 6]), rotulos: [{ x: -6, y: -0.25, texto: 'directriz', color: 'i', ancla: 'start' }], alt: 'Parábola de vértice (1; 2), foco (1; 5) y directriz y = −1' })),
     },
     mundo: MUNDO_5,
     resuelve: { pieza: GF, generar: s => resolverCaso(TIPOS5, s) },
@@ -1258,7 +1258,7 @@
     ejemplos: EJEMPLOS_6,
     juega: {
       consigna: 'Arrastra P por la curva y mira los dos tramos de la cuerda. Después separa los focos con c.',
-      mision: { texto: 'Pon P donde los dos tramos miden lo mismo.', logrado: v => v.t % 180 === 90, bien: 'Listo: cada tramo es la mitad de la cuerda. ¿Cuánto mide, comparado con a?', pista: 'Busca un punto que esté a la misma altura de los dos focos.' },
+      mision: { texto: 'Pon P donde los dos tramos miden lo mismo.', logrado: v => v.t % 180 === 90, bien: 'Listo: cada tramo es la mitad de la cuerda. ¿Cuánto mide, comparado con a?', pista: 'Busca un punto de la curva justo encima del centro, entre los dos focos.' },
       voz: 'Suma los dos tramos en cada lugar.',
       leyenda: [{ s: FO('F₁'), t: 'un foco: una estaca' }, { s: FO('F₂'), t: 'el otro foco' }, { s: DI('PF₁'), t: 'el tramo hasta F₁' }, { s: DI('PF₂'), t: 'el tramo hasta F₂' }],
       controles: [{ id: 'c', etiqueta: 'c', min: 1, max: 3, paso: 1, inicio: 3, decimales: 0, color: 'c-o' }, { id: 't', etiqueta: 'giro de P', min: 0, max: 330, paso: 30, inicio: 30, unidad: '°', decimales: 0, color: 'c-f' }],
@@ -1626,6 +1626,7 @@
     unidad: 'geometria.geometria-analitica',
     version: '0.3.0',
     estado: 'completa',
+    calidad: 2,
     requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-lugar.js', '/nucleo/analitica3d.js', '/nucleo/kit/piezas/geo-analitica-3d.js'],
     colores: COLORES,
     letras: LETRAS,

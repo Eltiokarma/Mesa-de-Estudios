@@ -225,3 +225,59 @@ test('«Ahora tú»: variedad de enunciados y los cuatro tipos por idea; y ningu
     assert.ok(qs.size >= 100, `${i.id}: ${qs.size} enunciados`); assert.ok(tipos.size >= 4, `${i.id}: ${[...tipos]}`);
   }
 });
+
+// ---------- Auditoría del 23 dic 2026 (rutinas/auditoria/geometria.geometria-analitica.md) ----------
+// Recorre lo que ve el alumno y avisa de cada «y» coloreada como variable justo después de un número y un espacio:
+// en «12 y −13» o «− 8 y − 4» esa «y» une dos números; la variable va pegada a su número («4y») o después de un signo.
+function yQueUne(x, donde, mal) {
+  if (Array.isArray(x)) {
+    x.forEach((e, i) => {
+      if (e && typeof e === 'object' && e.t === 'y' && e.v === 'c-i' && typeof x[i - 1] === 'string' && /\d $/.test(x[i - 1])) mal.push(`${donde}: ${plano(x)}`);
+      yQueUne(e, donde, mal);
+    });
+  } else if (x && typeof x === 'object') for (const k of Object.keys(x)) if (typeof x[k] !== 'function') yQueUne(x[k], donde, mal);
+}
+test('auditoría: la «y» que une dos números no se colorea como la variable y (ideas y 200 semillas)', () => {
+  const mal = [];
+  for (const i of def.ideas) {
+    yQueUne(Object.assign({}, i, { ahoraTu: null, resuelve: null }), i.id, mal);
+    for (let s = 0; s < 200; s++) { yQueUne(i.ahoraTu.generar(s), `${i.id} ahoraTu ${s}`, mal); yQueUne(i.resuelve.generar(s), `${i.id} resuelve ${s}`, mal); }
+  }
+  assert.deepEqual(mal.slice(0, 5), []);
+});
+
+test('auditoría: la pista de la misión de la elipse lleva a la punta del eje menor, no al eje mayor', () => {
+  const m = idea('elipse').juega.mision;
+  assert.ok(!/misma altura/.test(m.pista), 'un punto a la altura de los focos está en el eje mayor: ahí los tramos no son iguales');
+  assert.match(m.pista, /encima del centro/);
+  assert.ok(m.logrado({ c: 3, t: 90 }) && !m.logrado({ c: 3, t: 0 }) && !m.logrado({ c: 3, t: 180 }));
+});
+
+test('auditoría: al completar cuadrados, «Así se resuelve» eleva la mitad del número que va con x, con su signo', () => {
+  let vistos = 0;
+  for (let s = 0; s < 200; s++) {
+    const c = idea('circunferencia').resuelve.generar(s); if (c._v.tipo !== 'general') continue;
+    const paso = c.pasos.find(p => /La mitad del número que va con x/.test(plano(p.texto))), m = plano(paso.ecuacion).match(/^\(?(−?\d+)\)?² = (\d+)/);
+    assert.ok(m, plano(paso.ecuacion));
+    assert.equal(num(m[1]), c._v.D / 2, `semilla ${s}: ${plano(c.enunciado)} → ${plano(paso.ecuacion)}`); vistos++;
+  }
+  assert.ok(vistos >= 20);
+});
+
+test('auditoría: ningún arco con forma de parábola es más alto que ancho, y su comprobación no habla de «la mitad del ancho»', () => {
+  let vistos = 0;
+  for (let s = 0; s < 400; s++) for (const g of ['ahoraTu', 'resuelve']) {
+    const c = idea('parabola')[g].generar(s); if (c._v.tipo !== 'arco') continue;
+    assert.ok(c._v.H <= 2 * c._v.w, `semilla ${s}: ${2 * c._v.w} m de ancho y ${c._v.H} m de alto`); vistos++;
+    if (c.pasos) assert.ok(!/A la mitad del ancho/.test(plano(c.pasos.map(p => p.texto))), `semilla ${s}`);
+  }
+  assert.ok(vistos >= 20);
+});
+
+test('auditoría: «En el mundo» no afirma más de lo que dicen sus fuentes (abiertas el 23 dic 2026)', () => {
+  const t = id => { const m = idea(id).mundo; return [m.hecho].concat(m.parrafos).map(plano).join(' '); };
+  // Código Nacional de Electricidad, 219.B.6: hay excepciones para construcciones dentro de la faja.
+  assert.ok(!/no se puede construir/.test(t('distancia-punto-recta')) && /Salvo excepciones/.test(t('distancia-punto-recta')));
+  // Ishitsuka y otros (2017): estación de comunicaciones por satélite; el radiotelescopio estaba «casi listo».
+  assert.ok(!/teléfonos|pasó a mirar/.test(t('parabola')));
+});
