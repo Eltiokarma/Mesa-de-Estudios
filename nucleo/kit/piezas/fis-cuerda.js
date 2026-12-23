@@ -22,7 +22,7 @@
  *              altura y en cm), alto?: { x, y, color, texto } (llave vertical de 0 a y), avance?: { texto, color } }
  *  resorte:  { largo, espiras: [x…], marcada?: k, color?, fantasmas?: [x…], avance?: { texto, color } }
  *  fija:     { largo, perfil, envolvente?: [[x, a]…], nodos?: [x…], escalaY, vibrador?: true }
- *  parlante: { rmax, r, frentes?: n, textoR?, colorR?, sonometro?: '80 dB', colorS? }
+ *  parlante: { rmax, r, frentes?: n, textoR?, colorR?, sonometro?: '80 dB', colorS?, dos?: true (dos parlantes), cota?: false (sin la cota de r, si el ejercicio no la usa) }
  * estado = {} o, para «Mira», datos = { pasos: [datos…] } con estado = { paso: k }.
  * Función pura de (datos, estado): sin ids, sin azar, sin reloj. Solo var(--c-*) y currentColor. Ancho 320, alto 200.
  */
@@ -62,6 +62,8 @@
     const L = d.largo || 4, paso = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50].find(q => L / q <= 8 + 1e-9) || 100;
     const marcas = [];
     for (let x = 0; x <= L + 1e-9; x += paso) marcas.push(x);
+    // El largo entero también lleva su marca, si no queda pegado a la anterior (auditoría, 23 dic: una cuerda de 2,4 m).
+    if (L - marcas[marcas.length - 1] >= 0.75 * paso - 1e-9) marcas.push(L);
     let s = T.eje(px(d, 0), px(d, L), REGLA, { marcas: marcas.map(x => px(d, x)) });
     for (const x of marcas) s += caja(ctx, px(d, x), REGLA + 16, `${String(Math.round(x * 100) / 100).replace('.', ',')}`, { peso: 400, tam: 14 });
     s += caja(ctx, W - 6, REGLA - 6, 'x (m)', { ancla: 'end', peso: 400 });
@@ -83,10 +85,13 @@
     if (d.fin === 'nada') {
       // un tramo de soga larga, sin mano ni poste a la vista
     } else if (d.fin === 'polea') {
-      s += `<g class="kit-objeto" data-objeto="polea" data-prueba="si"><path d="M${X1 + 4} ${PISO}V${Y0 + 6}" stroke="currentColor" stroke-width="4"/>`
-        + `<circle cx="${X1 + 4}" cy="${Y0}" r="9" fill="var(--card)" stroke="currentColor" stroke-width="2"/>`
-        + `<path d="M${X1 + 13} ${Y0}V${Y0 + 26}" stroke="currentColor" stroke-width="2"/>`
-        + `<rect x="${X1 + 5}" y="${Y0 + 26}" width="16" height="20" rx="3" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2"/></g>`;
+      // Polea en el borde de una mesa y pesa colgada, grandes para que se reconozcan (auditoría, 23 dic).
+      s += `<g class="kit-objeto" data-objeto="polea" data-prueba="si"><rect x="${X1 - 40}" y="${Y0 + 12}" width="42" height="8" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.5"/>`
+        + `<path d="M${X1 - 30} ${Y0 + 20}V${PISO}M${X1 + 6} ${Y0 + 12}L${X1 + 4} ${Y0}" stroke="currentColor" stroke-width="3"/>`
+        + `<circle cx="${X1 + 4}" cy="${Y0}" r="12" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/><circle cx="${X1 + 4}" cy="${Y0}" r="3" fill="currentColor"/>`
+        + `<path d="M${X1 + 16} ${Y0}V${Y0 + 28}" stroke="currentColor" stroke-width="2"/></g>`
+        + `<g class="kit-objeto" data-objeto="pesa" data-prueba="si"><path d="M${X1 + 12} ${Y0 + 34}Q${X1 + 16} ${Y0 + 26} ${X1 + 20} ${Y0 + 34}" fill="none" stroke="currentColor" stroke-width="2"/>`
+        + `<path d="M${X1 + 6} ${Y0 + 58}L${X1 + 9} ${Y0 + 34}H${X1 + 23}L${X1 + 26} ${Y0 + 58}Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></g>`;
     } else {
       s += `<g class="kit-objeto" data-objeto="poste" data-prueba="si"><rect x="${X1}" y="${Y0 - 40}" width="10" height="${PISO - Y0 + 40}" rx="2" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2"/></g>`;
     }
@@ -162,7 +167,11 @@
     }
     if (d.perfil) s += `<path d="${camino(d, d.perfil)}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>`;
     for (const x of d.nodos || []) s += `<circle cx="${n(px(d, x))}" cy="${Y0}" r="4" fill="var(--card)" stroke="currentColor" stroke-width="2"/>`;
-    if (d.vibrador) s += `<g class="kit-objeto" data-objeto="vibrador" data-prueba="si"><rect x="${X0 - 30}" y="${Y0 - 46}" width="24" height="18" rx="3" fill="var(--card)" stroke="currentColor" stroke-width="2"/><path d="M${X0 - 18} ${Y0 - 28}L${X0 + 4} ${Y0 - 2}" stroke="currentColor" stroke-width="1.5"/></g>`;
+    // Vibrador: una caja con una onda dibujada, su cable y la varilla que toca la cuerda (auditoría, 23 dic).
+    if (d.vibrador) s += `<g class="kit-objeto" data-objeto="vibrador" data-prueba="si"><rect x="${X0 - 38}" y="${Y0 - 58}" width="34" height="26" rx="4" fill="var(--card)" stroke="currentColor" stroke-width="2"/>`
+      + `<path d="M${X0 - 33} ${Y0 - 45}q3.5 -7 7 0t7 0t7 0t7 0" fill="none" stroke="currentColor" stroke-width="1.8"/>`
+      + `<path d="M${X0 - 38} ${Y0 - 40}C${X0 - 44} ${Y0 - 30} ${X0 - 34} ${Y0 - 22} ${X0 - 42} ${Y0 - 10}" fill="none" stroke="currentColor" stroke-width="1.5"/>`
+      + `<path d="M${X0 - 14} ${Y0 - 32}L${X0 + 6} ${Y0 - 2}" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></g>`;
     for (const m of d.marcas || []) {
       const x = px(d, m.x), y = py(d, m.y);
       s += `<circle cx="${n(x)}" cy="${n(y)}" r="5" fill="${col(m.color)}"/>`;
@@ -179,17 +188,23 @@
       const R = (RX1 - RX) * k / ((d.frentes || 4) + 0.5), a = Math.min(0.7, Math.asin(Math.min(1, 60 / R)));
       s += `<path d="M${n(RX + R * Math.cos(a))} ${n(yc - R * Math.sin(a))}A${n(R)} ${n(R)} 0 0 1 ${n(RX + R * Math.cos(a))} ${n(yc + R * Math.sin(a))}" fill="none" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.35"/>`;
     }
-    s += `<g class="kit-objeto" data-objeto="parlante" data-prueba="si"><rect x="22" y="${yc - 24}" width="30" height="48" rx="4" fill="var(--card)" stroke="currentColor" stroke-width="2"/>`
-      + `<circle cx="37" cy="${yc + 6}" r="10" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2"/><circle cx="37" cy="${yc - 13}" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>`
+    // Uno o dos parlantes (datos.dos), cada uno con su cono y su tweeter, sobre un trípode.
+    const caja1 = (x0, w) => `<rect x="${x0}" y="${yc - 24}" width="${w}" height="48" rx="4" fill="var(--card)" stroke="currentColor" stroke-width="2"/>`
+      + `<circle cx="${x0 + w / 2}" cy="${yc + 6}" r="${n(w / 3)}" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2"/><circle cx="${x0 + w / 2}" cy="${yc - 13}" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+    s += `<g class="kit-objeto" data-objeto="parlante" data-prueba="si">${d.dos ? caja1(4, 24) + caja1(28, 24) : caja1(22, 30)}`
       + `<path d="M37 ${yc + 24}V${PISO - 22}M37 ${PISO - 22}L24 ${PISO}M37 ${PISO - 22}L50 ${PISO}" stroke="currentColor" stroke-width="2" fill="none"/></g>`;
     if (d.r !== undefined) {
       const x = xr(d.r), cab = PISO - 52;
+      // El alumno sostiene el sonómetro en la mano derecha, lejos del parlante: cuerpo con pantalla y micrófono arriba.
       s += `<g class="kit-objeto" data-objeto="persona" data-prueba="si"><circle cx="${n(x)}" cy="${cab}" r="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/>`
-        + `<path d="M${n(x)} ${cab + 8}V${PISO - 18}M${n(x)} ${PISO - 18}L${n(x - 8)} ${PISO}M${n(x)} ${PISO - 18}L${n(x + 8)} ${PISO}M${n(x)} ${cab + 15}L${n(x - 12)} ${cab + 22}" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>`
-        + `<rect x="${n(x - 20)}" y="${cab + 16}" width="9" height="14" rx="2" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.5"/></g>`;
-      s += `<path d="M${RX} ${PISO + 6}V${PISO + 12}H${n(x)}V${PISO + 6}" fill="none" stroke="${col(d.colorR)}" stroke-width="2"/>`;
+        + `<path d="M${n(x)} ${cab + 8}V${PISO - 18}M${n(x)} ${PISO - 18}L${n(x - 8)} ${PISO}M${n(x)} ${PISO - 18}L${n(x + 8)} ${PISO}M${n(x)} ${cab + 15}L${n(x + 12)} ${cab + 24}" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></g>`
+        + `<g class="kit-objeto" data-objeto="sonometro" data-prueba="si"><path d="M${n(x + 16)} ${cab + 12}V${cab + 5}" stroke="currentColor" stroke-width="2"/><circle cx="${n(x + 16)}" cy="${cab + 2}" r="4" fill="currentColor" fill-opacity="0.45" stroke="currentColor" stroke-width="1.5"/>`
+        + `<rect x="${n(x + 10)}" y="${cab + 12}" width="12" height="22" rx="3" fill="var(--card)" stroke="currentColor" stroke-width="1.8"/><rect x="${n(x + 12)}" y="${cab + 15}" width="8" height="6" fill="currentColor" fill-opacity="0.35"/></g>`;
+      if (d.cota !== false) s += `<path d="M${RX} ${PISO + 6}V${PISO + 12}H${n(x)}V${PISO + 6}" fill="none" stroke="${col(d.colorR)}" stroke-width="2"/>`;
       if (d.textoR) s += caja(ctx, (RX + x) / 2, PISO + 30, d.textoR, { color: d.colorR });
-      if (d.sonometro) s += caja(ctx, x, cab - 16, d.sonometro, { color: d.colorS });
+      // La lectura del sonómetro va junto al aparato: a su derecha, o a la izquierda de la cabeza si no cabe.
+      if (d.sonometro) s += x + 26 + T.ancho(d.sonometro, TXT, 600) <= W - 4 ? caja(ctx, x + 26, cab + 4, d.sonometro, { color: d.colorS, ancla: 'start' })
+        : caja(ctx, x - 12, cab + 4, d.sonometro, { color: d.colorS, ancla: 'end' });
     }
     return s;
   }

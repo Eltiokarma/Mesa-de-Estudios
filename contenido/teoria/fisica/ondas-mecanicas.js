@@ -22,7 +22,7 @@
  * la cuerda («algunos libros la llaman T»); μ la masa por metro; m y L la masa y el largo de la cuerda; n el número de
  * vientres; P la potencia; I la intensidad; I₀ = 10⁻¹² W/m²; r la distancia a la fuente; β el nivel; N fuentes iguales.
  * COLORES (un color por magnitud, molde §5b; prueba en ondas-mecanicas.test.js): v naranja (c-o); λ violeta (c-f), lo
- *   que más se pide; f carmín (c-h); y y A turquesa (c-i); L (largo de la cuerda) y r (distancia) también turquesa, y
+ *   que más se pide; f carmín (c-h); y y A turquesa (c-i); L (largo) en tinta (auditoría, 23 dic); r (distancia) también turquesa, y
  *   nunca van con A; I naranja (nunca junto a v); β violeta (nunca junto a λ). Las demás en tinta (la respuesta en tinta
  *   va en negrita). No se usa el verde. En el laboratorio (sin tocar, Mesa 4) λ sigue en verde.
  * Errores: ON1 a ON10 con respaldo (docs/investigacion/momento-gravitacion-ondas-ideas-erroneas.md; Wittmann y otros);
@@ -66,7 +66,7 @@
 
   // ---- Letras con su color (un color por magnitud) ----
   const c = (col, t) => ({ v: `c-${col}`, t });
-  const V = c('o', 'v'), LAM = c('f', 'λ'), FR = c('h', 'f'), YY = c('i', 'y'), AA = c('i', 'A'), LL = c('i', 'L'), RR = c('i', 'r'), II = c('o', 'I'), BB = c('f', 'β');
+  const V = c('o', 'v'), LAM = c('f', 'λ'), FR = c('h', 'f'), YY = c('i', 'y'), AA = c('i', 'A'), LL = 'L', RR = c('i', 'r'), II = c('o', 'I'), BB = c('f', 'β');
   const sub = (l, s) => ({ sub: [l, s] });
   const F1 = sub(FR, '1'), FN = sub(FR, 'n'), I0 = sub('I', '0');
   const neg = l => ({ negrita: [l] });
@@ -94,13 +94,14 @@
     mu: ['Masa por metro: μ = m / ', LL],
     g: 'g = 10 m/s²',
     estac: ['Cuerda fija en sus dos extremos: ', LL, ' = n · ', LAM, ' / 2 y ', FN, ' = n · ', V, ' / (2 · ', LL, ')'],
-    nodos: 'n vientres tienen n + 1 nodos, contando los dos extremos',
+    nodos: 'Nodo: punto de la cuerda que no se mueve (los extremos fijos son nodos). Vientre: tramo que oscila entre dos nodos seguidos',
     super: 'Donde dos ondas se cruzan, las alturas se suman con su signo',
     I: ['Intensidad a la distancia ', RR, ' de una fuente que suena igual hacia todos lados: ', II, ' = P / (4π · ', RR, '²)'],
     beta: ['Nivel de intensidad: ', BB, ' = 10 · log(', II, ' / ', I0, '), con ', I0, ' = 10⁻¹² W/m²'],
-    log: 'log 2 ≈ 0,3   ·   log 3 ≈ 0,48   ·   log 10 = 1',
+    log: 'log 2 ≈ 0,3;   log 3 ≈ 0,48;   log 10 = 1',
     suma: 'Fuentes con sonidos distintos: sus intensidades se suman',
-    ampl: ['La intensidad va con el cuadrado de la amplitud: ', II, ' ∝ ', AA, '²'],
+    ampl: ['La intensidad es proporcional al cuadrado de la amplitud: si ', AA, ' se multiplica por k, ', II, ' se multiplica por k²'],
+    inv: 'Si log x = a, entonces x = 10ᵃ',
   };
 
   // ---- Figuras: pieza fis-cuerda; la forma de la soga la da el motor ----
@@ -124,7 +125,7 @@
   const soga1 = (t, extra = {}) => {
     const o = onda1(), xc = cresta1(t);
     return sogaFig({ perfil: perfil(x => o.y(x, t), 4), lazo: { x: XL, y: o.y(XL, t) }, regla: true,
-      marcas: xc <= 4 + 1e-9 ? [{ x: xc, y: 2, color: 'o', rotulo: 'cresta' }] : [] }, extra);
+      marcas: xc <= 4 + 1e-9 ? [Object.assign({ x: xc, y: 2, color: 'o' }, extra.llaves ? {} : { rotulo: 'cresta' })] : [] }, extra);
   };
   // Un resorte de 4 m con 40 espiras; un pulso de compresión centrado en xc corre cada espira hasta 8 cm hacia adelante.
   const espiras = (xc, a = 0.12) => Array.from({ length: 40 }, (_, k) => { const e = 0.1 * k + 0.05; return xc === null ? e : e + a * Math.exp(-(((e - xc) / 0.25) ** 2)); });
@@ -191,7 +192,7 @@
       ],
       respuesta: [cy('12 cm'), ', sin avanzar hacia el poste'] },
     { nivel: 2, titulo: 'Un golpe en el riel',
-      figura: { pieza: 'fis-cuerda', datos: { escena: 'soga', largo: 1.5, fin: 'nada', perfil: [[0, 0], [1.5, 0]], regla: true, textos: [{ x: 160, y: 40, t: 'riel de acero, 1,5 km', ancla: 'middle' }] }, estado: {} },
+      figura: { pieza: 'fis-cuerda', datos: { escena: 'soga', largo: 1.5, fin: 'nada', perfil: [[0, 0], [1.5, 0]], textos: [{ x: 160, y: 40, t: 'riel de acero, 1,5 km', ancla: 'middle' }] }, estado: {} },
       enunciado: ['Un obrero golpea un riel de acero. El sonido viaja por el riel a ', V, ' = 5000 m/s. ¿Cuánto tarda en llegar a 1,5 km?'],
       datos: [D.rapidez, D.km],
       solucion: [
@@ -307,7 +308,7 @@
     ejemplos: EJEMPLOS_CRESTA,
     juega: {
       pieza: 'fis-cuerda',
-      consigna: 'Ana agita la soga desde hace rato, una vez por segundo. Mueve el reloj y mira la cresta naranja y el lazo.',
+      consigna: 'Ana agita la soga una vez por segundo; la onda avanza a v = 2 m/s. Mueve el reloj: sigue la cresta y el lazo.',
       mision: {
         texto: 'Mueve el reloj hasta que la cresta naranja pase justo por el lazo.',
         // Una sola manera en la grilla de 0,05 s: t = 0,5 s (la cresta va por x = 0,5 + 2 · t y el lazo está en x = 1,5 m).
@@ -324,12 +325,12 @@
       controles: [{ id: 't', etiqueta: 'Reloj, t', min: 0, max: 1.75, paso: 0.05, inicio: 0, unidad: 's', decimales: 2 }],
       dibujo: val => soga1(val.t),
       // La lectura enuncia la relación: la cresta avanza v · t desde x = 0,5 m.
-      lectura: val => ['cresta: 0,5 + ', V, ` · t = ${m_(cresta1(val.t))} · lazo: `, YY, ` = ${f(onda1().y(XL, val.t), 1)}\u00a0cm`],
+      lectura: val => ['cresta: 0,5 + 2 · t = ', `${m_(cresta1(val.t))};   lazo: `, YY, ` = ${f(onda1().y(XL, val.t), 1)}\u00a0cm`],
       minimo: 3,
     },
     predice: {
       pregunta: 'Un resorte largo está estirado sobre el piso. Una mano lo empuja a lo largo y regresa, y una compresión corre por el resorte. ¿Qué hace la espira pintada cuando pasa la compresión?',
-      datos: ['El resorte está estirado sobre un piso liso', 'La mano empuja a lo largo del resorte y vuelve a su lugar, una sola vez', 'La espira pintada está cerca de 1 m de la mano'],
+      datos: ['El resorte está estirado sobre un piso liso', 'La mano empuja a lo largo del resorte y vuelve a su lugar, una sola vez', 'La espira pintada está entre la mano y el otro extremo del resorte'],
       opciones: [
         { id: 'c', texto: 'Se corre un poco a lo largo y vuelve a su lugar', correcta: true },
         { id: 'viaja', texto: 'Viaja con la compresión hasta el otro extremo', error: 'ON5',
@@ -393,12 +394,12 @@
       generar(sm) {
         const r = azar(sm + 900), q = casoCresta(sm % 3, r, true);
         if (q.tipo === 0) return {
-          enunciado: [`Por ${q.medio} corre un pulso. A los ${f(q.t1)} s su centro está en x = ${m_(q.x1)}, y a los ${f(q.t2)} s, en x = ${m_(q.x2)}. ¿Qué rapidez `, V, ' tiene?'],
+          enunciado: [`Por ${q.medio} corre un pulso. En t = ${f(q.t1)} s su centro está en x = ${m_(q.x1)}, y en t = ${f(q.t2)} s, en x = ${m_(q.x2)}. ¿Qué rapidez `, V, ' tiene?'],
           datos: [D.rapidez],
-          dibujo: pulsoFig(q.x1, { otro: q.x2, largo: 6, regla: true, textos: [{ x: 312, y: 22, t: `punteado: a los ${f(q.t2)} s`, ancla: 'end' }] }),
+          dibujo: pulsoFig(q.x1, { otro: q.x2, largo: 6, regla: true, textos: [{ x: 8, y: 22, t: `lleno: t = ${f(q.t1)} s` }, { x: 312, y: 22, t: `punteado: t = ${f(q.t2)} s`, ancla: 'end' }] }),
           pasos: [
             { tipo: 'pide', texto: ['Piden la rapidez ', V, ' del pulso: cuántos metros avanza su forma en cada segundo.'] },
-            { tipo: 'datos', texto: `Dos fotos: x = ${m_(q.x1)} a los ${f(q.t1)} s y x = ${m_(q.x2)} a los ${f(q.t2)} s.` },
+            { tipo: 'datos', texto: `Dos fotos: x = ${m_(q.x1)} en t = ${f(q.t1)} s, y x = ${m_(q.x2)} en t = ${f(q.t2)} s.` },
             { tipo: 'regla', texto: 'En un medio parejo, la forma avanza parejo: la rapidez es lo que avanzó entre el tiempo que tardó.', ecuacion: [V, ' = d / Δt'] },
             { tipo: 'cuentas', texto: 'Lo que avanzó y el tiempo entre las fotos:', ecuacion: [`d = ${f(q.x2)} − ${f(q.x1)} = ${f(q.x2 - q.x1)} m`, '   ;   ', V, ` = ${f(q.x2 - q.x1)} / ${f(q.dt)} = `, cv(`${f(q.v)} m/s`)] },
             { tipo: 'sentido', texto: `Lo que avanza es la forma del pulso; cada pedazo de ${q.medio.replace(/^una? /, '')} solo se mueve un poco y vuelve.` },
@@ -421,12 +422,12 @@
         return {
           enunciado: [`La onda de una soga avanza a `, V, ` = ${f(q.v)} m/s y tiene `, AA, ` = ${q.A} cm. En ${q.dt} s, ¿cuánto se corre hacia el poste un lazo amarrado en x\u00a0=\u00a0${m_(q.xl)}?`],
           datos: [D.rapidez, 'Amplitud: lo que sube un punto del medio desde su lugar quieto'],
-          dibujo: soga1(0, { lazo: { x: q.xl, y: onda1().y(q.xl, 0) } }),
+          dibujo: (() => { const o = M().onda({ A: q.A, f: 1, lambda: q.v }); return sogaFig({ perfil: perfil(x => o.y(x, 0), 4), lazo: { x: q.xl, y: o.y(q.xl, 0) }, regla: true, escalaY: 14 / q.A }); })(),
           pasos: [
             { tipo: 'pide', texto: 'Piden cuánto se corre el lazo a lo largo de la soga, no cuánto sube.' },
             { tipo: 'datos', texto: `La onda avanza ${f(q.v)} m/s durante ${q.dt} s; el lazo sube y baja ${q.A} cm alrededor de su lugar.` },
             { tipo: 'regla', texto: 'Una onda lleva la forma y la energía, no el medio: cada pedazo de soga oscila de costado, en su lugar.' },
-            { tipo: 'cuentas', texto: 'La forma sí avanza:', ecuacion: [`d = ${f(q.v)} · ${q.dt} = ${f(q.d)} m`, '   ·   ', 'el lazo: ', neg('0 m')] },
+            { tipo: 'cuentas', texto: 'La forma sí avanza:', ecuacion: [`d = ${f(q.v)} · ${q.dt} = ${f(q.d)} m`, '   ;   ', 'el lazo: ', neg('0 m')] },
             { tipo: 'sentido', texto: `Los ${f(q.d)} m son de la forma. El lazo sigue en x = ${m_(q.xl)}, subiendo y bajando ${q.A} cm.` },
           ],
           respuesta: [neg('Nada'), ': el lazo solo sube y baja'],
@@ -439,9 +440,9 @@
         const r = azar(sm), q = casoCresta((sm + 1) % 3, r, false);
         const ms = x => `${f(x)} m/s`, s_ = x => `${f(x)} s`;
         if (q.tipo === 0) return {
-          pregunta: [`Por ${q.medio} corre un pulso. A los ${f(q.t1)} s su centro está en x = ${m_(q.x1)}, y a los ${f(q.t2)} s, en x = ${m_(q.x2)}. ¿Qué rapidez `, V, ' tiene?'],
+          pregunta: [`Por ${q.medio} corre un pulso. En t = ${f(q.t1)} s su centro está en x = ${m_(q.x1)}, y en t = ${f(q.t2)} s, en x = ${m_(q.x2)}. ¿Qué rapidez `, V, ' tiene?'],
           datos: [D.rapidez],
-          dibujo: pulsoFig(q.x1, { otro: q.x2, largo: 6, regla: true }),
+          dibujo: pulsoFig(q.x1, { otro: q.x2, largo: 6, regla: true, textos: [{ x: 8, y: 22, t: `lleno: t = ${f(q.t1)} s` }, { x: 312, y: 22, t: `punteado: t = ${f(q.t2)} s`, ancla: 'end' }] }),
           opciones: opciones(q.v, [
             { id: 'una', valor: q.x2 / q.t2, error: 'OND-UNA-FOTO', siFuera: t => `Usar distancia entre tiempo está bien, pero con lo que avanzó entre las fotos, no con la posición de una sola. Así sale ${t}.` },
             { id: 'por', valor: (q.x2 - q.x1) * q.dt, error: 'OND-MULTIPLICA', siFuera: t => `Restar las posiciones está bien, pero luego se divide entre el tiempo. Multiplicando sale ${t}.` },
@@ -467,7 +468,7 @@
             { id: 'dos', texto: `${2 * q.A} cm`, error: 'OND-SUBE', siFuera: t => `${t} es lo que sube y baja el lazo, de valle a cresta. Eso es de costado, no hacia el poste.` },
             { id: 'amp', texto: `${q.A} cm`, error: 'OND-AMPLITUD', siFuera: t => `${t} es la amplitud: lo que sube el lazo desde su lugar. Hacia el poste no se corre.` },
           ], () => 'Nada: solo sube y baja'),
-          solucion: { texto: 'Lo que viaja es la forma; el lazo oscila de costado en su lugar.', ecuacion: [`d = ${f(q.v)} · ${q.dt} = ${f(q.d)} m de la forma   ·   el lazo: `, neg('0 m')] },
+          solucion: { texto: 'Lo que viaja es la forma; el lazo oscila de costado en su lugar.', ecuacion: [`d = ${f(q.v)} · ${q.dt} = ${f(q.d)} m de la forma   ;   el lazo: `, neg('0 m')] },
         };
       },
     },
@@ -493,6 +494,19 @@
       llaves: [llaveL(cm.lambda1, 0.25, 2, `λ₁ = ${m_(cm.lambda1)}`), ...(llena ? [llaveL(cm.lambda2, 2.125, 1.6, `λ₂ = ${m_(cm.lambda2)}`)] : [])] }, extra);
   };
 
+  // Dos medios cualesquiera, de cada caso (auditoría, 23 dic): la razón λ₂/λ₁ del dibujo es la de los datos. Sin regla,
+  // porque el dibujo está a escala propia; cada mitad muestra al menos una longitud de onda entera.
+  const dosMedios = (l1, l2, extra = {}) => {
+    const s = Math.min(1 / l1, 2 / l2, 2 / l1), a = l1 * s, b = l2 * s, k1 = 2 * PI / a, k2 = 2 * PI / b;
+    const y = x => (x <= 2 ? 2 * Math.sin(k1 * x) : 1.6 * Math.sin(k1 * 2 + k2 * (x - 2)));
+    return sogaFig({ perfil: perfil(y, 4, 401), union: 2, escala: { l1: a, l2: b } }, extra);
+  };
+  // Una soga con la longitud de onda del caso (auditoría, 23 dic): λ en metros, con su regla y su llave.
+  const sogaLam = (lam, texto, extra = {}) => {
+    const largo = Math.min(4, Math.max(1, Math.ceil(6 * lam * 2) / 2)), o = M().onda({ A: 2, f: 1, lambda: lam });
+    return sogaFig({ largo, perfil: perfil(x => o.y(x, 0), largo, 321), regla: true, llaves: [llaveL(lam, lam / 4, 2, texto)] }, extra);
+  };
+
   // Ejemplos de la idea 2. Cuentas rehechas aparte (scratchpad e18/ondas/cuentas.js): 1,5 · 2; 1/0,5; 5/2; 343/440;
   // 2/1 y 2/2; 12/4; 2 · 0,6 · 5; 8/4 · 1,5; 30/60 · 4; 1500/500; nivel 3: 340/1000 → 5000/1000; 340/680 y 350/680;
   // 343/220; 1/0,002 → 340/500; el doble de f.
@@ -510,7 +524,7 @@
       solucion: [{ texto: 'La frecuencia es cuántas oscilaciones caben en un segundo: la inversa del período.', ecuacion: [FR, ' = ', frac('1', '0,5 s'), ' = ', cf('2 Hz')] }],
       respuesta: [FR, ' = ', cf('2 Hz'), ': dos oscilaciones por segundo'] },
     { nivel: 1, titulo: 'La longitud de onda',
-      figura: soga2(1, { llaves: [] , textos: [{ x: 230, y: 30, t: 'λ = ?', ancla: 'middle', color: 'f' }] }),
+      figura: sogaLam(2.5, 'λ = ?'),
       enunciado: ['En una soga la onda va a ', V, ' = 5 m/s, y la mano de Ana oscila con ', FR, ' = 2 Hz. ¿A qué distancia ', LAM, ' quedan las crestas?'],
       datos: [D.vlf],
       solucion: [{ texto: 'De v = λ · f se despeja λ:', ecuacion: [LAM, ' = ', frac('5 m/s', '2 Hz'), ' = ', cl('2,5 m')] }],
@@ -538,7 +552,7 @@
       ],
       respuesta: [V, ' = ', cv('3 m/s')] },
     { nivel: 2, titulo: 'De la cresta al valle',
-      figura: soga2(2, { llaves: [{ de: 0.25, a: 0.75, y: 2, color: 'f', texto: '0,6 m' }], perfil: perfil(x => 2 * Math.sin(2 * PI * x / 1), 4, 241) }),
+      figura: soga2(2, { llaves: [{ de: 0.3, a: 0.9, y: 2, color: 'f', texto: '0,6 m' }], perfil: perfil(x => 2 * Math.sin(2 * PI * x / 1.2), 4, 241) }),
       enunciado: ['En una soga, de una cresta al valle siguiente hay 0,6 m. La mano oscila con ', FR, ' = 5 Hz. ¿Qué rapidez ', V, ' tiene la onda?'],
       datos: [D.vlf],
       solucion: [
@@ -547,7 +561,7 @@
       ],
       respuesta: [V, ' = ', cv('6 m/s')] },
     { nivel: 2, titulo: 'Contar crestas',
-      figura: soga2(1, { llaves: [{ de: 0.5, a: 3.5, y: 2, color: 'f', texto: 'cinco crestas: 8 m' }], perfil: perfil(x => 2 * Math.sin(2 * PI * (x - 0.25) / 0.75), 4, 241) }),
+      figura: sogaFig({ largo: 10, regla: true, llaves: [{ de: 0.5, a: 8.5, y: 2, color: 'f', texto: 'cinco crestas: 8 m' }], perfil: perfil(x => 2 * Math.sin(2 * PI * x / 2), 10, 401) }),
       enunciado: ['Cinco crestas seguidas de una onda ocupan 8 m, de la primera a la quinta. La onda tiene ', FR, ' = 1,5 Hz. ¿Qué rapidez ', V, ' tiene?'],
       datos: [D.vlf],
       solucion: [
@@ -610,20 +624,22 @@
         { texto: '170 000 m multiplica 340 por 500; 1,47 m es la inversa de 0,68; 500 m toma la frecuencia como si fuera λ.' },
       ],
       respuesta: [neg('D'), ', ', cl('0,68 m')] },
-    { nivel: 3, titulo: 'El doble de frecuencia',
-      figura: soga2(1),
-      enunciado: ['En la misma soga, Ana mueve la mano con el doble de frecuencia que antes. ¿Qué pasa con la rapidez ', V, ' y con la longitud de onda ', LAM, '?'],
-      alternativas: ['v se duplica y λ no cambia', 'v se duplica y λ se duplica', 'v y λ no cambian', 'v baja a la mitad y λ no cambia', 'v no cambia y λ baja a la mitad'],
-      datos: [D.vlf],
+    // Auditoría (23 dic): este nivel 3 repetía el ejemplo 5 (mano más rápida); ahora cambian la fuente y el medio a la vez.
+    { nivel: 3, titulo: 'Otra mano y otra soga',
+      figura: sogaLam(1.2, 'λ = 1,2 m'),
+      enunciado: ['En una soga, las crestas quedan a 1,2 m. Ana mueve la mano con el triple de frecuencia, y la onda pasa a otra soga donde va con el doble de rapidez. ¿Qué longitud de onda ', LAM, ' tiene allí?'],
+      alternativas: ['0,4 m', '3,6 m', '2,4 m', '1,8 m', '0,8 m'],
+      datos: [D.vlf, 'Al pasar de un medio a otro, la frecuencia no cambia'],
       solucion: [
-        { texto: 'La rapidez la decide la soga, que es la misma. Si f se duplica y v no cambia, λ = v/f baja a la mitad.' },
-        { texto: 'La A y la B leen v = λ · f como si la mano mandara en v, pero manda el medio; la C olvida que λ = v/f; la D le da a la mano un efecto que no tiene.' },
+        { texto: 'Con λ = v/f, la rapidez se multiplica por 2 y la frecuencia por 3: λ se multiplica por 2/3.', ecuacion: [LAM, ' = 1,2 · ', frac('2', '3'), ' = ', cl('0,8 m')] },
+        { texto: '0,4 m solo divide entre 3 y olvida la soga más rápida; 3,6 m multiplica por la frecuencia; 2,4 m solo mira la rapidez; 1,8 m multiplica por 3/2, la razón al revés.' },
       ],
-      respuesta: [neg('E'), ', ', V, ' no cambia y ', LAM, ' baja a la mitad'] },
+      respuesta: [neg('E'), ', ', LAM, ' = ', cl('0,8 m')] },
   ];
 
   // Así se resuelve y Ahora tú: tres tipos (v = λ · f con cm, olas desde cresta y valle, cambio de medio).
-  const MEDIOS2 = [['el aire', 340, 'el agua', 1360], ['el aire', 340, 'el acero', 5100], ['el aire', 340, 'un vidrio', 4080], ['el agua', 1500, 'el aire', 300],
+  // Rapideces creíbles (auditoría, 23 dic: el agua iba a 1360 m/s y el aire a 300 m/s).
+  const MEDIOS2 = [['el aire', 340, 'el agua', 1500], ['el aire', 340, 'el acero', 5100], ['el aire', 340, 'un vidrio', 4080], ['el agua', 1500, 'el aire', 340],
     ['una cuerda delgada', 60, 'una cuerda gruesa', 20], ['el aire', 340, 'el agua de mar', 1530]];
   function casoLambda(tipo, r, resuelto) {
     if (tipo === 0) return Object.assign(elegir(() => {
@@ -635,7 +651,7 @@
       return exacto(v) && distintos(x => f(x), v, h / T, 2 * h * T, T / (2 * h)) && { h, T, v };
     }), { tipo });
     return Object.assign(elegir(() => {
-      const [m1, v1, m2, v2] = r.de(resuelto ? MEDIOS2.slice(0, 3) : MEDIOS2.slice(3)), l1 = r.de(resuelto ? [0.2, 0.5, 1.7] : [0.1, 0.25, 0.4, 0.85, 1]), l2 = l1 * v2 / v1;
+      const [m1, v1, m2, v2] = r.de(resuelto ? MEDIOS2.slice(0, 3) : MEDIOS2.slice(3)), l1 = r.de(resuelto ? [0.2, 0.5, 1.7] : [0.1, 0.25, 0.4, 0.75, 0.85, 1]), l2 = l1 * v2 / v1;
       return exacto(l2, 3) && distintos(x => f(x, 3), l2, l1, l1 * v1 / v2, v2 / v1) && { m1, v1, m2, v2, l1, l2, fq: v1 / l1 };
     }), { tipo });
   }
@@ -705,7 +721,7 @@
         dosSogas(true, { textos: [{ x: 100, y: 22, t: 'v = 2 m/s', ancla: 'middle', color: 'o' }, { x: 230, y: 22, t: 'v = 1 m/s', ancla: 'middle', color: 'o' }] }).datos,
       ] },
       pasos: [
-        { estado: { paso: 0 }, texto: 'Con la mano a 1 Hz sale una cresta cada segundo. En ese segundo, la cresta anterior avanzó 2 m: por eso las crestas quedan a 2 m.', ecuacion: [LAM, ' = ', V, ' · T = 2 · 1 = 2 m'] },
+        { estado: { paso: 0 }, texto: 'A 1 Hz sale una cresta cada segundo: el tiempo de una oscilación, el período T, es 1 s. En ese segundo la cresta anterior avanzó 2 m: las crestas quedan a 2 m.', ecuacion: [LAM, ' = ', V, ' · T = 2 · 1 = 2 m'] },
         { estado: { paso: 1 }, texto: 'Con 2 Hz sale una cresta cada 0,5 s. En medio segundo la onda avanza 1 m: las crestas se juntan, pero la onda sigue a 2 m/s.', ecuacion: [LAM, ' = 2 · 0,5 = 1 m'] },
         { estado: { paso: 2 }, texto: 'Una cresta avanza una longitud de onda en cada período. La rapidez es distancia entre tiempo: λ entre T, que es λ por f.', ecuacion: [V, ' = ', frac(LAM, 'T'), ' = ', LAM, ' · ', FR] },
         { estado: { paso: 3 }, texto: 'En la soga gruesa, las crestas cruzan el nudo al mismo ritmo de la mano: f no cambia. Pero ahí la onda va a 1 m/s, y λ se acorta.', ecuacion: [sub(LAM, '2'), ' = ', frac('1 m/s', '2 Hz'), ' = 0,5 m'] },
@@ -714,7 +730,7 @@
     },
     regla: {
       texto: 'La longitud de onda λ es la distancia entre dos crestas seguidas, y la onda la avanza en cada período. Por eso v = λ · f. La fuente decide la frecuencia; el medio, la rapidez; y λ se acomoda. Al pasar a otro medio, f no cambia: cambian v y λ.',
-      ecuacion: [V, ' = ', LAM, ' · ', FR, '   ·   ', FR, ' = 1 / T'],
+      ecuacion: [V, ' = ', LAM, ' · ', FR, '   ;   ', FR, ' = 1 / T'],
       condicion: 'la fuente oscila con una frecuencia fija y, dentro de cada medio, la onda va con la misma rapidez en todos sus puntos.',
       voz: 'La mano pone f, la soga pone v, y λ se acomoda.',
       dibujo: soga2(2, { avance: { texto: 'v = 2 m/s', color: 'o' }, textos: [{ x: 8, y: 22, t: 'f = 2 Hz', color: 'h' }] }),
@@ -749,7 +765,7 @@
         if (q.tipo === 0) return {
           enunciado: ['Una mano agita una cuerda con ', FR, ` = ${q.fq} Hz, y las crestas quedan a ${q.cm} cm una de otra. ¿Con qué rapidez `, V, ' avanza la onda?'],
           datos: [D.vlf, D.cm],
-          dibujo: soga2(Math.min(4, V2 * 100 / q.cm), { llaves: [], textos: [{ x: 230, y: 30, t: `λ = ${q.cm} cm`, ancla: 'middle', color: 'f' }] }),
+          dibujo: sogaLam(q.cm / 100, `λ = ${q.cm} cm`),
           pasos: [
             { tipo: 'pide', texto: ['Piden la rapidez ', V, ' de la onda en la cuerda.'] },
             { tipo: 'datos', texto: `La frecuencia, ${q.fq} Hz, y la distancia entre crestas, ${q.cm} cm, que en metros es ${f(q.cm / 100)} m.` },
@@ -774,9 +790,9 @@
           respuesta: [V, ' = ', cv(`${f(q.v)} m/s`)],
         };
         return {
-          enunciado: [`Una onda tiene ${f(q.l1)} m de longitud de onda en ${q.m1}, donde va a ${q.v1} m/s. Pasa a ${q.m2}, donde va a ${q.v2} m/s. ¿Qué longitud de onda `, LAM, ' tiene allí?'],
+          enunciado: [`Una onda tiene ${f(q.l1)} m de longitud de onda en ${q.m1}, donde va a ${q.v1} m/s. Pasa ${q.m2.replace(/^el /, 'al ').replace(/^(una?|la) /, 'a $1 ')}, donde va a ${q.v2} m/s. ¿Qué longitud de onda `, LAM, ' tiene allí?'],
           datos: [D.vlf, 'Al pasar de un medio a otro, la frecuencia no cambia'],
-          dibujo: dosSogas(true, { llaves: [], textos: [{ x: 100, y: 22, t: q.m1, ancla: 'middle' }, { x: 230, y: 22, t: q.m2, ancla: 'middle' }] }),
+          dibujo: dosMedios(q.l1, q.l2, { textos: [{ x: 100, y: 22, t: q.m1, ancla: 'middle' }, { x: 230, y: 22, t: q.m2, ancla: 'middle' }] }),
           pasos: [
             { tipo: 'pide', texto: ['Piden la longitud de onda ', LAM, ` en ${q.m2}.`] },
             { tipo: 'datos', texto: `En ${q.m1}: λ = ${f(q.l1)} m y v = ${q.v1} m/s. En ${q.m2}: v = ${q.v2} m/s.` },
@@ -815,7 +831,7 @@
         };
         const mm = x => `${f(x, 3)} m`;
         return {
-          pregunta: [`Una onda tiene ${f(q.l1)} m de longitud de onda en ${q.m1}, donde va a ${q.v1} m/s. Pasa a ${q.m2}, donde va a ${q.v2} m/s. ¿Qué longitud de onda `, LAM, ' tiene allí?'],
+          pregunta: [`Una onda tiene ${f(q.l1)} m de longitud de onda en ${q.m1}, donde va a ${q.v1} m/s. Pasa ${q.m2.replace(/^el /, 'al ').replace(/^(una?|la) /, 'a $1 ')}, donde va a ${q.v2} m/s. ¿Qué longitud de onda `, LAM, ' tiene allí?'],
           datos: [D.vlf, 'Al pasar de un medio a otro, la frecuencia no cambia'],
           opciones: opciones(q.l2, [
             { id: 'igual', valor: q.l1, error: 'ON2', siFuera: t => `La frecuencia no cambia, pero λ sí: con otra rapidez, ${t} ya no cumple v = λ · f.` },
@@ -841,7 +857,7 @@
   const soga3 = (val, extra = {}) => {
     const o = onda3(val), xc = cresta3(val);
     return sogaFig({ fin: 'nada', perfil: perfil(x => o.y(x, val.t), 4, 321), regla: true,
-      marcas: xc >= 0 && xc <= 4 ? [{ x: xc, y: 2, color: 'o' }] : [],
+      marcas: xc >= 0 && xc <= 4 ? [Object.assign({ x: xc, y: 2, color: 'o' }, extra.llaves ? {} : { rotulo: 'cresta' })] : [],
       textos: [{ x: 160, y: 26, t: `${formula(2, val.k, val.w, val.s === '+' ? '+' : '−')}`, ancla: 'middle' }] }, extra);
   };
   // Gráfica y–t (la película) de un punto, en la pieza ejes, con las crestas marcadas si se pide.
@@ -869,7 +885,7 @@
       solucion: [{ texto: 'La rapidez es el número de t entre el número de x:', ecuacion: [V, ' = ', frac('ω', 'k'), ' = ', frac('6π', '2π'), ' = ', cv('3 m/s')] }],
       respuesta: [V, ' = ', cv('3 m/s')] },
     { nivel: 1, titulo: 'El sentido del signo',
-      figura: soga3({ k: 1, w: 2, s: '+', t: 0 }, { textos: [{ x: 160, y: 26, t: 'y = 0,02 · sen(4 · x + 8 · t)', ancla: 'middle' }] }),
+      figura: soga3({ k: 4 / PI, w: 8 / PI, s: '+', t: 0 }, { textos: [{ x: 160, y: 26, t: 'y = 0,02 · sen(4 · x + 8 · t)', ancla: 'middle' }] }),
       enunciado: ['Una onda es ', YY, ' = 0,02 · sen(4 · x + 8 · t), en metros y segundos. ¿Hacia dónde avanza y con qué rapidez ', V, '?'],
       datos: [D.funcion, D.vwk],
       solucion: [{ texto: 'Los dos términos van con el mismo signo, así que avanza hacia −x. La rapidez es ω entre k:', ecuacion: [V, ' = ', frac('8', '4'), ' = ', cv('2 m/s')] }],
@@ -881,7 +897,7 @@
       solucion: [{ texto: 'El seno va de −1 a 1, así que la altura llega a lo más a 0,03 m: esa es la amplitud.', ecuacion: [AA, ' = 0,03 m = ', cy('3 cm')] }],
       respuesta: [AA, ' = ', cy('3 cm')] },
     { nivel: 2, titulo: 'Escribir la función',
-      figura: soga2(2, { llaves: [], textos: [{ x: 160, y: 26, t: 'A = 4 cm · λ = 0,5 m · f = 10 Hz', ancla: 'middle' }] }),
+      figura: soga2(2, { llaves: [], textos: [{ x: 160, y: 26, t: 'A = 4 cm;  λ = 0,5 m;  f = 10 Hz', ancla: 'middle' }] }),
       enunciado: ['Una onda tiene ', AA, ' = 4 cm, ', LAM, ' = 0,5 m y ', FR, ' = 10 Hz, y avanza hacia +x. ¿Cuál es su función de onda, en metros y segundos?'],
       datos: [D.funcion, D.k, D.w, D.cm],
       solucion: [
@@ -908,7 +924,7 @@
       ],
       respuesta: ['d = ', neg('10 m'), ', hacia +x'] },
     { nivel: 2, titulo: 'El punto y la onda',
-      figura: soga3({ k: 1, w: 4, s: '−', t: 0 }, { textos: [{ x: 160, y: 26, t: 'y = 0,02 · sen(5 · x − 100 · t)', ancla: 'middle' }] }),
+      figura: soga3({ k: 5 / PI, w: 100 / PI, s: '−', t: 0 }, { textos: [{ x: 160, y: 26, t: 'y = 0,02 · sen(5 · x − 100 · t)', ancla: 'middle' }] }),
       enunciado: ['En la onda ', YY, ' = 0,02 · sen(5 · x − 100 · t), en metros y segundos, ¿cuál es la mayor rapidez de un punto de la cuerda al subir y bajar?'],
       datos: [D.funcion, D.uMax],
       solucion: [
@@ -917,7 +933,7 @@
       ],
       respuesta: [neg('2 m/s'), ', diez veces menos que la onda'] },
     { nivel: 2, titulo: 'Números sin π',
-      figura: soga3({ k: 1, w: 4, s: '−', t: 0 }, { textos: [{ x: 160, y: 26, t: 'y = 0,01 · sen(0,5 · x − 2 · t)', ancla: 'middle' }] }),
+      figura: soga3({ k: 0.5 / PI, w: 2 / PI, s: '−', t: 0 }, { textos: [{ x: 160, y: 26, t: 'y = 0,01 · sen(0,5 · x − 2 · t)', ancla: 'middle' }] }),
       enunciado: ['Una onda es ', YY, ' = 0,01 · sen(0,5 · x − 2 · t), en metros y segundos. ¿Con qué rapidez ', V, ' avanza?'],
       datos: [D.funcion, D.vwk],
       solucion: [{ texto: 'Aunque k y ω no traen π, la rapidez sale igual, como su cociente:', ecuacion: [V, ' = ', frac('2', '0,5'), ' = ', cv('4 m/s')] }],
@@ -958,7 +974,7 @@
       datos: [D.funcion, D.vwk],
       solucion: [
         { texto: 'La rapidez es ω/k = π/2π = 0,5 m/s, y en 6 s avanza:', ecuacion: ['d = 0,5 · 6 = ', neg('3 m')] },
-        { texto: '18,8 m multiplica ω, que es π, por 6; 2,4 m usa la amplitud como rapidez; 12 m divide k entre ω; 37,7 m multiplica k, que es 2π, por 6.' },
+        { texto: '18,8 m multiplica ω, que es π, por 6; 2,4 m usa la amplitud como rapidez; 12 m usa k/ω = 2 como rapidez; 37,7 m multiplica k, que es 2π, por 6.' },
       ],
       respuesta: [neg('D'), ', ', neg('3 m')] },
     { nivel: 3, titulo: 'El punto más rápido',
@@ -1002,14 +1018,14 @@
         { titulo: 'Una fórmula para toda la soga', texto: ['La función de onda da la altura ', YY, ' de cada punto de la soga, según su posición x y el instante t. Aquí la altura va en centímetros, x en metros y t en segundos.'],
           ecuacion: [YY, ' = ', AA, ' · sen(k · x − ω · t)'] },
         { titulo: 'Dos números que leer', texto: 'El número k, que multiplica a x, dice qué tan juntas están las crestas. El número ω, que multiplica a t, dice qué tan rápido sube y baja cada punto.',
-          dibujo: soga3({ k: 2, w: 4, s: '−', t: 0 }) },
+          dibujo: soga3({ k: 2, w: 4, s: '−', t: 0 }, { alto: { x: 0, y: 2, color: 'i' }, textos: [{ x: 160, y: 26, t: formula(2, 2, 4), ancla: 'middle' }, { x: 4, y: 64, t: '2 cm', color: 'i' }] }) },
         { titulo: 'Qué mirar al jugar', texto: 'Cambia los números y el signo. Después mueve el reloj y sigue la cresta naranja: ¿hacia dónde va y cuánto avanza?' },
       ],
     },
     ejemplos: EJEMPLOS_FUNCION,
     juega: {
       pieza: 'fis-cuerda',
-      consigna: 'La fórmula de arriba describe esta soga, con y en centímetros. Cambia k, ω y el signo, y mueve el reloj.',
+      consigna: 'La fórmula de arriba describe este tramo de soga, con y en centímetros. Cambia k, ω y el signo, y mueve el reloj.',
       mision: {
         texto: 'Haz que la onda avance hacia −x a 4 m/s.',
         // Dos maneras: signo «+» con k = π y ω = 4π, o con k = 2π y ω = 8π (v = ω/k = 4 m/s).
@@ -1019,8 +1035,8 @@
       },
       voz: '¿Qué cambia el signo: lo rápido que va, o hacia dónde?',
       leyenda: [
-        { s: 'k', t: 'número de onda: multiplica a x' },
-        { s: 'ω', t: 'frecuencia angular: multiplica a t' },
+        { s: 'k', t: 'número de onda; rad/m: radianes por metro' },
+        { s: 'ω', t: 'frecuencia angular; rad/s: radianes por segundo' },
         { s: V, t: 'rapidez con que avanza la onda' },
         { s: YY, t: 'altura de cada punto de la soga' },
       ],
@@ -1030,7 +1046,7 @@
         { id: 's', etiqueta: 'Signo entre los términos', inicio: '−', opciones: [{ valor: '−', texto: '−' }, { valor: '+', texto: '+' }] },
         { id: 't', etiqueta: 'Reloj, t', min: 0, max: 0.25, paso: 0.025, inicio: 0, unidad: 's', decimales: 3 },
       ],
-      dibujo: val => soga3(val),
+      dibujo: val => soga3(val, { alto: { x: 0, y: 2, color: 'i' }, textos: [{ x: 160, y: 26, t: formula(2, val.k, val.w, val.s === '+' ? '+' : '−'), ancla: 'middle' }, { x: 4, y: 64, t: '2 cm', color: 'i' }] }),
       // La lectura enuncia la relación: la rapidez es ω entre k.
       lectura: val => [V, ` = ω / k = ${cpi(val.w)} / ${cpi(val.k)} = ${f(val.w / val.k)}\u00a0m/s`],
       minimo: 3,
@@ -1070,7 +1086,7 @@
     },
     regla: {
       texto: 'En y = A · sen(k · x − ω · t), el número de x es k = 2π/λ, y el de t es ω = 2π · f. La onda avanza con v = ω/k: hacia +x si los signos son opuestos, hacia −x si son iguales. La gráfica y–x es una foto; la y–t, la película de un punto.',
-      ecuacion: ['k = ', frac('2π', LAM), '   ·   ω = 2π · ', FR, '   ·   ', V, ' = ', frac('ω', 'k')],
+      ecuacion: ['k = ', frac('2π', LAM), '   ;   ω = 2π · ', FR, '   ;   ', V, ' = ', frac('ω', 'k')],
       condicion: 'x va en metros, t en segundos y el ángulo de adentro en radianes; la onda es armónica y no pierde amplitud al avanzar.',
       voz: 'k da las crestas, ω da el ritmo, y su cociente da la rapidez.',
       dibujo: soga3({ k: 2, w: 4, s: '−', t: 0 }, { avance: { texto: 'v = ω/k = 2 m/s', color: 'o' }, textos: [] }),
@@ -1103,7 +1119,7 @@
         if (q.tipo === 0) return {
           enunciado: ['Una onda es ', YY, ` = ${formula(q.A, q.a, q.b, q.s).slice(4)}, en metros y segundos. ¿Con qué rapidez `, V, ' avanza?'],
           datos: [D.funcion, D.vwk],
-          dibujo: soga3({ k: 2, w: 4, s: q.s, t: 0 }, { textos: [{ x: 160, y: 26, t: formula(q.A, q.a, q.b, q.s), ancla: 'middle' }] }),
+          dibujo: soga3({ k: q.a, w: q.b, s: q.s, t: 0 }, { textos: [{ x: 160, y: 26, t: formula(q.A, q.a, q.b, q.s), ancla: 'middle' }] }),
           pasos: [
             { tipo: 'pide', texto: ['Piden la rapidez ', V, ' de la onda.'] },
             { tipo: 'datos', texto: `El número que multiplica a x es k = ${cpi(q.a)} rad/m; el que multiplica a t, ω = ${cpi(q.b)} rad/s.` },
@@ -1116,7 +1132,7 @@
         if (q.tipo === 1) return {
           enunciado: ['La onda ', YY, ` = ${formula(q.A, q.a, q.b, q.s).slice(4)}, en metros y segundos, ¿cuántos metros avanza en ${f(q.dt)} s, y hacia dónde?`],
           datos: [D.funcion, D.vwk],
-          dibujo: soga3({ k: 2, w: 4, s: q.s, t: 0 }, { textos: [{ x: 160, y: 26, t: formula(q.A, q.a, q.b, q.s), ancla: 'middle' }] }),
+          dibujo: soga3({ k: q.a, w: q.b, s: q.s, t: 0 }, { textos: [{ x: 160, y: 26, t: formula(q.A, q.a, q.b, q.s), ancla: 'middle' }] }),
           pasos: [
             { tipo: 'pide', texto: `Piden cuánto avanza la forma de la onda en ${f(q.dt)} s, y en qué sentido.` },
             { tipo: 'datos', texto: `k = ${cpi(q.a)} rad/m, ω = ${cpi(q.b)} rad/s, el signo «${q.s}» y el tiempo, ${f(q.dt)} s.` },
@@ -1199,19 +1215,19 @@
   // 0,01 · 40²; 2 · 4; √(100/0,04) y √(25/0,01); 0,008/2 y √(25,6/0,004); 5/0,25 y 0,02 · 20².
   const EJEMPLOS_RAPIDEZ = [
     { nivel: 1, titulo: 'Rapidez en la cuerda',
-      figura: pulsoEn(1.5, { textos: [{ x: 160, y: 30, t: 'F = 64 N · μ = 0,01 kg/m', ancla: 'middle' }] }),
+      figura: pulsoEn(1.5, { textos: [{ x: 160, y: 30, t: 'F = 64 N;  μ = 0,01 kg/m', ancla: 'middle' }] }),
       enunciado: ['Una cuerda de 0,01 kg/m está tensa con F = 64 N. ¿Con qué rapidez ', V, ' corre un pulso por ella?'],
       datos: [D.cuerda],
       solucion: [{ texto: 'Se reemplaza en la fórmula de la cuerda:', ecuacion: [V, ' = ', raiz(frac('64', '0,01')), ' = √6400 = ', cv('80 m/s')] }],
       respuesta: [V, ' = ', cv('80 m/s')] },
     { nivel: 1, titulo: 'La masa por metro',
-      figura: pulsoEn(1.5, { textos: [{ x: 160, y: 30, t: 'L = 2 m · m = 40 g', ancla: 'middle' }] }),
+      figura: pulsoEn(1.5, { textos: [{ x: 160, y: 30, t: 'L = 2 m;  m = 40 g', ancla: 'middle' }] }),
       enunciado: ['Una cuerda de ', LL, ' = 2 m tiene una masa de 40 g. ¿Cuánto vale su masa por metro, μ?'],
       datos: [D.mu, D.gramo],
       solucion: [{ texto: 'La masa en kilogramos, 0,04 kg, entre el largo:', ecuacion: ['μ = ', frac('0,04 kg', '2 m'), ' = ', neg('0,02 kg/m')] }],
       respuesta: ['μ = ', neg('0,02 kg/m')] },
     { nivel: 1, titulo: 'La pesa da la tensión',
-      figura: soga4(40, 0.1, 2, { textos: [{ x: 160, y: 30, t: 'pesa de 4 kg · μ = 0,1 kg/m', ancla: 'middle' }] }),
+      figura: soga4(40, 0.1, 2, { textos: [{ x: 160, y: 30, t: 'pesa de 4 kg;  μ = 0,1 kg/m', ancla: 'middle' }] }),
       enunciado: ['Una soga de 0,1 kg/m pasa por una polea y sostiene quieta una pesa de 4 kg. ¿Con qué rapidez ', V, ' corre un pulso por ella?'],
       datos: [D.cuerda, D.g, 'Con la pesa quieta, la tensión de la soga es el peso de la pesa: m · g'],
       solucion: [
@@ -1232,7 +1248,7 @@
       solucion: [{ texto: 'En la fórmula solo están la tensión y la masa por metro, y ninguna de las dos cambió. El pulso sale más alto, pero no más rápido.' }],
       respuesta: [V, ' ', neg('no cambia')] },
     { nivel: 2, titulo: 'Gramos y centímetros',
-      figura: pulsoEn(1.5, { textos: [{ x: 160, y: 30, t: 'L = 50 cm · m = 5 g · F = 100 N', ancla: 'middle' }] }),
+      figura: pulsoEn(1.5, { textos: [{ x: 160, y: 30, t: 'L = 50 cm;  m = 5 g;  F = 100 N', ancla: 'middle' }] }),
       enunciado: ['Una cuerda de ', LL, ' = 50 cm y 5 g se tensa con F = 100 N. ¿Con qué rapidez ', V, ' corre una onda por ella?'],
       datos: [D.cuerda, D.mu, D.gramo, D.cm],
       solucion: [
@@ -1241,7 +1257,7 @@
       ],
       respuesta: [V, ' = ', cv('100 m/s')] },
     { nivel: 2, titulo: 'Hallar la tensión',
-      figura: pulsoEn(1.5, { textos: [{ x: 160, y: 30, t: 'μ = 0,005 kg/m · v = 120 m/s', ancla: 'middle' }] }),
+      figura: pulsoEn(1.5, { textos: [{ x: 160, y: 30, t: 'μ = 0,005 kg/m;  v = 120 m/s', ancla: 'middle' }] }),
       enunciado: ['¿Con qué tensión F hay que tensar una cuerda de 0,005 kg/m para que sus ondas corran a ', V, ' = 120 m/s?'],
       datos: [D.cuerda],
       solucion: [
@@ -1268,7 +1284,7 @@
       ],
       respuesta: ['Δt = ', neg('0,15 s')] },
     { nivel: 2, titulo: 'Con la frecuencia',
-      figura: soga2(2, { largo: 4, llaves: [], textos: [{ x: 160, y: 30, t: 'F = 80 N · μ = 0,05 kg/m · f = 20 Hz', ancla: 'middle' }] }),
+      figura: soga2(2, { largo: 4, llaves: [], textos: [{ x: 160, y: 30, t: 'F = 80 N;  μ = 0,05 kg/m;  f = 20 Hz', ancla: 'middle' }] }),
       enunciado: ['Una cuerda de 0,05 kg/m, tensa con 80 N, se agita con ', FR, ' = 20 Hz. ¿Qué longitud de onda ', LAM, ' tiene la onda?'],
       datos: [D.cuerda, D.vlf],
       solucion: [
@@ -1340,6 +1356,10 @@
       return exacto(v, 1) && distintos(x => f(x, 1), v, v0 * a / b, v0 * Math.sqrt(b / a), v0) && { v0, a, b, v };
     }), { tipo });
   }
+  // Auditoría (23 dic): «se cambia la tensión por la misma de antes» no se entendía; se dice solo lo que cambia.
+  const cambioCuerda = q => (q.a === 1 ? `Con la misma tensión, se cambia la cuerda por otra con ${veces(q.b)} masa por metro.`
+    : q.b === 1 ? `Con la misma cuerda, la tensión pasa a ser ${veces(q.a)} de antes.`
+    : `La tensión pasa a ser ${veces(q.a)} de antes, y la cuerda se cambia por otra con ${veces(q.b)} masa por metro.`);
   const veces = n => (n === 1 ? 'la misma' : n === 4 ? 'cuatro veces la' : n === 9 ? 'nueve veces la' : n === 16 ? 'dieciséis veces la' : `${n} veces la`);
   const rapidez = {
     id: 'rapidez-cuerda',
@@ -1385,25 +1405,25 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'Una cuerda tensa lleva pulsos a 40 m/s. Se cambia por otra cuatro veces más pesada por metro, con la misma tensión. ¿A qué rapidez van los pulsos?',
-      datos: ['Primera cuerda: los pulsos van a 40 m/s', 'La nueva tiene cuatro veces más masa por metro', 'La tensión es la misma en las dos'],
+      pregunta: 'Una cuerda tensa lleva pulsos a 40 m/s y está atada a otra cuatro veces más pesada por metro, con la misma tensión. ¿A qué rapidez van los pulsos en la cuerda pesada?',
+      datos: ['Cuerda delgada: los pulsos van a 40 m/s', 'La cuerda pesada tiene cuatro veces más masa por metro', 'La tensión es la misma en las dos'],
       opciones: [
         { id: 'c', texto: '20 m/s', correcta: true },
         { id: 'diez', texto: '10 m/s', error: 'OND-SIN-RAIZ', siFuera: 'Dividir entre 4 sería cierto si v fuera proporcional a 1/μ. Va con la raíz.' },
         { id: 'mas', texto: '80 m/s', error: 'ON4', siFuera: 'Más pesada no es más rápida: cuesta más ponerla en movimiento.' },
         { id: 'igual', texto: '40 m/s', error: 'ON1', siFuera: 'Con la misma tensión, la masa por metro también cuenta.' },
       ],
-      dibujo: pulsoEn(2, { union: 3, textos: [{ x: 100, y: 30, t: 'v = 40 m/s', ancla: 'middle', color: 'o' }, { x: 230, y: 30, t: '4 · μ: ¿v?', ancla: 'middle' }] }),
+      dibujo: pulsoEn(2, { union: 3, textos: [{ x: 100, y: 30, t: 'v = 40 m/s', ancla: 'middle', color: 'o' }, { x: 230, y: 30, t: 'μ cuatro veces: ¿v?', ancla: 'middle' }] }),
       revelar: pulsoEn(4, { union: 3, textos: [{ x: 100, y: 30, t: 'v = 40 m/s', ancla: 'middle', color: 'o' }, { x: 230, y: 30, t: 'v = 20 m/s', ancla: 'middle', color: 'o' }] }),
       coincide: 'Coincide: con 4 veces μ, la raíz da la mitad: 40 → 20 m/s.',
     },
     mira: {
       pieza: 'fis-cuerda',
       datos: { pasos: [
-        soga4(16, MU4, 1.5, { textos: [{ x: 8, y: 22, t: 'F = 16 N · t = 0,05 s' }] }).datos,
-        soga4(64, MU4, 1.5, { textos: [{ x: 8, y: 22, t: 'F = 64 N · t = 0,05 s' }] }).datos,
-        soga4(64, MU4, 3.5, { textos: [{ x: 8, y: 22, t: 'F = 64 N · golpe fuerte' }] }).datos,
-        soga4(64, 0.04, 1.5, { textos: [{ x: 8, y: 22, t: 'F = 64 N · μ = 0,04 kg/m' }] }).datos,
+        soga4(16, MU4, 1.5, { textos: [{ x: 8, y: 22, t: 'F = 16 N;  t = 0,05 s' }] }).datos,
+        soga4(64, MU4, 1.5, { textos: [{ x: 8, y: 22, t: 'F = 64 N;  t = 0,05 s' }] }).datos,
+        soga4(64, MU4, 3.5, { textos: [{ x: 8, y: 22, t: 'F = 64 N;  golpe fuerte' }] }).datos,
+        soga4(64, 0.04, 1.5, { textos: [{ x: 8, y: 22, t: 'F = 64 N;  μ = 0,04 kg/m' }] }).datos,
         soga4(36, MU4, 1.5, { avance: { texto: 'v = √(F/μ)', color: 'o' } }).datos,
       ] },
       pasos: [
@@ -1416,10 +1436,10 @@
     },
     regla: {
       texto: 'En una cuerda tensa, la rapidez de la onda depende solo de la cuerda: crece con la raíz de la tensión F y baja con la raíz de la masa por metro μ. El golpe de la mano, alto o rápido, no la cambia. La masa por metro es la masa de la cuerda entre su largo.',
-      ecuacion: [V, ' = ', raiz(frac('F', 'μ')), '   ·   μ = m / ', LL],
+      ecuacion: [V, ' = ', raiz(frac('F', 'μ')), '   ;   μ = m / ', LL],
       condicion: 'la cuerda es pareja, flexible y está tensa; F va en newtons y μ en kilogramos por metro.',
       voz: 'La rapidez la pone la cuerda: su tensión y su masa por metro.',
-      dibujo: soga4(36, MU4, 2, { avance: { texto: 'v = 60 m/s', color: 'o' }, textos: [{ x: 8, y: 22, t: 'F = 36 N · μ = 0,01 kg/m' }] }),
+      dibujo: soga4(36, MU4, 2, { avance: { texto: 'v = 60 m/s', color: 'o' }, textos: [{ x: 8, y: 22, t: 'F = 36 N' }, { x: 8, y: 42, t: 'μ = 0,01 kg/m' }] }),
     },
     mundo: {
       hecho: 'Las cuerdas graves de la guitarra llevan un alambre enrollado',
@@ -1449,7 +1469,7 @@
         if (q.tipo === 0) return {
           enunciado: [`Una cuerda de ${f(q.mu, 3)} kg/m está tensa con F = ${q.F} N. ¿Con qué rapidez `, V, ' corre una onda por ella?'],
           datos: [D.cuerda],
-          dibujo: pulsoEn(1.5, { textos: [{ x: 160, y: 30, t: `F = ${q.F} N · μ = ${f(q.mu, 3)} kg/m`, ancla: 'middle' }] }),
+          dibujo: pulsoEn(1.5, { textos: [{ x: 160, y: 30, t: `F = ${q.F} N;  μ = ${f(q.mu, 3)} kg/m`, ancla: 'middle' }] }),
           pasos: [
             { tipo: 'pide', texto: ['Piden la rapidez ', V, ' de la onda en la cuerda.'] },
             { tipo: 'datos', texto: `La tensión, ${q.F} N, y la masa por metro, ${f(q.mu, 3)} kg/m.` },
@@ -1462,7 +1482,7 @@
         if (q.tipo === 1) return {
           enunciado: [`¿Con qué tensión F hay que tensar una cuerda de ${f(q.mu, 3)} kg/m para que sus ondas corran a `, V, `\u00a0=\u00a0${q.v} m/s?`],
           datos: [D.cuerda],
-          dibujo: pulsoEn(1.5, { textos: [{ x: 160, y: 30, t: `μ = ${f(q.mu, 3)} kg/m · v = ${q.v} m/s`, ancla: 'middle' }] }),
+          dibujo: pulsoEn(1.5, { textos: [{ x: 160, y: 30, t: `μ = ${f(q.mu, 3)} kg/m;  v = ${q.v} m/s`, ancla: 'middle' }] }),
           pasos: [
             { tipo: 'pide', texto: 'Piden la tensión F de la cuerda.' },
             { tipo: 'datos', texto: `La masa por metro, ${f(q.mu, 3)} kg/m, y la rapidez que se quiere, ${q.v} m/s.` },
@@ -1473,7 +1493,7 @@
           respuesta: ['F = ', neg(`${f(q.F, 2)} N`)],
         };
         return {
-          enunciado: [`En una cuerda las ondas corren a ${q.v0} m/s. Se cambia la tensión por ${veces(q.a)} de antes y la cuerda por otra con ${veces(q.b)} masa por metro. ¿A qué rapidez `, V, ' corren ahora?'],
+          enunciado: [`En una cuerda las ondas corren a ${q.v0} m/s. ${cambioCuerda(q)} ¿A qué rapidez `, V, ' corren ahora?'],
           datos: [D.cuerda],
           dibujo: pulsoEn(2, { textos: [{ x: 160, y: 30, t: `antes: v = ${q.v0} m/s`, ancla: 'middle', color: 'o' }] }),
           pasos: [
@@ -1491,7 +1511,7 @@
       pieza: 'fis-cuerda',
       generar(sm) {
         const r = azar(sm), q = casoRapidez((sm + 1) % 3, r, false);
-        const ms = x => `${f(x, 1)} m/s`, nn = x => `${f(x, 2)} N`;
+        const ms = x => `${f(x, x < 1 ? 3 : 1)} m/s`, nn = x => `${f(x, 2)} N`;  // auditoría: √(μ/F) salía «0 m/s»
         if (q.tipo === 0) return {
           pregunta: [`Una cuerda de ${f(q.mu, 3)} kg/m está tensa con F = ${q.F} N. ¿Con qué rapidez `, V, ' corre una onda por ella?'],
           datos: [D.cuerda],
@@ -1513,12 +1533,12 @@
           solucion: { texto: 'De v² = F/μ, la tensión es μ por v²:', ecuacion: [`F = ${f(q.mu, 3)} · ${q.v}² = `, neg(nn(q.F))] },
         };
         return {
-          pregunta: [`En una cuerda las ondas corren a ${q.v0} m/s. Se cambia la tensión por ${veces(q.a)} de antes y la cuerda por otra con ${veces(q.b)} masa por metro. ¿A qué rapidez `, V, ' corren ahora?'],
+          pregunta: [`En una cuerda las ondas corren a ${q.v0} m/s. ${cambioCuerda(q)} ¿A qué rapidez `, V, ' corren ahora?'],
           datos: [D.cuerda],
           opciones: opciones(q.v, [
             { id: 'sinraiz', valor: q.v0 * q.a / q.b, error: 'OND-SIN-RAIZ', siFuera: t => `Usar la razón de los cambios está bien, pero la rapidez va con su raíz. Sin ella sale ${t}.` },
             { id: 'reves', valor: q.v0 * Math.sqrt(q.b / q.a), error: 'ON4', siFuera: t => `La raíz está bien, pero al revés: más tensión acelera la onda y más masa la frena. Así sale ${t}.` },
-            { id: 'igual', valor: q.v0, error: 'ON1', siFuera: t => `La rapidez sí cambia: la ponen la tensión y la masa por metro, y las dos cambiaron. ${t} sería sin cambios.` },
+            { id: 'igual', valor: q.v0, error: 'ON1', siFuera: t => `La rapidez sí cambia: la ponen la tensión y la masa por metro, y ${q.a === 1 || q.b === 1 ? 'una de las dos cambió' : 'las dos cambiaron'}. ${t} sería sin cambios.` },
           ], ms),
           solucion: { texto: 'La rapidez se multiplica por la raíz de la razón:', ecuacion: [V, ` = ${q.v0} · `, raiz(frac(String(q.a), String(q.b))), ' = ', cv(ms(q.v))] },
         };
@@ -1556,13 +1576,13 @@
   // 1 · 200; 300 − 240 y 2 · 0,75 · 60; 250/2 y 500/125 + 1; 2 · 0,8 · 50 y 64/80² · 0,8; pulsos que siguen igual.
   const EJEMPLOS_ESTACIONARIA = [
     { nivel: 1, titulo: 'La frecuencia fundamental',
-      figura: fija(1, { textos: [{ x: 160, y: 22, t: 'L = 0,5 m', ancla: 'middle', color: 'i' }] }, { L: 0.5, v: 200 }),
+      figura: fija(1, { textos: [{ x: 160, y: 22, t: 'L = 0,5 m', ancla: 'middle' }] }, { L: 0.5, v: 200 }),
       enunciado: ['Una cuerda fija de ', LL, ' = 0,5 m lleva ondas a ', V, ' = 200 m/s. ¿Cuál es su frecuencia fundamental, con un solo vientre?'],
       datos: [D.estac],
       solucion: [{ texto: 'Con un vientre, n = 1:', ecuacion: [F1, ' = ', frac('200', '2 · 0,5'), ' = ', cf('200 Hz')] }],
       respuesta: [F1, ' = ', cf('200 Hz')] },
     { nivel: 1, titulo: 'λ del modo 3',
-      figura: fija(3, { textos: [{ x: 160, y: 22, t: 'L = 1,2 m', ancla: 'middle', color: 'i' }] }, { L: 1.2, v: 120 }),
+      figura: fija(3, { textos: [{ x: 160, y: 22, t: 'L = 1,2 m', ancla: 'middle' }] }, { L: 1.2, v: 120 }),
       enunciado: ['Una cuerda de ', LL, ' = 1,2 m vibra con tres vientres. ¿Cuánto mide la longitud de onda ', LAM, '?'],
       datos: [D.estac],
       solucion: [{ texto: 'Tres vientres son tres medias ondas en el largo de la cuerda:', ecuacion: [LAM, ' = ', frac('2 · 1,2', '3'), ' = ', cl('0,8 m')] }],
@@ -1586,7 +1606,7 @@
       solucion: [{ texto: 'Dos modos seguidos son n · f₁ y (n + 1) · f₁: su diferencia es f₁.', ecuacion: [F1, ' = 400 − 300 = ', cf('100 Hz')] }],
       respuesta: [F1, ' = ', cf('100 Hz')] },
     { nivel: 2, titulo: 'Desde la figura',
-      figura: fija(3, { textos: [{ x: 160, y: 22, t: 'L = 1,5 m · 120 Hz', ancla: 'middle' }] }, { L: 1.5, v: 120 }),
+      figura: fija(3, { textos: [{ x: 160, y: 22, t: 'L = 1,5 m;  120 Hz', ancla: 'middle' }] }, { L: 1.5, v: 120 }),
       enunciado: ['Una cuerda de ', LL, ' = 1,5 m vibra como en la figura, a 120 Hz. ¿Con qué rapidez ', V, ' corren las ondas por ella?'],
       datos: [D.estac, D.vlf],
       solucion: [
@@ -1595,7 +1615,7 @@
       ],
       respuesta: [V, ' = ', cv('120 m/s')] },
     { nivel: 2, titulo: 'La tensión desde f₁',
-      figura: fija(1, { textos: [{ x: 160, y: 22, t: 'L = 0,5 m · μ = 0,004 kg/m', ancla: 'middle' }] }, { L: 0.5, v: 100 }),
+      figura: fija(1, { textos: [{ x: 160, y: 22, t: 'L = 0,5 m;  μ = 0,004 kg/m', ancla: 'middle' }] }, { L: 0.5, v: 100 }),
       enunciado: ['Una cuerda de ', LL, ' = 0,5 m y 0,004 kg/m tiene una frecuencia fundamental de 100 Hz. ¿Con qué tensión F está tensa?'],
       datos: [D.estac, D.cuerda],
       solucion: [
@@ -1628,7 +1648,7 @@
       respuesta: [F1, ' = ', cf('250 Hz')] },
     // Nivel 3: correctas en A, B, C, D y E (una en cada letra en esta idea).
     { nivel: 3, titulo: 'Cuatro vientres en 2 m',
-      figura: fija(4, { textos: [{ x: 160, y: 22, t: 'L = 2 m · 200 Hz', ancla: 'middle' }] }, { L: 2, v: 200 }),
+      figura: fija(4, { textos: [{ x: 160, y: 22, t: 'L = 2 m;  200 Hz', ancla: 'middle' }] }, { L: 2, v: 200 }),
       enunciado: ['Una cuerda de 2 m, fija en sus extremos, vibra con cuatro vientres a 200 Hz. ¿Con qué rapidez corren las ondas por ella?'],
       alternativas: ['200 m/s', '400 m/s', '100 m/s', '160 m/s', '50 m/s'],
       datos: [D.estac, D.vlf],
@@ -1660,7 +1680,7 @@
       alternativas: ['10 g', '2 g', '32 g', '8 g'],
       datos: [D.estac, D.cuerda, D.mu],
       solucion: [
-        { texto: 'v = 2 · 0,8 · 50 = 80 m/s, así que μ = F/v² = 64/6400 = 0,01 kg/m. La masa es μ por el largo:', ecuacion: ['m = 0,01 · 0,8 = 0,008 kg = ', neg('8 g')] },
+        { texto: 'De f₁ = v/(2 · L) se despeja v = 2 · L · f₁ = 2 · 0,8 · 50 = 80 m/s. De v = √(F/μ) se despeja μ = F/v² = 64/6400 = 0,01 kg/m. La masa es μ por el largo:', ecuacion: ['m = 0,01 · 0,8 = 0,008 kg = ', neg('8 g')] },
         { texto: '10 g toma μ como si fuera la masa; 2 g usa 4L en vez de 2L; 32 g olvida el 2 de 2L.' },
       ],
       respuesta: [neg('D'), ', ', neg('8 g')] },
@@ -1704,7 +1724,7 @@
     lee: {
       tarjetas: [
         { titulo: 'Ondas que van y vuelven', texto: 'Cuando una onda llega a un extremo fijo de la cuerda, rebota y vuelve invertida: es la reflexión. La onda que va y la que vuelve pasan por los mismos puntos al mismo tiempo.',
-          dibujo: rebote() },
+          dibujo: rebote({ textos: [{ x: 8, y: 22, t: 'llega (lleno);  vuelve (punteado)' }] }) },
         { titulo: 'Las alturas se suman', texto: 'Donde dos ondas se cruzan, sus alturas se suman con su signo: es la superposición. Con la frecuencia justa, la suma forma una onda que no avanza, con puntos que siempre están quietos.' },
         { titulo: 'Qué mirar al jugar', texto: 'Sube la frecuencia del vibrador poco a poco. Cuenta los vientres, las zonas que más se mueven, y los nodos, los puntos quietos.' },
       ],
@@ -1724,10 +1744,10 @@
       leyenda: [
         { s: FR, t: 'frecuencia del vibrador' },
         { s: LL, t: 'largo de la cuerda entre los soportes' },
-        { s: 'n', t: 'número de vientres' },
+        { s: 'n', t: 'número de vientres: zonas que más se mueven' },
       ],
       controles: [{ id: 'f', etiqueta: 'Frecuencia, f', color: 'c-h', min: 50, max: 400, paso: 50, inicio: 50, unidad: 'Hz', decimales: 0 }],
-      dibujo: val => { const n = val.f / f1De(L5, V5); return fija(Number.isInteger(n) ? n : 0, { textos: [{ x: 312, y: 22, t: 'L = 0,6 m', ancla: 'end', color: 'i' }] }); },
+      dibujo: val => { const n = val.f / f1De(L5, V5); return fija(Number.isInteger(n) ? n : 0, { textos: [{ x: 8, y: 22, t: 'vibrador' }, { x: 312, y: 22, t: 'L = 0,6 m', ancla: 'end' }] }); },
       // La lectura enuncia la relación: fₙ = n · v/(2L), o dice que no cabe un número entero de vientres.
       lectura: val => { const n = val.f / f1De(L5, V5); return Number.isInteger(n) ? [`n = ${n}: `, FN, ` = ${n} · 120 / (2 · 0,6) = ${val.f}\u00a0Hz`] : [FR, ` = ${val.f}\u00a0Hz: no cabe un número entero de vientres`]; },
       minimo: 3,
@@ -1744,18 +1764,18 @@
         { id: 'baja', texto: '50 Hz', error: 'ON8',
           siFuera: 'Más tensión no frena la onda: la acelera, y con la misma λ la frecuencia sube.' },
       ],
-      dibujo: fija(1, { textos: [{ x: 8, y: 22, t: 'antes: 100 Hz' }, { x: 312, y: 22, t: 'F → 4 · F: ¿f?', ancla: 'end' }] }),
+      dibujo: fija(1, { textos: [{ x: 8, y: 22, t: 'antes: 100 Hz' }, { x: 312, y: 22, t: 'F cuatro veces: ¿f?', ancla: 'end' }] }),
       revelar: fija(1, { textos: [{ x: 8, y: 22, t: 'antes: 100 Hz' }, { x: 312, y: 22, t: 'ahora: 200 Hz', ancla: 'end', color: 'h' }] }),
       coincide: 'Coincide: cuatro veces F duplica v; con un vientre λ sigue en 1,2 m, y la frecuencia sube al doble.',
     },
     mira: {
       pieza: 'fis-cuerda',
       datos: { pasos: [
-        rebote({ textos: [{ x: 8, y: 22, t: 'llega (lleno) · vuelve (punteado)' }] }).datos,
+        rebote({ textos: [{ x: 8, y: 22, t: 'llega (lleno);  vuelve (punteado)' }] }).datos,
         cruce(3, -1, 1.2, 2.8, 0.8, { textos: [{ x: 8, y: 22, t: '3 cm + (−1 cm) = 2 cm' }] }).datos,
-        fija(1, { textos: [{ x: 8, y: 22, t: '1 vientre · 100 Hz' }] }).datos,
-        fija(3, { textos: [{ x: 8, y: 22, t: '3 vientres · 300 Hz' }] }).datos,
-        fija(3, { textos: [{ x: 8, y: 22, t: '4 nodos · 3 vientres' }] }).datos,
+        fija(1, { textos: [{ x: 8, y: 22, t: '1 vientre, 100 Hz' }] }).datos,
+        fija(3, { textos: [{ x: 8, y: 22, t: '3 vientres, 300 Hz' }] }).datos,
+        fija(3, { textos: [{ x: 8, y: 22, t: '4 nodos y 3 vientres' }] }).datos,
       ] },
       pasos: [
         { estado: { paso: 0 }, texto: 'Un pulso que llega a un extremo fijo vuelve invertido: la soga jala el poste hacia arriba, y el poste la jala de vuelta hacia abajo.' },
@@ -1767,10 +1787,10 @@
     },
     regla: {
       texto: 'Una onda que llega a un extremo fijo se refleja invertida, y la que va y la que vuelve se superponen: sus alturas se suman. En una cuerda fija solo resuenan las ondas que llenan el largo con medias ondas enteras. Con n vientres, L = n · λ/2, y la frecuencia es n veces la fundamental.',
-      ecuacion: [LL, ' = n · ', frac(LAM, '2'), '   ·   ', FN, ' = n · ', V, ' / (2 · ', LL, ')'],
+      ecuacion: [LL, ' = n · ', frac(LAM, '2'), '   ;   ', FN, ' = n · ', V, ' / (2 · ', LL, ')'],
       condicion: 'los dos extremos de la cuerda están fijos y la cuerda es pareja, con la misma tensión y masa por metro en todo su largo.',
       voz: 'Solo caben medias ondas enteras: por eso cada cuerda tiene sus notas.',
-      dibujo: fija(3, { textos: [{ x: 8, y: 22, t: 'n = 3 · L = 3 · λ/2' }] }),
+      dibujo: fija(3, { textos: [{ x: 8, y: 22, t: 'n = 3:  L = 3 · λ/2' }] }),
     },
     mundo: {
       hecho: 'El traste 12 parte la cuerda a la mitad',
@@ -1800,7 +1820,7 @@
         if (q.tipo === 0) return {
           enunciado: ['Una cuerda fija de ', LL, ` = ${m_(q.L)} lleva ondas a `, V, ` = ${q.v} m/s. ¿A qué frecuencia vibra con ${q.n} vientres?`],
           datos: [D.estac],
-          dibujo: fija(q.n, { textos: [{ x: 160, y: 22, t: `L = ${m_(q.L)}`, ancla: 'middle', color: 'i' }] }, { L: q.L, v: q.v }),
+          dibujo: fija(q.n, { textos: [{ x: 160, y: 22, t: `L = ${m_(q.L)}`, ancla: 'middle' }] }, { L: q.L, v: q.v }),
           pasos: [
             { tipo: 'pide', texto: `Piden la frecuencia del modo de ${q.n} vientres.` },
             { tipo: 'datos', texto: `El largo, ${m_(q.L)}; la rapidez, ${q.v} m/s; y n = ${q.n}.` },
@@ -1813,7 +1833,7 @@
         if (q.tipo === 1) return {
           enunciado: ['Una cuerda de ', LL, ` = ${m_(q.L)} vibra con ${q.n} vientres. ¿Cuánto mide la longitud de onda `, LAM, '?'],
           datos: [D.estac],
-          dibujo: fija(q.n, { textos: [{ x: 160, y: 22, t: `L = ${m_(q.L)}`, ancla: 'middle', color: 'i' }] }, { L: q.L, v: 100 }),
+          dibujo: fija(q.n, { textos: [{ x: 160, y: 22, t: `L = ${m_(q.L)}`, ancla: 'middle' }] }, { L: q.L, v: 100 }),
           pasos: [
             { tipo: 'pide', texto: ['Piden la longitud de onda ', LAM, ' de la onda estacionaria.'] },
             { tipo: 'datos', texto: `El largo, ${m_(q.L)}, y el número de vientres, ${q.n}.` },
@@ -1888,28 +1908,28 @@
   const B1 = 80;
   const nivelEn = r => M().distancia({ beta: B1, r1: 1, r2: r }).beta2;
   const parl = (r, extra = {}, o = {}) => ({ pieza: 'fis-cuerda', estado: {}, datos: Object.assign({ escena: 'parlante', rmax: o.rmax || 10, r, frentes: 4,
-    textoR: `r = ${f(r)} m`, colorR: 'i', sonometro: o.sin ? undefined : `${f(o.beta !== undefined ? o.beta : nivelEn(r), 0)} dB`, colorS: 'f' }, extra) });
+    textoR: o.sinR ? undefined : `r = ${f(r)} m`, cota: !o.sinR, colorR: 'i', sonometro: o.sin ? undefined : `${f(o.beta !== undefined ? o.beta : nivelEn(r), 0)} dB`, colorS: 'f' }, extra) });
 
   // Ejemplos de la idea 6. Cuentas rehechas aparte (scratchpad e18/ondas/cuentas.js): 10 · log 10⁶; 10⁻¹² · 10⁹; +10 dB;
   // 0,4π/(4π · 4); 0,08 · (3/6)²; 70 + 3; 75 + 10; 10⁻⁴ · 4π · 25; 60 − 60 dB a 1000 m; 80 − 20; nivel 3: 70 + 10 log N = 80;
   // 10⁻¹² · 10⁴; 80 − 6; 10⁻² · 4π · 4; 60 + 6 (doble amplitud).
   const EJEMPLOS_SONIDO = [
     { nivel: 1, titulo: 'De intensidad a decibeles',
-      figura: parl(3, {}, { sin: true }),
+      figura: parl(3, {}, { sin: true, sinR: true }),
       enunciado: ['A una persona le llega un sonido con ', II, `\u00a0=\u00a0${diez(-6)} W/m². ¿Cuál es su nivel de intensidad `, BB, '?'],
       datos: [D.beta],
       solucion: [{ texto: 'Se compara con el umbral y se toma el logaritmo:', ecuacion: [BB, ' = 10 · log', frac(diez(-6), diez(-12)), ` = 10 · log ${diez(6)}\u00a0=\u00a0`, cb('60 dB')] }],
       respuesta: [BB, ' = ', cb('60 dB')] },
     { nivel: 1, titulo: 'De decibeles a intensidad',
-      figura: parl(3, {}, { sin: true }),
+      figura: parl(3, {}, { sin: true, sinR: true }),
       enunciado: ['Un taladro se oye con ', BB, ' = 90 dB. ¿Qué intensidad ', II, ' llega al oído?'],
-      datos: [D.beta],
-      solucion: [{ texto: '90 dB es 10 · log de 10⁹: el sonido tiene 10⁹ veces la intensidad del umbral.', ecuacion: [II, ' = ', I0, ` · ${diez(9)} = `, cI(`${diez(-3)} W/m²`)] }],
+      datos: [D.beta, D.inv],
+      solucion: [{ texto: '90 = 10 · log(I/I₀) da log(I/I₀) = 9: el sonido tiene 10⁹ veces la intensidad del umbral.', ecuacion: [II, ' = ', I0, ` · ${diez(9)} = `, cI(`${diez(-3)} W/m²`)] }],
       respuesta: [II, ' = ', cI(`${diez(-3)} W/m²`)] },
     { nivel: 1, titulo: 'Diez veces más intenso',
-      figura: parl(3, {}, { sin: true }),
+      figura: parl(3, {}, { sin: true, sinR: true }),
       enunciado: ['Un sonido pasa a tener diez veces su intensidad. ¿Cuántos decibeles sube su nivel ', BB, '?'],
-      datos: [D.beta],
+      datos: [D.beta, D.log],
       solucion: [{ texto: 'Multiplicar la intensidad por 10 suma 10 · log 10 al nivel:', ecuacion: ['10 · log 10 = ', cb('10 dB')] }],
       respuesta: ['Sube ', cb('10 dB')] },
     { nivel: 1, titulo: 'La esfera de energía',
@@ -1925,7 +1945,7 @@
       solucion: [{ texto: 'La intensidad va con 1/r²: al doble de distancia, la cuarta parte.', ecuacion: [II, ' = ', frac('0,08', '4'), ' = ', cI('0,02 W/m²')] }],
       respuesta: [II, ' = ', cI('0,02 W/m²')] },
     { nivel: 2, titulo: 'Dos máquinas iguales',
-      figura: parl(5, {}, { beta: 70 }),
+      figura: parl(5, {}, { beta: 70, sinR: true }),
       enunciado: ['Una máquina se oye con 70 dB. A su lado se enciende otra igual, con su propio ruido. ¿Qué nivel ', BB, ' se oye con las dos?'],
       datos: [D.beta, D.suma, D.log],
       solucion: [
@@ -1933,7 +1953,7 @@
       ],
       respuesta: [BB, ' ≈ ', cb('73 dB')] },
     { nivel: 2, titulo: 'Diez parlantes',
-      figura: parl(5, {}, { beta: 75 }),
+      figura: parl(5, {}, { beta: 75, sinR: true }),
       enunciado: ['Un parlante se oye con 75 dB. ¿Qué nivel ', BB, ' se oye con diez parlantes iguales, cada uno con su propio ruido?'],
       datos: [D.beta, D.suma],
       solucion: [{ texto: 'Diez veces la intensidad suman 10 · log 10 = 10 dB:', ecuacion: [BB, ' = 75 + 10 = ', cb('85 dB')] }],
@@ -1941,9 +1961,9 @@
     { nivel: 2, titulo: 'La potencia del parlante',
       figura: parl(5, {}, { rmax: 10, beta: 80 }),
       enunciado: ['A ', RR, ' = 5 m de un parlante, que suena igual hacia todos lados, el sonómetro marca 80 dB. ¿Qué potencia P emite?'],
-      datos: [D.beta, D.I],
+      datos: [D.beta, D.inv, D.I],
       solucion: [
-        { texto: 'Primero la intensidad: 80 dB es 10⁸ veces el umbral.', ecuacion: [II, ' = ', I0, ` · ${diez(8)} = ${diez(-4)} W/m²`] },
+        { texto: 'Primero la intensidad: 80 = 10 · log(I/I₀) da log(I/I₀) = 8, así que I es 10⁸ veces el umbral.', ecuacion: [II, ' = ', I0, ` · ${diez(8)} = ${diez(-4)} W/m²`] },
         { texto: 'La potencia es la intensidad por el área de la esfera:', ecuacion: [`P = ${diez(-4)} · 4π · 5² = `, neg('0,01π W'), ' ≈ 0,031 W'] },
       ],
       respuesta: ['P = ', neg('0,01π W'), ' ≈ 0,031 W'] },
@@ -1974,9 +1994,9 @@
     { nivel: 3, titulo: 'Una biblioteca',
       enunciado: ['En una biblioteca, el nivel es 40 dB. ¿Qué intensidad sonora llega al oído?'],
       alternativas: [`4 · ${diez(-11)} W/m²`, `${diez(-8)} W/m²`, `${diez(-4)} W/m²`, `${diez(-16)} W/m²`],
-      datos: [D.beta],
+      datos: [D.beta, D.inv],
       solucion: [
-        { texto: '40 dB es 10 · log de 10⁴: la intensidad es 10⁴ veces el umbral.', ecuacion: [II, ' = ', I0, ` · ${diez(4)} = `, cI(`${diez(-8)} W/m²`)] },
+        { texto: '40 = 10 · log(I/I₀) da log(I/I₀) = 4: la intensidad es 10⁴ veces el umbral.', ecuacion: [II, ' = ', I0, ` · ${diez(4)} = `, cI(`${diez(-8)} W/m²`)] },
         { texto: 'La A multiplica 40 por el umbral, sin la potencia de 10; la C usa 10⁻⁴, el exponente sin el umbral; la D divide en vez de multiplicar.' },
       ],
       respuesta: [neg('B'), ', ', cI(`${diez(-8)} W/m²`)] },
@@ -1992,9 +2012,9 @@
     { nivel: 3, titulo: 'La potencia de una bocina',
       enunciado: ['A 2 m de una bocina, que suena igual hacia todos lados, el nivel es 100 dB. ¿Qué potencia emite?'],
       alternativas: ['0,04π W', '0,08π W', '0,01 W', '0,16π W', '0,16π · 10⁶ W'],
-      datos: [D.beta, D.I],
+      datos: [D.beta, D.inv, D.I],
       solucion: [
-        { texto: '100 dB es 10¹⁰ veces el umbral: I = 10⁻² W/m². Por el área de la esfera:', ecuacion: [`P = ${diez(-2)} · 4π · 2² = `, neg('0,16π W'), ' ≈ 0,50 W'] },
+        { texto: '100 = 10 · log(I/I₀) da log(I/I₀) = 10: I es 10¹⁰ veces el umbral, 10⁻² W/m². Por el área de la esfera:', ecuacion: [`P = ${diez(-2)} · 4π · 2² = `, neg('0,16π W'), ' ≈ 0,50 W'] },
         { texto: 'La A olvida el 4 de 4π; la B usa 4π · r, sin el cuadrado; la C es la intensidad, sin el área; la E toma 100 dB como 10¹⁶ veces el umbral.' },
       ],
       respuesta: [neg('D'), ', ', neg('0,16π W')] },
@@ -2064,7 +2084,9 @@
       controles: [{ id: 'r', etiqueta: 'Distancia, r', color: 'c-i', min: 1, max: 10, paso: 1, inicio: 1, unidad: 'm', decimales: 0 }],
       dibujo: val => parl(val.r),
       // La lectura enuncia la relación: I baja con r², y β con el logaritmo de I.
-      lectura: val => { const I = M().intensidad({ beta: nivelEn(val.r) }).I; return [II, ` = 10⁻⁴ / ${f(val.r * val.r, 0)} = ${f(I * 1e6, 2)}\u00a0µW/m² · `, BB, ` = ${f(nivelEn(val.r), 1)}\u00a0dB`]; },
+      // I a 1 m es 10⁻⁴ W/m² (Mira, paso 1); a la distancia r se divide entre r² (auditoría, 23 dic: se ve r², sin µW).
+      lectura: val => { const I = M().intensidad({ beta: nivelEn(val.r) }).I, e = Math.floor(Math.log10(I) + 1e-9), m = I / 10 ** e;
+        return [II, ' = 10⁻⁴ / ', RR, `² ${Math.abs(m * 100 - Math.round(m * 100)) < 1e-9 ? '=' : '≈'} ${Math.abs(m - 1) < 1e-9 ? '' : `${f(m, 2)} × `}${diez(e)}\u00a0W/m²;   `, BB, ` = ${f(nivelEn(val.r), 1)}\u00a0dB`]; },
       minimo: 3,
     },
     predice: {
@@ -2078,8 +2100,9 @@
         // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F08): con la misma señal en fase la intensidad se cuadruplica (+6 dB); con ruidos distintos, se duplica.
         { id: 'seis', texto: '66 dB', error: 'SO-DOBLE', siFuera: '66 dB saldría si te acercaras a la mitad de la distancia, o si los dos dieran la misma señal y al mismo compás. Con ruidos distintos, la intensidad solo se duplica.' },
       ],
-      dibujo: parl(5, { textos: [{ x: 160, y: 22, t: 'se enciende otro igual: ¿β?', ancla: 'middle' }] }, { beta: 60 }),
-      revelar: parl(5, { sonometro: '≈ 63 dB', textos: [{ x: 160, y: 22, t: 'dos parlantes: el doble de I', ancla: 'middle' }] }, { beta: 63 }),
+      // Auditoría (23 dic): se ven los dos parlantes, y 60 dB a 10 m es lo que da el parlante de Juega (80 dB a 1 m).
+      dibujo: parl(10, { dos: true, sonometro: '¿β?', textos: [{ x: 160, y: 22, t: 'cada uno solo: 60 dB', ancla: 'middle' }] }),
+      revelar: parl(10, { dos: true, sonometro: '≈ 63 dB', textos: [{ x: 160, y: 22, t: 'dos parlantes: el doble de I', ancla: 'middle' }] }, { beta: 63 }),
       coincide: 'Coincide: el doble de intensidad suma 10 · log 2 ≈ 3 dB.',
     },
     mira: {
@@ -2095,10 +2118,10 @@
     },
     regla: {
       texto: 'La onda lleva energía. Una fuente pequeña de potencia P la reparte en una esfera, y la intensidad baja con el cuadrado de la distancia. El nivel en decibeles es 10 veces el logaritmo de I entre el umbral. Varias fuentes con ruidos distintos suman sus intensidades, y la intensidad va con el cuadrado de la amplitud.',
-      ecuacion: [II, ' = ', frac('P', ['4π · ', RR, '²']), '   ·   ', BB, ' = 10 · log', frac(II, I0), '   ·   ', I0, ' = 10⁻¹² W/m²'],
+      ecuacion: [II, ' = ', frac('P', ['4π · ', RR, '²']), '   ;   ', BB, ' = 10 · log', frac(II, I0), '   ;   ', I0, ' = 10⁻¹² W/m²'],
       condicion: 'la fuente es pequeña, suena igual hacia todos lados y el aire no absorbe energía; el oído no siente en proporción a I.',
       voz: 'Por cada vez que la intensidad se multiplica por 10, suben 10 dB.',
-      dibujo: parl(10, { textos: [{ x: 160, y: 22, t: 'I ∝ 1/r² · 10 dB por cada ×10', ancla: 'middle' }] }),
+      dibujo: parl(10, { textos: [{ x: 160, y: 22, t: 'a 1 m: 80 dB;  a 10 m: 60 dB', ancla: 'middle' }] }),
     },
     mundo: {
       hecho: 'Tres decibeles más, la mitad del tiempo',
@@ -2128,7 +2151,7 @@
         if (q.tipo === 0) return {
           enunciado: ['A una persona le llega un sonido con ', II, `\u00a0=\u00a0${diez(q.e)} W/m². ¿Cuál es su nivel de intensidad `, BB, '?'],
           datos: [D.beta],
-          dibujo: parl(4, {}, { sin: true }),
+          dibujo: parl(4, {}, { sin: true, sinR: true }),
           pasos: [
             { tipo: 'pide', texto: ['Piden el nivel de intensidad ', BB, ', en decibeles.'] },
             { tipo: 'datos', texto: `La intensidad que llega, ${diez(q.e)} W/m², y el umbral de audición, ${diez(-12)} W/m².` },
@@ -2158,7 +2181,7 @@
         return {
           enunciado: [`Una máquina se oye con ${q.b} dB. ¿Qué nivel `, BB, ` se oye con ${q.N} máquinas iguales, cada una con su propio ruido?`],
           datos: aprox ? [D.beta, D.suma, D.log] : [D.beta, D.suma],
-          dibujo: parl(5, {}, { beta: q.b }),
+          dibujo: parl(5, {}, { beta: q.b, sinR: true }),
           pasos: [
             { tipo: 'pide', texto: ['Piden el nivel ', BB, ` de las ${q.N} máquinas juntas.`] },
             { tipo: 'datos', texto: `Cada máquina sola se oye con ${q.b} dB.` },

@@ -20,7 +20,7 @@ test('las cuentas de los 90 ejemplos, rehechas con sus fórmulas', () => {
     1: [(3.5 - 0.5) / 1.5, 4.5 / 3, 'Nada', 'transversal', 'longitudinal', (2.8 - 0.4) / 0.6, 4 * 3, 1500 / 5000, 4.5 / (3 / 2), 2.4 / 0.8,
       'VVF', '1,5 s', 'I y III', 1020 / 340 - 1020 / 5100, 'casi nada'],
     2: [2 * 1.5, 1 / 0.5, 5 / 2, 343 / 440, 'v no cambia', 12 / 4, 2 * 0.6 * 5, 8 / 4 * 1.5, 4 * 30 / 60, 1500 / 500,
-      '5 m', '0,51 m', 343 / 220, 340 / (1 / 0.002), 'baja a la mitad'],
+      '5 m', '0,51 m', 343 / 220, 340 / (1 / 0.002), 1.2 * 2 / 3],
     3: [2 * Math.PI / (2 * Math.PI), 6 / 2, 6 / 2, 8 / 4, 0.03 * 100, '0,04 · sen(4π · x − 20π · t)', 2 / 0.4, 4 / 1 * 2.5, 0.02 * 100, 2 / 0.5,
       10 / 1, 0.8 / 0.2, '0,05 · sen(2π · x − 4π · t)', 1 / 2 * 6, 0.05 * 40],
     4: [r(64 / 0.01), 0.04 / 2, r(4 * 10 / 0.1), 10 / 50, 'no cambia', r(100 / (0.005 / 0.5)), 0.005 * 120 ** 2, 30 * r(4), 3 / r(36 / 0.01) + 3 / r(36 / 0.04), 40 / 20 / 20 * r(80 / 0.05) / 2,
@@ -56,8 +56,8 @@ test('nivel 3: al menos cuatro alternativas, la correcta escrita en la lista y l
   }
 });
 
-test('un color por magnitud: v e I naranja, λ y β violeta, f carmín; y, A, L y r turquesa', () => {
-  const COLOR = { v: 'o', λ: 'f', f: 'h', y: 'i', A: 'i', L: 'i', r: 'i', I: 'o', β: 'f' };
+test('un color por magnitud: v e I naranja, λ y β violeta, f carmín; y, A y r turquesa; L en tinta', () => {
+  const COLOR = { v: 'o', λ: 'f', f: 'h', y: 'i', A: 'i', r: 'i', I: 'o', β: 'f' };  // L en tinta (auditoría, 23 dic): no comparte el turquesa de y
   const vistos = {};
   const juntar = x => {
     if (Array.isArray(x)) return x.forEach(juntar);
@@ -100,4 +100,60 @@ test('el laboratorio se conserva: la mesa 3D «Cinco ondas» primera y sus mesas
   const ids = new Set(def.ideas.map(i => i.id));
   for (const [mesa, ideas] of Object.entries(def.laboratorioIdeas)) for (const i of ideas) assert.ok(ids.has(i), `${mesa}: ${i}`);
   assert.deepEqual(def.ideas.map(i => i.id), ['la-cresta-avanza', 'lambda-y-frecuencia', 'funcion-de-onda', 'rapidez-cuerda', 'ondas-estacionarias', 'intensidad-decibeles']);
+});
+
+// Auditoría (23 dic): el dibujo sale de los datos del caso. Con la versión anterior fallaban «Así se resuelve» de las
+// ideas 2 y 3 (λ fija de 0,5 m y de 1 m), los ejemplos 3, 7 y 8 de la idea 2 y el riel de 1,5 km con regla de 0 a 1,4 m.
+const crestas = (pts, de = -Infinity, a = Infinity) => pts.filter((p, i) => i > 0 && i < pts.length - 1 && p[0] > de && p[0] < a
+  && p[1] > 0 && p[1] >= pts[i - 1][1] && p[1] > pts[i + 1][1]).map(p => p[0]);
+const separacion = xs => { const d = xs.slice(1).map((x, i) => x - xs[i]); return d.reduce((s, x) => s + x, 0) / d.length; };
+const num = t => Number(String(t).replace(/\s/g, '').replace(',', '.'));
+const figuraDe = q => q.dibujo || q.figura;
+
+test('los dibujos van a la escala de sus datos: llaves con medida, λ de la soga y razón de dos medios', () => {
+  const casos = [];
+  for (const idea of def.ideas) {
+    idea.ejemplos.forEach((e, k) => casos.push([`${idea.id} ejemplo ${k + 1}`, e, e.enunciado]));
+    for (let s = 0; s < 200; s++) { const q = idea.resuelve.generar(s); casos.push([`${idea.id} resuelve ${s}`, q, q.enunciado]); }
+  }
+  let llaves = 0, medios = 0, sogas = 0;
+  for (const [donde, q, enun] of casos) {
+    const fig = figuraDe(q), d = fig && fig.pieza === 'fis-cuerda' ? fig.datos : null;
+    if (!d || d.escena !== 'soga') continue;
+    const texto = plano(enun);
+    // Con regla, cada llave que dice una medida («0,6 m», «λ = 30 cm») mide eso en la escala del dibujo.
+    if (d.regla) for (const l of d.llaves || []) {
+      const m = /([\d,]+)\s*(cm|m)$/.exec(l.texto || '');
+      if (!m) continue;
+      llaves++;
+      assert.ok(Math.abs(Math.abs(l.a - l.de) - num(m[1]) / (m[2] === 'cm' ? 100 : 1)) < 1e-6, `${donde}: la llave «${l.texto}» mide ${Math.abs(l.a - l.de)} m`);
+    }
+    // Una medida en km no lleva regla en metros más corta.
+    if (/\d\s*km/.test(texto) && d.regla) assert.ok((d.largo || 4) >= 100, `${donde}: regla de ${d.largo} m para una distancia en km`);
+    // Las crestas de la soga quedan a la λ de los datos.
+    const pts = d.perfil || (d.perfiles && d.perfiles[0].puntos);
+    let lam = null, m;
+    if ((m = /crestas quedan a ([\d,]+) cm/.exec(texto))) lam = num(m[1]) / 100;
+    else if ((m = /sen\(([\d,]*)π · x/.exec(texto))) lam = 2 / (m[1] ? num(m[1]) : 1);
+    else if ((m = /sen\(([\d,]+) · x/.exec(texto))) lam = 2 * Math.PI / num(m[1]);
+    if (lam && pts && lam * 2 <= (d.largo || 4)) sogas++;
+    if (lam && pts && lam * 2 <= (d.largo || 4)) assert.ok(Math.abs(separacion(crestas(pts)) - lam) < 0.03 * lam + 0.02, `${donde}: crestas a ${separacion(crestas(pts))} m y λ = ${lam} m`);
+    // Dos medios: la razón λ₂/λ₁ del dibujo es la de las rapideces.
+    if (d.union !== undefined && (m = /donde va a ([\d,]+) m\/s\. Pasa .*, donde va a ([\d,]+) m\/s/.exec(texto))) {
+      medios++;
+      const r1 = separacion(crestas(pts, 0, d.union)), c2 = crestas(pts, d.union, d.largo || 4);
+      const r2 = c2.length >= 2 ? separacion(c2) : d.escala.l2;
+      assert.ok(Math.abs(r2 / r1 - num(m[2]) / num(m[1])) < 0.05 * num(m[2]) / num(m[1]), `${donde}: λ₂/λ₁ dibujada ${r2 / r1}`);
+    }
+  }
+  assert.ok(llaves >= 5 && medios >= 20 && sogas >= 100, `pocos dibujos revisados: ${llaves} llaves, ${medios} de dos medios, ${sogas} sogas`);
+});
+
+test('ejemplos de la idea 2 con su λ dibujada: 2,5 m, 1,2 m (cresta a valle 0,6 m) y 2 m (cinco crestas en 8 m)', () => {
+  const ej = def.ideas[1].ejemplos;
+  const lamDe = e => separacion(crestas(e.figura.datos.perfil));
+  assert.ok(Math.abs(lamDe(ej[2]) - 2.5) < 0.05, `ejemplo 3: ${lamDe(ej[2])}`);
+  assert.ok(Math.abs(lamDe(ej[6]) - 1.2) < 0.05, `ejemplo 7: ${lamDe(ej[6])}`);
+  assert.ok(Math.abs(lamDe(ej[7]) - 2) < 0.05, `ejemplo 8: ${lamDe(ej[7])}`);
+  assert.equal(crestas(ej[7].figura.datos.perfil).length, 5);
 });
