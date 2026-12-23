@@ -234,3 +234,52 @@ test('ningún ítem de la prueba del curso aparece con sus números', () => {
     assert.ok(!Object.keys(pd).every(k => d[k] === pd[k]), `aparece el ítem ${p}`);
   }
 });
+
+// ---------- Auditoría de la etapa 18 (23 dic 2026): lo que el auditor encontró, con su prueba ----------
+const idea = id => def.ideas.find(i => i.id === id);
+
+test('auditoría: la figura de la Predice del caso ambiguo no muestra los dos cortes', () => {
+  const d = idea('caso-ambiguo').predice.dibujo.datos, rot = d.puntos.map(p => p.rotulo);
+  assert.ok(!rot.some(r => /[₁₂]/.test(r)), `la figura rotula ${rot.join(', ')}: ya dice que hay dos triángulos`);
+  assert.equal(d.arcos.length, 1, 'solo el arco del ángulo A: sin el arco del compás');
+  assert.ok(!/dos triángulos/.test(d.alt));
+  // Lo que se revela sí trae los dos.
+  assert.ok(idea('caso-ambiguo').predice.revelar.datos.puntos.some(p => p.rotulo === 'B₁'));
+});
+
+test('auditoría: en las figuras de rumbos ninguna letra nombra dos puntos, y el texto usa las de la figura', () => {
+  const letras = d => d.rotulos.map(r => r.texto).concat(d.puntos.map(p => p.rotulo));
+  const figs = [['Mira', idea('rumbos').mira.datos, idea('rumbos').mira.pasos.map(p => plano(p.texto) + ' ' + plano(p.ecuacion)).join(' ')]];
+  for (let s = 0; s < 16; s++) { const r = idea('rumbos').resuelve.generar(s); figs.push([`resuelve ${s}`, r.dibujo.datos, plano(r.enunciado) + ' ' + r.pasos.map(p => plano(p.texto) + ' ' + plano(p.ecuacion || '')).join(' ')]); }
+  for (const [donde, d, texto] of figs) {
+    const ls = letras(d);
+    assert.equal(new Set(ls).size, ls.length, `${donde}: letras repetidas en la figura: ${ls.join(' ')}`);
+    assert.ok(!/POQ|puerto O\b|\bOP\b|\bOQ\b/.test(texto), `${donde}: el texto nombra un punto O que la figura no tiene`);
+    assert.match(texto, /APB/, donde);
+  }
+});
+
+test('auditoría: ni el glosario ni la mesa de cosenos adelantan una Predice', () => {
+  const g = def.glosario.find(x => /suplementarios/.test(x.termino));
+  assert.ok(g && !g.ejemplos.some(e => /143/.test(e)), 'el glosario no da el suplemento de 37° (Predice de la idea 2)');
+  // Predice de la idea 3: b = 3, c = 5, A = 120° da a = 7. La mesa «cosenos-libre» no debe poder armarlo.
+  const m = def.laboratorio.find(x => x.id === 'cosenos-libre'), c = Object.fromEntries(m.controles.map(k => [k.id, k]));
+  const cabe = (k, v) => v >= k.min && v <= k.max;
+  assert.ok(!((cabe(c.b, 3) && cabe(c.c, 5)) || (cabe(c.b, 5) && cabe(c.c, 3))), 'la mesa deja poner 3 y 5 con 120°');
+});
+
+test('auditoría: una raíz entera se escribe con «=», y los ejemplos no usan «ceviana» (es de Áreas)', () => {
+  for (let s = 0; s < 32; s++) {
+    const t = idea('ley-de-cosenos').resuelve.generar(s).pasos.map(p => plano(p.texto)).join(' ');
+    for (const [, n] of t.matchAll(/√(\d+) ≈/g)) assert.ok(!Number.isInteger(Math.sqrt(+n)), `semilla ${s}: √${n} es entera y va con «≈»`);
+  }
+  for (const i of def.ideas) for (const e of i.ejemplos) assert.ok(!/ceviana/i.test(e.titulo + ' ' + plano(e.enunciado)), `${i.id}: «${e.titulo}»`);
+});
+
+test('auditoría: «Ahora tú» del caso ambiguo no llama «no rectángulo» a un triángulo rectángulo en C', () => {
+  for (let s = 0; s < 1500; s++) {
+    const p = idea('caso-ambiguo').ahoraTu.generar(s), m = /A = (\d+)°, b = (\d+) y a = ([\d,]+)\. ¿Cuántos/.exec(plano(p.pregunta));
+    if (!m || +m[1] > 90 || plano(p.opciones.find(o => o.correcta).texto) !== 'Uno, no rectángulo') continue;
+    assert.ok(Math.abs(+m[3].replace(',', '.') * C(+m[1]) - +m[2] * S(+m[1])) > 1e-9, `semilla ${s}: ${m[0]} es rectángulo en C`);
+  }
+});
