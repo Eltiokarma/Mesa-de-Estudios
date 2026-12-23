@@ -258,24 +258,25 @@
       voz: 'Primero: ¿qué elementos distintos tiene?',
       dibujo: feria({ escena: 'tombola', titulo: 'A = {x ∈ ℕ / 2 < x ≤ 5}', columnas: 8, bolillas: rango(1, 8).map(x => Object.assign({ t: String(x) }, x > 2 && x <= 5 ? { color: 'o' } : { tenue: true })), nota: ['n(A) = 3'] }),
     },
-    // En el mundo (docs/teoria.md, 4k): oyentes mensuales frente a reproducciones. Fuente: Spotify for Artists, «Monthly
-    // listeners» (ayuda para artistas): personas distintas que escucharon en un período de 28 días. Por verificar a mano.
+    // En el mundo (docs/teoria.md, 4k): vistas frente a visitantes únicos. Fuente leída (23 dic): GitHub Docs, «Viewing
+    // traffic to a repository» (repositorio github/docs): el tráfico muestra los visitantes de los últimos 14 días, y el
+    // contenido se ordena por «views» y «unique visitors». Qué cuenta cada número es el sentido corriente de esos nombres.
     mundo: {
-      hecho: 'Oyentes que se cuentan una sola vez',
+      hecho: 'Visitantes que se cuentan una sola vez',
       parrafos: [
-        'En Spotify, cada artista ve dos números que parecen iguales pero miden cosas distintas. Las reproducciones suman uno cada vez que alguien escucha una de sus canciones.',
-        'Los oyentes mensuales cuentan a las personas distintas que lo escucharon durante los últimos 28 días. Una persona que escucha la misma canción diez veces suma diez reproducciones, pero un solo oyente.',
+        'GitHub es un sitio donde se guardan proyectos de programación. A quien administra un proyecto le muestra las visitas de los últimos 14 días con dos números que miden cosas distintas: las vistas y los visitantes únicos.',
+        'Las vistas suman uno cada vez que alguien abre una página del proyecto. Los visitantes únicos cuentan personas: quien abre la página diez veces suma diez vistas, pero es un solo visitante.',
       ],
       pregunta: {
-        texto: 'Esta semana, Ana escuchó una canción 4 veces, Beto 2 veces y Ceci 1 vez. ¿Cuántos oyentes suma la canción con ellos?',
+        texto: 'En 14 días, Ana abrió la página de un proyecto 4 veces, Beto 2 veces y Ceci 1 vez. ¿Cuántos visitantes únicos suma el proyecto con ellos?',
         opciones: [
-          { id: 'c', texto: '3 oyentes', correcta: true },
-          { id: 'rep', texto: '7 oyentes', error: 'CJ-04', siFuera: 'Bien sumar lo que escuchó cada uno. Pero eso cuenta reproducciones: 4 + 2 + 1 = 7. Cada persona es un solo oyente.' },
-          { id: 'una', texto: '1 oyente', error: 'CJX-SOLO-UNA', siFuera: 'Es cierto que solo Ceci la escuchó una vez. Pero Ana y Beto también la escucharon: los tres son oyentes.' },
+          { id: 'c', texto: '3 visitantes', correcta: true },
+          { id: 'rep', texto: '7 visitantes', error: 'CJ-04', siFuera: 'Bien sumar lo que abrió cada uno. Pero eso cuenta vistas: 4 + 2 + 1 = 7. Cada persona es un solo visitante.' },
+          { id: 'una', texto: '1 visitante', error: 'CJX-SOLO-UNA', siFuera: 'Es cierto que solo Ceci la abrió una vez. Pero Ana y Beto también la abrieron: los tres son visitantes.' },
         ],
-        porque: 'Los oyentes son los elementos de un conjunto: cada persona cuenta una vez, aunque escuche muchas veces. Las reproducciones cuentan cada escucha.',
+        porque: 'Los visitantes únicos son los elementos de un conjunto: cada persona cuenta una vez, aunque entre muchas veces. Las vistas cuentan cada entrada.',
       },
-      fuente: 'Spotify for Artists, «Monthly listeners» (centro de ayuda para artistas).',
+      fuente: 'GitHub Docs, «Viewing traffic to a repository» (repositorio github/docs).',
     },
     ejemplos: null,
     resuelve: resuelveDe('pertenencia', FE),
@@ -669,24 +670,25 @@
       voz: 'Ubica primero la zona en el diagrama.',
       dibujo: venn({ A: 'A − B', AB: 'A ∩ B', B: 'B − A', '': '(A ∪ B)′' }),
     },
-    // En el mundo: los grupos sanguíneos ABO. Fuente: L. Dean, Blood Groups and Red Cell Antigens, NCBI (2005), cap. 5:
-    // el grupo depende de dos antígenos, A y B; AB tiene los dos y O ninguno.
+    // En el mundo: de dónde sale el diagrama. Fuentes leídas (23 dic): O'Connor y Robertson, «John Venn», MacTutor
+    // (matemático y lógico inglés, conocido por los diagramas que muestran uniones e intersecciones; Symbolic Logic, 1881);
+    // Stanford Encyclopedia of Philosophy, «Diagrams» (Venn sombrea las zonas que quiere declarar vacías).
     mundo: {
-      hecho: 'Los grupos de sangre son zonas de un diagrama',
+      hecho: 'El diagrama tiene apellido',
       parrafos: [
-        'Los glóbulos rojos de cada persona pueden llevar en su superficie una marca llamada antígeno A, otra llamada antígeno B, las dos o ninguna, y de esas marcas depende su grupo sanguíneo.',
-        'Quien tiene solo la marca A es del grupo A, y quien tiene solo la B es del grupo B. Quien tiene las dos es del grupo AB, y quien no tiene ninguna es del grupo O.',
+        'Los aros de esta idea se llaman diagramas de Venn por John Venn, un matemático y lógico inglés. Venn publicó su libro Symbolic Logic en 1881, y hoy se lo recuerda sobre todo por esa manera de dibujar los conjuntos con sus uniones e intersecciones.',
+        'En sus diagramas, los aros siempre se cruzan, aunque alguna zona no tenga elementos. Para decir que una zona estaba vacía, Venn no la borraba: la sombreaba.',
       ],
       pregunta: {
-        texto: 'Si A es el conjunto de personas con el antígeno A y B el de las que tienen el antígeno B, ¿qué conjunto forman las personas del grupo O?',
+        texto: 'En un diagrama de Venn de A y B se sombrea, por vacía, la zona de A que queda fuera de B. ¿Qué conjunto quedó sin elementos?',
         opciones: [
-          { id: 'c', texto: '(A ∪ B)′, el complemento de la unión', correcta: true },
-          { id: 'int', texto: 'A ∩ B, la intersección', error: 'CJ-16', siFuera: 'Bien usar los dos conjuntos. Pero A ∩ B son los que tienen las dos marcas: ese es el grupo AB.' },
-          { id: 'vac', texto: '∅, el conjunto vacío', error: 'CJ-08', siFuera: 'Bien ver que no tienen ninguna marca. Pero sí existen personas así: su conjunto no está vacío, está fuera de los dos aros.' },
+          { id: 'c', texto: 'A − B, la diferencia', correcta: true },
+          { id: 'int', texto: 'A ∩ B, la intersección', error: 'CJ-16', siFuera: 'Bien mirar dentro del aro A. Pero A ∩ B es la zona del medio, dentro de los dos aros: la sombreada está fuera de B.' },
+          { id: 'vac', texto: 'A, el conjunto completo', error: 'CJ-08', siFuera: 'Bien ver que la zona es de A. Pero solo se sombreó la parte de A que está fuera de B: la del medio puede tener elementos.' },
         ],
-        porque: 'El grupo O no tiene ninguna de las dos marcas: está en U, pero fuera de A y fuera de B. Esa zona es el complemento de A ∪ B.',
+        porque: 'La zona de A que está fuera de B reúne los elementos de A que no están en B: es A − B. Si está vacía, todo A queda dentro de B.',
       },
-      fuente: 'L. Dean, Blood Groups and Red Cell Antigens, NCBI (2005), capítulo 5: «The ABO blood group».',
+      fuente: 'O’Connor y Robertson, «John Venn», MacTutor; Stanford Encyclopedia of Philosophy, «Diagrams».',
     },
     ejemplos: null,
     resuelve: resuelveDe('operaciones', VE),
@@ -866,24 +868,25 @@
       dibujo: { pieza: TA, datos: { columnas: [{ t: '' }, { t: 'vóley', color: 'i' }, { t: 'no vóley' }, { t: 'total' }], cabeza: true,
         filas: [[{ t: 'fútbol', color: 'o' }, '5', '15', '20'], ['no fútbol', '12', '0', '12'], ['total', '17', '15', '32']] }, estado: {} },
     },
-    // En el mundo: las personas que usan cada día alguna aplicación de Meta. Fuente: Meta, informes trimestrales de
-    // resultados, «Family daily active people (DAP)»: más de 3000 millones de personas en 2024, contadas una vez.
+    // En el mundo: quién fue Carroll. Fuentes leídas (23 dic): O'Connor y Robertson, «Charles Dodgson», MacTutor (profesor
+    // de matemática, seudónimo Lewis Carroll, Alicia en 1865, The Game of Logic); Stanford Encyclopedia of Philosophy,
+    // «Diagrams» (diagramas cuadrados; el complemento de un conjunto es una región del dibujo y no el fondo).
     mundo: {
-      hecho: 'Personas que se cuentan una sola vez',
+      hecho: 'El diagrama del autor de Alicia',
       parrafos: [
-        'Meta informa cada trimestre cuántas personas usan al día al menos una de sus aplicaciones: Facebook, Instagram, WhatsApp o Messenger. En 2024 esa cifra estuvo por encima de los 3000 millones de personas.',
-        'Una persona que usa tres de esas aplicaciones cuenta una sola vez en esa cifra. Por eso es menor que la suma de los usuarios de cada aplicación por separado.',
+        'Charles Dodgson fue profesor de matemática, pero se lo conoce por su seudónimo, Lewis Carroll, y por su libro Alicia en el país de las maravillas, de 1865. También escribió libros de lógica, como El juego de la lógica.',
+        'Sus diagramas son cuadrados partidos en casillas y, a diferencia de los aros de Venn, en ellos lo que no pertenece a un conjunto tiene su propia casilla, en vez de quedar como el fondo del dibujo.',
       ],
       pregunta: {
-        texto: 'En un pueblo, 900 personas usan WhatsApp, 400 usan Facebook y 300 usan las dos. ¿Cuántas usan al menos una de las dos?',
+        texto: 'En un diagrama de Carroll de 40 alumnos, la fila «fútbol» suma 22, la columna «vóley» suma 15 y la casilla «fútbol y vóley» tiene 7. ¿Cuántos hay en la casilla «no fútbol y no vóley»?',
         opciones: [
-          { id: 'c', texto: '1000', correcta: true },
-          { id: 'suma', texto: '1300', error: 'CJ-09', siFuera: 'Bien sumar las dos aplicaciones. Pero las 300 que usan las dos quedaron contadas dos veces: 900 + 400 = 1300.' },
-          { id: 'doble', texto: '700', error: 'CJ-07', siFuera: 'Bien quitar a las que usan las dos. Pero se restan una vez, no dos: también usan al menos una.' },
+          { id: 'c', texto: '10', correcta: true },
+          { id: 'suma', texto: '3', error: 'CJ-09', siFuera: 'Bien quitar a los de fútbol y a los de vóley. Pero los 7 que juegan los dos se quitaron dos veces: 40 − 22 − 15 = 3.' },
+          { id: 'fila', texto: '18', error: 'CJX-SOLO-OTRO', siFuera: 'Bien quitar a los de fútbol. Pero 40 − 22 = 18 son todos los de la fila «no fútbol», y 8 de ellos juegan vóley.' },
         ],
-        porque: 'Se suman los dos grupos y se resta una vez a quienes están en los dos: 900 + 400 − 300 = 1000.',
+        porque: 'La fila «no fútbol» suma 40 − 22 = 18. Su casilla «vóley» tiene 15 − 7 = 8, así que en la otra quedan 18 − 8 = 10.',
       },
-      fuente: 'Meta Platforms, informes trimestrales de resultados de 2024: «Family daily active people (DAP)».',
+      fuente: 'O’Connor y Robertson, «Charles Dodgson», MacTutor; Stanford Encyclopedia of Philosophy, «Diagrams».',
     },
     ejemplos: null,
     resuelve: resuelveDe('conteo', VE),
@@ -1060,24 +1063,25 @@
       // las restas escritas: «7 − 3» no cabe en su región y pisaba los aros.
       dibujo: venn3({ AB: '5', AC: '4', BC: '2', ABC: '3' }),
     },
-    // En el mundo: la mezcla de luces de colores. Fuente: R. W. G. Hunt, The Reproduction of Colour (6.ª ed., Wiley,
-    // 2004), cap. 1: rojo + verde da amarillo, verde + azul da cian, rojo + azul da magenta y los tres dan blanco.
+    // En el mundo: los colores de una página web. Fuente leída (23 dic): W3C, CSS Color Module Level 4 (repositorio
+    // w3c/csswg-drafts): un color se da con sus componentes rojo, verde y azul, de 0 a 255; en la tabla de colores con
+    // nombre, yellow es 255 255 0, cyan 0 255 255, magenta 255 0 255 y white 255 255 255.
     mundo: {
-      hecho: 'Tres luces que se cruzan',
+      hecho: 'Tres luces en cada color de la pantalla',
       parrafos: [
-        'En un teatro se apuntan a la pared tres reflectores, uno rojo, uno verde y uno azul, y sus círculos de luz se cruzan en parte. En cada zona donde se cruzan, las luces de colores se suman.',
-        'Donde caen el rojo y el verde se ve amarillo, el verde con el azul da cian, y el rojo con el azul da magenta. En el centro, donde caen los tres, la pared se ve blanca.',
+        'En una página web, cada color se escribe con tres números de 0 a 255: cuánta luz roja, cuánta verde y cuánta azul lleva; con 0, esa luz está apagada.',
+        'En la lista oficial de colores de la web, el amarillo es (255; 255; 0): rojo y verde encendidos, azul apagado. El cian es (0; 255; 255) y el blanco, (255; 255; 255), con las tres luces.',
       ],
       pregunta: {
-        texto: 'Con R, V y Z los círculos rojo, verde y azul, ¿qué zona se ve magenta?',
+        texto: 'R, V y Z son los conjuntos de colores que encienden la luz roja, la verde y la azul. ¿En qué región está el magenta, (255; 0; 255)?',
         opciones: [
           { id: 'c', texto: 'R ∩ Z, sin V: solo rojo y azul', correcta: true },
-          { id: 'con', texto: 'R ∩ Z, con el centro incluido', error: 'CJ-10', siFuera: 'Bien cruzar el rojo con el azul. Pero R ∩ Z también tiene el centro, donde cae el verde y la pared se ve blanca.' },
-          { id: 'uni', texto: 'R ∪ Z, todo lo rojo o azul', error: 'CJ-16', siFuera: 'Bien usar el rojo y el azul. Pero donde cae solo uno de los dos se ve rojo o azul, no magenta.' },
+          { id: 'con', texto: 'R ∩ Z ∩ V, el centro', error: 'CJ-10', siFuera: 'Bien cruzar el rojo con el azul. Pero en el centro también está encendida la verde, y el magenta la tiene en 0: ahí está el blanco.' },
+          { id: 'uni', texto: 'Solo en R: fuera de V y de Z', error: 'CJ-16', siFuera: 'Bien ver que enciende la roja. Pero también enciende la azul: no está en la región de solo R.' },
         ],
-        porque: 'El magenta aparece donde caen el rojo y el azul, pero no el verde: es la región de solo esos dos, como «exactamente dos».',
+        porque: 'El magenta enciende la roja y la azul, pero no la verde: está en la región de solo esos dos, como en «exactamente dos».',
       },
-      fuente: 'R. W. G. Hunt, The Reproduction of Colour, 6.ª ed., Wiley (2004), capítulo 1.',
+      fuente: 'W3C, CSS Color Module Level 4, colores con nombre (repositorio w3c/csswg-drafts).',
     },
     ejemplos: null,
     resuelve: resuelveDe('tres-grupos', VE),
@@ -1254,16 +1258,17 @@
       condicion: 'A y B tienen una cantidad finita de elementos. También vale cuando A = B: A × A tiene n(A) · n(A) pares, y el orden sigue importando: (1; 2) ≠ (2; 1).',
       voz: 'Primero de A, después de B.',
     },
-    // En el mundo: el orden de las coordenadas. Fuente: IETF, RFC 7946, The GeoJSON Format (2016), sección 3.1.1: cada
-    // posición es [longitud, latitud], al revés del orden en que se suelen decir.
+    // En el mundo: el orden de las coordenadas. Fuente: IETF, RFC 7946, The GeoJSON Format (2016), sección 3.1.1. Texto
+    // leído (23 dic) en el borrador del grupo de trabajo (repositorio geojson/draft-geojson, «Position»): «The first two
+    // elements are longitude and latitude […] precisely in that order».
     mundo: {
-      hecho: 'Un mapa que puso el punto al revés',
+      hecho: 'Un formato de mapas con el orden fijo',
       parrafos: [
-        'Un punto de la Tierra se ubica con dos números: su latitud y su longitud. Mucha gente los dice en ese orden, pero el formato de mapas GeoJSON los guarda al revés: primero la longitud y después la latitud.',
-        'Lima está cerca de la latitud −12 y la longitud −77. Si alguien guarda el par en el orden equivocado, el mapa dibuja el punto en otro lugar del planeta, muy lejos del Perú.',
+        'Un punto de la Tierra se ubica con dos números: su latitud y su longitud. El formato de mapas GeoJSON fija el orden en que se guardan: primero la longitud y después la latitud, exactamente en ese orden.',
+        'Si alguien guarda el par en el otro orden, el primer número se toma como longitud y el punto queda dibujado en otro lugar del mapa.',
       ],
       pregunta: {
-        texto: 'En GeoJSON, el par (−77; −12) ubica Lima. ¿Qué pasa si se guarda como (−12; −77)?',
+        texto: 'En GeoJSON, el par (−77; −12) ubica una estación: longitud −77 y latitud −12. ¿Qué pasa si se guarda como (−12; −77)?',
         opciones: [
           { id: 'c', texto: 'Es otro punto: el orden de los números cambió', correcta: true },
           { id: 'igual', texto: 'Es el mismo punto: tiene los mismos números', error: 'CJ-14', siFuera: 'Es cierto que usa los mismos dos números. Pero un par tiene orden: el primer lugar es la longitud, y cambiarlo mueve el punto.' },
@@ -1271,7 +1276,7 @@
         ],
         porque: 'Dos pares son iguales solo si coinciden lugar por lugar. (−12; −77) tiene otra longitud y otra latitud: es otro punto del mapa.',
       },
-      fuente: 'IETF, RFC 7946, «The GeoJSON Format» (2016), sección 3.1.1.',
+      fuente: 'IETF, RFC 7946, «The GeoJSON Format» (2016), sección 3.1.1 (leída en el borrador, repositorio geojson/draft-geojson).',
     },
     ejemplos: null,
     resuelve: resuelveDe('cartesiano', TA),

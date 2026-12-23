@@ -189,3 +189,28 @@ test('Conjuntos: la mesa 3D escribe con «;» y cada reto se cumple con su testi
   for (const v of Teoria.grilla(m.controles)) assert.doesNotMatch(textoDe(m.lectura(Object.assign({}, base, v))), /\([^)]*,[^)]*\)|\{[^}]*,[^}]*\}/);
   assert.match(m.invitaciones[2].texto, /\(3; x; calle\)/);
 });
+
+test('Conjuntos: cada «En el mundo» cita una fuente leída, y su pregunta tiene una sola correcta con las cuentas bien', () => {
+  // Regla de Gerson (23 dic): un dato sin fuente se quita. Salieron Spotify, Dean (NCBI), Meta y Hunt, que no se pudieron
+  // leer; quedan fuentes abiertas y leídas: GitHub (docs, OpenSesame, W3C, borrador de GeoJSON), MacTutor y la SEP.
+  const leidas = /GitHub Docs|samy\.pl\/opensesame|MacTutor|Stanford Encyclopedia|w3c\/csswg-drafts|geojson\/draft-geojson/;
+  for (const i of def.ideas) {
+    assert.match(i.mundo.fuente, leidas, `${i.id}: ${i.mundo.fuente}`);
+    assert.doesNotMatch(textoDe([i.mundo.hecho, i.mundo.parrafos, i.mundo.fuente].flat().join(' ')), /Spotify|Meta |NCBI|Hunt|Lima/);
+    assert.equal(i.mundo.pregunta.opciones.filter(o => o.correcta).length, 1, i.id);
+  }
+  const op = (id, k) => idea(id).mundo.pregunta.opciones.find(o => o.id === k).texto;
+  assert.equal(op('pertenencia', 'c'), `${new Set(['Ana', 'Beto', 'Ceci']).size} visitantes`);
+  assert.equal(op('pertenencia', 'rep'), `${4 + 2 + 1} visitantes`);
+  assert.equal(op('potencia', 'c'), String(2 ** 10));
+  // Carroll: 40 alumnos, fútbol 22, vóley 15, los dos 7.
+  const [u, f, v, x] = [40, 22, 15, 7];
+  assert.equal(op('conteo', 'c'), String(u - (f + v - x)));
+  assert.equal(op('conteo', 'suma'), String(u - f - v));
+  assert.equal(op('conteo', 'fila'), String(u - f));
+  assert.match(idea('conteo').mundo.pregunta.opciones.find(o => o.id === 'fila').siFuera, new RegExp(`${v - x} de ellos`));
+  // Venn: la zona de A fuera de B es A − B. Colores: magenta (255; 0; 255) está en R y en Z, y no en V.
+  assert.match(op('operaciones', 'c'), /^A − B/);
+  const magenta = [255, 0, 255], en = magenta.map(n => n > 0);
+  assert.deepEqual(en, [true, false, true]); assert.match(op('tres-grupos', 'c'), /^R ∩ Z, sin V/);
+});
