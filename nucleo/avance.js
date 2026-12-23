@@ -200,6 +200,8 @@
     },
     // Etapa 18 (23 dic 2026): ocho unidades más. Cada regla dice qué conserva. Donde el id de la idea es también el de
     // una mesa propia (deícticos y emisor-destinatario), la regla mira la mesa del caso: solo toca `juego-<idea>`.
+    // Dos entradas son de mesas propias que redujeron sus controles con el mismo id (`lineas-sueltas` y `cosenos-libre`):
+    // la búsqueda es por el id de la mesa del caso, así que valen igual.
     'algebra.numeros-reales': {
       // El factor c es hoy k (de −2 a 2: un −3 queda en −2, con el mismo signo y el mismo orden); no se sumaba nada: m = 0.
       orden: v => (v.k !== undefined ? null : { a: enPaso(v.a, -4, 4, 1, -2), b: enPaso(v.b, -4, 4, 1, 3), k: enPaso(v.c, -2, 2, 1, 2), m: 0 }),
@@ -228,6 +230,12 @@
       'deslizar-lados': v => (v.ver !== undefined ? null : { n: enPaso(v.n, 1, 6, 1, 2), ver: 'no' }),
       // El mismo listón de 12 cm; con 5 arcos el diámetro no era exacto y ya no se ofrece: pasa a 6.
       'arcos-que-suman': v => ([1, 2, 3, 4, 6].includes(v.n) ? null : { n: v.n >= 5 ? 6 : 2 }),
+      // Mesa propia (no es un juego): las puntas ya no llegan a C. La punta que estaba en C pasa a B, el punto más cercano; si
+      // la línea salía de B, pasa a D (el otro vecino de C) para que la línea no desaparezca. Una línea de C a C no existía:
+      // sigue sin existir. La casa de hoy tiene además una diagonal menos (A–C), así que los impares pueden leerse distinto.
+      'lineas-sueltas': v => { if (![v.a1, v.b1, v.a2, v.b2].includes('c')) return null;
+        const punta = (x, otra) => (x !== 'c' ? (['a', 'b', 'd', 'e'].includes(x) ? x : 'a') : otra === 'b' ? 'd' : 'b');
+        return { a1: punta(v.a1, v.b1), b1: punta(v.b1, v.a1), a2: punta(v.a2, v.b2), b2: punta(v.b2, v.a2) }; },
     },
     'trigonometria.triangulos-oblicuangulos': {
       // Los mismos ángulos A y B: el triángulo tiene la misma forma. El tamaño (R) ya no se elige.
@@ -236,6 +244,10 @@
       'caso-ambiguo': v => (v.a < 2 ? { a: 2 } : null),
       // La misma base de 6 con sus dos ángulos; A llega hoy hasta 50° y B empieza en 35°.
       'proyecciones-tangentes': v => { const w = { A: enPaso(v.A, 25, 50, 5, 40), B: enPaso(v.B, 35, 115, 5, 60) }; return w.A === v.A && w.B === v.B ? null : w; },
+      // Mesa propia (no es un juego): b y c empiezan hoy en 4. Con un lado menor, los dos se duplican si caben (el triángulo
+      // conserva su forma, con el mismo ángulo A); si no caben, el lado corto queda en 4.
+      'cosenos-libre': v => { if (!(v.b < 4 || v.c < 4)) return null; const doble = 2 * v.b <= 8 && 2 * v.c <= 8, k = doble ? 2 : 1;
+        return { A: enPaso(v.A, 10, 150, 5, 100), b: enPaso(k * v.b, 4, 8, 0.5, 4), c: enPaso(k * v.c, 4, 8, 0.5, 6) }; },
     },
     'fisica.ondas-mecanicas': {
       // La misma onda (la cresta va por 0,5 + 2t): el reloj pasa al paso de 0,05 s más cercano.

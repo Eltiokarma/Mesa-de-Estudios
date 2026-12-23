@@ -28,6 +28,13 @@ const SIN_REGLA = {
   'algebra.numeros-reales': { intervalos: { m: rango(-3, 4), op: ['∩', '∪'] } },   // se sumó A − B
   'trigonometria.triangulos-oblicuangulos': { 'ley-de-cosenos': { A: rango(30, 130, 10) } },   // A llega hoy a 150°
 };
+// Mesas propias del laboratorio que conservan su id y redujeron sus controles (las únicas dos de las ocho unidades,
+// comparadas mesa por mesa con main v340 el 23 dic). Todos los valores que daban antes.
+const PUNTAS_ANTES = ['a', 'b', 'c', 'd', 'e'];
+const MESAS = {
+  'razonamiento-matematico.trazos-y-perimetros': { 'lineas-sueltas': { a1: PUNTAS_ANTES, b1: PUNTAS_ANTES, a2: PUNTAS_ANTES, b2: PUNTAS_ANTES } },
+  'trigonometria.triangulos-oblicuangulos': { 'cosenos-libre': { A: rango(10, 150, 5), b: rango(2, 8, 0.5), c: rango(2, 8, 0.5) } },
+};
 const OTRAS = ['aritmetica.estadistica', 'algebra.exponenciales-y-logaritmos', 'aritmetica.analisis-combinatorio', 'geometria.geometria-analitica'];   // juegos-cambiados.test.js
 const combinar = o => Object.entries(o).reduce((l, [k, vs]) => l.flatMap(x => vs.map(v => Object.assign({}, x, { [k]: v }))), [{}]);
 const unidad = u => require(`../contenido/teoria/${u.replace('.', '/')}.js`);
@@ -44,7 +51,7 @@ const migrado = (u, mesa, valores) => { const est = { coleccion: [{ id: 'x', uni
 test('las reglas son las de la etapa 18 más las de antes, una por idea de VIEJOS', () => {
   assert.deepEqual(Object.keys(A.JUEGOS_CAMBIADOS).sort(), OTRAS.concat(Object.keys(VIEJOS)).sort());
   for (const [u, ideas] of Object.entries(VIEJOS)) {
-    assert.deepEqual(Object.keys(A.JUEGOS_CAMBIADOS[u]).sort(), Object.keys(ideas).sort(), u);
+    assert.deepEqual(Object.keys(A.JUEGOS_CAMBIADOS[u]).sort(), Object.keys(ideas).concat(Object.keys(MESAS[u] || {})).sort(), u);
     for (const id of Object.keys(ideas)) assert.ok(unidad(u).ideas.find(i => i.id === id).juega, `${u}/${id}: la idea sigue con su juego`);
   }
 });
@@ -198,4 +205,49 @@ test('cada regla conserva lo que dice: se lee lo mismo que antes, o lo más cerc
   assert.match(lee(AL, 'cevianas', { m: 4 }), /\{"d":3.5\}/);
   assert.match(lee(AL, 'cevianas', { m: 7 }), /\{"d":6\}/);
   assert.match(lee(AL, 'area-y-radios', { tri: 't2', rad: 'R' }), /\{"a":7,"b":8,"c":9\}/);
+});
+
+test('las dos mesas propias que redujeron sus controles: todo caso viejo queda dentro, se dibuja y conserva lo de antes', () => {
+  let n = 0, cambiados = 0;
+  for (const [u, mesas] of Object.entries(MESAS)) {
+    const def = unidad(u);
+    for (const [id, ctl] of Object.entries(mesas)) {
+      // Solo para estos dos ids la regla es de una mesa propia; no es el id de ninguna idea ni hay un juego con ese nombre.
+      const m = def.laboratorio.find(x => x.id === id);
+      assert.ok(m, `${u}/${id}`); assert.ok(!def.ideas.some(i => i.id === id || `juego-${i.id}` === id));
+      assert.deepEqual(Object.keys(ctl), m.controles.map(k => k.id));
+      for (const v of combinar(ctl)) {
+        const est = migrado(u, id, v), c = est.coleccion[0];
+        assert.equal(c.mesa, id); assert.equal(c.mesaAntes, undefined);
+        enControles(m.controles, c.valores, `${u}/${id}`);
+        assert.deepEqual(Object.keys(c.valores).sort(), m.controles.map(k => k.id).sort());
+        m.dibujo(c.valores); m.lectura(c.valores);
+        if (c.valoresAntes) { assert.deepEqual(c.valoresAntes, v); cambiados++; } else assert.deepEqual(c.valores, v);
+        assert.equal(c.nombre, 'mío');
+        const una = JSON.stringify(est.coleccion);
+        assert.equal(A.migrar(est), false, 'la segunda vez no hay cambio'); assert.equal(JSON.stringify(est.coleccion), una);
+        n++;
+      }
+      // Un caso de la mesa de hoy (toda su grilla) no se toca.
+      for (const valores of [T.inicio(m)].concat(T.grilla(m.controles))) {
+        const est = { coleccion: [{ id: 'x', unidad: u, mesa: id, valores: Object.assign({}, valores) }] }; A.migrar(est);
+        assert.deepEqual(est.coleccion[0], { id: 'x', unidad: u, mesa: id, valores }, `${u}/${id}`);
+      }
+    }
+  }
+  assert.equal(n, 625 + 29 * 13 * 13); assert.equal(cambiados, (625 - 256) + 29 * (169 - 81));
+});
+
+test('en esas mesas se conserva lo que se puede: la forma del triángulo, y la línea que llegaba a C', () => {
+  const OB = 'trigonometria.triangulos-oblicuangulos', TP = 'razonamiento-matematico.trazos-y-perimetros';
+  const de = (u, id, v) => migrado(u, id, v).coleccion[0].valores;
+  assert.deepEqual(de(OB, 'cosenos-libre', { A: 100, b: 2, c: 3 }), { A: 100, b: 4, c: 6 }, 'el doble: misma forma');
+  assert.deepEqual(de(OB, 'cosenos-libre', { A: 35, b: 4, c: 2.5 }), { A: 35, b: 8, c: 5 });
+  assert.deepEqual(de(OB, 'cosenos-libre', { A: 60, b: 3, c: 7 }), { A: 60, b: 4, c: 7 }, 'el doble no cabe: el lado corto queda en 4');
+  assert.deepEqual(de(OB, 'cosenos-libre', { A: 60, b: 4.5, c: 3.5 }), { A: 60, b: 4.5, c: 4 });
+  assert.deepEqual(de(TP, 'lineas-sueltas', { a1: 'c', b1: 'e', a2: 'a', b2: 'c' }), { a1: 'b', b1: 'e', a2: 'a', b2: 'b' }, 'C pasa a B, su vecino más cercano');
+  assert.deepEqual(de(TP, 'lineas-sueltas', { a1: 'b', b1: 'c', a2: 'c', b2: 'c' }), { a1: 'b', b1: 'd', a2: 'b', b2: 'b' }, 'B–C pasa a B–D; la línea que no existía sigue sin existir');
+  // Ninguna línea aparece ni desaparece.
+  const lineas = v => [[v.a1, v.b1], [v.a2, v.b2]].filter(([a, b]) => a !== b).length;
+  for (const v of combinar(MESAS[TP]['lineas-sueltas'])) assert.equal(lineas(de(TP, 'lineas-sueltas', v)), lineas(v), JSON.stringify(v));
 });
