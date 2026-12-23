@@ -1486,7 +1486,7 @@
           sol = { texto: `La fem es ${f(m.fem, 3)} V y la corriente, ${f(m.I, 3)} A:`, ecuacion: [`F = ${f(q.B)} · ${f(m.I, 3)} · ${f(q.L)} = `, neg(`${f(m.F, 3)} N`)] };
         } else {
           ds = [
-            { id: 'fuerza', valor: q.err[0], error: 'BA-F', siFuera: t => `Calcular la fuerza está bien, pero piden la potencia: falta multiplicar por la rapidez. La fuerza sola es ${t}.` },
+            { id: 'fuerza', valor: q.err[0], error: 'BA-F', siFuera: t => `Calcular la fuerza está bien, pero piden la potencia: falta multiplicar por la rapidez. Sin la rapidez sale ${t}.` },
             { id: 'fem-v', valor: q.err[1], error: 'BA-EV', siFuera: t => `Multiplicar por la rapidez está bien, pero va la fuerza, no la fem. Con la fem sale ${t}.` },
             { id: 'e2r', valor: q.err[2], error: 'BA-E2R', siFuera: t => `La fem está bien, pero en un circuito la potencia es ε² / R, no ε² por R. Multiplicando sale ${t}.` },
           ];
