@@ -243,7 +243,7 @@
       "potencial_visual": "bajo",
       "grado": 3,
       "requiere": ["razonamiento-verbal.tipologia-textual"],
-      "plantillas": ["textos-filosoficos-cientificos"],
+      "plantillas": ["textos-filosoficos-y-cientificos", "textos-filosoficos-cientificos"],
       "investigacion": "docs/investigacion/razonamiento-verbal-ideas-erroneas.md"
     },
     {
@@ -253,8 +253,8 @@
       "universidades": {"unmsm": {"temas": [2, 16, 17]}},
       "potencial_visual": "bajo",
       "grado": 3,
-      "requiere": ["razonamiento-verbal.tema-e-idea-principal"],
-      "plantillas": ["lectura-ingles"],
+      "requiere": ["razonamiento-verbal.tema-e-idea-principal", "razonamiento-verbal.sentido-contextual", "razonamiento-verbal.inferencias"],
+      "plantillas": ["ingles-por-idea", "lectura-ingles"],
       "investigacion": "docs/investigacion/razonamiento-verbal-ideas-erroneas.md"
     }
   ]

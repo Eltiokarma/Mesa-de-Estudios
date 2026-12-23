@@ -1,0 +1,20 @@
+{
+  "id": "ingles-por-idea",
+  "titulo": "Inglés por idea: la palabra en su oración, las palabras pequeñas, main idea, true o not stated, y lo que el texto sugiere",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-verbal.lectura-en-ingles"
+  ],
+  "temas": [
+    "Inglés básico",
+    "Idea principal (main idea)",
+    "Resumen (summary)",
+    "Lo que el texto dice y lo que no"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}
