@@ -60,3 +60,124 @@ fallas 0
 - Menores hechas: m1, m3, m9 y el título de m6.
 - Quedan: m2, m4, m5, m7 (etiquetas de error, afectan la medición), m8, m10 y las cifras de m6.
 - No hubo lector en frío, por el tope de gasto. Los dibujos cambiados se miraron en tema claro; el resto en oscuro lo miró el auditor.
+
+## Auditoría de las correcciones (23 dic)
+
+Auditor que no escribió ni la unidad ni las correcciones. Se revisó lo que cambió hasta `6596bfb`.
+
+**Veredicto: entra, con F1 corregida.** No hay errores de física ni de cuentas.
+
+**Rehecho aparte, todo bien**
+- Lectura con el valor mostrado: 33 kV → 37,6 pm; 0,56c → 1,207; 8,4 × 10¹⁴ Hz → 3,48 y 1,18 eV; 2 mW a 532 nm → 5,36 × 10¹⁵ por segundo, en 0,06 s 3,22 × 10¹⁴. En pantalla: 5256 K → 552 nm, 32 kV → 38,8 pm.
+- Ejemplos cambiados: 2,07 eV y 1,5 × 10¹⁵ Hz; 320 s; 10¹⁵ fotones; 483 nm y 2,57 eV, con sus cuatro distractores; 20 kV; 1,25 h.
+- «Ahora tú»: 200 semillas por idea, una sola correcta y sin opciones repetidas; nueve por idea leídas con su explicación.
+- 64 µs: la página del CERN Courier dice que la vida del muón en el anillo «was to be only 64 μs». Es valor de diseño. 64 / 2,2 = 29,1.
+- Etiquetas de error: las nuevas corresponden a su texto, salvo F2.
+- Celular, claro y oscuro: Juega, Predice, Mira, La regla y En el mundo de las seis ideas, y las siete tarjetas cambiadas en claro. Sin rótulos encimados ni textos cortados. El láser se lee como láser.
+
+**Fallas**
+- **F1 (media), relatividad, «En el mundo».** El título «Un anillo pensado para alargar la vida del muón» y «Se diseñó para que… su vida media fuera de 64» dan al anillo un propósito que la fuente no dice: era para medir muones, y la vida larga es consecuencia de su rapidez. Parche abajo.
+- **F2 (menor), etiquetas que faltaron.** Incertidumbre, «Ahora tú», «falta dividir entre la masa»: IN-DIRECTA → IN-SIN-MASA, como en la práctica. Fotones, «usas mW como si fueran W»: FT-EV → ES-UNIDAD.
+- **F3 (menor), «≈» en valores exactos.** «γ ≈ 1» con v = 0, «λmáx ≈ 500 nm» a 5800 K (Mira escribe «= 500 nm»), «λmín ≈ 62 pm» a 20 kV.
+- Aviso: `catalogo/pruebas/fisica.json` y `verificar.js` usan RE-OPINION para «marca lo mismo»; en la unidad eso ahora es RE-SIN-GAMMA. No afecta al alumno; conviene unificarlo cuando se rehaga la prueba.
+
+**Parche** (probado en una copia: la prueba de la unidad pasa, 11 de 11):
+
+```diff
+--- a/contenido/teoria/fisica/fisica-moderna.js	2026-12-23 14:41:25.338932387 +0000
++++ b/contenido/teoria/fisica/fisica-moderna.js	2026-12-23 14:41:25.385491520 +0000
+@@ -107,7 +107,7 @@
+     solucion: lineas.map(([texto, ecuacion]) => (ecuacion ? { texto, ecuacion } : { texto })), respuesta: [].concat(respuesta) }, extra);
+   const paso = (tipo, texto, ecuacion) => (ecuacion ? { tipo, texto, ecuacion } : { tipo, texto });
+ 
+-  const igR = x => (Math.abs(x * 100 - Math.round(x * 100)) < 1e-6 ? '=' : '≈');   // «=» solo si las dos cifras son exactas
++  const igR = (x, d = 2) => { const p = 10 ** d; return Math.abs(x * p - Math.round(x * p)) < 1e-6 ? '=' : '≈'; };   // «=» solo si las cifras que se ven son exactas
+ 
+   // ---------- Idea 1: el efecto fotoeléctrico ----------
+   const PHI = 2.3;
+@@ -434,7 +434,7 @@
+           opciones: opciones(n, [
+             { id: 'ev', valor: P * 1e-3 / (HC / lam), error: 'FT-EV', siFuera: t => `Salen ${t} si divides entre la energía en eV sin pasarla a joules.` },
+             { id: 'por', valor: P * 1e-3 * En, error: 'FT-SIN-F', siFuera: t => `Salen ${t} si multiplicas la potencia por la energía; se divide.` },
+-            { id: 'w', valor: P / En, error: 'FT-EV', siFuera: t => `Salen ${t} si usas mW como si fueran W: mil veces de más.` },
++            { id: 'w', valor: P / En, error: 'ES-UNIDAD', siFuera: t => `Salen ${t} si usas mW como si fueran W: mil veces de más.` },
+           ], x => `${cient(x)} por segundo`),
+           solucion: { texto: 'Potencia entre la energía de un fotón, en joules.', ecuacion: [N, ' ≈ ', frac(cientP(P * 1e-3), cientP(En)), ' ≈ ', ...cientP(n)] },
+         };
+@@ -451,7 +451,7 @@
+   const curvaT = (Tk, desde) => {
+     const lm = WIEN / Tk, pico = planck(lm, Tk), pts = [];
+     for (let k = 1; k <= 90; k++) { const l = k * 3000 / 90; pts.push([l, planck(l, Tk) / pico]); }
+-    return { curva: { puntos: pts, color: 'h', desde }, punto: { x: lm, y: 1, color: 'i', rotulo: `λmáx ≈ ${f(lm, 0)} nm`, guias: true, desde } };
++    return { curva: { puntos: pts, color: 'h', desde }, punto: { x: lm, y: 1, color: 'i', rotulo: `λmáx ${igR(lm, 0)} ${f(lm, 0)} nm`, guias: true, desde } };
+   };
+   const negro = (Tks, extra = {}) => {
+     const cs = Tks.map(t => curvaT(t));
+@@ -526,7 +526,7 @@
+       leyenda: [{ s: T, t: 'temperatura del cuerpo, en kelvin' }, { s: lmax, t: 'longitud de onda del pico' }, { s: 'λ', t: 'longitud de onda de la luz' }],
+       controles: [{ id: 'T', etiqueta: 'T', color: 'c-h', min: 3000, max: 7000, paso: 1000, inicio: 5000, unidad: 'K', decimales: 0, auto: { velocidad: 1000, modo: 'rebota' } }],
+       dibujo: val => ({ datos: negro([val.T]), estado: {} }),
+-      lectura: val => ['Con ', T, `\u00a0=\u00a0${f(val.T, 0)}\u00a0K, `, lmax, `\u00a0≈\u00a0${f(WIEN / val.T, 0)}\u00a0nm`],
++      lectura: val => ['Con ', T, `\u00a0=\u00a0${f(val.T, 0)}\u00a0K, `, lmax, `\u00a0${igR(WIEN / val.T, 0)}\u00a0${f(WIEN / val.T, 0)}\u00a0nm`],
+       minimo: 3,
+       arrastres: [{ id: 'pico', etiqueta: 'pico de la curva', color: 'c-i',
+         donde: val => { const g = EJ().geometria(negro([val.T])); return { x: g.X(WIEN / val.T), y: g.Y(1) }; },
+@@ -644,7 +644,7 @@
+       x: { min: 0, max: 120, paso: 20, nombre: 'λ', unidad: 'pm', decimales: 0 },
+       y: { min: 0, max: 1.2, paso: 0.4, nombre: 'Luz, relativa al pico', decimales: 1 },
+       curvas: [{ puntos: pts, color: 'i' }],
+-      puntos: [{ x: lm, y: 0, color: 'f', rotulo: `λmín ≈ ${f(lm, 1)} pm`, desde: extra.desdeMin || 0 }],
++      puntos: [{ x: lm, y: 0, color: 'f', rotulo: `λmín ${igR(lm, 1)} ${f(lm, 1)} pm`, desde: extra.desdeMin || 0 }],
+     }, extra.datos || {});
+   };
+   // Los niveles sobre un eje de energía. El fotón va como un tramo del largo de su energía (sin flecha: no es el salto);
+@@ -720,7 +720,7 @@
+       leyenda: [{ s: V, t: 'voltaje que acelera los electrones' }, { s: lmin, t: 'longitud de onda más corta' }, { s: 'λ', t: 'longitud de onda de los rayos X' }],
+       controles: [{ id: 'V', etiqueta: 'V', color: 'c-i', min: 20, max: 60, paso: 10, inicio: 30, unidad: 'kV', decimales: 0, auto: { velocidad: 10, modo: 'rebota' } }],
+       dibujo: val => ({ datos: espectroX(val.V), estado: {} }),
+-      lectura: val => ['Con ', V, `\u00a0=\u00a0${f(val.V, 0)}\u00a0kV, `, lmin, `\u00a0≈\u00a0${f(HC / val.V, 1)}\u00a0pm`],
++      lectura: val => ['Con ', V, `\u00a0=\u00a0${f(val.V, 0)}\u00a0kV, `, lmin, `\u00a0${igR(HC / val.V, 1)}\u00a0${f(HC / val.V, 1)}\u00a0pm`],
+       minimo: 3,
+       arrastres: [{ id: 'borde', etiqueta: 'borde λ mínima del espectro', color: 'c-f',
+         donde: val => { const g = EJ().geometria(espectroX(val.V)); return { x: g.X(HC / val.V), y: g.Y(0) }; },
+@@ -914,7 +914,7 @@
+       controles: [{ id: 'b', etiqueta: 'v', color: 'c-h', min: 0, max: 0.9, paso: 0.1, inicio: 0.5, unidad: 'c', decimales: 2, auto: { velocidad: 0.2, modo: 'rebota' } }],
+       dibujo: val => ({ datos: curvaG([{ x: val.b, y: gam(val.b), color: 'o', guias: true }],
+         // El valor va fijo arriba a la izquierda: junto al punto cruzaría la curva.
+-        { curvas: curvaG([]).curvas.concat([{ puntos: [[val.b, gam(val.b)], [val.b, gam(val.b)]], color: 'o', rotulo: `γ ≈ ${f(gam(val.b), 3)}`, en: [0.04, 2.9] }]) }), estado: {} }),
++        { curvas: curvaG([]).curvas.concat([{ puntos: [[val.b, gam(val.b)], [val.b, gam(val.b)]], color: 'o', rotulo: `γ ${igR(gam(val.b), 3)} ${f(gam(val.b), 3)}`, en: [0.04, 2.9] }]) }), estado: {} }),
+       lectura: val => ['1\u00a0s de Nadia dura ', f(gam(val.b), 3), ' s para Beto'],
+       minimo: 3,
+       arrastres: [{ id: 'punto', etiqueta: 'punto sobre la curva de γ', color: 'c-h',
+@@ -950,10 +950,10 @@
+       condicion: 'los dos observadores se mueven uno respecto del otro en línea recta y con rapidez constante. Δt₀ separa dos sucesos que pasan en el mismo sitio para el reloj, y L₀ es el largo medido donde la regla está quieta.',
+     },
+     mundo: {
+-      hecho: 'Un anillo pensado para alargar la vida del muón',
++      hecho: 'El anillo donde el muón vive más',
+       parrafos: [
+         'El muón es una partícula parecida al electrón, pero inestable: en reposo vive en promedio 2,2 millonésimas de segundo.',
+-        'En el laboratorio CERN, en Suiza, se construyó un anillo magnético para hacerlos girar muy rápido. Se diseñó para que, medida desde el laboratorio, su vida media fuera de 64 millonésimas de segundo. Es unas 29 veces más: lo que predice la relatividad a esa rapidez.',
++        'En el laboratorio CERN, en Suiza, se construyó un anillo magnético donde los muones giraban muy rápido. Según el diseño, su vida media sería allí de 64 millonésimas de segundo, medida desde el laboratorio. Es unas 29 veces más: lo que predice la relatividad a esa rapidez.',
+       ],
+       pregunta: {
+         texto: 'Una partícula vive 3 µs en reposo y pasa con γ = 10. ¿Cuánto vive para el laboratorio?',
+@@ -1187,7 +1187,7 @@
+           opciones: opciones(v, [
+             { id: 'sin2', valor: v * 2, error: 'IN-SIN-2', siFuera: t => `Así sale ${t}: olvidaste el 2 de ħ/2.` },
+             { id: 'h', valor: v * 2 * Math.PI, error: 'IN-H', siFuera: t => `Así sale ${t}: usaste h en vez de ħ = h/2π.` },
+-            { id: 'p', valor: v * m, error: 'IN-DIRECTA', siFuera: t => `${t} es la menor Δp; falta dividir entre la masa.` },
++            { id: 'p', valor: v * m, error: 'IN-SIN-MASA', siFuera: t => `${t} es la menor Δp; falta dividir entre la masa.` },
+           ], x => `${cient(x)} m/s`),
+           solucion: { texto: 'Δp mínima entre la masa.', ecuacion: [dv, ' = 1,055 × ', diez(-34), ' / (2 · ', ...cientP(m), ' · ', ...cientP(xs * 1e-9), ') ≈ ', ...cientP(v), ' m/s'] },
+         };
+@@ -1395,7 +1395,7 @@
+         consigna: 'Corre el pico de la curva desde 1000 K hasta 10 000 K. La curva gris es el Sol, para comparar.',
+         controles: [{ id: 'T', etiqueta: 'T', color: 'c-h', min: 1000, max: 10000, paso: 500, inicio: 3000, unidad: 'K', decimales: 0 }],
+         dibujo: val => ({ datos: hornoSol(val.T), estado: {} }),
+-        lectura: val => [T, ` = ${f(val.T, 0)}\u00a0K → `, lmax, ` ≈ ${f(WIEN / val.T, 0)}\u00a0nm`],
++        lectura: val => [T, ` = ${f(val.T, 0)}\u00a0K → `, lmax, ` ${igR(WIEN / val.T, 0)} ${f(WIEN / val.T, 0)}\u00a0nm`],
+         arrastres: [{ id: 'pico', etiqueta: 'pico de la curva', color: 'c-h',
+           donde: val => { const g = EJ().geometria(hornoSol(val.T)); return { x: g.X(WIEN / val.T), y: g.Y(1) }; },
+           mover: (pt, val) => ({ T: WIEN / Math.max(1, EJ().geometria(hornoSol(val.T)).Xi(pt.x)) }) }],
+```

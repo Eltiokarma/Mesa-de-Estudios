@@ -62,3 +62,19 @@ Dato sin fuente citada en la lección: ebullición del etanol y del metoximetano
 - m1, m2 y m6: aplicadas (la dirección de la fuente se acortó para no pasar de 140 caracteres).
 - Quedan sin tocar m3 (el enlace CH₂–CH₃ se ve corto en celular), m4 (poca variedad en cinco tipos de la práctica) y m5.
 - Sin lector en frío en esta unidad: se cortó por presupuesto.
+
+## Auditoría de las correcciones (23 dic)
+
+Auditor que no escribió ni la unidad ni las correcciones. Se revisó lo que cambió hasta `6596bfb`.
+
+**Veredicto: entra.** Sin errores de química y sin fallas que corregir.
+
+**Rehecho aparte**
+- Casos nuevos de `cuenta-o`, `cuenta-n`, `par-isomeros`, `isomero-de` y `nombre-ramificado`: grupos contados a mano; fórmulas moleculares con un contador propio; nombres numerados desde los dos extremos. Todo coincide.
+- Los 18 tipos de práctica, 200 semillas en «Ahora tú» y 200 en «Así se resuelve»: cuatro opciones distintas o más y una sola correcta. En los dos tipos de isomería ningún distractor es también isómero de función.
+- «Ahora tú» de la teoría: 200 semillas por idea, una sola correcta.
+- Butanona: 3 + 0 + 2 + 3 = 8 H, C₄H₈O. Propanona: C₃H₆O. Esterificación: salen el OH del ácido y el H del alcohol, y el O del alcohol queda en el éster; el dibujo dice lo mismo.
+- Predice y casos guardados: mismas opciones, misma respuesta y mismos controles que en v336.
+- Celular, claro y oscuro: los momentos cambiados de las seis ideas; las tarjetas cambiadas, en claro, y la del éter también en oscuro. Los sufijos ya no se parten y ningún dibujo da la respuesta.
+
+**Aviso, sin urgencia:** en «Así se resuelve» de `cuenta-n`, NH₂–CO–CH₂–CO–NH₂ (0, 2, 0) no salió en 200 semillas: el filtro contra pistas lo descarta. No hace daño; se puede quitar de la lista.

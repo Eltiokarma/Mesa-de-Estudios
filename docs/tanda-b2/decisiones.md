@@ -24,4 +24,6 @@ Gerson autorizó a las dos cuentas a seguir con la opción recomendada y anotarl
 
 ## Casos guardados
 
-Trece «Juega» cambiaron de controles en cuatro unidades. Un caso guardado con los controles viejos dejaba de verse. `JUEGOS_CAMBIADOS` (`nucleo/avance.js`) lo lee en el juego nuevo con el valor más parecido, y conserva los de antes en `valoresAntes`. Lo comprueba `nucleo/juegos-cambiados.test.js`, con todos los valores que daban los controles viejos.
+Catorce «Juega» cambiaron de controles en cuatro unidades. Un caso guardado con los controles viejos dejaba de verse, o abría con otro valor. `JUEGOS_CAMBIADOS` (`nucleo/avance.js`) lo lleva al juego nuevo o, si este no lo puede mostrar igual, a una mesa libre del laboratorio que sí. Los valores de antes quedan en `valoresAntes` y la mesa, en `mesaAntes`. Lo comprueba `nucleo/juegos-cambiados.test.js` con todos los valores que daban los controles viejos. La auditoría (`rutinas/auditoria/casos-guardados-juegos.md`) corrigió la primera versión.
+
+Siguen aproximados tres: la ronda de 3 o 5 amigos, la parábola con p = 2 y las palabras de 3 letras.
