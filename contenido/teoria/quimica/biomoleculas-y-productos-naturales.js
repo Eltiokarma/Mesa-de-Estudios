@@ -1052,6 +1052,7 @@
   return {
     unidad: 'quimica.biomoleculas-y-productos-naturales',
     version: '0.3.0',
+    calidad: 2,
     estado: 'completa',
     letras: { n: 'número de unidades en una cadena: azúcares o aminoácidos', M: 'masa molecular, en u', L: 'largo de la molécula en la maqueta, en nm', 'λ': 'longitud de onda de la luz que se absorbe, en nm', C: 'átomo de carbono', H: 'átomo de hidrógeno', O: 'átomo de oxígeno', N: 'átomo de nitrógeno' },
     requiere: ['/plantillas/biomoleculas-practica/motor.js', '/nucleo/kit/piezas/quim-molecula.js', '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/biomoleculas3d.js', '/nucleo/kit/piezas/quim-biomoleculas-3d.js'],

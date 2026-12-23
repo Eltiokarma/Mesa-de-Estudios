@@ -23,6 +23,7 @@ const trae = (id, k, n) => assert.match(res(id, k).replace(/\s/g, ''), new RegEx
 test('pasa el validador con calidad 2 y cubre los temas del catálogo', () => {
   const temas = CAT.unidades.find(u => u.id === U.unidad).temas;
   assert.deepEqual(T.problemas(Object.assign({}, U, { calidad: 2 }), { temas, semillas: 120 }), []);
+  assert.equal(U.calidad, 2, 'calidad 2 tras la auditoría y el lector en frío (23 dic)');
 });
 test('conserva los ids de ideas, controles, opciones de Predice y mesas', () => {
   const ops = { [AZ]: 'c,igual,baja,doble', [GR]: 'c,una,cuatro,cero', [PE]: 'c,rompe,agua', [VI]: 'c,igual,mas', [NA]: 'c,eteno,natural' };
