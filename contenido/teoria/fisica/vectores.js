@@ -1476,7 +1476,7 @@
   // ---------- Idea 5: producto escalar y producto vectorial ----------
   // Cambia: el ángulo θ entre A (4) y B (3) · Permanece: los módulos y el círculo donde puede caer la punta de B ·
   // Progresa: la sombra de B sobre A (escalar) y el área del paralelogramo (vectorial) ·
-  // Se reserva: 90°, donde el escalar es 0 y el vectorial es máximo · Debe verse: uno es un número con signo; el otro, un área con dirección.
+  // Se reserva: el orden del escalar, B⃗ · A⃗ (Predice desde el 23 dic 2026; antes, 90°, que hoy muestran el juego y las mesas) · Debe verse: uno es un número con signo; el otro, un área con dirección.
   const prod = (a, b, g, o = {}) => {
     const tip = [b * cosG(g), b * senG(g)], circ = Array.from({ length: 19 }, (_, i) => [b * Math.cos(i * Math.PI / 18), b * Math.sin(i * Math.PI / 18)]);
     const yS = -0.7; // la sombra se dibuja un poco debajo de A, para que su rótulo no tape el de A
@@ -1493,6 +1493,17 @@
       // A × B, perpendicular a la pantalla: ⊙ (sale) en el centro del paralelogramo (lector en frío: no se dibujaba).
       fuera: o.pasoK === undefined || !(g > 0 && g < 180) ? [] : [{ en: [(a + tip[0]) / 2, tip[1] / 2], sentido: 'sale', rotulo: 'A⃗ × B⃗', color: 'f', paso: o.pasoK }],
     }, estado: { paso: o.paso === undefined ? 9 : o.paso } };
+  };
+  // Las mismas dos flechas con la otra sombra: la de A sobre B (revelado de «Predice», 23 dic 2026). La sombra se dibuja
+  // a un costado de B, del lado contrario a A, para que su rótulo no tape el de B.
+  const prodAlReves = (a, b, g) => {
+    const u = [cosG(g), senG(g)], n = [-senG(g), cosG(g)], s = a * cosG(g), c = 0.7;
+    const base = prod(a, b, g, { circulo: false, paso: 0, pasoS: 9, pasoP: 9 }).datos;
+    return { datos: Object.assign({}, base, {
+      flechas: base.flechas.map(fl => (fl.rotulo === 'B⃗' ? Object.assign({}, fl, { rotuloEn: 1 }) : fl)),   // B⃗ se rotula en la punta
+      guias: [{ de: [a, 0], a: [s * u[0] + c * n[0], s * u[1] + c * n[1]], color: 'o', paso: 0 }],
+      segmentos: [{ de: [c * n[0], c * n[1]], a: [s * u[0] + c * n[0], s * u[1] + c * n[1]], color: 'o', texto: f(s, 2), paso: 0 }],   // solo el número: un rótulo largo pisa la barra inclinada
+    }), estado: { paso: 0 } };
   };
   // El juego fija la escala con todo lo que puede ocupar la figura en la media vuelta (sombra y paralelogramo).
   const MARCO_P = [[-3, -0.7], [7, 3]];
@@ -1693,24 +1704,31 @@
           mover: (pt, val) => { const g = FL().geometria(prod(4, 3, val.g, { marco: MARCO_P }).datos); return { g: anguloDe([0, 0], [g.Xi(pt.x), g.Yi(pt.y)]) }; } },
       ],
     },
+    // Predice (23 dic 2026, auditoría del laboratorio): antes preguntaba cuánto vale A⃗ · B⃗ a 90°. Lo muestran la mesa 3D
+    // «Cinco lugares con flechas» (el salón, en «Ángulo y productos»: θ = 90° y A⃗ · B⃗ = 0), la mesa «Sombra y área a la
+    // vez» (reto 1) y la misión del juego de esta idea. Ahora pregunta la misma regla (un largo por la sombra del otro, y
+    // el resultado es un número) con lo que ni el juego ni las mesas hacen: multiplicar en el otro orden. Mismos errores:
+    // PE-MODULOS, PE-VECTOR (aquí, tratar el escalar como la flecha que se voltea con el orden) y V-SUMA.
+    // Cuenta aparte: sombra de A sobre B = 4 · cos 60° = 4 · 0,5 = 2; B⃗ · A⃗ = 3 · 2 = 6 = 4 · 1,5 = A⃗ · B⃗.
     predice: {
-      pregunta: ['Dos vectores de ', A, ' = 4 y ', B, ' = 5 forman ', th, ' = 90°. ¿Cuánto vale el producto escalar ', vA, ' · ', vB, '?'],
+      pregunta: ['En el juego, con ', th, ' = 60°, ', vA, ' · ', vB, ' = 4 · 1,5 = 6. Ahora se multiplica al revés: ', B, ' por la sombra de ', vA, ' sobre ', vB, '. ¿Cuánto vale ', vB, ' · ', vA, '?'],
+      datos: [[A, ' = 4, ', B, ' = 3 y forman 60°'], 'cos 60° = 0,5'],
       opciones: [
-        { id: 'c', texto: '0', correcta: true },
-        { id: 'modulos', texto: '20', error: 'PE-MODULOS', siFuera: '20 sería cierto si apuntaran al mismo lado, pero a 90° B⃗ no hace sombra sobre A⃗.' },
-        { id: 'vector', texto: '20 k̂', error: 'PE-VECTOR', siFuera: '20 k̂ es el producto vectorial a 90°. El escalar es un número, sin dirección.' },
-        { id: 'suma', texto: '9', error: 'V-SUMA', siFuera: 'Sumaste 4 + 5, pero el producto escalar no suma los módulos: multiplica A por la sombra de B⃗ sobre A⃗, y a 90° esa sombra mide 0.' },
+        { id: 'c', texto: '6', correcta: true },
+        { id: 'modulos', texto: '12', error: 'PE-MODULOS', siFuera: '12 sería cierto si apuntaran al mismo lado. A 60°, la sombra de A⃗ sobre B⃗ mide 4 · 0,5 = 2, y 3 · 2 = 6.' },
+        { id: 'vector', texto: '−6', error: 'PE-VECTOR', siFuera: '−6 sería cierto si el producto escalar se volteara con el orden, como una flecha. Pero es un número: 3 por la sombra de A⃗, que mide 2, da 6.' },
+        { id: 'suma', texto: '7', error: 'V-SUMA', siFuera: 'Sumaste 4 + 3, pero el producto escalar no suma los módulos: multiplica B por la sombra de A⃗ sobre B⃗, que mide 2.' },
       ],
-      dibujo: prod(4, 5, 90, { circulo: false, paso: 0, pasoS: 9, pasoP: 9 }),
-      revelar: prod(4, 5, 90, { circulo: false, pasoP: 9 }),
-      coincide: 'Coincide: a 90°, la sombra de B sobre A mide 0.',
+      dibujo: prod(4, 3, 60, { circulo: false, paso: 0, pasoP: 9 }),
+      revelar: prodAlReves(4, 3, 60),
+      coincide: 'Coincide: 3 por la sombra de A sobre B, que mide 2, también da 6. El orden no cambia el producto escalar.',
     },
     mira: {
       datos: prod(4, 3, 60, { circulo: false, pasoS: 1, pasoP: 3, pasoK: 4 }).datos,
       pasos: [
         { estado: { paso: 0 }, texto: [vA, ' mide 4, ', vB, ' mide 3 y forman 60°.'], ecuacion: [A, ' = 4,  ', B, ' = 3,  ', th, ' = 60°'] },
         { estado: { paso: 1 }, texto: ['La sombra de ', vB, ' sobre ', vA, ' mide 3 · cos 60° = 1,5.'], ecuacion: [B, ' cos ', th, ' = 3 · cos 60° = 3 · 0,5 = 1,5'] },
-        { estado: { paso: 2 }, texto: 'El producto escalar da una magnitud escalar: un número, sin dirección.', ecuacion: [vA, ' · ', vB, ' = ', A, B, ' cos ', th, ' = 4 · 3 · cos 60° = 4 · 1,5 = 6'] },
+        { estado: { paso: 2 }, texto: ['El producto escalar da una magnitud escalar: un número, sin dirección. Al revés da lo mismo: la sombra de ', vA, ' sobre ', vB, ' mide 4 · cos 60° = 2, y 3 · 2 = 6.'], ecuacion: [vA, ' · ', vB, ' = ', A, B, ' cos ', th, ' = 4 · 3 · cos 60° = 4 · 1,5 = 6;   ', vB, ' · ', vA, ' = 3 · 2 = 6'] },
         { estado: { paso: 3 }, texto: 'El módulo del producto vectorial es el área del paralelogramo.', ecuacion: ['|', vA, ' × ', vB, '| = ', A, B, ` sen `, th, ` = ${f(12 * senG(60), 2)}`] },
         { estado: { paso: 4 }, texto: ['Apunta hacia fuera de la pantalla, ⊙: con la mano derecha, los dedos giran de ', vA, ' a ', vB, '.'], ecuacion: [vA, ' × ', vB, ` = ${f(12 * senG(60), 2)} k̂`] },
         { estado: { paso: 4 }, texto: 'Con componentes, el escalar multiplica cada componente por la de su mismo eje y suma los productos.', ecuacion: [vA, ' · ', vB, ' = ', { sub: [A, 'x'] }, { sub: [B, 'x'] }, ' + ', { sub: [A, 'y'] }, { sub: [B, 'y'] }, ';   (3î + 4ĵ) · (2î + ĵ) = 6 + 4 = 10'] },
@@ -1718,7 +1736,7 @@
       ],
     },
     regla: {
-      texto: 'El producto escalar A⃗ · B⃗ multiplica A por la sombra de B⃗ sobre A⃗ y da solo un número; así se calcula cuánto ayuda una soga inclinada a avanzar. El vectorial A⃗ × B⃗ es una flecha perpendicular a los dos, y su largo es el área del paralelogramo que arman. Si cambias el orden, B⃗ × A⃗ apunta al revés.',
+      texto: 'El producto escalar A⃗ · B⃗ multiplica A por la sombra de B⃗ sobre A⃗ y da un número; así se calcula cuánto ayuda una soga inclinada a avanzar. El vectorial A⃗ × B⃗ es una flecha perpendicular a ambos, y su largo es el área del paralelogramo que arman. Si cambias el orden, el escalar no cambia; B⃗ × A⃗ se voltea.',
       ecuacion: [vA, ' · ', vB, ' = ', A, { llave: [B, ' cos ', th], nota: 'sombra de B⃗', color: 'c-i' }, ';   ', '|', vA, ' × ', vB, '| = ', { llave: [A, B, ' sen ', th], nota: 'área', color: 'c-f' }],
       condicion: 'θ es el ángulo entre A⃗ y B⃗ puestos cola con cola; si pones una flecha en la punta de la otra, el ángulo que ves es 180° − θ y el coseno cambia de signo.',
     },
