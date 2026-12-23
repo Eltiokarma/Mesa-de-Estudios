@@ -1411,13 +1411,13 @@
       noCoincide: 'Revisemos: cuando n es muy grande, los números sueltos casi no cuentan. Divide arriba y abajo entre n.',
     },
     mira: {
-      datos: ejes(21, 0, 6, {
+      datos: ejes(21, 0, 7, {
         puntos: puntosDe(PRED, 20).map(p => Object.assign(p, { desde: 0 })),
         // «L = 5» va a la izquierda y «a menos de 0,5» sobre el borde de arriba de la banda: en el centro de la banda los dos
         // rótulos se encimaban con la línea punteada (lector en frío, 23 dic).
         curvas: [{ puntos: [[0, 5], [21, 5]], color: 'f', discontinua: true, rotulo: 'L = 5', en: [0.6, 5], desde: 2 },
-          { puntos: [[15, 5.5], [21, 5.5]], color: 'f', rotulo: 'a menos de 0,5', en: [21, 5.6], desde: 3 }],
-        areas: [banda(5, 0.5, 15, 21, '', 3)],
+          { puntos: [[16.5, 5.5], [21, 5.5]], color: 'f', rotulo: 'a menos de 0,5', en: [21, 6.12], desde: 3 }],
+        areas: [banda(5, 0.5, 16.5, 21, '', 3)],
         alt: 'aₙ = (5n + 1)/(n + 2): crece, no pasa de 5, y desde n = 17 queda a menos de 0,5 de 5',
       }),
       voz: 'Con n grande, mandan 5n y n.',
