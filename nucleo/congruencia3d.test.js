@@ -13,6 +13,13 @@ test('lados en cm', () => {
   cerca(M.lados('45-45', 5)[2], 7.0710678, 1e-6);               // 5 × 1,41421356
 });
 
+test('solo la tela calla una medida: su borde largo (el índice 2)', () => {
+  assert.deepEqual(M.callados('45-45'), [2]);
+  for (const t of ['37-53', '30-60', 'techo']) assert.deepEqual(M.callados(t), [], t);
+  assert.deepEqual(M.escena({ tipo: '45-45', k: 6 }).callados, [2]);
+  assert.deepEqual(M.escena({ tipo: '30-60', k: 5 }).callados, []);
+});
+
 test('un triángulo de lados distintos no calza con ningún giro sin voltear; volteado, con uno solo', () => {
   for (const t of ['37-53', '30-60', 'techo']) {
     const van = []; for (const g of GIROS) for (const f of VUELTAS) if (M.calza(t, g, f)) van.push([g, f]);
