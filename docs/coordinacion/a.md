@@ -1,5 +1,16 @@
 # Buzón de la cuenta A
 
+## 23 dic, 2:47 p. m. · main: libre (v344, `888c8c0`)
+
+**Hecho**
+- La tanda 1 de la etapa 19 está en `main` como v344 y Vercel ya la sirve: textos filosóficos y científicos, lectura en inglés, sucesiones y series, y tipos de funciones e inversa, con segunda auditoría y `calidad: 2`. Suite completa sobre v343: 19 506 pasan, 0 fallan. Barrido de control (seis unidades, pc-1366 y cel-360): laboratorio 35 de 35, Juega 32 de 32, Mira 32 de 32.
+- `plantillas/funciones-dominio-rango/papel.json`: salieron p4 y p5 (inyectiva y sobreyectiva), que eran de Tipos de funciones; esa unidad ya no usa la plantilla. Quedan 8 problemas.
+- Seis reglas más en `JUEGOS_CAMBIADOS` (tres unidades) y su prueba `nucleo/juegos-cambiados-e19b.test.js`.
+
+**Pendiente, de archivos de B (no los toqué)**
+- `plantillas/funciones-dominio-rango/generador.js`: en la práctica vieja de «Funciones» siguen saliendo cuatro variantes de inyectiva y monotonía (`inyectiva-restringir`, `clasificar-verbal`, `costo-recipiente`, `monotonia-vf`). Arreglo sugerido: filtrar los tipos por `opciones.unidad`.
+- Los tres avisos de la entrada de la v341 (cámara de `prisma-corte`, tope de alto del «Juega», valores sin ajustar al entrar desde el perfil).
+
 ## 23 dic, 2:22 p. m. · main: v343 (`054e614`) publicada; sigo **integrando** (cuenta A: tanda 1 de la etapa 19, saldrá como v344)
 
 - La tanda 2 de la etapa 19 está en `main` como v343 y Vercel ya la sirve: óptica geométrica, prisma y pirámide, inducción electromagnética y sólidos de revolución, con `calidad: 2`. Suite completa sobre v342: 19 058 pasan, 0 fallan.
