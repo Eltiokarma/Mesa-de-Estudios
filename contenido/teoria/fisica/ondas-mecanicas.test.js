@@ -194,3 +194,34 @@ test('laboratorio «guitarra»: el «bien» del primer reto vale también con do
   assert.ok(reto.logrado(b, [a, b]), 'el reto se cumple con dos cuerdas distintas');
   assert.doesNotMatch(reto.bien, /Solo cambió f/);
 });
+
+test('laboratorio con los colores de la teoría (regla 4): λ y β violeta, v naranja, f carmín, y y A turquesa, t sin color', () => {
+  const COLOR = { 'λ': 'c-f', 'β': 'c-f', v: 'c-o', f: 'c-h', y: 'c-i' };
+  const piezas = x => (Array.isArray(x) ? x.flatMap(piezas) : x && typeof x === 'object' && x.v ? [x] : []);
+  let vistas = 0;
+  for (const m of def.laboratorio) {
+    const ini = Object.fromEntries(m.controles.map(c => [c.id, c.inicio]));
+    for (const c of m.controles) {
+      if (c.id === 't') assert.equal(c.color, undefined, `${m.id}: t compartía el carmín de f`);
+      if (c.id === 'f') assert.equal(c.color, 'c-h', m.id);
+      if (c.id === 'A') assert.equal(c.color, 'c-i', m.id);
+    }
+    assert.doesNotMatch(m.consigna, /verde/, m.id);
+    if (typeof m.lectura !== 'function') continue;
+    const l = m.lectura(ini);
+    assert.doesNotMatch(plano(l), /[\d\s] · [A-Za-zλβ]/, `${m.id}: «·» como separador`);
+    for (const p of piezas(l)) { vistas++; assert.equal(p.v, COLOR[p.t], `${m.id}: ${p.t}`); }
+  }
+  assert.ok(vistas >= 5, 'la prueba miró las lecturas');
+  const fuente = require('node:fs').readFileSync(require.resolve('./ondas-mecanicas.js'), 'utf8');
+  assert.doesNotMatch(fuente, /'c-d'|color: 'd'/, 'el verde no se usa en la unidad');
+});
+
+test('ejemplos de decibeles: cada alternativa errada sale del error que dice la solución', () => {
+  const ej = def.ideas.find(i => i.id === 'intensidad-decibeles').ejemplos;
+  const bocina = ej.find(e => /bocina/.test(plano(e.enunciado)));
+  assert.ok(bocina.alternativas.includes('0,16π · 10¹² W'));            // I = 10¹⁰ W/m² sin el umbral: 10¹⁰ · 16π
+  assert.equal(1e10 * 16, 0.16e12);
+  const taller = ej.find(e => /taller/.test(plano(e.enunciado)));
+  assert.doesNotMatch(plano(taller.solucion.map(s => s.texto)), /70 \+ 70/);
+});

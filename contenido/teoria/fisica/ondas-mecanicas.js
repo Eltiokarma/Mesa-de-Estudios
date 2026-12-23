@@ -24,7 +24,7 @@
  * COLORES (un color por magnitud, molde §5b; prueba en ondas-mecanicas.test.js): v naranja (c-o); λ violeta (c-f), lo
  *   que más se pide; f carmín (c-h); y y A turquesa (c-i); L (largo) en tinta (auditoría, 23 dic); r (distancia) también turquesa, y
  *   nunca van con A; I naranja (nunca junto a v); β violeta (nunca junto a λ). Las demás en tinta (la respuesta en tinta
- *   va en negrita). No se usa el verde. En el laboratorio (sin tocar, Mesa 4) λ sigue en verde.
+ *   va en negrita). No se usa el verde, tampoco en el laboratorio (λ violeta desde el 23 dic).
  * Errores: ON1 a ON10 con respaldo (docs/investigacion/momento-gravitacion-ondas-ideas-erroneas.md; Wittmann y otros);
  *   los OND-* y SO-* son hipótesis de diseño; los de cálculo del examen salen de la columna «trampa» de
  *   docs/datos/admision-unmsm.csv (hipótesis).
@@ -739,7 +739,7 @@
       hecho: 'Los murciélagos cazan con sonidos que no oímos',
       parrafos: [
         'Muchos murciélagos cazan de noche lanzando chillidos muy agudos, de decenas de miles de oscilaciones por segundo, que el oído humano no alcanza a oír. Escuchan el rebote de esos chillidos en los insectos y así los ubican: es la ecolocalización.',
-        ['El sonido viaja por el aire a unos 343 m/s, así que esos chillidos tienen longitudes de onda de pocos milímetros:',
+        ['El sonido viaja por el aire, a unos 20 °C, a unos 343 m/s, así que esos chillidos tienen longitudes de onda de pocos milímetros:',
           { linea: [LAM, ' = ', frac(V, FR)] },
           'Un sonido rebota bien en objetos de su tamaño o más grandes, y por eso el murciélago alcanza a notar una polilla pequeña.'],
       ],
@@ -1988,7 +1988,7 @@
       datos: [D.beta, D.suma],
       solucion: [
         { texto: 'Cada máquina da 10⁻⁵ W/m², y el límite de 80 dB es 10⁻⁴ W/m². Caben:', ecuacion: ['N = ', frac(diez(-4), diez(-5)), ' = ', neg('10 máquinas')] },
-        { texto: 'La B suma los decibeles, 70 + 70 > 80; la C divide 80 entre 10; la D toma 20 dB de diferencia, cien veces la intensidad.' },
+        { texto: 'La B cree que 10 dB más es el doble de intensidad, y es diez veces; la C divide 80 entre 10; la D toma 20 dB de diferencia, cien veces la intensidad.' },
       ],
       respuesta: [neg('A'), ', ', neg('10 máquinas')] },
     { nivel: 3, titulo: 'Una biblioteca',
@@ -2011,11 +2011,11 @@
       respuesta: [neg('C'), ', ', cb('74 dB')] },
     { nivel: 3, titulo: 'La potencia de una bocina',
       enunciado: ['A 2 m de una bocina, que suena igual hacia todos lados, el nivel es 100 dB. ¿Qué potencia emite?'],
-      alternativas: ['0,04π W', '0,08π W', '0,01 W', '0,16π W', '0,16π · 10⁶ W'],
+      alternativas: ['0,04π W', '0,08π W', '0,01 W', '0,16π W', '0,16π · 10¹² W'],
       datos: [D.beta, D.inv, D.I],
       solucion: [
         { texto: '100 = 10 · log(I/I₀) da log(I/I₀) = 10: I es 10¹⁰ veces el umbral, 10⁻² W/m². Por el área de la esfera:', ecuacion: [`P = ${diez(-2)} · 4π · 2² = `, neg('0,16π W'), ' ≈ 0,50 W'] },
-        { texto: 'La A olvida el 4 de 4π; la B usa 4π · r, sin el cuadrado; la C es la intensidad, sin el área; la E toma 100 dB como 10¹⁶ veces el umbral.' },
+        { texto: 'La A olvida el 4 de 4π; la B usa 4π · r, sin el cuadrado; la C es la intensidad, sin el área; la E deja I = 10¹⁰ W/m², sin multiplicar por el umbral.' },
       ],
       respuesta: [neg('D'), ', ', neg('0,16π W')] },
     { nivel: 3, titulo: 'El doble de amplitud',
@@ -2126,7 +2126,7 @@
     mundo: {
       hecho: 'Tres decibeles más, la mitad del tiempo',
       parrafos: [
-        'En Estados Unidos, el instituto de salud laboral NIOSH recomienda que un trabajador no pase más de ocho horas al día expuesto a 85 dBA. Más tiempo, o más nivel, daña de a pocos las células del oído interno.',
+        'En Estados Unidos, el instituto de salud laboral NIOSH recomienda que un trabajador no pase más de ocho horas al día expuesto a 85 dBA. Pasar más tiempo ahí, o estar con un nivel más alto, puede dañar el oído.',
         'Cada 3 dB más, el tiempo permitido se reduce a la mitad: a 88 dBA, cuatro horas; a 91 dBA, dos horas. La razón está en la energía: 3 dB más son casi el doble de intensidad que llega al oído.',
       ],
       pregunta: {
@@ -2236,9 +2236,10 @@
 
   // =====================================================================================================================
   // Laboratorio (sin tocar, Mesa 4; brief de la etapa 18): las cuatro mesas con sus ids y sus cuentas de antes. En sus
-  // lecturas λ sigue en verde, como en la mesa 3D (Lv, Llam, Lfr, Ly: los colores de la versión 0.2.0).
+  // lecturas las magnitudes llevan el color de la teoría (regla 4; segunda auditoría, 23 dic): v naranja, λ violeta,
+  // f carmín, y y A turquesa, β violeta; t sin color.
   // =====================================================================================================================
-  const Lv = { v: 'c-o', t: 'v' }, Llam = { v: 'c-d', t: 'λ' }, Lfr = { v: 'c-h', t: 'f' }, Ly = { v: 'c-i', t: 'y' };
+  const Lv = { v: 'c-o', t: 'v' }, Llam = { v: 'c-f', t: 'λ' }, Lfr = { v: 'c-h', t: 'f' }, Ly = { v: 'c-i', t: 'y' };
   const EJ = () => Kit.piezas.ejes;
   const enEjes = (datos, xx, yy) => { const g = EJ().geometria(datos); return { x: g.X(xx), y: g.Y(yy) }; };
   const muestras = (fn, x0, x1, n = 81) => Array.from({ length: n }, (_, i) => { const u = x0 + (x1 - x0) * i / (n - 1); return [u, fn(u)]; });
@@ -2277,8 +2278,8 @@
       x: { min: 0, max: 2, paso: 0.5, nombre: 'x', unidad: 'm', decimales: 1 },
       y: { min: -3, max: 3, paso: 1, nombre: 'y', unidad: 'cm', decimales: 0, color: 'i' },
       curvas: [{ puntos: muestras(yG(val), 0, 2, 481), color: 'i' }],
-      // Dos crestas seguidas en verde (están a λ); el rótulo va en la segunda, o en la única que cabe.
-      puntos: [...cr.map((c, k) => ({ x: c, y: A1, color: 'd', rotulo: k === cr.length - 1 ? `λ = ${f(L, 2)} m` : '' })),
+      // Dos crestas seguidas en violeta, el color de λ (están a λ); el rótulo va en la segunda, o en la única que cabe.
+      puntos: [...cr.map((c, k) => ({ x: c, y: A1, color: 'f', rotulo: k === cr.length - 1 ? `λ = ${f(L, 2)} m` : '' })),
         { x: XG, y: yG(val)(XG), color: 'i', rotulo: 'P', guias: true }],
     };
   };
@@ -2325,12 +2326,12 @@
   const ONDAS_TESTIGO = { caso: 'soga', f: 1, A: 6, t: 0 };
   const mesaOndas = {
     id: 'cinco-ondas', titulo: 'Cinco ondas', pieza: 'fis-ondas-3d',
-    consigna: 'Elige una onda: corre sola, en cámara lenta. Cambia f y A y mira λ (verde). Gira la escena.',
+    consigna: 'Elige una onda: corre sola, en cámara lenta. Cambia f y A y mira λ (violeta). Gira la escena.',
     controles: [
       { id: 'caso', etiqueta: 'Onda', opciones: ONDAS, inicio: 'soga' },
       { id: 'f', etiqueta: 'Frecuencia, f', color: 'c-h', min: 0.5, max: 3, paso: 0.5, inicio: 1, unidad: 'Hz', decimales: 1 },
-      { id: 'A', etiqueta: 'Amplitud, A', min: 2, max: 10, paso: 2, inicio: 6, unidad: 'cm', decimales: 0 },
-      { id: 't', etiqueta: 't', color: 'c-h', min: 0, max: 4, paso: 0.05, inicio: 0, unidad: 's', decimales: 2, auto: { velocidad: 0.5, modo: 'repite' } },
+      { id: 'A', etiqueta: 'Amplitud, A', color: 'c-i', min: 2, max: 10, paso: 2, inicio: 6, unidad: 'cm', decimales: 0 },
+      { id: 't', etiqueta: 't', min: 0, max: 4, paso: 0.05, inicio: 0, unidad: 's', decimales: 2, auto: { velocidad: 0.5, modo: 'repite' } },
     ],
     dibujo: val => {
       const r = ondaDe(val), c = val.caso, dos = c === 'dos';
@@ -2399,10 +2400,10 @@
           { id: 'T', etiqueta: 'tensión', min: 10, max: 90, paso: 10, inicio: 40, unidad: 'N', decimales: 0 },
           { id: 'mu', etiqueta: 'Cuerda', opciones: MUS, inicio: 0.01 },
           { id: 'f', etiqueta: 'f', color: 'c-h', min: 25, max: 200, paso: 25, inicio: 50, unidad: 'Hz', decimales: 0 },
-          { id: 't', etiqueta: 't', color: 'c-h', min: 0, max: 40, paso: 0.5, inicio: 0, unidad: 'ms', decimales: 1, auto: { velocidad: 5, modo: 'repite' } },
+          { id: 't', etiqueta: 't', min: 0, max: 40, paso: 0.5, inicio: 0, unidad: 'ms', decimales: 1, auto: { velocidad: 5, modo: 'repite' } },
         ],
         dibujo: val => ({ datos: guitarra(val), estado: {} }),
-        lectura: val => [Lv, ` = ${f(velC(val.T, val.mu), 1)} m/s · `, Llam, ` = ${f(lamG(val), 2)} m · P: `, Ly, ` = ${f(yG(val)(XG), 1)} cm`],
+        lectura: val => [Lv, ` = ${f(velC(val.T, val.mu), 1)} m/s; `, Llam, ` = ${f(lamG(val), 2)} m; P: `, Ly, ` = ${f(yG(val)(XG), 1)} cm`],
         arrastres: [
           { id: 'primera-cresta', etiqueta: 'primera cresta', color: 'c-h',
             donde: val => enEjes(guitarra(val), Math.min(2, crestaG(val)), A1),
@@ -2471,7 +2472,7 @@
           { id: 'N', etiqueta: 'Parlantes', opciones: NP, inicio: 2 },
         ],
         dibujo: val => ({ datos: parlantes(val), estado: {} }),
-        lectura: val => [`${NP.find(q => q.valor === val.N).texto} a ${f(val.r)} m: β = ${f(nivelP(val), 1)} dB`],
+        lectura: val => [`${NP.find(q => q.valor === val.N).texto} a ${f(val.r)} m: `, { v: 'c-f', t: 'β' }, ` = ${f(nivelP(val), 1)} dB`],
         arrastres: [
           { id: 'distancia', etiqueta: 'distancia a los parlantes',
             donde: val => enEjes(parlantes(val), val.r, beta(val.N * Ir(val.r))),
