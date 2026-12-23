@@ -7,7 +7,7 @@
     "algebra.tipos-de-funciones-e-inversa",
     "algebra.exponenciales-y-logaritmos"
   ],
-  "rehacer": ["algebra.funciones"],
+  "rehacer": ["algebra.funciones", "algebra.exponenciales-y-logaritmos"],
   "estado": "borrador",
   "version": "0.2.0",
   "generador": "generador.js",

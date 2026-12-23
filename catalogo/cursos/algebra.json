@@ -245,7 +245,7 @@
       "potencial_visual": "alto",
       "grado": 5,
       "requiere": ["algebra.tipos-de-funciones-e-inversa"],
-      "plantillas": ["exponenciales-logaritmos", "funciones-dominio-rango"],
+      "plantillas": ["exponenciales-practica", "exponenciales-logaritmos", "funciones-dominio-rango"],
       "investigacion": "docs/investigacion/algebra-funciones-ideas-erroneas.md"
     },
     {

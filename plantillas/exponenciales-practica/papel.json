@@ -1,0 +1,87 @@
+{
+  "titulo": "Exponenciales y logaritmos: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Una laptop de S/ 8000 pierde cada año el 50 % de lo que vale en ese momento. ¿Cuánto vale después de 3 años? Datos: Si algo pierde el p %, le queda el (100 − p) %. Si algo se multiplica por b en cada paso, después de n pasos quedó multiplicado por bⁿ. Alternativas: A) S/ 8000   B) S/ 1000   C) S/ 500   D) S/ −4000   E) S/ 2000",
+      "respuesta": "B) S/ 1000",
+      "pasos": [
+        "Cada año se multiplica por 0,5: 8000 · 0,5³.",
+        "Vale S/ 1000."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "El número log₄ 835 no es entero: está entre dos enteros seguidos. ¿Cuál es el menor de esos dos enteros? Datos: El logaritmo de N en base b es el exponente que lleva b para dar N. Con base mayor que 1, a mayor exponente, mayor potencia. Alternativas: A) 208   B) 5   C) 6   D) 4   E) 3",
+      "respuesta": "D) 4",
+      "pasos": [
+        "4⁴ = 256 y 4⁵ = 1024; 835 está entre los dos.",
+        "El menor es 4."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "La función es f(x) = 2 + log₂ (x − 4). ¿Cuánto vale f(68)? Datos: El logaritmo de N en base b es el exponente que lleva b para dar N. Alternativas: A) 4   B) 6   C) 7   D) 8   E) 66",
+      "respuesta": "D) 8",
+      "pasos": [
+        "El argumento es 64, y log₂ 64 = 6.",
+        "f(68) = 8."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Se tiene E = 2 · log₁₀ 4 + log₁₀ 25 − log₁₀ 4. ¿Cuánto vale E? Datos: Suma de logaritmos de igual base: producto. Resta: cociente. Un número delante: exponente. El logaritmo de N en base b es el exponente que lleva b para dar N. Alternativas: A) 100   B) 1   C) 2   D) 10   E) 29",
+      "respuesta": "C) 2",
+      "pasos": [
+        "E = log₁₀ (4² · 25 ÷ 4) = log₁₀ 100.",
+        "10² = 100, así que E = 2."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Se depositan S/ 5000 al 40 % anual, y el interés se capitaliza cada semestre. ¿Cuánto hay al final de 2 años? Datos: Con una tasa anual r repartida en n partes, cada parte multiplica por 1 + r/n. Un año tiene 2 semestres. Alternativas: A) S/ 9800   B) S/ 7200   C) S/ 10 368   D) S/ 19 208   E) S/ 9000",
+      "respuesta": "C) S/ 10 368",
+      "pasos": [
+        "A cada semestre le toca 20 %, y en 2 años hay 4: 5000 · 1,2⁴.",
+        "Hay S/ 10 368."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Un reto tiene 20 participantes el día 0, y cada día hay 5 veces los del día anterior. ¿Cuál es el primer día con más de 1760 participantes? Datos: Si algo se multiplica por b en cada paso, después de n pasos quedó multiplicado por bⁿ. Con base mayor que 1, a mayor exponente, mayor potencia. Alternativas: A) 88   B) 2   C) 18   D) 5   E) 3",
+      "respuesta": "E) 3",
+      "pasos": [
+        "20 · 5ⁿ > 1760 pide 5ⁿ > 88. 5² = 25 no pasa y 5³ = 125 sí.",
+        "Es el día 3."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Una sustancia tiene una vida media de 8 días. Al inicio hay 160 gramos. ¿A los cuántos días quedan 10 gramos? Datos: Vida media: el tiempo en que la cantidad se reduce a la mitad. Si dos potencias de la misma base son iguales, sus exponentes son iguales. Alternativas: A) 32 días   B) 40 días   C) 4 días   D) 24 días   E) 16 días",
+      "respuesta": "A) 32 días",
+      "pasos": [
+        "10 es 160 ÷ 16, y 16 = 2⁴: son 4 mitades de 8 días.",
+        "Pasan 32 días."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Una población de levaduras se triplica cada 5 horas. A las 10 horas hay 270. ¿Cuántas había al inicio? Datos: Si algo se multiplica por b en cada paso, después de n pasos quedó multiplicado por bⁿ. Alternativas: A) 27   B) 10   C) 45   D) 135   E) 30",
+      "respuesta": "E) 30",
+      "pasos": [
+        "En 10 horas caben 2 periodos: la cantidad del inicio se multiplicó por 3² = 9.",
+        "270 ÷ 9 = 30."
+      ]
+    }
+  ]
+}

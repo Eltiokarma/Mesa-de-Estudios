@@ -160,7 +160,7 @@
       "unidades": [
         "algebra.exponenciales-y-logaritmos"
       ],
-      "enunciado": "Halla el dominio de f(x) = log₍ₓ₋₂₎[log₂(10 − x)].",
+      "enunciado": "Halla el dominio de f(x) = log₍ₓ₋₂₎[log₂(10 − x)]. Datos: La base de un logaritmo es positiva y distinta de 1. El argumento es mayor que 0.",
       "respuesta": "⟨2; 9⟩ − {3}.",
       "pasos": [
         "Base: x − 2 > 0 y x − 2 ≠ 1, es decir, x > 2 y x ≠ 3.",
@@ -181,7 +181,7 @@
       "unidades": [
         "algebra.exponenciales-y-logaritmos"
       ],
-      "enunciado": "Si log 3 ≈ 0,4771, ¿cuántas cifras tiene 3⁴⁰?",
+      "enunciado": "Si log 3 ≈ 0,4771, ¿cuántas cifras tiene 3⁴⁰? Datos: Un número está entre 10ᵏ y 10ᵏ⁺¹ si su logaritmo decimal está entre k y k + 1.",
       "respuesta": "20 cifras.",
       "pasos": [
         "log 3⁴⁰ = 40 · log 3 ≈ 40 · 0,4771 = 19,084.",
@@ -201,7 +201,7 @@
       "unidades": [
         "algebra.exponenciales-y-logaritmos"
       ],
-      "enunciado": "El número de truchas de una piscigranja se modela con P(t) = 1800/(1 + 5·2⁻ᵗ), con t en años desde hoy. ¿En cuánto aumenta la población durante los dos primeros años?",
+      "enunciado": "El número de truchas de una piscigranja se modela con P(t) = 1800/(1 + 5·2⁻ᵗ), con t en años desde hoy. ¿En cuánto aumenta la población durante los dos primeros años? Datos: Todo número distinto de 0, elevado a 0, da 1. Con a distinto de 0, a⁻ⁿ es 1 entre aⁿ.",
       "respuesta": "500 truchas.",
       "pasos": [
         "Hoy: 2⁰ = 1, así que P(0) = 1800/(1 + 5) = 300.",
