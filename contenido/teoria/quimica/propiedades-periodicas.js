@@ -377,7 +377,7 @@
       pieza: 'quim-tira',
       consigna: 'Elige un grupo: cada círculo es un átomo de esa columna, dibujado a escala con su radio r.',
       mision: {
-        texto: 'Busca la columna donde está el átomo más grande de toda la tabla.',
+        texto: 'Busca la columna donde está el átomo más grande de esta tabla.',
         logrado: v => v.g === '1',
         bien: 'Es el potasio, de 243 pm: tiene cuatro niveles de electrones.',
       },
@@ -394,19 +394,22 @@
     },
     predice: {
       pieza: 'quim-tira',
-      pregunta: 'Del sodio al cloro, en el periodo 3, cada átomo tiene un protón y un electrón más que el anterior. ¿Qué pasa con el radio?',
-      datos: ['Sodio: Z = 11; cloro: Z = 17', 'Del sodio al cloro, los electrones ocupan los niveles 1, 2 y 3'],
+      // Cambiada el 23 dic 2026 (docs/auditoria-laboratorio.md §11): la anterior preguntaba por el radio del Na al Cl, que
+      // las tres mesas del laboratorio rotulan. El cesio y el bario (periodo 6) no están en ninguna mesa ni en el juego.
+      // Sin valores: la unidad no tiene radios con fuente para el periodo 6; el revelar usa los pares que sí tiene.
+      pregunta: 'El cesio y el bario son vecinos en el periodo 6: el bario tiene un protón y un electrón más que el cesio. ¿Cuál de los dos átomos es más grande?',
+      datos: ['Cesio: Z = 55; bario: Z = 56', 'En los dos, los electrones ocupan los niveles 1 a 6'],
       voz: 'Piensa en el núcleo y en el nivel que se llena.',
       opciones: [
-        { id: 'c', texto: 'Baja: el núcleo, con más protones, jala más fuerte el mismo nivel', correcta: true },
-        { id: 'sube', texto: 'Sube: cada uno tiene un electrón más que ocupa lugar', error: 'TP4', siFuera: 'Sería así si cada electrón nuevo abriera un nivel más afuera. Del sodio al cloro todos van al nivel 3, y los protones que se suman al núcleo jalan ese nivel más fuerte: el átomo se achica.' },
-        { id: 'igual', texto: 'No cambia: todos tienen tres niveles', error: 'QM-RADIO-NIVEL', siFuera: 'Sería así si el tamaño dependiera solo de cuántos niveles hay. Los tres niveles se repiten, pero cada núcleo tiene un protón más que el anterior y jala con más fuerza, así que el radio no queda igual: baja.' },
-        { id: 'mitad', texto: 'Sube hasta la mitad del periodo y después baja', error: 'QM-RADIO-MITAD', siFuera: 'Sería así si a mitad del periodo empezara un nivel nuevo, más lejos del núcleo. Del Na al Cl todos llenan el nivel 3, y como ningún nivel nuevo agranda el átomo, el radio baja en cada paso.' },
+        { id: 'c', texto: 'El cesio: su núcleo, con un protón menos, jala menos fuerte el mismo nivel', correcta: true },
+        { id: 'sube', texto: 'El bario: tiene un electrón más, que ocupa lugar', error: 'TP4', siFuera: 'Sería así si el electrón nuevo abriera un nivel más afuera. En el bario entra al nivel 6, el mismo del cesio, y el protón que se suma al núcleo jala ese nivel con más fuerza: el átomo se achica.' },
+        { id: 'igual', texto: 'Miden lo mismo: los dos tienen seis niveles', error: 'QM-RADIO-NIVEL', siFuera: 'Sería así si el tamaño dependiera solo de cuántos niveles hay. Los seis niveles se repiten, pero el núcleo del bario tiene un protón más y jala con más fuerza, así que su átomo es menor.' },
+        { id: 'medir', texto: 'No se puede saber sin medir los dos átomos', error: 'QM-SIN-LEY', siFuera: 'Sería así si el tamaño no siguiera ninguna regla. Depende del nivel de afuera y de los protones que lo jalan: con el mismo nivel y un protón menos, el cesio es el mayor.' },
       ],
-      dibujo: ESF([atomoE(11, { oculto: true }), atomoE(17, { oculto: true })], { rotulo: 'Periodo 3' }),
-      revelar: ESF([11, 13, 15, 17].map(z => atomoE(z)), { rotulo: 'Na 190 pm → Cl 79 pm' }),
-      coincide: 'Coincide: el radio baja de 190 pm (Na) a 79 pm (Cl), porque más protones jalan el mismo nivel.',
-      noCoincide: 'El radio baja de 190 pm (Na) a 79 pm (Cl): más protones jalan el mismo nivel.',
+      dibujo: ESF([{ s: 'Cs', p: 55, oculto: true }, { s: 'Ba', p: 56, oculto: true }], { rotulo: 'Periodo 6' }),
+      revelar: ESF([11, 12, 19, 20].map(z => atomoE(z)), { rotulo: 'Como Na > Mg y K > Ca: Cs > Ba' }),
+      coincide: 'Coincide: el cesio es mayor. Pasa en cada periodo: el vecino de la derecha tiene un protón más, que jala el mismo nivel.',
+      noCoincide: 'El cesio es mayor. Pasa en cada periodo: el vecino de la derecha tiene un protón más, que jala el mismo nivel.',
     },
     mira: {
       pieza: 'quim-tabla',
@@ -1692,7 +1695,7 @@
           donde: v => enCasilla(zr(v).z),
           mover: (pt, v) => ({ z: zBajo(pt, zr(v).z) }) }],
         invitaciones: [
-          { texto: 'Busca el átomo más grande de toda la tabla.', logrado: v => RADIO[v.z] === MAYOR.r, bien: 'Abajo y a la izquierda: tiene más niveles, y su electrón de afuera queda lejos.' },
+          { texto: 'Busca el átomo más grande de esta tabla.', logrado: v => RADIO[v.z] === MAYOR.r, bien: 'Abajo y a la izquierda: tiene más niveles, y su electrón de afuera queda lejos.' },
           { texto: 'Con la ionización de fondo, ve al elemento al que más cuesta arrancarle un electrón.', logrado: v => v.p === 'ei' && EI[v.z] === MAYOR.ei, bien: 'Arriba a la derecha: el helio guarda sus dos electrones muy cerca del núcleo.' },
           { texto: 'Busca el átomo más pequeño del periodo 4.', logrado: v => lugar(v.z).periodo === 4 && RADIO[v.z] === MENOR4, bien: 'Está al final del periodo: el mismo nivel, jalado por más protones.' },
           { texto: 'Guarda dos elementos del mismo grupo, en periodos distintos.',
