@@ -208,3 +208,16 @@ test('vitaminas, Predice: las tres opciones con el mismo molde («…, porque…
   for (const x of t) assert.match(x, /, porque /);
   assert.ok(Math.max(...n) - Math.min(...n) <= 2, n.join(','));
 });
+test('palabras que quedaban sin explicar: enzima, eteno, básico y producto natural están en el glosario; cis y polar, en su «Lee»', () => {
+  const G = require('../../../nucleo/glosario.js'), g = U.glosario, de = t => g.find(e => e.termino === t);
+  for (const t of ['enzima', 'eteno', 'básico', 'producto natural']) assert.ok(de(t) && de(t).ejemplos.length >= 3, t);
+  // «productos naturales» abre su propia definición y no la de «producto» de una reacción.
+  const curso = require('../../../app/datos/glosario/quimica.json').entradas.find(e => e.termino === 'producto');
+  const m = G.marcas('A estas sustancias se las llama productos naturales.', [curso, de('producto natural')]);
+  assert.equal(m.length, 1); assert.match(m[0].clave, /producto natural/);
+  assert.match(plano(idea(GR).lee), /cis, o sea,/); assert.match(plano(idea(VI).lee), /polar: tiene/);
+  assert.doesNotMatch(plano(U.ideas.map(i => i.ejemplos)), /también; |: también|, también\b.*también/);
+  assert.match(plano(idea(VI).ahoraTu.voz), /energía/);
+  for (const i of U.ideas) for (const c of i.juega.controles) assert.notEqual(c.etiqueta, 't', i.id);
+  for (const mesa of U.laboratorio) for (const c of mesa.controles || []) assert.ok(!['t', 'n'].includes(c.etiqueta), `${mesa.id}: ${c.id}`);
+});

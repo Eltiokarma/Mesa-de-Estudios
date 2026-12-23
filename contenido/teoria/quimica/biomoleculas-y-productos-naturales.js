@@ -66,7 +66,7 @@
   // empezar (t de 0 a 6 s). Cada unión tiene su avance q de 0 a 1: hasta 0,7 el bloque se acerca; al tocarse aparece
   // el enlace verde y su agua baja a su sitio. Los tiempos son ilustrativos (aquí no hay cinética); lo que se cuenta,
   // enlaces, aguas y masa, es exacto en cada cuadro. Sin t (predicción, «Mira», «Ahora tú»), la molécula está armada.
-  const TT = { id: 't', etiqueta: 't', min: 0, max: 6, paso: 0.1, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 1 } };
+  const TT = { id: 't', etiqueta: 'tiempo', min: 0, max: 6, paso: 0.1, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 1 } };
   const suave = x => { const y = Math.max(0, Math.min(1, x)); return y * y * (3 - 2 * y); };
   const avanceU = (t, U) => (t === undefined ? U : Math.max(0, Math.min(1, (t - 0.4) / 4.4)) * U);
   const qU = (s, i) => Math.max(0, Math.min(1, s - i));
@@ -373,7 +373,7 @@
       tarjetas: [
         { titulo: 'Grasas y aceites', texto: 'La manteca es sólida y el aceite de cocina es líquido, pero los dos son lípidos. Así se llama a las sustancias de los seres vivos que no se mezclan con el agua.' },
         { titulo: 'Las piezas', texto: 'Una grasa se arma con dos tipos de piezas. Una es el glicerol, C₃H₈O₃, que tiene tres grupos OH. La otra son los ácidos grasos, cadenas largas de carbono con un grupo COOH en la punta.' },
-        { titulo: 'Con dobles o sin dobles', texto: 'Un ácido graso saturado solo tiene enlaces simples entre sus carbonos y su cadena es recta. Si tiene algún doble enlace, es insaturado. Cuando el doble es cis, la cadena se dobla en ese punto y se acomoda peor junto a las otras.' },
+        { titulo: 'Con dobles o sin dobles', texto: 'Un ácido graso saturado solo tiene enlaces simples entre sus carbonos y su cadena es recta. Si tiene algún doble enlace, es insaturado. Cuando el doble es cis, o sea, cuando la cadena llega y sale por el mismo lado del doble, la cadena se dobla en ese punto y se acomoda peor junto a las otras.' },
       ],
     },
     juega: {
@@ -672,7 +672,7 @@
       voz: 'Mira qué vitaminas terminan en la misma capa.',
       pieza: 'quim-particulas',
       controles: [{ id: 'k', etiqueta: 'Vitamina', opciones: ['A', 'D', 'C', 'B12'].map(k => ({ valor: k, texto: VIT[k][0] })) },
-        { id: 't', etiqueta: 't', min: 0, max: 8, paso: 0.1, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 1 } }],
+        { id: 't', etiqueta: 'tiempo', min: 0, max: 8, paso: 0.1, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 1 } }],
       dibujo: val => reparto(val.k, val.t).dib,
       // Sin arrastre, a propósito: llevar la vitamina a su capa sería responder con el gesto la pregunta de «Ahora
       // tú». Aquí las moléculas van solas y el alumno lee por qué. Las columnas de «Mira» dicen la razón.
@@ -732,7 +732,7 @@
     },
     ejemplos: EJEMPLOS_VIT,
     resuelve: { generar: s => resolverDesde(de('vitaminas-solubilidad'), s) },
-    ahoraTu: { voz: 'Compara los carbonos con los grupos polares.', generar: s => desdeGenerador(de('vitaminas-solubilidad'), s) },
+    ahoraTu: { voz: 'Mira primero qué piden: dónde se disuelve o cuánta energía.', generar: s => desdeGenerador(de('vitaminas-solubilidad'), s) },
   };
 
   // ---------- Idea 5: alcaloides, polifenoles y el color ----------
@@ -835,7 +835,7 @@
     ej3('Tres afirmaciones', 'I. La luz de 455 nm es visible. II. Toda sustancia natural con N es un alcaloide. III. Un CH₂ entre dos dobles corta la serie alternada. ¿Cuál es la secuencia de verdadero (V) y falso (F)?', [D.visible, D.familias], ['455 está entre 400 y 700: I es verdadera. Los aminoácidos tienen N y no son alcaloides: II es falsa. Con un CH₂ en medio ya no hay doble, simple, doble: III es verdadera.'],
       'VFV', [['VVV', 'cree que basta con tener N'], ['FVV', 'saca 455 nm de la luz visible y cree que basta con tener N'], ['VFF', 'no ve el corte que hace el CH₂'], ['FFV', 'saca 455 nm de la luz visible']], 'E'),
     ej3('La única incolora', 'Cinco sustancias absorben, como máximo, las longitudes de onda que se indican. ¿Cuál es incolora?', [D.visible], [['La incolora no absorbe nada de luz visible: su valor máximo está por debajo de 400 nm.', '330 nm < 400 nm']],
-      nm(330), [[nm(430), 'está dentro de la luz visible'], [nm(500), 'también'], [nm(620), 'también'], [nm(470), 'también']], 'B'),
+      nm(330), [[nm(430), 'está dentro de la luz visible'], [nm(500), 'pasa de 400 nm'], [nm(620), 'queda entre 400 y 700 nm'], [nm(470), 'supera los 400 nm']], 'B'),
     ej3('Ordenar tres moléculas', 'X tiene un doble enlace; Y, tres dobles alternados seguidos; Z, tres dobles: dos van seguidos y el tercero queda separado por un CH₂. ¿Cuál es el orden de menor a mayor λ?', [D.alternados], [['Solo cuentan los dobles alternados seguidos.', 'X: 1   ·   Z: 2   ·   Y: 3']],
       'X, Z, Y', [['X, Y, Z', 'pone a Z después de Y, con menos dobles seguidos'], ['Y, Z, X', 'ordena de mayor a menor'], ['Z, X, Y', 'olvida que Z tiene dos seguidos'], ['Z, Y, X', 'pone al final la molécula de un solo doble']], 'D'),
   ];
@@ -914,7 +914,7 @@
       hecho: 'El árbol nacional del Perú guarda un alcaloide',
       parrafos: [
         'La quina es el árbol nacional del Perú y crece en los bosques de montaña de los Andes. De la corteza de ese árbol se extrae una sustancia llamada quinina.',
-        'La quinina es básica y tiene un N dentro de un anillo aromático y otro en un segundo grupo de anillos. Por ese rasgo es un alcaloide, y no por salir de una corteza.',
+        'La quinina es básica y tiene dos N: uno dentro de un anillo aromático y otro en un anillo distinto, que no lo es. Por ese rasgo es un alcaloide, y no por salir de una corteza.',
       ],
       figura: anilloQuinina(),
       pregunta: {
@@ -1002,7 +1002,7 @@
     consigna: 'Elige un alimento y gira una de sus moléculas. Son maquetas simplificadas, sin todos los átomos y cada una a su escala. Se arman solas.',
     controles: [
       { id: 'caso', etiqueta: 'Alimento', opciones: Object.keys(ALIM).map(k => ({ valor: k, texto: ALIM[k].boton })), inicio: 'almidon' },
-      { id: 'n', etiqueta: 'n', color: 'c-i', min: 12, max: 20, paso: 2, inicio: 16, unidad: '', decimales: 0 },
+      { id: 'n', etiqueta: 'n unidades', color: 'c-i', min: 12, max: 20, paso: 2, inicio: 16, unidad: '', decimales: 0 },
       Object.assign({}, TT, { inicio: 4 }),
     ],
     dibujo: val => {
@@ -1062,6 +1062,16 @@
     // un orden de reacción, «hidrólisis parcial» no es una presión parcial). No se marcan: su definición confundiría.
     glosarioSin: ['grupo', 'bloque', 'solución saturada', 'orden de reacción', 'presión parcial'],
     glosario: [
+      // Cierre del 23 dic (lector en frío): cuatro palabras que la unidad usaba sin explicar. «producto natural» es local
+      // para que «productos naturales» no abra la definición de producto de una reacción.
+      { termino: 'enzima', def: 'Proteína que acelera una reacción química de los seres vivos y no se gasta en ella.',
+        formas: ['enzima', 'enzimas'], ejemplos: ['La amilasa de la saliva corta el almidón.', 'La lipasa corta los ésteres de una grasa.', 'La pepsina del estómago corta enlaces peptídicos.'], ver: ['hidrólisis', 'proteína'] },
+      { termino: 'eteno', def: 'Hidrocarburo de dos carbonos unidos por un doble enlace, CH₂=CH₂. También se llama etileno.',
+        ejemplos: ['Su fórmula es C₂H₄.', 'Es un gas incoloro.', 'Tiene un solo doble enlace C=C.'], ver: ['carotenoide'] },
+      { termino: 'básico', def: 'Que puede recibir un H⁺ de un ácido, como hace una base.',
+        formas: ['básico', 'básica', 'básicos', 'básicas', 'base débil'], ejemplos: ['El amoníaco, NH₃, por su N.', 'La cafeína, por los N de sus anillos.', 'La quinina, por sus dos N.'], ver: ['alcaloide'] },
+      { termino: 'producto natural', local: true, def: 'Sustancia que fabrica un ser vivo, sobre todo una planta, y que se puede extraer de él.',
+        formas: ['producto natural', 'productos naturales'], ejemplos: ['La cafeína del café.', 'La quinina de la corteza de la quina.', 'El β-caroteno de la zanahoria.'], ver: ['alcaloide', 'polifenol'] },
       { termino: 'carbohidrato', simple: 'Un azúcar, o una cadena de azúcares.', def: 'Azúcar simple o molécula hecha de azúcares simples unidos entre sí.',
         formas: ['carbohidrato', 'carbohidratos'], ejemplos: ['Glucosa: un azúcar simple.', 'Sacarosa, el azúcar de mesa: dos azúcares unidos.', 'Almidón: una cadena de muchas glucosas.'], ver: ['monosacárido', 'almidón'] },
       { termino: 'monosacárido', simple: 'Un azúcar simple, que no se separa en otros.', def: 'Azúcar simple que no se separa en azúcares más pequeños al hidrolizarlo.',
@@ -1113,7 +1123,7 @@
         consigna: 'En cámara lenta, los bloques se unen solos. Arrastra el último para alargar; ciérralo en anillo y cuenta uniones y aguas otra vez.',
         controles: [
           { id: 'b', etiqueta: 'Bloques', opciones: [{ valor: 'glc', texto: 'Glucosas' }, { valor: 'aa', texto: 'Aminoácidos' }] },
-          { id: 'n', etiqueta: 'n', color: 'c-i', min: 1, max: 8, paso: 1, inicio: 4, unidad: '', decimales: 0 },
+          { id: 'n', etiqueta: 'n bloques', color: 'c-i', min: 1, max: 8, paso: 1, inicio: 4, unidad: '', decimales: 0 },
           { id: 'forma', etiqueta: 'Forma', opciones: [{ valor: 'abierta', texto: 'Cadena' }, { valor: 'anillo', texto: 'Anillo' }] },
           TT,
         ],
