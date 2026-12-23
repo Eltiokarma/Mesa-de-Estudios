@@ -663,11 +663,11 @@
       ['tie', 'Ayer faltó pan en casa', '«There is» habla de ahora.'],
     ], { w: 'no' }),
     Q(D('School trip', ['mural', 'Mural del colegio, en Juliaca', 'la dirección', 'los alumnos de 3.º'], [
-      '[w:Most] students will travel by bus.', 'The others will go by train.',
-    ]), null, 'La mayoría irá en bus y los demás en tren', '«most» es la mayoría, y «will travel» dice que el viaje todavía no pasa.', [
-      ['alc', 'Todos los alumnos irán en bus', '«most» es la mayoría: los demás van en tren.'],
-      ['tie', 'La mayoría fue en bus y el resto en tren', '«will travel» habla de lo que va a pasar.'],
-      ['cer', 'Unos cuantos irán en bus y los demás en tren', '«most» es más de la mitad, no unos cuantos.'],
+      '[w:Most] students will travel by bus.', 'The others will go by combi.',
+    ]), null, 'La mayoría irá en bus y los demás en combi', '«most» es la mayoría, y «will travel» dice que el viaje todavía no pasa.', [
+      ['alc', 'Todos los alumnos irán en bus', '«most» es la mayoría: los demás van en combi.'],
+      ['tie', 'La mayoría fue en bus y el resto en combi', '«will travel» habla de lo que va a pasar.'],
+      ['cer', 'Unos cuantos irán en bus y los demás en combi', '«most» es más de la mitad, no unos cuantos.'],
     ], { w: 'Most' }),
     Q(D('Mensaje de Pilar', ['mensaje', 'Chat del equipo de vóley', 'Pilar'], [
       'We [w:used to] train on Saturdays.', 'Now we train on Sundays.',

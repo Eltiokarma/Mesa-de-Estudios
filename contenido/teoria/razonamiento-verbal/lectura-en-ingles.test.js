@@ -480,3 +480,7 @@ test('auditoría 2: el glosario no da la misión del juego de la idea 1, y dos �
   const bill = opcionesTodas().find(o => o.texto === 'Un billete').siFuera;
   assert.ok(!/suele significar/.test(bill), '«bill» no suele ser «billete»: también puede serlo');
 });
+test('auditoría 2: creíble (contrato, punto 10): un paseo escolar de 3.º no reparte a sus alumnos entre el bus y el tren', () => {
+  const v = TODOS.map(x => [textoDoc(x.d), ...(x.ops || [])].join(' ')).join(' ');
+  assert.ok(!/by train|en tren/.test(v));
+});
