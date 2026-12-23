@@ -1417,7 +1417,8 @@
      ],
      "plantillas": [
       "ondas-electromagneticas",
-      "refraccion-snell"
+      "refraccion-snell",
+      "ondas-electromagneticas-practica"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/fisica/ondas-electromagneticas.js",
@@ -1434,9 +1435,9 @@
       "ideas": 4,
       "titulos": {
        "campos-cruzados": "E y B, juntos y cruzados",
-       "todas-a-c": "Todas viajan a c",
+       "todas-a-c": "Cuánto tarda una señal en llegar",
        "espectro": "El espectro es una regla",
-       "cambio-de-medio": "Al entrar, f se queda"
+       "cambio-de-medio": "La luz entra a otro medio"
       },
       "lab": {
        "mesas": "onda-lugares-3d onda-3d regla-continua onda-larga cambio-medio juego-todas-a-c",
@@ -1447,7 +1448,7 @@
         "cambio-de-medio": "col n"
        }
       },
-      "terminos": 32
+      "terminos": 52
      }
     },
     {
@@ -1582,7 +1583,7 @@
         "incertidumbre": "x"
        }
       },
-      "terminos": 65
+      "terminos": 67
      }
     }
    ]
@@ -3128,6 +3129,7 @@
       "quimica.reacciones-y-balance"
      ],
      "plantillas": [
+      "ambiente-y-quimica-aplicada-practica",
       "quimica-ambiente",
       "quimica-conceptos"
      ],
@@ -3139,29 +3141,31 @@
        "/nucleo/kit/piezas/quim-molecula.js",
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/cielo3d.js",
-       "/nucleo/kit/piezas/quim-ambiente-3d.js"
+       "/nucleo/kit/piezas/quim-ambiente-3d.js",
+       "/nucleo/kit/piezas/quim-ambiente.js",
+       "/plantillas/ambiente-y-quimica-aplicada-practica/motor.js"
       ],
       "ideas": 6,
       "titulos": {
        "cadenas-del-aire": "Cada problema, su cadena",
-       "filtrar-no-desinfecta": "Agua clara no es segura",
-       "eutrofizacion": "Más nutrientes, menos oxígeno",
+       "filtrar-no-desinfecta": "Las etapas del agua potable",
+       "eutrofizacion": "Un lago con demasiados nutrientes",
        "reciclaje-flujos": "Reciclar se mide con flujos",
-       "polimeros-adicion": "No toda unión suelta agua",
+       "polimeros-adicion": "Cómo se arma un plástico",
        "superficie-nano-corrosion": "Más pedazos, más superficie"
       },
       "lab": {
        "mesas": "maquetas-3d tres-filtros cubo-partido juego-eutrofizacion juego-polimeros-adicion",
        "juegos": {
         "cadenas-del-aire": "k t",
-        "filtrar-no-desinfecta": "e",
+        "filtrar-no-desinfecta": "c e",
         "eutrofizacion": "n t",
         "reciclaje-flujos": "a b",
-        "polimeros-adicion": "n",
+        "polimeros-adicion": "m n",
         "superficie-nano-corrosion": "k"
        }
       },
-      "terminos": 50
+      "terminos": 59
      }
     }
    ]
@@ -7197,7 +7201,7 @@
         "faja-y-eje": "n1 r2"
        }
       },
-      "terminos": 45
+      "terminos": 46
      },
      "apertura": "/contenido/aperturas/trigonometria/longitud-de-arco-y-sector.js"
     },
@@ -7257,7 +7261,7 @@
         "complementarias": "g"
        }
       },
-      "terminos": 50
+      "terminos": 51
      },
      "apertura": "/contenido/aperturas/trigonometria/razones-trigonometricas-agudas.js",
      "camino": "/contenido/camino/trigonometria/razones-trigonometricas-agudas.js"
@@ -7318,7 +7322,7 @@
         "angulo-observacion": "d"
        }
       },
-      "terminos": 48
+      "terminos": 49
      },
      "apertura": "/contenido/aperturas/trigonometria/triangulos-rectangulos.js",
      "camino": "/contenido/camino/trigonometria/triangulos-rectangulos.js"
@@ -7348,11 +7352,13 @@
       "algebra.ecuaciones-lineales-y-cuadraticas"
      ],
      "plantillas": [
+      "recta-en-el-plano-practica",
       "geometria-analitica"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/trigonometria/recta-en-el-plano.js",
       "requiere": [
+       "/nucleo/kit/piezas/geo-figura.js",
        "/nucleo/kit/piezas/trig-plano.js",
        "/nucleo/recta3d.js",
        "/nucleo/kit/piezas/trig-pendiente-3d.js"
@@ -7360,11 +7366,11 @@
       "ideas": 6,
       "titulos": {
        "distancia": "La distancia es una hipotenusa",
-       "division": "Promedio con pesos cruzados",
-       "baricentro-area": "Caja menos esquinas",
-       "pendiente": "Lo que sube por paso",
-       "ecuaciones": "Tres ecuaciones, una recta",
-       "paralelas-perpendiculares": "Paralelas, perpendiculares y distancia"
+       "division": "Dividir un segmento con pesos",
+       "baricentro-area": "Baricentro y área con coordenadas",
+       "pendiente": "La pendiente es una tangente",
+       "ecuaciones": "Las formas de la ecuación",
+       "paralelas-perpendiculares": "Paralelas, perpendiculares y ángulos"
       },
       "lab": {
        "mesas": "pendiente-3d dos-puntos recta-y-punto triangulo-libre juego-distancia juego-division juego-ecuaciones",
@@ -7377,7 +7383,7 @@
         "paralelas-perpendiculares": "m"
        }
       },
-      "terminos": 39
+      "terminos": 54
      }
     },
     {
@@ -7438,7 +7444,7 @@
         "coterminales-negativos": "g n"
        }
       },
-      "terminos": 63
+      "terminos": 64
      },
      "apertura": "/contenido/aperturas/trigonometria/angulos-en-posicion-normal.js",
      "camino": "/contenido/camino/trigonometria/angulos-en-posicion-normal.js"
@@ -7500,7 +7506,7 @@
         "cofuncion": "p"
        }
       },
-      "terminos": 61
+      "terminos": 62
      },
      "apertura": "/contenido/aperturas/trigonometria/reduccion-al-primer-cuadrante.js",
      "camino": "/contenido/camino/trigonometria/reduccion-al-primer-cuadrante.js"
@@ -7569,7 +7575,7 @@
         "areas-ct": "g"
        }
       },
-      "terminos": 77
+      "terminos": 78
      },
      "camino": "/contenido/camino/trigonometria/circunferencia-trigonometrica.js"
     },
@@ -7631,7 +7637,7 @@
         "auxiliares": "x"
        }
       },
-      "terminos": 57
+      "terminos": 58
      },
      "camino": "/contenido/camino/trigonometria/identidades-fundamentales.js"
     },
@@ -7699,7 +7705,7 @@
         "una-sola-onda": "x"
        }
       },
-      "terminos": 58
+      "terminos": 59
      },
      "camino": "/contenido/camino/trigonometria/arcos-compuestos.js"
     },
@@ -7760,7 +7766,7 @@
         "angulo-triple": "x"
        }
       },
-      "terminos": 53
+      "terminos": 54
      },
      "camino": "/contenido/camino/trigonometria/arcos-multiples.js"
     },
@@ -7821,7 +7827,7 @@
         "doblar-y-doblar": "x n"
        }
       },
-      "terminos": 64
+      "terminos": 65
      },
      "camino": "/contenido/camino/trigonometria/transformaciones-trigonometricas.js"
     },
@@ -7955,7 +7961,7 @@
         "componer": "g"
        }
       },
-      "terminos": 71
+      "terminos": 72
      },
      "camino": "/contenido/camino/trigonometria/funciones-trigonometricas-inversas.js"
     },
@@ -8020,7 +8026,7 @@
         "factorizar": "c"
        }
       },
-      "terminos": 49
+      "terminos": 50
      },
      "camino": "/contenido/camino/trigonometria/ecuaciones-trigonometricas.js"
     },
@@ -8083,7 +8089,7 @@
         "rumbos": "t q"
        }
       },
-      "terminos": 58
+      "terminos": 60
      },
      "camino": "/contenido/camino/trigonometria/triangulos-oblicuangulos.js"
     },
@@ -8143,7 +8149,7 @@
         "area-cuadrilatero": "t"
        }
       },
-      "terminos": 51
+      "terminos": 53
      },
      "camino": "/contenido/camino/trigonometria/areas-y-lineas-notables.js"
     },
@@ -10432,6 +10438,30 @@
    "archivos": [
     "/plantillas/acidos-bases-practica/generador.js",
     "/plantillas/acidos-bases-practica/papel.json"
+   ]
+  },
+  "ambiente-y-quimica-aplicada-practica": {
+   "id": "ambiente-y-quimica-aplicada-practica",
+   "titulo": "Ambiente y química aplicada",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "quimica.ambiente-y-quimica-aplicada"
+   ],
+   "url": "#/practica/ambiente-y-quimica-aplicada-practica",
+   "ideas": [
+    "cadenas-del-aire",
+    "filtrar-no-desinfecta",
+    "eutrofizacion",
+    "reciclaje-flujos",
+    "polimeros-adicion",
+    "superficie-nano-corrosion"
+   ],
+   "papel": "/plantillas/ambiente-y-quimica-aplicada-practica/papel.json",
+   "archivos": [
+    "/plantillas/ambiente-y-quimica-aplicada-practica/generador.js",
+    "/plantillas/ambiente-y-quimica-aplicada-practica/papel.json"
    ]
   },
   "ampliadora": {
@@ -13513,7 +13543,8 @@
     "/plantillas/geometria-analitica/papel.json"
    ],
    "rehacer": [
-    "geometria.geometria-analitica"
+    "geometria.geometria-analitica",
+    "trigonometria.recta-en-el-plano"
    ]
   },
   "geometria-analitica-practica": {
@@ -14690,6 +14721,28 @@
     "fisica.optica-geometrica"
    ]
   },
+  "ondas-electromagneticas-practica": {
+   "id": "ondas-electromagneticas-practica",
+   "titulo": "Ondas electromagnéticas",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "fisica.ondas-electromagneticas"
+   ],
+   "url": "#/practica/ondas-electromagneticas-practica",
+   "ideas": [
+    "campos-cruzados",
+    "todas-a-c",
+    "espectro",
+    "cambio-de-medio"
+   ],
+   "papel": "/plantillas/ondas-electromagneticas-practica/papel.json",
+   "archivos": [
+    "/plantillas/ondas-electromagneticas-practica/generador.js",
+    "/plantillas/ondas-electromagneticas-practica/papel.json"
+   ]
+  },
   "ondas-llegadas": {
    "id": "ondas-llegadas",
    "titulo": "El temblor y el trueno",
@@ -15217,6 +15270,9 @@
     "/plantillas/quimica-ambiente/index.html",
     "/plantillas/quimica-ambiente/motor.js",
     "/plantillas/quimica-ambiente/papel.json"
+   ],
+   "rehacer": [
+    "quimica.ambiente-y-quimica-aplicada"
    ]
   },
   "quimica-conceptos": {
@@ -15422,6 +15478,30 @@
    "archivos": [
     "/plantillas/reales-practica/generador.js",
     "/plantillas/reales-practica/papel.json"
+   ]
+  },
+  "recta-en-el-plano-practica": {
+   "id": "recta-en-el-plano-practica",
+   "titulo": "La recta en el plano: práctica",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "trigonometria.recta-en-el-plano"
+   ],
+   "url": "#/practica/recta-en-el-plano-practica",
+   "ideas": [
+    "distancia",
+    "division",
+    "baricentro-area",
+    "pendiente",
+    "ecuaciones",
+    "paralelas-perpendiculares"
+   ],
+   "papel": "/plantillas/recta-en-el-plano-practica/papel.json",
+   "archivos": [
+    "/plantillas/recta-en-el-plano-practica/generador.js",
+    "/plantillas/recta-en-el-plano-practica/papel.json"
    ]
   },
   "refraccion-snell": {

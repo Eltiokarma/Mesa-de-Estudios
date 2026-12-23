@@ -1,0 +1,197 @@
+{
+  "plantilla": "recta-en-el-plano-practica",
+  "nota": "Un caso por tipo (19 tipos, seis ideas). entrada: la idea y el tipo que da generar(semilla, { idea }); esperado.texto: el texto de la alternativa que cumple.",
+  "verificacion": "Camino aparte (23 dic 2026; la función «esperado» de generador.test.js): tantea valores, mide distancias, áreas y ángulos sin las fórmulas del generador, y elige la única alternativa que coincide; no mira cuál marca el generador.",
+  "casos": [
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "distancia",
+        "tipo": "tramo"
+      },
+      "esperado": {
+        "texto": "17 km"
+      }
+    },
+    {
+      "semilla": 12,
+      "entrada": {
+        "idea": "distancia",
+        "tipo": "perimetro"
+      },
+      "esperado": {
+        "texto": "50 m"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "distancia",
+        "tipo": "equidista"
+      },
+      "esperado": {
+        "texto": "6"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "division",
+        "tipo": "extremo"
+      },
+      "esperado": {
+        "texto": "(−9; −9)"
+      }
+    },
+    {
+      "semilla": 14,
+      "entrada": {
+        "idea": "division",
+        "tipo": "reparto"
+      },
+      "esperado": {
+        "texto": "(5; 11)"
+      }
+    },
+    {
+      "semilla": 5,
+      "entrada": {
+        "idea": "division",
+        "tipo": "prolonga"
+      },
+      "esperado": {
+        "texto": "(−11; −7)"
+      }
+    },
+    {
+      "semilla": 3,
+      "entrada": {
+        "idea": "baricentro-area",
+        "tipo": "baricentro"
+      },
+      "esperado": {
+        "texto": "(5; 5)"
+      }
+    },
+    {
+      "semilla": 17,
+      "entrada": {
+        "idea": "baricentro-area",
+        "tipo": "area"
+      },
+      "esperado": {
+        "texto": "7,5 m²"
+      }
+    },
+    {
+      "semilla": 10,
+      "entrada": {
+        "idea": "baricentro-area",
+        "tipo": "cuadrilatero"
+      },
+      "esperado": {
+        "texto": "33 m²"
+      }
+    },
+    {
+      "semilla": 4,
+      "entrada": {
+        "idea": "pendiente",
+        "tipo": "a-angulo"
+      },
+      "esperado": {
+        "texto": "60°"
+      }
+    },
+    {
+      "semilla": 22,
+      "entrada": {
+        "idea": "pendiente",
+        "tipo": "entre-puntos"
+      },
+      "esperado": {
+        "texto": "37°"
+      }
+    },
+    {
+      "semilla": 11,
+      "entrada": {
+        "idea": "pendiente",
+        "tipo": "falta"
+      },
+      "esperado": {
+        "texto": "−3"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "ecuaciones",
+        "tipo": "leer"
+      },
+      "esperado": {
+        "texto": "4/5"
+      }
+    },
+    {
+      "semilla": 24,
+      "entrada": {
+        "idea": "ecuaciones",
+        "tipo": "por-punto"
+      },
+      "esperado": {
+        "texto": "y = 5x − 17"
+      }
+    },
+    {
+      "semilla": 16,
+      "entrada": {
+        "idea": "ecuaciones",
+        "tipo": "corte-x"
+      },
+      "esperado": {
+        "texto": "(5; 0)"
+      }
+    },
+    {
+      "semilla": 7,
+      "entrada": {
+        "idea": "paralelas-perpendiculares",
+        "tipo": "perpendicular"
+      },
+      "esperado": {
+        "texto": "−4/5"
+      }
+    },
+    {
+      "semilla": 8,
+      "entrada": {
+        "idea": "paralelas-perpendiculares",
+        "tipo": "angulo"
+      },
+      "esperado": {
+        "texto": "60°"
+      }
+    },
+    {
+      "semilla": 18,
+      "entrada": {
+        "idea": "paralelas-perpendiculares",
+        "tipo": "paso"
+      },
+      "esperado": {
+        "texto": "y = −(1/3)x − 1"
+      }
+    },
+    {
+      "semilla": 19,
+      "entrada": {
+        "idea": "paralelas-perpendiculares",
+        "tipo": "distancia"
+      },
+      "esperado": {
+        "texto": "5 km"
+      }
+    }
+  ]
+}

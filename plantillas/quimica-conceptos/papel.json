@@ -53,6 +53,7 @@
       "id": "p4",
       "nivel": "intermedio",
       "enunciado": "Sobre la contaminación del aire: I. Los CFC dañan la capa de ozono. II. El monóxido de carbono es tóxico porque se une a la hemoglobina. III. El ozono de la estratósfera es un contaminante que daña los pulmones de las personas.",
+      "datos": ["CFC: gases con cloro que suben hasta la estratosfera", "Hemoglobina: proteína de la sangre que transporta el O₂", "Estratosfera: capa del aire entre unos 10 y 50 km de altura"],
       "respuesta": "VVF",
       "pasos": [
         "I es V: el cloro que liberan los CFC en la estratósfera destruye moléculas de ozono.",

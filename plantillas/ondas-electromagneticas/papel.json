@@ -194,7 +194,7 @@
     },
     {
       "id": "p8",
-      "unidades": ["fisica.optica-geometrica", "fisica.ondas-electromagneticas"],
+      "unidades": ["fisica.ondas-electromagneticas"],
       "nivel": "intermedio",
       "enunciado": "Una luz roja de 660 nm (medida en el aire) entra a un vidrio de índice n = 3/2. Con c = 3 × 10⁸ m/s, ¿cuánto valen su rapidez, su longitud de onda y su frecuencia dentro del vidrio? ¿Cambia el color?",
       "respuesta": "v = 2 × 10⁸ m/s; λ' = 440 nm; f = 5/11 × 10¹⁵ ≈ 4,55 × 10¹⁴ Hz, la misma de afuera. El color no cambia: lo pone la frecuencia.",
@@ -353,7 +353,7 @@
     },
     {
       "id": "p11",
-      "unidades": ["fisica.optica-geometrica", "fisica.ondas-electromagneticas"],
+      "unidades": ["fisica.optica-geometrica"],
       "nivel": "intermedio",
       "enunciado": "Un rayo de luz sale del agua (n = 4/3) hacia el aire con 37° respecto a la normal. Con sen 37° = 3/5, ¿qué ángulo forma con la normal el rayo que sale al aire? ¿Se acerca o se aleja de la normal?",
       "respuesta": "53°: se aleja de la normal.",
@@ -411,7 +411,7 @@
     },
     {
       "id": "p12",
-      "unidades": ["fisica.optica-geometrica", "fisica.ondas-electromagneticas"],
+      "unidades": ["fisica.optica-geometrica"],
       "nivel": "avanzado",
       "enunciado": "Un bloque de vidrio de índice 5/3 está rodeado de aire. ¿Cuál es su ángulo límite? Dentro del vidrio, un rayo llega a la superficie con 30° respecto a la normal y otro con 53°. ¿Cuál de los dos sale al aire? (sen 37° = 3/5, sen 53° = 4/5)",
       "respuesta": "L = 37°. El de 30° sale (sen r = 5/6); el de 53° no sale: se refleja todo (reflexión total).",
