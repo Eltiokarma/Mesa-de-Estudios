@@ -224,17 +224,17 @@
       "respaldo": "hipotesis",
       "describe": "Corre el ciclo de las potencias de i un lugar (i⁰ = i)"
     },
-    "AL22-quitar-las-barras": {
-      "respaldo": "parcial",
-      "describe": "Quita las barras del valor absoluto: |x − a| ≤ r como x ≤ a + r"
-    },
-    "NR5-dentro-por-fuera": {
+    "NR3-diferencia-como-interseccion": {
       "respaldo": "hipotesis",
-      "describe": "Confunde «a lo más r de a» con los dos rayos de afuera"
+      "describe": "En A − B se queda con lo que A y B comparten, en vez de quitarlo"
     },
-    "NR6-distancia-desde-menos-a": {
+    "NR4-deja-el-extremo-que-b-quita": {
       "respaldo": "hipotesis",
-      "describe": "Mide la distancia desde −a: cambia el signo del centro"
+      "describe": "En A − B deja con corchete un extremo que B contenía"
+    },
+    "NR3-diferencia-al-reves": {
+      "respaldo": "hipotesis",
+      "describe": "Calcula B − A en vez de A − B"
     },
     "AL20-no-invertir-con-negativo": {
       "respaldo": "hipotesis",
@@ -1312,54 +1312,54 @@
       "par": "re-01",
       "plantilla": "numeros-reales",
       "unidad": "algebra.numeros-reales",
-      "mide": "|x − a| ≤ r es un trozo: los x que están a lo más r de a",
+      "mide": "A − B con B dentro de A: quedan dos trozos, y cada extremo de B pasa al resultado con el corchete contrario",
       "A": {
-        "enunciado": "¿Qué conjunto de números reales es la solución de |x − 5| ≤ 4?",
+        "enunciado": "Sean A = [−2; 6] y B = ⟨1; 4]. ¿Cuál es el conjunto A − B?",
         "datos": {
-          "a": 5,
-          "r": 4
+          "A": "[−2; 6]",
+          "B": "⟨1; 4]"
         },
         "opciones": [
           {
-            "texto": "⟨−∞; 9]",
-            "error": "AL22-quitar-las-barras"
+            "texto": "⟨1; 4]",
+            "error": "NR3-diferencia-como-interseccion"
           },
           {
-            "texto": "[1; 9]",
+            "texto": "[−2; 1] ∪ ⟨4; 6]",
             "correcta": true
           },
           {
-            "texto": "⟨−∞; 1] ∪ [9; +∞⟩",
-            "error": "NR5-dentro-por-fuera"
+            "texto": "[−2; 1] ∪ [4; 6]",
+            "error": "NR4-deja-el-extremo-que-b-quita"
           },
           {
-            "texto": "[−9; −1]",
-            "error": "NR6-distancia-desde-menos-a"
+            "texto": "∅",
+            "error": "NR3-diferencia-al-reves"
           }
         ]
       },
       "B": {
-        "enunciado": "¿Qué conjunto de números reales es la solución de |x − 3| ≤ 5?",
+        "enunciado": "Sean A = [0; 7⟩ y B = [2; 5]. ¿Cuál es el conjunto A − B?",
         "datos": {
-          "a": 3,
-          "r": 5
+          "A": "[0; 7⟩",
+          "B": "[2; 5]"
         },
         "opciones": [
           {
-            "texto": "⟨−∞; 8]",
-            "error": "AL22-quitar-las-barras"
+            "texto": "[2; 5]",
+            "error": "NR3-diferencia-como-interseccion"
           },
           {
-            "texto": "[−2; 8]",
+            "texto": "[0; 2⟩ ∪ ⟨5; 7⟩",
             "correcta": true
           },
           {
-            "texto": "⟨−∞; −2] ∪ [8; +∞⟩",
-            "error": "NR5-dentro-por-fuera"
+            "texto": "[0; 2] ∪ [5; 7⟩",
+            "error": "NR4-deja-el-extremo-que-b-quita"
           },
           {
-            "texto": "[−8; 2]",
-            "error": "NR6-distancia-desde-menos-a"
+            "texto": "∅",
+            "error": "NR3-diferencia-al-reves"
           }
         ]
       }

@@ -217,17 +217,17 @@
      "respaldo": "hipotesis",
      "describe": "Corre el ciclo de las potencias de i un lugar (i⁰ = i)"
     },
-    "AL22-quitar-las-barras": {
-     "respaldo": "parcial",
-     "describe": "Quita las barras del valor absoluto: |x − a| ≤ r como x ≤ a + r"
-    },
-    "NR5-dentro-por-fuera": {
+    "NR3-diferencia-como-interseccion": {
      "respaldo": "hipotesis",
-     "describe": "Confunde «a lo más r de a» con los dos rayos de afuera"
+     "describe": "En A − B se queda con lo que A y B comparten, en vez de quitarlo"
     },
-    "NR6-distancia-desde-menos-a": {
+    "NR4-deja-el-extremo-que-b-quita": {
      "respaldo": "hipotesis",
-     "describe": "Mide la distancia desde −a: cambia el signo del centro"
+     "describe": "En A − B deja con corchete un extremo que B contenía"
+    },
+    "NR3-diferencia-al-reves": {
+     "respaldo": "hipotesis",
+     "describe": "Calcula B − A en vez de A − B"
     },
     "AL20-no-invertir-con-negativo": {
      "respaldo": "hipotesis",
