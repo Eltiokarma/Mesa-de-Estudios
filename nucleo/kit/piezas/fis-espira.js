@@ -22,6 +22,7 @@
  *   // barra
  *   barra: { largo: 10, x: 4, l: 0.5, sentido: 'entra'|'sale', v: 2, corriente: 'arriba'|'abajo'|null, brillo: 0..1,
  *            escalaV: 18,     // opcional: px por m/s; con él, el largo de la flecha de v sigue a la rapidez
+ *            regla: false,    // opcional: sin la regla de metros (la barra no avanza: mesa del laboratorio)
  *            F: true },       // opcional: la fuerza magnética sobre la barra, contra v (colores.F, tinta si falta)
  *   // transformador
  *   bobinas: { np: 100, ns: 400, vp: '220 V', vs: '880 V', ac: true },
@@ -133,13 +134,17 @@
       s += T.flecha(xm, (ARR + ABA) / 2 - sg * 22, xm, (ARR + ABA) / 2 + sg * 22, { grosor: T.GROSOR.variable, color: C.I });
       s += T.rotulo(xm + 6, (ARR + ABA) / 2 + 5, 'I', { color: C.I, peso: 700 });
     }
-    // Regla de metros bajo los rieles.
+    // Regla de metros bajo los rieles: mide el avance de la barra (x). La separación de los rieles NO sigue esa escala (ℓ
+    // se lee en su rótulo; a escala, 0,5 m serían 12 px). Con barra.regla: false no se dibuja: la mesa «Rieles con todo
+    // suelto» tiene la barra fija, y una regla en metros junto a un ℓ que no la sigue engañaba (segunda auditoría, 23 dic).
+    if (b.regla !== false) {
     const RY = ABA + 22, cada = L <= 10 ? 2 : 5;
     let rr = T.linea(X0, RY, X1, RY, { grosor: T.GROSOR.cuadricula });
     for (let m = 0; m <= L + 1e-9; m += cada) rr += T.linea(X(m), RY, X(m), RY + 6, { grosor: T.GROSOR.cuadricula }) + T.rotulo(X(m), RY + 22, Kit.formatear(m, 0), { ancla: 'middle', clase: 'kit-num' });
     // La regla dice su unidad al final (lector en frío, 23 dic: «de 0 a 10, ¿en qué?»).
     rr += T.rotulo(X0 - 14, RY + 22, 'm', { ancla: 'end', clase: 'kit-num' });
     s += `<g class="kit-regla">${rr}</g>`;
+    }
     // ℓ va a la izquierda de la barra si cabe sin tocar el foco; si no, a la derecha, bajo la flecha de I.
     if (Number.isFinite(b.l)) {
       const txt = `ℓ = ${Kit.formatear(b.l, 2)} m`, izq = xb - 10 - T.ancho(txt) > X0 + 30;

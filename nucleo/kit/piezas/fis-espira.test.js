@@ -92,3 +92,11 @@ test('barra: la regla dice «m» y el rótulo de ℓ no toca el foco, aunque la 
     assert.ok(izq > 56 + 14 + 10, `x = ${x}: el rótulo de ℓ empieza en ${izq.toFixed(0)}, encima del foco`);
   }
 });
+
+test('barra: con regla: false no se dibuja la regla de metros (mesa con la barra fija; segunda auditoría, 23 dic)', () => {
+  const d = { modo: 'barra', barra: { largo: 10, x: 4, l: 0.6, v: 3, sentido: 'entra', corriente: 'arriba' } };
+  assert.match(P.dibujar(d), /class="kit-regla"/);
+  const sin = P.dibujar({ ...d, barra: { ...d.barra, regla: false } });
+  assert.ok(!/class="kit-regla"/.test(sin) && !/>m<\/text>/.test(sin), 'la regla sigue ahí');
+  assert.match(sin, /ℓ = 0,6 m/);
+});

@@ -1368,7 +1368,7 @@
     actividad: 'Cambiar la rapidez de una barra y el campo, y mirar cuánto brilla el foco.',
     lee: {
       tarjetas: [
-        { titulo: 'La barra sobre los rieles', texto: ['Dos rieles de metal están unidos por un foco. Sobre ellos corre una barra de metal de largo ℓ, con rapidez v. Todo está en un campo magnético que entra en la pantalla. Rieles, foco y barra forman una espira.'],
+        { titulo: 'La barra sobre los rieles', texto: ['Dos rieles de metal están unidos por un foco. Sobre ellos corre una barra de metal de largo ℓ, con rapidez v. Todo está en un campo magnético que entra en la pantalla. Rieles, foco y barra forman una espira. La regla mide su avance, en metros; la separación de los rieles está agrandada.'],
           dibujo: barraFig(0.6, 2, 4) },
         { titulo: 'El área que crece', texto: ['Mientras la barra corre, el área de esa espira crece, y con ella crece el flujo. Por la ley de Faraday aparece una fem, que aquí se llama fem de movimiento, y por el foco circula corriente.'] },
         { titulo: 'Qué mirar al jugar', texto: ['El foco brilla más cuanto más potencia recibe. Cambia la rapidez de la barra y el campo, y mira la fem ', EP, ' que se lee abajo.'] },
@@ -1386,7 +1386,7 @@
       voz: 'Mira el foco y la fem.',
       leyenda: [
         { s: BB, t: 'campo, entra en la pantalla' },
-        { s: 'ℓ', t: 'largo de la barra' },
+        { s: 'ℓ', t: 'largo de la barra (no está a escala)' },
         { s: 'v', t: 'rapidez de la barra' },
         { s: 'I', t: 'corriente por la barra' },
       ],
@@ -2102,7 +2102,7 @@
   const femLibre = val => val.B * val.l * val.v;
   const barraLibre = val => {
     const e = femLibre(val), P = e * e / RES;
-    return { datos: { modo: 'barra', colores: COL4, barra: { largo: 10, x: 4, l: val.l, sentido: val.s, v: val.v, escalaV: EV, corriente: sentidoI(val), brillo: Math.min(1, P / 6.25) }, rotulo: `ε = ${f(Math.abs(e), 2)} V` }, estado: {} };
+    return { datos: { modo: 'barra', colores: COL4, barra: { largo: 10, x: 4, l: val.l, regla: false, sentido: val.s, v: val.v, escalaV: EV, corriente: sentidoI(val), brillo: Math.min(1, P / 6.25) }, rotulo: `ε = ${f(Math.abs(e), 2)} V` }, estado: {} };
   };
 
   // La espira y su sombra (laboratorio 3D, 15 nov: exploración libre, sin predicciones). Φ = B·A·cos θ lo calcula el motor
