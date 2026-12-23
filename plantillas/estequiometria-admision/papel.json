@@ -4,6 +4,7 @@
   "problemas": [
     {
       "id": "p1",
+      "datos": ["Ley: porcentaje de metal en la mena o en el concentrado"],
       "unidades": ["quimica.estequiometria", "quimica.recursos-naturales"],
       "nivel": "básico",
       "enunciado": "Una concentradora procesa 600 t de mena de cobre. La flotación entrega 45 t de concentrado con 26 % de Cu, y en el relave quedan 1,8 t de Cu. ¿Cuál era la ley de cobre de la mena?",
@@ -17,6 +18,7 @@
     },
     {
       "id": "p2",
+      "datos": ["Masa molar del Zn: 65 g/mol", "Recuperación: parte del metal de la mena que llega al concentrado"],
       "unidades": ["quimica.estequiometria", "quimica.recursos-naturales"],
       "nivel": "intermedio",
       "enunciado": "Se procesan 300 t de mena con 4 % de Zn y se obtienen 40 t de concentrado con 27 % de Zn. ¿Cuántos kilomoles de zinc se quedan en el relave? ¿Qué porcentaje del zinc se recuperó?",
@@ -30,6 +32,7 @@
     },
     {
       "id": "p3",
+      "datos": ["Masas atómicas: Pb, 207; S, 32"],
       "unidades": ["quimica.estequiometria", "quimica.recursos-naturales"],
       "nivel": "intermedio",
       "enunciado": "Una mena de 40 t contiene 15 % de galena (PbS). Si el proceso recupera el 80 % del plomo, ¿cuántos kilogramos de plomo se obtienen?",

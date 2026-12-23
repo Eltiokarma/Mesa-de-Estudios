@@ -16,6 +16,7 @@ const VIEJOS = {
   // Tanda B3 (main v336)
   'quimica.ambiente-y-quimica-aplicada': { 'filtrar-no-desinfecta': { e: rango(1, 3) }, 'polimeros-adicion': { n: rango(2, 4) } },
   'razonamiento-matematico.traslados-y-puntos-cardinales': { 'torre-que-se-muda': { n: rango(1, 5) } },
+  'quimica.recursos-naturales': { octanaje: { o: [80, 85, 90, 95, 100] } },
 };
 const combinar = o => Object.entries(o).reduce((l, [k, vs]) => l.flatMap(x => vs.map(v => Object.assign({}, x, { [k]: v }))), [{}]);
 

@@ -159,6 +159,7 @@
     },
     {
       "id": "p10",
+      "datos": ["Reducir un óxido: quitarle el oxígeno", "Tostar: calentar un sulfuro con aire"],
       "nivel": "intermedio",
       "enunciado": "Sobre la obtención de metales: I. En la flotación, el mineral cambia de composición química. II. La tostación de un sulfuro produce un óxido metálico y SO₂. III. En el alto horno, el coque aporta el monóxido de carbono que reduce el óxido de hierro.",
       "respuesta": "FVV",

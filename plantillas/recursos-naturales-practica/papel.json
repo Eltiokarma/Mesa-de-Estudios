@@ -1,0 +1,87 @@
+{
+  "titulo": "Petróleo y recursos naturales: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Un plato de la torre de destilación está a 230 °C. ¿Qué se recoge en él? Datos: Gases, hasta 30 °C; gasolina, 30 a 200; queroseno, 150 a 275; diésel, 250 a 350; residuo, desde 350. Alternativas: A) Gasolina y queroseno   B) Queroseno   C) Queroseno y diésel   D) Gasolina   E) Diésel",
+      "respuesta": "B) Queroseno",
+      "pasos": [
+        "Esa temperatura cae dentro de un solo tramo. Los demás empiezan más arriba o terminan antes.",
+        "230 °C → queroseno"
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "En un laboratorio preparan 50 mL de la mezcla patrón que detona igual que una gasolina de 88 octanos. ¿Qué volumen de heptano lleva? Datos: Escala de octanaje: isooctano, 100; heptano, 0. La mezcla patrón se mide en volumen. Alternativas: A) 25 mL   B) 12 mL   C) 50 mL   D) 6 mL   E) 44 mL",
+      "respuesta": "D) 6 mL",
+      "pasos": [
+        "El 88 % es isooctano. Lo que falta para 100 %, 12 %, es heptano.",
+        "50 · 12/100 = 6 mL"
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Se queman por completo 4 mol de octano, C₈H₁₈. ¿Cuántos mol de O₂ hacen falta? Datos: Combustión completa: todo el C pasa a CO₂ y todo el H, a H₂O. Alternativas: A) 50 mol   B) 68 mol   C) 12,5 mol   D) 34 mol   E) 32 mol",
+      "respuesta": "A) 50 mol",
+      "pasos": [
+        "Cada C₈H₁₈ da 8 CO₂ y 9 H₂O: son 16 + 9 = 25 átomos de O, y cada O₂ trae dos.",
+        "O₂ = 4 · 25/2 = 50 mol"
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Una planta trata 800 kg de mena de cobre con ley de 2 % y recupera el 80 % del metal. ¿Cuánto cobre obtiene? Datos: Ley: parte de la mena que es metal. Recuperación: parte de ese metal que se logra sacar. Alternativas: A) 624 kg   B) 656 kg   C) 16 kg   D) 12,8 kg   E) 3,2 kg",
+      "respuesta": "D) 12,8 kg",
+      "pasos": [
+        "En la roca hay 800 · 0,02 = 16 kg de cobre. De esos, se saca el 80 %.",
+        "16 · 0,8 = 12,8 kg"
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "En el craqueo, una molécula de C₁₅H₃₂ se rompe en una de C₉H₂₀ y otra más. ¿Cuál es la fórmula de la otra molécula? Datos: Craqueo: una molécula grande se rompe en otras más chicas, sin perder átomos. Alternativas: A) C₇H₁₄   B) C₆H₁₄   C) C₅H₁₂   D) C₆H₁₂   E) C₉H₂₀",
+      "respuesta": "D) C₆H₁₂",
+      "pasos": [
+        "Resto los átomos: quedan 15 − 9 = 6 carbonos y 32 − 20 = 12 hidrógenos.",
+        "C₁₅H₃₂ → C₉H₂₀ + C₆H₁₂"
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "En una llama con poco oxígeno se queman 10 moléculas de CH₄ con solo 17 de O₂. No sobra O₂ ni queda carbono suelto. ¿Cuántas moléculas de CO salen? Datos: Balance global: todo el H pasa a H₂O; el O que queda se reparte entre CO₂ y CO. Alternativas: A) 3 CO   B) Ninguna: todo sale como CO₂   C) 6 CO   D) 4 CO   E) 14 CO",
+      "respuesta": "C) 6 CO",
+      "pasos": [
+        "Hay 34 átomos de O y el agua usa 20: quedan 14 para 10 carbonos. Uno para cada carbono, y los 4 que sobran convierten 4 CO en CO₂.",
+        "10 CH₄ + 17 O₂ → 4 CO₂ + 6 CO + 20 H₂O"
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "De 1000 kg de mena, una planta obtiene 47,5 kg de plomo. Su recuperación es de 95 %. ¿Qué ley tenía la mena? Datos: Ley: parte de la mena que es metal. Recuperación: parte de ese metal que se logra sacar. Alternativas: A) 4,75 %   B) 4,51 %   C) 50 %   D) 95 %   E) 5 %",
+      "respuesta": "E) 5 %",
+      "pasos": [
+        "Lo que se obtuvo es el 95 % del metal de la roca. En la roca había 47,5 / 0,95 = 50 kg.",
+        "ley = 50 / 1000 = 0,05 = 5 %"
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "A un alto horno entran 800 kg de una mena de hierro con 70 % de Fe₂O₃. Todo el óxido se reduce. ¿Cuánto hierro sale? Datos: Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂. Masas molares: Fe₂O₃, 160 g/mol; Fe, 56 g/mol. Alternativas: A) 392 kg   B) 168 kg   C) 560 kg   D) 196 kg",
+      "respuesta": "A) 392 kg",
+      "pasos": [
+        "La mena trae 800 · 0,7 = 560 kg de Fe₂O₃. Cada 160 kg de óxido dan 2 · 56 = 112 kg de hierro.",
+        "560 · 112/160 = 392 kg"
+      ]
+    }
+  ]
+}

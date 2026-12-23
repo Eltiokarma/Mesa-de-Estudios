@@ -4,6 +4,7 @@
   "problemas": [
     {
       "id": "p1",
+      "datos": ["Masas atómicas: C, 12; H, 1; O, 16"],
       "unidades": ["quimica.recursos-naturales"],
       "nivel": "básico",
       "enunciado": "El gas de los balones de cocina es casi todo propano, C₃H₈. Balancea su combustión completa (sale CO₂ y H₂O) y su combustión incompleta en la que todo el carbono sale como CO. Comprueba que en cada una la masa de los reactivos es igual a la de los productos.",
@@ -21,6 +22,7 @@
     },
     {
       "id": "p2",
+      "datos": ["Combustión completa: todo el C pasa a CO₂ y todo el H, a H₂O", "Masas molares: C₃H₈, 44 g/mol; CO₂, 44 g/mol; O₂, 32 g/mol"],
       "unidades": ["quimica.recursos-naturales"],
       "nivel": "básico",
       "enunciado": "Una familia gasta un balón de 10 kg de propano (C₃H₈) al mes. Si todo se quema por completo, ¿cuántos kilogramos de CO₂ salen a la cocina y de ahí al aire? ¿Y cuántos kilogramos de O₂ se usaron?",
@@ -37,6 +39,7 @@
     },
     {
       "id": "p3",
+      "datos": ["Combustión completa: todo el C pasa a CO₂ y todo el H, a H₂O", "Masas molares: C₈H₁₈, 114 g/mol; CO₂, 44 g/mol"],
       "unidades": ["quimica.recursos-naturales"],
       "nivel": "intermedio",
       "enunciado": "Una mototaxi gasta 5 L de gasolina en un día. Toma la gasolina como octano (C₈H₁₈) de 0,70 g/mL y su combustión como completa. ¿Cuántos kilogramos de CO₂ echa al aire ese día?",
@@ -53,9 +56,10 @@
     },
     {
       "id": "p4",
+      "datos": ["Masas molares: C₃H₈, 44 g/mol; O₂, 32; H₂O, 18; CO, 28; CO₂, 44"],
       "unidades": ["quimica.recursos-naturales"],
       "nivel": "avanzado",
-      "enunciado": "En una cocina mal ventilada se quema 1 mol de propano con solo 4 mol de O₂. El oxígeno alcanza primero para el agua y después para el carbono, que sale como CO; si sobra oxígeno, parte del CO pasa a CO₂. ¿Cuántos moles de H₂O, CO y CO₂ se forman? Comprueba la masa.",
+      "enunciado": "En una cocina mal ventilada se quema 1 mol de propano con solo 4 mol de O₂. Haz el balance global: todo el hidrógeno termina en agua y el oxígeno que queda se reparte entre CO y CO₂, sin que sobre nada. ¿Cuántos moles de H₂O, CO y CO₂ se forman? Comprueba la masa.",
       "respuesta": "4 mol de H₂O, 2 mol de CO y 1 mol de CO₂; 172 g antes y después.",
       "pasos": [
         "Hay 4 × 2 = 8 átomos de O (en moles). Los 8 H del propano forman 4 H₂O: usan 4 O. Quedan 4.",
@@ -69,6 +73,7 @@
     },
     {
       "id": "p5",
+      "datos": ["Regla de academia: el octanaje de la mezcla es el promedio según el volumen de cada gasolina"],
       "unidades": ["quimica.recursos-naturales"],
       "nivel": "intermedio",
       "enunciado": "Un grifo mezcla 70 % de gasolina de 90 octanos con 30 % de gasolina de 97 octanos (en volumen). Con la regla de academia, ¿qué octanaje tiene la mezcla? ¿Qué porcentaje de la de 97 haría falta para llegar a 95 octanos?",
@@ -118,6 +123,7 @@
     },
     {
       "id": "p8",
+      "datos": ["Masas atómicas: Fe, 56; O, 16; C, 12"],
       "unidades": ["quimica.recursos-naturales"],
       "nivel": "avanzado",
       "enunciado": "Un alto horno recibe 2 toneladas de mineral de hierro con 80 % de hematita (Fe₂O₃). La reacción es Fe₂O₃ + 3CO → 2Fe + 3CO₂ y el rendimiento es 95 %. ¿Cuántos kilogramos de hierro se obtienen? ¿Cuántos kilogramos de CO₂ salen, si toda la hematita reacciona?",
@@ -150,6 +156,7 @@
     },
     {
       "id": "p10",
+      "datos": ["En la torre, el vapor sube y se enfría de bandeja en bandeja"],
       "unidades": ["quimica.recursos-naturales"],
       "nivel": "básico",
       "enunciado": "En una torre de destilación, las bandejas están, de abajo arriba, a 350, 250, 150 y 30 °C, y el petróleo entra a 400 °C. Cada sustancia se condensa en la primera bandeja más fría que su punto de ebullición; lo que no se condensa en ninguna sale arriba como gas. ¿Dónde sale cada una: butano (−0,5 °C), n-heptano (98,4 °C), dodecano (216,3 °C) y hexadecano (286,9 °C)? Las bandejas son, de abajo arriba: aceites y fuel, diésel, queroseno y gasolina.",
