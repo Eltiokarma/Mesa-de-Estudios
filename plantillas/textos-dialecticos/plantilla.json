@@ -5,6 +5,7 @@
   "unidades": [
     "razonamiento-verbal.textos-argumentativos-y-dialecticos"
   ],
+  "rehacer": true,
   "estado": "borrador",
   "version": "0.1.0",
   "banco": "../../contenido/razonamiento-verbal/indice-textos-dialecticos.json",

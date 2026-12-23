@@ -1775,6 +1775,27 @@ const V = {
     for (let dia = 0; dia <= 30 * 24 && x === null; dia++) if (d.V1 * (d.t1 * 30 - dia) + d.V2 * (d.t2 * 30 - dia) === 0) x = dia / 30;
     return { correcta: x, errores: { 'promedia-los-plazos': (d.t1 + d.t2) / 2, 'suma-los-plazos': d.t1 + d.t2, 'plazo-de-la-letra-mayor': d.V1 > d.V2 ? d.t1 : d.t2 } };
   },
+
+  // arl-01 y arl-02 (reserva, 22 dic, Etapa 18: «Áreas y líneas notables»). Ítems de la práctica trig-areas, verificados
+  // sin su generador: el triángulo se arma con coordenadas y el área sale del cordón (shoelace); el inradio, de la distancia
+  // del incentro (promedio de los vértices pesado por los lados opuestos) a un lado; el circunradio, del circuncentro.
+  'arl-01': d => {
+    // Isósceles: A en el origen, B y C a distancia l, con el ángulo en A = 180 − 2B entre ellas.
+    const A = 180 - 2 * d.B, ang = g => g * PI / 180, P = [[0, 0], [d.l, 0], [d.l * Math.cos(ang(A)), d.l * Math.sin(ang(A))]];
+    const S = Math.abs(P.reduce((s, p, i) => { const q = P[(i + 1) % 3]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
+    const conSeno = g => d.l * d.l * Math.sin(ang(g)) / 2;
+    // Texto como lo escribe el examen: k√3 si el valor es un entero por √3, o el entero.
+    const txt = v => { const k = v / Math.sqrt(3); return (Math.abs(k - Math.round(k)) < 1e-9 ? `${Math.round(k)}√3` : `${Math.round(v)}`) + ' cm²'; };
+    return { correcta: txt(S), errores: { 'ARL-NO-COMPRENDIDO': txt(conSeno(d.B)), 'ARL-SIN-MITAD': txt(2 * S), TR25: txt(d.l * d.l / 2) } };
+  },
+  'arl-02': d => {
+    // B en el origen, C en (a, 0); A por los dos círculos de radios c (desde B) y b (desde C).
+    const x = (d.a * d.a + d.c * d.c - d.b * d.b) / (2 * d.a), y = Math.sqrt(d.c * d.c - x * x), A = [x, y], B = [0, 0], C = [d.a, 0];
+    const S = d.a * y / 2, P = d.a + d.b + d.c;
+    const I = [(d.a * A[0] + d.b * B[0] + d.c * C[0]) / P, (d.a * A[1] + d.b * B[1] + d.c * C[1]) / P], r = I[1];
+    const ox = d.a / 2, oy = (x * x + y * y - d.a * x) / (2 * y), R = Math.hypot(ox, oy);
+    return { correcta: r, errores: { 'T-SEM': S / P, 'ARL-CIRCUNRADIO': R, 'ARL-RADIO-INVERTIDO': (P / 2) / S } };
+  },
 };
 
 module.exports = { verificadores: V, num };

@@ -459,6 +459,30 @@
     "ALT-HIPOTENUSA": {
       "respaldo": "hipotesis",
       "describe": "Toma la base como hipotenusa de un triángulo rectángulo: h = BC · sen B"
+    },
+    "ARL-NO-COMPRENDIDO": {
+      "respaldo": "hipotesis",
+      "describe": "Usa en S = (1/2) · b · c · sen un ángulo que no está entre los dos lados dados"
+    },
+    "ARL-SIN-MITAD": {
+      "respaldo": "hipotesis",
+      "describe": "Olvida el 1/2 de la fórmula del área con dos lados y el ángulo comprendido"
+    },
+    "T-SEM": {
+      "respaldo": "parcial",
+      "describe": "Usa el perímetro donde la fórmula pide el semiperímetro"
+    },
+    "ARL-CIRCUNRADIO": {
+      "respaldo": "hipotesis",
+      "describe": "Confunde el radio de la circunferencia inscrita con el de la circunscrita (abc/4S)"
+    },
+    "ARL-RADIO-INVERTIDO": {
+      "respaldo": "hipotesis",
+      "describe": "Despeja al revés S = p · r y da p/S"
+    },
+    "TR25": {
+      "respaldo": "parcial",
+      "describe": "Calcula el área como la mitad del producto de dos lados, como si el ángulo entre ellos fuera recto"
     }
   },
   "pares": [
@@ -3133,6 +3157,136 @@
           {
             "texto": "24 m",
             "valor": 24,
+            "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "arl-01",
+      "plantilla": "trig-areas",
+      "unidad": "trigonometria.areas-y-lineas-notables",
+      "mide": "Área con dos lados y el ángulo comprendido, que sale de los otros dos: S = (1/2) · b · c · sen A",
+      "A": {
+        "enunciado": "Un triángulo isósceles ABC tiene AB = AC = 8 cm, y los ángulos de su base, B y C, miden 30° cada uno. ¿Cuánto mide su área?",
+        "datos": {
+          "l": 8,
+          "B": 30
+        },
+        "opciones": [
+          {
+            "texto": "16 cm²",
+            "clave": "16 cm²",
+            "error": "ARL-NO-COMPRENDIDO"
+          },
+          {
+            "texto": "32√3 cm²",
+            "clave": "32√3 cm²",
+            "error": "ARL-SIN-MITAD"
+          },
+          {
+            "texto": "32 cm²",
+            "clave": "32 cm²",
+            "error": "TR25"
+          },
+          {
+            "texto": "16√3 cm²",
+            "clave": "16√3 cm²",
+            "correcta": true
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Un triángulo isósceles ABC tiene AB = AC = 6 cm, y los ángulos de su base, B y C, miden 30° cada uno. ¿Cuánto mide su área?",
+        "datos": {
+          "l": 6,
+          "B": 30
+        },
+        "opciones": [
+          {
+            "texto": "18 cm²",
+            "clave": "18 cm²",
+            "error": "TR25"
+          },
+          {
+            "texto": "9√3 cm²",
+            "clave": "9√3 cm²",
+            "correcta": true
+          },
+          {
+            "texto": "9 cm²",
+            "clave": "9 cm²",
+            "error": "ARL-NO-COMPRENDIDO"
+          },
+          {
+            "texto": "18√3 cm²",
+            "clave": "18√3 cm²",
+            "error": "ARL-SIN-MITAD"
+          }
+        ]
+      }
+    },
+    {
+      "par": "arl-02",
+      "plantilla": "trig-areas",
+      "unidad": "trigonometria.areas-y-lineas-notables",
+      "mide": "Inradio con Herón: S = p · r, con p el semiperímetro",
+      "A": {
+        "enunciado": "Los lados de un triángulo miden 11 cm, 25 cm y 30 cm. ¿Cuánto mide el radio de la circunferencia inscrita en él?",
+        "datos": {
+          "a": 11,
+          "b": 25,
+          "c": 30
+        },
+        "opciones": [
+          {
+            "texto": "15,625 cm",
+            "valor": 15.625,
+            "error": "ARL-CIRCUNRADIO"
+          },
+          {
+            "texto": "1/4 cm",
+            "valor": 0.25,
+            "error": "ARL-RADIO-INVERTIDO"
+          },
+          {
+            "texto": "4 cm",
+            "valor": 4,
+            "correcta": true
+          },
+          {
+            "texto": "2 cm",
+            "valor": 2,
+            "error": "T-SEM"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Los lados de un triángulo miden 17 cm, 25 cm y 28 cm. ¿Cuánto mide el radio de la circunferencia inscrita en él?",
+        "datos": {
+          "a": 17,
+          "b": 25,
+          "c": 28
+        },
+        "opciones": [
+          {
+            "texto": "3 cm",
+            "valor": 3,
+            "error": "T-SEM"
+          },
+          {
+            "texto": "85/6 cm",
+            "valor": 14.166666666666666,
+            "error": "ARL-CIRCUNRADIO"
+          },
+          {
+            "texto": "1/6 cm",
+            "valor": 0.16666666666666666,
+            "error": "ARL-RADIO-INVERTIDO"
+          },
+          {
+            "texto": "6 cm",
+            "valor": 6,
             "correcta": true
           }
         ]

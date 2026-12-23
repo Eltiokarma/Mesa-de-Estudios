@@ -6,6 +6,9 @@
       "id": "p1",
       "nivel": "básico",
       "enunciado": "En una tarde de lluvia en Puno ves un relámpago y cuentas 4,5 s hasta oír el trueno. El sonido viaja a 340 m/s y la luz llega casi al instante. ¿A qué distancia cayó el rayo?",
+      "datos": [
+        "A rapidez constante: distancia = rapidez · tiempo"
+      ],
       "respuesta": "1530 m (1,53 km).",
       "pasos": [
         "La luz llega casi al instante: los 4,5 s son lo que tarda el sonido en venir del rayo hasta ti.",
@@ -27,6 +30,9 @@
       "id": "p2",
       "nivel": "intermedio",
       "enunciado": "Un temblor produce ondas P que viajan a 7 km/s y ondas S que viajan a 4 km/s. En una estación, la onda S llega 12 s después que la onda P. ¿A qué distancia del foco está la estación y cuánto tardó la onda P?",
+      "datos": [
+        "A rapidez constante: tiempo = distancia / rapidez"
+      ],
       "respuesta": "112 km; la onda P tardó 16 s.",
       "pasos": [
         "Las dos recorren la misma distancia d: tS − tP = d/4 − d/7 = 12.",
@@ -50,6 +56,9 @@
       "id": "p3",
       "nivel": "intermedio",
       "enunciado": "Una niña pega el oído a un riel de acero y su amigo golpea el riel en el otro extremo. Ella oye el golpe por el riel y, 2,8 s después, por el aire. En el acero el sonido viaja a 5100 m/s y en el aire a 340 m/s. ¿Qué largo tiene el tramo de riel?",
+      "datos": [
+        "A rapidez constante: tiempo = distancia / rapidez"
+      ],
       "respuesta": "1020 m.",
       "pasos": [
         "Por el aire tarda L/340 y por el acero L/5100; la diferencia es 2,8 s.",
@@ -72,6 +81,11 @@
       "id": "p4",
       "nivel": "avanzado",
       "enunciado": "Se golpea un extremo de un tubo de cobre de 850 m. En el otro extremo el golpe se oye primero por el cobre y 2,25 s después por el aire (340 m/s). El sonido del golpe tiene una frecuencia de 500 Hz. ¿Cuál es su longitud de onda en el aire y en el cobre?",
+      "datos": [
+        "A rapidez constante: tiempo = distancia / rapidez",
+        "Al pasar de un medio a otro, la frecuencia no cambia",
+        "Longitud de onda: λ = v / f"
+      ],
       "respuesta": "0,68 m en el aire y 6,8 m en el cobre.",
       "pasos": [
         "Por el aire tarda 850/340 = 2,5 s; por el cobre, 2,5 − 2,25 = 0,25 s.",
@@ -96,6 +110,11 @@
       "id": "p5",
       "nivel": "intermedio",
       "enunciado": "Una onda en una cuerda tiene la ecuación y = 0,03·sen(2πx − 50πt), con x e y en metros y t en segundos. Halla su longitud de onda, su frecuencia, su rapidez y cuánto avanza en 0,4 s.",
+      "datos": [
+        "Forma de la onda: y = A·sen(kx − ωt)",
+        "k = 2π/λ y ω = 2π·f",
+        "Rapidez de la onda: v = ω/k = λ·f"
+      ],
       "respuesta": "λ = 1 m, f = 25 Hz, v = 25 m/s y avanza 10 m.",
       "pasos": [
         "Comparando con y = A·sen(kx − ωt): k = 2π rad/m y ω = 50π rad/s.",
@@ -140,6 +159,10 @@
       "id": "p6",
       "nivel": "intermedio",
       "enunciado": "La ecuación de una onda es y = 0,05·sen(4x + 20t), en unidades del SI. ¿Hacia dónde se propaga y con qué rapidez?",
+      "datos": [
+        "Forma de la onda: y = A·sen(kx ± ωt)",
+        "Rapidez de la onda: v = ω/k"
+      ],
       "respuesta": "Hacia −x, a 5 m/s.",
       "pasos": [
         "k = 4 rad/m y ω = 20 rad/s: v = ω/k = 5 m/s.",
@@ -161,6 +184,9 @@
       "id": "p7",
       "nivel": "básico",
       "enunciado": "Un parlante sumergido en una piscina emite un tono de 500 Hz. El sonido viaja a 340 m/s en el aire y a 1500 m/s en el agua. ¿Cuál es la longitud de onda en cada medio? ¿Cambia la frecuencia al salir del agua?",
+      "datos": [
+        "Longitud de onda: λ = v / f"
+      ],
       "respuesta": "0,68 m en el aire y 3 m en el agua; la frecuencia sigue siendo 500 Hz.",
       "pasos": [
         "La frecuencia la fija el parlante: no cambia al pasar al aire.",

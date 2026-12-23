@@ -1802,6 +1802,28 @@ test('Etapa 17, Textos discontinuos rehecha: predicciones viejas sin huella borr
   assert.equal(A.migrar(est), false, 'una sola vez');
 });
 
+// 22 dic (etapa 18): Texto y contexto, rehecha con sus tres ids y otra Predice en cada uno; sumó registro.
+test('Etapa 18, Texto y contexto rehecha: predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las tres', () => {
+  const U = 'razonamiento-verbal.texto-y-contexto';
+  const IDS = ['deicticos', 'emisor-destinatario', 'misma-frase'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-18' }, teoria: { [U]: { ideas: Object.fromEntries(IDS.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  est.teoria[U].ideas['misma-frase'].prediccionDe = 'h1';
+  A.migrar(est);
+  assert.equal(est.prediccionTYC, 1);
+  assert.equal(est.estudiadaTYC, 1);
+  for (const i of ['deicticos', 'emisor-destinatario']) {
+    assert.equal(est.teoria[U].ideas[i].prediccion, undefined, `${i}: otra Predice, se vuelve a preguntar`);
+    assert.equal(est.teoria[U].ideas[i].hecha, true, `${i}: la idea sigue hecha`);
+  }
+  assert.equal(est.teoria[U].ideas['misma-frase'].prediccion, 'c', 'con huella: la revisa la app');
+  assert.equal(est.marcadas[U], '2026-11-18', 'terminó las tres de antes: conserva «Ya la estudié»');
+  assert.equal(est.teoria[U].ideas.registro, undefined, 'la idea nueva le queda por hacer');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { deicticos: { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las tres: le quedan por hacer');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+});
+
 // 10 dic (etapa 17): Transformaciones trigonométricas, rehecha con sus cuatro ids y otra Predice en cada uno; sumó
 // restas-producto y cocientes.
 test('Etapa 17, Transformaciones trigonométricas rehecha: predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las cuatro', () => {
@@ -2074,5 +2096,63 @@ test('Etapa 18, Triángulos oblicuángulos rehecha: predicciones viejas sin huel
   const otro = { avanceV: 1, teoria: { [U]: { ideas: { 'ley-de-senos': { hecha: true } } } } };
   A.migrar(otro);
   assert.ok(!(otro.marcadas || {})[U], 'no terminó las cinco: le quedan por hacer');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+});
+
+// 22 dic (etapa 18): Ondas mecánicas y sonido, rehecha: tres ideas con otra Predice y `lambda-y-frecuencia` nueva.
+test('Etapa 18, Ondas mecánicas rehecha: tres predicciones viejas borradas una vez; «Ya la estudié» a quien terminó las cinco', () => {
+  const U = 'fisica.ondas-mecanicas';
+  const antes = ['la-cresta-avanza', 'funcion-de-onda', 'rapidez-cuerda', 'ondas-estacionarias', 'intensidad-decibeles'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-15' }, teoria: { [U]: { ideas: Object.fromEntries(antes.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  A.migrar(est);
+  assert.equal(est.prediccionOM, 1); assert.equal(est.estudiadaOM, 1);
+  for (const id of ['la-cresta-avanza', 'funcion-de-onda', 'ondas-estacionarias']) {
+    assert.equal(est.teoria[U].ideas[id].prediccion, undefined, `${id}: otra Predice, se vuelve a preguntar`);
+    assert.equal(est.teoria[U].ideas[id].hecha, true, `${id}: la idea sigue hecha`);
+  }
+  for (const id of ['rapidez-cuerda', 'intensidad-decibeles']) assert.equal(est.teoria[U].ideas[id].prediccion, 'c', `${id}: conserva su Predice`);
+  assert.equal(est.marcadas[U], '2026-11-15', 'terminó las cinco de antes: conserva «Ya la estudié»');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { 'rapidez-cuerda': { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las cinco: le quedan por hacer');
+});
+
+// 22 dic (etapa 18): Textos argumentativos y dialécticos, rehecha con sus tres ids y otra Predice en cada uno; sumó
+// objecion-y-respuesta.
+test('Etapa 18, Textos argumentativos rehecha: predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las tres', () => {
+  const U = 'razonamiento-verbal.textos-argumentativos-y-dialecticos';
+  const IDS = ['tesis-razones', 'cuestion-y-posturas', 'tesis-antitesis-sintesis'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-20' }, teoria: { [U]: { ideas: Object.fromEntries(IDS.map(i => [i, { hecha: true, prediccion: 'b' }])) } } };
+  est.teoria[U].ideas['cuestion-y-posturas'].prediccionDe = 'h1';
+  A.migrar(est);
+  assert.equal(est.prediccionTAD, 1); assert.equal(est.estudiadaTAD, 1);
+  for (const i of ['tesis-razones', 'tesis-antitesis-sintesis']) {
+    assert.equal(est.teoria[U].ideas[i].prediccion, undefined, `${i}: otra Predice, se vuelve a preguntar`);
+    assert.equal(est.teoria[U].ideas[i].hecha, true, `${i}: la idea sigue hecha`);
+  }
+  assert.equal(est.teoria[U].ideas['cuestion-y-posturas'].prediccion, 'b', 'con huella: la revisa la app');
+  assert.equal(est.marcadas[U], '2026-11-20', 'terminó las tres de antes: conserva «Ya la estudié»');
+  assert.equal(est.teoria[U].ideas['objecion-y-respuesta'], undefined, 'la idea nueva le queda por hacer');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { 'tesis-razones': { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las tres: le quedan por hacer');
+});
+
+// 22 dic (etapa 18): Áreas y líneas notables, rehecha con sus cinco ids y otra Predice en cada uno; no sumó ideas.
+test('Etapa 18, Áreas y líneas notables rehecha: predicciones viejas sin huella borradas una vez; las ideas siguen hechas', () => {
+  const U = 'trigonometria.areas-y-lineas-notables';
+  const IDS = ['area-dos-lados', 'heron-semiangulos', 'area-y-radios', 'cevianas', 'area-cuadrilatero'];
+  const est = { avanceV: 1, marcadas: { [U]: '2026-11-20' }, teoria: { [U]: { ideas: Object.fromEntries(IDS.map(i => [i, { hecha: true, prediccion: 'b' }])) } } };
+  est.teoria[U].ideas.cevianas.prediccionDe = 'h1';
+  A.migrar(est);
+  assert.equal(est.prediccionARL, 1);
+  for (const i of IDS.filter(x => x !== 'cevianas')) {
+    assert.equal(est.teoria[U].ideas[i].prediccion, undefined, `${i}: otra Predice, se vuelve a preguntar`);
+    assert.equal(est.teoria[U].ideas[i].hecha, true, `${i}: la idea sigue hecha`);
+  }
+  assert.equal(est.teoria[U].ideas.cevianas.prediccion, 'b', 'con huella: la revisa la app');
+  assert.equal(est.marcadas[U], '2026-11-20', '«Ya la estudié» no se toca');
   assert.equal(A.migrar(est), false, 'una sola vez');
 });

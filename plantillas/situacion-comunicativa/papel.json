@@ -1,0 +1,79 @@
+{
+  "titulo": "Situación comunicativa: quién escribe y para quién; hoy, mañana y nosotros; el trato; lo que hace la frase: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Vacunas en Taraco. Papel en la puerta de la posta de Taraco. Lo pegó el guardián, don Néstor. Dice: «Señoras madres de familia: el jueves vacunamos a los niños menores de cinco años. Traigan el carné. La enfermera, Lidia Mamani». ¿Quién escribe el aviso? Datos: Emisor: quien produce el mensaje; firma o habla con «yo». Destinatario: a quien se dirige el mensaje. Firma: el nombre de quien produce el mensaje, al final. Alternativas: A) Don Néstor, el guardián que lo pegó   B) Las señoras madres de familia   C) La enfermera Lidia Mamani, que firma al final del aviso   D) No se sabe: el papel no tiene nombre",
+      "respuesta": "C) La enfermera Lidia Mamani, que firma al final del aviso",
+      "pasos": [
+        "El aviso termina con su firma: «La enfermera, Lidia Mamani». Don Néstor solo lo pegó."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Chat de 3.º C. Chat de 3.º C. Mensaje de la tutora, del martes 9 de junio. Dice: «Mañana no hay clases por la jornada de limpieza. Pasado mañana vengan con uniforme». ¿Qué día vuelven a clases con uniforme? Datos: Deíctico: palabra como hoy, mañana, aquí o nosotros. Fecha del mensaje: el día en que se escribió. Indeterminado: que no se puede fijar con lo que da el mensaje. Alternativas: A) Dos días después de leer el mensaje   B) El jueves 11, dos días después del martes   C) El miércoles 10 de junio, día de la limpieza   D) El lunes 15 de junio, al empezar la semana",
+      "respuesta": "B) El jueves 11, dos días después del martes",
+      "pasos": [
+        "«pasado mañana» se cuenta desde el martes 9, cuando escribió la tutora: dos días después, el jueves 11."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Correo a la municipalidad. Correo de Diana Pari a la municipalidad de Ayaviri. Dice: «Señor alcalde: le escribo para pedirle una licencia para mi puesto de jugos. Atentamente, Diana Pari». ¿Qué registro usa Diana, y qué lo muestra? Datos: Trato: de usted, con distancia, o de tú, con confianza. Registro: lo formal o informal de un mensaje. Formal: «estimada», usted y «atentamente». Informal: apodos, tú y «chau». Alternativas: A) Informal: «de jugos»   B) Formal, porque a la municipalidad se le escribe así   C) Formal, porque una licencia es un asunto serio   D) Formal: «señor alcalde» y «atentamente»",
+      "respuesta": "D) Formal: «señor alcalde» y «atentamente»",
+      "pasos": [
+        "Saluda con «Señor alcalde», le habla de usted («le escribo») y se despide con «Atentamente»."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "En la combi. Un pasajero le da un billete de 50 soles al cobrador de la combi, y el cobrador le dice: «¿No tiene sencillo?». ¿Qué hace el cobrador con esa pregunta? Datos: Acto de habla: lo que se hace al decir algo. Pedido indirecto: un pedido dicho como pregunta o como dato. Situación: quién dice la frase, a quién y ante qué. Alternativas: A) Le pide que pague con sencillo y no con billete   B) El pasajero le pide sencillo al cobrador   C) Le dice que no lo va a llevar   D) Solo quiere saber si el pasajero tiene monedas",
+      "respuesta": "A) Le pide que pague con sencillo y no con billete",
+      "pasos": [
+        "Con un billete de 50 no tiene para el vuelto: pregunta para que le paguen con sencillo."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Pregunta del simulacro. Saludo en la radio. La locutora Maribel lee al aire, en una radio de Juli, este saludo. Dice: «Para la familia Condori: feliz aniversario. Los quiere su hija Silvia, desde Arequipa». ¿Quién es el emisor del saludo? Datos: Emisor: quien produce el mensaje; firma o habla con «yo». Destinatario: a quien se dirige el mensaje. Firma: el nombre de quien produce el mensaje, al final. Alternativas: A) No se sabe: el saludo no tiene firma   B) La familia que cumple aniversario   C) La radio, que escribe los saludos al aire   D) Su hija Silvia   E) La locutora que pone la voz",
+      "respuesta": "D) Su hija Silvia",
+      "pasos": [
+        "El saludo dice quién lo manda: «Los quiere su hija Silvia». Maribel solo lo lee al aire."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Pregunta del simulacro. Diario de Elmer. Cuaderno de Elmer. Arriba de la página escribió la fecha: viernes 2 de octubre. Dice: «Ayer fue el campeonato y ganamos 3 a 1». ¿Qué día fue el campeonato? Datos: Deíctico: palabra como hoy, mañana, aquí o nosotros. Fecha del mensaje: el día en que se escribió. Indeterminado: que no se puede fijar con lo que da el mensaje. Alternativas: A) El jueves 1 de octubre   B) El miércoles 30 de setiembre   C) El día antes de que alguien lo lea   D) Ayer, el viernes 2 de octubre   E) El domingo, cuando se juegan los campeonatos",
+      "respuesta": "A) El jueves 1 de octubre",
+      "pasos": [
+        "«ayer» se cuenta desde el viernes 2, el día en que Elmer escribió: un día antes, el jueves 1."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Pregunta del simulacro. Dos mensajes de Óscar. Óscar escribe dos mensajes. Al dueño del cuarto: «Señor Paredes: le pago el alquiler el lunes. Disculpe la demora». A su hermano: «Toño, le pago al dueño el lunes, no te preocupes». ¿Qué cambia de un mensaje al otro? Datos: Trato: de usted, con distancia, o de tú, con confianza. Registro: lo formal o informal de un mensaje. Formal: «estimada», usted y «atentamente». Informal: apodos, tú y «chau». Alternativas: A) El trato: de usted con el dueño, de tú con su hermano   B) Lo que dice: al hermano le cuenta otra cosa   C) Que Óscar está molesto con el dueño   D) No se sabe sin conocer al dueño   E) Nada: los dos usan «le pago»",
+      "respuesta": "A) El trato: de usted con el dueño, de tú con su hermano",
+      "pasos": [
+        "Con el dueño usa «Señor Paredes», «le pago» y «disculpe»; con su hermano, «Toño» y «no te preocupes»."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Pregunta del simulacro. En la puerta del cine. Mayra espera a su amigo Iván en la puerta del cine. La película empezó hace media hora. Cuando Iván llega, Mayra le dice: «¡Qué temprano llegaste!». ¿Qué hace Mayra con esa frase? Datos: Acto de habla: lo que se hace al decir algo. Pedido indirecto: un pedido dicho como pregunta o como dato. Situación: quién dice la frase, a quién y ante qué. Alternativas: A) Le pregunta la hora   B) Le reclama con ironía su demora   C) Lo felicita por llegar temprano a la cita   D) Iván le reclama a Mayra que llegó tarde   E) Le pide que compren entradas para el cine",
+      "respuesta": "B) Le reclama con ironía su demora",
+      "pasos": [
+        "La película empezó hace media hora: «¡Qué temprano!» dice lo contrario de lo que pasó, y así le reclama."
+      ]
+    }
+  ]
+}

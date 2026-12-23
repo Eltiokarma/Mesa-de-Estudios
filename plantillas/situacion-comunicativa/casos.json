@@ -1,0 +1,181 @@
+{
+ "descripcion": "Casos de plantillas/situacion-comunicativa (etapa 18, 23 dic). La entrada (tipo e ítem) la da el generador con esa semilla; la respuesta esperada sale de la clave escrita aparte leyendo cada mensaje del banco (CLAVE en generador.test.js): la única alternativa que trae la lectura defendible, no la marca del generador. Un caso por mensaje.",
+ "casos": [
+  {
+   "semilla": "caso-emisor-destinatario-0",
+   "idea": "emisor-destinatario",
+   "entrada": {
+    "tipo": "papeles-examen",
+    "item": "perro"
+   },
+   "esperado": {
+    "texto": "Al vecino del tercer piso, dueño del perro"
+   }
+  },
+  {
+   "semilla": "caso-emisor-destinatario-1",
+   "idea": "emisor-destinatario",
+   "entrada": {
+    "tipo": "papeles-examen",
+    "item": "posta"
+   },
+   "esperado": {
+    "texto": "La enfermera Lidia Mamani, que firma al final del aviso"
+   }
+  },
+  {
+   "semilla": "caso-emisor-destinatario-4",
+   "idea": "emisor-destinatario",
+   "entrada": {
+    "tipo": "papeles-examen",
+    "item": "radio"
+   },
+   "esperado": {
+    "texto": "Su hija Silvia"
+   }
+  },
+  {
+   "semilla": "caso-emisor-destinatario-6",
+   "idea": "emisor-destinatario",
+   "entrada": {
+    "tipo": "papeles-examen",
+    "item": "ajedrez"
+   },
+   "esperado": {
+    "texto": "A quienes juegan en ese club"
+   }
+  },
+  {
+   "semilla": "caso-deicticos-0",
+   "idea": "deicticos",
+   "entrada": {
+    "tipo": "deictico",
+    "item": "danza"
+   },
+   "esperado": {
+    "texto": "Los alumnos de 4.º B, que firman el papel"
+   }
+  },
+  {
+   "semilla": "caso-deicticos-1",
+   "idea": "deicticos",
+   "entrada": {
+    "tipo": "deictico",
+    "item": "bodega"
+   },
+   "esperado": {
+    "texto": "No se sabe: el cartel no dice cuándo se escribió"
+   }
+  },
+  {
+   "semilla": "caso-deicticos-3",
+   "idea": "deicticos",
+   "entrada": {
+    "tipo": "deictico",
+    "item": "limpieza"
+   },
+   "esperado": {
+    "texto": "El jueves 11, dos días después del martes"
+   }
+  },
+  {
+   "semilla": "caso-deicticos-4",
+   "idea": "deicticos",
+   "entrada": {
+    "tipo": "deictico",
+    "item": "campeonato"
+   },
+   "esperado": {
+    "texto": "El jueves 1 de octubre"
+   }
+  },
+  {
+   "semilla": "caso-registro-0",
+   "idea": "registro",
+   "entrada": {
+    "tipo": "registro-examen",
+    "item": "licencia"
+   },
+   "esperado": {
+    "texto": "Formal: «señor alcalde» y «atentamente»"
+   }
+  },
+  {
+   "semilla": "caso-registro-1",
+   "idea": "registro",
+   "entrada": {
+    "tipo": "registro-examen",
+    "item": "entrenador"
+   },
+   "esperado": {
+    "texto": "A sus jugadoras, con mucha confianza"
+   }
+  },
+  {
+   "semilla": "caso-registro-2",
+   "idea": "registro",
+   "entrada": {
+    "tipo": "registro-examen",
+    "item": "alquiler"
+   },
+   "esperado": {
+    "texto": "El trato: de usted con el dueño, de tú con su hermano"
+   }
+  },
+  {
+   "semilla": "caso-registro-7",
+   "idea": "registro",
+   "entrada": {
+    "tipo": "registro",
+    "item": "cuaderno"
+   },
+   "esperado": {
+    "texto": "Fabi, ¿me prestas tu cuaderno?"
+   }
+  },
+  {
+   "semilla": "caso-misma-frase-0",
+   "idea": "misma-frase",
+   "entrada": {
+    "tipo": "accion-examen",
+    "item": "sencillo"
+   },
+   "esperado": {
+    "texto": "Le pide que pague con sencillo y no con billete"
+   }
+  },
+  {
+   "semilla": "caso-misma-frase-2",
+   "idea": "misma-frase",
+   "entrada": {
+    "tipo": "accion",
+    "item": "comida"
+   },
+   "esperado": {
+    "texto": "Los llama a la comida"
+   }
+  },
+  {
+   "semilla": "caso-misma-frase-3",
+   "idea": "misma-frase",
+   "entrada": {
+    "tipo": "accion-examen",
+    "item": "tarde"
+   },
+   "esperado": {
+    "texto": "Le reclama con ironía su demora"
+   }
+  },
+  {
+   "semilla": "caso-misma-frase-19",
+   "idea": "misma-frase",
+   "entrada": {
+    "tipo": "accion",
+    "item": "papel-hig"
+   },
+   "esperado": {
+    "texto": "Le pide a su mamá más papel higiénico"
+   }
+  }
+ ]
+}

@@ -1543,6 +1543,30 @@
     "LP-cuenta-los-que-cumplen": {
      "respaldo": "hipotesis",
      "describe": "Cuenta los elementos que cumplen la propiedad en vez de los que no la cumplen"
+    },
+    "CJ-parejas-con-el-centro": {
+     "respaldo": "hipotesis",
+     "describe": "Suma los datos de las tres parejas sin quitarles a los que están en los tres grupos (CJ-11 y CJX-PARES-INCLUSIVOS, investigación de Conjuntos)"
+    },
+    "CJ-exactamente-como-al-menos": {
+     "respaldo": "hipotesis",
+     "describe": "Toma «exactamente dos» por «al menos dos» y suma a los del centro (CJ-11, investigación de Conjuntos)"
+    },
+    "CJ-una-sola-pareja": {
+     "respaldo": "hipotesis",
+     "describe": "Quita el centro de una pareja y olvida las otras dos"
+    },
+    "CJ-carroll-casilla-vecina": {
+     "respaldo": "hipotesis",
+     "describe": "En una tabla de dos características, responde con la casilla vecina de la misma fila o columna"
+    },
+    "CJ-carroll-otra-fila": {
+     "respaldo": "hipotesis",
+     "describe": "En una tabla de dos características, resta dentro de la otra fila: da la casilla del otro grupo"
+    },
+    "CJ-carroll-olvida-una-condicion": {
+     "respaldo": "hipotesis",
+     "describe": "Usa una sola de las dos características: resta del total sin mirar el otro grupo"
     }
    },
    "pares": [
@@ -5257,6 +5281,30 @@
     "DF-08-como-suma": {
      "respaldo": "hipotesis",
      "describe": "Lee el operador definido como una suma de los tres números"
+    },
+    "TP-17-sin-repetir": {
+     "respaldo": "hipotesis",
+     "describe": "Suma todas las varillas una vez, sin repetir nada, aunque hay vértices impares que no pueden quedar"
+    },
+    "TP-16-extremos-libres": {
+     "respaldo": "hipotesis",
+     "describe": "Elige el inicio y el final que más convienen y olvida que el enunciado los fija"
+    },
+    "TP-18-repite-todo": {
+     "respaldo": "hipotesis",
+     "describe": "Repite todas las varillas en vez de solo los caminos que unen impares"
+    },
+    "TP-04-sin-restar": {
+     "respaldo": "hipotesis",
+     "describe": "Suma el borde de cada pieza suelta: cuenta también los lados que quedaron pegados"
+    },
+    "TP-04-resta-una-vez": {
+     "respaldo": "hipotesis",
+     "describe": "Resta cada lado pegado una sola vez, aunque era borde de las dos piezas"
+    },
+    "TP-01-area": {
+     "respaldo": "parcial",
+     "describe": "Calcula el área (cuenta cuadritos) en vez del contorno"
     }
    },
    "pares": [
@@ -6120,6 +6168,42 @@
     "TR16-resta-de-cosenos-lineal": {
      "respaldo": "hipotesis",
      "describe": "Reparte el coseno en la resta: cos α − cos β = cos(α − β)"
+    },
+    "ALT-MITAD": {
+     "respaldo": "hipotesis",
+     "describe": "Supone que la altura cae en el medio de la base, como si el triángulo fuera isósceles"
+    },
+    "ALT-MEDIO": {
+     "respaldo": "hipotesis",
+     "describe": "Supone que la altura cae en el medio de la base y usa la tangente de B con esa mitad"
+    },
+    "ALT-HIPOTENUSA": {
+     "respaldo": "hipotesis",
+     "describe": "Toma la base como hipotenusa de un triángulo rectángulo: h = BC · sen B"
+    },
+    "ARL-NO-COMPRENDIDO": {
+     "respaldo": "hipotesis",
+     "describe": "Usa en S = (1/2) · b · c · sen un ángulo que no está entre los dos lados dados"
+    },
+    "ARL-SIN-MITAD": {
+     "respaldo": "hipotesis",
+     "describe": "Olvida el 1/2 de la fórmula del área con dos lados y el ángulo comprendido"
+    },
+    "T-SEM": {
+     "respaldo": "parcial",
+     "describe": "Usa el perímetro donde la fórmula pide el semiperímetro"
+    },
+    "ARL-CIRCUNRADIO": {
+     "respaldo": "hipotesis",
+     "describe": "Confunde el radio de la circunferencia inscrita con el de la circunscrita (abc/4S)"
+    },
+    "ARL-RADIO-INVERTIDO": {
+     "respaldo": "hipotesis",
+     "describe": "Despeja al revés S = p · r y da p/S"
+    },
+    "TR25": {
+     "respaldo": "parcial",
+     "describe": "Calcula el área como la mitad del producto de dos lados, como si el ángulo entre ellos fuera recto"
     }
    },
    "pares": [

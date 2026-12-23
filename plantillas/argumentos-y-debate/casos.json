@@ -1,0 +1,181 @@
+{
+ "descripcion": "Casos de plantillas/argumentos-y-debate (etapa 18, 23 dic). La entrada (tipo e ítem) la da el generador con esa semilla; la respuesta esperada sale de la clave escrita aparte leyendo cada texto del banco (CLAVE en generador.test.js): la única alternativa que trae la lectura defendible, no la marca del generador. Un caso por texto.",
+ "casos": [
+  {
+   "semilla": "caso-tesis-razones-0",
+   "idea": "tesis-razones",
+   "entrada": {
+    "tipo": "tesis",
+    "item": "pelotas"
+   },
+   "esperado": {
+    "texto": "Que se compre un mueble con llave para guardarlas"
+   }
+  },
+  {
+   "semilla": "caso-tesis-razones-1",
+   "idea": "tesis-razones",
+   "entrada": {
+    "tipo": "tesis",
+    "item": "noticiero"
+   },
+   "esperado": {
+    "texto": "Que los alumnos sabrían qué pasa en el colegio"
+   }
+  },
+  {
+   "semilla": "caso-tesis-razones-3",
+   "idea": "tesis-razones",
+   "entrada": {
+    "tipo": "tesis",
+    "item": "quenuas"
+   },
+   "esperado": {
+    "texto": "Sembrar queñuas en el patio del colegio"
+   }
+  },
+  {
+   "semilla": "caso-tesis-razones-6",
+   "idea": "tesis-razones",
+   "entrada": {
+    "tipo": "tesis-examen",
+    "item": "recreo"
+   },
+   "esperado": {
+    "texto": "Que quince minutos son muy pocos para comer y jugar"
+   }
+  },
+  {
+   "semilla": "caso-objecion-y-respuesta-0",
+   "idea": "objecion-y-respuesta",
+   "entrada": {
+    "tipo": "objecion",
+    "item": "anuario"
+   },
+   "esperado": {
+    "texto": "Que las fotos las tomen los propios alumnos"
+   }
+  },
+  {
+   "semilla": "caso-objecion-y-respuesta-3",
+   "idea": "objecion-y-respuesta",
+   "entrada": {
+    "tipo": "objecion",
+    "item": "olimpiada"
+   },
+   "esperado": {
+    "texto": "Que la olimpiada no quita tiempo y ayuda a estudiar"
+   }
+  },
+  {
+   "semilla": "caso-objecion-y-respuesta-4",
+   "idea": "objecion-y-respuesta",
+   "entrada": {
+    "tipo": "objecion",
+    "item": "mototaxis"
+   },
+   "esperado": {
+    "texto": "Que es real, y que bajaría con un paradero ordenado"
+   }
+  },
+  {
+   "semilla": "caso-objecion-y-respuesta-5",
+   "idea": "objecion-y-respuesta",
+   "entrada": {
+    "tipo": "objecion",
+    "item": "oratoria"
+   },
+   "esperado": {
+    "texto": "Que los habrá y aun así el concurso debe ser abierto"
+   }
+  },
+  {
+   "semilla": "caso-cuestion-y-posturas-0",
+   "idea": "cuestion-y-posturas",
+   "entrada": {
+    "tipo": "cuestion",
+    "item": "macetas"
+   },
+   "esperado": {
+    "texto": "En que conviene que las aulas se vean más alegres"
+   }
+  },
+  {
+   "semilla": "caso-cuestion-y-posturas-1",
+   "idea": "cuestion-y-posturas",
+   "entrada": {
+    "tipo": "cuestion",
+    "item": "tejido"
+   },
+   "esperado": {
+    "texto": "Que el tejido vaya en un taller, no en el horario"
+   }
+  },
+  {
+   "semilla": "caso-cuestion-y-posturas-4",
+   "idea": "cuestion-y-posturas",
+   "entrada": {
+    "tipo": "cuestion",
+    "item": "mural"
+   },
+   "esperado": {
+    "texto": "Si primero se paga el mural o las carpetas"
+   }
+  },
+  {
+   "semilla": "caso-cuestion-y-posturas-6",
+   "idea": "cuestion-y-posturas",
+   "entrada": {
+    "tipo": "cuestion-examen",
+    "item": "salida"
+   },
+   "esperado": {
+    "texto": "Adónde debe ir la salida de fin de año"
+   }
+  },
+  {
+   "semilla": "caso-tesis-antitesis-sintesis-0",
+   "idea": "tesis-antitesis-sintesis",
+   "entrada": {
+    "tipo": "sintesis-examen",
+    "item": "nivelacion"
+   },
+   "esperado": {
+    "texto": "Que cierra sin acuerdo, con las dos razones bien claras"
+   }
+  },
+  {
+   "semilla": "caso-tesis-antitesis-sintesis-1",
+   "idea": "tesis-antitesis-sintesis",
+   "entrada": {
+    "tipo": "sintesis",
+    "item": "platos"
+   },
+   "esperado": {
+    "texto": "Vender platos típicos que se puedan servir rápido"
+   }
+  },
+  {
+   "semilla": "caso-tesis-antitesis-sintesis-2",
+   "idea": "tesis-antitesis-sintesis",
+   "entrada": {
+    "tipo": "sintesis-examen",
+    "item": "musica"
+   },
+   "esperado": {
+    "texto": "Un DJ, y músicos en vivo solo para el vals"
+   }
+  },
+  {
+   "semilla": "caso-tesis-antitesis-sintesis-7",
+   "idea": "tesis-antitesis-sintesis",
+   "entrada": {
+    "tipo": "sintesis",
+    "item": "tareas"
+   },
+   "esperado": {
+    "texto": "Dictarlas en el aula y recordarlas por celular"
+   }
+  }
+ ]
+}
