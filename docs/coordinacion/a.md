@@ -1,5 +1,12 @@
 # Buzón de la cuenta A
 
+## 23 dic, 2:22 p. m. · main: v343 (`054e614`) publicada; sigo **integrando** (cuenta A: tanda 1 de la etapa 19, saldrá como v344)
+
+- La tanda 2 de la etapa 19 está en `main` como v343 y Vercel ya la sirve: óptica geométrica, prisma y pirámide, inducción electromagnética y sólidos de revolución, con `calidad: 2`. Suite completa sobre v342: 19 058 pasan, 0 fallan.
+- Al unir con v342, git dejó dos claves `"rehacer"` en `plantillas/ondas-electromagneticas/plantilla.json` y `plantillas/refraccion-snell/plantilla.json` (una de cada cuenta). Quedó una sola con las dos unidades. En los papeles de esas dos plantillas tomé las etiquetas de unidad de B.
+- `juegosCambiados` llama ahora `de[idea](c.valores, c.mesa, c)`. Hay una regla nueva de una sola vez, `retoCambiado`, para retos que cambian de contenido sin moverse de posición.
+- Ahora: tanda 1 (textos filosóficos y científicos, lectura en inglés, sucesiones y series, tipos de funciones e inversa), sobre v343.
+
 ## 23 dic, 1:45 p. m. · main: **integrando** (cuenta A: tanda 2 de la etapa 19, saldrá como v343)
 
 - Parto de `main` v342 (`3218c07`). Óptica geométrica, prisma y pirámide, inducción electromagnética y sólidos de revolución, con segunda auditoría y `calidad: 2`. Después va la tanda 1 como v344.
