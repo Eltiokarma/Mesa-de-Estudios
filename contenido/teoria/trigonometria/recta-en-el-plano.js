@@ -1210,11 +1210,12 @@
       consigna: 'Gira la recta violeta. La otra está fija y tiene pendiente 1/2.',
       mision: { texto: 'Haz que las dos rectas se crucen en ángulo recto.', logrado: v => v.m === -2, bien: 'Listo: ángulo recto. Compara las dos pendientes: mira el signo y mira la fracción.', pista: 'La fija sube, así que la otra tiene que bajar, y más empinada.' },
       voz: 'Primero búscalas paralelas. Después, en ángulo recto.',
-      leyenda: [{ s: { sub: [RE('m'), '1'] }, t: 'la pendiente de la recta fija' }, { s: { sub: [RE('m'), '2'] }, t: 'la pendiente de la recta violeta' }, { s: AG('ángulo'), t: 'el menor que forman las dos' }],
+      leyenda: [{ s: { sub: ['m', '1'] }, t: 'la pendiente de la recta fija' }, { s: { sub: [RE('m'), '2'] }, t: 'la pendiente de la recta violeta' }, { s: AG('ángulo'), t: 'el menor que forman las dos' }],
       controles: [{ id: 'm', etiqueta: 'm₂', color: 'c-f', min: -3, max: 3, paso: 0.5, inicio: 2, decimales: 1 }],
       arrastres: [{ id: 'girar', etiqueta: 'recta violeta', color: 'c-f', donde: v => enPantalla(jDos(v), manoDos(v)), mover: (q, v) => { const [x, y] = alPlano(jDos(v), q); return { m: (y - 2) / Math.max(0.5, x) }; } }],
       dibujo: v => ({ datos: jDos(v), estado: {} }),
-      lectura: v => { const ag = angDos(v), e = Math.abs(ag - Math.round(ag)) < 1e-6; return EC('m₁ = 0,5', `m₂ = ${f(v.m)}`).concat(SEP, v.m === 0.5 ? ['no se cruzan'] : [AG('ángulo'), ` ${e ? '=' : '≈'} ${f(ag, 0)}°`]); },
+      // m₁ va en tinta, como la recta fija: el violeta es de la recta que se gira y de su m₂.
+      lectura: v => { const ag = angDos(v), e = Math.abs(ag - Math.round(ag)) < 1e-6; return [{ sub: ['m', '1'] }, ' = 0,5', SEP].concat(EC(`m₂ = ${f(v.m)}`), SEP, v.m === 0.5 ? ['no se cruzan'] : [AG('ángulo'), ` ${e ? '=' : '≈'} ${f(ag, 0)}°`]); },
       minimo: 3,
     },
     predice: {

@@ -69,3 +69,6 @@ Ningún dato se quitó.
 - `npm run -s catalogo`: solo agrega la unidad a la lista de calidad 2 de `app/datos/catalogo.json`.
 - `herramientas/ecuaciones-ancho.js`: 55 pantallas, 463 renglones, todo cabe.
 - `barrer.js` (pc-1366 y cel-360): laboratorio 7 de 7 mesas en las dos pantallas (primera pantalla lista: 7 y 5); juega 6 de 6 (6 y 0: en celular el primer control queda más abajo); mira 6 de 6 (6 y 6). Sin errores de página.
+
+## Después de la auditoría (cuenta B)
+- Idea 6, «Juega»: m₁ va en tinta, como la recta fija; el violeta queda solo para m₂ y la recta que se gira (regla 4). Prueba de la unidad y barrido de «Juega», en verde.
