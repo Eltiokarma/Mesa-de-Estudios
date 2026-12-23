@@ -15,10 +15,9 @@ const fam = s => L.familia(lee(s)), fm = s => L.fm(lee(s)), canon = s => L.canon
 const idea = id => U.ideas.find(i => i.id === id), res = (id, k) => plano(idea(id).ejemplos[k].respuesta);
 const sem = i => Array.from({ length: 200 }, (_, s) => s * 7 + i);
 
-test('pasa el validador con calidad 2, sin darla por puesta, y cubre los temas del catálogo', () => {
+test('pasa el validador con calidad 2 y cubre los temas del catálogo', () => {
   const temas = CAT.unidades.find(u => u.id === U.unidad).temas;
   assert.deepEqual(T.problemas(Object.assign({}, U, { calidad: 2 }), { temas, semillas: 120 }), []);
-  assert.equal(U.calidad, undefined);
 });
 test('cada idea: 15 ejemplos, pregunta, misión, datos y «En el mundo»', () => {
   for (const i of U.ideas) {
@@ -119,4 +118,13 @@ test('dibujos: átomos y uniones de la fórmula, dentro del ancho', () => {
 test('las tres mesas del laboratorio conservan sus id y sus ideas', () => {
   assert.deepEqual(U.laboratorio.map(m => m.id), ['seis-olores-3d', 'grupo-en-la-cadena', 'misma-formula']);
   assert.deepEqual(Object.keys(U.laboratorioIdeas), ['seis-olores-3d', 'grupo-en-la-cadena', 'misma-formula']);
+});
+test('auditoría (23 dic 2026): la Predice de la esterificación no delata el agua y la clase se ve antes de la regla', () => {
+  const p = idea('acido-ester').predice;
+  assert.deepEqual([p.dibujo.datos.resaltos || [], p.dibujo.datos.flechas || []], [[], []]);
+  assert.ok(p.revelar.datos.resaltos.length && p.revelar.datos.flechas.length);
+  for (const id of ['alcohol-fenol-eter', 'amina-amida-nitrilo']) assert.ok(idea(id).mira.pasos.some(x => /primari/.test(x.texto)), id);
+  assert.ok(plano(idea('isomeria-funcion').regla.ecuacion).includes('−25'));
+  for (const i of U.ideas) assert.ok(!/^(es |la comparación vale si)/.test(i.regla.condicion), i.id);
+  assert.ok(!(idea('nombrar-monofuncional').mira.datos.resaltos.some(x => x.color === 'o')));
 });

@@ -15,7 +15,7 @@
  *   Duda que resuelve: ¿todo lo que tiene O es alcohol?, ¿todo NH₂ es amina?, ¿cuál es la cadena principal?
  *
  * Colores (regla 4): grupo funcional (resalto) turquesa c-i, oxígeno rojo c-h, nitrógeno naranja c-o, número
- * localizador verde c-d; lo que el conteo animado está mirando, violeta c-f. Datos (no van al alumno): ebullición del etanol 78 °C y del metoximetano −24 °C (CRC
+ * localizador verde c-d; lo que el conteo animado está mirando, violeta c-f. Datos (no van al alumno): ebullición del etanol 78 °C y del metoximetano −25 °C (CRC
  * Handbook); nombres según IUPAC 2013 (P-44.1: la cadena principal lleva el grupo principal antes que el largo;
  * 2-etilbutan-1-ol), comprobados a mano. La amida casi no es básica (OpenStax Organic Chemistry §24.3).
  * Rehecha el 23 dic 2026 (tanda B2, docs/tanda-b2/propuesta-quimica.md): pregunta, misión, Datos, 15 ejemplos, «En el
@@ -406,6 +406,7 @@
       voz: 'Revisemos los vecinos del oxígeno en cada una.',
       pasos: [
         { estado: { corte: 1 }, texto: 'Etanol: el OH va en un carbono con solo enlaces simples.', ecuacion: ['R–OH: alcohol'] },
+          { estado: { corte: 1 }, texto: 'El carbono del OH del etanol toca un solo carbono: es un alcohol primario. Si tocara dos, sería secundario, y con tres, terciario.' },
         { estado: { corte: 2 }, texto: 'Fenol: el OH va en un carbono de un anillo aromático.', ecuacion: ['Ar–OH: fenol'] },
         { estado: { corte: 3 }, texto: 'Metoximetano: el O está entre dos carbonos y no tiene H.', ecuacion: ['R–O–R′: éter'] },
         { estado: { corte: 3 }, texto: 'Un grupo funcional es un patrón completo: átomos y uniones.' },
@@ -420,8 +421,8 @@
     mundo: {
       hecho: "La gasolina lleva etanol",
       parrafos: [
-        "Parte de la gasolina que se vende en el Perú es gasohol: gasolina mezclada con etanol. El reglamento de 2007 fijó en 7,8 % la parte de etanol, medida en volumen.",
-        "El reglamento usa etanol anhidro desnaturalizado: casi sin agua y mezclado con otra sustancia para que solo sirva como combustible.",
+        "Parte de la gasolina que se vende en el Perú es gasohol: gasolina mezclada con etanol. El reglamento de 2007 fijó en 7,8 % la parte de alcohol carburante, medida en volumen.",
+        "El alcohol carburante es etanol anhidro desnaturalizado: casi sin agua y mezclado con otra sustancia para que solo sirva como combustible.",
       ],
       figura: DIB('CH₃–CH₂–OH'),
       pregunta: {
@@ -523,7 +524,7 @@
     regla: {
       texto: 'El carbonilo C=O es de aldehído si su carbono tiene un H (va en el extremo, -al) y de cetona si tiene dos carbonos vecinos (en medio, -ona).',
       ecuacion: [{ llave: ['R–CHO'], nota: 'aldehído, -al' }, '   ·   ', { llave: ['R–CO–R′'], nota: 'cetona, -ona' }],
-      condicion: 'el carbono del C=O no debe tener además un O o un N: eso ya sería otra familia.',
+      condicion: 'el carbono del C=O no tiene además otro O ni un N: eso ya sería otra familia.',
       voz: 'Cuenta qué rodea al carbono del C=O.',
     },
     mundo: {
@@ -560,6 +561,8 @@
     if (conProductos) lista.push([es, 0, 3.4, 'c'], [ag, 7.45, 3.4, 'd']);
     const extra = { escala: 34, alto: 270, textos: [{ x: 3.1, y: -0.55, t: '+', peso: 700 }], flechas: [{ de: [3.1, 1.3], a: [3.1, 2.3] }], resaltos: [{ atomos: ['af2', 'bf0'], color: 'h', texto: 'OH + H' }] };
     if (conProductos) extra.textos.push({ x: 6.7, y: 3.4, t: '+', peso: 700 });
+    // Antes de responder la Predice, ni el marco «OH + H» ni la flecha: dirían que sale agua.
+    if (!conProductos) { extra.resaltos = []; extra.flechas = []; }
     return figura(lista, extra);
   }
   const acidos = {
@@ -627,7 +630,7 @@
     regla: {
       texto: 'Ácido carboxílico: C=O con un OH en el mismo carbono (-oico). Éster: C=O con un O que sigue a otro carbono (-ato de -ilo). Ácido + alcohol → éster + agua.',
       ecuacion: [{ llave: ['CH₃COOH'], nota: 'ácido' }, ' + ', { llave: ['CH₃CH₂OH'], nota: 'alcohol' }, ' ⇌ ', { llave: ['CH₃COOCH₂CH₃'], nota: 'éster' }, ' + ', { llave: ['H₂O'], nota: 'sale agua', color: 'c-h' }],
-      condicion: 'es un equilibrio con catalizador ácido y no llega al 100 %. Esta unión suelta agua; una adición, no.',
+      condicion: 'el ácido y el alcohol reaccionan con un catalizador ácido. Es un equilibrio: no llega al 100 %. Esta unión suelta agua; una adición, no.',
       voz: 'Al nombrar el éster, el ácido va primero.',
     },
     mundo: {
@@ -646,7 +649,7 @@
         ],
         porque: "El éster es un COO unido a otro carbono. La figura muestra un éster pequeño; los del biodiesel tienen cadenas mucho más largas.",
       },
-      fuente: "Decreto Supremo 021-2007-EM, art. 4 y cronograma: cdn.www.gob.pe/uploads/document/file/5969281/5137341-decreto-supremo-n-021-2007-em.pdf",
+      fuente: "D. S. 021-2007-EM, arts. 4 y 9: cdn.www.gob.pe/uploads/document/file/5969281/5137341-decreto-supremo-n-021-2007-em.pdf",
     },
     resuelve: { generar: s => resolverDesde(MP.TIPOS_POR_IDEA['acido-ester'], s) },
     ahoraTu: { voz: 'El ácido da la primera palabra; el alcohol, la segunda.', generar: s => desdeGenerador(MP.TIPOS_POR_IDEA['acido-ester'], s) },
@@ -719,6 +722,7 @@
       voz: 'Comparemos el carbono vecino del N.',
       pasos: [
         { estado: { corte: 1 }, texto: 'Etanamina: el N va unido a un carbono de cadena.', ecuacion: ['R–NH₂: amina'] },
+          { estado: { corte: 1 }, texto: 'En la etanamina, el N toca un solo carbono: es una amina primaria. Con dos carbonos sería secundaria y con tres, terciaria.' },
         { estado: { corte: 2 }, texto: 'Propanamida: el N va unido al carbono de un C=O.', ecuacion: ['R–CO–NH₂: amida'] },
         { estado: { corte: 2 }, texto: 'El C=O jala los electrones del N: la amida casi no es básica.' },
       ],
@@ -831,9 +835,9 @@
         { id: 'mayor', texto: 'Mayor: su O está en el centro', error: 'FO2', siFuera: 'Sería mayor si sus moléculas se unieran con más fuerza. Sin H en el O, no forman puentes.' },
       ],
       dibujo: par('c2h6o'),
-      revelar: par('c2h6o', { textos: [{ x: 4.2, y: 0, t: '78 °C', color: 'h' }, { x: 4.2, y: 2.6, t: '−24 °C', color: 'h' }] }),
+      revelar: par('c2h6o', { textos: [{ x: 4.2, y: 0, t: '78 °C', color: 'h' }, { x: 4.2, y: 2.6, t: '−25 °C', color: 'h' }] }),
       coincide: 'Coincide: el éter hierve mucho antes.',
-      noCoincide: 'El metoximetano hierve a −24 °C: sus moléculas no forman puentes de hidrógeno.',
+      noCoincide: 'El metoximetano hierve a −25 °C: sus moléculas no forman puentes de hidrógeno.',
     },
     // Hallazgo 9: la misma pieza con otro dibujo, a propósito. El juego compara el par (dos grupos); «Mira» pone dos
     // moléculas de etanol juntas porque la ebullición depende de lo que une a las moléculas entre sí.
@@ -844,13 +848,13 @@
         { estado: { corte: 1 }, texto: 'En el etanol, el O lleva un H unido.', ecuacion: ['CH₃CH₂–O–H'] },
         { estado: { corte: 2 }, texto: 'Ese H se atrae con el O de la molécula vecina.', ecuacion: ['O–H ··· O'] },
         { estado: { corte: 2 }, texto: 'El éter no tiene H en su O: no forma esos puentes.', ecuacion: ['CH₃–O–CH₃'] },
-        { estado: { corte: 2 }, texto: 'Por eso el etanol hierve a 78 °C y el éter, a −24 °C.' },
+        { estado: { corte: 2 }, texto: 'Por eso el etanol hierve a 78 °C y el éter, a −25 °C.' },
       ],
     },
     regla: {
       texto: 'Isómeros de función: misma fórmula molecular y distinto grupo funcional. Si el grupo es el mismo y cambia de carbono, son de posición; si cambia la forma de la cadena, son de cadena.',
-      ecuacion: [{ llave: ['C₂H₆O'], nota: 'misma fórmula' }, '   ·   ', 'etanol: 78\u00a0°C', '   ·   ', 'metoximetano: −24\u00a0°C'],
-      condicion: 'la comparación vale si el resto de la estructura es parecido. El grupo funcional no decide solo todas las propiedades.',
+      ecuacion: [{ llave: ['C₂H₆O'], nota: 'misma fórmula' }, '   ·   ', 'etanol: 78\u00a0°C', '   ·   ', 'metoximetano: −25\u00a0°C'],
+      condicion: 'el resto de la estructura es parecido. El grupo funcional no decide solo todas las propiedades.',
       voz: 'Misma fórmula no es misma sustancia.',
     },
     mundo: {
@@ -949,8 +953,8 @@
     mira: {
       datos: figura([[rama(), 0, 0, '']], {
         escala: 40, alto: 230,
-        resaltos: [{ atomos: ['o', 'c1', 'c2', 'c3', 'c4'], color: 'i', desde: 1 }, { atomos: ['e1', 'e2'], color: 'o', desde: 3 }],
-        textos: [{ x: 1.25, y: 0.95, t: '1', color: 'd', desde: 2 }, { x: 2.5, y: 0.95, t: '2', color: 'd', desde: 2 }, { x: 3.75, y: 0.95, t: '3', color: 'd', desde: 2 }, { x: 5.0, y: 0.95, t: '4', color: 'd', desde: 2 }, { x: 3.6, y: -1.8, t: 'etil', color: 'o', desde: 3 }],
+        resaltos: [{ atomos: ['o', 'c1', 'c2', 'c3', 'c4'], color: 'i', desde: 1 }, { atomos: ['e1', 'e2'], color: 'f', desde: 3 }],
+        textos: [{ x: 1.25, y: 0.95, t: '1', color: 'd', desde: 2 }, { x: 2.5, y: 0.95, t: '2', color: 'd', desde: 2 }, { x: 3.75, y: 0.95, t: '3', color: 'd', desde: 2 }, { x: 5.0, y: 0.95, t: '4', color: 'd', desde: 2 }, { x: 3.6, y: -1.8, t: 'etil', color: 'f', desde: 3 }],
       }).datos,
       voz: 'Nombremos paso a paso.',
       pasos: [
@@ -967,7 +971,7 @@
       voz: 'Primero el grupo, después el largo.',
     },
     mundo: {
-      hecho: "El ácido del vinagre tiene dos nombres oficiales",
+      hecho: "El ácido del vinagre tiene dos nombres",
       parrafos: [
         "Con las reglas de esta unidad, el ácido de dos carbonos se llama ácido etanoico.",
         "La IUPAC, en sus recomendaciones de 2013, mantiene además «ácido acético» y lo marca como el nombre preferido. Los dos nombres se refieren al mismo compuesto, cuya fórmula es CH₃–COOH.",
@@ -1075,6 +1079,7 @@
     unidad: 'quimica.funciones-organicas',
     version: '0.3.0',
     estado: 'completa',
+    calidad: 2,
     letras: { R: 'una cadena de carbonos', 'R′': 'otra cadena de carbonos, igual o distinta', C: 'átomo de carbono', H: 'átomo de hidrógeno', O: 'átomo de oxígeno', N: 'átomo de nitrógeno' },
     requiere: ['/plantillas/funciones-organicas-practica/motor.js', '/nucleo/kit/piezas/quim-molecula.js', '/plantillas/funciones-organicas/motor.js', '/nucleo/organica3d.js', '/nucleo/kit/piezas/quim-organica-3d.js'],
     historia: {

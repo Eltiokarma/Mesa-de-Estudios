@@ -325,7 +325,7 @@
 
   // ---------- Idea 4 ----------
   const NIT = {
-    ahoraTu: [['CH₃–NH₂', 'amina'], ['CH₃–CH₂–NH₂', 'amina'], ['CH₃–NH–CH₃', 'amina'], ['C₆H₅–NH₂', 'amina'], ['CH₃–CONH₂', 'amida'], ['CH₃–CH₂–CONH₂', 'amida'], ['CH₃–CONH–CH₃', 'amida'], ['CH₃–C≡N', 'nitrilo'], ['CH₃–CH₂–CN', 'nitrilo'], ['H–CONH₂', 'amida']],
+    ahoraTu: [['CH₃–NH₂', 'amina'], ['CH₃–CH₂–NH₂', 'amina'], ['CH₃–NH–CH₃', 'amina'], ['C₆H₅–NH₂', 'amina'], ['CH₃–CONH₂', 'amida'], ['CH₃–CH₂–CONH₂', 'amida'], ['CH₃–CONH–CH₃', 'amida'], ['CH₃–C≡N', 'nitrilo'], ['CH₃–CH₂–C≡N', 'nitrilo'], ['H–CONH₂', 'amida']],
     resuelve: [['CH₃–CH₂–CH₂–NH₂', 'amina'], ['CH₃–CH₂–CH₂–CONH₂', 'amida'], ['CH₃–CH₂–CH₂–C≡N', 'nitrilo'], ['CH₃–CH₂–NH–CH₂–CH₃', 'amina'], ['C₆H₅–CONH₂', 'amida']],
   };
   const PORQUE_N = { amina: 'El N está unido a carbonos que no llevan C=O.', amida: 'El N está unido al carbono de un C=O.', nitrilo: 'El N tiene triple enlace con su carbono: C≡N.' };
