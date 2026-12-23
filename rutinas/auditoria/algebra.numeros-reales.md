@@ -177,3 +177,30 @@ Pruebas después de la pasada: `numeros-reales.test.js` 22 de 22; `alg-reales.te
 `catalogo.test.js`, `reales-practica`, la plantilla `numeros-reales` y `glosario.test.js`: 161 de 161 en conjunto;
 validador con calidad 2 simulada: sin problemas; `recuento.js`: 3028 cuentas, 0 fallas. Capturas nuevas del lector en
 `e18out/algebra.numeros-reales/lector2/` (111, sin repetidas ni páginas de error).
+
+## Segunda ronda del lector (23 dic)
+El segundo lector no halló cuentas malas ni fugas de Predice. Lo que señaló y cómo quedó:
+- **Grave para esta unidad: manijas huecas sobre extremos que entran** (juegos de las ideas 3, 4 y 5). La manija es de la
+  app y siempre es un aro hueco. Ahora va sobre el eje (fila 0), al pie de la guía, y el extremo queda en su fila, lleno o
+  hueco según su corchete. Lo mismo en las dos mesas de recta del laboratorio. En la idea 4 se quitó el arrastre: los
+  controles son la expresión, k y m. Prueba: en cada estado de la grilla, toda manija está sobre el eje y el relleno de
+  cada extremo dibujado coincide con el conjunto escrito. `app/teoria.js` no se tocó.
+- **Idea 1, misión y pista (cambio de la pasada final).** La misión decía «suma un m y logra…», y con m no se logra; la
+  pista decía «k = 0», que tampoco. Misión: «Con a < b, pon k·a + m a la derecha de k·b + m». Pista: «Mueve m y después k.
+  Mira cuál de los dos cambia el orden». Prueba: mover m nunca cambia si la misión está cumplida, la pista no nombra un
+  valor que no la cumpla y ni pista ni misión dicen «negativo».
+- **Idea 5, juego:** abre con c = 5, fuera del tramo, para que se vea para qué sirve el número suelto.
+- **Tarjeta 14:** «¿El conjunto S = ⟨0; +∞⟩ tiene alguna cota superior?» y «S no está acotado superiormente». Tarjetas 02,
+  11 y 13: resueltos reescritos en frases de una sola cosa.
+- **Textos.** Idea 2, pista de la Predice: «Mira si el 4 cumple. Después, si hay un último número que cumpla». Idea 3,
+  regla: A′ con ejemplo (si A = ⟨−1; 3], A′ = ⟨−∞; −1] ∪ ⟨3; +∞⟩). Idea 4, regla: un solo criterio (calcular en los dos
+  extremos y ordenar; si la expresión baja, los extremos cambian de lugar) y dibujo en la recta de 0 a 1. Idea 5: «sup S»
+  dicho en la regla, sin «densidad»; la opción es «0,999… (nueves sin fin)» y su porqué dice que es otra forma de escribir
+  1; un Dato avisa que el dibujo muestra solo el final del intervalo, y «Mira» dice «visto de cerca». Idea 1, «Vale si»:
+  «se sabe si el número que multiplica es positivo o negativo».
+- **Sin tocar:** la flecha del tramo que sale por la izquierda la dibuja la pieza `recta`, compartida; se aclara con
+  texto. El hueco blanco bajo el dibujo de las tarjetas 07 y 08 es alto reservado de la pieza.
+
+Pruebas: `numeros-reales.test.js` 25 de 25; validador con calidad 2 simulada: sin problemas; `teoria.test.js` (patrón de
+la unidad) 1 de 1; `reales-practica` 34 de 34; `recuento.js`: 3028 cuentas, 0 fallas. Capturas miradas después: los
+juegos de las ideas 3, 4 y 5, la regla de la idea 4, el laboratorio y la tarjeta 14.

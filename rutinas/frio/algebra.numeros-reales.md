@@ -57,3 +57,19 @@ De lo que arriba quedó como «no se tocó», se corrigió después:
 - **Idea 4, dibujo apretado.** Recta de −7 a 7, x en [1; 2⟩ en una fila aparte.
 - **La ficha.** La regla marca la cinta de 12 cm a 16 cm.
 Siguen solo anotadas las manijas huecas (app). Capturas para la ronda 2: `e18out/algebra.numeros-reales/lector2/`.
+
+## Ronda 2 (23 dic)
+Un segundo lector miró las capturas nuevas (`e18out/algebra.numeros-reales/lector2/`; informe en
+`e18out/algebra.numeros-reales/lector-informe-2.md`). Todas las cuentas dan y nada antes de una Predice regala su
+respuesta. Señaló:
+- Extremos que se ven huecos aunque el corchete dice que entran (juegos de las ideas 3, 4 y 5).
+- Idea 1: la misión «suma un m y logra…» no se logra con m, y la pista «k = 0» tampoco la cumple.
+- Tarjeta 14 mal armada y con cierre inexacto; 02, 11 y 13, enredadas.
+- Textos: «el último número que cumple», A′ sin ejemplo, «arrastra los círculos» en la idea 4, regla de la idea 4 con
+  tres cosas y puntos pegados, «sup» y «densidad» sin explicar, la flecha a la izquierda y la opción «0,999…».
+
+### Correcciones de la ronda 2
+Todo corregido, con prueba para los extremos, la misión y la tarjeta 14 (detalle en
+`rutinas/auditoria/algebra.numeros-reales.md`, «Segunda ronda del lector»). Las manijas van ahora sobre el eje y cada
+extremo se dibuja según su corchete, también en el laboratorio. Quedó sin tocar la flecha del tramo que sale por la
+izquierda (pieza compartida; se aclara con texto) y el alto en blanco de las tarjetas 07 y 08.

@@ -332,13 +332,13 @@ test('idea 3: los ejemplos con dos tramos acotados traen la recta con los dos, s
 test('idea 1: el juego multiplica y suma, y el caso de la Predice (5 − a, o sea k = −1 y m = 5) no se puede armar', () => {
   const J = idea('orden').juega, g = Teoria.grilla(J.controles);
   assert.ok(J.controles.some(c => c.id === 'm'), 'falta el sumando m');
-  assert.ok(g.some(v => v.k < 0 && v.m !== 0 && J.mision.logrado(v)), 'nadie cumple la misión con k negativo y m distinto de 0');
+  assert.ok(g.some(v => v.k < 0 && v.m !== 0 && J.mision.logrado(v)));
   assert.ok(!g.some(v => v.k === -1 && v.m === 5), 'el juego arma 5 − a');
   for (const v of g) {
     const d = J.dibujo(v).datos, arriba = d.elementos.filter(e => e.fila > 1).map(e => e.x);
     assert.deepEqual(arriba, [v.k * v.a + v.m, v.k * v.b + v.m]);
     assert.ok(arriba.every(x => x >= d.min && x <= d.max), `fuera de la recta: ${JSON.stringify(v)}`);
-    assert.ok(J.mision.logrado(v) === (v.a < v.b && v.m !== 0 && v.k < 0), JSON.stringify(v));
+    assert.ok(J.mision.logrado(v) === (v.a < v.b && v.k < 0), JSON.stringify(v));
   }
 });
 
@@ -364,4 +364,52 @@ test('ejemplos de un solo paso: el Dato da lo que se necesita, no la propiedad y
   assert.ok(!/conserva el sentido/.test(de('orden', 'Sumar a los dos lados')));
   assert.ok(!/se pueden sumar lado a lado/.test(de('orden', 'Sumar dos desigualdades')));
   for (const t of ['Sumar a un intervalo', 'Multiplicar por 2', 'Cambiar de signo']) assert.ok(!/el sentido/.test(de('acotar', t)), t);
+});
+
+// ---------- Segundo lector en frío (23 dic) ----------
+test('idea 1: la misión no promete lograrse con m, y la pista no nombra un valor que no la cumpla', () => {
+  const J = idea('orden').juega, g = Teoria.grilla(J.controles);
+  assert.ok(!/suma un m/.test(J.mision.texto));
+  // Con k fijo, mover m nunca cambia si la misión está cumplida: por eso el texto no puede pedir «suma un m».
+  for (const v of g) assert.equal(J.mision.logrado(v), J.mision.logrado({ ...v, m: 0 }));
+  // Si la pista nombra un valor («k = 0»), con ese valor alguien tiene que cumplir la misión.
+  for (const [, id, n] of plano(J.voz).matchAll(/\b([abkm]) = (−?\d+)/g)) assert.ok(g.some(v => v[id] === +n.replace('−', '-') && J.mision.logrado(v)), `la pista dice ${id} = ${n} y así no se cumple`);
+  assert.ok(!/negativo/.test(plano([J.voz, J.mision.texto, J.consigna])), 'la pista o la misión regalan «negativo»');
+});
+
+test('ningún aro de arrastre tapa el extremo de un tramo: van sobre el eje, y cada extremo se dibuja según su corchete', () => {
+  const Recta = require('../../../nucleo/kit/piezas/recta.js');
+  const revisar = (nombre, controles, dibujo, arrastres, texto) => {
+    for (const v of Teoria.grilla(controles).slice(0, 4000)) {
+      const d = dibujo(v), g = Recta.geometria(d);
+      for (const a of arrastres) assert.equal(a.donde(v).y, g.filaY(0), `${nombre}: la manija ${a.id} no está sobre el eje`);
+      // Cada conjunto escrito (color → texto) se compara con lo dibujado en ese color: extremo lleno ⇔ el número pertenece.
+      for (const [color, escrito] of Object.entries(texto(v))) {
+        const S = leer(escrito); assert.ok(S, `${nombre}: no se lee «${escrito}»`);
+        for (const e of d.elementos.filter(x => x.color === color && !/cotas/.test(x.rotulo || ''))) {
+          if (e.tipo === 'punto') assert.equal(!e.abierto, S.pert(e.x), `${nombre} ${escrito}: el punto ${e.x}`);
+          else { if (e.a !== null) assert.equal(!!e.ca, S.pert(e.a), `${nombre} ${escrito}: extremo ${e.a}`); if (e.b !== null) assert.equal(!!e.cb, S.pert(e.b), `${nombre} ${escrito}: extremo ${e.b}`); }
+        }
+      }
+    }
+  };
+  const J3 = idea('intervalos').juega, J4 = idea('acotar').juega, J5 = idea('acotados').juega;
+  const partes3 = v => { const m = plano(J3.dibujo(v).datos.alt).match(/, B = (.+); A [∩∪−] B = (.+)$/); return { i: m[1], f: m[2] }; };
+  revisar('intervalos', J3.controles, v => J3.dibujo(v).datos, J3.arrastres, v => ({ o: '⟨−1; 3]', ...partes3(v) }));
+  revisar('acotar', J4.controles, v => J4.dibujo(v).datos, J4.arrastres || [], v => ({ o: '[1; 2⟩', f: plano(J4.lectura(v)).split(' ∈ ')[1] }));
+  revisar('acotados', J5.controles, v => J5.dibujo(v).datos, J5.arrastres, v => ({ o: v.c >= 0 && v.c <= v.b ? `[0; ${v.b}]` : `[0; ${v.b}] ∪ {${v.c}}` }));
+  assert.ok(!(J4.arrastres || []).length, 'idea 4: los controles son la expresión, k y m; no hay nada que arrastrar');
+  for (const M of def.laboratorio.filter(m => m.pieza === 'recta')) {
+    assert.ok(M.arrastres.length >= 2);
+    revisar(M.id, M.controles, v => M.dibujo(v).datos, M.arrastres, () => ({}));
+  }
+  // Al abrir, c está fuera del tramo: se ve para qué sirve el número suelto.
+  const ini = inicioDe(J5); assert.ok(ini.c > ini.b);
+});
+
+test('tarjeta «Un conjunto sin techo»: pregunta bien armada y cierre exacto (acotado por abajo, no por arriba)', () => {
+  const e = idea('acotados').ejemplos.find(x => x.titulo === 'Un conjunto sin techo');
+  assert.match(plano(e.enunciado), /^¿El conjunto S = ⟨0; \+∞⟩ tiene alguna cota superior\?$/);
+  assert.match(plano(e.respuesta), /no está acotado superiormente/);
+  assert.ok(!/no es acotado/.test(plano(e.respuesta)));
 });

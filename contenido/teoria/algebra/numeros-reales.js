@@ -123,6 +123,10 @@
   // ---------- Figuras: la recta (pieza recta) y los objetos (pieza alg-reales) ----------
   const RECTA = () => Kit.piezas.recta;
   const enRecta = (datos, v, fila) => { const g = RECTA().geometria(datos); return { x: g.x(v), y: g.filaY(fila) }; };
+  // Las manijas de arrastre son siempre un aro hueco, y en esta unidad hueco quiere decir «no entra» (segundo lector en
+  // frío, 23 dic). Donde el punto arrastrado es el extremo de un tramo, la manija va sobre el eje (fila 0), al pie de la
+  // guía, y el extremo se queda en su fila, lleno o hueco según su corchete.
+  const EJE = 0;
   const deRecta = (datos, px) => RECTA().geometria(datos).v(px);
   const recta = (min, max, elementos, alt, o = {}) => Object.assign({ min, max, paso: o.paso || 1, cada: o.cada || (max - min > 12 ? 2 : 1), decimales: o.decimales || 0,
     variable: o.variable || 'x', variableAlFinal: true, color: o.color || 'f', filas: o.filas || 2, elementos, alt }, o.enunciado ? { enunciado: o.enunciado } : {});
@@ -321,7 +325,7 @@
       respuesta: [RES('10 − 3a > 10 − 3b')] },
     { nivel: 2, titulo: 'Sumar dos desigualdades',
       enunciado: ['Si ', a, ' < 4 y c < 1, ¿qué se puede asegurar de a + c?'], datos: [DD.sumar],
-      solucion: [{ texto: 'Sumar c a los dos lados de a < 4 da a + c < 4 + c. Como c < 1, 4 + c es menor que 5. Es lo mismo que sumar las dos desigualdades lado a lado.', ecuacion: ['a + c < 4 + c < 4 + 1 = 5'] }],
+      solucion: [{ texto: 'Se suma c a los dos lados de a < 4, y queda a + c < 4 + c. Como c es menor que 1, ese 4 + c es menor que 4 + 1.', ecuacion: ['a + c < 4 + c < 4 + 1 = 5'] }],
       respuesta: [RES('a + c < 5')] },
     { nivel: 2, titulo: 'Los precios suben igual',
       enunciado: ['En un mercado, el kilo de papa cuesta menos que el de olluco. Si a los dos les suben S/ 0,50, ¿cuál cuesta menos?'],
@@ -420,11 +424,12 @@
     juega: {
       consigna: 'Arrastra a y b, y elige el factor k y el sumando m. Arriba salen k·a + m y k·b + m.',
       mision: {
-        texto: 'Con a < b, suma un m y logra k·a + m > k·b + m.',
-        logrado: v => v.a < v.b && v.m !== 0 && v.k * v.a + v.m > v.k * v.b + v.m,
-        bien: 'Listo: con k negativo el orden se invirtió, y sumar m no lo cambió.',
+        texto: 'Con a < b, pon k·a + m a la derecha de k·b + m.',
+        logrado: v => v.a < v.b && v.k * v.a + v.m > v.k * v.b + v.m,
+        bien: 'Listo: con k negativo el orden se invirtió. Sumar m no lo cambia.',
       },
-      voz: 'Prueba también con k = 0 y mira dónde quedan los dos.',
+      // La pista no nombra un valor que no cumpla la misión (antes decía «prueba con k = 0», y con 0 quedan iguales).
+      voz: 'Mueve m y después k. Mira cuál de los dos cambia el orden.',
       leyenda: [{ s: a, t: 'el primer número' }, { s: b, t: 'el segundo número' }, { s: 'k', t: 'el factor que multiplica a los dos' }, { s: 'm', t: 'el número que se suma a los dos' }],
       controles: [
         { id: 'a', etiqueta: 'a =', color: 'c-o', min: -4, max: 4, paso: 1, inicio: -2, decimales: 0 },
@@ -471,7 +476,7 @@
     regla: {
       texto: 'Sumar o restar el mismo número en los dos lados conserva el orden, y multiplicar por un positivo también. Multiplicar por un negativo lo invierte: si a < b, entonces −a > −b. Dos desigualdades del mismo sentido se suman; restarlas no siempre vale.',
       ecuacion: [a, ' < ', b, '  ⇒  ', { llave: ['5 − ', a, ' > 5 − ', b], nota: 'se invierte', color: 'c-f' }],
-      condicion: 'el número que multiplica tiene signo conocido; si es 0, los dos lados quedan iguales.',
+      condicion: 'se sabe si el número que multiplica es positivo o negativo; si es 0, los dos lados quedan iguales.',
       voz: 'Un negativo da vuelta el orden; sumar no lo toca.',
       dibujo: { pieza: 'recta', datos: recta(-4, 8, PUNTOS1([0, 0, 0]).filter((e, i) => i !== 2 && i !== 3).map(e => Object.assign({}, e, { fila: e.fila === 3 ? 2 : e.fila })),
         'a = −1 y b = 2 abajo; 5 − a = 6 y 5 − b = 3 arriba: el orden se invirtió', { filas: 2 }), estado: {} },
@@ -763,7 +768,7 @@
     predice: {
       pregunta: ['Los ', x, ' que cumplen ', x, ' ≥ 4, ¿cómo se escriben como intervalo?'],
       datos: ['El símbolo ∞ se lee «infinito»: indica que el tramo no termina', 'En la recta, +∞ queda a la derecha y −∞ a la izquierda'],
-      voz: 'Piensa en el último número que cumple.',
+      voz: 'Mira si el 4 cumple. Después, si hay un último número que cumpla.',
       opciones: [
         { id: 'c', texto: '[4; +∞⟩', correcta: true },
         { id: 'cerrado', texto: '[4; +∞]', error: 'NR-08', siFuera: 'Bien el corchete del 4, que entra. Pero ∞ no es un número que se alcance: no hay un último x, así que ese lado lleva ⟩.' },
@@ -1057,7 +1062,7 @@
       dibujo: v => ({ datos: juego3(v), estado: {} }),
       lectura: v => [`${opTxt(v.op)} = `, RES(conjunto(R3(v)))],
       minimo: 3,
-      arrastres: [{ id: 'inicio-b', etiqueta: 'el inicio de B', color: 'c-i', donde: v => enRecta(juego3(v), v.m, 2), mover: (pt, v) => ({ m: deRecta(juego3(v), pt.x) }) }],
+      arrastres: [{ id: 'inicio-b', etiqueta: 'el inicio de B', color: 'c-i', donde: v => enRecta(juego3(v), v.m, EJE), mover: (pt, v) => ({ m: deRecta(juego3(v), pt.x) }) }],
     },
     predice: {
       pregunta: ['Si ', IA('A'), ' = ⟨−1; 3] y ', IB('B'), ' = ⟨3; 5⟩, ¿cuánto es ', IA('A'), ' ∩ ', IB('B'), '?'],
@@ -1091,7 +1096,7 @@
       ],
     },
     regla: {
-      texto: 'A ∩ B guarda los números que están en los dos, y A ∪ B los que están en alguno. A − B quita de A lo que está en B, y A′ es lo que no está en A. Cada extremo se decide aparte: entra si cumple la operación.',
+      texto: 'A ∩ B guarda los números que están en los dos, y A ∪ B los que están en alguno. A − B quita de A lo que está en B. A′ es lo que no está en A: si A = ⟨−1; 3], A′ = ⟨−∞; −1] ∪ ⟨3; +∞⟩. Cada extremo se decide aparte.',
       ecuacion: ['⟨−1; 3] ∩ [2; 5⟩ = ', { llave: ['[2; 3]'], nota: 'en los dos', color: 'c-f' }],
       condicion: 'A y B son conjuntos de números reales; si no queda ningún número, el resultado es ∅.',
       voz: 'Pregunta por cada extremo: ¿está en A? ¿Está en B?',
@@ -1247,7 +1252,7 @@
       respuesta: [RES('[1/10; 1/4]')] },
     { nivel: 2, titulo: 'Un extremo que no entra',
       enunciado: ['Si ', x, ' ∈ ⟨1; 5], ¿en qué intervalo está 1/x?'], datos: [DD.inverso, DD.corchete],
-      solucion: [{ texto: 'El 5 entra y da 1/5, el menor. El 1 no entra y da 1, el mayor, que tampoco entra.', ecuacion: ['1/5 ≤ 1/x < 1'] }],
+      solucion: [{ texto: 'El 5 entra y da 1/5, que es el menor valor y también entra. El 1 no entra y da 1, que es el mayor valor y tampoco entra.', ecuacion: ['1/5 ≤ 1/x < 1'] }],
       respuesta: [RES('[1/5; 1⟩')] },
     { nivel: 2, titulo: 'Una noche en grados Fahrenheit',
       enunciado: ['Una noche de julio, en el altiplano, la temperatura C estuvo de −10 °C a 0 °C. Con F = 1,8C + 32 se pasa a grados Fahrenheit. ¿Entre qué valores estuvo F?'],
@@ -1358,7 +1363,6 @@
       dibujo: v => ({ datos: juego4(v), estado: {} }),
       lectura: v => [`${expTxt(v)} ∈ `, RES(conjunto(R4(v)))],
       minimo: 3,
-      arrastres: [{ id: 'm', etiqueta: 'el valor de kx + m en x = 1', color: 'c-f', donde: v => enRecta(juego4(v), v.k + v.m, 1), mover: (pt, v) => ({ m: deRecta(juego4(v), pt.x) - v.k }) }],
     },
     predice: {
       pregunta: ['Si ', x, ' ∈ ', IX('[2; 5]'), ', ¿en qué intervalo está 1/', x, '?'],
@@ -1390,11 +1394,13 @@
       ],
     },
     regla: {
-      texto: 'Si x está en un intervalo, kx + m está entre los valores de sus extremos. Con k positivo, el orden se queda; con k negativo, los extremos y sus corchetes cambian de lugar. Entre positivos, el inverso 1/x baja cuando x crece: el extremo mayor de x da el menor de 1/x.',
+      texto: 'La expresión se calcula en los dos extremos de x, y los dos valores se ordenan de menor a mayor. Si la expresión baja cuando x crece, como −2x o 1/x, los extremos cambian de lugar con sus corchetes.',
       ecuacion: ['2 ≤ x ≤ 5  ⇒  ', { llave: ['1/5 ≤ 1/x ≤ 1/2'], nota: 'se da vuelta', color: 'c-f' }],
       condicion: 'para 1/x, el intervalo de x no contiene el 0.',
       voz: 'Calcula en cada extremo y escribe de menor a mayor.',
-      dibujo: { pieza: 'recta', datos: PRED4([{ tipo: 'intervalo', a: 0.2, b: 0.5, ca: true, cb: true, color: 'f', fila: 1, rotulo: '1/x' }], 'x recorre [2; 5] y 1/x recorre [1/5; 1/2]'), estado: {} },
+      // La recta va de 0 a 1 (como en «Mira»): en la de 0 a 6, los dos extremos de 1/x quedaban pegados.
+      dibujo: { pieza: 'recta', datos: recta(0, 1, [{ tipo: 'intervalo', a: 0.2, b: 0.5, ca: true, cb: true, color: 'f', fila: 1, rotulo: '1/x, con x en [2; 5]' }],
+        'Con x en [2; 5], 1/x recorre [1/5; 1/2]: de 0,2 a 0,5 en la recta de 0 a 1', { filas: 1, paso: 0.1, cada: 1, decimales: 1, variable: '1/x' }), estado: {} },
     },
     resuelve: { pieza: 'recta', generar: s => resolverCaso(TIPOS4, s) },
     ahoraTu: { pieza: 'recta', voz: 'Calcula la expresión en cada extremo antes de elegir.', generar: s => ahoraCaso(TIPOS4, s) },
@@ -1529,7 +1535,7 @@
       respuesta: [RES('5')] },
     { nivel: 1, titulo: 'Todas las cotas',
       enunciado: ['¿Cuáles son las cotas superiores de ', SS('S'), ' = [1; 3]?'], datos: [DD.cota],
-      solucion: [{ texto: 'Ningún elemento de S supera al 3, ni a ningún número mayor que 3. El 2,9 ya no sirve: el 3 lo supera.', ecuacion: ['cotas superiores: [3; +∞⟩'] }],
+      solucion: [{ texto: 'El 3 es cota superior, porque ningún elemento de S lo supera. Cualquier número mayor que 3 también lo es. El 2,9 no sirve: el 3 está en S y lo supera.', ecuacion: ['cotas superiores: [3; +∞⟩'] }],
       respuesta: [RES('[3; +∞⟩')] },
     { nivel: 1, titulo: 'Supremo sin máximo',
       enunciado: ['¿Cuál es el supremo de ', SS('S'), ' = ⟨−1; 4⟩? ¿Es también su máximo?'], datos: [DD.supremo],
@@ -1548,9 +1554,9 @@
       solucion: [{ texto: 'S llega hasta el 5 sin tocarlo: las cotas superiores empiezan en 5, que no está en S.', ecuacion: ['sup S = 5'] }],
       respuesta: [RES('5'), ', y S no tiene máximo.'] },
     { nivel: 2, titulo: 'Un conjunto sin techo',
-      enunciado: ['¿Tiene alguna cota superior ', SS('S'), ' = ⟨0; +∞⟩?'], datos: [DD.cota, DD.infinito],
+      enunciado: ['¿El conjunto ', SS('S'), ' = ⟨0; +∞⟩ tiene alguna cota superior?'], datos: [DD.cota, DD.infinito],
       solucion: [{ texto: 'Prueba con cualquier número. Si es positivo, ese número más 1 está en S y lo supera. Si es 0 o negativo, el 1 está en S y lo supera. Ningún número es cota superior.' }],
-      respuesta: [RES('No'), ': S no es acotado.'] },
+      respuesta: [RES('No'), ': S no está acotado superiormente.'] },
     { nivel: 2, titulo: 'Ínfimo y mínimo',
       enunciado: ['¿Cuál es el ínfimo de ', SS('S'), ' = ⟨2; 7]? ¿Tiene mínimo?'], datos: ['El ínfimo de S es la mayor de sus cotas inferiores', 'El mínimo es el menor elemento de S'],
       solucion: [{ texto: 'Las cotas inferiores llegan hasta el 2, así que el ínfimo es 2. Pero el 2 lleva ⟨ y no está en S: no hay mínimo.', ecuacion: ['ínf S = 2'] }],
@@ -1651,24 +1657,24 @@
       leyenda: [{ s: SS('S'), t: 'el conjunto [0; b] ∪ {c}' }, { s: CS('cotas'), t: 'las cotas superiores de S' }],
       controles: [
         { id: 'b', etiqueta: 'b =', color: 'c-o', min: 1, max: 5, paso: 1, inicio: 3, decimales: 0 },
-        { id: 'c', etiqueta: 'c =', color: 'c-o', min: 0, max: 6, paso: 1, inicio: 1, decimales: 0 },
+        { id: 'c', etiqueta: 'c =', color: 'c-o', min: 0, max: 6, paso: 1, inicio: 5, decimales: 0 },
       ],
       dibujo: v => ({ datos: juego5(v), estado: {} }),
       lectura: v => ['Cotas superiores: ', CS(`[${f(sup5(v))}; +∞⟩`), ' · la menor es ', RES(f(sup5(v)))],
       minimo: 3,
       arrastres: [
-        { id: 'b', etiqueta: 'el final del tramo', color: 'c-o', donde: v => enRecta(juego5(v), v.b, 2), mover: (pt, v) => ({ b: deRecta(juego5(v), pt.x) }) },
-        { id: 'c', etiqueta: 'el número suelto', color: 'c-o', donde: v => enRecta(juego5(v), v.c, 2), mover: (pt, v) => ({ c: deRecta(juego5(v), pt.x) }) },
+        { id: 'b', etiqueta: 'el final del tramo', color: 'c-o', donde: v => enRecta(juego5(v), v.b, EJE), mover: (pt, v) => ({ b: deRecta(juego5(v), pt.x) }) },
+        { id: 'c', etiqueta: 'el número suelto', color: 'c-o', donde: v => enRecta(juego5(v), v.c, EJE), mover: (pt, v) => ({ c: deRecta(juego5(v), pt.x) }) },
       ],
     },
     predice: {
       pregunta: ['¿Cuál es el mayor elemento del intervalo ', SS('⟨0; 1⟩'), '?'],
-      datos: ['El mayor elemento tiene que estar en el intervalo', 'El 1 lleva ⟩: no está en el intervalo'],
+      datos: ['El mayor elemento tiene que estar en el intervalo', 'El 1 lleva ⟩: no está en el intervalo', 'El dibujo muestra solo el final del intervalo, de 0,8 a 1'],
       voz: 'Piensa si hay otro número del intervalo más cerca del 1.',
       opciones: [
         { id: 'c', texto: 'No tiene mayor elemento', correcta: true },
         { id: 'uno', texto: '1', error: 'NR-13', siFuera: 'Bien que el 1 queda por encima de todos. Pero el 1 sería el mayor si el intervalo fuera ⟨0; 1]; con ⟩ no está.' },
-        { id: 'nueves', texto: '0,999…', error: 'TRE-NUEVES', siFuera: 'Bien acercarse al 1 con nueves. Pero 0,999… con nueves sin fin es otra forma de escribir 1, que no está en ⟨0; 1⟩.' },
+        { id: 'nueves', texto: '0,999… (nueves sin fin)', error: 'TRE-NUEVES', siFuera: 'Bien acercarse al 1 con nueves. Pero 0,999… con nueves sin fin es otra forma de escribir 1, que no está en ⟨0; 1⟩.' },
         { id: 'casi', texto: '0,99', error: 'NR-11', siFuera: 'Bien buscar cerca del 1. Pero entre 0,99 y 1 está 0,995, que también está en el intervalo y es mayor.' },
       ],
       dibujo: { datos: pred5([]), estado: {} },
@@ -1678,7 +1684,7 @@
     },
     mira: {
       datos: recta(0.7, 1.05, [
-        { tipo: 'intervalo', a: null, b: 1, cb: false, color: 'o', fila: 3, rotulo: 'S = ⟨0; 1⟩' },
+        { tipo: 'intervalo', a: null, b: 1, cb: false, color: 'o', fila: 3, rotulo: 'S = ⟨0; 1⟩, visto de cerca' },
         ...XS.map((v, k) => ({ tipo: 'punto', x: v, color: 'f', fila: 2 - (k % 2), rotulo: f(v, 3), desde: k + 1 })),
         { tipo: 'intervalo', a: 1, b: null, ca: true, color: 'i', fila: 1, rotulo: 'cotas', desde: 4 },
       ], 'Los puntos 0,8; 0,9; 0,95 y 0,975 se acercan a 1 sin llegar; las cotas superiores empiezan en 1', { filas: 3, paso: 0.05, cada: 2, decimales: 2 }),
@@ -1691,7 +1697,7 @@
       ],
     },
     regla: {
-      texto: 'Una cota superior de S es un número que ningún elemento de S supera; el supremo es la menor de ellas. Si el supremo está en S, es el máximo. Por la densidad de los reales, un conjunto acotado puede no tener máximo.',
+      texto: 'Una cota superior de S es un número que ningún elemento de S supera; el supremo, que se escribe sup S, es la menor de ellas. Si el supremo está en S, es el máximo. Si no está, S no tiene máximo: entre cualquier elemento y el supremo hay otro.',
       ecuacion: ['S = ⟨0; 1⟩:  ', { llave: ['sup S = 1'], nota: 'no está en S', color: 'c-i' }],
       condicion: 'S tiene al menos una cota superior; si no tiene ninguna, tampoco tiene supremo.',
       voz: 'El supremo es un techo; el máximo, además, está dentro.',
@@ -1800,7 +1806,7 @@
   };
   const extremoDe = (id, color, fila, etiqueta) => ({
     id: id.replace(/\d/, m => `-${m}`), etiqueta, color,
-    donde: val => enRecta(rectaDosI(val), val[id], fila),
+    donde: val => enRecta(rectaDosI(val), val[id], EJE),
     mover: (pt, val) => ({ [id]: deRecta(rectaDosI(val), pt.x) }),
   });
   // Mesa 2 (idea 5): S con sus dos extremos, cada uno dentro o fuera; se leen a la vez ínfimo, mínimo, supremo y máximo.
@@ -1911,8 +1917,8 @@
       dibujo: val => ({ datos: rectaSupInf(val), estado: {} }),
       lectura: val => [`ínf ${f(val.p)}${val.cp === 'si' ? ' = mín' : ', sin mínimo'} · sup ${f(val.q)}${val.cq === 'si' ? ' = máx' : ', sin máximo'}`],
       arrastres: [
-        { id: 'desde', etiqueta: 'inicio de S', color: 'c-o', donde: val => enRecta(rectaSupInf(val), val.p, 1), mover: (pt, val) => ({ p: deRecta(rectaSupInf(val), pt.x) }) },
-        { id: 'hasta', etiqueta: 'final de S', color: 'c-o', donde: val => enRecta(rectaSupInf(val), val.q, 1), mover: (pt, val) => ({ q: deRecta(rectaSupInf(val), pt.x) }) },
+        { id: 'desde', etiqueta: 'inicio de S', color: 'c-o', donde: val => enRecta(rectaSupInf(val), val.p, EJE), mover: (pt, val) => ({ p: deRecta(rectaSupInf(val), pt.x) }) },
+        { id: 'hasta', etiqueta: 'final de S', color: 'c-o', donde: val => enRecta(rectaSupInf(val), val.q, EJE), mover: (pt, val) => ({ q: deRecta(rectaSupInf(val), pt.x) }) },
       ],
       invitaciones: [
         { texto: 'Haz que ninguno de los dos extremos esté en S.',
