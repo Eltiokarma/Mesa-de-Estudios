@@ -209,3 +209,44 @@ de idea ni de opción: el bloque `prediccionTAD`/`estudiadaTAD` de `nucleo/avanc
 | Cierre «con razones» | Un texto de desacuerdo razonado trae una razón en cada lado (marca de causa o de fin en las dos primeras oraciones). | Sí: la prueba de esta auditoría. |
 | Concordancia «le/les» | Ninguna alternativa con «le … a los/las». | Sí, con una expresión regular en la prueba común de verbal. |
 | «En el mundo» con la definición de la idea | Si su pregunta usa las palabras de la idea (tesis, cuestión), las trampas se juzgan con la misma definición que los ejemplos. | No. |
+
+### Últimos arreglos (23 dic, por encargo del coordinador)
+
+Gerson delegó: lo dudoso se decide con la opción recomendada y se anota; un dato sin fuente se quita.
+
+**Fuentes.** Salió todo lo que no pude cotejar:
+- «En el mundo» de la idea 3: la Oxford Union (1823, voto por puertas) se reemplazó por las cartas de Leibniz y Clarke
+  (1715-1716) sobre qué es el espacio. Cotejado en la Stanford Encyclopedia of Philosophy: «Samuel Clarke» (cartas de
+  1715-1716, que pasaban por la princesa Carolina; Clarke sale en defensa de Newton; el espacio absoluto es «aquello en
+  que las cosas están») y «Absolute and Relational Space and Motion: Classical Theories» (Leibniz, tercera carta: el
+  espacio es «un orden de coexistencias»). La pregunta sigue pidiendo la cuestión; buena: «Si el espacio existe por sí
+  mismo»; trampas: la postura de un solo lado (RV60) y el tema demasiado amplio (RV2). Los ids `c`, `e1`, `e2` no
+  cambiaron. Leibniz y Clarke no se usan en ninguna otra unidad de verbal.
+- Idea 2 (Galileo): fuera «Tres personajes conversan durante cuatro jornadas»; queda «En el libro conversan varios
+  personajes».
+- Idea 4 (Hegel): fuera Chalybäus, del párrafo y del porqué; queda que esas tres palabras son de Fichte (cotejado).
+- Historia: la URL del Centro Virtual Cervantes se cambió por la entrada «Aristotle's Rhetoric» de la SEP (cotejada: las
+  tres vías de persuasión).
+
+**S7 (Regla 4), hecha.** El laboratorio usa ahora la paleta de la teoría: tesis, conclusión y cuestión en violeta;
+objeción citada y postura de cada autor en naranja; razón y punto común en turquesa. Ya no hay verde ni carmín. Los
+retos no cambian de lógica (tesis y conclusión siguen compartiendo color; las posturas siguen siendo las de naranja).
+**No hecho, se reporta:** en `nucleo/kit/piezas/rv-soporte.js` el recuadro de la «Pregunta», el «Cierre» y la «Cuestión»
+nace naranja (`c = col('frase') || 'o'`) y solo cambia cuando la unidad lo marca; no admite un color neutro por
+parámetro. Cambiarlo toca la pieza para todas las unidades de verbal, así que no la toqué. Lo mismo el círculo que se
+arrastra en `rv-texto` («círculo naranja» en las consignas): es el cursor de la pieza.
+
+**S8, hecha.** En «La limpieza del aula» (idea 3, ejemplo 15), la trampa «Que el aula queda sucia al final del día»
+(el texto A sí lo afirma, y la pregunta es «¿Qué sostiene el texto A?») se cambió por «Turnos de limpieza por grupos,
+solo los viernes» (familia media: la delegada dice «cada día» y «cuatro alumnos»).
+
+**S6 y S9 se quedan como están, para que Gerson lo sepa:** aplicar en la predicción algo ya visto en una idea anterior
+no adelanta la respuesta (decisión del coordinador).
+
+**Capturas.** Abrí las de celular oscuro de las ideas 2, 3 y 4 (los 8 momentos de cada una): nada cortado, encimado ni
+ilegible; las tres marcas se distinguen. Recapturé en oscuro, celular y 1366, lo que cambió: «En el mundo» de la idea 3
+y las mesas del laboratorio con tesis, objeción y cuestión marcadas.
+
+**Pruebas.** Tres nuevas («2.ª auditoría: …»: colores del laboratorio, datos cotejados, trampa del aula); las tres
+fallan con la versión anterior. Unidad 61/61, generador de la práctica 26/26, `teoria.test.js` de la unidad en verde,
+200 semillas de «Ahora tú» y «Así se resuelve» sin problemas.

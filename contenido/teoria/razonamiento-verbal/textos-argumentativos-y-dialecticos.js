@@ -1007,7 +1007,7 @@
   const MUNDO_2 = {
     hecho: 'Galileo puso las ideas contrarias en boca de otro',
     parrafos: [
-      'En 1632, Galileo Galilei publicó el Diálogo sobre los dos máximos sistemas del mundo. Tres personajes conversan durante cuatro jornadas: Salviati defiende que la Tierra gira alrededor del Sol; Simplicio, que la Tierra está quieta en el centro.',
+      'En 1632, Galileo Galilei publicó el Diálogo sobre los dos máximos sistemas del mundo. En el libro conversan varios personajes: Salviati defiende que la Tierra gira alrededor del Sol; Simplicio, que la Tierra está quieta en el centro.',
       'Galileo hace que Simplicio diga las objeciones más conocidas de su época, y que Salviati las responda una por una. El libro está escrito como una conversación, pero se nota qué postura defiende su autor.',
     ],
     pregunta: {
@@ -1341,31 +1341,32 @@
     '¿Qué sostiene el texto A?', 'Turnos de cuatro alumnos por día',
     'la delegada propone turnos de cuatro alumnos, porque el aula queda sucia al final del día.', [
       ['cruz', 'Que cada uno limpie su sitio antes de salir', 'eso lo propone el texto B, el del tutor.'],
-      ['comun', 'Que el aula queda sucia al final del día', 'eso lo dicen los dos: es el problema, no lo que propone la delegada.', { trampa: 'eso lo dicen los dos; pero es el problema, no lo que propone A.' }],
+      ['media', 'Turnos de limpieza por grupos, solo los viernes', 'la primera parte es de la delegada; ella dice «cada día», no solo los viernes.'],
       ['abs', 'Que todos limpien el aula todos los días', 'la delegada propone cuatro por día, no todos.'],
       ['ext', 'Que el colegio contrate más personal de limpieza', 'el texto A no dice eso.'],
     ]),
   ];
 
-  // «En el mundo» de la idea 3. Verificado de memoria: la Oxford Union Society se fundó en 1823; sus debates parten de
-  // una moción («This House believes…» o «This House would…»), con un lado a favor y otro en contra, y al final el
-  // público vota saliendo por la puerta del sí o la del no («division»).
+  // «En el mundo» de la idea 3 (2.ª auditoría, 23 dic: reemplaza a la Oxford Union, que no se pudo cotejar). Cotejado en
+  // la Stanford Encyclopedia of Philosophy: «Samuel Clarke» (cartas con Leibniz, 1715-1716, cinco de cada uno, por medio
+  // de la princesa Carolina; el espacio absoluto, «aquello en que las cosas están») y «Absolute and Relational Space and
+  // Motion: Classical Theories» (Leibniz, tercera carta, §4: el espacio es «un orden de coexistencias»).
   const MUNDO_3 = {
-    hecho: 'En Oxford se debate desde 1823 con una sola frase',
+    hecho: 'Leibniz y Clarke discutieron por carta qué es el espacio',
     parrafos: [
-      'La Oxford Union, un club de debate de estudiantes en Inglaterra, existe desde 1823. Cada debate gira en torno a una moción, una frase como «Esta casa cree que…», que un equipo defiende y otro ataca.',
-      'Al terminar, los asistentes votan saliendo por una de dos puertas: la del sí o la del no. Así se ve qué lado convenció más, aunque los dos hayan hablado de lo mismo.',
+      'Entre 1715 y 1716, el filósofo alemán Leibniz y el inglés Samuel Clarke, que defendía las ideas de Newton, discutieron por carta. Las cartas pasaban por las manos de la princesa Carolina, que seguía el debate.',
+      'Uno de los temas de esas cartas fue qué es el espacio. Para Clarke, el espacio existe por sí mismo: es aquello en que están las cosas. Para Leibniz, el espacio es solo el orden que las cosas guardan entre sí. Los dos hablaban del mismo asunto, pero cada uno respondía de un modo distinto.',
     ],
     pregunta: {
-      texto: 'En la Oxford Union, la moción es «Esta casa cree que las tareas sobran». Un equipo la defiende y el otro la ataca. ¿Cuál es la cuestión de ese debate?',
+      texto: 'Clarke sostiene que el espacio existe por sí mismo; Leibniz, que es solo el orden entre las cosas. ¿Cuál es la cuestión de ese debate?',
       opciones: [
-        { id: 'c', texto: 'Si las tareas sobran', correcta: true },
-        { id: 'e1', texto: 'Que las tareas sobran', error: 'RV60', siFuera: 'Es cierto que un equipo defiende eso, pero es la respuesta de un solo lado: la cuestión es la pregunta que los dos responden distinto.' },
-        { id: 'e2', texto: 'Las tareas del colegio', error: 'RV2', siFuera: 'Es cierto que los dos equipos hablan de eso, pero es tan amplio que ahí cabrían muchos otros debates.' },
+        { id: 'c', texto: 'Si el espacio existe por sí mismo', correcta: true },
+        { id: 'e1', texto: 'Que el espacio es el orden entre las cosas', error: 'RV60', siFuera: 'Es cierto que Leibniz defiende eso, pero es la respuesta de un solo lado: la cuestión es la pregunta que los dos responden distinto.' },
+        { id: 'e2', texto: 'El espacio y las cosas', error: 'RV2', siFuera: 'Es cierto que los dos hablan de eso, pero es tan amplio que ahí cabrían muchos otros debates.' },
       ],
-      porque: 'Un equipo responde que sí y el otro que no a la misma pregunta: ¿sobran las tareas? Al final, el público vota sí o no.',
+      porque: 'A esa pregunta, Clarke responde que sí y Leibniz que no: es la pregunta que los dos responden distinto.',
     },
-    fuente: 'Oxford Union Society, historia de la sociedad (fundada en 1823).',
+    fuente: 'Stanford Encyclopedia of Philosophy, «Samuel Clarke» (correspondencia con Leibniz, 1715-1716).',
   };
 
   const P_3 = piezas(I3, L1_3, L2_3, L3_3, ['C', 'A', 'B', 'C', 'B'], ['B', 'C', 'D', 'E', 'A'], 20, RES_3, AHORA_3);
@@ -1711,12 +1712,12 @@
   ];
 
   // «En el mundo» de la idea 4. Verificado de memoria: Gustav E. Mueller, «The Hegel Legend of "Thesis-Antithesis-
-  // Synthesis"», Journal of the History of Ideas 19, n.º 3 (1958), 411-414. La tríada aparece en Fichte y la difundió
-  // Heinrich Moritz Chalybäus al exponer a Hegel.
+  // Synthesis"», Journal of the History of Ideas 19, n.º 3 (1958), 411-414. Cotejado en la Stanford Encyclopedia of Philosophy
+  // («Hegel's Dialectics»): Hegel no adoptó el lenguaje de tesis, antítesis y síntesis, que es de Fichte.
   const MUNDO_4 = {
     hecho: 'La tríada de Hegel casi no es de Hegel',
     parrafos: [
-      'Se suele decir que el filósofo alemán Hegel pensaba en tres pasos: tesis, antítesis y síntesis. Pero el propio Hegel casi no usó esas tres palabras juntas en sus libros. El esquema aparece antes en Fichte, y lo difundió Chalybäus, un expositor de la obra de Hegel.',
+      'Se suele decir que el filósofo alemán Hegel pensaba en tres pasos: tesis, antítesis y síntesis. Pero el propio Hegel casi no usó esas tres palabras juntas en sus libros. Ese modo de hablar es de Fichte, otro filósofo alemán, anterior a él.',
       'En 1958, el profesor Gustav Mueller publicó un artículo para mostrar que atribuirle esa tríada a Hegel es una leyenda. El esquema se sigue usando para ordenar un debate, con el nombre de Hegel pegado.',
     ],
     pregunta: {
@@ -1726,7 +1727,7 @@
         { id: 'e1', texto: 'Nada: es la idea central de Hegel', error: 'RV7', siFuera: 'Es cierto que se repite mucho, pero Mueller mostró que Hegel casi no usó esas palabras.' },
         { id: 'e2', texto: 'Que el esquema no sirve para nada', error: 'RV11', siFuera: 'Bien que dudaste de la frase, pero el error está en a quién se atribuye el esquema; se sigue usando para ordenar debates.' },
       ],
-      porque: 'El esquema existe y se usa, pero no es de Hegel: viene de Fichte y lo difundió Chalybäus.',
+      porque: 'El esquema existe y se usa, pero no es de Hegel: esas tres palabras vienen de Fichte.',
     },
     fuente: 'Gustav E. Mueller, «The Hegel Legend of "Thesis-Antithesis-Synthesis"», Journal of the History of Ideas 19 (1958), 411-414.',
   };
@@ -1778,7 +1779,9 @@
 
   // ---------- Laboratorio (sin cambios en la etapa 18: mesas e ids tal cual) ----------
   // Las tres mesas usan la pieza rv-texto y los juegos de la versión 0.2.0 de la unidad. Esos juegos ya no son los de
-  // las ideas (que pasaron a rv-soporte), así que se guardan aquí, solo para el laboratorio, con sus colores de entonces.
+  // las ideas (que pasaron a rv-soporte), así que se guardan aquí, solo para el laboratorio. Sus colores son los de la
+  // teoría (2.ª auditoría, 23 dic): turquesa, lo que apoya o los dos aceptan; naranja, lo citado y lo que dice uno solo;
+  // violeta, lo que se busca (la tesis, la cuestión). Antes: tesis naranja, objeción carmín y cuestión verde.
   const RV = () => Kit.piezas['rv-texto'];
   const corto = (fn, t) => {
     // El trozo de color no se parte: con 14 letras o menos cabe en la miniatura de un caso guardado del laboratorio.
@@ -1789,16 +1792,16 @@
     while (n < ps.length && ps.slice(0, n + 1).join(' ').length <= 14) n++;
     return [fn(ps.slice(0, n).join(' ')), ' ' + ps.slice(n).join(' ')];
   };
-  const razon = t => ({ v: 'c-i', t }), tesis = t => ({ v: 'c-o', t }), cuestion = t => ({ v: 'c-d', t }), objecion = t => ({ v: 'c-h', t });
+  const razon = t => ({ v: 'c-i', t }), tesis = t => ({ v: 'c-f', t }), cuestion = t => ({ v: 'c-f', t }), objecion = t => ({ v: 'c-o', t }), postura = t => ({ v: 'c-o', t });
   const lista = (titulo, ors, id = 'o', pre = 'o') => ({ id, titulo, modo: 'lista', fragmentos: ors.map((t, k) => ({ id: `${pre}${k + 1}`, t })) });
   const CEL = ['Algunos dicen que el celular en clase solo distrae.', 'Sin embargo, bien usado es una herramienta valiosa.', 'Permite buscar datos al instante.', 'También sirve para grabar y revisar experimentos.', 'Por eso, conviene enseñar a usarlo, no prohibirlo.'];
-  const ROL = { 1: ['Objeción citada para responderla', 'h'], 2: ['Tesis: lo que el autor defiende', 'o'], 3: ['Razón que apoya la tesis', 'i'], 4: ['Otra razón', 'i'], 5: ['Conclusión: retoma la tesis', 'o'] };
+  const ROL = { 1: ['Objeción citada para responderla', 'o'], 2: ['Tesis: lo que el autor defiende', 'f'], 3: ['Razón que apoya la tesis', 'i'], 4: ['Otra razón', 'i'], 5: ['Conclusión: retoma la tesis', 'f'] };
   const JUEGO_CELULAR = {
     consigna: 'Arrastra el círculo naranja por las oraciones y mira qué papel cumple cada una: tesis, razón, conclusión u objeción.',
     voz: 'No todo lo que aparece en el texto lo defiende el autor.',
     controles: [{ id: 'k', etiqueta: 'Marca', opciones: [1, 2, 3, 4, 5].map(k => ({ valor: k, texto: `${k}` })) }],
     dibujo: val => ({ datos: { esquinaLibre: true, secciones: [lista('Texto', CEL)] }, estado: { marcas: { [`o${val.k}`]: ROL[val.k][1] }, sellos: { o: { t: ROL[val.k][0].split(':')[0], c: ROL[val.k][1] } } } }),
-    lectura: val => [corto(ROL[val.k][1] === 'h' ? objecion : ROL[val.k][1] === 'o' ? tesis : razon, ROL[val.k][0])],
+    lectura: val => [corto(ROL[val.k][1] === 'o' ? objecion : ROL[val.k][1] === 'f' ? tesis : razon, ROL[val.k][0])],
     minimo: 3,
     arrastres: [{
       id: 'frase', etiqueta: 'círculo de la oración', color: 'c-o',
@@ -1810,7 +1813,7 @@
   const Bt = ['Es cierto: el tráfico del centro creció.', 'Pero prohibir autos dañaría a los comerciantes; mejor más buses.'];
   const figAB = () => ({ esquinaLibre: true, secciones: [lista('Texto A', A, 'A', 'a'), lista('Texto B', Bt, 'B', 'b')] });
   const MIRA = {
-    cuestion: { marcas: { a2: 'd', b2: 'd' }, sellos: { A: { t: '¿Qué hacer?', c: 'd' } }, dice: 'Cuestión: qué hacer con el tráfico' },
+    cuestion: { marcas: { a2: 'f', b2: 'f' }, sellos: { A: { t: '¿Qué hacer?', c: 'f' } }, dice: 'Cuestión: qué hacer con el tráfico' },
     a: { marcas: { a2: 'o' }, sellos: { A: { t: 'Postura de A', c: 'o' } }, dice: 'A: prohibir autos los domingos' },
     b: { marcas: { b2: 'o' }, sellos: { B: { t: 'Postura de B', c: 'o' } }, dice: 'B: más buses, no prohibir' },
     comun: { marcas: { a1: 'i', b1: 'i' }, sellos: { A: { t: 'Coinciden', c: 'i' }, B: { t: 'Coinciden', c: 'i' } }, dice: 'Coinciden: el tráfico creció' },
@@ -1820,7 +1823,7 @@
     voz: 'Dos autores pueden coincidir en el dato y no en la propuesta.',
     controles: [{ id: 'k', etiqueta: 'Mirar', opciones: [{ valor: 'cuestion', texto: 'la cuestión' }, { valor: 'a', texto: 'A' }, { valor: 'b', texto: 'B' }, { valor: 'comun', texto: 'lo común' }] }],
     dibujo: val => ({ datos: figAB(), estado: { marcas: MIRA[val.k].marcas, sellos: MIRA[val.k].sellos } }),
-    lectura: val => [corto(val.k === 'comun' ? razon : val.k === 'cuestion' ? cuestion : tesis, MIRA[val.k].dice)],
+    lectura: val => [corto(val.k === 'comun' ? razon : val.k === 'cuestion' ? cuestion : postura, MIRA[val.k].dice)],
     minimo: 4,
     // La cuestión no está escrita en ninguna oración: es la pregunta detrás de a2 y b2. Con ella elegida, la manija
     // descansa en la propuesta de A; al moverla, se elige la oración bajo el dedo.
@@ -1951,7 +1954,7 @@
     historia: {
       texto: 'La Retórica de Aristóteles estudió cómo se persuade en la discusión pública y en los juicios: con razones, con la imagen de quien habla y con la disposición de quien escucha. Su análisis permite separar la fuerza de un discurso de la calidad de sus razones. Un debate no siempre termina en acuerdo.',
       pregunta: '¿Convencer es lo mismo que tener buenas razones?',
-      fuente: { titulo: 'Matriz de teoría de razonamiento verbal (Aristóteles, Retórica)', url: 'https://cvc.cervantes.es/ensenanza/biblioteca_ele/diccio_ele/diccionario/txtargumentativo.htm' },
+      fuente: { titulo: 'Stanford Encyclopedia of Philosophy, «Aristotle’s Rhetoric»', url: 'https://plato.stanford.edu/entries/aristotle-rhetoric/' },
     },
     glosario: GLOSARIO,
     laboratorio: [

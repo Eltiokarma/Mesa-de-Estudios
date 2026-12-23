@@ -471,3 +471,24 @@ test('2.ª auditoría: «les da la razón a los que…» concuerda en plural (no
     ...Array.from({ length: 4 }, (_, s) => I.resuelve.generar(s).dibujo.datos.alternativas.map(a => a.t)).flat()]);
   for (const t of textos) assert.doesNotMatch(t, /\bLe da la razón a l[oa]s\b/i, t);
 });
+test('2.ª auditoría: el laboratorio usa los colores de la teoría (turquesa, naranja, violeta): tesis y cuestión en violeta, objeción en naranja, sin verde ni carmín', () => {
+  for (const m of def.laboratorio) {
+    const combos = m.controles.reduce((acc, c) => acc.flatMap(a => c.opciones.map(o => Object.assign({}, a, { [c.id]: o.valor }))), [{}]);
+    for (const v of combos) {
+      const e = m.dibujo(v).estado, lec = JSON.stringify(m.lectura(v));
+      for (const c of [...Object.values(e.marcas || {}), ...Object.values(e.sellos || {}).map(s => s.c)]) assert.ok(['i', 'o', 'f'].includes(c), `${m.id}: marca ${c}`);
+      assert.doesNotMatch(lec, /c-d|c-h/, `${m.id}: ${lec}`);
+      if (/Tesis|Conclusión|Cuestión/.test(lec)) assert.match(lec, /c-f/, lec);
+      if (/Objeción/.test(lec)) assert.match(lec, /c-o/, lec);
+    }
+  }
+});
+test('2.ª auditoría: «En el mundo» y la historia solo traen datos cotejados (sin Oxford Union, Chalybäus, «cuatro jornadas» ni la URL sin cotejar)', () => {
+  const todo = JSON.stringify([IDEAS.map(i => i.mundo), def.historia]);
+  for (const w of ['Oxford', 'Chalyb', 'cuatro jornadas', 'Tres personajes', 'cvc.cervantes', '1823']) assert.ok(!todo.includes(w), w);
+  assert.match(def.historia.fuente.url, /^https:\/\/plato\.stanford\.edu\//);
+});
+test('2.ª auditoría: en «La limpieza del aula», ninguna trampa repite algo que el texto A afirma', () => {
+  const e = IDEAS[2].ejemplos.find(x => x.titulo === 'La limpieza del aula');
+  for (const a of e.alternativas.map(plano)) assert.doesNotMatch(a, /queda sucia/, a);
+});
