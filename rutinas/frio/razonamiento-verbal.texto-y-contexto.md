@@ -130,3 +130,9 @@ Cada arreglo con su prueba en `texto-y-contexto.test.js` («ronda 1: …»), que
 - **Nivel 1.** La pregunta pasa a «¿es correcta esta lectura? ¿Por qué?» (en la idea 4, «…de la frase»).
 - **Tarjeta 11.** «Pedro ya lo sabe: ella se lo recuerda para negarle el préstamo».
 - «Chimu» sin tilde se queda: así se escribe el barrio de Puno.
+
+## Segunda auditoría (23 dic)
+
+No se lanzó un lector en frío nuevo: la sesión del segundo auditor no puede lanzar subagentes. Lo corregido en la ronda
+1 se comprobó en el árbol (ver «Lo del primer informe, comprobado» en `rutinas/auditoria/`). Quedan sin lector los 16
+mensajes nuevos de la práctica `situacion-comunicativa` y los cambios de redacción de la segunda auditoría.
