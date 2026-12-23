@@ -164,7 +164,7 @@ test('nada antes de Predice trae su respuesta (Lee, consigna, misión, leyenda, 
     if (r.length >= 2) assert.ok(!antes.includes(r), `${i.id}: «${r}» aparece antes de Predice`);
     if (r.length >= 2) assert.ok(!lecturas.map(plano).some(l => l.includes(r)), `${i.id}: la lectura del juego trae «${r}»`);
   }
-  // A mano: la idea 2 no muestra ∞ antes de Predice; la idea 4 no invierte antes de Predice (el juego es kx + m); la
+  // A mano: la idea 2 no muestra ∞ antes de Predice; la idea 4 no trae 1/x en «Lee» (el juego sí deja probar k/x + m, con otro intervalo); la
   // idea 5 no dice que a un conjunto le falte su mayor o su menor elemento.
   const N = idea('notacion');
   assert.ok(!/∞/.test(plano([N.lee.tarjetas.map(t => [t.texto, t.ecuacion]), N.juega.consigna])));
@@ -249,4 +249,167 @@ test('la unidad carga sola y el ícono del catálogo usa ⟩', () => {
   const linea = dib.split('\n').find(l => /P\.t\(116, 44, /.test(l) && /'\[', 26/.test(l));
   assert.ok(linea && linea.includes("'⟩'"), 'el ícono de la unidad usa ⟩');
   assert.equal(def.unidad, 'algebra.numeros-reales');
+});
+
+// ---------- Auditoría del 23 dic ----------
+const inicioDe = m => Object.fromEntries(m.controles.map(c => [c.id, c.inicio !== undefined ? c.inicio : c.opciones[0].valor]));
+const mesa = id => def.laboratorio.find(m => m.id === id);
+
+test('el laboratorio, al abrir, no trae la respuesta de una Predice (se puede entrar antes de predecir)', () => {
+  // Idea 3: la Predice cruza dos tramos que se tocan en un extremo y da ∅. La mesa no abre con un ∅ ni con tramos que se tocan.
+  const M1 = mesa('dos-intervalos'), v1 = inicioDe(M1);
+  assert.ok(!/∅/.test(plano(M1.lectura(v1))), `dos-intervalos abre con ${plano(M1.lectura(v1))}`);
+  assert.ok(![v1.a1, v1.b1].includes(v1.a2) && ![v1.a1, v1.b1].includes(v1.b2), 'dos-intervalos abre con A y B tocándose en un extremo');
+  // Idea 5: la Predice pregunta por el mayor elemento de un tramo abierto. La mesa no lo dice al abrir, ni en lo que se lee
+  // antes de tocar nada (consigna y retos).
+  const M2 = mesa('supremo-infimo'), v2 = inicioDe(M2), SIN = /sin (máximo|mínimo)|no tenga (máximo|mínimo)|no tiene (máximo|mínimo)|sin él/i;
+  assert.ok(!SIN.test(plano(M2.lectura(v2))), `supremo-infimo abre con ${plano(M2.lectura(v2))}`);
+  assert.ok(!SIN.test(plano([M2.consigna, M2.invitaciones.map(r => r.texto)])), 'supremo-infimo: la consigna o un reto dice que falta el máximo');
+  // Ningún reto está cumplido al abrir.
+  for (const M of def.laboratorio) for (const r of M.invitaciones || []) assert.ok(!r.logrado(inicioDe(M), []), `${M.id}: «${r.texto}» cumplido al abrir`);
+});
+
+test('reto «A ∩ B sea un solo número»: no se cumple con un intervalo reducido a un punto (su «bien» habla de tocarse)', () => {
+  const r = mesa('dos-intervalos').invitaciones[0];
+  assert.ok(r.logrado({ a1: -1, b1: 3, a2: 3, b2: 5, ext: 'cc', op: '∩' }, []), 'tocándose en el 3, cerrados');
+  assert.ok(!r.logrado({ a1: 2, b1: 2, a2: 0, b2: 5, ext: 'cc', op: '∩' }, []), 'A = {2} dentro de B no es tocarse');
+  assert.ok(!r.logrado({ a1: -1, b1: 3, a2: 3, b2: 5, ext: 'ca', op: '∩' }, []), 'B abierto en el 3: ∅');
+});
+
+test('lector en frío (23 dic): la práctica de la idea 1 abre con el tipo de su regla, y la voz no habla de multiplicar', () => {
+  const O = idea('orden');
+  assert.equal(O.ahoraTu.generar(0)._v.tipo, 'afin');
+  assert.equal(O.resuelve.generar(0)._v.tipo, 'afin');
+  assert.ok(!/multiplica/.test(O.ahoraTu.voz), 'un tercio de los casos ordena números: ahí no se multiplica nada');
+});
+
+test('x es violeta en toda la unidad: el eje de cada recta y ningún rótulo «x» en naranja', () => {
+  const rectas = [];
+  const mira = o => { if (!o || typeof o !== 'object') return; if (Array.isArray(o)) return o.forEach(mira); if (Array.isArray(o.elementos) && o.min !== undefined) rectas.push(o); Object.values(o).forEach(mira); };
+  for (const i of def.ideas) {
+    mira([i.predice, i.mira, i.regla, i.ejemplos]);
+    for (const v of Teoria.grilla(i.juega.controles).slice(0, 60)) mira(i.juega.dibujo(v));
+    for (let s = 0; s < 40; s++) mira([i.ahoraTu.generar(s), i.resuelve.generar(s)]);
+  }
+  for (const M of def.laboratorio.filter(m => m.pieza === 'recta')) mira(M.dibujo(inicioDe(M)));
+  assert.ok(rectas.length > 100);
+  for (const r of rectas) {
+    assert.equal(r.color, 'f', `eje con color ${r.color}: ${r.alt}`);
+    for (const e of r.elementos) assert.ok(!(e.rotulo === 'x' && e.color !== 'f'), `rótulo «x» en ${e.color}: ${r.alt}`);
+  }
+  assert.ok(!fichas(idea('acotar').juega.leyenda).some(x => x.t === 'x' && x.v !== 'c-f'), 'leyenda de la idea 4: x en otro color');
+});
+
+test('opciones y explicaciones sin tropiezos: intervalos bien ordenados, sin «entre 3 y 3» ni «de el»', () => {
+  for (const i of def.ideas) for (let s = 0; s < SEMILLAS; s++) {
+    const c = i.ahoraTu.generar(s), r = i.resuelve.generar(s);
+    const textos = [c.solucion.texto, ...c.opciones.map(o => o.siFuera), ...r.pasos.map(p => p.texto)].map(plano).join(' · ');
+    assert.ok(!/entre (\S+) y \1 hay/.test(textos), `${i.id} ${s}: ${textos.match(/entre (\S+) y \1 hay.{0,40}/)}`);
+    assert.ok(!/\b(de|a) el \d|\b(de|a) el −/.test(textos), `${i.id} ${s}: «de el»`);
+    // Solo el error «no ordena de menor a mayor» puede traer un intervalo al revés.
+    for (const o of c.opciones) if (/^[⟨[].*[⟩\]]$/.test(plano(o.texto)) && !['sin-vuelta', 'orden', 'cerrado'].includes(o.id)) assert.ok(leer(plano(o.texto)), `${i.id} ${s} (${o.id}): ${plano(o.texto)} está mal escrito`);
+  }
+});
+
+test('idea 5: en el juego, b y c llevan su letra, y el ejemplo «Un conjunto sin techo» no usa una k sin presentar', () => {
+  const A5 = idea('acotados'), d = A5.juega.dibujo({ b: 3, c: 1 }).datos;
+  assert.deepEqual(d.elementos.filter(e => e.tipo === 'punto' && e.rotulo).map(e => e.rotulo).sort(), ['b', 'c']);
+  assert.ok(!/\bk\b/.test(plano(A5.ejemplos.find(e => e.titulo === 'Un conjunto sin techo').solucion.map(p => p.texto))));
+});
+
+test('idea 3: los ejemplos con dos tramos acotados traen la recta con los dos, sin el resultado', () => {
+  const con = idea('intervalos').ejemplos.filter(e => e.figura && e.figura.pieza === 'recta');
+  assert.ok(con.length >= 9, `${con.length} ejemplos con recta`);
+  for (const e of con) {
+    assert.equal(e.figura.datos.elementos.length, 2, e.titulo);
+    assert.ok(e.figura.datos.elementos.every(x => x.color !== 'f'), `${e.titulo}: la figura trae el resultado`);
+    const r = plano(e.respuesta).replace(/^[A-E], /, '');
+    if (/[;∅]/.test(r)) assert.ok(!plano(e.figura.datos.elementos.map(x => x.rotulo)).includes(r) && !e.figura.datos.alt.includes(r), `${e.titulo}: la figura dice ${r}`);
+  }
+});
+
+// ---------- Pasada final del 23 dic (segunda ronda del lector) ----------
+test('idea 1: el juego multiplica y suma, y el caso de la Predice (5 − a, o sea k = −1 y m = 5) no se puede armar', () => {
+  const J = idea('orden').juega, g = Teoria.grilla(J.controles);
+  assert.ok(J.controles.some(c => c.id === 'm'), 'falta el sumando m');
+  assert.ok(g.some(v => v.k < 0 && v.m !== 0 && J.mision.logrado(v)));
+  assert.ok(!g.some(v => v.k === -1 && v.m === 5), 'el juego arma 5 − a');
+  for (const v of g) {
+    const d = J.dibujo(v).datos, arriba = d.elementos.filter(e => e.fila > 1).map(e => e.x);
+    assert.deepEqual(arriba, [v.k * v.a + v.m, v.k * v.b + v.m]);
+    assert.ok(arriba.every(x => x >= d.min && x <= d.max), `fuera de la recta: ${JSON.stringify(v)}`);
+    assert.ok(J.mision.logrado(v) === (v.a < v.b && v.k < 0), JSON.stringify(v));
+  }
+});
+
+test('idea 4: el juego deja probar kx + m y k/x + m sobre [1; 2⟩; cada lectura sale de recorrer x, y no arma la Predice', () => {
+  const J = idea('acotar').juega, g = Teoria.grilla(J.controles);
+  assert.ok(g.some(v => v.e === 'div') && g.some(v => v.e === 'lin'));
+  for (const v of g) {
+    const fx = x => (v.e === 'div' ? v.k / x : v.k * x) + v.m, lect = plano(J.lectura(v)), S = leer(lect.split(' ∈ ')[1]);
+    assert.ok(S, `no se lee: ${lect}`);
+    // Por otra ruta: 400 valores de x en [1; 2⟩ caen dentro; el valor en x = 2 no está, salvo que la expresión sea constante.
+    for (let n = 0; n < 400; n++) assert.ok(S.pert(fx(1 + n / 400)), `${lect}: falla con x = ${1 + n / 400}`);
+    assert.equal(S.pert(fx(2)), v.k === 0, `${lect}: el valor en x = 2`);
+    for (const dy of [-0.26, 0.26]) for (const y of [fx(1), fx(2)]) if ((y + dy - fx(1)) * (y + dy - fx(2)) > 0) assert.ok(!S.pert(y + dy), `${lect}: sobra ${y + dy}`);
+    const d = J.dibujo(v).datos;
+    assert.ok(d.elementos.every(e => [e.a, e.b, e.x].filter(z => z !== undefined && z !== null).every(z => z >= d.min && z <= d.max)), `fuera de la recta: ${lect}`);
+    assert.ok(!/1\/5|0,2\b/.test(lect), `la lectura trae un extremo de la Predice: ${lect}`);
+  }
+  assert.ok(!/\[2; 5\]/.test(plano([J.consigna, J.mision.texto, J.leyenda.map(l => [l.s, l.t])])));
+});
+
+test('ejemplos de un solo paso: el Dato da lo que se necesita, no la propiedad ya aplicada (lector, tarjetas 01, 02 y 10)', () => {
+  const de = (id, titulo) => idea(id).ejemplos.find(e => e.titulo === titulo).datos.join(' · ');
+  assert.ok(!/conserva el sentido/.test(de('orden', 'Sumar a los dos lados')));
+  assert.ok(!/se pueden sumar lado a lado/.test(de('orden', 'Sumar dos desigualdades')));
+  for (const t of ['Sumar a un intervalo', 'Multiplicar por 2', 'Cambiar de signo']) assert.ok(!/el sentido/.test(de('acotar', t)), t);
+});
+
+// ---------- Segundo lector en frío (23 dic) ----------
+test('idea 1: la misión no promete lograrse con m, y la pista no nombra un valor que no la cumpla', () => {
+  const J = idea('orden').juega, g = Teoria.grilla(J.controles);
+  assert.ok(!/suma un m/.test(J.mision.texto));
+  // Con k fijo, mover m nunca cambia si la misión está cumplida: por eso el texto no puede pedir «suma un m».
+  for (const v of g) assert.equal(J.mision.logrado(v), J.mision.logrado({ ...v, m: 0 }));
+  // Si la pista nombra un valor («k = 0»), con ese valor alguien tiene que cumplir la misión.
+  for (const [, id, n] of plano(J.voz).matchAll(/\b([abkm]) = (−?\d+)/g)) assert.ok(g.some(v => v[id] === +n.replace('−', '-') && J.mision.logrado(v)), `la pista dice ${id} = ${n} y así no se cumple`);
+  assert.ok(!/negativo/.test(plano([J.voz, J.mision.texto, J.consigna])), 'la pista o la misión regalan «negativo»');
+});
+
+test('ningún aro de arrastre tapa el extremo de un tramo: van sobre el eje, y cada extremo se dibuja según su corchete', () => {
+  const Recta = require('../../../nucleo/kit/piezas/recta.js');
+  const revisar = (nombre, controles, dibujo, arrastres, texto) => {
+    for (const v of Teoria.grilla(controles).slice(0, 4000)) {
+      const d = dibujo(v), g = Recta.geometria(d);
+      for (const a of arrastres) assert.equal(a.donde(v).y, g.filaY(0), `${nombre}: la manija ${a.id} no está sobre el eje`);
+      // Cada conjunto escrito (color → texto) se compara con lo dibujado en ese color: extremo lleno ⇔ el número pertenece.
+      for (const [color, escrito] of Object.entries(texto(v))) {
+        const S = leer(escrito); assert.ok(S, `${nombre}: no se lee «${escrito}»`);
+        for (const e of d.elementos.filter(x => x.color === color && !/cotas/.test(x.rotulo || ''))) {
+          if (e.tipo === 'punto') assert.equal(!e.abierto, S.pert(e.x), `${nombre} ${escrito}: el punto ${e.x}`);
+          else { if (e.a !== null) assert.equal(!!e.ca, S.pert(e.a), `${nombre} ${escrito}: extremo ${e.a}`); if (e.b !== null) assert.equal(!!e.cb, S.pert(e.b), `${nombre} ${escrito}: extremo ${e.b}`); }
+        }
+      }
+    }
+  };
+  const J3 = idea('intervalos').juega, J4 = idea('acotar').juega, J5 = idea('acotados').juega;
+  const partes3 = v => { const m = plano(J3.dibujo(v).datos.alt).match(/, B = (.+); A [∩∪−] B = (.+)$/); return { i: m[1], f: m[2] }; };
+  revisar('intervalos', J3.controles, v => J3.dibujo(v).datos, J3.arrastres, v => ({ o: '⟨−1; 3]', ...partes3(v) }));
+  revisar('acotar', J4.controles, v => J4.dibujo(v).datos, J4.arrastres || [], v => ({ o: '[1; 2⟩', f: plano(J4.lectura(v)).split(' ∈ ')[1] }));
+  revisar('acotados', J5.controles, v => J5.dibujo(v).datos, J5.arrastres, v => ({ o: v.c >= 0 && v.c <= v.b ? `[0; ${v.b}]` : `[0; ${v.b}] ∪ {${v.c}}` }));
+  assert.ok(!(J4.arrastres || []).length, 'idea 4: los controles son la expresión, k y m; no hay nada que arrastrar');
+  for (const M of def.laboratorio.filter(m => m.pieza === 'recta')) {
+    assert.ok(M.arrastres.length >= 2);
+    revisar(M.id, M.controles, v => M.dibujo(v).datos, M.arrastres, () => ({}));
+  }
+  // Al abrir, c está fuera del tramo: se ve para qué sirve el número suelto.
+  const ini = inicioDe(J5); assert.ok(ini.c > ini.b);
+});
+
+test('tarjeta «Un conjunto sin techo»: pregunta bien armada y cierre exacto (acotado por abajo, no por arriba)', () => {
+  const e = idea('acotados').ejemplos.find(x => x.titulo === 'Un conjunto sin techo');
+  assert.match(plano(e.enunciado), /^¿El conjunto S = ⟨0; \+∞⟩ tiene alguna cota superior\?$/);
+  assert.match(plano(e.respuesta), /no está acotado superiormente/);
+  assert.ok(!/no es acotado/.test(plano(e.respuesta)));
 });

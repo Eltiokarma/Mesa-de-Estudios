@@ -10,7 +10,8 @@
  *   'termometros' dos termómetros de pared con su escala de −10 °C a 10 °C y el líquido hasta su lectura.
  *                 datos = { objeto: 'termometros', t1: −8, t2: −3, n1: 'Madrugada 1', n2: 'Madrugada 2' }.
  *   'ficha'       la ficha de un taller clavada en la pared, con sus líneas de texto, y una regla de 0 a 20 cm abajo.
- *                 datos = { objeto: 'ficha', titulo: 'TALLER', lineas: ['Cintas: desde 12 cm', 'hasta 16 cm'] }.
+ *                 datos = { objeto: 'ficha', titulo: 'TALLER', lineas: ['Cintas: desde 12 cm', 'hasta 16 cm'], tramo: [12, 16] }.
+ *                 tramo (opcional, en cm de 0 a 20): una cinta naranja apoyada en la regla, con sus dos medidas arriba.
  *   'letreros'    uno o dos letreros colgados de una barra, con su título y sus líneas (con dos, el primero lleva borde
  *                 naranja y el segundo turquesa: son A y B). datos = { objeto: 'letreros', carteles: [{ titulo, lineas }] }.
  *   'balanza'     la balanza del mercado con una bolsa de papas en el plato, su pantalla y un cartel de precio.
@@ -78,14 +79,18 @@
     ponTexto(textos, 160, 46, String(d.titulo || 'TALLER'), { ancla: 'middle', peso: 700 });
     lineas.forEach((l, k) => ponTexto(textos, 160, 76 + k * 20, String(l), { ancla: 'middle', tam: 13 }));
     for (let c = 0; c <= 20; c += 5) ponTexto(textos, X_R(c), 200, c === 20 ? '20 cm' : String(c), { ancla: 'middle', tam: 10 });
-    return { tipo: 'ficha', d, lineas, textos };
+    // El tramo marcado (pasada final del 23 dic: el lector no veía en la regla de dónde a dónde iba la cinta).
+    const tr = Array.isArray(d.tramo) && d.tramo.length === 2 ? [num(d.tramo[0], 0, 20, 12), num(d.tramo[1], 0, 20, 16)].sort((p, q) => p - q) : null;
+    if (tr) tr.forEach(c => ponTexto(textos, X_R(c), 148, fmt(c), { ancla: 'middle', tam: 11, peso: 700, color: 'o' }));
+    return { tipo: 'ficha', d, lineas, textos, tramo: tr };
   }
-  function dibFicha() {
+  function dibFicha(g) {
     let s = rect(60, 22, 200, 116, { rx: 3, grosor: 1.6, relleno: 0.05 });                 // la ficha
     s += `<circle cx="160" cy="29" r="3" fill="currentColor"/>`;                            // el chinche
     s += linea(80, 56, 240, 56, { grosor: 1 });
     s += rect(14, 152, 292, 34, { rx: 2, grosor: 1.6, relleno: 0.08 });                    // la regla
     for (let c = 0; c <= 20; c++) s += linea(X_R(c), 152, X_R(c), 152 + (c % 5 === 0 ? 14 : 8), { grosor: 1 });
+    if (g && g.tramo) s += rect(X_R(g.tramo[0]), 170, X_R(g.tramo[1]) - X_R(g.tramo[0]), 10, { rx: 1, grosor: 1.6, relleno: 0.45, color: 'o' });   // la cinta
     return s;
   }
 
@@ -152,7 +157,7 @@
 
   const OBJETOS = {
     termometros: [geoTermometros, dibTermometros, g => `Dos termómetros de pared con escala de −10 °C a 10 °C: uno marca ${fmt(g.ts[0])} °C y el otro, ${fmt(g.ts[1])} °C.`],
-    ficha: [geoFicha, dibFicha, g => `Ficha de un taller clavada en la pared: ${g.lineas.join(' ')}; abajo, una regla de 0 a 20 cm.`],
+    ficha: [geoFicha, dibFicha, g => `Ficha de un taller clavada en la pared: ${g.lineas.join(' ')}; abajo, una regla de 0 a 20 cm${g.tramo ? `, con una cinta de ${fmt(g.tramo[0])} cm a ${fmt(g.tramo[1])} cm` : ''}.`],
     letreros: [geoLetreros, dibLetreros, g => `Letreros colgados: ${g.cs.map(c => `${c.titulo}, ${(c.lineas || []).join(' ')}`).join('; ')}.`],
     balanza: [geoBalanza, dibBalanza, g => `Balanza del mercado con una bolsa de papas en el plato; la pantalla marca ${g.d.pantalla || '2,4 kg'} y el cartel dice ${g.precio}.`],
     cinta: [geoCinta, dibCinta, () => 'Cinta métrica de 0 a 100 cm con una tela encima que empieza en 0 y no llega al 100.'],

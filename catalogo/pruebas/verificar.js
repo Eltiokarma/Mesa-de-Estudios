@@ -980,8 +980,8 @@ const V = {
     return { correcta: r.valor, errores: { 'AL9-modulo-suma-partes': e.sumaPartes.num.re, 'CX10-raiz-de-la-suma': e.raizDeSuma.num.re, 'CX11-sin-raiz': e.sinRaiz.num.re } }; },
   'cx-02': d => { const r = motor('numeros-complejos').potenciaI({ n: d.n }), e = r.errores;
     return { correcta: r.texto, errores: { 'CX2-i-cubo-es-i': e.cicloTres.texto, 'CX3-usa-el-cociente': e.cociente.texto, 'CX4-ciclo-corrido': e.corrido.texto } }; },
-  're-01': d => { const r = motor('numeros-reales').absoluto({ a: d.a, op: '≤', r: d.r }), e = r.errores;
-    return { correcta: r.texto, errores: { 'AL22-quitar-las-barras': e.sinBarras.texto, 'NR5-dentro-por-fuera': e.alReves.texto, 'NR6-distancia-desde-menos-a': e.otroCentro.texto } }; },
+  're-01': d => { const r = motor('numeros-reales').operar({ A: d.A, B: d.B, op: 'diferencia' }), e = r.errores;
+    return { correcta: r.texto, errores: { 'NR3-diferencia-como-interseccion': e.comoInterseccion.texto, 'NR4-deja-el-extremo-que-b-quita': e.corchetes.texto, 'NR3-diferencia-al-reves': e.alReves.texto } }; },
   're-02': d => { const r = motor('numeros-reales').imagen({ A: d.A, f: { tipo: 'afin', k: d.k, t: d.t } }), e = r.errores;
     return { correcta: r.texto, errores: { 'AL20-no-invertir-con-negativo': e.sinVoltear.texto, 'NR20-ordena-sin-voltear-corchetes': e.corchetesSinVoltear.texto, 'NR22-olvida-sumar': e.sinSumar.texto } }; },
   'po-01': d => { const r = motor('polinomios').teoremaResto({ coefs: d.coefs, divisor: d.divisor }), e = r.errores;
