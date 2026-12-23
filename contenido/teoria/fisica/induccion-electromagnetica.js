@@ -416,10 +416,10 @@
     mundo: {
       hecho: 'El cargador inalámbrico necesita el celular bien puesto',
       parrafos: [
-        'Un cargador inalámbrico tiene una bobina plana por dentro, y el celular tiene otra pegada a su tapa. La bobina del cargador hace un campo que cruza la bobina del celular, y así le pasa energía sin cables. El estándar Qi2, de 2023, les puso imanes para que el celular quede centrado.',
+        'Un cargador inalámbrico tiene una bobina plana por dentro, y el celular tiene otra pegada a su tapa. La bobina del cargador hace un campo que cruza la bobina del celular, y así le pasa energía sin cables. El estándar Qi permite usar un imán para que el celular quede bien centrado.',
         ['Si el celular queda corrido, menos campo del cargador cruza su bobina; si queda ladeado, además, su bobina le muestra al campo menos área. En los dos casos, el flujo que recibe baja:',
           { linea: [FI, ' = ', BB, ' · A · cos ', TH] },
-          'Con menos flujo llega menos energía, la carga va más lenta y se pierde más calor.'],
+          'Con menos flujo llega menos energía, y la carga rinde menos.'],
       ],
       pregunta: {
         texto: 'La bobina de un celular recibe 2 × 10⁻⁵ Wb cuando está de frente. Si el celular queda ladeado, con la normal a 37°, ¿qué flujo recibe?',
@@ -430,7 +430,7 @@
         ],
         porque: 'El flujo de frente se multiplica por cos 37° = 0,8: la bobina ladeada le muestra al campo el 80 % de su área.',
       },
-      fuente: 'Wireless Power Consortium, anuncio de Qi2 (enero de 2023): imanes que alinean las bobinas para perder menos energía.',
+      fuente: 'X. Lu y otros, arXiv:1410.8635: el rendimiento depende de la alineación de las bobinas; Qi usa un imán para alinearlas.',
     },
     resuelve: {
       pieza: 'flechas',
@@ -784,7 +784,7 @@
     mundo: {
       hecho: 'Una guitarra eléctrica no suena con cuerdas de nailon',
       parrafos: [
-        'Debajo de las cuerdas de una guitarra eléctrica hay pastillas: imanes envueltos en una bobina de alambre muy fino. La cuerda de acero, cerca del imán, se imanta un poco.',
+        'Debajo de las cuerdas de una guitarra eléctrica hay pastillas: imanes envueltos en una bobina de alambre de cobre. La cuerda de acero, cerca del imán, se imanta un poco.',
         ['Cuando la cuerda vibra, se acerca y se aleja de la bobina, y el flujo de la bobina sube y baja cientos de veces por segundo. Esa fem que va y viene es la señal que llega al amplificador:',
           { linea: ['|', EP, '| = N · |Δ', FI, '| / Δt'] }],
       ],
@@ -797,7 +797,7 @@
         ],
         porque: 'El nailon no se imanta: al vibrar no cambia el flujo de la bobina, y sin cambio de flujo no hay fem.',
       },
-      fuente: 'Sweetwater y StewMac, guías de pastillas: la cuerda de acero cambia el flujo; con nailon, la pastilla magnética no sirve.',
+      fuente: '«Utilizando o captador de guitarra como sensor» (arXiv:2509.07129): la cuerda de acero se imanta y cambia el flujo; el nailon no se imanta.',
     },
     resuelve: {
       generar(sm) {
@@ -1165,8 +1165,8 @@
     mundo: {
       hecho: 'Un tren que flota sobre corrientes inducidas',
       parrafos: [
-        'El tren de levitación magnética de Japón, el SCMaglev, llegó a 603 km/h en abril de 2015, el récord de un tren. Lleva imanes muy fuertes, y en las paredes de la vía hay bobinas: las que lo levantan no reciben corriente de ninguna fuente.',
-        ['Al pasar el tren, el flujo de cada bobina de la vía cambia y aparece una corriente inducida. Su campo se opone al cambio: empuja al imán del tren y lo levanta. Quieto o lento, por debajo de unos 150 km/h, el tren va sobre ruedas, como un avión al despegar.',
+        'Los trenes de levitación magnética flotan sobre su vía y pasan de 480 km/h. El SCMaglev, de Japón, lleva imanes muy fuertes, y en las paredes de la vía hay bobinas: las que lo levantan no reciben corriente de ninguna fuente.',
+        ['Al pasar el tren, el flujo de cada bobina de la vía cambia y aparece una corriente inducida. Su campo se opone al cambio: empuja al imán del tren y lo levanta. Quieto o lento, el tren va sobre ruedas, como un avión al despegar.',
           { linea: [EP, ' = −N · Δ', FI, ' / Δt'] }],
       ],
       pregunta: {
@@ -1178,7 +1178,7 @@
         ],
         porque: 'La fem es el ritmo del cambio del flujo: con el tren lento, el flujo cambia despacio y la corriente inducida no alcanza para levantarlo.',
       },
-      fuente: 'Guinness World Records: SCMaglev L0, 603 km/h (21 abr 2015). Wikipedia, «SCMaglev»: levita desde unos 150 km/h.',
+      fuente: 'Congressional Research Service, IF11834 (2021): más de 300 millas por hora; el SCMaglev usa suspensión electrodinámica.',
     },
     resuelve: {
       generar(sm) {
@@ -1436,19 +1436,19 @@
     mundo: {
       hecho: 'Un cable de 20 km que se volvió una barra',
       parrafos: [
-        'En 1996, el transbordador Columbia soltó un satélite atado a un cable conductor de 19,7 km. Al cruzar el campo magnético de la Tierra a casi 8 km por segundo, el cable era una barra en movimiento.',
-        ['Entre sus puntas se midieron unos 3500 V, poco antes de que el cable se cortara:', { linea: [EP, ' = ', BB, ' · ℓ · v'] }],
+        'En 1996, el transbordador Columbia soltó un satélite atado a un cable conductor, que llegó a extenderse 19,7 km. Al cruzar el campo magnético de la Tierra a casi 8 km por segundo, el cable era una barra en movimiento.',
+        ['Con un campo de unos 0,00003 T, la cuenta da miles de voltios entre sus puntas, y más tarde el cable se cortó:', { linea: [EP, ' = ', BB, ' · ℓ · v'] }],
       ],
       pregunta: {
         texto: 'Con el mismo campo y la misma rapidez, ¿qué fem habría dado un cable de la mitad de largo?',
         opciones: [
-          { id: 'c', texto: 'Unos 1750 V', correcta: true },
-          { id: 'doble', texto: 'Unos 7000 V', error: 'BA-INV', siFuera: 'Con la mitad de largo, el cable barre la mitad de área por segundo: la fem baja a la mitad, no sube al doble.' },
-          { id: 'igual', texto: 'Unos 3500 V: el campo es el mismo', error: 'BA-SIN-L', siFuera: 'El campo y la rapidez son los mismos, es cierto. Pero la fem también es proporcional al largo ℓ.' },
+          { id: 'c', texto: 'La mitad', correcta: true },
+          { id: 'doble', texto: 'El doble', error: 'BA-INV', siFuera: 'Con la mitad de largo, el cable barre la mitad de área por segundo: la fem baja a la mitad, no sube al doble.' },
+          { id: 'igual', texto: 'La misma: el campo no cambió', error: 'BA-SIN-L', siFuera: 'El campo y la rapidez son los mismos, es cierto. Pero la fem también es proporcional al largo ℓ.' },
         ],
         porque: 'La fem es proporcional al largo: la mitad de cable, la mitad de fem.',
       },
-      fuente: 'NASA (NSSDC), informe del TSS-1R, y ESA: STS-75, 1996; el cable se cortó a unos 19,7 km, con unos 3500 V.',
+      fuente: 'NASA, NTRS 20000025437: TSS-1R, misión STS-75 (1996), cable de 19 695 m. arXiv:2312.10575: 7800 m/s y 0,32 gauss.',
     },
     resuelve: {
       generar(sm) {
@@ -1734,10 +1734,10 @@
       voz: 'El eficaz es el continuo que calienta igual.',
     },
     mundo: {
-      hecho: 'Perú gira a 60, Bolivia a 50',
+      hecho: 'Redes de 60 y redes de 50',
       parrafos: [
-        'Los generadores de las centrales peruanas giran de modo que la corriente da 60 ciclos por segundo: 60 Hz. En Bolivia, como en buena parte del mundo, la red es de 50 Hz.',
-        ['En cada ciclo, la fem sube, baja, cambia de sentido y vuelve a empezar. Con 60 ciclos por segundo, la rapidez angular de la red peruana es:', { linea: ['ω = 2π · 60 ≈ 377 rad/s'] }],
+        'La red eléctrica de un país funciona a 60 Hz o a 50 Hz. En una red de 60 Hz, los generadores de las centrales giran de modo que la corriente da 60 ciclos por segundo; en una de 50 Hz, da 50.',
+        ['En cada ciclo, la fem sube, baja, cambia de sentido y vuelve a empezar. Con 60 ciclos por segundo, la rapidez angular de la red es:', { linea: ['ω = 2π · 60 ≈ 377 rad/s'] }],
       ],
       pregunta: {
         texto: 'Con 60 ciclos por segundo, ¿cuántas veces por segundo cambia de sentido la corriente?',
@@ -1748,7 +1748,7 @@
         ],
         porque: 'Cada ciclo tiene dos cambios de sentido: 2 · 60 = 120.',
       },
-      fuente: 'World Standards, frecuencia por país: Perú 60 Hz, Bolivia 50 Hz. V. Smil, IEEE Spectrum (2021): la mayoría usa 50 Hz.',
+      fuente: '«A rotary frequency converter model…» (arXiv:1810.06876): las redes públicas funcionan a 50 Hz o a 60 Hz.',
     },
     resuelve: {
       generar(sm) {
@@ -2019,9 +2019,9 @@
       voz: 'El transformador cambia voltaje por corriente, no crea energía.',
     },
     mundo: {
-      hecho: 'La energía llega a Puno a 220 000 voltios',
+      hecho: 'La energía viaja a 220 000 voltios',
       parrafos: [
-        'En 2018 empezó a operar la línea Azángaro–Juliaca–Puno, de unos 115 km, que lleva la energía a 220 kV. En las subestaciones, transformadores la suben para el viaje y la bajan después para las ciudades.',
+        'Las grandes líneas de transmisión llevan la energía, en alterna, a 220 kV o más: 220 000 voltios. En las subestaciones, transformadores la suben para el viaje y la bajan después para las ciudades.',
         ['Para la misma potencia, un voltaje alto pide poca corriente, y los cables se calientan menos: su pérdida crece con la corriente al cuadrado.', { linea: [VP, ' · ', IP, ' = ', VS, ' · ', IS] }],
       ],
       pregunta: {
@@ -2033,7 +2033,7 @@
         ],
         porque: 'P = V · I: con la misma potencia y el doble de voltaje, la corriente es la mitad, y la pérdida en los cables, la cuarta parte.',
       },
-      fuente: 'Red Eléctrica (REE), nota de prensa de junio de 2018: línea Azángaro–Juliaca–Puno, 220 kV y 115 km.',
+      fuente: '«PyPSA-Eur: An Open Optimisation Model of the European Transmission System» (arXiv:1806.01613): líneas de alterna de 220 kV o más.',
     },
     resuelve: {
       generar(sm) {
@@ -2422,7 +2422,7 @@
     historia: {
       texto: 'Ya se sabía que una corriente mueve una brújula. En 1831, Faraday probó lo inverso con dos bobinas en un anillo de hierro: la aguja se movía solo al conectar o desconectar, nunca mientras la corriente seguía igual. Había hallado la inducción electromagnética: lo que induce no es el magnetismo, sino su cambio.',
       pregunta: '¿Por qué la aguja quedaba quieta con la corriente encendida?',
-      fuente: { titulo: 'Royal Institution — Faraday’s ring-coil apparatus', url: 'https://www.rigb.org/explore-science/explore/collection/michael-faradays-ring-coil-apparatus' },
+      fuente: { titulo: 'M. Faraday, «Experimental Researches in Electricity» (leído el 24 nov 1831), §10 y §27', url: 'https://archive.org/details/jstor-107956' },
     },
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
