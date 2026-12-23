@@ -46,7 +46,7 @@ const CLAVE = {
   'Carta del comité de la cancha': 'ovejas entran',
   'Carta sobre el recreo': 'con salida más tarde',
   'Opinión sobre la bicicleta': 'pasaje',
-  'Mensaje de la comisión de fiesta': '^Hacer la fiesta',
+  'Mensaje de la comisión de fiesta': 'sea en el patio',
   'Carta de los artesanos': 'tenga techo',
   'Propuesta del profesor de música': 'escuchar a los demás',
   'Carta sobre la losa deportiva': 'reflectores en la losa',
@@ -82,7 +82,7 @@ const CLAVE = {
   'El horario de la biblioteca': '^Admite',
   'La hora de entrada': 'no cambie',
   'El bus escolar': '^Reconoce',
-  'El hámster del aula': 'se quede en el aula',
+  'El hámster del aula': 'siga viviendo en el salón',
   'El buzo de Educación Física': 'en las mañanas',
   'Música para estudiar': 'ayuda a concentrarse',
   'La kermés del aniversario': 'se ganó poco',
@@ -122,12 +122,12 @@ const CLAVE = {
   'Las vacaciones de medio año': 'sin acuerdo',
   'La biblioteca en el recreo': 'leer en sala',
   'La feria gastronómica': 'sin acuerdo',
-  'El celular en la excursión': 'entregados para llamar',
-  'Los turnos de la losa': 'recoge algo de cada lado',
+  'El celular en la excursión': 'los entregue para llamar',
+  'Los turnos de la losa': 'algo de cada lado',
   'La pintura del aula': 'gris abajo',
   'El examen de inglés': 'conversación corta',
   'El nombre de la promoción': 'sin acuerdo',
-  'La limpieza en primer grado': 'el personal barre',
+  'La limpieza en primer grado': 'el personal barra',
   'El ruido de la banda': 'recoge algo de cada lado',
   'El horario de la piscina': 'dos carriles',
   'El plan lector': 'elegido de una lista',
@@ -356,4 +356,80 @@ test('laboratorio: las tres mesas de antes siguen con sus ids, su pieza y sus re
   }
   assert.deepEqual(Object.keys(def.laboratorioIdeas).sort(), ['cuestion', 'debate-armado', 'tesis-razones']);
   for (const ids of Object.values(def.laboratorioIdeas)) for (const id of ids) assert.ok(IDS.includes(id), id);
+});
+
+// ---------- Cierre (auditor y lector en frío, 23 dic) ----------
+// Cada prueba falla con la versión del constructor (rutinas/auditoria/…textos-argumentativos-y-dialecticos.md).
+const todasLasFiguras = () => {
+  const out = [];
+  for (const I of IDEAS) {
+    for (const c of I.juega.controles || []) for (const o of c.opciones) out.push(I.juega.dibujo({ [c.id]: o.valor }).datos);
+    out.push(I.predice.dibujo.datos);
+    for (const e of I.ejemplos) out.push(e.figura.datos);
+    for (let s = 0; s < 6; s++) out.push(I.ahoraTu.generar(s).dibujo.datos);
+  }
+  return out;
+};
+test('cierre: el rótulo de arriba del soporte cabe en el celular (36 letras o menos)', () => {
+  for (const d of todasLasFiguras()) if (d.lugar && d.soporte !== 'simulacro') assert.ok(d.lugar.length <= 36, `«${d.lugar}» (${d.lugar.length})`);
+});
+test('cierre: en el nivel 2, la trampa se explica una sola vez', () => {
+  for (const I of IDEAS) for (const e of I.ejemplos.filter(x => x.nivel === 2)) {
+    const lineas = e.solucion.map(plano);
+    const L = (lineas.find(t => t.startsWith('La trampa')) || '').match(/^La trampa: ([A-E])/);
+    assert.ok(L, `${I.id} «${e.titulo}»: sin «La trampa»`);
+    const veces = lineas.filter(t => new RegExp(`(^|\\. |: |\\s)${L[1]}: `).test(t)).length;
+    assert.equal(veces, 0, `${I.id} «${e.titulo}»: ${L[1]} se explica otra vez en los descartes`);
+  }
+});
+test('cierre: en el nivel 1, cuando la respuesta mostrada es incorrecta, el resuelto dice cuál es la buena', () => {
+  for (const I of IDEAS) for (const e of I.ejemplos.filter(x => x.nivel === 1 && plano(x.respuesta) === 'No')) {
+    assert.ok(e.solucion.some(p => plano(p).startsWith('Lo correcto: ')), `${I.id} «${e.titulo}»`);
+  }
+});
+test('cierre: en «Mira», una oración no cambia de color de un paso a otro (un color por función)', () => {
+  for (const I of IDEAS) {
+    const visto = {};
+    for (const p of I.mira.pasos) for (const [id, c] of Object.entries(p.estado.marcas || {})) {
+      if (visto[id]) assert.equal(c, visto[id], `${I.id}: ${id} pasa de ${visto[id]} a ${c}`);
+      visto[id] = c;
+    }
+  }
+});
+test('cierre: en el juego de la idea 3, el naranja solo marca lo que dice un texto (nunca la pregunta)', () => {
+  const J = IDEAS[2].juega;
+  for (const o of J.controles[0].opciones) {
+    const m = J.dibujo({ k: o.valor }).estado.marcas || {};
+    assert.notEqual(m.frase, 'o', o.valor);
+  }
+  assert.match(plano(J.leyenda.find(l => plano(l.s) === 'naranja').t), /uno solo/);
+});
+test('cierre: el juego de la idea 3 no pasa de 500 de alto (antes, 555) (se lee en el banco de trabajo del celular)', () => {
+  const J = IDEAS[2].juega, P = Kit.piezas['rv-soporte'];
+  for (const o of J.controles[0].opciones) {
+    const d = J.dibujo({ k: o.valor });
+    const alto = +String(P.dibujar(d.datos, d.estado)).match(/viewBox="0 0 \d+ (\d+)"/)[1];
+    assert.ok(alto <= 500, `${o.valor}: ${alto}`);
+  }
+});
+test('cierre: en la idea 2 la tesis no va siempre al final (al menos 4 textos la ponen primero)', () => {
+  const I = IDEAS[1];
+  const docs = [...I.ejemplos.map(e => e.figura.datos), ...Array.from({ length: 6 }, (_, s) => I.ahoraTu.generar(s).dibujo.datos)];
+  const primero = new Set(docs.filter(d => d.hojas && d.hojas.length === 1 && !/^(Algunos|Se dice|Hay quien|Muchos)/.test(d.hojas[0].oraciones[0].t)).map(d => d.hojas[0].oraciones[0].t));
+  assert.ok(primero.size >= 4, [...primero].join(' | '));
+});
+test('cierre: elegir la alternativa que no empieza por «Que» no acierta más que el azar + 10, por idea', () => {
+  for (const I of IDEAS) {
+    const its = [];
+    for (const e of I.ejemplos.filter(x => x.alternativas)) its.push([e.alternativas.map(plano), LETRAS.indexOf(plano(e.respuesta)[0])]);
+    its.push([I.predice.opciones.map(o => o.texto), I.predice.opciones.findIndex(o => o.correcta)]);
+    for (let s = 0; s < 6; s++) { const a = I.ahoraTu.generar(s); its.push([a.opciones.map(o => o.texto), a.opciones.findIndex(o => o.correcta)]); }
+    let ac = 0, az = 0;
+    for (const [ops, c] of its) {
+      const sinQue = ops.map((o, i) => (/^que\b/i.test(o) ? -1 : i)).filter(i => i >= 0);
+      const top = sinQue.length ? sinQue : ops.map((_, i) => i);
+      ac += top.includes(c) ? 1 / top.length : 0; az += 1 / ops.length;
+    }
+    assert.ok((ac - az) / its.length <= 0.10, `${I.id}: ${(100 * ac / its.length).toFixed(0)} % (azar ${(100 * az / its.length).toFixed(0)} %)`);
+  }
 });

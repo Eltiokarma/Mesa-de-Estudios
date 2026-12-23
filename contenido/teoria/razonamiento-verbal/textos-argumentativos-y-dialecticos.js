@@ -84,7 +84,9 @@
     const hojas = doc.ab
       ? doc.hojas.map((h, k) => Object.assign({ id: `h${h.pre}`, titulo: h.titulo, de: h.de, oraciones: oracionesDe(h) }, k === 0 && doc.para ? { para: doc.para } : {}))
       : [Object.assign({ id: 'hs', titulo: doc.nombre, oraciones: oracionesDe(doc.hojas[0]) }, doc.de ? { de: doc.de } : {}, doc.para && doc.soporte !== 'mensaje' ? { para: doc.para } : {})];
-    return Object.assign({ nombre: doc.nombre, soporte: doc.soporte, lugar: doc.ab ? `${doc.lugar} · ${doc.nombre}` : doc.lugar, hojas }, frase ? { frase } : {});
+    // El rótulo de arriba es solo el lugar (cierre, 23 dic: «lugar · título» pasaba de 40 letras y salía cortado en
+    // el celular; el título ya va en el enunciado).
+    return Object.assign({ nombre: doc.nombre, soporte: doc.soporte, lugar: doc.lugar, hojas }, frase ? { frase } : {});
   }
   // La hoja del simulacro: el texto (o los dos) y, si se pide, la pregunta con sus alternativas al pie.
   function simDoc(numero, doc, alts, pregunta) {
@@ -187,7 +189,9 @@
       nivel: 1, titulo: q.tx.nombre, datos: I.datos,
       enunciado: `«${q.tx.nombre}». ${pregDe(I, q)} Abajo va una respuesta: ¿es correcta? ¿Por qué?`,
       figura: fig(figDoc(q.tx, { etiqueta: I.etq, t }), {}),
-      solucion: [{ texto: m ? [justo('No'), `. ${may(m.por)}`] : [justo('Sí'), `. ${may(q.porque)}`] }],
+      // Con «No», el resuelto dice también cuál es la buena (lector en frío, 23 dic: «no dice cuál es la razón»).
+      solucion: m ? [{ texto: [justo('No'), `. ${may(m.por)}`] }, { texto: [justo('Lo correcto'), `: ${q.bien.replace(/^./, c => c.toLowerCase())}. ${may(q.porque)}`] }]
+        : [{ texto: [justo('Sí'), `. ${may(q.porque)}`] }],
       respuesta: [justo(m ? 'No' : 'Sí')],
     };
   }
@@ -198,7 +202,8 @@
       enunciado: `«${q.tx.nombre}». ${pregDe(I, q)}`,
       alternativas: alts.map(a => a.t),
       figura: fig(figDoc(q.tx), {}),
-      solucion: [{ texto: [buena(L), `: ${may(q.porque)}`] }, { texto: [cubre('La trampa'), ': ', mala(primera.L), ` ${primera.m.trampa || FAM[primera.m.f].trampa}`] }, ...descartes(alts).map(texto => ({ texto }))],
+      // La trampa se explica una sola vez (lector en frío, 23 dic): las demás van en los descartes.
+      solucion: [{ texto: [buena(L), `: ${may(q.porque)}`] }, { texto: [cubre('La trampa'), ': ', mala(primera.L), ` ${primera.m.trampa || FAM[primera.m.f].trampa}`] }, ...descartes(alts.filter(a => a !== primera)).map(texto => ({ texto }))],
       respuesta: [buena(L), ': ', justo(q.bien)],
     };
   }
@@ -347,14 +352,14 @@
       ['inv', 'Que como ya están tranquilos, pueden leer', 'eso da vuelta la razón: la tutora dice que leer los calma, no que lean porque ya están tranquilos.'],
     ]), 'A'],
     [Q(T('Aviso del comité de reciclaje', ['mural', 'Mural del patio', 'el comité de reciclaje', 'los alumnos'], [
-      'Cada semana se botan en el colegio unas trescientas botellas de plástico.',
+      'Proponemos juntar en un cilindro las botellas de plástico, para venderlas.',
+      'Cada semana se botan en el colegio unas trescientas.',
       'Una botella de plástico tarda cientos de años en deshacerse.',
       'La empresa que las recoge paga por cada kilo.',
-      'Por eso proponemos juntar las botellas en un cilindro para venderlas.',
-    ]), null, 'Juntar las botellas en un cilindro y venderlas',
-    'la 4 es lo que el comité propone; las otras tres dicen por qué: se botan muchas, tardan en deshacerse y se pueden vender.', [
-      ['inicio', 'Que se botan unas trescientas botellas por semana', 'la 1 presenta el caso: dice por qué conviene juntarlas.'],
-      ['razon', 'Que la empresa paga por cada kilo de botellas', 'la 3 dice por qué venderlas: es una razón de la 4.'],
+    ]), null, 'Que se junten las botellas en un cilindro para venderlas',
+    'la 1 es lo que el comité propone; las otras tres dicen por qué: se botan muchas, tardan en deshacerse y se pueden vender.', [
+      ['inv', 'Que se botan más botellas porque la empresa las compra', 'el texto no une así esas dos ideas: vender es lo que propone el comité, no la causa de que se boten.'],
+      ['razon', 'Que la empresa paga por cada kilo de botellas', 'la 4 dice por qué venderlas: es una razón de la 1.'],
       ['tema', 'El reciclaje de botellas en el colegio', 'eso nombra el asunto; no dice qué propone el comité.'],
       ['ext', 'Que se prohíba vender bebidas en botella', 'el comité propone juntar y vender las botellas, no prohibirlas.'],
     ]), 'E'],
@@ -397,16 +402,16 @@
     ]),
     Q(T('Carta del comité de aula', ['cuaderno', 'Cuaderno de la delegada de 4.º A', 'el comité de aula de 4.º A', 'el profesor de Educación Física'], [
       'Le escribimos sobre la clase del lunes.',
+      'Le pedimos cambiarla a la primera hora.',
       'A las once, el sol del patio quema mucho en Juliaca.',
       'Varios compañeros terminaron con la cara roja la semana pasada.',
-      'Le pedimos cambiar la clase de los lunes a la primera hora.',
     ]), null, 'Mover la clase del lunes a primera hora',
-    'la 4 es lo que el comité pide; la 2 y la 3 dicen por qué: a las once el sol quema, y hubo caras rojas.', [
+    'la 2 es lo que el comité pide; la 3 y la 4 dicen por qué: a las once el sol quema, y hubo caras rojas.', [
       ['inicio', 'Que escriben sobre la clase de los lunes', 'la 1 solo anuncia de qué trata la carta: no pide nada.'],
-      ['razon', 'Que a las once el sol del patio quema mucho', 'la 2 dice por qué cambiar la hora: es una razón.'],
+      ['razon', 'Que a las once el sol del patio quema mucho', 'la 3 dice por qué cambiar la hora: es una razón.'],
       ['abs', 'Que nunca haya clases de Educación Física al sol', 'el comité pide mover la clase del lunes, no quitar todas las clases al sol.'],
     ]),
-    Q(T('Nota de la biblioteca municipal', ['puerta', 'Puerta de la biblioteca municipal de Lampa', 'la bibliotecaria', 'los lectores'], [
+    Q(T('Nota de la biblioteca municipal', ['puerta', 'Biblioteca municipal de Lampa', 'la bibliotecaria', 'los lectores'], [
       'Desde este mes, los libros se prestan por siete días y no por tres.',
       'Muchos lectores devolvían tarde porque no les alcanzaba el tiempo.',
       'Con una semana, se puede terminar un libro sin apuro.',
@@ -442,7 +447,7 @@
 
   // Ejemplos de la idea 1. Nivel 1: se juzga una respuesta (sí o no y por qué).
   const L1_1 = [
-    [Q(T('Carta al comedor', ['cuaderno', 'Cuaderno de sugerencias del comedor', 'los alumnos de 2.º B', 'la encargada del comedor'], [
+    [Q(T('Carta al comedor', ['cuaderno', 'Sugerencias del comedor', 'los alumnos de 2.º B', 'la encargada del comedor'], [
       'El refresco del almuerzo viene con mucha azúcar.',
       'Pedimos que lo sirvan con menos azúcar.',
       'Así es más sano, y se siente mejor el sabor de la fruta.',
@@ -458,13 +463,13 @@
     'la 1 es lo que propone el comité; la 2 y la 3 dicen por qué: en la tarde hay viento y la pelota se desvía.', [
       ['razon', 'Que en la tarde corre mucho viento en el patio', 'esa oración dice por qué jugar en la mañana: es una razón, y lo que se defiende es jugar en la mañana.'],
     ]), 'razon'],
-    [Q(T('Pedido de la junta vecinal', ['puerta', 'Puerta del local de la junta vecinal', 'la junta vecinal', 'los vecinos'], [
-      'Pedimos no sacar la basura a la esquina antes de las seis.',
+    [Q(T('Pedido de la junta vecinal', ['puerta', 'Local de la junta vecinal', 'la junta vecinal', 'los vecinos'], [
+      'Pedimos no sacar la basura a la esquina antes de las seis de la mañana.',
       'En la noche, los perros rompen las bolsas.',
       'El camión pasa recién a las seis y media de la mañana.',
     ]), '¿Qué razón da la junta para su pedido?', 'Que en la noche los perros rompen las bolsas',
     'la 2 responde «¿por qué no sacar la basura antes?»: en la noche, los perros rompen las bolsas.', [
-      ['circ', 'Que la basura no debe sacarse antes de las seis', 'eso es el pedido mismo, dicho otra vez: no dice por qué.'],
+      ['circ', 'Que la basura no debe sacarse antes de las seis de la mañana', 'eso es el pedido mismo, dicho otra vez: no dice por qué.'],
     ]), 'circ'],
     [Q(T('Carta del club de Ciencias', ['folleto', 'Boletín del colegio', 'el club de Ciencias', 'la dirección'], [
       'El laboratorio tiene dos microscopios, y uno está malogrado.',
@@ -506,14 +511,14 @@
     ]),
     Q(T('Opinión sobre los simulacros', ['mural', 'Periódico mural de 5.º', 'un alumno de 5.º B', 'los lectores del periódico mural'], [
       'Cada simulacro dura tres horas, como el examen de admisión.',
+      'Creo que todo postulante debería dar al menos un simulacro al mes.',
       'Así aprendemos a repartir el tiempo entre las preguntas.',
       'También vemos qué temas nos falta repasar.',
-      'Creo que todo postulante debería dar al menos un simulacro al mes.',
     ]), null, 'Que todo postulante dé un simulacro al mes',
-    'la 4 es lo que el autor defiende; las otras dicen por qué: se practica con el tiempo del examen y se ven los temas que faltan.', [
-      ['inicio', 'Que cada simulacro dura tres horas', 'la 1 presenta el caso: responde «¿por qué?» a la 4.'],
+    'la 2 es lo que el autor defiende; las otras dicen por qué: se practica con el tiempo del examen y se ven los temas que faltan.', [
+      ['inicio', 'Que cada simulacro dura tres horas', 'la 1 presenta el caso: responde «¿por qué?» a la 2.'],
       ['abs', 'Que nadie aprueba sin dar simulacros', 'el autor recomienda dar simulacros; no dice que sin ellos nadie apruebe.'],
-      ['razon', 'Que así se aprende a repartir el tiempo', 'la 2 dice por qué dar simulacros: es una razón.'],
+      ['razon', 'Que así se aprende a repartir el tiempo', 'la 3 dice por qué dar simulacros: es una razón.'],
     ]),
     Q(T('Pedido de la tienda escolar', ['cartel', 'Ventana de la tienda escolar', 'la tienda escolar', 'los alumnos'], [
       'Trae tu propia taza para el desayuno.',
@@ -564,12 +569,12 @@
     Q(T('Mensaje de la comisión de fiesta', ['mensaje', 'Grupo de la promoción', 'la comisión de fiesta', 'los alumnos de 5.º'], [
       'La fiesta de promoción en un local cuesta S/ 120 por alumno.',
       'Varias familias ya dijeron que no pueden pagar tanto.',
-      'Si la hacemos en el patio del colegio, baja a S/ 40.',
-      'La comisión propone hacerla en el patio.',
-    ]), null, 'Hacer la fiesta de promoción en el patio',
-    'la 4 es lo que la comisión propone; las otras dicen por qué: el local es caro, varias familias no pueden pagarlo y en el patio cuesta menos.', [
+      'La comisión propone hacerla en el patio del colegio.',
+      'Ahí cuesta solo S/ 40 por alumno.',
+    ]), null, 'Que la fiesta de promoción sea en el patio',
+    'la 3 es lo que la comisión propone; las otras dicen por qué: el local es caro, varias familias no pueden pagarlo y en el patio cuesta menos.', [
       ['inicio', 'Que el local cuesta S/ 120 por alumno', 'la 1 presenta el caso: dice por qué buscar otro lugar.'],
-      ['razon', 'Que en el patio cuesta S/ 40 por alumno', 'la 3 dice por qué el patio conviene: es una razón.'],
+      ['razon', 'Que en el patio cuesta S/ 40 por alumno', 'la 4 dice por qué el patio conviene: es una razón.'],
       ['tema', 'La fiesta de promoción de 5.º', 'eso nombra el asunto; no dice qué propone la comisión.'],
       ['ext', 'Que las familias paguen la fiesta en cuotas', 'el mensaje no habla de cuotas.'],
     ]),
@@ -605,7 +610,7 @@
     hecho: 'Un filósofo dibujó las piezas de un argumento',
     parrafos: [
       'En 1958, el filósofo inglés Stephen Toulmin publicó un libro sobre cómo se argumenta. Propuso mirar cada argumento como un esquema de piezas: una afirmación que se quiere sostener y los datos que la apoyan.',
-      'Toulmin agregó una pieza que casi nunca se escribe: la garantía, la idea general que une el dato con la afirmación. Su esquema se usa todavía para enseñar a escribir y a revisar argumentos.',
+      'Toulmin agregó una pieza que muchas veces no se escribe: la garantía, la idea general que une el dato con la afirmación. Su esquema se usa todavía para enseñar a escribir y a revisar argumentos.',
     ],
     pregunta: {
       texto: 'En un esquema de Toulmin, «Lleva paraguas» es la afirmación y «El cielo está muy nublado» es el dato. ¿Qué hace el dato?',
@@ -639,14 +644,14 @@
     ejemplos: P_1.ejemplos,
     juega: JUEGO_1,
     predice: prediceDe(P1, 'Esta nota está pegada en la puerta de la biblioteca. ¿Qué defienden los delegados?', 'Elige antes de ver: después lo comprobamos.',
-      marcar({ s1: 'o', s2: 'i', s3: 'i', s4: 'f' }), 'Coincide: las tres primeras dicen por qué; la última es lo que piden.'),
+      marcar({ s1: 'i', s2: 'i', s3: 'i', s4: 'f' }), 'Coincide: las tres primeras dicen por qué; la última es lo que piden.'),
     mira: {
       datos: figDoc(NOTA),
       voz: 'La primera oración no siempre manda.',
       pasos: [
-        { estado: marcar({ s1: 'o' }, { nuevo: ['s1'] }), texto: 'La nota empieza por la 1, que parece mandar. Pero pregúntale «¿por qué?» a la 4: ¿por qué abrir hasta las cinco? Porque muchos se quedan a estudiar. La 1 responde: es una razón.',
-          ecuacion: [prop('la 1'), ' responde «¿por qué?» a la 4'] },
-        { estado: marcar({ s1: 'o', s2: 'i', s3: 'i' }, { nuevo: ['s2', 's3'] }), texto: 'La 2 y la 3 también responden «¿por qué?»: en casa no hay un lugar tranquilo, y la biblioteca queda vacía. Las tres primeras apoyan a la misma oración.',
+        { estado: marcar({ s1: 'i' }, { nuevo: ['s1'] }), texto: 'La nota empieza por la 1, que parece mandar. Pero pregúntale «¿por qué?» a la 4: ¿por qué abrir hasta las cinco? Porque muchos se quedan a estudiar. La 1 responde: es una razón.',
+          ecuacion: [cubre('la 1'), ' responde «¿por qué?» a la 4'] },
+        { estado: marcar({ s1: 'i', s2: 'i', s3: 'i' }, { nuevo: ['s2', 's3'] }), texto: 'La 2 y la 3 también responden «¿por qué?»: en casa no hay un lugar tranquilo, y la biblioteca queda vacía. Las tres primeras apoyan a la misma oración.',
           ecuacion: [cubre('la 2'), ' y ', cubre('la 3'), ' apoyan a la 4'] },
         { estado: marcar({ s1: 'i', s2: 'i', s3: 'i', s4: 'f' }, { nuevo: ['s4'] }), texto: 'La 4 es lo que los delegados piden: la tesis. «Por eso» avisa que viene lo que sale de lo anterior; pero la tesis se reconoce porque las demás la apoyan, esté donde esté.',
           ecuacion: [cubre('razones'), ' → ', justo('tesis')] },
@@ -720,14 +725,14 @@
 
   const RES_2 = [
     [Q(T('Los exámenes orales', ['folleto', 'Boletín del colegio', 'el profesor de Historia', 'los padres de familia'], [
+      'Tomaré un examen oral corto cada bimestre.',
       'Hay quien cree que los exámenes orales ponen nerviosos a los alumnos.',
       'Es verdad que los primeros minutos asustan.',
       'Sin embargo, hablar frente a otros se aprende practicando.',
-      'Por eso tomaré un examen oral corto cada bimestre.',
-    ]), null, 'Tomar un examen oral corto cada bimestre',
-    'la 4 dice lo que el profesor sostiene; la 1 es lo que otros creen, y la 2 la acepta de paso.', [
+    ]), null, 'Que haya un examen oral corto cada bimestre',
+    'la 1 dice lo que el profesor sostiene, y la 4 da su razón; la 2 es lo que otros creen, y la 3 la acepta de paso.', [
       ['obj', 'Que los exámenes orales ponen nerviosos a los alumnos', 'eso lo cree otra gente: el profesor lo cita para responderlo.'],
-      ['conc', 'Que los primeros minutos de un examen oral asustan', 'el profesor lo acepta de paso; su tesis viene después del «sin embargo».'],
+      ['conc', 'Que los primeros minutos de un examen oral asustan', 'el profesor lo acepta de paso; su tesis está en la 1.'],
       ['abs', 'Que todos los exámenes deben ser orales', 'el profesor habla de un examen oral corto, no de todos.'],
       ['ext', 'Que los alumnos nerviosos practiquen en su casa', 'el texto no habla de practicar en casa.'],
     ]), 'D'],
@@ -793,14 +798,14 @@
       ['nada', 'El comité no dice nada sobre el precio', 'la 2 sí habla del precio: acepta que es mayor.'],
     ]),
     Q(T('El hámster del aula', ['cartel', 'Puerta del aula de 1.º B', 'la tutora de 1.º B', 'los padres de familia'], [
+      'El hámster se queda en el aula.',
       'Algunos padres creen que un hámster en el aula distrae a los niños.',
       'Es cierto que los primeros días todos quieren mirarlo.',
       'Pero cuidarlo por turnos les enseña responsabilidad.',
-      'Por eso el hámster se queda en el aula.',
-    ]), null, 'Que el hámster se quede en el aula',
-    'la 4 dice lo que sostiene la tutora; la 1 es lo que creen algunos padres, y la 2 la acepta de paso.', [
+    ]), null, 'Que la mascota siga viviendo en el salón',
+    'la 1 dice lo que sostiene la tutora, y la 4 da su razón; la 2 es lo que creen algunos padres, y la 3 la acepta de paso.', [
       ['obj', 'Que un hámster en el aula distrae a los niños', 'eso lo creen algunos padres: la tutora lo cita para responderlo.'],
-      ['conc', 'Que los primeros días todos quieren mirarlo', 'la tutora lo acepta de paso; su tesis viene después.'],
+      ['conc', 'Que los primeros días todos quieren mirarlo', 'la tutora lo acepta de paso; su tesis está en la 1.'],
       ['ext', 'Que el hámster vivirá en casa de la tutora', 'el texto no dice eso.'],
     ]),
     Q(T('El buzo de Educación Física', ['cuaderno', 'Cuaderno de comunicados de 4.º', 'el profesor de Educación Física', 'los padres de familia'], [
@@ -883,14 +888,14 @@
 
   const L2_2 = [
     Q(T('El celular guardado', ['cuaderno', 'Cuaderno de comunicados de 5.º', 'el auxiliar de 5.º', 'los padres de familia'], [
-      'Algunos padres piden que sus hijos tengan el celular encima todo el día.',
+      'El celular se queda guardado hasta la salida.',
+      'Algunos padres piden que sus hijos lo tengan encima todo el día.',
       'Es cierto que a veces necesitan avisar algo a casa.',
       'Pero para eso pueden usar el teléfono de la dirección.',
-      'El celular se queda guardado hasta la salida.',
     ]), null, 'Que el celular quede guardado hasta la salida',
-    'la 4 es lo que sostiene el auxiliar; la 1 la piden algunos padres, y la 2 la acepta de paso.', [
+    'la 1 es lo que sostiene el auxiliar, y la 4 lo defiende; la 2 la piden algunos padres, y la 3 la acepta de paso.', [
       ['obj', 'Que los alumnos tengan el celular encima todo el día', 'eso lo piden algunos padres: el auxiliar lo cita para responderlo.'],
-      ['conc', 'Que a veces los alumnos necesitan avisar a casa', 'el auxiliar lo acepta; su tesis viene después.'],
+      ['conc', 'Que a veces los alumnos necesitan avisar a casa', 'el auxiliar lo acepta de paso; su tesis está en la 1.'],
     ]),
     Q(T('Los trabajos en grupo', ['mural', 'Periódico mural de 4.º', 'un alumno de 4.º C', 'los lectores del periódico mural'], [
       'Se dice que en los trabajos en grupo uno trabaja y los demás miran.',
@@ -922,13 +927,13 @@
       ['niega', 'Cree que el comedor es tranquilo', '«es cierto que» no rechaza: acepta el ruido.'],
     ]),
     Q(T('El Día del Maestro', ['folleto', 'Boletín del colegio', 'el municipio escolar', 'los alumnos'], [
+      'Proponemos que cada aula escriba una carta a sus profesores.',
       'Hay quien piensa que el Día del Maestro se celebra con regalos caros.',
       'Es cierto que los profesores merecen un buen agasajo.',
       'Pero una carta de cada aula vale más que un regalo comprado.',
-      'Por eso proponemos que cada aula escriba una carta.',
-    ]), null, 'Que cada aula escriba una carta a sus profesores',
-    'la 4 es lo que propone el municipio escolar; la 1 la piensan otros, y la 2 la acepta sin cambiar de idea.', [
-      ['conc', 'Que los profesores merecen un buen agasajo', 'el municipio escolar lo acepta; su tesis viene después.'],
+    ]), null, 'Que cada aula les escriba una carta a sus maestros',
+    'la 1 es lo que propone el municipio escolar, y la 4 lo defiende; la 2 la piensan otros, y la 3 la acepta sin cambiar de idea.', [
+      ['conc', 'Que los profesores merecen un buen agasajo', 'el municipio escolar lo acepta; su tesis está en la 1.'],
       ['obj', 'Que el Día del Maestro se celebra con regalos caros', 'eso lo piensan otros: el municipio escolar lo cita para responderlo.'],
     ]),
   ];
@@ -959,14 +964,14 @@
       ['ext', 'Propone que los más chicos traigan lonchera', 'el texto no dice eso.'],
     ]),
     Q(T('La radio escolar', ['mural', 'Periódico mural de 4.º', 'una alumna de 4.º A', 'los lectores del periódico mural'], [
+      'Propongo cinco minutos de noticias cada día en la radio escolar.',
       'Muchos creen que la radio escolar es solo música en el recreo.',
       'Es verdad que casi todo el tiempo se pone música.',
       'Sin embargo, también podría dar noticias del colegio y avisos de los profesores.',
-      'Propongo cinco minutos de noticias cada día.',
-    ]), null, 'Dar cinco minutos de noticias cada día en la radio',
-    'la 4 es lo que propone la autora; la 1 la creen muchos, y la 2 la acepta de paso.', [
+    ]), null, 'Que la radio dé cinco minutos de noticias al día',
+    'la 1 es lo que propone la autora, y la 4 lo defiende; la 2 la creen muchos, y la 3 la acepta de paso.', [
       ['obj', 'Que la radio escolar es solo música en el recreo', 'eso lo creen muchos: la autora lo cita para responderlo.'],
-      ['conc', 'Que casi todo el tiempo se pone música', 'la autora lo acepta de paso; su tesis viene después.'],
+      ['conc', 'Que casi todo el tiempo se pone música', 'la autora lo acepta de paso; su tesis está en la 1.'],
       ['tema', 'La radio del colegio', 'eso nombra el asunto; no dice qué propone la autora.'],
       ['abs', 'Quitar toda la música de la radio escolar', 'la autora propone sumar noticias, no quitar la música.'],
     ]),
@@ -983,14 +988,14 @@
       ['nada', 'El profesor no opina sobre los problemas del examen', 'la 2 y la 3 sí hablan de ellos.'],
     ]),
     Q(T('Las loncheras', ['cartel', 'Puerta del aula de inicial', 'la profesora de inicial', 'los padres de familia'], [
+      'Les pido mandar fruta y pan en la lonchera.',
       'Algunos padres creen que una lonchera con galletas es más práctica.',
       'Es cierto que se prepara más rápido.',
       'Pero una fruta y un pan alimentan más y cuestan casi lo mismo.',
-      'Les pido mandar fruta y pan en la lonchera.',
     ]), null, 'Mandar fruta y pan en la lonchera',
-    'la 4 es lo que pide la profesora; la 1 la creen algunos padres, y la 2 la acepta de paso.', [
+    'la 1 es lo que pide la profesora, y la 4 da su razón; la 2 la creen algunos padres, y la 3 la acepta de paso.', [
       ['obj', 'Que una lonchera con galletas es más práctica', 'eso lo creen algunos padres: la profesora lo cita para responderlo.'],
-      ['conc', 'Que una lonchera con galletas se prepara más rápido', 'la profesora lo acepta de paso; su tesis viene después.'],
+      ['conc', 'Que una lonchera con galletas se prepara más rápido', 'la profesora lo acepta de paso; su tesis está en la 1.'],
       ['ext', 'Prohibir las galletas en el colegio', 'la profesora pide fruta y pan; no habla de prohibir.'],
       ['abs', 'Que la fruta es lo único que deben comer los niños', 'la profesora pide fruta y pan, no solo fruta.'],
     ]),
@@ -1051,10 +1056,10 @@
       ],
     },
     regla: {
-      texto: 'Un autor puede citar una objeción, una idea contraria a su tesis, para responderla: esa idea no es suya. También puede conceder, es decir, aceptar un punto del otro lado sin cambiar de tesis. Su respuesta a la objeción es la refutación, y ahí está lo que defiende.',
+      texto: 'Un autor puede citar una objeción, una idea contraria a su tesis, para responderla: esa idea no es suya. También puede conceder: aceptar un punto del otro lado sin cambiar de tesis. Lo que responde a la objeción es la refutación, y defiende su tesis. Aquí la 3 responde y la 4 dice la tesis.',
       ecuacion: [prop('objeción'), ' · ', cubre('concesión'), ' →\u00a0', justo('refutación')],
       voz: 'Separa lo que el autor cita de lo que sostiene.',
-      condicion: 'la idea es del autor y no la cita para responderla; lo que concede lo acepta, pero no es su tesis.',
+      condicion: 'la oración la sostiene el autor: no es una idea de otros que cita, ni algo que solo acepta de paso.',
       dibujo: fig(figDoc(UNIF), marcar({ s1: 'o', s2: 'i', s3: 'f', s4: 'f' })),
     },
     mundo: MUNDO_2,
@@ -1076,20 +1081,20 @@
 
   // El juego: dos comités proponen cómo juntar fondos; se prueba qué pregunta es la que discuten.
   const FONDOS = AB('Los fondos del viaje', ['mural', 'Mural de 5.º', 'los alumnos de 5.º'],
-    ['el comité de 5.º A', ['Necesitamos juntar fondos para el viaje de promoción.', 'Proponemos una feria de comidas en el patio.', 'Las familias cocinan, y casi todo lo vendido es ganancia.']],
-    ['el comité de 5.º B', ['Es cierto que hay que juntar fondos para el viaje.', 'Pero una feria de comidas cansa mucho a las familias.', 'Proponemos una rifa: solo hay que vender boletos.']]);
+    ['el comité de 5.º A', ['Hay que juntar fondos para el viaje.', 'Proponemos una feria de comidas.', 'Casi todo lo vendido es ganancia.']],
+    ['el comité de 5.º B', ['Es cierto: hay que juntar fondos.', 'Pero una feria cansa a las familias.', 'Proponemos una rifa de boletos.']]);
   const PREG_3 = {
     c: { t: '¿Conviene hacer una feria de comidas para juntar los fondos?', m: { a2: 'o', b2: 'o', frase: 'f' }, lee: [justo('A dice sí; B dice no'), ': esa es la cuestión'] },
-    gen: { t: '¿Es bueno hacer un viaje de promoción?', m: { frase: 'o' }, lee: [prop('Ninguno discute eso'), ': es demasiado amplio'] },
-    comun: { t: '¿Hay que juntar fondos para el viaje?', m: { a1: 'i', b1: 'i', frase: 'o' }, lee: [cubre('A y B dicen sí'), ': ahí coinciden'] },
-    uno: { t: '¿Cansa mucho una feria de comidas?', m: { b2: 'o', frase: 'o' }, lee: [prop('Solo B lo responde'), ': es una razón suya'] },
+    gen: { t: '¿Es bueno hacer un viaje de promoción?', m: {}, lee: ['Ninguno discute eso: es demasiado amplio'] },
+    comun: { t: '¿Hay que juntar fondos para el viaje?', m: { a1: 'i', b1: 'i' }, lee: [cubre('A y B dicen sí'), ': ahí coinciden'] },
+    uno: { t: '¿Cansa mucho una feria de comidas?', m: { b2: 'o' }, lee: [prop('Solo B lo responde'), ': es una razón suya'] },
   };
   const JUEGO_3 = {
     consigna: 'Dos comités escriben sobre los fondos del viaje. Elige una pregunta y mira qué respondería cada texto.',
     mision: { texto: 'Elige la pregunta a la que A dice sí y B dice no.', logrado: val => val.k === 'c',
       bien: 'Esa es la cuestión: si conviene la feria. A dice sí; B, no.' },
     voz: 'Busca la pregunta que los dos responden distinto.',
-    leyenda: [{ s: cubre('turquesa'), t: 'lo que los dos aceptan' }, { s: prop('naranja'), t: 'lo que choca o no sirve' }, { s: justo('violeta'), t: 'la pregunta que discuten' }],
+    leyenda: [{ s: cubre('turquesa'), t: 'lo que los dos aceptan' }, { s: prop('naranja'), t: 'lo que dice uno solo: donde se separan' }, { s: justo('violeta'), t: 'la pregunta que discuten' }],
     controles: [{ id: 'k', etiqueta: 'Pregunta', opciones: [{ valor: 'gen', texto: 'el viaje' }, { valor: 'comun', texto: 'los fondos' }, { valor: 'uno', texto: 'el cansancio' }, { valor: 'c', texto: 'la feria' }], inicio: 'gen' }],
     dibujo: val => ({ datos: figDoc(FONDOS, { etiqueta: 'Pregunta', t: PREG_3[val.k].t }), estado: marcar(PREG_3[val.k].m) }),
     lectura: val => PREG_3[val.k].lee,
@@ -1225,10 +1230,10 @@
     ]), 'c'],
     [Q(AB('El huerto de la azotea', ['folleto', 'Boletín del colegio', 'los padres de familia'],
       ['el club de Ciencias', ['La azotea está vacía.', 'Ahí podríamos sembrar hierbas para el comedor.']],
-      ['el director', ['La idea es buena.', 'Pero la azotea no tiene baranda, y es peligroso subir.']]),
+      ['el director', ['Sembrar hierbas para el comedor es buena idea.', 'Pero la azotea no tiene baranda, y es peligroso subir.']]),
     '¿Qué sostiene el texto B?', 'Que no conviene sembrar en la azotea, porque no tiene baranda',
-    'el director acepta que la idea es buena, y aun así no la apoya: sin baranda, subir es peligroso.', [
-      ['cruz', 'Que conviene sembrar hierbas en la azotea', 'eso lo propone el texto A, el del club de Ciencias.'],
+    'el director acepta sembrar hierbas, y aun así rechaza la azotea: sin baranda, subir es peligroso.', [
+      ['cruz', 'Que conviene sembrar hierbas en la azotea', 'sembrar en la azotea lo propone el texto A; B acepta las hierbas, no la azotea.'],
     ]), 'cruz'],
     [Q(AB('Las vacaciones útiles', ['mural', 'Mural de la entrada', 'los padres de familia'],
       ['la profesora de Comunicación', ['En vacaciones, los chicos olvidan lo que aprendieron.', 'El colegio debería dar un taller de lectura en enero.']],
@@ -1349,7 +1354,7 @@
     hecho: 'En Oxford se debate desde 1823 con una sola frase',
     parrafos: [
       'La Oxford Union, un club de debate de estudiantes en Inglaterra, existe desde 1823. Cada debate gira en torno a una moción, una frase como «Esta casa cree que…», que un equipo defiende y otro ataca.',
-      'Al terminar, el público vota saliendo por una de dos puertas: la del sí o la del no. Así se ve qué lado convenció más, aunque los dos hayan hablado de lo mismo.',
+      'Al terminar, los asistentes votan saliendo por una de dos puertas: la del sí o la del no. Así se ve qué lado convenció más, aunque los dos hayan hablado de lo mismo.',
     ],
     pregunta: {
       texto: 'En la Oxford Union, la moción es «Esta casa cree que las tareas sobran». ¿Qué papel cumple esa frase en el debate?',
@@ -1449,7 +1454,7 @@
     'Los dos lados quieren que a los alumnos les vaya bien.',
     'Este boletín no decide: deja las razones de cada lado para la asamblea del viernes.',
   ]);
-  const P4 = Q(SAB, '¿Qué hace el boletín con el debate de los sábados?', 'Lo deja sin acuerdo, con razones claras',
+  const P4 = Q(SAB, '¿Qué hace el boletín con el debate de los sábados?', 'Lo deja sin acuerdo, con las razones claras',
     'la 4 no elige ni junta: deja claras las razones de los dos lados para que la asamblea decida. Es un desacuerdo razonado.', [
       ['exige', 'Queda incompleto, porque no llega a una síntesis', 'un texto dialéctico puede cerrar sin síntesis: basta que las razones de cada lado queden claras.'],
       ['gana', 'Le da la razón a los que piden descansar', 'que hablen después no los hace ganar: la 4 dice que el boletín no decide.'],
@@ -1505,9 +1510,9 @@
   const AHORA_4 = [
     Q(AB('El concurso de matemática', ['mural', 'Mural de 4.º', 'los alumnos de 4.º'],
       ['el profesor de Matemática', ['Un concurso con premio anima a estudiar.', 'Que haya un concurso de matemática cada bimestre.']],
-      ['la psicóloga', ['Los concursos ponen nerviosos a muchos alumnos.', 'Que no haya concursos.']]),
+      ['la psicóloga', ['Competir solo, frente a todos, pone nerviosos a muchos alumnos.', 'Que no haya concursos.']]),
     null, 'Concurso con premio, pero por equipos',
-    'recoge la razón de A, el premio que anima, y la de B: en equipo y midiendo la mejora, hay menos nervios.', [
+    'recoge la razón de A, el premio que anima, y la de B: en equipo nadie compite solo frente a todos.', [
       ['repite', 'Uno individual cada bimestre, con premio al primero', 'eso repite el texto A y deja fuera la razón de B: los nervios.'],
       ['pega', 'Hacerlo y no hacerlo al mismo tiempo', 'junta las dos posturas tal cual, y se contradicen.'],
       ['ext', 'Más horas de matemática a la semana', 'no recoge a ningún lado: cambia de asunto.'],
@@ -1617,7 +1622,7 @@
       'Unos padres quieren que la feria sea en el patio del colegio.',
       'Otros prefieren la plaza del barrio, donde pasa más gente.',
       'El comité no decide: llevará las dos razones a la asamblea.',
-    ]), '¿Cómo cierra el comité el debate de la feria?', 'Sin acuerdo, con razones claras',
+    ]), '¿Cómo cierra el comité el debate de la feria?', 'Sin acuerdo, con las razones a la vista',
     'la 3 no elige ni junta: lleva las dos razones a la asamblea. Es un desacuerdo razonado.', [
       ['gana', 'Le da la razón a los que prefieren la plaza', 'que hablen después no los hace ganar: el comité no decide.'],
       ['exige', 'Queda incompleto, porque no propone una síntesis', 'un texto puede cerrar sin síntesis: basta que las razones de cada lado queden claras.'],
@@ -1625,18 +1630,18 @@
     Q(AB('El celular en la excursión', ['mensaje', 'Grupo de padres de 4.º', 'los padres de 4.º'],
       ['una madre de familia', ['En la excursión, quiero poder llamar a mi hija.', 'Que los chicos lleven su celular.']],
       ['el profesor a cargo', ['Con celular, los chicos no miran nada del paseo.', 'Que nadie lleve celular.']]),
-    null, 'Celulares guardados por el profesor y entregados para llamar',
+    null, 'Que el profesor guarde los celulares y los entregue para llamar',
     'recoge la razón de A, poder llamar, y la de B, mirar el paseo: el celular se guarda y se entrega para llamar.', [
-      ['repite', 'Que cada chico lleve su celular en el paseo', 'eso repite el texto A y deja fuera la razón de B.'],
-      ['ext', 'Que la excursión sea más corta', 'no recoge a ningún lado: cambia de asunto.'],
+      ['repite', 'Que cada chico lleve su celular en el paseo, como siempre', 'eso repite el texto A y deja fuera la razón de B.'],
+      ['ext', 'Que la excursión dure menos horas que el año pasado', 'no recoge a ningún lado: cambia de asunto.'],
     ]),
     Q(T('Los turnos de la losa', ['mural', 'Mural del patio', 'el municipio escolar', 'los alumnos'], [
       'Los de 5.º quieren la losa para entrenar vóley en el recreo.',
       'Los de 1.º dicen que ellos nunca la pueden usar.',
       'Proponemos que los de 5.º entrenen lunes y miércoles, y los de 1.º jueguen los otros días.',
-    ]), '¿Qué hace la 3 con el debate de la losa?', 'Recoge algo de cada lado en una salida nueva',
+    ]), '¿Qué hace la 3 con el debate de la losa?', 'Arma una salida nueva con algo de cada lado',
     'la 3 da días de vóley a los de 5.º y días de juego a los de 1.º: es una síntesis.', [
-      ['repite', 'Le da la razón a los de 5.º, que entrenan vóley', 'la 3 también da días a los de 1.º.'],
+      ['repite', 'Le da la razón a los de quinto', 'la 3 también da días a los de 1.º.'],
       ['gana', 'Le da la razón al último que habló: los de 1.º', 'la 3 no elige a quien habló último: reparte los días.'],
     ]),
     Q(AB('La pintura del aula', ['cuaderno', 'Cuaderno de la delegada de 3.º C', 'los alumnos de 3.º C'],
@@ -1644,8 +1649,8 @@
       ['el tutor', ['La pintura amarilla se ensucia rápido.', 'Que la pintemos de gris.']]),
     null, 'Amarillo claro arriba y gris abajo',
     'recoge la razón de A, aclarar el aula, y la de B, que se ensucia: el gris va abajo, donde más se ensucia.', [
-      ['repite', 'Pintar el aula de gris', 'eso repite el texto B y deja fuera la razón de A: el aula oscura.'],
-      ['ext', 'Cambiar las carpetas del aula', 'no recoge a ningún lado: cambia de asunto.'],
+      ['repite', 'Pintar toda el aula de gris, como pide el tutor', 'eso repite el texto B y deja fuera la razón de A: el aula oscura.'],
+      ['ext', 'Cambiar todas las carpetas del aula', 'no recoge a ningún lado: cambia de asunto.'],
     ]),
   ];
 
@@ -1653,7 +1658,7 @@
     Q(AB('El examen de inglés', ['folleto', 'Boletín del colegio', 'los padres de familia'],
       ['la profesora de Inglés', ['Para aprender inglés hay que hablarlo.', 'Que el examen sea solo oral.']],
       ['el coordinador académico', ['Un examen oral toma mucho tiempo con cuarenta alumnos.', 'Que el examen sea solo escrito.']]),
-    null, 'Escrito, más una conversación corta',
+    null, 'Que sea escrito, con una conversación corta',
     'recoge la razón de A, hablar inglés, y la de B, el poco tiempo: la parte oral es corta.', [
       ['repite', 'Que el examen sea solo oral, sin límite de tiempo', 'eso repite el texto A y deja fuera la razón de B: el tiempo.'],
       ['pega', 'Que el examen sea solo oral y solo escrito', 'junta las dos posturas tal cual, y se contradicen.'],
@@ -1675,7 +1680,7 @@
     Q(AB('La limpieza en primer grado', ['mural', 'Mural de 1.º A', 'los padres de 1.º A'],
       ['la tutora', ['Los niños aprenden a ser ordenados limpiando su aula.', 'Que los niños limpien el aula cada viernes.']],
       ['un padre de familia', ['Los niños de seis años pueden lastimarse con escobas grandes.', 'Que limpie solo el personal del colegio.']]),
-    null, 'Los niños ordenan y el personal barre',
+    null, 'Que los niños ordenen y el personal barra',
     'recoge la razón de A, aprender orden, y la de B, el peligro de las escobas: los niños ordenan y no barren.', [
       ['repite', 'Que los niños barran el aula cada viernes', 'eso repite el texto A y deja fuera la razón de B.'],
       ['pega', 'Que los niños limpien y que no limpien', 'junta las dos posturas tal cual, y se contradicen.'],
@@ -1751,8 +1756,8 @@
       datos: figDoc(SAB),
       voz: 'No todo debate termina en acuerdo.',
       pasos: [
-        { estado: marcar({ s1: 'o', s2: 'o' }, { nuevo: ['s1', 's2'] }), texto: 'La 1 y la 2 son la tesis y la antítesis: repaso los sábados, o descanso los sábados. Cada una trae su razón.',
-          ecuacion: [prop('tesis'), ' frente a ', prop('antítesis')] },
+        { estado: marcar({ s1: 'o', s2: 'o' }, { nuevo: ['s1', 's2'] }), texto: 'La 1 es la tesis: repaso los sábados. La 2 es la antítesis: descanso los sábados. Van en el mismo naranja porque chocan; cada una trae su razón.',
+          ecuacion: [prop('la 1, tesis'), ' frente a ', prop('la 2, antítesis')] },
         { estado: marcar({ s1: 'o', s2: 'o', s3: 'i' }, { nuevo: ['s3'] }), texto: 'La 3 muestra lo que comparten: los dos lados quieren que a los alumnos les vaya bien. Aun así, la pregunta de los sábados sigue abierta.',
           ecuacion: [cubre('comparten'), ': que les vaya bien'] },
         { estado: marcar({ s1: 'o', s2: 'o', s3: 'i', s4: 'f' }, { nuevo: ['s4'] }), texto: 'La 4 no inventa una síntesis: deja claras las razones de cada lado. Ese cierre, un desacuerdo razonado, es tan válido como un acuerdo.',
