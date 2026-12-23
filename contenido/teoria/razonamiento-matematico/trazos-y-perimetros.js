@@ -46,6 +46,10 @@
   const Q = t => ({ v: 'c-i', t: String(t) });   // R · b · d
   const H = t => ({ v: 'c-h', t: String(t) });   // c · h
   const LT = { T: F('T'), L: 'L', R: Q('R'), P: F('P') };
+  // Las fórmulas que van en «Datos» dicen qué es cada letra: el alumno las lee sin tener la regla al lado.
+  const D_TLR = 'T = L + R: todas las líneas (L) más lo repetido (R).';
+  const D_PC = 'P = suma de las piezas − 2 · c; c es lo que suman los lados comunes.';
+  const D_PH = 'P = 2 · (a + b) + 2 · h; a y b son el ancho y el alto, y h, el fondo de los entrantes.';
   const Mayus = t => t[0].toUpperCase() + t.slice(1);
   const lista = xs => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}`);
   const palabras = t => String(t).split(/\s+/).filter(Boolean).length;
@@ -397,7 +401,8 @@
         ],
         porque: 'En cada cruce la línea pasa dos veces, y cada paso usa un pedazo para llegar y otro para irse: 4 pedazos, un número par. Por eso la línea puede volver a su inicio.',
       },
-      fuente: 'P. Gerdes, Geometry from Africa (Mathematical Association of America, 1999), sobre los sona de los chokwe. Por cotejar.',
+      // Auditoría (23 dic): la ficha del libro está en archive.org (MAA, 1999); su texto no se pudo abrir desde la sesión.
+      fuente: 'P. Gerdes, Geometry from Africa (Mathematical Association of America, 1999), sobre los sona de los chokwe.',
     },
     ejemplos: null,
     resuelve: {
@@ -613,7 +618,7 @@
   function caso2(r, tipo, quien) {
     for (let i = 0; i < 200; i++) {
       let R, modo;
-      if (tipo === 'panos') { const n = r.ent(2, 4), w = r.ent(2, 4), b = r.ent(2, 5); if (w === b || n * w > 2.5 * b) continue; R = panos(n, n * w, b); modo = { tipo: r() < 0.5 ? 'libre' : 'cerrado' }; R.desc = `Un rectángulo de ${n * w} × ${b} cm tiene ${n - 1 === 1 ? 'una barra' : `${n - 1} barras`} que lo parten en ${n} paños de ${w} cm de ancho.`; }
+      if (tipo === 'panos') { const n = r.ent(2, 4), w = r.ent(2, 4), b = r.ent(2, 5); if (w === b || n * w > 2.5 * b) continue; R = panos(n, n * w, b); modo = { tipo: r() < 0.5 ? 'libre' : 'cerrado' }; R.desc = `Un rectángulo de ${n * w} × ${b} cm tiene ${n - 1 === 1 ? 'una barra que lo parte' : `${n - 1} barras que lo parten`} en ${n} paños de ${w} cm de ancho.`; }
       else { const a = 2 * r.ent(2, 6), b = 2 * r.ent(1, 4); if (a <= b || a > 2 * b) continue; R = cruz(a, b); modo = { tipo: tipo === 'cerrado' ? 'cerrado' : 'libre' }; R.desc = `Una ventana de ${a} × ${b} cm tiene su cruz, que une los puntos medios de los lados.`; }
       if (USADOS.has(firma(R) + modo.tipo) || (quien && !toca(firma(R) + modo.tipo, quien))) continue;
       return { R, modo, M: minimo(R, modo), L: sumaL(R) };
@@ -690,7 +695,7 @@
     },
     predice: {
       pregunta: 'Ahora Rosa debe terminar en el mismo punto donde empezó. ¿Cuál es el menor recorrido del plumón para dibujar la ventana con su cruz?',
-      datos: ['Ventana de 6 cm de ancho y 4 cm de alto.', 'La cruz une los puntos medios de los lados.', 'L = 30 cm'],
+      datos: ['Ventana de 6 cm de ancho y 4 cm de alto.', 'La cruz une los puntos medios de los lados.', 'Todas las líneas, una vez, suman L = 30 cm.'],
       voz: 'Para volver, ¿cuántos impares pueden quedar?',
       opciones: opsNum(40, [
         { id: 'abierto', valor: 34, error: 'TP-16', siFuera: 'Bien que repites el palo corto: así sale de un trazo. Pero quedan 2 impares y el trazo termina lejos del inicio; para volver no debe quedar ninguno.' },
@@ -714,7 +719,7 @@
       ],
     },
     regla: {
-      texto: 'Si la figura no sale de un trazo, se repiten tramos. Cada tramo repetido suma una línea a sus dos puntas, así que se unen los vértices impares de dos en dos por el camino más corto. Si el trazo puede terminar en otro punto, dos impares quedan sin unir: el inicio y el final.',
+      texto: 'Si la figura no sale de un trazo, se repiten tramos: al largo de todas las líneas, L, se suma lo repetido, R. Cada repetición suma una línea a sus dos puntas: se unen los impares de dos en dos por lo más corto. Si el final es libre, dos impares quedan sin unir: el inicio y el final.',
       ecuacion: [LT.T, ' = L + ', LT.R],
       dibujo: figRed(VENT, { objeto: 'hoja', largos: 'cm', nums: 0, rep: M_ABIERTO.rep, etiquetas: false }),
       condicion: 'lo repetido son los caminos más cortos entre impares, y se cuenta su largo, no cuántos tramos son.',
@@ -724,7 +729,7 @@
     mundo: {
       hecho: 'Un cartero no quiere caminar de más',
       parrafos: [
-        'En 1962, el matemático chino Kwan Mei-Ko se preguntó cómo un cartero recorre todas las calles de su zona y vuelve a la oficina caminando lo menos posible. Por eso se lo llama el problema del cartero chino.',
+        'A comienzos de la década de 1960, el matemático chino Kwan Mei-Ko se preguntó cómo un cartero recorre todas las calles de su zona y vuelve a la oficina caminando lo menos posible. Por eso se lo llama el problema del cartero chino.',
         'La respuesta es la de la ventana: se ubican las esquinas impares, donde llega un número impar de calles, y se repiten las cuadras más cortas que las unen de dos en dos. Lo mismo usan hoy los camiones de basura y las barredoras.',
       ],
       pregunta: {
@@ -736,14 +741,16 @@
         ],
         porque: 'Sin esquinas impares, en cada esquina hay una calle para salir por cada calle que llega. El cartero recorre todo una sola vez y termina donde empezó.',
       },
-      fuente: 'Kwan Mei-Ko, «Graphic programming using odd or even points», Chinese Mathematics 1 (1962). Por cotejar.',
+      // Auditoría (23 dic): no verificado desde la sesión. El párrafo dice «a comienzos de la década de 1960» y no un año,
+      // porque la cita es la traducción al inglés y falta cotejar la fecha del original.
+      fuente: 'Kwan Mei-Ko, «Graphic programming using odd or even points», Chinese Mathematics 1 (1962).',
     },
     ejemplos: null,
     resuelve: {
       pieza: PZ,
       generar(s) {
         const r = azar(s + 900), c = caso2(r, ['abierto', 'cerrado', 'panos'][s % 3], 'r');
-        return { enunciado: enun2(c), datos: [D_REGLA2, 'T = L + R'], dibujo: figRed(c.R, { largos: 'cm' }), pasos: pasos2(c), respuesta: [F(cm(c.M.T))] };
+        return { enunciado: enun2(c), datos: [D_REGLA2, D_TLR], dibujo: figRed(c.R, { largos: 'cm' }), pasos: pasos2(c), respuesta: [F(cm(c.M.T))] };
       },
     },
     // Ahora tú, por tipos (semilla % 3): 0 ventana abierta · 1 ventana cerrada · 2 paños.
@@ -752,7 +759,7 @@
       voz: 'Marca los impares y únelos por lo más corto.',
       generar(s) {
         const r = azar(s), c = caso2(r, ['abierto', 'cerrado', 'panos'][s % 3], 'a');
-        return { pregunta: enun2(c), datos: [D_REGLA2, 'T = L + R'], dibujo: figRed(c.R, { largos: 'cm' }), opciones: opsNum(c.M.T, distractores2(c)),
+        return { pregunta: enun2(c), datos: [D_REGLA2, D_TLR], dibujo: figRed(c.R, { largos: 'cm' }), opciones: opsNum(c.M.T, distractores2(c)),
           solucion: { texto: `L = ${cm(c.L)}; impares: ${lista(c.M.impares)}. Se repite ${c.M.R ? lista(c.M.caminos.map(x => caminoTxt(c.R, x))) : 'nada'}: T = ${num(c.L)} + ${num(c.M.R)} = ${cm(c.M.T)}.`, dibujo: figRed(c.R, { largos: 'cm', nums: 0, rep: c.M.rep }) } };
       },
     },
@@ -769,7 +776,7 @@
     let alts;
     if (o.letra) alts = altsNum(M.T, distractores2(c).map(d => [d.valor, { L: 'suma las líneas sin repetir nada', largo: 'repite caminos largos', abierto: 'deja dos impares sin unir, como si no volviera', cerrado: 'une todos los impares, como si volviera', doble: 'repite todas las líneas' }[d.id]]).concat(o.extra || []), o.letra);
     return armar({ nivel: o.nivel, titulo: o.titulo, enun: `${o.enun} Se dibuja sin levantar el lápiz ${PIDE2[o.modo]}. ¿Cuál es el menor recorrido del lápiz?`,
-      datos: [D_REGLA2, 'T = L + R'], figura: figRed(o.red, { objeto: o.objeto || 'hoja', largos: 'cm', etiquetas: o.etiquetas }), resp: cm(M.T), espera: o.espera, alts, letra: o.letra,
+      datos: [D_REGLA2, D_TLR], figura: figRed(o.red, { objeto: o.objeto || 'hoja', largos: 'cm', etiquetas: o.etiquetas }), resp: cm(M.T), espera: o.espera, alts, letra: o.letra,
       sol: [
         { texto: `Todas las líneas suman ${cm(L)}. Impares: ${M.impares.length ? lista(M.impares) : 'ninguno'}.` },
         { texto: rep.length ? `Repito lo más corto: ${lista(rep)}.` : 'No hace falta repetir nada.', ecuacion: ['T = ', `${num(L)} + ${num(M.R)} = `, F(cm(M.T))] },
@@ -939,14 +946,15 @@
         ],
         porque: 'Volver al punto de partida sin repetir pide que todas las zonas reciban un número par de puentes. Con dos impares, el paseo empieza en una y termina en la otra.',
       },
-      fuente: 'Recuentos de divulgación sobre los puentes de Kaliningrado (sin fuente primaria abierta). Por cotejar.',
+      // Auditoría (23 dic): NO verificado y sin fuente primaria. Queda para Gerson: conseguir una fuente o cambiar el hecho.
+      fuente: 'Recuentos de divulgación sobre los puentes de Kaliningrado (sin fuente primaria abierta).',
     },
     ejemplos: null,
     resuelve: {
       pieza: PZ,
       generar(s) {
         const r = azar(s + 900), c = caso3(r, ['panos', 'estrella', 'diagonales'][s % 3], 'r');
-        return { enunciado: enun3(c), datos: [D_REGLA3, 'T = L + R'], dibujo: figRed(c.R, { objeto: 'alambre', largos: 'cm', hormiga: c.ini }), pasos: pasos3(c), respuesta: [F(cm(c.M.T))] };
+        return { enunciado: enun3(c), datos: [D_REGLA3, D_TLR], dibujo: figRed(c.R, { objeto: 'alambre', largos: 'cm', hormiga: c.ini }), pasos: pasos3(c), respuesta: [F(cm(c.M.T))] };
       },
     },
     // Ahora tú, por tipos (semilla % 3): 0 paños · 1 estrella de ramas · 2 rectángulo con diagonales soldadas.
@@ -955,7 +963,7 @@
       voz: 'Primero decide qué vértices deben cambiar.',
       generar(s) {
         const r = azar(s), c = caso3(r, ['panos', 'estrella', 'diagonales'][s % 3], 'a');
-        return { pregunta: enun3(c), datos: [D_REGLA3, 'T = L + R'], dibujo: figRed(c.R, { objeto: 'alambre', largos: 'cm', hormiga: c.ini }), opciones: opsNum(c.M.T, distractores3(c)),
+        return { pregunta: enun3(c), datos: [D_REGLA3, D_TLR], dibujo: figRed(c.R, { objeto: 'alambre', largos: 'cm', hormiga: c.ini }), opciones: opsNum(c.M.T, distractores3(c)),
           solucion: { texto: `L = ${cm(c.L)}. Deben cambiar ${lista(c.M.S)}: se repite ${lista(c.M.caminos.map(x => caminoTxt(c.R, x)))}. T = ${num(c.L)} + ${num(c.M.R)} = ${cm(c.M.T)}.`, dibujo: figRed(c.R, { objeto: 'alambre', largos: 'cm', nums: 0, rep: c.M.rep }) } };
       },
     },
@@ -971,7 +979,7 @@
     const mot = { libre: 'elige el inicio y el final que más convienen', L: 'suma las varillas sin repetir nada', cerrado: 'une todos los impares, como si volviera al inicio', doble: 'repite todas las varillas' };
     const alts = o.letra ? altsNum(M.T, distractores3(c).map(d => [d.valor, mot[d.id]]).concat(o.extra || []), o.letra) : undefined;
     return armar({ nivel: o.nivel, titulo: o.titulo, enun: `${o.enun} La hormiga empieza en ${o.ini} y termina en ${o.fin}. ¿Cuál es la menor longitud que recorre para pasar por todas las varillas?`,
-      datos: [D_REGLA3, 'T = L + R'], figura: figRed(o.red, { objeto: 'alambre', largos: 'cm', hormiga: o.ini }), resp: cm(M.T), espera: o.espera, alts, letra: o.letra,
+      datos: [D_REGLA3, D_TLR], figura: figRed(o.red, { objeto: 'alambre', largos: 'cm', hormiga: o.ini }), resp: cm(M.T), espera: o.espera, alts, letra: o.letra,
       sol: [
         { texto: `Las varillas suman ${cm(L)}. Impares: ${lista(M.impares) || 'ninguno'}.` },
         { texto: M.S.length ? `Deben cambiar ${lista(M.S)}: repito ${lista(rep)}.` : 'Nada debe cambiar: no repite.', ecuacion: ['T = ', `${num(L)} + ${num(M.R)} = `, F(cm(M.T))] },
@@ -991,8 +999,8 @@
     ej3({ nivel: 3, titulo: 'La ventana de la hormiga', ini: 'A', fin: 'C', espera: '38 cm', letra: 'B', enun: 'Una ventana de alambre de 6 × 4 cm tiene su cruz soldada en O.', red: cruz(6, 4), extra: [[36, 'repite un palo de la cruz y un lado corto']] }),
     ej3({ nivel: 3, titulo: 'Diagonales, de lado a lado', ini: 'A', fin: 'B', espera: '56 cm', letra: 'E', enun: 'Un rectángulo de 8 × 6 cm tiene sus diagonales soldadas en O; cada mitad mide 5 cm.', red: diagonales(8, 6, 5) }),
     ej3({ nivel: 3, titulo: 'Tres paños de esquina a esquina', ini: 'A', fin: 'H', espera: '33 cm', letra: 'A', enun: 'Una estructura de 6 × 3 cm tiene dos barras que la parten en tres paños de 2 cm.', red: panos(3, 6, 3), extra: [[34, 'repite las dos barras']] }),
-    ej3({ nivel: 3, titulo: 'Desde el centro de la ventana', ini: 'O', fin: 'E', espera: '38 cm', letra: 'C', enun: 'Una ventana de alambre de 6 × 4 cm tiene su cruz soldada en O.', red: cruz(6, 4), extra: [[39, 'repite solo el palo vertical']] }),
-    ej3({ nivel: 3, titulo: 'Cinco ramas', ini: 'A', fin: 'E', espera: '24 cm', letra: 'D', enun: 'Cinco varillas de 1, 2, 3, 4 y 5 cm salen de O.', red: estrella([1, 2, 3, 4, 5]), extra: [[17, 'repite solo la rama más corta']] }),
+    ej3({ nivel: 3, titulo: 'Desde el centro de la ventana', ini: 'O', fin: 'E', espera: '38 cm', letra: 'C', enun: 'Una ventana de alambre de 6 × 4 cm tiene su cruz soldada en O.', red: cruz(6, 4), extra: [[36, 'repite solo el palo horizontal']] }),
+    ej3({ nivel: 3, titulo: 'Cinco ramas', ini: 'A', fin: 'E', espera: '24 cm', letra: 'D', enun: 'Cinco varillas de 1, 2, 3, 4 y 5 cm salen de O.', red: estrella([1, 2, 3, 4, 5]), extra: [[17, 'repite solo la rama de 2 cm']] }),
   ];
   extremos.ejemplos = EJEMPLOS_3;
 
@@ -1184,7 +1192,7 @@
       pieza: PZ,
       generar(s) {
         const r = azar(s + 900), c = caso4(r, ['fila', 'bloque', 'escalera'][s % 3], 'r');
-        return { enunciado: enun4(c), datos: [D_REGLA4, 'P = suma de las piezas − 2 · c'], dibujo: figPiezas(c.R, {}), pasos: pasos4(c), respuesta: [F(cm(c.C.P))] };
+        return { enunciado: enun4(c), datos: [D_REGLA4, D_PC], dibujo: figPiezas(c.R, {}), pasos: pasos4(c), respuesta: [F(cm(c.C.P))] };
       },
     },
     // Ahora tú, por tipos (semilla % 3): 0 fila · 1 bloque · 2 escalera con contacto parcial.
@@ -1193,7 +1201,7 @@
       voz: 'Busca los lados donde se tocan.',
       generar(s) {
         const r = azar(s), c = caso4(r, ['fila', 'bloque', 'escalera'][s % 3], 'a');
-        return { pregunta: enun4(c), datos: [D_REGLA4, 'P = suma de las piezas − 2 · c'], dibujo: figPiezas(c.R, {}), opciones: opsNum(c.C.P, distractores4(c)),
+        return { pregunta: enun4(c), datos: [D_REGLA4, D_PC], dibujo: figPiezas(c.R, {}), opciones: opsNum(c.C.P, distractores4(c)),
           solucion: { texto: `Las piezas suman ${cm(c.suma)} de borde y los lados comunes, ${cm(c.c)}: P = ${num(c.suma)} − 2 · ${num(c.c)} = ${cm(c.C.P)}.`, dibujo: figPiezas(c.R, { comun: true, borde: true }) } };
       },
     },
@@ -1398,14 +1406,16 @@
         ],
         porque: 'Las cuadras al este suman 3 y las cuadras al norte suman 4, en el orden que sea: 3 + 4 = 7 cuadras.',
       },
-      fuente: 'Trazo fundacional de Lima (1535); K. Menger nombró la geometría del taxista (1952). Por cotejar.',
+      // Auditoría (23 dic): MacTutor (biografía de Menger) cita a L. Golland, «Karl Menger and taxicab geometry», Math.
+      // Mag. 63 (1990); el año 1952 y el trazo de 1535 no se pudieron cotejar desde la sesión.
+      fuente: 'Trazo fundacional de Lima (1535); K. Menger nombró la geometría del taxista (1952).',
     },
     ejemplos: null,
     resuelve: {
       pieza: PZ,
       generar(s) {
         const r = azar(s + 900), c = caso5(r, ['escalera', 'muesca', 'letra'][s % 3], 'r');
-        return { enunciado: enun5(c), datos: [D_REGLA5, 'P = 2 · (a + b) + 2 · h'], dibujo: figPol(c.pts, { objeto: 'huerta', u: 'm' }), pasos: pasos5(c), respuesta: [F(`${num(c.P)} m`)] };
+        return { enunciado: enun5(c), datos: [D_REGLA5, D_PH], dibujo: figPol(c.pts, { objeto: 'huerta', u: 'm' }), pasos: pasos5(c), respuesta: [F(`${num(c.P)} m`)] };
       },
     },
     // Ahora tú, por tipos (semilla % 3): 0 escalera · 1 muesca en un lado · 2 letra U.
@@ -1414,7 +1424,7 @@
       voz: 'Traslada lo que llega al borde.',
       generar(s) {
         const r = azar(s), c = caso5(r, ['escalera', 'muesca', 'letra'][s % 3], 'a');
-        return { pregunta: enun5(c), datos: [D_REGLA5, 'P = 2 · (a + b) + 2 · h'], dibujo: figPol(c.pts, { objeto: 'huerta', u: 'm' }), opciones: opsNum(c.P, distractores5(c), 'm'),
+        return { pregunta: enun5(c), datos: [D_REGLA5, D_PH], dibujo: figPol(c.pts, { objeto: 'huerta', u: 'm' }), opciones: opsNum(c.P, distractores5(c), 'm'),
           solucion: { texto: `Rectángulo: 2 · (${c.a} + ${c.b}) = ${2 * (c.a + c.b)} m${c.h ? `; paredes del hueco: 2 · ${c.h} = ${2 * c.h} m` : ''}. P = ${num(c.P)} m.`, dibujo: figPol(c.pts, { objeto: 'huerta', u: 'm', corridos: c.tipo === 'escalera' ? 0 : undefined, borde: 0 }) } };
       },
     },
@@ -1647,7 +1657,7 @@
     CUENTAS.push({ idea: 6, titulo: o.titulo, curvos: o.curvos, rectos: m, respuesta: resp });
     let alts;
     if (o.letra) {
-      const ds = [[2 * k, m, 'toma cada semicircunferencia como una circunferencia entera'], [k / 2, m, 'usa el radio donde va el diámetro'], [k, m + (o.sobra || 0), o.sobra ? 'suma un segmento que no es borde' : null], [k, 0, m ? 'olvida los lados rectos' : null], [k, m + 2 * (o.curvos[0] || 0), 'suma también los diámetros']]
+      const ds = [[2 * k, m, 'toma cada semicircunferencia como una circunferencia entera'], [k / 2, m, 'usa el radio donde va el diámetro'], [k, m + (o.sobra || 0), o.sobra ? 'suma un segmento que no es borde' : null], [k, 0, m ? 'olvida los lados rectos' : null], [k, m + (m && o.curvos.length === 1 ? 1 : 2) * (o.curvos[0] || 0), m && o.curvos.length === 1 ? 'cuenta el diámetro dos veces' : 2 * o.curvos[0] === o.curvos.reduce((x, y) => x + y, 0) ? 'suma también los diámetros' : 'suma también dos de los diámetros']]
         .filter(d => d[2] && piTxt(d[0], d[1]) !== resp);
       const vistos = new Set([resp]), malas = [];
       for (const d of ds.concat(o.extra || [])) { const t = piTxt(d[0], d[1]); if (!vistos.has(t)) { vistos.add(t); malas.push([t, d[2]]); } }
@@ -1730,7 +1740,7 @@
   }
   const VERED = { cerrado: 'Sí, y vuelve al inicio', abierto: 'Sí, de un impar al otro', no: 'No sale de un trazo' };
   const LADOS = [['a', 'b'], ['b', 'c'], ['c', 'd'], ['d', 'a']];
-  const CASA = { n: [{ id: 'a', x: 3, y: 2.4 }, { id: 'b', x: 7, y: 2.4 }, { id: 'c', x: 7, y: 5.6 }, { id: 'd', x: 3, y: 5.6 }, { id: 'e', x: 5, y: 0.4 }], a: LADOS.concat([['a', 'c'], ['b', 'd'], ['a', 'e'], ['e', 'b']]) };
+  const CASA = { n: [{ id: 'a', x: 3, y: 2.4 }, { id: 'b', x: 7, y: 2.4 }, { id: 'c', x: 7, y: 5.6 }, { id: 'd', x: 3, y: 5.6 }, { id: 'e', x: 5, y: 0.4 }], a: LADOS.concat([['b', 'd'], ['a', 'e'], ['e', 'b']]) };   // una sola diagonal: con las dos sería la reja del Predice de la idea 1
   const ESC = (W, H) => { const k = Math.min(7.4 / W, 4.8 / H), x0 = 5.6 - W * k / 2, y0 = 0.6; return { k, x0, y0, X: u => x0 + u * k, Y: v => y0 + v * k }; };
   const escalera = (W, H, n, entrante = 0, extra = {}) => {
     const { X, Y } = ESC(W, H);
@@ -1747,11 +1757,13 @@
         { puntos: pts, color: 'i', grosor: 'variable', relleno: 0.12 },
       ],
       textos: [{ x: 5, y: Y(H) + 0.45, t: `${f(W)} cm` }, { x: X(0) - 0.2, y: Y(H / 2), t: `${f(H)} cm`, ancla: 'end' }]
-        .concat(entrante ? [{ x: X(W * 0.275), y: Y(entrante) + 0.5, t: `${f(entrante)} cm`, color: 'h' }] : []),
+        .concat(entrante ? [{ x: X(W * 0.275), y: Y(entrante) + 0.85, t: `${f(entrante)} cm`, color: 'h' }] : []),
       pie: extra.pie,
     };
   };
-  const D0 = 12;
+  // El segmento de la mesa de arcos mide 10 cm, no los 12 del listón de la idea 6: con 12 cm, un arco arriba y tres
+  // abajo, la mesa abría mostrando 12π, la respuesta de su Predice (regla 3).
+  const D0 = 10;
   const arco = (cx, cy, rad, arriba, n = 24) => Array.from({ length: n + 1 }, (_, k) => {
     const t = Math.PI * k / n;
     return [cx - rad * Math.cos(t), cy + (arriba ? -1 : 1) * rad * Math.sin(t)];
@@ -1832,7 +1844,7 @@
     } });
   const mesaSueltas = {
     id: 'lineas-sueltas', titulo: 'Dos líneas sueltas', pieza: 'rm-plano',
-    consigna: 'A la casa se le agregan dos líneas naranjas. Lleva sus puntas a otros puntos y mira cómo cambian los impares.',
+    consigna: 'A la casa se le agregan dos líneas turquesa. Lleva sus puntas a otros puntos y mira cómo cambian los impares.',
     controles: [
       { id: 'a1', etiqueta: 'Línea 1 desde', opciones: OPS_P, inicio: 'd' }, { id: 'b1', etiqueta: 'Línea 1 hasta', opciones: OPS_P, inicio: 'e' },
       { id: 'a2', etiqueta: 'Línea 2 desde', opciones: OPS_P, inicio: 'a' }, { id: 'b2', etiqueta: 'Línea 2 hasta', opciones: OPS_P, inicio: 'a' },
@@ -1858,26 +1870,29 @@
     arrastres: [manijaPunta(1, 'a1', 'b1'), manijaPunta(2, 'b1', 'a1'), manijaPunta(3, 'a2', 'b2'), manijaPunta(4, 'b2', 'a2')],
   };
   // Mesa 2: la escalera con entrante; se mueven la punta del primer escalón y el fondo del entrante.
+  // Mide 12 × 8 cm a propósito: la huerta de la idea 5 es de 10 × 6, y con esas medidas y un entrante de 2 la lectura de
+  // la mesa daba 36, la respuesta de su Predice (regla 3).
+  const WE = 12, HE = 8, X1E = WE * 0.4;
   // Largo de una poligonal cerrada del dibujo, pasado a centímetros con la escala de la figura de 10 × 6 cm.
-  const largoCm = pts => pts.reduce((s, q, i) => { const w = pts[(i + 1) % pts.length]; return s + Math.hypot(w[0] - q[0], w[1] - q[1]); }, 0) / ESC(10, 6).k;
+  const largoCm = pts => pts.reduce((s, q, i) => { const w = pts[(i + 1) % pts.length]; return s + Math.hypot(w[0] - q[0], w[1] - q[1]); }, 0) / ESC(WE, HE).k;
   const perimEnt = val => largoCm(datosEnt(val).poligonos[1].puntos);
-  const datosEnt = val => escalera(10, 6, val.n, val.e, { pie: `${val.n} ${val.n === 1 ? 'escalón' : 'escalones'} · entrante de ${f(val.e)} cm` });
+  const datosEnt = val => escalera(WE, HE, val.n, val.e, { pie: `${val.n} ${val.n === 1 ? 'escalón' : 'escalones'} · entrante de ${f(val.e)} cm` });
   const mesaEntrante = {
     id: 'escalera-con-entrante', titulo: 'Escalera con entrante', pieza: 'rm-plano',
-    consigna: 'Una figura de 10 × 6 cm. Corre la punta del primer escalón y hunde el entrante. ¿Cuál de los dos cambia el perímetro?',
+    consigna: 'Una figura de 12 × 8 cm. Corre la punta del primer escalón y hunde el entrante. ¿Cuál de los dos cambia el perímetro?',
     controles: [
       { id: 'n', etiqueta: 'Escalones', min: 1, max: 6, paso: 1, inicio: 3, decimales: 0, color: 'c-i' },
       { id: 'e', etiqueta: 'Entrante', min: 0, max: 4, paso: 1, inicio: 2, unidad: 'cm', decimales: 0, color: 'c-h' },
     ],
     dibujo: val => ({ datos: datosEnt(val), estado: {} }),
-    lectura: val => [P, ` = 32 + 2 · ${f(val.e)} = ${f(32 + 2 * val.e)} cm`],
+    lectura: val => [P, ` = ${2 * (WE + HE)} + 2 · ${f(val.e)} = ${f(2 * (WE + HE) + 2 * val.e)} cm`],
     // Retos: el perímetro se mide sobre el mismo contorno que se dibuja (largo de la poligonal, en cm).
     invitaciones: [
       { texto: 'Consigue el mayor perímetro posible.',
         logrado: val => Math.abs(perimEnt(val) - MAX_PERIM) < 1e-9,
         bien: 'Lo hizo el entrante, no los escalones. ¿Probaste con un solo escalón?' },
-      { texto: 'Haz que el perímetro mida exactamente 34 cm.',
-        logrado: val => Math.abs(perimEnt(val) - 34) < 1e-9,
+      { texto: 'Haz que el perímetro mida exactamente 42 cm.',
+        logrado: val => Math.abs(perimEnt(val) - 42) < 1e-9,
         bien: 'Las dos paredes del entrante suman 2 cm: 1 cm de fondo cada una.' },
       { texto: 'Iguala el perímetro al del rectángulo punteado que encierra la figura.',
         logrado: val => Math.abs(perimEnt(val) - largoCm(datosEnt(val).poligonos[0].puntos)) < 1e-9,
@@ -1888,11 +1903,11 @@
     ],
     arrastres: [
       { id: 'primer-escalon', etiqueta: 'punta del primer escalón', color: 'c-i',
-        donde: val => { const E = ESC(10, 6); return aFig(datosEnt(val), E.X(4 + 6 / val.n), E.Y(0)); },
-        mover: (pt, val) => { const E = ESC(10, 6), u = (aUnid(datosEnt(val), pt)[0] - E.x0) / E.k; return { n: 6 / Math.max(0.5, u - 4) }; } },
+        donde: val => { const E = ESC(WE, HE); return aFig(datosEnt(val), E.X(X1E + (WE - X1E) / val.n), E.Y(0)); },
+        mover: (pt, val) => { const E = ESC(WE, HE), u = (aUnid(datosEnt(val), pt)[0] - E.x0) / E.k; return { n: (WE - X1E) / Math.max(0.5, u - X1E) }; } },
       { id: 'fondo-entrante', etiqueta: 'fondo del entrante', color: 'c-h',
-        donde: val => { const E = ESC(10, 6); return aFig(datosEnt(val), E.X(2.75), E.Y(val.e)); },
-        mover: (pt, val) => { const E = ESC(10, 6); return { e: (aUnid(datosEnt(val), pt)[1] - E.y0) / E.k }; } },
+        donde: val => { const E = ESC(WE, HE); return aFig(datosEnt(val), E.X(WE * 0.275), E.Y(val.e)); },
+        mover: (pt, val) => { const E = ESC(WE, HE); return { e: (aUnid(datosEnt(val), pt)[1] - E.y0) / E.k }; } },
     ],
   };
   const MAX_PERIM = Math.max(...[1, 2, 3, 4, 5, 6].flatMap(n => [0, 1, 2, 3, 4].map(e => perimEnt({ n, e }))));
@@ -1909,13 +1924,13 @@
   const bordeArcos = val => datosArcos(val).poligonos.reduce((s, pg) => s + pg.puntos.slice(1).reduce((t, q, i) => t + Math.hypot(q[0] - pg.puntos[i][0], q[1] - pg.puntos[i][1]), 0), 0);
   const mesaArcos = {
     id: 'arcos-arriba-y-abajo', titulo: 'Arcos arriba y abajo', pieza: 'rm-plano',
-    consigna: 'Sobre un segmento de 12 cm hay arcos arriba y abajo. Cambia cuántos hay en cada lado y compara el borde.',
+    consigna: `Sobre un segmento de ${D0} cm hay arcos arriba y abajo. Cambia cuántos hay en cada lado y compara el borde.`,
     controles: [
-      { id: 'na', etiqueta: 'Arriba', min: 1, max: MAX_ARCOS, paso: 1, inicio: 1, decimales: 0, color: 'c-o' },
+      { id: 'na', etiqueta: 'Arriba', min: 1, max: MAX_ARCOS, paso: 1, inicio: 2, decimales: 0, color: 'c-o' },
       { id: 'nb', etiqueta: 'Abajo', min: 1, max: MAX_ARCOS, paso: 1, inicio: 3, decimales: 0, color: 'c-i' },
     ],
     dibujo: val => ({ datos: datosArcos(val), estado: {} }),
-    lectura: val => [`Arriba ${val.na}, abajo ${val.nb}: `, P, ` = 6π + 6π = 12π cm`],
+    lectura: val => [`Arriba ${val.na}, abajo ${val.nb}: `, P, ` = ${f(D0 / 2)}π + ${f(D0 / 2)}π = ${f(D0)}π cm`],
     // Retos: el borde se mide sumando el largo de los arcos dibujados (los mismos polígonos de la figura).
     invitaciones: [
       { texto: 'Pon el doble de arcos arriba que abajo.',

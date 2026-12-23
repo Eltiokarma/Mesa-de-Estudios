@@ -194,3 +194,73 @@ test('validador con calidad 2 simulada, 200 semillas: sin hallazgos', () => {
   const u = (cat.unidades || []).find(x => `razonamiento-matematico.${x.id}` === def.unidad || x.id === def.unidad);
   assert.deepEqual(Teoria.problemas(Object.assign({}, def, { calidad: 2 }), { temas: u.temas, semillas: 200 }), []);
 });
+
+// ---------- Auditoría del 23 dic 2026 ----------
+const inicioMesa = m => Object.fromEntries(m.controles.map(c => [c.id, c.inicio !== undefined ? c.inicio : c.opciones ? c.opciones[0].valor : c.min]));
+const estadosMesa = m => m.controles.reduce((acc, c) => acc.flatMap(v => (c.opciones ? c.opciones.map(o => o.valor)
+  : c.id === 't' ? [0] : Array.from({ length: Math.round((c.max - c.min) / c.paso) + 1 }, (_, k) => c.min + k * c.paso)).map(x => Object.assign({}, v, { [c.id]: x }))), [{}]);
+
+test('el laboratorio no adelanta ninguna Predice (regla 3)', () => {
+  const mesa = id => def.laboratorio.find(m => m.id === id);
+  // Idea 5: la huerta de 10 × 6 m con entrante de 2 m pide 36. Ningún estado de la mesa lee 36 ni dibuja una figura de 10 × 6.
+  assert.equal(correcta(idea('deslizar-lados').predice.opciones), '36 m');
+  for (const v of estadosMesa(mesa('escalera-con-entrante'))) assert.ok(!/= 36 cm/.test(plano(mesa('escalera-con-entrante').lectura(v))), JSON.stringify(v));
+  assert.ok(!/10 × 6/.test(mesa('escalera-con-entrante').consigna));
+  // Idea 6: el listón de 12 cm con un arco arriba y tres abajo pide 12π. Ningún estado de la mesa lee 12π.
+  assert.equal(correcta(idea('arcos-que-suman').predice.opciones), '12π cm');
+  for (const v of estadosMesa(mesa('arcos-arriba-y-abajo'))) {
+    assert.ok(!/12π/.test(plano(mesa('arcos-arriba-y-abajo').lectura(v))), JSON.stringify(v));
+    assert.ok(!/12π/.test(mesa('arcos-arriba-y-abajo').dibujo(v).datos.pie));
+  }
+  assert.ok(!/12 cm/.test(mesa('arcos-arriba-y-abajo').consigna));
+  // Idea 1: la reja del corral (cuadrado, dos diagonales y techo) no es la casa de la mesa: sin líneas sueltas, la casa
+  // no tiene sus impares en las dos esquinas de abajo.
+  const casa = mesa('lineas-sueltas').dibujo({ a1: 'a', b1: 'a', a2: 'a', b2: 'a' }).datos;
+  assert.notDeepEqual(casa.nodos.filter(n => n.color === 'o').map(n => n.id).sort(), ['c', 'd']);
+});
+
+test('el laboratorio: ningún reto está cumplido al abrir, todos se pueden cumplir y las medidas salen del dibujo', () => {
+  for (const m of def.laboratorio) {
+    const ini = inicioMesa(m), todos = estadosMesa(m);
+    m.invitaciones.forEach((inv, k) => {
+      assert.ok(!inv.logrado(ini, []), `${m.id} reto ${k + 1}: cumplido al abrir`);
+      assert.ok(!inv.logrado(ini, [ini]), `${m.id} reto ${k + 1}: cumplido con solo guardar el inicio`);
+      assert.ok(todos.some(x => inv.logrado(x, [])) || todos.some(x => todos.some(y => inv.logrado(y, [x, y]))), `${m.id} reto ${k + 1}: no se puede cumplir`);
+    });
+  }
+  // La escalera: el perímetro leído es el del contorno dibujado (12 × 8 cm: 40 + 2 · entrante), con cualquier número de escalones.
+  const esc = def.laboratorio.find(m => m.id === 'escalera-con-entrante');
+  for (const v of estadosMesa(esc)) {
+    const d = esc.dibujo(v).datos, caja = d.poligonos[0].puntos, k = (caja[1][0] - caja[0][0]) / 12, pts = d.poligonos[1].puntos;
+    const largo = pts.reduce((s, q, i) => { const w = pts[(i + 1) % pts.length]; return s + Math.hypot(w[0] - q[0], w[1] - q[1]); }, 0) / k;
+    assert.ok(Math.abs(largo - (40 + 2 * v.e)) < 1e-9, JSON.stringify(v));
+    assert.ok(plano(esc.lectura(v)).endsWith(`= ${40 + 2 * v.e} cm`), plano(esc.lectura(v)));
+  }
+});
+
+test('las fórmulas de «Datos» dicen qué es cada letra, y el texto del alumno no trae notas de trabajo', () => {
+  for (const i of def.ideas) for (let s = 1; s <= 40; s++) for (const p of [i.ahoraTu.generar(s), i.resuelve.generar(s)].concat(s === 1 ? i.ejemplos : [], s === 1 ? [i.predice] : [])) {
+    for (const d of p.datos || []) {
+      const t = plano(d);
+      if (/\bL\b/.test(t)) assert.ok(/líneas/.test(t), `${i.id}: «${t}» no dice qué es L`);
+      if (/2 · c\b/.test(t)) assert.ok(/lados comunes/.test(t), `${i.id}: «${t}» no dice qué es c`);
+      if (/2 · h\b/.test(t)) assert.ok(/entrantes/.test(t), `${i.id}: «${t}» no dice qué es h`);
+    }
+  }
+  const todo = JSON.stringify(def.ideas.map(i => [i.lee, i.predice, i.mira, i.regla, i.mundo, i.ejemplos]));
+  assert.ok(!/[Pp]or cotejar/.test(todo));
+  for (let s = 1; s <= 200; s++) for (const g of [idea('recorrido-minimo').ahoraTu.generar(s).pregunta, idea('recorrido-minimo').resuelve.generar(s).enunciado]) {
+    assert.ok(!/una barra que lo parten|barras que lo parte /.test(plano(g)), plano(g));
+  }
+});
+
+test('los motivos de las incorrectas dicen la cuenta que de verdad da ese número', () => {
+  const resuelto = (id, titulo) => idea(id).ejemplos.find(e => e.titulo === titulo).solucion.map(p => plano(p.texto)).join(' ');
+  // Ventana de 6 × 4 con cruz, de O a E: L = 30; repetir solo el palo horizontal (6 cm) da 36.
+  assert.match(resuelto('extremos-fijos', 'Desde el centro de la ventana'), /36 cm repite solo el palo horizontal/);
+  // Cinco ramas de 1 a 5 cm: L = 15; 17 = 15 + 2, la rama de 2 cm.
+  assert.match(resuelto('extremos-fijos', 'Cinco ramas'), /17 cm repite solo la rama de 2 cm/);
+  // Medio círculo de radio 5: 5π + 20 cuenta dos veces el diámetro de 10 cm.
+  const medio = idea('arcos-que-suman').ejemplos.find(e => /medio círculo de 5 cm de radio/.test(plano(e.enunciado)));
+  assert.match(medio.solucion.map(p => plano(p.texto)).join(' '), /5π \+ 20 cm cuenta el diámetro dos veces/);
+});
