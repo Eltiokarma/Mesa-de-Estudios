@@ -149,6 +149,13 @@ de afuera; la regla 5 con números en vez de letras.
 | «Ahora tú» repetía la pregunta del resuelto | Si el tipo tiene variantes y salió la misma del resuelto de esa semilla, toma otro caso hasta que pida otra cosa. Sin variantes (no cambia): subconjuntos, afirmaciones, inclusión y Carroll | «“Ahora tú” no pide lo mismo que “Así se resuelve”…» (200 semillas por idea) |
 | Hallazgo nuevo (medio): la forma «¿cuál de estos pares pertenece a A × B?» no salía nunca | Con tres distractores la correcta era siempre la más parecida a todas y el armado la descartaba; el tipo «pares» solo daba «cuántos pedidos». Ahora hay cinco candidatos, cada uno con el lugar que falla. `casos.json`: semilla 7 de pares pasa a «(3; 1)», recalculada a mano (A = {3; 6; 7}, B = {1; 3; 5; 9}). `papel.json` regenerado: sin cambios | `generador.test.js`: «pares: salen las dos formas…» |
 
+Además, en el resuelto de esa forma la pregunta ahora trae los tres pares entre los que se elige («…pertenece a A × B:
+(4; 1), (4; 5) o (5; 4)?»): en «Así se resuelve» no hay alternativas a la vista y la pregunta sola no se podía contestar.
+
+Oscuro en celular: se abrieron los ocho momentos de pertenencia, conteo, tres conjuntos y cartesiano (los de potencia y
+operaciones ya estaban vistos). Nada ilegible ni encimado; los rótulos del diagrama, la tabla y los nuevos «En el mundo»
+se leen.
+
 **`tres-conjuntos` en la app (v336), comprobado con un caso guardado.** En el Perfil, «Tu colección» lo lista con su
 botón «Abrir ›». El botón lleva al laboratorio de Conjuntos, que abre la primera mesa («Conjuntos en el espacio»): el caso
 no se carga ni aparece en «Tus casos de esta mesa», y Luma dice «Tu caso “Mi caso de tres” está como lo dejaste», que no
