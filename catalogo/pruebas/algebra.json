@@ -535,7 +535,19 @@
     "TAL-DOBLE-suma-en-vez-de-multiplicar": {
       "respaldo": "hipotesis",
       "describe": "Suma dos casos por elemento (2n) en vez de multiplicarlos (2 elevado a n)"
-    }
+    },
+    "TFI-INV-DIRECTA-calcula-f": {"respaldo": "hipotesis", "describe": "Para hallar f⁻¹(q) reemplaza q en la fórmula de f: calcula f(q)"},
+    "TFI-INV-MULTIPLICA-multiplica-en-vez-de-dividir": {"respaldo": "hipotesis", "describe": "Deshace la resta pero vuelve a multiplicar por la pendiente en lugar de dividir"},
+    "TFI-INV-RECIPROCO-calcula-1-entre-f": {"respaldo": "parcial", "describe": "Lee el −1 de f⁻¹ como exponente y calcula 1/f(q) (docs/investigacion/etapa20/algebra.tipos-de-funciones-e-inversa.md, por verificar en el original)"},
+    "TFI-EXT-BORDE-evalua-solo-el-borde": {"respaldo": "hipotesis", "describe": "Busca el mínimo solo en los bordes del intervalo y no mira el vértice que está adentro"},
+    "TFI-VERT-ENTRADA-da-la-x-del-vertice": {"respaldo": "hipotesis", "describe": "Halla el vértice y responde su entrada x en lugar de la salida f(x)"},
+    "TFI-MIN-MAX-da-el-maximo": {"respaldo": "hipotesis", "describe": "Responde el mayor valor de la función en el intervalo cuando se pide el menor"},
+    "SYS-SN-ES-AN-da-la-suma": {"respaldo": "hipotesis", "describe": "Responde Sₙ, la suma de los n primeros, cuando se pide el término aₙ"},
+    "SYS-RESTA-SIGUIENTE-da-el-termino-siguiente": {"respaldo": "hipotesis", "describe": "Resta Sₙ₊₁ − Sₙ, que es el término n + 1, en vez de Sₙ − Sₙ₋₁"},
+    "SYS-POT-da-la-potencia-sola": {"respaldo": "hipotesis", "describe": "De Sₙ = bⁿ − 1 toma solo la potencia bⁿ⁻¹ y olvida restar las dos sumas"},
+    "SYS-LIM-INV-divide-al-reves": {"respaldo": "hipotesis", "describe": "Divide el coeficiente de abajo entre el de arriba: da el límite invertido"},
+    "SYS-LIM-N1-reemplaza-n-por-1": {"respaldo": "hipotesis", "describe": "Reemplaza n = 1 y responde el primer término en vez del límite"},
+    "SYS-LIM-CERO-todo-se-va-a-cero": {"respaldo": "hipotesis", "describe": "Cree que todo cociente con n arriba y abajo se acerca a 0"}
   },
   "pares": [
     {
@@ -3694,6 +3706,288 @@
             "texto": "7",
             "valor": 7,
             "error": "LGC-SUB-sin-el-vacio"
+          }
+        ]
+      }
+    },
+    {
+      "par": "tfi-01",
+      "plantilla": "tipos-funciones-practica",
+      "unidad": "algebra.tipos-de-funciones-e-inversa",
+      "mide": "Valor de la inversa: f⁻¹(q) es la entrada que da q, no f(q) ni 1/f(q) (UNI y San Marcos, función inversa)",
+      "A": {
+        "enunciado": "Si f(x) = 3x − 5, ¿qué número es f⁻¹(16)?",
+        "datos": {
+          "q": 16,
+          "modelo": {
+            "m": 3,
+            "b": -5
+          }
+        },
+        "opciones": [
+          {
+            "texto": "43",
+            "valor": 43,
+            "error": "TFI-INV-DIRECTA-calcula-f"
+          },
+          {
+            "texto": "7",
+            "valor": 7,
+            "correcta": true
+          },
+          {
+            "texto": "63",
+            "valor": 63,
+            "error": "TFI-INV-MULTIPLICA-multiplica-en-vez-de-dividir"
+          },
+          {
+            "texto": "1/43",
+            "valor": 0.023255813953488372,
+            "error": "TFI-INV-RECIPROCO-calcula-1-entre-f"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Si f(x) = 6x − 5, ¿qué número es f⁻¹(19)?",
+        "datos": {
+          "q": 19,
+          "modelo": {
+            "m": 6,
+            "b": -5
+          }
+        },
+        "opciones": [
+          {
+            "texto": "1/109",
+            "valor": 0.009174311926605505,
+            "error": "TFI-INV-RECIPROCO-calcula-1-entre-f"
+          },
+          {
+            "texto": "144",
+            "valor": 144,
+            "error": "TFI-INV-MULTIPLICA-multiplica-en-vez-de-dividir"
+          },
+          {
+            "texto": "109",
+            "valor": 109,
+            "error": "TFI-INV-DIRECTA-calcula-f"
+          },
+          {
+            "texto": "4",
+            "valor": 4,
+            "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "tfi-02",
+      "plantilla": "tipos-funciones-practica",
+      "unidad": "algebra.tipos-de-funciones-e-inversa",
+      "mide": "Mínimo de una cuadrática en un intervalo cerrado: el vértice cuenta si está adentro (UNI, funciones monótonas y acotadas)",
+      "A": {
+        "enunciado": "¿Cuál es el valor mínimo de f(x) = x² − 4x + 7 en el intervalo [0; 5]?",
+        "datos": {
+          "modelo": {
+            "B": -4,
+            "C": 7,
+            "a": 0,
+            "b": 5
+          }
+        },
+        "opciones": [
+          {
+            "texto": "7",
+            "valor": 7,
+            "error": "TFI-EXT-BORDE-evalua-solo-el-borde"
+          },
+          {
+            "texto": "2",
+            "valor": 2,
+            "error": "TFI-VERT-ENTRADA-da-la-x-del-vertice"
+          },
+          {
+            "texto": "3",
+            "valor": 3,
+            "correcta": true
+          },
+          {
+            "texto": "12",
+            "valor": 12,
+            "error": "TFI-MIN-MAX-da-el-maximo"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "¿Cuál es el valor mínimo de f(x) = x² − 6x + 13 en el intervalo [0; 7]?",
+        "datos": {
+          "modelo": {
+            "B": -6,
+            "C": 13,
+            "a": 0,
+            "b": 7
+          }
+        },
+        "opciones": [
+          {
+            "texto": "4",
+            "valor": 4,
+            "correcta": true
+          },
+          {
+            "texto": "20",
+            "valor": 20,
+            "error": "TFI-MIN-MAX-da-el-maximo"
+          },
+          {
+            "texto": "13",
+            "valor": 13,
+            "error": "TFI-EXT-BORDE-evalua-solo-el-borde"
+          },
+          {
+            "texto": "3",
+            "valor": 3,
+            "error": "TFI-VERT-ENTRADA-da-la-x-del-vertice"
+          }
+        ]
+      }
+    },
+    {
+      "par": "sys-01",
+      "plantilla": "sucesiones-practica",
+      "unidad": "algebra.sucesiones-y-series",
+      "mide": "Término desde la suma parcial: aₙ = Sₙ − Sₙ₋₁, no Sₙ ni el término siguiente (UNI, sucesiones y series)",
+      "A": {
+        "enunciado": "La suma de los n primeros términos de una sucesión es Sₙ = 3ⁿ − 1. ¿Cuánto vale a₅?",
+        "datos": {
+          "modelo": {
+            "b": 3,
+            "m": 5
+          }
+        },
+        "opciones": [
+          {
+            "texto": "242",
+            "valor": 242,
+            "error": "SYS-SN-ES-AN-da-la-suma"
+          },
+          {
+            "texto": "162",
+            "valor": 162,
+            "correcta": true
+          },
+          {
+            "texto": "486",
+            "valor": 486,
+            "error": "SYS-RESTA-SIGUIENTE-da-el-termino-siguiente"
+          },
+          {
+            "texto": "81",
+            "valor": 81,
+            "error": "SYS-POT-da-la-potencia-sola"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "La suma de los n primeros términos de una sucesión es Sₙ = 4ⁿ − 1. ¿Cuánto vale a₄?",
+        "datos": {
+          "modelo": {
+            "b": 4,
+            "m": 4
+          }
+        },
+        "opciones": [
+          {
+            "texto": "64",
+            "valor": 64,
+            "error": "SYS-POT-da-la-potencia-sola"
+          },
+          {
+            "texto": "768",
+            "valor": 768,
+            "error": "SYS-RESTA-SIGUIENTE-da-el-termino-siguiente"
+          },
+          {
+            "texto": "192",
+            "valor": 192,
+            "correcta": true
+          },
+          {
+            "texto": "255",
+            "valor": 255,
+            "error": "SYS-SN-ES-AN-da-la-suma"
+          }
+        ]
+      }
+    },
+    {
+      "par": "sys-02",
+      "plantilla": "sucesiones-practica",
+      "unidad": "algebra.sucesiones-y-series",
+      "mide": "Límite de un cociente de polinomios del mismo grado: el cociente de los coeficientes principales (UNI, límite de sucesiones)",
+      "A": {
+        "enunciado": "¿A qué número se acerca aₙ = (6n² + 1)/(4n² − 3n) cuando n crece sin tope?",
+        "datos": {
+          "modelo": {
+            "a": 6,
+            "b": 1,
+            "c": 4,
+            "e": -3
+          }
+        },
+        "opciones": [
+          {
+            "texto": "2/3",
+            "valor": 0.6666666666666666,
+            "error": "SYS-LIM-INV-divide-al-reves"
+          },
+          {
+            "texto": "3/2",
+            "valor": 1.5,
+            "correcta": true
+          },
+          {
+            "texto": "7",
+            "valor": 7,
+            "error": "SYS-LIM-N1-reemplaza-n-por-1"
+          },
+          {
+            "texto": "0",
+            "valor": 0,
+            "error": "SYS-LIM-CERO-todo-se-va-a-cero"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "¿A qué número se acerca aₙ = (10n² + 3)/(4n² − n) cuando n crece sin tope?",
+        "datos": {
+          "modelo": {
+            "a": 10,
+            "b": 3,
+            "c": 4,
+            "e": -1
+          }
+        },
+        "opciones": [
+          {
+            "texto": "0",
+            "valor": 0,
+            "error": "SYS-LIM-CERO-todo-se-va-a-cero"
+          },
+          {
+            "texto": "13/3",
+            "valor": 4.333333333333333,
+            "error": "SYS-LIM-N1-reemplaza-n-por-1"
+          },
+          {
+            "texto": "5/2",
+            "valor": 2.5,
+            "correcta": true
+          },
+          {
+            "texto": "2/5",
+            "valor": 0.4,
+            "error": "SYS-LIM-INV-divide-al-reves"
           }
         ]
       }

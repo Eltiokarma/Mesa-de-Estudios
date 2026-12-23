@@ -144,6 +144,25 @@
     // allá: queda guardado sin mostrarse.
     if (mesaRetirada(est, { marca: 'mesaClaveTD', unidad: 'razonamiento-verbal.textos-discontinuos', de: 'clave', a: 'eje-libre',
       valores: v => ({ min: +v.min || 0, j: 88 }), retos: { 0: 0, 1: 4 } })) cambio = true;
+    // Etapa 19 (23 dic): Lectura en inglés se rehizo (docs/etapa19/propuesta-verbal-ingles.md). Salen dos mesas. «Palabras
+    // que engañan» (`palabras`) pasa a la mesa de la idea 1 (`palabras-que-enganan`), con otro aviso: «Actually» (a) e
+    // «library» (b) siguen ahí; las demás palabras no, y quedan en «library». Sus retos no pasaron: se quedan guardados
+    // sin mostrarse. «Stated or not stated» (`stated`) pasa a `stated-or-not` con los mismos controles y los mismos
+    // cuatro retos, en el mismo orden.
+    if (mesaRetirada(est, { marca: 'mesaPalabrasLEI', unidad: 'razonamiento-verbal.lectura-en-ingles', de: 'palabras', a: 'palabras-que-enganan',
+      valores: v => ({ k: v.k === 'a' ? 2 : 1, s: 'par' }) })) cambio = true;
+    if (mesaRetirada(est, { marca: 'mesaStatedLEI', unidad: 'razonamiento-verbal.lectura-en-ingles', de: 'stated', a: 'stated-or-not',
+      valores: v => ({ k: ['stated', 'false', 'notstated'].includes(v.k) ? v.k : 'stated', f: ['o1', 'o2', 'o3'].includes(v.f) ? v.f : 'o3' }),
+      retos: { 0: 0, 1: 1, 2: 2, 3: 3 } })) cambio = true;
+    // Etapa 19 (23 dic): Textos filosóficos y científicos se rehizo (docs/etapa19/propuesta-verbal-filosoficos.md). Salen
+    // dos mesas. «El informe» (`informe`) pasa a «Las lombrices del biohuerto» (`cuaderno`): la oración de la hipótesis
+    // (k 3) pasa a la que propone (k 4) y las demás, a la 1; su reto de la hipótesis es el reto 1 de la mesa nueva, y los
+    // otros se quedan guardados sin mostrarse. «El texto de la amistad» (`amistad`) pasa a «¿Quién es un amigo?» (`amigo`),
+    // que juega con casos y no con oraciones: sus casos empiezan en el caso 1, y sus retos no pasan.
+    if (mesaRetirada(est, { marca: 'mesaInformeTFC', unidad: 'razonamiento-verbal.textos-filosoficos-y-cientificos', de: 'informe', a: 'cuaderno',
+      valores: v => ({ k: +v.k === 3 ? 4 : 1 }), retos: { 0: 1 } })) cambio = true;
+    if (mesaRetirada(est, { marca: 'mesaAmistadTFC', unidad: 'razonamiento-verbal.textos-filosoficos-y-cientificos', de: 'amistad', a: 'amigo',
+      valores: () => ({ k: 1 }) })) cambio = true;
     return cambio;
   }
   const REHECHAS_E6 = [
@@ -609,6 +628,25 @@
     // la nueva le queda por hacer.
     { u: 'aritmetica.logica-proposicional', p: 'prediccionLP', e: 'estudiadaLP',
       cambian: ['conectivos', 'condicional', 'tautologia', 'de-morgan', 'cuantificadores'], antes: ['conectivos', 'condicional', 'tautologia', 'de-morgan', 'cuantificadores'] },
+    // Etapa 19 (23 dic): Lectura en inglés conservó palabras-que-enganan, main-idea y stated-or-not, los tres con otra
+    // Predice, y sumó palabras-pequenas e infer (docs/etapa19/propuesta-verbal-ingles.md, decisión 1). Quien terminó las
+    // tres de antes conserva «Ya la estudié»; las nuevas le quedan por hacer.
+    { u: 'razonamiento-verbal.lectura-en-ingles', p: 'prediccionLEI', e: 'estudiadaLEI',
+      cambian: ['palabras-que-enganan', 'main-idea', 'stated-or-not'], antes: ['palabras-que-enganan', 'main-idea', 'stated-or-not'] },
+    // Etapa 19 (23 dic): Textos filosóficos y científicos conservó texto-cientifico y texto-filosofico, los dos con otra
+    // Predice, y sumó metodo y contraejemplo (docs/etapa19/propuesta-verbal-filosoficos.md, decisión 1). Quien terminó
+    // las dos de antes conserva «Ya la estudié»; las nuevas le quedan por hacer.
+    { u: 'razonamiento-verbal.textos-filosoficos-y-cientificos', p: 'prediccionTFC', e: 'estudiadaTFC',
+      cambian: ['texto-cientifico', 'texto-filosofico'], antes: ['texto-cientifico', 'texto-filosofico'] },
+    // Etapa 19 (23 dic): Sucesiones y series (Álgebra) conservó progresiones, limite, recurrencia y telescopica con otra
+    // Predice y serie-geometrica con la misma; salió gauss y entró suma-parcial (docs/etapa19/propuesta-algebra-sucesiones.md,
+    // decisión 3). Quien terminó las seis de antes conserva «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'algebra.sucesiones-y-series', p: 'prediccionSYS', e: 'estudiadaSYS',
+      cambian: ['progresiones', 'limite', 'recurrencia', 'telescopica'], antes: ['progresiones', 'limite', 'recurrencia', 'gauss', 'telescopica', 'serie-geometrica'] },
+    // Etapa 19 (23 dic): Tipos de funciones e inversa (Álgebra) conservó sus cinco ids, los cinco con otra Predice
+    // (docs/etapa19/propuesta-algebra-funciones-inversa.md). Quien terminó las cinco conserva «Ya la estudié».
+    { u: 'algebra.tipos-de-funciones-e-inversa', p: 'prediccionTFI', e: 'estudiadaTFI',
+      cambian: ['paridad', 'monotona', 'inyectiva', 'inversa', 'modelacion'], antes: ['paridad', 'monotona', 'inyectiva', 'inversa', 'modelacion'] },
   ];
   // Borra, una sola vez (su marca), las predicciones guardadas sin huella de las ideas que se rehicieron con otra
   // predicción y conservaron su id. Las que traen huella (prediccionDe) las revisa la app al abrir la idea.

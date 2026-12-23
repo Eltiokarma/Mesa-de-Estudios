@@ -1996,3 +1996,171 @@ test('migrar: los casos de «El gráfico de la cooperativa» pasan a «El eje li
   assert.equal(mesa.invitaciones[0].logrado({ min: 80, j: 88 }), true);
   assert.equal(mesa.invitaciones[4].logrado({ min: 60, j: 88 }), true);
 });
+
+// 23 dic (etapa 19): Lectura en inglés, rehecha con tres ids que conservan su id con otra Predice; sumó palabras-pequenas
+// e infer. Salen las mesas `palabras` y `stated`: sus casos se mudan (docs/etapa19/propuesta-verbal-ingles.md).
+test('Etapa 19, Lectura en inglés rehecha: predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las tres', () => {
+  const U = 'razonamiento-verbal.lectura-en-ingles';
+  const IDS = ['palabras-que-enganan', 'main-idea', 'stated-or-not'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-15' }, teoria: { [U]: { ideas: Object.fromEntries(IDS.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  est.teoria[U].ideas['stated-or-not'].prediccionDe = 'h1';
+  A.migrar(est);
+  assert.equal(est.prediccionLEI, 1);
+  assert.equal(est.estudiadaLEI, 1);
+  assert.equal(est.teoria[U].ideas['palabras-que-enganan'].prediccion, undefined, 'otra Predice: se vuelve a preguntar');
+  assert.equal(est.teoria[U].ideas['main-idea'].prediccion, undefined, 'otra Predice: se vuelve a preguntar');
+  assert.equal(est.teoria[U].ideas['main-idea'].hecha, true, 'la idea sigue hecha');
+  assert.equal(est.teoria[U].ideas['stated-or-not'].prediccion, 'c', 'con huella: la revisa la app');
+  assert.equal(est.marcadas[U], '2026-11-15', 'terminó las tres de antes: conserva «Ya la estudié»');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { 'main-idea': { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las tres: le quedan por hacer');
+});
+
+test('migrar: los casos de «Palabras que engañan» y de «Stated or not stated» pasan a las mesas de las ideas 1 y 4', () => {
+  const U = 'razonamiento-verbal.lectura-en-ingles';
+  const est = { teoria: { [U]: { lab: { mesa: 'stated', logradas: { stated: [0, 2], palabras: [1] }, ayudas: { stated: { 3: 1 }, palabras: { 0: 1 } } } } },
+    coleccion: [
+      { id: 'a', unidad: U, mesa: 'palabras', valores: { k: 'a' } },
+      { id: 'b', unidad: U, mesa: 'palabras', valores: { k: 'f' } },
+      { id: 'c', unidad: U, mesa: 'stated', valores: { k: 'false', f: 'o1' } },
+      { id: 'd', unidad: U, mesa: 'cuantificadores', valores: { t: 'all', a: 'some' } },
+    ] };
+  A.migrar(est);
+  assert.deepEqual(est.coleccion.map(c => [c.mesa, c.valores]), [
+    ['palabras-que-enganan', { k: 2, s: 'par' }],
+    ['palabras-que-enganan', { k: 1, s: 'par' }],
+    ['stated-or-not', { k: 'false', f: 'o1' }],
+    ['cuantificadores', { t: 'all', a: 'some' }],
+  ]);
+  const lab = est.teoria[U].lab;
+  assert.equal(lab.mesa, 'stated-or-not');
+  assert.deepEqual(lab.logradas['stated-or-not'], [0, 2]);
+  assert.deepEqual(lab.ayudas['stated-or-not'], { 3: 1 });
+  assert.equal(lab.logradas['palabras-que-enganan'], undefined, 'los retos de «palabras» no pasaron');
+  assert.equal(est.mesaPalabrasLEI, 1); assert.equal(est.mesaStatedLEI, 1);
+  // Lo que cumplía el reto viejo cumple el nuevo: se comprueba con la mesa de verdad.
+  const def = require('../contenido/teoria/razonamiento-verbal/lectura-en-ingles.js');
+  const mesa = def.laboratorio.find(m => m.id === 'stated-or-not');
+  assert.equal(mesa.invitaciones[0].logrado({ k: 'false', f: 'o1' }), true);
+  assert.equal(mesa.invitaciones[1].logrado({ k: 'stated', f: 'o2' }), true);
+  assert.equal(mesa.invitaciones[2].logrado({ k: 'notstated', f: 'o3' }), true);
+  assert.equal(mesa.invitaciones[3].logrado({ k: 'false', f: 'o1' }, [{ k: 'notstated', f: 'o2' }]), true);
+  // Los valores mudados son valores que la mesa nueva tiene.
+  const nueva = def.laboratorio.find(m => m.id === 'palabras-que-enganan');
+  for (const c of est.coleccion.filter(x => x.mesa === 'palabras-que-enganan')) for (const ctl of nueva.controles) assert.ok(ctl.opciones.some(o => o.valor === c.valores[ctl.id]), ctl.id);
+  // Nada que mudar: no se marca.
+  const vacio = { teoria: {}, coleccion: [] };
+  A.migrar(vacio);
+  assert.equal(vacio.mesaPalabrasLEI, undefined);
+});
+
+// 23 dic (etapa 19): Textos filosóficos y científicos, rehecha con dos ids que conservan su id con otra Predice; sumó
+// metodo y contraejemplo. Salen las mesas `informe` y `amistad`: sus casos se mudan (docs/etapa19/propuesta-verbal-filosoficos.md).
+test('Etapa 19, Textos filosóficos y científicos rehecha: predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las dos', () => {
+  const U = 'razonamiento-verbal.textos-filosoficos-y-cientificos';
+  const IDS = ['texto-cientifico', 'texto-filosofico'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-20' }, teoria: { [U]: { ideas: Object.fromEntries(IDS.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  est.teoria[U].ideas['texto-filosofico'].prediccionDe = 'h1';
+  A.migrar(est);
+  assert.equal(est.prediccionTFC, 1);
+  assert.equal(est.estudiadaTFC, 1);
+  assert.equal(est.teoria[U].ideas['texto-cientifico'].prediccion, undefined, 'otra Predice: se vuelve a preguntar');
+  assert.equal(est.teoria[U].ideas['texto-cientifico'].hecha, true, 'la idea sigue hecha');
+  assert.equal(est.teoria[U].ideas['texto-filosofico'].prediccion, 'c', 'con huella: la revisa la app');
+  assert.equal(est.marcadas[U], '2026-11-20', 'terminó las dos de antes: conserva «Ya la estudié»');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { 'texto-cientifico': { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las dos: le quedan por hacer');
+});
+
+test('migrar: los casos de «El informe» y de «El texto de la amistad» pasan a las mesas de las ideas 1 y 3', () => {
+  const U = 'razonamiento-verbal.textos-filosoficos-y-cientificos';
+  const est = { teoria: { [U]: { lab: { mesa: 'informe', logradas: { informe: [0, 3], amistad: [1] }, ayudas: { informe: { 0: 1, 2: 1 } } } } },
+    coleccion: [
+      { id: 'a', unidad: U, mesa: 'informe', valores: { k: 3 } },
+      { id: 'b', unidad: U, mesa: 'informe', valores: { k: 2 } },
+      { id: 'c', unidad: U, mesa: 'amistad', valores: { k: 5 } },
+      { id: 'd', unidad: U, mesa: 'cuanto-dice', valores: { metodo: 'no', verbo: 'causa', alcance: 'todos' } },
+    ] };
+  A.migrar(est);
+  assert.deepEqual(est.coleccion.map(c => [c.mesa, c.valores]), [
+    ['cuaderno', { k: 4 }],
+    ['cuaderno', { k: 1 }],
+    ['amigo', { k: 1 }],
+    ['cuanto-dice', { metodo: 'no', verbo: 'causa', alcance: 'todos' }],
+  ]);
+  const lab = est.teoria[U].lab;
+  assert.equal(lab.mesa, 'cuaderno');
+  assert.deepEqual(lab.logradas.cuaderno, [1]);
+  assert.deepEqual(lab.ayudas.cuaderno, { 1: 1 });
+  assert.equal(lab.logradas.amigo, undefined, 'los retos de «amistad» no pasaron');
+  assert.equal(est.mesaInformeTFC, 1); assert.equal(est.mesaAmistadTFC, 1);
+  // Lo que cumplía el reto viejo cumple el nuevo, y los valores mudados son valores de las mesas nuevas.
+  const def = require('../contenido/teoria/razonamiento-verbal/textos-filosoficos-y-cientificos.js');
+  const cuaderno = def.laboratorio.find(m => m.id === 'cuaderno');
+  assert.equal(cuaderno.invitaciones[1].logrado({ k: 4 }), true);
+  for (const c of est.coleccion.filter(x => x.mesa !== 'cuanto-dice')) {
+    const m = def.laboratorio.find(x => x.id === c.mesa);
+    for (const ctl of m.controles) assert.ok(ctl.opciones.some(o => o.valor === c.valores[ctl.id]), `${c.mesa} ${ctl.id}`);
+  }
+  // «cuanto-dice» conserva su id y sus controles: lo guardado sigue valiendo.
+  const cuanto = def.laboratorio.find(m => m.id === 'cuanto-dice');
+  for (const ctl of cuanto.controles) assert.ok(ctl.opciones.some(o => o.valor === est.coleccion[3].valores[ctl.id]), ctl.id);
+  // Nada que mudar: no se marca.
+  const vacio = { teoria: {}, coleccion: [] };
+  A.migrar(vacio);
+  assert.equal(vacio.mesaInformeTFC, undefined);
+});
+
+// 23 dic (etapa 19): Sucesiones y series (Álgebra), rehecha: cuatro ids con otra Predice, serie-geometrica con la misma,
+// sale gauss y entra suma-parcial (docs/etapa19/propuesta-algebra-sucesiones.md).
+test('Etapa 19, Sucesiones y series (Álgebra) rehecha: predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las seis de antes', () => {
+  const U = 'algebra.sucesiones-y-series';
+  const IDS = ['progresiones', 'limite', 'recurrencia', 'gauss', 'telescopica', 'serie-geometrica'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-21' }, teoria: { [U]: { ideas: Object.fromEntries(IDS.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  est.teoria[U].ideas.telescopica.prediccionDe = 'h1';
+  A.migrar(est);
+  assert.equal(est.prediccionSYS, 1);
+  assert.equal(est.estudiadaSYS, 1);
+  assert.equal(est.teoria[U].ideas.progresiones.prediccion, undefined, 'otra Predice: se vuelve a preguntar');
+  assert.equal(est.teoria[U].ideas.limite.prediccion, undefined);
+  assert.equal(est.teoria[U].ideas.recurrencia.prediccion, undefined);
+  assert.equal(est.teoria[U].ideas['serie-geometrica'].prediccion, 'c', 'la misma Predice: se conserva');
+  assert.equal(est.teoria[U].ideas.telescopica.prediccion, 'c', 'con huella: la revisa la app');
+  assert.equal(est.teoria[U].ideas.limite.hecha, true, 'la idea sigue hecha');
+  assert.equal(est.marcadas[U], '2026-11-21', 'terminó las seis de antes: conserva «Ya la estudié»');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { progresiones: { hecha: true }, limite: { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las seis: no se le marca');
+  // Las ideas de «cambian» y la que se conserva existen en la unidad nueva; gauss ya no.
+  const def = require('../contenido/teoria/algebra/sucesiones-y-series.js');
+  const ids = def.ideas.map(i => i.id);
+  for (const i of ['progresiones', 'limite', 'recurrencia', 'telescopica', 'serie-geometrica']) assert.ok(ids.includes(i), i);
+  assert.ok(!ids.includes('gauss'));
+});
+
+// 23 dic (etapa 19): Tipos de funciones e inversa, rehecha con sus cinco ids y otra Predice en cada uno.
+test('Etapa 19, Tipos de funciones e inversa rehecha: predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las cinco', () => {
+  const U = 'algebra.tipos-de-funciones-e-inversa';
+  const IDS = ['paridad', 'monotona', 'inyectiva', 'inversa', 'modelacion'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-12-01' }, teoria: { [U]: { ideas: Object.fromEntries(IDS.map(i => [i, { hecha: true, prediccion: 'b' }])) } } };
+  est.teoria[U].ideas.modelacion.prediccionDe = 'h1';
+  A.migrar(est);
+  assert.equal(est.prediccionTFI, 1);
+  assert.equal(est.estudiadaTFI, 1);
+  assert.equal(est.teoria[U].ideas.paridad.prediccion, undefined, 'paridad: otra Predice, se vuelve a preguntar');
+  assert.equal(est.teoria[U].ideas.inversa.prediccion, undefined, 'inversa: otra Predice, se vuelve a preguntar');
+  assert.equal(est.teoria[U].ideas.monotona.hecha, true, 'la idea sigue hecha');
+  assert.equal(est.teoria[U].ideas.modelacion.prediccion, 'b', 'con huella: la revisa la app');
+  assert.equal(est.marcadas[U], '2026-12-01', 'terminó las cinco: conserva «Ya la estudié»');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { paridad: { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las cinco: no se le marca');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  const def = require('../contenido/teoria/algebra/tipos-de-funciones-e-inversa.js');
+  assert.deepEqual(def.ideas.map(i => i.id), IDS);
+});
