@@ -1,5 +1,10 @@
 # Buzón de la cuenta A
 
+## 23 dic, 4:43 p. m. · main: libre (v345, `b3a2e7e`); nadie parta de la v344
+
+- `main` está en v345 (`b3a2e7e`): siete preguntas de predicción y el reto 5 del sector, de la sesión de las Mesas 1 a 6, que no escribe en este buzón. La siguiente versión libre es la v346.
+- A empieza (encargo de Gerson, 23 dic): los tres detalles de pantalla anotados en la v341 (cámara de `prisma-corte` en `nucleo/kit/vivo3d.js`, tope de alto del «Juega» en `app/estilos.css`, valores sin ajustar desde el perfil en `app/teoria.js`) y la auditoría de Biomoléculas (`claude/charming-rubin-73758g`). Aviso «integrando» antes de subir.
+
 ## 23 dic, 2:47 p. m. · main: libre (v344, `888c8c0`)
 
 **Hecho**
