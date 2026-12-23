@@ -312,3 +312,14 @@ test('lector en frío: la regla de rumbos cubre los cuatro casos de «Ahora tú�
 test('lector en frío: cada «Vale si» empieza por una condición, no por un consejo', () => {
   for (const i of def.ideas) assert.ok(!/^(Para |Lo mismo|Con dos ángulos)/.test(i.regla.condicion), `${i.id}: «${i.regla.condicion}»`);
 });
+
+test('lector en frío: con la altura dentro de la base, la medida de la base va en una cota (la H no la tapa)', () => {
+  const q = idea('que-ley');
+  for (const [donde, d] of [['Predice', q.predice.dibujo.datos], ['Mira', q.mira.datos], ['resuelve', q.resuelve.generar(0).dibujo.datos]]) {
+    const base = d.lados[0];
+    assert.ok(!base.texto, `${donde}: la base lleva «${base.texto}» pegado, bajo la H`);
+    assert.ok(d.cotas.some(c => c.de === base.de && c.a === base.a && c.texto && c.lado === 1), `${donde}: falta la cota de la base`);
+  }
+  // Las cotas de Mira (que-ley y proyecciones) van por debajo: arriba tapaban los ángulos.
+  for (const id of ['que-ley', 'proyecciones-tangentes']) assert.ok(idea(id).mira.datos.cotas.every(c => c.lado === 1), id);
+});

@@ -708,8 +708,14 @@
       if (Hx > base + 1e-9) lados.push({ de: Q, a: H, horizontal: true, paso: pa });
       angulos.push({ en: H, de: Hx < base / 2 ? Q : P, a: R, paso: pa });
     }
-    const extra = o.extra || {};
-    return { puntos: puntos.concat(extra.puntos || []), lados: lados.concat(extra.lados || []), angulos: angulos.concat(extra.angulos || []), cotas: extra.cotas || [] };
+    const extra = o.extra || {}, cotas = (extra.cotas || []).slice();
+    // Con la altura dentro de la base, la medida de la base va en una cota por debajo: pegada al lado, la letra H la tapaba
+    // y parecía medir solo un tramo (lector en frío, etapa 18).
+    if (o.altura && xy[R][0] > 1e-9 && xy[R][0] < base - 1e-9 && lados[0].texto !== undefined && lados[0].texto !== '') {
+      cotas.push({ de: P, a: Q, texto: lados[0].texto, color: lados[0].color, lado: 1, dist: o.altura.cota || 30, paso: lados[0].paso });
+      lados[0] = Object.assign({}, lados[0], { texto: undefined });
+    }
+    return { puntos: puntos.concat(extra.puntos || []), lados: lados.concat(extra.lados || []), angulos: angulos.concat(extra.angulos || []), cotas };
   }
   const fig = (o, estado = {}) => ({ pieza: TRI, datos: tri(o), estado });
   // Las coordenadas del vértice de arriba (para las manijas del juego y los puntos extra).
@@ -1720,8 +1726,8 @@
     },
     mira: {
       pieza: TRI,
-      datos: tri({ v: ['B', 'C', 'A'], g: [53, 45], rot: { B: '53°', C: '45°', a: '14 cm' }, altura: { pie: 'H', texto: 'h', paso: 1 },
-        extra: { cotas: [{ de: 'B', a: 'H', texto: '3h/4', lado: -1, dist: 18, paso: 2 }, { de: 'H', a: 'C', texto: 'h', lado: -1, dist: 18, paso: 2 }] } }),
+      datos: tri({ v: ['B', 'C', 'A'], g: [53, 45], rot: { B: '53°', C: '45°', a: '14 cm' }, altura: { pie: 'H', texto: 'h', paso: 1, cota: 58 },
+        extra: { cotas: [{ de: 'B', a: 'H', texto: '3h/4', lado: 1, dist: 30, paso: 2 }, { de: 'H', a: 'C', texto: 'h', lado: 1, dist: 30, paso: 2 }] } }),
       voz: 'Primero se miran los datos; después se elige.',
       pasos: [
         { estado: { paso: 0 }, texto: ['Se conoce BC y los ángulos de sus dos extremos. Para la altura no hay pareja completa, y 53° y 45° son notables.'], ecuacion: junto([BB, ' = 53°', SEP, CC, ' = 45°', SEP, 'BC = 14 cm']) },
@@ -1751,10 +1757,10 @@
   // · Debe verse: que la suma con signo siempre da c.
   function juegoLP(v) {
     const B0 = 6, [x, y] = cima(v.A, v.B, B0), a = Math.hypot(B0 - x, y), b = Math.hypot(x, y);
-    const d = tri({ g: [v.A, v.B], base: B0, rot: { A: `${v.A}°`, B: `${v.B}°`, c: 'c = 6' }, altura: { pie: 'H', texto: '' },
+    const d = tri({ g: [v.A, v.B], base: B0, rot: { A: `${v.A}°`, B: `${v.B}°`, c: 'c = 6' }, altura: { pie: 'H', texto: '', cota: 82 },
       extra: { cotas: [
-        { de: x < 0 ? 'H' : 'A', a: x < 0 ? 'A' : 'H', texto: `${f(b * cos(v.A), 1)}`, color: 'i', lado: -1, dist: 16 },
-        { de: x > B0 ? 'B' : 'H', a: x > B0 ? 'H' : 'B', texto: `${f(a * cos(v.B), 1)}`, color: 'o', lado: -1, dist: 34 },
+        { de: x < 0 ? 'H' : 'A', a: x < 0 ? 'A' : 'H', texto: `${f(b * cos(v.A), 1)}`, color: 'i', lado: 1, dist: 30 },
+        { de: x > B0 ? 'B' : 'H', a: x > B0 ? 'H' : 'B', texto: `${f(a * cos(v.B), 1)}`, color: 'o', lado: 1, dist: 56 },
       ] } });
     return d;
   }
@@ -1948,9 +1954,9 @@
       pieza: TRI,
       datos: tri({ g: [127, 37], base: 7, rot: { A: '127°', B: '37°', a: '20', b: '15' }, altura: { pie: 'H', texto: 'h', paso: 1 },
         extra: { angulos: [{ en: 'A', de: 'H', a: 'C', texto: '53°', color: 'h', paso: 2 }], cotas: [
-          { de: 'H', a: 'A', texto: '9', color: 'i', lado: -1, dist: 16, paso: 2 },
-          { de: 'H', a: 'B', texto: '16', color: 'o', lado: -1, dist: 34, paso: 3 },
-          { de: 'A', a: 'B', texto: 'c = 7', lado: 1, dist: 14, paso: 4 }] } }),
+          { de: 'H', a: 'A', texto: '9', color: 'i', lado: 1, dist: 30, paso: 2 },
+          { de: 'H', a: 'B', texto: '16', color: 'o', lado: 1, dist: 58, paso: 3 },
+          { de: 'A', a: 'B', texto: 'c = 7', lado: 1, dist: 30, paso: 4 }] } }),
       voz: 'La sombra de b cae afuera: resta.',
       pasos: [
         { estado: { paso: 0 }, texto: ['Se conocen ', aa, ', ', bb, ' y los ángulos en los extremos de ', cc, '. ', AA, ' es obtuso.'], ecuacion: junto([AA, ' = 127°', SEP, BB, ' = 37°']) },
@@ -2119,7 +2125,7 @@
   ];
   function resuelve6(sem) {
     const R = RES6[sem % RES6.length], k = [1, 2][Math.floor(sem / RES6.length) % 2], [p, q, A, dd] = R.T, d1 = p * k, d2 = q * k, d = dd * k;
-    const dib = todo => figR([R.r1, R.r2], { largos: [d1, d2], rot: [`${d1} km`, `${d2} km`], entre: `${A}°`, une: todo ? `${d} km` : '?', nombres: ['A', 'B'] });
+    const dib = todo => figR([R.r1, R.r2], { largos: [d1, d2], entre: `${A}°`, une: todo ? `${d} km` : '?', nombres: [`A (${d1} km)`, `B (${d2} km)`] });
     const como = R.r1[0] === R.r2[0] ? `Las dos nacen en el ${R.r1[0] === 'N' ? 'norte' : 'sur'}, hacia lados opuestos: ${R.r1[1]}° + ${R.r2[1]}° = ${A}°.`
       : `Una nace en el norte y otra en el sur, hacia el mismo lado: 180° − ${R.r1[1]}° − ${R.r2[1]}° = ${A}°.`;
     return {
@@ -2193,7 +2199,7 @@
     },
     mira: {
       pieza: PL,
-      datos: rumbosFig([['N', 50, 'E'], ['S', 70, 'E']], { largos: [8, 5], rot: ['8 km', '5 km'], entre: '60°', une: '7 km', nombres: ['A', 'B'],
+      datos: rumbosFig([['N', 50, 'E'], ['S', 70, 'E']], { largos: [8, 5], entre: '60°', une: '7 km', nombres: ['A (8 km)', 'B (5 km)'],
         desde: { a0: 1, a1: 2, entre: 3, une: 4 } }),
       voz: 'La línea norte-sur es la regla para medir.',
       pasos: [
