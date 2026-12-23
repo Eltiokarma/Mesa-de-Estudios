@@ -1,0 +1,298 @@
+{
+  "plantilla": "probabilidades",
+  "nota": "Un caso por tipo (18 tipos, seis ideas). entrada: los _datos que da generar(semilla, opciones); esperado.texto: la única alternativa que cumple.",
+  "verificacion": "Script aparte (23 dic 2026, scratchpad de la sesión, e20/probabilidades/casos-prob.js): lee el enunciado que ve el alumno, cuenta caso por caso (36 pares de dados, canicas y personas una por una, 10 000 piezas, pares de extracciones con y sin devolver, sectores de la ruleta) y se queda con la única alternativa cuyo valor coincide; no mira cuál marca el generador.",
+  "casos": [
+    {
+      "semilla": "c-12",
+      "opciones": {
+        "idea": "espacio"
+      },
+      "entrada": {
+        "idea": "espacio",
+        "tipo": "suma-dados",
+        "s": 9
+      },
+      "esperado": {
+        "texto": "1/9"
+      }
+    },
+    {
+      "semilla": "c-1",
+      "opciones": {
+        "idea": "espacio"
+      },
+      "entrada": {
+        "idea": "espacio",
+        "tipo": "bolsa",
+        "a": 4,
+        "b": 2,
+        "c": 3
+      },
+      "esperado": {
+        "texto": "4/9"
+      }
+    },
+    {
+      "semilla": "c-2",
+      "opciones": {
+        "idea": "espacio"
+      },
+      "entrada": {
+        "idea": "espacio",
+        "tipo": "tarjetas",
+        "N": 50,
+        "k": 4
+      },
+      "esperado": {
+        "texto": "6/25"
+      }
+    },
+    {
+      "semilla": "c-4",
+      "opciones": {
+        "idea": "union"
+      },
+      "entrada": {
+        "idea": "union",
+        "tipo": "o-grupos",
+        "N": 50,
+        "a": 19,
+        "b": 14,
+        "c": 9
+      },
+      "esperado": {
+        "texto": "12/25"
+      }
+    },
+    {
+      "semilla": "c-9",
+      "opciones": {
+        "idea": "union"
+      },
+      "entrada": {
+        "idea": "union",
+        "tipo": "ninguno",
+        "N": 40,
+        "a": 20,
+        "b": 9,
+        "c": 3
+      },
+      "esperado": {
+        "texto": "7/20"
+      }
+    },
+    {
+      "semilla": "c-1",
+      "opciones": {
+        "idea": "union"
+      },
+      "entrada": {
+        "idea": "union",
+        "tipo": "dado-o",
+        "ev": "par o mayor que 3"
+      },
+      "esperado": {
+        "texto": "2/3"
+      }
+    },
+    {
+      "semilla": "c-1",
+      "opciones": {
+        "idea": "condicional"
+      },
+      "entrada": {
+        "idea": "condicional",
+        "tipo": "tabla",
+        "n1": 18,
+        "n2": 12,
+        "a": 4,
+        "b": 6
+      },
+      "esperado": {
+        "texto": "3/5"
+      }
+    },
+    {
+      "semilla": "c-2",
+      "opciones": {
+        "idea": "condicional"
+      },
+      "entrada": {
+        "idea": "condicional",
+        "tipo": "suma-sabida",
+        "s": 10
+      },
+      "esperado": {
+        "texto": "2/3"
+      }
+    },
+    {
+      "semilla": "c-5",
+      "opciones": {
+        "idea": "condicional"
+      },
+      "entrada": {
+        "idea": "condicional",
+        "tipo": "taller",
+        "N": 30,
+        "a": 13,
+        "b": 10,
+        "c": 3
+      },
+      "esperado": {
+        "texto": "3/13"
+      }
+    },
+    {
+      "semilla": "c-1",
+      "opciones": {
+        "idea": "reposicion"
+      },
+      "entrada": {
+        "idea": "reposicion",
+        "tipo": "sin-devolver",
+        "n": 5,
+        "b": 2
+      },
+      "esperado": {
+        "texto": "10/21"
+      }
+    },
+    {
+      "semilla": "c-3",
+      "opciones": {
+        "idea": "reposicion"
+      },
+      "entrada": {
+        "idea": "reposicion",
+        "tipo": "devolviendo",
+        "n": 2,
+        "b": 4
+      },
+      "esperado": {
+        "texto": "1/9"
+      }
+    },
+    {
+      "semilla": "c-5",
+      "opciones": {
+        "idea": "reposicion"
+      },
+      "entrada": {
+        "idea": "reposicion",
+        "tipo": "moneda-dado",
+        "ev": "menor que 3",
+        "k": 2
+      },
+      "esperado": {
+        "texto": "1/6"
+      }
+    },
+    {
+      "semilla": "c-2",
+      "opciones": {
+        "idea": "bayes"
+      },
+      "entrada": {
+        "idea": "bayes",
+        "tipo": "total",
+        "pa": 80,
+        "da": 4,
+        "db": 20
+      },
+      "esperado": {
+        "texto": "7,2 %"
+      }
+    },
+    {
+      "semilla": "c-1",
+      "opciones": {
+        "idea": "bayes"
+      },
+      "entrada": {
+        "idea": "bayes",
+        "tipo": "origen",
+        "pa": 80,
+        "da": 4,
+        "db": 5
+      },
+      "esperado": {
+        "texto": "5/21"
+      }
+    },
+    {
+      "semilla": "c-3",
+      "opciones": {
+        "idea": "bayes"
+      },
+      "entrada": {
+        "idea": "bayes",
+        "tipo": "urnas",
+        "r1": 3,
+        "a1": 1,
+        "r2": 3,
+        "a2": 2
+      },
+      "esperado": {
+        "texto": "5/9"
+      }
+    },
+    {
+      "semilla": "c-9",
+      "opciones": {
+        "idea": "esperanza"
+      },
+      "entrada": {
+        "idea": "esperanza",
+        "tipo": "tabla-valores",
+        "x": [
+          0,
+          5,
+          12
+        ],
+        "p": [
+          1,
+          2,
+          1,
+          4
+        ]
+      },
+      "esperado": {
+        "texto": "5,5"
+      }
+    },
+    {
+      "semilla": "c-2",
+      "opciones": {
+        "idea": "esperanza"
+      },
+      "entrada": {
+        "idea": "esperanza",
+        "tipo": "costo",
+        "c": 8,
+        "g": 8,
+        "k": 3
+      },
+      "esperado": {
+        "texto": "−4 soles"
+      }
+    },
+    {
+      "semilla": "c-1",
+      "opciones": {
+        "idea": "esperanza"
+      },
+      "entrada": {
+        "idea": "esperanza",
+        "tipo": "precio-justo",
+        "g": 10,
+        "k": 2,
+        "n": 10
+      },
+      "esperado": {
+        "texto": "2 soles"
+      }
+    }
+  ]
+}
