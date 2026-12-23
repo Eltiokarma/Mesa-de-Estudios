@@ -433,3 +433,62 @@ test('cierre: elegir la alternativa que no empieza por «Que» no acierta más q
     assert.ok((ac - az) / its.length <= 0.10, `${I.id}: ${(100 * ac / its.length).toFixed(0)} % (azar ${(100 * az / its.length).toFixed(0)} %)`);
   }
 });
+
+// ---------- Segunda auditoría (23 dic) ----------
+test('2.ª auditoría: en «En el mundo» de la idea 3 se pide la cuestión, y la tesis de un equipo es una trampa (no otra forma de decir la buena)', () => {
+  const q = IDEAS[2].mundo.pregunta, buena = q.opciones.find(o => o.correcta);
+  assert.match(q.texto, /¿Cuál es la cuestión/);
+  assert.match(buena.texto, /^Si /, 'la cuestión se dice como pregunta («Si…»)');
+  for (const o of q.opciones.filter(x => !x.correcta)) assert.doesNotMatch(o.texto, /^Si |defiende|ataca|tesis de un/, o.texto);
+});
+test('2.ª auditoría: un cierre que dice dejar «las razones» de cada lado trae una razón en cada lado', () => {
+  const I = IDEAS[3], RAZON = /porque|, para |, que |, donde |, cuando |, antes |(dicen|responden) que/;
+  const docs = [I.predice.dibujo.datos, ...I.ejemplos.map(e => e.figura.datos), ...Array.from({ length: 6 }, (_, s) => I.ahoraTu.generar(s).dibujo.datos),
+    ...Array.from({ length: 4 }, (_, s) => I.resuelve.generar(s).dibujo.datos)];
+  let vistos = 0;
+  for (const d of docs) {
+    if (d.hojas.length !== 1) continue;
+    const o = d.hojas[0].oraciones.map(x => x.t);
+    if (!/razones/.test(o[o.length - 1])) continue;
+    vistos++;
+    assert.match(o[0], RAZON, `«${d.nombre}»: el primer lado no da su razón`);
+    assert.match(o[1], RAZON, `«${d.nombre}»: el segundo lado no da su razón`);
+  }
+  assert.ok(vistos >= 6, `solo ${vistos} cierres con «razones»`);
+});
+test('2.ª auditoría: ninguna trampa «cambia de asunto» de una síntesis resuelve de verdad el choque (otra piscina, menos alumnos)', () => {
+  const todas = IDEAS[3].ejemplos.flatMap(e => (e.alternativas || []).map(plano));
+  for (const t of todas) assert.doesNotMatch(t, /otra piscina|menos alumnos/, t);
+});
+test('2.ª auditoría: la primera oración que es razón no se llama «solo» un caso, y el pedido de la junta nombra sus dos razones', () => {
+  for (const I of IDEAS) for (const e of I.ejemplos) for (const p of e.solucion) assert.doesNotMatch(plano(p), /solo presenta el caso/, `${I.id} «${e.titulo}»`);
+  const junta = IDEAS[0].ejemplos.find(e => e.titulo === 'Pedido de la junta vecinal');
+  assert.match(junta.solucion.map(plano).join(' '), /perros.*camión/);
+});
+test('2.ª auditoría: «les da la razón a los que…» concuerda en plural (no «le da la razón a los…»)', () => {
+  const textos = IDEAS.flatMap(I => [...I.predice.opciones.map(o => o.texto), ...I.ejemplos.flatMap(e => [...(e.alternativas || []).map(plano), plano(e.figura.datos.frase ? e.figura.datos.frase.t : '')]),
+    ...Array.from({ length: 6 }, (_, s) => I.ahoraTu.generar(s).opciones.map(o => o.texto)).flat(),
+    ...Array.from({ length: 4 }, (_, s) => I.resuelve.generar(s).dibujo.datos.alternativas.map(a => a.t)).flat()]);
+  for (const t of textos) assert.doesNotMatch(t, /\bLe da la razón a l[oa]s\b/i, t);
+});
+test('2.ª auditoría: el laboratorio usa los colores de la teoría (turquesa, naranja, violeta): tesis y cuestión en violeta, objeción en naranja, sin verde ni carmín', () => {
+  for (const m of def.laboratorio) {
+    const combos = m.controles.reduce((acc, c) => acc.flatMap(a => c.opciones.map(o => Object.assign({}, a, { [c.id]: o.valor }))), [{}]);
+    for (const v of combos) {
+      const e = m.dibujo(v).estado, lec = JSON.stringify(m.lectura(v));
+      for (const c of [...Object.values(e.marcas || {}), ...Object.values(e.sellos || {}).map(s => s.c)]) assert.ok(['i', 'o', 'f'].includes(c), `${m.id}: marca ${c}`);
+      assert.doesNotMatch(lec, /c-d|c-h/, `${m.id}: ${lec}`);
+      if (/Tesis|Conclusión|Cuestión/.test(lec)) assert.match(lec, /c-f/, lec);
+      if (/Objeción/.test(lec)) assert.match(lec, /c-o/, lec);
+    }
+  }
+});
+test('2.ª auditoría: «En el mundo» y la historia solo traen datos cotejados (sin Oxford Union, Chalybäus, «cuatro jornadas» ni la URL sin cotejar)', () => {
+  const todo = JSON.stringify([IDEAS.map(i => i.mundo), def.historia]);
+  for (const w of ['Oxford', 'Chalyb', 'cuatro jornadas', 'Tres personajes', 'cvc.cervantes', '1823']) assert.ok(!todo.includes(w), w);
+  assert.match(def.historia.fuente.url, /^https:\/\/plato\.stanford\.edu\//);
+});
+test('2.ª auditoría: en «La limpieza del aula», ninguna trampa repite algo que el texto A afirma', () => {
+  const e = IDEAS[2].ejemplos.find(x => x.titulo === 'La limpieza del aula');
+  for (const a of e.alternativas.map(plano)) assert.doesNotMatch(a, /queda sucia/, a);
+});

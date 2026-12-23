@@ -114,3 +114,10 @@ Detalle y pruebas en `rutinas/auditoria/razonamiento-verbal.textos-argumentativo
 - **Tarjetas 02, 05 y 08.** La trampa se explica una sola vez: su letra sale de los descartes (los 20 de nivel 2).
 - **Tarjetas 10 y 11.** El rótulo es solo el lugar (36 letras o menos): ya no se corta ni queda bajo el avatar.
 - **Recuadro «Datos».** Se queda igual: son las tres definiciones que el punto 13 pide en cada ejercicio.
+
+## Segunda auditoría (23 dic)
+
+No se lanzó un lector en frío nuevo: la segunda auditoría cambió frases sueltas (detalle en
+`rutinas/auditoria/razonamiento-verbal.textos-argumentativos-y-dialecticos.md`, S1 a S5) y una sola pantalla, la
+pregunta de «En el mundo» de la idea 3, que el auditor miró en oscuro, en celular y a 1366. Lo corregido en la ronda 1
+se comprobó en el árbol: todo está, con su prueba.
