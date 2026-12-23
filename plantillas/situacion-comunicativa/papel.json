@@ -15,7 +15,7 @@
     {
       "id": "p2",
       "nivel": "básico",
-      "enunciado": "Chat de 3.º C. Chat de 3.º C. Mensaje de la tutora, del martes 9 de junio. Dice: «Mañana no hay clases por la jornada de limpieza. Pasado mañana vengan con uniforme». ¿Qué día vuelven a clases con uniforme? Datos: Deíctico: palabra como hoy, mañana, aquí o nosotros. Fecha del mensaje: el día en que se escribió. Indeterminado: que no se puede fijar con lo que da el mensaje. Alternativas: A) Dos días después de leer el mensaje   B) El jueves 11, dos días después del martes   C) El miércoles 10 de junio, día de la limpieza   D) El lunes 15 de junio, al empezar la semana",
+      "enunciado": "Jornada de limpieza. Chat de 3.º C. Mensaje de la tutora, del martes 9 de junio. Dice: «Mañana no hay clases por la jornada de limpieza. Pasado mañana vengan con uniforme». ¿Qué día vuelven a clases con uniforme? Datos: Deíctico: palabra como hoy, mañana, aquí o nosotros. Fecha del mensaje: el día en que se escribió. Indeterminado: que no se puede fijar con lo que da el mensaje. Alternativas: A) Dos días después de leer el mensaje   B) El jueves 11, dos días después del martes   C) El miércoles 10 de junio, día de la limpieza   D) El lunes 15 de junio, al empezar la semana",
       "respuesta": "B) El jueves 11, dos días después del martes",
       "pasos": [
         "«pasado mañana» se cuenta desde el martes 9, cuando escribió la tutora: dos días después, el jueves 11."

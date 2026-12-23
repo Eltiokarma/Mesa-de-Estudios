@@ -84,7 +84,7 @@
   const FAM = {
     porta: { cod: 'RVH1', abre: 'Bien que buscaste a alguien que tiene el mensaje en sus manos', trampa: 'nombra a quien pega, lleva o reenvía el mensaje; pero eso no lo hace su autor.' },
     lector: { cod: 'RVH2', abre: 'Es cierto que esas personas pueden leerlo', trampa: 'cualquiera puede leer el mensaje; pero no a todos se dirige.' },
-    cambio: { cod: 'RVH3', abre: 'Bien que buscaste a una persona del mensaje', trampa: 'nombra a alguien del mensaje; pero le da el papel que no tiene.' },
+    cambio: { cod: 'RVH3', abre: 'Bien que buscaste a una persona del mensaje', trampa: 'nombra a alguien del mensaje; pero lo pone en el lugar de otro: quien escribe no es quien recibe.' },
     menc: { cod: 'RV50', abre: 'Es cierto que el mensaje nombra a esa persona', trampa: 'nombra a alguien que el mensaje menciona; pero el mensaje habla de esa persona, no a ella ni desde ella.' },
     tema: { cod: 'RV51', abre: 'Es cierto que el mensaje trata de eso', trampa: 'sale del tema del mensaje; pero el tema no dice quién escribe ni a quién.' },
     lee: { cod: 'RVH4', abre: 'Bien que contaste desde una fecha o un lugar', trampa: 'cuenta desde quien lee; pero esas palabras se cuentan desde quien escribe.' },
@@ -274,7 +274,7 @@
   const RES_1 = [
     [Q(D('Papel en la tienda', 'puerta', 'Puerta de la tienda de don Julio', [[null, ['Vecinos: mi hijo Raúl dejará el pan desde las 6:00 de mañana.', 'Yo estaré en Juliaca toda la semana.', 'Gracias por la paciencia. Julio']]]),
       '¿Quién escribió este papel?', 'Don Julio, el dueño de la tienda',
-      'el papel firma «Julio» y habla en primera persona: «mi hijo», «yo estaré».', [
+      'el papel lleva la firma «Julio» y habla en primera persona: «mi hijo», «yo estaré».', [
         ['menc', 'Raúl, el hijo de don Julio', 'Raúl aparece como «mi hijo»: el papel habla de él, y lo firma Julio.'],
         ['cambio', 'Los vecinos del barrio', 'el papel empieza «Vecinos:»: a ellos se dirige, no son quienes lo escriben.'],
         ['lector', 'Cualquiera que compre en la tienda', 'leerlo puede cualquiera; lo escribe quien firma, Julio.'],
@@ -292,7 +292,7 @@
       ['Iván', ['Les paso lo que mandó el profe Hugo:']],
       ['Reenviado', ['Chicos del club:', 'el torneo pasa al sábado 20.', 'Inscríbanse con Noelia hasta el jueves. Hugo']],
     ]), '¿Quién escribió el aviso del torneo?', 'El profesor Hugo',
-      'el aviso reenviado firma «Hugo», e Iván dice que es «lo que mandó el profe Hugo».', [
+      'el aviso reenviado lleva la firma «Hugo», e Iván dice que es «lo que mandó el profe Hugo».', [
         ['porta', 'Iván, que lo manda al grupo', 'Iván solo lo pasa al grupo, y dice que lo mandó el profe Hugo.'],
         ['menc', 'Noelia, que inscribe', 'Noelia es con quien hay que inscribirse; el aviso la nombra, no lo firma.'],
         ['cambio', 'Los chicos del club', 'el saludo «Chicos del club:» los nombra como destinatarios.'],
@@ -314,7 +314,7 @@
       ['Pedro', ['Mi abuela me pidió que les escriba esto:']],
       ['Pedro', ['«Hijos y nietos: el domingo cocino timpu. Vengan a las 12. Su abuela Juana»']],
     ]), '¿Quién es la emisora del mensaje entre comillas?', 'La abuela Juana',
-      'el mensaje entre comillas firma «Su abuela Juana», y Pedro dice que ella le pidió escribirlo.', [
+      'el mensaje entre comillas lleva la firma «Su abuela Juana», y Pedro dice que ella le pidió escribirlo.', [
         ['porta', 'Pedro, que lo escribe en el grupo', 'Pedro solo lo teclea por ella: las palabras y la firma son de su abuela.'],
         ['cambio', 'Los hijos y nietos', 'el saludo «Hijos y nietos:» los nombra como destinatarios.'],
         ['tema', 'Quien cocina el timpu', 'el timpu es el tema; quien firma es la abuela Juana.'],
@@ -343,7 +343,7 @@
       ]),
     Q(D('Afiche de la biblioteca', 'cartel', 'Biblioteca municipal de Lampa', [['Concurso de cuentos', ['Jóvenes de 14 a 18 años: escriban un cuento sobre su pueblo.', 'Entreguen su cuento a la bibliotecaria, Nilda Apaza.', 'Municipalidad de Lampa']]]),
       '¿Quién escribe el afiche?', 'La Municipalidad de Lampa',
-      'el afiche firma «Municipalidad de Lampa» al pie.', [
+      'el afiche lleva la firma «Municipalidad de Lampa» al pie.', [
         ['menc', 'La bibliotecaria Nilda Apaza', 'Nilda Apaza es quien recibe los cuentos; el afiche la nombra, no lo firma.'],
         ['cambio', 'Los jóvenes de 14 a 18 años', 'el saludo los nombra: a ellos se dirige el afiche.'],
         ['porta', 'La biblioteca, que lo tiene pegado', 'que esté en la biblioteca no lo hace su autor: lo firma la municipalidad.'],
@@ -376,11 +376,11 @@
     [Q(D('Nota reenviada', 'mensaje', 'Grupo de 3.º C', [
       ['Rocío, delegada', ['Reenvío:']],
       ['Reenviado', ['Padres de 3.º C: mañana no hay clases por la jornada de limpieza. Tutor Félix']],
-    ]), null, 'El tutor Félix escribió la nota reenviada.', 'la nota reenviada firma «Tutor Félix»; Rocío solo la reenvía.', [
-        ['porta', 'Rocío escribió la nota reenviada.', 'Rocío solo la reenvía: la nota firma «Tutor Félix».'],
+    ]), null, 'El tutor Félix escribió la nota reenviada.', 'la nota reenviada lleva la firma «Tutor Félix»; Rocío solo la reenvía.', [
+        ['porta', 'Rocío escribió la nota reenviada.', 'Rocío solo la reenvía: la nota lleva la firma «Tutor Félix».'],
       ]), 'porta'],
     [Q(D('Cartelito del baño', 'puerta', 'Puerta del baño de la academia', [[null, ['Por favor, cierren el caño al salir.', 'Gracias. Personal de limpieza']]]),
-      null, 'El cartelito lo escribe el personal de limpieza.', 'el cartelito firma «Personal de limpieza».', [
+      null, 'El cartelito lo escribe el personal de limpieza.', 'el cartelito lleva la firma «Personal de limpieza».', [
         ['cambio', 'El cartelito se dirige al personal de limpieza.', 'el personal de limpieza firma: lo escribe, no lo recibe.'],
       ]), 'c'],
   ];
@@ -392,9 +392,9 @@
         ['menc', 'A Diego, que ganó el concurso', 'Diego es de quien habla el mensaje; se pide a los papás felicitarlo.'],
         ['cambio', 'A la profesora Nancy', 'el mensaje lleva su nombre: ella lo escribe.'],
       ]),
-    Q(D('Papel en el portón', 'puerta', 'Portón de la casa de los Huanca', [[null, ['Señor cobrador de la luz:', 'dejé el recibo pagado con la vecina del 12.', 'Familia Huanca']]]),
+    Q(D('Papel en el portón', 'puerta', 'Portón de la casa de los Huanca', [[null, ['Señor cobrador de la luz:', 'dejamos el recibo pagado con la vecina del 12.', 'Familia Huanca']]]),
       '¿Quién escribe el papel?', 'La familia Huanca',
-      'el papel firma «Familia Huanca» y habla en primera persona: «dejé».', [
+      'el papel lleva la firma «Familia Huanca» y habla en primera persona: «dejamos».', [
         ['cambio', 'El cobrador de la luz', 'el saludo lo nombra: a él se dirige el papel.'],
         ['menc', 'La vecina del 12, que tiene el recibo', 'la vecina es quien tiene el recibo; el papel la nombra, no lo firma.'],
       ]),
@@ -402,7 +402,7 @@
       ['Gabriel', ['Miren lo que mandó la entrenadora:']],
       ['Reenviado', ['Equipo: el bus sale a las 7 del colegio. Sean puntuales. Miss Pilar']],
     ]), '¿Quién escribió el mensaje reenviado?', 'La entrenadora, Miss Pilar',
-      'el mensaje reenviado firma «Miss Pilar», y Gabriel dice que lo mandó la entrenadora.', [
+      'el mensaje reenviado lleva la firma «Miss Pilar», y Gabriel dice que lo mandó la entrenadora.', [
         ['porta', 'Gabriel, que lo reenvía', 'Gabriel solo lo reenvía, y dice que lo mandó la entrenadora.'],
         ['cambio', 'El equipo de básquet', 'el saludo «Equipo:» lo nombra como destinatario.'],
       ]),
@@ -423,7 +423,7 @@
   const L3_1 = [
     Q(D('Aviso de la parroquia', 'mural', 'Puerta de la parroquia de Pomata', [[null, ['Padrinos de bautizo:', 'la charla es el sábado a las 5:00 p. m.', 'Traigan la partida del niño. Padre Ricardo']]]),
       '¿Quién escribe el aviso y a quién se dirige?', 'El padre Ricardo, a los padrinos de bautizo',
-      'el aviso firma «Padre Ricardo» y saluda «Padrinos de bautizo:».', [
+      'el aviso lleva la firma «Padre Ricardo» y saluda «Padrinos de bautizo:».', [
         ['cambio', 'Los padrinos, al padre Ricardo', 'eso es al revés: el padre firma y los padrinos son los saludados.'],
         ['menc', 'El padre Ricardo, al niño que se bautiza', 'del niño se habla («la partida del niño»); el saludo es para los padrinos.'],
         ['lector', 'El padre Ricardo, a cualquiera que entre', 'cualquiera puede leerlo; el saludo nombra a los padrinos.'],
@@ -433,7 +433,7 @@
       ['Bruno, delegado', ['Les reenvío el mensaje de la directora:']],
       ['Reenviado', ['Estudiantes de 5.º: la foto de promoción es el lunes. Vengan con uniforme. Directora Sonia Cruz']],
     ]), '¿Quién escribió el mensaje sobre la foto?', 'La directora, Sonia Cruz',
-      'el mensaje reenviado firma «Directora Sonia Cruz», y Bruno dice que es suyo.', [
+      'el mensaje reenviado lleva la firma «Directora Sonia Cruz», y Bruno dice que es suyo.', [
         ['porta', 'Bruno, el delegado', 'Bruno lo reenvía y dice de quién es: de la directora.'],
         ['cambio', 'Los estudiantes de 5.º', 'el saludo los nombra: a ellos se dirige.'],
         ['ext', 'El fotógrafo de la promoción', 'el mensaje no nombra a ningún fotógrafo.'],
@@ -472,17 +472,17 @@
   const MUNDO_1 = {
     hecho: 'Una carta para quien la encuentre',
     parrafos: [
-      'En 1977, las dos naves Voyager salieron de la Tierra con un disco de oro a bordo. Llevaba sonidos, imágenes y un mensaje escrito y firmado por Jimmy Carter, el presidente de Estados Unidos.',
+      'En 1977, las dos naves Voyager salieron de la Tierra con un disco de oro a bordo. Llevaba sonidos, imágenes y un mensaje escrito de Jimmy Carter, el presidente de Estados Unidos.',
       'El mensaje empieza así: «Este es un regalo de un mundo pequeño y lejano». No tiene un destinatario con nombre: se dirige a quien encuentre la nave algún día, aunque sea en otra estrella.',
     ],
     pregunta: {
       texto: '¿Quién es el emisor del mensaje del disco de oro?',
       opciones: [
-        { id: 'c', texto: 'Jimmy Carter, que lo escribió y lo firmó', correcta: true },
-        { id: 'e1', texto: 'Las naves Voyager, que lo llevan', error: 'RVH1', siFuera: 'Bien que buscaste algo que tiene el mensaje, pero las naves solo lo llevan, como un cartero. El emisor es quien lo escribió y lo firmó: Carter.' },
+        { id: 'c', texto: 'Jimmy Carter: el mensaje es suyo', correcta: true },
+        { id: 'e1', texto: 'Las naves Voyager, que lo llevan', error: 'RVH1', siFuera: 'Bien que buscaste algo que tiene el mensaje, pero las naves solo lo llevan, como un cartero. El emisor es de quien son las palabras: Carter.' },
         { id: 'e2', texto: 'Quien encuentre la nave algún día', error: 'RVH3', siFuera: 'Bien que buscaste a alguien del mensaje, pero a quien encuentre la nave se dirige el mensaje: es su destinatario, no su emisor.' },
       ],
-      porque: 'El emisor es quien escribe el mensaje: Carter lo firmó. Las naves solo lo llevan, y quien las encuentre será el destinatario.',
+      porque: 'El emisor es de quien son las palabras del mensaje: Carter. Las naves solo lo llevan, y quien las encuentre será el destinatario.',
     },
     fuente: 'NASA, Voyager Golden Record; The American Presidency Project, Voyager Spacecraft Statement by the President (16 de junio de 1977).',
   };
@@ -604,7 +604,7 @@
       ]), 'C'],
     [Q(D('Papel en el puesto', 'puerta', 'Puesto 14 del mercado Unión', [[null, ['Nosotros, los del puesto 14, nos mudamos al pabellón B.', 'Aquí atendemos hasta el viernes.', 'Familia Condori']]]),
       '¿Quiénes son «nosotros» en el papel?', 'La familia Condori, del puesto 14',
-      'el papel dice «los del puesto 14» y firma «Familia Condori».', [
+      'el papel dice «los del puesto 14» y lleva la firma «Familia Condori».', [
         ['lee', 'Los clientes que leen el papel', '«nosotros» incluye a quien escribe, no a quien lee: firma la familia Condori.', { abre: 'Bien que buscaste a alguien que está frente al papel' }],
         ['menc', 'Los vendedores del pabellón B', 'el pabellón B es adonde se mudan; el papel no habla de quienes ya están ahí.'],
         ['inv', 'Todos los puestos del mercado', 'el papel habla solo del puesto 14.'],
@@ -645,9 +645,9 @@
       ]),
     Q(D('Nota en la mesa', 'cuaderno', 'Mesa del comedor', [[null, ['Nosotros ya comimos.', 'Tu plato está en el horno.', 'Papá y la abuela']]]),
       '¿Quiénes son «nosotros» en la nota?', 'El papá y la abuela',
-      'la nota firma «Papá y la abuela», y «nosotros» incluye a quienes escriben.', [
+      'la nota lleva la firma «Papá y la abuela», y «nosotros» incluye a quienes escriben.', [
         ['lee', 'Quien lee la nota', 'a quien lee le dice «tu plato»: no está en «nosotros».', { abre: 'Bien que pensaste en alguien que está frente a la nota' }],
-        ['nada', 'No se sabe: no dice quiénes', 'la nota firma «Papá y la abuela».'],
+        ['nada', 'No se sabe: no dice quiénes', 'la nota lleva la firma «Papá y la abuela».'],
         ['ext', 'Toda la familia', 'la nota no dice que comiera toda la familia: firman dos personas.'],
       ]),
     Q(D('Mensaje de Erika', 'mensaje', 'Promo 2027', [[`Erika · ${F(30, 5)}`, ['Pasado mañana es mi cumpleaños. ¡Vengan!']]]),
@@ -683,7 +683,7 @@
         ['dia', `El «mañana» de Yeni es el ${F(30, 3, 2)}.`, `ese es un día de más: el siguiente al ${F(30, 3)} es el ${F(30, 3, 1)}.`],
       ]), 'dia'],
     [Q(D('Nota del grupo', 'cuaderno', 'Cuaderno de Comunicación', [[null, ['Nosotros traemos la cartulina y tú traes los plumones.', 'Grupo 4: Liz, Omar y Ruth']]]),
-      null, 'En la nota, «nosotros» son Liz, Omar y Ruth.', 'la nota firma «Grupo 4: Liz, Omar y Ruth», y «nosotros» incluye a quienes escriben.', [
+      null, 'En la nota, «nosotros» son Liz, Omar y Ruth.', 'la nota lleva la firma «Grupo 4: Liz, Omar y Ruth», y «nosotros» incluye a quienes escriben.', [
         ['lee', 'En la nota, «nosotros» incluye a quien la lee.', 'a quien lee le dice «tú traes»: no está en «nosotros».', { abre: 'Bien que pensaste en alguien que está frente a la nota' }],
       ]), 'lee'],
     [Q(D('Papel en el taller', 'puerta', 'Puerta del taller de bicicletas', [[null, ['Vuelvo en una hora.', 'Don Mario']]]),
@@ -702,11 +702,11 @@
         ['dia', `El ${F(31, 6, -1)}`, 'ese es un día antes del mensaje; «mañana» es uno después.'],
         ['lee', `El ${F(31, 6, 4)}`, `esa cuenta sale del día en que lo lees; se cuenta desde el ${F(31, 6)}, cuando escribió la tía.`],
       ]),
-    Q(D('Cartel de la bodega', 'cartel', 'Bodega Rosita', [[null, ['Hoy: pan con chicharrón a S/ 3.']]]),
-      '¿Qué día venden el pan con chicharrón a S/ 3?', 'No se puede saber: el cartel no tiene fecha',
+    Q(D('Cartel de la bodega', 'cartel', 'Depósito de la bodega Rosita', [[null, ['Hoy: pan con chicharrón a S/ 3.']]]),
+      'El cartel está guardado en el depósito. ¿Qué día vendieron el pan con chicharrón a S/ 3?', 'No se puede saber: el cartel no tiene fecha',
       'el cartel no lleva fecha ni firma con fecha: su «hoy» queda indeterminado.', [
         ['inv', 'Los domingos', 'el cartel no nombra ningún día de la semana.'],
-        ['lee', 'El día en que alguien lee el cartel', '«hoy» es el día en que se escribió el cartel, y el cartel no lo dice.'],
+        ['lee', 'El día en que alguien lee el cartel', '«hoy» es el día en que se escribió el cartel, y el cartel, ya guardado, no lo dice.'],
       ]),
     Q(D('Plan de la brigada', 'cuaderno', 'Plan de limpieza de la playa Chimu', [[null, ['Kati y yo recogemos la orilla: nosotros llevamos las bolsas.', 'Ustedes, Toño y Bea, limpian la loma.', 'Hernán']]]),
       '¿Quiénes llevan las bolsas?', 'Hernán y Kati',
@@ -954,7 +954,7 @@
     Q(D('La cita del abuelo', 'cuaderno', 'Borrador de Jesús', [
       ['Versión 1', ['Doctora Rivas: ¿puede atender a mi abuelo el jueves? Gracias.']],
       ['Versión 2', ['Doc: ¿atiendes a mi abuelo el jueves? Gracias.']],
-    ]), '¿Qué cambia de una versión a la otra?', 'Solo el trato: de usted pasa a tú, nada más',
+    ]), '¿Qué cambia de una versión a la otra?', 'El trato: de usted pasa a tú; el pedido, igual',
       '«¿puede?» trata de usted y «¿atiendes?», de tú; el pedido es el mismo.', [
         ['pide', 'El pedido: la segunda pide otro día', 'las dos piden que atienda al abuelo el jueves.'],
         ['cambio', 'A quién se dirige: la segunda va al abuelo', 'las dos le hablan a la doctora: al abuelo se le nombra.', { abre: 'Bien que comparaste las dos versiones' }],
@@ -1070,10 +1070,10 @@
     Q(D('La escalera', 'cuaderno', 'Borrador de Toño', [
       ['Versión 1', ['Vecina Rosa: ¿me presta su escalera hasta el domingo? Gracias, Toño']],
       ['Versión 2', ['Rosita: ¿me prestas tu escalera hasta el domingo? Gracias, Toño']],
-    ]), '¿Qué cambia de la primera versión a la segunda?', 'El trato: de usted pasa a tú; lo demás, igual',
-      '«¿me presta su?» es de usted y «¿me prestas tu?», de tú; lo demás es igual.', [
+    ]), '¿Qué cambia de la primera versión a la segunda?', 'El trato: de usted pasa a tú; el pedido, igual',
+      '«¿me presta su?» es de usted y «¿me prestas tu?», de tú, y «Vecina Rosa» pasa a «Rosita»; el pedido es el mismo.', [
         ['pide', 'El pedido: la segunda pide otra cosa', 'las dos piden la escalera hasta el domingo.'],
-        ['cambio', 'Quien escribe: la segunda la firma otra persona', 'las dos firman «Toño».', { abre: 'Bien que miraste la firma' }],
+        ['cambio', 'Quien escribe: la segunda la firma otra persona', 'las dos llevan la firma «Toño».', { abre: 'Bien que miraste la firma' }],
         ['ext', 'La fecha: la segunda la pide para otro día', 'las dos dicen «hasta el domingo».'],
         ['form', 'El registro, porque cambia el tema', 'el tema es el mismo, la escalera; cambia el trato.'],
       ]),
@@ -1510,14 +1510,14 @@
     };
     const figDest = k => ({ secciones: [{ id: 'm', titulo: 'Mensaje', modo: 'tarjeta', fragmentos: VERS[k].frs.map(([id, t]) => ({ id, t })) }, { id: 'c', titulo: 'Trato', modo: 'tarjeta', fragmentos: [] }] });
     const juegaDest = {
-        consigna: 'Lucía pide lo mismo a tres personas distintas. Cambia el destinatario y mira qué marcas cambian en el mensaje.',
-        voz: 'Lo que pide es igual; cambia cómo se dirige.',
+        consigna: 'Lucía escribe por el mismo asunto a tres personas distintas. Cambia el destinatario y mira qué marcas cambian en el mensaje.',
+        voz: 'El asunto es igual; cambia cómo se dirige.',
         controles: [
           { id: 'k', etiqueta: 'Destinatario', opciones: [{ valor: 'directora', texto: 'directora' }, { valor: 'amiga', texto: 'amiga' }, { valor: 'grupo', texto: 'su grupo' }] },
-          { id: 'p', etiqueta: 'Parte', opciones: [{ valor: 's', texto: 'saludo' }, { valor: 'p', texto: 'pedido' }, { valor: 'x', texto: 'contenido' }, { valor: 'f', texto: 'firma' }] },
+          { id: 'p', etiqueta: 'Parte', opciones: [{ valor: 's', texto: 'saludo' }, { valor: 'p', texto: 'pedido' }, { valor: 'x', texto: 'asunto' }, { valor: 'f', texto: 'firma' }] },
         ],
         dibujo: val => ({ datos: figDest(val.k), estado: { marcas: { [val.p]: val.p === 'x' ? 'd' : 'i' }, sellos: { c: { t: val.k === 'directora' ? 'Formal' : val.k === 'amiga' ? 'Cercano' : 'Entre iguales', c: 'o' } } } }),
-        lectura: val => (val.p === 'x' ? [res('El pedido'), ': igual en las tres'] : [ctx(PARTE[val.k][val.p][0]), PARTE[val.k][val.p][1]]),
+        lectura: val => (val.p === 'x' ? [res('El asunto'), ': igual en las tres'] : [ctx(PARTE[val.k][val.p][0]), PARTE[val.k][val.p][1]]),
         minimo: 3,
         // Pasa el marcador por el mensaje: cada parte dice algo del trato, menos el pedido, que no cambia.
         arrastres: [marcador(val => figDest(val.k), ['s', 'p', 'x', 'f'], 'p', 'parte del mensaje')],
@@ -1580,12 +1580,12 @@
             bien: 'El 30 de junio, «mañana» ya es julio. La fecha del mensaje lo decide.' },
           { texto: 'Guarda dos casos donde la misma palabra signifique cosas distintas.',
             logrado: (val, guardados) => { const r = resuelta(val.k, val.w); return !!r && guardados.some(g => g.w === val.w && g.k !== val.k && resuelta(g.k, g.w) && resuelta(g.k, g.w) !== r); },
-            bien: 'La palabra no cambió; cambió la situación. Ahí está su referente.' },
+            bien: 'La palabra no cambió; cambió la situación. De ahí sale lo que señala.' },
         ] }, juegaDeic),
         Object.assign({ id: 'emisor-destinatario', titulo: 'Quién habla y a quién', pieza: 'rv-texto', invitaciones: [
           { texto: 'Señala la parte del mensaje que no cambia con el destinatario.',
             logrado: val => !PARTE[val.k][val.p],
-            bien: 'El pedido es el mismo en las tres. Lo que cambia es el trato.' },
+            bien: 'El asunto es el mismo en las tres. Lo que cambia es el trato.' },
           { texto: 'Encuentra la versión y la parte que tratan de tú.',
             logrado: val => !!PARTE[val.k][val.p] && PARTE[val.k][val.p].join('').includes('trato de tú'),
             bien: '«¿Me ayudas?» habla a alguien cercano. ¿Qué marca lo muestra en la firma?' },
