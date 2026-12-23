@@ -188,3 +188,10 @@ test('«En el mundo»: sin los datos que no se pudieron cotejar', () => {
   const t = plano(U.ideas.map(i => [i.mundo.hecho, i.mundo.parrafos, i.mundo.fuente]));
   assert.doesNotMatch(t, /2,78|93|Instituto Nacional de Salud|[Ee]scudo|Bolívar|1825/);
 });
+// Cierre tras el lector en frío (23 dic): la idea 4 anuncia las dos cosas que enseña y tiende el puente a la energía.
+test('vitaminas: título y pregunta anuncian solubilidad y energía; Mira y la regla tienden el puente', () => {
+  const i = idea(VI);
+  assert.match(i.titulo, /energía/); assert.match(i.pregunta, /disuelve.*energía/);
+  assert.doesNotMatch(i.titulo + i.pregunta, /carbonos|OH|polar/);   // no dicen qué decide: eso es la Predice
+  assert.match(plano(i.mira.pasos[i.mira.pasos.length - 1].texto), /^Además/); assert.match(plano(i.regla.texto), /Además, ninguna vitamina/);
+});

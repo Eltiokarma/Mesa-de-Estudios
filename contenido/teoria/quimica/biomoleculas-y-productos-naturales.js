@@ -647,8 +647,10 @@
   ];
   const vitaminas = {
     id: 'vitaminas-solubilidad',
-    titulo: 'Vitaminas: en grasa o en agua',
-    pregunta: '¿Por qué unas vitaminas se disuelven en agua y otras en aceite?',
+    // Cierre del 23 dic (lector en frío): la idea enseña dos cosas, dónde se disuelve cada vitamina y qué nutrientes dan
+    // la energía. El título y la pregunta anuncian las dos, sin decir qué parte de la molécula decide (eso se predice).
+    titulo: 'Vitaminas: solubilidad y energía',
+    pregunta: '¿Dónde se disuelve cada vitamina, y de qué nutrientes sale la energía de un alimento?',
     aprendizaje: 'Con muchos carbonos y pocos OH, una vitamina se disuelve en grasa; con varios grupos polares, en agua. Ninguna es fuente de energía.',
     actividad: 'agitar cuatro vitaminas con aceite y agua y ver en qué capa terminan sus moléculas.',
     temas: ['Vitaminas'],
@@ -658,7 +660,7 @@
       tarjetas: [
         { titulo: 'Qué son', texto: 'Las vitaminas son moléculas orgánicas que los seres vivos necesitan en cantidades muy pequeñas. Se nombran con letras: A, C, D, E, K y las del grupo B, que son varias y llevan un número.' },
         { titulo: '¿Agua o aceite?', texto: 'Algunas sustancias se mezclan con el agua y otras con el aceite, que flota sobre ella sin mezclarse. Una vitamina que se disuelve en grasa se llama liposoluble. La que se disuelve en agua se llama hidrosoluble.' },
-        { titulo: 'Dos partes de una molécula', texto: 'Una molécula grande puede tener partes distintas. Un grupo OH es polar, como el agua. Una fila de carbonos con solo H casi no lo es, como el aceite.' },
+        { titulo: 'Dos partes de una molécula', texto: 'Una molécula grande puede tener partes distintas. Un grupo OH es polar: tiene un lado con algo de carga negativa y otro con algo de positiva, igual que el agua, y por eso se atraen. Una fila de carbonos con solo H casi no es polar, como el aceite.' },
       ],
     },
     juega: {
@@ -697,11 +699,11 @@
         { estado: { corte: 0 }, texto: 'Las vitaminas forman dos grupos. A, D, E y K se disuelven en grasa; la C y las del grupo B, en agua.' },
         { estado: { corte: 1 }, texto: 'Las primeras son casi todas carbonos con solo H. Las segundas tienen varios grupos polares, como OH, que atraen al agua.' },
         { estado: { corte: 2 }, texto: 'Para comparar, divide los carbonos entre los OH. En la A le tocan 20 a su único OH; en la C, mucho menos.', ecuacion: ['20 ÷ 1 = 20   ·   6 ÷ 4 = 1,5'] },
-        { estado: { corte: 2 }, texto: 'Ninguna es fuente de energía. En los alimentos, la energía viene de tres nutrientes, y cada gramo aporta:', ecuacion: [`carbohidratos ${E.ch}, proteínas ${E.pr}, grasas ${E.gr} kJ`] },
+        { estado: { corte: 2 }, texto: 'Además de saber dónde se disuelven, hay que saber qué no hacen: ninguna vitamina es fuente de energía. La energía de un alimento viene de tres nutrientes, y cada gramo aporta:', ecuacion: [`carbohidratos ${E.ch}, proteínas ${E.pr}, grasas ${E.gr} kJ`] },
       ],
     },
     regla: {
-      texto: 'Decide la parte más grande de la molécula. Con muchos carbonos y pocos OH, la vitamina se disuelve en grasa: A, D, E y K. Con varios grupos polares, en agua: la C y las del grupo B. Las vitaminas no son fuente de energía; lo son los carbohidratos, las proteínas y las grasas.',
+      texto: 'Decide la parte más grande de la molécula. Con muchos carbonos y pocos OH, la vitamina se disuelve en grasa: A, D, E y K. Con varios grupos polares, en agua: la C y las del grupo B. Además, ninguna vitamina es fuente de energía: la energía de un alimento se calcula con sus carbohidratos, proteínas y grasas.',
       // Segunda auditoría (23 dic): la ecuación sumaba los tres valores por gramo (17 + 17 + 37), que no es la energía de nada.
       ecuacion: ['energía = ', { llave: [`${E.ch} · g`], nota: 'carbohidratos' }, '  +  ', { llave: [`${E.pr} · g`], nota: 'proteínas' }, '  +  ', { llave: [`${E.gr} · g`], nota: 'grasas' }, ' kJ'],
       condicion: 'los carbonos por cada OH son muy distintos entre las moléculas que comparas; si se parecen, la cuenta no alcanza para decidir. En la energía, g son los gramos de cada nutriente. Son valores promedio, los de las etiquetas.',
