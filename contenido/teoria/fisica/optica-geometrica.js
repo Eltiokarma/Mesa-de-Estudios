@@ -2614,8 +2614,10 @@
           consigna: 'El rayo gira solo. Elige el medio de arriba y el de abajo. ¿En qué casos queda atrapado?',
           controles: [
             { id: 'a', etiqueta: 'θ₁', color: 'c-o', min: 0, max: 85, paso: 1, inicio: 50, unidad: '°', decimales: 0, auto: { velocidad: 15, modo: 'rebota' } },
-            { id: 'm1', etiqueta: 'Arriba', inicio: 'vidrio', opciones: Object.keys(MEDIOS_LAB).map(k => ({ valor: k, texto: k })) },
-            { id: 'm2', etiqueta: 'Abajo', opciones: Object.keys(MEDIOS_LAB).map(k => ({ valor: k, texto: k })) },
+            // Arranca del aire al agua (segunda auditoría, regla 3): la mesa abría del vidrio al aire con 50°, ya en reflexión
+            // total, que es la respuesta del Predice de la idea 2. Ahora la reflexión total se encuentra explorando.
+            { id: 'm1', etiqueta: 'Arriba', inicio: 'aire', opciones: Object.keys(MEDIOS_LAB).map(k => ({ valor: k, texto: k })) },
+            { id: 'm2', etiqueta: 'Abajo', inicio: 'agua', opciones: Object.keys(MEDIOS_LAB).map(k => ({ valor: k, texto: k })) },
           ],
           dibujo: val => frontera(val),
           lectura: val => {

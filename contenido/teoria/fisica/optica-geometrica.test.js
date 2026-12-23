@@ -306,3 +306,13 @@ test('laboratorio: las mesas pintan cada magnitud con el color de la teoría', (
   require('../../../nucleo/kit/piezas/fis-banco-optico.js');
   assert.deepEqual(banco.dibujo({ e: 'lente+', f: 10, d: 25, h: 2 }).datos.colores, { o: 'o', i: 'f', f: 'i', r: 'tinta' });
 });
+
+// Segunda auditoría (23 dic), regla 3: la mesa de las ideas 1 y 2 no abre mostrando la reflexión total (la respuesta del
+// Predice de la idea 2); el alumno la encuentra al cambiar los medios.
+test('laboratorio: «Dos medios a elección» abre con un rayo que pasa, no en reflexión total', () => {
+  const m = D.laboratorio.find(x => x.id === 'frontera-libre');
+  const ini = Object.fromEntries(m.controles.map(c => [c.id, c.inicio !== undefined ? c.inicio : c.opciones[0].valor]));
+  assert.deepEqual(ini, { a: 50, m1: 'aire', m2: 'agua' });
+  const l = JSON.stringify(m.lectura(ini));
+  assert.ok(!/reflexión total/.test(l), l);
+});
