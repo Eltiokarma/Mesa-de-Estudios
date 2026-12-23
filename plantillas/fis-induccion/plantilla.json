@@ -1,0 +1,22 @@
+{
+  "id": "fis-induccion",
+  "titulo": "Inducción electromagnética",
+  "formato": "predicciones",
+  "unidades": [
+    "fisica.induccion-electromagnetica"
+  ],
+  "temas": [
+    "Flujo magnético",
+    "Ley de Faraday",
+    "Ley de Lenz",
+    "Fem en un conductor móvil",
+    "Generador de corriente alterna y valores eficaces",
+    "Transformador"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}
