@@ -2744,6 +2744,7 @@
   return {
     unidad: 'fisica.optica-geometrica',
     version: '0.2.0',
+    calidad: 2,
     estado: 'completa',
     letras: LETRAS,
     requiere: ['/nucleo/kit/piezas/fis-optica.js', '/nucleo/kit/piezas/fis-interfaz.js', '/nucleo/kit/piezas/fis-banco-optico.js', '/nucleo/optica3d.js', '/nucleo/kit/piezas/fis-optica-3d.js'],

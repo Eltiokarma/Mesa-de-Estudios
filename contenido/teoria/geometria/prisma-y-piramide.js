@@ -2311,6 +2311,7 @@
   return {
     unidad: 'geometria.prisma-y-piramide',
     version: '0.3.0',
+    calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/solidos3d.js', '/nucleo/prismas3d.js', '/nucleo/kit/piezas/geo-corte-3d.js', '/nucleo/kit/piezas/geo-piramides-3d.js'],
     historia: {

@@ -34,7 +34,7 @@ test('pasa el validador con calidad 2 simulada (200 semillas); 15 ejemplos por i
   const p = Teoria.problemas(Object.assign({}, def, { calidad: 2 }), { temas: UNI.temas, semillas: 200 });
   assert.deepEqual(p, []);
   for (const i of def.ideas) for (const n of [1, 2, 3]) assert.equal(i.ejemplos.filter(e => e.nivel === n).length, 5, `${i.id} nivel ${n}`);
-  assert.ok(!def.calidad, 'la sesión marca calidad 2 al integrar');
+  assert.equal(def.calidad, 2, 'calidad 2 tras la segunda auditoría (23 dic)');
 });
 
 test('las seis ideas de la propuesta, en su orden, con un tema del catálogo cada una', () => {

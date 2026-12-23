@@ -2236,6 +2236,7 @@
   return {
     unidad: 'fisica.induccion-electromagnetica',
     version: '0.2.0',
+    calidad: 2,
     estado: 'completa',
     letras: LETRAS,
     requiere: ['/nucleo/kit/piezas/flechas.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/fis-espira.js', '/nucleo/kit/piezas/fis-iman.js',

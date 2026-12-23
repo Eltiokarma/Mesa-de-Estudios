@@ -2771,6 +2771,7 @@
   return {
     unidad: 'geometria.solidos-de-revolucion',
     version: '1.0.0',
+    calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/solidos3d.js', '/nucleo/kit/piezas/geo-revolucion-3d.js', '/nucleo/torno3d.js', '/nucleo/kit/piezas/geo-torno-3d.js'],
     // La historia no dice qué parte del cilindro ocupa la esfera: eso lo descubre el «Mira» de la idea 5, después de su Predice.

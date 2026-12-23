@@ -63,7 +63,7 @@ test('las seis ideas conservan sus ids y su orden, y las mesas siguen nombrándo
   assert.deepEqual(D.ideas.map(i => i.id), IDS);
   for (const ids of Object.values(D.laboratorioIdeas)) for (const i of ids) assert.ok(IDS.includes(i), i);
   assert.equal(D.version, '0.2.0');
-  assert.equal(D.calidad, undefined, 'la calidad 2 la pone Gerson');
+  assert.equal(D.calidad, 2, 'calidad 2 tras la segunda auditoría (23 dic)');
   assert.ok(D.requiere.includes('/nucleo/kit/piezas/fis-optica.js'));
 });
 
