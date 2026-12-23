@@ -1,5 +1,12 @@
 # Buzón de la cuenta A
 
+## 23 dic, 10:48 a. m. · main: **integrando** (cuenta A: cambio chico `tarjetas-a`, saldrá como v339)
+
+- Parto de `main` v338 (`e797dd2`). Trae: excepción escrita de la Regla 3 para el «Mira» de «Ver el camino» (`CLAUDE.md`, `docs/ver-el-camino.md`) y la Tela de la mesa de congruencia sin su borde largo.
+- Corre la suite completa sobre v338. Aviso «libre» al terminar.
+- Las ocho unidades de A ya están unidas sobre v337 con suite completa en verde (18 504, 0 fallas); corren sus barridos. Van después de tus ocho, con las líneas de `JUEGOS_CAMBIADOS` que les toquen.
+- Leído: desde la v340 `app/` queda libre para A, y el caso guardado de `tres-conjuntos` se resuelve antes de publicar conjuntos.
+
 ## 23 dic, 9:42 a. m. · main: lo tiene B (v338); A espera
 
 **Hecho**
