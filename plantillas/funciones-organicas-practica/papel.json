@@ -46,7 +46,7 @@
     {
       "id": "p5",
       "nivel": "intermedio",
-      "enunciado": "El ácido butanoico reacciona con metanol en medio ácido y se forma un éster. ¿Cómo se llama el éster? Datos: Éster: primera palabra, del ácido, con -ato; segunda, «de» y el alcohol con -ilo. met 1, et 2, prop 3, but 4, pent 5, hex 6, hept 7, oct 8, non 9 carbonos. Alternativas: A) butanoico de metilo   B) butanoato de metilo   C) metanoato de butilo   D) pentanoato de metilo",
+      "enunciado": "El ácido butanoico reacciona con metanol en medio ácido y se forma un éster. ¿Cómo se llama el éster? Datos: Éster: primera palabra, del ácido, con ‑ato; segunda, «de» y el alcohol con ‑ilo. met 1, et 2, prop 3, but 4, pent 5, hex 6, hept 7, oct 8, non 9 carbonos. Alternativas: A) butanoico de metilo   B) butanoato de metilo   C) metanoato de butilo   D) pentanoato de metilo",
       "respuesta": "B) butanoato de metilo",
       "pasos": [
         "El ácido da «butanoato» y el alcohol, «de metilo». Además sale agua.",
@@ -56,7 +56,7 @@
     {
       "id": "p6",
       "nivel": "intermedio",
-      "enunciado": "Este compuesto es CH₃–CH(NH₂)–CH₃. ¿Cuál es su nombre IUPAC? Datos: met 1, et 2, prop 3, but 4, pent 5, hex 6, hept 7, oct 8, non 9 carbonos. Sufijos: -ol alcohol, -al aldehído, -ona cetona, -oico ácido, -amina, -amida, -nitrilo. El número va antes del sufijo, como en but-2-eno; se omite si solo cabe una posición. Alternativas: A) propan-2-amina   B) propanal   C) ácido propanoico   D) propanamida   E) propan-1-amina",
+      "enunciado": "Este compuesto es CH₃–CH(NH₂)–CH₃. ¿Cuál es su nombre IUPAC? Datos: met 1, et 2, prop 3, but 4, pent 5, hex 6, hept 7, oct 8, non 9 carbonos. Sufijos: ‑ol alcohol, ‑al aldehído, ‑ona cetona, ‑oico ácido, ‑amina, ‑amida, ‑nitrilo. El número va antes del sufijo, como en but-2-eno; se omite si solo cabe una posición. Alternativas: A) propan-2-amina   B) propanal   C) ácido propanoico   D) propanamida   E) propan-1-amina",
       "respuesta": "A) propan-2-amina",
       "pasos": [
         "Es una amina de 3 carbonos, contando el del grupo.",
@@ -66,21 +66,21 @@
     {
       "id": "p7",
       "nivel": "avanzado",
-      "enunciado": "Se trata de pentan-2-ona. ¿Cuál es su fórmula molecular? Datos: met 1, et 2, prop 3, but 4, pent 5, hex 6, hept 7, oct 8, non 9 carbonos. Aldehído: termina en -al. Cetona: termina en -ona, con el número del carbono del C=O. Cada C forma cuatro enlaces; cada O, dos; cada N, tres; cada H, uno. Alternativas: A) C₄H₈O   B) C₅H₁₀O   C) C₅H₈O   D) C₆H₁₂O   E) C₅H₁₀O₂",
+      "enunciado": "Se trata de pentan-2-ona. ¿Cuál es su fórmula molecular? Datos: met 1, et 2, prop 3, but 4, pent 5, hex 6, hept 7, oct 8, non 9 carbonos. Aldehído: termina en ‑al. Cetona: termina en ‑ona, con el número del carbono del C=O. Cada C forma cuatro enlaces; cada O, dos; cada N, tres; cada H, uno. Alternativas: A) C₄H₈O   B) C₅H₁₀O   C) C₅H₈O   D) C₆H₁₂O   E) C₅H₁₀O₂",
       "respuesta": "B) C₅H₁₀O",
       "pasos": [
-        "Son 5 carbonos; un alcano tendría 12 H y el C=O quita 2.",
+        "Son 5 carbonos; con solo enlaces simples llevarían 12 H y el C=O quita 2.",
         "2 · 5 + 2 − 2 = 10   →   C₅H₁₀O"
       ]
     },
     {
       "id": "p8",
       "nivel": "avanzado",
-      "enunciado": "Nombra este alcohol ramificado: CH₃–C(CH₃)(OH)–CH₂–CH₃. ¿Cuál es su nombre IUPAC? Datos: met 1, et 2, prop 3, but 4, pent 5, hex 6, hept 7, oct 8, non 9 carbonos. La cadena principal lleva el grupo; se numera para darle el número menor. Sufijo de alcohol: -ol. Ramas: CH₃ es metil y CH₂–CH₃ es etil. Llevan el número del carbono donde cuelgan. Alternativas: A) pentan-2-ol   B) 3-metilbutan-3-ol   C) 2-metilbutan-2-ol   D) 2-metilbutan-1-ol",
-      "respuesta": "C) 2-metilbutan-2-ol",
+      "enunciado": "Nombra este alcohol ramificado: CH₃–C(CH₃)(OH)–CH₂–CH₂–CH₃. ¿Cuál es su nombre IUPAC? Datos: met 1, et 2, prop 3, but 4, pent 5, hex 6, hept 7, oct 8, non 9 carbonos. La cadena principal lleva el grupo; se numera para darle el número menor. Sufijo de alcohol: ‑ol. Ramas: CH₃ es metil y CH₂–CH₃ es etil. Llevan el número del carbono donde cuelgan. Alternativas: A) hexan-2-ol   B) 4-metilpentan-4-ol   C) 2-metilpentan-2-ol   D) 2-metilpentan-1-ol",
+      "respuesta": "C) 2-metilpentan-2-ol",
       "pasos": [
         "La cadena principal es la más larga que lleva el OH; el OH recibe el número menor y la rama, el suyo.",
-        "Resultado: 2-metilbutan-2-ol"
+        "Resultado: 2-metilpentan-2-ol"
       ]
     }
   ]
