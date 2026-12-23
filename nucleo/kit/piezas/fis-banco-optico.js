@@ -26,7 +26,7 @@
  *   tapa: false,                                      // lente tapada en su mitad de arriba
  *   grosor: 0..1,                                     // curvatura dibujada de la lente (fabricante)
  *   rotulos: { o: 'do = 30 cm', i: 'di = 15 cm', f: 'f = 10 cm' },
- *   colores: { o: 'h', i: 'd', f: 'i', r: 'tinta' }
+ *   colores: { o: 'o', i: 'f', f: 'i', r: 'tinta' }
  * }
  * estado = { paso }: el rayo k aparece en el paso k + 1 y la imagen cuando ya están todos. Sin paso, todo. Pura.
  */
@@ -40,7 +40,7 @@
 })(typeof self !== 'undefined' ? self : this, function (Kit, T) {
   'use strict';
   const W = 320, ALTO = 230, EJE = 112, MEDIO_V = 86, CAJA = [4, 8, 316, 206];
-  const BASE = { o: 'h', i: 'd', f: 'i', r: 'tinta' };
+  const BASE = { o: 'o', i: 'f', f: 'i', r: 'tinta' };
 
   function geometria(d) {
     const lente = (d.tipo || 'lente') === 'lente';

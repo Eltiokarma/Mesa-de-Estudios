@@ -282,3 +282,27 @@ test('Predice 4: antes de responder, el dibujo es el caso viejo, tenue y marcado
   assert.ok(/antes: f = 10 cm/.test(t) && /\?/.test(t), t);
   assert.ok(d.velas.filter(v => v.imagen).every(v => v.tenue));
 });
+
+// Segunda auditoría (23 dic): las mesas usan los colores de la teoría (regla 4): dₒ naranja, dᵢ violeta, f turquesa,
+// θc carmín. El θ entre dos espejos es otra magnitud y va en verde, que la teoría no usa.
+test('laboratorio: las mesas pintan cada magnitud con el color de la teoría', () => {
+  const color = (m, id) => D.laboratorio.find(x => x.id === m).controles.find(c => c.id === id).color;
+  assert.equal(color('vela-imagenes', 'o'), 'c-o');
+  assert.equal(color('vela-imagenes', 'f'), 'c-i');
+  assert.equal(color('vela-imagenes', 'th'), 'c-d');
+  assert.equal(color('banco-libre', 'd'), 'c-o');
+  assert.equal(color('banco-libre', 'f'), 'c-i');
+  const vistos = new Map();
+  const mirar = x => { if (Array.isArray(x)) x.forEach(mirar); else if (x && typeof x === 'object') {
+    if (x.sub && x.sub[0] && x.sub[0].v) { vistos.set(`${x.sub[0].t}${x.sub[1]}`, x.sub[0].v); return; }
+    if (x.v && typeof x.t === 'string') vistos.set(x.t, x.v);
+    Object.values(x).forEach(mirar); } };
+  const banco = D.laboratorio.find(x => x.id === 'banco-libre'), frontera = D.laboratorio.find(x => x.id === 'frontera-libre');
+  mirar(banco.lectura({ e: 'lente+', f: 10, d: 25, h: 2 }));
+  mirar(frontera.lectura({ a: 50, m1: 'vidrio', m2: 'aire' }));
+  mirar(mesa.lectura({ caso: 'proyector', o: 15, f: 10, th: '60', t: 100 }));
+  mirar(mesa.lectura({ caso: 'dos', o: 12, f: 10, th: '60', t: 100 }));
+  assert.deepEqual(Object.fromEntries(vistos), { 'do': 'c-o', 'di': 'c-f', 'θ1': 'c-o', 'θc': 'c-h', 'θ': 'c-d' });
+  require('../../../nucleo/kit/piezas/fis-banco-optico.js');
+  assert.deepEqual(banco.dibujo({ e: 'lente+', f: 10, d: 25, h: 2 }).datos.colores, { o: 'o', i: 'f', f: 'i', r: 'tinta' });
+});

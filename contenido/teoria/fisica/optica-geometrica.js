@@ -2451,14 +2451,14 @@
 
   // =====================================================================================================================
   // Laboratorio: las cuatro mesas de antes, sin cambios (la etapa no toca el laboratorio; las escenas 3D son de la Mesa 3.0).
-  // Su código va tal cual, con sus letras y su paleta viejas (dₒ carmín, dᵢ verde), en un bloque propio para que sus
-  // nombres no choquen con los de la teoría rehecha. La mesa «fabricante» conserva el juego viejo de la idea 6.
+  // Su código va en un bloque propio para que sus nombres no choquen con los de la teoría rehecha; sus colores son los
+  // de la teoría (regla 4, segunda auditoría: dₒ naranja, dᵢ violeta, f turquesa, θc carmín; θ entre espejos, verde). La mesa «fabricante» conserva el juego viejo de la idea 6.
   // =====================================================================================================================
   const LAB = (() => {
-    const t1 = { sub: [{ v: 'c-o', t: 'θ' }, '1'] }, t2 = { sub: [{ v: 'c-i', t: 'θ' }, '2'] }, tc = { sub: [{ v: 'c-o', t: 'θ' }, 'c'] };
-    const dO = { sub: [{ v: 'c-h', t: 'd' }, 'o'] }, dI = { sub: [{ v: 'c-d', t: 'd' }, 'i'] }, fF = { v: 'c-i', t: 'f' };
+    const t1 = { sub: [{ v: 'c-o', t: 'θ' }, '1'] }, t2 = { sub: [{ v: 'c-i', t: 'θ' }, '2'] }, tc = { sub: [{ v: 'c-h', t: 'θ' }, 'c'] };
+    const dO = { sub: [{ v: 'c-o', t: 'd' }, 'o'] }, dI = { sub: [{ v: 'c-f', t: 'd' }, 'i'] }, fF = { v: 'c-i', t: 'f' };
     const n1 = { sub: ['n', '1'] }, n2 = { sub: ['n', '2'] };
-    const COL = { o: 'h', i: 'd', f: 'i', r: 'tinta' };
+    const COL = { o: 'o', i: 'f', f: 'i', r: 'tinta' };
     const rad = g => g * Math.PI / 180, grad = r => r * 180 / Math.PI;
     const refracta = (na, nb, a) => { const s = na * Math.sin(rad(a)) / nb; return s > 1 ? null : grad(Math.asin(s)); };
     const INT = () => Kit.piezas['fis-interfaz'], BANCO = () => Kit.piezas['fis-banco-optico'];
@@ -2514,7 +2514,7 @@
     // ángulo, espejo cóncavo (con la vela lejos y dentro del foco), retrovisor, lupa, proyector, lente divergente y pecera.
     // Todo lo calcula nucleo/optica3d.js (1/f = 1/dₒ + 1/dᵢ, m = −dᵢ/dₒ; imágenes de dos espejos reflejando; Snell en el
     // agua); el control t es el camino de la luz desde la llama (se mueve solo); los retos miran la imagen, no t.
-    const thS = { v: 'c-f', t: 'θ' };
+    const thS = { v: 'c-d', t: 'θ' };
     const escDe = v => O3.escena({ caso: v.caso, o: v.o, f: v.f, th: Number(v.th) });
     const cm = x => `${f(x, Math.abs(x - Math.round(x)) < 1e-9 ? 0 : 1)} cm`;
     const vela = v => {
@@ -2578,9 +2578,9 @@
           consigna: 'Elige un caso y mira cómo viaja la luz de la vela. Acerca o aleja la vela; gira para ver los rayos.',
           controles: [
             { id: 'caso', etiqueta: 'Caso', inicio: 'proyector', opciones: O3.ORDEN.map(k => ({ valor: k, texto: O3.CASOS[k].nombre })) },
-            { id: 'o', etiqueta: 'dₒ', color: 'c-h', min: 5, max: 40, paso: 1, inicio: 15, unidad: 'cm', decimales: 0 },
+            { id: 'o', etiqueta: 'dₒ', color: 'c-o', min: 5, max: 40, paso: 1, inicio: 15, unidad: 'cm', decimales: 0 },
             { id: 'f', etiqueta: '|f|', color: 'c-i', min: 5, max: 20, paso: 5, inicio: 10, unidad: 'cm', decimales: 0 },
-            { id: 'th', etiqueta: 'θ entre espejos', color: 'c-f', inicio: '60', opciones: ['120', '90', '72', '60', '45', '30'].map(k => ({ valor: k, texto: `${k}°` })) },
+            { id: 'th', etiqueta: 'θ entre espejos', color: 'c-d', inicio: '60', opciones: ['120', '90', '72', '60', '45', '30'].map(k => ({ valor: k, texto: `${k}°` })) },
             { id: 't', etiqueta: 'Luz', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 20 } },
           ],
           dibujo: vela,
@@ -2647,7 +2647,7 @@
           controles: [
             { id: 'e', etiqueta: 'Elemento', opciones: [{ valor: 'lente+', texto: 'lente convergente' }, { valor: 'lente-', texto: 'lente divergente' }, { valor: 'espejo+', texto: 'espejo cóncavo' }, { valor: 'espejo-', texto: 'espejo convexo' }] },
             { id: 'f', etiqueta: '|f|', color: 'c-i', min: 5, max: 15, paso: 5, inicio: 10, unidad: 'cm', decimales: 0 },
-            { id: 'd', etiqueta: 'dₒ', color: 'c-h', min: 2, max: 36, paso: 1, inicio: 25, unidad: 'cm', decimales: 0 },
+            { id: 'd', etiqueta: 'dₒ', color: 'c-o', min: 2, max: 36, paso: 1, inicio: 25, unidad: 'cm', decimales: 0 },
             { id: 'h', etiqueta: 'alto', min: 1, max: 4, paso: 0.5, inicio: 2, unidad: 'cm', decimales: 1 },
           ],
           dibujo: val => bancoLibre(val),
@@ -2657,7 +2657,7 @@
             const im = imgEsp(fv, val.d, val.h);
             return [dO, ` = ${f(val.d, 0)} cm: `, dI, ` = ${f(im.d, 1)} cm · m = ${f(-im.d / val.d, 2)}`];
           },
-          arrastres: [{ id: 'objeto', etiqueta: 'punta del objeto (distancia y altura)', color: 'c-h',
+          arrastres: [{ id: 'objeto', etiqueta: 'punta del objeto (distancia y altura)', color: 'c-o',
             donde: val => puntaObjeto(bancoLibre(val).datos),
             mover: (pt, val) => ({ d: dDe(bancoLibre(val).datos, pt), h: hDe(bancoLibre(val).datos, pt) }) }],
           invitaciones: [
