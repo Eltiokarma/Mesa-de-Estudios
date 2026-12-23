@@ -299,7 +299,7 @@
       solucion: [{ texto: 'Primero los negativos, del más lejano del cero al más cercano; al final, el positivo.', ecuacion: ['−2 < −1,5 < −0,3 < 0,5'] }],
       respuesta: [RES('−2 < −1,5 < −0,3 < 0,5')] },
     { nivel: 1, titulo: 'Sumar a los dos lados',
-      enunciado: ['Si ', a, ' < ', b, ', ¿qué relación hay entre a + 7 y b + 7?'], datos: [DD.sumar],
+      enunciado: ['Si ', a, ' < ', b, ', ¿qué relación hay entre a + 7 y b + 7?'], datos: [DD.recta, 'Sumar 7 corre un número 7 lugares a la derecha en la recta'],
       solucion: [{ texto: 'Sumar 7 corre los dos números 7 lugares a la derecha, y el orden se queda.', ecuacion: ['a + 7 < b + 7'] }],
       respuesta: [RES('a + 7 < b + 7')] },
     { nivel: 1, titulo: 'Por un número negativo',
@@ -320,8 +320,8 @@
       solucion: [{ texto: 'Se multiplica por −3, que es negativo, y el sentido se invierte.', ecuacion: ['−3a > −3b'] }, { texto: 'Se suma 10 a los dos lados, y el sentido se queda.', ecuacion: ['10 − 3a > 10 − 3b'] }],
       respuesta: [RES('10 − 3a > 10 − 3b')] },
     { nivel: 2, titulo: 'Sumar dos desigualdades',
-      enunciado: ['Si ', a, ' < 4 y c < 1, ¿qué se puede asegurar de a + c?'], datos: [DD.sumarDos],
-      solucion: [{ texto: 'Las dos desigualdades tienen el mismo sentido, así que se suman lado a lado.', ecuacion: ['a + c < 4 + 1 = 5'] }],
+      enunciado: ['Si ', a, ' < 4 y c < 1, ¿qué se puede asegurar de a + c?'], datos: [DD.sumar],
+      solucion: [{ texto: 'Sumar c a los dos lados de a < 4 da a + c < 4 + c. Como c < 1, 4 + c es menor que 5. Es lo mismo que sumar las dos desigualdades lado a lado.', ecuacion: ['a + c < 4 + c < 4 + 1 = 5'] }],
       respuesta: [RES('a + c < 5')] },
     { nivel: 2, titulo: 'Los precios suben igual',
       enunciado: ['En un mercado, el kilo de papa cuesta menos que el de olluco. Si a los dos les suben S/ 0,50, ¿cuál cuesta menos?'],
@@ -384,10 +384,13 @@
       respuesta: [letra('D'), ', ', RES('−3 °C')] },
   ];
 
+// El juego multiplica por k y suma m (pasada final del 23 dic): la Predice pregunta por 5 − a, que es −1·a + 5, y el
+  // lector en frío no había tocado ninguna suma. m llega solo a 3, así que el caso de la Predice no se puede armar.
+  // Cada resultado va en su fila, para que los dos rótulos no se encimen cuando caen cerca.
   const juego1 = v => recta(-12, 12, [
     { tipo: 'punto', x: v.a, color: 'o', fila: 1, rotulo: 'a' }, { tipo: 'punto', x: v.b, color: 'i', fila: 1, rotulo: 'b' },
-    { tipo: 'punto', x: v.k * v.a, color: 'o', fila: 2, rotulo: 'k·a' }, { tipo: 'punto', x: v.k * v.b, color: 'i', fila: 2, rotulo: 'k·b' },
-  ], `Recta de −12 a 12: a = ${f(v.a)} y b = ${f(v.b)} abajo; k·a = ${f(v.k * v.a)} y k·b = ${f(v.k * v.b)} arriba`, { filas: 2, cada: 4 });
+    { tipo: 'punto', x: v.k * v.a + v.m, color: 'o', fila: 2, rotulo: 'k·a + m' }, { tipo: 'punto', x: v.k * v.b + v.m, color: 'i', fila: 3, rotulo: 'k·b + m' },
+  ], `Recta de −12 a 12: a = ${f(v.a)} y b = ${f(v.b)} abajo; k·a + m = ${f(v.k * v.a + v.m)} y k·b + m = ${f(v.k * v.b + v.m)} arriba`, { filas: 3, cada: 4 });
   const relDe = (p, s) => (p < s ? '<' : p > s ? '>' : '=');
   const PUNTOS1 = (desde = [0, 1, 2]) => [
     { tipo: 'punto', x: -1, color: 'o', fila: 1, rotulo: 'a', desde: desde[0] }, { tipo: 'punto', x: 2, color: 'i', fila: 1, rotulo: 'b', desde: desde[0] },
@@ -401,7 +404,7 @@
     temas: ['Axiomas de cuerpo y de orden', 'Desigualdades'],
     pieza: 'recta',
     aprendizaje: 'Sumar, restar o multiplicar por un positivo conserva el orden; un negativo lo invierte; dos desigualdades del mismo sentido se suman, pero no se restan.',
-    actividad: 'Multiplicar dos números por un mismo factor y ver si cambian de lugar.',
+    actividad: 'Multiplicar dos números por un factor, sumarles un número y ver si cambian de lugar.',
     // Lee: el menor está a la izquierda, también entre negativos; no toca restar de un número (la predicción).
     lee: {
       tarjetas: [
@@ -409,27 +412,28 @@
           pieza: 'alg-reales', dibujo: { datos: { objeto: 'termometros', t1: -8, t2: -3, n1: 'Madrugada 1', n2: 'Madrugada 2' }, estado: {} } },
         { titulo: 'La recta numérica', texto: 'Cada número real tiene su lugar en la recta numérica, y de dos números el menor queda siempre a la izquierda. Una desigualdad los compara con <, >, ≤ o ≥; con la raya de abajo, vale también la igualdad.',
           ecuacion: ['−8 < −3', SEP, '−3 ≤ −3'] },
-        { titulo: 'Qué mirar al jugar', texto: 'En el juego multiplicas a y b por un mismo factor k. Mira si k·a se queda a la izquierda de k·b o si los dos cambian de lugar.',
+        { titulo: 'Qué mirar al jugar', texto: 'En el juego multiplicas a y b por un mismo factor k y les sumas un mismo número m. Mira si k·a + m se queda a la izquierda de k·b + m o si los dos cambian de lugar.',
           ecuacion: [a, ' < ', b] },
       ],
     },
     ejemplos: EJEMPLOS_1,
     juega: {
-      consigna: 'Arrastra a y b sobre la recta y elige el factor k. Arriba aparecen k·a y k·b, con el color de su número.',
+      consigna: 'Arrastra a y b, y elige el factor k y el sumando m. Arriba salen k·a + m y k·b + m.',
       mision: {
-        texto: 'Con a < b, elige un k que ponga k·a a la derecha de k·b.',
-        logrado: v => v.a < v.b && v.k * v.a > v.k * v.b,
-        bien: 'Listo: con k negativo, k·a pasó a la derecha y el orden se invirtió.',
+        texto: 'Con a < b, suma un m y logra k·a + m > k·b + m.',
+        logrado: v => v.a < v.b && v.m !== 0 && v.k * v.a + v.m > v.k * v.b + v.m,
+        bien: 'Listo: con k negativo el orden se invirtió, y sumar m no lo cambió.',
       },
       voz: 'Prueba también con k = 0 y mira dónde quedan los dos.',
-      leyenda: [{ s: a, t: 'el primer número' }, { s: b, t: 'el segundo número' }, { s: 'k', t: 'el factor que multiplica a los dos' }],
+      leyenda: [{ s: a, t: 'el primer número' }, { s: b, t: 'el segundo número' }, { s: 'k', t: 'el factor que multiplica a los dos' }, { s: 'm', t: 'el número que se suma a los dos' }],
       controles: [
         { id: 'a', etiqueta: 'a =', color: 'c-o', min: -4, max: 4, paso: 1, inicio: -2, decimales: 0 },
         { id: 'b', etiqueta: 'b =', color: 'c-i', min: -4, max: 4, paso: 1, inicio: 3, decimales: 0 },
-        { id: 'k', etiqueta: 'Factor k =', min: -3, max: 3, paso: 1, inicio: 2, decimales: 0 },
+        { id: 'k', etiqueta: 'Factor k =', min: -2, max: 2, paso: 1, inicio: 2, decimales: 0 },
+        { id: 'm', etiqueta: 'Sumando m =', min: -3, max: 3, paso: 1, inicio: 0, decimales: 0 },
       ],
       dibujo: v => ({ datos: juego1(v), estado: {} }),
-      lectura: v => [`k·a = ${f(v.k * v.a)} y k·b = ${f(v.k * v.b)}: k·a ${relDe(v.k * v.a, v.k * v.b)} k·b`],
+      lectura: v => [`k·a + m = ${f(v.k * v.a + v.m)} y k·b + m = ${f(v.k * v.b + v.m)}: ${f(v.k * v.a + v.m)} ${relDe(v.k * v.a, v.k * v.b)} ${f(v.k * v.b + v.m)}`],
       minimo: 3,
       arrastres: [
         { id: 'a', etiqueta: 'el número a', color: 'c-o', donde: v => enRecta(juego1(v), v.a, 1), mover: (pt, v) => ({ a: deRecta(juego1(v), pt.x) }) },
@@ -608,7 +612,7 @@
   const EJEMPLOS_2 = [
     { nivel: 1, titulo: 'La ficha del taller',
       enunciado: ['La ficha de un taller pide cintas desde 12 cm hasta 16 cm, las dos medidas incluidas. Escribe ese tramo como intervalo.'],
-      datos: [DD.corchete, 'x: el largo de la cinta, en cm'], figura: OBJ({ objeto: 'ficha', titulo: 'TALLER', lineas: ['Cintas: desde 12 cm', 'hasta 16 cm'] }),
+      datos: [DD.corchete, 'x: el largo de la cinta, en cm'], figura: OBJ({ objeto: 'ficha', titulo: 'TALLER', lineas: ['Cintas: desde 12 cm', 'hasta 16 cm'], tramo: [12, 16] }),
       solucion: [{ texto: 'Los dos extremos entran, así que los dos llevan corchete.', ecuacion: ['12 ≤ x ≤ 16  ⇔  x ∈ [12; 16]'] }],
       respuesta: [RES('[12; 16]')] },
     { nivel: 1, titulo: 'De intervalo a desigualdad',
@@ -722,7 +726,7 @@
     lee: {
       tarjetas: [
         { titulo: 'La ficha del taller', texto: 'En un taller de costura, la ficha pide cintas desde 12 cm hasta 16 cm. Sirven 12 cm, 13,5 cm y 16 cm, y también 14,25 cm: un intervalo junta todos los números entre dos extremos, no solo los enteros.',
-          pieza: 'alg-reales', dibujo: { datos: { objeto: 'ficha', titulo: 'TALLER', lineas: ['Cintas: desde 12 cm', 'hasta 16 cm'] }, estado: {} } },
+          pieza: 'alg-reales', dibujo: { datos: { objeto: 'ficha', titulo: 'TALLER', lineas: ['Cintas: desde 12 cm', 'hasta 16 cm'], tramo: [12, 16] }, estado: {} } },
         { titulo: 'Corchetes', texto: 'El corchete [ o ] dice que el extremo entra, y ⟨ o ⟩ dice que no entra. Así, [12; 16] tiene al 12 y al 16, y ⟨12; 16⟩ los deja fuera. En la recta, un círculo lleno entra y uno vacío no. El signo ∈ se lee «pertenece a», y ⇔, «es lo mismo que».',
           ecuacion: ['12 ≤ x ≤ 16  ⇔  x ∈ [12; 16]'] },
         { titulo: 'Qué mirar al jugar', texto: 'En el juego mueves los dos extremos y decides si cada uno entra. Lee abajo cómo se escribe el tramo con sus corchetes.' },
@@ -1216,15 +1220,15 @@
       solucion: [{ texto: 'Se multiplica por 3, que es positivo, cada extremo de 2 ≤ x ≤ 3.', ecuacion: ['6 ≤ 3x ≤ 9'] }],
       respuesta: ['Entre ', RES('S/ 6 y S/ 9'), '.'] },
     { nivel: 1, titulo: 'Sumar a un intervalo',
-      enunciado: ['Si ', x, ' ∈ ⟨−1; 4], ¿en qué intervalo está x + 3?'], datos: [DD.sumar],
+      enunciado: ['Si ', x, ' ∈ ⟨−1; 4], ¿en qué intervalo está x + 3?'], datos: ['x ∈ ⟨−1; 4] es lo mismo que −1 < x ≤ 4', 'Sumar 3 corre un número 3 lugares a la derecha en la recta'],
       solucion: [{ texto: 'Se suma 3 a cada extremo; los corchetes se quedan.', ecuacion: ['−1 + 3 = 2', SEP, '4 + 3 = 7'] }],
       respuesta: [RES('⟨2; 7]')] },
     { nivel: 1, titulo: 'Multiplicar por 2',
-      enunciado: ['Si ', x, ' ∈ [−2; 5⟩, ¿en qué intervalo está 2x?'], datos: [DD.positivo],
+      enunciado: ['Si ', x, ' ∈ [−2; 5⟩, ¿en qué intervalo está 2x?'], datos: ['x ∈ [−2; 5⟩ es lo mismo que −2 ≤ x < 5', '2x: el doble de x'],
       solucion: [{ texto: 'Se multiplica por 2, que es positivo, cada extremo; los corchetes se quedan.', ecuacion: ['2 · (−2) = −4', SEP, '2 · 5 = 10'] }],
       respuesta: [RES('[−4; 10⟩')] },
     { nivel: 1, titulo: 'Cambiar de signo',
-      enunciado: ['Si ', x, ' ∈ [1; 4], ¿en qué intervalo está −x?'], datos: [DD.negativo],
+      enunciado: ['Si ', x, ' ∈ [1; 4], ¿en qué intervalo está −x?'], datos: ['x ∈ [1; 4] es lo mismo que 1 ≤ x ≤ 4', '−x: el opuesto de x, a la misma distancia del 0 y al otro lado'],
       solucion: [{ texto: 'Multiplicar por −1 da vuelta el orden: el 4 da −4, que pasa a ser el menor.', ecuacion: ['1 ≤ x ≤ 4  ⇒  −4 ≤ −x ≤ −1'] }],
       respuesta: [RES('[−4; −1]')] },
     { nivel: 1, titulo: 'De metros a centímetros',
@@ -1306,12 +1310,17 @@
       respuesta: [letra('B'), ', ', RES('⟨−3/4; −1/2⟩')] },
   ];
 
-  const X4 = T(1, true, 3, false);
-  const R4 = v => (v.k === 0 ? [T(v.m, 1, v.m, 1)] : v.k > 0 ? [T(v.k + v.m, true, 3 * v.k + v.m, false)] : [T(3 * v.k + v.m, false, v.k + v.m, true)]);
-  const juego4 = v => recta(-14, 14, [
-    { tipo: 'intervalo', a: 1, b: 3, ca: true, cb: false, color: 'o', fila: 2, rotulo: '[1; 3⟩' },
-    ...trozos(R4(v), 'f', 1, linTxt(v.k, v.m)),
-  ], `x recorre [1; 3⟩; ${linTxt(v.k, v.m)} recorre ${conjunto(R4(v))}`, { filas: 2, cada: 4 });
+// Juego de la idea 4 (pasada final del 23 dic). x recorre [1; 2⟩ y el alumno elige la expresión: kx + m o k/x + m. Con
+  // la segunda toca un inverso antes de la Predice (1/x en [2; 5], que aquí no se puede armar: el intervalo de x es otro).
+  // La recta va de −7 a 7 (antes, de −14 a 14) y x va en la fila de arriba, separada del resultado.
+  const X4 = T(1, true, 2, false);
+  const expTxt = v => (v.e === 'div' ? (v.k === 0 ? f(v.m) : `${f(v.k)}/x${v.m ? ` ${v.m > 0 ? '+' : '−'} ${f(Math.abs(v.m))}` : ''}`) : linTxt(v.k, v.m));
+  // Valor en x = 1 (entra) y en x = 2 (no entra); se ordenan de menor a mayor con su corchete.
+  const R4 = v => { const p = v.k + v.m, q = (v.e === 'div' ? v.k / 2 : 2 * v.k) + v.m; return p === q ? [T(p, 1, p, 1)] : p < q ? [T(p, true, q, false)] : [T(q, false, p, true)]; };
+  const juego4 = v => recta(-7, 7, [
+    { tipo: 'intervalo', a: 1, b: 2, ca: true, cb: false, color: 'o', fila: 3, rotulo: '[1; 2⟩' },
+    ...trozos(R4(v), 'f', 1, expTxt(v)),
+  ], `x recorre [1; 2⟩; ${expTxt(v)} recorre ${conjunto(R4(v))}`, { filas: 3, cada: 1 });
   const PRED4 = (extra, alt) => recta(0, 6, [{ tipo: 'intervalo', a: 2, b: 5, ca: true, cb: true, color: 'o', fila: 2, rotulo: '[2; 5]' }, ...extra], alt, { filas: 2 });
   const acotar = {
     id: 'acotar',
@@ -1320,7 +1329,7 @@
     temas: ['Acotar expresiones'],
     pieza: 'recta',
     aprendizaje: 'Si x está en un intervalo, kx + m se calcula en cada extremo; con k negativo o con 1/x, los extremos se dan vuelta.',
-    actividad: 'Elegir k y m y ver dónde queda kx + m mientras x recorre un intervalo.',
+    actividad: 'Elegir una expresión con k y m y ver dónde queda mientras x recorre un intervalo.',
     // Lee: acotar con un ejemplo de k positivo; no toca 1/x (la predicción) ni el k negativo (lo descubre el juego).
     lee: {
       tarjetas: [
@@ -1328,25 +1337,26 @@
           pieza: 'alg-reales', dibujo: { datos: { objeto: 'balanza', pantalla: '2,4 kg', precio: 'Papa: S/ 3 el kilo' }, estado: {} } },
         { titulo: 'Extremo por extremo', texto: 'Si x está en un intervalo, la expresión se calcula en cada extremo. Con 3x, el extremo menor da el valor menor y cada corchete se queda en su lugar.',
           ecuacion: ['2 ≤ x ≤ 3  ⇒  6 ≤ 3x ≤ 9'] },
-        { titulo: 'Qué mirar al jugar', texto: 'En el juego, x recorre [1; 3⟩ y tú eliges k y m. Mira en qué intervalo queda kx + m y qué corchete lleva cada uno de sus extremos.' },
+        { titulo: 'Qué mirar al jugar', texto: 'En el juego, x recorre [1; 2⟩ y tú eliges la expresión, k y m. Mira en qué intervalo queda y qué corchete lleva cada uno de sus extremos.' },
       ],
     },
     ejemplos: EJEMPLOS_4,
     juega: {
-      consigna: 'x recorre [1; 3⟩, en naranja. Elige k y m: en violeta, el intervalo donde queda kx + m.',
+      consigna: 'x recorre [1; 2⟩, en naranja. Elige la expresión, k y m: en violeta, el intervalo donde queda.',
       mision: {
-        texto: 'Elige k y m para que kx + m recorra ⟨−2; 2].',
-        logrado: v => v.k === -2 && v.m === 4,
-        bien: 'Listo: con k = −2, los extremos cambiaron de lugar con sus corchetes.',
+        texto: 'Elige la expresión, k y m para que recorra ⟨−1; 1].',
+        logrado: v => { const R = R4(v)[0]; return R.a === -1 && R.b === 1 && !R.ca && !!R.cb; },
+        bien: 'Listo: los extremos cambiaron de lugar, cada uno con su corchete.',
       },
-      voz: 'Prueba un k negativo y mira qué pasa con los corchetes.',
-      leyenda: [{ s: IX('[1; 3⟩'), t: 'el intervalo que recorre x' }, { s: RES('kx + m'), t: 'la expresión, con sus extremos' }, { s: 'k', t: 'el número que multiplica a x' }, { s: 'm', t: 'el número que se suma' }],
+      voz: 'Prueba un k negativo. Después cambia la expresión a k/x + m.',
+      leyenda: [{ s: IX('[1; 2⟩'), t: 'el intervalo que recorre x' }, { s: RES('violeta'), t: 'el intervalo de la expresión' }, { s: 'k', t: 'el número que multiplica o se divide' }, { s: 'm', t: 'el número que se suma' }],
       controles: [
-        { id: 'k', etiqueta: 'k =', min: -3, max: 3, paso: 1, inicio: 2, decimales: 0 },
-        { id: 'm', etiqueta: 'm =', min: -4, max: 4, paso: 1, inicio: 0, decimales: 0 },
+        { id: 'e', etiqueta: 'Expresión', opciones: [{ valor: 'lin', texto: 'kx + m' }, { valor: 'div', texto: 'k/x + m' }] },
+        { id: 'k', etiqueta: 'k =', min: -2, max: 2, paso: 1, inicio: 2, decimales: 0 },
+        { id: 'm', etiqueta: 'm =', min: -3, max: 3, paso: 1, inicio: 0, decimales: 0 },
       ],
       dibujo: v => ({ datos: juego4(v), estado: {} }),
-      lectura: v => [`${linTxt(v.k, v.m)} ∈ `, RES(conjunto(R4(v)))],
+      lectura: v => [`${expTxt(v)} ∈ `, RES(conjunto(R4(v)))],
       minimo: 3,
       arrastres: [{ id: 'm', etiqueta: 'el valor de kx + m en x = 1', color: 'c-f', donde: v => enRecta(juego4(v), v.k + v.m, 1), mover: (pt, v) => ({ m: deRecta(juego4(v), pt.x) - v.k }) }],
     },

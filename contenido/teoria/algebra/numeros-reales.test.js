@@ -164,7 +164,7 @@ test('nada antes de Predice trae su respuesta (Lee, consigna, misión, leyenda, 
     if (r.length >= 2) assert.ok(!antes.includes(r), `${i.id}: «${r}» aparece antes de Predice`);
     if (r.length >= 2) assert.ok(!lecturas.map(plano).some(l => l.includes(r)), `${i.id}: la lectura del juego trae «${r}»`);
   }
-  // A mano: la idea 2 no muestra ∞ antes de Predice; la idea 4 no invierte antes de Predice (el juego es kx + m); la
+  // A mano: la idea 2 no muestra ∞ antes de Predice; la idea 4 no trae 1/x en «Lee» (el juego sí deja probar k/x + m, con otro intervalo); la
   // idea 5 no dice que a un conjunto le falte su mayor o su menor elemento.
   const N = idea('notacion');
   assert.ok(!/∞/.test(plano([N.lee.tarjetas.map(t => [t.texto, t.ecuacion]), N.juega.consigna])));
@@ -326,4 +326,42 @@ test('idea 3: los ejemplos con dos tramos acotados traen la recta con los dos, s
     const r = plano(e.respuesta).replace(/^[A-E], /, '');
     if (/[;∅]/.test(r)) assert.ok(!plano(e.figura.datos.elementos.map(x => x.rotulo)).includes(r) && !e.figura.datos.alt.includes(r), `${e.titulo}: la figura dice ${r}`);
   }
+});
+
+// ---------- Pasada final del 23 dic (segunda ronda del lector) ----------
+test('idea 1: el juego multiplica y suma, y el caso de la Predice (5 − a, o sea k = −1 y m = 5) no se puede armar', () => {
+  const J = idea('orden').juega, g = Teoria.grilla(J.controles);
+  assert.ok(J.controles.some(c => c.id === 'm'), 'falta el sumando m');
+  assert.ok(g.some(v => v.k < 0 && v.m !== 0 && J.mision.logrado(v)), 'nadie cumple la misión con k negativo y m distinto de 0');
+  assert.ok(!g.some(v => v.k === -1 && v.m === 5), 'el juego arma 5 − a');
+  for (const v of g) {
+    const d = J.dibujo(v).datos, arriba = d.elementos.filter(e => e.fila > 1).map(e => e.x);
+    assert.deepEqual(arriba, [v.k * v.a + v.m, v.k * v.b + v.m]);
+    assert.ok(arriba.every(x => x >= d.min && x <= d.max), `fuera de la recta: ${JSON.stringify(v)}`);
+    assert.ok(J.mision.logrado(v) === (v.a < v.b && v.m !== 0 && v.k < 0), JSON.stringify(v));
+  }
+});
+
+test('idea 4: el juego deja probar kx + m y k/x + m sobre [1; 2⟩; cada lectura sale de recorrer x, y no arma la Predice', () => {
+  const J = idea('acotar').juega, g = Teoria.grilla(J.controles);
+  assert.ok(g.some(v => v.e === 'div') && g.some(v => v.e === 'lin'));
+  for (const v of g) {
+    const fx = x => (v.e === 'div' ? v.k / x : v.k * x) + v.m, lect = plano(J.lectura(v)), S = leer(lect.split(' ∈ ')[1]);
+    assert.ok(S, `no se lee: ${lect}`);
+    // Por otra ruta: 400 valores de x en [1; 2⟩ caen dentro; el valor en x = 2 no está, salvo que la expresión sea constante.
+    for (let n = 0; n < 400; n++) assert.ok(S.pert(fx(1 + n / 400)), `${lect}: falla con x = ${1 + n / 400}`);
+    assert.equal(S.pert(fx(2)), v.k === 0, `${lect}: el valor en x = 2`);
+    for (const dy of [-0.26, 0.26]) for (const y of [fx(1), fx(2)]) if ((y + dy - fx(1)) * (y + dy - fx(2)) > 0) assert.ok(!S.pert(y + dy), `${lect}: sobra ${y + dy}`);
+    const d = J.dibujo(v).datos;
+    assert.ok(d.elementos.every(e => [e.a, e.b, e.x].filter(z => z !== undefined && z !== null).every(z => z >= d.min && z <= d.max)), `fuera de la recta: ${lect}`);
+    assert.ok(!/1\/5|0,2\b/.test(lect), `la lectura trae un extremo de la Predice: ${lect}`);
+  }
+  assert.ok(!/\[2; 5\]/.test(plano([J.consigna, J.mision.texto, J.leyenda.map(l => [l.s, l.t])])));
+});
+
+test('ejemplos de un solo paso: el Dato da lo que se necesita, no la propiedad ya aplicada (lector, tarjetas 01, 02 y 10)', () => {
+  const de = (id, titulo) => idea(id).ejemplos.find(e => e.titulo === titulo).datos.join(' · ');
+  assert.ok(!/conserva el sentido/.test(de('orden', 'Sumar a los dos lados')));
+  assert.ok(!/se pueden sumar lado a lado/.test(de('orden', 'Sumar dos desigualdades')));
+  for (const t of ['Sumar a un intervalo', 'Multiplicar por 2', 'Cambiar de signo']) assert.ok(!/el sentido/.test(de('acotar', t)), t);
 });
