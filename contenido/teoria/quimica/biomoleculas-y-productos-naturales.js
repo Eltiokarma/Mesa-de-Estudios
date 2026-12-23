@@ -882,7 +882,7 @@
       pieza: 'ejes',
       // Los tres primeros puntos quedan muy juntos: su rótulo va aparte, a la derecha, en renglones que no se pisan.
       datos: (() => {
-        const desde = i => (i === 0 ? 1 : i < 3 ? 2 : 3), lugar = [[1.2, 58], [2.2, 143], [3.2, 228]];
+        const desde = i => (i === 0 ? 1 : i < 3 ? 2 : 3), lugar = [[1.5, 50], [2.5, 140], [3.5, 232]];   // a la derecha de cada punto, sin tocarlo
         const d = ejesAbs(ABS.map(([k, l, n], i) => Object.assign({ x: k, y: l, desde: desde(i) }, i > 2 ? { rotulo: `${n}: ${l} nm` } : {}))).datos;
         d.curvas = d.curvas.concat(lugar.map((en, i) => ({ puntos: [en], en, rotulo: `${ABS[i][2]}: ${ABS[i][1]} nm`, desde: desde(i) })));
         return d;
