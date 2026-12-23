@@ -15,7 +15,7 @@
  *   filas: 2,                         // filas sobre la recta (el alto se reserva aunque estén vacías)
  *   elementos: [                      // en orden; cada uno aparece en el paso `desde` (0: desde el principio)
  *     { tipo: 'punto', x, color, rotulo, abierto, fila, desde },
- *     { tipo: 'intervalo', a, b, ca, cb, color, rotulo, fila, desde },  // a o b null: −∞ o +∞; ca, cb: cerrado
+ *     { tipo: 'intervalo', a, b, ca, cb, color, rotulo, fila, desde },  // a o b null: −∞ o +∞; ca, cb: cerrado; guia: false, sin guías a la recta
  *     { tipo: 'enteros', a, b, cada, color, rotulo, fila, desde },      // un punto en cada entero (o múltiplo de cada) de [a, b]
  *     { tipo: 'distancia', a, b, color, rotulo, fila, desde },          // cota entre dos valores
  *       objeto: 'elastico' (opcional): la distancia se dibuja como un elástico que se estira (más largo, más delgado)
@@ -170,8 +170,10 @@
     else tramo = T.linea(xa, y, xb, y, { color: c, grosor: gros, discontinua: disc });
     if (disc) tramo = tramo.replace(/stroke-linecap="round"/g, 'stroke-linecap="round" stroke-dasharray="6 4"');
     let puntas = '';
-    if (a !== null) puntas += guia(xa, y, g) + extremo(xa, y, c, !!e.ca, disc);
-    if (b !== null) puntas += guia(xb, y, g) + extremo(xb, y, c, !!e.cb, disc);
+    // guia: false quita las guías de este intervalo (23 dic: en la regla del espectro cruzaban los rótulos de la fila de abajo).
+    const conGuia = e.guia !== false;
+    if (a !== null) puntas += (conGuia ? guia(xa, y, g) : '') + extremo(xa, y, c, !!e.ca, disc);
+    if (b !== null) puntas += (conGuia ? guia(xb, y, g) : '') + extremo(xb, y, c, !!e.cb, disc);
     if (e.rotulo && !disc) rot = rotuloSobre(a === null ? X0 : xa, b === null ? X1 : xb, y, e.rotulo, op);
     return `<g class="kit-crece${clase}">${tramo}</g><g class="kit-aparece${clase}">${puntas}</g>${rot}`;
   }

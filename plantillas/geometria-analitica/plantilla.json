@@ -6,7 +6,7 @@
     "geometria.geometria-analitica",
     "trigonometria.recta-en-el-plano"
   ],
-  "rehacer": ["geometria.geometria-analitica"],
+  "rehacer": ["geometria.geometria-analitica", "trigonometria.recta-en-el-plano"],
   "estado": "borrador",
   "version": "0.1.0",
   "escena": "index.html",
