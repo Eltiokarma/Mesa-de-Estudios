@@ -361,9 +361,10 @@ test('auditoría: los Datos dan la fórmula general, no el paso hecho (punto 13)
   for (const d of todos) assert.ok(!/P\/2 − x|Se iguala la fórmula|está en el borde izquierdo|^A = x\(/.test(d), `atajo en Datos: «${d}»`);
 });
 
-test('regla de Karma: «En el mundo» sin cifras ni fechas, y la fuente dice que falta cotejar', () => {
+test('regla de Karma: «En el mundo» sin cifras ni fechas, y con la fuente cotejada (Suetonio, «El divino Julio», 56)', () => {
   for (const i of def.ideas.filter(i => i.mundo)) {
-    assert.match(i.mundo.fuente, /[Ff]alta cotejar/);
+    assert.doesNotMatch(i.mundo.fuente, /cotejar/i, 'nada queda «por cotejar» (segunda auditoría, 23 dic)');
+    assert.match(i.mundo.fuente, /Suetonio.*«El divino Julio», cap\. 56/);
     assert.ok(!/\d/.test(i.mundo.parrafos.join(' ') + i.mundo.hecho), 'sin dígitos en el relato');
   }
 });

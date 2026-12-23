@@ -1325,13 +1325,14 @@
       respuesta: [MR('(2; 2)')] },
   ];
 
-  // Esto pasa de verdad. Auditoría (23 dic), regla de Karma (un dato sin fuente se quita): el cifrado de César, que corre
-  // cada letra tres lugares, es saber escolar de criptografía y se cuenta sin fechas ni cifras dudosas (el «tres» es la
-  // clave misma del cifrado). La cita de Suetonio no se pudo cotejar sin red: la fuente lo dice.
+  // Esto pasa de verdad. Segunda auditoría (23 dic): la cita se cotejó con el texto de Suetonio, «El divino Julio», cap. 56
+  // (edición Loeb de J. C. Rolfe, 1914, latín e inglés, en archive.org: suetonius00rolfgoog): en las cartas a sus allegados,
+  // lo confidencial iba cifrado, y para leerlo se cambia la cuarta letra, la D, por la A, «y así las demás». El relato no
+  // dice más que eso (sin fechas ni cifras: el «tres» es la clave misma del cifrado).
   const MUNDO_4 = {
     hecho: 'Julio César corría cada letra tres lugares',
     parrafos: [
-      'Según el historiador romano Suetonio, Julio César escribía sus cartas secretas cambiando cada letra por la que está tres lugares después en el alfabeto: en lugar de la A ponía la D.',
+      'Según el historiador romano Suetonio, cuando Julio César tenía que decir algo confidencial en las cartas a sus allegados, cambiaba cada letra por la que está tres lugares después en el alfabeto: en lugar de la A ponía la D.',
       'Quien recibía la carta tenía que hacer el camino contrario, retrocediendo tres lugares cada letra para volver al mensaje original. Por eso, cifrar es una función y descifrar es su función inversa.',
     ],
     pregunta: {
@@ -1343,7 +1344,7 @@
       ],
       porque: 'Cifrar adelanta tres lugares, así que descifrar retrocede tres: de la H se vuelve a la E.',
     },
-    fuente: 'Cifrado César, ejemplo escolar de criptografía; lo cuenta Suetonio, Vida de los doce césares. Falta cotejar la cita.',
+    fuente: 'Suetonio, Vidas de los doce césares, «El divino Julio», cap. 56 (ed. de J. C. Rolfe, Loeb, 1914): al descifrar, la D vale A.',
     voz: 'Esto pasa de verdad: descifrar es invertir.',
   };
 
