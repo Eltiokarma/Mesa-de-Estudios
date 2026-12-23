@@ -2058,6 +2058,7 @@
   return {
     unidad: 'algebra.tipos-de-funciones-e-inversa',
     version: '0.4.0',
+    calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-tipos.js', '/nucleo/laminas3d.js', '/nucleo/kit/piezas/alg-lamina-3d.js'],
     colores: COLORES,

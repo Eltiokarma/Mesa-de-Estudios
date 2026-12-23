@@ -116,7 +116,7 @@ test('el validador, con calidad 2 simulada, no encuentra problemas', () => {
 test('seis ideas, en el orden del árbol; la mesa 3D sigue primera y con su id', () => {
   assert.deepEqual(def.ideas.map(i => i.id), IDS);
   assert.equal(def.estado, 'completa');
-  assert.equal(def.calidad, undefined, 'la marca de calidad la pone Gerson');
+  assert.equal(def.calidad, 2, 'calidad 2 tras la segunda auditoría (23 dic)');
   assert.deepEqual(def.laboratorio.map(m => m.id), ['sumas-3d', 'banda', 'razon', 'aritmetica']);
   assert.equal(def.laboratorio[0].pieza, 'alg-series-3d');
   assert.deepEqual(def.laboratorioIdeas['sumas-3d'], ['serie-geometrica', 'telescopica', 'progresiones']);

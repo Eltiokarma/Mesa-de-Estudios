@@ -1913,6 +1913,7 @@
   return {
     unidad: 'razonamiento-verbal.lectura-en-ingles',
     version: '0.3.0',
+    calidad: 2,
     estado: 'completa',
     letras: {},
     requiere: ['/nucleo/kit/piezas/rv-soporte.js'],

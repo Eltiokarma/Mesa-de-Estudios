@@ -2364,6 +2364,7 @@
   return {
     unidad: 'algebra.sucesiones-y-series',
     version: '0.3.0',
+    calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/arit-sucesion.js', '/nucleo/series3d.js', '/nucleo/kit/piezas/alg-series-3d.js'],
     colores: COLORES,

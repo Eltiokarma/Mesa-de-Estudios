@@ -1671,6 +1671,7 @@
   return {
     unidad: 'razonamiento-verbal.textos-filosoficos-y-cientificos',
     version: '0.3.0',
+    calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/rv-soporte.js'],
     // La unidad no usa letras de fórmula: las oraciones van numeradas y lo que hay que leer va en la leyenda de cada juego.

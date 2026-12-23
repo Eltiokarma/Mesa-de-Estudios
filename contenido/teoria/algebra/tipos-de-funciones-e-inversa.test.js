@@ -113,7 +113,7 @@ test('el validador, con calidad 2 simulada, no encuentra problemas', () => {
   const u = cat.unidades.find(x => x.id === def.unidad);
   const probs = Teoria.problemas(Object.assign({}, def, { calidad: 2 }), { temas: u.temas, semillas: 60 });
   assert.deepEqual(probs, []);
-  assert.equal(def.calidad, undefined, 'la calidad la marca Gerson, no la sesión');
+  assert.equal(def.calidad, 2, 'calidad 2 tras la segunda auditoría (23 dic)');
 });
 
 test('cinco ideas, en el orden de antes y con los mismos ids', () => {
