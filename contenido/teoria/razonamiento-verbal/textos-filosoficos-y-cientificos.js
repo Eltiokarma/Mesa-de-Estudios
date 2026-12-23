@@ -911,16 +911,20 @@
     3: ['Carla presta su cuaderno solo a quien le paga.', false, 'Carla busca su propio provecho.'],
     4: ['Dani le da la razón a Mario en todo para no pelear.', false, 'evita pelear, pero no busca su bien.'],
   };
+  // El juego de antes de esta idea elegía una de cinco oraciones (k de 1 a 5). Si a un alumno le quedó guardado un caso
+  // de ese juego con k = 5, Avance.juegosGuardados lo trae de vuelta: aquí abre en el caso 1 en vez de romperse (la mesa
+  // «amistad» retirada también se muda a k = 1 en nucleo/avance.js).
+  const caso3 = val => CASOS_3[val && val.k] || CASOS_3[1];
   const JUEGO_3 = {
     consigna: 'El club de filosofía repartió esta hoja sobre la amistad. Elige un caso y mira si cumple lo que la hoja llama amigo.',
-    mision: { texto: 'Encuentra el caso que la hoja sí llamaría amistad, aunque incomode.', logrado: val => CASOS_3[val.k][1],
+    mision: { texto: 'Encuentra el caso que la hoja sí llamaría amistad, aunque incomode.', logrado: val => caso3(val)[1],
       bien: 'El caso 2: Beto incomoda a Luis por el bien de Luis. Eso pide la hoja.' },
     voz: '¿Qué pide la hoja para llamar amigo a alguien? ¿Lo cumple el caso?',
     leyenda: [{ s: prop('naranja'), t: 'el uso de todos los días' }, { s: cubre('turquesa'), t: 'el sentido que fija la hoja' }, { s: justo('violeta'), t: 'el caso que lo cumple' }],
     controles: [{ id: 'k', etiqueta: 'Caso', opciones: [1, 2, 3, 4].map(k => ({ valor: k, texto: `${k}` })), inicio: 1 }],
-    dibujo: val => ({ datos: figTx(AMIGO, 's', { etiqueta: 'Caso', t: CASOS_3[val.k][0] }),
-      estado: { marcas: { s1: 'o', s2: 'i', frase: CASOS_3[val.k][1] ? 'f' : 'o' }, fondo: true } }),
-    lectura: val => (CASOS_3[val.k][1] ? [justo('Cumple'), `: ${CASOS_3[val.k][2]}`] : [prop('No cumple'), `: ${CASOS_3[val.k][2]}`]),
+    dibujo: val => ({ datos: figTx(AMIGO, 's', { etiqueta: 'Caso', t: caso3(val)[0] }),
+      estado: { marcas: { s1: 'o', s2: 'i', frase: caso3(val)[1] ? 'f' : 'o' }, fondo: true } }),
+    lectura: val => (caso3(val)[1] ? [justo('Cumple'), `: ${caso3(val)[2]}`] : [prop('No cumple'), `: ${caso3(val)[2]}`]),
     minimo: 3,
   };
 

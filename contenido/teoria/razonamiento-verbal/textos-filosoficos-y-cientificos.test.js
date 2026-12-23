@@ -472,3 +472,70 @@ test('lector, ronda 1: tarjetas y ejercicios que trababan (tiza, radio, generoso
   assert.ok(!/Ninguna: unos pocos casos/.test(vis));
   assert.ok(!/; pero/.test(vis), '«La trampa» va con coma antes de «pero»');
 });
+
+// Segunda auditoría (23 dic): la mudanza de las mesas retiradas, comprobada desde la unidad. La tabla de «antes» se sacó
+// de `git show origin/main:contenido/teoria/razonamiento-verbal/textos-filosoficos-y-cientificos.js` (versión 0.2.0):
+// ids, valores de cada control y qué valor cumplía cada reto de un solo caso.
+const ANTES = {
+  informe: { k: [1, 2, 3, 4], retos: { 0: { k: 3 }, 1: { k: 4 }, 2: { k: 2 } } },   // 3: «solo propone una explicación»
+  amistad: { k: [1, 2, 3, 4, 5], retos: { 0: { k: 3 }, 1: { k: 4 }, 2: { k: 2 } } },
+};
+const Avance = require('../../../nucleo/avance.js');
+const mudar = (mesa, valores, lab) => {
+  const est = { teoria: { [def.unidad]: { lab: lab || { mesa } } }, coleccion: [{ id: 'x', unidad: def.unidad, mesa, valores }] };
+  Avance.migrar(est);
+  return { caso: est.coleccion[0], lab: est.teoria[def.unidad].lab };
+};
+const enControles = (mesa, valores) => {
+  const m = def.laboratorio.find(x => x.id === mesa);
+  assert.ok(m, `la mesa de destino «${mesa}» existe en el laboratorio`);
+  assert.deepEqual(Object.keys(valores).sort(), m.controles.map(c => c.id).sort(), `${mesa}: los valores mudados son los controles de la mesa`);
+  for (const c of m.controles) assert.ok(c.opciones.some(o => o.valor === valores[c.id]), `${mesa}.${c.id} = ${JSON.stringify(valores[c.id])} no es una opción del control`);
+  assert.doesNotThrow(() => { m.dibujo(valores); m.lectura(valores); }, `${mesa}: dibuja y lee el caso mudado`);
+  return m;
+};
+test('segunda auditoría · mudanza: todo valor guardado en «informe» y «amistad» cae en un control de «cuaderno» y «amigo» (también valores raros)', () => {
+  const DESTINO = { informe: 'cuaderno', amistad: 'amigo' };
+  for (const [vieja, a] of Object.entries(DESTINO)) {
+    for (const k of [...ANTES[vieja].k, '3', 0, 9, null, undefined]) {
+      const { caso, lab } = mudar(vieja, k === undefined ? {} : { k });
+      assert.equal(caso.mesa, a, `${vieja} → ${a}`);
+      enControles(a, caso.valores);
+      assert.equal(lab.mesa, a, 'la mesa abierta también se muda');
+    }
+  }
+  // La oración de la hipótesis del informe (k 3) llega a la oración que propone del cuaderno (la 4, naranja); las demás, a una observada.
+  const cuaderno = def.laboratorio.find(m => m.id === 'cuaderno');
+  assert.match(plano(cuaderno.lectura(mudar('informe', { k: 3 }).caso.valores)), /^Propuesto/);
+  for (const k of [1, 2, 4]) assert.match(plano(cuaderno.lectura(mudar('informe', { k }).caso.valores)), /^Observado/);
+});
+test('segunda auditoría · mudanza: los retos que pasan existen en la mesa nueva y el caso mudado que cumplía el viejo cumple el nuevo; los demás no pasan', () => {
+  // informe: solo el reto 0 (la hipótesis) tiene par, el reto 1 de «cuaderno». amistad: ninguno pasa.
+  const r = mudar('informe', { k: 3 }, { mesa: 'informe', logradas: { informe: [0, 1, 2, 3] }, ayudas: { informe: { 0: 2, 1: 1, 3: 1 } } });
+  const cuaderno = def.laboratorio.find(m => m.id === 'cuaderno');
+  assert.deepEqual(r.lab.logradas.cuaderno, [1]);
+  assert.deepEqual(r.lab.ayudas.cuaderno, { 1: 2 });
+  for (const i of r.lab.logradas.cuaderno) assert.ok(cuaderno.invitaciones[i], `cuaderno tiene el reto ${i}`);
+  assert.equal(cuaderno.invitaciones[1].logrado(mudar('informe', ANTES.informe.retos[0]).caso.valores, []), true, 'lo que cumplía «solo propone una explicación» cumple «dice por qué pudieron bajar»');
+  for (const k of [1, 2, 4]) assert.equal(cuaderno.invitaciones[1].logrado(mudar('informe', { k }).caso.valores, []), false, `informe k ${k} no cumplía el reto de la hipótesis`);
+  const s = mudar('amistad', { k: 5 }, { mesa: 'amistad', logradas: { amistad: [0, 1, 2, 3] } });
+  assert.equal(s.lab.logradas.amigo, undefined, 'los retos de «amistad» eran de tesis y objeción: no hay par en «amigo»');
+});
+test('segunda auditoría · mudanza: «cuanto-dice» conserva id, controles, valores y el sentido de sus cuatro retos; los juegos viejos no rompen', () => {
+  const m = def.laboratorio.find(x => x.id === 'cuanto-dice');
+  assert.deepEqual(m.controles.map(c => [c.id, c.opciones.map(o => o.valor)]), [['metodo', ['compara', 'no']], ['verbo', ['juntos', 'quiza', 'causa']], ['alcance', ['diez', 'todos']]]);
+  const combos = ['compara', 'no'].flatMap(metodo => ['juntos', 'quiza', 'causa'].flatMap(verbo => ['diez', 'todos'].map(alcance => ({ metodo, verbo, alcance }))));
+  const cumplen = i => combos.filter(v => m.invitaciones[i].logrado(v, [])).map(v => `${v.metodo} ${v.verbo} ${v.alcance}`);
+  // Lo que cumplía cada reto en la versión 0.2.0 (calculado con el archivo de origin/main).
+  assert.deepEqual(cumplen(0), ['no causa todos']);
+  assert.deepEqual(cumplen(1), ['compara juntos todos', 'compara quiza todos', 'compara causa diez', 'compara causa todos']);
+  assert.deepEqual(cumplen(2), ['compara quiza diez']);
+  assert.equal(m.invitaciones[3].logrado({ metodo: 'compara', verbo: 'quiza', alcance: 'diez' }, [{ metodo: 'compara', verbo: 'causa', alcance: 'diez' }]), true);
+  assert.equal(m.invitaciones.length, 4);
+  // Juegos de las ideas que conservan su id: el de texto-filosofico elegía entre cinco oraciones. Un caso viejo con k 5
+  // vuelve por Avance.juegosGuardados; el juego nuevo lo abre en el caso 1 (no hay entrada en JUEGOS_CAMBIADOS: reportado).
+  const I3 = IDEAS[2];
+  assert.doesNotThrow(() => { I3.juega.dibujo({ k: 5 }); I3.juega.lectura({ k: 5 }); I3.juega.mision.logrado({ k: 5 }); });
+  assert.deepEqual(I3.juega.lectura({ k: 5 }), I3.juega.lectura({ k: 1 }));
+  for (const k of [1, 2, 3, 4]) assert.doesNotThrow(() => { IDEAS[0].juega.dibujo({ k }); IDEAS[0].juega.lectura({ k }); });
+});
