@@ -1,0 +1,22 @@
+{
+  "id": "rm-movimientos-ideas",
+  "titulo": "Movimiento de figuras: trasladar, girar, reflejar, ampliar, rodar y barrer",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-matematico.transformaciones-de-figuras"
+  ],
+  "temas": [
+    "Congruencia de figuras",
+    "Rotación y traslación",
+    "Rodamiento y recorrido de un punto",
+    "Área de la región generada",
+    "Semejanza de figuras",
+    "Aplicaciones de áreas"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}
