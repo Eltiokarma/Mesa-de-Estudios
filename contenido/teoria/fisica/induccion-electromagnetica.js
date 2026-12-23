@@ -2132,10 +2132,12 @@
         logrado: val => esp3(val).Phi < -1e-9,
         bien: 'Pasó de 90°: el campo entra por la otra cara de la espira.',
         pista: 'Inclina la espira más allá de 90° y mira la flecha n.' },
-      { texto: 'Deja el flujo en la mitad del que daría la espira de frente.',
-        logrado: val => igual(esp3(val).cos, 0.5),
-        bien: 'A 60°, la sombra mide la mitad del área: cos 60° = 1/2.',
-        pista: 'La sombra tiene que medir la mitad de la espira.' },
+      // Segunda auditoría (23 dic): este reto pedía «la mitad del flujo de frente» (60°), el mismo par de la Predice de la
+      // idea 1 (regla 3). Ahora pide voltear la espira: el caso del cambio de flujo 2·B·A.
+      { texto: 'Deja el flujo igual de grande que de frente, pero negativo.',
+        logrado: val => igual(esp3(val).cos, -1),
+        bien: 'A 180° queda de frente otra vez, pero volteada: el campo entra por su otra cara.',
+        pista: 'Sigue inclinando hasta que la flecha n apunte hacia abajo.' },
       { texto: 'Guarda dos casos con el mismo flujo y distinta inclinación.',
         logrado: (val, guardados) => guardados.some(a => guardados.some(b => a.th !== b.th && Math.abs(esp3(a).Phi) > 1e-9 && igual(esp3(a).Phi, esp3(b).Phi))),
         bien: 'Poca área de frente o mucha inclinada: el flujo solo cuenta la sombra.' },
@@ -2389,9 +2391,11 @@
         { texto: 'Consigue un flujo de 0,5 weber.',
           logrado: val => Math.abs(flujoDe(val) - 0.5) < 1e-9,
           bien: 'De frente y con el campo más fuerte: toda el área cuenta.' },
-        { texto: 'Logra 0,15 Wb con la espira inclinada.',
-          logrado: val => val.th > 0 && Math.abs(flujoDe(val) - 0.15) < 1e-9,
-          bien: 'Inclinada a 60°, la sombra es la mitad del área.' },
+        // Segunda auditoría (23 dic): antes «Logra 0,15 Wb con la espira inclinada» (solo sale a 60°, con la sombra a la
+        // mitad: el par de la Predice de la idea 1). Ahora, 45° con el campo más fuerte.
+        { texto: 'Pon la espira a 45° y el campo al máximo. ¿Llega el flujo a 0,5 Wb?',
+          logrado: val => Math.abs(val.th - 45) < 1e-9 && Math.abs(val.B - 1) < 1e-9,
+          bien: 'No llega: la sombra es menor que el área, y el flujo ronda los 0,35 Wb.' },
         { texto: 'Guarda dos casos con el mismo flujo y distinto campo.',
           logrado: (val, guardados) => flujoDe(val) > 1e-9
             && guardados.some(g => g.B !== val.B && Math.abs(flujoDe(g) - flujoDe(val)) < 1e-9)

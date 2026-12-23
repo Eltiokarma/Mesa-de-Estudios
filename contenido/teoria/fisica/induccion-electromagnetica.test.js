@@ -437,3 +437,44 @@ test('Faraday: un rótulo de fem redondeado lleva «≈», no «=»', () => {
     }
   }
 });
+
+// Segunda auditoría (23 dic): las mesas del laboratorio usan la paleta de la teoría (regla 4). Antes Φ iba verde (c-d) y ε
+// carmín (c-h) en las dos mesas 3D y en sus lecturas, y v naranja, el color de ε.
+test('laboratorio: Φ violeta, ε naranja y v en tinta en las lecturas, los controles y los datos de las mesas 2D y 3D', () => {
+  const I3 = require('../../../nucleo/induccion3d.js');
+  const colorDe = (partes, letra) => partes.filter(p => p && typeof p === 'object' && p.t === letra).map(p => p.v);
+  for (const m of def.laboratorio) {
+    const ini = Object.fromEntries(m.controles.map(c => [c.id, c.inicio !== undefined ? c.inicio : c.opciones[0].valor]));
+    const casos = m.id === 'donde-nace-3d' ? I3.CASOS.map(c => ({ ...ini, caso: c.valor, t: 0.5 })) : [ini];
+    for (const v of casos) {
+      const l = m.lectura(v);
+      for (const c of colorDe(l, 'Φ')) assert.equal(c, 'c-f', `${m.id}: Φ de la lectura`);
+      for (const c of colorDe(l, 'ε')) assert.equal(c, 'c-o', `${m.id}: ε de la lectura`);
+      const datos = JSON.stringify(m.dibujo(v).datos);
+      assert.ok(!/"c-d"/.test(datos), `${m.id}: queda verde en el dibujo`);
+      for (const r of (m.dibujo(v).datos.rotulos || [])) {
+        if (/^Φ/.test(r.texto || '')) assert.equal(r.color, 'c-f', `${m.id}: rótulo «${r.texto}»`);
+        if (/^(ε|Vs) =/.test(r.texto || '')) assert.equal(r.color, 'c-o', `${m.id}: rótulo «${r.texto}»`);
+      }
+      for (const fl of (m.dibujo(v).datos.flechas || [])) if (/^v\b/.test(fl.rotulo || '')) assert.equal(fl.color, 'tinta', `${m.id}: flecha «${fl.rotulo}»`);
+    }
+    for (const c of m.controles) if (/v$|^v$/.test(c.etiqueta)) assert.equal(c.color, undefined, `${m.id}: el control de v no lleva el color de ε`);
+  }
+  assert.deepEqual(def.laboratorio.find(m => m.id === 'barra-libre').dibujo({ v: 3, B: 0.6, l: 0.6, s: 'entra' }).datos.colores, { B: 'i', v: 'tinta', I: 'tinta', e: 'o', Bi: 'tinta', F: 'tinta' });
+});
+
+// Regla 3: los retos de las mesas de la idea 1 no piden el par de su Predice (normal a 60°, la mitad del flujo de frente).
+test('laboratorio: ningún reto de las mesas de Flujo lleva a 60° ni dice «la mitad»', () => {
+  for (const id of ['espira-sombra-3d', 'espira-gira']) {
+    const m = def.laboratorio.find(x => x.id === id);
+    for (const inv of m.invitaciones) assert.ok(!/mitad|60°|1\/2/.test(plano([inv.texto, inv.bien, inv.pista])), `${id}: «${inv.texto}»`);
+    // Ningún reto de un solo caso se logra con la espira a 60° de su normal.
+    for (const inv of m.invitaciones) {
+      const base = Object.fromEntries(m.controles.map(c => [c.id, c.inicio]));
+      const solo60 = [0.2, 0.4, 0.6, 0.8, 1].some(B => { try { return inv.logrado({ ...base, B, th: 60 }, [], m) && !inv.logrado({ ...base, B, th: 45 }, [], m) && !inv.logrado({ ...base, B, th: 75 }, [], m); } catch (e) { return false; } });
+      assert.ok(!solo60, `${id}: «${inv.texto}» se logra justo a 60°`);
+    }
+  }
+  // La mesa de los rieles tiene la barra fija: no dibuja la regla de metros (su ℓ no está a esa escala).
+  assert.equal(def.laboratorio.find(m => m.id === 'barra-libre').dibujo({ v: 3, B: 0.6, l: 0.6, s: 'entra' }).datos.barra.regla, false);
+});
