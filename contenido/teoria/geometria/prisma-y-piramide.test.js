@@ -359,3 +359,29 @@ test('ninguna mesa del laboratorio muestra la respuesta de la Predice de sus ide
     }
   }
 });
+
+// Segunda auditoría (23 dic): en una pirámide regular la apotema es la hipotenusa de h y r, así que supera a la apotema
+// de la base. «Ahora tú» sacaba un pentágono de 8 cm de lado (r ≈ 5,5 cm) con apotema de 4 cm.
+test('las pirámides de base poligonal existen: su apotema supera a la apotema de la base', () => {
+  const LADOS = { 'un triángulo equilátero': 3, 'un hexágono regular': 6, 'un pentágono regular': 5 };
+  let vistos = 0;
+  for (const g of [idea('piramide').ahoraTu, idea('piramide').resuelve]) for (let s = 0; s < 400; s++) {
+    const t = sinDuros(plano(g.generar(s).pregunta)), m = /por base (un [a-záé ]+) de (\d+) cm de lado, y su apotema mide (\d+) cm/.exec(t);
+    if (!m) continue;
+    vistos++;
+    const n = LADOS[m[1]];
+    assert.ok(n, `base desconocida: ${m[1]}`);
+    assert.ok(+m[3] > +m[2] / (2 * Math.tan(Math.PI / n)), `semilla ${s}: ${t}`);
+  }
+  assert.ok(vistos > 50, 'el tipo de base poligonal sale');
+});
+
+// Segunda auditoría (23 dic), regla 4: en las mesas, la altura va en el color de h en la teoría (c-i).
+test('las mesas del laboratorio pintan la altura con el color de h en la teoría', () => {
+  const mesa = id => def.laboratorio.find(m => m.id === id), ctl = (m, id) => mesa(m).controles.find(c => c.id === id);
+  assert.equal(ctl('tronco-libre', 'h').color, 'c-i');
+  assert.equal(ctl('piramide-en-prisma', 'h').color, 'c-i');
+  assert.notEqual(ctl('tronco-libre', 'b').color, 'c-i');
+  assert.notEqual(ctl('prisma-corte', 'inc').color, 'c-i');
+  assert.match(JSON.stringify(mesa('tres-piramides-3d').lectura({ forma: 'cubo', separar: 0, ver: 'todas' })), /"v":"c-f"/);
+});
