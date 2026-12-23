@@ -832,7 +832,7 @@
       'VFV', [['VVV', 'cree que basta con tener N'], ['FVV', 'saca 455 nm de la luz visible y cree que basta con tener N'], ['VFF', 'no ve el corte que hace el CH₂'], ['FFV', 'saca 455 nm de la luz visible']], 'E'),
     ej3('La única incolora', 'Cinco sustancias absorben, como máximo, las longitudes de onda que se indican. ¿Cuál es incolora?', [D.visible], [['La incolora no absorbe nada de luz visible: su valor máximo está por debajo de 400 nm.', '330 nm < 400 nm']],
       nm(330), [[nm(430), 'está dentro de la luz visible'], [nm(500), 'también'], [nm(620), 'también'], [nm(470), 'también']], 'B'),
-    ej3('Ordenar tres moléculas', 'X tiene un doble enlace; Y, tres dobles alternados seguidos; Z, tres dobles separados por CH₂, salvo dos que van seguidos. ¿Cuál es el orden de menor a mayor λ?', [D.alternados], [['Solo cuentan los dobles alternados seguidos.', 'X: 1   ·   Z: 2   ·   Y: 3']],
+    ej3('Ordenar tres moléculas', 'X tiene un doble enlace; Y, tres dobles alternados seguidos; Z, tres dobles: dos van seguidos y el tercero queda separado por un CH₂. ¿Cuál es el orden de menor a mayor λ?', [D.alternados], [['Solo cuentan los dobles alternados seguidos.', 'X: 1   ·   Z: 2   ·   Y: 3']],
       'X, Z, Y', [['X, Y, Z', 'pone a Z después de Y, con menos dobles seguidos'], ['Y, Z, X', 'ordena de mayor a menor'], ['Z, X, Y', 'olvida que Z tiene dos seguidos'], ['Z, Y, X', 'pone al final la molécula de un solo doble']], 'D'),
   ];
   const naturales = {
