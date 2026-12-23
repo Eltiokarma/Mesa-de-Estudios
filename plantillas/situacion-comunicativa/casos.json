@@ -1,15 +1,15 @@
 {
- "descripcion": "Casos de plantillas/situacion-comunicativa (etapa 18, 23 dic). La entrada (tipo e ítem) la da el generador con esa semilla; la respuesta esperada sale de la clave escrita aparte leyendo cada mensaje del banco (CLAVE en generador.test.js): la única alternativa que trae la lectura defendible, no la marca del generador. Un caso por mensaje.",
+ "descripcion": "Casos de plantillas/situacion-comunicativa (etapa 18, 23 dic). La entrada (tipo e ítem) la da el generador con esa semilla; la respuesta esperada sale de la clave escrita aparte leyendo cada mensaje del banco (CLAVE en generador.test.js): la única alternativa que trae la lectura defendible, no la marca del generador. Un caso por mensaje (32 desde la segunda auditoría, 23 dic: cuatro mensajes más por idea).",
  "casos": [
   {
    "semilla": "caso-emisor-destinatario-0",
    "idea": "emisor-destinatario",
    "entrada": {
     "tipo": "papeles-examen",
-    "item": "perro"
+    "item": "terminal"
    },
    "esperado": {
-    "texto": "Al vecino del tercer piso, dueño del perro"
+    "texto": "A quienes viajan a Arequipa"
    }
   },
   {
@@ -24,7 +24,40 @@
    }
   },
   {
+   "semilla": "caso-emisor-destinatario-2",
+   "idea": "emisor-destinatario",
+   "entrada": {
+    "tipo": "papeles-examen",
+    "item": "dictado"
+   },
+   "esperado": {
+    "texto": "La abuela Paulina: las palabras y la firma son suyas"
+   }
+  },
+  {
    "semilla": "caso-emisor-destinatario-4",
+   "idea": "emisor-destinatario",
+   "entrada": {
+    "tipo": "papeles-examen",
+    "item": "tarjeta"
+   },
+   "esperado": {
+    "texto": "A Samuel, el ahijado de Olga"
+   }
+  },
+  {
+   "semilla": "caso-emisor-destinatario-5",
+   "idea": "emisor-destinatario",
+   "entrada": {
+    "tipo": "papeles",
+    "item": "pizarra"
+   },
+   "esperado": {
+    "texto": "El director Salas"
+   }
+  },
+  {
+   "semilla": "caso-emisor-destinatario-6",
    "idea": "emisor-destinatario",
    "entrada": {
     "tipo": "papeles-examen",
@@ -35,10 +68,10 @@
    }
   },
   {
-   "semilla": "caso-emisor-destinatario-6",
+   "semilla": "caso-emisor-destinatario-17",
    "idea": "emisor-destinatario",
    "entrada": {
-    "tipo": "papeles-examen",
+    "tipo": "papeles",
     "item": "ajedrez"
    },
    "esperado": {
@@ -46,29 +79,29 @@
    }
   },
   {
+   "semilla": "caso-emisor-destinatario-22",
+   "idea": "emisor-destinatario",
+   "entrada": {
+    "tipo": "papeles",
+    "item": "perro"
+   },
+   "esperado": {
+    "texto": "Al vecino del tercer piso, dueño del perro"
+   }
+  },
+  {
    "semilla": "caso-deicticos-0",
    "idea": "deicticos",
    "entrada": {
     "tipo": "deictico",
-    "item": "danza"
+    "item": "repartidor"
    },
    "esperado": {
-    "texto": "Los alumnos de 4.º B, que firman el papel"
+    "texto": "El miércoles 5 de agosto"
    }
   },
   {
    "semilla": "caso-deicticos-1",
-   "idea": "deicticos",
-   "entrada": {
-    "tipo": "deictico",
-    "item": "bodega"
-   },
-   "esperado": {
-    "texto": "No se sabe: el cartel no dice cuándo se escribió"
-   }
-  },
-  {
-   "semilla": "caso-deicticos-3",
    "idea": "deicticos",
    "entrada": {
     "tipo": "deictico",
@@ -79,7 +112,7 @@
    }
   },
   {
-   "semilla": "caso-deicticos-4",
+   "semilla": "caso-deicticos-3",
    "idea": "deicticos",
    "entrada": {
     "tipo": "deictico",
@@ -90,18 +123,117 @@
    }
   },
   {
+   "semilla": "caso-deicticos-4",
+   "idea": "deicticos",
+   "entrada": {
+    "tipo": "deictico",
+    "item": "cuota"
+   },
+   "esperado": {
+    "texto": "Hasta el sábado 21 de noviembre"
+   }
+  },
+  {
+   "semilla": "caso-deicticos-7",
+   "idea": "deicticos",
+   "entrada": {
+    "tipo": "deictico-examen",
+    "item": "plaza"
+   },
+   "esperado": {
+    "texto": "No se sabe: el papel no dice dónde"
+   }
+  },
+  {
+   "semilla": "caso-deicticos-8",
+   "idea": "deicticos",
+   "entrada": {
+    "tipo": "deictico-examen",
+    "item": "bodega"
+   },
+   "esperado": {
+    "texto": "No se sabe: el cartel no dice cuándo se escribió"
+   }
+  },
+  {
+   "semilla": "caso-deicticos-9",
+   "idea": "deicticos",
+   "entrada": {
+    "tipo": "deictico-examen",
+    "item": "danza"
+   },
+   "esperado": {
+    "texto": "Los alumnos de 4.º B, que firman el papel"
+   }
+  },
+  {
+   "semilla": "caso-deicticos-13",
+   "idea": "deicticos",
+   "entrada": {
+    "tipo": "deictico-examen",
+    "item": "gripe"
+   },
+   "esperado": {
+    "texto": "El jueves 12 y el viernes 13 de marzo"
+   }
+  },
+  {
    "semilla": "caso-registro-0",
    "idea": "registro",
    "entrada": {
     "tipo": "registro-examen",
-    "item": "licencia"
+    "item": "cuaderno"
    },
    "esperado": {
-    "texto": "Formal: «señor alcalde» y «atentamente»"
+    "texto": "Fabi, ¿me prestas tu cuaderno?"
    }
   },
   {
    "semilla": "caso-registro-1",
+   "idea": "registro",
+   "entrada": {
+    "tipo": "registro-examen",
+    "item": "autorizacion"
+   },
+   "esperado": {
+    "texto": "Lo que piden y el plazo"
+   }
+  },
+  {
+   "semilla": "caso-registro-2",
+   "idea": "registro",
+   "entrada": {
+    "tipo": "registro-examen",
+    "item": "tia"
+   },
+   "esperado": {
+    "texto": "Informal: «tiíta», el tú y «besos»"
+   }
+  },
+  {
+   "semilla": "caso-registro-4",
+   "idea": "registro",
+   "entrada": {
+    "tipo": "registro",
+    "item": "cita"
+   },
+   "esperado": {
+    "texto": "Doctor Chura: ¿podría darle una cita a mi papá? Gracias"
+   }
+  },
+  {
+   "semilla": "caso-registro-7",
+   "idea": "registro",
+   "entrada": {
+    "tipo": "registro",
+    "item": "alquiler"
+   },
+   "esperado": {
+    "texto": "El trato: de usted con el dueño, de tú con su hermano"
+   }
+  },
+  {
+   "semilla": "caso-registro-11",
    "idea": "registro",
    "entrada": {
     "tipo": "registro-examen",
@@ -112,25 +244,25 @@
    }
   },
   {
-   "semilla": "caso-registro-2",
-   "idea": "registro",
-   "entrada": {
-    "tipo": "registro-examen",
-    "item": "alquiler"
-   },
-   "esperado": {
-    "texto": "El trato: de usted con el dueño, de tú con su hermano"
-   }
-  },
-  {
-   "semilla": "caso-registro-7",
+   "semilla": "caso-registro-15",
    "idea": "registro",
    "entrada": {
     "tipo": "registro",
-    "item": "cuaderno"
+    "item": "agua"
    },
    "esperado": {
-    "texto": "Fabi, ¿me prestas tu cuaderno?"
+    "texto": "Al encargado del servicio, de usted"
+   }
+  },
+  {
+   "semilla": "caso-registro-16",
+   "idea": "registro",
+   "entrada": {
+    "tipo": "registro",
+    "item": "licencia"
+   },
+   "esperado": {
+    "texto": "Formal: «señor alcalde» y «atentamente»"
    }
   },
   {
@@ -138,17 +270,6 @@
    "idea": "misma-frase",
    "entrada": {
     "tipo": "accion-examen",
-    "item": "sencillo"
-   },
-   "esperado": {
-    "texto": "Le pide que pague con sencillo y no con billete"
-   }
-  },
-  {
-   "semilla": "caso-misma-frase-2",
-   "idea": "misma-frase",
-   "entrada": {
-    "tipo": "accion",
     "item": "comida"
    },
    "esperado": {
@@ -156,14 +277,58 @@
    }
   },
   {
+   "semilla": "caso-misma-frase-2",
+   "idea": "misma-frase",
+   "entrada": {
+    "tipo": "accion",
+    "item": "jarabe"
+   },
+   "esperado": {
+    "texto": "Le informa el precio que pidió saber"
+   }
+  },
+  {
    "semilla": "caso-misma-frase-3",
    "idea": "misma-frase",
    "entrada": {
     "tipo": "accion-examen",
+    "item": "olla"
+   },
+   "esperado": {
+    "texto": "Le advierte que la olla quema"
+   }
+  },
+  {
+   "semilla": "caso-misma-frase-6",
+   "idea": "misma-frase",
+   "entrada": {
+    "tipo": "accion-examen",
+    "item": "lluvia"
+   },
+   "esperado": {
+    "texto": "Le pide que recoja la ropa"
+   }
+  },
+  {
+   "semilla": "caso-misma-frase-9",
+   "idea": "misma-frase",
+   "entrada": {
+    "tipo": "accion",
     "item": "tarde"
    },
    "esperado": {
     "texto": "Le reclama con ironía su demora"
+   }
+  },
+  {
+   "semilla": "caso-misma-frase-16",
+   "idea": "misma-frase",
+   "entrada": {
+    "tipo": "accion-examen",
+    "item": "paraguas"
+   },
+   "esperado": {
+    "texto": "Le ofrece caminar juntos bajo su paraguas"
    }
   },
   {
@@ -175,6 +340,17 @@
    },
    "esperado": {
     "texto": "Le pide a su mamá más papel higiénico"
+   }
+  },
+  {
+   "semilla": "caso-misma-frase-27",
+   "idea": "misma-frase",
+   "entrada": {
+    "tipo": "accion-examen",
+    "item": "sencillo"
+   },
+   "esperado": {
+    "texto": "Le pide que pague con sencillo y no con billete"
    }
   }
  ]
