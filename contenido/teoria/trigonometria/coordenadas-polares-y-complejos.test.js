@@ -192,3 +192,32 @@ test('fuente de cada «En el mundo» y cuentas de sus preguntas', () => {
   assert.ok(igual(complejo(c('exponencial').match(/0,6i/)[0]), pol(0.6, 90))); assert.equal(2400 / 60, 40);
   for (const i of def.ideas) assert.match(i.mundo.fuente, /\(.*(org|com|gov)\)/);
 });
+
+// ---------- Auditoría (23 dic 2026): lo que se corrigió, para que no vuelva ----------
+test('auditoría: ningún rótulo de giro cae sobre el eje vertical, donde se pegaba al «1» («1150°»)', () => {
+  const figuras = [idea('polar-punto').mira.datos, idea('argumento').regla.dibujo.datos, idea('exponencial').regla.dibujo.datos, idea('argumento').mira.datos];
+  for (const m of def.laboratorio.filter(x => x.pieza === 'trig-plano')) figuras.push(m.dibujo(inicio(m)).datos);
+  for (let s = 0; s < 60; s++) for (const i of def.ideas) { const c = i.ahoraTu.generar(s); for (const d of [c.dibujo, c.revelar, c.figura]) if (d && d.datos && d.datos.arcos) figuras.push(d.datos); }
+  let movidos = 0;
+  for (const d of figuras) {
+    for (const a of d.arcos || []) { const de = a.de || 0, mitad = de + (a.a - de) / 2; if (a.rotulo && !de && a.a >= 58) assert.ok(Math.abs(Math.cos(mitad * Math.PI / 180)) >= 0.5 || Math.sin(mitad * Math.PI / 180) < 0, `${d.alt}: «${a.rotulo}» a ${mitad}°`); }
+    movidos += (d.rotulos || []).filter(r => /°$|π/.test(r.texto) && r.ancla === 'start' && r.x > 0).length;
+  }
+  assert.ok(movidos >= 3, 'la regla del argumento, la de la exponencial y la mesa de cuatro cuadrantes llevan el rótulo a la derecha del eje');
+  const regla1 = idea('polar-punto').regla.dibujo.datos;
+  assert.ok(regla1.rotulos.some(r => r.texto === 'r = 2' && r.x > -1), '«r = 2» no va sobre la línea punteada de x = −1');
+});
+
+test('auditoría: los Datos no regalan el paso, los términos se dicen y las fuentes nombran lo que se abrió', () => {
+  assert.ok(!/135°/.test(plano(idea('de-moivre').predice.datos)), 'la Predice de las potencias no da el argumento');
+  assert.match(plano(idea('argumento').lee.tarjetas[1].texto), /nunca es negativo/, 'el módulo es una distancia');
+  assert.match(plano(idea('argumento').regla.condicion), /no lleva signo, a diferencia del r de un punto polar/, 'el módulo no es el r con signo de un punto polar');
+  assert.match(plano(idea('multiplicar').regla.texto), /módulo s y argumento β/);
+  const b = idea('argumento').regla.ecuacion.filter(p => p && p.t === 'b'), s = idea('multiplicar').regla.ecuacion.filter(p => p && p.t === 's');
+  assert.ok(b.length >= 2 && b.every(p => p.v === 'c-i'), 'la b de «bi» lleva el color de las partes');
+  assert.ok(s.length >= 2 && s.every(p => p.v === 'c-o'), 's es un largo: naranja');
+  assert.ok(!/NEMA 17/.test(idea('de-moivre').mundo.fuente), 'la ficha 1204 de Pololu es de un motor NEMA 8');
+  assert.match(idea('polar-punto').mundo.pregunta.texto, /desde su derecha/, 'la pregunta del robot dice desde dónde se cuenta el giro');
+  for (const [id, n] of [['de-moivre', 7], ['de-moivre', 8], ['de-moivre', 14], ['exponencial', 14]]) assert.match(plano(idea(id).ejemplos[n].datos), /tan\s60°/, `${id} ${n + 1}: pasar a + bi a su giro pide la tangente`);
+  assert.match(plano(idea('argumento').ejemplos[4].enunciado), /entre 0° y 360°/);
+});

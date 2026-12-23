@@ -36,8 +36,8 @@
   const BASE = '√\\(((?:[^()]|\\([^()]*\\))+)\\)|\\{((?:[^{}¦]|\\{[^{}]*\\})+)¦([^{}¦]+)\\}|(\\d*(?:√\\d)?e)\\^\\{([^{}]+)\\}';
   const NL = '(?<![A-Za-zÀ-ÿ])', NR = '(?![A-Za-zÀ-ÿ])';
   const PROSA = new RegExp(`${BASE}|(\\|z · w\\||\\|z\\||\\|w\\||θ|α|β|${NL}r${NR})`, 'g');
-  const ECUACION = new RegExp(`${BASE}|(\\|z · w\\||\\|z\\||\\|w\\||θ|α|β|${NL}[rxyab]${NR})`, 'g');
-  const colorDe = t => (/^[|r]/.test(t) ? LA : /^[θαβ]/.test(t) ? GI : PA);
+  const ECUACION = new RegExp(`${BASE}|(\\|z · w\\||\\|z\\||\\|w\\||θ|α|β|${NL}[rxyas]${NR}|${NL}b(?=i?${NR}))`, 'g');   // «bi»: la b lleva su color aunque la siga la i
+  const colorDe = t => (/^[|rs]/.test(t) ? LA : /^[θαβ]/.test(t) ? GI : PA);
   function parte(t, patron) {
     if (typeof t !== 'string') return t;
     const out = []; let i = 0;
@@ -170,19 +170,35 @@
   // El arco del giro: chico respecto a la ventana, con su rótulo en el sentido del giro.
   const giro = (v, de, a, o = {}) => Object.assign({ de, a, r: 0.19 * v.ventana.x[1], color: 'h', espiral: 8 }, o);
 
+  // Auditoría (23 dic): la pieza pone el rótulo de un arco en su mitad. Si la mitad cae cerca del eje vertical (giros de
+  // unos 120° a 240°), el rótulo quedaba pegado al «1» del eje («1150°») o encima de él. Aquí pasa a un rótulo suelto, a
+  // la derecha del eje y dentro del arco, con los mismos cortes («desde», «hasta») del arco.
+  const sinPisar = d => {
+    const W = d.ventana.x[1], sueltos = [];
+    const arcos = (d.arcos || []).map(a => {
+      const de = a.de || 0, mitad = de + (a.a - de) / 2;
+      if (!a.rotulo || a.cx || a.cy || Math.abs(Math.cos(rad(mitad))) >= 0.5 || Math.sin(rad(mitad)) < 0 || de > 58 || a.a < 58) return a;
+      const ro = (a.r === undefined ? 0.35 : a.r) + 0.13 * W, suelto = { x: ro * Math.cos(rad(58)), y: ro * Math.sin(rad(58)) - 0.03 * W, texto: a.rotulo, color: a.color, ancla: 'start' };
+      for (const k of ['desde', 'hasta']) if (a[k] !== undefined) suelto[k] = a[k];
+      sueltos.push(suelto);
+      const b = Object.assign({}, a); delete b.rotulo; return b;
+    });
+    return sueltos.length ? Object.assign({}, d, { arcos, rotulos: [...(d.rotulos || []), ...sueltos] }) : d;
+  };
+
   // ---------- Idea 1: un punto por su distancia y su giro ----------
   // Cambia: el largo r (positivo) y el giro θ de la grúa. · Permanece: la torre en el polo, el eje polar y la escala.
   // Progresa: el carro se aleja por la pluma. · Se reserva: r negativo (la predicción).
   // Debe verse: x es r por el coseno y y, r por el seno; (−r; θ) es el punto opuesto.
   const polar = (rv, tv, o = {}) => {
     const px = rv * Math.cos(rad(tv)), py = rv * Math.sin(rad(tv)), v = o.v || cuadro(2.4, { numeros: 1 });
-    return Object.assign({}, v, {
+    return sinPisar(Object.assign({}, v, {
       rayos: o.patas ? [] : [{ ang: tv, largo: v.ventana.x[1] * 0.96, grosor: 'contorno', discontinua: true, punta: false }],
       arcos: [giro(v, 0, tv, { rotulo: o.t || G(tv) })],
       segmentos: [...(o.patas ? [{ de: [0, 0], a: [px, 0], color: 'i', discontinua: true }, { de: [px, 0], a: [px, py], color: 'i', discontinua: true }] : []), { de: [0, 0], a: [px, py], color: 'o', rotulo: o.r || `r = ${f(rv)}` }],
       puntos: [{ x: px, y: py, color: 'f', rotulo: o.p === undefined ? `(${f(px)}; ${f(py)})` : o.p, lado: lado(px, py) }],
       alt: `Punto de coordenadas polares (${f(rv)}; ${f(tv)} grados): x = ${f(px)}, y = ${f(py)}`,
-    }, o.extra || {});
+    }, o.extra || {}));
   };
   const jGrua = v => polar(v.r, v.t, { p: '', r: 'r', extra: { objeto: { tipo: 'grua', t: v.t, r: v.r }, rayos: [], alt: `Una grúa vista desde arriba: la pluma giró ${f(v.t)} grados y el carro está a ${f(v.r)} de la torre` } });
   const A8 = [30, 45, 60, 120, 135, 150, 210, 225, 240, 300, 315, 330];
@@ -265,7 +281,7 @@
     parrafos: ['Algunos robots que se mueven solos dentro de una casa llevan un láser que gira. En cada dirección, el láser mide qué tan lejos está lo primero que encuentra: una pared, una puerta, la pata de una mesa. Con una vuelta completa, el robot ya tiene el contorno del cuarto.',
       'En el programa que usan muchos de esos robots, la lectura se guarda como una lista de distancias. También se anota el ángulo de la primera y cuánto gira el láser entre una y otra. Eso son coordenadas polares: el lugar en la lista da el giro y el número da el largo.'],
     figura: { pieza: PZ, datos: { mundo: 'robot', ang: 60, alt: 'Un cuarto visto desde arriba: de un robot redondo salen rayos hasta las paredes y los muebles; uno está marcado, con r = 2,42 m y θ = 60 grados' } },
-    pregunta: { texto: 'Con el robot en el origen, la lista dice 4 m en la dirección de 120°. ¿Dónde está la pared, en metros?',
+    pregunta: { texto: 'El robot está en el origen y cuenta el giro desde su derecha. La lista dice 4 m en la dirección de 120°. ¿Dónde está la pared, en metros?',
       opciones: [{ id: 'c', texto: '2 a la izquierda y 3,46 adelante', correcta: true },
         { id: 'signo', texto: '2 a la derecha y 3,46 adelante', error: 'CX18', siFuera: 'Bien hallar los tamaños con 60°. Pero 120° pasa de 90°, y desde ahí el punto queda a la izquierda.' },
         { id: 'cruza', texto: '3,46 a la izquierda y 2 adelante', error: 'TR11', siFuera: 'Bien ubicar el cuadrante. Pero el coseno da el avance de costado, y aquí se usó el seno.' }],
@@ -340,7 +356,7 @@
       ecuacion: EC('x = r cos θ', 'y = r sen θ', 'r² = x² + y²', '(−r; θ) = (r; θ + 180°)'),
       condicion: 'θ se cuenta desde el eje polar, en sentido contrario al de las agujas del reloj; en el polo, r es 0 y cualquier θ sirve.',
       voz: 'Muchos nombres, un solo punto.',
-      dibujo: FIG(polar(2, 120, { v: cuadro(2.4, { numeros: 1 }), p: '(−1; √3)', r: 'r = 2', patas: true, extra: { rayos: [] } })),
+      dibujo: FIG(polar(2, 120, { v: cuadro(2.4, { numeros: 1 }), p: '(−1; √3)', r: ' ', patas: true, extra: { rayos: [], rotulos: [{ x: -0.75, y: 1.45, texto: 'r = 2', color: 'o', ancla: 'start' }] } })),
     },
     mundo: MUNDO_1,
     resuelve: { pieza: PZ, generar: s => resolverCaso(TIPOS1, s) },
@@ -353,12 +369,12 @@
   // Debe verse: el argumento se cuenta desde el eje real positivo, según el cuadrante de (a; b).
   const complejo = (av, bv, o = {}) => {
     const m = Math.hypot(av, bv), t = mod360(deg(Math.atan2(bv, av))), v = o.v || cuadro(3.4, { numeros: 1 });
-    return Object.assign({}, v, { nombres: ['Re', 'Im'],
+    return sinPisar(Object.assign({}, v, { nombres: ['Re', 'Im'],
       segmentos: [{ de: [0, 0], a: [av, 0], color: 'i', discontinua: true }, { de: [av, 0], a: [av, bv], color: 'i', discontinua: true }, { de: [0, 0], a: [av, bv], color: 'o', punta: true, rotulo: o.m || `|z| = ${f(m)}` }].filter(s => s.de[0] !== s.a[0] || s.de[1] !== s.a[1]),
       arcos: m && t ? [giro(v, 0, t, { rotulo: o.t || G(t) })] : [],
       puntos: [{ x: av, y: bv, color: 'f', rotulo: o.z === undefined ? `${f(av)} ${bv < 0 ? '−' : '+'} ${Math.abs(bv) === 1 ? '' : f(Math.abs(bv))}i` : o.z, lado: lado(av, bv) }],
       alt: `z = ${f(av)} ${bv < 0 ? '−' : '+'} ${f(Math.abs(bv))}i: módulo ${f(m)} y argumento ${G(t)}`,
-    }, o.extra || {});
+    }, o.extra || {}));
   };
   const jDron = v => complejo(v.a, v.b, { z: '', m: '|z|', extra: { objeto: { tipo: 'dron', x: v.a, y: v.b }, alt: `Un dron sobre un patio: ${f(v.a)} a la derecha de su plataforma y ${v.b < 0 ? `${f(-v.b)} hacia abajo` : `${f(v.b)} hacia arriba`}` } });
   // Un complejo exacto de argumento t: { A, B, m (texto), M (número), m2 }.
@@ -421,19 +437,19 @@
     ej(1, 'En qué cuadrante cae', '¿En qué cuadrante está z = −4 + 7i?', ['z = a + bi es el punto (a; b) del plano'], [['La parte real es negativa, así que está a la izquierda. La imaginaria es positiva, así que está arriba.']], 'en el II'),
     ej(1, 'Un complejo sobre el eje', '¿Cuál es el argumento de z = 6i, entre 0° y 360°?', ['z = a + bi es el punto (a; b) del plano'], [['Su parte real es 0, así que es el punto (0; 6). Está sobre el eje imaginario, hacia arriba: un cuarto de vuelta.', 'θ = 90°']], '90°'),
     ej(1, 'Solo la parte real', '¿Cuánto vale la parte real de z = 10 cis 60°?', [DD.cis, DD.not], [['La parte real es el módulo por el coseno del argumento.', 'a = 10 · {1¦2} = 5']], '5'),
-    ej(1, 'De la referencia al argumento', 'Un complejo está en el IV cuadrante y su flecha forma 25° con el eje real. ¿Cuál es su argumento?', [DD.ref], [['En el IV faltan 25° para completar la vuelta.', 'θ = 360° − 25° = 335°']], '335°'),
+    ej(1, 'De la referencia al argumento', 'Un complejo está en el IV cuadrante y su flecha forma 25° con el eje real. ¿Cuál es su argumento, entre 0° y 360°?', [DD.ref], [['En el IV faltan 25° para completar la vuelta.', 'θ = 360° − 25° = 335°']], '335°'),
     ej(2, 'Partes iguales, signos distintos', 'Escribe z = 3 − 3i en la forma r cis θ, con θ entre 0° y 360°.', [DD.mod, DD.tan, DD.ref], [['El módulo es la distancia al origen.', '|z| = √(9 + 9) = 3√2'], ['Los catetos miden lo mismo, así que α es 45°. El punto (3; −3) está en el IV.', 'θ = 360° − 45° = 315°']], '3√2 cis 315°'),
     ej(2, 'Con raíz en la parte real', 'Escribe z = −√3 + i en la forma r cis θ, con θ entre 0° y 360°.', [DD.mod, DD.tan, DD.ref], [['El módulo es la distancia al origen.', '|z| = √(3 + 1) = 2'], ['La tangente de α es 1/√3, que es √3/3. El punto está en el II.', 'α = 30°', 'θ = 180° − 30° = 150°']], '2 cis 150°'),
     ej(2, 'Las dos partes negativas', 'Escribe z = −5√3 − 5i en la forma r cis θ, con θ entre 0° y 360°.', [DD.mod, DD.tan, DD.ref], [['El módulo es la distancia al origen.', '|z| = √(75 + 25) = 10'], ['La tangente de α es 5/(5√3), que es √3/3. El punto está en el III.', 'α = 30°', 'θ = 180° + 30° = 210°']], '10 cis 210°'),
     ej(2, 'De cis a sus dos partes', 'Escribe z = 8 cis 120° en la forma a + bi.', [DD.cis, DD.not, DD.ref], [['El giro termina en el II, con referencia de 60°: el coseno es negativo y el seno, positivo.', 'a = 8 · (−{1¦2}) = −4', 'b = 8 · {√3¦2} = 4√3']], '−4 + 4√3\u00a0i'),
-    ej(2, 'Un ángulo que no es notable', '¿Cuál es el argumento de z = −3 − 4i, redondeado al grado?', ['tan 53° ≈ 4/3', DD.ref], [['Con los tamaños, α mide unos 53°.', 'tan α = {4¦3}'], ['Las dos partes son negativas, así que z está en el III.', 'θ ≈ 180° + 53° = 233°']], '233°'),
+    ej(2, 'Un ángulo que no es notable', '¿Cuál es el argumento de z = −3 − 4i, redondeado al grado?', ['tan 53° ≈ 4/3', DD.ref], [['Con los largos 4 y 3, sin sus signos, α mide unos 53°.', 'tan α = {4¦3}'], ['Las dos partes son negativas, así que z está en el III.', 'θ ≈ 180° + 53° = 233°']], '233°'),
     ej(3, 'La parte que falta', 'Un complejo z = a + 9i está en el II cuadrante y |z| = 15. ¿Cuánto vale a?', [DD.mod], [['El cuadrado del módulo es la suma de los cuadrados.', 'a² + 81 = 225', 'a² = 144'], ['Hay dos números cuyo cuadrado es 144. En el II, la parte real es negativa.', 'a = −12'],
       ['El 12 está en el I. El −144 no saca la raíz, el −6 resta 15 y 9, y el −24 los suma.']], '−12', { alt: alt('−12', 1, ['12', '−144', '−6', '−24']) }),
     ej(3, 'El opuesto de un complejo', 'El argumento de z es 70°. ¿Cuál es el argumento de −z, entre 0° y 360°?', ['Si z = a + bi, entonces −z = −a − bi'], [['Al cambiar los dos signos, el punto pasa al otro lado del origen: media vuelta.', '70° + 180° = 250°'],
       ['El 110° cambia solo el signo de la parte real y el 290°, solo el de la imaginaria. El 160° suma un cuarto de vuelta, y el 70° es el de z.']], '250°', { alt: alt('250°', 3, ['110°', '290°', '160°', '70°']) }),
     ej(3, 'El conjugado', 'El argumento de z es 130°. ¿Cuál es el argumento de su conjugado, entre 0° y 360°?', ['Si z = a + bi, su conjugado es a − bi'], [['Cambia solo el signo de la parte imaginaria: es el reflejo en el eje real, y el giro cambia de sentido.', '360° − 130° = 230°'],
       ['El 50° refleja en el eje imaginario y el 310° da media vuelta. El 220° suma un cuarto de vuelta, y el 130° es el de z.']], '230°', { alt: alt('230°', 0, ['50°', '310°', '220°', '130°']) }),
-    ej(3, 'El argumento de otra terna', '¿Cuál es el argumento de z = −8 + 15i, redondeado al grado?', ['tan 62° ≈ 15/8', DD.ref], [['Con los tamaños, la referencia es de unos 62°. La parte real es negativa y la imaginaria, positiva: II.', 'θ ≈ 180° − 62° = 118°'],
+    ej(3, 'Otro ángulo que no es notable', '¿Cuál es el argumento de z = −8 + 15i, redondeado al grado?', ['tan 62° ≈ 15/8', DD.ref], [['Con los largos 15 y 8, sin sus signos, la referencia es de unos 62°. La parte real es negativa y la imaginaria, positiva: II.', 'θ ≈ 180° − 62° = 118°'],
       ['El 62° es solo la referencia. El 242° está en el III y el 298°, en el IV. El 152° toma 28°, el ángulo con el eje imaginario.']], '118°', { alt: alt('118°', 4, ['62°', '242°', '298°', '152°']) }),
     ej(3, 'Sumar dos complejos en cis', '¿Cuánto vale 6 cis 60° + 6 cis 120°, en la forma r cis θ?', [DD.cis, DD.not], [['Para sumar hacen falta las partes. Se escribe cada uno como a + bi.', '6 cis 60° = 3 + 3√3\u00a0i', '6 cis 120° = −3 + 3√3\u00a0i'], ['Las partes reales se anulan y queda un punto sobre el eje imaginario.', '6√3\u00a0i = 6√3 cis 90°'],
       ['El 12 cis 90° suma los módulos y el 12 cis 180° suma además los argumentos. El 6 cis 90° deja el módulo igual, y el 6√3 cis 180° cambia el giro.']], '6√3 cis 90°', { alt: alt('6√3 cis 90°', 2, ['12 cis 90°', '12 cis 180°', '6 cis 90°', '6√3 cis 180°']) }),
@@ -452,7 +468,7 @@
         { id: 'ref', texto: '45°, entre el rojo y el amarillo', error: 'CX18', siFuera: 'Bien hallar el ángulo de referencia, 45°. Pero ese es el tono de la naranja: con a negativa, el color tira hacia el verde.' }],
       porque: 'El punto (−30; 30) está en el II cuadrante, con referencia de 45°. El giro es 180° − 45° = 135°, y cae entre el amarillo y el verde.' },
     fuente: 'W3C, CSS Color Module Level 4: paso de Lab a LCH (w3.org).',
-    voz: 'El cuadrante decide si es morado o verde.',
+    voz: 'El cuadrante decide hacia qué color apunta.',
   };
   const pred2 = complejo(-2, -2, { z: '−2 − 2i', extra: { segmentos: [], arcos: [], alt: 'El punto −2 − 2i en el plano complejo, sin su flecha' } });
   const argumento = {
@@ -465,7 +481,7 @@
     actividad: 'Mover un dron sobre un patio y leer su distancia y su dirección.',
     lee: { tarjetas: [
       { titulo: 'Un dron sobre el patio', texto: 'Un dron despega de su plataforma y avanza unos metros a la derecha y otros hacia arriba en el plano del patio. Esos dos números se pueden escribir juntos, como un número complejo: la parte real dice cuánto va a la derecha y la imaginaria, cuánto sube.', ecuacion: EC('z = a + bi'), dibujo: { datos: jDron({ a: 3, b: 2 }), estado: {} } },
-      { titulo: 'Largo y dirección', texto: 'Al piloto le interesa otra cosa: a qué distancia está el dron y hacia dónde apuntar la antena. La distancia al origen se llama módulo y se escribe |z|. La dirección se llama argumento, y es el giro θ desde el lado positivo del eje real, que es el horizontal.' },
+      { titulo: 'Largo y dirección', texto: 'Al piloto le interesa otra cosa: a qué distancia está el dron y hacia dónde apuntar la antena. La distancia al origen se llama módulo y se escribe |z|; como toda distancia, nunca es negativo. La dirección se llama argumento, y es el giro θ desde el lado positivo del eje real, que es el horizontal.' },
       { titulo: 'Una abreviatura', texto: 'Con el largo y el giro se puede volver a armar el número. Para no escribir el coseno y el seno cada vez, se usa la abreviatura cis. Mientras juegas, mira qué le pasa al argumento cuando el dron cruza al otro lado del eje real.', ecuacion: EC('cis θ = cos θ + i sen θ') },
     ] },
     ejemplos: EJEMPLOS_2,
@@ -517,7 +533,7 @@
     regla: {
       texto: 'Todo complejo distinto de 0 se escribe con su módulo r, que es la distancia al origen, y su argumento θ. La tangente b/a no basta para hallar el giro, porque dos cuadrantes opuestos dan el mismo número. Primero se mira dónde está el punto y después se cuenta el ángulo.',
       ecuacion: EC('z = a + bi = r cis θ', 'r = |z| = √(a² + b²)', 'a = r cos θ', 'b = r sen θ'),
-      condicion: 'z no es 0, porque el 0 no apunta a ningún lado, y θ se cuenta desde el eje real positivo.',
+      condicion: 'z no es 0, porque el 0 no apunta a ningún lado, y θ se cuenta desde el eje real positivo. Aquí r es el módulo y no lleva signo, a diferencia del r de un punto polar.',
       voz: 'La tangente ayuda; el cuadrante decide.',
       dibujo: FIG(complejo(-s3, 1, { v: cuadro(2.4, { numeros: 1 }), z: '−√3 + i', m: '2', t: '150°' })),
     },
@@ -543,7 +559,7 @@
     }, o.extra || {});
   };
   // Sin números en los ejes, y con el nombre de w más allá de su manija: cerca del origen se juntan tres flechas y dos fotos.
-  const vF = cuadro(3.4, { numeros: 0 });
+  const vF = cuadro(3.4, { numeros: 1 });   // auditoría: con números se ve cuánto mide el lado
   const jFoto = v => producto(1.5, 30, v.m, v.t, { v: vF, extra: { arcos: v.t ? [giro(vF, 30, 30 + v.t, { r: 1.25, espiral: 0 })] : [],
     rotulos: [nombre(1.5, 30, 'z', undefined, vF, -1), { x: (v.m + 0.62) * Math.cos(rad(v.t)), y: (v.m + 0.62) * Math.sin(rad(v.t)) - 0.1, texto: 'w' }, nombre(1.5 * v.m, 30 + v.t, 'z · w', 'f', vF)], objeto: { tipo: 'foto', lados: [{ r: 1.5, t: 30, tenue: true }, { r: 1.5 * v.m, t: 30 + v.t }] }, alt: `Una foto apoyada en la flecha z y, encima, la misma foto apoyada en z · w: su lado mide ${f(1.5 * v.m)} y gira ${G(30 + v.t)}` } });
   const EDITA = ['Un programa de fotos guarda cada cambio como un complejo', 'Una impresora de carteles guarda cada cambio como un complejo', 'Un juego guarda cada movimiento de una nave como un complejo', 'Un editor de mapas guarda cada cambio como un complejo', 'Un programa de dibujo guarda cada cambio como un complejo'];
@@ -603,12 +619,12 @@
     ej(2, 'Dos cambios a una foto', 'Una foto se agranda al doble y se gira 25°. Después se reduce a la mitad y se gira 65° más. ¿Qué complejo hace los dos cambios de una vez?', [DD.prod], [['Cada cambio es un complejo: su módulo es la escala y su argumento, el giro.', '(2 cis 25°)(0,5 cis 65°)'], ['La foto vuelve a su tamaño, con un cuarto de vuelta.', '2 · 0,5 = 1', '25° + 65° = 90°']], 'cis 90°'),
     ej(2, 'El factor que falta', '¿Por qué complejo hay que multiplicar 3 cis 20° para obtener 21 cis 95°?', [DD.prod], [['El módulo que falta, por 3, da 21.', '21 ÷ 3 = 7'], ['El giro que falta, más 20°, da 95°.', '95° − 20° = 75°']], '7 cis 75°'),
     ej(3, 'Producto y cociente juntos', '¿Cuánto vale (6 cis 100°)(2 cis 80°) ÷ (3 cis 30°)?', [DD.prod, DD.div], [['Los módulos se multiplican y se dividen.', '6 · 2 ÷ 3 = 4'], ['Los giros se suman y se restan.', '100° + 80° − 30° = 150°'],
-      ['El 4 cis 210° suma los tres giros y el 4 cis 50° resta el de 80°. El 36 cis 150° multiplica los tres módulos, y el 5 cis 150° los suma y resta.']], '4 cis 150°', { alt: alt('4 cis 150°', 3, ['4 cis 210°', '4 cis 50°', '36 cis 150°', '5 cis 150°']) }),
+      ['El 4 cis 210° suma los tres giros y el 4 cis 50° resta el de 80° y suma el de 30°. El 36 cis 150° multiplica los tres módulos, y el 5 cis 150° los suma y resta.']], '4 cis 150°', { alt: alt('4 cis 150°', 3, ['4 cis 210°', '4 cis 50°', '36 cis 150°', '5 cis 150°']) }),
     ej(3, 'Un producto real y negativo', 'z = 2 cis 35° y w = 3 cis θ, con θ entre 0° y 360°. ¿Para qué valor de θ es z · w un número real negativo?', [DD.prod, 'Los reales negativos tienen argumento 180°'], [['El giro del producto tiene que ser media vuelta.', '35° + θ = 180°', 'θ = 145°'],
       ['Con 325° el producto es real, pero positivo. Con 55° es imaginario. El 180° olvida el giro de z, y el 215° lo suma en vez de restarlo.']], '145°', { alt: alt('145°', 0, ['325°', '55°', '180°', '215°']) }),
     ej(3, 'Dividir entre i', '¿Cuánto vale (5 cis 40°) ÷ i, con el argumento entre 0° y 360°?', [DD.div, 'i = cis 90°'], [['Dividir entre i no cambia el largo y devuelve un cuarto de vuelta.', '40° − 90° = −50°', '−50° + 360° = 310°'],
       ['El 5 cis 130° multiplica por i. El 5 cis 50° pierde el signo del giro y el 5 cis 220° da media vuelta. El 4 cis 310° resta 1 al módulo.']], '5 cis 310°', { alt: alt('5 cis 310°', 4, ['5 cis 130°', '5 cis 50°', '5 cis 220°', '4 cis 310°']) }),
-    ej(3, 'Solo el módulo', '¿Cuánto vale el módulo de (3 + 4i)(5 − 12i) ÷ (6 + 8i)?', [DD.mod, DD.prod, DD.div], [['Piden solo el módulo, así que basta hallar el de cada factor.', '|3 + 4i| = 5', '|5 − 12i| = 13', '|6 + 8i| = 10'], ['Se multiplican y se dividen.', '5 · 13 ÷ 10 = 6,5'],
+    ej(3, 'Solo el módulo', '¿Cuánto vale el módulo de (3 + 4i) · (5 − 12i) ÷ (6 + 8i)?', [DD.mod, DD.prod, DD.div], [['Piden solo el módulo, así que basta hallar el de cada factor.', '|3 + 4i| = 5', '|5 − 12i| = 13', '|6 + 8i| = 10'], ['Se multiplican y se dividen.', '5 · 13 ÷ 10 = 6,5'],
       ['El 65 no divide entre 10 y el 650 multiplica por 10. El 8 suma y resta los módulos, y el 28 los suma todos.']], '6,5', { alt: alt('6,5', 1, ['65', '650', '8', '28']) }),
     ej(3, 'El área de una foto', 'Una foto de 10 cm² se transforma multiplicando cada punto por w = √3 + i. ¿Cuánto mide su nueva área?', [DD.mod, 'Si los largos se multiplican por k, el área se multiplica por k²'], [['El giro no cambia el área. Solo importa cuánto se estira cada largo.', '|w| = √(3 + 1) = 2'], ['El área crece el cuadrado de esa escala.', '10 · 2² = 40'],
       ['El 20 multiplica el área solo por 2 y el 10 la deja igual. El 80 usa el cubo, y el 14 suma 4 en lugar de multiplicar.']], '40 cm²', { alt: alt('40 cm²', 2, ['20 cm²', '10 cm²', '80 cm²', '14 cm²']) }),
@@ -688,7 +704,7 @@
       ],
     },
     regla: {
-      texto: 'Al multiplicar dos complejos, los módulos se multiplican y los argumentos se suman: el segundo número estira y gira al primero. Dividir deshace ese cambio, así que los módulos se dividen y los argumentos se restan. Si el giro sale del rango pedido, se suman o se quitan vueltas.',
+      texto: 'Al multiplicar dos complejos, los módulos se multiplican y los argumentos se suman: el segundo número, de módulo s y argumento β, estira y gira al primero. Dividir deshace ese cambio, así que los módulos se dividen y los argumentos se restan. Si el giro sale del rango pedido, se suman o se quitan vueltas.',
       ecuacion: EC('(r cis θ)(s cis β) = r · s cis(θ + β)', '{r cis θ¦s cis β} = {r¦s} cis(θ − β)'),
       condicion: 'los dos complejos están escritos con su módulo y su argumento y, para dividir, el divisor no es 0.',
       voz: 'Multiplicar estira y gira; dividir encoge y regresa.',
@@ -778,8 +794,8 @@
     ej(1, 'Quitar las vueltas', 'Una potencia salió 8 cis 800°. ¿Cómo se escribe con el argumento entre 0° y 360°?', [DD.vuelta], [['En 800° hay dos vueltas enteras, que son 720°.', '800° − 720° = 80°']], '8 cis 80°'),
     ej(2, 'Una potencia completa', '¿Cuánto vale (2 cis 50°)⁵, con el argumento entre 0° y 360°?', [DD.moi, DD.vuelta], [['El módulo se eleva y el giro se multiplica por 5.', '2⁵ = 32', '5 · 50° = 250°'], ['El giro no llega a una vuelta, así que queda como está.']], '32 cis 250°'),
     ej(2, 'Una raíz como módulo', '¿Cuánto vale (√3 cis 70°)⁶, con el argumento entre 0° y 360°?', [DD.moi, DD.vuelta], [['Seis raíces de 3 multiplicadas son tres pares, y cada par da 3.', '(√3)⁶ = 3³ = 27'], ['El giro se multiplica por 6 y se le quita una vuelta.', '6 · 70° = 420°', '420° − 360° = 60°']], '27 cis 60°'),
-    ej(2, 'Un binomio al cubo', '¿Cuánto vale (1 + √3\u00a0i)³?', [DD.mod, DD.moi], [['Se escribe con su largo y su giro.', '1 + √3\u00a0i = 2 cis 60°'], ['El módulo se eleva al cubo y el giro se triplica.', '2³ cis 180° = 8 cis 180°'], ['Con 180°, la flecha apunta hacia la izquierda.', '8 cis 180° = −8']], '−8'),
-    ej(2, 'Un número con signos negativos', '¿Cuánto vale (−1 − i)⁶?', [DD.mod, DD.moi, DD.vuelta], [['El punto está en el III, a √2 del origen.', '−1 − i = √2 cis (180° + 45°)'], ['El módulo se eleva a 6. El giro, seis veces, son tres vueltas y tres cuartos.', '(√2)⁶ = 8', '6 · (180° + 45°) = 1350°', '1350° − 1080° = 270°'], ['Con 270°, la flecha apunta hacia abajo.', '8 cis 270° = −8i']], '−8i'),
+    ej(2, 'Un binomio al cubo', '¿Cuánto vale (1 + √3\u00a0i)³?', [DD.mod, DD.tan, DD.moi], [['Se escribe con su largo y su giro.', '1 + √3\u00a0i = 2 cis 60°'], ['El módulo se eleva al cubo y el giro se triplica.', '2³ cis 180° = 8 cis 180°'], ['Con 180°, la flecha apunta hacia la izquierda.', '8 cis 180° = −8']], '−8'),
+    ej(2, 'Un número con signos negativos', '¿Cuánto vale (−1 − i)⁶?', [DD.mod, DD.tan, DD.moi, DD.vuelta], [['El punto está en el III, a √2 del origen.', '−1 − i = √2 cis (180° + 45°)'], ['El módulo se eleva a 6. El giro, seis veces, son tres vueltas y tres cuartos.', '(√2)⁶ = 8', '6 · (180° + 45°) = 1350°', '1350° − 1080° = 270°'], ['Con 270°, la flecha apunta hacia abajo.', '8 cis 270° = −8i']], '−8i'),
     ej(2, 'El regreso de un plato', 'Un plato de microondas da pasos de 40°. ¿En cuántos pasos regresa por primera vez a su posición?', [DD.ent], [['Los pasos tienen que sumar vueltas enteras.', '360° ÷ 40° = 9'], ['Con nueve pasos se completa justo una vuelta.']], '9 pasos'),
     ej(3, 'Potencia y cociente', '¿Cuánto vale (2 cis 35°)⁶ ÷ (4 cis 30°)?', [DD.moi, DD.div], [['Primero la potencia.', '2⁶ = 64', '6 · 35° = 210°'], ['Después el cociente.', '64 ÷ 4 = 16', '210° − 30° = 180°'],
       ['El 16 olvida que 180° apunta a la izquierda, y el −8 − 8√3\u00a0i suma los 30° en vez de restarlos. El −3 multiplica 2 por 6 y el −60 resta los módulos.']], '−16', { alt: alt('−16', 0, ['16', '−8 − 8√3\u00a0i', '−3', '−60']) }),
@@ -789,10 +805,10 @@
       ['Con 3 sale imaginario, y con 2 y con 11 no llega a un eje. El 12 también da un real, pero no es el menor.']], '6', { alt: alt('6', 4, ['3', '2', '11', '12']) }),
     ej(3, 'Hallar el complejo', 'z³ = 27 cis 120° y el argumento de z está entre 0° y 90°. ¿Cuánto vale z?', [DD.moi], [['El módulo, elevado al cubo, da 27.', '3³ = 27'], ['El giro, tres veces, da 120°.', '3 · 40° = 120°'],
       ['El 9 cis 40° divide 27 entre 3 y el 3 cis 120° deja el giro. El 9 cis 120° hace las dos cosas, y el 3 cis 60° divide el giro entre 2.']], '3 cis 40°', { alt: alt('3 cis 40°', 1, ['9 cis 40°', '3 cis 120°', '9 cis 120°', '3 cis 60°']) }),
-    ej(3, 'Dos potencias de bases distintas', '¿Cuánto vale (1 + i)⁴ · (√3 + i)³?', [DD.mod, DD.moi, DD.prod], [['Se escriben las dos bases con su largo y su giro, y se eleva cada una.', '(√2 cis 45°)⁴ = 4 cis 180°', '(2 cis 30°)³ = 8 cis 90°'], ['Se multiplican los resultados.', '4 · 8 = 32', '180° + 90° = 270°', '32 cis 270° = −32i'],
+    ej(3, 'Dos potencias de bases distintas', '¿Cuánto vale (1 + i)⁴ · (√3 + i)³?', [DD.mod, DD.tan, DD.moi, DD.prod], [['Se escriben las dos bases con su largo y su giro, y se eleva cada una.', '(√2 cis 45°)⁴ = 4 cis 180°', '(2 cis 30°)³ = 8 cis 90°'], ['Se multiplican los resultados.', '4 · 8 = 32', '180° + 90° = 270°', '32 cis 270° = −32i'],
       ['El 32i pierde la media vuelta y el −32 olvida los 90°. El 12i suma los módulos, y el −12i hace lo mismo con el giro correcto.']], '−32i', { alt: alt('−32i', 2, ['32i', '−32', '12i', '−12i']) }),
   ];
-  // «En el mundo» 4. Pololu, motor de pasos NEMA 17 (producto 1204; abierto el 23 dic 2026): «This hybrid bipolar stepping
+  // «En el mundo» 4. Pololu, motor de pasos de tamaño NEMA 8 (producto 1204; abierto el 23 dic 2026): «This hybrid bipolar stepping
   // motor has a 1.8° step angle (200 steps/revolution)». El uso en impresoras 3D es general; la cuenta es propia.
   const MUNDO_4 = {
     hecho: 'Una impresora 3D gira de a 1,8 grados',
@@ -801,10 +817,10 @@
     figura: { pieza: PZ, datos: { mundo: 'motor', paso: 1.8, n: 40, alt: 'Un motor de pasos visto de frente: el eje tiene una marca que giró 72 grados desde la horizontal, tras 40 pasos de 1,8 grados' } },
     pregunta: { texto: 'El eje parte de 0° y da 250 pasos de 1,8°. ¿Hacia dónde queda apuntando la marca?',
       opciones: [{ id: 'c', texto: 'A 90°, un cuarto de vuelta', correcta: true },
-        { id: 'fijo', texto: 'A 1,8°, igual que tras el primer paso', error: 'POL-ARG-FIJO', siFuera: 'Bien usar el ángulo de un paso. Pero cada paso gira 1,8° más que el anterior, así que el giro se multiplica por 250.' },
+        { id: 'fijo', texto: 'A 1,8°, igual que tras el primer paso', error: 'POL-ARG-FIJO', siFuera: 'Bien usar el ángulo de un paso. Pero cada paso suma otros 1,8° al giro, así que el giro se multiplica por 250.' },
         { id: 'vuelta', texto: 'A 0°, porque completa las vueltas', error: 'POL-NO-MENOR', siFuera: 'Bien pensar en vueltas enteras. Pero una vuelta son 200 pasos, y aquí hay 50 pasos más, que son un cuarto.' }],
       porque: 'El giro total es 250 · 1,8° = 450°. Quitando una vuelta de 360° quedan 90°, que corresponden a los 50 pasos que pasan de 200.' },
-    fuente: 'Pololu, ficha del motor de pasos NEMA 17 de 200 pasos por vuelta (pololu.com).',
+    fuente: 'Pololu, ficha de un motor de pasos de 200 pasos por vuelta (pololu.com).',
     voz: 'Contar pasos es elevar a una potencia.',
   };
   const vP4 = cuadro(4.9, { numeros: 0 }), P4 = potencias(Math.SQRT2, 135, 4);
@@ -826,7 +842,7 @@
       consigna: 'La pared 1 es z = r cis θ y la última es zⁿ. Agrega paredes con n.',
       mision: { texto: 'Haz que la última pared mida más que 1 y apunte a 180°.', logrado: v => v.r > 1 && v.n * v.t === 180, bien: 'Listo: los giros iguales sumaron 180° y el largo creció en cada pared.', pista: 'Busca un θ que, repetido n veces, dé 180°.' },
       voz: 'Cuenta cuántas veces se repite el giro.',
-      leyenda: [{ s: LA('r'), t: 'el módulo de z' }, { s: GI('θ'), t: 'el argumento de z' }, { s: 'n', t: 'cuántas paredes hay' }, { s: RE('zⁿ'), t: 'la última pared' }],
+      leyenda: [{ s: LA('r'), t: 'el módulo de z' }, { s: GI('θ'), t: 'el argumento de z' }, { s: 'n', t: 'cuántas paredes llevan punto' }, { s: RE('zⁿ'), t: 'la última pared' }],
       controles: [
         { id: 'r', etiqueta: 'r', color: 'c-o', min: 0.8, max: 1.2, paso: 0.1, inicio: 1.1, decimales: 1 },
         { id: 't', etiqueta: 'θ', color: 'c-h', min: 15, max: 60, paso: 15, inicio: 30, unidad: '°', decimales: 0 },
@@ -840,7 +856,7 @@
     },
     predice: {
       pregunta: '¿Cuánto vale (−1 + i)⁴?',
-      datos: [DD.mod, 'tan 45° = 1 ; 135° = 180° − 45°'],
+      datos: [DD.mod, 'tan 45° = 1'],   // auditoría: «135° = 180° − 45°» regalaba el argumento
       voz: 'Antes de multiplicar cuatro veces, escríbelo con su largo y su giro.',
       opciones: [
         { id: 'c', texto: '−4', correcta: true },
@@ -885,13 +901,13 @@
   // Debe verse: e^{iθ} es un punto de la circunferencia de radio 1, no un número real que crece.
   const expo = (m, k, o = {}) => {
     const t = 15 * k, x = m * Math.cos(rad(t)), y = m * Math.sin(rad(t)), v = o.v || cuadro(2.4, { numeros: 1 });
-    return Object.assign({}, v, { nombres: ['Re', 'Im'],
+    return sinPisar(Object.assign({}, v, { nombres: ['Re', 'Im'],
       circulos: [{ r: m, discontinua: true }],
       segmentos: [{ de: [0, 0], a: [x, y], color: 'o', punta: true, rotulo: o.m }],
       arcos: t ? [giro(v, 0, t, { rotulo: pi12(k) })] : [],
       puntos: [{ x, y, color: 'f', rotulo: o.z === undefined ? `${f(x)} ${y < -1e-9 ? '−' : '+'} ${f(Math.abs(y))}i` : o.z, lado: lado(x, y) }],
       alt: `El punto de módulo ${f(m)} y giro ${pi12(k)} radianes: ${f(x)} ${y < -1e-9 ? '−' : '+'} ${f(Math.abs(y))}i`,
-    }, o.extra || {});
+    }, o.extra || {}));
   };
   const RPI = { x: 0.28, y: 0.62, texto: 'π', color: 'h' };
   const jRueda = v => expo(v.m, v.g / 15, { z: '', extra: { circulos: [], objeto: { tipo: 'rueda', r: v.m, t: v.g }, alt: `Una rueda de bicicleta vista de lado: el reflector está a ${f(v.m)} del eje y giró ${f(v.g)} grados` } });
@@ -957,9 +973,9 @@
       ['El 2√2 olvida el giro y el 2√2\u00a0i toma 90°. El 2 − 2i cambia el sentido, y el 4 + 4i eleva la raíz al cuadrado antes de tiempo.']], '2 + 2i', { alt: alt('2 + 2i', 0, ['2√2', '2√2\u00a0i', '2 − 2i', '4 + 4i']) }),
     ej(3, 'El número i como potencia', '¿Para qué θ, entre 0 y 2π, se cumple e^{iθ} = −i?', [DD.exp, DD.pi], [['El −i está a 1 del origen, hacia abajo. Hay que girar tres cuartos de vuelta.', '270° = {3π¦2}'],
       ['Con π/2 sale i, y con π se llega al lado izquierdo del eje real. Con 0 sale 1. El 3π/4 lleva al II cuadrante.']], '3π/2', { alt: alt('3π/2', 4, ['π/2', 'π', '0', '3π/4']) }),
-    ej(3, 'El módulo escondido', '¿Cuánto vale el módulo de (3 + 4i) · e^{i5π/7}?', [DD.mod, DD.exp], [['Todo número de la forma e^{iθ} tiene módulo 1, sea cual sea el giro.', '|3 + 4i| = 5', '5 · 1 = 5'],
+    ej(3, 'El módulo escondido', '¿Cuánto vale el módulo de (3 + 4i) · e^{i5π/7}?', [DD.mod, DD.exp], [['Todo número de la forma e^{iθ} tiene módulo 1, sea cual sea el giro: es un punto de la circunferencia de radio 1.', '|3 + 4i| = 5', '5 · 1 = 5'],
       ['El 7 suma las partes y el 25 no saca la raíz. El 6 suma los módulos, y el 5π/7 toma el giro como si fuera un largo.']], '5', { alt: alt('5', 2, ['7', '25', '6', '5π/7']) }),
-    ej(3, 'Una potencia grande', '¿Cuánto vale (1 + √3\u00a0i)⁵, en forma exponencial con θ entre 0 y 2π?', [DD.exp, DD.mod, DD.pi], [['Se pasa a la forma exponencial.', '1 + √3\u00a0i = 2e^{iπ/3}'], ['El número de delante se eleva y el exponente se multiplica por 5.', '2⁵ = 32', '5 · {π¦3} = {5π¦3}'],
+    ej(3, 'Una potencia grande', '¿Cuánto vale (1 + √3\u00a0i)⁵, en forma exponencial con θ entre 0 y 2π?', [DD.exp, DD.mod, DD.tan, DD.pi], [['Se pasa a la forma exponencial.', '1 + √3\u00a0i = 2e^{iπ/3}'], ['El número de delante se eleva y el exponente se multiplica por 5.', '2⁵ = 32', '5 · {π¦3} = {5π¦3}'],
       [['El ', ...VA('10e^{i5π/3}'), ' multiplica el módulo por 5 y el ', ...VA('32e^{iπ/3}'), ' deja el giro. El ', ...VA('2e^{i5π/3}'), ' no eleva el módulo, y el ', ...VA('32e^{i5π/6}'), ' usa 30° de giro.']]], '32e^{i5π/3}', { alt: alt('32e^{i5π/3}', 1, ['10e^{i5π/3}', '32e^{iπ/3}', '2e^{i5π/3}', '32e^{i5π/6}']) }),
   ];
   // «En el mundo» 5. NASA (abierto el 23 dic 2026): Ingenuity tiene «two rotors that spin in opposite directions at around
@@ -1304,6 +1320,7 @@
   return {
     unidad: 'trigonometria.coordenadas-polares-y-complejos',
     version: '0.2.0',
+    calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-polares.js', '/nucleo/polares3d.js', '/nucleo/kit/piezas/trig-polares-3d.js'],
     colores: COLORES,
