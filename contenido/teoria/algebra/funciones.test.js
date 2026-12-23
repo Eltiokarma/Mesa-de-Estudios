@@ -86,7 +86,7 @@ function cumple(v, q, texto) {
     case 'todo': { const [a, b] = punto(t); return a - v.H === v.p && b === -v.q + v.K; }
     case 'corteY': return cerca(num(t), formula(eq)(0));
     case 'rebota': { const F = formula(eq), r = num(t.replace('x = ', '')); return cerca(F(r), 0) && Math.sign(F(r - 0.01)) === Math.sign(F(r + 0.01)); }
-    case 'extremos': { const F = formula(eq), y = F(v.der ? 1000 : -1000); return t === (y > 0 ? 'Sube sin parar' : 'Baja sin parar') && Math.abs(y) > 1000; }
+    case 'extremos': { const F = formula(eq), y = F(v.der ? 1000 : -1000); return (y > 0 ? /^(Sube|Se va hacia arriba) sin parar$/ : /^(Baja|Se va hacia abajo) sin parar$/).test(t) && Math.abs(y) > 1000; }
     case 'coef': return cerca(num(t) * (0 - v.r1) * (0 - v.r2) ** 2, v.q);
     default: throw new Error(`tipo ${v.tipo} sin comprobación`);
   }
@@ -243,4 +243,20 @@ test('«Ahora tú»: variedad de enunciados y los cuatro tipos por idea; y ningu
     for (let s = 0; s < 200; s++) { const c = i.ahoraTu.generar(s), q = plano(c.pregunta); qs.add(q); tipos.add(c._v.tipo.replace(/Raiz$|Div$/, '')); assert.ok(!vet.has(q), `${i.id} ${s}: ${q}`); }
     assert.ok(qs.size >= 100, `${i.id}: ${qs.size} enunciados`); assert.ok(tipos.size >= 4, `${i.id}: ${[...tipos]}`);
   }
+});
+// Auditoría (23 dic 2026): lo que el lector en frío y el auditor encontraron.
+test('auditoría: la voz de «Ahora tú» sirve para los cuatro tipos de su idea, y los títulos dicen lo que la idea trae', () => {
+  const idea = id => def.ideas.find(i => i.id === id);
+  assert.ok(!/vértice/.test(idea('cuadratica').ahoraTu.voz), 'idea 2: la voz no habla del vértice en el taxi ni en la recta');
+  assert.ok(!/exponentes/.test(idea('polinomial').ahoraTu.voz), 'idea 6: la voz no manda a los exponentes en el corte con el eje y');
+  assert.match(idea('cuadratica').titulo, /recta/i, 'idea 2: el título avisa que también va la función lineal');
+  assert.ok(!/extremos/i.test(idea('polinomial').titulo), 'idea 6: «extremos» se lee como máximos y mínimos, que la idea no trae');
+});
+test('auditoría: lejos hacia la izquierda no se responde «Sube» (se lee al revés de izquierda a derecha)', () => {
+  const i = def.ideas.find(x => x.id === 'polinomial');
+  for (let s = 0; s < 200; s++) { const c = i.ahoraTu.generar(s); if (c._v.tipo !== 'extremos') continue;
+    for (const o of c.opciones) assert.ok(!/^(Sube|Baja)\b/.test(plano(o.texto)), `${s}: ${plano(o.texto)}`); }
+  for (const e of i.ejemplos) if (/izquierda\b/.test(plano(e.enunciado)) && !e.alternativas) assert.ok(!/^Sube|^Baja/.test(plano(e.respuesta)), plano(e.enunciado));
+  assert.ok(!/y no 3/.test(JSON.stringify(def.ideas.find(x => x.id === 'especiales').ejemplos)), 'sgn(−12): no se compara con un 3 que no está');
+  assert.match(plano(def.ideas.find(x => x.id === 'especiales').regla.texto), /−1 con negativos/, 'la regla dice cuándo sgn da cada valor');
 });

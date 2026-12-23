@@ -509,7 +509,7 @@
   };
   const cuadratica = {
     id: 'cuadratica',
-    titulo: 'El vértice de la parábola',
+    titulo: 'Recta y vértice de la parábola',
     pregunta: '¿Dónde está el punto más alto o más bajo de una parábola?',
     temas: ['Funciones lineal y cuadrática'],
     pieza: 'ejes',
@@ -587,7 +587,7 @@
     },
     mundo: MUNDO_2,
     resuelve: { pieza: 'ejes', generar: s => resolverCaso(TIPOS2, s) },
-    ahoraTu: { pieza: 'ejes', voz: '¿Te piden dónde está el vértice o a qué altura?', generar: s => ahoraCaso(TIPOS2, s) },
+    ahoraTu: { pieza: 'ejes', voz: '¿Es una recta o una parábola? Después, mira qué te piden.', generar: s => ahoraCaso(TIPOS2, s) },
   };
 
   // ---------- Idea 3: valor absoluto, raíz, signo y piso (los años cumplidos) ----------
@@ -674,7 +674,7 @@
   const EJEMPLOS_3 = [
     ej(1, 'Distancia al 0', '¿Cuánto vale |−7|?', [DD.abs], [['−7 está a 7 unidades del 0. Una distancia no es negativa.', '|−7| = 7']], SA('7')),
     ej(1, 'El piso de un positivo', '¿Cuánto vale ⌊4,8⌋?', [DD.piso], [['4,8 está entre 4 y 5. El 5 ya se pasa; el mayor que no se pasa es 4.', '⌊4,8⌋ = 4']], SA('4')),
-    ej(1, 'Solo el signo', '¿Cuánto vale sgn(−12)?', [DD.sgn], [['−12 es negativo. No importa que sea 12 y no 3: el signo es −1.', 'sgn(−12) = −1']], SA('−1')),
+    ej(1, 'Solo el signo', '¿Cuánto vale sgn(−12)?', [DD.sgn], [['−12 es negativo. No importa que el número sea grande o pequeño: el signo es −1.', 'sgn(−12) = −1']], SA('−1')),
     ej(1, 'La raíz da uno solo', '¿Cuánto vale √49?', [DD.raizDef], [['7² y (−7)² dan 49, pero la raíz es el que no es negativo.', '√49 = 7']], SA('7')),
     ej(1, 'Los años cumplidos', 'Rosa tiene 16 años y 11 meses. ¿Cuántos años cumplidos tiene?', [DD.piso, 'Un año tiene 12 meses'], [['Tiene más de 16 años y todavía no llega a 17. Se cuentan solo los años completos: el piso.']], SA('16 años'), { figura: OBJ('torta', { numero: '16' }) }),
     ej(2, 'El piso de un negativo', '¿Cuánto vale ⌊−2,3⌋?', [DD.piso], [['−2,3 está entre −3 y −2.', '−3 < −2,3 < −2'], ['−2 es mayor que −2,3: se pasa. El mayor que no se pasa es −3.', '⌊−2,3⌋ = −3']], SA('−3')),
@@ -775,7 +775,7 @@
       ],
     },
     regla: {
-      texto: '|x| es la distancia al 0. √x solo acepta x de 0 o más y nunca da un negativo. sgn(x) da −1, 0 o 1, según el lado del 0. ⌊x⌋ es el mayor entero que no pasa de x: en la recta, el entero de su izquierda, o el mismo x si ya es entero.',
+      texto: '|x| es la distancia al 0. √x solo acepta x de 0 o más y nunca da un negativo. sgn(x) da −1 con negativos, 0 con el 0 y 1 con positivos. ⌊x⌋ es el mayor entero que no pasa de x: en la recta, el entero de su izquierda, o el mismo x si ya es entero.',
       ecuacion: EC('⌊x⌋ = n  si  n ≤ x < n + 1', '⌊−2,6⌋ = −3', '−3 ≤ −2,6 < −2'),
       condicion: 'n es un entero. Si x es positivo, el piso coincide con borrar los decimales; si x es negativo y tiene decimales, queda un entero más a la izquierda.',
       voz: 'El piso siempre baja: nunca redondea.',
@@ -1040,7 +1040,7 @@
     ej(1, 'Espejo en el eje y', 'El punto (3; 4) está en y = f(x). ¿A qué punto pasa en y = f(−x)?', [DD.voltear], [['Cambia el signo de la entrada; la altura queda igual.', '(3; 4)  →  (−3; 4)']], PC('(−3; 4)')),
     ej(2, 'Dos movimientos', '¿En qué punto está el vértice de y = (x − 2)² − 5?', [DD.mover, DD.anclas], [['Adentro, x − 2: va 2 a la derecha.', 'x = 2'], ['Afuera, − 5: baja 5.', '(0; 0)  →  (2; −5)']], PC('(2; −5)')),
     ej(2, 'Volteada y subida', '¿En qué punto está el vértice de y = −|x| + 4, y es el más alto o el más bajo?', [DD.anclas, DD.voltear], [['El menos voltea la V: abre hacia abajo, con el vértice todavía en (0; 0).'], ['El + 4 la sube. Como abre hacia abajo, el vértice es el punto más alto.', '(0; 0)  →  (0; 4)']], PC('(0; 4), el más alto')),
-    ej(2, 'Del movimiento a la ecuación', 'La curva y = √(x) se mueve 3 a la izquierda y 1 hacia abajo. ¿Cuál es su nueva ecuación?', [DD.mover], [['A la izquierda: h = −3, y x − (−3) es x + 3.', 'x + 3'], ['Hacia abajo: se resta 1 afuera.', 'y = √(x + 3) − 1']], SA('y = √(x + 3) − 1')),
+    ej(2, 'Del movimiento a la ecuación', 'La curva y = √(x) se mueve 3 a la izquierda y 1 hacia abajo. ¿Cuál es su nueva ecuación?', [DD.mover], [['A la izquierda: h = −3. Adentro queda x + 3.', 'x − (−3) = x + 3'], ['Hacia abajo: se resta 1 afuera.', 'y = √(x + 3) − 1']], SA('y = √(x + 3) − 1')),
     ej(2, 'Mover no ensancha', '¿Cuál es el rango de y = (x + 6)² + 2?', [DD.x2, DD.anclas], [['Moverla a lo ancho no cambia las alturas: solo importa el + 2.', '(x + 6)² ≥ 0'], ['La menor altura es 2, en x = −6.', 'y ≥ 2']], RA('[2; +∞⟩')),
     ej(2, 'Un punto que viaja', 'El punto (1; 5) está en y = f(x). ¿A qué punto pasa en y = f(x − 4) + 2?', [DD.mover], [['Va 4 a la derecha.', '1 + 4 = 5'], ['Y sube 2.', '5 + 2 = 7']], PC('(5; 7)')),
     ej(3, 'Vértice y sentido', 'La gráfica de y = −(x + 2)² + 5 es una parábola. ¿Dónde está su vértice y hacia dónde abre?', [DD.mover, DD.anclas, DD.voltear], [['Lo de adentro vale 0 en x = −2, y afuera hay + 5.', 'x + 2 = 0', 'x = −2'], ['El menos de adelante la voltea: abre hacia abajo.'],
@@ -1084,7 +1084,7 @@
     ] },
     ejemplos: EJEMPLOS_5,
     juega: {
-      consigna: 'La curva cortada es y = √x. Súmale k y voltéala. Sigue el punto que empieza en (4; 2).',
+      consigna: 'La curva turquesa empieza encima de y = √x, que va en línea cortada. Súmale k y voltéala. Sigue el punto que empieza en (4; 2).',
       mision: { texto: 'Lleva el punto que empieza en (4; 2) hasta (−4; 1).', logrado: v => v.refl === 'f(−x)' && v.k === -1, bien: 'Listo: f(−x) lo pasó al otro lado del eje y, y k lo bajó 1.', pista: 'Primero busca qué menos lo pasa al otro lado.' },
       voz: 'Mira qué eje hace de espejo en cada reflejo.',
       leyenda: [{ s: k, t: 'lo que se suma afuera' }, { s: '−f(x)', t: 'el menos, afuera' }, { s: 'f(−x)', t: 'el menos, adentro' }],
@@ -1198,7 +1198,7 @@
       resp: PC(`x = ${f(R0)}`), _v: { tipo: 'rebota', L, rs: zs.map((z, j) => [z, ms[j]]) } };
   }
   function casoExtremo6(r) {
-    const L = r.uno([1, -1, 2, -2, -3]), der = r.variante % 2 === 0, r1 = r.ent(-4, -1), r2 = r.ent(1, 4), m = r.uno([1, 2]), n = r.uno([1, 2, 3]), g = m + n, va = Math.sign(L) * (der ? 1 : g % 2 ? -1 : 1), e = `${delante(L)}${factor(r1, m)}${factor(r2, n)}`, S = 'Sube sin parar', B = 'Baja sin parar';
+    const L = r.uno([1, -1, 2, -2, -3]), der = r.variante % 2 === 0, r1 = r.ent(-4, -1), r2 = r.ent(1, 4), m = r.uno([1, 2]), n = r.uno([1, 2, 3]), g = m + n, va = Math.sign(L) * (der ? 1 : g % 2 ? -1 : 1), e = `${delante(L)}${factor(r1, m)}${factor(r2, n)}`, S = 'Se va hacia arriba sin parar', B = 'Se va hacia abajo sin parar';
     return { pregunta: `En y = ${e}, ¿qué hace la gráfica cuando x se va muy lejos hacia la ${der ? 'derecha' : 'izquierda'}?`, datos: [DD.principal, DD.potencia],
       ops: opciones(va > 0 ? S : B,
         otra('otro', va > 0 ? B : S, 'TAL-SIGNO-PRINCIPAL', `Bien ver que se aleja del eje. Pero manda ${termino(L, g)}, que con x muy ${der ? 'grande' : 'negativo'} es ${va > 0 ? 'positivo' : 'negativo'}: la curva va hacia ${va > 0 ? 'arriba' : 'abajo'}.`),
@@ -1234,7 +1234,7 @@
     ej(1, 'El mayor exponente', '¿Cuál es el mayor exponente de x en y = (x − 1)²(x + 2)³, si se multiplica todo?', ['Al multiplicar potencias de la misma base se suman los exponentes'], [['De cada factor sale su x con su exponente.', '2 + 3 = 5']], PC('5')),
     ej(2, 'Con un número delante', '¿A qué altura corta el eje y la gráfica de y = −2(x − 1)(x + 3)?', [DD.corteY], [['Con x = 0, los factores valen −1 y 3.', '(−1) · 3 = −3'], ['Falta el −2 de adelante.', '−2 · (−3) = 6']], SA('6')),
     ej(2, 'La x también es un factor', '¿En qué valor de x la gráfica de y = x²(x − 4) cruza el eje x?', [DD.multi, DD.factor], [['Las raíces son 0, por x², y 4.', 'x = 0', 'x = 4'], ['En 0 el exponente es par: rebota. En 4 es 1, impar: cruza.']], PC('x = 4')),
-    ej(2, 'Hacia la izquierda', '¿Qué hace la gráfica de y = −x³ + x cuando x se va muy lejos hacia la izquierda?', [DD.principal, DD.potencia], [['Manda −x³. Con x negativo, x³ es negativo.', '(−10)³ = −1000'], ['El menos de adelante lo vuelve positivo: la curva sube.', '−(−1000) = 1000']], SA('Sube')),
+    ej(2, 'Hacia la izquierda', 'Cuando x se va muy lejos hacia la izquierda, ¿la gráfica de y = −x³ + x se va hacia arriba o hacia abajo?', [DD.principal, DD.potencia], [['Manda −x³. Con x negativo, x³ es negativo.', '(−10)³ = −1000'], ['El menos de adelante lo vuelve positivo: allá lejos, la curva está cada vez más arriba.', '−(−1000) = 1000']], SA('Hacia arriba')),
     ej(2, 'Primero, factorizar', '¿Cuáles son las raíces de y = x³ − 9x?', [DD.factor, 'x² − 9 = (x − 3)(x + 3)'], [['Se saca x como factor.', 'x³ − 9x = x(x² − 9)'], ['Hay tres factores.', 'y = x(x − 3)(x + 3)']], PC('−3, 0 y 3')),
     ej(2, 'Una raíz triple', '¿La gráfica de y = (x − 2)³ cruza el eje x en x = 2 o rebota?', [DD.multi], [['El exponente es 3, impar: la salida cambia de signo.', '(1 − 2)³ = −1', '(3 − 2)³ = 1'], ['Antes de 2 está debajo del eje y después, encima: cruza.']], PC('Cruza')),
     ej(3, 'Falta el número de adelante', 'La gráfica de y = a(x − 1)(x + 2)² pasa por (0; −8). ¿Cuánto vale a?', [DD.corteY], [['Se reemplaza x por 0.', 'a · (−1) · 2² = −8'], ['Se despeja.', '−4a = −8', 'a = 2'],
@@ -1254,7 +1254,7 @@
   const MUNDO_6 = {
     hecho: 'Un poco más de viento da mucha más energía',
     parrafos: ['La potencia que trae el viento que cruza una turbina depende de su rapidez elevada al cubo. El manual del Departamento de Energía de Estados Unidos pide fijarse en ese exponente 3: un pequeño aumento de rapidez da un gran aumento de potencia.',
-      ['Es un polinomio de un solo término, con a positivo y fijo para cada turbina:', { linea: C('y = ax³') }, 'Si la rapidez pasa de 10 a 12, que es 1,2 veces, la potencia se multiplica por el cubo de 1,2:', { linea: ['1,2³ = 1,728'] }, 'Por eso importa tanto elegir un lugar con buen viento.']],
+      ['Es un polinomio de un solo término, con a positivo y fijo para cada turbina:', { linea: C('y = ax³') }, 'Si la rapidez pasa de 10 a 12 metros por segundo, que es 1,2 veces, la potencia se multiplica por el cubo de 1,2:', { linea: ['1,2³ = 1,728'] }, 'Por eso importa tanto elegir un lugar con buen viento.']],
     pregunta: { texto: 'Un lugar tiene el doble de rapidez de viento que otro. Con la misma turbina, ¿cuántas veces más potencia trae ese viento?',
       opciones: [{ id: 'c', texto: '8 veces', correcta: true },
         { id: 'doble', texto: '2 veces', error: 'TAL-LINEAL', siFuera: 'Bien si la función fuera lineal: el doble da el doble. Pero la rapidez va al cubo, y el 2 también se eleva al cubo.' },
@@ -1266,7 +1266,7 @@
   const PRED6 = cubica([1, -1, 2], -1);
   const polinomial = {
     id: 'polinomial',
-    titulo: 'Raíces y extremos de un polinomio',
+    titulo: 'Raíces y término principal',
     pregunta: '¿Cómo se dibuja un polinomio sin calcular muchos puntos?',
     temas: ['Gráfica de una función polinomial'],
     pieza: 'ejes',
@@ -1338,7 +1338,7 @@
     },
     mundo: MUNDO_6,
     resuelve: { pieza: 'ejes', generar: s => resolverCaso(TIPOS6, s) },
-    ahoraTu: { pieza: 'ejes', voz: 'Mira los exponentes y el signo de adelante.', generar: s => ahoraCaso(TIPOS6, s) },
+    ahoraTu: { pieza: 'ejes', voz: '¿Te piden un corte, un rebote o lo que pasa lejos?', generar: s => ahoraCaso(TIPOS6, s) },
   };
 
   // ---------- Laboratorio: juego libre, sin preguntas ----------
