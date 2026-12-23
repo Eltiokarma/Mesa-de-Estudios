@@ -1,0 +1,87 @@
+{
+  "titulo": "Áreas y líneas notables: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Con las fórmulas y los valores de los Datos. Dos lados de un triángulo miden b = 4 cm y c = 7 cm, y el ángulo entre ellos es A = 120°. ¿Cuánto mide su área S? Datos: S = ½ b c sen A, con A el ángulo comprendido entre b y c. sen 30° = 1/2; sen 37° = 3/5; sen 45° = √2/2; sen 53° = 4/5; sen 60° = √3/2. 37° y 53°: los ángulos del triángulo 3-4-5, redondeados (convención del examen). sen(180° − x) = sen x y cos(180° − x) = −cos x. Alternativas: A) 7 cm²   B) 7√3 cm²   C) 14√3 cm²   D) 14 cm²",
+      "respuesta": "B) 7√3 cm²",
+      "pasos": [
+        "El ángulo de 120° está entre los dos lados. Se multiplican la mitad, los lados y sen 120° = √3/2.",
+        "S = 1/2 · 4 · 7 · √3/2 = 7√3 cm²"
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Con las fórmulas y los valores de los Datos. Un terreno triangular tiene lados de 13 m, 13 m y 24 m. ¿Cuánto mide su área S? Datos: p = (a + b + c)/2, el semiperímetro. S = √(p(p − a)(p − b)(p − c)). Alternativas: A) 12 m²   B) 169/2 m²   C) 60 m²   D) 370√13 m²",
+      "respuesta": "C) 60 m²",
+      "pasos": [
+        "p = 25, y p menos cada lado da 12, 12 y 1. Se multiplica y se saca la raíz.",
+        "S = √(25 · 12 · 12 · 1) = √(3 600) = 60 m²"
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Con las fórmulas y los valores de los Datos. Una plaza triangular tiene lados de 9 m, 10 m y 17 m. ¿Cuánto mide el radio r de la pileta que toca sus tres bordes? Datos: p = (a + b + c)/2, el semiperímetro. S = √(p(p − a)(p − b)(p − c)). S = p · r, con r el inradio. Alternativas: A) 10,625 m   B) 2 m   C) 0,5 m   D) 1 m",
+      "respuesta": "B) 2 m",
+      "pasos": [
+        "p = 18 y, con Herón, S = 36 m². Se despeja r de S = p · r.",
+        "r = 36/18 = 2 m"
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Con las fórmulas y los valores de los Datos. En el triángulo ABC, AB = c = 9 cm, AC = b = 3 cm y BC = a = 8 cm. La bisectriz de A corta a BC en D. ¿Cuánto mide BD? Datos: Si AD es bisectriz de A: BD/DC = c/b. Alternativas: A) 24 cm   B) 4 cm   C) 2 cm   D) 6 cm",
+      "respuesta": "D) 6 cm",
+      "pasos": [
+        "BD/DC = 9/3: BC se reparte en 12 partes y BD tiene 9.",
+        "BD = 8 · 9/12 = 6 cm"
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Con las fórmulas y los valores de los Datos. Las diagonales de un cuadrilátero miden d₁ = 14 cm y d₂ = 11 cm, y forman θ = 120°. ¿Cuánto mide su área S? Datos: S = ½ d₁ d₂ sen θ, con θ el ángulo entre las diagonales. sen 30° = 1/2; sen 37° = 3/5; sen 45° = √2/2; sen 53° = 4/5; sen 60° = √3/2. 37° y 53°: los ángulos del triángulo 3-4-5, redondeados (convención del examen). sen(180° − x) = sen x y cos(180° − x) = −cos x. Alternativas: A) 77√3 cm²   B) 77/2 cm²   C) 77 cm²   D) 77√3/2 cm²",
+      "respuesta": "D) 77√3/2 cm²",
+      "pasos": [
+        "Se multiplican la mitad, las dos diagonales y sen 120° = √3/2.",
+        "S = 1/2 · 14 · 11 · √3/2 = 77√3/2 cm²"
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Con las fórmulas y los valores de los Datos. Dos lados de un triángulo miden b = 5 cm y c = 9 cm, y su área es S = 27/2 cm². ¿Cuánto puede medir el ángulo A entre ellos? Datos: S = ½ b c sen A, con A el ángulo comprendido entre b y c. sen 30° = 1/2; sen 37° = 3/5; sen 45° = √2/2; sen 53° = 4/5; sen 60° = √3/2. 37° y 53°: los ángulos del triángulo 3-4-5, redondeados (convención del examen). sen(180° − x) = sen x y cos(180° − x) = −cos x. Alternativas: A) 53° o 127°   B) 37° o 143°   C) Solo 143°   D) Solo 37°",
+      "respuesta": "B) 37° o 143°",
+      "pasos": [
+        "Se despeja sen A. Dos ángulos de un triángulo tienen ese seno: 37° y su suplemento.",
+        "sen A = (2 · 27/2)/(5 · 9) = 3/5   ·   A = 37° o 143°"
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Con las fórmulas y los valores de los Datos. Un triángulo de lados 6 cm, 5 cm y 5 cm tiene área de 12 cm². ¿Cuánto mide el radio R de la circunferencia que pasa por sus vértices? Datos: S = abc/(4R), con R el circunradio. S = p · r, con r el inradio. Alternativas: A) 3,125 cm   B) 1,5 cm   C) 6,25 cm   D) 12,5 cm",
+      "respuesta": "A) 3,125 cm",
+      "pasos": [
+        "La circunferencia que pasa por los vértices es la circunscrita. Se despeja R de S = abc/(4R).",
+        "R = (6 · 5 · 5)/(4 · 12) = 3,125 cm"
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Con las fórmulas y los valores de los Datos. En el triángulo ABC, b = 12 cm, c = 3 cm y A = 120°. ¿Cuánto mide la bisectriz t de A? Datos: t = 2bc cos(A/2)/(b + c), el largo de la bisectriz de A. cos 30° = √3/2; cos 60° = 1/2; sen 30° = 1/2; sen 60° = √3/2. Alternativas: A) 12√3/5 cm   B) 12/5 cm   C) 24/5 cm   D) 6/5 cm",
+      "respuesta": "B) 12/5 cm",
+      "pasos": [
+        "La mitad de 120° es 60°, y cos 60° = 1/2.",
+        "t = (2 · 12 · 3 · 1/2)/15 = 12/5 cm"
+      ]
+    }
+  ]
+}

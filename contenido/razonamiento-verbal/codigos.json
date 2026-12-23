@@ -778,5 +778,90 @@
   "nombre": "Al imaginar un cambio, se cambia también lo que el cambio no toca",
   "respaldo": "hipotesis",
   "por_verificar": false
+ },
+ "RVH1": {
+  "nombre": "Se toma por emisor a quien pega, lleva o reenvía el mensaje",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVH2": {
+  "nombre": "Se toma por destinatario a cualquiera que pueda leer el mensaje",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVH3": {
+  "nombre": "Se cambian los papeles: el emisor por el destinatario o al revés",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVH4": {
+  "nombre": "Se fija un deíctico (hoy, mañana, aquí, nosotros) desde quien lee y no desde quien escribe",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVH5": {
+  "nombre": "Se fija un deíctico con un dato que el mensaje no da",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVH6": {
+  "nombre": "Se cuenta desde la fecha del mensaje, pero con un día de más o de menos",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVH7": {
+  "nombre": "Se cree que al cambiar el registro cambia lo que se pide",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVH8": {
+  "nombre": "Se juzga el registro por el tema del mensaje y no por su trato",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVH9": {
+  "nombre": "Se juzga el registro por una sola marca, sin ver si las demás calzan con quien lee",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVB1": {
+  "nombre": "Se toma por razón la misma tesis dicha con otras palabras",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVB2": {
+  "nombre": "Se toma por tesis lo que el autor concede de paso",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVB3": {
+  "nombre": "Se cree que el autor rechaza lo que en realidad concede",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVB4": {
+  "nombre": "Se da por hecho que dos posturas opuestas no coinciden en nada",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVB5": {
+  "nombre": "Se toma por síntesis una salida que repite uno de los lados",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVB6": {
+  "nombre": "Se toma por síntesis la suma de las dos posturas, aunque se contradigan",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVB7": {
+  "nombre": "Se cree que todo texto dialéctico debe cerrar con un acuerdo",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVB8": {
+  "nombre": "Se cree que la postura que va al final es la que tiene razón",
+  "respaldo": "hipotesis",
+  "por_verificar": false
  }
 }

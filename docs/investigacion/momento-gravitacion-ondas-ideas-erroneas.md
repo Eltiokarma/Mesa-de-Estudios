@@ -326,3 +326,22 @@ verifique, cuenta como hipótesis (así lo marca el generador). Todos los demás
 | OS-LINEAL, OS-RAPIDO-AL-SALIR, OS-QUIETO, OS-HASTA-A, OS-OTRO-TRAMO, OS-FASE-CERO, OS-FASE-LADO | Posición y tiempo como si el avance fuera parejo; fase inicial mal elegida (trampa de 2025-II) |
 | OS-VMAX, OS-OMEGA-X, OS-MITAD, OS-CUARTO, OS-TODO-POT, OS-SIN-MEDIO, OS-UN-MEDIO, OS-LINEAL-A, OS-LINEAL-W, OS-SOLO-A, OS-DOBLE-FACTOR, OS-IGUAL, OS-LINEAL-F | Energía y máximos sin cuadrados, sin ½ o con la rapidez máxima en cualquier punto (trampa de 2023-II: «a mitad de rapidez, a mitad de amplitud») |
 | OS-MASA-RESORTE, OS-ALARGAR, OS-LINEAL-L, OS-LARGO-FINAL, OS-SIN-PESO, OS-INV-MASA, OS-SIN-G | Péndulo con la fórmula del resorte, alargar en vez de acortar, el largo final por el aumento; la masa en la silla de Skylab |
+
+## Ondas mecánicas, etapa 18 (22 dic 2026): códigos de la unidad rehecha
+
+Bloque propio de `fisica.ondas-mecanicas` (`docs/etapa18/propuesta-fisica.ondas-mecanicas.md`) y de su práctica
+`plantillas/fis-ondas`. Con respaldo, los de este informe: **ON1** (la tensión sola manda), **ON2** (la frecuencia cambia
+la rapidez), **ON4** (más pesada, más rápida), **ON5** (el medio viaja con la onda) y **ON8** (más tensión, más lenta),
+más **SO-SUMA**, **SO-IGUAL** y **SO-DOBLE** de la Predice de decibeles que ya traía la versión 0.2.0. Todos los demás
+son **hipótesis de diseño** (respaldo `hipotesis`): errores de cálculo que se suponen y que la práctica mide.
+
+| Código | Qué hace |
+| --- | --- |
+| OND-COSTADO, OND-QUIETA, OND-SUBE, OND-SUBE-SOLO, OND-UN-VAIVEN, OND-AVANZA | En el resorte la espira sube y baja o no se mueve; el punto recorre 2A por vaivén, o uno solo; la cresta «es» el punto |
+| OND-MULTIPLICA, OND-INVIERTE, OND-DESPEJE, OND-DIVIDE, OND-IDA-VUELTA, OND-UNA-FOTO | Distancia, rapidez y tiempo multiplicados o al revés; ida y vuelta donde solo hay ida; v desde una sola foto |
+| OND-CM, OND-MS, OND-MINUTOS, OND-MILES, OND-GRAMOS | Unidades sin pasar: centímetros, milisegundos, minutos, kilo, gramos |
+| OND-IGUAL, OND-RAZON, OND-RAZON-INV, OND-PERIODO, OND-MEDIA, OND-FRECUENCIA, OND-LAMBDA | En otro medio, λ no cambia o cambia al revés; período, frecuencia y λ tomados uno por otro |
+| OND-FOTO-PELICULA, OND-K-OMEGA, OND-PUNTO-ONDA, OND-SIN-AMPLITUD, OND-AMPLITUD | La gráfica y–t leída como foto; k y ω al revés; la rapidez del punto confundida con la de la onda |
+| OND-SIN-RAIZ, OND-SIN-CUADRADO, OND-SIN-MU, OND-SIN-LARGO, OND-CUADRADO | v = F/μ sin raíz; F sin elevar v o sin μ; μ sin dividir entre el largo; 1/L² en vez de 1/L |
+| OND-SIN-DOS, OND-CUATRO-L, OND-NODOS, OND-FUNDAMENTAL, OND-LARGO-INV | Cuerda fija con L = λ, con 4L (tubo), contando nodos por vientres, el modo 1 por el n; más corta, más grave |
+| SO-SIN-DIEZ, SO-SIN-UMBRAL, SO-VEINTE, SO-UNO-SOBRE-R, SO-PROPORCION, SO-LINEAL, SO-PASOS | Decibeles sin el 10, sin I₀ o con 20 · log; I ∝ 1/r; dB divididos entre la distancia; la regla de 3 dB contada mal |

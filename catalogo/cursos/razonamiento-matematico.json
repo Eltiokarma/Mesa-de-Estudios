@@ -39,8 +39,8 @@
       "potencial_visual": "alto",
       "grado": 3,
       "requiere": [],
-      "plantillas": ["trazos-rutas", "cuadricula-piezas", "rutas-espacio", "papel-doblado"],
-      "investigacion": "docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md"
+      "plantillas": ["rm-trazos-ideas", "trazos-rutas", "cuadricula-piezas", "rutas-espacio", "papel-doblado"],
+      "investigacion": "docs/investigacion/etapas-17-20/razonamiento-matematico.trazos-y-perimetros.md"
     },
     {
       "id": "razonamiento-matematico.ordenamiento-de-informacion",

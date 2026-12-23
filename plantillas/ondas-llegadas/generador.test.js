@@ -166,3 +166,22 @@ test('papel.json: estructura y respuestas recalculadas', () => {
     }
   }
 });
+
+// Segunda auditoría de la etapa 18 (23 dic 2026): todo problema da sus Datos (contrato, punto 13).
+test('Datos: lista de líneas con la fórmula de cada tipo, sin la respuesta', () => {
+  for (let s = 0; s < 400; s++) {
+    const p = gen.generar(s), d = p._datos;
+    assert.ok(Array.isArray(p.datos) && p.datos.length > 0, `semilla ${s}: sin datos`);
+    for (const l of p.datos) {
+      assert.equal(typeof l, 'string');
+      assert.ok(l.split(/\s+/).length <= 22, `semilla ${s}: línea de más de 22 palabras`);
+    }
+    const ok = p.alternativas.find(a => a.correcta).texto;
+    assert.ok(!p.datos.some(l => l.includes(ok)), `semilla ${s}: los datos traen la respuesta`);
+    const junto = p.datos.join(' ');
+    if (d.tipo === 'funcion') assert.match(junto, /v = ω\/k/);
+    if (d.tipo === 'llegadas' || d.tipo === 'medio') assert.match(junto, /distancia = rapidez · tiempo/);
+    if (d.tipo === 'medio') assert.match(junto, /v = λ · f/);
+    if (d.tipo === 'particulas') assert.match(junto, /Transversal.*Longitudinal/);
+  }
+});

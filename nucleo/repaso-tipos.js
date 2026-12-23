@@ -120,7 +120,8 @@
     // práctica es trig-fundamentales); sus tipos suma-k y cofuncion quedan sin unidad, fuera del repaso.
     // 10 dic (etapa 15, docs/etapa15/propuesta-trigonometria.md, decisión 5): trig-identidades sale también de Arcos compuestos (su
     // práctica es trig-compuestos) y queda solo en Arcos múltiples: ya no es mixto y su fila sale.
-    'trig-oblicuangulos': { ...todo(T + 'triangulos-oblicuangulos', ['circunradio', 'faro', 'ley-tangentes']), ...todo(T + 'areas-y-lineas-notables', ['lado-minimo', 'ceviana', 'areas']) },
+    // 23 dic (etapa 18, docs/etapa18/propuesta-trigonometria.md): trig-oblicuangulos sale de Triángulos oblicuángulos (su
+    // práctica es trig-leyes-triangulo) y queda solo en Áreas y líneas notables: ya no es mixto y su fila sale.
     'velocidad-relativa': { ...todo(F + 'movimiento-rectilineo', ['cruce', 'marco', 'idavuelta']), botes: F + 'impulso-y-choques', bote: F + 'vectores' },
   };
 

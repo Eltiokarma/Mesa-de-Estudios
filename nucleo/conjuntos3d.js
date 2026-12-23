@@ -1,8 +1,8 @@
 /*
  * Motor «conjuntos3d» (Mesa 8, 22 dic 2026): cuatro lugares donde un conjunto más pide una dirección más. Sin DOM.
  *
- *   loncheras  A = {naranja, agua, manzana}: cada lonchera es un subconjunto y cada dirección dice si un elemento entra.
- *   edificio   A = {1, 2, 3} (pisos), B = {x, y, z} (columnas), C = {calle, jardín} (lado): cada departamento es un trío.
+ *   loncheras  A = {naranja; agua; manzana}: cada lonchera es un subconjunto y cada dirección dice si un elemento entra.
+ *   edificio   A = {1; 2; 3} (pisos), B = {x; y; z} (columnas), C = {calle; jardín} (lado): cada departamento es un trío.
  *   talleres   tres talleres como láminas redondas: juntas son un diagrama de Venn; separadas, cada una es un piso.
  *   cajas      cajas de vidrio que guardan objetos y otras cajas: C está en B y B está en A.
  *
@@ -20,7 +20,8 @@
   const CASOS = ['loncheras', 'edificio', 'talleres', 'cajas'];
   const COL = ['c-o', 'c-i', 'c-h'], NOMBRES = ['A', 'B', 'C'];
   const acotar = (x, a, b) => Math.max(a, Math.min(b, Number.isFinite(x) ? x : a));
-  const llaves = xs => (xs.length ? `{${xs.join(', ')}}` : '∅');
+  // Los elementos y los lugares de un trío se separan con punto y coma, como en la teoría de la unidad (etapa 18).
+  const llaves = xs => (xs.length ? `{${xs.join('; ')}}` : '∅');
   const mezcla = (a, b, s) => a + (b - a) * s;
 
   // ---------- Lo que se cuenta (sin dibujo) ----------
@@ -32,11 +33,13 @@
   function trios(k) {
     const out = [];
     for (let c = 0; c < (k > 2 ? 2 : 1); c++) for (let a = 0; a < 3; a++) for (let b = 0; b < (k > 1 ? 3 : 1); b++)
-      out.push({ a, b, c, nombre: k === 1 ? PISOS[a] : `(${[PISOS[a], COLUMNAS[b], LADOS[c]].slice(0, k).join(', ')})` });
+      out.push({ a, b, c, nombre: k === 1 ? PISOS[a] : `(${[PISOS[a], COLUMNAS[b], LADOS[c]].slice(0, k).join('; ')})` });
     return out;
   }
 
   // Los nueve alumnos: su lugar en el piso (x, z) y sus talleres salen de los círculos, no se escriben aparte.
+  // Los mismos tres talleres de la idea «Tres conjuntos en el diagrama»: A danza, B ajedrez, C teatro.
+  const TALLERES = ['danza', 'ajedrez', 'teatro'];
   const CIRC = [{ x: -1, z: 0.6 }, { x: 1, z: 0.6 }, { x: 0, z: -1.1 }], RADIO = 1.85;
   const ALUMNOS = [['Rosa', -2.1, 0.95], ['Luis', -1.35, 1.75], ['Nora', 2.05, 1.05], ['Iván', 0, -2.35], ['Elsa', 0, 1.6], ['Paco', -1.2, -0.65], ['Inés', 1.2, -0.65], ['Mía', 0, 0.1], ['Hugo', 2.35, -2.1]]
     .map(([nombre, x, z]) => ({ nombre, x, z, en: CIRC.map(c => Math.hypot(x - c.x, z - c.z) < RADIO) }));
@@ -136,7 +139,7 @@
       cs.push(cil(`disco${j}`, [c.x, H(j), c.z], [2 * RADIO, 0.012, 2 * RADIO], { color: COL[j], opaco: 0.26 }));
       cs.push({ id: `borde${j}`, tipo: 'aro', en: [c.x, H(j), c.z], tam: [2 * RADIO, 2 * RADIO, 2 * RADIO], color: COL[j] });
       const lado = [[-1, 0.5], [1, 0.5], [0, -1]][j], n = Math.hypot(...lado);
-      rs.push({ en: [c.x + lado[0] / n * RADIO, H(j) + 0.12, c.z + lado[1] / n * RADIO], texto: `${NOMBRES[j]}: ${['danza', 'fútbol', 'ajedrez'][j]}`, color: COL[j] });
+      rs.push({ en: [c.x + lado[0] / n * RADIO, H(j) + 0.12, c.z + lado[1] / n * RADIO], texto: `${NOMBRES[j]}: ${TALLERES[j]}`, color: COL[j] });
     }
     q.xs.forEach((a, n) => {
       const es = n === i, tope = a.en.length ? H(a.en[a.en.length - 1]) : 0;
@@ -148,7 +151,7 @@
     rs.push({ en: [sel.x, 0.12, sel.z + 0.3], texto: sel.nombre, color: 'c-d' });
     return { total: q.xs.length, sel: { nombre: sel.nombre, en: sel.en }, n: q.n, fichas: q.fichas, conFicha: q.conFicha, cs, rs,
       escala: mezcla(0.82, 0.62, s), centro: [0, H(k - 1) / 2 - 0.2, -0.2], vista: { giro: -24, inclinacion: 32 },
-      alt: `Nueve alumnos en un patio y ${k === 1 ? 'una lámina redonda' : `${k} láminas redondas`}: ${['danza', 'fútbol', 'ajedrez'].slice(0, k).join(', ')}. Fichas en cada una: ${q.n.join(', ')}. ${sel.nombre} tiene ${sel.en.length}.` };
+      alt: `Nueve alumnos en un patio y ${k === 1 ? 'una lámina redonda' : `${k} láminas redondas`}: ${TALLERES.slice(0, k).join(', ')}. Fichas en cada una: ${q.n.join(', ')}. ${sel.nombre} tiene ${sel.en.length}.` };
   }
 
   // Cajas de vidrio: lo juntado (s = 0) deja la pelota justo detrás de B y el dado justo detrás de C.
@@ -207,5 +210,5 @@
     const x = escena(a), y = escena(b);
     return x.caso === y.caso && x.k === y.k && x.s === y.s && x.i === y.i;
   }
-  return { CASOS, NOMBRES, LONCHERA, CIRC, RADIO, ALUMNOS, llaves, subconjuntos, trios, talleres, cajas, medidasCajas, escena, mismo };
+  return { CASOS, NOMBRES, LONCHERA, TALLERES, CIRC, RADIO, ALUMNOS, llaves, subconjuntos, trios, talleres, cajas, medidasCajas, escena, mismo };
 });

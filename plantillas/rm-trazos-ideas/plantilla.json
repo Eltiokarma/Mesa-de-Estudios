@@ -1,0 +1,22 @@
+{
+  "id": "rm-trazos-ideas",
+  "titulo": "Trazos y perímetros: vértices impares, recorridos mínimos, piezas pegadas, cercos y arcos",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-matematico.trazos-y-perimetros"
+  ],
+  "temas": [
+    "Figuras de un solo trazo",
+    "Longitud mínima de un recorrido",
+    "Recorridos con inicio y final fijados",
+    "Perímetro de piezas pegadas",
+    "Perímetros de figuras escalonadas y con entrantes",
+    "Perímetros con semicircunferencias"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

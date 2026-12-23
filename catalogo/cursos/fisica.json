@@ -227,7 +227,7 @@
       "potencial_visual": "alto",
       "grado": 5,
       "requiere": ["fisica.oscilaciones"],
-      "plantillas": ["ondas", "ondas-llegadas"],
+      "plantillas": ["fis-ondas", "ondas", "ondas-llegadas"],
       "investigacion": "docs/investigacion/momento-gravitacion-ondas-ideas-erroneas.md"
     },
     {

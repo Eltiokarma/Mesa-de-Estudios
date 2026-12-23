@@ -13,5 +13,5 @@
   "casos": "casos.json",
   "pruebas": "motor.test.js",
   "papel": "papel.json",
-  "rehacer": ["algebra.logica-y-conjuntos"]
+  "rehacer": ["algebra.logica-y-conjuntos", "aritmetica.conjuntos"]
 }

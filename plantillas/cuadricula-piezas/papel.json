@@ -4,6 +4,7 @@
   "problemas": [
     {
       "id": "p1",
+      "unidades": ["razonamiento-matematico.transformaciones-de-figuras"],
       "nivel": "básico",
       "enunciado": "Un tablero de 3 filas y 4 columnas de casillas se corta por las líneas de la cuadrícula en dos piezas congruentes (iguales en forma y tamaño, aunque haya que girar o voltear una). ¿Cuál es el mayor perímetro que puede tener cada pieza, en lados de casilla?",
       "respuesta": "14 lados.",
@@ -64,6 +65,7 @@
     },
     {
       "id": "p2",
+      "unidades": ["razonamiento-matematico.transformaciones-de-figuras"],
       "nivel": "básico",
       "enunciado": "Un terreno rectangular está formado por 3 filas de 4 parcelas cuadradas de 20 m de lado. Se reparte entre 4 hermanos en partes congruentes, con cercas por los bordes de las parcelas. ¿Cuál es el perímetro de la parte de cada hermano?",
       "respuesta": "160 m.",
@@ -76,6 +78,7 @@
     },
     {
       "id": "p3",
+      "unidades": ["razonamiento-matematico.transformaciones-de-figuras"],
       "nivel": "intermedio",
       "enunciado": "Un tablero de 9 columnas por 4 filas de casillas se corta por las líneas de la cuadrícula y, sin que sobre ni falte nada, se rearma como un cuadrado. ¿Cuánto mide el lado del cuadrado y cuál es el menor número de trozos?",
       "respuesta": "Lado de 6 casillas, con 2 trozos.",
@@ -118,6 +121,7 @@
     },
     {
       "id": "p4",
+      "unidades": ["razonamiento-matematico.trazos-y-perimetros"],
       "nivel": "intermedio",
       "enunciado": "Una escalera maciza de 3 peldaños está pegada a una pared. Cada peldaño tiene 30 cm de huella (fondo), 18 cm de contrahuella (alto) y 90 cm de ancho. Se enchapan las huellas, las contrahuellas y los dos costados a S/ 40 el metro cuadrado. ¿Cuánto cuesta?",
       "respuesta": "S/ 77,76.",
@@ -178,6 +182,7 @@
     },
     {
       "id": "p5",
+      "unidades": ["razonamiento-matematico.trazos-y-perimetros"],
       "nivel": "intermedio",
       "enunciado": "Sobre un segmento AB de 12 cm se dibuja una semicircunferencia de diámetro AB. M es un punto de AB con AM = 4 cm, y sobre AM se dibuja otra semicircunferencia, del mismo lado. Quedan dos zonas. ¿Cuánto suman sus perímetros?",
       "respuesta": "(12 + 10π) cm.",
@@ -190,6 +195,7 @@
     },
     {
       "id": "p6",
+      "unidades": ["razonamiento-matematico.transformaciones-de-figuras"],
       "nivel": "intermedio",
       "enunciado": "En el rectángulo ABCD, M, N y P son los puntos medios de AB, BC y CD. ¿Qué fracción del rectángulo es el triángulo MNP?",
       "respuesta": "1/4.",
@@ -252,6 +258,7 @@
     },
     {
       "id": "p7",
+      "unidades": ["razonamiento-matematico.transformaciones-de-figuras"],
       "nivel": "intermedio",
       "enunciado": "Una pieza en forma de L de 3 casillas se coloca sobre un tablero de 3 filas y 4 columnas, cubriendo casillas enteras, y se puede girar o voltear. ¿En cuántas ubicaciones distintas puede quedar?",
       "respuesta": "24 ubicaciones.",
@@ -294,6 +301,7 @@
     },
     {
       "id": "p8",
+      "unidades": ["razonamiento-matematico.transformaciones-de-figuras"],
       "nivel": "básico",
       "enunciado": "En un tablero de 10 × 10 se pintan todas las casillas que están en los cuatro lados. ¿Cuántas casillas se pintan?",
       "respuesta": "36 casillas.",
@@ -336,6 +344,7 @@
     },
     {
       "id": "p9",
+      "unidades": ["razonamiento-matematico.transformaciones-de-figuras"],
       "nivel": "avanzado",
       "enunciado": "En una recta se marcan 5 puntos y en otra recta paralela, 4 puntos. ¿Cuántos triángulos tienen sus tres vértices entre esos 9 puntos?",
       "respuesta": "70 triángulos.",
@@ -392,6 +401,7 @@
     },
     {
       "id": "p10",
+      "unidades": ["razonamiento-matematico.transformaciones-de-figuras"],
       "nivel": "avanzado",
       "enunciado": "En un tablero de 5 × 5 se sombrea solo la casilla del centro. ¿Cuántos cuadrados, de cualquier tamaño y por las líneas del tablero, no tienen ninguna casilla sombreada?",
       "respuesta": "36 cuadrados.",

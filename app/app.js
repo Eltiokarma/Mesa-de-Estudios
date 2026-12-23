@@ -935,6 +935,7 @@ function coleccionHTML() {
   const col = Array.isArray(est.coleccion) ? est.coleccion.slice().reverse() : [];
   if (!col.length) return '<h2>Tu colección</h2><p class="sub">Aún no guardas casos. En el laboratorio de cada tema, «Guardar este caso» los deja aquí.</p>';
   return `<h2>Tu colección · ${col.length}</h2><div class="lista">${col.slice(0, 20).map(cs => { const cu = cursoDeUnidad(cs.unidad), un = cu && cu.unidades.find(x => x.id === cs.unidad);
+    if (un && window.Avance && !Avance.casoConMesa(cs, un.teoria && un.teoria.lab)) return `<div class="item" style="${Ilus.tinte(cu.id)}">${icono(cu.id)}<span class="tx"><span class="t">${esc(cs.nombre)}</span><br><span class="d">${esc(un.nombre)} · ${esc(cs.fecha)}<br>${Avance.CASO_SIN_MESA}</span></span></div>`;   // su mesa ya no existe: se lista y no se ofrece abrirla
     return un ? `<a class="item" style="${Ilus.tinte(cu.id)}" href="#/unidad/${esc(cs.unidad)}/teoria/laboratorio" data-caso="${esc(cs.id)}">${icono(cu.id)}<span class="tx"><span class="t">${esc(cs.nombre)}</span><br><span class="d">${esc(un.nombre)} · ${esc(cs.fecha)}</span></span><span class="ir">Abrir ›</span></a>` : ''; }).join('')}</div>`;
 }
 
