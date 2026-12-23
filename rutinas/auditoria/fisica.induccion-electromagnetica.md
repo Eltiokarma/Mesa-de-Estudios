@@ -148,6 +148,7 @@ Signos de Lenz y de la barra (v × B hacia arriba con B que entra; F contra v): 
 | S5 | Barra · Ahora tú: «La fuerza sola es 0,04 W». | «Sin la rapidez sale 0,04 W». |
 | S6 | Barra · Juega: la «v» quedaba bajo el círculo del arrastre. | La «v» va en la cola de la flecha. Prueba. |
 | S7 | Mesa 3D: el reto de la varilla escribía «B·L·v» y «la secundaria». | «B·ℓ·v» y «el secundario», como la teoría. |
+| S8 | Mesa «Subidas de flujo»: los rótulos «\|ε\| = 50 V» de la subida y de la bajada se pisaban entre sí y con el círculo del arrastre (se vio en la captura de 360 y de 1333). | La mesa usa el mismo dibujo que el juego (eje hasta 1,2 Wb, rótulos apartados). Mismos controles: los casos guardados no cambian. Prueba actualizada. |
 
 **Queda para Gerson.** (1) «En el mundo» perdió sus dos datos locales (la línea de Puno y Perú 60 Hz frente a Bolivia
 50 Hz): vuelven si alguien abre y guarda la fuente (nota de prensa de Red Eléctrica; tabla de frecuencias por país). (2) En

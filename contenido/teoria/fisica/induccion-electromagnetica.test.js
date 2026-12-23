@@ -400,7 +400,7 @@ test('las figuras nuevas de los ejemplos no dicen la respuesta: Lenz sin corrien
   for (const e of idea('barra-movil').ejemplos) if (e.figura) assert.ok(!/cm/.test(plano(e.enunciado)), `barra «${e.titulo}»: el largo va en cm y la figura lo da en m`);
 });
 
-test('Faraday: los rótulos del juego y de Mira salen de encima de su línea; la mesa «Subidas de flujo» queda como estaba', () => {
+test('Faraday: los rótulos del juego y de Mira salen de encima de su línea; la mesa «Subidas de flujo» usa el mismo dibujo', () => {
   const fa = idea('faraday');
   for (const [F1, ts] of [[0.2, 0.2], [1, 0.2], [1, 0.6], [0.4, 0.4]]) {
     const d = fa.juega.dibujo({ F1, ts, t: 0 }).datos;
@@ -409,8 +409,10 @@ test('Faraday: los rótulos del juego y de Mira salen de encima de su línea; la
   }
   assert.ok(fa.mira.datos.puntos.every(p => Array.isArray(p.desvio)), 'Mira: «A|ε|» pegados');
   const mesa = def.laboratorio.find(m => m.id === 'flujo-tiempo').dibujo({ F1: 0.4, ts: 0.4, t: 0 }).datos;
-  assert.equal(mesa.y.max, 1.4);
-  assert.ok(mesa.puntos.every(p => p.desvio === undefined), 'la mesa cambió sus rótulos');
+  // Segunda auditoría (23 dic): la mesa lleva el mismo dibujo que el juego; con el de antes, «|ε| = 50 V» de la subida
+  // y el de la bajada se pisaban entre sí y con el círculo del arrastre.
+  assert.equal(mesa.y.max, 1.2);
+  assert.ok(mesa.puntos.filter(p => p.rotulo).every(p => Array.isArray(p.desvio)), 'la mesa: un rótulo sin desvio');
 });
 
 test('Lenz, espira y región: Ahora tú y Así se resuelve traen el dibujo, y la flecha de la solución va con el sentido (horaria: arriba a la derecha)', () => {

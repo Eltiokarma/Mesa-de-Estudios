@@ -500,7 +500,7 @@
   const femSube = (F1, ts) => M.faraday(NV, 0, F1, ts).femModulo;      // V: el flujo sube de 0 a F1 en ts
   const femBaja = F1 => M.faraday(NV, F1, 0, 0.4).femModulo;           // V: el flujo cae a cero en 0,4 s
   // claro (la teoría, 23 dic, lector en frío): el eje llega a 1,2 Wb y cada rótulo sale de encima de su tramo y del
-  // círculo que se arrastra. La mesa «Subidas de flujo» sigue con el dibujo de antes (claro = false): no se toca.
+  // círculo que se arrastra. La mesa «Subidas de flujo» usa el mismo dibujo.
   function faradayDib(F1, ts, rot = true, desde = {}, claro = false) {
     const e1 = femSube(F1, ts), e3 = femBaja(F1), T3 = 1.2;
     // «=» solo si el valor es exacto; redondeado, «≈» (16,7 V no se escribe «= 17 V»).
@@ -527,12 +527,13 @@
   const PHI_T = (F1, ts, tt) => (tt <= ts ? F1 * tt / ts : tt <= 1.2 ? F1 : tt <= 1.6 ? F1 * (1.6 - tt) / 0.4 : 0);
   const FEM_T = (F1, ts, tt) => (tt < ts ? femSube(F1, ts) : tt <= 1.2 ? 0 : tt < 1.6 ? femBaja(F1) : 0);
   const faradayVivo = (F1, ts, tt, claro = false) => { const d = faradayDib(F1, ts, true, {}, claro); d.puntos = d.puntos.concat([{ x: tt, y: PHI_T(F1, ts, tt), color: 'f', guias: true }]); return d; };
-  // La mesa «Subidas de flujo» conserva el dibujo y el arrastre de antes del 23 dic (el laboratorio no se toca).
+  // La mesa «Subidas de flujo» lleva el mismo dibujo claro que el juego (segunda auditoría, 23 dic): con el de antes,
+  // los rótulos de la subida y de la bajada se pisaban entre sí y con el círculo del arrastre.
   const faradayMesa = {
-    dibujo: val => ({ datos: faradayVivo(val.F1, val.ts, val.t), estado: {} }),
+    dibujo: val => ({ datos: faradayVivo(val.F1, val.ts, val.t, true), estado: {} }),
     arrastres: [{ id: 'esquina', etiqueta: 'esquina del tramo que sube', color: 'c-f',
-      donde: val => { const g = EJ().geometria(faradayDib(val.F1, val.ts)); return { x: g.X(val.ts), y: g.Y(val.F1) }; },
-      mover: (pt, val) => { const g = EJ().geometria(faradayDib(val.F1, val.ts)); return { F1: g.Yi(pt.y), ts: g.Xi(pt.x) }; } }],
+      donde: val => { const g = EJ().geometria(faradayDib(val.F1, val.ts, true, {}, true)); return { x: g.X(val.ts), y: g.Y(val.F1) }; },
+      mover: (pt, val) => { const g = EJ().geometria(faradayDib(val.F1, val.ts, true, {}, true)); return { F1: g.Yi(pt.y), ts: g.Xi(pt.x) }; } }],
   };
 
   // Objetos de la idea en la mesa de fis-iman (cm): una bobina con un voltímetro y un imán que se acerca.
