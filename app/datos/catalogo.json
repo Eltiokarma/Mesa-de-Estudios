@@ -2042,7 +2042,7 @@
         "fuerzas-intermoleculares": "k T"
        }
       },
-      "terminos": 44
+      "terminos": 45
      },
      "apertura": "/contenido/aperturas/quimica/geometria-molecular.js"
     },
@@ -2112,7 +2112,7 @@
         "sales-acidas-basicas-hidratadas": "k"
        }
       },
-      "terminos": 42
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/quimica/nomenclatura-inorganica.js"
     },
@@ -2184,7 +2184,7 @@
         "leyes-ponderales": "g"
        }
       },
-      "terminos": 53
+      "terminos": 54
      },
      "apertura": "/contenido/aperturas/quimica/mol-y-composicion.js"
     },
@@ -2253,7 +2253,7 @@
         "ion-electron": "w h e"
        }
       },
-      "terminos": 54
+      "terminos": 56
      },
      "apertura": "/contenido/aperturas/quimica/reacciones-y-balance.js"
     },
@@ -2749,7 +2749,7 @@
         "titulacion": "v"
        }
       },
-      "terminos": 59
+      "terminos": 60
      }
     },
     {
@@ -2819,7 +2819,7 @@
         "pourbaix": "ph e"
        }
       },
-      "terminos": 55
+      "terminos": 56
      }
     },
     {
@@ -2891,7 +2891,7 @@
         "reacciones-organicas": "k r"
        }
       },
-      "terminos": 59
+      "terminos": 60
      }
     },
     {
@@ -2961,7 +2961,7 @@
         "nombrar-monofuncional": "p d"
        }
       },
-      "terminos": 46
+      "terminos": 47
      }
     },
     {
@@ -3019,7 +3019,7 @@
        "unir-azucares": "Azúcares que se unen en cadena",
        "grasas-trigliceridos": "Una grasa: glicerol y tres ácidos",
        "peptidos-plegado": "Proteínas: la cadena y su forma",
-       "vitaminas-solubilidad": "Vitaminas: en grasa o en agua",
+       "vitaminas-solubilidad": "Vitaminas: solubilidad y energía",
        "productos-naturales": "Familias por estructura, no por origen"
       },
       "lab": {
@@ -3032,7 +3032,7 @@
         "productos-naturales": "k g"
        }
       },
-      "terminos": 42
+      "terminos": 46
      }
     },
     {
