@@ -19,7 +19,7 @@
       "enunciado": "Con las leyes de los Datos; el dibujo, si lo haces, no tiene que estar a escala. En un triángulo, A = 37°, b = 10 y a = 10. ¿Cuántos triángulos cumplen esos datos? Datos: sen 37° = 3/5 (convención del examen). La altura desde C mide h = b · sen A. Alternativas: A) Dos   B) Uno, no rectángulo   C) Uno, rectángulo en B   D) Ninguno",
       "respuesta": "B) Uno, no rectángulo",
       "pasos": [
-        "a = 10 no es menor que b = 10: el segundo corte cae detrás de A.",
+        "a = 10 no es menor que b = 10: el segundo corte cae justo en A.",
         "h = 10 · sen 37° = 6"
       ]
     },
@@ -66,7 +66,7 @@
     {
       "id": "p7",
       "nivel": "avanzado",
-      "enunciado": "Con las leyes de los Datos; el dibujo, si lo haces, no tiene que estar a escala. Los lados de un triángulo miden a = 5, b = 5 y c = 8. ¿Cuánto mide el ángulo A, frente al lado a? Datos: Ley de cosenos: a² = b² + c² − 2bc cos A. cos 37° = 4/5 (convención del examen). Alternativas: A) 90°   B) 45°   C) 37°   D) 53°",
+      "enunciado": "Con las leyes de los Datos; el dibujo, si lo haces, no tiene que estar a escala. Los lados de un triángulo miden a = 5, b = 5 y c = 8. ¿Cuánto mide el ángulo A, frente al lado a? Datos: Ley de cosenos: a² = b² + c² − 2bc cos A. cos 37° = 4/5 y cos 53° = 3/5 (convención del examen). Alternativas: A) 90°   B) 45°   C) 37°   D) 53°",
       "respuesta": "C) 37°",
       "pasos": [
         "Se despeja cos A de la ley de cosenos.",

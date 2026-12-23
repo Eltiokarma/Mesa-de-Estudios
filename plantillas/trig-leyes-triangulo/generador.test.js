@@ -94,3 +94,20 @@ test('textos: sin decimales con punto, sin «[object» y sin NaN', () => {
     assert.ok(!/\d\.\d|\[object|NaN|undefined/.test(t), `semilla ${s}: ${t.slice(0, 160)}`);
   }
 });
+
+// Auditoría (etapa 18): con A = 53°, b = 15 y a = 20 el único triángulo es el 15-20-25, rectángulo en C, y la práctica
+// lo daba por «Uno, no rectángulo». El juez solo mira el ángulo recto en B; aquí se mira también en C (a = b · tan A).
+test('ca-cuantos: «Uno, no rectángulo» nunca es un triángulo rectángulo', () => {
+  const SEN = { 30: 0.5, 37: 0.6, 53: 0.8 }, COS = { 30: Math.sqrt(3) / 2, 37: 0.8, 53: 0.6 };
+  let vistos = 0;
+  for (let s = 0; s < 1500; s++) {
+    const p = gen.generar(s, { tipo: 'ca-cuantos' }), m = /A = (\d+)°, b = (\d+) y a = ([\d,]+)\./.exec(plano(p.pregunta));
+    assert.ok(m, `semilla ${s}: no leo «${plano(p.pregunta)}»`);
+    if (p.alternativas.find(a => a.correcta).texto !== 'Uno, no rectángulo' || +m[1] > 90) continue;
+    vistos++;
+    const A = +m[1], b = +m[2], a = +m[3].replace(',', '.');
+    assert.ok(Math.abs(a * COS[A] - b * SEN[A]) > 1e-9, `semilla ${s}: A = ${A}°, b = ${b}, a = ${a} es rectángulo en C`);
+    assert.ok(Math.abs(a - b * SEN[A]) > 1e-9, `semilla ${s}: A = ${A}°, b = ${b}, a = ${a} es rectángulo en B`);
+  }
+  assert.ok(vistos > 100);
+});

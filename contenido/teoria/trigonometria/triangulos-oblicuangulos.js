@@ -245,12 +245,13 @@
     else if (tipo === 1) { a = h; ok = 1; }
     else if (tipo === 2) { a = Math.floor(h) + 1 + rr.ent(0, Math.max(0, b - Math.floor(h) - 3)); if (a >= b) a = b - 1; ok = 3; }
     else { a = b + rr.uno([0, 2, 5]); ok = 2; }
-    if (!(a > 0) || (tipo === 2 && !(a > h && a < b))) return casoCaCuantos(rr);
+    // Si a = b · tan A, el único triángulo es rectángulo en C (15, 20 y 53° dan 15-20-25): «Uno, no rectángulo» sería falso.
+    if (!(a > 0) || (tipo === 2 && !(a > h && a < b)) || (ok === 2 && A !== 120 && Math.abs(a - b * sv(A) / cv_(A)) < 1e-9)) return casoCaCuantos(rr);
     const txt = CUANTOS[ok];
     const exp = {
       0: A === 120 ? `Con A obtuso, a tiene que ser el lado mayor; ${fx(a)} no pasa de ${b}.` : `a = ${fx(a)} no llega a la altura h = ${b} · sen ${A}° = ${fx(h)}: el compás no toca la base.`,
       1: `a = ${fx(a)} es justo la altura h = ${b} · sen ${A}°: el compás toca la base en un punto.`,
-      2: A === 120 ? `Con A obtuso y a = ${fx(a)} mayor que b = ${b}, el compás corta la base una vez del lado útil.` : `a = ${fx(a)} no es menor que b = ${b}: el segundo corte cae detrás de A.`,
+      2: A === 120 ? `Con A obtuso y a = ${fx(a)} mayor que b = ${b}, el compás corta la base una vez del lado útil.` : `a = ${fx(a)} no es menor que b = ${b}: el segundo corte cae ${a === b ? 'justo en A' : 'detrás de A'}.`,
       3: `h = ${fx(h)} < a = ${fx(a)} < b = ${b}: el compás corta la base dos veces, del mismo lado de A.`,
     };
     const err = { 0: 'LS-NINGUNO', 1: 'LS-TOCA', 2: 'LS-INVERSA', 3: 'LS-SEGUNDO-SIEMPRE' };
@@ -356,7 +357,7 @@
     const cosTx = `${num < 0 ? '−' : ''}${Math.abs(num) / g}/${2 * b * c / g}`;
     return {
       pregunta: `Los lados de un triángulo miden a = ${a}, b = ${b} y c = ${c}. ¿Cuánto mide el ángulo A, frente al lado a?`,
-      datos: [LC_DATO, T.A === 37 ? cosenos(37) : cosenos(60, 120)],
+      datos: [LC_DATO, T.A === 37 ? cosenos(37, 53) : cosenos(60, 120)],
       opciones: opcionesDe(T.A, [
         { id: 'signo', valor: 180 - T.A, error: 'LC-SIGNO', siFuera: `${180 - T.A}° tiene el coseno con el signo cambiado: cos A = ${cosTx}.` },
         { id: 'recto', valor: 90, error: 'LC-PITAGORAS', siFuera: `90° supone Pitágoras: ${b}² + ${c}² = ${b * b + c * c} no es ${a}² = ${a * a}.` },
@@ -377,7 +378,7 @@
       : `a² = b² + c² ${F.v < 0 ? '−' : '+'} ${F.k}bc`;
     return {
       pregunta: `En un triángulo ABC se cumple ${expr}. ¿Cuánto mide el ángulo A?`,
-      datos: [LC_DATO, prod ? '(b + c)² = b² + 2bc + c².' : cosenos(F.A)],
+      datos: [LC_DATO, prod ? '(b + c)² = b² + 2bc + c².' : cosenos(Math.min(F.A, 180 - F.A), Math.max(F.A, 180 - F.A))],
       opciones: opcionesDe(F.A, [
         { id: 'signo', valor: 180 - F.A, error: 'LC-SIGNO', siFuera: `${180 - F.A}° sale si se olvida que la ley trae −2bc cos A: el signo de cos A cambia.` },
         { id: 'complemento', valor: 90 - F.A > 0 ? 90 - F.A : F.A - 90, error: 'LC-COS', siFuera: 'Ese ángulo tiene ese valor como seno, no como coseno.' },
@@ -422,7 +423,7 @@
       0: 'La ley de senos pide un lado con su ángulo opuesto, los dos conocidos.',
       1: 'La ley de cosenos sirve cuando hay dos lados y el ángulo entre ellos, o los tres lados.',
       2: 'Pitágoras pide un ángulo de 90°, y aquí no hay ninguno.',
-      3: 'Con tres datos que incluyen un lado, el triángulo ya queda decidido.',
+      3: 'Con estos tres datos el triángulo queda decidido: lo que piden se puede calcular.',
     };
     return {
       pregunta: `En un triángulo se conocen ${D.d}. ¿Con qué se halla ${D.p}?`,
