@@ -398,6 +398,19 @@ test('auditoría: en las cuatro Predice, la correcta es la más corta (en letras
   assert.ok(cortas.length <= 1, cortas.map(i => i.id).join(', '));
 });
 
+// Segunda auditoría (23 dic), «elegir sin leer»: la prueba de fugas mide la unidad junta, y las 20 hojas de nivel 3 de
+// los ejemplos (las que tienen forma de examen) quedaban escondidas en el promedio: «elige la más larga» acertaba 33 %
+// con un azar de 20 %, y «la más corta», 5 %: la correcta era la más larga o la segunda en 14 de 20. Se acortaron cuatro
+// respuestas (las gallinas, el curso de verano, el ciudadano, la banda): ahora 21 % y 15 %.
+test('segunda auditoría: en las hojas de nivel 3 de los ejemplos, «la más larga» y «la más corta» (en letras) aciertan dentro de azar ± 10', () => {
+  const n3 = TODOS.filter(x => x.nivel === 3);
+  assert.equal(n3.length, 20);
+  for (const mayor of [true, false]) {
+    const ac = n3.reduce((a, x) => { const L = x.ops.map(o => o.length), m = mayor ? Math.max(...L) : Math.min(...L); return a + (L[x.buena] === m ? 1 / L.filter(y => y === m).length : 0); }, 0) / n3.length;
+    assert.ok(ac <= 0.3 && ac >= 0.1, `la más ${mayor ? 'larga' : 'corta'} acierta ${(100 * ac).toFixed(0)} % (azar 20 %)`);
+  }
+});
+
 // Auditoría del 23 dic (rutinas/auditoria/razonamiento-verbal.textos-filosoficos-y-cientificos.md).
 test('auditoría: el comienzo de cada «siFuera» calza con su opción y el porqué no lo repite', () => {
   for (const t of siFueras()) {

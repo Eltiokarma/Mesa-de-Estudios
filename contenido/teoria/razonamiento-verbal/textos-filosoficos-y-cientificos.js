@@ -377,7 +377,7 @@
     Q(T('Las gallinas del corral', ['cuaderno', 'Cuaderno del club de ciencias de Azángaro', 'el club de ciencias', 'la profesora de Ciencias'], [
       'En junio, las gallinas del colegio pusieron 90 huevos; en octubre, 150.', 'En junio los días son más cortos que en octubre.',
       'Una explicación posible es que la luz del día influya en la postura.',
-    ]), null, 'Que las horas de sol cambien cuántos huevos ponen', '«una explicación posible» avisa que la 3 propone una razón para la diferencia de huevos.', [
+    ]), null, 'Que las horas de sol cambien la postura', '«una explicación posible» avisa que la 3 propone una razón para la diferencia de huevos.', [
       ['func', 'Que en octubre pusieron más huevos que en junio', 'eso se contó: lo dice la 1.'],
       ['hip', 'Que se probó que la luz decide cuántos huevos ponen', 'la 3 lo propone como posible; nadie lo probó.'],
       ['mun', 'Que las gallinas comen más maíz en octubre', 'el cuaderno no habla de lo que comen.'],
@@ -700,7 +700,7 @@
     ]),
     Q(T('El curso de verano', ['folleto', 'Folleto de la academia de Juliaca', 'la academia', 'los postulantes'], [
       'De nuestros alumnos del curso de verano, ingresaron 40 de cada 100.', 'Al curso de verano solo se entra con un examen de selección.',
-    ]), null, 'Un grupo parecido de postulantes que estudie por su cuenta', 'sin un grupo con qué comparar, y con alumnos ya seleccionados, no se sabe qué puso el curso.', [
+    ]), null, 'Un grupo parecido que estudie por su cuenta', 'sin un grupo con qué comparar, y con alumnos ya seleccionados, no se sabe qué puso el curso.', [
       ['nada', 'Nada: ya se sabe que el curso hace ingresar', 'los alumnos pasaron un examen para entrar: quizá habrían ingresado igual.'],
       ['ext', 'Más horas de clase en el mismo curso', 'más horas no dicen qué habría pasado sin el curso.'],
       ['abs', 'Que todos los postulantes del país lleven el curso', 'no hace falta estudiar a todos: falta un grupo con qué comparar.'],
@@ -1037,7 +1037,7 @@
     ]),
     Q(T('El ciudadano', ['folleto', 'Revista escolar del colegio de Putina', 'un alumno de 4.º', 'los lectores'], [
       'Muchos creen que ciudadano es quien tiene DNI y puede votar.', 'Para este autor, ciudadano es quien se ocupa de los asuntos que son de todos.',
-    ]), 'Un joven de quince años, que aún no vota, organiza la limpieza del río de su barrio.', 'Que el joven ya es ciudadano en ese sentido',
+    ]), 'Un joven de quince años, que aún no vota, organiza la limpieza del río de su barrio.', 'Que ya es ciudadano en ese sentido',
     'el autor llama ciudadano a quien se ocupa de lo que es de todos; el río del barrio es de todos.', [
       ['comun', 'Que no es ciudadano: aún no vota', 'votar es la idea de muchos, y el autor la deja de lado.'],
       ['ext', 'Que el joven quiere ser alcalde algún día', 'el caso no dice nada de eso.'],
@@ -1339,7 +1339,7 @@
     ]),
     Q(T('La banda del colegio', ['mural', 'Mural de la banda del colegio de Azángaro', 'el director de la banda', 'los alumnos'], [
       'Todo el que toca en la banda del colegio sabe leer partituras.',
-    ]), 'Mario toca el bombo en la banda y no sabe leer partituras.', 'Que la afirmación falla en el caso de Mario', 'Mario cumple la condición, toca en la banda, y no lee partituras: basta él.', [
+    ]), 'Mario toca el bombo en la banda y no sabe leer partituras.', 'Que la afirmación falla con Mario', 'Mario cumple la condición, toca en la banda, y no lee partituras: basta él.', [
       ['nada', 'Que con un solo caso no se puede decir nada', 'basta un caso que cumpla la condición sin el resultado para desmentirla.'],
       ['inv', 'Que quien lee partituras toca en la banda', 'eso lee la afirmación al revés, desde leer partituras.'],
       ['mun', 'Que para el bombo no hace falta partitura', 'eso no lo dice el mural ni responde la pregunta.'],
