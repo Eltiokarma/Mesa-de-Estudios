@@ -157,3 +157,40 @@ test('ejemplos de la idea 2 con su λ dibujada: 2,5 m, 1,2 m (cresta a valle 0,6
   assert.ok(Math.abs(lamDe(ej[7]) - 2) < 0.05, `ejemplo 8: ${lamDe(ej[7])}`);
   assert.equal(crestas(ej[7].figura.datos.perfil).length, 5);
 });
+
+// ---- Segunda auditoría (23 dic 2026) ----
+test('«Ahora tú» de decibeles: con 2 o 4 máquinas va log 2 en Datos, y ninguna alternativa redondea su valor', () => {
+  const idea = def.ideas.find(i => i.id === 'intensidad-decibeles');
+  let conLog = 0, decimales = 0;
+  for (let s = 1; s <= 400; s++) {
+    const c = idea.ahoraTu.generar(s), e = plano(c.pregunta).replace(/\u00a0/g, ' ');
+    const m = e.match(/con (\d+) máquinas/);
+    if (m && (m[1] === '2' || m[1] === '4')) {
+      conLog++;
+      assert.ok(c.datos.some(d => /log 2 ≈ 0,3/.test(plano(d))), `semilla ${s}: falta log 2 en Datos`);
+      assert.match(plano(c.solucion.ecuacion), /≈/, `semilla ${s}: la respuesta con log 2 es aproximada`);
+    }
+    const d = e.match(/el nivel es (\d+) dB.*llega a ([\d\s]+) m/), r1 = e.match(/^A ([\d,]+)/);
+    if (d && r1) {
+      const k = Number(d[2].replace(/\s/g, '')) / Number(r1[1].replace(',', '.')), mitad = Number(d[1]) / k;
+      const op = c.opciones.find(o => o.error === 'SO-PROPORCION');
+      if (op) { assert.equal(plano(op.texto).replace(/\u00a0/g, ' '), `${fm(mitad, 1)} dB`, `semilla ${s}`); if (!Number.isInteger(mitad)) decimales++; }
+    }
+  }
+  assert.ok(conLog > 20 && decimales > 5, 'la prueba miró los dos casos');
+});
+
+test('fuentes de «En el mundo»: ninguna cita sin cotejar (Gerson, 23 dic: un dato sin fuente se quita)', () => {
+  for (const i of def.ideas) {
+    assert.ok(i.mundo && i.mundo.fuente, i.id);
+    assert.doesNotMatch(i.mundo.fuente, /Fletcher|Rossing/, `${i.id}: cita que no se pudo cotejar`);
+    assert.doesNotMatch(plano(i.mundo.parrafos) + plano(i.mundo.pregunta.texto), /traste 12|tres cuerdas graves|minuto a minuto/, i.id);
+  }
+});
+
+test('laboratorio «guitarra»: el «bien» del primer reto vale también con dos cuerdas distintas de igual rapidez', () => {
+  const mesa = def.laboratorio.find(m => m.id === 'guitarra'), reto = mesa.invitaciones[0];
+  const a = { T: 40, mu: 0.04, f: 50, t: 0 }, b = { T: 10, mu: 0.01, f: 25, t: 0 };   // las dos a 31,6 m/s
+  assert.ok(reto.logrado(b, [a, b]), 'el reto se cumple con dos cuerdas distintas');
+  assert.doesNotMatch(reto.bien, /Solo cambió f/);
+});

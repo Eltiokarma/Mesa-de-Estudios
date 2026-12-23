@@ -1094,7 +1094,7 @@
     mundo: {
       hecho: 'Boyas en alta mar graban la película de un tsunami',
       parrafos: [
-        'En el fondo del océano Pacífico hay sensores, unidos a boyas, que miden minuto a minuto la altura del mar sobre ellos. Cada uno graba la película de un solo punto del mar y la manda a los centros de alerta de tsunamis.',
+        'En el fondo del océano Pacífico hay sensores, unidos a boyas, que miden la altura del mar sobre ellos. Cada uno graba la película de un solo punto del mar y la manda a los centros de alerta de tsunamis.',
         'En mar profundo, un tsunami avanza a unos 200 m/s, como un avión, y entre una cresta y la siguiente pasan decenas de minutos. En el registro del sensor, ese tiempo entre crestas es el período de la onda.',
       ],
       pregunta: {
@@ -1442,10 +1442,10 @@
       dibujo: soga4(36, MU4, 2, { avance: { texto: 'v = 60 m/s', color: 'o' }, textos: [{ x: 8, y: 22, t: 'F = 36 N' }, { x: 8, y: 42, t: 'μ = 0,01 kg/m' }] }),
     },
     mundo: {
-      hecho: 'Las cuerdas graves de la guitarra llevan un alambre enrollado',
+      hecho: 'Una cuerda más pesada suena más grave',
       parrafos: [
-        'En una guitarra, las seis cuerdas tienen casi el mismo largo y se tensan con fuerzas parecidas. Para que una cuerda suene grave, la onda que corre por ella tiene que ser lenta, y eso se logra dándole más masa por metro.',
-        'Por eso las tres cuerdas graves son entorchadas: llevan un alambre de metal enrollado alrededor de su alma. El alambre agrega masa sin volver tiesa la cuerda, y la onda corre más despacio con la misma tensión.',
+        'En el siglo XVII, el fraile francés Marin Mersenne publicó las leyes de la cuerda que vibra. Una de ellas dice que, con el mismo largo y la misma tensión, una cuerda más gruesa o de un material más pesado vibra con menos frecuencia.',
+        'La rapidez de la onda lo explica: con más masa por metro, la onda corre más despacio por la cuerda. Una cuerda entorchada, que lleva un alambre enrollado encima, tiene más masa por metro que una lisa del mismo largo.',
       ],
       pregunta: {
         texto: 'Dos cuerdas tienen la misma tensión, y la entorchada tiene 9 veces más masa por metro que la lisa. ¿Cómo es la rapidez de su onda?',
@@ -1460,7 +1460,7 @@
         ],
         porque: 'Con la misma tensión, la rapidez va con 1/√μ: nueve veces μ la divide entre √9 = 3.',
       },
-      fuente: 'Fletcher y Rossing (1998), The Physics of Musical Instruments, 2.ª ed., Springer, cap. 2 y 9.',
+      fuente: 'MacTutor (Universidad de St Andrews), biografía de Marin Mersenne: las leyes de la cuerda que vibra.',
     },
     resuelve: {
       pieza: 'fis-cuerda',
@@ -1793,13 +1793,13 @@
       dibujo: fija(3, { textos: [{ x: 8, y: 22, t: 'n = 3:  L = 3 · λ/2' }] }),
     },
     mundo: {
-      hecho: 'El traste 12 parte la cuerda a la mitad',
+      hecho: 'Media cuerda vibra al doble de frecuencia',
       parrafos: [
-        'En la guitarra, el traste 12 está justo a la mitad del largo de cada cuerda, entre la cejuela y el puente. Al pisar la cuerda en ese traste, solo vibra una mitad, con la misma tensión y la misma masa por metro.',
-        'La onda corre igual de rápido, pero ahora la media onda cabe en la mitad del largo, y la frecuencia fundamental se duplica. El oído oye esa nota como la misma, pero más aguda: los músicos la llaman la octava.',
+        'En el siglo XVII, Galileo y el fraile Marin Mersenne estudiaron cuerdas que vibran. Encontraron que, con la misma cuerda y la misma tensión, la frecuencia es inversamente proporcional al largo: a menos largo, más frecuencia.',
+        'La regla de esta idea lo explica: si se pisa una cuerda justo en su mitad, la onda corre igual de rápido, pero la media onda tiene que caber en la mitad del largo, y la frecuencia fundamental se duplica.',
       ],
       pregunta: {
-        texto: 'La quinta cuerda de una guitarra, la nota la, suena a 110 Hz. Si la pisas en el traste 12, ¿a qué frecuencia suena?',
+        texto: 'Una cuerda suena a 110 Hz. Si la pisas justo en su mitad, con la misma tensión, ¿a qué frecuencia suena la mitad que vibra?',
         opciones: [
           { id: 'c', texto: '220 Hz', correcta: true },
           { id: 'baja', texto: '55 Hz', error: 'OND-LARGO-INV',
@@ -1811,7 +1811,7 @@
         ],
         porque: 'f₁ = v/(2L): con la misma v y la mitad de L, la frecuencia se duplica: 2 · 110 = 220 Hz.',
       },
-      fuente: 'Fletcher y Rossing (1998), The Physics of Musical Instruments, 2.ª ed., Springer, cap. 9 (la guitarra).',
+      fuente: 'MacTutor (Universidad de St Andrews): biografía de Marin Mersenne, y Archibald, «Mathematics and Music» (Galileo).',
     },
     resuelve: {
       pieza: 'fis-cuerda',
@@ -2060,7 +2060,7 @@
           dibujo: parl(4, {}, { sin: true }) },
         { titulo: 'Una esfera que crece', texto: ['La energía de cada segundo, la potencia P, se reparte en una esfera de radio ', RR, '. Lejos, la esfera es más grande y a cada metro cuadrado le toca menos.'],
           ecuacion: [II, ' = ', frac('P', ['4π · ', RR, '²'])] },
-        { titulo: 'Los decibeles', texto: ['El oído capta desde 10⁻¹² W/m² hasta más de 1 W/m². Para no usar números tan distintos, el nivel ', BB, ' cuenta cuántas veces se multiplica por 10 la intensidad del umbral, y da 10 dB por cada vez.'],
+        { titulo: 'Los decibeles', texto: ['El sonido más débil que se oye, el umbral, tiene 10⁻¹² W/m²; otros son millones de veces más intensos. Para no usar números tan distintos, el nivel ', BB, ' cuenta cuántas veces se multiplica por 10 la intensidad del umbral, y da 10 dB por cada vez.'],
           ecuacion: [BB, ' = 10 · log', frac(II, I0)] },
       ],
     },
@@ -2203,7 +2203,7 @@
           datos: [D.beta],
           opciones: opciones(q.b, [
             { id: 'sindiez', valor: q.e + 12, error: 'SO-SIN-DIEZ', siFuera: t => `El logaritmo está bien, pero falta multiplicar por 10. Sin el 10 sale ${t}.` },
-            { id: 'exp', valor: -10 * q.e, error: 'SO-SIN-UMBRAL', siFuera: t => `Hay que dividir entre el umbral, ${diez(-12)} W/m², antes del logaritmo. Sin él sale ${t}.` },
+            { id: 'exp', valor: -10 * q.e, error: 'SO-SIN-UMBRAL', siFuera: t => `Hay que dividir entre el umbral, ${diez(-12)} W/m², antes del logaritmo. Sin él, y sin el signo del exponente, sale ${t}.` },
             { id: 'veinte', valor: 20 * (q.e + 12), error: 'SO-VEINTE', siFuera: t => `El nivel de intensidad va con 10 · log, no con 20 · log. Con 20 sale ${t}.` },
           ], db),
           solucion: { texto: '10 veces el logaritmo de I entre el umbral:', ecuacion: [BB, ` = 10 · log ${diez(q.e + 12)}\u00a0=\u00a0`, cb(db(q.b))] },
@@ -2213,20 +2213,22 @@
           datos: q.k === 2 ? [D.beta, D.I, D.log] : [D.beta, D.I],
           opciones: opciones(q.b2, [
             { id: 'unor', valor: q.dd.errores.unoSobreR, error: 'SO-UNO-SOBRE-R', siFuera: t => `La intensidad no va con 1/r sino con 1/r². Con 1/r sale ${t}.` },
-            { id: 'mitad', valor: q.dd.errores.mitadDecibeles, error: 'SO-PROPORCION', siFuera: t => `Los decibeles no se dividen entre ${q.k}: es la intensidad la que baja ${f(q.k * q.k, 0)} veces. Dividiendo los dB sale ${t}.` },
+            { id: 'mitad', valor: q.dd.errores.mitadDecibeles, texto: `${f(q.dd.errores.mitadDecibeles, 1)} dB`, error: 'SO-PROPORCION', siFuera: t => `Los decibeles no se dividen entre ${q.k}: es la intensidad la que baja ${f(q.k * q.k, 0)} veces. Dividiendo los dB sale ${t}.` },
             { id: 'igual', valor: q.b1, error: 'SO-IGUAL', siFuera: t => `Lejos llega menos energía por metro cuadrado: ${t} no cambia con la distancia, y el nivel sí cambia.` },
           ], db),
           solucion: { texto: `La intensidad baja ${f(q.k * q.k, 0)} veces, y el nivel baja 10 · log ${f(q.k * q.k, 0)}:`, ecuacion: [BB, ` ${q.k === 2 ? '≈' : '='} ${q.b1} − ${f(q.b1 - q.b2, 0)}\u00a0=\u00a0`, cb(db(q.b2))] },
         };
+        // Con N = 2 o 4 hace falta log 2 ≈ 0,3 (va en Datos) y la respuesta es aproximada (segunda auditoría, 23 dic).
+        const exactoN = q.N !== 2 && q.N !== 4;
         return {
           pregunta: [`Una máquina se oye con ${q.b} dB. ¿Qué nivel `, BB, ` se oye con ${q.N} máquinas iguales, cada una con su propio ruido?`],
-          datos: [D.beta, D.suma],
+          datos: exactoN ? [D.beta, D.suma] : [D.beta, D.suma, D.log],
           opciones: opciones(q.bT, [
             { id: 'suma', valor: q.N * q.b, error: 'SO-SUMA', siFuera: t => `Se suman las intensidades, no los decibeles. Sumando los dB sale ${t}.` },
             { id: 'igual', valor: q.b, error: 'SO-IGUAL', siFuera: t => `Con más máquinas llega más energía cada segundo: el nivel sube, no se queda en ${t}.` },
             { id: 'veinte', valor: q.b + 20 * Math.log10(q.N), error: 'SO-VEINTE', siFuera: t => `Al sumar intensidades se usa 10 · log N, no 20 · log N. Con 20 sale ${t}.` },
           ], db),
-          solucion: { texto: `${q.N} veces la intensidad suben el nivel 10 · log ${q.N}:`, ecuacion: [BB, ` = ${q.b} + ${f(q.bT - q.b, 0)}\u00a0=\u00a0`, cb(db(q.bT))] },
+          solucion: { texto: `${q.N} veces la intensidad suben el nivel 10 · log ${q.N}:`, ecuacion: [BB, ` ${exactoN ? '=' : '≈'} ${q.b} + ${f(q.bT - q.b, 0)}\u00a0=\u00a0`, cb(db(q.bT))] },
         };
       },
     },
@@ -2415,7 +2417,7 @@
           { texto: 'Guarda dos casos con la misma rapidez y distinta longitud de onda.',
             logrado: (val, guardados) => guardado(val, guardados, ['T', 'mu', 'f'])
               && guardados.some(g => Math.abs(velC(g.T, g.mu) - velC(val.T, val.mu)) < 1e-9 && Math.abs(lamG(g) - lamG(val)) > 1e-9),
-            bien: 'Solo cambió f: la cuerda decide v, y la frecuencia reparte λ.' },
+            bien: 'Misma rapidez, otra frecuencia: la cuerda decide v, y la frecuencia reparte λ.' },
           { texto: 'Con la cuerda gruesa, iguala la rapidez de la delgada tensada a 20 N.',
             logrado: val => val.mu === 0.04 && Math.abs(velC(val.T, 0.04) - velC(20, 0.01)) < 1e-9,
             bien: 'Cuatro veces más pesada pidió cuatro veces la tensión.' },
@@ -2555,7 +2557,7 @@
     { termino: 'cuerda entorchada', formas: ['cuerda entorchada', 'cuerdas entorchadas', 'entorchada', 'entorchadas'],
       def: 'Cuerda con un alambre enrollado alrededor de su alma, que le da más masa por metro.',
       simple: 'Una cuerda con un alambre enrollado encima, para que pese más.',
-      ejemplos: ['Las tres cuerdas graves de una guitarra.', 'Las cuerdas del bajo eléctrico.', 'Las cuerdas largas del piano, en la parte grave.'],
+      ejemplos: ['Las cuerdas más graves de una guitarra.', 'Las cuerdas del bajo eléctrico.', 'Las cuerdas largas del piano, en la parte grave.'],
       ver: ['masa por metro'] },
     { termino: 'reflexión', formas: ['reflexión', 'reflexiones', 'se refleja', 'se reflejan'],
       def: 'Rebote de una onda al llegar al borde de su medio: vuelve hacia donde venía.',
@@ -2588,12 +2590,12 @@
     { termino: 'intensidad de la onda', formas: ['intensidad de la onda', 'intensidad de una onda', 'intensidad del sonido'], simbolo: 'I', medida: 'W/m²',
       def: 'Energía que lleva la onda en cada segundo por cada metro cuadrado que atraviesa.',
       simple: 'Cuánta energía llega cada segundo a cada metro cuadrado.',
-      ejemplos: ['Al doble de distancia de un parlante llega la cuarta parte.', 'Dos parlantes con ruidos distintos dan el doble de intensidad.', 'Una conversación da cerca de 10⁻⁶ W/m².'],
+      ejemplos: ['Al doble de distancia de un parlante llega la cuarta parte.', 'Dos parlantes con ruidos distintos dan el doble de intensidad.', 'Con I = 10⁻⁶ W/m², el nivel es 60 dB.'],
       ver: ['nivel de intensidad sonora'] },
     { termino: 'nivel de intensidad sonora', formas: ['nivel de intensidad sonora', 'nivel de intensidad', 'nivel sonoro'], simbolo: 'β', medida: 'dB',
       def: 'Medida, en decibeles, de qué tan intenso es un sonido comparado con el más débil que se oye.',
       simple: 'Qué tan fuerte es un sonido, contado en decibeles.',
-      ejemplos: ['I = 10⁻⁶ W/m²: β = 60 dB.', 'Un susurro, unos 30 dB.', 'Diez veces más intensidad suma 10 dB.'],
+      ejemplos: ['I = 10⁻⁶ W/m²: β = 60 dB.', 'β = 30 dB: mil veces la intensidad del umbral.', 'Diez veces más intensidad suma 10 dB.'],
       ver: ['decibel'] },
     { termino: 'decibel', formas: ['decibel', 'decibeles'], simbolo: 'dB', medida: 'dB',
       def: 'Unidad del nivel sonoro: cada vez que la intensidad se multiplica por 10, el nivel sube 10 dB.',
