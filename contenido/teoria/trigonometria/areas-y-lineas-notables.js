@@ -122,6 +122,8 @@
   const DN = {
     not: 'sen 30° = 1/2; sen 37° = 3/5; sen 45° = √2/2; sen 53° = 4/5; sen 60° = √3/2',
     cosn: 'cos 30° = √3/2; cos 37° = 4/5; cos 45° = √2/2; cos 53° = 3/5; cos 60° = 1/2',
+    // 37° y 53° no son exactos (cierre, 23 dic): se dice de dónde salen, como en «Triángulos rectángulos».
+    n345: '37° y 53°: los ángulos del triángulo 3-4-5, redondeados (convención del examen)',
     sup: 'sen(180° − x) = sen x y cos(180° − x) = −cos x',
     lal: 'S = ½ b c sen A, con A el ángulo comprendido entre b y c',
     suma: 'A + B + C = 180° en todo triángulo',
@@ -262,11 +264,11 @@
       solucion: [{ texto: 'Los dos lados salen de la misma esquina y el ángulo de 30° está entre ellos: es el ángulo comprendido. Se reemplaza en la fórmula:', ecuacion: [SS, ' = ', MEDIO, ' · 10 · 7 · sen 30° = ', MEDIO, ' · 70 · ', MEDIO, ' = 17,5 cm²'] }],
       respuesta: [dF('17,5 cm²')] },
     { nivel: 1, titulo: 'Con un ángulo obtuso', enunciado: ['Dos lados de un triángulo miden 8 m y 9 m, y el ángulo entre ellos mide 150°. ¿Cuánto mide su área?'],
-      datos: [DN.lal, 'sen 150° = sen 30° = 1/2'], figura: fig(tri1(8, 9, 150, { b: '8 m', c: '9 m' })),
+      datos: [DN.lal, DN.sup, 'sen 30° = 1/2'], figura: fig(tri1(8, 9, 150, { b: '8 m', c: '9 m' })),
       solucion: [{ texto: 'El ángulo obtuso también es el comprendido. Su seno es el de su suplemento, 30°, así que la cuenta es igual de corta:', ecuacion: [SS, ' = ', MEDIO, ' · 8 · 9 · sen 150° = ', MEDIO, ' · 72 · ', MEDIO, ' = 18 m²'] }],
       respuesta: [dF('18 m²')] },
     { nivel: 1, titulo: 'Con un ángulo de 53°', enunciado: ['Un terreno triangular tiene dos lados de 10 m y 15 m que forman un ángulo de 53°. ¿Cuánto mide su área?'],
-      datos: [DN.lal, 'sen 53° = 4/5 (convención del examen)'], figura: fig(tri1(15, 10, 53, { b: '15 m', c: '10 m', mas: { objeto: undefined } })),
+      datos: [DN.lal, 'sen 53° = 4/5', DN.n345], figura: fig(tri1(15, 10, 53, { b: '15 m', c: '10 m', mas: { objeto: undefined } })),
       solucion: [{ texto: 'Se multiplican los dos lados, la mitad y el seno del ángulo que forman:', ecuacion: [SS, ' = ', MEDIO, ' · 15 · 10 · ', { frac: ['4', '5'] }, ' = 75 · ', { frac: ['4', '5'] }, ' = 60 m²'] }],
       respuesta: [dF('60 m²')] },
     { nivel: 1, titulo: 'Con un ángulo de 60°', enunciado: ['Dos lados de un triángulo miden 6 cm cada uno y forman un ángulo de 60°. ¿Cuánto mide su área?'],
@@ -291,14 +293,14 @@
       solucion: [{ texto: 'Primero el ángulo: en un triángulo equilátero los tres miden 60°. Cualquier par de lados forma 60°:', ecuacion: [SS, ' = ', MEDIO, ' · 8 · 8 · ', { frac: ['√3', '2'] }, ' = 16√3 cm²'] }, { texto: 'Con calculadora, unos 27,71 cm².' }],
       respuesta: [dF('16√3 cm²')] },
     { nivel: 2, titulo: 'Un paralelogramo', enunciado: ['Los lados de un paralelogramo miden 10 cm y 6 cm, y forman un ángulo de 37°. ¿Cuánto mide su área?'],
-      datos: [DN.lal, 'sen 37° = 3/5 (convención del examen)', 'El segmento entre dos esquinas opuestas parte el paralelogramo en dos triángulos iguales'],
+      datos: [DN.lal, 'sen 37° = 3/5', DN.n345, 'El segmento entre dos esquinas opuestas parte el paralelogramo en dos triángulos iguales'],
       figura: fig((() => { const A = [0, 0], C = [10, 0], B = [6 * cos(37), 6 * sen(37)], D = [10 + B[0], B[1]];
         const d = triFig({ A, B, C }, { lados: { b: { t: '10 cm', color: 'i' }, c: { t: '6 cm', color: 'i' } }, angulos: { A: '37°' }, letras: false, mas: [D], alt: 'Paralelogramo de lados 10 y 6 cm con un ángulo de 37 grados, partido en dos triángulos' });
         d.segmentos.push({ de: B, a: D, grosor: 'contorno' }, { de: C, a: D, grosor: 'contorno' }); return d; })()),
       solucion: [{ texto: 'El segmento entre dos esquinas opuestas lo parte en dos triángulos iguales; cada uno tiene los lados 10 y 6 con el ángulo de 37° entre ellos:', ecuacion: [SS, ' de uno = ', MEDIO, ' · 10 · 6 · ', { frac: ['3', '5'] }, ' = 18 cm²'] }, { texto: 'El paralelogramo es el doble: 36 cm².' }],
       respuesta: [dF('36 cm²')] },
     { nivel: 2, titulo: 'Una altura desde el área', enunciado: ['En un triángulo, dos lados de 12 m y 10 m forman 127°. ¿Cuánto mide la altura trazada sobre el lado de 10 m?'],
-      datos: [DN.lal, 'sen 127° = sen 53° = 4/5', DN.altura.replace('a · h/2', 'lado · h/2').replace('el lado a', 'ese lado')], figura: fig(tri1(12, 10, 127, { b: '12 m', c: '10 m' })),
+      datos: [DN.lal, DN.sup, 'sen 53° = 4/5', DN.n345, DN.altura.replace('a · h/2', 'lado · h/2').replace('el lado a', 'ese lado')], figura: fig(tri1(12, 10, 127, { b: '12 m', c: '10 m' })),
       solucion: [{ texto: 'Primero el área, con los dos lados y su ángulo:', ecuacion: [SS, ' = ', MEDIO, ' · 12 · 10 · ', { frac: ['4', '5'] }, ' = 48 m²'] },
         { texto: 'Después, el área también es el lado de 10 m por su altura entre dos. Se despeja h:', ecuacion: ['48 = ', { frac: [['10 · ', HH], '2'] }, SEP, HH, ' = ', { frac: ['96', '10'] }, ' = 9,6 m'] }],
       respuesta: [dO('9,6 m')] },
@@ -313,7 +315,7 @@
       figura: fig(tri1(8, 5, 60, { b: 'AC = 8 cm', c: 'AB = 5 cm', A: '?' })),
       solucion: [{ texto: 'AB y AC salen de A: el ángulo comprendido es A, que no se da. Sale de la suma:', ecuacion: [AN.A, ' = 180° − 120° = 60°'] },
         { texto: 'Con ese ángulo:', ecuacion: [SS, ' = ', MEDIO, ' · 5 · 8 · ', { frac: ['√3', '2'] }, ' = 10√3 cm²'] },
-        { texto: '20√3 cm² olvida la mitad; 5√3 cm² la saca dos veces; 10 cm² y 20 cm² usan el seno de 30° en vez del de 60°.' }],
+        { texto: '20√3 cm² olvida la mitad; 5√3 cm² la saca dos veces; 10 cm² usa el seno de 30° en vez del de 60°; 20 cm² deja fuera el seno.' }],
       respuesta: [dF('10√3 cm²')] },
     { nivel: 3, titulo: 'El seno con dos áreas', enunciado: ['En el triángulo ABC, BC = 10 cm y la altura desde A sobre BC mide 6 cm. Si AB = 8 cm, ¿cuánto vale sen B?'],
       alternativas: ['3/4', '3/5', '4/5', '3/8', '2/3'], datos: [DN.lal.replace('b c sen A', 'a c sen B').replace('A el ángulo comprendido entre b y c', 'B el ángulo entre a y c'), DN.altura],
@@ -329,7 +331,7 @@
       alternativas: ['48 dm²', '12 dm²', '7 dm²', '24√2 dm²', '24 dm²'], datos: [DN.lal, 'El seno de un ángulo de un triángulo vale como máximo 1, con 90°'],
       figura: fig(tri1(8, 6, 70, { b: '8 dm', c: '6 dm', A: 'A' })),
       solucion: [{ texto: 'Los dos lados no cambian; solo cambia el ángulo A. El área es mayor cuando sen A es mayor, y eso pasa con A = 90°:', ecuacion: [SS, ' = ', MEDIO, ' · 6 · 8 · 1 = 24 dm²'] },
-        { texto: '48 dm² olvida la mitad; 24√2 dm² usa 45°; 12 dm² usa 30°; 7 dm² suma los lados en vez de multiplicarlos.' }],
+        { texto: '48 dm² olvida la mitad; 24√2 dm² usa 45° y olvida la mitad; 12 dm² usa 30°; 7 dm² suma los lados en vez de multiplicarlos.' }],
       respuesta: [dF('24 dm²')] },
     { nivel: 3, titulo: 'Lados dobles, otro ángulo', enunciado: ['Un triángulo tiene dos lados que forman 30°. Se dibuja otro con esos dos lados al doble cada uno y con 150° entre ellos. ¿Cuántas veces el área del primero es el área del segundo?'],
       alternativas: ['2 veces', '20 veces', '4 veces', '10 veces', '8 veces'], datos: [DN.lal, DN.sup],
@@ -357,7 +359,7 @@
       ],
       porque: 'Las dos visuales salen de la misma esquina y forman 90°: es el ángulo comprendido. El área es la mitad de 40 por 50 por sen 90°, que vale 1: 1000 m².',
     },
-    fuente: 'Ghilani y Wolf, «Elementary Surveying», capítulo de cálculo de áreas (método de radiación).',
+    fuente: 'C. D. Ghilani y P. R. Wolf, «Elementary Surveying: An Introduction to Geomatics», 16.ª ed., Pearson, capítulo 12 («Area»).',
   };
 
   // ---------- «Así se resuelve» de la idea 1: un lado que falta, desde el área ----------
@@ -367,7 +369,7 @@
     const obt = Ad > 90;
     return {
       enunciado: [`Dos lados de un terreno triangular forman un ángulo de ${Ad}°. Uno mide ${bv} m y el área del terreno es ${Sv} m². ¿Cuánto mide el otro lado?`],
-      datos: [DN.lal, DN.not, DN.sup],
+      datos: [DN.lal, DN.not, DN.n345, DN.sup],
       pasos: [
         { tipo: 'pide', texto: 'Piden un lado del terreno. No se conoce ninguna altura, pero sí el área, otro lado y el ángulo entre los dos.' },
         { tipo: 'datos', texto: [`El lado conocido es b = ${bv} m, el que falta es c y el ángulo comprendido es A = ${Ad}°.${obt ? ` Su seno es el de su suplemento, ${180 - Ad}°.` : ''}`], ecuacion: [SS, ` = ${Sv} m²`, SEP, LA.b, ` = ${bv} m`, SEP, 'sen ', AN.A, ` = ${exT(s)}`] },
@@ -390,7 +392,7 @@
     const un = 'cm²';
     return {
       pregunta: ['Dos lados de un triángulo miden ', LA.b, ` = ${bv} cm y `, LA.c, ` = ${cv} cm, y el ángulo entre ellos es `, AN.A, ` = ${Ad}°. ¿Cuánto mide su área `, SS, '?'],
-      datos: [DN.lal, DN.not, DN.sup],
+      datos: [DN.lal, DN.not, DN.n345, DN.sup],
       _p: { tipo: 'al-area', b: bv, c: cv, A: Ad },
       opciones: opcionesAT(exU(ok, un), exV(ok), [
         ['sinmedio', exU(exM(ok, EX(2)), un), 'AREA-SIN-MEDIO', `Multiplicaste bien los dos lados por el seno de ${Ad}°, pero no sacaste la mitad: ${exU(exM(ok, EX(2)), un)} es el área del paralelogramo de esos lados. El triángulo es su mitad.`, exV(ok) * 2],
@@ -408,7 +410,7 @@
     const ob = 180 - ag, co = 90 - ag;
     return {
       pregunta: ['Dos lados de un triángulo miden ', LA.b, ` = ${bv} cm y `, LA.c, ` = ${cv} cm, y su área es `, SS, ` = ${exT(Sv)} cm². ¿Cuánto puede medir el ángulo `, AN.A, ' entre ellos?'],
-      datos: [DN.lal, DN.not, DN.sup],
+      datos: [DN.lal, DN.not, DN.n345, DN.sup],
       _p: { tipo: 'al-angulo', b: bv, c: cv, S: exV(Sv), ag },
       opciones: opcionesAT(`${ag}° o ${ob}°`, NaN, [
         ['agudo', `Solo ${ag}°`, 'AREA-UNA-RAMA', `${ag}° sí sirve: su seno es ${exT(s)}. Pero ${ob}° tiene el mismo seno, así que también da un triángulo con esa área.`],
@@ -427,7 +429,7 @@
     const conB = exM(EX(bv * cv, 2), senEx(Bd)), conC = exM(EX(bv * cv, 2), senEx(Cd));
     return {
       pregunta: ['En el triángulo ABC, ', LA.b, ` = ${bv} cm, `, LA.c, ` = ${cv} cm, `, AN.B, ` = ${Bd}° y `, AN.C, ` = ${Cd}°. ¿Cuánto mide su área `, SS, '?'],
-      datos: [DN.lal, DN.suma, DN.not],
+      datos: [DN.lal, DN.suma, DN.not, DN.n345],
       _p: { tipo: 'al-incluido', b: bv, c: cv, B: Bd, C: Cd },
       opciones: opcionesAT(exU(ok, un), exV(ok), [
         ['conB', exU(conB, un), 'AREA-INCLUIDO', `Usaste bien b y c, pero con el ángulo B = ${Bd}°, que no está entre ellos: B está en la punta de a y c. Entre b y c está A = ${Ad}°.`, exV(conB)],
@@ -503,7 +505,7 @@
     },
     mira: {
       datos: laptop(140, { desdeH: 2, h: 'h', ang: '140°', arcos: [arcoEn([0, 0], [-6, 0], [LC * cos(140), LC * sen(140)], 3.4, '40°', { desde: 2 })],
-        rotulos: [{ x: 15, y: 14, texto: 'S ≈ 154,3 cm²', color: 'f', desde: 4 }],
+        rotulos: [{ x: 15, y: 14, texto: 'S ≈ 154,3 cm²', color: 'f', desde: 4 }, { x: 4.6, y: 7.9, texto: 'a', color: 'i', desde: 4 }],
         alt: 'La laptop abierta 140 grados: la altura de la punta cae fuera de la base, sobre su prolongación, donde la pantalla forma 40 grados con la mesa' }),
       voz: 'La altura sale de un triángulo rectángulo.',
       pasos: [
@@ -549,8 +551,9 @@
     const segs = [{ de: [0, 0], a: [15, 0], color: 'i' }];
     const rot = [{ x: 7.5, y: -1.6, texto: '15 m', color: 'i' }];
     if (!juntas) {
-      segs.push({ de: [0, 2.6], a: [7, 2.6], color: 'i' }, { de: [0, 5.2], a: [8, 5.2], color: 'i' });
-      rot.push({ x: 7.8, y: 2.3, texto: '7 m', color: 'i', ancla: 'start' }, { x: 8.8, y: 4.9, texto: '8 m', color: 'i', ancla: 'start' });
+      // Sueltas y sin alinear (cierre, 23 dic): alineadas a la izquierda, 7 + 8 = 15 se veía antes de predecir.
+      segs.push({ de: [5.5, 2.6], a: [12.5, 2.6], color: 'i' }, { de: [1, 5.2], a: [9, 5.2], color: 'i' });
+      rot.push({ x: 13.1, y: 2.3, texto: '7 m', color: 'i', ancla: 'start' }, { x: 9.6, y: 4.9, texto: '8 m', color: 'i', ancla: 'start' });
     } else {
       segs.push({ de: [0, 1.1], a: [7, 1.1], color: 'i' }, { de: [7, 1.1], a: [15, 1.1], color: 'i' });
       rot.push({ x: 3.5, y: 2.2, texto: '7 m', color: 'i' }, { x: 11, y: 2.2, texto: '8 m', color: 'i' }, { x: 7.5, y: 4.6, texto: '7 + 8 = 15: las estacas quedan en línea' });
@@ -558,13 +561,13 @@
     return { ejes: false, ventana: { x: [-1.5, 16.5], y: [-3, 7] }, segmentos: segs, rotulos: rot,
       objeto: juntas ? { tipo: 'terreno', vertices: [[0, 0], [7, 0], [15, 0]] } : undefined,
       alt: juntas ? 'Las cuerdas de 7 y 8 metros, puestas una tras otra, cubren justo la de 15 metros: las tres estacas quedan en una recta'
-        : 'Tres cuerdas sueltas de 7, 8 y 15 metros, una debajo de otra' };
+        : 'Tres cuerdas sueltas de 7, 8 y 15 metros, separadas' };
   }
   // «Mira»: el terreno 13-14-15 (a = BC = 14, b = CA = 15, c = AB = 13). A cae sobre BC a 5 m de B: la altura mide 12.
   const T1315 = porLados(14, 15, 13);
   const miraHeron = terrenoFig(14, 15, 13, { mas: {
     segmentos: [{ de: T1315.A, a: [5, 0], color: 'o', discontinua: true, desde: 4 }],
-    rotulos: [{ x: 5.4, y: 5.2, texto: 'h', color: 'o', ancla: 'start', desde: 4 }, { x: 2.5, y: 0.9, texto: '5', desde: 4 }, { x: 9.5, y: 0.9, texto: '9', desde: 4 }],
+    rotulos: [{ x: 5.4, y: 5.2, texto: 'h', color: 'o', ancla: 'start', desde: 4 }, { x: 3.2, y: 0.5, texto: '5', desde: 4 }, { x: 9.5, y: 0.9, texto: '9', desde: 4 }],
     arcos: [arcoEn([0, 0], [14, 0], T1315.A, 2.2, 'B', { desde: 5 })],
     alt: 'Terreno de lados 13, 14 y 15 metros; la altura desde A cae sobre el lado de 14 metros y lo parte en 5 y 9' } });
 
@@ -608,7 +611,7 @@
     { nivel: 2, titulo: 'El lado que falta', enunciado: ['Un triángulo isósceles tiene base de 6 cm y área de 12 cm². ¿Cuánto mide cada uno de sus lados iguales?'],
       datos: [DN.p, DN.heron],
       solucion: [{ texto: 'Si cada lado igual mide x, el semiperímetro es x + 3, y p menos cada lado da 3, 3 y x − 3:', ecuacion: ['12 = ', { raiz: '(x + 3) · 3 · 3 · (x − 3)' }] },
-        { texto: 'Se eleva al cuadrado y se despeja:', ecuacion: ['144 = 9(', { sup: ['x', '2'] }, ' − 9)', SEP, { sup: ['x', '2'] }, ' = 25', SEP, 'x = 5 cm'] }],
+        { texto: 'Se eleva al cuadrado. Como (x + 3)(x − 3) = x² − 9, queda:', ecuacion: ['144 = 9(', { sup: ['x', '2'] }, ' − 9)', SEP, { sup: ['x', '2'] }, ' − 9 = 16', SEP, { sup: ['x', '2'] }, ' = 25', SEP, 'x = 5 cm'] }],
       respuesta: [dI('5 cm')] },
     { nivel: 2, titulo: 'Tangente de la mitad', enunciado: ['En un triángulo de lados a = 21, b = 10 y c = 17, ¿cuánto vale tan(A/2)?'],
       datos: [DN.p, 'tan(A/2) = √((p − b)(p − c)/(p(p − a)))'],
@@ -637,7 +640,7 @@
         { texto: '3/5 olvida la raíz; √10/5 es el seno de la mitad, no el coseno; √30/5 usa p − a en vez de p − c; 2/5 divide p − c entre a.' }],
       respuesta: [dH('cos(C/2) = √15/5')] },
     { nivel: 3, titulo: 'La mayor área con un cerco', enunciado: ['Con 12 m de cerco se forma un corral triangular, y uno de sus lados debe medir 4 m. ¿Cuál es la mayor área que puede tener?'],
-      alternativas: ['8 m²', '2√6 m²', '16 m²', '6 m²', '4√3 m²'], datos: [DN.p, DN.heron],
+      alternativas: ['8 m²', '2√6 m²', '16 m²', '6 m²', '4√3 m²'], datos: [DN.p, DN.heron, 'De dos números con suma fija, el mayor producto se da cuando son iguales'],
       solucion: [{ texto: 'El semiperímetro es 6 y p − 4 = 2. Si los otros lados son b y c, suman 8, y (6 − b) + (6 − c) = 4 siempre:', ecuacion: [SS, ' = ', { raiz: ['6 · 2 · (6 − ', LA.b, ')(6 − ', LA.c, ')'] }] },
         { texto: 'Dos números que suman 4 dan el mayor producto cuando son iguales, 2 y 2. Entonces b = c = 4:', ecuacion: [SS, ' = ', { raiz: '6 · 2 · 2 · 2' }, ' = ', { raiz: '48' }, ' = 4√3 m²'] },
         { texto: '16 m² es el cuadrado de 4; 8 m² es la mitad de 4 por 4, con ángulo recto; 2√6 m² olvida uno de los factores 2; 6 m² sale de los lados 3 y 5, que no son los mejores.' }],
@@ -668,7 +671,7 @@
       ],
       porque: 'El semiperímetro es 8, y p menos cada lado da 3, 3 y 2. Bajo la raíz va 8 · 3 · 3 · 2 = 144, así que el área es 12 m².',
     },
-    fuente: 'T. L. Heath, «A History of Greek Mathematics», vol. II (1921), capítulo sobre Herón: «Métrica», libro I.',
+    fuente: 'T. L. Heath, «A History of Greek Mathematics», vol. II, «From Aristarchus to Diophantus» (1921), capítulo sobre Herón: «Métrica», libro I.',
   };
 
   // «Así se resuelve» de la idea 2: Herón con un resultado que lleva raíz.
@@ -822,7 +825,7 @@
       ],
     },
     regla: {
-      texto: 'Con los tres lados, primero se halla el semiperímetro p. El área es la raíz de p por lo que le falta a cada lado para llegar a p: la fórmula de Herón. Con los mismos números salen el seno, el coseno y la tangente de la mitad de cada ángulo.',
+      texto: 'Con los tres lados, primero se halla el semiperímetro p. El área es la raíz de p por lo que le falta a cada lado para llegar a p: la fórmula de Herón. Con los mismos números salen el seno y el coseno de la mitad de cada ángulo; su tangente es el seno entre el coseno.',
       ecuacion: [SS, ' = ', { raiz: ['p(p − ', LA.a, ')(p − ', LA.b, ')(p − ', LA.c, ')'] }, SEP, 'cos ', mitad(AN.A), ' = ', { raiz: { frac: [['p(p − ', LA.a, ')'], [LA.b, LA.c]] } }, SEP, 'sen ', mitad(AN.A), ' = ', { raiz: { frac: [['(p − ', LA.b, ')(p − ', LA.c, ')'], [LA.b, LA.c]] } }],
       condicion: 'cada lado es menor que la suma de los otros dos. Si p − a, p − b o p − c sale 0 o negativo, las tres medidas no cierran un triángulo.',
       voz: 'Primero p, después las tres diferencias.',
@@ -867,7 +870,7 @@
     const segs = [P1, P2].flatMap(T => [{ de: T.B, a: T.C, color: 'i' }, { de: T.C, a: T.A, color: 'i' }, { de: T.A, a: T.B, color: 'i' }]);
     const rot = [lado(P1.B, P1.C, P1.A, '14 m'), lado(P1.C, P1.A, P1.B, '15 m'), lado(P1.A, P1.B, P1.C, '13 m'),
       lado(P2.B, P2.C, P2.A, '25 m'), rotLado(P2.C, P2.A, P2.B, '24 m', 'i', 1.6), { x: 21.5, y: 9, texto: '7 m', color: 'i', ancla: 'start' },
-      { x: 7, y: 15.6, texto: '84 m²', color: 'f' }, { x: 37, y: 9, texto: '84 m²', color: 'f' }];
+      { x: 7, y: 15.6, texto: '84 m²', color: 'f' }, { x: 36, y: 14, texto: '84 m²', color: 'f' }];
     const pil = conPileta ? [{ cx: 6, cy: 4, r: 4 }, { cx: 24, cy: 3, r: 3 }] : [null, null];
     if (conPileta) {
       segs.push({ de: [6, 4], a: [6, 0], color: 'o' }, { de: [24, 3], a: [24, 0], color: 'o' });
@@ -889,7 +892,10 @@
     d.arcos.push({ cx: 8, cy: -12, r: 12, de: 68, a: 112, espiral: 0, flecha: false, color: 'o', desde: 5 });
     d.puntos[0].lado = 'so';
     d.puntos.push({ x: 7, y: 4.125, rotulo: 'O', lado: 'e', desde: 4 });
-    d.rotulos.push({ x: 11.3, y: 3.4, texto: 'R', color: 'o', desde: 4 }, { x: 14, y: -3.6, texto: 'exinscrita', color: 'o', desde: 5 });
+    // Cierre (23 dic): el rótulo «exinscrita» caía junto a la circunscrita; ahora se dibuja rₐ, el radio de la exinscrita,
+    // que baja desde donde toca BC hacia su centro (fuera del dibujo, 12 m más abajo).
+    d.segmentos.push({ de: [8, 0], a: [8, -5.4], color: 'o', discontinua: true, desde: 5 });
+    d.rotulos.push({ x: 11.3, y: 3.4, texto: 'R', color: 'o', desde: 4 }, { x: 8.5, y: -3.3, texto: 'rₐ', color: 'o', ancla: 'start', desde: 5 });
     return d;
   })();
 
@@ -958,7 +964,8 @@
       respuesta: ['p = 20 cm'] },
     { nivel: 3, titulo: 'Los radios del 9, 10, 17', enunciado: ['Un triángulo tiene lados de 9 cm, 10 cm y 17 cm. ¿Cuánto vale R − r?'],
       alternativas: ['69/8 cm', '85/8 cm', '13/2 cm', '2 cm', '53/8 cm'], datos: [DN.p, DN.heron, DN.pr, DN.abcR],
-      solucion: [{ texto: 'El semiperímetro es 18 y, con Herón, el área es 36:', ecuacion: [rr_, ' = ', { frac: ['36', '18'] }, ' = 2', SEP, RR, ' = ', { frac: ['9 · 10 · 17', '4 · 36'] }, ' = ', { frac: ['85', '8'] }] },
+      solucion: [{ texto: 'El semiperímetro es 18, y p menos cada lado da 9, 8 y 1. Con Herón:', ecuacion: [SS, ' = ', { raiz: '18 · 9 · 8 · 1' }, ' = ', { raiz: '1296' }, ' = 36 cm²'] },
+        { texto: 'Con el área salen los dos radios:', ecuacion: [rr_, ' = ', { frac: ['36', '18'] }, ' = 2', SEP, RR, ' = ', { frac: ['9 · 10 · 17', '4 · 36'] }, ' = ', { frac: ['85', '8'] }] },
         { texto: 'R − r = 85/8 − 2 = 69/8 cm. 85/8 cm es solo R; 2 cm es solo r; 13/2 cm toma R como la mitad del lado mayor, 17/2, que solo vale en un rectángulo; 53/8 cm resta 2r.' }],
       respuesta: [dO('R − r = 69/8 cm')] },
     { nivel: 3, titulo: 'El inradio del equilátero', enunciado: ['¿Cuánto mide el inradio de un triángulo equilátero de 12 cm de lado?'],
@@ -1181,6 +1188,8 @@
     const d = chacraBis();
     d.alt = 'La chacra partida por la bisectriz de A; después, la mediana hasta el punto medio de BC';
     d.rotulos = d.rotulos.filter(r => !/^(BD|DC) ≈/.test(r.texto));
+    // Cierre (23 dic): los arcos de 30° llegan con la bisectriz; en el paso 1 tapaban la altura h y «c = 5 m».
+    d.arcos.forEach(a => { if (a.desde === undefined) a.desde = 2; });
     d.segmentos.push({ de: TC.A, a: [TC.A[0], 0], color: 'o', discontinua: true, desde: 1, hasta: 1 });
     d.rotulos.push({ x: TC.A[0] - 0.3, y: 2, texto: 'h', color: 'o', ancla: 'end', desde: 1, hasta: 1 },
       { x: BIS / 2, y: -2.5, texto: 'BD ≈ 2,69', desde: 3 }, { x: (BIS + 7) / 2 + 0.4, y: -2.5, texto: 'DC ≈ 4,31', desde: 3 });
@@ -1250,21 +1259,21 @@
       solucion: [{ texto: 'La razón de los lados es la de los trozos:', ecuacion: [{ frac: ['6', 'AC'] }, ' = ', { frac: ['3', '5'] }, SEP, 'AC = 10'] },
         { texto: '3,6 pone la razón al revés; 8 es BC; 5 es DC; 12 duplica AB.' }],
       respuesta: [dI('AC = 10')] },
-    { nivel: 3, titulo: 'Las bases por las áreas', enunciado: ['Una ceviana desde A parte el triángulo ABC en dos de 9 cm² y 15 cm². Si BC = 16 cm y el de 9 cm² es ABD, ¿cuánto mide BD?'],
-      alternativas: ['6 cm', '10 cm', '8 cm', '9 cm', '9,6 cm'], datos: [DN.reparto],
-      solucion: [{ texto: 'BD va con 9 de las 24 partes del área:', ecuacion: ['BD = 16 · ', { frac: ['9', '24'] }, ' = 6 cm'] },
-        { texto: '10 cm es DC; 8 cm es la mitad, como si fuera mediana; 9 cm copia el área; 9,6 cm divide entre 15 en lugar de 24.' }],
-      respuesta: [dI('BD = 6 cm')] },
-    { nivel: 3, titulo: 'La mediana del 5, 7, 8', enunciado: ['En el triángulo ABC, AB = 5, AC = 7 y BC = 8. ¿Cuánto mide la mediana AM?'],
-      alternativas: ['√61', '√41', '6', '√21', '√31'], datos: [DN.cosenos, 'cos 60° = 1/2'],
-      solucion: [{ texto: 'Primero el ángulo B con la ley de cosenos: 49 = 25 + 64 − 80 cos B, así que cos B = 1/2 y B = 60°. Con BM = 4:', ecuacion: [{ sup: ['AM', '2'] }, ' = 25 + 16 − 2 · 5 · 4 · ', MEDIO, ' = 21'] },
-        { texto: 'AM = √21. √61 suma el término en vez de restarlo; √41 usa Pitágoras sin el ángulo; 6 es el promedio de 5 y 7; √31 olvida el 2.' }],
-      respuesta: [dO('AM = √21')] },
-    { nivel: 3, titulo: 'Bisectriz del ángulo recto', enunciado: ['En un triángulo rectángulo en A, AB = 3 y AC = 6. ¿Cuánto mide la bisectriz del ángulo A?'],
-      alternativas: ['4', '√2', '4√2', '9/2', '2√2'], datos: [DN.bisLargo, 'cos 45° = √2/2'],
-      solucion: [{ texto: 'La mitad de 90° es 45°:', ecuacion: [TT, ' = ', { frac: ['2 · 6 · 3 · √2/2', '9'] }, ' = 2√2'] },
-        { texto: '4 deja fuera el coseno; √2 olvida el 2; 4√2 multiplica por √2 en lugar de √2/2; 9/2 es el promedio de los catetos.' }],
-      respuesta: [dO('2√2')] },
+    { nivel: 3, titulo: 'Dos partes que se diferencian', enunciado: ['En el triángulo ABC, el punto D de BC cumple BD = 2 · DC. La ceviana AD lo parte en dos triángulos, y el área de ABD supera en 15 cm² a la de ADC. ¿Cuánto mide el área de ABC?'],
+      alternativas: ['45 cm²', '30 cm²', '15 cm²', '22,5 cm²', '7,5 cm²'], datos: [DN.reparto],
+      solucion: [{ texto: 'Las áreas van como las bases: ABD tiene el doble que ADC. Si ADC mide S₂, ABD mide 2S₂, y la diferencia es S₂:', ecuacion: [S2, ' = 15 cm²', SEP, S1, ' = 2 · 15 = 30 cm²'] },
+        { texto: 'El área de ABC es la suma de las dos partes, 45 cm². 30 cm² es solo ABD; 15 cm² es solo ADC; 22,5 cm² es la mitad de 45, como si D fuera el punto medio; 7,5 cm² reparte la diferencia en dos.' }],
+      respuesta: [dF('45 cm²')] },
+    { nivel: 3, titulo: 'La mediana del 7, 8, 13', enunciado: ['En el triángulo ABC, AB = 7, BC = 8 y AC = 13. ¿Cuánto mide la mediana AM?'],
+      alternativas: ['√37', '√65', '√79', '√93', '4'], datos: [DN.cosenos, 'cos 60° = 1/2; cos 120° = −1/2', 'La mediana AM va de A al punto medio M de BC'],
+      solucion: [{ texto: 'Primero el ángulo B con la ley de cosenos: 169 = 49 + 64 − 112 cos B, así que cos B = −56/112 = −1/2 y B = 120°. M es el punto medio de BC, así que BM = 4:', ecuacion: [{ sup: ['AM', '2'] }, ' = 49 + 16 − 2 · 7 · 4 · (−', MEDIO, ')'] },
+        { texto: 'El término se suma: 65 + 28 = 93, y AM = √93. √37 resta el término en vez de sumarlo; √65 usa Pitágoras sin el ángulo; √79 olvida el 2; 4 es BM, no la mediana.' }],
+      respuesta: [dO('AM = √93')] },
+    { nivel: 3, titulo: 'Un cateto desde la bisectriz', enunciado: ['En un triángulo rectángulo en A, el cateto AC mide 12 y la bisectriz del ángulo recto mide 4√2. ¿Cuánto mide el cateto AB?'],
+      alternativas: ['24', '4√2', '12', '4', '6'], datos: [DN.bisLargo, 'cos 45° = √2/2'],
+      solucion: [{ texto: 'La mitad de 90° es 45°. Con b = 12 y c = AB, la fórmula queda con una sola incógnita:', ecuacion: ['4√2 = ', { frac: ['2 · 12 · c · √2/2', '12 + c'] }, SEP, '4(12 + c) = 12c', SEP, 'c = 6'] },
+        { texto: 'AB = 6. 24 olvida el 2 de la fórmula; 4√2 es la bisectriz, no el cateto; 12 supone los catetos iguales; 4 toma 12c/(12 + c) = 4 como si fuera c.' }],
+      respuesta: [dI('AB = 6')] },
   ];
 
   // «Así se resuelve» de la idea 4: el largo de una bisectriz.
@@ -1274,7 +1283,7 @@
     const chk = 0.5 * (bv + cv) * exV(t) * exV(sm), S = 0.5 * bv * cv * sen(Ad);
     return {
       enunciado: [`En el triángulo ABC, AC = ${bv} m, AB = ${cv} m y el ángulo A mide ${Ad}°. ¿Cuánto mide la bisectriz de A?`],
-      datos: [DN.bisLargo, DN.not, DN.cosn],
+      datos: [DN.bisLargo, DN.not, DN.n345, DN.cosn],
       pasos: [
         { tipo: 'pide', texto: 'Piden el largo de la bisectriz de A: el segmento que parte A en dos ángulos iguales y llega al lado BC.' },
         { tipo: 'datos', texto: `Los lados que forman A son b = ${bv} y c = ${cv}. La mitad de ${Ad}° es ${h}°.`, ecuacion: [LA.b, ` = ${bv}`, SEP, LA.c, ` = ${cv}`, SEP, `cos ${h}° = ${exT(cm)}`] },
@@ -1354,7 +1363,7 @@
     lee: {
       tarjetas: [
         { titulo: 'Una chacra partida', texto: 'Dos hermanos parten una chacra triangular con un cerco recto que sale de la esquina A y llega al lado BC. Ese segmento se llama ceviana. El punto D donde cae es su pie, y su largo se escribe t.',
-          pieza: 'trig-area', dibujo: { datos: chacraFig(2), estado: {} } },
+          pieza: 'trig-area', dibujo: { datos: chacraFig(2, { mas: { rotulos: [{ x: 1.75, y: 2.7, texto: 't', color: 'o', ancla: 'start' }] } }), estado: {} } },
         { titulo: 'Dos cevianas con nombre', texto: 'Si D es el punto medio de BC, la ceviana es la mediana. Si el cerco parte el ángulo A en dos ángulos iguales, es la bisectriz de A. Cada parcela es un triángulo: S₁ el de B y S₂ el de C.' },
         { titulo: 'Qué mirar al jugar', texto: 'Mueve el pie D a lo largo de BC y compara dos cosas: cuánto mide BD y cuánta área tiene cada parcela.' },
       ],
@@ -1387,7 +1396,7 @@
       opciones: [
         { id: 'c', texto: 'Más cerca de B', correcta: true },
         { id: 'medio', texto: 'En el punto medio de BC', error: 'BIS-MEDIO', siFuera: 'Los dos ángulos en A son iguales, pero los lados no: AB mide 5 y AC, 8. La parcela del lado más largo se lleva más base.' },
-        { id: 'c-mas', texto: 'Más cerca de C', error: 'BIS-LADO', siFuera: 'Es al revés. El lado más corto, AB, se lleva el trozo más corto de BC, así que D queda del lado de B.' },
+        { id: 'c-mas', texto: 'Más cerca de C', error: 'BIS-LADO', siFuera: 'Es cierto que D no queda en el medio: AB y AC son distintos. Pero es al revés: el lado corto, AB, se lleva el trozo corto de BC, y D queda del lado de B.' },
         { id: 'altura', texto: 'Justo debajo de A, donde cae la altura', error: 'BIS-ALTURA', siFuera: 'La altura llega a BC en ángulo recto; la bisectriz parte el ángulo A. Solo coinciden si AB y AC son iguales.' },
       ],
       dibujo: { datos: chacraPredice, estado: {} },
@@ -1407,7 +1416,7 @@
       ],
     },
     regla: {
-      texto: 'Una ceviana desde A reparte el área como reparte la base BC. La bisectriz de A parte BC en la misma razón que los lados que forman A, y su largo sale de sumar las áreas de las dos partes. Cualquier ceviana sale con la ley de cosenos.',
+      texto: 'Una ceviana desde A reparte el área como reparte la base BC; la mediana, que llega al punto medio M, la parte en dos iguales. La bisectriz de A parte BC en la razón de los lados que forman A, y su largo sale de sumar las dos áreas. Cualquier ceviana sale con la ley de cosenos.',
       ecuacion: [{ frac: [S1, S2] }, ' = ', { frac: ['BD', 'DC'] }, SEP, { frac: ['BD', 'DC'] }, ' = ', { frac: [LA.c, LA.b] }, SEP, TT, ' = ', { frac: [['2', LA.b, LA.c, ' cos ', mitad(AN.A)], [LA.b, ' + ', LA.c]] }],
       condicion: 'D está sobre el lado BC. La razón c : b y la fórmula del largo valen para la bisectriz de A, la que parte el ángulo por dentro.',
       voz: '¿Qué lado queda junto a cada trozo?',
@@ -1433,13 +1442,50 @@
     const segs = [{ de: K, a: L, grosor: 'contorno' }, { de: L, a: M, grosor: 'contorno' }, { de: M, a: N, grosor: 'contorno' }, { de: N, a: K, grosor: 'contorno' },
       { de: K, a: M, color: 'i' }, { de: L, a: N, color: 'i' }];
     const rot = [];
-    // d₁ bajo el trozo de la varilla que no tiene a N debajo; d₂ a la izquierda del trozo EL; E del lado libre.
-    if (o.t1 !== null) rot.push({ x: th > 90 ? K[0] + 0.3 * (Ex[0] - K[0]) : Ex[0] + 0.8 * (M[0] - Ex[0]), y: o.y1 !== undefined ? o.y1 : Ex[1] + 1.1 * k, texto: o.t1 || `d₁ = ${fx(d1v)}`, color: 'i' });
-    if (o.t2 !== null) rot.push(th > 120 ? { x: (N[0] + Ex[0]) / 2, y: (N[1] + Ex[1]) / 2 - 2 * k, texto: o.t2 || `d₂ = ${fx(d2v)}`, color: 'i', ancla: 'end' }
-      : { x: (L[0] + Ex[0]) / 2 - 0.8 * k, y: (L[1] + Ex[1]) / 2 + 0.3 * k, texto: o.t2 || `d₂ = ${fx(d2v)}`, color: 'i', ancla: 'end' });
+    // Rótulos de las diagonales (cierre, 23 dic): cada uno junto a su varilla, en el primer sitio donde su caja de texto
+    // no toca ningún lado, ninguna varilla, el arco del cruce ni el otro rótulo (antes «12 m» quedaba sobre la otra
+    // diagonal y «10 m» cruzado por un lado). La caja se mide en px con la escala de trig-plano (320 de ancho).
+    const v0 = o.ventana || caja([K, L, M, N], 0.2), ven = { x: v0.x.slice(), y: v0.y.slice() };
+    const kp = Math.min(276 / (ven.x[1] - ven.x[0]), 270 / (ven.y[1] - ven.y[0]));
+    const lados = [[K, L], [L, M], [M, N], [N, K], [K, M], [L, N]];
+    const rArco = 0.16 * Math.min(d1v, d2v) + 18 / kp;
+    const cajas = [];
+    { // el rótulo del ángulo, en la bisectriz del arco (como lo pone trig-plano), es un obstáculo más
+      const ra = 0.16 * Math.min(d1v, d2v), a = th / 2 * RADG, w = 4 * 9.8 / kp;
+      for (const q of [ra + 8 / kp, ra + 16 / kp, ra + 24 / kp]) { const x = Ex[0] + q * Math.cos(a), y = Ex[1] + q * Math.sin(a); cajas.push([x - w / 2 - 4 / kp, y - 10 / kp, x + w / 2 + 4 / kp, y + 10 / kp]); }
+    }
+    const cajaDe = (x, y, t, ancla) => { const w = String(t).length * 9.8 / kp, x0 = ancla === 'start' ? x : ancla === 'end' ? x - w : x - w / 2; return [x0 - 3 / kp, y - 5 / kp, x0 + w + 3 / kp, y + 15 / kp]; };
+    const corta = (b, P, Q) => { // ¿el segmento PQ toca la caja b? (muestreo fino)
+      for (let i = 0; i <= 60; i++) { const x = P[0] + (Q[0] - P[0]) * i / 60, y = P[1] + (Q[1] - P[1]) * i / 60; if (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]) return true; }
+      return false;
+    };
+    // Dentro del papel: una medida afuera, junto a un lado, se lee como la medida de ese lado.
+    const poli = [K, L, M, N];
+    const adentro = (x, y) => { let c = false; for (let i = 0, j = 3; i < 4; j = i++) if ((poli[i][1] > y) !== (poli[j][1] > y) && x < (poli[j][0] - poli[i][0]) * (y - poli[i][1]) / (poli[j][1] - poli[i][1]) + poli[i][0]) c = !c; return c; };
+    const libre = b => adentro(b[0], b[1]) && adentro(b[2], b[1]) && adentro(b[0], b[3]) && adentro(b[2], b[3]) && !lados.some(([P, Q]) => corta(b, P, Q)) && !cajas.some(c => b[0] < c[2] && c[0] < b[2] && b[1] < c[3] && c[1] < b[3])
+      && Math.hypot(Math.max(b[0] - Ex[0], 0, Ex[0] - b[2]), Math.max(b[1] - Ex[1], 0, Ex[1] - b[3])) > rArco
+      && [K, L, M, N].every(V => Math.hypot(Math.max(b[0] - V[0], 0, V[0] - b[2]), Math.max(b[1] - V[1], 0, V[1] - b[3])) > 14 / kp)
+      && b[0] >= ven.x[0] && b[2] <= ven.x[1] && b[1] >= ven.y[0] && b[3] <= ven.y[1];
+    const poner = (P, Q, texto) => {
+      const dx = Q[0] - P[0], dy = Q[1] - P[1], Lg = Math.hypot(dx, dy), nx = -dy / Lg, ny = dx / Lg;
+      for (const f of [0.25, 0.75, 0.18, 0.82, 0.32, 0.68, 0.12, 0.88, 0.4, 0.6]) for (const sg of [1, -1]) for (const dpx of [9, 14, 20, 28]) {
+        const x = P[0] + dx * f + sg * nx * dpx / kp, y = P[1] + dy * f + sg * ny * dpx / kp - (sg * ny < -0.3 ? 12 / kp : 0);
+        const ancla = sg * nx > 0.35 ? 'start' : sg * nx < -0.35 ? 'end' : 'middle', b = cajaDe(x, y, texto, ancla);
+        if (libre(b)) { cajas.push(b); return { x, y, texto, color: 'i', ancla }; }
+      }
+      return null;
+    };
+    // Si adentro no cabe (un rombo chico), la medida va arriba, con el nombre de la diagonal: «KM = 8 cm».
+    const arriba = [];
+    // La cometa (o.leyenda) las lleva siempre arriba, para que el lienzo no cambie de alto entre un estado y otro.
+    if (o.t1 !== null) { const t = o.t1 || `d₁ = ${fx(d1v)}`, r = o.leyenda ? null : poner(K, M, t); if (r) rot.push(r); else arriba.push(o.leyenda || /=/.test(t) ? `${t} = KM` : `KM = ${t}`); }
+    if (o.t2 !== null) { const t = o.t2 || `d₂ = ${fx(d2v)}`, r = o.leyenda ? null : poner(N, L, t); if (r) rot.push(r); else arriba.push(o.leyenda || /=/.test(t) ? `${t} = LN` : `LN = ${t}`); }
+    const tope = ven.y[1] + arriba.length * 22 / kp;
+    arriba.forEach((t, i) => rot.push({ x: ven.x[0] + 2 / kp, y: tope - 6 / kp - i * 22 / kp, texto: t, color: 'i', ancla: 'start' }));
+    ven.y[1] = tope;
     if (o.letras !== false) rot.push(rotVert(K, G, 'K', 1.2 * k), rotVert(L, G, 'L', 1.2 * k), rotVert(M, G, 'M', 1.2 * k), rotVert(N, G, 'N', 1.2 * k));
     return {
-      ejes: false, ventana: o.ventana || caja([K, L, M, N], 0.2), objeto: o.objeto === false ? undefined : (o.objeto || undefined),
+      ejes: false, ventana: ven, objeto: o.objeto === false ? undefined : (o.objeto || undefined),
       segmentos: segs.concat(o.segmentos || []), circulos: [], puntos: [{ x: Ex[0], y: Ex[1], rotulo: 'E', lado: th > 90 ? 'so' : 'se' }].concat(o.puntos || []),
       arcos: [arcoEn(Ex, M, L, 0.16 * Math.min(d1v, d2v), o.ang === undefined ? `${fx(th)}°` : o.ang)].concat(o.arcos || []),
       rotulos: rot.concat(o.rotulos || []), alt: o.alt || `Cuadrilátero KLMN con diagonales de ${fx(d1v)} y ${fx(d2v)} que se cruzan en E formando ${fx(th)} grados`,
@@ -1447,7 +1493,7 @@
     };
   }
   function cometaFig(th, o = {}) {
-    const d = cuadFig(60, 40, th, Object.assign({ t1: 'd₁', t2: 'd₂', ventana: VK }, o));
+    const d = cuadFig(60, 40, th, Object.assign({ t1: 'd₁', t2: 'd₂', ventana: VK, leyenda: true }, o));
     d.objeto = { tipo: 'cometa', vertices: [d._v.K, d._v.L, d._v.M, d._v.N], varillas: [[d._v.K, d._v.M], [d._v.L, d._v.N]] };
     d.alt = o.alt || `Cometa de varillas de 60 y 40 cm que se cruzan formando ${fx(th)} grados`;
     delete d._v;
@@ -1462,7 +1508,7 @@
     const E2 = [15, 0], u = [cos(60), sen(60)], L2 = [E2[0] + 25 * u[0], E2[1] + 25 * u[1]], N2 = [E2[0] - 15 * u[0], E2[1] - 15 * u[1]], K = [-25, 0], M = [35, 0];
     d.segmentos.push({ de: K, a: L2, discontinua: true }, { de: L2, a: M, discontinua: true }, { de: M, a: N2, discontinua: true }, { de: N2, a: K, discontinua: true }, { de: L2, a: N2, color: 'i', discontinua: true });
     d.puntos.push({ x: 15, y: 0, rotulo: "E'", lado: 'se' });
-    if (conArea) d.rotulos.push({ x: -14, y: 22, texto: 'las dos: S ≈ 1039,2 cm²', color: 'f', ancla: 'start' });
+    if (conArea) d.rotulos.push({ x: -27, y: 25, texto: 'S ≈ 1039,2 cm²', color: 'f', ancla: 'start' });
     return d;
   }
   // «Mira»: los cuatro triángulos alrededor de E, con los trozos de cada varilla.
@@ -1472,7 +1518,7 @@
     d.rotulos = d.rotulos.filter(r => !/^d/.test(r.texto));
     d.rotulos.push({ x: -12.5, y: -3.4, texto: '25', color: 'i', desde: 1 }, { x: 17.5, y: -3.4, texto: '35', color: 'i', desde: 1 },
       { x: 12.5 * u[0] + 2.2, y: 12.5 * u[1], texto: '25', color: 'i', ancla: 'start', desde: 1 }, { x: -7.5 * u[0] - 2, y: -7.5 * u[1], texto: '15', color: 'i', ancla: 'end', desde: 1 },
-      { x: 26, y: 20, texto: 'S ≈ 1039,2 cm²', color: 'f', desde: 5 });
+      { x: -27, y: 25, texto: 'S ≈ 1039,2 cm²', color: 'f', ancla: 'start', desde: 5 });
     d.arcos.push(arcoEn([0, 0], [0, 25], [-25, 0], 3.2, '120°', { desde: 2 }));
     return d;
   })();
@@ -1487,11 +1533,11 @@
       solucion: [{ texto: 'Se reemplaza en la fórmula:', ecuacion: [SS, ' = ', MEDIO, ' · 10 · 12 · ', MEDIO, ' = 30 m²'] }],
       respuesta: [dF('30 m²')] },
     { nivel: 1, titulo: 'Diagonales a 53°', enunciado: ['Un terreno de cuatro lados tiene diagonales de 20 m y 15 m que forman 53°. ¿Cuánto mide su área?'],
-      datos: [DN.cuad, 'sen 53° = 4/5 (convención del examen)'], figura: fig(sinV(cuadFig(20, 15, 53, { t1: '20 m', t2: '15 m' }))),
+      datos: [DN.cuad, 'sen 53° = 4/5', DN.n345], figura: fig(sinV(cuadFig(20, 15, 53, { t1: '20 m', t2: '15 m' }))),
       solucion: [{ texto: 'Se reemplaza:', ecuacion: [SS, ' = ', MEDIO, ' · 20 · 15 · ', { frac: ['4', '5'] }, ' = 120 m²'] }],
       respuesta: [dF('120 m²')] },
-    { nivel: 1, titulo: 'Un ángulo obtuso', enunciado: ['Las diagonales de un cuadrilátero miden 14 cm y 10 cm, y uno de sus ángulos mide 150°. ¿Cuánto mide su área?'],
-      datos: [DN.cuad, 'sen 150° = sen 30° = 1/2'], figura: fig(sinV(cuadFig(14, 10, 150, { t1: '14 cm', t2: '10 cm' }))),
+    { nivel: 1, titulo: 'Un ángulo obtuso', enunciado: ['Las diagonales de un cuadrilátero miden 14 cm y 10 cm, y forman un ángulo de 150°. ¿Cuánto mide su área?'],
+      datos: [DN.cuad, DN.sup, 'sen 30° = 1/2'], figura: fig(sinV(cuadFig(14, 10, 150, { t1: '14 cm', t2: '10 cm' }))),
       solucion: [{ texto: 'Las diagonales forman 150° de un lado y 30° del otro; los dos tienen el mismo seno:', ecuacion: [SS, ' = ', MEDIO, ' · 14 · 10 · ', MEDIO, ' = 35 cm²'] }],
       respuesta: [dF('35 cm²')] },
     { nivel: 1, titulo: 'Un cuadrado por su diagonal', enunciado: ['La diagonal de un cuadrado mide 10 cm. ¿Cuánto mide su área?'],
@@ -1508,7 +1554,7 @@
         { texto: 'Las diagonales forman 30° de un lado del cruce y 150° del otro: son el mismo cruce.' }],
       respuesta: [dH('30° (o 150°, del otro lado)')] },
     { nivel: 2, titulo: 'Un rectángulo', enunciado: ['Las diagonales de un rectángulo miden 10 cm y forman un ángulo de 60°. ¿Cuánto mide su área?'],
-      datos: [DN.cuad, 'sen 60° = √3/2'], figura: fig(sinV(cuadFig(10, 10, 60, { e1: 5, e2: 5, t1: '10 cm', t2: '10 cm', y1: -1.4, alt: 'Rectángulo cuyas diagonales de 10 cm forman 60 grados' }))),
+      datos: [DN.cuad, 'sen 60° = √3/2'], figura: fig(sinV(cuadFig(10, 10, 60, { e1: 5, e2: 5, t1: '10 cm', t2: '10 cm', alt: 'Rectángulo cuyas diagonales de 10 cm forman 60 grados' }))),
       solucion: [{ texto: 'Las dos diagonales del rectángulo son iguales:', ecuacion: [SS, ' = ', MEDIO, ' · 10 · 10 · ', { frac: ['√3', '2'] }, ' = 25√3 cm²'] }, { texto: 'Con calculadora, unos 43,30 cm².' }],
       respuesta: [dF('25√3 cm²')] },
     { nivel: 2, titulo: 'Dos triángulos con una diagonal', enunciado: ['En el cuadrilátero KLMN, la diagonal KM mide 10 cm. KL = 6 cm forma 30° con KM, y KN = 8 cm forma 90° con KM. ¿Cuánto mide su área?'],
@@ -1531,7 +1577,7 @@
         { texto: 'Dos ángulos tienen ese seno: 60° y 120°, uno a cada lado del cruce. «Solo 60°» y «solo 120°» olvidan uno; 30° o 150° y «solo 30°» buscan el coseno.' }],
       respuesta: [dH('60° o 120°')] },
     { nivel: 3, titulo: 'Con una diagonal común', enunciado: ['En KLMN, la diagonal KM mide 10. KL = 8 forma 37° con KM, y KN = 5 forma 90° con KM. ¿Cuánto mide su área?'],
-      alternativas: ['98', '24', '49', '57', '39'], datos: ['El área de un triángulo es la mitad de dos lados por el seno del ángulo entre ellos', 'sen 37° = 3/5; sen 53° = 4/5'],
+      alternativas: ['98', '24', '49', '57', '39'], datos: ['El área de un triángulo es la mitad de dos lados por el seno del ángulo entre ellos', 'sen 37° = 3/5; sen 53° = 4/5', DN.n345],
       solucion: [{ texto: 'KM parte el cuadrilátero en KLM y KMN:', ecuacion: [MEDIO, ' · 10 · 8 · ', { frac: ['3', '5'] }, ' = 24', SEP, MEDIO, ' · 10 · 5 · 1 = 25'] },
         { texto: 'Suman 49. 98 olvida la mitad; 24 cuenta un solo triángulo; 57 usa sen 53°; 39 junta 8 + 5 = 13 con un solo ángulo, 37°.' }],
       respuesta: [dF('49')] },
@@ -1553,7 +1599,7 @@
     const s = senEx(th), S = exM(EX(d1v * d2v, 2), s);
     return {
       enunciado: [`Las diagonales de un cuadrilátero miden ${d1v} cm y ${d2v} cm, y forman un ángulo de ${th}°. ¿Cuánto mide su área?`],
-      datos: [DN.cuad, DN.not, DN.sup],
+      datos: [DN.cuad, DN.not, DN.n345, DN.sup],
       pasos: [
         { tipo: 'pide', texto: 'Piden el área de un cuadrilátero. No se conocen sus lados, pero sí sus dos diagonales y el ángulo entre ellas.' },
         { tipo: 'datos', texto: `Las diagonales son d₁ = ${d1v} y d₂ = ${d2v}, y forman ${th}°.${th > 90 ? ` Del otro lado del cruce forman ${180 - th}°, con el mismo seno.` : ''}`, ecuacion: [D1, ` = ${d1v}`, SEP, D2, ` = ${d2v}`, SEP, `sen ${th}° = ${exT(s)}`] },
@@ -1574,7 +1620,7 @@
     const ok = exM(EX(d1v * d2v, 2), senEx(th)), co = exM(EX(d1v * d2v, 2), cosEx(th)), coA = EX(Math.abs(co.n), co.d, co.r), un = ' cm²';
     return {
       pregunta: ['Las diagonales de un cuadrilátero miden ', D1, ` = ${d1v} cm y `, D2, ` = ${d2v} cm, y forman `, AN.th, ` = ${th}°. ¿Cuánto mide su área `, SS, '?'],
-      datos: [DN.cuad, DN.not, DN.sup],
+      datos: [DN.cuad, DN.not, DN.n345, DN.sup],
       _p: { tipo: 'cu-area', d1: d1v, d2: d2v, th },
       opciones: opcionesAT(exT(ok) + un, exV(ok), [
         ['sinmedio', exT(exM(ok, EX(2))) + un, 'AREA-SIN-MEDIO', `Multiplicaste las diagonales por sen ${th}°, pero faltó la mitad: ${exT(exM(ok, EX(2)))} es el doble del área.`, exV(ok) * 2],
@@ -1594,7 +1640,7 @@
     const t = v => `${racT(Math.round(v * 1000), 1000)}${un}`;
     return {
       pregunta: ['Un cuadrilátero tiene área ', SS, ` = ${fx(Sv)} cm². Sus diagonales forman `, AN.th, ` = ${th}° y una mide `, D1, ` = ${d1v} cm. ¿Cuánto mide la otra, `, D2, '?'],
-      datos: [DN.cuad, DN.not, DN.sup],
+      datos: [DN.cuad, DN.not, DN.n345, DN.sup],
       _p: { tipo: 'cu-despeja', S: Sv, d1: d1v, th },
       opciones: opcionesAT(t(d2v), d2v, [
         ['medio', t(sinMedio), 'CUAD-DESP-MEDIO', `Al despejar, el ½ se perdió: ${fx(Sv)} entre ${d1v} · ${exT(s)} da ${racT(Math.round(sinMedio * 1000), 1000)}, la mitad de d₂.`, sinMedio],
@@ -1613,7 +1659,7 @@
     const uno = d * (x + y) / 2 * exV(senEx(al)), op = v => `${fx(v)} cm²`;
     return {
       pregunta: [`En el cuadrilátero KLMN, la diagonal KM mide ${d} cm. KL = ${x} cm forma ${al}° con KM, y KN = ${y} cm forma ${be}° con KM. ¿Cuánto mide su área `, SS, '?'],
-      datos: ['El área de un triángulo es la mitad de dos lados por el seno del ángulo entre ellos', DN.not, DN.sup],
+      datos: ['El área de un triángulo es la mitad de dos lados por el seno del ángulo entre ellos', DN.not, DN.n345, DN.sup],
       _p: { tipo: 'cu-dos', d, x, y, al, be },
       opciones: opcionesAT(op(S), S, [
         ['sinmedio', op(2 * S), 'AREA-SIN-MEDIO', `Sumaste bien los dos triángulos, pero sin la mitad: ${fx(2 * S)} es el doble.`, 2 * S],
@@ -1635,7 +1681,7 @@
     actividad: 'Girar una varilla de una cometa y ver cuánto papel cubre.',
     lee: {
       tarjetas: [
-        { titulo: 'La cometa de dos varillas', texto: 'Una cometa se arma con dos varillas amarradas en un punto E y un papel tenso entre sus cuatro puntas K, L, M y N. Es un cuadrilátero, y las varillas son sus diagonales: d₁ = KM y d₂ = LN.',
+        { titulo: 'La cometa de dos varillas', texto: 'Una cometa se arma con dos varillas amarradas en un punto E y un papel tenso entre sus cuatro puntas K, L, M y N; de la punta de abajo cuelga la cola. El papel es un cuadrilátero, y las varillas son sus diagonales: d₁ = KM y d₂ = LN.',
           pieza: 'trig-area', dibujo: { datos: cometaFig(75), estado: {} } },
         { titulo: 'El ángulo de las diagonales', texto: 'En el amarre, las varillas forman cuatro ángulos: dos iguales a θ y dos iguales a 180° − θ. De los lados de la cometa no se sabe nada: solo se miden las varillas y el ángulo.' },
         { titulo: 'Qué mirar al jugar', texto: 'Gira la varilla corta y mira cuánto papel hace falta. Compara un ángulo con su suplemento.' },

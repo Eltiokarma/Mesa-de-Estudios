@@ -6,7 +6,7 @@
     {
       "id": "p1",
       "nivel": "básico",
-      "enunciado": "Con las fórmulas y los valores de los Datos. Dos lados de un triángulo miden b = 4 cm y c = 7 cm, y el ángulo entre ellos es A = 120°. ¿Cuánto mide su área S? Datos: S = ½ b c sen A, con A el ángulo comprendido entre b y c. sen 30° = 1/2; sen 37° = 3/5; sen 45° = √2/2; sen 53° = 4/5; sen 60° = √3/2. sen(180° − x) = sen x y cos(180° − x) = −cos x. Alternativas: A) 7 cm²   B) 7√3 cm²   C) 14√3 cm²   D) 14 cm²",
+      "enunciado": "Con las fórmulas y los valores de los Datos. Dos lados de un triángulo miden b = 4 cm y c = 7 cm, y el ángulo entre ellos es A = 120°. ¿Cuánto mide su área S? Datos: S = ½ b c sen A, con A el ángulo comprendido entre b y c. sen 30° = 1/2; sen 37° = 3/5; sen 45° = √2/2; sen 53° = 4/5; sen 60° = √3/2. 37° y 53°: los ángulos del triángulo 3-4-5, redondeados (convención del examen). sen(180° − x) = sen x y cos(180° − x) = −cos x. Alternativas: A) 7 cm²   B) 7√3 cm²   C) 14√3 cm²   D) 14 cm²",
       "respuesta": "B) 7√3 cm²",
       "pasos": [
         "El ángulo de 120° está entre los dos lados. Se multiplican la mitad, los lados y sen 120° = √3/2.",
@@ -46,7 +46,7 @@
     {
       "id": "p5",
       "nivel": "intermedio",
-      "enunciado": "Con las fórmulas y los valores de los Datos. Las diagonales de un cuadrilátero miden d₁ = 14 cm y d₂ = 11 cm, y forman θ = 120°. ¿Cuánto mide su área S? Datos: S = ½ d₁ d₂ sen θ, con θ el ángulo entre las diagonales. sen 30° = 1/2; sen 37° = 3/5; sen 45° = √2/2; sen 53° = 4/5; sen 60° = √3/2. sen(180° − x) = sen x y cos(180° − x) = −cos x. Alternativas: A) 77√3 cm²   B) 77/2 cm²   C) 77 cm²   D) 77√3/2 cm²",
+      "enunciado": "Con las fórmulas y los valores de los Datos. Las diagonales de un cuadrilátero miden d₁ = 14 cm y d₂ = 11 cm, y forman θ = 120°. ¿Cuánto mide su área S? Datos: S = ½ d₁ d₂ sen θ, con θ el ángulo entre las diagonales. sen 30° = 1/2; sen 37° = 3/5; sen 45° = √2/2; sen 53° = 4/5; sen 60° = √3/2. 37° y 53°: los ángulos del triángulo 3-4-5, redondeados (convención del examen). sen(180° − x) = sen x y cos(180° − x) = −cos x. Alternativas: A) 77√3 cm²   B) 77/2 cm²   C) 77 cm²   D) 77√3/2 cm²",
       "respuesta": "D) 77√3/2 cm²",
       "pasos": [
         "Se multiplican la mitad, las dos diagonales y sen 120° = √3/2.",
@@ -56,7 +56,7 @@
     {
       "id": "p6",
       "nivel": "intermedio",
-      "enunciado": "Con las fórmulas y los valores de los Datos. Dos lados de un triángulo miden b = 5 cm y c = 9 cm, y su área es S = 27/2 cm². ¿Cuánto puede medir el ángulo A entre ellos? Datos: S = ½ b c sen A, con A el ángulo comprendido entre b y c. sen 30° = 1/2; sen 37° = 3/5; sen 45° = √2/2; sen 53° = 4/5; sen 60° = √3/2. sen(180° − x) = sen x y cos(180° − x) = −cos x. Alternativas: A) 53° o 127°   B) 37° o 143°   C) Solo 143°   D) Solo 37°",
+      "enunciado": "Con las fórmulas y los valores de los Datos. Dos lados de un triángulo miden b = 5 cm y c = 9 cm, y su área es S = 27/2 cm². ¿Cuánto puede medir el ángulo A entre ellos? Datos: S = ½ b c sen A, con A el ángulo comprendido entre b y c. sen 30° = 1/2; sen 37° = 3/5; sen 45° = √2/2; sen 53° = 4/5; sen 60° = √3/2. 37° y 53°: los ángulos del triángulo 3-4-5, redondeados (convención del examen). sen(180° − x) = sen x y cos(180° − x) = −cos x. Alternativas: A) 53° o 127°   B) 37° o 143°   C) Solo 143°   D) Solo 37°",
       "respuesta": "B) 37° o 143°",
       "pasos": [
         "Se despeja sen A. Dos ángulos de un triángulo tienen ese seno: 37° y su suplemento.",

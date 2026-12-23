@@ -115,6 +115,8 @@
   const DN = {
     not: 'sen 30° = 1/2; sen 37° = 3/5; sen 45° = √2/2; sen 53° = 4/5; sen 60° = √3/2',
     cosn: 'cos 30° = √3/2; cos 37° = 4/5; cos 45° = √2/2; cos 53° = 3/5; cos 60° = 1/2',
+    // 37° y 53° no son exactos (cierre, 23 dic): se dice de dónde salen, como en «Triángulos rectángulos».
+    n345: '37° y 53°: los ángulos del triángulo 3-4-5, redondeados (convención del examen)',
     sup: 'sen(180° − x) = sen x y cos(180° − x) = −cos x',
     lal: 'S = ½ b c sen A, con A el ángulo comprendido entre b y c',
     suma: 'A + B + C = 180° en todo triángulo',
@@ -155,7 +157,7 @@
     const un = 'cm²';
     return {
       pregunta: ['Dos lados de un triángulo miden ', LA.b, ` = ${bv} cm y `, LA.c, ` = ${cv} cm, y el ángulo entre ellos es `, AN.A, ` = ${Ad}°. ¿Cuánto mide su área `, SS, '?'],
-      datos: [DN.lal, DN.not, DN.sup],
+      datos: [DN.lal, DN.not, DN.n345, DN.sup],
       _p: { tipo: 'al-area', b: bv, c: cv, A: Ad },
       opciones: opcionesAT(exU(ok, un), exV(ok), [
         ['sinmedio', exU(exM(ok, EX(2)), un), 'AREA-SIN-MEDIO', `Multiplicaste bien los dos lados por el seno de ${Ad}°, pero no sacaste la mitad: ${exU(exM(ok, EX(2)), un)} es el área del paralelogramo de esos lados. El triángulo es su mitad.`, exV(ok) * 2],
@@ -173,7 +175,7 @@
     const ob = 180 - ag, co = 90 - ag;
     return {
       pregunta: ['Dos lados de un triángulo miden ', LA.b, ` = ${bv} cm y `, LA.c, ` = ${cv} cm, y su área es `, SS, ` = ${exT(Sv)} cm². ¿Cuánto puede medir el ángulo `, AN.A, ' entre ellos?'],
-      datos: [DN.lal, DN.not, DN.sup],
+      datos: [DN.lal, DN.not, DN.n345, DN.sup],
       _p: { tipo: 'al-angulo', b: bv, c: cv, S: exV(Sv), ag },
       opciones: opcionesAT(`${ag}° o ${ob}°`, NaN, [
         ['agudo', `Solo ${ag}°`, 'AREA-UNA-RAMA', `${ag}° sí sirve: su seno es ${exT(s)}. Pero ${ob}° tiene el mismo seno, así que también da un triángulo con esa área.`],
@@ -192,7 +194,7 @@
     const conB = exM(EX(bv * cv, 2), senEx(Bd)), conC = exM(EX(bv * cv, 2), senEx(Cd));
     return {
       pregunta: ['En el triángulo ABC, ', LA.b, ` = ${bv} cm, `, LA.c, ` = ${cv} cm, `, AN.B, ` = ${Bd}° y `, AN.C, ` = ${Cd}°. ¿Cuánto mide su área `, SS, '?'],
-      datos: [DN.lal, DN.suma, DN.not],
+      datos: [DN.lal, DN.suma, DN.not, DN.n345],
       _p: { tipo: 'al-incluido', b: bv, c: cv, B: Bd, C: Cd },
       opciones: opcionesAT(exU(ok, un), exV(ok), [
         ['conB', exU(conB, un), 'AREA-INCLUIDO', `Usaste bien b y c, pero con el ángulo B = ${Bd}°, que no está entre ellos: B está en la punta de a y c. Entre b y c está A = ${Ad}°.`, exV(conB)],
@@ -382,7 +384,7 @@
     const ok = exM(EX(d1v * d2v, 2), senEx(th)), co = exM(EX(d1v * d2v, 2), cosEx(th)), coA = EX(Math.abs(co.n), co.d, co.r), un = ' cm²';
     return {
       pregunta: ['Las diagonales de un cuadrilátero miden ', D1, ` = ${d1v} cm y `, D2, ` = ${d2v} cm, y forman `, AN.th, ` = ${th}°. ¿Cuánto mide su área `, SS, '?'],
-      datos: [DN.cuad, DN.not, DN.sup],
+      datos: [DN.cuad, DN.not, DN.n345, DN.sup],
       _p: { tipo: 'cu-area', d1: d1v, d2: d2v, th },
       opciones: opcionesAT(exT(ok) + un, exV(ok), [
         ['sinmedio', exT(exM(ok, EX(2))) + un, 'AREA-SIN-MEDIO', `Multiplicaste las diagonales por sen ${th}°, pero faltó la mitad: ${exT(exM(ok, EX(2)))} es el doble del área.`, exV(ok) * 2],
@@ -402,7 +404,7 @@
     const t = v => `${racT(Math.round(v * 1000), 1000)}${un}`;
     return {
       pregunta: ['Un cuadrilátero tiene área ', SS, ` = ${fx(Sv)} cm². Sus diagonales forman `, AN.th, ` = ${th}° y una mide `, D1, ` = ${d1v} cm. ¿Cuánto mide la otra, `, D2, '?'],
-      datos: [DN.cuad, DN.not, DN.sup],
+      datos: [DN.cuad, DN.not, DN.n345, DN.sup],
       _p: { tipo: 'cu-despeja', S: Sv, d1: d1v, th },
       opciones: opcionesAT(t(d2v), d2v, [
         ['medio', t(sinMedio), 'CUAD-DESP-MEDIO', `Al despejar, el ½ se perdió: ${fx(Sv)} entre ${d1v} · ${exT(s)} da ${racT(Math.round(sinMedio * 1000), 1000)}, la mitad de d₂.`, sinMedio],
@@ -421,7 +423,7 @@
     const uno = d * (x + y) / 2 * exV(senEx(al)), op = v => `${fx(v)} cm²`;
     return {
       pregunta: [`En el cuadrilátero KLMN, la diagonal KM mide ${d} cm. KL = ${x} cm forma ${al}° con KM, y KN = ${y} cm forma ${be}° con KM. ¿Cuánto mide su área `, SS, '?'],
-      datos: ['El área de un triángulo es la mitad de dos lados por el seno del ángulo entre ellos', DN.not, DN.sup],
+      datos: ['El área de un triángulo es la mitad de dos lados por el seno del ángulo entre ellos', DN.not, DN.n345, DN.sup],
       _p: { tipo: 'cu-dos', d, x, y, al, be },
       opciones: opcionesAT(op(S), S, [
         ['sinmedio', op(2 * S), 'AREA-SIN-MEDIO', `Sumaste bien los dos triángulos, pero sin la mitad: ${fx(2 * S)} es el doble.`, 2 * S],

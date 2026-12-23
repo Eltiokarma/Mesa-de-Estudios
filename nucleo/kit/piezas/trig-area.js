@@ -70,7 +70,9 @@
   function estacas(g, vs) {
     return vs.map(v => {
       const x = g.X(v[0]), y = g.Y(v[1]);
-      return `<rect x="${n(x - 2)}" y="${n(y - 9)}" width="4" height="11" rx="1" fill="currentColor" fill-opacity="0.55"/>`;
+      // Estaca de madera clavada en la esquina (cierre, 23 dic: la de 4 × 11 no se reconocía): cuerpo, punta y cabeza.
+      return `<path d="M${n(x - 3.5)} ${n(y - 15)}h7v11l-3.5 6l-3.5 -6z" fill="currentColor" fill-opacity="0.5"/>`
+        + `<rect x="${n(x - 4.5)}" y="${n(y - 17)}" width="9" height="3" rx="1" fill="currentColor" fill-opacity="0.75"/>`;
     }).join('');
   }
 
@@ -93,9 +95,9 @@
     let s = poli(g, o.vertices, 'fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2"');
     if (o.pileta) {
       const cx = g.X(o.pileta.cx), cy = g.Y(o.pileta.cy), r = o.pileta.r * g.k;
-      s += `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r)}" fill="var(--c-i)" fill-opacity="0.14"/>`;
-      s += `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(Math.max(2, r - 5))}" fill="none" stroke="var(--c-i)" stroke-opacity="0.35" stroke-width="1"/>`;
-      s += `<circle cx="${n(cx)}" cy="${n(cy)}" r="3" fill="var(--c-i)" fill-opacity="0.5"/>`;
+      // Una sola circunferencia (cierre, 23 dic): el agua y su borde, que toca los tres lados. Antes un anillo interior
+      // hacía ver dos círculos y el lector no sabía cuál era la pileta.
+      s += `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r)}" fill="var(--c-i)" fill-opacity="0.14" stroke="var(--c-i)" stroke-opacity="0.6" stroke-width="1.5"/>`;
     }
     return s;
   }

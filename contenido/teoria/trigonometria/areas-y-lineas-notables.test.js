@@ -128,9 +128,9 @@ const E = {
     () => { const T = porLados(8, 5, 7); return dist(T.A, [4, 0]); },
     () => { const T = porLAL(10, 6, 120); return dist(pieBis(T), T.A); },
     () => { const T = porLados(8, 10, 6); assert.ok(casi(dist(pieBis(T), T.B), 3)); return 10; },
-    () => 16 * 9 / 24,
-    () => { const T = porLados(8, 7, 5); return dist(T.A, [4, 0]); },
-    () => { const T = porLAL(6, 3, 90); return dist(pieBis(T), T.A); },
+    () => { const A = [1, 30], abd = cordon([A, [0, 0], [2, 0]]), adc = cordon([A, [2, 0], [3, 0]]); assert.ok(casi(abd - adc, 15)); return cordon([A, [0, 0], [3, 0]]); },
+    () => { const T = porLados(8, 13, 7); return dist(T.A, [4, 0]); },
+    () => busca(c => { const T = porLAL(12, c, 90); return dist(pieBis(T), T.A); }, 4 * Math.SQRT2, 0.5, 11.9),
   ],
   'area-cuadrilatero': [
     () => cordon([[-4, 0], [0, 3], [4, 0], [0, -3]]),
@@ -265,4 +265,37 @@ test('los ítems de la prueba del curso (arl-01, arl-02) no salen en la unidad',
     const q = plano(i.ahoraTu.generar(s).pregunta), ns = (q.match(/\d+/g) || []).map(Number).sort((a, b) => a - b).join();
     assert.ok(!['11,25,30', '17,25,28'].includes(ns), `${i.id} ahora tú ${s}: «${q}»`);
   }
+});
+
+// Cierre (23 dic, auditoría y lector en frío): en el cuadrilátero, la medida de cada diagonal no toca ningún lado ni la
+// otra diagonal (antes «12 m» quedaba sobre LN y «10 m» cruzado por KL, y se leían como lados). Se mide en px con la
+// caja de cada texto del SVG y los segmentos de la figura llevados a la misma escala.
+test('cuadrilátero: los rótulos de las diagonales no tocan ninguna línea', () => {
+  const tocan = (datos, donde) => {
+    const svg = TA.dibujar(datos, {}), g = TA.geometria(datos);
+    const meds = new Set((datos.rotulos || []).filter(r => r.color === 'i').map(r => r.texto));
+    for (const b of TA.cajas(svg).filter(c => meds.has(c.texto))) for (const s of datos.segmentos || []) {
+      if (s.desde !== undefined || s.hasta !== undefined) continue;
+      const P = [g.X(s.de[0]), g.Y(s.de[1])], Q = [g.X(s.a[0]), g.Y(s.a[1])];
+      for (let i = 0; i <= 200; i++) {
+        const x = P[0] + (Q[0] - P[0]) * i / 200, y = P[1] + (Q[1] - P[1]) * i / 200;
+        assert.ok(!(x > b.x0 + 1 && x < b.x1 - 1 && y > b.y0 + 1 && y < b.y1 - 1), `${donde}: «${b.texto}» toca una línea`);
+      }
+    }
+  };
+  const cu = idea('area-cuadrilatero');
+  cu.ejemplos.forEach((e, k) => { const d = e.figura && e.figura.datos; if (d && d.segmentos) tocan(d, `ejemplo ${k + 1}`); });
+  for (let t = cu.juega.controles[0].min; t <= cu.juega.controles[0].max; t += cu.juega.controles[0].paso) tocan(cu.juega.dibujo({ t }).datos, `juego ${t}°`);
+});
+
+test('cierre: los ejemplos de nivel 3 de cevianas no repiten los de nivel 1 y 2, y 37° y 53° dicen de dónde salen', () => {
+  const ce = idea('cevianas').ejemplos, firma = e => plano(e.enunciado).replace(/\s+/g, ' ');
+  const bajos = new Set(ce.filter(e => e.nivel < 3).map(e => plano(e.respuesta)));
+  for (const e of ce.filter(e => e.nivel === 3).slice(2)) assert.ok(!bajos.has(plano(e.respuesta)), `«${firma(e)}» repite la respuesta de un nivel bajo`);
+  for (const i of def.ideas) for (const e of i.ejemplos) {
+    const d = (e.datos || []).map(plano).join(' | ');
+    if (/(37|53)°/.test(d)) assert.ok(/3-4-5/.test(d), `${i.id}: «${firma(e)}» da 37° o 53° sin decir que salen del 3-4-5`);
+    assert.ok(!/sen \d+° = sen \d+°/.test(d), `${i.id}: «${firma(e)}» trae la reducción ya hecha en Datos`);
+  }
+  assert.ok(!/uno de sus ángulos/.test(plano(idea('area-cuadrilatero').ejemplos[3].enunciado)));
 });

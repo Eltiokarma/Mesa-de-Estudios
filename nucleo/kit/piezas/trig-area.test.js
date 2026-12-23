@@ -38,8 +38,8 @@ test('el objeto va detrás, marcado como dibujo de prueba, y cada tipo dibuja al
 
 test('las estacas caen en los vértices del problema (misma escala que trig-plano)', () => {
   const d = datos(OBJ.terreno), g = P.geometria(d), s = P.dibujar(d);
-  // Cada estaca es un poste de 4 × 11 px centrado en x, que baja 2 px del vértice.
-  const postes = [...s.matchAll(/<rect x="([-\d.]+)" y="([-\d.]+)" width="4" height="11"/g)].map(m => [+m[1] + 2, +m[2] + 9]);
+  // Cada estaca (cierre, 23 dic: más grande, con punta y cabeza) es un cuerpo de 7 px de ancho cuya punta baja 2 px del vértice.
+  const postes = [...s.matchAll(/<path d="M([-\d.]+) ([-\d.]+)h7v11l-3.5 6/g)].map(m => [+m[1] + 3.5, +m[2] + 15]);
   assert.equal(postes.length, tri.length);
   for (const v of tri) assert.ok(postes.some(p => Math.hypot(p[0] - g.X(v[0]), p[1] - g.Y(v[1])) < 0.2), `sin estaca en (${v})`);
 });
