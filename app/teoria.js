@@ -308,7 +308,7 @@
   //   todo: true si lo primero tiene que entrar completo (el texto de un paso), no solo sus primeros 96 px
   const ANCHA_LAB = '(min-width:1080px),(min-width:600px) and (max-height:520px)';
   function banco({ raiz, vista, lec, fig, ancha, primero, arriba, piso, todo }) {
-    let lecMax = 0, vivo = true, techo = Infinity, legible = 0;
+    let lecMax = 0, vivo = true, techo = Infinity, legible = 0, subible = null;
     // El alto con que la letra más chica del dibujo plano mide LETRA_MIN px (23 dic: en el celular bajaba a 9 px o menos).
     // Solo crece, como el de la lectura, para que el dibujo no baile mientras se mueve un control.
     const LETRA_MIN = 11;
@@ -341,7 +341,11 @@
       if (pri && dib) {
         const falta = pri.getBoundingClientRect().top + (todo ? pri.offsetHeight : Math.min(pri.offsetHeight, 96)) - raiz.getBoundingClientRect().top + 6 - (piso ? piso() : pisoNav());
         const pie3d = fig.querySelector('.kit-3d-pie'), alto0 = (dib.tagName === 'CANVAS' ? fig : dib).getBoundingClientRect().height;
-        const minimo = dib.tagName === 'CANVAS' ? 220 + (pie3d ? pie3d.offsetHeight : 0) : Math.max(200, alto0 * 0.75, Math.min(legible, alto0));   // ni tan chico que no se lea
+        // En «Mira» el texto del paso va primero: la página sube hasta dejar el dibujo arriba (subirTarjeta) y, si ni así
+        // entra, el dibujo cede lo que falta aunque la letra quede chica.
+        if (subible === null) subible = Math.max(0, vista.offsetTop - raiz.offsetTop);
+        const lee = Math.min(legible, alto0, todo ? alto0 - falta + subible - 6 : Infinity);
+        const minimo = dib.tagName === 'CANVAS' ? 220 + (pie3d ? pie3d.offsetHeight : 0) : Math.max(200, alto0 * 0.75, lee);   // ni tan chico que no se lea
         if (falta > 0) poner(Math.max(minimo, alto0 - falta));
       }
       minimoUltimo = dib ? (dib.tagName === 'CANVAS' ? 220 + ((fig.querySelector('.kit-3d-pie') || {}).offsetHeight || 0) : 200) : 200;
@@ -509,12 +513,16 @@
     if (idea) requestAnimationFrame(() => {
       const t = $app.querySelector('.te-ideas'); if (!t) return;
       const on = t.querySelector('.te-chip.on');
-      // La tira empieza en una idea entera: al llegar al final, la primera que asomaba quedaba cortada por la mitad.
-      const izq = e => e.offsetLeft - t.offsetLeft, x = on ? izq(on) + on.offsetWidth - t.clientWidth + (on.nextElementSibling ? t.clientWidth * 0.18 : 2) : 0;   // 18 %: el difuminado de la derecha (estilos)
-      if (x > 2 && t.scrollWidth > t.clientWidth + 1) {
-        const pos = izq([...t.children].find(e => izq(e) >= x) || on), falta = pos - (t.scrollWidth - t.clientWidth);
-        if (falta > 0) t.style.paddingRight = `${falta + 2}px`;
-        t.scrollLeft = pos;
+      if (!matchMedia('(max-width:600px)').matches) { if (on && on.offsetLeft + on.offsetWidth > t.clientWidth) t.scrollLeft = on.offsetLeft + on.offsetWidth - t.clientWidth + 24; }
+      else {
+        // Celular: la tira empieza en una idea entera; al llegar al final, la primera que asomaba quedaba cortada por la mitad.
+        // El 18 % es el difuminado de la derecha (estilos).
+        const izq = e => e.offsetLeft - t.offsetLeft, x = on ? izq(on) + on.offsetWidth - t.clientWidth + (on.nextElementSibling ? t.clientWidth * 0.18 : 2) : 0;
+        if (x > 2 && t.scrollWidth > t.clientWidth + 1) {
+          const pos = izq([...t.children].find(e => izq(e) >= x) || on), falta = pos - (t.scrollWidth - t.clientWidth);
+          if (falta > 0) t.style.paddingRight = `${falta + 2}px`;
+          t.scrollLeft = pos;
+        }
       }
       const mirar = () => { t.classList.toggle('mas-der', t.scrollLeft + t.clientWidth < t.scrollWidth - 4); t.classList.toggle('mas-izq', t.scrollLeft > 4); };
       mirar(); t.addEventListener('scroll', mirar, { passive: true });
