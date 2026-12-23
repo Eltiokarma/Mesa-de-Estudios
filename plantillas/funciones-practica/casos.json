@@ -1,0 +1,187 @@
+{
+  "plantilla": "funciones-practica",
+  "nota": "Un caso por tipo (18 tipos, seis ideas). entrada: la idea y el tipo que da generar(semilla, { idea }); esperado.texto: el texto de la alternativa que cumple.",
+  "verificacion": "Camino aparte (22 dic 2026; la función «esperado» de generador.test.js): con los números del problema tantea enteros o recorre una grilla en vez de despejar, y elige la única alternativa que coincide; no mira cuál marca el generador.",
+  "casos": [
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "dominio-rango",
+        "tipo": "entrada"
+      },
+      "esperado": {
+        "texto": "−4"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "dominio-rango",
+        "tipo": "dominio-raiz"
+      },
+      "esperado": {
+        "texto": "[−3; +∞⟩"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "dominio-rango",
+        "tipo": "rango-tramo"
+      },
+      "esperado": {
+        "texto": "[1; 10]"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "cuadratica",
+        "tipo": "pendiente"
+      },
+      "esperado": {
+        "texto": "2"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "cuadratica",
+        "tipo": "eje"
+      },
+      "esperado": {
+        "texto": "2"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "cuadratica",
+        "tipo": "altura-max"
+      },
+      "esperado": {
+        "texto": "52 m"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "especiales",
+        "tipo": "piso-suma"
+      },
+      "esperado": {
+        "texto": "6"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "especiales",
+        "tipo": "abs-raiz"
+      },
+      "esperado": {
+        "texto": "−1"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "especiales",
+        "tipo": "horas-completas"
+      },
+      "esperado": {
+        "texto": "S/ 20"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "composicion",
+        "tipo": "dos-pasos"
+      },
+      "esperado": {
+        "texto": "10"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "composicion",
+        "tipo": "operar"
+      },
+      "esperado": {
+        "texto": "−1"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "composicion",
+        "tipo": "hallar-a"
+      },
+      "esperado": {
+        "texto": "7"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "traslaciones",
+        "tipo": "punto"
+      },
+      "esperado": {
+        "texto": "(−10; 10)"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "traslaciones",
+        "tipo": "desde-vertice"
+      },
+      "esperado": {
+        "texto": "y = −(x + 4)² − 2"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "traslaciones",
+        "tipo": "rango-volteado"
+      },
+      "esperado": {
+        "texto": "[−5; 0]"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "polinomial",
+        "tipo": "corte-y"
+      },
+      "esperado": {
+        "texto": "12"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "polinomial",
+        "tipo": "cruces"
+      },
+      "esperado": {
+        "texto": "3"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "polinomial",
+        "tipo": "coeficiente"
+      },
+      "esperado": {
+        "texto": "2"
+      }
+    }
+  ]
+}

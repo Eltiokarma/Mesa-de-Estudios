@@ -1,0 +1,187 @@
+{
+  "plantilla": "exponenciales-practica",
+  "nota": "Un caso por tipo (18 tipos, seis ideas). entrada: la idea y el tipo que da generar(semilla, { idea }); esperado.texto: el texto de la alternativa que cumple.",
+  "verificacion": "Camino aparte (23 dic 2026; la función «esperado» de generador.test.js): con los números del problema multiplica paso a paso, tantea enteros o cuenta uno por uno, en vez de despejar, y elige la única alternativa que coincide; no mira cuál marca el generador.",
+  "casos": [
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "exponencial",
+        "tipo": "porciento"
+      },
+      "esperado": {
+        "texto": "S/ 3993"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "exponencial",
+        "tipo": "base-puntos"
+      },
+      "esperado": {
+        "texto": "6"
+      }
+    },
+    {
+      "semilla": 4,
+      "entrada": {
+        "idea": "exponencial",
+        "tipo": "al-inicio"
+      },
+      "esperado": {
+        "texto": "40"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "logaritmo",
+        "tipo": "entre-enteros"
+      },
+      "esperado": {
+        "texto": "2"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "logaritmo",
+        "tipo": "tres-logs"
+      },
+      "esperado": {
+        "texto": "3"
+      }
+    },
+    {
+      "semilla": 4,
+      "entrada": {
+        "idea": "logaritmo",
+        "tipo": "cifras"
+      },
+      "esperado": {
+        "texto": "51"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "numero-e",
+        "tipo": "ln-raiz"
+      },
+      "esperado": {
+        "texto": "11"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "numero-e",
+        "tipo": "dos-anios"
+      },
+      "esperado": {
+        "texto": "S/ 2073,6"
+      }
+    },
+    {
+      "semilla": 4,
+      "entrada": {
+        "idea": "numero-e",
+        "tipo": "tiempo-e"
+      },
+      "esperado": {
+        "texto": "32,2 años"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "logaritmica",
+        "tipo": "evaluar"
+      },
+      "esperado": {
+        "texto": "6"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "logaritmica",
+        "tipo": "enteros-dominio"
+      },
+      "esperado": {
+        "texto": "9"
+      }
+    },
+    {
+      "semilla": 4,
+      "entrada": {
+        "idea": "logaritmica",
+        "tipo": "base-corte"
+      },
+      "esperado": {
+        "texto": "8"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "ecuaciones",
+        "tipo": "dos-lados"
+      },
+      "esperado": {
+        "texto": "1"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "ecuaciones",
+        "tipo": "logs-iguales"
+      },
+      "esperado": {
+        "texto": "7"
+      }
+    },
+    {
+      "semilla": 4,
+      "entrada": {
+        "idea": "ecuaciones",
+        "tipo": "vida-media"
+      },
+      "esperado": {
+        "texto": "48 días"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "inecuaciones",
+        "tipo": "mayor-entero"
+      },
+      "esperado": {
+        "texto": "2"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "inecuaciones",
+        "tipo": "dia-meta"
+      },
+      "esperado": {
+        "texto": "3"
+      }
+    },
+    {
+      "semilla": 4,
+      "entrada": {
+        "idea": "inecuaciones",
+        "tipo": "enteros-log"
+      },
+      "esperado": {
+        "texto": "24"
+      }
+    }
+  ]
+}

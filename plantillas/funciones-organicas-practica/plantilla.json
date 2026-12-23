@@ -1,0 +1,23 @@
+{
+  "id": "funciones-organicas-practica",
+  "titulo": "Funciones orgánicas",
+  "formato": "predicciones",
+  "unidades": [
+    "quimica.funciones-organicas"
+  ],
+  "temas": [
+    "Grupos funcionales",
+    "Alcoholes, fenoles y éteres",
+    "Aldehídos y cetonas",
+    "Ácidos carboxílicos y ésteres",
+    "Aminas, amidas y nitrilos",
+    "Isomería de función",
+    "Nomenclatura de compuestos monofuncionales"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

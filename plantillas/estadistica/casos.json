@@ -1,0 +1,347 @@
+{
+  "plantilla": "estadistica",
+  "tolerancia": 1e-09,
+  "nota": "Un caso por tipo (18), con la idea de la teoría a la que sirve.",
+  "verificacion": "Tanda B1 (22 dic 2026): los 18 casos se resolvieron aparte desde su entrada, sin el generador, con el módulo statistics de Python y fracciones exactas (quantiles con method exclusive: lugar k(n + 1)/4).",
+  "casos": [
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "tabla-frecuencias"
+      },
+      "entrada": {
+        "idea": "tabla-frecuencias",
+        "tipo": "acumulada",
+        "fs": [
+          3,
+          9,
+          5,
+          2,
+          5
+        ],
+        "k": 2,
+        "cmp": "a lo más"
+      },
+      "esperado": {
+        "respuesta": 17
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "idea": "tabla-frecuencias"
+      },
+      "entrada": {
+        "idea": "tabla-frecuencias",
+        "tipo": "porcentaje",
+        "fs": [
+          2,
+          8,
+          4,
+          5,
+          6
+        ],
+        "k": 3
+      },
+      "esperado": {
+        "respuesta": 20
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "tabla-frecuencias"
+      },
+      "entrada": {
+        "idea": "tabla-frecuencias",
+        "tipo": "faltante",
+        "n": 160,
+        "hs": [
+          25,
+          15,
+          10
+        ]
+      },
+      "esperado": {
+        "respuesta": 80
+      }
+    },
+    {
+      "semilla": 4,
+      "opciones": {
+        "idea": "graficos"
+      },
+      "entrada": {
+        "idea": "graficos",
+        "tipo": "angulo",
+        "n": 120,
+        "f": 18
+      },
+      "esperado": {
+        "respuesta": 54
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "graficos"
+      },
+      "entrada": {
+        "idea": "graficos",
+        "tipo": "cuantos",
+        "n": 80,
+        "a": 198
+      },
+      "esperado": {
+        "respuesta": 44
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "graficos"
+      },
+      "entrada": {
+        "idea": "graficos",
+        "tipo": "total",
+        "f": 17,
+        "a": 170
+      },
+      "esperado": {
+        "respuesta": 36
+      }
+    },
+    {
+      "semilla": 4,
+      "opciones": {
+        "idea": "centrales"
+      },
+      "entrada": {
+        "idea": "centrales",
+        "tipo": "media",
+        "xs": [
+          16,
+          16,
+          35,
+          30,
+          15,
+          16,
+          21,
+          27
+        ]
+      },
+      "esperado": {
+        "respuesta": 22
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "centrales"
+      },
+      "entrada": {
+        "idea": "centrales",
+        "tipo": "mediana",
+        "xs": [
+          15,
+          10,
+          7,
+          13,
+          12
+        ]
+      },
+      "esperado": {
+        "respuesta": 12
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "centrales"
+      },
+      "entrada": {
+        "idea": "centrales",
+        "tipo": "falta",
+        "n": 4,
+        "m": 16,
+        "xs": [
+          19,
+          20,
+          10
+        ]
+      },
+      "esperado": {
+        "respuesta": 15
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "ponderada"
+      },
+      "entrada": {
+        "idea": "ponderada",
+        "tipo": "grupos",
+        "n1": 500,
+        "m1": 23,
+        "n2": 300,
+        "m2": 15
+      },
+      "esperado": {
+        "respuesta": 20
+      }
+    },
+    {
+      "semilla": 5,
+      "opciones": {
+        "idea": "ponderada"
+      },
+      "entrada": {
+        "idea": "ponderada",
+        "tipo": "viaje",
+        "a": 30,
+        "b": 45,
+        "d": 90
+      },
+      "esperado": {
+        "respuesta": 36
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "ponderada"
+      },
+      "entrada": {
+        "idea": "ponderada",
+        "tipo": "otro-grupo",
+        "n": 40,
+        "m": 15.5,
+        "n1": 30,
+        "m1": 17
+      },
+      "esperado": {
+        "respuesta": 11
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "cuartiles"
+      },
+      "entrada": {
+        "idea": "cuartiles",
+        "tipo": "cuartil",
+        "xs": [
+          34,
+          41,
+          53,
+          59,
+          36,
+          52,
+          47,
+          18,
+          37,
+          28,
+          23
+        ],
+        "k": 1
+      },
+      "esperado": {
+        "respuesta": 28
+      }
+    },
+    {
+      "semilla": 3,
+      "opciones": {
+        "idea": "cuartiles"
+      },
+      "entrada": {
+        "idea": "cuartiles",
+        "tipo": "entre-datos",
+        "xs": [
+          5,
+          13,
+          21,
+          25,
+          33,
+          37,
+          41,
+          45,
+          53
+        ],
+        "k": 1
+      },
+      "esperado": {
+        "respuesta": 17
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "idea": "cuartiles"
+      },
+      "entrada": {
+        "idea": "cuartiles",
+        "tipo": "percentil",
+        "N": 400,
+        "p": 60,
+        "mas": false
+      },
+      "esperado": {
+        "respuesta": 240
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "dispersion"
+      },
+      "entrada": {
+        "idea": "dispersion",
+        "tipo": "varianza",
+        "xs": [
+          14,
+          16,
+          17,
+          17
+        ],
+        "muestra": true
+      },
+      "esperado": {
+        "respuesta": 2
+      }
+    },
+    {
+      "semilla": 10,
+      "opciones": {
+        "idea": "dispersion"
+      },
+      "entrada": {
+        "idea": "dispersion",
+        "tipo": "cv",
+        "m": 150,
+        "sg": 60
+      },
+      "esperado": {
+        "respuesta": 40
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "dispersion"
+      },
+      "entrada": {
+        "idea": "dispersion",
+        "tipo": "transforma",
+        "s": 9,
+        "a": 4,
+        "b": 13
+      },
+      "esperado": {
+        "respuesta": 36
+      }
+    }
+  ]
+}

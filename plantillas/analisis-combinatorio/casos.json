@@ -1,0 +1,279 @@
+{
+  "plantilla": "analisis-combinatorio",
+  "tolerancia": 0,
+  "nota": "Un caso por tipo (18), con la idea de la teoría a la que sirve.",
+  "verificacion": "Tanda B2 (23 dic 2026): los 18 casos se contaron aparte desde su entrada, sin el generador ni fórmulas, listando uno por uno los resultados con itertools de Python.",
+  "casos": [
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "principios"
+      },
+      "entrada": {
+        "idea": "principios",
+        "tipo": "canasta",
+        "a": 5,
+        "b": 4,
+        "c": 4
+      },
+      "esperado": {
+        "respuesta": 80
+      }
+    },
+    {
+      "semilla": 3,
+      "opciones": {
+        "idea": "principios"
+      },
+      "entrada": {
+        "idea": "principios",
+        "tipo": "plato-bebida",
+        "a": 5,
+        "b": 6,
+        "c": 5
+      },
+      "esperado": {
+        "respuesta": 55
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "idea": "principios"
+      },
+      "entrada": {
+        "idea": "principios",
+        "tipo": "dos-lineas",
+        "a": 2,
+        "b": 4,
+        "c": 4,
+        "d": 5
+      },
+      "esperado": {
+        "respuesta": 28
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "variaciones"
+      },
+      "entrada": {
+        "idea": "variaciones",
+        "tipo": "puestos",
+        "n": 8,
+        "r": 2
+      },
+      "esperado": {
+        "respuesta": 56
+      }
+    },
+    {
+      "semilla": 3,
+      "opciones": {
+        "idea": "variaciones"
+      },
+      "entrada": {
+        "idea": "variaciones",
+        "tipo": "clave",
+        "n": 6,
+        "r": 3
+      },
+      "esperado": {
+        "respuesta": 216
+      }
+    },
+    {
+      "semilla": 8,
+      "opciones": {
+        "idea": "variaciones"
+      },
+      "entrada": {
+        "idea": "variaciones",
+        "tipo": "numeros",
+        "d": 8
+      },
+      "esperado": {
+        "respuesta": 648
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "circular"
+      },
+      "entrada": {
+        "idea": "circular",
+        "tipo": "ronda",
+        "n": 4
+      },
+      "esperado": {
+        "respuesta": 6
+      }
+    },
+    {
+      "semilla": 5,
+      "opciones": {
+        "idea": "circular"
+      },
+      "entrada": {
+        "idea": "circular",
+        "tipo": "aro",
+        "n": 7
+      },
+      "esperado": {
+        "respuesta": 360
+      }
+    },
+    {
+      "semilla": 12,
+      "opciones": {
+        "idea": "circular"
+      },
+      "entrada": {
+        "idea": "circular",
+        "tipo": "opuestos",
+        "n": 8
+      },
+      "esperado": {
+        "respuesta": 720
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "repeticion"
+      },
+      "entrada": {
+        "idea": "repeticion",
+        "tipo": "palabra",
+        "pal": "TERESA"
+      },
+      "esperado": {
+        "respuesta": 360
+      }
+    },
+    {
+      "semilla": 3,
+      "opciones": {
+        "idea": "repeticion"
+      },
+      "entrada": {
+        "idea": "repeticion",
+        "tipo": "colores",
+        "a": 2,
+        "b": 3,
+        "c": 1
+      },
+      "esperado": {
+        "respuesta": 60
+      }
+    },
+    {
+      "semilla": 4,
+      "opciones": {
+        "idea": "repeticion"
+      },
+      "entrada": {
+        "idea": "repeticion",
+        "tipo": "calles",
+        "a": 5,
+        "b": 4
+      },
+      "esperado": {
+        "respuesta": 126
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "idea": "combinaciones"
+      },
+      "entrada": {
+        "idea": "combinaciones",
+        "tipo": "grupo",
+        "n": 5,
+        "r": 2
+      },
+      "esperado": {
+        "respuesta": 10
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "combinaciones"
+      },
+      "entrada": {
+        "idea": "combinaciones",
+        "tipo": "pares",
+        "n": 6
+      },
+      "esperado": {
+        "respuesta": 15
+      }
+    },
+    {
+      "semilla": 3,
+      "opciones": {
+        "idea": "combinaciones"
+      },
+      "entrada": {
+        "idea": "combinaciones",
+        "tipo": "mixto",
+        "m": 5,
+        "p": 3,
+        "k": 6,
+        "q": 2
+      },
+      "esperado": {
+        "respuesta": 150
+      }
+    },
+    {
+      "semilla": 3,
+      "opciones": {
+        "idea": "restricciones"
+      },
+      "entrada": {
+        "idea": "restricciones",
+        "tipo": "juntos",
+        "n": 6,
+        "k": 2
+      },
+      "esperado": {
+        "respuesta": 240
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "restricciones"
+      },
+      "entrada": {
+        "idea": "restricciones",
+        "tipo": "separados",
+        "n": 4
+      },
+      "esperado": {
+        "respuesta": 12
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "idea": "restricciones"
+      },
+      "entrada": {
+        "idea": "restricciones",
+        "tipo": "al-menos",
+        "m": 5,
+        "k": 2,
+        "p": 3
+      },
+      "esperado": {
+        "respuesta": 25
+      }
+    }
+  ]
+}

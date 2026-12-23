@@ -129,6 +129,12 @@ const V = {
       'OE-la-luz-siempre-va-a-c': `${v(e.nadaCambia.v)}|${l(e.nadaCambia.lambdaNm)}|${colorF(e.nadaCambia.f)}` } };
   },
 
+  // fm-01 (tanda B2, Física moderna): la dilatación del tiempo, calculada aquí.
+  'fm-01': d => {
+    const g = 1 / Math.sqrt(1 - d.b * d.b);
+    return { correcta: g * d.t0, errores: { 'RE-INVERSO': d.t0 / g, 'RE-CUADRADO': g * g * d.t0, 'RE-OPINION': d.t0 } };
+  },
+
   // fis-16 a fis-22: escenas de mecánica, ondas y calor que no tenían ítems (en "reserva": las formas tienen un tope de 10).
   'fis-16': d => {
     // Nudo con dos cuerdas (a1 la de la izquierda, a2 la de la derecha, con el techo): la más tensa sale del motor.
@@ -1795,6 +1801,19 @@ const V = {
     const I = [(d.a * A[0] + d.b * B[0] + d.c * C[0]) / P, (d.a * A[1] + d.b * B[1] + d.c * C[1]) / P], r = I[1];
     const ox = d.a / 2, oy = (x * x + y * y - d.a * x) / (2 * y), R = Math.hypot(ox, oy);
     return { correcta: r, errores: { 'T-SEM': S / P, 'ARL-CIRCUNRADIO': R, 'ARL-RADIO-INVERTIDO': (P / 2) / S } };
+  },
+  // qui-32 y qui-33 (23 dic, tanda B2: «Funciones orgánicas»; reserva: las formas ya tienen 10 pares). Se resuelven con el
+  // lector de fórmulas de las pruebas de la práctica (valencias y vecinos), no con el motor que arma sus casos.
+  'qui-32': d => {
+    const L = require('../../plantillas/funciones-organicas-practica/lector-prueba.js');
+    const x = L.leer(d.x), ver = s => { const m = L.leer(s); L.valencias(m); return { m, iso: L.fm(m) === L.fm(x), fam: L.familia(m) }; };
+    const c = d.cands.map(s => Object.assign({ s }, ver(s)));
+    return { correcta: c.find(k => k.iso && k.fam !== L.familia(x)).s, errores: { 'QM-ISO-POSICION': c.find(k => k.iso && k.fam === L.familia(x)).s, FO3: c.find(k => !k.iso).s } };
+  },
+  'qui-33': d => {
+    const L = require('../../plantillas/funciones-organicas-practica/lector-prueba.js');
+    const c = d.cands.map(s => { const m = L.leer(s); L.valencias(m); const g = L.grupos(m); return { s, g }; });
+    return { correcta: c.find(k => k.g.amida).s, errores: { 'QM-N-AMINA': c.find(k => k.g.amina).s, 'QM-N-NITRILO': c.find(k => k.g.nitrilo).s } };
   },
 };
 

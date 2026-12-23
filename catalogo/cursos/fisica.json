@@ -411,7 +411,7 @@
       "potencial_visual": "medio",
       "grado": 5,
       "requiere": ["fisica.ondas-electromagneticas", "fisica.trabajo-y-energia"],
-      "plantillas": ["fisica-moderna", "relatividad"],
+      "plantillas": ["fisica-moderna", "relatividad", "fisica-moderna-practica"],
       "investigacion": "docs/investigacion/electromagnetismo-moderna-ideas-erroneas.md"
     }
   ]

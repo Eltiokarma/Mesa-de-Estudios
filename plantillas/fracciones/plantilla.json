@@ -9,6 +9,7 @@
   ],
   "estado": "borrador",
   "rehacer": [
+    "aritmetica.estadistica",
     "aritmetica.mcd-y-mcm",
     "aritmetica.numeros-racionales"
   ],

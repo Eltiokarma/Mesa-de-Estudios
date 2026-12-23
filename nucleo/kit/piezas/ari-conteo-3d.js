@@ -98,7 +98,7 @@
       caja([o.en[0], o.en[1] + 0.78, o.en[2]], [0.4, 0.34, 0.12], ROPA[o.p], 'kit-conjunto'); caja([o.en[0], o.en[1] + 0.4, o.en[2]], [0.28, 0.4, 0.1], PANTALON[o.q]);
       caja([o.en[0], o.en[1] + 0.08, o.en[2]], [0.3, 0.1, 0.24], ZAPATO[o.z]);
     }
-    if (d.foco) cosas.push([1e3, `<polygon points="${silueta([d.foco[0], d.foco[1] + 0.55, d.foco[2]], [0.58, 1.08, 0.5])}" fill="none" stroke="${col('c-d')}" stroke-width="3"/>`]);
+    if (d.foco) cosas.push([1e3, `<polygon points="${silueta([d.foco[0], d.foco[1] + 0.55, d.foco[2]], [0.58, 1.08, 0.5])}" fill="none" stroke="${col('c-f')}" stroke-width="3"/>`]);
     lista(d.anillos).forEach((a, j) => {
       caja([a.x, 0, 0], [W_ANILLO, 0.95, 0.9], j % 2 ? OBJ.anilloB : OBJ.anilloA, 'kit-anillo');
       puntos(a.cara).forEach(([px, py]) => { const c = p2([a.x + px * 0.14, py * 0.14, 0.47]); cosas.push([1e3, `<circle cx="${n1(c[0])}" cy="${n1(c[1])}" r="3" fill="currentColor"/>`]); });
@@ -224,8 +224,8 @@
         const g = new T.Group(); g.position.set(mx * k, 0, mz * k); g.rotation.y = -0.25;
         const mp = malla(po), mq = malla(pa), mz2 = malla(za); g.add(malla(cu)); g.add(mp); g.add(mq); g.add(mz2); base.add(g);
         g.userData.dice = true; tocables.push(g); vivos.maniqui = g; vivos.ropa = [mp, mq, mz2];
-        // El marco verde que recorre el ropero: se ve a través de la ropa de adelante.
-        const f = nuevo(), a = [0.29, 0.54, 0.26], b = 0.03, vd = color('c-d');
+        // El marco violeta que recorre el ropero: se ve a través de la ropa de adelante.
+        const f = nuevo(), a = [0.29, 0.54, 0.26], b = 0.03, vd = color('c-f');
         for (const s of [-1, 1]) for (const u of [-1, 1]) {
           f.caja([0, 0.55 + s * a[1], u * a[2]], [a[0] * 2 + b, b, b], vd); f.caja([s * a[0], 0.55, u * a[2]], [b, a[1] * 2 + b, b], vd); f.caja([s * a[0], 0.55 + u * a[1], 0], [b, b, a[2] * 2 + b], vd);
         }
@@ -247,8 +247,8 @@
         for (const y of [-0.95, 1.8]) fijo.caja([0, y, -1.1], [4.4, 0.24, 0.07], O.puertaOsc);
         fijo.caja([0, 0.42, -1.1], [4.5, 0.22, 0.06], O.puertaOsc, [0, 0, 0.5]);
         fijo.cil([1.9, 0.42, -1.16], 0.13, 0.13, 0.08, O.laton, 18, [Math.PI / 2, 0, 0]); fijo.bola([1.9, 0.42, -1.26], 0.1, O.laton, null, 12);
-        // La ventana de lectura, en verde: la clave es lo que queda dentro.
-        const ap = R_ANILLO * Math.cos(Math.PI / d.n), an = d.r * 0.62 + 0.06, vd = color('c-d'), z = ap + 0.1;
+        // La ventana de lectura, en violeta: la clave es lo que queda dentro.
+        const ap = R_ANILLO * Math.cos(Math.PI / d.n), an = d.r * 0.62 + 0.06, vd = color('c-f'), z = ap + 0.1;
         for (const s of [-1, 1]) { fijo.caja([0, s * 0.33, z], [an, 0.045, 0.045], vd); fijo.caja([s * an / 2, 0, z], [0.045, 0.7, 0.045], vd); }
         const u = Math.min(0.13, ap * Math.tan(Math.PI / d.n) * 0.45);
         d.anillos.forEach((a, j) => {

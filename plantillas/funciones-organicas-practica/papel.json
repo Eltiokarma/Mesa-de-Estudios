@@ -1,0 +1,87 @@
+{
+  "titulo": "Funciones orgánicas: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Esta es la fórmula de un compuesto: HO–C₆H₄–CH₂–CH₂–CH₃. ¿A qué familia pertenece? Datos: Alcohol: OH en un carbono de enlaces simples. Fenol: OH en anillo aromático. Éter: C–O–C. C₆H₅– es un anillo de benceno. C₆H₁₁– es un anillo de seis carbonos con solo enlaces simples. Alternativas: A) Alcohol y fenol a la vez   B) Alcohol   C) Éter   D) Alcohol y éter a la vez   E) Fenol",
+      "respuesta": "E) Fenol",
+      "pasos": [
+        "El OH está unido directamente a un carbono del anillo aromático.",
+        "HO–C₆H₄–CH₂–CH₂–CH₃ → fenol"
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Un compuesto tiene la fórmula H–CHO. ¿A qué familia pertenece? Datos: Aldehído: el carbono del C=O lleva H. Cetona: ese carbono está entre dos carbonos. CHO: carbono con H y doble enlace al O. CO: carbono con doble enlace al O. Alternativas: A) Éter   B) Cetona   C) Alcohol   D) Aldehído",
+      "respuesta": "D) Aldehído",
+      "pasos": [
+        "El carbono del C=O lleva un H: está al final de la cadena.",
+        "H–CHO → aldehído"
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Una etiqueta de laboratorio muestra C₆H₅–COOH. ¿A qué familia pertenece ese compuesto? Datos: En un ácido carboxílico, el C=O lleva un OH (COOH). En un éster, lleva un O unido a otro carbono. Aldehído: el carbono del C=O lleva H. Cetona: ese carbono está entre dos carbonos. Alternativas: A) Éster   B) Cetona   C) Ácido carboxílico   D) Alcohol   E) Éter",
+      "respuesta": "C) Ácido carboxílico",
+      "pasos": [
+        "El carbono del C=O lleva un OH: grupo COOH.",
+        "C₆H₅–COOH → ácido carboxílico"
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Una amina tiene la fórmula CH₃–C(CH₃)(NH₂)–CH₃. ¿De qué clase es? Datos: Clase: primaria, secundaria o terciaria, según el N esté unido a uno, dos o tres carbonos. Cada C forma cuatro enlaces; cada O, dos; cada N, tres; cada H, uno. Alternativas: A) No es una amina: es una amida   B) No es una amina: es un nitrilo   C) Amina terciaria   D) Amina secundaria   E) Amina primaria",
+      "respuesta": "E) Amina primaria",
+      "pasos": [
+        "El N está unido a un carbono, así que es primaria.",
+        "Resultado: amina primaria"
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "El ácido butanoico reacciona con metanol en medio ácido y se forma un éster. ¿Cómo se llama el éster? Datos: Éster: primera palabra, del ácido, con ‑ato; segunda, «de» y el alcohol con ‑ilo. met 1, et 2, prop 3, but 4, pent 5, hex 6, hept 7, oct 8, non 9 carbonos. Alternativas: A) butanoico de metilo   B) butanoato de metilo   C) metanoato de butilo   D) pentanoato de metilo",
+      "respuesta": "B) butanoato de metilo",
+      "pasos": [
+        "El ácido da «butanoato» y el alcohol, «de metilo». Además sale agua.",
+        "Resultado: butanoato de metilo + H₂O"
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Este compuesto es CH₃–CH(NH₂)–CH₃. ¿Cuál es su nombre IUPAC? Datos: met 1, et 2, prop 3, but 4, pent 5, hex 6, hept 7, oct 8, non 9 carbonos. Sufijos: ‑ol alcohol, ‑al aldehído, ‑ona cetona, ‑oico ácido, ‑amina, ‑amida, ‑nitrilo. El número va antes del sufijo, como en but-2-eno; se omite si solo cabe una posición. Alternativas: A) propan-2-amina   B) propanal   C) ácido propanoico   D) propanamida   E) propan-1-amina",
+      "respuesta": "A) propan-2-amina",
+      "pasos": [
+        "Es una amina de 3 carbonos, contando el del grupo.",
+        "CH₃–CH(NH₂)–CH₃ → propan-2-amina"
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Se trata de pentan-2-ona. ¿Cuál es su fórmula molecular? Datos: met 1, et 2, prop 3, but 4, pent 5, hex 6, hept 7, oct 8, non 9 carbonos. Aldehído: termina en ‑al. Cetona: termina en ‑ona, con el número del carbono del C=O. Cada C forma cuatro enlaces; cada O, dos; cada N, tres; cada H, uno. Alternativas: A) C₄H₈O   B) C₅H₁₀O   C) C₅H₈O   D) C₆H₁₂O   E) C₅H₁₀O₂",
+      "respuesta": "B) C₅H₁₀O",
+      "pasos": [
+        "Son 5 carbonos; con solo enlaces simples llevarían 12 H y el C=O quita 2.",
+        "2 · 5 + 2 − 2 = 10   →   C₅H₁₀O"
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Nombra este alcohol ramificado: CH₃–C(CH₃)(OH)–CH₂–CH₂–CH₃. ¿Cuál es su nombre IUPAC? Datos: met 1, et 2, prop 3, but 4, pent 5, hex 6, hept 7, oct 8, non 9 carbonos. La cadena principal lleva el grupo; se numera para darle el número menor. Sufijo de alcohol: ‑ol. Ramas: CH₃ es metil y CH₂–CH₃ es etil. Llevan el número del carbono donde cuelgan. Alternativas: A) hexan-2-ol   B) 4-metilpentan-4-ol   C) 2-metilpentan-2-ol   D) 2-metilpentan-1-ol",
+      "respuesta": "C) 2-metilpentan-2-ol",
+      "pasos": [
+        "La cadena principal es la más larga que lleva el OH; el OH recibe el número menor y la rama, el suyo.",
+        "Resultado: 2-metilpentan-2-ol"
+      ]
+    }
+  ]
+}

@@ -2612,6 +2612,18 @@
     "MG-periodo-sin-2pi": {
      "respaldo": "hipotesis",
      "describe": "Divide la masa entre la carga y el campo y olvida el 2π del período"
+    },
+    "RE-INVERSO": {
+     "respaldo": "hipotesis",
+     "describe": "Divide entre γ un tiempo que se alarga, o multiplica una longitud que se acorta"
+    },
+    "RE-CUADRADO": {
+     "respaldo": "hipotesis",
+     "describe": "Multiplica o divide dos veces por γ"
+    },
+    "RE-OPINION": {
+     "respaldo": "hipotesis",
+     "describe": "Cree que el reloj en movimiento marca lo mismo para quien lo ve pasar"
     }
    },
    "pares": [
@@ -3987,6 +3999,22 @@
    "version": "1.2.0",
    "minutos": 16,
    "errores": {
+    "QM-ISO-POSICION": {
+     "respaldo": "hipotesis",
+     "describe": "Toma un isómero de posición como si fuera de función"
+    },
+    "FO3": {
+     "respaldo": "documentado",
+     "describe": "Cree que basta un número parecido de átomos o un grupo distinto para ser isómeros de función"
+    },
+    "QM-N-AMINA": {
+     "respaldo": "hipotesis",
+     "describe": "Llama amina a todo compuesto con NH₂ sin mirar el carbono vecino"
+    },
+    "QM-N-NITRILO": {
+     "respaldo": "hipotesis",
+     "describe": "Confunde el triple enlace del nitrilo con el grupo amida"
+    },
     "QM-MEQ-SIN-FACTOR": {
      "respaldo": "hipotesis",
      "describe": "Olvida multiplicar por la carga del ion o por cuántos iones trae cada unidad de la sal"

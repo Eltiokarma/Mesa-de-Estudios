@@ -817,6 +817,9 @@ input[type=file]{font:inherit;max-width:100%}
 @media (max-width:600px){
   .te-chip:not(.on){padding:6px;gap:0}
   .te-chip:not(.on)>span:not(.te-num):not(.lector){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* Con cuatro ideas faltaban unos px y la «1» quedaba cortada: la actual cede ese ancho y entran todas (23 dic). */
+  .te-ideas:not(:has(>:nth-child(5))){gap:5px;align-items:center}
+  .te-ideas:not(:has(>:nth-child(5)))>.te-chip.on{flex-shrink:1;min-width:min-content;padding-right:9px}
 }
 .te-ideas::-webkit-scrollbar{display:none}
 .te-chip{position:relative;flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;min-height:44px;max-width:220px;padding:6px 14px 6px 6px;border:2px solid var(--line);border-radius:999px;background:var(--card);text-decoration:none;font-size:14px;font-weight:600;line-height:1.2}
@@ -916,11 +919,15 @@ input[type=file]{font:inherit;max-width:100%}
 /* Raíz (18 nov, auditoría de Exponentes y radicales A1): el signo es un trazo SVG que se estira al alto de lo de adentro
    (una fracción, otra raíz), y su raya sigue en el borde de arriba de .ec-bajo. El índice va chico (0,62 del texto), con
    su base a media altura del signo y metido sobre el gancho: «ⁿ√a» y no «n √a». */
-.ec-raiz{display:inline-flex;align-items:stretch;white-space:nowrap;vertical-align:middle}
+/* La raíz se apoya en la línea base de lo de adentro (23 dic): con «middle», lo que seguía quedaba unos 4 px arriba y el
+   «+ a» de «√(a² − 12a + 36) + a» parecía exponente. La base la da .ec-bajo; sin eso la daría el índice. */
+.ec-raiz{display:inline-flex;align-items:stretch;white-space:nowrap;vertical-align:baseline}
 .ec-rad{flex:none;position:relative;width:.62em;margin-right:-1px}
 .ec-rad svg{position:absolute;left:0;top:1px;width:100%;height:calc(100% - 1px);overflow:visible}
 .ec-rad path{fill:none;stroke:currentColor;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round}
-.ec-bajo{display:inline-block;border-top:2px solid currentColor;padding:4px 2px 0;line-height:1.25}
+.ec-bajo{align-self:baseline;display:inline-block;border-top:2px solid currentColor;padding:4px 2px 0;line-height:1.25}
+/* En 1/√2 la raya de la raíz se pegaba a la de la fracción. */
+.ec-den .ec-raiz{margin-top:3px}
 .ec-ind{display:grid;grid-template-rows:1fr 1fr;font-size:.62em;line-height:1;margin-right:-.42em;position:relative;z-index:1}
 .ec-ind-n{grid-row:1;align-self:end;padding:0 .08em .12em 0}
 .ec-ind .ec-v{padding:0 1px}

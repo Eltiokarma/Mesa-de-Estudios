@@ -295,7 +295,7 @@
       "potencial_visual": "alto",
       "grado": 5,
       "requiere": ["geometria.relaciones-metricas", "algebra.ecuaciones-lineales-y-cuadraticas"],
-      "plantillas": ["geometria-analitica", "conicas", "geo-analitica"],
+      "plantillas": ["geometria-analitica-practica", "geometria-analitica", "conicas", "geo-analitica"],
       "investigacion": null
     },
     {

@@ -1,0 +1,187 @@
+{
+  "plantilla": "geometria-analitica-practica",
+  "nota": "Un caso por tipo (18 tipos, seis ideas). entrada: la idea y el tipo que da generar(semilla, { idea }); esperado.texto: el texto de la alternativa que cumple.",
+  "verificacion": "Camino aparte (23 dic 2026; la función «esperado» de generador.test.js): tantea valores y compara distancias en vez de despejar, y elige la única alternativa que coincide; no mira cuál marca el generador.",
+  "casos": [
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "distancia-y-division",
+        "tipo": "tramo"
+      },
+      "esperado": {
+        "texto": "10 m"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "distancia-y-division",
+        "tipo": "fraccion"
+      },
+      "esperado": {
+        "texto": "(2; 2)"
+      }
+    },
+    {
+      "semilla": 3,
+      "entrada": {
+        "idea": "distancia-y-division",
+        "tipo": "coordenada"
+      },
+      "esperado": {
+        "texto": "3"
+      }
+    },
+    {
+      "semilla": 11,
+      "entrada": {
+        "idea": "pendiente-y-recta",
+        "tipo": "pendiente"
+      },
+      "esperado": {
+        "texto": "−4"
+      }
+    },
+    {
+      "semilla": 15,
+      "entrada": {
+        "idea": "pendiente-y-recta",
+        "tipo": "alineados"
+      },
+      "esperado": {
+        "texto": "10"
+      }
+    },
+    {
+      "semilla": 26,
+      "entrada": {
+        "idea": "pendiente-y-recta",
+        "tipo": "triangulo-ejes"
+      },
+      "esperado": {
+        "texto": "18"
+      }
+    },
+    {
+      "semilla": 30,
+      "entrada": {
+        "idea": "distancia-punto-recta",
+        "tipo": "a-recta"
+      },
+      "esperado": {
+        "texto": "5 m"
+      }
+    },
+    {
+      "semilla": 33,
+      "entrada": {
+        "idea": "distancia-punto-recta",
+        "tipo": "paralelas"
+      },
+      "esperado": {
+        "texto": "6 m"
+      }
+    },
+    {
+      "semilla": 37,
+      "entrada": {
+        "idea": "distancia-punto-recta",
+        "tipo": "area"
+      },
+      "esperado": {
+        "texto": "7"
+      }
+    },
+    {
+      "semilla": 38,
+      "entrada": {
+        "idea": "circunferencia",
+        "tipo": "leer"
+      },
+      "esperado": {
+        "texto": "(3; 2) y 7"
+      }
+    },
+    {
+      "semilla": 41,
+      "entrada": {
+        "idea": "circunferencia",
+        "tipo": "radio-general"
+      },
+      "esperado": {
+        "texto": "4"
+      }
+    },
+    {
+      "semilla": 42,
+      "entrada": {
+        "idea": "circunferencia",
+        "tipo": "tangente"
+      },
+      "esperado": {
+        "texto": "8"
+      }
+    },
+    {
+      "semilla": 45,
+      "entrada": {
+        "idea": "parabola",
+        "tipo": "foco-directriz"
+      },
+      "esperado": {
+        "texto": "5"
+      }
+    },
+    {
+      "semilla": 46,
+      "entrada": {
+        "idea": "parabola",
+        "tipo": "directriz"
+      },
+      "esperado": {
+        "texto": "y = −3"
+      }
+    },
+    {
+      "semilla": 47,
+      "entrada": {
+        "idea": "parabola",
+        "tipo": "hondo"
+      },
+      "esperado": {
+        "texto": "2,25 m"
+      }
+    },
+    {
+      "semilla": 48,
+      "entrada": {
+        "idea": "elipse",
+        "tipo": "suma"
+      },
+      "esperado": {
+        "texto": "16"
+      }
+    },
+    {
+      "semilla": 51,
+      "entrada": {
+        "idea": "elipse",
+        "tipo": "focal"
+      },
+      "esperado": {
+        "texto": "24 m"
+      }
+    },
+    {
+      "semilla": 55,
+      "entrada": {
+        "idea": "elipse",
+        "tipo": "ecuacion"
+      },
+      "esperado": {
+        "texto": "x²/289 + y²/64 = 1"
+      }
+    }
+  ]
+}
