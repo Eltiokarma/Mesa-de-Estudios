@@ -698,8 +698,9 @@
     },
     regla: {
       texto: 'Decide la parte más grande de la molécula. Con muchos carbonos y pocos OH, la vitamina se disuelve en grasa: A, D, E y K. Con varios grupos polares, en agua: la C y las del grupo B. Las vitaminas no son fuente de energía; lo son los carbohidratos, las proteínas y las grasas.',
-      ecuacion: ['energía = ', { llave: [`${E.ch} kJ/g`], nota: 'carbohidratos' }, '  +  ', { llave: [`${E.pr} kJ/g`], nota: 'proteínas' }, '  +  ', { llave: [`${E.gr} kJ/g`], nota: 'grasas' }],
-      condicion: 'los carbonos por cada OH son muy distintos entre las moléculas que comparas; si se parecen, la cuenta no alcanza para decidir. En la energía, cada valor se multiplica por los gramos de su nutriente. Son valores promedio, los que se usan en las etiquetas.',
+      // Segunda auditoría (23 dic): la ecuación sumaba los tres valores por gramo (17 + 17 + 37), que no es la energía de nada.
+      ecuacion: ['energía = ', { llave: [`${E.ch} · g`], nota: 'carbohidratos' }, '  +  ', { llave: [`${E.pr} · g`], nota: 'proteínas' }, '  +  ', { llave: [`${E.gr} · g`], nota: 'grasas' }, ' kJ'],
+      condicion: 'los carbonos por cada OH son muy distintos entre las moléculas que comparas; si se parecen, la cuenta no alcanza para decidir. En la energía, g son los gramos de cada nutriente. Son valores promedio, los de las etiquetas.',
       voz: 'Compara las dos partes: carbonos y grupos polares.',
     },
     mundo: {
@@ -1036,7 +1037,7 @@
     unidad: 'quimica.biomoleculas-y-productos-naturales',
     version: '0.3.0',
     estado: 'completa',
-    letras: { n: 'número de unidades en una cadena: azúcares o aminoácidos', M: 'masa molecular, en u', 'λ': 'longitud de onda de la luz que se absorbe, en nm', C: 'átomo de carbono', H: 'átomo de hidrógeno', O: 'átomo de oxígeno', N: 'átomo de nitrógeno' },
+    letras: { n: 'número de unidades en una cadena: azúcares o aminoácidos', M: 'masa molecular, en u', L: 'largo de la molécula en la maqueta, en nm', 'λ': 'longitud de onda de la luz que se absorbe, en nm', C: 'átomo de carbono', H: 'átomo de hidrógeno', O: 'átomo de oxígeno', N: 'átomo de nitrógeno' },
     requiere: ['/plantillas/biomoleculas-practica/motor.js', '/nucleo/kit/piezas/quim-molecula.js', '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/biomoleculas3d.js', '/nucleo/kit/piezas/quim-biomoleculas-3d.js'],
     historia: {
       texto: 'Saber que una proteína está hecha de aminoácidos no dice en qué orden van. Desde 1943, Frederick Sanger cortó la insulina con reacciones controladas, separó los trozos y los identificó, hasta reconstruir su secuencia; lo contó en su conferencia Nobel de 1958. Romper enlaces, cambiar el plegado y medir una función resultaron ser preguntas distintas.',
@@ -1104,7 +1105,7 @@
         ],
         dibujo: val => polimero(val).dib,
         // La masa del momento: los bloques menos el agua que ya salió; con la molécula armada, la del polímero.
-        lectura: val => { const c = polimero(val); return [`${f(val.t, 1)} s · ${c.n} ${c.nombre} · ${c.u} de ${pl(c.uniones, 'unión', 'uniones')} · `, MV, ` = ${f(c.masaAhora)} u`]; },
+        lectura: val => { const c = polimero(val); return [`${f(val.t, 1)} s · ${c.n} ${c.n === 1 ? c.nombre.replace(/s$/, '') : c.nombre} · ${c.u} de ${pl(c.uniones, 'unión', 'uniones')} · `, MV, ` = ${f(c.masaAhora)} u`]; },
         // Se agarra el último bloque: en la cadena, más a la derecha es más largo; en el anillo, más lejos del centro
         // es un anillo más grande. Responden las uniones, las aguas y la masa.
         arrastres: [{ id: 'ultimo', etiqueta: 'último bloque: arrástralo para alargar', color: 'c-i',
@@ -1190,7 +1191,7 @@
       'alimento-3d': ['unir-azucares', 'grasas-trigliceridos', 'peptidos-plegado'],
       'polimero': ['unir-azucares', 'peptidos-plegado'],
       'grasa-mixta': ['grasas-trigliceridos'],
-      'dobles-y-color': [],
+      'dobles-y-color': ['productos-naturales'],
     },
     ideas: [azucares, lipidos, proteinas, vitaminas, naturales],
   };

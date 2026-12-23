@@ -172,3 +172,13 @@ test('quinina de «En el mundo»: valencias y posiciones de los sustituyentes', 
   const dist = desde => { const q = [[desde, 0]], v = { [desde]: 0 }; while (q.length) { const [x, k] = q.shift(); for (const y of vec[x]) if (v[y] === undefined && d.atomos.find(a => a.id === y).t !== '…') { v[y] = k + 1; q.push([y, k + 1]); } } return v; };
   assert.deepEqual(sust.map(s => dist(N)[s]).sort(), [3, 4]);
 });
+// Segunda auditoría (23 dic).
+test('regla de las vitaminas: la energía multiplica cada valor por sus gramos', () => {
+  const e = plano(idea(VI).regla.ecuacion); assert.match(e, /17 · g.*17 · g.*37 · g.*kJ$/); assert.doesNotMatch(e, /kJ\/g/);
+});
+test('laboratorio: la mesa de los dobles practica la idea 5, una unidad va en singular y L está en las letras', () => {
+  assert.deepEqual(U.laboratorioIdeas['dobles-y-color'], [NA]);
+  const m = U.laboratorio.find(x => x.id === 'polimero');
+  assert.match(plano(m.lectura({ b: 'glc', n: 1, t: 0, anillo: false, c: 'abierta', f: 'abierta' })), /· 1 glucosa ·/);
+  assert.ok(U.letras.L);
+});
