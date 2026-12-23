@@ -23,6 +23,7 @@ const ORDEN_AREAS = ['ciencias', 'matematica', 'razonamiento', 'letras'];
 // suelta de module.children (si no, cada recarga dejaba 152 módulos vivos y Node se quedaba sin memoria).
 const teoriaLeida = new Map();
 const Glosario = require('../nucleo/glosario.js');
+const Avance = require('../nucleo/avance.js');
 function leerTeoria(u) {
   const [curso, slug] = u.id.split('.');
   const rel = `contenido/teoria/${curso}/${slug}.js`;
@@ -37,7 +38,9 @@ function leerTeoria(u) {
   // Del archivo solo se guarda lo que necesitan el catálogo y el glosario (no el módulo entero).
   // titulos (18 nov): id → título de cada idea, para que Ejercicios ofrezca practicar idea por idea.
   const x = { t, r: { teoria: { archivo: `/${rel}`, requiere: def.requiere || [], ideas: (def.ideas || []).length,
-    titulos: Object.fromEntries((def.ideas || []).map(i => [i.id, i.titulo])) } },
+    titulos: Object.fromEntries((def.ideas || []).map(i => [i.id, i.titulo])),
+    // lab (23 dic): mesas de hoy y controles de cada juego, para que «Tu colección» sepa si un caso guardado aún tiene mesa.
+    lab: Avance.labDeUnidad(def) } },
     glosario: def.glosario || [], glosarioSin: def.glosarioSin, texto: Glosario.texto(def) };
   teoriaLeida.set(abs, x);
   return x;
