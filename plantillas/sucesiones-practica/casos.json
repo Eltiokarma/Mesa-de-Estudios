@@ -1,0 +1,187 @@
+{
+  "plantilla": "sucesiones-practica",
+  "nota": "Un caso por tipo (18 tipos, seis ideas). entrada: la idea y el tipo que da generar(semilla, { idea }); esperado.texto: el texto de la alternativa que cumple.",
+  "verificacion": "Cada caso es de una semilla menor que 400 con su idea, y generador.test.js («una sola alternativa cumple, rehecha aparte») rehace esas 400 semillas por idea con su camino propio: los términos se generan uno por uno, las sumas se hacen término a término con fracciones exactas, los límites se miden con n enorme y las series sumando cientos de términos; no mira cuál marca el generador. Revisado el 23 dic 2026.",
+  "casos": [
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "progresiones",
+        "tipo": "pa-termino"
+      },
+      "esperado": {
+        "texto": "−48"
+      }
+    },
+    {
+      "semilla": 3,
+      "entrada": {
+        "idea": "progresiones",
+        "tipo": "pg-termino"
+      },
+      "esperado": {
+        "texto": "−256"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "progresiones",
+        "tipo": "dos-terminos"
+      },
+      "esperado": {
+        "texto": "−39"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "suma-parcial",
+        "tipo": "sn-termino"
+      },
+      "esperado": {
+        "texto": "28"
+      }
+    },
+    {
+      "semilla": 3,
+      "entrada": {
+        "idea": "suma-parcial",
+        "tipo": "suma-pa"
+      },
+      "esperado": {
+        "texto": "1225"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "suma-parcial",
+        "tipo": "tramo"
+      },
+      "esperado": {
+        "texto": "240"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "telescopica",
+        "tipo": "tel-uno"
+      },
+      "esperado": {
+        "texto": "10/11"
+      }
+    },
+    {
+      "semilla": 3,
+      "entrada": {
+        "idea": "telescopica",
+        "tipo": "tel-salto"
+      },
+      "esperado": {
+        "texto": "6/25"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "telescopica",
+        "tipo": "tel-dos"
+      },
+      "esperado": {
+        "texto": "175/132"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "limite",
+        "tipo": "lim-cociente"
+      },
+      "esperado": {
+        "texto": "3/5"
+      }
+    },
+    {
+      "semilla": 3,
+      "entrada": {
+        "idea": "limite",
+        "tipo": "lim-grados"
+      },
+      "esperado": {
+        "texto": "no tiene límite"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "limite",
+        "tipo": "lim-potencias"
+      },
+      "esperado": {
+        "texto": "2/5"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "recurrencia",
+        "tipo": "rec-terminos"
+      },
+      "esperado": {
+        "texto": "−283"
+      }
+    },
+    {
+      "semilla": 3,
+      "entrada": {
+        "idea": "recurrencia",
+        "tipo": "rec-fijo"
+      },
+      "esperado": {
+        "texto": "4"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "recurrencia",
+        "tipo": "rec-fibo"
+      },
+      "esperado": {
+        "texto": "37"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "serie-geometrica",
+        "tipo": "serie-suma"
+      },
+      "esperado": {
+        "texto": "5"
+      }
+    },
+    {
+      "semilla": 3,
+      "entrada": {
+        "idea": "serie-geometrica",
+        "tipo": "serie-cola"
+      },
+      "esperado": {
+        "texto": "1/20"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "serie-geometrica",
+        "tipo": "serie-razon"
+      },
+      "esperado": {
+        "texto": "2/3"
+      }
+    }
+  ]
+}

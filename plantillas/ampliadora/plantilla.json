@@ -11,7 +11,7 @@
     "razonamiento-matematico.transformaciones-de-figuras"
   ],
   "estado": "borrador",
-  "rehacer": ["geometria.proporcionalidad-y-semejanza", "geometria.areas-poligonales", "geometria.longitud-y-areas-circulares"],
+  "rehacer": ["geometria.proporcionalidad-y-semejanza", "geometria.areas-poligonales", "geometria.longitud-y-areas-circulares", "geometria.prisma-y-piramide", "geometria.solidos-de-revolucion"],
   "version": "0.1.0",
   "escena": "index.html",
   "motor": "motor.js",

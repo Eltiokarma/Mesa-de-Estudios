@@ -36,6 +36,8 @@ const MESAS = {
   'trigonometria.triangulos-oblicuangulos': { 'cosenos-libre': { A: rango(10, 150, 5), b: rango(2, 8, 0.5), c: rango(2, 8, 0.5) } },
 };
 const OTRAS = ['aritmetica.estadistica', 'algebra.exponenciales-y-logaritmos', 'aritmetica.analisis-combinatorio', 'geometria.geometria-analitica', 'quimica.ambiente-y-quimica-aplicada'];   // juegos-cambiados.test.js
+const E19 = ['fisica.optica-geometrica', 'geometria.prisma-y-piramide', 'fisica.induccion-electromagnetica', 'geometria.solidos-de-revolucion'];   // juegos-cambiados-e19.test.js
+const E19B = ['razonamiento-verbal.textos-filosoficos-y-cientificos', 'razonamiento-verbal.lectura-en-ingles', 'algebra.sucesiones-y-series'];   // juegos-cambiados-e19b.test.js
 const combinar = o => Object.entries(o).reduce((l, [k, vs]) => l.flatMap(x => vs.map(v => Object.assign({}, x, { [k]: v }))), [{}]);
 const unidad = u => require(`../contenido/teoria/${u.replace('.', '/')}.js`);
 const plano = x => (typeof x === 'string' ? x : Array.isArray(x) ? x.map(plano).join('') : x && typeof x === 'object' ? plano(x.t !== undefined ? x.t : Object.values(x)) : x === undefined || x === null ? '' : String(x));
@@ -49,7 +51,7 @@ const enControles = (ctr, v, donde) => {
 const migrado = (u, mesa, valores) => { const est = { coleccion: [{ id: 'x', unidad: u, mesa, nombre: 'mío', valores: Object.assign({}, valores) }] }; A.migrar(est); return est; };
 
 test('las reglas son las de la etapa 18 más las de antes, una por idea de VIEJOS', () => {
-  assert.deepEqual(Object.keys(A.JUEGOS_CAMBIADOS).sort(), OTRAS.concat(Object.keys(VIEJOS)).sort());
+  assert.deepEqual(Object.keys(A.JUEGOS_CAMBIADOS).sort(), OTRAS.concat(Object.keys(VIEJOS), E19, E19B).sort());
   for (const [u, ideas] of Object.entries(VIEJOS)) {
     assert.deepEqual(Object.keys(A.JUEGOS_CAMBIADOS[u]).sort(), Object.keys(ideas).concat(Object.keys(MESAS[u] || {})).sort(), u);
     for (const id of Object.keys(ideas)) assert.ok(unidad(u).ideas.find(i => i.id === id).juega, `${u}/${id}: la idea sigue con su juego`);

@@ -1,0 +1,87 @@
+{
+  "titulo": "Prisma y pirámide: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Un prisma recto de base rectangular de 9 cm por 2 cm mide 9 cm de alto. ¿Cuánto mide su área lateral? Datos: Área lateral de un prisma recto: 2p · h, con 2p el perímetro de la base. Alternativas: A) 234 cm²   B) 198 cm²   C) 162 cm²   D) 99 cm²",
+      "respuesta": "B) 198 cm²",
+      "pasos": [
+        "El perímetro de la base es 22 y su área, 18.",
+        "22 · 9 = 198."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "La sección recta de un prisma oblicuo es un triángulo equilátero de 4 cm de lado, y sus aristas laterales miden 8 cm. ¿Cuánto mide su área lateral? Datos: Área lateral de un prisma oblicuo: perímetro de la sección recta por e. Alternativas: A) 32 cm²   B) 96 cm²   C) 192 cm²   D) 48 cm²",
+      "respuesta": "B) 96 cm²",
+      "pasos": [
+        "El perímetro de la sección es 3 · 4 = 12.",
+        "12 · 8 = 96."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Una pirámide de base rectangular de 7 cm por 8 cm mide 3 cm de altura. ¿Cuál es su volumen? Datos: Volumen de una pirámide: V = B · h ÷ 3. Alternativas: A) 168 cm³   B) 56 cm³   C) 84 cm³   D) 18,67 cm³",
+      "respuesta": "B) 56 cm³",
+      "pasos": [
+        "La base mide 56.",
+        "56 · 3 ÷ 3 = 56."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Un tronco de prisma triangular recto tiene una base de 15 cm² y aristas laterales de 5 cm, 10 cm y 10 cm. ¿Cuál es su volumen? Datos: Tronco de prisma triangular recto: V = B · (h₁ + h₂ + h₃) ÷ 3. Alternativas: A) 75 cm³   B) 375 cm³   C) 112,5 cm³   D) 150 cm³   E) 125 cm³",
+      "respuesta": "E) 125 cm³",
+      "pasos": [
+        "Las aristas suman 25.",
+        "15 · 25 ÷ 3 = 125."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Una pirámide regular de base cuadrada tiene 30 cm de lado de base y 8 cm de altura. ¿Cuánto mide su área lateral? Datos: En una base cuadrada de lado ℓ: r = ℓ ÷ 2 y R = ℓ√2 ÷ 2 (la mitad de la diagonal). Apotema de la pirámide: Ap² = h² + r² (r: apotema de la base). Área lateral de una pirámide regular: semiperímetro de la base por la apotema, p · Ap. Alternativas: A) 480 cm²   B) 1 020 cm²   C) 120√241 cm²   D) 2 040 cm²   E) 1 920 cm²",
+      "respuesta": "B) 1 020 cm²",
+      "pasos": [
+        "La apotema de la base es 15; la de la pirámide, √(8² + 15²) = 17.",
+        "60 · 17 = 1 020."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Una pirámide de 16 cm³ se corta paralela a la base a 1/2 de su altura, medidos desde la punta. ¿Cuál es el volumen de la pirámide de arriba? Datos: Sólidos semejantes con razón k: áreas en razón k², volúmenes en razón k³. Alternativas: A) 14 cm³   B) 8 cm³   C) 2 cm³   D) 4 cm³",
+      "respuesta": "C) 2 cm³",
+      "pasos": [
+        "k = 1/2; la punta mide 16 · (1/2)³ = 2.",
+        "2."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "De un cartón de 32 cm por 22 cm se corta un cuadradito de 3 cm de lado en cada esquina y se doblan los bordes para armar una caja sin tapa. ¿Cuál es su volumen? Datos: Caja de largo a, ancho b y alto c: V = abc. Alternativas: A) 2 112 cm³   B) 1 653 cm³   C) 1 248 cm³   D) 416 cm³   E) 2 496 cm³",
+      "respuesta": "C) 1 248 cm³",
+      "pasos": [
+        "El fondo mide 32 − 6 = 26 por 22 − 6 = 16; el alto, 3.",
+        "26 · 16 · 3 = 1 248."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Una pirámide regular de base cuadrada tiene 8 cm de lado de base y aristas laterales de 9 cm. ¿Cuánto mide su altura? Datos: En una base cuadrada de lado ℓ: r = ℓ ÷ 2 y R = ℓ√2 ÷ 2 (la mitad de la diagonal). Arista lateral: e² = h² + R² (R: del centro de la base a un vértice). Alternativas: A) 9 cm   B) √17 cm   C) √65 cm   D) 7 cm   E) 5 cm",
+      "respuesta": "D) 7 cm",
+      "pasos": [
+        "Del centro a un vértice hay 4√2, y su cuadrado es 32.",
+        "√(81 − 32) = 7."
+      ]
+    }
+  ]
+}

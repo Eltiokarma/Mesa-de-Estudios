@@ -1,0 +1,21 @@
+{
+  "id": "tipos-funciones-practica",
+  "titulo": "Tipos de funciones e inversa",
+  "formato": "predicciones",
+  "unidades": [
+    "algebra.tipos-de-funciones-e-inversa"
+  ],
+  "temas": [
+    "Funciones par e impar",
+    "Funciones monótonas y acotadas",
+    "Inyectiva, sobreyectiva y biyectiva",
+    "Función inversa",
+    "Modelación con funciones"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

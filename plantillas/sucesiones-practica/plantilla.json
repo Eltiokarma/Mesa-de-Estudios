@@ -1,0 +1,21 @@
+{
+  "id": "sucesiones-practica",
+  "titulo": "Sucesiones y series",
+  "formato": "predicciones",
+  "unidades": [
+    "algebra.sucesiones-y-series"
+  ],
+  "temas": [
+    "Progresiones aritméticas y geométricas",
+    "Sumas notables y series telescópicas",
+    "Límite de sucesiones",
+    "Sucesiones recurrentes y Fibonacci",
+    "Serie geométrica y convergencia"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

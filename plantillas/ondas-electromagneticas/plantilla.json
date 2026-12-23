@@ -6,7 +6,7 @@
     "fisica.ondas-electromagneticas",
     "fisica.optica-geometrica"
   ],
-  "rehacer": ["fisica.ondas-electromagneticas"],
+  "rehacer": ["fisica.ondas-electromagneticas", "fisica.optica-geometrica"],
   "estado": "borrador",
   "version": "0.2.0",
   "escena": "index.html",

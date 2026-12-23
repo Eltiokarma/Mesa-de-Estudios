@@ -1,0 +1,186 @@
+{
+  "plantilla": "ingles-por-idea",
+  "nota": "La respuesta de cada caso la da la clave escrita aparte, leyendo el texto (no el generador).",
+  "casos": [
+    {
+      "semilla": 3,
+      "idea": "palabras-que-enganan",
+      "entrada": {
+        "tipo": "palabra",
+        "item": "soup"
+      },
+      "esperado": {
+        "texto": "Sopa"
+      },
+      "fuente": "juez aparte: la clave CLAVE de generador.test.js, escrita leyendo cada texto"
+    },
+    {
+      "semilla": 11,
+      "idea": "palabras-que-enganan",
+      "entrada": {
+        "tipo": "palabra",
+        "item": "soup"
+      },
+      "esperado": {
+        "texto": "Sopa"
+      },
+      "fuente": "juez aparte: la clave CLAVE de generador.test.js, escrita leyendo cada texto"
+    },
+    {
+      "semilla": 27,
+      "idea": "palabras-que-enganan",
+      "entrada": {
+        "tipo": "palabra-examen",
+        "item": "soup"
+      },
+      "esperado": {
+        "texto": "Sopa"
+      },
+      "fuente": "juez aparte: la clave CLAVE de generador.test.js, escrita leyendo cada texto"
+    },
+    {
+      "semilla": 3,
+      "idea": "palabras-pequenas",
+      "entrada": {
+        "tipo": "pequena",
+        "item": "tren"
+      },
+      "esperado": {
+        "texto": "Mañana sale el tren"
+      },
+      "fuente": "juez aparte: la clave CLAVE de generador.test.js, escrita leyendo cada texto"
+    },
+    {
+      "semilla": 11,
+      "idea": "palabras-pequenas",
+      "entrada": {
+        "tipo": "pequena",
+        "item": "tren"
+      },
+      "esperado": {
+        "texto": "Mañana sale el tren"
+      },
+      "fuente": "juez aparte: la clave CLAVE de generador.test.js, escrita leyendo cada texto"
+    },
+    {
+      "semilla": 27,
+      "idea": "palabras-pequenas",
+      "entrada": {
+        "tipo": "pequena-examen",
+        "item": "tren"
+      },
+      "esperado": {
+        "texto": "Mañana sale el tren"
+      },
+      "fuente": "juez aparte: la clave CLAVE de generador.test.js, escrita leyendo cada texto"
+    },
+    {
+      "semilla": 3,
+      "idea": "main-idea",
+      "entrada": {
+        "tipo": "main",
+        "item": "cuyes"
+      },
+      "esperado": {
+        "texto": "They raise guinea pigs and sell some"
+      },
+      "fuente": "juez aparte: la clave CLAVE de generador.test.js, escrita leyendo cada texto"
+    },
+    {
+      "semilla": 11,
+      "idea": "main-idea",
+      "entrada": {
+        "tipo": "main",
+        "item": "cuyes"
+      },
+      "esperado": {
+        "texto": "They raise guinea pigs and sell some"
+      },
+      "fuente": "juez aparte: la clave CLAVE de generador.test.js, escrita leyendo cada texto"
+    },
+    {
+      "semilla": 27,
+      "idea": "main-idea",
+      "entrada": {
+        "tipo": "main-examen",
+        "item": "cuyes"
+      },
+      "esperado": {
+        "texto": "They raise guinea pigs and sell some"
+      },
+      "fuente": "juez aparte: la clave CLAVE de generador.test.js, escrita leyendo cada texto"
+    },
+    {
+      "semilla": 3,
+      "idea": "stated-or-not",
+      "entrada": {
+        "tipo": "stated",
+        "item": "papa"
+      },
+      "esperado": {
+        "texto": "Some turn into chuño"
+      },
+      "fuente": "juez aparte: la clave CLAVE de generador.test.js, escrita leyendo cada texto"
+    },
+    {
+      "semilla": 11,
+      "idea": "stated-or-not",
+      "entrada": {
+        "tipo": "stated",
+        "item": "papa"
+      },
+      "esperado": {
+        "texto": "Some turn into chuño"
+      },
+      "fuente": "juez aparte: la clave CLAVE de generador.test.js, escrita leyendo cada texto"
+    },
+    {
+      "semilla": 27,
+      "idea": "stated-or-not",
+      "entrada": {
+        "tipo": "stated-examen",
+        "item": "papa"
+      },
+      "esperado": {
+        "texto": "Some turn into chuño"
+      },
+      "fuente": "juez aparte: la clave CLAVE de generador.test.js, escrita leyendo cada texto"
+    },
+    {
+      "semilla": 3,
+      "idea": "infer",
+      "entrada": {
+        "tipo": "infer",
+        "item": "biblioteca"
+      },
+      "esperado": {
+        "texto": "Nobody can use the library this afternoon"
+      },
+      "fuente": "juez aparte: la clave CLAVE de generador.test.js, escrita leyendo cada texto"
+    },
+    {
+      "semilla": 11,
+      "idea": "infer",
+      "entrada": {
+        "tipo": "infer",
+        "item": "biblioteca"
+      },
+      "esperado": {
+        "texto": "Nobody can use the library this afternoon"
+      },
+      "fuente": "juez aparte: la clave CLAVE de generador.test.js, escrita leyendo cada texto"
+    },
+    {
+      "semilla": 27,
+      "idea": "infer",
+      "entrada": {
+        "tipo": "infer-examen",
+        "item": "biblioteca"
+      },
+      "esperado": {
+        "texto": "Nobody can use the library this afternoon"
+      },
+      "fuente": "juez aparte: la clave CLAVE de generador.test.js, escrita leyendo cada texto"
+    }
+  ]
+}

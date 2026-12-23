@@ -154,3 +154,14 @@ test('geometria trae las inversas: Xi(X(v)) = v e Yi(Y(v)) = v (gesto directo)',
   for (const v of [-2, 0, 3.5, 8]) assert.ok(Math.abs(g.Xi(g.X(v)) - v) < 1e-9);
   for (const v of [-5, 0, 7.25, 15]) assert.ok(Math.abs(g.Yi(g.Y(v)) - v) < 1e-9);
 });
+
+test('desvio: el rótulo de un punto va donde se pide; sin desvio, donde iba antes', () => {
+  const base = { x: { min: 0, max: 2, paso: 1 }, y: { min: 0, max: 2, paso: 1 } };
+  const con = d => E.dibujar(Object.assign({}, base, { puntos: [d] }));
+  const pos = svg => { const m = svg.match(/<text[^>]*x="([\d.]+)"[^>]*y="([\d.]+)"[^>]*>[^<]*rótulo/); return m && [+m[1], +m[2]]; };
+  const g = E.geometria(Object.assign({}, base, { puntos: [] }));
+  const antes = pos(con({ x: 0.5, y: 1, color: 'o', rotulo: 'rótulo' })), luego = pos(con({ x: 0.5, y: 1, color: 'o', rotulo: 'rótulo', desvio: [12, 20] }));
+  assert.ok(antes && luego, 'no encontré el rótulo');
+  assert.ok(Math.abs(antes[0] - (g.X(0.5) + 10)) < 0.6 && Math.abs(antes[1] - (g.Y(1) - 10)) < 0.6, `sin desvio: ${antes}`);
+  assert.ok(Math.abs(luego[0] - (g.X(0.5) + 12)) < 0.6 && Math.abs(luego[1] - (g.Y(1) + 20)) < 0.6, `con desvio: ${luego}`);
+});

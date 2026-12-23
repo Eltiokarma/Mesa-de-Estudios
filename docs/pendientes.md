@@ -67,7 +67,7 @@ Publicadas el 23 dic por delegación de Gerson (se publica sin su visto bueno si
 - **Orden de entrada a `main` (acordado con la otra cuenta):** «Ver el camino», los casos guardados, Mesas 1 a 6 y al final la tabla periódica. Al juntar: suite completa y `herramientas/laboratorio/barrer.js` con `--que` laboratorio, juega y mira (22 dic, sobre v334: 832 de 832 mesas y 847 de 847 ideas pasan).
 - **Sin resolver, marcado:** la afinidad electrónica del galio sigue en 41 kJ/mol (CRC 2014); el artículo de la medida nueva no se pudo abrir desde la sesión.
 - **Por decidir (Gerson, en la Mesa de revisión):** mesas cuyo corazón coincide con una Predice (magnetismo, inducción, maqueta de tendencias, óptica idea 4, vectores idea 4, torno idea 4, sierra ideas 1 y 6): cambiar la Predice o aceptar. Candidatas a pasar a 2D: tablero de focos, mesa de aire, reloj de pared, noria y «La barrera» de choques.
-- **Siguiente:** cambiar las Predice de las mesas cuyo corazón coincide con una (sin inducción, que se rehace en otra sesión). `integracion/mesas-1-a-6` no se reescribe (de ella parte `historia/tabla-periodica`).
+- **Predice cambiadas (23 dic, app v345):** donde la mesa mostraba la respuesta se cambió la pregunta, no la mesa: magnetismo (ideas 2, 4 y 6), vectores (idea 4), propiedades periódicas (idea 1), cortes y pesadas (ideas 1 y 6) y el reto 5 del sector. Quedan fuera inducción, óptica y sólidos de revolución, que se rehacen en otra sesión. Las mesas siguen mostrando la regla general; la Predice pide aplicarla a un caso que ninguna muestra. `integracion/mesas-1-a-6` no se reescribe (de ella parte `historia/tabla-periodica`).
 
 ## Al 22 dic: las 34 mesas 3D de Mesa 1 a Mesa 6, juntas (rama `integracion/mesas-1-a-6`; la revisó la rama de arriba)
 

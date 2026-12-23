@@ -1,0 +1,18 @@
+{
+  "id": "textos-filosoficos-y-cientificos",
+  "titulo": "Textos filosóficos y científicos: lo observado y lo propuesto, la comparación, el sentido del autor y el contraejemplo",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-verbal.textos-filosoficos-y-cientificos"
+  ],
+  "temas": [
+    "Rasgos del texto científico",
+    "Rasgos del texto filosófico"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

@@ -325,7 +325,7 @@
         "caida-libre": "v0 t"
        }
       },
-      "terminos": 44
+      "terminos": 45
      },
      "apertura": "/contenido/aperturas/fisica/mruv-y-caida-libre.js"
     },
@@ -526,7 +526,7 @@
         "cuerpo-rigido": "x"
        }
       },
-      "terminos": 52
+      "terminos": 53
      },
      "apertura": "/contenido/aperturas/fisica/estatica.js"
     },
@@ -593,7 +593,7 @@
         "centripeta-es-resultante": "v"
        }
       },
-      "terminos": 59
+      "terminos": 61
      },
      "apertura": "/contenido/aperturas/fisica/dinamica.js"
     },
@@ -725,7 +725,7 @@
         "potencia-y-eficiencia": "t u"
        }
       },
-      "terminos": 66
+      "terminos": 67
      },
      "apertura": "/contenido/aperturas/fisica/trabajo-y-energia.js"
     },
@@ -858,7 +858,7 @@
         "energia-mas": "x"
        }
       },
-      "terminos": 63
+      "terminos": 64
      }
     },
     {
@@ -1051,7 +1051,7 @@
         "transferencia": "e dT"
        }
       },
-      "terminos": 44
+      "terminos": 45
      }
     },
     {
@@ -1317,7 +1317,7 @@
         "fuerza-cable": "I s"
        }
       },
-      "terminos": 50
+      "terminos": 51
      }
     },
     {
@@ -1349,6 +1349,7 @@
       "fisica.magnetismo"
      ],
      "plantillas": [
+      "fis-induccion",
       "induccion",
       "induccion-flujo"
      ],
@@ -1358,6 +1359,7 @@
        "/nucleo/kit/piezas/flechas.js",
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/fis-espira.js",
+       "/nucleo/kit/piezas/fis-iman.js",
        "/plantillas/induccion/motor.js",
        "/nucleo/fisica3d.js",
        "/nucleo/kit/piezas/fis-espacio-3d.js",
@@ -1366,25 +1368,25 @@
       ],
       "ideas": 6,
       "titulos": {
-       "flujo": "El flujo cuenta lo que cruza",
-       "faraday": "La fem nace del cambio",
-       "lenz": "La espira se opone al cambio",
-       "barra-movil": "La barra que barre área",
-       "generador": "Alterna: pico y eficaz",
-       "transformador": "Las vueltas fijan el voltaje"
+       "flujo": "Flujo magnético",
+       "faraday": "Ley de Faraday",
+       "lenz": "Ley de Lenz",
+       "barra-movil": "Barra en movimiento",
+       "generador": "Generador y valor eficaz",
+       "transformador": "Transformador"
       },
       "lab": {
        "mesas": "donde-nace-3d espira-sombra-3d barra-libre espira-gira flujo-tiempo",
        "juegos": {
         "flujo": "B th",
         "faraday": "F1 ts t",
-        "lenz": "polo mueve t",
+        "lenz": "campo corr",
         "barra-movil": "v B t",
-        "generador": "Vm fr t",
+        "generador": "N fr t",
         "transformador": "np ns"
        }
       },
-      "terminos": 40
+      "terminos": 63
      }
     },
     {
@@ -1446,7 +1448,7 @@
         "cambio-de-medio": "col n"
        }
       },
-      "terminos": 51
+      "terminos": 52
      }
     },
     {
@@ -1478,6 +1480,7 @@
       "fisica.magnitudes-y-vectores"
      ],
      "plantillas": [
+      "fis-optica",
       "optica-lente-delgada",
       "optica-espejo-esferico",
       "refraccion-snell",
@@ -1486,6 +1489,7 @@
      "teoria": {
       "archivo": "/contenido/teoria/fisica/optica-geometrica.js",
       "requiere": [
+       "/nucleo/kit/piezas/fis-optica.js",
        "/nucleo/kit/piezas/fis-interfaz.js",
        "/nucleo/kit/piezas/fis-banco-optico.js",
        "/nucleo/optica3d.js",
@@ -1493,25 +1497,25 @@
       ],
       "ideas": 6,
       "titulos": {
-       "snell": "Snell: desde la normal",
-       "reflexion-total": "Luz atrapada: reflexión total",
-       "espejo-plano": "El espejo plano copia distancias",
-       "espejo-concavo": "Espejos curvos: 1/f",
-       "lente-delgada": "Lentes: todos llegan juntos",
-       "fabricante": "Curvatura, índice y dioptrías"
+       "snell": "Reflexión y refracción",
+       "reflexion-total": "Ángulo crítico y reflexión total",
+       "espejo-plano": "Espejo plano",
+       "espejo-concavo": "Espejos esféricos",
+       "lente-delgada": "Lentes delgadas",
+       "fabricante": "Fabricante y dioptrías"
       },
       "lab": {
        "mesas": "vela-imagenes frontera-libre banco-libre fabricante",
        "juegos": {
         "snell": "a m",
-        "reflexion-total": "a m",
+        "reflexion-total": "a",
         "espejo-plano": "d",
         "espejo-concavo": "d",
         "lente-delgada": "d",
         "fabricante": "R n"
        }
       },
-      "terminos": 26
+      "terminos": 33
      }
     },
     {
@@ -4027,23 +4031,23 @@
       "algebra.funciones"
      ],
      "plantillas": [
-      "grafica-perillas",
-      "exponenciales-logaritmos",
-      "funciones-dominio-rango"
+      "tipos-funciones-practica",
+      "grafica-perillas"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/algebra/tipos-de-funciones-e-inversa.js",
       "requiere": [
        "/nucleo/kit/piezas/ejes.js",
+       "/nucleo/kit/piezas/alg-tipos.js",
        "/nucleo/laminas3d.js",
        "/nucleo/kit/piezas/alg-lamina-3d.js"
       ],
       "ideas": 5,
       "titulos": {
-       "paridad": "Par, impar y su espejo",
+       "paridad": "Funciones par e impar",
        "monotona": "Sube, baja y queda acotada",
-       "inyectiva": "Una recta horizontal decide",
-       "inversa": "La inversa deshace",
+       "inyectiva": "Inyectiva, sobreyectiva, biyectiva",
+       "inversa": "La función inversa",
        "modelacion": "Un modelo tiene su dominio"
       },
       "lab": {
@@ -4056,7 +4060,7 @@
         "modelacion": "v0 r"
        }
       },
-      "terminos": 36
+      "terminos": 61
      }
     },
     {
@@ -4186,7 +4190,7 @@
         "regiones": "a b"
        }
       },
-      "terminos": 57
+      "terminos": 58
      }
     },
     {
@@ -4387,7 +4391,7 @@
         "casos-especiales": "p"
        }
       },
-      "terminos": 39
+      "terminos": 40
      }
     },
     {
@@ -4417,37 +4421,39 @@
       "aritmetica.sucesiones-y-series"
      ],
      "plantillas": [
-      "sucesiones"
+      "sucesiones",
+      "sucesiones-practica"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/algebra/sucesiones-y-series.js",
       "requiere": [
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/alg-tabla.js",
+       "/nucleo/kit/piezas/arit-sucesion.js",
        "/nucleo/series3d.js",
        "/nucleo/kit/piezas/alg-series-3d.js"
       ],
       "ideas": 6,
       "titulos": {
-       "progresiones": "Sumar lo mismo o multiplicar",
-       "limite": "Acercarse sin llegar",
-       "recurrencia": "Cada término sale de anteriores",
-       "gauss": "Al derecho y al revés",
+       "progresiones": "Tres términos en progresión",
+       "suma-parcial": "La suma hasta el lugar n",
        "telescopica": "Lo de en medio se cancela",
+       "limite": "Hacia dónde va una sucesión",
+       "recurrencia": "Cada término sale del anterior",
        "serie-geometrica": "La suma infinita es un límite"
       },
       "lab": {
-       "mesas": "sumas-3d banda razon aritmetica juego-recurrencia juego-gauss",
+       "mesas": "sumas-3d banda razon aritmetica juego-suma-parcial juego-recurrencia",
        "juegos": {
-        "progresiones": "tipo a1 k",
-        "limite": "s",
-        "recurrencia": "a1 a2",
-        "gauss": "n",
+        "progresiones": "a1 a2 a3",
+        "suma-parcial": "n",
         "telescopica": "n",
+        "limite": "s",
+        "recurrencia": "a1 b",
         "serie-geometrica": "r"
        }
       },
-      "terminos": 26
+      "terminos": 45
      }
     },
     {
@@ -6120,7 +6126,7 @@
         "trapecios": "b d"
        }
       },
-      "terminos": 73
+      "terminos": 74
      },
      "apertura": "/contenido/aperturas/geometria/poligonos-y-cuadrilateros.js",
      "camino": "/contenido/camino/geometria/poligonos-y-cuadrilateros.js"
@@ -6769,13 +6775,12 @@
      "id": "geometria.prisma-y-piramide",
      "nombre": "Prisma y pirámide",
      "temas": [
-      "Prisma recto, oblicuo y regular",
-      "Paralelepípedos y cubo",
-      "Tronco de prisma",
+      "Prisma recto y paralelepípedo",
+      "Prisma oblicuo y sección recta",
       "Pirámide regular y apotema",
-      "Tronco de pirámide",
-      "Áreas y volúmenes",
-      "Semejanza de sólidos"
+      "Volumen de la pirámide",
+      "Tronco de pirámide y semejanza",
+      "Tronco de prisma"
      ],
      "universidades": {
       "uni": {
@@ -6798,9 +6803,10 @@
       "geometria.areas-poligonales"
      ],
      "plantillas": [
-      "ampliadora",
+      "geo-prisma-piramide",
+      "geo-troncos-prismas",
       "solidos",
-      "geo-troncos-prismas"
+      "ampliadora"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/geometria/prisma-y-piramide.js",
@@ -6813,25 +6819,25 @@
       ],
       "ideas": 6,
       "titulos": {
-       "prisma": "La altura no es la arista",
-       "paralelepipedo": "Pitágoras dos veces",
+       "prisma": "Forrar y llenar un prisma",
+       "prisma-oblicuo": "La altura no es la arista",
        "piramide": "La cara sube por la apotema",
-       "tronco-de-piramide": "El tronco del papiro",
-       "tronco-de-prisma": "Corte oblicuo: el promedio",
-       "semejanza-de-solidos": "Escala al cubo"
+       "volumen-piramide": "Un tercio del prisma",
+       "tronco-de-piramide": "Cortar paralelo a la base",
+       "tronco-de-prisma": "Corte oblicuo: el promedio"
       },
       "lab": {
-       "mesas": "prisma-corte tres-piramides-3d piramide-en-prisma tronco-libre escala juego-paralelepipedo juego-tronco-de-prisma",
+       "mesas": "prisma-corte tres-piramides-3d piramide-en-prisma tronco-libre escala juego-prisma juego-tronco-de-prisma",
        "juegos": {
-        "prisma": "th",
-        "paralelepipedo": "a b c",
+        "prisma": "base h forro",
+        "prisma-oblicuo": "th",
         "piramide": "h",
-        "tronco-de-piramide": "b",
-        "tronco-de-prisma": "h1 h2 h3",
-        "semejanza-de-solidos": "t"
+        "volumen-piramide": "a b c sep",
+        "tronco-de-piramide": "h1",
+        "tronco-de-prisma": "h1 h2 h3"
        }
       },
-      "terminos": 52
+      "terminos": 71
      }
     },
     {
@@ -6867,9 +6873,10 @@
       "geometria.longitud-y-areas-circulares"
      ],
      "plantillas": [
-      "ampliadora",
+      "geo-cilindro-cono-esfera",
+      "geo-revolucion",
       "solidos",
-      "geo-revolucion"
+      "ampliadora"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/geometria/solidos-de-revolucion.js",
@@ -6882,25 +6889,25 @@
       ],
       "ideas": 6,
       "titulos": {
-       "cilindro": "Cilindro cortado en diagonal",
-       "cono": "Altura adentro, generatriz afuera",
-       "desarrollo": "El cono abierto",
-       "esfera": "La esfera en su cilindro",
-       "zona-y-casquete": "Franjas de igual área",
-       "pappus": "Lo que recorre el centro"
+       "cilindro": "Cilindro y tronco de cilindro",
+       "cono": "Cono y tronco de cono",
+       "desarrollo": "Desarrollo del cono",
+       "zona-y-casquete": "Superficie esférica, zona y casquete",
+       "esfera": "Volumen de la esfera",
+       "pappus": "Teorema de Pappus-Guldin"
       },
       "lab": {
        "mesas": "torno-3d region-gira-3d cono-libre pappus-libre zona-libre",
        "juegos": {
-        "cilindro": "g1 g2",
+        "cilindro": "h",
         "cono": "h",
-        "desarrollo": "r g",
-        "esfera": "R",
-        "zona-y-casquete": "y",
+        "desarrollo": "th",
+        "zona-y-casquete": "h",
+        "esfera": "d",
         "pappus": "d"
        }
       },
-      "terminos": 40
+      "terminos": 63
      }
     },
     {
@@ -9965,7 +9972,7 @@
         "sintesis": "s"
        }
       },
-      "terminos": 36
+      "terminos": 35
      }
     },
     {
@@ -10132,7 +10139,7 @@
         "idea-principal": "c"
        }
       },
-      "terminos": 31
+      "terminos": 32
      }
     },
     {
@@ -10185,7 +10192,7 @@
         "criterio-del-autor": "k"
        }
       },
-      "terminos": 30
+      "terminos": 29
      }
     },
     {
@@ -10244,7 +10251,7 @@
         "tesis-antitesis-sintesis": "k"
        }
       },
-      "terminos": 38
+      "terminos": 37
      }
     },
     {
@@ -10321,26 +10328,31 @@
       "razonamiento-verbal.tipologia-textual"
      ],
      "plantillas": [
+      "textos-filosoficos-y-cientificos",
       "textos-filosoficos-cientificos"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/textos-filosoficos-y-cientificos.js",
       "requiere": [
-       "/nucleo/kit/piezas/rv-texto.js"
+       "/nucleo/kit/piezas/rv-soporte.js"
       ],
-      "ideas": 2,
+      "ideas": 4,
       "titulos": {
-       "texto-cientifico": "Dato, método, explicación y límite",
-       "texto-filosofico": "Pregunta, término, tesis y objeción"
+       "texto-cientifico": "Lo observado y lo propuesto",
+       "metodo": "La comparación decide",
+       "texto-filosofico": "El sentido que fija el autor",
+       "contraejemplo": "El caso que pone a prueba"
       },
       "lab": {
-       "mesas": "cuanto-dice informe amistad",
+       "mesas": "cuaderno macetas cuanto-dice amigo contraejemplo",
        "juegos": {
         "texto-cientifico": "k",
-        "texto-filosofico": "k"
+        "metodo": "comp dif",
+        "texto-filosofico": "k",
+        "contraejemplo": "k"
        }
       },
-      "terminos": 28
+      "terminos": 31
      }
     },
     {
@@ -10364,31 +10376,38 @@
      "potencial_visual": "bajo",
      "grado": 3,
      "requiere": [
-      "razonamiento-verbal.tema-e-idea-principal"
+      "razonamiento-verbal.tema-e-idea-principal",
+      "razonamiento-verbal.sentido-contextual",
+      "razonamiento-verbal.inferencias"
      ],
      "plantillas": [
+      "ingles-por-idea",
       "lectura-ingles"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/lectura-en-ingles.js",
       "requiere": [
-       "/nucleo/kit/piezas/rv-texto.js"
+       "/nucleo/kit/piezas/rv-soporte.js"
       ],
-      "ideas": 3,
+      "ideas": 5,
       "titulos": {
-       "palabras-que-enganan": "Palabras que engañan",
-       "main-idea": "Main idea y summary",
-       "stated-or-not": "Dicho, contradicho o no dicho"
+       "palabras-que-enganan": "La palabra en su oración",
+       "palabras-pequenas": "Las palabras pequeñas",
+       "main-idea": "Main idea, title y purpose",
+       "stated-or-not": "True, false o not stated",
+       "infer": "Lo que el texto sugiere"
       },
       "lab": {
-       "mesas": "cuantificadores palabras stated juego-main-idea",
+       "mesas": "palabras-que-enganan main-idea stated-or-not cuantificadores infer juego-palabras-pequenas",
        "juegos": {
-        "palabras-que-enganan": "k",
-        "main-idea": "k f",
-        "stated-or-not": "k f"
+        "palabras-que-enganan": "k s",
+        "palabras-pequenas": "q v",
+        "main-idea": "p",
+        "stated-or-not": "k f",
+        "infer": "c"
        }
       },
-      "terminos": 25
+      "terminos": 39
      }
     }
    ]
@@ -10485,7 +10504,9 @@
    "rehacer": [
     "geometria.proporcionalidad-y-semejanza",
     "geometria.areas-poligonales",
-    "geometria.longitud-y-areas-circulares"
+    "geometria.longitud-y-areas-circulares",
+    "geometria.prisma-y-piramide",
+    "geometria.solidos-de-revolucion"
    ]
   },
   "analisis-combinatorio": {
@@ -12239,8 +12260,7 @@
    "estado": "borrador",
    "version": "0.1.0",
    "unidades": [
-    "algebra.exponenciales-y-logaritmos",
-    "algebra.tipos-de-funciones-e-inversa"
+    "algebra.exponenciales-y-logaritmos"
    ],
    "url": "/plantillas/exponenciales-logaritmos/index.html",
    "papel": "/plantillas/exponenciales-logaritmos/papel.json",
@@ -12560,6 +12580,30 @@
     "/plantillas/fis-impulso-choques/papel.json"
    ]
   },
+  "fis-induccion": {
+   "id": "fis-induccion",
+   "titulo": "Inducción electromagnética",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "fisica.induccion-electromagnetica"
+   ],
+   "url": "#/practica/fis-induccion",
+   "ideas": [
+    "flujo",
+    "faraday",
+    "lenz",
+    "barra-movil",
+    "generador",
+    "transformador"
+   ],
+   "papel": "/plantillas/fis-induccion/papel.json",
+   "archivos": [
+    "/plantillas/fis-induccion/generador.js",
+    "/plantillas/fis-induccion/papel.json"
+   ]
+  },
   "fis-magnetismo": {
    "id": "fis-magnetismo",
    "titulo": "Campo y fuerza magnética",
@@ -12653,6 +12697,30 @@
    "archivos": [
     "/plantillas/fis-ondas/generador.js",
     "/plantillas/fis-ondas/papel.json"
+   ]
+  },
+  "fis-optica": {
+   "id": "fis-optica",
+   "titulo": "Óptica geométrica",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "fisica.optica-geometrica"
+   ],
+   "url": "#/practica/fis-optica",
+   "ideas": [
+    "snell",
+    "reflexion-total",
+    "espejo-plano",
+    "espejo-concavo",
+    "lente-delgada",
+    "fabricante"
+   ],
+   "papel": "/plantillas/fis-optica/papel.json",
+   "archivos": [
+    "/plantillas/fis-optica/generador.js",
+    "/plantillas/fis-optica/papel.json"
    ]
   },
   "fis-oscilaciones": {
@@ -12851,7 +12919,6 @@
    "version": "0.2.0",
    "unidades": [
     "algebra.funciones",
-    "algebra.tipos-de-funciones-e-inversa",
     "algebra.exponenciales-y-logaritmos"
    ],
    "url": "#/practica/funciones-dominio-rango",
@@ -13058,6 +13125,30 @@
     "/plantillas/geo-areas-triangulares/papel.json"
    ]
   },
+  "geo-cilindro-cono-esfera": {
+   "id": "geo-cilindro-cono-esfera",
+   "titulo": "Cilindro, cono y esfera",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "geometria.solidos-de-revolucion"
+   ],
+   "url": "#/practica/geo-cilindro-cono-esfera",
+   "ideas": [
+    "cilindro",
+    "cono",
+    "desarrollo",
+    "zona-y-casquete",
+    "esfera",
+    "pappus"
+   ],
+   "papel": "/plantillas/geo-cilindro-cono-esfera/papel.json",
+   "archivos": [
+    "/plantillas/geo-cilindro-cono-esfera/generador.js",
+    "/plantillas/geo-cilindro-cono-esfera/papel.json"
+   ]
+  },
   "geo-circunferencia": {
    "id": "geo-circunferencia",
    "titulo": "Circunferencia y ángulos en ella",
@@ -13190,6 +13281,30 @@
    "archivos": [
     "/plantillas/geo-poligonos-cuadrilateros/generador.js",
     "/plantillas/geo-poligonos-cuadrilateros/papel.json"
+   ]
+  },
+  "geo-prisma-piramide": {
+   "id": "geo-prisma-piramide",
+   "titulo": "Prisma y pirámide",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "geometria.prisma-y-piramide"
+   ],
+   "url": "#/practica/geo-prisma-piramide",
+   "ideas": [
+    "prisma",
+    "prisma-oblicuo",
+    "piramide",
+    "volumen-piramide",
+    "tronco-de-piramide",
+    "tronco-de-prisma"
+   ],
+   "papel": "/plantillas/geo-prisma-piramide/papel.json",
+   "archivos": [
+    "/plantillas/geo-prisma-piramide/generador.js",
+    "/plantillas/geo-prisma-piramide/papel.json"
    ]
   },
   "geo-proporcionalidad": {
@@ -13560,6 +13675,7 @@
    ],
    "rehacer": [
     "algebra.funciones",
+    "algebra.tipos-de-funciones-e-inversa",
     "algebra.inecuaciones",
     "algebra.valor-absoluto-y-radicales"
    ]
@@ -13680,7 +13796,8 @@
     "/plantillas/induccion/index.html",
     "/plantillas/induccion/motor.js",
     "/plantillas/induccion/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "induccion-flujo": {
    "id": "induccion-flujo",
@@ -13696,7 +13813,8 @@
    "archivos": [
     "/plantillas/induccion-flujo/generador.js",
     "/plantillas/induccion-flujo/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "inecuaciones-planteo": {
    "id": "inecuaciones-planteo",
@@ -13766,6 +13884,29 @@
    "archivos": [
     "/plantillas/inferencias/generador.js",
     "/plantillas/inferencias/papel.json"
+   ]
+  },
+  "ingles-por-idea": {
+   "id": "ingles-por-idea",
+   "titulo": "Inglés por idea: la palabra en su oración, las palabras pequeñas, main idea, true o not stated, y lo que el texto sugiere",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-verbal.lectura-en-ingles"
+   ],
+   "url": "#/practica/ingles-por-idea",
+   "ideas": [
+    "palabras-que-enganan",
+    "palabras-pequenas",
+    "main-idea",
+    "stated-or-not",
+    "infer"
+   ],
+   "papel": "/plantillas/ingles-por-idea/papel.json",
+   "archivos": [
+    "/plantillas/ingles-por-idea/generador.js",
+    "/plantillas/ingles-por-idea/papel.json"
    ]
   },
   "interes": {
@@ -14644,7 +14785,8 @@
     "/plantillas/ondas-electromagneticas/papel.json"
    ],
    "rehacer": [
-    "fisica.ondas-electromagneticas"
+    "fisica.ondas-electromagneticas",
+    "fisica.optica-geometrica"
    ]
   },
   "ondas-electromagneticas-practica": {
@@ -14725,7 +14867,8 @@
     "/plantillas/optica-espejo-esferico/index.html",
     "/plantillas/optica-espejo-esferico/motor.js",
     "/plantillas/optica-espejo-esferico/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "optica-lente-delgada": {
    "id": "optica-lente-delgada",
@@ -14742,7 +14885,8 @@
     "/plantillas/optica-lente-delgada/index.html",
     "/plantillas/optica-lente-delgada/motor.js",
     "/plantillas/optica-lente-delgada/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "orden-informacion": {
    "id": "orden-informacion",
@@ -15448,7 +15592,8 @@
     "/plantillas/refraccion-snell/papel.json"
    ],
    "rehacer": [
-    "fisica.ondas-electromagneticas"
+    "fisica.ondas-electromagneticas",
+    "fisica.optica-geometrica"
    ]
   },
   "regla-de-tres": {
@@ -16407,7 +16552,9 @@
     "/plantillas/solidos/papel.json"
    ],
    "rehacer": [
-    "geometria.poliedros"
+    "geometria.poliedros",
+    "geometria.prisma-y-piramide",
+    "geometria.solidos-de-revolucion"
    ]
   },
   "soluciones": {
@@ -16490,7 +16637,32 @@
    ],
    "rehacer": [
     "razonamiento-matematico.razonamiento-inductivo",
-    "aritmetica.sucesiones-y-series"
+    "aritmetica.sucesiones-y-series",
+    "algebra.sucesiones-y-series"
+   ]
+  },
+  "sucesiones-practica": {
+   "id": "sucesiones-practica",
+   "titulo": "Sucesiones y series",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "algebra.sucesiones-y-series"
+   ],
+   "url": "#/practica/sucesiones-practica",
+   "ideas": [
+    "progresiones",
+    "suma-parcial",
+    "telescopica",
+    "limite",
+    "recurrencia",
+    "serie-geometrica"
+   ],
+   "papel": "/plantillas/sucesiones-practica/papel.json",
+   "archivos": [
+    "/plantillas/sucesiones-practica/generador.js",
+    "/plantillas/sucesiones-practica/papel.json"
    ]
   },
   "sucesiones-series": {
@@ -16803,6 +16975,29 @@
     "/contenido/razonamiento-verbal/textos/t049.json",
     "/contenido/razonamiento-verbal/textos/t050.json",
     "/plantillas/textos-filosoficos-cientificos/papel.json"
+   ],
+   "rehacer": true
+  },
+  "textos-filosoficos-y-cientificos": {
+   "id": "textos-filosoficos-y-cientificos",
+   "titulo": "Textos filosóficos y científicos: lo observado y lo propuesto, la comparación, el sentido del autor y el contraejemplo",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-verbal.textos-filosoficos-y-cientificos"
+   ],
+   "url": "#/practica/textos-filosoficos-y-cientificos",
+   "ideas": [
+    "texto-cientifico",
+    "metodo",
+    "texto-filosofico",
+    "contraejemplo"
+   ],
+   "papel": "/plantillas/textos-filosoficos-y-cientificos/papel.json",
+   "archivos": [
+    "/plantillas/textos-filosoficos-y-cientificos/generador.js",
+    "/plantillas/textos-filosoficos-y-cientificos/papel.json"
    ]
   },
   "tipologia-textual": {
@@ -16855,6 +17050,29 @@
    "archivos": [
     "/plantillas/tipos-de-texto/generador.js",
     "/plantillas/tipos-de-texto/papel.json"
+   ]
+  },
+  "tipos-funciones-practica": {
+   "id": "tipos-funciones-practica",
+   "titulo": "Tipos de funciones e inversa",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "algebra.tipos-de-funciones-e-inversa"
+   ],
+   "url": "#/practica/tipos-funciones-practica",
+   "ideas": [
+    "paridad",
+    "monotona",
+    "inyectiva",
+    "inversa",
+    "modelacion"
+   ],
+   "papel": "/plantillas/tipos-funciones-practica/papel.json",
+   "archivos": [
+    "/plantillas/tipos-funciones-practica/generador.js",
+    "/plantillas/tipos-funciones-practica/papel.json"
    ]
   },
   "tiro-parabolico": {

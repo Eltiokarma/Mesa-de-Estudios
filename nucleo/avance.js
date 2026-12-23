@@ -144,6 +144,25 @@
     // allá: queda guardado sin mostrarse.
     if (mesaRetirada(est, { marca: 'mesaClaveTD', unidad: 'razonamiento-verbal.textos-discontinuos', de: 'clave', a: 'eje-libre',
       valores: v => ({ min: +v.min || 0, j: 88 }), retos: { 0: 0, 1: 4 } })) cambio = true;
+    // Etapa 19 (23 dic): Lectura en inglés se rehizo (docs/etapa19/propuesta-verbal-ingles.md). Salen dos mesas. «Palabras
+    // que engañan» (`palabras`) pasa a la mesa de la idea 1 (`palabras-que-enganan`), con otro aviso: «Actually» (a) e
+    // «library» (b) siguen ahí; las demás palabras no, y quedan en «library». Sus retos no pasaron: se quedan guardados
+    // sin mostrarse. «Stated or not stated» (`stated`) pasa a `stated-or-not` con los mismos controles y los mismos
+    // cuatro retos, en el mismo orden.
+    if (mesaRetirada(est, { marca: 'mesaPalabrasLEI', unidad: 'razonamiento-verbal.lectura-en-ingles', de: 'palabras', a: 'palabras-que-enganan',
+      valores: v => ({ k: v.k === 'a' ? 2 : 1, s: 'par' }) })) cambio = true;
+    if (mesaRetirada(est, { marca: 'mesaStatedLEI', unidad: 'razonamiento-verbal.lectura-en-ingles', de: 'stated', a: 'stated-or-not',
+      valores: v => ({ k: ['stated', 'false', 'notstated'].includes(v.k) ? v.k : 'stated', f: ['o1', 'o2', 'o3'].includes(v.f) ? v.f : 'o3' }),
+      retos: { 0: 0, 1: 1, 2: 2, 3: 3 } })) cambio = true;
+    // Etapa 19 (23 dic): Textos filosóficos y científicos se rehizo (docs/etapa19/propuesta-verbal-filosoficos.md). Salen
+    // dos mesas. «El informe» (`informe`) pasa a «Las lombrices del biohuerto» (`cuaderno`): la oración de la hipótesis
+    // (k 3) pasa a la que propone (k 4) y las demás, a la 1; su reto de la hipótesis es el reto 1 de la mesa nueva, y los
+    // otros se quedan guardados sin mostrarse. «El texto de la amistad» (`amistad`) pasa a «¿Quién es un amigo?» (`amigo`),
+    // que juega con casos y no con oraciones: sus casos empiezan en el caso 1, y sus retos no pasan.
+    if (mesaRetirada(est, { marca: 'mesaInformeTFC', unidad: 'razonamiento-verbal.textos-filosoficos-y-cientificos', de: 'informe', a: 'cuaderno',
+      valores: v => ({ k: +v.k === 3 ? 4 : 1 }), retos: { 0: 1 } })) cambio = true;
+    if (mesaRetirada(est, { marca: 'mesaAmistadTFC', unidad: 'razonamiento-verbal.textos-filosoficos-y-cientificos', de: 'amistad', a: 'amigo',
+      valores: () => ({ k: 1 }) })) cambio = true;
     // Mesas 1 a 6 (22 dic 2026): en Rutas y visualización espacial salió «La caja que se estira» (`caja-que-crece`); sus
     // casos pasan a «La caja que gira» (`caja-que-gira`), que ahora llega a las mismas medidas (4 × 3 × 2): la caja
     // guardada es la misma caja, con la primera ruta (k = 1). Los retos son otros: no se pasa ninguno.
@@ -157,6 +176,11 @@
     // (`tres-conjuntos`), no tiene a dónde ir (una operación con tres conjuntos y una zona): sus casos no se tocan.
     if (mesaRetirada(est, { marca: 'mesaParesCJ', unidad: 'aritmetica.conjuntos', de: 'pares-orden', a: 'juego-cartesiano',
       valores: v => { const de1a4 = x => Math.max(1, Math.min(4, Math.round(+x) || 1)); return { p: de1a4(v.a), b: de1a4(v.b) }; } })) cambio = true;
+    // 23 dic 2026 (etapa 19, tanda 2): en Inducción, dos retos de mesa conservan su posición y hoy piden otra cosa: el 4.º
+    // de «espira-sombra-3d» (era dejar el flujo a la mitad; hoy, igual de grande y negativo) y el 3.º de «espira-gira» (era
+    // lograr 0,15 Wb; hoy, 45° con el campo al máximo). Los logros se guardan por posición: quien logró el de antes
+    // aparecería con el de hoy logrado. Ese logro, y la ayuda vista, salen de la lista y quedan en `retosAntes`.
+    if (retoCambiado(est, { marca: 'retosIE19', unidad: 'fisica.induccion-electromagnetica', retos: { 'espira-sombra-3d': [3], 'espira-gira': [2] } })) cambio = true;
     if (juegosCambiados(est)) cambio = true;
     return cambio;
   }
@@ -167,6 +191,9 @@
   const entre = (v, a, b, si) => { const n = v === undefined || v === null || v === '' ? NaN : +v; return Number.isFinite(n) ? Math.max(a, Math.min(b, n)) : si; };
   // Lo mismo, llevado además al paso del control nuevo (cuando el paso de antes no cae en la grilla de hoy).
   const enPaso = (v, a, b, p, si) => Math.round((a + Math.round((entre(v, a, b, si) - a) / p) * p) * 1e6) / 1e6;
+  // ¿El caso se guardó con una versión de la unidad anterior a `hoy`? (cada caso lleva la versión de su unidad; sin ella es de antes).
+  const versionMenor = (x, hoy) => { const a = String(x || '0').split('.').map(Number), b = hoy.split('.').map(Number);
+    for (let k = 0; k < 3; k++) if ((a[k] || 0) !== (b[k] || 0)) return (a[k] || 0) < (b[k] || 0); return false; };
   const JUEGOS_CAMBIADOS = {
     'aritmetica.estadistica': {
       graficos: v => (v.p !== undefined ? null : { mesa: 'cuatro-barras', valores: { f0: entre(v.c, 2, 14, 8), f1: 5, f2: 3, f3: 4 } }),   // las cuatro barras de antes
@@ -284,13 +311,92 @@
       // El pie D partía la base de 8 en m y 8 − m; hoy la base mide 7: D queda en la misma proporción (el punto medio sigue en el medio).
       cevianas: v => (v.d !== undefined ? null : { d: enPaso(7 * entre(v.m, 1, 7, 2) / 8, 0.5, 6.5, 0.5, 2) }),
     },
+    // Etapa 19, tanda 2 (23 dic 2026): cuatro unidades más. Cada regla dice qué conserva.
+    'fisica.optica-geometrica': {
+      // El mismo rayo y el mismo material; el láser ya no apunta por la normal (0°): pasa a 10°, lo más cerca.
+      snell: v => (v.a < 10 ? { a: 10, m: ['agua', 'vidrio', 'diamante'].includes(v.m) ? v.m : 'agua' } : null),
+      // La luz salía del vidrio (1,5) o del diamante (2,42); hoy sale del agua (4/3). Se conserva el rayo que sale al aire: el
+      // mismo θ₂, al medio grado más cercano. Si no salía (reflexión total), queda en 48°, casi rasante: hoy el juego no pasa de ahí.
+      'reflexion-total': v => { if (v.m === undefined) return null; const s = (v.m === 'diamante' ? 2.42 : 1.5) * Math.sin(entre(v.a, 0, 40, 20) * Math.PI / 180);
+        return { a: s >= 1 ? 48 : enPaso(Math.asin(0.75 * s) * 180 / Math.PI, 0, 48, 0.5, 20) }; },
+      // El espejo era de f = 8 cm y hoy es de f = 10 cm, con el mismo control: el caso de antes se reconoce por la versión con
+      // que se guardó. La vela queda a la misma distancia medida en focos (dₒ · 10/8): la imagen sale del mismo tipo y con
+      // el mismo aumento (36 cm daría 45 y queda en 40, el tope).
+      'espejo-concavo': (v, mesa, c) => (!versionMenor(c && c.version, '0.2.0') || (c && c.valoresAntes !== undefined) ? null : { d: enPaso(1.25 * entre(v.d, 12, 36, 24), 14, 40, 1, 32) }),
+      // La misma lente de f = 10 cm; la vela llega hoy hasta 35 cm: la de 40 queda en 35.
+      'lente-delgada': v => (v.d > 35 ? { d: 35 } : null),
+    },
+    'geometria.prisma-y-piramide': {
+      // El prisma que se inclinaba es hoy el juego de la idea «prisma oblicuo», con el mismo ángulo θ (allá no cambia la
+      // arista; aquí no cambiaba la altura). El juego de esta idea es ahora una caja recta: el caso se muda a aquel.
+      prisma: v => (v.base !== undefined || v.th === undefined ? null : { mesa: 'juego-prisma-oblicuo', valores: { th: enPaso(v.th, 30, 90, 15, 60) } }),
+      // La misma pirámide de lado 4 y altura 6: el lado menor b lo deja el corte a 6b/4 de la punta (al entero más cercano).
+      'tronco-de-piramide': v => (v.h1 !== undefined ? null : { h1: enPaso(1.5 * entre(v.b, 1, 3.5, 2), 1, 6, 1, 4) }),
+      // La idea salió; su juego (la razón k de alturas) es, tal cual, la mesa «Escala al cubo»: el caso se muda a ella.
+      'semejanza-de-solidos': v => (v.t === undefined ? null : { mesa: 'escala', valores: { t: enPaso(v.t, 0.25, 1, 0.25, 0.75) } }),
+    },
+    'fisica.induccion-electromagnetica': {
+      // El imán que se acercaba es hoy un campo que sube: el polo N es el campo que entra y el S, el que sale, con la corriente
+      // que se opone al aumento (lo que mostraba la espira). El imán que se aleja o quieto no tiene par: abre como empieza el juego.
+      lenz: v => (v.campo !== undefined ? null : v.mueve !== 'acerca' ? { campo: 'entra', corr: 'horaria' }
+        : v.polo === 'S' ? { campo: 'sale', corr: 'horaria' } : { campo: 'entra', corr: 'antihoraria' }),
+      // Los mismos giros por segundo y el mismo instante: la onda va por el mismo punto. El pico ya no se elige (sale de las
+      // vueltas de alambre y hoy es de pocos voltios): N abre como empieza el juego.
+      generador: v => (v.N !== undefined ? null : { N: 200, fr: enPaso(v.fr, 1, 4, 1, 1), t: enPaso(v.t, 0, 1, 0.01, 0) }),
+      // El primario llega hoy a 400 vueltas y el secundario a 800. Con Np = 500 se conserva la razón Ns/Np (el mismo voltaje
+      // de salida, o el más cercano); un secundario de 900 o 1000 queda en 800.
+      transformador: v => { if (!(v.np > 400 || v.ns > 800)) return null; const np = enPaso(v.np, 100, 400, 100, 200);
+        return { np, ns: enPaso(entre(v.ns, 100, 1000, 400) * np / entre(v.np, 100, 500, 200), 100, 800, 100, 400) }; },
+    },
+    'geometria.solidos-de-revolucion': {
+      // El tronco de cilindro (radio 1,5) valía lo que un cilindro recto con la generatriz media: esa altura, en la misma
+      // proporción con el radio de hoy (4 cm), al entero más cercano.
+      cilindro: v => (v.h !== undefined ? null : { h: enPaso((entre(v.g1, 1, 3, 1.5) + entre(v.g2, 3, 4, 3.5)) / 2 * 4 / 1.5, 4, 12, 1, 6) }),
+      // El mismo ángulo del sector, 360° · r/g, al múltiplo de 30° más cercano.
+      desarrollo: v => (v.th !== undefined ? null : { th: enPaso(360 * entre(v.r, 1, 4, 3) / entre(v.g, 5, 8, 5), 30, 330, 30, 150) }),
+      // La esfera dentro de su cilindro (radio R) no tiene par en la pelota que se corta: abre como empieza el juego.
+      esfera: v => (v.d !== undefined ? null : { d: 1 }),
+      // La franja medía siempre 2 de alto y su área (20π) no dependía de dónde estaba: hoy es la rodaja de grosor 2.
+      'zona-y-casquete': v => (v.h !== undefined ? null : { h: 2 }),
+      // La misma distancia de G al eje; las medias (1,5; 2,5; 3,5) pasan al entero de arriba.
+      pappus: v => (v.d === undefined || Number.isInteger(v.d) ? null : { d: enPaso(v.d, 1, 7, 1, 2) }),
+    },
+    // Etapa 19, tanda 1 (23 dic 2026): tres unidades más (en Tipos de funciones e inversa todo caso viejo sigue valiendo).
+    'razonamiento-verbal.textos-filosoficos-y-cientificos': {
+      // El informe de los huertos es hoy el cuaderno de las lombrices, con el mismo control (oración 1 a 4): el caso de antes
+      // se reconoce por la versión con que se guardó. Se conserva la oración que solo propone (la 3 es hoy la 4); las demás
+      // (dato, método y límite) no tienen par y quedan en la 1, que es un dato observado. Igual que la mesa «informe».
+      'texto-cientifico': (v, mesa, c) => (!versionMenor(c && c.version, '0.3.0') || (c && c.valoresAntes !== undefined) ? null : { k: +v.k === 3 ? 4 : 1 }),
+      // Las cinco marcas del texto de la amistad (pregunta, término, tesis, objeción y respuesta) son hoy cuatro casos que
+      // se prueban contra la definición: ninguna tiene par. Abre como empieza el juego (caso 1), igual que la mesa «amistad».
+      'texto-filosofico': (v, mesa, c) => (!versionMenor(c && c.version, '0.3.0') || (c && c.valoresAntes !== undefined) ? null : { k: 1 }),
+    },
+    'razonamiento-verbal.lectura-en-ingles': {
+      // La idea tiene hoy mesa propia con su id, y el juego es esa mesa: el caso queda en ella. «Actually» (a) y «library» (b)
+      // siguen en el aviso; «used to» y «few» no, y quedan en «library». Leída como la palabra parecida, que es como abre.
+      'palabras-que-enganan': (v, mesa) => { if (v.s !== undefined) return null; const w = { k: v.k === 'a' ? 2 : 1, s: 'par' };
+        return mesa === 'palabras-que-enganan' ? w : { mesa: 'palabras-que-enganan', valores: w }; },
+      // La misma pregunta (qué propuesta cubre las tres oraciones) en la mesa propia de la idea: la que cubre todo es A; el
+      // detalle, B; la primera oración, C; la demasiado general, D. La oración que se miraba (f) ya no se elige.
+      'main-idea': (v, mesa) => { if (v.p !== undefined) return null; const w = { p: { main: 'A', detalle: 'B', primera: 'C', general: 'D' }[v.k] || 'B' };
+        return mesa === 'main-idea' ? w : { mesa: 'main-idea', valores: w }; },
+    },
+    'algebra.sucesiones-y-series': {
+      // La misma sucesión, por sus tres primeros términos: a₁, a₁ + k, a₁ + 2k, o a₁, a₁ · k, a₁ · k². El juego llega a 16:
+      // el tercer término de 2 · 3² = 18 y de 3 · 3² = 27 queda en 16 (esas dos ya no se leen como geométricas).
+      progresiones: v => { if (v.tipo === undefined) return null; const a1 = enPaso(v.a1, 1, 3, 1, 1), k = enPaso(v.k, 2, 3, 1, 2);
+        return v.tipo === 'multiplica' ? { a1, a2: a1 * k, a3: Math.min(16, a1 * k * k) } : { a1, a2: a1 + k, a3: a1 + 2 * k }; },
+      // Dos términos iniciales que se sumaban (cada término, la suma de los dos anteriores) no tienen par en el tanque con
+      // su bomba (aₙ₊₁ = aₙ/2 + β): abre como empieza el juego.
+      recurrencia: v => (v.b !== undefined ? null : { a1: 1000, b: 400 }),
+    },
   };
   function juegosCambiados(est) {
     let cambio = false;
     for (const c of Array.isArray(est.coleccion) ? est.coleccion : []) {
       const de = c && JUEGOS_CAMBIADOS[c.unidad], idea = de && String(c.mesa || '').replace(/^juego-/, '');
       if (!de || !Object.prototype.hasOwnProperty.call(de, idea) || !c.valores || typeof c.valores !== 'object') continue;
-      const w = de[idea](c.valores, c.mesa);
+      const w = de[idea](c.valores, c.mesa, c);
       if (!w) continue;
       if (c.valoresAntes === undefined) c.valoresAntes = c.valores;
       // Si el juego nuevo no puede mostrar el caso y una mesa libre sí, el caso se muda a esa mesa.
@@ -793,6 +899,48 @@
     // la nueva le queda por hacer.
     { u: 'aritmetica.logica-proposicional', p: 'prediccionLP', e: 'estudiadaLP',
       cambian: ['conectivos', 'condicional', 'tautologia', 'de-morgan', 'cuantificadores'], antes: ['conectivos', 'condicional', 'tautologia', 'de-morgan', 'cuantificadores'] },
+    // Etapa 19 (23 dic): Lectura en inglés conservó palabras-que-enganan, main-idea y stated-or-not, los tres con otra
+    // Predice, y sumó palabras-pequenas e infer (docs/etapa19/propuesta-verbal-ingles.md, decisión 1). Quien terminó las
+    // tres de antes conserva «Ya la estudié»; las nuevas le quedan por hacer.
+    { u: 'razonamiento-verbal.lectura-en-ingles', p: 'prediccionLEI', e: 'estudiadaLEI',
+      cambian: ['palabras-que-enganan', 'main-idea', 'stated-or-not'], antes: ['palabras-que-enganan', 'main-idea', 'stated-or-not'] },
+    // Etapa 19 (23 dic): Textos filosóficos y científicos conservó texto-cientifico y texto-filosofico, los dos con otra
+    // Predice, y sumó metodo y contraejemplo (docs/etapa19/propuesta-verbal-filosoficos.md, decisión 1). Quien terminó
+    // las dos de antes conserva «Ya la estudié»; las nuevas le quedan por hacer.
+    { u: 'razonamiento-verbal.textos-filosoficos-y-cientificos', p: 'prediccionTFC', e: 'estudiadaTFC',
+      cambian: ['texto-cientifico', 'texto-filosofico'], antes: ['texto-cientifico', 'texto-filosofico'] },
+    // Etapa 19 (23 dic): Sucesiones y series (Álgebra) conservó progresiones, limite, recurrencia y telescopica con otra
+    // Predice y serie-geometrica con la misma; salió gauss y entró suma-parcial (docs/etapa19/propuesta-algebra-sucesiones.md,
+    // decisión 3). Quien terminó las seis de antes conserva «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'algebra.sucesiones-y-series', p: 'prediccionSYS', e: 'estudiadaSYS',
+      cambian: ['progresiones', 'limite', 'recurrencia', 'telescopica'], antes: ['progresiones', 'limite', 'recurrencia', 'gauss', 'telescopica', 'serie-geometrica'] },
+    // Etapa 19 (23 dic): Tipos de funciones e inversa (Álgebra) conservó sus cinco ids, los cinco con otra Predice
+    // (docs/etapa19/propuesta-algebra-funciones-inversa.md). Quien terminó las cinco conserva «Ya la estudié».
+    { u: 'algebra.tipos-de-funciones-e-inversa', p: 'prediccionTFI', e: 'estudiadaTFI',
+      cambian: ['paridad', 'monotona', 'inyectiva', 'inversa', 'modelacion'], antes: ['paridad', 'monotona', 'inyectiva', 'inversa', 'modelacion'] },
+    // Etapa 19 (23 dic): Prisma y pirámide conservó prisma, piramide, tronco-de-piramide y tronco-de-prisma; los tres
+    // primeros con otra Predice (tronco-de-prisma pregunta lo mismo, con las mismas opciones). Salieron paralelepipedo y
+    // semejanza-de-solidos; entraron prisma-oblicuo y volumen-piramide (docs/etapa19/propuesta-geometria.prisma-y-piramide.md,
+    // decisiones 1 y 7). Quien terminó las seis de antes conserva «Ya la estudié»; las dos nuevas le quedan por hacer.
+    { u: 'geometria.prisma-y-piramide', p: 'prediccionPPI', e: 'estudiadaPPI',
+      cambian: ['prisma', 'piramide', 'tronco-de-piramide'], antes: ['prisma', 'paralelepipedo', 'piramide', 'tronco-de-piramide', 'tronco-de-prisma', 'semejanza-de-solidos'] },
+    // Etapa 19 (23 dic): Óptica geométrica conservó sus seis ids, los seis con otra Predice, sin sumar ideas
+    // (docs/etapa19/propuesta-fisica.optica-geometrica.md). Las predicciones viejas sin huella se vuelven a preguntar, una
+    // vez; quien terminó las seis conserva «Ya la estudié».
+    { u: 'fisica.optica-geometrica', p: 'prediccionOG', e: 'estudiadaOG',
+      cambian: ['snell', 'reflexion-total', 'espejo-plano', 'espejo-concavo', 'lente-delgada', 'fabricante'], antes: ['snell', 'reflexion-total', 'espejo-plano', 'espejo-concavo', 'lente-delgada', 'fabricante'] },
+    // Etapa 19 (23 dic): Inducción electromagnética conservó sus seis ids, sin sumar ideas; cinco con otra Predice (las de
+    // las ideas 2, 3, 4 y 6 las adelantaba la mesa 3D «Donde nace la corriente»); generador pregunta lo mismo, con las
+    // mismas opciones (docs/etapa19/propuesta-fisica.induccion-electromagnetica.md). Las predicciones viejas sin huella de
+    // las cinco se vuelven a preguntar, una vez; quien terminó las seis conserva «Ya la estudié».
+    { u: 'fisica.induccion-electromagnetica', p: 'prediccionIEM', e: 'estudiadaIEM',
+      cambian: ['flujo', 'faraday', 'lenz', 'barra-movil', 'transformador'], antes: ['flujo', 'faraday', 'lenz', 'barra-movil', 'generador', 'transformador'] },
+    // Etapa 19 (23 dic): Cilindro, cono y esfera conservó sus seis ids, los seis con otra Predice, sin sumar ideas
+    // (zona-y-casquete pasó antes que esfera; la de esfera la adelantaba la mesa «El torno»;
+    // docs/etapa19/propuesta-geometria.solidos-de-revolucion.md). Las predicciones viejas sin huella se vuelven a
+    // preguntar, una vez; quien terminó las seis conserva «Ya la estudié».
+    { u: 'geometria.solidos-de-revolucion', p: 'prediccionSR', e: 'estudiadaSR',
+      cambian: ['cilindro', 'cono', 'desarrollo', 'zona-y-casquete', 'esfera', 'pappus'], antes: ['cilindro', 'cono', 'desarrollo', 'esfera', 'zona-y-casquete', 'pappus'] },
     // Etapa 18 (22 dic): Números reales conservó orden (con otra Predice), intervalos y acotados (misma pregunta y mismos
     // ids de opción, con la notación ⟨a; b⟩); perdió tabla-operacion (la enseña Diagramas de flujo) y sumó notacion y
     // acotar (docs/etapa18/propuesta-algebra.md). Quien terminó las cuatro de antes conserva «Ya la estudié».
@@ -849,6 +997,23 @@
       }
     }
     for (const c of casos) { c.mesa = a; c.valores = valores(c.valores || {}); }
+    return true;
+  }
+  // Retos de mesa que cambiaron de contenido sin cambiar de posición (`retos`: mesa → posiciones). Lo logrado y lo visto con
+  // ayuda se guardan por posición (lab.logradas y lab.ayudas), así que lo de antes contaría para un reto que el alumno no
+  // ha hecho. Una sola vez (marca): saca esas posiciones y las deja en lab.retosAntes, para que nada se borre.
+  function retoCambiado(est, { marca, unidad, retos }) {
+    if (est[marca] >= 1) return false;
+    est[marca] = 1;
+    const lab = est.teoria && est.teoria[unidad] && est.teoria[unidad].lab;
+    for (const [mesa, cuales] of Object.entries(lab ? retos : {})) {
+      const l = lab.logradas && lab.logradas[mesa], ay = lab.ayudas && lab.ayudas[mesa], antes = { logradas: [], ayudas: {} };
+      for (const k of cuales) {
+        if (Array.isArray(l) && l.includes(k)) { l.splice(l.indexOf(k), 1); antes.logradas.push(k); }
+        if (ay && typeof ay === 'object' && ay[k] !== undefined) { antes.ayudas[k] = ay[k]; delete ay[k]; }
+      }
+      if (antes.logradas.length || Object.keys(antes.ayudas).length) (lab.retosAntes = lab.retosAntes || {})[mesa] = antes;
+    }
     return true;
   }
   // Regla general (22 dic 2026) para los juegos de las ideas en el laboratorio. El juego de una idea es una mesa con el id

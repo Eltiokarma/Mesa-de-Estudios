@@ -1142,6 +1142,24 @@ const V = {
     for (let x = 0; x <= 30; x += 0.5) for (let y = d.n0; y <= 30; y += 0.5) if (x + y >= d.s && z([x, y]) < min - 1e-9) throw new Error('hay un punto de la región con menos');
     return { correcta: min, errores: { 'VER-el-otro-vertice': Math.max(z(A), z(B)), 'TAL-ORIGEN-cero-en-el-origen': 0, 'UNA-ignora-una-restriccion': z([0, d.n0]) } }; },
 
+  // tfi-01 y tfi-02 (reserva, 23 dic, etapa 19 de álgebra: «Tipos de funciones e inversa»). La plantilla
+  // tipos-funciones-practica no tiene motor: se rehace aquí. tfi-01: f⁻¹(q) buscando entre −100 y 100 la entrada entera que
+  // da q (y que sea una sola). tfi-02: el mínimo de x² + Bx + C en [a; b] recorriendo el intervalo de milésima en milésima.
+  'tfi-01': d => { const f = x => d.m * x + d.b, xs = []; for (let x = -100; x <= 100; x++) if (f(x) === d.q) xs.push(x);
+    if (xs.length !== 1) throw new Error('tfi-01: f⁻¹(q) no es una sola entrada entera');
+    return { correcta: xs[0], errores: { 'TFI-INV-DIRECTA-calcula-f': f(d.q), 'TFI-INV-MULTIPLICA-multiplica-en-vez-de-dividir': (d.q - d.b) * d.m, 'TFI-INV-RECIPROCO-calcula-1-entre-f': 1 / f(d.q) } }; },
+  'tfi-02': d => { const f = x => x * x + d.B * x + d.C; let min = Infinity, max = -Infinity, xmin = NaN;
+    for (let i = 0; i <= 1000 * (d.b - d.a); i++) { const x = d.a + i / 1000, y = f(x); if (y < min) { min = y; xmin = x; } if (y > max) max = y; }
+    return { correcta: Math.round(min * 1e6) / 1e6, errores: { 'TFI-EXT-BORDE-evalua-solo-el-borde': f(d.a), 'TFI-VERT-ENTRADA-da-la-x-del-vertice': Math.round(xmin * 1e6) / 1e6, 'TFI-MIN-MAX-da-el-maximo': max } }; },
+  // sys-01 y sys-02 (reserva, 23 dic, etapa 19 de álgebra: «Sucesiones y series»). La plantilla sucesiones-practica no
+  // tiene motor: se rehace aquí. sys-01: los términos de Sₙ = bⁿ − 1 sumando uno por uno hasta que la suma acumulada
+  // llega a Sₙ (cada término es lo que falta). sys-02: el cociente con n = 10⁸, que debe quedar a menos de 10⁻⁶ del
+  // límite.
+  'sys-01': d => { const S = n => d.b ** n - 1, t = []; let acum = 0; for (let n = 1; n <= d.m + 1; n++) { t.push(S(n) - acum); acum += t[n - 1]; }
+    return { correcta: t[d.m - 1], errores: { 'SYS-SN-ES-AN-da-la-suma': S(d.m), 'SYS-RESTA-SIGUIENTE-da-el-termino-siguiente': t[d.m], 'SYS-POT-da-la-potencia-sola': d.b ** (d.m - 1) } }; },
+  'sys-02': d => { const f = n => (d.a * n * n + d.b) / (d.c * n * n + d.e * n), y = f(1e8), L = Math.round(y * 1e4) / 1e4;
+    if (Math.abs(f(1e9) - L) > 1e-6) throw new Error('sys-02: el cociente no se queda quieto');
+    return { correcta: L, errores: { 'SYS-LIM-INV-divide-al-reves': 1 / L, 'SYS-LIM-N1-reemplaza-n-por-1': f(1), 'SYS-LIM-CERO-todo-se-va-a-cero': 0 } }; },
   // ---------------- Reserva de geometría (rutina de matemática C) ----------------
   // cg-01 a si-02: congruencia, segmentos-angulos y simetria (en "reserva": las formas de geometría ya tienen 10 pares;
   // geo-05, de Relaciones métricas, volvió a las formas el 18 nov en el lugar que dejó geo-13).
@@ -1781,6 +1799,28 @@ const V = {
     for (let dia = 0; dia <= 30 * 24 && x === null; dia++) if (d.V1 * (d.t1 * 30 - dia) + d.V2 * (d.t2 * 30 - dia) === 0) x = dia / 30;
     return { correcta: x, errores: { 'promedia-los-plazos': (d.t1 + d.t2) / 2, 'suma-los-plazos': d.t1 + d.t2, 'plazo-de-la-letra-mayor': d.V1 > d.V2 ? d.t1 : d.t2 } };
   },
+  // prp-01 y prp-02 (23 dic, etapa 19, Prisma y pirámide; reserva). geo-prisma-piramide es un generador sin motor: aquí se
+  // calcula aparte. prp-01: la pirámide con coordenadas (punta en (0, 0, h), vértice de la base en (ℓ/2, ℓ/2, 0)); la
+  // altura sale de la arista y la distancia del centro al vértice. prp-02: el tronco de prisma partido en tres pirámides
+  // de base triangular (B · h ÷ 3 cada una, una por arista), que suman B · (a + b + c) ÷ 3.
+  'prp-01': d => { const R = Math.hypot(d.l / 2, d.l / 2), h = Math.sqrt(d.e * d.e - R * R);
+    return { correcta: Math.round(h * 1e9) / 1e9, errores: { 'GE-PP1-mitad': Math.sqrt(d.e * d.e - (d.l / 2) ** 2), GE21: d.e, GE19: d.e - d.l / 2 } }; },
+  'prp-02': d => { const V = [d.a, d.b, d.c].reduce((s, x) => s + d.B * x / 3, 0);
+    return { correcta: V, errores: { 'GE-PP4-mayor': d.B * Math.max(d.a, d.b, d.c), 'GE-PP4-menor': d.B * Math.min(d.a, d.b, d.c), 'GE-PP4-suma': d.B * (d.a + d.b + d.c) } }; },
+  // iem-01 e iem-02 (23 dic, etapa 19, Inducción electromagnética; reserva). El motor de la escena induccion da el
+  // transformador (iem-01: se toma el secundario como entrada, con las vueltas en la razón de los voltajes, y su «Is» es
+  // la corriente de la red) y la barra sobre rieles (iem-02: fem e I de femMovimiento; P = ε·I).
+  'iem-01': d => { const t = motor('induccion').transformador(d.Vs, d.Vp, d.Vs, d.Is);
+    return { correcta: t.Is, errores: { 'IEM-corriente-sube-con-voltaje': t.errores.razonInvertida.Is, 'IEM-corriente-no-cambia': t.errores.sinCambio.Is,
+      'IEM-razon-dos-veces': t.Is * d.Vs / d.Vp } }; },
+  'iem-02': d => { const m = motor('induccion').femMovimiento(d.B, d.Lcm / 100, d.v, d.R), sinL = m.errores.sinL;
+    return { correcta: m.fem * m.I, errores: { 'IEM-barra-sin-largo': sinL * sinL / d.R, 'IEM-potencia-por-R': m.fem * m.fem * d.R, 'IEM-potencia-es-corriente': m.I } }; },
+  // og-01 y og-02 (23 dic, etapa 19, Óptica geométrica; reserva). og-01: el motor de la escena optica-lente-delgada da la
+  // imagen de la lupa (i < 0: virtual). og-02: sin motor; las potencias de las dos lentes, con f en metros, se suman.
+  'og-01': d => { const im = motor('optica-lente-delgada').imagen(d.o, d.f, 1);
+    return { correcta: im.i, errores: { 'OG-imagen-sin-signo': -im.i, 'OG-suma-inversas': 1 / (1 / d.f + 1 / d.o), 'OG-resta-distancias': d.o - d.f } }; },
+  'og-02': d => { const P = 100 / d.f1 + 100 / d.f2;
+    return { correcta: P, errores: { 'OG-potencia-sin-signo': 100 / d.f1 + Math.abs(100 / d.f2), 'OG-potencia-en-cm': P / 100, 'OG-suma-focos': 100 / (d.f1 + d.f2) } }; },
 
   // arl-01 y arl-02 (reserva, 22 dic, Etapa 18: «Áreas y líneas notables»). Ítems de la práctica trig-areas, verificados
   // sin su generador: el triángulo se arma con coordenadas y el área sale del cordón (shoelace); el inradio, de la distancia

@@ -220,29 +220,32 @@
       lectura: v => [C, ` = ${v.c}: `, NT, ` = ${v.c + 1} trozos ${largoJ1(v.c)}`],
       minimo: 3,
     },
+    // Predice (23 dic 2026): el aro cortado en trozos iguales es una situación de la mesa «La sierra y la balanza»; aquí se
+    // pide un paso más, que la mesa no arma: los cortes del aro (cerrado) y después los de cada trozo suelto (abierto).
     predice: {
-      pregunta: 'Un aro de alambre de 60 cm, cerrado, se corta en trozos de 12 cm. ¿Cuántos cortes hacen falta?',
+      pregunta: 'Un aro de alambre de 60 cm, cerrado, se corta en trozos de 12 cm. Después, cada trozo se corta por la mitad. ¿Cuántos cortes se hacen en total?',
       datos: ['Aro: alambre cerrado, con sus dos puntas unidas.'],
       voz: 'Piensa qué hace el primer corte.',
       opciones: [
-        { id: 'menos', texto: '4 cortes', error: 'RMP1', siFuera: 'En la soga sí sobraba una punta y los cortes eran uno menos que los trozos. Pero el aro no tiene puntas: con 4 cortes queda un trozo de 24 cm.' },
-        { id: 'c', texto: '5 cortes', correcta: true },
-        { id: 'mas', texto: '6 cortes', error: 'RMP1', siFuera: 'Contar los trozos está bien: 60 ÷ 12 = 5. Pero con 6 cortes saldrían 6 trozos de 10 cm.' },
+        { id: 'menos', texto: '9 cortes', error: 'RMP1', siFuera: 'En la soga sí sobraba una punta y los cortes eran uno menos que los trozos. Pero el aro no tiene puntas: con 4 cortes queda un trozo de 24 cm.' },
+        { id: 'c', texto: '10 cortes', correcta: true },
+        { id: 'mas', texto: '15 cortes', error: 'RMP1', siFuera: 'Contar los trozos está bien: 60 ÷ 12 = 5. Pero cada trozo suelto ya tiene dos puntas: partirlo por la mitad pide 1 corte, no 2.' },
       ],
       dibujo: fig({ escena: 'soga', cerrada: true, cortes: 0, rotL: { t: 'Aro de 60 cm', papel: 'dato' }, rotTrozo: { t: 'trozos de 12 cm', papel: 'factor' } }),
-      revelar: fig({ escena: 'soga', cerrada: true, cortes: 5, rotL: { t: 'Aro de 60 cm', papel: 'dato' }, rotTrozo: { t: '5 cortes y 5 trozos', papel: 'seguro' } }),
-      coincide: 'Coincide: el aro sale en 5 trozos de 12 cm, y cada trozo queda entre dos cortes.',
+      revelar: fig({ escena: 'soga', cerrada: true, cortes: 10, rotL: { t: 'Aro de 60 cm', papel: 'dato' }, rotTrozo: { t: '5 + 5 = 10 cortes', papel: 'seguro' } }),
+      coincide: 'Coincide: el aro pide 5 cortes para sus 5 trozos de 12 cm, y cada trozo, 1 corte más.',
       noCoincide: 'Revisemos qué hace el primer corte en un aro que no tiene puntas.',
     },
     mira: {
       pieza: PZ,
-      datos: { escena: 'soga', cerrada: true, cortes: [0, 1, 5], rotL: { t: 'Aro de 60 cm', papel: 'dato' },
-        rotTrozo: [{ t: 'trozos de 12 cm', papel: 'factor' }, { t: 'abierto: una soga de 60 cm', papel: 'factor' }, { t: '5 cortes y 5 trozos', papel: 'seguro' }] },
+      datos: { escena: 'soga', cerrada: true, cortes: [0, 1, 5, 10], rotL: { t: 'Aro de 60 cm', papel: 'dato' },
+        rotTrozo: [{ t: 'trozos de 12 cm', papel: 'factor' }, { t: 'abierto: una soga de 60 cm', papel: 'factor' }, { t: '5 cortes y 5 trozos', papel: 'factor' }, { t: '5 + 5 = 10 cortes', papel: 'seguro' }] },
       voz: 'Primero se cuentan los trozos.',
       pasos: [
-        { estado: { corte: 0 }, texto: 'Los trozos se cuentan dividiendo 60 entre 12: salen 5 trozos. Falta ver cuántos cortes piden.', ecuacion: [NT, ' = 60 ÷ 12 = 5'] },
+        { estado: { corte: 0 }, texto: 'Los trozos de 12 cm se cuentan dividiendo 60 entre 12: salen 5 trozos. Falta ver cuántos cortes piden.', ecuacion: [NT, ' = 60 ÷ 12 = 5'] },
         { estado: { corte: 1 }, texto: 'El primer corte no suelta ningún trozo: solo abre el aro. Queda una soga de 60 cm, con dos puntas.' },
-        { estado: { corte: 2 }, texto: 'Esa soga abierta, en 5 trozos, pide 4 cortes más, uno menos que los trozos. En total son tantos cortes como trozos.', ecuacion: [C, ' = 1 + 4 = ', F('5')] },
+        { estado: { corte: 2 }, texto: 'Esa soga abierta, en 5 trozos, pide 4 cortes más, uno menos que los trozos. En el aro son tantos cortes como trozos.', ecuacion: [C, ' = 1 + 4 = 5'] },
+        { estado: { corte: 3 }, texto: 'Cada trozo de 12 cm ya está suelto y tiene dos puntas: partirlo por la mitad pide 1 corte. Son 5 cortes más.', ecuacion: ['5 + 5 = ', F('10'), ' cortes'] },
       ],
     },
     regla: {
@@ -1801,7 +1804,7 @@
     pieza: PZ,
     aprendizaje: 'Una pesada tiene tres resultados; repartiendo en tercios, k pesadas revisan hasta 3 a la k canicas.',
     actividad: 'Repartir 9 canicas en la balanza y ver cuántas quedan sin descartar.',
-    // Lee: la canica distinta, los tres resultados, las letras y qué mirar. No dice cuántas pesadas piden 10 (Predice).
+    // Lee: la canica distinta, los tres resultados, las letras y qué mirar. No dice cuántas pesadas piden 28 (Predice).
     lee: {
       tarjetas: [
         { titulo: 'Una canica distinta', texto: 'En una bolsa hay 9 canicas que se ven iguales, pero una, hecha de otro vidrio, pesa un poco más. Solo hay una balanza de dos platillos, sin pesas, para encontrarla.',
@@ -1831,40 +1834,41 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'Entre 10 canicas iguales a la vista, una pesa más que las otras. Con una balanza de dos platillos, ¿cuántas pesadas aseguran encontrarla?',
+      pregunta: 'Entre 28 canicas iguales a la vista, una pesa más que las otras. Con una balanza de dos platillos, ¿cuántas pesadas aseguran encontrarla?',
       datos: [D6_UNA],
       voz: 'Piensa en el peor caso de cada pesada.',
       opciones: [
-        { id: 'menos', texto: '2 pesadas', error: 'RMP237', siFuera: 'Con 9 canicas sí bastaban 2, bien pensado. Pero con 10, la primera pesada puede dejar 4 sospechosas, y 4 no se resuelven en una.' },
-        { id: 'c', texto: '3 pesadas', correcta: true },
-        { id: 'mitades', texto: '4 pesadas', error: 'RMP238', siFuera: 'Partir en mitades funciona, pero desperdicia el resultado «parejo»: con tres grupos alcanza con menos.' },
+        { id: 'menos', texto: '3 pesadas', error: 'RMP237', siFuera: 'Con 27 canicas sí bastarían 3, bien pensado. Pero con 28, la primera pesada puede dejar 10 sospechosas, y 10 no se resuelven en dos.' },
+        { id: 'c', texto: '4 pesadas', correcta: true },
+        { id: 'mitades', texto: '5 pesadas', error: 'RMP238', siFuera: 'Partir en mitades funciona, pero desperdicia el resultado «parejo»: con tres grupos alcanza con menos.' },
       ],
-      dibujo: fig({ escena: 'balanza', balanzas: [{ izq: [], der: [], estado: 'duda' }], afuera: [can(10)], rotAfuera: 'Canicas' }),
-      revelar: fig({ escena: 'balanza', balanzas: [{ izq: [can(3)], der: [can(3)], estado: 'duda' }], afuera: [can(4)], nota: [{ t: '3 pesadas: 10 → 4 → 2 → 1', papel: 'seguro' }] }),
-      coincide: 'Coincide: 3 contra 3 puede dejar 4; 4 en una pesada pueden dejar 2, y 2 se resuelven en otra.',
-      noCoincide: 'Revisemos el peor caso de cada pesada, empezando por 3 contra 3.',
+      dibujo: fig({ escena: 'balanza', balanzas: [{ izq: [], der: [], estado: 'duda' }], afuera: [can(28)], rotAfuera: 'Canicas' }),
+      revelar: fig({ escena: 'balanza', balanzas: [{ izq: [can(9)], der: [can(9)], estado: 'duda' }], afuera: [can(10)], nota: [{ t: '4 pesadas: 28 → 10 → 4 → 2 → 1', papel: 'seguro' }] }),
+      coincide: 'Coincide: 9 contra 9 puede dejar 10; después quedan 4, después 2, y 2 se resuelven en la última.',
+      noCoincide: 'Revisemos el peor caso de cada pesada, empezando por 9 contra 9.',
     },
     mira: {
       pieza: PZ,
-      datos: { escena: 'balanza', balanzas: [{ izq: [[can(3)], [can(1)], [can(1)]], der: [[can(3)], [can(1)], [can(1)]], estado: 'duda' }], afuera: [[can(4)], [can(2)], []], notas: 1,
-        nota: [{ t: '3 pesadas', papel: 'seguro', desde: 2 }] },
+      datos: { escena: 'balanza', balanzas: [{ izq: [[can(9)], [can(3)], [can(1)], [can(1)]], der: [[can(9)], [can(3)], [can(1)], [can(1)]], estado: 'duda' }], afuera: [[can(10)], [can(4)], [can(2)], []], notas: 1,
+        nota: [{ t: '4 pesadas', papel: 'seguro', desde: 3 }] },
       voz: 'Mira siempre el peor resultado.',
       pasos: [
-        { estado: { corte: 0 }, texto: '3 contra 3 y 4 afuera. Lo peor es que quede pareja: quedan 4 sospechosas.', ecuacion: ['10  →  4'] },
-        { estado: { corte: 1 }, texto: 'Con 4: 1 contra 1 y 2 afuera. Lo peor deja 2 sospechosas.', ecuacion: ['4  →  2'] },
-        { estado: { corte: 2 }, texto: 'Con 2: 1 contra 1, y la que baja es la distinta. Son 3 pesadas; con 2 solo se revisan 9 canicas.', ecuacion: [K, ' = ', F('3')] },
+        { estado: { corte: 0 }, texto: '9 contra 9 y 10 afuera. Lo peor es que quede pareja: quedan 10 sospechosas.', ecuacion: ['28  →  10'] },
+        { estado: { corte: 1 }, texto: 'Con 10: 3 contra 3 y 4 afuera. Lo peor es que quede pareja otra vez: quedan 4.', ecuacion: ['10  →  4'] },
+        { estado: { corte: 2 }, texto: 'Con 4: 1 contra 1 y 2 afuera. Lo peor deja 2 sospechosas.', ecuacion: ['4  →  2'] },
+        { estado: { corte: 3 }, texto: 'Con 2: 1 contra 1, y la que baja es la distinta. Son 4 pesadas; con 3 solo se revisan 27 canicas.', ecuacion: [K, ' = ', F('4')] },
       ],
     },
     regla: {
       texto: 'Una pesada tiene tres resultados: baja la izquierda, baja la derecha o queda pareja. Si las sospechosas se reparten en tres grupos lo más parejos posible, cualquier resultado deja un tercio. Así, k pesadas revisan hasta 3 a la k canicas: el mínimo es el menor k con 3 a la k que alcanza a N.',
-      ecuacion: ['3² = 9 < 10 ≤ 27 = 3³  →  ', K, ' = ', F('3')],
-      dibujo: fig({ escena: 'balanza', balanzas: [{ izq: [can(3)], der: [can(3)], estado: 'duda' }], afuera: [can(4)], nota: 'N = 10: grupos de 3, 3 y 4' }),
+      ecuacion: ['3³ = 27 < 28 ≤ 81 = 3⁴  →  ', K, ' = ', F('4')],
+      dibujo: fig({ escena: 'balanza', balanzas: [{ izq: [can(9)], der: [can(9)], estado: 'duda' }], afuera: [can(10)], nota: 'N = 28: grupos de 9, 9 y 10' }),
       condicion: 'se sabe que la canica distinta pesa más (o que pesa menos) y todas las demás pesan igual. Si no se sabe si pesa más o menos, hacen falta más pesadas.',
       voz: 'Tres resultados, tres grupos.',
     },
     // En el mundo (docs/teoria.md, 4k). Dorfman (1943), Annals of Mathematical Statistics 14(4): 436–440: analizar mezclas
     // de muestras ahorra pruebas. Una prueba tiene dos resultados (la balanza, tres): la misma regla con base 2. Sin los
-    // números de la Predice (10 canicas, 3 pesadas).
+    // números de la Predice (28 canicas, 4 pesadas).
     mundo: {
       hecho: 'Mezclar muestras ahorra pruebas de laboratorio',
       parrafos: [
@@ -2016,7 +2020,7 @@
       respuesta: [{ negrita: 'C' }, ', ', K, ' = ', F('4 pesadas')] }),
   ];
   minimoPes.ejemplos = EJEMPLOS_MIN;
-  juntar('minimo-de-pesadas', EJEMPLOS_MIN, ['pes|10', 'pes|9']);
+  juntar('minimo-de-pesadas', EJEMPLOS_MIN, ['pes|28', 'pes|9']);
 
   // ---------- Glosario ----------
   // Las palabras que esta unidad estrena en el curso, de 2 a 4 por idea, con «simple» y tres ejemplos que no traen la

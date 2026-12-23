@@ -1,0 +1,85 @@
+{
+  "titulo": "Inducción electromagnética: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "El plano de una espira de 2 m² forma 53° con las líneas de un campo de 0,4 T. ¿Cuánto vale el flujo que la atraviesa? Datos: Flujo: Φ = B·A·cos θ, con θ el ángulo entre el campo y la normal de la espira. El ángulo con la normal y el ángulo con el plano suman 90°. cos 37° = 0,8; cos 53° = 0,6; cos 60° = 0,5. Alternativas: A) 0,8 Wb   B) 0,64 Wb   C) 0,48 Wb   D) 0,16 Wb   E) 0,4 Wb",
+      "respuesta": "B) 0,64 Wb",
+      "pasos": [
+        "θ = 90° − 53° = 37°",
+        "Φ = 0,4·2·0,8 = 0,64 Wb"
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "En una bobina de 20 vueltas, el flujo de cada vuelta pasa de 0,4 Wb a 0,1 Wb en 0,5 s. ¿Qué fem media se induce? Datos: Ley de Faraday: |ε| = N·|ΔΦ|/Δt. Cambio del flujo: ΔΦ = Φ final − Φ inicial. Alternativas: A) 6 V   B) 20 V   C) 0,6 V   D) 4 V   E) 12 V",
+      "respuesta": "E) 12 V",
+      "pasos": [
+        "|ΔΦ| = 0,3 Wb",
+        "|ε| = 20·0,3/0,5 = 12 V"
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "El campo de un electroimán sale de la pantalla y sube. ¿En qué sentido circula la corriente de la espira, mirando la pantalla? Datos: Ley de Lenz: la corriente inducida hace un campo contra el cambio del flujo. Mano derecha: pulgar con el campo de la espira; los dedos giran como su corriente. Alternativas: A) no circula corriente   B) cambia de sentido a cada rato   C) horario   D) antihorario",
+      "respuesta": "C) horario",
+      "pasos": [
+        "El flujo que sale sube.",
+        "La espira hace un campo que entra; con el pulgar entrando, los dedos giran en sentido horario."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Una barra de 25 cm corre a 4 m/s sobre dos rieles unidos por 0,5 Ω, en un campo perpendicular de 0,8 T. ¿Qué corriente circula? Datos: Barra que corre en un campo perpendicular: ε = B·ℓ·v. Corriente: I = |ε|/R. 1 m = 100 cm. Alternativas: A) 160 A   B) 0,4 A   C) 1,6 A   D) 6,4 A   E) 0,16 A",
+      "respuesta": "C) 1,6 A",
+      "pasos": [
+        "ε = 0,8·0,25·4 = 0,8 V; I = 0,8/0,5 = 1,6 A"
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Una fem alterna senoidal tiene un pico de 60√2 V. ¿Cuál es su valor eficaz? Datos: Valor eficaz de una senoide: el pico entre √2. Alternativas: A) ≈ 42,43 V   B) ≈ 84,85 V   C) 60 V   D) 120 V",
+      "respuesta": "C) 60 V",
+      "pasos": [
+        "ε_ef = 60√2/√2 = 60 V"
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Un transformador ideal tiene 500 vueltas en el primario y 2 500 en el secundario. El primario recibe 220 V y 2 A. ¿Qué corriente sale del secundario? Datos: Transformador ideal: V_s/V_p = N_s/N_p. Transformador ideal: V_p·I_p = V_s·I_s. Alternativas: A) 1 A   B) 0,4 A   C) 0,08 A   D) 2 A",
+      "respuesta": "B) 0,4 A",
+      "pasos": [
+        "V_s = 220·2 500/500 = 1 100 V",
+        "I_s = 220·2/1 100 = 0,4 A"
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Una bobina de 200 vueltas, de 200 cm² cada una, está de frente a un campo que pasa de 0,2 T a 0,8 T en 40 ms. ¿Qué fem media se induce? Datos: Ley de Faraday: |ε| = N·|ΔΦ|/Δt. Flujo: Φ = B·A·cos θ, con θ el ángulo entre el campo y la normal de la espira. 1 m² = 10 000 cm². 1 s = 1000 ms. Alternativas: A) 60 V   B) 100 V   C) 0,06 V   D) 80 V",
+      "respuesta": "A) 60 V",
+      "pasos": [
+        "|ΔΦ| = (0,8 − 0,2)·0,02 = 0,012 Wb",
+        "|ε| = 200·0,012/0,04 = 60 V"
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Una bobina de 100 vueltas, de 0,1 m², da 50 vueltas por segundo en un campo de 0,5 T. ¿Cuál es el pico de su fem? Datos: Pico de la fem de un generador: ε_máx = N·B·A·ω, con ω = 2π·f. π ≈ 3,14. Alternativas: A) 250 V   B) ≈ 2 220,3 V   C) 1 570 V   D) 785 V   E) ≈ 1 110,2 V",
+      "respuesta": "C) 1 570 V",
+      "pasos": [
+        "ω = 2·3,14·50 = 314 rad/s",
+        "ε_máx = 100·0,5·0,1·314 = 1 570 V"
+      ]
+    }
+  ]
+}

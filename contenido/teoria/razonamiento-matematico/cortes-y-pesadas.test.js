@@ -141,13 +141,13 @@ test('«Así se resuelve»: la respuesta es la del resolvedor aparte (200 semill
 
 test('las predicciones, resueltas aparte', () => {
   const c = id => valor(idea(id).predice.opciones.find(o => o.correcta));
-  assert.equal(c('cortes'), 60 / 12);                       // aro cerrado: tantos cortes como trozos
+  assert.equal(c('cortes'), 60 / 12 + (60 / 12) * (2 - 1));  // aro cerrado: tantos cortes como trozos; cada trozo suelto en 2: 1 corte
   assert.equal(c('apilar'), 2 + 2);                         // 3 filas: 2 cortes; 4 columnas: 2 cortes
   assert.equal(c('sustituir'), resFrutas('2 piñas equilibran 3 papayas, y 1 papaya equilibra 2 mangos. ¿Cuántos mangos equilibran 4 piñas?'));
   const s = medibles([1, 3, 9, 27], true); let n = 0; while (s.has(n + 1)) n++;
   assert.equal(c('pesas-en-dos-platillos'), n);
   assert.equal(c('sacar-una-cantidad'), resSacar('Hay un saco de 40 kg de azúcar, una balanza de dos platillos y una sola pesa de 5 kg. ¿Cuántas pesadas hacen falta, como mínimo, para obtener 35 kg?'));
-  assert.equal(c('minimo-de-pesadas'), resCanicas('Hay 10 canicas iguales'));
+  assert.equal(c('minimo-de-pesadas'), resCanicas('Hay 28 canicas iguales'));
 });
 
 test('las misiones: no están cumplidas al abrir y solo las cumple el caso de la idea', () => {
