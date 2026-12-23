@@ -2,7 +2,7 @@
 
 22 de diciembre de 2026, rama `claude/magical-meitner-qk1fki` (sobre `main`, app v332). Pedido de Gerson: revisar dos pantallas que nadie había mirado, lo que ve el alumno al responder en Práctica y el resultado del simulacro. La auditoría se hizo sin cambiar código; los arreglos de las cinco fallas graves vinieron después y están en la sección siguiente.
 
-## Arreglado después (22 dic, misma rama; app v334, sin subir a `main`)
+## Arreglado después (22 dic, misma rama; app v335, sin subir a `main`)
 
 Gerson aprobó arreglar las cinco fallas graves. Comprobado otra vez en la app con la misma herramienta; suite entera en verde (17 292 pruebas):
 
@@ -33,7 +33,7 @@ Lo que no cubre:
 
 - **Reglas dichas con palabras en el simulacro.** «Un ángulo exterior mide lo que suman los dos interiores que no están a su lado» o «F · cos θ de lado y F · sen θ hacia arriba» siguen a la vista. No las oculto porque por el texto no se distinguen de una convención que sí hace falta («A la izquierda de: no obliga a ir pegados»). Cerrarlo bien pide que cada generador marque sus renglones (dato, convención o ayuda): son 154 generadores de los ocho cursos, y no toqué ninguno.
 - **Identidades con número a la derecha** («sen²x + cos²x = 1», «m∠A + m∠B + m∠C = 180°») pasan como valor y se ven.
-- **Una igualdad que fuera dato del caso** se ocultaría. En la muestra revisada (58 fórmulas que salen una sola vez en 80 problemas) el enunciado ya decía lo mismo con palabras, pero no revisé las 743.
+- **Una igualdad que fuera dato del caso** se ocultaría. Revisión del 23 dic (app v335): sobre 60 problemas por unidad de cada generador salieron 849 fórmulas distintas. 818 no traen ningún número que falte en el enunciado, así que no pueden esconder un valor; esas no se leyeron una por una. Las otras 31 se leyeron: dos clases escondían un dato y ya quedan a la vista, con su prueba: el calor molar del gas («helio: cv = 3/2 · R» y «cp = 5/2 · R», en `fis-termo`) y la constante de «t₁/₂ = 0,693 / k» (`cinetica-practica`; se muestra el renglón entero). Las demás son fórmulas que el postulante debe saber (pasar a kelvin, «pH + pOH = 14», el IGV) o dejan su constante a la vista (R, Nₐ, 1 kWh). Queda sin mirar a mano una relación sin números que fuera dato; en la muestra de cinética el enunciado la decía con palabras.
 - La cola de repaso (`app/repaso.js`) usa su propio recuadro y no cambió.
 
 

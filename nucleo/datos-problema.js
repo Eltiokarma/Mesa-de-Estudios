@@ -29,6 +29,9 @@
   const UU = '(?:°C|' + U.slice(3, -1) + ')[²³]?(?:⁻[¹²³])?';
   const UNIDAD = new RegExp('^ ?' + UU + '(?:[·\\/]\\(?' + UU + '(?:[·\\/]' + UU + ')*\\)?)*(?![A-Za-zÁ-ÿα-ωΑ-Ω_])');
   const CON_UNIDAD = new RegExp('[0-9π] ?' + UU + '(?![A-Za-zÁ-ÿα-ωΑ-Ω_])');
+  // Datos que parecen fórmula y no lo son (revisión del 23 dic sobre 849 fórmulas): el calor molar de un gas dado
+  // en función de R («helio: cv = 3/2 · R») y una constante con tres decimales o más («t₁/₂ = 0,693 / k», el ln 2).
+  const CONSTANTE = /=\s*[0-9][0-9\/.,]*\s*·\s*R\s*\.?$|=\s*[0-9]+,[0-9]{3,}\s*[\/·×]/;
   const LETRA = /[A-Za-zÁ-ÿα-ωΑ-Ωℓ∠]/;
   const NUMERO = /[0-9½¼¾π√∞]/;
 
@@ -68,6 +71,7 @@
   function esFormula(clausula) {
     const t = sinProsa(clausula);
     if (!SIGNO.test(t)) return false;
+    if (CONSTANTE.test(t)) return false;
     const partes = t.split(SIGNO).slice(1);
     return partes.some(traeVariable);
   }
@@ -85,7 +89,7 @@
       formulas.push(r);
       // Lo que el renglón traía además de la fórmula y da un valor: se queda a la vista.
       // Solo si es una constante con su unidad o una potencia de diez: «p = 1 si…» o «a ≥ 0» son parte de la fórmula.
-      for (const c of cl) if (!f.includes(c) && c.includes('=') && (CON_UNIDAD.test(c) || /×\s*10/.test(c))) visibles.push(c.replace(/[.,]\s*$/, ''));
+      for (const c of cl) if (!f.includes(c) && c.includes('=') && (CON_UNIDAD.test(c) || /×\s*10/.test(c) || CONSTANTE.test(c))) visibles.push(c.replace(/[.,]\s*$/, ''));
     }
     return { visibles, formulas, reglas };
   }

@@ -45,3 +45,13 @@ test('en una muestra de generadores, lo que se esconde en el simulacro son solo 
     }
   }
 });
+
+// Revisión del 23 dic: de 849 fórmulas distintas, dos clases escondían un dato que el enunciado no trae.
+test('un dato del caso con forma de fórmula queda a la vista', () => {
+  const r = partir(['Presión fija: Q = n · cp · ΔT; helio: cp = 5/2 · R', 'R = 8,31 J/(mol·K); con kPa y litros, P · V sale en joules']);
+  assert.deepEqual(r.formulas, ['Presión fija: Q = n · cp · ΔT; helio: cp = 5/2 · R']);
+  assert.ok(r.visibles.includes('helio: cp = 5/2 · R'));
+  assert.ok(r.visibles.includes('R = 8,31 J/(mol·K); con kPa y litros, P · V sale en joules'));
+  assert.deepEqual(partir(['Primer orden: t₁/₂ = 0,693 / k']).visibles, ['Primer orden: t₁/₂ = 0,693 / k']);
+  assert.ok(esFormula('Lectura: T_F = 1,8 · T_C + 32'));
+});
