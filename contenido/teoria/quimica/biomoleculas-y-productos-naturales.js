@@ -129,12 +129,15 @@
     const n = total || rot.length, largo = n > 5, ts = largo ? [rot[0], rot[1], rot[2], '…', rot[rot.length - 1]] : rot, paso = 1.6;
     const c = cadena(ts, { paso, aguas });
     if (largo) c.atomos[3] = { id: 'u3', t: '…', x: 3 * paso, y: 0 };
-    const dic = [...new Set(rot)].map(r => `${r}: ${NOMBRE[r]}`).join(' · ');
+    // El diccionario va de a dos por renglón: con tres en uno solo se salía del dibujo en el celular.
+    const dics = [...new Set(rot)].map(r => `${r}: ${NOMBRE[r]}`), renglones = [];
+    for (let i = 0; i < dics.length; i += 2) renglones.push(dics.slice(i, i + 2).join(' · '));
+    const y0 = masas || aguas ? 1.95 : 1.2, extra = (renglones.length - 1) * 0.8;
     if (masas) rot.forEach((r, i) => c.textos.push({ x: i * paso, y: 0.95, t: masas[i], color: 'o' }));
     if (largo) c.textos.push({ x: 2 * paso, y: -1.05, t: `${n} en total`, color: 'i' });
-    c.textos.push({ x: (ts.length - 1) * paso / 2, y: masas || aguas ? 1.95 : 1.2, t: dic });
-    if (nota) c.textos.push({ x: (ts.length - 1) * paso / 2, y: masas || aguas ? 2.75 : 2.0, t: nota });
-    return mol(Object.assign(c, { escala: 34, alto: 170 }));
+    renglones.forEach((t, i) => c.textos.push({ x: (ts.length - 1) * paso / 2, y: y0 + 0.8 * i, t }));
+    if (nota) c.textos.push({ x: (ts.length - 1) * paso / 2, y: y0 + 0.8 + extra, t: nota });
+    return mol(Object.assign(c, { escala: 34, alto: 170 + Math.round(extra * 34) }));
   }
   const rep = (r, n) => Array(n).fill(r);
 
@@ -166,7 +169,7 @@
     ej(2, 'Tres glucosas', 'La maltotriosa es una cadena abierta de tres glucosas. ¿Cuál es su masa molecular M?', [DGlc, D.agua], [['Hay dos enlaces, así que salen dos aguas. Se restan de la suma de las tres glucosas.', 'M = 3 · 180 − 2 · 18 = 504 u']], 'M = 504 u', filaDe(rep('Glc', 3), { masas: rep('180 u', 3) })),
     ej(2, 'La sacarosa al revés', 'La sacarosa, el azúcar de mesa, tiene masa 342 u. Al hidrolizarse da una glucosa y una fructosa. ¿Cuánto suman las masas de esos dos azúcares?', ['La sacarosa tiene un solo enlace glucosídico', D.agua], [['Para cortar el enlace entra un agua, y su masa queda repartida entre los dos azúcares.', '342 + 18 = 360 u']], '360 u', filaDe(['Glc', 'Fru'])),
     ej(2, 'Cuatro xilosas', 'En la madera hay cadenas de xilosa, un azúcar de cinco carbonos. ¿Cuál es la masa molecular M de una cadena abierta de cuatro xilosas?', [MP.DAzucar(MP.AZUCAR.xilosa), D.agua], [['Cuatro azúcares en fila tienen tres enlaces y sueltan tres aguas.', 'M = 4 · 150 − 3 · 18 = 546 u']], 'M = 546 u', filaDe(rep('Xil', 4), { masas: rep('150 u', 4) })),
-    ej(2, 'Tres azúcares distintos', 'La rafinosa es una cadena de galactosa, glucosa y fructosa. Las tres tienen masa 180 u. ¿Cuál es la masa molecular M de la rafinosa?', [D.agua, D.abierta], [['Que los azúcares sean distintos no cambia la cuenta: son tres en fila, con dos enlaces y dos aguas menos.', 'M = 180 + 180 + 180 − 2 · 18 = 504 u']], 'M = 504 u', filaDe(['Gal', 'Glc', 'Fru'], { masas: rep('180 u', 3) })),
+    ej(2, 'Tres azúcares distintos', 'La rafinosa es una cadena de galactosa, glucosa y fructosa. Las tres tienen masa 180 u. ¿Cuál es la masa molecular M de la rafinosa?', [D.agua, D.abierta], [['Que los azúcares sean distintos no cambia la cuenta: son tres en fila, con dos enlaces y dos aguas menos.', 'M = 3 · 180 − 2 · 18 = 504 u']], 'M = 504 u', filaDe(['Gal', 'Glc', 'Fru'], { masas: rep('180 u', 3) })),
     ej(2, 'El agua que se pierde', 'Se unen once glucosas en una cadena abierta. ¿Cuánta masa de agua sale en total?', [D.agua, D.abierta], [['Once azúcares en fila tienen diez enlaces, y sale un agua por cada uno.', '10 · 18 = 180 u']], '180 u, lo mismo que pesa una glucosa.', filaDe(rep('Glc', 11))),
     ej3('Cuántas glucosas hay', 'Una cadena abierta hecha solo de glucosas tiene M = 1152 u. ¿Cuántas glucosas la forman?', [DGlc, D.agua, D.abierta], [['La primera glucosa aporta 180 u y cada una de las demás, 180 − 18 = 162 u. Por eso, al quitar 18 u quedan partes iguales de 162 u.', '(1152 − 18) ÷ 162 = 7']],
       '7 glucosas', [['6 glucosas', 'cuenta los enlaces en lugar de las glucosas'], ['8 glucosas', 'daría 1314 u'], ['5 glucosas', 'daría 828 u'], ['9 glucosas', 'daría 1476 u']], 'C'),
