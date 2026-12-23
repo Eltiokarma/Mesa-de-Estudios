@@ -14,7 +14,7 @@ Pedido de Gerson (22 dic 2026): en geometría plana, resolver casi siempre depen
 
 Se entra desde los Ejercicios de la unidad. En la página del curso hay una mezcla de todas las unidades que el alumno ya empezó.
 
-**Regla 3.** El «Mira» hace de exploración: el alumno puede pedir las figuras que quiera antes de que se le pregunte algo.
+**Regla 3.** El «Mira» hace de exploración: el alumno puede pedir las figuras que quiera antes de que se le pregunte algo. No es jugar: es un caso resuelto que se avanza con un botón. Gerson lo aceptó como excepción escrita a la Regla 3 (23 dic 2026, `CLAUDE.md`), porque aquí se practica reconocer y el concepto ya se aprendió en la teoría.
 
 ## Archivos
 
