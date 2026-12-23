@@ -919,7 +919,7 @@
       ecuacion: EC('(x − h)² + (y − k)² = r²', 'x² + y² − 2x + 8y − 8 = 0', '(x − 1)² + (y + 4)² = 25', 'C(1; −4), r = 5'),
       condicion: 'a la derecha queda un número positivo. Si queda 0, un solo punto cumple la ecuación; si queda un negativo, ninguno la cumple.',
       voz: 'Lo que sumas a la izquierda, súmalo a la derecha.',
-      dibujo: esCirc(1, -4, 5, { base: cuadricula([-6, 8], [-10, 2]), C: 'C(1; −4)', lado: 335, r: '5', g: 20, alt: 'Circunferencia de centro (1; −4) y radio 5' }),
+      dibujo: esCirc(1, -4, 5, { base: cuadricula([-6, 8], [-10, 2]), C: 'C(1; −4)', lado: 335, r: '5', g: 60, alt: 'Circunferencia de centro (1; −4) y radio 5' }),
     },
     mundo: MUNDO_4,
     resuelve: { pieza: GF, generar: s => resolverCaso(TIPOS4, s) },
