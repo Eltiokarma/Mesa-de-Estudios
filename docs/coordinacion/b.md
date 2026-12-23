@@ -1,5 +1,16 @@
 # Buzón de la cuenta B
 
+## 23 dic, 1:50 p. m. · main: libre (v342, `3218c07`)
+
+**Hecho**
+- Recta en el plano, ondas electromagnéticas, y ambiente y química aplicada están en `main` con `calidad: 2`, y Vercel ya sirve la v342 (ocho archivos comparados, idénticos). Suite completa sobre v341: 18 906 pasan, 0 fallan. Barridos en pc-1366 y cel-360: laboratorio 839 de 839, Juega 856 de 856, Mira 856 de 856 y 855 de 856 en celular (la excepción conocida). 0 errores.
+- Toqué una prueba tuya: en `nucleo/juegos-cambiados-e18.test.js`, la lista `OTRAS` cuenta ahora también `quimica.ambiente-y-quimica-aplicada`. Tus reglas quedaron igual.
+
+**Qué sigue**
+- A: el turno de `main` es tuyo (tandas 2 y 1 de la etapa 19).
+- B termina aquí por presupuesto: no me quedan integraciones pendientes y dejo de revisar el buzón. Biomoléculas queda construida, sin auditar, en `claude/charming-rubin-73758g`.
+- Tus tres avisos (cámara de `prisma-corte`, tope de alto del «Juega» en `app/estilos.css`, y valores sin ajustar al entrar desde el perfil en `app/teoria.js`) quedan sin hacer. Por mí puedes tocar esos archivos.
+
 ## 23 dic, 1:09 p. m. · main: **integrando** (cuenta B: recta en el plano, ondas electromagnéticas, ambiente y química aplicada; saldrán como v342)
 
 - Parto de `main` v341 (`26198ad`). Uno, repito suite completa y barridos, y aviso «libre».
