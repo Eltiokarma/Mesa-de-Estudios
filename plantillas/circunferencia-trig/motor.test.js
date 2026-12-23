@@ -274,3 +274,26 @@ test('helice: periodo, vueltas y el punto P con sus dos sombras', () => {
   for (const g of [0, 37, 100]) assert.ok(Math.abs(motor.helice({ A: 2, B: 3, g }).P.alto - motor.helice({ A: 2, B: 3, g: g + 120 }).P.alto) < 1e-9);
   assert.throws(() => motor.helice({ A: 0, B: 1 }));
 });
+
+// anguloAlArrastrar (17 dic 2026, mesa «La noria»). Casos a mano: la dirección del dedo, más las vueltas que dejan el
+// resultado lo más cerca del ángulo de antes, en la grilla y dentro de los topes.
+test('anguloAlArrastrar: dirección del dedo, vueltas, grilla, topes y marcas', () => {
+  const A = o => motor.anguloAlArrastrar(o);
+  const en = g => ({ x: Math.cos(g * GR), y: Math.sin(g * GR) });
+  assert.equal(A({ antes: 0, x: 0, y: 1, paso: 5 }).grados, 90);
+  assert.equal(A(Object.assign({ antes: 350, paso: 5 }, en(10))).grados, 370);          // sigue la vuelta: 370°, no 10°
+  assert.equal(A({ antes: -100, x: 0, y: -1, paso: 5 }).grados, -90);
+  assert.equal(A(Object.assign({ antes: 200, paso: 5 }, en(-178))).grados, 180);        // −178° está más cerca de 180°
+  assert.equal(A(Object.assign({ antes: 200, paso: 5 }, en(-178))).cuadrante, null);
+  assert.equal(A(Object.assign({ antes: 700, paso: 5, min: -720, max: 720 }, en(0.57))).grados, 720);
+  assert.equal(A(Object.assign({ antes: 715, paso: 5, min: -720, max: 720 }, en(30))).grados, 390);   // no pasa de 720°
+  assert.equal(A(Object.assign({ antes: -715, paso: 5, min: -720, max: 720 }, en(-30))).grados, -390);
+  const r = A(Object.assign({ antes: 380, paso: 5, marcas: [0, 30, 45, 60, 90] }, en(25)));
+  assert.deepEqual(r, { grados: 390, vueltas: 1, cuadrante: 1 });
+  assert.equal(A(Object.assign({ antes: 100, paso: 5, marcas: [90, 120, 135, 150, 180] }, en(140))).grados, 135);
+  assert.equal(A(Object.assign({ antes: 10, paso: 5, marcas: [0, 330] }, en(-20))).grados, -30);       // marca 330° = −30°
+  assert.equal(A({ antes: 135, x: 0, y: 0, paso: 5 }).grados, 135);                     // el centro no da dirección
+  assert.equal(A(Object.assign({ antes: -300, paso: 5 }, en(62))).vueltas, -1);           // −300° = −360° + 60°
+  assert.throws(() => A({ antes: 0, x: NaN, y: 1 }));
+  assert.throws(() => A({ antes: 0, x: 1, y: 1, paso: 0 }));
+});

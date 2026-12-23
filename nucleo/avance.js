@@ -144,6 +144,11 @@
     // allá: queda guardado sin mostrarse.
     if (mesaRetirada(est, { marca: 'mesaClaveTD', unidad: 'razonamiento-verbal.textos-discontinuos', de: 'clave', a: 'eje-libre',
       valores: v => ({ min: +v.min || 0, j: 88 }), retos: { 0: 0, 1: 4 } })) cambio = true;
+    // Mesas 1 a 6 (22 dic 2026): en Rutas y visualización espacial salió «La caja que se estira» (`caja-que-crece`); sus
+    // casos pasan a «La caja que gira» (`caja-que-gira`), que ahora llega a las mismas medidas (4 × 3 × 2): la caja
+    // guardada es la misma caja, con la primera ruta (k = 1). Los retos son otros: no se pasa ninguno.
+    if (mesaRetirada(est, { marca: 'mesaCajaRutasRM', unidad: 'razonamiento-matematico.rutas-y-visualizacion-espacial', de: 'caja-que-crece', a: 'caja-que-gira',
+      valores: v => { const e = (x, max) => Math.max(1, Math.min(max, Math.round(+x) || 1)); return { a: e(v.a, 4), b: e(v.b, 3), c: e(v.c, 2), k: 1 }; } })) cambio = true;
     return cambio;
   }
   const REHECHAS_E6 = [

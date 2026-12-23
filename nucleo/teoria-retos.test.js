@@ -35,3 +35,20 @@ test('logrado recibe la mesa como tercer argumento', () => {
   const extremo = { texto: 'Lleva la salida al máximo.', logrado: (v, g, mesa) => v.v0 === mesa.controles.find(c => c.id === 'v0').max };
   assert.deepEqual(conRetos([extremo]), []);
 });
+
+// Un control con tope (Mesa 1.0, 16 dic): su máximo depende de otro control, como las esquinas que tiene cada sólido.
+test('tope: acotar baja el valor, la grilla no trae los casos que lo pasan y un reto fuera del tope no se logra', () => {
+  const controles = [
+    { id: 's', etiqueta: 'sólido', opciones: [{ valor: 'chico', texto: 'chico' }, { valor: 'grande', texto: 'grande' }] },
+    { id: 'k', etiqueta: 'k', min: 0, max: 8, paso: 1, inicio: 0, tope: v => (v.s === 'chico' ? 4 : 8) },
+  ];
+  assert.deepEqual(T.acotar(controles, { s: 'chico', k: 7 }), { s: 'chico', k: 4 });
+  assert.deepEqual(T.acotar(controles, { s: 'grande', k: 7 }), { s: 'grande', k: 7 });
+  const g = T.grilla(controles);
+  assert.equal(g.length, 5 + 9);
+  assert.ok(g.every(v => v.s === 'grande' || v.k <= 4));
+  const mesa = { controles, arrastres: [], lectura: undefined };
+  assert.match(conRetos([{ texto: 'Lleva k a 6 con el chico.', logrado: v => v.s === 'chico' && v.k === 6 }], mesa).join('\n'), /nadie la puede lograr/);
+  assert.deepEqual(conRetos([{ texto: 'Lleva k a 4 con el chico.', logrado: v => v.s === 'chico' && v.k === 4 }], mesa), []);
+  assert.match(conRetos([{ texto: 'Lleva k a 6 con el chico.', logrado: v => v.s === 'chico' && v.k === 6, testigo: [{ s: 'chico', k: 6 }] }], mesa).join('\n'), /no es un caso de la grilla/);
+});

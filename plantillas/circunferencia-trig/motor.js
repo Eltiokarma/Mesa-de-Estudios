@@ -28,6 +28,13 @@
  *                                                   sombra de costado es y = A sen Bx + D; la de abajo, A cos Bx.
  *                                                   → { T (periodo, grados), vueltas (de 0 a hasta), P: { g, giro, sen, cos,
  *                                                   alto, fondo }, puntos: [[x, alto, fondo], …] }
+ *   anguloAlArrastrar({ antes, x, y, paso, min, max, marcas })   (17 dic 2026, mesa «La noria» y pieza trig-noria-3d)
+ *                                                   el dedo en (x, y), con el centro de la C.T. en el origen: el ángulo
+ *                                                   que deja P en esa dirección, el más cercano a «antes» (sigue las
+ *                                                   vueltas), en un paso de la grilla y dentro de [min, max]. Con
+ *                                                   marcas (grados de 0 a 360), salta a la marca más cercana al dedo.
+ *                                                   El dedo en el centro no dice dirección: devuelve «antes».
+ *                                                   → { grados, vueltas, cuadrante }
  *   fraccion(x, maxDen), textoPi(coef), textoExacto(e), sumaExacta(a, b)
  *
  * Cada resultado que es la respuesta de una predicción trae un campo 'errores' con lo que dan los errores
@@ -542,7 +549,30 @@
     return { T: 360 / B, vueltas: B * hasta / 360, P: Object.assign({ g, giro: B * g }, en(g)), puntos };
   }
 
-  return { PI, FNS, NOTABLES: ANGULOS_NOTABLES, fraccion, textoPi, textoExacto, exactoDe, sumaExacta,
+  // El ángulo que pide el dedo (mesa «La noria»): la dirección de (x, y), con tantas vueltas como haga falta para quedar
+  // lo más cerca posible del ángulo de antes. Así, al arrastrar más allá de 360° se sigue contando (no salta a 0°).
+  function anguloAlArrastrar(o) {
+    const antes = Number(o.antes || 0), paso = o.paso === undefined ? 1 : Number(o.paso), min = o.min === undefined ? -Infinity : Number(o.min), max = o.max === undefined ? Infinity : Number(o.max);
+    numero(antes, 'el ángulo de antes'); numero(o.x, 'x'); numero(o.y, 'y');
+    if (!(paso > 0)) throw new Error('el paso debe ser positivo');
+    const enGrilla = g => limpio(Math.round(g / paso) * paso);
+    const fuera = g => { const r = Math.min(max, Math.max(min, g)); return { grados: r, vueltas: Math.round((r - normalizar(r)) / 360), cuadrante: cuadrante(r) }; };
+    if (Math.hypot(o.x, o.y) < 1e-6) return fuera(antes);
+    let a = Math.atan2(o.y, o.x) / GR;
+    if (o.marcas && o.marcas.length) {
+      let mejor = null;
+      for (const m of o.marcas) { const d = Math.abs(((a - m) % 360 + 540) % 360 - 180); if (!mejor || d < mejor.d) mejor = { m, d }; }
+      a = mejor.m;
+    }
+    const k = Math.round((antes - a) / 360);
+    let g = enGrilla(a + 360 * k);
+    // En los topes, el arrastre no salta al otro extremo: se queda en la vuelta permitida más cercana.
+    if (g > max) g = enGrilla(g - 360 * Math.ceil((g - max) / 360));
+    if (g < min) g = enGrilla(g + 360 * Math.ceil((min - g) / 360));
+    return fuera(g);
+  }
+
+  return { PI, FNS, anguloAlArrastrar, NOTABLES: ANGULOS_NOTABLES, fraccion, textoPi, textoExacto, exactoDe, sumaExacta,
     razones, escalar, notable, resolverRectangulo, valor, exacto, normalizar, coterminal, cuadrante, referencia: r => referencia(normalizar(r)),
     punto, reducir, senoidal, evaluar, muestrear, extremos, ceros, asintotas, ecuacion, ecuacionFactorizada, suma, doble, pitagorica, helice, aGrados };
 });

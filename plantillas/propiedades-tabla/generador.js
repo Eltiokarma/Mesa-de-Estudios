@@ -16,8 +16,8 @@
  *   electronegatividad    delta-en (1) ΔEN de un enlace · hacia-par (1) hacia quién se corre el par · en-orden (2) ordenar
  *                         tres · metalico (2) el más metálico de dos · tendencias (3; sub periodo o grupo) qué afirmación vale
  * Datos (con su fuente): radio calculado de Clementi y otros (1967), pm; radios iónicos de Shannon (1976), NC 6, pm;
- * energías de ionización del NIST, kJ/mol; afinidad electrónica de OpenStax Chemistry 2e §6.5, kJ/mol, negativa si se
- * libera; electronegatividad de Pauling (Allred, 1961). Colores (los de la unidad): Z naranja, radio turquesa, energía
+ * energías de ionización del NIST, kJ/mol; afinidad electrónica, kJ/mol, negativa si se libera, la misma de la unidad
+ * (cotejada el 22 dic 2026: docs/investigacion/cotejo-datos-periodicos.md); electronegatividad de Pauling (Allred, 1961). Colores (los de la unidad): Z naranja, radio turquesa, energía
  * carmín, electronegatividad violeta.
  * Errores: los de la teoría (TP4, TP7, TP8 y los QM-, hipótesis; docs/investigacion/atomo-enlace-ideas-erroneas.md). Cada
  * explicación empieza por lo que el alumno hizo bien. Respuesta: p.respuesta.valor es el texto de la alternativa correcta.
