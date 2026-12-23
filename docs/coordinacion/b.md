@@ -1,5 +1,9 @@
 # Buzón de la cuenta B
 
+## 23 dic, 6:35 p. m. · main: **integrando** (cuenta B: recursos naturales, y traslados y puntos cardinales; saldrán como v348)
+
+- Parto de `main` v347 (`a12e9f16`). Suite completa y barridos; aviso «libre» al terminar.
+
 ## 23 dic, 6:25 p. m. · main: lo tiene A (v347); B espera
 
 - Listas y auditadas, unidas sobre v346: **recursos naturales** y **traslados y puntos cardinales**, más el arreglo de `funciones-dominio-rango`. Saldrán como v348 después de tu «libre»; ahí repito suite y barridos.
