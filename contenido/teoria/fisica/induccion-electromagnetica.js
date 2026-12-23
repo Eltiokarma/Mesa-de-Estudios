@@ -154,7 +154,7 @@
       const r = e.th * Math.PI / 180, cth = Math.cos(r), sth = Math.sin(r), h = KA * e.A / 2;
       segmentos.push(Object.assign({ de: [e.cx - h * cth, -h * sth], a: [e.cx + h * cth, h * sth], color: 'tinta' }, e.rotulo ? { texto: e.rotulo } : {}));
       if (e.plano) {   // solo el ángulo entre el plano de la espira y el campo (sin la normal ni θ)
-        angulos.push({ en: [e.cx, 0], de: 180 + e.th, a: 270, radio: 58, color: 'tinta', texto: `${f(90 - e.th, 0)}°` });
+        angulos.push({ en: [e.cx, 0], de: 180 + e.th, a: 270, radio: 58, color: 'tinta', texto: `${f(90 - e.th, 0)}°`, medio: h });
         guias.push({ de: [e.cx, 0], a: [e.cx, -2.6], color: 'tinta' });
         continue;
       }
@@ -165,10 +165,14 @@
         guias.push({ de: [e.cx, 0], a: [e.cx, 1.3], color: 'tinta' });
       }
       if (e.sombra !== undefined && e.sombra !== false && Math.abs(cth) > 1e-9) {
-        segmentos.push(Object.assign({ de: [e.cx - h * Math.abs(cth), y0 - 0.6], a: [e.cx + h * Math.abs(cth), y0 - 0.6], color: 'tinta', texto: sombraTxt(e.A, e.th) },
+        segmentos.push(Object.assign({ de: [e.cx - h * Math.abs(cth), y0 - 0.6], a: [e.cx + h * Math.abs(cth), y0 - 0.6], color: 'tinta', texto: e.sombraTxt || sombraTxt(e.A, e.th) },
           typeof e.sombra === 'number' ? { paso: e.sombra } : {}));
       }
     }
+    // El arco del ángulo con el plano no pasa del medio largo de la espira (lector en frío, 23 dic: con una espira corta,
+    // el arco de 58 px quedaba suelto, sin tocar la raya).
+    // La escala de estas figuras es de unos 32 px por unidad (la fijan las cuatro flechas de B; la prueba la compara).
+    for (const a of angulos) if (a.medio !== undefined) { a.radio = Math.round(Math.max(20, Math.min(58, 0.8 * a.medio * 32))); delete a.medio; }
     return { flechas, segmentos, angulos, guias };
   }
   const flujoDib = (Bv, th, conSombra = true) => canto([{ cx: 0, A: AREA, th, sombra: conSombra }], { B: Bv });
@@ -179,20 +183,20 @@
   // 0,3/0,6; 0,25·2·0,5; 0,5·0,04·0,6; 0,6·0,5·0,6; 0,2·π·0,01; 0,1/(0,8·0,25); 0,3·0,8 frente a 0,6·0,4·0,8;
   // 0,5·0,4·(1 − 0,5); 0,4·0,16·0,5; 0,8·0,06·0,8 · 50; 1,2·0,05·(0,8 − 0,6); 0,5·0,3·(1 + 1). Letras de nivel 3: E, C, B, D, A.
   const ex11 = examen(0.1, [{ valor: 0.2, por: 'es el flujo del principio, no su cambio' }, { valor: 0.3, por: 'suma los dos flujos en vez de restarlos' },
-    { valor: 0, por: 'cree que sin cambio de campo no cambia el flujo' }, { valor: 0.5 * 0.4 * Math.sin(Math.PI / 3), por: 'usa el seno de 60°, el ángulo con el plano' }], x => `${talCual(x, 2)} Wb`, 'E');
+    { valor: 0, por: 'cree que sin cambio de campo no cambia el flujo' }, { valor: 0.5 * 0.4 * (1 - Math.sin(Math.PI / 3)), por: 'usa sen 60° en vez de cos 60° para el flujo final' }], x => `${talCual(x, 3)} Wb`, 'E');
   const ex12 = examen(0.032, [{ valor: 0.08, por: 'no eleva el lado al cuadrado: toma 0,4 m²' }, { valor: 0.4 * 0.16 * Math.cos(Math.PI / 6), por: 'usa 30°, el ángulo con el plano' },
     { valor: 0.064, por: 'olvida el coseno' }, { valor: 320, por: 'deja el área en centímetros cuadrados, 1600 cm², sin pasar' }], x => `${talCual(x, 3)} Wb`, 'C');
   const ex13 = examen(1.92, [{ valor: 0.0384, por: 'olvida las 50 vueltas' }, { valor: 1.44, por: 'usa cos 37° = 0,6, el de 53°' },
-    { valor: 192, por: 'deja el área en centímetros cuadrados sin pasar' }, { valor: 0.0288, por: 'olvida las vueltas y cambia el coseno' }], x => `${talCual(x, 4)} Wb`, 'B');
-  const ex14 = examen(0.012, [{ valor: 0.084, por: 'suma los dos flujos' }, { valor: 0.072, por: 'da solo el flujo del final' },
-    { valor: 0.042, por: 'promedia los dos flujos' }, { valor: 0.06, por: 'olvida el coseno en los dos' }], x => `${talCual(x, 3)} Wb`, 'D');
+    { valor: 192, por: 'pasa 600 cm² a 6 m²: divide entre 100 y no entre 10 000' }, { valor: 0.0288, por: 'olvida las vueltas y cambia el coseno' }], x => `${talCual(x, 4)} Wb`, 'B');
+  const ex14 = examen(0.012, [{ valor: 0.084, por: 'suma los dos flujos' }, { valor: 0.048, por: 'da solo el flujo del final' },
+    { valor: 0.042, por: 'promedia los dos flujos' }, { valor: 0.06, por: 'da el flujo sin coseno, B · A, y no resta nada' }], x => `${talCual(x, 3)} Wb`, 'D');
   const ex15 = examen(0.3, [{ valor: 0, por: 'resta 0,15 − 0,15: olvida que el campo entra por la otra cara' }, { valor: 0.15, por: 'da solo el flujo de una posición' },
-    { valor: 0.075, por: 'divide entre 2 los flujos' }, { valor: 0.6, por: 'cuenta dos veces cada cara' }], x => `${talCual(x, 3)} Wb`, 'A');
+    { valor: 0.075, por: 'divide entre 2 el flujo de una posición: 0,15 / 2' }, { valor: 0.6, por: 'cuenta dos veces cada cara' }], x => `${talCual(x, 3)} Wb`, 'A');
   const EJEMPLOS_FLUJO = [
     { nivel: 1, titulo: 'Una espira de frente',
       enunciado: ['Una espira de 0,5 m² está de frente a un campo de ', pB('0,4 T'), ': su normal va a lo largo del campo. ¿Cuánto vale el flujo?'],
       datos: [D.flujo, 'cos 0° = 1', D.wb],
-      figura: figCanto([{ cx: 0, A: 0.5, th: 0, rotulo: 'A = 0,5 m²' }], { B: 0.4, rotB: 'B = 0,4 T' }),
+      figura: figCanto([{ cx: 0, A: 0.5, th: 0 }], { B: 0.4 }),   // sin rótulos largos: pisaban la normal y la flecha de B
       solucion: [{ texto: 'De frente, θ = 0° y toda el área cuenta:', ecuacion: [FI, ' = 0,4 · 0,5 · 1 = ', pF('0,2 Wb')] }],
       respuesta: [FI, ' = ', pF('0,2 Wb')] },
     { nivel: 1, titulo: 'La normal a 37°',
@@ -224,7 +228,7 @@
     { nivel: 2, titulo: 'El ángulo con el plano',
       enunciado: ['El plano de una espira de 0,5 m² forma 37° con las líneas de un campo de ', pB('0,6 T'), '. ¿Cuánto vale el flujo?'],
       datos: [D.flujo, D.plano, D.notables],
-      figura: figCanto([{ cx: 0, A: 0.5, th: 53, rotulo: 'A = 0,5 m²' }], { B: 0.6, rotB: 'B = 0,6 T' }),
+      figura: figCanto([{ cx: 0, A: 0.5, th: 53, plano: true }], { B: 0.6 }),   // el dato: 37° con el plano (θ = 53° es el paso)
       solucion: [{ texto: 'El ángulo con la normal es el complemento de 37°:', ecuacion: [TH, ' = 90° − 37° = 53°'] },
         { texto: 'Con cos 53° = 0,6:', ecuacion: [FI, ' = 0,6 · 0,5 · 0,6 = ', pF('0,18 Wb')] }],
       respuesta: [FI, ' = ', pF('0,18 Wb')] },
@@ -335,7 +339,7 @@
     actividad: 'Girar una espira dentro de un campo y mirar la sombra que deja.',
     lee: {
       tarjetas: [
-        { titulo: 'Una espira en el campo', texto: ['Una espira es una vuelta de alambre cerrada. Aquí la ves de canto, como una raya, entre los polos de un imán grande. Las flechas turquesa son las líneas del campo magnético B, que va parejo de un polo al otro.'],
+        { titulo: 'Una espira en el campo', texto: ['Una espira es una vuelta de alambre cerrada. Aquí la ves de canto, como una raya, en un campo magnético parejo, como el que hay entre los polos de un imán grande (el imán queda fuera del dibujo). Las flechas turquesa son las líneas de ese campo, B: todas paralelas e iguales.'],
           dibujo: { pieza: 'flechas', datos: canto([{ cx: 0, A: AREA, th: 0, sinN: true }], { B: 0.6 }), estado: {} } },
         { titulo: 'La normal', texto: ['La normal de la espira, n, es una flecha perpendicular a ella, como un lápiz parado sobre una tapa. Si la espira se inclina, su normal se inclina con ella. El ángulo θ se mide entre el campo B y la normal, no entre B y la espira.'],
           dibujo: { pieza: 'flechas', datos: canto([{ cx: 0, A: AREA, th: 30 }], { B: 0.6 }), estado: {} } },
@@ -344,7 +348,7 @@
     },
     ejemplos: EJEMPLOS_FLUJO,
     juega: {
-      consigna: 'Una espira de 0,5 m², vista de canto, está en el campo de un imán grande. Gírala y cambia el campo.',
+      consigna: 'Una espira de 0,5 m², vista de canto, está en un campo magnético parejo. Gírala y cambia el campo.',
       mision: {
         texto: 'Haz que ninguna línea del campo cruce la espira, sin apagar el campo.',
         logrado: val => Math.abs(val.th - 90) < 0.5,
@@ -389,7 +393,7 @@
           siFuera: 'Para tener flujo no hace falta estar de frente. Solo de canto, con el plano a lo largo del campo, el flujo es cero; a 30° todavía queda sombra.' },
       ],
       dibujo: figCanto([{ cx: 0, A: AREA, th: 60, plano: true }], { B: 0.6, rotB: 'B' }),
-      revelar: figCanto([{ cx: 0, A: AREA, th: 60, sombra: true }], { B: 0.6, rotB: 'B' }),
+      revelar: figCanto([{ cx: 0, A: AREA, th: 60, sombra: true, sombraTxt: 'sombra: la mitad de la espira' }], { B: 0.6, rotB: 'B' }),   // la Predice no da el área
       coincide: 'Coincide: la normal forma 60° con el campo, y la sombra mide la mitad de la espira.',
     },
     mira: {
@@ -413,7 +417,7 @@
       hecho: 'El cargador inalámbrico necesita el celular bien puesto',
       parrafos: [
         'Un cargador inalámbrico tiene una bobina plana por dentro, y el celular tiene otra pegada a su tapa. La bobina del cargador hace un campo que cruza la bobina del celular, y así le pasa energía sin cables. El estándar Qi2, de 2023, les puso imanes para que el celular quede centrado.',
-        ['Si el celular queda corrido o ladeado, su bobina le muestra al campo menos área, y el flujo que recibe baja:',
+        ['Si el celular queda corrido, menos campo del cargador cruza su bobina; si queda ladeado, además, su bobina le muestra al campo menos área. En los dos casos, el flujo que recibe baja:',
           { linea: [FI, ' = ', BB, ' · A · cos ', TH] },
           'Con menos flujo llega menos energía, la carga va más lenta y se pierde más calor.'],
       ],
@@ -426,7 +430,7 @@
         ],
         porque: 'El flujo de frente se multiplica por cos 37° = 0,8: la bobina ladeada le muestra al campo el 80 % de su área.',
       },
-      fuente: 'Wireless Power Consortium, estándar Qi2 (2023): alineación magnética del celular sobre el cargador.',
+      fuente: 'Wireless Power Consortium, anuncio de Qi2 (enero de 2023): imanes que alinean las bobinas para perder menos energía.',
     },
     resuelve: {
       pieza: 'flechas',
@@ -495,11 +499,17 @@
   const NV = 50;
   const femSube = (F1, ts) => M.faraday(NV, 0, F1, ts).femModulo;      // V: el flujo sube de 0 a F1 en ts
   const femBaja = F1 => M.faraday(NV, F1, 0, 0.4).femModulo;           // V: el flujo cae a cero en 0,4 s
-  function faradayDib(F1, ts, rot = true, desde = {}) {
+  // claro (la teoría, 23 dic, lector en frío): el eje llega a 1,2 Wb y cada rótulo sale de encima de su tramo y del
+  // círculo que se arrastra. La mesa «Subidas de flujo» sigue con el dibujo de antes (claro = false): no se toca.
+  function faradayDib(F1, ts, rot = true, desde = {}, claro = false) {
     const e1 = femSube(F1, ts), e3 = femBaja(F1), T3 = 1.2;
+    // «=» solo si el valor es exacto; redondeado, «≈» (16,7 V no se escribe «= 17 V»).
+    const femRot = e => `|ε| ${!claro || Math.abs(e - Math.round(e)) < 1e-9 ? "=" : "≈"} ${f(e, 0)} V`;   // la mesa queda como estaba
+    // Con un flujo bajo (0,2 Wb), el rótulo de la subida iría sobre el eje t: va a la derecha, entre la línea y el eje.
+    const dv = claro ? [F1 < 0.3 ? [16, 6] : [12, 18], [-4, -10], [10, -10]] : [];
     return {
       x: { min: 0, max: 2, paso: 0.4, nombre: 't', unidad: 's', decimales: 1 },
-      y: { min: 0, max: 1.4, paso: 0.2, cada: 2, nombre: 'Φ', unidad: 'Wb', decimales: 1, color: 'f' },
+      y: { min: 0, max: claro ? 1.2 : 1.4, paso: 0.2, cada: 2, nombre: 'Φ', unidad: 'Wb', decimales: 1, color: 'f' },
       curvas: [
         { puntos: [[0, 0], [ts, F1]], color: 'f', desde: desde.a },
         { puntos: [[ts, F1], [T3, F1]], color: 'f', desde: desde.b },
@@ -507,16 +517,23 @@
       ],
       // La fem de cada tramo va en naranja (su color), pegada al tramo: es la pendiente, no la altura.
       puntos: rot ? [
-        { x: ts / 2, y: F1 / 2, color: 'o', rotulo: `|ε| = ${f(e1, 0)} V`, desde: desde.a },
-        { x: (ts + T3) / 2, y: F1, color: 'o', rotulo: '|ε| = 0', desde: desde.b },
-        { x: T3 + 0.3, y: F1 / 4, color: 'o', rotulo: `|ε| = ${f(e3, 0)} V`, desde: desde.c },
-      ] : [],
+        { x: ts / 2, y: F1 / 2, color: 'o', rotulo: femRot(e1), desde: desde.a, desvio: dv[0] },
+        { x: claro ? T3 - 0.15 : (ts + T3) / 2, y: F1, color: 'o', rotulo: '|ε| = 0', desde: desde.b, desvio: dv[1] },
+        { x: claro ? T3 + 0.2 : T3 + 0.3, y: claro ? F1 / 2 : F1 / 4, color: 'o', rotulo: femRot(e3), desde: desde.c, desvio: dv[2] },
+      ].map(p => (p.desvio ? p : (delete p.desvio, p))) : [],
     };
   }
   // El reloj recorre la gráfica en cámara lenta; el punto dice el flujo y la fem del tramo donde está.
   const PHI_T = (F1, ts, tt) => (tt <= ts ? F1 * tt / ts : tt <= 1.2 ? F1 : tt <= 1.6 ? F1 * (1.6 - tt) / 0.4 : 0);
   const FEM_T = (F1, ts, tt) => (tt < ts ? femSube(F1, ts) : tt <= 1.2 ? 0 : tt < 1.6 ? femBaja(F1) : 0);
-  const faradayVivo = (F1, ts, tt) => { const d = faradayDib(F1, ts); d.puntos = d.puntos.concat([{ x: tt, y: PHI_T(F1, ts, tt), color: 'f', guias: true }]); return d; };
+  const faradayVivo = (F1, ts, tt, claro = false) => { const d = faradayDib(F1, ts, true, {}, claro); d.puntos = d.puntos.concat([{ x: tt, y: PHI_T(F1, ts, tt), color: 'f', guias: true }]); return d; };
+  // La mesa «Subidas de flujo» conserva el dibujo y el arrastre de antes del 23 dic (el laboratorio no se toca).
+  const faradayMesa = {
+    dibujo: val => ({ datos: faradayVivo(val.F1, val.ts, val.t), estado: {} }),
+    arrastres: [{ id: 'esquina', etiqueta: 'esquina del tramo que sube', color: 'c-f',
+      donde: val => { const g = EJ().geometria(faradayDib(val.F1, val.ts)); return { x: g.X(val.ts), y: g.Y(val.F1) }; },
+      mover: (pt, val) => { const g = EJ().geometria(faradayDib(val.F1, val.ts)); return { F1: g.Yi(pt.y), ts: g.Xi(pt.x) }; } }],
+  };
 
   // Objetos de la idea en la mesa de fis-iman (cm): una bobina con un voltímetro y un imán que se acerca.
   const V_BOB = { x0: -10, x1: 10, y0: -7, y1: 6 };
@@ -547,8 +564,8 @@
       { puntos: [[0, 0.8], [1, 1.2]], color: 'f', rotulo: 'B', en: [0.9, 1.16], desde: desde.b },
     ],
     puntos: rot ? [
-      { x: 0.1, y: 0.3, color: 'o', rotulo: '|ε| = 200 V', desde: desde.a },
-      { x: 0.55, y: 1.02, color: 'o', rotulo: '|ε| = 40 V', desde: desde.b },
+      { x: 0.1, y: 0.3, color: 'o', rotulo: '|ε| = 200 V', desde: desde.a, desvio: [14, 16] },
+      { x: 0.55, y: 1.02, color: 'o', rotulo: '|ε| = 40 V', desde: desde.b, desvio: [6, 24] },
     ] : [],
   });
 
@@ -725,13 +742,13 @@
         { id: 'ts', etiqueta: 'Sube en', min: 0.2, max: 0.6, paso: 0.2, inicio: 0.4, unidad: 's', decimales: 1 },
         { id: 't', etiqueta: 'Tiempo, t', min: 0, max: 2, paso: 0.05, inicio: 0, unidad: 's', decimales: 2, auto: { velocidad: 0.5 } },
       ],
-      dibujo: val => ({ datos: faradayVivo(val.F1, val.ts, val.t), estado: {} }),
+      dibujo: val => ({ datos: faradayVivo(val.F1, val.ts, val.t, true), estado: {} }),
       lectura: val => [`t = ${f(val.t, 2)}\u00a0s; `, FI, ` = ${f(PHI_T(val.F1, val.ts, val.t), 2)}\u00a0Wb; |`, EP, `| = ${f(FEM_T(val.F1, val.ts, val.t), 0)}\u00a0V`],
       minimo: 3,
       // Arrastra la esquina donde el flujo deja de subir: arriba-abajo cambia Φ final; a los lados, cuánto tarda.
       arrastres: [{ id: 'esquina', etiqueta: 'esquina del tramo que sube', color: 'c-f',
-        donde: val => { const g = EJ().geometria(faradayDib(val.F1, val.ts)); return { x: g.X(val.ts), y: g.Y(val.F1) }; },
-        mover: (pt, val) => { const g = EJ().geometria(faradayDib(val.F1, val.ts)); return { F1: g.Yi(pt.y), ts: g.Xi(pt.x) }; } }],
+        donde: val => { const g = EJ().geometria(faradayDib(val.F1, val.ts, true, {}, true)); return { x: g.X(val.ts), y: g.Y(val.F1) }; },
+        mover: (pt, val) => { const g = EJ().geometria(faradayDib(val.F1, val.ts, true, {}, true)); return { F1: g.Yi(pt.y), ts: g.Xi(pt.x) }; } }],
     },
     predice: {
       pregunta: 'Dos bobinas de 100 vueltas. En la A, el flujo de cada vuelta sube de 0,1 Wb a 0,3 Wb en 0,1 s. En la B, sube de 0,8 Wb a 1,2 Wb en 1 s. ¿Cuál induce más fem?',
@@ -767,7 +784,7 @@
     mundo: {
       hecho: 'Una guitarra eléctrica no suena con cuerdas de nailon',
       parrafos: [
-        'Debajo de las cuerdas de una guitarra eléctrica hay pastillas: imanes envueltos en una bobina de miles de vueltas. La cuerda de acero, cerca del imán, se imanta un poco.',
+        'Debajo de las cuerdas de una guitarra eléctrica hay pastillas: imanes envueltos en una bobina de alambre muy fino. La cuerda de acero, cerca del imán, se imanta un poco.',
         ['Cuando la cuerda vibra, se acerca y se aleja de la bobina, y el flujo de la bobina sube y baja cientos de veces por segundo. Esa fem que va y viene es la señal que llega al amplificador:',
           { linea: ['|', EP, '| = N · |Δ', FI, '| / Δt'] }],
       ],
@@ -780,7 +797,7 @@
         ],
         porque: 'El nailon no se imanta: al vibrar no cambia el flujo de la bobina, y sin cambio de flujo no hay fem.',
       },
-      fuente: 'Sweetwater, «How do guitar pickups work?»: la cuerda de acero cambia el flujo de la bobina de la pastilla.',
+      fuente: 'Sweetwater y StewMac, guías de pastillas: la cuerda de acero cambia el flujo; con nailon, la pastilla magnética no sirve.',
     },
     resuelve: {
       generar(sm) {
@@ -852,6 +869,16 @@
   // Mano derecha (Magnetismo): corriente horaria vista de frente → su campo entra en la pantalla; antihoraria → sale.
   const campoDe = corr => (corr === 'horaria' ? 'entra' : corr === 'antihoraria' ? 'sale' : null);
   const V_LZ = { x0: -10, x1: 10, y0: -7.4, y1: 7.6 };
+  // Las marcas del campo (× o ·) que caen bajo un rótulo no se dibujan (lector en frío, 23 dic: «campo de la espira» e
+  // «I horaria» se leían sobre las cruces). Centros de las marcas como los reparte fis-iman: paso de 1,5 cm o un poco más.
+  function huecosZona(z, cajas) {
+    const nx = Math.max(1, Math.floor((z.x1 - z.x0) / 1.5)), ny = Math.max(1, Math.floor((z.y1 - z.y0) / 1.5)), out = [];
+    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+      const x = z.x0 + (z.x1 - z.x0) / nx * (i + 0.5), y = z.y1 - (z.y1 - z.y0) / ny * (j + 0.5);
+      if (cajas.some(([a, b, c, d]) => x >= a && x <= b && y >= c && y <= d)) out.push([x, y]);
+    }
+    return out;
+  }
   // La espira (radio 3,6 cm), el campo del electroimán (zona), y si hay corriente, su sentido y su campo en el centro.
   function lenzFig(o = {}) {
     const d = { vista: V_LZ, zonas: [{ x0: -9.4, x1: 9.4, y0: -6.8, y1: 5.4, sentido: o.campo || 'entra' }],
@@ -860,12 +887,13 @@
     if (o.corr) {
       const g = o.corr === 'horaria' ? -1 : 1;
       d.circulos[0].puntas = [{ ang: 90, giro: g }, { ang: 270, giro: g }];
-      d.textos.push({ x: 4.6, y: -4.6, t: `I ${o.corr}`, ancla: 'start', peso: 700 });
+      d.textos.push({ x: 4.1, y: -4.6, t: `I ${o.corr}`, ancla: 'start', peso: 700 });
       if (o.induc !== false) {
         d.circulos.push({ c: [0, 0], r: 1.5, color: 'tinta', grosor: 1, relleno: 'card' });
         d.cables = [{ x: 0, y: 0, sale: campoDe(o.corr) === 'sale', r: 12 }];
         d.textos.push({ x: 0, y: -2.3, t: 'campo de la espira', peso: 600, tam: 11 });
       }
+      d.zonas[0].huecos = huecosZona(d.zonas[0], [[3.6, 9.4, -5.4, -3.6]].concat(o.induc !== false ? [[-3.6, 3.6, -3.1, -1.5]] : []));
     }
     if (o.alt) d.alt = o.alt;
     return d;
@@ -883,9 +911,26 @@
     if (o.corr) {
       d.cables = [{ x: X, y: 4, sale: !izq, r: 10 }, { x: X, y: -4, sale: izq, r: 10 }];
       d.flechas.push({ de: izq ? [X + 4, 0] : [X + 1, 0], ang: izq ? 180 : 0, largo: 3, color: 'tinta' });
-      d.textos.push({ x: X + 2.5, y: -1.4, t: 'campo de la espira', peso: 600, tam: 11 }, { x: X, y: 5.6, t: `cara ${L.cara === 'N' ? 'norte' : 'sur'}: ${L.fuerza === 'repele' ? 'lo repele' : 'lo atrae'}`, peso: 700, tam: 11 });
+      d.textos.push({ x: X + 0.8, y: -1.4, t: 'campo de la espira', ancla: 'start', peso: 600, tam: 11 }, { x: X, y: 5.6, t: `cara ${L.cara === 'N' ? 'norte' : 'sur'}: ${L.fuerza === 'repele' ? 'lo repele' : 'lo atrae'}`, peso: 700, tam: 11 });
     }
     return d;
+  }
+
+  // Una espira cuadrada de 4 cm que avanza hacia la derecha junto a una región donde el campo entra en la pantalla:
+  // 'entra' (cruza el borde izquierdo de la región), 'dentro' o 'sale' (cruza el borde derecho). Sin la corriente,
+  // salvo en la solución (corr: 'horaria'|'antihoraria'): una flecha sobre el lado de arriba, a la derecha si es horaria.
+  function regionFig(fase, campo = 'entra', corr = null) {
+    const z = fase === 'entra' ? { x0: 0, x1: 9.4 } : fase === 'sale' ? { x0: -9.4, x1: 0 } : { x0: -9.4, x1: 9.4 };
+    const xl = fase === 'entra' ? -2.5 : fase === 'sale' ? -1.5 : -2;
+    const flechas = [{ de: [xl, -5.8], ang: 0, largo: 3, color: 'tinta', texto: 'v' }];   // bajo la región, sin pisar las cruces
+    if (corr) flechas.push(corr === 'horaria' ? { de: [xl + 0.8, 2], ang: 0, largo: 2.4, color: 'o', texto: 'I horaria', dy: -14 }
+      : { de: [xl + 3.2, 2], ang: 180, largo: 2.4, color: 'o', texto: 'I antihoraria', dy: -14 });
+    const pal = campo === 'sale' ? 'sale' : 'entra';
+    return { vista: { x0: -10, x1: 10, y0: -6.5, y1: 6.5 }, zonas: [Object.assign({ y0: -5, y1: 5, sentido: pal }, z)],
+      contornos: [{ puntos: [[xl, -2], [xl + 4, -2], [xl + 4, 2], [xl, 2]], cerrar: true, color: 'tinta', grosor: 3.5 }],
+      flechas,
+      textos: [{ x: 0, y: 5.7, t: fase === 'dentro' ? `B ${pal} (toda la espira dentro)` : `B ${pal} solo en la zona marcada`, color: 'i', peso: 700, tam: 12 }],
+      alt: `Una espira cuadrada que avanza hacia la derecha ${fase === 'entra' ? 'y empieza a entrar en' : fase === 'sale' ? 'y empieza a salir de' : 'toda dentro de'} una región donde el campo ${pal === 'sale' ? 'sale de' : 'entra en'} la pantalla.${corr ? ` La corriente circula en sentido ${corr}.` : ''}` };
   }
 
   // Ejemplos de la idea 3 (sentidos con M.lenz en la prueba). Letras de nivel 3: B, E, A, C, D.
@@ -895,10 +940,10 @@
   const ex32 = examen('lo atrae', [{ valor: 'lo repele', por: 'cree que la espira siempre rechaza al imán' }, { valor: 'ni lo atrae ni lo repele', por: 'olvida que el flujo cambia al alejarse' },
     { valor: 'lo repele y luego lo atrae', por: 'mezcla acercar con alejar' }, { valor: 'solo lo atrae si es de hierro', por: 'confunde la espira de cobre con un clavo' }], T5, 'E');
   const ex33 = examen('horaria', [{ valor: 'antihoraria', por: 'aplica la mano derecha al revés' }, { valor: 'no circula', por: 'cree que moverse no cambia el flujo' },
-    { valor: 'antihoraria, como al entrar', por: 'no ve que al salir el flujo baja' }, { valor: 'cambia a cada rato', por: 'cree que la corriente oscila sola' }], T5, 'A');
-  const ex34 = examen('no circula', [{ valor: 'horaria', por: 'olvida que el anillo está cortado' }, { valor: 'antihoraria', por: 'olvida el corte y además invierte el sentido' },
+    { valor: 'depende de lo rápido que salga', por: 'confunde el sentido con el tamaño de la corriente' }, { valor: 'cambia a cada rato', por: 'cree que la corriente oscila sola' }], T5, 'A');
+  const ex34 = examen('no circula', [{ valor: 'horaria', por: 'olvida el corte y además pone el campo del anillo a favor del aumento' }, { valor: 'antihoraria', por: 'olvida que el anillo está cortado: sin el corte, su corriente sí sería antihoraria' },
     { valor: 'circula solo por la mitad', por: 'cree que la corriente puede quedarse a medio camino' }, { valor: 'circula más fuerte', por: 'cree que el corte la empuja' }], T5, 'C');
-  const ex35 = examen('sur', [{ valor: 'norte', por: 'cree que la espira siempre repele' }, { valor: 'ninguna', por: 'olvida que el flujo cambia al alejarse' },
+  const ex35 = examen('sur', [{ valor: 'norte', por: 'cree que la espira siempre repele' }, { valor: 'ninguno', por: 'olvida que el flujo cambia al alejarse' },
     { valor: 'norte y sur a la vez', por: 'confunde las dos caras de la espira' }, { valor: 'depende del cobre', por: 'cree que el material decide el polo' }], T5, 'D');
   const EJEMPLOS_LENZ = [
     { nivel: 1, titulo: 'El campo que entra y sube',
@@ -978,7 +1023,7 @@
         { texto: 'Con el pulgar entrando, los dedos giran en sentido horario.' }, { texto: ex33.explica }],
       respuesta: [neg(ex33.letra), ', horaria'] },
     { nivel: 3, titulo: 'Un anillo cortado',
-      enunciado: ['El campo que entra en un anillo de cobre sube rápido, pero el anillo tiene un corte. ¿En qué sentido circula la corriente?'],
+      enunciado: ['Un anillo de cobre está de frente; el campo que lo cruza entra en la pantalla y sube rápido. Pero el anillo tiene un corte. ¿En qué sentido circula la corriente?'],
       datos: [D.lenz, 'Para que circule corriente hace falta un circuito conductor cerrado'],
       alternativas: ex34.alternativas,
       solucion: [{ texto: 'Hay fem entre los bordes del corte, pero el circuito está abierto: la corriente no tiene por dónde volver.' }, { texto: ex34.explica }],
@@ -990,6 +1035,14 @@
       solucion: [{ texto: 'La espira se opone a que el imán se vaya: lo atrae. Para atraer un norte, le muestra un polo sur.' }, { texto: ex35.explica }],
       respuesta: [neg(ex35.letra), ', sur'] },
   ];
+  // Figuras de los ejemplos que no traían (lector en frío, 23 dic): el planteamiento (campo, imán, espira y hacia dónde se
+  // mueve), nunca la corriente que se pide.
+  [[1, () => FIG(lenzFig({ campo: 'sale', cambio: 'sube' }))], [10, () => FIG(lenzFig({ campo: 'sale', cambio: 'baja' }))],
+    [3, () => FIG(imanEspiraFig({ polo: 'N', mueve: 'acerca' }))], [4, () => FIG(imanEspiraFig({ polo: 'S', mueve: 'acerca' }))],
+    [9, () => FIG(imanEspiraFig({ polo: 'S', mueve: 'aleja' }))], [11, () => FIG(imanEspiraFig({ polo: 'N', mueve: 'aleja' }))],
+    [14, () => FIG(imanEspiraFig({ polo: 'N', mueve: 'aleja' }))],
+    [5, () => FIG(regionFig('entra'))], [6, () => FIG(regionFig('dentro'))], [12, () => FIG(regionFig('sale'))]]
+    .forEach(([k, fig]) => { EJEMPLOS_LENZ[k].figura = fig(); });
 
   // Casos de «Así se resuelve» y «Ahora tú». Tipo 0: espira de frente; tipo 1: imán que se acerca o se aleja; tipo 2:
   // espira que entra, cruza o sale de una región con campo.
@@ -1028,7 +1081,8 @@
     return [fl, `La espira hace un campo que ${ind}, ${ind === q.campo ? 'para reponer el que se va' : 'contra ese aumento'}; con el pulgar ${ind === 'entra' ? 'entrando' : 'saliendo'}, los dedos giran en sentido ${q.bien === 'horaria' ? 'horario' : 'antihorario'}.`];
   }
   const figLenz = (q, conCorr) => (q.tipo === 0 ? FIG(lenzFig({ campo: q.campo, cambio: q.cambio, corr: conCorr ? q.bien : null }))
-    : q.tipo === 1 ? FIG(imanEspiraFig({ polo: q.polo, mueve: q.mueve, corr: conCorr })) : undefined);
+    : q.tipo === 1 ? FIG(imanEspiraFig({ polo: q.polo, mueve: q.mueve, corr: conCorr }))
+      : FIG(regionFig(q.lugar, q.campo, conCorr && q.bien !== 'no circula' ? q.bien : null)));   // la región también se dibuja (23 dic)
 
   const lenzIdea = {
     id: 'lenz',
@@ -1074,7 +1128,7 @@
       pregunta: 'Ahora el campo del electroimán entra en la pantalla y baja. ¿En qué sentido circula la corriente en la espira?',
       datos: [D.mano],
       opciones: [
-        { id: 'c', texto: 'Horaria, vista desde la pantalla', correcta: true },
+        { id: 'c', texto: 'Horaria, para ti que miras la pantalla', correcta: true },
         { id: 'contra', texto: 'Antihoraria, para ir contra el campo', error: 'IM-06',
           siFuera: 'La espira no va contra el campo, sino contra su cambio. Si el campo que entra baja, la espira hace uno que también entra, y eso pide corriente horaria.' },
         { id: 'nada', texto: 'No circula: el campo sigue entrando', error: 'IM-05',
@@ -1104,15 +1158,15 @@
     },
     regla: {
       texto: 'Ley de Lenz: la corriente inducida circula de modo que su campo se opone al cambio del flujo. Si el flujo sube, su campo va contra el de afuera; si baja, lo acompaña.',
-      ecuacion: [EP, ' = ', { llave: ['−'], nota: 'contra el cambio', color: 'c-o' }, 'N · ', frac(['Δ', FI], 'Δt')],
+      ecuacion: [EP, ' = ', { llave: ['−N · ', frac(['Δ', FI], 'Δt')], nota: 'el «−»: contra el cambio', color: 'c-o' }],   // la llave sobre un solo «−» abría un hueco (23 dic)
       condicion: 'para que circule corriente hace falta un circuito conductor cerrado: en un anillo cortado o de plástico no circula.',
       voz: 'La espira no lucha contra el campo, sino contra su cambio.',
     },
     mundo: {
       hecho: 'Un tren que flota sobre corrientes inducidas',
       parrafos: [
-        'El tren de levitación magnética de Japón, el SCMaglev, llegó a 603 km/h en abril de 2015, el récord de un tren. Lleva imanes muy fuertes, y la vía tiene bobinas sin conexión a ninguna pila.',
-        ['Al pasar el tren, el flujo de cada bobina de la vía cambia y aparece una corriente inducida. Su campo se opone al cambio: empuja al imán del tren y lo levanta. Quieto o lento, el tren va sobre ruedas, como un avión al despegar.',
+        'El tren de levitación magnética de Japón, el SCMaglev, llegó a 603 km/h en abril de 2015, el récord de un tren. Lleva imanes muy fuertes, y en las paredes de la vía hay bobinas: las que lo levantan no reciben corriente de ninguna fuente.',
+        ['Al pasar el tren, el flujo de cada bobina de la vía cambia y aparece una corriente inducida. Su campo se opone al cambio: empuja al imán del tren y lo levanta. Quieto o lento, por debajo de unos 150 km/h, el tren va sobre ruedas, como un avión al despegar.',
           { linea: [EP, ' = −N · Δ', FI, ' / Δt'] }],
       ],
       pregunta: {
@@ -1124,7 +1178,7 @@
         ],
         porque: 'La fem es el ritmo del cambio del flujo: con el tren lento, el flujo cambia despacio y la corriente inducida no alcanza para levantarlo.',
       },
-      fuente: 'Railway Gazette y Central Japan Railway: récord del SCMaglev de 603 km/h (21 de abril de 2015); levita sobre bobinas sin alimentación.',
+      fuente: 'Guinness World Records: SCMaglev L0, 603 km/h (21 abr 2015). Wikipedia, «SCMaglev»: levita desde unos 150 km/h.',
     },
     resuelve: {
       generar(sm) {
@@ -1175,8 +1229,8 @@
   const femBarra = (Bv, vv) => M.femMovimiento(Bv, ELE, vv, RES);
   // La flecha de v mide 14 px por m/s; el brillo del foco sigue a la potencia (1,25 W: brillo entero).
   const barraDib = (Bv, vv, x = 4, o = {}) => {
-    const m = femBarra(Bv, vv);
-    return { datos: { modo: 'barra', colores: COL4, barra: { largo: 10, x, l: ELE, sentido: 'entra', v: vv, escalaV: EV, corriente: vv ? 'arriba' : null, brillo: Math.min(1, m.Pelectrica / 1.25), F: !!o.F },
+    const l = o.l || ELE, m = M.femMovimiento(Bv, l, vv, RES);   // o.l: el largo de la barra de un ejemplo (23 dic)
+    return { datos: { modo: 'barra', colores: COL4, barra: { largo: 10, x, l, sentido: 'entra', v: vv, escalaV: EV, corriente: vv ? 'arriba' : null, brillo: Math.min(1, m.Pelectrica / 1.25), F: !!o.F },
       rotulo: o.rot ? `ε = ${f(m.fem, 2)} V` : undefined }, estado: {} };
   };
   const barraFig = (Bv, vv, x, o) => Object.assign({ pieza: 'fis-espira' }, barraDib(Bv, vv, x, o));
@@ -1235,7 +1289,7 @@
     { nivel: 2, titulo: 'La fuerza para empujarla',
       enunciado: ['Una barra de 0,5 m corre a 4 m/s en un campo de ', pB('0,6 T'), ', unida a un foco de 2 Ω, sin rozamiento. ¿Qué fuerza hay que hacer para que siga igual de rápido?'],
       datos: [D.barra, D.ohm, D.fuerzaL],
-      solucion: [{ texto: 'La fem y la corriente:', ecuacion: [EP, ' = 1,2 V', SEP, 'I = 0,6 A'] },
+      solucion: [{ texto: 'La fem y la corriente:', ecuacion: [EP, ' = 0,6 · 0,5 · 4 = 1,2 V', SEP, 'I = 1,2 / 2 = 0,6 A'] },
         { texto: 'El campo la frena con F = 0,6 · 0,6 · 0,5 = 0,18 N. Para que no frene, hay que empujarla con lo mismo.' }],
       respuesta: ['F = ', neg('0,18 N'), ', hacia adelante'] },
     { nivel: 2, titulo: 'La potencia del foco',
@@ -1282,6 +1336,10 @@
       solucion: [{ texto: 'El largo es 0,3 m:', ecuacion: [EP, ' = 0,5 · 0,3 · 6 = ', pE('0,9 V')] }, { texto: ex45.explica }],
       respuesta: [neg(ex45.letra), ', ', pE('0,9 V')] },
   ];
+  // Figuras de los ejemplos que no traían (lector en frío, 23 dic): la barra con su largo, su campo y su rapidez.
+  // Las de largo en centímetros (ejemplos 6 y 15) no llevan figura: «ℓ = 0,4 m» haría el paso de pasar a metros.
+  [[1, 0.5, 10, 0.2], [7, 0.6, 4, 0.5], [10, 0.4, 3, 0.5], [11, 0.4, 10, 0.25]]
+    .forEach(([k, Bv, vv, l]) => { EJEMPLOS_BARRA[k].figura = barraFig(Bv, vv, 4, { l }); });
 
   function casoBarra(tipo, r, resuelto) {
     return elegir(() => {
@@ -1390,7 +1448,7 @@
         ],
         porque: 'La fem es proporcional al largo: la mitad de cable, la mitad de fem.',
       },
-      fuente: 'Geophysical Research Letters (1998) y archivo del Tethered Satellite System de la NASA: misión TSS-1R, cable de 19,7 km, unos 3500 V.',
+      fuente: 'NASA (NSSDC), informe del TSS-1R, y ESA: STS-75, 1996; el cable se cortó a unos 19,7 km, con unos 3500 V.',
     },
     resuelve: {
       generar(sm) {
@@ -1457,11 +1515,19 @@
       curvas: [{ puntos: pts, color: 'o' }],
     }, o.extra || {});
   };
-  const curvaToma = (n, desde) => ({ puntos: Array.from({ length: 81 }, (_, k) => [k / 80 * n, 311 * Math.sin(2 * Math.PI * k / 80 * n)]), color: 'o', desde });
-  const toma = (o = {}) => sen(311, 1, { tope: 400, extra: Object.assign({ y: { min: -400, max: 400, paso: 100, cada: 2, nombre: 'ε', unidad: 'V', decimales: 0, color: 'o' } }, o) });
+  // La toma de casa: 60 Hz, un período de 1/60 s ≈ 16,7 ms. El eje del tiempo va en milisegundos y muestra tres vueltas en
+  // 50 ms (lector en frío, 23 dic: antes dibujaba una vuelta en 1 s, que es 1 Hz).
+  const F_RED = 60, MS_TOMA = 50, T_MS = MS_TOMA / 3;   // 3 períodos de 1000/60 ms
+  const vToma = tms => 311 * Math.sin(2 * Math.PI * F_RED * tms / 1000);
+  const curvaToma = desde => ({ puntos: Array.from({ length: 241 }, (_, k) => [k / 240 * MS_TOMA, vToma(k / 240 * MS_TOMA)]), color: 'o', desde });
+  const toma = (o = {}) => Object.assign({
+    x: { min: 0, max: MS_TOMA, paso: 10, nombre: 't', unidad: 'ms', decimales: 0 },
+    y: { min: -400, max: 400, paso: 200, nombre: 'ε', unidad: 'V', decimales: 0, color: 'o' },   // con paso 100 solo cabía el 0
+    curvas: [curvaToma()],
+  }, o);
   // El generador en la mesa de fis-iman: dos imanes y una espira de canto entre ellos, con su manivela.
   const generadorFig = () => FIG({ vista: { x0: -10, x1: 10, y0: -6, y1: 6 },
-    imanes: [{ x: -7, y: 0, largo: 4, alto: 3, norte: 'der' }, { x: 7, y: 0, largo: 4, alto: 3, norte: 'izq' }],
+    imanes: [{ x: -7, y: 0, largo: 4, alto: 3, norte: 'der' }, { x: 7, y: 0, largo: 4, alto: 3, norte: 'der' }],   // norte frente a sur: B va a la derecha
     zonas: [{ x0: -4.6, x1: 4.6, y0: -2.6, y1: 2.6, sentido: 'derecha', borde: false }],
     contornos: [{ puntos: [[-0.6, -3.4], [0.6, -3.4], [0.6, 3.4], [-0.6, 3.4]], cerrar: true, color: 'tinta', grosor: 3 }],
     lineas: [{ puntos: [[0, -3.4], [0, -5], [2.4, -5]], color: 'tinta', grosor: 2.5 }],
@@ -1472,11 +1538,12 @@
   // Ejemplos de la idea 5 (cuentas rehechas en la prueba). Letras de nivel 3: C, E, A, D, B.
   const ex51 = examen('100 V', [{ valor: 'unos 141 V', por: 'toma el pico, 100√2 ≈ 141 V, como si fuera el eficaz' }, { valor: '200 V', por: 'multiplica por √2 en vez de dividir' },
     { valor: '0 V', por: 'toma el promedio con signo' }, { valor: 'unos 70,7 V', por: 'divide entre 2 el pico' }], x => x, 'C');
-  const ex52 = examen(62.8, [{ valor: 10, por: 'usa f en vez de ω: olvida el 2π' }, { valor: 0.628, por: 'olvida las 100 vueltas' },
-    { valor: 31.4, por: 'usa π en vez de 2π' }, { valor: 125.6, por: 'usa 4π en vez de 2π' }], x => `${talCual(x, 3)} V`, 'E');
+  // Nivel 3 de dos pasos (auditoría, 23 dic: antes pedía el pico con otros números que el ejemplo 6 y daba lo mismo).
+  const ex52 = examen('unos 44,5 V', [{ valor: 'unos 7,1 V', por: 'usa f en vez de ω: olvida el 2π' }, { valor: 'unos 0,45 V', por: 'olvida las 100 vueltas' },
+    { valor: 'unos 22,3 V', por: 'usa π en vez de 2π' }, { valor: '62,8 V', por: 'da el pico, no el eficaz' }], x => x, 'E');
   const ex53 = examen('2 A', [{ valor: 'unos 2,8 A', por: 'usa el pico, no el eficaz' }, { valor: '1 A', por: 'divide además entre 2' },
     { valor: '0 A', por: 'toma el promedio con signo' }, { valor: '4 A', por: 'multiplica por √2 en vez de dividir' }], x => x, 'A');
-  const ex54 = examen('400 W', [{ valor: '800 W', por: 'usa el pico de la corriente' }, { valor: '200 W', por: 'divide entre 2 otra vez' },
+  const ex54 = examen('400 W', [{ valor: '800 W', por: 'usa el pico de la corriente' }, { valor: '200 W', por: 'divide el pico entre 2 en vez de entre √2: I = √2 A' },
     { valor: '0 W', por: 'cree que la potencia media de la alterna es cero' }, { valor: 'unos 566 W', por: 'multiplica por √2' }], x => x, 'D');
   const ex55 = examen('el doble', [{ valor: 'el mismo', por: 'cree que el pico no depende de la rapidez' }, { valor: 'la mitad', por: 'cree que girar rápido da menos tiempo para inducir' },
     { valor: 'el cuádruple', por: 'eleva al cuadrado la rapidez' }, { valor: '√2 veces', por: 'confunde con el paso a eficaz' }], x => x, 'B');
@@ -1538,12 +1605,13 @@
       alternativas: ex51.alternativas,
       solucion: [{ texto: 'Se divide el pico entre √2:', ecuacion: [EEF, ' = 100√2 / √2 = ', pE('100 V')] }, { texto: ex51.explica }],
       respuesta: [neg(ex51.letra), ', ', pE('100 V')] },
-    { nivel: 3, titulo: 'Diez vueltas por segundo',
-      enunciado: ['Una bobina de 100 vueltas, de 0,05 m², da 10 vueltas por segundo en un campo de ', pB('0,2 T'), '. ¿Cuál es el pico de su fem?'],
-      datos: [D.pico, D.pi],
+    { nivel: 3, titulo: 'Del generador al eficaz',
+      enunciado: ['Una bobina de 100 vueltas, de 0,05 m², da 10 vueltas por segundo en un campo de ', pB('0,2 T'), '. ¿Cuál es el valor eficaz de su fem?'],
+      datos: [D.pico, D.pi, D.eficaz, D.raiz2],
       alternativas: ex52.alternativas,
-      solucion: [{ texto: 'La rapidez angular es 2 · 3,14 · 10 = 62,8 rad/s, y N · B · A = 100 · 0,2 · 0,05 = 1:', ecuacion: [EMAX, ' = 1 · 62,8 = ', pE('62,8 V')] }, { texto: ex52.explica }],
-      respuesta: [neg(ex52.letra), ', ', pE('62,8 V')] },
+      solucion: [{ texto: 'La rapidez angular es 2 · 3,14 · 10 = 62,8 rad/s, y N · B · A = 100 · 0,2 · 0,05 = 1:', ecuacion: [EMAX, ' = 1 · 62,8 = 62,8 V'] },
+        { texto: 'El eficaz es el pico entre √2:', ecuacion: [EEF, ' = 62,8 / 1,41 ≈ ', pE('44,5 V')] }, { texto: ex52.explica }],
+      respuesta: [neg(ex52.letra), ', ', pE('unos 44,5 V')] },
     { nivel: 3, titulo: 'La corriente de una plancha',
       enunciado: ['Un voltaje alterno de pico ', pE('220√2 V'), ' alimenta una plancha de 110 Ω. ¿Cuál es la corriente eficaz?'],
       datos: [D.eficaz, D.ohm, D.raiz2],
@@ -1600,13 +1668,13 @@
       tarjetas: [
         { titulo: 'El generador', texto: ['Un generador hace girar una bobina entre dos imanes. Al girar, la bobina queda de frente al campo, después de canto, después de frente por la otra cara: su flujo sube y baja sin parar, y aparece una fem.'],
           dibujo: generadorFig() },
-        { titulo: 'La corriente alterna', texto: ['Esa fem cambia de sentido dos veces por vuelta: da corriente alterna, la de los enchufes. Su gráfica es una onda, una senoide. Su valor más alto es el pico, ', EMAX, '; f son las vueltas por segundo y ω = 2π · f, la rapidez angular.'] },
-        { titulo: 'Qué mirar al jugar', texto: ['La bobina tiene B · A = 0,004 Wb. Cambia sus vueltas N y las vueltas por segundo f, y mira cómo cambian la altura de la onda y cuántas ondas caben en un segundo.'] },
+        { titulo: 'La corriente alterna', texto: ['Esa fem cambia de sentido dos veces por vuelta: da corriente alterna, la de los enchufes. Su gráfica es una onda, una senoide. Su valor más alto es el pico, ', EMAX, '; f son los giros por segundo y ω = 2π · f, la rapidez angular.'] },
+        { titulo: 'Qué mirar al jugar', texto: ['El campo es de 0,2 T y cada vuelta de alambre encierra 0,02 m²: B · A = 0,004 Wb. Cambia las vueltas de alambre N y los giros por segundo f, y mira cómo cambian la altura de la onda y cuántas ondas caben en un segundo.'] },
       ],
     },
     ejemplos: EJEMPLOS_GEN,
     juega: {
-      consigna: 'La fem de una bobina que gira, durante un segundo, en cámara lenta. Cambia sus vueltas y lo rápido que gira.',
+      consigna: 'Una bobina gira en un campo de 0,2 T; cada vuelta encierra 0,02 m². Cambia sus vueltas de alambre y sus giros por segundo.',
       mision: {
         texto: 'Haz que el pico de la fem pase de 20 V.',
         logrado: val => gen(val.N, val.fr).femMax > 20,
@@ -1617,12 +1685,12 @@
       leyenda: [
         { s: EP, t: 'fem de la bobina, en voltios' },
         { s: 't', t: 'tiempo, en segundos' },
-        { s: 'N', t: 'vueltas de la bobina' },
-        { s: 'f', t: 'vueltas por segundo, en hertz' },
+        { s: 'N', t: 'vueltas de alambre de la bobina' },
+        { s: 'f', t: 'giros de la bobina por segundo, en hertz' },
       ],
       controles: [
-        { id: 'N', etiqueta: 'Vueltas, N', min: 100, max: 400, paso: 100, inicio: 200, decimales: 0 },
-        { id: 'fr', etiqueta: 'Vueltas por segundo, f', min: 1, max: 4, paso: 1, inicio: 1, unidad: 'Hz', decimales: 0 },
+        { id: 'N', etiqueta: 'Vueltas de alambre, N', min: 100, max: 400, paso: 100, inicio: 200, decimales: 0 },
+        { id: 'fr', etiqueta: 'Giros por segundo, f', min: 1, max: 4, paso: 1, inicio: 1, unidad: 'Hz', decimales: 0 },
         { id: 't', etiqueta: 'Tiempo, t', min: 0, max: 1, paso: 0.01, inicio: 0, unidad: 's', decimales: 2, auto: { velocidad: 0.2 } },
       ],
       // El punto recorre la curva: ε(t) = ε_máx · sen(2π f t), con el ε_máx del motor (la misma función que la dibuja).
@@ -1642,17 +1710,17 @@
           siFuera: 'El pico dura un instante; la mayor parte del tiempo el voltaje es menor. Una batería de 311 V calentaría más.' },
       ],
       dibujo: { datos: toma(), estado: {} },
-      revelar: { datos: toma({ curvas: [curvaToma(1), { puntos: [[0, 220], [1, 220]], color: 'o', discontinua: true, rotulo: 'continua de 220 V', en: [0.55, 290] }] }), estado: {} },
+      revelar: { datos: toma({ curvas: [curvaToma(), { puntos: [[0, 220], [MS_TOMA, 220]], color: 'o', discontinua: true, rotulo: 'continua de 220 V', en: [0.55 * MS_TOMA, 290] }] }), estado: {} },
       coincide: 'Coincide: unos 220 V continuos calientan igual que la alterna de 311 V de pico.',
     },
     mira: {
       datos: toma({
-        areas: [{ puntos: Array.from({ length: 41 }, (_, k) => [k / 80, 311 * Math.sin(2 * Math.PI * k / 80)]), color: 'o', rotulo: '+', desde: 1 },
-          { puntos: Array.from({ length: 41 }, (_, k) => [0.5 + k / 80, 311 * Math.sin(2 * Math.PI * (0.5 + k / 80))]), color: 'o', rotulo: '−', desde: 1 }],
-        curvas: [curvaToma(1), { puntos: [[0, 220], [1, 220]], color: 'o', discontinua: true, rotulo: 'eficaz: 220 V', en: [0.55, 290], desde: 3 }],
+        areas: [{ puntos: Array.from({ length: 41 }, (_, k) => [k / 80 * T_MS, vToma(k / 80 * T_MS)]), color: 'o', rotulo: '+', desde: 1 },
+          { puntos: Array.from({ length: 41 }, (_, k) => [(0.5 + k / 80) * T_MS, vToma((0.5 + k / 80) * T_MS)]), color: 'o', rotulo: '−', desde: 1 }],
+        curvas: [curvaToma(), { puntos: [[0, 220], [MS_TOMA, 220]], color: 'o', discontinua: true, rotulo: 'eficaz: 220 V', en: [0.55 * MS_TOMA, 290], desde: 3 }],
       }),
       pasos: [
-        { estado: { corte: 0 }, texto: 'Aquí se ve una vuelta del voltaje, que va de +311 V a −311 V.', ecuacion: [EP, ' = 311 · sen(ωt)'] },
+        { estado: { corte: 0 }, texto: 'Aquí se ven tres vueltas del voltaje, en 50 milisegundos: cada una dura 1/60 de segundo, unos 16,7 ms. Va de +311 V a −311 V.', ecuacion: [EP, ' = 311 · sen(ωt)'] },
         { estado: { corte: 1 }, texto: 'El área de arriba anula a la de abajo: el promedio con signo es 0. Pero la terma calienta en los dos sentidos.' },
         { estado: { corte: 2 }, texto: 'El calor sigue a ε², que siempre es positivo. En una senoide, su promedio es la mitad del pico al cuadrado.', ecuacion: ['promedio de ', { sup: [EP, '2'] }, ' = ', frac({ sup: ['311', '2'] }, '2')] },
         { estado: { corte: 3 }, texto: 'El voltaje continuo que da ese mismo calor es la raíz: el valor eficaz.', ecuacion: [EEF, ' = ', frac('311', { raiz: '2' }), ' ≈ 220 V'] },
@@ -1680,7 +1748,7 @@
         ],
         porque: 'Cada ciclo tiene dos cambios de sentido: 2 · 60 = 120.',
       },
-      fuente: 'IEEE Spectrum, «Why does the world harbor so many different voltages, plug shapes, and frequencies?»: el Perú usa 60 Hz y Bolivia, 50 Hz.',
+      fuente: 'World Standards, frecuencia por país: Perú 60 Hz, Bolivia 50 Hz. V. Smil, IEEE Spectrum (2021): la mayoría usa 50 Hz.',
     },
     resuelve: {
       generar(sm) {
@@ -1764,10 +1832,11 @@
     { valor: 0, por: 'cree que las bobinas no se pasan nada porque no se tocan' }, { valor: 110, por: 'divide entre 2 sin mirar las vueltas' }], x => `${talCual(x, 2)} V`, 'D');
   const ex62 = examen(0.5, [{ valor: 8, por: 'hace subir la corriente con el voltaje' }, { valor: 2, por: 'deja la corriente igual' },
     { valor: 0, por: 'cree que la corriente no pasa de una bobina a otra' }, { valor: 1, por: 'divide entre 2 en vez de entre 4' }], x => `${talCual(x, 2)} A`, 'A');
-  const ex63 = examen(60, [{ valor: 24000, por: 'usa la razón de voltajes al revés' }, { valor: 1200, por: 'deja las vueltas iguales' },
-    { valor: 600, por: 'divide entre 2 sin mirar los voltajes' }, { valor: 11, por: 'toma el voltaje como si fuera las vueltas' }], x => `${talCual(x, 0)} vueltas`, 'C');
-  const ex64 = examen(0, [{ valor: 48, por: 'usa la razón de vueltas como si fuera alterna' }, { valor: 3, por: 'usa la razón al revés' },
-    { valor: 12, por: 'cree que el voltaje pasa igual' }, { valor: 24, por: 'duplica sin motivo' }], x => `${talCual(x, 0)} V`, 'E');
+  // Niveles 3 de dos pasos (auditoría, 23 dic: el 13 era el ejemplo 3 con 1200 vueltas, y el 14, el ejemplo 10 tal cual).
+  const ex63 = examen(0.1, [{ valor: 40, por: 'usa la razón de vueltas al revés: 2 · 1200 / 60' }, { valor: 2, por: 'deja la corriente igual' },
+    { valor: 1, por: 'divide entre 2 sin mirar las vueltas' }, { valor: 0, por: 'cree que la corriente no pasa de una bobina a otra' }], x => `${talCual(x, 2)} A`, 'C');
+  const ex64 = examen('48 V y 0 V', [{ valor: '48 V y 48 V', por: 'cree que la batería también hace cambiar el flujo' }, { valor: '3 V y 0 V', por: 'usa la razón de vueltas al revés' },
+    { valor: '12 V y 12 V', por: 'cree que el voltaje pasa igual' }, { valor: '0 V y 48 V', por: 'cruza los casos: cree que la alterna no pasa y la continua sí' }], x => x, 'E');
   const ex65 = examen(100, [{ valor: 1, por: 'baja la corriente junto con el voltaje' }, { valor: 10, por: 'deja la corriente igual' },
     { valor: 1000, por: 'multiplica dos veces por la razón' }, { valor: 50, por: 'divide entre 2 sin motivo' }], x => `${talCual(x, 1)} A`, 'B');
   const EJEMPLOS_TRAFO = [
@@ -1803,7 +1872,7 @@
       solucion: [{ texto: 'Se despeja Np:', ecuacion: [NP, ' = 50 · 220 / 5 = ', neg('2200')] }],
       respuesta: [NP, ' = ', neg('2200 vueltas')] },
     { nivel: 2, titulo: 'Voltaje y corriente',
-      enunciado: ['Un transformador ideal de 200 y 800 vueltas recibe ', pE('110 V'), ' y 4 A en el primario. ¿Qué voltaje y qué corriente salen?'],
+      enunciado: ['Un transformador ideal tiene 200 vueltas en el primario y 800 en el secundario. El primario recibe ', pE('110 V'), ' y 4 A. ¿Qué voltaje y qué corriente salen?'],
       datos: [D.trafo, D.pot],
       solucion: [{ texto: 'El voltaje sube cuatro veces:', ecuacion: [VS, ' = 110 · 800 / 200 = 440 V'] },
         { texto: 'La corriente baja cuatro veces:', ecuacion: [IS, ' = 110 · 4 / 440 = 1 A'] }],
@@ -1819,7 +1888,7 @@
       solucion: [{ texto: 'Sale una potencia de 12 · 10 = 120 W. Entra la misma:', ecuacion: [IP, ' = 120 / 240 = ', neg('0,5 A')] }],
       respuesta: [IP, ' = ', neg('0,5 A')] },
     { nivel: 2, titulo: 'Con una batería',
-      enunciado: ['El primario de un transformador de 100 y 400 vueltas se conecta a una batería de ', pE('12 V'), '. Pasado el primer instante, ¿qué voltaje da el secundario?'],
+      enunciado: ['Un transformador tiene 100 vueltas en el primario y 400 en el secundario. El primario se conecta a una batería de ', pE('12 V'), '. Pasado el primer instante, ¿qué voltaje da el secundario?'],
       datos: [D.trafo, 'Un transformador necesita que el flujo del núcleo cambie'],
       solucion: [{ texto: 'Con corriente continua, el flujo del núcleo no cambia: no hay fem inducida en el secundario.' }],
       respuesta: [VS, ' = ', pE('0 V')] },
@@ -1835,18 +1904,20 @@
       alternativas: ex62.alternativas,
       solucion: [{ texto: 'Entran 55 · 2 = 110 W. Sale lo mismo:', ecuacion: [IS, ' = 110 / 220 = ', neg('0,5 A')] }, { texto: ex62.explica }],
       respuesta: [neg(ex62.letra), ', ', neg('0,5 A')] },
-    { nivel: 3, titulo: 'Las vueltas del secundario',
-      enunciado: ['El primario de un transformador ideal tiene 1200 vueltas y recibe ', pE('220 V'), '. ¿Cuántas vueltas necesita el secundario para dar ', pE('11 V'), '?'],
-      datos: [D.trafo],
+    { nivel: 3, titulo: 'Un cargador de 11 V',
+      enunciado: ['Un transformador ideal tiene 1200 vueltas en el primario y 60 en el secundario. El primario recibe ', pE('220 V'), ', y del secundario salen 2 A hacia un cargador. ¿Qué corriente entra al primario?'],
+      datos: [D.trafo, D.pot],
       alternativas: ex63.alternativas,
-      solucion: [{ texto: 'Se despeja Ns:', ecuacion: [NS, ' = 1200 · 11 / 220 = ', neg('60')] }, { texto: ex63.explica }],
-      respuesta: [neg(ex63.letra), ', ', neg('60 vueltas')] },
-    { nivel: 3, titulo: 'Una batería en el primario',
-      enunciado: ['El primario de un transformador de 100 y 400 vueltas se conecta a una batería de ', pE('12 V'), ' continuos. Ya conectado, ¿qué voltaje da el secundario?'],
+      solucion: [{ texto: 'El voltaje de salida:', ecuacion: [VS, ' = 220 · 60 / 1200 = 11 V'] },
+        { texto: 'Salen 11 · 2 = 22 W. Entra lo mismo:', ecuacion: [IP, ' = 22 / 220 = ', neg('0,1 A')] }, { texto: ex63.explica }],
+      respuesta: [neg(ex63.letra), ', ', neg('0,1 A')] },
+    { nivel: 3, titulo: 'Toma o batería',
+      enunciado: ['Un transformador tiene 100 vueltas en el primario y 400 en el secundario. Su primario se conecta a una toma de ', pE('12 V'), ' alterna y luego a una batería de ', pE('12 V'), '. ¿Qué voltaje da el secundario en cada caso?'],
       datos: [D.trafo, 'Un transformador necesita que el flujo del núcleo cambie'],
       alternativas: ex64.alternativas,
-      solucion: [{ texto: 'Con continua, el flujo del núcleo no cambia: no hay fem en el secundario. Solo al conectar o desconectar hay un pulso breve.' }, { texto: ex64.explica }],
-      respuesta: [neg(ex64.letra), ', ', pE('0 V')] },
+      solucion: [{ texto: 'Con la toma, el flujo cambia sin parar:', ecuacion: [VS, ' = 12 · 400 / 100 = 48 V'] },
+        { texto: 'Con la batería, el flujo del núcleo no cambia: no hay fem en el secundario, 0 V. Solo al conectar o desconectar hay un pulso breve.' }, { texto: ex64.explica }],
+      respuesta: [neg(ex64.letra), ', ', pE('48 V'), ' y ', pE('0 V')] },
     { nivel: 3, titulo: 'La línea y la casa',
       enunciado: ['Un transformador ideal recibe ', pE('22 000 V'), ' y 10 A de una línea, y los baja a ', pE('2200 V'), '. ¿Qué corriente sale?'],
       datos: [D.pot],
@@ -1854,6 +1925,9 @@
       solucion: [{ texto: 'Entran 22 000 · 10 = 220 000 W. Salen los mismos:', ecuacion: [IS, ' = 220 000 / 2200 = ', neg('100 A')] }, { texto: ex65.explica }],
       respuesta: [neg(ex65.letra), ', ', neg('100 A')] },
   ];
+  // Figuras de los ejemplos que no traían (lector en frío, 23 dic): el núcleo con sus vueltas, sin el voltaje que se pide.
+  // Las de la batería no llevan figura: el rótulo «continua: el flujo no cambia» daría la respuesta.
+  [[1, 100, 500, 12], [6, 200, 800, 110], [10, 1000, 100, 220]].forEach(([k, np, ns, Vp]) => { EJEMPLOS_TRAFO[k].figura = trafoFig(np, ns, { conVs: false, Vp }); });
 
   function casoTrafo(tipo, r, resuelto) {
     return elegir(() => {
@@ -1869,7 +1943,7 @@
   }
   const textoTrafo = q => (q.tipo === 0
     ? [`Un transformador ideal tiene ${f(q.np, 0)} vueltas en el primario y ${f(q.ns, 0)} en el secundario. Entran `, pE(`${f(q.Vp, 0)} V`), ' alternos. ¿Qué voltaje sale?']
-    : q.tipo === 1 ? [`Un transformador ideal de ${f(q.np, 0)} y ${f(q.ns, 0)} vueltas recibe `, pE(`${f(q.Vp, 0)} V`), ` y ${f(q.Ip)} A en el primario. ¿Qué corriente sale del secundario?`]
+    : q.tipo === 1 ? [`Un transformador ideal tiene ${f(q.np, 0)} vueltas en el primario y ${f(q.ns, 0)} en el secundario. El primario recibe `, pE(`${f(q.Vp, 0)} V`), ` y ${f(q.Ip)} A. ¿Qué corriente sale del secundario?`]
       : [`El primario de un transformador ideal tiene ${f(q.np, 0)} vueltas y recibe `, pE(`${f(q.Vp, 0)} V`), '. ¿Cuántas vueltas necesita el secundario para dar ', pE(`${f(q.t.Vs, 2)} V`), '?']);
   const datosTrafo = q => (q.tipo === 1 ? [D.trafo, D.pot] : [D.trafo]);
   const fmtT = t => (t === 0 ? x => `${f(x, 2)} V` : t === 1 ? x => `${f(x, 2)} A` : x => `${f(x, 0)} vueltas`);
@@ -1959,7 +2033,7 @@
         ],
         porque: 'P = V · I: con la misma potencia y el doble de voltaje, la corriente es la mitad, y la pérdida en los cables, la cuarta parte.',
       },
-      fuente: 'Red Eléctrica (Redeia), nota de prensa de 2018: puesta en servicio de la línea Azángaro–Juliaca–Puno de 220 kV en el Perú.',
+      fuente: 'Red Eléctrica (REE), nota de prensa de junio de 2018: línea Azángaro–Juliaca–Puno, 220 kV y 115 km.',
     },
     resuelve: {
       generar(sm) {
@@ -2324,7 +2398,7 @@
             && guardados.some(g => g.B === val.B && g.th === val.th),
           bien: 'Más campo pero más inclinada: lo que cuenta es B por la sombra.' },
       ] }),
-      deJuego(faraday.juega, { id: 'flujo-tiempo', titulo: 'Subidas de flujo', pieza: 'ejes',
+      deJuego(faraday.juega, { ...faradayMesa, id: 'flujo-tiempo', titulo: 'Subidas de flujo', pieza: 'ejes',
         consigna: faraday.juega.consigna, invitaciones: [
         { texto: 'Haz que la fem de subida llegue a 250 V.',
           logrado: val => Math.abs(femSube(val.F1, val.ts) - 250) < 1e-6,

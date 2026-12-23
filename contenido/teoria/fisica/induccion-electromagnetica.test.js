@@ -39,9 +39,9 @@ const RESPUESTAS = {
   'barra-movil': [0.6 * 0.5 * 4, 0.5 * 0.2 * 10, 1.2 / 2, 0, 0.6 * 0.6 * 0.5, 0.3 * 0.4 * 5 / 3, 1 / (0.4 * 0.5), 0.6 * (0.6 * 0.5 * 4 / 2) * 0.5, 1.2 * 0.6, 2 * 0.4 / 2,
     0.4 * 0.5 * 3 / 2, 0.4 * (0.4 * 0.25 * 10 / 0.5) * 0.25, 0.8 / (0.8 * 0.5), 0.2 * 4, 0.5 * 0.3 * 6],
   generador: [220, 110 * 1.41, 2 * Math.PI * 60, 50 * 0.4 * 0.1 * 20, 3, 200 * 0.1 * 0.05 * 2 * PI * 10, 100 / 25, 220 * 10, 60, 100 / 2,
-    100, 100 * 0.2 * 0.05 * 2 * PI * 10, 220 / 110, 2 * 2 * 100, 'el doble'],
+    100, 100 * 0.2 * 0.05 * 2 * PI * 10 / 1.41, 220 / 110, 2 * 2 * 100, 'el doble'],   // 12: el eficaz, en dos pasos (23 dic)
   transformador: [220 * 100 / 400, 12 * 500 / 100, 1000 * 11 / 220, 220 * 2, 220 * 0.5 / 22, 50 * 220 / 5, 4 * 110 / 440, 11000 / 220, 12 * 10 / 240, 0,
-    220 * 100 / 1000, 55 * 2 / 220, 1200 * 11 / 220, 0, 22000 * 10 / 2200],
+    220 * 100 / 1000, 55 * 2 / 220, (220 * 60 / 1200) * 2 / 220, '48 v y 0 v', 22000 * 10 / 2200],   // 13 y 14 de dos pasos (23 dic)
 };
 
 const dice = (texto, x) => {
@@ -60,10 +60,10 @@ test('las respuestas de los 90 ejemplos, rehechas con sus fórmulas', () => {
 // Alternativas de nivel 3 rehechas desde su error, en el orden en que se muestran.
 const ALTERNATIVAS = {
   flujo: [
-    [0.4 * 0.5, 0.4 * 0.5 + 0.4 * 0.5 * 0.5, 0, 0.4 * 0.5 * Math.sin(Math.PI / 3), 0.1],
+    [0.4 * 0.5, 0.4 * 0.5 + 0.4 * 0.5 * 0.5, 0, 0.4 * 0.5 - 0.4 * 0.5 * Math.sin(Math.PI / 3), 0.1],   // D: sen 60° en el flujo final (23 dic)
     [0.4 * 0.4 * 0.5, 0.4 * 0.16 * COS[30], 0.032, 0.4 * 0.16, 0.4 * 1600 * 0.5],
     [0.8 * 0.06 * 0.8, 1.92, 50 * 0.8 * 0.06 * 0.6, 50 * 0.8 * (600 / 100) * 0.8, 0.8 * 0.06 * 0.6],
-    [1.2 * 0.05 * (0.8 + 0.6), 1.2 * 0.05 * 1.2, 1.2 * 0.05 * 0.7, 0.012, 1.2 * 0.05],
+    [1.2 * 0.05 * (0.8 + 0.6), 1.2 * 0.05 * 0.8, 1.2 * 0.05 * 0.7, 0.012, 1.2 * 0.05],   // B: solo el flujo del final (23 dic)
     [0.3, 0, 0.15, 0.075, 0.6],
   ],
   faraday: [
@@ -83,7 +83,7 @@ const ALTERNATIVAS = {
   ],
   generador: [
     [100 * Math.SQRT2, 200, 100, 0, 100 / Math.SQRT2],
-    [10, 0.628, 31.4, 125.6, 62.8],
+    [10 / 1.41, 0.628 / 1.41, 31.4 / 1.41, 62.8, 62.8 / 1.41],   // sin 2π, sin N, con π, el pico, el eficaz
     [2, 2 * Math.SQRT2, 1, 0, 4],
     [800, 200, 0, 400, 400 * Math.SQRT2],
     null,
@@ -91,8 +91,8 @@ const ALTERNATIVAS = {
   transformador: [
     [2200, 220, 0, 22, 110],
     [0.5, 8, 2, 0, 1],
-    [24000, 1200, 60, 600, 11],
-    [48, 3, 12, 24, 0],
+    [2 * 1200 / 60, 2, 0.1, 1, 0],   // razón al revés, igual, la correcta, ÷ 2, nada
+    [48, 3, 12, 0, 48],   // el primer número de cada par: con la toma (la correcta es «48 V y 0 V»)
     [1, 100, 10, 1000, 50],
   ],
 };
@@ -333,5 +333,107 @@ test('el glosario: un término por entrada, definiciones de 20 palabras o menos,
     assert.ok(!vistos.has(g.termino), `repetido: ${g.termino}`); vistos.add(g.termino);
     if (g.def) assert.ok(plano(g.def).split(/\s+/).filter(Boolean).length <= 20, `${g.termino}: definición larga`);
     if (g.ejemplos) assert.ok(g.ejemplos.length >= 3, `${g.termino}: ${g.ejemplos.length} ejemplos`);
+  }
+});
+
+// ---- Correcciones del cierre (23 dic): auditor y lector en frío ----
+test('generador: los imanes se miran norte con sur, y la gráfica de la toma dura lo que dice f (60 Hz, en ms)', () => {
+  const g = idea('generador'), im = g.lee.tarjetas[0].dibujo.datos.imanes;
+  // Con «norte» hacia la derecha en los dos, el de la izquierda muestra su norte y el de la derecha su sur: B va de uno al otro.
+  assert.equal(im.length, 2);
+  assert.ok(im.every(m => m.norte === im[0].norte), 'los dos imanes muestran el mismo polo a la bobina');
+  for (const d of [g.predice.dibujo.datos, g.predice.revelar.datos, g.mira.datos]) {
+    assert.equal(d.x.unidad, 'ms');
+    const c = d.curvas[0].puntos, ceros = [];
+    for (let k = 1; k < c.length; k++) if (c[k - 1][1] < 0 && c[k][1] >= 0) ceros.push(c[k][0]);   // subidas por cero
+    assert.ok(ceros.length >= 2, 'la gráfica no muestra dos vueltas');
+    assert.ok(cerca(ceros[1] - ceros[0], 1000 / 60, 0.02), `período dibujado ${ceros[1] - ceros[0]} ms, debía ser 1000/60`);
+    assert.ok(cerca(Math.max(...c.map(p => p[1])), 311, 0.001), 'el pico no es 311 V');
+  }
+});
+
+test('Lenz: dos alternativas no dicen el mismo sentido, y en el anillo cortado la que olvida el corte es la antihoraria', () => {
+  const lz = idea('lenz');
+  lz.ejemplos.slice(10).forEach((e, k) => {
+    const t = e.alternativas.map(a => plano(a).toLowerCase());
+    for (const s of ['antihoraria', 'horaria']) {
+      const n = t.filter(x => new RegExp(`^${s}\\b`).test(x) && !/ y luego /.test(x)).length;
+      assert.ok(n <= 1, `ejemplo ${11 + k}: ${n} alternativas dicen «${s}»: ${t.join(' / ')}`);
+    }
+  });
+  // Ejemplo 14: campo que entra y sube → sin el corte, la espira haría un campo que sale: corriente antihoraria.
+  const e = lz.ejemplos[13], expl = plano(e.solucion.map(x => x.texto));
+  const letra = 'ABCDE'[e.alternativas.map(a => plano(a)).indexOf('antihoraria')];
+  assert.match(expl, new RegExp(`${letra} olvida que el anillo está cortado`), expl);
+});
+
+test('transformador: todo enunciado dice cuál bobina es el primario (ejemplos, «Así se resuelve», «Ahora tú» y papel)', () => {
+  const malos = [], mira = (t, donde) => { if (/de [\d\s]+ y [\d\s]+ vueltas/.test(t)) malos.push(`${donde}: «${t.slice(0, 70)}»`); };
+  for (const i of def.ideas) {
+    i.ejemplos.forEach((e, k) => mira(plano(e.enunciado), `${i.id} ejemplo ${k + 1}`));
+    for (let s = 0; s < 200; s++) { mira(plano(i.resuelve.generar(s).enunciado), `${i.id} resuelve ${s}`); mira(plano(i.ahoraTu.generar(s).pregunta), `${i.id} ahoraTu ${s}`); }
+  }
+  for (const p of require('../../../plantillas/fis-induccion/papel.json').problemas) mira(p.enunciado, `papel ${p.id}`);
+  assert.deepEqual(malos.slice(0, 5), []);
+});
+
+test('flujo: la figura del ejemplo 7 da el ángulo con el plano (el dato), no θ; el revelar de la Predice no inventa un área', () => {
+  const fl = idea('flujo'), d7 = fl.ejemplos[6].figura.datos;
+  assert.ok(!/θ/.test(JSON.stringify(d7)), 'el ejemplo 7 dibuja θ = 53°, que es el paso');
+  assert.ok(d7.angulos.some(a => /37°/.test(a.texto)), 'el ejemplo 7 no marca los 37° del enunciado');
+  assert.ok(!/m²/.test(JSON.stringify(fl.predice.revelar.datos)), 'el revelar escribe un área que la Predice no da');
+  // El arco del ángulo con el plano no pasa del medio largo de la espira (32 px por unidad, la escala de estas figuras).
+  for (let s = 0; s < 60; s++) for (const g of [fl.resuelve.generar(s), fl.ahoraTu.generar(s)]) {
+    const d = g.dibujo && g.dibujo.datos;
+    if (!d) continue;
+    const seg = d.segmentos[0], medio = Math.hypot(seg.a[0] - seg.de[0], seg.a[1] - seg.de[1]) / 2;
+    for (const a of d.angulos.filter(x => x.color === 'tinta')) assert.ok(a.radio <= Math.max(20, 0.8 * medio * 32) + 0.5, `semilla ${s}: arco de ${a.radio} px con media espira de ${(medio * 32).toFixed(0)} px`);
+  }
+});
+
+test('las figuras nuevas de los ejemplos no dicen la respuesta: Lenz sin corriente, transformador sin Vs, barra sin pasar cm a m', () => {
+  for (const e of idea('lenz').ejemplos) if (e.figura) {
+    const d = JSON.stringify(e.figura.datos);
+    assert.ok(!/horari|"cables"|lo atrae|lo repele|cara /.test(d), `Lenz «${e.titulo}»: la figura muestra la corriente o la fuerza`);
+  }
+  for (const e of idea('transformador').ejemplos) if (e.figura) assert.equal(e.figura.datos.bobinas.vs, undefined, e.titulo);
+  for (const e of idea('barra-movil').ejemplos) if (e.figura) assert.ok(!/cm/.test(plano(e.enunciado)), `barra «${e.titulo}»: el largo va en cm y la figura lo da en m`);
+});
+
+test('Faraday: los rótulos del juego y de Mira salen de encima de su línea; la mesa «Subidas de flujo» queda como estaba', () => {
+  const fa = idea('faraday');
+  for (const [F1, ts] of [[0.2, 0.2], [1, 0.2], [1, 0.6], [0.4, 0.4]]) {
+    const d = fa.juega.dibujo({ F1, ts, t: 0 }).datos;
+    assert.equal(d.y.max, 1.2);
+    assert.ok(d.puntos.filter(p => p.rotulo).every(p => Array.isArray(p.desvio)), `${F1}/${ts}: un rótulo sin desvio`);
+  }
+  assert.ok(fa.mira.datos.puntos.every(p => Array.isArray(p.desvio)), 'Mira: «A|ε|» pegados');
+  const mesa = def.laboratorio.find(m => m.id === 'flujo-tiempo').dibujo({ F1: 0.4, ts: 0.4, t: 0 }).datos;
+  assert.equal(mesa.y.max, 1.4);
+  assert.ok(mesa.puntos.every(p => p.desvio === undefined), 'la mesa cambió sus rótulos');
+});
+
+test('Lenz, espira y región: Ahora tú y Así se resuelve traen el dibujo, y la flecha de la solución va con el sentido (horaria: arriba a la derecha)', () => {
+  const lz = idea('lenz');
+  for (let s = 0; s < 60; s++) for (const g of [lz.ahoraTu.generar(s), lz.resuelve.generar(s)]) {
+    const txt = plano(g.pregunta || g.enunciado);
+    if (!/región/.test(txt)) continue;
+    assert.ok(g.dibujo && g.dibujo.datos.contornos, `semilla ${s}: la región no se dibuja`);
+    assert.equal(g.dibujo.datos.zonas[0].sentido, /sale de la pantalla/.test(txt) ? 'sale' : 'entra');
+    if (!g.solucion) continue;
+    const bien = g.opciones.find(o => o.correcta).texto, f = g.solucion.dibujo.datos.flechas.filter(x => x.color === 'o');
+    if (bien === 'no circula') assert.equal(f.length, 0);
+    else assert.equal(f[0].ang, bien === 'horaria' ? 0 : 180, `semilla ${s}: ${bien}`);
+  }
+});
+
+test('Faraday: un rótulo de fem redondeado lleva «≈», no «=»', () => {
+  const fa = idea('faraday');
+  for (const F1 of [0.2, 0.4, 0.6, 0.8, 1]) for (const ts of [0.2, 0.4, 0.6, 0.8, 1, 1.2]) {
+    for (const p of fa.juega.dibujo({ F1, ts, t: 0 }).datos.puntos.filter(x => /V$/.test(x.rotulo || ''))) {
+      const m = p.rotulo.match(/\|ε\| (=|≈) (\d+) V/), e = p.x < 0.9 ? 50 * F1 / ts : 50 * F1 / 0.4;   // N = 50 vueltas, la de la escena
+      assert.ok(m, p.rotulo);
+      assert.equal(m[1], Math.abs(e - Math.round(e)) < 1e-9 ? '=' : '≈', `F1 ${F1}, ts ${ts}: «${p.rotulo}» con ε = ${e}`);
+    }
   }
 });

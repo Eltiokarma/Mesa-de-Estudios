@@ -126,10 +126,10 @@ reserva para la prueba del curso (`iem-01`, `iem-02`), con su verificación en `
 | Idea | Hecho | Fuente cotejada (WebSearch, 23 dic) |
 | --- | --- | --- |
 | 1 | Los cargadores inalámbricos Qi2 traen imanes para centrar el celular sobre la bobina | Wireless Power Consortium, estándar Qi2 (2023) |
-| 2 | La pastilla de una guitarra eléctrica: la cuerda de acero cambia el flujo de su bobina; una de nailon no sirve | Sweetwater, «How do guitar pickups work» |
-| 3 | El tren de levitación de Japón (603 km/h, 2015) flota sobre bobinas que lo empujan; quieto, va sobre ruedas | Railway Gazette; Central Japan Railway |
-| 4 | El cable del satélite TSS-1R (1996), de 19,7 km, generó unos 3500 V al cruzar el campo de la Tierra | Geophysical Research Letters (1998), archivo TSS de la NASA |
-| 5 | El Perú usa alterna de 60 Hz y Bolivia, de 50 Hz | IEEE Spectrum, «Why does the world harbor so many different voltages» |
+| 2 | La pastilla de una guitarra eléctrica: la cuerda de acero cambia el flujo de su bobina; una de nailon no sirve | Sweetwater y StewMac, guías de pastillas (cotejado el 23 dic, cierre) |
+| 3 | El tren de levitación de Japón (603 km/h, 2015) flota sobre corrientes inducidas; lento, va sobre ruedas | Guinness World Records; Wikipedia, «SCMaglev» (cotejado el 23 dic, cierre) |
+| 4 | El cable del satélite TSS-1R (1996), de 19,7 km, daba unos 3500 V al cruzar el campo de la Tierra | NASA (NSSDC), informe del TSS-1R; ESA (cotejado el 23 dic, cierre) |
+| 5 | El Perú usa alterna de 60 Hz y Bolivia, de 50 Hz | World Standards; V. Smil, IEEE Spectrum (2021) (cotejado el 23 dic, cierre) |
 | 6 | La línea Azángaro–Juliaca–Puno lleva la energía a 220 kV por 115 km | Red Eléctrica, nota de prensa de junio de 2018 |
 
 ## 8. Orden con otras unidades

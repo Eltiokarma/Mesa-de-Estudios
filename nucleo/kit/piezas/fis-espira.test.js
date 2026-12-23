@@ -67,3 +67,28 @@ test('opciones F y colores.V: la flecha F aparece solo si se pide, y los voltaje
   assert.ok(/var\(--c-o\)[^<]*>220 V|fill="var\(--c-o\)"/.test(naranja), 'vp y vs en naranja con colores.V');
   assert.ok(!/NaN|undefined/.test(naranja));
 });
+
+test('transformador: cada bobina tiene al menos dos vueltas dibujadas, y la de arriba y la de abajo tocan sus cables (23 dic)', () => {
+  for (const [np, ns] of [[1000, 100], [100, 1000], [400, 100], [200, 200]]) {
+    const svg = P.dibujar({ modo: 'transformador', bobinas: { np, ns, vp: '220 V' } });
+    for (const x of [112, 208]) {
+      const ys = [...svg.matchAll(new RegExp(`<ellipse cx="${x}" cy="([\\d.]+)"`, 'g'))].map(m => +m[1]);
+      assert.ok(ys.length >= 2, `${np}/${ns}: la bobina en x = ${x} tiene ${ys.length} vuelta(s)`);
+      assert.equal(Math.min(...ys), 56, `${np}/${ns}: la vuelta de arriba no toca su cable`);
+      assert.equal(Math.max(...ys), 144, `${np}/${ns}: la vuelta de abajo no toca su cable`);
+    }
+  }
+});
+
+test('barra: la regla dice «m» y el rótulo de ℓ no toca el foco, aunque la barra esté cerca de él (23 dic)', () => {
+  for (const x of [0.5, 1, 2, 4, 8]) {
+    const svg = P.dibujar({ modo: 'barra', barra: { largo: 10, x, l: 0.5, v: 2, sentido: 'entra', corriente: 'arriba' } });
+    assert.match(svg, />m<\/text>/, 'la regla no dice su unidad');
+    const t = (svg.match(/<text[^>]*>ℓ = 0,5 m<\/text>/) || [])[0];
+    assert.ok(t, `x = ${x}: no encontré el rótulo de ℓ`);
+    const xs = +t.match(/ x="([\d.]+)"/)[1], ancla = (t.match(/text-anchor="(\w+)"/) || [, 'start'])[1];
+    const ancho = require('../trazo.js').ancho('ℓ = 0,5 m');
+    const izq = ancla === 'end' ? xs - ancho : xs;
+    assert.ok(izq > 56 + 14 + 10, `x = ${x}: el rótulo de ℓ empieza en ${izq.toFixed(0)}, encima del foco`);
+  }
+});

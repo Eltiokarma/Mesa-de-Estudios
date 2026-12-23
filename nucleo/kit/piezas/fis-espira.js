@@ -102,7 +102,11 @@
     for (let gx = X0 + 14; gx < X1; gx += 30) for (let gy = ARR + 18; gy < ABA; gy += 26) {
       s += `<g opacity="0.55">${corte(gx, gy, b.sentido === 'sale', C.B, 5)}</g>`;
     }
-    s += T.rotulo(4, 20, `B ${b.sentido === 'sale' ? 'sale (⊙)' : 'entra (⊗)'}`, { color: C.B, peso: 700 });
+    // El rótulo de B va del lado contrario a la flecha de v (lector en frío, 23 dic: con la barra cerca del foco, se pisaban).
+    const tB = `B ${b.sentido === 'sale' ? 'sale (⊙)' : 'entra (⊗)'}`, wB = T.ancho(tB, T.TEXTO, 700) + 8;
+    const conV = Number.isFinite(b.v) && b.v !== 0;
+    const bDer = conV && (b.v > 0 ? xb - 10 < 4 + wB : xb + 10 < W - 4 - wB);
+    s += T.rotulo(bDer ? W - 4 : 4, 20, tB, { color: C.B, peso: 700, ancla: bDer ? 'end' : 'start' });
     // Área del circuito.
     s += `<rect x="${X0}" y="${ARR}" width="${T.n(xb - X0)}" height="${ABA - ARR}" fill="${T.color(C.B)}" fill-opacity="0.12"/>`;
     // Rieles y foco a la izquierda.
@@ -133,8 +137,15 @@
     const RY = ABA + 22, cada = L <= 10 ? 2 : 5;
     let rr = T.linea(X0, RY, X1, RY, { grosor: T.GROSOR.cuadricula });
     for (let m = 0; m <= L + 1e-9; m += cada) rr += T.linea(X(m), RY, X(m), RY + 6, { grosor: T.GROSOR.cuadricula }) + T.rotulo(X(m), RY + 22, Kit.formatear(m, 0), { ancla: 'middle', clase: 'kit-num' });
+    // La regla dice su unidad al final (lector en frío, 23 dic: «de 0 a 10, ¿en qué?»).
+    rr += T.rotulo(X0 - 14, RY + 22, 'm', { ancla: 'end', clase: 'kit-num' });
     s += `<g class="kit-regla">${rr}</g>`;
-    if (Number.isFinite(b.l)) s += T.rotulo(xb - 10, (ARR + ABA) / 2 + 5, `ℓ = ${Kit.formatear(b.l, 2)} m`, { ancla: 'end', clase: 'kit-txt' });
+    // ℓ va a la izquierda de la barra si cabe sin tocar el foco; si no, a la derecha, bajo la flecha de I.
+    if (Number.isFinite(b.l)) {
+      const txt = `ℓ = ${Kit.formatear(b.l, 2)} m`, izq = xb - 10 - T.ancho(txt) > X0 + 30;
+      s += izq ? T.rotulo(xb - 10, (ARR + ABA) / 2 + 5, txt, { ancla: 'end', clase: 'kit-txt' })
+        : T.rotulo(xb + 12, ABA - 10, txt, { ancla: 'start', clase: 'kit-txt' });
+    }
     return s;
   }
 
@@ -143,9 +154,10 @@
     const C = col(d), b = d.bobinas || {};
     let s = `<rect x="112" y="40" width="96" height="120" rx="6" fill="none" stroke="currentColor" stroke-width="14" stroke-opacity="0.25"/>`;
     const bobina = (x, n, c) => {
-      const k = Math.max(1, Math.min(12, Math.round(n / (Math.max(b.np || 1, b.ns || 1)) * 12)));
+      // Al menos dos vueltas dibujadas: la de arriba y la de abajo llevan los cables (con una sola, el aro quedaba suelto).
+      const k = Math.max(2, Math.min(12, Math.round(n / (Math.max(b.np || 1, b.ns || 1)) * 12)));
       let t = '';
-      for (let i = 0; i < k; i++) { const y = 56 + i * (88 / Math.max(1, k - 1 || 1)); t += `<ellipse cx="${x}" cy="${T.n(k === 1 ? 100 : y)}" rx="16" ry="4" fill="none" stroke="${T.color(c)}" stroke-width="2.5"/>`; }
+      for (let i = 0; i < k; i++) { const y = 56 + i * (88 / (k - 1)); t += `<ellipse cx="${x}" cy="${T.n(y)}" rx="16" ry="4" fill="none" stroke="${T.color(c)}" stroke-width="2.5"/>`; }
       return t;
     };
     s += bobina(112, b.np || 1, C.v) + bobina(208, b.ns || 1, C.I);
@@ -154,8 +166,8 @@
     s += T.rotulo(4, 104, `Np = ${Kit.formatear(b.np || 0, 0)}`, { color: C.v, peso: 700 });
     s += T.rotulo(316, 104, `Ns = ${Kit.formatear(b.ns || 0, 0)}`, { color: C.I, peso: 700, ancla: 'end' });
     // colores.V (opcional): el color de los voltajes Vp y Vs, si la unidad los pinta distinto de sus bobinas.
-    if (b.vp && ve(1)) s += T.rotulo(30, 36, b.vp, { color: C.V || C.v, peso: 700 });
-    if (b.vs && ve(2)) s += T.rotulo(290, 36, b.vs, { color: C.V || C.I, peso: 700, ancla: 'end' });
+    if (b.vp && ve(1)) s += T.rotulo(30, 26, b.vp, { color: C.V || C.v, peso: 700 });
+    if (b.vs && ve(2)) s += T.rotulo(290, 26, b.vs, { color: C.V || C.I, peso: 700, ancla: 'end' });
     s += T.rotulo(160, 186, b.ac === false ? 'corriente continua: el flujo no cambia' : 'corriente alterna: el flujo cambia', { ancla: 'middle', clase: 'kit-txt' });
     return s;
   }

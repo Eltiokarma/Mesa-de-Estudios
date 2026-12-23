@@ -277,7 +277,7 @@
         error('TR-DOBLE', c.Vp * k * k, 'Bien usada la razón de vueltas, pero se aplicó dos veces: una sola vez basta.');
       } else if (tipo === 'trafo-corriente') {
         unidad = 'A'; datos.push(D.pot);
-        enunciado = [`Un transformador ideal de ${f(c.np, 0)} y ${f(c.ns, 0)} vueltas recibe `, E(c.Vp), ` y ${f(c.Ip)} A en el primario.`];
+        enunciado = [`Un transformador ideal tiene ${f(c.np, 0)} vueltas en el primario y ${f(c.ns, 0)} en el secundario. El primario recibe `, E(c.Vp), ` y ${f(c.Ip)} A.`];
         pregunta = ['¿Qué corriente sale del secundario?'];
         correcta = c.Ip / k;
         paso(P.v('e', 'V_s'), ` = ${f(c.Vp, 0)}·${f(c.ns, 0)}/${f(c.np, 0)} = `, E(Vs));

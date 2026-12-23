@@ -54,7 +54,7 @@
     {
       "id": "p6",
       "nivel": "intermedio",
-      "enunciado": "Un transformador ideal de 500 y 2 500 vueltas recibe 220 V y 2 A en el primario. ¿Qué corriente sale del secundario? Datos: Transformador ideal: V_s/V_p = N_s/N_p. Transformador ideal: V_p·I_p = V_s·I_s. Alternativas: A) 1 A   B) 0,4 A   C) 0,08 A   D) 2 A",
+      "enunciado": "Un transformador ideal tiene 500 vueltas en el primario y 2 500 en el secundario. El primario recibe 220 V y 2 A. ¿Qué corriente sale del secundario? Datos: Transformador ideal: V_s/V_p = N_s/N_p. Transformador ideal: V_p·I_p = V_s·I_s. Alternativas: A) 1 A   B) 0,4 A   C) 0,08 A   D) 2 A",
       "respuesta": "B) 0,4 A",
       "pasos": [
         "V_s = 220·2 500/500 = 1 100 V",
