@@ -109,7 +109,10 @@ function construir() {
         url: `#/lectura/${f.id}`, banco, papel: f.papel ? url(f.papel) : null,
         // Ids de los textos de entrada y salida (o null): la app pide la entrada al entrar al curso sin cargar el banco.
         entrada: indice.entrada || null, salida: indice.salida || null,
-        archivos: [banco, `${dir}/codigos.json`, `${dir}/frases.json`, ...items, ...ejercicios, ...(f.papel ? [url(f.papel)] : [])] };
+        archivos: [banco, `${dir}/codigos.json`, `${dir}/frases.json`, ...items, ...ejercicios, ...(f.papel ? [url(f.papel)] : [])],
+        // "rehacer" también en la lectura (etapa 18, 23 dic): sin esta línea, la lista de lectura-verbal y la marca de
+        // textos-dialecticos no llegaban a la app, y la lectura seguía arriba en Ejercicios en vez de ir a «Más mesas».
+        ...(f.rehacer === true ? { rehacer: true } : Array.isArray(f.rehacer) && f.rehacer.length ? { rehacer: f.rehacer.slice() } : {}) };
       continue;
     }
     // Escena: página propia. Predicciones: se juega dentro de la app con el generador del módulo.
