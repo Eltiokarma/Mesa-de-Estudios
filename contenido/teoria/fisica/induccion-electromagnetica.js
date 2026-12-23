@@ -2312,7 +2312,7 @@
       { termino: 'corriente alterna', formas: ['corriente alterna', 'corrientes alternas', 'alterna'],
         def: 'Corriente que cambia de sentido una y otra vez, como la de los enchufes de casa.',
         simple: 'La corriente que va y viene, como la del enchufe.',
-        ejemplos: ['En el Perú, 60 vueltas por segundo: 60 Hz.', 'La de un generador que gira.', 'La de una pila no es alterna: es continua.'],
+        ejemplos: ['En una red de 60 Hz, da 60 ciclos por segundo.', 'La de un generador que gira.', 'La de una pila no es alterna: es continua.'],
         ver: ['valor eficaz', 'generador'] },
       { termino: 'valor eficaz', formas: ['valor eficaz', 'valores eficaces', 'eficaz', 'eficaces'],
         def: 'Valor continuo que daría la misma potencia media en una resistencia; en una senoide, el pico entre √2.',
