@@ -27,3 +27,7 @@ Gerson autorizó a las dos cuentas a seguir con la opción recomendada y anotarl
 Catorce «Juega» cambiaron de controles en cuatro unidades. Un caso guardado con los controles viejos dejaba de verse, o abría con otro valor. `JUEGOS_CAMBIADOS` (`nucleo/avance.js`) lo lleva al juego nuevo o, si este no lo puede mostrar igual, a una mesa libre del laboratorio que sí. Los valores de antes quedan en `valoresAntes` y la mesa, en `mesaAntes`. Lo comprueba `nucleo/juegos-cambiados.test.js` con todos los valores que daban los controles viejos. La auditoría (`rutinas/auditoria/casos-guardados-juegos.md`) corrigió la primera versión.
 
 Siguen aproximados tres: la ronda de 3 o 5 amigos, la parábola con p = 2 y las palabras de 3 letras.
+
+## Al integrar (23 dic)
+
+- **«Juega» en celular de 360 px:** los que muestran su primer control sin bajar pasan de 169 a 137. Son 33 ideas de estas ocho unidades: la línea de la misión, que pide el método, empuja el control un poco más abajo. El dibujo sigue a la vista en 32 de las 33. En `main` ya pasaba lo mismo en 187 de las 216 ideas con `calidad: 2`. Se integra así; si se quiere recuperar, se arregla para todas a la vez en `app/`, no por unidad.

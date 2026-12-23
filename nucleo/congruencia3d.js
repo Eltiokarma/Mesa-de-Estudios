@@ -21,10 +21,13 @@
     '37-53': { escena: 'vidrio', razon: [3, 4, 5], angulos: [53, 37], M: 2.9, s: 1 },
     '30-60': { escena: 'mayolica', razon: [1, Math.sqrt(3), 2], angulos: [60, 30], M: 2.9, s: 1 },
     techo: { escena: 'techo', razon: [3, 4, 5], angulos: [53, 37], M: 2.7, s: -1 },
-    '45-45': { escena: 'tela', razon: [1, 1, Math.SQRT2], angulos: [45, 45], M: 2.3, s: 1 },
+    '45-45': { escena: 'tela', razon: [1, 1, Math.SQRT2], angulos: [45, 45], M: 2.3, s: 1, calla: [2] },
   };
   const tipoDe = t => TIPOS[t] || TIPOS['37-53'];
   const lados = (tipo, k) => tipoDe(tipo).razon.map(r => r * k);
+  // Lados cuya medida no se escribe (ni en el rótulo ni en la lectura): el borde largo de la tela. Con él a la vista,
+  // largo ÷ corto da 1,41, la regla k√2 que pide la Predice de la idea 6 (Regla 3: no se adelanta la respuesta).
+  const callados = tipo => (tipoDe(tipo).calla || []).slice();
   const catetos = tipo => { const t = tipoDe(tipo); return { m: t.M * t.razon[0] / t.razon[1], M: t.M }; };
 
   // Alto de la pirámide del techo: el cateto mayor es la apotema y el menor, la mitad del borde de la base.
@@ -76,8 +79,8 @@
   function escena(v) {
     const tipo = TIPOS[v.tipo] ? v.tipo : '37-53', k = v.k || 1, giro = v.giro || 0, volteo = v.volteo || 0;
     const t = tipoDe(tipo), F = marcos(tipo), p = pieza(tipo, giro, volteo);
-    return { tipo, escena: t.escena, k, giro, volteo, s: t.s, grosor: T, marcos: F, lados: lados(tipo, k), angulos: t.angulos,
+    return { tipo, escena: t.escena, k, giro, volteo, s: t.s, grosor: T, marcos: F, lados: lados(tipo, k), callados: callados(tipo), angulos: t.angulos,
       hueco: triangulo(tipo, t.s), gemela: triangulo(tipo, -t.s), pieza: p, cuadricula: cuadricula(tipo, k) };
   }
-  return { TIPOS, T, INCLINA, lados, catetos, altoTecho, marcos, aMundo, triangulo, centroide, mover, pieza, calza, cuadricula, escena };
+  return { TIPOS, T, INCLINA, lados, callados, catetos, altoTecho, marcos, aMundo, triangulo, centroide, mover, pieza, calza, cuadricula, escena };
 });
