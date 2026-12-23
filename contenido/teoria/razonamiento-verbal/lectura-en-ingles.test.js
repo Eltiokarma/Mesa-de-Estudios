@@ -95,7 +95,7 @@ const CLAVE = {
   'Quiet, please': 'to be quiet',
   'I ride my bike to school every day.': 'fast and cheap',
   'Saturday fair': 'at low prices',
-  'Volunteers wanted': 'volunteers to read to children',
+  'Volunteers wanted': 'on Saturdays and get a certificate',
   'Mensaje de Sonia': 'class visit',
   'Park meeting': 'has a new day',
   'Healthy break': 'eat better',
@@ -134,7 +134,7 @@ const CLAVE = {
   'Book exchange': 'once a month', // «the last Saturday of each month»
   'My hen laid six eggs this week.': 'share some of her eggs',
   'Bus timetable': 'only window 3 sells',
-  'Science project': 'kept one plant away from light',
+  'Science project': 'One cup stayed away from the light',
   // Idea 5: lo que el texto sugiere
   'Note from Mom': 'not be home at lunchtime',
   'I finished my homework at midnight.': 'sleepy',
@@ -144,10 +144,10 @@ const CLAVE = {
   'Bakery hours': 'bakes bread twice a day',
   'Who has a ladder?': 'get his cat down',
   'Field trip list': 'mostly outdoors',
-  'I am at the market.': 'make soup',
+  'I am at the market.': 'buying things for a soup',
   'Library quiet zone': 'bother readers',
   'My mom bought me new football shoes.': 'bad condition',
-  'Mensaje de Nelly': 'miss practice',
+  'Mensaje de Nelly': 'practice is after school',
   'Snack sale': 'need money',
   'Mensaje de Jorge': 'no electricity',
   'Exam day': 'nobody arriving at 7:45', // 7:45 es después de 7:30
@@ -157,10 +157,10 @@ const CLAVE = {
   'Garden note': 'grew during',
   'Mensaje de Marco': 'very cold this morning',
   'The coach called my name for the final.': 'chose daniela to play',
-  'Closed for repairs': 'other bathrooms',
+  'Closed for repairs': 'another bathroom',
   'I have been waiting for the combi for forty minutes.': 'starts soon',
   'Our new teacher': 'talk with quechua speakers',
-  'Lost wallet': 'was honest',
+  'Lost wallet': 'acted honestly',
 };
 // El nombre del texto: el título de su hoja (en la hoja del simulacro, después de «lugar ·»); un chat no lleva título.
 const firma = d => { const h = d.hojas[0]; return d.soporte === 'simulacro' ? h.titulo.split(' · ').slice(1).join(' · ') : (h.titulo || h.oraciones[0].t); };
@@ -444,4 +444,87 @@ test('lector: «retired» no basta para «does not fish anymore»; ninguna opci�
   assert.ok(!/does not fish anymore/.test(visible));
   assert.ok(!/big final/.test(visible));
   assert.ok(!/staying with us every week/.test(visible), '«us» no tiene a quién referirse en una opción');
+});
+
+// 23 dic (segunda auditoría de la etapa 19, auditor independiente). Cada prueba falla con la versión anterior.
+const VISIBLE2 = () => [...opcionesTodas().map(o => o.texto), ...TODOS.flatMap(x => x.ops || [])].join(' | ');
+test('auditoría 2: la correcta no dice más que el texto (un baño, no varios; comprar para la sopa; el vaso, no la planta; sin «today»)', () => {
+  const v = VISIBLE2();
+  assert.ok(!/other bathrooms/.test(v), 'el aviso nombra un solo baño más: «the one on the first floor»');
+  assert.ok(!/Gloria is going to make soup/.test(v), 'el mensaje no dice quién cocina');
+  assert.ok(!/kept one plant/.test(v), 'el texto habla de vasos con frijoles, no de plantas');
+  assert.ok(!/miss practice today/.test(v), '«today» no está en el mensaje, y faltar ya está dicho: no se infiere');
+  assert.ok(!/honest with the wallet/.test(v), 'inglés: «acted honestly»');
+});
+test('auditoría 2: la main idea de «Volunteers wanted» cubre las tres oraciones, como dice su solución (no copia la primera)', () => {
+  const e = IDEA('main-idea').ejemplos.find(x => x.titulo === 'Volunteers wanted');
+  const buena = e.alternativas[LETRAS.indexOf(plano(e.respuesta)[0])];
+  assert.match(plano(e.solucion[0].texto), /las tres oraciones/);
+  assert.match(buena, /read to children/); assert.match(buena, /Saturdays/); assert.match(buena, /certificate/);
+  assert.notEqual(limpio(e.figura.datos.hojas[0].oraciones[0].t).indexOf(limpio(buena)), 0, 'copiar el comienzo es la trampa RV4 de esta idea');
+});
+test('auditoría 2: en el juego de la idea 5, la conclusión que choca con una oración no se lee «va más lejos» (el reto de la mesa pide «la que choca»)', () => {
+  const j = IDEA('infer').juega, mesa = def.laboratorio.find(m => m.id === 'infer');
+  const reto = mesa.invitaciones.find(i => /choca/.test(i.texto));
+  for (const c of ['A', 'B', 'C', 'D']) {
+    const t = plano(j.lectura({ c }));
+    assert.equal(/^Choca/.test(t), !!reto.logrado({ c }, []), `${c}: ${t}`);
+  }
+  assert.match(j.leyenda.map(l => l.t).join(' '), /choca/);
+});
+test('auditoría 2: el glosario no da la misión del juego de la idea 1, y dos «siFuera» no repiten ni exageran', () => {
+  const fa = def.glosario.find(x => x.termino === 'falso amigo').ejemplos.join(' ');
+  assert.ok(!/Actually/.test(fa), 'la misión del juego de la idea 1 es leer «Actually»');
+  const cafe = IDEA('stated-or-not').predice.opciones.find(o => /café/.test(o.texto)).siFuera;
+  assert.equal((cafe.match(/café/g) || []).length, 1, cafe);
+  const bill = opcionesTodas().find(o => o.texto === 'Un billete').siFuera;
+  assert.ok(!/suele significar/.test(bill), '«bill» no suele ser «billete»: también puede serlo');
+});
+test('auditoría 2: creíble (contrato, punto 10): un paseo escolar de 3.º no reparte a sus alumnos entre el bus y el tren', () => {
+  const v = TODOS.map(x => [textoDoc(x.d), ...(x.ops || [])].join(' ')).join(' ');
+  assert.ok(!/by train|en tren/.test(v));
+});
+
+// Casos guardados (segunda auditoría): las mesas `palabras` y `stated` de main (v0.2.0) salieron. Con todo valor que
+// tenían sus controles (y con valores rotos), la mudanza de nucleo/avance.js deja el caso en una mesa que existe, con
+// valores que esa mesa tiene, y la mesa lo dibuja y lo lee. Los controles viejos se copian aquí de main, a mano.
+test('casos guardados: lo que se guardó en `palabras` y en `stated` cae en mesas que existen y dentro de sus controles', () => {
+  const Avance = require('../../../nucleo/avance.js');
+  const U = def.unidad;
+  const VIEJAS = {
+    palabras: { a: 'palabras-que-enganan', valores: [...['a', 'b', 'c', 'f'].map(k => ({ k })), {}, { k: 'zz' }, { k: 7 }] },
+    stated: { a: 'stated-or-not', valores: [...['stated', 'false', 'notstated'].flatMap(k => ['o1', 'o2', 'o3'].map(f => ({ k, f }))), {}, { k: 'stated' }, { k: 'x', f: 'o9' }] },
+  };
+  let n = 0;
+  for (const [de, { a, valores }] of Object.entries(VIEJAS)) {
+    const mesa = def.laboratorio.find(m => m.id === a);
+    assert.ok(mesa, `la mesa de destino ${a} existe`);
+    assert.ok(!def.laboratorio.some(m => m.id === de), `${de} ya no es una mesa`);
+    for (const v of valores) {
+      const est = { teoria: { [U]: { lab: { mesa: de, logradas: { [de]: [0, 1, 2, 3] } } } }, coleccion: [{ id: 'x', unidad: U, mesa: de, nombre: 'mío', valores: Object.assign({}, v) }] };
+      Avance.migrar(est);
+      const c = est.coleccion[0];
+      assert.equal(c.mesa, a, `${de} ${JSON.stringify(v)}`);
+      assert.equal(est.teoria[U].lab.mesa, a);
+      assert.deepEqual(Object.keys(c.valores).sort(), mesa.controles.map(k => k.id).sort());
+      for (const k of mesa.controles) assert.ok(k.opciones.some(o => o.valor === c.valores[k.id]), `${a}.${k.id} = ${c.valores[k.id]} (de ${JSON.stringify(v)})`);
+      assert.ok(plano(mesa.lectura(c.valores)).length > 0); assert.ok(mesa.dibujo(c.valores).datos);
+      for (const k of (est.teoria[U].lab.logradas[a] || [])) assert.ok(mesa.invitaciones[k], `el reto ${k} existe en ${a}`);
+      assert.equal(c.nombre, 'mío');
+      const una = JSON.stringify(est.coleccion); Avance.migrar(est);
+      assert.equal(JSON.stringify(est.coleccion), una, 'la segunda vez no cambia nada');
+      n++;
+    }
+  }
+  assert.equal(n, 7 + 12);
+  // «Actually» sigue siendo «Actually» y «library», «library»: el caso muestra la misma palabra que guardó.
+  const mud = k => { const est = { coleccion: [{ unidad: U, mesa: 'palabras', valores: { k } }] }; Avance.migrar(est); return est.coleccion[0].valores.k; };
+  const pal = def.laboratorio.find(m => m.id === 'palabras-que-enganan').controles.find(c => c.id === 'k');
+  assert.equal(pal.opciones.find(o => o.valor === mud('a')).texto, 'Actually');
+  assert.equal(pal.opciones.find(o => o.valor === mud('b')).texto, 'library');
+});
+test('auditoría 2: la historia solo trae la fecha cotejada (2001, ficha del libro en archive.org) y su fuente es la que se abrió', () => {
+  assert.match(def.historia.texto, /En 2001, el Consejo de Europa/);
+  assert.deepEqual(def.historia.texto.match(/\b(1[5-9]|20)\d\d\b/g), ['2001'], 'ninguna otra fecha sin cotejar');
+  assert.match(def.historia.fuente.url, /^https:\/\/archive\.org\/details\/commoneuropeanfr0000unse$/);
 });

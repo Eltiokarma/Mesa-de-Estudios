@@ -411,7 +411,7 @@
     W(D('Restaurant', ['mensaje', 'Chat de la familia', 'Papá'], [
       'We finished lunch, so I asked the waiter for the [w:bill].', 'It was 48 soles.',
     ]), 'bill', 'La cuenta', 'al terminar de almorzar se pide lo que hay que pagar, 48 soles: la cuenta.', [
-      ['frec', 'Un billete', 'al mozo, después de almorzar, no se le pide un billete.'],
+      ['frec', 'Un billete', 'al mozo, después de almorzar, no se le pide un billete.', { abre: 'Es cierto que «bill» también puede ser un billete' }],
       ['cam', 'La carta', 'la carta se pide antes de comer, no después.'],
       ['det', 'El almuerzo', 'el almuerzo ya terminó; ahora se pide otra cosa.'],
     ]),
@@ -663,11 +663,11 @@
       ['tie', 'Ayer faltó pan en casa', '«There is» habla de ahora.'],
     ], { w: 'no' }),
     Q(D('School trip', ['mural', 'Mural del colegio, en Juliaca', 'la dirección', 'los alumnos de 3.º'], [
-      '[w:Most] students will travel by bus.', 'The others will go by train.',
-    ]), null, 'La mayoría irá en bus y los demás en tren', '«most» es la mayoría, y «will travel» dice que el viaje todavía no pasa.', [
-      ['alc', 'Todos los alumnos irán en bus', '«most» es la mayoría: los demás van en tren.'],
-      ['tie', 'La mayoría fue en bus y el resto en tren', '«will travel» habla de lo que va a pasar.'],
-      ['cer', 'Unos cuantos irán en bus y los demás en tren', '«most» es más de la mitad, no unos cuantos.'],
+      '[w:Most] students will travel by bus.', 'The others will go by combi.',
+    ]), null, 'La mayoría irá en bus y los demás en combi', '«most» es la mayoría, y «will travel» dice que el viaje todavía no pasa.', [
+      ['alc', 'Todos los alumnos irán en bus', '«most» es la mayoría: los demás van en combi.'],
+      ['tie', 'La mayoría fue en bus y el resto en combi', '«will travel» habla de lo que va a pasar.'],
+      ['cer', 'Unos cuantos irán en bus y los demás en combi', '«most» es más de la mitad, no unos cuantos.'],
     ], { w: 'Most' }),
     Q(D('Mensaje de Pilar', ['mensaje', 'Chat del equipo de vóley', 'Pilar'], [
       'We [w:used to] train on Saturdays.', 'Now we train on Sundays.',
@@ -1081,10 +1081,10 @@
       'The library needs volunteers to read stories to children.',
       'Sessions are on Saturdays from 10:00 to 11:00.',
       'Volunteers will get a certificate at the end of the year.',
-    ]), null, 'The library needs volunteers to read to children', 'junta las tres oraciones: lo que se busca, cuándo son las lecturas y lo que reciben quienes ayudan.', [
+    ]), null, 'Volunteers read to children on Saturdays and get a certificate', 'junta las tres oraciones: lo que se busca, cuándo son las lecturas y lo que reciben quienes ayudan.', [
       ['deta', 'Volunteers will receive a certificate', 'es verdad en la oración 3; es lo que reciben, no lo principal.'],
       ['gen', 'Reading is important for children', 'serviría para cualquier texto sobre lectura.'],
-      ['agr', 'The library will sell books for children', 'el aviso no vende nada.'],
+      ['agr', 'The library will sell books for children on Saturdays at 10:00', 'el aviso no vende nada.'],
       ['con', 'The library reads stories to adults on Sundays', 'el aviso habla de niños y de los sábados.'],
     ]),
     Q(D('Mensaje de Sonia', ['mensaje', 'Chat de 5.º D', 'Sonia'], [
@@ -1231,7 +1231,7 @@
   ]);
   const P4 = Q(MUSEO, 'Which statement is false, according to the sign?', 'Visitors can go in on Mondays',
     'el cartel dice que abre de martes a domingo: el lunes está cerrado, y eso choca con el statement.', [
-      ['nd', 'The museum has a small café', 'el cartel no habla de ningún café, y lo que no se dice no es false: queda abierto.', { abre: 'Bien que notaste que el cartel no nombra un café' }],
+      ['nd', 'The museum has a small café', 'lo que no se dice no es false: queda abierto.', { abre: 'Bien que notaste que el cartel no nombra un café' }],
       ['par', 'Students with a card do not pay', '«Entrance is free» dice lo mismo con otras palabras: es true.'],
       ['neg', 'The museum is closed on Mondays', 'si abre de martes a domingo, el lunes cierra: es true.'],
     ]);
@@ -1310,7 +1310,7 @@
     Q(D('Science project', ['cuaderno', 'Cuaderno de ciencias de 3.º', 'Jhon', 'su profesora'], [
       'We planted beans in two cups.',
       'One cup was near the window and the other was in a dark box.',
-    ]), null, 'A box kept one plant away from light', 'la oración 2 dice que el otro vaso estaba en una caja oscura: con otras palabras, la caja lo dejó sin luz.', [
+    ]), null, 'One cup stayed away from the light', 'la oración 2 dice que el otro vaso estaba en una caja oscura: con otras palabras, un vaso se quedó sin luz.', [
       ['con', 'Both cups were in the dark box', 'la oración 2 dice que solo uno estaba en la caja oscura.'],
       ['nd', 'The beans in the box died', 'el texto no dice qué pasó con las plantas.'],
       ['mun', 'Beans in a cup need water to grow', 'es algo que uno sabe; el texto no habla de agua.'],
@@ -1504,14 +1504,14 @@
     A: { t: 'Mayra missed the bus to the fair.', usa: [1, 2, 3], ok: true, dice: 'sale de juntar 1, 2 y 3' },
     B: { t: 'Mayra got up late this morning.', usa: [2], ok: false, dice: 'el texto no dice por qué llegó tarde' },
     C: { t: 'Mayra did not want to go to the fair.', usa: [], ok: false, dice: 'el texto no dice qué quería' },
-    D: { t: 'Nobody went to the book fair.', usa: [1], ok: false, dice: 'el bus salió: alguien fue' },
+    D: { t: 'Nobody went to the book fair.', usa: [1], ok: false, choca: true, dice: 'el bus sí salió hacia la feria' },
   };
   const JUEGO_5 = {
     consigna: 'Mayra escribió esto en el chat de su salón. Elige una conclusión y mira si sale de juntar sus oraciones.',
     mision: { texto: 'Halla la conclusión que sale de juntar las tres oraciones.', logrado: val => val.c === 'A',
       bien: 'El bus salió a las 8:00 y ella llegó a las 8:15: lo perdió.' },
     voz: '¿Sale del texto o lo pones tú?',
-    leyenda: [{ s: cubre('turquesa'), t: 'las oraciones que se juntan' }, { s: prop('naranja'), t: 'lo que va más lejos' }],
+    leyenda: [{ s: cubre('turquesa'), t: 'las oraciones que se juntan' }, { s: prop('naranja'), t: 'lo que va más lejos o choca' }],
     controles: [
       { id: 'c', etiqueta: 'Conclusión', opciones: Object.keys(CON5).map(x => ({ valor: x, texto: x })), inicio: 'C' },
     ],
@@ -1520,7 +1520,7 @@
       c.usa.forEach(n => { marcas[`s${n}`] = 'i'; });
       return { datos: figDoc(FERIA, 's', { etiqueta: `Conclusión ${val.c}`, t: c.t }), estado: { marcas, fondo: true } };
     },
-    lectura: val => { const c = CON5[val.c]; return [(c.ok ? justo : prop)(c.ok ? 'Sale' : 'Va más lejos'), `: ${c.dice}`]; },
+    lectura: val => { const c = CON5[val.c]; return [(c.ok ? justo : prop)(c.ok ? 'Sale' : c.choca ? 'Choca con la 1' : 'Va más lejos'), `: ${c.dice}`]; },
     minimo: 3,
   };
 
@@ -1587,7 +1587,7 @@
     Q(D('Closed for repairs', ['puerta', 'Puerta del baño del segundo piso', 'la dirección', 'los alumnos'], [
       'This bathroom is closed for repairs.',
       'Please use the one on the first floor.',
-    ]), null, 'The school has other bathrooms', '«use the one on the first floor» da a entender que hay otro baño, en el primer piso.', [
+    ]), null, 'The school has another bathroom', '«use the one on the first floor» da a entender que hay otro baño, en el primer piso.', [
       ['cau', 'A student broke the bathroom', 'el aviso no dice quién lo dañó.'],
       ['alc', 'Every bathroom in the school is closed', 'el aviso manda usar el del primer piso.'],
       ['ext', 'The repairs will take one month', 'el aviso no dice cuánto durarán.'],
@@ -1612,7 +1612,7 @@
       'A woman found a wallet near stand 12.',
       'She gave it to the market office.',
       'The owner can ask for it there.',
-    ]), null, 'The woman was honest with the wallet', 'si la entregó a la oficina del mercado, no se la quedó: actuó con honradez.', [
+    ]), null, 'The woman acted honestly', 'si la entregó a la oficina del mercado, no se la quedó: actuó con honradez.', [
       ['ext', 'The wallet had a lot of money', 'el aviso no dice qué tenía la billetera.'],
       ['cau', 'She returned it to get a reward', 'el aviso no da su motivo.'],
       ['con', 'The owner already has the wallet from the office', 'la oración 3 dice que el dueño todavía puede ir a pedirla.'],
@@ -1672,7 +1672,7 @@
     Q(D('Mensaje de Gloria', ['mensaje', 'Chat de la familia', 'Gloria'], [
       'I am at the market.',
       'Do we need anything else for the soup?',
-    ]), null, 'Gloria is going to make soup', 'si pregunta qué más falta para la sopa, la van a preparar.', [
+    ]), null, 'Gloria is buying things for a soup', 'si está en el mercado y pregunta qué más falta para la sopa, está comprando lo que la sopa lleva.', [
       ['con', 'Gloria is at home now', 'la oración 1 dice que está en el mercado.'],
       ['mun', 'Soup is the family\'s favorite meal', 'el mensaje no dice qué les gusta más.'],
     ]),
@@ -1695,7 +1695,7 @@
     Q(D('Mensaje de Nelly', ['mensaje', 'Chat de 5.º B', 'Nelly'], [
       'My grandmother is in the hospital.',
       'I will visit her after school, so I can\'t come to practice.',
-    ]), null, 'Nelly will miss practice today', 'si después de clases va a visitar a su abuela, ese día no va al entrenamiento.', [
+    ]), null, 'Nelly\'s practice is after school', 'si la visita después de clases no la deja ir al entrenamiento, el entrenamiento también es después de clases.', [
       ['ext', 'Nelly\'s grandmother is very sick', 'el mensaje no dice qué tan grave está.'],
       ['cau', 'Her grandmother fell in the market', 'el mensaje no dice por qué está en el hospital.'],
       ['mun', 'Hospitals let visitors in only at night', 'el mensaje no habla de horarios del hospital.'],
@@ -1793,7 +1793,7 @@
       formas: ['cognado', 'cognados'], ver: ['falso amigo'] },
     { termino: 'falso amigo', def: 'Palabra inglesa que se parece a una española pero significa otra cosa.',
       simple: 'Una palabra inglesa que se parece al español y dice otra cosa.',
-      ejemplos: ['«Library» es biblioteca, no librería.', '«Actually» es «en realidad», no «actualmente».', '«Carpet» es alfombra, no carpeta.'],
+      ejemplos: ['«Library» es biblioteca, no librería.', '«Soap» es jabón, no sopa.', '«Carpet» es alfombra, no carpeta.'],
       formas: ['falso amigo', 'falsos amigos'], ver: ['cognado'] },
   ];
   const G_2 = [
@@ -1917,9 +1917,9 @@
     letras: {},
     requiere: ['/nucleo/kit/piezas/rv-soporte.js'],
     historia: {
-      texto: 'En 2001, el Consejo de Europa publicó el Marco común europeo de referencia para las lenguas. Describe lo que una persona puede hacer con un idioma, no solo qué gramática sabe, y en 2020 se amplió. Entender la idea de un aviso y ubicar un dato son tareas distintas.',
+      texto: 'En 2001, el Consejo de Europa publicó el Marco común europeo de referencia para las lenguas. Describe lo que una persona puede hacer con un idioma, no solo qué gramática sabe, y después se amplió con descriptores nuevos. Entender la idea de un aviso y ubicar un dato son tareas distintas.',
       pregunta: '¿Entender cada palabra es entender el texto?',
-      fuente: { titulo: 'Consejo de Europa: Marco común europeo de referencia para las lenguas (2001) y su volumen complementario (2020)', url: 'https://www.coe.int/en/web/common-european-framework-reference-languages' },
+      fuente: { titulo: 'Council of Europe: Common European Framework of Reference for Languages: Learning, Teaching, Assessment (Cambridge University Press, 2001)', url: 'https://archive.org/details/commoneuropeanfr0000unse' },
     },
     glosario: [...G_1, ...G_2, ...G_3, ...G_4, ...G_5],
     laboratorio: [

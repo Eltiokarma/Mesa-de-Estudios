@@ -11,7 +11,7 @@ const { probarGenerador, probarFugas } = require('../../nucleo/probar-generador.
 
 // Juez aparte: por ítem, un trozo que solo trae la respuesta defendible (sin puntuación, sin mayúsculas).
 const CLAVE = {
-  sensible: 'sensibles al frío', assist: 'ayudar', room: '=sitio', soup: 'sopa',
+  sensible: 'sensibles al frío', assist: 'ayudar', room: '=sitio', soup: '=sopa',
   mercado: 'casi nadie fue', tejer: 'antes tejía', museo: 'no todas las salas', tren: 'mañana sale',
   banda: 'invites new members', agua: 'to ask people to save water', bicicletas: 'car-free sunday', cuyes: 'sell some',
   taller: 'children of 10', lluvia: 'meet again', piscina: 'open all night', papa: 'some turn into chuño',
@@ -159,4 +159,8 @@ test('auditoría: respuestas en inglés correcto y sin agregar quién (chuño, l
   const bien = items.map(i => i.bien).join(' | ');
   assert.ok(!/Part becomes|Students must ask/.test(bien), bien);
   assert.ok(!items.some(i => i.malas.some(m => /July has the most rain/.test(m.t))));
+});
+// 23 dic (segunda auditoría de la etapa 19). Fallan con la versión anterior.
+test('auditoría 2: «soup» es sopa (la respuesta no agrega «de quinua»)', () => {
+  assert.equal(items.find(i => i.id === 'soup').bien, 'Sopa', 'se pregunta por la palabra «soup», no por el plato del menú');
 });
