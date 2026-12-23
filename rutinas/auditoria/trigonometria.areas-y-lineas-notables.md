@@ -121,3 +121,164 @@ Hechas por el mismo auditor (paso 3 del cierre). Cada una con su prueba, que fal
 - Validador simulado con `calidad: 2` en 200 semillas: 0 avisos. Pruebas: unidad (11), pieza (6), práctica, en verde.
   `contenido/teoria/teoria.test.js`: 163 de 164; la que falla es `app/datos/glosario/razonamiento-verbal.json` sin
   regenerar, de otra unidad (se arregla con `npm run catalogo` al integrar).
+
+## Segunda auditoría (23 dic)
+
+Independiente de la primera: otro auditor, que leyó el informe de arriba solo al final. Árbol
+`e18/trigonometria.areas-y-lineas-notables`, puerto 4208. No marca `calidad: 2` ni sube `VERSION`.
+
+### Cuentas rehechas (por otro camino)
+
+Script propio en Node (`geo.js`, `chk.js`, `chkrs.js`, `chkpr.js`, `mis.js` en la carpeta de salida de la sesión) que no usa
+el juez de la práctica ni las fórmulas de la unidad: arma cada triángulo con coordenadas y mide (área por cordón, inradio
+como distancia del corte de bisectrices a un lado, circunradio como distancia del corte de mediatrices a un vértice, exradio
+por el excentro, pie de la bisectriz partiendo el ángulo en dos, medianas y cevianas como distancias). 37° y 53° con
+atan(3/4) y atan(4/3), comparados con la convención 3/5 y 4/5.
+
+| Qué | Cuántos | Resultado |
+| --- | --- | --- |
+| «Ahora tú», 200 semillas × 5 ideas (15 tipos) | 1000 | 0 fallas. Todo triángulo cumple la desigualdad triangular; en `al-incluido` los ángulos calzan con los lados (ley de senos); `cu-dos` nunca suma 180° o más; ningún distractor a menos de 2 % de la correcta |
+| «Así se resuelve», 200 semillas × 5 | 1000 | 0 fallas (son 6 casos distintos por idea, en ciclo) |
+| Práctica `trig-areas`: 200 semillas × 15 tipos, 30 casos de `casos.json` y los 8 de papel | 3038 | 0 fallas |
+| Los 75 ejemplos, a mano (respuesta, pasos y la explicación de cada alternativa en nivel 3) | 75 | Todos bien |
+| Papel de `trig-oblicuangulos` (8) | 8 | Bien |
+| Misiones (5) y retos del laboratorio (12) | 17 | Las misiones, bien. **Un reto no se podía lograr desde donde abre la mesa (M1)** |
+
+Casos distintos de «Ahora tú» en 200 semillas: 149, 121, 127, 125 y 190.
+
+### Hallazgos
+
+**Graves:** ninguno.
+
+**Medios**
+
+| # | Dónde | Evidencia | Estado |
+| --- | --- | --- | --- |
+| M1 | Laboratorio, mesa «Bisectriz contra mediana», reto 2 | «Pon D justo en el pie de la bisectriz» pedía el pie exacto; D avanza de 0,25 en 0,25 y con el b de entrada (7) el pie cae en 3,33. Solo se lograba con b = 5 u 11, y el reto no lo decía | Corregido: vale la marca más cercana al pie, con cualquier b. Prueba nueva (recorre todas las posiciones de las tres mesas) |
+| M2 | Papel de `trig-oblicuangulos` (es M7 de la primera auditoría, que quedó pendiente) | Sus 8 problemas no traían Datos: con la unidad en calidad 2 falla `papel-datos` en los 8 | Corregido: cada problema con su lista `datos`. La plantilla ya solo sirve a esta unidad (ver «Lo compartido»). Prueba nueva |
+| M3 | Laboratorio, las tres mesas (regla 4) | Los colores no son los de la teoría: el ángulo A va en naranja (teoría: carmín), S en carmín (violeta), h en verde (naranja). En la mesa 1, «h = 5,2» toca el círculo de B y «b = 5» pisa la base | **No se tocó**: la propuesta conserva el laboratorio y sus colores tienen otro dueño. Queda para Gerson |
+| M4 | Laboratorio contra la regla 3 | La consigna de la mesa 1 («Busca dos ángulos de igual área») y su reto 4 adelantan la Predice de la idea 1; el reto 2 de la mesa 2 (el triángulo que se aplana) adelanta la de la idea 2 | No se tocó: el laboratorio es exploración libre (excepción del 15 nov). Se anota por si Gerson quiere que el laboratorio se abra después de la idea |
+
+**Menores**
+
+| # | Dónde | Qué | Estado |
+| --- | --- | --- | --- |
+| B1 | idea 3, ejemplo 7 | Datos daba «El área del equilátero de lado 6 es 9√3 cm²» (un paso hecho) | Corregido: Datos con p y Herón; el área se halla en el resuelto |
+| B2 | idea 5, ejemplo 14 | Datos daba «La diagonal de un rectángulo de 8 por 6 mide 10» | Corregido: Datos dice que las diagonales son iguales y salen de Pitágoras |
+| B3 | idea 4, Predice | «a = 7 m» en tinta y b, c en turquesa: los tres son lados dados | Corregido (turquesa) |
+| B4 | idea 3, Predice | «84 m²», «7 m» y «24 m» de la segunda plaza siguen juntos (lo vio el primer lector); en pantalla ancha se leen | Queda |
+| B5 | idea 4, Mira paso 1; idea 3, Mira | «h» toca el lado c; «I» y «r» pegados al radio | Queda |
+| B6 | idea 2, regla | «B», «5» y «9» en la base: «B» sobre «5» se lee «B5» | Queda |
+| B7 | ideas 3 y 4 | 1 y 2 ejemplos con figura de 15 (otras unidades de calidad 2 de la rama andan igual) | Queda; a Gerson si quiere más dibujos |
+| B8 | idea 2, ejemplo 10; idea 1, ejemplo 11 | √728 ≈ 26,98 sin calculadora; trae cos 60°, que no se usa | Queda |
+| B9 | «Así se resuelve» | 6 casos distintos por idea; Datos largos (tabla de senos que el caso no usa) | Queda |
+
+### Lo corregido por la primera auditoría, comprobado
+
+M1 (explicaciones de los ejemplos 12 y 14 de la idea 1), M2 (ejemplos 13 a 15 de cevianas), M3 (`DN.n345` en todo ejercicio
+con 37° o 53°), M4 y M5 (Datos sin la reducción hecha; «forman un ángulo de 150°»), M6 (rótulos de las diagonales), B1 y B4:
+todos están como dice el informe, y sus cuentas vuelven a salir. M7 se cierra aquí (M2 de esta sección). B7 (la explicación
+«2/3 divide 30 entre 45») sigue pobre.
+
+### Lo compartido con «Triángulos oblicuángulos»
+
+Los dos ejercicios que las dos unidades comparten son plantillas de práctica, no ejemplos ni pares de la prueba:
+
+1. **`caso-ambiguo`** (escena «El compás del caso ambiguo»). Está en las dos fichas del catálogo. **Encaja en Triángulos
+   oblicuángulos**: el caso ambiguo es una idea de esa unidad, 8 de sus 10 problemas de papel son de ella y los pares
+   tri-09 y tri-10 también. Aquí solo aporta p9 (área con dos lados y 150°) y p10 (13-14-15: área y R), que `trig-areas`,
+   la práctica propia, ya cubre. No hizo falta reemplazarla: esta unidad ya tiene su práctica propia. Sacarla de la ficha
+   exige tocar archivos de la otra unidad, así que **no se tocó**. Parche para quien integra: quitar
+   `"trigonometria.areas-y-lineas-notables"` de `plantillas/caso-ambiguo/plantilla.json`, quitar `"caso-ambiguo"` de la
+   ficha de esta unidad en `catalogo/cursos/trigonometria.json`, pasar p9 y p10 a la otra unidad (o quitarlos) y
+   `npm run catalogo`.
+2. **`trig-oblicuangulos`** (generador «cosenos, senos, tangentes y áreas»). La otra unidad ya la soltó: su
+   `plantilla.json` solo nombra esta. **Se queda aquí**: la mayoría de sus tipos son de esta unidad (área con dos lados y el
+   ángulo, bisectriz, ceviana, circunradio, lado mínimo con área fija). Trae tres tipos que son de la otra (faro con ley de
+   cosenos, ley de tangentes, doblez de la hoja); se dejan como repaso de la unidad anterior, con sus Datos.
+
+Coincidencias de contenido (ninguna es copia; se anotan): el tipo `ce-cos` y los ejemplos 5 y 8 de cevianas (ceviana con
+ley de cosenos y B = 60°, por ejemplo AB = 3, BD = 5 → √19) son el mismo ejercicio que el ejemplo 15 de «ley de cosenos» de
+la otra unidad (AB = 5, B = 60°, BD = 3 → √19); el ejemplo 14 de cevianas (7, 8, 13) parte del triángulo de su ejemplo 6, y
+el 10 (8, 5, 7), del de su ejemplo 5. Aquí son cevianas, que es de esta unidad: se quedan. Los pares `arl-01`, `arl-02`,
+`tob-01` y `tob-02` no comparten nada.
+
+### «Ver el camino» (`contenido/camino/trigonometria/areas-y-lineas-notables.js`), solo reporte
+
+No hay contradicción de fórmulas: usa p, r, d₁, d₂, θ, S = p · r, la bisectriz por áreas y sen(180° − A) = sen A como la
+teoría. Sí difiere en notación y color:
+- **Colores:** S va en naranja (`c-o`) y la incógnita x en carmín (`c-h`). En la teoría, S es violeta, el carmín es de los
+  ángulos y el naranja, de los largos calculados.
+- **Letras:** la bisectriz se llama x (teoría: t); el cuadrilátero es ABCD (teoría: KLMN, porque A, B, C y D ya tienen
+  dueño); D es un punto de AB o el extremo de la mediana doblada (teoría: el pie de la ceviana sobre BC); I y K se usan
+  como vértice o pie (teoría: I es el incentro y K un vértice del cuadrilátero); dice «radio» donde la teoría dice «inradio».
+- «Dobla la mediana» no está en la teoría: la complementa.
+
+### «En el mundo»: cada dato con su fuente
+
+| Idea | Dato | Fuente citada | Estado |
+| --- | --- | --- | --- |
+| 1 | El topógrafo mide distancias y ángulos desde un punto y suma triángulos con S = ½ b c sen A | Ghilani y Wolf, *Elementary Surveying*, 16.ª ed., cap. 12 | **No verificado**: archive.org tiene la ficha de una edición de 2012, sin texto abierto |
+| 2 | Herón, *Métrica*: triángulo 7, 8, 9; √720 ≈ 26 5/6 | Heath, *A History of Greek Mathematics*, vol. II | **Verificado** en el texto de archive.org (`historyofgreekma029268mbp`, pp. 323-324): «the triangle 7, 8, 9», Δ = √(12 · 5 · 4 · 3) = √720, 720/27 = 26⅔, más 27, la mitad: 26 ½ ⅓ |
+| 2 | «Hace unos 1900 años» | (misma) | No verificado en la fuente; es la datación corriente (siglo I) |
+| 3 | El diámetro de la boca de una vasija se estima comparando el borde con una tabla de arcos | Orton y Hughes, *Pottery in Archaeology*, 2.ª ed., Cambridge, 2013 | **No verificado**: la ficha existe en archive.org (`potteryinarchaeo0000orto`), sin texto abierto |
+| Historia | Brahmagupta, 628, área del cuadrilátero inscrito | MacTutor | **Verificado** en mathshistory.st-andrews.ac.uk/Biographies/Brahmagupta/: año 628 y las fórmulas del cuadrilátero cíclico |
+
+Las ideas 4 y 5 no tienen «En el mundo».
+
+### Capturas
+
+Claro y oscuro, celular y 1366, de los 8 momentos de cada idea, los 75 ejemplos, el glosario y el laboratorio (460 capturas,
+sin errores de página). `herramientas/ecuaciones-ancho.js` a 390 px: «todo cabe» (50 pantallas, 388 renglones). En oscuro y
+en ancho no hay nada cortado ni ilegible; lo encimado es lo de B4 a B6 y lo del laboratorio (M3).
+
+### Decidido por la sesión, Gerson revisa después
+
+- El reto del pie de la bisectriz acepta la marca más cercana (en vez de obligar a cambiar b).
+- `trig-oblicuangulos` se queda en esta unidad con sus tres tipos de la unidad anterior; `caso-ambiguo` debería salir de la
+  ficha (parche arriba).
+- El laboratorio sigue con sus colores viejos y abierto antes de las ideas (M3 y M4).
+
+### Reglas que propongo
+
+| Regla | Qué pediría | ¿Automática? |
+| --- | --- | --- |
+| `reto-alcanzable` | Todo reto del laboratorio (de un solo estado) se logra en alguna posición de los controles y, si no nombra un control, con los demás en su valor de entrada | Sí (la prueba nueva de esta unidad lo hace) |
+| `datos-resultado` | Un Dato no es un resultado con los números del enunciado («El área de… es 9√3») | Aproximada, por regex |
+| `laboratorio-colores` | Las letras del laboratorio llevan el color que tienen en el mapa de la unidad | Sí |
+
+### Pruebas
+
+- Unidad: 14 pruebas (3 nuevas), pieza 6, práctica `trig-areas` y `trig-oblicuangulos`: 72 de 72 en verde.
+- `contenido/teoria/teoria.test.js` con el patrón de la unidad: 1 de 1. Reglas de papel y catálogo: 68 de 68.
+- Validador con `calidad: 2` simulada, 60 y 200 semillas: 0 avisos.
+
+### Cierre de la segunda auditoría (23 dic, segunda ronda)
+
+Encargo de la sesión coordinadora (Gerson delegó: lo dudoso se decide con la opción recomendada y se anota; un dato sin
+fuente se quita). Esta ronda cambia lo que la sección de arriba dejó «para Gerson».
+
+- **Fuentes.** Idea 1: salió Ghilani y Wolf (no cotejable) y entró una fuente cotejada en su texto: Breed y Hosmer, *The
+  Principles and Practice of Surveying* (Wiley, 1906), art. 366, «Area by Triangles», pp. 336-337, en archive.org
+  (`principlesandpr00hosmgoog`): el instrumento en medio del campo, los ángulos entre las esquinas y «Area = ½ a b sin C».
+  El texto ya no habla de la «estación total» ni del «error de un grado». Idea 2: «Hace unos 1900 años» pasó a «En la
+  Antigüedad» (Heath dedica un apartado a la fecha de Herón, que está en disputa). Idea 3: **se quitó «En el mundo»** (el
+  dato de las vasijas, de Orton y Hughes, no se pudo cotejar). Quedan dos «En el mundo», los dos con fuente cotejada.
+- **M3, colores del laboratorio (regla 4).** Las tres mesas llevan los colores de la teoría: ángulos en carmín, lados en
+  turquesa, largos calculados (h, t, el punto D) en naranja y S en violeta; p va sin color, como en la teoría. Ya no hay
+  verde en la unidad. Los colores eran de la propia unidad (no de una pieza compartida). En la mesa 1, «h = …» va encima de
+  la manija de B y «b = …» debajo de la de C; la ventana creció para que quepan en todas las posiciones.
+- **M4, regla 3 en las mesas.** Mesa 1: la consigna ya no pide «dos ángulos de igual área» y el reto de casos guardados
+  pasó a «mismo ángulo, lados distintos e igual área». Mesa 2: ahora se llama «Herón con tres lados»; salieron los retos de
+  «lados que no cierren» y «p menos el lado mayor justo cero», entró «p menos el lado mayor valga 2», y la lectura de un
+  caso que no cierra da los números sin la conclusión. Mesa 3 (no estaba en el encargo; mismo criterio): abre en el
+  isósceles, el primer reto pide separar la bisectriz de la mediana y ningún texto dice hacia qué lado cae el pie. El
+  alumno puede armar los tres casos; la mesa no los abre, no los pide y no los explica.
+- **Ejercicio compartido.** `caso-ambiguo` salió de la ficha de esta unidad: se quitó de `plantillas/caso-ambiguo/plantilla.json`
+  y de `catalogo/cursos/trigonometria.json`; sus problemas p9 y p10 quedaron con la etiqueta de Triángulos oblicuángulos, la
+  única unidad de la plantilla (que la conserva en su ficha); `npm run catalogo`.
+- **Lector en frío real** (informe en `rutinas/frio/`): corregido lo que pesaba; ver ahí.
+
+Pruebas nuevas: «cierre 2» (fuentes; colores y rótulos del laboratorio en todas las posiciones de la mesa 1; regla 3 en las
+tres mesas). Decidido por la sesión, Gerson revisa después: quitar el «En el mundo» de la idea 3 en vez de buscarle otro
+dato; el cambio de retos y de nombre de la mesa 2; la mesa 3 abre en el isósceles.

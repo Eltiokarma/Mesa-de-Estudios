@@ -6785,7 +6785,6 @@
      ],
      "plantillas": [
       "trig-areas",
-      "caso-ambiguo",
       "trig-oblicuangulos"
      ],
      "teoria": {
@@ -6802,7 +6801,7 @@
        "cevianas": "Cevianas: partir el triángulo",
        "area-cuadrilatero": "Cuadrilátero con dos diagonales"
       },
-      "terminos": 52
+      "terminos": 51
      },
      "camino": "/contenido/camino/trigonometria/areas-y-lineas-notables.js"
     },
@@ -8574,7 +8573,7 @@
        "registro": "El trato cambia con quien lee",
        "misma-frase": "La misma frase, otra acción"
       },
-      "terminos": 25
+      "terminos": 24
      }
     },
     {
@@ -9055,8 +9054,7 @@
    "estado": "borrador",
    "version": "0.1.0",
    "unidades": [
-    "trigonometria.triangulos-oblicuangulos",
-    "trigonometria.areas-y-lineas-notables"
+    "trigonometria.triangulos-oblicuangulos"
    ],
    "url": "/plantillas/caso-ambiguo/index.html",
    "papel": "/plantillas/caso-ambiguo/papel.json",
