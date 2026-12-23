@@ -14,8 +14,8 @@
  *   5 `generador` «Generador y valor eficaz» .... una bobina con manivela entre dos imanes; su fem contra el tiempo.
  *   6 `transformador` «Transformador» ........... un núcleo de hierro con dos bobinas.
  * La mesa 3D «Donde nace la corriente» (donde-nace-3d) muestra el imán quieto, el imán que se aleja, la varilla que se
- * detiene y la pila del transformador: por eso ninguna Predice pregunta ya por esos casos. Las mesas del laboratorio no se
- * tocan (su código va igual, con sus constantes de color de antes: Φ verde y ε carmín; ver la propuesta, decisión 3).
+ * detiene y la pila del transformador: por eso ninguna Predice pregunta ya por esos casos. Las mesas del laboratorio usan
+ * la paleta de la teoría desde la segunda auditoría (23 dic): Φ violeta, ε naranja y v en tinta, también en las dos mesas 3D.
  *
  * REGLA 1 (la física vive en el motor): flujos, fem, corrientes, sentidos de Lenz, picos, eficaces y voltajes de los
  * juegos, de Predice, de «Así se resuelve» y de «Ahora tú» salen de plantillas/induccion/motor.js (flujo, flujoPlano,
@@ -131,9 +131,9 @@
   // cos y sen de academia (37° y 53° con el 3-4-5), los mismos del motor.
   const cosG = g => M.cosGrados ? M.cosGrados(g) : Math.cos(g * Math.PI / 180);
   const senG = g => M.senGrados(g);
-  // Constantes de color de las mesas del laboratorio (no se tocan: Φ verde y ε carmín, como en nucleo/induccion3d.js).
-  const B = c('i', 'B'), Phi = { v: 'c-d', t: 'Φ' }, eps = { v: 'c-h', t: 'ε' };
-  const COL = { B: 'i', v: 'o', I: 'tinta', e: 'h', Bi: 'tinta' };
+  // Letras de las lecturas del laboratorio: las mismas de la teoría (regla 4; segunda auditoría, 23 dic: antes Φ iba verde
+  // y ε carmín en las mesas). La mesa de la barra usa los colores de la idea 4 (COL4).
+  const B = BB, Phi = FI, eps = EP;
 
   // =====================================================================================================================
   // Idea 1: flujo magnético. Una espira rectangular vista de canto en el campo vertical de un imán grande. Las espiras de
@@ -416,10 +416,10 @@
     mundo: {
       hecho: 'El cargador inalámbrico necesita el celular bien puesto',
       parrafos: [
-        'Un cargador inalámbrico tiene una bobina plana por dentro, y el celular tiene otra pegada a su tapa. La bobina del cargador hace un campo que cruza la bobina del celular, y así le pasa energía sin cables. El estándar Qi2, de 2023, les puso imanes para que el celular quede centrado.',
+        'Un cargador inalámbrico tiene una bobina plana por dentro, y el celular tiene otra pegada a su tapa. La bobina del cargador hace un campo que cruza la bobina del celular, y así le pasa energía sin cables. El estándar Qi permite usar un imán para que el celular quede bien centrado.',
         ['Si el celular queda corrido, menos campo del cargador cruza su bobina; si queda ladeado, además, su bobina le muestra al campo menos área. En los dos casos, el flujo que recibe baja:',
           { linea: [FI, ' = ', BB, ' · A · cos ', TH] },
-          'Con menos flujo llega menos energía, la carga va más lenta y se pierde más calor.'],
+          'Con menos flujo llega menos energía, y la carga rinde menos.'],
       ],
       pregunta: {
         texto: 'La bobina de un celular recibe 2 × 10⁻⁵ Wb cuando está de frente. Si el celular queda ladeado, con la normal a 37°, ¿qué flujo recibe?',
@@ -430,7 +430,7 @@
         ],
         porque: 'El flujo de frente se multiplica por cos 37° = 0,8: la bobina ladeada le muestra al campo el 80 % de su área.',
       },
-      fuente: 'Wireless Power Consortium, anuncio de Qi2 (enero de 2023): imanes que alinean las bobinas para perder menos energía.',
+      fuente: 'X. Lu y otros, arXiv:1410.8635: el rendimiento depende de la alineación de las bobinas; Qi usa un imán para alinearlas.',
     },
     resuelve: {
       pieza: 'flechas',
@@ -500,7 +500,7 @@
   const femSube = (F1, ts) => M.faraday(NV, 0, F1, ts).femModulo;      // V: el flujo sube de 0 a F1 en ts
   const femBaja = F1 => M.faraday(NV, F1, 0, 0.4).femModulo;           // V: el flujo cae a cero en 0,4 s
   // claro (la teoría, 23 dic, lector en frío): el eje llega a 1,2 Wb y cada rótulo sale de encima de su tramo y del
-  // círculo que se arrastra. La mesa «Subidas de flujo» sigue con el dibujo de antes (claro = false): no se toca.
+  // círculo que se arrastra. La mesa «Subidas de flujo» usa el mismo dibujo.
   function faradayDib(F1, ts, rot = true, desde = {}, claro = false) {
     const e1 = femSube(F1, ts), e3 = femBaja(F1), T3 = 1.2;
     // «=» solo si el valor es exacto; redondeado, «≈» (16,7 V no se escribe «= 17 V»).
@@ -527,12 +527,13 @@
   const PHI_T = (F1, ts, tt) => (tt <= ts ? F1 * tt / ts : tt <= 1.2 ? F1 : tt <= 1.6 ? F1 * (1.6 - tt) / 0.4 : 0);
   const FEM_T = (F1, ts, tt) => (tt < ts ? femSube(F1, ts) : tt <= 1.2 ? 0 : tt < 1.6 ? femBaja(F1) : 0);
   const faradayVivo = (F1, ts, tt, claro = false) => { const d = faradayDib(F1, ts, true, {}, claro); d.puntos = d.puntos.concat([{ x: tt, y: PHI_T(F1, ts, tt), color: 'f', guias: true }]); return d; };
-  // La mesa «Subidas de flujo» conserva el dibujo y el arrastre de antes del 23 dic (el laboratorio no se toca).
+  // La mesa «Subidas de flujo» lleva el mismo dibujo claro que el juego (segunda auditoría, 23 dic): con el de antes,
+  // los rótulos de la subida y de la bajada se pisaban entre sí y con el círculo del arrastre.
   const faradayMesa = {
-    dibujo: val => ({ datos: faradayVivo(val.F1, val.ts, val.t), estado: {} }),
+    dibujo: val => ({ datos: faradayVivo(val.F1, val.ts, val.t, true), estado: {} }),
     arrastres: [{ id: 'esquina', etiqueta: 'esquina del tramo que sube', color: 'c-f',
-      donde: val => { const g = EJ().geometria(faradayDib(val.F1, val.ts)); return { x: g.X(val.ts), y: g.Y(val.F1) }; },
-      mover: (pt, val) => { const g = EJ().geometria(faradayDib(val.F1, val.ts)); return { F1: g.Yi(pt.y), ts: g.Xi(pt.x) }; } }],
+      donde: val => { const g = EJ().geometria(faradayDib(val.F1, val.ts, true, {}, true)); return { x: g.X(val.ts), y: g.Y(val.F1) }; },
+      mover: (pt, val) => { const g = EJ().geometria(faradayDib(val.F1, val.ts, true, {}, true)); return { F1: g.Yi(pt.y), ts: g.Xi(pt.x) }; } }],
   };
 
   // Objetos de la idea en la mesa de fis-iman (cm): una bobina con un voltímetro y un imán que se acerca.
@@ -784,7 +785,7 @@
     mundo: {
       hecho: 'Una guitarra eléctrica no suena con cuerdas de nailon',
       parrafos: [
-        'Debajo de las cuerdas de una guitarra eléctrica hay pastillas: imanes envueltos en una bobina de alambre muy fino. La cuerda de acero, cerca del imán, se imanta un poco.',
+        'Debajo de las cuerdas de una guitarra eléctrica hay pastillas: imanes envueltos en una bobina de alambre de cobre. La cuerda de acero, cerca del imán, se imanta un poco.',
         ['Cuando la cuerda vibra, se acerca y se aleja de la bobina, y el flujo de la bobina sube y baja cientos de veces por segundo. Esa fem que va y viene es la señal que llega al amplificador:',
           { linea: ['|', EP, '| = N · |Δ', FI, '| / Δt'] }],
       ],
@@ -797,7 +798,7 @@
         ],
         porque: 'El nailon no se imanta: al vibrar no cambia el flujo de la bobina, y sin cambio de flujo no hay fem.',
       },
-      fuente: 'Sweetwater y StewMac, guías de pastillas: la cuerda de acero cambia el flujo; con nailon, la pastilla magnética no sirve.',
+      fuente: '«Utilizando o captador de guitarra como sensor» (arXiv:2509.07129): la cuerda de acero se imanta y cambia el flujo; el nailon no se imanta.',
     },
     resuelve: {
       generar(sm) {
@@ -1165,8 +1166,8 @@
     mundo: {
       hecho: 'Un tren que flota sobre corrientes inducidas',
       parrafos: [
-        'El tren de levitación magnética de Japón, el SCMaglev, llegó a 603 km/h en abril de 2015, el récord de un tren. Lleva imanes muy fuertes, y en las paredes de la vía hay bobinas: las que lo levantan no reciben corriente de ninguna fuente.',
-        ['Al pasar el tren, el flujo de cada bobina de la vía cambia y aparece una corriente inducida. Su campo se opone al cambio: empuja al imán del tren y lo levanta. Quieto o lento, por debajo de unos 150 km/h, el tren va sobre ruedas, como un avión al despegar.',
+        'Los trenes de levitación magnética flotan sobre su vía y pasan de 480 km/h. El SCMaglev, de Japón, lleva imanes muy fuertes, y en las paredes de la vía hay bobinas: las que lo levantan no reciben corriente de ninguna fuente.',
+        ['Al pasar el tren, el flujo de cada bobina de la vía cambia y aparece una corriente inducida. Su campo se opone al cambio: empuja al imán del tren y lo levanta. Quieto o lento, el tren va sobre ruedas, como un avión al despegar.',
           { linea: [EP, ' = −N · Δ', FI, ' / Δt'] }],
       ],
       pregunta: {
@@ -1178,7 +1179,7 @@
         ],
         porque: 'La fem es el ritmo del cambio del flujo: con el tren lento, el flujo cambia despacio y la corriente inducida no alcanza para levantarlo.',
       },
-      fuente: 'Guinness World Records: SCMaglev L0, 603 km/h (21 abr 2015). Wikipedia, «SCMaglev»: levita desde unos 150 km/h.',
+      fuente: 'Congressional Research Service, IF11834 (2021): más de 300 millas por hora; el SCMaglev usa suspensión electrodinámica.',
     },
     resuelve: {
       generar(sm) {
@@ -1368,7 +1369,7 @@
     actividad: 'Cambiar la rapidez de una barra y el campo, y mirar cuánto brilla el foco.',
     lee: {
       tarjetas: [
-        { titulo: 'La barra sobre los rieles', texto: ['Dos rieles de metal están unidos por un foco. Sobre ellos corre una barra de metal de largo ℓ, con rapidez v. Todo está en un campo magnético que entra en la pantalla. Rieles, foco y barra forman una espira.'],
+        { titulo: 'La barra sobre los rieles', texto: ['Dos rieles de metal están unidos por un foco. Sobre ellos corre una barra de metal de largo ℓ, con rapidez v. Todo está en un campo magnético que entra en la pantalla. Rieles, foco y barra forman una espira. La regla mide su avance, en metros; la separación de los rieles está agrandada.'],
           dibujo: barraFig(0.6, 2, 4) },
         { titulo: 'El área que crece', texto: ['Mientras la barra corre, el área de esa espira crece, y con ella crece el flujo. Por la ley de Faraday aparece una fem, que aquí se llama fem de movimiento, y por el foco circula corriente.'] },
         { titulo: 'Qué mirar al jugar', texto: ['El foco brilla más cuanto más potencia recibe. Cambia la rapidez de la barra y el campo, y mira la fem ', EP, ' que se lee abajo.'] },
@@ -1386,7 +1387,7 @@
       voz: 'Mira el foco y la fem.',
       leyenda: [
         { s: BB, t: 'campo, entra en la pantalla' },
-        { s: 'ℓ', t: 'largo de la barra' },
+        { s: 'ℓ', t: 'largo de la barra (no está a escala)' },
         { s: 'v', t: 'rapidez de la barra' },
         { s: 'I', t: 'corriente por la barra' },
       ],
@@ -1436,19 +1437,19 @@
     mundo: {
       hecho: 'Un cable de 20 km que se volvió una barra',
       parrafos: [
-        'En 1996, el transbordador Columbia soltó un satélite atado a un cable conductor de 19,7 km. Al cruzar el campo magnético de la Tierra a casi 8 km por segundo, el cable era una barra en movimiento.',
-        ['Entre sus puntas se midieron unos 3500 V, poco antes de que el cable se cortara:', { linea: [EP, ' = ', BB, ' · ℓ · v'] }],
+        'En 1996, el transbordador Columbia soltó un satélite atado a un cable conductor, que llegó a extenderse 19,7 km. Al cruzar el campo magnético de la Tierra a casi 8 km por segundo, el cable era una barra en movimiento.',
+        ['Con un campo de unos 0,00003 T, la cuenta da miles de voltios entre sus puntas, y más tarde el cable se cortó:', { linea: [EP, ' = ', BB, ' · ℓ · v'] }],
       ],
       pregunta: {
         texto: 'Con el mismo campo y la misma rapidez, ¿qué fem habría dado un cable de la mitad de largo?',
         opciones: [
-          { id: 'c', texto: 'Unos 1750 V', correcta: true },
-          { id: 'doble', texto: 'Unos 7000 V', error: 'BA-INV', siFuera: 'Con la mitad de largo, el cable barre la mitad de área por segundo: la fem baja a la mitad, no sube al doble.' },
-          { id: 'igual', texto: 'Unos 3500 V: el campo es el mismo', error: 'BA-SIN-L', siFuera: 'El campo y la rapidez son los mismos, es cierto. Pero la fem también es proporcional al largo ℓ.' },
+          { id: 'c', texto: 'La mitad', correcta: true },
+          { id: 'doble', texto: 'El doble', error: 'BA-INV', siFuera: 'Con la mitad de largo, el cable barre la mitad de área por segundo: la fem baja a la mitad, no sube al doble.' },
+          { id: 'igual', texto: 'La misma: el campo no cambió', error: 'BA-SIN-L', siFuera: 'El campo y la rapidez son los mismos, es cierto. Pero la fem también es proporcional al largo ℓ.' },
         ],
         porque: 'La fem es proporcional al largo: la mitad de cable, la mitad de fem.',
       },
-      fuente: 'NASA (NSSDC), informe del TSS-1R, y ESA: STS-75, 1996; el cable se cortó a unos 19,7 km, con unos 3500 V.',
+      fuente: 'NASA, NTRS 20000025437: TSS-1R, misión STS-75 (1996), cable de 19 695 m. arXiv:2312.10575: 7800 m/s y 0,32 gauss.',
     },
     resuelve: {
       generar(sm) {
@@ -1486,7 +1487,7 @@
           sol = { texto: `La fem es ${f(m.fem, 3)} V y la corriente, ${f(m.I, 3)} A:`, ecuacion: [`F = ${f(q.B)} · ${f(m.I, 3)} · ${f(q.L)} = `, neg(`${f(m.F, 3)} N`)] };
         } else {
           ds = [
-            { id: 'fuerza', valor: q.err[0], error: 'BA-F', siFuera: t => `Calcular la fuerza está bien, pero piden la potencia: falta multiplicar por la rapidez. La fuerza sola es ${t}.` },
+            { id: 'fuerza', valor: q.err[0], error: 'BA-F', siFuera: t => `Calcular la fuerza está bien, pero piden la potencia: falta multiplicar por la rapidez. Sin la rapidez sale ${t}.` },
             { id: 'fem-v', valor: q.err[1], error: 'BA-EV', siFuera: t => `Multiplicar por la rapidez está bien, pero va la fuerza, no la fem. Con la fem sale ${t}.` },
             { id: 'e2r', valor: q.err[2], error: 'BA-E2R', siFuera: t => `La fem está bien, pero en un circuito la potencia es ε² / R, no ε² por R. Multiplicando sale ${t}.` },
           ];
@@ -1734,10 +1735,10 @@
       voz: 'El eficaz es el continuo que calienta igual.',
     },
     mundo: {
-      hecho: 'Perú gira a 60, Bolivia a 50',
+      hecho: 'Redes de 60 y redes de 50',
       parrafos: [
-        'Los generadores de las centrales peruanas giran de modo que la corriente da 60 ciclos por segundo: 60 Hz. En Bolivia, como en buena parte del mundo, la red es de 50 Hz.',
-        ['En cada ciclo, la fem sube, baja, cambia de sentido y vuelve a empezar. Con 60 ciclos por segundo, la rapidez angular de la red peruana es:', { linea: ['ω = 2π · 60 ≈ 377 rad/s'] }],
+        'La red eléctrica de un país funciona a 60 Hz o a 50 Hz. En una red de 60 Hz, los generadores de las centrales giran de modo que la corriente da 60 ciclos por segundo; en una de 50 Hz, da 50.',
+        ['En cada ciclo, la fem sube, baja, cambia de sentido y vuelve a empezar. Con 60 ciclos por segundo, la rapidez angular de la red es:', { linea: ['ω = 2π · 60 ≈ 377 rad/s'] }],
       ],
       pregunta: {
         texto: 'Con 60 ciclos por segundo, ¿cuántas veces por segundo cambia de sentido la corriente?',
@@ -1748,7 +1749,7 @@
         ],
         porque: 'Cada ciclo tiene dos cambios de sentido: 2 · 60 = 120.',
       },
-      fuente: 'World Standards, frecuencia por país: Perú 60 Hz, Bolivia 50 Hz. V. Smil, IEEE Spectrum (2021): la mayoría usa 50 Hz.',
+      fuente: '«A rotary frequency converter model…» (arXiv:1810.06876): las redes públicas funcionan a 50 Hz o a 60 Hz.',
     },
     resuelve: {
       generar(sm) {
@@ -2019,9 +2020,9 @@
       voz: 'El transformador cambia voltaje por corriente, no crea energía.',
     },
     mundo: {
-      hecho: 'La energía llega a Puno a 220 000 voltios',
+      hecho: 'La energía viaja a 220 000 voltios',
       parrafos: [
-        'En 2018 empezó a operar la línea Azángaro–Juliaca–Puno, de unos 115 km, que lleva la energía a 220 kV. En las subestaciones, transformadores la suben para el viaje y la bajan después para las ciudades.',
+        'Las grandes líneas de transmisión llevan la energía, en alterna, a 220 kV o más: 220 000 voltios. En las subestaciones, transformadores la suben para el viaje y la bajan después para las ciudades.',
         ['Para la misma potencia, un voltaje alto pide poca corriente, y los cables se calientan menos: su pérdida crece con la corriente al cuadrado.', { linea: [VP, ' · ', IP, ' = ', VS, ' · ', IS] }],
       ],
       pregunta: {
@@ -2033,7 +2034,7 @@
         ],
         porque: 'P = V · I: con la misma potencia y el doble de voltaje, la corriente es la mitad, y la pérdida en los cables, la cuarta parte.',
       },
-      fuente: 'Red Eléctrica (REE), nota de prensa de junio de 2018: línea Azángaro–Juliaca–Puno, 220 kV y 115 km.',
+      fuente: '«PyPSA-Eur: An Open Optimisation Model of the European Transmission System» (arXiv:1806.01613): líneas de alterna de 220 kV o más.',
     },
     resuelve: {
       generar(sm) {
@@ -2102,19 +2103,19 @@
   const femLibre = val => val.B * val.l * val.v;
   const barraLibre = val => {
     const e = femLibre(val), P = e * e / RES;
-    return { datos: { modo: 'barra', colores: COL, barra: { largo: 10, x: 4, l: val.l, sentido: val.s, v: val.v, escalaV: EV, corriente: sentidoI(val), brillo: Math.min(1, P / 6.25) }, rotulo: `ε = ${f(Math.abs(e), 2)} V` }, estado: {} };
+    return { datos: { modo: 'barra', colores: COL4, barra: { largo: 10, x: 4, l: val.l, regla: false, sentido: val.s, v: val.v, escalaV: EV, corriente: sentidoI(val), brillo: Math.min(1, P / 6.25) }, rotulo: `ε = ${f(Math.abs(e), 2)} V` }, estado: {} };
   };
 
   // La espira y su sombra (laboratorio 3D, 15 nov: exploración libre, sin predicciones). Φ = B·A·cos θ lo calcula el motor
-  // de plantillas/induccion (flujo) a través de nucleo/fisica3d.js. La sombra verde de la espira en el piso, que el campo
+  // de plantillas/induccion (flujo) a través de nucleo/fisica3d.js. La sombra violeta de la espira en el piso, que el campo
   // vertical atraviesa, mide A·|cos θ|: el flujo es B por esa sombra, con signo.
   const esp3 = val => F3.espira(val);
   const igual = (a, b) => Math.abs(a - b) < 1e-9;
   const mesaSombra = {
     id: 'espira-sombra-3d', titulo: 'La espira y su sombra', pieza: 'fis-espacio-3d',
-    consigna: 'La espira se inclina sola: mira su sombra verde en el piso, que es lo que cruza el campo. Gira la escena con el dedo.',
+    consigna: 'La espira se inclina sola: mira su sombra violeta en el piso, que es lo que cruza el campo. Gira la escena con el dedo.',
     controles: [
-      { id: 'th', etiqueta: 'Inclinación θ', min: 0, max: 180, paso: 15, inicio: 30, unidad: '°', decimales: 0, auto: { velocidad: 30, modo: 'rebota' } },
+      { id: 'th', etiqueta: 'Inclinación θ', color: 'c-h', min: 0, max: 180, paso: 15, inicio: 30, unidad: '°', decimales: 0, auto: { velocidad: 30, modo: 'rebota' } },
       { id: 'B', etiqueta: 'B', color: 'c-i', min: 0.2, max: 1, paso: 0.2, inicio: 0.6, unidad: 'T', decimales: 1 },
       { id: 'A', etiqueta: 'Área A', min: 0.04, max: 0.16, paso: 0.04, inicio: 0.08, unidad: 'm²', decimales: 2 },
     ],
@@ -2124,7 +2125,7 @@
       { texto: 'Gira la espira hasta que el campo no la cruce.',
         logrado: val => igual(esp3(val).Phi, 0),
         bien: 'De canto, su sombra es una raya: Φ = 0 aunque B siga igual.',
-        pista: 'Mira la sombra verde del piso y haz que desaparezca.' },
+        pista: 'Mira la sombra violeta del piso y haz que desaparezca.' },
       { texto: 'Consigue el flujo más grande que permite la mesa.',
         logrado: (val, g, mesa) => igual(esp3(val).Phi, mesa.controles[1].max * mesa.controles[2].max),
         bien: 'Espira grande, campo fuerte y de frente: cos 0° = 1.' },
@@ -2132,10 +2133,12 @@
         logrado: val => esp3(val).Phi < -1e-9,
         bien: 'Pasó de 90°: el campo entra por la otra cara de la espira.',
         pista: 'Inclina la espira más allá de 90° y mira la flecha n.' },
-      { texto: 'Deja el flujo en la mitad del que daría la espira de frente.',
-        logrado: val => igual(esp3(val).cos, 0.5),
-        bien: 'A 60°, la sombra mide la mitad del área: cos 60° = 1/2.',
-        pista: 'La sombra tiene que medir la mitad de la espira.' },
+      // Segunda auditoría (23 dic): este reto pedía «la mitad del flujo de frente» (60°), el mismo par de la Predice de la
+      // idea 1 (regla 3). Ahora pide voltear la espira: el caso del cambio de flujo 2·B·A.
+      { texto: 'Deja el flujo igual de grande que de frente, pero negativo.',
+        logrado: val => igual(esp3(val).cos, -1),
+        bien: 'A 180° queda de frente otra vez, pero volteada: el campo entra por su otra cara.',
+        pista: 'Sigue inclinando hasta que la flecha n apunte hacia abajo.' },
       { texto: 'Guarda dos casos con el mismo flujo y distinta inclinación.',
         logrado: (val, guardados) => guardados.some(a => guardados.some(b => a.th !== b.th && Math.abs(esp3(a).Phi) > 1e-9 && igual(esp3(a).Phi, esp3(b).Phi))),
         bien: 'Poca área de frente o mucha inclinada: el flujo solo cuenta la sombra.' },
@@ -2180,7 +2183,7 @@
     consigna: 'Elige un montaje; se mueve solo, en cámara lenta. Mira cuándo se enciende el foco o se mueve la aguja. Gira la escena.',
     controles: [
       { id: 'caso', etiqueta: 'Montaje', opciones: I3.CASOS, inicio: 'iman' },
-      { id: 'v', etiqueta: 'Rapidez, v', color: 'c-o', min: 1, max: 4, paso: 1, inicio: 2, unidad: 'm/s', decimales: 0 },
+      { id: 'v', etiqueta: 'Rapidez, v', min: 1, max: 4, paso: 1, inicio: 2, unidad: 'm/s', decimales: 0 },
       { id: 'N', etiqueta: 'Vueltas, N', min: 100, max: 400, paso: 100, inicio: 200, decimales: 0 },
       { id: 't', etiqueta: 't', min: 0, max: 4, paso: 0.05, inicio: 0, unidad: 's', decimales: 2, auto: { velocidad: 1, modo: 'repite' } },
     ],
@@ -2207,11 +2210,11 @@
         testigo: [Object.assign({}, INI6, { caso: 'generador', t: 0.5 })] },
       { texto: 'Logra ε = 0,45 V con la varilla sobre los rieles.',
         logrado: val => val.caso === 'barra' && Math.abs(m3(val).fem - 0.45) < 1e-9,
-        bien: 'ε = B·L·v = 0,75 · 0,2 · 3: el área crece 0,6 m² por segundo.',
+        bien: 'ε = B·ℓ·v = 0,75 · 0,2 · 3: el área crece 0,6 m² por segundo.',
         testigo: [Object.assign({}, INI6, { caso: 'barra', v: 3, t: 0.2 })] },
       { texto: 'Arma un transformador que baje los 220 V a 110 V.',
         logrado: val => val.caso === 'trafo' && Math.abs(m3(val).Vs - 110) < 1e-9,
-        bien: 'La secundaria tiene la mitad de vueltas: sale la mitad del voltaje.',
+        bien: 'El secundario tiene la mitad de vueltas: sale la mitad del voltaje.',
         testigo: [Object.assign({}, INI6, { caso: 'trafo', N: 100 })] },
       { texto: 'Con la batería, pausa justo cuando el foco destella.',
         logrado: val => val.caso === 'bateria' && Math.abs(m3(val).fem) >= 1,
@@ -2351,7 +2354,7 @@
         id: 'barra-libre', titulo: 'Rieles con todo suelto', pieza: 'fis-espira',
         consigna: 'Estira la flecha de v hacia adelante o hacia atrás. Cambia B, su sentido y el largo de la barra. Mira hacia dónde va I.',
         controles: [
-          { id: 'v', etiqueta: 'v', color: 'c-o', min: -5, max: 5, paso: 1, inicio: 3, unidad: 'm/s', decimales: 0 },
+          { id: 'v', etiqueta: 'v', min: -5, max: 5, paso: 1, inicio: 3, unidad: 'm/s', decimales: 0 },
           { id: 'B', etiqueta: 'B', color: 'c-i', min: 0.2, max: 1, paso: 0.2, inicio: 0.6, unidad: 'T', decimales: 1 },
           { id: 'l', etiqueta: 'ℓ', min: 0.2, max: 1, paso: 0.2, inicio: 0.6, unidad: 'm', decimales: 1 },
           { id: 's', etiqueta: 'B', opciones: [{ valor: 'entra', texto: 'entra (⊗)' }, { valor: 'sale', texto: 'sale (⊙)' }] },
@@ -2361,7 +2364,7 @@
           const e = femLibre(val), sube = sentidoI(val);
           return [eps, ` = ${f(Math.abs(e), 2)}\u00a0V · I = ${f(Math.abs(e) / RES, 2)}\u00a0A`, sube ? (sube === 'arriba' ? ' que sube' : ' que baja') : ''];
         },
-        arrastres: [{ id: 'rapidez', etiqueta: 'punta de la flecha de v', color: 'c-o',
+        arrastres: [{ id: 'rapidez', etiqueta: 'punta de la flecha de v',
           donde: val => ESP().geometria(barraLibre(val).datos).puntaV(val.v === 0 ? 1e-9 : val.v),
           mover: (pt, val) => ({ v: ESP().geometria(barraLibre(val).datos).vDe(pt) }) }],
         invitaciones: [
@@ -2389,9 +2392,11 @@
         { texto: 'Consigue un flujo de 0,5 weber.',
           logrado: val => Math.abs(flujoDe(val) - 0.5) < 1e-9,
           bien: 'De frente y con el campo más fuerte: toda el área cuenta.' },
-        { texto: 'Logra 0,15 Wb con la espira inclinada.',
-          logrado: val => val.th > 0 && Math.abs(flujoDe(val) - 0.15) < 1e-9,
-          bien: 'Inclinada a 60°, la sombra es la mitad del área.' },
+        // Segunda auditoría (23 dic): antes «Logra 0,15 Wb con la espira inclinada» (solo sale a 60°, con la sombra a la
+        // mitad: el par de la Predice de la idea 1). Ahora, 45° con el campo más fuerte.
+        { texto: 'Pon la espira a 45° y el campo al máximo. ¿Llega el flujo a 0,5 Wb?',
+          logrado: val => Math.abs(val.th - 45) < 1e-9 && Math.abs(val.B - 1) < 1e-9,
+          bien: 'No llega: la sombra es menor que el área, y el flujo ronda los 0,35 Wb.' },
         { texto: 'Guarda dos casos con el mismo flujo y distinto campo.',
           logrado: (val, guardados) => flujoDe(val) > 1e-9
             && guardados.some(g => g.B !== val.B && Math.abs(flujoDe(g) - flujoDe(val)) < 1e-9)
@@ -2418,7 +2423,7 @@
     historia: {
       texto: 'Ya se sabía que una corriente mueve una brújula. En 1831, Faraday probó lo inverso con dos bobinas en un anillo de hierro: la aguja se movía solo al conectar o desconectar, nunca mientras la corriente seguía igual. Había hallado la inducción electromagnética: lo que induce no es el magnetismo, sino su cambio.',
       pregunta: '¿Por qué la aguja quedaba quieta con la corriente encendida?',
-      fuente: { titulo: 'Royal Institution — Faraday’s ring-coil apparatus', url: 'https://www.rigb.org/explore-science/explore/collection/michael-faradays-ring-coil-apparatus' },
+      fuente: { titulo: 'M. Faraday, «Experimental Researches in Electricity» (leído el 24 nov 1831), §10 y §27', url: 'https://archive.org/details/jstor-107956' },
     },
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
