@@ -101,6 +101,7 @@
   // ---- Datos que se repiten (herramientas, no el paso hecho; contrato, punto 13) ----
   const D = {
     n: 'n(A): el número de elementos distintos de A. Un elemento repetido en la lista se cuenta una vez.',
+    nCorto: 'n(A): cuántos elementos tiene el conjunto A.',
     tal: '«/» se lee «tal que»: {x / …} reúne los x que cumplen lo que sigue.',
     N: 'ℕ: los números naturales 0, 1, 2, 3, …',
     Z: 'ℤ: los números enteros …, −2, −1, 0, 1, 2, …',
@@ -118,7 +119,7 @@
     nUnion: 'n(A ∪ B) = n(A) + n(B) − n(A ∩ B)',
     nDif: 'n(A − B) = n(A) − n(A ∩ B)',
     ninguno: 'Los que no están en ningún grupo: n(U) − n(A ∪ B).',
-    carroll: 'Diagrama de Carroll: cada casilla es una región; cada fila y cada columna suman su total.',
+    carroll: 'Diagrama de Carroll: cada casilla es una región; cada fila y cada columna tienen su suma al final.',
     nUnion3: 'Unión de tres: se suman los tres grupos, se restan las tres parejas y se suma el centro.',
     nUnion3F: 'n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A ∩ B) − n(A ∩ C) − n(B ∩ C) + n(A ∩ B ∩ C)',
     incl: 'Cada dato de dos grupos, como n(A ∩ B), cuenta también a los que están en los tres.',
@@ -165,7 +166,8 @@
     const suma = base.reduce((t, x) => t + x, 0), unaVez = base.filter(x => !rep.includes(x)).length;
     return {
       enunciado: ['El encargado de la tómbola escribió el conjunto de los números que salieron así: ', LA(), ` = {${lista.map(num).join('; ')}}.`],
-      pregunta: ['¿Cuánto vale n(', LA(), ')?'], datos: [D.n], correcta: String(k), clave: String(k),
+      // En «Ahora tú» el dato no dice que el repetido cuenta una vez: es lo que se pregunta.
+      pregunta: ['¿Cuánto vale n(', LA(), ')?'], datos: [banco === 'resuelve' ? D.n : D.nCorto], correcta: String(k), clave: String(k),
       errores: [
         err('CJ-04', String(lista.length), `Bien contar lo que está escrito. Pero ${pl(rep.length, 'número aparece', 'números aparecen')} dos veces, y un elemento se cuenta una sola vez: contando cada escritura, así sale ${lista.length}.`),
         err('CJX-SUMA', String(suma), `Bien quedarte con los números distintos. Pero n(A) cuenta cuántos son, no cuánto suman: la suma da ${suma}.`),
@@ -289,14 +291,14 @@
       tipo === 'propios' ? err('CJX-QUITA-DOS', String(T - 2), `Bien quitar el conjunto completo. Pero el vacío sí es propio: quitando también ∅, así sale ${T - 2}.`)
         : tipo === 'propiosNoVacios' ? err('CJ-06', String(T - 1), `Bien quitar uno de los dos. Pero piden propios y no vacíos: hay que quitar el conjunto completo y ∅. Quitando solo uno, así sale ${T - 1}.`)
           : err('CJX-QUITA-UNO', String(T - 1), `Bien partir de los ${T}. Pero no se quita solo uno: cada subconjunto con ${x} tiene su pareja sin ${x}. Quitando uno, así sale ${T - 1}.`),
-      err('CJX-DOBLE', String(2 * k), `Bien contar ${k} útiles. Pero el número de subconjuntos es 2 elevado a ${k}, no ${k} por 2: así sale ${2 * k}.`),
+      err('CJX-DOBLE', String(2 * k), `Bien contar ${k} ${banco === 'resuelve' ? 'frutas' : 'útiles'}. Pero el número de subconjuntos es 2 elevado a ${k}, no ${k} por 2: así sale ${2 * k}.`),
       tipo.startsWith('propios') ? err('CJX-CUADRADO', String(k * k - (tipo === 'propios' ? 1 : 2)), `Bien quitar ${tipo === 'propios' ? 'el conjunto completo' : 'el completo y ∅'}. Pero tomaste ${k} por ${k} en vez de 2 elevado a ${k}: así sale ${k * k - (tipo === 'propios' ? 1 : 2)}.`)
         : err('CJX-SIN-X', String(2 ** (k - 2)), `Bien dejar fijo a ${x}. Pero los otros ${k - 1} elementos pueden entrar o no: son 2 elevado a ${k - 1}, no a ${k - 2}, que da ${2 ** (k - 2)}.`),
     ];
     const ec = { propios: [`${pot(2, k)} − 1 = `, R(val)], propiosNoVacios: [`${pot(2, k)} − 2 = `, R(val)], conX: [`${pot(2, k - 1)} = `, R(val)], sinX: [`${pot(2, k - 1)} = `, R(val)] }[tipo];
     const regla = tipo.startsWith('propios') ? 'Hay 2 elevado a n(A) subconjuntos; se quitan los que la pregunta no admite.' : `Si ${x} está fijo, los otros ${k - 1} elementos entran o no entran.`;
     return {
-      enunciado: [`El kit de útiles es `, LA(), ` = {${cosas.join('; ')}}.`], pregunta: [`¿Cuántos ${que} tiene `, LA(), '?'],
+      enunciado: [banco === 'resuelve' ? 'El frutero es ' : 'El kit de útiles es ', LA(), ` = {${cosas.join('; ')}}.`], pregunta: [`¿Cuántos ${que} tiene `, LA(), '?'],
       datos: tipo.startsWith('propios') ? [D.pot, D.propio, D.vacioSub] : [D.pot, D.sub], correcta: String(val), clave: String(val), errores,
       pasos: [paso('pide', [`Piden cuántos ${que} tiene `, LA(), '.']), paso('datos', ['n(', LA(), `) = ${k}: hay ${pot(2, k)} = ${T} subconjuntos en total.`]),
         paso('regla', [regla]), paso('cuentas', [tipo === 'propios' ? 'Se quita el mismo conjunto:' : tipo === 'propiosNoVacios' ? 'Se quitan el mismo conjunto y ∅:' : `Se cuentan los subconjuntos de los otros ${k - 1}:`], ec),
@@ -552,8 +554,9 @@
     nAB: r.ab + r.abc, nAC: r.ac + r.abc, nBC: r.bc + r.abc, uno: r.a + r.b + r.c, dos: r.ab + r.ac + r.bc, tres: r.abc,
     union: r.a + r.b + r.c + r.ab + r.ac + r.bc + r.abc, U: r.a + r.b + r.c + r.ab + r.ac + r.bc + r.abc + r.fuera });
   const venn3 = r => ({ escena: 'venn3', regiones: { A: String(r.a), B: String(r.b), C: String(r.c), AB: String(r.ab), AC: String(r.ac), BC: String(r.bc), ABC: String(r.abc), '': String(r.fuera) } });
-  function regiones(rng) {
-    const r = regionesAzar(rng), k = cuentas3(r), pide = rng.elegir(['nA', 'nAB', 'dos', 'alMenosDos', 'soloA']);
+  function regiones(rng, banco) {
+    // «Solo en A» se lee directo del diagrama: queda como caso resuelto, no como pregunta de «Ahora tú».
+    const r = regionesAzar(rng), k = cuentas3(r), pide = rng.elegir(banco === 'resuelve' ? ['nA', 'nAB', 'dos', 'alMenosDos', 'soloA'] : ['nA', 'nAB', 'dos', 'alMenosDos']);
     const val = { nA: k.nA, nAB: k.nAB, dos: k.dos, alMenosDos: k.dos + k.tres, soloA: r.a }[pide];
     const pideT = { nA: ['Piden n(', LA(), '): todo el aro de ', LA(), '.'], nAB: ['Piden n(', LA(), ' ∩ ', LB(), '): los que están en ', LA(), ' y en ', LB(), ', con o sin ', LC(), '.'], dos: ['Piden los que están en exactamente dos talleres.'], alMenosDos: ['Piden los que están en dos o en tres talleres.'], soloA: ['Piden los que están en ', LA(), ' y en ningún otro.'] }[pide];
     const q = { nA: ['¿Cuánto vale n(', LA(), ')?'], nAB: ['¿Cuánto vale n(', LA(), ' ∩ ', LB(), ')?'], dos: ['¿Cuántos están en exactamente dos talleres?'], alMenosDos: ['¿Cuántos están en al menos dos talleres?'], soloA: ['¿Cuántos están solo en ', LA(), '?'] }[pide];
@@ -578,8 +581,9 @@
     return {
       enunciado: ['En los talleres ', LA(), ', ', LB(), ' y ', LC(), ` hay estos alumnos: solo en A, ${r.a}; solo en B, ${r.b}; solo en C, ${r.c}; solo en A y B, ${r.ab}; solo en A y C, ${r.ac}; solo en B y C, ${r.bc}; en los tres, ${r.abc}.`], pregunta: q,
       // Con el diagrama a la vista (teoría), el enunciado no repite las siete regiones.
-      enunciadoCorto: ['El diagrama muestra cuántos alumnos hay en cada región de los talleres ', LA(), ', ', LB(), ' y ', LC(), '.'],
-      datos: [D.exacto, 'n(A): todos los que están en el aro A, en cualquiera de sus regiones.'], correcta: String(val), clave: String(val), errores,
+      enunciadoCorto: ['El diagrama trae cuántos alumnos hay en cada región de los talleres ', LA(), ', ', LB(), ' y ', LC(), '.'],
+      // El dato es el de lo que se pide, no el de otra pregunta (lector en frío 2).
+      datos: [{ nA: 'n(A): todos los que están en el aro A, en cualquiera de sus regiones.', nAB: 'n(A ∩ B): los que están en A y en B, estén o no en C.', dos: D.exacto, alMenosDos: D.exacto, soloA: 'Solo en A: los de A que no están en B ni en C.' }[pide]], correcta: String(val), clave: String(val), errores,
       pasos: [paso('pide', pideT), paso('datos', ['Cada número del diagrama es una región, sin repetir a nadie.']),
         paso('regla', ['Se suman las regiones que cumplen lo que se pide.']), paso('cuentas', ['Las regiones que cumplen:'], ec),
         paso('sentido', [`Todas las regiones de adentro suman ${k.union}; la respuesta es una parte.`])],
@@ -653,6 +657,7 @@
   // =====================================================================================================================
   // ---- Idea 6: pares ordenados y producto cartesiano ----
   const PLATOS = ['arroz', 'sopa', 'ceviche', 'lentejas', 'tallarín', 'cau cau'], BEBIDAS = ['chicha', 'agua', 'emoliente', 'limonada', 'refresco', 'té'];
+  const enLista3 = xs => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} o ${xs[xs.length - 1]}` : xs[0]);
   function pares(rng, banco) {
     if (rng.moneda()) {
       const A = orden(rng.barajar(Array.from({ length: 9 }, (_, i) => i + (banco === 'resuelve' ? 1 : 2))).slice(0, rng.entero(2, 4)));
@@ -660,13 +665,22 @@
       const a = rng.elegir(A), b = rng.elegir(B.filter(y => !A.includes(y) || y !== a));
       if (b === undefined || A.includes(b) && B.includes(a)) return null;
       const c = `(${a}; ${b})`, otrosA = A.filter(z => z !== a), otrosB = B.filter(z => z !== b);
+      // Cada par equivocado falla en un lugar: se ofrece solo si de verdad no está en A × B, y su explicación dice qué
+      // lugar falla. Con solo tres (el volteado, dos de A, dos de B) la correcta era siempre la más parecida a todas y
+      // el armado la descartaba: esta forma no salía nunca (auditoría, 23 dic). Por eso hay cinco candidatos.
+      const falla = (x, y) => (!A.includes(x) ? `el primero debe ser de A, y ${x} no es de A` : `el segundo debe ser de B, y ${y} no es de B`);
+      const cand = (id, x, y, bien) => (x === undefined || y === undefined || (A.includes(x) && B.includes(y)) ? null : err(id, `(${x}; ${y})`, `${bien} Pero ${falla(x, y)}.`));
       const errores = [
-        err('CJ-14', `(${b}; ${a})`, `Bien usar un número de cada conjunto. Pero en A × B el primero es de A: (${b}; ${a}) tiene el primero de B.`),
-        otrosA.length ? err('CJX-DOS-DE-A', `(${a}; ${otrosA[0]})`, `Bien empezar con un elemento de A. Pero el segundo debe ser de B, y ${otrosA[0]} ${B.includes(otrosA[0]) ? 'también es de B… revisa' : 'no es de B'}.`) : null,
-        otrosB.length ? err('CJX-DOS-DE-B', `(${otrosB[0]}; ${b})`, `Bien terminar con un elemento de B. Pero el primero debe ser de A, y ${otrosB[0]} no es de A.`) : null,
-      ].filter(e => e && !(e.texto === `(${a}; ${otrosA[0]})` && B.includes(otrosA[0])) && !(e.texto === `(${otrosB[0]}; ${b})` && A.includes(otrosB[0])));
+        cand('CJ-14', b, a, 'Bien usar un número de cada conjunto.'),
+        cand('CJX-DOS-DE-A', a, otrosA[0], 'Bien empezar con un elemento de A.'),
+        cand('CJX-DOS-DE-B', otrosB[0], b, 'Bien terminar con un elemento de B.'),
+        cand('CJ-14', otrosB[0], otrosA[0], 'Bien usar un número de cada conjunto.'),
+        cand('CJX-DOS-DE-A', otrosA[0], otrosA[1] !== undefined ? otrosA[1] : a, 'Bien empezar con un elemento de A.'),
+      ];
       return {
-        enunciado: ['Sean ', LA(), ` = ${llaves(A)} y `, LB(), ` = ${llaves(B)}.`], pregunta: ['¿Cuál de estos pares pertenece a ', LA(), ' × ', LB(), '?'],
+        // En «Así se resuelve» no hay alternativas a la vista: la pregunta trae los tres pares entre los que se elige.
+        enunciado: ['Sean ', LA(), ` = ${llaves(A)} y `, LB(), ` = ${llaves(B)}.`],
+        pregunta: ['¿Cuál de estos pares pertenece a ', LA(), ' × ', LB(), ...(banco === 'resuelve' ? [`: ${enLista3([c, ...errores.filter(Boolean).slice(0, 2).map(e => e.texto)].sort())}?`] : ['?'])],
         datos: [D.prod], correcta: c, clave: c, errores,
         pasos: [paso('pide', ['Piden un par de ', LA(), ' × ', LB(), '.']), paso('datos', ['Primer lugar: un elemento de ', LA(), '. Segundo lugar: uno de ', LB(), '.']),
           paso('regla', [D.prod]), paso('cuentas', [`${a} ∈ `, LA(), ` y ${b} ∈ `, LB(), '.'], [R(c), ' ∈ ', LA(), ' × ', LB()]),
@@ -680,7 +694,9 @@
       datos: [D.prod, D.nProd], correcta: String(c), clave: String(c),
       errores: [err('CJ-13', String(np + nb), `Bien contar platos y bebidas. Pero cada plato va con cada bebida: sumando, así sale ${np + nb}.`),
         err('CJ-14', String(2 * c), `Bien multiplicar ${np} · ${nb}. Pero (plato; bebida) ya tiene su orden: contando también el par al revés, así sale ${2 * c}.`),
-        err('CJX-POTENCIA', String(2 ** np * nb === c ? c + 1 : np ** nb), `Bien combinar platos y bebidas. Pero no es ${np} elevado a ${nb}: así sale ${np ** nb === c ? c + 1 : np ** nb}.`)],
+        // Con 2 platos y 2 bebidas, 2 elevado a 2 da lo mismo que 2 · 2: ese distractor no se ofrece (antes el valor y la
+        // explicación usaban condiciones distintas).
+        np ** nb === c ? null : err('CJX-POTENCIA', String(np ** nb), `Bien combinar platos y bebidas. Pero no es ${np} elevado a ${nb}: así sale ${np ** nb}.`)],
       pasos: [paso('pide', ['Piden n(', LA(), ' × ', LB(), '): cuántos pares (plato; bebida).']), paso('datos', ['n(', LA(), `) = ${np} platos y n(`, LB(), `) = ${nb} bebidas.`]),
         paso('regla', [D.nProd]), paso('cuentas', ['Cada plato abre una fila de bebidas:'], [`${np} · ${nb} = `, R(c)]), paso('sentido', [`Son ${np} filas de ${nb} pedidos.`])],
       respuesta: [R(c), ' pedidos'], _datos: { np, nb, forma: 'cuenta' },

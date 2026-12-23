@@ -49,7 +49,15 @@
     }
     const centro = {};
     for (const z in suma) centro[z] = [suma[z][0] / suma[z][2], suma[z][1] / suma[z][2]];
-    centro[''] = [W - M - 10, H - M - 10];
+    // Con dos aros, lo de «solo A» y «solo B» se centra en la parte ancha de su media luna (a la altura de los
+    // centros), no en su centroide, que se corre hacia el otro aro y deja el rótulo pegado a él.
+    if (n === 2) {
+      const [a, b] = g.c;
+      centro[nombres[0]] = [(a[0] - g.r + b[0] - g.r) / 2, a[1]];
+      centro[nombres[1]] = [(a[0] + g.r + b[0] + g.r) / 2, b[1]];
+    }
+    // Lo de afuera va en la esquina de abajo, separado del borde del universo (su línea de base queda 12 px arriba).
+    centro[''] = [W - M - 12, H - M - 18];
     return { n, g, nombres, zona, centro };
   }
 
@@ -59,11 +67,32 @@
     let s = '';
     for (let x = M + 6; x < W - M - 2; x += PASO_PUNTO) for (let y = M + 26; y < H - M - 2; y += PASO_PUNTO) {
       if (!quiere.has(geo.zona(x, y))) continue;
+      // Ningún punto debajo de un rótulo: los números se leen limpios sobre la zona punteada.
+      if ((o.cajas || []).some(c => x > c[0] && x < c[1] && y > c[2] && y < c[3])) continue;
       s += o.hueco
         ? `<circle cx="${x}" cy="${y}" r="2.2" fill="none" stroke="currentColor" stroke-width="1"/>`
         : `<circle cx="${x}" cy="${y}" r="2" fill="${T.color(o.color)}"/>`;
     }
     return `<g class="${o.clase}"${o.hueco ? ' opacity="0.8"' : ''}>${s}</g>`;
+  }
+
+  // Los rótulos de las zonas que ya se ven en este paso: texto, lugar (x, línea de base) y si se anclan por el final.
+  function rotulos(d, geo, paso) {
+    const out = [];
+    for (const z of Object.keys(d.regiones || {})) {
+      const v = d.regiones[z], o = v !== null && typeof v === 'object' ? v : { t: v };
+      if ((o.paso || 0) > paso || o.t === undefined || o.t === '') continue;
+      const c = geo.centro[z];
+      if (!c) continue;
+      out.push({ z, t: String(o.t), x: c[0], y: c[1] + 6, fin: z === '', paso: o.paso || 0 });
+    }
+    return out;
+  }
+  // El rectángulo que ocupa un rótulo (letra de 16 en negrita: unos 9,5 de ancho por signo), con 4 de aire.
+  const ANCHO_SIGNO = 9.5;
+  function caja(r) {
+    const w = r.t.length * ANCHO_SIGNO, x0 = r.fin ? r.x - w : r.x - w / 2;
+    return [x0 - 4, x0 + w + 4, r.y - 16, r.y + 7];
   }
 
   function dibujar(d, estado = {}) {
@@ -73,8 +102,9 @@
     s += `<rect x="${M}" y="${M}" width="${W - 2 * M}" height="${H - 2 * M}" rx="8" fill="none" stroke="currentColor" stroke-width="${T.GROSOR.contorno}"/>`;
     s += T.rotulo(M + 8, M + 20, d.universo || 'U', { peso: 700 });
     const resalta = estado.resalta !== undefined ? estado.resalta : d.resalta;
-    s += puntos(geo, resalta, { color: d.colorResalta || 'd', clase: 'kit-aparece' + (paso > 0 ? ' kit-nuevo' : '') });
-    if (estado.fantasma && estado.fantasma.resalta) s += puntos(geo, estado.fantasma.resalta, { hueco: true, clase: 'kit-fantasma' });
+    const cajas = rotulos(d, geo, paso).map(r => caja(r));
+    s += puntos(geo, resalta, { color: d.colorResalta || 'd', clase: 'kit-aparece' + (paso > 0 ? ' kit-nuevo' : ''), cajas });
+    if (estado.fantasma && estado.fantasma.resalta) s += puntos(geo, estado.fantasma.resalta, { hueco: true, clase: 'kit-fantasma', cajas });
     (d.conjuntos || []).slice(0, geo.n).forEach((c, k) => {
       const [cx, cy] = geo.g.c[k];
       s += `<circle cx="${cx}" cy="${cy}" r="${geo.g.r}" fill="none" stroke="${T.color(c.color)}" stroke-width="${T.GROSOR.variable}"/>`;
@@ -83,13 +113,9 @@
       const ly = geo.n === 3 && k === 2 ? cy + geo.g.r * 0.75 : cy - geo.g.r * 0.72 - 4;
       s += T.rotulo(lx, ly, c.nombre, { color: c.color, peso: 700, ancla: k === 0 ? 'end' : 'start' });
     });
-    for (const z of Object.keys(d.regiones || {})) {
-      const v = d.regiones[z], o = v !== null && typeof v === 'object' ? v : { t: v };
-      if ((o.paso || 0) > paso || o.t === undefined || o.t === '') continue;
-      const c = geo.centro[z];
-      if (!c) continue;
-      const nuevo = (o.paso || 0) === paso && paso > 0 ? ' kit-nuevo' : '';
-      s += T.rotulo(c[0], c[1] + 6, String(o.t), { ancla: z === '' ? 'end' : 'middle', peso: 700, clase: 'kit-aparece' + nuevo });
+    for (const r of rotulos(d, geo, paso)) {
+      const nuevo = r.paso === paso && paso > 0 ? ' kit-nuevo' : '';
+      s += T.rotulo(r.x, r.y, r.t, { ancla: r.fin ? 'end' : 'middle', peso: 700, clase: 'kit-aparece' + nuevo });
     }
     if (estado.fantasma && estado.fantasma.rotulo) s += T.rotulo(W - M - 8, M + 20, estado.fantasma.rotulo, { ancla: 'end', clase: 'kit-fantasma' });
     return T.svg(W, H, s, { alt: alt(d) });
@@ -102,5 +128,5 @@
     return `Diagrama de Venn de ${nom || 'conjuntos'} en ${d.universo || 'U'}${zs.length ? '; ' + zs.join('; ') : ''}`;
   }
 
-  return { id: 'arit-venn', dibujar, alt, geometria };
+  return { id: 'arit-venn', dibujar, alt, geometria, rotulos, caja };
 });

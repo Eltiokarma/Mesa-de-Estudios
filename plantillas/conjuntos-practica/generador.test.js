@@ -222,3 +222,48 @@ test('el generador carga en el navegador y baja su motor si falta', () => {
   assert.ok(ctx.MotorConjuntosPractica, 'el motor quedó cargado');
   assert.deepEqual(JSON.parse(JSON.stringify(g.generar(5))), JSON.parse(JSON.stringify(gen.generar(5))));
 });
+
+// Auditoría del 23 dic: en el banco de «Así se resuelve» los elementos de «propios» son frutas, y el texto decía «kit de
+// útiles» y «Bien contar k útiles». Y con 2 platos y 2 bebidas, 2 elevado a 2 no puede ser un distractor de 2 · 2.
+test('propios habla de frutas o de útiles según el banco, y «pares» no ofrece un distractor igual a la respuesta', () => {
+  const M = require('./motor.js'), texto = x => JSON.stringify(x);
+  for (let s = 0; s < 200; s++) {
+    const r = M.construir('propios', M.crear(`potencia|resuelve|${s}`), 'resuelve'), a = M.construir('propios', M.crear(`potencia|ahora|${s}`), 'ahoraTu');
+    assert.doesNotMatch(texto([r.enunciado, r.errores, r.pasos]), /útiles/, `semilla ${s}`);
+    assert.match(texto(r.enunciado), /El frutero es /);
+    assert.doesNotMatch(texto([a.enunciado, a.errores, a.pasos]), /frut/, `semilla ${s}`);
+    for (const b of ['resuelve', 'ahoraTu']) {
+      const p = M.construir('pares', M.crear(`cartesiano|${b}|${s}`), b);
+      for (const e of p.errores.filter(Boolean)) assert.notEqual(plano(e.texto), plano(p.correcta), `pares ${b} ${s}`);
+    }
+  }
+});
+
+// Auditoría del 23 dic: la forma «¿cuál de estos pares pertenece a A × B?» no salía nunca (con tres distractores, la
+// correcta era siempre la más parecida a todas y el armado la descartaba). Ahora salen las dos formas, la correcta es
+// el único par con el primero en A y el segundo en B, y cada explicación nombra el lugar que de verdad falla.
+test('pares: salen las dos formas, y en «pertenece» solo la correcta está en A × B', () => {
+  const M = require('./motor.js'), cuenta = { cuenta: 0, pertenece: 0 };
+  for (let s = 0; s < 300; s++) for (const b of ['resuelve', 'ahoraTu']) {
+    const p = M.construir('pares', M.crear(`cartesiano|${b}|${s}`), b), d = p._datos;
+    cuenta[d.forma]++;
+    if (d.forma !== 'pertenece') continue;
+    // En el banco resuelto la pregunta trae los pares entre los que se elige: uno solo de ellos está en A × B.
+    if (b === 'resuelve') {
+      const lista = [...plano(p.pregunta).matchAll(/\((\d+); (\d+)\)/g)].map(m => [+m[1], +m[2]]);
+      assert.equal(lista.length, 3, plano(p.pregunta));
+      assert.equal(lista.filter(([x, y]) => d.A.includes(x) && d.B.includes(y)).length, 1, plano(p.pregunta));
+    } else assert.match(plano(p.pregunta), /A × B\?$/);
+    const par = t => plano(t).match(/^\((\d+); (\d+)\)$/).slice(1).map(Number), en = ([x, y]) => d.A.includes(x) && d.B.includes(y);
+    assert.equal(en(par(p.correcta)), true, `${b} ${s}`);
+    assert.ok(p.errores.length >= 3);
+    for (const e of p.errores) {
+      const [x, y] = par(e.texto);
+      assert.equal(en([x, y]), false, `${b} ${s}: ${plano(e.texto)} sí está en A × B`);
+      const ex = plano(e.explicacion);
+      if (/no es de A/.test(ex)) { assert.match(ex, new RegExp(`y ${x} no es de A`)); assert.ok(!d.A.includes(x)); }
+      else { assert.match(ex, new RegExp(`y ${y} no es de B`)); assert.ok(!d.B.includes(y)); }
+    }
+  }
+  assert.ok(cuenta.pertenece > 150 && cuenta.cuenta > 150, JSON.stringify(cuenta));
+});

@@ -84,7 +84,7 @@
   const venn = (regiones, o = {}) => ({ pieza: VE, datos: Object.assign({ universo: 'U', conjuntos: [{ nombre: 'A', color: 'o' }, { nombre: 'B', color: 'i' }], regiones, colorResalta: 'f' }, o.datos || {}), estado: o.estado || {} });
   const venn3 = (regiones, o = {}) => ({ pieza: VE, datos: Object.assign({ universo: 'U', conjuntos: [{ nombre: 'A', color: 'o' }, { nombre: 'B', color: 'i' }, { nombre: 'C', color: 'h' }], regiones, colorResalta: 'f' }, o.datos || {}), estado: o.estado || {} });
   // Las ocho regiones de tres conjuntos desde los datos con centro (a, b, c: solo uno; ab, ac, bc: solo dos; abc).
-  const reg3 = r => ({ A: String(r.a), B: String(r.b), C: String(r.c), AB: String(r.ab), AC: String(r.ac), BC: String(r.bc), ABC: String(r.abc), ...(r.fuera !== undefined ? { '': String(r.fuera) } : {}) });
+  const reg3 = r => ({ A: String(r.a), B: String(r.b), C: String(r.c), AB: String(r.ab), AC: String(r.ac), BC: String(r.bc), ABC: String(r.abc), ...(r.fuera !== undefined ? { '': `ninguno: ${r.fuera}` } : {}) });
   // Un ejemplo: con alternativas (nivel 3), la correcta va en la posición pedida y el resuelto nombra cada incorrecta por
   // su letra (otras: [[texto, por qué]]).
   function ejemplo(o) {
@@ -98,7 +98,8 @@
       const letra = k => 'ABCDE'[k], explica = [];
       o.otras.forEach((x, k) => {
         if (k) explica.push(k === o.otras.length - 1 ? ', y ' : '; ');
-        explica.push({ negrita: letra(k < o.pos ? k : k + 1) }, ` ${x[1].replace(/\.$/, '')}`);
+        // «La opción B…; la C…»: así la letra de la alternativa no se confunde con los conjuntos A, B y C.
+        explica.push(k ? 'la ' : 'La opción ', { negrita: letra(k < o.pos ? k : k + 1) }, ` ${x[1].replace(/\.$/, '')}`);
       });
       explica.push('.');
       z.alternativas = al;
@@ -124,10 +125,17 @@
       return c;
     } };
   }
+  // Lo que pide un problema dentro de su tipo («solo A», «la unión», A − B…), si el tipo tiene variantes.
+  const pedido = o => { const d = o._datos || {}; return d.pide || d.forma || d.op || d.expr || null; };
   function ahoraDe(idea, voz, pieza) {
     const tipos = M.TIPOS_POR_IDEA[idea];
     return { pieza, voz, generar(s) {
-      const tipo = tipos[s % tipos.length], o = M.construir(tipo, M.crear(`${idea}|ahora|${s}`), 'ahoraTu');
+      const tipo = tipos[s % tipos.length];
+      let o = M.construir(tipo, M.crear(`${idea}|ahora|${s}`), 'ahoraTu');
+      // «Ahora tú» no repite la pregunta de «Así se resuelve» con otros números (lector en frío, 23 dic): si el tipo tiene
+      // variantes y salió la misma del resuelto de esa semilla, se toma otro caso hasta que pida otra cosa.
+      const visto = pedido(M.construir(tipo, M.crear(`${idea}|resuelve|${s}`), 'resuelve'));
+      for (let k = 1; visto && pedido(o) === visto && k <= 20; k++) o = M.construir(tipo, M.crear(`${idea}|ahora|${s}|${k}`), 'ahoraTu');
       const regla = o.pasos.find(p => p.tipo === 'regla'), cuentas = o.pasos.find(p => p.tipo === 'cuentas');
       const d0 = dibujoDe(o), c = { pregunta: col([...(d0 && o.enunciadoCorto || o.enunciado), ' ', ...o.pregunta]), datos: o.datos,
         opciones: [{ id: 'c', texto: o.correcta, correcta: true }, ...o.errores.map((e, k) => ({ id: `e${k + 1}`, texto: e.texto, error: e.id, siFuera: e.explicacion }))],
@@ -155,7 +163,7 @@
   const D_SIMD = 'A Δ B: los elementos que están en uno solo de los dos conjuntos.';
   const D_NUNI = 'n(A ∪ B) = n(A) + n(B) − n(A ∩ B)';
   const D_NINGUNO = 'Los que no están en ningún grupo: n(U) − n(A ∪ B).';
-  const D_CARROLL = 'Diagrama de Carroll: cada casilla es una región; cada fila y cada columna suman su total.';
+  const D_CARROLL = 'Diagrama de Carroll: cada casilla es una región; cada fila y cada columna tienen su suma al final.';
   const D_INCL = 'Cada dato de dos grupos, como n(A ∩ B), cuenta también a los que están en los tres.';
   const D_EXACTO = 'Exactamente dos: en dos grupos y no en el tercero. Al menos dos: en dos o en tres.';
   const D_NUNI3 = M.D.nUnion3;
@@ -225,7 +233,8 @@
     },
     predice: {
       pregunta: 'El encargado anotó cada bolilla que salió de la tómbola: 14, 3, 9, 14, 20, 3, 6, 9. B es el conjunto de los números que salieron. ¿Cuánto vale n(B)?',
-      datos: [D_N],
+      // El dato no dice «distintos»: eso es justo lo que la predicción pregunta.
+      datos: ['n(B): cuántos elementos tiene el conjunto B.'],
       voz: 'Algunos números salieron más de una vez. ¿Cuentan dos veces?',
       opciones: [
         { id: 'c', texto: '5', correcta: true },
@@ -251,30 +260,31 @@
       ],
     },
     regla: {
-      texto: 'Un conjunto se escribe por extensión, con la lista de sus elementos, o por comprensión, con la propiedad que los reúne. x ∈ A dice que x es un elemento de A, y x ∉ A, que no lo es. El cardinal n(A) cuenta los elementos distintos de A.',
+      texto: 'Un conjunto se escribe por extensión, con la lista de sus elementos, o por comprensión, con la propiedad que los reúne: «/» se lee «tal que» y ℕ son los naturales 0, 1, 2, … x ∈ A dice que x es un elemento de A, y x ∉ A, que no lo es. El cardinal n(A) cuenta los elementos distintos de A.',
       ecuacion: [...formula('A = {x ∈ ℕ / 2 < x ≤ 5} = {3; 4; 5}'), SEP, ...formula('n(A) = 3')],
       condicion: 'cada elemento cuenta una vez y el orden no importa. Si ningún elemento cumple la propiedad, el conjunto es vacío: ∅, con n(∅) = 0.',
       voz: 'Primero: ¿qué elementos distintos tiene?',
       dibujo: feria({ escena: 'tombola', titulo: 'A = {x ∈ ℕ / 2 < x ≤ 5}', columnas: 8, bolillas: rango(1, 8).map(x => Object.assign({ t: String(x) }, x > 2 && x <= 5 ? { color: 'o' } : { tenue: true })), nota: ['n(A) = 3'] }),
     },
-    // En el mundo (docs/teoria.md, 4k): oyentes mensuales frente a reproducciones. Fuente: Spotify for Artists, «Monthly
-    // listeners» (ayuda para artistas): personas distintas que escucharon en un período de 28 días. Por verificar a mano.
+    // En el mundo (docs/teoria.md, 4k): vistas frente a visitantes únicos. Fuente leída (23 dic): GitHub Docs, «Viewing
+    // traffic to a repository» (repositorio github/docs): el tráfico muestra los visitantes de los últimos 14 días, y el
+    // contenido se ordena por «views» y «unique visitors». Qué cuenta cada número es el sentido corriente de esos nombres.
     mundo: {
-      hecho: 'Oyentes que se cuentan una sola vez',
+      hecho: 'Visitantes que se cuentan una sola vez',
       parrafos: [
-        'En Spotify, cada artista ve dos números que parecen iguales pero miden cosas distintas. Las reproducciones suman uno cada vez que alguien escucha una de sus canciones.',
-        'Los oyentes mensuales cuentan a las personas distintas que lo escucharon durante los últimos 28 días. Una persona que escucha la misma canción diez veces suma diez reproducciones, pero un solo oyente.',
+        'GitHub es un sitio donde se guardan proyectos de programación. A quien administra un proyecto le enseña las visitas de los últimos 14 días con dos números que miden cosas distintas: las vistas y los visitantes únicos.',
+        'Las vistas suman uno cada vez que alguien abre una página del proyecto. Los visitantes únicos cuentan personas: quien abre la página diez veces suma diez vistas, pero es un solo visitante.',
       ],
       pregunta: {
-        texto: 'Esta semana, Ana escuchó una canción 4 veces, Beto 2 veces y Ceci 1 vez. ¿Cuántos oyentes suma la canción con ellos?',
+        texto: 'En 14 días, Ana abrió la página de un proyecto 4 veces, Beto 2 veces y Ceci 1 vez. ¿Cuántos visitantes únicos suma el proyecto con ellos?',
         opciones: [
-          { id: 'c', texto: '3 oyentes', correcta: true },
-          { id: 'rep', texto: '7 oyentes', error: 'CJ-04', siFuera: 'Bien sumar lo que escuchó cada uno. Pero eso cuenta reproducciones: 4 + 2 + 1 = 7. Cada persona es un solo oyente.' },
-          { id: 'una', texto: '1 oyente', error: 'CJX-SOLO-UNA', siFuera: 'Es cierto que solo Ceci la escuchó una vez. Pero Ana y Beto también la escucharon: los tres son oyentes.' },
+          { id: 'c', texto: '3 visitantes', correcta: true },
+          { id: 'rep', texto: '7 visitantes', error: 'CJ-04', siFuera: 'Bien sumar lo que abrió cada uno. Pero eso cuenta vistas: 4 + 2 + 1 = 7. Cada persona es un solo visitante.' },
+          { id: 'una', texto: '1 visitante', error: 'CJX-SOLO-UNA', siFuera: 'Es cierto que solo Ceci la abrió una vez. Pero Ana y Beto también la abrieron: los tres son visitantes.' },
         ],
-        porque: 'Los oyentes son los elementos de un conjunto: cada persona cuenta una vez, aunque escuche muchas veces. Las reproducciones cuentan cada escucha.',
+        porque: 'Los visitantes únicos son los elementos de un conjunto: cada persona cuenta una vez, aunque entre muchas veces. Las vistas cuentan cada entrada.',
       },
-      fuente: 'Spotify for Artists, «Monthly listeners» (centro de ayuda para artistas).',
+      fuente: 'GitHub Docs, «Viewing traffic to a repository» (repositorio github/docs).',
     },
     ejemplos: null,
     resuelve: resuelveDe('pertenencia', FE),
@@ -288,7 +298,7 @@
     const ext = (lo, hi) => rango(lo, hi);
     const sq = (a, b, c) => orden(rango(-a, b).map(x => x * x + c));
     const tri = rango(1, 4).map(x => 3 * x - 1);
-    comprobar('ejemplos de la idea 1', [[llaves(ext(4, 7)), '{4; 5; 6; 7}'], [new Set('BANANA').size, 3], [llaves(sq(2, 2, 0)), '{0; 1; 4}'], [llaves(tri), '{2; 5; 8; 11}'],
+    comprobar('ejemplos de la idea 1', [[llaves(ext(4, 7)), '{4; 5; 6; 7}'], [new Set('MININO').size, 4], [llaves(sq(2, 2, 0)), '{0; 1; 4}'], [llaves(tri), '{2; 5; 8; 11}'],
       [tri.reduce((t, x) => t + x, 0), 26], [sq(3, 2, 1).length, 4], [rango(-3, 2).length, 6], [sq(3, 2, 1).reduce((t, x) => t + x, 0), 18], [rango(5, 11).length, 7], [(10 + 4) / 2 * ((10 - 4) / 2), 21]]);
     pertenencia.ejemplos = [
       ejemplo({ nivel: 1, titulo: 'De la propiedad a la lista',
@@ -302,10 +312,11 @@
         solucion: [{ texto: 'El 5 no está escrito entre los elementos de A; el 8, sí.' }],
         respuesta: [F('5 ∉ A'), ' y ', F('8 ∈ A')] }),
       ejemplo({ nivel: 1, titulo: 'Las letras de una palabra',
-        enunciado: 'A es el conjunto de las letras de la palabra BANANA. ¿Cuánto vale n(A)?',
-        datos: [D_N],
-        solucion: [{ texto: 'La palabra tiene seis letras escritas, pero solo tres distintas: cada repetida se cuenta una vez.', ecuacion: [A, ' = {B; A; N}', SEP, ...n(A), ' = ', F('3')] }],
-        respuesta: [...n(A), ' = ', F('3')] }),
+        enunciado: 'A es el conjunto de las letras de la palabra MININO. ¿Cuánto vale n(A)?',
+        // El dato no dice «distintos»: es lo que la tarjeta pregunta.
+        datos: ['n(A): cuántos elementos tiene el conjunto A.'],
+        solucion: [{ texto: 'La palabra tiene seis letras escritas, pero solo cuatro distintas: cada repetida se cuenta una vez.', ecuacion: [A, ' = {M; I; N; O}', SEP, ...n(A), ' = ', F('4')] }],
+        respuesta: [...n(A), ' = ', F('4')] }),
       ejemplo({ nivel: 1, titulo: 'Un conjunto sin elementos',
         enunciado: 'Sea B = {x ∈ ℕ / x + 4 = 1}. ¿Cuántos elementos tiene B?',
         datos: [D_TAL, D_NAT],
@@ -363,7 +374,7 @@
       ejemplo({ nivel: 3, titulo: 'Dos cardinales iguales', pos: 0, correcta: '9',
         enunciado: 'Sean A = {x ∈ ℕ / 5 ≤ x < 12} y B = {x ∈ ℕ / 2 < x ≤ k}. Si n(A) = n(B), ¿cuánto vale k?',
         datos: [D_TAL, D_NAT, D_N],
-        solucion: [{ texto: 'A = {5; 6; …; 11}: n(A) = 7. B = {3; 4; …; k} tiene k − 2 elementos.', ecuacion: ['k − 2 = 7', SEP, 'k = ', F('9')] }],
+        solucion: [{ texto: 'A = {5; 6; …; 11}: n(A) = 7. B = {3; 4; …; k}. Del 1 al k hay k números; B no tiene al 1 ni al 2, así que tiene k − 2 elementos.', ecuacion: ['k − 2 = 7', SEP, 'k = ', F('9')] }],
         otras: [['10', 'cuenta el 12 en A, que no entra: n(A) = 8.'], ['8', 'cuenta el 2 en B, que no entra: k − 1 = 7.'], ['7', 'iguala k a n(A).'], ['12', 'copia el extremo de A.']] }),
       ejemplo({ nivel: 3, titulo: 'Dos unitarios', pos: 1, correcta: '21',
         enunciado: 'Los conjuntos A = {a + b; 10} y B = {a − b; 4} son unitarios. ¿Cuánto vale a · b?',
@@ -380,8 +391,9 @@
   // Cambia: cuántas frutas hay (1 a 3) y la lonchera que se mira. · Permanece: cada lonchera lleva frutas del frutero, o
   // ninguna. · Progresa: cuántas loncheras distintas hay. · Se reserva: el frutero con cinco frutas (Predice). · Debe
   // verse: cada fruta nueva duplica las loncheras.
-  const FRUTAS = ['N', 'P', 'M', 'D', 'R'];
-  const NOMBRE = { N: 'naranja', P: 'plátano', M: 'manzana', D: 'mandarina', R: 'pera' };
+  // Iniciales que se adivinan y que no chocan con ninguna letra de la unidad (la P es de P(A)).
+  const FRUTAS = ['N', 'M', 'F', 'K', 'T'];
+  const NOMBRE = { N: 'naranja', M: 'manzana', F: 'fresa', K: 'kiwi', T: 'tuna' };
   const subconjDe = xs => Array.from({ length: 2 ** xs.length }, (_, m) => xs.filter((_, i) => m & (1 << i)));
   const loncherasJ = v => subconjDe(FRUTAS.slice(0, v.k));
   comprobar('juego de la idea 2', [[subconjDe(FRUTAS.slice(0, 3)).length, 8], [subconjDe(FRUTAS).length, 32], [2 ** 5 - 1, 31]]);
@@ -395,10 +407,10 @@
     actividad: 'Armar las loncheras posibles con las frutas del quiosco y contarlas.',
     lee: {
       tarjetas: [
-        { titulo: 'El quiosco de la feria', texto: 'El quiosco arma loncheras con las frutas de su frutero. Cada lonchera lleva algunas de esas frutas, todas o ninguna, y nunca una fruta que no esté en el frutero.',
-          pieza: FE, dibujo: feria({ escena: 'loncheras', frutas: [{ t: 'N', color: 'o' }, { t: 'P', color: 'o' }], loncheras: [{ frutas: ['N'] }, { frutas: ['N', 'P'] }] }) },
+        { titulo: 'El quiosco de la feria', texto: 'El quiosco arma loncheras con las frutas de su frutero. Cada lonchera lleva algunas de esas frutas, todas o ninguna, y nunca una fruta que no esté en el frutero. En el dibujo, N es la naranja y M, la manzana.',
+          pieza: FE, dibujo: feria({ escena: 'loncheras', frutas: [{ t: 'N', color: 'o' }, { t: 'M', color: 'o' }], loncheras: [{ frutas: ['N'] }, { frutas: ['N', 'M'] }] }) },
         { titulo: 'Un conjunto dentro de otro', texto: 'Si A es el conjunto de las frutas del frutero, cada lonchera es otro conjunto, y todos sus elementos están en A. Eso se escribe con ⊂: la lonchera está incluida en A.',
-          ecuacion: ['{N} ⊂ ', A, SEP, '{N; P} ⊂ ', A] },
+          ecuacion: ['{N} ⊂ ', A, SEP, '{N; M} ⊂ ', A] },
         { titulo: 'Qué mirar al jugar', texto: 'Cambia cuántas frutas hay en el frutero y recorre las loncheras. Fíjate en cuántas loncheras distintas aparecen cada vez que agregas una fruta.' },
       ],
     },
@@ -407,7 +419,7 @@
       consigna: 'Elige cuántas frutas hay en el frutero A. Abajo están todas las loncheras distintas; recórrelas y mira cuál está incluida en A.',
       mision: {
         texto: 'Con tres frutas, elige la lonchera que no lleva ninguna fruta.',
-        logrado: v => v.k === 3 && v.i === 0,
+        logrado: v => v.k === 3 && v.i === 1,
         bien: ['La lonchera vacía también es una lonchera: ∅ ⊂ A.'],
         pista: 'Con tres frutas, lleva el selector al comienzo.',
       },
@@ -415,19 +427,21 @@
       leyenda: [
         { s: A, t: 'las frutas del frutero' },
         { s: 'lonchera', t: 'un subconjunto de A' },
+        { s: 'N, M, F', t: 'naranja, manzana y fresa' },
       ],
       controles: [
         { id: 'k', etiqueta: 'Frutas', color: 'c-o', min: 1, max: 3, paso: 1, inicio: 2, decimales: 0 },
-        { id: 'i', etiqueta: 'Lonchera', min: 0, max: 7, paso: 1, inicio: 3, decimales: 0 },
+        // La lonchera se numera desde 1: «Lonchera 4» es la cuarta del dibujo.
+        { id: 'i', etiqueta: 'Lonchera número', min: 1, max: 8, paso: 1, inicio: 4, decimales: 0 },
       ],
-      dibujo: v => { const ls = loncherasJ(v), i = Math.min(v.i, ls.length - 1);
+      dibujo: v => { const ls = loncherasJ(v), i = Math.max(1, Math.min(v.i, ls.length)) - 1;
         return feria({ escena: 'loncheras', filasMin: 2, frutas: FRUTAS.slice(0, v.k).map(t => ({ t, color: 'o' })), loncheras: ls.map((f, k) => Object.assign({ frutas: f }, k === i ? { marco: true } : {})) }); },
-      lectura: v => { const ls = loncherasJ(v), i = Math.min(v.i, ls.length - 1);
-        return [ls[i].length ? `{${ls[i].join('; ')}}` : '∅', ' ⊂ ', A, `   ·   ${ls.length} loncheras con ${pl(v.k, 'fruta', 'frutas')}`]; },
+      lectura: v => { const ls = loncherasJ(v), i = Math.max(1, Math.min(v.i, ls.length)) - 1;
+        return [ls[i].length ? `{${ls[i].join('; ')}}` : '∅', ' ⊂ ', A, `   y con ${pl(v.k, 'fruta', 'frutas')} hay ${ls.length} loncheras`]; },
       minimo: 3,
     },
     predice: {
-      pregunta: 'El quiosco recibe dos frutas más: ahora hay cinco, naranja, plátano, manzana, mandarina y pera. Cada lonchera lleva algunas de ellas, o ninguna. ¿Cuántas loncheras distintas se pueden armar?',
+      pregunta: 'El quiosco recibe dos frutas más: ahora hay cinco, naranja, manzana, fresa, kiwi y tuna (N, M, F, K y T). Cada lonchera lleva algunas de ellas, o ninguna. ¿Cuántas loncheras distintas se pueden armar?',
       datos: ['Dos loncheras son distintas si no llevan las mismas frutas.'],
       voz: 'Con tres frutas viste cuántas había. ¿Y con cinco?',
       opciones: [
@@ -436,21 +450,21 @@
         { id: 'cuad', texto: '25', error: 'CJX-CUADRADO', siFuera: 'Bien usar las cinco frutas. Pero son cinco veces el 2 multiplicado, no 5 por 5: así sale 25.' },
         { id: 'vacia', texto: '31', error: 'CJ-06', siFuera: 'Bien la cuenta de las loncheras con fruta. Pero la lonchera vacía también es una de las posibles: sin ella, así sale 31.' },
       ],
-      dibujo: feria({ escena: 'loncheras', frutas: FRUTAS.map(t => ({ t, color: 'o' })), loncheras: [{ frutas: [], rotulo: '?' }, { frutas: ['N', 'M'], rotulo: '?' }, { frutas: ['P', 'D', 'R'], rotulo: '?' }, { frutas: FRUTAS, rotulo: '?' }] }),
-      revelar: feria({ escena: 'loncheras', frutas: FRUTAS.map(t => ({ t, color: 'o' })), loncheras: [{ frutas: [] }, { frutas: ['N', 'M'] }, { frutas: ['P', 'D', 'R'] }, { frutas: FRUTAS }], nota: [{ t: '2 · 2 · 2 · 2 · 2 = 32 loncheras', color: 'f' }] }),
+      dibujo: feria({ escena: 'loncheras', frutas: FRUTAS.map(t => ({ t, color: 'o' })), loncheras: [{ frutas: [] }, { frutas: ['N', 'M'] }, { frutas: ['F', 'K', 'T'] }, { frutas: FRUTAS }], nota: ['cuatro de las loncheras posibles'] }),
+      revelar: feria({ escena: 'loncheras', frutas: FRUTAS.map(t => ({ t, color: 'o' })), loncheras: [{ frutas: [] }, { frutas: ['N', 'M'] }, { frutas: ['F', 'K', 'T'] }, { frutas: FRUTAS }], nota: [{ t: '2 · 2 · 2 · 2 · 2 = 32 loncheras', color: 'f' }] }),
       coincide: 'Coincide: cada fruta duplica las loncheras, cinco veces.',
       noCoincide: 'Revisemos: con una fruta más, ¿cuántas loncheras nuevas aparecen?',
     },
     mira: {
       pieza: FE,
-      datos: { escena: 'loncheras', frutas: [{ t: 'N', color: 'o' }, { t: 'P', color: 'o', desde: 1 }, { t: 'M', color: 'o', desde: 2 }],
-        loncheras: subconjDe(['N', 'P', 'M']).map(f => ({ frutas: f, desde: f.includes('M') ? 2 : f.includes('P') ? 1 : 0, marco: f.includes('M') ? true : undefined })),
+      datos: { escena: 'loncheras', frutas: [{ t: 'N', color: 'o' }, { t: 'M', color: 'o', desde: 1 }, { t: 'F', color: 'o', desde: 2 }],
+        loncheras: subconjDe(['N', 'M', 'F']).map(f => ({ frutas: f, desde: f.includes('F') ? 2 : f.includes('M') ? 1 : 0, marco: f.includes('F') ? true : undefined })),
         nota: [{ t: '2 · 2 · 2 = 8', desde: 2 }, { t: 'n[P(A)] = 32', color: 'f', desde: 3 }], notas: 2 },
       voz: 'Cada fruta nueva entra o no entra en cada lonchera de antes.',
       pasos: [
-        { estado: { corte: 0 }, texto: 'Con una fruta hay dos loncheras: la vacía y la que la lleva.', ecuacion: ['2'] },
-        { estado: { corte: 1 }, texto: 'Llega el plátano. Cada lonchera de antes sale dos veces: una sin plátano y otra con plátano.', ecuacion: ['2 · 2 = 4'] },
-        { estado: { corte: 2 }, texto: 'Llega la manzana y vuelve a pasar: las de borde grueso son las cuatro de antes, ahora con manzana.', ecuacion: ['2 · 2 · 2 = 8'] },
+        { estado: { corte: 0 }, texto: 'Con una fruta hay dos loncheras: la vacía y la que la lleva.', ecuacion: ['1 fruta: 2 loncheras'] },
+        { estado: { corte: 1 }, texto: 'Llega la manzana. Cada lonchera de antes sale dos veces: una sin manzana y otra con manzana.', ecuacion: ['2 · 2 = 4'] },
+        { estado: { corte: 2 }, texto: 'Llega la fresa y vuelve a pasar: las de borde grueso son las cuatro de antes, ahora con fresa.', ecuacion: ['2 · 2 · 2 = 8'] },
         { estado: { corte: 3 }, texto: 'Con cinco frutas, el 2 se multiplica cinco veces.', ecuacion: [{ sup: ['2', '5'] }, ' = ', F('32')] },
         { estado: { corte: 3 }, texto: 'Cada lonchera es un subconjunto de A. Todas juntas forman el conjunto potencia de A, que se escribe P(A).', ecuacion: ['n[P(', A, ')] = ', { sup: ['2', 'n(A)'] }] },
       ],
@@ -460,7 +474,7 @@
       ecuacion: ['n[P(', A, ')] = ', { sup: ['2', 'n(A)'] }],
       condicion: 'los elementos de A son distintos. Los subconjuntos propios son todos menos el mismo A: hay uno menos.',
       voz: 'Cada elemento entra o no entra: dos opciones por elemento.',
-      dibujo: feria({ escena: 'loncheras', frutas: [{ t: 'N', color: 'o' }, { t: 'P', color: 'o' }], loncheras: subconjDe(['N', 'P']).map(f => ({ frutas: f })), nota: ['n[P(A)] = 2 · 2 = 4'] }),
+      dibujo: feria({ escena: 'loncheras', frutas: [{ t: 'N', color: 'o' }, { t: 'M', color: 'o' }], loncheras: subconjDe(['N', 'M']).map(f => ({ frutas: f })), nota: ['n[P(A)] = 2 · 2 = 4'] }),
     },
     // En el mundo: los controles de portón con interruptores. Fuente: S. Kamkar, «OpenSesame» (2015): los controles de
     // código fijo usan de 8 a 12 interruptores, y con 12 hay 4096 códigos, que un aparato prueba en segundos.
@@ -532,7 +546,7 @@
       ejemplo({ nivel: 2, titulo: 'Al revés',
         enunciado: 'Un conjunto tiene 64 subconjuntos. ¿Cuántos elementos tiene?',
         datos: [D_NPOT],
-        solucion: [{ texto: 'Se busca cuántas veces se multiplica el 2 para llegar a 64.', ecuacion: ['2 · 2 · 2 · 2 · 2 · 2 = 64', SEP, 'n = ', F('6')] }],
+        solucion: [{ texto: 'Se busca cuántas veces se multiplica el 2 para llegar a 64.', ecuacion: ['2 · 2 · 2 · 2 · 2 · 2 = 64', SEP, ...n(A), ' = ', F('6')] }],
         respuesta: [F('6'), ' elementos'] }),
       ejemplo({ nivel: 2, titulo: 'Con un elemento fijo',
         enunciado: 'Sea A = {p; q; r; s}. ¿Cuántos subconjuntos de A tienen a p?',
@@ -563,8 +577,8 @@
       ejemplo({ nivel: 3, titulo: 'La potencia de la potencia', pos: 1, correcta: '16',
         enunciado: 'Sea A = {5; 8}. ¿Cuántos elementos tiene P(P(A))?',
         datos: [D_POT, D_NPOT],
-        solucion: [{ texto: 'A tiene dos elementos, así que P(A) tiene 2² = 4. P(P(A)) reúne los subconjuntos de esos cuatro.', ecuacion: [{ sup: ['2', '4'] }, ' = ', F('16')] }],
-        otras: [['4', 'se queda en P(A).'], ['8', 'multiplica 4 por 2.'], ['32', 'usa 2 elevado a 5.'], ['6', 'suma 2 + 4.']] }),
+        solucion: [{ texto: 'P(A) = {∅; {5}; {8}; {5; 8}} tiene 2 · 2 = 4 elementos. P(P(A)) reúne los subconjuntos de un conjunto de cuatro elementos.', ecuacion: [{ sup: ['2', '4'] }, ' = ', F('16')] }],
+        otras: [['4', 'se queda en P(A).'], ['8', 'multiplica 4 por 2.'], ['32', 'cuenta cinco elementos en P(A) y calcula 2 elevado a 5.'], ['6', 'suma 2 + 4.']] }),
       ejemplo({ nivel: 3, titulo: 'Dos elementos más', pos: 2, correcta: '6',
         enunciado: 'A tiene dos elementos más que B, y n[P(A)] + n[P(B)] = 80. ¿Cuántos elementos tiene A?',
         datos: [D_NPOT],
@@ -603,7 +617,7 @@
     lee: {
       tarjetas: [
         { titulo: 'Dos premios en la tómbola', texto: 'Ahora la tómbola tiene 9 bolillas. Hay dos premios: el de las bolillas pares, que forman el conjunto A, y el de los múltiplos de 3, que forman B. Cada bolilla lleva la marca de los premios que gana.',
-          pieza: FE, dibujo: feria({ escena: 'tombola', titulo: 'U = {1; 2; …; 9}', columnas: 9, bolillas: UT.map(x => ({ t: String(x), marcas: marcasT(x) })) }) },
+          pieza: FE, dibujo: feria({ escena: 'tombola', titulo: 'U = {1; 2; …; 9}', columnas: 9, bolillas: UT.map(x => ({ t: String(x), marcas: marcasT(x) })), nota: ['cuadrado: par · círculo: múltiplo de 3'] }) },
         { titulo: 'El diagrama de Venn', texto: 'Un diagrama de Venn pone cada conjunto en un aro dentro del rectángulo U. Las bolillas que ganan los dos premios van donde los aros se cruzan, y las que no ganan ninguno quedan afuera de los dos.',
           pieza: VE, dibujo: venn(ZT) },
         { titulo: 'Qué mirar al jugar', texto: 'Elige una operación entre A y B. La zona que toma se pinta de violeta, y la lectura escribe los elementos que deja, entre llaves.' },
@@ -634,14 +648,15 @@
     predice: {
       pregunta: 'Un nuevo premio es para cada bolilla que sea par o que sea múltiplo de 3. Con las bolillas del 1 al 9, ¿cuántas bolillas ganan ese premio?',
       datos: ['Bolillas pares: 2, 4, 6 y 8.', 'Múltiplos de 3: 3, 6 y 9.'],
-      voz: 'El 6 es par y también múltiplo de 3. ¿Gana?',
+      voz: 'Una bolilla puede cumplir las dos cosas. ¿Cómo se cuenta?',
       opciones: [
         { id: 'c', texto: '6', correcta: true },
         { id: 'suma', texto: '7', error: 'CJ-09', siFuera: 'Bien juntar las dos listas. Pero el 6 está en las dos y quedó contado dos veces: sumando 4 + 3, así sale 7.' },
         { id: 'inter', texto: '1', error: 'CJ-16', siFuera: 'Bien mirar la bolilla que cumple las dos cosas. Pero «o» no pide las dos: basta una. Con las dos, solo el 6: así sale 1.' },
         { id: 'excl', texto: '5', error: 'CJ-07', siFuera: 'Bien juntar las pares y los múltiplos de 3. Pero «o» también incluye a la que es las dos cosas: sin el 6, así sale 5.' },
       ],
-      dibujo: feria({ escena: 'tombola', titulo: '¿Par o múltiplo de 3?', columnas: 9, bolillas: UT.map(x => ({ t: String(x), marcas: marcasT(x) })) }),
+      // Sin las marcas de cada premio: con ellas bastaba contar bolillas marcadas (lector en frío 2).
+      dibujo: feria({ escena: 'tombola', titulo: '¿Par o múltiplo de 3?', columnas: 9, bolillas: UT.map(x => ({ t: String(x) })) }),
       revelar: venn(ZT, { estado: { resalta: ['A', 'AB', 'B'] }, datos: { universo: 'U: 6 bolillas con premio' } }),
       coincide: 'Coincide: la unión toma las tres zonas de los aros, y el 6 cuenta una vez.',
       noCoincide: 'Revisemos: ¿el 6 gana el premio? ¿Cuántas veces se cuenta?',
@@ -661,28 +676,29 @@
     regla: {
       texto: 'Unión, A ∪ B: lo que está en A o en B, también en los dos. Intersección, A ∩ B: lo que está en los dos. Diferencia, A − B: lo de A que no está en B. Complemento, A′: lo de U que no está en A.',
       ecuacion: [A, ' ∪ ', B, ' = (', A, ' − ', B, ') ∪ (', A, ' ∩ ', B, ') ∪ (', B, ' − ', A, ')'],
-      condicion: 'en matemática, «o» incluye a los que cumplen las dos cosas. Lo que está en uno solo de los dos conjuntos es la diferencia simétrica: A Δ B.',
+      condicion: 'A y B están en el mismo universo U. En matemática, «o» incluye a los que cumplen las dos cosas; lo que está en uno solo de los dos conjuntos se llama diferencia simétrica y se escribe A Δ B.',
       voz: 'Ubica primero la zona en el diagrama.',
       dibujo: venn({ A: 'A − B', AB: 'A ∩ B', B: 'B − A', '': '(A ∪ B)′' }),
     },
-    // En el mundo: los grupos sanguíneos ABO. Fuente: L. Dean, Blood Groups and Red Cell Antigens, NCBI (2005), cap. 5:
-    // el grupo depende de dos antígenos, A y B; AB tiene los dos y O ninguno.
+    // En el mundo: de dónde sale el diagrama. Fuentes leídas (23 dic): O'Connor y Robertson, «John Venn», MacTutor
+    // (matemático y lógico inglés, conocido por los diagramas que muestran uniones e intersecciones; Symbolic Logic, 1881);
+    // Stanford Encyclopedia of Philosophy, «Diagrams» (Venn sombrea las zonas que quiere declarar vacías).
     mundo: {
-      hecho: 'Los grupos de sangre son zonas de un diagrama',
+      hecho: 'El diagrama tiene apellido',
       parrafos: [
-        'Los glóbulos rojos de cada persona pueden llevar en su superficie una marca llamada antígeno A, otra llamada antígeno B, las dos o ninguna, y de esas marcas depende su grupo sanguíneo.',
-        'Quien tiene solo la marca A es del grupo A, y quien tiene solo la B es del grupo B. Quien tiene las dos es del grupo AB, y quien no tiene ninguna es del grupo O.',
+        'Los aros de esta idea se llaman diagramas de Venn por John Venn, un matemático y lógico inglés. Venn publicó su libro Symbolic Logic en 1881, y hoy se lo recuerda sobre todo por esa manera de dibujar los conjuntos con sus uniones e intersecciones.',
+        'En sus diagramas, los aros siempre se cruzan, aunque alguna zona no tenga elementos. Para decir que una zona estaba vacía, Venn no la borraba: la sombreaba. Es al revés que en el juego de esta idea, donde la zona pintada de violeta era la que tenía el resultado.',
       ],
       pregunta: {
-        texto: 'Si A es el conjunto de personas con el antígeno A y B el de las que tienen el antígeno B, ¿qué conjunto forman las personas del grupo O?',
+        texto: 'En un diagrama de Venn de A y B se sombrea, por vacía, la zona de A que queda fuera de B. ¿Qué conjunto quedó sin elementos?',
         opciones: [
-          { id: 'c', texto: '(A ∪ B)′, el complemento de la unión', correcta: true },
-          { id: 'int', texto: 'A ∩ B, la intersección', error: 'CJ-16', siFuera: 'Bien usar los dos conjuntos. Pero A ∩ B son los que tienen las dos marcas: ese es el grupo AB.' },
-          { id: 'vac', texto: '∅, el conjunto vacío', error: 'CJ-08', siFuera: 'Bien ver que no tienen ninguna marca. Pero sí existen personas así: su conjunto no está vacío, está fuera de los dos aros.' },
+          { id: 'c', texto: 'A − B, la diferencia', correcta: true },
+          { id: 'int', texto: 'A ∩ B, la intersección', error: 'CJ-16', siFuera: 'Bien mirar dentro del aro A. Pero A ∩ B es la zona del medio, dentro de los dos aros: la sombreada está fuera de B.' },
+          { id: 'vac', texto: 'A, el conjunto completo', error: 'CJ-08', siFuera: 'Bien ver que la zona es de A. Pero solo se sombreó la parte de A que está fuera de B: la del medio puede tener elementos.' },
         ],
-        porque: 'El grupo O no tiene ninguna de las dos marcas: está en U, pero fuera de A y fuera de B. Esa zona es el complemento de A ∪ B.',
+        porque: 'La zona de A que está fuera de B reúne los elementos de A que no están en B: es A − B. Si está vacía, todo A queda dentro de B.',
       },
-      fuente: 'L. Dean, Blood Groups and Red Cell Antigens, NCBI (2005), capítulo 5: «The ABO blood group».',
+      fuente: 'O’Connor y Robertson, «John Venn», MacTutor; Stanford Encyclopedia of Philosophy, «Diagrams».',
     },
     ejemplos: null,
     resuelve: resuelveDe('operaciones', VE),
@@ -711,7 +727,7 @@
         solucion: [{ texto: 'Se quedan los elementos que están en A y también en B: el 4 y el 6.' }],
         respuesta: [A, ' ∩ ', B, ' = ', F('{4; 6}')] }),
       ejemplo({ nivel: 1, titulo: 'Una diferencia',
-        enunciado: 'Con los mismos A = {2; 4; 6; 8} y B = {4; 5; 6}, halla A − B.',
+        enunciado: 'Sean A = {2; 4; 6; 8} y B = {4; 5; 6}. Halla A − B.',
         datos: [D_DIF],
         solucion: [{ texto: 'De A se quitan los que también están en B, el 4 y el 6. El 5 no se toca: no es de A.' }],
         respuesta: [A, ' − ', B, ' = ', F('{2; 8}')] }),
@@ -737,7 +753,7 @@
         respuesta: ['(', A, ' ∪ ', B, ')′ = ', F('{5; 6; 7; 8}')] }),
       ejemplo({ nivel: 2, titulo: 'El orden de la resta',
         enunciado: 'Sean A = {a; b; c} y B = {b; c; d; e}. Halla B − A.',
-        datos: [D_DIF],
+        datos: ['B − A: los elementos de B que no están en A.'],
         solucion: [{ texto: 'B − A empieza por B: de B se quitan los que están en A, que son b y c.' }],
         respuesta: [B, ' − ', A, ' = ', F('{d; e}')] }),
       ejemplo({ nivel: 2, titulo: 'Con dos propiedades',
@@ -752,7 +768,7 @@
         respuesta: ['n(', A, ' ∪ ', B, ') = ', F('4')] }),
       ejemplo({ nivel: 3, titulo: 'Uno dentro del otro', pos: 4, correcta: 'el conjunto B',
         enunciado: 'Los conjuntos A y B cumplen A ⊂ B. ¿A qué es igual A ∪ B?',
-        datos: [D_SUB, D_UNI],
+        datos: ['A ⊂ B: todo elemento de A también es elemento de B.', D_UNI],
         solucion: [{ texto: 'Todo elemento de A ya está en B: juntar A con B no agrega nada a B.' }],
         respuesta: [F('el conjunto B')],
         otras: [['el conjunto A', 'es lo que da A ∩ B cuando A ⊂ B.'], ['∅', 'solo pasaría si los dos fueran vacíos.'], ['U', 'supone que B es todo el universo.'], ['B − A', 'quita lo de A, y la unión no quita nada.']] }),
@@ -799,7 +815,7 @@
     lee: {
       tarjetas: [
         { titulo: 'El aula y sus deportes', texto: 'En el aula se preguntó quién juega fútbol y quién juega vóley. Algunos alumnos juegan los dos deportes. Cada uno tiene su credencial con la marca de los deportes que juega.',
-          pieza: FE, dibujo: feria({ escena: 'credenciales', alumnos: [['Ana', 1, 0], ['Beto', 1, 1], ['Ceci', 0, 1], ['Dani', 1, 0], ['Eva', 1, 1], ['Félix', 0, 1], ['Gaby', 1, 0], ['Hugo', 0, 0]].map(([t, a, b]) => ({ t, grupos: { o: !!a, i: !!b } })) }) },
+          pieza: FE, dibujo: feria({ escena: 'credenciales', alumnos: [['Ana', 1, 0], ['Beto', 1, 1], ['Ceci', 0, 1], ['Dani', 1, 0], ['Eva', 1, 1], ['Félix', 0, 1], ['Gaby', 1, 0], ['Hugo', 0, 0]].map(([t, a, b]) => ({ t, grupos: { o: !!a, i: !!b } })), nota: ['cuadrado: fútbol · círculo: vóley', 'marca llena: lo juega'] }) },
         { titulo: 'Contar por regiones', texto: 'En el diagrama, A son los que juegan fútbol y B los que juegan vóley. Cada región tiene su número: los de solo fútbol, los de los dos y los de solo vóley. Cada alumno está en una sola región.',
           pieza: VE, dibujo: venn({ A: 'solo A', AB: 'los dos', B: 'solo B' }) },
         { titulo: 'Qué mirar al jugar', texto: 'Cambia cuántos juegan fútbol, cuántos vóley y cuántos los dos. Mira cómo cambia cada región y cuántos alumnos suman entre todas.' },
@@ -831,21 +847,21 @@
     predice: {
       pregunta: 'En un aula de 32 alumnos, 20 juegan fútbol y 17 juegan vóley. Todos juegan al menos uno de los dos deportes. ¿Cuántos juegan los dos?',
       datos: ['Cada alumno juega fútbol, vóley o los dos.'],
-      voz: '20 y 17 suman más que 32. ¿Por qué?',
+      voz: 'Antes de responder, compara los datos con el tamaño del aula.',
       opciones: [
         { id: 'c', texto: '5', correcta: true },
         { id: 'resta', texto: '3', error: 'CJX-RESTA', siFuera: 'Bien comparar los dos grupos. Pero restar 20 − 17 = 3 dice cuántos más juegan fútbol, no cuántos juegan los dos.' },
         { id: 'solo', texto: '12', error: 'CJX-SOLO-OTRO', siFuera: 'Bien quitar del aula a los de fútbol. Pero 32 − 20 = 12 son los que no juegan fútbol: juegan solo vóley.' },
         { id: 'soloA', texto: '15', error: 'CJX-SOLO-OTRO', siFuera: 'Bien quitar del aula a los de vóley. Pero 32 − 17 = 15 son los que juegan solo fútbol.' },
       ],
-      dibujo: venn({ A: '?', AB: '?', B: '?', '': '0' }, { datos: { universo: 'U: 32 alumnos' } }),
-      revelar: venn({ A: '15', AB: '5', B: '12', '': '0' }, { datos: { universo: 'U: 32 alumnos' }, estado: { resalta: ['AB'] } }),
+      dibujo: venn({ A: '?', AB: '?', B: '?', '': 'ninguno: 0' }, { datos: { universo: 'U: 32 alumnos' } }),
+      revelar: venn({ A: '15', AB: '5', B: '12', '': 'ninguno: 0' }, { datos: { universo: 'U: 32 alumnos' }, estado: { resalta: ['AB'] } }),
       coincide: 'Coincide: 20 + 17 = 37 pasa de 32 en 5, los que se contaron dos veces.',
       noCoincide: 'Revisemos: ¿cuántas veces se cuenta en 20 + 17 a quien juega los dos?',
     },
     mira: {
       pieza: VE,
-      datos: venn({ A: { t: '15', paso: 2 }, AB: { t: '5', paso: 1 }, B: { t: '12', paso: 2 }, '': '0' }, { datos: { universo: 'U: 32 alumnos' } }).datos,
+      datos: venn({ A: { t: '15', paso: 2 }, AB: { t: '5', paso: 1 }, B: { t: '12', paso: 2 }, '': 'ninguno: 0' }, { datos: { universo: 'U: 32 alumnos' } }).datos,
       voz: 'La zona del medio está en los dos aros.',
       pasos: [
         { estado: { paso: 0, resalta: ['A', 'AB', 'B'] }, texto: 'Al sumar los dos deportes, quien juega los dos se cuenta en los 20 y otra vez en los 17.', ecuacion: ['n(', A, ') + n(', B, ') = 20 + 17 = 37'] },
@@ -855,31 +871,32 @@
       ],
     },
     regla: {
-      texto: 'Para contar dos grupos sin repetir, se suman y se resta una vez a los que están en los dos. Un diagrama de Carroll pone las mismas regiones en una tabla: cada fila y cada columna suman su total.',
+      texto: 'Para contar dos grupos sin repetir, se suman y se resta una vez a los que están en los dos. Un diagrama de Carroll pone las mismas regiones en una tabla: cada fila y cada columna tienen su suma al final.',
       ecuacion: formula('n(A ∪ B) = n(A) + n(B) − n(A ∩ B)'),
-      condicion: 'n(A) y n(B) cuentan a todos los de cada grupo, también a los que están en los dos. Si alguien no está en ningún grupo, se suma aparte para llegar a n(U).',
+      condicion: 'n(A) y n(B) cuentan también a los que están en los dos; por eso los de solo A son n(A − B) = n(A) − n(A ∩ B). Quien no está en ningún grupo se suma aparte para llegar a n(U).',
       voz: 'Los de la zona del medio se cuentan una vez.',
-      dibujo: { pieza: TA, datos: { columnas: [{ t: '' }, { t: 'vóley', color: 'i' }, { t: 'no vóley' }, { t: 'total' }], cabeza: true,
-        filas: [[{ t: 'fútbol', color: 'o' }, '5', '15', '20'], ['no fútbol', '12', '0', '12'], ['total', '17', '15', '32']] }, estado: {} },
+      dibujo: { pieza: TA, datos: { columnas: [{ t: '' }, { t: 'vóley', color: 'i' }, { t: 'no vóley' }, { t: 'suma' }], cabeza: true,
+        filas: [[{ t: 'fútbol', color: 'o' }, '5', '15', '20'], ['no fútbol', '12', '0', '12'], ['suma', '17', '15', '32']] }, estado: {} },
     },
-    // En el mundo: las personas que usan cada día alguna aplicación de Meta. Fuente: Meta, informes trimestrales de
-    // resultados, «Family daily active people (DAP)»: más de 3000 millones de personas en 2024, contadas una vez.
+    // En el mundo: quién fue Carroll. Fuentes leídas (23 dic): O'Connor y Robertson, «Charles Dodgson», MacTutor (profesor
+    // de matemática, seudónimo Lewis Carroll, Alicia en 1865, The Game of Logic); Stanford Encyclopedia of Philosophy,
+    // «Diagrams» (diagramas cuadrados; el complemento de un conjunto es una región del dibujo y no el fondo).
     mundo: {
-      hecho: 'Personas que se cuentan una sola vez',
+      hecho: 'El diagrama del autor de Alicia',
       parrafos: [
-        'Meta informa cada trimestre cuántas personas usan al día al menos una de sus aplicaciones: Facebook, Instagram, WhatsApp o Messenger. En 2024 esa cifra pasó de 3000 millones de personas.',
-        'Una persona que usa tres de esas aplicaciones cuenta una sola vez en esa cifra. Por eso es menor que la suma de los usuarios de cada aplicación por separado.',
+        'Charles Dodgson fue profesor de matemática, pero se lo conoce por su seudónimo, Lewis Carroll, y por su libro Alicia en el país de las maravillas, de 1865. También escribió libros de lógica, como El juego de la lógica.',
+        'Sus diagramas son cuadrados partidos en casillas y, al contrario de los aros de Venn, en ellos lo que no pertenece a un conjunto tiene una casilla para sí, en vez de quedar como el fondo del dibujo.',
       ],
       pregunta: {
-        texto: 'En un pueblo, 900 personas usan WhatsApp, 400 usan Facebook y 300 usan las dos. ¿Cuántas usan al menos una de las dos?',
+        texto: 'En un diagrama de Carroll de 40 alumnos, la fila «fútbol» suma 22, la columna «vóley» suma 15 y la casilla «fútbol y vóley» tiene 7. ¿Cuántos hay en la casilla «no fútbol y no vóley»?',
         opciones: [
-          { id: 'c', texto: '1000', correcta: true },
-          { id: 'suma', texto: '1300', error: 'CJ-09', siFuera: 'Bien sumar las dos aplicaciones. Pero las 300 que usan las dos quedaron contadas dos veces: 900 + 400 = 1300.' },
-          { id: 'doble', texto: '700', error: 'CJ-07', siFuera: 'Bien quitar a las que usan las dos. Pero se restan una vez, no dos: también usan al menos una.' },
+          { id: 'c', texto: '10', correcta: true },
+          { id: 'suma', texto: '3', error: 'CJ-09', siFuera: 'Bien quitar a los de fútbol y a los de vóley. Pero los 7 que juegan los dos se quitaron dos veces: 40 − 22 − 15 = 3.' },
+          { id: 'fila', texto: '18', error: 'CJX-SOLO-OTRO', siFuera: 'Bien quitar a los de fútbol. Pero 40 − 22 = 18 son todos los de la fila «no fútbol», y 8 de ellos juegan vóley.' },
         ],
-        porque: 'Se suman los dos grupos y se resta una vez a quienes están en los dos: 900 + 400 − 300 = 1000.',
+        porque: 'La fila «no fútbol» suma 40 − 22 = 18. Su casilla «vóley» tiene 15 − 7 = 8, así que en la otra quedan 18 − 8 = 10.',
       },
-      fuente: 'Meta Platforms, informes trimestrales de resultados de 2024: «Family daily active people (DAP)».',
+      fuente: 'O’Connor y Robertson, «Charles Dodgson», MacTutor; Stanford Encyclopedia of Philosophy, «Diagrams».',
     },
     ejemplos: null,
     resuelve: resuelveDe('conteo', VE),
@@ -897,14 +914,14 @@
         solucion: [{ texto: 'Los 4 que hacen las dos cosas están en los 15 y en los 10: se restan una vez.', ecuacion: ['15 + 10 − 4 = ', F('21')] }],
         respuesta: [F('21'), ' socios'] }),
       ejemplo({ nivel: 1, titulo: 'Solo una cosa',
-        enunciado: 'En el mismo club, 15 socios nadan y 4 de ellos también corren. ¿Cuántos solo nadan?',
+        enunciado: 'En un club, 15 socios nadan y 4 de ellos también corren. ¿Cuántos solo nadan?',
         datos: ['n(A − B) = n(A) − n(A ∩ B)'],
         solucion: [{ texto: 'De los que nadan se quitan los que también corren.', ecuacion: ['15 − 4 = ', F('11')] }],
         respuesta: [F('11'), ' socios'] }),
       ejemplo({ nivel: 1, titulo: 'Los que no están',
-        enunciado: 'En un aula de 40 alumnos, 30 están en algún taller. ¿Cuántos no están en ninguno?',
-        datos: [D_NINGUNO],
-        solucion: [{ texto: 'Los que están en algún taller son la unión; el resto del aula queda afuera.', ecuacion: ['40 − 30 = ', F('10')] }],
+        enunciado: 'En un aula de 40 alumnos, 18 están solo en danza, 7 solo en teatro y 5 en los dos talleres. ¿Cuántos no están en ninguno?',
+        datos: ['Estar en algún taller: estar en uno o en varios.'],
+        solucion: [{ texto: 'Los que están en algún taller son las tres regiones de los aros: 18 + 7 + 5 = 30.' }, { texto: 'El resto del aula queda afuera de los dos aros.', ecuacion: ['40 − 30 = ', F('10')] }],
         respuesta: [F('10'), ' alumnos'] }),
       ejemplo({ nivel: 1, titulo: 'La zona del medio',
         enunciado: 'Se sabe que n(A ∪ B) = 25, n(A) = 18 y n(B) = 12. ¿Cuánto vale n(A ∩ B)?',
@@ -914,7 +931,7 @@
       ejemplo({ nivel: 1, titulo: 'Una casilla de la tabla',
         enunciado: 'En un grupo hay 12 varones, y 7 de ellos usan lentes. ¿Cuántos varones no usan lentes?',
         datos: [D_CARROLL],
-        solucion: [{ texto: 'La fila de los varones suma 12: con lentes y sin lentes.', ecuacion: ['12 − 7 = ', F('5')] }],
+        solucion: [{ texto: 'Los 12 varones se reparten en dos casillas: con lentes y sin lentes.', ecuacion: ['12 − 7 = ', F('5')] }],
         respuesta: [F('5'), ' varones'] }),
       ejemplo({ nivel: 2, titulo: 'Con los que no toman nada',
         enunciado: 'De 50 vecinos, 30 toman té, 25 toman café y 10 no toman ninguno de los dos. ¿Cuántos toman los dos?',
@@ -926,10 +943,12 @@
         datos: [D_NUNI],
         solucion: [{ texto: 'Los que leen las dos: 28 + 20 − 35 = 13.' }, { texto: 'Los demás leen solo una.', ecuacion: ['35 − 13 = ', F('22')] }],
         respuesta: [F('22'), ' estudiantes'] }),
-      ejemplo({ nivel: 2, titulo: 'Una tabla de cuatro casillas',
+      ejemplo({ nivel: 2, titulo: 'Dos datos cruzados',
         enunciado: 'De 40 alumnos, 22 son mujeres. 15 alumnos van en bicicleta, y 6 de ellos son mujeres. ¿Cuántos varones no van en bicicleta?',
-        datos: [D_CARROLL],
-        solucion: [{ texto: 'Varones: 40 − 22 = 18. Varones en bicicleta: 15 − 6 = 9.' }, { texto: 'La fila de los varones suma 18.', ecuacion: ['18 − 9 = ', F('9')] }],
+        // La tabla trae solo los datos del enunciado y marca la casilla pedida.
+        datos: [D_CARROLL], figura: { pieza: TA, datos: { columnas: [{ t: '' }, { t: 'bicicleta' }, { t: 'sin bicicleta' }, { t: 'suma' }], cabeza: true,
+          filas: [['mujeres', '6', '', '22'], ['varones', '', '?', ''], ['suma', '15', '', '40']] }, estado: {} },
+        solucion: [{ texto: 'Varones: 40 − 22 = 18. Varones en bicicleta: 15 − 6 = 9.' }, { texto: 'La fila de los varones suma 18: los 9 de bicicleta y los que se piden.', ecuacion: ['18 − 9 = ', F('9')] }],
         respuesta: [F('9'), ' varones'] }),
       ejemplo({ nivel: 2, titulo: 'Al menos una mascota',
         enunciado: 'De 60 familias, 15 no tienen ni perro ni gato. ¿Cuántas tienen al menos una de las dos mascotas?',
@@ -992,7 +1011,7 @@
     lee: {
       tarjetas: [
         { titulo: 'Tres talleres en la feria', texto: 'En la feria hay tres talleres: danza, ajedrez y teatro. Algunos alumnos se inscribieron en uno solo, otros en dos y unos pocos en los tres. Cada credencial lleva las marcas de sus talleres.',
-          pieza: FE, dibujo: feria({ escena: 'credenciales', alumnos: [['Ana', 1, 0, 0], ['Beto', 1, 1, 0], ['Ceci', 0, 1, 1], ['Dani', 1, 1, 1], ['Eva', 0, 0, 1], ['Félix', 1, 0, 1], ['Gaby', 0, 1, 0], ['Hugo', 1, 0, 0]].map(([t, a, b, c]) => ({ t, grupos: { o: !!a, i: !!b, h: !!c } })) }) },
+          pieza: FE, dibujo: feria({ escena: 'credenciales', alumnos: [['Ana', 1, 0, 0], ['Beto', 1, 1, 0], ['Ceci', 0, 1, 1], ['Dani', 1, 1, 1], ['Eva', 0, 0, 1], ['Félix', 1, 0, 1], ['Gaby', 0, 1, 0], ['Hugo', 1, 0, 0]].map(([t, a, b, c]) => ({ t, grupos: { o: !!a, i: !!b, h: !!c } })), nota: ['cuadrado: danza · círculo: ajedrez', 'triángulo: teatro', 'marca llena: está inscrito'] }) },
         { titulo: 'Ocho regiones', texto: 'Con tres aros, el diagrama tiene ocho regiones: tres de un solo taller, tres de dos talleres, el centro con los que están en los tres, y la zona de afuera. Cada alumno está en una sola región.',
           pieza: VE, dibujo: venn3({ A: 'solo A', B: 'solo B', C: 'solo C', ABC: 'los tres' }) },
         { titulo: 'Qué mirar al jugar', texto: 'Los totales de cada taller y de cada pareja de talleres no cambian. Mueve cuántos están en los tres y mira qué pasa con las demás regiones.' },
@@ -1000,9 +1019,9 @@
     },
     juega: {
       pieza: VE,
-      consigna: 'Danza tiene 15 inscritos, ajedrez 12 y teatro 10; las parejas, 6, 5 y 4. Mueve cuántos están en los tres talleres.',
+      consigna: 'Danza tiene 15, ajedrez 12 y teatro 10. Las parejas: A y B, 6; A y C, 5; B y C, 4. Mueve el centro.',
       mision: {
-        texto: 'Deja en cero a los que están solo en ajedrez y teatro.',
+        texto: 'Deja en cero a los de ajedrez y teatro que no están en danza.',
         logrado: v => desdeCentro(T3, v.x).bc === 0,
         bien: ['Los de ajedrez y teatro están todos también en danza: ese dato ya traía el centro.'],
         pista: 'El dato de ajedrez y teatro incluye a los del centro.',
@@ -1023,7 +1042,7 @@
     predice: {
       pregunta: 'En otra feria, 8 alumnos están en danza y ajedrez, 7 en danza y teatro, y 5 en ajedrez y teatro; cada dato incluye a los 3 que están en los tres. ¿Cuántos están en exactamente dos talleres?',
       datos: ['Exactamente dos: en dos talleres y no en el tercero.'],
-      voz: 'Los 3 del centro aparecen en los tres datos.',
+      voz: 'Ubica cada dato en el diagrama antes de sumar.',
       opciones: [
         { id: 'c', texto: '11', correcta: true },
         { id: 'suma', texto: '20', error: 'CJX-PARES-INCLUSIVOS', siFuera: 'Bien sumar las tres parejas. Pero cada dato trae a los 3 del centro: sumando 8 + 7 + 5, así sale 20.' },
@@ -1052,32 +1071,35 @@
       ecuacion: formula('n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A ∩ B) − n(A ∩ C) − n(B ∩ C) + n(A ∩ B ∩ C)'),
       condicion: 'los datos de cada taller y de cada pareja cuentan a todos los que están ahí, también a los del centro. Si se dan las regiones, solo se suman.',
       voz: 'Primero el centro; después las parejas; al final, cada taller.',
-      dibujo: venn3({ A: 'a', B: 'b', C: 'c', AB: 'x', AC: 'y', BC: 'z', ABC: 'w' }),
+      // El diagrama del Predice ya lleno desde el centro (8 − 3, 7 − 3 y 5 − 3). Sin letras nuevas en las regiones, y sin
+      // las restas escritas: «7 − 3» no cabe en su región y pisaba los aros.
+      dibujo: venn3({ AB: '5', AC: '4', BC: '2', ABC: '3' }),
     },
-    // En el mundo: la mezcla de luces de colores. Fuente: R. W. G. Hunt, The Reproduction of Colour (6.ª ed., Wiley,
-    // 2004), cap. 1: rojo + verde da amarillo, verde + azul da cian, rojo + azul da magenta y los tres dan blanco.
+    // En el mundo: los colores de una página web. Fuente leída (23 dic): W3C, CSS Color Module Level 4 (repositorio
+    // w3c/csswg-drafts): un color se da con sus componentes rojo, verde y azul, de 0 a 255; en la tabla de colores con
+    // nombre, yellow es 255 255 0, cyan 0 255 255, magenta 255 0 255 y white 255 255 255.
     mundo: {
-      hecho: 'Tres luces que se cruzan',
+      hecho: 'Tres luces en cada color de la pantalla',
       parrafos: [
-        'En un teatro se apuntan a la pared tres reflectores, uno rojo, uno verde y uno azul, y sus círculos de luz se cruzan en parte. En cada zona donde se cruzan, las luces de colores se suman.',
-        'Donde caen el rojo y el verde se ve amarillo, el verde con el azul da cian, y el rojo con el azul da magenta. En el centro, donde caen los tres, la pared se ve blanca.',
+        'En una página web, cada color se escribe con tres números de 0 a 255: cuánta luz roja, cuánta verde y cuánta azul lleva; con 0, esa luz está apagada.',
+        'En la lista oficial de colores de la web, el amarillo es (255; 255; 0): rojo y verde encendidos, azul apagado. El cian es (0; 255; 255) y el blanco, (255; 255; 255), con las tres luces.',
       ],
       pregunta: {
-        texto: 'Con R, V y Z los círculos rojo, verde y azul, ¿qué zona se ve magenta?',
+        texto: 'R, V y Z son los conjuntos de colores que encienden la luz roja, la verde y la azul (Z, por la z de azul). ¿En qué región está el magenta, (255; 0; 255)?',
         opciones: [
           { id: 'c', texto: 'R ∩ Z, sin V: solo rojo y azul', correcta: true },
-          { id: 'con', texto: 'R ∩ Z, con el centro incluido', error: 'CJ-10', siFuera: 'Bien cruzar el rojo con el azul. Pero R ∩ Z también tiene el centro, donde cae el verde y la pared se ve blanca.' },
-          { id: 'uni', texto: 'R ∪ Z, todo lo rojo o azul', error: 'CJ-16', siFuera: 'Bien usar el rojo y el azul. Pero donde cae solo uno de los dos se ve rojo o azul, no magenta.' },
+          { id: 'con', texto: 'R ∩ Z ∩ V, el centro', error: 'CJ-10', siFuera: 'Bien cruzar el rojo con el azul. Pero en el centro también está encendida la verde, y el magenta la tiene en 0: ahí está el blanco.' },
+          { id: 'uni', texto: 'Solo en R: fuera de V y de Z', error: 'CJ-16', siFuera: 'Bien ver que enciende la roja. Pero también enciende la azul: no está en la región de solo R.' },
         ],
-        porque: 'El magenta aparece donde caen el rojo y el azul, pero no el verde: es la región de solo esos dos, como «exactamente dos».',
+        porque: 'El magenta enciende la roja y la azul, pero no la verde: está en la región de solo esos dos, como en «exactamente dos».',
       },
-      fuente: 'R. W. G. Hunt, The Reproduction of Colour, 6.ª ed., Wiley (2004), capítulo 1.',
+      fuente: 'W3C, CSS Color Module Level 4, colores con nombre (repositorio w3c/csswg-drafts).',
     },
     ejemplos: null,
     resuelve: resuelveDe('tres-grupos', VE),
     // Ahora tú: 0 leer regiones dadas · 1 exactamente dos o al menos dos desde las parejas · 2 ninguno o solo uno con la
     // fórmula de tres (examen).
-    ahoraTu: ahoraDe('tres-grupos', 'Empieza por el centro.', VE),
+    ahoraTu: ahoraDe('tres-grupos', 'Ubica cada dato en su región.', VE),
   };
 
   {
@@ -1088,17 +1110,17 @@
       [100 - (40 + 35 + 30 - 12 - 10 - 8 + 5), 20], [10 + 7 + 6 - 3 * 2, 17], [60 - 5 - 12 - 3, 40], [25 - (8 - 3) - (6 - 3) - 3, 14], [6 + 5 + 4 + 3 + 2, 20]]);
     tresGrupos.ejemplos = [
       ejemplo({ nivel: 1, titulo: 'Todo un aro',
-        enunciado: 'El diagrama muestra cuántos alumnos hay en cada región de los talleres A, B y C. ¿Cuánto vale n(A)?',
+        enunciado: 'El diagrama trae cuántos alumnos hay en cada región de los talleres A, B y C. ¿Cuánto vale n(A)?',
         datos: ['n(A): todos los que están en el aro A, en cualquiera de sus regiones.'], figura: venn3(reg3(r1)),
         solucion: [{ texto: 'El aro A tiene cuatro regiones: solo A, A con B, A con C y el centro.', ecuacion: ['4 + 2 + 1 + 2 = ', F('9')] }],
         respuesta: ['n(', A, ') = ', F('9')] }),
       ejemplo({ nivel: 1, titulo: 'Un solo taller',
-        enunciado: 'Con el mismo diagrama, ¿cuántos alumnos están en un solo taller?',
+        enunciado: 'En el diagrama de los talleres A, B y C, ¿cuántos alumnos están en un solo taller?',
         datos: [D_EXACTO], figura: venn3(reg3(r1)),
         solucion: [{ texto: 'Son las tres regiones de afuera de cada aro: solo A, solo B y solo C.', ecuacion: ['4 + 3 + 5 = ', F('12')] }],
         respuesta: [F('12'), ' alumnos'] }),
       ejemplo({ nivel: 1, titulo: 'Exactamente dos',
-        enunciado: 'Con el mismo diagrama, ¿cuántos alumnos están en exactamente dos talleres?',
+        enunciado: 'En el diagrama de los talleres A, B y C, ¿cuántos alumnos están en exactamente dos talleres?',
         datos: [D_EXACTO], figura: venn3(reg3(r1)),
         solucion: [{ texto: 'Son las tres regiones de solo dos talleres; el centro no entra.', ecuacion: ['2 + 1 + 3 = ', F('6')] }],
         respuesta: [F('6'), ' alumnos'] }),
@@ -1123,17 +1145,18 @@
         solucion: [{ texto: 'Se suman los tres, se restan las tres parejas y se suma el centro.', ecuacion: ['53 − 18 + 3 = ', F('38')] }],
         respuesta: ['n(', A, ' ∪ ', B, ' ∪ ', C, ') = ', F('38')] }),
       ejemplo({ nivel: 2, titulo: 'Solo en un aro',
-        enunciado: 'Con los mismos datos, n(A) = 20, n(A ∩ B) = 7, n(A ∩ C) = 6 y n(A ∩ B ∩ C) = 3, ¿cuántos están solo en A?',
-        datos: [D_INCL],
+        enunciado: 'Se sabe que n(A) = 20, n(A ∩ B) = 7, n(A ∩ C) = 6 y n(A ∩ B ∩ C) = 3. ¿Cuántos están solo en A?',
+        // El diagrama trae solo lo que el enunciado da directo (el centro) y marca lo que se pide.
+        datos: [D_INCL], figura: venn3({ A: '?', ABC: '3' }),
         solucion: [{ texto: 'Desde el centro: solo A y B tiene 7 − 3 = 4; solo A y C, 6 − 3 = 3.' }, { texto: 'Del aro A se quitan esas dos regiones y el centro.', ecuacion: ['20 − 4 − 3 − 3 = ', F('10')] }],
         respuesta: [F('10'), ' elementos'] }),
       ejemplo({ nivel: 2, titulo: 'Leer un diagrama completo',
-        enunciado: 'El diagrama muestra cuántas personas hay en cada región. ¿Cuántas están en un solo conjunto?',
+        enunciado: 'El diagrama trae cuántas personas hay en cada región. ¿Cuántas están en un solo conjunto?',
         datos: [D_EXACTO], figura: venn3(reg3(r2)),
         solucion: [{ texto: 'Son las regiones de solo A, solo B y solo C; el 4 de afuera no está en ninguno.', ecuacion: ['6 + 2 + 4 = ', F('12')] }],
         respuesta: [F('12'), ' personas'] }),
       ejemplo({ nivel: 2, titulo: 'El total del grupo',
-        enunciado: 'Con el mismo diagrama, ¿cuántas personas hay en total?',
+        enunciado: 'En el diagrama, ¿cuántas personas hay contando a todas?',
         datos: ['n(U): todas las regiones, también la de afuera.'], figura: venn3(reg3(r2)),
         solucion: [{ texto: 'Se suman las ocho regiones: cada persona está en una sola.', ecuacion: ['6 + 2 + 4 + 4 + 3 + 5 + 2 + 4 = ', F('30')] }],
         respuesta: [F('30'), ' personas'] }),
@@ -1154,7 +1177,7 @@
         otras: [['43', 'no quita a los de los tres.'], ['55', 'quita solo a los de ninguno.'], ['45', 'no quita a los de ninguno.'], ['48', 'quita solo a los de exactamente dos.']] }),
       ejemplo({ nivel: 3, titulo: 'Solo ajedrez', pos: 4, correcta: '14',
         enunciado: 'En ajedrez hay 25 alumnos; 8 están también en danza, 6 también en teatro, y 3 en los tres talleres. ¿Cuántos están solo en ajedrez?',
-        datos: [D_INCL],
+        datos: ['En el diagrama, A es danza, B es ajedrez y C es teatro.', D_INCL], figura: venn3({ B: '?', ABC: '3' }),
         solucion: [{ texto: 'Desde el centro: solo ajedrez y danza, 8 − 3 = 5; solo ajedrez y teatro, 6 − 3 = 3.', ecuacion: ['25 − 5 − 3 − 3 = ', F('14')] }],
         otras: [['11', 'resta 8 y 6 enteros.'], ['17', 'olvida restar el centro.'], ['8', 'resta 25 − 8 − 6 − 3.'], ['22', 'resta solo el centro.']] }),
       ejemplo({ nivel: 3, titulo: 'Desde las regiones', pos: 0, correcta: '20',
@@ -1170,8 +1193,9 @@
   // Objeto: la carta del comedor de la feria y la tabla de pedidos (plato; bebida) (arit-feria, carta; arit-tabla).
   // Cambia: cuántos platos y cuántas bebidas. · Permanece: un pedido es un par, primero el plato. · Progresa: la tabla de
   // pedidos y su número. · Se reserva: los pares al revés, (bebida; plato) (Predice). · Debe verse: el orden importa.
-  // Nombres con iniciales distintas: en la tabla, cada pedido se escribe con iniciales, (a; c) es (arroz; chicha).
-  const PLATOS = ['arroz', 'sopa', 'lomo', 'pollo'], BEBIDAS = ['chicha', 'té', 'mate', 'jugo'];
+  // Nombres con iniciales distintas: en la tabla, cada pedido se escribe con iniciales, (g; j) es (guiso; jugo).
+  // Ninguna inicial es a, b, c ni d: esas letras son las de los pares de la regla, (a; b) y (c; d).
+  const PLATOS = ['guiso', 'sopa', 'lomo', 'pollo'], BEBIDAS = ['jugo', 'té', 'mate', 'refresco'];
   const ab = t => t[0];
   const tablaPares = (np, nb, al = false) => ({ columnas: [{ t: '' }, ...(al ? PLATOS.slice(0, np).map(t => ({ t, color: 'o' })) : BEBIDAS.slice(0, nb).map(t => ({ t, color: 'i' })))], cabeza: true, filasMax: 4,
     filas: (al ? BEBIDAS.slice(0, nb) : PLATOS.slice(0, np)).map(f => [{ t: f, color: al ? 'i' : 'o' }, ...(al ? PLATOS.slice(0, np) : BEBIDAS.slice(0, nb)).map(c => `(${ab(f)}; ${ab(c)})`)]) });
@@ -1186,15 +1210,15 @@
     actividad: 'Cambiar cuántos platos y bebidas hay y contar los pedidos de la tabla.',
     lee: {
       tarjetas: [
-        { titulo: 'El comedor de la feria', texto: 'El comedor de la feria tiene una carta con platos y bebidas. Cada pedido es un plato con una bebida, y se anota en la libreta así: (arroz; chicha), primero el plato y después la bebida.',
+        { titulo: 'El comedor de la feria', texto: 'El comedor de la feria tiene una carta con platos y bebidas. Cada pedido es un plato con una bebida, y se anota en la libreta así: (guiso; jugo), primero el plato y después la bebida.',
           pieza: FE, dibujo: feria({ escena: 'carta', titulo: 'Comedor de la feria', platos: PLATOS.slice(0, 3), bebidas: BEBIDAS.slice(0, 2) }) },
-        { titulo: 'Un par ordenado', texto: 'Una anotación como (arroz; chicha) es un par ordenado: tiene un primer lugar y un segundo lugar. Si A es el conjunto de platos y B el de bebidas, el primer elemento sale de A y el segundo, de B.' },
+        { titulo: 'Un par ordenado', texto: 'Una anotación como (guiso; jugo) es un par ordenado: tiene un primer lugar y un segundo lugar. Si A es el conjunto de platos y B el de bebidas, el primer elemento sale de A y el segundo, de B.' },
         { titulo: 'Qué mirar al jugar', texto: 'Cambia cuántos platos y cuántas bebidas tiene la carta. La tabla pone cada plato en una fila y cada bebida en una columna: cada casilla es un pedido.' },
       ],
     },
     juega: {
       pieza: TA,
-      consigna: 'Elige cuántos platos, de A, y cuántas bebidas, de B, tiene la carta. Cada casilla de la tabla es un pedido (plato; bebida).',
+      consigna: 'Elige cuántos platos, de A, y cuántas bebidas, de B, tiene la carta. Cada casilla es un pedido (plato; bebida), escrito con iniciales.',
       mision: {
         texto: 'Arma una carta con doce pedidos distintos.',
         logrado: v => v.p * v.b === 12,
@@ -1217,59 +1241,60 @@
     predice: {
       pregunta: 'La carta tiene 3 platos y 2 bebidas. Ana anota cada pedido como (plato; bebida). Beto anota los mismos pedidos como (bebida; plato). ¿Qué pasa con sus dos listas de pares?',
       datos: ['Un par (a; b) tiene primer lugar y segundo lugar.'],
-      voz: '(arroz; chicha) y (chicha; arroz): ¿son el mismo par?',
+      voz: '(guiso; jugo) y (jugo; guiso): ¿son el mismo par?',
       opciones: [
         { id: 'c', texto: 'Tienen el mismo número de pares, pero no los mismos pares', correcta: true },
-        { id: 'igual', texto: 'Son la misma lista de pares', error: 'CJ-14', siFuera: 'Es cierto que hablan de los mismos pedidos. Pero un par tiene orden: (arroz; chicha) no es igual a (chicha; arroz).' },
+        { id: 'igual', texto: 'Son la misma lista de pares', error: 'CJ-14', siFuera: 'Es cierto que hablan de los mismos pedidos. Pero un par tiene orden: (guiso; jugo) no es igual a (jugo; guiso).' },
         { id: 'otro', texto: 'Beto tiene menos pares que Ana', error: 'CJX-ORDEN-CUENTA', siFuera: 'Bien ver que las listas no son iguales. Pero cada pedido de Ana está en la lista de Beto, dado vuelta: tienen tantos pares como Ana.' },
-        { id: 'doble', texto: 'Juntas tienen los mismos pares que una sola', error: 'CJ-14', siFuera: 'Bien ver que hablan de los mismos pedidos. Pero ningún par de Ana está en la lista de Beto: juntas tienen el doble.' },
+        { id: 'doble', texto: 'Al juntar las dos listas no aparece ningún par nuevo', error: 'CJ-14', siFuera: 'Bien ver que hablan de los mismos pedidos. Pero ningún par de Ana está en la lista de Beto: al juntarlas hay 12 pares distintos.' },
       ],
       dibujo: feria({ escena: 'carta', titulo: 'Comedor de la feria', platos: PLATOS.slice(0, 3), bebidas: BEBIDAS.slice(0, 2), nota: ['Ana: (plato; bebida)', 'Beto: (bebida; plato)'] }),
       revelar: { pieza: TA, datos: tablaPares(3, 2, true), estado: {} },
       coincide: 'Coincide: B × A tiene 2 · 3 = 6 pares, igual que A × B, pero cada uno al revés.',
-      noCoincide: 'Revisemos: ¿(arroz; chicha) está en la lista de Beto?',
+      noCoincide: 'Revisemos: ¿(guiso; jugo) está en la lista de Beto?',
     },
     mira: {
       pieza: TA,
-      datos: { columnas: [{ t: '' }, { t: 'chicha', color: 'i' }, { t: 'té', color: 'i' }], cabeza: true, filasMax: 4,
+      datos: { columnas: [{ t: '' }, { t: 'jugo', color: 'i' }, { t: 'té', color: 'i' }], cabeza: true,
         filas: PLATOS.slice(0, 3).map((f, i) => [{ t: f, color: 'o' }, ...BEBIDAS.slice(0, 2).map((c, j) => ({ t: `(${ab(f)}; ${ab(c)})`, paso: i === 0 && j === 0 ? 0 : 1 }))]) },
       voz: 'El primer lugar sale de A; el segundo, de B.',
       pasos: [
-        { estado: { paso: 0, fila: 0 }, texto: 'Ana anota (arroz; chicha): el plato en el primer lugar, la bebida en el segundo. En la tabla va con iniciales: (a; c).', ecuacion: ['(a; c) ∈ ', A, ' × ', B] },
+        { estado: { paso: 0, fila: 0 }, texto: 'Ana anota (guiso; jugo): el plato en el primer lugar, la bebida en el segundo. En la tabla va con iniciales: (g; j).', ecuacion: ['(g; j) ∈ ', A, ' × ', B] },
         { estado: { paso: 1 }, texto: 'Cada plato va con cada bebida: tres filas de dos pedidos. Ana tiene seis pares.', ecuacion: ['n(', A, ' × ', B, ') = 3 · 2 = 6'] },
-        { estado: { paso: 1, fila: 0 }, texto: 'Beto escribe primero la bebida: (chicha; arroz). Es otro par, porque su primer lugar es otro.', ecuacion: ['(c; a) ≠ (a; c)'] },
+        { estado: { paso: 1, fila: 0 }, texto: 'Beto escribe primero la bebida: (jugo; guiso). Es otro par, porque su primer lugar es otro.', ecuacion: ['(j; g) ≠ (g; j)'] },
         { estado: { paso: 1 }, texto: 'Beto también tiene dos bebidas con tres platos: seis pares. Son tantos como los de Ana, pero ninguno es igual.', ecuacion: ['n(', B, ' × ', A, ') = 2 · 3 = 6', SEP, A, ' × ', B, ' ≠ ', B, ' × ', A] },
       ],
     },
     regla: {
       texto: 'Dos pares (a; b) y (c; d) son iguales solo si a = c y b = d. El producto cartesiano A × B reúne los pares (a; b) con a ∈ A y b ∈ B. Tiene n(A) · n(B) pares. A × B y B × A tienen tantos pares uno como otro, pero no son iguales.',
       ecuacion: ['n(', A, ' × ', B, ') = n(', A, ') · n(', B, ')'],
-      condicion: 'A y B no están vacíos y son distintos. Si A = B, A × A tiene n(A) · n(A) pares, y el orden sigue importando: (1; 2) ≠ (2; 1).',
+      condicion: 'A y B tienen una cantidad finita de elementos. También vale cuando A = B: A × A tiene n(A) · n(A) pares, y el orden sigue importando: (1; 2) ≠ (2; 1).',
       voz: 'Primero de A, después de B.',
     },
-    // En el mundo: el orden de las coordenadas. Fuente: IETF, RFC 7946, The GeoJSON Format (2016), sección 3.1.1: cada
-    // posición es [longitud, latitud], al revés del orden en que se suelen decir.
+    // En el mundo: el orden de las coordenadas. Fuente: IETF, RFC 7946, The GeoJSON Format (2016), sección 3.1.1. Texto
+    // leído (23 dic) en el borrador del grupo de trabajo (repositorio geojson/draft-geojson, «Position»): «The first two
+    // elements are longitude and latitude […] precisely in that order».
     mundo: {
-      hecho: 'Un mapa que puso el punto al revés',
+      hecho: 'Un formato de mapas con el orden fijo',
       parrafos: [
-        'Un punto de la Tierra se ubica con dos números: su latitud y su longitud. Mucha gente los dice en ese orden, pero el formato de mapas GeoJSON los guarda al revés: primero la longitud y después la latitud.',
-        'Lima está cerca de la latitud −12 y la longitud −77. Si alguien guarda el par en el orden equivocado, el mapa dibuja el punto en otro lugar del planeta, muy lejos del Perú.',
+        'Un punto de la Tierra se ubica con dos números: su latitud y su longitud. El formato de mapas GeoJSON fija el orden en que se guardan: primero la longitud y después la latitud, precisamente en ese orden.',
+        'Si alguien guarda el par en el otro orden, el primer número se toma como longitud y el punto queda dibujado en otro lugar del mapa.',
       ],
       pregunta: {
-        texto: 'En GeoJSON, el par (−77; −12) ubica Lima. ¿Qué pasa si se guarda como (−12; −77)?',
+        texto: 'En GeoJSON se guardaron dos estaciones: la primera como (−77; −12) y la segunda como (−12; −77). ¿Cuál de las dos tiene latitud −12?',
         opciones: [
-          { id: 'c', texto: 'Es otro punto: el orden de los números cambió', correcta: true },
-          { id: 'igual', texto: 'Es el mismo punto: tiene los mismos números', error: 'CJ-14', siFuera: 'Es cierto que usa los mismos dos números. Pero un par tiene orden: el primer lugar es la longitud, y cambiarlo mueve el punto.' },
-          { id: 'nada', texto: 'No es un punto: el par queda vacío', error: 'CJ-08', siFuera: 'Bien ver que algo falla. Pero (−12; −77) sigue siendo un par de números: el mapa lo dibuja, en otro lugar.' },
+          { id: 'c', texto: 'La primera: su segundo número es −12', correcta: true },
+          { id: 'seg', texto: 'La segunda: su primer número es −12', error: 'CJ-14', siFuera: 'Bien buscar el −12 en cada par. Pero en GeoJSON el primer lugar es la longitud: la segunda estación tiene longitud −12 y latitud −77.' },
+          { id: 'igual', texto: 'Las dos: tienen los mismos números', error: 'CJ-14', siFuera: 'Es cierto que usan los mismos dos números. Pero un par tiene orden, y la latitud es solo el número del segundo lugar.' },
         ],
-        porque: 'Dos pares son iguales solo si coinciden lugar por lugar. (−12; −77) tiene otra longitud y otra latitud: es otro punto del mapa.',
+        porque: 'La latitud va en el segundo lugar del par. En (−77; −12) el segundo número es −12; en (−12; −77) es −77. Son dos pares distintos.',
       },
-      fuente: 'IETF, RFC 7946, «The GeoJSON Format» (2016), sección 3.1.1.',
+      fuente: 'IETF, RFC 7946, «The GeoJSON Format» (2016), sección 3.1.1 (leída en el borrador, repositorio geojson/draft-geojson).',
     },
     ejemplos: null,
     resuelve: resuelveDe('cartesiano', TA),
     // Ahora tú: 0 un par de A × B o cuántos pedidos · 1 igualdad de pares · 2 producto desde n[P(A)] (examen).
-    ahoraTu: ahoraDe('cartesiano', 'El primer lugar del par sale del primer conjunto.', TA),
+    ahoraTu: ahoraDe('cartesiano', 'Lee qué piden: un par, o cuántos pares hay.', TA),
   };
 
   {
@@ -1346,8 +1371,8 @@
       ejemplo({ nivel: 3, titulo: 'Los pares de los dos productos', pos: 0, correcta: '1',
         enunciado: 'Sean A = {1; 2} y B = {2; 3}. ¿Cuántos pares tienen en común A × B y B × A?',
         datos: [D_PROD],
-        solucion: [{ texto: 'Un par común tiene su primer lugar en A y en B, y su segundo lugar también: solo el 2 está en los dos. El único es (2; 2).' }],
-        otras: [['4', 'da n(A × B), sin cruzar.'], ['0', 'cree que el orden impide todo par común.'], ['2', 'cuenta (2; 3) y (3; 2) como el mismo.'], ['8', 'suma los dos productos.']] }),
+        solucion: [{ texto: 'A × B = {(1; 2); (1; 3); (2; 2); (2; 3)} y B × A = {(2; 1); (2; 2); (3; 1); (3; 2)}. El único par que está en las dos listas es (2; 2).' }],
+        otras: [['4', 'da n(A × B), sin cruzar.'], ['0', 'cree que el orden impide todo par común.'], ['2', 'además de (2; 2), toma (2; 3) y (3; 2) como un mismo par.'], ['8', 'suma los dos productos.']] }),
       ejemplo({ nivel: 3, titulo: 'Una resta de productos', pos: 1, correcta: '6',
         enunciado: 'Si n(A) = 5 y n(B) = 3, ¿cuánto vale n(A × B) − n(B × B)?',
         datos: [D_NPROD],
@@ -1376,15 +1401,15 @@
       { id: 'b', etiqueta: 'n(B)', color: 'c-i', min: 0, max: 40, paso: 1, inicio: 15, decimales: 0 },
       { id: 'x', etiqueta: 'Los dos', min: 0, max: 40, paso: 1, inicio: 6, decimales: 0 },
     ],
-    dibujo: v => { const c = cuentasU(v); return venn(c.ok ? { A: String(c.sa), AB: String(c.x), B: String(c.sb), '': String(c.ni) } : {}, { estado: { resalta: c.ok ? [''] : [] } }); },
+    dibujo: v => { const c = cuentasU(v); return venn(c.ok ? { A: String(c.sa), AB: String(c.x), B: String(c.sb), '': `ninguno: ${c.ni}` } : {}, { estado: { resalta: c.ok ? [''] : [] } }); },
     lectura: v => { const c = cuentasU(v); return c.ok ? [`ninguno: ${v.u} − (${v.a} + ${v.b} − ${c.x}) = ${c.ni}`] : [c.motivo]; },
     invitaciones: [
       { texto: 'Haz que nadie se quede sin jugar: cero en la zona de afuera.',
         logrado: v => { const c = cuentasU(v); return c.ok && c.ni === 0; },
-        bien: 'Ahora U es justo A ∪ B: n(A) + n(B) − n(A ∩ B).' },
+        bien: 'Ahora U es justo A ∪ B: todos están dentro de algún aro.' },
       { texto: 'Con n(A) + n(B) mayor que n(U), busca el menor «los dos» posible.',
         logrado: v => v.a + v.b > v.u && cuentasU(v).ok && !cuentasU(Object.assign({}, v, { x: v.x - 1 })).ok,
-        bien: 'Ese es el mínimo: n(A) + n(B) − n(U). Con menos, A ∪ B no cabe.' },
+        bien: 'Ese es el mínimo: con uno menos, A ∪ B ya no cabe en U.' },
       { texto: 'Consigue que todos los de B estén también en A.',
         logrado: v => { const c = cuentasU(v); return c.ok && v.b > 0 && c.x === v.b; },
         bien: 'B está incluido en A: la zona «solo B» quedó en cero.' },
@@ -1435,10 +1460,10 @@
         testigo: [{ caso: 'loncheras', k: 3, s: 0.5, t: 0 }, { caso: 'loncheras', k: 3, s: 0.5, t: 0.9 }],
         bien: 'Una es el complemento de la otra, y están en esquinas opuestas del cubo.',
         pista: 'Guarda una lonchera y busca la que lleva justo lo que falta.' },
-      { texto: 'En el edificio, guarda el departamento que está justo detrás de (3, x, calle).',
-        logrado: (v, gs) => { const e = con3(v); return e.caso === 'edificio' && e.sel.nombre === '(3, x, jardín)' && guardado3(v, gs); },
+      { texto: 'En el edificio, guarda el departamento que está justo detrás de (3; x; calle).',
+        logrado: (v, gs) => { const e = con3(v); return e.caso === 'edificio' && e.sel.nombre === '(3; x; jardín)' && guardado3(v, gs); },
         testigo: [{ caso: 'edificio', k: 3, s: 0.5, t: 0.86 }],
-        bien: 'Es (3, x, jardín): el mismo piso y la misma columna, del otro lado.',
+        bien: 'Es (3; x; jardín): el mismo piso y la misma columna, del otro lado.',
         pista: 'Gira el edificio hasta ver la cara que da al jardín.' },
       { texto: 'Junta las tres láminas en el piso y guarda a quien está en los tres talleres.',
         logrado: (v, gs) => { const e = con3(v); return e.caso === 'talleres' && e.k === 3 && e.s === 0 && e.sel.en.length === 3 && guardado3(v, gs); },
@@ -1463,8 +1488,8 @@
     { termino: 'conjunto', formas: ['conjuntos', 'conjunto'], def: 'Una colección de elementos bien definida: de cualquier cosa se puede decir si es elemento o no.',
       ejemplos: ['Las bolillas pares de la tómbola.', '{2; 4; 6}.', 'El de los alumnos del aula.'] },
     { termino: 'cardinal', simbolo: 'n(A)', formas: ['cardinales', 'cardinal'], def: 'El número de elementos distintos de un conjunto A; se escribe n(A).',
-      simple: 'Cuántos elementos distintos tiene un conjunto.',
-      ejemplos: ['n({7; 8; 9}) = 3.', 'n({4; 4; 6}) = 2.', 'n(∅) = 0.'] },
+      simple: 'Cuántos elementos tiene un conjunto.',
+      ejemplos: ['n({7; 8; 9}) = 3.', 'n({a; b}) = 2.', 'n(∅) = 0.'] },
     { termino: 'conjunto vacío', simbolo: '∅', formas: ['conjuntos vacíos', 'conjunto vacío', 'vacío'], def: 'El conjunto que no tiene elementos; se escribe ∅ y su cardinal es 0.',
       simple: 'Un conjunto sin ningún elemento.',
       ejemplos: ['{x ∈ ℕ / x + 3 = 1}.', 'Los meses con 40 días.', 'n(∅) = 0.'] },
@@ -1525,7 +1550,7 @@
     // Idea 6
     { termino: 'par ordenado', formas: ['pares ordenados', 'par ordenado'], def: 'Dos elementos escritos en un orden, (a; b): a es la primera componente y b, la segunda.',
       simple: 'Dos datos escritos en un orden fijo.',
-      ejemplos: ['(arroz; chicha).', '(2; 5) ≠ (5; 2).', '(3; 3) también es un par.'] },
+      ejemplos: ['(guiso; jugo).', '(2; 5): primero el 2, después el 5.', '(3; 3) también es un par.'] },
     { termino: 'producto cartesiano', simbolo: '×', formas: ['producto cartesiano', 'productos cartesianos'], def: 'A × B: los pares (a; b) con a ∈ A y b ∈ B; tiene n(A) · n(B) pares.',
       simple: 'Todos los pares con el primero de un conjunto y el segundo del otro.',
       ejemplos: ['{1; 2} × {x} = {(1; x); (2; x)}.', 'Platos por bebidas: los pedidos.', 'n(A × B) = n(A) · n(B).'] },
