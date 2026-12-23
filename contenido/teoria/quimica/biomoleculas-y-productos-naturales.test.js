@@ -233,3 +233,13 @@ test('los números de cuatro cifras llevan espacio de miles en ideas, ejemplos y
   assert.doesNotMatch(t, /(?<![\d.,₀-₉])\d{4,}(?!\d)/);
   assert.match(plano(idea(AZ).ejemplos), /1 314 u/);
 });
+test('«Así se resuelve» y «Ahora tú»: también con espacio de miles, y las opciones siguen siendo distintas', () => {
+  let con = 0;
+  for (const i of U.ideas) for (let s = 1; s <= 120; s++) for (const b of ['resuelve', 'ahoraTu']) {
+    const p = i[b].generar(s), t = plano(p);
+    assert.doesNotMatch(t, /(?<![\d.,₀-₉])\d{4,}(?!\d)/, `${i.id} ${b} ${s}`);
+    if (/\d \d{3}(?!\d)/.test(t)) con++;
+    if (p.opciones) assert.equal(new Set(p.opciones.map(o => plano(o.texto))).size, p.opciones.length);
+  }
+  assert.ok(con > 50, `casos con miles: ${con}`);
+});

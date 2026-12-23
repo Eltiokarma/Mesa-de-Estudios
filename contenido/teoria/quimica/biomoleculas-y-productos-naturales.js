@@ -105,7 +105,13 @@
     return Object.assign(e, { alternativas: lista.map(x => x.t), solucion: [...e.solucion, { texto: [...expl, '.'] }], respuesta: [letra(L), ', ', bien] });
   };
   // ---------- De la práctica a «Ahora tú» y a «Así se resuelve» ----------
-  const caso = (tipos, s, banco) => { const tipo = tipos[((s % tipos.length) + tipos.length) % tipos.length]; return MP.construir(tipo, MP.crear(`biom-teoria|${tipo}|${s}`), banco); };
+  // El motor de la práctica escribe «1338 u»; la app, «1 338 u» (docs/diseno.md: espacio de miles, como Kit.formatear).
+  // Aquí se pone el espacio a todo texto que llega del motor, para que «Así se resuelve» y «Ahora tú» se lean igual que
+  // los ejemplos y las lecturas. Sin lookbehind, que los Safari viejos no tienen.
+  const conMiles = s => s.replace(/(^|[^\d.,])(\d{1,2})(\d{3})(?!\d)/g, '$1$2 $3');
+  const milesEn = x => (typeof x === 'string' ? conMiles(x) : Array.isArray(x) ? x.map(milesEn)
+    : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === '_datos' || k === 'id' || k === 'tipo' ? v : milesEn(v)])) : x);
+  const caso = (tipos, s, banco) => { const tipo = tipos[((s % tipos.length) + tipos.length) % tipos.length]; return milesEn(MP.construir(tipo, MP.crear(`biom-teoria|${tipo}|${s}`), banco)); };
   const de = idea => MP.TIPOS_POR_IDEA[idea];
   function desdeGenerador(tipos, s) {
     const o = caso(tipos, s, 'ahoraTu');
