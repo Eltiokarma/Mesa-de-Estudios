@@ -151,3 +151,11 @@ Lo que el lector señaló, y cómo quedó (detalle y pruebas en `rutinas/auditor
   resuelve», rótulo del pulso lleno.
 - **Sin cambio:** en el ejemplo 14 de la idea 1 el dibujo es solo una raya (no confunde); el ejemplo 01 trae
   v = d/Δt aunque la respuesta sea «nada» (es la herramienta que lleva a ver que la forma avanza y el lazo no).
+
+## Segunda auditoría (23 dic)
+
+No hubo lector nuevo: la sesión de la segunda auditoría no pudo lanzar subagentes. Queda pendiente una lectura en frío
+de lo que cambió después de la ronda 1: «En el mundo» de las ideas 4 (ahora «Una cuerda más pesada suena más grave») y
+5 («Media cuerda vibra al doble de frecuencia»), y «Ahora tú» de la idea 6. El auditor miró esas tres pantallas en
+claro y en oscuro (no cuenta como lectura independiente): se leen completas y no adelantan la Predice. Lo que la ronda 1
+dice corregido se comprobó en pantalla: lo está.
