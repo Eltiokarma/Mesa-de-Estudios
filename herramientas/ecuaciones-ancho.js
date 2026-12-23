@@ -186,10 +186,10 @@ function medirEnPagina() {
       return true;
     };
     const trozo = (a, b) => ps.slice(Math.max(0, a), b).map((p, k, xs) => (k && p.l - xs[k - 1].r > 2 ? ' ' : '') + (p.atomo ? `[${p.atomo}]` : p.c)).join('');
-    const abiertos = [];   // índices de los ( y [ sin cerrar
+    const abiertos = [];   // índices de los (, [ y ⟨ sin cerrar (un intervalo [a; b⟩ o ⟨a; b] se cierra con el otro signo)
     for (let k = 1; k < ps.length; k++) {
       const a = ps[k - 1], p = ps[k];
-      if (!a.atomo && !a.sep) { if (/[([]/.test(a.c)) abiertos.push(k - 1); else if (/[)\]]/.test(a.c)) abiertos.pop(); }
+      if (!a.atomo && !a.sep) { if (/[([⟨]/.test(a.c)) abiertos.push(k - 1); else if (/[)\]⟩]/.test(a.c)) abiertos.pop(); }
       if (p.forz || !(p.l < a.r - 2 && p.t >= a.b - 4)) continue;
       // Hay corte de renglón entre a y p.
       const corte = `${trozo(k - 24, k)} ⏎ ${trozo(k, k + 16)}`;
