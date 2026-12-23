@@ -134,7 +134,7 @@
     for (let i = 0; i < dics.length; i += 2) renglones.push(dics.slice(i, i + 2).join(' · '));
     const y0 = masas || aguas ? 1.95 : 1.2, extra = (renglones.length - 1) * 0.8;
     if (masas) rot.forEach((r, i) => c.textos.push({ x: i * paso, y: 0.95, t: masas[i], color: 'o' }));
-    if (largo) c.textos.push({ x: 2 * paso, y: -1.05, t: `${n} en total`, color: 'i' });
+    if (largo) c.textos.push({ x: 2 * paso, y: -1.05, t: `${f(n)} en total`, color: 'i' });
     renglones.forEach((t, i) => c.textos.push({ x: (ts.length - 1) * paso / 2, y: y0 + 0.8 * i, t }));
     if (nota) c.textos.push({ x: (ts.length - 1) * paso / 2, y: y0 + 0.8 + extra, t: nota });
     return mol(Object.assign(c, { escala: 34, alto: 170 + Math.round(extra * 34) }));
@@ -171,16 +171,16 @@
     ej(2, 'Cuatro xilosas', 'En la madera hay cadenas de xilosa, un azúcar de cinco carbonos. ¿Cuál es la masa molecular M de una cadena abierta de cuatro xilosas?', [MP.DAzucar(MP.AZUCAR.xilosa), D.agua], [['Cuatro azúcares en fila tienen tres enlaces y sueltan tres aguas.', 'M = 4 · 150 − 3 · 18 = 546 u']], 'M = 546 u', filaDe(rep('Xil', 4), { masas: rep('150 u', 4) })),
     ej(2, 'Tres azúcares distintos', 'La rafinosa es una cadena de galactosa, glucosa y fructosa. Las tres tienen masa 180 u. ¿Cuál es la masa molecular M de la rafinosa?', [D.agua, D.abierta], [['Que los azúcares sean distintos no cambia la cuenta: son tres en fila, con dos enlaces y dos aguas menos.', 'M = 3 · 180 − 2 · 18 = 504 u']], 'M = 504 u', filaDe(['Gal', 'Glc', 'Fru'], { masas: rep('180 u', 3) })),
     ej(2, 'El agua que se pierde', 'Se unen once glucosas en una cadena abierta. ¿Cuánta masa de agua sale en total?', [D.agua, D.abierta], [['Once azúcares en fila tienen diez enlaces, y sale un agua por cada uno.', '10 · 18 = 180 u']], '180 u, lo mismo que pesa una glucosa.', filaDe(rep('Glc', 11))),
-    ej3('Cuántas glucosas hay', 'Una cadena abierta hecha solo de glucosas tiene M = 1152 u. ¿Cuántas glucosas la forman?', [DGlc, D.agua, D.abierta], [['La primera glucosa aporta 180 u y cada una de las demás, 180 − 18 = 162 u. Por eso, al quitar 18 u quedan partes iguales de 162 u.', '(1152 − 18) ÷ 162 = 7']],
-      '7 glucosas', [['6 glucosas', 'cuenta los enlaces en lugar de las glucosas'], ['8 glucosas', 'daría 1314 u'], ['5 glucosas', 'daría 828 u'], ['9 glucosas', 'daría 1476 u']], 'C'),
+    ej3('Cuántas glucosas hay', 'Una cadena abierta hecha solo de glucosas tiene M = 1 152 u. ¿Cuántas glucosas la forman?', [DGlc, D.agua, D.abierta], [['La primera glucosa aporta 180 u y cada una de las demás, 180 − 18 = 162 u. Por eso, al quitar 18 u quedan partes iguales de 162 u.', '(1 152 − 18) ÷ 162 = 7']],
+      '7 glucosas', [['6 glucosas', 'cuenta los enlaces en lugar de las glucosas'], ['8 glucosas', 'daría 1 314 u'], ['5 glucosas', 'daría 828 u'], ['9 glucosas', 'daría 1 476 u']], 'C'),
     ej3('La fórmula de la cadena', '¿Cuál es la fórmula molecular de una cadena abierta de tres glucosas, C₆H₁₂O₆?', ['Agua: H₂O', D.abierta], [['Tres glucosas suman C₁₈H₃₆O₁₈. Salen dos aguas: se van cuatro H y dos O.', '36 − 4 = 32   ·   18 − 2 = 16']],
       'C₁₈H₃₂O₁₆', [['C₁₈H₃₆O₁₈', 'suma las tres glucosas y no quita agua'], ['C₁₈H₃₄O₁₇', 'quita una sola agua'], ['C₁₈H₃₀O₁₅', 'quita tres aguas'], ['C₁₈H₄₀O₂₀', 'agrega las dos aguas']], 'A', filaDe(rep('Glc', 3))),
-    ej3('Tres afirmaciones', 'Una cadena abierta tiene ocho glucosas. I. Tiene siete enlaces. II. Al hidrolizarla entera entran ocho aguas. III. Su masa es 1314 u. ¿Cuál es la secuencia de verdadero (V) y falso (F)?', [DGlc, D.agua, D.abierta], [['Ocho en fila tienen siete enlaces: I es verdadera. Entran siete aguas, una por enlace: II es falsa. La masa confirma III.', '8 · 180 − 7 · 18 = 1314']],
+    ej3('Tres afirmaciones', 'Una cadena abierta tiene ocho glucosas. I. Tiene siete enlaces. II. Al hidrolizarla entera entran ocho aguas. III. Su masa es 1 314 u. ¿Cuál es la secuencia de verdadero (V) y falso (F)?', [DGlc, D.agua, D.abierta], [['Ocho en fila tienen siete enlaces: I es verdadera. Entran siete aguas, una por enlace: II es falsa. La masa confirma III.', '8 · 180 − 7 · 18 = 1 314']],
       'VFV', [['VVV', 'cuenta un agua por glucosa'], ['VVF', 'cuenta un agua por glucosa y falla la masa'], ['FVV', 'cuenta un enlace por glucosa'], ['VFF', 'no resta bien las siete aguas']], 'E', filaDe(rep('Glc', 8))),
-    ej3('Cortar por la mitad', 'Una cadena abierta de diez glucosas se corta con agua en dos cadenas de cinco. ¿Cuánto suman las masas de los dos trozos?', [DGlc, D.agua, D.abierta], [['La cadena entera pesa 10 · 180 − 9 · 18 = 1638 u. Se corta un solo enlace, así que entra un agua.', '1638 + 18 = 1656 u']],
-      '1656 u', [['1638 u', 'olvida el agua que entra al cortar'], ['1620 u', 'resta el agua en lugar de sumarla'], ['1800 u', 'es la masa de diez glucosas sueltas'], ['1674 u', 'suma dos aguas y se cortó un enlace']], 'B', filaDe(rep('Glc', 10))),
+    ej3('Cortar por la mitad', 'Una cadena abierta de diez glucosas se corta con agua en dos cadenas de cinco. ¿Cuánto suman las masas de los dos trozos?', [DGlc, D.agua, D.abierta], [['La cadena entera pesa 10 · 180 − 9 · 18 = 1 638 u. Se corta un solo enlace, así que entra un agua.', '1 638 + 18 = 1 656 u']],
+      '1 656 u', [['1 638 u', 'olvida el agua que entra al cortar'], ['1 620 u', 'resta el agua en lugar de sumarla'], ['1 800 u', 'es la masa de diez glucosas sueltas'], ['1 674 u', 'suma dos aguas y se cortó un enlace']], 'B', filaDe(rep('Glc', 10))),
     ej3('Una cadena que se cierra', 'Seis glucosas se unen en un anillo: la última también se une con la primera. ¿Cuál es su masa molecular M?', [DGlc, D.agua], [['Al cerrarse hay tantos enlaces como glucosas. Son seis enlaces y salen seis aguas.', 'M = 6 · 180 − 6 · 18 = 972 u']],
-      '972 u', [['1080 u', 'no resta ninguna agua'], ['990 u', 'resta cinco aguas, como en una cadena abierta'], ['954 u', 'resta siete aguas'], ['1188 u', 'suma las seis aguas']], 'D',
+      '972 u', [['1 080 u', 'no resta ninguna agua'], ['990 u', 'resta cinco aguas, como en una cadena abierta'], ['954 u', 'resta siete aguas'], ['1 188 u', 'suma las seis aguas']], 'D',
       mol({ atomos: rep('Glc', 6).map((t, i) => ({ id: `a${i}`, t, color: 'i', x: 1.7 * Math.sin(i * Math.PI / 3), y: -1.7 * Math.cos(i * Math.PI / 3) })), enlaces: rep(0, 6).map((_, i) => ({ a: `a${i}`, b: `a${(i + 1) % 6}`, orden: 1, color: 'd' })), textos: [{ x: 0, y: 2.7, t: 'Glc: glucosa' }], escala: 36, alto: 220 })),
   ];
   const azucares = {
@@ -258,7 +258,7 @@
       parrafos: [
         'La celulosa es el componente principal de la pared de las células de las plantas, y de ella están hechos el papel y las fibras de algodón. Cada molécula de celulosa es una cadena de miles de glucosas unidas una tras otra, sin ramas.',
         [`Una glucosa suelta pesa ${GLU} u, y dentro de una cadena cada una pesa menos en promedio, porque el agua ya salió:`,
-          { linea: [`2 glucosas: ${promedio(2)} u cada una`] }, { linea: [`10 glucosas: ${promedio(10)} u cada una`] }, { linea: [`1000 glucosas: ${promedio(1000)} u cada una`] }],
+          { linea: [`2 glucosas: ${promedio(2)} u cada una`] }, { linea: [`10 glucosas: ${promedio(10)} u cada una`] }, { linea: [`1 000 glucosas: ${promedio(1000)} u cada una`] }],
       ],
       figura: filaDe(rep('Glc', 1000), { nota: 'un trozo de celulosa' }),
       pregunta: {
@@ -565,7 +565,7 @@
         cadena(['Aa', 'Aa', 'Aa'], { aguas: false, pref: 'a' }), cadena(['Aa', 'Aa', 'Aa'], { aguas: false, pref: 'b', x0: 5.7 })),
       { textos: [{ x: 4.45, y: -1, t: 'enlace cortado' }, { x: 4.45, y: 1.1, t: '+ H₂O entra', color: 'h' }, { x: 4.45, y: 2.1, t: 'Aa: un aminoácido' }], escala: 28, alto: 170 })),
       pregunta: {
-        texto: 'Imagina una cadena abierta de 1000 aminoácidos que el agua corta hasta dejar 10 trozos. ¿Cuántas moléculas de agua entraron?',
+        texto: 'Imagina una cadena abierta de 1 000 aminoácidos que el agua corta hasta dejar 10 trozos. ¿Cuántas moléculas de agua entraron?',
         opciones: [
           { id: 'c', texto: '9: una por cada enlace cortado', correcta: true },
           { id: 'trozos', texto: '10: una por cada trozo', error: 'BMH6', siFuera: 'Es cierto que cuentas los trozos bien. Pero un hilo se parte en 10 con 9 cortes, y el agua entra en los cortes.' },
@@ -639,7 +639,7 @@
     ej3('Hacia el aceite', '¿Cuál de estas moléculas se disuelve mejor en aceite?', [D.polar], [['Busco la que tiene más carbonos por cada OH.', '27 ÷ 1 = 27']],
       '27 carbonos y 1 OH', [['8 carbonos y 3 OH', 'tiene menos de 3 carbonos por OH'], ['6 carbonos y 4 OH', 'tiene 1,5 carbonos por OH'], ['17 carbonos y 4 OH', 'tiene unos 4 carbonos por OH'], ['6 carbonos y 5 OH', 'tiene 1,2 carbonos por OH']], 'C'),
     ej3('Una etiqueta completa', 'Un alimento trae 30 g de carbohidratos, 10 g de proteínas, 8 g de grasas y 60 mg de vitamina C. ¿Cuánta energía aporta?', [D.energia], [['La vitamina C no suma energía. Los otros tres, sí.', '30 · 17 + 10 · 17 + 8 · 37 = 976 kJ']],
-      '976 kJ', [['816 kJ', 'usa 17 kJ también para la grasa'], ['1776 kJ', 'usa 37 kJ para los tres'], ['680 kJ', 'olvida la grasa'], ['1996 kJ', 'cuenta la vitamina como si diera energía']], 'A'),
+      '976 kJ', [['816 kJ', 'usa 17 kJ también para la grasa'], ['1 776 kJ', 'usa 37 kJ para los tres'], ['680 kJ', 'olvida la grasa'], ['1 996 kJ', 'cuenta la vitamina como si diera energía']], 'A'),
     ej3('Tres afirmaciones', 'I. La vitamina K es hidrosoluble. II. La vitamina C se disuelve mejor en agua que la A. III. Un gramo de grasa da más energía que uno de proteína. ¿Cuál es la secuencia de verdadero (V) y falso (F)?', ['Vitamina A: 20 carbonos y un OH; vitamina C: 6 carbonos y cuatro OH', D.polar, D.energia], ['La K es una de las cuatro liposolubles: I es falsa. A cada OH de la C le tocan menos carbonos: II es verdadera. 37 kJ es más que 17: III es verdadera.'],
       'FVV', [['VVV', 'pone la K entre las hidrosolubles'], ['VVF', 'falla con la K y con la energía de la grasa'], ['FVF', 'olvida que la grasa da más por gramo'], ['FFV', 'no compara los OH con los carbonos']], 'E'),
     ej3('Cambiar grasa por carbohidratos', 'En una receta se cambian 10 g de grasa por 10 g de carbohidratos. ¿Qué pasa con la energía total?', [D.energia], [['Se van 370 kJ y entran 170 kJ.', '170 − 370 = −200 kJ']],

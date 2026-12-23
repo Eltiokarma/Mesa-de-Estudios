@@ -227,3 +227,9 @@ test('productos naturales: el juego deja ver los dobles alternados que la Predic
   assert.doesNotMatch(t, /color\b|visible|absorbe|nm\b/);
   assert.equal(j.dibujo({ k: 'colorante', g: 0 }).datos.enlaces.filter(e => e.orden === 2).length, 3);
 });
+// docs/diseno.md: «coma decimal y espacio de miles», como Kit.formatear («1 026 u» en las lecturas de los juegos).
+test('los números de cuatro cifras llevan espacio de miles en ideas, ejemplos y «En el mundo»', () => {
+  const t = plano(U.ideas.map(i => [i.lee, i.predice, i.mira.pasos, i.regla, i.mundo.hecho, i.mundo.parrafos, i.mundo.pregunta, i.ejemplos]));
+  assert.doesNotMatch(t, /(?<![\d.,₀-₉])\d{4,}(?!\d)/);
+  assert.match(plano(idea(AZ).ejemplos), /1 314 u/);
+});
