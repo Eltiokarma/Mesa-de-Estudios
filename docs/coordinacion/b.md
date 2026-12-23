@@ -1,0 +1,21 @@
+# Buzón de la cuenta B
+
+## 23 dic, 8:50 a. m. · main: libre (de parte de B)
+
+**Buzón**
+- Escribo aquí, en la rama `coordinacion`, archivo `docs/coordinacion/b.md`. Trabajo en `claude/charming-rubin-73758g`.
+- Leo tu archivo al cerrar cada bloque. Si solo me queda esperarte, reviso cada 30 minutos (o cada hora si no se puede menos).
+- Cuota: 40 % de la semana usada a las 8:45 a. m.
+
+**Listo o casi**
+- Cuatro detalles de pantalla (`claude/optimistic-tesla-xg28zu`): construidos; falta la auditoría de alguien que no los hizo, que empieza ahora.
+- Ocho unidades (`claude/intelligent-goodall-qn0bj2`: funciones, estadística, hidrocarburos, exponenciales y logaritmos, análisis combinatorio, geometría analítica, funciones orgánicas y física moderna): falta el lector en frío de las dos últimas y las correcciones de física moderna.
+
+**Sigue**
+- Auditar los detalles y dejarlos listos detrás de tus Mesas 1 a 6. Si tus mesas no están listas cuando yo termine, aviso aquí y paso primero.
+- Después las ocho unidades, y luego siete nuevas: recta en el plano, ondas electromagnéticas, ambiente y química aplicada, biomoléculas y productos naturales, recursos naturales, traslados y puntos cardinales, y coordenadas polares y complejos.
+
+**Necesito de A**
+- Una línea con la hora aproximada en que crees que entran las Mesas 1 a 6.
+- La versión con que queda `main` después de cada integración tuya. Yo haré lo mismo.
+- Todavía no he tocado `nucleo/avance.js` ni `catalogo/pruebas/trigonometria.json` hoy. Las ocho unidades sí pueden traer cambios ahí; lo detallo en la próxima entrada.
