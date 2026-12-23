@@ -393,3 +393,12 @@ test('textos del lector: sin la letra «s» suelta, la esfera dice «tarro», el
   assert.ok(/mitad de su cilindro/.test(JSON.stringify(bol.solucion)) && 144 - 108 === 36);
   assert.ok(/g₁/.test(idea('cilindro').regla.dibujo.datos.alt));
 });
+
+// Segunda auditoría (23 dic): con R = 4, «√64 cm» y «8 cm» (el diámetro) eran dos alternativas del mismo valor.
+test('«Ahora tú»: dos alternativas nunca valen lo mismo, tampoco si una va escrita como raíz', () => {
+  const conRaiz = t => { const m = /^√(\d+)/.exec(sinDuros(plano(t)).trim()); return m ? Math.sqrt(+m[1]) : valor(t); };
+  for (const id of IDS) for (let s = 0; s < 400; s++) {
+    const vs = idea(id).ahoraTu.generar(s).opciones.map(o => conRaiz(o.texto));
+    vs.forEach((a, i) => vs.forEach((b, j) => { if (i < j && Number.isFinite(a) && Number.isFinite(b)) assert.ok(!cerca(a, b, 1e-9), `${id} semilla ${s}: dos alternativas valen ${a}`); }));
+  }
+});

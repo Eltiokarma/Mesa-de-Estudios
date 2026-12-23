@@ -1848,7 +1848,7 @@
   // el volumen.
   function casoVolEsfera5(r) {
     const R = 3 * r.ent(1, 4), diam = r() < 0.4, V = 4 * R ** 3 / 3;
-    return { pregunta: `${r.de(['Una bola de boliche', 'Una boya', 'Una pelota maciza', 'Un globo de nieve'])} tiene forma de esfera de ${diam ? `${2 * R} cm de diámetro` : `${R} cm de radio`}. ¿Qué volumen tiene?`,
+    return { pregunta: `${r.de(['Una bola de madera', 'Una boya', 'Una pelota maciza', 'Un globo de nieve'])} tiene forma de esfera de ${diam ? `${2 * R} cm de diámetro` : `${R} cm de radio`}. ¿Qué volumen tiene?`,
       datos: [D_VE].concat(diam ? ['El radio es la mitad del diámetro.'] : []),
       opciones: ops({ valor: V, texto: `${pi(V)} cm³` }, [
         { id: 'area', valor: 4 * R * R, error: 'GE14', siFuera: `4π · ${R}² = ${pi(4 * R * R)} es el área de la superficie, no lo que encierra.` },
@@ -1903,9 +1903,10 @@
       opciones: ops({ valor: R, texto: `${R} cm` }, [
         { id: 'cubo', valor: R ** 3, error: 'GE19', siFuera: `${R ** 3} es el radio al cubo: falta la raíz cúbica.` },
         { id: 'diam', valor: 2 * R, error: 'G-RAD', siFuera: `${2 * R} cm es el diámetro.` },
+        // Con R = 4 o 9 la raíz cuadrada de R³ es entera (√64 = 8, el diámetro de R = 4): ese error no se ofrece.
         { id: 'raiz2', valor: Math.sqrt(R ** 3), texto: `√${R ** 3} cm`, error: 'GE19', siFuera: 'Sacaste raíz cuadrada; el radio está al cubo, va la raíz cúbica.' },
         { id: 'sin', valor: R ** 3 * 4 / 3, error: 'GE19', siFuera: 'Solo quitaste el π: faltan el 4/3 y la raíz cúbica.' },
-      ], x => `${f(x)} cm`),
+      ].filter(o => o.id !== 'raiz2' || !Number.isInteger(Math.sqrt(R ** 3))), x => `${f(x)} cm`),
       solucion: { texto: 'Se despeja el radio:', ecuacion: junto([`4/3 · π · R³ = ${fmt(V)}`, FL, `R³ = ${R ** 3}`, FL, dO('R'), ` = ${R} cm`]) } };
   }
   const PRED5 = 'Un plano corta, a la misma altura, una media pelota y un tarro de su mismo ancho con un cono adentro. ¿Qué tiene más área: el círculo de la pelota o el anillo entre tarro y cono?';
