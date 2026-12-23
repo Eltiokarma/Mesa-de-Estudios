@@ -115,11 +115,43 @@ test('En el mundo: los números de las fuentes abiertas el 22 dic 2026', () => {
   for (const x of ['36 594', '24 242', '12 352']) assert.ok(t('tabla-frecuencias').includes(x)); assert.equal(24242 + 12352, 36594);
   for (const x of ['87 460', '126 700']) assert.ok(t('centrales').includes(x));
   for (const x of ['158,3', '162,9', '167,4']) assert.ok(t('cuartiles').includes(x));
-  assert.equal((669 / 162.85).toFixed(1), '4.1'); assert.equal((764 / 175.16).toFixed(1), '4.4'); assert.match(t('dispersion'), /4,1 % .* 4,4 %/);
+  // El CV se rehace con los números que el alumno lee (auditoría, 23 dic): 6,7 ÷ 162,9 y 7,6 ÷ 175,2.
+  assert.equal((670 / 162.9).toFixed(1), '4.1'); assert.equal((760 / 175.2).toFixed(1), '4.3'); assert.match(t('dispersion'), /4,1 % .* 4,3 %/);
+  assert.doesNotMatch(idea('dispersion').mundo.hecho, /casi igual/);
 });
 
 test('laboratorio: las cuatro mesas y sus ideas se conservan', () => {
   assert.deepEqual(u.laboratorio.map(m => m.id), ['lugares-3d', 'cinco-datos', 'cuatro-barras', 'poblacion-muestra']);
   assert.deepEqual(u.laboratorioIdeas, { 'lugares-3d': ['centrales', 'dispersion'], 'cinco-datos': ['centrales'], 'cuatro-barras': ['graficos'], 'poblacion-muestra': ['dispersion'] });
   assert.deepEqual(u.laboratorio.map(m => m.controles.map(c => c.id).join()), ['caso,u,t', 'x1,x2,x3,x4,x5', 'f0,f1,f2,f3', 'x1,x2,x3,x4']);
+});
+
+// Auditoría final (23 dic 2026).
+test('auditoría: ningún distractor es la respuesta de otro convenio sin avisarlo', () => {
+  // Otras maneras usuales de hallar un cuartil: mediana de cada mitad, lugar 1 + k(n − 1)/4 y lugar kn/4.
+  const otros = (o, k) => { const n = o.length, m = Math.floor(n / 2), h = k === 1 ? o.slice(0, m) : o.slice(n - m), l = k * n / 4, p = 1 + k * (n - 1) / 4, i = Math.floor(p);
+    return [med(h), o[i - 1] + (p - i) * ((o[i] ?? o[i - 1]) - o[i - 1]), Number.isInteger(l) ? (o[l - 1] + o[l]) / 2 : o[Math.ceil(l) - 1]]; };
+  let avisos = 0;
+  for (let s = 1; s < 800; s += 4) {
+    const g = idea('cuartiles').ahoraTu.generar(s), o = nums(plano(g.pregunta).split(':')[1].split('.')[0]), k = /primer/.test(plano(g.pregunta)) ? 1 : 3;
+    for (const op of g.opciones.filter(x => !x.correcta)) if (otros(o, k).some(w => casi(w, num(plano(op.texto)), 1e-9))) { avisos++; assert.match(op.siFuera, /otra manera de elegir el lugar/, `semilla ${s}: ${plano(op.texto)}`); }
+  }
+  assert.ok(avisos > 50);
+  const G = require('../../../plantillas/estadistica/generador.js'); let n = 0;
+  for (let s = 1; s <= 600; s++) { const p = G.generar(s), d = p._datos; if (d.tipo !== 'entre-datos') continue;
+    for (const a of p.alternativas.filter(x => !x.correcta)) if (otros(sor(d.xs), d.k).some(w => casi(w, a.valor, 1e-9))) { n++; assert.match(a.error.explicacion, /otra manera de elegir el lugar/, `práctica ${s}`); } }
+  assert.ok(n > 10);
+  // Ejemplos de nivel 3: ni la mediana de la mitad (a = 8) ni la varianza muestral (24 ÷ 9) entre las alternativas.
+  const ej = (id, t) => idea(id).ejemplos.find(e => e.titulo === t);
+  assert.ok(!ej('cuartiles', 'El dato escondido').alternativas.includes('8'));
+  assert.ok(!ej('dispersion', 'Varianza desde una tabla').alternativas.some(a => casi(num(a), 24 / 9, 0.01)));
+  // Ejemplos con cuartiles y alternativas: la tabla de 19 datos da lo mismo con la mediana de cada mitad.
+  const t19 = [8, 8, 8, 11, 11, 11, 11, 11, 14, 14, 14, 14, 14, 14, 18, 18, 18, 18, 18]; assert.equal(otros(t19, 3)[0] - otros(t19, 1)[0], cuart(t19, 3) - cuart(t19, 1));
+});
+
+test('auditoría y lector en frío: textos corregidos', () => {
+  assert.match(plano(idea('tabla-frecuencias').regla.ecuacion), /F de 2 = 3 \+ 6 \+ 10 = 19/);
+  const r = idea('ponderada').regla.texto; assert.match(r, /60 y 40 km\/h da 48/); assert.match(r, /lados 4 y 9 da 6/); assert.equal(2 * 60 * 40 / (60 + 40), 48); assert.equal(Math.sqrt(4 * 9), 6);
+  for (let s = 0; s < 40; s++) for (const it of u.ideas) for (const o of it.ahoraTu.generar(s).opciones) if (o.siFuera) { assert.doesNotMatch(o.siFuera, /pero Unos|los \d+ (familias|viviendas)/, o.siFuera); }
+  assert.match(plano(idea('tabla-frecuencias').ahoraTu.generar(0).datos), /«Más de k»/);
 });

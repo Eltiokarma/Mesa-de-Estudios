@@ -810,9 +810,9 @@
       voz: 'Si las uniones coinciden, es la misma molécula.',
     },
     mundo: {
-      hecho: 'Los 90 de la gasolina vienen de un isómero',
+      hecho: 'La escala de la gasolina termina en un isómero',
       parrafos: [
-        'En el grifo, los números 90 o 95 son el octanaje: dicen cuánto aguanta la gasolina ser comprimida en el motor sin encenderse antes de tiempo, porque cuando se adelanta el motor golpetea y se daña.',
+        'Cada gasolina tiene un número, el octanaje, que en los autos suele pasar de 90. Dice cuánto aguanta la gasolina ser comprimida en el motor sin encenderse antes de tiempo, porque cuando se adelanta el motor golpetea y se daña.',
         'La escala se hizo con dos hidrocarburos puros, uno en cada extremo. Al heptano, una cadena de siete carbonos en fila que se enciende muy fácil, se le dio 0. Al isooctano, que tiene ocho carbonos y tres ramas, se le dio 100: las ramas cambian mucho la manera de arder.',
       ],
       figura: DIB('CH₃–C(CH₃)₂–CH₂–CH(CH₃)–CH₃'),
@@ -1362,6 +1362,7 @@
     unidad: 'quimica.hidrocarburos',
     version: '0.3.0',
     estado: 'completa',
+    calidad: 2,
     requiere: ['/nucleo/kit/piezas/quim-molecula.js', '/plantillas/hidrocarburos/motor.js', '/plantillas/hidrocarburos-practica/motor.js', '/nucleo/elementos.js', '/nucleo/kit/piezas/quim-molecula-3d.js',
       '/nucleo/hidrocarburos3d.js', '/nucleo/kit/piezas/quim-hidrocarburos-3d.js'],
     letras: { n: 'número de carbonos de la molécula', C: 'átomo de carbono', H: 'átomo de hidrógeno', Cₙ: 'los n carbonos de una fórmula general', σ: 'enlace sigma', π: 'enlace pi', φ: 'ángulo de giro alrededor de un enlace simple, en grados' },

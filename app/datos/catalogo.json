@@ -2372,6 +2372,7 @@
       "quimica.geometria-molecular"
      ],
      "plantillas": [
+      "hidrocarburos-practica",
       "hidrocarburos",
       "molecula-grande",
       "quimica-conceptos",
@@ -2382,6 +2383,7 @@
       "requiere": [
        "/nucleo/kit/piezas/quim-molecula.js",
        "/plantillas/hidrocarburos/motor.js",
+       "/plantillas/hidrocarburos-practica/motor.js",
        "/nucleo/elementos.js",
        "/nucleo/kit/piezas/quim-molecula-3d.js",
        "/nucleo/hidrocarburos3d.js",
@@ -2396,7 +2398,7 @@
        "cis-trans-optica": "Cis, trans y el espejo",
        "reacciones-organicas": "Qué enlace cambia en la reacción"
       },
-      "terminos": 46
+      "terminos": 59
      }
     },
     {
@@ -2566,7 +2568,7 @@
        "combustion": "Con poco oxígeno sale CO",
        "mena-ley-metal": "La ley no es la pureza"
       },
-      "terminos": 44
+      "terminos": 45
      }
     },
     {
@@ -2723,7 +2725,7 @@
        "cuantificadores": "Cuantificadores y contraejemplo",
        "certezas": "Juegos lógicos y certezas"
       },
-      "terminos": 34
+      "terminos": 35
      }
     },
     {
@@ -2871,7 +2873,7 @@
        "radicales-dobles": "Dos números que suman y multiplican",
        "racionalizar": "Racionalizar es multiplicar por uno"
       },
-      "terminos": 42
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/algebra/productos-notables.js"
     },
@@ -2979,7 +2981,7 @@
        "puntos-criticos": "Puntos críticos",
        "fraccionarias": "Inecuación fraccionaria"
       },
-      "terminos": 52
+      "terminos": 51
      }
     },
     {
@@ -3034,7 +3036,7 @@
        "radical-ecuacion": "Ecuación con radicales",
        "radical-inecuacion": "Inecuación con radicales"
       },
-      "terminos": 45
+      "terminos": 49
      }
     },
     {
@@ -3087,7 +3089,7 @@
        "igualdad": "Polinomios idénticos",
        "operaciones": "Multiplicar polinomios"
       },
-      "terminos": 48
+      "terminos": 50
      },
      "apertura": "/contenido/aperturas/algebra/polinomios.js"
     },
@@ -3143,7 +3145,7 @@
        "teorema-resto": "Teorema del resto",
        "cocientes-notables": "Cocientes notables"
       },
-      "terminos": 42
+      "terminos": 45
      },
      "apertura": "/contenido/aperturas/algebra/division-de-polinomios.js"
     },
@@ -3201,7 +3203,7 @@
        "teorema-factor": "Divisores binómicos y teorema del factor",
        "mcd-mcm": "MCD y MCM de polinomios"
       },
-      "terminos": 57
+      "terminos": 60
      },
      "apertura": "/contenido/aperturas/algebra/factorizacion.js"
     },
@@ -3262,7 +3264,7 @@
        "cambio-de-variable": "Bicuadradas y recíprocas",
        "binomica": "Ecuaciones de dos términos"
       },
-      "terminos": 79
+      "terminos": 80
      },
      "apertura": "/contenido/aperturas/algebra/ecuaciones-polinomiales.js"
     },
@@ -3298,6 +3300,7 @@
       "algebra.ecuaciones-lineales-y-cuadraticas"
      ],
      "plantillas": [
+      "funciones-practica",
       "grafica-perillas",
       "funciones-dominio-rango"
      ],
@@ -3307,19 +3310,20 @@
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/recta.js",
        "/nucleo/kit/piezas/alg-tabla.js",
+       "/nucleo/kit/piezas/alg-funcion.js",
        "/nucleo/recipientes3d.js",
        "/nucleo/kit/piezas/alg-recipiente-3d.js"
       ],
       "ideas": 6,
       "titulos": {
-       "dominio-rango": "Entradas permitidas, salidas obtenidas",
-       "cuadratica": "El vértice, a mitad de camino",
-       "especiales": "El piso de un negativo",
-       "composicion": "Primero g, después f",
-       "traslaciones": "Restar adentro corre a la derecha",
-       "polinomial": "Raíces y extremos de un polinomio"
+       "dominio-rango": "Dominio y rango",
+       "cuadratica": "Recta y vértice de la parábola",
+       "especiales": "Cuatro funciones especiales",
+       "composicion": "Función compuesta",
+       "traslaciones": "Mover y voltear gráficas",
+       "polinomial": "Raíces y término principal"
       },
-      "terminos": 40
+      "terminos": 54
      }
     },
     {
@@ -3476,7 +3480,7 @@
        "raices": "Potencias y raíces",
        "regiones": "El módulo mide distancias"
       },
-      "terminos": 56
+      "terminos": 57
      }
     },
     {
@@ -3533,7 +3537,7 @@
        "inversa-adjunta": "La inversa deshace a A",
        "rango": "Rango: filas que aportan"
       },
-      "terminos": 45
+      "terminos": 46
      }
     },
     {
@@ -3591,7 +3595,7 @@
        "gauss": "Tres incógnitas: Gauss",
        "no-lineal": "Sistemas no lineales"
       },
-      "terminos": 47
+      "terminos": 48
      }
     },
     {
@@ -3694,7 +3698,7 @@
        "telescopica": "Lo de en medio se cancela",
        "serie-geometrica": "La suma infinita es un límite"
       },
-      "terminos": 24
+      "terminos": 26
      }
     },
     {
@@ -3747,7 +3751,7 @@
        "exponente-no-natural": "Exponente que no es natural",
        "potencia-trinomio": "La potencia de un trinomio"
       },
-      "terminos": 51
+      "terminos": 52
      },
      "apertura": "/contenido/aperturas/algebra/binomio-de-newton.js"
     }
@@ -4184,12 +4188,14 @@
       "aritmetica.porcentajes"
      ],
      "plantillas": [
+      "estadistica",
       "fracciones",
       "estadistica-datos"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/estadistica.js",
       "requiere": [
+       "/nucleo/kit/piezas/arit-datos.js",
        "/nucleo/kit/piezas/arit-tabla.js",
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/recta.js",
@@ -4198,14 +4204,14 @@
       ],
       "ideas": 6,
       "titulos": {
-       "tabla-frecuencias": "Contar, dividir, acumular",
-       "graficos": "Barras y sectores",
+       "tabla-frecuencias": "De los papelitos a la tabla",
+       "graficos": "Barras, sectores e histogramas",
        "centrales": "Media, mediana y moda",
-       "ponderada": "Cuando cada dato pesa distinto",
-       "cuartiles": "Cortar los datos en cuartos",
+       "ponderada": "Cuando no todos cuentan igual",
+       "cuartiles": "Cuartiles y percentiles",
        "dispersion": "Qué tan lejos de la media"
       },
-      "terminos": 36
+      "terminos": 42
      }
     },
     {
@@ -10182,6 +10188,30 @@
    ],
    "rehacer": true
   },
+  "estadistica": {
+   "id": "estadistica",
+   "titulo": "Estadística descriptiva: tablas, gráficos, promedios, cuartiles y dispersión",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "aritmetica.estadistica"
+   ],
+   "url": "#/practica/estadistica",
+   "ideas": [
+    "tabla-frecuencias",
+    "graficos",
+    "centrales",
+    "ponderada",
+    "cuartiles",
+    "dispersion"
+   ],
+   "papel": "/plantillas/estadistica/papel.json",
+   "archivos": [
+    "/plantillas/estadistica/generador.js",
+    "/plantillas/estadistica/papel.json"
+   ]
+  },
   "estadistica-datos": {
    "id": "estadistica-datos",
    "titulo": "Promedios y estadística",
@@ -10196,7 +10226,8 @@
    "archivos": [
     "/plantillas/estadistica-datos/generador.js",
     "/plantillas/estadistica-datos/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "estatica": {
    "id": "estatica",
@@ -10793,6 +10824,7 @@
     "/plantillas/fracciones/papel.json"
    ],
    "rehacer": [
+    "aritmetica.estadistica",
     "aritmetica.mcd-y-mcm",
     "aritmetica.numeros-racionales"
    ]
@@ -10829,6 +10861,9 @@
    "archivos": [
     "/plantillas/funciones-dominio-rango/generador.js",
     "/plantillas/funciones-dominio-rango/papel.json"
+   ],
+   "rehacer": [
+    "algebra.funciones"
    ]
   },
   "funciones-organicas": {
@@ -10846,6 +10881,30 @@
     "/plantillas/funciones-organicas/index.html",
     "/plantillas/funciones-organicas/motor.js",
     "/plantillas/funciones-organicas/papel.json"
+   ]
+  },
+  "funciones-practica": {
+   "id": "funciones-practica",
+   "titulo": "Funciones y sus gráficas",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "algebra.funciones"
+   ],
+   "url": "#/practica/funciones-practica",
+   "ideas": [
+    "dominio-rango",
+    "cuadratica",
+    "especiales",
+    "composicion",
+    "traslaciones",
+    "polinomial"
+   ],
+   "papel": "/plantillas/funciones-practica/papel.json",
+   "archivos": [
+    "/plantillas/funciones-practica/generador.js",
+    "/plantillas/funciones-practica/papel.json"
    ]
   },
   "funciones-trig-inversas": {
@@ -11445,6 +11504,7 @@
     "/plantillas/grafica-perillas/papel.json"
    ],
    "rehacer": [
+    "algebra.funciones",
     "algebra.inecuaciones",
     "algebra.valor-absoluto-y-radicales"
    ]
@@ -11482,6 +11542,31 @@
     "/plantillas/hidrocarburos/index.html",
     "/plantillas/hidrocarburos/motor.js",
     "/plantillas/hidrocarburos/papel.json"
+   ],
+   "rehacer": true
+  },
+  "hidrocarburos-practica": {
+   "id": "hidrocarburos-practica",
+   "titulo": "Hidrocarburos",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "quimica.hidrocarburos"
+   ],
+   "url": "#/practica/hidrocarburos-practica",
+   "ideas": [
+    "carbono-enlaces",
+    "formulas-cadenas",
+    "aromaticos",
+    "isomeros-estructurales",
+    "cis-trans-optica",
+    "reacciones-organicas"
+   ],
+   "papel": "/plantillas/hidrocarburos-practica/papel.json",
+   "archivos": [
+    "/plantillas/hidrocarburos-practica/generador.js",
+    "/plantillas/hidrocarburos-practica/papel.json"
    ]
   },
   "identidades-trig": {

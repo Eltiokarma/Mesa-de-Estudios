@@ -262,12 +262,16 @@
       enunciado: `${q.en} ${lista(xs)}.`, pregunta: `¿Cuál es el ${NOM[k]} cuartil?`,
       solucion: [`Ordenados: ${lista(q.o)}.`, `El lugar es ${k} × (${q.n} + 1) ÷ 4 = ${l}, y ahí está el ${r}.`] });
   }
+  // Lo que daría el cuartil con otras maneras usuales de elegir el lugar (mediana de cada mitad, 1 + k(n − 1)/4, kn/4).
+  const otrosConvenios = (o, k) => { const n = o.length, m = Math.floor(n / 2), l = k * n / 4; return [centro(k === 1 ? o.slice(0, m) : o.slice(n - m)), enLugar(o, 1 + k * (n - 1) / 4), entero(l) ? (o[l - 1] + o[l]) / 2 : o[Math.ceil(l) - 1]]; };
+  const AVISO_Q = ' Con otra manera de elegir el lugar sí saldría ese valor; aquí se usa la de los Datos.';
   function tEntre(rng) {
     const q = fila(rng, [6, 8, 9, 10], 4, 2), k = rng.elegir([1, 3]), l = k * (q.n + 1) / 4, i = Math.floor(l), d = l - i, a = q.o[i - 1], b = q.o[i], r = a + d * (b - a);
+    const otros = otrosConvenios(q.o, k), av = (x, t) => t + (otros.some(w => Math.abs(w - x) < 1e-9) ? AVISO_Q : '');
     return cerrar(rng, { datos: { tipo: 'entre-datos', xs: q.o, k }, datos_: [D.q, D.ent], correcta: r, texto: con(q.u),
-      errores: [e('AT-REDONDEA-LUGAR', a, t => `${t} se queda en el ${i}.º dato, pero el lugar es ${f(l)}.`),
-        e('AT-REDONDEA-LUGAR', b, t => `${t} salta hasta el ${i + 1}.º dato, pero el lugar es ${f(l)}.`),
-        e('AT-PUNTO-MEDIO', (a + b) / 2, t => `${t} es el punto medio de los vecinos. Se avanza ${f(d)} del camino, no la mitad.`),
+      errores: [e('AT-REDONDEA-LUGAR', a, t => av(a, `${t} se queda en el ${i}.º dato, pero el lugar es ${f(l)}.`)),
+        e('AT-REDONDEA-LUGAR', b, t => av(b, `${t} salta hasta el ${i + 1}.º dato, pero el lugar es ${f(l)}.`)),
+        e('AT-PUNTO-MEDIO', (a + b) / 2, t => av((a + b) / 2, `${t} es el punto medio de los vecinos. Se avanza ${f(d)} del camino, no la mitad.`)),
         e('AT-CUAL', enLugar(q.o, (4 - k) * (q.n + 1) / 4), t => `${t} es el otro cuartil.`),
         e('AT-CUAL', centro(q.o), t => `${t} es la mediana, el segundo cuartil.`)],
       enunciado: `${q.en}, ya en orden, ${lista(q.o)}.`.replace(/(son|fueron), ya en orden, /, '$1, ya en orden, '), pregunta: `¿Cuál es el ${NOM[k]} cuartil?`,

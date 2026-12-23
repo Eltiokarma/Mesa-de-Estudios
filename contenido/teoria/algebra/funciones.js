@@ -1584,6 +1584,7 @@
     unidad: 'algebra.funciones',
     version: '0.3.0',
     estado: 'completa',
+    calidad: 2,
     requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-funcion.js', '/nucleo/recipientes3d.js', '/nucleo/kit/piezas/alg-recipiente-3d.js'],
     colores: COLORES,
     letras: LETRAS,

@@ -77,3 +77,7 @@ fórmula y valencias, espejo sin flecha doble, «etil» y flechas). Ningún arch
 | La pregunta de «Predice» no contiene el texto de la opción correcta ni el nombre de lo que se pide identificar | En parte (palabras de la opción correcta dentro de la pregunta) |
 | Un tipo de «Ahora tú» tiene al menos 6 casos distintos en 200 semillas | Sí |
 | En una pieza de moléculas, una flecha de dos puntas solo va entre fórmulas de resonancia o en un equilibrio | No |
+
+## Cambio de la sesión después de la auditoría (22 dic)
+
+Idea 4, «En el mundo»: el texto decía «En el grifo, los números 90 o 95 son el octanaje». Como el auditor avisó que esa numeración puede ya no usarse en los grifos del Perú, la frase y el título quedaron sin números de surtidor. La pregunta y la explicación de la escala no cambian.

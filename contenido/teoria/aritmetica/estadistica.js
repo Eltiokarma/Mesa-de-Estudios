@@ -110,7 +110,7 @@
   // Objeto: los papelitos de una encuesta. Cambia: cuántos dicen 2. · Permanece: los otros 15. · Progresa: f → h.
   // Se reserva: contar «a lo más» (Predice, con otra encuesta). · Debe verse: cada papelito cae en una sola pila.
   const D_H = 'h = f ÷ n (f: cuántas veces sale el valor; n: cuántos datos hay)';
-  const D_AC = '«A lo más k»: k o menos. «Al menos k»: k o más.';
+  const D_AC = '«A lo más k»: k o menos. «Al menos k»: k o más. «Más de k» no incluye k.';
   const D_FAC = 'F de un valor: su frecuencia más las de todos los valores anteriores';
   const D_TIPOS = 'Cualitativa: se responde con una palabra. Cuantitativa: con un número; discreta si se cuenta, continua si se mide.';
   const tablaFig = (nombre, fs, o = {}) => {
@@ -161,7 +161,7 @@
     ejemplo({ nivel: 1, titulo: 'La parte que prefiere maracuyá', enunciado: 'De 40 clientes de una juguería, 8 pidieron maracuyá. ¿Cuál es la frecuencia relativa de maracuyá?', datos: [D_H],
       solucion: [e1('La frecuencia relativa dice qué parte del total es: se divide entre todos los clientes.', [I('h'), ' = 8 ÷ 40 = ', I('0,2')])], respuesta: [I('h = 0,2')] }),
     ejemplo({ nivel: 1, titulo: 'De parte a porcentaje', enunciado: 'En una tabla, la frecuencia relativa de «llega a pie» es 0,35. ¿Qué porcentaje de los alumnos llega a pie?', datos: ['porcentaje = h × 100'],
-      solucion: [e1('La frecuencia relativa y el porcentaje dicen lo mismo: uno por cada 1 y el otro por cada 100.', ['0,35 × 100 = ', I('35 %')])], respuesta: [I('35 %')] }),
+      solucion: [e1('El porcentaje dice la misma parte, pero contada de cada 100: por eso se multiplica por 100.', ['0,35 × 100 = ', I('35 %')])], respuesta: [I('35 %')] }),
     ejemplo({ nivel: 1, titulo: 'Se cuenta o se mide', enunciado: 'En una posta se anota la temperatura de cada paciente, en grados. ¿Qué tipo de variable es?', datos: [D_TIPOS],
       solucion: [e1('La temperatura es un número, así que la variable es cuantitativa. Se mide con un termómetro y puede valer 36,8: entre 36 y 37 caben más valores.')], respuesta: ['Cuantitativa continua'] }),
     ejemplo({ nivel: 1, titulo: 'Uno o ninguno', enunciado: 'En una encuesta, 5 familias no tienen bicicleta, 9 tienen una y 4 tienen dos. ¿Cuántas familias tienen a lo más una bicicleta?', datos: [D_AC], figura: tablaFig('bicicletas', [5, 9, 4]),
@@ -244,7 +244,7 @@
     },
     regla: {
       texto: 'La población es todo el grupo que interesa; la muestra, la parte que se observa. En la tabla, f cuenta cuántas veces sale cada valor. La relativa, h, dice qué parte del total es: con ella se comparan encuestas de distinto tamaño. La acumulada, F, suma las f hasta ese valor, incluido: responde «a lo más».',
-      ecuacion: [I('h'), ' = ', fr(I('f'), 'n'), SEP, I('0,4'), ' = ', fr(I('10'), '25'), SEP, I('F'), ' = 3 + 6 + 10 = ', I('19')],
+      ecuacion: [I('h'), ' = ', fr(I('f'), 'n'), SEP, I('0,4'), ' = ', fr(I('10'), '25'), SEP, I('F'), ' de 2 = 3 + 6 + 10 = ', I('19')],
       condicion: 'cada dato está en una sola fila. La acumulada pide, además, valores que se puedan ordenar: entre colores favoritos no hay «hasta aquí».',
       voz: 'f cuenta, h compara, F acumula.', dibujo: pap([3, 6, 10, 4, 2], { marca: [2], xnombre: 'x: número de hermanos' }),
     },
@@ -305,7 +305,7 @@
         }
         if (t === 1) {
           const { c: q, ops } = conOpciones(() => casoRel(r, ids), q => opciones(q.p, [
-            { id: 'f', valor: q.fs[q.k], error: 'AT-RELATIVA', siFuera: v => `Miraste la fila correcta, pero ${v} usa los ${q.fs[q.k]} ${q.cx.uno} como si fueran el porcentaje. Falta compararlos con los ${q.n}.` },
+            { id: 'f', valor: q.fs[q.k], error: 'AT-RELATIVA', siFuera: v => `Miraste la fila correcta, pero ${v} toma el ${q.fs[q.k]} de la tabla como si fuera el porcentaje. Falta compararlo con el total, ${q.n}.` },
             { id: 'F', valor: 100 * suma(q.fs.slice(0, q.k + 1)) / q.n, error: 'AT-F-ACUMULADA', siFuera: v => `Dividir entre el total está bien, pero ${v} cuenta también a los que respondieron menos de ${q.k}. Piden solo los de ${q.k}.` },
             { id: 'resto', valor: 100 - q.p, error: 'AT-COMPLEMENTO', siFuera: v => `La cuenta está bien hecha, pero ${v} son los demás: los que no respondieron ${q.k}.` },
             { id: 'otros', valor: entero(100 * q.fs[q.k] / (q.n - q.fs[q.k])) ? 100 * q.fs[q.k] / (q.n - q.fs[q.k]) : NaN, error: 'AT-BASE', siFuera: v => `Para llegar a ${v} se divide entre los demás, ${q.n - q.fs[q.k]}. La parte se toma del total, que también incluye a esos ${q.fs[q.k]}.` },
@@ -397,7 +397,7 @@
       alternativas: ['105°', '102°', '210°', '17°', '51°'], correcta: '102°', errores: { '105°': (90 + 120) / 2, '210°': 90 + 120, '17°': 9 + 8, '51°': 17 / 120 * 360 },
       solucion: [e1('Los ángulos no se suman ni se promedian, porque cada círculo tiene otro total. Se pasa a alumnos.', ['90 ÷ 360 × 36 = 9', SEP, '120 ÷ 360 × 24 = 8']), e1('En las dos aulas hay 17 de 60 alumnos en ajedrez.', ['17 ÷ 60 × 360° = ', V('102°')])],
       explica: '**A** promedia los ángulos sin mirar que las aulas tienen distinto tamaño: 105°; **C** los suma: 210°; **D** escribe los 17 alumnos como grados, y **E** divide entre 120, el doble del total: 51°.', respuesta: [V('102°')] }),
-    ejemplo({ nivel: 3, titulo: 'Un dibujo que exagera', enunciado: 'Para mostrar que las ventas pasaron de 100 a 200 cajas, un afiche dibuja un círculo de 2 cm de diámetro y otro de 4 cm. ¿Cuántas veces el área del primero es el área del segundo?', datos: ['El área de un círculo crece con el cuadrado de su diámetro.'],
+    ejemplo({ nivel: 3, titulo: 'Un dibujo que exagera', enunciado: 'Para mostrar que las ventas pasaron de 100 a 200 cajas, un afiche dibuja un círculo de 2 cm de diámetro y otro de 4 cm. ¿Cuántas veces cabe el área del primer círculo en la del segundo?', datos: ['El área de un círculo crece con el cuadrado de su diámetro.'],
       alternativas: ['2', '8', '16', '6', '4'], correcta: '4', errores: { 2: 4 / 2, 8: 2 ** 3, 16: 4 ** 2, 6: 2 + 4 },
       solucion: [e1('El diámetro se duplicó. El ojo compara áreas, y el área crece con el cuadrado.', ['4 ÷ 2 = 2', SEP, '2² = ', '4']), e1('Las ventas se duplicaron, pero el dibujo se ve cuatro veces más grande: el afiche exagera.')],
       explica: '**A** da cuántas veces creció el diámetro, 2; **B** eleva 2 al cubo, como en un volumen: 8; **C** eleva al cuadrado los 4 cm sin comparar: 16, y **D** suma los diámetros: 6.', respuesta: ['4 veces'] }),
@@ -497,7 +497,7 @@
     },
     // Tipos (semilla % 4): 0 el ángulo · 1 cuántos son, desde el ángulo · 2 porcentaje en un histograma · 3 dos tajadas sin el total.
     ahoraTu: {
-      pieza: PZ, voz: '¿Te piden cuántos son o qué parte son?',
+      pieza: PZ, voz: '¿Qué parte del total es la tajada?',
       generar(s) {
         const r = azar(s), t = s % 4, ids = ['refrigerio', 'taller'];
         if (t === 2) {
@@ -864,7 +864,7 @@
       ],
     },
     regla: {
-      texto: 'En la media ponderada, cada dato se multiplica por su peso y la suma se divide entre la suma de los pesos. La armónica, H, promedia rapideces en distancias iguales: la más lenta pesa más, porque dura más. La geométrica, G, reemplaza a dos números que se multiplican sin cambiar su producto.',
+      texto: 'En la media ponderada, cada dato se multiplica por su peso y la suma se divide entre la suma de los pesos. La armónica, H, promedia rapideces en distancias iguales: con 60 y 40 km/h da 48. La geométrica, G, es el lado del cuadrado con la misma área que un rectángulo: con lados 4 y 9 da 6.',
       ecuacion: [xb, ' = ', fr(['suma de ', O('x'), ' × ', I('w')], ['suma de ', I('w')]), SEP, V('16'), ' = ', fr(['12 × 2 + 18 × 4'], '2 + 4'), SEP, V('H'), ' = ', fr('2ab', 'a + b'), SEP, V('G'), ' = ', { raiz: 'ab' }],
       condicion: 'los pesos son positivos y dicen cuánto cuenta cada dato. Las cuentas de H y G son para dos números positivos, a y b; si las distancias son distintas, H no sirve: se divide la distancia total entre el tiempo total.',
       voz: 'Primero los pesos; después, la cuenta.', dibujo: tablaPesos([12, 18], [2, 4]),
@@ -968,6 +968,10 @@
   const OCHO = [148, 150, 154, 157, 160, 163, 165, 169];
   const lug = (n, k) => k * (n + 1) / 4;
   const filaFig = (xs, o = {}) => ({ pieza: PZ, datos: Object.assign({ escena: 'fila', nombre: 'x: estatura (cm)', personas: xs.map((v, i) => ({ v, t: String(v), centro: !o.sin && [1, 2, 3].some(k => lug(xs.length, k) === i + 1) })), cortes: o.sin ? [] : [1, 2, 3].map(k => ({ en: lug(xs.length, k), t: ['', 'Q₁', 'Me', 'Q₃'][k] })) }, o.mas || {}), estado: {} });
+  // Lo que daría el mismo cuartil con otras maneras usuales de elegir el lugar: la mediana de cada mitad, el lugar
+  // 1 + k(n − 1)/4 y el lugar kn/4 (si es entero, entre ese dato y el siguiente; si no, el dato siguiente).
+  const otrosConvenios = (o, k) => { const n = o.length, m = Math.floor(n / 2), mitad = k === 1 ? o.slice(0, m) : o.slice(n - m), l = k * n / 4; return [mediana(mitad), enLugar(o, 1 + k * (n - 1) / 4), entero(l) ? (o[l - 1] + o[l]) / 2 : o[Math.ceil(l) - 1]]; };
+  const AVISO_Q = ' Con otra manera de elegir el lugar sí saldría ese valor; aquí se usa la de los Datos.';
   const donde = l => (entero(l) ? `sobre el ${l}.º` : `entre el ${Math.floor(l)}.º y el ${Math.ceil(l)}.º`);
   const CTX5 = {
     paginas: { en: n => `${n} alumnos anotaron cuántas páginas leyeron en la semana`, u: 'páginas', lo: 6, hi: 60 },
@@ -1012,9 +1016,9 @@
       solucion: [e1('Los lugares de los dos cuartiles, con 19 datos:', ['1 × 20 ÷ 4 = 5', SEP, '3 × 20 ÷ 4 = 15']), e1('Contando desde el menor, los puestos 4 a 8 tienen 11, y los puestos 15 a 19, 18.', [H('18'), ' − ', H('11'), ' = 7'])],
       explica: '**A** resta el mayor y el menor: 18 − 8 = 10; **B** resta la mediana y Q₁: 14 − 11 = 3; **C** resta Q₃ y la mediana: 18 − 14 = 4, y **E** da Q₃ sin restar Q₁: 18.', respuesta: ['7 puntos'] }),
     ejemplo({ nivel: 3, titulo: 'El dato escondido', enunciado: 'Ocho datos ordenados son 3, 6, a, 11, 14, 16, 20 y 24. Su primer cuartil es 7. ¿Cuánto vale a?', datos: [D_Q, D_ENTRE, 'a es el dato que no se conoce.'],
-      alternativas: ['7', '8', '10', '4', '6,25'], correcta: '10', errores: { 7: 7, 8: 2 * 7 - 6, 4: 4, '6,25': 6 + 0.25 },
+      alternativas: ['7', '9', '10', '4', '6,25'], correcta: '10', errores: { 7: 7, 9: 6 + 3, 4: 4, '6,25': 6 + 0.25 },
       solucion: [e1('Q₁ está en el lugar 2,25: un cuarto del camino entre el 6 y a.', ['1 × (8 + 1) ÷ 4 = 2,25']), e1('Ese cuarto mide 1, porque va de 6 a 7. El camino entero mide 4.', ['4 × (7 − 6) = 4', SEP, '6 + 4 = ', O('10')])],
-      explica: '**A** toma el cuartil como si fuera el dato; **B** cree que 7 está en la mitad entre 6 y a: da 8; **D** da la distancia entre 6 y a, 4, y **E** le suma 0,25 al 6, sin mirar la distancia: 6,25.', respuesta: [O('a = 10')] }),
+      explica: '**A** toma el cuartil como si fuera el dato; **B** suma al 6 solo los tres cuartos que faltan después del 7: 6 + 3 = 9; **D** da la distancia entre 6 y a, 4, y **E** le suma 0,25 al 6, sin mirar la distancia: 6,25.', respuesta: [O('a = 10')] }),
     ejemplo({ nivel: 3, titulo: 'Dos sedes', enunciado: 'Un examen se tomó en dos sedes: 240 postulantes en una y 160 en la otra. Ingresan los que superan el percentil 85 de su sede. ¿Cuántos ingresan en total, más o menos?', datos: [D_P],
       alternativas: ['340', '60', '36', '15', '30'], correcta: '60', errores: { 340: 0.85 * 400, 36: 0.15 * 240, 15: 15, 30: (36 + 24) / 2 },
       solucion: [e1('Si el 85 % queda por debajo, por encima queda el 15 % de cada sede.', ['0,15 × 240 = 36', SEP, '0,15 × 160 = 24']), e1('Se juntan las dos sedes.', ['36 + 24 = 60'])],
@@ -1131,12 +1135,13 @@
             { id: 'suma', valor: q.a + q.d, error: 'AT-SUMA', siFuera: v => `${v} le suma ${fm(q.d)} al dato. Se avanza ${fm(q.d)} de la distancia, que es ${q.b - q.a}.` },
             { id: 'otro', valor: cuartil(q.o, 4 - q.k), error: 'AT-CUAL', siFuera: v => `${v} es el otro cuartil, el ${q.k === 1 ? 'tercero' : 'primero'}. Aquí k vale ${q.k}.` },
           ], v => `${fm(v)} ${q.cx.u}`));
+          const otros = otrosConvenios(q.o, q.k); ops.forEach(o => { if (!o.correcta && otros.some(w => Math.abs(w - o._v) < 1e-9)) o.siFuera += AVISO_Q; });
           return { pregunta: `${q.cx.en(q.n)}, ya en orden: ${listaT(q.o)}. ¿Cuál es el ${NQ(q)} cuartil?`, datos: [D_Q, D_ENTRE], opciones: ops,
             solucion: { texto: `El lugar cae entre ${q.a} y ${q.b}. Se avanza ${fm(q.d)} de esa distancia.`, ecuacion: [`${q.k} × (${q.n} + 1) ÷ 4 = ${fm(q.l)}`, SEP, `${q.a} + ${fm(q.d)} × ${q.b - q.a} = `, H(fm(q.r))] } };
         }
         if (t === 2) {
           const { c: q, ops } = conOpciones(() => casoP(r, ['simulacro', 'mate']), q => opciones(q.r, [
-            { id: 'lado', valor: q.N - q.r, error: 'AT-LADO', siFuera: v => `La cuenta está bien hecha, pero ${v} son los del otro lado. El percentil dice cuántos quedan por debajo.` },
+            { id: 'lado', valor: q.N - q.r, error: 'AT-LADO', siFuera: v => `La cuenta está bien hecha, pero ${v.toLowerCase()} son los del otro lado. El percentil dice cuántos quedan por debajo.` },
             { id: 'p', valor: q.mas ? 100 - q.p : q.p, error: 'AT-RELATIVA', siFuera: v => `${v} de cada 100 está bien, pero rindieron ${q.N}. Falta llevar el porcentaje al total.` },
             { id: 'resta', valor: q.N - q.p, error: 'AT-PERCENTIL-PUESTO', siFuera: v => `${v} resta ${q.p} personas, como si el percentil fuera un puesto. Es un porcentaje.` },
             { id: 'cuarto', valor: q.p * 4, error: 'AT-BASE', siFuera: v => `${v} usa cuatro partes, como en los cuartiles. Los percentiles usan cien.` },
@@ -1203,7 +1208,7 @@
       solucion: [e1('Se compara la desviación con la media.', [CV, ' = 3 ÷ 15 × 100 = ', I('20 %')])], respuesta: [I('CV = 20 %')] }),
     ejemplo({ nivel: 1, titulo: 'Todos iguales', enunciado: 'Tres hermanas tienen un libro de 12 capítulos cada una, y las tres los terminaron. ¿Cuál es la varianza de los capítulos leídos: 12, 12 y 12?', datos: [D_VAR],
       solucion: [e1('La media es 12 y ningún dato se aleja de ella: todas las distancias son 0.', [S2, ' = 0 ÷ 3 = ', I('0')])], respuesta: [I('σ² = 0')] }),
-    ejemplo({ nivel: 1, titulo: 'Un sol más para todos', enunciado: 'Los menús de una calle tienen precios con desviación estándar de S/ 1,50. Todos suben S/ 2. ¿Cuál es la nueva desviación estándar?', datos: ['La desviación estándar mide distancias a la media.'],
+    ejemplo({ nivel: 1, titulo: 'Dos soles más para todos', enunciado: 'Los menús de una calle tienen precios con desviación estándar de S/ 1,50. Todos suben S/ 2. ¿Cuál es la nueva desviación estándar?', datos: ['La desviación estándar mide distancias a la media.'],
       solucion: [e1('Los precios suben S/ 2 y la media también. Las distancias entre ellos no cambian.')], respuesta: [I('S/ 1,50'), ', la misma'] }),
     ejemplo({ nivel: 2, titulo: 'Datos de una muestra', enunciado: 'De una fábrica se elige una muestra de cuatro tornillos. Sus medidas son 5, 5, 8 y 10 mm. ¿Cuál es la varianza muestral?', datos: [D_S2],
       solucion: [e1('La media es 7. Las distancias son 2, 2, 1 y 3.', ['4 + 4 + 1 + 9 = 18']), e1('Son una muestra de 4: se divide entre 3.', [MU, ' = 18 ÷ (4 − 1) = ', I('6')])], respuesta: [I('s² = 6')] }),
@@ -1225,9 +1230,9 @@
       solucion: [e1('Los cuatro suman 28 y los cuadrados de las distancias, 20. El 4 y el 8 ya aportan 9 y 1.', ['28 − 4 − 8 = 16', SEP, '20 − 9 − 1 = 10']), e1('a y b suman 16, y los cuadrados de sus distancias a 7 suman 10. Eso pasa con 9 y 1: b está 3 por encima y a, 1 por debajo.', ['7 + 3 = ', O('10'), SEP, '7 − 1 = 6'])],
       explica: '**B** da el valor de a, 6; **C** da la suma de a y b, 16; **D** reparte esa suma por igual: 8, y **E** pone b a 2 de la media: 9, pero así los cuadrados no suman 10.', respuesta: [O('b = 10')] }),
     ejemplo({ nivel: 3, titulo: 'Varianza desde una tabla', enunciado: 'En un edificio de 10 departamentos, 3 tienen 2 personas, 4 tienen 4 personas y 3 tienen 6 personas. ¿Cuál es la varianza del número de personas?', datos: [D_VAR],
-      alternativas: ['2,67', '1,55', '24', '1,2', '2,4'], correcta: '2,4', errores: { '2,67': 8 / 3, '1,55': Math.sqrt(2.4), 24: 24, '1,2': 12 / 10 },
+      alternativas: ['0,8', '1,55', '24', '1,2', '2,4'], correcta: '2,4', errores: { '0,8': 8 / 10, '1,55': Math.sqrt(2.4), 24: 24, '1,2': 12 / 10 },
       solucion: [e1('Hay tantos departamentos con 2 como con 6: la media es 4. Cada cuadrado entra tantas veces como departamentos hay.', ['3 × 4 + 4 × 0 + 3 × 4 = 24']), e1('Se divide entre los 10 departamentos.', [S2, ' = 24 ÷ 10 = ', I('2,4')])],
-      explica: '**A** cuenta cada valor una sola vez: 8 ÷ 3 ≈ 2,67; **B** da la desviación estándar, cerca de 1,55; **C** no divide entre los 10: 24, y **D** promedia las distancias sin elevarlas al cuadrado: 1,2.', respuesta: [I('σ² = 2,4')] }),
+      explica: '**A** cuenta cada cuadrado una sola vez: (4 + 0 + 4) ÷ 10 = 0,8; **B** da la desviación estándar, cerca de 1,55; **C** no divide entre los 10: 24, y **D** promedia las distancias sin elevarlas al cuadrado: 1,2.', respuesta: [I('σ² = 2,4')] }),
     ejemplo({ nivel: 3, titulo: 'De Celsius a Fahrenheit', enunciado: 'Las temperaturas de una semana, en °C, tienen varianza 25. Para pasarlas a °F, cada una se multiplica por 1,8 y se le suma 32. ¿Cuál es la desviación estándar en °F?', datos: [D_SIG],
       alternativas: ['41', '5', '45', '9', '16,2'], correcta: '9', errores: { 41: 9 + 32, 5: 5, 45: 1.8 * 25, '16,2': 1.8 * 1.8 * 5 },
       solucion: [e1('La desviación en °C es la raíz de la varianza.', [{ raiz: '25' }, ' = 5']), e1('Sumar 32 no cambia las distancias; multiplicar por 1,8 las hace 1,8 veces más grandes.', ['1,8 × 5 = ', I('9')])],
@@ -1289,13 +1294,13 @@
     // OMS, referencia 2007, estatura para la edad, mes 204: chicas media 162,85 y DE 6,69; chicos 175,16 y 7,64 (columna
     // StDev y M de las tablas de percentiles abiertas el 22 dic 2026). CV calculados aquí: 4,1 % y 4,4 %.
     mundo: {
-      hecho: 'Chicos y chicas de 17 varían casi igual en estatura',
+      hecho: 'A los 17 años: estatura media y desviación',
       parrafos: ['La Organización Mundial de la Salud publica cómo se reparten las estaturas por edad. A los 17 años, la media de las chicas es 162,9 cm y su desviación estándar, 6,7 cm.', 'En los chicos, la media es 175,2 cm y la desviación estándar, 7,6 cm: casi 1 cm más que en las chicas.'],
       pregunta: { texto: '¿Los chicos son mucho más distintos entre sí que las chicas?', opciones: [
         { id: 'c', texto: 'No: comparadas con su media, las dos varían casi igual', correcta: true },
         { id: 'si', texto: 'Sí: su desviación estándar es mayor', error: 'AT-CV', siFuera: 'Es mayor en centímetros, pero los chicos también son más altos. Falta comparar cada desviación con la media de su grupo.' },
         { id: 'media', texto: 'Sí: su media es mayor', error: 'AT-MEDIA-DISPERSION', siFuera: 'La media dice qué tan altos son, no cuánto se diferencian entre ellos.' }],
-        porque: 'El coeficiente de variación es cerca de 4,1 % en las chicas y 4,4 % en los chicos.' },
+        porque: 'Con esos números, el coeficiente de variación es cerca de 4,1 % en las chicas y de 4,3 % en los chicos.' },
       fuente: 'Organización Mundial de la Salud, referencia de crecimiento de 5 a 19 años: estatura para la edad (el CV se calculó aquí)',
       // https://www.who.int/tools/growth-reference-data-for-5to19-years/indicators/height-for-age
     },
@@ -1543,6 +1548,7 @@
     unidad: 'aritmetica.estadistica',
     version: '1.0.0',
     estado: 'completa',
+    calidad: 2,
     requiere: ['/nucleo/kit/piezas/arit-datos.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/recta.js', '/nucleo/estadistica3d.js', '/nucleo/kit/piezas/arit-estadistica-3d.js'],
     letras: {
       x: 'un dato: lo que se anotó de cada uno', f: 'frecuencia: cuántas veces sale un valor', h: 'frecuencia relativa: qué parte del total es', F: 'frecuencia acumulada: cuántos hay hasta ese valor',
