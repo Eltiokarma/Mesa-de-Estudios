@@ -2356,7 +2356,7 @@
       ejemplos: ['Su término de lugar 5 es 1/5.', 'Su cuarta suma parcial es 25/12.', 'No es geométrica: 1/2 ÷ 1 no es igual a 1/3 ÷ 1/2.'] },
   ];
   const HISTORIA = {
-    texto: 'Las series infinitas resultaron muy útiles para calcular, pero sumar infinitos términos con las reglas de las sumas finitas podía llevar a errores. En su Curso de análisis de 1821, Cauchy impulsó estudiar la convergencia de forma explícita. La pregunta que queda es qué significa sumar infinitos términos: se mira la sucesión de sumas parciales y su límite.',
+    texto: 'Cauchy fue el primero en estudiar con rigor las condiciones para que una serie infinita converja. Su Curso de análisis, de 1821, lo escribió para los estudiantes de la Escuela Politécnica. La pregunta que queda es qué significa sumar infinitos términos: se mira la sucesión de sumas parciales y su límite.',
     pregunta: '¿Se puede sumar algo que nunca termina?',
     fuente: { titulo: 'O’Connor y Robertson, Augustin-Louis Cauchy — MacTutor', url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Cauchy/' },
   };
