@@ -1,0 +1,19 @@
+{
+  "id": "situacion-comunicativa",
+  "titulo": "Situación comunicativa: quién escribe y para quién; hoy, mañana y nosotros; el trato; lo que hace la frase",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-verbal.texto-y-contexto"
+  ],
+  "temas": [
+    "Situación comunicativa",
+    "Relación entre emisor y destinatario",
+    "Contexto y situación"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}
