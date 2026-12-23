@@ -2005,3 +2005,74 @@ test('migrar: los casos de «La caja que se estira» pasan a «La caja que gira�
   assert.equal(est.coleccion[0].valores.k, 5, 'una sola vez');
   const limpio = {}; A.migrar(limpio); assert.equal(limpio.mesaCajaRutasRM, undefined, 'sin nada que mudar no deja marca');
 });
+
+// 23 dic (etapa 19): Prisma y pirámide, rehecha; prisma, piramide y tronco-de-piramide con otra Predice; tronco-de-prisma
+// con la misma; salieron paralelepipedo y semejanza-de-solidos.
+test('Etapa 19, Prisma y pirámide rehecha: predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las seis', () => {
+  const U = 'geometria.prisma-y-piramide';
+  const IDS = ['prisma', 'paralelepipedo', 'piramide', 'tronco-de-piramide', 'tronco-de-prisma', 'semejanza-de-solidos'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-20' }, teoria: { [U]: { ideas: Object.fromEntries(IDS.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  A.migrar(est);
+  assert.equal(est.prediccionPPI, 1);
+  assert.equal(est.estudiadaPPI, 1);
+  for (const i of ['prisma', 'piramide', 'tronco-de-piramide']) assert.equal(est.teoria[U].ideas[i].prediccion, undefined, `${i}: otra Predice, se vuelve a preguntar`);
+  assert.equal(est.teoria[U].ideas['tronco-de-prisma'].prediccion, 'c', 'misma Predice: se conserva');
+  assert.equal(est.teoria[U].ideas.prisma.hecha, true, 'la idea sigue hecha');
+  assert.equal(est.marcadas[U], '2026-11-20', 'terminó las seis de antes: conserva «Ya la estudié»');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { prisma: { hecha: true }, piramide: { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las seis: le quedan por hacer');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+});
+
+// 23 dic (etapa 19): Óptica geométrica, rehecha; sus seis ids con otra Predice.
+test('Etapa 19, Óptica geométrica rehecha: predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las seis', () => {
+  const U = 'fisica.optica-geometrica';
+  const IDS = ['snell', 'reflexion-total', 'espejo-plano', 'espejo-concavo', 'lente-delgada', 'fabricante'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-20' }, teoria: { [U]: { ideas: Object.fromEntries(IDS.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  A.migrar(est);
+  assert.equal(est.prediccionOG, 1);
+  assert.equal(est.estudiadaOG, 1);
+  for (const i of IDS) assert.equal(est.teoria[U].ideas[i].prediccion, undefined, `${i}: otra Predice, se vuelve a preguntar`);
+  assert.equal(est.teoria[U].ideas['espejo-concavo'].hecha, true, 'la idea sigue hecha');
+  assert.equal(est.marcadas[U], '2026-11-20', 'terminó las seis: conserva «Ya la estudié»');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { snell: { hecha: true }, 'reflexion-total': { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las seis: no se marca');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+});
+
+// 23 dic (etapa 19): Inducción electromagnética, rehecha; cinco de sus seis ids con otra Predice (generador, la misma).
+test('Etapa 19, Inducción electromagnética rehecha: predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las seis', () => {
+  const U = 'fisica.induccion-electromagnetica';
+  const IDS = ['flujo', 'faraday', 'lenz', 'barra-movil', 'generador', 'transformador'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-21' }, teoria: { [U]: { ideas: Object.fromEntries(IDS.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  A.migrar(est);
+  assert.equal(est.prediccionIEM, 1);
+  assert.equal(est.estudiadaIEM, 1);
+  for (const i of IDS.filter(i => i !== 'generador')) assert.equal(est.teoria[U].ideas[i].prediccion, undefined, `${i}: otra Predice, se vuelve a preguntar`);
+  assert.equal(est.teoria[U].ideas.generador.prediccion, 'c', 'generador pregunta lo mismo: conserva su respuesta');
+  assert.equal(est.teoria[U].ideas.lenz.hecha, true, 'la idea sigue hecha');
+  assert.equal(est.marcadas[U], '2026-11-21', 'terminó las seis: conserva «Ya la estudié»');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { flujo: { hecha: true }, faraday: { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las seis: no se marca');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+});
+
+// 23 dic (etapa 19): Cilindro, cono y esfera, rehecha; sus seis ids con otra Predice.
+test('Etapa 19, Cilindro, cono y esfera rehecha: predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las seis', () => {
+  const U = 'geometria.solidos-de-revolucion';
+  const IDS = ['cilindro', 'cono', 'desarrollo', 'esfera', 'zona-y-casquete', 'pappus'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-21' }, teoria: { [U]: { ideas: Object.fromEntries(IDS.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  A.migrar(est);
+  assert.equal(est.prediccionSR, 1);
+  assert.equal(est.estudiadaSR, 1);
+  for (const i of IDS) assert.equal(est.teoria[U].ideas[i].prediccion, undefined, `${i}: otra Predice, se vuelve a preguntar`);
+  assert.equal(est.teoria[U].ideas.esfera.hecha, true, 'la idea sigue hecha');
+  assert.equal(est.marcadas[U], '2026-11-21', 'terminó las seis: conserva «Ya la estudié»');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { cilindro: { hecha: true }, cono: { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las seis: no se marca');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+});

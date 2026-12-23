@@ -608,6 +608,29 @@
     // la nueva le queda por hacer.
     { u: 'aritmetica.logica-proposicional', p: 'prediccionLP', e: 'estudiadaLP',
       cambian: ['conectivos', 'condicional', 'tautologia', 'de-morgan', 'cuantificadores'], antes: ['conectivos', 'condicional', 'tautologia', 'de-morgan', 'cuantificadores'] },
+    // Etapa 19 (23 dic): Prisma y pirámide conservó prisma, piramide, tronco-de-piramide y tronco-de-prisma; los tres
+    // primeros con otra Predice (tronco-de-prisma pregunta lo mismo, con las mismas opciones). Salieron paralelepipedo y
+    // semejanza-de-solidos; entraron prisma-oblicuo y volumen-piramide (docs/etapa19/propuesta-geometria.prisma-y-piramide.md,
+    // decisiones 1 y 7). Quien terminó las seis de antes conserva «Ya la estudié»; las dos nuevas le quedan por hacer.
+    { u: 'geometria.prisma-y-piramide', p: 'prediccionPPI', e: 'estudiadaPPI',
+      cambian: ['prisma', 'piramide', 'tronco-de-piramide'], antes: ['prisma', 'paralelepipedo', 'piramide', 'tronco-de-piramide', 'tronco-de-prisma', 'semejanza-de-solidos'] },
+    // Etapa 19 (23 dic): Óptica geométrica conservó sus seis ids, los seis con otra Predice, sin sumar ideas
+    // (docs/etapa19/propuesta-fisica.optica-geometrica.md). Las predicciones viejas sin huella se vuelven a preguntar, una
+    // vez; quien terminó las seis conserva «Ya la estudié».
+    { u: 'fisica.optica-geometrica', p: 'prediccionOG', e: 'estudiadaOG',
+      cambian: ['snell', 'reflexion-total', 'espejo-plano', 'espejo-concavo', 'lente-delgada', 'fabricante'], antes: ['snell', 'reflexion-total', 'espejo-plano', 'espejo-concavo', 'lente-delgada', 'fabricante'] },
+    // Etapa 19 (23 dic): Inducción electromagnética conservó sus seis ids, sin sumar ideas; cinco con otra Predice (las de
+    // las ideas 2, 3, 4 y 6 las adelantaba la mesa 3D «Donde nace la corriente»); generador pregunta lo mismo, con las
+    // mismas opciones (docs/etapa19/propuesta-fisica.induccion-electromagnetica.md). Las predicciones viejas sin huella de
+    // las cinco se vuelven a preguntar, una vez; quien terminó las seis conserva «Ya la estudié».
+    { u: 'fisica.induccion-electromagnetica', p: 'prediccionIEM', e: 'estudiadaIEM',
+      cambian: ['flujo', 'faraday', 'lenz', 'barra-movil', 'transformador'], antes: ['flujo', 'faraday', 'lenz', 'barra-movil', 'generador', 'transformador'] },
+    // Etapa 19 (23 dic): Cilindro, cono y esfera conservó sus seis ids, los seis con otra Predice, sin sumar ideas
+    // (zona-y-casquete pasó antes que esfera; la de esfera la adelantaba la mesa «El torno»;
+    // docs/etapa19/propuesta-geometria.solidos-de-revolucion.md). Las predicciones viejas sin huella se vuelven a
+    // preguntar, una vez; quien terminó las seis conserva «Ya la estudié».
+    { u: 'geometria.solidos-de-revolucion', p: 'prediccionSR', e: 'estudiadaSR',
+      cambian: ['cilindro', 'cono', 'desarrollo', 'zona-y-casquete', 'esfera', 'pappus'], antes: ['cilindro', 'cono', 'desarrollo', 'esfera', 'zona-y-casquete', 'pappus'] },
   ];
   // Borra, una sola vez (su marca), las predicciones guardadas sin huella de las ideas que se rehicieron con otra
   // predicción y conservaron su id. Las que traen huella (prediccionDe) las revisa la app al abrir la idea.
