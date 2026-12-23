@@ -1030,7 +1030,9 @@
   // El arco del compás por debajo de C, recortado para no salir de la ventana (la pieza no recorta).
   function arcoCompas(Cp, av, L, desde) {
     const lim = (k, sg) => sg * acos(Math.max(-1, Math.min(1, k)));
-    const de = Math.max(-172, lim((-0.7 - Cp[0]) / av, -1)), hasta = Math.min(-8, lim((L - 0.3 - Cp[0]) / av, -1));
+    // El arco pasa 14° de cada corte y no sube más (como mucho hasta −40° y −140°): más largo, cruzaba los rótulos de a y de b.
+    const corte = av > Cp[1] ? asen(Cp[1] / av) : 90;
+    const de = Math.max(-172, lim((-0.7 - Cp[0]) / av, -1), Math.min(-140, -180 + corte - 14)), hasta = Math.min(-8, lim((L - 0.3 - Cp[0]) / av, -1), Math.max(-40, -corte + 14));
     const piso = (-1.1 - Cp[1]) / av, base = { cx: Cp[0], cy: Cp[1], r: av, espiral: 0, flecha: false, color: 'o', grosor: 'contorno', desde };
     if (piso <= -1) return [Object.assign({ de, a: hasta }, base)];
     const t = asen(piso);
@@ -1081,7 +1083,7 @@
     dos: ['a > 6', '0 < a < 6', '6 < a < 12', 'a < 12', 'a = 6'],
     obtuso: ['21°', '127°', '37°', '143°', '74°'],
     cobtuso: ['127°', '111°', '37°', '74°', '53°'],
-    minimo: ['4', '5', '6', '10', '11'],
+    minimo: ['4', '5', '6', '7', '14'],
     suma: ['10', '2,8', '16', '12,8', '7,2'],
   };
   const figC = (Ad, bv, av, o = {}) => ({ pieza: PL, datos: compas(Ad, bv, av, o).datos, estado: {} });
@@ -1169,13 +1171,14 @@
         { texto: ['Con 53°, ', CC, ' = 180° − 16° − 53° = 111°, obtuso. Con 127°, ', CC, ' = 37°, agudo. Queda ', BB, ' = 53°.'], ecuacion: junto([BB, ' = 53°']) },
         { texto: ['127° es el otro B; 111° y 37° son valores de C; 74° = 90° − 16° supone C recto.'] }],
       respuesta: [letra(ALT2.cobtuso, '53°'), ', ', BB, ' = 53°'] },
-    { nivel: 3, titulo: 'El menor lado a',
-      enunciado: 'En un triángulo, A = 30° y b = 10. ¿Cuál es el menor valor entero de a para que exista al menos un triángulo?',
+    { nivel: 3, titulo: '¿Cuántos lados a sirven?',
+      enunciado: 'En un triángulo, A = 37° y b = 15. ¿Cuántos valores enteros de a dan dos triángulos distintos?',
       alternativas: ALT2.minimo,
-      datos: [D_H, senos(30)],
-      solucion: [{ texto: ['La altura mide h = 10 · sen 30° = 5. Con ', aa, ' = 5 el lado toca la base: hay un triángulo, rectángulo.'], ecuacion: junto([aa, ' ≥ 5']) },
-        { texto: ['4 no llega a la base; 6 ya da dos triángulos, pero no es el menor; 10 es el lado b; 11 pide a > b, que no hace falta.'] }],
-      respuesta: [letra(ALT2.minimo, '5'), ', ', aa, ' = 5'] },
+      datos: [D_H, senos(37)],
+      solucion: [{ texto: ['La altura mide h = 15 · sen 37° = 9. Hay dos triángulos cuando ', aa, ' pasa la altura y no llega a ', bb, '.'], ecuacion: junto(['9 < ', aa, ' < 15']) },
+        { texto: ['Los enteros entre 9 y 15, sin contarlos, son 10, 11, 12, 13 y 14.'], ecuacion: junto(['5 valores']) },
+        { texto: ['4 deja fuera uno de los cinco; 6 cuenta también a = 9, que toca la base una sola vez; 7 cuenta además a = 15, que da un solo triángulo; 14 cuenta todos los enteros menores que 15.'] }],
+      respuesta: [letra(ALT2.minimo, '5'), ', 5 valores'] },
     { nivel: 3, titulo: 'La suma de los dos c',
       enunciado: 'En un triángulo, A = 37°, b = 8 y a = 6. Hay dos triángulos posibles. ¿Cuánto suman los dos valores del lado c?',
       alternativas: ALT2.suma,
@@ -1361,8 +1364,9 @@
     { nivel: 2, titulo: 'El ángulo mayor', figura: figLC(120, 3, 5, { a: '7', b: '3', c: '5' }, { dib: true }),
       enunciado: 'Los lados de un triángulo miden 3, 5 y 7. ¿Cuánto mide su ángulo mayor?' + NO_ESC,
       datos: [LC_DATO, cosenos(60, 120), 'En todo triángulo, el ángulo mayor está frente al lado mayor.'],
-      solucion: [{ texto: ['El ángulo mayor está frente al lado de 7.'], ecuacion: junto(['cos θ = ', frac('9 + 25 − 49', '2 · 3 · 5'), ' = ', frac('−15', '30'), ' = −', frac('1', '2')]) },
-        { texto: ['Coseno negativo: es obtuso.'], ecuacion: junto(['θ = ', dH('120°')]) }],
+      solucion: [{ texto: ['El ángulo mayor está frente al lado de 7: es ', AA, ', con ', aa, ' = 7. Se escribe la ley de cosenos con los tres lados.'], ecuacion: junto(['49 = 9 + 25 − 2 · 3 · 5 · cos ', AA]) },
+        { texto: ['Se despeja cos ', AA, ': pasa el 34 restando y el −30 dividiendo.'], ecuacion: junto(['cos ', AA, ' = ', frac('49 − 34', '−30'), ' = −', frac('1', '2')]) },
+        { texto: ['Coseno negativo: es obtuso.'], ecuacion: junto([AA, ' = ', dH('120°')]) }],
       respuesta: [dH('120°')] },
     { nivel: 2, titulo: '¿Agudo u obtuso?',
       enunciado: 'Los lados de un triángulo miden 4, 5 y 7. ¿Su ángulo mayor es agudo, recto u obtuso?',
@@ -1601,7 +1605,8 @@
       enunciado: jN('Dos personas, P y Q, están a 40 m una de otra, a lados opuestos de una torre. P ve la punta T con 30° de elevación; Q, con 60°. ¿Cuánto mide la torre?'),
       datos: [tanDato(30, 60)],
       solucion: [{ texto: ['La torre es la altura del triángulo PQT y cae entre P y Q. Desde cada persona, la distancia al pie es la altura entre la tangente.'], ecuacion: junto(['PH = h√3', SEP, 'HQ = ', frac('h√3', '3')]) },
-        { texto: ['Los dos tramos suman 40 m.'], ecuacion: junto([frac('4h√3', '3'), ' = 40  ⇒  h = ', frac('30', '√3'), ' = 10√3 m ≈ 17,32 m']) }],
+        { texto: ['Los dos tramos suman 40 m. Con el mismo denominador, h√3 es 3h√3/3.'], ecuacion: junto(['h√3 + ', frac('h√3', '3'), ' = ', frac('4h√3', '3'), ' = 40']) },
+        { texto: ['Se despeja h√3 y después h; para quitar la raíz de abajo se multiplica arriba y abajo por √3.'], ecuacion: junto(['h√3 = 30  ⇒  h = ', frac('30', '√3'), ' = ', frac('30√3', '3'), ' = 10√3 m ≈ 17,32 m']) }],
       respuesta: ['10√3 m ≈ 17,32 m'] },
     { nivel: 2, titulo: 'La altura cae afuera', figura: figB(135, 30, { B: '135°', C: '30°', a: '6√3 − 6' }, { altura: { pie: 'H', texto: '?' }, extra: { angulos: [] } }),
       enunciado: 'En el triángulo ABC, B = 135°, C = 30° y BC = 6√3 − 6. ¿Cuánto mide la altura desde A?',
@@ -1789,8 +1794,8 @@
       respuesta: [cc, ' = ', neg('4')] },
     { nivel: 1, titulo: 'La tangente de la semidiferencia',
       enunciado: 'En el triángulo ABC, a = 7, b = 3 y C = 60°. ¿Cuánto vale tan ((A − B)/2)?',
-      datos: [LT_DATO, '(A + B)/2 = 90° − C/2 = 60°; tan 60° = √3.'],
-      solucion: [{ texto: ['(A + B)/2 sale de C; se despeja la tangente de la semidiferencia.'],
+      datos: [LT_DATO, 'Los ángulos de un triángulo suman 180°.', 'tan 60° = √3.'],
+      solucion: [{ texto: ['A + B = 180° − 60° = 120°: su mitad, (A + B)/2, mide 60°. Se despeja la tangente de (A − B)/2.'],
         ecuacion: junto(['tan ((A − B)/2) = ', frac('7 − 3', '7 + 3'), ' · √3 = ', neg('2√3/5'), ' ≈ 0,69']) }],
       respuesta: [neg('2√3/5'), ' ≈ 0,69'] },
     { nivel: 1, titulo: 'Con un ángulo recto',
@@ -1867,9 +1872,9 @@
     { nivel: 3, titulo: '¿Qué triángulo es?',
       enunciado: 'En el triángulo ABC se cumple b cos C = c cos B. ¿Qué tipo de triángulo es?',
       alternativas: ALT5.forma,
-      datos: [LP_DATO, 'Ley de senos: b/sen B = c/sen C.', 'sen (B − C) = sen B cos C − cos B sen C.'],
-      solucion: [{ texto: ['Por la ley de senos, b y c son proporcionales a sen B y sen C.'], ecuacion: junto(['sen B cos C − cos B sen C = 0  ⇒  sen (B − C) = 0']) },
-        { texto: ['B − C = 0: B = C, y los lados de enfrente son iguales.'], ecuacion: junto(['b = c']) },
+      datos: [LP_DATO, 'Lo mismo vale sobre el lado a: a = b cos C + c cos B.'],
+      solucion: [{ texto: ['Sobre el lado a caen dos sombras, b cos C y c cos B, y suman a. Si son iguales, cada una mide a/2: la altura desde A cae en el punto medio de BC.'], ecuacion: junto(['b cos C = c cos B = ', frac('a', '2')]) },
+        { texto: ['Los dos triángulos rectángulos que deja esa altura tienen los mismos catetos: sus hipotenusas, AC y AB, son iguales.'], ecuacion: junto(['b = c']) },
         { texto: ['Equilátero pide además a = b; rectángulo en A, obtusángulo o escaleno no salen de la igualdad.'] }],
       respuesta: [letra(ALT5.forma, 'Isósceles, con b = c'), ', isósceles, con b = c'] },
   ];
@@ -2066,11 +2071,12 @@
       solucion: [{ texto: ['En C se dibuja la línea norte-sur. Visto desde C, A está con rumbo S 40° O; B, con rumbo S 20° E. Los dos nacen en el sur, hacia lados opuestos: se suman.'], ecuacion: junto(['ángulo ACB = 40° + 20° = 60°']) },
         { texto: ['Ley de cosenos con 8, 3 y 60°.'], ecuacion: junto(['AB² = 64 + 9 − 2 · 8 · 3 · ', frac('1', '2'), ' = 49  ⇒  AB = ', neg('7 km')]) }],
       respuesta: [neg('7 km')] },
-    { nivel: 2, titulo: 'Una ruta perpendicular', figura: figR([['N', 35, 'O'], ['N', 55, 'E']], { arcos: ['35°', null], entre: '90°' }),
-      enunciado: 'Un bote navega con rumbo N 35° O. Otro sale del mismo puerto en una ruta perpendicular, hacia el noreste. ¿Cuál es su rumbo?',
-      datos: [R_DATO],
-      solucion: [{ texto: ['Las rutas forman 90°. Del lado oeste del norte hay 35°; lo que falta va del lado este.'], ecuacion: junto(['90° − 35° = 55°  ⇒  ', dH('N 55° E')]) }],
-      respuesta: [dH('N 55° E')] },
+    { nivel: 2, titulo: 'Un giro que cruza el norte', figura: figR([['N', 35, 'O'], ['S', 65, 'E']], { arcos: ['35°', null], entre: '150°' }),
+      enunciado: 'Un bote navega con rumbo N 35° O. Otro sale del mismo puerto por una ruta que forma 150° con la primera, girando en sentido horario. ¿Cuál es su rumbo?',
+      datos: [R_DATO, 'Sentido horario: del norte hacia el este.'],
+      solucion: [{ texto: ['De los 150°, los primeros 35° llegan hasta el norte. Quedan 115° desde el norte hacia el este.'], ecuacion: junto(['150° − 35° = 115°']) },
+        { texto: ['115° pasa del este, que está a 90°: la ruta queda del lado sur y se mide desde el sur.'], ecuacion: junto(['180° − 115° = 65°  ⇒  ', dH('S 65° E')]) }],
+      respuesta: [dH('S 65° E')] },
     { nivel: 2, titulo: 'Al sur del oeste', figura: figR([['S', 70, 'O']], { arcos: [null], rot: ['20° bajo el oeste'] }),
       enunciado: 'Una avioneta vuela en una dirección que forma 20° con el oeste, hacia el sur. ¿Cuál es su rumbo?',
       datos: ['El rumbo S θ O se mide desde el sur, girando θ hacia el oeste.'],

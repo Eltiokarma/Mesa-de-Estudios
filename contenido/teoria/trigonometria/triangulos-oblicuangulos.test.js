@@ -86,7 +86,7 @@ const ESPERADO = {
   'proyecciones-tangentes#15': 'Isósceles, con b = c',
   'rumbos#1': 'N 35° E', 'rumbos#2': entre(['N', 20, 'E'], ['N', 60, 'E']), 'rumbos#3': entre(['N', 25, 'E'], ['N', 35, 'O']),
   'rumbos#4': entre(['N', 50, 'E'], ['S', 30, 'E']), 'rumbos#5': 'S 40° O', 'rumbos#6': ley.cosenos(3, 5, entre(['N', 25, 'E'], ['S', 35, 'E'])),
-  'rumbos#7': ley.cosenos(8, 3, entre(['S', 40, 'O'], ['S', 20, 'E'])), 'rumbos#8': 'N 55° E', 'rumbos#9': 'S 70° O',
+  'rumbos#7': ley.cosenos(8, 3, entre(['S', 40, 'O'], ['S', 20, 'E'])), 'rumbos#8': 'S 65° E', 'rumbos#9': 'S 70° O',
   'rumbos#10': ley.cosenos(6, 8, entre(['N', 30, 'E'], ['S', 60, 'E'])), 'rumbos#11': entre(['S', 15, 'O'], ['N', 45, 'O']),
   'rumbos#12': 10 / (1 / Math.tan(45 * RAD) + 1 / Math.tan(30 * RAD)), 'rumbos#13': 'S 60° E',
   'rumbos#14': ley.cosenos(5, 8, entre(['N', 20, 'E'], ['N', 40, 'O'])), 'rumbos#15': 'N 25° O',
@@ -136,8 +136,8 @@ test('el caso ambiguo: cada ejemplo que cuenta triángulos coincide con la fuerz
   for (const [A, b, a, n] of casos) assert.equal(cuantos(A, b, a), n, `A=${A} b=${b} a=${a}`);
   // «6 < a < 12» con A = 30° y b = 12: se barre a
   for (let a = 1; a <= 20; a += 0.5) assert.equal(cuantos(30, 12, a) === 2, a > 6 && a < 12, `a=${a}`);
-  // el menor entero con al menos un triángulo (A = 30°, b = 10)
-  assert.equal([1, 2, 3, 4, 5, 6].find(a => cuantos(30, 10, a) > 0), 5);
+  // cuántos enteros a dan dos triángulos con A = 37° y b = 15 (ejemplo 14)
+  assert.equal(Array.from({ length: 30 }, (_, k) => k + 1).filter(a => cuantos(37, 15, a) === 2).length, 5);
 });
 
 test('Predice: la opción correcta sale de las cuentas propias', () => {
@@ -322,4 +322,32 @@ test('lector en frío: con la altura dentro de la base, la medida de la base va 
   }
   // Las cotas de Mira (que-ley y proyecciones) van por debajo: arriba tapaban los ángulos.
   for (const id of ['que-ley', 'proyecciones-tangentes']) assert.ok(idea(id).mira.datos.cotas.every(c => c.lado === 1), id);
+});
+
+test('segunda pasada del lector: resueltos que no saltan pasos, Datos que no regalan y el arco del compás corto', () => {
+  const ej = (id, n) => idea(id).ejemplos[n - 1], sol = e => e.solucion.map(s => plano(s.texto) + ' ' + plano(s.ecuacion || '')).join(' ');
+  // 08: el despeje de cos A se muestra, con la letra del triángulo (sin θ).
+  assert.ok(!/θ/.test(sol(ej('ley-de-cosenos', 8))) && /49 = 9 \+ 25 − 2 · 3 · 5 · cos A/.test(sol(ej('ley-de-cosenos', 8))));
+  // 11: los pasos entre 4h√3/3 = 40 y h = 30/√3.
+  assert.match(sol(ej('que-ley', 8)), /h√3 = 30/);
+  // 13: Datos no trae hecha la semisuma.
+  assert.ok(!ej('proyecciones-tangentes', 3).datos.some(d => /= 60°/.test(plano(d))));
+  // Ejemplo 15 de proyecciones: se resuelve con la ley que listan sus Datos.
+  const e15 = ej('proyecciones-tangentes', 15);
+  assert.ok(!e15.datos.some(d => /Ley de senos/.test(plano(d))) && /sombras/.test(sol(e15)));
+  // Niveles: el nivel 3 del caso ambiguo cuenta enteros en un intervalo; el nivel 2 de rumbos cruza el norte y el este.
+  assert.match(plano(ej('caso-ambiguo', 14).enunciado), /¿Cuántos valores enteros/);
+  assert.match(plano(ej('rumbos', 8).respuesta), /S 65° E/);
+  // El arco del compás pasa 14° de cada corte y no más (cruzaba «a = 3,6» y «b = 6»).
+  for (const d of [idea('caso-ambiguo').lee.tarjetas[1].dibujo.datos, idea('caso-ambiguo').juega.dibujo({ a: 4.5 }).datos]) {
+    const arcos = d.arcos.filter(a => a.color === 'o');
+    assert.ok(arcos.length && arcos.every(a => a.de >= -155 && a.a <= -25), JSON.stringify(arcos.map(a => [a.de, a.a])));
+  }
+  // Papel p4 ya no repite el ejemplo 13 de que-ley (37°, 45° y 28).
+  const p4 = require('../../../plantillas/trig-leyes-triangulo/papel.json').problemas.find(p => p.id === 'p4');
+  assert.ok(!/BC = 28\b/.test(p4.enunciado) && /BC = 28\b/.test(plano(ej('que-ley', 13).enunciado)));
+  assert.ok(cerca(35 / (4 / 3 + 1), 15) && /D\) 15/.test(p4.respuesta));
+  // tob-02: cada forma da las tangentes que usa.
+  const tob = require('../../../catalogo/pruebas/trigonometria.json'), par = tob.pares.concat(tob.reserva || []).find(x => (x.par || x.id) === 'tob-02');
+  assert.match(par.A.enunciado, /tan 45° = 1/); assert.match(par.B.enunciado, /tan 53° = 4\/3/);
 });
