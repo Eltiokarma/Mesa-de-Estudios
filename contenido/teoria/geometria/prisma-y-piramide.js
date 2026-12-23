@@ -1931,7 +1931,7 @@
   const MUNDO6 = {
     hecho: 'Cuánta tierra sacar de un terreno',
     parrafos: [
-      'Antes de construir, los ingenieros calculan cuánta tierra hay que excavar. Uno de los métodos más usados es el de la cuadrícula: se marca el terreno en celdas iguales y se mide el corte en cada esquina.',
+      'Antes de construir, los ingenieros calculan cuánta tierra hay que excavar. Un método clásico es el de la cuadrícula: se marca el terreno en celdas iguales y se mide el corte en cada esquina.',
       'Si la cara de arriba de una celda es plana, su diagonal la parte en dos troncos de prisma triangulares. Al sumarlos, el volumen de la celda resulta ser su área por el promedio de los cortes de sus cuatro esquinas, y el total es la suma de todas las celdas.',
     ],
     // La celda cuadrada de la pregunta, a escala (10 m de lado; cortes 1,2, 1,5, 2,1 y 1,8 en orden), con la cara de arriba
@@ -1953,7 +1953,7 @@
       ],
       porque: 'El promedio de los cuatro cortes es 6,6 ÷ 4 = 1,65 m, y 100 · 1,65 = 165 m³.',
     },
-    fuente: 'Universidad de Washington, curso CIVE 316, «Earthwork»: método de la cuadrícula.',
+    fuente: 'T. U. Taylor, «Prismoidal Formulae and Earthwork» (1898), en archive.org: el método de la cuadrícula.',
   };
 
   const tpIdea = {
