@@ -1,0 +1,103 @@
+{
+  "titulo": "Conjuntos: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "En la feria, el premio es para las bolillas del conjunto A: {x ∈ ℕ / 9 < x < 13}. ¿Cuántos elementos tiene A? Datos: «/» se lee «tal que»: {x / …} reúne los x que cumplen lo que sigue. ℕ: los números naturales 0, 1, 2, 3, …. n(A): el número de elementos distintos de A. Un elemento repetido en la lista se cuenta una vez. Alternativas: A) 3   B) 12   C) 5   D) 4",
+      "respuesta": "A) 3",
+      "pasos": [
+        "Se escribe A por extensión y se cuentan sus elementos distintos.",
+        "El primero es 10 y el último, 12: de 10 a 12 hay 12 − 10 + 1 = 3 números.",
+        "A = {10; …; 12}   ·   n(A) = 3",
+        "Se revisan los extremos: el 9 no entra y el 13 no entra."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Sea A = {10; 13; 6; 7; 15; 5; 15; 6}. ¿Cuántos subconjuntos tiene A? Datos: n(A): el número de elementos distintos de A. Un elemento repetido en la lista se cuenta una vez. Si A tiene n(A) elementos, tiene 2 elevado a n(A) subconjuntos. ∅ ⊂ A y A ⊂ A para cualquier conjunto A. Alternativas: A) 12   B) 63   C) 256   D) 64   E) 36",
+      "respuesta": "D) 64",
+      "pasos": [
+        "Cada elemento entra o no entra: n[P(A)] = 2 elevado a n(A).",
+        "Con 6 elementos:",
+        "n[P(A)] = 2⁶ = 64",
+        "64 incluye a ∅ y a A: los dos son subconjuntos."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Sean A = {1; 5; 7; 12} y B = {1; 4; 7; 10; 11}. ¿Cuál es A ∪ B? Datos: A ∪ B: los elementos que están en A, en B o en los dos. Alternativas: A) {1; 4; 5; 7; 10; 11; 12}   B) {4; 5; 10; 11; 12}   C) {1; 7}   D) {5; 12}",
+      "respuesta": "A) {1; 4; 5; 7; 10; 11; 12}",
+      "pasos": [
+        "A ∪ B: los elementos que están en A, en B o en los dos.",
+        "Se revisa cada elemento con esa condición.",
+        "A ∪ B = {1; 4; 5; 7; 10; 11; 12}",
+        "Cada elemento de la respuesta cumple la condición, y ninguno se repite."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "En una encuesta, 18 vecinos comen pan y 20 toman avena; 9 de ellos hacen las dos cosas. ¿Cuántos hacen solo una de las dos cosas? Datos: n(A − B) = n(A) − n(A ∩ B). n(A ∪ B) = n(A) + n(B) − n(A ∩ B). Alternativas: A) 20   B) 29   C) 38   D) 9",
+      "respuesta": "A) 20",
+      "pasos": [
+        "Los que hacen las dos cosas están dentro de los dos totales: se restan una vez para la unión, y del total de su grupo para «solo».",
+        "Solo el primero, 18 − 9 = 9; solo el segundo, 20 − 9 = 11.",
+        "9 + 11 = 20",
+        "Las regiones suman la unión: 9 + 9 + 11 = 29."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "En la feria, 9 alumnos están en danza y ajedrez, 8 en danza y teatro, y 7 en ajedrez y teatro. Cada dato incluye a los 4 de los tres talleres. ¿Cuántos están en al menos dos talleres? Datos: Cada dato de dos grupos, como n(A ∩ B), cuenta también a los que están en los tres. Exactamente dos: en dos grupos y no en el tercero. Al menos dos: en dos o en tres. Alternativas: A) 12   B) 24   C) 16   D) 20",
+      "respuesta": "C) 16",
+      "pasos": [
+        "Se llena desde el centro: cada región «solo dos» es el dato de la pareja menos los de los tres.",
+        "Solo dos: 9 − 4 = 5, 8 − 4 = 4 y 7 − 4 = 3.",
+        "5 + 4 + 3 + 4 = 16",
+        "Los 4 del centro entran una sola vez."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "El comedor ofrece 5 platos y 4 bebidas. Un pedido es un par (plato; bebida). ¿Cuántos pedidos distintos hay? Datos: A × B: los pares (a; b) con a ∈ A y b ∈ B. n(A × B) = n(A) · n(B). Alternativas: A) 40   B) 20   C) 9   D) 625",
+      "respuesta": "B) 20",
+      "pasos": [
+        "n(A × B) = n(A) · n(B)",
+        "Cada plato abre una fila de bebidas:",
+        "5 · 4 = 20",
+        "Son 5 filas de 4 pedidos."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "De 27 alumnos, 11 practican natación, 21 practican atletismo y 3 no hacen ninguna de las dos cosas. ¿Cuántos solo practican natación? Datos: n(A ∪ B) = n(A) + n(B) − n(A ∩ B). Los que no están en ningún grupo: n(U) − n(A ∪ B). Alternativas: A) 6   B) 11   C) 3   D) 13",
+      "respuesta": "C) 3",
+      "pasos": [
+        "Primero la unión: n(A ∪ B) = n(U) − ninguno. Después la fórmula de la unión da la intersección.",
+        "Unión: 27 − 3 = 24. Los de las dos: 11 + 21 − 24 = 8.",
+        "11 − 8 = 3",
+        "Las cuatro regiones suman el total: 3 + 8 + 13 + 3 = 27."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "En la feria hay 18 alumnos en danza, 20 en ajedrez, 21 en teatro; 7 en danza y ajedrez, 14 en danza y teatro, 11 en ajedrez y teatro; 5 en los tres. ¿Cuántos están solo en danza? Datos: Cada dato de dos grupos, como n(A ∩ B), cuenta también a los que están en los tres. Solo danza: los de danza que no están en ajedrez ni en teatro. Alternativas: A) 13   B) 11   C) 7   D) 2",
+      "respuesta": "D) 2",
+      "pasos": [
+        "Se llena desde el centro: solo dos = dato de la pareja − los tres.",
+        "Solo danza y ajedrez: 7 − 5 = 2. Solo danza y teatro: 14 − 5 = 9.",
+        "18 − 2 − 9 − 5 = 2",
+        "Las cuatro regiones de danza suman 2 + 2 + 9 + 5 = 18."
+      ]
+    }
+  ]
+}
