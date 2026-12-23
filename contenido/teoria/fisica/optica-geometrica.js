@@ -2008,6 +2008,17 @@
       d.cotas.push({ de: [0, -alto / 2 - 2.5], a: [fv, -alto / 2 - 2.5], texto: o.rotF || `f = ${f(fv, 1)} cm`, color: 'i', lado: -1,
         ancla: Math.abs(fv) * escala(v) < 80 ? 'start' : undefined });
     }
+    // Regla en centímetros bajo la lente (segunda auditoría, 23 dic). En celular, la app achica la figura fija de «Juega»
+    // (a 390 × 844, al 85 % de la de «Lee»), y un foco de 25 cm medía en pantalla casi lo mismo que el de 20 cm de la
+    // tarjeta anterior. Con la regla, cada foco se lee contra sus marcas, que se achican con él.
+    if (v === V6 && !o.preg) {
+      const yR = -alto / 2 - 11;
+      d.lineas.push({ puntos: [[0, yR], [50, yR]], grosor: 1, op: 0.6 });
+      for (let x = 0; x <= 50; x += 10) {
+        d.lineas.push({ puntos: [[x, yR], [x, yR + 1.4]], grosor: 1, op: 0.6 });
+        d.textos.push({ x, y: yR - 3.6, t: x === 50 ? '50 cm' : String(x), ancla: 'middle', tam: 11, peso: 500 });
+      }
+    }
     // La pregunta de un ejemplo: flecha corta de largo fijo desde la lente, que no dice dónde cae el foco.
     if (o.preg) d.flechas = [{ de: [0, alto / 2 + 1], ang: 0, px: 40, color: 'i', punteada: true, texto: o.preg }];
     d.alt = o.alt;

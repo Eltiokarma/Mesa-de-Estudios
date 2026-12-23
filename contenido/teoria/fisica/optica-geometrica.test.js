@@ -266,6 +266,13 @@ test('fabricante: Lee y Juega usan la misma vista, y un foco mayor se dibuja má
   for (const l of lee) assert.deepEqual(l.vista, j.dibujo({ R: 20, n: 1.5 }).datos.vista);
   const largo = c => Math.abs(c.a[0] - c.de[0]);
   assert.ok(largo(cota({ R: 30, n: 1.6 })) > largo(cota({ R: 20, n: 1.5 })), 'f = 25 cm se dibuja más corto que f = 20 cm');
+  // Segunda auditoría (23 dic): la app achica la figura fija de «Juega» en celular, así que la escala se lee en una regla
+  // con marcas cada 10 cm, de 0 a 50 cm, que va en «Lee», «Juega», «Mira» y la regla (no en los ejemplos con pregunta).
+  const marcas = d => d.textos.map(t => t.t).filter(t => /^\d+( cm)?$/.test(t));
+  for (const d of [...lee, j.dibujo({ R: 30, n: 1.6 }).datos, j.dibujo({ R: 40, n: 1.4 }).datos, datosDe(idea('fabricante').regla.dibujo)]) assert.deepEqual(marcas(d), ['0', '10', '20', '30', '40', '50 cm']);
+  const foco = j.dibujo({ R: 30, n: 1.6 }).datos.puntos[0];
+  assert.ok(Math.abs(foco.x - 25) < 1e-9, 'el foco cae sobre la marca de 25 cm de la regla (la lente está en 0)');
+  for (const e of idea('fabricante').ejemplos.filter(x => x.figura || x.dibujo)) assert.deepEqual(marcas(datosDe(e.figura || e.dibujo)), []);
 });
 
 test('Datos: la idea 4 no habla de lentes y el espejo plano no da la respuesta', () => {
