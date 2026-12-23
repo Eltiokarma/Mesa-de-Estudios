@@ -714,6 +714,29 @@
     }
     return { tambien, vuelven };
   }
+  // Regla general (23 dic 2026) para un caso guardado cuya mesa ya no existe y no tiene mudanza (el primero: «Tres
+  // conjuntos», de Conjuntos). El caso no se toca ni se borra: sigue en «Tu colección», pero la app no ofrece abrirlo ni
+  // dice que «está como lo dejaste». `labDeUnidad(def)` resume lo que hace falta para saberlo sin cargar la unidad (va al
+  // catálogo, en teoria.lab): los ids de las mesas de hoy, con el mismo criterio que mesasDe en app/teoria.js
+  // (nucleo/casos-sin-mesa.test.js vigila que no se separen), y los controles del juego de cada idea.
+  // `casoConMesa(caso, lab)` dice si el caso se puede abrir: su mesa existe, o es de un juego que sigue o que vuelve
+  // (juegosGuardados). Sin resumen (un catálogo anterior) no se afirma nada: se trata como siempre. Las listas van como
+  // texto separado por espacios (los ids no los llevan) para que el catálogo no crezca de más.
+  function labDeUnidad(def) {
+    const propias = def.laboratorio || [], ideas = def.ideas || [], mapa = def.laboratorioIdeas || {};
+    let mesas = propias.map(m => m.id);
+    if (!propias.length) mesas = ideas.map(i => i.id);
+    else if (def.laboratorioJuegos === 'id-de-idea') mesas = mesas.concat(ideas.map(i => i.id));
+    else for (const i of ideas) if (!propias.some(m => (mapa[m.id] || []).includes(i.id))) mesas.push(`juego-${i.id}`);
+    return { mesas: mesas.join(' '), juegos: Object.fromEntries(ideas.filter(i => i.juega).map(i => [i.id, (i.juega.controles || []).map(c => c.id).join(' ')])) };
+  }
+  function casoConMesa(caso, lab) {
+    if (!caso || !lab || typeof lab.mesas !== 'string') return true;
+    if (lab.mesas.split(' ').includes(caso.mesa)) return true;
+    return Object.entries(lab.juegos || {}).some(([id, controles]) => (caso.mesa === id || caso.mesa === `juego-${id}`) &&
+      esCasoDeJuego(caso, { juega: { controles: controles.split(' ').filter(Boolean).map(c => ({ id: c })) } }));
+  }
+  const CASO_SIN_MESA = 'Esta mesa cambió. Tu caso sigue guardado aquí.';
   function sinHuella(est, de, { marca, ideas }) {
     if (est[marca] >= 1) return false;
     est[marca] = 1;
@@ -861,5 +884,5 @@
     return true;
   }
 
-  return { NIVELES, MIN_AYUDA, MIN_SOLO, indice, nivel, estudiadas, teoriaCompleta, migrar, juegosGuardados, esCasoDeJuego };
+  return { NIVELES, MIN_AYUDA, MIN_SOLO, indice, nivel, estudiadas, teoriaCompleta, migrar, juegosGuardados, esCasoDeJuego, labDeUnidad, casoConMesa, CASO_SIN_MESA };
 });

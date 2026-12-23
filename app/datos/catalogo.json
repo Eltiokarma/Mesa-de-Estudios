@@ -111,6 +111,14 @@
        "areas-volumenes": "Áreas y volúmenes",
        "homogeneidad": "Análisis dimensional"
       },
+      "lab": {
+       "mesas": "cubos-3d juego-unidades juego-homogeneidad",
+       "juegos": {
+        "unidades": "L",
+        "areas-volumenes": "L",
+        "homogeneidad": "f"
+       }
+      },
       "terminos": 37
      },
      "apertura": "/contenido/aperturas/fisica/magnitudes-y-vectores.js"
@@ -173,6 +181,15 @@
        "resultante": "Suma de vectores",
        "productos": "Productos"
       },
+      "lab": {
+       "mesas": "lugares-3d flechas-espacio suma-libre componentes productos-libre juego-escalar-vector",
+       "juegos": {
+        "escalar-vector": "largo rumbo",
+        "componentes": "ax ay",
+        "resultante": "g b",
+        "productos": "g"
+       }
+      },
       "terminos": 42
      },
      "apertura": "/contenido/aperturas/fisica/vectores.js"
@@ -229,6 +246,16 @@
        "desplazamiento-distancia": "Velocidad media y rapidez media",
        "encuentro": "Encuentros y alcances",
        "velocidad-relativa": "Velocidad relativa"
+      },
+      "lab": {
+       "mesas": "pista-y-grafica-3d pista-y-grafica-2d encuentro-libre juego-mru",
+       "juegos": {
+        "mru": "x0 v t",
+        "grafica-xt": "v t",
+        "desplazamiento-distancia": "r t",
+        "encuentro": "va vb t",
+        "velocidad-relativa": "vb t"
+       }
       },
       "terminos": 32
      },
@@ -287,6 +314,17 @@
        "caida-reposo": "Caída libre desde el reposo",
        "caida-libre": "Lanzamiento vertical"
       },
+      "lab": {
+       "mesas": "fotos-3d pista-libre ida-vuelta recta-vt",
+       "juegos": {
+        "aceleracion": "v0 a t",
+        "ecuaciones-mruv": "a t",
+        "pendiente-aceleracion": "ta vt t",
+        "graficas-xt-at": "a t",
+        "caida-reposo": "tc t",
+        "caida-libre": "v0 t"
+       }
+      },
       "terminos": 44
      },
      "apertura": "/contenido/aperturas/fisica/mruv-y-caida-libre.js"
@@ -338,6 +376,16 @@
        "tiro-oblicuo": "Lanzar con ángulo",
        "altura-y-alcance": "Altura máxima y alcance",
        "ecuaciones-en-el-plano": "Ecuaciones del movimiento en el plano"
+      },
+      "lab": {
+       "mesas": "patio-3d dos-sombras-3d tiro-libre juego-velocidad-en-vuelo juego-ecuaciones-en-el-plano",
+       "juegos": {
+        "un-reloj-dos-ejes": "v0 t",
+        "velocidad-en-vuelo": "v0 t",
+        "tiro-oblicuo": "v0 ang t",
+        "altura-y-alcance": "ang",
+        "ecuaciones-en-el-plano": "vx vy t"
+       }
       },
       "terminos": 43
      },
@@ -400,6 +448,17 @@
        "mcuv": "MCUV: el giro que acelera",
        "dos-aceleraciones": "Aceleración tangencial y total"
       },
+      "lab": {
+       "mesas": "gira-3d rueda giro juego-mcuv juego-dos-aceleraciones",
+       "juegos": {
+        "arco-y-radian": "th",
+        "periodo-y-frecuencia": "T t",
+        "velocidad-tangencial": "ra rb t",
+        "rapidez-constante-acelera": "t",
+        "mcuv": "w0 alfa t",
+        "dos-aceleraciones": "t"
+       }
+      },
       "terminos": 39
      },
      "apertura": "/contenido/aperturas/fisica/movimiento-circular.js"
@@ -456,6 +515,17 @@
        "torque-y-brazo": "Torque: fuerza por brazo",
        "cuerpo-rigido": "Equilibrio del cuerpo rígido"
       },
+      "lab": {
+       "mesas": "equilibrio-3d palanca-libre caja-con-masa nudo-libre juego-diagrama-y-parejas juego-resorte-proporcional",
+       "juegos": {
+        "diagrama-y-parejas": "m T",
+        "nudo-en-equilibrio": "P ang",
+        "rozamiento-se-ajusta": "F",
+        "resorte-proporcional": "m",
+        "torque-y-brazo": "mB d",
+        "cuerpo-rigido": "x"
+       }
+      },
       "terminos": 52
      },
      "apertura": "/contenido/aperturas/fisica/estatica.js"
@@ -511,6 +581,17 @@
        "plano-y-polea": "Bloques unidos por una cuerda",
        "ascensor-y-marcos": "Peso aparente en el ascensor",
        "centripeta-es-resultante": "Dinámica circular"
+      },
+      "lab": {
+       "mesas": "fuerzas-3d bloque-libre ascensor-libre loma juego-masa-y-peso",
+       "juegos": {
+        "fuerza-neta-acelera": "F m t",
+        "masa-y-peso": "m g",
+        "rozamiento-en-movimiento": "F mu t",
+        "plano-y-polea": "m1 m2 t",
+        "ascensor-y-marcos": "a t",
+        "centripeta-es-resultante": "v"
+       }
       },
       "terminos": 59
      },
@@ -569,6 +650,17 @@
        "leyes-de-kepler": "Leyes de Kepler",
        "escape": "Rapidez de escape"
       },
+      "lab": {
+       "mesas": "cinco-orbitas orbita-plano-3d juego-cuadrado-inverso juego-campo-gravitatorio juego-energia-gravitatoria juego-escape",
+       "juegos": {
+        "cuadrado-inverso": "k",
+        "campo-gravitatorio": "m",
+        "energia-gravitatoria": "rKm",
+        "orbita-circular": "v t",
+        "leyes-de-kepler": "duracion inicio u",
+        "escape": "vKm"
+       }
+      },
       "terminos": 71
      },
      "apertura": "/contenido/aperturas/fisica/gravitacion.js"
@@ -621,6 +713,17 @@
        "conservacion-energia": "Conservación de la energía mecánica",
        "energia-y-rozamiento": "Energía con rozamiento",
        "potencia-y-eficiencia": "Potencia y eficiencia"
+      },
+      "lab": {
+       "mesas": "pista cuerda-libre rampa empujon juego-energia-potencial juego-potencia-y-eficiencia",
+       "juegos": {
+        "trabajo-y-angulo": "F ang",
+        "trabajo-energia-cinetica": "F d",
+        "energia-potencial": "b ref",
+        "conservacion-energia": "h u",
+        "energia-y-rozamiento": "h mu u",
+        "potencia-y-eficiencia": "t u"
+       }
       },
       "terminos": 66
      },
@@ -676,6 +779,17 @@
        "elastico-inelastico": "Choques y energía cinética",
        "restitucion": "Coeficiente de restitución",
        "centro-masa": "Centro de masa"
+      },
+      "lab": {
+       "mesas": "mesa-de-aire impulso-paleta choques-acoplados centro-posiciones juego-cantidad-movimiento juego-restitucion",
+       "juegos": {
+        "cantidad-movimiento": "mB vB t",
+        "impulso": "F t",
+        "conservacion": "c t",
+        "elastico-inelastico": "u b t",
+        "restitucion": "e t",
+        "centro-masa": "mB xB"
+       }
       },
       "terminos": 62
      },
@@ -733,6 +847,17 @@
        "pendulo": "Péndulo simple",
        "energia-mas": "Energía en el MAS"
       },
+      "lab": {
+       "mesas": "osciladores-3d resorte-vivo pendulo-libre juego-aceleracion-al-centro juego-energia-mas",
+       "juegos": {
+        "aceleracion-al-centro": "x",
+        "periodo-resorte": "m k t",
+        "resorte-vertical": "m",
+        "graficas-mas": "t",
+        "pendulo": "L t",
+        "energia-mas": "x"
+       }
+      },
       "terminos": 63
      }
     },
@@ -786,6 +911,17 @@
        "ondas-estacionarias": "Ondas estacionarias",
        "intensidad-decibeles": "Intensidad y decibeles"
       },
+      "lab": {
+       "mesas": "cinco-ondas guitarra cuerda-fija parlantes juego-funcion-de-onda",
+       "juegos": {
+        "la-cresta-avanza": "t",
+        "lambda-y-frecuencia": "f",
+        "funcion-de-onda": "k w s t",
+        "rapidez-cuerda": "F g",
+        "ondas-estacionarias": "f",
+        "intensidad-decibeles": "r"
+       }
+      },
       "terminos": 57
      }
     },
@@ -838,6 +974,17 @@
        "prensa-hidraulica": "Principio de Pascal",
        "empuje": "Principio de Arquímedes",
        "bernoulli": "Caudal y Bernoulli"
+      },
+      "lab": {
+       "mesas": "cubo-tanque buzo-libre bloque-libre juego-presion juego-vasos-comunicantes juego-prensa-hidraulica juego-bernoulli",
+       "juegos": {
+        "presion": "n",
+        "presion-profundidad": "h p0",
+        "vasos-comunicantes": "a",
+        "prensa-hidraulica": "F1 k",
+        "empuje": "s rho",
+        "bernoulli": "Q A"
+       }
       },
       "terminos": 47
      }
@@ -893,6 +1040,17 @@
        "equilibrio-mezcla": "Calorimetría: el balance",
        "transferencia": "Conducción, convección y radiación"
       },
+      "lab": {
+       "mesas": "calor-en-marcha riel-libre mezcla-libre juego-escalas juego-transferencia",
+       "juegos": {
+        "escalas": "tc",
+        "dilatacion": "a dT",
+        "calor-especifico": "m q",
+        "cambio-de-fase": "q",
+        "equilibrio-mezcla": "m",
+        "transferencia": "e dT"
+       }
+      },
       "terminos": 44
      }
     },
@@ -942,6 +1100,17 @@
        "cuatro-procesos": "Cuatro procesos del gas",
        "ciclo": "Ciclos y eficiencia",
        "maquina-termica": "Carnot y la segunda ley"
+      },
+      "lab": {
+       "mesas": "energia-3d gas-libre ciclo-libre juego-trabajo-area",
+       "juegos": {
+        "gas-ideal": "T V",
+        "trabajo-area": "P V",
+        "primera-ley": "Q W",
+        "cuatro-procesos": "p s",
+        "ciclo": "Pa Vb",
+        "maquina-termica": "Tc"
+       }
       },
       "terminos": 46
      }
@@ -1003,6 +1172,17 @@
        "serie-paralelo": "Condensadores en serie y paralelo",
        "energia-condensador": "Energía de un condensador"
       },
+      "lab": {
+       "mesas": "cargas-espacio coulomb-libre placas-libre juego-electrizacion juego-campo-potencial juego-serie-paralelo",
+       "juegos": {
+        "electrizacion": "n",
+        "coulomb": "q r",
+        "campo": "q r",
+        "campo-potencial": "lado r",
+        "serie-paralelo": "m c1",
+        "energia-condensador": "V d"
+       }
+      },
       "terminos": 50
      }
     },
@@ -1060,6 +1240,17 @@
        "kirchhoff": "Las reglas de Kirchhoff",
        "potencia-joule": "Potencia y efecto Joule"
       },
+      "lab": {
+       "mesas": "tablero-focos focos-libres juego-no-se-gasta juego-ohm-resistividad juego-fem-y-medidores juego-kirchhoff",
+       "juegos": {
+        "no-se-gasta": "int n t",
+        "ohm-resistividad": "V L",
+        "serie-paralelo": "n V",
+        "fem-y-medidores": "R",
+        "kirchhoff": "R2 R3",
+        "potencia-joule": "RA"
+       }
+      },
       "terminos": 50
      }
     },
@@ -1114,6 +1305,17 @@
        "fuerza-carga": "Fuerza sobre una carga",
        "orbita": "Carga que gira en el campo",
        "fuerza-cable": "Fuerza sobre un cable"
+      },
+      "lab": {
+       "mesas": "imanes-cables-cargas mano-derecha-3d dos-cables",
+       "juegos": {
+        "iman-brujula": "x y",
+        "oersted": "I d",
+        "espira-solenoide": "I N",
+        "fuerza-carga": "B s",
+        "orbita": "B s",
+        "fuerza-cable": "I s"
+       }
       },
       "terminos": 50
      }
@@ -1171,6 +1373,17 @@
        "generador": "Alterna: pico y eficaz",
        "transformador": "Las vueltas fijan el voltaje"
       },
+      "lab": {
+       "mesas": "donde-nace-3d espira-sombra-3d barra-libre espira-gira flujo-tiempo",
+       "juegos": {
+        "flujo": "B th",
+        "faraday": "F1 ts t",
+        "lenz": "polo mueve t",
+        "barra-movil": "v B t",
+        "generador": "Vm fr t",
+        "transformador": "np ns"
+       }
+      },
       "terminos": 40
      }
     },
@@ -1222,6 +1435,15 @@
        "todas-a-c": "Todas viajan a c",
        "espectro": "El espectro es una regla",
        "cambio-de-medio": "Al entrar, f se queda"
+      },
+      "lab": {
+       "mesas": "onda-lugares-3d onda-3d regla-continua onda-larga cambio-medio juego-todas-a-c",
+       "juegos": {
+        "campos-cruzados": "E L t",
+        "todas-a-c": "tipo dest t",
+        "espectro": "banda u",
+        "cambio-de-medio": "col n"
+       }
       },
       "terminos": 31
      }
@@ -1276,6 +1498,17 @@
        "espejo-concavo": "Espejos curvos: 1/f",
        "lente-delgada": "Lentes: todos llegan juntos",
        "fabricante": "Curvatura, índice y dioptrías"
+      },
+      "lab": {
+       "mesas": "vela-imagenes frontera-libre banco-libre fabricante",
+       "juegos": {
+        "snell": "a m",
+        "reflexion-total": "a m",
+        "espejo-plano": "d",
+        "espejo-concavo": "d",
+        "lente-delgada": "d",
+        "fabricante": "R n"
+       }
       },
       "terminos": 26
      }
@@ -1332,6 +1565,17 @@
        "rayos-x-laser": "Un fotón por cada salto",
        "relatividad": "Cada reloj mide su tiempo",
        "incertidumbre": "Ubicar más es saber menos"
+      },
+      "lab": {
+       "mesas": "foto-3d dos-metales lampara-libre horno-estrella juego-fotones juego-rayos-x-laser juego-relatividad juego-incertidumbre",
+       "juegos": {
+        "fotoelectrico": "f b",
+        "fotones": "P t",
+        "cuerpo-negro": "T",
+        "rayos-x-laser": "V",
+        "relatividad": "b",
+        "incertidumbre": "x"
+       }
       },
       "terminos": 46
      }
@@ -1454,6 +1698,17 @@
        "masa-energia": "Poca masa, muchísima energía",
        "vida-media": "La mitad cada cierto tiempo"
       },
+      "lab": {
+       "mesas": "separar-3d hielo-a-vapor gramo-carbon juego-propiedades juego-vida-media",
+       "juegos": {
+        "sustancia-mezcla": "echa t",
+        "propiedades": "cual trozo",
+        "fisico-quimico-nuclear": "k tiempo",
+        "calor-sensible-latente": "q",
+        "masa-energia": "mg",
+        "vida-media": "t"
+       }
+      },
       "terminos": 57
      },
      "apertura": "/contenido/aperturas/quimica/materia-y-energia.js"
@@ -1519,6 +1774,17 @@
        "configuracion-iones": "Configuración de los iones",
        "desapareados-isoelectronicos": "Hund y el último electrón"
       },
+      "lab": {
+       "mesas": "atomo-dentro nube-orbital arma-ion cajas-ion juego-modelos-atomicos",
+       "juegos": {
+        "nucleo-identidad": "z n",
+        "modelos-atomicos": "k b",
+        "numeros-cuanticos": "n l",
+        "configuracion-electronica": "z",
+        "configuracion-iones": "z q",
+        "desapareados-isoelectronicos": "c1 c2 c3"
+       }
+      },
       "terminos": 45
      },
      "apertura": "/contenido/aperturas/quimica/estructura-atomica.js"
@@ -1572,6 +1838,15 @@
        "bloques-transicion": "Bloques y metales de transición",
        "metales-no-metales": "Metales, no metales y semimetales"
       },
+      "lab": {
+       "mesas": "tabla-en-columnas periodos-grupos-bloques ubicacion-lewis bloques-transicion metales-no-metales",
+       "juegos": {
+        "periodos-grupos-bloques": "k",
+        "ubicacion-lewis": "z",
+        "bloques-transicion": "z",
+        "metales-no-metales": "m"
+       }
+      },
       "terminos": 49
      },
      "apertura": "/contenido/aperturas/quimica/tabla-periodica.js"
@@ -1620,6 +1895,15 @@
        "radio-ionico": "Radio de iones e isoelectrónicos",
        "energia-ionizacion": "Energía de ionización y afinidad electrónica",
        "electronegatividad": "Electronegatividad y carácter metálico"
+      },
+      "lab": {
+       "mesas": "maqueta-tendencias tres-propiedades dos-elementos juego-radio-ionico",
+       "juegos": {
+        "radio-atomico-ionico": "g",
+        "radio-ionico": "x",
+        "energia-ionizacion": "z",
+        "electronegatividad": "a b"
+       }
       },
       "terminos": 49
      },
@@ -1680,6 +1964,16 @@
        "dativo-excepciones": "Enlace dativo y excepciones al octeto",
        "resonancia": "Resonancia"
       },
+      "lab": {
+       "mesas": "red-o-moleculas dos-atomos resonancia-libre juego-lewis-octeto juego-dativo-excepciones",
+       "juegos": {
+        "tres-enlaces": "m",
+        "enlace-ionico": "a b",
+        "lewis-octeto": "k",
+        "dativo-excepciones": "k",
+        "resonancia": "k"
+       }
+      },
       "terminos": 57
      },
      "apertura": "/contenido/aperturas/quimica/enlace-quimico.js"
@@ -1732,6 +2026,15 @@
        "hibridacion": "Hibridación y enlaces sigma y pi",
        "forma-polaridad": "Polaridad de la molécula",
        "fuerzas-intermoleculares": "Fuerzas entre moléculas"
+      },
+      "lab": {
+       "mesas": "arma-molecula molecula-gira dos-dipolos juego-hibridacion juego-fuerzas-intermoleculares",
+       "juegos": {
+        "forma-repulsion": "n",
+        "hibridacion": "k",
+        "forma-polaridad": "k",
+        "fuerzas-intermoleculares": "k T"
+       }
       },
       "terminos": 44
      },
@@ -1791,6 +2094,17 @@
        "arbol-funciones": "Hidróxidos y oxácidos",
        "sales": "Sales haloideas y oxisales",
        "sales-acidas-basicas-hidratadas": "Sales ácidas, básicas e hidratadas"
+      },
+      "lab": {
+       "mesas": "iones-3d sal-a-mano estados-raros juego-estados-oxidacion juego-tres-nombres juego-sales-acidas-basicas-hidratadas",
+       "juegos": {
+        "estados-oxidacion": "k eo",
+        "tres-nombres": "k",
+        "peroxidos-hidruros": "k",
+        "arbol-funciones": "k",
+        "sales": "c a nc na",
+        "sales-acidas-basicas-hidratadas": "k"
+       }
       },
       "terminos": 42
      },
@@ -1853,6 +2167,17 @@
        "formula-empirica-molecular": "Fórmula empírica y molecular",
        "leyes-ponderales": "Leyes ponderales"
       },
+      "lab": {
+       "mesas": "moles-3d isotopos atomos-o-masa juego-leyes-ponderales",
+       "juegos": {
+        "masa-atomica-promedio": "n35",
+        "mol-masa-molar": "k n",
+        "relaciones-en-formula": "k u",
+        "composicion-formula-empirica": "k",
+        "formula-empirica-molecular": "x y",
+        "leyes-ponderales": "g"
+       }
+      },
       "terminos": 53
      },
      "apertura": "/contenido/aperturas/quimica/mol-y-composicion.js"
@@ -1910,6 +2235,17 @@
        "oxida-reduce": "Oxidación, reducción y agentes",
        "cambio-eo": "Electrones perdidos, electrones ganados",
        "ion-electron": "Ion-electrón: ácido y básico"
+      },
+      "lab": {
+       "mesas": "balanza-3d metano-libre semirreacciones juego-indicios juego-clasificar juego-oxida-reduce juego-cambio-eo",
+       "juegos": {
+        "indicios": "k t",
+        "clasificar": "k t",
+        "tanteo": "a b c",
+        "oxida-reduce": "k t",
+        "cambio-eo": "cu ag",
+        "ion-electron": "w h e"
+       }
       },
       "terminos": 54
      },
@@ -1977,6 +2313,17 @@
        "pureza-rendimiento": "Pureza y rendimiento",
        "masa-equivalente": "Equivalente y masa equivalente"
       },
+      "lab": {
+       "mesas": "caja-reactor limitante-libre hierro-azufre caliza juego-razon-molar juego-via-de-los-moles juego-masa-equivalente",
+       "juegos": {
+        "razon-molar": "k",
+        "via-de-los-moles": "mg",
+        "reactivo-limitante": "h o t",
+        "exceso": "fe s",
+        "pureza-rendimiento": "p e",
+        "masa-equivalente": "k t"
+       }
+      },
       "terminos": 49
      }
     },
@@ -2036,6 +2383,17 @@
        "presiones-parciales": "Cada gas empuja por su cuenta",
        "graham": "El más liviano escapa primero",
        "gas-de-reaccion": "El gas de una reacción"
+      },
+      "lab": {
+       "mesas": "cilindro-3d cilindro-completo mezcla-embolo juego-graham juego-gas-de-reaccion",
+       "juegos": {
+        "presion-temperatura": "k lugar",
+        "una-condicion": "v t",
+        "ecuacion-estado": "p t",
+        "presiones-parciales": "a b",
+        "graham": "a b",
+        "gas-de-reaccion": "g c"
+       }
       },
       "terminos": 42
      }
@@ -2098,6 +2456,17 @@
        "diagrama-fases": "El mapa de las fases",
        "gas-humedo": "Aire húmedo y gas sobre agua"
       },
+      "lab": {
+       "mesas": "cristal-real celda-se-repite dos-liquidos mapa-co2 juego-orden-y-libertad juego-capilaridad juego-gas-humedo",
+       "juegos": {
+        "orden-y-libertad": "c s",
+        "cristales": "red giro",
+        "capilaridad": "r",
+        "presion-vapor": "p",
+        "diagrama-fases": "t p",
+        "gas-humedo": "k"
+       }
+      },
       "terminos": 56
      }
     },
@@ -2157,6 +2526,17 @@
        "diluir-y-retirar": "Diluir, retirar y mezclar",
        "estequiometria-solucion": "Reaccionar en solución"
       },
+      "lab": {
+       "mesas": "banco-laboratorio mezcla-dos dos-sales juego-sistemas-dispersos juego-estequiometria-solucion",
+       "juegos": {
+        "sistemas-dispersos": "k t",
+        "curva-solubilidad": "T m",
+        "porcentajes": "s a",
+        "concentracion": "g",
+        "diluir-y-retirar": "V",
+        "estequiometria-solucion": "v"
+       }
+      },
       "terminos": 61
      }
     },
@@ -2212,6 +2592,17 @@
        "catalizador-mecanismo": "Catalizadores y mecanismos",
        "orden-reaccion": "La ley de velocidad",
        "vida-media": "La vida media"
+      },
+      "lab": {
+       "mesas": "choques-3d curva-con-todo perfil-catalizador juego-rapidez-pendiente juego-orden-reaccion",
+       "juegos": {
+        "rapidez-pendiente": "a",
+        "perfil-energia": "c p",
+        "factores-velocidad": "T c",
+        "catalizador-mecanismo": "s h",
+        "orden-reaccion": "a",
+        "vida-media": "t"
+       }
       },
       "terminos": 51
      }
@@ -2269,6 +2660,17 @@
        "grado-reaccion": "La tabla de equilibrio y α",
        "presiones-kp": "Kp y presiones parciales",
        "le-chatelier": "Le Chatelier"
+      },
+      "lab": {
+       "mesas": "recipiente-vivo mezcla-libre juego-kc-kp juego-grado-reaccion juego-presiones-kp",
+       "juegos": {
+        "equilibrio-dinamico": "ini t",
+        "kc-kp": "c",
+        "cociente-q": "c m",
+        "grado-reaccion": "a",
+        "presiones-kp": "p",
+        "le-chatelier": "v m"
+       }
       },
       "terminos": 42
      }
@@ -2330,6 +2732,17 @@
        "neutralizacion": "Neutralizar es contar moles",
        "titulacion": "La titulación"
       },
+      "lab": {
+       "mesas": "banco-del-ph curva-de-titulacion juego-acido-da-proton juego-constante-de-acidez",
+       "juegos": {
+        "acido-da-proton": "k p",
+        "fuerte-no-es-concentrado": "k c",
+        "ph-al-diluir": "k",
+        "constante-de-acidez": "x",
+        "neutralizacion": "b",
+        "titulacion": "v"
+       }
+      },
       "terminos": 59
      }
     },
@@ -2388,6 +2801,17 @@
        "celda-electrolitica": "La electrólisis",
        "electrolisis-faraday": "La carga decide la masa",
        "pourbaix": "El diagrama de Pourbaix"
+      },
+      "lab": {
+       "mesas": "banco-pilas banco-cubas escala-completa bano-libre mapa-libre",
+       "juegos": {
+        "pila-galvanica": "zn al pu",
+        "potencial-fem": "a b",
+        "espontaneidad": "met ion",
+        "celda-electrolitica": "fu on",
+        "electrolisis-faraday": "i t",
+        "pourbaix": "ph e"
+       }
       },
       "terminos": 55
      }
@@ -2448,6 +2872,17 @@
        "cis-trans-optica": "Cis, trans y el espejo",
        "reacciones-organicas": "Qué enlace cambia en la reacción"
       },
+      "lab": {
+       "mesas": "modelos-sobre-la-mesada enlace-que-gira espejo-no-encaja cadena-que-crece a-contra-b juego-reacciones-organicas",
+       "juegos": {
+        "carbono-enlaces": "t r",
+        "formulas-cadenas": "c f r",
+        "aromaticos": "k r",
+        "isomeros-estructurales": "k r",
+        "cis-trans-optica": "k r",
+        "reacciones-organicas": "k r"
+       }
+      },
       "terminos": 46
      }
     },
@@ -2504,6 +2939,17 @@
        "amina-amida-nitrilo": "El nitrógeno y su carbono",
        "isomeria-funcion": "Misma fórmula, otra familia",
        "nombrar-monofuncional": "Cadena, número y sufijo"
+      },
+      "lab": {
+       "mesas": "seis-olores-3d grupo-en-la-cadena misma-formula",
+       "juegos": {
+        "alcohol-fenol-eter": "k r",
+        "aldehido-cetona": "k r",
+        "acido-ester": "k r",
+        "amina-amida-nitrilo": "k r",
+        "isomeria-funcion": "k r",
+        "nombrar-monofuncional": "p d"
+       }
       },
       "terminos": 36
      }
@@ -2564,6 +3010,16 @@
        "vitaminas-solubilidad": "Vitaminas: en grasa o en agua",
        "productos-naturales": "Familias por estructura, no por origen"
       },
+      "lab": {
+       "mesas": "alimento-3d polimero grasa-mixta dobles-y-color juego-vitaminas-solubilidad juego-productos-naturales",
+       "juegos": {
+        "unir-azucares": "n t",
+        "grasas-trigliceridos": "k t",
+        "peptidos-plegado": "n t",
+        "vitaminas-solubilidad": "k t",
+        "productos-naturales": "k g"
+       }
+      },
       "terminos": 41
      }
     },
@@ -2617,6 +3073,15 @@
        "octanaje": "El octanaje es una comparación",
        "combustion": "Con poco oxígeno sale CO",
        "mena-ley-metal": "La ley no es la pureza"
+      },
+      "lab": {
+       "mesas": "plantas-3d dos-platos mena-barras oxigeno-libre juego-octanaje",
+       "juegos": {
+        "destilar-separa": "t",
+        "octanaje": "o",
+        "combustion": "k o t",
+        "mena-ley-metal": "met ley rec"
+       }
       },
       "terminos": 44
      }
@@ -2675,6 +3140,17 @@
        "reciclaje-flujos": "Reciclar se mide con flujos",
        "polimeros-adicion": "No toda unión suelta agua",
        "superficie-nano-corrosion": "Más pedazos, más superficie"
+      },
+      "lab": {
+       "mesas": "maquetas-3d tres-filtros cubo-partido juego-eutrofizacion juego-polimeros-adicion",
+       "juegos": {
+        "cadenas-del-aire": "k t",
+        "filtrar-no-desinfecta": "e",
+        "eutrofizacion": "n t",
+        "reciclaje-flujos": "a b",
+        "polimeros-adicion": "n",
+        "superficie-nano-corrosion": "k"
+       }
       },
       "terminos": 50
      }
@@ -2775,6 +3251,17 @@
        "cuantificadores": "Cuantificadores y contraejemplo",
        "certezas": "Juegos lógicos y certezas"
       },
+      "lab": {
+       "mesas": "dos-formulas tres-conjuntos contraejemplo juego-condicional juego-potencia juego-certezas",
+       "juegos": {
+        "condicional": "a b c",
+        "equivalencias": "cartel alumno",
+        "operaciones": "lista",
+        "potencia": "n",
+        "cuantificadores": "f1 f2 f3 f4 f5",
+        "certezas": "orden"
+       }
+      },
       "terminos": 35
      }
     },
@@ -2827,6 +3314,16 @@
        "acotar": "Dónde cae una expresión",
        "acotados": "Cotas, supremo y máximo"
       },
+      "lab": {
+       "mesas": "dos-intervalos supremo-infimo tabla-libre juego-orden juego-notacion juego-acotar",
+       "juegos": {
+        "orden": "a b k m",
+        "notacion": "a b ca cb",
+        "intervalos": "m op",
+        "acotar": "e k m",
+        "acotados": "b c"
+       }
+      },
       "terminos": 38
      }
     },
@@ -2873,6 +3370,14 @@
        "leyes-exponentes": "El exponente cuenta factores",
        "radicales": "La raíz cuadrada es un lado",
        "exponente-fraccionario": "La raíz es un exponente fraccionario"
+      },
+      "lab": {
+       "mesas": "raiz-de-la-potencia exponentes-con-signo juego-exponente-fraccionario",
+       "juegos": {
+        "leyes-exponentes": "a m n",
+        "radicales": "a b",
+        "exponente-fraccionario": "e V"
+       }
       },
       "terminos": 33
      },
@@ -2927,6 +3432,16 @@
        "cubo-binomio": "El cubo de una suma",
        "radicales-dobles": "Dos números que suman y multiplican",
        "racionalizar": "Racionalizar es multiplicar por uno"
+      },
+      "lab": {
+       "mesas": "arma-desarma cubo-se-abre rectangulo-x-p-q juego-radicales-dobles juego-racionalizar",
+       "juegos": {
+        "cuadrado-suma": "a b",
+        "suma-por-diferencia": "a b f",
+        "cubo-binomio": "a b abrir",
+        "radicales-dobles": "x y",
+        "racionalizar": "d por"
+       }
       },
       "terminos": 42
      },
@@ -2985,6 +3500,17 @@
        "discriminante": "El discriminante",
        "suma-producto": "Suma y producto de raíces"
       },
+      "lab": {
+       "mesas": "ecuacion-3d parabola-libre dos-lados raices-libres juego-planteo juego-dividir-entre-x",
+       "juegos": {
+        "balanza": "qi qd qp",
+        "planteo": "M p",
+        "dividir-entre-x": "k x",
+        "completar-cuadrado": "b e",
+        "discriminante": "A",
+        "suma-producto": "l w"
+       }
+      },
       "terminos": 46
      }
     },
@@ -3036,6 +3562,16 @@
        "cuadraticas": "Inecuación cuadrática",
        "puntos-criticos": "Puntos críticos",
        "fraccionarias": "Inecuación fraccionaria"
+      },
+      "lab": {
+       "mesas": "tres-factores parabola-libre cociente juego-lineales juego-sistemas",
+       "juegos": {
+        "lineales": "t rel",
+        "sistemas": "t",
+        "cuadraticas": "t",
+        "puntos-criticos": "t",
+        "fraccionarias": "p q"
+       }
       },
       "terminos": 52
      }
@@ -3092,6 +3628,16 @@
        "radical-ecuacion": "Ecuación con radicales",
        "radical-inecuacion": "Inecuación con radicales"
       },
+      "lab": {
+       "mesas": "alcance-calle distancia-libre v-y-recta raiz-nivel",
+       "juegos": {
+        "distancia": "a x",
+        "casos-absoluto": "a k",
+        "inecuacion-absoluto": "x rel",
+        "radical-ecuacion": "x",
+        "radical-inecuacion": "k"
+       }
+      },
       "terminos": 44
      }
     },
@@ -3144,6 +3690,17 @@
        "completo-ordenado": "Completo, ordenado y homogéneo",
        "igualdad": "Polinomios idénticos",
        "operaciones": "Multiplicar polinomios"
+      },
+      "lab": {
+       "mesas": "terminos-3d curva-cubica dos-curvas producto-libre juego-grados juego-completo-ordenado",
+       "juegos": {
+        "terminos-semejantes": "l t c",
+        "valor-numerico": "a",
+        "grados": "a b",
+        "completo-ordenado": "p o",
+        "igualdad": "m n",
+        "operaciones": "a b"
+       }
       },
       "terminos": 48
      },
@@ -3201,6 +3758,17 @@
        "divisor-k": "Divisor de la forma cx + b",
        "teorema-resto": "Teorema del resto",
        "cocientes-notables": "Cocientes notables"
+      },
+      "lab": {
+       "mesas": "reparte-3d resto-libre ruffini-libre notable-con-mas juego-horner juego-divisor-k",
+       "juegos": {
+        "algoritmo": "k",
+        "horner": "p s",
+        "ruffini": "a",
+        "divisor-k": "c",
+        "teorema-resto": "x",
+        "cocientes-notables": "n a"
+       }
       },
       "terminos": 42
      },
@@ -3260,6 +3828,17 @@
        "aspa-doble": "Aspa doble y doble especial",
        "teorema-factor": "Divisores binómicos y teorema del factor",
        "mcd-mcm": "MCD y MCM de polinomios"
+      },
+      "lab": {
+       "mesas": "bloque-3d aspa-con-coeficientes raices-que-se-arrastran mcd-mcm-libre juego-aspa-doble",
+       "juegos": {
+        "factor-comun": "c",
+        "identidades": "s t",
+        "aspa-simple": "m n",
+        "aspa-doble": "ys ns",
+        "teorema-factor": "a",
+        "mcd-mcm": "i j"
+       }
       },
       "terminos": 57
      },
@@ -3323,6 +3902,17 @@
        "cambio-de-variable": "Bicuadradas y recíprocas",
        "binomica": "Ecuaciones de dos términos"
       },
+      "lab": {
+       "mesas": "volumen-pedido-3d cubica-libre sube-baja juego-raices-racionales juego-conjugadas juego-cambio-de-variable juego-binomica",
+       "juegos": {
+        "grado-raices": "c",
+        "viete": "l w h",
+        "raices-racionales": "k",
+        "conjugadas": "k",
+        "cambio-de-variable": "u1 u2",
+        "binomica": "n s"
+       }
+      },
       "terminos": 78
      },
      "apertura": "/contenido/aperturas/algebra/ecuaciones-polinomiales.js",
@@ -3381,6 +3971,17 @@
        "traslaciones": "Restar adentro corre a la derecha",
        "polinomial": "Raíces y extremos de un polinomio"
       },
+      "lab": {
+       "mesas": "recipiente-3d trasladar parabola polinomio juego-especiales juego-composicion",
+       "juegos": {
+        "dominio-rango": "h k",
+        "cuadratica": "a b c",
+        "especiales": "fam x",
+        "composicion": "x orden",
+        "traslaciones": "k refl",
+        "polinomial": "r1 r2 r3"
+       }
+      },
       "terminos": 39
      }
     },
@@ -3431,6 +4032,16 @@
        "inyectiva": "Una recta horizontal decide",
        "inversa": "La inversa deshace",
        "modelacion": "Un modelo tiene su dominio"
+      },
+      "lab": {
+       "mesas": "lamina-3d espejo recta-horizontal dos-tanques juego-monotona",
+       "juegos": {
+        "paridad": "fn a",
+        "monotona": "a b",
+        "inyectiva": "fn c",
+        "inversa": "m b",
+        "modelacion": "v0 r"
+       }
       },
       "terminos": 36
      }
@@ -3483,6 +4094,17 @@
        "logaritmica": "El logaritmo pide positivos",
        "ecuaciones": "Resolver y revisar el argumento",
        "inecuaciones": "Base menor que 1 invierte"
+      },
+      "lab": {
+       "mesas": "pasos-3d base-libre carrera inecuacion juego-numero-e juego-logaritmica juego-ecuaciones",
+       "juegos": {
+        "exponencial": "b x",
+        "logaritmo": "m n",
+        "numero-e": "n",
+        "logaritmica": "b",
+        "ecuaciones": "c",
+        "inecuaciones": "b c"
+       }
       },
       "terminos": 38
      }
@@ -3537,6 +4159,17 @@
        "polar": "Forma polar: largo y ángulo",
        "raices": "Potencias y raíces",
        "regiones": "El módulo mide distancias"
+      },
+      "lab": {
+       "mesas": "lugares-3d juego-polar juego-regiones",
+       "juegos": {
+        "forma-binomica": "a b",
+        "por-i-gira": "a b",
+        "conjugado-modulo": "a b",
+        "polar": "r t",
+        "raices": "t",
+        "regiones": "a b"
+       }
       },
       "terminos": 56
      }
@@ -3594,6 +4227,17 @@
        "determinante-area": "El determinante es un área",
        "inversa-adjunta": "La inversa deshace a A",
        "rango": "Rango: filas que aportan"
+      },
+      "lab": {
+       "mesas": "cajas-volumen caja-columnas columnas-libres adjunta-inversa rango-libre juego-casillas juego-tipos-traza-transpuesta juego-fila-por-columna",
+       "juegos": {
+        "casillas": "i j",
+        "tipos-traza-transpuesta": "tipo ver",
+        "fila-por-columna": "m n p q",
+        "determinante-area": "a c b d",
+        "inversa-adjunta": "p q r s",
+        "rango": "x y e"
+       }
       },
       "terminos": 45
      }
@@ -3653,6 +4297,17 @@
        "gauss": "Tres incógnitas: Gauss",
        "no-lineal": "Sistemas no lineales"
       },
+      "lab": {
+       "mesas": "planos-lugares tres-planos rectas-libres parabola-recta juego-reduccion juego-cramer",
+       "juegos": {
+        "dos-rectas": "x y",
+        "reduccion": "m1 m2",
+        "cramer": "a2 b2",
+        "rouche": "a",
+        "gauss": "arriba abajo",
+        "no-lineal": "x"
+       }
+      },
       "terminos": 47
      }
     },
@@ -3707,6 +4362,16 @@
        "recta-de-nivel": "El óptimo está en un vértice",
        "casos-especiales": "Empate, sin tope o vacía"
       },
+      "lab": {
+       "mesas": "cinco-negocios nivel-libre region-movil semiplano-libre juego-funcion-objetivo juego-casos-especiales",
+       "juegos": {
+        "semiplano": "x y",
+        "region-factible": "x y",
+        "funcion-objetivo": "x y",
+        "recta-de-nivel": "k",
+        "casos-especiales": "p"
+       }
+      },
       "terminos": 39
      }
     },
@@ -3755,6 +4420,17 @@
        "gauss": "Al derecho y al revés",
        "telescopica": "Lo de en medio se cancela",
        "serie-geometrica": "La suma infinita es un límite"
+      },
+      "lab": {
+       "mesas": "sumas-3d banda razon aritmetica juego-recurrencia juego-gauss",
+       "juegos": {
+        "progresiones": "tipo a1 k",
+        "limite": "s",
+        "recurrencia": "a1 a2",
+        "gauss": "n",
+        "telescopica": "n",
+        "serie-geometrica": "r"
+       }
       },
       "terminos": 24
      }
@@ -3808,6 +4484,17 @@
        "suma-coeficientes": "Cuántos términos y cuánto suman",
        "exponente-no-natural": "Exponente que no es natural",
        "potencia-trinomio": "La potencia de un trinomio"
+      },
+      "lab": {
+       "mesas": "piezas-elegidas pascal-colores termino-libre serie-alfa juego-termino-general juego-suma-coeficientes juego-potencia-trinomio",
+       "juegos": {
+        "pascal-elecciones": "n k",
+        "termino-general": "l",
+        "termino-buscado": "k",
+        "suma-coeficientes": "n",
+        "exponente-no-natural": "al",
+        "potencia-trinomio": "q r"
+       }
       },
       "terminos": 51
      },
@@ -3903,6 +4590,17 @@
        "de-morgan": "Equivalencias y leyes lógicas",
        "cuantificadores": "Todos y alguno"
       },
+      "lab": {
+       "mesas": "proposicion conectivos condicional tautologia de-morgan cuantificadores",
+       "juegos": {
+        "proposicion": "e s n",
+        "conectivos": "c w",
+        "condicional": "a b c",
+        "tautologia": "k",
+        "de-morgan": "c n",
+        "cuantificadores": "k f"
+       }
+      },
       "terminos": 47
      }
     },
@@ -3954,6 +4652,17 @@
        "conteo": "Contar con dos conjuntos",
        "tres-grupos": "Tres conjuntos en el diagrama",
        "cartesiano": "Pares ordenados y producto cartesiano"
+      },
+      "lab": {
+       "mesas": "espacio-3d conteo-universo juego-operaciones juego-tres-grupos",
+       "juegos": {
+        "pertenencia": "c x",
+        "potencia": "k i",
+        "operaciones": "o",
+        "conteo": "a b x",
+        "tres-grupos": "x",
+        "cartesiano": "p b"
+       }
       },
       "terminos": 40
      }
@@ -4007,6 +4716,17 @@
        "medias": "Proporción continua y medias",
        "cambios": "Cuando las cantidades cambian"
       },
+      "lab": {
+       "mesas": "escalas-3d juego-restar-dividir juego-partes juego-cambios",
+       "juegos": {
+        "restar-dividir": "a b",
+        "proporcion": "c d",
+        "partes": "x y",
+        "serie": "r1 r2 r3",
+        "medias": "t",
+        "cambios": "h"
+       }
+      },
       "terminos": 38
      }
     },
@@ -4059,6 +4779,17 @@
        "compuesta": "Obreros, horas y días",
        "reparto": "Reparto directamente proporcional",
        "inverso-compuesto": "Reparto inverso y compuesto"
+      },
+      "lab": {
+       "mesas": "parejas-3d juego-directa juego-reparto juego-inverso-compuesto",
+       "juegos": {
+        "directa": "kg",
+        "inversa": "q",
+        "varias": "s p",
+        "compuesta": "n h",
+        "reparto": "a b c",
+        "inverso-compuesto": "a b c"
+       }
       },
       "terminos": 46
      },
@@ -4114,6 +4845,17 @@
        "grupos": "Porcentaje de grupos juntos",
        "igv": "El IGV y el precio final"
       },
+      "lab": {
+       "mesas": "medidas-3d juego-base juego-variacion juego-costo-venta juego-grupos juego-igv",
+       "juegos": {
+        "base": "B A",
+        "variacion": "P0 c",
+        "sucesivos": "d1 d2",
+        "costo-venta": "m d",
+        "grupos": "a b",
+        "igv": "V"
+       }
+      },
       "terminos": 44
      }
     },
@@ -4166,6 +4908,17 @@
        "descuento-racional": "Descuento racional",
        "vencimiento-comun": "Vencimiento común"
       },
+      "lab": {
+       "mesas": "deuda-3d juego-interes-simple juego-tasas juego-descuento juego-descuento-racional juego-vencimiento-comun",
+       "juegos": {
+        "interes-simple": "C r t",
+        "simple-compuesto": "r n",
+        "tasas": "r m",
+        "descuento": "r t",
+        "descuento-racional": "r t",
+        "vencimiento-comun": "V t"
+       }
+      },
       "terminos": 43
      }
     },
@@ -4215,6 +4968,17 @@
        "retirar-reponer": "Retirar y reponer",
        "venta": "Vender la mezcla",
        "quilates": "Aleaciones: ley y quilates"
+      },
+      "lab": {
+       "mesas": "balanza-3d juego-retirar-reponer juego-venta",
+       "juegos": {
+        "precio-medio": "C1 C2",
+        "concentracion": "Z A",
+        "aspa": "C1 C2",
+        "retirar-reponer": "X",
+        "venta": "C2 G",
+        "quilates": "ORO CU"
+       }
       },
       "terminos": 39
      }
@@ -4272,6 +5036,17 @@
        "cuartiles": "Cortar los datos en cuartos",
        "dispersion": "Qué tan lejos de la media"
       },
+      "lab": {
+       "mesas": "lugares-3d cinco-datos cuatro-barras poblacion-muestra juego-tabla-frecuencias juego-ponderada juego-cuartiles",
+       "juegos": {
+        "tabla-frecuencias": "f2",
+        "graficos": "c",
+        "centrales": "u",
+        "ponderada": "a b",
+        "cuartiles": "n",
+        "dispersion": "a"
+       }
+      },
       "terminos": 37
      }
     },
@@ -4325,6 +5100,16 @@
        "circular": "En ronda, girar no cambia nada",
        "repeticion": "Letras iguales, palabras iguales",
        "combinaciones": "Elegir no es ordenar"
+      },
+      "lab": {
+       "mesas": "contar-sin-listar menu-con-postre casilleros-libres grupos-ordenes menu juego-repeticion",
+       "juegos": {
+        "principios": "e s",
+        "variaciones": "n r",
+        "circular": "n",
+        "repeticion": "p",
+        "combinaciones": "n r"
+       }
       },
       "terminos": 21
      }
@@ -4382,6 +5167,16 @@
        "bayes": "De dónde viene un fallado",
        "esperanza": "El promedio a la larga"
       },
+      "lab": {
+       "mesas": "mesa-de-juego tres-dados dados-condicion fabrica-libre ruleta juego-union",
+       "juegos": {
+        "espacio": "s",
+        "union": "b",
+        "condicional": "b",
+        "bayes": "pa da db",
+        "esperanza": "g"
+       }
+      },
       "terminos": 33
      }
     },
@@ -4436,6 +5231,16 @@
        "cambio-base": "De base 10 a otra base",
        "base-desconocida": "La base que no se ve",
        "conteo-cifras": "Contar cifras por bloques"
+      },
+      "lab": {
+       "mesas": "lugares-3d bloques-base canje-amplio libros-largos juego-base-desconocida",
+       "juegos": {
+        "agrupar": "n b",
+        "descomposicion": "b",
+        "cambio-base": "n b ronda",
+        "base-desconocida": "b",
+        "conteo-cifras": "P"
+       }
       },
       "terminos": 34
      },
@@ -4497,6 +5302,18 @@
        "defecto-exceso": "Sobran o faltan para otra bolsita",
        "cifras-producto": "Cifras del producto y del cociente"
       },
+      "lab": {
+       "mesas": "juego-otras-bases restos-grandes dos-productos juego-prestamo juego-complemento juego-cifras-ocultas juego-cifras-producto",
+       "juegos": {
+        "otras-bases": "p1 p2 ju",
+        "prestamo": "M S ob oc",
+        "complemento": "N ag",
+        "cifras-ocultas": "x y z",
+        "multiplicar-partes": "b a",
+        "defecto-exceso": "a d",
+        "cifras-producto": "m n"
+       }
+      },
       "terminos": 45
      },
      "apertura": "/contenido/aperturas/aritmetica/cuatro-operaciones.js"
@@ -4554,6 +5371,17 @@
        "restos-potenciales": "Los restos de potencias se repiten",
        "criterios-pesos": "Criterios del 11, 7 y 13",
        "diofanticas": "Dos clases de monedas, pago justo"
+      },
+      "lab": {
+       "mesas": "cubitos-3d filas-grandes juntar-sobrantes ciclos-largos juego-diofanticas",
+       "juegos": {
+        "filas-de-m": "n m",
+        "restos-suman": "a b",
+        "criterios": "c b s",
+        "restos-potenciales": "e k",
+        "criterios-pesos": "x",
+        "diofanticas": "a b"
+       }
       },
       "terminos": 50
      },
@@ -4615,6 +5443,17 @@
        "euler": "Función de Euler: los PESI",
        "fermat-wilson": "Fermat y Wilson con un primo"
       },
+      "lab": {
+       "mesas": "caja-divisores filas-de-c otro-primo criba-100 juego-factorizacion juego-euler juego-fermat-wilson",
+       "juegos": {
+        "rectangulos": "n",
+        "criba": "p",
+        "factorizacion": "n d",
+        "divisores": "a b",
+        "euler": "n",
+        "fermat-wilson": "a p"
+       }
+      },
       "terminos": 53
      },
      "apertura": "/contenido/aperturas/aritmetica/numeros-primos-y-divisores.js"
@@ -4673,6 +5512,17 @@
        "mismo-resto": "El mismo resto con varios divisores",
        "multiplos-tramo": "Múltiplos de uno o de otro",
        "euclides": "Euclides y la fracción continua"
+      },
+      "lab": {
+       "mesas": "caja-que-se-llena cintas-libres tres-combis euclides juego-mcd-por-mcm juego-mismo-resto juego-multiplos-tramo",
+       "juegos": {
+        "mcd-cintas": "par t",
+        "mcm-coinciden": "a b",
+        "mcd-por-mcm": "a b",
+        "mismo-resto": "n",
+        "multiplos-tramo": "a b",
+        "euclides": "a b"
+       }
       },
       "terminos": 38
      },
@@ -4736,6 +5586,17 @@
        "generatriz": "La fracción generatriz",
        "otras-bases": "Fracciones en otras bases"
       },
+      "lab": {
+       "mesas": "parte-de-parte-3d dos-tiras dos-puntos division-base juego-generatriz",
+       "juegos": {
+        "equivalentes": "f k",
+        "orden-recta": "a b c d",
+        "del-resto": "m t",
+        "exacto-periodico": "a b",
+        "generatriz": "x m",
+        "otras-bases": "n B"
+       }
+      },
       "terminos": 53
      },
      "apertura": "/contenido/aperturas/aritmetica/numeros-racionales.js"
@@ -4792,6 +5653,17 @@
        "contar": "Contar cuadrados en un tramo",
        "aproximadas": "Aproximar una raíz por décimas"
       },
+      "lab": {
+       "mesas": "obras-3d cubo-de-cubitos raiz-grande cuatro-primos encerrar juego-exclusion juego-contar",
+       "juegos": {
+        "perfectos": "a b",
+        "exclusion": "dec u",
+        "raiz-entera": "N",
+        "raiz-cubica": "N sep",
+        "contar": "a b",
+        "aproximadas": "N x"
+       }
+      },
       "terminos": 42
      },
      "apertura": "/contenido/aperturas/aritmetica/potenciacion-y-radicacion.js"
@@ -4845,6 +5717,17 @@
        "progresion-geometrica": "Cada término multiplica por r",
        "suma-infinita": "Sumar sin fin sin pasarse"
       },
+      "lab": {
+       "mesas": "piramide-cuadrados escaleras-a-z escalera-suma suma-sin-fin tiras-geometricas juego-diferencias",
+       "juegos": {
+        "progresion-aritmetica": "a d n",
+        "suma-rectangulo": "a d n copia",
+        "sumas-notables": "n",
+        "diferencias": "a d e",
+        "progresion-geometrica": "a r n",
+        "suma-infinita": "r k"
+       }
+      },
       "terminos": 41
      }
     },
@@ -4888,6 +5771,17 @@
        "rondas": "Rondas con el total fijo",
        "criptoaritmetica": "Cada letra es una cifra",
        "suficiencia": "¿Alcanza para una sola respuesta?"
+      },
+      "lab": {
+       "mesas": "falsa-suposicion puntaje regresivo rondas criptoaritmetica suficiencia",
+       "juegos": {
+        "falsa-suposicion": "k",
+        "puntaje": "k",
+        "regresivo": "x",
+        "rondas": "a",
+        "criptoaritmetica": "a b",
+        "suficiencia": "k"
+       }
       },
       "terminos": 34
      }
@@ -4996,6 +5890,17 @@
        "paralelas": "Paralelas cortadas por una secante",
        "quiebre": "El quiebre entre paralelas"
       },
+      "lab": {
+       "mesas": "angulo-y-sombra secante-y-giro punto-libre quiebre juego-punto-medio juego-bisectrices",
+       "juegos": {
+        "suma-de-segmentos": "bx",
+        "punto-medio": "ab",
+        "abertura": "g",
+        "bisectrices": "a",
+        "paralelas": "t",
+        "quiebre": "a b"
+       }
+      },
       "terminos": 51
      },
      "apertura": "/contenido/aperturas/geometria/segmentos-y-angulos.js",
@@ -5052,6 +5957,17 @@
        "lineas-notables": "Líneas notables",
        "angulo-de-bisectrices": "Ángulos entre bisectrices"
       },
+      "lab": {
+       "mesas": "papel-3d triangulo-libre bisagra-libre bisectrices juego-angulo-exterior juego-isosceles",
+       "juegos": {
+        "suma-de-angulos": "b c",
+        "angulo-exterior": "b c",
+        "isosceles": "t",
+        "desigualdad": "g",
+        "lineas-notables": "ax",
+        "angulo-de-bisectrices": "b c"
+       }
+      },
       "terminos": 73
      },
      "apertura": "/contenido/aperturas/geometria/triangulos.js",
@@ -5107,6 +6023,17 @@
        "mediana-hipotenusa": "Mediana relativa a la hipotenusa",
        "notables": "Triángulos rectángulos notables"
       },
+      "lab": {
+       "mesas": "escuadras compas-lla pozo base-libre c-libre juego-notables",
+       "juegos": {
+        "criterios": "t",
+        "partes-correspondientes": "giro cara",
+        "mediatriz-bisectriz": "dx y",
+        "base-media": "ax ay",
+        "mediana-hipotenusa": "fi",
+        "notables": "tipo k"
+       }
+      },
       "terminos": 71
      },
      "apertura": "/contenido/aperturas/geometria/congruencia.js",
@@ -5161,6 +6088,17 @@
        "paralelogramos": "El paralelogramo y sus propiedades",
        "rectangulo-rombo-cuadrado": "Rectángulo, rombo y cuadrado",
        "trapecios": "El trapecio y su mediana"
+      },
+      "lab": {
+       "mesas": "cuadrilateros-3d cuadrilatero-libre paralelogramo-libre trapecio-libre juego-angulos-exteriores juego-diagonales",
+       "juegos": {
+        "suma-de-angulos": "n",
+        "angulos-exteriores": "n",
+        "diagonales": "n v",
+        "paralelogramos": "t",
+        "rectangulo-rombo-cuadrado": "t",
+        "trapecios": "b d"
+       }
       },
       "terminos": 73
      },
@@ -5218,6 +6156,17 @@
        "interior-exterior": "Ángulos interior y exterior",
        "cuadrilatero-inscrito": "Cuadrilátero inscrito"
       },
+      "lab": {
+       "mesas": "circunferencia-3d dos-libres inscrito-libre cuadrilatero-libre juego-interior-exterior",
+       "juegos": {
+        "tangentes": "h",
+        "poncelet-pitot": "d",
+        "posiciones": "d",
+        "inscrito": "arco fi",
+        "interior-exterior": "a b",
+        "cuadrilatero-inscrito": "fi"
+       }
+      },
       "terminos": 76
      },
      "apertura": "/contenido/aperturas/geometria/circunferencia.js",
@@ -5273,6 +6222,17 @@
        "area-y-escala": "Áreas de figuras semejantes",
        "ceva-menelao": "Teoremas de Ceva y Menelao"
       },
+      "lab": {
+       "mesas": "semejanza-3d corte-libre bisectriz-libre estirar juego-ceva-menelao",
+       "juegos": {
+        "thales": "ab",
+        "bisectriz": "ac",
+        "semejanza": "s",
+        "encajados": "ae",
+        "area-y-escala": "k",
+        "ceva-menelao": "d e"
+       }
+      },
       "terminos": 69
      },
      "apertura": "/contenido/aperturas/geometria/proporcionalidad-y-semejanza.js",
@@ -5327,6 +6287,17 @@
        "ortocentro": "El ortocentro y las alturas",
        "excentro": "El excentro y la exinscrita",
        "euler": "La recta de Euler"
+      },
+      "lab": {
+       "mesas": "lugares-3d cuatro-centros euler-libre seis-areas juego-excentro",
+       "juegos": {
+        "baricentro": "px py",
+        "circuncentro": "px py",
+        "incentro": "px py r",
+        "ortocentro": "ax ay",
+        "excentro": "px py r",
+        "euler": "ax ay"
+       }
       },
       "terminos": 82
      },
@@ -5387,6 +6358,17 @@
        "potencia": "Cuerdas, secantes y tangente",
        "ptolomeo": "Diagonales del cuadrilátero inscrito"
       },
+      "lab": {
+       "mesas": "metricas-3d potencia-libre euclides-libre ptolomeo-libre juego-stewart juego-heron",
+       "juegos": {
+        "triangulo-rectangulo": "m",
+        "euclides": "B",
+        "stewart": "d",
+        "heron": "c b",
+        "potencia": "t",
+        "ptolomeo": "g"
+       }
+      },
       "terminos": 89
      },
      "camino": "/contenido/camino/geometria/relaciones-metricas.js"
@@ -5440,6 +6422,16 @@
        "dos-n-lados": "De n lados a 2n lados",
        "seccion-aurea": "La razón áurea del pentágono"
       },
+      "lab": {
+       "mesas": "poligonos-3d poligono-libre inscritos-con-radio corte-libre",
+       "juegos": {
+        "central-y-apotema": "n",
+        "apotema-y-area": "n",
+        "inscritos-notables": "n",
+        "dos-n-lados": "g",
+        "seccion-aurea": "x"
+       }
+      },
       "terminos": 65
      },
      "camino": "/contenido/camino/geometria/poligonos-regulares.js"
@@ -5485,6 +6477,15 @@
        "simetria-central": "Simetría central: media vuelta",
        "dos-reflejos": "Dos reflejos seguidos",
        "simetria-plano": "Reflejo en un plano"
+      },
+      "lab": {
+       "mesas": "objetos-3d planos-3d espejo-que-gira dos-espejos reflejo-plano",
+       "juegos": {
+        "simetria-axial": "k",
+        "simetria-central": "ox oy",
+        "dos-reflejos": "d",
+        "simetria-plano": "h x"
+       }
       },
       "terminos": 63
      },
@@ -5541,6 +6542,16 @@
        "trapecios-y-trapezoides": "Trapecio y cuadrilátero cualquiera",
        "relaciones-cuadrilateros": "Mitades escondidas en cuadriláteros"
       },
+      "lab": {
+       "mesas": "superficies-3d triangulo-libre puntos-medios-libres punto-p-libre juego-razon-de-areas",
+       "juegos": {
+        "area-del-triangulo": "ax",
+        "razon-de-areas": "t",
+        "paralelogramos-y-rombos": "s",
+        "trapecios-y-trapezoides": "B",
+        "relaciones-cuadrilateros": "px py"
+       }
+      },
       "terminos": 59
      },
      "camino": "/contenido/camino/geometria/areas-poligonales.js"
@@ -5594,6 +6605,16 @@
        "arco-y-sector": "Arco y sector circular",
        "segmento-y-corona": "Corona y segmento circular",
        "trapecio-circular-y-lunulas": "Regiones con varias piezas"
+      },
+      "lab": {
+       "mesas": "redondos-3d sector-libre corona-y-trapecio lunulas-libres",
+       "juegos": {
+        "pi": "d",
+        "area-del-circulo": "n",
+        "arco-y-sector": "th",
+        "segmento-y-corona": "R",
+        "trapecio-circular-y-lunulas": "th"
+       }
       },
       "terminos": 58
      },
@@ -5651,6 +6672,17 @@
        "rectas-cruzadas": "Rectas cruzadas: ángulo y distancia",
        "triedro": "Ángulo triedro"
       },
+      "lab": {
+       "mesas": "rectas-aula-3d varilla-diedro-3d sombra-libre tres-perpendiculares-libre diedro-abierto juego-triedro",
+       "juegos": {
+        "recta-perpendicular": "fi",
+        "proyeccion-y-angulo": "th giro",
+        "tres-perpendiculares": "t",
+        "diedro": "al s",
+        "rectas-cruzadas": "phi h",
+        "triedro": "c"
+       }
+      },
       "terminos": 75
      }
     },
@@ -5700,6 +6732,15 @@
        "euler": "El teorema de Euler",
        "regulares": "Los cinco poliedros regulares",
        "medidas": "Diagonales y alturas"
+      },
+      "lab": {
+       "mesas": "esquinas-3d desarrollo-3d familias vertice cinco-regulares juego-medidas",
+       "juegos": {
+        "elementos": "tipo n giro",
+        "euler": "tipo n giro",
+        "regulares": "n m",
+        "medidas": "a"
+       }
       },
       "terminos": 53
      }
@@ -5759,6 +6800,17 @@
        "tronco-de-prisma": "Corte oblicuo: el promedio",
        "semejanza-de-solidos": "Escala al cubo"
       },
+      "lab": {
+       "mesas": "prisma-corte tres-piramides-3d piramide-en-prisma tronco-libre escala juego-paralelepipedo juego-tronco-de-prisma",
+       "juegos": {
+        "prisma": "th",
+        "paralelepipedo": "a b c",
+        "piramide": "h",
+        "tronco-de-piramide": "b",
+        "tronco-de-prisma": "h1 h2 h3",
+        "semejanza-de-solidos": "t"
+       }
+      },
       "terminos": 52
      }
     },
@@ -5817,6 +6869,17 @@
        "zona-y-casquete": "Franjas de igual área",
        "pappus": "Lo que recorre el centro"
       },
+      "lab": {
+       "mesas": "torno-3d region-gira-3d cono-libre pappus-libre zona-libre",
+       "juegos": {
+        "cilindro": "g1 g2",
+        "cono": "h",
+        "desarrollo": "r g",
+        "esfera": "R",
+        "zona-y-casquete": "y",
+        "pappus": "d"
+       }
+      },
       "terminos": 40
      }
     },
@@ -5867,6 +6930,17 @@
        "parabola": "Equidistante de foco y directriz",
        "elipse": "La suma que no cambia"
       },
+      "lab": {
+       "mesas": "lugares-3d reparto-libre recta-y-punto elipse-libre",
+       "juegos": {
+        "distancia-y-division": "raz",
+        "pendiente-y-recta": "bx by",
+        "distancia-punto-recta": "x y",
+        "circunferencia": "h k r",
+        "parabola": "p t",
+        "elipse": "t"
+       }
+      },
       "terminos": 37
      },
      "camino": "/contenido/camino/geometria/geometria-analitica.js"
@@ -5914,6 +6988,17 @@
        "conteo-de-triangulos": "Contar por parejas",
        "conteo-de-cuadrilateros": "Contar rectángulos",
        "cubos-ocultos": "Los cubitos que no se ven"
+      },
+      "lab": {
+       "mesas": "cubo-abierto-3d baldosas-libres abanico-libre ventana-libre juego-series-y-analogias juego-distribucion",
+       "juegos": {
+        "perimetro": "forma",
+        "series-y-analogias": "n",
+        "distribucion": "R",
+        "conteo-de-triangulos": "p",
+        "conteo-de-cuadrilateros": "f c",
+        "cubos-ocultos": "n"
+       }
       },
       "terminos": 41
      },
@@ -6021,6 +7106,16 @@
        "radian": "El radián: un radio de arco",
        "formula-general": "S, C y R: fórmula general"
       },
+      "lab": {
+       "mesas": "giro-3d dos-giros tres-escalas arco-sale juego-tres-sistemas juego-minutos-decimales juego-formula-general",
+       "juegos": {
+        "sentido-signo": "g",
+        "tres-sistemas": "g",
+        "minutos-decimales": "g m",
+        "radian": "n r",
+        "formula-general": "s"
+       }
+      },
       "terminos": 41
      },
      "apertura": "/contenido/aperturas/trigonometria/angulo-trigonometrico.js"
@@ -6071,6 +7166,16 @@
        "vueltas-rueda": "Número de vueltas de una rueda",
        "faja-y-eje": "Ruedas unidas: faja y eje"
       },
+      "lab": {
+       "mesas": "sector-completo arco-columpio limpia-libre rodea faja-libre",
+       "juegos": {
+        "arco": "t r",
+        "sector": "g",
+        "trapecio-circular": "r2 h",
+        "vueltas-rueda": "r n",
+        "faja-y-eje": "n1 r2"
+       }
+      },
       "terminos": 45
      },
      "apertura": "/contenido/aperturas/trigonometria/longitud-de-arco-y-sector.js"
@@ -6120,6 +7225,16 @@
        "notables": "Medio cuadrado, medio equilátero",
        "aproximados": "Los ángulos de 37° y 53°",
        "complementarias": "Complementarias y recíprocas"
+      },
+      "lab": {
+       "mesas": "triangulo-escondido-3d tres-razones semejantes complemento-libre juego-notables juego-aproximados",
+       "juegos": {
+        "lados-desde-angulo": "pie",
+        "razon-cociente": "sombra",
+        "notables": "fig L",
+        "aproximados": "co",
+        "complementarias": "g"
+       }
       },
       "terminos": 50
      },
@@ -6172,6 +7287,16 @@
        "dos-angulos": "Dos ángulos hacia la misma punta",
        "angulo-observacion": "Ángulo de observación"
       },
+      "lab": {
+       "mesas": "torre-campo cometa-libre instrumento faro letrero-cerca juego-cateto-y-angulo",
+       "juegos": {
+        "un-lado-un-angulo": "g H",
+        "cateto-y-angulo": "g h",
+        "elevacion-depresion": "d g",
+        "dos-angulos": "a b",
+        "angulo-observacion": "d"
+       }
+      },
       "terminos": 48
      },
      "apertura": "/contenido/aperturas/trigonometria/triangulos-rectangulos.js",
@@ -6219,6 +7344,17 @@
        "pendiente": "Lo que sube por paso",
        "ecuaciones": "Tres ecuaciones, una recta",
        "paralelas-perpendiculares": "Paralelas, perpendiculares y distancia"
+      },
+      "lab": {
+       "mesas": "pendiente-3d dos-puntos recta-y-punto triangulo-libre juego-distancia juego-division juego-ecuaciones",
+       "juegos": {
+        "distancia": "x y",
+        "division": "x y",
+        "baricentro-area": "x y",
+        "pendiente": "x y",
+        "ecuaciones": "m b",
+        "paralelas-perpendiculares": "m"
+       }
       },
       "terminos": 39
      }
@@ -6271,6 +7407,16 @@
        "giro-horario": "El giro horario va con menos",
        "coterminales-negativos": "Más vueltas, mismo lado final"
       },
+      "lab": {
+       "mesas": "posicion-3d seis-razones mismo-lado giro-y-opuesto juego-cuadrantales juego-giro-horario juego-coterminales-negativos",
+       "juegos": {
+        "razones-coordenadas": "x y",
+        "signos-cuadrante": "g",
+        "cuadrantales": "g",
+        "giro-horario": "g",
+        "coterminales-negativos": "g n"
+       }
+      },
       "terminos": 63
      },
      "apertura": "/contenido/aperturas/trigonometria/angulos-en-posicion-normal.js",
@@ -6322,6 +7468,16 @@
        "opuestos": "Ángulos opuestos: θ y −θ",
        "mayores-negativos": "Primero se quitan las vueltas",
        "cofuncion": "Con 90° y 270°, la cofunción"
+      },
+      "lab": {
+       "mesas": "reducir-3d cualquier-giro siete-relaciones juego-angulo-referencia",
+       "juegos": {
+        "angulo-referencia": "g",
+        "misma-razon": "g",
+        "opuestos": "g",
+        "mayores-negativos": "g",
+        "cofuncion": "p"
+       }
       },
       "terminos": 61
      },
@@ -6381,6 +7537,17 @@
        "variacion-cuadrantes": "Cómo varía cada línea",
        "areas-ct": "Áreas en la circunferencia"
       },
+      "lab": {
+       "mesas": "noria seis-lineas dos-arcos numero-sin-tope juego-areas-ct",
+       "juegos": {
+        "arcos-reales": "t",
+        "lineas-seno-coseno": "g",
+        "lineas-tangente-cotangente": "g",
+        "lineas-secante-cosecante": "g",
+        "variacion-cuadrantes": "q fn",
+        "areas-ct": "g"
+       }
+      },
       "terminos": 77
      },
      "camino": "/contenido/camino/trigonometria/circunferencia-trigonometrica.js"
@@ -6432,6 +7599,16 @@
        "otras-pitagoricas": "Otras dos pitagóricas",
        "simplificar-demostrar": "Demostrar no es probar valores",
        "auxiliares": "El término doble"
+      },
+      "lab": {
+       "mesas": "tres-triangulos dos-miembros juego-pitagoricas juego-auxiliares",
+       "juegos": {
+        "pitagoricas": "x",
+        "reciprocas-division": "x",
+        "otras-pitagoricas": "x",
+        "simplificar-demostrar": "x",
+        "auxiliares": "x"
+       }
       },
       "terminos": 57
      },
@@ -6491,6 +7668,16 @@
        "tres-angulos": "Tres ángulos que suman 180°",
        "una-sola-onda": "Dos aportes, una sola diagonal"
       },
+      "lab": {
+       "mesas": "mudanza-3d suma-diferencia tangente-fina ondas-libres juego-tres-angulos",
+       "juegos": {
+        "seno-suma": "a b",
+        "coseno-diferencia": "a b s",
+        "tangente-suma": "a b",
+        "tres-angulos": "A B",
+        "una-sola-onda": "x"
+       }
+      },
       "terminos": 58
      },
      "camino": "/contenido/camino/trigonometria/arcos-compuestos.js"
@@ -6542,6 +7729,16 @@
        "angulo-mitad": "El signo de la mitad",
        "angulo-triple": "El triple y su cubo"
       },
+      "lab": {
+       "mesas": "doble-y-mitad dos-lados juego-degradacion",
+       "juegos": {
+        "angulo-doble": "x",
+        "tangente-doble": "x",
+        "degradacion": "x",
+        "angulo-mitad": "x",
+        "angulo-triple": "x"
+       }
+      },
       "terminos": 53
      },
      "camino": "/contenido/camino/trigonometria/arcos-multiples.js"
@@ -6591,6 +7788,17 @@
        "producto-suma": "Producto a suma",
        "cadena-flechas": "Sumas con paso constante",
        "doblar-y-doblar": "Productos que se doblan"
+      },
+      "lab": {
+       "mesas": "rombo-entero cadena-larga muchos-dobles juego-cocientes juego-producto-suma",
+       "juegos": {
+        "flechas-rombo": "b",
+        "restas-producto": "a b",
+        "cocientes": "a b",
+        "producto-suma": "a b",
+        "cadena-flechas": "a r n",
+        "doblar-y-doblar": "x n"
+       }
       },
       "terminos": 64
      },
@@ -6651,6 +7859,17 @@
        "secante-copas": "Secante y cosecante: copas",
        "rango-tramo": "El rango en un tramo"
       },
+      "lab": {
+       "mesas": "ondas-3d helice-sombra onda-completa cuatro-funciones suma-de-ondas juego-rango-tramo",
+       "juegos": {
+        "altura-desenrollada": "g",
+        "amplitud-periodo": "A D",
+        "periodo-general": "B g",
+        "tangente-ramas": "g",
+        "secante-copas": "g",
+        "rango-tramo": "b"
+       }
+      },
       "terminos": 67
      },
      "camino": "/contenido/camino/trigonometria/funciones-trigonometricas.js"
@@ -6703,6 +7922,17 @@
        "otras-tres": "Arco cotangente, secante y cosecante",
        "grafica-reflejo": "Dominio, rango y gráfica",
        "componer": "Componer sin cancelar a ciegas"
+      },
+      "lab": {
+       "mesas": "cuatro-ramas cancela-o-no tres-reflejos juego-rama-arcoseno juego-tres-ramas juego-arcotangente",
+       "juegos": {
+        "rama-arcoseno": "a",
+        "tres-ramas": "g",
+        "arcotangente": "g",
+        "otras-tres": "g",
+        "grafica-reflejo": "a d",
+        "componer": "g"
+       }
       },
       "terminos": 71
      },
@@ -6758,6 +7988,17 @@
        "argumento": "El ángulo de adentro: sen 2x",
        "factorizar": "Factorizar sin dividir"
       },
+      "lab": {
+       "mesas": "plano-espiral tres-funciones franja-libre factor-fuera juego-cortes-recta",
+       "juegos": {
+        "cortes-recta": "x",
+        "coseno-tangente": "x",
+        "solucion-general": "x",
+        "extremos": "b",
+        "argumento": "x",
+        "factorizar": "c"
+       }
+      },
       "terminos": 49
      },
      "camino": "/contenido/camino/trigonometria/ecuaciones-trigonometricas.js"
@@ -6810,6 +8051,17 @@
        "proyecciones-tangentes": "Sombras y tangentes",
        "rumbos": "Rumbos: desde el norte o sur"
       },
+      "lab": {
+       "mesas": "torre-rumbos cosenos-libre compas-libre viaje-libre juego-ley-de-senos juego-que-ley juego-proyecciones-tangentes",
+       "juegos": {
+        "ley-de-senos": "A B",
+        "caso-ambiguo": "a",
+        "ley-de-cosenos": "A",
+        "que-ley": "desde",
+        "proyecciones-tangentes": "A B",
+        "rumbos": "t q"
+       }
+      },
       "terminos": 58
      },
      "camino": "/contenido/camino/trigonometria/triangulos-oblicuangulos.js"
@@ -6859,6 +8111,16 @@
        "area-y-radios": "Tres radios para una área",
        "cevianas": "Cevianas: partir el triángulo",
        "area-cuadrilatero": "Cuadrilátero con dos diagonales"
+      },
+      "lab": {
+       "mesas": "lados-y-angulo heron-sin-cierre bisectriz-o-mediana juego-area-y-radios juego-area-cuadrilatero",
+       "juegos": {
+        "area-dos-lados": "A",
+        "heron-semiangulos": "a b c",
+        "area-y-radios": "a b c",
+        "cevianas": "d",
+        "area-cuadrilatero": "t"
+       }
       },
       "terminos": 51
      },
@@ -6910,6 +8172,16 @@
        "recta-tangente": "Tocar una sola vez",
        "rotacion-ecuacion-general": "Girar los ejes, no la curva"
       },
+      "lab": {
+       "mesas": "esferas-dandelin cono-corte foco-y-directriz cuerda-libre recta-y-parabola juego-rotacion-ecuacion-general",
+       "juegos": {
+        "lugar-parabola": "x y",
+        "elipse": "c t",
+        "hiperbola": "a u",
+        "recta-tangente": "k",
+        "rotacion-ecuacion-general": "t"
+       }
+      },
       "terminos": 48
      }
     },
@@ -6953,6 +8225,16 @@
        "multiplicar": "Multiplicar es girar y estirar",
        "de-moivre": "De Moivre: potencias que giran",
        "exponencial": "La forma exponencial"
+      },
+      "lab": {
+       "mesas": "polares-3d radio-negativo cuatro-cuadrantes producto-cociente juego-exponencial",
+       "juegos": {
+        "polar-punto": "r t",
+        "argumento": "a b",
+        "multiplicar": "m t",
+        "de-moivre": "r t n",
+        "exponencial": "m g"
+       }
       },
       "terminos": 38
      }
@@ -7049,6 +8331,16 @@
        "si-entonces": "Si llueve, la pista se moja",
        "parentesco": "Subir y bajar por el árbol"
       },
+      "lab": {
+       "mesas": "pistas-a-eleccion marca-tu-cuadro venn-libre cualquier-pariente juego-dos-atributos juego-si-entonces",
+       "juegos": {
+        "doble-entrada": "n",
+        "dos-atributos": "n",
+        "conclusion-necesaria": "c",
+        "si-entonces": "dato",
+        "parentesco": "c"
+       }
+      },
       "terminos": 37
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/razonamiento-deductivo.js"
@@ -7099,6 +8391,17 @@
        "deslizar-lados": "Deslizar lados hasta el borde",
        "arcos-que-suman": "Los arcos chicos suman igual"
       },
+      "lab": {
+       "mesas": "hormiga-3d lineas-sueltas escalera-con-entrante arcos-arriba-y-abajo juego-extremos-fijos juego-piezas-juntas",
+       "juegos": {
+        "un-solo-trazo": "dis ini",
+        "recorrido-minimo": "rep",
+        "extremos-fijos": "ini fin",
+        "piezas-juntas": "n lado",
+        "deslizar-lados": "n ver",
+        "arcos-que-suman": "n"
+       }
+      },
       "terminos": 44
      }
     },
@@ -7146,6 +8449,17 @@
        "orden-circular": "La mesa redonda",
        "mesa-cuadrada": "Frente a frente"
       },
+      "lab": {
+       "mesas": "lugares-3d sentar-fichas mesa-redonda mesa-cuadrada-libre pistas-a-elegir juego-comparaciones juego-con-numeros",
+       "juegos": {
+        "orden-lineal": "n",
+        "posiciones": "a",
+        "comparaciones": "n",
+        "con-numeros": "n",
+        "orden-circular": "b",
+        "mesa-cuadrada": "s"
+       }
+      },
       "terminos": 56
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/ordenamiento-de-informacion.js"
@@ -7187,6 +8501,17 @@
        "solo-uno-veraz": "Cuando solo uno dice la verdad",
        "verdad-y-mentira": "Una verdad y una mentira",
        "cuantos-mienten": "¿Cuántos mienten?"
+      },
+      "lab": {
+       "mesas": "tres-que-hablan quien-fue seis-alumnos juego-verdad-y-mentira juego-cuantos-mienten",
+       "juegos": {
+        "suposicion": "a b",
+        "negar-bien": "n",
+        "contradictorias": "c",
+        "solo-uno-veraz": "c",
+        "verdad-y-mentira": "o",
+        "cuantos-mienten": "k"
+       }
       },
       "terminos": 35
      },
@@ -7230,6 +8555,14 @@
        "torre-que-se-muda": "La torre que se muda",
        "pasar-un-numero": "Pasar un número, mover el doble"
       },
+      "lab": {
+       "mesas": "ruta-en-la-maqueta paseo-de-cuatro-tramos mudanza-paso-a-paso pasar-dos-numeros",
+       "juegos": {
+        "camino-y-flecha": "e n",
+        "torre-que-se-muda": "n",
+        "pasar-un-numero": "p"
+       }
+      },
       "terminos": 29
      }
     },
@@ -7271,6 +8604,17 @@
        "suma-magica": "El cuadrado mágico y su centro",
        "producto-magico": "Cuando las líneas multiplican",
        "piramide-de-sumas": "La pirámide de sumas"
+      },
+      "lab": {
+       "mesas": "numeros-con-volumen reparto-libre triangulo-libre magico-libre juego-producto-magico",
+       "juegos": {
+        "reparto-parejo": "c0 c1 c2",
+        "vertices-dos-veces": "a c",
+        "mayor-suma": "e0 e1 e2",
+        "suma-magica": "a",
+        "producto-magico": "c0 c1 c2",
+        "piramide-de-sumas": "a b c"
+       }
       },
       "terminos": 38
      },
@@ -7316,6 +8660,17 @@
        "arreglo-triangular": "Filas de un triángulo de números",
        "cuenta-larga": "Casos chicos de una cuenta larga",
        "lo-que-se-repite": "Lo que se repite"
+      },
+      "lab": {
+       "mesas": "cubo-que-crece palitos-libres seis-puntos latas-libres pulsera-libre juego-cuenta-larga",
+       "juegos": {
+        "figuras-que-crecen": "k",
+        "tres-casos-no-prueban": "k",
+        "cada-caso-con-su-lugar": "n",
+        "arreglo-triangular": "k",
+        "cuenta-larga": "k",
+        "lo-que-se-repite": "k"
+       }
       },
       "terminos": 51
      },
@@ -7366,6 +8721,17 @@
        "dado-que-rueda": "El dado que rueda",
        "cerillas": "Cerillas y cuadrados de todo tamaño"
       },
+      "lab": {
+       "mesas": "dados-y-cerillas-3d juego-domino juego-puntos juego-cerillas",
+       "juegos": {
+        "domino": "n",
+        "puntos": "n k",
+        "dados": "a",
+        "a-la-vista": "b w",
+        "dado-que-rueda": "r",
+        "cerillas": "m"
+       }
+      },
       "terminos": 47
      }
     },
@@ -7413,6 +8779,17 @@
        "dia-de-la-semana": "Las semanas completas no cuentan",
        "bisiestos": "Uno o dos días por año"
       },
+      "lab": {
+       "mesas": "reloj-de-pared que-hora-es angulo-agujas hora-por-angulo adelantos dia-de-la-semana bisiestos",
+       "juegos": {
+        "que-hora-es": "t",
+        "angulo-agujas": "h m",
+        "hora-por-angulo": "m",
+        "adelantos": "t",
+        "dia-de-la-semana": "D",
+        "bisiestos": "n"
+       }
+      },
       "terminos": 39
      }
     },
@@ -7457,6 +8834,17 @@
        "parejas": "Parejas y sumas",
        "llaves": "Llaves y candados"
       },
+      "lab": {
+       "mesas": "sacar-a-ciegas urna-libre palomar-libre llaves-libre juego-parejas",
+       "juegos": {
+        "peor-caso": "v n r",
+        "palomar": "r v n",
+        "una-de-cada": "r v n",
+        "condicion": "nm m",
+        "parejas": "a b c d",
+        "llaves": "a b c"
+       }
+      },
       "terminos": 46
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/certezas.js"
@@ -7497,6 +8885,15 @@
        "turnos-mcm": "Volver a coincidir",
        "ciclos-y-residuo": "Vueltas completas y lo que sobra"
       },
+      "lab": {
+       "mesas": "toques-e-intervalos tomas-cada-t turnos-mcm ciclos-y-residuo",
+       "juegos": {
+        "toques-e-intervalos": "N",
+        "tomas-cada-t": "t",
+        "turnos-mcm": "b",
+        "ciclos-y-residuo": "T"
+       }
+      },
       "terminos": 26
      }
     },
@@ -7535,6 +8932,14 @@
        "engranajes": "Engranajes: pasan los mismos dientes",
        "faja": "La faja lleva el mismo borde",
        "mismo-eje": "En un mismo eje, mismas vueltas"
+      },
+      "lab": {
+       "mesas": "taller-de-ruedas tren-de-engranajes faja-libre",
+       "juegos": {
+        "engranajes": "z",
+        "faja": "rb c",
+        "mismo-eje": "rc"
+       }
       },
       "terminos": 29
      }
@@ -7582,6 +8987,17 @@
        "precio-que-mas-recauda": "El precio que más recauda",
        "encaje": "Dividir casillas no basta",
        "reflejo": "Reflejar para enderezar el camino"
+      },
+      "lab": {
+       "mesas": "despliegue-3d juego-cota-y-caso juego-reparto-extremo juego-precio-que-mas-recauda juego-encaje",
+       "juegos": {
+        "cota-y-caso": "n",
+        "reparto-extremo": "g",
+        "suma-fija": "x",
+        "precio-que-mas-recauda": "x",
+        "encaje": "f c",
+        "reflejo": "x"
+       }
       },
       "terminos": 54
      }
@@ -7632,6 +9048,17 @@
        "sacar-una-cantidad": "Una pesada parte un montón",
        "minimo-de-pesadas": "Cada pesada deja un tercio"
       },
+      "lab": {
+       "mesas": "sierra-y-balanza cortes apilar sustituir pesas-en-dos-platillos sacar-una-cantidad minimo-de-pesadas",
+       "juegos": {
+        "cortes": "c",
+        "apilar": "ap c",
+        "sustituir": "p",
+        "pesas-en-dos-platillos": "p1 p3 p9",
+        "sacar-una-cantidad": "q2 q6",
+        "minimo-de-pesadas": "g"
+       }
+      },
       "terminos": 51
      }
     },
@@ -7675,6 +9102,17 @@
        "trabajo": "Lo que se hace por hora",
        "moviles": "El camino no cambia",
        "cuadratica": "Si costara menos, compraría más"
+      },
+      "lab": {
+       "mesas": "traducir dos-repartos edades trabajo moviles cuadratica",
+       "juegos": {
+        "traducir": "a b",
+        "dos-repartos": "x",
+        "edades": "t",
+        "trabajo": "b h",
+        "moviles": "v1 v2",
+        "cuadratica": "p"
+       }
       },
       "terminos": 41
      }
@@ -7726,6 +9164,15 @@
        "rodamiento": "Lo que recorre el centro",
        "area-barrida": "El área que barre un giro"
       },
+      "lab": {
+       "mesas": "fichas-sobre-la-mesa dos-movimientos moneda-y-disco punto-fijo-movil juego-semejanza",
+       "juegos": {
+        "mover-sin-deformar": "m",
+        "semejanza": "k",
+        "rodamiento": "n",
+        "area-barrida": "a"
+       }
+      },
       "terminos": 42
      }
     },
@@ -7776,6 +9223,14 @@
        "rutas-en-el-espacio": "Rutas por las aristas",
        "vistas": "Dos vistas, varias pilas"
       },
+      "lab": {
+       "mesas": "taller-de-cubos pila-que-gira caja-que-gira dos-cierres arma-la-pila",
+       "juegos": {
+        "rutas-en-el-plano": "m n",
+        "rutas-en-el-espacio": "k",
+        "vistas": "p"
+       }
+      },
       "terminos": 24
      }
     },
@@ -7818,6 +9273,17 @@
        "tabla-de-goles": "Cada gol se anota dos veces",
        "suficiencia": "Alcanza si la respuesta es única"
       },
+      "lab": {
+       "mesas": "graficos-3d juego-porcentaje-y-base juego-partidos-y-puntos juego-tabla-de-goles juego-suficiencia",
+       "juegos": {
+        "doble-entrada": "x",
+        "barras-y-sectores": "g",
+        "porcentaje-y-base": "a b",
+        "partidos-y-puntos": "n",
+        "tabla-de-goles": "a b",
+        "suficiencia": "x y"
+       }
+      },
       "terminos": 54
      }
     },
@@ -7859,6 +9325,17 @@
        "contador-y-acumulador": "Contar no es sumar",
        "operadores": "El operador trae su regla",
        "tabla-de-operacion": "Tabla, neutro e inverso"
+      },
+      "lab": {
+       "mesas": "paso-a-paso condicion seguir-un-bucle contador-y-acumulador operadores tabla-de-operacion",
+       "juegos": {
+        "paso-a-paso": "x0 orden",
+        "condicion": "m",
+        "seguir-un-bucle": "x0",
+        "contador-y-acumulador": "n",
+        "operadores": "a b",
+        "tabla-de-operacion": "a b"
+       }
       },
       "terminos": 31
      }
@@ -7952,6 +9429,16 @@
        "definicion-defectuosa": "Cuando la definición no define",
        "definicion-en-texto": "La definición dentro del texto"
       },
+      "lab": {
+       "mesas": "paradero lamina dos-rasgos hoja folleto juego-definicion-defectuosa",
+       "juegos": {
+        "genero-diferencia": "g m p",
+        "rasgo-necesario": "r",
+        "definicion-a-palabra": "a b c d e",
+        "definicion-defectuosa": "a b c d",
+        "definicion-en-texto": "a b c d e"
+       }
+      },
       "terminos": 38
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/definiciones.js"
@@ -7999,6 +9486,16 @@
        "clase-y-causa": "El orden de la relación",
        "sinonimo-antonimo": "Sinónimos y antónimos en un rasgo",
        "puente-justa": "La oración puente justa"
+      },
+      "lab": {
+       "mesas": "taller cuaderno-mateo fichas-feria palabras-rosa ficha-puente",
+       "juegos": {
+        "relacion-no-tema": "a b c d e",
+        "parte-o-clase": "c1 c2 c3 c4 c5",
+        "clase-y-causa": "f1 f2 f3 f4 f5",
+        "sinonimo-antonimo": "r1 r2 r3 r4",
+        "puente-justa": "g r"
+       }
       },
       "terminos": 28
      },
@@ -8052,6 +9549,16 @@
        "sentido-figurado": "Literal o figurado",
        "inferir-significado": "El significado sale de las pistas"
       },
+      "lab": {
+       "mesas": "mural-claro dos-mensajes acta-junta periodico-helada pistas",
+       "juegos": {
+        "acepcion": "n1 n2 n3",
+        "denota-connota": "m1 m2",
+        "palabra-precisa": "a1 a2 a3",
+        "sentido-figurado": "e1 e2 e3 e4",
+        "inferir-significado": "p2 p3 p4"
+       }
+      },
       "terminos": 45
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/sentido-contextual.js"
@@ -8090,6 +9597,16 @@
        "clases": "Cada espacio pide una clase",
        "locuciones": "Varias palabras, un conector",
        "varios-espacios": "Varios espacios, una alternativa"
+      },
+      "lab": {
+       "mesas": "relacion comunicado tablero locuciones simulacro",
+       "juegos": {
+        "relacion-primero": "n1 n2 n3",
+        "causa-consecuencia": "o1 o2 o3",
+        "clases": "o1 o2 o3",
+        "locuciones": "o1 o2 o3",
+        "varios-espacios": "a b c d e"
+       }
       },
       "terminos": 33
      },
@@ -8133,6 +9650,16 @@
        "tapar-y-releer": "Lo que no se puede quitar",
        "sin-criterio": "Elegir sin que digan el criterio"
       },
+      "lab": {
+       "mesas": "impertinencia redundancia contradice tapar-y-releer sin-criterio",
+       "juegos": {
+        "impertinencia": "k",
+        "redundancia": "k",
+        "incompatibilidad": "k",
+        "tapar-y-releer": "k",
+        "sin-criterio": "a b c d e"
+       }
+      },
       "terminos": 34
      }
     },
@@ -8173,6 +9700,16 @@
        "analizar-comparar": "Analizar y comparar",
        "cierre": "Lo que cierra el texto",
        "descartar-ordenes": "Descartar órdenes en el examen"
+      },
+      "lab": {
+       "mesas": "abre-y-retoma tiempo-y-causa presentar-comparar cierre descartar",
+       "juegos": {
+        "abre-y-retoma": "n",
+        "tiempo-y-causa": "n",
+        "analizar-comparar": "n",
+        "cierre": "n",
+        "descartar-ordenes": "a b c d e"
+       }
       },
       "terminos": 31
      }
@@ -8223,6 +9760,16 @@
        "conocido-y-nuevo": "Lo conocido trae lo nuevo",
        "incluir": "La oración que falta"
       },
+      "lab": {
+       "mesas": "horario referente recursos hilo incluir",
+       "juegos": {
+        "no-contradiccion": "a c",
+        "referente": "lo la ella",
+        "repetir-sustituir-callar": "s1 s2",
+        "conocido-y-nuevo": "o2 o3 o4",
+        "incluir": "c"
+       }
+      },
       "terminos": 39
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/cohesion-y-coherencia.js"
@@ -8271,6 +9818,16 @@
        "tipo-dominante": "Varias secuencias, un tipo",
        "niveles": "Tres niveles de lectura"
       },
+      "lab": {
+       "mesas": "aviso proposito chuno mezcla feria",
+       "juegos": {
+        "normas-textualidad": "v q",
+        "proposito": "v k",
+        "explicar-o-defender": "v k",
+        "tipo-dominante": "k",
+        "niveles": "p"
+       }
+      },
       "terminos": 40
      }
     },
@@ -8318,6 +9875,15 @@
        "jerarquia": "Principal y secundarias",
        "alternativas": "Elegir en el examen"
       },
+      "lab": {
+       "mesas": "propuestas jerarquia mapa-conceptual juego-alternativas",
+       "juegos": {
+        "tema": "n",
+        "tema-e-idea": "a",
+        "jerarquia": "s t",
+        "alternativas": "a b c d e"
+       }
+      },
       "terminos": 47
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/tema-e-idea-principal.js"
@@ -8364,6 +9930,16 @@
        "parafrasis": "Decir lo mismo con otras palabras",
        "relaciones": "Unir las ideas con su relación",
        "sintesis": "Sintetizar sin borrar voces"
+      },
+      "lab": {
+       "mesas": "quitar arma-resumen parafrasis relacion sintesis",
+       "juegos": {
+        "suprimir": "t1 t2 t3 t4",
+        "alcance": "q p",
+        "parafrasis": "v p1 p2",
+        "relaciones": "r x",
+        "sintesis": "s"
+       }
       },
       "terminos": 36
      }
@@ -8415,6 +9991,15 @@
        "texto-y-grafico": "Texto y gráfico se completan",
        "conclusion": "Lo que los datos permiten decir"
       },
+      "lab": {
+       "mesas": "mapa-3d tabla eje-libre texto-y-grafico conclusion",
+       "juegos": {
+        "tabla": "f c",
+        "escala": "min",
+        "texto-y-grafico": "a",
+        "conclusion": "c"
+       }
+      },
       "terminos": 32
      }
     },
@@ -8461,6 +10046,15 @@
        "implicito": "Lo que se da por supuesto",
        "intencion-global": "La intención sale del todo"
       },
+      "lab": {
+       "mesas": "cuatro-estados tapa-premisa implicito intencion",
+       "juegos": {
+        "dicho-o-inferido": "c",
+        "necesaria-probable": "k t",
+        "implicito": "w",
+        "intencion-global": "k"
+       }
+      },
       "terminos": 28
      }
     },
@@ -8505,6 +10099,15 @@
        "alcance": "Todos, algunos, ninguno",
        "idea-principal": "Chocar con la idea principal"
       },
+      "lab": {
+       "mesas": "casillas eslabones cuantificadores idea-principal",
+       "juegos": {
+        "cuatro-casillas": "c",
+        "choque-implicito": "a p",
+        "alcance": "t a",
+        "idea-principal": "c"
+       }
+      },
       "terminos": 31
      }
     },
@@ -8548,6 +10151,15 @@
        "condicional": "Si pasa esto, pasa aquello",
        "mundos-posibles": "Qué queda en otro mundo",
        "criterio-del-autor": "Lo que el autor aprobaría"
+      },
+      "lab": {
+       "mesas": "caso-nuevo condicional varios-cambios criterio-del-autor",
+       "juegos": {
+        "caso-nuevo": "k",
+        "condicional": "k",
+        "mundos-posibles": "k",
+        "criterio-del-autor": "k"
+       }
       },
       "terminos": 30
      }
@@ -8599,6 +10211,15 @@
        "cuestion-y-posturas": "Dos autores, una cuestión",
        "tesis-antitesis-sintesis": "Tesis, antítesis y síntesis"
       },
+      "lab": {
+       "mesas": "debate-armado tesis-razones cuestion juego-tesis-antitesis-sintesis",
+       "juegos": {
+        "tesis-razones": "k",
+        "objecion-y-respuesta": "k",
+        "cuestion-y-posturas": "k",
+        "tesis-antitesis-sintesis": "k"
+       }
+      },
       "terminos": 38
      }
     },
@@ -8644,6 +10265,15 @@
        "registro": "El trato cambia con quien lee",
        "misma-frase": "La misma frase, otra acción"
       },
+      "lab": {
+       "mesas": "calendario deicticos emisor-destinatario juego-misma-frase",
+       "juegos": {
+        "emisor-destinatario": "p",
+        "deicticos": "w f",
+        "registro": "sa tr de",
+        "misma-frase": "k"
+       }
+      },
       "terminos": 24
      }
     },
@@ -8678,6 +10308,13 @@
       "titulos": {
        "texto-cientifico": "Dato, método, explicación y límite",
        "texto-filosofico": "Pregunta, término, tesis y objeción"
+      },
+      "lab": {
+       "mesas": "cuanto-dice informe amistad",
+       "juegos": {
+        "texto-cientifico": "k",
+        "texto-filosofico": "k"
+       }
       },
       "terminos": 28
      }
@@ -8718,6 +10355,14 @@
        "palabras-que-enganan": "Palabras que engañan",
        "main-idea": "Main idea y summary",
        "stated-or-not": "Dicho, contradicho o no dicho"
+      },
+      "lab": {
+       "mesas": "cuantificadores palabras stated juego-main-idea",
+       "juegos": {
+        "palabras-que-enganan": "k",
+        "main-idea": "k f",
+        "stated-or-not": "k f"
+       }
       },
       "terminos": 25
      }
