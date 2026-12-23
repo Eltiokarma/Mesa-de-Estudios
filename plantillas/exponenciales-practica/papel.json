@@ -6,11 +6,11 @@
     {
       "id": "p1",
       "nivel": "básico",
-      "enunciado": "Una laptop de S/ 5000 pierde cada año el 20 % de lo que vale en ese momento. ¿Cuánto vale después de 3 años? Datos: Si algo pierde el p %, le queda el (100 − p) %. Si algo se multiplica por b en cada paso, después de n pasos quedó multiplicado por bⁿ. Alternativas: A) S/ 5000   B) S/ 2560   C) S/ 40   D) S/ 2000   E) S/ 3200",
-      "respuesta": "B) S/ 2560",
+      "enunciado": "Un terreno de S/ 2000 aumenta cada año el 20 % de lo que vale en ese momento. ¿Cuánto vale después de 3 años? Datos: Si algo aumenta p %, pasa a ser el (100 + p) % de lo que era. Si algo se multiplica por b en cada paso, después de n pasos quedó multiplicado por bⁿ. Alternativas: A) S/ 3456   B) S/ 2880   C) S/ 3200   D) S/ 4147,2   E) S/ 1456",
+      "respuesta": "A) S/ 3456",
       "pasos": [
-        "Cada año se multiplica por 0,8: 5000 · 0,8³.",
-        "Vale S/ 2560."
+        "Cada año se multiplica por 1,2: 2000 · 1,2³.",
+        "Vale S/ 3456."
       ]
     },
     {
@@ -46,11 +46,11 @@
     {
       "id": "p5",
       "nivel": "intermedio",
-      "enunciado": "Se depositan S/ 5000 al 40 % anual, y el interés se capitaliza cada semestre. ¿Cuánto hay al final de 2 años? Datos: Con una tasa anual r repartida en n partes, cada parte multiplica por 1 + r/n. Un año tiene 2 semestres. Alternativas: A) S/ 9800   B) S/ 7200   C) S/ 10 368   D) S/ 19 208   E) S/ 9000",
-      "respuesta": "C) S/ 10 368",
+      "enunciado": "Se depositan S/ 5000 al 20 % anual, y el interés se capitaliza cada semestre. ¿Cuánto hay al final de 2 años? Datos: Con una tasa anual r repartida en n partes, cada parte multiplica por 1 + r/n. Un año tiene 2 semestres. Alternativas: A) S/ 7200   B) S/ 6050   C) S/ 7320,5   D) S/ 10 368   E) S/ 7000",
+      "respuesta": "C) S/ 7320,5",
       "pasos": [
-        "A cada semestre le toca 20 %, y en 2 años hay 4: 5000 · 1,2⁴.",
-        "Hay S/ 10 368."
+        "A cada semestre le toca 10 %, y en 2 años hay 4: 5000 · 1,1⁴.",
+        "Hay S/ 7320,5."
       ]
     },
     {

@@ -162,7 +162,7 @@
     ] },
     ejemplos: EJ1,
     juega: {
-      consigna: 'Una lámpara ilumina una placa de sodio. La frecuencia de la luz sube y baja sola: mira cómo cambian las flechas de los electrones. Cambia el brillo.',
+      consigna: 'Una lámpara ilumina una placa de sodio. La frecuencia sube y baja sola: mira cómo cambian las flechas de los electrones. Cambia el brillo.',
       voz: 'Fíjate qué control alarga las flechas y cuál suma electrones.',
       mision: { texto: 'Con el brillo en 1, consigue electrones con más de 2 eV.', logrado: val => val.b === 1 && eV(val.f) - PHI > 2,
         bien: 'Con un solo nivel de brillo ya salen electrones rápidos.', pista: 'Baja el brillo y sube la frecuencia.' },
