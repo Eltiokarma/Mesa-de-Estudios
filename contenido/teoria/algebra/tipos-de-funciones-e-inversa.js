@@ -436,10 +436,14 @@
     },
     mira: {
       datos: ejesBase(-4, 4, -1, 10, {
-        curvas: [{ puntos: muestra(v => v * v, -3.1, 3.1, -1, 10), discontinua: true, desde: 4 }, { puntos: muestra(v => v * v, -1, 3, -1, 10), color: 'i', desde: 1 }],
+        // Segunda auditoría (23 dic): los rótulos de (−1; 1) y (1; 1) se pisaban entre sí y con el eje y (la pieza «ejes» pone
+        // el de un punto arriba a la derecha, o a la izquierda si el punto está pasado el 60 % del ancho). Ahora cada uno va
+        // al lado de afuera de su punto, a su misma altura; el punto (2; 4) va sin guías, que cruzarían el rótulo de (1; 1).
+        curvas: [{ puntos: muestra(v => v * v, -3.1, 3.1, -1, 10), discontinua: true, desde: 4 }, { puntos: muestra(v => v * v, -1, 3, -1, 10), color: 'i', desde: 1 },
+          { puntos: [[-1, 1], [-1, 1]], color: 'f', rotulo: '(−1; 1)', en: [-3.05, -0.2], desde: 2 }, { puntos: [[1, 1], [1, 1]], color: 'o', rotulo: '(1; 1)', en: [2.8, -0.2], desde: 2 }],
         puntos: [
-          { x: -1, y: 1, color: 'f', rotulo: '(−1; 1)', desde: 2 }, { x: 1, y: 1, color: 'o', rotulo: '(1; 1)', desde: 2 },
-          { x: 2, y: 4, color: 'o', rotulo: '(2; 4)', guias: true, desde: 3 }, { x: -2, y: 4, color: 'f', abierto: true, desde: 3, hasta: 3 },
+          { x: -1, y: 1, color: 'f', desde: 2 }, { x: 1, y: 1, color: 'o', desde: 2 },
+          { x: 2, y: 4, color: 'o', rotulo: '(2; 4)', desde: 3 }, { x: -2, y: 4, color: 'f', abierto: true, desde: 3, hasta: 3 },
         ],
         alt: 'Gráfica de x² en [−1;\u00a03]; después, x² en todos los reales, simétrica respecto al eje y',
       }),
@@ -1080,8 +1084,10 @@
           { puntos: muestra(v => v * v, -3.1, 0, -1, 10), color: 'i', desde: 1, hasta: 2 },
           { puntos: muestra(v => v * v, 0, 3.1, -1, 10), color: 'i', desde: 1 },
           { puntos: [[-4, 4], [4, 4]], color: 'i', discontinua: true, desde: 2 },
+          // Segunda auditoría (23 dic): «desde 0» va a la izquierda del origen; arriba a la derecha lo cruzaba la curva.
+          { puntos: [[0, 0], [0, 0]], color: 'f', rotulo: 'desde 0', en: [-2.3, 0], desde: 4 },
         ],
-        puntos: [{ x: -2, y: 4, color: 'o', desde: 2, hasta: 2 }, { x: 2, y: 4, color: 'o', rotulo: '(2; 4)', desde: 2 }, { x: 0, y: 0, color: 'f', rotulo: 'desde 0', desde: 4 }],
+        puntos: [{ x: -2, y: 4, color: 'o', desde: 2, hasta: 2 }, { x: 2, y: 4, color: 'o', rotulo: '(2; 4)', desde: 2 }, { x: 0, y: 0, color: 'f', desde: 4 }],
         alt: 'x² en ℝ cortada dos veces por y = 4; con dominio [0;\u00a0+∞⟩ queda un solo corte',
       }),
       voz: 'La misma fórmula cambia de tipo con el dominio.',

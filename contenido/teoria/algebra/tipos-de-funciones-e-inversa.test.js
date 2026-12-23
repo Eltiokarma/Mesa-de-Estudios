@@ -403,3 +403,15 @@ test('auditoría 2: la consigna de cada mesa nombra el color que de verdad tiene
     if (dice) assert.ok((m.arrastres || []).some(a => NOMBRE[a.color] === dice[1]), `${m.id}: dice «${dice[1]}» y ningún arrastre lo es`);
   }
 });
+
+test('auditoría 2: en los Mira de paridad e inyectiva los rótulos no se pisan (cada uno, al lado de afuera de su punto)', () => {
+  const par = def.ideas.find(i => i.id === 'paridad').mira.datos;
+  // Los puntos (−1; 1) y (1; 1) están a 2 unidades: con el rótulo de la pieza (hacia adentro) se encimaban sobre el eje y.
+  assert.ok(!par.puntos.some(p => /\(−?1; 1\)/.test(p.rotulo || '')), 'los puntos de ±1 no llevan el rótulo de la pieza');
+  const izq = par.curvas.find(c => c.rotulo === '(−1; 1)'), der = par.curvas.find(c => c.rotulo === '(1; 1)');
+  assert.ok(izq.en[0] + 1.65 < -1.2 && der.en[0] - 1.45 > 1.2, 'cada rótulo queda del lado de afuera de su punto');
+  assert.ok(!par.puntos.some(p => p.guias && p.x === 2), 'sin la guía vertical de x = 2, que cruzaría el rótulo de (1; 1)');
+  const iny = def.ideas.find(i => i.id === 'inyectiva').mira.datos;
+  assert.ok(!iny.puntos.some(p => p.rotulo === 'desde 0'));
+  assert.ok(iny.curvas.find(c => c.rotulo === 'desde 0').en[0] < -1.9, '«desde 0» a la izquierda del origen, lejos de la curva');
+});
