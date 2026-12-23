@@ -11,8 +11,20 @@ test('respaldo plano: un SVG limpio y puro en todos los casos, con las medidas d
     const d = datos({ tipo, k, giro, volteo }), s = P.dibujar(d);
     assert.ok(s.startsWith('<svg') && !/NaN|undefined|Infinity/.test(s), `${tipo} ${k} ${giro} ${volteo}`);
     assert.equal(s, P.dibujar(d));
-    for (const l of d.lados) assert.ok(s.includes(P.medida(l)));
+    d.lados.forEach((l, q) => { if (!d.callados.includes(q)) assert.ok(s.includes(P.medida(l))); });
   }
+});
+test('la tela no escribe su borde largo (Regla 3: largo ÷ corto daría la regla k√2 de la Predice de la idea 6)', () => {
+  for (let k = 1; k <= 6; k++) for (const [giro, volteo] of [[90, 0], [270, 0], [0, 180], [30, 60]]) {
+    const d = datos({ tipo: '45-45', k, giro, volteo }), largo = P.medida(k * Math.SQRT2);     // k = 6: 6 × 1,4142 = 8,49 → «≈ 8,5 cm»
+    const medidas = P.rotulos(d).map(r => r.texto).filter(t => !t.endsWith('°'));
+    assert.deepEqual(medidas, [`${k} cm`, `${k} cm`, '?']);
+    for (const s of [P.dibujar(d), P.alt(d)]) assert.ok(!s.includes(largo) && !/≈|√/.test(s), `${k} ${giro} ${volteo}: ${largo}`);
+    assert.match(P.alt(d), new RegExp(`bordes cortos miden ${k} cm y ${k} cm;`));
+  }
+  // Los otros tres casos siguen con sus tres medidas.
+  assert.deepEqual(P.rotulos(datos({ tipo: '30-60', k: 5 })).slice(0, 3).map(r => r.texto), ['5 cm', '≈ 8,7 cm', '10 cm']);   // 5 × 1,7321 = 8,66
+  assert.deepEqual(P.rotulos(datos({ tipo: 'techo', k: 2 })).slice(0, 3).map(r => r.texto), ['6 cm', '8 cm', '10 cm']);
 });
 test('medidas: exactas sin «≈» y las demás con un decimal', () => {
   assert.equal(P.medida(9), '9 cm');

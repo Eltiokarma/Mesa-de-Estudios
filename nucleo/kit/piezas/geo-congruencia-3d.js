@@ -28,20 +28,22 @@
   const LUGAR = { vidrio: 'Un vitral en su atril, al que le falta un vidrio', mayolica: 'Un piso de mosaico al que le falta una pieza', techo: 'El techo de una maqueta al que le falta media cara', tela: 'Una colcha de retazos a la que le falta uno' };
   const piel = d => PIEL[d.escena] || PIEL.vidrio;
   const medida = x => (Math.abs(x - Math.round(x)) < 1e-9 ? `${Math.round(x)} cm` : `≈ ${Kit.formatear(x, 1)} cm`);
-  const alt = d => d.alt || `${LUGAR[d.escena]}. La pieza suelta es igual a su vecina: mide ${d.lados.map(medida).join(', ')}; con giro de ${d.giro}° y volteo de ${d.volteo}°, ${d.pieza.calza ? 'calza en el hueco' : 'no calza en el hueco'}.`;
+  // Las medidas que se escriben: las de los lados que el motor no calla (d.callados; en la tela, el borde largo va con «?»).
+  const calla = (d, q) => (d.callados || []).includes(q);
+  const alt = d => d.alt || `${LUGAR[d.escena]}. La pieza suelta es igual a su vecina: ${(d.callados || []).length ? `sus bordes cortos miden ${d.lados.filter((x, q) => !calla(d, q)).map(medida).join(' y ')}` : `mide ${d.lados.map(medida).join(', ')}`}; con giro de ${d.giro}° y volteo de ${d.volteo}°, ${d.pieza.calza ? 'calza en el hueco' : 'no calza en el hueco'}.`;
   function girar(p, giro, inc) {
     const a = (giro || 0) * Math.PI / 180, b = (inc || 0) * Math.PI / 180, x = p[0] * Math.cos(a) + p[2] * Math.sin(a), z = -p[0] * Math.sin(a) + p[2] * Math.cos(a);
     return [x, p[1] * Math.cos(b) - z * Math.sin(b), p[1] * Math.sin(b) + z * Math.cos(b)];
   }
   const aMundo = (f, p) => [0, 1, 2].map(i => f.o[i] + f.u[i] * p[0] + f.v[i] * p[1] + f.n[i] * (p[2] || 0));
 
-  // Rótulos: las tres medidas, por fuera de cada lado de la pieza suelta; los dos ángulos, dentro de la gemela.
+  // Rótulos: las medidas (o «?» en el lado que se calla), por fuera de cada lado de la pieza suelta; los dos ángulos, dentro de la gemela.
   function rotulos(d) {
     const V = d.pieza.vertices, C = [0, 1, 2].map(i => (V[0][i] + V[1][i] + V[2][i]) / 3), H = d.marcos.hueco, out = [];
     [[0, 1, 'c-o'], [0, 2, 'c-i'], [1, 2, null]].forEach(([i, j, color], q) => {
       const m = [0, 1, 2].map(e => (V[i][e] + V[j][e]) / 2), l = Math.hypot(...m.map((x, e) => x - C[e])) || 1;
       const p = m.map((x, e) => x + (x - C[e]) / l * 0.3);
-      out.push({ en: aMundo(H, [p[0], p[1], Math.max(p[2], d.grosor + 0.14)]), texto: medida(d.lados[q]), color });
+      out.push({ en: aMundo(H, [p[0], p[1], Math.max(p[2], d.grosor + 0.14)]), texto: calla(d, q) ? '?' : medida(d.lados[q]), color });
     });
     const G = d.gemela;
     [[1, 0, 2], [2, 0, 1]].forEach(([p, a, b], q) => {

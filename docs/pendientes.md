@@ -40,7 +40,7 @@ Las tres etapas se terminaron en paralelo, una sesión por etapa, con el mismo m
 
 Gerson dio el visto bueno a integrar la segunda etapa de la pantalla. «Juega» y «Mira» de cada idea usan el banco del laboratorio (847 de 847 ideas pasan el barrido, salvo «Mira» de Tangente del ángulo doble en 360×780); Lápiz y papel va en bloques y se arreglaron la cabecera y la píldora en celular. Suite entera en verde sobre `13d7e93`, ya con la Mesa 8 de `main` (17 292 pruebas, en tres trozos); barrido de control en 1366×768 y 360×780: laboratorio 828 de 828, «Juega» 847 de 847, «Mira» 847 y 846. Molde y números: `docs/laboratorio.md`. **Falta que Gerson elija** entre las ocho propuestas de las otras pestañas (`docs/pantallas.md`): solución plegada en Ejemplos, datos plegados en práctica y simulacro, alternativas plegadas en Lápiz y papel, ancho de Ideas y de Ejercicios en computadora, y el nombre de «Más mesas del tema».
 
-## Al 23 dic: detalles de pantalla (v338) y ocho unidades más con `calidad: 2`
+## Al 23 dic: detalles de pantalla (v338) y ocho unidades más con `calidad: 2` (v340), en `main`
 
 Las dos cosas las auditó alguien que no las construyó.
 
