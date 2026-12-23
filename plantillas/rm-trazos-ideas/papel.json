@@ -17,7 +17,7 @@
     {
       "id": "p2",
       "nivel": "básico",
-      "enunciado": "Una estructura de alambre de 8 × 5 cm tiene una barra que la parten en 2 paños iguales. Sus tramos: AB = 4 cm, DE = 4 cm, BC = 4 cm, EF = 4 cm, AD = 5 cm, BE = 5 cm, CF = 5 cm. Una hormiga empieza en F y termina en E. ¿Cuál es la menor longitud que recorre para pasar por todas las varillas? Datos: Recorrido = todas las líneas + lo repetido. Repetir un tramo suma una línea a sus dos puntas. Alternativas: A) 62 cm   B) 31 cm   C) 40 cm   D) 41 cm   E) 36 cm",
+      "enunciado": "Una estructura de alambre de 8 × 5 cm tiene una barra que la parte en 2 paños iguales. Sus tramos: AB = 4 cm, DE = 4 cm, BC = 4 cm, EF = 4 cm, AD = 5 cm, BE = 5 cm, CF = 5 cm. Una hormiga empieza en F y termina en E. ¿Cuál es la menor longitud que recorre para pasar por todas las varillas? Datos: Recorrido = todas las líneas + lo repetido. Repetir un tramo suma una línea a sus dos puntas. Alternativas: A) 62 cm   B) 31 cm   C) 40 cm   D) 41 cm   E) 36 cm",
       "respuesta": "C) 40 cm",
       "pasos": [
         "Todas las líneas suman 31 cm; impares: B y E.",
