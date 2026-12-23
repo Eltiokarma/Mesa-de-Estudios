@@ -1,0 +1,289 @@
+{
+ "plantilla": "fis-ondas",
+ "nota": "entrada es _datos del generador. respuesta: el valor de la alternativa correcta (s, m/s, cm, m, N, Hz, dB); texto: lo que ve el alumno. Un caso por tipo, más los de las semillas 0 a 2.",
+ "verificacion": "Script aparte (23 dic 2026, python3, fuera del repo: scratchpad e18/ondas/casos/casos.py), que no usa el generador ni el núcleo: fórmulas cerradas escritas a mano, con log 2 = 0,3 donde el problema la da; el texto lleva su propio redondeo y su coma decimal.",
+ "casos": [
+  {
+   "semilla": 0,
+   "entrada": {
+    "idea": "la-cresta-avanza",
+    "tipo": "lazo",
+    "nivel": 3,
+    "A": 4,
+    "fr": 2,
+    "t": 3,
+    "v": 8
+   },
+   "esperado": {
+    "respuesta": 96,
+    "texto": "96 cm"
+   }
+  },
+  {
+   "semilla": 1,
+   "entrada": {
+    "idea": "la-cresta-avanza",
+    "tipo": "lazo",
+    "nivel": 3,
+    "A": 2,
+    "fr": 5,
+    "t": 3,
+    "v": 8
+   },
+   "esperado": {
+    "respuesta": 120,
+    "texto": "120 cm"
+   }
+  },
+  {
+   "semilla": 2,
+   "entrada": {
+    "idea": "lambda-y-frecuencia",
+    "tipo": "vlf",
+    "nivel": 1,
+    "lc": 60,
+    "fr": 20
+   },
+   "esperado": {
+    "respuesta": 12.0,
+    "texto": "12 m/s"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "rapidez-cuerda",
+    "tipo": "tensionFn",
+    "nivel": 3,
+    "a": 4,
+    "b": 40,
+    "mu": 0.01,
+    "A": 0.05
+   },
+   "esperado": {
+    "respuesta": 1.0,
+    "texto": "1 N"
+   }
+  },
+  {
+   "semilla": 4,
+   "entrada": {
+    "idea": "ondas-estacionarias",
+    "tipo": "fundamental",
+    "nivel": 1,
+    "L": 2,
+    "v": 240
+   },
+   "esperado": {
+    "respuesta": 60.0,
+    "texto": "60 Hz"
+   }
+  },
+  {
+   "semilla": 5,
+   "entrada": {
+    "idea": "intensidad-decibeles",
+    "tipo": "fuentes",
+    "nivel": 3,
+    "b": 85,
+    "N": 10
+   },
+   "esperado": {
+    "respuesta": 95.0,
+    "texto": "95 dB"
+   }
+  },
+  {
+   "semilla": 6,
+   "entrada": {
+    "idea": "funcion-de-onda",
+    "tipo": "rapidezFn",
+    "nivel": 1,
+    "a": 5,
+    "b": 20,
+    "A": 0.1,
+    "s": "−"
+   },
+   "esperado": {
+    "respuesta": 4.0,
+    "texto": "4 m/s"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "ondas-estacionarias",
+    "tipo": "tensionModo",
+    "nivel": 3,
+    "L": 1,
+    "mu": 0.005,
+    "n": 2,
+    "fr": 120
+   },
+   "esperado": {
+    "respuesta": 72.0,
+    "texto": "72 N"
+   }
+  },
+  {
+   "semilla": 8,
+   "entrada": {
+    "idea": "lambda-y-frecuencia",
+    "tipo": "periodo",
+    "nivel": 2,
+    "v": 10,
+    "Tms": 5
+   },
+   "esperado": {
+    "respuesta": 0.05,
+    "texto": "0,05 m"
+   }
+  },
+  {
+   "semilla": 10,
+   "entrada": {
+    "idea": "rapidez-cuerda",
+    "tipo": "vCuerda",
+    "nivel": 1,
+    "F": 20,
+    "mu": 0.05
+   },
+   "esperado": {
+    "respuesta": 20.0,
+    "texto": "20 m/s"
+   }
+  },
+  {
+   "semilla": 11,
+   "entrada": {
+    "idea": "rapidez-cuerda",
+    "tipo": "masaLargo",
+    "nivel": 2,
+    "L": 2,
+    "mg": 4,
+    "F": 80
+   },
+   "esperado": {
+    "respuesta": 200.0,
+    "texto": "200 m/s"
+   }
+  },
+  {
+   "semilla": 17,
+   "entrada": {
+    "idea": "intensidad-decibeles",
+    "tipo": "nivel",
+    "nivel": 1,
+    "ex": -5
+   },
+   "esperado": {
+    "respuesta": 70.0,
+    "texto": "70 dB"
+   }
+  },
+  {
+   "semilla": 18,
+   "entrada": {
+    "idea": "ondas-estacionarias",
+    "tipo": "modo",
+    "nivel": 2,
+    "L": 2,
+    "v": 60,
+    "n": 5
+   },
+   "esperado": {
+    "respuesta": 75.0,
+    "texto": "75 Hz"
+   }
+  },
+  {
+   "semilla": 21,
+   "entrada": {
+    "idea": "funcion-de-onda",
+    "tipo": "puntoMax",
+    "nivel": 3,
+    "A": 0.02,
+    "k": 10,
+    "w": 200
+   },
+   "esperado": {
+    "respuesta": 4.0,
+    "texto": "4 m/s"
+   }
+  },
+  {
+   "semilla": 30,
+   "entrada": {
+    "idea": "lambda-y-frecuencia",
+    "tipo": "cambioMedio",
+    "nivel": 3,
+    "m1": "el acero",
+    "v1": 5000,
+    "m2": "el vidrio",
+    "v2": 4500,
+    "fr": 500
+   },
+   "esperado": {
+    "respuesta": 9.0,
+    "texto": "9 m"
+   }
+  },
+  {
+   "semilla": 44,
+   "entrada": {
+    "idea": "la-cresta-avanza",
+    "tipo": "dosFotos",
+    "nivel": 2,
+    "dx": 80,
+    "dt": 0.1
+   },
+   "esperado": {
+    "respuesta": 8.0,
+    "texto": "8 m/s"
+   }
+  },
+  {
+   "semilla": 52,
+   "entrada": {
+    "idea": "intensidad-decibeles",
+    "tipo": "distancia",
+    "nivel": 2,
+    "b1": 60,
+    "r1": 3,
+    "k": 10
+   },
+   "esperado": {
+    "respuesta": 40.0,
+    "texto": "40 dB"
+   }
+  },
+  {
+   "semilla": 61,
+   "entrada": {
+    "idea": "la-cresta-avanza",
+    "tipo": "llegada",
+    "nivel": 1,
+    "d": 20,
+    "v": 10
+   },
+   "esperado": {
+    "respuesta": 2.0,
+    "texto": "2 s"
+   }
+  },
+  {
+   "semilla": 64,
+   "entrada": {
+    "idea": "funcion-de-onda",
+    "tipo": "lambdaPelicula",
+    "nivel": 2,
+    "T": 0.25,
+    "v": 3
+   },
+   "esperado": {
+    "respuesta": 0.75,
+    "texto": "0,75 m"
+   }
+  }
+ ]
+}

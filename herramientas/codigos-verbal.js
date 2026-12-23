@@ -28,7 +28,9 @@ function construir(md = fs.readFileSync(INFORME, 'utf8')) {
   // Desde la etapa 12, RVTn (los de «El texto y sus tipos», después de los RVE).
   // Desde la etapa 13, RVRn (los de «Resumen y síntesis», después de los RVT).
   // Desde la etapa 16, RVXn (los de «Extrapolación», después de los RVR).
-  const filas = [...md.matchAll(/^\| (RV[DASCKPETRX]?\d+) \|(.*)\|\s*$/gm)];
+  // Desde la etapa 18, RVHn (los de «Texto y contexto», después de los RVX).
+  // Desde la etapa 18, RVBn (los de «Textos argumentativos y dialécticos», después de los RVH).
+  const filas = [...md.matchAll(/^\| (RV[DASCKPETRXHB]?\d+) \|(.*)\|\s*$/gm)];
   const out = {};
   for (const [, id, resto] of filas) {
     const celdas = resto.split(' | ').map(x => x.trim());
@@ -39,7 +41,7 @@ function construir(md = fs.readFileSync(INFORME, 'utf8')) {
     const nombre = (negrita ? negrita[1] : idea).replace(/\.$/, '').trim();
     out[id] = { nombre, respaldo: normalizarRespaldo(resp), por_verificar: /por verificar/i.test(resp) };
   }
-  const clave = k => (k.startsWith('RVD') ? 10000 : k.startsWith('RVA') ? 20000 : k.startsWith('RVS') ? 30000 : k.startsWith('RVC') ? 40000 : k.startsWith('RVK') ? 50000 : k.startsWith('RVP') ? 60000 : k.startsWith('RVE') ? 70000 : k.startsWith('RVT') ? 80000 : k.startsWith('RVR') ? 90000 : k.startsWith('RVX') ? 100000 : 0) + Number(k.replace(/^RV[DASCKPETRX]?/, ''));
+  const clave = k => (k.startsWith('RVD') ? 10000 : k.startsWith('RVA') ? 20000 : k.startsWith('RVS') ? 30000 : k.startsWith('RVC') ? 40000 : k.startsWith('RVK') ? 50000 : k.startsWith('RVP') ? 60000 : k.startsWith('RVE') ? 70000 : k.startsWith('RVT') ? 80000 : k.startsWith('RVR') ? 90000 : k.startsWith('RVX') ? 100000 : k.startsWith('RVH') ? 110000 : k.startsWith('RVB') ? 120000 : 0) + Number(k.replace(/^RV[DASCKPETRXHB]?/, ''));
   const orden = Object.keys(out).sort((a, b) => clave(a) - clave(b));
   return Object.fromEntries(orden.map(k => [k, out[k]]));
 }

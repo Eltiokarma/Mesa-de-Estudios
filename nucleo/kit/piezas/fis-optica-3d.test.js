@@ -19,13 +19,13 @@ test('se registra en el kit con su parte viva y la atmósfera común', () => {
   assert.equal(typeof P.spec.forma, 'function'); assert.equal(typeof P.spec.mover, 'function');
 });
 
-test('el respaldo plano de los nueve casos: SVG con la vela roja, la imagen verde y sus números', () => {
+test('el respaldo plano de los nueve casos: SVG con la vela naranja, la imagen violeta y sus números (los colores de la teoría: dₒ c-o, dᵢ c-f)', () => {
   for (const caso of O.ORDEN) {
     const c = O.CASOS[caso], d = datosDe(caso, c.o, c.f || 10, c.th || 60);
     const s = P.dibujar(d);
     assert.match(s, /^<svg/, caso);
-    assert.match(s, /var\(--c-h\)/, `${caso}: la vela (o la moneda) en rojo`);
-    assert.match(s, /var\(--c-d\)/, `${caso}: la imagen en verde`);
+    assert.match(s, /var\(--c-o\)/, `${caso}: la vela (o la moneda) en naranja`);
+    assert.match(s, /var\(--c-f\)/, `${caso}: la imagen en violeta`);
     assert.ok(s.includes(d.rotulos.dO), `${caso}: el rótulo de dₒ`);
     if (d.rotulos.n) assert.ok(s.includes(d.rotulos.n), `${caso}: cuántas imágenes`);
     assert.ok(!/NaN|undefined|Infinity/.test(s), `${caso}: números limpios`);

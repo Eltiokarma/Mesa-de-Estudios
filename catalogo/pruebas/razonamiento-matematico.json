@@ -376,6 +376,30 @@
     "DF-08-como-suma": {
       "respaldo": "hipotesis",
       "describe": "Lee el operador definido como una suma de los tres números"
+    },
+    "TP-17-sin-repetir": {
+      "respaldo": "hipotesis",
+      "describe": "Suma todas las varillas una vez, sin repetir nada, aunque hay vértices impares que no pueden quedar"
+    },
+    "TP-16-extremos-libres": {
+      "respaldo": "hipotesis",
+      "describe": "Elige el inicio y el final que más convienen y olvida que el enunciado los fija"
+    },
+    "TP-18-repite-todo": {
+      "respaldo": "hipotesis",
+      "describe": "Repite todas las varillas en vez de solo los caminos que unen impares"
+    },
+    "TP-04-sin-restar": {
+      "respaldo": "hipotesis",
+      "describe": "Suma el borde de cada pieza suelta: cuenta también los lados que quedaron pegados"
+    },
+    "TP-04-resta-una-vez": {
+      "respaldo": "hipotesis",
+      "describe": "Resta cada lado pegado una sola vez, aunque era borde de las dos piezas"
+    },
+    "TP-01-area": {
+      "respaldo": "parcial",
+      "describe": "Calcula el área (cuenta cuadritos) en vez del contorno"
     }
   },
   "pares": [
@@ -2715,6 +2739,138 @@
             "texto": "14",
             "valor": 14,
             "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "tp-01",
+      "plantilla": "rm-trazos-ideas",
+      "unidad": "razonamiento-matematico.trazos-y-perimetros",
+      "nombreUnidad": "Trazos de figuras y perímetros",
+      "mide": "Con inicio y final fijados, esos dos vértices deben quedar impares y los demás pares: se repite lo más corto que lo logra",
+      "A": {
+        "enunciado": "Una reja de ventana de 16 cm de ancho y 10 cm de alto tiene una cruz soldada que une los puntos medios de sus lados. Una hormiga debe pasar por todas las varillas: sale de la esquina de arriba a la izquierda y debe terminar en la esquina de abajo a la derecha. ¿Cuántos centímetros recorre como mínimo?",
+        "datos": {
+          "a": 16,
+          "b": 10
+        },
+        "opciones": [
+          {
+            "texto": "88 cm",
+            "valor": 88,
+            "error": "TP-16-extremos-libres"
+          },
+          {
+            "texto": "98 cm",
+            "valor": 98,
+            "correcta": true
+          },
+          {
+            "texto": "78 cm",
+            "valor": 78,
+            "error": "TP-17-sin-repetir"
+          },
+          {
+            "texto": "156 cm",
+            "valor": 156,
+            "error": "TP-18-repite-todo"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una reja de ventana de 14 cm de ancho y 10 cm de alto tiene una cruz soldada que une los puntos medios de sus lados. Una hormiga debe pasar por todas las varillas: sale de la esquina de arriba a la izquierda y debe terminar en la esquina de abajo a la derecha. ¿Cuántos centímetros recorre como mínimo?",
+        "datos": {
+          "a": 14,
+          "b": 10
+        },
+        "opciones": [
+          {
+            "texto": "72 cm",
+            "valor": 72,
+            "error": "TP-17-sin-repetir"
+          },
+          {
+            "texto": "144 cm",
+            "valor": 144,
+            "error": "TP-18-repite-todo"
+          },
+          {
+            "texto": "92 cm",
+            "valor": 92,
+            "correcta": true
+          },
+          {
+            "texto": "82 cm",
+            "valor": 82,
+            "error": "TP-16-extremos-libres"
+          }
+        ]
+      }
+    },
+    {
+      "par": "tp-02",
+      "plantilla": "rm-trazos-ideas",
+      "unidad": "razonamiento-matematico.trazos-y-perimetros",
+      "nombreUnidad": "Trazos de figuras y perímetros",
+      "mide": "Al pegar piezas, cada lado común deja de ser borde en las dos piezas que se tocan",
+      "A": {
+        "enunciado": "Ana alinea 5 fichas de dominó de 3 cm por 2 cm, una al lado de otra, tocándose por sus lados de 2 cm. Luego pasa una cinta por todo el contorno de la tira que formaron. ¿Cuántos centímetros de cinta usa?",
+        "datos": {
+          "n": 5,
+          "a": 3,
+          "b": 2
+        },
+        "opciones": [
+          {
+            "texto": "50 cm",
+            "valor": 50,
+            "error": "TP-04-sin-restar"
+          },
+          {
+            "texto": "30 cm",
+            "valor": 30,
+            "error": "TP-01-area"
+          },
+          {
+            "texto": "34 cm",
+            "valor": 34,
+            "correcta": true
+          },
+          {
+            "texto": "42 cm",
+            "valor": 42,
+            "error": "TP-04-resta-una-vez"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Luis alinea 4 losetas de 5 cm por 3 cm, una al lado de otra, tocándose por sus lados de 3 cm. Luego pasa una cinta por todo el contorno de la tira que formaron. ¿Cuántos centímetros de cinta usa?",
+        "datos": {
+          "n": 4,
+          "a": 5,
+          "b": 3
+        },
+        "opciones": [
+          {
+            "texto": "46 cm",
+            "valor": 46,
+            "correcta": true
+          },
+          {
+            "texto": "55 cm",
+            "valor": 55,
+            "error": "TP-04-resta-una-vez"
+          },
+          {
+            "texto": "64 cm",
+            "valor": 64,
+            "error": "TP-04-sin-restar"
+          },
+          {
+            "texto": "60 cm",
+            "valor": 60,
+            "error": "TP-01-area"
           }
         ]
       }

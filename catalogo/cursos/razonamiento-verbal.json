@@ -221,7 +221,7 @@
       "potencial_visual": "bajo",
       "grado": 3,
       "requiere": ["razonamiento-verbal.tema-e-idea-principal", "razonamiento-verbal.tipologia-textual"],
-      "plantillas": ["lectura-verbal", "textos-dialecticos"],
+      "plantillas": ["argumentos-y-debate", "lectura-verbal", "textos-dialecticos"],
       "investigacion": "docs/investigacion/razonamiento-verbal-ideas-erroneas.md"
     },
     {
@@ -231,8 +231,8 @@
       "universidades": {"uni": {"semanas": [16]}, "unmsm": {"temas": [18]}},
       "potencial_visual": "bajo",
       "grado": 3,
-      "requiere": [],
-      "plantillas": ["texto-contexto"],
+      "requiere": ["razonamiento-verbal.tipologia-textual"],
+      "plantillas": ["situacion-comunicativa", "texto-contexto"],
       "investigacion": "docs/investigacion/razonamiento-verbal-ideas-erroneas.md"
     },
     {

@@ -1,0 +1,20 @@
+{
+  "id": "argumentos-y-debate",
+  "titulo": "Argumentos y debate: la tesis y sus razones; lo que el autor cita y concede; la cuestión de dos textos; la síntesis",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-verbal.textos-argumentativos-y-dialecticos"
+  ],
+  "temas": [
+    "Tesis y argumentos",
+    "Objeción y concesión",
+    "La cuestión disputada",
+    "Tesis, antítesis y síntesis"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

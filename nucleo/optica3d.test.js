@@ -26,7 +26,7 @@ test('la ecuación da las imágenes de problemas conocidos', () => {
   }
   assert.equal(O.imagen('convergente', 10, 10).enFoco, true);
   assert.equal(O.imagen('plano', null, 12).i, -12);
-  cerca(O.imagen('agua', null, 40).i, -40 / 1.33, 1e-9, 'pecera');
+  cerca(O.imagen('agua', null, 40).i, -40 * 3 / 4, 1e-9, 'pecera');
   assert.equal(O.texto(O.imagen('convergente', 10, 15)), 'real, invertida y más grande');
   assert.equal(O.texto(O.imagen('convexo', -10, 20)), 'virtual, derecha y más pequeña');
   assert.equal(O.texto(O.imagen('concavo', 10, 20)), 'real, invertida y del mismo tamaño');
@@ -106,16 +106,16 @@ test('dos espejos: 360°/θ − 1 imágenes, a la misma distancia de la bisagra'
   assert.equal(e.n, 3); assert.equal(e.img.m, 1);
 });
 
-test('pecera: Snell al salir del agua y la moneda se ve más arriba, a dₒ/1,33', () => {
+test('pecera: Snell al salir del agua y la moneda se ve más arriba, a 3/4 de su hondura (n = 4/3)', () => {
   for (const o of [10, 20, 32, 40]) {
     const e = O.escena({ caso: 'pecera', o });
-    cerca(e.imagenEn[1], -o / 1.33, 1e-9, 'profundidad aparente');
+    cerca(e.imagenEn[1], -o * 3 / 4, 1e-9, 'profundidad aparente');
     for (const r of e.rayos.filter(x => x.virtual)) {
       const [P, Q, F] = r.luz, a = resta(Q, P), b = resta(F, Q);
       const sa = Math.hypot(a[0], a[2]) / largo(a), sb = Math.hypot(b[0], b[2]) / largo(b);
-      cerca(1.33 * sa, sb, 1e-4, 'Snell');
+      cerca(4 / 3 * sa, sb, 1e-4, 'Snell');
       // La prolongación corta la vertical cerca de la profundidad aparente (rayos de 14°: a menos del 3 %).
-      cerca(r.virtual[1][1], -o / 1.33, 0.03 * o, 'corte');
+      cerca(r.virtual[1][1], -o * 3 / 4, 0.03 * o, 'corte');
       assert.ok(r.virtual[1][1] > -o, 'más arriba que la moneda');
     }
   }

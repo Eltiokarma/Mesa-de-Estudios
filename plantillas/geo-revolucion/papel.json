@@ -6,6 +6,9 @@
       "id": "p1",
       "nivel": "básico",
       "enunciado": "Una maceta tiene forma de tronco de cono: el fondo es un círculo de 3 cm de radio, la boca un círculo de 6 cm de radio y su altura es 7 cm. ¿Cuánta tierra cabe en ella?",
+      "datos": [
+        "Tronco de cono de radios R y r y altura h: V = πh · (R² + Rr + r²) ÷ 3."
+      ],
       "respuesta": "147π cm³",
       "pasos": [
         "V = πh(R² + Rr + r²)/3, con R = 6, r = 3 y h = 7.",
@@ -31,6 +34,10 @@
       "id": "p2",
       "nivel": "básico",
       "enunciado": "Un vaso cilíndrico tiene 10 cm de diámetro interior. Al meter por completo una piedra, el agua sube 3 cm sin derramarse. ¿Cuál es el volumen de la piedra?",
+      "datos": [
+        "Volumen de un cilindro: V = πr²h.",
+        "El radio es la mitad del diámetro."
+      ],
       "respuesta": "75π cm³",
       "pasos": [
         "El volumen de la piedra es el del agua que subió: un cilindro de radio 5 cm (la mitad del diámetro) y altura 3 cm.",
@@ -54,6 +61,10 @@
       "id": "p3",
       "nivel": "intermedio",
       "enunciado": "Un balde troncocónico tiene un fondo de 4 cm de radio, una boca de 10 cm de radio y 12 cm de altura. Se llena de agua hasta una altura igual a 2/3 de la altura del balde, medida desde el fondo. ¿Qué volumen de agua contiene?",
+      "datos": [
+        "Tronco de cono de radios R y r y altura h: V = πh · (R² + Rr + r²) ÷ 3.",
+        "El radio de un corte paralelo a las bases crece en proporción a su altura, del fondo a la boca."
+      ],
       "respuesta": "896π/3 cm³",
       "pasos": [
         "Altura del agua: 2/3 de 12 = 8 cm.",
@@ -90,6 +101,10 @@
       "id": "p4",
       "nivel": "intermedio",
       "enunciado": "El trapecio rectángulo ABCD tiene ángulos rectos en A y B, con AD paralelo a BC; AD = 7 cm, BC = 3 cm y AB = 3 cm. El trapecio gira una vuelta alrededor de la base mayor AD. ¿Cuál es el volumen del sólido que se genera?",
+      "datos": [
+        "Volumen de un cilindro: V = πr²h.",
+        "Volumen de un cono: V = πr²h ÷ 3."
+      ],
       "respuesta": "39π cm³",
       "pasos": [
         "El rectángulo de base BC y altura AB genera un cilindro de radio 3 y largo 3: 27π.",
@@ -123,6 +138,10 @@
       "id": "p5",
       "nivel": "intermedio",
       "enunciado": "Un toldo tiene forma de casquete esférico. Su borde es un círculo de 6 m de radio y su punto más alto está 2 m por encima del plano del borde. ¿Cuál es el área del toldo?",
+      "datos": [
+        "Área de un casquete de altura h en una esfera de radio R: A = 2πRh.",
+        "Corte a la distancia d del centro de la esfera: r² = R² − d²."
+      ],
       "respuesta": "40π m²",
       "pasos": [
         "Radio de la esfera: R² = 6² + (R − 2)² → 4R = 40 → R = 10 m.",
@@ -146,6 +165,11 @@
       "id": "p6",
       "nivel": "avanzado",
       "enunciado": "Un recipiente cónico con la punta hacia abajo tiene en la boca un círculo de 12 cm de radio y una altura de 16 cm. Dentro se coloca una esfera tangente a la superficie lateral y al plano de la boca, y se llena de agua el espacio libre. ¿Cuánta agua cabe?",
+      "datos": [
+        "Volumen de un cono: V = πr²h ÷ 3.",
+        "Volumen de la esfera: V = 4πR³ ÷ 3.",
+        "Generatriz del cono: g² = r² + h²."
+      ],
       "respuesta": "480π cm³",
       "pasos": [
         "Corte por el eje: triángulo isósceles de base 24, altura 16 y lados 20. La esfera es su círculo inscrito.",
@@ -187,6 +211,9 @@
       "id": "p7",
       "nivel": "avanzado",
       "enunciado": "Una lata tiene forma de tronco de cilindro recto de 3 cm de radio: su borde superior está a 5 cm del fondo en el punto más bajo y a 11 cm en el más alto. ¿Cuál es el volumen de la lata?",
+      "datos": [
+        "Tronco de cilindro: V = πr² · (g₁ + g₂) ÷ 2."
+      ],
       "respuesta": "72π cm³",
       "pasos": [
         "Dos latas iguales, una invertida sobre la otra, forman un cilindro de altura 5 + 11 = 16: la lata es la mitad.",
@@ -211,6 +238,10 @@
       "id": "p8",
       "nivel": "intermedio",
       "enunciado": "Dos pelotas de radios 8 cm y 2 cm están apoyadas en el piso y se tocan. ¿A qué distancia están los puntos donde tocan el piso?",
+      "datos": [
+        "Dos círculos tangentes por fuera: la distancia entre sus centros es la suma de sus radios.",
+        "En un triángulo rectángulo de catetos a y b: c² = a² + b²."
+      ],
       "respuesta": "8 cm",
       "pasos": [
         "Los centros distan 8 + 2 = 10 cm y sus alturas difieren 8 − 2 = 6 cm.",
@@ -231,6 +262,10 @@
       "id": "p9",
       "nivel": "avanzado",
       "enunciado": "Un cilindro recto de 4 cm de radio se corta con dos planos paralelos inclinados y queda un cilindro oblicuo cuyas bases son elipses de 20π cm² de área. Las generatrices del cilindro oblicuo miden 10 cm. ¿Cuál es su altura?",
+      "datos": [
+        "Área de una elipse de semiejes a y b: πab.",
+        "Volumen de un cilindro oblicuo: área de la sección recta por la generatriz, o área de la base por la altura."
+      ],
       "respuesta": "8 cm",
       "pasos": [
         "Volumen con la sección recta: π·4²·10 = 160π cm³.",

@@ -1,15 +1,15 @@
 /*
  * Pieza «geo-torno-3d» (Mesa 2.0, 17 dic 2026): un torno de alfarero. Una región plana parada sobre el plato, pegada al
  * eje (o apartada de él, en el tubo), gira con el plato y va dejando la superficie que barre. El ángulo girado avanza
- * solo (control con `auto` en la mesa) o se arrastra con el tirador rojo del borde del plato.
+ * solo (control con `auto` en la mesa) o se arrastra con el tirador verde del borde del plato.
  *
  * Afirmación de la figura: lo barrido crece parejo con el ángulo, y la vuelta entera es el sólido de revolución (cilindro,
  * cono, esfera o esferoide, tronco de cono, tubo) con su volumen y su área. Perfil, volumen y área los calcula
  * nucleo/torno3d.js (regla 1); la pieza solo dibuja.
  *
  * datos = { caso: 'rectangulo' | 'triangulo' | 'semielipse' | 'trapecio' | 'anillo', r, h, grados: 0 a 360, vista? }
- * Colores (los de la unidad): radio r naranja (c-o), altura h turquesa (c-i), superficie barrida verde (c-d), ángulo θ
- * carmín (c-h). La región, el plato y el eje van en tonos neutros: no son variables.
+ * Colores (los de la unidad): radio r naranja (c-o), altura h turquesa (c-i), superficie barrida carmín (c-h, el color de las áreas en la teoría), ángulo θ
+ * verde (c-d): cambiados en la segunda auditoría de la etapa 19 para que el área tenga un solo color. La región, el plato y el eje van en tonos neutros: no son variables.
  * Arrastres (spec.arrastrar, nucleo/kit/vivo3d.js): el tirador del plato pide { th } (grados), la bolita naranja del radio
  * pide { r } y la turquesa de la altura pide { h }: la mesa nombra así sus controles.
  * Convención: el punto (x, y) de la región, girado φ, queda en (x cos φ, y, −x sin φ); con φ = 0, en el plano xy.
@@ -80,18 +80,18 @@
     const pl = plano(d), n = x => Math.round(x * 100) / 100, pts = c => c.map(p => `${n(p[0])},${n(p[1])}`).join(' ');
     const linea = (c, color, w, extra = '') => `<polyline points="${pts(c)}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"${extra}/>`;
     const seg = ([a, b], color, w, extra = '') => `<line x1="${n(a[0])}" y1="${n(a[1])}" x2="${n(b[0])}" y2="${n(b[1])}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${extra}/>`;
-    const verde = 'var(--c-d, #3d6b0c)', tinta = 'var(--ink, #2d2340)';
+    const verde = 'var(--c-d, #3d6b0c)', carminP = 'var(--c-h, #c02a5c)', tinta = 'var(--ink, #2d2340)';
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${pl.W} ${pl.H}" width="${pl.W}" height="${pl.H}" role="img" aria-label="${alt(d).replace(/"/g, '&quot;')} Vista plana." class="kit-svg" font-family="inherit">`
       + `<g data-prueba="plato"><polygon points="${pts(pl.plato)}" fill="${tinta}" fill-opacity="0.08" stroke="${tinta}" stroke-opacity="0.35" stroke-width="1.4"/></g>`
       + seg(pl.eje, tinta, 1.6, ' stroke-dasharray="6 4"')
-      + pl.paralelos.map(c => linea(c, verde, 1.6)).join('') + pl.meridianos.map(c => linea(c, verde, 1.2, ' stroke-opacity="0.7"')).join('')
+      + pl.paralelos.map(c => linea(c, carminP, 1.6)).join('') + pl.meridianos.map(c => linea(c, carminP, 1.2, ' stroke-opacity="0.7"')).join('')
       + (pl.R.grados > 0 ? `<polygon points="${pts(pl.fin)}" fill="var(--card, #fff)" fill-opacity="0.85" stroke="${tinta}" stroke-width="1.6"/>` : '')
       + `<polygon points="${pts(pl.inicio)}" fill="var(--card, #fff)" fill-opacity="0.6" stroke="${tinta}" stroke-width="1.6"/>`
       + seg(pl.radio, 'var(--c-o, #a95300)', 3.4) + seg(pl.altura, 'var(--c-i, #07746e)', 3.4)
-      + (pl.arco.length ? linea(pl.arco, 'var(--c-h, #c02a5c)', 3.4) : '')
+      + (pl.arco.length ? linea(pl.arco, verde, 3.4) : '')
  + `<g data-prueba="probeta">${seg(pl.probeta.vacia, tinta, 12, ' stroke-opacity="0.15"')}</g>`
       + (pl.R.parteG > 0 ? seg([pl.probeta.vacia[0], pl.probeta.nivel], 'var(--c-f, #6b3dbd)', 9) : '')
-      + `<circle cx="${n(pl.tirador[0])}" cy="${n(pl.tirador[1])}" r="5" fill="var(--c-h, #c02a5c)"/></svg>`;
+      + `<circle cx="${n(pl.tirador[0])}" cy="${n(pl.tirador[1])}" r="5" fill="${verde}"/></svg>`;
   }
 
   // ---------- En vivo ----------
@@ -137,7 +137,7 @@
 
       // La superficie que barre cada tramo del borde (sin los que están sobre el eje): un torno por tramo, armado una vez
       // con la vuelta entera; en mover solo cambia cuánto se dibuja (drawRange), sin rearmar.
-      const n = SEG_GIRO(h), matSup = h.material(verde, { side: T.DoubleSide, transparent: true, opacity: 0.56, depthWrite: false });   // bajo 0,6: no apaga los rótulos
+      const n = SEG_GIRO(h), matSup = h.material(carmin, { side: T.DoubleSide, transparent: true, opacity: 0.56, depthWrite: false });   // bajo 0,6: no apaga los rótulos
       const superficies = R.borde.map(tramo => {
         const pts = tramo.map(p => new T.Vector2(Math.max(p[0] * K, 1e-4), Y0 + p[1] * K));
         const s = new T.Mesh(new T.LatheGeometry(pts, n, Math.PI / 2, 2 * Math.PI), matSup);
@@ -157,8 +157,8 @@
       const xh = rx + 0.32;
       grupo.add(h.barra(new T.Vector3(xh, Y0, 0), new T.Vector3(xh, Y0 + hy, 0), 0.035, turq));
       for (const y of [Y0, Y0 + hy]) grupo.add(h.barra(new T.Vector3(xh - 0.1, y, 0), new T.Vector3(xh + 0.1, y, 0), 0.02, turq));
-      // El ángulo girado: un arco carmín sobre el plato, junto a la huella del sólido; el tirador va en su punta.
-      const ra = anillo(d), arco = new T.Mesh(new T.RingGeometry(ra - 0.05, ra + 0.05, n, 1, 0, 2 * Math.PI), h.material(carmin, { side: T.DoubleSide }));
+      // El ángulo girado: un arco verde sobre el plato, junto a la huella del sólido; el tirador va en su punta.
+      const ra = anillo(d), arco = new T.Mesh(new T.RingGeometry(ra - 0.05, ra + 0.05, n, 1, 0, 2 * Math.PI), h.material(verde, { side: T.DoubleSide }));
       arco.rotation.x = -Math.PI / 2; arco.position.y = Y0 + 0.012; arco.raycast = () => {}; grupo.add(arco);
       // Manijas: la bolita se ve; la esfera invisible, más grande, es la zona de toque (44 px o más).
       const manija = (color, radio, cual) => {
@@ -168,7 +168,7 @@
         toque.userData.arrastre = cual; g.add(toque);
         grupo.add(g); return { g, toque };
       };
-      const mTh = manija(carmin, 0.16, 'th'), mR = manija(nar, 0.1, 'r'), mH = manija(turq, 0.1, 'h');
+      const mTh = manija(verde, 0.16, 'th'), mR = manija(nar, 0.1, 'r'), mH = manija(turq, 0.1, 'h');
       mR.g.position.set(rx, Y0 + 0.03, 0.02); mH.g.position.set(xh, Y0 + hy, 0);
       const chis = h.ahorro ? null : chispas(T, d); if (chis) grupo.add(chis);
       // El cilindro que envuelve al sólido (radio r, altura h): un fantasma punteado, para comparar con lo barrido.
@@ -196,7 +196,7 @@
       const etq = {
         r: h.etiqueta(new T.Vector3(rx / 2, Y0 + 0.24, 0.05), `r = ${f(d.r)}`, { color: 'c-o' }),   // sobre el plato: debajo lo tapaba
         h: h.etiqueta(new T.Vector3(xh + 0.45, Y0 + hy / 2, 0), `h = ${f(d.h)}`, { color: 'c-i' }),
-        th: h.etiqueta(new T.Vector3(0, Y0, 0), '', { color: 'c-h' }),
+        th: h.etiqueta(new T.Vector3(0, Y0, 0), '', { color: 'c-d' }),
         eje: h.etiqueta(new T.Vector3(0, Y0 + 6 * K + 0.6, 0), 'eje', {}),
         V: h.etiqueta(new T.Vector3(px, Y0, pz), '', { color: 'c-f' }),
         lleno: etqLleno,

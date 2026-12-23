@@ -1,0 +1,79 @@
+{
+  "titulo": "Argumentos y debate: la tesis y sus razones; lo que el autor cita y concede; la cuestión de dos textos; la síntesis: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Carta del equipo de básquet. Mural de la dirección. Lo escribe el equipo de básquet del colegio, para la directora. «Las pelotas del equipo se guardan en un pasillo sin puerta. El mes pasado se perdieron dos. Pedimos un ropero con candado para guardarlas. Así cada jugador sabría dónde encontrar su pelota». ¿Qué defiende el equipo en su carta? Datos: Tesis: lo que el autor defiende sobre el tema y quiere que el lector acepte. Razón o argumento: lo que el autor da para que se acepte su tesis; responde «¿por qué?». Tema: de qué trata el texto, dicho sin afirmar nada. Alternativas: A) Que se compre un mueble con llave para guardarlas   B) Que el mes pasado se perdieron dos pelotas   C) Que el colegio compre pelotas nuevas para el equipo   D) Que las pelotas se guardan en un pasillo sin puerta",
+      "respuesta": "A) Que se compre un mueble con llave para guardarlas",
+      "pasos": [
+        "La tercera oración es lo que el equipo pide; las otras dicen por qué: el pasillo no tiene puerta, se perdieron pelotas y así se ordenarían."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Las olimpiadas de matemática. Cuaderno de comunicados de 3.º. Lo escribe el profesor de Matemática de 3.º, para los padres de 3.º. «Algunos padres dicen que la olimpiada de matemática quita tiempo de estudio. Es cierto que los ensayos son los sábados por la mañana. Sin embargo, en los ensayos se repasa lo mismo que en clase. Por eso, la olimpiada no quita tiempo: ayuda a estudiar». ¿Qué sostiene el profesor? Datos: Objeción: idea contraria a la tesis, que el autor cita para responderla. Concesión: punto del otro lado que el autor acepta sin cambiar de tesis. Refutación: la respuesta del autor a la objeción. Alternativas: A) Que los ensayos de la olimpiada caen los sábados   B) Que la olimpiada no les deja tiempo de estudio a los alumnos   C) Que la olimpiada no quita tiempo y ayuda a estudiar   D) La olimpiada de matemática del colegio",
+      "respuesta": "C) Que la olimpiada no quita tiempo y ayuda a estudiar",
+      "pasos": [
+        "La última oración es su respuesta a lo que dicen algunos padres: en los ensayos se repasa lo de clase."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "La salida de fin de año. Mural de 4.º. Dos opiniones para los alumnos de 4.º. Texto A, escrito por el comité de 4.º A: «Para fin de año proponemos visitar el santuario de aves de la bahía. El recorrido es corto y la entrada es barata». Texto B, escrito por el comité de 4.º B: «La salida de fin de año es una buena idea. Pero proponemos ir a Sillustani, para ver las chullpas que estudiamos en Historia». ¿Cuál es la cuestión que discuten los textos A y B? Datos: Texto dialéctico: reúne dos o más posturas sobre una misma pregunta. Cuestión disputada: la pregunta que los textos responden distinto. Punto común: lo que los dos textos aceptan. Alternativas: A) Si conviene hacer una salida de fin de año   B) Los viajes de estudio de los colegios de la región   C) Qué son las chullpas de Sillustani que se estudian en Historia   D) Adónde debe ir la salida de fin de año",
+      "respuesta": "D) Adónde debe ir la salida de fin de año",
+      "pasos": [
+        "A propone el santuario de aves y B, Sillustani: esa es la pregunta que responden distinto."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Los platos del aniversario. Mural de 5.º. Dos opiniones para los alumnos de 5.º. Texto A, escrito por la delegada de 5.º A: «En el aniversario debemos vender platos típicos. Así se conoce la comida de nuestra región». Texto B, escrito por el delegado de 5.º B: «Los platos típicos tardan mucho en prepararse. Mejor vender solo hamburguesas, que salen rápido». ¿Qué propuesta es una síntesis de los textos A y B? Datos: Tesis y antítesis: dos posturas contrarias sobre una misma cuestión. Síntesis: salida que recoge algo válido de cada postura. Desacuerdo razonado: cierre sin acuerdo, con las razones de cada lado claras. Alternativas: A) Vender platos típicos aunque demoren en salir   B) Vender solo platos típicos y también solo hamburguesas   C) Vender platos típicos que se puedan servir rápido   D) Que cada aula elija qué vender en el aniversario",
+      "respuesta": "C) Vender platos típicos que se puedan servir rápido",
+      "pasos": [
+        "Recoge lo que busca A (dar a conocer la comida de la región) y lo que cuida B (que salga rápido)."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Pregunta del simulacro. Carta del club de periodismo. Mural de la dirección. Lo escribe el club de periodismo de 5.º, para el director. «Cada viernes, el club graba un noticiero de cinco minutos. Pedimos que se pase por los parlantes en la formación del lunes. Así, los alumnos se enterarían de lo que pasa en el colegio. El club tiene doce integrantes». ¿Qué razón da el club para su pedido? Datos: Tesis: lo que el autor defiende sobre el tema y quiere que el lector acepte. Razón o argumento: lo que el autor da para que se acepte su tesis; responde «¿por qué?». Tema: de qué trata el texto, dicho sin afirmar nada. Alternativas: A) Que los alumnos sabrían qué pasa en el colegio   B) Que conviene pasar el noticiero los lunes en la formación   C) Que el club tiene doce integrantes   D) Que los alumnos no escuchan los avisos de la dirección   E) Que cada viernes graban un noticiero de cinco minutos",
+      "respuesta": "A) Que los alumnos sabrían qué pasa en el colegio",
+      "pasos": [
+        "Responde «¿por qué pasar el noticiero en la formación?»: así los alumnos se enterarían de lo que pasa en el colegio."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Pregunta del simulacro. El paradero de mototaxis. Cartel del local comunal. Lo escribe el presidente de la junta vecinal, para los vecinos. «Proponemos ordenar el paradero de mototaxis de la esquina. Hay vecinos que piden sacarlo del barrio. Es verdad que las mototaxis hacen ruido en la mañana. Pero el paradero sirve a los vecinos que no tienen movilidad. Con una fila marcada en el piso, el ruido y el desorden bajarían». ¿Qué piensa el presidente del ruido de las mototaxis? Datos: Objeción: idea contraria a la tesis, que el autor cita para responderla. Concesión: punto del otro lado que el autor acepta sin cambiar de tesis. Refutación: la respuesta del autor a la objeción. Alternativas: A) No se sabe: el presidente no habla del ruido   B) Que hay que sacar el paradero del barrio   C) Que las mototaxis hacen ruido todo el día   D) Que el ruido de las mototaxis es un invento   E) Que es real, y que bajaría con un paradero ordenado",
+      "respuesta": "E) Que es real, y que bajaría con un paradero ordenado",
+      "pasos": [
+        "Lo concede («es verdad que hacen ruido») sin cambiar de tesis: propone ordenar el paradero, y así el ruido bajaría."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Pregunta del simulacro. Las clases de tejido. Boletín del colegio. Dos opiniones para la comunidad educativa. Texto A, escrito por la profesora de Arte: «En Puno, tejer chompas y chullos es parte de nuestra historia. El colegio debería dar clases de tejido desde primero». Texto B, escrito por el director: «Es verdad que el tejido es parte de nuestra historia. Pero el horario ya está lleno; mejor un taller de tejido los sábados». ¿Qué sostiene el texto B? Datos: Texto dialéctico: reúne dos o más posturas sobre una misma pregunta. Cuestión disputada: la pregunta que los textos responden distinto. Punto común: lo que los dos textos aceptan. Alternativas: A) Que el tejido vaya en un taller, no en el horario   B) Que el horario ya está lleno, y que por eso hay que quitar Arte   C) Que el tejido no es parte de nuestra historia   D) Que haya clases de tejido desde primero   E) Que el tejido se aprenda en casa con la familia",
+      "respuesta": "A) Que el tejido vaya en un taller, no en el horario",
+      "pasos": [
+        "El director acepta que el tejido es parte de la historia, y aun así propone un taller los sábados, porque el horario está lleno."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Pregunta del simulacro. Las clases de nivelación. Cuaderno de comunicados de 5.º. Dos opiniones para los padres de 5.º. Texto A, escrito por un profesor de 5.º: «Las clases de nivelación deben ser en diciembre. Así los alumnos repasan con lo aprendido fresco». Texto B, escrito por una madre de familia: «En diciembre los alumnos están cansados. Las clases de nivelación deben ser en febrero, después de descansar». ¿Qué se puede decir de cómo termina el debate? Datos: Tesis y antítesis: dos posturas contrarias sobre una misma cuestión. Síntesis: salida que recoge algo válido de cada postura. Desacuerdo razonado: cierre sin acuerdo, con las razones de cada lado claras. Alternativas: A) Que tiene razón la madre, porque habla al último   B) Que los dos piden quitar las clases de nivelación   C) Que cierra sin acuerdo, con las dos razones bien claras   D) Que cierra sin acuerdo, y que gana el profesor   E) Que está incompleto, porque le falta una síntesis",
+      "respuesta": "C) Que cierra sin acuerdo, con las dos razones bien claras",
+      "pasos": [
+        "Ninguno cede, y cada uno da su razón: es un desacuerdo razonado, y el texto está completo así."
+      ]
+    }
+  ]
+}

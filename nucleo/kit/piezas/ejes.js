@@ -16,7 +16,8 @@
  *   areas:  [{ puntos: [[x, y], …], color, rotulo, desde, cerrada }],  // región entre la poligonal y el eje y = 0;
  *            // con cerrada, los puntos son el contorno de la región (entre dos gráficas), sin signo;
  *            // por debajo del eje es negativa: relleno más tenue y borde discontinuo (el signo se ve)
- *   puntos: [{ x, y, color, rotulo, abierto, guias, desde }], // guias: líneas tenues hasta los dos ejes
+ *   puntos: [{ x, y, color, rotulo, abierto, guias, desde, desvio: [dx, dy] }], // guias: líneas tenues hasta los dos ejes;
+ *            // desvio: dónde va el rótulo respecto del punto, en píxeles (por omisión, 10 arriba y 10 hacia adentro)
  *            // curvas, áreas y puntos aceptan además `hasta`: se ven solo mientras corte ≤ hasta
  *   marca:  { eje: 'x', min, max, inicio } | { eje: 'regla', min, max, inicio, paso, cada, nombre, unidad, color },
  *   respuesta: número | null,   // lo que el estado final dibuja con ✓ (en el eje x o en la regla)
@@ -179,7 +180,9 @@
     }
     s += `<circle cx="${T.n(x)}" cy="${T.n(y)}" r="${R}" fill="${p.abierto ? 'var(--card)' : c}" stroke="${c}" stroke-width="2.5"${disc ? ' stroke-dasharray="3 2"' : ''}/>`;
     let rot = '';
-    if (p.rotulo && !disc) rot = T.rotulo(x + (x > W * 0.6 ? -10 : 10), y - 10, p.rotulo, { color: p.color, peso: 700, ancla: x > W * 0.6 ? 'end' : 'start', clase: 'kit-aparece' + clase, min: PX0 + 2 });
+    // desvio: [dx, dy] en píxeles, para sacar el rótulo de encima de una línea (por omisión, arriba y hacia adentro).
+    const [dx, dy] = p.desvio || [x > W * 0.6 ? -10 : 10, -10];
+    if (p.rotulo && !disc) rot = T.rotulo(x + dx, y + dy, p.rotulo, { color: p.color, peso: 700, ancla: dx < 0 ? 'end' : 'start', clase: 'kit-aparece' + clase, min: PX0 + 2 });
     return `<g class="kit-aparece${clase}">${s}</g>${rot}`;
   }
 

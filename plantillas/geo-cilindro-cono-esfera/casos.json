@@ -1,0 +1,140 @@
+{
+  "plantilla": "geo-cilindro-cono-esfera",
+  "tolerancia": 1e-9,
+  "nota": "Un caso por tipo. Longitudes en cm, áreas en cm², volúmenes en cm³. «texto» es lo que ve el alumno.",
+  "verificacion": "Calculados con un script de Python aparte (no usa el generador, 23 dic 2026): lee los números del enunciado, rehace cada cuenta con fracciones exactas (la generatriz y la distancia del corte con raíz entera comprobada) y multiplica por π o π² según la forma.",
+  "casos": [
+    {
+      "semilla": "caso-lata",
+      "opciones": {
+        "tipo": "lata"
+      },
+      "enunciado": "Un tarro cilíndrico tiene 5 cm de radio y 6 cm de altura. ¿Cuál es su volumen?",
+      "esperado": {
+        "valor": 471.23889803846896,
+        "texto": "150π cm³"
+      }
+    },
+    {
+      "semilla": "caso-bisel",
+      "opciones": {
+        "tipo": "bisel"
+      },
+      "enunciado": "Un tubo de 7 cm de radio se corta en bisel: su generatriz menor mide 10 cm y la mayor, 16 cm. ¿Cuál es el volumen del tronco de cilindro?",
+      "esperado": {
+        "valor": 2001.1945203366981,
+        "texto": "637π cm³"
+      }
+    },
+    {
+      "semilla": "caso-cucurucho",
+      "opciones": {
+        "tipo": "cucurucho"
+      },
+      "enunciado": "Un cono tiene 8 cm de radio y 9 cm de altura. ¿Cuál es su volumen?",
+      "esperado": {
+        "valor": 603.1857894892403,
+        "texto": "192π cm³"
+      }
+    },
+    {
+      "semilla": "caso-lateral",
+      "opciones": {
+        "tipo": "lateral"
+      },
+      "enunciado": "Un cono tiene 10 cm de radio y 24 cm de altura. ¿Cuánto mide su área lateral?",
+      "esperado": {
+        "valor": 816.8140899333462,
+        "texto": "260π cm²"
+      }
+    },
+    {
+      "semilla": "caso-angulo",
+      "opciones": {
+        "tipo": "angulo"
+      },
+      "enunciado": "Un cono tiene 6 cm de radio y 10 cm de generatriz. Se corta por una generatriz y se extiende su superficie lateral. ¿Qué ángulo tiene el sector que se obtiene?",
+      "esperado": {
+        "valor": 216,
+        "texto": "216°"
+      }
+    },
+    {
+      "semilla": "caso-gorro",
+      "opciones": {
+        "tipo": "gorro"
+      },
+      "enunciado": "Con un sector circular de 24 cm de radio y 300° se arma un gorro cónico, sin que sobre ni falte papel. ¿Qué radio tiene la base del gorro?",
+      "esperado": {
+        "valor": 20,
+        "texto": "20 cm"
+      }
+    },
+    {
+      "semilla": "caso-zona",
+      "opciones": {
+        "tipo": "zona"
+      },
+      "enunciado": "Dos planos paralelos separados 10 cm cortan una esfera de 13 cm de radio. ¿Cuánto mide la zona entre ellos?",
+      "esperado": {
+        "valor": 816.8140899333462,
+        "texto": "260π cm²"
+      }
+    },
+    {
+      "semilla": "caso-casquete",
+      "opciones": {
+        "tipo": "casquete"
+      },
+      "enunciado": "Un plano corta una esfera de 13 cm de radio en un círculo de 12 cm de radio. ¿Cuánto mide el casquete más grande?",
+      "esperado": {
+        "valor": 1470.2653618800232,
+        "texto": "468π cm²"
+      }
+    },
+    {
+      "semilla": "caso-pelota",
+      "opciones": {
+        "tipo": "pelota"
+      },
+      "enunciado": "Una bola maciza tiene 6 cm de radio. ¿Cuál es su volumen?",
+      "esperado": {
+        "valor": 904.7786842338604,
+        "texto": "288π cm³"
+      }
+    },
+    {
+      "semilla": "caso-sube",
+      "opciones": {
+        "tipo": "sube"
+      },
+      "enunciado": "En un balde cilíndrico de 5 cm de radio, con agua, se hunde por completo una bola de 3 cm de radio. ¿Cuánto sube el agua?",
+      "esperado": {
+        "valor": 1.44,
+        "texto": "1,44 cm"
+      }
+    },
+    {
+      "semilla": "caso-tubo",
+      "opciones": {
+        "tipo": "tubo"
+      },
+      "enunciado": "Un rectángulo de 3 cm de ancho y 7 cm de alto, paralelo a un eje, tiene su lado cercano a 5 cm del eje, y gira una vuelta alrededor de él. ¿Qué volumen engendra?",
+      "esperado": {
+        "valor": 857.6547944300136,
+        "texto": "273π cm³"
+      }
+    },
+    {
+      "semilla": "caso-rosquilla",
+      "opciones": {
+        "tipo": "rosquilla"
+      },
+      "enunciado": "Un círculo de 4 cm de radio gira una vuelta alrededor de un eje que está a 5 cm de su centro. ¿Qué volumen tiene la rosquilla que engendra?",
+      "esperado": {
+        "valor": 1579.1367041742974,
+        "texto": "160π² cm³"
+      }
+    }
+  ]
+}
