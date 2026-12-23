@@ -465,3 +465,9 @@ test('2.ª auditoría: la primera oración que es razón no se llama «solo» un
   const junta = IDEAS[0].ejemplos.find(e => e.titulo === 'Pedido de la junta vecinal');
   assert.match(junta.solucion.map(plano).join(' '), /perros.*camión/);
 });
+test('2.ª auditoría: «les da la razón a los que…» concuerda en plural (no «le da la razón a los…»)', () => {
+  const textos = IDEAS.flatMap(I => [...I.predice.opciones.map(o => o.texto), ...I.ejemplos.flatMap(e => [...(e.alternativas || []).map(plano), plano(e.figura.datos.frase ? e.figura.datos.frase.t : '')]),
+    ...Array.from({ length: 6 }, (_, s) => I.ahoraTu.generar(s).opciones.map(o => o.texto)).flat(),
+    ...Array.from({ length: 4 }, (_, s) => I.resuelve.generar(s).dibujo.datos.alternativas.map(a => a.t)).flat()]);
+  for (const t of textos) assert.doesNotMatch(t, /\bLe da la razón a l[oa]s\b/i, t);
+});

@@ -1457,7 +1457,7 @@
   const P4 = Q(SAB, '¿Qué hace el boletín con el debate de los sábados?', 'Lo deja sin acuerdo, con las razones claras',
     'la 4 no elige ni junta: deja claras las razones de los dos lados para que la asamblea decida. Es un desacuerdo razonado.', [
       ['exige', 'Queda incompleto, porque no llega a una síntesis', 'un texto dialéctico puede cerrar sin síntesis: basta que las razones de cada lado queden claras.'],
-      ['gana', 'Le da la razón a los que piden descansar', 'que hablen después no los hace ganar: la 4 dice que el boletín no decide.'],
+      ['gana', 'Les da la razón a los que piden descansar', 'que hablen después no los hace ganar: la 4 dice que el boletín no decide.'],
       ['comun', 'Dice que los dos lados ya están de acuerdo', 'los dos quieren que a los alumnos les vaya bien, y aun así discrepan sobre los sábados.', { abre: 'Bien que viste lo que comparten los dos lados' }],
     ]);
 
@@ -1480,7 +1480,7 @@
     ]), '¿Cómo cierra el boletín el debate sobre la hora de salida?', 'Sin acuerdo, dejando claras las razones de cada lado',
     'la 4 no elige ni junta: presenta las dos razones para que se vote. Es un desacuerdo razonado.', [
       ['exige', 'Queda incompleto, porque no propone una síntesis', 'un texto puede cerrar sin síntesis: basta que las razones de cada lado queden claras.'],
-      ['gana', 'Le da la razón a los que prefieren las tres', 'que hablen después no los hace ganar: la 4 dice que el municipio escolar no elige.'],
+      ['gana', 'Les da la razón a los que prefieren las tres', 'que hablen después no los hace ganar: la 4 dice que el municipio escolar no elige.'],
       ['comun', 'Dice que los dos lados ya están de acuerdo', 'los dos buscan lo mejor para los alumnos, y aun así discrepan en la hora.', { abre: 'Bien que viste lo que comparten los dos lados' }],
       ['ext', 'Propone salir a las dos y media', 'el boletín no propone ninguna hora.'],
     ]), 'D'],
@@ -1500,7 +1500,7 @@
       'Proponemos que el fútbol se juegue en la mitad del patio, con una malla en medio.',
     ]), '¿Qué hace la 3 con el debate del patio?', 'Recoge algo de cada lado en una salida nueva',
     'la 3 deja jugar fútbol, como piden los de secundaria, y protege a los de primaria con la malla: es una síntesis.', [
-      ['repite', 'Le da la razón a los de secundaria', 'la 3 también protege a los de primaria con la malla.'],
+      ['repite', 'Les da la razón a los de secundaria', 'la 3 también protege a los de primaria con la malla.'],
       ['gana', 'Le da la razón al último que habló', 'la 3 no elige a quien habló último: junta lo que pide cada lado.'],
       ['pega', 'Junta las dos posturas, aunque se contradicen', 'la salida no se contradice: cada lado tiene su mitad.'],
       ['comun', 'Muestra que los dos lados piden lo mismo', 'unos quieren jugar y otros no ser golpeados: piden cosas distintas.', { abre: 'Bien que buscaste lo que une a los dos lados' }],
@@ -1525,7 +1525,7 @@
     ]), '¿Cómo cierra el boletín el debate sobre los perros?', 'Sin acuerdo y con razones claras de cada lado',
     'la 4 no elige ni junta: deja las dos razones para la asamblea. Es un desacuerdo razonado.', [
       ['exige', 'Queda incompleto, porque no llega a una síntesis', 'un texto puede cerrar sin síntesis: basta que las razones de cada lado queden claras.'],
-      ['gana', 'Le da la razón a los que dicen que los perros cuidan', 'que hablen después no los hace ganar: la 4 dice que la junta no decide.'],
+      ['gana', 'Les da la razón a los que dicen que los perros cuidan', 'que hablen después no los hace ganar: la 4 dice que la junta no decide.'],
       ['comun', 'Dice que los dos lados piden lo mismo', 'los dos quieren un barrio seguro, y aun así discrepan sobre los perros.', { abre: 'Bien que viste lo que comparten los dos lados' }],
     ]),
     Q(AB('El quiosco saludable', ['cartel', 'Ventana del quiosco', 'los alumnos'],
@@ -1543,7 +1543,7 @@
       'La dirección decide que cada aula la use dos horas por día, con un encargado.',
     ]), '¿Qué hace la 3 con el debate de la pizarra?', 'Recoge algo de cada lado en una salida nueva',
     'la 3 deja usar la pizarra, como piden unos, y la cuida con horas y encargado, como piden otros: es una síntesis.', [
-      ['repite', 'Le da la razón a los que quieren usarla en sus clases', 'la 3 limita el uso a dos horas: también atiende a los que temen que se malogre.'],
+      ['repite', 'Les da la razón a los que quieren usarla en sus clases', 'la 3 limita el uso a dos horas: también atiende a los que temen que se malogre.'],
       ['gana', 'Le da la razón al último que habló', 'la 3 no elige a quien habló último: junta lo que pide cada lado.'],
       ['comun', 'Muestra que los dos lados piden lo mismo', 'unos quieren usarla más y otros cuidarla: piden cosas distintas.', { abre: 'Bien que buscaste lo que une a los dos lados' }],
     ]),
@@ -1564,7 +1564,7 @@
     ]), '¿Cómo cierra el cartel el debate del taller?', 'No decide y deja a la vista las razones de cada lado',
     'la 4 no elige ni junta: las dos razones irán a la asamblea. Es un desacuerdo razonado.', [
       ['exige', 'Queda incompleto, porque le falta una síntesis', 'un texto puede cerrar sin síntesis: basta que las razones de cada lado queden claras.'],
-      ['gana', 'Le da la razón a los que rechazan el examen', 'que hablen después no los hace ganar: el cartel dice que no decide.'],
+      ['gana', 'Les da la razón a los que rechazan el examen', 'que hablen después no los hace ganar: el cartel dice que no decide.'],
       ['comun', 'Dice que los dos lados piensan igual', 'los dos quieren que el taller funcione, y aun así discrepan sobre el examen.', { abre: 'Bien que viste lo que comparten los dos lados' }],
     ]),
   ];
@@ -1605,7 +1605,7 @@
       'El director no elige: enviará las dos razones a la UGEL.',
     ]), '¿Cómo cierra el director el debate de las vacaciones?', 'Sin acuerdo, enviando las razones de cada lado',
     'la 3 no elige ni junta: envía las dos razones a la UGEL. Es un desacuerdo razonado.', [
-      ['gana', 'Le da la razón a los que quieren julio', 'que hablen después no los hace ganar: el director no elige.'],
+      ['gana', 'Les da la razón a los que quieren julio', 'que hablen después no los hace ganar: el director no elige.'],
     ]), 'c'],
   ];
 
@@ -1624,7 +1624,7 @@
       'El comité no decide: llevará las dos razones a la asamblea.',
     ]), '¿Cómo cierra el comité el debate de la feria?', 'Sin acuerdo, con las razones a la vista',
     'la 3 no elige ni junta: lleva las dos razones a la asamblea. Es un desacuerdo razonado.', [
-      ['gana', 'Le da la razón a los que prefieren la plaza', 'que hablen después no los hace ganar: el comité no decide.'],
+      ['gana', 'Les da la razón a los que prefieren la plaza', 'que hablen después no los hace ganar: el comité no decide.'],
       ['exige', 'Queda incompleto, porque no propone una síntesis', 'un texto puede cerrar sin síntesis: basta que las razones de cada lado queden claras.'],
     ]),
     Q(AB('El celular en la excursión', ['mensaje', 'Grupo de padres de 4.º', 'los padres de 4.º'],
@@ -1641,7 +1641,7 @@
       'Proponemos que los de 5.º entrenen lunes y miércoles, y los de 1.º jueguen los otros días.',
     ]), '¿Qué hace la 3 con el debate de la losa?', 'Arma una salida nueva con algo de cada lado',
     'la 3 da días de vóley a los de 5.º y días de juego a los de 1.º: es una síntesis.', [
-      ['repite', 'Le da la razón a los de quinto', 'la 3 también da días a los de 1.º.'],
+      ['repite', 'Les da la razón a los de quinto', 'la 3 también da días a los de 1.º.'],
       ['gana', 'Le da la razón al último que habló: los de 1.º', 'la 3 no elige a quien habló último: reparte los días.'],
     ]),
     Q(AB('La pintura del aula', ['cuaderno', 'Cuaderno de la delegada de 3.º C', 'los alumnos de 3.º C'],
@@ -1673,7 +1673,7 @@
     ]), '¿Cómo cierra la comisión el debate del nombre?', 'Sin acuerdo, con las razones de cada lado claras',
     'la 4 no elige ni junta: las dos razones irán a votación. Es un desacuerdo razonado.', [
       ['exige', 'Queda incompleto, porque no llega a una síntesis', 'un texto puede cerrar sin síntesis: basta que las razones de cada lado queden claras.'],
-      ['gana', 'Le da la razón a los que prefieren al sabio de Puno', 'que hablen después no los hace ganar: la comisión no elige.'],
+      ['gana', 'Les da la razón a los que prefieren al sabio de Puno', 'que hablen después no los hace ganar: la comisión no elige.'],
       ['comun', 'Dice que los dos lados ya están de acuerdo', 'las dos buscan honrar a alguien, y aun así proponen nombres distintos.', { abre: 'Bien que viste lo que comparten los dos lados' }],
       ['ext', 'Propone juntar los dos nombres', 'la comisión no propone ningún nombre.'],
     ]),
@@ -1693,7 +1693,7 @@
       'La dirección decide que se ensaye en el coliseo del barrio, lejos de las casas.',
     ]), '¿Qué hace la 3 con el debate de la banda?', 'Recoge algo de cada lado en una salida nueva',
     'la 3 deja ensayar a la banda y aleja el ruido de las casas: atiende a los dos lados. Es una síntesis.', [
-      ['repite', 'Le da la razón a los vecinos, que se quejan del ruido', 'la banda sigue ensayando: la 3 también atiende a la banda.'],
+      ['repite', 'Les da la razón a los vecinos, que se quejan del ruido', 'la banda sigue ensayando: la 3 también atiende a la banda.'],
       ['gana', 'Le da la razón al último que habló', 'la 3 no elige a quien habló último: busca un lugar que sirva a los dos.'],
       ['pega', 'Junta los dos lados, aunque se contradicen', 'la salida no se contradice: la banda ensaya y el ruido queda lejos.'],
       ['comun', 'Muestra que vecinos y banda piden lo mismo', 'unos quieren silencio y otros ensayar: piden cosas distintas.', { abre: 'Bien que buscaste lo que une a los dos lados' }],
