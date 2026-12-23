@@ -529,8 +529,8 @@
   // =====================================================================================================================
   // Idea 2: campo de un cable recto. Un cable que atraviesa un cartón (objeto de «Lee») y la misma mesa vista desde
   // arriba: el cable de punta, con la corriente saliendo, y una brújula a d centímetros. Aquí solo se cuenta el campo del
-  // cable (decisión 5). B = campoHilo(I, d): 20 · I / d μT con d en cm. Se reserva: invertir la corriente (Predice;
-  // MG-LUGAR, MG-PULGAR y MG-HIST, hipótesis).
+  // cable (decisión 5). B = campoHilo(I, d): 20 · I / d μT con d en cm. Se reserva: invertir la corriente y pasar la brújula
+  // al otro lado del cable (Predice; MG-LUGAR, MG-PULGAR y MG-HIST, hipótesis).
   // =====================================================================================================================
   const V2 = { x0: -7.5, x1: 7.5, y0: -5.3, y1: 5.3 };
   const VO = { x0: -10, x1: 10, y0: -7, y1: 7 };
@@ -539,17 +539,18 @@
   const uT = v => `${f(v, 1)} μT`;
   const VISTA_ARRIBA = { x: -5.2, y: 4.7, t: 'vista desde arriba' };
   // Más allá de 6 cm la brújula se dibuja a 6 cm (si no, sale de la tarjeta) y el dibujo avisa que no está a escala.
+  // o.izq: la brújula va a la izquierda del cable (Predice y Mira, 23 dic 2026); los rótulos del cable pasan a su derecha.
   function cableFig(I, d, sale = true, o = {}) {
-    const dd = Math.min(d, 6);
+    const dd = Math.min(d, 6), lado = o.izq ? -1 : 1, rot = { x: -0.75 * lado, ancla: o.izq ? 'start' : 'end', peso: 600 };
     return FIG({ vista: V2,
       cables: [{ x: 0, y: 0, sale }],
       circulos: o.circulo ? [{ c: [0, 0], r: dd, color: 'i', punteada: true, grosor: 1.3, puntas: [{ ang: 135, giro: sale ? 1 : -1 }, { ang: 315, giro: sale ? 1 : -1 }] }] : [],
-      brujulas: [{ x: dd, y: 0, ang: angCable(sale, d, 0) }],
-      cotas: [{ de: [0, -1.15], a: [dd, -1.15], texto: `d = ${f(d)} cm`, lado: -1 }],
-      textos: [VISTA_ARRIBA, { x: -0.75, y: 0.4, t: `I = ${f(I)} A`, ancla: 'end', peso: 600 }, { x: -0.75, y: -0.4, t: sale ? 'sale' : 'entra', ancla: 'end', peso: 600 },
+      brujulas: [{ x: lado * dd, y: 0, ang: angCable(sale, lado * d, 0) }],
+      cotas: [{ de: [o.izq ? -dd : 0, -1.15], a: [o.izq ? 0 : dd, -1.15], texto: `d = ${f(d)} cm`, lado: -1 }],
+      textos: [VISTA_ARRIBA, Object.assign({ y: 0.4, t: `I = ${f(I)} A` }, rot), Object.assign({ y: -0.4, t: sale ? 'sale' : 'entra' }, rot),
         ...(d > dd ? [{ x: 3.9, y: -4.7, t: 'el dibujo no está a escala' }] : []),
-        { x: dd, y: 1.3, t: o.sinB ? 'B = ?' : `B = ${f(bCable(I, d), 1)} μT`, color: o.sinB ? undefined : 'i', peso: 600 }],
-      alt: `Vista desde arriba: un cable de punta con ${f(I)} A que ${sale ? 'salen hacia el lector' : 'entran en la pantalla'} y una brújula a ${f(d)} cm, a su derecha${o.circulo ? ', sobre un círculo de campo que rodea al cable' : ''}.` });
+        { x: lado * dd, y: 1.3, t: o.sinB ? 'B = ?' : `B = ${f(bCable(I, d), 1)} μT`, color: o.sinB ? undefined : 'i', peso: 600 }],
+      alt: `Vista desde arriba: un cable de punta con ${f(I)} A que ${sale ? 'salen hacia el lector' : 'entran en la pantalla'} y una brújula a ${f(d)} cm, a su ${o.izq ? 'izquierda' : 'derecha'}${o.circulo ? ', sobre un círculo de campo que rodea al cable' : ''}.` });
   }
   const CARTON = FIG({ vista: VO,
     contornos: [{ puntos: [[-7, -2], [4, -2], [8, 2], [-3, 2]], cerrar: true, relleno: 'tinta', op: 0.07, grosor: 1.6 },
@@ -771,28 +772,36 @@
       lectura: val => [BB, ` = ${f(bCable(val.I, val.d), 1)} μT: crece con I y baja con d`],
       minimo: 3,
     },
+    // Predice (23 dic 2026, auditoría del laboratorio): antes solo se invertía la corriente, y la mesa 3D «Imanes, cables
+    // y cargas» lo muestra con su control «Sentido de la corriente» (el mismo B, las líneas al revés). Ahora se hacen dos
+    // cambios a la vez, y ninguna mesa ni el juego los muestra juntos: se invierte la corriente y la brújula pasa al otro
+    // lado. Cuenta aparte: con la corriente hacia el lector el campo gira en sentido antihorario y, a la derecha del
+    // cable, apunta al borde de arriba; con la corriente entrando gira en sentido horario y, a la izquierda, también
+    // apunta al borde de arriba. B = 2 × 10⁻⁷ · 4 / 0,04 = 2 × 10⁻⁵ T = 20 μT en los dos casos. «lugar» es ahora quien
+    // cuenta un solo cambio.
     predice: {
-      pregunta: 'Sin mover la brújula ni cambiar los 4 A, se invierte la corriente: ahora entra en la pantalla. ¿Qué pasa con el campo del cable donde está la brújula?',
-      datos: ['La corriente sigue siendo de 4 A', 'La brújula sigue a 4 cm del cable'],
+      pregunta: 'Se hacen dos cambios a la vez: se invierte la corriente, que ahora entra en la pantalla, y se pasa la brújula al otro lado del cable. ¿Qué pasa con el campo del cable donde queda la brújula?',
+      datos: ['La corriente sigue siendo de 4 A', 'La brújula queda a 4 cm del cable, a su izquierda'],
       opciones: [
-        { id: 'c', texto: 'Mide lo mismo y apunta al revés', correcta: true },
-        { id: 'lugar', texto: 'No cambia: la brújula sigue en el mismo sitio', error: 'MG-LUGAR',
-          siFuera: 'Es cierto que la brújula no se movió y que el campo mide lo mismo. Pero el sentido del campo depende del sentido de la corriente: al invertirla, el campo gira al revés.' },
+        { id: 'c', texto: 'Mide lo mismo y apunta como antes', correcta: true },
+        { id: 'lugar', texto: 'Mide lo mismo y apunta al revés', error: 'MG-LUGAR',
+          siFuera: 'Es cierto que cada cambio, por separado, voltea el campo: lo voltea invertir la corriente y lo voltea pasar al otro lado. Pero son dos vueltas, y la aguja queda como al principio.' },
         { id: 'pulgar', texto: 'Ahora apunta hacia adentro de la pantalla, como la corriente', error: 'MG-PULGAR',
           siFuera: 'Es cierto que la corriente ahora entra en la pantalla. Pero el campo de un cable no va a lo largo de la corriente: le da vueltas, antes y después de invertirla.' },
         { id: 'historia', texto: 'Se anula: el campo nuevo cancela al de antes', error: 'MG-HIST',
-          siFuera: 'Es cierto que el campo nuevo es contrario al de antes. Pero el de antes ya no está: desapareció con la corriente que lo creaba. Solo queda el nuevo.' },
+          siFuera: 'Es cierto que, al invertir la corriente, el campo nuevo gira al revés que el de antes. Pero el de antes ya no está: desapareció con la corriente que lo creaba. Solo queda el nuevo.' },
       ],
       dibujo: cableFig(4, 4, true),
-      revelar: cableFig(4, 4, false, { circulo: true }),
-      coincide: 'Coincide: con la corriente invertida, el campo mide los mismos 20 μT y apunta al revés.',
+      revelar: cableFig(4, 4, false, { circulo: true, izq: true }),
+      coincide: 'Coincide: son dos vueltas. El campo mide los mismos 20 μT y apunta como al principio.',
     },
     mira: {
       pieza: 'fis-iman',
       datos: { pasos: [
         cableFig(4, 4, true, { circulo: true }).datos,
         cableFig(4, 4, false, { circulo: true }).datos,
-        cableFig(4, 4, false, { circulo: true }).datos,
+        cableFig(4, 4, false, { circulo: true, izq: true }).datos,
+        cableFig(4, 4, false, { circulo: true, izq: true }).datos,
         { vista: V2, cables: [{ x: 0, y: 0, sale: true }], brujulas: [{ x: 2, y: 0, ang: angCable(true, 2, 0) }, { x: 4, y: 0, ang: angCable(true, 4, 0) }],
           textos: [VISTA_ARRIBA, { x: -0.75, y: 0, t: 'I = 4 A, sale', ancla: 'end', peso: 600 }, { x: 2, y: 1.3, t: `B = ${f(bCable(4, 2), 1)} μT`, color: 'i', peso: 600 }, { x: 4, y: -1.3, t: `B = ${f(bCable(4, 4), 1)} μT`, color: 'i', peso: 600 }],
           alt: 'Vista desde arriba: el cable de punta y dos brújulas a su derecha, una a 2 cm y otra a 4 cm, las dos con la punta hacia arriba.' },
@@ -803,10 +812,11 @@
       ] },
       pasos: [
         { estado: { paso: 0 }, texto: 'El campo de un cable recto da vueltas a su alrededor. Pon el pulgar derecho en el sentido de la corriente: los otros dedos se cierran como gira el campo.' },
-        { estado: { paso: 1 }, texto: 'Con la corriente invertida, el pulgar apunta al otro lado y los dedos se cierran al revés. En la brújula, el campo apunta en sentido contrario.' },
-        { estado: { paso: 2 }, texto: 'Su tamaño no cambió: depende de cuánta corriente pasa y de la distancia, no del sentido. La distancia va en metros.', ecuacion: [BB, ' = ', frac('μ₀ · I', '2π · d'), ' = ', frac(['4π × ', pot(-7), ' · 4'], '2π · 0,04'), ' = 2 × ', pot(-5), ' T'] },
-        { estado: { paso: 3 }, texto: 'A la mitad de distancia, el doble de campo. Y con el doble de corriente, también el doble.', ecuacion: [BB, ` = ${f(bCable(4, 2), 1)} μT a 2 cm`, SEP, BB, ` = ${f(bCable(4, 4), 1)} μT a 4 cm`] },
-        { estado: { paso: 4 }, texto: 'Al otro lado del cable, el mismo círculo pasa en sentido contrario: allí el campo apunta al revés. Si hay dos cables, en cada punto se suman los campos de los dos.' },
+        { estado: { paso: 1 }, texto: 'Con la corriente invertida, el pulgar apunta al otro lado y los dedos se cierran al revés. Si la brújula siguiera en su sitio, el campo apuntaría en sentido contrario.' },
+        { estado: { paso: 2 }, texto: 'Pero la brújula pasó al otro lado del cable. Allí el mismo círculo pasa en sentido contrario: son dos vueltas, y el campo apunta como al principio.' },
+        { estado: { paso: 3 }, texto: 'Su tamaño no cambió: depende de cuánta corriente pasa y de la distancia, no del sentido ni del lado. La distancia va en metros.', ecuacion: [BB, ' = ', frac('μ₀ · I', '2π · d'), ' = ', frac(['4π × ', pot(-7), ' · 4'], '2π · 0,04'), ' = 2 × ', pot(-5), ' T'] },
+        { estado: { paso: 4 }, texto: 'A la mitad de distancia, el doble de campo. Y con el doble de corriente, también el doble.', ecuacion: [BB, ` = ${f(bCable(4, 2), 1)} μT a 2 cm`, SEP, BB, ` = ${f(bCable(4, 4), 1)} μT a 4 cm`] },
+        { estado: { paso: 5 }, texto: 'Pasa en cualquier cable: a un lado y al otro, el campo apunta en sentidos contrarios. Si hay dos cables, en cada punto se suman los campos de los dos.' },
       ],
     },
     regla: {
@@ -1313,8 +1323,8 @@
   // =====================================================================================================================
   // Idea 4: fuerza sobre una carga. El tubo de un televisor antiguo, visto de costado: el haz de electrones (2 × 10⁷ m/s)
   // cruza 3 cm de campo y sigue derecho hasta la pantalla, 7 cm más allá. El arco sale de trayectoria(); la fuerza y su
-  // sentido, de fuerzaCarga(). En el juego el campo solo entra o sale de la pantalla. Se reserva: el campo a lo largo de
-  // la velocidad (Predice; MG2 documentado, Scaife y Heckler 2011; MG-HAY y MG-MANO, hipótesis).
+  // sentido, de fuerzaCarga(). En el juego el campo solo entra o sale de la pantalla. Se reserva: el electrón quieto
+  // dentro del campo (Predice; MG2 documentado, Scaife y Heckler 2011; MG-HAY y MG-MANO, hipótesis).
   // =====================================================================================================================
   const VT = { x0: -10, x1: 10, y0: -7, y1: 7 };
   const QE = M.E_CARGA, ME = M.M_ELECTRON, V_TV = 2e7;
@@ -1344,11 +1354,14 @@
       textos: [...ROT_TUBO, { x: -5.6, y: arriba ? -3.3 : 2.6, t: `campo B⃗: ${sale ? 'sale' : 'entra'}`, color: 'i', peso: 600 }],
       alt: `El tubo de un televisor visto de costado: el haz de electrones sale del cañón, cruza una zona donde el campo ${sale ? 'sale de' : 'entra en'} la pantalla, se tuerce hacia ${h.sentido} y llega a la pantalla.` });
   }
-  const teleParalelo = revela => FIG({ vista: VT, zonas: ZONA_TV('derecha'), contornos: TUBO, rects: CANON,
-    lineas: [{ puntos: revela ? [[-8.1, 0], [6, 0]] : [[-8.1, 0], [-4, 0]], grosor: 1.8 }],
-    flechas: [{ de: [-7.4, 0], ang: 0, largo: 2.2, color: 'o', texto: 'v⃗', dx: -14, dy: -8, ancla: 'middle' }],
-    textos: [...ROT_TUBO, { x: -9.6, y: 6.2, t: 'campo B⃗: hacia la pantalla', color: 'i', peso: 600, ancla: 'start' }, { x: -9.6, y: 5.2, t: 'del televisor', color: 'i', peso: 600, ancla: 'start' }, ...(revela ? [] : [{ x: 2, y: 0, t: '?', peso: 700, tam: 15 }])],
-    alt: revela ? 'El tubo del televisor con el campo a lo largo del haz: el haz sigue derecho hasta el centro de la pantalla.' : 'El tubo del televisor con el campo a lo largo del haz, hacia la pantalla; un signo de pregunta después de la zona del campo.' });
+  // El cañón apagado y un electrón quieto en medio de la zona del campo, que sale de la pantalla (Predice y Mira, 23 dic
+  // 2026). Las dos marcas del centro de la zona no se dibujan: ahí va el electrón. La fuerza sale del motor y es cero.
+  const F_QUIETO = M.fuerzaModulo(-QE, 0, 0.6e-3, 90).F;
+  const teleQuieto = revela => FIG({ vista: VT, zonas: [Object.assign({}, ZONA_TV('sale')[0], { huecos: [[-2.5, 0.6], [-2.5, -0.6]] })], contornos: TUBO, rects: CANON,
+    puntos: [{ x: -2.5, y: 0, r: 6, signo: '−' }],
+    textos: [...ROT_TUBO, { x: -9.6, y: 6.2, t: 'campo B⃗: sale', color: 'i', peso: 600, ancla: 'start' }, { x: -3.2, y: -4.2, t: 'electrón quieto' },
+      revela ? { x: -5.4, y: 2.7, t: `F = ${f(F_QUIETO)} N`, color: 'h', peso: 600 } : { x: 1, y: 0, t: '?', peso: 700, tam: 15 }],
+    alt: revela ? 'El tubo del televisor con el cañón apagado: un electrón quieto en la zona donde el campo sale de la pantalla no recibe fuerza y sigue quieto.' : 'El tubo del televisor con el cañón apagado: un electrón quieto en la zona donde el campo sale de la pantalla, y un signo de pregunta a su lado.' });
   const teleSolo = conZona => FIG({ vista: VT, zonas: conZona ? ZONA_TV('entra') : [], contornos: TUBO.slice(0, 2), rects: CANON,
     lineas: [{ puntos: [[-8.1, 0], [conZona ? -4 : 6, 0]], grosor: 1.8 }],
     textos: [ROT_TUBO[0], ROT_TUBO[1], { x: conZona ? -6.8 : 0, y: conZona ? 1.9 : 1.1, t: 'haz de electrones' }, ...(conZona ? [{ x: -2.5, y: -2.4, t: 'zona del campo', color: 'i', peso: 600 }] : [])],
@@ -1566,31 +1579,36 @@
       lectura: val => [FF, ` = ${sci(fTV(val.B))} N, hacia ${hazTV(val.B, val.s === 1).sentido}: crece con `, BB],
       minimo: 3,
     },
+    // Predice (23 dic 2026, auditoría del laboratorio): antes preguntaba por el campo a lo largo de la velocidad, y dos
+    // mesas lo muestran y lo dicen («La mano derecha en 3D», reto 1; «Imanes, cables y cargas», θ = 0° y reto 4). Ahora
+    // pregunta la misma regla (el campo empuja a una carga solo si se mueve y lo cruza) por el otro caso sin fuerza, que
+    // ninguna mesa ni el juego tienen: en todos, la carga se mueve. Cuenta aparte: F = |q| · v · B · sen θ =
+    // 1,6 × 10⁻¹⁹ · 0 · 6 × 10⁻⁴ · sen θ = 0 N, con cualquier ángulo.
     predice: {
-      pregunta: 'Se giran las bobinas hasta que el campo apunta hacia la pantalla del televisor: la misma dirección en que avanzan los electrones. ¿Qué le pasa al haz en la zona del campo?',
-      datos: ['El campo mide lo mismo que antes', 'Los electrones entran con la misma velocidad'],
+      pregunta: 'Se apaga el cañón. Imagina que un electrón queda quieto en medio de la zona del campo, que sigue encendido y sale hacia ti. ¿Qué le hace el campo magnético a ese electrón?',
+      datos: ['El campo mide 0,6 mT, como cuando el haz llegó a la marca de arriba', 'El electrón no se mueve: su rapidez es cero'],
       opciones: [
-        { id: 'c', texto: 'Sigue derecho: no recibe fuerza magnética', correcta: true },
-        { id: 'campo', texto: 'Cambia su rapidez: el campo lo empuja a lo largo', error: 'MG2',
-          siFuera: 'Es cierto que ahora el campo y la velocidad están en la misma recta. Pero la fuerza magnética nunca va a lo largo del campo: va de costado, y aquí no queda nada que cruzar.' },
-        { id: 'igual', texto: 'Se tuerce hacia arriba o hacia abajo, como antes', error: 'MG-HAY',
-          siFuera: 'Es cierto que el campo sigue ahí y mide lo mismo. Pero no basta con que haya campo: la carga tiene que cruzarlo, y ahora avanza a lo largo de él.' },
-        { id: 'costado', texto: 'Se tuerce hacia ti o hacia el fondo', error: 'MG-MANO',
-          siFuera: 'Es cierto que la fuerza magnética va de costado a la velocidad y al campo. Pero aquí los dos van por la misma recta: no hay un costado que elegir, y la fuerza es cero.' },
+        { id: 'c', texto: 'Nada: sigue quieto, no recibe fuerza magnética', correcta: true },
+        { id: 'campo', texto: 'Lo mueve hacia ti o hacia el fondo, a lo largo del campo', error: 'MG2',
+          siFuera: 'Es cierto que el campo apunta hacia ti. Pero la fuerza magnética nunca va a lo largo del campo: va de costado. Y sobre una carga quieta ni siquiera hay fuerza.' },
+        { id: 'igual', texto: 'Lo empuja hacia arriba, como al haz', error: 'MG-HAY',
+          siFuera: 'Es cierto que el campo sigue ahí y mide lo mismo. Pero no basta con que haya campo: la carga tiene que moverse y cruzarlo, y este electrón está quieto.' },
+        { id: 'costado', texto: 'Lo empuja hacia abajo: es una carga negativa', error: 'MG-MANO',
+          siFuera: 'Es cierto que el signo de la carga voltea el sentido de la fuerza magnética. Pero primero tiene que haber fuerza, y para eso la carga debe moverse: este electrón está quieto.' },
       ],
-      dibujo: teleParalelo(false),
-      revelar: teleParalelo(true),
-      coincide: 'Coincide: si la velocidad va a lo largo del campo, no hay fuerza magnética y el haz sigue derecho.',
+      dibujo: teleQuieto(false),
+      revelar: teleQuieto(true),
+      coincide: 'Coincide: un campo magnético no empuja a una carga quieta. El electrón sigue donde estaba.',
     },
     mira: {
       pieza: 'fis-iman',
-      datos: { pasos: [teleFig(0.6, true).datos, PALMA.datos, teleFig(0.6, true).datos, teleFig(0.6, true).datos, teleParalelo(true).datos] },
+      datos: { pasos: [teleFig(0.6, true).datos, PALMA.datos, teleFig(0.6, true).datos, teleFig(0.6, true).datos, teleQuieto(true).datos] },
       pasos: [
         { estado: { paso: 0 }, texto: 'Cuando el haz cruza el campo de costado, la fuerza no va hacia donde apunta el campo ni hacia adelante: es perpendicular a los dos. Por eso el haz se tuerce.' },
         { estado: { paso: 1 }, texto: 'Mano derecha abierta: el pulgar con la velocidad y los otros dedos con el campo. La palma empuja a una carga positiva. El electrón es negativo: su fuerza va al revés.' },
         { estado: { paso: 2 }, texto: 'El tamaño de la fuerza: la carga sin su signo, por la rapidez, por el campo y por el seno del ángulo θ entre la velocidad y el campo.', ecuacion: [FF, ' = |q| · ', VV, ' · ', BB, ' · sen θ'] },
         { estado: { paso: 3 }, texto: 'De costado, el ángulo es 90° y el seno vale 1: la fuerza es la mayor posible. Con 0,6 mT:', ecuacion: [FF, ' = 1,6 × ', pot(-19), ' · 2 × ', pot(7), ' · 6 × ', pot(-4), ' = 1,92 × ', pot(-15), ' N'] },
-        { estado: { paso: 4 }, texto: 'A lo largo del campo, el ángulo es 0° y el seno vale 0: no hay fuerza y el haz sigue derecho. Tampoco hay fuerza sobre una carga quieta.', ecuacion: [FF, ' = |q| · ', VV, ' · ', BB, ' · sen 0° = 0'] },
+        { estado: { paso: 4 }, texto: 'El electrón quieto tiene rapidez cero: el producto da cero y no hay fuerza. Tampoco la hay si la carga avanza a lo largo del campo: el ángulo es 0° y su seno vale 0.', ecuacion: [FF, ' = |q| · 0 · ', BB, ' · sen θ = 0'] },
       ],
     },
     regla: {
@@ -2088,7 +2106,8 @@
   // Idea 6: fuerza sobre un cable. Un alambre de 20 cm colgado de dos hilos de cobre que le llevan la corriente de una
   // pila, dentro del campo de un imán (0,5 T, entra en la pantalla). Pesa 0,12 N. La fuerza y su sentido salen de
   // fuerzaConductorVector(); los dos cables, de cablesParalelos() y campoHilos(). En el juego hay un solo cable. Se
-  // reserva: dos cables paralelos con corrientes opuestas (Predice; MG4 y MG5 documentados, Singh 2008; MG2).
+  // reserva: un alambre doblado en U, con la corriente de ida y la de vuelta (Predice; MG4 y MG5 documentados, Singh
+  // 2008; MG2).
   // =====================================================================================================================
   const V6 = { x0: -10, x1: 10, y0: -6.2, y1: 7.8 };
   const L_AL = 0.2, B_AL = 0.5, PESO_AL = 0.12;
@@ -2127,6 +2146,22 @@
       alt: o.alt || `Vista desde arriba: dos cables de punta a ${f(d)} cm; en uno la corriente sale y en el otro ${sale2 ? 'también sale' : 'entra'}${o.f1 || o.f2 ? `; las fuerzas los ${F2 === 'derecha' ? 'separan' : 'acercan'}` : ''}.` });
   }
   const PAR_PREDICE = M.cablesParalelos(10, -10, 0.05);
+  // Un alambre flexible doblado en U que cuelga de una pila, sin imán (Predice, 23 dic 2026): la corriente sube por el
+  // lado izquierdo y baja por el derecho. Visto desde arriba es paralelosFig(false): a la izquierda sale, a la derecha
+  // entra. El sentido de las fuerzas sale de cablesParalelos (regla 1).
+  function lazoFig(revela) {
+    const afuera = PAR_PREDICE.tipo !== 'atraccion';
+    return FIG({ vista: V6,
+      contornos: [{ puntos: [[-1.3, 7], [-2.5, 7], [-2.5, -3.4], [2.5, -3.4], [2.5, 7], [1.1, 7]], grosor: 2.4 }],
+      pilas: [{ x: 0, y: 7, mas: 'der' }],                                     // la corriente sale por el «+»
+      flechas: [{ de: [-1.7, -2.4], ang: 90, largo: 1.5, grosor: 2.2 }, { de: [1.7, -0.9], ang: 270, largo: 1.5, grosor: 2.2 },
+        ...(revela ? [{ de: [afuera ? -2.9 : -2.1, 3.2], ang: afuera ? 180 : 0, largo: 1.8, color: 'h', texto: 'F⃗' },
+          { de: [afuera ? 2.9 : 2.1, 3.2], ang: afuera ? 0 : 180, largo: 1.8, color: 'h', texto: 'F⃗' }] : [])],
+      cotas: [{ de: [-2.5, -4.3], a: [2.5, -4.3], texto: 'd = 5 cm', lado: -1 }],
+      textos: [{ x: -3.2, y: -1.6, t: '10 A, sube', peso: 600, ancla: 'end' }, { x: 3.2, y: -1.6, t: '10 A, baja', peso: 600, ancla: 'start' }, { x: 0, y: 5.6, t: 'pila' },
+        ...(revela ? [] : [{ x: 0, y: 2.6, t: '?', peso: 700, tam: 15 }])],
+      alt: `Un alambre doblado en U cuelga de una pila: la corriente de 10 A sube por el lado izquierdo y baja por el derecho; los lados están a 5 cm${revela ? `, y las fuerzas los ${afuera ? 'separan' : 'acercan'}` : ', y un signo de pregunta entre ellos'}.` });
+  }
 
   // Ejemplos de la idea 6. Cuentas rehechas aparte en magnetismo.test.js: 4·0,5·0,3; sen 0°; 10·0,2·0,5·0,8;
   // 0,03·10/(3·0,5); 2e-7·20·20/0,04; 0,9/(0,6·0,5); 8·3/6; (12/4)·0,5·0,2; 0,05·10/(5·1); 2e-7·100/0,1 + 2e-7·100/0,2;
@@ -2312,25 +2347,33 @@
       lectura: val => [FF, ` = ${f(fAlambre(val.I, val.s).modulo, 2)} N hacia ${fAlambre(val.I, val.s).sentido}; el peso, ${f(PESO_AL, 2)} N`],
       minimo: 3,
     },
+    // Predice (23 dic 2026, auditoría del laboratorio): antes preguntaba por dos cables paralelos con corrientes
+    // opuestas, y dos mesas lo muestran y lo dicen («Imanes, cables y cargas», caso «Dos cables, sentidos opuestos» y
+    // reto 6; «Dos cables a tu medida», sentido «Opuesto»). Ahora pregunta la misma regla en un objeto que ninguna mesa
+    // trae: un solo alambre doblado en U, donde el alumno tiene que reconocer que la ida y la vuelta son dos corrientes
+    // opuestas, una al lado de la otra. Mismos errores: MG4, MG5 y MG2. Cuenta aparte: el campo del lado izquierdo
+    // (corriente hacia arriba) entra en el papel donde está el lado derecho; allí la corriente baja, y la fuerza I·L × B
+    // apunta a la derecha: lejos del otro lado. F/L = 2 × 10⁻⁷ · 10 · 10 / 0,05 = 4 × 10⁻⁴ N/m.
     predice: {
-      pregunta: 'Dos cables rectos y largos cuelgan paralelos, uno junto al otro. Llevan corrientes iguales, en sentidos opuestos. ¿Qué hacen los cables?',
-      datos: ['Cada cable lleva 10 A', 'Están separados 5 cm'],
+      pregunta: 'Lejos de todo imán, un alambre largo y flexible cuelga doblado en U. Una pila le da corriente: sube por un lado y baja por el otro. ¿Qué hacen los dos lados de la U?',
+      datos: ['Por los dos lados pasa la misma corriente: 10 A', 'Los lados están separados 5 cm'],
       opciones: [
-        { id: 'c', texto: 'Se alejan uno del otro', correcta: true },
+        { id: 'c', texto: 'Se alejan uno del otro: la U se abre', correcta: true },
         { id: 'opuestos', texto: 'Se acercan: lo opuesto se atrae', error: 'MG4',
-          siFuera: 'Es cierto que dos cargas opuestas se atraen, y dos polos distintos también. Pero las corrientes no son cargas ni polos: hay que mirar el campo de un cable y la fuerza sobre el otro.' },
-        { id: 'cancelan', texto: 'Nada: corrientes iguales y opuestas se cancelan', error: 'MG5',
-          siFuera: 'Es cierto que las corrientes son iguales y opuestas. Pero cada cable está en un lugar distinto: el campo de uno no se anula donde está el otro, y lo empuja.' },
+          siFuera: 'Es cierto que dos cargas opuestas se atraen, y dos polos distintos también. Pero las corrientes no son cargas ni polos: hay que mirar el campo de un lado y la fuerza sobre el otro.' },
+        { id: 'cancelan', texto: 'Nada: la corriente de ida y la de vuelta se cancelan', error: 'MG5',
+          siFuera: 'Es cierto que por los dos lados pasa la misma corriente, en sentidos opuestos. Pero cada lado está en un lugar distinto: el campo de uno no se anula donde está el otro, y lo empuja.' },
         { id: 'largo', texto: 'Se deslizan a lo largo, sin acercarse ni alejarse', error: 'MG2',
-          siFuera: 'Es cierto que la corriente corre a lo largo de cada cable. Pero la fuerza magnética es perpendicular a la corriente: empuja al cable de costado, no a lo largo.' },
+          siFuera: 'Es cierto que la corriente corre a lo largo de cada lado. Pero la fuerza magnética es perpendicular a la corriente: empuja al alambre de costado, no a lo largo.' },
       ],
-      dibujo: paralelosFig(false, { pregunta: true, t1: '10 A, sale', t2: '10 A, entra' }),
-      revelar: paralelosFig(false, { f1: true, f2: true, t1: '10 A, sale', t2: '10 A, entra' }),
-      coincide: 'Coincide: con corrientes opuestas, cada cable empuja al otro hacia afuera y se alejan.',
+      dibujo: lazoFig(false),
+      revelar: lazoFig(true),
+      coincide: 'Coincide: la ida y la vuelta son corrientes opuestas. Cada lado empuja al otro hacia afuera y la U se abre.',
     },
     mira: {
       pieza: 'fis-iman',
       datos: { pasos: [
+        paralelosFig(false, { t1: '10 A, sale', t2: '10 A, entra' }).datos,
         paralelosFig(false, { campo: true }).datos,
         paralelosFig(false, { campo: true, f2: true }).datos,
         paralelosFig(false, { f1: true, f2: true }).datos,
@@ -2338,11 +2381,12 @@
         paralelosFig(true, { f1: true, f2: true }).datos,
       ] },
       pasos: [
-        { estado: { paso: 0 }, texto: 'El cable 1 crea un campo que le da vueltas. Con la mano derecha: donde está el cable 2, ese campo apunta hacia el borde de arriba de la pantalla.' },
-        { estado: { paso: 1 }, texto: 'El cable 2 está dentro de ese campo. Palma derecha: pulgar hacia adentro, con su corriente; dedos hacia el borde de arriba, con el campo. La palma empuja hacia la derecha: lejos del cable 1.' },
-        { estado: { paso: 2 }, texto: 'Al cambiar los papeles pasa lo mismo: el campo del cable 2 empuja al cable 1 hacia la izquierda. Las dos fuerzas miden igual y son contrarias.' },
-        { estado: { paso: 3 }, texto: 'La fuerza sobre cada metro de cable crece con las dos corrientes y baja con la separación.', ecuacion: [frac(FF, 'L'), ' = ', frac(['4π × ', pot(-7), ' · 10 · 10'], '2π · 0,05'), ' = 4 × ', pot(-4), ' N/m'] },
-        { estado: { paso: 4 }, texto: 'Si las dos corrientes van en el mismo sentido, la fuerza sobre cada cable apunta hacia el otro: se atraen.' },
+        { estado: { paso: 0 }, texto: 'Mira la U desde arriba: cada lado es un cable de punta. Son dos cables paralelos con corrientes opuestas: a la izquierda la corriente sale hacia ti y a la derecha entra.' },
+        { estado: { paso: 1 }, texto: 'El cable 1 crea un campo que le da vueltas. Con la mano derecha: donde está el cable 2, ese campo apunta hacia el borde de arriba de la pantalla.' },
+        { estado: { paso: 2 }, texto: 'El cable 2 está dentro de ese campo. Palma derecha: pulgar hacia adentro, con su corriente; dedos hacia el borde de arriba, con el campo. La palma empuja hacia la derecha: lejos del cable 1.' },
+        { estado: { paso: 3 }, texto: 'Al cambiar los papeles pasa lo mismo: el campo del cable 2 empuja al cable 1 hacia la izquierda. Las dos fuerzas miden igual y son contrarias.' },
+        { estado: { paso: 4 }, texto: 'La fuerza sobre cada metro de cable crece con las dos corrientes y baja con la separación.', ecuacion: [frac(FF, 'L'), ' = ', frac(['4π × ', pot(-7), ' · 10 · 10'], '2π · 0,05'), ' = 4 × ', pot(-4), ' N/m'] },
+        { estado: { paso: 5 }, texto: 'Si las dos corrientes van en el mismo sentido, la fuerza sobre cada cable apunta hacia el otro: se atraen.' },
       ],
     },
     regla: {
@@ -2575,8 +2619,8 @@
 
   // ---------- Glosario de la unidad (de 2 a 4 términos por idea; cada uno en la primera idea que lo usa) ----------
   // Ningún `simple` ni ejemplo dice lo que responde una Predice (los dos polos de cada pedazo, el campo que se invierte con
-  // la corriente, el campo que se duplica al apretar las vueltas, la fuerza nula a lo largo del campo, el doble de radio con
-  // el mismo período, los cables opuestos que se alejan).
+  // la corriente y con el lado del cable, el campo que se duplica al apretar las vueltas, la fuerza nula sobre una carga
+  // quieta, el doble de radio con el mismo período, los lados de la U que se alejan).
   const GLOSARIO = [
     { termino: 'polo magnético', formas: ['polo magnético', 'polos magnéticos', 'polo norte', 'polo sur', 'polos'],
       def: 'Cada una de las dos zonas de un imán donde su efecto es más intenso. Se llaman norte y sur.',
@@ -2625,8 +2669,9 @@
       ejemplos: ['300 vueltas en 15 cm: 2000 vueltas por metro.', '100 vueltas en 1 m: 100 vueltas por metro.', '50 vueltas en 5 cm: 1000 vueltas por metro.'],
       ver: ['solenoide'] },
     { termino: 'fuerza magnética', simbolo: 'F', medida: 'N', formas: ['fuerza magnética', 'fuerzas magnéticas'],
-      def: 'Fuerza de un campo magnético sobre una carga que se mueve o un cable con corriente. Es perpendicular al campo.',
-      simple: 'El empujón de costado que un campo da a una carga en movimiento.',
+      // 23 dic 2026: ni la definición ni `simple` dicen que la carga tiene que moverse; eso pregunta la Predice de la idea 4.
+      def: 'Fuerza que un campo magnético puede hacer sobre una carga o sobre un cable con corriente. Es perpendicular al campo.',
+      simple: 'El empujón de costado que un campo magnético puede dar a una carga.',
       ejemplos: ['La que tuerce el haz de un televisor antiguo.', 'La que mueve la bobina de un parlante.', 'La que desvía los rayos cósmicos que llegan a la Tierra.'],
       ver: ['regla de la palma'] },
     { termino: 'haz de electrones', formas: ['haz de electrones', 'haz'],
