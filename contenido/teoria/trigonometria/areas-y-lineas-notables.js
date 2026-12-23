@@ -1257,7 +1257,7 @@
     { nivel: 3, titulo: 'La mediana del 7, 8, 13', enunciado: ['En el triángulo ABC, AB = 7 cm, BC = 8 cm y AC = 13 cm. ¿Cuánto mide la mediana AM?'],
       alternativas: ['√37 cm', '√65 cm', '√79 cm', '√93 cm', '4 cm'], datos: [DN.cosenos, 'cos 60° = 1/2; cos 120° = −1/2', 'La mediana AM va de A al punto medio M de BC'],
       solucion: [{ texto: 'Primero el ángulo B, que está entre AB y BC, con la ley de cosenos:', ecuacion: ['169 = 49 + 64 − 2 · 7 · 8 · cos ', AN.B, SEP, '112 cos ', AN.B, ' = 113 − 169 = −56'] },
-        { texto: 'Entonces cos B = −56/112 = −1/2 y B = 120°. M es el punto medio de BC, así que BM = 4. En el triángulo ABM:', ecuacion: [{ sup: ['AM', '2'] }, ' = 49 + 16 − 2 · 7 · 4 · (−', MEDIO, ') = 65 + 28 = 93'] },
+        { texto: 'Entonces cos B = −56/112 = −1/2 y B = 120°. M es el punto medio de BC, así que BM = 4. En el triángulo ABM:', ecuacion: [{ sup: ['AM', '2'] }, ' = 49 + 16 − 2 · 7 · 4 · (−', MEDIO, ')', SEP, { sup: ['AM', '2'] }, ' = 65 + 28 = 93'] },
         { texto: 'AM = √93 cm. √37 cm resta el término en vez de sumarlo; √65 cm usa Pitágoras sin el ángulo; √79 cm olvida el 2; 4 cm es BM, no la mediana.' }],
       respuesta: [dO('AM = √93 cm')] },
     { nivel: 3, titulo: 'Un cateto desde la bisectriz', enunciado: ['En un triángulo rectángulo en A, el cateto AC mide 12 y la bisectriz del ángulo recto mide 4√2. ¿Cuánto mide el cateto AB?'],
