@@ -388,7 +388,12 @@ test('textos del lector: sin la letra «s» suelta, la esfera dice «tarro», el
   for (const i of def.ideas) for (const e of i.ejemplos) assert.ok(!/· s =|"s = | s = /.test(sinDuros(JSON.stringify(e.solucion))), `${i.id}: ${e.titulo}`);
   assert.ok(!/cilindro − cono/.test(JSON.stringify(idea('esfera').mira.datos.rotulos)));
   assert.ok(!/Con base por altura, ese tambor encierra unos 218/.test(plano(idea('cilindro').mundo.parrafos)));
-  assert.ok(/forma de D/.test(plano(idea('pappus').mundo.parrafos)));
+  // Segunda auditoría (23 dic): solo quedan las cifras leídas en una fuente abierta (6,2 m, 2 m y unos 840 m³); la «D»,
+  // el tambor de 218 L, los 1737 km y el «hacia el año 300» de Pappus salieron o se corrigieron.
+  assert.ok(/más grande que ese círculo/.test(plano(idea('pappus').mundo.parrafos)));
+  const mundos = def.ideas.map(i => plano(i.mundo.parrafos) + plano(i.mundo.pregunta.porque) + i.mundo.fuente).join(' ');
+  assert.doesNotMatch(mundos, /Wikipedia|NASA|218|1737|830|forma de D|cien millones/);
+  assert.match(plano(def.glosario.find(g => g.termino === 'teorema de Pappus-Guldin').ejemplos), /hacia el año 340/);
   const bol = idea('esfera').ejemplos.find(e => e.titulo === 'Un cono en el bol');
   assert.ok(/mitad de su cilindro/.test(JSON.stringify(bol.solucion)) && 144 - 108 === 36);
   assert.ok(/g₁/.test(idea('cilindro').regla.dibujo.datos.alt));

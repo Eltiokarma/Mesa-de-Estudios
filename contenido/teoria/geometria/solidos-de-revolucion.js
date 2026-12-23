@@ -445,15 +445,15 @@
     };
   }
 
-  // En el mundo (idea 1). Wikipedia, «Drum (container)», que cita ISO 15750: el cilindro de 200 L mide por fuera 584 mm
-  // de diámetro en los aros y 876 mm de alto; esas medidas dan unos 218,7 L, y por eso se llena a unos 200 L (cotejado
-  // con el buscador el 23 dic 2026; el auditor lo volvió a cotejar el 23 dic: 584 mm, 597 mm en los rebordes, 876 mm y
-  // 218,7 L). Con 58 cm y 88 cm por fuera, base por altura da unos 232 L: el texto ya no dice que esa cuenta dé 218 L.
+  // En el mundo (idea 1). Fuente leída en la segunda auditoría (23 dic 2026): IS 1783 (Part 1): 2014, «Drums, Large,
+  // Fixed Ends: Grade A Drums», Bureau of Indian Standards (archive.org/details/gov.in.is.1783.1.2014), hecha con ayuda
+  // de la ISO 15750: tambores de acero de 200 L nominales, diámetro interior 571,5 mm, exterior 585 mm como máximo,
+  // altura total 878 mm, capacidad bruta mínima 210 L. Antes citaba Wikipedia (218 L), que no se pudo abrir.
   const MUNDO_CIL = {
     hecho: 'El cilindro de 200 litros no se llena hasta arriba',
     parrafos: [
-      'En muchas casas del Perú el agua se guarda en cilindros de 200 litros. Por fuera miden unos 58 cm de ancho y 88 cm de alto; la norma ISO 15750 fija lo mínimo que les debe caber.',
-      'Llenos hasta el borde, les caben unos 218 litros, pero se venden como de 200 litros. La diferencia es el aire que se deja arriba, para que el agua no rebalse al moverlo. Con las medidas de afuera, base por altura da algo más: las paredes y los aros también ocupan lugar.',
+      'En muchas casas del Perú el agua se guarda en cilindros de 200 litros. Son tambores de acero que se fabrican según normas: una de ellas pide unos 58 cm de ancho y 88 cm de alto por fuera.',
+      'Esa misma norma exige que, llenos hasta el borde, les quepan por lo menos 210 litros. Por eso un cilindro «de 200 litros» con sus 200 litros no queda lleno: arriba sobra un espacio de unos 10 litros o más.',
     ],
     figura: fig(cilFig(29, 88, 'Un cilindro para guardar agua, de unos 58 cm de ancho y 88 cm de alto.', { tapa: true, h: '88 cm' })),
     pregunta: {
@@ -466,7 +466,7 @@
       ],
       porque: 'La base mide 3,14 · 25² ≈ 1962,5 cm². Los 100 000 cm³ de agua, repartidos en esa base, suben unos 51 cm.',
     },
-    fuente: 'Wikipedia, «Drum (container)», con las medidas de la norma ISO 15750 para tambores de 200 litros.',
+    fuente: 'Bureau of Indian Standards, IS 1783 (Part 1): 2014, tambores de acero de 200 litros (en archive.org).',
   };
 
   const cilIdea = {
@@ -859,8 +859,9 @@
     };
   }
 
-  // En el mundo (idea 2). Wikipedia, «Angle of repose»: la arena seca tiene un ángulo de reposo de unos 34°; Engineering
-  // ToolBox da 35° (cotejado con el buscador el 23 dic 2026). tan 34° ≈ 0,67: la altura del montón es unos 2/3 de su radio.
+  // En el mundo (idea 2). Fuente leída en la segunda auditoría (23 dic 2026): R. A. Bagnold, «The Physics of Blown Sand
+  // and Desert Dunes» (Methuen, 1941; archive.org/details/in.ernet.dli.2015.220669): «the limiting angle of repose
+  // (about 34°)», «the maximum angle of repose of 34°». tan 34° ≈ 0,67: la altura del montón es unos 2/3 de su radio.
   const MUNDO_CONO = {
     hecho: 'La arena seca siempre se apila con la misma inclinación',
     parrafos: [
@@ -878,7 +879,7 @@
       ],
       porque: 'V = π · 3² · 2 ÷ 3 = 6π ≈ 18,8 m³: unos 19 m³.',
     },
-    fuente: 'Wikipedia, «Angle of repose»; Engineering ToolBox, «Angle of repose» (arena seca, unos 34° a 35°).',
+    fuente: 'R. A. Bagnold, «The Physics of Blown Sand and Desert Dunes», 1941: ángulo de reposo de la arena, unos 34°.',
   };
 
   const conoIdea = {
@@ -1230,7 +1231,9 @@
   }
 
   // En el mundo (idea 3). Snyder, «Map Projections: A Working Manual», USGS Professional Paper 1395 (1987): el cono y
-  // el cilindro se desarrollan en el plano sin estirarse; la esfera no (cotejado con el buscador el 23 dic 2026).
+  // el cilindro se desarrollan en el plano sin estirarse; la esfera no. Leído en la segunda auditoría (23 dic 2026) en
+  // archive.org/details/Snyder1987MapProjectionsAWorkingManual: «three types of developable surfaces… the cylinder, the
+  // cone, and the plane»; «If the cone is cut along one meridian and unrolled, a conic projection results».
   const MUNDO_DES = {
     hecho: 'Los mapas se dibujan sobre conos y cilindros',
     parrafos: [
@@ -1604,7 +1607,7 @@
       ],
       porque: 'El casquete al norte de 30° N tiene altura R − R/2 = R/2. Su área es 2πR · R/2 = πR², un cuarto de 4πR².',
     },
-    fuente: 'Arquímedes, Sobre la esfera y el cilindro; J. P. Snyder, «Map Projections: A Working Manual», USGS, 1987 (proyección de Lambert).',
+    fuente: 'O’Connor y Robertson, «Archimedes», MacTutor: «Sobre la esfera y el cilindro», área de un segmento de esfera.',
   };
 
   const zonaIdea = {
@@ -1946,28 +1949,29 @@
     };
   }
 
-  // En el mundo (idea 5). NASA, Moon Fact Sheet (radio medio 1737,4 km; volumen 2,1968 · 10¹⁰ km³) y Earth Fact Sheet
-  // (radio medio 6371 km); Chandra/NASA, «caben unas 50 lunas en la Tierra» (cotejado con el buscador el 23 dic 2026).
+  // En el mundo (idea 5). Fuente leída en la segunda auditoría (23 dic 2026): Snyder, «Map Projections: A Working
+  // Manual» (USGS, 1987; archive.org): tabla 2, radio de la Luna 1738,0 km; radio de la esfera de igual volumen que la
+  // Tierra, 6 371 221 m. (6371 ÷ 1738)³ ≈ 49,3: «unas 50 lunas» sale de la cuenta. Antes citaba hojas de la NASA (1737 km).
   const MUNDO_ESF = {
     hecho: 'En la Tierra cabrían unas 50 lunas',
     parrafos: [
-      'La Luna tiene unos 1737 km de radio y la Tierra, unos 6371 km. El radio de la Tierra es algo menos de cuatro veces el de la Luna.',
+      'La Luna tiene unos 1738 km de radio y la Tierra, unos 6371 km. El radio de la Tierra es algo menos de cuatro veces el de la Luna.',
       'Sin embargo, si la Tierra fuera hueca, adentro cabrían unas 50 lunas. El volumen crece con el cubo del radio, y eso multiplica cualquier diferencia de tamaño.',
     ],
     figura: fig({ alt: 'La Tierra y la Luna dibujadas a escala: la Luna tiene un poco más de un cuarto del radio de la Tierra.', vista: { x: [-2.6, 2.6], y: [-2.0, 1.7] },
-      puntos: [pt('T', [-0.6, 0]), pt('L', [1.75, 0])], circulos: [{ centro: 'T', r: 1.5 }, { centro: 'L', r: 1.5 * 1737 / 6371 }],
+      puntos: [pt('T', [-0.6, 0]), pt('L', [1.75, 0])], circulos: [{ centro: 'T', r: 1.5 }, { centro: 'L', r: 1.5 * 1738 / 6371 }],
       rotulos: [{ x: -0.6, y: -1.85, texto: 'Tierra' }, { x: 1.75, y: -0.7, texto: 'Luna' }] }),
     pregunta: {
-      texto: 'Con un radio de unos 1737 km, ¿cuál es el volumen de la Luna, más o menos?',
+      texto: 'Con un radio de unos 1738 km, ¿cuál es el volumen de la Luna, más o menos?',
       opciones: [
         { id: 'c', texto: 'Unos 22 000 millones de km³', correcta: true },
         { id: 'sin3', texto: 'Unos 66 000 millones de km³', error: 'GE-REV5', siFuera: 'Usaste 4πR³ sin dividir entre 3: sale el triple.' },
         { id: 'area', texto: 'Unos 38 millones de km³', error: 'GE14', siFuera: 'Calculaste 4πR², la superficie de la Luna en km²: es un área, no un volumen.' },
         { id: 'cono', texto: 'Unos 5500 millones de km³', error: 'GE20', siFuera: 'Tomaste un tercio de πR³, como en un cono. La esfera es cuatro tercios.' },
       ],
-      porque: 'V = 4/3 · π · 1737³ ≈ 2,2 · 10¹⁰ km³: unos 22 000 millones de km³. La NASA da 21 968 millones.',
+      porque: 'V = 4/3 · π · 1738³ ≈ 2,2 · 10¹⁰ km³: unos 22 000 millones de km³.',
     },
-    fuente: 'NASA, «Moon Fact Sheet» y «Earth Fact Sheet»; Chandra X-ray Observatory (NASA), «How many Moons fit in the Earth?».',
+    fuente: 'J. P. Snyder, «Map Projections: A Working Manual», USGS, 1987: radios de la Luna y de la Tierra.',
   };
 
   const esfIdea = {
@@ -2294,14 +2298,18 @@
     };
   }
 
-  // En el mundo (idea 6). ITER, «Facts & Figures» (iter.org): volumen del plasma 830 m³, radio mayor 6,2 m, radio
-  // menor 2,0 m (cotejado con el buscador el 23 dic 2026). Con un corte circular de 2 m a 6,2 m del eje, Pappus da
-  // 4π · 2π · 6,2 ≈ 489,5 m³; el corte real es una «D» más alta que ancha, y por eso el volumen es mayor.
+  // En el mundo (idea 6). Fuentes leídas en la segunda auditoría (23 dic 2026): P. Rodrigues y otros, «Sensitivity of
+  // alpha-particle-driven Alfvén eigenmodes to q-profile variation in ITER scenarios», arXiv:1601.01485 («the minor radius
+  // a = 2 m… the tokamak's geometric axis Rvac = 6.2 m»); J. E. Vitela, «Stabilization of burn conditions in an ITER FEAT
+  // like tokamak…», arXiv:physics/0410118 («The plasma core volume is assumed 837 m³»); bobinas que encierran el plasma:
+  // arXiv:1506.00659. Con un corte circular de 2 m a 6,2 m del eje, Pappus da 4π · 2π · 6,2 ≈ 489,5 m³: el corte real es
+  // más grande que ese círculo (se deduce de las dos cifras). La forma de D, la temperatura y el lugar no se pudieron
+  // cotejar en una fuente abierta y salieron del texto.
   const MUNDO_PAPP = {
     hecho: 'El plasma del reactor ITER tiene forma de rosquilla',
     parrafos: [
-      'En el sur de Francia se construye ITER, un reactor experimental de fusión. Su plasma, un gas a más de cien millones de grados, se mantiene encerrado con imanes en forma de rosquilla.',
-      'La rosquilla tiene 6,2 m de radio mayor, del eje al centro del corte, y su corte mide 2 m de radio menor. Según ITER, el plasma ocupa unos 830 m³: más que con un corte redondo de 2 m de radio, porque su corte es más alto que ancho, con forma de D.',
+      'En el reactor experimental de fusión ITER, el plasma es un gas muy caliente que se mantiene encerrado dentro de grandes bobinas. Ese plasma forma un anillo que tiene la forma de una rosquilla.',
+      'La rosquilla tiene 6,2 m de radio mayor, del eje al centro del corte, y 2 m de radio menor. Los estudios del reactor le calculan a su plasma unos 840 m³: más de lo que da un corte redondo de 2 m de radio, así que su corte real es más grande que ese círculo.',
     ],
     figura: fig(pappusCorte({ circ: 2 }, 6.2, 'Corte de una rosquilla con un círculo de 2 m de radio cuyo centro está a 6,2 m del eje.', { d: '6,2 m', medidas: ['2 m'] })),
     pregunta: {
@@ -2312,10 +2320,9 @@
         { id: 'sinpi', texto: 'Unos 156 m³', error: 'GE-REV3', siFuera: 'El área, 4π ≈ 12,6 m², está bien, pero falta el π del camino: 2π · 6,2 ≈ 39 m.' },
         { id: 'diam', texto: 'Unos 1960 m³', error: 'G-RAD', siFuera: 'Tomaste 4 m, el ancho del corte, como su radio: el área sale cuatro veces mayor.' },
       ],
-      porque: 'V = π · 2² · 2π · 6,2 ≈ 490 m³. El plasma real tiene 830 m³ porque su corte no es un círculo: es más alto que ancho, como una D.',
+      porque: 'V = π · 2² · 2π · 6,2 ≈ 490 m³. Al plasma real se le calculan unos 840 m³: su corte es más grande que un círculo de 2 m de radio.',
     },
-    // El corte en D, 1,7 a 1,85 veces más alto que ancho: ITER Newsletter 9-10 (OIEA); Wikipedia, «Plasma shaping» (cotejado el 23 dic).
-    fuente: 'ITER, «Facts & Figures»: radios de 6,2 m y 2,0 m, plasma de 830 m³; ITER Newsletter 9-10 (OIEA): corte en forma de D.',
+    fuente: 'P. Rodrigues y otros, arXiv:1601.01485 (radios de 6,2 m y 2 m); J. E. Vitela, arXiv:physics/0410118 (volumen).',
   };
 
   const pappIdea = {
@@ -2475,7 +2482,7 @@
     { termino: 'teorema de Pappus-Guldin', formas: ['teorema de Pappus-Guldin', 'Pappus-Guldin', 'Pappus'],
       def: 'Una región que gira sobre un eje que no la cruza engendra su área por el camino de su centroide.',
       simple: 'Volumen = área × camino del centro de la figura.',
-      ejemplos: ['Un cuadrado de área 4 con su centro a 3 del eje engendra 4 · 2π · 3 = 24π.', 'Si la región cruza el eje, el teorema no vale.', 'Pappus lo escribió en Alejandría hacia el año 300.'] },
+      ejemplos: ['Un cuadrado de área 4 con su centro a 3 del eje engendra 4 · 2π · 3 = 24π.', 'Si la región cruza el eje, el teorema no vale.', 'Pappus lo escribió en Alejandría hacia el año 340.'] },
     { termino: 'toro', formas: ['toro', 'toros'],
       def: 'Sólido con forma de rosquilla: lo engendra un círculo que gira alrededor de un eje que no lo corta.',
       simple: 'La forma de una rosquilla o un flotador.',
@@ -2764,7 +2771,7 @@
     requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/solidos3d.js', '/nucleo/kit/piezas/geo-revolucion-3d.js', '/nucleo/torno3d.js', '/nucleo/kit/piezas/geo-torno-3d.js'],
     // La historia no dice qué parte del cilindro ocupa la esfera: eso lo descubre el «Mira» de la idea 5, después de su Predice.
     historia: {
-      texto: 'Arquímedes demostró muchas cosas, pero una le gustó más que todas: la relación entre una esfera y el cilindro que la envuelve justo. Pidió que la grabaran en su tumba. Más de un siglo después, Cicerón la buscó en Siracusa y la halló entre la maleza: la reconoció por esa figura.',
+      texto: 'Arquímedes demostró muchas cosas, pero una le gustó más que todas: la relación entre una esfera y el cilindro que la envuelve justo. Pidió que la grabaran en su tumba. Más de un siglo después, Cicerón la buscó en Sicilia y la halló entre la maleza: la reconoció por esa figura.',
       pregunta: '¿Qué tendrá de especial una esfera dentro de su cilindro?',
       fuente: { titulo: 'J. J. O’Connor y E. F. Robertson, «Archimedes», MacTutor', url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Archimedes/' },
     },
