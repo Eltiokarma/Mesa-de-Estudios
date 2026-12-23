@@ -171,3 +171,5 @@ de la segunda auditoría, tomadas antes de las correcciones de esa ronda. Compro
 | Tarjeta 12 | Resuelto en tres pasos (113 − 169 = −56 a la vista); enunciado, alternativas y respuesta con cm |
 | «Datos» con la tabla entera de senos en «Así se resuelve» y «Ahora tú» (ideas 1, 4 y 5) | **Queda.** Es la tabla que da el examen y elegir el valor es parte del ejercicio; cambiarla toca los constructores copiados en la práctica y sus 3000 casos. Decidido por la sesión, Gerson revisa |
 | Tarjeta 14 (rectángulo inclinado), tarjetas sin dibujo (05, 06, 07, 12, 15), rótulos apretados (Predice 3, Mira 4 y 5, regla 1), «I» que parece un palito, las dos «A» de la idea 1 | **Queda**: menores de dibujo |
+
+Tarjeta 11, ronda 3 (23 dic): la sesión coordinadora vio el dibujo nuevo y «120°» caía sobre la ceviana y «D» flotaba sobre AC. Corregido: arco chico en B con «120°» dentro del ángulo, sin que lo toque ninguna línea, y «D» debajo de su punto. Prueba nueva para todas las figuras de los ejemplos de cevianas (1, 3 y 8, vistas en captura).
