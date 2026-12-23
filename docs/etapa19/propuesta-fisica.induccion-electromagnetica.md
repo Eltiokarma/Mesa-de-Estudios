@@ -132,6 +132,9 @@ reserva para la prueba del curso (`iem-01`, `iem-02`), con su verificación en `
 | 5 | El Perú usa alterna de 60 Hz y Bolivia, de 50 Hz | World Standards; V. Smil, IEEE Spectrum (2021) (cotejado el 23 dic, cierre) |
 | 6 | La línea Azángaro–Juliaca–Puno lleva la energía a 220 kV por 115 km | Red Eléctrica, nota de prensa de junio de 2018 |
 
+> **Segunda auditoría (23 dic):** esta tabla quedó como registro. Los hechos y las fuentes que hoy trae la unidad están en
+> `rutinas/auditoria/fisica.induccion-electromagnetica.md`, fila S4: solo lo leído en arXiv y archive.org.
+
 ## 8. Orden con otras unidades
 
 Viene después de Campo y fuerza magnética (B, mano derecha, F = B I L, el solenoide). La sigue Ondas electromagnéticas

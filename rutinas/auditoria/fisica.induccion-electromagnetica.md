@@ -127,3 +127,31 @@ comprobado en una copia), `nucleo/kit/piezas/fis-espira.test.js` (8; las dos nue
 - `plantillas/fis-induccion/generador.js` y `papel.json`: los enunciados del transformador nombran el primario.
 - Pruebas corridas: la de la unidad (22/22), `contenido/teoria/teoria.test.js` (164/164), `plantillas/fis-induccion/`,
   `ejes`, `fis-espira` y `fis-iman` (39/39). Validador simulado con `calidad: 2`: 0 problemas.
+
+## Segunda auditoría (23 dic, auditor independiente)
+
+Encargo de la Etapa 19 (segunda auditoría). Árbol propio, servidor propio (puerto 4303). Cada cambio, con su commit y su
+prueba.
+
+**Cuentas rehechas aparte** (scripts del auditor, fuera del repo): los 90 ejemplos con sus 18 juegos de alternativas
+(todas cuadran), 3 semillas de «Así se resuelve» y «Ahora tú» por idea, los 18 casos de `plantillas/fis-induccion/casos.json`
+y 216 problemas del generador (12 semillas por tipo) con un oráculo propio: 0 discrepancias. Las medidas de la mesa 3D
+(generador, varilla, espira que cruza, transformador) se rehicieron a mano con las constantes de `nucleo/induccion3d.js`.
+Signos de Lenz y de la barra (v × B hacia arriba con B que entra; F contra v): bien.
+
+| # | Qué | Cómo quedó |
+|---|---|---|
+| S1 | Regla 4: las mesas 3D y la mesa de los rieles pintaban Φ verde, ε carmín y v naranja (el color de ε en la teoría). | Φ violeta, ε naranja, v en tinta en `induccion3d.js`, `fis-induccion-3d.js`, la función `espira` de `fisica3d.js` (solo colores; las tres las usa solo esta unidad) y en las lecturas. La «sombra verde» de las consignas es ahora violeta. Prueba nueva. |
+| S2 | Barra: la regla horizontal está en metros y la separación de los rieles no sigue esa escala (0,5 m serían 12 px). | Se rotula: «Lee» y la leyenda del juego lo dicen. La mesa «Rieles con todo suelto», con la barra fija, ya no dibuja la regla (`barra.regla: false`). |
+| S3 | Regla 3: el reto 4 de «La espira y su sombra» (la mitad del flujo de frente, 60°) y el reto 3 de «La espira que gira» (0,15 Wb, solo a 60°) repetían el par de la Predice de Flujo. | Reto de voltear la espira (180°) y reto de 45° con el campo al máximo. Prueba nueva. |
+| S4 | Regla 5: cifras de «En el mundo» sin fuente que se pudiera abrir desde los hosts permitidos. | Se quitaron Qi2 (2023), los 603 km/h, 2015 y 150 km/h del SCMaglev, los 3500 V del TSS-1R, Perú 60 Hz y Bolivia 50 Hz, y la línea Azángaro–Juliaca–Puno (2018, 115 km). Lo que queda se leyó en: arXiv:1410.8635 (Qi y la alineación), arXiv:2509.07129 (pastilla y nailon), CRS IF11834 en archive.org (maglev, suspensión electrodinámica), NASA NTRS 20000025437 en archive.org (TSS-1R, STS-75, 19 695 m), arXiv:2312.10575 (7800 m/s, 0,32 gauss), arXiv:1810.06876 (redes de 50 o 60 Hz), arXiv:1806.01613 (líneas de 220 kV o más) y el artículo de Faraday leído el 24 nov 1831 (archive.org, jstor-107956, §10 y §27) para la historia. |
+| S5 | Barra · Ahora tú: «La fuerza sola es 0,04 W». | «Sin la rapidez sale 0,04 W». |
+| S6 | Barra · Juega: la «v» quedaba bajo el círculo del arrastre. | La «v» va en la cola de la flecha. Prueba. |
+| S7 | Mesa 3D: el reto de la varilla escribía «B·L·v» y «la secundaria». | «B·ℓ·v» y «el secundario», como la teoría. |
+
+**Queda para Gerson.** (1) «En el mundo» perdió sus dos datos locales (la línea de Puno y Perú 60 Hz frente a Bolivia
+50 Hz): vuelven si alguien abre y guarda la fuente (nota de prensa de Red Eléctrica; tabla de frecuencias por país). (2) En
+el maglev, que las bobinas que levantan no reciben corriente y que el tren va sobre ruedas cuando va lento es la
+descripción de la suspensión electrodinámica; el informe leído nombra la técnica, no ese detalle. (3) La barra sigue sin
+escala vertical (rotulado, no redibujado). (4) Niveles 3 de un paso (m7 de arriba). (5) `Kit.formatear` escribe «2 200 V»
+y el texto a mano «2200 V»: es del kit, no de la unidad.
