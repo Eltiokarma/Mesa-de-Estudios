@@ -7,6 +7,7 @@
     "quimica.ambiente-y-quimica-aplicada"
   ],
   "estado": "borrador",
+  "rehacer": ["quimica.ambiente-y-quimica-aplicada"],
   "version": "0.1.0",
   "escena": "index.html",
   "motor": "motor.js",

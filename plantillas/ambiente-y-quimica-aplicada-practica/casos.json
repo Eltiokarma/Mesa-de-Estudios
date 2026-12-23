@@ -1,0 +1,485 @@
+{
+  "nota": "Respuestas escritas a mano leyendo cada enunciado, sin usar el motor.",
+  "casos": [
+    {
+      "id": "aire-cadena-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "cadenas-del-aire",
+        "tipo": "aire-cadena"
+      },
+      "problema": "Los CFC de una refrigeradora antigua suben hasta la estratosfera. ¿A qué problema del aire lleva sobre todo?",
+      "esperado": {
+        "respuesta": "Pérdida de ozono arriba"
+      }
+    },
+    {
+      "id": "aire-cadena-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "cadenas-del-aire",
+        "tipo": "aire-cadena"
+      },
+      "problema": "El CO₂ de los motores se acumula en el aire. ¿A qué problema del aire lleva sobre todo?",
+      "esperado": {
+        "respuesta": "Efecto invernadero"
+      }
+    },
+    {
+      "id": "aire-reduce-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "cadenas-del-aire",
+        "tipo": "aire-reduce"
+      },
+      "problema": "Una ciudad entre cerros amanece limpia, pero en las tardes de sol su aire irrita los ojos. ¿Qué emisión hay que reducir para cortar la causa?",
+      "esperado": {
+        "respuesta": "NOₓ y vapores orgánicos"
+      }
+    },
+    {
+      "id": "aire-reduce-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "cadenas-del-aire",
+        "tipo": "aire-reduce"
+      },
+      "problema": "En una zona, la lluvia cae con pH 4,3 y daña las hojas de los cultivos. ¿Qué emisión hay que reducir para cortar la causa?",
+      "esperado": {
+        "respuesta": "SO₂ y NOₓ"
+      }
+    },
+    {
+      "id": "aire-acido-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "cadenas-del-aire",
+        "tipo": "aire-acido"
+      },
+      "problema": "Una fundición atrapa 80 t de SO₂ antes de que salga por la chimenea y lo convierte todo en ácido sulfúrico. ¿Qué masa de H₂SO₄ obtiene?",
+      "esperado": {
+        "respuesta": "122,5 t"
+      }
+    },
+    {
+      "id": "aire-acido-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "cadenas-del-aire",
+        "tipo": "aire-acido"
+      },
+      "problema": "Una fundición atrapa 32 kg de SO₂ antes de que salga por la chimenea y lo convierte todo en ácido sulfúrico. ¿Qué masa de H₂SO₄ obtiene?",
+      "esperado": {
+        "respuesta": "49 kg"
+      }
+    },
+    {
+      "id": "agua-etapa-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "filtrar-no-desinfecta",
+        "tipo": "agua-etapa"
+      },
+      "problema": "Una planta de agua potable coagula, sedimenta, filtra y desinfecta. El objetivo es eliminar el plomo disuelto que dejó una tubería vieja. ¿Qué etapa lo consigue?",
+      "esperado": {
+        "respuesta": "Ninguna: está disuelto"
+      }
+    },
+    {
+      "id": "agua-etapa-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "filtrar-no-desinfecta",
+        "tipo": "agua-etapa"
+      },
+      "problema": "Una planta de agua potable coagula, sedimenta, filtra y desinfecta. El objetivo es eliminar las bacterias que atravesaron la arena del filtro. ¿Qué etapa lo consigue?",
+      "esperado": {
+        "respuesta": "Desinfectar con cloro"
+      }
+    },
+    {
+      "id": "agua-falta-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "filtrar-no-desinfecta",
+        "tipo": "agua-falta"
+      },
+      "problema": "Una planta sedimenta, filtra y clora, pero no agrega coagulante. ¿Qué riesgo principal queda en el agua que reparte?",
+      "esperado": {
+        "respuesta": "Arcilla fina que la enturbia"
+      }
+    },
+    {
+      "id": "agua-falta-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "filtrar-no-desinfecta",
+        "tipo": "agua-falta"
+      },
+      "problema": "Una planta coagula, sedimenta y filtra, pero no usa cloro. ¿Qué riesgo principal queda en el agua que reparte?",
+      "esperado": {
+        "respuesta": "Microbios que no se ven"
+      }
+    },
+    {
+      "id": "agua-cloro-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "filtrar-no-desinfecta",
+        "tipo": "agua-cloro"
+      },
+      "problema": "A un tanque de 500 L de agua filtrada se le agregan 3 mg/L de cloro. Media hora después quedan 0,6 mg/L de cloro libre. ¿Qué masa de cloro reaccionó?",
+      "esperado": {
+        "respuesta": "1200 mg"
+      }
+    },
+    {
+      "id": "agua-cloro-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "filtrar-no-desinfecta",
+        "tipo": "agua-cloro"
+      },
+      "problema": "A un tanque de 400 L de agua filtrada se le agregan 1,5 mg/L de cloro. Media hora después quedan 0,8 mg/L de cloro libre. ¿Qué masa de cloro reaccionó?",
+      "esperado": {
+        "respuesta": "280 mg"
+      }
+    },
+    {
+      "id": "eutro-orden-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "eutrofizacion",
+        "tipo": "eutro-orden"
+      },
+      "problema": "En la eutrofización de un lago, cada hecho causa el siguiente. ¿Qué ocurre justo después de «Crecen muchas algas»?",
+      "esperado": {
+        "respuesta": "Las algas mueren y se hunden"
+      }
+    },
+    {
+      "id": "eutro-orden-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "eutrofizacion",
+        "tipo": "eutro-orden"
+      },
+      "problema": "En la eutrofización de un lago, cada hecho causa el siguiente. ¿Qué ocurre justo antes de «Crecen muchas algas»?",
+      "esperado": {
+        "respuesta": "Llegan nitratos y fosfatos"
+      }
+    },
+    {
+      "id": "eutro-vertido-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "eutrofizacion",
+        "tipo": "eutro-vertido"
+      },
+      "problema": "A una laguna llegan varios vertidos, en poca cantidad, y el agua se pone verde de algas. ¿Cuál de ellos lo explica?",
+      "esperado": {
+        "respuesta": "Fertilizante con nitratos"
+      }
+    },
+    {
+      "id": "eutro-vertido-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "eutrofizacion",
+        "tipo": "eutro-vertido"
+      },
+      "problema": "A una laguna llegan varios vertidos, en poca cantidad, y el agua se pone verde de algas. ¿Cuál de ellos lo explica?",
+      "esperado": {
+        "respuesta": "Desagüe doméstico"
+      }
+    },
+    {
+      "id": "eutro-oxigeno-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "eutrofizacion",
+        "tipo": "eutro-oxigeno"
+      },
+      "problema": "Una laguna de 400 m³ tiene 9 mg/L de O₂ disuelto. Al descomponer algas muertas, sus bacterias gastan 1000 g de O₂. Si no entra oxígeno nuevo, ¿cuánto O₂ disuelto queda?",
+      "esperado": {
+        "respuesta": "6,5 mg/L"
+      }
+    },
+    {
+      "id": "eutro-oxigeno-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "eutrofizacion",
+        "tipo": "eutro-oxigeno"
+      },
+      "problema": "Una laguna de 200 m³ tiene 7,5 mg/L de O₂ disuelto. Al descomponer algas muertas, sus bacterias gastan 1000 g de O₂. Si no entra oxígeno nuevo, ¿cuánto O₂ disuelto queda?",
+      "esperado": {
+        "respuesta": "2,5 mg/L"
+      }
+    },
+    {
+      "id": "flujo-vuelve-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "reciclaje-flujos",
+        "tipo": "flujo-vuelve"
+      },
+      "problema": "Se desechan 450 kg de latas de aluminio. Se recolecta el 80 %, y la planta recupera el 75 % de lo que recibe. ¿Qué masa vuelve como material?",
+      "esperado": {
+        "respuesta": "270 kg"
+      }
+    },
+    {
+      "id": "flujo-vuelve-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "reciclaje-flujos",
+        "tipo": "flujo-vuelve"
+      },
+      "problema": "Se desechan 900 kg de papel. Se recolecta el 60 %, y la planta recupera el 90 % de lo que recibe. ¿Qué masa vuelve como material?",
+      "esperado": {
+        "respuesta": "486 kg"
+      }
+    },
+    {
+      "id": "flujo-planta-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "reciclaje-flujos",
+        "tipo": "flujo-planta"
+      },
+      "problema": "De 600 kg de latas de aluminio desechados se recolecta el 80 %. Al final vuelven 336 kg como material. ¿Qué porcentaje de lo que recibe recupera la planta?",
+      "esperado": {
+        "respuesta": "70 %"
+      }
+    },
+    {
+      "id": "flujo-planta-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "reciclaje-flujos",
+        "tipo": "flujo-planta"
+      },
+      "problema": "De 300 kg de vidrio desechados se recolecta el 40 %. Al final vuelven 102 kg como material. ¿Qué porcentaje de lo que recibe recupera la planta?",
+      "esperado": {
+        "respuesta": "85 %"
+      }
+    },
+    {
+      "id": "flujo-necesita-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "reciclaje-flujos",
+        "tipo": "flujo-necesita"
+      },
+      "problema": "Una fábrica necesita 176 kg de material reciclado, sacado de latas de aluminio. Se recolecta el 40 % de lo que se desecha y la planta recupera el 55 % de lo que recibe. ¿Cuánta masa debe desecharse para conseguirlo?",
+      "esperado": {
+        "respuesta": "800 kg"
+      }
+    },
+    {
+      "id": "flujo-necesita-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "reciclaje-flujos",
+        "tipo": "flujo-necesita"
+      },
+      "problema": "Una fábrica necesita 340 kg de material reciclado, sacado de latas de aluminio. Se recolecta el 20 % de lo que se desecha y la planta recupera el 85 % de lo que recibe. ¿Cuánta masa debe desecharse para conseguirlo?",
+      "esperado": {
+        "respuesta": "2000 kg"
+      }
+    },
+    {
+      "id": "poli-monomero-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "polimeros-adicion",
+        "tipo": "poli-monomero"
+      },
+      "problema": "Una cadena de polipropileno repite muchas veces la unidad –CH₂–CH(CH₃)–, y se formó por adición. ¿Cuál es su monómero?",
+      "esperado": {
+        "respuesta": "CH₂=CH–CH₃"
+      }
+    },
+    {
+      "id": "poli-monomero-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "polimeros-adicion",
+        "tipo": "poli-monomero"
+      },
+      "problema": "Una cadena de polietileno repite muchas veces la unidad –CH₂–CH₂–, y se formó por adición. ¿Cuál es su monómero?",
+      "esperado": {
+        "respuesta": "CH₂=CH₂"
+      }
+    },
+    {
+      "id": "poli-adicion-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "polimeros-adicion",
+        "tipo": "poli-adicion"
+      },
+      "problema": "Por adición se unen 10 moléculas de propileno, CH₂=CH–CH₃, en una sola cadena. ¿Qué masa molar tiene la cadena?",
+      "esperado": {
+        "respuesta": "420 g/mol"
+      }
+    },
+    {
+      "id": "poli-adicion-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "polimeros-adicion",
+        "tipo": "poli-adicion"
+      },
+      "problema": "Por adición se unen 4 moléculas de etileno, CH₂=CH₂, en una sola cadena. ¿Qué masa molar tiene la cadena?",
+      "esperado": {
+        "respuesta": "112 g/mol"
+      }
+    },
+    {
+      "id": "poli-condensa-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "polimeros-adicion",
+        "tipo": "poli-condensa"
+      },
+      "problema": "Por condensación se unen 10 moléculas de glicina en una sola cadena abierta. ¿Qué masa molar tiene la cadena?",
+      "esperado": {
+        "respuesta": "588 g/mol"
+      }
+    },
+    {
+      "id": "poli-condensa-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "polimeros-adicion",
+        "tipo": "poli-condensa"
+      },
+      "problema": "Por condensación se unen 5 moléculas de ácido láctico en una sola cadena abierta. ¿Qué masa molar tiene la cadena?",
+      "esperado": {
+        "respuesta": "378 g/mol"
+      }
+    },
+    {
+      "id": "poli-grado-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "polimeros-adicion",
+        "tipo": "poli-grado"
+      },
+      "problema": "Una cadena de polipropileno, de unidad –CH₂–CH(CH₃)–, tiene una masa molar de 63 000 g/mol. Se formó por adición. ¿Cuántos monómeros se unieron?",
+      "esperado": {
+        "respuesta": "1500"
+      }
+    },
+    {
+      "id": "poli-grado-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "polimeros-adicion",
+        "tipo": "poli-grado"
+      },
+      "problema": "Una cadena de polietileno, de unidad –CH₂–CH₂–, tiene una masa molar de 14 000 g/mol. Se formó por adición. ¿Cuántos monómeros se unieron?",
+      "esperado": {
+        "respuesta": "500"
+      }
+    },
+    {
+      "id": "area-cubo-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "superficie-nano-corrosion",
+        "tipo": "area-cubo"
+      },
+      "problema": "Un cubo de 2 cm de arista se corta en cubitos iguales, con 9 partes en cada arista. ¿Cuánto suma el área de todos los cubitos?",
+      "esperado": {
+        "respuesta": "216 cm²"
+      }
+    },
+    {
+      "id": "area-cubo-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "superficie-nano-corrosion",
+        "tipo": "area-cubo"
+      },
+      "problema": "Un cubo de 1 cm de arista se corta en cubitos iguales, con 4 partes en cada arista. ¿Cuánto suma el área de todos los cubitos?",
+      "esperado": {
+        "respuesta": "24 cm²"
+      }
+    },
+    {
+      "id": "corrosion-caso-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "superficie-nano-corrosion",
+        "tipo": "corrosion-caso"
+      },
+      "problema": "Varios objetos de hierro pasan una semana en condiciones distintas. ¿Cuál tendrá más herrumbre?",
+      "esperado": {
+        "respuesta": "Clavo a medio sumergir en un vaso de agua"
+      }
+    },
+    {
+      "id": "corrosion-caso-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "superficie-nano-corrosion",
+        "tipo": "corrosion-caso"
+      },
+      "problema": "Varios objetos de hierro pasan quince días en condiciones distintas. ¿Cuál tendrá más herrumbre?",
+      "esperado": {
+        "respuesta": "Clavo mojado con agua salada, al aire"
+      }
+    },
+    {
+      "id": "area-veces-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "superficie-nano-corrosion",
+        "tipo": "area-veces"
+      },
+      "problema": "Un cubo de 1 mm de arista se muele hasta dejar cubitos de 100 nm, sin perder material. ¿Por cuánto se multiplica el área total?",
+      "esperado": {
+        "respuesta": "10⁴ veces"
+      }
+    },
+    {
+      "id": "area-veces-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "superficie-nano-corrosion",
+        "tipo": "area-veces"
+      },
+      "problema": "Un cubo de 1 cm de arista se muele hasta dejar cubitos de 10 nm, sin perder material. ¿Por cuánto se multiplica el área total?",
+      "esperado": {
+        "respuesta": "10⁶ veces"
+      }
+    },
+    {
+      "id": "oxido-masa-1",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "superficie-nano-corrosion",
+        "tipo": "oxido-masa"
+      },
+      "problema": "Un trozo de hierro de 14 g se oxida por completo y todo queda como Fe₂O₃ seco. ¿Qué masa de oxígeno se le unió?",
+      "esperado": {
+        "respuesta": "6 g"
+      }
+    },
+    {
+      "id": "oxido-masa-2",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "superficie-nano-corrosion",
+        "tipo": "oxido-masa"
+      },
+      "problema": "Un trozo de hierro de 11,2 g se oxida por completo y todo queda como Fe₂O₃ seco. ¿Qué masa de óxido se forma?",
+      "esperado": {
+        "respuesta": "16 g"
+      }
+    }
+  ]
+}

@@ -2656,6 +2656,7 @@
       "quimica.reacciones-y-balance"
      ],
      "plantillas": [
+      "ambiente-y-quimica-aplicada-practica",
       "quimica-ambiente",
       "quimica-conceptos"
      ],
@@ -2667,18 +2668,20 @@
        "/nucleo/kit/piezas/quim-molecula.js",
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/cielo3d.js",
-       "/nucleo/kit/piezas/quim-ambiente-3d.js"
+       "/nucleo/kit/piezas/quim-ambiente-3d.js",
+       "/nucleo/kit/piezas/quim-ambiente.js",
+       "/plantillas/ambiente-y-quimica-aplicada-practica/motor.js"
       ],
       "ideas": 6,
       "titulos": {
        "cadenas-del-aire": "Cada problema, su cadena",
-       "filtrar-no-desinfecta": "Agua clara no es segura",
-       "eutrofizacion": "Más nutrientes, menos oxígeno",
+       "filtrar-no-desinfecta": "Las etapas del agua potable",
+       "eutrofizacion": "Un lago con demasiados nutrientes",
        "reciclaje-flujos": "Reciclar se mide con flujos",
-       "polimeros-adicion": "No toda unión suelta agua",
+       "polimeros-adicion": "Cómo se arma un plástico",
        "superficie-nano-corrosion": "Más pedazos, más superficie"
       },
-      "terminos": 50
+      "terminos": 59
      }
     }
    ]
@@ -8760,6 +8763,30 @@
     "/plantillas/acidos-bases-practica/papel.json"
    ]
   },
+  "ambiente-y-quimica-aplicada-practica": {
+   "id": "ambiente-y-quimica-aplicada-practica",
+   "titulo": "Ambiente y química aplicada",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "quimica.ambiente-y-quimica-aplicada"
+   ],
+   "url": "#/practica/ambiente-y-quimica-aplicada-practica",
+   "ideas": [
+    "cadenas-del-aire",
+    "filtrar-no-desinfecta",
+    "eutrofizacion",
+    "reciclaje-flujos",
+    "polimeros-adicion",
+    "superficie-nano-corrosion"
+   ],
+   "papel": "/plantillas/ambiente-y-quimica-aplicada-practica/papel.json",
+   "archivos": [
+    "/plantillas/ambiente-y-quimica-aplicada-practica/generador.js",
+    "/plantillas/ambiente-y-quimica-aplicada-practica/papel.json"
+   ]
+  },
   "ampliadora": {
    "id": "ampliadora",
    "titulo": "La ampliadora: semejanza, área y volumen",
@@ -13345,6 +13372,9 @@
     "/plantillas/quimica-ambiente/index.html",
     "/plantillas/quimica-ambiente/motor.js",
     "/plantillas/quimica-ambiente/papel.json"
+   ],
+   "rehacer": [
+    "quimica.ambiente-y-quimica-aplicada"
    ]
   },
   "quimica-conceptos": {

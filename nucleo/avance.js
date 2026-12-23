@@ -188,6 +188,10 @@
       parabola: v => (v.p === undefined || v.p <= 1.5 ? null : { p: 1.5, t: entre(v.t, -4, 4, 2) }),
       elipse: v => (v.c !== undefined ? null : { mesa: 'elipse-libre', valores: { a: 5, b: 3, t: entre(v.t, 0, 345, 60) } }),   // c era 4
     },
+    'quimica.ambiente-y-quimica-aplicada': {
+      'filtrar-no-desinfecta': v => (v.c !== undefined ? null : { c: 'justa', e: entre(v.e, 1, 3, 1) }),   // la planta de antes coagulaba bien
+      'polimeros-adicion': v => (v.m !== undefined ? null : { m: 'etileno', n: entre(v.n, 2, 4, 2) }),   // solo había etileno
+    },
   };
   function juegosCambiados(est) {
     let cambio = false;
