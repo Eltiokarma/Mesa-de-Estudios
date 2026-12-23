@@ -21,6 +21,7 @@ const CASOS = {
   datos: ['a', { sup: ['', [m, '/', n]] }, ' = ', { raiz: [{ sup: ['a', m] }], indice: n }],
   anidada: [{ raiz: [{ raiz: ['x'], indice: '3' }] }],
   fraccion: ['T = 2π', { raiz: [{ frac: ['L', 'g'] }] }],
+  seguida: [{ raiz: ['a² − 12a + 36'] }, ' + a'],
 };
 
 test('la raíz se dibuja bien en el navegador (regla grande y datos)', { skip: !chromium && 'sin Playwright' }, async t => {
@@ -61,6 +62,12 @@ test('la raíz se dibuja bien en el navegador (regla grande y datos)', { skip: !
       assert.ok(afuera.rad.h > adentro.rad.h + 2, `${pre}: el signo de afuera (${afuera.rad.h}px) no es más alto que el de adentro (${adentro.rad.h}px)`);
       assert.ok(adentro.raiz.top >= afuera.bajo.top && adentro.raiz.left >= afuera.bajo.left - 0.5 && adentro.raiz.right <= afuera.bajo.right + 0.5,
         `${pre}: la raíz de adentro se sale de la raya de afuera`);
+      // Lo que sigue a la raíz va en su misma línea base (23 dic): 4 px más arriba, «√(a² − 12a + 36) + a» parecía llevar un exponente.
+      for (const k of Object.keys(CASOS)) for (const d of await p.evaluate(id => [...document.querySelectorAll(`#${id} .ec-raiz`)].map(z => {
+        const marca = () => { const s = document.createElement('span'); s.style.cssText = 'display:inline-block;width:0;height:0'; return s; };
+        const fuera = marca(), dentro = marca(); z.after(fuera); z.querySelector(':scope > .ec-bajo').prepend(dentro);
+        const r = fuera.getBoundingClientRect().bottom - dentro.getBoundingClientRect().bottom; fuera.remove(); dentro.remove(); return r;
+      }), `${pre}-${k}`)) assert.ok(Math.abs(d) < 1, `${pre}-${k}: lo que sigue a la raíz queda ${d}px corrido de su línea base`);
       assert.ok(adentro.ind.top > afuera.bajo.top, `${pre}: la raya de afuera tapa el índice de adentro`);
     }
   } finally { await nav.close(); }

@@ -78,7 +78,10 @@ const LECTURA_FIJA = new Set(['reacciones-y-balance/indicios', 'reacciones-y-bal
   'liquidos-y-solidos/orden-y-libertad', 'liquidos-y-solidos/cristales',
   // Mesas 3D (22 dic, Mesa 7): la lectura dice los moles y la masa de la muestra, o los átomos de cada bandeja. Cambia con
   // la cantidad y los coeficientes, no con el reloj: que no cambie mientras la reacción ocurre es la idea.
-  'mol-y-composicion/lab moles-3d', 'reacciones-y-balance/lab balanza-3d']);
+  'mol-y-composicion/lab moles-3d', 'reacciones-y-balance/lab balanza-3d',
+  // Propiedades periódicas (22 dic, Mesa 6): lo único que avanza solo es el giro de la maqueta. La lectura dice qué
+  // elemento tiene la columna más alta y la más baja: cambia con la propiedad y con «Mirar», no con el giro.
+  'propiedades-periodicas/lab maqueta-tendencias']);
 
 function revisar(nombre, j, piezaPorDefecto) {
   const ctr = j.controles || [];

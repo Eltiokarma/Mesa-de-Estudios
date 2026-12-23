@@ -30,10 +30,10 @@ const cerca = (a, b, tol = 0.006) => Math.abs(a - b) <= tol * Math.max(1, Math.a
 const G = 10;
 
 // ---------- La forma ----------
-test('seis ideas en el orden de la propuesta; los cinco ids publicados se conservan; tres mesas', () => {
+test('seis ideas en el orden de la propuesta; los cinco ids publicados se conservan; cuatro mesas, la pista 3D primero', () => {
   assert.equal(def.unidad, 'fisica.trabajo-y-energia');
   assert.deepEqual(def.ideas.map(i => i.id), ['trabajo-y-angulo', 'trabajo-energia-cinetica', 'energia-potencial', 'conservacion-energia', 'energia-y-rozamiento', 'potencia-y-eficiencia']);
-  assert.deepEqual(def.laboratorio.map(m => m.id), ['cuerda-libre', 'rampa', 'empujon']);
+  assert.deepEqual(def.laboratorio.map(m => m.id), ['pista', 'cuerda-libre', 'rampa', 'empujon']);
   for (const i of def.ideas) {
     for (const k of ['aprendizaje', 'actividad', 'pregunta', 'lee', 'resuelve']) assert.ok(i[k], `${i.id}: ${k}`);
     assert.ok(i.juega.mision && i.juega.leyenda && i.juega.resumen, i.id);
