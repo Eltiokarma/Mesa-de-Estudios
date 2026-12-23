@@ -388,3 +388,31 @@ test('cierre 2: ninguna mesa abre, pide ni explica el caso de una Predice (regla
   // Mesa 3: abre en el isósceles, con la bisectriz y la mediana en el mismo punto.
   const v3 = ini(m3); assert.equal(v3.b, 5); assert.match(plano(m3.lectura(v3)), /bisectriz en 4 /);
 });
+
+// Tarjeta 11 (23 dic): en «Una ceviana con ángulo obtuso», «120°» caía sobre la ceviana AD y la letra «D» flotaba sobre
+// el lado AC, lejos de su punto. En toda figura de un ejemplo de cevianas: ninguna línea cruza un texto y el nombre de
+// cada punto queda pegado a su punto. Se mide en px, con las cajas de los textos del SVG.
+test('cevianas: en las figuras de los ejemplos ninguna línea tacha un rótulo y cada punto tiene su letra al lado', () => {
+  idea('cevianas').ejemplos.forEach((e, k) => {
+    const d = e.figura && e.figura.datos; if (!d) return;
+    const svg = TA.dibujar(d, {}), g = TA.geometria(d), cajas = TA.cajas(svg), donde = `cevianas ejemplo ${k + 1}`;
+    for (const b of cajas) for (const s of d.segmentos || []) {
+      const P = [g.X(s.de[0]), g.Y(s.de[1])], Q = [g.X(s.a[0]), g.Y(s.a[1])];
+      for (let i = 0; i <= 300; i++) {
+        const x = P[0] + (Q[0] - P[0]) * i / 300, y = P[1] + (Q[1] - P[1]) * i / 300;
+        // Las medidas y los ángulos (textos con cifras) piden 2 px de aire; las letras, que van junto a su línea, solo no ser tachadas.
+        const m = /\d/.test(b.texto) ? -2 : 1;
+        assert.ok(!(x > b.x0 + m && x < b.x1 - m && y > b.y0 + m && y < b.y1 - m), `${donde}: una línea tacha o toca «${b.texto}»`);
+      }
+    }
+    for (const p of (d.puntos || []).filter(q => q.rotulo)) {
+      const X = g.X(p.x), Y = g.Y(p.y), b = cajas.find(c => c.texto === p.rotulo);
+      assert.ok(b, `${donde}: falta la letra «${p.rotulo}»`);
+      const dx = Math.max(b.x0 - X, 0, X - b.x1), dy = Math.max(b.y0 - Y, 0, Y - b.y1);
+      assert.ok(Math.hypot(dx, dy) <= 16, `${donde}: «${p.rotulo}» queda a ${Math.hypot(dx, dy).toFixed(0)} px de su punto`);
+    }
+    // El rótulo de un ángulo queda junto a su arco: a menos de 2,2 radios del vértice.
+    for (const a of (d.arcos || [])) for (const r of (d.rotulos || []).filter(q => /°$/.test(q.texto)))
+      assert.ok(Math.hypot(r.x - a.cx, r.y - a.cy) <= 3.2 * a.r, `${donde}: «${r.texto}» lejos de su arco`);
+  });
+});

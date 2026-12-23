@@ -1189,7 +1189,7 @@
   const cevFig = (a, b, c, o = {}) => {
     const T = porLados(a, b, c), D = [o.bd, 0];
     const d = triFig(T, { lados: o.lados || {}, angulos: o.angulos || {}, alt: o.alt || `Triángulo con una ceviana desde A hasta D sobre BC` });
-    if (o.bd !== undefined) { d.segmentos.push({ de: T.A, a: D, color: 'o' }); d.puntos.push({ x: o.bd, y: 0, rotulo: 'D', lado: 'ne' }); }
+    if (o.bd !== undefined) { d.segmentos.push({ de: T.A, a: D, color: 'o' }); d.puntos.push({ x: o.bd, y: 0, rotulo: 'D', lado: o.ladoD || 'ne' }); }
     return d;
   };
   const EJEMPLOS_4 = [
@@ -1225,8 +1225,11 @@
       respuesta: [dF('8 cm²')] },
     { nivel: 2, titulo: 'Una ceviana con ángulo obtuso', enunciado: ['En el triángulo ABC, el ángulo B mide 120°, AB = 3 m y el punto D de BC está a 5 m de B. ¿Cuánto mide AD?'],
       datos: [DN.cosenos, 'cos 120° = −1/2'],
-      figura: fig((() => { const d = cevFig(8, Math.sqrt(97), 3, { bd: 5, lados: { c: { t: '3 m', color: 'i' } }, angulos: { B: '120°' }, alt: 'Triángulo ABC con el ángulo B de 120 grados, AB de 3 m y un punto D sobre BC a 5 m de B; se pide AD' });
-        d.rotulos.push({ x: 2.5, y: -0.8, texto: '5 m', color: 'i' }); return d; })()),
+      // Tarjeta 11 (23 dic): el arco de B es chico y «120°» va a mano, dentro del ángulo y bajo la ceviana (el rótulo
+      // automático caía sobre AD); la letra D va debajo de su punto (con 'ne' flotaba sobre el lado AC).
+      figura: fig((() => { const d = cevFig(6.5, Math.sqrt(70.75), 3, { bd: 5, ladoD: 's', lados: { c: { t: '3 m', color: 'i' } }, alt: 'Triángulo ABC con el ángulo B de 120 grados, AB de 3 m y un punto D sobre BC a 5 m de B; se pide AD' });
+        d.arcos.push(arcoEn([0, 0], [6.5, 0], [-1.5, 2.6], 0.6, ''));
+        d.rotulos.push({ x: 2.5, y: -0.8, texto: '5 m', color: 'i' }, { x: 1.6, y: 0.27, texto: '120°', color: 'h' }); return d; })()),
       solucion: [{ texto: 'En el triángulo ABD se conocen AB, BD y el ángulo B entre ellos. Como el coseno es negativo, el término se suma:', ecuacion: [{ sup: ['AD', '2'] }, ' = 9 + 25 − 2 · 3 · 5 · (−', MEDIO, ') = 49'] },
         { texto: 'AD = 7 m.' }],
       respuesta: [dO('AD = 7 m')] },
