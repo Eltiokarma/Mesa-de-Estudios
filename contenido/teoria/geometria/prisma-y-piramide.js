@@ -74,7 +74,9 @@
     return out.slice(0, n);
   }
   // «Ahora tú» no repite un ejemplo de su idea ni la predicción: firma de números y pregunta.
-  const firmaDe = t => { const q = Kit.plano(t); return `${(q.match(/\d+(?:,\d+)?/g) || []).join(' ')}|${((q.match(/¿[^?]*\?/g) || []).pop() || '').replace(/\d+(?:,\d+)?/g, '#')}`; };
+  // Firma de un problema: sus números en orden. Dos problemas con los mismos datos cuentan como el mismo, aunque cambie
+  // la unidad o la forma de preguntar (la lona de la Predice 3 y el área lateral de «Ahora tú», lector en frío, 23 dic).
+  const firmaDe = t => (Kit.plano(t).match(/\d+(?:,\d+)?/g) || []).join(' ');
   const firmasDe = (ejs, mas = []) => new Set(ejs.map(e => firmaDe(e.enunciado)).concat(mas.map(firmaDe)));
   function conCuatro(caso, r, vetadas) {
     for (let i = 0; i < 400; i++) { const c = caso(r); if (c && c.opciones.length >= 4 && !(vetadas && vetadas.has(firmaDe(c.pregunta)))) return c; }
@@ -200,11 +202,11 @@
     dCaja: 'Diagonal de una caja: D = √(a² + b² + c²).',
     triangulo: 'Área de un triángulo: base por altura entre 2.',
     trapecio: 'Área de un trapecio: (base mayor + base menor) ÷ 2 por la altura.',
-    pit: 'Teorema de Pitágoras: hipotenusa² = cateto² + cateto².',
+    pit: 'Teorema de Pitágoras: el cuadrado de la hipotenusa es la suma de los cuadrados de los catetos.',
     litro: '1 m³ = 1000 L.',
     cubo: 'Cubo de arista a: área total 6a², volumen a³.',
     vOblicuo: 'Volumen de todo prisma: V = B · h, con h perpendicular a las bases.',
-    hTheta: 'Si la arista lateral e forma un ángulo θ con la base: h = e · sen θ.',
+    hTheta: 'Si la arista lateral e forma un ángulo θ con la base: h\u00a0=\u00a0e\u00a0·\u00a0sen\u00a0θ.',
     seccion: 'Sección recta S: el corte perpendicular a las aristas laterales. V = S · e.',
     alSeccion: 'Área lateral de un prisma oblicuo: perímetro de la sección recta por e.',
     alPir: 'Área lateral de una pirámide regular: semiperímetro de la base por la apotema, p · Ap.',
@@ -217,6 +219,8 @@
     k23: 'Sólidos semejantes con razón k: áreas en razón k², volúmenes en razón k³.',
     vTronco: 'Tronco de pirámide: V = h ÷ 3 · (B₁ + B₂ + √(B₁ · B₂)).',
     vTP: 'Tronco de prisma triangular recto: V = B · (h₁ + h₂ + h₃) ÷ 3.',
+    hexagono: 'Hexágono regular de lado ℓ: seis triángulos equiláteros, área 6 · ℓ²√3 ÷ 4.',
+    equilatero: 'Triángulo equilátero de lado ℓ: altura ℓ√3 ÷ 2, área ℓ²√3 ÷ 4.',
     alTP: 'Cada cara lateral de un tronco de prisma recto es un trapecio de altura igual al lado de la base.',
   };
   // Sen y cos de los ángulos de academia (37°, 53°, 30°, 60°): el valor, nunca el paso hecho.
@@ -253,7 +257,7 @@
       puntos: [...S.puntos, pt('M', [0, y0, z0], { sinPunto: true })],
       solidos: [S.solido],
       regiones: o.bases ? [{ puntos: fr, opacidad: 0.22, desde: k.b || 0 }, { puntos: at, opacidad: 0.22, desde: k.b || 0 }] : [],
-      segmentos: [{ de: 'S0', a: 'S1', grosor: 'fino', texto: `${f(w)} ${u}` }, { de: 'S1', a: 'S2', grosor: 'fino', texto: `${f(lado)} ${u}` },
+      segmentos: [{ de: 'S0', a: 'S1', grosor: 'fino', texto: `${f(w)} ${u}` }, { de: 'S0', a: 'S2', grosor: 'fino', texto: `${f(lado)} ${u}`, lado: 1 },
         ...(o.sinAlto ? [] : [{ de: 'M', a: 'S2', discontinua: true, grosor: 'fino', texto: `${f(t)} ${u}`, lado: -1 }]),
         { de: 'S1', a: 'S4', color: o.hLargo ? 'i' : undefined, grosor: o.hLargo ? 'variable' : 'fino', texto: tx(o.hLargo) ? `h = ${f(L)} ${u}` : `${f(L)} ${u}`, desde: o.hLargo ? k.h || 0 : 0 }],
     };
@@ -345,6 +349,11 @@
       { texto: '18 m³ toma la cuña sin dividir entre 2; 12 m³ es el bloque solo; 13,5 m³ suma el triángulo sin multiplicarlo por el ancho; 3 m³ es la cuña sola.' }],
     respuesta: [dF('15 m³')] });
   EJ1.push({ nivel: 3, titulo: 'Una piscina con declive',
+    // La piscina de costado: 20 m de largo, 8 m de ancho, 1 m de hondo a la izquierda y 3 m a la derecha (a escala).
+    figura: fig((() => { const s = 0.13, x = 10 * s, z = 4 * s, y = 1.5 * s; const P = [[-x, y, z], [x, y, z], [x, y, -z], [-x, y, -z], [-x, y - s, z], [x, y - 3 * s, z], [x, y - 3 * s, -z], [-x, y - s, -z]];
+      const A = cuerpo(P, 'S'), td = { giro: -18, alza: 14 }; return { alt: 'Una piscina de 20 m de largo y 8 m de ancho; de costado, su fondo baja en línea recta de 1 m a 3 m de hondo.', tresD: td, vista: vistaDe(P, td, 0.8, 0.5),
+        puntos: A.puntos, solidos: [A.solido], regiones: [{ puntos: [P[0], P[1], P[5], P[4]], opacidad: 0.22 }],
+        segmentos: [{ de: 'S0', a: 'S1', grosor: 'fino', texto: '20 m', lado: -1 }, { de: 'S1', a: 'S2', grosor: 'fino', texto: '8 m' }, { de: 'S0', a: 'S4', grosor: 'fino', texto: '1 m', lado: 1 }, { de: 'S1', a: 'S5', grosor: 'fino', texto: '3 m', lado: -1 }] }; })()),
     enunciado: 'Una piscina mide 20 m de largo y 8 m de ancho. Su fondo baja en línea recta de 1 m de hondo en un extremo a 3 m en el otro. ¿Cuánta agua le cabe llena?',
     datos: [D.trapecio, D.vPrisma, D.bases],
     alternativas: ['480 m³', '160 m³', '640 m³', '40 m³', '320 m³'],
@@ -542,7 +551,7 @@
         { id: 'c', texto: '12 m³', correcta: true },
         { id: 'piso', texto: '24 m³', error: 'GE-PP7', siFuera: 'Multiplicaste el piso, 3 por 4, por el alto de 2 m: eso da 24 m³. Pero el piso no es una base: las bases son los dos frentes triangulares, iguales y paralelos.' },
         { id: 'lado', texto: '15 m³', error: 'GE21', siFuera: 'Bien que la base es el triángulo. Pero su altura no es el lado inclinado de 2,5 m: es la que baja recta desde la punta, 2 m.' },
-        { id: 'lona', texto: '32 m²', error: 'GE14', siFuera: '32 m² es la lona de los costados y el piso: un área, que cubre. El aire de adentro es un volumen, en m³.' },
+        { id: 'lona', texto: '32 m³', error: 'GE14', siFuera: 'Sumaste la lona de los costados y el piso, 20 + 12 = 32: eso es lo que cubre la carpa, un área en m². El aire de adentro es un volumen: la base por la altura.' },
       ],
       dibujo: fig(carpaFig(3, 2, 4, { alt: 'Una carpa de campamento: frentes triangulares de 3 m de ancho y 2 m de alto, lados de 2,5 m, 4 m de largo.' })),
       revelar: fig(carpaFig(3, 2, 4, { bases: true, hLargo: true, alt: 'La misma carpa con sus bases sombreadas: los dos frentes triangulares. La altura del prisma es el largo, 4 m.' })),
@@ -562,7 +571,7 @@
       ],
     },
     regla: {
-      texto: 'Las bases de un prisma son sus dos caras iguales y paralelas, aunque esté echado, y la altura h es la distancia entre ellas. En un prisma recto las caras laterales son rectángulos de alto h. Una caja, o paralelepípedo rectangular, es un prisma recto de medidas a, b y c:',
+      texto: 'Las bases de un prisma son sus dos caras iguales y paralelas, aunque esté echado, y la altura h es la distancia entre ellas. En un prisma recto las caras laterales son rectángulos de alto h. Una caja (paralelepípedo rectangular) es un prisma recto de medidas a, b y c; su diagonal D une dos esquinas opuestas:',
       ecuacion: [junto([AL(dF), ' = 2p · ', dI('h')]), SEP, junto([AT(dF), ' = ', AL(tinta), ' + 2B']), SEP, junto([dF('V'), ' = B · ', dI('h')]), '   ',
         { llave: junto([dF('V'), ' = abc;  ', AT(dF), ' = 2(ab + bc + ca);  ', dF('D'), ' = √(a² + b² + c²)']), nota: 'caja' }],
       condicion: 'el prisma es recto: sus aristas laterales son perpendiculares a las bases. 2p es el perímetro de la base y B, su área.',
@@ -590,7 +599,7 @@
     const Tp = Bp.map(p => [p[0] + dx * s, p[1] + h * s, p[2]]);
     const P = [...Bp, ...Tp], S = cuerpo(P, 'S'), F = [Tp[1][0], y0, z0];
     const segs = [], regs = [], curvas = [], rots = [];
-    if (o.lados) segs.push({ de: 'S0', a: 'S1', grosor: 'fino', texto: tx(o.lados[0]) }, { de: 'S1', a: 'S2', grosor: 'fino', texto: tx(o.lados[1]) });
+    if (o.lados) segs.push({ de: 'S0', a: 'S1', grosor: 'fino', texto: tx(o.lados[0]) }, { de: 'S3', a: 'S0', grosor: 'fino', texto: tx(o.lados[1]) });   // el fondo, a la izquierda: a la derecha va h
     if (o.e) segs.push({ de: 'S1', a: 'S5', grosor: 'variable', texto: tx(o.e), lado: -1 });
     if (o.h) {
       segs.push({ de: 'S5', a: 'F', color: 'i', grosor: 'variable', discontinua: dx !== 0, texto: tx(o.h), lado: 1 });
@@ -646,7 +655,6 @@
     solucion: [{ texto: 'La altura:', ecuacion: junto([dI('h'), ' = 5 · 3/5 = 3']) }, { texto: 'La base mide 4² = 16:', ecuacion: junto(['V = 16 · ', dI('3'), ' = ', dF('48 cm³')]) }],
     respuesta: [dF('48 cm³')] });
   EJ2.push({ nivel: 2, titulo: 'El forro de un prisma oblicuo',
-    figura: fig(oblFig(3, 3, 8, 4, { esc: 0.26, e: '10 cm', alt: 'Un prisma oblicuo de aristas laterales de 10 cm.' })),
     enunciado: 'La sección recta de un prisma oblicuo es un triángulo equilátero de 3 cm de lado. Sus aristas laterales miden 10 cm. ¿Cuánto mide su área lateral?',
     datos: [D.alSeccion],
     solucion: [{ texto: 'Las caras laterales son paralelogramos; cada uno tiene base 10 y, como altura, un lado de la sección recta. Juntas, el perímetro de la sección por la arista:', ecuacion: junto([AL(dF), ' = 9 · 10 = ', dF('90 cm²')]) }],
@@ -674,7 +682,7 @@
     alternativas: ['240 cm³', '144 cm³', `${f(192)} cm³`, '80 cm³', '64 cm³'],
     solucion: [{ texto: 'La arista, su sombra en la base y la altura forman un triángulo rectángulo:', ecuacion: junto([dI('h'), ' = √(10² − 6²) = 8']) },
       { texto: 'La base mide 24:', ecuacion: junto(['V = 24 · ', dI('8'), ' = ', dF('192 cm³')]) },
-      { texto: '240 cm³ usa la arista como altura; 144 cm³ usa la sombra; 80 cm³ divide 240 entre 3, como en una pirámide; 64 cm³ suma 24 y la arista y multiplica por la altura entre 3.' }],
+      { texto: '240 cm³ usa la arista como altura; 144 cm³ usa la sombra; 80 cm³ divide 240 entre 3, como en una pirámide; 64 cm³ usa bien la altura, 8, pero divide entre 3, como en una pirámide.' }],
     respuesta: [dF(`${f(192)} cm³`)] });
   EJ2.push({ nivel: 3, titulo: 'Una caja de 30°',
     enunciado: 'Una caja de base 5 cm por 3 cm se inclina hasta que sus aristas laterales, de 6 cm, forman 30° con la mesa. ¿Cuál es su volumen?',
@@ -686,18 +694,19 @@
   EJ2.push({ nivel: 3, titulo: 'Sección recta y altura',
     enunciado: 'Un prisma oblicuo tiene aristas laterales de 8 cm y sección recta de 9 cm². Su base mide 12 cm². ¿Cuánto mide su altura?',
     datos: [D.seccion, D.vOblicuo],
-    alternativas: ['8 cm', '6 cm', '4,5 cm', '96 cm', '1,5 cm'],
+    alternativas: ['8 cm', '6 cm', '32/3 cm', '96 cm', '1,5 cm'],
     solucion: [{ texto: 'El volumen sale de la sección recta y la arista:', ecuacion: junto(['V = 9 · 8 = 72']) },
       { texto: 'El mismo volumen es la base por la altura:', ecuacion: junto(['12 · ', dI('h'), ' = 72', FL, dI('h'), ' = ', dF('6 cm')]) },
-      { texto: '8 cm es la arista; 4,5 cm reparte la sección entre la arista y la base al revés; 96 cm multiplica base por arista; 1,5 cm divide la base entre la arista.' }],
+      { texto: '8 cm es la arista; 32/3 cm despeja al revés, 12 · 8 ÷ 9; 96 cm multiplica base por arista; 1,5 cm divide la base entre la arista.' }],
     respuesta: [dF('6 cm')] });
-  EJ2.push({ nivel: 3, titulo: 'El forro hexagonal',
-    enunciado: 'La sección recta de un prisma oblicuo es un hexágono regular de 2 cm de lado. Sus aristas laterales miden 5 cm. ¿Cuánto mide su área lateral?',
-    datos: [D.alSeccion],
-    alternativas: ['60 cm²', '30 cm²', '10 cm²', '12 cm²', '120 cm²'],
-    solucion: [{ texto: 'El perímetro de la sección recta es 6 · 2 = 12:', ecuacion: junto([AL(dF), ' = 12 · 5 = ', dF('60 cm²')]) },
-      { texto: '30 cm² usa el semiperímetro; 10 cm² toma una sola cara; 12 cm² es el perímetro sin la arista; 120 cm² cuenta cada cara dos veces.' }],
-    respuesta: [dF('60 cm²')] });
+  EJ2.push({ nivel: 3, titulo: 'El forro desde el volumen',
+    enunciado: 'La sección recta de un prisma oblicuo es un hexágono regular de 2 cm de lado, y el prisma tiene un volumen de 60√3 cm³. ¿Cuánto mide su área lateral?',
+    datos: [D.seccion, D.alSeccion, D.hexagono],
+    alternativas: ['120 cm²', '60 cm²', '20 cm²', '240 cm²', '6√3 cm²'],
+    solucion: [{ texto: 'La sección mide 6 · 2²√3 ÷ 4 = 6√3. Con V = S · e sale la arista:', ecuacion: junto(['e = 60√3 ÷ 6√3 = 10']) },
+      { texto: 'El perímetro de la sección es 6 · 2 = 12:', ecuacion: junto([AL(dF), ' = 12 · 10 = ', dF('120 cm²')]) },
+      { texto: '60 cm² usa el semiperímetro, 6; 20 cm² es una sola cara; 240 cm² cuenta cada cara dos veces; 6√3 cm² es el área de la sección, no el forro.' }],
+    respuesta: [dF('120 cm²')] });
   EJ2.push({ nivel: 3, titulo: 'Recto y oblicuo',
     enunciado: 'Un prisma recto y un prisma oblicuo tienen la misma base de 10 cm². Las aristas del recto miden 6 cm; las del oblicuo, 12 cm, a 30° de la base. ¿Cómo son sus volúmenes?',
     datos: [D.vOblicuo, D.hTheta, NOTABLES[30]],
@@ -880,16 +889,18 @@
   function pirFig(l, h, o = {}) {
     const s = o.esc || 0.4, y0 = -h * s / 2, c = l * s / 2, k = o.pasos || {};
     const P = [[-c, y0, c], [c, y0, c], [c, y0, -c], [-c, y0, -c], [0, y0 + h * s, 0]], S = cuerpo(P, 'S');
-    const O = [0, y0, 0], M = [0, y0, c];
+    // M: punto medio del lado derecho de la base. Así r va de lado y Ap baja por la cara de la derecha, lejos de h
+    // (lector en frío, 23 dic: con M adelante, h, r y Ap se encimaban).
+    const O = [0, y0, 0], M = [c, y0, 0];
     const segs = [];
     if (o.lado) segs.push({ de: 'S0', a: 'S1', grosor: 'fino', texto: tx(o.lado) });
-    if (o.h !== undefined) segs.push({ de: 'S4', a: 'O', color: 'i', grosor: 'variable', discontinua: true, texto: tx(o.h), lado: o.hLado ?? -1, desde: k.h || 0 });
-    if (o.r !== undefined) segs.push({ de: 'O', a: 'M', grosor: 'fino', discontinua: true, texto: tx(o.r), lado: -1, desde: k.r || 0 });
+    if (o.h !== undefined) segs.push({ de: 'S4', a: 'O', color: 'i', grosor: 'variable', discontinua: true, texto: tx(o.h), lado: o.hLado ?? 1, desde: k.h || 0 });
+    if (o.r !== undefined) segs.push({ de: 'O', a: 'M', grosor: 'fino', discontinua: true, texto: tx(o.r), lado: 1, desde: k.r || 0 });
     if (o.ap !== undefined) segs.push({ de: 'S4', a: 'M', color: 'o', grosor: 'variable', texto: tx(o.ap), lado: 1, desde: k.ap || 0 });
     if (o.e !== undefined) segs.push({ de: 'S4', a: 'S2', grosor: 'variable', texto: tx(o.e), lado: 1, desde: k.e || 0 });
     const regs = [];
-    if (o.h !== undefined && o.r !== undefined) regs.push(escuadra(O, [0, 1, 0], [0, 0, 1], 0.22, { color: 'i', desde: k.r || 0 }));
-    if (o.cara) regs.push({ puntos: [P[0], P[1], P[4]], color: 'f', opacidad: 0.22, desde: k.cara || 0 });
+    if (o.h !== undefined && o.r !== undefined) regs.push(escuadra(O, [0, 1, 0], [1, 0, 0], 0.22, { color: 'i', desde: k.r || 0 }));
+    if (o.cara) regs.push({ puntos: [P[1], P[2], P[4]], color: 'f', opacidad: 0.22, desde: k.cara || 0 });
     return {
       alt: o.alt, tresD: o.tresD || { giro: -22, alza: 16 }, vista: o.vista || vistaDe(P, o.tresD || { giro: -22, alza: 16 }, 0.8, 0.45), alto: o.alto,
       puntos: [...S.puntos, pt('O', O, { sinPunto: true }), pt('M', M, { sinPunto: true })], solidos: [S.solido], regiones: regs, segmentos: segs,
@@ -1181,6 +1192,16 @@
         { de: 'P3', a: 'P4', grosor: 'fino', color: 'i', texto: `${c}`, lado: 1 }] : [] };
   }
   // La vista del juego encierra la caja más grande (4 por 4 por 4) con sus tres piezas separadas, y nada más.
+  // Lee (lector en frío, 23 dic: la caja con todas sus diagonales no dejaba ver nada): la caja entera y UNA pirámide,
+  // con punta en la esquina de arriba a la izquierda y base en la cara de la derecha. Cuántas caben lo descubre el juego.
+  function unaPir() {
+    const x0 = -3 * S4 / 2, x1 = 3 * S4 / 2, y0 = -S4, y1 = S4, z0 = -S4, z1 = S4, O = [x0, y1, z1];
+    const caja = [[x0, y0, z1], [x1, y0, z1], [x1, y0, z0], [x0, y0, z0], [x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]];
+    const base = [[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]], A = cuerpo(caja, 'S'), B = cuerpo([...base, O], 'T');
+    return { alt: 'Una caja de 3 por 2 por 2. Dentro, una pirámide con la punta en una esquina de arriba y la base en la cara lejana de la derecha.', tresD: { giro: -30, alza: 22 },
+      vista: vistaDe(caja, { giro: -30, alza: 22 }, 0.8, 0.5), puntos: [...A.puntos, ...B.puntos], solidos: [A.solido, B.solido],
+      regiones: [{ puntos: base, opacidad: 0.25 }], segmentos: [] };
+  }
   const VISTA4 = (() => { const m = 4 * S4 / 2, d = 0.75, caja = [-m, m].flatMap(x => [-m, m].flatMap(y => [-m, m].map(z => [x, y, z])));
     return vistaDe([...caja, ...[[d, 0, 0], [0, -d, 0], [0, 0, -d]].flatMap(t => caja.map(p => sum(p, t)))], { giro: -30, alza: 22 }, 0.12, 0.12); })();
   const tercio = V => (V % 3 === 0 ? `${V / 3}` : `${V}/3`);
@@ -1279,13 +1300,22 @@
     solucion: [{ texto: 'El cubo mide 4³ = 64; la pirámide, 16 · 3 ÷ 3 = 16.', ecuacion: junto(['64 + 16 = ', dF('80 cm³')]) },
       { texto: '112 cm³ olvida el tercio; 88 cm³ divide entre 2; 64 cm³ es el cubo solo; 16 cm³ es la pirámide sola.' }],
     respuesta: [dF('80 cm³')] });
-  EJ4.push({ nivel: 3, titulo: 'La esquina de una caja',
-    enunciado: 'De una esquina de una caja se corta una pirámide cuyas tres aristas, de 3 cm, 4 cm y 6 cm, son perpendiculares entre sí. ¿Cuál es su volumen?',
-    datos: [D.triangulo, D.vPir],
-    alternativas: ['72 cm³', '24 cm³', '36 cm³', '12 cm³', '6 cm³'],
-    solucion: [{ texto: 'Su base es el triángulo rectángulo de catetos 3 y 4, de área 6; la altura es la tercera arista, 6:', ecuacion: junto(['V = 6 · ', dI('6'), ' ÷ 3 = ', dF('12 cm³')]) },
-      { texto: '72 cm³ es la caja de 3 por 4 por 6; 24 cm³ toma la base sin dividir entre 2; 36 cm³ olvida el tercio; 6 cm³ es el área de la base.' }],
-    respuesta: [dF('12 cm³')] });
+  EJ4.push({ nivel: 3, titulo: 'Las esquinas de un cubo',
+    // El cubo de 6 y una de sus esquinas: la pirámide de tres aristas de 3 (a escala) que se corta; las otras 7, iguales.
+    figura: fig((() => { const s = 0.3, c = 3 * s, P = []; for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) P.push([sx * c, sy * c, sz * c]);
+      const V = [c, c, c], Q = [V, [0, c, c], [c, 0, c], [c, c, 0]], A = cuerpo(P, 'S'), B = cuerpo(Q, 'T'), td = { giro: -28, alza: 22 };
+      return { alt: 'Un cubo de 6 cm de arista; en su esquina de arriba, adelante a la derecha, la pirámide que se corta: tres aristas de 3 cm que salen del vértice.', tresD: td, vista: vistaDe(P, td, 0.8, 0.5),
+        puntos: [...A.puntos, ...B.puntos, pt('X', [-c, -c, c], { sinPunto: true }), pt('Y', [c, -c, c], { sinPunto: true })], solidos: [A.solido],
+        regiones: [{ puntos: [Q[1], Q[2], Q[3]], color: 'f', opacidad: 0.3 }, { puntos: [Q[0], Q[1], Q[2]], color: 'f', opacidad: 0.18 }, { puntos: [Q[0], Q[2], Q[3]], color: 'f', opacidad: 0.18 }],
+        segmentos: [{ de: 'X', a: 'Y', grosor: 'fino', texto: '6 cm', lado: -1 }, { de: 'T1', a: 'T2', color: 'f', grosor: 'fino' }, { de: 'T2', a: 'T3', color: 'f', grosor: 'fino' }, { de: 'T3', a: 'T1', color: 'f', grosor: 'fino' },
+          { de: 'T0', a: 'T2', grosor: 'fino', texto: '3 cm', lado: 1 }] }; })()),
+    enunciado: 'De cada una de las 8 esquinas de un cubo de 6 cm de arista se corta una pirámide cuyas tres aristas, perpendiculares entre sí, miden 3 cm. ¿Qué volumen queda?',
+    datos: [D.cubo, D.triangulo, D.vPir],
+    alternativas: ['108 cm³', '211,5 cm³', '36 cm³', '180 cm³', '144 cm³'],
+    solucion: [{ texto: 'Cada esquina es una pirámide de base 3 · 3 ÷ 2 = 4,5 y altura 3, la tercera arista:', ecuacion: junto(['V = 4,5 · ', dI('3'), ' ÷ 3 = 4,5']) },
+      { texto: 'Son 8 esquinas, 8 · 4,5 = 36, y el cubo tiene 6³ = 216:', ecuacion: junto(['216 − 36 = ', dF('180 cm³')]) },
+      { texto: '108 cm³ olvida el tercio en cada esquina; 211,5 cm³ quita una sola esquina; 36 cm³ es lo que se quita; 144 cm³ toma la base de cada esquina sin dividir entre 2.' }],
+    respuesta: [dF('180 cm³')] });
   EJ4.push({ nivel: 3, titulo: 'Mismo volumen, otra altura',
     enunciado: 'Un prisma y una pirámide tienen la misma base y el mismo volumen. El prisma mide 5 cm de alto. ¿Cuánto mide la pirámide?',
     datos: [D.vPrisma, D.vPir],
@@ -1350,12 +1380,12 @@
   // volumen de unos 2,6 millones de m³ (Wikipedia, con Petrie; comprobado con el buscador, 23 dic 2026).
   // Cuentas: 230² · 146,6 ÷ 3 ≈ 2 585 000; sin dividir ≈ 7 755 000; ÷ 2 ≈ 3 878 000.
   const MUNDO4 = {
-    hecho: 'Keops: unos 2,6 millones de metros cúbicos',
+    hecho: 'Keops: una montaña de piedra con forma de pirámide',
     parrafos: [
       'La Gran Pirámide de Guiza, en Egipto, se terminó hace unos 4500 años. Cuando era nueva medía unos 146,6 m de alto, y su base cuadrada tiene unos 230 m de lado.',
       'Por dentro es casi toda de bloques de piedra caliza y granito. Saber su volumen sirve para estimar cuántos bloques se movieron: con un poco más de un metro cúbico por bloque, se habla de más de dos millones.',
     ],
-    figura: fig(pirFig(230, 146.6, { esc: 0.011, lado: '230 m', h: dI('146,6 m'), alt: 'La Gran Pirámide: base cuadrada de unos 230 m de lado y unos 146,6 m de altura.' })),
+    figura: fig(pirFig(230, 146.6, { esc: 0.011, lado: '230 m', h: dI('146,6 m'), hLado: -1, alt: 'La Gran Pirámide: base cuadrada de unos 230 m de lado y unos 146,6 m de altura.' })),
     pregunta: {
       texto: '¿Cuál es, más o menos, el volumen de la Gran Pirámide?',
       opciones: [
@@ -1380,7 +1410,7 @@
     lee: {
       tarjetas: [
         { titulo: 'Partir una caja', texto: 'Desde una esquina de una caja se pueden trazar pirámides cuya punta es esa esquina y cuya base es una cara lejana. Así la caja queda partida en pirámides, sin huecos.',
-          pieza: GF, dibujo: fig(tresFig(3, 2, 2, false, { alt: 'Una caja de 3 por 2 por 2, todavía entera.' })) },
+          pieza: GF, dibujo: fig(unaPir()) },
         { titulo: 'La altura de cada pirámide', texto: 'La altura de una pirámide va de la punta al plano de la base, a escuadra. En estas pirámides es la arista de la caja que sale de la esquina hacia esa base.' },
         { titulo: 'Qué mirar al jugar', texto: 'Vas a cambiar las medidas de la caja y separar sus pirámides. Cuenta cuántas son y compara sus volúmenes con el de la caja.' },
       ],
@@ -1401,7 +1431,7 @@
       controles: [
         { id: 'a', etiqueta: 'largo a', min: 1, max: 4, paso: 1, inicio: 3, unidad: '', decimales: 0 },
         { id: 'b', etiqueta: 'fondo b', min: 1, max: 4, paso: 1, inicio: 2, unidad: '', decimales: 0 },
-        { id: 'c', etiqueta: 'alto c', min: 1, max: 4, paso: 1, inicio: 1, unidad: '', decimales: 0, color: 'c-i' },
+        { id: 'c', etiqueta: 'alto c', min: 1, max: 4, paso: 1, inicio: 2, unidad: '', decimales: 0, color: 'c-i' },
         { id: 'sep', etiqueta: 'pirámides', opciones: [{ valor: 'no', texto: 'juntas' }, { valor: 'si', texto: 'separadas' }] },
       ],
       dibujo: v => ({ datos: tres4(v), estado: {} }),
@@ -1461,9 +1491,11 @@
     const segs = [{ de: 'S0', a: 'S1', grosor: 'fino', texto: tx(o.lado) }];
     if (o.lado1) segs.push({ de: 'Q0', a: 'Q1', grosor: 'fino', texto: tx(o.lado1) });
     if (o.h1) segs.push({ de: 'Q4', a: 'K', color: 'i', grosor: 'variable', discontinua: true, texto: tx(o.h1), lado: -1 });
+    // o.h2: la altura del tronco, del centro de la base al del corte (lector en frío: sin ella, el tronco parecía más alto).
+    if (o.h2) segs.push({ de: 'B0', a: 'Kc', color: 'i', grosor: 'variable', discontinua: true, texto: tx(o.h2), lado: -1 });
     return {
       alt: o.alt, tresD: { giro: -22, alza: 18 }, vista: o.vista || vistaDe([...base, sum(V, [0, up, 0])], { giro: -22, alza: 18 }, 0.9, 0.5), alto: o.alto,
-      puntos: [...(h1 < H ? T.puntos : []), ...P.puntos, pt('K', [0, yc + up, 0], { sinPunto: true })],
+      puntos: [...(h1 < H ? T.puntos : []), ...P.puntos, pt('K', [0, yc + up, 0], { sinPunto: true }), pt('B0', [0, y0, 0], { sinPunto: true }), pt('Kc', [0, yc, 0], { sinPunto: true })],
       solidos: [...(h1 < H ? [T.solido] : []), P.solido],
       regiones: h1 < H ? [{ puntos: cor.map(p => sum(p, [0, up, 0])), opacidad: 0.22 }] : [{ puntos: base, opacidad: 0.22 }],
       segmentos: segs,
@@ -1543,24 +1575,24 @@
   EJ5.push({ nivel: 3, titulo: 'El forro del tronco',
     enunciado: 'Un tronco de pirámide regular tiene bases cuadradas de 8 cm y 2 cm de lado, y 4 cm de altura. ¿Cuánto mide su área lateral?',
     datos: [D.trapecio, D.pit],
-    alternativas: ['80 cm²', '200 cm²', '168 cm²', '100 cm²', '40 cm²'],
+    alternativas: ['80 cm²', '200 cm²', '168 cm²', '100 cm²', '25 cm²'],
     solucion: [{ texto: 'En el corte por el medio, la apotema del tronco sube 4 y se corre (8 − 2) ÷ 2 = 3:', ecuacion: junto([dO('Ap'), ' = √(4² + 3²) = 5']) },
       { texto: 'Cuatro trapecios de bases 8 y 2 y altura 5:', ecuacion: junto(['4 · (8 + 2) ÷ 2 · 5 = ', dF('100 cm²')]) },
-      { texto: '80 cm² usa la altura en vez de la apotema; 200 cm² no divide entre 2; 168 cm² suma las dos bases; 40 cm² toma un solo trapecio con la altura.' }],
+      { texto: '80 cm² usa la altura en vez de la apotema; 200 cm² no divide entre 2; 168 cm² suma las dos bases; 25 cm² es un solo trapecio: son cuatro.' }],
     respuesta: [dF('100 cm²')] });
-  EJ5.push({ nivel: 3, titulo: 'No es el promedio',
-    enunciado: 'Un tronco de pirámide tiene bases de 9 cm² y 36 cm², y 5 cm de altura. ¿Cuál es su volumen?',
+  EJ5.push({ nivel: 3, titulo: 'La altura que falta',
+    enunciado: 'Un tronco de pirámide tiene bases cuadradas de 6 cm y 3 cm de lado, y un volumen de 105 cm³. ¿Cuánto mide su altura?',
     datos: [D.vTronco],
-    alternativas: ['112,5 cm³', '315 cm³', '105 cm³', '180 cm³', '225 cm³'],
-    solucion: [{ texto: 'La raíz del producto es √324 = 18, y 9 + 36 + 18 = 63:', ecuacion: junto(['V = 5 · 63 ÷ 3 = ', dF('105 cm³')]) },
-      { texto: '112,5 cm³ es el promedio de las bases por la altura; 315 cm³ no divide entre 3; 180 cm³ es el prisma de la base mayor; 225 cm³ suma las bases y multiplica por 5.' }],
-    respuesta: [dF('105 cm³')] });
+    alternativas: ['5/3 cm', '7 cm', '5 cm', '14/3 cm', '15 cm'],
+    solucion: [{ texto: 'Las bases miden 36 y 9, y √(36 · 9) = 18. Entre paréntesis queda 36 + 9 + 18 = 63:', ecuacion: junto([dI('h'), ' ÷ 3 · 63 = 105', FL, '21 · ', dI('h'), ' = 105', FL, dI('h'), ' = ', dF('5 cm')]) },
+      { texto: '5/3 cm olvida dividir entre 3; 7 cm deja fuera la raíz, 18; 14/3 cm usa el promedio de las bases, 22,5, como en un prisma; 15 cm pasa el 3 al otro lado al revés, 105 · 3 ÷ 21.' }],
+    respuesta: [dF('5 cm')] });
   EJ5.push({ nivel: 3, titulo: 'Desde el volumen del tronco',
     enunciado: 'Una pirámide de 81 cm³ y 9 cm de altura se corta paralela a la base. El tronco que queda mide 78 cm³. ¿Cuánto mide la altura de la pirámide de arriba?',
     datos: [D.k23],
     alternativas: ['1 cm', '3 cm', '6 cm', '√3 cm', '9 cm'],
     solucion: [{ texto: 'La punta mide 81 − 78 = 3, un 1/27 del total: k³ = 1/27 y k = 1/3.', ecuacion: junto(['9 · 1/3 = ', dF('3 cm')]) },
-      { texto: '1 cm usa k² en vez de k³; 6 cm es la altura del tronco; √3 cm saca raíz cuadrada de 3; 9 cm es la altura entera.' }],
+      { texto: '1 cm multiplica la altura por k², 9 · 1/9; 6 cm es la altura del tronco; √3 cm usa la razón de las áreas, k² = 3/81, en vez de la de los volúmenes; 9 cm es la altura entera.' }],
     respuesta: [dF('3 cm')] });
   EJ5.push({ nivel: 3, titulo: 'Tanques semejantes',
     enunciado: 'Dos tanques tienen la misma forma y el grande mide el doble de alto que el chico. Al chico le caben 500 L. ¿Cuántos litros le caben al grande?',
@@ -1612,7 +1644,9 @@
         sentido: `Queda entre la pirámide chica y el prisma de la base mayor, ${B1 * h} cm³.` }, respuesta: [dF(cm3(V))] };
   }
   const TIPOS5 = [punta5, seccion5, tronco5];
-  const PRED5 = 'Una pirámide se corta con un plano paralelo a la base, a la mitad de su altura. ¿Qué fracción del volumen de la pirámide entera tiene la pirámide de arriba?';
+  // La Predice pregunta por el tronco contra la punta, no por la fracción de la punta: la mesa «Escala al cubo» del
+  // laboratorio (que no se toca) muestra «volúmenes ×0,125» con k = 1/2 y su invitación dice «un octavo» (cierre, 23 dic).
+  const PRED5 = 'Una pirámide se corta con un plano paralelo a la base, a la mitad de su altura: arriba queda una pirámide chica y abajo, un tronco. ¿Cuántas veces cabe la pirámide chica en el tronco?';
 
   // En el mundo (idea 5). Galileo, «Dos nuevas ciencias» (1638), segunda jornada: un animal agrandado necesita huesos
   // desproporcionadamente gruesos, porque el peso crece con el volumen y la resistencia con el área del corte del hueso
@@ -1623,7 +1657,15 @@
       'En 1638, el italiano Galileo Galilei publicó su libro «Dos nuevas ciencias». Allí explica que un animal no puede agrandarse a cualquier tamaño conservando su forma: sus huesos terminarían quebrándose.',
       'El peso de un cuerpo va con su volumen, pero lo que aguanta un hueso va con el área de su corte. Por eso dibujó el hueso de un animal grande mucho más grueso, en proporción, que el de uno chico.',
     ],
-    figura: fig(cortePir(6, 9, 3, { esc: 0.26, sube: 2, alt: 'Una pirámide chica y una grande de la misma forma: los largos de la grande son el triple.' })),
+    // Dos huesos simplificados como columnas de la misma forma, la grande con todos sus largos triples (a escala), y el
+    // corte de cada una sombreado: ese corte es el que aguanta el peso (lector en frío, 23 dic: la pirámide no lo contaba).
+    figura: fig((() => { const s = 0.16, col = (x, l, pre) => { const c = l * s / 2, y0 = -4.5 * s, P = [[x - c, y0, c], [x + c, y0, c], [x + c, y0, -c], [x - c, y0, -c]];
+      const Q = [...P, ...P.map(p => [p[0], y0 + 3 * l * s, p[2]])], yc = y0 + 1.5 * l * s; return { C: cuerpo(Q, pre), corte: P.map(p => [p[0], yc, p[2]]) }; };
+      const a = col(-1.5 * s * 3, 1, 'A'), b = col(1.2 * s * 3, 3, 'B'), td = { giro: -24, alza: 20 }, todos = [...a.C.puntos, ...b.C.puntos].map(p => [p.x, p.y, p.z]);
+      return { alt: 'Dos huesos dibujados como columnas de la misma forma: la grande mide el triple que la chica en largo, ancho y grueso. En cada una se sombrea su corte, el que carga el peso.',
+        tresD: td, vista: vistaDe(todos, td, 0.8, 0.5), puntos: [...a.C.puntos, ...b.C.puntos], solidos: [a.C.solido, b.C.solido],
+        regiones: [{ puntos: a.corte, opacidad: 0.35 }, { puntos: b.corte, opacidad: 0.35 }],
+        segmentos: [{ de: 'A1', a: 'A5', grosor: 'fino', texto: '1', lado: -1 }, { de: 'B0', a: 'B4', grosor: 'fino', texto: '3', lado: 1 }] }; })()),
     pregunta: {
       texto: 'Si un animal fuera 3 veces más grande en todas sus medidas, ¿cuántas veces más peso cargaría cada centímetro cuadrado de sus huesos?',
       opciones: [
@@ -1666,7 +1708,7 @@
       ],
       controles: [{ id: 'h1', etiqueta: 'altura de la punta', min: 1, max: 6, paso: 1, inicio: 4, unidad: '', decimales: 0, color: 'c-i' }],
       dibujo: v => ({ datos: corte5(v), estado: {} }),
-      lectura: v => [junto([{ sub: [dI('h'), '1'] }, ` = ${v.h1}`, SEP, dO('k'), ` = ${v.h1}/6${fr(v.h1, 6) === `${v.h1}/6` ? '' : ` = ${fr(v.h1, 6)}`}`]), SEP, junto([`área ${fr(16 * v.h1 * v.h1, 36)} de 16`])],
+      lectura: v => [junto([{ sub: [dI('h'), '1'] }, ` = ${v.h1}`, SEP, dO('k'), ` = ${v.h1}/6${fr(v.h1, 6) === `${v.h1}/6` ? '' : ` = ${fr(v.h1, 6)}`}`]), SEP, junto([`corte ${fr(16 * v.h1 * v.h1, 36)}, base 16`])],
       minimo: 3,
     },
     predice: {
@@ -1674,30 +1716,30 @@
       datos: ['Una pirámide de arriba y la entera tienen la misma forma.'],
       voz: 'Viste lados y áreas. ¿Y el volumen?',
       opciones: [
-        { id: 'c', texto: '1/8', correcta: true },
-        { id: 'mitad', texto: '1/2', error: 'GE2', siFuera: 'La altura es la mitad, pero la pirámide también se angosta a lo ancho y a lo hondo. El volumen se achica tres veces.' },
-        { id: 'cuarto', texto: '1/4', error: 'GE2', siFuera: '1/4 es lo que se achica el área del corte, que tiene dos medidas. El volumen tiene tres: (1/2)³.' },
-        { id: 'tronco', texto: '7/8', error: 'GE-PP6', siFuera: '7/8 es lo que queda abajo, en el tronco. La de arriba es la parte chica.' },
+        { id: 'c', texto: '7 veces', correcta: true },
+        { id: 'igual', texto: '1 vez: son iguales', error: 'GE2', siFuera: 'Las dos partes tienen la misma altura, pero el tronco es mucho más ancho. La punta es la mitad en sus tres direcciones: 1/8 de la pirámide.' },
+        { id: 'areas', texto: '3 veces', error: 'GE2', siFuera: 'Así sería con las áreas: el corte es 1/4 de la base y 4 − 1 = 3. El volumen tiene tres medidas: la punta es (1/2)³ = 1/8.' },
+        { id: 'entera', texto: '8 veces', error: 'GE-PP6', siFuera: '8 veces cabe la punta en la pirámide entera. El tronco es la entera sin la punta: una vez menos.' },
       ],
       dibujo: fig(cortePir(4, 6, 3, { vista: VISTA5, lado: '4', alt: 'Una pirámide cortada paralela a la base a la mitad de su altura.' })),
       revelar: fig(cortePir(4, 6, 3, { vista: VISTA5, sube: 1, lado: '4', lado1: '2', alt: 'La punta levantada: lado 2 en vez de 4, altura 3 en vez de 6.' })),
-      coincide: 'Coincide: con k = 1/2, el volumen va con (1/2)³ = 1/8.',
-      noCoincide: 'Revisemos: la punta mide la mitad en sus tres direcciones. 1/2 · 1/2 · 1/2 = 1/8.',
+      coincide: 'Coincide: la punta es (1/2)³ = 1/8 de la pirámide y el tronco, 7/8. Caben 7 puntas.',
+      noCoincide: 'Revisemos: la punta mide la mitad en sus tres direcciones, 1/8 de la pirámide. El tronco tiene 7/8: 7 puntas.',
     },
     mira: {
       pieza: GF,
-      datos: cortePir(4, 6, 3, { vista: VISTA5, sube: 1, lado: '4', lado1: '2', h1: dI('3'), alt: 'La punta separada del tronco: lado 2 y altura 3.' }),
+      datos: cortePir(4, 6, 3, { vista: VISTA5, sube: 1, lado: '4', lado1: '2', h1: dI('3'), h2: dI('3'), alt: 'La punta separada del tronco: lado 2 y altura 3; el tronco, abajo, también mide 3 de alto.' }),
       voz: 'Mira cuántas medidas se achican a la mitad.',
       pasos: [
         { estado: {}, texto: 'La punta tiene la mitad de altura que la pirámide:', ecuacion: junto([dO('k'), ' = 3/6 = 1/2']) },
         { estado: {}, texto: 'Su base también tiene la mitad del lado: 2 de 4. El área del corte es 1/4 de la base, como en el juego.' },
         { estado: {}, texto: 'El volumen es base por altura entre 3: un cuarto de base por la mitad de altura.', ecuacion: junto(['1/4 · 1/2 = (1/2)³ = ', dF('1/8')]) },
-        { estado: {}, texto: 'Lo que queda abajo, el tronco, tiene el resto:', ecuacion: junto(['1 − 1/8 = 7/8']) },
+        { estado: {}, texto: 'Lo que queda abajo, el tronco, tiene el resto: siete puntas.', ecuacion: junto(['1 − 1/8 = 7/8 = 7 · 1/8']) },
       ],
     },
     regla: {
       texto: 'Un corte paralelo a la base deja arriba una pirámide semejante a la entera, con razón k entre sus alturas desde la punta. Sus largos van con k, sus áreas con k² y sus volúmenes con k³. El tronco es la pirámide menos la punta, o directamente:',
-      ecuacion: [junto([dO('k'), ' = ', frac({ sub: [dI('h'), '1'] }, dI('h')), ';  áreas · ', dO('k'), '²;  volúmenes · ', dO('k'), '³']), '   ',
+      ecuacion: [junto([dO('k'), ' = ', frac({ sub: [dI('h'), '1'] }, dI('h')), ';  áreas · ', dO('k'), '²;  volúmenes · ', dO('k'), '³.']), '      Tronco:  ',
         junto([dF('V'), ' = ', frac('h', '3'), ' · (B₁ + B₂ + √(B₁ · B₂))'])],
       condicion: 'el corte es paralelo a la base. h₁ y h se miden desde la punta; en la fórmula del tronco, h es su altura y B₁ y B₂, sus bases.',
       voz: 'Largo, k; área, k²; volumen, k³.',
@@ -1719,7 +1761,7 @@
   // verticales hs = [h₁, h₂, h₃] en A, B y C. o.m: rótulo de la altura sobre el baricentro G; o.rot: rótulos de las
   // aristas; o.base: los catetos; o.recto: una tapa horizontal a la altura m (el prisma recto que lo iguala).
   const TB = [[0, 0], [5, 0], [0, 4]];
-  const TD6 = { giro: -34, alza: 30 };
+  const TD6 = { giro: 25, alza: 24 };
   function tpFig(hs, o = {}) {
     const s = o.esc || 0.38, gx = 5 / 3, gz = 4 / 3, P0 = TB.map(([x, z]) => [(x - gx) * s, -2.6, -(z - gz) * s]);
     const y = h => -2.6 + h * s, Pt = P0.map((p, i) => [p[0], y(hs[i]), p[2]]), m = (hs[0] + hs[1] + hs[2]) / 3;
@@ -1794,19 +1836,19 @@
     solucion: [{ texto: 'El promedio es 6 ÷ 3 = 2:', ecuacion: junto(['V = 10 · ', dI('2'), ' = ', dF('20 cm³')]) },
       { texto: 'El sólido es una pirámide de base 10 y altura 6, y su regla da lo mismo: 10 · 6 ÷ 3 = 20.' }],
     respuesta: [dF('20 cm³')] });
-  EJ6.push({ nivel: 3, titulo: 'Aristas 3, 6 y 9',
-    enunciado: 'Un tronco de prisma triangular recto tiene una base de 10 cm² y aristas laterales de 3 cm, 6 cm y 9 cm. ¿Cuál es su volumen?',
-    datos: [D.vTP],
-    alternativas: ['90 cm³', '30 cm³', '180 cm³', '60 cm³', '45 cm³'],
-    solucion: [{ texto: 'El promedio es 18 ÷ 3 = 6:', ecuacion: junto(['V = 10 · ', dI('6'), ' = ', dF('60 cm³')]) },
-      { texto: '90 cm³ usa la arista mayor; 30 cm³, la menor; 180 cm³ suma las aristas sin dividir; 45 cm³ promedia solo dos aristas, 3 y 6.' }],
-    respuesta: [dF('60 cm³')] });
+  EJ6.push({ nivel: 3, titulo: 'Base equilátera',
+    enunciado: 'La base de un tronco de prisma recto es un triángulo equilátero de 2√3 cm de lado, y sus aristas laterales miden 2 cm, 4 cm y 6 cm. ¿Cuál es su volumen?',
+    datos: [D.equilatero, D.vTP],
+    alternativas: ['36√3 cm³', '18√3 cm³', '24√3 cm³', '12√3 cm³', '6√3 cm³'],
+    solucion: [{ texto: 'La base mide (2√3)² · √3 ÷ 4 = 3√3, y el promedio de las aristas es 12 ÷ 3 = 4:', ecuacion: junto(['V = 3√3 · ', dI('4'), ' = ', dF('12√3 cm³')]) },
+      { texto: '36√3 cm³ suma las aristas sin dividir; 18√3 cm³ usa la arista mayor; 24√3 cm³ toma la base como lado por altura, 2√3 · 3, sin dividir entre 2; 6√3 cm³ usa la arista menor.' }],
+    respuesta: [dF('12√3 cm³')] });
   EJ6.push({ nivel: 3, titulo: 'Un montículo de tierra',
     enunciado: 'Sobre un terreno triangular de 50 m² hay un relleno de tierra con la cara de arriba plana. En las tres esquinas el relleno mide 1 m, 2 m y 3 m de alto. ¿Cuánta tierra hay?',
     datos: [D.vTP],
-    alternativas: ['150 m³', '100 m³', '300 m³', '50 m³', '200 m³'],
+    alternativas: ['150 m³', '100 m³', '300 m³', '50 m³', '125 m³'],
     solucion: [{ texto: 'Es un tronco de prisma recto; el promedio de las alturas es 2:', ecuacion: junto(['V = 50 · ', dI('2'), ' = ', dF('100 m³')]) },
-      { texto: '150 m³ usa la mayor; 300 m³ suma sin dividir; 50 m³ usa la menor; 200 m³ multiplica por 4, como si hubiera cuatro esquinas.' }],
+      { texto: '150 m³ usa la mayor; 300 m³ suma sin dividir; 50 m³ usa la menor; 125 m³ promedia solo dos esquinas, 2 y 3.' }],
     respuesta: [dF('100 m³')] });
   EJ6.push({ nivel: 3, titulo: 'Tres trapecios',
     enunciado: 'La base de un tronco de prisma recto es un triángulo equilátero de 4 cm de lado, y sus aristas laterales miden 2 cm, 4 cm y 6 cm. ¿Cuánto mide su área lateral?',
@@ -1815,13 +1857,14 @@
     solucion: [{ texto: 'Cada arista está en dos caras, así que las tres caras suman (2 + 4) ÷ 2 · 4 + (4 + 6) ÷ 2 · 4 + (6 + 2) ÷ 2 · 4:', ecuacion: junto(['12 + 20 + 16 = ', dF('48 cm²')]) },
       { texto: '96 cm² no divide entre 2; 24 cm² es el perímetro por 2, la arista menor; 72 cm² usa la arista mayor en todas; 16 cm² toma una sola cara.' }],
     respuesta: [dF('48 cm²')] });
-  EJ6.push({ nivel: 3, titulo: 'Desde el volumen',
-    enunciado: 'Un tronco de prisma triangular recto de base 12 cm² mide 72 cm³. Dos de sus aristas miden 5 cm y 7 cm. ¿Cuánto mide la tercera?',
-    datos: [D.vTP],
-    alternativas: ['18 cm', '1 cm', '12 cm', '3 cm', '6 cm'],
-    solucion: [{ texto: 'El promedio es 72 ÷ 12 = 6; las tres suman 18:', ecuacion: junto(['18 − 5 − 7 = ', dF('6 cm')]) },
-      { texto: '18 cm es la suma de las tres; 1 cm resta las dos conocidas del promedio, 6, en vez de la suma; 12 cm suma las dos conocidas; 3 cm reparte 18 − 12 entre 2.' }],
-    respuesta: [dF('6 cm')] });
+  EJ6.push({ nivel: 3, titulo: 'Un corte paralelo encima',
+    enunciado: 'Un tronco de prisma triangular recto de base 12 cm² tiene aristas de 2 cm, 5 cm y 8 cm. Un corte paralelo a la base, a 2 cm de altura, lo parte. ¿Qué volumen queda arriba?',
+    datos: [D.vTP, D.vPrisma],
+    alternativas: ['60 cm³', '24 cm³', '54 cm³', '108 cm³', '36 cm³'],
+    solucion: [{ texto: 'Abajo queda un prisma recto de 2 cm de alto; arriba, otro tronco con aristas de 0, 3 y 6 cm:', ecuacion: junto(['V = 12 · (0 + 3 + 6) ÷ 3 = ', dF('36 cm³')]) },
+      { texto: 'Por resta da lo mismo: el tronco entero, 12 · 15 ÷ 3 = 60, menos el prisma de abajo, 12 · 2 = 24.' },
+      { texto: '60 cm³ es el tronco entero; 24 cm³ es el prisma de abajo; 54 cm³ promedia solo las aristas 3 y 6, sin la de 0; 108 cm³ suma 0 + 3 + 6 sin dividir entre 3.' }],
+    respuesta: [dF('36 cm³')] });
   EJ6.push({ nivel: 3, titulo: 'La cuña que sale',
     enunciado: 'Un prisma triangular recto de base 18 cm² y 10 cm de alto se corta en bisel: las aristas quedan de 10 cm, 10 cm y 4 cm. ¿Cuánto volumen sale con la cuña?',
     datos: [D.vPrisma, D.vTP],
@@ -1880,16 +1923,25 @@
 
   // En el mundo (idea 6). Método de la cuadrícula («borrow-pit method») para mover tierra: cada celda se calcula como su
   // área por el promedio de los cortes de sus esquinas (Universidad de Washington, CIVE 316; comprobado con el buscador,
-  // 23 dic 2026). Cuenta: (1,2 + 1,5 + 1,8 + 2,1) ÷ 4 = 1,65; 100 · 1,65 = 165.
+  // 23 dic 2026). Cuenta: (1,2 + 1,5 + 2,1 + 1,8) ÷ 4 = 1,65; 100 · 1,65 = 165. Con la cara plana (1,2 + 2,1 = 1,5 + 1,8), las
+  // dos mitades triangulares dan 50 · (1,2 + 1,5 + 2,1) ÷ 3 + 50 · (1,2 + 2,1 + 1,8) ÷ 3 = 80 + 85 = 165: la regla de la idea.
   const MUNDO6 = {
     hecho: 'Cuánta tierra sacar de un terreno',
     parrafos: [
       'Antes de construir, los ingenieros calculan cuánta tierra hay que excavar. Uno de los métodos más usados es el de la cuadrícula: se marca el terreno en celdas iguales y se mide el corte en cada esquina.',
-      'Cada celda se trata como un tronco de prisma recto: su volumen es el área de la celda por el promedio de los cortes de sus esquinas. Después se suman los volúmenes de todas las celdas para tener el total.',
+      'Si la cara de arriba de una celda es plana, su diagonal la parte en dos troncos de prisma triangulares. Al sumarlos, el volumen de la celda resulta ser su área por el promedio de los cortes de sus cuatro esquinas, y el total es la suma de todas las celdas.',
     ],
-    figura: fig(tpFig([2, 3, 4], { rot: ['2', '3', '4'], alt: 'Un bloque de tierra con forma de tronco de prisma: alturas distintas en sus esquinas.' })),
+    // La celda cuadrada de la pregunta, a escala (10 m de lado; cortes 1,2, 1,5, 2,1 y 1,8 en orden), con la cara de arriba
+    // plana (1,2 + 2,1 = 1,5 + 1,8) y la diagonal que la parte en dos troncos de prisma triangulares.
+    figura: fig((() => { const s = 0.24, c = 5 * s, hs = [1.2, 1.5, 2.1, 1.8], e = 1.4, y0 = -1.2, B = [[-c, y0, c], [c, y0, c], [c, y0, -c], [-c, y0, -c]];
+      const T = B.map((p, i) => [p[0], y0 + hs[i] * e, p[2]]), A = cuerpo([...B, ...T], 'S'), td = { giro: -30, alza: 22 };
+      return { alt: 'Una celda cuadrada de terreno de 10 m de lado: sus cuatro esquinas tienen cortes de 1,2 m, 1,5 m, 2,1 m y 1,8 m, en orden. Su cara de arriba es plana, y una diagonal la parte en dos troncos de prisma triangulares.',
+        tresD: td, vista: vistaDe([...B, ...T], td, 0.8, 0.5), puntos: A.puntos, solidos: [A.solido], regiones: [{ puntos: T, opacidad: 0.18 }],
+        segmentos: [{ de: 'S0', a: 'S4', color: 'i', grosor: 'variable', texto: '1,2', lado: 1 }, { de: 'S1', a: 'S5', color: 'i', grosor: 'variable', texto: '1,5', lado: -1 },
+          { de: 'S2', a: 'S6', color: 'i', grosor: 'variable', texto: '2,1', lado: -1 }, { de: 'S3', a: 'S7', color: 'i', grosor: 'variable', texto: '1,8', lado: 1 },
+          { de: 'S4', a: 'S6', grosor: 'fino', discontinua: true }] }; })()),
     pregunta: {
-      texto: 'Una celda de 100 m² tiene cortes de 1,2 m; 1,5 m; 1,8 m y 2,1 m en sus cuatro esquinas. ¿Cuánta tierra sale de ella?',
+      texto: 'Una celda cuadrada de 100 m², con la cara de arriba plana, tiene cortes de 1,2 m; 1,5 m; 2,1 m y 1,8 m en sus esquinas, en orden. ¿Cuánta tierra sale de ella?',
       opciones: [
         { id: 'c', texto: '165 m³', correcta: true },
         { id: 'max', texto: '210 m³', error: 'GE-PP4', siFuera: 'Usaste el corte mayor. Las otras esquinas son menos hondas.' },

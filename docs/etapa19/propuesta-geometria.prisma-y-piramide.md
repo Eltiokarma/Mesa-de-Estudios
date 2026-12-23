@@ -181,3 +181,6 @@ confunde con h, y queda en tinta gruesa al lado de la h turquesa. En las figuras
 7. **Avance:** bloque propio en `REHECHAS_E6` (`prediccionPPI`, `estudiadaPPI`): `prisma`, `piramide` y
    `tronco-de-piramide` cambian de Predice; `tronco-de-prisma` conserva su pregunta (4, 6 y 8 cm); quien terminó las
    seis de antes conserva «Ya la estudié».
+8. **Cierre (auditor, 23 dic).** La Predice 5 pasa a «¿cuántas veces cabe la pirámide chica en el tronco?» (7 veces),
+   porque la mesa «Escala al cubo», que no se toca, decía «un octavo». En la Predice 1, «32 m²» pasa a «32 m³» (una
+   opción con otra unidad se descarta sin pensar). Detalle en `rutinas/auditoria/geometria.prisma-y-piramide.md`.

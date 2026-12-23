@@ -84,7 +84,7 @@ test('cada predicción tiene una sola correcta, y su valor sale de las fórmulas
   const ap = Math.hypot(3, 8 / 2);
   assert.equal(val('piramide'), 4 * (8 * ap / 2));                  // cuatro triángulos de base 8 y altura Ap
   assert.equal(val('volumen-piramide'), (6 * 6 * 9 / 3) / (6 * 6)); // el agua del molde en la caja
-  assert.equal(val('tronco-de-piramide'), (1 / 2) ** 3);
+  assert.equal(val('tronco-de-piramide'), (1 - (1 / 2) ** 3) / (1 / 2) ** 3);  // el tronco entre la punta
   assert.equal(val('tronco-de-prisma'), 10 * (4 + 6 + 8) / 3);
   for (const i of def.ideas) {
     assert.equal(i.predice.opciones.filter(o => o.correcta).length, 1, i.id);
@@ -98,6 +98,10 @@ test('cada predicción tiene una sola correcta, y su valor sale de las fórmulas
   assert.equal(d('piramide', 'sin2'), 4 * 8 * 5);
   assert.equal(d('piramide', 'piso'), 80 + 64);
   assert.equal(d('volumen-piramide', 'mitad'), 4.5);
+  assert.equal(d('tronco-de-piramide', 'areas'), (1 - (1 / 2) ** 2) / (1 / 2) ** 2);
+  assert.equal(d('tronco-de-piramide', 'entera'), 1 / (1 / 2) ** 3);
+  assert.equal(d('prisma', 'lona'), 2 * 2.5 * 4 + 3 * 4);   // la lona (costados y piso), con unidad de volumen
+  assert.match(idea('prisma').predice.opciones.find(x => x.id === 'lona').texto, /m³$/, 'todas las opciones en m³ (cierre, 23 dic)');
   assert.equal(d('tronco-de-prisma', 'max'), 80);
   assert.equal(d('tronco-de-prisma', 'suma'), 180);
 });
@@ -203,13 +207,14 @@ test('los ejemplos con número dan lo que sale de las fórmulas de aquí', () =>
     prisma: [30 * 18 * 12, 15 * 8, 4 * 5 * 12, 2 * (60 + 24 + 40), null, 24 * 10 + 2 * 24, 4 * 1.5 / 2 * 3, 125, 2 * 1.5 * 1.2 * 1000, 40 * 25 * 2,
       20 * 10 * 5, 24 * 10, 6 * 2 * 1 + 3 * 1 / 2 * 2, (1 + 3) / 2 * 20 * 8, 4 * Math.sqrt(3)],
     'prisma-oblicuo': [120, 10 * SEN[30], 12 * 10 * SEN[53], 40, null, 16 * 5 * SEN[37], 9 * 10, 37, 30, 4 * 6 * SEN[60],
-      24 * Math.sqrt(100 - 36), 15 * 6 * SEN[30], 9 * 8 / 12, 12 * 5, null],
+      24 * Math.sqrt(100 - 36), 15 * 6 * SEN[30], 9 * 8 / 12, 12 * (60 * Math.sqrt(3) / (6 * 4 * Math.sqrt(3) / 4)), null],
     piramide: [5, 20 * 13, 360, 9 * 4, null, 24 * pirCoord(12, 8).ap, pirCoord(8, 7).e, Math.sqrt(25 - 9), 6 * 5, 12 * pirCoord(6, 4).ap,
       Math.sqrt(81 - 32), 20 * pirCoord(10, 12).ap + 100, 4 * 36 + 12 * pirCoord(6, 4).ap, Math.sqrt(25 - 16), 9 * Math.sqrt(3) * 5],
-    'volumen-piramide': [20, 120, 30, 6, null, 36 * 4 / 3, 72, 72, 144 * Math.sqrt(121 - 72) / 3, 42, 81 * 8 / 3 / 36, 216 - 72, 64 + 16, 3 * 4 / 2 * 6 / 3, 15],
+    'volumen-piramide': [20, 120, 30, 6, null, 36 * 4 / 3, 72, 72, 144 * Math.sqrt(121 - 72) / 3, 42, 81 * 8 / 3 / 36, 216 - 72, 64 + 16, 216 - 8 * (3 * 3 / 2 * 3 / 3), 15],
     'tronco-de-piramide': [4, 10, 28, 56, 9, 54 - 16, 24 / 3 * (900 + 400 + 600) / 1000, 12 - 12 * Math.sqrt(64 / 144), 108 - 4, 2 * 50 ** 3 / 1000,
-      4, 4 * (8 + 2) / 2 * Math.hypot(4, 3), 5 / 3 * (9 + 36 + 18), 9 / 3, 500 * 8],
-    'tronco-de-prisma': [60, 27, null, 7, 25, 9 + 20 + 20, 24 * 7, 9, 90 - 70, 20, 60, 100, 48, 6, 180 - 144],
+      4, 4 * (8 + 2) / 2 * Math.hypot(4, 3), 105 / ((36 + 9 + Math.sqrt(36 * 9)) / 3), 9 / 3, 500 * 8],
+    'tronco-de-prisma': [60, 27, null, 7, 25, 9 + 20 + 20, 24 * 7, 9, 90 - 70, 20, (2 * Math.sqrt(3)) ** 2 * Math.sqrt(3) / 4 * (2 + 4 + 6) / 3, 100, 48,
+      12 * ((2 + 5 + 8) / 3) - 12 * 2, 180 - 144],
   };
   for (const i of def.ideas) i.ejemplos.forEach((e, k) => {
     const x = esperado[i.id][k];
@@ -303,4 +308,54 @@ test('ningún rótulo de figura es un objeto', () => {
     for (let s = 0; s < 60; s++) { revisar(i.resuelve.generar(s), i.id + ' resuelve'); revisar(i.ahoraTu.generar(s), i.id + ' ahora tú'); }
   }
   assert.deepEqual(malos.slice(0, 5), []);
+});
+
+// ---------- Lector en frío (23 dic): problemas repetidos ----------
+// Dos problemas con los mismos números son el mismo problema aunque cambie la unidad o la pregunta (la lona de la
+// Predice 3 y el área lateral de «Ahora tú»). Y un ejemplo de nivel 3 no repite la estructura de uno de nivel 2 (lo que
+// se pide y las unidades de los datos): las tarjetas «La arista que falta» y «Desde el volumen» eran el mismo despeje.
+const numerosDe = t => (sinDuros(plano(t)).match(/\d+(?:,\d+)?/g) || []).join(' ');
+const estructura = t => {
+  t = sinDuros(plano(t));
+  const q = ((t.match(/¿[^?]*\?/g) || []).pop() || '').replace(/\d+(?:,\d+)?/g, '#');
+  const u = [...t.replace(/¿[^?]*\?/g, '').matchAll(/\d+(?:,\d+)?\s*(cm³|cm²|m³|m²|cm|m|°|L)?/g)].map(m => m[1] || 'n').sort().join(',');
+  return `${q}|${u}`;
+};
+test('«Ahora tú» no repite los números de la Predice ni de un ejemplo de su idea (400 semillas)', () => {
+  for (const i of def.ideas) {
+    const vistos = new Set([numerosDe(i.predice.pregunta), ...i.ejemplos.map(e => numerosDe(e.enunciado))]);
+    for (let s = 0; s < 400; s++) {
+      const c = i.ahoraTu.generar(s);
+      assert.ok(!vistos.has(numerosDe(c.pregunta)), `${i.id} semilla ${s}: «${plano(c.pregunta)}» repite datos ya vistos`);
+    }
+  }
+});
+test('un ejemplo de nivel 3 no es uno de nivel 2 con otros números', () => {
+  for (const i of def.ideas) {
+    const n2 = new Map(i.ejemplos.filter(e => e.nivel === 2).map(e => [estructura(e.enunciado), e.titulo]));
+    for (const e of i.ejemplos.filter(x => x.nivel === 3)) {
+      assert.ok(!n2.has(estructura(e.enunciado)), `${i.id}: «${e.titulo}» (nivel 3) repite «${n2.get(estructura(e.enunciado))}» (nivel 2)`);
+    }
+  }
+});
+
+// ---------- Cierre (23 dic): el laboratorio no adelanta ninguna Predice ----------
+// Las mesas se pueden abrir antes de predecir (exploración libre) y no se tocan. Su texto (consigna, invitaciones con su
+// «bien») y su lectura en toda la grilla no traen la respuesta de la Predice de ninguna idea que practican: la mesa
+// «Escala al cubo» decía «un octavo» y leía «volúmenes ×0,125», justo la Predice vieja de tronco-de-piramide (1/8).
+test('ninguna mesa del laboratorio muestra la respuesta de la Predice de sus ideas', () => {
+  const grilla = cs => cs.reduce((acc, c) => {
+    const vs = c.opciones ? c.opciones.map(o => o.valor) : Array.from({ length: Math.round((c.max - c.min) / c.paso) + 1 }, (_, k) => +(c.min + k * c.paso).toFixed(6));
+    return acc.flatMap(v => vs.map(x => Object.assign({}, v, { [c.id]: x })));
+  }, [{}]);
+  for (const m of def.laboratorio) {
+    const textos = [m.consigna, ...(m.invitaciones || []).flatMap(i => [i.texto, i.bien])].map(t => sinDuros(plano(t || '')));
+    for (const v of grilla(m.controles || [])) { try { textos.push(sinDuros(plano(m.lectura(v)))); } catch (e) { /* combinación sin dibujo */ } }
+    const todo = textos.join(' | ');
+    for (const id of def.laboratorioIdeas[m.id]) {
+      const c = correcta(idea(id).predice).texto, n = valor(c);
+      assert.ok(!todo.includes(c), `${m.id} escribe «${c}», la respuesta de la Predice de ${id}`);
+      if (Number.isFinite(n) && !Number.isInteger(n)) assert.ok(!todo.includes(String(n).replace('.', ',').slice(0, 5)), `${m.id} lee ${n}, la Predice de ${id}`);
+    }
+  }
 });
