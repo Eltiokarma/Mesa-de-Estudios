@@ -1,0 +1,22 @@
+{
+  "id": "fis-ondas",
+  "titulo": "Ondas mecánicas y sonido",
+  "formato": "predicciones",
+  "unidades": [
+    "fisica.ondas-mecanicas"
+  ],
+  "temas": [
+    "Ondas transversales y longitudinales",
+    "Función de onda",
+    "Rapidez de una onda en una cuerda",
+    "Reflexión y ondas estacionarias",
+    "Energía transportada por una onda",
+    "Intensidad y nivel de intensidad sonora"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}
