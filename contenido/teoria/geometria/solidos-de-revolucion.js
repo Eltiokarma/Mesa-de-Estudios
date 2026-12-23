@@ -423,7 +423,8 @@
           { tipo: 'datos', texto: `El diámetro es ${2 * rr} cm, así que el radio mide ${rr} cm. La altura es ${h} cm.` },
           { tipo: 'regla', texto: 'La pared abierta es un rectángulo de 2πr por h; la tapa y el fondo son dos círculos de radio r.', ecuacion: junto([AT, ' = 2π', dO('r'), dI('h'), ' + 2π', { sup: [dO('r'), '2'] }]) },
           { tipo: 'cuentas', texto: 'La pared y las dos bases, y después se suman:', ecuacion: junto([`2π · ${rr} · ${h} = ${pi(lat)}`, Y, `2π · ${rr}² = ${pi(bas)}`, FL, AT, ' = ', dA(`${pi(lat + bas)} cm²`)]) },
-          { tipo: 'sentido', texto: `Son unos ${f((lat + bas) * Math.PI, 0)} cm². La pared es lo que más lámina lleva, porque la lata es más alta que ancha.` },
+          // La pared (2πrh) lleva más que las dos bases (2πr²) solo si la altura pasa del radio: se dice lo que toca en cada caso.
+          { tipo: 'sentido', texto: `Son unos ${f((lat + bas) * Math.PI, 0)} cm². ${h > rr ? `La pared lleva más lámina que las dos bases juntas, porque la altura, ${h} cm, es mayor que el radio, ${rr} cm.` : h === rr ? 'La pared lleva tanta lámina como las dos bases juntas, porque la altura es igual al radio.' : `Las dos bases juntas llevan más lámina que la pared, porque el radio, ${rr} cm, es mayor que la altura, ${h} cm.`}` },
         ],
         respuesta: [dA(`${pi(lat + bas)} cm²`)],
       };
@@ -444,15 +445,15 @@
     };
   }
 
-  // En el mundo (idea 1). Wikipedia, «Drum (container)», que cita ISO 15750: el cilindro de 200 L mide por fuera 584 mm
-  // de diámetro en los aros y 876 mm de alto; esas medidas dan unos 218,7 L, y por eso se llena a unos 200 L (cotejado
-  // con el buscador el 23 dic 2026; el auditor lo volvió a cotejar el 23 dic: 584 mm, 597 mm en los rebordes, 876 mm y
-  // 218,7 L). Con 58 cm y 88 cm por fuera, base por altura da unos 232 L: el texto ya no dice que esa cuenta dé 218 L.
+  // En el mundo (idea 1). Fuente leída en la segunda auditoría (23 dic 2026): IS 1783 (Part 1): 2014, «Drums, Large,
+  // Fixed Ends: Grade A Drums», Bureau of Indian Standards (archive.org/details/gov.in.is.1783.1.2014), hecha con ayuda
+  // de la ISO 15750: tambores de acero de 200 L nominales, diámetro interior 571,5 mm, exterior 585 mm como máximo,
+  // altura total 878 mm, capacidad bruta mínima 210 L. Antes citaba Wikipedia (218 L), que no se pudo abrir.
   const MUNDO_CIL = {
     hecho: 'El cilindro de 200 litros no se llena hasta arriba',
     parrafos: [
-      'En muchas casas del Perú el agua se guarda en cilindros de 200 litros. Por fuera miden unos 58 cm de ancho y 88 cm de alto; la norma ISO 15750 fija lo mínimo que les debe caber.',
-      'Llenos hasta el borde, les caben unos 218 litros, pero se venden como de 200 litros. La diferencia es el aire que se deja arriba, para que el agua no rebalse al moverlo. Con las medidas de afuera, base por altura da algo más: las paredes y los aros también ocupan lugar.',
+      'En muchas casas del Perú el agua se guarda en cilindros de 200 litros. Son tambores de acero que se fabrican según normas: una de ellas pide unos 58 cm de ancho y 88 cm de alto por fuera.',
+      'Esa misma norma exige que, llenos hasta el borde, les quepan por lo menos 210 litros. Por eso un cilindro «de 200 litros» con sus 200 litros no queda lleno: arriba sobra un espacio de unos 10 litros o más.',
     ],
     figura: fig(cilFig(29, 88, 'Un cilindro para guardar agua, de unos 58 cm de ancho y 88 cm de alto.', { tapa: true, h: '88 cm' })),
     pregunta: {
@@ -465,7 +466,7 @@
       ],
       porque: 'La base mide 3,14 · 25² ≈ 1962,5 cm². Los 100 000 cm³ de agua, repartidos en esa base, suben unos 51 cm.',
     },
-    fuente: 'Wikipedia, «Drum (container)», con las medidas de la norma ISO 15750 para tambores de 200 litros.',
+    fuente: 'Bureau of Indian Standards, IS 1783 (Part 1): 2014, tambores de acero de 200 litros (en archive.org).',
   };
 
   const cilIdea = {
@@ -858,8 +859,9 @@
     };
   }
 
-  // En el mundo (idea 2). Wikipedia, «Angle of repose»: la arena seca tiene un ángulo de reposo de unos 34°; Engineering
-  // ToolBox da 35° (cotejado con el buscador el 23 dic 2026). tan 34° ≈ 0,67: la altura del montón es unos 2/3 de su radio.
+  // En el mundo (idea 2). Fuente leída en la segunda auditoría (23 dic 2026): R. A. Bagnold, «The Physics of Blown Sand
+  // and Desert Dunes» (Methuen, 1941; archive.org/details/in.ernet.dli.2015.220669): «the limiting angle of repose
+  // (about 34°)», «the maximum angle of repose of 34°». tan 34° ≈ 0,67: la altura del montón es unos 2/3 de su radio.
   const MUNDO_CONO = {
     hecho: 'La arena seca siempre se apila con la misma inclinación',
     parrafos: [
@@ -877,7 +879,7 @@
       ],
       porque: 'V = π · 3² · 2 ÷ 3 = 6π ≈ 18,8 m³: unos 19 m³.',
     },
-    fuente: 'Wikipedia, «Angle of repose»; Engineering ToolBox, «Angle of repose» (arena seca, unos 34° a 35°).',
+    fuente: 'R. A. Bagnold, «The Physics of Blown Sand and Desert Dunes», 1941: ángulo de reposo de la arena, unos 34°.',
   };
 
   const conoIdea = {
@@ -1229,7 +1231,9 @@
   }
 
   // En el mundo (idea 3). Snyder, «Map Projections: A Working Manual», USGS Professional Paper 1395 (1987): el cono y
-  // el cilindro se desarrollan en el plano sin estirarse; la esfera no (cotejado con el buscador el 23 dic 2026).
+  // el cilindro se desarrollan en el plano sin estirarse; la esfera no. Leído en la segunda auditoría (23 dic 2026) en
+  // archive.org/details/Snyder1987MapProjectionsAWorkingManual: «three types of developable surfaces… the cylinder, the
+  // cone, and the plane»; «If the cone is cut along one meridian and unrolled, a conic projection results».
   const MUNDO_DES = {
     hecho: 'Los mapas se dibujan sobre conos y cilindros',
     parrafos: [
@@ -1279,7 +1283,7 @@
         { s: dO('r'), t: 'el radio de la base del gorro' },
       ],
       controles: [{ id: 'th', etiqueta: 'ángulo θ', min: 30, max: 330, paso: 30, inicio: 150, unidad: '°', decimales: 0 }],
-      dibujo: v => ({ datos: sectorYCono(12, v.th, `Un sector de 12 cm de radio y ${v.th}°, y el gorro de ${f(12 * v.th / 360)} cm de radio que forma.`, { k: 0.12, g: 'g = 12 cm', th: `${v.th}°`, gc: 'g', r: 'r', circulo: true }), estado: {} }),
+      dibujo: v => ({ datos: sectorYCono(12, v.th, `Un sector de 12 cm de radio y ${v.th}°, y el gorro de ${f(12 * v.th / 360)} cm de radio que forma.`, { k: 0.12, g: 'g', th: `${v.th}°`, gc: 'g', r: 'r', circulo: true }), estado: {} }),
       lectura: v => [junto([dO('r'), ` = 12 · ${v.th}° ÷ 360° = `, dO(`${f(12 * v.th / 360)} cm`)])],
       minimo: 3,
     },
@@ -1603,7 +1607,7 @@
       ],
       porque: 'El casquete al norte de 30° N tiene altura R − R/2 = R/2. Su área es 2πR · R/2 = πR², un cuarto de 4πR².',
     },
-    fuente: 'Arquímedes, Sobre la esfera y el cilindro; J. P. Snyder, «Map Projections: A Working Manual», USGS, 1987 (proyección de Lambert).',
+    fuente: 'O’Connor y Robertson, «Archimedes», MacTutor: «Sobre la esfera y el cilindro», área de un segmento de esfera.',
   };
 
   const zonaIdea = {
@@ -1848,7 +1852,7 @@
   // el volumen.
   function casoVolEsfera5(r) {
     const R = 3 * r.ent(1, 4), diam = r() < 0.4, V = 4 * R ** 3 / 3;
-    return { pregunta: `${r.de(['Una bola de boliche', 'Una boya', 'Una pelota maciza', 'Un globo de nieve'])} tiene forma de esfera de ${diam ? `${2 * R} cm de diámetro` : `${R} cm de radio`}. ¿Qué volumen tiene?`,
+    return { pregunta: `${r.de(['Una bola de madera', 'Una boya', 'Una pelota maciza', 'Un globo de nieve'])} tiene forma de esfera de ${diam ? `${2 * R} cm de diámetro` : `${R} cm de radio`}. ¿Qué volumen tiene?`,
       datos: [D_VE].concat(diam ? ['El radio es la mitad del diámetro.'] : []),
       opciones: ops({ valor: V, texto: `${pi(V)} cm³` }, [
         { id: 'area', valor: 4 * R * R, error: 'GE14', siFuera: `4π · ${R}² = ${pi(4 * R * R)} es el área de la superficie, no lo que encierra.` },
@@ -1903,9 +1907,10 @@
       opciones: ops({ valor: R, texto: `${R} cm` }, [
         { id: 'cubo', valor: R ** 3, error: 'GE19', siFuera: `${R ** 3} es el radio al cubo: falta la raíz cúbica.` },
         { id: 'diam', valor: 2 * R, error: 'G-RAD', siFuera: `${2 * R} cm es el diámetro.` },
+        // Con R = 4 o 9 la raíz cuadrada de R³ es entera (√64 = 8, el diámetro de R = 4): ese error no se ofrece.
         { id: 'raiz2', valor: Math.sqrt(R ** 3), texto: `√${R ** 3} cm`, error: 'GE19', siFuera: 'Sacaste raíz cuadrada; el radio está al cubo, va la raíz cúbica.' },
         { id: 'sin', valor: R ** 3 * 4 / 3, error: 'GE19', siFuera: 'Solo quitaste el π: faltan el 4/3 y la raíz cúbica.' },
-      ], x => `${f(x)} cm`),
+      ].filter(o => o.id !== 'raiz2' || !Number.isInteger(Math.sqrt(R ** 3))), x => `${f(x)} cm`),
       solucion: { texto: 'Se despeja el radio:', ecuacion: junto([`4/3 · π · R³ = ${fmt(V)}`, FL, `R³ = ${R ** 3}`, FL, dO('R'), ` = ${R} cm`]) } };
   }
   const PRED5 = 'Un plano corta, a la misma altura, una media pelota y un tarro de su mismo ancho con un cono adentro. ¿Qué tiene más área: el círculo de la pelota o el anillo entre tarro y cono?';
@@ -1944,28 +1949,29 @@
     };
   }
 
-  // En el mundo (idea 5). NASA, Moon Fact Sheet (radio medio 1737,4 km; volumen 2,1968 · 10¹⁰ km³) y Earth Fact Sheet
-  // (radio medio 6371 km); Chandra/NASA, «caben unas 50 lunas en la Tierra» (cotejado con el buscador el 23 dic 2026).
+  // En el mundo (idea 5). Fuente leída en la segunda auditoría (23 dic 2026): Snyder, «Map Projections: A Working
+  // Manual» (USGS, 1987; archive.org): tabla 2, radio de la Luna 1738,0 km; radio de la esfera de igual volumen que la
+  // Tierra, 6 371 221 m. (6371 ÷ 1738)³ ≈ 49,3: «unas 50 lunas» sale de la cuenta. Antes citaba hojas de la NASA (1737 km).
   const MUNDO_ESF = {
     hecho: 'En la Tierra cabrían unas 50 lunas',
     parrafos: [
-      'La Luna tiene unos 1737 km de radio y la Tierra, unos 6371 km. El radio de la Tierra es algo menos de cuatro veces el de la Luna.',
+      'La Luna tiene unos 1738 km de radio y la Tierra, unos 6371 km. El radio de la Tierra es algo menos de cuatro veces el de la Luna.',
       'Sin embargo, si la Tierra fuera hueca, adentro cabrían unas 50 lunas. El volumen crece con el cubo del radio, y eso multiplica cualquier diferencia de tamaño.',
     ],
     figura: fig({ alt: 'La Tierra y la Luna dibujadas a escala: la Luna tiene un poco más de un cuarto del radio de la Tierra.', vista: { x: [-2.6, 2.6], y: [-2.0, 1.7] },
-      puntos: [pt('T', [-0.6, 0]), pt('L', [1.75, 0])], circulos: [{ centro: 'T', r: 1.5 }, { centro: 'L', r: 1.5 * 1737 / 6371 }],
+      puntos: [pt('T', [-0.6, 0]), pt('L', [1.75, 0])], circulos: [{ centro: 'T', r: 1.5 }, { centro: 'L', r: 1.5 * 1738 / 6371 }],
       rotulos: [{ x: -0.6, y: -1.85, texto: 'Tierra' }, { x: 1.75, y: -0.7, texto: 'Luna' }] }),
     pregunta: {
-      texto: 'Con un radio de unos 1737 km, ¿cuál es el volumen de la Luna, más o menos?',
+      texto: 'Con un radio de unos 1738 km, ¿cuál es el volumen de la Luna, más o menos?',
       opciones: [
         { id: 'c', texto: 'Unos 22 000 millones de km³', correcta: true },
         { id: 'sin3', texto: 'Unos 66 000 millones de km³', error: 'GE-REV5', siFuera: 'Usaste 4πR³ sin dividir entre 3: sale el triple.' },
         { id: 'area', texto: 'Unos 38 millones de km³', error: 'GE14', siFuera: 'Calculaste 4πR², la superficie de la Luna en km²: es un área, no un volumen.' },
         { id: 'cono', texto: 'Unos 5500 millones de km³', error: 'GE20', siFuera: 'Tomaste un tercio de πR³, como en un cono. La esfera es cuatro tercios.' },
       ],
-      porque: 'V = 4/3 · π · 1737³ ≈ 2,2 · 10¹⁰ km³: unos 22 000 millones de km³. La NASA da 21 968 millones.',
+      porque: 'V = 4/3 · π · 1738³ ≈ 2,2 · 10¹⁰ km³: unos 22 000 millones de km³.',
     },
-    fuente: 'NASA, «Moon Fact Sheet» y «Earth Fact Sheet»; Chandra X-ray Observatory (NASA), «How many Moons fit in the Earth?».',
+    fuente: 'J. P. Snyder, «Map Projections: A Working Manual», USGS, 1987: radios de la Luna y de la Tierra.',
   };
 
   const esfIdea = {
@@ -2069,7 +2075,11 @@
       curvas: [], rotulos: [{ x: 0.12, y: yE - 0.05, texto: 'eje', ancla: 'start' }],
       segmentos: [{ de: 'E0', a: 'E1', discontinua: true, grosor: 'fino' }, { de: 'H', a: 'G', discontinua: true, grosor: 'fino' }] };
     // La distancia d, en una cota por debajo de la región (sobre el radio H–G, el lado de la región cruzaba el rótulo).
-    const yd = Math.min(...figura(1).map(q => q[1])) - 0.3;
+    // Si el lado de abajo lleva su medida, la cota baja más: a la misma altura, «2 cm» y «d = 2 cm» se encimaban
+    // (segunda auditoría, 23 dic). La vista crece hacia abajo lo mismo.
+    const baja = o.medidas && !forma.circ ? 0.55 : 0;
+    const yd = Math.min(...figura(1).map(q => q[1])) - 0.3 - baja;
+    if (baja && !o.vista) D.vista.y[0] = Math.min(D.vista.y[0], yd - 0.45);
     D.puntos.push(pt('Da', [0, yd], { sinPunto: true }), pt('Db', [d * k, yd], { sinPunto: true }));
     D.segmentos.push({ de: 'Da', a: 'Db', texto: o.d ?? 'd' });
     D.curvas.push({ puntos: figura(1).concat([figura(1)[0]]) });
@@ -2292,14 +2302,18 @@
     };
   }
 
-  // En el mundo (idea 6). ITER, «Facts & Figures» (iter.org): volumen del plasma 830 m³, radio mayor 6,2 m, radio
-  // menor 2,0 m (cotejado con el buscador el 23 dic 2026). Con un corte circular de 2 m a 6,2 m del eje, Pappus da
-  // 4π · 2π · 6,2 ≈ 489,5 m³; el corte real es una «D» más alta que ancha, y por eso el volumen es mayor.
+  // En el mundo (idea 6). Fuentes leídas en la segunda auditoría (23 dic 2026): P. Rodrigues y otros, «Sensitivity of
+  // alpha-particle-driven Alfvén eigenmodes to q-profile variation in ITER scenarios», arXiv:1601.01485 («the minor radius
+  // a = 2 m… the tokamak's geometric axis Rvac = 6.2 m»); J. E. Vitela, «Stabilization of burn conditions in an ITER FEAT
+  // like tokamak…», arXiv:physics/0410118 («The plasma core volume is assumed 837 m³»); bobinas que encierran el plasma:
+  // arXiv:1506.00659. Con un corte circular de 2 m a 6,2 m del eje, Pappus da 4π · 2π · 6,2 ≈ 489,5 m³: el corte real es
+  // más grande que ese círculo (se deduce de las dos cifras). La forma de D, la temperatura y el lugar no se pudieron
+  // cotejar en una fuente abierta y salieron del texto.
   const MUNDO_PAPP = {
     hecho: 'El plasma del reactor ITER tiene forma de rosquilla',
     parrafos: [
-      'En el sur de Francia se construye ITER, un reactor experimental de fusión. Su plasma, un gas a más de cien millones de grados, se mantiene encerrado con imanes en forma de rosquilla.',
-      'La rosquilla tiene 6,2 m de radio mayor, del eje al centro del corte, y su corte mide 2 m de radio menor. Según ITER, el plasma ocupa unos 830 m³: más que con un corte redondo de 2 m de radio, porque su corte es más alto que ancho, con forma de D.',
+      'En el reactor experimental de fusión ITER, el plasma es un gas muy caliente que se mantiene encerrado dentro de grandes bobinas. Ese plasma forma un anillo que tiene la forma de una rosquilla.',
+      'La rosquilla tiene 6,2 m de radio mayor, del eje al centro del corte, y 2 m de radio menor. Los estudios del reactor le calculan a su plasma unos 840 m³: más de lo que da un corte redondo de 2 m de radio, así que su corte real es más grande que ese círculo.',
     ],
     figura: fig(pappusCorte({ circ: 2 }, 6.2, 'Corte de una rosquilla con un círculo de 2 m de radio cuyo centro está a 6,2 m del eje.', { d: '6,2 m', medidas: ['2 m'] })),
     pregunta: {
@@ -2310,10 +2324,9 @@
         { id: 'sinpi', texto: 'Unos 156 m³', error: 'GE-REV3', siFuera: 'El área, 4π ≈ 12,6 m², está bien, pero falta el π del camino: 2π · 6,2 ≈ 39 m.' },
         { id: 'diam', texto: 'Unos 1960 m³', error: 'G-RAD', siFuera: 'Tomaste 4 m, el ancho del corte, como su radio: el área sale cuatro veces mayor.' },
       ],
-      porque: 'V = π · 2² · 2π · 6,2 ≈ 490 m³. El plasma real tiene 830 m³ porque su corte no es un círculo: es más alto que ancho, como una D.',
+      porque: 'V = π · 2² · 2π · 6,2 ≈ 490 m³. Al plasma real se le calculan unos 840 m³: su corte es más grande que un círculo de 2 m de radio.',
     },
-    // El corte en D, 1,7 a 1,85 veces más alto que ancho: ITER Newsletter 9-10 (OIEA); Wikipedia, «Plasma shaping» (cotejado el 23 dic).
-    fuente: 'ITER, «Facts & Figures»: radios de 6,2 m y 2,0 m, plasma de 830 m³; ITER Newsletter 9-10 (OIEA): corte en forma de D.',
+    fuente: 'P. Rodrigues y otros, arXiv:1601.01485 (radios de 6,2 m y 2 m); J. E. Vitela, arXiv:physics/0410118 (volumen).',
   };
 
   const pappIdea = {
@@ -2473,13 +2486,16 @@
     { termino: 'teorema de Pappus-Guldin', formas: ['teorema de Pappus-Guldin', 'Pappus-Guldin', 'Pappus'],
       def: 'Una región que gira sobre un eje que no la cruza engendra su área por el camino de su centroide.',
       simple: 'Volumen = área × camino del centro de la figura.',
-      ejemplos: ['Un cuadrado de área 4 con su centro a 3 del eje engendra 4 · 2π · 3 = 24π.', 'Si la región cruza el eje, el teorema no vale.', 'Pappus lo escribió en Alejandría hacia el año 300.'] },
+      ejemplos: ['Un cuadrado de área 4 con su centro a 3 del eje engendra 4 · 2π · 3 = 24π.', 'Si la región cruza el eje, el teorema no vale.', 'Pappus lo escribió en Alejandría hacia el año 340.'] },
     { termino: 'toro', formas: ['toro', 'toros'],
       def: 'Sólido con forma de rosquilla: lo engendra un círculo que gira alrededor de un eje que no lo corta.',
       simple: 'La forma de una rosquilla o un flotador.',
       ejemplos: ['Una rosquilla y una cámara de llanta tienen forma de toro.', 'Un círculo de radio 1 con su centro a 4 del eje engendra 8π².', 'Si el eje toca el círculo, el agujero del toro se cierra.'] },
   ];
   // ======================= Figuras de las mesas del laboratorio (de la versión 0.2.0) =======================
+  // Colores de las mesas, los de la teoría (segunda auditoría, 23 dic): r y R naranja, h turquesa, V violeta, áreas (y la
+  // región que gira, que es un área) carmín; g, d, G, el eje y el camino del centroide, en tinta. El giro θ de las mesas
+  // 3D va en verde, que la teoría no usa para otra cosa.
   const SEP_LAB = '   ·   ';
   // Se reserva: radio 3 y altura 4 · Debe verse: el área lateral usa g; el volumen usa h.
   const conoFig = (r, h, o = {}) => {
@@ -2502,31 +2518,31 @@
       alt: o.alt || `Corte de una esfera de radio 5 con una franja de espesor ${h}: la zona y la banda del cilindro que la envuelve tienen la misma área, 2π · 5 · ${h} = ${pi(10 * h)}`,
       vista: { x: [-3.4, 3.4], y: [-2.7, 2.7] },
       puntos: [pt('O', [0, 0], { rotulo: 'O', lado: 200 }), pt('a0', [-R - 0.5, a], { sinPunto: true }), pt('a1', [R + 0.5, a], { sinPunto: true }), pt('b0', [-R - 0.5, b], { sinPunto: true }), pt('b1', [R + 0.5, b], { sinPunto: true }),
-        pt('c0', [-R, -R], { sinPunto: true }), pt('c1', [-R, R], { sinPunto: true }), pt('d0', [R, -R], { sinPunto: true }), pt('d1', [R, R], { sinPunto: true }), pt('k0', [R + 0.3, a], { sinPunto: true }), pt('k1', [R + 0.3, b], { sinPunto: true })],
+        pt('c0', [-R, -R], { sinPunto: true }), pt('c1', [-R, R], { sinPunto: true }), pt('d0', [R, -R], { sinPunto: true }), pt('d1', [R, R], { sinPunto: true }), pt('k0', [-R - 0.3, a], { sinPunto: true }), pt('k1', [-R - 0.3, b], { sinPunto: true })],
       circulos: [{ centro: 'O', r: R, grosor: 'contorno' }],
       arcos: [{ centro: [0, 0], r: R, de: angA, a: angB, color: 'h', grosor: 'variable' }, { centro: [0, 0], r: R, de: 180 - angB, a: 180 - angA, color: 'h', grosor: 'variable' }],
       regiones: [{ puntos: [[-sa, a], [sa, a], ...U.arco([0, 0], R, angA, angB, 20), ...U.arco([0, 0], R, 180 - angB, 180 - angA, 20)].filter(Boolean), color: 'h', opacidad: 0.12 },
         { puntos: [[R, a], [R, b], [R + 0.05, b], [R + 0.05, a]], color: 'i', opacidad: 0.6 }],
-      segmentos: [{ de: 'a0', a: 'a1', grosor: 'fino', discontinua: true }, { de: 'b0', a: 'b1', grosor: 'fino', discontinua: true }, { de: 'c0', a: 'c1', color: 'i', discontinua: true, grosor: 'fino' }, { de: 'd0', a: 'd1', color: 'i', discontinua: true, grosor: 'fino' },
-        { de: 'k0', a: 'k1', color: 'i', grosor: 'variable', texto: `${f(h)}` }],
+      segmentos: [{ de: 'a0', a: 'a1', grosor: 'fino', discontinua: true }, { de: 'b0', a: 'b1', grosor: 'fino', discontinua: true }, { de: 'c0', a: 'c1', discontinua: true, grosor: 'fino' }, { de: 'd0', a: 'd1', discontinua: true, grosor: 'fino' },
+        { de: 'k0', a: 'k1', color: 'i', grosor: 'variable', texto: `${f(h)}`, lado: 1 }],
     };
   };
-  const EZ = 2.2 / 5;
+  const EZ = 2.2 / 5, ZX = 2.7;   // ZX: los tiradores de los planos, a la derecha; la cota del espesor va a la izquierda (los tiradores la tapaban)
   const zonaArrastre = (id, h, color) => Object.assign({ id: 'plano-bajo', etiqueta: 'plano de abajo de la franja' }, color ? { color } : {}, {
-    donde: v => enPantalla(zonaFig(v[id], typeof h === 'number' ? h : v[h]), [2.7, v[id] * EZ]),
+    donde: v => enPantalla(zonaFig(v[id], typeof h === 'number' ? h : v[h]), [ZX, v[id] * EZ]),
     mover: (p, v) => ({ [id]: alPlano(zonaFig(v[id], typeof h === 'number' ? h : v[h]), p)[1] / EZ }) });
   // Se reserva: el cuadrado de lado 2 a 3 del eje · Debe verse: volumen = área por camino del centroide.
   const pappFig = (d, o = {}) => {
-    const a = o.a ?? 1.2, k = o.pasos || {}, c = o.circulo;
+    const a = o.a ?? 1.2, k = o.pasos || {}, c = o.circulo, yd = -Math.max(a / 2, 0.28 * d) - 0.3;   // yd: la cota de d, bajo la región y bajo la vuelta de G
     return {
       alt: o.alt || `Región ${c ? 'circular' : 'cuadrada'} cuyo centro está a ${f(d)} del eje; al girar, el centro recorre 2π · ${f(d)}`,
       vista: { x: [-4.6, 4.6], y: [-2.6, 2.6] },
-      puntos: [pt('E0', [0, -2.4], { sinPunto: true }), pt('E1', [0, 2.4], { sinPunto: true, rotulo: 'eje', lado: 90 }), pt('G', [d, 0], { rotulo: 'G', lado: 90, color: 'h' }), pt('H', [0, 0], { sinPunto: true }), pt('Gm', [-d, 0], { sinPunto: true, desde: k.g ?? 99 })],
-      regiones: c ? [{ puntos: U.arco([d, 0], a / 2, 0, 360, 36), color: 'o', opacidad: 0.3, sinBorde: false }, { puntos: U.arco([-d, 0], a / 2, 0, 360, 36), color: 'o', opacidad: 0.08, discontinua: true, desde: k.g ?? 99 }]
-        : [{ puntos: [[d - a / 2, -a / 2], [d + a / 2, -a / 2], [d + a / 2, a / 2], [d - a / 2, a / 2]], color: 'o', opacidad: 0.3, sinBorde: false }, { puntos: [[-d - a / 2, -a / 2], [-d + a / 2, -a / 2], [-d + a / 2, a / 2], [-d - a / 2, a / 2]], color: 'o', opacidad: 0.08, discontinua: true, desde: k.g ?? 99 }],
-      curvas: [{ puntos: U.arco([0, 0], 1, 0, 360, 48).map(p => [p[0] * d, p[1] * d * 0.28]), color: 'h', discontinua: true, desde: k.g ?? 99 }],
-      segmentos: [{ de: 'E0', a: 'E1', color: 'i', grosor: 'variable', discontinua: true }, { de: 'H', a: 'G', color: 'h', texto: o.d ?? 'd', lado: -1 }],
-      rotulos: o.A ? [{ x: d, y: -a / 2 - 0.45, texto: o.A, color: 'o' }] : [],
+      puntos: [pt('E0', [0, -2.4], { sinPunto: true }), pt('E1', [0, 2.4], { sinPunto: true, rotulo: 'eje', lado: 90 }), pt('G', [d, 0], { rotulo: 'G', lado: 315 }), pt('H', [0, 0], { sinPunto: true }), pt('Da', [0, yd], { sinPunto: true }), pt('Db', [d, yd], { sinPunto: true }), pt('Gm', [-d, 0], { sinPunto: true, desde: k.g ?? 99 })],
+      regiones: c ? [{ puntos: U.arco([d, 0], a / 2, 0, 360, 36), color: 'h', opacidad: 0.3, sinBorde: false }, { puntos: U.arco([-d, 0], a / 2, 0, 360, 36), color: 'h', opacidad: 0.08, discontinua: true, desde: k.g ?? 99 }]
+        : [{ puntos: [[d - a / 2, -a / 2], [d + a / 2, -a / 2], [d + a / 2, a / 2], [d - a / 2, a / 2]], color: 'h', opacidad: 0.3, sinBorde: false }, { puntos: [[-d - a / 2, -a / 2], [-d + a / 2, -a / 2], [-d + a / 2, a / 2], [-d - a / 2, a / 2]], color: 'h', opacidad: 0.08, discontinua: true, desde: k.g ?? 99 }],
+      curvas: [{ puntos: U.arco([0, 0], 1, 0, 360, 48).map(p => [p[0] * d, p[1] * d * 0.28]), discontinua: true, desde: k.g ?? 99 }],
+      segmentos: [{ de: 'E0', a: 'E1', grosor: 'variable', discontinua: true }, { de: 'H', a: 'G', discontinua: true, grosor: 'fino' }, { de: 'Da', a: 'Db', texto: o.d ?? 'd', lado: 1 }],
+      rotulos: o.A ? [{ x: d, y: -a / 2 - 0.45, texto: o.A, color: 'h' }] : [],
     };
   };
   // ---------- Laboratorio: juego libre, sin preguntas ----------
@@ -2585,22 +2601,23 @@
     consigna: 'Elige la forma. Arrastra G y el borde de arriba. Acerca la región hasta que cruce el eje.',
     controles: [
       { id: 'forma', etiqueta: 'región', opciones: [{ valor: 'cuadrado', texto: 'cuadrado' }, { valor: 'circulo', texto: 'círculo' }] },
-      { id: 'a', etiqueta: 'lado o diámetro', min: 0.5, max: 2.5, paso: 0.5, inicio: 2, unidad: '', decimales: 1, color: 'c-o' },
-      { id: 'd', etiqueta: 'distancia de G al eje', min: 0.5, max: 3.5, paso: 0.25, inicio: 2, unidad: '', decimales: 2, color: 'c-h' },
+      { id: 'a', etiqueta: 'lado o diámetro', min: 0.5, max: 2.5, paso: 0.5, inicio: 2, unidad: '', decimales: 1, color: 'c-h' },
+      { id: 'd', etiqueta: 'distancia de G al eje', min: 0.5, max: 3.5, paso: 0.25, inicio: 2, unidad: '', decimales: 2 },
     ],
     dibujo: v => ({ datos: pappLibre(v), estado: {} }),
     arrastres: [
-      { id: 'centro-g', etiqueta: 'centro G de la región', color: 'c-h',
+      { id: 'centro-g', etiqueta: 'centro G de la región',
         donde: v => enPantalla(pappLibre(v), [v.d, 0]),
         mover: (p, v) => ({ d: alPlano(pappLibre(v), p)[0] }) },
-      { id: 'borde', etiqueta: 'borde de arriba de la región', color: 'c-o',
+      { id: 'borde', etiqueta: 'borde de arriba de la región', color: 'c-h',
         donde: v => enPantalla(pappLibre(v), [v.d, v.a / 2]),
         mover: (p, v) => ({ a: 2 * alPlano(pappLibre(v), p)[1] }) },
     ],
     lectura: v => {
       const m = pappMedidas(v);
-      if (m.cruza) return [nb(`A = ${m.circ ? pi(m.A) : f(m.A)}`), SEP_LAB, nb('cruza el eje: Pappus no vale')];
-      return [nb(`A = ${m.circ ? pi(m.A) : f(m.A)}`), SEP_LAB, nb(`V = ${m.circ ? pi2(m.V) : pi(m.V)}`)];
+      const A = { v: 'c-h', t: nb(`A = ${m.circ ? pi(m.A) : f(m.A)}`) };   // el área en carmín y el volumen en violeta, como en la teoría
+      if (m.cruza) return [A, SEP_LAB, nb('cruza el eje: Pappus no vale')];
+      return [A, SEP_LAB, { v: 'c-f', t: nb(`V = ${m.circ ? pi2(m.V) : pi(m.V)}`) }];
     },
     // Retos: se comprueban con pappMedidas, la misma cuenta de la lectura. V es el coeficiente de π (cuadrado) o de
     // π² (círculo); para comparar las dos formas se pasa a número con volReal.
@@ -2636,9 +2653,9 @@
     ],
     dibujo: v => ({ datos: zonaFig(v.y, v.h), estado: {} }),
     arrastres: [zonaArrastre('y', 'h'), { id: 'plano-alto', etiqueta: 'plano de arriba de la franja', color: 'c-i',
-      donde: v => enPantalla(zonaFig(v.y, v.h), [2.7, (v.y + v.h) * EZ]),
+      donde: v => enPantalla(zonaFig(v.y, v.h), [ZX, (v.y + v.h) * EZ]),
       mover: (p, v) => ({ h: alPlano(zonaFig(v.y, v.h), p)[1] / EZ - v.y }) }],
-    lectura: v => [nb(`${esCasquete(v) ? 'casquete' : 'zona'} = 2π · 5 · ${v.h} = ${pi(zonaArea(v))}`)],
+    lectura: v => [junto([dA(esCasquete(v) ? 'casquete' : 'zona'), ' = 2π · 5 · ', dI(String(v.h)), ` = ${pi(zonaArea(v))}`])],
     // Retos: se comprueban con esCasquete y zonaArea, las mismas cuentas de la lectura (el área en múltiplos de π).
     invitaciones: [
       { texto: 'Lleva la franja hasta un polo para que sea un casquete.',
@@ -2667,11 +2684,11 @@
     controles: [
       { id: 'region', etiqueta: 'Región', opciones: [{ valor: 'rectangulo', texto: 'rectángulo' }, { valor: 'triangulo', texto: 'triángulo' },
         { valor: 'semicirculo', texto: 'semicírculo' }, { valor: 'circulo', texto: 'círculo' }] },
-      { id: 'd', etiqueta: 'distancia al eje', color: 'c-o', min: 0, max: 2, paso: 0.5, inicio: 0, decimales: 1 },
+      { id: 'd', etiqueta: 'distancia al eje', min: 0, max: 2, paso: 0.5, inicio: 0, decimales: 1 },
       { id: 'grados', etiqueta: 'giro', color: 'c-d', min: 0, max: 360, paso: 30, inicio: 90, unidad: '°', decimales: 0 },
     ],
     dibujo: v => ({ datos: { region: v.region, d: v.d, grados: v.grados }, estado: {} }),
-    lectura: v => { const r = rev(v); return [{ v: 'c-h', t: `V = ${f(r.volumen)}` }, SEP_LAB, r.entero ? r.solido : `${f(v.grados, 0)}° de 360°`]; },
+    lectura: v => { const r = rev(v); return [{ v: 'c-f', t: `V = ${f(r.volumen)}` }, SEP_LAB, r.entero ? r.solido : `${f(v.grados, 0)}° de 360°`]; },
     invitaciones: [
       { texto: 'Arma una esfera completa.',
         logrado: v => rev(v).entero && rev(v).solido === 'esfera',
@@ -2704,22 +2721,22 @@
   const completo = (v, caso, solido) => v.caso === caso && v.th === 360 && (!solido || tor(v).solido === solido);
   const mesaTorno = {
     id: 'torno-3d', titulo: 'El torno', pieza: 'geo-torno-3d',
-    consigna: 'Mira cómo la región barre el sólido y llena la probeta. Cambia la región; arrastra r, h y el tirador rojo.',
+    consigna: 'Mira cómo la región barre el sólido y llena la probeta. Cambia la región; arrastra r, h y el tirador verde.',
     controles: [
       { id: 'caso', etiqueta: 'Región', opciones: [{ valor: 'rectangulo', texto: 'rectángulo' }, { valor: 'triangulo', texto: 'triángulo' },
         { valor: 'semielipse', texto: 'media elipse' }, { valor: 'trapecio', texto: 'trapecio' }, { valor: 'anillo', texto: 'rectángulo apartado' }] },
       { id: 'r', etiqueta: 'radio r', color: 'c-o', min: 0.5, max: 3, paso: 0.5, inicio: 2, unidad: '', decimales: 1 },
       { id: 'h', etiqueta: 'altura h', color: 'c-i', min: 1, max: 6, paso: 0.5, inicio: 3, unidad: '', decimales: 1 },
-      { id: 'th', etiqueta: 'giro θ', color: 'c-h', min: 0, max: 360, paso: 15, inicio: 0, unidad: '°', decimales: 0,
+      { id: 'th', etiqueta: 'giro θ', color: 'c-d', min: 0, max: 360, paso: 15, inicio: 0, unidad: '°', decimales: 0,
         auto: { velocidad: 30, modo: 'repite' } },
     ],
     dibujo: v => ({ datos: { caso: v.caso, r: v.r, h: v.h, grados: v.th }, estado: {} }),
     lectura: v => {
       const t = tor(v), P = k => { const x = TR().enPi(k); return x[0] === '≈' ? x : `= ${x}`; };
-      const V = { v: 'c-f', t: nb(`V ${P(t.Vg)}`) }, A = { v: 'c-d', t: nb(`A ${P(t.Ag)}`) };
+      const V = { v: 'c-f', t: nb(`V ${P(t.Vg)}`) }, A = { v: 'c-h', t: nb(`A ${P(t.Ag)}`) };
       // Vuelta entera: qué parte del cilindro que lo envuelve (πr²h) ocupa el sólido, como en la probeta.
       if (t.entero) return [nb(t.solido), SEP_LAB, { v: 'c-f', t: nb(`V ${P(t.Vg)}: ${t.parte === 1 ? 'todo el' : `${TR().fraccion(t.parte)} del`} cilindro`) }, SEP_LAB, A];
-      return [{ v: 'c-h', t: nb(`θ = ${f(v.th, 0)}°`) }, SEP_LAB, V, SEP_LAB, A];
+      return [{ v: 'c-d', t: nb(`θ = ${f(v.th, 0)}°`) }, SEP_LAB, V, SEP_LAB, A];
     },
     // Retos: cada uno se comprueba con tor (nucleo/torno3d.js), la misma cuenta de la lectura y de la pieza.
     invitaciones: [
@@ -2758,7 +2775,7 @@
     requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/solidos3d.js', '/nucleo/kit/piezas/geo-revolucion-3d.js', '/nucleo/torno3d.js', '/nucleo/kit/piezas/geo-torno-3d.js'],
     // La historia no dice qué parte del cilindro ocupa la esfera: eso lo descubre el «Mira» de la idea 5, después de su Predice.
     historia: {
-      texto: 'Arquímedes demostró muchas cosas, pero una le gustó más que todas: la relación entre una esfera y el cilindro que la envuelve justo. Pidió que la grabaran en su tumba. Más de un siglo después, Cicerón la buscó en Siracusa y la halló entre la maleza: la reconoció por esa figura.',
+      texto: 'Arquímedes demostró muchas cosas, pero una le gustó más que todas: la relación entre una esfera y el cilindro que la envuelve justo. Pidió que la grabaran en su tumba. Más de un siglo después, Cicerón la buscó en Sicilia y la halló entre la maleza: la reconoció por esa figura.',
       pregunta: '¿Qué tendrá de especial una esfera dentro de su cilindro?',
       fuente: { titulo: 'J. J. O’Connor y E. F. Robertson, «Archimedes», MacTutor', url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Archimedes/' },
     },

@@ -75,11 +75,11 @@
     {
       "id": "p8",
       "nivel": "avanzado",
-      "enunciado": "En un balde cilíndrico de 15 cm de radio, con agua, se hunde por completo una bola de 9 cm de radio. ¿Cuánto sube el agua? Datos: Volumen de la esfera: V = 4πR³ ÷ 3. Volumen de un cilindro: V = πr²h. Alternativas: A) 6,48 cm   B) 4,32 cm   C) 64,8 cm   D) 1,08 cm   E) 12,96 cm",
-      "respuesta": "B) 4,32 cm",
+      "enunciado": "En un balde cilíndrico de 10 cm de radio, con agua, se hunde por completo una bola de 6 cm de radio. ¿Cuánto sube el agua? Datos: Volumen de la esfera: V = 4πR³ ÷ 3. Volumen de un cilindro: V = πr²h. Alternativas: A) 5,76 cm   B) 28,8 cm   C) 1,44 cm   D) 0,72 cm   E) 2,88 cm",
+      "respuesta": "E) 2,88 cm",
       "pasos": [
-        "La bola ocupa 4π · 9³ ÷ 3; la base del balde mide π · 15².",
-        "4 · 729 ÷ (3 · 225) = 4,32 cm."
+        "La bola ocupa 4π · 6³ ÷ 3; la base del balde mide π · 10².",
+        "4 · 216 ÷ (3 · 100) = 2,88 cm."
       ]
     }
   ]

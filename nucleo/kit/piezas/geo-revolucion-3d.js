@@ -7,8 +7,9 @@
  * nucleo/solidos3d.js (region, revolucion), no la pieza (regla 1).
  *
  * datos = { region: 'rectangulo' | 'triangulo' | 'semicirculo' | 'circulo', d: distancia al eje, grados: 0 a 360, vista? }
- * Colores (los de la unidad): la región y su distancia naranja (c-o), el eje turquesa (c-i), la superficie barrida verde
- * (c-d), el camino del centroide rojo (c-h).
+ * Colores (los de la unidad): la región carmín (c-h: es un área, como en la teoría), el sólido barrido violeta
+ * (c-f: es el volumen V de la lectura); el eje, el centroide y su camino, en tinta (no son variables con color en la
+ * teoría). Cambiados en la segunda auditoría de la etapa 19 (un color por variable).
  * Convención: el punto (r, y) de la región, girado φ, queda en (r cos φ, y, −r sin φ); con φ = 0, en el plano xy.
  */
 (function (root, fabrica) {
@@ -48,13 +49,13 @@
   }
   function dibujar(d) {
     const pl = plano(d), n = x => Math.round(x * 100) / 100, pts = c => c.map(p => `${n(p[0])},${n(p[1])}`).join(' ');
-    const reg = (c, op) => `<polygon points="${pts(c)}" fill="var(--c-o, #a95300)" fill-opacity="${op}" stroke="var(--c-o, #a95300)" stroke-width="2"/>`;
+    const reg = (c, op) => `<polygon points="${pts(c)}" fill="var(--c-h, #c02a5c)" fill-opacity="${op}" stroke="var(--c-h, #c02a5c)" stroke-width="2"/>`;
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${pl.W} ${pl.H}" width="${pl.W}" height="${pl.H}" role="img" aria-label="${alt(d).replace(/"/g, '&quot;')} Vista plana." class="kit-svg" font-family="inherit">`
-      + `<line x1="${n(pl.eje[0][0])}" y1="${n(pl.eje[0][1])}" x2="${n(pl.eje[1][0])}" y2="${n(pl.eje[1][1])}" stroke="var(--c-i, #0f8a8a)" stroke-width="2.4" stroke-dasharray="8 5"/>`
-      + pl.bordes.map(b => `<polyline points="${pts(b)}" fill="none" stroke="var(--c-d, #2f8f4e)" stroke-width="2"/>`).join('')
+      + `<line x1="${n(pl.eje[0][0])}" y1="${n(pl.eje[0][1])}" x2="${n(pl.eje[1][0])}" y2="${n(pl.eje[1][1])}" stroke="var(--ink, #2d2340)" stroke-width="2.4" stroke-dasharray="8 5"/>`
+      + pl.bordes.map(b => `<polyline points="${pts(b)}" fill="none" stroke="var(--c-f, #6b3dbd)" stroke-width="2"/>`).join('')
       + (pl.fin.length ? reg(pl.fin, 0.2) : '') + reg(pl.inicio, 0.5)
-      + (pl.camino.length ? `<polyline points="${pts(pl.camino)}" fill="none" stroke="var(--c-h, #c0392b)" stroke-width="2.4"/>` : '')
-      + `<circle cx="${n(pl.centroide[0])}" cy="${n(pl.centroide[1])}" r="4" fill="var(--c-h, #c0392b)"/></svg>`;
+      + (pl.camino.length ? `<polyline points="${pts(pl.camino)}" fill="none" stroke="var(--ink, #2d2340)" stroke-width="2.4"/>` : '')
+      + `<circle cx="${n(pl.centroide[0])}" cy="${n(pl.centroide[1])}" r="4" fill="var(--ink, #2d2340)"/></svg>`;
   }
 
   // ---------- En vivo ----------
@@ -65,23 +66,23 @@
     distancia: 9, distMin: 5, distMax: 15,
     construir(T, grupo, d, e, h) {
       const g = figura(d), R = g.R;
-      const nar = h.varCss('--c-o', '#a95300'), turq = h.varCss('--c-i', '#0f8a8a'), verde = h.varCss('--c-d', '#2f8f4e'), rojo = h.varCss('--c-h', '#c0392b');
-      grupo.add(h.barra(new T.Vector3(0, -1.7, 0), new T.Vector3(0, 1.7, 0), 0.03, turq));
+      const carmin = h.varCss('--c-h', '#c02a5c'), violeta = h.varCss('--c-f', '#6b3dbd'), tinta = h.varCss('--ink', '#2d2340');
+      grupo.add(h.barra(new T.Vector3(0, -1.7, 0), new T.Vector3(0, 1.7, 0), 0.03, tinta));
       // La región en su lugar de partida y donde llegó: forma plana en xy, girada φ alrededor del eje.
       const forma = new T.Shape(R.perfil.map(([r, y]) => new T.Vector2(r, y)));
-      const region = (phi, op) => { const m = new T.Mesh(new T.ShapeGeometry(forma), h.material(nar, { side: T.DoubleSide, transparent: true, opacity: op })); m.rotation.y = phi; return m; };
+      const region = (phi, op) => { const m = new T.Mesh(new T.ShapeGeometry(forma), h.material(carmin, { side: T.DoubleSide, transparent: true, opacity: op })); m.rotation.y = phi; return m; };
       grupo.add(region(0, 0.85));
       if (d.grados > 0) {
         if (!R.entero) grupo.add(region(g.phi, 0.45));
         const perfil = R.perfil.concat([R.perfil[0]]).map(([r, y]) => new T.Vector2(Math.max(r, 1e-4), y));
         const pasos = Math.max(2, Math.round(d.grados / 360 * (h.ahorro ? 32 : 64)));
         grupo.add(new T.Mesh(new T.LatheGeometry(perfil, pasos, Math.PI / 2, g.phi),
-          h.material(verde, { side: T.DoubleSide, transparent: true, opacity: 0.42, depthWrite: false })));
-        grupo.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(g.camino.map(p => new T.Vector3(...p))), 32, 0.03, 6), h.material(rojo)));
+          h.material(violeta, { side: T.DoubleSide, transparent: true, opacity: 0.42, depthWrite: false })));
+        grupo.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(g.camino.map(p => new T.Vector3(...p))), 32, 0.03, 6), h.material(tinta)));
       }
-      const c = new T.Mesh(new T.SphereGeometry(0.07, h.SEG / 2, h.SEG / 4), h.material(rojo)); c.position.set(R.rc, R.yc, 0); grupo.add(c);
-      h.etiqueta(new T.Vector3(0, 1.95, 0), 'eje', { color: 'c-i' });
-      h.etiqueta(new T.Vector3(R.rc + 0.15, R.yc - 0.55, 0.05), 'centroide', { color: 'c-h' });   // debajo: no tapa su camino
+      const c = new T.Mesh(new T.SphereGeometry(0.07, h.SEG / 2, h.SEG / 4), h.material(tinta)); c.position.set(R.rc, R.yc, 0); grupo.add(c);
+      h.etiqueta(new T.Vector3(0, 1.95, 0), 'eje', {});
+      h.etiqueta(new T.Vector3(R.rc + 0.15, R.yc - 0.55, 0.05), 'centroide', {});   // debajo: no tapa su camino
       return { aria: alt(d) };
     },
   };

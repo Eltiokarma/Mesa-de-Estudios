@@ -388,8 +388,76 @@ test('textos del lector: sin la letra «s» suelta, la esfera dice «tarro», el
   for (const i of def.ideas) for (const e of i.ejemplos) assert.ok(!/· s =|"s = | s = /.test(sinDuros(JSON.stringify(e.solucion))), `${i.id}: ${e.titulo}`);
   assert.ok(!/cilindro − cono/.test(JSON.stringify(idea('esfera').mira.datos.rotulos)));
   assert.ok(!/Con base por altura, ese tambor encierra unos 218/.test(plano(idea('cilindro').mundo.parrafos)));
-  assert.ok(/forma de D/.test(plano(idea('pappus').mundo.parrafos)));
+  // Segunda auditoría (23 dic): solo quedan las cifras leídas en una fuente abierta (6,2 m, 2 m y unos 840 m³); la «D»,
+  // el tambor de 218 L, los 1737 km y el «hacia el año 300» de Pappus salieron o se corrigieron.
+  assert.ok(/más grande que ese círculo/.test(plano(idea('pappus').mundo.parrafos)));
+  const mundos = def.ideas.map(i => plano(i.mundo.parrafos) + plano(i.mundo.pregunta.porque) + i.mundo.fuente).join(' ');
+  assert.doesNotMatch(mundos, /Wikipedia|NASA|218|1737|830|forma de D|cien millones/);
+  assert.match(plano(def.glosario.find(g => g.termino === 'teorema de Pappus-Guldin').ejemplos), /hacia el año 340/);
   const bol = idea('esfera').ejemplos.find(e => e.titulo === 'Un cono en el bol');
   assert.ok(/mitad de su cilindro/.test(JSON.stringify(bol.solucion)) && 144 - 108 === 36);
   assert.ok(/g₁/.test(idea('cilindro').regla.dibujo.datos.alt));
+});
+
+// Segunda auditoría (23 dic): con R = 4, «√64 cm» y «8 cm» (el diámetro) eran dos alternativas del mismo valor.
+test('«Ahora tú»: dos alternativas nunca valen lo mismo, tampoco si una va escrita como raíz', () => {
+  const conRaiz = t => { const m = /^√(\d+)/.exec(sinDuros(plano(t)).trim()); return m ? Math.sqrt(+m[1]) : valor(t); };
+  for (const id of IDS) for (let s = 0; s < 400; s++) {
+    const vs = idea(id).ahoraTu.generar(s).opciones.map(o => conRaiz(o.texto));
+    vs.forEach((a, i) => vs.forEach((b, j) => { if (i < j && Number.isFinite(a) && Number.isFinite(b)) assert.ok(!cerca(a, b, 1e-9), `${id} semilla ${s}: dos alternativas valen ${a}`); }));
+  }
+});
+
+// Segunda auditoría (23 dic): el «sentido» decía siempre «la pared es lo que más lámina lleva, porque la lata es más
+// alta que ancha», también con latas chatas (14 cm de diámetro y 6 cm de alto: pared 84π, bases 98π).
+test('«Así se resuelve» de la lata: el paso de sentido compara bien la pared con las dos bases', () => {
+  let vistos = new Set();
+  for (let s = 0; s < 200; s += 2) {
+    const c = idea('cilindro').resuelve.generar(s), q = sinDuros(plano(c.enunciado));
+    if (!/lata cerrada/.test(q)) continue;
+    const [d, h] = nums(c.enunciado), r = d / 2, t = sinDuros(plano(c.pasos.at(-1).texto));
+    const pared = 2 * r * h, bases = 2 * r * r;
+    if (pared > bases) assert.match(t, /La pared lleva más lámina que las dos bases/, `semilla ${s}`);
+    else if (pared === bases) assert.match(t, /tanta lámina como/, `semilla ${s}`);
+    else assert.match(t, /Las dos bases juntas llevan más lámina que la pared/, `semilla ${s}`);
+    assert.doesNotMatch(t, /más alta que ancha/);
+    vistos.add(Math.sign(pared - bases));
+  }
+  assert.ok(vistos.size >= 2, 'la prueba vio latas altas y latas chatas');
+});
+
+// Segunda auditoría (23 dic), Regla 4: las mesas usan los colores de la teoría. El área (A) en carmín y el volumen en
+// violeta en toda lectura que los colorea; r en naranja y h en turquesa en los controles; ningún control pinta de
+// naranja o carmín una distancia al eje.
+test('laboratorio: los colores de las mesas son los de la teoría (V violeta, A carmín, r naranja, h turquesa)', () => {
+  const fichasDe = x => (Array.isArray(x) ? x.flatMap(fichasDe) : x && typeof x === 'object' && x.v ? [x] : []);
+  for (const m of def.laboratorio) {
+    const v0 = Object.fromEntries(m.controles.map(c => [c.id, c.inicio ?? c.opciones[0].valor]));
+    const estados = [v0].concat(m.controles.filter(c => c.max !== undefined).map(c => Object.assign({}, v0, { [c.id]: c.max })));
+    for (const v of estados) for (const fi of fichasDe(m.lectura(v))) {
+      const t = sinDuros(plano(fi.t));
+      if (/^V\b/.test(t)) assert.equal(fi.v, 'c-f', `${m.id}: «${t}»`);
+      if (/^A\b/.test(t)) assert.equal(fi.v, 'c-h', `${m.id}: «${t}»`);
+    }
+    for (const c of m.controles) {
+      if (/^radio/.test(c.etiqueta)) assert.equal(c.color, 'c-o', `${m.id}: ${c.etiqueta}`);
+      if (/^altura h|^altura$|^espesor/.test(c.etiqueta)) assert.equal(c.color, 'c-i', `${m.id}: ${c.etiqueta}`);
+      if (/distancia/.test(c.etiqueta)) assert.equal(c.color, undefined, `${m.id}: ${c.etiqueta}`);
+    }
+  }
+});
+
+// Segunda auditoría (23 dic): la lectura de la franja lleva el área en carmín y el espesor en turquesa, como el Juega de
+// la idea 4; el Juega de Pappus no encima «2 cm» con «d = 2 cm» (la cota de d baja cuando el lado lleva su medida).
+test('la franja libre colorea área y espesor; la cota de d no cae sobre la medida del lado', () => {
+  const zl = def.laboratorio.find(m => m.id === 'zona-libre').lectura({ y: -1, h: 2 });
+  const hojas = x => (Array.isArray(x) ? x.flatMap(hojas) : x && typeof x === 'object' ? (x.v ? [x] : Object.values(x).flatMap(hojas)) : []);
+  assert.deepEqual(hojas(zl).map(q => [q.v, q.t]), [['c-h', 'zona'], ['c-i', '2']]);
+  assert.equal(plano(zl).replace(/\u00a0/g, ' ').replace(/\u2060/g, ''), 'zona = 2π · 5 · 2 = 20π');
+  for (const d of [1, 2, 4, 7]) {
+    const D = idea('pappus').juega.dibujo({ d }).datos, P = Object.fromEntries(D.puntos.map(p => [p.id, p]));
+    const y = id => (P[id].pos || P[id].p || [P[id].x, P[id].y])[1];
+    assert.ok(y('R0') - y('Da') >= 0.8, `d = ${d}: la cota de d queda bien por debajo del lado`);
+    assert.ok(D.vista.y[0] <= y('Da') - 0.4, `d = ${d}: la cota cabe en la vista`);
+  }
 });
