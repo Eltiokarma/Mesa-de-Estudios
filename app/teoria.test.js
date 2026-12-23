@@ -48,6 +48,20 @@ test('«Juega»: con misión el contador calla y lograrla deja seguir', () => {
 // Pendiente del 18 nov: un término del glosario justo después de una comilla de apertura podía quedar en el renglón
 // siguiente, con la «» sola al final del anterior. La puntuación que abre va pegada al término, como la que cierra.
 const marca = (txt, palabra, clave = palabra) => { const i = txt.indexOf(palabra); return { inicio: i, fin: i + palabra.length, clave }; };
+// 23 dic 2026: un caso guardado que se abre desde el perfil llega a montarJuego con sus valores tal cual. Si uno ya no
+// cabe en su control (el rango cambió), se ajusta como en `fijar`: el dibujo, la lectura y el control dicen lo mismo.
+test('laboratorio: montarJuego ajusta los valores que recibe al rango de hoy', () => {
+  const src = fs.readFileSync(path.join(__dirname, 'teoria.js'), 'utf8');
+  const m = src.match(/\n    function montarJuego\(j, o\) \{\n[\s\S]*?\n      \/\/ La consigna va en su lugar/);
+  assert.ok(m, 'no se encontró el arranque de montarJuego en app/teoria.js');
+  assert.match(m[0], /const vals = Object\.assign\(T\.inicio\(j\), o\.valores \|\| \{\}\)/);
+  assert.match(m[0], /if \(o\.valores\) for \(const c of ctr\) if \(o\.valores\[c\.id\] !== undefined\) vals\[c\.id\] = T\.ajustar\(c, o\.valores\[c\.id\]\);/);
+  // La misma cuenta, con el motor: 90 no cabe en un control de 10 a 60.
+  const T = require('../nucleo/teoria.js');
+  const c = require('../contenido/teoria/aritmetica/conjuntos.js').laboratorio.find(x => x.id === 'conteo-universo').controles.find(x => x.id === 'u');
+  assert.equal(T.ajustar(c, 90), c.max);
+});
+
 test('glosario: la comilla o el signo que abre va pegado al término, como la puntuación que cierra', () => {
   const txt = 'La palabra «llevada» viene de «llevar»; y (¿base?) también.';
   const ms = [marca(txt, 'llevada'), marca(txt, 'base')];
