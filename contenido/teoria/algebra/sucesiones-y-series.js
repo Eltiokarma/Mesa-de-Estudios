@@ -122,7 +122,7 @@
   const PIEZA = id => Kit.piezas[id];
   const lienzoDe = datos => { const g = PIEZA('ejes').geometria(datos); return { X: g.X, Y: g.Y, aX: invLineal(g.X, datos.x.min, datos.x.max), aY: invLineal(g.Y, datos.y.min, datos.y.max) }; };
   const ejes = (xmax, ymin, ymax, extra) => {
-    const sp = ymax - ymin, paso = sp > 60 ? 20 : sp > 25 ? 10 : sp > 10 ? 5 : sp > 4 ? 1 : 0.5;
+    const sp = ymax - ymin, paso = sp > 600 ? 200 : sp > 60 ? 20 : sp > 25 ? 10 : sp > 10 ? 5 : sp > 4 ? 1 : 0.5;
     return Object.assign({
       x: { min: 0, max: xmax, paso: xmax > 30 ? 10 : xmax > 12 ? 2 : 1, nombre: 'n', decimales: 0 },
       y: { min: Math.floor(ymin / paso) * paso, max: Math.ceil(ymax / paso) * paso, paso, nombre: 'aₙ', decimales: paso < 1 ? 1 : 0, color: 'o' },
