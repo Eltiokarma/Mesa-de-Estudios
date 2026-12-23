@@ -446,3 +446,18 @@ test('laboratorio: los colores de las mesas son los de la teoría (V violeta, A 
     }
   }
 });
+
+// Segunda auditoría (23 dic): la lectura de la franja lleva el área en carmín y el espesor en turquesa, como el Juega de
+// la idea 4; el Juega de Pappus no encima «2 cm» con «d = 2 cm» (la cota de d baja cuando el lado lleva su medida).
+test('la franja libre colorea área y espesor; la cota de d no cae sobre la medida del lado', () => {
+  const zl = def.laboratorio.find(m => m.id === 'zona-libre').lectura({ y: -1, h: 2 });
+  const hojas = x => (Array.isArray(x) ? x.flatMap(hojas) : x && typeof x === 'object' ? (x.v ? [x] : Object.values(x).flatMap(hojas)) : []);
+  assert.deepEqual(hojas(zl).map(q => [q.v, q.t]), [['c-h', 'zona'], ['c-i', '2']]);
+  assert.equal(plano(zl).replace(/\u00a0/g, ' ').replace(/\u2060/g, ''), 'zona = 2π · 5 · 2 = 20π');
+  for (const d of [1, 2, 4, 7]) {
+    const D = idea('pappus').juega.dibujo({ d }).datos, P = Object.fromEntries(D.puntos.map(p => [p.id, p]));
+    const y = id => (P[id].pos || P[id].p || [P[id].x, P[id].y])[1];
+    assert.ok(y('R0') - y('Da') >= 0.8, `d = ${d}: la cota de d queda bien por debajo del lado`);
+    assert.ok(D.vista.y[0] <= y('Da') - 0.4, `d = ${d}: la cota cabe en la vista`);
+  }
+});

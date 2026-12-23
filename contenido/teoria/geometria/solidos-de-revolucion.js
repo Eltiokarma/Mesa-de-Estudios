@@ -1283,7 +1283,7 @@
         { s: dO('r'), t: 'el radio de la base del gorro' },
       ],
       controles: [{ id: 'th', etiqueta: 'ángulo θ', min: 30, max: 330, paso: 30, inicio: 150, unidad: '°', decimales: 0 }],
-      dibujo: v => ({ datos: sectorYCono(12, v.th, `Un sector de 12 cm de radio y ${v.th}°, y el gorro de ${f(12 * v.th / 360)} cm de radio que forma.`, { k: 0.12, g: 'g = 12 cm', th: `${v.th}°`, gc: 'g', r: 'r', circulo: true }), estado: {} }),
+      dibujo: v => ({ datos: sectorYCono(12, v.th, `Un sector de 12 cm de radio y ${v.th}°, y el gorro de ${f(12 * v.th / 360)} cm de radio que forma.`, { k: 0.12, g: 'g', th: `${v.th}°`, gc: 'g', r: 'r', circulo: true }), estado: {} }),
       lectura: v => [junto([dO('r'), ` = 12 · ${v.th}° ÷ 360° = `, dO(`${f(12 * v.th / 360)} cm`)])],
       minimo: 3,
     },
@@ -2075,7 +2075,11 @@
       curvas: [], rotulos: [{ x: 0.12, y: yE - 0.05, texto: 'eje', ancla: 'start' }],
       segmentos: [{ de: 'E0', a: 'E1', discontinua: true, grosor: 'fino' }, { de: 'H', a: 'G', discontinua: true, grosor: 'fino' }] };
     // La distancia d, en una cota por debajo de la región (sobre el radio H–G, el lado de la región cruzaba el rótulo).
-    const yd = Math.min(...figura(1).map(q => q[1])) - 0.3;
+    // Si el lado de abajo lleva su medida, la cota baja más: a la misma altura, «2 cm» y «d = 2 cm» se encimaban
+    // (segunda auditoría, 23 dic). La vista crece hacia abajo lo mismo.
+    const baja = o.medidas && !forma.circ ? 0.55 : 0;
+    const yd = Math.min(...figura(1).map(q => q[1])) - 0.3 - baja;
+    if (baja && !o.vista) D.vista.y[0] = Math.min(D.vista.y[0], yd - 0.45);
     D.puntos.push(pt('Da', [0, yd], { sinPunto: true }), pt('Db', [d * k, yd], { sinPunto: true }));
     D.segmentos.push({ de: 'Da', a: 'Db', texto: o.d ?? 'd' });
     D.curvas.push({ puntos: figura(1).concat([figura(1)[0]]) });
@@ -2651,7 +2655,7 @@
     arrastres: [zonaArrastre('y', 'h'), { id: 'plano-alto', etiqueta: 'plano de arriba de la franja', color: 'c-i',
       donde: v => enPantalla(zonaFig(v.y, v.h), [ZX, (v.y + v.h) * EZ]),
       mover: (p, v) => ({ h: alPlano(zonaFig(v.y, v.h), p)[1] / EZ - v.y }) }],
-    lectura: v => [nb(`${esCasquete(v) ? 'casquete' : 'zona'} = 2π · 5 · ${v.h} = ${pi(zonaArea(v))}`)],
+    lectura: v => [junto([dA(esCasquete(v) ? 'casquete' : 'zona'), ' = 2π · 5 · ', dI(String(v.h)), ` = ${pi(zonaArea(v))}`])],
     // Retos: se comprueban con esCasquete y zonaArea, las mismas cuentas de la lectura (el área en múltiplos de π).
     invitaciones: [
       { texto: 'Lleva la franja hasta un polo para que sea un casquete.',
