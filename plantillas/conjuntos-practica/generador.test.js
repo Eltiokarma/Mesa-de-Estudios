@@ -222,3 +222,19 @@ test('el generador carga en el navegador y baja su motor si falta', () => {
   assert.ok(ctx.MotorConjuntosPractica, 'el motor quedó cargado');
   assert.deepEqual(JSON.parse(JSON.stringify(g.generar(5))), JSON.parse(JSON.stringify(gen.generar(5))));
 });
+
+// Auditoría del 23 dic: en el banco de «Así se resuelve» los elementos de «propios» son frutas, y el texto decía «kit de
+// útiles» y «Bien contar k útiles». Y con 2 platos y 2 bebidas, 2 elevado a 2 no puede ser un distractor de 2 · 2.
+test('propios habla de frutas o de útiles según el banco, y «pares» no ofrece un distractor igual a la respuesta', () => {
+  const M = require('./motor.js'), texto = x => JSON.stringify(x);
+  for (let s = 0; s < 200; s++) {
+    const r = M.construir('propios', M.crear(`potencia|resuelve|${s}`), 'resuelve'), a = M.construir('propios', M.crear(`potencia|ahora|${s}`), 'ahoraTu');
+    assert.doesNotMatch(texto([r.enunciado, r.errores, r.pasos]), /útiles/, `semilla ${s}`);
+    assert.match(texto(r.enunciado), /El frutero es /);
+    assert.doesNotMatch(texto([a.enunciado, a.errores, a.pasos]), /frut/, `semilla ${s}`);
+    for (const b of ['resuelve', 'ahoraTu']) {
+      const p = M.construir('pares', M.crear(`cartesiano|${b}|${s}`), b);
+      for (const e of p.errores.filter(Boolean)) assert.notEqual(plano(e.texto), plano(p.correcta), `pares ${b} ${s}`);
+    }
+  }
+});

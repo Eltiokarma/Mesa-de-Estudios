@@ -296,7 +296,7 @@
     const ec = { propios: [`${pot(2, k)} − 1 = `, R(val)], propiosNoVacios: [`${pot(2, k)} − 2 = `, R(val)], conX: [`${pot(2, k - 1)} = `, R(val)], sinX: [`${pot(2, k - 1)} = `, R(val)] }[tipo];
     const regla = tipo.startsWith('propios') ? 'Hay 2 elevado a n(A) subconjuntos; se quitan los que la pregunta no admite.' : `Si ${x} está fijo, los otros ${k - 1} elementos entran o no entran.`;
     return {
-      enunciado: [banco === 'resuelve' ? 'La canasta de frutas es ' : 'El kit de útiles es ', LA(), ` = {${cosas.join('; ')}}.`], pregunta: [`¿Cuántos ${que} tiene `, LA(), '?'],
+      enunciado: [banco === 'resuelve' ? 'El frutero es ' : 'El kit de útiles es ', LA(), ` = {${cosas.join('; ')}}.`], pregunta: [`¿Cuántos ${que} tiene `, LA(), '?'],
       datos: tipo.startsWith('propios') ? [D.pot, D.propio, D.vacioSub] : [D.pot, D.sub], correcta: String(val), clave: String(val), errores,
       pasos: [paso('pide', [`Piden cuántos ${que} tiene `, LA(), '.']), paso('datos', ['n(', LA(), `) = ${k}: hay ${pot(2, k)} = ${T} subconjuntos en total.`]),
         paso('regla', [regla]), paso('cuentas', [tipo === 'propios' ? 'Se quita el mismo conjunto:' : tipo === 'propiosNoVacios' ? 'Se quitan el mismo conjunto y ∅:' : `Se cuentan los subconjuntos de los otros ${k - 1}:`], ec),
