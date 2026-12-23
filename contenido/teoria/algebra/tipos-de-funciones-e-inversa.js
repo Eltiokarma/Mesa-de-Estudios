@@ -427,8 +427,9 @@
       ],
       dibujo: { datos: ejesBase(-4, 4, -1, 10, { curvas: [{ puntos: muestra(v => v * v, -1, 3, -1, 10), color: 'i' }], puntos: [{ x: -1, y: 1, color: 'i' }, { x: 3, y: 9, color: 'i' }], alt: 'Gráfica de x² desde x = −1 hasta x = 3' }), estado: {} },
       revelar: { datos: ejesBase(-4, 4, -1, 10, {
-        curvas: [{ puntos: muestra(v => v * v, -1, 3, -1, 10), color: 'i' }],
-        puntos: [{ x: 2, y: 4, color: 'o', rotulo: '(2; 4)', guias: true }, { x: -2, y: 4, color: 'f', abierto: true, rotulo: 'x = −2 no está' }],
+        // Segunda auditoría (23 dic): «x = −2 no está» se encimaba con «(2; 4)»; va encima de su punto, hacia la izquierda.
+        curvas: [{ puntos: muestra(v => v * v, -1, 3, -1, 10), color: 'i' }, { puntos: [[-2, 4], [-2, 4]], color: 'f', rotulo: 'x = −2 no está', en: [-3.9, 4.7] }],
+        puntos: [{ x: 2, y: 4, color: 'o', rotulo: '(2; 4)', guias: true }, { x: -2, y: 4, color: 'f', abierto: true }],
         alt: 'Gráfica de x² en [−1;\u00a03]: el punto de x = 2 está y el de x = −2 no',
       }), estado: {} },
       coincide: 'Coincide: la fórmula es simétrica, pero al dominio le falta la mitad del espejo.',
@@ -1747,7 +1748,8 @@
       dibujo: { datos: Object.assign({}, EJE_LLENA, { curvas: [{ puntos: [[0, 1100], [24, 1100]], color: 'f', discontinua: true, rotulo: 'capacidad', en: [0.5, 1100] }], puntos: [{ x: 0, y: 200, color: 'i', rotulo: '(0; 200)' }], alt: 'El tanque empieza con 200 L; su capacidad es 1100 L' }), estado: {} },
       revelar: { datos: Object.assign({}, EJE_LLENA, {
         curvas: [{ puntos: [[0, 200], [18, 1100]], color: 'i' }, { puntos: [[18, 1100], [24, 1400]], discontinua: true }, { puntos: [[0, 1100], [24, 1100]], color: 'f', discontinua: true, rotulo: 'capacidad', en: [0.5, 1100] }],
-        puntos: [{ x: 18, y: 1100, color: 'o', rotulo: 'lleno a los 18 min', guias: true }],
+        // Segunda auditoría (23 dic): «lleno a los 18 min» se encimaba con «capacidad»; el punto lleva sus coordenadas, como en Mira.
+        puntos: [{ x: 18, y: 1100, color: 'o', rotulo: '(18; 1100)', guias: true }],
         alt: 'El volumen sube de 200 L a 1100 L en 18 minutos; después la fórmula pasaría la capacidad',
       }), estado: {} },
       coincide: 'Coincide: faltaban 900 L, y a 50 L por minuto se llena en 18 minutos.',

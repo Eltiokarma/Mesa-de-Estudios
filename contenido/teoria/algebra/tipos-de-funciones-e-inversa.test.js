@@ -415,3 +415,12 @@ test('auditoría 2: en los Mira de paridad e inyectiva los rótulos no se pisan 
   assert.ok(!iny.puntos.some(p => p.rotulo === 'desde 0'));
   assert.ok(iny.curvas.find(c => c.rotulo === 'desde 0').en[0] < -1.9, '«desde 0» a la izquierda del origen, lejos de la curva');
 });
+
+test('auditoría 2: en las figuras que revelan la Predice (paridad y modelación) los rótulos no se enciman', () => {
+  const par = def.ideas.find(i => i.id === 'paridad').predice.revelar.datos;
+  assert.ok(!par.puntos.some(p => /no está/.test(p.rotulo || '')), 'el punto abierto no lleva el rótulo de la pieza, que chocaba con «(2; 4)»');
+  const r = par.curvas.find(c => /no está/.test(c.rotulo || ''));
+  assert.ok(r.en[0] + 3.1 < 0 && r.en[1] > 4, '«x = −2 no está» queda a la izquierda del eje y, encima de su punto');
+  const mod = def.ideas.find(i => i.id === 'modelacion').predice.revelar.datos;
+  assert.equal(mod.puntos.find(p => p.x === 18).rotulo, '(18; 1100)', 'un rótulo corto, que cabe al lado de «capacidad»');
+});
