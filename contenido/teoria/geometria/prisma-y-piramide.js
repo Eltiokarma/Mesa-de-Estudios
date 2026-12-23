@@ -350,10 +350,10 @@
     respuesta: [dF('15 m³')] });
   EJ1.push({ nivel: 3, titulo: 'Una piscina con declive',
     // La piscina de costado: 20 m de largo, 8 m de ancho, 1 m de hondo a la izquierda y 3 m a la derecha (a escala).
-    figura: fig((() => { const s = 0.13, x = 10 * s, z = 4 * s, y = 1.5 * s; const P = [[-x, y, z], [x, y, z], [x, y, -z], [-x, y, -z], [-x, y - s, z], [x, y - 3 * s, z], [x, y - 3 * s, -z], [-x, y - s, -z]];
-      const A = cuerpo(P, 'S'), td = { giro: -18, alza: 14 }; return { alt: 'Una piscina de 20 m de largo y 8 m de ancho; de costado, su fondo baja en línea recta de 1 m a 3 m de hondo.', tresD: td, vista: vistaDe(P, td, 0.8, 0.5),
+    figura: fig((() => { const s = 0.16, x = 10 * s, z = 4 * s, y = 1.5 * s; const P = [[-x, y, z], [x, y, z], [x, y, -z], [-x, y, -z], [-x, y - s, z], [x, y - 3 * s, z], [x, y - 3 * s, -z], [-x, y - s, -z]];
+      const A = cuerpo(P, 'S'), td = { giro: -18, alza: 26 }; return { alt: 'Una piscina de 20 m de largo y 8 m de ancho; de costado, su fondo baja en línea recta de 1 m a 3 m de hondo.', tresD: td, vista: vistaDe(P, td, 0.75, 0.55),
         puntos: A.puntos, solidos: [A.solido], regiones: [{ puntos: [P[0], P[1], P[5], P[4]], opacidad: 0.22 }],
-        segmentos: [{ de: 'S0', a: 'S1', grosor: 'fino', texto: '20 m', lado: -1 }, { de: 'S1', a: 'S2', grosor: 'fino', texto: '8 m' }, { de: 'S0', a: 'S4', grosor: 'fino', texto: '1 m', lado: 1 }, { de: 'S1', a: 'S5', grosor: 'fino', texto: '3 m', lado: -1 }] }; })()),
+        segmentos: [{ de: 'S3', a: 'S2', grosor: 'fino', texto: '20 m', lado: 1 }, { de: 'S0', a: 'S3', grosor: 'fino', texto: '8 m', lado: 1 }, { de: 'S0', a: 'S4', grosor: 'fino', texto: '1 m', lado: 1 }, { de: 'S2', a: 'S6', grosor: 'fino', texto: '3 m', lado: 1 }] }; })()),
     enunciado: 'Una piscina mide 20 m de largo y 8 m de ancho. Su fondo baja en línea recta de 1 m de hondo en un extremo a 3 m en el otro. ¿Cuánta agua le cabe llena?',
     datos: [D.trapecio, D.vPrisma, D.bases],
     alternativas: ['480 m³', '160 m³', '640 m³', '40 m³', '320 m³'],
