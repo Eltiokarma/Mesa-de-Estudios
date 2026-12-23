@@ -2050,7 +2050,7 @@
       // Antes de responder, el eje llega a n = 9: con 64, cuatro puntos quedaban perdidos en un eje vacío (lector, 23 dic).
       const datos = con => ejesS(con ? 64 : 9, con ? 5 : 3, {
         puntos: (con ? marcas : [1, 2, 4, 8]).map(m => ({ x: m, y: H[m - 1], color: 'f', rotulo: con && m >= 16 ? f(H[m - 1], 1) : undefined })),
-        curvas: con ? [{ puntos: [[0, 2], [64, 2]], color: 'o', discontinua: true, rotulo: 'geométrica: 2' }] : [],
+        curvas: con ? [{ puntos: [[0, 2], [64, 2]], color: 'f', discontinua: true, rotulo: 'geométrica: 2' }] : [],
         alt: con ? 'Sumas de la armónica en n = 1, 2, 4, …, 64: siguen subiendo y pasan de 4' : 'Sumas de la armónica hasta n = 8',
       });
       return {
@@ -2110,7 +2110,7 @@
     consigna: 'Cada grupo naranja es un término de la suma. Cambia n, desarma el objeto y gíralo.',
     controles: [
       { id: 'caso', etiqueta: 'Objeto', opciones: [{ valor: 'cubos', texto: 'Cubos' }, { valor: 'capas', texto: 'Capas' }, { valor: 'mitades', texto: 'Mitades' }, { valor: 'reparto', texto: 'Queso' }, { valor: 'adorno', texto: 'Adorno' }] },
-      { id: 'n', etiqueta: 'n', color: 'c-i', min: 2, max: 5, paso: 1, inicio: 3, decimales: 0 },
+      { id: 'n', etiqueta: 'n', min: 2, max: 5, paso: 1, inicio: 3, decimales: 0 },
       { id: 's', etiqueta: 'Desarmar', min: 0, max: 1, paso: 0.02, inicio: 0, decimales: 2, auto: { velocidad: 0.14, modo: 'rebota' } },
     ],
     dibujo: v => ({ datos: esc3(v).datos, estado: {} }),
@@ -2164,7 +2164,7 @@
     ],
     dibujo: val => {
       const S = SUC_BANDA[val.s], N = desdeN(S, val.e);
-      const ps = Array.from({ length: 30 }, (_, k) => ({ x: k + 1, y: S.a(k + 1), color: k + 1 >= N ? 'f' : 'o' }));
+      const ps = Array.from({ length: 30 }, (_, k) => ({ x: k + 1, y: S.a(k + 1), color: 'o' }));
       return { datos: ejes(31, S.y0, S.y1, {
         puntos: ps,
         areas: [{ puntos: [[0, S.L - val.e], [31, S.L - val.e], [31, S.L + val.e], [0, S.L + val.e]], color: 'f', cerrada: true }],
@@ -2200,7 +2200,7 @@
     consigna: 'Elige a₁ y arrastra S₂ = a₁ + a₁r para cambiar la razón. ¿Para qué razones las sumas se detienen en una altura?',
     controles: [
       { id: 'a1', etiqueta: 'a₁', color: 'c-o', min: 1, max: 3, paso: 1, inicio: 2, decimales: 0 },
-      { id: 'r', etiqueta: 'r', min: -1.2, max: 1.2, paso: 0.1, inicio: 0.5, decimales: 1 },
+      { id: 'r', etiqueta: 'r', color: 'c-i', min: -1.2, max: 1.2, paso: 0.1, inicio: 0.5, decimales: 1 },
     ],
     dibujo: val => {
       let acc = 0;
@@ -2247,7 +2247,7 @@
     consigna: 'Arrastra el primer término y el sexto: la diferencia d sale de los dos. Mira los seis términos y su suma.',
     controles: [
       { id: 'a1', etiqueta: 'a₁', color: 'c-o', min: 0, max: 5, paso: 1, inicio: 2, decimales: 0 },
-      { id: 'd', etiqueta: 'd', min: -2, max: 2, paso: 1, inicio: 1, decimales: 0 },
+      { id: 'd', etiqueta: 'd', color: 'c-i', min: -2, max: 2, paso: 1, inicio: 1, decimales: 0 },
     ],
     dibujo: val => {
       const ps = [1, 2, 3, 4, 5, 6].map(m => ({ x: m, y: val.a1 + (m - 1) * val.d, color: 'o' }));
