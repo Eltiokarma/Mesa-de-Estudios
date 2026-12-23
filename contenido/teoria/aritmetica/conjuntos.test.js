@@ -237,3 +237,60 @@ test('Conjuntos: «Ahora tú» no pide lo mismo que «Así se resuelve» cuando 
     assert.ok(!Object.values(e.figura.datos.regiones).includes(String(t === 'Solo ajedrez' ? 14 : 10)));
   }
 });
+
+// Segunda lectura en frío (23 dic): pistas que casi dictaban la respuesta, palabras comunes subrayadas como glosario,
+// dibujos sin leyenda y tarjetas que dependían de otra.
+test('Conjuntos: correcciones de la segunda lectura en frío', () => {
+  const svg = d => require('../../../nucleo/kit/piezas/' + (d.pieza.id || d.pieza) + '.js').dibujar(d.datos, d.estado || {});
+  const pieza = d => (d.pieza && d.pieza.dibujar ? d.pieza.dibujar(d.datos, d.estado || {}) : svg(d));
+  // Las pistas de la Predice no traen los números ni la respuesta de la pregunta.
+  assert.ok(!/\d/.test(idea('conteo').predice.voz));
+  assert.ok(!/centro|\d/.test(idea('tres-grupos').predice.voz));
+  assert.ok(!/\b6\b|Gana/.test(idea('operaciones').predice.voz));
+  // Operaciones, Predice: las bolillas van sin la marca de cada premio; el Lee sí las trae, con su leyenda.
+  assert.ok(idea('operaciones').predice.dibujo.datos.bolillas.every(b => !b.marcas));
+  assert.match(textoDe(idea('operaciones').lee.tarjetas[0].dibujo.datos.nota), /cuadrado: par · círculo: múltiplo de 3/);
+  for (const [id, re] of [['conteo', /cuadrado: fútbol · círculo: vóley/], ['tres-grupos', /triángulo: teatro/]]) assert.match(JSON.stringify(idea(id).lee.tarjetas[0].dibujo.datos.nota), re);
+  // Potencia: el selector dice «Lonchera número» y la Predice no pone «?» bajo las loncheras.
+  assert.equal(idea('potencia').juega.controles[1].etiqueta, 'Lonchera número');
+  assert.ok(idea('potencia').predice.dibujo.datos.loncheras.every(l => l.rotulo === undefined));
+  // Palabras del glosario de otros temas que aquí irían en sentido común: no aparecen en lo que lee el alumno.
+  const todo = JSON.stringify(def.ideas.map(i => [i.lee, i.juega && i.juega.consigna, i.predice, i.mira, i.regla, i.mundo, i.ejemplos]));
+  for (const re of [/\bmuestran?\b/, /a diferencia de/, /\bpropia\b/, /su total\b/]) assert.ok(!re.test(todo), String(re));
+  const M = require('../../../plantillas/conjuntos-practica/motor.js');
+  for (const id of ['conteo', 'tres-grupos']) for (let s = 0; s < 60; s++) for (const m of ['resuelve', 'ahoraTu']) assert.ok(!/\bmuestra\b|su total\b/.test(JSON.stringify(idea(id)[m].generar(s))), `${id} ${m} ${s}`);
+  // Venn, «En el mundo»: avisa que la sombra de Venn es al revés que el violeta del juego.
+  assert.match(idea('operaciones').mundo.parrafos[1], /al revés que en el juego/);
+  // GeoJSON: la pregunta pide leer la latitud en el segundo lugar; el texto no trae la respuesta.
+  const g = idea('cartesiano').mundo;
+  assert.match(g.pregunta.texto, /latitud −12/);
+  assert.equal(g.pregunta.opciones.find(o => o.correcta).texto, 'La primera: su segundo número es −12');
+  assert.ok(!/primera|segundo número/.test(g.parrafos.join(' ')));
+  assert.match(idea('tres-grupos').mundo.pregunta.texto, /Z, por la z de azul/);
+  // Tarjetas: ninguna depende de otra; la de los varones trae su tabla, sin la respuesta.
+  for (const i of def.ideas) for (const e of i.ejemplos) assert.ok(!/mismo diagrama|mismo club/.test(textoDe(e.enunciado)) || e.figura || /club/.test(textoDe(e.enunciado)), e.titulo);
+  assert.ok(!def.ideas.some(i => i.ejemplos.some(e => /Con el mismo diagrama/.test(textoDe(e.enunciado)))));
+  const var_ = idea('conteo').ejemplos.find(e => e.titulo === 'Dos datos cruzados');
+  assert.ok(var_.figura && var_.figura.datos.filas.length === 3);
+  assert.deepEqual(var_.figura.datos.filas.flat().filter(x => /^\d+$/.test(x)).sort(), ['15', '22', '40', '6']);
+  assert.equal(var_.figura.datos.filas.flat().filter(x => x === '?').length, 1);
+  const nin = idea('conteo').ejemplos.find(e => e.titulo === 'Los que no están');
+  assert.match(textoDe(nin.enunciado), /18 están solo en danza, 7 solo en teatro y 5 en los dos/); assert.equal(40 - (18 + 7 + 5), 10);
+  // El dato de MININO y el de la lista con repetidos de «Ahora tú» no dicen «distintos» ni «repetido».
+  assert.ok(!/distint|repetid/.test(JSON.stringify(idea('pertenencia').ejemplos.find(e => /MININO/.test(textoDe(e.enunciado))).datos)));
+  let listas = 0;
+  for (let s = 0; s < 200; s++) { const a = idea('pertenencia').ahoraTu.generar(s); if (/tómbola escribió/.test(textoDe(a.pregunta))) { listas++; assert.ok(!/distint|repetid/.test(JSON.stringify(a.datos)), `s${s}`); } }
+  assert.ok(listas > 10);
+  // Tres conjuntos: el dato es el de lo que se pide, y «Ahora tú» no pregunta «solo en A» (se lee directo).
+  for (let s = 0; s < 200; s += 3) {
+    const a = idea('tres-grupos').ahoraTu.generar(s), q = textoDe(a.pregunta), d = JSON.stringify(a.datos);
+    assert.ok(!/solo en A\?/.test(q), q);
+    if (/n\(A\)\?/.test(q)) assert.ok(!/Exactamente dos/.test(d), `s${s}`);
+  }
+  // La tabla del Mira de cartesiano no reserva una fila vacía.
+  assert.equal(idea('cartesiano').mira.datos.filasMax, undefined);
+  // En el resuelto de las tarjetas con alternativas, «La opción B…; la C…».
+  const con = def.ideas.flatMap(i => i.ejemplos).filter(e => e.alternativas);
+  assert.ok(con.length >= 12);
+  for (const e of con) assert.match(textoDe(e.solucion[e.solucion.length - 1].texto), /^La opción [A-E] .*; la [A-E] /, e.titulo);
+});
