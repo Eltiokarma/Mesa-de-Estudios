@@ -395,3 +395,11 @@ test('auditoría 2: el rótulo del mínimo no queda tachado por la curva (va den
     assert.ok(r.en[0] > 3 - rama + 0.25 && r.en[0] + ancho < 3 + rama - 0.25, `${donde}: «${r.rotulo}» cabe entre las dos ramas`);
   }
 });
+
+test('auditoría 2: la consigna de cada mesa nombra el color que de verdad tiene lo que se arrastra', () => {
+  const NOMBRE = { 'c-o': 'naranja', 'c-i': 'turquesa', 'c-f': 'violeta' };
+  for (const m of def.laboratorio) {
+    const dice = /Arrastra (?:el|la) (?:punto|recta) (naranja|turquesa|violeta)/.exec(m.consigna);
+    if (dice) assert.ok((m.arrastres || []).some(a => NOMBRE[a.color] === dice[1]), `${m.id}: dice «${dice[1]}» y ningún arrastre lo es`);
+  }
+});

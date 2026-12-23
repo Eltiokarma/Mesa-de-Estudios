@@ -1784,7 +1784,8 @@
   const inyectivaEn = (fn, x0) => { const v = Array.from({ length: 81 }, (_, i) => fn(x0 + (4 - x0) * i / 80)); return v.every((z, i) => !i || z > v[i - 1]) || v.every((z, i) => !i || z < v[i - 1]); };
   const mesaEspejo = {
     id: 'espejo', titulo: 'El reflejo en y = x', pieza: 'ejes',
-    consigna: 'Elige f y su dominio. Arrastra el punto turquesa por f: su reflejo violeta cambia x por y. ¿El reflejo es una función?',
+    // Segunda auditoría (23 dic): el punto que se arrastra es naranja (como en el juego de la idea 4); la consigna decía «turquesa».
+    consigna: 'Elige f y su dominio. Arrastra el punto naranja por f: su reflejo violeta cambia x por y. ¿El reflejo es una función?',
     controles: [
       { id: 'fn', etiqueta: 'f(x)', opciones: Object.keys(ESPEJO).map(t => ({ valor: t, texto: t })), inicio: 'x²' },
       { id: 'dom', etiqueta: 'Dominio', opciones: Object.keys(DOMS).map(t => ({ valor: t, texto: t })) },
