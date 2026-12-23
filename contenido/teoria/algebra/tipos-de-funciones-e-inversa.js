@@ -1444,7 +1444,7 @@
       ],
     },
     regla: {
-      texto: 'Si f es inyectiva, su inversa f⁻¹ deshace lo que hace f: si f(a) = b, entonces f⁻¹(b) = a. Se halla despejando x de y = f(x) y cambiando los nombres. Su gráfica es el reflejo de la de f en la recta y = x, y el dominio de f⁻¹ es el rango de f.',
+      texto: 'Si f es inyectiva, su inversa f⁻¹ deshace lo que hace f: si f(a) = b, entonces f⁻¹(b) = a. Se halla despejando x de y = f(x) y cambiando los nombres. Su gráfica refleja la de f en y = x. El dominio de f⁻¹ es el rango de f, y su rango, el dominio de f.',
       ecuacion: ['f(a) = b  ⇔  ', FI, '(b) = a', SEP, 'Dom ', FI, ' = Ran f'],
       condicion: 'f es inyectiva en su dominio. Si no lo es, primero se restringe el dominio a un tramo donde lo sea.',
       voz: 'Deshacer en orden contrario.',

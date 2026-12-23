@@ -424,3 +424,8 @@ test('auditoría 2: en las figuras que revelan la Predice (paridad y modelación
   const mod = def.ideas.find(i => i.id === 'modelacion').predice.revelar.datos;
   assert.equal(mod.puntos.find(p => p.x === 18).rotulo, '(18; 1100)', 'un rótulo corto, que cabe al lado de «capacidad»');
 });
+
+test('auditoría 2: la regla de la inversa dice los dos cambios: Dom f⁻¹ = Ran f y Ran f⁻¹ = Dom f', () => {
+  const t = def.ideas.find(i => i.id === 'inversa').regla.texto;
+  assert.match(t, /dominio de f⁻¹ es el rango de f, y su rango, el dominio de f/);
+});
