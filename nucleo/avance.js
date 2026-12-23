@@ -141,6 +141,10 @@
     return cambio;
   }
   const REHECHAS_E6 = [
+    // Tanda B1 (22 dic): Estadística conservó sus seis ids, los seis con otra Predice, sin sumar ideas
+    // (docs/tanda-b1/propuesta-aritmetica.md): «Ya la estudié» no se toca.
+    { u: 'aritmetica.estadistica', p: 'prediccionED',
+      cambian: ['tabla-frecuencias', 'graficos', 'centrales', 'ponderada', 'cuartiles', 'dispersion'] },
     // Etapa 14 (3 dic): Inferencias conservó necesaria-probable, implicito e intencion-global, los tres con otra
     // Predice, y sumó dicho-o-inferido (docs/etapa14/propuesta-razonamiento-verbal.md, decisión 1). Quien terminó las
     // tres de antes conserva «Ya la estudié»; la nueva le queda por hacer.

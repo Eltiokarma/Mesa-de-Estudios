@@ -1350,6 +1350,20 @@ test('Etapa 13, Resumen y síntesis rehecha: predicciones viejas sin huella borr
   assert.equal(A.migrar(est), false, 'una sola vez');
 });
 
+// 22 dic (tanda B1): Estadística, rehecha: las seis ideas de antes con otra Predice, sin ideas nuevas.
+test('Tanda B1, Estadística rehecha: predicciones viejas borradas una vez; lo hecho y las mesas se conservan', () => {
+  const U = 'aritmetica.estadistica';
+  const antes = ['tabla-frecuencias', 'graficos', 'centrales', 'ponderada', 'cuartiles', 'dispersion'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-15' }, teoria: { [U]: { ideas: Object.fromEntries(antes.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  A.migrar(est);
+  assert.equal(est.prediccionED, 1);
+  for (const id of antes) {
+    assert.equal(est.teoria[U].ideas[id].prediccion, undefined, `${id}: otra Predice, se vuelve a preguntar`);
+    assert.equal(est.teoria[U].ideas[id].hecha, true, `${id}: la idea sigue hecha`);
+  }
+  assert.equal(A.migrar(est), false, 'una sola vez');
+});
+
 // 3 dic (etapa 14): Tanto por ciento, rehecha: las cinco ideas de antes con otra Predice; entra grupos.
 test('Etapa 14, Tanto por ciento rehecha: predicciones viejas borradas una vez; «Ya la estudié» a quien terminó las cinco', () => {
   const U = 'aritmetica.porcentajes';
