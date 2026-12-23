@@ -504,7 +504,7 @@
     hecho: 'Wegener y los continentes que se mueven',
     parrafos: [
       'En 1912, el meteorólogo alemán Alfred Wegener propuso que los continentes se mueven muy despacio. Se apoyaba en observaciones: las costas de Sudamérica y África encajan como piezas, y en las dos orillas se hallan fósiles de las mismas plantas y animales.',
-      'Lo que no podía mostrar era qué fuerza mueve los continentes, y su propuesta fue mal recibida. Desde la década de 1950, los estudios del fondo del mar reabrieron el debate. De esas pruebas nuevas salió la teoría que hoy se llama tectónica de placas.',
+      'Lo que no podía mostrar era qué fuerza mueve los continentes, y su propuesta fue mal recibida. Desde la década de 1950, los estudios del fondo del mar reabrieron la discusión. De esas pruebas nuevas salió la teoría que hoy se llama tectónica de placas.',
     ],
     pregunta: {
       texto: 'Con lo que se sabía en tiempos de Wegener, ¿qué parte de su idea era una hipótesis?',
@@ -1590,7 +1590,7 @@
   // fuera «una de las primeras revistas científicas» y que reuniera cartas «para que otros pudieran revisarlo» no está
   // en esa página: se quitó.
   const HISTORIA = {
-    texto: 'En 1665, la Royal Society de Londres, una sociedad que daba mucho valor a los experimentos, decidió imprimir cada mes las Philosophical Transactions, preparadas por su secretario Henry Oldenburg. Quería una publicación que dejara registro de su trabajo. Los textos científicos de hoy hacen lo mismo: dejan por escrito qué se observó y cómo se obtuvo.',
+    texto: 'En 1665, la Royal Society de Londres, una sociedad que daba mucho valor a los experimentos, decidió imprimir cada mes las Philosophical Transactions, preparadas por su secretario Henry Oldenburg. Quería una publicación donde quedara anotado su trabajo. Los textos científicos de hoy hacen lo mismo: dejan por escrito qué se observó y cómo se obtuvo.',
     pregunta: '¿Por qué un estudio cuenta cómo se hizo?',
     fuente: { titulo: 'MacTutor (Universidad de St Andrews): «The Royal Society»', url: 'https://mathshistory.st-andrews.ac.uk/Societies/RS/' },
   };
