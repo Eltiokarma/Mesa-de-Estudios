@@ -1126,7 +1126,7 @@
             return { n: cercana([1, 2, 3, 4, 5, 6, 7, 8], manijaPol, pt, val, 'n') };
           } }],
         invitaciones: [
-          { texto: 'Arma el disacárido de glucosa: dos glucosas y una sola agua.',
+          { texto: 'Arma la maltosa: dos glucosas y una sola agua.',
             logrado: val => { const c = polimero(val); return val.b === 'glc' && c.n === 2 && c.uniones === 1; },
             bien: '180 + 180 − 18 = 342 u. ¿Cuántas aguas suelta con tres?' },
           { texto: 'Arma un polímero que suelte exactamente 5 aguas.',
