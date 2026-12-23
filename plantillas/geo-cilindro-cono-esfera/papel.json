@@ -1,0 +1,86 @@
+{
+  "titulo": "Cilindro, cono y esfera: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Un tarro cilíndrico tiene 9 cm de radio y 11 cm de altura. ¿Cuánto mide su área total? Datos: Área lateral de un cilindro: 2πrh. Área de una base: πr². Área total: el área lateral más las dos bases. Alternativas: A) 279π cm²   B) 198π cm²   C) 360π cm²   D) 891π cm²",
+      "respuesta": "C) 360π cm²",
+      "pasos": [
+        "2π · 9 · 11 + 2 · π · 9² = 360π."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Un cono tiene 3 cm de radio y 9 cm de altura. ¿Cuál es su volumen? Datos: Volumen de un cono: V = πr²h ÷ 3. Alternativas: A) 27π cm³   B) 81π cm³   C) 108π cm³   D) 81π/2 cm³",
+      "respuesta": "A) 27π cm³",
+      "pasos": [
+        "La base mide π · 3² = 9π.",
+        "9π · 9 ÷ 3 = 27π."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Un cono tiene 15 cm de radio y 36 cm de generatriz. Se corta por una generatriz y se extiende su superficie lateral. ¿Qué ángulo tiene el sector que se obtiene? Datos: Desarrollo del cono: sector de radio g y ángulo θ = 360° · r ÷ g. Alternativas: A) 105,88°   B) 75°   C) 864°   D) 210°   E) 150°",
+      "respuesta": "E) 150°",
+      "pasos": [
+        "El arco del sector es el borde de la base: θ = 360° · 15 ÷ 36.",
+        "150°."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Dos planos paralelos separados 11 cm cortan una esfera de 8 cm de radio. ¿Cuánto mide la zona entre ellos? Datos: Área de una zona o de un casquete: A = 2πRh. Alternativas: A) 176π cm²   B) 256π cm²   C) 352π cm²   D) 88π cm²   E) 121π cm²",
+      "respuesta": "A) 176π cm²",
+      "pasos": [
+        "Solo importan el radio, 8, y la altura, 11.",
+        "2π · 8 · 11 = 176π."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Un cono tiene 24 cm de radio y 10 cm de altura. ¿Cuánto mide su área lateral? Datos: Generatriz del cono: g² = r² + h². Área lateral de un cono: πrg. Alternativas: A) 1 248π cm²   B) 240π cm²   C) 816π cm²   D) 624π cm²   E) 1 200π cm²",
+      "respuesta": "D) 624π cm²",
+      "pasos": [
+        "La generatriz: √(24² + 10²) = 26.",
+        "π · 24 · 26 = 624π."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Un plano corta una esfera de 34 cm de radio en un círculo de 16 cm de radio. ¿Cuánto mide el casquete más grande? Datos: Corte a la distancia d del centro: r² = R² − d². Área de una zona o de un casquete: A = 2πRh. Alternativas: A) 4 352π cm²   B) 256π cm²   C) 272π cm²   D) 2 040π cm²   E) 1 088π cm²",
+      "respuesta": "A) 4 352π cm²",
+      "pasos": [
+        "El plano está a √(34² − 16²) = 30 del centro; la altura es 34 + 30 = 64.",
+        "2π · 34 · 64 = 4 352π."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Un rectángulo de 1 cm de ancho y 8 cm de alto, paralelo a un eje, tiene su lado cercano a 1 cm del eje, y gira una vuelta alrededor de él. ¿Qué volumen engendra? Datos: Teorema de Pappus-Guldin: V = A · 2πd (A: área de la región; d: distancia de su centroide al eje). Alternativas: A) 12π cm³   B) 32π cm³   C) 16π cm³   D) 24π cm³",
+      "respuesta": "D) 24π cm³",
+      "pasos": [
+        "El área es 8; el centro está a 1 + 0,5 = 1,5.",
+        "8 · 2π · 1,5 = 24π."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "En un balde cilíndrico de 15 cm de radio, con agua, se hunde por completo una bola de 9 cm de radio. ¿Cuánto sube el agua? Datos: Volumen de la esfera: V = 4πR³ ÷ 3. Volumen de un cilindro: V = πr²h. Alternativas: A) 6,48 cm   B) 4,32 cm   C) 64,8 cm   D) 1,08 cm   E) 12,96 cm",
+      "respuesta": "B) 4,32 cm",
+      "pasos": [
+        "La bola ocupa 4π · 9³ ÷ 3; la base del balde mide π · 15².",
+        "4 · 729 ÷ (3 · 225) = 4,32 cm."
+      ]
+    }
+  ]
+}

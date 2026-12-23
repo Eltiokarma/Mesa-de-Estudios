@@ -1,0 +1,22 @@
+{
+  "id": "geo-cilindro-cono-esfera",
+  "titulo": "Cilindro, cono y esfera",
+  "formato": "predicciones",
+  "unidades": [
+    "geometria.solidos-de-revolucion"
+  ],
+  "temas": [
+    "Cilindro y tronco de cilindro",
+    "Cono y tronco de cono",
+    "Desarrollos de superficies",
+    "Superficie esférica, zona y casquete",
+    "Esfera y sus partes",
+    "Teorema de Pappus-Guldin"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}
