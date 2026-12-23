@@ -1,0 +1,157 @@
+{
+  "plantilla": "tipos-funciones-practica",
+  "nota": "Un caso por tipo (15 tipos, cinco ideas). entrada: la idea y el tipo que da generar(semilla, { idea }); esperado.texto: el texto de la alternativa que cumple.",
+  "verificacion": "Cada caso es de una semilla menor que 400 con su idea, y generador.test.js («una sola alternativa cumple, rehecha aparte») rehace esas 400 semillas por idea con su camino propio: fórmulas leídas de su texto y evaluadas punto por punto, extremos y rangos buscados en una malla fina, inversas probadas componiendo con f; no mira cuál marca el generador. Revisado a mano el 23 dic 2026.",
+  "casos": [
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "paridad",
+        "tipo": "simetria"
+      },
+      "esperado": {
+        "texto": "4"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "paridad",
+        "tipo": "tipo-formula"
+      },
+      "esperado": {
+        "texto": "Par"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "paridad",
+        "tipo": "parametros"
+      },
+      "esperado": {
+        "texto": "1"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "monotona",
+        "tipo": "extremo-recta"
+      },
+      "esperado": {
+        "texto": "0"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "monotona",
+        "tipo": "rango-recta"
+      },
+      "esperado": {
+        "texto": "[1; 10⟩"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "monotona",
+        "tipo": "minimo-parabola"
+      },
+      "esperado": {
+        "texto": "−1"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "inyectiva",
+        "tipo": "otra-entrada"
+      },
+      "esperado": {
+        "texto": "−2"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "inyectiva",
+        "tipo": "tipo-funcion"
+      },
+      "esperado": {
+        "texto": "Solo sobreyectiva"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "inyectiva",
+        "tipo": "menor-a"
+      },
+      "esperado": {
+        "texto": "5"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "inversa",
+        "tipo": "inversa-valor"
+      },
+      "esperado": {
+        "texto": "3"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "inversa",
+        "tipo": "inversa-recta"
+      },
+      "esperado": {
+        "texto": "(x + 7)/4"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "inversa",
+        "tipo": "inversa-cociente"
+      },
+      "esperado": {
+        "texto": "(−x − 3)/(x − 4)"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "modelacion",
+        "tipo": "vaciado"
+      },
+      "esperado": {
+        "texto": "18 min"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "modelacion",
+        "tipo": "tarifa"
+      },
+      "esperado": {
+        "texto": "12 km"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "modelacion",
+        "tipo": "corral"
+      },
+      "esperado": {
+        "texto": "196 m²"
+      }
+    }
+  ]
+}

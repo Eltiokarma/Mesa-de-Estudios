@@ -1,0 +1,88 @@
+{
+  "titulo": "Tipos de funciones e inversa: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "La función f es impar, con dominio ℝ, y f(2) = 5. ¿Cuánto vale f(−2)? Datos: Función impar: f(−x) = −f(x) para todo x del dominio. Alternativas: A) −5   B) 0   C) 2   D) −2   E) 5",
+      "respuesta": "A) −5",
+      "pasos": [
+        "Como f es impar, f(−2) = −f(2).",
+        "f(−2) = −5."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "La función f(x) = −2x − 1 tiene dominio ⟨−2; 0]. ¿Cuál es su rango? Datos: Una recta crece si su pendiente es positiva y decrece si es negativa. Si un borde no está en el dominio, su salida no está en el rango. Alternativas: A) ⟨3; −1]   B) ⟨−5; −1]   C) [−1; 3]   D) [−1; 3⟩   E) ⟨−2; 0]",
+      "respuesta": "D) [−1; 3⟩",
+      "pasos": [
+        "f(−2) = 3 y f(0) = −1; f decrece.",
+        "Ran f = [−1; 3⟩."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "La función f: [0; +∞⟩ → [3; +∞⟩ es f(x) = x² + 3. ¿Qué tipo de función es? Datos: f: A → B dice que el dominio es A y el codominio es B. Una función inyectiva da salidas distintas a entradas distintas. Una función sobreyectiva tiene por rango todo el codominio. Una función biyectiva es inyectiva y sobreyectiva a la vez. Alternativas: A) Biyectiva   B) Solo sobreyectiva   C) Ni inyectiva ni sobreyectiva   D) Solo inyectiva",
+      "respuesta": "A) Biyectiva",
+      "pasos": [
+        "En [0; +∞⟩ no repite salidas; el rango es [3; +∞⟩, igual al codominio.",
+        "Es biyectiva."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "La función es f(x) = 2x + 5. ¿Cuánto vale f⁻¹(1)? Datos: Si f(a) = b, entonces f⁻¹(b) = a. f⁻¹ no es 1/f: el −1 no es un exponente. Alternativas: A) 3   B) −2   C) 7   D) 1/7   E) −8",
+      "respuesta": "B) −2",
+      "pasos": [
+        "2x + 5 = 1 da x = −2.",
+        "f⁻¹(1) = −2."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Un taxi cobra 4 soles al subir y 1,5 soles por kilómetro. Un viaje costó 10 soles. ¿Cuántos kilómetros recorrió? Datos: El costo es la tarifa fija más el precio por kilómetro por los kilómetros. Alternativas: A) 28/3 km   B) 6 km   C) 4 km   D) 20/3 km   E) 19 km",
+      "respuesta": "C) 4 km",
+      "pasos": [
+        "4 + 1,5d = 10, así que d = (10 − 4)/1,5.",
+        "d = 4 km."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "La función f(x) = x⁴ + (3a − 6)x³ + 7x² + (b − 2)x, con dominio ℝ, es par. ¿Cuánto vale a + b? Datos: Función par: f(−x) = f(x) para todo x del dominio. (−x) elevado a una potencia par es igual; a una impar, cambia de signo. Alternativas: A) 8   B) 2   C) 0   D) 4",
+      "respuesta": "D) 4",
+      "pasos": [
+        "Se anulan el término con x³ y el término con x: a = 2 y b = 2.",
+        "a + b = 4."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "La función es f(x) = (2x − 4)/(x + 4). ¿Cuál es f⁻¹(x)? Datos: Para hallar f⁻¹: de y = f(x) se despeja x y se cambian los nombres. f⁻¹ no es 1/f: el −1 no es un exponente. Alternativas: A) (−4x − 4)/(x + 4)   B) (2x − 4)/(x − 2)   C) (x + 4)/(2x − 4)   D) (−4x − 4)/(x − 2)   E) (2x − 4)/(x + 4)",
+      "respuesta": "D) (−4x − 4)/(x − 2)",
+      "pasos": [
+        "De y(x + 4) = 2x − 4 sale x(y − 2) = −4y − 4.",
+        "f⁻¹(x) = (−4x − 4)/(x − 2)."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Con 60 m de cerca se arma un corral rectangular. ¿Cuál es el área más grande que puede tener, en metros cuadrados? Datos: Perímetro de un rectángulo: P = 2·(lado + otro lado). Área de un rectángulo: lado · otro lado. Una parábola que abre hacia abajo tiene su máximo en el vértice, a la mitad de sus ceros. Alternativas: A) 225 m²   B) 900 m²   C) 15 m²   D) 60 m²   E) 450 m²",
+      "respuesta": "A) 225 m²",
+      "pasos": [
+        "Dos lados distintos suman 30 m: si uno mide x, el área es A = x(30 − x).",
+        "Esa parábola tiene su máximo en x = 15, la mitad de 0 y 30.",
+        "A = 225 m²."
+      ]
+    }
+  ]
+}

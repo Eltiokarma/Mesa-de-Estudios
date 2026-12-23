@@ -52,8 +52,9 @@
     'estequiometria-admision': todo(Q + 'estequiometria', ['grasa', 'termo', 'hidroxido', 'mineral', 'redox', 'flotacion', 'atomos']),
     // 19 nov (etapa 7, docs/etapa7/propuesta-aritmetica.md): fracciones-problemas deja de servir a MCD y MCM (la unidad
     // tiene su práctica mcd-mcm, por idea). Queda solo para Números racionales: ya no es mixto y sale de la tabla.
+    // 23 dic (etapa 19, docs/etapa19/propuesta-algebra-funciones-inversa.md): funciones-dominio-rango deja de servir a Tipos
+    // de funciones e inversa (tiene su práctica tipos-funciones-practica, por idea); sus cuatro tipos quedan sin fila.
     'funciones-dominio-rango': { ...todo(AL + 'funciones', ['racional-simplificable', 'rango-exp-abs', 'dominio-radicales', 'area-entero-abs', 'composicion']),
-      ...todo(AL + 'tipos-de-funciones-e-inversa', ['inyectiva-restringir', 'clasificar-verbal', 'costo-recipiente', 'monotonia-vf']),
       ...todo(AL + 'exponenciales-y-logaritmos', ['log-entero', 'logistico', 'dominio-log']) },
     // 19 nov (etapa 6): geo-areas-circulares deja de servir a Longitud de arco (tiene su práctica trig-arco-sector): ya no
     // es mixto y sale de la tabla.
