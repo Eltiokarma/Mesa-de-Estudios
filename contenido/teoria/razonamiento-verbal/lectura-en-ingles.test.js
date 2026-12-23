@@ -484,3 +484,42 @@ test('auditoría 2: creíble (contrato, punto 10): un paseo escolar de 3.º no r
   const v = TODOS.map(x => [textoDoc(x.d), ...(x.ops || [])].join(' ')).join(' ');
   assert.ok(!/by train|en tren/.test(v));
 });
+
+// Casos guardados (segunda auditoría): las mesas `palabras` y `stated` de main (v0.2.0) salieron. Con todo valor que
+// tenían sus controles (y con valores rotos), la mudanza de nucleo/avance.js deja el caso en una mesa que existe, con
+// valores que esa mesa tiene, y la mesa lo dibuja y lo lee. Los controles viejos se copian aquí de main, a mano.
+test('casos guardados: lo que se guardó en `palabras` y en `stated` cae en mesas que existen y dentro de sus controles', () => {
+  const Avance = require('../../../nucleo/avance.js');
+  const U = def.unidad;
+  const VIEJAS = {
+    palabras: { a: 'palabras-que-enganan', valores: [...['a', 'b', 'c', 'f'].map(k => ({ k })), {}, { k: 'zz' }, { k: 7 }] },
+    stated: { a: 'stated-or-not', valores: [...['stated', 'false', 'notstated'].flatMap(k => ['o1', 'o2', 'o3'].map(f => ({ k, f }))), {}, { k: 'stated' }, { k: 'x', f: 'o9' }] },
+  };
+  let n = 0;
+  for (const [de, { a, valores }] of Object.entries(VIEJAS)) {
+    const mesa = def.laboratorio.find(m => m.id === a);
+    assert.ok(mesa, `la mesa de destino ${a} existe`);
+    assert.ok(!def.laboratorio.some(m => m.id === de), `${de} ya no es una mesa`);
+    for (const v of valores) {
+      const est = { teoria: { [U]: { lab: { mesa: de, logradas: { [de]: [0, 1, 2, 3] } } } }, coleccion: [{ id: 'x', unidad: U, mesa: de, nombre: 'mío', valores: Object.assign({}, v) }] };
+      Avance.migrar(est);
+      const c = est.coleccion[0];
+      assert.equal(c.mesa, a, `${de} ${JSON.stringify(v)}`);
+      assert.equal(est.teoria[U].lab.mesa, a);
+      assert.deepEqual(Object.keys(c.valores).sort(), mesa.controles.map(k => k.id).sort());
+      for (const k of mesa.controles) assert.ok(k.opciones.some(o => o.valor === c.valores[k.id]), `${a}.${k.id} = ${c.valores[k.id]} (de ${JSON.stringify(v)})`);
+      assert.ok(plano(mesa.lectura(c.valores)).length > 0); assert.ok(mesa.dibujo(c.valores).datos);
+      for (const k of (est.teoria[U].lab.logradas[a] || [])) assert.ok(mesa.invitaciones[k], `el reto ${k} existe en ${a}`);
+      assert.equal(c.nombre, 'mío');
+      const una = JSON.stringify(est.coleccion); Avance.migrar(est);
+      assert.equal(JSON.stringify(est.coleccion), una, 'la segunda vez no cambia nada');
+      n++;
+    }
+  }
+  assert.equal(n, 7 + 12);
+  // «Actually» sigue siendo «Actually» y «library», «library»: el caso muestra la misma palabra que guardó.
+  const mud = k => { const est = { coleccion: [{ unidad: U, mesa: 'palabras', valores: { k } }] }; Avance.migrar(est); return est.coleccion[0].valores.k; };
+  const pal = def.laboratorio.find(m => m.id === 'palabras-que-enganan').controles.find(c => c.id === 'k');
+  assert.equal(pal.opciones.find(o => o.valor === mud('a')).texto, 'Actually');
+  assert.equal(pal.opciones.find(o => o.valor === mud('b')).texto, 'library');
+});
