@@ -426,7 +426,7 @@
       hecho: 'El Sol se ve aunque ya se ocultó',
       parrafos: [
         'El aire es más denso cerca del suelo, así que su índice de refracción crece a medida que la luz baja por la atmósfera. Por eso la luz del Sol no llega en línea recta: se dobla poco a poco mientras atraviesa el aire.',
-        'Al atardecer, esa desviación levanta la imagen del Sol unos 34 minutos de arco, algo más que el ancho del Sol en el cielo. Cuando su borde parece tocar el horizonte, el Sol ya está, en realidad, por debajo de él.',
+        'Al atardecer, esa desviación levanta la imagen del Sol algo más de medio grado, un poco más que el ancho del Sol en el cielo. Cuando su borde parece tocar el horizonte, el Sol ya está, en realidad, por debajo de él.',
       ],
       pregunta: {
         texto: 'Si la Tierra no tuviera atmósfera, ¿el Sol se ocultaría antes o después que ahora?',
@@ -435,11 +435,11 @@
           { id: 'despues', texto: 'Después: sin aire, la luz llega más lejos', error: 'OG-ALCANCE',
             siFuera: 'Es cierto que el aire absorbe un poco de luz. Pero lo que retrasa la puesta es que el aire dobla la luz, y sin aire nada la doblaría.' },
           { id: 'igual', texto: 'A la misma hora: el aire no cambia nada', error: 'R1',
-            siFuera: 'Es cierto que el aire desvía muy poco la luz. Pero esos 34 minutos de arco bastan para ver el Sol unos minutos más.' },
+            siFuera: 'Es cierto que el aire desvía muy poco la luz. Pero ese medio grado basta para ver el Sol unos minutos más.' },
         ],
         porque: 'La atmósfera dobla la luz y nos muestra el Sol más alto de lo que está. Sin ese doblez, lo veríamos en su lugar real, que ya está más abajo.',
       },
-      fuente: 'U.S. Naval Observatory, «Rise, Set, and Twilight Definitions»: refracción de unos 34′ en el horizonte.',
+      fuente: 'A. Jenkins, «The Sun’s position in the sky», arXiv:1208.1043: en el horizonte, el Sol está unos 0,6° más abajo de donde se ve.',
     },
     resuelve: {
       pieza: 'fis-optica',
@@ -778,7 +778,7 @@
       hecho: 'La luz viaja atrapada dentro de la fibra óptica',
       parrafos: [
         'Una fibra óptica es un hilo de vidrio casi tan fino como un cabello, envuelto en otra capa de vidrio con un índice un poco menor. La luz entra por un extremo y choca con la pared del hilo con un ángulo mayor que el crítico.',
-        'En cada choque la luz vuelve entera al núcleo, así que avanza en zigzag aunque el hilo se curve. Por fibras así viaja el internet de la Red Dorsal Nacional, que según el MTC tiene más de 13 500 km y llega a 180 capitales de provincia.',
+        'En cada choque la luz vuelve entera al núcleo, así que avanza en zigzag aunque el hilo se curve. Por fibras así viaja el internet de la Red Dorsal Nacional, que según el MTC tiene unos 13 500 km y llega a 180 capitales de provincia.',
       ],
       pregunta: {
         texto: 'Si la capa que envuelve al hilo tuviera más índice que el hilo, ¿la luz seguiría atrapada?',
@@ -791,7 +791,7 @@
         ],
         porque: 'El ángulo crítico existe solo si la luz va hacia un medio de menor índice. Con una capa de mayor índice, la luz pasaría a la capa en cada choque.',
       },
-      fuente: 'MTC, presentación a la Comisión de Transportes del Congreso (2023): 13 640 km y 180 capitales de provincia.',
+      fuente: 'T. Anaya y otros, «Escuelas rurales en el Perú», Educación 30(58), 2021 (SciELO Perú), con datos del MTC: 13 500 km y 180 capitales.',
     },
     resuelve: {
       pieza: 'fis-optica',
@@ -1242,7 +1242,7 @@
         ],
         porque: 'En un espejo plano, la imagen está siempre tan lejos detrás del espejo como el objeto delante. Cada centímetro que el actor se acercaba, el fantasma también se acercaba.',
       },
-      fuente: 'History of Science Museum, Universidad de Oxford, «Pepper’s Ghost: how it works»; Royal Polytechnic, Londres, 1862.',
+      fuente: 'J. H. Pepper, The True History of the Ghost (1890), en archive.org: Royal Polytechnic, Londres, Navidad de 1862.',
     },
     resuelve: {
       pieza: 'fis-optica',
@@ -1587,7 +1587,7 @@
         ],
         porque: 'La imagen del espejo plano tiene el mismo tamaño que el objeto, así que el conductor juzga bien a qué distancia viene un auto. El convexo achica y hace parecer lejos lo que está cerca.',
       },
-      fuente: '49 CFR 571.111 (FMVSS 111), espejos retrovisores: el espejo convexo del lado del pasajero lleva ese aviso.',
+      fuente: '49 CFR 571.111 (FMVSS 111), S5.4.2, leído en archive.org: el espejo convexo del lado del pasajero lleva ese aviso.',
     },
     resuelve: {
       pieza: 'fis-optica',
@@ -1898,7 +1898,7 @@
       hecho: 'Tu retina recibe el mundo de cabeza',
       parrafos: [
         'El ojo funciona como una cámara: la córnea y el cristalino forman una lente convergente, y la retina, al fondo del ojo, hace de pantalla. La imagen que se forma en la retina es real y está invertida.',
-        'Johannes Kepler lo explicó en 1604, en un libro sobre óptica, y dijo que enderezar esa imagen no era un problema de la luz. Hoy se sabe que el cerebro interpreta la imagen invertida y nos hace ver el mundo derecho.',
+        'Johannes Kepler lo explicó en 1604, en un libro sobre óptica: fue la primera explicación correcta de cómo funciona el ojo. Hoy se sabe que el cerebro interpreta la imagen invertida y nos hace ver el mundo derecho.',
       ],
       pregunta: {
         texto: 'Para formar en la retina la imagen real de un objeto lejano, ¿qué tipo de lente es el ojo?',
@@ -1911,7 +1911,7 @@
         ],
         porque: 'Solo una lente convergente junta en un punto los rayos que salen de un punto del objeto. Por eso la imagen de la retina es real, como la de un proyector en la pared.',
       },
-      fuente: 'J. Kepler, Ad Vitellionem Paralipomena (1604); D. C. Lindberg, Theories of Vision from al-Kindi to Kepler (1976).',
+      fuente: 'MacTutor (Universidad de St Andrews), biografía de Johannes Kepler: Ad Vitellionem paralipomena (1604) y la imagen invertida en la retina.',
     },
     resuelve: {
       pieza: 'fis-optica',
@@ -2258,7 +2258,7 @@
     mundo: {
       hecho: 'La córnea es la lente más fuerte del ojo',
       parrafos: [
-        'El ojo humano relajado tiene en total unas 60 dioptrías, y unas 43 las pone la córnea, la capa transparente del frente. El cristalino, que está detrás, aporta el resto y cambia de forma para enfocar de cerca.',
+        'De toda la potencia con que el ojo humano enfoca la luz, unas dos terceras partes las pone la córnea, la capa transparente del frente. El cristalino, que está detrás, aporta el resto y cambia de forma para enfocar de cerca.',
         'La córnea es tan potente porque su cara de adelante toca el aire, y la luz pasa del aire a un tejido de índice cercano a 1,38. El cristalino, en cambio, está rodeado de líquidos de índice parecido al suyo, y por eso dobla menos la luz.',
       ],
       pregunta: {
@@ -2272,7 +2272,7 @@
         ],
         porque: 'El índice del agua es muy parecido al de la córnea, así que la luz casi no se dobla al entrar al ojo. Una máscara deja aire delante de la córnea y le devuelve su potencia.',
       },
-      fuente: 'J. E. Greivenkamp, Field Guide to Geometrical Optics, SPIE (2004): el ojo y sus potencias.',
+      fuente: '«Light and living matter», arXiv:2612.01287: la córnea, de índice 1,376, da unos dos tercios de la potencia del ojo.',
     },
     resuelve: {
       pieza: 'fis-optica',
@@ -2696,7 +2696,7 @@
       historia: {
         texto: 'Explicar la visión obligaba a separar lo que hace el ojo de lo que hace la luz. En el siglo XI, Ibn al-Haytham combinó geometría y experimentos para estudiar reflexión y refracción, discutiendo a los autores griegos. Su Libro de óptica se tradujo al latín y siguió leyéndose siglos después.',
         pregunta: '¿Cómo probarías que la luz va del objeto al ojo y no al revés?',
-        fuente: { titulo: 'UNESCO — Ibn al-Haytham’s scientific method', url: 'https://www.unesco.org/en/articles/ibn-al-haythams-scientific-method' },
+        fuente: { titulo: 'MacTutor (Universidad de St Andrews): Abu Ali al-Hasan ibn al-Haytham', url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Al-Haytham/' },
       },
       // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
       // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
