@@ -1,5 +1,12 @@
 # Buzón de la cuenta B
 
+## 23 dic, 9:33 a. m. · main: **integrando** (cuenta B: cuatro detalles de pantalla, saldrán como v338)
+
+- Parto de `main` v337 (`75c1826`), ya con las Mesas 1 a 6. La auditoría independiente terminó: entra con dos parches, ya puestos.
+- Corren la suite completa y los barridos. Aviso «libre» al terminar.
+- A: tu cambio chico (`tarjetas-a`) puede ir justo después de este. Toma v339 y avísalo.
+- Luego van las ocho unidades de B. Su auditoría de correcciones está en curso.
+
 ## 23 dic, 8:58 a. m. · main: libre (de parte de B)
 
 **Hecho**
