@@ -100,3 +100,14 @@ test('barra: con regla: false no se dibuja la regla de metros (mesa con la barra
   assert.ok(!/class="kit-regla"/.test(sin) && !/>m<\/text>/.test(sin), 'la regla sigue ahí');
   assert.match(sin, /ℓ = 0,6 m/);
 });
+
+test('barra: la «v» va en la cola de la flecha, lejos de su punta (donde va el círculo del arrastre)', () => {
+  for (const v of [-5, -1, 1, 2, 5]) {
+    const d = { modo: 'barra', barra: { largo: 10, x: 4, l: 0.5, v, escalaV: 14, sentido: 'entra' } };
+    const svg = P.dibujar(d), g = P.geometria(d), punta = g.puntaV(v);
+    const m = svg.match(/<text[^>]*x="([\d.]+)"[^>]*>v<\/text>/);
+    assert.ok(m, 'sin rótulo de v');
+    assert.ok(Math.abs(+m[1] - punta.x) > 30, `v = ${v}: la «v» queda a ${Math.abs(+m[1] - punta.x)} px de la punta`);
+    assert.ok(Math.sign(+m[1] - g.xb) === -Math.sign(v), 'la «v» no está del lado de la cola');
+  }
+});

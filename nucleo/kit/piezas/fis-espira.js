@@ -121,7 +121,9 @@
     if (Number.isFinite(b.v) && b.v !== 0) {
       const sg = Math.sign(b.v), largo = b.escalaV > 0 ? b.escalaV * Math.abs(b.v) : 30;
       s += T.flecha(xb + sg * 8, ARR - 22, xb + sg * (8 + largo), ARR - 22, { grosor: T.GROSOR.variable, color: C.v });
-      s += T.rotulo(xb + sg * (14 + largo), ARR - 17, 'v', { color: C.v, peso: 700, ancla: sg > 0 ? 'start' : 'end' });
+      // La «v» va en la cola de la flecha, del otro lado de la barra: en la punta la tapaba el círculo del arrastre
+      // (segunda auditoría, 23 dic).
+      s += T.rotulo(xb - sg * 10, ARR - 17, 'v', { color: C.v, peso: 700, ancla: sg > 0 ? 'end' : 'start' });
     }
     // Fuerza magnética sobre la barra (barra.F: true), contra su velocidad: la corriente inducida la frena (Lenz).
     if (b.F && Number.isFinite(b.v) && b.v !== 0) {
