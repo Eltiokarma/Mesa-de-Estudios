@@ -128,13 +128,13 @@
       W('room', 'Bus seats', 'Mensaje en el chat de la promoción', 'el delegado', ['Is there room for one more person on the bus to Lampa?', 'My cousin wants to come with us.'],
         'room', 'Sitio', 'se pregunta si cabe una persona más en el bus: «room» es espacio, sitio.', [
           ['frec', 'Un cuarto de la casa', '«room» suele ser un cuarto; en un bus se pregunta si cabe alguien más.'],
-          ['cam', 'Un pasaje comprado', 'un pasaje se compra; aquí se pregunta si hay sitio.'],
+          ['cam', 'Pasaje', 'un pasaje se compra; aquí se pregunta si hay sitio.'],
           ['det', 'El primo que quiere viajar', 'el primo es quien quiere ir; «room» es otra cosa.'],
           ['cer', 'Un asiento reservado', 'reservado sería «booked»; aquí se pregunta si queda sitio, sin reserva.'],
         ]),
       W('soup', 'Lunch menu', 'Pizarra del comedor de la universidad', 'el comedor', ['Today: quinoa soup and rice with chicken.', 'The soup is very hot, so be careful.'],
-        'soup', 'Sopa de quinua', 'aquí el parecido no engaña: «soup» es sopa, y la oración 2 dice que está muy caliente.', [
-          ['sosp', 'Jugo frío', 'el jugo no se sirve caliente ni va con quinua; «soup» es un cognado.'],
+        'soup', 'Sopa', 'aquí el parecido no engaña: «soup» es sopa, y la oración 2 dice que está muy caliente.', [
+          ['sosp', 'Té', 'el té no lleva quinua; «soup» es un cognado: sopa.'],
           ['cam', 'Arroz con pollo frito', 'el arroz con pollo es el otro plato del menú.'],
           ['det', 'Una comida muy caliente', 'que esté muy caliente es lo que se dice de ella, no lo que es.'],
           ['cer', 'Guiso espeso', 'un guiso se dice «stew»; «soup» es sopa.'],

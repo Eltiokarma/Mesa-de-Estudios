@@ -10,7 +10,7 @@
         "item": "soup"
       },
       "esperado": {
-        "texto": "Sopa de quinua"
+        "texto": "Sopa"
       },
       "fuente": "juez aparte: la clave CLAVE de generador.test.js, escrita leyendo cada texto"
     },
@@ -22,7 +22,7 @@
         "item": "soup"
       },
       "esperado": {
-        "texto": "Sopa de quinua"
+        "texto": "Sopa"
       },
       "fuente": "juez aparte: la clave CLAVE de generador.test.js, escrita leyendo cada texto"
     },
@@ -34,7 +34,7 @@
         "item": "soup"
       },
       "esperado": {
-        "texto": "Sopa de quinua"
+        "texto": "Sopa"
       },
       "fuente": "juez aparte: la clave CLAVE de generador.test.js, escrita leyendo cada texto"
     },
