@@ -1364,6 +1364,24 @@ test('Tanda B1, Estadística rehecha: predicciones viejas borradas una vez; lo h
   assert.equal(A.migrar(est), false, 'una sola vez');
 });
 
+// 23 dic (tanda B2): Análisis combinatorio, rehecha: las cinco ideas de antes con otra Predice; entra restricciones.
+test('Tanda B2, Análisis combinatorio rehecha: predicciones viejas borradas una vez; «Ya la estudié» a quien terminó las cinco', () => {
+  const U = 'aritmetica.analisis-combinatorio';
+  const antes = ['principios', 'variaciones', 'circular', 'repeticion', 'combinaciones'];
+  const con = ids => ({ avanceV: 1, vistas: { [U]: '2026-11-15' }, teoria: { [U]: { ideas: Object.fromEntries(ids.map(i => [i, { hecha: true, prediccion: 'c' }])) } } });
+  const est = con(antes);
+  A.migrar(est);
+  assert.equal(est.prediccionCB, 1); assert.equal(est.estudiadaCB, 1);
+  for (const id of antes) {
+    assert.equal(est.teoria[U].ideas[id].prediccion, undefined, `${id}: otra Predice, se vuelve a preguntar`);
+    assert.equal(est.teoria[U].ideas[id].hecha, true, `${id}: la idea sigue hecha`);
+  }
+  assert.equal(est.marcadas[U], '2026-11-15', 'terminó las cinco de antes: conserva «Ya la estudié»');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  const parcial = con(antes.slice(0, 4)); A.migrar(parcial);
+  assert.ok(!(parcial.marcadas || {})[U], 'con cuatro de cinco no se marca');
+});
+
 // 3 dic (etapa 14): Tanto por ciento, rehecha: las cinco ideas de antes con otra Predice; entra grupos.
 test('Etapa 14, Tanto por ciento rehecha: predicciones viejas borradas una vez; «Ya la estudié» a quien terminó las cinco', () => {
   const U = 'aritmetica.porcentajes';

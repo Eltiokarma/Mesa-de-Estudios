@@ -271,7 +271,7 @@
       "potencial_visual": "medio",
       "grado": 5,
       "requiere": ["aritmetica.cuatro-operaciones"],
-      "plantillas": ["probabilidad-dados", "probabilidad-conteo"],
+      "plantillas": ["analisis-combinatorio", "probabilidad-dados", "probabilidad-conteo"],
       "investigacion": "docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md"
     },
     {

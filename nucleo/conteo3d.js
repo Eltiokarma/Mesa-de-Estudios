@@ -115,7 +115,7 @@
       d.maniqui = [der + 1, 0, 0.5];
       rot('n', [0, 0.08, 0.95], plural(v.n, 'polo', 'polos'), 'c-o');
       rot('r', [izq - 0.35, 2.75, d.mueble.fondo / 2], plural(v.r, 'pantalón', 'pantalones'), 'c-i');
-      rot('z', [izq - 0.35, 1.2, 0.45], '2 pares', 'c-f');
+      rot('z', [izq - 0.35, 1.2, 0.45], '2 pares', 'c-h');
     } else if (caso === 'candado') {
       // Vueltas acumuladas de cada anillo: el de la derecha avanza siempre; los otros, cuando el de su derecha da la vuelta.
       const vueltas = (kk, j) => Math.floor(kk / Math.pow(v.n, v.r - 1 - j));

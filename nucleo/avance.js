@@ -145,6 +145,11 @@
     // (docs/tanda-b1/propuesta-aritmetica.md): «Ya la estudié» no se toca.
     { u: 'aritmetica.estadistica', p: 'prediccionED',
       cambian: ['tabla-frecuencias', 'graficos', 'centrales', 'ponderada', 'cuartiles', 'dispersion'] },
+    // Tanda B2 (23 dic): Análisis combinatorio conservó sus cinco ids, los cinco con otra Predice, y sumó restricciones
+    // (docs/tanda-b2/propuesta-aritmetica.md). Quien terminó las cinco de antes conserva «Ya la estudié».
+    { u: 'aritmetica.analisis-combinatorio', p: 'prediccionCB', e: 'estudiadaCB',
+      cambian: ['principios', 'variaciones', 'circular', 'repeticion', 'combinaciones'],
+      antes: ['principios', 'variaciones', 'circular', 'repeticion', 'combinaciones'] },
     // Etapa 14 (3 dic): Inferencias conservó necesaria-probable, implicito e intencion-global, los tres con otra
     // Predice, y sumó dicho-o-inferido (docs/etapa14/propuesta-razonamiento-verbal.md, decisión 1). Quien terminó las
     // tres de antes conserva «Ya la estudié»; la nueva le queda por hacer.
