@@ -117,4 +117,42 @@ Tras las correcciones: 90 ejemplos, 0 diferencias; 2400 casos de semillas, 0 dif
 cumplido al abrir; validador con `calidad: 2` simulada y 200 semillas, 0 hallazgos; 87 pruebas de la unidad, sus piezas y
 su práctica en verde, y la de `contenido/teoria/teoria.test.js` para esta unidad.
 
+## Segunda ronda (23 dic, pedida por la coordinación)
+
+Regla de Gerson, delegada: un dato sin fuente leída se quita; no basta con quitarle la etiqueta.
+
+| Dato | Qué se leyó | Qué quedó |
+|---|---|---|
+| Kaliningrado (idea 3) | Nada: MacTutor solo trae un mapa, arXiv no tiene nada | **Quitado** el «En el mundo» de la idea 3. |
+| Sona de los chokwe (idea 1) | Solo la ficha del libro de Gerdes | **Quitado** el «En el mundo» de la idea 1. |
+| Cartero chino (idea 2) | arXiv:2311.17772, introducción y referencia 31: Kwan Mei-Ko lo estudió primero, en 1960 (Acta Mathematica Sinica 10, 263; en inglés, 1962); de él salen los problemas de rutas de vehículos (reparto, transporte) | Se queda, con «En 1960» y esa fuente. Salió «camiones de basura y barredoras» (sin fuente); entra «rutas de vehículos, como los de las entregas». |
+| Lima 1535 y Menger 1952 (idea 5) | arXiv:1101.2920, p. 1: en la geometría del taxista uno se mueve por líneas horizontales y verticales, «como un taxi por las calles de una ciudad de trazo perfecto», con distancia \|x₂ − x₁\| + \|y₂ − y₁\| | Se queda el hecho, sin Lima, sin 1535 y sin Menger: «una ciudad en cuadrícula» y la distancia del taxista, con esa fuente. La pregunta (3 al este y 4 al norte: 7 cuadras) no cambia. |
+| Historia (Euler) | MacTutor, «A history of Topology»: artículo de 1736, su título («geometría de la posición», donde la distancia no importa), los siete puentes no se cruzan en un solo paseo, y la regla de los dos vértices impares | Texto reescrito con solo eso («En 1736…»); salió «cambió las orillas por puntos», que la fuente no dice. El enlace es el de MacTutor; salió el de cantab.net, que no se pudo abrir. |
+
+La unidad queda con dos «En el mundo» (ideas 2 y 5), los dos con fuente leída. **Decidido por la sesión, Gerson revisa
+después:** quitar los de las ideas 1 y 3 en vez de reemplazarlos (el de Euler ya es la historia de la unidad).
+
+Además:
+- **M1, cerrado:** las puntas de las líneas sueltas ya no llegan a C (controles y arrastres: A, B, D y E), así que ninguna
+  línea puede ser la diagonal A–C que le falta a la casa. La prueba recorre los 256 estados y los arrastres.
+- **m6, corregido:** `escalonada()` ya no deja un punto alineado en el lado de arriba (prueba sobre Lee, Juega, Predice,
+  la regla, 15 ejemplos y 120 casos generados).
+- **Lector, fila 10, corregido:** las figuras de piezas de la idea 4 (ejemplos, «Así se resuelve» y «Ahora tú») traen el
+  ancho y el alto de una pieza.
+- **m8, corregido:** los ejemplos de nivel 3 «Seis cuadritos» y «Escalera de cuatro» repetían uno de nivel 2 con otros
+  números. Ahora son «Bloque de ocho listones» (3 × 1 cm, 4 filas y 2 columnas: 20 cm) y «Zigzag de cuatro» (42 cm; aquí
+  el rectángulo que encierra, 34 cm, sí es un error). Contados aparte por cuadritos.
+- **`plantillas/rm-trazos-ideas/plantilla.json`:** se queda en «borrador». Las 215 plantillas de formato «predicciones»
+  menos 2 están en «borrador», también las de unidades con `calidad: 2` (por ejemplo `rm-arreglos-ideas`): es el estado
+  de todas las prácticas publicadas. No se cambió.
+- `npm run catalogo`: cambia el glosario del curso (la unidad ya no usa «orilla») y el conteo de términos, 45 a 44.
+- Capturas en oscuro y a 1366 px de las ideas 3 y 4, el glosario y la idea 5: abiertas; nada cortado ni ilegible.
+
+Cuentas, después: 90 ejemplos, 0 diferencias; 2400 casos de semillas, 0; mesa 3D, 50 casos, 0; práctica, 600 semillas, 0;
+validador con `calidad: 2` simulada, 0 hallazgos. 99 pruebas en verde (unidad, piezas, plantillas, papel, glosario).
+
+Sigue pendiente: m7 (hueco en Juega a 390 px, cáscara de la app) y m9 (papel p8 repite medidas); el barrido de
+`herramientas/auditoria-lab/` con las medidas viejas de las mesas; y la lectura en frío independiente (capturas nuevas en
+`lector2/`).
+
 **No se marcó `calidad: 2` ni se subió `VERSION`.**

@@ -41,6 +41,12 @@ tres con 12 cm. Con 200 semillas el generador da 29 respuestas distintas; fue co
 Las filas 1 a 7 quedaron corregidas en los commits de la auditoría del 23 dic. Después se volvieron a capturar los
 momentos en claro y oscuro, a 390 y 1366 px, y se comprobó que los datos nuevos caben y se leen.
 
+## Segunda ronda de correcciones (23 dic)
+
+Filas 8 (punto suelto de la huerta) y 10 (figuras de la idea 4 sin medidas): corregidas. «En el mundo» de las ideas 1 y 3
+salió (sin fuente leída); los de las ideas 2 y 5 se reescribieron con fuente leída. Capturas nuevas para el lector
+independiente: `e18out/razonamiento-matematico.trazos-y-perimetros/lector2/` (135 archivos, 18 tarjetas en `lector2/lector/`).
+
 ## Falta
 
 Una ronda con un lector en frío independiente (subagente nuevo, `docs/metodo/unidad/lector-delegado.md`) sobre capturas
