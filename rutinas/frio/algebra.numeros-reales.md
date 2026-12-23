@@ -48,3 +48,12 @@ No se tocó, y por qué:
 - **Rótulos encimados en el juego de la idea 3:** los pone la pieza `recta` en el medio de cada tramo.
 
 No hubo segunda ronda de lector: las capturas de después las miró el auditor.
+
+## Pasada final (23 dic), antes de la ronda 2
+De lo que arriba quedó como «no se tocó», se corrigió después:
+- **Saltos de las Predice.** El juego de la idea 1 suma además un número m (k·a + m), y el de la idea 4 deja elegir entre
+  kx + m y k/x + m. En los dos, el caso exacto de la Predice no se puede armar.
+- **Datos de 01, 02 y 10.** Dan lo que hace falta y no la propiedad ya aplicada (cinco ejemplos de un paso).
+- **Idea 4, dibujo apretado.** Recta de −7 a 7, x en [1; 2⟩ en una fila aparte.
+- **La ficha.** La regla marca la cinta de 12 cm a 16 cm.
+Siguen solo anotadas las manijas huecas (app). Capturas para la ronda 2: `e18out/algebra.numeros-reales/lector2/`.

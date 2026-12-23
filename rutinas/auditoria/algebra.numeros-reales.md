@@ -149,3 +149,31 @@ nuevas).
 **Merece calidad 2: sí**, cuando Gerson dé el visto bueno. No queda nada alto ni medio abierto, el validador simulado
 pasa y el lector resolvió un ejercicio propio de cada idea. Lo pendiente es de dibujo (SVG de prueba, manijas huecas) y
 de decisión (lista de arriba).
+
+## Pasada final (23 dic, después del primer informe)
+Pedida por la sesión coordinadora. Cambia varias cosas que arriba figuran como «sin corregir» o «no se tocó»:
+- **Salto de la Predice 1 (5 − a).** El juego ahora multiplica por k y suma m: muestra k·a + m y k·b + m, cada uno en su
+  fila. El alumno toca un caso de la misma clase (un negativo por a, más un número). El de la Predice no se puede armar: m
+  llega a 3 y k = −1 con m = 5 no existe en la grilla (prueba). k va de −2 a 2 para que todo quepa en la recta.
+- **Salto de la Predice 4 (1/x).** El juego deja elegir la expresión: kx + m o k/x + m, con x en [1; 2⟩. El alumno ve un
+  inverso antes de predecir; la Predice (x en [2; 5]) no se puede armar, y ninguna lectura trae 1/5 ni 0,2 (prueba). «Lee»
+  sigue sin nombrar 1/x. Cada lectura del juego se rehízo por otra ruta: 400 valores de x por cada uno de los 70 estados.
+- **Dibujo apretado de la idea 4.** La recta va de −7 a 7 (antes, de −14 a 14) y el tramo de x sube a la tercera fila.
+  La misión pasó a ⟨−1; 1] (k = −2, m = 3 con kx + m; es la única solución de la grilla).
+- **Datos que regalaban** (tarjetas 01, 02 y 10 del lector, y dos más del mismo corte): «Sumar a los dos lados», «Sumar
+  dos desigualdades», «Sumar a un intervalo», «Multiplicar por 2» y «Cambiar de signo» dan ahora el dato que hace falta
+  (qué significa x ∈ ⟨−1; 4], que 2x es el doble, que sumar corre el número en la recta) y no la propiedad aplicada. El
+  resuelto de «Sumar dos desigualdades» se reescribió para salir de su Dato (a + c < 4 + c < 5).
+- **Ficha del taller.** La pieza `alg-reales` acepta `tramo: [12, 16]`: una cinta naranja apoyada en la regla, con sus dos
+  medidas. Sigue siendo SVG de prueba.
+- **`re-01`.** Ya no mide valor absoluto: mide A − B con B dentro de A ([−2; 6] − ⟨1; 4] y [0; 7⟩ − [2; 5]), con el motor
+  `numeros-reales` (`operar`, diferencia) y tres errores nuevos en el diccionario, que reemplazan a los tres que solo
+  usaba el par viejo. Se tocó solo esa entrada, su línea de `verificar.js` y esas tres claves del diccionario.
+  `npm run catalogo` regeneró `app/datos/` (el diccionario de `pruebas.json`, y el glosario de álgebra, que estaba un
+  término atrás).
+- **Solo anotado (app, otro dueño):** manijas de arrastre siempre huecas; laboratorio abierto antes de predecir.
+
+Pruebas después de la pasada: `numeros-reales.test.js` 22 de 22; `alg-reales.test.js` 4 de 4; `pruebas.test.js`,
+`catalogo.test.js`, `reales-practica`, la plantilla `numeros-reales` y `glosario.test.js`: 161 de 161 en conjunto;
+validador con calidad 2 simulada: sin problemas; `recuento.js`: 3028 cuentas, 0 fallas. Capturas nuevas del lector en
+`e18out/algebra.numeros-reales/lector2/` (111, sin repetidas ni páginas de error).
