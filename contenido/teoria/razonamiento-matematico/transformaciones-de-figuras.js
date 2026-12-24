@@ -222,10 +222,12 @@
       tri(img, 'o', ['A′', '', '', '', '', ''], { marca: 0 }),
     ], lineas: v.u || v.v ? [{ de: ESC[0], a: img[0], color: 'h', flecha: true }] : [] });
   }
-  const P1 = { A: [1, 1], A2: [4, 3], B: [1, 4] };
+  // El paso de la Predice, (3; 4), queda fuera de lo que alcanza el juego (v llega a 3): antes era (3; 2) y el juego dibujaba
+  // esa misma escuadra en ese mismo lugar, con la punta en la respuesta (segunda auditoría, 24 dic; regla 3).
+  const P1 = { A: [1, 1], A2: [4, 5], B: [1, 4] };
   const B2 = suma(P1.B, resta(P1.A2, P1.A));
-  const figP1 = revela => fig({ ejes: true, numeros: true, ventana: [-1, 8, -1, 7],
-    figuras: [tri(ESC, 'i', NOM_ESC)].concat(revela ? [tri(M.trasladar(ESC, 3, 2), 'o', ['A′', '', '', '', '', 'B′'], { marca: 0 })] : []),
+  const figP1 = revela => fig({ ejes: true, numeros: true, ventana: [-1, 8, -1, 9],
+    figuras: [tri(ESC, 'i', NOM_ESC)].concat(revela ? [tri(M.trasladar(ESC, 3, 4), 'o', ['A′', '', '', '', '', 'B′'], { marca: 0 })] : []),
     puntos: revela ? [] : [{ x: P1.A2[0], y: P1.A2[1], t: 'A′', color: 'o', lado: [1, -0.5] }],
     lineas: [{ de: P1.A, a: P1.A2, color: 'h', flecha: true }].concat(revela ? [{ de: P1.B, a: B2, color: 'h', flecha: true }] : []) });
   const D_PASO = 'Paso (u; v): u a la derecha y v hacia arriba; si es negativo, al revés.';
@@ -373,31 +375,31 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'Rosa trasladó otra vez la escuadra. Su esquina A pasó de (1; 1) a (4; 3). La punta B estaba en (1; 4). ¿Dónde queda ahora?',
-      datos: ['Esquina A: de (1; 1) a (4; 3).', 'Punta B: en (1; 4) antes de moverla.'],
+      pregunta: 'Rosa trasladó otra vez la escuadra. Su esquina A pasó de (1; 1) a (4; 5). La punta B estaba en (1; 4). ¿Dónde queda ahora?',
+      datos: ['Esquina A: de (1; 1) a (4; 5).', 'Punta B: en (1; 4) antes de moverla.'],
       voz: 'La escuadra no gira ni se estira.',
       opciones: [
-        { id: 'copia', texto: '(4; 3)', error: 'M-UNP', siFuera: 'Bien que la punta acompaña a la esquina. Pero no llega al mismo sitio que A: avanza lo mismo que A desde donde estaba.' },
-        { id: 'c', texto: '(4; 6)', correcta: true },
+        { id: 'copia', texto: '(4; 5)', error: 'M-UNP', siFuera: 'Bien que la punta acompaña a la esquina. Pero no llega al mismo sitio que A: avanza lo mismo que A desde donde estaba.' },
+        { id: 'c', texto: '(4; 8)', correcta: true },
         { id: 'solox', texto: '(4; 4)', error: 'M-TRA', siFuera: 'Bien los 3 cuadritos a la derecha. Pero A también subió: la punta sube lo mismo que A.' },
-        { id: 'final', texto: '(5; 7)', error: 'RMT-TRF-11', siFuera: 'Bien que sumas algo a la punta. Pero sumaste dónde quedó A; se suma lo que avanzó A, no su posición.' },
+        { id: 'final', texto: '(5; 9)', error: 'RMT-TRF-11', siFuera: 'Bien que sumas algo a la punta. Pero sumaste dónde quedó A; se suma lo que avanzó A, no su posición.' },
       ],
       dibujo: figP1(false),
       revelar: figP1(true),
-      coincide: 'Coincide: la esquina avanzó 3 a la derecha y 2 hacia arriba, y la punta avanzó lo mismo.',
+      coincide: 'Coincide: la esquina avanzó 3 a la derecha y 4 hacia arriba, y la punta avanzó lo mismo.',
       noCoincide: 'Revisemos cuánto avanzó la esquina A y apliquémoslo a la punta.',
     },
     mira: {
       pieza: PZ,
       datos: Object.assign({}, figP1(true).datos, {
-        figuras: [tri(ESC, 'i', NOM_ESC), tri(M.trasladar(ESC, 3, 2), 'o', ['A′', '', '', '', '', 'B′'], { marca: 0, desde: 2 })],
+        figuras: [tri(ESC, 'i', NOM_ESC), tri(M.trasladar(ESC, 3, 4), 'o', ['A′', '', '', '', '', 'B′'], { marca: 0, desde: 2 })],
         lineas: [{ de: P1.A, a: P1.A2, color: 'h', flecha: true }, { de: P1.B, a: B2, color: 'h', flecha: true, desde: 1 }],
         puntos: [{ x: P1.A2[0], y: P1.A2[1], t: 'A′', color: 'o', lado: [1, -0.5], hasta: 1 }] }),
       voz: 'Todas las flechas son iguales.',
       pasos: [
-        { estado: { corte: 0 }, texto: 'La esquina A pasó de (1; 1) a (4; 3). Lo que avanzó es la imagen menos el original: el paso.', ecuacion: ['u = 4 − 1 = 3', '   ·   ', 'v = 3 − 1 = 2'] },
-        { estado: { corte: 1 }, texto: 'La escuadra no gira ni se estira: la punta B avanza el mismo paso, 3 a la derecha y 2 hacia arriba.', ecuacion: ['x = 1 + 3 = 4', '   ·   ', 'y = 4 + 2 = 6'] },
-        { estado: { corte: 2 }, texto: ['La punta queda en ', O('B′(4; 6)'), '. Las dos flechas son iguales: todos los puntos se trasladan igual.'] },
+        { estado: { corte: 0 }, texto: 'La esquina A pasó de (1; 1) a (4; 5). Lo que avanzó es la imagen menos el original: el paso.', ecuacion: ['u = 4 − 1 = 3', '   ·   ', 'v = 5 − 1 = 4'] },
+        { estado: { corte: 1 }, texto: 'La escuadra no gira ni se estira: la punta B avanza el mismo paso, 3 a la derecha y 4 hacia arriba.', ecuacion: ['x = 1 + 3 = 4', '   ·   ', 'y = 4 + 4 = 8'] },
+        { estado: { corte: 2 }, texto: ['La punta queda en ', O('B′(4; 8)'), '. Las dos flechas son iguales: todos los puntos se trasladan igual.'] },
         { estado: { corte: 2 }, texto: 'Los lados y el área de la escuadra no cambiaron: la imagen es congruente con la original, calza justo sobre ella.' },
       ],
     },

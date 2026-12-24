@@ -211,7 +211,7 @@ test('vértice por vértice: cada figura transformada sale de la original (juego
     k += ori.length;
   }
   // Predicciones reveladas y «Mira».
-  k += revisar(idea('mover-sin-deformar').predice.revelar.datos, [p => tr(p, [3, 2])], 'predice 1');
+  k += revisar(idea('mover-sin-deformar').predice.revelar.datos, [p => tr(p, [3, 4])], 'predice 1');
   k += revisar(idea('girar-alrededor').predice.revelar.datos, [p => rot(p, 90)], 'predice 2');
   k += revisar(idea('reflejar-en-eje').predice.revelar.datos, [p => refl(p, { x: 3 })], 'predice 3');
   k += revisar(idea('area-barrida').predice.revelar.datos, [p => rot(p, -90, [15, 0])], 'predice 6');
@@ -227,8 +227,8 @@ test('vértice por vértice: cada figura transformada sale de la original (juego
 
 test('las predicciones, resueltas aparte', () => {
   const P = id => correcta(idea(id).predice.opciones);
-  assert.equal(P('mover-sin-deformar'), par(tr([1, 4], [4 - 1, 3 - 1])));
-  assert.equal(P('mover-sin-deformar'), '(4; 6)');
+  assert.equal(P('mover-sin-deformar'), par(tr([1, 4], [4 - 1, 5 - 1])));
+  assert.equal(P('mover-sin-deformar'), '(4; 8)');
   assert.equal(P('girar-alrededor'), par(rot([4, 1], 90)));
   assert.equal(P('girar-alrededor'), '(−1; 4)');
   assert.equal(P('reflejar-en-eje'), par(refl([5, 2], { x: 3 })));
@@ -467,4 +467,14 @@ test('segunda auditoría: las mesas usan los colores de la teoría (la moneda, v
     assert.deepEqual(partes, [{ v: 'c-o', t: 'área' }]);
   }
   assert.ok(!/"c-d"|"color":"d"/.test(JSON.stringify([disco, barre].map(m => [m.controles, m.arrastres.map(a => a.color), Teoria.grilla(m.controles).map(v => [m.dibujo(v), m.lectura(v)])]))));
+});
+
+test('segunda auditoría: el paso de la Predice de la traslación queda fuera de lo que alcanza el juego (regla 3)', () => {
+  const I = idea('mover-sin-deformar'), [cu, cv] = I.juega.controles;
+  const m = /de \((\d+);\s(\d+)\) a \((\d+);\s(\d+)\)/.exec(I.predice.pregunta);
+  const paso = [m[3] - m[1], m[4] - m[2]];
+  assert.ok(paso[0] > cu.max || paso[0] < cu.min || paso[1] > cv.max || paso[1] < cv.min, `el juego alcanza el paso (${paso})`);
+  // Ningún estado del juego dibuja la escuadra donde la deja la Predice.
+  const fin = JSON.stringify(I.predice.revelar.datos.figuras.find(f => f.color === 'o').puntos);
+  for (const v of Teoria.grilla(I.juega.controles)) assert.notEqual(JSON.stringify(I.juega.dibujo(v).datos.figuras.find(f => f.color === 'o').puntos), fin);
 });
