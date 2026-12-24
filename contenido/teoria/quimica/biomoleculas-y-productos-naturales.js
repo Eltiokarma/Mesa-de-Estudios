@@ -180,6 +180,8 @@
       ABIERTA[k].forEach((t, i) => { atomos.push({ id: `${k[0]}${i}`, t, x, y: -0.35 + 0.78 * i, hasta: 0 }); if (i) enlaces.push({ a: `${k[0]}${i - 1}`, b: `${k[0]}${i}`, orden: 1, hasta: 0 }); });
       textos.push({ x, y: -1.15, t: k, hasta: 0 }, { x: x - 0.95, y: -0.35, t: '1', color: 'i', hasta: 0 }, { x: x - 0.95, y: 0.43, t: '2', color: 'i', hasta: 0 });
     });
+    // Lector en frío (24 dic): el texto habla del grupo C=O y la glucosa lo trae escrito dentro de CHO.
+    textos.push({ x: 0.8, y: -0.35 + 0.78 * 5 + 0.85, t: 'CHO es H–C=O', hasta: 0 });
     return { atomos, enlaces, textos };
   }
   const DGlc = MP.DAzucar(MP.AZUCAR.glucosa), promedio = n => f(masaPoli(n) / n, 1);
