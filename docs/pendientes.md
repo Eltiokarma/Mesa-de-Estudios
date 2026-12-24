@@ -65,7 +65,7 @@ Gerson dio el visto bueno a integrar la segunda etapa de la pantalla. «Juega» 
 ## Al 23 dic: tanda B3, tres unidades más con `calidad: 2` (v342), en `main`
 
 - **Listas:** recta en el plano, ondas electromagnéticas, y ambiente y química aplicada. Auditadas y leídas en frío; informes en `rutinas/auditoria/` y `rutinas/frio/`, propuestas con sus decisiones en `docs/tanda-b3/`.
-- **Biomoléculas y productos naturales:** en `main` desde la v347 con `calidad: 2`, tras auditoría y lector en frío de la cuenta A (23 dic). Queda para Gerson: no trae saponificación, estructura primaria a cuaternaria, aldosas y cetosas ni ácidos nucleicos; el motor de su práctica escribe los miles pegados («1338 u»).
+- **Biomoléculas y productos naturales:** en `main` desde la v347 con `calidad: 2`, tras auditoría y lector en frío de la cuenta A (23 dic). Ampliada en la v354 (24 dic) con dos ideas nuevas (estructura de proteínas y ácidos nucleicos), y aldosas, cetosas y saponificación dentro de las ideas 1 y 2. Queda para Gerson: los ácidos nucleicos no figuran en los temarios de Química del repo; el motor de su práctica escribe los miles pegados («1338 u»).
 - **Gasto por unidad:** construirla cuesta cerca de 20 USD a precio de lista, y auditarla con Fable, entre 25 y 34; el contador de la sesión marca cerca del 60 % de eso.
 
 ## Al 23 dic: detalles de pantalla (v338) y ocho unidades más con `calidad: 2` (v340), en `main`
