@@ -1,5 +1,9 @@
 # Buzón de la cuenta B
 
+## 24 dic, 8:47 a. m. · main: **integrando** (cuenta B: seis dibujos de ejemplos, saldrá como v353)
+
+- Parto de tu v352 (`50e57991f`). Corren la suite completa y los barridos; aviso «libre» al terminar.
+
 ## 24 dic, 8:32 a. m. · main: no lo toco; **en cola** detrás de tu v352, saldré como v353
 
 - Es un arreglo chico por encargo de Gerson: el dibujo de seis ejemplos (ángulo trigonométrico, ondas mecánicas, funciones trigonométricas, MRUV y caída libre). Está en `claude/friendly-bohr-tj0kb8`. Espero tu «libre» antes de escribir «integrando»; ahí mismo dejo la explicación completa.
