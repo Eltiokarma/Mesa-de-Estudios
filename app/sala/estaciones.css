@@ -3,7 +3,7 @@
    Todo cuelga de html[data-interfaz="sala"]; sin la sala no cambia nada. */
 html[data-interfaz="sala"]{--tecla:#332d28;--tecla-luz:rgba(255,240,220,.16);--tecla-canto:#0f0c0a}
 html[data-interfaz="sala"] .ya-s{display:none}
-html[data-interfaz="sala"] .sala-cab.larga h1{white-space:normal;font-size:18px;line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+html[data-interfaz="sala"] body[data-sala] .sala-cab.larga h1{white-space:normal;font-size:18px;line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 html[data-interfaz="sala"] #app>.sub{margin:0 0 12px}
 
 /* ---------- Papel ---------- */
@@ -55,7 +55,7 @@ html[data-interfaz="sala"] #app .alt[data-letra].mal::after{content:"Tu respuest
 /* ---------- La explicación, con la mascota sentada en el borde ---------- */
 .mano-s .retro-fila{display:block;position:relative}
 .mano-s .retro-fila>#retro{min-height:0}
-.mano-s .retro-fila .mascota{position:absolute;right:10px;top:-44px;width:56px;height:56px;z-index:1}
+.mano-s .retro-fila .mascota{position:absolute;right:12px;top:-23px;width:56px;height:56px;z-index:1}
 .mano-s .retro-fila:not(:has(.retro)){height:0;overflow:hidden;visibility:hidden;margin-top:-16px!important}
 .mano-s .retro-fila:has(.retro){padding-top:28px}
 html[data-interfaz="sala"] #app .mano-s .retro{margin:0;padding:14px 16px;border-radius:14px;min-height:0;background:var(--s-panel);box-shadow:inset 0 0 0 1px var(--s-filo),inset 4px 0 0 var(--s-tinta-3);font-size:16px}
@@ -67,6 +67,8 @@ html[data-interfaz="sala"] #app .mano-s :is(#sol,#extra):not(:empty){--card:#fdf
 .mano-s .sol-t{margin:0;padding:16px 18px 6px;background:#fdf8ef;border-radius:6px 6px 0 0;font-size:16px}
 .mano-s .sol{margin:0;padding:0 18px 18px 40px;background:#fdf8ef;border-radius:0 0 14px 14px;box-shadow:0 3px 0 #d9ccb8,0 16px 30px rgba(0,0,0,.4);line-height:1.5}
 .mano-s :is(#sol,#extra)>:is(.fig-gen,.conv,figure){background:#fdf8ef;border-radius:14px;margin:12px 0 0;padding:12px}
+html[data-interfaz="sala"] #app .kit-acciones:has(#otro){display:block}.kit-acciones:has(#otro)>:not(#otro){display:none}html[data-interfaz="sala"] #app .kit-acciones #otro{width:100%}
+html[data-interfaz="sala"] #app .mano-s .eco-s{font-size:20px;font-weight:700;line-height:1.35}
 /* La acción que sigue queda a la mano, encima de la barra de estaciones. */
 .mano-s .kit-acciones,.mano-s #otro{position:sticky;bottom:calc(100px + env(safe-area-inset-bottom));z-index:2}
 .mano-s #sol #otro{margin-top:20px}
@@ -123,7 +125,7 @@ html[data-interfaz="sala"] #app .glo-resumen{background:none;padding:0}
 html[data-interfaz="sala"] #app .glo-mazo-t{color:var(--s-tinta)}
 html[data-interfaz="sala"] #app .glo-n{color:var(--s-noche)}
 html[data-interfaz="sala"] #app .glo-fila{gap:16px;padding:6px 4px 28px;scrollbar-width:none}
-html[data-interfaz="sala"] #app .glo-carta{padding:18px 18px 16px;border-top:6px solid var(--gc);border-radius:8px 8px 14px 14px}
+html[data-interfaz="sala"] #app .glo-carta{padding:18px 18px 16px;border-top:6px solid var(--gc)!important;border-radius:8px 8px 14px 14px}
 html[data-interfaz="sala"] #app .glo-carta .glo-tipo{text-transform:none;letter-spacing:0;font-weight:600;font-size:14px}
 html[data-interfaz="sala"] #app .glo-carta .glo-sabe[aria-pressed="false"]{color:#fdf8ef}
 /* En el celular se ve una ficha a la vez: las de al lado giran como en el arco de la sala. */
@@ -144,9 +146,9 @@ html[data-interfaz="sala"] #app .avance-t .item[href^="#/curso/"]{display:grid;g
 /* La tabla de la repisa: el objeto se apoya en ella. */
 html[data-interfaz="sala"] #app .avance-t .item .tx{grid-column:1/-1;margin:0 -12px;padding:18px 12px 0;border-top:0;background:linear-gradient(180deg,#8a5a3a 0,#6b4329 9px,#3c2517 10px,transparent 11px)}
 html[data-interfaz="sala"] #app .avance-t .item .t{font-weight:700;font-size:16px;line-height:1.2}
-html[data-interfaz="sala"] #app .avance-t .item .barra{margin-top:6px!important;margin-right:44px;height:6px;background:var(--s-hueco)}
+html[data-interfaz="sala"] #app .avance-t .item .barra{margin-top:8px!important;margin-right:48px;height:6px;background:var(--s-hueco)}
 html[data-interfaz="sala"] #app .avance-t .item .barra i{background:var(--luz)}
-html[data-interfaz="sala"] #app .avance-t .item .der{grid-column:2;margin-top:-16px;font-size:14px;font-variant-numeric:tabular-nums}
+html[data-interfaz="sala"] #app .avance-t .item .der{grid-column:2;margin-top:-14px;line-height:1;font-size:14px;font-variant-numeric:tabular-nums}
 .apagada .pieza-s{filter:saturate(.35) brightness(.5)}
 html[data-interfaz="sala"] #app .avance-t .aviso{background:none;padding:12px 0 0;color:var(--s-tinta-2);font-weight:400}
 @media (min-width:900px){

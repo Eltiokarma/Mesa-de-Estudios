@@ -26,6 +26,12 @@ function hoja(a) {
   a.append(h, m);
   const fila = m.querySelector('.retro-fila'), acc = m.querySelector('.kit-acciones'); if (fila && acc) acc.before(fila);   // la explicación, pegada a las teclas
   const alts = m.querySelector('.alts'); if (alts && cortas([...alts.querySelectorAll('.alt[data-letra] span:last-child')].map(s => s.textContent))) alts.classList.add('cortas');
+  // En PC, con una figura alta la pregunta queda bajo el borde y las teclas no: se repite encima de ellas.
+  const preg = h.querySelector('.preg');
+  if (preg && alts && root.innerWidth >= 900) root.requestAnimationFrame(() => {
+    if (!a.isConnected || preg.getBoundingClientRect().bottom < root.innerHeight - 96 || !alts.querySelector('.alt:not(:disabled)')) return;
+    const eco = preg.cloneNode(true); eco.className = 'eco-s'; eco.removeAttribute('tabindex'); eco.removeAttribute('id'); eco.setAttribute('aria-hidden', 'true'); m.prepend(eco);
+  });
   // Pasar al siguiente problema trae otra hoja de la pila; la primera ya está puesta.
   const clave = root.location.hash; if (antes === clave) a.classList.add('nueva'); antes = clave;
 }
@@ -33,7 +39,7 @@ function hoja(a) {
 // «‹», curso y título repetidos: la cabecera de la sala ya los dice.
 function titulo(app) {
   const v = app.querySelector(':scope>.volver'), t = app.querySelector(':scope>h1'), c = d.querySelector('.sala-cab h1');
-  if (!t || !c) return;
+  if (!t || !c || d.body.dataset.ruta === 'progreso' || d.body.dataset.ruta === 'perfil') return;
   c.textContent = t.textContent; c.title = t.textContent; d.querySelector('.sala-cab').classList.add('larga');
   t.classList.add('ya-s'); if (v) { v.classList.add('ya-s'); const p = v.nextElementSibling; if (p && p.matches('p.sub') && p.nextElementSibling === t) p.classList.add('ya-s'); }
 }
