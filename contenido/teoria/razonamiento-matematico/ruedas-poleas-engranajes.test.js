@@ -457,3 +457,18 @@ test('auditoría 2: marcas: el juego no deja armar el par de la Predice (8 y 12 
   assert.ok(!idea('marcas').lee.tarjetas[0].dibujo.datos.ruedas.some(w => w.dientes === 8));
   for (const z of zs) assert.ok(primerComun(12, z) <= 72, `con B de ${z}, las marcas se juntan dentro del control`);
 });
+test('auditoría 2: cuerdas: el juego no llega a la respuesta de la Predice, y los dos bloques se mueven a una misma escala', () => {
+  const I = idea('cuerdas'), bien = I.predice.opciones.find(o => o.correcta).texto;
+  assert.equal(bien, 'Y sube 18 cm');
+  for (const v0 of Teoria.grilla(I.juega.controles)) {
+    const v = Object.assign({}, Teoria.inicio(I.juega), v0);
+    assert.ok(!plano(I.juega.lectura(v)).includes(bien), `${JSON.stringify(v)}: la lectura dice «${bien}»`);
+    if (!v.d) continue;
+    // Lo que sube cada bloque en el dibujo (frente a d = 0) va como el radio de su garganta: X no se queda quieto.
+    const bloques = d => Object.fromEntries(I.juega.dibujo(Object.assign({}, v, { d })).datos.cuerdas.map(c => [c.bloque, c.hasta]));
+    const a = bloques(0), b = bloques(v.d), dx = a.X - b.X, dy = a.Y - b.Y;
+    assert.ok(dx > 0, `${JSON.stringify(v)}: X sube en el dibujo`);
+    assert.ok(Math.abs(dx / v.d - 0.03) < 1e-9, `${JSON.stringify(v)}: X sube ${dx}, no a escala`);
+    assert.ok(Math.abs(dy / dx - (v.ly === 'izq' ? 1 : -1) * v.ry / 2) < 1e-9, `${JSON.stringify(v)}: Y se mueve ${dy} y X ${dx}`);
+  }
+});

@@ -1271,7 +1271,9 @@
       { id: 'X', x: cx, y: cy, r: rx * k, color: 'o', ang: o.ang || 0, marca: 0 }];
     const adentro = l => (l === 'izq' ? 'der' : 'izq');
     const piso = cy + Math.max(rx, ry) * k + 0.2;   // ningún bloque sube hasta tapar la polea
-    const yX = Math.max(piso, bx - (o.dx || 0) * e), yY = Math.max(piso, bx + 1.5 - (o.dy || 0) * e);
+    // bajoX: lo que X empieza más abajo. El juego lo pide para que X tenga a dónde subir: sin eso se quedaba en el piso y
+    // no se movía, mientras Y sí (segunda auditoría, 24 dic). Con él, los dos bloques se mueven a la misma escala e.
+    const yX = Math.max(piso, bx + (o.bajoX || 0) - (o.dx || 0) * e), yY = Math.max(piso, bx + 1.5 - (o.dy || 0) * e);
     const cuerdas = [{ rueda: 'X', lado: lx, hasta: yX, bloque: 'X', color: 'o', flecha: o.fx, nota: o.nx, notaLado: lx === ly && rx < ry ? adentro(lx) : lx },
       { rueda: 'Y', lado: ly, hasta: yY, bloque: 'Y', flecha: o.fy, nota: o.ny, notaLado: adentro(ly), flechaDesde: o.fyDesde || 0 }];
     const barras = [{ de: [cx, cy], a: [cx - 1.1, 0.2] }, { de: [cx, cy], a: [cx + 1.1, 0.2] }];
@@ -1427,10 +1429,11 @@
       controles: [
         { id: 'ry', etiqueta: 'Radio de la garganta de Y', min: 5, max: 8, paso: 1, inicio: 5, unidad: 'cm', decimales: 0 },
         { id: 'ly', etiqueta: 'Y cuelga del lado', inicio: 'izq', opciones: [{ valor: 'izq', texto: 'Izquierdo' }, { valor: 'der', texto: 'Derecho' }] },
-        { id: 'd', etiqueta: 'X sube', min: 0, max: 6, paso: 1, inicio: 0, unidad: 'cm', decimales: 0, color: 'c-o' },
+        // Hasta 5 cm: con 6 cm y la garganta de 6 cm, la lectura decía «X sube 6 cm; Y sube 18 cm», la respuesta de la Predice.
+        { id: 'd', etiqueta: 'X sube', min: 0, max: 5, paso: 1, inicio: 0, unidad: 'cm', decimales: 0, color: 'c-o' },
       ],
       dibujo: v => enVentana('cuerdas', torno(RX, v.ry, 'izq', v.ly, { dx: v.d, dy: v.ly === 'izq' ? yJ5(v) : -yJ5(v), ang: 360 * v.d / (2 * Math.PI * RX),
-        fx: v.d ? 'sube' : undefined, nx: v.d ? `${v.d} cm` : undefined, fy: v.d ? (v.ly === 'izq' ? 'sube' : 'baja') : undefined, ny: v.d ? `${num(yJ5(v))} cm` : undefined, giro: v.d ? 1 : 0, k: 0.34, cy: 3, alto: 9.3 })),
+        fx: v.d ? 'sube' : undefined, nx: v.d ? `${v.d} cm` : undefined, fy: v.d ? (v.ly === 'izq' ? 'sube' : 'baja') : undefined, ny: v.d ? `${num(yJ5(v))} cm` : undefined, giro: v.d ? 1 : 0, k: 0.34, cy: 3, alto: 9.3, bajoX: 0.2 })),
       lectura: v => [O(`X sube ${v.d} cm`), `; Y ${v.d === 0 ? 'quieto' : (v.ly === 'izq' ? 'sube ' : 'baja ') + num(yJ5(v)) + ' cm'}`],
       minimo: 4,
     },
