@@ -71,3 +71,18 @@ Las cinco mesas del laboratorio usan ahora la tabla de colores de la teoría. An
 - **cono-corte:** sin cambios. φ, g y «plano bajo el vértice» no son letras de la teoría.
 
 No cambiaron ids, controles, rangos, retos, invitaciones, casos ni el texto de las lecturas. Una prueba nueva en `conicas.test.js` comprueba primero la tabla contra las fichas de las seis ideas. Después revisa las lecturas, los controles, las manijas, los tramos planos y el SVG de respaldo de la mesa 3D. Con los colores de antes, falla.
+
+## Segunda auditoría (24 dic 2026, auditor independiente)
+Cuentas rehechas con scripts propios, sin el código de la unidad: los 90 ejemplos (a mano, con sus alternativas), las 6 Predice, Mira, La regla y «En el mundo»; 4 800 casos de «Ahora tú» y «Así se resuelve» (400 semillas por idea) y 3 000 de la práctica, todos desde sus parámetros; 47 643 puntos de curva contra su ecuación, 227 rótulos de ecuación contra su curva y 165 focos rotulados contra a, b y c; 85 260 comprobaciones de la mesa de Dandelin (cada esfera es tangente al cono y al plano, el punto de contacto con el plano es el foco, PA = PF por la generatriz, e = sen φ / sen g, las columnas igualan). Cada reto de las cinco mesas se puede lograr y ninguno viene logrado al abrir.
+
+Corregido (cada cosa con su prueba):
+- **Práctica, «indicador» (media):** uno de cada cuatro enunciados decía «Una curva cumple…» de una ecuación sin puntos (por ejemplo −2x² − 3xy − 2y² − 8 = 0) o degenerada (I = 0). Esos casos se descartan.
+- **Práctica, «cortes» (menor):** la solución decía «comparten uno punto» y el enunciado no tenía verbo.
+- **Regla 4 en las mesas 2D (media):** la curva iba en carmín, el color de c (en «Cuerda y focos libres» se veían juntas); pasa a tinta. En «Recta contra parábola» la recta, m y su corte iban en naranja y el corte se llamaba k; ahora van en carmín, como la regla de la idea 5, el corte se muestra como n (el control conserva el id `k`) y el punto de contacto sale en violeta. Las manijas de P ya no van en carmín.
+- **Menores:** «distancias a ellos» de antenas y boyas; el alt «(3/4)x + −6,25»; «PF ≈ 2» cuando es exacto; el rótulo «x² = 4y» de la mesa, que pisaba la curva.
+
+Queda:
+- **Fuentes de «En el mundo»:** solo pude abrir MacTutor (Apolonio: cuatro libros en griego, siete en árabe; coincide). Los hosts de las otras seis fuentes (CIJ, DST de la India, NASA, Federal Register, World Athletics) no están permitidos en esta sesión; los datos coinciden con lo que cotejó el primer auditor, pero no los releí.
+- Mesa 3D de Dandelin: la curva, P y la ecuación siguen en carmín (ahí no aparece c); pasarlos a tinta pide tocar la lógica de la pieza compartida. «El cono que se corta» sigue con φ en naranja, g en turquesa y el plano en verde: no son letras de la teoría.
+- En las mesas 2D (pieza trig-plano, sin colocador de rótulos) la curva o una manija puede cruzar un número del eje.
+- Los 90 ejemplos no llevan figura.
