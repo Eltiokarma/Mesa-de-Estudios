@@ -295,8 +295,8 @@
       "potencial_visual": "alto",
       "grado": 5,
       "requiere": ["trigonometria.recta-en-el-plano"],
-      "plantillas": ["conicas"],
-      "investigacion": null
+      "plantillas": ["conicas", "conicas-practica"],
+      "investigacion": "docs/investigacion/etapa21/trigonometria.conicas.md"
     },
     {
       "id": "trigonometria.coordenadas-polares-y-complejos",

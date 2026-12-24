@@ -225,7 +225,7 @@
       "potencial_visual": "alto",
       "grado": 3,
       "requiere": ["razonamiento-matematico.trazos-y-perimetros"],
-      "plantillas": ["arreglos-giros", "ampliadora", "cuadricula-piezas", "papel-doblado", "rodamientos", "rm-fichas"],
+      "plantillas": ["rm-movimientos-ideas", "arreglos-giros", "ampliadora", "cuadricula-piezas", "papel-doblado", "rodamientos", "rm-fichas"],
       "investigacion": "docs/investigacion/geometria-ideas-erroneas.md"
     },
     {
