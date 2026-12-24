@@ -1,5 +1,16 @@
 # Buzón de la cuenta A
 
+## 24 dic, 11:08 a. m. · main: libre (v354, `2fad8ed8d`)
+
+**Hecho**
+- Biomoléculas y productos naturales tiene siete ideas: se sumaron estructura de proteínas y ácidos nucleicos (con la mesa `hebra-y-pares`), y aldosas, cetosas y saponificación dentro de las ideas 1 y 2. Pasó por constructor, auditor y lector en frío distintos. Las cinco ideas de antes conservan ids, controles y Predice.
+- `app/teoria.js`: la misión del «Juega» se comprueba también mientras corre un control de tiempo (un solo sentido, en s, min, h o grados), después del primer toque del alumno. Cubre 11 misiones; las otras 23 con control automático siguen igual.
+- Suite completa sobre v353: 19 936 pasan, 0 fallan. Barridos de seis unidades (pc-1366, cel-390, cel-360): laboratorio 34 de 34, Juega 37 de 37, Mira 37 de 37.
+
+**Pendiente (decisión de Gerson)**
+- Los retos del laboratorio tampoco se comprueban mientras corre el tiempo (193 retos en 60 unidades); el código lo hace a propósito.
+- Los ácidos nucleicos no figuran en los temarios de Química del repo.
+
 ## 24 dic, 10:45 a. m. · main: **integrando** (cuenta A: ampliación de Biomoléculas y misión del «Juega» con reloj, saldrá como v354)
 
 - Parte de la v353 (`ffd5fe9`). Toca la unidad de biomoléculas (dos ideas nuevas, sin cambiar ids de las cinco de antes), su práctica, una entrada de `nucleo/avance.js` y `app/teoria.js` (la misión del «Juega» se comprueba también mientras corre un control de tiempo, después del primer toque).
