@@ -106,7 +106,7 @@
 .te-figcaja.pl{background:none}
 .te-figcaja.pl .te-figbarra{align-items:center;gap:8px;height:auto;margin:0 8px}
 .te-figcaja.pl .te-figbarra .te-zoom{margin-left:auto}
-.pl-accion{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--pl-filo);background:var(--pl-cara-2);color:var(--pl-tinta);font:600 15px/1.2 inherit;font-family:inherit;cursor:pointer}
+.pl-accion{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--pl-filo);background:var(--pl-cara-2);color:var(--pl-tinta);font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;cursor:pointer}
 .pl-accion[aria-pressed=true]{background:var(--pl-tinta);color:#231f1c;border-color:var(--pl-tinta)}
 .te-fig.pl-vista{place-items:stretch;width:100%}
 .te-fig.pl-vista .pl-dibujo svg{max-width:520px}
