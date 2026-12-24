@@ -722,7 +722,7 @@
         { id: 'n', etiqueta: 'n aminoácidos', color: 'c-i', min: 6, max: 12, paso: 1, inicio: 8, unidad: '', decimales: 0 }, TT],
       dibujo: val => tramoVivo(val),
       lectura: val => { const n = Math.round(val.n), k = puentesVistos(val.forma, n, val.t);
-        return [nV, ` = ${n}, ${FORMAS[val.forma]}: ${pl(n - 1, 'enlace peptídico', 'enlaces peptídicos')}`, val.forma === 'helice' ? ` y ${pl(k, 'puente', 'puentes')}` : val.forma === 'lamina' ? ' y puentes entre tramos' : ', sin puentes']; },
+        return [nV, ` = ${n}, ${FORMAS[val.forma]}: ${pl(n - 1, 'enlace peptídico', 'enlaces peptídicos')}`, val.forma === 'helice' ? (k ? ` y ${pl(k, 'puente', 'puentes')}` : ', todavía sin puentes') : val.forma === 'lamina' ? ' y puentes entre tramos' : ', sin puentes']; },
       minimo: 3,
       // Se agarra el último aminoácido y se tira para alargar la cadena; responden los enlaces verdes y los puentes. La
       // manija va 26 px hacia fuera del último bloque (a la derecha; en la lámina, a la izquierda), donde no tapa a ninguno.
