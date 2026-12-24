@@ -29,7 +29,9 @@
  *  - Se escribe en el orden de llenado, también en los iones: "[Ar] 4s2 3d6", "[Xe] 6s1 4f14 5d10". La abreviada
  *    usa el gas noble más grande con MENOS electrones que la especie (I⁻: [Kr] 5s2 4d10 5p6, igual al Xe).
  *  - Cationes: salen primero los electrones de mayor n y, a igual n, los de mayor ℓ (5p antes que 5s; 4s antes
- *    que 3d). Aniones: los electrones entran siguiendo el orden de Möller.
+ *    que 3d). Aniones: los electrones entran siguiendo el orden de Möller. V⁺, Co⁺ y Ni⁺ no se usan ni se
+ *    calculan (configDe lanza un error): aislados, su estado fundamental no sale de esa regla (3d⁴, 3d⁸ y 3d⁹, como
+ *    explica la cabecera de plantillas/atomo-y-tabla/motor.js). Sus 2+ y 3+ sí siguen la regla.
  *  - Periodo = mayor n de la configuración. Grupo (1 a 18): bloque s, electrones ns; bloque p, 10 + ns + np;
  *    bloque d, ns + (n − 1)d. Notación A/B de academia: 1, 2 → IA, IIA; 3 a 7 → IIIB a VIIB; 8, 9, 10 → VIIIB;
  *    11, 12 → IB, IIB; 13 a 18 → IIIA a VIIIA. El texto es «periodo 5, grupo 17 (VIIA)».
@@ -154,6 +156,7 @@
   const desap = c => c.reduce((t, s) => { const k = 2 * s.l + 1; return t + (s.e <= k ? s.e : 2 * k - s.e); }, 0);
   const desapSinHund = c => c.reduce((t, s) => t + (s.e % 2), 0);
   function configDe(Z, q) {
+    if (q === 1 && (Z === 23 || Z === 27 || Z === 28)) throw new Error(`${SIMBOLOS[Z]}+ no se modela: aislado, su estado fundamental no sale de quitar primero un 4s`);
     const base = neutro(Z);
     return q > 0 ? quitarDeAfuera(base, q) : q < 0 ? agregar(base, -q) : base;
   }

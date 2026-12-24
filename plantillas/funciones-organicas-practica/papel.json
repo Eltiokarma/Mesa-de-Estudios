@@ -6,7 +6,7 @@
     {
       "id": "p1",
       "nivel": "básico",
-      "enunciado": "Esta es la fórmula de un compuesto: HO–C₆H₄–CH₂–CH₂–CH₃. ¿A qué familia pertenece? Datos: Alcohol: OH en un carbono de enlaces simples. Fenol: OH en anillo aromático. Éter: C–O–C. C₆H₅– es un anillo de benceno. C₆H₁₁– es un anillo de seis carbonos con solo enlaces simples. Alternativas: A) Alcohol y fenol a la vez   B) Alcohol   C) Éter   D) Alcohol y éter a la vez   E) Fenol",
+      "enunciado": "Esta es la fórmula de un compuesto: HO–C₆H₄–CH₂–CH₂–CH₃. ¿A qué familia pertenece? Datos: Alcohol: OH en carbono de solo enlaces simples. Fenol: OH en anillo aromático. Éter: O entre dos carbonos, ninguno con C=O. C₆H₅– es un anillo de benceno. C₆H₁₁– es un anillo de seis carbonos con solo enlaces simples. Alternativas: A) Alcohol y fenol a la vez   B) Alcohol   C) Éter   D) Alcohol y éter a la vez   E) Fenol",
       "respuesta": "E) Fenol",
       "pasos": [
         "El OH está unido directamente a un carbono del anillo aromático.",

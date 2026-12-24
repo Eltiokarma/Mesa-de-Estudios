@@ -2028,6 +2028,7 @@
   };
   const ANIONES20 = [[8, -2], [9, -1], [16, -2], [17, -1], [7, -3], [15, -3]];
   const CATIONES20 = [[11, 1], [12, 2], [13, 3], [19, 1], [20, 2], [3, 1], [4, 2]];
+  // Sin V⁺, Co⁺ ni Ni⁺: aislados no siguen la regla de quitar primero los 4s (cabecera de plantillas/atomo-y-tabla/motor.js).
   const CATIONES_D = [[26, 2], [26, 3], [27, 2], [27, 3], [28, 2], [25, 2], [29, 1], [29, 2], [30, 2], [24, 3], [22, 2], [23, 3]];
   const IONES54 = [[50, 2], [50, 4], [48, 2], [38, 2], [39, 3], [49, 3], [51, 3], [52, -2], [35, -1]];
   // Distractores de la configuración de un catión con d: el último en entrar sale primero, se reparte, el neutro.
@@ -3151,6 +3152,6 @@
     ideas: [nucleo, modelos, cuanticos, configuracion, configIones, desapareados],
   };
   // Para las pruebas (no se enumera): la abreviada y la configuración de la teoría, para compararlas con el generador.
-  Object.defineProperty(def, '_quim', { value: { abreviada, configEspecie, textoConfig } });
+  Object.defineProperty(def, '_quim', { value: { abreviada, configEspecie, textoConfig, cationesD: CATIONES_D } });
   return def;
 });

@@ -3,7 +3,7 @@
   "unidades": "Partículas y electrones en unidades; energía de ionización en kJ/mol; radios en pm; electronegatividad de Pauling, sin unidades.",
   "constantes": "Configuración por la regla de Möller (n + l, y a igual n + l, por n), con Cr y Cu como únicas excepciones del período 4 (Mo, Ag y Au, el mismo patrón). Cationes: salen primero los de mayor n y, a igual n, los de mayor l. Cajas de mₗ = −l a +l, primero las flechas hacia arriba (mₛ = +1/2). Datos de tabla de Z = 1 a 36: primera energía de ionización de NIST (eV × 96,485, redondeada a entero), radios calculados de Clementi y otros (1967) y electronegatividad de Pauling (Allred 1961); radios iónicos de Shannon (1976, coordinación 6).",
   "convencion": "Cada caso llama a la función 'fn' de motor.js con 'args' y compara 'espera'. Los campos anidados van con punto (errores.resta-carga-a-neutrones, valores.P); los textos (configuraciones como '[Ar] 3d5', con el exponente pegado a la subcapa) y los booleanos se comparan exactos; las listas, completas y en orden; los números, con la tolerancia.",
-  "verificacion": "Recalculados el 7 de noviembre de 2026 por un subagente que no leyó el motor ni este archivo (solo la cabecera de motor.js): su propio programa en Python con llenado por Möller y Cr y Cu como excepciones, cationes que pierden primero los de mayor n, cajas de −l a +l y fracciones exactas para mₛ; los órdenes isoelectrónicos también por Z. Coinciden los 29 casos. Solo difiere el redondeo de las 4.as energías sucesivas del Na (9543) y del Mg (10543), en menos de 0,03 %. Los datos de NIST, Clementi, Pauling y Shannon se cotejaron de memoria, no contra la fuente: hay que confirmarlos con el libro o la tabla que use el colegio. Orbitales del hidrógeno (15 nov 2026): nodos y ψ (y el r90, en orbitales.test.js) verificados aparte en Python con la fórmula general R_nl de los polinomios de Laguerre asociados e integración numérica (paso 1e-4 a₀).",
+  "verificacion": "Recalculados el 7 de noviembre de 2026 por un subagente que no leyó el motor ni este archivo (solo la cabecera de motor.js): su propio programa en Python con llenado por Möller y Cr y Cu como excepciones, cationes que pierden primero los de mayor n, cajas de −l a +l y fracciones exactas para mₛ; los órdenes isoelectrónicos también por Z. Coinciden los 29 casos. Solo difiere el redondeo de las 4.as energías sucesivas del Na (9543) y del Mg (10543), en menos de 0,03 %. Los datos de NIST, Clementi, Pauling y Shannon se cotejaron de memoria, no contra la fuente: hay que confirmarlos con el libro o la tabla que use el colegio. Orbitales del hidrógeno (15 nov 2026): nodos y ψ (y el r90, en orbitales.test.js) verificados aparte en Python con la fórmula general R_nl de los polinomios de Laguerre asociados e integración numérica (paso 1e-4 a₀). Monocationes (24 dic 2026): los seis casos del Co, el V, el Ni y los monocationes del período 4 fijan que el motor no modela V⁺, Co⁺ ni Ni⁺. Los estados fundamentales (V II, Co II y Ni II: 3d⁴, 3d⁸ y 3d⁹; Sc II, Ti II, Mn II, Fe II y Zn II con un 4s; Cr II 3d⁵ y Cu II 3d¹⁰) los dio la coordinación de la sesión como datos de NIST. Desde aquí no se pudo abrir NIST; se leyeron, espectro por espectro, en la línea «Ground state» de C. E. Moore, Atomic Energy Levels (Circular 467 del National Bureau of Standards, vols. I y II, 1949 y 1952), en el texto con OCR de archive.org, y coinciden. Falta cotejarlos con la base actual de NIST.",
   "tolerancia": 1e-09,
   "casos": [
     {
@@ -811,6 +811,223 @@
       ],
       "espera": {
         "valor": 0
+      }
+    },
+    {
+      "nombre": "Co²⁺ es [Ar] 3d7 con 3 desapareados y Co³⁺ es [Ar] 3d6 con 4: salieron los dos 4s antes que un 3d",
+      "fn": "configuracion",
+      "args": [
+        "Co2+"
+      ],
+      "espera": {
+        "abreviada": "[Ar] 3d7",
+        "desapareados": 3,
+        "electrones": 25
+      },
+      "tambien": [
+        {
+          "args": [
+            "Co3+"
+          ],
+          "espera": {
+            "abreviada": "[Ar] 3d6",
+            "desapareados": 4,
+            "electrones": 24
+          }
+        },
+        {
+          "args": [
+            27,
+            2
+          ],
+          "espera": {
+            "abreviada": "[Ar] 3d7"
+          }
+        }
+      ]
+    },
+    {
+      "nombre": "V²⁺ es [Ar] 3d3, V³⁺ es [Ar] 3d2 y Ni²⁺ es [Ar] 3d8: los 2+ y 3+ del V y el Ni siguen la regla",
+      "fn": "configuracion",
+      "args": [
+        "V2+"
+      ],
+      "espera": {
+        "abreviada": "[Ar] 3d3"
+      },
+      "tambien": [
+        {
+          "args": [
+            "V3+"
+          ],
+          "espera": {
+            "abreviada": "[Ar] 3d2"
+          }
+        },
+        {
+          "args": [
+            "Ni2+"
+          ],
+          "espera": {
+            "abreviada": "[Ar] 3d8",
+            "desapareados": 2
+          }
+        }
+      ]
+    },
+    {
+      "nombre": "V⁺, Co⁺ y Ni⁺ no se modelan (reales: 3d⁴, 3d⁸ y 3d⁹; la regla daría 4s¹ 3d³, 4s¹ 3d⁷ y 4s¹ 3d⁸): sinModelo da el motivo",
+      "fn": "sinModelo",
+      "args": [
+        "Co+"
+      ],
+      "espera": {
+        "valor": "Co+ no se modela: aislado, su estado fundamental no sale de quitar primero un 4s"
+      },
+      "tambien": [
+        {
+          "args": [
+            "V+"
+          ],
+          "espera": {
+            "valor": "V+ no se modela: aislado, su estado fundamental no sale de quitar primero un 4s"
+          }
+        },
+        {
+          "args": [
+            28,
+            1
+          ],
+          "espera": {
+            "valor": "Ni+ no se modela: aislado, su estado fundamental no sale de quitar primero un 4s"
+          }
+        }
+      ]
+    },
+    {
+      "nombre": "sinModelo es null en el Co, el Co²⁺, el Co³⁺, el V²⁺, el Ni²⁺ y el Fe⁺",
+      "fn": "sinModelo",
+      "args": [
+        "Co"
+      ],
+      "espera": {
+        "valor": null
+      },
+      "tambien": [
+        {
+          "args": [
+            "Co2+"
+          ],
+          "espera": {
+            "valor": null
+          }
+        },
+        {
+          "args": [
+            "Co3+"
+          ],
+          "espera": {
+            "valor": null
+          }
+        },
+        {
+          "args": [
+            "V2+"
+          ],
+          "espera": {
+            "valor": null
+          }
+        },
+        {
+          "args": [
+            "Ni2+"
+          ],
+          "espera": {
+            "valor": null
+          }
+        },
+        {
+          "args": [
+            "Fe+"
+          ],
+          "espera": {
+            "valor": null
+          }
+        }
+      ]
+    },
+    {
+      "nombre": "Los monocationes del período 4 que sí siguen la regla: Sc⁺, Ti⁺, Mn⁺, Fe⁺ y Zn⁺ conservan un 4s; Cr⁺ es 3d5 y Cu⁺ es 3d10",
+      "fn": "configuracion",
+      "args": [
+        "Sc+"
+      ],
+      "espera": {
+        "abreviada": "[Ar] 4s1 3d1"
+      },
+      "tambien": [
+        {
+          "args": [
+            "Ti+"
+          ],
+          "espera": {
+            "abreviada": "[Ar] 4s1 3d2"
+          }
+        },
+        {
+          "args": [
+            "Cr+"
+          ],
+          "espera": {
+            "abreviada": "[Ar] 3d5"
+          }
+        },
+        {
+          "args": [
+            "Mn+"
+          ],
+          "espera": {
+            "abreviada": "[Ar] 4s1 3d5"
+          }
+        },
+        {
+          "args": [
+            "Fe+"
+          ],
+          "espera": {
+            "abreviada": "[Ar] 4s1 3d6"
+          }
+        },
+        {
+          "args": [
+            "Cu+"
+          ],
+          "espera": {
+            "abreviada": "[Ar] 3d10"
+          }
+        },
+        {
+          "args": [
+            "Zn+"
+          ],
+          "espera": {
+            "abreviada": "[Ar] 4s1 3d10"
+          }
+        }
+      ]
+    },
+    {
+      "nombre": "Del Co al Co²⁺ salen los dos 4s (la cuenta pasa por el 1+ sin mostrarlo)",
+      "fn": "secuencia",
+      "args": [
+        "Co",
+        0,
+        2
+      ],
+      "espera": {
+        "0.subcapa": "4s",
+        "1.subcapa": "4s",
+        "length": 2
       }
     }
   ]

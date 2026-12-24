@@ -907,6 +907,8 @@ function vistaExp(p, desde){
     pie:'El tamaño del átomo en el dibujo no es a escala: el radio va en el mapa (elige «Radio atómico»).',
     vars:['Z', 'e', 'sale', 'n', PROP[X.prop].k], desc:'' };
 }
+// V⁺, Co⁺ y Ni⁺ no se muestran (el motor no los modela: cabecera de motor.js): el botón pasa del átomo al 2+ y vuelve.
+const pasoCarga = (Z, q, dq) => (MA.sinModelo(Z, q + dq) ? 2 * dq : dq);
 function explorar(){
   const vivo = () => {
     const c = MA.configuracion(X.Z, X.q), u = MA.ubicacion(X.Z), sp = especieDe(X.Z, X.q), pr = PROP[X.prop];
@@ -914,6 +916,8 @@ function explorar(){
     $('xProp').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === X.prop)));
     $('xMenos').disabled = X.q >= 3 || X.Z - X.q <= 0; $('xMas').disabled = X.q <= -3;
     $('xNeutro').disabled = X.q === 0;
+    const dosSalen = pasoCarga(X.Z, X.q, 1) === 2, dosEntran = pasoCarga(X.Z, X.q, -1) === -2;
+    $('xMenos').textContent = dosSalen ? 'Quitar dos electrones' : 'Quitar un electrón'; $('xMas').textContent = dosEntran ? 'Agregar dos electrones' : 'Agregar un electrón';
     const oc = configOculta(X.Z), ov = valorOculto(X.Z, X.prop);
     const ult = X.q === 0 && !oc ? MA.ultimoElectron(X.Z) : null;
     const valTxt = ov ? `? (${DESCUBRE})` : valorProp(X.Z, X.prop);
@@ -922,13 +926,14 @@ function explorar(){
       ${oc ? '' : `<div class="fila"><span>${c.desapareados} ${c.desapareados === 1 ? 'desapareado' : 'desapareados'}: ${c.paramagnetico ? 'paramagnético' : 'diamagnético'}</span>${c.excepcion && X.q === 0 ? '<span>Es una excepción: un electrón del 4s pasa al 3d.</span>' : ''}</div>`}
       <div class="fila"><span>Período ${u.periodo} · grupo ${u.grupo} (${u.grupoAB}) · bloque ${u.bloque}</span></div>
       <div class="fila"><span>${pr.corto} del átomo neutro: ${ov ? valTxt : V(pr.k, valTxt)}</span></div>
+      ${dosSalen || dosEntran ? `<div class="fila"><span>Aquí no se muestra el ${esp(especieDe(X.Z, 1))}: aislado, no sigue la regla de quitar primero los 4s. Se pasa del ${MA.SIMBOLOS[X.Z]} al ${esp(especieDe(X.Z, 2))}.</span></div>` : ''}
       ${ult ? `<div class="fila"><span>Último electrón (${ult.subcapa}): ${n_('n = ' + ult.n)}, l = ${ult.l}, mₗ = ${ult.ml > 0 ? '+' + ult.ml : ult.ml < 0 ? '−' + (-ult.ml) : 0}, mₛ = ${ult.ms > 0 ? '+1/2' : '−1/2'}</span></div>` : ''}`;
     E.vista = vistaExp(); E.vista.desc = `${esp(sp)}: ${X.Z} protones, ${X.Z - X.q} electrones, ${oc ? 'configuración por descubrir' : cfg(c.abreviada) + ', ' + c.desapareados + ' desapareados'}. Período ${u.periodo}, grupo ${u.grupo}. ${pr.corto}: ${valTxt}.`;
     E.dibujar(); pedir();
   };
   const cambiarCarga = dq => {
     if (X.anim) return;
-    const desde = X.q; X.q += dq; X.anim = true; cortar(E);
+    const desde = X.q; X.q += pasoCarga(X.Z, X.q, dq); X.anim = true; cortar(E);
     const chico = innerWidth < 900;
     if (chico) $('cv').scrollIntoView({ block:'start', behavior: RM ? 'auto' : 'smooth' });
     esperar(chico ? 380 : 0, () => {
@@ -938,7 +943,7 @@ function explorar(){
   };
   $('xEl').onchange = () => { X.Z = +$('xEl').value; X.q = 0; vivo(); E.describir(); };
   $('xProp').querySelectorAll('button').forEach(b => b.onclick = () => { X.prop = b.dataset.p; vivo(); E.describir(); });
-  $('xMenos').onclick = () => cambiarCarga(+1);
+  $('xMenos').onclick = () => cambiarCarga(+1);   // +1 o, en el V, el Co y el Ni neutros, +2 (pasoCarga)
   $('xMas').onclick = () => cambiarCarga(-1);
   $('xNeutro').onclick = () => { X.q = 0; vivo(); E.describir(); };
   E.alTocar = z => { if (X.anim) return; X.Z = z; X.q = 0; vivo(); E.describir(); };

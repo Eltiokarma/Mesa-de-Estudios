@@ -154,7 +154,7 @@
 
   // ---------- Líneas de Datos (definiciones, valores y fórmulas) ----------
   const D = {
-    oxigeno: 'Alcohol: OH en un carbono de enlaces simples. Fenol: OH en anillo aromático. Éter: C–O–C',
+    oxigeno: 'Alcohol: OH en carbono de solo enlaces simples. Fenol: OH en anillo aromático. Éter: O entre dos carbonos, ninguno con C=O',
     anillos: 'C₆H₅– es un anillo de benceno. C₆H₁₁– es un anillo de seis carbonos con solo enlaces simples',
     clase: 'Clase: primario, secundario o terciario, según el carbono del OH toque uno, dos o tres carbonos',
     carbonilo: 'Aldehído: el carbono del C=O lleva H. Cetona: ese carbono está entre dos carbonos',
@@ -184,17 +184,17 @@
       ['C₆H₅–O–CH₃', 'eter'], ['HO–C₆H₄–CH₃', 'fenol'], ['CH₃–CH₂–O–CH₂–CH₃', 'eter'], ['C₆H₅–CH₂–OH', 'alcohol'], ['HO–C₆H₄–CH₂–CH₂–CH₃', 'fenol']],
     resuelve: [['CH₃–OH', 'alcohol'], ['CH₃–CH₂–CH(OH)–CH₃', 'alcohol'], ['CH₃–CH₂–O–CH₂–CH₂–CH₃', 'eter'], ['HO–C₆H₄–CH₂–CH₃', 'fenol'], ['C₆H₅–O–CH₂–CH₃', 'eter']],
   };
-  const PORQUE_O = { alcohol: 'El OH está en un carbono que solo tiene enlaces simples, fuera de un anillo aromático.', fenol: 'El OH está unido directamente a un carbono del anillo aromático.', eter: 'El O está entre dos carbonos y no lleva H.' };
+  const PORQUE_O = { alcohol: 'El OH está en un carbono que solo tiene enlaces simples, fuera de un anillo aromático.', fenol: 'El OH está unido directamente a un carbono del anillo aromático.', eter: 'El O está entre dos carbonos, ninguno con C=O.' };
   function familiaOxigeno(rng, banco) {
     const [s, f] = rng.elegir(OXI[banco]);
     const si = { alcohol: 'Sería alcohol si el OH estuviera en un carbono de solo enlaces simples.', fenol: 'Sería fenol si el OH estuviera unido a un carbono de anillo aromático.',
-      eter: 'Sería éter si el O estuviera entre dos carbonos, sin H.' };
+      eter: 'Sería éter si el O estuviera entre dos carbonos, ninguno con C=O.' };
     const errores = Object.keys(si).filter(x => x !== f).map(x => err(x === 'eter' ? 'FO4' : 'QM-FENOL', FAM[x], si[x]))
       .concat([err('QM-O-ALCOHOL', 'Alcohol y éter a la vez', 'Hay un solo oxígeno en la molécula, así que forma un solo grupo: se decide por lo que tiene al lado.'),
         err('QM-FENOL', 'Alcohol y fenol a la vez', 'Un mismo OH es de una sola familia: depende de si su carbono es de un anillo aromático.')]);
     return caso({ correcta: FAM[f], errores, enunciado: [`Esta es la fórmula de un compuesto: ${s}.`], pregunta: ['¿A qué familia pertenece?'], datos: [D.oxigeno, D.anillos],
       solucion: [PORQUE_O[f], fl(`${s}`, `${FAM[f].toLowerCase()}`)],
-      pasos: [paso('pide', 'Piden la familia. Para eso hay que mirar a qué está unido el oxígeno.'), paso('datos', `La fórmula es ${s}.`), paso('regla', 'OH en carbono de solo simples: alcohol. OH en anillo aromático: fenol. O entre dos carbonos: éter.'),
+      pasos: [paso('pide', 'Piden la familia. Para eso hay que mirar a qué está unido el oxígeno.'), paso('datos', `La fórmula es ${s}.`), paso('regla', 'OH en carbono de solo simples: alcohol. OH en anillo aromático: fenol. O entre dos carbonos, ninguno con C=O: éter.'),
         paso('aplica', PORQUE_O[f], fl(`${s}`, `${FAM[f].toLowerCase()}`)), paso('sentido', `Solo hay un oxígeno, así que la familia sale de él: es ${UN[f]}.`)],
       respuesta: FAM[f], _datos: { s, f, dibuja: s } }, 'familia-oxigeno');
   }
@@ -206,7 +206,7 @@
   function claseAlcohol(rng, banco) {
     const [s, k] = rng.elegir(CLASE[banco]), t = c => `Alcohol ${NOM_CLASE[c]}`, cuantos = c => (c === 1 ? 'un carbono' : `${c === 2 ? 'dos' : 'tres'} carbonos`);
     const errores = [1, 2, 3].filter(c => c !== k).map(c => err('QM-CLASE', t(c), `Sería ${NOM_CLASE[c]} si el carbono del OH tocara ${cuantos(c)}. Toca ${cuantos(k)}.`));
-    errores.push(err('FO4', 'No es un alcohol: es un éter', 'Un éter tiene el O entre dos carbonos y sin H. Aquí hay un OH.'), err('QM-FENOL', 'No es un alcohol: es un fenol', 'Un fenol lleva el OH en un anillo aromático. Aquí no hay anillo.'));
+    errores.push(err('FO4', 'No es un alcohol: es un éter', 'Un éter tiene el O entre dos carbonos, ninguno con C=O. Aquí hay un OH.'), err('QM-FENOL', 'No es un alcohol: es un fenol', 'Un fenol lleva el OH en un anillo aromático. Aquí no hay anillo.'));
     return caso({ correcta: t(k), errores, enunciado: [`Este alcohol es ${s}.`], pregunta: ['¿De qué clase es?'], datos: [D.clase, D.valencias],
       solucion: [`El carbono que lleva el OH está unido a ${cuantos(k)}: es ${NOM_CLASE[k]}.`, fl(`${s}`, `alcohol ${NOM_CLASE[k]}`)],
       pasos: [paso('pide', 'Piden la clase: primario, secundario o terciario.'), paso('datos', `La fórmula es ${s}.`), paso('regla', 'Busco el carbono del OH y cuento sus carbonos vecinos: uno, dos o tres.'),
@@ -223,7 +223,7 @@
     const [s, a, f, e] = rng.elegir(VARIOS_O[banco]), t = triple(a, f, e);
     const errores = [f && err('QM-FENOL', triple(a + f, 0, e), 'Contaste como alcohol el OH que está unido al anillo aromático: ese es un fenol.'),
       a && err('QM-FENOL', triple(0, f + a, e), 'Contaste como fenol un OH que no está unido al anillo aromático: ese es un alcohol.'),
-      e && err('QM-O-ALCOHOL', triple(a + e, f, 0), 'Contaste como alcohol un O que está entre dos carbonos y sin H: ese es un éter.'),
+      e && err('QM-O-ALCOHOL', triple(a + e, f, 0), 'Contaste como alcohol un O que está entre dos carbonos, ninguno con C=O: ese es un éter.'),
       err('QM-ETER-OH', triple(a, f, e + a + f), 'Contaste cada OH también como éter. Un éter no tiene H en su O.'),
       err('QM-GRUPO', triple(f, a, e), 'Cambiaste alcohol y fenol: fenol es el OH del anillo aromático.'), err('QM-GRUPO', triple(a + 1, f, e), 'Contaste un grupo de más.'), err('QM-GRUPO', triple(a, f, e + 1), 'Contaste un éter de más.')];
     return caso({ correcta: t, errores, enunciado: [`Este compuesto tiene varios oxígenos: ${s}.`], pregunta: ['¿Cuántos grupos de cada tipo tiene?'], datos: [D.oxigeno, 'C₆H₄ es un anillo de benceno con dos grupos unidos'],
@@ -240,7 +240,7 @@
   };
   function cualCarbonilo(rng, banco) {
     const [s, f] = rng.elegir(CARB[banco]), por = f === 'aldehido' ? 'El carbono del C=O lleva un H: está al final de la cadena.' : 'El carbono del C=O está entre dos carbonos.';
-    const si = { aldehido: 'Sería aldehído si el carbono del C=O llevara un H: se escribe CHO.', cetona: 'Sería cetona si el carbono del C=O estuviera entre dos carbonos.', alcohol: 'Sería alcohol con un OH y enlace simple. Aquí el enlace con el O es doble.', eter: 'Sería éter si el O estuviera entre dos carbonos con enlaces simples.' };
+    const si = { aldehido: 'Sería aldehído si el carbono del C=O llevara un H: se escribe CHO.', cetona: 'Sería cetona si el carbono del C=O estuviera entre dos carbonos.', alcohol: 'Sería alcohol con un OH y enlace simple. Aquí el enlace con el O es doble.', eter: 'Sería éter si el O estuviera entre dos carbonos, ninguno con C=O.' };
     const errores = Object.keys(si).filter(x => x !== f).map(x => err(x === 'alcohol' ? 'QM-O-ALCOHOL' : 'QM-CARBONILO', FAM[x], si[x]));
     return caso({ correcta: FAM[f], errores, enunciado: [`Un compuesto tiene la fórmula ${s}.`], pregunta: ['¿A qué familia pertenece?'], datos: [D.carbonilo, D.cho],
       solucion: [por, fl(`${s}`, `${FAM[f].toLowerCase()}`)],
@@ -284,7 +284,7 @@
   function acidoOEster(rng, banco) {
     const [s, f] = rng.elegir(AE[banco]);
     const si = { acido: 'Sería ácido si el O de al lado del C=O llevara un H: COOH.', ester: 'Sería éster si ese O siguiera a otro carbono: COO–C.', aldehido: 'Sería aldehído si el carbono del C=O llevara un H y no tuviera otro O.',
-      cetona: 'Sería cetona si el carbono del C=O solo tocara carbonos.', alcohol: 'Sería alcohol con un OH y sin C=O en ese carbono.', eter: 'Sería éter con un O entre carbonos y sin ningún C=O al lado.' };
+      cetona: 'Sería cetona si el carbono del C=O solo tocara carbonos.', alcohol: 'Sería alcohol con un OH y sin C=O en ese carbono.', eter: 'Sería éter con el O entre dos carbonos, ninguno con C=O.' };
     const errores = Object.keys(si).filter(x => x !== f).map(x => err(x === 'alcohol' || x === 'eter' ? 'QM-FRAGMENTO' : 'QM-ACIDO-ESTER', FAM[x], si[x]));
     return caso({ correcta: FAM[f], errores, enunciado: [`Una etiqueta de laboratorio muestra ${s}.`], pregunta: ['¿A qué familia pertenece ese compuesto?'], datos: [D.acido, D.carbonilo],
       solucion: [PORQUE_AE[f], fl(`${s}`, `${FAM[f].toLowerCase()}`)],
