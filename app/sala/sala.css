@@ -260,3 +260,8 @@ html[data-interfaz="sala"] .intro-s .apertura{margin:0;border:1px solid var(--s-
   .mesa-u .mesa-escena{grid-column:1;grid-row:1/span 2;min-height:0;height:calc(100dvh - 132px);position:sticky;top:0;padding-bottom:28px}
   .mesa-u .mesa-lado,.mesa-u .mesa-mando{grid-column:2;grid-row:auto}.mesa-u .tema-3d{width:min(200px,42dvh)}
 }
+
+/* ---------- Llegar: la puerta que se cruza ---------- */
+.sala-puerta{position:fixed;inset:0;z-index:6;pointer-events:none;background:center/cover no-repeat;transform-origin:50% 52%;will-change:transform,opacity}
+.sala-puerta.espera{background-color:#17120f}
+.arco-panel.leccion .lam-s{transform:scale(1.04)}
