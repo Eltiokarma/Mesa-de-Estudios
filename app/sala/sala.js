@@ -172,16 +172,16 @@ Sala.arco = (el, items, op = {}) => {
 };
 
 // ---------- Objeto que se gira ----------
-// Una tira de cuadros renderizados alrededor del objeto (una vuelta completa). Funciona sin WebGL y pesa lo que una foto.
-// op: { quieta (primer cuadro), src (tira horizontal), cuadros, arrastrar }. La tira se baja al crear la pieza; mientras, se ve la quieta.
+// Una hoja de cuadros renderizados alrededor del objeto (una vuelta completa). Funciona sin WebGL y pesa lo que una foto.
+// op: { quieta (primer cuadro), src (hoja de 6 columnas), cuadros, arrastrar }. La hoja se baja al crear la pieza; mientras, se ve la quieta.
 Sala.objeto = (el, op) => {
-  const n = op.cuadros || 24; let c = 0, lista = false, g = null, raf = 0, avisar = () => {};
+  const n = op.cuadros || 24, COL = 6; let c = 0, lista = false, g = null, raf = 0, avisar = () => {};
   const k = () => ((Math.round(c) % n) + n) % n;
   el.classList.add('objeto');
   if (op.quieta) { el.style.backgroundImage = `url("${op.quieta}")`; el.style.backgroundSize = '100% 100%'; }
-  const pintar = () => { if (lista) el.style.backgroundPosition = `${(k() / (n - 1)) * 100}% 0`; avisar(); };
+  const pintar = () => { if (lista) el.style.backgroundPosition = `${(k() % COL) / (COL - 1) * 100}% ${Math.floor(k() / COL) / (n / COL - 1) * 100}%`; avisar(); };
   const im = new Image(); im.decoding = 'async';
-  im.onload = () => { if (!el.isConnected) return; lista = true; el.style.backgroundImage = `url("${op.src}")`; el.style.backgroundSize = `${n * 100}% 100%`; el.dataset.lista = '1'; pintar(); };
+  im.onload = () => { if (!el.isConnected) return; lista = true; el.style.backgroundImage = `url("${op.src}")`; el.style.backgroundSize = `${COL * 100}% ${n / COL * 100}%`; el.dataset.lista = '1'; pintar(); };
   if (op.src) im.src = op.src;
   const parar = () => { cancelAnimationFrame(raf); raf = 0; };
   const inercia = v => { parar(); if (quieto() || Math.abs(v) < 2) return; const c0 = c, t0 = performance.now();

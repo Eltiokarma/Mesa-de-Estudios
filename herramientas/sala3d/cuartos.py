@@ -1,13 +1,13 @@
 """Los cuartos de la sala: uno por curso y el de entrada, con la misma mesa redonda al centro.
 
-    python cuartos.py <curso|todos|sala> <carpeta> [--vertical] [--ancho 1600] [--muestras 48]
+    python cuartos.py <curso|todos|sala> <carpeta> [--vertical] [--ancho 1280] [--muestras 28]
 """
 import sys, os, argparse, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from objetos import *
 LUZ['sala'] = 'f0cfa4'
-PARED = dict(sala='6a5444', fisica='3a3a63', quimica='274a3c', algebra='2f4866', aritmetica='6b4a24', geometria='8a5752', trigonometria='6d4433', **{'razonamiento-matematico': '5d5626', 'razonamiento-verbal': '1f4c50'})
-PISO = dict(sala='4a3524', fisica='2a2a3c', quimica='22312b', algebra='2a3646', aritmetica='5a3c1e', geometria='6e4a42', trigonometria='4a3024', **{'razonamiento-matematico': '4a4422', 'razonamiento-verbal': '1d3436'})
+PARED = dict(sala='6a5444', fisica='3a3a63', quimica='274a3c', algebra='2f4866', aritmetica='54391c', geometria='6b4341', trigonometria='6d4433', **{'razonamiento-matematico': '5d5626', 'razonamiento-verbal': '1f4c50'})
+PISO = dict(sala='4a3524', fisica='2a2a3c', quimica='22312b', algebra='2a3646', aritmetica='5a3c1e', geometria='4f3530', trigonometria='4a3024', **{'razonamiento-matematico': '4a4422', 'razonamiento-verbal': '1d3436'})
 Z = -1.5   # piso; la mesa queda en z = 0
 
 def lampara(p, col, e, r=.16):
@@ -83,9 +83,10 @@ def d_aritmetica():
     for i in range(9): x = -4.8 + i * 1.2; vara((x - .6, 2.4, Z + 5.2 - .22 * math.cos(0)), (x + .6, 2.4, Z + 5.2 - .22), .01, NEGRO()); lampara((x, 2.4, Z + 4.86), '', 12, .07)
 def d_geometria():
     # Galería de yeso: arcos y sólidos.
+    h = mat('hueco', 'ffb3bd', emi=.55); next(n for n in h.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Base Color'].default_value = (0, 0, 0, 1)
     Y = mat('yeso2', 'e3b3a8', 0, .75)
     for i in range(5):
-        x = (i - 2) * 2.3; caja((1.6, .05, 2.4), (x, 6.88, Z + 1.7), mat('hueco', 'ffb3bd', emi=.55), 0); cil(.8, .05, (x, 6.88, Z + 2.9), mat('hueco', 'ffb3bd'), (R(90), 0, 0))
+        x = (i - 2) * 2.3; caja((1.6, .05, 2.4), (x, 6.88, Z + 1.7), mat('hueco', 'ffb3bd', emi=.55), 0); cil(.8, .05, (x, 6.9, Z + 2.9), mat('hueco', 'ffb3bd'), (R(90), 0, 0))
         curva([(x + .86 * math.cos(R(t)), 6.75, Z + 2.9 + .86 * math.sin(R(t))) for t in range(0, 181, 6)], .1, Y)
         for s in (-1, 1): cil(.1, 2.6, (x + s * .86, 6.75, Z + 1.6), Y)
         caja((.7, .7, .9), (x, 5.9, Z + .45), Y, .02); z = Z + 1.3
@@ -124,14 +125,14 @@ def d_rv():
 DECO = {'sala': d_sala, 'fisica': d_fisica, 'quimica': d_quimica, 'algebra': d_algebra, 'aritmetica': d_aritmetica, 'geometria': d_geometria, 'trigonometria': d_trigonometria, 'razonamiento-matematico': d_rm, 'razonamiento-verbal': d_rv}
 
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(); a.add_argument('curso'); a.add_argument('salida'); a.add_argument('--vertical', action='store_true'); a.add_argument('--ancho', type=int, default=0); a.add_argument('--muestras', type=int, default=48); q = a.parse_args(); os.makedirs(q.salida, exist_ok=True)
+    a = argparse.ArgumentParser(); a.add_argument('curso'); a.add_argument('salida'); a.add_argument('--vertical', action='store_true'); a.add_argument('--ancho', type=int, default=0); a.add_argument('--muestras', type=int, default=28); q = a.parse_args(); os.makedirs(q.salida, exist_ok=True)
     for cur in (DECO if q.curso == 'todos' else q.curso.split(',')):
         bpy.ops.wm.read_factory_settings(use_empty=True); L = lin(LUZ[cur]); nave(cur); DECO[cur](); mesa(cur)
         s = estudio_cuarto = bpy.context.scene; s.render.engine = 'CYCLES'; s.cycles.device = 'CPU'; s.cycles.samples = q.muestras; s.cycles.use_denoising = True; s.cycles.max_bounces = 5; s.cycles.use_adaptive_sampling = True; s.cycles.adaptive_threshold = .04
         s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.view_settings.exposure = .1
         w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; bg = next(n for n in w.node_tree.nodes if n.type == 'BACKGROUND'); bg.inputs[0].default_value = (L[0] * .4 + .1, L[1] * .4 + .1, L[2] * .4 + .1, 1); bg.inputs[1].default_value = .12
         area((0, -.6, 4.4), (0, 0, 0), 230, 1.4, (1, .92, .8)); area((0, 4.4, Z + 6), (0, 6.6, Z + 2.4), 260, 5, L); area((-4.5, 3.5, Z + 5.6), (-6, 4, Z), 90, 2, (1, .85, .66)); area((4.5, 3.5, Z + 5.6), (6, 4, Z), 90, 2, (1, .85, .66)); area((0, -6, 3.5), (0, 0, -.5), 60, 4, L)
-        W = q.ancho or (640 if q.vertical else 1600); s.render.resolution_x = W; s.render.resolution_y = round(W * (16 / 9 if q.vertical else 9 / 16))
+        W = q.ancho or (640 if q.vertical else 1280); s.render.resolution_x = W; s.render.resolution_y = round(W * (16 / 9 if q.vertical else 9 / 16))
         c = bpy.data.cameras.new('c'); o = bpy.data.objects.new('c', c); s.collection.objects.link(o); s.camera = o; c.sensor_fit = 'HORIZONTAL'; c.sensor_width = 36
         # La mesa queda en el tercio de abajo: los paneles flotan encima.
         o.location, t, c.lens = ((0, -8.6, 2.5), Vector((0, 0, 1.75)), 48) if q.vertical else ((0, -8.2, 2.1), Vector((0, 0, 1.25)), 34)
