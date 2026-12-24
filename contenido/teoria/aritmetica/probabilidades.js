@@ -305,6 +305,8 @@
       condicion: 'los resultados que se cuentan son igual de probables. Con dos dados son los 36 pares de caras, no las 11 sumas.',
       voz: 'A favor entre todos, si todos valen lo mismo.', dibujo: fig(dadosF((i, j) => i + j === 4)),
     },
+    // Segunda lectura (24 dic 2026, texto completo en archive.org, micro_IA40706428_0175): UNFPA, «Recent Change in the Sex
+    // Ratio at Birth in Viet Nam» (2010): «the biological standard, which is known to be 105»; normal, entre 104 y 106.
     // Our World in Data, «Gender Ratio» (página abierta el 23 dic 2026): la OMS toma unos 105 varones por cada 100 mujeres
     // como proporción esperada al nacer, entre 103 y 107. https://ourworldindata.org/gender-ratio
     mundo: {
@@ -1115,6 +1117,8 @@
       condicion: 'los orígenes no se mezclan y juntos son todo. P(F | B) y P(B | F) son preguntas distintas.',
       voz: 'Primero todo lo que salió; después, de dónde.', dibujo: fig({ escenas: [fabF(60, 10, 20), arbolF(60, 10, 20)] }),
     },
+    // Segunda lectura (24 dic 2026, texto completo en archive.org, pubmed-PMC3595632): Shah y otros, Iranian J. Public
+    // Health 42 (2013): cerca de 8 % entre europeos y entre varones de Bélgica y EE. UU.; mujeres de Dinamarca, 0,54 %.
     // MedlinePlus Genetics (Biblioteca Nacional de Medicina de EE. UU.), «Color vision deficiency», página abierta con el
     // buscador el 23 dic 2026: «Among populations with Northern European ancestry, it occurs in about 1 in 12 males and
     // 1 in 200 females.» https://medlineplus.gov/genetics/condition/color-vision-deficiency/
@@ -1319,6 +1323,8 @@
       condicion: 'las probabilidades de todos los valores suman 1.',
       voz: 'Cada valor, por lo que pesa.', dibujo: fig(ruletaF(12)),
     },
+    // Segunda auditoría (24 dic 2026): la página de Wikipedia no se abrió (solo se vio en el buscador), así que al alumno no
+    // se le atribuye nada a ella: la fuente dice las reglas y que la cuenta es propia.
     // Wikipedia, «Roulette» (cotejado con el buscador el 23 dic 2026 por el auditor): rueda de un cero, 37 casillas; un
     // número solo paga 35 a 1 y la esperanza es −1 · 36/37 + 35 · 1/37 = −0,0270. https://en.wikipedia.org/wiki/Roulette
     // (La fuente anterior, una página de juegos colgada en el dominio de la autoridad tributaria de Kenia, no es confiable.)
@@ -1331,7 +1337,7 @@
         { id: 'cero', texto: '0 soles', error: 'E-EQUI', siFuera: 'Pensaste que ganar y perder se compensan. Pero el pago de 35 no alcanza: para empatar tendrían que pagar 36.' },
         { id: 'perdidas', texto: '360 soles', error: 'H-PARC', siFuera: 'Contaste bien las unas 360 jugadas perdidas. Pero en unas 10 jugadas se gana, y cada una paga 35 soles.' }],
         porque: 'Cada jugada pierde en promedio 1/37 de sol, y 370 · 1/37 = 10.' },
-      fuente: 'Wikipedia, «Roulette» (las reglas y la cuenta de la ruleta europea)',
+      fuente: 'Reglas de la ruleta de un solo cero: 37 casillas y pago de 35 a 1 por un número. La cuenta de la esperanza es propia.',
     },
     ejemplos: EJ6,
     resuelve: {
