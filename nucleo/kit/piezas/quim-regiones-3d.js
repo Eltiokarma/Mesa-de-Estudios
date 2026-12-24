@@ -362,7 +362,7 @@
     el.classList.add('qr3-banco');
   }
   // montar(el) → { actualizar, acercar, inicio, soltar, enVivo }. Tocar una región avisa a la mesa con «kit3d:toca».
-  const montar = (el, op) => (banco(el), Kit.vivo3d.montar(el, SPEC, { alTocar: o => {
+  const montar = (el, op) => (banco(el), Kit.vivo3d.montar(el, SPEC, { estudio: op && op.estudio, alTocar: o => {
     if (!o || !o.userData || !o.userData.tipo) return;
     const detalle = { tipo: o.userData.tipo, cual: o.userData.cual };
     el.dispatchEvent(new CustomEvent('kit3d:toca', { bubbles: true, detail: detalle }));

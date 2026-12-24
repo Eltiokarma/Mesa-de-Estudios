@@ -1,0 +1,56 @@
+'use strict';
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const M = require('./mesa3d.js'), C = require('./mesa3d-controles.js'), L = require('./mesa3d-luz.js');
+
+test('separar: los rótulos que se pisan se reparten y los que no, no se mueven', () => {
+  const cs = [{ x: 50, y: 50, w: 60, h: 20 }, { x: 60, y: 55, w: 60, h: 20 }, { x: 200, y: 52, w: 60, h: 20 }];
+  const d = M.separar(cs, 200), y = cs.map((c, i) => c.y + d[i]);
+  assert.ok(y[1] - y[0] >= 22, `quedan a ${y[1] - y[0]} px`);
+  assert.equal(d[2], 0);
+});
+test('separar: nadie se sale del alto', () => {
+  const cs = Array.from({ length: 4 }, () => ({ x: 50, y: 5, w: 60, h: 20 })), d = M.separar(cs, 120);
+  cs.forEach((c, i) => { const y = c.y + d[i]; assert.ok(y >= 11 && y <= 109, String(y)); });
+});
+test('reloj: una pasada dura 12 s, espera al final y vuelve a empezar', () => {
+  const c = { id: 't', min: 0, max: 100, paso: 5, inicio: 0, auto: { velocidad: 25 } }, r = M.reloj([c]), v = { t: 0 };
+  for (let k = 0; k < 120; k++) r.avanzar(v, 0.05);           // 6 s
+  assert.ok(Math.abs(v.t - 50) < 0.5, String(v.t));
+  for (let k = 0; k < 121; k++) r.avanzar(v, 0.05);
+  assert.equal(v.t, 100);
+  for (let k = 0; k < 30; k++) r.avanzar(v, 0.05);
+  assert.ok(v.t < 20, String(v.t));
+});
+test('reloj: con rebota vuelve hacia atrás', () => {
+  const r = M.reloj([{ id: 'x', min: 0, max: 1, paso: 0.1, auto: { velocidad: 1, modo: 'rebota' } }]), v = { x: 0 };
+  let tope = 0; for (let k = 0; k < 400; k++) { r.avanzar(v, 0.05); tope = Math.max(tope, v.x); }
+  assert.equal(tope, 1); assert.ok(v.x < 1);
+});
+test('lento: baja de escalón solo si la mayoría de los cuadros se atrasa', () => {
+  assert.equal(M.lento(Array(60).fill(16)), false);
+  assert.equal(M.lento(Array(60).fill(40)), true);
+  assert.equal(M.lento(Array(20).fill(40)), false);
+  assert.equal(M.lento(Array(50).fill(16).concat(Array(10).fill(90))), false);
+});
+test('perilla: el arrastre recorre todo el rango y cae en un paso', () => {
+  const c = { min: 10, max: 20, paso: 2 };
+  assert.equal(C.porArrastre(c, 10, C.RECORRIDO, 0), 20);
+  assert.equal(C.porArrastre(c, 10, 0, -C.RECORRIDO), 20);
+  assert.equal(C.porArrastre(c, 16, -40, 0), 14);
+  assert.equal(C.porArrastre(c, 16, 9999, 0), 20);
+  assert.equal(C.limpiar({ min: 0.1, max: 0.4, paso: 0.1 }, 0.29), 0.3);
+  assert.equal(C.angulo(0), -135); assert.equal(C.angulo(1), 135); assert.equal(C.parte(c, 15), 0.5);
+});
+test('tambor: arrastrar una fila pasa una opción y no se sale de la lista', () => {
+  const c = { opciones: [1, 2, 3].map(valor => ({ valor })) };
+  assert.equal(C.porTambor(c, 0, -C.FILA), 1); assert.equal(C.porTambor(c, 0, C.FILA), 0); assert.equal(C.porTambor(c, 1, -900), 2);
+});
+test('luz: distingue vidrio, metal y mate; el plato solo crece y la mesa solo baja', () => {
+  assert.equal(L.clase({ transparent: true, opacity: 0.2 }), 'vidrio'); assert.equal(L.clase({ shininess: 90 }), 'metal'); assert.equal(L.clase(), 'mate');
+  const a = L.asiento({ x0: -2, x1: 2, y0: -1, z0: -2, z1: 2 }), b = L.asiento({ x0: -1, x1: 1, y0: 0, z0: -1, z1: 1 }, a);
+  assert.equal(b.r, a.r); assert.equal(b.y, -1);
+});
+test('orden: tambores, lo que avanza solo y perillas', () => {
+  assert.deepEqual(M.orden([{ id: 'a' }, { id: 't', auto: {} }, { id: 'c', opciones: [] }]).map(c => c.id), ['c', 't', 'a']);
+});

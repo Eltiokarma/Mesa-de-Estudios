@@ -194,7 +194,7 @@
     },
   };
   // montar(el, { alTocar }) → { actualizar(datos, estado), acercar(f), inicio(), soltar(), enVivo } (nucleo/kit/vivo3d.js).
-  const montar = (el, op) => Kit.vivo3d.montar(el, SPEC, { alTocar: o => { if (op && op.alTocar && o && o.userData) op.alTocar(o.userData.t); } });
+  const montar = (el, op) => Kit.vivo3d.montar(el, SPEC, { estudio: op && op.estudio, alTocar: o => { if (op && op.alTocar && o && o.userData) op.alTocar(o.userData.t); } });
 
   return { id: 'quim-molecula-3d', dibujar, alt, montar, plano, girar, mejorVista, forma: SPEC.forma, spec: SPEC };
 });
