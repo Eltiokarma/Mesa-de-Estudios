@@ -783,14 +783,19 @@ const V = {
     return { correcta: m / d.za, errores: { 'RU-producto': d.zb, 'RU-vueltas-de-la-otra': m / d.zb, 'RU-dientes-que-pasan': m } };
   },
   // rv-01 y rv-02 (etapa 20, 23 dic): Rutas y visualización espacial, a la reserva. Sin el generador rm-rutas-ideas ni
-  // el de la unidad: rv-01 recorre cada lectura del rombo de letras, camino a camino; rv-02 prueba las 262 144 pilas de
+  // el de la unidad: rv-01 recorre cada lectura del cartel de letras, camino a camino; rv-02 prueba las 262 144 pilas de
   // 3 × 3 con torres de 0 a 3 y se queda con las que dan las dos vistas.
+  // rv-01 (segunda auditoría, 24 dic): los rombos de cinco y de siete filas eran la Predice de la idea 4 (RADAR, 6) y
+  // los ejemplos y el «Ahora tú» de la unidad (siempre 20). Ahora el cartel llega a su fila más ancha y se angosta sin
+  // cerrarse en una letra: `anchos` da las letras de cada renglón (cambian de a una) y la lectura acaba en cualquier
+  // letra del último.
   'rv-01': d => {
-    const anchos = Array.from({ length: d.k }, (_, r) => Math.min(r, d.k - 1 - r) + 1), x = (r, c) => 2 * c - (anchos[r] - 1);
+    const anchos = d.anchos, k = anchos.length, x = (r, c) => 2 * c - (anchos[r] - 1);
+    if (anchos[0] !== 1 || anchos.some((a, r) => r && Math.abs(a - anchos[r - 1]) !== 1)) throw new Error('rv-01: los renglones cambian de a una letra y arriba hay una sola');
     let n = 0;
-    const ir = (r, c) => { if (r === d.k - 1) { n++; return; } for (let e = 0; e < anchos[r + 1]; e++) if (Math.abs(x(r + 1, e) - x(r, c)) === 1) ir(r + 1, e); };
+    const ir = (r, c) => { if (r === k - 1) { n++; return; } for (let e = 0; e < anchos[r + 1]; e++) if (Math.abs(x(r + 1, e) - x(r, c)) === 1) ir(r + 1, e); };
     ir(0, 0);
-    return { correcta: n, errores: { 'RV-dos-por-fila': 2 ** (d.k - 1), 'RV-cuenta-letras': anchos.reduce((s, a) => s + a, 0), 'RV-letras-palabra': d.k } };
+    return { correcta: n, errores: { 'RV-dos-por-fila': 2 ** (k - 1), 'RV-cuenta-letras': anchos.reduce((s, a) => s + a, 0), 'RV-letras-palabra': k } };
   },
   'rv-02': d => {
     const sumas = [];

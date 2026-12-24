@@ -334,3 +334,61 @@ test('ronda 1: textos que el lector no pudo seguir', () => {
   assert.doesNotMatch(plano(idea('vistas').regla.texto), /puede estar o no/);
   assert.doesNotMatch(plano(idea('lectura-de-palabras').regla.texto), /cada letra de la primera fila/);
 });
+
+// ---------- Segunda auditoría (24 dic 2026) ----------
+test('auditoría 2: la regla de la idea 1 no manda escribir 1 en todo el borde (un cierre en el borde lo corta)', () => {
+  const t = idea('rutas-en-el-plano').regla.texto;
+  assert.doesNotMatch(t, /en las esquinas de los dos bordes/);
+  assert.match(t, /mientras nada la corte/);
+  // El ejemplo «Dos esquinas en obras» tiene un cierre en el borde de abajo: después de él, el borde vale 0.
+  const T = M.cuenta(3, 3, { cerradas: ['1,0', '2,2'] });
+  assert.equal(rutas([2, 0], { cerradas: ['1,0'] }).length, 0);
+  assert.equal(rutas([3, 3], { cerradas: ['1,0', '2,2'] }).length, 4);
+  assert.ok(T);
+});
+
+test('auditoría 2: el rombo de «Ahora tú» y de «Así se resuelve» no da siempre 20', () => {
+  const i = idea('lectura-de-palabras'), vistos = new Set(), resueltos = new Set();
+  for (let s = 1; s < 240; s += 3) {
+    const a = i.ahoraTu.generar(s), filas = new Set(a.dibujo.datos.nodos.map(v => v.y)).size, ok = +a.opciones.find(o => o.correcta).texto;
+    assert.equal(ok, lecturas(M.rombo(filas)), `semilla ${s}`);
+    assert.doesNotMatch(a.pregunta, /RADAR/);
+    vistos.add(ok);
+    resueltos.add(plano(i.resuelve.generar(s).respuesta));
+  }
+  assert.deepEqual([...vistos].sort((a, b) => a - b), [6, 20, 70]);
+  assert.ok(resueltos.size >= 3);
+});
+
+const datosAlt = (m, v) => { const d = m.dibujo(v).datos; return d.alt || 'de adelante al fondo: 1, 2, 3'; };
+test('auditoría 2: las mesas dicen la vista de lado en el orden de la teoría (de adelante al fondo)', () => {
+  for (const id of ['arma-la-pila', 'pila-que-gira']) {
+    const m = def.laboratorio.find(x => x.id === id), v = {};
+    for (const c of m.controles) v[c.id] = c.inicio !== undefined ? c.inicio : c.opciones[0].valor;
+    // La pila del inicio: fondo 2, 3, 1; lado 3, 2, 1 de atrás hacia adelante, o sea 1, 2, 3 desde adelante.
+    assert.match(datosAlt(m, v), /de adelante al fondo: 1, 2, 3/, id);
+    assert.match(m.lectura(v).join(' ').replace(/\u00a0/g, ' '), /frente 2 3 1 · lado desde adelante 1 2 3$/, id);
+  }
+  const Mt = [[0, 3, 1], [2, 0, 0], [1, 0, 2]], v = {};
+  Mt.forEach((f, r) => f.forEach((h, c) => { v[`h${r}${c}`] = h; }));
+  assert.match(def.laboratorio.find(x => x.id === 'arma-la-pila').lectura(v).join(' ').replace(/\u00a0/g, ' '), new RegExp(`lado desde adelante ${vistas(Mt)[1].join(' ')}$`));
+  assert.equal(M.vistaLado(Mt).join(' '), vistas(Mt)[1].join(' '));
+});
+
+test('auditoría 2: el trío sin alternativas no dice que hay uno solo; con alternativas, solo una vale', () => {
+  const e = idea('desarrollos').ejemplos.find(x => x.titulo === 'Tres caras a la vista'), txt = plano(e.solucion.map(s => [s.texto, s.ecuacion]));
+  assert.doesNotMatch(txt, /Solo un trío/);
+  assert.match(txt, /Hay 8 tríos/);
+  // Los 8: una letra de cada pareja de opuestas de la cruz.
+  const R = rodar([[1, 2], [0, 1], [1, 1], [2, 1], [3, 1], [1, 0]]), L = 'ABCDEF'.split('');
+  let n = 0;
+  for (let a = 0; a < 6; a++) for (let b = a + 1; b < 6; b++) for (let c = b + 1; c < 6; c++) if (![[a, b], [a, c], [b, c]].some(([p, q]) => R.op[L[p]] === L[q])) n++;
+  assert.equal(n, 8);
+  const f = idea('desarrollos').ejemplos.find(x => x.titulo === 'Tres letras juntas'), R2 = rodar([[0, 2], [1, 2], [1, 1], [2, 1], [2, 0], [3, 0]]);
+  assert.equal(f.alternativas.filter(al => { const ls = al.match(/[A-F]/g); return ls.every(p => ls.every(q => R2.op[p] !== q)); }).length, 1);
+});
+
+test('auditoría 2: la fuente de la historia es la que se leyó (Rouse Ball, en archive.org) y ningún reto de la pila dicta la regla', () => {
+  assert.match(def.historia.fuente.url, /^https:\/\/archive\.org\//);
+  for (const m of def.laboratorio) for (const r of m.invitaciones || []) assert.doesNotMatch(plano([r.bien, r.pista]), /menor de sus dos límites/, m.id);
+});

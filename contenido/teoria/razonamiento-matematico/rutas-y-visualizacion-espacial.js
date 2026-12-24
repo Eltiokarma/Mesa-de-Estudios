@@ -284,7 +284,7 @@
       ],
     },
     regla: {
-      texto: 'Cuando solo se avanza al este o al norte, escribe 1 en la salida y en las esquinas de los dos bordes. A cada otra esquina llegan las rutas de su izquierda más las de abajo. Una esquina cerrada vale 0, y por una cuadra cortada no llega nada. El número de la llegada es el total.',
+      texto: 'Cuando solo se avanza al este o al norte, escribe 1 en la salida. A cada esquina llegan las rutas de su izquierda más las de abajo; en un borde hay una sola vecina: vale 1 mientras nada la corte. Una esquina cerrada vale 0, y por una cuadra cortada no llega nada. La llegada da el total.',
       ecuacion: [O('rutas a una esquina'), ' = izquierda + abajo'],
       dibujo: plano(2, 2, { esquinas: numeros(cuenta(2, 2), 2, 2) }),
       condicion: 'solo se avanza hacia la llegada: si se puede volver atrás, las rutas no se cuentan con esta suma.',
@@ -643,7 +643,7 @@
         : [{ texto: `Cuento cada tramo empezando con 1 en ${pts.length === 1 ? 'P' : 'cada punto'}: ${tr.join(', ')}. Los tramos se multiplican.`, ecuacion: [`${tr.join(' · ')} = `, F(N)] }];
       CUENTAS.push({ idea: 2, titulo: o.titulo, m, n, pts, evita: !!o.evita, respuesta: N });
     }
-    const datos = o.datos || (o.red ? (o.red[0] === 'rombo' ? ['Una ruta va por un solo pueblo de en medio, o directo.'] : [D_MULT]) : o.evita ? [D_AVANZA, 'La esquina P está cerrada.'] : [D_AVANZA, o.pts.length > 1 ? 'Toda ruta pasa primero por P y después por Q.' : D_P]);
+    const datos = o.datos || (o.red ? (o.red[0] === 'rombo' ? [o.red[1][4] ? 'Una ruta va por un solo pueblo de en medio, o directo por el atajo.' : 'Una ruta va por un solo pueblo de en medio: por P o por Q.'] : [D_MULT]) : o.evita ? [D_AVANZA, 'La esquina P está cerrada.'] : [D_AVANZA, o.pts.length > 1 ? 'Toda ruta pasa primero por P y después por Q.' : D_P]);
     return armar({ nivel: o.nivel, titulo: o.titulo, enun: o.enun, datos, figura, resp: N, unidad: o.alts ? undefined : 'rutas', espera: o.espera, alts: o.alts, letra: o.letra, sol: sol.concat(o.mas || []) });
   }
   const EJEMPLOS_2 = [
@@ -998,12 +998,15 @@
   const PAL = {
     3: ['PAN', 'MAR', 'OCA', 'CUY', 'RIO', 'SAL'], 4: ['LAGO', 'PUMA', 'NIDO', 'LUNA', 'MAPA', 'ROCA'], 5: ['CUSCO', 'LLAMA', 'PISCO', 'CERRO', 'NIEVE', 'PLAZA'],
     6: ['PLANTA', 'CAMINO', 'ESCUDO', 'PUERTA', 'CEREAL', 'TIERRA'], 7: ['CAMINOS', 'PLANTAS', 'ESCUELA', 'PALOMAS', 'VENTANA', 'CABALLO', 'PESCADO', 'MANZANA', 'TORTUGA', 'CEBOLLA'],
+    9: ['ALTIPLANO', 'PRIMAVERA', 'CHOCOLATE', 'ESCALERAS', 'CARRETERA', 'MARIPOSAS'],
   };
   function caso4(r, tipo, quien) {
     for (let i = 0; i < 500; i++) {
       let c;
       if (tipo === 'triangulo') { const k = r.ent(3, 6), p = r.elegir(PAL[k]); c = { p, forma: 'triangulo', C: cartel(p, triangulo(k), { dx: k > 5 ? 1.7 : 2 }) }; c.N = c.C.N; }
-      if (tipo === 'rombo') { const k = 7, p = r.elegir(PAL[k]); c = { p, forma: 'rombo', C: cartel(p, rombo(k), { dy: k > 5 ? 1.2 : 1.4 }) }; c.N = c.C.N; }
+      // Segunda auditoría (24 dic): el rombo era siempre de siete filas y la respuesta, siempre 20. Ahora tiene cinco,
+      // siete o nueve filas (6, 20 o 70 lecturas); RADAR, la palabra de la Predice, sigue fuera.
+      if (tipo === 'rombo') { const k = r.elegir([5, 7, 9]), p = r.elegir(PAL[k]); c = { p, forma: 'rombo', C: cartel(p, rombo(k), { dy: k > 7 ? 0.9 : k > 5 ? 1.2 : 1.4 }) }; c.N = c.C.N; }
       if (tipo === 'final') {
         const k = r.ent(4, 6), p = r.elegir(PAL[k]), C = cartel(p, triangulo(k), { dx: k > 5 ? 1.7 : 2 }), j = r.ent(1, k - 2), v = C.ultima[j];
         c = { p, forma: 'triangulo', C, marca: v.id, j, N: C.L[v.id] };
@@ -1858,7 +1861,7 @@
         const letras = ok.match(/[A-F]/g).map(l => N.letras.indexOf(l));
         if (letras.some(a => letras.some(b => N.opuesta[a] === b))) throw new Error(`ejemplo «${o.titulo}»: el trío correcto tiene opuestas`);
         resp = ok; figura = figPlano(N);
-        sol = [{ texto: `Opuestas: ${lista([0, 1, 2, 3, 4, 5].filter(k => k < N.opuesta[k]).map(k => `${N.letras[k]} con ${N.letras[N.opuesta[k]]}`))}. Solo un trío no tiene opuestas.`, ecuacion: [F(resp)] }];
+        sol = [{ texto: `Opuestas: ${lista([0, 1, 2, 3, 4, 5].filter(k => k < N.opuesta[k]).map(k => `${N.letras[k]} con ${N.letras[N.opuesta[k]]}`))}. ${o.alts ? 'Solo un trío no tiene opuestas.' : 'Se ven juntas tres caras que no tengan opuestas entre ellas. Hay 8 tríos así, uno por esquina del cubo.'}`, ecuacion: o.alts ? [F(resp)] : ['por ejemplo, ', F(resp)] }];
       } else {
         resp = N.letras[N.opuesta[x]];
         figura = figPlano(N, { tono: k => (k === x ? 'o' : undefined) });
@@ -1893,7 +1896,7 @@
       mas: [{ texto: 'En el 1, los dos cuadros de abajo van del mismo lado de la fila y caen en la misma cara. El 3, un rectángulo de dos filas de tres, monta cuadros unos sobre otros y deja caras abiertas.' }],
       enun: 'Juana recortó tres cartones de seis cuadros. ¿Cuál de ellos se dobla en una caja cúbica cerrada?' }),
     ej6({ nivel: 2, titulo: 'Tres caras a la vista', pide: 'trio', cs: CRUZ, ok: 'A, B y C', espera: 'A, B y C',
-      enun: 'Se arma la caja con este cartón en cruz y se mira desde una esquina, de modo que se ven tres caras. ¿Qué tres letras pueden verse juntas?' }),
+      enun: 'Se arma la caja con este cartón en cruz y se mira desde una esquina, de modo que se ven tres caras. Da un trío de letras que puedan verse juntas.' }),
     ej6({ nivel: 2, titulo: 'La te, al revés', pide: 'opuesta', cs: [[3, 2], [0, 1], [1, 1], [2, 1], [3, 1], [3, 0]], x: 'A', espera: 'F',
       enun: 'Juana dobla este cartón y arma una caja cúbica. Si la A queda arriba, ¿qué letra queda abajo?' }),
     ej6({ nivel: 3, titulo: 'Opuesta en la escalera', pide: 'opuesta', cs: [[0, 2], [1, 2], [1, 1], [2, 1], [2, 0], [3, 0]], x: 'C', letra: 'D',
@@ -2024,7 +2027,7 @@
     consigna: 'Sube o baja cada casilla de la planta. Abajo y a la derecha salen solas las vistas de frente y de lado.',
     controles: CASILLAS.map(([i, c]) => ({ id: `h${i}${c}`, etiqueta: `${['Fondo', 'Medio', 'Adelante'][i]} ${c + 1}`, min: 0, max: 3, paso: 1, inicio: PILAS[0][i][c], decimales: 0, color: 'c-o' })),
     dibujo: val => ({ datos: datosPila(val), estado: {} }),
-    lectura: val => { const M = pilaDe(val), v = vistaDe(M); return [`${plural(suma(M), 'cubito', 'cubitos')} · frente ${v.fr.join(' ')} · lado ${v.la.join(' ')}`]; },
+    lectura: val => { const M = pilaDe(val), v = vistaDe(M); return [`${plural(suma(M), 'cubito', 'cubitos')} · frente\u00a0${v.fr.join('\u00a0')} · lado desde adelante\u00a0${v.la.slice().reverse().join('\u00a0')}`]; },
     // Cada casilla tiene su manija a la derecha del número: arriba es 3 cubitos; abajo, ninguno.
     arrastres: CASILLAS.map(([i, c]) => ({ id: `casilla-${i}-${c}`, etiqueta: `altura de ${['fondo', 'medio', 'adelante'][i]} ${c + 1}`, color: 'c-o',
       donde: val => { const g = TAB().geometria(datosPila(val)), p = g.centro(i, c); return { x: p.x + 15, y: p.y + 13 - 26 * val[`h${i}${c}`] / 3 }; },
@@ -2066,7 +2069,7 @@
     return {
       celdas: celdas.map(p => ({ p })), piso: [3, 3],
       sombras: val.som === 1 ? { frente: colum(v.fr), lado: colum(filas) } : undefined,
-      alt: `Pila de ${plural(celdas.length, 'cubito', 'cubitos')} sobre una base de 3 × 3. Vista de frente: ${v.fr.join(', ')}; vista de lado: ${v.la.join(', ')}.`,
+      alt: `Pila de ${plural(celdas.length, 'cubito', 'cubitos')} sobre una base de 3 × 3. Vista de frente: ${v.fr.join(', ')}; vista de lado, de adelante al fondo: ${v.la.slice().reverse().join(', ')}.`,
     };
   }
   const cubitosPila = val => MC.solido({ alturas: alturas3d(pila3d(val)) }).length;
@@ -2080,7 +2083,7 @@
       { id: 'som', etiqueta: 'Vistas en las paredes', opciones: [{ valor: 1, texto: 'A la vista' }, { valor: 0, texto: 'Ocultas' }] },
     ],
     dibujo: val => ({ datos: datosPila3d(val), estado: {} }),
-    lectura: val => { const v = vistaDe(pila3d(val)); return [`${plural(cubitosPila(val), 'cubito', 'cubitos')} · frente ${v.fr.join(' ')} · lado ${v.la.join(' ')}`]; },
+    lectura: val => { const v = vistaDe(pila3d(val)); return [`${plural(cubitosPila(val), 'cubito', 'cubitos')} · frente\u00a0${v.fr.join('\u00a0')} · lado desde adelante\u00a0${v.la.slice().reverse().join('\u00a0')}`]; },
     // Retos: los cubitos los cuenta el mismo motor que los dibuja; las vistas, vistaDe.
     invitaciones: [
       { texto: 'Busca la pila con menos cubitos que deja estas mismas vistas.',
@@ -2089,7 +2092,7 @@
         pista: 'Mira el número de cubitos de cada pila en la lectura.' },
       { texto: 'Ahora la pila con más cubitos y las mismas vistas.',
         logrado: val => cubitosPila(val) === MAS,
-        bien: `Cada casilla sube hasta el menor de sus dos límites: ${MAS} cubitos.`,
+        bien: `Son ${MAS} cubitos: no cabe ni uno más sin que cambie alguna vista.`,
         pista: 'Busca la pila sin huecos escondidos detrás de las torres.' },
       { texto: 'Elige una pila con una casilla vacía en el piso.',
         logrado: val => pila3d(val).flat().includes(0),
@@ -2433,7 +2436,7 @@
     historia: {
       texto: 'En 1857, William Hamilton presentó el juego icosiano: recorrer las aristas de un dodecaedro visitando cada vértice una vez y volver al inicio: un ciclo hamiltoniano. Es otra pregunta que la de Euler, que pide pasar una vez por cada arista. Leer qué prohíbe repetir una consigna cambia el problema.',
       pregunta: '¿Qué no se puede repetir: puntos o caminos?',
-      fuente: { titulo: 'Hamilton, The Icosian Calculus · Trinity College Dublin', url: 'https://www.maths.tcd.ie/pub/HistMath/People/Hamilton/Icosian/' },
+      fuente: { titulo: 'W. W. Rouse Ball, Mathematical Recreations and Essays (1917), p. 189-190 · Internet Archive', url: 'https://archive.org/details/mathematicalrecr00ballrich' },
     },
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea).
     laboratorioIdeas: {
