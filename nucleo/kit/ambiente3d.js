@@ -135,7 +135,9 @@
   }
 
   const ahora = () => (typeof performance !== 'undefined' ? performance : Date).now();
-  const reducido = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // En la sala manda lo que se eligió en Perfil → Movimiento (html[data-quieto]); fuera de ella, lo que pide el equipo.
+  const reducido = () => { const d = typeof document !== 'undefined' && document.documentElement && document.documentElement.dataset; return d && d.interfaz === 'sala' ? !!d.quieto : pideCalma(); };
+  const pideCalma = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const raf = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : null;
 
   // Interpola { clave: número } de `de` a `a` en ms con una curva; alPaso(valores) en cada cuadro. Sin cuadros (Node)

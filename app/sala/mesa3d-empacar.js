@@ -23,7 +23,7 @@ const arranque = `(function(){
   var m=window.MESA=Mesa3D.montar(document.getElementById('mesa'),{mesas:pri.concat(res),cual:0,guardado:G,medidor:true});
 })();`;
 const html = `<!DOCTYPE html>
-<html lang="es" data-theme="dark"><head><meta charset="utf-8"><title>Mesa nueva 3D: Física, Química y Geometría</title><meta name="claude:search" content="Mesa de Estudios: prueba de la mesa nueva en 3D con el cubo en el tanque, el cilindro de gas y el torno"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14110f">
+<html lang="es" data-theme="dark" data-interfaz="sala"><head><meta charset="utf-8"><title>Mesa nueva 3D: Física, Química y Geometría</title><meta name="claude:search" content="Mesa de Estudios: prueba de la mesa nueva en 3D con el cubo en el tanque, el cilindro de gas y el torno"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14110f">
 <style>${css}</style></head><body><div id="mesa"></div>
 ${archivos.map(f => `<script>${leer(f).replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--')}</script>`).join('\n')}
 <script>${arranque}</script></body></html>`;
