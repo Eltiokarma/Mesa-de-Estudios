@@ -16,7 +16,7 @@
     .then(d => Object.assign(textos, d)).catch(e => { delete paquetes[p]; throw e; }));
   const pedir = window.fetch.bind(window);
   const elegir = k => { const l = (IX.donde[k] || []).map(i => IX.paquetes[i]); if (!l.length) return null;
-    return l.find(p => paquetes[p]) || l.find(p => location.hash.includes(p)) || l[0]; };
+    return l.find(p => paquetes[p]) || l.find(p => p === IX.unidad[(/unidad\/([^/]+)/.exec(location.hash) || [])[1]]) || l[0]; };
   // VISTA_SUELTO: para mirar una rama sin empaquetarla, cada archivo se pide suelto a VISTA_RAIZ.
   const texto = async k => { if (k in textos) return textos[k];
     if (window.VISTA_SUELTO) { const r = await pedir(real(k)); if (!r.ok) throw new Error(k); return (textos[k] = await r.text()); } const p = elegir(k); if (!p) throw new Error('No está en la vista: ' + k); await paquete(p); return textos[k]; };

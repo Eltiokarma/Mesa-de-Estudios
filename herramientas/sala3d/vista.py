@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Arma la vista privada de la app en una carpeta (para una página privada, sin servidor): vista.py <salida>.
-Un paquete JSON con la base, uno por unidad (teoría, piezas, apertura, camino y práctica), y las imágenes sueltas."""
+Un paquete JSON con la base, uno por cada cuatro temas (teoría, piezas, apertura, camino y práctica), y las imágenes sueltas."""
 import json, os, re, shutil, sys, glob
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); os.chdir(RAIZ)
 sal = sys.argv[1]; os.makedirs(sal, exist_ok=True)
@@ -9,11 +9,14 @@ os.makedirs(f'{sal}/paquetes')
 cat = json.load(open('app/datos/catalogo.json'))
 pistas = lambda o: {x[1:] for x in re.findall(r'"(/(?:app|nucleo|contenido|plantillas)/[^"]+)"', json.dumps(o, ensure_ascii=False)) if not x.endswith('.html') and os.path.isfile(x[1:])}
 base = {f for p in ('app/*.js', 'app/*.css', 'app/dibujos/*.js', 'app/sala/*.js', 'app/sala/*.css', 'app/datos/*.json', 'app/datos/glosario/*.json', 'app/mascotas/*.json', 'app/mascotas/*/*.json', 'app/mascotas/*/*.svg', 'nucleo/*.js', 'nucleo/*.css', 'nucleo/kit/*.js', 'nucleo/kit/*.css') for f in glob.glob(p)}
-base = {f for f in base if not re.search(r'\.test\.js$|sw\.js$|config\.js$|-reglas\.js$|empacar\.js$|app/datos/pruebas\.json', f)}
+base = {f for f in base if not re.search(r'\.test\.js$|sw\.js$|config\.js$|-reglas\.js$|empacar\.js$|muestra|app/datos/pruebas\.json', f)}
 paq = {'base': base, 'tres': {'app/vendor/three/three-mesa.min.js'}, 'pruebas': {'app/datos/pruebas.json'}, 'verbal': set(glob.glob('contenido/razonamiento-verbal/**/*.json', recursive=True))}
+de = {}
 for c in cat['cursos']:
-    for u in c['unidades']:
-        paq[u['id']] = (pistas(u) | {f for p in u['plantillas'] for f in pistas(cat['plantillas'].get(p, {}))}) - base - paq['verbal']
+    for k, u in enumerate(c['unidades']):
+        # De a cuatro temas por paquete: comparten piezas y la página queda con pocos archivos.
+        n = f"{c['id']}-{k // 4 + 1}"; de[u['id']] = n; paq.setdefault(n, set())
+        paq[n] |= (pistas(u) | {f for p in u['plantillas'] for f in pistas(cat['plantillas'].get(p, {}))}) - base - paq['verbal']
 usados = set().union(*paq.values())
 paq['piezas'] = {f for f in glob.glob('nucleo/kit/**/*.js', recursive=True) if not f.endswith('.test.js')} - usados
 donde, nombres = {}, list(paq)
@@ -26,7 +29,7 @@ for f in glob.glob('app/sala/**/*.webp', recursive=True) + glob.glob('app/sala/f
 html = open('app/index.html', encoding='utf8').read()
 arr = ['/app/' + s if s[0] != '/' else s for s in re.findall(r'<script src="([^"]+)" defer', html) if s != 'config.js']
 cuerpo = re.search(r'<body>(.*)</body>', html, re.S).group(1).replace('src="iconos/', 'src="app/iconos/').replace('<div id="app" aria-live="polite"></div>', '<div id="app" aria-live="polite"><p class="vista-carga">Abriendo la sala…</p></div>')
-json.dump(donde and {'paquetes': nombres, 'donde': donde, 'arranque': arr}, open(f'{sal}/indice.json', 'w'), separators=(',', ':'))
+json.dump(donde and {'paquetes': nombres, 'donde': donde, 'arranque': arr, 'unidad': de}, open(f'{sal}/indice.json', 'w'), separators=(',', ':'))
 open(f'{sal}/indice.js', 'w').write('window.VISTA_INDICE=' + open(f'{sal}/indice.json').read()); os.remove(f'{sal}/indice.json')
 shutil.copy('herramientas/sala3d/vista.js', f'{sal}/vista.js')
 css = open('app/estilos.css', encoding='utf8').read() + open('nucleo/mascota.css', encoding='utf8').read()
