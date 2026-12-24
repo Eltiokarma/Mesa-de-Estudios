@@ -243,3 +243,20 @@ html[data-interfaz="sala"][data-theme="dark"] .tinte{background:var(--s-panel);c
 html[data-interfaz="sala"] .ej-ic{color:var(--luz)}
 html[data-interfaz="sala"] body:is([data-ruta="perfil"],[data-ruta="progreso"]) #app>h1:first-child,html[data-interfaz="sala"] .unidad-hero h1{display:none}
 html[data-interfaz="sala"] .intro-s .apertura{margin:0;border:1px solid var(--s-filo);box-shadow:none;background:var(--s-panel)}
+
+/* ---------- Celular echado: poco alto. El panel se pone de costado y los mandos comparten una fila con las secciones. ---------- */
+@media (max-height:520px) and (min-width:560px){
+  .arco{--pw:min(52vw,420px);--ph:min(50dvh,220px)}
+  .arco-panel.s-panel{flex-direction:row;align-items:center}.arco-panel .fig{flex:0 0 46%;align-self:stretch}.arco-panel .pie{flex:1;min-width:0;padding:12px 16px 12px 8px}
+  .arco-panel .t{font-size:18px}.arco-panel .s-btn{min-height:44px;padding:0 12px}
+  .arco-panel.con-objeto .obj{width:auto;height:112%;bottom:-4px}.arco-panel.con-objeto .aro{display:none}
+  .sala-cab{min-height:52px;padding-top:calc(4px + env(safe-area-inset-top))}.sala-cab h1{font-size:20px}
+  .ramas-s{top:0}
+  .consola{grid-template-columns:auto minmax(0,1fr);align-items:center;padding:4px 16px calc(8px + env(safe-area-inset-bottom))}
+  .consola .mando{width:auto}.consola .mando .lugar{min-width:112px}.consola .pendientes{display:none}
+  .consola .barra-s{justify-self:end;width:min(100%,400px)}.consola:not(:has(.mando)) .barra-s{grid-column:1/-1;justify-self:center}
+  .consola .barra-s a,.consola .barra-s button{min-height:44px;font-size:12px}
+  .mesa-u{grid-template-columns:minmax(0,1fr) minmax(300px,46%);align-items:start}
+  .mesa-u .mesa-escena{grid-column:1;grid-row:1/span 2;min-height:0;height:calc(100dvh - 132px);position:sticky;top:0;padding-bottom:28px}
+  .mesa-u .mesa-lado,.mesa-u .mesa-mando{grid-column:2;grid-row:auto}.mesa-u .tema-3d{width:min(200px,42dvh)}
+}
