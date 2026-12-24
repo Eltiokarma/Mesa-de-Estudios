@@ -264,4 +264,3 @@ html[data-interfaz="sala"] .intro-s .apertura{margin:0;border:1px solid var(--s-
 /* ---------- Llegar: la puerta que se cruza ---------- */
 .sala-puerta{position:fixed;inset:0;z-index:6;pointer-events:none;background:center/cover no-repeat;transform-origin:50% 52%;will-change:transform,opacity}
 .sala-puerta.espera{background-color:#17120f}
-.arco-panel.leccion .lam-s{transform:scale(1.04)}
