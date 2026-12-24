@@ -168,3 +168,33 @@ test('papel: 8 problemas de las seis ideas, cada uno con sus datos', () => {
   const ideas = new Set(papel.problemas.map((q, k) => gen.generar(`papel-${k + 1}`)._datos.idea));
   assert.equal(ideas.size, 6);
 });
+
+// Segunda auditoría (24 dic 2026): «Una curva cumple…» era falso en uno de cada cuatro indicadores (una forma negativa
+// con el número suelto negativo no tiene puntos, y con I = 0 quedan dos rectas o nada).
+test('indicador: la curva del enunciado existe y no es degenerada', () => {
+  let vistos = 0;
+  for (let s = 0; s < 1500; s++) {
+    const p = gen.generar(s, { idea: 'rotacion-ecuacion-general' }); if (p._datos.tipo !== 'indicador') continue;
+    const { A, B, C } = p._datos, G = -num((plano(p.enunciado).match(/([\d,]+) = 0/) || [])[1]);
+    assert.ok(G < 0, `semilla ${s}: número suelto`);
+    // Barrido propio por direcciones: sobre el rayo de ángulo t, la expresión vale q(t)·r² + G; hay un punto de la curva
+    // en ese rayo si q(t) y G tienen signos opuestos. Y no es un par de rectas (I ≠ 0 con G ≠ 0).
+    let hay = false;
+    for (let k = 0; k < 3600 && !hay; k++) { const t = Math.PI * k / 3600, x = Math.cos(t), y = Math.sin(t); if ((A * x * x + B * x * y + C * y * y) * G < 0) hay = true; }
+    assert.ok(hay, `semilla ${s}: ${plano(p.enunciado)} no tiene puntos`);
+    assert.notEqual(B * B - 4 * A * C, 0, `semilla ${s}: degenerada`);
+    vistos++;
+  }
+  assert.ok(vistos > 300);
+});
+
+test('cortes: la solución dice cuántas soluciones hay, con buena concordancia', () => {
+  const frases = new Set();
+  for (let s = 0; s < 600; s++) {
+    const p = gen.generar(s, { idea: 'recta-tangente' }); if (p._datos.tipo !== 'cortes') continue;
+    const t = p.solucion.map(plano).join(' '); frases.add(t.replace(/^.*\. Esa/, 'Esa'));
+    assert.doesNotMatch(t, /uno punto|ninguno puntos/);
+    assert.match(plano(p.enunciado), /^El borde de una rueda cumple /);
+  }
+  assert.deepEqual([...frases].sort(), ['Esa ecuación no tiene solución: la respuesta es ninguno.', 'Esa ecuación tiene dos soluciones: la respuesta es dos.', 'Esa ecuación tiene una sola solución: la respuesta es uno.']);
+});

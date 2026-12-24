@@ -14,6 +14,9 @@
  * contacto y Δ; carmín (h) la distancia c del centro al foco y el ángulo θ del giro, que no salen juntos; b, e y las
  * curvas van en tinta. Verde no se usa en las ideas (va junto al naranja). Las mesas del laboratorio usan la misma
  * tabla (24 dic 2026, decisión de Karma): solo cambiaron sus colores; ids, controles, retos y lecturas siguen igual.
+ * Segunda auditoría (24 dic): en las mesas 2D las curvas pasan a tinta (iban en carmín, el color de c), la recta que se
+ * mueve en «Recta contra parábola» va en carmín como la regla de la idea 5 y su corte se llama n (el id del control
+ * sigue siendo k).
  *
  * Errores: los códigos de la investigación (D-*, S-*, H-*); los que llevan H son hipótesis de distractor, sin medir.
  * Toda cónica que sale de un generador existe: a > c en la elipse, b real en la hipérbola, radio positivo, el foco del
@@ -44,7 +47,7 @@
   const curva = (fn, t0, t1, n = 120) => Array.from({ length: n + 1 }, (_, i) => fn(t0 + (t1 - t0) * i / n));
   const par = (x, y) => `(${f(x)}; ${f(y)})`;
   const angExc = (u, v) => { const g = gr(Math.atan2(v, u)); return g < 0 ? g + 360 : g; };
-  const PX = { puntos: curva(x => [x, x * x / 4], -4, 5.6), color: 'h' };
+  const PX = { puntos: curva(x => [x, x * x / 4], -4, 5.6), color: 'tinta' };
   const PZ = 'trig-conica';
 
   // ---------- Colores: un color fijo por magnitud ----------
@@ -763,7 +766,7 @@
     const [cc, a, bb] = r.uno(TERNAS_H), vert = r.uno([false, true]), F = vert ? `(0; ${f(cc)}) y (0; ${f(-cc)})` : `(${f(cc)}; 0) y (${f(-cc)}; 0)`;
     const ec = ecHip(a * a, bb * bb, vert);
     const ctx = ['Dos antenas de radio están en', 'Dos micrófonos están en', 'Dos faros están en', 'Dos sensores están en', 'Dos boyas están en'][r.variante];
-    return { pregunta: `${ctx} ${F}. Los puntos cuyas distancias a ellos se diferencian en ${f(2 * a)} forman una hipérbola. ¿Cuál es su ecuación?`, datos: [DAT.dif, DAT.cab],
+    return { pregunta: `${ctx} ${F}. Los puntos cuyas distancias a esos dos puntos se diferencian en ${f(2 * a)} forman una hipérbola. ¿Cuál es su ecuación?`, datos: [DAT.dif, DAT.cab],
       ops: opciones(ec,
         mal('elipse', vert ? `x²/${f(bb * bb)} + y²/${f(a * a)} = 1` : `x²/${f(a * a)} + y²/${f(bb * bb)} = 1`, 'H-CLASE', `hallar a² = ${f(a * a)} y b² = ${f(bb * bb)}`, 'una diferencia de distancias da una resta entre los cuadrados, no una suma'),
         mal('cambia', ecHip(bb * bb, a * a, vert), 'D-EJE', `hallar b² = ${f(bb * bb)}`, `a² va con la letra del eje de los focos, y a = ${f(a)} es la mitad de ${f(2 * a)}`),
@@ -938,7 +941,7 @@
       curvas: [circ(0, 0, R5, { rotulo: 'x² + y² = 25', en: [-7.4, 6.6] })],
       segmentos: [recta(M5, v.n, VJ5, { color: toca ? 'f' : 'h', rotulo: 'y = (3/4)x + n' })],
       puntos: P.map(([x, y], i) => ({ x, y, color: toca ? 'f' : 'h', rotulo: P.length === 1 ? 'T' : `P${i ? '₂' : '₁'}`, lado: P.length === 1 && v.n > 0 ? 'se' : 'no' })),
-      alt: `El aro x² + y² = 25 y la regla y = (3/4)x + ${f(v.n)}: ${P.length === 0 ? 'no se tocan' : P.length === 1 ? 'se tocan en un solo punto' : 'se cortan en dos puntos'}`,
+      alt: `El aro x² + y² = 25 y la regla y = (3/4)x ${v.n < 0 ? '−' : '+'} ${f(Math.abs(v.n))}: ${P.length === 0 ? 'no se tocan' : P.length === 1 ? 'se tocan en un solo punto' : 'se cortan en dos puntos'}`,
     };
   }
   const mx = m => (m === 1 ? 'x' : m === -1 ? '−x' : `${f(m)}x`);
@@ -1287,11 +1290,11 @@
     const pv = val.p, dF = distF(val), dD = distD(val), ok = Math.abs(dF - dD) < 1e-9, X = 2 * Math.sqrt(pv * 5.2);
     return {
       ventana: VL1, numeros: 1,
-      curvas: [{ puntos: curva(x => [x, x * x / (4 * pv)], -Math.min(4, X), Math.min(4, X)), color: 'h', discontinua: true }],
+      curvas: [{ puntos: curva(x => [x, x * x / (4 * pv)], -Math.min(4, X), Math.min(4, X)), color: 'tinta', discontinua: true }],
       rectas: [{ y: -pv, color: 'tinta' }],
       segmentos: [{ de: [val.x, val.y], a: [0, pv], color: 'i' }, { de: [val.x, val.y], a: [val.x, -pv], color: 'o' }],
       // El nombre del foco se aparta de su manija.
-      puntos: [{ x: 0, y: pv }, { x: val.x, y: val.y, color: ok ? 'h' : undefined, rotulo: 'P', lado: val.x >= 0 ? 'e' : 'o' }],
+      puntos: [{ x: 0, y: pv }, { x: val.x, y: val.y, color: ok ? 'f' : undefined, rotulo: 'P', lado: val.x >= 0 ? 'e' : 'o' }],
       rotulos: [{ x: -0.35, y: pv + 0.3, texto: 'F', ancla: 'end' }],
       alt: `Foco F(0; ${f(pv)}), directriz y = ${f(-pv)} y P${par(val.x, val.y)}: PF = ${f(dF)}, PD = ${f(dD)}`,
     };
@@ -1306,14 +1309,14 @@
     const F = [{ x: -val.c, y: 0, rotulo: 'F₁', lado: 's' }, { x: val.c, y: 0, rotulo: 'F₂', lado: 's' }];
     return {
       ventana: VL2, numeros: 1,
-      curvas: corta ? [] : [{ puntos: curva(t => [val.a * Math.cos(t), bv * Math.sin(t)], 0, 2 * Math.PI), color: 'h' }],
+      curvas: corta ? [] : [{ puntos: curva(t => [val.a * Math.cos(t), bv * Math.sin(t)], 0, 2 * Math.PI), color: 'tinta' }],
       segmentos: corta ? [{ de: [-val.c, 0], a: P, color: 'i' }] : [{ de: P, a: [-val.c, 0], color: 'i' }, { de: P, a: [val.c, 0], color: 'o' }],
       puntos: F.concat([{ x: P[0], y: P[1], rotulo: 'P', lado: P[1] >= 0 ? 'n' : 's' }]),
       alt: corta ? `Cuerda de ${f(2 * val.a)} y focos a ${f(2 * val.c)}: la cuerda no alcanza, no hay curva`
         : `Elipse de cuerda 2a = ${f(2 * val.a)} y focos en más y menos ${f(val.c)}; semieje menor ${f(bv)}`,
     };
   }
-  // Mesa 3: la recta y = mx + k contra la parábola x² = 4y, con pasos finos para atrapar la tangente (k = −m²).
+  // Mesa 3: la recta y = mx + n (el control conserva su id de antes, k) contra la parábola x² = 4y, con pasos finos para atrapar la tangente (k = −m²).
   const VL3 = { x: [-4, 6], y: [-4.4, 7.6] };
   // Discriminante de x² = 4(mx + k), es decir x² − 4mx − 4k = 0 (figura, lectura y retos).
   const deltaRP = val => 16 * val.m * val.m + 16 * val.k;
@@ -1333,9 +1336,9 @@
     }
     return {
       ventana: VL3, numeros: 1,
-      curvas: [Object.assign({ rotulo: 'x² = 4y', en: [-3.5, 3.06], lado: 'o' }, PX)],
-      segmentos: [{ de: [x0, val.m * x0 + val.k], a: [x1, val.m * x1 + val.k], color: 'o' }],
-      puntos: xs.map(x => ({ x, y: x * x / 4, color: 'i' })),
+      curvas: [Object.assign({ rotulo: 'x² = 4y', en: [-3.9, 6.9], lado: 'e' }, PX)],
+      segmentos: [{ de: [x0, val.m * x0 + val.k], a: [x1, val.m * x1 + val.k], color: 'h' }],
+      puntos: xs.map(x => ({ x, y: x * x / 4, color: xs.length === 1 ? 'f' : 'h' })),
       alt: `Parábola x² = 4y y recta de pendiente ${f(val.m)} y corte ${f(val.k)}: ${xs.length === 0 ? 'no se cortan' : xs.length === 1 ? 'se tocan en un punto' : 'se cortan en dos puntos'}`,
     };
   }
@@ -1518,10 +1521,10 @@
         dibujo: val => ({ datos: focoLibre(val), estado: {} }),
         lectura: val => {
           const dF = distF(val), dD = distD(val);
-          return [p, ` = ${f(val.p)}`, SEP, PF, ` ≈ ${f(dF)}`, SEP, PD, ` = ${f(dD)}`, SEP, Math.abs(dF - dD) < 1e-9 ? 'cumple' : 'no cumple'];
+          return [p, ` = ${f(val.p)}`, SEP, PF, ` ${Math.abs(dF - Math.round(dF * 100) / 100) < 1e-9 ? '=' : '≈'} ${f(dF)}`, SEP, PD, ` = ${f(dD)}`, SEP, Math.abs(dF - dD) < 1e-9 ? 'cumple' : 'no cumple'];
         },
         arrastres: [
-          { id: 'punto-p', etiqueta: 'punto P', color: 'c-h',
+          { id: 'punto-p', etiqueta: 'punto P',
             donde: val => TP().enPx(focoLibre(val), val.x, val.y),
             mover: (pt, val) => TP().delPx(focoLibre(val), pt) },
           { id: 'foco', etiqueta: 'foco F: cambia p', color: 'c-f',
@@ -1561,7 +1564,7 @@
         },
         // P recorre la curva (en el segmento, conserva su mitad, arriba o abajo); si la cuerda no alcanza, su punta estira a.
         arrastres: [
-          { id: 'lapiz-p', etiqueta: 'lápiz P: recorre la curva o estira la cuerda', color: 'c-h',
+          { id: 'lapiz-p', etiqueta: 'lápiz P: recorre la curva o estira la cuerda',
             donde: val => { const P = puntaCuerda(val); return TP().enPx(cuerdaLibre(val), P[0], P[1]); },
             mover: (pt, val) => {
               const q = TP().delPx(cuerdaLibre(val), pt);
@@ -1597,19 +1600,19 @@
         id: 'recta-y-parabola', titulo: 'Recta contra parábola', pieza: 'trig-plano',
         consigna: 'Mueve la recta por su corte con el eje y; inclínala con su otro punto. Busca la posición exacta en que toca una sola vez.',
         controles: [
-          { id: 'm', etiqueta: 'm', color: 'c-o', min: -1, max: 1.5, paso: 0.25, inicio: 0.5, decimales: 2 },
-          { id: 'k', etiqueta: 'k', color: 'c-o', min: -2.5, max: 2, paso: 0.0625, inicio: 0.5, decimales: 4 },
+          { id: 'm', etiqueta: 'm', color: 'c-h', min: -1, max: 1.5, paso: 0.25, inicio: 0.5, decimales: 2 },
+          { id: 'k', etiqueta: 'n', color: 'c-h', min: -2.5, max: 2, paso: 0.0625, inicio: 0.5, decimales: 4 },
         ],
         dibujo: val => ({ datos: rectaLibre(val), estado: {} }),
         lectura: val => {
           const D = deltaRP(val);
-          return [DELTA, ` = ${f(D, 3)}`, SEP, D > 1e-9 ? 'dos cortes' : D < -1e-9 ? 'ningún corte' : `tangente: k = −m² = ${f(val.k, 4)}`];
+          return [DELTA, ` = ${f(D, 3)}`, SEP, D > 1e-9 ? 'dos cortes' : D < -1e-9 ? 'ningún corte' : `tangente: n = −m² = ${f(val.k, 4)}`];
         },
         arrastres: [
-          { id: 'corte-k', etiqueta: 'corte con el eje y: cambia k', color: 'c-o',
+          { id: 'corte-k', etiqueta: 'corte con el eje y: cambia n', color: 'c-h',
             donde: val => TP().enPx(rectaLibre(val), 0, val.k),
             mover: (pt, val) => { const q = TP().delPx(rectaLibre(val), pt); return { k: q.y - val.m * q.x }; } },
-          { id: 'inclinacion', etiqueta: 'otro punto de la recta: cambia m', color: 'c-o',
+          { id: 'inclinacion', etiqueta: 'otro punto de la recta: cambia m', color: 'c-h',
             donde: val => TP().enPx(rectaLibre(val), 1.5, 1.5 * val.m + val.k),
             mover: (pt, val) => { const q = TP().delPx(rectaLibre(val), pt); return { m: (q.y - val.k) / Math.max(0.5, q.x) }; } },
         ],
@@ -1623,9 +1626,9 @@
           { texto: 'Con la recta horizontal, haz que toque la parábola solo en su vértice.',
             logrado: val => val.m === 0 && Math.abs(deltaRP(val)) < 1e-9,
             bien: 'y = 0 se apoya en x² = 4y justo en (0; 0).' },
-          { texto: 'Con m = 1, busca el menor k que todavía toque la parábola.',
+          { texto: 'Con m = 1, busca el menor n que todavía toque la parábola.',
             logrado: val => val.m === 1 && deltaRP(val) > -1e-9 && deltaRP({ m: 1, k: val.k - 0.0625 }) < -1e-9,
-            bien: 'Justo en k = −m² la recta toca: más abajo, ya no hay corte.' },
+            bien: 'Justo en n = −m² la recta toca: más abajo, ya no hay corte.' },
           { texto: 'Guarda dos rectas paralelas: una que corte dos veces y otra que no corte.',
             logrado: (val, guardados) => guardados.some(g => guardados.some(q => g.m === q.m && deltaRP(g) > 1e-9 && deltaRP(q) < -1e-9)),
             bien: 'Misma inclinación: subir o bajar la recta cambia el signo de Δ.' },
