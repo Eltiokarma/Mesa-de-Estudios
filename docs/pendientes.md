@@ -44,6 +44,8 @@ Gerson dio el visto bueno a integrar la segunda etapa de la pantalla. «Juega» 
 
 - **Hecho:** siete de las ocho propuestas de `docs/pantallas.md` (Gerson: «Todas menos la 2»), con medidas de antes y después ahí mismo. Auditoría: `rutinas/auditoria/pantallas-24-dic.md`.
 - **Para quien escribe ejemplos:** la solución va plegada, así que el dibujo no puede traer escrita la respuesta; lo que se pide lleva «?».
+- **Pruebas:** suite completa 19 682 pasan, 0 fallan; barridos en 1366×768 y 360×780 sin diferencias con la v349.
+- **Detalles que ya estaban y siguen:** la lista de mesas del laboratorio no se cierra al salir con Tab; una unidad sin ejemplos se queda en «Abriendo la teoría…» si se entra a mano a `/teoria/ejemplos`.
 - **Sin comprobar:** teléfono físico, impresora real y alumnos.
 
 ## Al 23 dic, noche: coordenadas polares y complejos con `calidad: 2` (v349), en `main`
