@@ -1433,7 +1433,7 @@
       { texto: 'Pasa la hebra de abajo a ARN y busca qué base cambió.',
         logrado: val => val.abajo === 'arn',
         bien: 'Frente a cada A, el ARN pone U. Frente a T sigue poniendo A.' },
-      { texto: 'Arma el tramo de 6 pares con más puentes que se puede aquí.',
+      { texto: 'Arma un tramo de 6 pares con la mayor cantidad de puentes que permite la mesa.',
         logrado: val => val.at === 1 && val.gc === 5,
         bien: 'Cinco pares G–C y uno A–T: 3 · 5 + 2 = 17 puentes.',
         pista: 'Los pares con G o C llevan un puente más. ¿Cuántos caben en 6 pares?' },
