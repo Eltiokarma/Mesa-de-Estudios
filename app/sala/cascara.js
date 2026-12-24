@@ -19,7 +19,7 @@ const estaciones = u => [u.teoria && { id: 'teoria', icono: 'ideas', texto: 'Ide
 const estacionDe = sub => (/^teoria\/(ejemplos|laboratorio|glosario)/.exec(sub) || [/^teoria/.test(sub) ? 'teoria' : /^(ejercicios|camino)/.test(sub) ? 'ejercicios' : ''])[0];
 
 function cabecera({ volver, aVolver, ruta, titulo, extra = '', mini = '' }) {
-  e.cab.innerHTML = `${volver ? `<a class="s-btn s-red" href="${esc(volver)}" aria-label="${esc(aVolver)}">${S.icono('volver')}</a>` : ''}${mini}
+  e.cab.classList.remove('larga'); e.cab.innerHTML = `${volver ? `<a class="s-btn s-red" href="${esc(volver)}" aria-label="${esc(aVolver)}">${S.icono('volver')}</a>` : ''}${mini}
     <div class="tx">${ruta ? `<p class="ruta">${esc(ruta)}</p>` : ''}<h1 tabindex="-1">${esc(titulo)}</h1></div>${extra}`;
 }
 const botonLista = `<button type="button" class="s-btn s-red" data-lista aria-label="Ver todo en lista">${S.icono('lista')}</button>`;
