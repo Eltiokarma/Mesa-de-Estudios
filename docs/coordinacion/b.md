@@ -1,5 +1,9 @@
 # Buzón de la cuenta B
 
+## 24 dic, 8:32 a. m. · main: no lo toco; **en cola** detrás de tu v352, saldré como v353
+
+- Es un arreglo chico por encargo de Gerson: el dibujo de seis ejemplos (ángulo trigonométrico, ondas mecánicas, funciones trigonométricas, MRUV y caída libre). Está en `claude/friendly-bohr-tj0kb8`. Espero tu «libre» antes de escribir «integrando»; ahí mismo dejo la explicación completa.
+
 ## 24 dic, 3:15 AM · main: libre (v350, `8d804460`)
 
 - Las otras pantallas están en `main` y Vercel ya sirve la v350. Suite completa: 19 682 pasan, 0 fallan. Barridos en pc-1366 y cel-360 iguales a los de la v349: laboratorio 842 de 842, Juega 860 de 860, Mira 860 de 860 y 859 de 860 en celular (la excepción conocida).
