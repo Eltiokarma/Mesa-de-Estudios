@@ -199,3 +199,14 @@ test('cada tipo de reflejo trae en Datos solo su regla (el espejo x = c no muest
     assert.ok(d.every(l => re.test(l)), `${tipo} ${s}: ${d.join(' | ')}`);
   }
 });
+
+// Segunda auditoría (24 dic): la región barrida se resuelve con el área del sector; antes sus Datos traían la del arco.
+test('la región barrida trae en Datos el área del sector y la diagonal; el arco y la esquina, la del arco', () => {
+  for (let s = 0; s < 100; s++) {
+    const reg = gen.generar(s, { tipo: 'region' }).datos.map(plano).join(' | ');
+    assert.match(reg, /Sector[^|]*θ\/360 · πr²/, `region ${s}: ${reg}`);
+    assert.match(reg, /Diagonal/, `region ${s}`);
+    assert.doesNotMatch(reg, /2πr/, `region ${s}: ${reg}`);
+    for (const tipo of ['arco', 'esquina']) assert.match(gen.generar(s, { tipo }).datos.map(plano).join(' | '), /θ\/360 · 2πr/, `${tipo} ${s}`);
+  }
+});

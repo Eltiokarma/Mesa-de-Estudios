@@ -63,6 +63,8 @@
     sem: ['Al ampliar con factor k, cada largo se multiplica por k.', 'El área se multiplica por k².'],
     rod: ['Alrededor de una figura sin rincones, el centro recorre P + 2πr.', 'Cada vuelta de una rueda de radio r, su centro avanza 2πr.'],
     arc: ['Arco: un punto a distancia r del punto fijo que gira θ recorre θ/360 · 2πr.', 'Diagonal de un rectángulo de lados a y b: √(a² + b²).'],
+    // La región se resuelve con el área del sector, no con el arco (segunda auditoría, 24 dic): antes salía la del arco.
+    reg: ['Sector de radio r y ángulo θ: su área es θ/360 · πr².', 'Diagonal de un rectángulo de lados a y b: √(a² + b²).'],
   };
   function cerrar(rng, o) {
     // Fuga de forma: se toman 3 o 4 de los errores, al azar sembrado con los datos, para que la correcta no quede siempre
@@ -188,7 +190,7 @@
     },
     region: rng => {
       const t = rng.elegir(TRIOS), [a, b] = rng.entero(0, 1) ? [t[0], t[1]] : [t[1], t[0]], d = t[2];
-      return cerrar(rng, { datos: { tipo: 'region', a, b }, dat: 'arc', enunciado: `Un rectángulo de ${num(a)} cm por ${num(b)} cm gira 90° alrededor de uno de sus vértices.`, pregunta: '¿Cuál es el área de la región que barre?', correcta: pi(d * d / 4, a * b, 'cm²'),
+      return cerrar(rng, { datos: { tipo: 'region', a, b }, dat: 'reg', enunciado: `Un rectángulo de ${num(a)} cm por ${num(b)} cm gira 90° alrededor de uno de sus vértices.`, pregunta: '¿Cuál es el área de la región que barre?', correcta: pi(d * d / 4, a * b, 'cm²'),
         errores: [e('RMT-TRF-29', pi(d * d / 4, 0, 'cm²'), 'También se barren dos mitades del rectángulo.'), e('M-FIJO', pi(Math.max(a, b) ** 2 / 4, a * b, 'cm²'), 'El radio es la diagonal, no el lado mayor.'), e('RMT-TRF-28', pi(d * d / 2, a * b, 'cm²'), 'Es un cuarto de círculo, no medio.'), e('RMT-TRF-29', pi(d * d / 4, 2 * a * b, 'cm²'), 'De cada rectángulo queda fuera solo la mitad.'), e('M-FIJO', pi(Math.max(a, b) ** 2 / 4, 0, 'cm²'), 'Solo el sector, y con el lado como radio.'), e('M-FIJO', pi(Math.max(a, b) ** 2 / 2, a * b, 'cm²'), 'El radio es la diagonal y el giro es un cuarto de vuelta.'), e('RMT-TRF-29', pi(d * d / 2, 2 * a * b, 'cm²'), 'Contaste el rectángulo entero dos veces y medio círculo: es un cuarto de círculo y dos mitades.'), e('RMT-TRF-29', pi(Math.max(a, b) ** 2 / 2, 2 * a * b, 'cm²'), 'El radio es la diagonal, el giro es un cuarto y de cada rectángulo cuenta la mitad.')],
         solucion: [`Diagonal: ${num(d)} cm. Sector: 90/360 · π · ${num(d)}² = ${num(d * d / 4)}π.`, `Más las dos mitades: ${num(a * b)} cm².`] });
     },
