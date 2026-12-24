@@ -27,7 +27,10 @@ Sala.pose = (d, ancho) => {
     lejos: 0.42 * c + 0.16 * Math.min(r, 2), opacidad: a <= 2.2 ? 1 : Math.max(0, 1 - (a - 2.2) / 0.8), visible: a < 3 };
 };
 // Al soltar: el panel más cercano a donde llegaría el gesto, sin pasarse de los extremos.
-Sala.destino = (pos, vel, n) => Math.max(0, Math.min(n - 1, Math.round(pos + vel * 0.2)));
+Sala.destino = (pos, vel, n, vuelta) => { const d = Math.round(pos + vel * 0.2); return vuelta ? d : Math.max(0, Math.min(n - 1, d)); };
+// Con vuelta (un arco que da la vuelta completa), cada panel se ve por el lado que queda más cerca.
+const modulo = (a, n) => ((a % n) + n) % n;
+Sala.lado = (j, pos, n, vuelta) => (vuelta ? modulo(j - pos + n / 2, n) - n / 2 : j - pos);
 
 const IC = {
   volver: '<path d="M15 5l-7 7 7 7"/>', antes: '<path d="M15 5l-7 7 7 7"/>', sigue: '<path d="M9 5l7 7-7 7"/>',
@@ -106,16 +109,17 @@ Sala.arco = (el, items, op = {}) => {
     <span class="fig">${x.figura || ''}</span><span class="pie"><span class="t">${esc(x.titulo)}</span>${x.detalle ? `<span class="d">${esc(x.detalle)}</span>` : ''}${x.html || ''}
     ${x.abre ? `<span class="s-btn pri abre" aria-hidden="true">${esc(x.abre)}</span>` : ''}</span></a></li>`).join('')}</ol>`;
   const lis = [...el.querySelectorAll('.arco-item')], as = lis.map(l => l.firstElementChild);
+  const vuelta = !!op.vuelta && n > 5;
   let k = Math.max(0, Math.min(n - 1, op.k || 0)), pos = k, vel = 0, raf = 0, vivo = true;
   const ancho = () => lis[0] ? lis[0].offsetWidth : 264;
   let w = ancho();
   const pintar = () => {
     lis.forEach((li, j) => {
-      const p = Sala.pose(j - pos, w);
+      const lado = Sala.lado(j, pos, n, vuelta), p = Sala.pose(lado, w);
       if (li.hidden !== !p.visible) li.hidden = !p.visible;
       if (!p.visible) return;
       li.style.transform = `translate3d(${p.x.toFixed(1)}px,0,${p.z.toFixed(1)}px) rotateY(${p.giro.toFixed(2)}deg)`;
-      li.style.opacity = p.opacidad.toFixed(3); li.style.zIndex = String(100 - Math.round(Math.abs(j - pos) * 10));
+      li.style.opacity = p.opacidad.toFixed(3); li.style.zIndex = String(100 - Math.round(Math.abs(lado) * 10));
       as[j].style.setProperty('--lejos', p.lejos.toFixed(3));
     });
     if (op.alMover) op.alMover(pos);
@@ -123,7 +127,7 @@ Sala.arco = (el, items, op = {}) => {
   const marcar = () => lis.forEach((li, j) => { const c = j === k; li.classList.toggle('centro', c); as[j].tabIndex = c ? 0 : -1; if (c) li.setAttribute('aria-current', 'true'); else li.removeAttribute('aria-current'); });
   const parar = () => { cancelAnimationFrame(raf); raf = 0; };
   const irA = (j, v0 = vel, foco = false) => {
-    const d = Math.max(0, Math.min(n - 1, j)), cambia = d !== k; k = d; marcar(); parar();
+    const d = vuelta ? Math.round(pos + Sala.lado(modulo(j, n), pos, n, true)) : Math.max(0, Math.min(n - 1, j)), nk = vuelta ? modulo(j, n) : d, cambia = nk !== k; k = nk; marcar(); parar();
     if (foco) as[k].focus({ preventScroll: true });
     if (cambia && op.alCambiar) op.alCambiar(k);
     if (quieto()) { pos = d; vel = 0; return pintar(); }
@@ -139,13 +143,13 @@ Sala.arco = (el, items, op = {}) => {
   const alMover = e => { if (!g || e.pointerId !== g.id) return; const dx = e.clientX - g.x;
     if (!g.mueve) { if (Math.abs(dx) < 6) return; g.mueve = true; try { el.setPointerCapture(g.id); } catch { /* ya se soltó */ } }
     g.h.push([e.timeStamp, e.clientX]); g.h = g.h.filter(q => e.timeStamp - q[0] <= 100 || q === g.h[g.h.length - 1]);
-    let q = g.p0 - dx / (w * 0.88); const fuera = q < 0 ? q : q > n - 1 ? q - (n - 1) : 0;
+    let q = g.p0 - dx / (w * 0.88); const fuera = vuelta ? 0 : q < 0 ? q : q > n - 1 ? q - (n - 1) : 0;
     if (fuera) q = (fuera < 0 ? 0 : n - 1) + fuera * 0.55 / (0.55 * Math.abs(fuera) + 1);
     pos = q; pintar(); };
   const alSoltar = e => { if (!g || e.pointerId !== g.id) return; const { mueve, h } = g; g = null;
     if (!mueve) return irA(k);
     tragar = true; const a = h[0], b = h[h.length - 1], v = b[0] > a[0] ? -(b[1] - a[1]) / (b[0] - a[0]) * 1000 / (w * 0.88) : 0;
-    vel = e.type === 'pointercancel' ? 0 : v; irA(Sala.destino(pos, vel, n)); };
+    vel = e.type === 'pointercancel' ? 0 : v; irA(Sala.destino(pos, vel, n, vuelta)); };
   el.addEventListener('pointerdown', alBajar); el.addEventListener('pointermove', alMover);
   el.addEventListener('pointerup', alSoltar); el.addEventListener('pointercancel', alSoltar);
   el.addEventListener('dragstart', e => e.preventDefault());

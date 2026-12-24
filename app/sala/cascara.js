@@ -30,10 +30,10 @@ function consola(items, activo, nombre, mando = '') {
 // El mando del arco: anterior, dónde estás y siguiente.
 const mando = que => `<div class="mando"><button type="button" class="s-btn s-red" data-paso="-1" aria-label="${que} anterior">${S.icono('antes')}</button>
   <p class="lugar" style="margin:0"></p><button type="button" class="s-btn s-red" data-paso="1" aria-label="${que} siguiente">${S.icono('sigue')}</button></div>`;
-function atarMando(n) {
+function atarMando(n, vuelta) {
   const bs = [...e.consola.querySelectorAll('[data-paso]')]; bs.forEach(b => { b.onclick = () => arco.ir(arco.k + +b.dataset.paso); });
   return (k, titulo, sub) => { e.consola.querySelector('.lugar').innerHTML = `${esc(titulo)}<small>${esc(sub)}</small>`;
-    bs.forEach(b => { const fuera = k + +b.dataset.paso < 0 || k + +b.dataset.paso >= n; b.setAttribute('aria-disabled', String(fuera)); b.style.opacity = fuera ? '.4' : ''; }); };
+    bs.forEach(b => { const fuera = !vuelta && (k + +b.dataset.paso < 0 || k + +b.dataset.paso >= n); b.setAttribute('aria-disabled', String(fuera)); b.style.opacity = fuera ? '.4' : ''; }); };
 }
 
 // ---------- Sala: los cursos ----------
@@ -47,8 +47,11 @@ function vSala(x) {
     extra: `<span class="sala-racha" title="Días seguidos de estudio"><svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .2 1.5 1 2 1.5 2C11 8 10.5 5.5 12 3z"/></svg>${x.racha()}<span class="sala-lector"> ${x.racha() === 1 ? 'día seguido' : 'días seguidos'}</span></span>${botonLista}` });
   consola(PRINCIPAL, 'sala', 'Secciones', (prox ? `<a class="sala-seguir" href="${esc(prox.hash)}"><span>Seguir:</span><b>${esc(prox.titulo)}</b></a>` : '') + mando('Curso'));
   e.nivel('sala');
-  const lugar = atarMando(cs.length);
+  const lugar = atarMando(cs.length, true);
   let espera = 0, obj = null;
+  // El aro va a los pies del objeto: justo encima del texto del panel de frente.
+  const ponerAro = () => { const a = e.piso.querySelector('.aro'), p = e.piso.querySelector('.arco-item.centro .pie'); if (!a || !p) return;
+    const li = p.closest('.arco-item'); a.style.top = `${e.piso.clientHeight / 2 - li.offsetHeight / 2 + p.offsetTop - 44}px`; };
   const alCentro = k => {
     const c = cs[k]; sessionStorage.setItem('sala-curso', c.id); e.curso(c.id);
     lugar(k, c.nombre, `${k + 1} de ${cs.length}`); e.decir(`${c.nombre}, ${k + 1} de ${cs.length}`);
@@ -63,12 +66,12 @@ function vSala(x) {
   borrador.push(() => { clearTimeout(espera); if (obj) obj.soltar(); });
   return { pintar() {
     e.piso.innerHTML = '<div class="nivel-s" style="position:absolute;inset:0"><div class="riel-s"></div><div class="aro" hidden></div></div>';
-    const n = e.paralajeDe(cs.length);
+    const n = pos => e.paralaje(-14 * Math.sin(pos * Math.PI * 2 / cs.length));
     arco = S.arco(e.piso.querySelector('.riel-s'), cs.map(c => ({ id: c.id, href: `#/curso/${E(c.id)}`, titulo: c.nombre, clase: 'con-objeto',
       figura: `<span class="obj"><img src="${quieta(c.id)}" alt="" width="420" height="420" decoding="async"></span>`,
       abre: 'Entrar', html: `<span class="avance-s" style="--va:${pct(c)}%"><span>${plural(x.unidadesDe(c, x.est.uni).length, 'tema', 'temas')}</span><i></i><span>${pct(c)} %</span></span>` })),
-    { k: k0, nombre: 'Cursos', alCambiar: alCentro, alMover: n });
-    alCentro(k0);
+    { k: k0, nombre: 'Cursos', vuelta: true, alCambiar: alCentro, alMover: n });
+    alCentro(k0); ponerAro(); if (root.ResizeObserver) { const ro = new ResizeObserver(ponerAro); ro.observe(e.piso); borrador.push(() => ro.disconnect()); }
   }, enfocar: () => arco.enfocar(), curso: cs[k0].id };
 }
 
