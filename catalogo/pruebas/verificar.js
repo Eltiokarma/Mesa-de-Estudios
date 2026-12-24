@@ -771,6 +771,18 @@ const V = {
     const P = [...vistos.values()].filter(x => x === 1).length, suelto = d.n * 2 * (d.a + d.b);
     return { correcta: P, errores: { 'TP-04-sin-restar': suelto, 'TP-04-resta-una-vez': suelto - (d.n - 1) * d.b, 'TP-01-area': d.n * d.a * d.b } };
   },
+  // tf-01 y tf-02 (reserva, 23 dic, etapa 20: «Movimiento y comparación de figuras»). Sin motor: tf-01 hace rodar la
+  // rueda en mil pasos y suma lo que gira (lo que avanza su centro entre su radio); tf-02 busca k probando enteros.
+  'tf-01': d => {
+    let giro = 0;
+    for (let k = 0; k < 1000; k++) giro += (2 * Math.PI * (d.R + d.r) / 1000) / d.r;
+    return { correcta: Math.round(giro / (2 * Math.PI) * 1e6) / 1e6, errores: { 'TF-25-solo-radios': d.R / d.r, 'TF-25-dos-veces': 2 * d.R / d.r, 'TF-25-dos-de-mas': d.R / d.r + 2 } };
+  },
+  'tf-02': d => {
+    let k = 1; while (k * k * d.S1 < d.S2) k++;
+    if (k * k * d.S1 !== d.S2) throw new Error('tf-02: la razón de áreas no es un cuadrado');
+    return { correcta: d.P1 * k, errores: { 'TF-19-perimetro-por-k2': d.P1 * k * k, 'TF-17-mitad': d.P1 * k * k / 2, 'TF-19-da-razon': k * k } };
+  },
   // ru-01 y ru-02 (etapa 20, 23 dic): Ruedas, poleas y engranajes, a la reserva. Sin el generador rm-ruedas-ideas:
   // ru-01 pasa el borde por la faja (radio por vueltas), copia las vueltas por el eje y los dientes por el contacto;
   // ru-02 busca de uno en uno el primer número de dientes que es múltiplo de los dos.
@@ -1526,6 +1538,21 @@ const V = {
     t[1][1] = d.T - t[0][0] - t[0][1] - t[1][0];
     if (t.flat().some(x => x < 0) || t[0][0] + t[1][0] !== d.S || t[1][0] + t[1][1] !== d.T - d.H) throw new Error('la tabla no cierra');
     return { correcta: t[1][1], errores: { 'CJ-carroll-casilla-vecina': t[1][0], 'CJ-carroll-otra-fila': t[0][1], 'CJ-carroll-olvida-una-condicion': d.T - d.S } };
+  },
+  // prb-01 y prb-02 (reserva, 23 dic, Etapa 20: «Probabilidades»). Ítems de la práctica probabilidades, verificados aquí
+  // sin su generador: prb-01 recorre los 36 pares de dos dados uno por uno; prb-02 cuenta 10 000 muestras de dos orígenes.
+  'prb-01': d => {
+    const sirve = c => (d.modo === 'igual' ? c === d.k : c > d.k);
+    let al = 0, dos = 0, nin = 0, m = 0;
+    for (let c = 1; c <= 6; c++) if (sirve(c)) m++;
+    for (let i = 1; i <= 6; i++) for (let j = 1; j <= 6; j++) { if (sirve(i) || sirve(j)) al++; if (sirve(i) && sirve(j)) dos++; if (!sirve(i) && !sirve(j)) nin++; }
+    return { correcta: al / 36, errores: { 'PRB-suma-al-menos': 2 * m / 6, 'PRB-los-dos': dos / 36, 'PRB-ninguno': nin / 36 } };
+  },
+  'prb-02': d => {
+    let fa = 0, fb = 0;
+    for (let k = 0; k < 100 * d.pa; k++) if (k % 100 < d.da) fa++;
+    for (let k = 0; k < 100 * (100 - d.pa); k++) if (k % 100 < d.db) fb++;
+    return { correcta: fa / (fa + fb), errores: { 'PRB-base': d.pa / 100, 'PRB-inversa': d.da / 100, 'PRB-otro-origen': fb / (fa + fb) } };
   },
 
   // cp-01 y cp-02: coordenadas-polares (reserva).

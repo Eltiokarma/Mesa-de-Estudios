@@ -1,0 +1,95 @@
+{
+  "titulo": "Probabilidades: casos, o y no, condición, uno tras otro, origen y promedio: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Una caja tiene 3 lapiceros azules y 6 negros. Se saca uno, se mira, se devuelve, y se saca otra vez. ¿Cuál es la probabilidad de que las dos veces salga uno azul? Datos: Si no influyen uno en otro: P(A y B) = P(A) × P(B). Alternativas: A) 4/9   B) 2/3   C) 1/12   D) 1/9   E) 1/3",
+      "respuesta": "D) 1/9",
+      "pasos": [
+        "Se devuelve: las dos veces es 3/9.",
+        "3/9 × 3/9 = 1/9.",
+        "Respuesta: 1/9."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Se lanzan dos dados, uno blanco y uno negro. ¿Cuál es la probabilidad de que sumen 7? Datos: Dos dados dan 6 × 6 = 36 pares, todos igual de probables. Alternativas: A) 1/7   B) 1/12   C) 1/11   D) 1/6   E) 1",
+      "respuesta": "D) 1/6",
+      "pasos": [
+        "Hay 36 pares igual de probables; suman 7: 6.",
+        "6/36 = 1/6.",
+        "Respuesta: 1/6."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Pagas 10 soles por lanzar un dado. Si sale 6, recibes 30 soles; si no, nada. ¿Cuánto ganas en promedio por juego? Datos: Un dado común tiene 6 caras, del 1 al 6, igual de probables. E[X] = suma de cada valor por su probabilidad. Alternativas: A) 5 soles   B) −5 soles   C) 0 soles   D) 20 soles",
+      "respuesta": "B) −5 soles",
+      "pasos": [
+        "El premio vale en promedio 30 × 1/6 = 5.",
+        "5 − 10 = −5.",
+        "Respuesta: −5 soles."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Se lanzan una moneda y un dado común. ¿Cuál es la probabilidad de que salga cara y que el dado salga múltiplo de 3? Datos: Si no influyen uno en otro: P(A y B) = P(A) × P(B). Alternativas: A) 1/2   B) 1/6   C) 1/3   D) 2/3   E) 1/12",
+      "respuesta": "B) 1/6",
+      "pasos": [
+        "Moneda: 1/2. Dado: 2/6. No influyen uno en otro.",
+        "1/2 × 2/6 = 1/6.",
+        "Respuesta: 1/6."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "En un salón de 30 alumnos, 15 van a fútbol, 10 van a vóley y 8 van a los dos. Se elige uno al azar. ¿Cuál es la probabilidad de que no vaya a ninguno de los dos? Datos: P(A o B) = P(A) + P(B) − P(A y B). P(no A) = 1 − P(A). Alternativas: A) 1/6   B) 1/2   C) 17/30   D) 7/10   E) 13/30",
+      "respuesta": "E) 13/30",
+      "pasos": [
+        "Al menos uno: 15 + 10 − 8 = 17. Ninguno: 30 − 17 = 13 de 30.",
+        "13/30.",
+        "Respuesta: 13/30."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "En una feria hay 29 niños y 13 adultos. De ellos, compraron libros 25 niños y 10 adultos. Se elige a uno que compró libros. ¿Cuál es la probabilidad de que sea adulto? Datos: P(A | B) = casos de A y B ÷ casos de B: se cuenta solo dentro de lo que se sabe. Alternativas: A) 13/42   B) 1/2   C) 10/13   D) 5/21   E) 2/7",
+      "respuesta": "E) 2/7",
+      "pasos": [
+        "Lo que se sabe: compró libros. Son 25 + 10 = 35; de ellos, 10 son adultos.",
+        "10/35 = 2/7.",
+        "Respuesta: 2/7."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "La urna 1 tiene 2 bolillas rojas y 2 azules; la urna 2, 3 rojas y 1 azul. Se elige la urna con una moneda y se saca una bolilla: es roja. ¿Cuál es la probabilidad de que venga de la urna 1? Datos: P(roja) = suma, por cada urna, de P(urna) × P(roja | urna). P(urna 1 | roja) = P(urna 1) × P(roja | urna 1) ÷ P(roja). Alternativas: A) 3/5   B) 2/5   C) 5/8   D) 1/2",
+      "respuesta": "B) 2/5",
+      "pasos": [
+        "Roja por la urna 1: 1/2 × 2/4. Por la urna 2: 1/2 × 3/4.",
+        "1/4 ÷ (1/4 + 3/8) = 2/5.",
+        "Respuesta: 2/5."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "En una academia de 30 postulantes, 13 llevan Física, 9 llevan Química y 5 llevan los dos cursos. Se elige uno al azar. ¿Cuál es la probabilidad de que no lleve ninguno de los dos cursos? Datos: P(A o B) = P(A) + P(B) − P(A y B). P(no A) = 1 − P(A). Alternativas: A) 5/6   B) 4/15   C) 3/5   D) 17/30   E) 13/30",
+      "respuesta": "E) 13/30",
+      "pasos": [
+        "Al menos uno: 13 + 9 − 5 = 17. Ninguno: 30 − 17 = 13 de 30.",
+        "13/30.",
+        "Respuesta: 13/30."
+      ]
+    }
+  ]
+}

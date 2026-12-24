@@ -6,11 +6,14 @@
  * PF₁ + 2a con PF₂ en la hipérbola y PF con PD en la parábola. Todo lo calcula nucleo/dandelin3d.js (regla 1); la pieza
  * solo lo dibuja. Girar no cambia la figura.
  *
- * datos = { caso, d, t, vista?, alt? }   (los de Dandelin3D.escena)
+ * datos = { caso, d, t, vista?, alt?, colores? }   (los de Dandelin3D.escena)
  *
  * Colores (regla 4, los de la unidad): la curva y P en rojo (c-h); PF₁ y su foco en turquesa (c-i); PF₂, PD, el foco F₂
  * y la directriz de la parábola en verde (c-d); 2a en naranja (c-o). El haz es luz cálida tenue y la pizarra un gris
  * lila: tonos de la escena, lejos de los colores de las variables. Los nombres van como rótulos HTML de su color.
+ * datos.colores (opcional, 24 dic 2026) cambia esos colores sin tocar los de omisión: { 'c-d': 'c-o', 'c-o': 'c-f' }
+ * pinta de naranja lo que iba en verde y de violeta lo que iba en naranja; directriz: 'tinta' deja la directriz de la
+ * parábola en tinta. Así cada unidad pasa la tabla de su teoría (trigonometria.conicas la usa).
  * La lámpara del vértice es de prueba (data-prueba en el respaldo): una bolita con su halo, armada con código.
  *
  * Respaldo (dibujar): el cono, la pizarra, las esferas, la curva, P y las columnas, proyectados desde datos.vista. Se usa
@@ -27,7 +30,10 @@
 })(typeof self !== 'undefined' ? self : this, function (Kit, D) {
   'use strict';
   const rad = g => g * Math.PI / 180;
-  const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c', 'c-d': '#3d6b0c' };
+  const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c', 'c-d': '#3d6b0c', 'c-f': '#6b3dbd' };
+  // El color que pide la mesa para una ficha (datos.colores) o, si no pide nada, el de omisión; y el de la directriz.
+  const tok = (d, c) => (d && d.colores && d.colores[c]) || c;
+  const tokDir = d => (d && d.colores && d.colores.directriz) || tok(d, 'c-d');
   const vistaDe = d => d.vista || { giro: -58, inclinacion: 16 };
   const escDe = d => D.escena({ caso: d.caso, d: d.d, t: d.t });
   const f = (x, n = 2) => D.f(x, n);
@@ -98,20 +104,20 @@
   const cv = c => `var(--${c}, ${VAR[c]})`;
   const linea = (a, b, c, w, extra = '') => `<line x1="${n(a[0])}" y1="${n(a[1])}" x2="${n(b[0])}" y2="${n(b[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${extra}/>`;
   function dibujar(d) {
-    const pl = plano(d), e = pl.e, partes = [];
+    const pl = plano(d), e = pl.e, partes = [], cd = c => cv(tok(d, c)), dir = tokDir(d);
     for (const a of pl.aros) partes.push(`<polygon points="${pts(a)}" fill="#f2b84b" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2"/>`);
     for (const [a, b] of pl.gen) partes.push(linea(a, b, 'currentColor', 1, ' stroke-opacity="0.3"'));
     partes.push(`<polygon class="kit-pizarra" points="${pts(pl.plano)}" fill="#9d93b3" fill-opacity="0.22" stroke="var(--brand, #7f5ae0)" stroke-opacity="0.5"/>`);
     for (const s of pl.esferas) partes.push(`<circle class="kit-esfera" cx="${n(s.c[0])}" cy="${n(s.c[1])}" r="${n(s.r)}" fill="#ffffff" fill-opacity="0.35" stroke="currentColor" stroke-opacity="0.4"/>`);
-    if (pl.directriz) partes.push(linea(pl.directriz[0], pl.directriz[1], cv('c-d'), 2, ' stroke-dasharray="6 4"'));
-    pl.curva.forEach(t => partes.push(`<polyline points="${pts(t)}" fill="none" stroke="${cv('c-h')}" stroke-width="3.5" stroke-linejoin="round"/>`));
-    partes.push(linea(pl.P, pl.focos[0], cv('c-i'), 2.5));
-    if (e.tipo === 'parabola') partes.push(linea(pl.P, pl.D, cv('c-d'), 2.5));
-    else partes.push(linea(pl.P, pl.focos[1], cv('c-d'), 2.5));
-    pl.focos.forEach((p, i) => partes.push(`<circle class="kit-foco" cx="${n(p[0])}" cy="${n(p[1])}" r="4.5" fill="${cv(i ? 'c-d' : 'c-i')}"/>`));
-    partes.push(`<circle cx="${n(pl.P[0])}" cy="${n(pl.P[1])}" r="5.5" fill="${cv('c-h')}" stroke="var(--card, #fff)" stroke-width="1.5"/>`);
+    if (pl.directriz) partes.push(linea(pl.directriz[0], pl.directriz[1], dir === 'tinta' ? 'currentColor' : cv(dir), 2, ' stroke-dasharray="6 4"'));
+    pl.curva.forEach(t => partes.push(`<polyline points="${pts(t)}" fill="none" stroke="${cd('c-h')}" stroke-width="3.5" stroke-linejoin="round"/>`));
+    partes.push(linea(pl.P, pl.focos[0], cd('c-i'), 2.5));
+    if (e.tipo === 'parabola') partes.push(linea(pl.P, pl.D, cd('c-d'), 2.5));
+    else partes.push(linea(pl.P, pl.focos[1], cd('c-d'), 2.5));
+    pl.focos.forEach((p, i) => partes.push(`<circle class="kit-foco" cx="${n(p[0])}" cy="${n(p[1])}" r="4.5" fill="${cd(i ? 'c-d' : 'c-i')}"/>`));
+    partes.push(`<circle cx="${n(pl.P[0])}" cy="${n(pl.P[1])}" r="5.5" fill="${cd('c-h')}" stroke="var(--card, #fff)" stroke-width="1.5"/>`);
     partes.push(`<circle data-prueba="1" cx="${n(pl.vertice[0])}" cy="${n(pl.vertice[1])}" r="5" fill="#ffd27a" stroke="currentColor" stroke-opacity="0.5"/>`);
-    for (const b of pl.barras) partes.push(`<polygon class="kit-barra" points="${pts(b.pts)}" fill="${cv(b.color)}"/>`);
+    for (const b of pl.barras) partes.push(`<polygon class="kit-barra" points="${pts(b.pts)}" fill="${cd(b.color)}"/>`);
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${pl.W} ${pl.H}" width="${pl.W}" height="${pl.H}" role="img" aria-label="${alt(d).replace(/"/g, '&quot;')} Vista plana." class="kit-svg" font-family="inherit">${partes.join('')}</svg>`;
   }
 
@@ -131,7 +137,8 @@
       const mundo = new T.Group(); mundo.position.set(-c0[0], -c0[1], -c0[2]); grupo.add(mundo);
       const V3 = p => new T.Vector3(p[0], p[1], p[2]);
       const enG = p => new T.Vector3(p[0] - c0[0], p[1] - c0[1], p[2] - c0[2]);   // un punto de la escena en coordenadas del grupo
-      const color = c => h.varCss(`--${c}`, VAR[c]), tinta = h.varCss('--ink', '#2d2340');
+      const color = c0 => { const c = tok(d, c0); return h.varCss(`--${c}`, VAR[c]); }, tinta = h.varCss('--ink', '#2d2340');
+      const ct = c => tok(d, c), dir = tokDir(d), colDir = dir === 'tinta' ? tinta : h.varCss(`--${dir}`, VAR[dir]);
       const tg = Math.tan(rad(e.g));
       // El haz de luz: dos hojas abiertas, más luminosas cerca de la lámpara (color con alfa por vértice).
       const luz = new T.Color(osc ? '#ffd98a' : '#f2b13c');
@@ -187,7 +194,7 @@
       // Directrices: en la parábola, verde (c-d, la de PD); en la elipse y la hipérbola, tenues.
       e.directrices.forEach(dr => {
         const g = new T.BufferGeometry().setFromPoints([V3(dr.de), V3(dr.a)]);
-        const l = new T.Line(g, new T.LineDashedMaterial({ color: new T.Color(e.tipo === 'parabola' ? color('c-d') : tinta), dashSize: 0.12, gapSize: 0.08, transparent: true, opacity: e.tipo === 'parabola' ? 1 : 0.4 }));
+        const l = new T.Line(g, new T.LineDashedMaterial({ color: new T.Color(e.tipo === 'parabola' ? colDir : tinta), dashSize: 0.12, gapSize: 0.08, transparent: true, opacity: e.tipo === 'parabola' ? 1 : 0.4 }));
         l.computeLineDistances(); mundo.add(l);
       });
       // La curva: entera y tenue; encima, la huella de P (se dibuja hasta t). La otra rama de la hipérbola, entera.
@@ -225,13 +232,13 @@
       // Rótulos HTML (no hay texto dentro del 3D).
       const Rv = new T.Vector3(col.R[0], col.R[1], col.R[2]);
       const etq = {
-        F: e.tipo === 'circunferencia' ? [h.etiqueta(enG(e.focos[0]).add(new T.Vector3(0, -0.3 / k, 0)), 'F₁ = F₂', { color: 'c-i' })]
-          : e.focos.map((p, i) => h.etiqueta(enG(p).add(Rv.clone().multiplyScalar((i ? 0.42 : -0.42) / k)).add(new T.Vector3(0, (i ? -0.12 : 0.12) / k, 0)), i ? 'F₂' : (e.focos.length > 1 ? 'F₁' : 'F'), { color: i ? 'c-d' : 'c-i' })),
-        P: h.etiqueta(enG(e.P), 'P', { color: 'c-h', letra: true }),
-        ec: h.etiqueta(enG([e.encuadre.x0, e.encuadre.y1, 0]).add(new T.Vector3(0, 0.1 / k, 0)), e.ecuacion, { color: 'c-h' }),
-        barras: bloques.map(b => h.etiqueta(enG([0, 0, 0]), (b.lado === 'izq' ? col.izq : col.der)[b.i].nombre, { color: b.color })),
+        F: e.tipo === 'circunferencia' ? [h.etiqueta(enG(e.focos[0]).add(new T.Vector3(0, -0.3 / k, 0)), 'F₁ = F₂', { color: ct('c-i') })]
+          : e.focos.map((p, i) => h.etiqueta(enG(p).add(Rv.clone().multiplyScalar((i ? 0.42 : -0.42) / k)).add(new T.Vector3(0, (i ? -0.12 : 0.12) / k, 0)), i ? 'F₂' : (e.focos.length > 1 ? 'F₁' : 'F'), { color: ct(i ? 'c-d' : 'c-i') })),
+        P: h.etiqueta(enG(e.P), 'P', { color: ct('c-h'), letra: true }),
+        ec: h.etiqueta(enG([e.encuadre.x0, e.encuadre.y1, 0]).add(new T.Vector3(0, 0.1 / k, 0)), e.ecuacion, { color: ct('c-h') }),
+        barras: bloques.map(b => h.etiqueta(enG([0, 0, 0]), (b.lado === 'izq' ? col.izq : col.der)[b.i].nombre, { color: ct(b.color) })),
       };
-      if (e.tipo === 'parabola') h.etiqueta(enG(e.directrices[0].a), 'directriz', { color: 'c-d' });
+      if (e.tipo === 'parabola') h.etiqueta(enG(e.directrices[0].a), 'directriz', dir === 'tinta' ? {} : { color: dir });
       grupo.userData.vivos = { tubos, P, As, tramos, bloques, etq, enG, k, Rv };
       SPEC.mover(T, grupo, d, st, h);
       bloques.forEach(b => { toca.push(b.m); b.m.userData.dice = e.tipo === 'parabola' ? 'Las columnas: PF y PD crecen y se achican juntas.'

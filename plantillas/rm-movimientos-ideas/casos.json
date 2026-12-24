@@ -1,0 +1,289 @@
+{
+  "plantilla": "rm-movimientos-ideas",
+  "nota": "Un caso por tipo (18), con la idea de la teoría a la que sirve.",
+  "verificacion": "Etapa 20 (23 dic 2026): los 18 casos se resolvieron aparte desde su entrada, sin el generador (Python con fracciones exactas, script verif.py de la sesión): giros con la matriz de cosenos y senos, reflejos midiendo la distancia al espejo y pasando al otro lado, k² con fracciones, la mayor figura de fichas probando k uno por uno, y arcos y regiones con la diagonal entera. 18/18 coinciden.",
+  "casos": [
+    {
+      "semilla": "caso-0",
+      "opciones": {
+        "tipo": "imagen-t"
+      },
+      "entrada": {
+        "idea": "mover-sin-deformar",
+        "tipo": "imagen-t",
+        "A": [
+          -4,
+          2
+        ],
+        "u": -2,
+        "v": -2
+      },
+      "esperado": "-6;0"
+    },
+    {
+      "semilla": "caso-1",
+      "opciones": {
+        "tipo": "otro-t"
+      },
+      "entrada": {
+        "idea": "mover-sin-deformar",
+        "tipo": "otro-t",
+        "A": [
+          3,
+          2
+        ],
+        "A2": [
+          2,
+          3
+        ],
+        "B": [
+          5,
+          5
+        ]
+      },
+      "esperado": "4;6"
+    },
+    {
+      "semilla": "caso-2",
+      "opciones": {
+        "tipo": "paso-t"
+      },
+      "entrada": {
+        "idea": "mover-sin-deformar",
+        "tipo": "paso-t",
+        "A": [
+          -1,
+          2
+        ],
+        "A2": [
+          2,
+          3
+        ]
+      },
+      "esperado": "3;1"
+    },
+    {
+      "semilla": "caso-3",
+      "opciones": {
+        "tipo": "giro90"
+      },
+      "entrada": {
+        "idea": "girar-alrededor",
+        "tipo": "giro90",
+        "A": [
+          1,
+          4
+        ],
+        "giro": -90
+      },
+      "esperado": "4;-1"
+    },
+    {
+      "semilla": "caso-4",
+      "opciones": {
+        "tipo": "giro-grande"
+      },
+      "entrada": {
+        "idea": "girar-alrededor",
+        "tipo": "giro-grande",
+        "A": [
+          -2,
+          -4
+        ],
+        "giro": -540
+      },
+      "esperado": "2;4"
+    },
+    {
+      "semilla": "caso-5",
+      "opciones": {
+        "tipo": "giro-centro"
+      },
+      "entrada": {
+        "idea": "girar-alrededor",
+        "tipo": "giro-centro",
+        "A": [
+          -2,
+          -2
+        ],
+        "C": [
+          -1,
+          1
+        ],
+        "giro": -90
+      },
+      "esperado": "-4;2"
+    },
+    {
+      "semilla": "caso-6",
+      "opciones": {
+        "tipo": "refl-eje"
+      },
+      "entrada": {
+        "idea": "reflejar-en-eje",
+        "tipo": "refl-eje",
+        "A": [
+          5,
+          -4
+        ],
+        "eje": "x"
+      },
+      "esperado": "5;4"
+    },
+    {
+      "semilla": "caso-7",
+      "opciones": {
+        "tipo": "refl-recta"
+      },
+      "entrada": {
+        "idea": "reflejar-en-eje",
+        "tipo": "refl-recta",
+        "A": [
+          5,
+          -4
+        ],
+        "eje": "y",
+        "c": 4
+      },
+      "esperado": "5;12"
+    },
+    {
+      "semilla": "caso-8",
+      "opciones": {
+        "tipo": "refl-central"
+      },
+      "entrada": {
+        "idea": "reflejar-en-eje",
+        "tipo": "refl-central",
+        "A": [
+          -2,
+          -3
+        ],
+        "C": [
+          3,
+          2
+        ]
+      },
+      "esperado": "8;7"
+    },
+    {
+      "semilla": "caso-9",
+      "opciones": {
+        "tipo": "area-k"
+      },
+      "entrada": {
+        "idea": "semejanza",
+        "tipo": "area-k",
+        "S": 15,
+        "k": 1.5
+      },
+      "esperado": "33.75"
+    },
+    {
+      "semilla": "caso-10",
+      "opciones": {
+        "tipo": "perim-areas"
+      },
+      "entrada": {
+        "idea": "semejanza",
+        "tipo": "perim-areas",
+        "S1": 6,
+        "S2": 96,
+        "P1": 11
+      },
+      "esperado": "44"
+    },
+    {
+      "semilla": "caso-11",
+      "opciones": {
+        "tipo": "fichas"
+      },
+      "entrada": {
+        "idea": "semejanza",
+        "tipo": "fichas",
+        "m": 2,
+        "N": 52
+      },
+      "esperado": "50"
+    },
+    {
+      "semilla": "caso-12",
+      "opciones": {
+        "tipo": "poligono"
+      },
+      "entrada": {
+        "idea": "rodamiento",
+        "tipo": "poligono",
+        "n": 3,
+        "l": 5,
+        "r": 3
+      },
+      "esperado": "6|15"
+    },
+    {
+      "semilla": "caso-13",
+      "opciones": {
+        "tipo": "vueltas"
+      },
+      "entrada": {
+        "idea": "rodamiento",
+        "tipo": "vueltas",
+        "r": 2,
+        "R": 8
+      },
+      "esperado": "5"
+    },
+    {
+      "semilla": "caso-14",
+      "opciones": {
+        "tipo": "recta-rueda"
+      },
+      "entrada": {
+        "idea": "rodamiento",
+        "tipo": "recta-rueda",
+        "r": 1,
+        "n": 6
+      },
+      "esperado": "12|0"
+    },
+    {
+      "semilla": "caso-15",
+      "opciones": {
+        "tipo": "arco"
+      },
+      "entrada": {
+        "idea": "area-barrida",
+        "tipo": "arco",
+        "r": 12,
+        "t": 150
+      },
+      "esperado": "10|0"
+    },
+    {
+      "semilla": "caso-16",
+      "opciones": {
+        "tipo": "esquina"
+      },
+      "entrada": {
+        "idea": "area-barrida",
+        "tipo": "esquina",
+        "a": 16,
+        "b": 12
+      },
+      "esperado": "10|0"
+    },
+    {
+      "semilla": "caso-17",
+      "opciones": {
+        "tipo": "region"
+      },
+      "entrada": {
+        "idea": "area-barrida",
+        "tipo": "region",
+        "a": 8,
+        "b": 15
+      },
+      "esperado": "72.25|120"
+    }
+  ]
+}

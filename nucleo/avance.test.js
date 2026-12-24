@@ -1436,6 +1436,44 @@ test('Tanda B2, Análisis combinatorio rehecha: predicciones viejas borradas una
   assert.ok(!(parcial.marcadas || {})[U], 'con cuatro de cinco no se marca');
 });
 
+// 23 dic (etapa 20): Probabilidades, rehecha: cuatro de las cinco ideas de antes con otra Predice (esperanza conserva la
+// del dado); entra reposicion.
+test('Etapa 20, Probabilidades rehecha: predicciones viejas borradas una vez; «Ya la estudié» a quien terminó las cinco', () => {
+  const U = 'aritmetica.probabilidades';
+  const antes = ['espacio', 'union', 'condicional', 'bayes', 'esperanza'];
+  const con = ids => ({ avanceV: 1, vistas: { [U]: '2026-11-15' }, teoria: { [U]: { ideas: Object.fromEntries(ids.map(i => [i, { hecha: true, prediccion: 'c' }])) } } });
+  const est = con(antes);
+  A.migrar(est);
+  assert.equal(est.prediccionPRB, 1); assert.equal(est.estudiadaPRB, 1);
+  for (const id of ['espacio', 'union', 'condicional', 'bayes']) {
+    assert.equal(est.teoria[U].ideas[id].prediccion, undefined, `${id}: otra Predice, se vuelve a preguntar`);
+    assert.equal(est.teoria[U].ideas[id].hecha, true, `${id}: la idea sigue hecha`);
+  }
+  assert.equal(est.teoria[U].ideas.esperanza.prediccion, 'c', 'esperanza conserva su Predice');
+  assert.equal(est.marcadas[U], '2026-11-15', 'terminó las cinco de antes: conserva «Ya la estudié»');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  const parcial = con(antes.slice(0, 4)); A.migrar(parcial);
+  assert.ok(!(parcial.marcadas || {})[U], 'con cuatro de cinco no se marca');
+});
+
+// 23 dic (etapa 20): Cónicas, rehecha: las cinco ideas de antes con otra Predice; entra lugar-geometrico.
+test('Etapa 20, Cónicas rehecha (marcas prediccionCON y estudiadaCON): predicciones viejas borradas una vez; «Ya la estudié» a quien terminó las cinco', () => {
+  const U = 'trigonometria.conicas';
+  const antes = ['lugar-parabola', 'elipse', 'hiperbola', 'recta-tangente', 'rotacion-ecuacion-general'];
+  const con = ids => ({ avanceV: 1, vistas: { [U]: '2026-11-15' }, teoria: { [U]: { ideas: Object.fromEntries(ids.map(i => [i, { hecha: true, prediccion: 'c' }])) } } });
+  const est = con(antes);
+  A.migrar(est);
+  assert.equal(est.prediccionCON, 1); assert.equal(est.estudiadaCON, 1);
+  for (const id of antes) {
+    assert.equal(est.teoria[U].ideas[id].prediccion, undefined, `${id}: otra Predice, se vuelve a preguntar`);
+    assert.equal(est.teoria[U].ideas[id].hecha, true, `${id}: la idea sigue hecha`);
+  }
+  assert.equal(est.marcadas[U], '2026-11-15', 'terminó las cinco de antes: conserva «Ya la estudié»');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  const parcial = con(antes.slice(0, 4)); A.migrar(parcial);
+  assert.ok(!(parcial.marcadas || {})[U], 'con cuatro de cinco no se marca');
+});
+
 // 3 dic (etapa 14): Tanto por ciento, rehecha: las cinco ideas de antes con otra Predice; entra grupos.
 test('Etapa 14, Tanto por ciento rehecha: predicciones viejas borradas una vez; «Ya la estudié» a quien terminó las cinco', () => {
   const U = 'aritmetica.porcentajes';
@@ -1969,6 +2007,27 @@ test('Etapa 18, Trazos y perímetros rehecha (marcas prediccionTYP y estudiadaTY
   assert.equal(est.teoria[U].ideas['arcos-que-suman'].prediccion, 'c', 'con huella: la revisa la app');
   assert.equal(est.marcadas[U], '2026-11-16', 'terminó las cuatro de antes: conserva «Ya la estudié»');
   const otro = { avanceV: 1, teoria: { [U]: { ideas: { 'un-solo-trazo': { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las cuatro: le quedan por hacer');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+});
+
+// 23 dic (etapa 20): Movimiento y comparación de figuras, rehecha con cuatro ids y otra Predice en cada uno; sumó
+// girar-alrededor y reflejar-en-eje.
+test('Etapa 20, Movimiento y comparación de figuras rehecha (marcas prediccionTDF y estudiadaTDF): predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las cuatro', () => {
+  const U = 'razonamiento-matematico.transformaciones-de-figuras';
+  const IDS = ['mover-sin-deformar', 'semejanza', 'rodamiento', 'area-barrida'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-16' }, teoria: { [U]: { ideas: Object.fromEntries(IDS.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  est.teoria[U].ideas['area-barrida'].prediccionDe = 'h1';
+  A.migrar(est);
+  assert.equal(est.prediccionTDF, 1);
+  assert.equal(est.estudiadaTDF, 1);
+  assert.equal(est.teoria[U].ideas['mover-sin-deformar'].prediccion, undefined, 'otra Predice: se vuelve a preguntar');
+  assert.equal(est.teoria[U].ideas.rodamiento.prediccion, undefined, 'otra Predice: se vuelve a preguntar');
+  assert.equal(est.teoria[U].ideas.semejanza.hecha, true, 'la idea sigue hecha');
+  assert.equal(est.teoria[U].ideas['area-barrida'].prediccion, 'c', 'con huella: la revisa la app');
+  assert.equal(est.marcadas[U], '2026-11-16', 'terminó las cuatro de antes: conserva «Ya la estudié»');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { 'mover-sin-deformar': { hecha: true } } } } };
   A.migrar(otro);
   assert.ok(!(otro.marcadas || {})[U], 'no terminó las cuatro: le quedan por hacer');
   assert.equal(A.migrar(est), false, 'una sola vez');

@@ -7,7 +7,7 @@
     "razonamiento-matematico.maximos-y-minimos",
     "razonamiento-matematico.razonamiento-inductivo"
   ],
-  "rehacer": ["razonamiento-matematico.maximos-y-minimos"],
+  "rehacer": ["razonamiento-matematico.maximos-y-minimos", "razonamiento-matematico.transformaciones-de-figuras"],
   "estado": "borrador",
   "version": "0.2.0",
   "generador": "generador.js",

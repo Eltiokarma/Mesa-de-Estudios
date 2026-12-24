@@ -8,7 +8,8 @@
   ],
   "estado": "borrador",
   "rehacer": [
-    "razonamiento-matematico.arreglos-numericos"
+    "razonamiento-matematico.arreglos-numericos",
+    "razonamiento-matematico.transformaciones-de-figuras"
   ],
   "version": "0.1.0",
   "escena": "index.html",
