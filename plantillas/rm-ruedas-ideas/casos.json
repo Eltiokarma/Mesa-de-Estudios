@@ -1,0 +1,182 @@
+{
+  "plantilla": "rm-ruedas-ideas",
+  "tolerancia": 0,
+  "nota": "Un caso por tipo (12), con la idea de la teoría a la que sirve.",
+  "verificacion": "Etapa 20 (23 dic 2026): los 12 casos se resolvieron aparte desde su entrada, sin el generador (Python con fracciones exactas): dientes o radio por vueltas en cada contacto o faja, vueltas iguales en cada eje, el sentido invertido en cada contacto y faja cruzada, 2πr por vuelta y el MCM con math.gcd. 12/12 coinciden.",
+  "casos": [
+    {
+      "semilla": "caso-0",
+      "opciones": {
+        "tipo": "vueltas"
+      },
+      "entrada": {
+        "idea": "engranajes",
+        "tipo": "vueltas",
+        "za": 48,
+        "na": 9,
+        "zb": 12
+      },
+      "esperado": "36"
+    },
+    {
+      "semilla": "caso-1",
+      "opciones": {
+        "tipo": "dientes"
+      },
+      "entrada": {
+        "idea": "engranajes",
+        "tipo": "dientes",
+        "za": 30,
+        "na": 4,
+        "nb": 6
+      },
+      "esperado": "20"
+    },
+    {
+      "semilla": "caso-2",
+      "opciones": {
+        "tipo": "faja"
+      },
+      "entrada": {
+        "idea": "faja",
+        "tipo": "faja",
+        "ra": 15,
+        "na": 5,
+        "rb": 5,
+        "c": "cruzada"
+      },
+      "esperado": "15|contrario"
+    },
+    {
+      "semilla": "caso-3",
+      "opciones": {
+        "tipo": "radio"
+      },
+      "entrada": {
+        "idea": "faja",
+        "tipo": "radio",
+        "ra": 10,
+        "na": 9,
+        "nb": 15
+      },
+      "esperado": "6"
+    },
+    {
+      "semilla": "caso-4",
+      "opciones": {
+        "tipo": "bici"
+      },
+      "entrada": {
+        "idea": "mismo-eje",
+        "tipo": "bici",
+        "zp": 44,
+        "zq": 11,
+        "p": 10
+      },
+      "esperado": "40"
+    },
+    {
+      "semilla": "caso-5",
+      "opciones": {
+        "tipo": "avance"
+      },
+      "entrada": {
+        "idea": "mismo-eje",
+        "tipo": "avance",
+        "zp": 40,
+        "zq": 16,
+        "p": 6,
+        "R": 33
+      },
+      "esperado": "990"
+    },
+    {
+      "semilla": "caso-6",
+      "opciones": {
+        "tipo": "fila"
+      },
+      "entrada": {
+        "idea": "cadena",
+        "tipo": "fila",
+        "za": 12,
+        "zb": 8,
+        "zc": 48,
+        "na": 4,
+        "sa": -1
+      },
+      "esperado": "1|-1"
+    },
+    {
+      "semilla": "caso-7",
+      "opciones": {
+        "tipo": "compuesto"
+      },
+      "entrada": {
+        "idea": "cadena",
+        "tipo": "compuesto",
+        "za": 20,
+        "zb": 15,
+        "zc": 40,
+        "zd": 20,
+        "na": 3
+      },
+      "esperado": "8"
+    },
+    {
+      "semilla": "caso-8",
+      "opciones": {
+        "tipo": "doble"
+      },
+      "entrada": {
+        "idea": "cuerdas",
+        "tipo": "doble",
+        "rx": 2,
+        "ry": 12,
+        "d": 7,
+        "lx": "derecho",
+        "ly": "derecho"
+      },
+      "esperado": "42|sube"
+    },
+    {
+      "semilla": "caso-9",
+      "opciones": {
+        "tipo": "pozo"
+      },
+      "entrada": {
+        "idea": "cuerdas",
+        "tipo": "pozo",
+        "r": 4,
+        "n": 5
+      },
+      "esperado": "40"
+    },
+    {
+      "semilla": "caso-10",
+      "opciones": {
+        "tipo": "primera"
+      },
+      "entrada": {
+        "idea": "marcas",
+        "tipo": "primera",
+        "za": 24,
+        "zb": 20
+      },
+      "esperado": "5"
+    },
+    {
+      "semilla": "caso-11",
+      "opciones": {
+        "tipo": "enesima"
+      },
+      "entrada": {
+        "idea": "marcas",
+        "tipo": "enesima",
+        "za": 18,
+        "zb": 24,
+        "k": 2
+      },
+      "esperado": "8"
+    }
+  ]
+}

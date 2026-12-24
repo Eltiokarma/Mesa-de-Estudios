@@ -1,0 +1,22 @@
+{
+  "id": "rm-rutas-ideas",
+  "titulo": "Rutas y visualización espacial: rutas por esquinas, paso obligado, cajas, carteles, vistas y desarrollos",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-matematico.rutas-y-visualizacion-espacial"
+  ],
+  "temas": [
+    "Rutas mínimas en un plano de cuadras",
+    "Rutas con un punto obligado",
+    "Rutas por las aristas de una caja",
+    "Leer una palabra en un arreglo de letras",
+    "Máximo y mínimo de cajas con dos vistas",
+    "Desarrollos del cubo: caras opuestas"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

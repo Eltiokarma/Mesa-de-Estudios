@@ -1,0 +1,356 @@
+{
+  "plantilla": "rm-rutas-ideas",
+  "nota": "Un caso por tipo (18), con la idea de la teoría a la que sirve.",
+  "verificacion": "Etapa 20 (23 dic 2026): los 18 casos se resolvieron aparte desde su entrada, sin el generador (Python): cada ruta del plano y de la caja listada como orden de pasos y descartada si toca lo cerrado o lo cortado, cada lectura del cartel recorrida camino a camino, las 262 144 pilas de 3 × 3 con torres de 0 a 3 para el máximo y el mínimo, las cajas tapadas contadas una a una y el cubo que rueda por el cartón para las caras opuestas. 18/18 coinciden.",
+  "casos": [
+    {
+      "semilla": "caso-0",
+      "opciones": {
+        "tipo": "plano"
+      },
+      "entrada": {
+        "idea": "rutas-en-el-plano",
+        "tipo": "plano",
+        "m": 3,
+        "n": 4
+      },
+      "esperado": 35
+    },
+    {
+      "semilla": "caso-1",
+      "opciones": {
+        "tipo": "obra"
+      },
+      "entrada": {
+        "idea": "rutas-en-el-plano",
+        "tipo": "obra",
+        "m": 5,
+        "n": 3,
+        "k": "2,2"
+      },
+      "esperado": 32
+    },
+    {
+      "semilla": "caso-2",
+      "opciones": {
+        "tipo": "corte"
+      },
+      "entrada": {
+        "idea": "rutas-en-el-plano",
+        "tipo": "corte",
+        "m": 5,
+        "n": 3,
+        "k": "3,2|3,3"
+      },
+      "esperado": 46
+    },
+    {
+      "semilla": "caso-3",
+      "opciones": {
+        "tipo": "pueblos"
+      },
+      "entrada": {
+        "idea": "paso-obligado",
+        "tipo": "pueblos",
+        "tramos": [
+          3,
+          4,
+          3
+        ]
+      },
+      "esperado": 36
+    },
+    {
+      "semilla": "caso-4",
+      "opciones": {
+        "tipo": "obligado"
+      },
+      "entrada": {
+        "idea": "paso-obligado",
+        "tipo": "obligado",
+        "m": 3,
+        "n": 2,
+        "k": "1,1"
+      },
+      "esperado": 6
+    },
+    {
+      "semilla": "caso-5",
+      "opciones": {
+        "tipo": "evita"
+      },
+      "entrada": {
+        "idea": "paso-obligado",
+        "tipo": "evita",
+        "m": 4,
+        "n": 4,
+        "k": "1,3"
+      },
+      "esperado": 54
+    },
+    {
+      "semilla": "caso-6",
+      "opciones": {
+        "tipo": "caja"
+      },
+      "entrada": {
+        "idea": "rutas-en-el-espacio",
+        "tipo": "caja",
+        "a": 1,
+        "b": 1,
+        "c": 3
+      },
+      "esperado": 20
+    },
+    {
+      "semilla": "caso-7",
+      "opciones": {
+        "tipo": "pegamento"
+      },
+      "entrada": {
+        "idea": "rutas-en-el-espacio",
+        "tipo": "pegamento",
+        "a": 1,
+        "b": 1,
+        "c": 3,
+        "k": "1,1,2"
+      },
+      "esperado": 8
+    },
+    {
+      "semilla": "caso-8",
+      "opciones": {
+        "tipo": "rota"
+      },
+      "entrada": {
+        "idea": "rutas-en-el-espacio",
+        "tipo": "rota",
+        "a": 3,
+        "b": 2,
+        "c": 2,
+        "k": "1,1,0|1,1,1"
+      },
+      "esperado": 186
+    },
+    {
+      "semilla": "caso-9",
+      "opciones": {
+        "tipo": "triangulo"
+      },
+      "entrada": {
+        "idea": "lectura-de-palabras",
+        "tipo": "triangulo",
+        "palabra": "LUNA"
+      },
+      "esperado": 8
+    },
+    {
+      "semilla": "caso-10",
+      "opciones": {
+        "tipo": "rombo"
+      },
+      "entrada": {
+        "idea": "lectura-de-palabras",
+        "tipo": "rombo",
+        "palabra": "CAMINOS"
+      },
+      "esperado": 20
+    },
+    {
+      "semilla": "caso-11",
+      "opciones": {
+        "tipo": "final"
+      },
+      "entrada": {
+        "idea": "lectura-de-palabras",
+        "tipo": "final",
+        "palabra": "CASA",
+        "j": 2
+      },
+      "esperado": 3
+    },
+    {
+      "semilla": "caso-12",
+      "opciones": {
+        "tipo": "maximo"
+      },
+      "entrada": {
+        "idea": "vistas",
+        "tipo": "maximo",
+        "fr": [
+          3,
+          2,
+          2
+        ],
+        "la": [
+          1,
+          1,
+          3
+        ]
+      },
+      "esperado": 13
+    },
+    {
+      "semilla": "caso-13",
+      "opciones": {
+        "tipo": "minimo"
+      },
+      "entrada": {
+        "idea": "vistas",
+        "tipo": "minimo",
+        "fr": [
+          1,
+          3,
+          3
+        ],
+        "la": [
+          3,
+          3,
+          3
+        ]
+      },
+      "esperado": 10
+    },
+    {
+      "semilla": "caso-14",
+      "opciones": {
+        "tipo": "ocultos"
+      },
+      "entrada": {
+        "idea": "vistas",
+        "tipo": "ocultos",
+        "M": [
+          [
+            3,
+            0,
+            1
+          ],
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            2,
+            3,
+            3
+          ]
+        ]
+      },
+      "esperado": 6
+    },
+    {
+      "semilla": "caso-15",
+      "opciones": {
+        "tipo": "opuesta"
+      },
+      "entrada": {
+        "idea": "desarrollos",
+        "tipo": "opuesta",
+        "cs": [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "x": "E"
+      },
+      "esperado": "D"
+    },
+    {
+      "semilla": "caso-16",
+      "opciones": {
+        "tipo": "cierra"
+      },
+      "entrada": {
+        "idea": "desarrollos",
+        "tipo": "cierra",
+        "cs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "esperado": "no"
+    },
+    {
+      "semilla": "caso-17",
+      "opciones": {
+        "tipo": "trio"
+      },
+      "entrada": {
+        "idea": "desarrollos",
+        "tipo": "trio",
+        "cs": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "ok": "ACF"
+      },
+      "esperado": "ACF"
+    }
+  ]
+}

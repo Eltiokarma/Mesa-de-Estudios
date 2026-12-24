@@ -400,6 +400,50 @@
     "TP-01-area": {
       "respaldo": "parcial",
       "describe": "Calcula el área (cuenta cuadritos) en vez del contorno"
+    },
+    "RU-vueltas-del-eje": {
+      "respaldo": "hipotesis",
+      "describe": "Se queda en las vueltas del eje de B y no pasa el contacto C–D (RMT-RUE-2, etapa 20)"
+    },
+    "RU-faja-iguala-vueltas": {
+      "respaldo": "hipotesis",
+      "describe": "Cree que la faja iguala vueltas, no el largo de borde (RME28)"
+    },
+    "RU-dientes-que-pasan": {
+      "respaldo": "hipotesis",
+      "describe": "Da los dientes que pasan por el contacto, sin dividir (RMT-RUE-4, etapa 20)"
+    },
+    "RU-producto": {
+      "respaldo": "hipotesis",
+      "describe": "Usa el producto de los dientes en vez del MCM (RME28)"
+    },
+    "RU-vueltas-de-la-otra": {
+      "respaldo": "hipotesis",
+      "describe": "Da las vueltas de la otra rueda (RMT-RUE-2, etapa 20)"
+    },
+    "RV-dos-por-fila": {
+      "respaldo": "hipotesis",
+      "describe": "Duplica en cada fila, como si siempre hubiera dos letras a elegir (RMT-RUT-17, etapa 20)"
+    },
+    "RV-cuenta-letras": {
+      "respaldo": "hipotesis",
+      "describe": "Cuenta las letras del cartel en vez de las lecturas (RMT-RUT-16, etapa 20)"
+    },
+    "RV-letras-palabra": {
+      "respaldo": "hipotesis",
+      "describe": "Da el número de letras de la palabra (RMT-RUT-15, etapa 20)"
+    },
+    "RV-suma-vistas": {
+      "respaldo": "hipotesis",
+      "describe": "Suma las dos vistas y cuenta dos veces lo que se ve de frente y de lado (RME5)"
+    },
+    "RV-minimo": {
+      "respaldo": "hipotesis",
+      "describe": "Da la pila con menos cajas cuando se pide la de más (RME5)"
+    },
+    "RV-repite-frente": {
+      "respaldo": "hipotesis",
+      "describe": "Repite la vista de frente en las tres filas sin respetar la de lado (RME5)"
     }
   },
   "pares": [
@@ -2871,6 +2915,304 @@
             "texto": "60 cm",
             "valor": 60,
             "error": "TP-01-area"
+          }
+        ]
+      }
+    },
+    {
+      "par": "ru-01",
+      "plantilla": "rm-ruedas-ideas",
+      "unidad": "razonamiento-matematico.ruedas-poleas-engranajes",
+      "nombreUnidad": "Ruedas, poleas y engranajes",
+      "mide": "Por la faja pasa el mismo largo de borde; en un mismo eje, las mismas vueltas; en el contacto, los mismos dientes",
+      "A": {
+        "enunciado": "En una máquina, la polea A tiene 12 cm de radio y mueve con una faja a la polea B, de 4 cm. B comparte eje con un engranaje C de 30 dientes, que engrana con D, de 18. Si A da 3 vueltas, ¿cuántas da D?",
+        "datos": {
+          "ra": 12,
+          "rb": 4,
+          "zc": 30,
+          "zd": 18,
+          "na": 3
+        },
+        "opciones": [
+          {
+            "texto": "9",
+            "valor": 9,
+            "error": "RU-vueltas-del-eje"
+          },
+          {
+            "texto": "15",
+            "valor": 15,
+            "correcta": true
+          },
+          {
+            "texto": "5",
+            "valor": 5,
+            "error": "RU-faja-iguala-vueltas"
+          },
+          {
+            "texto": "270",
+            "valor": 270,
+            "error": "RU-dientes-que-pasan"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "En una máquina, la polea A tiene 10 cm de radio y mueve con una faja a la polea B, de 5 cm. B comparte eje con un engranaje C de 36 dientes, que engrana con D, de 24. Si A da 4 vueltas, ¿cuántas da D?",
+        "datos": {
+          "ra": 10,
+          "rb": 5,
+          "zc": 36,
+          "zd": 24,
+          "na": 4
+        },
+        "opciones": [
+          {
+            "texto": "6",
+            "valor": 6,
+            "error": "RU-faja-iguala-vueltas"
+          },
+          {
+            "texto": "288",
+            "valor": 288,
+            "error": "RU-dientes-que-pasan"
+          },
+          {
+            "texto": "12",
+            "valor": 12,
+            "correcta": true
+          },
+          {
+            "texto": "8",
+            "valor": 8,
+            "error": "RU-vueltas-del-eje"
+          }
+        ]
+      }
+    },
+    {
+      "par": "ru-02",
+      "plantilla": "rm-ruedas-ideas",
+      "unidad": "razonamiento-matematico.ruedas-poleas-engranajes",
+      "nombreUnidad": "Ruedas, poleas y engranajes",
+      "mide": "Las marcas vuelven a encontrarse cuando pasó el MCM de los dientes, no su producto",
+      "A": {
+        "enunciado": "Dos ruedas dentadas engranadas tienen 26 y 39 dientes. Se pinta un punto en el diente de cada una que está en el contacto. ¿Cuántas vueltas habrá dado la de 26 dientes cuando los dos puntos se encuentren otra vez por primera vez?",
+        "datos": {
+          "za": 26,
+          "zb": 39
+        },
+        "opciones": [
+          {
+            "texto": "39",
+            "valor": 39,
+            "error": "RU-producto"
+          },
+          {
+            "texto": "2",
+            "valor": 2,
+            "error": "RU-vueltas-de-la-otra"
+          },
+          {
+            "texto": "3",
+            "valor": 3,
+            "correcta": true
+          },
+          {
+            "texto": "78",
+            "valor": 78,
+            "error": "RU-dientes-que-pasan"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Dos ruedas dentadas engranadas tienen 27 y 45 dientes. Se pinta un punto en el diente de cada una que está en el contacto. ¿Cuántas vueltas habrá dado la de 27 dientes cuando los dos puntos se encuentren otra vez por primera vez?",
+        "datos": {
+          "za": 27,
+          "zb": 45
+        },
+        "opciones": [
+          {
+            "texto": "5",
+            "valor": 5,
+            "correcta": true
+          },
+          {
+            "texto": "135",
+            "valor": 135,
+            "error": "RU-dientes-que-pasan"
+          },
+          {
+            "texto": "45",
+            "valor": 45,
+            "error": "RU-producto"
+          },
+          {
+            "texto": "3",
+            "valor": 3,
+            "error": "RU-vueltas-de-la-otra"
+          }
+        ]
+      }
+    },
+    {
+      "par": "rv-01",
+      "plantilla": "rm-rutas-ideas",
+      "unidad": "razonamiento-matematico.rutas-y-visualizacion-espacial",
+      "nombreUnidad": "Rutas y visualización espacial",
+      "mide": "A cada letra del cartel llegan las lecturas de las letras unidas a ella desde arriba: se suman fila por fila, también cuando el cartel se angosta",
+      "A": {
+        "enunciado": "En una pizarra se arma un cartel con las letras de TEJIDO, en renglones centrados: arriba una T; debajo, dos E; luego, tres J; después, cuatro I; luego, cinco D; y al pie, cuatro O. Para deletrear TEJIDO se parte de la T y en cada renglón se baja a una de las letras más cercanas, hasta cualquiera de las O. ¿Cuántos recorridos distintos deletrean TEJIDO?",
+        "datos": {
+          "modelo": {
+            "anchos": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              4
+            ]
+          }
+        },
+        "opciones": [
+          {
+            "texto": "19",
+            "valor": 19,
+            "error": "RV-cuenta-letras"
+          },
+          {
+            "texto": "32",
+            "valor": 32,
+            "error": "RV-dos-por-fila"
+          },
+          {
+            "texto": "30",
+            "valor": 30,
+            "correcta": true
+          },
+          {
+            "texto": "6",
+            "valor": 6,
+            "error": "RV-letras-palabra"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "En una pizarra se arma un cartel con las letras de QUENAS, en renglones centrados: arriba una Q; debajo, dos U; luego, tres E; después, cuatro N; luego, tres A; y al pie, dos S. Para deletrear QUENAS se parte de la Q y en cada renglón se baja a una de las letras más cercanas, hasta cualquiera de las S. ¿Cuántos recorridos distintos deletrean QUENAS?",
+        "datos": {
+          "modelo": {
+            "anchos": [
+              1,
+              2,
+              3,
+              4,
+              3,
+              2
+            ]
+          }
+        },
+        "opciones": [
+          {
+            "texto": "6",
+            "valor": 6,
+            "error": "RV-letras-palabra"
+          },
+          {
+            "texto": "20",
+            "valor": 20,
+            "correcta": true
+          },
+          {
+            "texto": "15",
+            "valor": 15,
+            "error": "RV-cuenta-letras"
+          },
+          {
+            "texto": "32",
+            "valor": 32,
+            "error": "RV-dos-por-fila"
+          }
+        ]
+      }
+    },
+    {
+      "par": "rv-02",
+      "plantilla": "rm-rutas-ideas",
+      "unidad": "razonamiento-matematico.rutas-y-visualizacion-espacial",
+      "nombreUnidad": "Rutas y visualización espacial",
+      "mide": "Con dos vistas, en cada casilla caben como mucho tantas cajas como el menor de sus dos límites",
+      "A": {
+        "enunciado": "Sobre un tablero de 3 × 3 se apilan dados idénticos. Mirados de cara, de izquierda a derecha, los montones más altos de cada columna tienen 3, 2 y 2 dados. Mirados por el costado derecho, empezando por el renglón más cercano, tienen 2, 3 y 1. ¿Cuál es la mayor cantidad de dados posible?",
+        "datos": {
+          "fr": [
+            3,
+            2,
+            2
+          ],
+          "la": [
+            2,
+            3,
+            1
+          ]
+        },
+        "opciones": [
+          {
+            "texto": "13",
+            "valor": 13,
+            "error": "RV-suma-vistas"
+          },
+          {
+            "texto": "8",
+            "valor": 8,
+            "error": "RV-minimo"
+          },
+          {
+            "texto": "21",
+            "valor": 21,
+            "error": "RV-repite-frente"
+          },
+          {
+            "texto": "16",
+            "valor": 16,
+            "correcta": true
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Sobre un tablero de 3 × 3 se apilan dados idénticos. Mirados de cara, de izquierda a derecha, los montones más altos de cada columna tienen 2, 3 y 3 dados. Mirados por el costado derecho, empezando por el renglón más cercano, tienen 3, 1 y 2. ¿Cuál es la mayor cantidad de dados posible?",
+        "datos": {
+          "fr": [
+            2,
+            3,
+            3
+          ],
+          "la": [
+            3,
+            1,
+            2
+          ]
+        },
+        "opciones": [
+          {
+            "texto": "17",
+            "valor": 17,
+            "correcta": true
+          },
+          {
+            "texto": "24",
+            "valor": 24,
+            "error": "RV-repite-frente"
+          },
+          {
+            "texto": "14",
+            "valor": 14,
+            "error": "RV-suma-vistas"
+          },
+          {
+            "texto": "9",
+            "valor": 9,
+            "error": "RV-minimo"
           }
         ]
       }

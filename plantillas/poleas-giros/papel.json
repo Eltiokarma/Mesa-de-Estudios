@@ -6,7 +6,7 @@
     {
       "id": "p1",
       "nivel": "básico",
-      "enunciado": "Hay 7 poleas en fila: A, B, C, D, E, F y G. B está unida a A por una faja cruzada (en forma de 8). C está unida a B por una faja cruzada (en forma de 8). D está en contacto con C y gira sin resbalar. E está unida a D por una faja abierta. F está unida a E por una faja cruzada (en forma de 8). G está unida a F por una faja cruzada (en forma de 8). La polea A gira en sentido antihorario. Nada resbala. ¿Qué poleas giran en sentido antihorario? Alternativas: A) A, B y C   B) A, C, E y G   C) B, D, E y G   D) A, C y F   E) A, C, D, E y G",
+      "enunciado": "Hay 7 poleas en fila: A, B, C, D, E, F y G. B está unida a A por una faja cruzada (en forma de 8). C está unida a B por una faja cruzada (en forma de 8). D está en contacto con C y gira sin resbalar. E está unida a D por una faja abierta. F está unida a E por una faja cruzada (en forma de 8). G está unida a F por una faja cruzada (en forma de 8). La polea A gira en sentido antihorario. Nada resbala. ¿Qué poleas giran en sentido antihorario? Datos: La faja abierta y el mismo eje conservan el sentido de giro. La faja cruzada y el contacto lo invierten. Alternativas: A) A, B y C   B) A, C, E y G   C) B, D, E y G   D) A, C y F   E) A, C, D, E y G",
       "respuesta": "D) A, C y F",
       "pasos": [
         "La faja abierta y el mismo eje conservan el sentido; la faja cruzada y el contacto lo invierten.",
@@ -17,7 +17,7 @@
     {
       "id": "p2",
       "nivel": "básico",
-      "enunciado": "Dos ruedas tangentes giran sin resbalar: A, de 18 cm de radio, y B, de 4 cm de radio. Al empezar, un punto marcado en el borde de A y otro marcado en el borde de B están en contacto. ¿Cuántas vueltas habrá dado A cuando los puntos marcados se hayan vuelto a tocar 2 veces (sin contar el inicio)? Alternativas: A) 72 vueltas   B) 2 vueltas   C) 4 vueltas   D) 18 vueltas   E) 8 vueltas",
+      "enunciado": "Dos ruedas tangentes giran sin resbalar: A, de 18 cm de radio, y B, de 4 cm de radio. Al empezar, un punto marcado en el borde de A y otro marcado en el borde de B están en contacto. ¿Cuántas vueltas habrá dado A cuando los puntos marcados se hayan vuelto a tocar 2 veces (sin contar el inicio)? Datos: Las marcas vuelven a juntarse cuando pasó un múltiplo común de lo que tarda cada una. MCM: el menor múltiplo común, mayor que 0. Alternativas: A) 72 vueltas   B) 2 vueltas   C) 4 vueltas   D) 18 vueltas   E) 8 vueltas",
       "respuesta": "C) 4 vueltas",
       "pasos": [
         "Las ruedas tangentes recorren el mismo arco en el punto de contacto.",
@@ -28,7 +28,7 @@
     {
       "id": "p3",
       "nivel": "básico",
-      "enunciado": "Las poleas P y Q tienen dos gargantas cada una, fijas a su eje: P de 10 cm y 8 cm de radio; Q de 10 cm y 40 cm. Una faja cruzada (en forma de 8) une la garganta de 8 cm de P con la de 10 cm de Q. Del lado izquierdo de la garganta de 10 cm de P cuelga el bloque X, y del lado derecho de la garganta de 40 cm de Q cuelga el bloque Y. Nada resbala. Si el bloque X baja 4 cm, ¿cuánto y en qué sentido se mueve el bloque Y? Alternativas: A) sube 12,8 cm   B) baja 1,25 cm   C) baja 12,8 cm   D) baja 16 cm   E) baja 4 cm",
+      "enunciado": "Las poleas P y Q tienen dos gargantas cada una, fijas a su eje: P de 10 cm y 8 cm de radio; Q de 10 cm y 40 cm. Una faja cruzada (en forma de 8) une la garganta de 8 cm de P con la de 10 cm de Q. Del lado izquierdo de la garganta de 10 cm de P cuelga el bloque X, y del lado derecho de la garganta de 40 cm de Q cuelga el bloque Y. Nada resbala. Si el bloque X baja 4 cm, ¿cuánto y en qué sentido se mueve el bloque Y? Datos: Garganta: el canal de la polea donde se enrolla la cuerda. En un mismo eje, lo enrollado va como el radio de la garganta. Con faja, el largo es igual en las dos gargantas que une. Alternativas: A) sube 12,8 cm   B) baja 1,25 cm   C) baja 12,8 cm   D) baja 16 cm   E) baja 4 cm",
       "respuesta": "C) baja 12,8 cm",
       "pasos": [
         "En P, mismo eje: la garganta de la faja mueve 4 · 8/10 = 3,2 cm de faja.",
@@ -40,7 +40,7 @@
     {
       "id": "p4",
       "nivel": "intermedio",
-      "enunciado": "Las poleas A, de 24 cm de radio, y B, de 16 cm de radio, están unidas por una faja abierta que no resbala. Al empezar, cada una tiene una marca en su punto más alto. ¿Cuántas vueltas habrá dado A cuando las dos marcas hayan coincidido arriba 4 veces (sin contar el inicio)? Alternativas: A) 6 vueltas   B) 64 vueltas   C) 8 vueltas   D) 12 vueltas   E) 192 vueltas",
+      "enunciado": "Las poleas A, de 24 cm de radio, y B, de 16 cm de radio, están unidas por una faja abierta que no resbala. Al empezar, cada una tiene una marca en su punto más alto. ¿Cuántas vueltas habrá dado A cuando las dos marcas hayan coincidido arriba 4 veces (sin contar el inicio)? Datos: Las marcas vuelven a juntarse cuando pasó un múltiplo común de lo que tarda cada una. MCM: el menor múltiplo común, mayor que 0. Alternativas: A) 6 vueltas   B) 64 vueltas   C) 8 vueltas   D) 12 vueltas   E) 192 vueltas",
       "respuesta": "C) 8 vueltas",
       "pasos": [
         "La faja hace avanzar el borde de A y el de B el mismo arco.",
@@ -51,7 +51,7 @@
     {
       "id": "p5",
       "nivel": "intermedio",
-      "enunciado": "Dos ruedas tangentes giran sin resbalar: A, de 15 cm de radio, y B, de 21 cm de radio. Al empezar, un punto marcado en el borde de A y otro marcado en el borde de B están en contacto. ¿Cuántas vueltas habrá dado A cuando los puntos marcados se hayan vuelto a tocar 3 veces (sin contar el inicio)? Alternativas: A) 63 vueltas   B) 21 vueltas   C) 14 vueltas   D) 315 vueltas   E) 15 vueltas",
+      "enunciado": "Dos ruedas tangentes giran sin resbalar: A, de 15 cm de radio, y B, de 21 cm de radio. Al empezar, un punto marcado en el borde de A y otro marcado en el borde de B están en contacto. ¿Cuántas vueltas habrá dado A cuando los puntos marcados se hayan vuelto a tocar 3 veces (sin contar el inicio)? Datos: Las marcas vuelven a juntarse cuando pasó un múltiplo común de lo que tarda cada una. MCM: el menor múltiplo común, mayor que 0. Alternativas: A) 63 vueltas   B) 21 vueltas   C) 14 vueltas   D) 315 vueltas   E) 15 vueltas",
       "respuesta": "B) 21 vueltas",
       "pasos": [
         "Las ruedas tangentes recorren el mismo arco en el punto de contacto.",
@@ -62,7 +62,7 @@
     {
       "id": "p6",
       "nivel": "intermedio",
-      "enunciado": "Una polea tiene dos gargantas fijas al mismo eje, de 15 cm y 30 cm de radio. Del lado derecho de la garganta de 15 cm cuelga el bloque X, y del lado derecho de la garganta de 30 cm cuelga el bloque Y. Cada cuerda está enrollada en su garganta y no resbala. Si el bloque X sube 6 cm, ¿cuánto y en qué sentido se mueve el bloque Y? Alternativas: A) sube 6 cm   B) sube 12 cm   C) sube 3 cm   D) baja 12 cm   E) baja 6 cm",
+      "enunciado": "Una polea tiene dos gargantas fijas al mismo eje, de 15 cm y 30 cm de radio. Del lado derecho de la garganta de 15 cm cuelga el bloque X, y del lado derecho de la garganta de 30 cm cuelga el bloque Y. Cada cuerda está enrollada en su garganta y no resbala. Si el bloque X sube 6 cm, ¿cuánto y en qué sentido se mueve el bloque Y? Datos: Garganta: el canal de la polea donde se enrolla la cuerda. En un mismo eje, lo enrollado va como el radio de la garganta. Con faja, el largo es igual en las dos gargantas que une. Alternativas: A) sube 6 cm   B) sube 12 cm   C) sube 3 cm   D) baja 12 cm   E) baja 6 cm",
       "respuesta": "B) sube 12 cm",
       "pasos": [
         "Las dos gargantas giran el mismo ángulo. Lo que enrolla cada una va como su radio: Y se mueve 6 · 30/15 = 12 cm.",
@@ -72,7 +72,7 @@
     {
       "id": "p7",
       "nivel": "avanzado",
-      "enunciado": "Una polea tiene dos gargantas fijas al mismo eje, de 15 cm y 10 cm de radio. Del lado izquierdo de la garganta de 15 cm cuelga el bloque X, y del lado derecho de la garganta de 10 cm cuelga el bloque Y. Cada cuerda está enrollada en su garganta y no resbala. Si el bloque X sube 15 cm, ¿cuánto y en qué sentido se mueve el bloque Y? Alternativas: A) baja 22,5 cm   B) baja 15 cm   C) sube 15 cm   D) sube 10 cm   E) baja 10 cm",
+      "enunciado": "Una polea tiene dos gargantas fijas al mismo eje, de 15 cm y 10 cm de radio. Del lado izquierdo de la garganta de 15 cm cuelga el bloque X, y del lado derecho de la garganta de 10 cm cuelga el bloque Y. Cada cuerda está enrollada en su garganta y no resbala. Si el bloque X sube 15 cm, ¿cuánto y en qué sentido se mueve el bloque Y? Datos: Garganta: el canal de la polea donde se enrolla la cuerda. En un mismo eje, lo enrollado va como el radio de la garganta. Con faja, el largo es igual en las dos gargantas que une. Alternativas: A) baja 22,5 cm   B) baja 15 cm   C) sube 15 cm   D) sube 10 cm   E) baja 10 cm",
       "respuesta": "E) baja 10 cm",
       "pasos": [
         "Las dos gargantas giran el mismo ángulo. Lo que enrolla cada una va como su radio: Y se mueve 15 · 10/15 = 10 cm.",
@@ -82,7 +82,7 @@
     {
       "id": "p8",
       "nivel": "avanzado",
-      "enunciado": "Una polea tiene dos gargantas fijas al mismo eje, de 25 cm y 10 cm de radio. Del lado derecho de la garganta de 25 cm cuelga el bloque X, y del lado izquierdo de la garganta de 10 cm cuelga el bloque Y. Cada cuerda está enrollada en su garganta y no resbala. Si el bloque X baja 10 cm, ¿cuánto y en qué sentido se mueve el bloque Y? Alternativas: A) sube 25 cm   B) sube 10 cm   C) sube 4 cm   D) baja 4 cm   E) baja 10 cm",
+      "enunciado": "Una polea tiene dos gargantas fijas al mismo eje, de 25 cm y 10 cm de radio. Del lado derecho de la garganta de 25 cm cuelga el bloque X, y del lado izquierdo de la garganta de 10 cm cuelga el bloque Y. Cada cuerda está enrollada en su garganta y no resbala. Si el bloque X baja 10 cm, ¿cuánto y en qué sentido se mueve el bloque Y? Datos: Garganta: el canal de la polea donde se enrolla la cuerda. En un mismo eje, lo enrollado va como el radio de la garganta. Con faja, el largo es igual en las dos gargantas que une. Alternativas: A) sube 25 cm   B) sube 10 cm   C) sube 4 cm   D) baja 4 cm   E) baja 10 cm",
       "respuesta": "C) sube 4 cm",
       "pasos": [
         "Las dos gargantas giran el mismo ángulo. Lo que enrolla cada una va como su radio: Y se mueve 10 · 10/25 = 4 cm.",

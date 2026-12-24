@@ -47,11 +47,14 @@
   // derecha); dist: distancia entre ejes de una faja o una cadena (cm); capa: 0 adelante, 1 detrás (ruedas en un eje).
   // rotulo: de qué lado de la rueda va su rótulo (grados); rot de una unión: [grados, cm], cuánto se corre su rótulo.
   const CASOS = [
+    // Colores (regla 4, los de la teoría de la unidad): A naranja (c-o), B turquesa (c-i); C, D y la rueda de la bicicleta,
+    // sin color de variable (color: null: la pieza las pinta en un tono neutro y su rótulo va en tinta). Antes C iba en
+    // verde y D en violeta, y en la teoría y en las mesas planas van en tinta (segunda auditoría de la etapa 20, 24 dic).
     { id: 'tren', titulo: 'Tren de tres engranajes', vista: { giro: 12, inclinacion: 12 },
       ruedas: [
         { id: 'A', tipo: 'engranaje', z: 24, modulo: 0.5, color: 'c-o', rotulo: 90 },
         { id: 'B', tipo: 'engranaje', z: 12, modulo: 0.5, color: 'c-i', rotulo: -90 },
-        { id: 'C', tipo: 'engranaje', z: 36, modulo: 0.5, color: 'c-d', rotulo: 90 },
+        { id: 'C', tipo: 'engranaje', z: 36, modulo: 0.5, color: null, rotulo: 90 },
       ],
       uniones: [{ de: 'A', a: 'B', tipo: 'contacto', dir: -14, rot: [100, 4.2] }, { de: 'B', a: 'C', tipo: 'contacto', dir: 14, rot: [-25, 7] }],
       entrada: 'A', salida: 'C' },
@@ -75,8 +78,8 @@
       ruedas: [
         { id: 'A', tipo: 'engranaje', z: 30, modulo: 0.5, color: 'c-o', rotulo: -90, capa: 0 },
         { id: 'B', tipo: 'engranaje', z: 10, modulo: 0.5, color: 'c-i', rotulo: -90, capa: 0 },
-        { id: 'C', tipo: 'engranaje', z: 40, modulo: 0.5, color: 'c-d', rotulo: 90, capa: 1 },
-        { id: 'D', tipo: 'engranaje', z: 20, modulo: 0.5, color: 'c-f', rotulo: 90, capa: 1 },
+        { id: 'C', tipo: 'engranaje', z: 40, modulo: 0.5, color: null, rotulo: 90, capa: 1 },
+        { id: 'D', tipo: 'engranaje', z: 20, modulo: 0.5, color: null, rotulo: 90, capa: 1 },
       ],
       uniones: [{ de: 'A', a: 'B', tipo: 'contacto', dir: 0, rot: [90, 3] }, { de: 'B', a: 'C', tipo: 'eje' }, { de: 'C', a: 'D', tipo: 'contacto', dir: 0, rot: [-30, 11] }],
       entrada: 'A', salida: 'D' },
@@ -86,7 +89,7 @@
       ruedas: [
         { id: 'A', nombre: 'Plato', tipo: 'engranaje', z: 48, modulo: 1.27 / Math.PI, color: 'c-o', rotulo: -90, pedal: true },
         { id: 'B', nombre: 'Piñón', tipo: 'engranaje', z: 16, modulo: 1.27 / Math.PI, color: 'c-i', rotulo: -90, capa: 0 },
-        { id: 'C', nombre: 'Rueda', tipo: 'rueda', r: 35, color: 'c-d', rotulo: 90, capa: 1 },
+        { id: 'C', nombre: 'Rueda', tipo: 'rueda', r: 35, color: null, rotulo: 90, capa: 1 },
       ],
       uniones: [{ de: 'A', a: 'B', tipo: 'cadena', dir: 180, dist: 42, rot: [90, 5] }, { de: 'B', a: 'C', tipo: 'eje' }],
       entrada: 'A', salida: 'C' },
@@ -94,8 +97,8 @@
       ruedas: [
         { id: 'A', tipo: 'polea', r: 12, color: 'c-o', rotulo: -90, capa: 1 },   // abajo: arriba lo pisaba el rótulo de la faja
         { id: 'B', tipo: 'polea', r: 4, color: 'c-i', rotulo: 90, capa: 1 },
-        { id: 'C', tipo: 'engranaje', z: 15, modulo: 0.5, color: 'c-d', rotulo: -150, capa: 0 },
-        { id: 'D', tipo: 'engranaje', z: 45, modulo: 0.5, color: 'c-f', rotulo: -90, capa: 0 },
+        { id: 'C', tipo: 'engranaje', z: 15, modulo: 0.5, color: null, rotulo: -150, capa: 0 },
+        { id: 'D', tipo: 'engranaje', z: 45, modulo: 0.5, color: null, rotulo: -90, capa: 0 },
       ],
       uniones: [{ de: 'A', a: 'B', tipo: 'faja', dir: 0, dist: 32, rot: [150, 7] }, { de: 'B', a: 'C', tipo: 'eje' }, { de: 'C', a: 'D', tipo: 'contacto', dir: -50, rot: [-5, 13.5] }],
       entrada: 'A', salida: 'D' },

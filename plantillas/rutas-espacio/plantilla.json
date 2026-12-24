@@ -6,7 +6,7 @@
     "razonamiento-matematico.rutas-y-visualizacion-espacial",
     "razonamiento-matematico.trazos-y-perimetros"
   ],
-  "rehacer": ["razonamiento-matematico.trazos-y-perimetros"],
+  "rehacer": ["razonamiento-matematico.trazos-y-perimetros", "razonamiento-matematico.rutas-y-visualizacion-espacial"],
   "estado": "borrador",
   "version": "0.1.0",
   "escena": "index.html",
