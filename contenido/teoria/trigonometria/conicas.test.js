@@ -299,3 +299,28 @@ test('cada letra rotulada en las mesas del laboratorio tiene el color de la teor
     assert.ok(!/var\(--c-d/.test(svg), `${caso}: queda verde en la mesa 3D`);
   }
 });
+
+// Segunda auditoría (24 dic 2026): en las mesas 2D la curva iba en carmín, el color de c (en «Cuerda y focos libres»
+// salían juntas), y la recta de «Recta contra parábola» en naranja con su corte llamado k. Ahora siguen la tabla de la
+// teoría: curvas en tinta; la recta que se mueve, m y n en carmín, como la regla de la idea 5; el contacto, en violeta.
+test('mesas 2D: curvas en tinta, la recta que se mueve en carmín y su corte se llama n', () => {
+  const mesa = id => def.laboratorio.find(m => m.id === id);
+  assert.equal(mesa('foco-y-directriz').dibujo({ x: 2, y: 1, p: 1 }).datos.curvas[0].color, 'tinta');
+  assert.equal(mesa('foco-y-directriz').dibujo({ x: 2, y: 1, p: 1 }).datos.puntos[1].color, 'f', 'P sobre la curva: cumple');
+  assert.equal(mesa('cuerda-libre').dibujo({ a: 5, c: 3, t: 60 }).datos.curvas[0].color, 'tinta');
+  const rp = mesa('recta-y-parabola'), d2 = rp.dibujo({ m: 0.5, k: 0.5 }).datos, d1 = rp.dibujo({ m: 1, k: -1 }).datos;
+  assert.equal(d2.curvas[0].color, 'tinta'); assert.equal(d2.segmentos[0].color, 'h');
+  assert.deepEqual(d2.puntos.map(q => q.color), ['h', 'h']); assert.deepEqual(d1.puntos.map(q => q.color), ['f']);
+  // El control conserva su id (casos guardados) y muestra la letra de la teoría.
+  assert.deepEqual(rp.controles.map(c => [c.id, c.etiqueta, c.color]), [['m', 'm', 'c-h'], ['k', 'n', 'c-h']]);
+  assert.match(plano(rp.lectura({ m: 1, k: -1 })), /tangente: n = −m² = −1/);
+  for (const r of rp.invitaciones) assert.doesNotMatch(r.texto + ' ' + r.bien, /\bk\b/);
+  for (const id of ['foco-y-directriz', 'cuerda-libre']) for (const a of mesa(id).arrastres) if (/ P\b/.test(a.etiqueta)) assert.equal(a.color, undefined, `${id}: la manija de P no va en carmín`);
+  assert.match(plano(mesa('foco-y-directriz').lectura({ x: 2, y: 1, p: 1 })), /PF = 2 /);
+  assert.match(plano(mesa('foco-y-directriz').lectura({ x: 1, y: 2, p: 1 })), /PF ≈ 1,41/);
+});
+
+test('los enunciados de la hipérbola no dicen «a ellos» de antenas ni boyas; el alt de la regla no escribe «+ −»', () => {
+  for (let s = 0; s < 200; s++) for (const c of [idea('hiperbola').ahoraTu.generar(s), idea('hiperbola').resuelve.generar(s)]) assert.doesNotMatch(plano(c.pregunta), /a ellos/);
+  assert.match(idea('recta-tangente').juega.dibujo({ n: -6.25 }).datos.alt, /\(3\/4\)x − 6,25:/);
+});
