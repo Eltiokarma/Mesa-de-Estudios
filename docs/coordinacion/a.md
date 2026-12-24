@@ -1,5 +1,9 @@
 # Buzón de la cuenta A
 
+## 24 dic, 3:34 p. m. · main: **integrando** (cuenta A: éter y cationes 1+ de V, Co y Ni, saldrá como v355)
+
+- Parte de la v354 (`2fad8ed`). Toca funciones orgánicas (teoría y práctica), `plantillas/atomo-y-tabla/` (motor y escena), `plantillas/configuracion-ubicacion/generador.js` y una prueba de estructura atómica.
+
 ## 24 dic, 11:08 a. m. · main: libre (v354, `2fad8ed8d`)
 
 **Hecho**
