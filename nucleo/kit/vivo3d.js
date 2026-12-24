@@ -42,7 +42,7 @@
  *                                          estudio, sombra de contacto, fondo con viñeta, brillo y movimiento del marco
  *                                          (nucleo/kit/ambiente3d.js; docs/3d.md, «Atmósfera de las mesas»). Opcional.
  *   }
- *   op = { alTocar?(objeto) }
+ *   op = { alTocar?(objeto), estudio?(T, ctx, spec) → la atmósfera que pone quien monta la pieza, en vez de spec.ambiente }
  *   h  = { SEG, ahorro, oscuro, varCss(n, porDefecto), material(color, extra), barra(de, a, r, color), flecha(de, a, r, color),
  *          etiqueta(pos, texto, { color?, letra? }) → el rótulo; h.moverEtiqueta(el, pos, texto?) lo mueve en mover,
  *          pedir() → pide un cuadro: para la transición propia de una pieza (geo-esquinas-3d anima cada corte),
@@ -169,14 +169,17 @@
       // En el laboratorio (.lab-vista, docs/laboratorio.md) el alto lo pone la pantalla: --lab-fig es lo que queda para
       // que el dibujo, su lectura y los controles se vean juntos. Ahí puede pasar de 340 px si hay lugar, o bajar de 220.
       const tope = caja.closest('.lab-vista') ? parseFloat(getComputedStyle(caja).getPropertyValue('--lab-fig')) : NaN;
-      const h = caja.closest('.te-lupa') ? Math.max(220, alto || w)
+      const h = caja.closest('.te-lupa, .m3-escena') ? Math.max(caja.closest('.m3-escena') ? 160 : 220, alto || w)
         : tope > 0 ? Math.max(160, Math.min(w, 520, tope - pie.offsetHeight)) : Math.max(220, Math.min(w, 340));
       renderer.setSize(w, h, false); cv.style.height = `${h}px`; camara.aspect = w / h; camara.updateProjectionMatrix(); pedir();
     };
     const ro = new ResizeObserver(tamano); ro.observe(caja);
     root.addEventListener && root.addEventListener('kit3d:medir', tamano);
     // Atmósfera opcional (spec.ambiente): cambia las luces, viste los materiales y mueve el marco (ambiente3d.js).
-    const amb = spec.ambiente && root.Kit && root.Kit.ambiente3d ? root.Kit.ambiente3d.crear(T, { escena, caja, cv, pie, ahorro: ah, oscuro,
+    // op.estudio (mesa nueva, 24 dic 2026): quien monta la pieza trae su propia luz, con la misma forma que ambiente3d.crear
+    // (app/sala/mesa3d-luz.js); vale para cualquier pieza, traiga o no spec.ambiente.
+    const crearAmbiente = op && op.estudio ? op.estudio : spec.ambiente && root.Kit && root.Kit.ambiente3d ? root.Kit.ambiente3d.crear : null;
+    const amb = crearAmbiente ? crearAmbiente(T, { escena, camara, caja, cv, pie, ahorro: ah, oscuro,
       leer: () => ({ giro, inc, dist }),
       fijar: v => { if (v.giro !== undefined) giro = v.giro; if (v.inc !== undefined) inc = Math.max(incMin(inc), v.inc); if (v.dist !== undefined) dist = v.dist; pedir(); },
       pedir }, spec) : null;
@@ -242,7 +245,7 @@
     // Android puede cortar el 3D (otra app pidió memoria, o la pantalla se apagó): montar pone el plano y lo rearma.
     cv.addEventListener('webglcontextlost', ev => { ev.preventDefault(); if (perdido) perdido(); });
     cv.addEventListener('wheel', ev => {
-      if (!ev.ctrlKey && !caja.closest('.te-lupa')) return;          // la rueda sola desplaza la página
+      if (!ev.ctrlKey && !caja.closest('.te-lupa, .m3-escena')) return;          // la rueda sola desplaza la página
       ev.preventDefault(); acercar(ev.deltaY < 0 ? 1.12 : 1 / 1.12);
     }, { passive: false });
 
