@@ -15,7 +15,8 @@
  *   objeto: 'mesa' | 'lamina' | 'espejo' | 'foto' | 'caja' | 'moneda' | null   el soporte de la escena
  *   figuras: [{ puntos: [[x, y], …], color: 'o'|'i'|'f'|'h'|null, relleno, discontinua, grueso, abierta,
  *              nombres: ['A', 'B', …] (uno por vértice; '' sin nombre), marca: índice del vértice con un punto lleno,
- *              foto: true (una montaña y un sol adentro: la foto), desde, hasta }]
+ *              foto: true (una montaña y un sol adentro: la foto), estrella: índice del vértice con una estrella,
+ *              tenue: true (borde fino y claro: la lámina transparente), desde, hasta }]
  *   puntos: [{ x, y, t, color, hueco, lado: [dx, dy], desde, hasta }]       un punto con su nombre
  *   lineas: [{ de: [x, y], a: [x, y], color, discontinua, grueso, flecha, desde, hasta }]
  *   arcos: [{ cx, cy, r, a0, a1, color, discontinua, flecha, grueso, desde, hasta }]   grados, antihorario desde el eje x
@@ -118,7 +119,7 @@
   // ---------- Colocador de rótulos (como en rm-trazos) ----------
   // Cada nombre de vértice y cada medida prueba sus lugares posibles en orden y se queda con el primero que no toca ningún
   // trazo, círculo ni otro rótulo y cabe en el lienzo. Los obstáculos son los elementos de todos los cortes: así un rótulo
-  // no salta de lugar al avanzar los pasos. Los números de los ejes van al final y se saltan si no tienen lugar.
+  // no salta de lugar al avanzar los pasos. Los números de los ejes van primero (con halo) y los demás los esquivan.
   const cajaTxt = (c, t, peso, tam = TAM) => { const w = T.ancho(t, tam, peso), x0 = c.ancla === 'middle' ? c.x - w / 2 : c.ancla === 'end' ? c.x - w : c.x; return { x0, y0: c.y - tam * 0.8, x1: x0 + w, y1: c.y + tam * 0.25 }; };
   function cortaSeg(b, sg, m) {
     const e = sg.w / 2 + m, x0 = b.x0 - e, x1 = b.x1 + e, y0 = b.y0 - e, y1 = b.y1 + e;
@@ -148,6 +149,7 @@
       const pts = f.puntos.map(p => [g.X(p[0]), g.Y(p[1])]);
       poli(pts, f.grueso ? 3.5 : 2.5, !f.abierta);
       if (f.marca !== undefined) circs.push({ x: pts[f.marca][0], y: pts[f.marca][1], r: 6 });
+      if (f.estrella !== undefined) circs.push({ x: pts[f.estrella][0], y: pts[f.estrella][1], r: 9 });
     }
     for (const l of d.lineas || []) {
       seg(g.X(l.de[0]), g.Y(l.de[1]), g.X(l.a[0]), g.Y(l.a[1]), l.flecha ? 9 : 3);
@@ -203,6 +205,22 @@
       return c;
     };
     const pos = { cotas: new Map(), nombres: new Map(), puntos: new Map(), numeros: [], textos: new Map() };
+    // Los números de los ejes van primero y van todos (auditoría y lector en frío del 23 dic: se saltaban el que chocaba y
+    // faltaban el −1, el 1 o el 2). Llevan un halo del color del fondo, así se leen aunque pase por encima un lado de la
+    // figura o el espejo; los nombres, medidas y textos se colocan después y los esquivan.
+    if (d.ejes && d.numeros) {
+      // Cada número prueba su lugar de siempre y, si choca con otro número (el −1 de un eje con el del otro), el otro lado.
+      const [x0, x1, y0, y1] = g.v, numCajas = [];
+      const ponN = (cands, t, peso, tam) => { for (const c of cands) { const b = cajaTxt(c, t, peso || 400, tam || TAMN); if (dentro(b) && !numCajas.some(o => cortaCaja(b, o, 1))) { numCajas.push(b); ob.cajas.push(b); pos.numeros.push([c, t, peso]); return; } } };
+      const ejeX = y0 <= 0 && 0 <= y1, ejeY = x0 <= 0 && 0 <= x1;
+      if (ejeX) for (let x = Math.floor(x0) + 1; x <= Math.ceil(x1) - 1; x++) if (x !== 0) ponN([{ x: g.X(x), y: g.Y(0) + 18, ancla: 'middle' }, { x: g.X(x), y: g.Y(0) - 7, ancla: 'middle' }], num(x));
+      if (ejeY) for (let y = Math.floor(y0) + 1; y <= Math.ceil(y1) - 1; y++) if (y !== 0) ponN([{ x: g.X(0) - 6, y: g.Y(y) + 5, ancla: 'end' }, { x: g.X(0) + 6, y: g.Y(y) + 5, ancla: 'start' }], num(y));
+      if (ejeX && ejeY) ponN([{ x: g.X(0) - 5, y: g.Y(0) + 15, ancla: 'end' }, { x: g.X(0) - 5, y: g.Y(0) - 5, ancla: 'end' }, { x: g.X(0) + 5, y: g.Y(0) + 15, ancla: 'start' }], 'O', 700, TAM);
+      const cxl = { x: g.X(x1) - 4, y: g.Y(0) - 8, ancla: 'end' }, bx = cajaTxt(cxl, 'x', 700);
+      if (ejeX && libre(bx)) { ob.cajas.push(bx); pos.numeros.push([cxl, 'x', 700]); }
+      const cyl = { x: g.X(0) + 9, y: g.Y(y1) + 12, ancla: 'start' }, by = cajaTxt(cyl, 'y', 700);
+      if (ejeY && libre(by)) { ob.cajas.push(by); pos.numeros.push([cyl, 'y', 700]); }
+    }
     // Los textos sueltos van primero, en su lugar o, si ahí pisan algo, corridos un poco hacia arriba, abajo o a un lado.
     for (const t of d.textos || []) {
       const x = g.X(t.x), y = g.Y(t.y) + 5, an = t.ancla || 'middle', cands = [];
@@ -223,25 +241,21 @@
       });
       pos.nombres.set(f, lista);
     }
-    if (d.ejes && d.numeros) {
-      const [x0, x1, y0, y1] = g.v;
-      const nx = [], ny = [];
-      if (y0 <= 0 && 0 <= y1) for (let x = Math.floor(x0) + 1; x <= Math.floor(x1) - 1; x++) if (x !== 0) nx.push(x);
-      if (x0 <= 0 && 0 <= x1) for (let y = Math.floor(y0) + 1; y <= Math.floor(y1) - 1; y++) if (y !== 0) ny.push(y);
-      if (x0 <= 0 && 0 <= x1 && y0 <= 0 && 0 <= y1) { const c = { x: g.X(0) - 6, y: g.Y(0) + 18, ancla: 'end' }, b = cajaTxt(c, 'O', 700); if (libre(b)) { ob.cajas.push(b); pos.numeros.push([c, 'O', 700]); } }
-      // Los números junto al origen se saltan: el «−1» de cada eje se montaba con la O y con el otro «−1».
-      const cercaO = v => v === -1;
-      for (const x of nx.filter(x => !cercaO(x))) { const c = { x: g.X(x), y: g.Y(0) + 18, ancla: 'middle' }, b = cajaTxt(c, num(x), 400, TAMN); if (libre(b)) { ob.cajas.push(b); pos.numeros.push([c, num(x)]); } }
-      for (const y of ny.filter(y => !cercaO(y))) { const c = { x: g.X(0) - 6, y: g.Y(y) + 5, ancla: 'end' }, b = cajaTxt(c, num(y), 400, TAMN); if (libre(b)) { ob.cajas.push(b); pos.numeros.push([c, num(y)]); } }
-      const cxl = { x: g.X(x1) - 4, y: g.Y(0) - 8, ancla: 'end' }, bx = cajaTxt(cxl, 'x', 700);
-      if (y0 <= 0 && 0 <= y1 && libre(bx)) { ob.cajas.push(bx); pos.numeros.push([cxl, 'x', 700]); }
-      const cyl = { x: g.X(0) + 9, y: g.Y(y1) + 12, ancla: 'start' }, by = cajaTxt(cyl, 'y', 700);
-      if (x0 <= 0 && 0 <= x1 && libre(by)) { ob.cajas.push(by); pos.numeros.push([cyl, 'y', 700]); }
-    }
     return pos;
   }
 
-  function dibujar(d, e = {}) {
+  // El espejo dice dónde está: «x = 2», «y = 2» o «eje x» (lector en frío, 23 dic), si la figura no trae ya ese rótulo.
+  function conRotuloEspejo(d) {
+    const e = d.espejo;
+    if (!e || (d.textos || []).some(t => /^[xy] = |^eje /.test(t.t))) return d;
+    const [x0, x1, y0, y1] = (d.ventana || [0, 10, 0, 6]), vert = e.x !== undefined, c = vert ? e.x : e.y;
+    const t = d.ejes ? (c === 0 ? (vert ? 'eje y' : 'eje x') : `${vert ? 'x' : 'y'} = ${num(c)}`) : null;
+    if (!t) return d;
+    const r = vert ? { x: c + 0.3, y: y1 - 0.45, t, color: 'h', ancla: 'start' } : { x: x1 - (x1 - x0) * 0.18, y: c + 0.5, t, color: 'h' };
+    return Object.assign({}, d, { textos: (d.textos || []).concat([r]) });
+  }
+  function dibujar(d0, e = {}) {
+    const d = conRotuloEspejo(d0);
     const g = geometria(d), corte = e.corte || 0, sel = l => (l || []).filter(x => ve(x, corte));
     const pos = colocar(d, g);
     let s = fondo(d, g);
@@ -249,7 +263,14 @@
     s += espejoSVG(d, g);
     for (const f of sel(d.figuras)) {
       const pts = f.puntos.map(p => [g.X(p[0]), g.Y(p[1])]), c = COL(f.color);
-      let h = camino(pts, { cerrado: !f.abierta, color: c, relleno: f.abierta ? undefined : f.relleno === undefined ? 0.14 : f.relleno, g: f.grueso ? 3.5 : 2.5, disc: f.discontinua });
+      let h = camino(pts, { cerrado: !f.abierta, color: c, relleno: f.abierta ? undefined : f.relleno === undefined ? 0.14 : f.relleno, g: f.grueso ? 3.5 : f.tenue ? 1.5 : 2.5, disc: f.discontinua });
+      if (f.tenue) h = h.replace(/\/>$/, ' stroke-opacity="0.45"/>');
+      if (f.estrella !== undefined) {
+        // Una estrella de cinco puntas en ese vértice (la que el juego pide llevar al casillero).
+        const [ex, ey] = pts[f.estrella], est = [];
+        for (let i = 0; i < 10; i++) { const t = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 3.6 : 8.5; est.push([ex + r * Math.cos(t), ey + r * Math.sin(t)]); }
+        h += f.discontinua ? camino(est, { cerrado: true, color: c, g: 1.5, disc: false }) : camino(est, { cerrado: true, color: c, relleno: 1, g: 1 });
+      }
       if (f.foto) h += fotoSVG(g, f.puntos, c);
       if (f.marca !== undefined) h += `<circle cx="${n(pts[f.marca][0])}" cy="${n(pts[f.marca][1])}" r="5" fill="${T.color(c)}"/>`;
       const nm = pos.nombres.get(f) || [];
@@ -282,7 +303,7 @@
       if (p) h += T.rotulo(p.x, p.y, c.t, { peso: 700, ancla: p.ancla, color: col });
       s += `<g class="kit-aparece">${h}</g>`;
     }
-    for (const [c, t, peso] of pos.numeros) s += T.rotulo(c.x, c.y, t, { ancla: c.ancla, peso: peso || 400, tam: peso ? TAM : TAMN });
+    for (const [c, t, peso] of pos.numeros) s += T.rotulo(c.x, c.y, t, { ancla: c.ancla, peso: peso || 400, tam: peso ? TAM : TAMN }).replace('<text', '<text data-halo="si" stroke="var(--card)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"');
     for (const t of sel(d.textos)) { const q = pos.textos.get(t); s += `<g class="kit-aparece">${T.rotulo(q.x, q.y, t.t, { color: COL(t.color), peso: t.peso || 700, ancla: q.ancla })}</g>`; }
     if (d.pie) s += T.rotulo(W / 2, g.base + PAD / 2 + 18, d.pie, { ancla: 'middle', peso: 700 });
     return T.svg(W, g.alto, s, { alt: alt(d) });

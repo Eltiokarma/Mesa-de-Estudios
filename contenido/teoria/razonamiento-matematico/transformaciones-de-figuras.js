@@ -14,10 +14,10 @@
  * Colores (molde §5b, un color por papel; la prueba de la unidad lo comprueba):
  *   i turquesa .. la figura original y sus datos: sus coordenadas, S, P, r.
  *   o naranja ... la imagen y lo que deja el movimiento: A′, la copia, el camino del centro, el arco, la región barrida.
- *   h carmín .... el movimiento: el paso (u; v), θ, el espejo (x = c), k.
+ *   h carmín .... el movimiento: el paso (u; v), θ, el espejo (x = c), k.
  *   f violeta ... lo pedido ya hallado. Nunca en una figura antes de responder.
  *   tinta ....... ejes, cuadrícula, nombres de puntos, a, b, n. Sin verde (va junto al naranja).
- * Letras (letras): x, y, u, v, O, θ, c, k, S, P, r, n, a, b. Coordenadas con punto y coma: (x; y).
+ * Letras (letras): x, y, u, v, O, θ, c, k, S, P, r, n, a, b. Coordenadas con punto y coma: (x; y).
  * Errores: M-TAM, M-DIR, M-MEZ, M-TRA, M-EJE, M-FIJO, M-ANG (documentados en la investigación), M-UNP, M-CEN (hipótesis
  * de la investigación); RME20, RME21 y RMT-TRF-1 a RMT-TRF-4 (de la versión de antes) y RMT-TRF-10 a RMT-TRF-16 (nuevos,
  * hipótesis). Todo número lo calcula el motor de la unidad (_motor): nada escrito a mano sin su «espera».
@@ -39,8 +39,10 @@
 })(typeof self !== 'undefined' ? self : this, function (Kit) {
   'use strict';
   const PZ = 'rm-movimientos';
-  const num = v => { const r = Math.round(v * 10000) / 10000; return String(Object.is(r, -0) ? 0 : r).replace('-', '−').replace('.', ','); };
-  const par = p => `(${num(p[0])}; ${num(p[1])})`;
+  // Desde 10 000, los miles van separados con un espacio fino («240 000»), como en el resto de la app.
+  const num = v => { const r = Math.round(v * 10000) / 10000; return String(Object.is(r, -0) ? 0 : r).replace('-', '−').replace(/^(−?)(\d{5,})/, (_, sg, d) => sg + d.replace(/\B(?=(\d{3})+$)/g, '\u202f')).replace('.', ','); };
+  // Un par no se parte en dos renglones: espacio sin corte después del punto y coma (lector en frío, 23 dic).
+  const par = p => `(${num(p[0])}; ${num(p[1])})`;
   const F = t => ({ v: 'c-f', t: String(t) });   // lo pedido, ya hallado
   const Q = t => ({ v: 'c-i', t: String(t) });   // la original y sus datos
   const O = t => ({ v: 'c-o', t: String(t) });   // la imagen, lo que deja el movimiento
@@ -132,19 +134,45 @@
   }
   // Un caso con sus alternativas: la correcta y las malas (cada una con su valor, su error y su explicación).
   // Para un ejemplo de nivel 3 se toman cuatro malas y la correcta va en la letra pedida.
-  function altsDe(c, letra) {
+  // ids (opcional): qué incorrectas van, en ese orden; sirve para que la correcta no quede siempre en el mismo puesto de tamaño.
+  function altsDe(c, letra, ids) {
     const malas = [], vistos = new Set([c.resp]);
-    for (const m of c.malas) if (!vistos.has(m.t)) { vistos.add(m.t); malas.push([m.t, m.motivo]); }
+    const lista = ids ? ids.map(id => c.malas.find(m => m.id === id)) : c.malas;
+    if (lista.some(m => !m)) throw new Error(`«${c.enun}»: no existe la incorrecta pedida`);
+    for (const m of lista) if (!vistos.has(m.t)) { vistos.add(m.t); malas.push([m.t, m.motivo]); }
     if (malas.length < 4) throw new Error(`«${c.enun}»: faltan distractores`);
     const fila = malas.slice(0, 4);
     fila.splice('ABCDE'.indexOf(letra), 0, [c.resp]);
     return fila;
   }
+  // El valor de una opción con número («26 cm», «20 + 4π cm», «12,5π cm²»); un par (x; y) no tiene tamaño: null.
+  function valorOpcion(t) {
+    const x = String(t).replace(/\u202f/g, '').replace(/−/g, '-');
+    if (x.startsWith('(')) return null;
+    const m = /^(-?\d+(?:,\d+)?)?(?: \+ )?(?:(-?\d+(?:,\d+)?)?π)?/.exec(x), f = v => +String(v).replace(',', '.');
+    if (!m || !m[0]) return null;
+    const pi = x.includes('π'), k = pi ? (m[2] === undefined ? 1 : f(m[2])) : 0;
+    return (m[1] !== undefined ? f(m[1]) : 0) + k * Math.PI;
+  }
+  // Las tres incorrectas de «Ahora tú». Con números, se eligen para que la correcta no sea casi siempre la del medio:
+  // el azar elige, entre los puestos que se pueden armar (de la menor a la mayor), uno, y el trío que lo da (auditoría del 23 dic).
   function opcionesDe(c, r) {
     const ops = [{ id: 'c', texto: c.resp, correcta: true }], vistos = new Set([c.resp]);
     const malas = c.malas.slice();
     if (r) for (let i = malas.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [malas[i], malas[j]] = [malas[j], malas[i]]; }
-    for (const m of malas) if (!vistos.has(m.t) && ops.length < 4) { vistos.add(m.t); ops.push({ id: m.id, texto: m.t, error: m.error, siFuera: m.siFuera }); }
+    const unicas = malas.filter(m => !vistos.has(m.t) && vistos.add(m.t));
+    let elegidas = unicas.slice(0, 3);
+    const vc = valorOpcion(c.resp);
+    if (r && vc !== null && unicas.length > 3 && unicas.every(m => valorOpcion(m.t) !== null)) {
+      const porPuesto = {};
+      for (let i = 0; i < unicas.length; i++) for (let j = i + 1; j < unicas.length; j++) for (let k = j + 1; k < unicas.length; k++) {
+        const trio = [unicas[i], unicas[j], unicas[k]], puesto = trio.filter(m => valorOpcion(m.t) < vc).length;
+        if (!porPuesto[puesto]) porPuesto[puesto] = trio;
+      }
+      const puestos = Object.keys(porPuesto);
+      elegidas = porPuesto[puestos[Math.floor(r() * puestos.length)]];
+    }
+    for (const m of elegidas) ops.push({ id: m.id, texto: m.t, error: m.error, siFuera: m.siFuera });
     return ops;
   }
   const CUENTAS = [];
@@ -160,7 +188,7 @@
   function ejemplo(idea, c, o) {
     CUENTAS.push(Object.assign({ idea, titulo: o.titulo, respuesta: c.resp }, c.cuenta));
     return armar({ nivel: o.nivel, titulo: o.titulo, enun: c.enun, datos: c.datos, figura: c.fig, resp: c.resp, espera: o.espera, letra: o.letra,
-      alts: o.letra ? altsDe(c, o.letra) : undefined, sol: c.sol.slice(0, o.letra ? 2 : 3) });
+      alts: o.letra ? altsDe(c, o.letra, o.malas) : undefined, sol: c.sol.slice(0, o.letra ? 2 : 3) });
   }
   // Las cinco partes de «Así se resuelve» salen del mismo caso.
   const pasosDe = c => [
@@ -180,10 +208,10 @@
 
   // ====================================================================================================================
   // ---------- Idea 1: trasladar sin girar ----------
-  // Objeto de la primera pantalla: la escuadra de cartón sobre la mesa cuadriculada del taller. Cambia: el paso (u; v).
+  // Objeto de la primera pantalla: la escuadra de cartón sobre la mesa cuadriculada del taller. Cambia: el paso (u; v).
   // Permanece: la escuadra y su silueta. Progresa: dónde queda la escuadra. Se reserva: la otra esquina de una escuadra
   // trasladada (Predice). Debe verse: la escuadra no gira ni cambia de tamaño.
-  const ESC = [[0, 0], [3, 0], [3, 1], [1, 1], [1, 3], [0, 3]].map(p => suma(p, [1, 1]));   // A = (1; 1), la punta B = (1; 4)
+  const ESC = [[0, 0], [3, 0], [3, 1], [1, 1], [1, 3], [0, 3]].map(p => suma(p, [1, 1]));   // A = (1; 1), la punta B = (1; 4)
   const NOM_ESC = ['A', '', '', '', '', 'B'];
   const META1 = [6, 2];
   function dibujoJ1(v) {
@@ -200,8 +228,8 @@
     figuras: [tri(ESC, 'i', NOM_ESC)].concat(revela ? [tri(M.trasladar(ESC, 3, 2), 'o', ['A′', '', '', '', '', 'B′'], { marca: 0 })] : []),
     puntos: revela ? [] : [{ x: P1.A2[0], y: P1.A2[1], t: 'A′', color: 'o', lado: [1, -0.5] }],
     lineas: [{ de: P1.A, a: P1.A2, color: 'h', flecha: true }].concat(revela ? [{ de: P1.B, a: B2, color: 'h', flecha: true }] : []) });
-  const D_PASO = 'Paso (u; v): u a la derecha y v hacia arriba; si es negativo, al revés.';
-  const D_TRAS = 'Trasladar: (x; y) pasa a (x + u; y + v), con el mismo paso para todo punto.';
+  const D_PASO = 'Paso (u; v): u a la derecha y v hacia arriba; si es negativo, al revés.';
+  const D_TRAS = 'Trasladar: (x; y) pasa a (x + u; y + v), con el mismo paso para todo punto.';
   const D_SUMA = 'Abscisa: la x de un punto. Ordenada: su y.';
   function caso1(tipo, p) {
     const c = { tipo, cuenta: Object.assign({ tipo }, JSON.parse(JSON.stringify(p))) };
@@ -254,7 +282,7 @@
           sentido: `Compruebo: ${par(R)} más el paso da ${par(p.A2)}.` } });
     } else if (tipo === 'paso') {
       const d = resta(p.A2, p.A);
-      Object.assign(c, { enun: `Una ficha se trasladó y su vértice A pasó de ${par(p.A)} a ${par(p.A2)}. ¿Cuál fue el paso (u; v)?`, datos: [D_PASO, D_TRAS], resp: par(d),
+      Object.assign(c, { enun: `Una ficha se trasladó y su vértice A pasó de ${par(p.A)} a ${par(p.A2)}. ¿Cuál fue el paso (u; v)?`, datos: [D_PASO, D_TRAS], resp: par(d),
         fig: fig({ ejes: true, numeros: true, figuras: [tri(triFig(p.A), 'i', ['A', '', ''])], puntos: [{ x: p.A2[0], y: p.A2[1], t: 'A′', color: 'o' }] }),
         figSol: fig({ ejes: true, numeros: true, figuras: [tri(triFig(p.A), 'i', ['A', '', '']), tri(triFig(p.A2), 'o', ['A′', '', ''])], lineas: [{ de: p.A, a: p.A2, color: 'h', flecha: true }] }),
         sol: [{ texto: 'El paso es la imagen menos el original.', ecuacion: [`u = ${num(p.A2[0])} − ${sg(p.A[0])} = ${num(d[0])}`, '   ·   ', `v = ${num(p.A2[1])} − ${sg(p.A[1])} = ${num(d[1])}`] }, { texto: `El paso es ${par(d)}.` }],
@@ -292,6 +320,8 @@
           { id: 'sin', t: num(S0), error: 'M-UNP', motivo: 'suma las del original', siFuera: 'Bien la suma de las tres. Pero son las del original: falta el paso en cada una.' },
           { id: 'resta', t: num(S0 - 3 * pz[k]), error: 'M-TRA', motivo: 'resta el paso', siFuera: 'Bien que lo aplicas a los tres vértices. Pero lo restaste: el paso se suma.' },
           { id: 'otro', t: num(S0 + 3 * pz[1 - k]), error: 'M-TRA', motivo: 'usa el otro número del paso', siFuera: `Bien que lo sumas tres veces. Pero las ${nom} cambian con ${k ? 'v' : 'u'}, no con ${k ? 'u' : 'v'}.` },
+          { id: 'ambos', t: num(S0 + 3 * (pz[0] + pz[1])), error: 'M-MEZ', motivo: 'suma los dos números del paso', siFuera: `Bien que sumas a cada vértice. Pero a las ${nom} solo les toca ${k ? 'v' : 'u'}; ${k ? 'u' : 'v'} mueve la otra coordenada.` },
+          { id: 'doble', t: num(S0 + 6 * pz[k]), error: 'RMT-TRF-13', motivo: 'suma el paso dos veces a cada vértice', siFuera: 'Bien que el paso va en los tres vértices. Pero cada uno avanza el paso una sola vez.' },
         ],
         pasos: { pide: `Piden la suma de las ${nom} del triángulo trasladado.`, datos: `Tengo los tres vértices y el paso ${par(pz)}.`, regla: `Trasladar suma ${k ? 'v a cada ordenada' : 'u a cada abscisa'}.`, cuentas: `Sumo las ${nom} nuevas.`, ecuacion: [img.map(q => (q[k] < 0 ? `(${num(q[k])})` : num(q[k]))).join(' + ') + ` = ${num(R)}`],
           sentido: `Es la suma de antes, ${num(S0)}, más tres veces ${num(pz[k])}.` } });
@@ -312,15 +342,15 @@
     pregunta: '¿Qué le pasa a cada punto de una figura cuando se traslada?',
     temas: ['Congruencia de figuras', 'Rotación y traslación'],
     pieza: PZ,
-    aprendizaje: 'Al trasladar, cada punto avanza el mismo paso (u; v): (x; y) pasa a (x + u; y + v); la imagen es congruente con la original.',
+    aprendizaje: 'Al trasladar, cada punto avanza el mismo paso (u; v): (x; y) pasa a (x + u; y + v); la imagen es congruente con la original.',
     actividad: 'Elegir el paso que lleva una escuadra hasta su silueta.',
     lee: {
       tarjetas: [
         { titulo: 'La escuadra del taller', texto: 'En el taller de arte, Rosa desliza una escuadra de cartón sobre una mesa cuadriculada. No la gira ni la levanta: solo la corre.',
           pieza: PZ, dibujo: fig({ objeto: 'mesa', ventana: [0, 11, 0, 8], figuras: [tri(ESC, 'i', ['A', '', '', '', '', ''], { marca: 0 })] }) },
-        { titulo: 'Dos números por punto', texto: 'Cada punto se ubica con dos números, sus coordenadas, escritos (x; y): primero cuánto a la derecha del punto O y después cuánto hacia arriba. La esquina A está en (1; 1).',
+        { titulo: 'Dos números por punto', texto: 'Cada punto se ubica con dos números, sus coordenadas, escritos (x; y): primero cuánto a la derecha del punto O y después cuánto hacia arriba. La esquina A está en (1; 1).',
           pieza: PZ, dibujo: fig({ ejes: true, numeros: true, ventana: [-1, 8, -1, 6], figuras: [tri(ESC, 'i', NOM_ESC)] }) },
-        { titulo: 'El paso', texto: 'Un deslizamiento se describe con un paso (u; v): u cuadritos a la derecha y v hacia arriba. Un número negativo lleva hacia la izquierda o hacia abajo.' },
+        { titulo: 'El paso', texto: 'Un deslizamiento se describe con un paso (u; v): u cuadritos a la derecha y v hacia arriba. Un número negativo lleva hacia la izquierda o hacia abajo.' },
         { titulo: 'Qué mirar al jugar', texto: 'Elige el paso y lleva la escuadra hasta su silueta punteada. Mira la flecha de la esquina A y lo que pasa con el resto de la escuadra.' },
       ],
     },
@@ -331,7 +361,7 @@
       voz: 'Sigue la flecha de la esquina A.',
       leyenda: [
         { s: 'A', t: 'la esquina que se sigue' },
-        { s: H('(u; v)'), t: 'el paso: derecha y arriba' },
+        { s: H('(u; v)'), t: 'el paso: derecha y arriba' },
         { s: O('A′'), t: 'dónde queda esa esquina' },
       ],
       controles: [
@@ -343,14 +373,14 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'Rosa trasladó otra vez la escuadra. Su esquina A pasó de (1; 1) a (4; 3). La punta B estaba en (1; 4). ¿Dónde queda ahora?',
-      datos: ['Esquina A: de (1; 1) a (4; 3).', 'Punta B: en (1; 4) antes de moverla.'],
+      pregunta: 'Rosa trasladó otra vez la escuadra. Su esquina A pasó de (1; 1) a (4; 3). La punta B estaba en (1; 4). ¿Dónde queda ahora?',
+      datos: ['Esquina A: de (1; 1) a (4; 3).', 'Punta B: en (1; 4) antes de moverla.'],
       voz: 'La escuadra no gira ni se estira.',
       opciones: [
-        { id: 'copia', texto: '(4; 3)', error: 'M-UNP', siFuera: 'Bien que la punta acompaña a la esquina. Pero no llega al mismo sitio que A: avanza lo mismo que A desde donde estaba.' },
-        { id: 'c', texto: '(4; 6)', correcta: true },
-        { id: 'solox', texto: '(4; 4)', error: 'M-TRA', siFuera: 'Bien los 3 cuadritos a la derecha. Pero A también subió: la punta sube lo mismo que A.' },
-        { id: 'final', texto: '(5; 7)', error: 'RMT-TRF-11', siFuera: 'Bien que sumas algo a la punta. Pero sumaste dónde quedó A; se suma lo que avanzó A, no su posición.' },
+        { id: 'copia', texto: '(4; 3)', error: 'M-UNP', siFuera: 'Bien que la punta acompaña a la esquina. Pero no llega al mismo sitio que A: avanza lo mismo que A desde donde estaba.' },
+        { id: 'c', texto: '(4; 6)', correcta: true },
+        { id: 'solox', texto: '(4; 4)', error: 'M-TRA', siFuera: 'Bien los 3 cuadritos a la derecha. Pero A también subió: la punta sube lo mismo que A.' },
+        { id: 'final', texto: '(5; 7)', error: 'RMT-TRF-11', siFuera: 'Bien que sumas algo a la punta. Pero sumaste dónde quedó A; se suma lo que avanzó A, no su posición.' },
       ],
       dibujo: figP1(false),
       revelar: figP1(true),
@@ -365,18 +395,37 @@
         puntos: [{ x: P1.A2[0], y: P1.A2[1], t: 'A′', color: 'o', lado: [1, -0.5], hasta: 1 }] }),
       voz: 'Todas las flechas son iguales.',
       pasos: [
-        { estado: { corte: 0 }, texto: 'La esquina A pasó de (1; 1) a (4; 3). Lo que avanzó es la imagen menos el original: el paso.', ecuacion: ['u = 4 − 1 = 3', '   ·   ', 'v = 3 − 1 = 2'] },
+        { estado: { corte: 0 }, texto: 'La esquina A pasó de (1; 1) a (4; 3). Lo que avanzó es la imagen menos el original: el paso.', ecuacion: ['u = 4 − 1 = 3', '   ·   ', 'v = 3 − 1 = 2'] },
         { estado: { corte: 1 }, texto: 'La escuadra no gira ni se estira: la punta B avanza el mismo paso, 3 a la derecha y 2 hacia arriba.', ecuacion: ['x = 1 + 3 = 4', '   ·   ', 'y = 4 + 2 = 6'] },
-        { estado: { corte: 2 }, texto: ['La punta queda en ', O('B′(4; 6)'), '. Las dos flechas son iguales: todos los puntos se trasladan igual.'] },
+        { estado: { corte: 2 }, texto: ['La punta queda en ', O('B′(4; 6)'), '. Las dos flechas son iguales: todos los puntos se trasladan igual.'] },
         { estado: { corte: 2 }, texto: 'Los lados y el área de la escuadra no cambiaron: la imagen es congruente con la original, calza justo sobre ella.' },
       ],
     },
     regla: {
       texto: 'Trasladar es deslizar una figura sin girarla: cada punto avanza el mismo paso, u a la derecha y v hacia arriba (con signo menos, al revés). El paso es la imagen menos el original. Dos traslaciones seguidas suman sus pasos. Los lados, los ángulos y el área no cambian: la imagen es congruente con la original.',
-      ecuacion: [Q('(x; y)'), ' → ', O('(x + '), H('u'), O('; y + '), H('v'), O(')')],
+      ecuacion: [Q('(x; y)'), ' → ', O('(x + '), H('u'), O('; y + '), H('v'), O(')')],
       dibujo: figP1(true),
       condicion: 'u y v llevan su signo: hacia la izquierda o hacia abajo son negativos.',
       voz: 'Un paso para todos.',
+    },
+    mundo: {
+      hecho: 'Los mosaicos que copió Escher',
+      parrafos: [
+        'En 1936, el artista holandés Maurits Cornelis Escher pasó varios días en la Alhambra de Granada copiando sus mosaicos. Desde entonces dibujó figuras que llenan un plano entero sin huecos.',
+        'El truco es trasladar: una misma baldosa se copia una y otra vez con el mismo paso. Si se corre todo el dibujo ese paso, cada baldosa cae sobre otra igual.',
+      ],
+      pregunta: {
+        texto: 'En un mosaico, cada baldosa se copia con el paso (5;\u00a00). La punta de una baldosa está en (2;\u00a01). ¿Dónde queda esa punta en la copia de al lado?',
+        opciones: [
+          { id: 'c', texto: '(7;\u00a01)', correcta: true },
+          { id: 'paso', texto: '(5;\u00a00)', error: 'M-UNP', siFuera: 'Bien que la copia avanza el paso. Pero ese es el paso, no la punta: se suma a (2;\u00a01).' },
+          { id: 'ambas', texto: '(7;\u00a06)', error: 'M-TRA', siFuera: 'Bien la x. Pero el paso no sube: la y sigue en 1.' },
+        ],
+        porque: 'Trasladar suma el paso a cada punto: (2 + 5;\u00a01 + 0) = (7;\u00a01). Todas las puntas del mosaico están a 5 de distancia, en fila.',
+      },
+      // Fuente leída (23 dic): Wikipedia, «Regular Division of the Plane», y National Gallery of Art, «M.C. Escher: Life and
+      // Work»: la visita de 1936 a la Alhambra, con sus bocetos de los mosaicos, abre la serie de divisiones del plano.
+      fuente: 'National Gallery of Art (Washington), «M. C. Escher: Life and Work»; M. C. Escher, Regelmatige vlakverdeling (1958).',
     },
     ejemplos: null,
     resuelve: {
@@ -413,21 +462,21 @@
   }
   USADOS.add(caso1('otro', { A: P1.A, A2: P1.A2, B: P1.B }).enun);
   const EJEMPLOS_1 = [
-    ejemplo(1, marca(caso1('imagen', { A: [2, 1], paso: [3, 2] })), { nivel: 1, titulo: 'Paso a la derecha y arriba', espera: '(5; 3)' }),
-    ejemplo(1, marca(caso1('imagen', { A: [4, 3], paso: [-3, 1] })), { nivel: 1, titulo: 'Un paso hacia la izquierda', espera: '(1; 4)' }),
-    ejemplo(1, marca(caso1('imagen', { A: [1, 4], paso: [2, -3] })), { nivel: 1, titulo: 'Bajar también es un paso', espera: '(3; 1)' }),
-    ejemplo(1, marca(caso1('paso', { A: [1, 1], A2: [5, 3] })), { nivel: 1, titulo: '¿Cuánto avanzó?', espera: '(4; 2)' }),
-    ejemplo(1, marca(caso1('original', { A2: [6, 4], paso: [4, 1] })), { nivel: 1, titulo: '¿Dónde estaba?', espera: '(2; 3)' }),
-    ejemplo(1, marca(caso1('otro', { A: [0, 1], A2: [3, 2], B: [2, 1] })), { nivel: 2, titulo: 'La otra esquina', espera: '(5; 2)' }),
-    ejemplo(1, marca(caso1('otro', { A: [4, 4], A2: [1, 2], B: [4, 1] })), { nivel: 2, titulo: 'Hacia atrás y abajo', espera: '(1; −1)' }),
-    ejemplo(1, marca(caso1('dos', { A: [1, 2], paso: [3, 1], paso2: [2, -3] })), { nivel: 2, titulo: 'Dos pasos seguidos', espera: '(6; 0)' }),
-    ejemplo(1, marca(caso1('paso', { A: [3, 2], A2: [-1, 4] })), { nivel: 2, titulo: 'Un paso con signo menos', espera: '(−4; 2)' }),
+    ejemplo(1, marca(caso1('imagen', { A: [2, 1], paso: [3, 2] })), { nivel: 1, titulo: 'Paso a la derecha y arriba', espera: '(5; 3)' }),
+    ejemplo(1, marca(caso1('imagen', { A: [4, 3], paso: [-3, 1] })), { nivel: 1, titulo: 'Un paso hacia la izquierda', espera: '(1; 4)' }),
+    ejemplo(1, marca(caso1('imagen', { A: [1, 4], paso: [2, -3] })), { nivel: 1, titulo: 'Bajar también es un paso', espera: '(3; 1)' }),
+    ejemplo(1, marca(caso1('paso', { A: [1, 1], A2: [5, 3] })), { nivel: 1, titulo: '¿Cuánto avanzó?', espera: '(4; 2)' }),
+    ejemplo(1, marca(caso1('original', { A2: [6, 4], paso: [4, 1] })), { nivel: 1, titulo: '¿Dónde estaba?', espera: '(2; 3)' }),
+    ejemplo(1, marca(caso1('otro', { A: [0, 1], A2: [3, 2], B: [2, 1] })), { nivel: 2, titulo: 'La otra esquina', espera: '(5; 2)' }),
+    ejemplo(1, marca(caso1('otro', { A: [4, 4], A2: [1, 2], B: [4, 1] })), { nivel: 2, titulo: 'Hacia atrás y abajo', espera: '(1; −1)' }),
+    ejemplo(1, marca(caso1('dos', { A: [1, 2], paso: [3, 1], paso2: [2, -3] })), { nivel: 2, titulo: 'Dos pasos seguidos', espera: '(6; 0)' }),
+    ejemplo(1, marca(caso1('paso', { A: [3, 2], A2: [-1, 4] })), { nivel: 2, titulo: 'Un paso con signo menos', espera: '(−4; 2)' }),
     ejemplo(1, marca(caso1('area', { tri: [[1, 1], [5, 1], [1, 4]], paso: [3, -2], base: 4, alt: 3 })), { nivel: 2, titulo: 'El área no se mueve', espera: '6 cm²' }),
     ejemplo(1, marca(caso1('suma', { tri: [[1, 1], [4, 1], [2, 3]], paso: [3, -2], coord: 'x' })), { nivel: 3, titulo: 'Suma de abscisas', espera: '16', letra: 'C' }),
     ejemplo(1, marca(caso1('suma', { tri: [[-1, 2], [3, 1], [1, 4]], paso: [2, -3], coord: 'y' })), { nivel: 3, titulo: 'Suma de ordenadas', espera: '−2', letra: 'A' }),
-    ejemplo(1, marca(caso1('otro', { A: [-2, 1], A2: [1, -1], B: [0, 4] })), { nivel: 3, titulo: 'Del segundo cuadrante al cuarto', espera: '(3; 2)', letra: 'E' }),
-    ejemplo(1, marca(caso1('dos', { A: [-1, 3], paso: [4, -2], paso2: [-1, -3] })), { nivel: 3, titulo: 'Ida y vuelta a medias', espera: '(2; −2)', letra: 'B' }),
-    ejemplo(1, marca(caso1('original', { A2: [-2, -1], paso: [-3, 2] })), { nivel: 3, titulo: 'Deshacer un paso negativo', espera: '(1; −3)', letra: 'D' }),
+    ejemplo(1, marca(caso1('otro', { A: [-2, 1], A2: [1, -1], B: [0, 4] })), { nivel: 3, titulo: 'Del segundo cuadrante al cuarto', espera: '(3; 2)', letra: 'E' }),
+    ejemplo(1, marca(caso1('dos', { A: [-1, 3], paso: [4, -2], paso2: [-1, -3] })), { nivel: 3, titulo: 'Ida y vuelta a medias', espera: '(2; −2)', letra: 'B' }),
+    ejemplo(1, marca(caso1('otro', { A: [3, -1], A2: [-1, 2], B: [2, 3] })), { nivel: 3, titulo: 'Hacia la izquierda y arriba', espera: '(−2; 6)', letra: 'D' }),
   ];
   mover.ejemplos = EJEMPLOS_1;
 
@@ -438,23 +487,26 @@
   // girado 90° alrededor del origen (Predice; el juego no tiene ejes ni coordenadas).
   const BAND = [[0.8, 0.4], [1.2, 3.2], [3.6, 2.6], [1.0, 1.8]];          // el banderín de la lámina; la estrella en el 3.er vértice
   const META2 = -90;
+  // La lámina transparente (un cuadrado clavado con el chinche cerca de su esquina): gira con el banderín.
+  const HOJA = [[-0.6, -0.6], [4.1, -0.6], [4.1, 3.9], [-0.6, 3.9]];
   const giroJ2 = v => (v.sentido === 'horario' ? -1 : 1) * 90 * v.cuartos;
   function dibujoJ2(v) {
     const g = giroJ2(v), img = M.girar(BAND, g), meta = M.girar(BAND, META2);
-    return fig({ objeto: 'lamina', cuadricula: 0, ventana: [-5, 5, -4.2, 4.2], chinche: [0, 0], figuras: [
-      tri(meta, null, null, { discontinua: true, relleno: 0, marca: 2 }),
+    return fig({ objeto: 'lamina', cuadricula: 0, ventana: [-5, 5, -4.4, 4.4], chinche: [0, 0], figuras: [
+      tri(M.girar(HOJA, g), null, null, { tenue: true, relleno: 0.05 }),
+      tri(meta, null, null, { discontinua: true, relleno: 0, estrella: 2 }),
       tri(BAND, 'i', null, { discontinua: true, relleno: 0.05 }),
-      tri(img, 'o', null, { marca: 2, relleno: 0.2 }),
+      tri(img, 'o', null, { estrella: 2, relleno: 0.2 }),
     ], arcos: g ? [{ cx: 0, cy: 0, r: 1.1, a0: 30, a1: 30 + g, color: 'h', flecha: true }] : [] });
   }
   const P2 = { A: [4, 1], img: M.girar([[4, 1]], 90)[0] };
   const figP2 = revela => fig({ ejes: true, numeros: true, ventana: [-3, 6, -3, 6],
-    puntos: [{ x: 4, y: 1, t: 'A(4; 1)', color: 'i', lado: [1, -1] }].concat(revela ? [{ x: P2.img[0], y: P2.img[1], t: 'A′', color: 'o', lado: [-1, 1] }] : []),
+    puntos: [{ x: 4, y: 1, t: 'A(4; 1)', color: 'i', lado: [1, -1] }].concat(revela ? [{ x: P2.img[0], y: P2.img[1], t: 'A′', color: 'o', lado: [-1, 1] }] : []),
     lineas: [{ de: [0, 0], a: P2.A, color: 'i' }].concat(revela ? [{ de: [0, 0], a: P2.img, color: 'o' }] : []),
     arcos: [{ cx: 0, cy: 0, r: 1.2, a0: 14, a1: 104, color: 'h', flecha: true }] });
-  const D_G90 = 'Giro de 90° antihorario alrededor de O: (x; y) pasa a (−y; x).';
-  const D_GH = 'Giro de 90° horario alrededor de O: (x; y) pasa a (y; −x).';
-  const D_G180 = 'Giro de 180° alrededor de O: (x; y) pasa a (−x; −y).';
+  const D_G90 = 'Giro de 90° antihorario alrededor de O: (x; y) pasa a (−y; x).';
+  const D_GH = 'Giro de 90° horario alrededor de O: (x; y) pasa a (y; −x).';
+  const D_G180 = 'Giro de 180° alrededor de O: (x; y) pasa a (−x; −y).';
   const D_VUELTA = 'Una vuelta entera mide 360° y deja todo como estaba.';
   const ruleG = a => (a === 90 ? D_G90 : a === -90 || a === 270 ? D_GH : D_G180);
   function malasGiro(A, a, C = [0, 0]) {
@@ -484,11 +536,11 @@
         fig: fig({ ejes: true, numeros: true, chinche: tipo === 'grande' ? [0, 0] : undefined, puntos: [{ x: p.A[0], y: p.A[1], t: 'A', color: 'i' }], lineas: [{ de: [0, 0], a: p.A, color: 'i' }] }, [p.A, R]),
         figSol: fig({ ejes: true, numeros: true, puntos: [{ x: p.A[0], y: p.A[1], t: 'A', color: 'i' }, { x: R[0], y: R[1], t: 'A′', color: 'o' }], lineas: [{ de: [0, 0], a: p.A, color: 'i' }, { de: [0, 0], a: R, color: 'o' }] }, [p.A, R]),
         sol: (tipo === 'grande' ? [{ texto: `Se quitan las vueltas enteras: ${sobra}.` }] : [])
-          .concat([{ texto: ae === 90 ? 'En el giro de 90° antihorario, (x; y) pasa a (−y; x).' : ae === -90 ? 'En el giro de 90° horario, (x; y) pasa a (y; −x).' : 'En el giro de 180°, (x; y) pasa a (−x; −y).',
+          .concat([{ texto: ae === 90 ? 'En el giro de 90° antihorario, (x; y) pasa a (−y; x).' : ae === -90 ? 'En el giro de 90° horario, (x; y) pasa a (y; −x).' : 'En el giro de 180°, (x; y) pasa a (−x; −y).',
             ecuacion: [`${par(p.A)} → ${par(R)}`] }, { texto: `A′ queda en ${par(R)}, a la misma distancia de O que A.` }]),
         malas,
         pasos: paso5(`Piden dónde queda A después del giro.`, `Tengo A en ${par(p.A)} y un giro de ${giroTxt(a)} alrededor de O.`,
-          tipo === 'grande' ? 'Las vueltas enteras no cambian nada: se quitan. Lo que sobra se gira con su regla.' : (ae === 90 ? 'Giro de 90° antihorario: (x; y) pasa a (−y; x).' : ae === -90 ? 'Giro de 90° horario: (x; y) pasa a (y; −x).' : 'Giro de 180°: (x; y) pasa a (−x; −y).'),
+          tipo === 'grande' ? 'Las vueltas enteras no cambian nada: se quitan. Lo que sobra se gira con su regla.' : (ae === 90 ? 'Giro de 90° antihorario: (x; y) pasa a (−y; x).' : ae === -90 ? 'Giro de 90° horario: (x; y) pasa a (y; −x).' : 'Giro de 180°: (x; y) pasa a (−x; −y).'),
           tipo === 'grande' ? `${Mayus(sobra)}. Aplico su regla.` : 'Aplico la regla a las coordenadas de A.', [`${par(p.A)} → ${par(R)}`],
           `A y A′ están a la misma distancia de O, y el ángulo entre OA y OA′ es el del giro.`) });
     } else if (tipo === 'centro') {
@@ -515,7 +567,7 @@
           mala('otra', num(So), 'RMT-TRF-14', 'cambia de coordenada sin el signo', 'Bien que x e y cambian de lugar. Pero falta el signo que pone el giro.'),
           mala('m180', num(-S0), 'M-ANG', 'da media vuelta', 'Bien el cambio de signo. Pero eso es media vuelta: en un cuarto de vuelta, x e y cambian de lugar.'),
           mala('uno', num(img[0][k] + p.tri[1][k] + p.tri[2][k]), 'RMT-TRF-13', 'gira solo el vértice A', 'Bien el giro de A. Pero giran los tres vértices: B y C también cambian.')].filter(m => m.t !== num(R)),
-        pasos: paso5(`Piden la suma de las ${nom} del triángulo girado.`, `Tengo los tres vértices y un giro de ${giroTxt(a)} alrededor de O.`, a > 0 ? 'Giro de 90° antihorario: (x; y) pasa a (−y; x).' : 'Giro de 90° horario: (x; y) pasa a (y; −x).',
+        pasos: paso5(`Piden la suma de las ${nom} del triángulo girado.`, `Tengo los tres vértices y un giro de ${giroTxt(a)} alrededor de O.`, a > 0 ? 'Giro de 90° antihorario: (x; y) pasa a (−y; x).' : 'Giro de 90° horario: (x; y) pasa a (y; −x).',
           `Giro cada vértice y sumo las ${nom}.`, [img.map(q => sg(q[k])).join(' + ') + ` = ${num(R)}`], `El triángulo girado sigue a la misma distancia de O y con los mismos lados.`) });
     }
     return c;
@@ -526,12 +578,13 @@
     pregunta: '¿Dónde queda un punto cuando la figura gira un cuarto de vuelta alrededor de otro?',
     temas: ['Rotación y traslación', 'Congruencia de figuras'],
     pieza: PZ,
-    aprendizaje: 'Al girar 90° alrededor del origen, (x; y) pasa a (−y; x) en sentido antihorario y a (y; −x) en sentido horario.',
+    aprendizaje: 'Al girar 90° alrededor del origen, (x; y) pasa a (−y; x) en sentido antihorario y a (y; −x) en sentido horario.',
     actividad: 'Girar una lámina sujeta con un chinche hasta que la estrella caiga en su casillero.',
     lee: {
       tarjetas: [
         { titulo: 'La lámina y el chinche', texto: 'Una lámina transparente está sujeta a la mesa con un chinche. La lámina puede girar, pero el chinche no se mueve: es el centro de giro.',
-          pieza: PZ, dibujo: fig({ objeto: 'lamina', cuadricula: 0, ventana: [-5, 5, -4.2, 4.2], chinche: [0, 0], figuras: [tri(BAND, 'i', null, { marca: 2 })] }) },
+          pieza: PZ, dibujo: fig({ objeto: 'lamina', cuadricula: 0, ventana: [-5, 5, -4.4, 4.4], chinche: [0, 0], figuras: [tri(HOJA, null, null, { tenue: true, relleno: 0.05 }), tri(BAND, 'i', null, { estrella: 2 })],
+            textos: [{ x: -1.8, y: -1.4, t: 'chinche', color: 'h' }, { x: -2.8, y: 3.3, t: 'lámina', peso: 400 }], lineas: [{ de: [-2.2, 2.9], a: [-0.7, 2.5], flecha: true }] }) },
         { titulo: 'Dos sentidos', texto: 'El sentido horario es el de las agujas del reloj. El antihorario va al revés: de la derecha hacia arriba. Un cuarto de vuelta mide 90°.' },
         { titulo: 'Qué no cambia', texto: 'Al girar, cada punto da vueltas alrededor del chinche sin acercarse ni alejarse. La lámina no se estira: su figura sigue siendo congruente.' },
         { titulo: 'Qué mirar al jugar', texto: 'Elige cuántos cuartos de vuelta y en qué sentido. Mira dónde queda la estrella del banderín.' },
@@ -548,7 +601,7 @@
         { s: O('lámina girada'), t: 'dónde queda el banderín' },
       ],
       controles: [
-        { id: 'cuartos', etiqueta: 'Cuartos de vuelta', opciones: [0, 1, 2, 3].map(k => ({ valor: k, texto: String(k) })), inicio: 0 },
+        { id: 'cuartos', etiqueta: 'Cuartos de vuelta', opciones: [1, 2, 3].map(k => ({ valor: k, texto: String(k) })), inicio: 1 },
         { id: 'sentido', etiqueta: 'Sentido', opciones: [{ valor: 'antihorario', texto: 'Antihorario' }, { valor: 'horario', texto: 'Horario' }], inicio: 'antihorario' },
       ],
       dibujo: v => dibujoJ2(v),
@@ -556,14 +609,14 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'Ahora la lámina está sobre los ejes, con el chinche en el origen O. El punto A(4; 1) gira 90° en sentido antihorario. ¿Dónde queda A′?',
-      datos: ['Punto A en (4; 1).', 'Centro de giro: O(0; 0).', 'Giro: 90° en sentido antihorario.'],
+      pregunta: 'Ahora la lámina está sobre los ejes, con el chinche en el origen O. El punto A(4; 1) gira 90° en sentido antihorario. ¿Dónde queda A′?',
+      datos: ['Punto A en (4; 1).', 'Centro de giro: O(0; 0).', 'Giro: 90° en sentido antihorario.'],
       voz: 'Antihorario: de la derecha hacia arriba.',
       opciones: [
-        { id: 'dir', texto: '(1; −4)', error: 'M-DIR', siFuera: 'Bien el cuarto de vuelta. Pero lo diste en sentido horario: el antihorario lleva A, que está a la derecha, hacia arriba.' },
-        { id: 'm180', texto: '(−4; −1)', error: 'M-ANG', siFuera: 'Bien que A da vuelta alrededor de O. Pero diste media vuelta: un cuarto de vuelta deja A arriba de O, no al otro lado.' },
-        { id: 'espejo', texto: '(−4; 1)', error: 'M-MEZ', siFuera: 'Bien que A cambia de lado. Pero eso es un reflejo en el eje y: en un giro, x e y cambian de lugar.' },
-        { id: 'c', texto: '(−1; 4)', correcta: true },
+        { id: 'dir', texto: '(1; −4)', error: 'M-DIR', siFuera: 'Bien el cuarto de vuelta. Pero lo diste en sentido horario: el antihorario lleva A, que está a la derecha, hacia arriba.' },
+        { id: 'm180', texto: '(−4; −1)', error: 'M-ANG', siFuera: 'Bien que A da vuelta alrededor de O. Pero diste media vuelta: un cuarto de vuelta deja A arriba de O, no al otro lado.' },
+        { id: 'espejo', texto: '(−4; 1)', error: 'M-MEZ', siFuera: 'Bien que A cambia de lado. Pero eso es un reflejo en el eje y: en un giro, x e y cambian de lugar.' },
+        { id: 'c', texto: '(−1; 4)', correcta: true },
       ],
       dibujo: figP2(false),
       revelar: figP2(true),
@@ -574,22 +627,41 @@
       pieza: PZ,
       datos: Object.assign({}, figP2(true).datos, {
         figuras: [tri([[0, 0], [4, 0], [4, 1]], 'i', null, { abierta: true, relleno: 0 }), tri([[0, 0], [0, 4], [-1, 4]], 'o', null, { abierta: true, relleno: 0, desde: 1 })],
-        puntos: [{ x: 4, y: 1, t: 'A(4; 1)', color: 'i', lado: [1, -1] }, { x: -1, y: 4, t: 'A′(−1; 4)', color: 'o', lado: [-1, 1], desde: 2 }],
+        puntos: [{ x: 4, y: 1, t: 'A(4; 1)', color: 'i', lado: [1, -1] }, { x: -1, y: 4, t: 'A′(−1; 4)', color: 'o', lado: [-1, 1], desde: 2 }],
         lineas: [], textos: [{ x: 2, y: -0.7, t: '4', color: 'i' }, { x: 4.5, y: 0.5, t: '1', color: 'i' }, { x: 0.5, y: 2, t: '4', color: 'o', desde: 1 }, { x: -0.5, y: 4.6, t: '1', color: 'o', desde: 1 }] }),
       voz: 'La escuadrita gira entera.',
       pasos: [
         { estado: { corte: 0 }, texto: 'Para llegar a A desde O se avanzan 4 a la derecha y 1 hacia arriba: una escuadrita de lados 4 y 1.' },
         { estado: { corte: 1 }, texto: 'La escuadrita gira entera un cuarto de vuelta antihorario: el tramo de 4 que iba a la derecha ahora sube, y el de 1 que subía ahora va a la izquierda.' },
-        { estado: { corte: 2 }, texto: ['A′ queda 1 a la izquierda y 4 arriba: ', O('A′(−1; 4)'), '. La x nueva es la y de antes con signo cambiado; la y nueva es la x de antes.'], ecuacion: ['(4; 1) → (−1; 4)'] },
+        { estado: { corte: 2 }, texto: ['A′ queda 1 a la izquierda y 4 arriba: ', O('A′(−1; 4)'), '. La x nueva es la y de antes con signo cambiado; la y nueva es la x de antes.'], ecuacion: ['(4; 1) → (−1; 4)'] },
         { estado: { corte: 2 }, texto: 'OA y OA′ miden lo mismo y forman un ángulo recto: el punto giró sin acercarse ni alejarse de O.' },
       ],
     },
     regla: {
-      texto: 'Al girar, cada punto da vueltas alrededor del centro sin acercarse ni alejarse. Alrededor del origen, 90° antihorario lleva (x; y) a (−y; x); 90° horario, a (y; −x); 180°, a (−x; −y). Las vueltas enteras de 360° no cambian nada. Con otro centro C, se mide desde C, se gira y se vuelve a sumar C.',
-      ecuacion: [Q('(x; y)'), ' → ', O('(−y; x)'), '   ·   ', H('θ'), ' = 90° antihorario'],
+      texto: 'Al girar, cada punto da vueltas alrededor del centro sin acercarse ni alejarse. Alrededor del origen, 90° antihorario lleva (x; y) a (−y; x); 90° horario, a (y; −x); 180°, a (−x; −y). Las vueltas enteras de 360° no cambian nada. Con otro centro C, se mide desde C, se gira y se vuelve a sumar C.',
+      ecuacion: [Q('(x; y)'), ' → ', O('(−y; x)'), '   ·   ', H('θ'), ' = 90° antihorario'],
       dibujo: figP2(true),
-      condicion: 'Las reglas con coordenadas valen para giros alrededor del origen O(0; 0) y de múltiplos de 90°.',
+      condicion: 'Las reglas con coordenadas valen para giros alrededor del origen O(0; 0) y de múltiplos de 90°.',
       voz: 'Un cuarto de vuelta cambia x e y de lugar.',
+    },
+    mundo: {
+      hecho: 'La rueda que gira sobre el Támesis',
+      parrafos: [
+        'La rueda del London Eye, en Londres, mide 120 m de diámetro y da una vuelta completa en unos 30 minutos.',
+        'La rueda gira alrededor de su eje, que nunca se mueve, y cada cabina da vueltas sin acercarse ni alejarse del eje: siempre está a 60 m de él.',
+      ],
+      pregunta: {
+        texto: '¿Cuántos grados gira una cabina en 10 minutos?',
+        opciones: [
+          { id: 'c', texto: '120°', correcta: true },
+          { id: 'dividir', texto: '36°', error: 'M-ANG', siFuera: 'Bien que se reparte la vuelta de 360°. Pero no en 10 partes: 10 minutos son un tercio de los 30 que dura la vuelta.' },
+          { id: 'por', texto: '300°', error: 'M-ANG', siFuera: 'Bien que usas los minutos. Pero 10 minutos es menos de una vuelta: un tercio de 360°.' },
+        ],
+        porque: '10 minutos son la tercera parte de los 30 que tarda una vuelta: 360° / 3 = 120°.',
+      },
+      // Fuente leída (23 dic): sitio oficial del London Eye (altura 135 m, rueda de 120 m, una vuelta en 30 minutos) y
+      // Visit London («around 30 minutes to complete one rotation»).
+      fuente: 'London Eye, sitio oficial (londoneye.com), «About us»; Visit London, guía del London Eye.',
     },
     ejemplos: null,
     resuelve: {
@@ -621,21 +693,21 @@
   }
   USADOS.add(caso2('imagen', { A: [4, 1], giro: 90 }).enun);
   const EJEMPLOS_2 = [
-    ejemplo(2, marca(caso2('imagen', { A: [3, 2], giro: 90 })), { nivel: 1, titulo: 'Un cuarto de vuelta antihorario', espera: '(−2; 3)' }),
-    ejemplo(2, marca(caso2('imagen', { A: [2, 5], giro: -90 })), { nivel: 1, titulo: 'Un cuarto de vuelta horario', espera: '(5; −2)' }),
-    ejemplo(2, marca(caso2('imagen', { A: [4, -1], giro: 180 })), { nivel: 1, titulo: 'Media vuelta', espera: '(−4; 1)' }),
-    ejemplo(2, marca(caso2('imagen', { A: [-3, 1], giro: 90 })), { nivel: 1, titulo: 'Desde el segundo cuadrante', espera: '(−1; −3)' }),
-    ejemplo(2, marca(caso2('imagen', { A: [-2, -5], giro: -90 })), { nivel: 1, titulo: 'Horario desde abajo', espera: '(−5; 2)' }),
-    ejemplo(2, marca(caso2('grande', { A: [5, 2], giro: 450 })), { nivel: 2, titulo: 'Más de una vuelta', espera: '(−2; 5)' }),
-    ejemplo(2, marca(caso2('grande', { A: [1, 3], giro: 540 })), { nivel: 2, titulo: 'Una vuelta y media', espera: '(−1; −3)' }),
-    ejemplo(2, marca(caso2('centro', { A: [5, 2], C: [2, 1], giro: 90 })), { nivel: 2, titulo: 'El chinche fuera del origen', espera: '(1; 4)' }),
-    ejemplo(2, marca(caso2('centro', { A: [1, 4], C: [-1, 1], giro: 180 })), { nivel: 2, titulo: 'Media vuelta alrededor de C', espera: '(−3; −2)' }),
+    ejemplo(2, marca(caso2('imagen', { A: [3, 2], giro: 90 })), { nivel: 1, titulo: 'Un cuarto de vuelta antihorario', espera: '(−2; 3)' }),
+    ejemplo(2, marca(caso2('imagen', { A: [2, 5], giro: -90 })), { nivel: 1, titulo: 'Un cuarto de vuelta horario', espera: '(5; −2)' }),
+    ejemplo(2, marca(caso2('imagen', { A: [4, -1], giro: 180 })), { nivel: 1, titulo: 'Media vuelta', espera: '(−4; 1)' }),
+    ejemplo(2, marca(caso2('imagen', { A: [-3, 1], giro: 90 })), { nivel: 1, titulo: 'Desde el segundo cuadrante', espera: '(−1; −3)' }),
+    ejemplo(2, marca(caso2('imagen', { A: [-2, -5], giro: -90 })), { nivel: 1, titulo: 'Horario desde abajo', espera: '(−5; 2)' }),
+    ejemplo(2, marca(caso2('grande', { A: [5, 2], giro: 450 })), { nivel: 2, titulo: 'Más de una vuelta', espera: '(−2; 5)' }),
+    ejemplo(2, marca(caso2('grande', { A: [1, 3], giro: 540 })), { nivel: 2, titulo: 'Una vuelta y media', espera: '(−1; −3)' }),
+    ejemplo(2, marca(caso2('centro', { A: [5, 2], C: [2, 1], giro: 90 })), { nivel: 2, titulo: 'El chinche fuera del origen', espera: '(1; 4)' }),
+    ejemplo(2, marca(caso2('centro', { A: [1, 4], C: [-1, 1], giro: 180 })), { nivel: 2, titulo: 'Media vuelta alrededor de C', espera: '(−3; −2)' }),
     ejemplo(2, marca(caso2('suma', { tri: [[1, 1], [4, 1], [1, 3]], giro: 90, coord: 'x' })), { nivel: 2, titulo: 'Abscisas después del giro', espera: '−5' }),
-    ejemplo(2, marca(caso2('grande', { A: [4, 3], giro: -630 })), { nivel: 3, titulo: 'Seiscientos treinta grados', espera: '(−3; 4)', letra: 'D' }),
-    ejemplo(2, marca(caso2('centro', { A: [4, -1], C: [1, 2], giro: -90 })), { nivel: 3, titulo: 'Horario alrededor de C', espera: '(−2; −1)', letra: 'B' }),
-    ejemplo(2, marca(caso2('imagen', { A: [-5, 3], giro: -90 })), { nivel: 3, titulo: 'Horario en el segundo cuadrante', espera: '(3; 5)', letra: 'E' }),
+    ejemplo(2, marca(caso2('grande', { A: [4, 3], giro: -630 })), { nivel: 3, titulo: 'Seiscientos treinta grados', espera: '(−3; 4)', letra: 'D' }),
+    ejemplo(2, marca(caso2('centro', { A: [4, -1], C: [1, 2], giro: -90 })), { nivel: 3, titulo: 'Horario alrededor de C', espera: '(−2; −1)', letra: 'B' }),
+    ejemplo(2, marca(caso2('centro', { A: [-1, 3], C: [1, -1], giro: 90 })), { nivel: 3, titulo: 'Antihorario alrededor de C', espera: '(−3; −3)', letra: 'E' }),
     ejemplo(2, marca(caso2('suma', { tri: [[2, -1], [5, 0], [3, 3]], giro: -90, coord: 'y' })), { nivel: 3, titulo: 'Ordenadas después del giro', espera: '−10', letra: 'A' }),
-    ejemplo(2, marca(caso2('grande', { A: [-2, 5], giro: 810 })), { nivel: 3, titulo: 'Más de dos vueltas', espera: '(−5; −2)', letra: 'C' }),
+    ejemplo(2, marca(caso2('grande', { A: [-2, 5], giro: 810 })), { nivel: 3, titulo: 'Más de dos vueltas', espera: '(−5; −2)', letra: 'C' }),
   ];
   girar.ejemplos = EJEMPLOS_2;
 
@@ -656,12 +728,12 @@
   }
   const P3 = { A: [5, 2], c: 3, img: [1, 2] };
   const figP3 = revela => fig({ ejes: true, numeros: true, ventana: [-1, 8, -1, 4], espejo: { x: 3 },
-    puntos: [{ x: 5, y: 2, t: 'A(5; 2)', color: 'i', lado: [1, 1] }].concat(revela ? [{ x: 1, y: 2, t: 'A′', color: 'o', lado: [-1, 1] }] : []),
+    puntos: [{ x: 5, y: 2, t: 'A(5; 2)', color: 'i', lado: [1, 1] }].concat(revela ? [{ x: 1, y: 2, t: 'A′', color: 'o', lado: [-1, 1] }] : []),
     lineas: revela ? [{ de: [5, 2], a: [1, 2], color: 'o', discontinua: true }] : [],
     textos: [{ x: 3, y: 3.6, t: 'x = 3', color: 'h' }] });
-  const D_REFX = ['Espejo en el eje x: (x; y) pasa a (x; −y).', 'Espejo en el eje y: (x; y) pasa a (−x; y).'];
-  const D_REFC = ['Espejo en la recta x = c: (x; y) pasa a (2c − x; y).', 'Espejo en la recta y = c: (x; y) pasa a (x; 2c − y).'];
-  const D_CEN = 'Simetría central respecto de C(a; b): (x; y) pasa a (2a − x; 2b − y).';
+  const D_REFX = ['Espejo en el eje x: (x; y) pasa a (x; −y).', 'Espejo en el eje y: (x; y) pasa a (−x; y).'];
+  const D_REFC = ['Espejo en la recta x = c: (x; y) pasa a (2c − x; y).', 'Espejo en la recta y = c: (x; y) pasa a (x; 2c − y).'];
+  const D_CEN = 'Simetría central respecto de C(a; b): (x; y) pasa a (2a − x; 2b − y).';
   function caso3(tipo, p) {
     const c = { tipo, cuenta: Object.assign({ tipo }, JSON.parse(JSON.stringify(p))) };
     const A = p.A;
@@ -717,7 +789,7 @@
         figSol: fig({ ejes: true, numeros: true, puntos: [{ x: A[0], y: A[1], t: 'A', color: 'i' }, { x: C[0], y: C[1], t: 'C', color: 'h' }, { x: R[0], y: R[1], t: 'A′', color: 'o' }], lineas: [{ de: A, a: R, color: 'o', discontinua: true }] }, [A, R, C]),
         sol: [{ texto: 'C es el punto medio: se duplica C y se resta A.', ecuacion: [`x = 2 · ${sg(C[0])} − ${sg(A[0])} = ${num(R[0])}`, '   ·   ', `y = 2 · ${sg(C[1])} − ${sg(A[1])} = ${num(R[1])}`] }, { texto: `A′ queda en ${par(R)}.` }],
         malas,
-        pasos: paso5('Piden el simétrico de A respecto de C.', `Tengo A en ${par(A)} y el centro C en ${par(C)}.`, 'En la simetría central, C es el punto medio de A y A′: (x; y) pasa a (2a − x; 2b − y). Es una media vuelta alrededor de C.',
+        pasos: paso5('Piden el simétrico de A respecto de C.', `Tengo A en ${par(A)} y el centro C en ${par(C)}.`, 'En la simetría central, C es el punto medio de A y A′: (x; y) pasa a (2a − x; 2b − y). Es una media vuelta alrededor de C.',
           'Duplico C y le resto A.', [`x = 2 · ${sg(C[0])} − ${sg(A[0])} = ${num(R[0])}`, '   ·   ', `y = 2 · ${sg(C[1])} − ${sg(A[1])} = ${num(R[1])}`], `Compruebo: el punto medio de A y ${par(R)} es C.`) });
     }
     return c;
@@ -728,7 +800,7 @@
     pregunta: '¿Qué coordenada cambia cuando un punto se refleja en un espejo?',
     temas: ['Congruencia de figuras', 'Rotación y traslación'],
     pieza: PZ,
-    aprendizaje: 'Un espejo vertical en x = c cambia solo la x: (x; y) pasa a (2c − x; y), a la misma distancia del espejo.',
+    aprendizaje: 'Un espejo vertical en x = c cambia solo la x: (x; y) pasa a (2c − x; y), a la misma distancia del espejo.',
     actividad: 'Mover un espejo de pie hasta que el reflejo de la bandera caiga en su silueta.',
     lee: {
       tarjetas: [
@@ -755,14 +827,14 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'Ahora la mesa tiene ejes. El espejo está en la recta x = 3 y el punto A está en (5; 2). ¿Dónde queda su reflejo A′?',
-      datos: ['Punto A en (5; 2).', 'Espejo: la recta vertical x = 3.'],
+      pregunta: 'Ahora la mesa tiene ejes. El espejo está en la recta x = 3 y el punto A está en (5; 2). ¿Dónde queda su reflejo A′?',
+      datos: ['Punto A en (5; 2).', 'Espejo: la recta vertical x = 3.'],
       voz: 'El espejo es vertical.',
       opciones: [
-        { id: 'eje', texto: '(−5; 2)', error: 'M-EJE', siFuera: 'Bien que solo cambia la x. Pero así se refleja en el eje y; el espejo está en x = 3, a 2 de A.' },
-        { id: 'otra', texto: '(5; −2)', error: 'M-MEZ', siFuera: 'Bien que algo cambia de signo. Pero el espejo es vertical: cambia la x, no la y.' },
-        { id: 'c', texto: '(1; 2)', correcta: true },
-        { id: 'sobre', texto: '(3; 2)', error: 'RMT-TRF-14', siFuera: 'Bien que A va hacia el espejo. Pero el reflejo lo pasa: queda al otro lado, a la misma distancia.' },
+        { id: 'eje', texto: '(−5; 2)', error: 'M-EJE', siFuera: 'Bien que solo cambia la x. Pero así se refleja en el eje y; el espejo está en x = 3, a 2 de A.' },
+        { id: 'otra', texto: '(5; −2)', error: 'M-MEZ', siFuera: 'Bien que algo cambia de signo. Pero el espejo es vertical: cambia la x, no la y.' },
+        { id: 'c', texto: '(1; 2)', correcta: true },
+        { id: 'sobre', texto: '(3; 2)', error: 'RMT-TRF-14', siFuera: 'Bien que A va hacia el espejo. Pero el reflejo lo pasa: queda al otro lado, a la misma distancia.' },
       ],
       dibujo: figP3(false),
       revelar: figP3(true),
@@ -772,23 +844,42 @@
     mira: {
       pieza: PZ,
       datos: Object.assign({}, figP3(true).datos, {
-        puntos: [{ x: 5, y: 2, t: 'A(5; 2)', color: 'i', lado: [1, 1] }, { x: 1, y: 2, t: 'A′(1; 2)', color: 'o', lado: [-1, 1], desde: 2 }],
+        puntos: [{ x: 5, y: 2, t: 'A(5; 2)', color: 'i', lado: [1, 1] }, { x: 1, y: 2, t: 'A′(1; 2)', color: 'o', lado: [-1, 1], desde: 2 }],
         lineas: [{ de: [5, 2], a: [3, 2], color: 'i' }, { de: [3, 2], a: [1, 2], color: 'o', desde: 1 }],
         cotas: [{ de: [3, 2], a: [5, 2], t: '2', color: 'i', lado: -1 }, { de: [1, 2], a: [3, 2], t: '2', color: 'o', lado: -1, desde: 1 }] }),
       voz: 'Lo mismo a cada lado.',
       pasos: [
         { estado: { corte: 0 }, texto: 'El espejo es la recta vertical x = 3. A está 2 a su derecha: 5 − 3 = 2.', ecuacion: ['5 − 3 = 2'] },
         { estado: { corte: 1 }, texto: 'El reflejo queda a la misma distancia, 2, pero al otro lado: a la izquierda del espejo.', ecuacion: ['3 − 2 = 1'] },
-        { estado: { corte: 2 }, texto: ['La altura no cambia, porque el espejo es vertical: ', O('A′(1; 2)'), '.'] },
+        { estado: { corte: 2 }, texto: ['La altura no cambia, porque el espejo es vertical: ', O('A′(1; 2)'), '.'] },
         { estado: { corte: 2 }, texto: 'En una sola cuenta: la x pasa a 2 · 3 − 5 = 1. El espejo queda justo en el medio entre A y A′.', ecuacion: ['x = 2 · 3 − 5 = 1'] },
       ],
     },
     regla: {
       texto: 'Un punto y su reflejo quedan a la misma distancia del espejo. Un espejo vertical en x = c cambia solo la x, que pasa a 2c − x; uno horizontal en y = c cambia solo la y. La simetría central respecto de C cambia las dos: es una media vuelta alrededor de C. El reflejo es congruente, pero volteado.',
-      ecuacion: [Q('(x; y)'), ' → ', O('(2'), H('c'), O(' − x; y)')],
+      ecuacion: [Q('(x; y)'), ' → ', O('(2'), H('c'), O(' − x; y)')],
       dibujo: figP3(true),
       condicion: 'La fórmula con x = c vale para un espejo vertical; con un espejo horizontal en y = c, la y pasa a 2c − y.',
       voz: 'El espejo queda en el medio.',
+    },
+    mundo: {
+      hecho: 'La palabra al revés de las ambulancias',
+      parrafos: [
+        'En muchas ambulancias, la palabra AMBULANCE va pintada al revés en el frente, como se ve en un espejo.',
+        'Así, el conductor de adelante la lee bien en su espejo retrovisor: el espejo voltea de izquierda a derecha y deja la palabra derecha otra vez.',
+      ],
+      pregunta: {
+        texto: 'Una letra que se ve igual en un espejo vertical no cambia al pintarla al revés. ¿Cuál de estas letras de AMBULANCE es así?',
+        opciones: [
+          { id: 'c', texto: 'A', correcta: true },
+          { id: 'b', texto: 'B', error: 'M-EJE', siFuera: 'Bien que la B tiene simetría. Pero la tiene con una recta horizontal: en un espejo vertical sus panzas miran al otro lado.' },
+          { id: 'n', texto: 'N', error: 'M-MEZ', siFuera: 'Bien que la N se ve igual si se le da media vuelta. Pero eso es un giro, no un reflejo: en el espejo su diagonal se inclina al revés.' },
+        ],
+        porque: 'La A tiene un eje de simetría vertical: cada punto y su reflejo quedan a la misma distancia de ese eje. Por eso se ve igual en el espejo.',
+      },
+      // Fuente leída (23 dic): Wikipedia, «Mirror writing» (uso en ambulancias para leer en el retrovisor), cotejado con
+      // explicaciones de física escolar (lateral inversion). No se cita año de origen: no hay fuente firme.
+      fuente: 'Wikipedia, «Mirror writing», sección de usos modernos (consultada el 23 dic 2026).',
     },
     ejemplos: null,
     resuelve: {
@@ -819,29 +910,29 @@
   }
   USADOS.add(caso3('recta', { A: [5, 2], eje: { x: 3 } }).enun);
   const EJEMPLOS_3 = [
-    ejemplo(3, marca(caso3('eje', { A: [3, 4], eje: { y: 0 } })), { nivel: 1, titulo: 'En el eje x', espera: '(3; −4)' }),
-    ejemplo(3, marca(caso3('eje', { A: [2, -3], eje: { x: 0 } })), { nivel: 1, titulo: 'En el eje y', espera: '(−2; −3)' }),
-    ejemplo(3, marca(caso3('recta', { A: [1, 3], eje: { x: 2 } })), { nivel: 1, titulo: 'Un espejo en x = 2', espera: '(3; 3)' }),
-    ejemplo(3, marca(caso3('recta', { A: [4, 5], eje: { y: 3 } })), { nivel: 1, titulo: 'Un espejo horizontal', espera: '(4; 1)' }),
-    ejemplo(3, marca(caso3('central', { A: [3, 1], C: [0, 0] })), { nivel: 1, titulo: 'Simétrico respecto del origen', espera: '(−3; −1)' }),
-    ejemplo(3, marca(caso3('recta', { A: [-1, 2], eje: { x: 3 } })), { nivel: 2, titulo: 'Al otro lado del espejo', espera: '(7; 2)' }),
-    ejemplo(3, marca(caso3('recta', { A: [2, -2], eje: { y: 1 } })), { nivel: 2, titulo: 'Desde abajo del espejo', espera: '(2; 4)' }),
-    ejemplo(3, marca(caso3('dos', { A: [4, 1], e1: { y: 0 }, e2: { x: 0 } })), { nivel: 2, titulo: 'Dos espejos que se cruzan', espera: '(−4; −1)' }),
-    ejemplo(3, marca(caso3('central', { A: [5, 4], C: [2, 3] })), { nivel: 2, titulo: 'Simétrico respecto de un punto', espera: '(−1; 2)' }),
-    ejemplo(3, marca(caso3('dos', { A: [1, 3], e1: { x: 0 }, e2: { x: 2 } })), { nivel: 2, titulo: 'Dos espejos paralelos', espera: '(5; 3)' }),
-    ejemplo(3, marca(caso3('recta', { A: [5, -1], eje: { x: -1 } })), { nivel: 3, titulo: 'Un espejo a la izquierda', espera: '(−7; −1)', letra: 'A' }),
-    ejemplo(3, marca(caso3('central', { A: [-2, 5], C: [1, 2] })), { nivel: 3, titulo: 'Centro fuera del origen', espera: '(4; −1)', letra: 'D' }),
-    ejemplo(3, marca(caso3('dos', { A: [-3, 2], e1: { x: 0 }, e2: { y: -1 } })), { nivel: 3, titulo: 'Eje y y después y = −1', espera: '(3; −4)', letra: 'B' }),
-    ejemplo(3, marca(caso3('recta', { A: [3, 6], eje: { y: 2 } })), { nivel: 3, titulo: 'Por encima del espejo', espera: '(3; −2)', letra: 'E' }),
-    ejemplo(3, marca(caso3('dos', { A: [2, -5], e1: { y: 0 }, e2: { y: 0 } })), { nivel: 3, titulo: 'Dos veces el mismo espejo', espera: '(2; −5)', letra: 'C' }),
+    ejemplo(3, marca(caso3('eje', { A: [3, 4], eje: { y: 0 } })), { nivel: 1, titulo: 'En el eje x', espera: '(3; −4)' }),
+    ejemplo(3, marca(caso3('eje', { A: [2, -3], eje: { x: 0 } })), { nivel: 1, titulo: 'En el eje y', espera: '(−2; −3)' }),
+    ejemplo(3, marca(caso3('recta', { A: [1, 3], eje: { x: 2 } })), { nivel: 1, titulo: 'Un espejo en x = 2', espera: '(3; 3)' }),
+    ejemplo(3, marca(caso3('recta', { A: [4, 5], eje: { y: 3 } })), { nivel: 1, titulo: 'Un espejo horizontal', espera: '(4; 1)' }),
+    ejemplo(3, marca(caso3('central', { A: [3, 1], C: [0, 0] })), { nivel: 1, titulo: 'Simétrico respecto del origen', espera: '(−3; −1)' }),
+    ejemplo(3, marca(caso3('recta', { A: [-1, 2], eje: { x: 3 } })), { nivel: 2, titulo: 'Al otro lado del espejo', espera: '(7; 2)' }),
+    ejemplo(3, marca(caso3('recta', { A: [2, -2], eje: { y: 1 } })), { nivel: 2, titulo: 'Desde abajo del espejo', espera: '(2; 4)' }),
+    ejemplo(3, marca(caso3('dos', { A: [4, 1], e1: { y: 0 }, e2: { x: 0 } })), { nivel: 2, titulo: 'Dos espejos que se cruzan', espera: '(−4; −1)' }),
+    ejemplo(3, marca(caso3('central', { A: [5, 4], C: [2, 3] })), { nivel: 2, titulo: 'Simétrico respecto de un punto', espera: '(−1; 2)' }),
+    ejemplo(3, marca(caso3('dos', { A: [1, 3], e1: { x: 0 }, e2: { x: 2 } })), { nivel: 2, titulo: 'Dos espejos paralelos', espera: '(5; 3)' }),
+    ejemplo(3, marca(caso3('dos', { A: [5, -1], e1: { x: -1 }, e2: { y: 2 } })), { nivel: 3, titulo: 'Un espejo vertical y uno horizontal', espera: '(−7; 5)', letra: 'A' }),
+    ejemplo(3, marca(caso3('dos', { A: [-2, 1], e1: { y: 0 }, e2: { y: 2 } })), { nivel: 3, titulo: 'Dos espejos horizontales', espera: '(−2; 5)', letra: 'D' }),
+    ejemplo(3, marca(caso3('dos', { A: [-3, 2], e1: { x: 0 }, e2: { y: -1 } })), { nivel: 3, titulo: 'Eje y y después y = −1', espera: '(3; −4)', letra: 'B' }),
+    ejemplo(3, marca(caso3('dos', { A: [3, 6], e1: { y: 2 }, e2: { x: 1 } })), { nivel: 3, titulo: 'Primero horizontal, después vertical', espera: '(−1; −2)', letra: 'E' }),
+    ejemplo(3, marca(caso3('dos', { A: [2, -5], e1: { y: 0 }, e2: { y: 0 } })), { nivel: 3, titulo: 'Dos veces el mismo espejo', espera: '(2; −5)', letra: 'C' }),
   ];
   reflejar.ejemplos = EJEMPLOS_3;
 
   // ====================================================================================================================
   // ---------- Idea 4: ampliar (semejanza) ----------
   // Objeto: una foto de 3 cm por 2 cm y su ampliación desde la esquina O. Cambia: k. Permanece: la forma (los ángulos y la
-  // proporción). Se reserva: cuántas fotos como la original caben sobre la copia (Predice; el juego muestra solo largos y no
-  // tiene cuadrícula).
+  // proporción). Se reserva: cuántas fotos como la original caben sobre una copia con k = 4 (Predice; el juego llega hasta
+  // k = 3, muestra solo largos y no tiene cuadrícula).
   const FOTO = [[0, 0], [3, 0], [3, 2], [0, 2]];
   const META4 = 2.5;
   function dibujoJ4(v) {
@@ -853,28 +944,38 @@
     cotas: [{ de: [0, 0], a: [3 * v.k, 0], t: `${num(3 * v.k)} cm`, color: 'o', lado: 1 }] });
   }
   const mosaico = (k, color, desde) => { const out = []; for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) out.push(tri(M.trasladar(FOTO, 3 * i, 2 * j), color, null, { relleno: 0.06, foto: true, desde })); return out; };
-  const figP4 = revela => fig({ cuadricula: 0, ventana: [-0.6, 9.6, -0.6, 6.6],
-    figuras: [tri(M.ampliar(FOTO, 3), 'o', null, { relleno: 0.04, discontinua: !revela })].concat(revela ? mosaico(3, 'i') : [tri(FOTO, 'i', null, { foto: true })]),
-    cotas: [{ de: [0, 0], a: [3, 0], t: '3 cm', color: 'i', lado: 1 }, { de: [3, 0], a: [3, 2], t: '2 cm', color: 'i', lado: 1 }],
-    textos: [{ x: 6, y: 4.6, t: 'k = 3', color: 'h' }] });
-  const D_SEM = 'Al ampliar con factor k, cada largo se multiplica por k.';
+  // La Predice pide k = 4, fuera del juego (k llega hasta 3): con k = 3 el juego dibuja a escala la copia de 9 por 6
+  // sobre la foto, y contar ahí 3 · 3 fotos es leer la figura, no predecir (auditoría del 23 dic).
+  const KP4 = 4;
+  const figP4 = revela => fig({ cuadricula: 0, ventana: [-3, 3 * KP4 + 0.4, -1.2, 2 * KP4 + 1.6],
+    figuras: [tri(M.ampliar(FOTO, KP4), 'o', null, { relleno: 0.04, discontinua: !revela })].concat(revela ? mosaico(KP4, 'i') : [tri(FOTO, 'i', null, { foto: true })]),
+    // Las medidas y el k van por fuera de la copia: adentro pisaban las montañas de las fotos (lector en frío, 23 dic).
+    cotas: [{ de: [0, 0], a: [3, 0], t: '3 cm', color: 'i', lado: 1 }, { de: [0, 0], a: [0, 2], t: '2 cm', color: 'i', lado: -1 }],
+    textos: [{ x: 1.5 * KP4, y: 2 * KP4 + 0.8, t: `k = ${KP4}`, color: 'h' }] });
+  const D_SEM = 'Al ampliar o reducir con factor k, cada largo se multiplica por k.';
   const D_SEMS = 'Área de la copia = área original · k².';
   const D_ESC = 'Escala 1 : n: 1 cm de la maqueta es n cm de verdad.';
   function caso4(tipo, p) {
     const c = { tipo, cuenta: Object.assign({ tipo }, JSON.parse(JSON.stringify(p))) };
     if (tipo === 'area') {
-      const R = p.S * p.k * p.k, fg = fig({ cuadricula: 0, ventana: [-0.6, 9.6, -0.6, 6.6], figuras: [tri(FOTO, 'i', null, { foto: true })], textos: [{ x: 6, y: 4.6, t: `k = ${num(p.k)}`, color: 'h' }, { x: 1.5, y: 0.8, t: `${num(p.S)} cm²`, color: 'i' }] });
-      Object.assign(c, { enun: `${p.que} tiene ${num(p.S)} cm² de área. Se amplía con factor k = ${num(p.k)}. ¿Cuál es el área de la copia?`, datos: [D_SEM, 'Área: cuánta superficie cubre una figura.'], resp: `${num(R)} cm²`, fig: fg, figSol: fg,
+      // La original y su copia, a una misma escala (la copia punteada, sin su área); los rótulos van por fuera de las
+      // figuras. Solo una foto lleva la montaña (lector en frío, 23 dic: el «mapa» se veía como foto y sin copia).
+      const R = p.S * p.k * p.k, e = Math.min(1, 8.2 / (3 * (1 + p.k)), 4.6 / (2 * p.k)), ori = M.ampliar(FOTO, e), x0 = 3 * e + 1.2;
+      const cop = M.trasladar(M.ampliar(FOTO, e * p.k), x0, 0), alto = Math.max(2 * e, 2 * e * p.k);
+      const fg = fig({ cuadricula: 0, ventana: [-0.6, 9.6, -1.4, Math.max(alto + 1.4, 4.6)], figuras: [tri(ori, 'i', null, { foto: p.que === 'Una foto' }), tri(cop, 'o', null, { discontinua: true, relleno: 0.04 })],
+        textos: [{ x: 1.5 * e, y: -0.7, t: `${num(p.S)} cm²`, color: 'i' }, { x: x0 + 1.5 * e * p.k, y: 2 * e * p.k + 0.6, t: `k = ${num(p.k)}`, color: 'h' }] });
+      const verbo = p.k < 1 ? 'Se reduce' : 'Se amplía';
+      Object.assign(c, { enun: `${p.que} tiene ${num(p.S)} cm² de área. ${verbo} con factor k = ${num(p.k)}. ¿Cuál es el área de la copia?`, datos: [D_SEM, D_SEMS], resp: `${num(R)} cm²`, fig: fg, figSol: fg,
         sol: [{ texto: `El largo y el ancho se multiplican por ${num(p.k)}; el área, por ${num(p.k)} · ${num(p.k)} = ${num(p.k * p.k)}.` }, { texto: 'Área de la copia:', ecuacion: [`${num(p.S)} · ${num(p.k * p.k)} = ${num(R)} cm²`] }],
         malas: [mala('k', `${num(p.S * p.k)} cm²`, 'M-TAM', 'multiplica el área por k', `Bien que el área crece. Pero el largo y el ancho crecen ${num(p.k)} veces cada uno: el área crece ${num(p.k)} · ${num(p.k)} veces.`),
           mala('2k', `${num(p.S * 2 * p.k)} cm²`, 'RMT-TRF-17', 'multiplica el área por 2k', `Bien que hay dos lados que crecen. Pero no se suman: se multiplican, ${num(p.k)} · ${num(p.k)}.`),
           mala('k3', `${num(p.S * p.k ** 3)} cm²`, 'RMT-TRF-18', 'multiplica por k tres veces', 'Bien que el área crece más que los lados. Pero k³ es para volúmenes; una superficie tiene dos medidas: k².'),
           mala('suma', `${num(p.S + p.k)} cm²`, 'RMT-TRF-19', 'suma k al área', 'Bien que usas k. Pero ampliar multiplica, no suma.')],
-        pasos: paso5('Piden el área de la copia ampliada.', `Tengo el área original, ${num(p.S)} cm², y el factor k = ${num(p.k)}.`, 'Al ampliar con factor k, los largos se multiplican por k y el área por k².',
+        pasos: paso5(`Piden el área de la copia ${p.k < 1 ? 'reducida' : 'ampliada'}.`, `Tengo el área original, ${num(p.S)} cm², y el factor k = ${num(p.k)}.`, 'Al ampliar con factor k, los largos se multiplican por k y el área por k².',
           `k² = ${num(p.k * p.k)}; multiplico el área.`, [`${num(p.S)} · ${num(p.k * p.k)} = ${num(R)} cm²`], `La copia es ${num(p.k)} veces más larga y ${num(p.k)} veces más ancha: caben ${num(p.k * p.k)} originales.`) });
     } else if (tipo === 'perim') {
       const k2 = p.S2 / p.S1, k = Math.sqrt(k2), R = p.P1 * k;
-      Object.assign(c, { enun: `Dos ${p.que} semejantes tienen áreas de ${num(p.S1)} cm² y ${num(p.S2)} cm². El perímetro de la menor es ${num(p.P1)} cm. ¿Cuál es el perímetro de la mayor?`, datos: [D_SEM, D_SEMS, 'Perímetro: el largo del borde.'], resp: `${num(R)} cm`,
+      Object.assign(c, { enun: `Dos ${p.que} semejantes tienen áreas de ${num(p.S1)} cm² y ${num(p.S2)} cm². El perímetro de la figura menor es ${num(p.P1)} cm. ¿Cuál es el perímetro de la mayor?`, datos: [D_SEM, D_SEMS, 'Perímetro: el largo del borde.'], resp: `${num(R)} cm`,
         sol: [{ texto: 'Las áreas están en razón k², y k sale de la raíz.', ecuacion: [`k² = ${num(p.S2)} / ${num(p.S1)} = ${num(k2)}`, '   ·   ', `k = ${num(k)}`] }, { texto: 'El perímetro es un largo: se multiplica por k.', ecuacion: [`${num(p.P1)} · ${num(k)} = ${num(R)} cm`] }],
         malas: [mala('k2', `${num(p.P1 * k2)} cm`, 'M-TAM', 'usa la razón de las áreas', `Bien que el perímetro crece. Pero ${num(k2)} es lo que crece el área; un largo crece solo k = ${num(k)}.`),
           mala('igual', `${num(p.P1)} cm`, 'RMT-TRF-19', 'cree que el perímetro no cambia', 'Bien que la forma es la misma. Pero el tamaño cambió: el borde también crece.'),
@@ -882,8 +983,10 @@
           mala('mitad', `${num(p.P1 * k2 / 2)} cm`, 'RMT-TRF-17', 'divide la razón de áreas entre 2', 'Bien que buscas k a partir de las áreas. Pero k es la raíz de la razón, no su mitad.')],
         pasos: paso5('Piden el perímetro de la figura mayor.', `Tengo las dos áreas, ${num(p.S1)} y ${num(p.S2)} cm², y el perímetro menor, ${num(p.P1)} cm.`, 'Entre figuras semejantes, el área crece k² veces y los largos, k veces.',
           `La razón de áreas es ${num(k2)}; su raíz es k = ${num(k)}.`, [`P = ${num(p.P1)} · ${num(k)} = ${num(R)} cm`], `${num(k)} · ${num(k)} = ${num(k2)}: cuadra con las áreas.`) });
-      c.fig = fig({ cuadricula: 0, ventana: [-0.6, 9.6, -0.6, 4.6], figuras: [tri([[0, 0], [2, 0], [2, 1.4], [0, 1.4]], 'i', null), tri([[3.5, 0], [3.5 + 2 * Math.min(k, 3), 0], [3.5 + 2 * Math.min(k, 3), 1.4 * Math.min(k, 3)], [3.5, 1.4 * Math.min(k, 3)]], 'o', null)],
-        textos: [{ x: 1, y: 0.5, t: `${num(p.S1)} cm²`, color: 'i' }, { x: 3.5 + Math.min(k, 3), y: 0.7 * Math.min(k, 3) - 0.2, t: `${num(p.S2)} cm²`, color: 'o' }] });
+      // Las dos figuras a una misma escala: la mayor mide k veces la menor (con k grande se achican las dos).
+      const e = Math.min(1, 2.8 / k), w = 2 * e, h = 1.4 * e, x0 = w + 1.2;
+      c.fig = fig({ cuadricula: 0, ventana: [-0.6, 9.6, -0.6, 4.6], figuras: [tri([[0, 0], [w, 0], [w, h], [0, h]], 'i', null), tri([[x0, 0], [x0 + w * k, 0], [x0 + w * k, h * k], [x0, h * k]], 'o', null)],
+        textos: [{ x: w / 2, y: h + 0.35, t: `${num(p.S1)} cm²`, color: 'i' }, { x: x0 + w * k / 2, y: h * k / 2 - 0.2, t: `${num(p.S2)} cm²`, color: 'o' }] });
       c.figSol = c.fig;
     } else if (tipo === 'fichas') {
       let k = 1; while (p.m * (k + 1) ** 2 <= p.N) k++;
@@ -915,7 +1018,7 @@
     } else if (tipo === 'homotecia') {
       const img = M.ampliar(p.tri, p.k), A = p.tri[0], R = img[0];
       const fg = fig({ ejes: true, numeros: true, figuras: [tri(p.tri, 'i', ['A', 'B', 'C'])] }, p.tri.concat(img));
-      Object.assign(c, { enun: `El triángulo ABC, con A${par(A)}, B${par(p.tri[1])} y C${par(p.tri[2])}, se amplía desde el origen O con factor k = ${num(p.k)}. ¿Dónde queda A′?`, datos: ['Ampliar desde O con factor k: (x; y) pasa a (k · x; k · y).'], resp: par(R), fig: fg,
+      Object.assign(c, { enun: `El triángulo ABC, con A${par(A)}, B${par(p.tri[1])} y C${par(p.tri[2])}, se amplía desde el origen O con factor k = ${num(p.k)}. ¿Dónde queda A′?`, datos: ['Ampliar desde O con factor k: (x; y) pasa a (k · x; k · y).'], resp: par(R), fig: fg,
         figSol: fig({ ejes: true, numeros: true, figuras: [tri(p.tri, 'i', ['A', 'B', 'C']), tri(img, 'o', ['A′', 'B′', 'C′'])], lineas: [{ de: [0, 0], a: R, color: 'h', discontinua: true }] }, p.tri.concat(img)),
         sol: [{ texto: `Cada coordenada se multiplica por ${num(p.k)}.`, ecuacion: [`(${num(p.k)} · ${sg(A[0])}; ${num(p.k)} · ${sg(A[1])}) = ${par(R)}`] }, { texto: 'A′ queda en la misma recta que O y A, k veces más lejos.' }],
         malas: [mala('suma', par([A[0] + p.k, A[1] + p.k]), 'RMT-TRF-19', 'suma k', 'Bien que usas k. Pero ampliar multiplica cada coordenada, no le suma.'),
@@ -960,36 +1063,36 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'Ahora Lucía pide la copia con k = 3. ¿Cuántas fotos como la original, sin cortar, caben justo sobre la copia?',
-      datos: ['Foto: 3 cm por 2 cm.', 'Factor de escala: k = 3.'],
+      pregunta: 'Ahora Lucía pide una copia más grande, con k = 4. ¿Cuántas fotos como la original, sin cortar, caben justo sobre la copia?',
+      datos: ['Foto: 3 cm por 2 cm.', 'Factor de escala: k = 4.'],
       voz: 'Piensa en el ancho y en el alto.',
       opciones: [
-        { id: 'k', texto: '3 fotos', error: 'M-TAM', siFuera: 'Bien que caben 3 a lo ancho. Pero también caben 3 hacia arriba: son 3 filas de 3.' },
-        { id: '2k', texto: '6 fotos', error: 'RMT-TRF-17', siFuera: 'Bien que cuentas a lo ancho y a lo alto. Pero no se suman: 3 filas de 3 se multiplican.' },
-        { id: 'c', texto: '9 fotos', correcta: true },
-        { id: 'k3', texto: '27 fotos', error: 'RMT-TRF-18', siFuera: 'Bien que crece más que el lado. Pero la foto es plana: solo tiene ancho y alto, 3 · 3.' },
+        { id: 'k', texto: '4 fotos', error: 'M-TAM', siFuera: 'Bien que caben 4 a lo ancho. Pero también caben 4 hacia arriba: son 4 filas de 4.' },
+        { id: '2k', texto: '8 fotos', error: 'RMT-TRF-17', siFuera: 'Bien que cuentas a lo ancho y a lo alto. Pero no se suman: 4 filas de 4 se multiplican.' },
+        { id: 'c', texto: '16 fotos', correcta: true },
+        { id: 'k3', texto: '64 fotos', error: 'RMT-TRF-18', siFuera: 'Bien que crece más que el lado. Pero la foto es plana: solo tiene ancho y alto, 4 · 4.' },
       ],
       dibujo: figP4(false),
       revelar: figP4(true),
-      coincide: 'Coincide: caben 3 fotos a lo ancho y 3 a lo alto, 3 · 3 = 9.',
+      coincide: 'Coincide: caben 4 fotos a lo ancho y 4 a lo alto, 4 · 4 = 16.',
       noCoincide: 'Revisemos cuántas fotos caben en cada dirección.',
     },
     mira: {
       pieza: PZ,
-      datos: Object.assign({}, figP4(true).datos, { ventana: [-0.6, 11.2, -0.6, 7.6],
-        // La foto de 3 × 2 se ve desde el primer paso; las otras ocho llegan en el tercero.
-        figuras: [tri(M.ampliar(FOTO, 3), 'o', null, { relleno: 0.04 }), tri(FOTO, 'i', null, { foto: true, relleno: 0.12 })].concat(mosaico(3, 'i', 2).slice(1)),
-        cotas: [{ de: [0, 6], a: [9, 6], t: '9 cm', color: 'o', lado: -1, desde: 1 }, { de: [9, 0], a: [9, 6], t: '6 cm', color: 'o', lado: 1, desde: 1 }] }),
+      datos: Object.assign({}, figP4(true).datos, { ventana: [-3, 15.4, -1.2, 9.8],
+        // La foto de 3 × 2 se ve desde el primer paso; las otras quince llegan en el tercero.
+        figuras: [tri(M.ampliar(FOTO, KP4), 'o', null, { relleno: 0.04 }), tri(FOTO, 'i', null, { foto: true, relleno: 0.12 })].concat(mosaico(KP4, 'i', 2).slice(1)),
+        cotas: [{ de: [0, 8], a: [12, 8], t: '12 cm', color: 'o', lado: -1, desde: 1 }, { de: [12, 0], a: [12, 8], t: '8 cm', color: 'o', lado: 1, desde: 1 }] }),
       voz: 'Ancho por alto.',
       pasos: [
-        { estado: { corte: 0 }, texto: 'Con k = 3, la copia es semejante a la foto: cada largo se multiplica por 3.' },
-        { estado: { corte: 1 }, texto: 'El ancho pasa de 3 cm a 9 cm y el alto, de 2 cm a 6 cm.', ecuacion: ['3 · 3 = 9', '   ·   ', '2 · 3 = 6'] },
-        { estado: { corte: 2 }, texto: 'A lo ancho caben 3 fotos y hacia arriba, 3 filas: 3 · 3 = 9 fotos.', ecuacion: ['3 · 3 = 9'] },
-        { estado: { corte: 2 }, texto: ['El área pasa de 6 cm² a ', O('54 cm²'), ': 9 veces más, k · k. Los largos crecen k veces; el área, k² veces.'], ecuacion: ['6 · 9 = 54'] },
+        { estado: { corte: 0 }, texto: 'Con k = 4, la copia es semejante a la foto: cada largo se multiplica por 4.' },
+        { estado: { corte: 1 }, texto: 'El ancho pasa de 3 cm a 12 cm y el alto, de 2 cm a 8 cm.', ecuacion: ['3 · 4 = 12', '   ·   ', '2 · 4 = 8'] },
+        { estado: { corte: 2 }, texto: 'A lo ancho caben 4 fotos y hacia arriba, 4 filas: 4 · 4 = 16 fotos.', ecuacion: ['4 · 4 = 16'] },
+        { estado: { corte: 2 }, texto: ['El área pasa de 6 cm² a ', O('96 cm²'), ': 16 veces más, k · k. Los largos crecen k veces; el área, k² veces.'], ecuacion: ['6 · 16 = 96'] },
       ],
     },
     regla: {
-      texto: 'Ampliar o reducir con factor k da una figura semejante: misma forma, mismos ángulos. Cada largo, también el perímetro, se multiplica por k; el área se multiplica por k², porque crecen el ancho y el alto. Si se conocen dos áreas, k es la raíz de su razón. Ampliar desde el origen lleva (x; y) a (k · x; k · y).',
+      texto: 'Ampliar o reducir con factor k da una figura semejante: misma forma, mismos ángulos. Cada largo, también el perímetro, se multiplica por k; el área se multiplica por k², porque crecen el ancho y el alto. Si se conocen dos áreas, k es la raíz de su razón. Ampliar desde el origen lleva (x; y) a (k · x; k · y).',
       ecuacion: [O('S′'), ' = ', Q('S'), ' · ', H('k'), '²', '   ·   ', O('P′'), ' = ', Q('P'), ' · ', H('k')],
       dibujo: figP4(true),
       condicion: 'Vale para figuras semejantes: todos los largos multiplicados por el mismo k. Si solo se estira un lado, no.',
@@ -1047,18 +1150,18 @@
     ejemplo(4, marca(caso4('area', { S: 5, k: 2, que: 'Un dibujo' })), { nivel: 1, titulo: 'Lados al doble', espera: '20 cm²' }),
     ejemplo(4, marca(caso4('area', { S: 8, k: 3, que: 'Un afiche' })), { nivel: 1, titulo: 'Lados al triple', espera: '72 cm²' }),
     ejemplo(4, marca(caso4('area', { S: 36, k: 0.5, que: 'Un mapa' })), { nivel: 1, titulo: 'Una reducción', espera: '9 cm²' }),
-    ejemplo(4, marca(caso4('homotecia', { tri: [[2, 1], [3, 1], [2, 2]], k: 3 })), { nivel: 1, titulo: 'Ampliar desde el origen', espera: '(6; 3)' }),
+    ejemplo(4, marca(caso4('homotecia', { tri: [[2, 1], [3, 1], [2, 2]], k: 3 })), { nivel: 1, titulo: 'Ampliar desde el origen', espera: '(6; 3)' }),
     ejemplo(4, marca(caso4('fichas', { m: 3, N: 13, forma: FORMAS[3] })), { nivel: 1, titulo: 'Con trece fichas', espera: '12' }),
     ejemplo(4, marca(caso4('perim', { S1: 9, S2: 36, P1: 12, que: 'terrenos' })), { nivel: 2, titulo: 'De las áreas al perímetro', espera: '24 cm' }),
     ejemplo(4, marca(caso4('maqueta', { a: 8, b: 5, n: 500 })), { nivel: 2, titulo: 'El patio de la maqueta', espera: '1000 m²' }),
     ejemplo(4, marca(caso4('fichas', { m: 4, N: 40, forma: FORMAS[4] })), { nivel: 2, titulo: 'Una L de cuatro fichas', espera: '36' }),
     ejemplo(4, marca(caso4('area', { S: 12, k: 1.5, que: 'Una foto' })), { nivel: 2, titulo: 'Factor de uno y medio', espera: '27 cm²' }),
-    ejemplo(4, marca(caso4('homotecia', { tri: [[-2, 3], [-1, 3], [-2, 4]], k: 1.5 })), { nivel: 2, titulo: 'Un factor con decimales', espera: '(−3; 4,5)' }),
-    ejemplo(4, marca(caso4('fichas', { m: 5, N: 50, forma: FORMAS[5] })), { nivel: 3, titulo: 'Una cruz de cinco fichas', espera: '45', letra: 'B' }),
+    ejemplo(4, marca(caso4('homotecia', { tri: [[-2, 3], [-1, 3], [-2, 4]], k: 1.5 })), { nivel: 2, titulo: 'Un factor con decimales', espera: '(−3; 4,5)' }),
+    ejemplo(4, marca(caso4('fichas', { m: 5, N: 50, forma: FORMAS[5] })), { nivel: 3, titulo: 'Una T de cinco fichas', espera: '45', letra: 'B' }),
     ejemplo(4, marca(caso4('perim', { S1: 8, S2: 72, P1: 14, que: 'láminas' })), { nivel: 3, titulo: 'Áreas de 8 y 72', espera: '42 cm', letra: 'E' }),
     ejemplo(4, marca(caso4('maqueta', { a: 6, b: 4, n: 1000 })), { nivel: 3, titulo: 'Escala de uno a mil', espera: '2400 m²', letra: 'A' }),
-    ejemplo(4, marca(caso4('area', { S: 7, k: 4, que: 'Un mapa' })), { nivel: 3, titulo: 'Lados por cuatro', espera: '112 cm²', letra: 'C' }),
-    ejemplo(4, marca(caso4('fichas', { m: 2, N: 30, forma: FORMAS[2] })), { nivel: 3, titulo: 'Fichas de a dos', espera: '18', letra: 'D' }),
+    ejemplo(4, marca(caso4('maqueta', { a: 3, b: 1, n: 200 })), { nivel: 3, titulo: 'Escala de uno a doscientos', espera: '12 m²', letra: 'C' }),
+    ejemplo(4, marca(caso4('fichas', { m: 3, N: 30, forma: FORMAS[3] })), { nivel: 3, titulo: 'Treinta fichas para una L', espera: '27', letra: 'D' }),
   ];
   semejanza.ejemplos = EJEMPLOS_4;
 
@@ -1091,15 +1194,17 @@
   const P5 = { L: 6, r: 1 };
   const figP5 = revela => { const cr = caminoRect(0, 0, 6, 6, 1); return fig(Object.assign({ cuadricula: 0, ventana: [-2.4, 8.4, -2.4, 7.4], objeto: 'moneda',
     figuras: [tri([[0, 0], [6, 0], [6, 6], [0, 6]], null, null, { relleno: 0.1, grueso: true })], ruedas: [{ x: 3, y: -1, r: 1, color: 'i', marca: 90 }],
-    cotas: [{ de: [0, 6], a: [6, 6], t: '6 cm', lado: 1 }] }, revela ? { lineas: cr.lineas.map(l => Object.assign(l, { discontinua: false })), arcos: cr.arcos.map(a => Object.assign(a, { discontinua: false, grueso: true })) } : {})); };
-  const D_CAM = 'Alrededor de una figura sin rincones, el centro recorre los lados más una circunferencia: P + 2πr.';
+    // La cota va por fuera en la Predice; con el camino del centro dibujado afuera, va por dentro para no pisarlo.
+    cotas: [{ de: [0, 6], a: [6, 6], t: '6 cm', lado: revela ? 1 : -1 }] }, revela ? { lineas: cr.lineas.map(l => Object.assign(l, { discontinua: false })), arcos: cr.arcos.map(a => Object.assign(a, { discontinua: false, grueso: true })) } : {})); };
+  const D_CAM = 'Alrededor de una figura sin rincones (sin esquinas hacia adentro), el centro recorre los lados más una circunferencia: P + 2πr.';
   const D_VUELTAS = 'Rodar sin resbalar: cada vuelta de la moneda, su centro avanza 2πr.';
   function caso5(tipo, p) {
     const c = { tipo, cuenta: Object.assign({ tipo }, JSON.parse(JSON.stringify(p))) };
     if (tipo === 'poligono') {
       const P = p.lados.reduce((s, l) => s + l, 0), n = p.lados.length, R = piTxt(2 * p.r, P, 'cm');
-      const nom = n === 3 ? 'un triángulo' : p.lados[0] === p.lados[1] ? 'un cuadrado' : 'un rectángulo';
-      const med = n === 3 ? `de lados ${p.lados.map(num).join(' cm, ')} cm` : p.lados[0] === p.lados[1] ? `de ${num(p.lados[0])} cm de lado` : `de ${num(p.lados[0])} cm por ${num(p.lados[1])} cm`;
+      const equi = n === 3 && p.lados.every(l => l === p.lados[0]);
+      const nom = equi ? 'un triángulo equilátero' : n === 3 ? 'un triángulo' : p.lados[0] === p.lados[1] ? 'un cuadrado' : 'un rectángulo';
+      const med = equi ? `de ${num(p.lados[0])} cm de lado` : n === 3 ? `de lados ${p.lados.slice(0, -1).map(num).join(' cm, ')} cm y ${num(p.lados[2])} cm` : p.lados[0] === p.lados[1] ? `de ${num(p.lados[0])} cm de lado` : `de ${num(p.lados[0])} cm por ${num(p.lados[1])} cm`;
       // A escala: el polígono y la moneda con el mismo factor s; la ventana deja lugar para la moneda abajo.
       const a = p.lados[0], b = n === 4 ? p.lados[1] : a * Math.sqrt(3) / 2, s = 8 / (Math.max(a, b) + 4 * p.r), rs = p.r * s;
       const poli = n === 4 ? [[0, 0], [a * s, 0], [a * s, b * s], [0, b * s]] : [[0, 0], [a * s, 0], [a * s / 2, b * s]];
@@ -1125,15 +1230,17 @@
           `El centro recorre 2π · ${num(p.R + p.r)}; cada vuelta avanza 2π · ${num(p.r)}.`, [`${num(p.R + p.r)} / ${num(p.r)} = ${num(R)}`], `Es una vuelta más que ${num(p.R)} / ${num(p.r)}: la de rodear el disco.`) });
     } else if (tipo === 'escalon') {
       const pista = p.L1 + p.h + p.L2, k = p.r / 2, m = pista - 2 * p.r, R = piTxt(k, m, 'cm');
-      const fg = fig({ cuadricula: 0, objeto: 'moneda', piso: 0, ventana: [-0.5, 10.5, -1.4, 5], figuras: [tri([[4, 0], [10.5, 0], [10.5, 2.4], [4, 2.4]], null, null, { relleno: 0.1, grueso: true })], ruedas: [{ x: 1, y: 0.8, r: 0.8, color: 'i', marca: 90 }],
-        cotas: [{ de: [0.2, 0], a: [4, 0], t: `${num(p.L1)} cm`, lado: 1 }, { de: [4, 0], a: [4, 2.4], t: `${num(p.h)} cm`, lado: 1 }, { de: [4, 2.4], a: [10, 2.4], t: `${num(p.L2)} cm`, lado: 1 }] });
-      Object.assign(c, { enun: `Una moneda de ${num(p.r)} cm de radio rueda sin resbalar: avanza ${num(p.L1)} cm por el piso, sube un escalón de ${num(p.h)} cm pegada a él y recorre ${num(p.L2)} cm arriba. ¿Cuánto recorre su centro?`, datos: [D_VUELTAS, 'En un rincón, la moneda toca dos paredes y su centro no lo alcanza; en una esquina, gira alrededor de la punta.'], resp: R, fig: fg, figSol: fg,
+      // A escala desde los datos: la moneda toca el piso en x = 0, el pie del escalón está en L1 y la meta, L2 más allá del borde.
+      const e = 10 / (p.L1 + p.L2), X = p.L1 * e, H = p.h * e, rr = p.r * e;
+      const fg = fig({ cuadricula: 0, objeto: 'moneda', piso: 0, ventana: [-rr - 0.4, 10.6, -1.4, Math.max(H + 2 * rr, H + 1.4, 4) + 0.6], figuras: [tri([[X, 0], [10.6, 0], [10.6, H], [X, H]], null, null, { relleno: 0.1, grueso: true })], ruedas: [{ x: 0, y: rr, r: rr, color: 'i', marca: 90 }],
+        cotas: [{ de: [0, 0], a: [X, 0], t: `${num(p.L1)} cm`, lado: 1 }, { de: [X, 0], a: [X, H], t: `${num(p.h)} cm`, lado: -1 }, { de: [X, H], a: [10, H], t: `${num(p.L2)} cm`, lado: -1 }] });
+      Object.assign(c, { enun: `Una moneda de ${num(p.r)} cm de radio toca el piso a ${num(p.L1)} cm del pie de un escalón de ${num(p.h)} cm. Rueda sin resbalar, lo sube y sigue arriba hasta tocarlo a ${num(p.L2)} cm del borde. ¿Cuánto recorre su centro?`, datos: [D_VUELTAS, 'En un rincón, la moneda toca dos paredes y su centro no lo alcanza; en una esquina, gira alrededor de la punta.'], resp: R, fig: fg, figSol: fg,
         sol: [{ texto: `En el rincón de abajo el centro se queda a ${num(p.r)} cm de cada pared: los tramos rectos miden ${num(p.L1)} − ${num(p.r)}, ${num(p.h)} − ${num(p.r)} y ${num(p.L2)}.` }, { texto: 'En la esquina de arriba da un cuarto de vuelta de radio r.', ecuacion: [`${num(m)} + 2π · ${num(p.r)} / 4 = ${R}`] }],
         malas: [mala('pista', `${num(pista)} cm`, 'M-CEN', 'toma el borde como camino del centro', 'Bien el largo del borde. Pero el centro no entra al rincón y da un arco en la esquina.'),
           mala('sinRincon', piTxt(k, pista, 'cm'), 'RMT-TRF-26', 'no descuenta el rincón', 'Bien el arco de la esquina. Pero en el rincón el centro se queda a r de cada pared: se pierden 2r.'),
           mala('vuelta', piTxt(2 * p.r, m, 'cm'), 'RMT-TRF-24', 'da una vuelta entera en la esquina', 'Bien que en la esquina hay un arco. Pero es un cuarto de vuelta.'),
           mala('sinArco', `${num(m)} cm`, 'RMT-TRF-26', 'olvida el arco de la esquina', 'Bien los tramos rectos. Pero en la esquina el centro gira alrededor de la punta: falta ese arco.')],
-        pasos: paso5('Piden el largo del camino del centro al subir el escalón.', `Tengo r = ${num(p.r)} cm, ${num(p.L1)} cm de piso, ${num(p.h)} cm de escalón y ${num(p.L2)} cm arriba.`, 'En un rincón el centro se queda a r de cada pared; en una esquina da un arco de radio r.',
+        pasos: paso5('Piden el largo del camino del centro al subir el escalón.', `Tengo r = ${num(p.r)} cm, ${num(p.L1)} cm hasta el pie del escalón, ${num(p.h)} cm de alto y ${num(p.L2)} cm arriba.`, 'En un rincón el centro se queda a r de cada pared; en una esquina da un arco de radio r.',
           `Rectos: ${num(p.L1 - p.r)} + ${num(p.h - p.r)} + ${num(p.L2)} = ${num(m)}. Arco: un cuarto de 2π · ${num(p.r)}.`, [`${num(m)} + 2π · ${num(p.r)} / 4 = ${R}`], `Sale un poco menos que el borde, ${num(pista)} cm: el rincón ahorra más de lo que suma el arco.`) });
     } else if (tipo === 'recta') {
       const R = piTxt(2 * p.r * p.n, 0, 'cm'), fg = fig({ cuadricula: 0, objeto: 'moneda', piso: 0, ventana: [-0.5, 10.5, -1.2, 3.2], ruedas: [{ x: 1.2, y: 1, r: 1, color: 'i', marca: 90 }], lineas: [{ de: [1.2, 1], a: [9, 1], color: 'i', flecha: true }] });
@@ -1211,7 +1318,7 @@
       ],
     },
     regla: {
-      texto: 'Una moneda de radio r que rueda pegada a un borde lleva su centro paralelo a lo recto, a distancia r. Alrededor de una figura sin rincones, los arcos de las esquinas suman una circunferencia: el centro recorre P + 2πr. En un rincón, el camino se acorta. Las vueltas son el camino del centro entre 2πr.',
+      texto: 'Una moneda de radio r que rueda pegada a un borde lleva su centro paralelo a lo recto, a distancia r. Alrededor de una figura sin rincones (esquinas hacia adentro), los arcos de las esquinas suman una circunferencia: el centro recorre P + 2πr. En un rincón, el camino se acorta. Las vueltas son el camino del centro entre 2πr.',
       ecuacion: [O('camino'), ' = ', Q('P'), ' + 2π', Q('r'), '   ·   ', 'n = ', O('camino'), ' / (2π', Q('r'), ')'],
       dibujo: figP5(true),
       condicion: 'P + 2πr vale para una figura sin rincones con la moneda por fuera; con rincones o por dentro, se mira tramo por tramo.',
@@ -1276,7 +1383,7 @@
     ejemplo(5, marca(caso5('escalon', { r: 1, L1: 7, h: 5, L2: 9 })), { nivel: 3, titulo: 'Escalón con moneda de 1 cm', espera: '19 + 0,5π cm', letra: 'C' }),
     ejemplo(5, marca(caso5('poligono', { lados: [7, 7, 7, 7], r: 3 })), { nivel: 3, titulo: 'Moneda grande, cuadrado chico', espera: '28 + 6π cm', letra: 'E' }),
     ejemplo(5, marca(caso5('vueltas', { r: 3, R: 15 })), { nivel: 3, titulo: 'Un disco de 15 cm', espera: '6', letra: 'A' }),
-    ejemplo(5, marca(caso5('recta', { r: 4, n: 5 })), { nivel: 3, titulo: 'Cinco vueltas', espera: '40π cm', letra: 'D' }),
+    ejemplo(5, marca(caso5('escalon', { r: 3, L1: 12, h: 8, L2: 9 })), { nivel: 3, titulo: 'Escalón con moneda de 3 cm', espera: '23 + 1,5π cm', letra: 'D' }),
     ejemplo(5, marca(caso5('poligono', { lados: [9, 9, 9], r: 2 })), { nivel: 3, titulo: 'Triángulo y moneda de 2 cm', espera: '27 + 4π cm', letra: 'B' }),
   ];
   rodar.ejemplos = EJEMPLOS_5;
@@ -1310,13 +1417,22 @@
     const cajaFig = (a, b, extra = {}) => { const s = 6 / Math.max(a, b); return fig(Object.assign({ cuadricula: 0, piso: 0, ventana: [-3.5, 2 * 6 + 1, -1.2, 7.6], figuras: [tri([[0, 0], [a * s, 0], [a * s, b * s], [0, b * s]], 'i', null, { relleno: 0.12, marca: 3 })], puntos: [{ x: a * s, y: 0, t: 'O', lado: [0.3, -1] }], cotas: [{ de: [0, 0], a: [0, b * s], t: `${num(b)} cm`, color: 'i', lado: -1 }, { de: [0, b * s], a: [a * s, b * s], t: `${num(a)} cm`, color: 'i', lado: -1 }] }, extra)); };
     if (tipo === 'arco') {
       const k = p.r * p.t / 180, R = piTxt(k, 0, 'cm');
-      const fg = fig({ cuadricula: 0, ventana: [-7, 7, -2.5, 7.5], puntos: [{ x: 0, y: 0, t: 'O', lado: [0, -1] }], lineas: [{ de: [0, 0], a: [6 * Math.cos(Math.PI / 12), 6 * Math.sin(Math.PI / 12)], color: 'i', grueso: true }], arcos: [{ cx: 0, cy: 0, r: 1.3, a0: 15, a1: 15 + Math.min(p.t, 180), color: 'h', flecha: true }] });
+      // El limpiaparabrisas: el brazo desde O, la plumilla de goma en su parte de afuera, el brazo al terminar (punteado),
+      // el ángulo y el largo (lector en frío, 23 dic: era una raya sin largo que no se reconocía).
+      const a0 = 15, a1 = 15 + Math.min(p.t, 180), u = t => [Math.cos(t * Math.PI / 180), Math.sin(t * Math.PI / 180)];
+      const P6 = (t, d) => [6 * d * u(t)[0], 6 * d * u(t)[1]], med = (a0 + a1) / 2;
+      const fg = fig({ cuadricula: 0, ventana: [-7, 7, -2.5, 7.5], puntos: [{ x: 0, y: 0, t: 'O', lado: [0, -1] }],
+        lineas: [{ de: [0, 0], a: P6(a0, 1), color: 'i' }, { de: P6(a0, 0.45), a: P6(a0, 1), color: 'i', grueso: true }, { de: [0, 0], a: P6(a1, 1), discontinua: true }],
+        arcos: [{ cx: 0, cy: 0, r: 1.3, a0, a1, color: 'h', flecha: true }],
+        cotas: [{ de: [0, 0], a: P6(a0, 1), t: `${num(p.r)} cm`, color: 'i', lado: 1 }],
+        textos: [{ x: 2.3 * u(med)[0], y: 2.3 * u(med)[1], t: `${p.t}°`, color: 'h' }] });
       Object.assign(c, { enun: `El brazo de un limpiaparabrisas mide ${num(p.r)} cm y gira ${p.t}° alrededor de su punto fijo O. ¿Cuánto recorre su punta?`, datos: [D_ARCO], resp: R, fig: fg, figSol: fg,
         sol: [{ texto: `La punta recorre un arco de radio ${num(p.r)} cm: ${p.t}/360 de la circunferencia.`, ecuacion: [`${p.t}/360 · 2π · ${num(p.r)} = ${R}`] }, { texto: `La punta recorre ${R}.` }],
         malas: [mala('vuelta', piTxt(2 * p.r, 0, 'cm'), 'RMT-TRF-28', 'da la circunferencia entera', `Bien la circunferencia de radio ${num(p.r)}. Pero la punta recorre solo ${p.t}/360 de ella.`),
           mala('area', piTxt(p.r * p.r * p.t / 360, 0, 'cm'), 'RMT-TRF-28', 'usa la fórmula del área del sector', 'Bien el ángulo. Pero πr² es para un área; la punta recorre un largo: 2πr.'),
           mala('mitad', piTxt(p.r * p.t / 360, 0, 'cm'), 'RMT-TRF-28', 'usa πr en vez de 2πr', 'Bien la fracción de vuelta. Pero la circunferencia mide 2πr, no πr.'),
-          mala('doble', piTxt(p.r * p.t / 90, 0, 'cm'), 'RMT-TRF-28', 'usa el diámetro como radio', 'Bien la fracción de vuelta. Pero el radio es el brazo, no el doble.')].filter(m => m.t !== R),
+          mala('doble', piTxt(p.r * p.t / 90, 0, 'cm'), 'RMT-TRF-28', 'usa el diámetro como radio', 'Bien la fracción de vuelta. Pero el radio es el brazo, no el doble.'),
+          mala('sinPi', `${num(p.t / 360 * 2 * p.r)} cm`, 'RMT-TRF-28', 'olvida π', `Bien la fracción de vuelta y el 2r. Pero la circunferencia mide 2πr: falta π.`)].filter(m => m.t !== R),
         pasos: paso5('Piden el largo del arco que recorre la punta.', `Tengo el brazo, ${num(p.r)} cm, y el giro, ${p.t}°.`, 'Un punto a distancia r del centro que gira θ recorre θ/360 de la circunferencia 2πr.',
           `${p.t}/360 = ${num(p.t / 360)} de vuelta.`, [`${p.t}/360 · 2π · ${num(p.r)} = ${R}`], `Más o menos ${num(Math.round(Math.PI * k * 10) / 10)} cm.`) });
     } else if (tipo === 'esquina') {
@@ -1326,7 +1442,8 @@
         malas: [mala('alto', piTxt(b / 2, 0, 'cm'), 'M-FIJO', 'usa el alto como radio', 'Bien el cuarto de vuelta. Pero el alto no es la distancia de esa esquina a O: es la diagonal.'),
           mala('ancho', piTxt(a / 2, 0, 'cm'), 'M-FIJO', 'usa el ancho como radio', 'Bien el cuarto de vuelta. Pero la esquina más lejana está a la diagonal de O, no al ancho.'),
           mala('media', piTxt(d, 0, 'cm'), 'RMT-TRF-28', 'da media vuelta', 'Bien el radio, la diagonal. Pero la caja se tumba 90°: un cuarto de vuelta.'),
-          mala('vuelta', piTxt(2 * d, 0, 'cm'), 'RMT-TRF-28', 'da la vuelta entera', 'Bien el radio, la diagonal. Pero la esquina recorre solo un cuarto de la circunferencia.')],
+          mala('vuelta', piTxt(2 * d, 0, 'cm'), 'RMT-TRF-28', 'da la vuelta entera', 'Bien el radio, la diagonal. Pero la esquina recorre solo un cuarto de la circunferencia.'),
+          mala('suma', piTxt((a + b) / 2, 0, 'cm'), 'M-FIJO', 'usa alto más ancho como radio', `Bien el cuarto de vuelta. Pero la esquina no está a ${num(a)} + ${num(b)} de O: está a la diagonal, que es más corta.`)],
         pasos: paso5('Piden lo que recorre la esquina más lejana de O al tumbar la caja.', `Tengo la caja de ${num(b)} cm por ${num(a)} cm y el giro de 90° sobre O.`, 'Cada punto gira alrededor de O con radio igual a su distancia a O; recorre θ/360 · 2πr.',
           `El radio es la diagonal: √(${num(a * a)} + ${num(b * b)}) = ${num(d)}.`, [`90/360 · 2π · ${num(d)} = ${R}`], 'La esquina más lejana es la que más recorre: tiene el radio mayor.') });
     } else if (tipo === 'region') {
@@ -1337,7 +1454,8 @@
         malas: [mala('sector', piTxt(d * d / 4, 0, 'cm²'), 'RMT-TRF-29', 'cuenta solo el sector', 'Bien el sector de radio la diagonal. Pero también se barren las dos mitades del rectángulo, al empezar y al terminar.'),
           mala('lado', piTxt(Math.max(a, b) ** 2 / 4, a * b, 'cm²'), 'M-FIJO', 'usa el lado mayor como radio', 'Bien la forma de la región. Pero el punto más lejano de O es el vértice opuesto: el radio es la diagonal.'),
           mala('media', piTxt(d * d / 2, a * b, 'cm²'), 'RMT-TRF-28', 'usa media vuelta', 'Bien el rectángulo y la diagonal. Pero el giro es de 90°: un cuarto del círculo.'),
-          mala('dos', piTxt(d * d / 4, 2 * a * b, 'cm²'), 'RMT-TRF-29', 'suma dos rectángulos enteros', 'Bien que hay rectángulo al empezar y al terminar. Pero de cada uno queda fuera del sector solo la mitad.')],
+          mala('dos', piTxt(d * d / 4, 2 * a * b, 'cm²'), 'RMT-TRF-29', 'suma dos rectángulos enteros', 'Bien que hay rectángulo al empezar y al terminar. Pero de cada uno queda fuera del sector solo la mitad.'),
+          mala('rect', `${num(a * b)} cm²`, 'RMT-TRF-29', 'olvida el sector', 'Bien las dos mitades del rectángulo. Pero entre ellas la diagonal barre un sector: falta su área.')],
         pasos: paso5('Piden el área barrida por el rectángulo al girar.', `Tengo el rectángulo de ${num(a)} cm por ${num(b)} cm, un giro de 90° y la diagonal de ${num(d)} cm.`, 'Al girar sobre un vértice, se barre un sector de radio la diagonal más medio rectángulo al inicio y medio al final.',
           `Sector: 90/360 · π · ${num(d * d)}. Mitades: ${num(a * b)}.`, [`${num(a * b)} + 90/360 · π · ${num(d)}² = ${R}`], 'La región es más grande que un cuarto de círculo: le sobran las dos mitades del rectángulo.') });
     } else if (tipo === 'volcar') {
@@ -1347,7 +1465,8 @@
         malas: [mala('sinDiag', piTxt((a + b) / 2, 0, 'cm'), 'M-FIJO', 'olvida el vuelco de radio la diagonal', 'Bien los vuelcos de radio el ancho y el alto. Pero en uno la esquina está en la punta opuesta: su radio es la diagonal.'),
           mala('cuatro', piTxt((a + b + d + Math.max(a, b)) / 2, 0, 'cm'), 'RMT-TRF-30', 'mueve la esquina también cuando es el apoyo', 'Bien los tres arcos. Pero cuando la esquina es el apoyo, no se mueve.'),
           mala('media', piTxt(a + b + d, 0, 'cm'), 'RMT-TRF-28', 'usa media vuelta en cada vuelco', 'Bien los radios. Pero cada vuelco es de 90°: un cuarto de vuelta.'),
-          mala('diag', piTxt(3 * d / 2, 0, 'cm'), 'M-FIJO', 'usa la diagonal en los tres', 'Bien los tres arcos. Pero solo uno tiene radio la diagonal; los otros, el ancho y el alto.')],
+          mala('diag', piTxt(3 * d / 2, 0, 'cm'), 'M-FIJO', 'usa la diagonal en los tres', 'Bien los tres arcos. Pero solo uno tiene radio la diagonal; los otros, el ancho y el alto.'),
+          mala('uno', piTxt(d / 2, 0, 'cm'), 'RMT-TRF-30', 'cuenta un solo vuelco', 'Bien el arco de radio la diagonal. Pero la caja vuelca 4 veces: faltan los arcos de los otros vuelcos.')],
         pasos: paso5('Piden lo que recorre la esquina marcada en cuatro vuelcos.', `Tengo la caja de ${num(b)} cm por ${num(a)} cm y su diagonal, ${num(d)} cm.`, 'En cada vuelco, cada punto gira 90° alrededor de la esquina de apoyo, con radio su distancia a ella.',
           `Tres cuartos de vuelta, con radios ${num(a)}, ${num(d)} y ${num(b)}.`, [`2π · (${num(a)} + ${num(d)} + ${num(b)}) / 4 = ${R}`], 'En un vuelco la esquina es el apoyo y no recorre nada.') });
       c.figSol = c.fig;
@@ -1383,7 +1502,7 @@
       ],
       controles: [{ id: 't', etiqueta: 'Tumbar θ', min: 0, max: 90, paso: 15, inicio: 0, decimales: 0, unidad: '°', color: 'c-h' }],
       dibujo: v => dibujoJ6(v),
-      lectura: v => ['Caja tumbada ', H(`θ = ${v.t}°`), v.t === 90 ? ': acostada' : ''],
+      lectura: v => (v.t === 0 ? ['Caja de pie: ', H('θ = 0°')] : ['Caja tumbada ', H(`θ = ${v.t}°`), v.t === 90 ? ': acostada' : '']),
       minimo: 3,
     },
     predice: {
@@ -1421,6 +1540,25 @@
       dibujo: figP6(true),
       condicion: 'La fórmula de la región vale para un rectángulo que gira hasta 270° sobre un vértice; θ en grados.',
       voz: 'Cada punto, su propio radio.',
+    },
+    mundo: {
+      hecho: 'El limpiaparabrisas que nadie quiso comprar',
+      parrafos: [
+        'En 1903, Mary Anderson, de Alabama, patentó un limpiador para el vidrio delantero de los tranvías y autos: un brazo con una goma que se movía con una palanca desde adentro.',
+        'Nadie le compró la idea y su patente venció en 1920. Hoy cada auto lleva uno: el brazo gira sobre un punto fijo y la goma barre una parte del vidrio.',
+      ],
+      pregunta: {
+        texto: 'La goma de un limpiaparabrisas va desde 20 cm hasta 50 cm del punto fijo, y el brazo gira 90°. ¿Qué área del vidrio barre la goma?',
+        opciones: [
+          { id: 'c', texto: '525π cm²', correcta: true },
+          { id: 'todo', texto: '625π cm²', error: 'RMT-TRF-29', siFuera: 'Bien el cuarto de círculo de radio 50. Pero la goma no llega al punto fijo: falta quitar el cuarto de radio 20.' },
+          { id: 'resta', texto: '225π cm²', error: 'RMT-TRF-29', siFuera: 'Bien que se quita la parte de adentro. Pero se restan las áreas, no los radios: 50² − 20², no (50 − 20)².' },
+        ],
+        porque: 'La goma barre un cuarto de círculo de radio 50 menos uno de radio 20: 90/360 · π · (2500 − 400) = 525π cm².',
+      },
+      // Fuente leída (23 dic): History.com («Mary Anderson patents windshield wiper», 10 nov 1903), el Lemelson-MIT y la
+      // patente US 743,801; la patente venció en 1920 sin fabricarse.
+      fuente: 'M. Anderson, patente de EE. UU. 743,801, «Window-cleaning device» (10 nov 1903); Lemelson-MIT, «Mary Anderson».',
     },
     ejemplos: null,
     resuelve: {
@@ -1461,7 +1599,7 @@
     ejemplo(6, marca(caso6('volcar', { t3: [12, 5, 13] })), { nivel: 3, titulo: 'Vuelcos de una caja larga', espera: '15π cm', letra: 'A' }),
     ejemplo(6, marca(caso6('region', { t3: [12, 16, 20] })), { nivel: 3, titulo: 'Región de 12 por 16', espera: '192 + 100π cm²', letra: 'D' }),
     ejemplo(6, marca(caso6('esquina', { t3: [9, 12, 15] })), { nivel: 3, titulo: 'Caja de 12 por 9', espera: '7,5π cm', letra: 'B' }),
-    ejemplo(6, marca(caso6('arco', { r: 42, t: 120 })), { nivel: 3, titulo: 'Un brazo de 42 cm', espera: '28π cm', letra: 'E' }),
+    ejemplo(6, marca(caso6('region', { t3: [9, 12, 15] })), { nivel: 3, titulo: 'Región de 9 por 12', espera: '108 + 56,25π cm²', letra: 'E', malas: ['sector', 'lado', 'rect', 'media'] }),
     ejemplo(6, marca(caso6('volcar', { t3: [6, 8, 10] })), { nivel: 3, titulo: 'Vuelcos de 6 por 8', espera: '12π cm', letra: 'C' }),
   ];
   barrida.ejemplos = EJEMPLOS_6;
@@ -1775,13 +1913,13 @@
     // Idea 1
     { termino: 'traslación', def: 'Movimiento que desliza una figura sin girarla: todos sus puntos avanzan el mismo paso.',
       formas: ['traslación', 'traslaciones', 'trasladada', 'trasladado'], simple: 'Correr una figura sin girarla.', ver: ['imagen'],
-      ejemplos: ['Un ascensor que sube hace una traslación.', 'Con el paso (2; 0), cada punto avanza 2 a la derecha.', 'Una ficha trasladada no cambia de tamaño.'] },
+      ejemplos: ['Un ascensor que sube hace una traslación.', 'Con el paso (2; 0), cada punto avanza 2 a la derecha.', 'Una ficha trasladada no cambia de tamaño.'] },
     { termino: 'imagen', def: 'La figura o el punto que resulta después de aplicar un movimiento a la original.',
       formas: ['imagen', 'imágenes'], simple: 'Lo que queda después de mover algo.', ver: ['transformación'],
       ejemplos: ['La imagen de A se escribe A′.', 'Si un punto no se mueve, su imagen es él mismo.', 'La imagen de un cuadrado trasladado es un cuadrado igual.'] },
-    { termino: 'coordenadas', def: 'Los dos números (x; y) que ubican un punto: cuánto a la derecha del origen y cuánto hacia arriba.',
+    { termino: 'coordenadas', def: 'Los dos números (x; y) que ubican un punto: cuánto a la derecha del origen y cuánto hacia arriba.',
       formas: ['coordenadas', 'coordenada'], simple: 'Los dos números que dicen dónde está un punto.', ver: ['origen'],
-      ejemplos: ['El punto (3; 5) está 3 a la derecha y 5 arriba.', 'Con x negativa, el punto está a la izquierda del eje y.', 'El origen tiene coordenadas (0; 0).'] },
+      ejemplos: ['El punto (3; 5) está 3 a la derecha y 5 arriba.', 'Con x negativa, el punto está a la izquierda del eje y.', 'El origen tiene coordenadas (0; 0).'] },
     { termino: 'congruente', def: 'Se dice de figuras con los mismos lados, ángulos y área: una calza justo sobre la otra.',
       formas: ['congruente', 'congruentes'], simple: 'Igual en forma y tamaño.', ver: ['semejante'],
       ejemplos: ['Dos hojas A4 son congruentes.', 'Una figura girada es congruente con la original.', 'Una copia ampliada no es congruente.'] },
@@ -1795,13 +1933,13 @@
     { termino: 'cuarto de vuelta', def: 'Giro de 90°: la cuarta parte de una vuelta entera de 360°.',
       formas: ['cuarto de vuelta', 'cuartos de vuelta'], simple: 'Un giro de 90°.',
       ejemplos: ['El minutero da un cuarto de vuelta en 15 minutos.', 'Dos cuartos de vuelta hacen media vuelta.', 'Cuatro cuartos de vuelta dejan todo como estaba.'] },
-    { termino: 'origen', def: 'El punto O(0; 0), donde se cruzan el eje x y el eje y.',
-      formas: ['origen'], simple: 'El punto (0; 0) del plano.', ver: ['coordenadas'],
-      ejemplos: ['El origen está en el cruce de los ejes.', 'El punto (0; 3) está 3 arriba del origen.', 'Un giro alrededor del origen deja quieto al punto (0; 0).'] },
+    { termino: 'origen', def: 'El punto O(0; 0), donde se cruzan el eje x y el eje y.',
+      formas: ['origen'], simple: 'El punto (0; 0) del plano.', ver: ['coordenadas'],
+      ejemplos: ['El origen está en el cruce de los ejes.', 'El punto (0; 3) está 3 arriba del origen.', 'Un giro alrededor del origen deja quieto al punto (0; 0).'] },
     // Idea 3
     { termino: 'simetría central', def: 'Movimiento que lleva cada punto al otro lado de un centro C, a la misma distancia de él.',
       formas: ['simetría central', 'simétrico respecto de', 'simétrico respecto del'], simple: 'Pasar un punto al otro lado de un centro.', ver: ['punto medio'],
-      ejemplos: ['El simétrico de (2; 0) respecto del origen es (−2; 0).', 'Una simetría central es una media vuelta.', 'El centro queda justo en el medio del punto y su imagen.'] },
+      ejemplos: ['El simétrico de (2; 0) respecto del origen es (−2; 0).', 'Una simetría central es una media vuelta.', 'El centro queda justo en el medio del punto y su imagen.'] },
     { termino: 'orientación', def: 'Sentido en que se recorre el borde de una figura: horario o antihorario. Un espejo lo invierte.',
       formas: ['orientación'], simple: 'Hacia qué lado se recorre el borde.', ver: ['reflejo'],
       ejemplos: ['Un giro no cambia la orientación.', 'En un espejo, una mano derecha parece izquierda.', 'Una letra R reflejada tiene la orientación invertida.'] },

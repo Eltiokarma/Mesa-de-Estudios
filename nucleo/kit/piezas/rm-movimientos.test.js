@@ -67,7 +67,7 @@ test('escala: cada vértice de cada figura está donde dicen sus coordenadas, co
     const g = P.geometria(datos), [x0, x1, y0, y1] = g.v, k = (316 - 4 - 2 * 18) / (x1 - x0);
     void k;
     for (const f of datos.figuras || []) {
-      const s = P.dibujar(Object.assign({}, datos, { figuras: [Object.assign({}, f, { nombres: null, foto: false, marca: undefined, desde: 0, hasta: undefined })], puntos: [], lineas: [], arcos: [], sectores: [], ruedas: [], cotas: [], textos: [], chinche: undefined, espejo: undefined, objeto: null, cuadricula: 0, ejes: false, piso: undefined }), {});
+      const s = P.dibujar(Object.assign({}, datos, { figuras: [Object.assign({}, f, { nombres: null, foto: false, marca: undefined, estrella: undefined, desde: 0, hasta: undefined })], puntos: [], lineas: [], arcos: [], sectores: [], ruedas: [], cotas: [], textos: [], chinche: undefined, espejo: undefined, objeto: null, cuadricula: 0, ejes: false, piso: undefined }), {});
       const d = [...s.matchAll(/<path d="M([^"]+?)Z?"/g)].map(m => m[1]).pop();
       const pts = d.split('L').map(q => q.trim().split(' ').map(Number));
       assert.equal(pts.length, f.puntos.length, donde);
@@ -148,13 +148,35 @@ test('ningún rótulo pisa a otro rótulo ni a un trazo (salvo los marcos que lo
   const malos = [];
   for (const { donde, datos, estado } of TEORIA) for (const c of CORTES) {
     const s = P.dibujar(datos, Object.assign({}, estado, { corte: c })), txt = R.cajas(s).filter(b => b.tag === 'text'), fs = formas(s);
+    // Los números de los ejes llevan halo: pueden cruzar un lado de la figura o el espejo y se leen igual, pero no otro rótulo.
+    const halo = [...s.matchAll(/<text\b([^>]*)>/g)].map(m => /data-halo="si"/.test(m[1]));
     for (let i = 0; i < txt.length; i++) {
       for (let j = i + 1; j < txt.length; j++) if (R.pisa(txt[i], txt[j])) malos.push(`${donde}: «${txt[i].txt}» pisa «${txt[j].txt}»`);
-      for (const f of fs) if (toca(txt[i], f)) malos.push(`${donde}: «${txt[i].txt}» pisa un ${f.tag}`);
+      if (!halo[i]) for (const f of fs) if (toca(txt[i], f)) malos.push(`${donde}: «${txt[i].txt}» pisa un ${f.tag}`);
     }
   }
   const unicos = [...new Set(malos)];
   assert.deepEqual(unicos.slice(0, 30), [], `${unicos.length} choques`);
+});
+
+// Lector en frío (23 dic): faltaban números de los ejes (el −1, el 1, el 2…) porque la pieza se saltaba el que chocaba, y
+// los rótulos se montaban sobre ellos. Ahora cada entero de la ventana tiene su número y ningún rótulo lo pisa.
+test('los ejes llevan todos sus números, y ningún rótulo se monta sobre ellos', () => {
+  const malos = [];
+  for (const { donde, datos, estado } of TEORIA) {
+    if (!datos.ejes || !datos.numeros) continue;
+    const s = P.dibujar(datos, estado), [x0, x1, y0, y1] = P.geometria(datos).v;
+    const nums = [...s.matchAll(/<text data-halo="si"[^>]*>([^<]*)<\/text>/g)].map(m => m[1]);
+    const pide = [];
+    if (y0 <= 0 && 0 <= y1) for (let x = Math.floor(x0) + 1; x <= Math.ceil(x1) - 1; x++) if (x !== 0) pide.push(x);
+    if (x0 <= 0 && 0 <= x1) for (let y = Math.floor(y0) + 1; y <= Math.ceil(y1) - 1; y++) if (y !== 0) pide.push(y);
+    for (const v of pide) if (!nums.includes(String(v).replace('-', '−'))) malos.push(`${donde}: falta el ${v}`);
+  }
+  assert.deepEqual([...new Set(malos)].slice(0, 20), [], `${malos.length} números faltan`);
+});
+
+test('el espejo dice dónde está («x = c», «y = c» o el eje) cuando hay ejes', () => {
+  for (const { donde, datos } of TEORIA) if (datos.espejo && datos.ejes) assert.match(P.dibujar(datos, {}), /<text[^>]*>(x = |y = |eje )[^<]*<\/text>/, donde);
 });
 
 module.exports = { formas, toca };

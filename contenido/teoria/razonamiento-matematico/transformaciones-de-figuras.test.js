@@ -26,7 +26,7 @@ const cen = (p, C) => [red(2 * C[0] - p[0]), red(2 * C[1] - p[1])];
 const tr = (p, u) => [red(p[0] + u[0]), red(p[1] + u[1])];
 const esc = (p, k, O = [0, 0]) => [red(O[0] + k * (p[0] - O[0])), red(O[1] + k * (p[1] - O[1]))];
 const n = v => String(red(Math.round(v * 1000) / 1000)).replace('-', '−').replace('.', ',');
-const par = p => `(${n(p[0])}; ${n(p[1])})`;
+const par = p => `(${n(p[0])}; ${n(p[1])})`;   // con espacio sin corte, como la unidad
 const conPi = (k, m, u) => `${m ? n(m) : ''}${m && k ? ' + ' : ''}${k ? `${k === 1 ? '' : n(k)}π` : ''} ${u}`;
 const area = pts => Math.abs(pts.reduce((s, p, i) => { const q = pts[(i + 1) % pts.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
 const limpio = t => String(t).replace(/(\d)[\s\u00a0\u202f](?=\d{3}\b)/g, '$1');
@@ -179,10 +179,13 @@ test('vértice por vértice: cada figura transformada sale de la original (juego
   }
   // Juego 2: el banderín girado alrededor del chinche; la silueta, girada 90° en sentido horario.
   for (const v of Teoria.grilla(idea('girar-alrededor').juega.controles)) {
-    const d = idea('girar-alrededor').juega.dibujo(v).datos, ori = d.figuras[1].puntos, g = 90 * v.cuartos * (v.sentido === 'horario' ? -1 : 1);
+    // figuras: [0] la lámina (gira con el banderín), [1] el casillero, [2] el banderín de antes, [3] el girado.
+    const d = idea('girar-alrededor').juega.dibujo(v).datos, ori = d.figuras[2].puntos, g = 90 * v.cuartos * (v.sentido === 'horario' ? -1 : 1);
     assert.deepEqual(d.chinche, [0, 0]);
-    assert.deepEqual(d.figuras[2].puntos.map(p => p.map(red)), ori.map(p => rot(p, g)), JSON.stringify(v));
-    assert.deepEqual(d.figuras[0].puntos.map(p => p.map(red)), ori.map(p => rot(p, M.META2)));
+    assert.deepEqual(d.figuras[3].puntos.map(p => p.map(red)), ori.map(p => rot(p, g)), JSON.stringify(v));
+    assert.deepEqual(d.figuras[1].puntos.map(p => p.map(red)), ori.map(p => rot(p, M.META2)));
+    assert.deepEqual(d.figuras[0].puntos.map(p => p.map(red)), [[-0.6, -0.6], [4.1, -0.6], [4.1, 3.9], [-0.6, 3.9]].map(p => rot(p, g)), `lámina ${JSON.stringify(v)}`);
+    assert.equal(d.figuras[3].estrella, 2, 'la estrella del juego está dibujada');
     k += 2 * ori.length;
   }
   // Juego 3: la ficha reflejada en el espejo x = c; la silueta, en x = 5.
@@ -225,11 +228,11 @@ test('vértice por vértice: cada figura transformada sale de la original (juego
 test('las predicciones, resueltas aparte', () => {
   const P = id => correcta(idea(id).predice.opciones);
   assert.equal(P('mover-sin-deformar'), par(tr([1, 4], [4 - 1, 3 - 1])));
-  assert.equal(P('mover-sin-deformar'), '(4; 6)');
+  assert.equal(P('mover-sin-deformar'), '(4; 6)');
   assert.equal(P('girar-alrededor'), par(rot([4, 1], 90)));
-  assert.equal(P('girar-alrededor'), '(−1; 4)');
+  assert.equal(P('girar-alrededor'), '(−1; 4)');
   assert.equal(P('reflejar-en-eje'), par(refl([5, 2], { x: 3 })));
-  assert.equal(P('semejanza'), `${(9 / 3) * (6 / 2)} fotos`);
+  assert.equal(P('semejanza'), `${(12 / 3) * (8 / 2)} fotos`);
   assert.equal(P('rodamiento'), conPi(2 * 1, 4 * 6, 'cm'));
   assert.equal(P('area-barrida'), conPi(90 / 360 * 2 * Math.hypot(15, 20), 0, 'cm'));
   for (const i of def.ideas) {
@@ -347,7 +350,7 @@ test('el laboratorio: las cuatro mesas de antes, con sus ids, en el mismo orden 
 const estados = m => (m.controles || []).reduce((acc, c) => acc.flatMap(v => (c.opciones ? c.opciones.map(o => o.valor)
   : Array.from({ length: Math.round((c.max - c.min) / c.paso) + 1 }, (_, k) => Math.round((c.min + k * c.paso) * 1e6) / 1e6)).map(x => Object.assign({}, v, { [c.id]: x }))), [{}]);
 // Las respuestas de las seis Predice, como se escribirían en una lectura o un reto.
-const RESPUESTAS = [/\(4; 6\)/, /\(−1; 4\)/, /\(1; 2\)/, /\b9 fotos/, /24 \+ 2π/, /12,5π/];
+const RESPUESTAS = [/\(4;\s6\)/, /\(−1;\s4\)/, /\(1;\s2\)/, /\b16 fotos/, /24 \+ 2π/, /12,5π/];
 
 test('regla 3: ninguna mesa del laboratorio escribe la respuesta de una Predice, ni un juego la de la suya', () => {
   const textos = (m, v) => {
@@ -385,4 +388,67 @@ test('validador con calidad 2 simulada, 200 semillas: sin hallazgos', () => {
   const cat = require('../../../catalogo/cursos/razonamiento-matematico.json');
   const u = (cat.unidades || []).find(x => `razonamiento-matematico.${x.id}` === def.unidad || x.id === def.unidad);
   assert.deepEqual(Teoria.problemas(Object.assign({}, def, { calidad: 2 }), { temas: u.temas, semillas: 200 }), []);
+});
+
+// ---------- Auditoría del 23 dic (cierre delegado): cada prueba falla con la versión del constructor ----------
+test('auditoría: la Predice de la ampliación pide un k que el juego no alcanza, y ninguna lectura da la copia de la Predice', () => {
+  const s = idea('semejanza'), kMax = s.juega.controles.find(c => c.id === 'k').max;
+  const kP = +/k = (\d+)/.exec(s.predice.pregunta)[1];
+  assert.ok(kP > kMax, `la Predice usa k = ${kP} y el juego llega a ${kMax}`);
+  for (const v of Teoria.grilla(s.juega.controles)) assert.ok(!new RegExp(`${3 * kP} cm por ${2 * kP} cm`).test(plano(s.juega.lectura(v))));
+});
+
+const UN_PASO = { 1: ['imagen', 'original', 'paso'], 2: ['imagen'], 3: ['eje', 'recta', 'central'], 4: ['area', 'homotecia'], 5: ['recta'], 6: ['arco'] };
+test('auditoría: cada ejemplo de nivel 3 pide al menos dos pasos (no repite un tipo de una sola cuenta)', () => {
+  def.ideas.forEach((i, ix) => i.ejemplos.filter(e => e.nivel === 3).forEach(e => {
+    const c = M.CUENTAS.find(x => x.idea === ix + 1 && x.titulo === e.titulo);
+    assert.ok(!UN_PASO[ix + 1].includes(c.tipo), `idea ${ix + 1} «${e.titulo}»: ${c.tipo} es de un paso`);
+  }));
+});
+
+// El tamaño de una opción con número; un par no tiene tamaño.
+const tam = t => { const x = String(t).replace(/\u202f/g, '').replace(/−/g, '-').replace(/,/g, '.'); if (x.startsWith('(')) return null; const m = /^(-?[\d.]+)?(?: \+ )?(?:(-?[\d.]*)π)?/.exec(x); return (m[1] && !(x.includes('π') && !x.includes('+') && /^-?[\d.]+π/.test(x)) ? +m[1] : 0) + (x.includes('π') ? (/(-?[\d.]*)π/.exec(x)[1] === '' ? 1 : +/(-?[\d.]*)π/.exec(x)[1]) * Math.PI : 0); };
+test('auditoría: por idea, la correcta no se adivina por su tamaño (ningún puesto pasa del 45 %)', () => {
+  def.ideas.forEach((i, ix) => {
+    const grupos = { 'Ahora tú': [], 'nivel 3': [] };
+    for (let s = 0; s < 200; s++) { const g = i.ahoraTu.generar(s); grupos['Ahora tú'].push([g.opciones.map(o => plano(o.texto)), 0]); }
+    for (const e of i.ejemplos.filter(x => x.alternativas)) grupos['nivel 3'].push([e.alternativas, 'ABCDE'.indexOf(e.respuesta[0].negrita)]);
+    for (const [g, L] of Object.entries(grupos)) {
+      const cuenta = {}; let n = 0;
+      for (const [ops, c] of L) { const v = ops.map(tam); if (v.some(x => x === null)) continue; n++; const p = v.filter(x => x < v[c]).length; cuenta[p] = (cuenta[p] || 0) + 1; }
+      if (n >= 5) for (const [p, k] of Object.entries(cuenta)) assert.ok(k / n <= 0.45, `idea ${ix + 1}, ${g}: la correcta tiene ${p} menores en ${k} de ${n}`);
+    }
+  });
+});
+
+test('auditoría: el escalón, el perímetro y la ampliación del área se dibujan a escala desde sus datos', () => {
+  for (const [r, L1, h, L2] of [[2, 10, 6, 8], [1, 7, 5, 9], [3, 12, 8, 9]]) {
+    const c = M.caso5('escalon', { r, L1, h, L2 }), d = c.fig.datos, [pie, alto, arriba] = d.cotas;
+    const e = (pie.a[0] - pie.de[0]) / L1;
+    assert.ok(Math.abs((alto.a[1] - alto.de[1]) / h - e) < 1e-9 && Math.abs((arriba.a[0] - arriba.de[0]) / L2 - e) < 1e-9 && Math.abs(d.ruedas[0].r / r - e) < 1e-9, `escalón ${L1}, ${h}, ${L2}`);
+  }
+  for (const k of [1.5, 2, 3, 4]) {
+    const c = M.caso4('perim', { S1: 4, S2: 4 * k * k, P1: 10, que: 'mapas' }), [a, b] = c.fig.datos.figuras.map(f => f.puntos[1][0] - f.puntos[0][0]);
+    assert.ok(Math.abs(b / a - k) < 1e-9, `perímetro con k = ${k}: la mayor mide ${b / a} veces la menor`);
+  }
+  for (const k of [0.5, 1.5, 2, 3, 4]) {
+    const c = M.caso4('area', { S: 6, k, que: 'Un mapa' }), [a, b] = c.fig.datos.figuras.map(f => f.puntos[1][0] - f.puntos[0][0]);
+    assert.ok(Math.abs(b / a - k) < 1e-9, `área con k = ${k}`);
+    assert.ok(!c.fig.datos.figuras[0].foto, 'un mapa no lleva la montaña de la foto');
+    assert.match(c.enun, k < 1 ? /Se reduce/ : /Se amplía/);
+  }
+});
+
+test('auditoría: el enunciado del escalón dice desde dónde se mide cada tramo', () => {
+  const c = M.caso5('escalon', { r: 2, L1: 10, h: 6, L2: 8 });
+  assert.match(c.enun, /toca el piso a 10 cm del pie de un escalón/);
+  assert.match(c.enun, /a 8 cm del borde/);
+});
+
+test('auditoría: un par no se parte en dos renglones y los miles van separados', () => {
+  const txt = JSON.stringify(def.ideas.map(i => [i.predice, i.mira, i.regla, i.ejemplos, i.ahoraTu.generar(3), i.resuelve.generar(3)]));
+  assert.ok(!/\(−?[\d,]+; −?[\d,]+\)/.test(txt), 'un par con espacio que se corta');
+  const leidos = def.ideas.flatMap(i => [].concat(...i.ejemplos.map(e => [plano(e.enunciado), ...(e.alternativas || []), ...e.solucion.map(l => plano(l.texto) + ' ' + plano(l.ecuacion || ''))]),
+    ...Array.from({ length: 60 }, (_, s) => i.ahoraTu.generar(s).opciones.map(o => plano(o.texto)))));
+  assert.ok(leidos.length > 500 && !leidos.some(t => /(^|[^\d,])\d{5,}/.test(t)), 'un número de cinco cifras sin separar');
 });
