@@ -1582,6 +1582,7 @@
   return {
     unidad: 'aritmetica.probabilidades',
     version: '1.0.0',
+    calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/arit-azar.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-tiras.js', '/plantillas/probabilidad-dados/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js',
       '/nucleo/azar3d.js', '/nucleo/kit/piezas/ari-mesa-azar-3d.js'],

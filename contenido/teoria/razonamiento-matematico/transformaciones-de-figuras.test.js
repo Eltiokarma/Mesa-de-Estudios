@@ -478,3 +478,7 @@ test('segunda auditoría: el paso de la Predice de la traslación queda fuera de
   const fin = JSON.stringify(I.predice.revelar.datos.figuras.find(f => f.color === 'o').puntos);
   for (const v of Teoria.grilla(I.juega.controles)) assert.notEqual(JSON.stringify(I.juega.dibujo(v).datos.figuras.find(f => f.color === 'o').puntos), fin);
 });
+
+test('calidad 2 tras la segunda auditoría (24 dic)', () => {
+  assert.equal(def.calidad, 2);
+});

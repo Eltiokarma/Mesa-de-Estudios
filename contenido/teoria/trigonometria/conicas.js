@@ -1500,6 +1500,7 @@
   return {
     unidad: 'trigonometria.conicas',
     version: '0.2.0',
+    calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-conica.js', '/plantillas/conicas/motor.js', '/nucleo/kit/piezas/trig-cono-3d.js',
       '/nucleo/dandelin3d.js', '/nucleo/kit/piezas/trig-dandelin-3d.js'],

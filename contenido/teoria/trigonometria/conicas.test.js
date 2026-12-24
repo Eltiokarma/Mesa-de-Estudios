@@ -324,3 +324,7 @@ test('los enunciados de la hipérbola no dicen «a ellos» de antenas ni boyas; 
   for (let s = 0; s < 200; s++) for (const c of [idea('hiperbola').ahoraTu.generar(s), idea('hiperbola').resuelve.generar(s)]) assert.doesNotMatch(plano(c.pregunta), /a ellos/);
   assert.match(idea('recta-tangente').juega.dibujo({ n: -6.25 }).datos.alt, /\(3\/4\)x − 6,25:/);
 });
+
+test('calidad 2 tras la segunda auditoría (24 dic)', () => {
+  assert.equal(def.calidad, 2);
+});

@@ -2000,6 +2000,7 @@
   return {
     unidad: 'razonamiento-matematico.transformaciones-de-figuras',
     version: '0.3.0',
+    calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/rm-movimientos.js', '/nucleo/kit/piezas/rm-plano.js', '/nucleo/transformaciones3d.js', '/nucleo/kit/piezas/rm-fichas-3d.js'],
     // Las letras de la unidad (docs/teoria.md §5): una magnitud por letra, siempre con el mismo color.

@@ -509,3 +509,7 @@ test('auditoría 2: en el árbol de «Uno tras otro», el resultado final va en 
   const h = JSON.stringify(e);
   assert.match(h, /"fin":"1\/5","cf":"f"/);
 });
+
+test('calidad 2 tras la segunda auditoría (24 dic)', () => {
+  assert.equal(def.calidad, 2);
+});
