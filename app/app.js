@@ -114,7 +114,7 @@ function aplicarSala() {
   const mov = (est.prefs || {}).movimiento, quieta = on && (mov === 'no' || (mov !== 'si' && matchMedia('(prefers-reduced-motion: reduce)').matches));
   if (quieta) raiz.dataset.quieto = '1'; else delete raiz.dataset.quieto;
   if (on) { raiz.dataset.interfaz = 'sala'; raiz.dataset.theme = 'dark';
-    if (!document.getElementById('css-sala')) document.head.append(Object.assign(document.createElement('link'), { id: 'css-sala', rel: 'stylesheet', href: 'sala/sala.css' }), Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'sala/plano.css' })); }
+    if (!document.getElementById('css-sala')) document.head.append(Object.assign(document.createElement('link'), { id: 'css-sala', rel: 'stylesheet', href: 'sala/sala.css' }), Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'sala/plano.css' }), Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'sala/estaciones.css' })); }
   else { delete raiz.dataset.interfaz; if (window.SalaApp) SalaApp.apagar(); }
   if (on !== antes && cat) setTimeout(render);
 }
@@ -122,7 +122,7 @@ function aplicarSala() {
 const ctxSala = () => ({ $app, cat, est, esc, guardar, registrar, marcarDia, racha, avance, unidadesDe, unidadPorId, cursoDeUnidad, estudiada, dibujo,
   mapa: c => Mapa.armar(c, Object.assign(opcMapa(c), { incluir: u => unidadesDe(c, est.uni).includes(u) })), estado: estadoUnidad,
   cursoDeRuta: () => cursoDeRuta(location.hash) || cat.cursos.find(c => c.id === decodeURIComponent(location.hash.split('/')[2] || '')) || null,
-  unidadDeRuta: () => { const [, r, a, b] = location.hash.split('/').map(x => decodeURIComponent(x)); return unidadPorId(r === 'practica' ? b || '' : a || ''); },
+  unidadDeRuta: () => { const [, r, a, b] = location.hash.split('/').map(x => decodeURIComponent(x)); const suya = ((cat.plantillas[a] || {}).unidades || [])[0]; return unidadPorId(r === 'practica' ? b || suya || '' : r === 'papel' ? suya || '' : a || ''); },
   seguir: () => { const d = [est.proximo, est.ultima].find(x => x && diasDesde(x.fecha) <= 21 && tituloRuta(x.hash)); const c = d && cursoDeRuta(d.hash); return d ? { hash: d.hash, titulo: tituloRuta(d.hash), curso: c && c.id } : null; },
   dibujos: c => cargarDibujos(c.id),
   mover: v => { est.prefs = Object.assign({}, est.prefs, { movimiento: v }); guardar(); aplicarSala(); },
@@ -1401,7 +1401,7 @@ async function vPapel(id) {
 // cargan sus scripts al entrar a su ruta. Todos están en la CASCARA de sw.js, así que sin conexión salen de la caché.
 const MODULOS = {
   // Interfaz de sala (docs/sala.md): solo se carga si está encendida.
-  sala: ['/app/sala/sala.js', '/app/sala/mesa3d-sala.js', '/app/sala/plano.js', '/app/sala/plano-sala.js', '/app/sala/cascara.js'],
+  sala: ['/app/sala/sala.js', '/app/sala/mesa3d-sala.js', '/app/sala/plano.js', '/app/sala/plano-sala.js', '/app/sala/estaciones.js', '/app/sala/cascara.js'],
   prueba: ['/nucleo/azar.js', '/nucleo/pruebas.js', '/app/prueba.js'],
   practica: ['/nucleo/azar.js', '/nucleo/predicciones.js', '/nucleo/convencion.js', '/app/practica.js'],
   lectura: ['/nucleo/azar.js', '/nucleo/pruebas.js', '/nucleo/lectura.js', '/app/prueba.js', '/app/lectura.js'],
