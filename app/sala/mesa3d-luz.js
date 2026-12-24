@@ -29,7 +29,7 @@
   const rad = g => g * Math.PI / 180;
   const ESCALONES = [
     { nitidez: 1.25, sombra: 0, puntos: 0.9e6 },
-    { nitidez: 1.5, sombra: 512, puntos: 1.5e6 },
+    { nitidez: 1.5, sombra: 512, puntos: 1.2e6 },
     { nitidez: 2, sombra: 1024, puntos: 3.6e6 },
   ];
   const AIRE = 1.1;                    // la cámara se aleja un 10 %: deja ver el plato y la mesa alrededor

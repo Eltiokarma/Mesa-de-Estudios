@@ -137,7 +137,7 @@
         <button type="button" class="m3-b m3-abre m3-br" data-abre="datos" aria-expanded="false" aria-label="Retos y casos guardados">${ICONO.reto}<span class="m3-cuenta"></span></button>
       </header>
       <aside class="m3-panel m3-ficha" aria-label="Qué hacer aquí"><button type="button" class="m3-b m3-cierra" aria-label="Cerrar">${ICONO.cerrar}</button>
-        <h2>Qué hacer aquí</h2><p class="m3-consigna"></p><h2>Otras mesas</h2><div class="m3-repisa"></div>${op.medidor ? '<h2>Este equipo</h2><p class="m3-medidor">Mueve algo para medir.</p>' : ''}</aside>
+        <h2>Qué hacer aquí</h2><p class="m3-consigna"></p><h2>Otras mesas</h2><div class="m3-repisa"></div>${op.medidor ? '<h2>Este equipo</h2><p class="m3-medidor">Mueve algo para medir.</p>' + (document.documentElement.dataset.quieto ? '<p class="m3-calma">Tu equipo pide poco movimiento: aquí nada arranca solo.</p><button type="button" class="m3-c m3-mover">Ver con movimiento</button>' : '') : ''}</aside>
       <div class="m3-lado"><div class="m3-lectura" aria-live="polite"></div>
       <aside class="m3-panel m3-datos" aria-label="Retos y casos guardados"><button type="button" class="m3-b m3-cierra" aria-label="Cerrar">${ICONO.cerrar}</button>
         <div class="m3-reto" role="status"></div><h2>Tus casos</h2><div class="m3-casos"></div></aside></div>
@@ -325,6 +325,7 @@
       else if (b.dataset.mesa) { abrirPanel(''); pasar(+b.dataset.mesa); }
       else if (b.matches('.m3-inicio')) { Object.assign(vals, T.inicio(mesa)); pintar(); avisar('La mesa volvió al inicio.'); }
       else if (b.matches('.m3-vista')) pz.inicio();
+      else if (b.matches('.m3-mover')) { delete document.documentElement.dataset.quieto; $('.m3-calma').remove(); b.remove(); abrirPanel(''); seguir(); }
       else if (b.matches('.m3-guardar')) {
         if (corriendo) pausar();
         if (est.casos.length >= 6) { avisar('Ya hay 6 casos. Quita uno para guardar otro.'); return; }
