@@ -101,3 +101,19 @@
 .pl.en-plano .pl-hilo{display:none}
 @media (prefers-reduced-motion:reduce){.pl *,.pl *::before,.pl *::after{transition:none!important;animation:none!important}}
 @media (min-width:1080px){.pl-hojas[data-n="2"]{grid-template-columns:1fr 1fr;gap:22px}.pl-hojas[data-n="2"] .pl-hoja+.pl-hoja{border-top:0;border-left:1.5px solid #dccfbb;padding:0 0 0 20px}}
+
+/* ---------- Dentro de la teoría (app/sala/plano-sala.js) ---------- */
+.te-figcaja.pl{background:none}
+.te-figcaja.pl .te-figbarra{align-items:center;gap:8px;height:auto;margin:0 8px}
+.te-figcaja.pl .te-figbarra .te-zoom{margin-left:auto}
+.pl-accion{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--pl-filo);background:var(--pl-cara-2);color:var(--pl-tinta);font:600 15px/1.2 inherit;font-family:inherit;cursor:pointer}
+.pl-accion[aria-pressed=true]{background:var(--pl-tinta);color:#231f1c;border-color:var(--pl-tinta)}
+.te-fig.pl-vista{place-items:stretch;width:100%}
+.te-fig.pl-vista .pl-dibujo svg{max-width:520px}
+.te-fig.pl-vista .pl-lam svg{max-width:none}
+.pl-vista.compara>.pl-frente,.pl-vista.compara>.pl-pila{visibility:hidden}
+.pl-pareja{grid-area:1/1;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+.pl-pareja section{padding:8px;border-radius:14px;background:var(--pl-cara-2);box-shadow:0 0 0 1px var(--pl-filo),0 10px 24px rgba(0,0,0,.35)}
+.pl-pareja h4{margin:0 0 4px;font-size:15px}.pl-pareja p{margin:4px 0 0;font-size:15px;line-height:1.35}
+.te-fig .pl-pareja svg{display:block;width:100%;height:auto;max-height:34dvh}
+.te-tiempo+.pl{margin-top:8px}

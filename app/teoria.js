@@ -608,7 +608,8 @@
     // Estructura atómica y MRU, 18 nov: «Así se resuelve» del Ni²⁺ salía con el hueso de la idea 1).
     const dibujar = (dib, nombre) => {
       const P = pieza((dib && dib.pieza) || nombre);
-      fig.innerHTML = P.dibujar(dib.datos, dib.estado || {});
+      // Interfaz de sala: los cursos 2D pintan la figura con app/sala/plano-sala.js (docs/sala-2d.md); si no aplica, como siempre.
+      if (!(window.Plano && Plano.enTeoria && Plano.enTeoria(fig, P, dib.datos, dib.estado || {}))) fig.innerHTML = P.dibujar(dib.datos, dib.estado || {});
       $('#te-alt').textContent = P.alt(dib.datos);
     };
     // Preferencias del alumno (Perfil): compañero discreto (habla solo para ayudar) y sin festejos (no celebra).
@@ -856,12 +857,13 @@
       lt = Kit.lineaTiempo.montar(zona.querySelector('.te-tiempo'), {
         pieza: P, datos: m.datos, pasos: m.pasos, base: m.base, figura: fig, pie: zona.querySelector('.te-paso'), inicio: 1,
         textoPaso: paso => `<p>${E.html(paso.texto)}</p>${paso.ecuacion ? `<p class="te-ec">${E.html(paso.ecuacion)}</p>` : ''}`,
-        alCambiar: i => { pintarSigMira(i); const pie = zona.querySelector('.te-paso'); if (pie && i > 1) mostrar(pie); },
+        alCambiar: i => { pintarSigMira(i); enSala(i); const pie = zona.querySelector('.te-paso'); if (pie && i > 1) mostrar(pie); },
       });
       // El botón grande avanza paso por paso (lector en frío, 16 nov: con «Siguiente: La regla» desde el paso 1, el alumno
       // se saltaba la explicación). En el último paso, recién lleva a la regla.
       function pintarSigMira(i) { if (i < n) sig.textContent = `Paso ${i + 1} de ${n} ›`; else rotuloSig('La regla'); }
-      pintarSigMira(lt.actual());
+      function enSala(i) { if (window.Plano && Plano.enMira) Plano.enMira(fig, zona, P, m, i, x => E.html(x)); }
+      pintarSigMira(lt.actual()); enSala(lt.actual());
       // El texto del paso (y el rótulo del botón, que en el último paso ocupa dos renglones) cambian de alto después de
       // avisar: cuando crecen, el dibujo cede si hace falta y el paso vuelve a quedar a la vista sobre la barra de acción.
       if (typeof ResizeObserver === 'function') {
@@ -1566,7 +1568,7 @@
         if (P.montar) {
           if (!f._vivo || f._vivo.P !== P) { soltarVivos(f); f._vivo = { P, c: P.montar(f) }; vivos.add(f); }
           f._vivo.c.actualizar(dib.datos, dib.estado || {});
-        } else { soltarVivos(f); f.innerHTML = P.dibujar(dib.datos, dib.estado || {}); }
+        } else { soltarVivos(f); if (!(window.Plano && Plano.enTeoria && Plano.enTeoria(f, P, dib.datos, dib.estado || {}, { mano: arr.length > 0 }))) f.innerHTML = P.dibujar(dib.datos, dib.estado || {}); }
         if (o.alt) o.alt.textContent = P.alt(dib.datos);
         f.classList.toggle('con-manijas', arr.length > 0);
         f.classList.toggle('sin-tocar', arr.length > 0 && !arrastrado);
