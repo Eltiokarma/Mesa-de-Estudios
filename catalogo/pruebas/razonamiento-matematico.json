@@ -3060,54 +3060,63 @@
       "plantilla": "rm-rutas-ideas",
       "unidad": "razonamiento-matematico.rutas-y-visualizacion-espacial",
       "nombreUnidad": "Rutas y visualización espacial",
-      "mide": "A cada letra del cartel llegan las lecturas de las letras unidas a ella desde arriba: se suman fila por fila",
+      "mide": "A cada letra del cartel llegan las lecturas de las letras unidas a ella desde arriba: se suman fila por fila, también cuando el cartel se angosta",
       "A": {
-        "enunciado": "En una pizarra se dibuja un rombo con las letras de SALAS: arriba una S; debajo, dos A; luego, tres L; después, dos A; y al pie, una S. Para deletrear SALAS se parte de la S superior y en cada renglón se baja a una letra contigua. ¿Cuántos recorridos distintos deletrean SALAS?",
+        "enunciado": "En una pizarra se arma un cartel con las letras de TEJIDO, en renglones centrados: arriba una T; debajo, dos E; luego, tres J; después, cuatro I; luego, cinco D; y al pie, cuatro O. Para deletrear TEJIDO se parte de la T y en cada renglón se baja a una de las letras más cercanas, hasta cualquiera de las O. ¿Cuántos recorridos distintos deletrean TEJIDO?",
         "datos": {
           "modelo": {
-            "k": 5
+            "anchos": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              4
+            ]
           }
         },
         "opciones": [
           {
-            "texto": "16",
-            "valor": 16,
+            "texto": "19",
+            "valor": 19,
+            "error": "RV-cuenta-letras"
+          },
+          {
+            "texto": "32",
+            "valor": 32,
             "error": "RV-dos-por-fila"
+          },
+          {
+            "texto": "30",
+            "valor": 30,
+            "correcta": true
           },
           {
             "texto": "6",
             "valor": 6,
-            "correcta": true
-          },
-          {
-            "texto": "9",
-            "valor": 9,
-            "error": "RV-cuenta-letras"
-          },
-          {
-            "texto": "5",
-            "valor": 5,
             "error": "RV-letras-palabra"
           }
         ]
       },
       "B": {
-        "enunciado": "En una pizarra se dibuja un rombo con las letras de PLANETA: arriba una P; debajo, dos L; luego, tres A; después, cuatro N; luego, tres E; después, dos T; y al pie, una A. Para deletrear PLANETA se parte de la P superior y en cada renglón se baja a una letra contigua. ¿Cuántos recorridos distintos deletrean PLANETA?",
+        "enunciado": "En una pizarra se arma un cartel con las letras de QUENAS, en renglones centrados: arriba una Q; debajo, dos U; luego, tres E; después, cuatro N; luego, tres A; y al pie, dos S. Para deletrear QUENAS se parte de la Q y en cada renglón se baja a una de las letras más cercanas, hasta cualquiera de las S. ¿Cuántos recorridos distintos deletrean QUENAS?",
         "datos": {
           "modelo": {
-            "k": 7
+            "anchos": [
+              1,
+              2,
+              3,
+              4,
+              3,
+              2
+            ]
           }
         },
         "opciones": [
           {
-            "texto": "7",
-            "valor": 7,
+            "texto": "6",
+            "valor": 6,
             "error": "RV-letras-palabra"
-          },
-          {
-            "texto": "16",
-            "valor": 16,
-            "error": "RV-cuenta-letras"
           },
           {
             "texto": "20",
@@ -3115,8 +3124,13 @@
             "correcta": true
           },
           {
-            "texto": "64",
-            "valor": 64,
+            "texto": "15",
+            "valor": 15,
+            "error": "RV-cuenta-letras"
+          },
+          {
+            "texto": "32",
+            "valor": 32,
             "error": "RV-dos-por-fila"
           }
         ]
