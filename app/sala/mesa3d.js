@@ -107,7 +107,7 @@
     let marco = { arriba: 0, abajo: 0, izq: 0, der: 0 };        // lo que tapan los paneles, en px del lienzo
     let act = {}, claveAct = '', reto = 0, est, ayuda = {}, abierto = '';
     const auto = op.calidad === undefined || op.calidad === 'auto';
-    const luz = root.Mesa3DLuz.nueva({ calidad: auto ? (G.leer('calidad') === undefined ? 2 : +G.leer('calidad')) : op.calidad, alDibujar: () => acomodar(), marco: () => marco });
+    const luz = root.Mesa3DLuz.nueva({ calidad: auto ? (G.leer('calidad') === undefined ? 1 : +G.leer('calidad')) : op.calidad, alDibujar: () => acomodar(), marco: () => marco });
 
     el.innerHTML = `<section class="m3" aria-label="Mesa">
       <div class="m3-cuarto" aria-hidden="true"></div>

@@ -17,7 +17,7 @@
  *   - la mesa: un tablero que se pierde en la penumbra y un plato que gira con la figura, con marcas cada 10°;
  *   - las piezas que traen su piso y su pared pintados (planos sin luz, renderOrder −2) los ceden a esta mesa.
  *
- * Escalones (se bajan solos si los cuadros se atrasan, app/sala/mesa3d.js):
+ * Escalones (se entra en el 1; bajan solos si los cuadros se atrasan, app/sala/mesa3d.js):
  *   2  nitidez hasta 2×, sombra de 1024      1  nitidez hasta 1,5×, sombra de 512      0  1,25×, sombra pintada
  * Modo ahorro de la app (<html data-ahorro="1">): escalón 0, sin reflejos y con materiales mate.
  */
@@ -28,9 +28,9 @@
   'use strict';
   const rad = g => g * Math.PI / 180;
   const ESCALONES = [
-    { nitidez: 1.25, sombra: 0 },
-    { nitidez: 1.5, sombra: 512 },
-    { nitidez: 2, sombra: 1024 },
+    { nitidez: 1.25, sombra: 0, puntos: 0.9e6 },
+    { nitidez: 1.5, sombra: 512, puntos: 1.8e6 },
+    { nitidez: 2, sombra: 1024, puntos: 3.6e6 },
   ];
   const AIRE = 1.1;                    // la cámara se aleja un 10 %: deja ver el plato y la mesa alrededor
   const EQUIRECT = 303, SUMAR = 2;     // constantes de three.js que el paquete reducido no exporta
@@ -248,7 +248,7 @@
         if (E.sombra && llave.shadow.mapSize.x !== E.sombra) { llave.shadow.mapSize.set(E.sombra, E.sombra); if (llave.shadow.map) { llave.shadow.map.dispose(); llave.shadow.map = null; } }
         llave.shadow.bias = -0.0006; llave.shadow.normalBias = 0.03; llave.shadow.radius = 3; llave.shadow.intensity = 0.9;
         huella.material.opacity = E.sombra ? 0.5 : 0.95;
-        const n = Math.min(E.nitidez, root.devicePixelRatio || 1);
+        const n = Math.min(E.nitidez, root.devicePixelRatio || 1, Math.max(1, Math.sqrt(E.puntos / Math.max(1, ctx.cv.clientWidth * ctx.cv.clientHeight))));      // y no más puntos que los del escalón
         if (Math.abs(r.getPixelRatio() - n) > 0.01) setTimeout(() => { r.setPixelRatio(n); ctx.pedir(); }, 0);
       }
       escena.onBeforeRender = r => { pintor = r; if (hecho !== nivel) ajustar(r); };

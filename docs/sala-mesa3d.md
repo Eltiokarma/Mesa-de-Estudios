@@ -48,13 +48,13 @@ El arreglo va en la pieza: color, tamaño de entrada o encuadre. Son unas línea
 
 | Escalón | Nitidez | Sombra | Cuándo |
 | --- | --- | --- | --- |
-| 2 | hasta 2× | 1024 | Al entrar |
-| 1 | hasta 1,5× | 512 | Si más de la mitad de los cuadros pasa de 27 ms |
-| 0 | 1,25× | pintada | Si sigue atrasada, o con «Ahorro» encendido |
+| 2 | hasta 2×, 3,6 millones de puntos | 1024 | Solo si se pide (`calidad: 2`) |
+| 1 | hasta 1,5×, 1,8 millones | 512 | Al entrar |
+| 0 | hasta 1,25×, 0,9 millones | pintada | Si más del 40 % de los cuadros pasa de 27 ms, o con «Ahorro» encendido |
 
 Contando la pasada de sombra: el tanque usa 1 546 triángulos y 29 llamadas; el cilindro, 12 480 y 58; el torno, 12 080 y 87. Las más pesadas de las 152 son `maqueta-tendencias` (30 588 triángulos), `separar-3d` (26 396) y `onda-3d` (113 llamadas).
 
-Medido en una PC con Intel Iris Xe, a 1260×671 y pantalla de 2×: 60 cuadros por segundo en el escalón 1; en el escalón 2 alternó entre 30 y 60. **No se midió en un celular.** La página de prueba muestra los cuadros por segundo del equipo que la abre (panel «Qué hacer aquí»).
+Medido en una PC con Intel Iris Xe, a 1260×671 y pantalla de 2×: las tres mesas van a 60 cuadros por segundo en los escalones 0 y 1, con tirones cortos de hasta 50 ms en el cilindro y el torno. En el escalón 2 bajan a entre 20 y 60, y a simple vista casi no se nota la diferencia: por eso se entra en el 1. **No se midió en un celular.** La página de prueba muestra los cuadros por segundo del equipo que la abre (panel «Qué hacer aquí»).
 
 ## Archivos
 
