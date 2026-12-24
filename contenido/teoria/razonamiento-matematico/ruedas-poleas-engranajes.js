@@ -23,7 +23,7 @@
  * hipótesis). La investigación de ChatGPT (docs/investigacion/etapa22/…) da códigos con citas que no se pudieron cotejar.
  * Todo número lo calcula el motor de la unidad (resolver: vueltas y sentido de cada rueda por sus uniones; MCM para las
  * marcas): nada escrito a mano sin su «espera». Cuentas rehechas aparte: docs/etapa20/propuesta-rm-ruedas.md, §9.
- * Historia: el mecanismo de Anticitera. Compañero: Faro (zorro). Mesa 3D «El taller de ruedas» (Mesa 3.0), sin cambios.
+ * Historia: el mecanismo de Anticitera (cotejada con arXiv:1211.5487 y arXiv:2504.00327). Compañero: Faro (zorro). Mesa 3D «El taller de ruedas» (Mesa 3.0), sin cambios.
  *
  * Ficha de tarea (diseno-y-animacion), idea 1:
  *   Promesa: saber cuántas vueltas da un engranaje movido por otro, y hacia dónde gira.
@@ -1921,10 +1921,18 @@
       ejemplos: ['30 es múltiplo común de 5 y de 6.', 'Los múltiplos comunes de 4 y 6 son 12, 24, 36…', 'El producto de dos números siempre es un múltiplo común.'] },
   ];
 
+  // Historia (regla 5; segunda auditoría, 24 dic): cada dato cotejado con dos textos abiertos y leídos en arxiv.org.
+  //   Garrett (2012), arXiv:1211.5487: el naufragio junto a la isla de Anticitera, las piezas de bronce reconocidas en
+  //     1902 como engranajes y «Recent X-ray tomography of the parts has revealed […] 30 bronze gears».
+  //   Szigety y Arenas (2025), arXiv:2504.00327: «a mechanical astronomical instrument discovered in an ancient
+  //     shipwreck in the early 20th century»; «twenty centuries underwater […] incomplete and fragmented»; indicadores
+  //     movidos por engranajes que mostraban «the positions of the Moon and the Sun». Ese texto dice que no hay acuerdo
+  //     sobre cuándo se construyó: por eso no va el siglo (antes decía «fines del siglo II a. C.», sin fuente abierta).
+  // Salieron «En 2006, Freeth y su equipo…» y su enlace a Nature, que no se pudo abrir desde la sesión.
   const HISTORIA = {
-    texto: 'El mecanismo de Anticitera, de fines del siglo II a. C., usaba engranajes de bronce para representar ciclos del cielo. En 2006, Freeth y su equipo estudiaron sus fragmentos con tomografías para reconstruir qué hacía. Aquí simplificamos a ruedas ideales y preguntamos qué comparten dos ruedas unidas.',
+    texto: 'El mecanismo de Anticitera es un instrumento astronómico antiguo, hallado a inicios del siglo XX en un barco hundido junto a la isla griega de Anticitera. Pasó unos veinte siglos bajo el mar. Las imágenes de rayos X de sus fragmentos mostraron unos 30 engranajes de bronce, que movían indicadores de la Luna y el Sol. Aquí simplificamos a ruedas ideales y preguntamos qué comparten dos ruedas unidas.',
     pregunta: '¿Qué comparten dos ruedas que se tocan?',
-    fuente: { titulo: 'Freeth et al. (2006), Decoding the ancient Greek astronomical calculator known as the Antikythera Mechanism · Nature', url: 'https://www.nature.com/articles/nature05357' },
+    fuente: { titulo: 'Garrett (2012), Hanny’s Voorwerp and the Antikythera Mechanism · arXiv:1211.5487; Szigety y Arenas (2025), arXiv:2504.00327', url: 'https://arxiv.org/abs/1211.5487' },
   };
 
   return {

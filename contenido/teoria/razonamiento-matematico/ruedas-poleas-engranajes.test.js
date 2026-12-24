@@ -505,3 +505,10 @@ test('auditoría 2: los títulos de los ejemplos no contradicen su caso, y «con
   }
   assert.ok(n >= 3);
 });
+test('auditoría 2: la historia solo trae datos cotejados con una fuente abierta (regla 5): sin siglo ni autores sin cotejar', () => {
+  const h = def.historia;
+  assert.match(h.fuente.url, /^https:\/\/arxiv\.org\/abs\/1211\.5487$/);
+  assert.match(h.fuente.titulo, /arXiv:1211\.5487.*arXiv:2504\.00327/);
+  assert.ok(!/siglo II|a\. C\.|Freeth|2006|nature\.com/.test(h.texto + h.fuente.titulo + h.fuente.url));
+  assert.match(h.texto, /unos 30 engranajes de bronce/);
+});
