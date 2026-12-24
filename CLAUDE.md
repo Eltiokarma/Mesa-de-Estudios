@@ -54,6 +54,7 @@ nucleo/datos-problema.js       separa las fórmulas del recuadro «Datos» de un
 nucleo/papel-opciones.js       alternativas de los problemas de papel calculadas por el motor (docs/papel-opciones.md; molde: gases)
 docs/ejercicios-7000.md        plan de la tanda de ejercicios (serán más de 10 000); validador en herramientas/validar-ejercicios.js
 docs/diseno.md                 sistema de diseño: colores de marca y de variables, componentes, celular y pantalla grande
+docs/sala.md                   la sala: interfaz espacial de toda la app detrás de un interruptor (24 dic); manda sobre diseno.md cuando está encendida
 catalogo/                      qué se enseña: cursos, unidades, en qué universidad entra cada una (JSON; ver catalogo/LEEME.md)
 plantillas/<tema>/plantilla.json  ficha del módulo: unidades que cubre, estado, versión, archivos
 docs/hoja-de-ruta.md + .json   hoja de ruta; el JSON es la fuente, se edita en http://localhost:4173/gestion/ (npm run dev)
