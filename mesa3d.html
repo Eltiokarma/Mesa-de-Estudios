@@ -224,6 +224,7 @@
 
 /* La lectura: lo que el motor calcula, en una placa junto al objeto */
 .m3-lectura{grid-area:2/1;align-self:start;justify-self:center;z-index:2;margin:4px 12px 0;padding:8px 14px;border-radius:14px;background:var(--piel);box-shadow:inset 0 0 0 1px var(--filo);font-size:17px;font-weight:600;line-height:1.35;text-align:center;font-variant-numeric:tabular-nums;pointer-events:none}
+.m3-lectura{will-change:transform}.m3 .kit-3d-etq{will-change:transform}
 .m3-lectura:empty{display:none}
 .m3-parte{display:inline-block}
 .m3 .m3-lectura .var{background:none;border:0;padding:0}
@@ -273,6 +274,8 @@
 .m3-perilla{position:relative;flex:0 1 106px;width:106px;min-width:98px;display:grid;justify-items:center;gap:0;--d:88px;padding-bottom:20px}
 .m3-giro{position:relative;width:var(--d);height:var(--d);touch-action:none;cursor:grab;border-radius:50%;user-select:none;-webkit-user-select:none}
 .m3-giro svg{position:absolute;inset:0;width:100%;height:100%}
+/* Cada cosa que cambia va en su propia capa: así un cambio repinta 100 px y no la consola entera. */
+.m3-perilla{contain:layout}.m3-arco,.m3-muesca,.m3-valor{will-change:transform}
 .m3-marcas{stroke:var(--tenue);stroke-width:1!important;opacity:.55}
 .m3-via{stroke:#120f0d;stroke-width:6!important}
 .m3-lleno{stroke:var(--cv,var(--lumbre));stroke-width:6!important}
@@ -298,10 +301,10 @@
 
 /* Tambor: una rueda de opciones vista de frente */
 .m3-tambor{position:relative;flex:1 1 150px;min-width:150px;max-width:240px;display:flex;flex-direction:column;gap:4px}
-.m3-ventana{flex:1;min-height:104px;position:relative;border-radius:14px;overflow:hidden;touch-action:none;cursor:ns-resize;perspective:320px;background:linear-gradient(#0f0c0a,#463e38 34%,#564d46 50%,#463e38 66%,#0f0c0a);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 8px 14px rgba(0,0,0,.55),inset 0 -8px 14px rgba(0,0,0,.55),0 1px 0 var(--filo)}
+.m3-ventana{flex:1;min-height:104px;position:relative;border-radius:14px;overflow:hidden;touch-action:none;cursor:ns-resize;background:linear-gradient(#0f0c0a,#463e38 34%,#564d46 50%,#463e38 66%,#0f0c0a);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 8px 14px rgba(0,0,0,.55),inset 0 -8px 14px rgba(0,0,0,.55),0 1px 0 var(--filo)}
 .m3-ventana::before{content:"";position:absolute;left:0;right:0;top:50%;height:42px;margin-top:-21px;border-block:1px solid rgba(255,232,206,.38);background:rgba(255,232,206,.07);pointer-events:none}
-.m3-rueda{position:absolute;left:0;right:0;top:50%;height:0;transform-style:preserve-3d}
-.m3-rueda button{position:absolute;left:4px;right:4px;top:-22px;height:44px;display:grid;place-items:center;font-size:15px;font-weight:500;line-height:1.1;text-align:center;color:var(--tinta);backface-visibility:hidden}
+.m3-rueda{position:absolute;left:0;right:0;top:50%;height:0}
+.m3-rueda button{position:absolute;left:4px;right:4px;top:-22px;height:44px;display:grid;place-items:center;font-size:15px;font-weight:500;line-height:1.1;text-align:center;color:var(--tinta)}
 .m3-rueda button[aria-checked=true]{font-weight:700;font-size:16px}
 .m3-rueda button:focus-visible{outline-offset:-6px;border-radius:12px}
 .quieta .m3-giro,.quieta .m3-paso,.quieta .m3-ventana,.quieta .m3-play,.quieta .m3-rotulo{opacity:.32;cursor:default}
@@ -18673,7 +18676,7 @@ three/build/three.module.js:
   const rad = g => g * Math.PI / 180;
   const ESCALONES = [
     { nitidez: 1.25, sombra: 0, puntos: 0.9e6 },
-    { nitidez: 1.5, sombra: 512, puntos: 1.5e6 },
+    { nitidez: 1.5, sombra: 512, puntos: 1.2e6 },
     { nitidez: 2, sombra: 1024, puntos: 3.6e6 },
   ];
   const AIRE = 1.1;                    // la cámara se aleja un 10 %: deja ver el plato y la mesa alrededor
@@ -18977,7 +18980,7 @@ three/build/three.module.js:
     const el = nodo(`<div class="m3-perilla${bobina ? ' m3-bobina' : ''}" data-c="${esc(c.id)}"${c.color ? ` style="--cv:var(--${c.color})"` : ''}>
       <span class="m3-rotulo" id="${id}">${esc(c.etiqueta)}</span>
       <div class="m3-giro" role="slider" tabindex="0" aria-labelledby="${id}" aria-valuemin="${c.min}" aria-valuemax="${c.max}">
-        <svg viewBox="0 0 100 100" aria-hidden="true"><path class="m3-marcas" d="${MARCAS}"/><path class="m3-via" d="${arco(-135, 135, 38)}"/><path class="m3-lleno" d=""/></svg>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path class="m3-marcas" d="${MARCAS}"/><path class="m3-via" d="${arco(-135, 135, 38)}"/></svg><svg class="m3-arco" viewBox="0 0 100 100" aria-hidden="true"><path class="m3-lleno" d=""/></svg>
         <span class="m3-cuerpo" aria-hidden="true"><i class="m3-muesca"></i></span>
         ${bobina ? '' : '<output class="m3-valor" aria-hidden="true"></output>'}
       </div>
@@ -19007,14 +19010,17 @@ three/build/three.module.js:
     const play = el.querySelector('.m3-play');
     if (play) play.addEventListener('click', () => op.alPlay());
     // El aro: con el dedo encima sigue al dedo; suelto, marca el valor.
-    const aro = p => {
+    // Solo se redibuja si se nota: pintar el aro en cada cuadro repintaba toda la consola y frenaba al 3D a la mitad.
+    let ultimoAro = -1;
+    const aro = (p, justo) => {
+      if (p === ultimoAro || (!justo && ultimoAro >= 0 && Math.abs(p - ultimoAro) * ARCO < 1.2)) return; ultimoAro = p;
       lleno.setAttribute('d', p > 0.002 ? arco(-135, Math.max(-134.5, angulo(p)), 38) : '');
       muesca.style.transform = `rotate(${angulo(p).toFixed(1)}deg)`;
     };
     const poner = (n, o = {}) => {
       if (o.arco) { aro(parte(c, n)); return; }
       v = n; if (o.max !== undefined) max = o.max;
-      if (!dedo) aro(parte(c, n));
+      if (!dedo) aro(parte(c, n), !o.corriendo);
       const t = `${numero(c, n)}${c.unidad ? (c.unidad === '°' ? '°' : ` ${c.unidad}`) : ''}`;
       if (val.dataset.t !== t) { val.dataset.t = t; val.innerHTML = `${numero(c, n)}${c.unidad ? `<small>${c.unidad === '°' ? '°' : `\u202f${esc(c.unidad)}`}</small>` : ''}`; }
       if (!o.corriendo) { giro.setAttribute('aria-valuenow', n); giro.setAttribute('aria-valuetext', t); }
@@ -19037,7 +19043,7 @@ three/build/three.module.js:
     // Cada opción, sobre el cilindro: de frente la elegida; las demás se alejan y se apagan.
     const colocar = pos => bs.forEach((b, i) => {
       const d = i - pos, a = Math.max(-90, Math.min(90, d * 38)), lejos = Math.abs(d) > 1.6;
-      b.style.transform = `translateY(${(Math.sin(a * Math.PI / 180) * 62).toFixed(1)}px) rotateX(${(-a).toFixed(1)}deg)`;
+      b.style.transform = `translateY(${(Math.sin(a * Math.PI / 180) * 62).toFixed(1)}px) scaleY(${Math.max(0.05, Math.cos(a * Math.PI / 180)).toFixed(3)})`;
       b.style.opacity = lejos ? 0 : (1 - Math.min(1, Math.abs(d)) * 0.28).toFixed(2); b.style.pointerEvents = lejos ? 'none' : '';
     });
     const elegir = (n, fin) => { const x = Math.max(0, Math.min(bs.length - 1, n)); if (x !== k) { tic(); op.alTocar && op.alTocar(); op.alMover(c.opciones[x].valor, true); } else if (fin) colocar(k); };
