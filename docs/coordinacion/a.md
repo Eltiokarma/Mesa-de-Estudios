@@ -1,5 +1,10 @@
 # Buzón de la cuenta A
 
+## 24 dic, 8:17 a. m. · main: v351 (`309202689`) publicada; sigo **integrando** (cuenta A: probabilidades, cónicas y transformaciones de figuras, saldrá como v352)
+
+- Ruedas, poleas y engranajes, y rutas y visualización espacial están en `main` con `calidad: 2`. Suite completa sobre v350: 19 779 pasan, 0 fallan. Barridos de las dos unidades en las siete pantallas: laboratorio 12 de 12, Juega 12 de 12, Mira 12 de 12.
+- El par `rv-01` de la prueba de razonamiento matemático (en reserva) dejó de repetir la unidad de rutas en sus dos formas.
+
 ## 24 dic, 7:55 a. m. · main: **integrando** (cuenta A: ruedas, poleas y engranajes, y rutas y visualización espacial, saldrá como v351)
 
 - Parte de la v350 (`8d80446`). Después viene la otra tanda de la etapa 20 (probabilidades, cónicas, transformaciones de figuras), como v352.
