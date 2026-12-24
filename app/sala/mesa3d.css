@@ -170,3 +170,15 @@ body.con-mesa3d .sala>.sala-piso{grid-row:2}
 .mesa.mesa-3d{display:block;padding:0;overflow:hidden;max-width:none}
 .m3-espera{margin:0;padding:24px;text-align:center}
 .m3.plana .m3-vista{display:none}
+
+/* Celular con cuatro mandos o más: una sola fila que se desliza de costado. En dos filas dejaban a la figura con menos de
+   un tercio de la pantalla y los rótulos la tapaban. El borde se apaga para que se note que sigue. */
+@media (max-width:899px) and (orientation:portrait){
+  .m3-mandos:is([data-n="4"],[data-n="5"],[data-n="6"],[data-n="7"]){flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 24px 0 12px;overscroll-behavior-x:contain;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+  .m3-mandos::-webkit-scrollbar{display:none}
+  .m3-mandos:is([data-n="4"],[data-n="5"],[data-n="6"],[data-n="7"]) .m3-tambor{flex:0 0 128px;min-width:128px}
+  .m3-mandos:is([data-n="4"],[data-n="5"],[data-n="6"],[data-n="7"]) .m3-ventana{touch-action:pan-x}
+  .m3-mandos:is([data-n="4"],[data-n="5"],[data-n="6"],[data-n="7"]) .m3-perilla{flex:0 0 100px}
+  .m3-mandos:is([data-n="4"],[data-n="5"],[data-n="6"],[data-n="7"]) .m3-bobina{order:-1}
+}
