@@ -83,12 +83,12 @@
   // La figura sigue a los controles sin saltos: cada cuadro acorta la distancia que le falta. Solo en medidas continuas; un
   // conteo (paso 1 sin unidad) o una opción cambian de golpe, porque «5,4 lados» no existe.
   const fluye = c => !c.opciones && (!!c.auto || !!c.unidad || c.paso < 1);
-  function acercarse(vis, vals, ctr, dt, tau) {
+  function acercarse(vis, vals, ctr, dt, tau, saltan) {
     let falta = false;
     for (const c of ctr) {
       const a = vals[c.id], b = vis[c.id];
       if (a === b) continue;
-      if (!fluye(c) || typeof b !== 'number') { vis[c.id] = a; continue; }
+      if (!fluye(c) || (saltan && saltan.has(c.id)) || typeof b !== 'number') { vis[c.id] = a; continue; }
       const n = b + (a - b) * (1 - Math.exp(-dt / tau));
       if (Math.abs(a - n) < c.paso * 0.03) vis[c.id] = a; else { vis[c.id] = n; falta = true; }
     }
@@ -120,7 +120,7 @@
     const html = x => (typeof x === 'string' ? esc(x) : E.html(x));
     const temaAntes = document.documentElement.dataset.theme;
     document.documentElement.dataset.theme = 'dark';            // el cuarto es oscuro: las variables toman sus tonos claros
-    let i = op.cual || 0, mesa, vals, pz, ctr, controles = {}, anim = null, corriendo = false, raf = 0, ultimo = 0, rotulado = 0, vis = {}, tomada = false, dts = [], calma = 0;       // calma: al abrir no se mide, porque compilar los materiales atrasa los primeros cuadros
+    let i = op.cual || 0, mesa, vals, pz, ctr, controles = {}, anim = null, corriendo = false, raf = 0, ultimo = 0, rotulado = 0, vis = {}, tomada = false, armados = 0, salteo = false, costo = [], saltan = new Set(), dts = [], calma = 0;       // calma: al abrir no se mide, porque compilar los materiales atrasa los primeros cuadros
     let marco = { arriba: 0, abajo: 0, izq: 0, der: 0 };        // lo que tapan los paneles, en px del lienzo
     let act = {}, claveAct = '', reto = 0, est, ayuda = {}, abierto = '';
     const auto = op.calidad === undefined || op.calidad === 'auto';
@@ -217,8 +217,13 @@
       if (ms && ahora > calma) { dts.push(ms); if (dts.length > 90) dts.shift(); if (auto && luz.calidad() > 0 && lento(dts)) { G.poner('calidad', luz.calidad(luz.calidad() - 1)); dts = []; } }
       const dt = Math.min(0.1, (ms || 16) / 1000);
       if (corriendo) { if (ms) anim.avanzar(vals, dt); for (const k of anim.ids) vis[k] = vals[k]; if (ahora - rotulado > 80) { rotulado = ahora; pintar({ anima: true }); } else for (const k of anim.ids) controles[k].poner(vals[k], { arco: true }); }
-      const falta = acercarse(vis, vals, ctr, dt, tomada ? 0.09 : 0.06);
-      figura();
+      // Si rearmar la pieza le cuesta demasiado a este equipo, esa medida deja de fluir y cambia una sola vez por paso.
+      if (armados !== luz.armados() && ms) { costo.push(ms); if (costo.length >= 4 && costo.reduce((a, b) => a + b) / costo.length > 55) for (const c of ctr) if (vis[c.id] !== vals[c.id]) saltan.add(c.id); if (costo.length > 6) costo.shift(); }
+      const falta = acercarse(vis, vals, ctr, dt, tomada ? 0.09 : 0.06, saltan);
+      // Hay medidas que obligan a la pieza a rearmarse entera: entonces va a 30 por segundo parejos, que se siente mejor que a
+      // 60 con saltos.
+      const armo = luz.armados() !== armados; armados = luz.armados();
+      if (armo && falta && !salteo) salteo = true; else { salteo = false; figura(); }
       if (corriendo || falta) raf = requestAnimationFrame(cuadro); else ultimo = 0;
     };
     const seguir = () => { if (!anim) return; corriendo = true; lec.setAttribute('aria-live', 'off'); pintar({ anima: true }); pedirCuadro(); };
@@ -274,7 +279,7 @@
 
     function abrir(k) {
       if (pz) { telon(true); pz.soltar(); corriendo = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
-      i = k; const M = op.mesas[k]; calma = (root.performance ? performance.now() : 0) + 1500; mesa = M.mesa; ctr = mesa.controles || []; vals = T.inicio(mesa); claveAct = ''; ayuda = {}; dts = [];
+      i = k; const M = op.mesas[k]; calma = (root.performance ? performance.now() : 0) + 1500; mesa = M.mesa; ctr = mesa.controles || []; vals = T.inicio(mesa); claveAct = ''; ayuda = {}; dts = []; costo = []; saltan = new Set();
       est = Object.assign({ logrados: [], casos: [] }, G.leer(clave()));
       const n = (mesa.invitaciones || []).length; reto = Math.max(0, Array.from({ length: n }, (_, x) => x).findIndex(x => !est.logrados.includes(x)));
       caja.dataset.curso = M.curso.id;
@@ -296,7 +301,7 @@
       const P = Kit.piezas[mesa.pieza], hueco = escena.firstChild; caja.classList.toggle('plana', !P.montar);
       pz = P.montar ? P.montar(hueco, { estudio: luz.crear }) : { actualizar: (d, e) => { hueco.innerHTML = P.dibujar(d, e); }, inicio() {}, soltar() {} };
       pintarReto(); pintarCasos(); pintarRepisa(); pintarFlechas(); abrirPanel('');
-      pintar({ ya: true }); figura(); medir(true); setTimeout(() => telon(false), 1200);      // sin 3D no hay «primer cuadro» que avise
+      pintar({ ya: true }); figura(); armados = luz.armados() + 1; medir(true); setTimeout(() => { if (!escena.querySelector('canvas')) telon(false); }, 250); setTimeout(() => telon(false), 5000);      // sin 3D no hay «primer cuadro» que avise
       if (anim && !reducido()) seguir();
       if (op.alCambiar) op.alCambiar(k);
     }
