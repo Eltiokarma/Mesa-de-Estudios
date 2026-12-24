@@ -159,6 +159,7 @@
   .m3-play{width:60px;height:60px;margin:-30px 0 0 -30px}
   .m3-mandos:is([data-n="5"],[data-n="6"],[data-n="7"]){gap:8px}.m3-mandos:is([data-n="5"],[data-n="6"],[data-n="7"]) .m3-tambor{flex-basis:112px;min-width:112px}
   .m3-mandos:is([data-n="5"],[data-n="6"],[data-n="7"]) .m3-perilla{--d:88px;flex-basis:100px;width:100px}
+  .m3-mandos:is([data-n="5"],[data-n="6"],[data-n="7"]) .m3-menos{padding-left:0!important}.m3-mandos:is([data-n="5"],[data-n="6"],[data-n="7"]) .m3-mas{padding-right:0!important}
   .m3-chicos .m3-c{flex:0 0 auto;padding:0 14px!important}
 }
 
