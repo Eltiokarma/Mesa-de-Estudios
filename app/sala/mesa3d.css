@@ -31,7 +31,7 @@
 .m3 .kit-3d-pie{height:0;margin:0;overflow:visible}
 .m3 .kit-3d-inicio{display:none}
 .m3 .kit-3d-nota{position:absolute;left:16px;right:16px;bottom:var(--abajo,10px);min-height:0;text-align:center;font-size:15px;color:var(--tinta);text-shadow:0 1px 6px #000}
-.m3 .kit-3d>svg{width:100%;height:100%;color:var(--tinta)}
+.m3 .kit-3d>svg,.m3-hueco>svg{position:absolute;left:var(--izq,0);top:var(--arriba,0);width:calc(100% - var(--izq,0px) - var(--der,0px));height:calc(100% - var(--arriba,0px) - var(--abajo,0px) - 28px);max-height:none;color:var(--tinta)}
 .m3 .kit-3d-etiquetas .kit-3d-etq{font-size:15px;font-weight:650;padding:3px 8px;border-radius:8px;color:var(--tinta);background:rgba(28,24,21,.92)!important;box-shadow:0 0 0 1px var(--filo),0 3px 10px rgba(0,0,0,.35);border:0}
 .m3 .kit-3d-etiquetas .kit-3d-etq.c-o{color:var(--c-o)}.m3 .kit-3d-etiquetas .kit-3d-etq.c-i{color:var(--c-i)}.m3 .kit-3d-etiquetas .kit-3d-etq.c-h{color:var(--c-h)}
 .m3 .kit-3d-etiquetas .kit-3d-etq.c-d{color:var(--c-d)}.m3 .kit-3d-etiquetas .kit-3d-etq.c-f{color:var(--c-f)}
@@ -66,6 +66,7 @@
 .m3-reto h2 svg{width:20px;height:20px;color:var(--lumbre)}
 .m3-reto-t{margin-top:8px!important;font-weight:600}
 .m3-bien,.m3-pista{margin-top:8px!important;font-size:15px;color:var(--tinta)}
+.m3-b[hidden]{display:none}.m3-medidor{font-size:15px;color:var(--tinta);font-variant-numeric:tabular-nums}
 .m3-vacio{font-size:15px;color:var(--tenue)}
 .m3-mini{display:block;border-radius:10px;overflow:hidden;background:var(--s-hueco,#191614);flex:none}
 .m3-mini svg{display:block;width:100%;height:100%}
@@ -152,7 +153,7 @@
   .m3-lectura{margin:0;align-self:stretch;padding:16px;border-radius:20px;text-align:left;font-size:20px;line-height:1.4;box-shadow:inset 0 0 0 1px var(--filo),0 16px 40px rgba(0,0,0,.35)}
   .m3-consola{justify-self:center;width:max-content;max-width:calc(100% - 648px);margin-bottom:20px;border-radius:28px;padding:16px 20px 8px;box-shadow:inset 0 1px 0 rgba(255,232,206,.3),inset 0 -2px 0 rgba(0,0,0,.4),0 22px 50px rgba(8,5,3,.6)}
   .m3-mandos{gap:16px}
-  .m3-tambor{flex:1 1 128px;min-width:128px;max-width:200px}.m3-perilla{--d:100px;flex:0 0 112px;width:112px}.m3-valor{font-size:22px}
+  .m3-tambor{flex:1 1 128px;min-width:128px;max-width:200px}.m3-perilla{--d:100px;flex:0 0 112px;width:112px}.m3-valor:not(.m3-reloj){font-size:22px}
   .m3-play{width:60px;height:60px;margin:-30px 0 0 -30px}
   .m3-chicos .m3-c{flex:0 0 auto;padding:0 14px!important}
 }
@@ -162,3 +163,6 @@
 .m3.dentro .m3-cuarto{opacity:.85}
 .m3.dentro .m3-volver{display:none}.m3.dentro .m3-ruta{display:none}
 .m3.dentro .m3-titulo{font-size:18px}
+.mesa.mesa-3d{display:block;padding:0;overflow:hidden;max-width:none}
+.m3-espera{margin:0;padding:24px;text-align:center}
+.m3.plana .m3-vista{display:none}

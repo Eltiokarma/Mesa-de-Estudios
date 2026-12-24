@@ -8,7 +8,7 @@
  *     cual: 0,                         // la que se abre
  *     guardado?: { leer(clave), poner(clave, valor) },   // retos logrados y casos; si falta, viven en memoria
  *     dentro?: true,                    // dentro de la sala (docs/sala.md): sin botón de volver ni cuarto propio
- *     alSalir?(), alCambiar?(i), calidad?: 0 | 1 | 2 | 'auto',
+ *     alSalir?(), alCambiar?(i), alLograr?(mesa, reto, ayuda), medidor?: true, calidad?: 0 | 1 | 2 | 'auto',
  *   });
  *   m.abrir(i)   m.valores()   m.medidas()   m.soltar()
  *
@@ -120,7 +120,7 @@
         <button type="button" class="m3-b m3-abre m3-br" data-abre="datos" aria-expanded="false" aria-label="Retos y casos guardados">${ICONO.reto}<span class="m3-cuenta"></span></button>
       </header>
       <aside class="m3-panel m3-ficha" aria-label="Qué hacer aquí"><button type="button" class="m3-b m3-cierra" aria-label="Cerrar">${ICONO.cerrar}</button>
-        <h2>Qué hacer aquí</h2><p class="m3-consigna"></p><h2>Otras mesas</h2><div class="m3-repisa"></div></aside>
+        <h2>Qué hacer aquí</h2><p class="m3-consigna"></p><h2>Otras mesas</h2><div class="m3-repisa"></div>${op.medidor ? '<h2>Este equipo</h2><p class="m3-medidor">Mueve algo para medir.</p>' : ''}</aside>
       <div class="m3-lado"><div class="m3-lectura" aria-live="polite"></div>
       <aside class="m3-panel m3-datos" aria-label="Retos y casos guardados"><button type="button" class="m3-b m3-cierra" aria-label="Cerrar">${ICONO.cerrar}</button>
         <div class="m3-reto" role="status"></div><h2>Tus casos</h2><div class="m3-casos"></div></aside></div>
@@ -141,7 +141,7 @@
       const ancha = caja.offsetWidth >= 900, R = s => $(s).getBoundingClientRect(), aire = 8;
       const m = { arriba: (ancha ? 16 : R('.m3-lectura').bottom - c.top + aire), abajo: c.bottom - R('.m3-consola').top + aire, izq: ancha ? R('.m3-ficha').right - c.left + aire : 0, der: ancha ? c.right - R('.m3-lado').left + aire : 0 };
       const antes = marco; marco = nuevo ? m : { arriba: Math.max(antes.arriba, m.arriba), abajo: m.abajo, izq: m.izq, der: m.der };
-      if (Object.keys(marco).some(k => Math.abs(marco[k] - antes[k]) > 0.5)) { caja.style.setProperty('--abajo', `${marco.abajo}px`); luz.pedir(); }
+      if (Object.keys(marco).some(k => Math.abs(marco[k] - antes[k]) > 0.5)) { for (const k in marco) caja.style.setProperty(`--${k}`, `${marco[k]}px`); luz.pedir(); }
     }
     const mira = typeof ResizeObserver === 'function' ? new ResizeObserver(xs => medir(xs.some(x => x.target === caja))) : null;
 
@@ -200,7 +200,7 @@
       if (!x || mostrando || est.logrados.includes(reto) || (ayuda[reto] || 0) > 1 || typeof x.logrado !== 'function') return;
       let ok = false; try { ok = x.logrado(Object.assign({}, vals), casos(), mesa) === true; } catch (e) { ok = false; }
       if (!ok) return;
-      est.logrados.push(reto); recordar(); pintarReto(`Reto logrado. ${typeof x.bien === 'string' ? x.bien : ''}`); caja.classList.add('celebra'); setTimeout(() => caja.classList.remove('celebra'), 900);
+      est.logrados.push(reto); recordar(); if (op.alLograr) op.alLograr(mesa, reto, ayuda[reto] || 0); pintarReto(`Reto logrado. ${typeof x.bien === 'string' ? x.bien : ''}`); caja.classList.add('celebra'); setTimeout(() => caja.classList.remove('celebra'), 900);
     }
     const avisar = (t, bien) => { const p = $('.m3-toque'); p.textContent = t || ''; p.classList.toggle('bien', !!bien); };
 
@@ -240,7 +240,9 @@
       }
       z.dataset.n = ctr.length;
       escena.innerHTML = '<div class="m3-hueco"></div>';
-      pz = Kit.piezas[mesa.pieza].montar(escena.firstChild, { estudio: luz.crear });
+      // Una mesa plana de la misma unidad entra igual: su dibujo SVG, sin gestos sobre la figura.
+      const P = Kit.piezas[mesa.pieza], hueco = escena.firstChild; caja.classList.toggle('plana', !P.montar);
+      pz = P.montar ? P.montar(hueco, { estudio: luz.crear }) : { actualizar: (d, e) => { hueco.innerHTML = P.dibujar(d, e); }, inicio() {}, soltar() {} };
       pintarReto(); pintarCasos(); pintarRepisa(); abrirPanel('');
       pintar(); medir(true);
       if (anim && !reducido()) seguir();
@@ -282,12 +284,15 @@
     const alVolver = () => { if (!document.hidden && corriendo && !raf) { ultimo = 0; raf = requestAnimationFrame(cuadro); } };
     document.addEventListener('visibilitychange', alVolver);
 
+    if (!op.alSalir) $('.m3-volver').hidden = true;
+    // Medidor de la página de prueba: con qué fluidez corre aquí.
+    const cuentaR = op.medidor ? setInterval(() => { if (dts.length > 20) { const o = dts.slice().sort((a, b) => a - b); $('.m3-medidor').textContent = `${Math.round(1000 / o[o.length >> 1])} cuadros por segundo, con calidad ${['baja', 'media', 'alta'][luz.calidad()]}.`; } }, 1000) : 0;
     if (mira) for (const x of [caja, lec, $('.m3-consola')]) mira.observe(x);
     abrir(i);
     return {
       abrir, valores: () => Object.assign({}, vals), fijar: v => { if (corriendo) pausar(); cambiar(v, { fin: true }); }, luz, pausar, seguir,
       medidas: () => { const o = dts.slice().sort((a, b) => a - b), m = o.length ? o[o.length >> 1] : 0; return Object.assign(luz.medidas(), { cps: m ? Math.round(1000 / m) : 0, p90: o.length ? Math.round(o[Math.floor(o.length * 0.9)]) : 0 }); },
-      soltar() { corriendo = false; if (raf) cancelAnimationFrame(raf); if (mira) mira.disconnect(); if (pz) pz.soltar(); document.removeEventListener('visibilitychange', alVolver); el.innerHTML = '';
+      soltar() { clearInterval(cuentaR); corriendo = false; if (raf) cancelAnimationFrame(raf); if (mira) mira.disconnect(); if (pz) pz.soltar(); document.removeEventListener('visibilitychange', alVolver); el.innerHTML = '';
         if (temaAntes === undefined) delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = temaAntes; },
     };
   }

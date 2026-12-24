@@ -54,3 +54,16 @@ test('luz: distingue vidrio, metal y mate; el plato solo crece y la mesa solo ba
 test('orden: tambores, lo que avanza solo y perillas', () => {
   assert.deepEqual(M.orden([{ id: 'a' }, { id: 't', auto: {} }, { id: 'c', opciones: [] }]).map(c => c.id), ['c', 't', 'a']);
 });
+
+test('el enchufe de la sala guarda retos y casos en el formato de app/teoria.js', () => {
+  const P = require('./mesa3d-sala.js'), u = { id: 'fisica.x' }; let veces = 0;
+  const est = { coleccion: [{ id: 'viejo', unidad: 'fisica.x', mesa: 'a', valores: { m: 1 }, nombre: 'Mi caso' }, { id: 'otro', unidad: 'fisica.x', mesa: 'b', valores: {} }], teoria: { 'fisica.x': { ideas: { i: { hecha: true } }, lab: { logradas: { a: [2] } } } } };
+  const g = P.guardado(est, u, 3, () => veces++), x = g.leer('fisica.x/a');
+  assert.deepEqual(x, { logrados: [2], casos: [{ id: 'viejo', v: { m: 1 } }] });
+  x.logrados.push(0); x.casos.push({ v: { m: 5 } }); g.poner('fisica.x/a', x);
+  assert.deepEqual(est.teoria['fisica.x'].lab.logradas.a, [2, 0]); assert.equal(est.teoria['fisica.x'].ideas.i.hecha, true);
+  const mios = est.coleccion.filter(c => c.mesa === 'a'); assert.equal(mios.length, 2); assert.equal(mios[0].nombre, 'Mi caso'); assert.deepEqual(mios[1].valores, { m: 5 }); assert.equal(mios[1].version, 3);
+  x.casos.shift(); g.poner('fisica.x/a', x); assert.deepEqual(est.coleccion.map(c => c.mesa), ['b', 'a']);
+  g.poner('calidad', 1); assert.equal(veces, 2);
+  assert.ok(P.sirve({ c: { id: 'quimica' }, u: { teoria: { archivo: 'x' } }, sub: 'teoria/laboratorio' })); assert.ok(!P.sirve({ c: { id: 'algebra' }, u: { teoria: { archivo: 'x' } }, sub: 'teoria/laboratorio' })); assert.ok(!P.sirve({ c: { id: 'fisica' }, u: { teoria: { archivo: 'x' } }, sub: 'teoria' }));
+});
