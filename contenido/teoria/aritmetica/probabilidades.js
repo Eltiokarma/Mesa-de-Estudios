@@ -265,7 +265,7 @@
       pieza: PZ, consigna: 'Cada casilla es un par de caras, y todas son igual de probables. Elige una suma y mira qué casillas la dan.',
       mision: { texto: 'Encuentra una suma mayor que 7 que salga en 4 casillas.', logrado: v => v.s === 9, bien: 'Listo: la suma 9 sale con (3; 6), (4; 5), (5; 4) y (6; 3).', pista: 'Las sumas altas salen en menos casillas. Prueba una que no sea la más alta.' },
       voz: 'Las sumas del medio ocupan más casillas.',
-      leyenda: [{ s: O('casillas que cumplen'), t: 'los casos a favor' }, { s: I('36 casillas'), t: 'todos los casos, igual de probables' }, { s: R('P'), t: 'la probabilidad: a favor entre todos' }],
+      leyenda: [{ s: O('marcadas'), t: 'las casillas a favor' }, { s: I('36'), t: 'todas las casillas, igual de probables' }, { s: R('P'), t: 'la probabilidad: a favor entre todos' }],
       controles: [{ id: 's', etiqueta: 'Suma', color: 'c-o', min: 2, max: 12, paso: 1, inicio: 4, decimales: 0 }],
       dibujo: v => ({ datos: dadosF((i, j) => i + j === v.s), estado: {} }),
       lectura: v => [O(pl(conSuma(v.s), 'casilla', 'casillas')), ' de ', I(36), ` dan ${v.s}: `, R(`P = ${fr(conSuma(v.s), 36)}`)],
@@ -307,7 +307,6 @@
       hecho: 'Nacen unos 105 varones por cada 100 mujeres',
       parrafos: ['Varón o mujer parecen dos resultados igual de probables, pero los registros de nacimientos de casi todos los países dicen otra cosa. La Organización Mundial de la Salud toma como proporción esperada unos 105 varones por cada 100 mujeres.',
         ['Es una probabilidad frecuencial: sale de contar muchísimos nacimientos, no de suponer mitad y mitad. De cada 205 bebés, unos 105 son varones:', { linea: [...Pr('varón'), ' ≈ ', Fr(O(105).t, I(205).t), ' ≈ ', R('0,51')] }, 'La diferencia es chica, pero se repite año tras año.']],
-      figura: fig({ escena: 'caras', caras: ['?', '?'] }),
       pregunta: { texto: 'En una ciudad nacen 410 bebés en un mes, con esa proporción. ¿Cuántos varones se esperan, más o menos?', opciones: [
         { id: 'c', texto: '210 varones', correcta: true },
         { id: 'mitad', texto: '205 varones', error: 'E-EQUI', siFuera: 'Repartiste mitad y mitad: 410 ÷ 2 = 205. Pero varón y mujer no son igual de probables: de cada 205 bebés, unos 105 son varones.' },
@@ -346,6 +345,10 @@
   const PEDIDO = { ajedrez: ['AB', 'A'], danza: ['AB', 'B'], 'los dos': ['AB'], ninguno: [''] };
   const enPedido = (v, z) => ({ AB: v.x, A: 12 - v.x, B: 10 - v.x, '': 8 + v.x }[z]);
   const cuantosPedido = v => PEDIDO[v.pedido].reduce((t, z) => t + enPedido(v, z), 0);
+  // Para las Predice: solo los totales que da el enunciado, sin una tarjeta por alumno (contar tarjetas encendidas daría
+  // la respuesta sin pensar en quién está dos veces ni en cuál es el total).
+  const resumenSalon = (n, a, b, c) => ({ escena: 'resumen', titulo: `Salón de ${n} alumnos`, filas: [
+    { ic: 'A', t: `ajedrez: ${a} en total`, c: 'o' }, { ic: 'B', t: `danza: ${b} en total`, c: 'i' }, { ic: 'AB', t: `los dos talleres: ${c}`, c: 'h' }] });
   const D_UNION = 'P(A o B) = P(A) + P(B) − P(A y B).';
   const D_NO = 'P(no A) = 1 − P(A).';
 
@@ -389,7 +392,7 @@
       explica: '1/16 es la de cuatro sellos; 1/2 piensa en cara o sello; 1/4 cuenta exactamente una cara, y 3/4 toma 1/4 como la de no tener caras.', respuesta: [R('15/16')] }),
     ejemplo({ nivel: 3, titulo: 'Suma 7 o doble', enunciado: 'Se lanzan dos dados. ¿Cuál es la probabilidad de que sumen 7 o salga un doble?', datos: [D_DADOS, D_UNION],
       alternativas: ['1/6', '11/36', '1/36', '2/3', '1/3'], correcta: '1/3', errores: { '1/6': 'H-PARC', '11/36': 'H-COMUN', '1/36': 'E-EXC', '2/3': 'H-COMP' },
-      solucion: [e1('Suman 7 seis pares: (1, 6), (2, 5), …, (6, 1). Hay seis dobles: (1, 1), …, (6, 6).'), e1('Un doble suma par: nunca da 7. Son excluyentes y se suman.', ['6/36 + 6/36 = 12/36 = ', R('1/3')])],
+      solucion: [e1('Suman 7 seis pares: (1; 6), (2; 5), …, (6; 1). Hay seis dobles: (1; 1), …, (6; 6).'), e1('Un doble suma par: nunca da 7. Son excluyentes y se suman.', ['6/36 + 6/36 = 12/36 = ', R('1/3')])],
       explica: '1/6 cuenta un solo evento; 11/36 resta un común que no existe; 1/36 multiplica 1/6 · 1/6 como si se pidieran los dos, y 2/3 es la de que no pase ninguno.', respuesta: [R('1/3')] }),
     ejemplo({ nivel: 3, titulo: 'Lo común con la fórmula', enunciado: 'Para dos eventos se sabe que P(A) = 0,5; P(B) = 0,45 y P(A o B) = 0,7. ¿Cuánto vale P(A y B)?', datos: [D_UNION],
       alternativas: ['0,2', '0,95', '0,3', '0,25', '0,225'], correcta: '0,25', errores: { '0,2': 'H-PARC', '0,95': 'H-DUP', '0,3': 'H-COMP', '0,225': 'E-EXC' },
@@ -408,7 +411,7 @@
     if (t === 2) {
       const N = r.de(lista === 'ahora' ? [30, 40, 50, 60] : [36, 48, 72]), [p, q] = r.de([[2, 3], [2, 5], [3, 4], [3, 5], [4, 6], [2, 7]]);
       const a = Math.floor(N / p), b = Math.floor(N / q), m = p * q / mcd(p, q), c = Math.floor(N / m), k = a + b - c;
-      return { pregunta: `Se elige al azar un número del 1 al ${N}. ¿Cuál es la probabilidad de que sea múltiplo de ${p} o de ${q}?`, datos: [D_UNION], k, n: N,
+      return { pregunta: `Se elige al azar un número del 1 al ${N}. ¿Cuál es la probabilidad de que sea múltiplo de ${p} o de ${q}?`, datos: [D_UNION, `A: es múltiplo de ${p}. B: es múltiplo de ${q}.`], k, n: N,
         cuenta: [`Múltiplos de ${p}: `, O(a), `. De ${q}: `, I(b), `. De los dos (los de ${m}): `, H(c), '.'], suma: [`${a} + ${b} − ${c} = ${k}`],
         errores: [
           { id: 'dup', error: 'H-DUP', texto: fr(a + b, N), siFuera: v => `Sumaste ${a} + ${b} = ${a + b}, y eso da ${v}. Pero los ${c} múltiplos de ${m} quedaron contados dos veces.` },
@@ -422,7 +425,7 @@
     const [lug, gente, ea, eb, ed, pideO, pideNo] = r.de(ENCUESTA[lista]), N = r.de([30, 40, 50, 60]), a = r.ent(Math.round(N * 0.3), Math.round(N * 0.5)), b = r.ent(Math.round(N * 0.2), Math.round(N * 0.4)), c = r.ent(2, Math.min(a, b) - 2), u = a + b - c;
     const base = `En ${lug} de ${N} ${gente}, ${a} ${ea}, ${b} ${eb} y ${c} ${ed}.`;
     const cuenta = [`Al menos uno: `, O(a), ' + ', I(b), ' − ', H(c), ` = ${u}.`];
-    if (t === 0) return { pregunta: `${base} Se elige uno al azar. ¿Cuál es la probabilidad de que ${pideO}?`, datos: [D_UNION], dibujo: lug === 'un salón' && N <= 40 ? fig(tarj(N, a, b, c)) : undefined, k: u, n: N, cuenta, suma: [`${a} + ${b} − ${c} = ${u}`],
+    if (t === 0) return { pregunta: `${base} Se elige uno al azar. ¿Cuál es la probabilidad de que ${pideO}?`, datos: [D_UNION, `A: ${ea}. B: ${eb}.`], dibujo: lug === 'un salón' ? fig(resumenSalon(N, a, b, c)) : undefined, k: u, n: N, cuenta, suma: [`${a} + ${b} − ${c} = ${u}`],
       errores: [
         { id: 'dup', error: 'H-DUP', texto: a + b <= N ? fr(a + b, N) : null, siFuera: v => `Sumaste ${a} + ${b} = ${a + b}, y eso da ${v}. Pero los ${c} que ${ed} quedaron contados dos veces.` },
         { id: 'y', error: 'H-Y', texto: fr(c, N), siFuera: v => `Los ${c} que ${ed} sí cumplen. Pero «o» pide al menos uno: también valen los que hacen una sola cosa.` },
@@ -431,7 +434,7 @@
         { id: 'noy', error: 'H-Y', texto: fr(N - c, N), siFuera: v => `Quitaste del total solo a los ${c} que ${ed}, y eso da ${v}. Pero los que no hacen ninguna de las dos tampoco cuentan.` },
         { id: 'parc', error: 'H-PARC', texto: fr(a, N), siFuera: v => `Contaste solo a los ${a} que ${ea}. Faltan los que solo ${eb}.` },
       ] };
-    return { pregunta: `${base} Se elige uno al azar. ¿Cuál es la probabilidad de que ${pideNo}?`, datos: [D_UNION, D_NO], dibujo: lug === 'un salón' && N <= 40 ? fig(tarj(N, a, b, c)) : undefined, k: N - u, n: N, cuenta, suma: [`${a} + ${b} − ${c} = ${u}`, SEP, `${N} − ${u} = ${N - u}`],
+    return { pregunta: `${base} Se elige uno al azar. ¿Cuál es la probabilidad de que ${pideNo}?`, datos: [D_UNION, D_NO, `A: ${ea}. B: ${eb}.`], dibujo: lug === 'un salón' ? fig(resumenSalon(N, a, b, c)) : undefined, k: N - u, n: N, cuenta, suma: [`${a} + ${b} − ${c} = ${u}`, SEP, `${N} − ${u} = ${N - u}`],
       errores: [
         { id: 'dup', error: 'H-DUP', texto: a + b <= N ? fr(N - a - b, N) : null, siFuera: v => `Restaste ${a} y ${b} del total, y eso da ${v}. Pero los ${c} que ${ed} se restaron dos veces.` },
         { id: 'comp', error: 'H-COMP', texto: fr(u, N), siFuera: v => `Contaste bien a los que hacen al menos una cosa, pero ${v} es justo lo contrario de lo pedido.` },
@@ -481,7 +484,7 @@
         { id: 'oex', texto: '21/40', error: 'H-OEX', siFuera: 'Contaste bien a los de un solo taller: 21 de 40, o 21/40. Pero «o» también incluye a los 6 que van a los dos.' },
         { id: 'y', texto: '3/20', error: 'H-Y', siFuera: 'Los 6 de los dos talleres sí cumplen. Pero «o» pide al menos uno: también valen los de un solo taller.' },
       ],
-      dibujo: fig(tarj(40, 18, 15, 6)),
+      dibujo: fig(resumenSalon(40, 18, 15, 6)),
       revelar: fig({ escenas: [tarj(40, 18, 15, 6, { ver: ['AB', 'A', 'B'], marca: ['AB'] }), nota('18 + 15 − 6 de 40')] }),
       coincide: 'Coincide: 18 + 15 cuenta dos veces a los 6 de los dos talleres; quedan 27 alumnos distintos.',
       noCoincide: 'Revisemos: los 6 de los dos talleres, ¿cuántas tarjetas tienen?',
@@ -491,7 +494,7 @@
       datos: { escenas: [tarj(40, 18, 15, 6, { ver: ['AB', 'A'], hasta: 1 }), tarj(40, 18, 15, 6, { ver: ['AB', 'A', 'B'], desde: 2, hasta: 2, zona: 0 }), tarj(40, 18, 15, 6, { ver: ['AB', 'A', 'B'], marca: ['AB'], desde: 3, zona: 0 })] },
       pasos: [
         { estado: { corte: 1 }, texto: 'Primero se encienden los de ajedrez: 18 tarjetas, con su peón.', ecuacion: [O(18), ' de ', I(40)] },
-        { estado: { corte: 2 }, texto: 'Después, los de danza. Las 6 tarjetas con peón y nota ya estaban encendidas: no aparecen de nuevo.', ecuacion: [O(18), ' + ', B, ': 15 más, pero 6 se repiten'] },
+        { estado: { corte: 2 }, texto: 'Después, los de danza. Las 6 tarjetas con peón y nota ya estaban encendidas: no aparecen de nuevo.', ecuacion: [O(18), ' + ', I(15), ', pero ', H(6), ' ya estaban'] },
         { estado: { corte: 3 }, texto: 'Por eso los 6 comunes se restan una vez. Quedan 27 alumnos distintos de 40.', ecuacion: [Fr(O(18).t, 40), ' + ', Fr(I(15).t, 40), ' − ', Fr(H(6).t, 40), ' = ', R('27/40')] },
       ],
     },
@@ -502,9 +505,10 @@
       condicion: '«A o B» incluye a quien cumple los dos. Si se pide solo uno de los dos, los comunes no van.',
       voz: 'O: se junta sin repetir. No: lo que falta.', dibujo: fig(tarj(30, 12, 10, 3, { ver: ['AB', 'A', 'B'], marca: ['AB'] })),
     },
-    // INEI, «Perú: Perfil Sociodemográfico. Censos Nacionales 2017», capítulo de idioma (cotejado el 23 dic 2026 con el
-    // buscador; la página del INEI no se pudo abrir desde la sesión): de la población de 5 años o más, 82,6 % aprendió a
-    // hablar en castellano, 13,9 % en quechua y 1,7 % en aimara. https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/libro.pdf
+    // INEI, «Perú: Perfil Sociodemográfico. Censos Nacionales 2017», capítulo de idioma: de la población de 5 años o más,
+    // 82,6 % aprendió a hablar en castellano, 13,9 % en quechua y 1,7 % en aimara. Cotejado por el auditor el 23 dic 2026
+    // con las notas de prensa del INEI en censo2017.inei.gob.pe, que dan las tres cifras con sus personas (22 209 686;
+    // 3 735 682; 444 389). https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/libro.pdf
     mundo: {
       hecho: 'En el Perú, el 13,9 % aprendió a hablar en quechua',
       parrafos: ['El censo de 2017 preguntó a cada persona de 5 años o más en qué idioma aprendió a hablar. Cada persona da una sola respuesta, así que dos lenguas maternas distintas son eventos excluyentes.',
@@ -554,7 +558,7 @@
       solucion: [e1('Ya se sabe que salió 2, 4 o 6: ese es el nuevo total. Entre ellos, son mayores que 3 el 4 y el 6.', [...Pr(O('mayor que 3'), ' | ', I('par')), ' = ', R('2/3')])], respuesta: [R('2/3')] }),
     ejemplo({ nivel: 1, titulo: 'Con lentes', enunciado: 'En un aula hay 22 mujeres y 18 varones. Usan lentes 8 mujeres y 6 varones. Se elige al azar a alguien que usa lentes. ¿Cuál es la probabilidad de que sea mujer?', datos: [D_COND],
       solucion: [e1('El total ahora son los que usan lentes: 8 + 6 = 14. De ellos, 8 son mujeres.', ['8/14 = ', R('4/7')])], respuesta: [R('4/7')] }),
-    ejemplo({ nivel: 1, titulo: 'El blanco salió 3', enunciado: 'Se lanzan dos dados y se ve que el blanco salió 3. ¿Cuál es la probabilidad de que la suma sea 8?', datos: [D_DADOS, D_COND], figura: fig(dadosF((i, j) => i === 3, { texto: 'suma', c: 'i' })),
+    ejemplo({ nivel: 1, titulo: 'El blanco salió 3', enunciado: 'Se lanzan dos dados y se ve que el blanco salió 3. ¿Cuál es la probabilidad de que la suma sea 8?', datos: [D_DADOS, D_COND, 'En la tabla, la fila es el dado blanco y la columna, el negro.'], figura: fig(dadosF((i, j) => i === 3, { texto: 'nada', c: 'i' })),
       solucion: [e1('Solo queda la fila del 3: 6 pares. Suma 8 solo el (3; 5).', ['1/6'])], respuesta: [R('1/6')] }),
     ejemplo({ nivel: 1, titulo: 'No va a danza', enunciado: 'En un salón de 30 alumnos, 12 van a ajedrez, 10 a danza y 2 a los dos. Se elige a un alumno que no va a danza. ¿Cuál es la probabilidad de que vaya a ajedrez?', datos: [D_COND], figura: fig(tarj(30, 12, 10, 2, { ver: ['A', ''] })),
       solucion: [e1('No van a danza 30 − 10 = 20 alumnos. Entre ellos, van a ajedrez 12 − 2 = 10.', ['10/20 = ', R('1/2')])], respuesta: [R('1/2')] }),
@@ -564,7 +568,7 @@
       solucion: [e1('Los dobles son 6 pares: el nuevo total. Suman 8 o más (4; 4), (5; 5) y (6; 6).', ['3/6 = ', R('1/2')])], respuesta: [R('1/2')] }),
     ejemplo({ nivel: 2, titulo: 'Al revés no es igual', enunciado: 'En un grupo de 100 personas, 50 son mujeres, 20 usan lentes y 12 son mujeres con lentes. Calcula P(lentes | mujer) y P(mujer | lentes).', datos: [D_COND],
       solucion: [e1('Sabiendo que es mujer, el total son las 50 mujeres.', ['12/50 = ', R('6/25')]), e1('Sabiendo que usa lentes, el total son los 20 con lentes.', ['12/20 = ', R('3/5')]), e1('Lo común es el mismo, 12; cambia el total.')], respuesta: [R('6/25'), ' y ', R('3/5')] }),
-    ejemplo({ nivel: 2, titulo: 'Salió algún 3', enunciado: 'Se lanzan dos dados y te dicen que al menos uno salió 3. ¿Cuál es la probabilidad de que sumen 7?', datos: [D_DADOS, D_COND], figura: fig(dadosF((i, j) => i === 3 || j === 3, { c: 'i' })),
+    ejemplo({ nivel: 2, titulo: 'Salió algún 3', enunciado: 'Se lanzan dos dados y te dicen que al menos uno salió 3. ¿Cuál es la probabilidad de que sumen 7?', datos: [D_DADOS, D_COND], figura: fig(dadosF((i, j) => i === 3 || j === 3, { texto: 'nada', c: 'i' })),
       solucion: [e1('Con algún 3 hay 6 + 6 − 1 = 11 pares: el (3; 3) se cuenta una vez.'), e1('Suman 7 el (3; 4) y el (4; 3).', ['2/11'])], respuesta: [R('2/11')] }),
     ejemplo({ nivel: 2, titulo: 'Al menos una cara', enunciado: 'Se lanzan dos monedas y te dicen que salió al menos una cara. ¿Cuál es la probabilidad de que salgan dos caras?', datos: [D_COND, 'Cada moneda cae cara o sello, igual de probables.'],
       solucion: [e1('De CC, CS, SC y SS queda fuera SS. El nuevo total es 3, y solo CC tiene dos caras.', [R('1/3')])], respuesta: [R('1/3')] }),
@@ -584,9 +588,9 @@
       solucion: [e1('Con mayor 4: (4; 1), (4; 2), (4; 3), (4; 4), (1; 4), (2; 4) y (3; 4). Son 7.'), e1('Suman 7 o más (4; 3), (3; 4) y (4; 4).', ['3/7'])],
       explica: '1/12 divide entre los 36 pares; 7/12 olvida lo que te dicen; 1/2 supone que cumplir o no cumplir salen igual, y 2/7 olvida el (4; 4).', respuesta: [R('3/7')] }),
     ejemplo({ nivel: 3, titulo: 'B sabiendo A', enunciado: 'Se sabe que P(A) = 0,6; P(B) = 0,5 y P(A y B) = 0,24. ¿Cuánto vale P(B | A)?', datos: [D_COND, 'También: P(B | A) = P(A y B) / P(A).'],
-      alternativas: ['0,48', '0,24', '0,5', '0,144', '0,4'], correcta: '0,4', errores: { '0,48': 'E-INV', '0,24': 'E-CON', '0,5': 'H-SINC', '0,144': 'E-EXC' },
+      alternativas: ['0,48', '0,24', '0,5', '0,6', '0,4'], correcta: '0,4', errores: { '0,48': 'E-INV', '0,24': 'E-CON', '0,5': 'H-SINC', '0,6': 'H-TOT' },
       solucion: [e1('Lo que se sabe es A: el total pasa a ser P(A) = 0,6.'), e1('Dentro de A, la parte que también es B:', ['0,24 ÷ 0,6 = ', R('0,4')])],
-      explica: '0,48 divide entre P(B): es P(A | B); 0,24 es la de los dos a la vez; 0,5 es P(B) sin saber nada, y 0,144 multiplica 0,24 · 0,6.', respuesta: [R('0,4')] }),
+      explica: '0,48 divide entre P(B): es P(A | B); 0,24 es la de los dos a la vez; 0,5 es P(B) sin saber nada, y 0,6 es P(A), la de lo que se sabe, no la de B dentro de A.', respuesta: [R('0,4')] }),
     ejemplo({ nivel: 3, titulo: 'Impar y primo', enunciado: 'Una urna tiene bolillas numeradas del 1 al 9. Te dicen que salió un número impar. ¿Cuál es la probabilidad de que sea primo?', datos: [D_COND, 'Primos hasta 9: 2, 3, 5 y 7.'],
       alternativas: ['1/3', '3/5', '3/4', '4/9', '2/5'], correcta: '3/5', errores: { '1/3': 'E-CON', '3/4': 'E-INV', '4/9': 'H-SINC', '2/5': 'H-COMP' },
       solucion: [e1('Lo que se sabe: es impar. Impares hay 5: 1, 3, 5, 7 y 9.'), e1('Entre ellos son primos el 3, el 5 y el 7.', [R('3/5')])],
@@ -600,7 +604,7 @@
   function caso3(r, t, lista) {
     if (t === 0) {
       const [lug, gente, g1, g2, hace, hace1, pide] = r.de(TABLA2[lista]), n1 = r.ent(10, 30), n2 = r.ent(10, 30), a = r.ent(2, n1 - 2), b = r.ent(2, n2 - 2), N = n1 + n2, s = a + b;
-      return { pregunta: `En ${lug} hay ${n1} ${g1} y ${n2} ${g2}. De ellos, ${hace} ${a} ${g1} y ${b} ${g2}. Se elige a uno que ${hace1}. ¿Cuál es la probabilidad de que ${pide}?`, datos: [D_COND], k: b, n: s,
+      return { pregunta: `En ${lug} hay ${n1} ${g1} y ${n2} ${g2}. De ellos, ${hace} ${a} ${g1} y ${b} ${g2}. Se elige a uno que ${hace1}. ¿Cuál es la probabilidad de que ${pide}?`, datos: [D_COND, `B: el elegido ${hace1}. A: que ${pide}.`], k: b, n: s,
         cuenta: [`Lo que se sabe: ${hace1}. Son `, I(`${a} + ${b} = ${s}`), '; de ellos, ', O(b), ` son ${g2}.`], errores: [
           { id: 'con', error: 'E-CON', texto: fr(b, N), siFuera: v => `Los ${b} ${g2} que ${hace} sí son los que sirven. Pero ${b}/${N} = ${v} usa a todos, y ya sabes que el elegido ${hace1}.` },
           { id: 'inv', error: 'E-INV', texto: fr(b, n2), siFuera: v => `Usaste bien los ${b}, pero los pusiste sobre los ${n2} ${g2}: eso da ${v}. Lo que se sabe es que ${hace1}.` },
@@ -613,7 +617,7 @@
     if (t === 1) {
       if (lista === 'ahora') {
         const s = r.ent(4, 10), fav = cuenta((i, j) => i + j === s && i > j), U = conSuma(s);
-        return { pregunta: `Se lanzan dos dados y te dicen que sumaron ${s}. ¿Cuál es la probabilidad de que el blanco sea mayor que el negro?`, datos: [D_DADOS, D_COND], dibujo: fig(dadosF((i, j) => i + j === s, { c: 'i' })), k: fav, n: U,
+        return { pregunta: `Se lanzan dos dados y te dicen que sumaron ${s}. ¿Cuál es la probabilidad de que el blanco sea mayor que el negro?`, datos: [D_DADOS, D_COND, `B: sumaron ${s}. A: el blanco es mayor que el negro.`], dibujo: fig(dadosF((i, j) => i + j === s, { c: 'i' })), k: fav, n: U,
           cuenta: ['Suman ', s, ': ', I(pl(U, 'par', 'pares')), '. Con el blanco mayor: ', O(fav), '.'], errores: [
             { id: 'con', error: 'E-CON', texto: fr(fav, 36), siFuera: v => `Contaste bien ${pl(fav, 'par', 'pares')}, pero los pusiste sobre 36: eso da ${v}. Ya sabes la suma: solo quedan ${U} pares.` },
             { id: 'mitad', error: 'E-EQUI', texto: '1/2', siFuera: () => `Pensaste que mayor o no mayor salen igual. Pero un doble no es mayor ni menor: hay que contar.` },
@@ -624,11 +628,11 @@
           ] };
       }
       const m = r.ent(1, 6), s = r.ent(Math.max(m + 2, 5), m + 5), fav = 7 - (s - m) > 0 ? Math.min(6, 7 - (s - m)) : 0;
-      return { pregunta: `Se lanzan dos dados y se ve que el blanco salió ${m}. ¿Cuál es la probabilidad de que sumen ${s} o más?`, datos: [D_DADOS, D_COND], dibujo: fig(dadosF((i, j) => i === m, { c: 'i' })), k: fav, n: 6,
+      return { pregunta: `Se lanzan dos dados y se ve que el blanco salió ${m}. ¿Cuál es la probabilidad de que sumen ${s} o más?`, datos: [D_DADOS, D_COND, `B: el blanco salió ${m}. A: suman ${s} o más.`], dibujo: fig(dadosF((i, j) => i === m, { c: 'i' })), k: fav, n: 6,
         cuenta: ['Solo queda la fila del ', m, ': ', I('6 pares'), `. El negro debe dar ${s - m} o más: `, O(fav), '.'], errores: [] };
     }
     const N = 30, a = r.ent(9, 14), b = r.ent(8, 12), c = r.ent(2, Math.min(a, b) - 2);
-    return { pregunta: `En un salón de ${N} alumnos, ${a} van a ajedrez, ${b} a danza y ${c} a los dos. Se elige a un alumno que va a danza. ¿Cuál es la probabilidad de que vaya a ajedrez?`, datos: [D_COND], dibujo: fig(tarj(N, a, b, c, { ver: ['AB', 'B'] })), k: c, n: b,
+    return { pregunta: `En un salón de ${N} alumnos, ${a} van a ajedrez, ${b} a danza y ${c} a los dos. Se elige a un alumno que va a danza. ¿Cuál es la probabilidad de que vaya a ajedrez?`, datos: [D_COND, 'B: va a danza. A: va a ajedrez.'], dibujo: lista === 'ahora' ? fig(resumenSalon(N, a, b, c)) : fig(tarj(N, a, b, c, { ver: ['AB', 'B'] })), k: c, n: b,
       cuenta: ['Lo que se sabe: va a danza. Son ', I(b), '; de ellos, ', O(c), ' van también a ajedrez.'], errores: [
         { id: 'con', error: 'E-CON', texto: fr(c, N), siFuera: v => `Los ${c} de los dos talleres sí son los que sirven. Pero ${c}/${N} = ${v} mira a todo el salón, y ya sabes que va a danza.` },
         { id: 'inv', error: 'E-INV', texto: fr(c, a), siFuera: v => `Usaste bien los ${c}, pero los pusiste sobre los ${a} de ajedrez: eso da ${v}. Lo que se sabe es que va a danza.` },
@@ -679,7 +683,7 @@
         { id: 'con', texto: '1/6', error: 'E-CON', siFuera: 'Los 5 de los dos talleres sí son los que sirven. Pero ponerlos sobre 30 mira a todo el salón, y ya sabes que el alumno va a ajedrez.' },
         { id: 'sinc', texto: '1/3', error: 'H-SINC', siFuera: 'Danza tiene 10 de 30 en todo el salón. Pero ya sabes que el alumno va a ajedrez: solo cuentan esos 12.' },
       ],
-      dibujo: fig(tarj(30, 12, 10, 5)),
+      dibujo: fig(resumenSalon(30, 12, 10, 5)),
       revelar: fig({ escenas: [tarj(30, 12, 10, 5, { ver: ['AB', 'A'], marca: ['AB'] }), nota('5 de los 12 de ajedrez')] }),
       coincide: 'Coincide: sabiendo que va a ajedrez, el total son 12 tarjetas, y 5 de ellas tienen también la nota.',
       noCoincide: 'Revisemos: si ya sabes que va a ajedrez, ¿cuántas tarjetas siguen en juego?',
@@ -697,7 +701,7 @@
       texto: 'Si se sabe que pasó B, el total ya no son todos los casos: son solo los de B. Entre ellos se cuentan los que también cumplen A. Esa es la probabilidad de A sabiendo B; con probabilidades es P(A y B) ÷ P(B). Casi nunca es igual a la de B sabiendo A, porque cambia el total.',
       ecuacion: [...Pr(A, ' | ', B), ' = ', { frac: [[H('n(A y B)')], [I('n(B)')]] }],
       condicion: 'la condición B tiene algún caso. Lo que se sabe va detrás de la barra.',
-      voz: 'Lo que sabes es tu nuevo total.', dibujo: fig(tarj(30, 12, 10, 5, { ver: ['AB', 'B'], marca: ['AB'] })),
+      voz: 'Lo que sabes es tu nuevo total.', dibujo: fig(tarj(30, 12, 10, 5, { ver: ['AB', 'B'], marca: ['AB'], pie: 'B: va a danza (encendidas) · A: va a ajedrez' })),
     },
     // MedlinePlus (Biblioteca Nacional de Medicina de EE. UU.), «Autosomal recessive», página abierta con el buscador el 23
     // dic 2026: con dos padres portadores, cada hijo tiene 25 % de recibir el gen alterado de los dos, 50 % de ser portador
@@ -740,9 +744,10 @@
   // de cada color y si la primera se devuelve. · Permanece: se piden dos naranjas seguidas. · Progresa: el árbol de dos
   // pasos. · Se reserva: 4 naranjas y 2 blancas sin devolver (Predice; el juego tiene 3 blancas o más). · Debe verse:
   // sin devolver, la segunda ficha se saca de una bolsa distinta.
-  const bolsaSaca = (n, b, sin) => ({ escena: 'bolsas', bolsas: [{ fichas: [...fichas(sin ? n - 1 : n, 'o'), ...fichas(b, null)], fuera: sin ? [{ c: 'h' }] : [] }] });
-  const arbolNN = (n, b, sin, fin) => { const T = n + b, q = sin ? `${n - 1}/${T - 1}` : `${n}/${T}`;
-    return { escena: 'arbol', ramas: [{ t: 'naranja', p: `${n}/${T}`, c: 'o', hijos: [{ t: 'naranja', p: q, c: 'i', fin: fin || '' }, { t: 'blanca', p: sin ? `${b}/${T - 1}` : `${b}/${T}` }] }, { t: 'blanca', p: `${b}/${T}` }] }; };
+  const bolsaSaca = (n, b, sin) => ({ escena: 'bolsas', bolsas: [{ fichas: [...fichas(sin ? n - 1 : n, 'o'), ...fichas(b, null)], fuera: sin ? [{ c: 'o' }] : [] }] });
+  // nombres: cómo se llaman las dos clases en el enunciado; oculta: la segunda rama sin su probabilidad («Ahora tú»).
+  const arbolNN = (n, b, sin, fin, nombres = ['naranja', 'blanca'], oculta = false) => { const T = n + b, q = oculta ? '?' : sin ? `${n - 1}/${T - 1}` : `${n}/${T}`, [na, nb] = nombres;
+    return { escena: 'arbol', ramas: [{ t: na, p: `${n}/${T}`, c: 'o', hijos: [{ t: na, p: q, c: 'o', fin: fin || '' }, { t: nb, p: oculta ? '?' : sin ? `${b}/${T - 1}` : `${b}/${T}` }] }, { t: nb, p: `${b}/${T}` }] }; };
   const dosN = (n, b, sin) => { const T = n + b; return sin ? [n * (n - 1), T * (T - 1)] : [n * n, T * T]; };
   const D_PROD = 'P(A y B) = P(A) · P(B | A): la segunda se calcula con lo que queda.';
   const D_IND = 'Independientes: P(A y B) = P(A) · P(B).';
@@ -755,18 +760,18 @@
       solucion: [e1('Lo que sale la primera vez no cambia la segunda: son independientes.', ['1/2 · 1/2 = ', R('1/4')])], respuesta: [R('1/4')] }),
     ejemplo({ nivel: 1, titulo: 'Dado y moneda', enunciado: 'Se lanzan un dado y una moneda. ¿Cuál es la probabilidad de sacar 6 y cara?', datos: [D_DADO, D_IND],
       solucion: [e1('El dado no influye en la moneda.', ['1/6 · 1/2 = ', R('1/12')])], respuesta: [R('1/12')] }),
-    ejemplo({ nivel: 1, titulo: 'Devolviendo la ficha', enunciado: 'Una bolsa tiene 3 fichas rojas y 1 azul. Se saca una, se devuelve y se saca otra. ¿Cuál es la probabilidad de que las dos sean rojas?', datos: [D_IND],
+    ejemplo({ nivel: 1, titulo: 'Devolviendo la ficha', enunciado: 'Una bolsa tiene 3 fichas naranjas y 1 blanca. Se saca una, se devuelve y se saca otra. ¿Cuál es la probabilidad de que las dos sean naranjas?', datos: [D_IND], figura: fig({ escena: 'bolsas', bolsas: [{ fichas: [...fichas(3, 'o'), ...fichas(1, null)] }] }),
       solucion: [e1('Al devolverla, la bolsa vuelve a ser la misma: las dos extracciones son independientes.', ['3/4 · 3/4 = ', R('9/16')])], respuesta: [R('9/16')] }),
-    ejemplo({ nivel: 1, titulo: 'Sin devolver', enunciado: 'Una bolsa tiene 5 fichas rojas y 3 azules. Se sacan dos, una tras otra, sin devolver. ¿Cuál es la probabilidad de que las dos sean rojas?', datos: [D_PROD],
-      solucion: [e1('La primera roja: 5 de 8. Después quedan 4 rojas de 7.', ['5/8 · 4/7 = 20/56 = ', R('5/14')])], respuesta: [R('5/14')] }),
+    ejemplo({ nivel: 1, titulo: 'Sin devolver', enunciado: 'Una bolsa tiene 5 fichas naranjas y 3 blancas. Se sacan dos, una tras otra, sin devolver. ¿Cuál es la probabilidad de que las dos sean naranjas?', datos: [D_PROD], figura: fig({ escena: 'bolsas', bolsas: [{ fichas: [...fichas(5, 'o'), ...fichas(3, null)] }] }),
+      solucion: [e1('La primera naranja: 5 de 8. Después quedan 4 naranjas de 7.', ['5/8 · 4/7 = 20/56 = ', R('5/14')])], respuesta: [R('5/14')] }),
     ejemplo({ nivel: 1, titulo: 'La segunda, sola', enunciado: 'De 6 boletos, 2 tienen premio. Sacaste uno con premio y no lo devolviste. ¿Cuál es la probabilidad de que el siguiente también tenga premio?', datos: [D_PROD],
       solucion: [e1('Quedan 5 boletos y solo 1 con premio.', [R('1/5')])], respuesta: [R('1/5')] }),
     ejemplo({ nivel: 2, titulo: 'Tres seis', enunciado: 'Se lanzan tres dados. ¿Cuál es la probabilidad de que los tres salgan 6?', datos: [D_DADO, D_IND],
       solucion: [e1('Los tres dados son independientes.', ['1/6 · 1/6 · 1/6 = ', R('1/216')])], respuesta: [R('1/216')] }),
     ejemplo({ nivel: 2, titulo: 'Roja y después azul', enunciado: 'Una bolsa tiene 4 fichas rojas y 6 azules. Se sacan dos sin devolver. ¿Cuál es la probabilidad de que la primera sea roja y la segunda azul?', datos: [D_PROD],
       solucion: [e1('Roja primero: 4 de 10. Quedan 9 fichas y las 6 azules siguen ahí.', ['4/10 · 6/9 = 24/90 = ', R('4/15')])], respuesta: [R('4/15')] }),
-    ejemplo({ nivel: 2, titulo: 'Una de cada color', enunciado: 'De la misma bolsa de 4 fichas rojas y 6 azules se sacan dos sin devolver. ¿Cuál es la probabilidad de que salga una de cada color?', datos: [D_PROD],
-      solucion: [e1('Hay dos órdenes: roja y azul, o azul y roja. Los dos dan 24/90.', ['6/10 · 4/9 = 24/90']), e1('Los dos órdenes son excluyentes: se suman.', ['24/90 + 24/90 = 48/90 = ', R('8/15')])], respuesta: [R('8/15')] }),
+    ejemplo({ nivel: 2, titulo: 'Una de cada color', enunciado: 'Una bolsa tiene 4 fichas rojas y 6 azules. Se sacan dos sin devolver. ¿Cuál es la probabilidad de que salga una de cada color?', datos: [D_PROD],
+      solucion: [e1('Hay dos órdenes. Roja y después azul:', ['4/10 · 6/9 = 24/90']), e1('Azul y después roja:', ['6/10 · 4/9 = 24/90']), e1('Los dos órdenes son excluyentes: se suman.', ['24/90 + 24/90 = 48/90 = ', R('8/15')])], respuesta: [R('8/15')] }),
     ejemplo({ nivel: 2, titulo: 'Excluyentes no es independientes', enunciado: 'Se lanza un dado. A: sale 1. B: sale 2. ¿Son A y B independientes?', datos: [D_DADO, D_IND],
       solucion: [e1('No pueden pasar juntos: P(A y B) = 0.'), e1('Si fueran independientes, P(A y B) sería 1/6 · 1/6 = 1/36. Como 0 no es 1/36, no lo son: si pasa A, B ya no puede pasar.')], respuesta: ['No: son excluyentes, y saber A cambia B a 0'] }),
     ejemplo({ nivel: 2, titulo: 'Dos a la vez', enunciado: 'De una bolsa con 5 fichas rojas y 3 azules se sacan dos fichas a la vez. ¿Cuál es la probabilidad de que las dos sean rojas?', datos: ['C(n, k): grupos de k elegidos entre n, sin orden. C(5, 2) = 10 y C(8, 2) = 28.'],
@@ -780,10 +785,10 @@
       alternativas: ['1/2', '1/216', '91/216', '125/216', '25/72'], correcta: '91/216', errores: { '1/2': 'H-DUP', '1/216': 'H-Y', '125/216': 'H-COMP', '25/72': 'H-OEX' },
       solucion: [e1('Lo contrario es «ningún 6»: cada dado tiene 5 de 6.', ['5/6 · 5/6 · 5/6 = 125/216']), e1('Se quita de 1.', ['1 − 125/216 = ', R('91/216')])],
       explica: '1/2 suma 1/6 tres veces y cuenta de más los casos con dos o tres 6; 1/216 pide los tres 6; 125/216 es la de ningún 6, y 25/72 cuenta exactamente un 6.', respuesta: [R('91/216')] }),
-    ejemplo({ nivel: 3, titulo: 'Dos penales', enunciado: 'Un arquero ataja cada penal con probabilidad 0,3, y un penal no influye en otro. Le patean dos. ¿Cuál es la probabilidad de que ataje exactamente uno?', datos: [D_IND],
-      alternativas: ['0,42', '0,21', '0,09', '0,51', '0,6'], correcta: '0,42', errores: { '0,21': 'H-UNICA', '0,09': 'H-Y', '0,51': 'H-OEX', '0,6': 'H-DUP' },
+    ejemplo({ nivel: 3, titulo: 'Dos penales', enunciado: 'Un arquero ataja cada penal con probabilidad 0,3, y un penal no influye en otro. Le patean dos. ¿Cuál es la probabilidad de que ataje exactamente uno?', datos: [D_IND], figura: fig({ escena: 'arbol', ramas: [{ t: 'ataja', p: '0,3', c: 'o', hijos: [{ t: 'ataja', p: '0,3', c: 'o' }, { t: 'no ataja', p: '0,7' }] }, { t: 'no ataja', p: '0,7', hijos: [{ t: 'ataja', p: '0,3', c: 'o' }, { t: 'no ataja', p: '0,7' }] }] }),
+      alternativas: ['0,42', '0,21', '0,58', '0,51', '0,6'], correcta: '0,42', errores: { '0,21': 'H-UNICA', '0,58': 'H-COMP', '0,51': 'H-OEX', '0,6': 'H-DUP' },
       solucion: [e1('Ataja el primero y no el segundo, o al revés: dos caminos.', ['0,3 · 0,7 = 0,21']), e1('Los caminos son excluyentes: se suman.', ['0,21 + 0,21 = ', R('0,42')])],
-      explica: '0,21 cuenta un solo orden; 0,09 es la de atajar los dos; 0,51 es la de atajar al menos uno, y 0,6 suma 0,3 + 0,3.', respuesta: [R('0,42')] }),
+      explica: '0,21 cuenta un solo orden; 0,58 es la de no atajar exactamente uno, 1 − 0,42; 0,51 es la de atajar al menos uno, y 0,6 suma 0,3 + 0,3.', respuesta: [R('0,42')] }),
     ejemplo({ nivel: 3, titulo: 'Los dos premios', enunciado: 'En una rifa de 10 boletos hay 2 premios. Compras 2 boletos. ¿Cuál es la probabilidad de ganar los dos premios?', datos: [D_PROD],
       alternativas: ['1/25', '1/5', '1/9', '2/45', '1/45'], correcta: '1/45', errores: { '1/25': 'H-REPON', '1/5': 'H-PRIM', '1/9': 'H-SEG', '2/45': 'H-ORD' },
       solucion: [e1('Tu primer boleto tiene premio con 2 de 10.'), e1('Después queda 1 premio entre 9 boletos; se multiplica.', ['2/10 · 1/9 = 2/90 = ', R('1/45')])],
@@ -803,7 +808,7 @@
       const subj = t => t.replace(/ sale /, ' salga ');
       const texto = lista === 'ahora' ? `Se lanzan dos dados, uno blanco y uno negro. ¿Cuál es la probabilidad de que ${subj(ta)} y ${subj(tb)}?` : `Se lanzan una moneda y un dado negro. ¿Cuál es la probabilidad de que ${subj(ta)} y ${subj(tb)}?`;
       const k = a * b, n = da * 6;
-      return { pregunta: texto, datos: [D_IND], k, n,
+      return { pregunta: texto, datos: [D_IND, `A: ${ta}. B: ${tb}.`], k, n,
         cuenta: [`${ta.replace(/^el blanco|^la moneda/, m => m === 'el blanco' ? 'El blanco' : 'La moneda')}: `, O(`${a}/${da}`), `. ${tb.replace(/^el negro/, 'El negro')}: `, I(`${b}/6`), '. Un dado no influye en el otro.'], prod: [O(`${a}/${da}`), ' · ', I(`${b}/6`)],
         errores: [
           { id: 'suma', error: 'E-EXC', texto: fr(a * 6 + b * da, n), siFuera: v => `Sumaste ${a}/${da} + ${b}/6, y eso da ${v}. Sumar sirve para «o» con eventos excluyentes; aquí se piden las dos cosas.` },
@@ -812,11 +817,11 @@
           { id: 'otro', error: 'H-SEG', texto: fr(b, 6), siFuera: v => `${v} es solo la del dado negro. Falta multiplicar por la del primero.` },
         ] };
     }
-    const [cosa, ca, cb, sa] = r.de(BOLSA4[lista]), n = r.ent(3, 7), b = r.ent(2, 6), T = n + b, art = fem(cosa) ? 'las' : 'los', dos = fem(cosa) ? 'dos' : 'dos';
+    const [cosa, ca, cb, sa, sb] = r.de(BOLSA4[lista]), n = r.ent(3, 7), b = r.ent(2, 6), T = n + b, art = fem(cosa) ? 'las' : 'los', dos = fem(cosa) ? 'dos' : 'dos';
     if (t === 0) {
       const [k, d] = dosN(n, b, true);
-      return { pregunta: `Una bolsa tiene ${n} ${cosa} ${ca} y ${b} ${cb}. Se sacan dos, uno tras otro, sin devolver. ¿Cuál es la probabilidad de que ${art} ${dos} sean ${ca}?`.replace(/sacan dos, uno tras otro/, fem(cosa) ? 'sacan dos, una tras otra' : 'sacan dos, uno tras otro'), datos: [D_PROD], dibujo: fig(arbolNN(n, b, true)), k, n: d,
-        cuenta: ['Primera: ', O(`${n}/${T}`), '. Sin devolver quedan ', I(`${n - 1} de ${T - 1}`), '.'], prod: [O(`${n}/${T}`), ' · ', I(`${n - 1}/${T - 1}`), ` = ${k}/${d}`],
+      return { pregunta: `Una bolsa tiene ${n} ${cosa} ${ca} y ${b} ${cb}. Se sacan dos, uno tras otro, sin devolver. ¿Cuál es la probabilidad de que ${art} ${dos} sean ${ca}?`.replace(/sacan dos, uno tras otro/, fem(cosa) ? 'sacan dos, una tras otra' : 'sacan dos, uno tras otro'), datos: [D_PROD, `A: ${fem(cosa) ? 'la primera' : 'el primero'} sale ${sa}. B: ${fem(cosa) ? 'la segunda' : 'el segundo'} sale ${sa}.`], dibujo: fig(arbolNN(n, b, true, '', [sa, sb], lista === 'ahora')), k, n: d,
+        cuenta: ['Primera: ', O(`${n}/${T}`), '. Sin devolver quedan ', O(`${n - 1} de ${T - 1}`), '.'], prod: [O(`${n}/${T}`), ' · ', O(`${n - 1}/${T - 1}`), ` = ${k}/${d}`],
         errores: [
           { id: 'repon', error: 'H-REPON', texto: fr(n * n, T * T), siFuera: v => `Multiplicaste, pero con ${n}/${T} · ${n}/${T} = ${v}, como si devolvieras. Sin devolver, la segunda vez quedan ${n - 1} de ${T - 1}.` },
           { id: 'prim', error: 'H-PRIM', texto: fr(n, T), siFuera: v => `${v} es la de la primera extracción. Falta que la segunda también salga ${sa}.` },
@@ -861,14 +866,14 @@
       pieza: PZ, consigna: 'Ganas si salen dos naranjas seguidas. Cambia las fichas y elige si la primera vuelve a la bolsa.',
       mision: { texto: 'Sin devolver, logra que dos naranjas tengan probabilidad 1/3.', logrado: v => v.modo === 'sin devolver' && dosN(v.n, v.b, true)[0] * 3 === dosN(v.n, v.b, true)[1], bien: 'Listo: con 6 naranjas y 4 blancas, 6/10 · 5/9 da 1/3.', pista: 'Prueba con muchas naranjas: la segunda rama baja un poco.' },
       voz: 'Sin devolver, la bolsa cambia.',
-      leyenda: [{ s: O('1.ª rama'), t: 'la primera ficha' }, { s: I('2.ª rama'), t: 'la segunda, con lo que queda' }, { s: H('afuera'), t: 'la ficha que ya salió' }, { s: R('P'), t: 'las dos naranjas' }],
+      leyenda: [{ s: O('naranja'), t: 'la ficha naranja, en las dos ramas' }, { s: 'afuera', t: 'la ficha que ya salió y no vuelve' }, { s: R('P'), t: 'las dos naranjas' }],
       controles: [
         { id: 'modo', etiqueta: 'La primera', opciones: [{ valor: 'sin devolver', texto: 'sin devolver' }, { valor: 'devolviendo', texto: 'devolviendo' }] },
         { id: 'n', etiqueta: 'Naranjas', color: 'c-o', min: 2, max: 6, paso: 1, inicio: 3, decimales: 0 },
         { id: 'b', etiqueta: 'Blancas', min: 3, max: 6, paso: 1, inicio: 3, decimales: 0 },
       ],
       dibujo: v => { const sin = v.modo === 'sin devolver'; return { datos: { escenas: [bolsaSaca(v.n, v.b, sin), arbolNN(v.n, v.b, sin)] }, estado: {} }; },
-      lectura: v => { const sin = v.modo === 'sin devolver', T = v.n + v.b, [k, d] = dosN(v.n, v.b, sin); return [O(`${v.n}/${T}`), ' · ', I(sin ? `${v.n - 1}/${T - 1}` : `${v.n}/${T}`), ' = ', R(`P = ${fr(k, d)}`)]; },
+      lectura: v => { const sin = v.modo === 'sin devolver', T = v.n + v.b, [k, d] = dosN(v.n, v.b, sin); return [O(`${v.n}/${T}`), ' · ', O(sin ? `${v.n - 1}/${T - 1}` : `${v.n}/${T}`), ' = ', R(`P = ${fr(k, d)}`)]; },
       minimo: 3,
     },
     predice: {
@@ -891,15 +896,15 @@
       datos: { escenas: [bolsaSaca(4, 2, false), bolsaSaca(4, 2, true), arbolNN(4, 2, true, '12/30')].map((e, k) => Object.assign(e, k === 0 ? { hasta: 1 } : k === 1 ? { desde: 2, zona: 0 } : { desde: 2, zona: 1 })) },
       pasos: [
         { estado: { corte: 1 }, texto: 'La primera ficha sale naranja con 4 casos de 6.', ecuacion: [O('4/6')] },
-        { estado: { corte: 2 }, texto: 'Esa ficha queda afuera. Para la segunda hay 5 fichas y 3 naranjas: la rama dice 3/5.', ecuacion: [O('4/6'), ' · ', I('3/5')] },
-        { estado: { corte: 3 }, texto: 'Las dos cosas tienen que pasar, una tras otra: se multiplica a lo largo de la rama.', ecuacion: [O('4/6'), ' · ', I('3/5'), ' = 12/30 = ', R('2/5')] },
+        { estado: { corte: 2 }, texto: 'Esa ficha queda afuera. Para la segunda hay 5 fichas y 3 naranjas: la rama dice 3/5.', ecuacion: [O('4/6'), ' · ', O('3/5')] },
+        { estado: { corte: 3 }, texto: 'Las dos cosas tienen que pasar, una tras otra: se multiplica a lo largo de la rama.', ecuacion: [O('4/6'), ' · ', O('3/5'), ' = 12/30 = ', R('2/5')] },
       ],
     },
     regla: {
-      texto: 'Si dos cosas pasan una tras otra, la probabilidad de las dos es la de la primera por la de la segunda, calculada con lo que quedó después de la primera. Si lo que salió se devuelve, la segunda no cambia: son eventos independientes: P(A y B) = P(A) · P(B). Ojo: dos excluyentes nunca pasan juntos.',
+      texto: 'Si dos cosas pasan una tras otra, la probabilidad de las dos es la de la primera por la de la segunda, calculada con lo que quedó después de la primera. Si lo que salió se devuelve, la segunda no cambia: son eventos independientes: P(A y B) = P(A) · P(B).',
       ecuacion: [...Pr(A, ' y ', B), ' = ', ...Pr(A), ' · ', ...Pr(B, ' | ', A)],
       condicion: 'la segunda probabilidad se calcula con lo que queda después de la primera.',
-      voz: 'Uno y luego otro: por, con lo que queda.', dibujo: fig(arbolNN(3, 3, true, '6/30')),
+      voz: 'Uno y luego otro: por, con lo que queda.', dibujo: fig(arbolNN(3, 3, true, '1/5')),
     },
     // Scientific American, «Bring Science Home: Probability and the birthday paradox», página abierta con el buscador el 23
     // dic 2026: con 23 personas hay más o menos 50 % de que dos cumplan el mismo día. La cuenta exacta, sin bisiestos, da
@@ -957,11 +962,11 @@
     [fr(24, 38), '12/19'], [fr(4, 2 + 4), '2/3'], [Math.round((0.5 * 0.02 + 0.3 * 0.04 + 0.2 * 0.05) * 1000) / 1000, 0.032], [fr(12, 32), '3/8'], [fr(9, 9 + 99), '1/12'],
     [fr(18, 14 + 18), '9/16'], [fr(12, 12 + 6), '2/3'], [Math.round((0.7 * 0.05 + 0.3 * 0.1) * 1000) / 1000, 0.065], [fr(90, 90 + 90), '1/2'], [fr(1 * 1, 1 * 1 + 2 * 3), '1/7']]);
   const EJ5 = [
-    ejemplo({ nivel: 1, titulo: 'Dos cajas', enunciado: 'La caja 1 tiene 3 bolillas blancas y 1 negra; la caja 2, 1 blanca y 1 negra. Se lanza una moneda para elegir la caja y se saca una bolilla. ¿Cuál es la probabilidad de que sea blanca?', datos: [D_TOT.replace(/F/g, 'F')],
+    ejemplo({ nivel: 1, titulo: 'Dos cajas', enunciado: 'La caja 1 tiene 3 bolillas blancas y 1 negra; la caja 2, 1 blanca y 1 negra. Se lanza una moneda para elegir la caja y se saca una bolilla. ¿Cuál es la probabilidad de que sea blanca?', datos: [D_TOT.replace(/A/g, 'C1').replace(/B/g, 'C2').replace(/F/g, 'N'), 'C1, C2: la caja 1 y la caja 2. N: sale blanca.'],
       solucion: [e1('Por la caja 1: 1/2 · 3/4 = 3/8. Por la caja 2: 1/2 · 1/2 = 1/4.'), e1('Los dos caminos se suman.', ['3/8 + 2/8 = ', R('5/8')])], respuesta: [R('5/8')] }),
     ejemplo({ nivel: 1, titulo: 'Fallados contados', enunciado: 'La máquina A hizo 120 polos y 6 salieron fallados; la B hizo 80 y 8 salieron fallados. Se toma un polo fallado. ¿Cuál es la probabilidad de que sea de A?', datos: [D_COND],
       solucion: [e1('Lo que se sabe: está fallado. Hay 6 + 8 = 14 fallados y 6 son de A.', ['6/14 = ', R('3/7')])], respuesta: [R('3/7')] }),
-    ejemplo({ nivel: 1, titulo: 'Buses tarde', enunciado: 'El 60 % de los buses de una ruta es de la empresa X, que llega tarde el 10 % de las veces; el resto es de Y, que llega tarde el 5 %. ¿Qué probabilidad hay de que un bus llegue tarde?', datos: [D_TOT],
+    ejemplo({ nivel: 1, titulo: 'Buses tarde', enunciado: 'El 60 % de los buses de una ruta es de la empresa X, que llega tarde el 10 % de las veces; el resto es de Y, que llega tarde el 5 %. ¿Qué probabilidad hay de que un bus llegue tarde?', datos: [D_TOT.replace(/A/g, 'X').replace(/B/g, 'Y').replace(/F/g, 'T'), 'X, Y: las dos empresas. T: el bus llega tarde.'],
       solucion: [e1('X aporta 0,6 · 0,1 = 0,06 y Y aporta 0,4 · 0,05 = 0,02.'), e1('Cada empresa aporta su parte de buses tarde; se suman.', ['0,06 + 0,02 = ', R('0,08')])], respuesta: [R('0,08')] }),
     ejemplo({ nivel: 1, titulo: 'Entre los fallados', enunciado: 'Una caja tiene 50 cuadernos fallados: 20 de la máquina A y 30 de la B. Se saca uno. ¿Cuál es la probabilidad de que sea de A?', datos: [D_LAP],
       solucion: [e1('Aquí ya se cuenta solo entre los fallados.', ['20/50 = ', R('2/5')])], respuesta: [R('2/5')] }),
@@ -971,29 +976,29 @@
       solucion: [e1('Hay tráfico con 0,38; de eso, 0,24 viene con lluvia.', ['0,24 ÷ 0,38 = 24/38 = ', R('12/19')])], respuesta: [R('12/19')] }),
     ejemplo({ nivel: 2, titulo: 'Salió roja', enunciado: 'La urna 1 tiene 2 bolillas rojas y 3 azules; la urna 2, 4 rojas y 1 azul. Se elige una urna con una moneda y sale roja. ¿Cuál es la probabilidad de que venga de la urna 2?', datos: [D_TOT.replace(/F/g, 'R'), D_BAYES.replace(/F/g, 'R')],
       solucion: [e1('Roja por la urna 1: 1/2 · 2/5 = 2/10. Por la urna 2: 1/2 · 4/5 = 4/10.'), e1('De las rojas, la parte de la urna 2:', ['4/10 ÷ 6/10 = ', R('2/3')])], respuesta: [R('2/3')] }),
-    ejemplo({ nivel: 2, titulo: 'Tres máquinas', enunciado: 'A hace el 50 % de las piezas y falla el 2 %; B hace el 30 % y falla el 4 %; C hace el 20 % y falla el 5 %. ¿Cuál es la probabilidad de que una pieza salga fallada?', datos: ['P(F) se suma por cada máquina: su parte por su falla.'],
+    ejemplo({ nivel: 2, titulo: 'Tres máquinas', enunciado: 'A hace el 50 % de las piezas y falla el 2 %; B hace el 30 % y falla el 4 %; C hace el 20 % y falla el 5 %. ¿Cuál es la probabilidad de que una pieza salga fallada?', datos: ['P(F) se suma por cada máquina: su parte por su falla.', 'F: la pieza sale fallada.'],
       solucion: [e1('Cada máquina aporta su parte.', ['0,5 · 0,02 + 0,3 · 0,04 + 0,2 · 0,05 = 0,01 + 0,012 + 0,01 = ', R('0,032')])], respuesta: [R('0,032')] }),
-    ejemplo({ nivel: 2, titulo: 'Tres máquinas, al revés', enunciado: 'Con las tres máquinas de antes, una pieza salió fallada. ¿Cuál es la probabilidad de que la haya hecho B?', datos: ['P(F) = 0,032; lo que aporta B es 0,3 · 0,04 = 0,012.', D_BAYES],
-      solucion: [e1('De todos los fallados, la parte de B:', ['0,012 ÷ 0,032 = 12/32 = ', R('3/8')])], respuesta: [R('3/8')] }),
+    ejemplo({ nivel: 2, titulo: 'Tres máquinas, al revés', enunciado: 'Con las tres máquinas de antes, una pieza salió fallada. ¿Cuál es la probabilidad de que la haya hecho B?', datos: ['Del ejemplo anterior: P(F) = 0,032.', D_BAYES, 'F: la pieza sale fallada.'],
+      solucion: [e1('B aporta 0,3 · 0,04 = 0,012 de los fallados.'), e1('De todos los fallados, la parte de B:', ['0,012 ÷ 0,032 = 12/32 = ', R('3/8')])], respuesta: [R('3/8')] }),
     ejemplo({ nivel: 2, titulo: 'Una prueba médica', enunciado: 'De 1000 personas, 10 tienen una enfermedad. Una prueba da positivo en 9 de esos 10 y también en 99 de las 990 sanas. Alguien dio positivo. ¿Cuál es la probabilidad de que esté enfermo?', datos: [D_COND],
       solucion: [e1('Dieron positivo 9 + 99 = 108 personas: ese es el total.'), e1('De ellas, 9 están enfermas.', ['9/108 = ', R('1/12')]), e1('Los sanos son tantos que sus positivos equivocados pesan más.')], respuesta: [R('1/12')] }),
     // Nivel 3. Letras de la correcta: D, A, D, C, E.
-    ejemplo({ nivel: 3, titulo: 'El turno de la tarde', enunciado: 'El turno mañana hace el 70 % de las piezas y falla el 2 %. El turno tarde hace el 30 % y falla el 6 %. Una pieza salió fallada. ¿Cuál es la probabilidad de que sea del turno tarde?', datos: [D_TOT, D_BAYES],
+    ejemplo({ nivel: 3, titulo: 'El turno de la tarde', enunciado: 'El turno mañana hace el 70 % de las piezas y falla el 2 %. El turno tarde hace el 30 % y falla el 6 %. Una pieza salió fallada. ¿Cuál es la probabilidad de que sea del turno tarde?', datos: [D_TOT.replace(/A/g, 'M').replace(/B/g, 'T'), D_BAYES.replace(/B/g, 'T'), 'M: turno mañana. T: turno tarde. F: la pieza sale fallada.'],
       alternativas: ['3/10', '3/50', '1/2', '9/16', '7/16'], correcta: '9/16', errores: { '3/10': 'E-BASE', '3/50': 'E-INV', '1/2': 'E-EQUI', '7/16': 'H-COMP' },
       solucion: [e1('Fallados por la mañana: 0,7 · 0,02 = 0,014. Por la tarde: 0,3 · 0,06 = 0,018.'), e1('De los fallados, la parte de la tarde:', ['0,018 ÷ 0,032 = 18/32 = ', R('9/16')])],
       explica: '3/10 es lo que hace la tarde, sin saber que falló; 3/50 es P(F | tarde); 1/2 supone que cada turno da la mitad de los fallados, y 7/16 es la parte de la mañana.', respuesta: [R('9/16')] }),
-    ejemplo({ nivel: 3, titulo: 'De qué academia', enunciado: 'El 40 % de los postulantes viene de la academia A, y de ellos ingresa el 30 %. El 60 % viene de la B, y de ellos ingresa el 10 %. Un postulante ingresó. ¿Cuál es la probabilidad de que venga de A?', datos: [D_TOT.replace(/F/g, 'I'), D_BAYES.replace(/B/g, 'A').replace(/F/g, 'I')],
+    ejemplo({ nivel: 3, titulo: 'De qué academia', enunciado: 'El 40 % de los postulantes viene de la academia A, y de ellos ingresa el 30 %. El 60 % viene de la B, y de ellos ingresa el 10 %. Un postulante ingresó. ¿Cuál es la probabilidad de que venga de A?', datos: [D_TOT.replace(/F/g, 'I'), D_BAYES.replace(/B/g, 'A').replace(/F/g, 'I'), 'A, B: las dos academias. I: el postulante ingresa.'],
       alternativas: ['2/3', '2/5', '3/10', '1/2', '1/3'], correcta: '2/3', errores: { '2/5': 'E-BASE', '3/10': 'E-INV', '1/2': 'E-EQUI', '1/3': 'H-COMP' },
       solucion: [e1('Ingresan de A: 0,4 · 0,3 = 0,12. De B: 0,6 · 0,1 = 0,06.'), e1('De los que ingresaron, la parte de A:', ['0,12 ÷ 0,18 = ', R('2/3')])],
       explica: '2/5 es la parte de A entre todos los postulantes; 3/10 es la de ingresar viniendo de A; 1/2 reparte mitad y mitad, y 1/3 es la parte de B.', respuesta: [R('2/3')] }),
-    ejemplo({ nivel: 3, titulo: 'Todos los fallados', enunciado: 'A hace el 70 % de los cuadernos y falla el 5 %; B hace el 30 % y falla el 10 %. ¿Cuál es la probabilidad de que un cuaderno salga fallado?', datos: [D_TOT],
+    ejemplo({ nivel: 3, titulo: 'Todos los fallados', enunciado: 'A hace el 70 % de los cuadernos y falla el 5 %; B hace el 30 % y falla el 10 %. ¿Cuál es la probabilidad de que un cuaderno salga fallado?', datos: [D_TOT, 'A, B: las dos máquinas. F: el cuaderno sale fallado.'],
       alternativas: ['0,075', '0,15', '0,035', '0,065', '0,05'], correcta: '0,065', errores: { '0,075': 'H-PROM', '0,15': 'H-DUP', '0,035': 'H-PARC', '0,05': 'H-PARC' },
       solucion: [e1('A aporta 0,7 · 0,05 = 0,035 y B aporta 0,3 · 0,1 = 0,03.'), e1('Los aportes se suman.', ['0,035 + 0,03 = ', R('0,065')])],
       explica: '0,075 promedia 5 % y 10 % sin pesar cuánto hace cada máquina; 0,15 suma los dos porcentajes; 0,035 cuenta solo los de A, y 0,05 usa la falla de A para todo.', respuesta: [R('0,065')] }),
     ejemplo({ nivel: 3, titulo: 'Un positivo', enunciado: 'De 1000 personas, 100 tienen una infección. Una prueba da positivo en el 90 % de los infectados y en el 10 % de los sanos. Alguien dio positivo. ¿Cuál es la probabilidad de que esté infectado?', datos: [D_COND],
-      alternativas: ['9/10', '1/10', '1/2', '9/100', '1/5'], correcta: '1/2', errores: { '9/10': 'E-INV', '1/10': 'E-BASE', '9/100': 'E-CON', '1/5': 'H-TOT' },
+      alternativas: ['9/10', '1/10', '1/2', '9/100', '9/50'], correcta: '1/2', errores: { '9/10': 'E-INV', '1/10': 'E-BASE', '9/100': 'E-CON', '9/50': 'H-TOT' },
       solucion: [e1('Positivos infectados: 90 de 100. Positivos sanos: 10 % de 900 = 90.'), e1('De los 180 positivos, 90 están infectados.', ['90/180 = ', R('1/2')])],
-      explica: '9/10 es la de dar positivo estando infectado; 1/10 es la de estar infectado sin saber nada; 9/100 divide 90 entre las 1000 personas, y 1/5 es la de dar positivo.', respuesta: [R('1/2')] }),
+      explica: '9/10 es la de dar positivo estando infectado; 1/10 es la de estar infectado sin saber nada; 9/100 divide 90 entre las 1000 personas, y 9/50 es la de dar positivo: 180 de 1000.', respuesta: [R('1/2')] }),
     ejemplo({ nivel: 3, titulo: 'Salió azul', enunciado: 'Se lanza un dado: con 1 o 2 se usa la urna 1 (3 rojas y 1 azul); si no, la urna 2 (1 roja y 3 azules). Salió azul. ¿Qué probabilidad hay de que venga de la urna 1?', datos: [D_TOT.replace(/F/g, 'Z'), D_BAYES.replace(/F/g, 'Z'), 'Z: sale azul.'],
       alternativas: ['1/3', '1/4', '1/2', '6/7', '1/7'], correcta: '1/7', errores: { '1/3': 'E-BASE', '1/4': 'E-INV', '1/2': 'E-EQUI', '6/7': 'H-COMP' },
       solucion: [e1('Azul por la urna 1: 1/3 · 1/4 = 1/12. Por la urna 2: 2/3 · 3/4 = 6/12.'), e1('De las azules, la parte de la urna 1:', ['1/12 ÷ 7/12 = ', R('1/7')])],
@@ -1020,7 +1025,7 @@
     const el = que === 'máquina' || que === 'planta' ? 'la' : 'el', El = el === 'la' ? 'La' : 'El', del = el === 'la' ? 'de la' : 'del';
     const enun = `${El} ${que} ${a} da el ${pa} % de ${art} ${cosas}, y el ${da} % de lo suyo sale ${mal}; ${el} ${b} da el resto, y el ${db} % sale ${mal}.`;
     if (t === 0) {
-      return { pregunta: `${enun} ¿Qué probabilidad hay de que uno salga ${mal}?`.replace(/de que uno salga/, cosas === 'piezas' || cosas === 'botellas' ? 'de que una salga' : 'de que uno salga'), datos: [D_TOT], pct: true, v: (fa + fb) / 100, texto: pct((fa + fb) / 100),
+      return { pregunta: `${enun} ¿Qué probabilidad hay de que uno salga ${mal}?`.replace(/de que uno salga/, cosas === 'piezas' || cosas === 'botellas' ? 'de que una salga' : 'de que uno salga'), datos: [D_TOT, `A: ${el} ${que} ${a}. B: ${el} ${que} ${b}. F: sale ${mal}.`], pct: true, v: (fa + fb) / 100, texto: pct((fa + fb) / 100),
         cuenta: [`Aporta ${a}: `, O(`${pa} % · ${da} %`), `. Aporta ${b}: `, I(`${100 - pa} % · ${db} %`), '.'], suma: [`${f(pa / 100)} · ${f(da / 100)} + ${f(1 - pa / 100)} · ${f(db / 100)} = ${f((fa + fb) / 10000, 4)}`],
         errores: [
           { id: 'prom', error: 'H-PROM', texto: pct((da + db) / 2), siFuera: v => `Promediaste ${da} % y ${db} %, y eso da ${v}. Pero los dos no dan la misma cantidad: cada porcentaje pesa según lo que da cada uno.` },
@@ -1031,7 +1036,7 @@
           { id: 'todoa', error: 'H-PARC', texto: pct(da), siFuera: v => `Usaste el ${da} % de ${a} para todo. Pero ${a} da solo el ${pa} %; lo de ${b} sale ${mal} con otro porcentaje.` },
         ] };
     }
-    return { pregunta: `${enun} Uno salió ${mal}. ¿Qué probabilidad hay de que venga ${del} ${que} ${b}?`.replace(/Uno salió/, cosas === 'piezas' || cosas === 'botellas' ? 'Una salió' : 'Uno salió'), datos: [D_TOT, D_BAYES], dibujo: lista === 'ahora' && que === 'máquina' && fa % 100 === 0 && fb % 100 === 0 ? fig(fabF(pa, da, db, { marcas: false })) : undefined, k: fb, n: fa + fb,
+    return { pregunta: `${enun} Uno salió ${mal}. ¿Qué probabilidad hay de que venga ${del} ${que} ${b}?`.replace(/Uno salió/, cosas === 'piezas' || cosas === 'botellas' ? 'Una salió' : 'Uno salió'), datos: [D_TOT, D_BAYES, `A: ${el} ${que} ${a}. B: ${el} ${que} ${b}. F: sale ${mal}.`], dibujo: lista === 'ahora' && que === 'máquina' && fa % 100 === 0 && fb % 100 === 0 ? fig(fabF(pa, da, db, { marcas: false })) : undefined, k: fb, n: fa + fb,
       cuenta: [`De cada 10 000: ${a} aporta `, O(fa), ` ${mal}s y ${b}, `, I(fb), '.'], suma: [`${fb} ÷ (${fa} + ${fb})`],
       errores: [
         { id: 'base', error: 'E-BASE', texto: fr(100 - pa, 100), siFuera: v => `${v} es lo que da ${b} de todo. Pero ya sabes que salió ${mal}, y eso cambia el total.` },
@@ -1121,17 +1126,18 @@
     resuelve: {
       pieza: PZ,
       generar(s) {
-        const r = azar(s + 900), t = s % 3; let c; do c = caso5(r, t, 'resuelve'); while (!c);
+        const r = azar(s + 900), t = (s + 1) % 3; let c; do c = caso5(r, t, 'resuelve'); while (!c);
         return { enunciado: c.pregunta, datos: c.datos, dibujo: c.dibujo,
           pasos: pasos(t === 0 ? 'Piden la probabilidad total de que salga mal, venga de donde venga.' : 'Piden la pregunta al revés: ya salió el resultado, ¿de dónde viene?', c.cuenta, t === 0 ? 'Cada origen aporta su parte por su porcentaje, y los aportes se suman.' : 'Lo que se sabe es el total; dentro de él se ve qué parte aporta el origen pedido.',
             e1('Se hace la cuenta.', solucion5(c).ecuacion), t === 0 ? `${texto5(c)} queda entre los dos porcentajes, más cerca del de quien da más.` : `${texto5(c)} no es la parte que da ese origen de todo: pesa también cuánto falla.`), respuesta: [R(texto5(c))] };
       },
     },
-    // Tipos (semilla % 3): 0 probabilidad total con porcentajes · 1 Bayes con dos orígenes · 2 dos urnas elegidas con moneda.
+    // Tipos ((semilla + 1) % 3): 0 probabilidad total con porcentajes · 1 Bayes con dos orígenes · 2 dos urnas elegidas con
+    // moneda. Dos de cada tres casos son Bayes al revés, y la semilla 0, lo primero que se ve, también (lector en frío).
     ahoraTu: {
       pieza: PZ, voz: '¿Cuánto aporta cada origen?',
       generar(s) {
-        const r = azar(s), t = s % 3;
+        const r = azar(s), t = (s + 1) % 3;
         const { c, ops } = conOpciones(() => caso5(r, t, 'ahora'), c => opciones(texto5(c), c.errores, objetivo(s)));
         return { pregunta: c.pregunta, datos: c.datos, dibujo: c.dibujo, opciones: ops, solucion: solucion5(c) };
       },
@@ -1188,22 +1194,22 @@
     ejemplo({ nivel: 2, titulo: 'Marcar al azar', enunciado: 'Una pregunta tiene 5 alternativas. Si aciertas ganas 4 puntos y si fallas pierdes 1. Si marcas al azar, ¿cuántos puntos ganas en promedio?', datos: [D_ESP, 'Al azar, cada alternativa tiene 1/5.'],
       solucion: [e1('Aciertas con 1/5 y fallas con 4/5.', ['4 · 1/5 + (−1) · 4/5 = 4/5 − 4/5 = ', R(0)]), e1('Así puesto, adivinar no ayuda ni perjudica a la larga.')], respuesta: [R('0 puntos')] }),
     // Nivel 3. Letras de la correcta: A, B, C, D, E.
-    ejemplo({ nivel: 3, titulo: 'La ruleta de colores', enunciado: 'Una ruleta paga 2 soles en rojo, que ocupa 1/2; 3 soles en azul, que ocupa 1/3, y 12 soles en verde, que ocupa 1/6. ¿Cuánto paga en promedio por jugada?', datos: [D_ESP], noProb: true,
+    ejemplo({ nivel: 3, titulo: 'La ruleta de colores', enunciado: 'Una ruleta paga 2 soles en rojo, que ocupa 1/2; 3 soles en azul, que ocupa 1/3, y 12 soles en verde, que ocupa 1/6. ¿Cuánto paga en promedio por jugada?', datos: [D_ESP], noProb: true, figura: fig({ escena: 'ruleta', sectores: [{ p: 1 / 2, t: 'S/ 2', q: 'rojo, 1/2', c: 'o' }, { p: 1 / 3, t: 'S/ 3', q: 'azul, 1/3', c: 'o' }, { p: 1 / 6, t: 'S/ 12', q: 'verde, 1/6', c: 'o' }] }),
       alternativas: ['4', '17/3', '17', '2', '12'], correcta: '4', errores: { '17/3': 'H-PROM', 17: 'H-SUMA', 2: 'H-MODA', 12: 'H-MAX' },
       solucion: [e1('Cada pago por su probabilidad: 2 · 1/2 = 1, 3 · 1/3 = 1 y 12 · 1/6 = 2.'), e1('Se suman los aportes.', ['1 + 1 + 2 = ', R(4)])],
       explica: '17/3 promedia 2, 3 y 12 sin pesar; 17 los suma; 2 es el pago más probable, y 12 es el pago más alto.', respuesta: [R('4 soles')] }),
     ejemplo({ nivel: 3, titulo: 'Cinco o seis', enunciado: 'Pagas 4 soles por lanzar un dado. Si sale 5 o 6 recibes 15 soles; si no, nada. ¿Cuánto ganas en promedio por juego?', datos: [D_DADO, D_ESP], noProb: true,
-      alternativas: ['5', '1', '11', '−1', '0'], correcta: '1', errores: { 5: 'H-SIN', 11: 'H-PREMIO', '−1': 'H-SIGNO', 0: 'E-EQUI' },
+      alternativas: ['5', '1', '11', '−1', '11/3'], correcta: '1', errores: { 5: 'H-SIN', 11: 'H-PREMIO', '−1': 'H-SIGNO', '11/3': 'H-PARC' },
       solucion: [e1('Recibes 15 con probabilidad 2/6 = 1/3.', ['15 · 1/3 = 5']), e1('Se descuenta lo que pagas.', ['5 − 4 = ', R(1)])],
-      explica: '5 olvida descontar los 4 soles; 11 es lo que ganas solo cuando sale 5 o 6; −1 resta al revés, y 0 supone que ganar y perder se compensan.', respuesta: [R('1 sol')] }),
+      explica: '5 olvida descontar los 4 soles; 11 es lo que ganas solo cuando sale 5 o 6; −1 resta al revés, y 11/3 descuenta los 4 soles solo cuando ganas: (15 − 4) · 1/3.', respuesta: [R('1 sol')] }),
     ejemplo({ nivel: 3, titulo: 'Caras en tres monedas', enunciado: 'Se lanzan tres monedas y X es la cantidad de caras. ¿Cuánto vale E[X]?', datos: [D_ESP, 'Cada moneda cae cara o sello, igual de probables.'], noProb: true,
-      alternativas: ['1', '2', '3/2', '3', '1/2'], correcta: '3/2', errores: { 1: 'H-MODA', 2: 'H-MODA', 3: 'H-MAX', '1/2': 'H-TOT' },
+      alternativas: ['1', '3/8', '3/2', '3', '1/2'], correcta: '3/2', errores: { 1: 'H-MODA', '3/8': 'H-TOT', 3: 'H-MAX', '1/2': 'H-TOT' },
       solucion: [e1('X vale 0, 1, 2 o 3 con 1/8, 3/8, 3/8 y 1/8.'), e1('Cada valor por su probabilidad.', ['0 + 3/8 + 6/8 + 3/8 = 12/8 = ', R('3/2')])],
-      explica: '1 y 2 son los valores más probables, pero no el promedio; 3 es el valor más alto, y 1/2 es la probabilidad de cara de una sola moneda.', respuesta: [R('3/2')] }),
-    ejemplo({ nivel: 3, titulo: 'El valor que falta', enunciado: 'X vale 2 con probabilidad 1/2, 5 con 1/4 y x con 1/4. Si E[X] = 4, ¿cuánto vale x?', datos: [D_ESP], noProb: true,
+      explica: '1 es uno de los dos valores más probables, pero no el promedio; 3/8 es la probabilidad de sacar una sola cara, no un valor de X; 3 es el valor más alto, y 1/2 es la probabilidad de cara de una sola moneda.', respuesta: [R('3/2')] }),
+    ejemplo({ nivel: 3, titulo: 'El valor que falta', enunciado: 'X vale 2 con probabilidad 1/2, 5 con 1/4 y un número a con 1/4. Si E[X] = 4, ¿cuánto vale a?', datos: [D_ESP], noProb: true,
       alternativas: ['11', '1,75', '5', '7', '16'], correcta: '7', errores: { 11: 'H-PARC', '1,75': 'H-PESO', 5: 'H-PROM', 16: 'H-PARC' },
-      solucion: [e1('Los dos primeros aportan 2 · 1/2 + 5 · 1/4 = 1 + 1,25 = 2,25.'), e1('Falta 4 − 2,25 = 1,75, que es x · 1/4.', ['1,75 · 4 = ', R(7)])],
-      explica: '11 olvida lo que aporta el 2; 1,75 olvida dividir entre el peso 1/4; 5 promedia los tres valores sin pesar, y 16 hace x · 1/4 = 4 sin restar lo que aportan los otros.', respuesta: [R('7')] }),
+      solucion: [e1('Los dos primeros aportan 2 · 1/2 + 5 · 1/4 = 1 + 1,25 = 2,25.'), e1('Falta 4 − 2,25 = 1,75, que es a · 1/4.', ['1,75 · 4 = ', R(7)])],
+      explica: '11 olvida lo que aporta el 2; 1,75 olvida dividir entre el peso 1/4; 5 promedia los tres valores sin pesar, y 16 hace a · 1/4 = 4 sin restar lo que aportan los otros.', respuesta: [R('7')] }),
     ejemplo({ nivel: 3, titulo: 'Lo que gana la aseguradora', enunciado: 'Un seguro cuesta 50 soles al año. Si ocurre un accidente, que pasa con probabilidad 0,01, la aseguradora paga 2000 soles. ¿Cuánto gana en promedio la aseguradora por cliente al año?', datos: [D_ESP], noProb: true,
       alternativas: ['20', '50', '1950', '−20', '30'], correcta: '30', errores: { 20: 'H-PARC', 50: 'H-SIN', 1950: 'H-PREMIO', '−20': 'H-SIGNO' },
       solucion: [e1('En promedio paga 2000 · 0,01 = 20 soles por cliente.'), e1('Cobra 50.', ['50 − 20 = ', R(30)])],
@@ -1281,7 +1287,7 @@
       voz: '¿Tiene que ser una cara?',
       opciones: [
         { id: 'c', texto: '3,5', correcta: true },
-        { id: 'posible', texto: '3, porque tiene que ser una cara', error: 'H-POSIBLE', siFuera: 'Buscaste el centro de las caras, y vas bien. Pero la esperanza es un promedio a la larga: no tiene que ser una cara.' },
+        { id: 'posible', texto: '3', error: 'H-POSIBLE', siFuera: 'Buscaste el centro de las caras, y vas bien. Pero la esperanza es un promedio a la larga: no tiene que ser una cara.' },
         { id: 'max', texto: '6', error: 'H-MAX', siFuera: 'El 6 es la cara más alta, y sale una de cada seis veces. Pero las otras caras también salen y bajan el promedio.' },
         { id: 'suma', texto: '21', error: 'H-SUMA', siFuera: 'Sumaste bien las caras: 1 + 2 + … + 6 = 21. Falta pesar cada una por su probabilidad, 1/6.' },
       ],
@@ -1305,9 +1311,9 @@
       condicion: 'las probabilidades de todos los valores suman 1.',
       voz: 'Cada valor, por lo que pesa.', dibujo: fig(ruletaF(12)),
     },
-    // KRA (Autoridad Tributaria de Kenia), «European Roulette: Rules, Bets, Odds, and RTP Explained», página abierta con el
-    // buscador el 23 dic 2026: 37 casillas; un número solo tiene 1 de 37 y paga 35 a 1; ventaja de la casa ≈ 2,7 %.
-    // https://www.kra.go.ke/blog/european-roulette-rules-bets-odds-and-rtp-explained.html
+    // Wikipedia, «Roulette» (cotejado con el buscador el 23 dic 2026 por el auditor): rueda de un cero, 37 casillas; un
+    // número solo paga 35 a 1 y la esperanza es −1 · 36/37 + 35 · 1/37 = −0,0270. https://en.wikipedia.org/wiki/Roulette
+    // (La fuente anterior, una página de juegos colgada en el dominio de la autoridad tributaria de Kenia, no es confiable.)
     mundo: {
       hecho: 'La ruleta se queda, en promedio, con 1 de 37',
       parrafos: ['La ruleta europea de los casinos tiene 37 casillas igual de probables: del 1 al 36 y el cero. Si apuestas 1 sol a un número y sale, te pagan 35 soles y te devuelven tu sol; si no sale, lo pierdes.',
@@ -1317,7 +1323,7 @@
         { id: 'cero', texto: '0 soles', error: 'E-EQUI', siFuera: 'Pensaste que ganar y perder se compensan. Pero el pago de 35 no alcanza: para empatar tendrían que pagar 36.' },
         { id: 'perdidas', texto: '360 soles', error: 'H-PARC', siFuera: 'Contaste bien las unas 360 jugadas perdidas. Pero en unas 10 jugadas se gana, y cada una paga 35 soles.' }],
         porque: 'Cada jugada pierde en promedio 1/37 de sol, y 370 · 1/37 = 10.' },
-      fuente: 'KRA (Autoridad Tributaria de Kenia), «European Roulette: Rules, Bets, Odds, and RTP Explained»',
+      fuente: 'Wikipedia, «Roulette» (las reglas y la cuenta de la ruleta europea)',
     },
     ejemplos: EJ6,
     resuelve: {
@@ -1526,7 +1532,7 @@
   };
   const mesaDados = {
     id: 'tres-dados', titulo: 'Tres dados en una caja', pieza: 'ari-cubitos-3d',
-    consigna: 'Cada cubito es un resultado. Gira la caja con el dedo, cambia el evento y cuenta los verdes.',
+    consigna: 'Cada cubito es un resultado. Gira la caja con el dedo, cambia el evento y cuenta los cubitos que lo cumplen.',
     controles: [
       { id: 'dados', etiqueta: 'Dados', opciones: [{ valor: 2, texto: 'Dos' }, { valor: 3, texto: 'Tres' }] },
       { id: 'ev', etiqueta: 'Evento', opciones: Object.keys(EVENTOS).map(k => ({ valor: k, texto: EVENTOS[k].texto })) },
@@ -1612,7 +1618,7 @@
       },
       {
         id: 'fabrica-libre', titulo: 'La fábrica sin topes', pieza: 'arit-tiras',
-        consigna: 'Como en la idea 4, con más rango: prueba que una máquina no falle nunca, o que la chica falle mucho.',
+        consigna: 'Como en la idea 5, con más rango: prueba que una máquina no falle nunca, o que la chica falle mucho.',
         controles: [
           { id: 'pa', etiqueta: 'Hace A', color: 'c-o', min: 10, max: 90, paso: 10, inicio: 70, unidad: '', decimales: 0 },
           { id: 'da', etiqueta: 'Falla A', color: 'c-o', min: 0, max: 50, paso: 5, inicio: 10, unidad: '%', decimales: 0 },

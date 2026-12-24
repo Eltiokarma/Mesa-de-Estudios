@@ -17,6 +17,7 @@ const CASOS = {
   ruleta: [{ escena: 'ruleta', sectores: [{ p: 1 / 2, t: 'S/ 0', q: '1/2', c: 'o' }, { p: 1 / 3, t: 'S/ 2', q: '1/3', c: 'o' }, { p: 1 / 6, t: 'S/ 12', q: '1/6', c: 'o' }] }],
   caras: [{ escena: 'caras', caras: [1, 2, 3, 4, 5, 6], pie: Array(6).fill('1/6') }],
   nota: [{ escena: 'nota', t: 'dos bolsas, dos totales', c: 'f' }],
+  resumen: [{ escena: 'resumen', titulo: 'Salón de 40 alumnos', filas: [{ ic: 'A', t: 'ajedrez: 18 en total', c: 'o' }, { ic: 'B', t: 'danza: 15 en total', c: 'i' }, { ic: 'AB', t: 'los dos talleres: 6', c: 'h' }] }],
 };
 const cajas = s => [...s.matchAll(/<text[^>]*x="([-\d.]+)" y="([-\d.]+)"[^>]*font-size="(\d+)"([^>]*)>([^<]*)</g)].map(m => {
   const w = T.ancho(m[5], +m[3], /font-weight="[67]/.test(m[4]) ? 700 : 400), x = +m[1] - (/middle/.test(m[4]) ? w / 2 : /"end"/.test(m[4]) ? w : 0);

@@ -61,7 +61,7 @@ function leer(p) {
     return { tipo: 'tabla-valores', r: x[0] * q[0] + x[1] * q[1] + x[2] * q[2] };
   }
   if ((m = t.match(/Pagas (\d+) sol(?:es)? por lanzar un dado\. Si sale (.+), recibes (\d+) soles/))) { const c = +m[1], g = +m[3], fav = cuenta(CARAS, prueba[m[2]]); return { tipo: 'costo', r: CARAS.reduce((u, k) => u + ((prueba[m[2]](k) ? g : 0) - c) / 6, 0), fav }; }
-  if ((m = t.match(/tiene (\d+) sectores iguales y (\d+) sector(?:es)? premiados?\. .*paga (\d+) soles/))) { const nn = +m[1], k = +m[2], g = +m[3]; let s = 0; for (let i = 0; i < nn; i++) s += (i < k ? g : 0) / nn; return { tipo: 'precio-justo', r: s }; }
+  if ((m = t.match(/tiene (\d+) sectores iguales en total, y (uno|\d+) de ellos (?:es|son) premiados?\. .*paga (\d+) soles/))) { const nn = +m[1], k = m[2] === 'uno' ? 1 : +m[2], g = +m[3]; let s = 0; for (let i = 0; i < nn; i++) s += (i < k ? g : 0) / nn; return { tipo: 'precio-justo', r: s }; }
   throw new Error(`no reconozco «${t}»`);
 }
 

@@ -339,3 +339,107 @@ test('laboratorio: mesas con sus ids y en su orden', () => {
   assert.deepEqual(Object.keys(def.laboratorioIdeas), def.laboratorio.map(m => m.id));
   for (const ids of Object.values(def.laboratorioIdeas)) for (const id of ids) assert.ok(ID.includes(id), id);
 });
+
+// ---------- Auditoría (cierre delegado, 23 dic 2026) ----------
+test('auditoría: las Predice de union y condicional dan solo totales; ninguna tarjeta por alumno', () => {
+  for (const id of ['union', 'condicional']) {
+    const es = escenas(JSON.parse(JSON.stringify(idea(id).predice.dibujo)));
+    assert.ok(!es.some(e => e.escena === 'tarjetas'), `${id}: la Predice dibuja una tarjeta por alumno y se responde contando`);
+    const r = es.find(e => e.escena === 'resumen');
+    assert.ok(r, `${id}: sin resumen`);
+    // Los números del resumen son los del enunciado (totales), no las zonas («solo ajedrez», «ninguno»).
+    const nums = r.filas.map(q => +q.t.match(/\d+/)[0]).concat(+r.titulo.match(/\d+/)[0]);
+    const enun = (idea(id).predice.pregunta.match(/\d+/g) || []).map(Number);
+    for (const x of nums) assert.ok(enun.includes(x), `${id}: ${x} no está en el enunciado`);
+    assert.ok(AZAR.dibujar(idea(id).predice.dibujo.datos).includes('<svg'));
+  }
+});
+test('auditoría: el árbol de «uno tras otro» usa las clases del enunciado y, en «Ahora tú», no trae la segunda rama hecha', () => {
+  const I = idea('reposicion');
+  for (let s = 0; s < SEMILLAS; s += 3) {
+    for (const [g, ahora] of [[I.ahoraTu.generar(s), true], [I.resuelve.generar(s), false]]) {
+      const ar = escenas(g.dibujo || {}).find(e => e.escena === 'arbol'); if (!ar) continue;
+      const q = plano(g.pregunta || g.enunciado);
+      for (const r of ar.ramas) assert.ok(q.includes(r.t.split(' ').pop()), `${s}: rama «${r.t}» no está en «${q}»`);
+      if (ahora) for (const h of ar.ramas[0].hijos) assert.equal(h.p, '?', `${s}: la segunda rama trae ${h.p}`);
+    }
+  }
+});
+test('auditoría: en los ejemplos de nivel 3, ningún rango de tamaño de la correcta pasa del 45 % por idea', () => {
+  for (const I of def.ideas) {
+    const rangos = {};
+    for (const e of I.ejemplos.filter(e => e.nivel === 3)) {
+      const vs = e.alternativas.map(a => valor(a)), v = valor(plano(e.respuesta));
+      const k = vs.filter(x => x > v + 1e-9).length + 1; rangos[k] = (rangos[k] || 0) + 1;
+    }
+    for (const [k, n] of Object.entries(rangos)) assert.ok(n / 5 <= 0.45, `${I.id}: la correcta es la ${k}.ª más grande en ${n} de 5`);
+  }
+});
+test('auditoría: en «Un positivo», el distractor «la de dar positivo» vale 180/1000', () => {
+  const e = idea('bayes').ejemplos.find(x => x.titulo === 'Un positivo');
+  assert.ok(e.alternativas.some(a => cerca(valor(a), 180 / 1000)), 'falta 9/50');
+  assert.ok(!e.alternativas.includes('1/5'));
+});
+test('auditoría: consignas del laboratorio (solo texto)', () => {
+  const fab = def.laboratorio.find(m => m.id === 'fabrica-libre');
+  const n = ID.indexOf('bayes') + 1;
+  const m = fab.consigna.match(/idea (\d)/);
+  assert.ok(!m || +m[1] === n, `fabrica-libre nombra la idea ${m && m[1]}, Bayes es la ${n}`);
+  assert.ok(!/verde/i.test(def.laboratorio.find(x => x.id === 'tres-dados').consigna), 'el verde es «correcto» en la app');
+});
+test('auditoría: «Ahora tú» de union y condicional no dibuja una tarjeta por alumno (contarlas daría la respuesta)', () => {
+  for (const id of ['union', 'condicional']) for (let s = 0; s < SEMILLAS; s++) {
+    const es = escenas(idea(id).ahoraTu.generar(s).dibujo || {});
+    assert.ok(!es.some(e => e.escena === 'tarjetas'), `${id} ${s}: tarjetas`);
+  }
+});
+
+// ---------- Lector en frío, ronda 1 (24 dic 2026) ----------
+test('frío: el dibujo de un ejemplo no marca la respuesta (casillas marcadas sin número; el SVG no escribe la respuesta)', () => {
+  for (const I of def.ideas) for (const e of I.ejemplos.filter(x => x.figura)) {
+    for (const d of escenas(JSON.parse(JSON.stringify(e.figura))).filter(x => x.escena === 'dados' && (x.celdas || []).length))
+      assert.equal(d.texto, 'nada', `${e.titulo}: con casillas marcadas, la tabla no escribe sus números`);
+    const svg = AZAR.dibujar(e.figura.datos).replace(/aria-label="[^"]*"/, '');
+    const r = plano(e.respuesta).trim().split(' ')[0];
+    if (r.length > 1) assert.ok(!svg.includes(`>${r}<`), `${e.titulo}: el dibujo escribe ${r}`);
+  }
+  assert.ok(def.ideas.reduce((t, I) => t + I.ejemplos.filter(x => x.figura).length, 0) >= 8, 'pocos ejemplos con dibujo');
+});
+test('frío: en los árboles, un color por clase de ficha (el mismo en las dos ramas); la ficha de afuera, del color de su clase', () => {
+  const todas = escenas(JSON.parse(JSON.stringify(def.ideas)));
+  const I = idea('reposicion');
+  for (let s = 0; s < 60; s++) for (const g of [I.ahoraTu.generar(s), I.resuelve.generar(s)]) escenas(g.dibujo || {}, todas);
+  for (const v of [{ modo: 'sin devolver', n: 3, b: 4 }]) escenas(I.juega.dibujo(v).datos, todas);
+  for (const a of todas.filter(e => e.escena === 'arbol')) {
+    const col = {};
+    for (const r of a.ramas) for (const x of [r, ...(r.hijos || [])]) { const k = x.t; if (k in col) assert.equal(col[k], x.c || null, `«${k}» cambia de color`); else col[k] = x.c || null; }
+  }
+  for (const b of todas.filter(e => e.escena === 'bolsas')) for (const bo of b.bolsas) for (const f of bo.fuera || [])
+    assert.ok(bo.fichas.some(x => x.c === f.c), `la ficha de afuera (${f.c}) no es de ningún color de la bolsa`);
+});
+test('frío: la semilla 0 de Bayes es Bayes al revés, y dos de cada tres casos también', () => {
+  const I = idea('bayes');
+  assert.match(plano(I.ahoraTu.generar(0).pregunta), /venga/);
+  assert.match(plano(I.resuelve.generar(0).enunciado), /venga/);
+  let k = 0; for (let s = 0; s < 300; s++) if (/venga/.test(plano(I.ahoraTu.generar(s).pregunta))) k++;
+  assert.equal(k, 200);
+});
+test('frío: si los Datos usan las letras A y B, otra línea dice qué es cada una', () => {
+  for (const id of ['union', 'condicional', 'reposicion', 'bayes']) for (let s = 0; s < 90; s++) for (const g of [idea(id).ahoraTu.generar(s), idea(id).resuelve.generar(s)]) {
+    const ds = (g.datos || []).map(plano);
+    if (ds.some(d => /P\(A|\(B/.test(d)) && !(id === 'reposicion' && s % 3 === 1)) assert.ok(ds.some(d => /^(A|B): /.test(d)), `${id} ${s}: ${ds.join(' | ')}`);
+  }
+  for (const I of def.ideas) for (const e of I.ejemplos) {
+    const ds = (e.datos || []).map(plano).join(' ');
+    if (/P\(F|\| F\)/.test(ds)) assert.ok(/F: |T: |I: |N: |Z: |R: /.test(ds) || /F/.test(e.enunciado), `${e.titulo}: F sin presentar`);
+  }
+});
+test('frío: textos puntuales (tarjeta 11, pares con punto y coma, una sola x, la opción del dado sin razón pegada)', () => {
+  const ej = t => def.ideas.flatMap(I => I.ejemplos).find(e => e.titulo === t);
+  assert.ok(!/misma bolsa/.test(ej('Una de cada color').enunciado));
+  assert.ok(JSON.stringify(ej('Una de cada color').solucion).includes('4/10 · 6/9'));
+  assert.ok(!/\(\d, \d\)/.test(JSON.stringify(ej('Suma 7 o doble').solucion)));
+  assert.ok(!/\bx\b/.test(ej('El valor que falta').enunciado));
+  assert.ok(idea('esperanza').predice.opciones.every(o => !/porque/.test(o.texto)));
+  assert.ok(!/excluyentes/.test(idea('reposicion').regla.texto));
+});

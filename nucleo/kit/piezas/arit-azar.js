@@ -16,6 +16,8 @@
  *   bolsas    { bolsas: [{ rotulo, fichas: [{ c, ic: 'estrella' | 'luna', t }], fuera: [ficha] }] }   una o dos bolsas
  *   tarjetas  { grupos: { AB, A, B, '' }, columnas, ver: [zonas], marca: [zonas], pie }   una tarjeta por persona;
  *             A lleva un peón (ajedrez, naranja) y B una nota (danza, turquesa). Las zonas fuera de ver van tenues.
+ *   resumen   { titulo, filas: [{ ic: 'A' | 'B' | 'AB' | '', t, c }] }   solo los totales de un salón, una fila por grupo
+ *             con su ícono (peón, nota o los dos): para una Predice que no debe contarse tarjeta por tarjeta
  *   arbol     { ramas: [{ t, p, c, fin, hijos: [{ t, p, c, fin }] }] }   árbol de dos niveles, rótulo p en cada rama
  *   fabrica   { a, fa, fb, marcas }   caja de 100 cuadernos: a de la máquina A (naranja), el resto de B (turquesa);
  *             fa y fb fallados de cada una (marcados en carmín si marcas no es false)
@@ -57,7 +59,11 @@
     return s;
   }
   // Íconos de las tarjetas: un peón (ajedrez) y una nota musical (danza), de unos 10 × 12.
-  const peon = (x, y, c) => circ(x, y - 4, 2.6, c, { op: 1 }) + camino(`M${n(x - 2)} ${n(y - 1)}L${n(x - 3.5)} ${n(y + 4)}H${n(x + 3.5)}L${n(x + 2)} ${n(y - 1)}Z`, c, { lleno: true, op: 1, g: 1 });
+  // El peón de ajedrez: cabeza redonda, collar, cuerpo que se abre y una base ancha (lector en frío: el de antes parecía
+  // una cerradura).
+  const peon = (x, y, c) => circ(x, y - 5, 2.4, c, { op: 1, g: 1 }) + rect(x - 3, y - 2.6, 6, 1.4, c, { op: 1, rx: 0.6, g: 0.6 })
+    + camino(`M${n(x - 1.4)} ${n(y - 1.2)}Q${n(x - 1.6)} ${n(y + 2.6)} ${n(x - 3.2)} ${n(y + 3.6)}H${n(x + 3.2)}Q${n(x + 1.6)} ${n(y + 2.6)} ${n(x + 1.4)} ${n(y - 1.2)}Z`, c, { lleno: true, op: 1, g: 0.8 })
+    + rect(x - 4.6, y + 3.6, 9.2, 2.2, c, { op: 1, rx: 1, g: 0.6 });
   const notaM = (x, y, c) => `<ellipse cx="${n(x - 2)}" cy="${n(y + 3)}" rx="2.8" ry="2.1" fill="${C(c)}"/>` + camino(`M${n(x + 0.6)} ${n(y + 3)}V${n(y - 6)}Q${n(x + 3)} ${n(y - 3)} ${n(x + 4.5)} ${n(y - 2)}`, c, { g: 1.4 });
   const ZONAS = ['AB', 'A', 'B', ''];
   const cuantas = e => ZONAS.reduce((a, z) => a + (e.grupos[z] || 0), 0);
@@ -126,6 +132,23 @@
         return s;
       },
     },
+    // Los totales de un salón, sin una tarjeta por persona: «ajedrez: 18», «danza: 15», «los dos: 6».
+    resumen: {
+      alto: e => (e.titulo ? 26 : 0) + e.filas.length * 28 + 4,
+      dibujar(e) {
+        let s = '', y = 2;
+        if (e.titulo) { s += txt(W / 2, 17, e.titulo, { tam: 14, peso: 700 }); y = 28; }
+        const x0 = 56, w = W - 2 * x0;
+        e.filas.forEach((q, k) => {
+          const yy = y + k * 28;
+          s += rect(x0, yy, w, 24, q.c || null, { op: q.c ? 0.1 : 0, rx: 5, g: 1.2 });
+          if (q.ic.includes('A')) s += peon(x0 + 14, yy + 12, 'o');
+          if (q.ic.includes('B')) s += notaM(x0 + (q.ic === 'AB' ? 28 : 14), yy + 10, 'i');
+          s += txt(x0 + 42, yy + 17, q.t, { tam: 13, ancla: 'start', peso: 600, color: q.c });
+        });
+        return s;
+      },
+    },
     arbol: {
       alto: e => hojas(e).length * 30 + 8,
       dibujar(e) {
@@ -154,7 +177,12 @@
     fabrica: {
       alto: () => 44 + 10 * 16 + 4,
       dibujar(e) {
-        const maq = (x, c, t) => rect(x, 8, 30, 22, c, { op: 0.18, rx: 3 }) + rect(x + 6, 2, 6, 7, c, { op: 0.3, rx: 1, g: 1 }) + circ(x + 15, 19, 5, c, { op: 0.4, g: 1.2 }) + txt(x + 36, 24, t, { tam: 13, ancla: 'start', peso: 700, color: c });
+        // Una máquina que saca cuadernos: el cuerpo con su engranaje, la boca de salida y un cuaderno que sale (lector en
+        // frío: la de antes parecía una cámara de fotos).
+        const engranaje = (cx, cy, c) => { let d = ''; for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; d += `M${n(cx + 4 * Math.cos(a))} ${n(cy + 4 * Math.sin(a))}L${n(cx + 6.4 * Math.cos(a))} ${n(cy + 6.4 * Math.sin(a))}`; } return camino(d, c, { g: 1.6 }) + circ(cx, cy, 4, c, { op: 0.4, g: 1.2 }); };
+        const maq = (x, c, t) => rect(x, 4, 24, 26, c, { op: 0.18, rx: 3 }) + engranaje(x + 12, 15, c) + rect(x + 24, 20, 6, 8, c, { op: 0.3, rx: 1, g: 1 })
+          + rect(x + 31, 21, 7, 9, c, { op: 0.9, rx: 1, g: 1 }) + camino(`M${n(x + 33)} ${n(24)}H${n(x + 36.5)}M${n(x + 33)} ${n(27)}H${n(x + 36.5)}`, null, { trazo: 'var(--card)', g: 0.8 })
+          + txt(x + 42, 24, t, { tam: 13, ancla: 'start', peso: 700, color: c });
         let s = maq(40, 'o', 'máquina A') + maq(180, 'i', 'máquina B');
         const x0 = 80, y0 = 40, a = Math.max(0, Math.min(100, e.a | 0));
         for (let k = 0; k < 100; k++) {
@@ -228,6 +256,7 @@
     dados: e => `Tabla de los dos dados: 36 casillas, filas del dado blanco y columnas del negro${(e.celdas || []).length ? `; ${(e.celdas || []).length} casillas marcadas` : ''}`,
     bolsas: e => e.bolsas.map(b => `${b.rotulo || 'Bolsa'}: ${b.fichas.length} fichas${contar(b.fichas, 'estrella') ? `, ${contar(b.fichas, 'estrella')} con estrella y ${contar(b.fichas, 'luna')} con luna` : contar(b.fichas, 'o') ? `, ${contar(b.fichas, 'o')} anaranjadas y ${b.fichas.length - contar(b.fichas, 'o')} blancas` : ''}${b.fuera && b.fuera.length ? `; afuera, ${b.fuera.length}` : ''}`).join('. '),
     tarjetas: e => `${cuantas(e)} tarjetas de alumnos: ${e.grupos.AB || 0} con los dos talleres, ${e.grupos.A || 0} solo con ajedrez, ${e.grupos.B || 0} solo con danza y ${e.grupos[''] || 0} sin taller`,
+    resumen: e => `${e.titulo ? e.titulo + ': ' : ''}${e.filas.map(q => q.t).join(', ')}`,
     arbol: e => `Árbol: ${e.ramas.map(r => `${r.t}${r.p ? ` (${r.p})` : ''}${r.hijos ? ' y luego ' + r.hijos.map(h => `${h.t}${h.p ? ` (${h.p})` : ''}`).join(' o ') : ''}`).join('; ')}`,
     fabrica: e => `Caja de 100 cuadernos: ${e.a} de la máquina A y ${100 - e.a} de la B${e.marcas !== false ? `; fallados: ${e.fa} de A y ${e.fb} de B` : ''}`,
     ruleta: e => `Ruleta: ${e.sectores.map(q => `${q.t} con ${q.q}`).join(', ')}`,
