@@ -628,7 +628,7 @@
   const sitio = (forma, i, n) => {
     if (forma === 'helice') { const th = i * Math.PI / 2; return [0.62 * i, 1.2 * Math.sin(th) + 0.4 * Math.cos(th)]; }
     if (forma === 'lamina') { const h = Math.ceil(n / 2); return i < h ? [0.62 * 5.5 + 0.95 * (i - (h - 1) / 2), -0.75] : [0.62 * 5.5 + 0.95 * (n - 1 - i - (h - 1) / 2), 0.75]; }
-    return [0.62 * i, i % 2 ? 0.35 : -0.35];
+    return [0.62 * i, i % 2 ? 0.5 : -0.5];   // lector en frío (24 dic): con ±0,35 los bloques se tocaban y el enlace verde era un punto
   };
   const parejasDe = (forma, n) => (forma === 'helice' ? Array.from({ length: MP.puentesHelice(n) }, (_, i) => [i, i + 4])
     : forma === 'lamina' ? Array.from({ length: Math.ceil(n / 2) - 1 }, (_, j) => [j, n - 1 - j]) : []);
@@ -744,10 +744,10 @@
         const e3 = centrar(ovillo('c', { desde: 3, hasta: 3 }));
         const e4 = centrar(juntar(ovillo('d', { desde: 4, hasta: 4 }), ovillo('e', { x0: 3.9, desde: 4, hasta: 4 })));
         e4.enlaces.push({ a: 'd3', b: 'e5', discontinuo: true, desde: 4, hasta: 4 });
-        const e5 = centrar(juntar(tramoAa(9, 'estirada', undefined, { pref: 'f', desde: 5, hasta: 5 }), tramoAa(9, 'estirada', undefined, { pref: 'g', y0: 1.3, desde: 5, hasta: 5 })));
-        const e6 = centrar(juntar(tramoAa(9, 'estirada', undefined, { pref: 'h', desde: 6 }), tramoAa(9, 'estirada', undefined, { pref: 'k', y0: 1.3, desde: 6 })));
+        const e5 = centrar(juntar(tramoAa(9, 'estirada', undefined, { pref: 'f', desde: 5, hasta: 5 }), tramoAa(9, 'estirada', undefined, { pref: 'g', y0: 2.3, desde: 5, hasta: 5 })));
+        const e6 = centrar(juntar(tramoAa(9, 'estirada', undefined, { pref: 'h', desde: 6 }), tramoAa(9, 'estirada', undefined, { pref: 'k', y0: 2.3, desde: 6 })));
         e6.enlaces = [];
-        e6.textos = [{ x: 0, y: 1.75, t: '+ 16 H₂O entran', color: 'h', desde: 6 }];
+        e6.textos = [{ x: 0, y: 2.5, t: '+ 16 H₂O entran', color: 'h', desde: 6 }];
         return mol(Object.assign(juntar(e1, e2, e3, e4, e5, e6), { escala: 36, alto: 210 })).datos;
       })(),
       voz: 'Subamos por los cuatro niveles, uno por uno.',
