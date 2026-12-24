@@ -160,10 +160,12 @@ S.buscar = buscar;
 function vista(x, ruta, partes, clasica) {
   ctx = x; const raiz = caja(); raiz.hidden = false;
   if (!e) { e = S.escenario(raiz, {}); e.paralajeDe = n => pos => e.paralaje(-(pos - (n - 1) / 2) * Math.min(14, 60 / n));
-    e.cab.addEventListener('click', ev => { if (ev.target.closest('[data-lista]')) lista(); }); }
+    e.cab.addEventListener('click', ev => { if (ev.target.closest('[data-lista]')) lista(); });
+    // Dentro de una estación la cabecera se va con la página: el laboratorio necesita todo el alto. La consola se queda.
+    addEventListener('scroll', () => { if (e) e.cab.style.setProperty('--sube', `${-Math.min(root.scrollY, 100)}px`); }, { passive: true }); }
   const id = decodeURIComponent(partes[0] || ''), sub = partes.slice(1).map(decodeURIComponent).join('/');
   const c = ruta === 'curso' ? x.cat.cursos.find(k => k.id === id) : ruta === 'unidad' ? x.cursoDeUnidad(id) : null, u = c && ruta === 'unidad' ? x.unidadPorId(id) : null;
-  limpiar(); let nivel, v = null;
+  limpiar(); e.cab.style.removeProperty('--sube'); let nivel, v = null;
   if (ruta === 'inicio' || ruta === 'cursos') { nivel = 'sala'; v = () => vSala(x); }
   else if (ruta === 'curso' && c) { nivel = 'curso'; v = () => vCurso(x, id); }
   else if (u && !sub && x.estado(c, id).abierta) { nivel = 'unidad'; v = () => vUnidad(x, c, u); }
