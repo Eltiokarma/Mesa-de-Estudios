@@ -35,7 +35,8 @@ const MESAS = {
   'razonamiento-matematico.trazos-y-perimetros': { 'lineas-sueltas': { a1: PUNTAS_ANTES, b1: PUNTAS_ANTES, a2: PUNTAS_ANTES, b2: PUNTAS_ANTES } },
   'trigonometria.triangulos-oblicuangulos': { 'cosenos-libre': { A: rango(10, 150, 5), b: rango(2, 8, 0.5), c: rango(2, 8, 0.5) } },
 };
-const OTRAS = ['aritmetica.estadistica', 'algebra.exponenciales-y-logaritmos', 'aritmetica.analisis-combinatorio', 'geometria.geometria-analitica', 'quimica.ambiente-y-quimica-aplicada'];   // juegos-cambiados.test.js
+const OTRAS = ['razonamiento-matematico.ruedas-poleas-engranajes', 'razonamiento-matematico.rutas-y-visualizacion-espacial',   // etapa 20 (juegos-cambiados en sus pruebas de unidad)
+  'aritmetica.estadistica', 'algebra.exponenciales-y-logaritmos', 'aritmetica.analisis-combinatorio', 'geometria.geometria-analitica', 'quimica.ambiente-y-quimica-aplicada'];   // juegos-cambiados.test.js
 const E19 = ['fisica.optica-geometrica', 'geometria.prisma-y-piramide', 'fisica.induccion-electromagnetica', 'geometria.solidos-de-revolucion'];   // juegos-cambiados-e19.test.js
 const E19B = ['razonamiento-verbal.textos-filosoficos-y-cientificos', 'razonamiento-verbal.lectura-en-ingles', 'algebra.sucesiones-y-series'];   // juegos-cambiados-e19b.test.js
 const combinar = o => Object.entries(o).reduce((l, [k, vs]) => l.flatMap(x => vs.map(v => Object.assign({}, x, { [k]: v }))), [{}]);

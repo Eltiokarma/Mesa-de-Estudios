@@ -155,12 +155,12 @@
     {
       "id": "razonamiento-matematico.ruedas-poleas-engranajes",
       "nombre": "Ruedas, poleas y engranajes",
-      "temas": ["Engranajes en contacto", "Ruedas unidas por faja", "Ruedas en un mismo eje", "Número de vueltas"],
+      "temas": ["Engranajes en contacto", "Ruedas unidas por faja", "Ruedas en un mismo eje", "Número de vueltas", "Trenes de ruedas", "Poleas y bloques", "Coincidencias de marcas"],
       "universidades": {"unmsm": {"temas": [10]}},
       "potencial_visual": "alto",
       "grado": 3,
       "requiere": [],
-      "plantillas": ["regla-de-tres", "poleas-giros"],
+      "plantillas": ["rm-ruedas-ideas", "poleas-giros", "regla-de-tres"],
       "investigacion": "docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md"
     },
     {
@@ -231,13 +231,13 @@
     {
       "id": "razonamiento-matematico.rutas-y-visualizacion-espacial",
       "nombre": "Rutas y visualización espacial",
-      "temas": ["Rutas en el plano", "Rutas en el espacio", "Proyecciones principales de un sólido"],
+      "temas": ["Rutas en el plano", "Rutas en el espacio", "Lectura de palabras en un arreglo", "Proyecciones principales de un sólido", "Desarrollos del cubo"],
       "universidades": {"unmsm": {"temas": [15, 16]}},
       "potencial_visual": "alto",
       "grado": 3,
       "requiere": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
-      "plantillas": ["trazos-rutas", "rutas-tramos", "cubitos-conteo", "vistas-cubitos", "dados-domino", "rutas-espacio", "cubitos-pintados", "rm-lectura-palabras"],
-      "investigacion": "docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md"
+      "plantillas": ["rm-rutas-ideas", "trazos-rutas", "rutas-tramos", "cubitos-conteo", "vistas-cubitos", "dados-domino", "rutas-espacio", "cubitos-pintados", "rm-lectura-palabras"],
+      "investigacion": "docs/investigacion/etapa21/razonamiento-matematico.rutas-y-visualizacion-espacial.md"
     },
     {
       "id": "razonamiento-matematico.tablas-graficos-y-suficiencia",
