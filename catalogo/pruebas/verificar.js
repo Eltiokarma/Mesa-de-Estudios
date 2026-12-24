@@ -783,6 +783,42 @@ const V = {
     if (k * k * d.S1 !== d.S2) throw new Error('tf-02: la razón de áreas no es un cuadrado');
     return { correcta: d.P1 * k, errores: { 'TF-19-perimetro-por-k2': d.P1 * k * k, 'TF-17-mitad': d.P1 * k * k / 2, 'TF-19-da-razon': k * k } };
   },
+  // ru-01 y ru-02 (etapa 20, 23 dic): Ruedas, poleas y engranajes, a la reserva. Sin el generador rm-ruedas-ideas:
+  // ru-01 pasa el borde por la faja (radio por vueltas), copia las vueltas por el eje y los dientes por el contacto;
+  // ru-02 busca de uno en uno el primer número de dientes que es múltiplo de los dos.
+  'ru-01': d => {
+    const nB = d.ra * d.na / d.rb, dientes = d.zc * nB;
+    return { correcta: dientes / d.zd, errores: { 'RU-vueltas-del-eje': nB, 'RU-faja-iguala-vueltas': d.zc * d.na / d.zd, 'RU-dientes-que-pasan': dientes } };
+  },
+  'ru-02': d => {
+    let m = Math.max(d.za, d.zb); while (m % d.za || m % d.zb) m++;
+    return { correcta: m / d.za, errores: { 'RU-producto': d.zb, 'RU-vueltas-de-la-otra': m / d.zb, 'RU-dientes-que-pasan': m } };
+  },
+  // rv-01 y rv-02 (etapa 20, 23 dic): Rutas y visualización espacial, a la reserva. Sin el generador rm-rutas-ideas ni
+  // el de la unidad: rv-01 recorre cada lectura del cartel de letras, camino a camino; rv-02 prueba las 262 144 pilas de
+  // 3 × 3 con torres de 0 a 3 y se queda con las que dan las dos vistas.
+  // rv-01 (segunda auditoría, 24 dic): los rombos de cinco y de siete filas eran la Predice de la idea 4 (RADAR, 6) y
+  // los ejemplos y el «Ahora tú» de la unidad (siempre 20). Ahora el cartel llega a su fila más ancha y se angosta sin
+  // cerrarse en una letra: `anchos` da las letras de cada renglón (cambian de a una) y la lectura acaba en cualquier
+  // letra del último.
+  'rv-01': d => {
+    const anchos = d.anchos, k = anchos.length, x = (r, c) => 2 * c - (anchos[r] - 1);
+    if (anchos[0] !== 1 || anchos.some((a, r) => r && Math.abs(a - anchos[r - 1]) !== 1)) throw new Error('rv-01: los renglones cambian de a una letra y arriba hay una sola');
+    let n = 0;
+    const ir = (r, c) => { if (r === k - 1) { n++; return; } for (let e = 0; e < anchos[r + 1]; e++) if (Math.abs(x(r + 1, e) - x(r, c)) === 1) ir(r + 1, e); };
+    ir(0, 0);
+    return { correcta: n, errores: { 'RV-dos-por-fila': 2 ** (k - 1), 'RV-cuenta-letras': anchos.reduce((s, a) => s + a, 0), 'RV-letras-palabra': k } };
+  },
+  'rv-02': d => {
+    const sumas = [];
+    for (let k = 0; k < 4 ** 9; k++) {
+      const t = Array.from({ length: 9 }, (_, i) => Math.floor(k / 4 ** i) % 4), M = [t.slice(0, 3), t.slice(3, 6), t.slice(6, 9)];
+      const fr = [0, 1, 2].map(c => Math.max(M[0][c], M[1][c], M[2][c])), la = [2, 1, 0].map(r => Math.max(...M[r]));
+      if (fr.join() === d.fr.join() && la.join() === d.la.join()) sumas.push(t.reduce((s, x) => s + x, 0));
+    }
+    const suma = xs => xs.reduce((s, x) => s + x, 0);
+    return { correcta: Math.max(...sumas), errores: { 'RV-suma-vistas': suma(d.fr) + suma(d.la), 'RV-minimo': Math.min(...sumas), 'RV-repite-frente': 3 * suma(d.fr) } };
+  },
   // tg-01 y tg-02 (reserva, 10 dic, etapa 16: «Tablas, gráficos y suficiencia de datos»). Sin motor: los aprobados se
   // cuentan alumno por alumno y los empates se buscan probando cuántos partidos, de todas las parejas, repartieron 2 puntos.
   'tg-01': d => {

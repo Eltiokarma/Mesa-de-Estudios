@@ -2033,6 +2033,68 @@ test('Etapa 20, Movimiento y comparación de figuras rehecha (marcas prediccionT
   assert.equal(A.migrar(est), false, 'una sola vez');
 });
 
+// 23 dic (etapa 20): Ruedas, poleas y engranajes, rehecha con sus tres ids y otra Predice en cada uno; sumó cadena,
+// cuerdas y marcas. Los juegos de las tres ideas viejas suman «Vueltas de A»: sus casos guardados se pasan a la grilla.
+test('Etapa 20, Ruedas, poleas y engranajes rehecha (marcas prediccionRPE y estudiadaRPE): predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las tres; juegos guardados en la grilla nueva', () => {
+  const U = 'razonamiento-matematico.ruedas-poleas-engranajes';
+  const IDS = ['engranajes', 'faja', 'mismo-eje'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-16' }, teoria: { [U]: { ideas: Object.fromEntries(IDS.map(i => [i, { hecha: true, prediccion: 'c' }])) } },
+    coleccion: [{ id: 'a', unidad: U, mesa: 'juego-engranajes', valores: { z: 10 } }, { id: 'b', unidad: U, mesa: 'juego-faja', valores: { rb: 6, c: 'cruzada' } },
+      { id: 'c', unidad: U, mesa: 'juego-mismo-eje', valores: { rc: 5 } }, { id: 'd', unidad: U, mesa: 'taller-de-ruedas', valores: { caso: 'tren', n: 3, t: 0 } }] };
+  est.teoria[U].ideas['mismo-eje'].prediccionDe = 'h1';
+  A.migrar(est);
+  assert.equal(est.prediccionRPE, 1);
+  assert.equal(est.estudiadaRPE, 1);
+  assert.equal(est.teoria[U].ideas.engranajes.prediccion, undefined, 'otra Predice: se vuelve a preguntar');
+  assert.equal(est.teoria[U].ideas.faja.prediccion, undefined, 'otra Predice: se vuelve a preguntar');
+  assert.equal(est.teoria[U].ideas.faja.hecha, true, 'la idea sigue hecha');
+  assert.equal(est.teoria[U].ideas['mismo-eje'].prediccion, 'c', 'con huella: la revisa la app');
+  assert.equal(est.marcadas[U], '2026-11-16', 'terminó las tres de antes: conserva «Ya la estudié»');
+  assert.deepEqual(est.coleccion.map(c => c.valores), [{ zb: 12, t: 0 }, { rb: 6, c: 'cruzada', t: 0 }, { rc: 5, t: 0 }, { caso: 'tren', n: 3, t: 0 }]);
+  assert.deepEqual(est.coleccion[0].valoresAntes, { z: 10 }, 'lo de antes queda guardado');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { engranajes: { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las tres: le quedan por hacer');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  // Los valores mudados caben en los controles de hoy.
+  const def = require('../contenido/teoria/razonamiento-matematico/ruedas-poleas-engranajes.js');
+  for (const c of est.coleccion.slice(0, 3)) {
+    const j = def.ideas.find(i => 'juego-' + i.id === c.mesa).juega;
+    for (const k of j.controles) assert.ok(k.opciones ? k.opciones.some(o => o.valor === c.valores[k.id]) : c.valores[k.id] >= k.min && c.valores[k.id] <= k.max, `${c.mesa} ${k.id}`);
+  }
+});
+
+// 23 dic (etapa 20): Rutas y visualización espacial, rehecha con sus tres ids y otra Predice en cada uno; sumó
+// paso-obligado, lectura-de-palabras y desarrollos. Los juegos de las tres ideas viejas cambiaron de controles.
+test('Etapa 20, Rutas y visualización espacial rehecha (marcas prediccionRVE y estudiadaRVE): predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las tres; juegos guardados en la grilla nueva', () => {
+  const U = 'razonamiento-matematico.rutas-y-visualizacion-espacial';
+  const IDS = ['rutas-en-el-plano', 'rutas-en-el-espacio', 'vistas'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-16' }, teoria: { [U]: { ideas: Object.fromEntries(IDS.map(i => [i, { hecha: true, prediccion: 'c' }])) } },
+    coleccion: [{ id: 'a', unidad: U, mesa: 'juego-rutas-en-el-plano', valores: { m: 5, n: 4 } }, { id: 'b', unidad: U, mesa: 'juego-rutas-en-el-espacio', valores: { k: 4 } },
+      { id: 'c', unidad: U, mesa: 'juego-vistas', valores: { p: 2 } }, { id: 'd', unidad: U, mesa: 'dos-cierres', valores: { x: 1 } }] };
+  est.teoria[U].ideas.vistas.prediccionDe = 'h1';
+  A.migrar(est);
+  assert.equal(est.prediccionRVE, 1);
+  assert.equal(est.estudiadaRVE, 1);
+  assert.equal(est.teoria[U].ideas['rutas-en-el-plano'].prediccion, undefined, 'otra Predice: se vuelve a preguntar');
+  assert.equal(est.teoria[U].ideas['rutas-en-el-espacio'].prediccion, undefined, 'otra Predice: se vuelve a preguntar');
+  assert.equal(est.teoria[U].ideas['rutas-en-el-espacio'].hecha, true, 'la idea sigue hecha');
+  assert.equal(est.teoria[U].ideas.vistas.prediccion, 'c', 'con huella: la revisa la app');
+  assert.equal(est.marcadas[U], '2026-11-16', 'terminó las tres de antes: conserva «Ya la estudié»');
+  assert.deepEqual(est.coleccion.map(c => c.valores), [{ m: 4, n: 3, k: 1 }, { a: 1, k: 4 }, { p: 'E' }, { x: 1 }]);
+  assert.deepEqual(est.coleccion[0].valoresAntes, { m: 5, n: 4 }, 'lo de antes queda guardado');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { vistas: { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las tres: le quedan por hacer');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  // Los valores mudados caben en los controles de hoy, y la pila de antes es la misma.
+  const def = require('../contenido/teoria/razonamiento-matematico/rutas-y-visualizacion-espacial.js');
+  for (const c of est.coleccion.slice(0, 3)) {
+    const j = def.ideas.find(i => 'juego-' + i.id === c.mesa).juega;
+    for (const k of j.controles) assert.ok(k.opciones ? k.opciones.some(o => o.valor === c.valores[k.id]) : c.valores[k.id] >= k.min && c.valores[k.id] <= k.max, `${c.mesa} ${k.id}`);
+  }
+});
+
 // 10 dic (etapa 17): Electroquímica, rehecha con sus cuatro ids y otra Predice en cada uno; sumó potencial-fem y
 // celda-electrolitica.
 test('Etapa 17, Electroquímica rehecha: predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las cuatro', () => {

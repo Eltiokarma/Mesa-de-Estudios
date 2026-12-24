@@ -7,7 +7,7 @@
     "aritmetica.magnitudes-proporcionales",
     "razonamiento-matematico.ruedas-poleas-engranajes"
   ],
-  "rehacer": ["aritmetica.razones-y-proporciones", "aritmetica.magnitudes-proporcionales"],
+  "rehacer": ["aritmetica.razones-y-proporciones", "aritmetica.magnitudes-proporcionales", "razonamiento-matematico.ruedas-poleas-engranajes"],
   "estado": "borrador",
   "version": "0.1.0",
   "escena": "index.html",

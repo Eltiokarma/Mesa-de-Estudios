@@ -5501,6 +5501,50 @@
     "TF-19-da-razon": {
      "respaldo": "hipotesis",
      "describe": "Da la razón de áreas (k²) como si fuera el perímetro pedido"
+    },
+    "RU-vueltas-del-eje": {
+     "respaldo": "hipotesis",
+     "describe": "Se queda en las vueltas del eje de B y no pasa el contacto C–D (RMT-RUE-2, etapa 20)"
+    },
+    "RU-faja-iguala-vueltas": {
+     "respaldo": "hipotesis",
+     "describe": "Cree que la faja iguala vueltas, no el largo de borde (RME28)"
+    },
+    "RU-dientes-que-pasan": {
+     "respaldo": "hipotesis",
+     "describe": "Da los dientes que pasan por el contacto, sin dividir (RMT-RUE-4, etapa 20)"
+    },
+    "RU-producto": {
+     "respaldo": "hipotesis",
+     "describe": "Usa el producto de los dientes en vez del MCM (RME28)"
+    },
+    "RU-vueltas-de-la-otra": {
+     "respaldo": "hipotesis",
+     "describe": "Da las vueltas de la otra rueda (RMT-RUE-2, etapa 20)"
+    },
+    "RV-dos-por-fila": {
+     "respaldo": "hipotesis",
+     "describe": "Duplica en cada fila, como si siempre hubiera dos letras a elegir (RMT-RUT-17, etapa 20)"
+    },
+    "RV-cuenta-letras": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta las letras del cartel en vez de las lecturas (RMT-RUT-16, etapa 20)"
+    },
+    "RV-letras-palabra": {
+     "respaldo": "hipotesis",
+     "describe": "Da el número de letras de la palabra (RMT-RUT-15, etapa 20)"
+    },
+    "RV-suma-vistas": {
+     "respaldo": "hipotesis",
+     "describe": "Suma las dos vistas y cuenta dos veces lo que se ve de frente y de lado (RME5)"
+    },
+    "RV-minimo": {
+     "respaldo": "hipotesis",
+     "describe": "Da la pila con menos cajas cuando se pide la de más (RME5)"
+    },
+    "RV-repite-frente": {
+     "respaldo": "hipotesis",
+     "describe": "Repite la vista de frente en las tres filas sin respetar la de lado (RME5)"
     }
    },
    "pares": [

@@ -1,0 +1,95 @@
+{
+  "titulo": "Ruedas, poleas y engranajes: dientes, fajas, ejes, trenes, cuerdas y marcas: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Una faja abierta une la polea A, de 14 cm de radio, con la polea B, de 9 cm. A da 9 vueltas. ¿Cuántas vueltas da B y en qué sentido? Datos: Con faja: radio por vueltas es igual en las dos poleas. Faja abierta: mismo sentido. Faja cruzada: sentidos contrarios. Alternativas: A) 14 vueltas, en sentido contrario a A   B) 14 vueltas, en el mismo sentido que A   C) 9 vueltas, en sentido contrario a A   D) 9 vueltas, en el mismo sentido que A   E) 126 vueltas, en sentido contrario a A",
+      "respuesta": "B) 14 vueltas, en el mismo sentido que A",
+      "pasos": [
+        "Radio por vueltas: 14 · 9 = 126; B da 126 / 9 = 14 vueltas.",
+        "La faja abierta conserva el sentido.",
+        "Respuesta: 14 vueltas, en el mismo sentido que A."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "En una bicicleta, la cadena une el plato, de 44 dientes, con el piñón, de 22. El piñón va en el eje de la rueda de atrás. El plato da 8 vueltas. ¿Cuántas vueltas da la rueda de atrás? Datos: Cadena: dientes por vueltas es igual en plato y piñón. Ruedas en un mismo eje: dan las mismas vueltas. Alternativas: A) 16 vueltas   B) 4 vueltas   C) 2 vueltas   D) 352 vueltas   E) 8 vueltas",
+      "respuesta": "A) 16 vueltas",
+      "pasos": [
+        "Por la cadena pasan 44 · 8 = 352 dientes; el piñón da 352 / 22 = 16 vueltas.",
+        "La rueda, en el mismo eje, da las mismas vueltas.",
+        "Respuesta: 16 vueltas."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Tres engranajes en fila: A, de 20 dientes, toca a B, de 60, y B toca a C, de 15. A da 6 vueltas en sentido horario. ¿Cuántas vueltas da C y en qué sentido? Datos: En cada contacto, dientes por vueltas es igual en las dos ruedas. Cada contacto invierte el sentido; el eje lo conserva. Alternativas: A) 2 vueltas, en sentido antihorario   B) 24 vueltas, en sentido horario   C) 8 vueltas, en sentido antihorario   D) 8 vueltas, en sentido horario   E) 4,5 vueltas, en sentido horario",
+      "respuesta": "D) 8 vueltas, en sentido horario",
+      "pasos": [
+        "Por los dos contactos pasan 20 · 6 = 120 dientes; C da 120 / 15 = 8 vueltas.",
+        "Con dos contactos, C gira como A.",
+        "Respuesta: 8 vueltas, en sentido horario."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "En una polea doble, el bloque X cuelga del lado izquierdo de la garganta de 6 cm de radio; Y, del lado derecho de la de 12 cm. X sube 2 cm. ¿Qué hace Y? Datos: En un mismo eje, lo enrollado va como el radio. Polea en sentido horario: la cuerda izquierda se enrolla y la derecha se suelta. Alternativas: A) Y baja 4 cm   B) Y sube 2 cm   C) Y baja 1 cm   D) Y sube 4 cm   E) Y baja 2 cm",
+      "respuesta": "A) Y baja 4 cm",
+      "pasos": [
+        "Las gargantas dan las mismas vueltas: Y se mueve 2 · 12 / 6 = 4 cm.",
+        "De lados opuestos: Y baja.",
+        "Respuesta: Y baja 4 cm."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Dos engranajes se tocan: A tiene 20 dientes y B, 16. Al empezar, un diente marcado de cada uno está en el contacto. ¿Cuántas vueltas da A hasta que las marcas vuelven a tocarse por primera vez? Datos: Las marcas vuelven a tocarse cuando pasó un múltiplo de los dientes de cada uno. MCM: el menor múltiplo común, mayor que 0. Alternativas: A) 16 vueltas   B) 80 vueltas   C) 4 vueltas   D) 5 vueltas   E) 0,8 vueltas",
+      "respuesta": "C) 4 vueltas",
+      "pasos": [
+        "Primer múltiplo común: MCM(20; 16) = 80 dientes.",
+        "A da 80 / 20 = 4 vueltas.",
+        "Respuesta: 4 vueltas."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "El engranaje A, de 40 dientes, da 8 vueltas. Mientras tanto, el engranaje B, que toca a A, da 5 vueltas. ¿Cuántos dientes tiene B? Datos: Engranajes que se tocan: dientes por vueltas es igual en los dos. Al tocarse por fuera, giran en sentidos contrarios. Alternativas: A) 320 dientes   B) 64 dientes   C) 25 dientes   D) 37 dientes   E) 40 dientes",
+      "respuesta": "B) 64 dientes",
+      "pasos": [
+        "Pasan 40 · 8 = 320 dientes.",
+        "B los recibe en 5 vueltas: 320 / 5 = 64 dientes.",
+        "Respuesta: 64 dientes."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Una faja abierta une la polea A, de 18 cm de radio, con la polea B. Mientras A da 10 vueltas, B da 15 vueltas. ¿Cuál es el radio de B? Datos: Con faja: radio por vueltas es igual en las dos poleas. Faja abierta: mismo sentido. Faja cruzada: sentidos contrarios. Alternativas: A) 18 cm   B) 180 cm   C) 12 cm   D) 24 cm   E) 27 cm",
+      "respuesta": "C) 12 cm",
+      "pasos": [
+        "Radio por vueltas en A: 18 · 10 = 180.",
+        "En B también: 180 / 15 = 12 cm.",
+        "Respuesta: 12 cm."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Una bicicleta tiene plato de 36 dientes, piñón de 12 y ruedas de 30 cm de radio. El piñón va en el eje de la rueda de atrás. El plato da 9 vueltas. ¿Cuánto avanza la bicicleta? Datos: Cadena: dientes por vueltas es igual en plato y piñón. Ruedas en un mismo eje: dan las mismas vueltas. Una rueda que rueda avanza 2π · r por vuelta. Alternativas: A) 1 620π cm   B) 810π cm   C) 3 240π cm   D) 540π cm   E) 180π cm",
+      "respuesta": "A) 1 620π cm",
+      "pasos": [
+        "El piñón da 36 · 9 / 12 = 27 vueltas, y la rueda, las mismas.",
+        "Avanza 2π · 30 · 27 = 1 620π cm.",
+        "Respuesta: 1 620π cm."
+      ]
+    }
+  ]
+}

@@ -195,6 +195,21 @@
   const versionMenor = (x, hoy) => { const a = String(x || '0').split('.').map(Number), b = hoy.split('.').map(Number);
     for (let k = 0; k < 3; k++) if ((a[k] || 0) !== (b[k] || 0)) return (a[k] || 0) < (b[k] || 0); return false; };
   const JUEGOS_CAMBIADOS = {
+    // Etapa 20 (23 dic): Ruedas, poleas y engranajes. Los tres juegos de antes suman «Vueltas de A» (t, empieza en 0).
+    // Los mismos dientes de B, en la grilla de hoy (8 a 48, de 4 en 4); el mismo radio de B y la misma faja; el mismo C.
+    'razonamiento-matematico.ruedas-poleas-engranajes': {
+      engranajes: v => (v.zb !== undefined ? null : { zb: enPaso(v.z, 8, 48, 4, 16), t: 0 }),
+      faja: v => (v.t !== undefined ? null : { rb: enPaso(v.rb, 2, 12, 1, 4), c: v.c === 'cruzada' ? 'cruzada' : 'abierta', t: 0 }),
+      'mismo-eje': v => (v.t !== undefined ? null : { rc: enPaso(v.rc, 2, 6, 1, 2), t: 0 }),
+    },
+    // Etapa 20 (23 dic): Rutas y visualización espacial. El plano suma la ruta k y llega a 4 × 3 cuadras (antes 5 × 4);
+    // la caja de antes era el cubo de 1 con 6 rutas: hoy es el ancho a (1 a 3) y la ruta k (1 a 12). Las pilas de antes
+    // (1 a 4) son las mismas cuatro de hoy, con letra: 1 → A, 2 → E, 3 → B, 4 → D.
+    'razonamiento-matematico.rutas-y-visualizacion-espacial': {
+      'rutas-en-el-plano': v => (v.k !== undefined ? null : { m: entre(v.m, 1, 4, 2), n: entre(v.n, 1, 3, 2), k: 1 }),
+      'rutas-en-el-espacio': v => (v.a !== undefined ? null : { a: 1, k: entre(v.k, 1, 6, 1) }),
+      vistas: v => (typeof v.p === 'string' ? null : { p: ['A', 'E', 'B', 'D'][entre(v.p, 1, 4, 1) - 1] }),
+    },
     'aritmetica.estadistica': {
       graficos: v => (v.p !== undefined ? null : { mesa: 'cuatro-barras', valores: { f0: entre(v.c, 2, 14, 8), f1: 5, f2: 3, f3: 4 } }),   // las cuatro barras de antes
       centrales: v => (v.orden !== undefined ? null : v.u > 20 ? { mesa: 'cinco-datos', valores: { x1: 2, x2: 4, x3: 4, x4: 9, x5: entre(v.u, 1, 30, 5) } }
@@ -1008,6 +1023,16 @@
     // las cinco de antes conserva «Ya la estudié»; la nueva le queda por hacer.
     { u: 'trigonometria.conicas', p: 'prediccionCON', e: 'estudiadaCON',
       cambian: ['lugar-parabola', 'elipse', 'hiperbola', 'recta-tangente', 'rotacion-ecuacion-general'], antes: ['lugar-parabola', 'elipse', 'hiperbola', 'recta-tangente', 'rotacion-ecuacion-general'] },
+    // Etapa 20 (23 dic): Ruedas, poleas y engranajes conservó engranajes, faja y mismo-eje, los tres con otra Predice, y
+    // sumó cadena, cuerdas y marcas (docs/etapa20/propuesta-rm-ruedas.md). Quien terminó las tres de antes conserva «Ya
+    // la estudié»; las tres nuevas le quedan por hacer.
+    { u: 'razonamiento-matematico.ruedas-poleas-engranajes', p: 'prediccionRPE', e: 'estudiadaRPE',
+      cambian: ['engranajes', 'faja', 'mismo-eje'], antes: ['engranajes', 'faja', 'mismo-eje'] },
+    // Etapa 20 (23 dic): Rutas y visualización espacial conservó rutas-en-el-plano, rutas-en-el-espacio y vistas, los
+    // tres con otra Predice, y sumó paso-obligado, lectura-de-palabras y desarrollos (docs/etapa20/propuesta-rm-rutas.md).
+    // Quien terminó las tres de antes conserva «Ya la estudié»; las tres nuevas le quedan por hacer.
+    { u: 'razonamiento-matematico.rutas-y-visualizacion-espacial', p: 'prediccionRVE', e: 'estudiadaRVE',
+      cambian: ['rutas-en-el-plano', 'rutas-en-el-espacio', 'vistas'], antes: ['rutas-en-el-plano', 'rutas-en-el-espacio', 'vistas'] },
     // Etapa 18 (23 dic): Triángulos oblicuángulos conservó sus cinco ids (ley-de-senos, caso-ambiguo, ley-de-cosenos,
     // proyecciones-tangentes y rumbos), los cinco con otra Predice, y sumó que-ley (docs/etapa18/propuesta-trigonometria.md).
     // Quien terminó las cinco de antes conserva «Ya la estudié»; la nueva le queda por hacer.

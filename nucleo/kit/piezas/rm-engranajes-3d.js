@@ -15,7 +15,8 @@
  *   uniones: [{ tipo, punto, pasa, unidad }]
  *   ext, caja, salida, fin
  *
- * Colores (regla 4, los de la unidad): cada rueda con el suyo (A c-o, B c-i, C c-d, D c-f) y su rótulo del mismo color;
+ * Colores (regla 4, los de la unidad): A en naranja (c-o) y B en turquesa (c-i), con su rótulo del mismo color; las demás
+ * ruedas (C, D, la rueda de la bicicleta) llegan sin color: van en un tono neutro de la cáscara y su rótulo, en tinta;
  * la faja y la cadena, rojo (c-h), con su rótulo de cm también rojo. Las flechas de giro, el punto que cuenta las vueltas,
  * los ejes y el tablero van en tonos de la cáscara (tinta, crema, acero), nunca en un color de variable.
  *
@@ -96,7 +97,7 @@
     for (const zc of capas) {
       for (const f of d.fajas || []) if (Math.abs(f.puntos[0][2] - zc) < 1e-9) s += fajaSVG(f);
       for (const w of ruedas.filter(x => x.centro[2] === zc)) {
-        const c = P(w.centro), col = `var(--${w.color}, ${HEX[w.color] || '#555'})`, rot = (x, y) => {
+        const c = P(w.centro), col = w.color ? `var(--${w.color}, ${HEX[w.color] || '#555'})` : 'currentColor', rot = (x, y) => {
           const ca = Math.cos(w.angulo), sa = Math.sin(w.angulo);
           return [c[0] + (x * ca - y * sa) * k * E, c[1] - (x * sa + y * ca) * k * E];
         };
@@ -124,8 +125,8 @@
   // ---------- El taller (texturas de lienzo, sin archivos) ----------
   // Tonos de la cáscara (docs/diseno.md): madera clara y crema en tema claro, ciruela en oscuro; nada es color de variable.
   const MUNDO = {
-    claro: { madera: '#a27a5e', vetaOscura: '#86604a', vetaClara: '#bd977a', tabla: '#eadccb', hueco: '#c9b59e', veta: '#e0cfbb', sombra: '60,38,52', acero: '#9aa1ab', tuerca: '#7d8590', caucho: '#3a3145', crema: '#fffaf2', tinta: '#2d2340' },
-    oscuro: { madera: '#6e5248', vetaOscura: '#563e36', vetaClara: '#8a6a5c', tabla: '#382d45', hueco: '#261e30', veta: '#3f3350', sombra: '6,3,12', acero: '#a8afba', tuerca: '#8b929e', caucho: '#1d1726', crema: '#f3ead9', tinta: '#efe6f5' },
+    claro: { madera: '#a27a5e', vetaOscura: '#86604a', vetaClara: '#bd977a', tabla: '#eadccb', hueco: '#c9b59e', veta: '#e0cfbb', sombra: '60,38,52', acero: '#9aa1ab', tuerca: '#7d8590', caucho: '#3a3145', crema: '#fffaf2', tinta: '#2d2340', neutra: '#8d8499' },
+    oscuro: { madera: '#6e5248', vetaOscura: '#563e36', vetaClara: '#8a6a5c', tabla: '#382d45', hueco: '#261e30', veta: '#3f3350', sombra: '6,3,12', acero: '#a8afba', tuerca: '#8b929e', caucho: '#1d1726', crema: '#f3ead9', tinta: '#efe6f5', neutra: '#a79db5' },
   };
   function texturaTablero(T, M, ancho, alto, sombras) {
     const n = 512, cv = document.createElement('canvas'); cv.width = n; cv.height = Math.round(n * alto / ancho);
@@ -204,7 +205,7 @@
     }
 
     for (const w of d.ruedas) {
-      const col = h.varCss(`--${w.color}`, HEX[w.color] || '#777'), R = w.r * k, c = P(w.centro);
+      const col = w.color ? h.varCss(`--${w.color}`, HEX[w.color] || '#777') : M.neutra, R = w.r * k, c = P(w.centro);
       const giro = new T.Group(); giro.position.copy(c); grupo.add(giro);
       const cuerpo = new T.Group(); giro.add(cuerpo);
       let toque;

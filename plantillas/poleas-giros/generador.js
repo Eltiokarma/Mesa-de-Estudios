@@ -129,7 +129,7 @@
       alternativas = P.armar({ correcta, rng, negativos: true, texto: x => (x === 1 ? '1 polea' : `${x} poleas`), errores: variantes.map(([id, L, e]) => h(id, L.length, e)) });
     }
     return {
-      id: `poleas-giros#${semilla}`, variables, enunciado, pregunta, datos: '', alternativas, solucion,
+      id: `poleas-giros#${semilla}`, variables, enunciado, pregunta, datos: ['La faja abierta y el mismo eje conservan el sentido de giro.', 'La faja cruzada y el contacto lo invierten.'], alternativas, solucion,
       respuesta: { valor: correcta, unidad: modo === 'cuales' ? '' : 'poleas' },
       _datos: { tipo: 'sentido', modo, n, uniones, sA, pedido },
     };
@@ -202,7 +202,7 @@
     const alternativas = P.armar({ correcta, errores, rng, negativos: true, texto: mueve });
     if (!alternativas.some(a => Math.sign(a.valor) !== Math.sign(correcta))) return null;
     return {
-      id: `poleas-giros#${semilla}`, variables, enunciado, pregunta, datos: '', alternativas, solucion,
+      id: `poleas-giros#${semilla}`, variables, enunciado, pregunta, datos: ['Garganta: el canal de la polea donde se enrolla la cuerda.', 'En un mismo eje, lo enrollado va como el radio de la garganta.', 'Con faja, el largo es igual en las dos gargantas que une.'], alternativas, solucion,
       respuesta: { valor: correcta, unidad: 'cm' },
       _datos: { tipo: 'bloques', modo, d, xSube, ladoX, ladoY, rx, ry, pf, qf, cruzada },
     };
@@ -251,7 +251,7 @@
     ];
     const alternativas = P.armar({ correcta, errores, rng, texto: x => `${f(x)} vuelta${x === 1 ? '' : 's'}` });
     return {
-      id: `poleas-giros#${semilla}`, variables, enunciado, pregunta, datos: '', alternativas, solucion,
+      id: `poleas-giros#${semilla}`, variables, enunciado, pregunta, datos: ['Las marcas vuelven a juntarse cuando pasó un múltiplo común de lo que tarda cada una.', 'MCM: el menor múltiplo común, mayor que 0.'], alternativas, solucion,
       respuesta: { valor: correcta, unidad: 'vueltas' },
       _datos: { tipo: 'coincidencias', modo, a, b, n },
     };
