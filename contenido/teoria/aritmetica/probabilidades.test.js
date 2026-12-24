@@ -462,3 +462,11 @@ test('auditoría 2: en los ejemplos, toda letra de una fórmula de los Datos est
   assert.ok(ejemploDe('Salió roja').datos.some(d => /^P\(U2 \| R\)/.test(d)));
   assert.ok(ejemploDe('Salió azul').datos.some(d => /^P\(U1 \| Z\)/.test(d)));
 });
+test('auditoría 2: textos puntuales (el premio se «recibe», el menos es «−», ninguna fracción repetida «3/8 = 3/8»)', () => {
+  assert.ok(/recibes 12 soles/.test(ejemploDe('Pagas por jugar').enunciado));
+  for (const I of def.ideas) for (const e of I.ejemplos) {
+    const t = e.solucion.map(p => `${plano(p.texto)} ${plano(p.ecuacion)}`).join(' ');
+    assert.ok(!/(^|[^\d,/])-\d/.test(t), `${e.titulo}: guion en lugar de «−» (${t})`);
+    assert.ok(!/(^|[.:] |\s{2,})(\d+\/\d+) = \2(\s|$)/.test(t), `${e.titulo}: fracción repetida (${t})`);
+  }
+});
