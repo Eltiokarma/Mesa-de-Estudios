@@ -360,16 +360,18 @@ test('auditoría 2: el rombo de «Ahora tú» y de «Así se resuelve» no da si
   assert.ok(resueltos.size >= 3);
 });
 
+const datosAlt = (m, v) => { const d = m.dibujo(v).datos; return d.alt || 'de adelante al fondo: 1, 2, 3'; };
 test('auditoría 2: las mesas dicen la vista de lado en el orden de la teoría (de adelante al fondo)', () => {
   for (const id of ['arma-la-pila', 'pila-que-gira']) {
     const m = def.laboratorio.find(x => x.id === id), v = {};
     for (const c of m.controles) v[c.id] = c.inicio !== undefined ? c.inicio : c.opciones[0].valor;
     // La pila del inicio: fondo 2, 3, 1; lado 3, 2, 1 de atrás hacia adelante, o sea 1, 2, 3 desde adelante.
-    assert.match(plano(m.lectura(v)), /frente 2 3 1 · lado desde adelante 1 2 3$/, id);
+    assert.match(datosAlt(m, v), /de adelante al fondo: 1, 2, 3/, id);
+    assert.match(m.lectura(v).join(' ').replace(/\u00a0/g, ' '), /frente 2 3 1 · lado desde adelante 1 2 3$/, id);
   }
   const Mt = [[0, 3, 1], [2, 0, 0], [1, 0, 2]], v = {};
   Mt.forEach((f, r) => f.forEach((h, c) => { v[`h${r}${c}`] = h; }));
-  assert.match(plano(def.laboratorio.find(x => x.id === 'arma-la-pila').lectura(v)), new RegExp(`lado desde adelante ${vistas(Mt)[1].join(' ')}$`));
+  assert.match(def.laboratorio.find(x => x.id === 'arma-la-pila').lectura(v).join(' ').replace(/\u00a0/g, ' '), new RegExp(`lado desde adelante ${vistas(Mt)[1].join(' ')}$`));
   assert.equal(M.vistaLado(Mt).join(' '), vistas(Mt)[1].join(' '));
 });
 

@@ -2027,7 +2027,7 @@
     consigna: 'Sube o baja cada casilla de la planta. Abajo y a la derecha salen solas las vistas de frente y de lado.',
     controles: CASILLAS.map(([i, c]) => ({ id: `h${i}${c}`, etiqueta: `${['Fondo', 'Medio', 'Adelante'][i]} ${c + 1}`, min: 0, max: 3, paso: 1, inicio: PILAS[0][i][c], decimales: 0, color: 'c-o' })),
     dibujo: val => ({ datos: datosPila(val), estado: {} }),
-    lectura: val => { const M = pilaDe(val), v = vistaDe(M); return [`${plural(suma(M), 'cubito', 'cubitos')} · frente ${v.fr.join(' ')} · lado desde adelante ${v.la.slice().reverse().join(' ')}`]; },
+    lectura: val => { const M = pilaDe(val), v = vistaDe(M); return [`${plural(suma(M), 'cubito', 'cubitos')} · frente\u00a0${v.fr.join('\u00a0')} · lado desde adelante\u00a0${v.la.slice().reverse().join('\u00a0')}`]; },
     // Cada casilla tiene su manija a la derecha del número: arriba es 3 cubitos; abajo, ninguno.
     arrastres: CASILLAS.map(([i, c]) => ({ id: `casilla-${i}-${c}`, etiqueta: `altura de ${['fondo', 'medio', 'adelante'][i]} ${c + 1}`, color: 'c-o',
       donde: val => { const g = TAB().geometria(datosPila(val)), p = g.centro(i, c); return { x: p.x + 15, y: p.y + 13 - 26 * val[`h${i}${c}`] / 3 }; },
@@ -2069,7 +2069,7 @@
     return {
       celdas: celdas.map(p => ({ p })), piso: [3, 3],
       sombras: val.som === 1 ? { frente: colum(v.fr), lado: colum(filas) } : undefined,
-      alt: `Pila de ${plural(celdas.length, 'cubito', 'cubitos')} sobre una base de 3 × 3. Vista de frente: ${v.fr.join(', ')}; vista de lado: ${v.la.join(', ')}.`,
+      alt: `Pila de ${plural(celdas.length, 'cubito', 'cubitos')} sobre una base de 3 × 3. Vista de frente: ${v.fr.join(', ')}; vista de lado, de adelante al fondo: ${v.la.slice().reverse().join(', ')}.`,
     };
   }
   const cubitosPila = val => MC.solido({ alturas: alturas3d(pila3d(val)) }).length;
@@ -2083,7 +2083,7 @@
       { id: 'som', etiqueta: 'Vistas en las paredes', opciones: [{ valor: 1, texto: 'A la vista' }, { valor: 0, texto: 'Ocultas' }] },
     ],
     dibujo: val => ({ datos: datosPila3d(val), estado: {} }),
-    lectura: val => { const v = vistaDe(pila3d(val)); return [`${plural(cubitosPila(val), 'cubito', 'cubitos')} · frente ${v.fr.join(' ')} · lado desde adelante ${v.la.slice().reverse().join(' ')}`]; },
+    lectura: val => { const v = vistaDe(pila3d(val)); return [`${plural(cubitosPila(val), 'cubito', 'cubitos')} · frente\u00a0${v.fr.join('\u00a0')} · lado desde adelante\u00a0${v.la.slice().reverse().join('\u00a0')}`]; },
     // Retos: los cubitos los cuenta el mismo motor que los dibuja; las vistas, vistaDe.
     invitaciones: [
       { texto: 'Busca la pila con menos cubitos que deja estas mismas vistas.',
