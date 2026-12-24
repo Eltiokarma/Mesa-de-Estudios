@@ -39,7 +39,7 @@ function comprobar(v, c) {
     case 'distFoco': { assert.equal(v.P[0] ** 2, 4 * v.p * v.P[1]); assert.equal(num(bien), Math.hypot(v.P[0], v.P[1] - v.p)); break; }
     case 'ecElipse': { assert.ok(v.a > v.c && v.b > 0 && v.a * v.a - v.c * v.c === v.b * v.b); const F = ecuacion(bien), f2 = v.vert ? [0, v.a] : [v.a, 0], g2 = v.vert ? [v.b, 0] : [0, v.b]; assert.ok(cero(F, ...f2) && cero(F, ...g2), bien); break; }
     case 'focosElipse': { assert.ok(v.a > v.c && v.b > 0 && v.a * v.a - v.b * v.b === v.c * v.c); assert.equal(bien, v.vert ? `(0; ${v.c}) y (0; −${v.c})` : `(${v.c}; 0) y (−${v.c}; 0)`); break; }
-    case 'extremos': { const a = (v.m + v.M) / 2, c = (v.M - v.m) / 2; assert.ok(a > c && c > 0); assert.equal(num(bien.replace(' km', '')), Math.sqrt(a * a - c * c)); break; }
+    case 'extremos': { const a = (v.m + v.M) / 2, c = (v.M - v.m) / 2; assert.ok(a > c && c > 0); assert.equal(num(bien.replace(' millones de km', '')), Math.sqrt(a * a - c * c)); break; }
     case 'ecHip': { assert.ok(v.c > v.a && v.a * v.a + v.b * v.b === v.c * v.c); const F = ecuacion(bien), V = v.vert ? [0, v.a] : [v.a, 0]; assert.ok(cero(F, ...V), bien);
       const lejos = 1e3, P = v.vert ? [lejos, (v.a / v.b) * Math.sqrt(lejos * lejos + v.b * v.b)] : [Math.sqrt(1 + (lejos / v.b) ** 2) * v.a, lejos]; assert.ok(Math.abs(F(...P)) < 1e-6, bien); break; }
     case 'asintotas': { const m = v.vert ? fr(v.a, v.b) : fr(v.b, v.a), q = m.includes('/') ? `(${m})` : m; assert.equal(bien, `y = ${q}x e y = −${q}x`); break; }
@@ -163,4 +163,75 @@ test('ninguna mesa del laboratorio dice la respuesta de una Predice', () => {
 test('las mesas del laboratorio se conservan con sus ids y en su orden', () => {
   assert.deepEqual(def.laboratorio.map(m => m.id), ['esferas-dandelin', 'cono-corte', 'foco-y-directriz', 'cuerda-libre', 'recta-y-parabola']);
   assert.deepEqual(def.ideas.map(i => i.id), ['lugar-geometrico', 'lugar-parabola', 'elipse', 'hiperbola', 'recta-tangente', 'rotacion-ecuacion-general']);
+});
+
+test('en el Juega ningún rótulo pisa a otro en toda la grilla de controles (P sobre un foco o el centro)', () => {
+  const pisa = (a, b) => a[0] < b[2] - 1 && b[0] < a[2] - 1 && a[1] < b[3] - 1 && b[1] < a[3] - 1;
+  let figuras = 0;
+  for (const i of def.ideas) {
+    const j = i.juega, vals = j.controles.map(c => { const l = []; for (let x = c.min; x <= c.max + 1e-9; x += c.paso) l.push(Math.round(x * 1e6) / 1e6); return l; });
+    const casos = vals.reduce((acc, l, k) => acc.flatMap(o => l.map(x => ({ ...o, [j.controles[k].id]: x }))), [{}]);
+    for (const v of casos) {
+      const svg = TC.dibujar(j.dibujo(v).datos), ts = svg.match(/<text[^>]*>[^<]*<\/text>/g) || [];
+      const cajas = ts.map(TC.cajaTexto); figuras++;
+      for (let a = 0; a < ts.length; a++) for (let b = a + 1; b < ts.length; b++) assert.ok(!pisa(cajas[a], cajas[b]), `${i.id} ${JSON.stringify(v)}: ${ts[a].replace(/<[^>]*>/g, '')} × ${ts[b].replace(/<[^>]*>/g, '')}`);
+    }
+  }
+  assert.ok(figuras > 200);
+});
+
+// Lector en frío (24 dic): en La regla de las seis ideas los rótulos se montaban sobre curvas, rectas y números.
+test('en Predice, Mira, La regla y Así se resuelve ningún rótulo pisa a otro ni lo cruza un trazo (números de los ejes incluidos)', () => {
+  const TP = require('../../../nucleo/kit/piezas/trig-plano.js');
+  const corta = (c, x1, y1, x2, y2) => { let t0 = 0, t1 = 1; const dx = x2 - x1, dy = y2 - y1; for (const [p, q] of [[-dx, x1 - c[0]], [dx, c[2] - x1], [-dy, y1 - c[1]], [dy, c[3] - y1]]) { if (p === 0) { if (q < 0) return false; continue; } const r = q / p; if (p < 0) { if (r > t1) return false; if (r > t0) t0 = r; } else { if (r < t0) return false; if (r < t1) t1 = r; } } return true; };
+  const pisa = (a, b) => a[0] < b[2] - 1 && b[0] < a[2] - 1 && a[1] < b[3] - 1 && b[1] < a[3] - 1;
+  const estados = [];
+  for (const i of def.ideas) {
+    estados.push([`${i.id} predice`, i.predice.dibujo.datos, {}], [`${i.id} revelar`, i.predice.revelar.datos, {}], [`${i.id} regla`, i.regla.dibujo.datos, i.regla.dibujo.estado || {}]);
+    (i.mira.pasos || []).forEach((p, k) => estados.push([`${i.id} mira ${k + 1}`, i.mira.datos, p.estado || {}]));
+    for (let s = 0; s < 30; s++) for (const p of i.resuelve.generar(s).pasos) if (p.dibujo) estados.push([`${i.id} resuelve ${s}`, p.dibujo.datos, p.dibujo.estado || {}]);
+  }
+  let n = 0;
+  for (const [q, d, est] of estados) {
+    if (!d || !d.ventana) continue;
+    const g = TP.geometria(d), corte = est.corte || 0, ve = e => (e.desde || 0) <= corte && !(e.hasta < corte), tr = [];
+    const linea = l => { for (let i = 1; i < l.length; i++) if (l[i - 1] && l[i]) tr.push([l[i - 1][0], l[i - 1][1], l[i][0], l[i][1]]); };
+    for (const cv of d.curvas || []) if (ve(cv)) linea((cv.puntos || []).map(p => (p && isFinite(p[0]) && isFinite(p[1]) ? [g.X(p[0]), g.Y(p[1])] : null)));
+    for (const e of d.segmentos || []) if (ve(e)) linea([[g.X(e.de[0]), g.Y(e.de[1])], [g.X(e.a[0]), g.Y(e.a[1])]]);
+    for (const r of d.rectas || []) if (ve(r)) linea(r.y !== undefined ? [[g.x0, g.Y(r.y)], [g.x1, g.Y(r.y)]] : [[g.X(r.x), g.y0], [g.X(r.x), g.y1]]);
+    const ts = TC.dibujar(d, est).match(/<text[^>]*>[^<]*<\/text>/g) || [], cj = ts.map(TC.cajaTexto), txt = t => t.replace(/<[^>]*>/g, '');
+    n++;
+    for (let a = 0; a < ts.length; a++) {
+      for (let b = a + 1; b < ts.length; b++) assert.ok(!pisa(cj[a], cj[b]), `${q}: «${txt(ts[a])}» × «${txt(ts[b])}»`);
+      const c = [cj[a][0] + 1, cj[a][1] + 1, cj[a][2] - 1, cj[a][3] - 1];
+      assert.ok(!tr.some(t => corta(c, ...t)), `${q}: un trazo cruza «${txt(ts[a])}»`);
+    }
+  }
+  assert.ok(n >= 40);
+});
+
+// Auditoría (24 dic): en los tipos numéricos la correcta quedaba siempre entre los otros (nunca la mayor ni la menor), un
+// distractor decía «radio √-15», y las explicaciones decían «así sale» tras el paso correcto.
+test('la correcta no se adivina por tamaño: en cada idea ningún puesto (de menor a mayor) pasa del 45 %', () => {
+  const val = t => { const s = plano(t).replace(/ millones de km$|°/g, '').replace(/[\s ]/g, '').replace(/−/g, '-').replace(/,/g, '.'); let m;
+    if ((m = s.match(/^(-?\d*)√(\d+)$/))) return (m[1] === '' ? 1 : m[1] === '-' ? -1 : +m[1]) * Math.sqrt(+m[2]);
+    return /^-?\d+(\.\d+)?$/.test(s) ? +s : NaN; };
+  for (const i of def.ideas) {
+    const cuenta = [0, 0, 0, 0]; let n = 0;
+    for (let s = 0; s < 300; s++) {
+      const c = i.ahoraTu.generar(s), v = c.opciones.map(o => val(o.texto));
+      if (v.some(Number.isNaN)) continue;
+      const k = c.opciones.findIndex(o => o.correcta); cuenta[v.filter(x => x < v[k] - 1e-12).length]++; n++;
+    }
+    if (n >= 20) for (const x of cuenta) assert.ok(x / n <= 0.45, `${i.id}: ${cuenta.join(', ')} de ${n}`);
+  }
+});
+
+test('cada distractor generado termina en su propio valor, sin «así sale», y ninguno es imposible', () => {
+  for (const i of def.ideas) for (let s = 0; s < 300; s++) for (const caso of [i.ahoraTu.generar(s)]) for (const o of caso.opciones) {
+    if (o.correcta) continue;
+    assert.ok(o.siFuera.endsWith(`Con ese tropiezo sale ${plano(o.texto)}.`), `${i.id} ${s}: ${o.siFuera}`);
+    assert.ok(!/así sale/.test(o.siFuera) && !/√-|√−|√0/.test(plano(o.texto)), `${i.id} ${s}: ${plano(o.texto)}`);
+  }
+  for (let s = 0; s < 300; s++) { const c = idea('elipse').ahoraTu.generar(s); if (c._v.tipo === 'extremos') assert.match(plano(c.pregunta), /Sol/); }
 });

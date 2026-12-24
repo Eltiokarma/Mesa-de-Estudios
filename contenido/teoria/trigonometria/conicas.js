@@ -102,8 +102,9 @@
 
   // ---------- Opciones y casos ----------
   // mal(id, texto, error, bien, pero): la explicación empieza por lo que el alumno hizo bien, dice por qué falla y termina
-  // en el valor de esa opción.
-  const mal = (id, texto, error, bien, pero) => ({ id, texto, error, siFuera: `Bien ${bien}. Pero ${pero}; así sale ${texto}.` });
+  // en el valor de esa opción. «pero» dice a veces el paso correcto: por eso el cierre nombra el tropiezo y no dice «así
+  // sale», que se leía como si el paso correcto diera la opción mala (auditoría, 24 dic).
+  const mal = (id, texto, error, bien, pero) => ({ id, texto, error, siFuera: `Bien ${bien}. Pero ${pero}. Con ese tropiezo sale ${texto}.` });
   function opciones(correcta, ...l) {
     const vistos = new Set(), out = [];
     for (const o of [{ id: 'c', texto: correcta, correcta: true }, ...l]) {
@@ -156,7 +157,7 @@
     cab: 'En la hipérbola, c² = a² + b²',
     dif: 'En la hipérbola, |PF₁ − PF₂| = 2a',
     asin: 'Asíntotas de x²/a² − y²/b² = 1: y = (b/a)x e y = −(b/a)x',
-    disc: 'Una ecuación de segundo grado tiene una raíz doble si su discriminante Δ vale 0',
+    disc: 'En ax² + bx + c = 0, el discriminante es Δ = b² − 4ac; hay una raíz doble si Δ = 0',
     sust: 'Para cortar una recta con una curva, se reemplaza la recta en la ecuación de la curva',
     drecta: 'Distancia de (0; 0) a la recta Ax + By = C: |C| ÷ √(A² + B²)',
     gen: 'En la ecuación general, A acompaña a x², B a xy y C a y²',
@@ -202,7 +203,8 @@
       curvas: [circ(ESTACA[0], ESTACA[1], CUERDA, { discontinua: true })],
       segmentos: [{ de: ESTACA, a: [v.x, v.y], color: 'f', rotulo: 'd' }],
       puntos: [{ x: v.x, y: v.y, color: borde ? 'f' : undefined, rotulo: 'P', lado: v.x >= ESTACA[0] ? 'se' : 'so' }],
-      rotulos: [{ x: ESTACA[0] - 0.45, y: ESTACA[1] - 0.85, texto: '(1; 2)', ancla: 'end' }],
+      // El rótulo de la estaca va del lado contrario a P, para que la cuerda no lo cruce.
+      rotulos: [{ x: ESTACA[0] + (v.x > ESTACA[0] ? -0.45 : 0.45), y: ESTACA[1] + (v.y > ESTACA[1] ? -0.85 : 0.55), texto: '(1; 2)', ancla: v.x > ESTACA[0] ? 'end' : 'start' }],
       // La tiza se oculta pegada a la estaca (a 1,5 o menos): ahí taparía su cabeza, y P sigue a la vista.
       objetos: [{ tipo: 'estaca', x: ESTACA[0], y: ESTACA[1] }, ...(Math.hypot(v.x - ESTACA[0], v.y - ESTACA[1]) > 1.5 ? [{ tipo: 'tiza', x: v.x, y: v.y }] : [])],
       alt: `Estaca en (1; 2), cuerda de 5 y tiza en P${par(v.x, v.y)}, a ${f(Math.sqrt(d2))} de la estaca`,
@@ -235,7 +237,9 @@
       ops: opciones(bien,
         mal('signo', t(-h, -k, f(rr)), 'H-SIGNO', 'completar los dos cuadrados', `el centro tiene el signo contrario al número que acompaña a x y a y: ${f(D)}x da x = ${f(h)}`),
         mal('cuadrado', t(h, k, f(rr * rr)), 'H-RADIO', `hallar ${f(rr * rr)} al otro lado`, 'ese número es r², y el radio es su raíz'),
-        otroG > 0 && Number.isInteger(Math.sqrt(otroG)) ? mal('g', t(h, k, f(Math.sqrt(otroG))), 'CC-G', 'sumar los cuadrados que se completan', `${f(G)} pasa al otro lado con el signo cambiado`) : mal('g', t(h, k, raiz(otroG)), 'CC-G', 'sumar los cuadrados que se completan', `${f(G)} pasa al otro lado con el signo cambiado`)),
+        otroG > 0 ? mal('g', t(h, k, Number.isInteger(Math.sqrt(otroG)) ? f(Math.sqrt(otroG)) : raiz(otroG)), 'CC-G', 'sumar los cuadrados que se completan', `${f(G)} pasa al otro lado con el signo cambiado`)
+          // Con el signo de G cambiado, el lado derecho no siempre es positivo (salía «radio √-15»): ahí va otro error real.
+          : mal('mitad', t(2 * h, 2 * k, f(rr)), 'H-MITAD', 'hallar el radio', `el centro sale de dividir entre −2 el número que acompaña a x: ${f(D)} ÷ (−2) = ${f(h)}`)),
       sol: ['Se completan los dos cuadrados y se pasa el número suelto al otro lado.', `${cuad('x', h)} + ${cuad('y', k)} = ${f(h * h)} + ${f(k * k)}${mas(-G)} = ${f(rr * rr)}`, `r = √(${f(rr * rr)}) = ${f(rr)}`],
       pasos: [P('pide', 'Piden el centro y el radio: hay que llevar la ecuación a la forma con los dos cuadrados.'), P('datos', 'Agrupo los términos de x y los de y.', `${suma([[1, 'x²'], [D, 'x']])} + ${suma([[1, 'y²'], [E, 'y']])} = ${f(-G)}`),
         P('regla', `Para completar el cuadrado se suma el cuadrado de la mitad del número que acompaña a la letra: ${f(h * h)} para x y ${f(k * k)} para y, a los dos lados.`, `${cuad('x', h)} + ${cuad('y', k)} = ${f(-G)} + ${f(h * h)} + ${f(k * k)}`),
@@ -276,8 +280,8 @@
       ['El 10 es el diámetro y el 25 es r². El 7 promedia 8 y 6, y el 4 es la mitad de 8.']], '5', { alt: alt('5', 0, ['10', '25', '7', '4']) }),
     ej(3, 'Dos condiciones a la vez', 'Un punto está a 5 del origen y a la misma distancia de (0; 0) que de (0; 8). ¿Cuáles son los dos puntos posibles?', [DAT.circ, DAT.medio], [['Por la segunda condición, el punto está en la mediatriz, la recta y = 4.', 'y = 4'], ['Por la primera, está en x² + y² = 25.', 'x² + 16 = 25', 'x = 3 o x = −3'],
       ['(4; 3) y (−4; 3) cambian x por y. (3; 4) y (3; −4) dejan la x fija. (0; 4) y (0; −4) no están a 5 del origen, y (5; 4) y (−5; 4) están a √41.']], '(3; 4) y (−3; 4)', { alt: alt('(3; 4) y (−3; 4)', 3, ['(4; 3) y (−4; 3)', '(3; 4) y (3; −4)', '(0; 4) y (0; −4)', '(5; 4) y (−5; 4)']) }),
-    ej(3, 'Lo más lejos posible', '¿Cuál es la mayor distancia entre el punto (10; 8) y un punto de la circunferencia (x − 2)² + (y − 2)² = 9?', [DAT.dist], [['La distancia del punto al centro es la de la recta que pasa por los dos.', '√(8² + 6²) = 10'], ['El punto más lejano está al otro lado del centro: se suma el radio.', '10 + 3 = 13'],
-      ['El 7 es la menor distancia, 10 − 3. El 10 llega solo al centro, el 19 suma el cuadrado del radio y el 16 suma los catetos 8 y 6 y le resta el radio.']], '13', { alt: alt('13', 1, ['7', '10', '19', '16']) }),
+    ej(3, 'Lo más lejos posible', '¿Cuál es la mayor distancia entre el punto (10; 8) y un punto de la circunferencia (x − 2)² + (y − 2)² = 9?', [DAT.dist], [['El centro es (2; 2) y el radio, 3. Del punto (10; 8) al centro hay 10 − 2 = 8 a lo ancho y 8 − 2 = 6 a lo alto.', '√(8² + 6²) = 10'], ['El punto más lejano está al otro lado del centro: se suma el radio.', '10 + 3 = 13'],
+      ['El 7 es la menor distancia, 10 − 3. El 10 llega solo al centro, el 19 suma el cuadrado del radio y el 17 suma los catetos 8 y 6 en vez de usar la distancia, y le suma el radio.']], '13', { alt: alt('13', 1, ['7', '10', '19', '17']) }),
     ej(3, 'La mediatriz corta un eje', 'La mediatriz del segmento que va de (1; 2) a (5; 6) corta al eje x. ¿En qué punto?', [DAT.medio, DAT.perp], [['La mediatriz pasa por el punto medio, (3; 4), con pendiente −1, perpendicular a la pendiente 1 del segmento.', 'y − 4 = −(x − 3)', 'y = −x + 7'], ['En el eje x, y vale 0.', '0 = −x + 7', 'x = 7'],
       ['El (3; 0) copia la x del punto medio. El (0; 7) es el corte con el eje y. El (−1; 0) usa la pendiente 1 del segmento sin cambiarla, y el (3; 4) es el punto medio.']], '(7; 0)', { alt: alt('(7; 0)', 4, ['(3; 0)', '(0; 7)', '(−1; 0)', '(3; 4)']) }),
   ];
@@ -415,13 +419,24 @@
       resp: bien, _v: { tipo: 'desdeEc', p: pp, eje } };
   }
   // distFoco: un punto de x² = 4py está a PD de la directriz, que es lo mismo que PF.
+  // Los distractores cambian con la variante para que la correcta no quede siempre entre los otros (auditoría, 24 dic):
+  // y < y + p < √(x² + y²) < y + 2p; |x| ≤ y + p; y − p < y. Variantes 0 a 4: la correcta es la 2.ª, la mayor, la menor,
+  // la 3.ª y la menor.
+  function distFocoMal(v, Pp, pp) {
+    const y = Pp[1], M = {
+      origen: mal('origen', raiz(Pp[0] ** 2 + y ** 2), 'D-DIST', 'usar la fórmula de la distancia', 'se midió hasta el vértice (0; 0), no hasta el foco'),
+      altura: mal('altura', f(y), 'H-FOCO', 'mirar la altura del punto', 'eso mide hasta el eje x, y la directriz está más abajo'),
+      '2p': mal('2p', f(y + 2 * pp), 'H-MITAD', 'sumar la altura del punto y la distancia a la directriz', `la directriz está a p = ${f(pp)} debajo del vértice, no a 2p`),
+      resta: mal('resta', f(y - pp), 'H-SIGNO', 'medir hasta la directriz', `la directriz está debajo del eje x, en y = ${f(-pp)}: la distancia es ${f(y)} + ${f(pp)}, no ${f(y)} − ${f(pp)}`),
+      horizontal: mal('horizontal', f(Math.abs(Pp[0])), 'D-DIST', 'medir una distancia del punto', 'esa es la distancia al eje de la parábola, en horizontal, y se pide la distancia al foco'),
+      '4p': mal('4p', f(y + 4 * pp), 'H-FOCO', 'sumar la altura del punto y la distancia a la directriz', `la directriz está a p = ${f(pp)} del vértice, y ${f(4 * pp)} es 4p, el número de la ecuación`),
+    };
+    return [['origen', 'altura', '2p'], ['altura', 'resta', 'horizontal'], ['2p', 'origen', '4p'], ['altura', 'resta', '2p'], ['origen', '2p', '4p']][v % 5].map(k => M[k]);
+  }
   function casoDistFoco(r) {
     const pp = r.ent(1, 4), t = r.ent(1, 3) * r.signo(), Pp = [2 * pp * t, pp * t * t], dF = Pp[1] + pp, ec = ecParab(pp, 'y');
     return { pregunta: `El punto ${par(...Pp)} está en la parábola ${ec}. ¿A qué distancia está del foco?`, datos: [DAT.parab, DAT.pfpd],
-      ops: opciones(f(dF),
-        mal('origen', raiz(Pp[0] ** 2 + Pp[1] ** 2), 'D-DIST', 'usar la fórmula de la distancia', 'se midió hasta el vértice (0; 0), no hasta el foco'),
-        mal('altura', f(Pp[1]), 'H-FOCO', 'mirar la altura del punto', 'eso mide hasta el eje x, y la directriz está más abajo'),
-        mal('2p', f(Pp[1] + 2 * pp), 'H-MITAD', 'sumar la altura del punto y la distancia a la directriz', `la directriz está a p = ${f(pp)} debajo del vértice, no a 2p`)),
+      ops: opciones(f(dF), ...distFocoMal(r.variante || 0, Pp, pp)),
       sol: ['La distancia al foco es igual a la distancia a la directriz.', `p = ${f(pp)}`, `PF = PD = ${f(Pp[1])} + ${f(pp)} = ${f(dF)}`],
       pasos: [P('pide', 'Piden PF, la distancia del punto al foco.'), P('datos', `En ${ec}, 4p = ${f(4 * pp)}: el foco es (0; ${f(pp)}) y la directriz, y = ${f(-pp)}.`),
         P('regla', 'En la parábola, cada punto está tan lejos del foco como de la directriz.', 'PF = PD'), P('cuentas', 'La distancia a la directriz horizontal se mide en vertical.', `PD = ${f(Pp[1])} − (${f(-pp)}) = ${f(dF)}`),
@@ -447,7 +462,7 @@
       ['x = 2 pasa por el foco. y = −2 cambia el eje. x = −8 usa 4p, y x = −4 olvida multiplicar por la x del punto, 2.']], 'x = −2', { alt: alt('x = −2', 0, ['x = 2', 'y = −2', 'x = −8', 'x = −4']) }),
     ej(3, 'Una cuerda horizontal', 'En la parábola x² = 8y, una cuerda horizontal mide 16. ¿A qué distancia del vértice está esa cuerda?', [DAT.parab], [['La cuerda va de x = −8 a x = 8: sus extremos están a 8 del eje.', 'x = 8'], ['Se reemplaza en la ecuación.', '8² = 8y', 'y = 8'],
       ['El 32 usa la cuerda entera, 16² ÷ 8. El 2 es p. El 16 es el largo de la cuerda, y el 64 olvida dividir entre 8.']], '8', { alt: alt('8', 2, ['32', '2', '16', '64']) }),
-    ej(3, 'Entre el foco y la directriz', 'El foco de una parábola es (3; 5) y su directriz es y = 1. ¿Cuál es su vértice?', [DAT.pfpd], [['El vértice está en el eje de la curva, la recta x = 3.', 'x = 3'], ['Está tan lejos del foco como de la directriz: a mitad de camino.', '(5 + 1) ÷ 2 = 3'],
+    ej(3, 'Entre el foco y la directriz', 'El foco de una parábola es (3; 5) y su directriz es y = 1. ¿Cuál es su vértice?', [DAT.pfpd], [['El eje de la curva pasa por el foco y es perpendicular a la directriz horizontal: es la recta x = 3, y el vértice está en él.', 'x = 3'], ['Está tan lejos del foco como de la directriz: a mitad de camino.', '(5 + 1) ÷ 2 = 3'],
       ['El (3; 1) está en la directriz y el (3; 5) es el foco. El (3; 4) no queda a la mitad, y el (0; 3) deja la x en 0.']], '(3; 3)', { alt: alt('(3; 3)', 4, ['(3; 1)', '(3; 5)', '(3; 4)', '(0; 3)']) }),
     ej(3, 'Diez del foco', 'Un punto de la parábola y² = 12x está a 10 del foco. ¿Cuál es su coordenada x?', [DAT.parab, DAT.pfpd], [['Aquí p = 3: la directriz es x = −3.', 'p = 3'], ['La distancia a la directriz es x + 3, y vale lo mismo que la distancia al foco.', 'x + 3 = 10', 'x = 7'],
       ['El 13 resta 3 en vez de sumarlo. El 10 toma la distancia como si fuera la x. El 3 es p, y el 25/3 usa el 10 como la y del punto.']], '7', { alt: alt('7', 1, ['13', '10', '3', '25/3']) }),
@@ -497,7 +512,7 @@
     },
     predice: {
       pregunta: 'Ahora el foco está en (0; −2) y la directriz es la recta y = 2. ¿Qué ecuación cumplen los puntos que están a igual distancia de los dos?',
-      datos: ['El vértice está en (0; 0), a mitad de camino', 'El foco está 2 unidades debajo del vértice'],
+      datos: ['Cada punto de la curva está a la misma distancia del foco que de la directriz', 'Un punto cualquiera de la curva tiene coordenadas (x; y)'],
       voz: 'Piensa hacia dónde se abre la curva.',
       opciones: [
         { id: 'c', texto: 'x² = −8y', correcta: true },
@@ -588,12 +603,20 @@
   const EXTREMOS = [[1, 9], [2, 8], [4, 9], [1, 16], [3, 12], [4, 16], [2, 18], [8, 18], [9, 16]];
   function casoExtremos(r) {
     const [m, M] = r.uno(EXTREMOS), k = r.uno([100, 1000]), mm = m * k, MM = M * k, a = (mm + MM) / 2, cc = (MM - mm) / 2, bb = Math.sqrt(mm * MM);
-    const u = v => `${f(v)} km`;
-    return { pregunta: `Un satélite da vueltas en una elipse con un foco en el centro de la Tierra. Su menor distancia a ese centro es ${u(mm)} y la mayor, ${u(MM)}. ¿Cuánto mide el semieje menor de su órbita?`, datos: [DAT.bac, 'Las distancias menor y mayor al foco están en los extremos del eje mayor'],
-      ops: opciones(u(bb),
-        mal('a', u(a), 'ELI-C', `hallar a = ${u(a)}`, 'ese es el semieje mayor; falta b² = a² − c²'),
-        mal('usa-c', u(cc), 'D-DIF', `hallar c = ${u(cc)}`, 'esa es la distancia del centro al foco, no el semieje menor'),
-        mal('suma', u(Math.round(Math.sqrt(a * a + cc * cc))), 'H-SUMA', 'hallar a y c', 'en la elipse se resta: b² = a² − c²')),
+    // Un asteroide alrededor del Sol (antes, un satélite a 100 km del centro de la Tierra: bajo tierra; auditoría, 24 dic).
+    const u = v => `${f(v)} millones de km`;
+    return { pregunta: `Un asteroide da vueltas en una elipse con el Sol en un foco. Su menor distancia al Sol es ${u(mm)} y la mayor, ${u(MM)}. ¿Cuánto mide el semieje menor de su órbita?`, datos: [DAT.bac, 'Las distancias menor y mayor al foco están en los extremos del eje mayor'],
+      ops: opciones(u(bb), ...(() => {
+        // Variantes (auditoría, 24 dic): antes la correcta era siempre la 2.ª menor de las cuatro.
+        const M = {
+          a: mal('a', u(a), 'ELI-C', `hallar a = ${u(a)}`, 'ese es el semieje mayor; falta b² = a² − c²'),
+          c: mal('usa-c', u(cc), 'D-DIF', `hallar c = ${u(cc)}`, 'esa es la distancia del centro al foco, no el semieje menor'),
+          suma: mal('suma', u(Math.round(Math.sqrt(a * a + cc * cc))), 'H-SUMA', 'hallar a y c', 'en la elipse se resta: b² = a² − c²'),
+          menor: mal('menor', u(mm), 'D-DIST', 'usar las dos distancias', 'esa es la menor distancia al Sol, a − c, en un extremo del eje mayor, y el semieje menor va de costado'),
+          eje: mal('eje', u(mm + MM), 'H-MITAD', 'sumar las dos distancias', 'esa suma es el eje mayor completo, 2a, y además falta usar b² = a² − c²'),
+        };
+        return [['a', 'c', 'suma'], ['a', 'suma', 'eje'], ['menor', 'c', 'a'], ['a', 'suma', 'eje'], ['menor', 'c', 'suma']][(r.variante || 0) % 5].map(k => M[k]);
+      })()),
       sol: ['El eje mayor es la suma de las dos distancias; c es la mitad de su diferencia.', `a = (${f(mm)} + ${f(MM)}) ÷ 2 = ${f(a)}`, `c = (${f(MM)} − ${f(mm)}) ÷ 2 = ${f(cc)}`, `b = √(${f(a)}² − ${f(cc)}²) = ${f(bb)}`],
       pasos: [P('pide', 'Piden el semieje menor, b.'), P('datos', 'Las dos distancias están en los extremos del eje mayor: juntas suman 2a.', `2a = ${f(mm)} + ${f(MM)} = ${f(2 * a)}`, `a = ${f(a)}`),
         P('regla', 'El foco está a c del centro: la distancia menor es a − c.', `c = ${f(a)} − ${f(mm)} = ${f(cc)}`, 'b² = a² − c²'), P('cuentas', 'Se reemplaza y se saca la raíz.', `b² = ${f(a * a)} − ${f(cc * cc)} = ${f(bb * bb)}`, `b = ${f(bb)}`),
@@ -615,10 +638,10 @@
     ej(3, 'Las estacas del jardín', 'Una jardinera quiere un cantero en forma de elipse de 8 m de largo y 4 m de ancho. Lo traza con una cuerda y dos estacas. ¿A qué distancia del centro va cada estaca?', [DAT.bac], [['Los semiejes miden la mitad del largo y del ancho.', 'a = 4', 'b = 2'], ['Las estacas son los focos.', 'c² = 16 − 4 = 12', 'c = 2√3 ≈ 3,46'],
       ['El √20 suma los cuadrados en vez de restarlos. El 2 es b, el 4 es a y el 6 suma a y b.']], '2√3 m', { alt: alt('2√3 m', 1, ['√20 m', '2 m', '4 m', '6 m']) }),
     ej(3, 'El largo de la cuerda', 'Dos clavos están a 6 cm uno del otro, y la elipse que trazan debe tener un semieje menor de 4 cm. ¿Cuánto debe medir la cuerda?', [DAT.bac, DAT.suma], [['Cada clavo está a 3 cm del centro.', 'c = 3', 'b = 4'], ['Se halla a, y la cuerda mide 2a.', 'a² = 9 + 16 = 25', 'a = 5', '2a = 10'],
-      ['El 5 es a, la mitad de la cuerda. El 14 suma el doble de 3 y de 4. El 2√7 resta 9 de 16, y el 8 es el eje menor.']], '10 cm', { alt: alt('10 cm', 4, ['5 cm', '14 cm', '2√7 cm', '8 cm']) }),
+      ['El 5 es a, la mitad de la cuerda. El 14 suma el doble de 3 y de 4. El 2√7 resta 9 de 16 en vez de sumarlos y duplica la raíz, y el 8 es el eje menor.']], '10 cm', { alt: alt('10 cm', 4, ['5 cm', '14 cm', '2√7 cm', '8 cm']) }),
     ej(3, 'Un punto de la elipse', 'El punto (3; k), con k positivo, está en la elipse x²/25 + y²/16 = 1. ¿Cuánto vale k?', [DAT.elipse], [['Se reemplaza x = 3.', '{9¦25} + {k²¦16} = 1', 'k² = 16 · {16¦25}'], ['Se saca la raíz.', 'k = 16/5 = 3,2'],
       ['El 4 es b, el punto más alto. El √7 resta 9 de 16, el 2,4 multiplica b por 3/5, y el 5 es a.']], '3,2', { alt: alt('3,2', 0, ['4', '√7', '2,4', '5']) }),
-    ej(3, 'La forma por la excentricidad', 'Una elipse tiene un eje mayor de 20 y una excentricidad de 0,8. ¿Cuánto mide su eje menor?', [DAT.exc, DAT.bac], [['Con a = 10, la excentricidad da c.', 'c = 0,8 · 10 = 8'], ['Se halla b y se duplica.', 'b² = 100 − 64 = 36', 'b = 6', '2b = 12'],
+    ej(3, 'La forma por la excentricidad', 'Una elipse tiene un eje mayor de 20 y una excentricidad de 0,8. ¿Cuánto mide su eje menor?', [DAT.exc, DAT.bac], [['El semieje mayor es la mitad del eje mayor: a = 20 ÷ 2 = 10. La excentricidad da c.', 'c = 0,8 · 10 = 8'], ['Se halla b y se duplica.', 'b² = 100 − 64 = 36', 'b = 6', '2b = 12'],
       ['El 6 es el semieje menor. El 16 es la distancia entre los focos. El 8 es c, y el 20 es el eje mayor.']], '12', { alt: alt('12', 3, ['6', '16', '8', '20']) }),
     ej(3, 'Cerca y lejos del foco', 'Un cometa gira en una elipse con el Sol en un foco. Su menor distancia al Sol es 1 y la mayor, 15, en unidades astronómicas. ¿Cuánto vale la excentricidad de su órbita?', [DAT.exc, 'Las distancias menor y mayor al foco están en los extremos del eje mayor'], [['Las dos distancias suman el eje mayor.', '2a = 1 + 15 = 16', 'a = 8'], ['El foco está a c del centro.', 'c = 8 − 1 = 7', 'e = 7/8 = 0,875'],
       ['El 0,0625 es 1/16. El 1,75 divide 2c entre a. El 0,125 es (a − c)/a, y el 15 compara las dos distancias.']], '0,875', { alt: alt('0,875', 2, ['0,0625', '1,75', '0,125', '15']) }),
@@ -687,7 +710,7 @@
       noCoincide: 'Revisemos: la cuerda da a = 5 y los clavos, c = 4. En el costado, b² = 25 − 16 = 9, y el 25 va debajo de y² porque la elipse es alta.',
     },
     mira: {
-      voz: 'Mira el triángulo que forma la cuerda en el costado.',
+      voz: 'Sigue la cuerda: primero los clavos, después el punto del costado.',
       datos: { ventana: V(-6, 6, -5.8, 5.8), numeros: 1, curvas: [elip(0, 0, 5, 3, true, { desde: 4 })], segmentos: [{ de: [3, 0], a: [0, 4], color: 'i', rotulo: 'a', desde: 2 }, { de: [3, 0], a: [0, -4], color: 'o', desde: 2 }, { de: [0, 0], a: [0, 4], color: 'h', rotulo: 'c', lado: 'adentro', desde: 3 }, { de: [0, 0], a: [3, 0], color: 'tinta', rotulo: 'b', lado: 'adentro', desde: 3 }],
         puntos: [{ x: 0, y: 4, rotulo: 'F₁', lado: 'no' }, { x: 0, y: -4, rotulo: 'F₂', lado: 'so' }, { x: 3, y: 0, rotulo: '(b; 0)', lado: 'e', desde: 2 }], objetos: [{ tipo: 'clavo', x: 0, y: 4 }, { tipo: 'clavo', x: 0, y: -4 }], alt: 'Los clavos en (0; 4) y (0; −4), el punto del costado y el triángulo de lados a, b y c' },
       pasos: [
@@ -702,7 +725,7 @@
       ecuacion: EC('PF₁ + PF₂ = 2a', '{x²¦a²} + {y²¦b²} = 1', 'b² = a² − c²', 'b² = 169 − 144 = 25'),
       condicion: 'a es mayor que c: si no, la cuerda no alcanza.',
       voz: 'El número mayor dice hacia dónde se estira la elipse.',
-      dibujo: FIG({ ventana: V(-14, 14, -7, 7), numeros: 2, curvas: [elip(0, 0, 13, 5, false, { rotulo: 'x²/169 + y²/25 = 1', en: [5, 4.7], lado: 'ne' })], segmentos: [{ de: [0, 0], a: [12, 0], color: 'h', rotulo: 'c = 12', lado: 'adentro' }, { de: [0, 5], a: [12, 0], color: 'f', rotulo: 'a = 13' }], puntos: [{ x: -12, y: 0, rotulo: 'F₁', lado: 'n' }, { x: 12, y: 0, rotulo: 'F₂', lado: 'n' }], alt: 'Elipse de semiejes 13 y 5 con focos en (12; 0) y (−12; 0)' }),
+      dibujo: FIG({ ventana: V(-14, 14, -8, 8), numeros: 2, curvas: [elip(0, 0, 13, 5, false, { rotulo: 'x²/169 + y²/25 = 1', en: [0, 6.6], lado: 'ne' })], segmentos: [{ de: [0, 0], a: [12, 0], color: 'h', rotulo: 'c = 12', lado: 'adentro' }, { de: [0, 5], a: [12, 0], color: 'f', rotulo: 'a = 13' }], puntos: [{ x: -12, y: 0, rotulo: 'F₁', lado: 'n' }, { x: 12, y: 0, rotulo: 'F₂', lado: 'n' }], alt: 'Elipse de semiejes 13 y 5 con focos en (12; 0) y (−12; 0)' }),
     },
     mundo: MUNDO_3,
     resuelve: { pieza: PZ, generar: s => resolverCaso(TIPOS3, s) },
@@ -766,10 +789,17 @@
   function casoOtroFoco(r) {
     const [cc, a] = r.uno(TERNAS_H), d1 = r.ent(cc - a, cc - a + 6), d2 = d1 + 2 * a;
     return { pregunta: `Las estaciones F₁(${f(-cc)}; 0) y F₂(${f(cc)}; 0) son los focos de una hipérbola con 2a = ${f(2 * a)}. Un barco en la rama derecha está a ${f(d1)} de F₂. ¿A qué distancia está de F₁?`, datos: [DAT.dif, 'La rama derecha rodea a F₂: sus puntos están más cerca de F₂ que de F₁'],
-      ops: opciones(f(d2),
-        mal('a', f(d1 + a), 'H-MITAD', 'sumar a la distancia conocida', `la diferencia es 2a = ${f(2 * a)}, no a`),
-        mal('resta', f(Math.abs(d1 - 2 * a)), 'H-SIGNO', `usar la diferencia ${f(2 * a)}`, 'en la rama derecha, F₁ es el foco lejano: se suma, no se resta'),
-        mal('2c', f(d1 + 2 * cc), 'D-DIF', 'sumar a la distancia conocida', `se sumó la distancia entre los focos, ${f(2 * cc)}, y la diferencia es 2a`)),
+      ops: opciones(f(d2), ...(() => {
+        // Variantes (auditoría, 24 dic): la correcta queda 3.ª, la mayor, 2.ª, la mayor y 2.ª, no siempre entre los otros.
+        const M = {
+          a: mal('a', f(d1 + a), 'H-MITAD', 'sumar a la distancia conocida', `la diferencia es 2a = ${f(2 * a)}, no a`),
+          resta: mal('resta', f(Math.abs(d1 - 2 * a)), 'H-SIGNO', `usar la diferencia ${f(2 * a)}`, 'en la rama derecha, F₁ es el foco lejano: se suma, no se resta'),
+          '2c': mal('2c', f(d1 + 2 * cc), 'D-DIF', 'sumar a la distancia conocida', `se sumó la distancia entre los focos, ${f(2 * cc)}, y la diferencia es 2a`),
+          solo: mal('solo', f(2 * a), 'D-DIF', `usar la diferencia ${f(2 * a)}`, `${f(2 * a)} es la diferencia de las dos distancias, no la distancia a F₁: falta sumarle ${f(d1)}`),
+          doble: mal('doble', f(d1 + 4 * a), 'H-MITAD', 'sumar a la distancia conocida', `se sumó 2a dos veces, y la diferencia ${f(2 * a)} se suma una sola vez`),
+        };
+        return [['a', 'resta', '2c'], ['a', 'resta', 'solo'], ['resta', '2c', 'doble'], ['a', 'solo', 'resta'], ['resta', 'doble', '2c']][(r.variante || 0) % 5].map(k => M[k]);
+      })()),
       sol: ['En la rama derecha, la distancia al foco lejano es la cercana más 2a.', `PF₁ − PF₂ = ${f(2 * a)}`, `PF₁ = ${f(d1)} + ${f(2 * a)} = ${f(d2)}`],
       pasos: [P('pide', 'Piden PF₁, la distancia del barco al foco F₁.'), P('datos', `El barco está en la rama derecha, más cerca de F₂: PF₂ = ${f(d1)}.`),
         P('regla', 'En la hipérbola, la diferencia de las dos distancias vale 2a.', 'PF₁ − PF₂ = 2a'), P('cuentas', 'Se despeja la distancia al foco lejano.', `PF₁ = ${f(d1)} + ${f(2 * a)} = ${f(d2)}`),
@@ -829,7 +859,7 @@
     ejemplos: EJEMPLOS_4,
     juega: {
       consigna: 'Las antenas están en (−5; 0) y (5; 0). Mueve P por la rama con u y cambia la diferencia 2a con a.',
-      mision: { texto: 'Deja P donde PF₂ mida 1.', logrado: v => v.a === 4 && v.u === 0,
+      mision: { texto: 'Deja P donde PF₂ mida 1. Para eso, sube a hasta 4.', logrado: v => v.a === 4 && v.u === 0,
         bien: 'Listo: en el vértice, PF₂ = 1 y PF₁ = 9. La diferencia es 8, que es 2a.', pista: 'Abre la rama lo menos posible con a y lleva P al vértice.' },
       voz: 'Mira cómo crecen juntas las dos distancias.',
       leyenda: [{ s: C('PF₁'), t: 'distancia de P a la antena izquierda' }, { s: C('PF₂'), t: 'distancia de P a la antena derecha' }],
@@ -854,7 +884,9 @@
         { id: 'vertical', texto: 'Se vuelve una recta vertical, paralela al eje y', error: 'H-ESCALA', siFuera: 'Bien ver que la rama se endereza. Pero no sube en vertical: por cada 3 que se aleja a lo ancho, sube 4.' },
         { id: 'parabola', texto: 'Se abre cada vez más, como una parábola', error: 'H-CLASE', siFuera: 'Bien ver que la rama no se cierra. Pero una parábola se curva sin acercarse a ninguna recta, y esta rama sí se acerca a una.' },
       ],
-      dibujo: { datos: { ventana: V(-7.2, 7.2, -5.6, 5.6), numeros: 1, curvas: [hiper(3, 4, false, tMax(3, 4, 7.1, 5.5))], puntos: [{ x: -5, y: 0, rotulo: 'F₁', lado: 's' }, { x: 5, y: 0, rotulo: 'F₂', lado: 's' }], alt: 'Las dos ramas de la hipérbola cerca del centro, sin lo que pasa lejos' }, estado: {} },
+      // Solo el tramo cerca de los vértices, donde la rama todavía se curva (lector en frío, 24 dic: con más tramo ya se veía
+      // recta y adelantaba la respuesta).
+      dibujo: { datos: { ventana: V(-6.5, 6.5, -3, 3), numeros: 1, curvas: [hiper(3, 4, false, tMax(3, 4, 6.4, 2.6))], puntos: [{ x: -5, y: 0, rotulo: 'F₁', lado: 's' }, { x: 5, y: 0, rotulo: 'F₂', lado: 's' }], alt: 'Las dos ramas de la hipérbola cerca del centro, sin lo que pasa lejos' }, estado: {} },
       revelar: { datos: { ventana: V(-30, 30, -30, 30), numeros: 10, curvas: [hiper(3, 4, false, tMax(3, 4, 29.5, 29.5))], segmentos: [recta(4 / 3, 0, V(-30, 30, -30, 30), { color: 'f', discontinua: true, rotulo: 'y = (4/3)x' }), recta(-4 / 3, 0, V(-30, 30, -30, 30), { color: 'f', discontinua: true })], alt: 'Vista de lejos: cada rama se pega a las rectas y = (4/3)x e y = −(4/3)x' }, estado: {} },
       coincide: 'Coincide: lejos del centro, la rama casi se confunde con la recta y = (4/3)x.',
       noCoincide: 'Revisemos: con a = 3 y c = 5, b = 4. Lejos del centro, la rama casi coincide con y = (4/3)x o con y = −(4/3)x.',
@@ -927,12 +959,16 @@
   }
   // tangParab: y² = 4px con y = mx + n da m²x² + (2mn − 4p)x + n² = 0; Δ = 16p(p − mn), tangente si n = p ÷ m.
   function casoTangParab(r) {
-    const m = r.uno([2, -2, 3, -3]), nT = r.signo() * r.ent(1, 4), pp = m * nT, ec = ecParab(pp, 'x');
+    // Variantes 1 y 4: n > 0 y m < 0, y la correcta es la mayor; variante 2: n < 0 y m < 0, y es la menor; 0 y 3, al azar
+    // (la 2.ª o la 3.ª). Así la correcta no queda siempre entre los otros (auditoría, 24 dic).
+    const v = (r.variante || 0) % 5, extremo = v === 1 || v === 4 || v === 2;
+    const m = extremo ? r.uno([-2, -3]) : r.uno([2, -2, 3, -3]), nT = (v === 1 || v === 4 ? 1 : v === 2 ? -1 : r.signo()) * r.ent(1, 4), pp = m * nT, ec = ecParab(pp, 'x');
     return { pregunta: `¿Para qué valor de n la recta y = ${mx(m)} + n es tangente a la parábola ${ec}?`, datos: [DAT.sust, DAT.disc],
       ops: opciones(f(nT),
         mal('signo', f(-nT), 'H-SIGNO', 'llegar a Δ = 0', `al despejar, n = p ÷ m = ${f(pp)} ÷ ${pz(m)}, con su signo`),
         mal('p', f(pp), 'H-FOCO', 'sustituir y pedir Δ = 0', `de Δ = 0 sale n = p ÷ m, y falta dividir entre ${pz(m)}`),
-        mal('4p', f(4 * nT), 'H-DISC', 'sustituir la recta', 'se usó 4p en lugar de p: Δ = 0 da 16p² = 16pmn, así que n = p ÷ m')),
+        extremo ? mal('vertice', '0', 'H-TANG', 'buscar la recta que toca en un solo punto', 'con n = 0 la recta pasa por el vértice y vuelve a cortar la curva en otro punto')
+          : mal('4p', f(4 * nT), 'H-DISC', 'sustituir la recta', 'se usó 4p en lugar de p: Δ = 0 da 16p² = 16pmn, así que n = p ÷ m')),
       sol: ['Al sustituir queda una ecuación de segundo grado en x; la recta es tangente si Δ = 0.', `p = ${f(pp)}`, `n = ${f(pp)} ÷ ${pz(m)} = ${f(nT)}`],
       pasos: [P('pide', 'Piden n para que la recta toque la parábola en un solo punto, sin cruzarla.'), P('datos', `En ${ec}, 4p = ${f(4 * pp)}. Se reemplaza la recta.`, `(${mx(m)} + n)² = ${coef(4 * pp, 'x')}`),
         P('regla', 'La recta inclinada da una ecuación de segundo grado, y es tangente si su discriminante vale 0.', 'Δ = 0'),
@@ -1013,7 +1049,7 @@
       mision: { texto: 'Deja la regla tocando el aro en un solo punto.', logrado: v => Math.abs(Math.abs(v.n) - 6.25) < 1e-9,
         bien: 'Listo: con n = 6,25 o −6,25, Δ vale 0 y la regla no cruza el aro.', pista: 'Mira Δ mientras mueves n: busca que llegue a 0.' },
       voz: 'Mira el signo de Δ justo cuando la regla deja de cruzar.',
-      leyenda: [{ s: 'n', t: 'dónde corta la regla al eje y' }, { s: 'T', t: 'el único punto de contacto' }],
+      leyenda: [{ s: 'n', t: 'dónde corta la regla al eje y' }, { s: 'T', t: 'el punto de contacto, cuando lo hay' }],
       controles: [{ id: 'n', etiqueta: 'n', color: 'c-h', min: -8, max: 8, paso: 0.25, inicio: 2, decimales: 2 }],
       arrastres: [{ id: 'recta', etiqueta: 'regla y = (3/4)x + n', donde: v => TP().enPx(aro(v), 0, v.n), mover: (q, v) => ({ n: TP().delPx(aro(v), q).y }) }],
       dibujo: v => ({ datos: aro(v), estado: {} }),
@@ -1101,9 +1137,14 @@
   function casoAngulo(r) {
     const tipo = r.ent(0, 2), d = r.noCero(-5, 5), Cc = r.ent(1, 6), A = tipo === 1 ? Cc : Cc + Math.abs(d), B = tipo === 0 ? A - Cc : tipo === 1 ? 2 * d : -(A - Cc);
     const th = [22.5, 45, 67.5][tipo], ec = ecGen(A, B, Cc, 0, 0, -r.ent(2, 9)), g = v => `${f(v)}°`;
-    const ops = tipo === 0 ? [mal('doble', g(45), 'H-MITAD', 'hallar tan 2θ igual a 1', 'ese ángulo es 2θ, y falta sacar la mitad'), mal('signo', g(67.5), 'H-SIGNO', 'sacar la mitad', 'se tomó tan 2θ negativo, y así 2θ da 135°'), mal('cuarenta', g(0), 'H-CLASE', 'buscar un giro', 'se supuso que no hace falta girar, y con B distinto de 0 sí hace falta')]
+    // Con la variante, la correcta no queda siempre entre los otros (auditoría, 24 dic): con 22,5° a veces es la menor, y
+    // con 67,5°, casi siempre la mayor.
+    const vv = (r.variante || 0) % 5;
+    const ops = tipo === 0 ? [mal('doble', g(45), 'H-MITAD', 'hallar tan 2θ igual a 1', 'ese ángulo es 2θ, y falta sacar la mitad'), mal('signo', g(67.5), 'H-SIGNO', 'sacar la mitad', 'se tomó tan 2θ negativo, y así 2θ da 135°'),
+      vv >= 1 && vv <= 3 ? mal('doble-signo', g(135), 'H-SIGNO', 'calcular tan 2θ', 'se tomó tan 2θ negativo y faltó sacar la mitad: 135° sería 2θ') : mal('cuarenta', g(0), 'H-CLASE', 'buscar un giro', 'se supuso que no hace falta girar, y con B distinto de 0 sí hace falta')]
       : tipo === 1 ? [mal('doble', g(90), 'H-MITAD', 'ver que A y C son iguales', 'ese ángulo es 2θ, y falta sacar la mitad'), mal('cero', g(0), 'H-CLASE', 'mirar A y C', 'se supuso que no hace falta girar, y que A y C sean iguales no quita el término xy'), mal('veinte', g(22.5), 'H-SIGNO', 'sacar la mitad', 'se tomó tan 2θ igual a 1, y aquí A − C vale 0, así que no hay cociente')]
-        : [mal('doble', g(135), 'H-MITAD', 'hallar tan 2θ negativo', 'ese ángulo es 2θ, y falta sacar la mitad'), mal('signo', g(22.5), 'H-SIGNO', 'sacar la mitad', 'se perdió el signo de tan 2θ, y así 2θ da 45°'), mal('cuarenta', g(45), 'H-CLASE', 'buscar un giro', 'se usó el giro de cuando A y C son iguales, y aquí no lo son')];
+        : [vv === 0 ? mal('doble', g(135), 'H-MITAD', 'hallar tan 2θ negativo', 'ese ángulo es 2θ, y falta sacar la mitad') : mal('cero', g(0), 'H-CLASE', 'mirar A, B y C', 'se supuso que no hace falta girar, y con B distinto de 0 sí hace falta'),
+          mal('signo', g(22.5), 'H-SIGNO', 'sacar la mitad', 'se perdió el signo de tan 2θ, y así 2θ da 45°'), mal('cuarenta', g(45), 'H-CLASE', 'buscar un giro', 'se usó el giro de cuando A y C son iguales, y aquí no lo son')];
     return { pregunta: `¿Qué giro θ, entre 0° y 90°, quita el término xy de ${ec}?`, datos: [DAT.giro],
       ops: opciones(g(th), ...ops),
       sol: ['El giro que quita el término xy cumple tan 2θ = B/(A − C).', tipo === 1 ? 'A − C = 0' : `tan 2θ = ${f(B)}/${f(A - Cc)} = ${f(B / (A - Cc))}`, `2θ = ${g(2 * th)}`, `θ = ${g(th)}`],
@@ -1153,11 +1194,11 @@
       ['Una hipérbola cambiaría un signo. El semieje √2 es el menor. El 4 olvida la raíz, y la circunferencia supone que A = C basta.']], 'elipse, semieje 2', { alt: alt('elipse, semieje 2', 3, ['hipérbola, semieje 2', 'elipse, semieje √2', 'elipse, semieje 4', 'circunferencia de radio 2']) }),
   ];
   // «En el mundo» 6. NASA, «Comet 3I/ATLAS: Facts and FAQs» (2025): descubierto el 1 de julio de 2025 por ATLAS en Río
-  // Hurtado, Chile; es el tercer objeto interestelar visto; su órbita es hiperbólica, con excentricidad cercana a 6,1.
+  // Hurtado, Chile; es el tercer objeto interestelar visto; su órbita es hiperbólica; la excentricidad publicada va de 6,1 a 6,2 según la fuente (24 dic), por eso «unos 6».
   const MUNDO_6 = {
     hecho: 'Un cometa de otra estrella pasó y no volverá',
     parrafos: ['El 1 de julio de 2025, un telescopio del sistema ATLAS en Río Hurtado, Chile, descubrió el cometa 3I/ATLAS. Es el tercer objeto visto que llega desde fuera del sistema solar: viene del espacio entre las estrellas.',
-      'Según la NASA, su órbita es una hipérbola con una excentricidad cercana a 6,1, muy por encima de 1. Por eso pasa una sola vez cerca del Sol y se aleja para siempre. Los cometas que sí vuelven, como los que llegan cada cierto número de años, recorren elipses.'],
+      'Su órbita es una hipérbola, con una excentricidad de unos 6, muy por encima de 1. Por eso pasa una sola vez cerca del Sol y se aleja para siempre. Los cometas que sí vuelven, como los que llegan cada cierto número de años, recorren elipses.'],
     pregunta: { texto: 'En unos ejes cualesquiera, la órbita de un cometa cumple 3x² + 10xy + 3y² − 8 = 0. ¿El cometa vuelve?',
       opciones: [{ id: 'c', texto: 'No: la órbita es una hipérbola', correcta: true },
         { id: 'elipse', texto: 'Sí: la órbita es una elipse', error: 'H-SIGNO', siFuera: 'Bien calcular I = 100 − 36 = 64. Pero un I positivo indica hipérbola; la elipse pide I negativo.' },
@@ -1204,16 +1245,16 @@
         { id: 'circ', texto: 'Una circunferencia', error: 'H-CLASE', siFuera: 'Bien ver que los números de x² y de y² son iguales. Pero el término 4xy no aparece en una circunferencia: al girar queda 3x′² − y′² = 1.' },
         { id: 'parab', texto: 'Una parábola', error: 'H-CLASE', siFuera: 'Bien sospechar una curva abierta. Pero al girar quedan x′² e y′², los dos con su cuadrado: 3x′² − y′² = 1, una hipérbola.' },
       ],
-      dibujo: { datos: { ventana: V(-3, 3, -2.7, 2.7), numeros: 1, segmentos: [{ de: [-2.4 * S2, -2.4 * S2], a: [2.4 * S2, 2.4 * S2], color: 'i', rotulo: 'x′' }, { de: [2.4 * S2, -2.4 * S2], a: [-2.4 * S2, 2.4 * S2], color: 'o', rotulo: 'y′' }], alt: 'Los ejes x′ e y′ girados 45°, sin la curva' }, estado: {} },
+      dibujo: { datos: { ventana: V(-3, 3, -2.7, 2.7), numeros: 1, segmentos: [{ de: [-2.4 * S2, -2.4 * S2], a: [2.4 * S2, 2.4 * S2], color: 'i', rotulo: 'x′', rotuloEn: 'punta' }, { de: [2.4 * S2, -2.4 * S2], a: [-2.4 * S2, 2.4 * S2], color: 'o', rotulo: 'y′', rotuloEn: 'punta' }], alt: 'Los ejes x′ e y′ girados 45°, sin la curva' }, estado: {} },
       revelar: { datos: { ventana: V(-3, 3, -2.7, 2.7), numeros: 1, curvas: [general([...curva(t => { const u = Math.cosh(t) / Math.sqrt(3), w = Math.sinh(t); return [S2 * (u - w), S2 * (u + w)]; }, -1.75, 1.75, 90), null, ...curva(t => { const u = -Math.cosh(t) / Math.sqrt(3), w = Math.sinh(t); return [S2 * (u - w), S2 * (u + w)]; }, -1.75, 1.75, 90)], 1, 4, 1, 0, 0, -1, { rotulo: 'x² + 4xy + y² = 1', en: [-2.9, -2.45] })],
-        segmentos: [{ de: [-2.4 * S2, -2.4 * S2], a: [2.4 * S2, 2.4 * S2], color: 'i', rotulo: 'x′' }, { de: [2.4 * S2, -2.4 * S2], a: [-2.4 * S2, 2.4 * S2], color: 'o', rotulo: 'y′' }], alt: 'Las dos ramas de la hipérbola x² + 4xy + y² = 1, que en los ejes girados es 3x′² − y′² = 1' }, estado: {} },
+        segmentos: [{ de: [-2.4 * S2, -2.4 * S2], a: [2.4 * S2, 2.4 * S2], color: 'i', rotulo: 'x′', rotuloEn: 'punta' }, { de: [2.4 * S2, -2.4 * S2], a: [-2.4 * S2, 2.4 * S2], color: 'o', rotulo: 'y′', rotuloEn: 'punta' }], alt: 'Las dos ramas de la hipérbola x² + 4xy + y² = 1, que en los ejes girados es 3x′² − y′² = 1' }, estado: {} },
       coincide: 'Coincide: en los ejes girados queda 3x′² − y′² = 1, con un signo menos.',
       noCoincide: 'Revisemos: al girar 45° queda 3x′² − y′² = 1. Los dos cuadrados tienen signos opuestos: es una hipérbola.',
     },
     mira: {
       voz: 'Fíjate en el signo del número de y′².',
       datos: { ventana: V(-3, 3, -2.7, 2.7), numeros: 1, curvas: [general([...curva(t => { const u = Math.cosh(t) / Math.sqrt(3), w = Math.sinh(t); return [S2 * (u - w), S2 * (u + w)]; }, -1.75, 1.75, 90), null, ...curva(t => { const u = -Math.cosh(t) / Math.sqrt(3), w = Math.sinh(t); return [S2 * (u - w), S2 * (u + w)]; }, -1.75, 1.75, 90)], 1, 4, 1, 0, 0, -1, { desde: 3 })],
-        segmentos: [{ de: [-2.4 * S2, -2.4 * S2], a: [2.4 * S2, 2.4 * S2], color: 'i', rotulo: 'x′', desde: 1 }, { de: [2.4 * S2, -2.4 * S2], a: [-2.4 * S2, 2.4 * S2], color: 'o', rotulo: 'y′', desde: 1 }], alt: 'Los ejes girados 45° y la hipérbola x² + 4xy + y² = 1' },
+        segmentos: [{ de: [-2.4 * S2, -2.4 * S2], a: [2.4 * S2, 2.4 * S2], color: 'i', rotulo: 'x′', rotuloEn: 'punta', desde: 1 }, { de: [2.4 * S2, -2.4 * S2], a: [-2.4 * S2, 2.4 * S2], color: 'o', rotulo: 'y′', rotuloEn: 'punta', desde: 1 }], alt: 'Los ejes girados 45° y la hipérbola x² + 4xy + y² = 1' },
       pasos: [
         { estado: { corte: 1 }, texto: 'Como A = C = 1, el giro que quita el término xy es de 45°.', ecuacion: EC('A = C', 'θ = 45°') },
         { estado: { corte: 2 }, texto: 'Con 45°, x² + y² no cambia y el término xy se reparte en x′² e y′².', ecuacion: EC('x′² + y′² + 4 · {x′² − y′²¦2} = 1') },
@@ -1226,7 +1267,7 @@
       ecuacion: EC('tan 2θ = {B¦A − C}', 'I = B² − 4AC', '5x² − 6xy + 5y² = 8: I = −64'),
       condicion: 'la cónica no es degenerada, como un par de rectas o un punto.',
       voz: 'El signo de I basta para saber la clase.',
-      dibujo: FIG({ ventana: V(-3, 3, -2.7, 2.7), numeros: 1, curvas: [general(elipse6, 5, -6, 5, 0, 0, -8, { rotulo: '5x² − 6xy + 5y² = 8', en: [-2.95, -2.45] })], segmentos: [{ de: [-2.6 * S2, -2.6 * S2], a: [2.6 * S2, 2.6 * S2], color: 'i', rotulo: 'x′' }, { de: [2.6 * S2, -2.6 * S2], a: [-2.6 * S2, 2.6 * S2], color: 'o', rotulo: 'y′' }], arcos: [{ de: 0, a: 45, r: 0.7, color: 'h', rotulo: '45°' }], alt: 'La elipse 5x² − 6xy + 5y² = 8 con sus ejes girados 45°' }),
+      dibujo: FIG({ ventana: V(-3, 3, -2.7, 2.7), numeros: 1, curvas: [general(elipse6, 5, -6, 5, 0, 0, -8, { rotulo: '5x² − 6xy + 5y² = 8', en: [-2.95, -2.45] })], segmentos: [{ de: [-2.6 * S2, -2.6 * S2], a: [2.6 * S2, 2.6 * S2], color: 'i', rotulo: 'x′', rotuloEn: 'punta' }, { de: [2.6 * S2, -2.6 * S2], a: [-2.6 * S2, 2.6 * S2], color: 'o', rotulo: 'y′', rotuloEn: 'punta' }], arcos: [{ de: 0, a: 45, r: 0.7, color: 'h', rotulo: '45°' }], alt: 'La elipse 5x² − 6xy + 5y² = 8 con sus ejes girados 45°' }),
     },
     mundo: MUNDO_6,
     resuelve: { pieza: PZ, generar: s => resolverCaso(TIPOS6, s) },
@@ -1345,8 +1386,8 @@
     const e = esfDe(v), M = e.medidas, eT = [{ v: 'c-o', t: 'e' }, ` = ${f(e.e)}`];
     if (e.tipo === 'circunferencia') return [sub('c-i', 'PF', '1'), ' = ', sub('c-d', 'PF', '2'), ` = r = ${f(M.PF1)}`, SEP, ...eT];
     if (e.tipo === 'parabola') return [PF, ' = ', PD, ` = ${f(M.PF1)}`, SEP, { v: 'c-o', t: 'e' }, ' = 1'];
-    if (e.tipo === 'hiperbola') return [sub('c-d', 'PF', '2'), ' − ', sub('c-i', 'PF', '1'), ' = ', { v: 'c-o', t: '2a' }, SEP, `${f(M.PF2)} − ${f(M.PF1)} = ${f(M.dif)}`, SEP, ...eT];
-    return [sub('c-i', 'PF', '1'), ' + ', sub('c-d', 'PF', '2'), ' = ', { v: 'c-o', t: '2a' }, SEP, `${f(M.PF1)} + ${f(M.PF2)} = ${f(M.suma)}`, SEP, ...eT];   // e también aquí: dos retos piden compararla
+    if (e.tipo === 'hiperbola') return [sub('c-d', 'PF', '2'), ' − ', sub('c-i', 'PF', '1'), ' = ', { v: 'c-o', t: '2a' }, SEP, `${f(M.PF2)} − ${f(M.PF1)} ≈ ${f(M.dif)}`, SEP, ...eT];
+    return [sub('c-i', 'PF', '1'), ' + ', sub('c-d', 'PF', '2'), ' = ', { v: 'c-o', t: '2a' }, SEP, `${f(M.PF1)} + ${f(M.PF2)} ≈ ${f(M.suma)}`, SEP, ...eT];   // e también aquí: dos retos piden compararla
   }
   const mesaEsferas = {
     id: 'esferas-dandelin', titulo: 'Las esferas del cono', pieza: 'trig-dandelin-3d',
