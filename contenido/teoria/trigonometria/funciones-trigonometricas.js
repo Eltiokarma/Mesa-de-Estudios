@@ -2209,7 +2209,7 @@
       4: BASE('cos', { y: Y2(-6, 6), en: [0, 1], lado: 'ne' }), 6: BASE('cos', { y: Y2(-6, 6), en: [0, 1], lado: 'ne' }), 7: BASE('sen', { y: Y2(-8, 2), en: [PI / 2, 1], lado: 'n' }),
       8: fig({ x: { min: 0, max: DOSPI, cada: 2 }, y: Y2(-2, 6), rectas: [{ y: 5, rotulo: 'máximo: 5', lado: 'no' }, { y: -1, rotulo: 'mínimo: −1', lado: 'no' }], alt: 'Las rectas del máximo, 5, y del mínimo, −1, de la onda' }),
       9: BASE('cos', { y: Y2(-4, 4), en: [0, 1], lado: 'ne' }), 10: BASE('sen', { y: Y2(-10, 14), en: [PI / 2, 1], lado: 'n' }), 11: BASE('sen', { y: Y2(-8, 8), en: [PI / 2, 1], lado: 'n' }),
-      12: fig({ x: { min: 0, max: DOSPI, cada: 2 }, y: { min: 0, max: 24, paso: 4, sinNumeros: true }, objeto: { tipo: 'rueda', r: 7, cy: 9, ang: 270, suelo: 0 }, alt: 'Rueda de la fortuna de 7 m de radio con el eje a 9 m del suelo, junto a un plano vacío' }),
+      12: fig({ x: { min: 0, max: DOSPI, cada: 2 }, y: { min: 0, max: 24, paso: 4, sinNumeros: true }, objeto: { tipo: 'rueda', r: 7, cy: 9, ang: 270, suelo: 0 }, alt: 'Rueda de la fortuna con la canastilla abajo del todo, junto a un plano vacío, sin números en el eje vertical' }),
       13: fig({ x: { min: 0, max: DOSPI, cada: 2 }, y: Y2(-4, 8), rectas: [{ y: 7, rotulo: 'máximo: 7', lado: 'no' }, { y: -3, rotulo: 'mínimo: −3', lado: 'no' }], alt: 'Las rectas del máximo, 7, y del mínimo, −3, de la onda' }),
       14: BASE('sen', { y: Y2(-14, 14), en: [PI / 2, 1], lado: 'n' }), 15: BASE('sen', { y: Y2(-5, 6), en: [PI / 2, 1], lado: 'n' }) },
     3: Object.fromEntries([1, 2, 3, 4, 6, 7, 9, 10, 11, 12, 14, 15].map(k => [k, fig(ONDA({ curvas: [grafica('sen', 0, DOSPI, { discontinua: true, rotulo: 'sen x', en: [PI / 2, 1], lado: 'n' })],
