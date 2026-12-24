@@ -1395,7 +1395,7 @@ async function vPapel(id) {
 // cargan sus scripts al entrar a su ruta. Todos están en la CASCARA de sw.js, así que sin conexión salen de la caché.
 const MODULOS = {
   // Interfaz de sala (docs/sala.md): solo se carga si está encendida.
-  sala: ['/app/sala/sala.js', '/app/sala/cascara.js'],
+  sala: ['/app/sala/sala.js', '/app/sala/mesa3d-sala.js', '/app/sala/cascara.js'],
   prueba: ['/nucleo/azar.js', '/nucleo/pruebas.js', '/app/prueba.js'],
   practica: ['/nucleo/azar.js', '/nucleo/predicciones.js', '/nucleo/convencion.js', '/app/practica.js'],
   lectura: ['/nucleo/azar.js', '/nucleo/pruebas.js', '/nucleo/lectura.js', '/app/prueba.js', '/app/lectura.js'],

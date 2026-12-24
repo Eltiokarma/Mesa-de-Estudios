@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Mesa nueva: prueba</title><link rel="stylesheet" href="../estilos.css"><link rel="stylesheet" href="../../nucleo/kit/kit.css"><link rel="stylesheet" href="mesa3d.css"></head>
+<body><div id="mesa"></div><pre id="falla" hidden></pre>
+<script>
+/* Banco de prueba: cualquier mesa 3D con la cáscara nueva, sin pasar por la app.
+   ?u=fisica.fluidos (varias, separadas por coma) &m=cubo-tanque &v={"cuerpo":"hierro"} &calidad=2 &quieto=1 &dentro=1 (montada en la sala) &antes=1 (la misma pieza como sale hoy) &giro=40 &inc=20 */
+{
+  const RAIZ = new URL('../../', location.href).href, q = new URLSearchParams(location.search);
+  const cargar = s => new Promise((ok, mal) => { const e = document.createElement('script'); e.src = RAIZ + s.replace(/^\//, ''); e.async = false; e.onload = ok; e.onerror = () => mal(new Error(s)); document.head.appendChild(e); });
+  const falla = e => { const p = document.getElementById('falla'); p.hidden = false; p.textContent += (e.stack || e) + '\n'; };
+  addEventListener('error', e => falla(e.error || e.message));
+  (async () => {
+    const cat = await (await fetch(RAIZ + 'app/datos/catalogo.json')).json(), us = cat.cursos.flatMap(c => c.unidades.map(u => ({ u, c })));
+    const pedidas = (q.get('u') || 'fisica.fluidos,quimica.gases,geometria.solidos-de-revolucion').split(',').map(id => us.find(x => x.u.id === id));
+    await Promise.all(['app/vendor/three/three-mesa.min.js', 'nucleo/kit/kit.js', 'nucleo/kit/vivo3d.js', 'nucleo/kit/ambiente3d.js', 'nucleo/geometria3d.js', 'nucleo/kit/trazo.js', 'nucleo/kit/linea-tiempo.js', 'nucleo/ecuacion.js', 'nucleo/glosario.js', 'nucleo/teoria.js',
+      ...new Set(pedidas.flatMap(x => [...(x.u.teoria.requiere || []), x.u.teoria.archivo])), 'app/sala/mesa3d-luz.js', 'app/sala/mesa3d-controles.js', 'app/sala/mesa3d.js'].map(cargar));
+    const mesas = pedidas.flatMap(({ u, c }) => (Teoria.unidades[u.id].laboratorio || []).filter(m => Kit.piezas[m.pieza] && Kit.piezas[m.pieza].montar).map(mesa => ({ mesa, unidad: u, curso: c })));
+    const cual = Math.max(0, mesas.findIndex(x => x.mesa.id === q.get('m')));
+    if (q.get('antes')) {
+      document.documentElement.dataset.theme = 'light';
+      const x = mesas[cual].mesa, v = Object.assign(Teoria.inicio(x), JSON.parse(q.get('v') || '{}')), d = x.dibujo(v), z = document.getElementById('mesa');
+      z.style.cssText = 'max-width:520px;margin:0 auto;padding:16px'; const p = Kit.piezas[x.pieza].montar(z); p.actualizar(d.datos, d.estado || {}); return;
+    }
+    let sitio = document.getElementById('mesa');
+    if (q.get('dentro')) {                       // como la monta la sala (docs/sala.md)
+      document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'sala.css' }));
+      await cargar('app/sala/sala.js'); document.documentElement.dataset.interfaz = 'sala'; document.body.dataset.sala = 'pieza';
+      const e = Sala.escenario(sitio, { curso: pedidas[cual] ? pedidas[cual].c.id : 'fisica', nivel: 'dentro' });
+      e.cab.innerHTML = '<a class="s-btn s-red" href="#">‹</a><div class="tx"><p class="ruta">Física</p><h1>Fluidos</h1></div>';
+      e.consola.innerHTML = '<nav class="barra-s">' + ['Ideas', 'Ejemplos', 'Laboratorio', 'Ejercicios'].map((t, i) => `<a href="#"${i === 2 ? ' aria-current="page"' : ''}>${t}</a>`).join('') + '</nav>';
+      e.piso.innerHTML = '<div class="mesa mesa-3d"></div>'; sitio = e.piso.firstChild;
+    }
+    const m = window.MESA = Mesa3D.montar(sitio, { mesas, cual, dentro: !!q.get('dentro'), calidad: q.has('calidad') ? +q.get('calidad') : 'auto' });
+    if (q.get('v')) m.fijar(JSON.parse(q.get('v')));
+    if (q.get('quieto')) m.pausar();
+    if (q.has('giro')) setTimeout(() => m.luz.girar({ giro: +q.get('giro'), inc: +(q.get('inc') || 18) }), 1200);
+    if (q.get('medir')) setInterval(() => { document.title = JSON.stringify(m.medidas()); }, 1000);
+  })().catch(falla);
+}
+</script></body></html>

@@ -28,7 +28,7 @@
 
 /* ---------- Escenario ---------- */
 .sala{position:fixed;inset:0;z-index:2;overflow:hidden;color:var(--s-tinta);font:16px/1.45 var(--s-letra);color-scheme:dark;
-  display:grid;grid-template-rows:auto minmax(0,1fr) auto;-webkit-tap-highlight-color:transparent}
+  display:grid;grid-template:auto minmax(0,1fr) auto / minmax(0,1fr);-webkit-tap-highlight-color:transparent}
 .sala *{box-sizing:border-box}
 .sala,.sala *{scrollbar-width:thin;scrollbar-color:#5a5149 transparent}
 .sala a{color:inherit}
@@ -44,7 +44,7 @@
 [data-nivel="dentro"]>.sala-cielo::after{background:rgba(12,10,9,.8)}
 
 .sala-cab{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 0;min-height:68px}
-.sala-cab .tx{flex:1;min-width:0}
+.sala-cab .tx{flex:1 1 0;min-width:0}
 .sala-cab .ruta{margin:0;font-size:14px;color:var(--s-tinta-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sala-cab h1:focus{outline:none}
 .sala-cab h1{margin:0;font-size:24px;line-height:1.15;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
