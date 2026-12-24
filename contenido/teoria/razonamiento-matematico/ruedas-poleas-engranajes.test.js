@@ -512,3 +512,13 @@ test('auditoría 2: la historia solo trae datos cotejados con una fuente abierta
   assert.ok(!/siglo II|a\. C\.|Freeth|2006|nature\.com/.test(h.texto + h.fuente.titulo + h.fuente.url));
   assert.match(h.texto, /unos 30 engranajes de bronce/);
 });
+test('auditoría 2: la mesa 3D usa los colores de la teoría (regla 4): A naranja, B turquesa y las demás ruedas sin verde ni violeta', () => {
+  const G3 = require('../../../nucleo/engranajes3d.js'), mesa = def.laboratorio[0];
+  for (const caso of G3.IDS) {
+    const v = { caso, n: 3, t: 50 }, d = mesa.dibujo(v).datos;
+    for (const w of d.ruedas) assert.equal(w.color || null, { A: 'c-o', B: 'c-i' }[w.id] || null, `${caso}: ${w.id}`);
+    const lec = mesa.lectura(v);
+    assert.ok(!/c-d|c-f/.test(JSON.stringify(lec)), `${caso}: la lectura no pinta la rueda de salida en verde ni en violeta`);
+    assert.ok(!/undefined|null/.test(plano(lec)), caso);
+  }
+});

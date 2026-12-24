@@ -23,7 +23,7 @@
  * hipótesis). La investigación de ChatGPT (docs/investigacion/etapa22/…) da códigos con citas que no se pudieron cotejar.
  * Todo número lo calcula el motor de la unidad (resolver: vueltas y sentido de cada rueda por sus uniones; MCM para las
  * marcas): nada escrito a mano sin su «espera». Cuentas rehechas aparte: docs/etapa20/propuesta-rm-ruedas.md, §9.
- * Historia: el mecanismo de Anticitera (cotejada con arXiv:1211.5487 y arXiv:2504.00327). Compañero: Faro (zorro). Mesa 3D «El taller de ruedas» (Mesa 3.0), sin cambios.
+ * Historia: el mecanismo de Anticitera (cotejada con arXiv:1211.5487 y arXiv:2504.00327). Compañero: Faro (zorro). Mesa 3D «El taller de ruedas» (Mesa 3.0): solo cambian los colores de C y D.
  *
  * Ficha de tarea (diseno-y-animacion), idea 1:
  *   Promesa: saber cuántas vueltas da un engranaje movido por otro, y hacia dónde gira.
@@ -1681,7 +1681,8 @@
   const IDEAS = [engranajes, faja, mismoEje, cadena, cuerdas, marcas];
   // ====================================================================================================================
   // ---------- Laboratorio ----------
-  // La mesa 3D de la Mesa 3.0 («El taller de ruedas», nucleo/engranajes3d.js) va primera y sin cambios. Las otras dos
+  // La mesa 3D de la Mesa 3.0 («El taller de ruedas», nucleo/engranajes3d.js) va primera, con sus ids, controles y retos de
+  // antes; solo cambian los colores de C y D, que pasan a tinta como en la teoría (segunda auditoría, 24 dic). Las otras dos
   // mesas de antes siguen sobre rm-plano con sus ids; solo cambian sus colores (C en tinta: sin verde junto al naranja).
   const LAB = (function () {
   const f = (n, d = 2) => Kit.formatear(n, d);
@@ -1800,7 +1801,7 @@
     // La lectura da el total (cuando A termina sus vueltas); los rótulos de la figura cuentan mientras giran.
     lectura: v => {
       const s = taller(v), a = s.ruedas.find(w => w.id === s.entrada), z = s.ruedas.find(w => w.id === s.salida);
-      const A = { v: a.color, t: a.nombre }, Z = { v: z.color, t: z.nombre };
+      const letra = w => (w.color ? { v: w.color, t: w.nombre } : w.nombre), A = letra(a), Z = letra(z);   // C y D, en tinta
       if (s.caso === 'bici') return [A, `: ${f(a.vueltas, 2)} v → `, Z, `: ${f(z.vueltas, 2)} v, avanza ${f(s.avanza / 100, 1)} m`];
       return [A, `: ${f(a.vueltas, 2)} v → `, Z, `: ${f(z.vueltas, 2)} v, ${z.sentido > 0 ? 'gira como A' : 'gira al revés'}`];
     },

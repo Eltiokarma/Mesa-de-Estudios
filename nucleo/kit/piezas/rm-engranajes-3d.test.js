@@ -33,7 +33,9 @@ test('el respaldo plano dibuja cada rueda, la faja y los números del motor', ()
     assert.ok(!/NaN|undefined|Infinity/.test(s), `${id} t=${t}`);
     assert.equal(s, P.dibujar(datos(id, 3, t)));                        // pura
     for (const w of d.ruedas) {
-      assert.ok(s.includes(`var(--${w.color}`), `${id}: color de ${w.id}`);
+      if (w.color) assert.ok(s.includes(`var(--${w.color}`), `${id}: color de ${w.id}`);
+      // Regla 4 (segunda auditoría de la etapa 20): solo A (naranja) y B (turquesa) llevan color de variable, como en la teoría.
+      assert.equal(w.color, { A: 'c-o', B: 'c-i' }[w.id] || null, `${id}: ${w.id}`);
       assert.ok(s.includes(P.textoRueda(w).replace(/&/g, '&amp;')), `${id}: rótulo de ${w.id}`);
     }
     assert.equal((s.match(/<polygon[^>]*stroke="var\(--c-h/g) || []).length, d.fajas.length);
