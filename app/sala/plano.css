@@ -117,3 +117,4 @@
 .pl-pareja h4{margin:0 0 4px;font-size:15px}.pl-pareja p{margin:4px 0 0;font-size:15px;line-height:1.35}
 .te-fig .pl-pareja svg{display:block;width:100%;height:auto;max-height:34dvh}
 .te-tiempo+.pl{margin-top:8px}
+@media (max-width:719px){.pl-pareja{grid-template-columns:1fr}.pl-pareja section{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}.pl-pareja section>svg{grid-column:1/-1}.te-fig .pl-pareja svg{max-height:24dvh}.pl-pareja p{margin:0}}
