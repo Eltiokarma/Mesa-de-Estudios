@@ -1,0 +1,441 @@
+{
+  "plantilla": "traslados-y-puntos-cardinales-practica",
+  "tolerancia": 1e-09,
+  "nota": "Dos casos por tipo (24). En «regreso» y «girado», lo esperado son los netos [este, norte]; el lugar en palabras lo comprueba generador.test.js.",
+  "verificacion": "Tanda B3 (23 dic 2026): los 24 casos se resolvieron aparte desde su entrada, sin el generador (Python): caminos sumados como números complejos y raíz entera exacta; mínimos de la torre con búsqueda en anchura sobre las 3^n posiciones; grupos pasando de uno en uno hasta cumplir lo pedido. 24/24 coinciden.",
+  "casos": [
+    {
+      "semilla": "caso-distancia-0",
+      "opciones": {
+        "tipo": "distancia"
+      },
+      "entrada": {
+        "idea": "camino-y-flecha",
+        "tipo": "distancia",
+        "tr": [
+          [
+            "O",
+            7
+          ],
+          [
+            "S",
+            4
+          ],
+          [
+            "E",
+            4
+          ]
+        ]
+      },
+      "esperado": 5
+    },
+    {
+      "semilla": "caso-distancia-1",
+      "opciones": {
+        "tipo": "distancia"
+      },
+      "entrada": {
+        "idea": "camino-y-flecha",
+        "tipo": "distancia",
+        "tr": [
+          [
+            "E",
+            8
+          ],
+          [
+            "S",
+            4
+          ],
+          [
+            "O",
+            5
+          ]
+        ]
+      },
+      "esperado": 5
+    },
+    {
+      "semilla": "caso-regreso-0",
+      "opciones": {
+        "tipo": "regreso"
+      },
+      "entrada": {
+        "idea": "camino-y-flecha",
+        "tipo": "regreso",
+        "tr": [
+          [
+            "S",
+            9
+          ],
+          [
+            "E",
+            1
+          ],
+          [
+            "N",
+            1
+          ]
+        ]
+      },
+      "esperado": [
+        1,
+        -8
+      ]
+    },
+    {
+      "semilla": "caso-regreso-1",
+      "opciones": {
+        "tipo": "regreso"
+      },
+      "entrada": {
+        "idea": "camino-y-flecha",
+        "tipo": "regreso",
+        "tr": [
+          [
+            "E",
+            14
+          ],
+          [
+            "S",
+            1
+          ],
+          [
+            "O",
+            5
+          ]
+        ]
+      },
+      "esperado": [
+        9,
+        -1
+      ]
+    },
+    {
+      "semilla": "caso-girado-0",
+      "opciones": {
+        "tipo": "girado"
+      },
+      "entrada": {
+        "idea": "camino-y-flecha",
+        "tipo": "girado",
+        "tr": [
+          [
+            "S",
+            5
+          ],
+          [
+            "O",
+            6
+          ],
+          [
+            "N",
+            2
+          ]
+        ],
+        "norte": "derecha"
+      },
+      "esperado": [
+        -6,
+        -3
+      ]
+    },
+    {
+      "semilla": "caso-girado-1",
+      "opciones": {
+        "tipo": "girado"
+      },
+      "entrada": {
+        "idea": "camino-y-flecha",
+        "tipo": "girado",
+        "tr": [
+          [
+            "S",
+            5
+          ],
+          [
+            "O",
+            8
+          ],
+          [
+            "N",
+            2
+          ]
+        ],
+        "norte": "abajo"
+      },
+      "esperado": [
+        -8,
+        -3
+      ]
+    },
+    {
+      "semilla": "caso-sobra-0",
+      "opciones": {
+        "tipo": "sobra"
+      },
+      "entrada": {
+        "idea": "camino-y-flecha",
+        "tipo": "sobra",
+        "tr": [
+          [
+            "S",
+            3
+          ],
+          [
+            "O",
+            4
+          ]
+        ]
+      },
+      "esperado": 2
+    },
+    {
+      "semilla": "caso-sobra-1",
+      "opciones": {
+        "tipo": "sobra"
+      },
+      "entrada": {
+        "idea": "camino-y-flecha",
+        "tipo": "sobra",
+        "tr": [
+          [
+            "N",
+            9
+          ],
+          [
+            "O",
+            12
+          ]
+        ]
+      },
+      "esperado": 6
+    },
+    {
+      "semilla": "caso-minimo-0",
+      "opciones": {
+        "tipo": "minimo"
+      },
+      "entrada": {
+        "idea": "torre-que-se-muda",
+        "tipo": "minimo",
+        "n": 4
+      },
+      "esperado": 15
+    },
+    {
+      "semilla": "caso-minimo-1",
+      "opciones": {
+        "tipo": "minimo"
+      },
+      "entrada": {
+        "idea": "torre-que-se-muda",
+        "tipo": "minimo",
+        "n": 9
+      },
+      "esperado": 511
+    },
+    {
+      "semilla": "caso-discos-0",
+      "opciones": {
+        "tipo": "discos"
+      },
+      "entrada": {
+        "idea": "torre-que-se-muda",
+        "tipo": "discos",
+        "n": 8
+      },
+      "esperado": 8
+    },
+    {
+      "semilla": "caso-discos-1",
+      "opciones": {
+        "tipo": "discos"
+      },
+      "entrada": {
+        "idea": "torre-que-se-muda",
+        "tipo": "discos",
+        "n": 10
+      },
+      "esperado": 10
+    },
+    {
+      "semilla": "caso-grande-0",
+      "opciones": {
+        "tipo": "grande"
+      },
+      "entrada": {
+        "idea": "torre-que-se-muda",
+        "tipo": "grande",
+        "n": 7
+      },
+      "esperado": 63
+    },
+    {
+      "semilla": "caso-grande-1",
+      "opciones": {
+        "tipo": "grande"
+      },
+      "entrada": {
+        "idea": "torre-que-se-muda",
+        "tipo": "grande",
+        "n": 7
+      },
+      "esperado": 63
+    },
+    {
+      "semilla": "caso-faltan-0",
+      "opciones": {
+        "tipo": "faltan"
+      },
+      "entrada": {
+        "idea": "torre-que-se-muda",
+        "tipo": "faltan",
+        "n": 8,
+        "k": 16
+      },
+      "esperado": 239
+    },
+    {
+      "semilla": "caso-faltan-1",
+      "opciones": {
+        "tipo": "faltan"
+      },
+      "entrada": {
+        "idea": "torre-que-se-muda",
+        "tipo": "faltan",
+        "n": 8,
+        "k": 56
+      },
+      "esperado": 199
+    },
+    {
+      "semilla": "caso-igualar-0",
+      "opciones": {
+        "tipo": "igualar"
+      },
+      "entrada": {
+        "idea": "pasar-un-numero",
+        "tipo": "igualar",
+        "a": 27,
+        "b": 11
+      },
+      "esperado": 8
+    },
+    {
+      "semilla": "caso-igualar-1",
+      "opciones": {
+        "tipo": "igualar"
+      },
+      "entrada": {
+        "idea": "pasar-un-numero",
+        "tipo": "igualar",
+        "a": 50,
+        "b": 32
+      },
+      "esperado": 9
+    },
+    {
+      "semilla": "caso-cartas-0",
+      "opciones": {
+        "tipo": "cartas"
+      },
+      "entrada": {
+        "idea": "pasar-un-numero",
+        "tipo": "cartas",
+        "A": [
+          12,
+          2,
+          4,
+          11,
+          5
+        ],
+        "B": [
+          3,
+          14,
+          7
+        ]
+      },
+      "esperado": 5
+    },
+    {
+      "semilla": "caso-cartas-1",
+      "opciones": {
+        "tipo": "cartas"
+      },
+      "entrada": {
+        "idea": "pasar-un-numero",
+        "tipo": "cartas",
+        "A": [
+          4,
+          13,
+          9,
+          7,
+          5
+        ],
+        "B": [
+          15,
+          3,
+          2,
+          8
+        ]
+      },
+      "esperado": 5
+    },
+    {
+      "semilla": "caso-meta-0",
+      "opciones": {
+        "tipo": "meta"
+      },
+      "entrada": {
+        "idea": "pasar-un-numero",
+        "tipo": "meta",
+        "a": 34,
+        "b": 20,
+        "m": 2
+      },
+      "esperado": 8
+    },
+    {
+      "semilla": "caso-meta-1",
+      "opciones": {
+        "tipo": "meta"
+      },
+      "entrada": {
+        "idea": "pasar-un-numero",
+        "tipo": "meta",
+        "a": 34,
+        "b": 28,
+        "m": 4
+      },
+      "esperado": 5
+    },
+    {
+      "semilla": "caso-intercambio-0",
+      "opciones": {
+        "tipo": "intercambio"
+      },
+      "entrada": {
+        "idea": "pasar-un-numero",
+        "tipo": "intercambio",
+        "a": 44,
+        "b": 30,
+        "r": 5
+      },
+      "esperado": 12
+    },
+    {
+      "semilla": "caso-intercambio-1",
+      "opciones": {
+        "tipo": "intercambio"
+      },
+      "entrada": {
+        "idea": "pasar-un-numero",
+        "tipo": "intercambio",
+        "a": 44,
+        "b": 32,
+        "r": 4
+      },
+      "esperado": 10
+    }
+  ]
+}

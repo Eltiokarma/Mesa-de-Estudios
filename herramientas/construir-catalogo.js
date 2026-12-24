@@ -120,7 +120,7 @@ function construir() {
         entrada: indice.entrada || null, salida: indice.salida || null,
         archivos: [banco, `${dir}/codigos.json`, `${dir}/frases.json`, ...items, ...ejercicios, ...(f.papel ? [url(f.papel)] : [])],
         // "rehacer" también en la lectura (etapa 18, 23 dic): sin esta línea, la lista de lectura-verbal y la marca de
-        // textos-dialecticos no llegaban a la app, y la lectura seguía arriba en Ejercicios en vez de ir a «Más mesas».
+        // textos-dialecticos no llegaban a la app, y la lectura seguía arriba en Ejercicios en vez de ir a «Más ejercicios».
         ...(f.rehacer === true ? { rehacer: true } : Array.isArray(f.rehacer) && f.rehacer.length ? { rehacer: f.rehacer.slice() } : {}) };
       continue;
     }
@@ -149,7 +149,7 @@ function construir() {
     plantillas[f.id] = { id: f.id, titulo: f.titulo, formato, estado: f.estado, version: f.version, unidades: f.unidades,
       url: formato === 'escena' ? url(f.escena) : `#/practica/${f.id}`, ...(ideasPr && ideasPr.length ? { ideas: ideasPr } : {}),
       papel: f.papel ? url(f.papel) : null, archivos,
-      // "rehacer": true (18 nov): la escena espera rehacerse; Ejercicios la pone al final, en «Más mesas del tema».
+      // "rehacer": true (18 nov): la escena espera rehacerse; Ejercicios la pone al final, en «Más ejercicios del tema».
       // También una lista de unidades: solo en esas va al final (la escena compartida que una unidad ya reemplazó).
       ...(f.rehacer === true ? { rehacer: true } : Array.isArray(f.rehacer) && f.rehacer.length ? { rehacer: f.rehacer.slice() } : {}) };
   }

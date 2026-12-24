@@ -1,0 +1,157 @@
+{
+  "plantilla": "coordenadas-polares-y-complejos-practica",
+  "nota": "Un caso por tipo (15 tipos, cinco ideas). entrada: la idea y el tipo que da generar(semilla, { idea }); esperado.texto: el texto de la alternativa que cumple.",
+  "verificacion": "Camino aparte (23 dic 2026): los números del enunciado se operaron con los complejos de Python (cmath) y se eligió la única alternativa que coincide, sin mirar cuál marca el generador. generador.test.js repite la cuenta con partes reales e imaginarias.",
+  "casos": [
+    {
+      "semilla": 3,
+      "entrada": {
+        "idea": "polar-punto",
+        "tipo": "cartesianas"
+      },
+      "esperado": {
+        "texto": "(8√2; 8√2)"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "polar-punto",
+        "tipo": "otro-nombre"
+      },
+      "esperado": {
+        "texto": "(11; 170°)"
+      }
+    },
+    {
+      "semilla": 8,
+      "entrada": {
+        "idea": "polar-punto",
+        "tipo": "paseo"
+      },
+      "esperado": {
+        "texto": "(12; 300°)"
+      }
+    },
+    {
+      "semilla": 3,
+      "entrada": {
+        "idea": "argumento",
+        "tipo": "binomica"
+      },
+      "esperado": {
+        "texto": "8√2 + 8√2 i"
+      }
+    },
+    {
+      "semilla": 4,
+      "entrada": {
+        "idea": "argumento",
+        "tipo": "trigonometrica"
+      },
+      "esperado": {
+        "texto": "4√2 cis 135°"
+      }
+    },
+    {
+      "semilla": 8,
+      "entrada": {
+        "idea": "argumento",
+        "tipo": "falta-parte"
+      },
+      "esperado": {
+        "texto": "−7√3"
+      }
+    },
+    {
+      "semilla": 17,
+      "entrada": {
+        "idea": "multiplicar",
+        "tipo": "producto"
+      },
+      "esperado": {
+        "texto": "35 cis 215°"
+      }
+    },
+    {
+      "semilla": 7,
+      "entrada": {
+        "idea": "multiplicar",
+        "tipo": "cociente"
+      },
+      "esperado": {
+        "texto": "4 cis 15°"
+      }
+    },
+    {
+      "semilla": 8,
+      "entrada": {
+        "idea": "multiplicar",
+        "tipo": "mezcla"
+      },
+      "esperado": {
+        "texto": "24 cis 205°"
+      }
+    },
+    {
+      "semilla": 17,
+      "entrada": {
+        "idea": "de-moivre",
+        "tipo": "potencia"
+      },
+      "esperado": {
+        "texto": "81 cis 160°"
+      }
+    },
+    {
+      "semilla": 10,
+      "entrada": {
+        "idea": "de-moivre",
+        "tipo": "menor"
+      },
+      "esperado": {
+        "texto": "40"
+      }
+    },
+    {
+      "semilla": 11,
+      "entrada": {
+        "idea": "de-moivre",
+        "tipo": "potencia-binomica"
+      },
+      "esperado": {
+        "texto": "−8"
+      }
+    },
+    {
+      "semilla": 17,
+      "entrada": {
+        "idea": "exponencial",
+        "tipo": "exp-binomica"
+      },
+      "esperado": {
+        "texto": "−6 − 6√3 i"
+      }
+    },
+    {
+      "semilla": 13,
+      "entrada": {
+        "idea": "exponencial",
+        "tipo": "exp-operar"
+      },
+      "esperado": {
+        "texto": "6e^(i7π/12)"
+      }
+    },
+    {
+      "semilla": 15,
+      "entrada": {
+        "idea": "exponencial",
+        "tipo": "exp-cierre"
+      },
+      "esperado": {
+        "texto": "−9√3 + 9i"
+      }
+    }
+  ]
+}

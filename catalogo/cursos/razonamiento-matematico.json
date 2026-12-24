@@ -76,8 +76,8 @@
       "potencial_visual": "alto",
       "grado": 3,
       "requiere": [],
-      "plantillas": ["traslados-sucesos", "rm-trasvases", "rm-movimientos", "rm-rumbos"],
-      "investigacion": "docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md"
+      "plantillas": ["traslados-y-puntos-cardinales-practica", "traslados-sucesos", "rm-trasvases", "rm-movimientos", "rm-rumbos"],
+      "investigacion": "docs/investigacion/etapa20/razonamiento-matematico.traslados-y-puntos-cardinales.md"
     },
     {
       "id": "razonamiento-matematico.arreglos-numericos",

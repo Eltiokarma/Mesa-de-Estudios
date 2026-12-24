@@ -5,6 +5,7 @@
   "unidades": [
     "quimica.biomoleculas-y-productos-naturales"
   ],
+  "rehacer": ["quimica.biomoleculas-y-productos-naturales"],
   "estado": "borrador",
   "version": "0.1.0",
   "escena": "index.html",

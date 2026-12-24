@@ -231,6 +231,7 @@
 
   // ---------- En vivo: la escena sobre la base común (nucleo/kit/vivo3d.js) ----------
   const SPEC = {
+    inclinacionMin: -85,   // figura suelta, sin mesa: también se mira desde abajo (nucleo/kit/vivo3d.js)
     // Atmósfera de las mesas (Mesa 1.0, docs/3d.md §7): luz de estudio, sombra de contacto, brillo y movimiento del marco.
     ambiente: 'mesa',
     plano: d => dibujar(d),

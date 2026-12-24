@@ -5,6 +5,7 @@
   "unidades": [
     "trigonometria.coordenadas-polares-y-complejos"
   ],
+  "rehacer": ["trigonometria.coordenadas-polares-y-complejos"],
   "estado": "borrador",
   "version": "0.1.0",
   "generador": "generador.js",

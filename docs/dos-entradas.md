@@ -157,7 +157,7 @@ Se construyó sobre la rama de teoría `claude/awesome-einstein-ch5g9a`, que ya 
   - fila fija con Resumen (antes «Reglas»; 16 nov), Glosario y Laboratorio;
   - la ficha de reglas, abierta;
   - la consigna, arriba de la figura (la figura fija la tapaba);
-  - botones «Siguiente: …».
+  - botones «Siguiente: …» (desde el 24 dic, a la vista solo el destino: «Predice ›»).
 - **Un color por función:**
   - jugar, en naranja;
   - comprobar (predice y ahora tú), en morado;

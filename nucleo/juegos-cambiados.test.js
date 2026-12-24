@@ -15,6 +15,8 @@ const VIEJOS = {
     'distancia-punto-recta': { x: rango(-5, 5), y: rango(-4, 4) }, parabola: { p: rango(0.5, 2, 0.5), t: rango(-4, 4) }, elipse: { t: rango(0, 330, 30) } },
   // Tanda B3 (main v336)
   'quimica.ambiente-y-quimica-aplicada': { 'filtrar-no-desinfecta': { e: rango(1, 3) }, 'polimeros-adicion': { n: rango(2, 4) } },
+  'razonamiento-matematico.traslados-y-puntos-cardinales': { 'torre-que-se-muda': { n: rango(1, 5) } },
+  'quimica.recursos-naturales': { octanaje: { o: [80, 85, 90, 95, 100] } },
 };
 const combinar = o => Object.entries(o).reduce((l, [k, vs]) => l.flatMap(x => vs.map(v => Object.assign({}, x, { [k]: v }))), [{}]);
 

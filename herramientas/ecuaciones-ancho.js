@@ -329,7 +329,8 @@ if (require.main === module) (async () => {
         p.on('pageerror', e => avisos.push(`${unidad} ejemplos: error de página: ${e.message}`));
         await p.waitForSelector('.te-ej', { timeout: 20000 }).catch(() => avisos.push(`${unidad}: no aparecieron las tarjetas de ejemplos`));
         for (const idea of ideas.filter(i => i.ejemplos)) {
-          await p.click(`[data-ej="${idea.id}"]`).catch(() => {});
+          // La lista de ideas y las soluciones vienen plegadas (24 dic): se elige por código y se abren todas.
+          await p.evaluate(id => { const b = document.querySelector(`[data-ej="${id}"]`); if (b) b.click(); document.querySelectorAll('.te-ej-ver').forEach(d => { d.open = true; }); }, idea.id).catch(() => {});
           await p.waitForTimeout(300);
           if (await p.$('.te-ej-bloq')) { avisos.push(`${unidad} ${idea.id}: los ejemplos salieron bloqueados`); continue; }
           const n = (await p.$$('.te-ej')).length;

@@ -244,6 +244,9 @@
       'filtrar-no-desinfecta': v => (v.c !== undefined ? null : { c: 'justa', e: entre(v.e, 1, 3, 1) }),   // la planta de antes coagulaba bien
       'polimeros-adicion': v => (v.m !== undefined ? null : { m: 'etileno', n: entre(v.n, 2, 4, 2) }),   // solo había etileno
     },
+    'quimica.recursos-naturales': {
+      octanaje: v => (v.m !== undefined ? null : { m: 'a', o: entre(v.o, 80, 100, 85) }),   // no había motor: abre en el A, con su octanaje
+    },
     // Etapa 18 (23 dic 2026): ocho unidades más. Cada regla dice qué conserva. Donde el id de la idea es también el de
     // una mesa propia (deícticos y emisor-destinatario), la regla mira la mesa del caso: solo toca `juego-<idea>`.
     // Dos entradas son de mesas propias que redujeron sus controles con el mismo id (`lineas-sueltas` y `cosenos-libre`):
@@ -405,6 +408,11 @@
       // su bomba (aₙ₊₁ = aₙ/2 + β): abre como empieza el juego.
       recurrencia: v => (v.b !== undefined ? null : { a1: 1000, b: 400 }),
     },
+    // Tanda B3 (23 dic): el juego de la torre sumó «Momento». Un caso de antes trae solo los discos y se abre con la torre
+    // entera en A, como se veía.
+    'razonamiento-matematico.traslados-y-puntos-cardinales': {
+      'torre-que-se-muda': v => (v.fase !== undefined ? null : { n: v.n, fase: 'inicio' }),
+    },
   };
   function juegosCambiados(est) {
     let cambio = false;
@@ -421,12 +429,19 @@
     return cambio;
   }
   const REHECHAS_E6 = [
+    // Tanda B3 (23 dic): Coordenadas polares y complejos conservó sus cinco ids; solo de-moivre tiene otra Predice, porque la
+    // de antes ya salía en Álgebra (docs/tanda-b3/propuesta-coordenadas-polares-y-complejos.md). No suma ideas.
+    { u: 'trigonometria.coordenadas-polares-y-complejos', p: 'prediccionCPC', cambian: ['de-moivre'] },
     // Tanda B3 (23 dic): Recta en el plano conservó sus seis ids; solo pendiente y paralelas-perpendiculares tienen otra
     // Predice (docs/tanda-b3/propuesta-recta-en-el-plano.md). No suma ideas: «Ya la estudié» no se toca.
     { u: 'trigonometria.recta-en-el-plano', p: 'prediccionRPL', cambian: ['pendiente', 'paralelas-perpendiculares'] },
     // Tanda B3 (23 dic): Ondas electromagnéticas conservó sus cuatro ids; solo todas-a-c cambió de Predice, porque el juego
     // ya mostraba rayos X y radio llegando juntos a la Luna (docs/tanda-b3/propuesta-ondas-electromagneticas.md).
     { u: 'fisica.ondas-electromagneticas', p: 'prediccionOEM', cambian: ['todas-a-c'] },
+    // Tanda B3 (23 dic): Biomoléculas conservó sus cinco ids; tres tienen otra Predice, sin sumar ideas
+    // (docs/tanda-b3/propuesta-biomoleculas-y-productos-naturales.md): «Ya la estudié» no se toca.
+    { u: 'quimica.biomoleculas-y-productos-naturales', p: 'prediccionBM',
+      cambian: ['unir-azucares', 'grasas-trigliceridos', 'vitaminas-solubilidad'] },
     // Tanda B1 (22 dic): Estadística conservó sus seis ids, los seis con otra Predice, sin sumar ideas
     // (docs/tanda-b1/propuesta-aritmetica.md): «Ya la estudié» no se toca.
     { u: 'aritmetica.estadistica', p: 'prediccionED',
@@ -993,6 +1008,11 @@
     // (docs/etapa18/propuesta-trigonometria.areas-y-lineas-notables.md). No sumó ideas: «Ya la estudié» se queda como está.
     { u: 'trigonometria.areas-y-lineas-notables', p: 'prediccionARL',
       cambian: ['area-dos-lados', 'heron-semiangulos', 'area-y-radios', 'cevianas', 'area-cuadrilatero'] },
+    // Tanda B3 (23 dic): Traslados y puntos cardinales conservó sus tres ids. La torre y el número que pasa traen otra
+    // Predice; la de lo caminado pregunta lo mismo y sigue valiendo (docs/tanda-b3/propuesta-traslados-y-puntos-cardinales.md).
+    // No sumó ideas: «Ya la estudié» se queda como está.
+    { u: 'razonamiento-matematico.traslados-y-puntos-cardinales', p: 'prediccionTRA',
+      cambian: ['torre-que-se-muda', 'pasar-un-numero'] },
   ];
   // Borra, una sola vez (su marca), las predicciones guardadas sin huella de las ideas que se rehicieron con otra
   // predicción y conservaron su id. Las que traen huella (prediccionDe) las revisa la app al abrir la idea.
