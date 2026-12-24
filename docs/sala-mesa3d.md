@@ -1,0 +1,67 @@
+# La mesa nueva: cómo se pasa una escena 3D
+
+24 dic 2026. Es la estación «Laboratorio» de Física, Química y Geometría dentro de la sala (`docs/sala.md`). El objeto va al centro sobre un plato que gira; la consigna, la lectura y los retos, en paneles alrededor; los controles, grandes y abajo.
+
+## Qué se adapta solo
+
+Una mesa del laboratorio ya es dato: `{ id, titulo, pieza, consigna, controles, dibujo, lectura, invitaciones }`. La cáscara la lee tal como está, así que **no se reescribe nada de la unidad, del motor ni de la pieza**.
+
+| Lo que trae la mesa | En qué se convierte |
+| --- | --- |
+| `controles` con `opciones` | Un tambor que se gira |
+| `controles` con `auto` | La perilla del tiempo, con el botón de seguir y pausar |
+| `controles` con número | Una perilla con − y +, en el color de su variable |
+| `lectura(v)` | La placa de datos: arriba en celular, a la derecha en PC |
+| `consigna`, `invitaciones` | Paneles; en celular, hojas que suben |
+| `pieza` con `montar` | El objeto en 3D, con luz, sombra, reflejo, mesa y plato |
+| `pieza` sin `montar` | Su dibujo plano, en el mismo lugar |
+
+La luz entra por `op.estudio` de `nucleo/kit/vivo3d.js`. Quita el piso y la pared pintados que algunas piezas traen, mide la figura, le hace un plato de su tamaño y la encuadra en lo que dejan libre los paneles.
+
+## Cómo va el resto
+
+El catálogo tiene 152 mesas 3D: 29 de Física, 28 de Química, 23 de Geometría y 72 de otros cursos. Todas se dibujaron con la luz nueva sin tocar sus archivos. De las 80 de los tres cursos:
+
+- **76 quedan bien como están.** Entre ellas, unas diez traen su propio escritorio o pared (osciladores, tablero de focos, pilas y cubas, banco del pH, banco del laboratorio, prisma con corte…). Son más grandes que el encuadre, así que van directo sobre la mesa, sin plato. Se ven bien; si se quiere una sola mesa, se les quita el escritorio.
+- **4 piden mano**:
+
+| Mesa | Qué pasa |
+| --- | --- |
+| `fisica.movimiento-parabolico-y-circular/patio-3d` | El patio es casi negro y la pelota no se distingue |
+| `fisica.ondas-electromagneticas/onda-lugares-3d` | El cerro se sale del plato |
+| `quimica.estructura-atomica/atomo-dentro` | Al abrir, el núcleo es muy chico para el espacio que hay |
+| `geometria.solidos-de-revolucion/region-gira-3d` | La figura abre chica y corrida del centro |
+
+El arreglo va en la pieza: color, tamaño de entrada o encuadre. Son unas líneas en cada una.
+
+## Cómo pasar una escena
+
+1. Ábrela en el banco de prueba: `app/sala/mesa3d.html?u=<unidad>&m=<mesa>`. Con `&antes=1` sale como hoy.
+2. Mírala a 360×780 y a 1366×768. Tres preguntas: ¿el objeto es lo más grande y lo más claro?, ¿algún rótulo tapa lo que explica?, ¿la sombra lo sienta en la mesa?
+3. Si trae su propio piso, escritorio o fondo con luz, quítalo solo cuando haya estudio. Los planos pintados sin luz ya se van solos.
+4. Más de cuatro controles: revisa que en celular la figura conserve al menos un tercio de la pantalla. 33 de las 152 mesas tienen cinco o más.
+5. Una pieza nueva pide sus materiales con `material(color, { shininess, transparent, opacity })`: opacidad menor que 0,75 es vidrio; brillo de 60 o más, metal; el resto, mate. No pone luces ni sombras.
+
+## Presupuesto
+
+`docs/3d.md` pide 20 000 triángulos y 60 llamadas de dibujo por escena. La sombra de verdad dibuja la escena dos veces, así que el tope vale para la escena sin sombra y la mesa nueva baja sola de escalón si se atrasa:
+
+| Escalón | Nitidez | Sombra | Cuándo |
+| --- | --- | --- | --- |
+| 2 | hasta 2× | 1024 | Al entrar |
+| 1 | hasta 1,5× | 512 | Si más de la mitad de los cuadros pasa de 27 ms |
+| 0 | 1,25× | pintada | Si sigue atrasada, o con «Ahorro» encendido |
+
+Contando la pasada de sombra: el tanque usa 1 546 triángulos y 29 llamadas; el cilindro, 12 480 y 58; el torno, 12 080 y 87. Las más pesadas de las 152 son `maqueta-tendencias` (30 588 triángulos), `separar-3d` (26 396) y `onda-3d` (113 llamadas).
+
+Medido en una PC con Intel Iris Xe, a 1260×671 y pantalla de 2×: 60 cuadros por segundo en el escalón 1; en el escalón 2 alternó entre 30 y 60. **No se midió en un celular.** La página de prueba muestra los cuadros por segundo del equipo que la abre (panel «Qué hacer aquí»).
+
+## Archivos
+
+`app/sala/mesa3d.js` (la cáscara), `mesa3d-luz.js` (luz, mesa y encuadre), `mesa3d-controles.js` (tambor y perillas), `mesa3d-sala.js` (el enchufe; guarda retos y casos donde los guarda `app/teoria.js`), `mesa3d.css`, `mesa3d.html` (banco) y `mesa3d-empacar.js` (arma una página suelta de un solo archivo).
+
+## Pendiente
+
+- Las ideas sin mesa propia aportan su juego al laboratorio de siempre; en la mesa nueva todavía no salen.
+- Poner nombre a un caso guardado y deshacer cuando se quita.
+- Las mesas planas pierden los arrastres sobre la figura.

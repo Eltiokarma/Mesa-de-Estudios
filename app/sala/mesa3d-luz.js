@@ -194,7 +194,7 @@
         const rot = grupo.rotation.clone(), pos = grupo.position.clone();
         grupo.rotation.set(0, 0, 0); grupo.position.set(0, 0, 0); grupo.updateMatrixWorld(true);
         b3.makeEmpty();
-        let piso = null, r = 0;
+        let piso = null, r = 0; const lejos = ctx.leer().dist, guardada = b => b.max.y < -4 * lejos || b.min.y > 4 * lejos;      // piezas que esperan fuera de cuadro
         grupo.traverse(o => {
           if (esFondoPintado(o)) {
             uno.setFromObject(o);
@@ -202,14 +202,15 @@
             o.visible = false; return;
           }
           if (o.visible === false || !o.material) return;
-          if (o.isLine || o.isPoints) { uno.setFromObject(o); if (!uno.isEmpty()) { b3.union(uno); r = Math.max(r, lejania(T, o, punto)); } return; }
+          if (o.isLine || o.isPoints) { uno.setFromObject(o); if (!uno.isEmpty() && !guardada(uno)) { b3.union(uno); r = Math.max(r, lejania(T, o, punto)); } return; }
           if (!o.isMesh) return;
           const m = o.material, op1 = m.transparent ? m.opacity : 1;
           if (op1 <= 0.01) return;
           const luz = m.type !== 'MeshBasicMaterial';
           o.castShadow = luz && op1 >= 0.75; o.receiveShadow = luz && op1 >= 0.75;
           if (o.isInstancedMesh) return;                 // sus copias se mueven: no definen la mesa
-          uno.setFromObject(o); b3.union(uno); r = Math.max(r, lejania(T, o, punto));
+          uno.setFromObject(o); if (guardada(uno)) return;
+          b3.union(uno); r = Math.max(r, lejania(T, o, punto));
         });
         grupo.rotation.copy(rot); grupo.position.copy(pos);
         if (b3.isEmpty()) {                              // solo copias (un átomo, un gas): flota sobre un plato según el encuadre
@@ -218,9 +219,11 @@
         const k = spec.clave && viva.datos ? spec.clave(viva.datos) : '';
         if (k !== clave) { clave = k; puesto = null; }
         puesto = asiento(r, piso === null ? b3.min.y - 0.02 : piso, puesto);
-        const g = 0.05 * puesto.r + 0.06, alto = Math.max(1, b3.max.y - puesto.y);
+        // Una figura que ya trae su propio escritorio es más grande que el encuadre: va directo sobre la mesa, sin plato.
+        const suelta = puesto.r > lejos * 0.5; plato.visible = !suelta;
+        const g = suelta ? 0.02 : 0.05 * puesto.r + 0.06, alto = Math.max(1, b3.max.y - puesto.y);
         plato.scale.set(puesto.r, g, puesto.r); plato.position.y = puesto.y - g / 2;
-        tablero.position.y = puesto.y - g; tablero.scale.setScalar(puesto.r * 5 + 4);
+        tablero.position.y = puesto.y - g; tablero.scale.setScalar(Math.min(puesto.r, lejos * 0.6) * 5 + 4);
         huella.position.y = puesto.y - g + 0.01; huella.scale.setScalar(puesto.r * 1.5);
         const L = Math.max(puesto.r * 1.5, alto) + 1.2;
         llave.position.set(L * 0.62, puesto.y + L * 1.9, L * 0.95); llave.target.position.set(0, puesto.y + alto * 0.3, 0);

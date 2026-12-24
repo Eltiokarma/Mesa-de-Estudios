@@ -48,19 +48,19 @@
     sirve: ({ c, u, sub }) => sub === 'teoria/laboratorio' && CURSOS.includes(c.id) && !!(u.teoria && u.teoria.archivo),
     montar(el, { c, u, est, ctx }) {
       let mesa = null, fuera = false;
-      el.classList.add('mesa-3d'); el.innerHTML = '<p class="m3-espera" role="status">Preparando la mesa…</p>';
+      el.classList.add('mesa-3d'); document.body.classList.add('con-mesa3d'); el.innerHTML = '<p class="m3-espera" role="status">Preparando la mesa…</p>';
       Promise.all([estilo('/nucleo/kit/kit.css'), estilo('/app/sala/mesa3d.css'), ...[...BASE, ...(u.teoria.requiere || []), u.teoria.archivo, ...PROPIOS].map(script)]).then(() => {
         if (fuera) return;
         const def = root.Teoria.unidades[u.id], lab = (est.teoria && est.teoria[u.id] && est.teoria[u.id].lab) || {}, t0 = Date.now();
         const mesas = (def.laboratorio && def.laboratorio.length ? def.laboratorio : def.ideas.filter(i => i.juego).map(i => Object.assign({ id: i.id, titulo: i.titulo, pieza: i.pieza }, i.juego)))
           .map(m => ({ mesa: m, unidad: { id: u.id, nombre: u.nombre }, curso: { id: c.id, nombre: c.nombre } }));
         mesa = root.Mesa3D.montar(el, {
-          mesas, cual: Math.max(0, mesas.findIndex(x => x.mesa.id === lab.mesa)), dentro: true, guardado: guardado(est, u, def.version, () => ctx.guardar()),
+          mesas, cual: Math.max(0, mesas.findIndex(x => x.mesa.id === lab.mesa)), alSalir: () => { location.hash = `#/unidad/${encodeURIComponent(u.id)}`; }, guardado: guardado(est, u, def.version, () => ctx.guardar()),
           alCambiar: k => { const t = est.teoria[u.id]; t.lab.mesa = mesas[k].mesa.id; ctx.guardar(); },
           alLograr: (m, k, ayuda) => ctx.registrar({ tipo: 'teoria', unidad: u.id, idea: m.id, momento: 'invitacion', invitacion: k, ayuda, ms: Date.now() - t0 }),
         });
-      }).catch(() => { if (!fuera) el.innerHTML = '<p class="m3-espera" role="alert">No se pudo abrir la mesa. Revisa tu conexión y vuelve a entrar. Si ya la habías abierto antes, funciona sin internet.</p>'; });
-      return { soltar() { fuera = true; if (mesa) mesa.soltar(); el.classList.remove('mesa-3d'); } };
+      }).catch(() => { document.body.classList.remove('con-mesa3d'); if (!fuera) el.innerHTML = '<p class="m3-espera" role="alert">No se pudo abrir la mesa. Revisa tu conexión y vuelve a entrar. Si ya la habías abierto antes, funciona sin internet.</p>'; });
+      return { soltar() { fuera = true; if (mesa) mesa.soltar(); el.classList.remove('mesa-3d'); document.body.classList.remove('con-mesa3d'); } };
     },
   };
 });

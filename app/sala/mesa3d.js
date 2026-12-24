@@ -7,7 +7,6 @@
  *     mesas: [{ mesa, unidad: { id, nombre }, curso: { id, nombre } }],  // las vecinas de la repisa
  *     cual: 0,                         // la que se abre
  *     guardado?: { leer(clave), poner(clave, valor) },   // retos logrados y casos; si falta, viven en memoria
- *     dentro?: true,                    // dentro de la sala (docs/sala.md): sin botón de volver ni cuarto propio
  *     alSalir?(), alCambiar?(i), alLograr?(mesa, reto, ayuda), medidor?: true, calidad?: 0 | 1 | 2 | 'auto',
  *   });
  *   m.abrir(i)   m.valores()   m.medidas()   m.soltar()
@@ -110,7 +109,7 @@
     const auto = op.calidad === undefined || op.calidad === 'auto';
     const luz = root.Mesa3DLuz.nueva({ calidad: auto ? (G.leer('calidad') === undefined ? 2 : +G.leer('calidad')) : op.calidad, alDibujar: () => acomodar(), marco: () => marco });
 
-    el.innerHTML = `<section class="m3${op.dentro ? ' dentro' : ''}" aria-label="Mesa">
+    el.innerHTML = `<section class="m3" aria-label="Mesa">
       <div class="m3-cuarto" aria-hidden="true"></div>
       <div class="m3-escena"></div>
       <header class="m3-barra">
