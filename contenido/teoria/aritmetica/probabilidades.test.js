@@ -494,3 +494,12 @@ test('auditoría 2: ningún ejemplo dibuja una tarjeta por alumno con la condici
     assert.ok(!escenas(JSON.parse(JSON.stringify(e.figura))).some(x => x.escena === 'tarjetas'), `${e.titulo}: dibuja una tarjeta por alumno`);
   assert.equal(escenas(JSON.parse(JSON.stringify(ejemploDe('No va a danza').figura)))[0].escena, 'resumen');
 });
+test('auditoría 2: en las mesas de dados, lo favorable va en naranja, como en la teoría (regla 4)', () => {
+  const m = id => def.laboratorio.find(x => x.id === id);
+  const t = m('dados-condicion'), v0 = Object.fromEntries(t.controles.map(c => [c.id, c.inicio ?? c.opciones[0].valor]));
+  const celdas = t.dibujo(v0).datos.filas.flat().filter(c => c && c.resalta);
+  assert.ok(celdas.length > 0 && celdas.every(c => c.color === 'o'));
+  assert.equal(t.controles.find(c => c.id === 's').color, 'c-o');
+  const c3 = m('tres-dados'), w0 = Object.fromEntries(c3.controles.map(c => [c.id, c.inicio ?? c.opciones[0].valor]));
+  assert.equal(c3.dibujo(w0).datos.grupos[0].color, 'c-o');
+});

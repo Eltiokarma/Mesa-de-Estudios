@@ -1386,12 +1386,13 @@
   // La casilla que representa a la suma s: la del medio de su diagonal.
   const casillaDeSuma = s => { const i = Math.max(1, Math.min(6, Math.ceil(s / 2))); return { i, j: s - i }; };
   const marcadorSuma = datosDe => ({
-    id: 'casilla', etiqueta: 'casilla elegida: su suma', color: 'c-d',
+    id: 'casilla', etiqueta: 'casilla elegida: su suma', color: 'c-o',
     donde: v => { const c = casillaDeSuma(v.s), p = TABLA().geometria(datosDe(v)).celda(6 - c.i, c.j); return { x: p.x + ESQ.x, y: p.y + ESQ.y }; },
     mover: (pt, v) => { const c = casillaEn(TABLA().geometria(datosDe(v)), pt); return { s: c.i + c.j }; },
   });
   // Cuadrícula de dos dados: fila = primer dado (de 6 arriba a 1 abajo, como un eje y), columna = segundo; en cada
   // casilla, la suma. Así las casillas de igual suma forman la diagonal que baja hacia la derecha.
+  // Colores de las mesas (segunda auditoría, 24 dic): lo favorable va en naranja ('o'), como en la teoría; antes iba en verde.
   // color(i, j) → 'o' | 'i' | 'd' | 'h' para resaltar, null para dejarla normal; tenue(i, j) → fuera del universo.
   function dados(color = () => null, tenue = () => false) {
     return {
@@ -1451,13 +1452,13 @@
   const probLab = v => { const c = cuentaLab(v); return c.fav / c.uni; };
   // Fallados de cada máquina por cada 100 artículos; lo usan la lectura y los retos.
   const fallosLab = v => { const fa = v.pa * v.da / 100, fb = (100 - v.pa) * v.db / 100; return { fa, fb, pb: fa + fb > 0 ? fb / (fa + fb) : null }; };
-  const dadosLab = v => dados((i, j) => (i >= v.k && CMP[v.cmp](i + j, v.s) ? 'd' : null), i => i < v.k);
+  const dadosLab = v => dados((i, j) => (i >= v.k && CMP[v.cmp](i + j, v.s) ? 'o' : null), i => i < v.k);
   // La fábrica libre: rangos amplios, también máquinas que nunca fallan.
   const fabricaLab = v => fabrica(v.pa, v.da, v.db);
 
   // Mesa 3D (ronda 4, docs/3d.md, 3D de contexto): el espacio muestral de tres dados es una caja de 6 × 6 × 6; con dos,
   // una sola capa. Cambia: cuántos dados y el evento · Permanece: un cubito por resultado, en su lugar · Progresa: los
-  // cubitos verdes del evento · Se reserva: la comparación entre dos y tres dados · Debe verse: P = verdes / todos.
+  // cubitos naranjas del evento · Se reserva: la comparación entre dos y tres dados · Debe verse: P = naranjas / todos.
   // Qué cubitos cumplen lo dice MDa.probabilidad (regla 1); la pieza solo los pinta.
   const EVENTOS = {
     igual: { texto: 'Suma igual a', ev: s => ({ tipo: 'suma', op: '=', valor: s }), nombre: s => `suma ${s}` },
@@ -1476,14 +1477,14 @@
     return {
       bloques,
       grupos: [
-        { nombre: `resultados con ${nombre}`, color: 'c-d', dice: `${r.favorables} resultados con ${nombre}` },
+        { nombre: `resultados con ${nombre}`, color: 'c-o', dice: `${r.favorables} resultados con ${nombre}` },
         { nombre: 'resultados que no cumplen', dice: `${r.total - r.favorables} resultados no cumplen` },
       ],
       marcas: [
         { p: [3, -1.4, -0.6], texto: '1.er dado' },
         { p: [7, 3, -0.6], texto: '2.º dado' },
       ].concat(v.dados === 3 ? [{ p: [-1.4, -1.4, 3.5], texto: '3.er dado' }] : []),
-      alt: `${v.dados === 3 ? 'Caja de 6 por 6 por 6' : 'Capa de 6 por 6'}: ${r.total} resultados, ${r.favorables} con ${nombre} en verde; probabilidad ${r.p.texto}.`,
+      alt: `${v.dados === 3 ? 'Caja de 6 por 6 por 6' : 'Capa de 6 por 6'}: ${r.total} resultados, ${r.favorables} con ${nombre} en naranja; probabilidad ${r.p.texto}.`,
     };
   }
   // Mesa 2.0 (17 dic 2026, docs/3d.md): la mesa de juego. Seis casos; cada tanda lanza 1, 10 o 100 veces y la pizarra
@@ -1593,7 +1594,7 @@
         consigna: 'Elige el evento con la suma y lo que sabes del primer dado. Lleva el marcador a una casilla o la flecha a una fila.',
         controles: [
           { id: 'cmp', etiqueta: 'La suma es', opciones: Object.keys(CMP).map(t => ({ valor: t, texto: t })) },
-          { id: 's', etiqueta: 's', color: 'c-d', min: 2, max: 12, paso: 1, inicio: 9, decimales: 0 },
+          { id: 's', etiqueta: 's', color: 'c-o', min: 2, max: 12, paso: 1, inicio: 9, decimales: 0 },
           { id: 'k', etiqueta: 'Primer dado desde', color: 'c-i', min: 1, max: 6, paso: 1, inicio: 1, decimales: 0 },
         ],
         dibujo: v => ({ datos: dadosLab(v), estado: {} }),
@@ -1634,7 +1635,7 @@
         dibujo: v => ({ datos: fabricaLab(v), estado: { paso: 3 } }),
         lectura: v => {
           const x = fallosLab(v), pb = x.pb === null ? 'sin fallados' : `${f(100 * x.pb, 1)}${NB}%`;
-          return [`A hace ${v.pa}, falla ${v.da}${NB}% · B falla ${v.db}${NB}%: `, P([B, ' | F']), ` = ${pb}`];
+          return [`A hace ${v.pa}, falla ${v.da}${NB}% · B falla ${v.db}${NB}%: `, P([B, ' | ', H('F')]), ` = ${pb}`];
         },
         arrastres: manijasFallados,
         invitaciones: [
