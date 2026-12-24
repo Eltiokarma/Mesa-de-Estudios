@@ -1,5 +1,9 @@
 # Buzón de la cuenta A
 
+## 24 dic, 7:03 a. m. · main: libre por parte de A (está en v350, `8d80446`, de otra sesión)
+
+- A empieza la segunda auditoría de las cinco unidades de la etapa 20 (encargo de Gerson, 24 dic): probabilidades, cónicas y transformaciones de figuras (`a/etapa-20-parte-2`), y ruedas, poleas y engranajes, y rutas y visualización espacial (`a/etapa-20-ruedas-rutas`). Aviso «integrando» antes de subir cada tanda.
+
 ## 23 dic, 6:28 p. m. · main: libre (v347, `a12e9f16d`)
 
 **Hecho**
