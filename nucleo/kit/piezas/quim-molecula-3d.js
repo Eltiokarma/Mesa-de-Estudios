@@ -114,6 +114,7 @@
   }
   const NOMBRE = t => (El && El.COLORES && El.COLORES[t] ? El.COLORES[t].nombre : t);
   const SPEC = {
+    inclinacionMin: -85,   // figura suelta, sin mesa: también se mira desde abajo (nucleo/kit/vivo3d.js)
     plano: (d, e) => dibujar(d, e),
     vista: d => vistaDe(d),
     clave: d => JSON.stringify(d.atomos.map(a => a.t)) + JSON.stringify(d.vista || {}),

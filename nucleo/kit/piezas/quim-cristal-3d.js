@@ -150,6 +150,7 @@
   // ---------- En vivo ----------
   const pulso = o => { if (Kit.ambiente3d && Kit.ambiente3d.pulso) Kit.ambiente3d.pulso(o); };
   const SPEC = {
+    inclinacionMin: -85,   // figura suelta, sin mesa: también se mira desde abajo (nucleo/kit/vivo3d.js)
     ambiente: 'mesa',
     plano: d => dibujar(d),
     vista: d => vistaDe(d),

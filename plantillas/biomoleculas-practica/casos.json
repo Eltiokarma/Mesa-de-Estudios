@@ -1,0 +1,197 @@
+{
+  "nota": "Respuestas calculadas a mano, sin el motor: masas con C 12, H 1, O 16, N 14; una unión menos que unidades en cada cadena abierta; energía con 17, 17 y 37 kJ por gramo.",
+  "casos": [
+    {
+      "id": "c01",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "unir-azucares",
+        "tipo": "uniones-azucares"
+      },
+      "problema": "Se unen 12 xilosas en una cadena abierta. ¿Cuántos enlaces glucosídicos se forman y cuántas moléculas de agua salen?",
+      "esperado": {
+        "respuesta": "11 enlaces y 11 aguas"
+      }
+    },
+    {
+      "id": "c02",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "unir-azucares",
+        "tipo": "masa-cadena"
+      },
+      "problema": "Una cadena abierta se forma con 8 xilosas. ¿Cuál es la masa molecular M de la cadena?",
+      "esperado": {
+        "respuesta": "1074 u"
+      }
+    },
+    {
+      "id": "c03",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "unir-azucares",
+        "tipo": "azucares-desde-masa"
+      },
+      "problema": "Una cadena abierta hecha solo de xilosas tiene masa molecular M = 2658 u. ¿Cuántas xilosas tiene?",
+      "esperado": {
+        "respuesta": "20 xilosas"
+      }
+    },
+    {
+      "id": "c04",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "grasas-trigliceridos",
+        "tipo": "esteres-glicerol"
+      },
+      "problema": "Una molécula de glicerol se une con tres moléculas de ácido behénico. ¿Cuántos ésteres se forman, cuántas aguas salen y cuántos OH del glicerol quedan libres?",
+      "esperado": {
+        "respuesta": "3 ésteres, 3 aguas y 0 OH libres"
+      }
+    },
+    {
+      "id": "c05",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "grasas-trigliceridos",
+        "tipo": "masa-grasa"
+      },
+      "problema": "Una grasa se forma con glicerol, dos moléculas de ácido behénico y una de ácido esteárico. ¿Cuál es su masa molecular M?",
+      "esperado": {
+        "respuesta": "1002 u"
+      }
+    },
+    {
+      "id": "c06",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "grasas-trigliceridos",
+        "tipo": "acido-desde-grasa"
+      },
+      "problema": "Una grasa se formó con glicerol y tres moléculas del mismo ácido graso. Su masa molecular es M = 1058 u. ¿Cuál es la masa de cada molécula del ácido?",
+      "esperado": {
+        "respuesta": "340 u"
+      }
+    },
+    {
+      "id": "c07",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "peptidos-plegado",
+        "tipo": "enlaces-peptido"
+      },
+      "problema": "Un péptido es una sola cadena abierta de 39 aminoácidos. ¿Cuántos enlaces peptídicos tiene y cuántas aguas salieron al formarlo?",
+      "esperado": {
+        "respuesta": "38 enlaces y 38 aguas"
+      }
+    },
+    {
+      "id": "c08",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "peptidos-plegado",
+        "tipo": "antes-y-despues"
+      },
+      "problema": "Una proteína es una sola cadena abierta de 110 aminoácidos. Se calienta y pierde su forma. Al final se cuentan 109 enlaces peptídicos. ¿Qué le pasó a la proteína?",
+      "esperado": {
+        "respuesta": "Desnaturalización: no entró agua"
+      }
+    },
+    {
+      "id": "c09",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "peptidos-plegado",
+        "tipo": "masa-peptido"
+      },
+      "problema": "El tripéptido Val–Asp–Ser es una cadena abierta de tres aminoácidos. ¿Cuál es su masa molecular M?",
+      "esperado": {
+        "respuesta": "319 u"
+      }
+    },
+    {
+      "id": "c10",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "peptidos-plegado",
+        "tipo": "varias-cadenas"
+      },
+      "problema": "Una proteína tiene 146 aminoácidos repartidos en 3 cadenas abiertas. ¿Cuántos enlaces peptídicos tiene en total?",
+      "esperado": {
+        "respuesta": "143 enlaces"
+      }
+    },
+    {
+      "id": "c11",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "vitaminas-solubilidad",
+        "tipo": "vitamina-grupo"
+      },
+      "problema": "Un laboratorio separa cinco vitaminas según el líquido que las disuelve. ¿Cuál de las cinco es liposoluble?",
+      "esperado": {
+        "respuesta": "La vitamina K"
+      }
+    },
+    {
+      "id": "c12",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "vitaminas-solubilidad",
+        "tipo": "por-estructura"
+      },
+      "problema": "La riboflavina (vitamina B₂) tiene 17 carbonos y 4 grupos OH; el colecalciferol (vitamina D₃), 27 carbonos y 1 grupo OH. ¿Cuál se disuelve mejor en agua, y por qué?",
+      "esperado": {
+        "respuesta": "La riboflavina: tiene menos carbonos por cada OH"
+      }
+    },
+    {
+      "id": "c13",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "vitaminas-solubilidad",
+        "tipo": "energia-alimento"
+      },
+      "problema": "Una porción de un alimento trae 39 g de carbohidratos, 20 g de proteínas, 11 g de grasas y 10 mg de vitamina C. ¿Cuánta energía aporta?",
+      "esperado": {
+        "respuesta": "1410 kJ"
+      }
+    },
+    {
+      "id": "c14",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "productos-naturales",
+        "tipo": "familia-por-rasgo"
+      },
+      "problema": "La luteína de la yema de huevo tiene una cadena con diez dobles alternados y ningún N. ¿A qué familia pertenece?",
+      "esperado": {
+        "respuesta": "Carotenoide"
+      }
+    },
+    {
+      "id": "c15",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "productos-naturales",
+        "tipo": "visible-o-no"
+      },
+      "problema": "La mayor longitud de onda que absorbe una sustancia es λ = 360 nm. ¿Qué luz es esa y cómo se ve la sustancia?",
+      "esperado": {
+        "respuesta": "Absorbe luz ultravioleta: es incolora"
+      }
+    },
+    {
+      "id": "c16",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "productos-naturales",
+        "tipo": "mayor-lambda"
+      },
+      "problema": "Se comparan varias moléculas formadas solo por C e H. ¿Cuál absorbe luz de mayor longitud de onda λ?",
+      "esperado": {
+        "respuesta": "CH₂=CH–CH=CH₂"
+      }
+    }
+  ]
+}

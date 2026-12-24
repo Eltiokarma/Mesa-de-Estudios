@@ -102,6 +102,7 @@
       "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "intermedio",
       "enunciado": "Desde la puerta del mercado, Rosa camina 18 cuadras al sur, después 8 al oeste y después 3 al norte. Todas las cuadras miden lo mismo. ¿A cuántas cuadras queda, en línea recta, de la puerta del mercado, y hacia qué dirección?",
+      "datos": ["Todas las cuadras miden lo mismo.", "Norte y sur son rumbos contrarios; este y oeste, también.", "Pitágoras: en un triángulo rectángulo, a² + b² = c²."],
       "respuesta": "A 17 cuadras, hacia el suroeste.",
       "pasos": [
         "De norte a sur: 18 al sur y 3 al norte dejan 18 − 3 = 15 al sur.",
@@ -116,6 +117,7 @@
       "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "básico",
       "enunciado": "Un soldado mira al este. Gira 90° a la izquierda, después otra vez 90° a la izquierda y después 270° a la derecha. ¿Hacia dónde mira al final?",
+      "datos": ["Mirando al norte, el este queda a la derecha y el oeste, a la izquierda.", "Un giro de 90° lleva al punto cardinal vecino."],
       "respuesta": "Hacia el sur.",
       "pasos": [
         "Del este, 90° a la izquierda: norte. Otra vez: oeste.",
@@ -129,6 +131,7 @@
       "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "avanzado",
       "enunciado": "Quince fichas redondas iguales forman un triángulo que apunta hacia arriba: 5 en la fila de abajo, luego 4, 3, 2 y 1. Una jugada es levantar una ficha y ponerla en otro lugar. ¿Cuántas jugadas hacen falta, como mínimo, para que el triángulo apunte hacia abajo?",
+      "datos": ["Filas, de abajo hacia arriba: 5, 4, 3, 2 y 1 fichas.", "En cada jugada se mueve una sola ficha."],
       "respuesta": "5 jugadas.",
       "pasos": [
         "Cada ficha que no está ya en su lugar final tiene que moverse al menos una vez; las que sí lo están no hace falta tocarlas.",

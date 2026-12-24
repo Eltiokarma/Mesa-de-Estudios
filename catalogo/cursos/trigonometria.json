@@ -311,7 +311,7 @@
       "potencial_visual": "medio",
       "grado": 5,
       "requiere": ["trigonometria.circunferencia-trigonometrica", "algebra.numeros-complejos"],
-      "plantillas": ["coordenadas-polares", "trig-polares"],
+      "plantillas": ["coordenadas-polares-y-complejos-practica", "coordenadas-polares", "trig-polares"],
       "investigacion": null
     }
   ]

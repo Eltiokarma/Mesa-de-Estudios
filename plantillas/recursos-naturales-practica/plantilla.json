@@ -1,0 +1,22 @@
+{
+  "id": "recursos-naturales-practica",
+  "titulo": "Petróleo y recursos naturales",
+  "formato": "predicciones",
+  "unidades": [
+    "quimica.recursos-naturales"
+  ],
+  "temas": [
+    "Petróleo y refinación",
+    "Gasolina y octanaje",
+    "Gas natural y carbón",
+    "Combustión completa e incompleta",
+    "Recursos minerales del Perú (solo San Marcos)",
+    "Metalurgia del Fe, Cu, Pb, Zn, Au y Ag (solo San Marcos)"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

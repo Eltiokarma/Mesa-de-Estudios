@@ -16,51 +16,35 @@
  *   Estados: juego sin tocar · casos probados · predicción · revelado · paso a paso · caso nuevo · acierto · «No sé».
  *   Duda que resuelve: ¿la masa del dímero es la suma?, ¿cocinar rompe la proteína?, ¿las vitaminas dan energía?
  *
- * Colores (regla 4): número de unidades n turquesa c-i, masa M naranja c-o, agua rojo c-h, enlace que une las
- * unidades (glucosídico, éster, peptídico) verde c-d.
- * Datos (no van al alumno), con masas atómicas enteras (C 12, H 1, O 16, N 14): glucosa C₆H₁₂O₆ 180; glicerol
- * C₃H₈O₃ 92; ácidos palmítico 256, esteárico 284, oleico 282, láurico 200, mirístico 228; aminoácidos Gly 75,
- * Ala 89, Ser 105, Val 117, Cys 121, Thr 119. β-caroteno: 11 dobles enlaces conjugados, λmax 455 nm; eteno 171,
- * butadieno 217 y hexatrieno 258 nm (OpenStax Organic Chemistry §14.7–14.9; no verificados con otra fuente). Clasificaciones de vitaminas, alcaloides
- * (cafeína, nicotina, quinina) y polifenoles (quercetina, catequina, antocianinas) según OpenStax Organic Chemistry,
- * «Chemistry Matters» cap. 2 y 20, no verificadas con una segunda fuente.
+ * Colores (regla 4): número de unidades n turquesa c-i; masa M naranja c-o; agua rojo c-h (la molécula que sale o entra y
+ * la capa de agua); enlace que une unidades (glucosídico, éster, peptídico) verde c-d. En tinta: los O de una grasa, el
+ * aceite, los rasgos de familia de la idea 5 y la longitud de onda λ, para que ningún color nombre dos cosas. El violeta
+ * es solo el largo L de la mesa 3D.
+ * Datos: las masas salen de las fórmulas en el motor de la práctica (C 12, H 1, O 16, N 14). Energía por gramo, 17, 17 y
+ * 37 kJ (Codex CXG 2-1985). λ: butadieno 217 y hexatrieno 258 nm (OpenStax, Organic Chemistry 14.8), β-caroteno, 11 dobles,
+ * 455 nm (14.9), eteno 171 nm. Fuentes y decisiones: docs/tanda-b3/propuesta-biomoleculas-y-productos-naturales.md.
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
-  if (typeof module === 'object' && module.exports) module.exports = def;
+  const nodo = typeof module === 'object' && module.exports;
+  // El motor de biomoleculas-practica calcula las masas y arma «Así se resuelve» y «Ahora tú» (los mismos casos de la práctica).
+  if (nodo) require('../../../nucleo/kit/piezas/quim-particulas.js');   // la usan los dibujos fijos de la idea 4
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/biomoleculas-practica/motor.js'))
+    : fabrica(root.Kit, root.MotorBiomPractica);
+  if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, MP) {
   'use strict';
   const f = (n, d = 0) => Kit.formatear(n, d);
   const nV = { v: 'c-i', t: 'n' }, MV = { v: 'c-o', t: 'M' }, agua = { v: 'c-h', t: 'H₂O' };
-  function azar(s) {
-    let q = (s * 2654435761 + 12345) >>> 0;
-    const r = () => { q = (q + 0x6D2B79F5) >>> 0; let z = q; z = Math.imul(z ^ (z >>> 15), z | 1); z ^= z + Math.imul(z ^ (z >>> 7), z | 61); return ((z ^ (z >>> 14)) >>> 0) / 4294967296; };
-    r.ent = (lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
-    r.de = l => l[Math.floor(r() * l.length)];
-    r.mezcla = l => { const x = l.slice(); for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
-    return r;
-  }
-  function opciones(correcta, distractores, fmt) {
-    const vistos = new Set([fmt(correcta)]);
-    const ops = [{ id: 'c', texto: fmt(correcta), correcta: true }];
-    for (const d of distractores) {
-      const txt = fmt(d.valor);
-      if (vistos.has(txt) || !Number.isFinite(d.valor)) continue;
-      vistos.add(txt);
-      ops.push({ id: d.id, texto: txt, error: d.error, siFuera: d.siFuera });
-    }
-    return ops.slice(0, 4);
-  }
   const pl = (k, uno, varios) => `${k} ${k === 1 ? uno : varios}`;
   const mol = (datos) => ({ datos: Object.assign({ atomos: [], enlaces: [], escala: 36, alto: 180 }, datos), estado: {} });
 
   // ---------- Cadenas de bloques (monosacáridos o aminoácidos) ----------
   // n bloques en fila cada `paso`; enlaces en verde; un H₂O bajo cada enlace (o ninguno). pref separa varias cadenas.
-  function cadena(rotulos, { y = 0, paso = 1.6, pref = 'u', aguas = true, desde, hasta, x0 = 0 } = {}) {
+  function cadena(rotulos, { y = 0, paso = 1.6, pref = 'u', aguas = true, unidas = true, desde, hasta, x0 = 0 } = {}) {
     const extra = o => Object.assign(o, desde !== undefined ? { desde } : {}, hasta !== undefined ? { hasta } : {});
     const atomos = rotulos.map((t, i) => extra({ id: `${pref}${i}`, t, x: x0 + i * paso, y, color: 'i' }));
-    const enlaces = rotulos.slice(1).map((_, i) => extra({ a: `${pref}${i}`, b: `${pref}${i + 1}`, orden: 1, color: 'd' }));
+    const enlaces = unidas ? rotulos.slice(1).map((_, i) => extra({ a: `${pref}${i}`, b: `${pref}${i + 1}`, orden: 1, color: 'd' })) : [];
     const textos = aguas ? rotulos.slice(1).map((_, i) => extra({ x: x0 + (i + 0.5) * paso, y: y + 1.05, t: 'H₂O', color: 'h' })) : [];
     return { atomos, enlaces, textos };
   }
@@ -82,7 +66,7 @@
   // empezar (t de 0 a 6 s). Cada unión tiene su avance q de 0 a 1: hasta 0,7 el bloque se acerca; al tocarse aparece
   // el enlace verde y su agua baja a su sitio. Los tiempos son ilustrativos (aquí no hay cinética); lo que se cuenta,
   // enlaces, aguas y masa, es exacto en cada cuadro. Sin t (predicción, «Mira», «Ahora tú»), la molécula está armada.
-  const TT = { id: 't', etiqueta: 't', min: 0, max: 6, paso: 0.1, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 1 } };
+  const TT = { id: 't', etiqueta: 'tiempo', min: 0, max: 6, paso: 0.1, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 1 } };
   const suave = x => { const y = Math.max(0, Math.min(1, x)); return y * y * (3 - 2 * y); };
   const avanceU = (t, U) => (t === undefined ? U : Math.max(0, Math.min(1, (t - 0.4) / 4.4)) * U);
   const qU = (s, i) => Math.max(0, Math.min(1, s - i));
@@ -104,33 +88,133 @@
     return { atomos, enlaces, textos };
   }
 
+  // ---------- Textos: M y n llevan su color en todo lo que se lee ----------
+  const tinta = t => String(t).split(/(?<![A-Za-zÀ-ÿ₀-₉‑])(M|n)(?![A-Za-zÀ-ÿ₀-₉‑])/).filter(x => x !== '').map(x => (x === 'M' ? MV : x === 'n' ? nV : x));
+  const tt = t => { const p = tinta(t); return p.length === 1 && typeof p[0] === 'string' ? p[0] : p; };
+  const D = MP.D;
+  const LETRAS = ['A', 'B', 'C', 'D', 'E'], letra = l => ({ negrita: l });
+  const ej = (nivel, titulo, enunciado, datos, pasos, respuesta, figura) => Object.assign({ nivel, titulo, enunciado: tt(enunciado), datos,
+    solucion: pasos.map(p => (typeof p === 'string' ? { texto: tt(p) } : { texto: tt(p[0]), ecuacion: tinta(p[1]) })), respuesta: tinta(respuesta) }, figura ? { figura: Object.assign({ pieza: 'quim-molecula' }, figura) } : {});
+  const ej3 = (titulo, enunciado, datos, pasos, bien, malas, L, figura) => {
+    const k = LETRAS.indexOf(L), lista = malas.map(([t, por]) => ({ t, por }));
+    lista.splice(k, 0, { t: bien });
+    if (lista.length !== 5 || new Set(lista.map(x => x.t)).size !== 5) throw new Error(`alternativas: ${lista.map(x => x.t).join(' | ')}`);
+    const expl = [];
+    [0, 1, 2, 3, 4].filter(i => i !== k).forEach((i, j) => expl.push(j === 0 ? 'La ' : j === 3 ? ', y la ' : '; la ', letra(LETRAS[i]), ` ${lista[i].por}`));
+    const e = ej(3, titulo, enunciado, datos, pasos, bien, figura);
+    return Object.assign(e, { alternativas: lista.map(x => x.t), solucion: [...e.solucion, { texto: [...expl, '.'] }], respuesta: [letra(L), ', ', bien] });
+  };
+  // ---------- De la práctica a «Ahora tú» y a «Así se resuelve» ----------
+  // El motor de la práctica escribe «1338 u»; la app, «1 338 u» (docs/diseno.md: espacio de miles, como Kit.formatear).
+  // Aquí se pone el espacio a todo texto que llega del motor, para que «Así se resuelve» y «Ahora tú» se lean igual que
+  // los ejemplos y las lecturas. Sin lookbehind, que los Safari viejos no tienen.
+  const conMiles = s => s.replace(/(^|[^\d.,])(\d{1,2})(\d{3})(?!\d)/g, '$1$2 $3');
+  const milesEn = x => (typeof x === 'string' ? conMiles(x) : Array.isArray(x) ? x.map(milesEn)
+    : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === '_datos' || k === 'id' || k === 'tipo' ? v : milesEn(v)])) : x);
+  const caso = (tipos, s, banco) => { const tipo = tipos[((s % tipos.length) + tipos.length) % tipos.length]; return milesEn(MP.construir(tipo, MP.crear(`biom-teoria|${tipo}|${s}`), banco)); };
+  const de = idea => MP.TIPOS_POR_IDEA[idea];
+  function desdeGenerador(tipos, s) {
+    const o = caso(tipos, s, 'ahoraTu');
+    return { pregunta: tt([...o.enunciado, ' ', ...o.pregunta].join('')), datos: o.datos.slice(),
+      opciones: [{ id: 'c', texto: o.correcta, correcta: true }, ...o.errores.map((e, i) => ({ id: `m${i}`, texto: e.texto, error: e.id, siFuera: tt(e.explicacion) }))],
+      solucion: { texto: tt(o.solucion.slice(0, -1).join(' ')), ecuacion: tinta(o.solucion[o.solucion.length - 1]) } };
+  }
+  // Con los números y las listas propios del motor (banco «resuelve»): no repite ningún caso de «Ahora tú».
+  function resolverDesde(tipos, s) {
+    const o = caso(tipos, s, 'resuelve'), corta = o._datos.tipo === 'mayor-lambda';
+    const lista = corta ? ` Opciones: ${o.lista.map((x, i) => `${i + 1}) ${x}`).join('; ')}.` : '';
+    const pide = corta ? '¿Cuál absorbe luz de mayor longitud de onda λ?' : [...o.enunciado, ' ', ...o.pregunta].join('');
+    return { enunciado: tt(pide + lista), datos: o.datos.slice(),
+      pasos: o.pasos.map(p => Object.assign({ tipo: p.tipo, texto: tt(p.texto) }, p.ecuacion ? { ecuacion: tinta(p.ecuacion[0]) } : {})), respuesta: tinta(o.respuesta) };
+  }
+  // ---------- Figuras quietas de los ejemplos ----------
+  // Una fila de bloques con lo que significa el rótulo. Con más de 5 se dibujan los tres primeros, «…» y el último. Los
+  // enlaces de los puntos suspensivos no se cuentan: la figura no da la respuesta.
+  const NOMBRE = { Glc: 'glucosa', Fru: 'fructosa', Gal: 'galactosa', Xil: 'xilosa', Aa: 'un aminoácido', Gly: 'glicina', Ala: 'alanina', Ser: 'serina', Val: 'valina' };
+  function filaDe(rot, { total, nota, aguas = false, masas } = {}) {
+    const n = total || rot.length, largo = n > 5, ts = largo ? [rot[0], rot[1], rot[2], '…', rot[rot.length - 1]] : rot, paso = 1.6;
+    const c = cadena(ts, { paso, aguas });
+    if (largo) c.atomos[3] = { id: 'u3', t: '…', x: 3 * paso, y: 0 };
+    // El diccionario va de a dos por renglón: con tres en uno solo se salía del dibujo en el celular.
+    const dics = [...new Set(rot)].map(r => `${r}: ${NOMBRE[r]}`), renglones = [];
+    for (let i = 0; i < dics.length; i += 2) renglones.push(dics.slice(i, i + 2).join(' · '));
+    const y0 = masas || aguas ? 1.95 : 1.2, extra = (renglones.length - 1) * 0.8;
+    if (masas) rot.forEach((r, i) => c.textos.push({ x: i * paso, y: 0.95, t: masas[i], color: 'o' }));
+    if (largo) c.textos.push({ x: 2 * paso, y: -1.05, t: `${f(n)} en total`, color: 'i' });
+    renglones.forEach((t, i) => c.textos.push({ x: (ts.length - 1) * paso / 2, y: y0 + 0.8 * i, t }));
+    if (nota) c.textos.push({ x: (ts.length - 1) * paso / 2, y: y0 + 0.8 + extra, t: nota });
+    return mol(Object.assign(c, { escala: 34, alto: 170 + Math.round(extra * 34) }));
+  }
+  const rep = (r, n) => Array(n).fill(r);
+
   // ---------- Idea 1: unir azúcares suelta agua ----------
   // Cambia: cuántas glucosas se unen · Permanece: 180 por glucosa, 18 por agua · Progresa: n bloques, n − 1 enlaces,
-  // n − 1 aguas · Se reserva: la sacarosa (dos azúcares distintos con la misma masa) · Debe verse: un agua bajo cada enlace.
-  const GLU = 180, AGUA = 18;
-  const masaPoli = n => GLU * n - AGUA * (n - 1);
-  const azucarViva = val => mol(cadenaViva(Array(Math.round(val.n)).fill('Glc'), val.t));
+  // n − 1 aguas · Se reserva: cortar una cadena con agua (xilosa) · Debe verse: un agua bajo cada enlace.
+  const GLU = MP.AZUCAR.glucosa.M, AGUA = MP.AGUA, XIL = MP.AZUCAR.xilosa.M;
+  const masaPoli = n => MP.masaCadena(GLU, n);
+  // Escala 32 (segunda auditoría, 23 dic): con seis bloques a 36 la cadena tocaba los dos bordes del dibujo en el celular.
+  const azucarViva = val => mol(Object.assign(cadenaViva(Array(Math.round(val.n)).fill('Glc'), val.t), { escala: 32 }));
+  // La Predice (segunda auditoría, 23 dic): cortar una cadena, que ni «Lee», ni el juego ni las mesas muestran. Antes: seis
+  // xilosas en fila. Después: dos trozos de tres, con el agua que entró en el corte. Las masas se recalculan en la prueba.
+  const seisXil = cortada => {
+    const paso = 1.3, hueco = cortada ? 0.9 : 0;
+    const c = cortada ? juntar(cadena(rep('Xil', 3), { aguas: false, paso, pref: 'a' }), cadena(rep('Xil', 3), { aguas: false, paso, pref: 'b', x0: 3 * paso + hueco }))
+      : cadena(rep('Xil', 6), { aguas: false, paso });
+    const medio = (5 * paso + hueco) / 2;
+    c.textos = cortada ? [{ x: medio, y: -0.85, t: '+ H₂O', color: 'h' }, { x: medio, y: 1.05, t: `${MP.masaCadena(XIL, 6)} + ${AGUA} = ${2 * MP.masaCadena(XIL, 3)} u`, color: 'o' }] : [];
+    c.textos.push({ x: medio, y: cortada ? 2.0 : 1.05, t: 'Xil: xilosa' });
+    return mol(Object.assign(c, { escala: 30, alto: 150 }));
+  };
+  const DGlc = MP.DAzucar(MP.AZUCAR.glucosa), promedio = n => f(masaPoli(n) / n, 1);
+  const EJEMPLOS_AZU = [
+    ej(1, 'La maltosa', 'La maltosa se forma cuando dos glucosas se unen con un enlace glucosídico. ¿Cuántas moléculas de agua salen?', [D.enlGluc], ['Entre dos azúcares hay una sola unión, y en cada unión sale un agua.'], 'Sale 1 molécula de agua.', filaDe(rep('Glc', 2))),
+    ej(1, 'Cinco en fila', 'Una cadena abierta tiene cinco glucosas. ¿Cuántos enlaces glucosídicos hay entre ellas?', [D.enlGluc, D.abierta], [['Cada glucosa se une con la siguiente, y la última ya no tiene otra a su lado.', '5 − 1 = 4']], '4 enlaces glucosídicos', filaDe(rep('Glc', 5))),
+    ej(1, 'La masa de una glucosa', 'La glucosa tiene la fórmula C₆H₁₂O₆. ¿Cuál es su masa molecular M?', ['Masas de los átomos: C, 12 u; H, 1 u; O, 16 u'], [['Multiplico el número de átomos de cada elemento por su masa y sumo.', 'M = 6 · 12 + 12 · 1 + 6 · 16 = 180 u']], 'M = 180 u'),
+    ej(1, 'Separar una cadena', 'Una cadena de cuatro glucosas se hidroliza por completo. ¿Cuántas moléculas de agua entran?', ['Hidrolizar: cortar un enlace con una molécula de agua', D.abierta], [['La cadena tiene tres enlaces. Para cortar cada uno entra un agua.', '4 − 1 = 3']], 'Entran 3 moléculas de agua.', filaDe(rep('Glc', 4))),
+    ej(1, 'De los enlaces a los azúcares', 'Una cadena abierta tiene 9 enlaces glucosídicos. ¿Cuántos azúcares la forman?', [D.enlGluc, D.abierta], [['En una fila abierta hay un azúcar más que enlaces.', '9 + 1 = 10']], '10 azúcares'),
+    ej(2, 'Tres glucosas', 'La maltotriosa es una cadena abierta de tres glucosas. ¿Cuál es su masa molecular M?', [DGlc, D.agua], [['Hay dos enlaces, así que salen dos aguas. Se restan de la suma de las tres glucosas.', 'M = 3 · 180 − 2 · 18 = 504 u']], 'M = 504 u', filaDe(rep('Glc', 3), { masas: rep('180 u', 3) })),
+    ej(2, 'La sacarosa al revés', 'La sacarosa, el azúcar de mesa, tiene masa 342 u. Al hidrolizarse da una glucosa y una fructosa. ¿Cuánto suman las masas de esos dos azúcares?', ['La sacarosa tiene un solo enlace glucosídico', D.agua], [['Para cortar el enlace entra un agua, y su masa queda repartida entre los dos azúcares.', '342 + 18 = 360 u']], '360 u', filaDe(['Glc', 'Fru'])),
+    ej(2, 'Cuatro xilosas', 'En la madera hay cadenas de xilosa, un azúcar de cinco carbonos. ¿Cuál es la masa molecular M de una cadena abierta de cuatro xilosas?', [MP.DAzucar(MP.AZUCAR.xilosa), D.agua], [['Cuatro azúcares en fila tienen tres enlaces y sueltan tres aguas.', 'M = 4 · 150 − 3 · 18 = 546 u']], 'M = 546 u', filaDe(rep('Xil', 4), { masas: rep('150 u', 4) })),
+    ej(2, 'Tres azúcares distintos', 'La rafinosa es una cadena de galactosa, glucosa y fructosa. Las tres tienen masa 180 u. ¿Cuál es la masa molecular M de la rafinosa?', [D.agua, D.abierta], [['Que los azúcares sean distintos no cambia la cuenta: son tres en fila, con dos enlaces y dos aguas menos.', 'M = 3 · 180 − 2 · 18 = 504 u']], 'M = 504 u', filaDe(['Gal', 'Glc', 'Fru'], { masas: rep('180 u', 3) })),
+    ej(2, 'El agua que se pierde', 'Se unen once glucosas en una cadena abierta. ¿Cuánta masa de agua sale en total?', [D.agua, D.abierta], [['Once azúcares en fila tienen diez enlaces, y sale un agua por cada uno.', '10 · 18 = 180 u']], '180 u, lo mismo que pesa una glucosa.', filaDe(rep('Glc', 11))),
+    ej3('Cuántas glucosas hay', 'Una cadena abierta hecha solo de glucosas tiene M = 1 152 u. ¿Cuántas glucosas la forman?', [DGlc, D.agua, D.abierta], [['La primera glucosa aporta 180 u y cada una de las demás, 180 − 18 = 162 u. Por eso, al quitar 18 u quedan partes iguales de 162 u.', '(1 152 − 18) ÷ 162 = 7']],
+      '7 glucosas', [['6 glucosas', 'cuenta los enlaces en lugar de las glucosas'], ['8 glucosas', 'daría 1 314 u'], ['5 glucosas', 'daría 828 u'], ['9 glucosas', 'daría 1 476 u']], 'C'),
+    ej3('La fórmula de la cadena', '¿Cuál es la fórmula molecular de una cadena abierta de tres glucosas, C₆H₁₂O₆?', ['Agua: H₂O', D.abierta], [['Tres glucosas suman C₁₈H₃₆O₁₈. Salen dos aguas: se van cuatro H y dos O.', '36 − 4 = 32   ·   18 − 2 = 16']],
+      'C₁₈H₃₂O₁₆', [['C₁₈H₃₆O₁₈', 'suma las tres glucosas y no quita agua'], ['C₁₈H₃₄O₁₇', 'quita una sola agua'], ['C₁₈H₃₀O₁₅', 'quita tres aguas'], ['C₁₈H₄₀O₂₀', 'agrega las dos aguas']], 'A', filaDe(rep('Glc', 3))),
+    ej3('Tres afirmaciones', 'Una cadena abierta tiene ocho glucosas. I. Tiene siete enlaces. II. Al hidrolizarla entera entran ocho aguas. III. Su masa es 1 314 u. ¿Cuál es la secuencia de verdadero (V) y falso (F)?', [DGlc, D.agua, D.abierta], [['Ocho en fila tienen siete enlaces: I es verdadera. Entran siete aguas, una por enlace: II es falsa. La masa confirma III.', '8 · 180 − 7 · 18 = 1 314']],
+      'VFV', [['VVV', 'cuenta un agua por glucosa'], ['VVF', 'cuenta un agua por glucosa y falla la masa'], ['FVV', 'cuenta un enlace por glucosa'], ['VFF', 'no resta bien las siete aguas']], 'E', filaDe(rep('Glc', 8))),
+    ej3('Cortar por la mitad', 'Una cadena abierta de diez glucosas se corta con agua en dos cadenas de cinco. ¿Cuánto suman las masas de los dos trozos?', [DGlc, D.agua, D.abierta], [['La cadena entera pesa 10 · 180 − 9 · 18 = 1 638 u. Se corta un solo enlace, así que entra un agua.', '1 638 + 18 = 1 656 u']],
+      '1 656 u', [['1 638 u', 'olvida el agua que entra al cortar'], ['1 620 u', 'resta el agua en lugar de sumarla'], ['1 800 u', 'es la masa de diez glucosas sueltas'], ['1 674 u', 'suma dos aguas y se cortó un enlace']], 'B', filaDe(rep('Glc', 10))),
+    ej3('Una cadena que se cierra', 'Seis glucosas se unen en un anillo: la última también se une con la primera. ¿Cuál es su masa molecular M?', [DGlc, D.agua], [['Al cerrarse hay tantos enlaces como glucosas. Son seis enlaces y salen seis aguas.', 'M = 6 · 180 − 6 · 18 = 972 u']],
+      '972 u', [['1 080 u', 'no resta ninguna agua'], ['990 u', 'resta cinco aguas, como en una cadena abierta'], ['954 u', 'resta siete aguas'], ['1 188 u', 'suma las seis aguas']], 'D',
+      mol({ atomos: rep('Glc', 6).map((t, i) => ({ id: `a${i}`, t, color: 'i', x: 1.7 * Math.sin(i * Math.PI / 3), y: -1.7 * Math.cos(i * Math.PI / 3) })), enlaces: rep(0, 6).map((_, i) => ({ a: `a${i}`, b: `a${(i + 1) % 6}`, orden: 1, color: 'd' })), textos: [{ x: 0, y: 2.7, t: 'Glc: glucosa' }], escala: 36, alto: 220 })),
+  ];
   const azucares = {
     id: 'unir-azucares',
-    titulo: 'Cada unión de azúcares suelta agua',
+    titulo: 'Azúcares que se unen en cadena',
+    pregunta: '¿Cuánto pesa una cadena de azúcares, comparada con sus azúcares sueltos?',
+    aprendizaje: 'En una cadena abierta hay una unión menos que azúcares, y por cada unión sale un agua, que se resta de la masa.',
+    actividad: 'alargar una cadena de glucosas y contar sus enlaces, sus aguas y su masa.',
     temas: ['Carbohidratos'],
     pieza: 'quim-molecula',
-    // Lee (fase 2): contexto y vocabulario. No dice qué pasa con la masa al unir (eso se predice con la sacarosa).
+    // Lee: contexto y vocabulario. No dice qué pasa con la masa al unir ni al cortar (cortar es lo que se predice).
     lee: {
       tarjetas: [
-        { titulo: 'Azúcares de todos los días', texto: 'La glucosa le da energía a tus células. El azúcar de mesa, el almidón de la papa y del chuño, y la celulosa de las plantas están hechos de azúcares simples unidos entre sí.' },
-        { titulo: 'Monosacáridos', texto: 'Un monosacárido es un azúcar simple, como la glucosa o la fructosa. Las dos tienen la fórmula C₆H₁₂O₆ y masa 180 u, aunque sus átomos están ordenados de otra manera.',
-          ecuacion: ['6 · 12 + 12 · 1 + 6 · 16 = 180 u'] },
-        { titulo: 'Qué mirar', texto: 'En el juego, cada bloque Glc es una glucosa y la línea verde que une dos bloques es un enlace glucosídico. Cuenta bloques y enlaces, y sigue la masa en la lectura.' },
+        { titulo: 'Azúcares de todos los días', texto: 'El azúcar de mesa, el almidón de la papa y del chuño, y la celulosa de las plantas están hechos de azúcares simples unidos entre sí. A todos ellos se les llama carbohidratos.' },
+        { titulo: 'El azúcar simple', texto: 'Un monosacárido es un azúcar simple, como la glucosa o la fructosa. Las dos tienen la fórmula C₆H₁₂O₆, aunque sus átomos están ordenados de otra manera. Su masa se calcula sumando las de sus átomos (C: 12 u, H: 1 u, O: 16 u):',
+          ecuacion: [`6 · 12 + 12 · 1 + 6 · 16 = ${GLU} u`] },
+        { titulo: 'Qué mirar', texto: 'En el juego, cada bloque Glc es una glucosa y la línea verde que une dos bloques es un enlace glucosídico. Las cadenas largas de muchos bloques iguales, como el almidón, se llaman polímeros.' },
       ],
     },
     juega: {
-      consigna: 'En cámara lenta, las glucosas bajan y se unen una por una. Con cada enlace sale un agua y la masa baja 18 u.',
-      voz: 'Cuenta enlaces y aguas; compáralos con el número de glucosas.',
+      consigna: 'Las glucosas se unen una por una. Cambia cuántas son y cuenta los enlaces, las aguas y la masa.',
+      mision: { texto: 'Consigue una cadena de la que hayan salido exactamente 4 aguas.', logrado: v => formadas(v.t, Math.round(v.n) - 1) === 4, bien: 'Listo: salieron 4 aguas, una por cada enlace que se formó.', pista: 'Sube el número de glucosas y espera. La lectura cuenta las aguas.' },
+      leyenda: [{ s: { v: 'c-i', t: 'Glc' }, t: 'una glucosa; n es cuántas hay' }, { s: { v: 'c-d', t: 'línea verde' }, t: 'enlace glucosídico' }, { s: { v: 'c-h', t: 'H₂O' }, t: 'agua que sale' }, { s: { v: 'c-o', t: 'M' }, t: 'masa molecular de todos los bloques juntos' }],
+      voz: 'Compara las aguas con el número de glucosas.',
       controles: [{ id: 'n', etiqueta: 'n glucosas', color: 'c-i', min: 1, max: 6, paso: 1, inicio: 3, unidad: '', decimales: 0 }, TT],
       dibujo: val => azucarViva(val),
       // La masa del momento: las glucosas menos el agua que ya salió (al final, la de la cadena entera).
-      lectura: val => { const u = formadas(val.t, val.n - 1); return [`${f(val.t, 1)} s · `, nV, ` = ${val.n}: ${pl(u, 'enlace', 'enlaces')}, ${pl(u, 'agua', 'aguas')} · `, MV, ` = ${f(GLU * val.n - AGUA * u)} u`]; },
+      lectura: val => { const n = Math.round(val.n), u = formadas(val.t, n - 1); return [`${f(val.t, 1)} s · `, nV, ` = ${n}: ${pl(u, 'enlace', 'enlaces')}, ${pl(u, 'agua', 'aguas')} · `, MV, ` = ${f(GLU * n - AGUA * u)} u`]; },
       minimo: 3,
       // Se agarra la última glucosa y se tira a la derecha para alargar la cadena. Responden los enlaces verdes, las
       // aguas bajo cada uno y la masa, que sube 162 u por glucosa (180 menos el agua que sale).
@@ -139,104 +223,104 @@
         mover: (pt, val) => ({ n: cercana([1, 2, 3, 4, 5, 6], v => sobre(azucarViva(v), `u${v.n - 1}`), pt, val, 'n') }) }],
     },
     predice: {
-      pregunta: ['La sacarosa (azúcar de mesa) se forma uniendo una glucosa (180 u) con una fructosa (180 u). ¿Cuál es la masa molecular ', MV, ' de la sacarosa?'],
-      voz: 'Piensa qué se va cuando se unen.',
+      pregunta: 'Una cadena abierta de seis xilosas se calienta en agua con una enzima y se parte en dos cadenas de tres. ¿Qué pasa con la masa total: la de los dos trozos juntos comparada con la de la cadena entera?',
+      datos: ['Xil: xilosa, un azúcar que abunda en la madera', D.agua],
+      voz: 'Piensa qué hace falta para cortar un enlace.',
       opciones: [
-        { id: 'c', texto: '342 u', correcta: true },
-        { id: 'suma', texto: '360 u', error: 'BMH5', siFuera: '360 u sería si se juntaran sin perder nada. Al unirse sale una molécula de agua.' },
-        { id: 'mas', texto: '378 u', error: 'BM9', siFuera: 'Eso suma el agua. El agua sale de la unión: se resta.' },
-        { id: 'doble', texto: '324 u', error: 'QM-DOS-AGUAS', siFuera: 'Eso resta dos aguas. Una sola unión suelta una sola agua.' },
+        { id: 'c', texto: `Sube ${AGUA} u: en el corte entra un agua`, correcta: true },
+        { id: 'igual', texto: 'No cambia: son las mismas seis xilosas', error: 'BM9', siFuera: 'Es cierto que siguen siendo seis xilosas. Pero el enlace no se corta solo: lo corta una molécula de agua, que queda repartida entre los dos trozos.' },
+        { id: 'baja', texto: `Baja ${AGUA} u: al cortar sale un agua`, error: 'BM9', siFuera: 'Es cierto que hay un agua de por medio. Salió cuando el enlace se formó; para cortarlo tiene que volver a entrar.' },
+        { id: 'doble', texto: `Sube ${2 * AGUA} u: entra un agua por cada trozo`, error: 'BMH6', siFuera: 'Es cierto que entra agua. Pero entra una por cada enlace cortado, y para dejar dos trozos se cortó uno solo.' },
       ],
-      dibujo: mol(cadena(['Glc', 'Fru'], { aguas: false })),
-      revelar: mol(Object.assign(cadena(['Glc', 'Fru']), { textos: [{ x: 0.8, y: 1.05, t: 'H₂O', color: 'h' }, { x: 0.8, y: -1.0, t: '180 + 180 − 18 = 342', color: 'o' }] })),
-      coincide: 'Coincide: 360 − 18 = 342 u.',
-      noCoincide: 'Al unirse sale un agua: 180 + 180 − 18 = 342 u.',
+      dibujo: seisXil(false),
+      revelar: seisXil(true),
+      coincide: `Coincide: para cortar el enlace entra un agua, y los dos trozos juntos pesan ${AGUA} u más.`,
+      noCoincide: `Cortar un enlace gasta un agua, que queda repartida entre los dos trozos: juntos pesan ${AGUA} u más que la cadena.`,
     },
     mira: {
       datos: mol(juntar(
-        cadena(['Glc', 'Glc'], { aguas: false, desde: 1, hasta: 1, pref: 'a' }),
+        // Lector en frío (23 dic): en el paso 1 las dos glucosas van sin línea verde, porque el texto dice «sueltas».
+        cadena(['Glc', 'Glc'], { aguas: false, unidas: false, desde: 1, hasta: 1, pref: 'a', paso: 2.4 }),
         cadena(['Glc', 'Glc'], { desde: 2, pref: 'b' }),
         cadena(['Glc', 'Glc', 'Glc', 'Glc'], { y: 2.6, desde: 3, pref: 'c', x0: -1.6 }),
       )).datos,
-      voz: 'Sigamos el inventario: unidades, enlaces y aguas.',
+      voz: 'Sigamos el inventario: azúcares, enlaces y aguas.',
       pasos: [
-        { estado: { corte: 1 }, texto: 'Dos glucosas sueltas: 180 u cada una.', ecuacion: ['2 × 180 = 360 u'] },
-        { estado: { corte: 2 }, texto: 'Se unen: se forma un enlace glucosídico y sale un agua.', ecuacion: ['maltosa: 360 − 18 = 342 u'] },
-        { estado: { corte: 3 }, texto: 'Con cuatro glucosas hay tres enlaces y salen tres aguas.', ecuacion: [MV, ' = 4 · 180 − 3 · 18 = 666 u'] },
-        { estado: { corte: 3 }, texto: 'Almidón y celulosa: muchas glucosas, con distinto tipo de enlace.' },
+        { estado: { corte: 1 }, texto: 'Hay dos glucosas sueltas, de 180 u cada una.', ecuacion: ['2 · 180 = 360 u'] },
+        { estado: { corte: 2 }, texto: 'Al unirse se forma un enlace glucosídico y sale un agua. Lo que queda es la maltosa.', ecuacion: ['360 − 18 = 342 u'] },
+        { estado: { corte: 3 }, texto: 'Con cuatro glucosas hay tres enlaces, así que salen tres aguas.', ecuacion: [MV, ` = 4 · 180 − 3 · 18 = ${masaPoli(4)} u`] },
+        { estado: { corte: 3 }, texto: 'Al revés, para cortar un enlace entra un agua. Si esta cadena se parte en dos, los trozos juntos pesan 18 u más.', ecuacion: [`${masaPoli(4)} + 18 = ${masaPoli(4) + 18} u`] },
+        { estado: { corte: 3 }, texto: 'El almidón y la celulosa son cadenas de muchas glucosas. Se distinguen por la manera en que se une cada una con la siguiente.' },
       ],
     },
     regla: {
-      texto: 'Al unir n monosacáridos en cadena se forman n − 1 enlaces glucosídicos y salen n − 1 aguas. La masa es la suma menos 18 por cada agua.',
-      ecuacion: [MV, ' = ', { llave: ['180 · ', nV], nota: 'las glucosas', color: 'c-i' }, ' − ', { llave: ['18 · (', nV, ' − 1)'], nota: 'aguas que salen', color: 'c-h' }],
-      condicion: 'para glucosas (C₆H₁₂O₆, 180 u) unidas en una cadena. La hidrólisis hace lo inverso: consume una agua por enlace.',
+      texto: 'En una cadena abierta de azúcares hay un enlace menos que azúcares, y al formarse cada enlace sale un agua. La masa de la cadena es la suma de sus azúcares menos la de esas aguas. Al hidrolizar pasa lo contrario: entra un agua por cada enlace que se corta.',
+      ecuacion: [MV, ' = ', { llave: [nV, ' · masa'], nota: 'de un azúcar' }, ' − ', { llave: ['18 · (', nV, ' − 1)'], nota: 'las aguas', color: 'c-h' }],
+      condicion: 'los azúcares son iguales y van en una sola cadena abierta. Si son distintos, sus masas se suman una por una. Si la cadena se cierra en un anillo, hay tantos enlaces y tantas aguas como azúcares.',
       voz: 'Cada unión, un agua menos.',
     },
-    // Así se resuelve (fase 2): la misma cuenta de «Ahora tú» (masaPoli), con otras semillas.
-    resuelve: {
-      generar(s) {
-        const r = azar(s + 900), n = r.ent(3, 12), m = masaPoli(n);
-        return {
-          enunciado: ['Un oligosacárido tiene ', nV, ` = ${n} glucosas unidas en una cadena abierta. ¿Cuál es su masa molecular `, MV, '?'],
-          pasos: [
-            { tipo: 'pide', texto: ['Piden la masa molecular ', MV, ` de la cadena de ${n} glucosas.`] },
-            { tipo: 'datos', texto: ['Hay ', nV, ` = ${n} glucosas de 180 u cada una. Cada agua pesa 18 u.`] },
-            { tipo: 'regla', texto: 'Cada unión entre dos glucosas suelta un agua. En una cadena abierta hay una unión menos que bloques.' },
-            { tipo: 'cuentas', texto: `${n} glucosas en fila: ${n - 1} uniones y ${n - 1} aguas que salen.`,
-              ecuacion: [MV, ` = 180 · ${n} − 18 · ${n - 1} = ${f(180 * n)} − ${f(18 * (n - 1))} = ${f(m)} u`] },
-            { tipo: 'sentido', texto: `Otra forma: la primera glucosa pesa 180 u y cada una que se agrega suma 180 − 18 = 162 u. 180 + 162 · ${n - 1} = ${f(GLU + (GLU - AGUA) * (n - 1))} u.` },
-          ],
-          respuesta: [MV, ` = ${f(m)} u`],
-        };
+    mundo: {
+      hecho: 'El algodón de tu polo es una cadena de glucosas',
+      parrafos: [
+        'La celulosa es el componente principal de la pared de las células de las plantas, y de ella están hechos el papel y las fibras de algodón. Cada molécula de celulosa es una cadena de miles de glucosas unidas una tras otra, sin ramas.',
+        [`Una glucosa suelta pesa ${GLU} u, y dentro de una cadena cada una pesa menos en promedio, porque el agua ya salió:`,
+          { linea: [`2 glucosas: ${promedio(2)} u cada una`] }, { linea: [`10 glucosas: ${promedio(10)} u cada una`] }, { linea: [`1 000 glucosas: ${promedio(1000)} u cada una`] }],
+      ],
+      figura: filaDe(rep('Glc', 1000), { nota: 'un trozo de celulosa' }),
+      pregunta: {
+        texto: 'Si la cadena se alarga todavía más, ¿a qué valor se acerca la masa promedio de cada glucosa?',
+        opciones: [
+          { id: 'c', texto: `A ${GLU - AGUA} u: casi todas perdieron un agua`, correcta: true },
+          { id: 'suelta', texto: `A ${GLU} u: sigue siendo glucosa`, error: 'BMH8', siFuera: 'Es cierto que viene de la glucosa. Pero cada unión soltó un agua, y en una cadena larga hay casi una unión por glucosa.' },
+          { id: 'cero', texto: 'A cero: cada unión le quita más masa', error: 'BMH6', siFuera: 'Es cierto que cada unión quita masa. Pero le toca una unión a cada glucosa, así que ninguna pierde más de un agua.' },
+        ],
+        porque: `En una cadena muy larga hay casi tantas uniones como glucosas. A cada una le toca un agua menos: ${GLU} − ${AGUA} = ${GLU - AGUA} u.`,
       },
+      fuente: 'Revista de la Sociedad Química del Perú 80(1), 2014, y 87(2), 2021: la celulosa, polímero lineal de glucosa.',
     },
-    ahoraTu: {
-      voz: 'Cuenta las uniones primero.',
-      generar(s) {
-        const r = azar(s), n = r.ent(3, 12), m = masaPoli(n);
-        return {
-          pregunta: ['Un oligosacárido tiene ', nV, ` = ${n} glucosas unidas en cadena. ¿Cuál es su masa molecular `, MV, '?'],
-          opciones: opciones(m, [
-            { id: 'suma', valor: GLU * n, error: 'BMH8', siFuera: 'Eso suma las glucosas sin restar el agua que sale en cada unión.' },
-            { id: 'n-aguas', valor: GLU * n - AGUA * n, error: 'BMH6', siFuera: `Eso resta ${n} aguas. Con ${n} unidades en cadena hay ${n - 1} uniones.` },
-            { id: 'mas', valor: GLU * n + AGUA * (n - 1), error: 'BM9', siFuera: 'Eso suma el agua. El agua sale de cada unión: se resta.' },
-          ], x => `${f(x)} u`),
-          solucion: { texto: `${n} glucosas y ${n - 1} uniones: salen ${n - 1} aguas.`, ecuacion: [MV, ` = 180 · ${n} − 18 · ${n - 1} = ${f(m)} u`] },
-        };
-      },
-    },
+    ejemplos: EJEMPLOS_AZU,
+    resuelve: { generar: s => resolverDesde(de('unir-azucares'), s) },
+    ahoraTu: { voz: 'Cuenta las uniones antes que las aguas.', generar: s => desdeGenerador(de('unir-azucares'), s) },
   };
 
   // ---------- Idea 2: una grasa es glicerol con tres ácidos grasos ----------
   // Cambia: el tipo de ácido graso · Permanece: el glicerol con sus tres uniones éster · Progresa: de saturado (recto)
-  // a insaturado (con codo cis) · Se reserva: que una grasa no es un polímero · Debe verse: tres uniones, tres aguas.
-  const ACIDOS = {
-    palmitico: { nombre: 'palmítico', cad: 'C₁₅H₃₁', M: 256, sat: true },
-    estearico: { nombre: 'esteárico', cad: 'C₁₇H₃₅', M: 284, sat: true },
-    oleico: { nombre: 'oleico', cad: 'C₁₇H₃₃', M: 282, sat: false },
-    laurico: { nombre: 'láurico', cad: 'C₁₁H₂₃', M: 200, sat: true },
-    miristico: { nombre: 'mirístico', cad: 'C₁₃H₂₇', M: 228, sat: true },
-  };
-  const GLIC = 92, FILA = 2.0;
-  function grasa(k, { aguas = true, desde } = {}) {
-    const a = ACIDOS[k], at = [], en = [], tx = [];
-    const ex = o => Object.assign(o, desde !== undefined ? { desde } : {});
+  // a insaturado (con codo cis) · Se reserva: cortar la grasa con agua (segunda auditoría, 23 dic: el juego ya mostraba el glicerol con dos ácidos) · Debe verse: una unión, un agua.
+  // `cad` es la cadena pegada al C del COOH: la fórmula del ácido menos COOH, con los C e H del motor.
+  const ACIDOS = {};
+  for (const k of ['palmitico', 'estearico', 'oleico', 'laurico', 'miristico', 'linoleico', 'linolenico']) {
+    const a = MP.GRASO[k];
+    ACIDOS[k] = { nombre: a.nombre, cad: `C${MP.sb(a.c - 1)}H${MP.sb(2 * a.c - 2 * a.d - 1)}`, M: a.M, sat: a.d === 0, dobles: a.d, f: a.f };
+  }
+  const LAB_ACIDOS = ['palmitico', 'estearico', 'oleico', 'laurico', 'miristico'];   // los de la mesa «Tres ácidos distintos»
+  const GLIC = MP.GLICEROL, FILA = 2.2;
+  // Glicerol con un ácido (o ninguno: null) en cada OH.
+  function glicerido(ks, { aguas = true, desde, dobles = true } = {}) {
+    const at = [], en = [], tx = [], ex = o => Object.assign(o, desde !== undefined ? { desde } : {});
     ['CH₂', 'CH', 'CH₂'].forEach((t, i) => {
-      const y = i * FILA;
-      at.push({ id: `g${i}`, t, x: 0, y }, ex({ id: `o${i}`, t: 'O', x: 1.15, y, color: 'h' }), ex({ id: `c${i}`, t: 'C', x: 2.3, y }), ex({ id: `k${i}`, t: a.cad, x: 3.9, y }));
-      en.push({ a: `g${i}`, b: `o${i}`, orden: 1 }, ex({ a: `o${i}`, b: `c${i}`, orden: 1, color: 'd' }), ex({ a: `c${i}`, b: `k${i}`, orden: 1 }));
+      const y = i * FILA, a = ACIDOS[ks[i]];
+      at.push({ id: `g${i}`, t, x: 0, y });
       if (i) en.push({ a: `g${i - 1}`, b: `g${i}`, orden: 1 });
+      if (!a) { at.push({ id: `o${i}`, t: 'OH', x: 1.25, y }); en.push({ a: `g${i}`, b: `o${i}`, orden: 1 }); return; }
+      if (desde !== undefined) at.push({ id: `h${i}`, t: 'OH', x: 1.25, y, hasta: desde - 1 }), en.push({ a: `g${i}`, b: `h${i}`, orden: 1, hasta: desde - 1 });
+      at.push(ex({ id: `o${i}`, t: 'O', x: 1.15, y }), ex({ id: `c${i}`, t: 'C', x: 2.3, y }), ex({ id: `k${i}`, t: a.cad, x: 3.9, y }), ex({ id: `d${i}`, t: 'O', x: 2.3, y: y - 1.1 }));
+      en.push(ex({ a: `g${i}`, b: `o${i}`, orden: 1 }), ex({ a: `o${i}`, b: `c${i}`, orden: 1, color: 'd' }), ex({ a: `c${i}`, b: `k${i}`, orden: 1 }), ex({ a: `c${i}`, b: `d${i}`, orden: 2 }));
       if (aguas) tx.push(ex({ x: 5.6, y, t: '+ H₂O', color: 'h' }));
     });
-    // El C=O de cada éster, arriba de su C (un poco corrido para no chocar con la fila de arriba).
-    [0, 1, 2].forEach(i => { at.push(ex({ id: `d${i}`, t: 'O', x: 2.3, y: i * FILA - 0.85, color: 'h' })); en.push(ex({ a: `c${i}`, b: `d${i}`, orden: 2 })); });
-    if (!a.sat) tx.push({ x: 3.0, y: 2 * FILA + 0.9, t: 'cada cadena con un doble cis', color: 'd' });
+    const d = [...new Set(ks.filter(Boolean).map(k => ACIDOS[k].dobles))];
+    if (dobles && d.length === 1 && d[0]) tx.push({ x: 2.6, y: 2 * FILA + 0.9, t: d[0] === 1 ? 'cada cadena con un doble cis' : `cada cadena con ${d[0]} dobles cis` });
     return { atomos: at, enlaces: en, textos: tx };
   }
-  const masaGrasa = k => GLIC + 3 * ACIDOS[k].M - 3 * AGUA;
-  // Masa de una cadena CₓHᵧ escrita con subíndices (C₁₅H₃₁ → 15 · 12 + 31 · 1), para comprobar la grasa con su fórmula.
-  const SUB = '₀₁₂₃₄₅₆₇₈₉';
-  const masaCadena = cad => { const n = t => Number([...t].map(c => SUB.indexOf(c)).join('')); const [, c, h] = cad.match(/^C([₀-₉]+)H([₀-₉]+)$/); return 12 * n(c) + n(h); };
+  const grasa = (k, o) => glicerido([k, k, k], o);
+  const GL = (ks, o = {}, alto = 240) => mol(Object.assign(glicerido(ks, Object.assign({ aguas: false }, o)), { escala: 32, alto }));
+  // Antes de unirse: el glicerol con sus tres OH y, aparte, las moléculas de ácido.
+  const sueltas = ks => {
+    const at = [], en = [];
+    ['CH₂', 'CH', 'CH₂'].forEach((t, i) => { at.push({ id: `g${i}`, t, x: 0, y: i * FILA }, { id: `o${i}`, t: 'OH', x: 1.25, y: i * FILA }); en.push({ a: `g${i}`, b: `o${i}`, orden: 1 }); if (i) en.push({ a: `g${i - 1}`, b: `g${i}`, orden: 1 }); });
+    ks.forEach((k, i) => { at.push({ id: `c${i}`, t: 'HOOC', x: 3.5, y: i * FILA }, { id: `k${i}`, t: ACIDOS[k].cad, x: 5.5, y: i * FILA }); en.push({ a: `c${i}`, b: `k${i}`, orden: 1 }); });
+    return mol({ atomos: at, enlaces: en, textos: [{ x: 0.5, y: 2 * FILA + 1, t: 'glicerol' }, { x: 4.6, y: ks.length * FILA - 1, t: ks.length > 1 ? 'ácidos grasos' : 'ácido graso' }], escala: 32, alto: 240 });
+  };
+  const masaGrasa = k => MP.masaGlicerido([ACIDOS[k].M, ACIDOS[k].M, ACIDOS[k].M]);
   // Animación de la grasa: los tres ácidos llegan por la derecha, uno por uno (la misma línea de tiempo que la cadena).
   // Mientras su unión avanza, el ácido (C, su C=O y su cadena) está corrido hasta 1 unidad a la derecha; al tocarse,
   // aparece la unión éster verde y su agua sale hacia la derecha. Un ancla invisible fija el ancho del encuadre.
@@ -245,28 +329,63 @@
     for (let i = 0; i < 3; i++) {
       const q = qU(s, i), dx = 1.0 * (1 - suave(q / TOCA));
       for (const a of g.atomos) if (a.id === `c${i}` || a.id === `k${i}` || a.id === `d${i}`) a.x += dx;
-      if (q < TOCA - 1e-9) g.enlaces = g.enlaces.filter(e => !(e.a === `o${i}` && e.b === `c${i}`));
-      else g.textos.push({ x: 5.3 + 0.6 * suave((q - TOCA) / (1 - TOCA)), y: i * FILA, t: '+ H₂O', color: 'h' });
+      // Antes de tocarse, cada pieza está entera (segunda auditoría, 23 dic: se veía un O sin su H y un C con tres
+      // enlaces): el glicerol con su OH y el ácido como HOOC–cadena. Al unirse, el OH del ácido y el H del glicerol
+      // se van en el agua y queda O–C(=O).
+      if (q < TOCA - 1e-9) {
+        g.enlaces = g.enlaces.filter(e => !(e.a === `o${i}` && e.b === `c${i}`) && !(e.a === `c${i}` && e.b === `d${i}`));
+        g.atomos = g.atomos.filter(a => a.id !== `d${i}`);
+        for (const a of g.atomos) { if (a.id === `o${i}`) { a.t = 'OH'; a.x = 1.25; } if (a.id === `c${i}`) a.t = 'HOOC'; }
+      } else g.textos.push({ x: 5.3 + 0.6 * suave((q - TOCA) / (1 - TOCA)), y: i * FILA, t: '+ H₂O', color: 'h' });
     }
-    g.textos.push({ x: 5.9, y: 0, t: '', hasta: -1 });
+    g.textos.push({ x: 5.9, y: 0, t: '', hasta: -1 }, { x: 2.6, y: 2 * FILA + 0.9, t: '', hasta: -1 }, { x: 2.3, y: -1.1, t: '', hasta: -1 });
     return mol(Object.assign(g, { escala: 32, alto: 240 }));
   }
+  const DGlic = `Glicerol, C₃H₈O₃: ${GLIC} u`, DAc = k => MP.DGraso(MP.GRASO[k]);
+  const DDobles = 'Dobles enlaces C=C por cadena: palmítico y esteárico, ninguno; oleico, uno; linoleico, dos';
+  const EJEMPLOS_GRA = [
+    ej(1, 'El glicerol por dentro', 'El glicerol tiene la fórmula C₃H₈O₃. ¿Cuál es su masa molecular M?', ['Masas de los átomos: C, 12 u; H, 1 u; O, 16 u'], [['Multiplico el número de átomos de cada elemento por su masa y sumo.', 'M = 3 · 12 + 8 · 1 + 3 · 16 = 92 u']], 'M = 92 u', GL([null, null, null])),
+    ej(1, 'Un OH para cada ácido', 'Una molécula de glicerol se une con tres de ácido oleico. ¿Cuántos ésteres se forman?', ['El glicerol tiene tres grupos OH; cada ácido graso, un COOH', D.enlEster], ['Cada ácido ocupa un OH del glicerol y forma con él un éster. Hay tres ácidos para tres OH.'], 'Se forman 3 ésteres.', sueltas(['oleico', 'oleico', 'oleico'])),
+    ej(1, 'Un solo ácido', 'Una molécula de glicerol se une con una sola de ácido palmítico. ¿Cuántos OH del glicerol quedan libres?', ['El glicerol tiene tres grupos OH', D.enlEster], [['El ácido ocupa uno de los tres OH. Los otros dos siguen sin unirse.', '3 − 1 = 2']], 'Quedan 2 OH libres.', sueltas(['palmitico'])),
+    ej(1, 'Con dobles o sin dobles', 'La cadena del ácido linoleico tiene dos dobles enlaces entre carbonos. ¿Es un ácido graso saturado o insaturado?', ['Saturado: solo enlaces simples entre sus carbonos'], ['Un ácido saturado no tiene ningún doble enlace entre carbonos, y este tiene dos.'], 'Es insaturado.'),
+    ej(1, 'Cuál es la líquida', 'Una grasa se formó con tres ácidos esteáricos y otra, con tres oleicos. A temperatura ambiente, una es sólida y la otra líquida. ¿Cuál es la líquida?', [DDobles], ['Los dobles cis doblan las cadenas del oleico, y dobladas se acomodan peor unas junto a otras. Las del esteárico son rectas y se juntan bien.'], 'La que se formó con ácido oleico.', GL(rep('oleico', 3))),
+    ej(2, 'Tres palmíticos', 'Una grasa se forma con glicerol y tres moléculas de ácido palmítico. ¿Cuál es su masa molecular M?', [DGlic, DAc('palmitico'), D.agua], [['Sumo las cuatro piezas y resto las tres aguas que salen.', 'M = 92 + 3 · 256 − 3 · 18 = 806 u']], 'M = 806 u', GL(rep('palmitico', 3))),
+    ej(2, 'Tres ácidos distintos', 'Una grasa lleva un ácido palmítico, uno esteárico y uno oleico. ¿Cuál es su masa molecular M?', [DGlic, 'Ácidos: palmítico, 256 u; esteárico, 284 u; oleico, 282 u', D.agua], [['Los ácidos son distintos: sumo el glicerol y los tres, uno por uno.', '92 + 256 + 284 + 282 = 914 u'], ['Las uniones siguen siendo tres, así que salen tres aguas.', 'M = 914 − 54 = 860 u']], 'M = 860 u', GL(['palmitico', 'estearico', 'oleico'], { dobles: false })),
+    ej(2, 'Con un OH sin usar', 'El glicerol se une con dos moléculas de ácido láurico. ¿Cuál es la masa molecular M del producto?', [DGlic, DAc('laurico'), D.agua], [['Hay dos ésteres, así que solo salen dos aguas.', 'M = 92 + 2 · 200 − 2 · 18 = 456 u']], 'M = 456 u', sueltas(['laurico', 'laurico'])),
+    ej(2, 'Volver a las piezas', 'Una grasa de masa 890 u se hidroliza por completo. ¿Cuánto suman las masas del glicerol y los tres ácidos que se obtienen?', ['Hidrolizar: cortar un éster con una molécula de agua', D.agua], [['Se cortan tres ésteres y entran tres aguas.', '890 + 3 · 18 = 944 u']], '944 u'),
+    ej(2, 'El ácido que falta', 'Una grasa de masa M = 832 u tiene dos ácidos palmíticos y un tercer ácido. ¿Cuál es la masa de ese tercer ácido?', [DGlic, DAc('palmitico'), D.agua], [['Devuelvo las tres aguas y quito el glicerol y los dos palmíticos.', '832 + 54 − 92 − 512 = 282 u']], '282 u', mol({ atomos: [['g0', 'CH₂', 0], ['g1', 'CH', 1], ['g2', 'CH₂', 2]].map(([id, t, i]) => ({ id, t, x: 0, y: i * 1.6 })).concat([['a0', 'palmítico', 0], ['a1', 'palmítico', 1], ['a2', '¿?', 2]].map(([id, t, i]) => ({ id, t, x: 3, y: i * 1.6 }))),
+      enlaces: [['g0', 'g1'], ['g1', 'g2']].map(([a, b]) => ({ a, b, orden: 1 })).concat([0, 1, 2].map(i => ({ a: `g${i}`, b: `a${i}`, orden: 1, color: 'd' }))), textos: [{ x: 1.4, y: 4.2, t: 'línea verde: unión éster', color: 'd' }], escala: 34, alto: 200 })),
+    ej3('De la grasa al ácido', 'Una grasa con tres ácidos iguales tiene M = 722 u. ¿Cuál es la masa de cada molécula del ácido?', [DGlic, D.agua], [['Devuelvo las tres aguas, quito el glicerol y reparto entre tres.', '(722 + 54 − 92) ÷ 3 = 228 u']],
+      '228 u', [['210 u', 'no devuelve el agua que soltó cada ácido'], ['192 u', 'resta las aguas otra vez'], ['216 u', 'devuelve una sola agua para los tres'], ['342 u', 'reparte entre dos ácidos']], 'C'),
+    ej3('La que queda líquida', '¿Cuál de estas grasas es más probable que sea líquida a temperatura ambiente?', [DDobles], ['Busco la grasa con más dobles en sus cadenas, porque son las que más se doblan. La A tiene seis dobles, dos en cada cadena.'],
+      'Tres linoleicos', [['Tres esteáricos', 'no tiene ningún doble'], ['Tres palmíticos', 'tampoco tiene dobles'], ['Dos palmíticos y un oleico', 'tiene un solo doble en toda la molécula'], ['Dos esteáricos y un oleico', 'también tiene un solo doble']], 'A'),
+    ej3('Tres afirmaciones', 'Sobre una grasa con tres ácidos oleicos: I. Es un polímero. II. Tiene tres ésteres. III. Al hidrolizarla entera entran tres aguas. ¿Cuál es la secuencia de verdadero (V) y falso (F)?', ['Polímero: cadena de muchas unidades pequeñas repetidas', D.enlEster], ['Son cuatro piezas y no muchas unidades en fila: I es falsa. Hay un éster por ácido: II es verdadera. Entra un agua por cada éster: III es verdadera.'],
+      'FVV', [['VVV', 'toma la grasa por un polímero'], ['VVF', 'la toma por un polímero y olvida el agua de la hidrólisis'], ['FVF', 'olvida que cortar un éster necesita agua'], ['FFV', 'no cuenta un éster por cada ácido']], 'E', GL(rep('oleico', 3))),
+    ej3('La fórmula de la grasa', 'La tripalmitina se forma con glicerol, C₃H₈O₃, y tres ácidos palmíticos, C₁₆H₃₂O₂. ¿Cuál es su fórmula molecular?', ['Agua: H₂O', 'El glicerol tiene tres grupos OH; cada ácido graso, un COOH'], [['Las piezas suman C₅₁H₁₀₄O₉: 3 + 3 · 16 carbonos, 8 + 3 · 32 hidrógenos y 3 + 3 · 2 oxígenos. Salen tres aguas: se van seis H y tres O.', '104 − 6 = 98   ·   9 − 3 = 6']],
+      'C₅₁H₉₈O₆', [['C₅₁H₁₀₄O₉', 'suma las piezas y no quita agua'], ['C₅₁H₁₀₂O₈', 'quita una sola agua'], ['C₄₈H₉₆O₆', 'suma los tres ácidos y olvida el glicerol'], ['C₅₁H₉₂O₃', 'quita seis aguas']], 'B', GL(rep('palmitico', 3))),
+    ej3('Qué ácidos lleva', 'Una grasa tiene M = 860 u de masa molecular. ¿Cuál de estos tríos de ácidos la forma?', [DGlic, 'Ácidos: palmítico, 256 u; esteárico, 284 u; oleico, 282 u', D.agua], [['Los tres ácidos juntos deben sumar la masa de la grasa, más las tres aguas, menos el glicerol. Ese valor lo da 256 + 284 + 282.', '860 + 54 − 92 = 822 u']],
+      'Palmítico, esteárico y oleico', [['Tres palmíticos', 'da una grasa de 806 u'], ['Tres esteáricos', 'da 890 u'], ['Dos palmíticos y un oleico', 'da 832 u'], ['Dos esteáricos y un oleico', 'da 888 u']], 'D'),
+  ];
   const lipidos = {
     id: 'grasas-trigliceridos',
     titulo: 'Una grasa: glicerol y tres ácidos',
+    pregunta: '¿Cómo se arma una grasa y por qué unas son sólidas y otras líquidas?',
+    aprendizaje: 'Cada ácido graso se une al glicerol con un éster y suelta un agua. Los dobles cis suelen volver líquida la grasa.',
+    actividad: 'armar grasas con distintos ácidos y comparar sus ésteres, su estado y su masa.',
     temas: ['Lípidos'],
     pieza: 'quim-molecula',
-    // Lee (fase 2): las piezas de una grasa, sin decir cuántas aguas salen (eso se predice).
+    // Lee: las piezas de una grasa, sin decir que cada unión suelta un agua (eso se predice con dos ácidos).
     lee: {
       tarjetas: [
-        { titulo: 'Grasas y aceites', texto: 'La manteca y el sebo son sólidos; el aceite de cocina es líquido. Todos son lípidos: no se mezclan con el agua y guardan mucha energía en poco espacio.' },
-        { titulo: 'Las piezas', texto: 'Una grasa se arma con dos tipos de piezas: un glicerol, C₃H₈O₃, que tiene tres grupos OH, y ácidos grasos, cadenas largas de carbono con un grupo COOH en la punta.' },
-        { titulo: 'Saturado o no', texto: 'Un ácido graso saturado solo tiene enlaces simples entre sus carbonos. Si tiene un doble enlace cis, su cadena hace un codo y se acomoda peor junto a las otras.' },
-        { titulo: 'Qué mirar', texto: 'Cambia el ácido graso y sigue la lectura: cuántos ésteres se forman, si la grasa es sólida o líquida y cuánto cambia la masa.' },
+        { titulo: 'Grasas y aceites', texto: 'La manteca es sólida y el aceite de cocina es líquido, pero los dos son lípidos. Así se llama a las sustancias de los seres vivos que no se mezclan con el agua.' },
+        { titulo: 'Las piezas', texto: 'Una grasa se arma con dos tipos de piezas. Una es el glicerol, C₃H₈O₃, que tiene tres grupos OH. La otra son los ácidos grasos, cadenas largas de carbono con un grupo COOH en la punta.' },
+        { titulo: 'Con dobles o sin dobles', texto: 'Un ácido graso saturado solo tiene enlaces simples entre sus carbonos y su cadena es recta. Si tiene algún doble enlace, es insaturado. Cuando el doble es cis, o sea, cuando la cadena llega y sale por el mismo lado del doble, la cadena se dobla en ese punto y se acomoda peor junto a las otras.' },
       ],
     },
     juega: {
-      consigna: 'En cámara lenta, cada ácido graso se une a un OH del glicerol y suelta un agua. Cambia el ácido: ¿trae doble enlace?',
+      consigna: 'Tres ácidos grasos llegan a los tres OH del glicerol. Cambia el ácido y sigue los ésteres, el estado y la masa.',
+      mision: { texto: 'Arma completa una grasa cuyas cadenas tengan un doble cis.', logrado: v => !ACIDOS[v.k].sat && formadas(v.t, 3) === 3, bien: 'Listo: con un doble cis en cada cadena, la grasa sale líquida.', pista: 'Busca el ácido que muestra «doble cis» en el dibujo y espera las tres uniones.' },
+      leyenda: [{ s: 'CH₂, CH', t: 'los tres carbonos del glicerol' }, { s: { v: 'c-d', t: 'línea verde' }, t: 'unión éster' }, { s: 'C₁₅H₃₁', t: 'cadena de carbonos del ácido, escrita en corto' }, { s: { v: 'c-h', t: 'H₂O' }, t: 'agua que sale' }, { s: { v: 'c-o', t: 'M' }, t: 'masa molecular de todas las piezas juntas' }],
       voz: 'Cuenta las uniones del glicerol.',
       controles: [{ id: 'k', etiqueta: 'Ácido graso', opciones: ['palmitico', 'estearico', 'oleico'].map(k => ({ valor: k, texto: ACIDOS[k].nombre })) }, TT],
       dibujo: val => grasaViva(val.k, val.t),
@@ -277,85 +396,70 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'Para formar una grasa, el glicerol se une con tres ácidos grasos por enlaces éster. ¿Cuántas moléculas de agua salen?',
-      voz: 'Cuenta cuántas uniones hay que formar.',
+      pregunta: 'Una enzima corta con agua una grasa de tres ácidos palmíticos, hasta dejar sueltos el glicerol y los tres ácidos. ¿Cuántas moléculas de agua entran por cada molécula de grasa?',
+      datos: ['Línea verde: unión éster entre el glicerol y un ácido graso', 'C₁₅H₃₁: la cadena de carbonos del ácido palmítico'],
+      voz: 'Cuenta las uniones que hay que cortar.',
       opciones: [
-        { id: 'c', texto: 'Tres: una por cada unión éster', correcta: true },
-        { id: 'una', texto: 'Una, porque se forma una sola grasa', error: 'BMH6', siFuera: 'Sale una por cada unión, no por cada molécula. Aquí hay tres uniones.' },
-        { id: 'cero', texto: 'Ninguna: los átomos se suman', error: 'QM-AGUA', siFuera: 'Así pasa en una adición. La unión éster sí suelta agua: un OH y un H.' },
+        { id: 'c', texto: 'Tres: una por cada éster', correcta: true },
+        { id: 'una', texto: 'Una: se rompe una sola molécula', error: 'BMH6', siFuera: 'Es cierto que es una sola molécula de grasa. Pero tiene tres uniones éster, y cada una se corta con su propia agua.' },
+        { id: 'cuatro', texto: 'Cuatro: una por cada pieza que queda', error: 'BMH6', siFuera: 'Es cierto que quedan cuatro piezas. Pero el agua entra en los cortes, y para soltar tres ácidos bastan tres.' },
+        { id: 'cero', texto: 'Ninguna: al separarse, el agua sale', error: 'BM9', siFuera: 'Es cierto que hay agua de por medio. Salió cuando se formaron los ésteres; para cortarlos tiene que volver a entrar.' },
       ],
-      dibujo: mol(Object.assign(grasa('palmitico', { aguas: false }), { escala: 32, alto: 240 })),
-      revelar: mol(Object.assign(grasa('palmitico'), { escala: 32, alto: 240 })),
-      coincide: 'Coincide: tres uniones éster, tres aguas.',
-      noCoincide: 'Cada unión éster suelta un agua: son tres.',
+      dibujo: GL(['palmitico', 'palmitico', 'palmitico']),
+      revelar: (() => { const s = sueltas(['palmitico', 'palmitico', 'palmitico']); s.datos.textos.push({ x: 2.6, y: 2 * FILA + 2.0, t: 'entraron 3 H₂O', color: 'h' }); s.datos.alto = 260; return s; })(),
+      coincide: 'Coincide: se cortan tres ésteres y entran tres aguas.',
+      noCoincide: 'La grasa tiene tres ésteres. Cada uno se corta con un agua: entran tres.',
     },
     mira: {
       datos: (() => {
         const g = grasa('palmitico', { desde: 2 });
         g.textos.forEach(t => { t.desde = 3; });
-        g.textos.push({ x: 2.6, y: 2 * FILA + 0.95, t: '92 + 3 · 256 − 3 · 18 = 806 u', color: 'o', desde: 4 });
+        g.textos.push({ x: 2.6, y: 2 * FILA + 0.95, t: `92 + 3 · 256 − 3 · 18 = ${masaGrasa('palmitico')} u`, color: 'o', desde: 4 });
         return mol(Object.assign(g, { escala: 32, alto: 250 })).datos;
       })(),
       voz: 'Armemos la grasa unión por unión.',
       pasos: [
-        { estado: { corte: 1 }, texto: 'El glicerol es una cadena de tres carbonos con tres OH.', ecuacion: ['C₃H₈O₃: 92 u'] },
-        { estado: { corte: 2 }, texto: 'Cada OH se une con un ácido graso por un enlace éster.', ecuacion: ['3 ácidos palmíticos: 3 · 256 u'] },
-        { estado: { corte: 3 }, texto: 'Cada unión suelta un agua: salen tres.', ecuacion: ['3 · 18 = 54 u'] },
-        { estado: { corte: 4 }, texto: 'La masa de la grasa es la suma menos las aguas.', ecuacion: [MV, ' = 92 + 768 − 54 = 806 u'] },
+        { estado: { corte: 1 }, texto: 'El glicerol es una cadena de tres carbonos con un OH en cada uno.', ecuacion: ['C₃H₈O₃: 92 u'] },
+        { estado: { corte: 2 }, texto: 'Cada OH se une con el COOH de un ácido graso. Esa unión, en verde, es un éster.', ecuacion: ['3 ácidos palmíticos: 3 · 256 = 768 u'] },
+        { estado: { corte: 3 }, texto: 'Cada unión suelta un agua. Con tres ácidos salen tres.', ecuacion: ['3 · 18 = 54 u'] },
+        { estado: { corte: 4 }, texto: 'La masa de la grasa es la suma de las cuatro piezas menos la de las aguas.', ecuacion: [MV, ` = 92 + 768 − 54 = ${masaGrasa('palmitico')} u`] },
+        { estado: { corte: 4 }, texto: 'Al revés, para separar la grasa en sus piezas entra un agua por cada éster que se corta.', ecuacion: [`${masaGrasa('palmitico')} + 54 = 860 u`] },
       ],
     },
     regla: {
-      texto: 'Una grasa o un aceite es un triéster: glicerol unido a tres ácidos grasos, con tres uniones y tres aguas que salen. Los dobles cis suelen volverla líquida.',
-      ecuacion: [MV, ' = ', { llave: ['92'], nota: 'glicerol' }, ' + ', { llave: ['3 · ', { sub: [MV, 'ácido'] }], nota: 'tres ácidos', color: 'c-o' }, ' − ', { llave: ['3 · 18'], nota: 'tres aguas', color: 'c-h' }],
-      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q20): 3 · M vale con tres ácidos iguales;
-      // si son distintos, M = 92 + M₁ + M₂ + M₃ − 54.
-      condicion: 'los tres ácidos son iguales; si son distintos, se suman sus tres masas en lugar de 3 · M. Ceras, fosfolípidos y colesterol son lípidos, pero no triglicéridos, y una grasa no es un polímero.',
-      voz: 'Glicerol, tres ácidos, tres aguas.',
+      texto: 'Un OH del glicerol y el COOH de un ácido graso forman un éster y sueltan un agua. Una grasa o un aceite lleva tres ácidos: tiene tres ésteres y soltó tres aguas. Para hidrolizarla entran otras tres. Las cadenas sin dobles se juntan bien y la grasa suele ser sólida; con dobles cis suele ser líquida.',
+      ecuacion: [MV, ' = ', { llave: [String(GLIC)], nota: 'glicerol' }, ' + ', { llave: [{ sub: [MV, '1'] }, ' + ', { sub: [MV, '2'] }, ' + ', { sub: [MV, '3'] }], nota: 'los tres ácidos', color: 'c-o' }, ' − ', { llave: ['3 · 18'], nota: 'tres aguas', color: 'c-h' }],
+      condicion: 'el glicerol se unió con tres ácidos grasos. Si solo llegan dos, salen dos aguas y queda un OH libre. Una grasa no es un polímero, porque no repite una unidad. Las ceras y el colesterol son lípidos, pero no se arman con glicerol.',
+      voz: 'Un ácido, un éster, un agua.',
     },
-    // Así se resuelve (fase 2): la misma cuenta de «Ahora tú» (masaGrasa), con otras semillas. El sentido la rehace con
-    // la fórmula: C₃H₅ más tres grupos COO–cadena, con la cadena de ACIDOS leída átomo por átomo.
-    resuelve: {
-      generar(s) {
-        const r = azar(s + 900), k = r.de(Object.keys(ACIDOS)), a = ACIDOS[k], mm = masaGrasa(k);
-        const cad = masaCadena(a.cad), coo = 12 + 2 * 16, c3h5 = 3 * 12 + 5;
-        const figura = aguas => mol(Object.assign(grasa(k, { aguas }), { escala: 32, alto: 240 }));
-        return {
-          enunciado: ['Una grasa se forma con glicerol (92 u) y tres moléculas de ácido ', `${a.nombre} (${f(a.M)} u). ¿Cuál es su masa molecular `, MV, '?'],
-          dibujo: figura(false),
-          pasos: [
-            { tipo: 'pide', texto: ['Piden la masa molecular ', MV, ` de la grasa: glicerol con tres ácidos ${a.nombre}s.`] },
-            { tipo: 'datos', texto: `Glicerol: 92 u. Cada ácido ${a.nombre}: ${f(a.M)} u. Cada agua: 18 u.` },
-            { tipo: 'regla', texto: 'Cada OH del glicerol se une a un ácido por un enlace éster, y cada unión suelta un agua. Tres uniones, tres aguas.' },
-            { tipo: 'cuentas', texto: 'Sumo las cuatro piezas y resto las tres aguas.',
-              ecuacion: [MV, ` = 92 + 3 · ${f(a.M)} − 3 · 18 = ${f(GLIC + 3 * a.M)} − 54 = ${f(mm)} u`], dibujo: figura(true) },
-            { tipo: 'sentido', texto: `Con la fórmula: C₃H₅ pesa ${f(c3h5)} u y cada grupo COO–${a.cad}, ${f(coo + cad)} u. ${f(c3h5)} + 3 · ${f(coo + cad)} = ${f(c3h5 + 3 * (coo + cad))} u. Cuadra.` },
-          ],
-          respuesta: [MV, ` = ${f(mm)} u`],
-        };
+    mundo: {
+      hecho: 'El aceite de sacha inchi casi no tiene cadenas rectas',
+      parrafos: [
+        'El sacha inchi es una planta de la selva peruana. Casi la mitad de los ácidos grasos de su semilla es ácido linolénico, que tiene tres dobles cis en cada cadena, y más de un tercio es linoleico, que tiene dos.',
+        'Las cadenas rectas se apilan como lápices en una caja y por eso forman un sólido. Las del sacha inchi se doblan en cada doble cis, quedan separadas y se mueven con facilidad: su grasa es un aceite.',
+      ],
+      figura: GL(rep('linolenico', 3)),
+      pregunta: {
+        texto: 'Una fábrica agrega hidrógeno a ese aceite hasta que sus cadenas ya no tienen ningún doble enlace. ¿Qué esperas del producto?',
+        opciones: [
+          { id: 'c', texto: 'Que sea sólido: las cadenas quedan rectas y se juntan', correcta: true },
+          { id: 'liquido', texto: 'Que sea más líquido: tiene más hidrógeno', error: 'BMH3', siFuera: 'Es cierto que gana hidrógeno. Pero lo que decide es la forma: sin dobles, las cadenas ya no se doblan.' },
+          { id: 'igual', texto: 'Que siga igual: tiene los mismos carbonos', error: 'QM-DOBLE-CIS', siFuera: 'Es cierto que los carbonos no cambian. Cambian los dobles, y con ellos la forma en que se juntan las cadenas.' },
+        ],
+        porque: 'Sin dobles cis, las cadenas son saturadas y rectas. Se acomodan una junto a otra, y la grasa suele ser sólida a temperatura ambiente.',
       },
+      fuente: 'Ruiz y otros, Revista de la Sociedad Química del Perú 79(1), 2013, tabla 2: ácidos grasos de la semilla de sacha inchi.',
     },
-    ahoraTu: {
-      voz: 'Suma, y resta una agua por unión.',
-      generar(s) {
-        const ks = Object.keys(ACIDOS), k = ks[s % ks.length], a = ACIDOS[k], m = masaGrasa(k);
-        return {
-          pregunta: ['Una grasa se forma con glicerol (92 u) y tres moléculas de ácido ', `${a.nombre} (${f(a.M)} u). ¿Cuál es su masa molecular `, MV, '?'],
-          opciones: opciones(m, [
-            { id: 'suma', valor: GLIC + 3 * a.M, error: 'BMH7', siFuera: 'Eso suma todo sin restar las tres aguas que salen al formar los ésteres.' },
-            { id: 'una', valor: GLIC + 3 * a.M - AGUA, error: 'BMH6', siFuera: 'Eso resta una sola agua. Hay tres uniones éster: salen tres.' },
-            { id: 'un-acido', valor: GLIC + a.M - AGUA, error: 'QM-TRES-ACIDOS', siFuera: 'Eso usa un solo ácido graso. La grasa lleva tres.' },
-          ], x => `${f(x)} u`),
-          solucion: { texto: 'Tres uniones éster: se restan tres aguas.', ecuacion: [MV, ` = 92 + 3 · ${f(a.M)} − 3 · 18 = ${f(m)} u`] },
-        };
-      },
-    },
+    ejemplos: EJEMPLOS_GRA,
+    resuelve: { generar: s => resolverDesde(de('grasas-trigliceridos'), s) },
+    ahoraTu: { voz: 'Cuenta los ésteres: cada uno suelta un agua.', generar: s => desdeGenerador(de('grasas-trigliceridos'), s) },
   };
 
   // ---------- Idea 3: péptidos, plegado y desnaturalización ----------
   // Cambia: cuántos aminoácidos y si la cadena está plegada · Permanece: los enlaces peptídicos · Progresa: plegada,
   // desplegada, cortada · Se reserva: la hidrólisis, que es lo único que corta · Debe verse: que desplegar no quita
   // ningún enlace verde.
-  const AA = { Gly: 75, Ala: 89, Ser: 105, Val: 117, Cys: 121, Thr: 119 };
+  const AA = { Gly: MP.AMINO.Gly.M, Ala: MP.AMINO.Ala.M, Ser: MP.AMINO.Ser.M, Val: MP.AMINO.Val.M, Cys: MP.masa('C₃H₇NO₂') + 32, Thr: MP.AMINO.Thr.M };   // la cisteína lleva además un S, 32 u
   const SEC = ['Gly', 'Ala', 'Ser', 'Val', 'Cys', 'Thr'];
   function plegada(desde, hasta) {
     const pos = [[0, 0], [1.6, 0], [3.2, 0], [3.2, 1.7], [1.6, 1.7], [0, 1.7]];
@@ -365,27 +469,56 @@
     enlaces.push(ex({ a: 'p0', b: 'p5', discontinuo: true }), ex({ a: 'p1', b: 'p4', discontinuo: true }));
     return { atomos, enlaces, textos: [] };
   }
-  const peptidoVivo = val => mol(cadenaViva(SEC.slice(0, Math.round(val.n)), val.t, { paso: 1.5 }));
+  const peptidoVivo = val => mol(Object.assign(cadenaViva(SEC.slice(0, Math.round(val.n)), val.t, { paso: 1.5 }), { escala: 32 }));
+  const mAA = sec => sec.map(k => `${AA[k]} u`), DAA = sec => sec.map(k => `${k}: ${AA[k]} u`).join('; ');
+  const EJEMPLOS_PEP = [
+    ej(1, 'Dos aminoácidos', 'Una glicina (Gly) se une con una alanina (Ala). ¿Cuántas moléculas de agua salen?', [D.enlPep], ['Entre dos aminoácidos hay un solo enlace peptídico, y al formarse sale un agua.'], 'Sale 1 molécula de agua.', filaDe(['Gly', 'Ala'])),
+    ej(1, 'Ocho en fila', 'Un péptido es una cadena abierta de ocho aminoácidos. ¿Cuántos enlaces peptídicos tiene?', [D.enlPep, D.abierta], [['Cada aminoácido se une con el siguiente, y el último ya no tiene a quién unirse.', '8 − 1 = 7']], '7 enlaces peptídicos', filaDe(rep('Aa', 8))),
+    ej(1, 'Los mismos enlaces', 'Una proteína tiene 149 enlaces peptídicos. Se mezcla con alcohol, pierde su forma y sigue teniendo 149. ¿Se desnaturalizó o se hidrolizó?', [D.procesos], ['Perdió la forma y conservó todos sus enlaces peptídicos. Si se hubiera hidrolizado, tendría menos.'], 'Se desnaturalizó.'),
+    ej(1, 'Separar un tripéptido', 'Un péptido de tres aminoácidos se hidroliza por completo. ¿Cuántas aguas entran?', [D.procesos, D.abierta], [['Tres aminoácidos en fila tienen dos enlaces, y para cortar cada uno entra un agua.', '3 − 1 = 2']], 'Entran 2 aguas.', filaDe(['Gly', 'Ser', 'Ala'])),
+    ej(1, 'De los enlaces a los bloques', 'Una sola cadena abierta tiene 19 enlaces peptídicos. ¿Cuántos aminoácidos la forman?', [D.enlPep, D.abierta], [['En una fila abierta hay un aminoácido más que enlaces.', '19 + 1 = 20']], '20 aminoácidos'),
+    ej(2, 'La masa de un dipéptido', '¿Cuál es la masa molecular M del dipéptido Gly–Ala?', [DAA(['Gly', 'Ala']), D.agua], [['Hay un enlace, así que sale un agua.', 'M = 75 + 89 − 18 = 146 u']], 'M = 146 u', filaDe(['Gly', 'Ala'], { masas: mAA(['Gly', 'Ala']) })),
+    ej(2, 'La masa de un tripéptido', '¿Cuál es la masa molecular M del tripéptido Gly–Ala–Ser?', [DAA(['Gly', 'Ala', 'Ser']), D.agua], [['Tres aminoácidos en fila tienen dos enlaces y sueltan dos aguas.', 'M = 75 + 89 + 105 − 2 · 18 = 233 u']], 'M = 233 u', filaDe(['Gly', 'Ala', 'Ser'], { masas: mAA(['Gly', 'Ala', 'Ser']) })),
+    Object.assign(ej(2, 'Las dos cadenas de la insulina', 'La insulina tiene 51 aminoácidos en dos cadenas abiertas. ¿Cuántos enlaces peptídicos tiene?', [D.enlPep, 'Las dos cadenas se unen entre sí por átomos de azufre, no con enlaces peptídicos'], [['En cada cadena hay un enlace menos que aminoácidos. Son dos cadenas, así que se resta dos veces.', '51 − 2 = 49']], '49 enlaces peptídicos'), { fuente: 'OpenStax, Organic Chemistry, sección 26.4.' }),
+    ej(2, 'Volver a los aminoácidos', 'El dipéptido Val–Ala tiene masa 188 u y se hidroliza. ¿Cuánto suman las masas de los dos aminoácidos que quedan sueltos?', [D.procesos, D.agua], [['Se corta un enlace y entra un agua.', '188 + 18 = 206 u']], '206 u', filaDe(['Val', 'Ala'])),
+    ej(2, 'Cuántos trozos quedan', 'Una cadena abierta de 30 aminoácidos se trata con una enzima y agua. Al final hay 26 enlaces peptídicos. ¿Cuántas aguas entraron y en cuántos trozos quedó?', [D.procesos, D.abierta], [['Al inicio había 29 enlaces. Cada corte usa un agua y deja un trozo más.', '29 − 26 = 3']], 'Entraron 3 aguas y quedaron 4 trozos.', filaDe(rep('Aa', 30))),
+    ej3('El aminoácido escondido', 'El tripéptido Gly–X–Ala tiene una masa molecular de 245 u. ¿Qué aminoácido es X?', ['Gly: 75 u; Ala: 89 u', D.agua], [['Devuelvo las dos aguas y quito los dos aminoácidos conocidos.', '245 + 36 − 75 − 89 = 117 u']],
+      'Valina, 117 u', [['Serina, 105 u', 'daría un tripéptido de 233 u'], ['Treonina, 119 u', 'daría 247 u'], ['Prolina, 115 u', 'daría 243 u'], ['Leucina, 131 u', 'daría 259 u']], 'C'),
+    ej3('Qué pasó con la proteína', 'Una sola cadena abierta de 200 aminoácidos se calienta y pierde su forma. Al final tiene 199 enlaces peptídicos. ¿Qué le pasó?', [D.procesos, D.abierta], [['Una cadena de 200 tiene 199 enlaces desde el inicio. No falta ninguno.', '200 − 1 = 199']],
+      'Se desnaturalizó y no entró agua', [['Se hidrolizó y entró 1 agua', 'cree que al inicio había 200 enlaces'], ['Se hidrolizó y entraron 199 aguas', 'cree que se cortaron los enlaces que en realidad quedan'], ['Se desnaturalizó y entraron 199 aguas', 'nombra bien el proceso, pero el agua solo entra al cortar'], ['Se desnaturalizó y salió 1 agua', 'supone que se formó un enlace nuevo']], 'A'),
+    ej3('Tres afirmaciones', 'Una proteína tiene 60 aminoácidos en dos cadenas abiertas. I. Tiene 59 enlaces peptídicos. II. Al hidrolizarla entera entran 58 aguas. III. Al desnaturalizarla quedan 60 aminoácidos sueltos. ¿Cuál es la secuencia de verdadero (V) y falso (F)?', [D.enlPep, D.procesos], [['Se resta uno por cada cadena: I es falsa. Entra un agua por cada enlace: II es verdadera. Desnaturalizar no corta enlaces: III es falsa.', '60 − 2 = 58']],
+      'FVF', [['VVF', 'cuenta los enlaces como si fuera una sola cadena'], ['VFF', 'cuenta una sola cadena también al hidrolizar'], ['FVV', 'confunde perder la forma con cortarse'], ['FFV', 'falla el agua y confunde los dos procesos']], 'E'),
+    ej3('Diez glicinas', 'Un péptido es una cadena abierta de diez glicinas. ¿Cuál es su masa molecular M?', ['Gly: 75 u', D.agua, D.abierta], [['Diez aminoácidos en fila tienen nueve enlaces y sueltan nueve aguas.', 'M = 10 · 75 − 9 · 18 = 588 u']],
+      '588 u', [['750 u', 'no resta el agua'], ['570 u', 'resta diez aguas'], ['732 u', 'resta una sola agua'], ['912 u', 'suma las nueve aguas']], 'B', filaDe(rep('Gly', 10))),
+    ej3('Cuatro cadenas', 'Una proteína tiene cuatro cadenas abiertas: dos de 141 aminoácidos y dos de 146. ¿Cuántos enlaces peptídicos tiene en total?', [D.enlPep, 'Las cadenas no se unen entre sí con enlaces peptídicos'], [['Son 2 · 141 + 2 · 146 = 574 aminoácidos. Se resta uno por cada cadena.', '574 − 4 = 570']],
+      '570 enlaces', [['573 enlaces', 'resta uno, como si fuera una sola cadena'], ['574 enlaces', 'cuenta un enlace por aminoácido'], ['572 enlaces', 'resta uno por cada tipo de cadena'], ['578 enlaces', 'suma las cadenas en lugar de restarlas']], 'D'),
+  ];
   const proteinas = {
     id: 'peptidos-plegado',
-    titulo: 'Desplegar no es cortar',
+    titulo: 'Proteínas: la cadena y su forma',
+    pregunta: '¿Qué cambia en una proteína cuando pierde su forma y qué cambia cuando se corta?',
+    aprendizaje: 'Una cadena abierta tiene un enlace peptídico menos que aminoácidos; perder la forma no quita ningún enlace y cortar uno consume un agua.',
+    actividad: 'alargar una cadena de aminoácidos y comparar cuántos bloques, enlaces y aguas hay.',
     temas: ['Aminoácidos y proteínas'],
     pieza: 'quim-molecula',
-    // Lee (fase 2): contexto, bloques y plegado. No dice qué hace el calor con la cadena (eso se predice con el huevo).
+    // Lee: contexto, bloques y plegado. No dice qué hace el calor con la cadena (eso se predice con el huevo). Cierre del
+    // 23 dic (lector en frío): tampoco dice qué sostiene la forma ni cuál unión es fuerte y cuál débil; antes lo decían la
+    // tarjeta 3, los dos datos y la voz de la Predice, y la dejaban servida. Eso lo cuenta «Mira».
     lee: {
       tarjetas: [
-        { titulo: 'Proteínas en tu plato', texto: 'La quinua, el huevo, el queso y el cuy son ricos en proteínas. Tu cuerpo las usa para armar músculos, enzimas y defensas.' },
-        { titulo: 'Bloques y enlaces', texto: 'Una proteína es una cadena de aminoácidos. Entre dos aminoácidos vecinos hay un enlace peptídico: en el juego es la línea verde entre dos bloques.' },
-        { titulo: 'La forma importa', texto: 'Una proteína larga no queda estirada: se pliega en una forma propia. De esa forma depende el trabajo que hace en el cuerpo.' },
-        { titulo: 'Qué mirar', texto: 'Cambia el número de aminoácidos y cuenta, en cada caso, cuántos bloques, cuántos enlaces verdes y cuántas aguas hay.' },
+        { titulo: 'Proteínas en tu plato', texto: 'La quinua, el huevo, el queso y el cuy tienen muchas proteínas. Una proteína es una molécula muy larga, con decenas o cientos de piezas unidas en fila.' },
+        { titulo: 'Bloques y enlaces', texto: 'Las piezas de una proteína se llaman aminoácidos, y una cadena corta de ellos es un péptido. Entre dos aminoácidos vecinos hay un enlace peptídico: en el juego es la línea verde entre dos bloques.' },
+        { titulo: 'La cadena se pliega', texto: 'Una proteína larga no queda estirada, sino plegada en una forma propia, y de esa forma depende lo que hace. En los dibujos, una línea punteada une dos partes de la cadena que quedaron cerca al plegarse.' },
       ],
     },
     juega: {
-      consigna: 'En cámara lenta, los aminoácidos se unen uno por uno. Cuenta los enlaces peptídicos (verdes) y las aguas que salen.',
+      consigna: 'Los aminoácidos se unen uno por uno. Cambia cuántos son y compara los bloques, los enlaces y las aguas.',
+      mision: { texto: 'Arma completa una cadena con 5 enlaces peptídicos.', logrado: v => formadas(v.t, Math.round(v.n) - 1) === 5, bien: 'Listo: para 5 enlaces hicieron falta 6 aminoácidos.', pista: 'Sube el número de aminoácidos y espera a que se unan todos.' },
+      leyenda: [{ s: { v: 'c-i', t: 'Gly, Ala, Ser, Val, Cys, Thr' }, t: 'seis aminoácidos distintos; n es cuántos hay' }, { s: { v: 'c-d', t: 'línea verde' }, t: 'enlace peptídico' }, { s: { v: 'c-h', t: 'H₂O' }, t: 'agua que sale' }],
       voz: 'Compara el número de bloques con el de enlaces.',
       controles: [{ id: 'n', etiqueta: 'n aminoácidos', color: 'c-i', min: 2, max: 6, paso: 1, inicio: 4, unidad: '', decimales: 0 }, TT],
       dibujo: val => peptidoVivo(val),
-      lectura: val => { const u = formadas(val.t, val.n - 1); return [`${f(val.t, 1)} s · `, nV, ` = ${val.n}: ${pl(u, 'enlace peptídico', 'enlaces peptídicos')}, ${pl(u, 'agua', 'aguas')}`]; },
+      lectura: val => { const n = Math.round(val.n), u = formadas(val.t, n - 1); return [`${f(val.t, 1)} s · `, nV, ` = ${n}: ${pl(u, 'enlace peptídico', 'enlaces peptídicos')}, ${pl(u, 'agua', 'aguas')}`]; },
       minimo: 3,
       // Se agarra el último aminoácido y se tira para alargar la cadena; responden los enlaces verdes y las aguas.
       arrastres: [{ id: 'ultimo', etiqueta: 'último aminoácido: tira para alargar', color: 'c-i',
@@ -393,17 +526,18 @@
         mover: (pt, val) => ({ n: cercana([2, 3, 4, 5, 6], v => sobre(peptidoVivo(v), `u${v.n - 1}`), pt, val, 'n') }) }],
     },
     predice: {
-      pregunta: 'Al cocinar un huevo, la clara pasa de transparente a blanca porque sus proteínas se desnaturalizan. ¿Qué pasa con sus enlaces peptídicos?',
-      voz: 'Separa el plegado de la cadena misma.',
+      pregunta: 'Al cocinar un huevo, la clara pasa de transparente a blanca y sus proteínas pierden la forma que tenían. ¿Qué pasa con sus enlaces peptídicos?',
+      datos: ['Línea verde: enlace peptídico entre dos aminoácidos', 'Línea punteada: dos partes de la cadena que quedan cerca en la proteína plegada'],
+      voz: 'Piensa qué le hace el calor a la proteína.',
       opciones: [
         { id: 'c', texto: 'Siguen enteros: solo cambia el plegado', correcta: true },
-        { id: 'rompe', texto: 'Se rompen: quedan aminoácidos sueltos', error: 'BMH1', siFuera: 'Eso es la hidrólisis, que necesita agua y enzimas o ácido. Cocinar solo despliega la cadena.' },
-        { id: 'agua', texto: 'Se rompen y sale agua', error: 'BM9', siFuera: 'Romper un enlace peptídico consume agua, no la suelta. Y cocinar no lo rompe.' },
+        { id: 'rompe', texto: 'Se rompen: quedan aminoácidos sueltos', error: 'BMH1', siFuera: 'Es cierto que el calor cambia la proteína. Pero solo vence las atracciones débiles; para cortar enlaces peptídicos hace falta agua, con ácido o con una enzima.' },
+        { id: 'agua', texto: 'Se rompen y sale agua', error: 'BM9', siFuera: 'Es cierto que el agua tiene que ver con estos enlaces. Sale cuando se forman; para romperlos, entra. Y al cocinar no se rompen.' },
       ],
       dibujo: mol(Object.assign(plegada(), { escala: 40, alto: 200 })),
       revelar: mol(Object.assign(cadena(SEC, { paso: 1.5, aguas: false }), { textos: [{ x: 3.75, y: 1.05, t: '5 enlaces, los mismos', color: 'd' }] })),
       coincide: 'Coincide: la cadena se despliega con sus cinco enlaces.',
-      noCoincide: 'Se pierde el plegado (las uniones punteadas); los cinco enlaces siguen.',
+      noCoincide: 'Se pierden las atracciones punteadas. Los cinco enlaces verdes siguen.',
     },
     mira: {
       datos: (() => {
@@ -416,96 +550,55 @@
       })(),
       voz: 'Comparemos plegar, desplegar y cortar.',
       pasos: [
-        { estado: { corte: 1 }, texto: 'Plegada: atracciones débiles (punteadas) sostienen la forma.', ecuacion: ['5 enlaces peptídicos'] },
-        { estado: { corte: 2 }, texto: 'Desnaturalizada: se pierden las punteadas; los enlaces siguen.', ecuacion: ['5 enlaces peptídicos'] },
-        { estado: { corte: 3 }, texto: 'Hidrolizada: entra agua y corta cada enlace peptídico.', ecuacion: ['5 enlaces + 5 H₂O → 6 aminoácidos'] },
+        { estado: { corte: 1 }, texto: 'La proteína está plegada. Lo que sostiene su forma son atracciones débiles entre partes de la cadena, las punteadas. Los enlaces peptídicos, en verde, son uniones mucho más fuertes.', ecuacion: ['5 enlaces peptídicos'] },
+        { estado: { corte: 2 }, texto: 'Cuando la proteína pierde su forma, se dice que se desnaturaliza: se van las atracciones punteadas y la cadena se abre. Los enlaces verdes siguen todos.', ecuacion: ['5 enlaces peptídicos'] },
+        { estado: { corte: 3 }, texto: 'Al hidrolizarse entra un agua por cada enlace y lo corta. Quedan los aminoácidos sueltos.', ecuacion: ['5 enlaces + 5 H₂O → 6 aminoácidos'] },
       ],
     },
     regla: {
-      texto: 'n aminoácidos en cadena forman n − 1 enlaces peptídicos y sueltan n − 1 aguas. Desnaturalizar cambia el plegado sin cortar enlaces; hidrolizar los corta y consume agua.',
-      ecuacion: ['enlaces = ', nV, ' − 1', '   ·   ', MV, ' = ', { llave: ['suma'], nota: 'los aminoácidos' }, ' − ', { llave: ['18 · (', nV, ' − 1)'], nota: 'aguas que salen', color: 'c-h' }],
-      condicion: 'una sola cadena lineal; los puentes disulfuro no son enlaces peptídicos. Desnaturalizada no significa digerida ni sin valor.',
-      voz: 'Forma y cadena son dos preguntas distintas.',
+      texto: 'En una cadena abierta hay un enlace peptídico menos que aminoácidos, y cada enlace soltó un agua al formarse. Con varias cadenas, se resta uno por cada una. Desnaturalizar cambia la forma y no corta enlaces. Hidrolizar los corta, y entra un agua por cada enlace cortado.',
+      ecuacion: ['enlaces = ', nV, ' − cadenas', '   ·   ', MV, ' = ', { llave: ['suma'], nota: 'los aminoácidos' }, ' − ', { llave: ['18 · enlaces'], nota: 'aguas que salen', color: 'c-h' }],
+      condicion: 'las cadenas son abiertas y se cuentan los aminoácidos de todas juntas. Las uniones entre dos cadenas, que pueden ser de átomos de azufre, no son enlaces peptídicos y no entran en la cuenta.',
+      voz: 'La forma y la cadena son dos preguntas distintas.',
     },
-    // Así se resuelve (fase 2): los mismos dos casos de «Ahora tú» (contar enlaces o la masa de un tripéptido), con
-    // otras semillas y en el orden contrario.
-    resuelve: {
-      generar(s) {
-        const r = azar(s + 900);
-        if (s % 2 === 0) {
-          const n = r.ent(3, 40);
-          return {
-            enunciado: ['Una cadena lineal tiene ', nV, ` = ${n} aminoácidos. ¿Cuántos enlaces peptídicos tiene?`],
-            pasos: [
-              { tipo: 'pide', texto: `Piden cuántos enlaces peptídicos hay en una cadena lineal de ${n} aminoácidos.` },
-              { tipo: 'datos', texto: ['Hay ', nV, ` = ${n} bloques en fila, sin cerrarse en anillo.`] },
-              { tipo: 'regla', texto: 'Cada enlace peptídico une dos aminoácidos vecinos. En una fila abierta hay una unión menos que bloques.' },
-              { tipo: 'cuentas', texto: 'Resto uno al número de aminoácidos.', ecuacion: [`enlaces = ${n} − 1 = ${n - 1}`] },
-              { tipo: 'sentido', texto: `Pruébalo chico: 3 aminoácidos en fila tienen 2 enlaces. Con ${n}, salen también ${n - 1} aguas al formarse.` },
-            ],
-            respuesta: `${n - 1} enlaces peptídicos`,
-          };
-        }
-        const sec = r.mezcla(Object.keys(AA)).slice(0, 3), suma = sec.reduce((x, k) => x + AA[k], 0), mm = suma - 2 * AGUA;
-        return {
-          enunciado: ['El tripéptido ', `${sec.join('–')} se forma con ${sec.map(k => `${k} (${AA[k]} u)`).join(', ')}. ¿Cuál es su masa molecular `, MV, '?'],
-          pasos: [
-            { tipo: 'pide', texto: ['Piden la masa molecular ', MV, ` del tripéptido ${sec.join('–')}.`] },
-            { tipo: 'datos', texto: `Las masas de los tres aminoácidos: ${sec.map(k => `${k}, ${AA[k]} u`).join('; ')}. Cada agua: 18 u.` },
-            { tipo: 'regla', texto: 'Tres aminoácidos en fila forman dos enlaces peptídicos, y cada enlace suelta un agua. Se suma todo y se restan las aguas.' },
-            { tipo: 'cuentas', texto: 'Sumo los tres y resto dos aguas.', ecuacion: [MV, ` = ${sec.map(k => AA[k]).join(' + ')} − 2 · 18 = ${suma} − 36 = ${f(mm)} u`] },
-            { tipo: 'sentido', texto: `De vuelta: si se hidroliza, entran dos aguas. ${f(mm)} + 36 = ${f(mm + 2 * AGUA)} u, justo la suma de los tres.` },
-          ],
-          respuesta: [MV, ` = ${f(mm)} u`],
-        };
+    mundo: {
+      hecho: 'La gelatina es una proteína cortada con agua',
+      parrafos: [
+        'La gelatina se obtiene del colágeno, una proteína de los huesos y la piel de los animales. Por eso se cuaja al enfriarse un caldo de patas que hirvió varias horas.',
+        'A diferencia del huevo cocido, aquí sí se cortan enlaces peptídicos. La hidrólisis es parcial: el agua corta solo algunos, así que quedan trozos largos de cadena y no aminoácidos sueltos.',
+      ],
+      figura: mol(Object.assign(juntar(
+        cadena(['Aa', 'Aa', 'Aa'], { aguas: false, pref: 'a' }), cadena(['Aa', 'Aa', 'Aa'], { aguas: false, pref: 'b', x0: 5.7 })),
+      { textos: [{ x: 4.45, y: -1, t: 'enlace cortado' }, { x: 4.45, y: 1.1, t: '+ H₂O entra', color: 'h' }, { x: 4.45, y: 2.1, t: 'Aa: un aminoácido' }], escala: 28, alto: 170 })),
+      pregunta: {
+        texto: 'Imagina una cadena abierta de 1 000 aminoácidos que el agua corta hasta dejar 10 trozos. ¿Cuántas moléculas de agua entraron?',
+        opciones: [
+          { id: 'c', texto: '9: una por cada enlace cortado', correcta: true },
+          { id: 'trozos', texto: '10: una por cada trozo', error: 'BMH6', siFuera: 'Es cierto que cuentas los trozos bien. Pero un hilo se parte en 10 con 9 cortes, y el agua entra en los cortes.' },
+          { id: 'todos', texto: '999: una por cada enlace que había', error: 'BMH1', siFuera: 'Es cierto que había 999 enlaces. Si se hubieran cortado todos, quedarían aminoácidos sueltos y no 10 trozos.' },
+        ],
+        porque: 'Para dejar 10 trozos de una sola cadena se hacen 9 cortes. Cada enlace peptídico que se corta necesita un agua.',
       },
+      fuente: 'Vélez y Fernandez, Manglar 21(3), 2024: el colágeno, sus fuentes y la gelatina como producto de su hidrólisis parcial.',
     },
-    ahoraTu: {
-      voz: 'Cuenta aminoácidos y uniones.',
-      generar(s) {
-        const r = azar(s);
-        if (s % 2) {
-          const n = r.ent(3, 40);
-          return {
-            pregunta: ['Una cadena lineal tiene ', nV, ` = ${n} aminoácidos. ¿Cuántos enlaces peptídicos tiene?`],
-            opciones: opciones(n - 1, [
-              { id: 'n', valor: n, error: 'BMH6', siFuera: `Habría ${n} enlaces si la cadena se cerrara en anillo. En línea, el último no se une a otro.` },
-              { id: 'mas', valor: n + 1, error: 'BMH6', siFuera: 'Eso cuenta de más: entre n bloques en fila hay n − 1 uniones.' },
-              { id: 'doble', valor: 2 * (n - 1), error: 'QM-DOS-AGUAS', siFuera: 'Eso cuenta cada enlace dos veces. Cada unión es un solo enlace.' },
-            ], x => `${f(x)}`),
-            solucion: { texto: `Entre ${n} bloques en fila hay ${n - 1} uniones.`, ecuacion: [`enlaces = ${n} − 1 = ${n - 1}`] },
-          };
-        }
-        const sec = r.mezcla(Object.keys(AA)).slice(0, 3), suma = sec.reduce((x, k) => x + AA[k], 0), m = suma - 2 * AGUA;
-        return {
-          pregunta: ['El tripéptido ', `${sec.join('–')} se forma con ${sec.map(k => `${k} (${AA[k]} u)`).join(', ')}. ¿Cuál es su masa molecular `, MV, '?'],
-          opciones: opciones(m, [
-            { id: 'suma', valor: suma, error: 'BMH7', siFuera: 'Eso suma los aminoácidos sin restar el agua de cada enlace peptídico.' },
-            { id: 'tres', valor: suma - 3 * AGUA, error: 'BMH6', siFuera: 'Eso resta tres aguas. Tres aminoácidos en fila forman dos enlaces.' },
-            { id: 'una', valor: suma - AGUA, error: 'BMH6', siFuera: 'Eso resta una sola agua. Hay dos enlaces peptídicos.' },
-          ], x => `${f(x)} u`),
-          solucion: { texto: 'Dos enlaces peptídicos: salen dos aguas.', ecuacion: [MV, ` = ${suma} − 2 · 18 = ${f(m)} u`] },
-        };
-      },
-    },
+    ejemplos: EJEMPLOS_PEP,
+    resuelve: { generar: s => resolverDesde(de('peptidos-plegado'), s) },
+    ahoraTu: { voz: 'Primero cuenta los enlaces que había.', generar: s => desdeGenerador(de('peptidos-plegado'), s) },
   };
 
   // ---------- Idea 4: vitaminas: se disuelven en grasa o en agua ----------
-  // Cambia: la vitamina · Permanece: las dos columnas (grasa y agua) · Progresa: de la estructura (cadena larga o
-  // muchos OH) a dónde se disuelve y si se acumula · Se reserva: que no dan energía · Debe verse: en qué columna cae.
+  // Cambia: la vitamina · Permanece: las dos capas (aceite y agua) · Progresa: de la estructura (cadena larga o
+  // varios OH) a dónde se disuelve · Se reserva: una molécula larga con un solo OH (vitamina E) · Debe verse: en qué capa cae.
   const VIT = {
     A: ['A', 'lipo'], D: ['D', 'lipo'], E: ['E', 'lipo'], K: ['K', 'lipo'],
     C: ['C', 'hidro'], B1: ['B₁', 'hidro'], B2: ['B₂', 'hidro'], B9: ['B₉ (ácido fólico)', 'hidro'], B12: ['B₁₂', 'hidro'],
   };
-  const columnas = (marca, conTodo = true) => ({
-    datos: {
-      columnas: [
-        { titulo: 'En grasa', color: 'o', nodos: [{ texto: 'A, D, E y K', tenue: marca && VIT[marca][1] !== 'lipo' }, { texto: 'cadena larga de C e H, poco polar', desde: conTodo ? 0 : 1 }, { texto: 'se guardan en el tejido graso', desde: conTodo ? 0 : 2 }] },
-        { titulo: 'En agua', color: 'i', nodos: [{ texto: 'C y grupo B', tenue: marca && VIT[marca][1] !== 'hidro' }, { texto: 'varios OH o N, polares', desde: conTodo ? 0 : 1 }, { texto: 'casi todo el exceso sale con la orina', desde: conTodo ? 0 : 2 }] }, // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q21): la B₁₂ sí se guarda.
-      ],
-    },
-    estado: {},
-  });
+  const columnas = {
+    columnas: [
+      { titulo: 'Capa de aceite', nodos: [{ texto: 'A, D, E y K' }, { texto: 'muchos carbonos con solo H', desde: 1 }, { texto: 'vitamina A: 20 carbonos, 1 OH', desde: 2 }] },
+      { titulo: 'Capa de agua', color: 'h', nodos: [{ texto: 'C y grupo B' }, { texto: 'varios grupos polares, como OH', desde: 1 }, { texto: 'vitamina C: 6 carbonos, 4 OH', desde: 2 }] },
+    ],
+  };
   // Animación del juego: la vitamina se agita con aceite y agua y se deja en reposo (modelo cualitativo, cámara lenta).
   // Ocho moléculas empiezan repartidas, cuatro en cada capa; las cuatro de la capa que no la disuelve cruzan, una por
   // una (cada una en 1 s, desde 0,6 + 1,6·m s), a la capa que sí: «lo parecido disuelve a lo parecido». Todas cruzan
@@ -516,7 +609,7 @@
   const cruce = (t, m) => (t === undefined ? 1 : suave((t - 0.6 - 1.6 * m) / 1.0));
   function reparto(k, t) {
     const destino = VIT[k][1] === 'lipo' ? 0 : 1, cajas = [{ titulo: 'Capa de aceite', forma: 'caja', particulas: [] }, { titulo: 'Capa de agua', forma: 'caja', particulas: [] }];
-    const base = { atomos: { V: { estilo: 'lleno', r: 6 }, ac: { color: 'o', estilo: 'hueco', r: 3 }, ag: { color: 'i', estilo: 'hueco', r: 3 } }, especies: { vit: [['V', 0, 0]] }, alto: 150, separacion: 22, cajas };
+    const base = { atomos: { V: { estilo: 'lleno', r: 6 }, ac: { estilo: 'hueco', r: 3 }, ag: { color: 'h', estilo: 'hueco', r: 3 } }, especies: { vit: [['V', 0, 0]] }, alto: 150, separacion: 22, cajas };
     const g = PP().geometria(base), r0 = PP().region(cajas[0], g, 0), r1 = PP().region(cajas[1], g, 1);
     // Posición absoluta del sitio j en la caja c, llevada a coordenadas de la caja 0 (todas las vitaminas van en ella).
     const en = (c, [u, v]) => { const r = c ? r1 : r0; return [(r.x + r.w * u - r0.x) / r0.w, (r.y + r.h * v - r0.y) / r0.h]; };
@@ -533,97 +626,119 @@
       cajas[0].particulas.push({ e: 'vit', n: 1, x, y });
     }
     cajas[0].particulas.push({ e: 'ac', n: 12 }); cajas[1].particulas.push({ e: 'ag', n: 12 });
-    const lugar = destino ? 'el agua' : 'el aceite';
-    return { llegaron, lugar, dib: { datos: Object.assign(base, { agita: t === undefined ? undefined : t, agitaAmp: 1.5,
-      alt: `Vitamina ${VIT[k][0]} agitada con aceite y agua: ${llegaron} de 8 moléculas ya están en ${lugar}, la capa que la disuelve.` }), estado: {} } };
+    const enAgua = destino ? llegaron : 8 - llegaron;
+    return { llegaron, enAgua, dib: { datos: Object.assign(base, { agita: t === undefined ? undefined : t, agitaAmp: 1.5,
+      alt: `Vitamina ${VIT[k][0]} agitada con aceite y agua: ${8 - enAgua} de 8 moléculas están en la capa de aceite y ${enAgua} en la de agua.` }), estado: {} } };
   }
+  const E = MP.ENERGIA, VM = MP.VITAMINA;
+  const EJEMPLOS_VIT = [
+    ej(1, 'La vitamina del limón', 'El limón tiene vitamina C. ¿Es liposoluble o hidrosoluble?', [D.solub], ['Las liposolubles son solo cuatro: A, D, E y K. La C no está entre ellas.'], 'Es hidrosoluble.'),
+    ej(1, 'Dos entre cuatro', 'De las vitaminas A, B₁, C y D, ¿cuáles se disuelven en aceite?', [D.solub], ['La A y la D son dos de las cuatro liposolubles. La C y la B₁ se disuelven en agua.'], 'La A y la D.'),
+    ej(1, 'Diez gramos de grasa', '¿Cuánta energía aportan 10 g de grasa?', [D.energia], [['Multiplico los gramos por la energía de cada gramo de grasa.', '10 · 37 = 370 kJ']], '370 kJ'),
+    ej(1, 'Lo que suma una vitamina', 'Una fruta trae 12 g de carbohidratos y un poco de vitamina C, sin grasas ni proteínas. ¿Cuánta energía aporta?', [D.energia], [['La vitamina no es fuente de energía. Solo cuentan los carbohidratos.', '12 · 17 = 204 kJ']], '204 kJ'),
+    ej(1, 'Carbonos por cada OH', 'El colecalciferol, o vitamina D₃, tiene 27 carbonos y un grupo OH. El ácido ascórbico, o vitamina C, tiene 6 y cuatro. ¿Cuántos carbonos le tocan a cada OH en cada una?', ['Se divide el número de carbonos entre el de grupos OH'], [['Divido en cada molécula por separado.', '27 ÷ 1 = 27   ·   6 ÷ 4 = 1,5']], '27 en la D₃ y 1,5 en la C.'),
+    ej(2, 'Por su estructura', 'La piridoxina tiene 8 carbonos y tres OH; el retinol, 20 carbonos y un OH. ¿Cuál se disuelve mejor en agua?', [D.polar], [['Los OH atraen al agua. En la piridoxina le tocan menos carbonos a cada uno.', '8 ÷ 3 ≈ 2,67   ·   20 ÷ 1 = 20']], 'La piridoxina.'),
+    ej(2, 'La energía de una porción', 'Una porción tiene 20 g de carbohidratos, 5 g de proteínas y 2 g de grasas. ¿Cuánta energía aporta?', [D.energia], [['Cada nutriente aporta sus gramos por su energía por gramo.', '20 · 17 + 5 · 17 + 2 · 37 = 499 kJ']], '499 kJ'),
+    ej(2, 'Menos gramos, más energía', 'Un alimento tiene 12 g de proteínas y 10 g de grasas. ¿Cuál de los dos aporta más energía?', [D.energia], [['Hay más gramos de proteínas, pero cada gramo de grasa da más del doble.', '12 · 17 = 204 kJ   ·   10 · 37 = 370 kJ']], 'Las grasas.'),
+    ej(2, 'Separar una mezcla', 'Una mezcla de vitaminas B₆, C, E y K se agita con aceite y agua, y se deja reposar. ¿Qué vitaminas quedan en cada capa?', [D.solub], ['La E y la K son liposolubles y se van al aceite. La C y la B₆ son hidrosolubles y se quedan en el agua.'], 'E y K en el aceite; C y B₆ en el agua.'),
+    ej(2, 'Cuánta grasa hay', 'Un alimento aporta 710 kJ. Tiene 20 g de carbohidratos, algo de grasa y nada de proteínas. ¿Cuántos gramos de grasa tiene?', [D.energia], [['Quito la energía de los carbohidratos. Lo que queda viene de la grasa.', '(710 − 20 · 17) ÷ 37 = 10 g']], '10 g de grasa'),
+    ej3('Hacia el aceite', '¿Cuál de estas moléculas se disuelve mejor en aceite?', [D.polar], [['Busco la que tiene más carbonos por cada OH.', '27 ÷ 1 = 27']],
+      '27 carbonos y 1 OH', [['8 carbonos y 3 OH', 'tiene menos de 3 carbonos por OH'], ['6 carbonos y 4 OH', 'tiene 1,5 carbonos por OH'], ['17 carbonos y 4 OH', 'tiene unos 4 carbonos por OH'], ['6 carbonos y 5 OH', 'tiene 1,2 carbonos por OH']], 'C'),
+    ej3('Una etiqueta completa', 'Un alimento trae 30 g de carbohidratos, 10 g de proteínas, 8 g de grasas y 60 mg de vitamina C. ¿Cuánta energía aporta?', [D.energia], [['La vitamina C no suma energía. Los otros tres, sí.', '30 · 17 + 10 · 17 + 8 · 37 = 976 kJ']],
+      '976 kJ', [['816 kJ', 'usa 17 kJ también para la grasa'], ['1 776 kJ', 'usa 37 kJ para los tres'], ['680 kJ', 'olvida la grasa'], ['1 996 kJ', 'cuenta la vitamina como si diera energía']], 'A'),
+    ej3('Tres afirmaciones', 'I. La vitamina K es hidrosoluble. II. La vitamina C se disuelve mejor en agua que la A. III. Un gramo de grasa da más energía que uno de proteína. ¿Cuál es la secuencia de verdadero (V) y falso (F)?', ['Vitamina A: 20 carbonos y un OH; vitamina C: 6 carbonos y cuatro OH', D.polar, D.energia], ['La K es una de las cuatro liposolubles: I es falsa. A cada OH de la C le tocan menos carbonos: II es verdadera. 37 kJ es más que 17: III es verdadera.'],
+      'FVV', [['VVV', 'pone la K entre las hidrosolubles'], ['VVF', 'falla con la K y con la energía de la grasa'], ['FVF', 'olvida que la grasa da más por gramo'], ['FFV', 'no compara los OH con los carbonos']], 'E'),
+    ej3('Cambiar grasa por carbohidratos', 'En una receta se cambian 10 g de grasa por 10 g de carbohidratos. ¿Qué pasa con la energía total?', [D.energia], [['Se van 370 kJ y entran 170 kJ.', '170 − 370 = −200 kJ']],
+      'Baja 200 kJ', [['No cambia', 'mira solo los gramos, que son los mismos'], ['Sube 200 kJ', 'invierte la resta'], ['Baja 370 kJ', 'quita la grasa y no suma los carbohidratos'], ['Baja 170 kJ', 'usa solo la energía de los carbohidratos']], 'B'),
+    ej3('Solo liposolubles', '¿Qué lista tiene únicamente vitaminas liposolubles?', [D.solub], ['Las liposolubles son A, D, E y K. La D es la única lista que no mezcla otra.'],
+      'A, E y K', [['A, C y D', 'incluye la C'], ['B₁, D y E', 'incluye la B₁'], ['C, B₂ y B₁₂', 'no tiene ninguna liposoluble'], ['D, K y B₆', 'incluye la B₆']], 'D'),
+  ];
   const vitaminas = {
     id: 'vitaminas-solubilidad',
-    titulo: 'Vitaminas: en grasa o en agua',
+    // Cierre del 23 dic (lector en frío): la idea enseña dos cosas, dónde se disuelve cada vitamina y qué nutrientes dan
+    // la energía. El título y la pregunta anuncian las dos, sin decir qué parte de la molécula decide (eso se predice).
+    titulo: 'Vitaminas: solubilidad y energía',
+    pregunta: '¿Dónde se disuelve cada vitamina, y de qué nutrientes sale la energía de un alimento?',
+    aprendizaje: 'Con muchos carbonos y pocos OH, una vitamina se disuelve en grasa; con varios grupos polares, en agua. Ninguna es fuente de energía.',
+    actividad: 'agitar cuatro vitaminas con aceite y agua y ver en qué capa terminan sus moléculas.',
     temas: ['Vitaminas'],
     pieza: 'quim-cadena',
-    // Lee (fase 2): qué es una vitamina y las dos palabras de la idea. No dice si dan energía (eso se predice).
+    // Lee: qué es una vitamina y las dos palabras de la idea. No dice qué parte de la molécula decide (eso se predice).
     lee: {
       tarjetas: [
-        { titulo: 'Qué son', texto: 'Las vitaminas son moléculas orgánicas que el cuerpo necesita y no fabrica, o fabrica poco. Las sacamos de frutas, verduras, carnes, huevos y lácteos.' },
-        { titulo: '¿Agua o aceite?', texto: 'Algunas sustancias se mezclan con el agua y otras con el aceite: piensa en las gotas de aceite que flotan en la sopa. A una vitamina le pasa lo mismo, según su estructura.' },
-        { titulo: 'Dos palabras', texto: 'Liposoluble quiere decir que se disuelve en grasa; hidrosoluble, que se disuelve en agua. El camu camu de la selva es una de las frutas más ricas en vitamina C.' },
-        { titulo: 'Qué mirar', texto: 'Elige una vitamina y espera: mira a qué caja, la del aceite o la del agua, se van sus moléculas.' },
+        { titulo: 'Qué son', texto: 'Las vitaminas son moléculas orgánicas que los seres vivos necesitan en cantidades muy pequeñas. Se nombran con letras: A, C, D, E, K y las del grupo B, que son varias y llevan un número.' },
+        { titulo: '¿Agua o aceite?', texto: 'Algunas sustancias se mezclan con el agua y otras con el aceite, que flota sobre ella sin mezclarse. Una vitamina que se disuelve en grasa se llama liposoluble. La que se disuelve en agua se llama hidrosoluble.' },
+        { titulo: 'Dos partes de una molécula', texto: 'Una molécula grande puede tener partes distintas. Un grupo OH es polar: tiene un lado con algo de carga negativa y otro con algo de positiva, igual que el agua, y por eso se atraen. Una fila de carbonos con solo H casi no es polar, como el aceite.' },
       ],
     },
     juega: {
-      consigna: 'Agitamos la vitamina con aceite y agua. En reposo, cada molécula se va a la capa que la disuelve (modelo, cámara lenta).',
-      voz: 'La estructura decide dónde se disuelve.',
+      consigna: 'La vitamina se agitó con aceite y agua. Al reposar, cada molécula pasa a la capa que la disuelve. Compara las cuatro vitaminas.',
+      mision: { texto: 'Encuentra una vitamina cuyas 8 moléculas terminen en la capa de agua.', logrado: v => reparto(v.k, v.t).enAgua === 8, bien: 'Listo: esa vitamina es hidrosoluble.', pista: 'Cambia de vitamina y espera. Cuenta los puntos llenos de cada caja.' },
+      leyenda: [{ s: '●', t: 'una molécula de la vitamina' }, { s: '○', t: 'aceite, en la caja de la izquierda' }, { s: { v: 'c-h', t: '○' }, t: 'agua, en la caja de la derecha' }],
+      voz: 'Mira qué vitaminas terminan en la misma capa.',
       pieza: 'quim-particulas',
       controles: [{ id: 'k', etiqueta: 'Vitamina', opciones: ['A', 'D', 'C', 'B12'].map(k => ({ valor: k, texto: VIT[k][0] })) },
-        { id: 't', etiqueta: 't', min: 0, max: 8, paso: 0.1, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 1 } }],
+        { id: 't', etiqueta: 'tiempo', min: 0, max: 8, paso: 0.1, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 1 } }],
       dibujo: val => reparto(val.k, val.t).dib,
       // Sin arrastre, a propósito: llevar la vitamina a su capa sería responder con el gesto la pregunta de «Ahora
-      // tú». Aquí las moléculas van solas y el alumno lee por qué. Las columnas de la predicción y «Mira» dicen la razón.
-      lectura: val => { const x = reparto(val.k, val.t); return [`${f(val.t, 1)} s · vitamina ${VIT[val.k][0]}: ${x.llegaron} de 8 en ${x.lugar}`]; },
+      // tú». Aquí las moléculas van solas y el alumno lee por qué. Las columnas de «Mira» dicen la razón.
+      lectura: val => { const x = reparto(val.k, val.t); return [`${f(val.t, 1)} s · vitamina ${VIT[val.k][0]}: ${8 - x.enAgua} en aceite, `, { v: 'c-h', t: `${x.enAgua} en agua` }]; },
       minimo: 3,
     },
     predice: {
-      pregunta: 'Una tableta de vitamina C trae 500 mg. ¿Cuánta energía aporta al cuerpo, comparada con 500 mg de azúcar?',
-      voz: 'Piensa para qué usa el cuerpo una vitamina.',
+      pregunta: 'La vitamina E tiene 29 carbonos, casi todos con solo H, y un único grupo OH. Se agita con aceite y agua y se deja reposar. ¿Dónde queda?',
+      datos: ['Punto lleno: una molécula de vitamina E', 'OH: grupo polar, como el agua', 'Carbonos con solo H: parte casi sin polaridad, como el aceite'],
+      voz: 'Mira cuál de sus partes es más grande.',
+      pieza: 'quim-particulas',
       opciones: [
-        { id: 'c', texto: 'Prácticamente ninguna: regula procesos, no es combustible', correcta: true },
-        { id: 'igual', texto: 'Igual que el azúcar: ambas son moléculas orgánicas', error: 'BM1', siFuera: 'Ser orgánica no basta. El cuerpo quema azúcares y grasas; las vitaminas participan en reacciones.' },
-        { id: 'mas', texto: 'Más que el azúcar: por eso «dan energía»', error: 'BM1', siFuera: 'Ayudan a que el cuerpo use su energía, cierto. Pero ellas mismas no son la fuente.' },
+        { id: 'c', texto: 'Casi toda en el aceite, porque tiene 29 carbonos', correcta: true },
+        { id: 'igual', texto: 'Mitad y mitad, porque tiene las dos partes', error: 'QM-SOLUBLE', siFuera: 'Es cierto que tiene las dos partes, pero no pesan igual: hay un OH para 29 carbonos. La parte grande decide.' },
+        { id: 'mas', texto: 'Casi toda en el agua, porque tiene un OH', error: 'QM-SOLUBLE', siFuera: 'Es cierto que el OH atrae al agua. Uno solo no alcanza para arrastrar 29 carbonos que casi no la atraen.' },
       ],
-      dibujo: columnas(null),
-      revelar: { datos: { columnas: [{ titulo: 'Fuente de energía', color: 'o', nodos: [{ texto: 'azúcares y grasas' }, { texto: 'se queman con O₂' }] }, { titulo: 'Vitaminas', color: 'i', nodos: [{ texto: 'cantidades muy pequeñas' }, { texto: 'ayudan a que ocurran reacciones' }] }] }, estado: {} },
-      coincide: 'Coincide: las vitaminas regulan; no son combustible.',
-      noCoincide: 'El cuerpo obtiene energía de azúcares y grasas; las vitaminas regulan.',
+      dibujo: reparto('E', 0).dib,
+      revelar: reparto('E').dib,
+      coincide: 'Coincide: los 29 carbonos deciden, y la vitamina E se va al aceite.',
+      noCoincide: 'La parte grande decide: con 29 carbonos y un solo OH, se va al aceite.',
     },
     mira: {
-      datos: columnas(null, false).datos,
+      datos: columnas,
       voz: 'Leamos las dos columnas de arriba abajo.',
       pasos: [
-        { estado: { corte: 0 }, texto: 'Dos grupos: A, D, E y K; y la C con el grupo B.' },
-        { estado: { corte: 1 }, texto: 'A, D, E y K: poco polares. C y B: muchos grupos polares.' },
-        { estado: { corte: 2 }, texto: 'Lo liposoluble se acumula en grasa. El exceso de casi todas las hidrosolubles sale con la orina, aunque la B₁₂ se guarda en el hígado por años.' },
+        { estado: { corte: 0 }, texto: 'Las vitaminas forman dos grupos. A, D, E y K se disuelven en grasa; la C y las del grupo B, en agua.' },
+        { estado: { corte: 1 }, texto: 'Las primeras son casi todas carbonos con solo H. Las segundas tienen varios grupos polares, como OH, que atraen al agua.' },
+        { estado: { corte: 2 }, texto: 'Para comparar, divide los carbonos entre los OH. En la A le tocan 20 a su único OH; en la C, mucho menos.', ecuacion: ['20 ÷ 1 = 20   ·   6 ÷ 4 = 1,5'] },
+        { estado: { corte: 2 }, texto: 'Además de saber dónde se disuelven, hay que saber qué no hacen: ninguna vitamina es fuente de energía. La energía de un alimento viene de tres nutrientes, y cada gramo aporta:', ecuacion: [`carbohidratos ${E.ch}, proteínas ${E.pr}, grasas ${E.gr} kJ`] },
       ],
     },
     regla: {
-      texto: 'Las vitaminas se clasifican por solubilidad: A, D, E y K en grasa (liposolubles); C y el grupo B en agua (hidrosolubles). Regulan procesos; no son fuente de energía.',
-      ecuacion: [{ llave: ['A, D, E, K'], nota: 'en grasa', color: 'c-o' }, '   ·   ', { llave: ['C y grupo B'], nota: 'en agua', color: 'c-i' }],
-      condicion: 'la solubilidad sale de la estructura: más zonas polares, más afinidad por el agua. Natural no significa inocuo en exceso.',
-      voz: 'Dónde se disuelve dice dónde se guarda.',
+      texto: 'Decide la parte más grande de la molécula. Con muchos carbonos y pocos OH, la vitamina se disuelve en grasa: A, D, E y K. Con varios grupos polares, en agua: la C y las del grupo B. Además, ninguna vitamina es fuente de energía: la energía de un alimento se calcula con sus carbohidratos, proteínas y grasas.',
+      // Segunda auditoría (23 dic): la ecuación sumaba los tres valores por gramo (17 + 17 + 37), que no es la energía de nada.
+      ecuacion: ['energía = ', { llave: [`${E.ch} · g`], nota: 'carbohidratos' }, '  +  ', { llave: [`${E.pr} · g`], nota: 'proteínas' }, '  +  ', { llave: [`${E.gr} · g`], nota: 'grasas' }, ' kJ'],
+      condicion: 'los carbonos por cada OH son muy distintos entre las moléculas que comparas; si se parecen, la cuenta no alcanza para decidir. En la energía, g son los gramos de cada nutriente. Son valores promedio, los de las etiquetas.',
+      voz: 'Compara las dos partes: carbonos y grupos polares.',
     },
-    // Así se resuelve (fase 2): la misma clasificación de «Ahora tú» (VIT), con otras semillas. Sin cuentas: «Lo aplico».
-    resuelve: {
-      generar(s) {
-        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q21): ser hidrosoluble no quita toda reserva
-        // (la B₁₂ se guarda en el hígado por años), y la C no es del grupo B.
-        const r = azar(s + 900), k = r.de(Object.keys(VIT)), [nom, tipo] = VIT[k], lipo = tipo === 'lipo', b12 = k === 'B12';
-        return {
-          enunciado: `¿La vitamina ${nom} es liposoluble o hidrosoluble? ¿Dónde se guarda su exceso?`,
-          pasos: [
-            { tipo: 'pide', texto: `Piden si la vitamina ${nom} se disuelve en grasa o en agua, y qué pasa con lo que sobra.` },
-            { tipo: 'datos', texto: lipo ? `La vitamina ${nom} es casi toda cadenas de carbono e hidrógeno: poco polar.` : `La vitamina ${nom} tiene varios grupos OH o N: es polar.` },
-            { tipo: 'regla', texto: 'Lo parecido disuelve a lo parecido: lo poco polar, en grasa; lo polar, en agua. Así, A, D, E y K son liposolubles; C y el grupo B, hidrosolubles.' },
-            { tipo: 'aplica', texto: lipo ? `La ${nom} es una de las A, D, E y K: es liposoluble.` : k === 'C' ? 'La C es polar: es hidrosoluble, como todo el grupo B.' : `La ${nom} es del grupo B, que, igual que la C, es hidrosoluble.`, dibujo: columnas(k) },
-            { tipo: 'sentido', texto: lipo ? 'Cuadra con el cuerpo: lo que se disuelve en grasa se guarda en el tejido graso, y su exceso se acumula.' : b12 ? 'Cuadra en parte: el exceso sale con la orina, pero la B₁₂ es la excepción y el hígado guarda una reserva que dura años.' : 'Cuadra con el cuerpo: lo que se disuelve en agua no se guarda mucho, y el exceso sale con la orina.' },
-          ],
-          respuesta: lipo ? 'Liposoluble: el exceso se guarda en la grasa' : b12 ? 'Hidrosoluble, pero el hígado guarda una reserva' : 'Hidrosoluble: el exceso sale con la orina',
-        };
+    mundo: {
+      hecho: 'La vitamina C del camu camu viaja en su jugo',
+      parrafos: [
+        'El camu camu es una fruta de la selva peruana. Su pulpa puede llegar a tener 3 g de vitamina C por cada 100 g, casi 30 veces lo que tiene la pulpa de la naranja.',
+        'La pulpa del camu camu es jugosa: casi toda es agua. La vitamina C tiene seis carbonos y cuatro grupos OH, que atraen al agua, así que toda esa cantidad está disuelta en el jugo de la fruta.',
+      ],
+      figura: { pieza: 'quim-particulas', datos: { atomos: { V: { estilo: 'lleno', r: 6 }, ag: { color: 'h', estilo: 'hueco', r: 3 } }, especies: { vit: [['V', 0, 0]] }, alto: 150, cajas: [{ titulo: 'Jugo: ● vitamina C, ○ agua', forma: 'caja', particulas: [{ e: 'vit', n: 5 }, { e: 'ag', n: 26 }] }],
+        alt: 'Un vaso de jugo con moléculas de vitamina C, llenas, repartidas entre moléculas de agua, huecas.' }, estado: {} },
+      pregunta: {
+        texto: 'El β-caroteno de la zanahoria tiene 40 carbonos y ningún OH. Si agitas jugo de zanahoria con aceite y lo dejas reposar, ¿a qué capa pasa?',
+        opciones: [
+          { id: 'c', texto: 'A la de aceite', correcta: true },
+          { id: 'agua', texto: 'Se queda en el agua, como la vitamina C', error: 'QM-SOLUBLE', siFuera: 'Es cierto que las dos vienen de plantas. Pero la vitamina C tiene cuatro OH, y el β-caroteno no tiene ninguno que atraiga al agua.' },
+          { id: 'ambos', texto: 'Mitad a cada una', error: 'QM-SOLUBLE', siFuera: 'Es cierto que las dos capas están ahí. Pero toda esta molécula es de carbonos con H, así que nada la sujeta al agua.' },
+        ],
+        porque: 'El β-caroteno tiene 40 carbonos y ningún grupo polar. Se parece al aceite en toda su molécula y ahí se disuelve.',
       },
+      fuente: 'Scientia Agropecuaria 5(2), 2014, artículo sobre el camu camu: vitamina C de la pulpa, comparada con la de los cítricos.',
     },
-    ahoraTu: {
-      voz: 'Ubícala en una de las dos columnas.',
-      generar(s) {
-        const r = azar(s), ks = Object.keys(VIT), k = ks[s % ks.length], [nom, tipo] = VIT[k];
-        const lipo = { id: 'lipo', texto: 'Liposoluble: se disuelve en grasa' }, hidro = { id: 'hidro', texto: 'Hidrosoluble: se disuelve en agua' };
-        const energia = { id: 'energia', texto: 'Es una fuente de energía', error: 'BM1', siFuera: 'Las vitaminas regulan reacciones; la energía viene de azúcares y grasas.' };
-        const ok = tipo === 'lipo' ? lipo : hidro, mal = tipo === 'lipo' ? hidro : lipo;
-        return {
-          pregunta: `¿Cómo se clasifica la vitamina ${nom}?`,
-          opciones: r.mezcla([Object.assign({ correcta: true }, ok), Object.assign({ error: 'QM-VITAMINA', siFuera: tipo === 'lipo' ? 'Sería hidrosoluble si tuviera muchos grupos polares. Esta es de las A, D, E y K.' : 'Sería liposoluble si fuera de las A, D, E y K, poco polares.' }, mal), energia]),
-          solucion: { texto: tipo === 'lipo' ? 'Es de las A, D, E y K: se disuelve en grasa.' : 'Es la C o del grupo B: se disuelve en agua.', ecuacion: [tipo === 'lipo' ? 'liposoluble' : 'hidrosoluble'] },
-        };
-      },
-    },
+    ejemplos: EJEMPLOS_VIT,
+    resuelve: { generar: s => resolverDesde(de('vitaminas-solubilidad'), s) },
+    ahoraTu: { voz: 'Mira primero qué piden: dónde se disuelve o cuánta energía.', generar: s => desdeGenerador(de('vitaminas-solubilidad'), s) },
   };
 
   // ---------- Idea 5: alcaloides, polifenoles y el color ----------
@@ -634,38 +749,42 @@
     const atomos = [], enlaces = [];
     for (let i = 0; i < 6; i++) {
       const g = (-90 + 60 * i) * Math.PI / 180;
-      atomos.push({ id: `r${i}`, t: t[i], x: 1.15 * Math.cos(g), y: 1.15 * Math.sin(g), color: t[i] === 'N' ? 'o' : undefined });
+      atomos.push({ id: `r${i}`, t: t[i], x: 1.15 * Math.cos(g), y: 1.15 * Math.sin(g) });
       enlaces.push({ a: `r${i}`, b: `r${(i + 1) % 6}`, orden: dobles && i % 2 === 0 ? 2 : 1 });
     }
     for (const [i, s] of Object.entries(sust)) {
       const g = (-90 + 60 * i) * Math.PI / 180;
-      atomos.push({ id: `s${i}`, t: s, x: 2.3 * Math.cos(g), y: 2.3 * Math.sin(g), color: s === 'OH' ? 'h' : undefined });
+      atomos.push({ id: `s${i}`, t: s, x: 2.3 * Math.cos(g), y: 2.3 * Math.sin(g) });
       enlaces.push({ a: `r${i}`, b: `s${i}`, orden: 1 });
     }
-    atomos.forEach(a => { if (!a.color) delete a.color; });
     return { atomos, enlaces };
   }
   // Un tramo de una cadena con dobles alternados (los «…» dicen que sigue).
-  function tramo() {
+  function tramo(marca = true) {
     const ts = ['CH', 'CH', 'CH', 'CH', 'CH', 'CH'];
     const atomos = ts.map((t, i) => ({ id: `z${i}`, t, x: i * 1.2, y: i % 2 ? 0.6 : 0 }));
-    const enlaces = ts.slice(1).map((_, i) => Object.assign({ a: `z${i}`, b: `z${i + 1}`, orden: i % 2 === 0 ? 2 : 1 }, i % 2 === 0 ? { color: 'd' } : {}));
-    return mol({ atomos, enlaces, escala: 38, alto: 150, textos: [{ x: -0.9, y: 0, t: '…' }, { x: 6.9, y: 0.6, t: '…' }] });
+    const enlaces = ts.slice(1).map((_, i) => ({ a: `z${i}`, b: `z${i + 1}`, orden: i % 2 === 0 ? 2 : 1 }));
+    return mol(Object.assign({ atomos, enlaces, escala: 38, alto: 150, textos: [{ x: -0.9, y: 0, t: '…' }, { x: 6.9, y: 0.6, t: '…' }] }, marca ? { resaltos: [{ atomos: ts.map((_, i) => `z${i}`), texto: 'dobles alternados' }] } : {}));
+  }
+  // La fórmula de una cadena de C e H con dobles, dibujada en zigzag («CH₂=CH–CH=CH₂»).
+  function zigzag(s) {
+    const ts = s.split(/[–=]/), en = s.match(/[–=]/g) || [];
+    return mol({ atomos: ts.map((t, i) => ({ id: `z${i}`, t, x: i * 1.3, y: i % 2 ? 0.7 : 0 })), enlaces: en.map((e, i) => ({ a: `z${i}`, b: `z${i + 1}`, orden: e === '=' ? 2 : 1 })), escala: Math.min(38, 250 / (1.3 * Math.max(1, ts.length - 1))), alto: 120 });
   }
   // Longitud de onda absorbida contra número de dobles alternados: solo los puntos medidos (no se interpola).
   const ABS = [[1, 171, 'eteno'], [2, 217, 'butadieno'], [3, 258, 'hexatrieno'], [11, 455, 'β-caroteno']];
   const ejesAbs = (puntos, extra = {}) => ({ datos: Object.assign({
     x: { min: 0, max: 12, paso: 1, cada: 2, nombre: 'dobles alternados', decimales: 0 },
-    y: { min: 0, max: 700, paso: 100, cada: 2, nombre: 'λ', unidad: 'nm', decimales: 0, color: 'd' },
-    areas: [{ puntos: [[0, 400], [12, 400], [12, 700], [0, 700]], cerrada: true, color: 'o' }],
-    curvas: [{ puntos: [[1.5, 620]], color: 'o', rotulo: 'luz visible (400–700 nm)', en: [1.5, 620] }],   // solo el rótulo de la franja
+    y: { min: 0, max: 700, paso: 100, cada: 2, nombre: 'λ', unidad: 'nm', decimales: 0 },
+    areas: [{ puntos: [[0, 400], [12, 400], [12, 700], [0, 700]], cerrada: true }],
+    curvas: [{ puntos: [[0.6, 560]], rotulo: 'luz visible (400–700 nm)', en: [0.6, 560] }],   // solo el rótulo de la franja
     puntos,
     alt: 'Longitud de onda que absorbe cada molécula contra su número de dobles enlaces alternados; la franja de arriba, desde 400 nm, es la luz visible.',
   }, extra), estado: {} });
   const RASGO = {
-    alcaloide: { fig: () => mol(Object.assign(anillo(['CH', 'CH', 'CH', 'N', 'CH', 'CH']), { escala: 40, alto: 200, resaltos: [{ atomos: ['r3'], color: 'o', texto: 'N en el anillo' }] })), lee: 'Alcaloide (cafeína, quinina): N dentro de un anillo.' },
-    polifenol: { fig: () => mol(Object.assign(anillo(['CH', 'CH', 'CH', 'C', 'C', 'CH'], { 3: 'OH', 4: 'OH' }), { escala: 36, alto: 220, resaltos: [{ atomos: ['s3', 's4'], color: 'h', texto: 'varios OH' }] })), lee: 'Polifenol (té, maíz morado): varios OH en anillos aromáticos.' },
-    colorante: { fig: () => tramo(), lee: 'Carotenoide (achiote, zanahoria): muchos dobles alternados.' },
+    alcaloide: { fig: () => mol(Object.assign(anillo(['CH', 'CH', 'CH', 'N', 'CH', 'CH']), { escala: 40, alto: 200, resaltos: [{ atomos: ['r3'], texto: 'N en el anillo' }] })), lee: 'Alcaloide (cafeína, quinina): N dentro de un anillo.' },
+    polifenol: { fig: () => mol(Object.assign(anillo(['CH', 'CH', 'CH', 'C', 'C', 'CH'], { 3: 'OH', 4: 'OH' }), { escala: 36, alto: 220, resaltos: [{ atomos: ['s3', 's4'], texto: 'varios OH' }] })), lee: 'Polifenol (té, maíz morado): varios OH en anillos aromáticos.' },
+    colorante: { fig: () => tramo(), lee: 'Carotenoide (achiote, zanahoria): dobles alternados; se ven 3.' },
   };
   // Animación del juego: la molécula gira sola en el plano (15 s por vuelta). Afirmación de la pieza: la orientación en
   // el papel no cambia la molécula; el rasgo resaltado sigue ahí en cualquier giro. Gira alrededor del centro de sus
@@ -676,40 +795,80 @@
     const cx = d.atomos.reduce((x, q) => x + q.x, 0) / d.atomos.length, cy = d.atomos.reduce((x, q) => x + q.y, 0) / d.atomos.length;
     const rot = q => Object.assign({}, q, { x: cx + (q.x - cx) * c - (q.y - cy) * sn, y: cy + (q.x - cx) * sn + (q.y - cy) * c });
     // El nombre del rasgo no va bajo su marco (al girar caería sobre el anillo): va afuera, en la dirección del rasgo
-    // desde el centro, y gira con la molécula.
+    // desde el centro, y gira con la molécula. El de la cadena de dobles no gira: va fijo, abajo.
     const lejos = Math.max(...d.atomos.map(q => Math.hypot(q.x - cx, q.y - cy)));
-    const nombres = (d.resaltos || []).filter(r => r.texto).map(r => {
+    const toda = r => r.atomos.length === d.atomos.length;
+    const nombres = (d.resaltos || []).filter(r => r.texto && !toda(r)).map(r => {
       const as = d.atomos.filter(q => r.atomos.includes(q.id)), mx = as.reduce((x, q) => x + q.x, 0) / as.length - cx, my = as.reduce((x, q) => x + q.y, 0) / as.length - cy, L = Math.hypot(mx, my) || 1;
-      return { x: cx + mx / L * (lejos + 1.1), y: cy + my / L * (lejos + 1.1), t: r.texto, color: r.color, peso: 700 };
+      // El rótulo se centra en su punto: hacia los lados se aleja además medio ancho (unos 0,26 por letra), para que
+      // no caiga sobre el marco del rasgo cuando el giro lo deja a la izquierda o a la derecha.
+      const medio = 0.26 * r.texto.length / 2, k = Math.cos(a), s = Math.sin(a), ux = (mx * k - my * s) / L;
+      const dx = ux * medio * k, dy = -ux * medio * s;   // medio ancho en la dirección del rasgo ya girado, escrito antes del giro
+      return { x: cx + mx / L * (lejos + 1.1) + dx, y: cy + my / L * (lejos + 1.1) + dy, t: r.texto, color: r.color, peso: 700 };
     });
-    const resaltos = (d.resaltos || []).map(r => Object.assign({}, r, { texto: undefined }));
+    const resaltos = (d.resaltos || []).filter(r => !toda(r)).map(r => Object.assign({}, r, { texto: undefined }));
     return { datos: Object.assign({}, d, { atomos: d.atomos.map(rot), textos: [...(d.textos || []), ...nombres].map(rot), resaltos, escala: Math.min(d.escala, 32), alto: 250 }), estado: {} };
   };
-  // Los casos de «Ahora tú» y «Así se resuelve»: qué rasgo tiene cada sustancia y su familia.
-  const CASOS = [
-    ['La cafeína del café tiene N dentro de sus anillos.', 'alcaloide'], ['La quinina de la cascarilla tiene un N en un anillo.', 'alcaloide'],
-    ['La nicotina del tabaco tiene N en dos anillos.', 'alcaloide'], ['La quercetina de la cebolla tiene varios OH en anillos aromáticos.', 'polifenol'],
-    ['La catequina del té tiene varios OH sobre anillos aromáticos.', 'polifenol'], ['Las antocianinas del maíz morado tienen varios OH en anillos aromáticos.', 'polifenol'],
-    ['La bixina del achiote tiene una cadena larga de dobles alternados.', 'colorante'], ['El licopeno del tomate tiene una cadena larga de dobles alternados.', 'colorante'],
+  // El anillo doble de la quinina: dos anillos aromáticos que comparten un lado, con el N en uno de ellos.
+  function anilloQuinina() {
+    const R = 1.1, h = R * Math.sqrt(3) / 2, at = [], en = [];
+    const izq = [[0, -R], [h, -R / 2], [h, R / 2], [0, R], [-h, R / 2], [-h, -R / 2]], der = [[2 * h, -R], [3 * h, -R / 2], [3 * h, R / 2], [2 * h, R]];
+    // El sustituyente del anillo sin N va en el carbono 6 de la quinolina (a5: a0 es el 5, vecino del carbono compartido a1).
+    izq.forEach(([x, y], i) => at.push({ id: `a${i}`, t: i === 1 || i === 2 ? 'C' : i === 5 ? 'C' : 'CH', x, y }));
+    der.forEach(([x, y], i) => at.push({ id: `b${i}`, t: ['C', 'CH', 'CH', 'N'][i], x, y }));
+    const P = [['a0', 'a1', 1], ['a1', 'a2', 2], ['a2', 'a3', 1], ['a3', 'a4', 2], ['a4', 'a5', 1], ['a5', 'a0', 2], ['a1', 'b0', 1], ['b0', 'b1', 2], ['b1', 'b2', 1], ['b2', 'b3', 2], ['b3', 'a2', 1]];
+    for (const [a, b, o] of P) en.push({ a, b, orden: o });
+    at.push({ id: 'z', t: '…', x: 2 * h, y: -R - 1.05 }, { id: 'y', t: '…', x: -h - 0.95, y: -R / 2 - 0.55 }); en.push({ a: 'b0', b: 'z', orden: 1 }, { a: 'a5', b: 'y', orden: 1 });
+    return mol({ atomos: at, enlaces: en, escala: 36, alto: 200, resaltos: [{ atomos: ['b3'], texto: 'N en un anillo' }], textos: [] });
+  }
+  const sinMarca = k => { const x = RASGO[k].fig(); return { datos: Object.assign({}, x.datos, { resaltos: [], escala: 32, alto: 170 }), estado: {} }; };
+  const nm = x => `${x} nm`;
+  const EJEMPLOS_NAT = [
+    ej(1, 'La cafeína', 'La cafeína del café es una base débil con cuatro N dentro de sus dos anillos. ¿A qué familia pertenece?', [D.familias], ['Busco el rasgo de la estructura: es básica y tiene N dentro de un anillo.'], 'Es un alcaloide.'),
+    ej(1, 'El rojo del tomate', 'El licopeno del tomate es una cadena larga de C e H con once dobles enlaces alternados seguidos. ¿A qué familia pertenece?', [D.familias, D.alternados], ['No tiene N ni OH. Su rasgo es la cadena larga de dobles alternados.'], 'Es un carotenoide.', tramo(false)),
+    ej(1, 'Dentro o fuera de lo visible', 'Una sustancia absorbe luz de λ = 520 nm. ¿Esa luz es visible?', [D.visible], [['Comparo el valor con los límites de la luz visible.', '400 nm < 520 nm < 700 nm']], 'Sí, es luz visible.'),
+    ej(1, 'Contar los dobles', '¿Cuántos dobles enlaces alternados seguidos tiene el butadieno, CH₂=CH–CH=CH₂?', [D.alternados], ['Leo la cadena de izquierda a derecha: doble, simple, doble.'], 'Tiene 2.', zigzag('CH₂=CH–CH=CH₂')),
+    ej(1, 'Un solo OH', 'El fenol es un anillo aromático con un único OH. ¿Es un polifenol?', [D.familias], ['Un polifenol lleva varios OH sobre anillos aromáticos, y aquí hay uno solo.'], 'No es un polifenol.', mol(Object.assign(anillo(['CH', 'CH', 'CH', 'C', 'CH', 'CH'], { 3: 'OH' }), { escala: 32, alto: 180 }))),
+    ej(2, 'El que absorbe más lejos', '¿Cuál absorbe luz de mayor λ: el butadieno, con dos dobles alternados, o el hexatrieno, con tres?', [D.alternados], [['La λ crece con el número de dobles alternados seguidos, y las medidas lo confirman.', '217 nm < 258 nm']], 'El hexatrieno.', zigzag('CH₂=CH–CH=CH–CH=CH₂')),
+    ej(2, 'Un CH₂ en el medio', 'En CH₂=CH–CH₂–CH=CH₂ hay dos dobles enlaces. ¿Son alternados?', [D.alternados], ['Entre los dos dobles hay dos enlaces simples y un CH₂. La serie doble, simple, doble se corta ahí.'], 'No: cada doble queda por su lado.', zigzag('CH₂=CH–CH₂–CH=CH₂')),
+    ej(2, 'La catequina del té', 'La catequina del té no tiene N. Lleva cuatro OH sobre dos anillos aromáticos y uno más en otro carbono. ¿A qué familia pertenece?', [D.familias], ['Lo que decide son los OH que están sobre anillos aromáticos, y tiene varios. El quinto no cambia la familia.'], 'Es un polifenol.', sinMarca('polifenol')),
+    ej(2, 'Tiene N y no es alcaloide', 'La glicina, NH₂–CH₂–COOH, tiene un átomo de N. ¿Es un alcaloide?', [D.familias], ['Su N no está en un anillo, y la molécula es un aminoácido, una pieza de las proteínas. Tener N no basta.'], 'No: es un aminoácido.'),
+    Object.assign(ej(2, 'Cuatro dobles alternados', 'El octatetraeno tiene cuatro dobles alternados seguidos y absorbe a λ = 290 nm. ¿Tiene color?', [D.visible], [['Esa luz es ultravioleta. No le quita nada a la luz que vemos.', '290 nm < 400 nm']], 'No, es incoloro.', zigzag('CH₂=CH–CH=CH–CH=CH–CH=CH₂')), { fuente: 'OpenStax, Organic Chemistry, sección 14.8.' }),
+    ej3('Cinco cadenas', '¿Cuál de estas moléculas absorbe luz de mayor λ?', [D.alternados], ['Cuento la serie más larga de dobles seguidos en cada una. En la C van tres seguidos, y ninguna otra pasa de dos.'],
+      'CH₂=CH–CH=CH–CH=CH₂', [['CH₂=CH₂', 'tiene un solo doble'], ['CH₂=CH–CH₂–CH=CH–CH₂–CH=CH₂', 'tiene tres dobles, todos separados por un CH₂'], ['CH₂=CH–CH=CH₂', 'tiene dos dobles seguidos'], ['CH₂=CH–CH₂–CH=CH–CH=CH₂', 'tiene tres dobles, pero solo dos van seguidos']], 'C'),
+    ej3('Cuál es un polifenol', '¿Cuál de estas descripciones corresponde a un polifenol?', [D.familias], ['Busco varios OH y, además, que estén sobre anillos aromáticos. Las dos condiciones se cumplen solo en la A.'],
+      'Tres OH sobre dos anillos aromáticos', [['Cinco OH y ningún anillo aromático', 'describe a un azúcar, como la glucosa'], ['Un OH sobre un anillo aromático', 'tiene un solo OH'], ['N en un anillo y carácter básico', 'describe a un alcaloide'], ['Once dobles alternados en una cadena', 'describe a un carotenoide']], 'A'),
+    ej3('Tres afirmaciones', 'I. La luz de 455 nm es visible. II. Toda sustancia natural con N es un alcaloide. III. Un CH₂ entre dos dobles corta la serie alternada. ¿Cuál es la secuencia de verdadero (V) y falso (F)?', [D.visible, D.familias], ['455 está entre 400 y 700: I es verdadera. Los aminoácidos tienen N y no son alcaloides: II es falsa. Con un CH₂ en medio ya no hay doble, simple, doble: III es verdadera.'],
+      'VFV', [['VVV', 'cree que basta con tener N'], ['FVV', 'saca 455 nm de la luz visible y cree que basta con tener N'], ['VFF', 'no ve el corte que hace el CH₂'], ['FFV', 'saca 455 nm de la luz visible']], 'E'),
+    ej3('La única incolora', 'Cinco sustancias absorben, como máximo, las longitudes de onda que se indican. ¿Cuál es incolora?', [D.visible], [['La incolora no absorbe nada de luz visible: su valor máximo está por debajo de 400 nm.', '330 nm < 400 nm']],
+      nm(330), [[nm(430), 'está dentro de la luz visible'], [nm(500), 'pasa de 400 nm'], [nm(620), 'queda entre 400 y 700 nm'], [nm(470), 'supera los 400 nm']], 'B'),
+    ej3('Ordenar tres moléculas', 'X tiene un doble enlace; Y, tres dobles alternados seguidos; Z, tres dobles: dos van seguidos y el tercero queda separado por un CH₂. ¿Cuál es el orden de menor a mayor λ?', [D.alternados], [['Solo cuentan los dobles alternados seguidos.', 'X: 1   ·   Z: 2   ·   Y: 3']],
+      'X, Z, Y', [['X, Y, Z', 'pone a Z después de Y, con menos dobles seguidos'], ['Y, Z, X', 'ordena de mayor a menor'], ['Z, X, Y', 'olvida que Z tiene dos seguidos'], ['Z, Y, X', 'pone al final la molécula de un solo doble']], 'D'),
   ];
-  const NOM_FAM = { alcaloide: 'Alcaloide', polifenol: 'Polifenol', colorante: 'Carotenoide (colorante de cadena)' };
   const naturales = {
     id: 'productos-naturales',
     titulo: 'Familias por estructura, no por origen',
+    pregunta: '¿Qué parte de una molécula natural decide su familia y su color?',
+    aprendizaje: 'La familia sale de la estructura y no de la planta. Con muchos dobles alternados seguidos, una molécula absorbe luz visible y tiene color.',
+    actividad: 'girar moléculas de tres familias y buscar el rasgo de cada una.',
     temas: ['Alcaloides y polifenoles', 'Colorantes naturales'],
     pieza: 'quim-molecula',
-    // Lee (fase 2): qué es un producto natural y cómo se agrupan. No dice qué molécula tiene color (eso se predice).
+    // Lee: qué es un producto natural y cómo se agrupan. No dice qué molécula tiene color (eso se predice).
     lee: {
       tarjetas: [
-        { titulo: 'Química de las plantas', texto: 'Las plantas fabrican miles de sustancias: la cafeína del café, el rojo del achiote, el morado del maíz de la chicha morada. Se llaman productos naturales.' },
-        { titulo: 'Familias por estructura', texto: 'Los químicos no los agrupan por la planta de donde salen, sino por un rasgo de su estructura: un átomo, un grupo o una forma que se repite en toda la familia.' },
-        { titulo: 'Dobles alternados', texto: 'En una cadena de dobles alternados, los enlaces van doble, simple, doble, simple… En el juego, cada doble enlace se ve como dos rayas entre dos átomos.' },
-        { titulo: 'Qué mirar', texto: 'Elige cada familia y busca el rasgo marcado en el dibujo. La molécula gira, pero su rasgo sigue en su sitio.' },
+        { titulo: 'Química de las plantas', texto: 'Las plantas fabrican miles de sustancias: la cafeína del café, el rojo del achiote, el morado del maíz de la chicha morada. A estas sustancias se las llama productos naturales.' },
+        { titulo: 'Familias por estructura', texto: 'Los químicos no las agrupan por la planta de donde salen. Las agrupan por un rasgo de su estructura, que puede ser un átomo, un grupo o una forma que se repite en toda la familia. Una de esas formas es el anillo aromático, como el del benceno.' },
+        { titulo: 'Dobles alternados', texto: 'En una cadena de dobles alternados, los enlaces van doble, simple, doble, simple. En el dibujo, cada doble enlace se ve como dos rayas entre dos átomos.' },
+        { titulo: 'Luz y color', texto: 'La luz visible tiene longitudes de onda λ de 400 a 700 nm. Si una sustancia absorbe una parte de esa luz, el resto llega al ojo y la vemos de color. La luz de menos de 400 nm es ultravioleta y no la vemos.' },
       ],
     },
     juega: {
-      consigna: 'Cada familia tiene un rasgo de estructura. La molécula gira sola: el dibujo cambia, la molécula no. Elige una familia.',
-      voz: 'Busca el rasgo que comparten, no de dónde vienen.',
+      // Cierre del 23 dic (lector en frío): el juego no preparaba su Predice (familias frente a color). Ahora pide mirar
+      // los dobles alternados del carotenoide, que es lo que la Predice relaciona después con el color; del color no dice nada.
+      consigna: 'La molécula gira. Elige una familia y busca qué parte sigue igual en cada giro. En el carotenoide, cuenta sus dobles alternados.',
+      mision: { texto: 'Elige la familia con varios OH sobre un anillo aromático y espera media vuelta.', logrado: v => v.k === 'polifenol' && v.g >= 180, bien: 'Listo: los OH siguen sobre el anillo. Girar el dibujo no cambia la molécula.', pista: 'Lee el rasgo de cada familia. Después espera a que el giro pase de 180°.' },
+      leyenda: [{ s: 'recuadro punteado', t: 'el rasgo de la familia' }, { s: 'dos rayas', t: 'doble enlace' }, { s: '…', t: 'la cadena sigue' }],
+      voz: 'Busca el rasgo de cada familia. En el carotenoide, mira cuántos dobles van seguidos.',
       controles: [{ id: 'k', etiqueta: 'Familia', opciones: [{ valor: 'alcaloide', texto: 'Alcaloide' }, { valor: 'polifenol', texto: 'Polifenol' }, { valor: 'colorante', texto: 'Carotenoide' }] },
         { id: 'g', etiqueta: 'giro', min: 0, max: 360, paso: 15, inicio: 0, unidad: '°', decimales: 0, auto: { velocidad: 24 } }],
       dibujo: val => girar(RASGO[val.k].fig(), val.g),
@@ -720,77 +879,67 @@
     },
     predice: {
       pregunta: 'El β-caroteno de la zanahoria tiene 11 dobles enlaces alternados seguidos; el eteno, uno solo. ¿Cuál absorbe luz visible y se ve de color?',
+      datos: [D.visible],
       voz: 'Piensa en el largo de los dobles alternados.',
       opciones: [
         { id: 'c', texto: 'El β-caroteno: muchos dobles alternados', correcta: true },
-        { id: 'eteno', texto: 'El eteno: el doble enlace da el color', error: 'QM-COLOR', siFuera: 'Un doble absorbe luz, pero ultravioleta, que no vemos. Hacen falta muchos alternados.' },
-        { id: 'natural', texto: 'Los dos, porque son naturales', error: 'BMH14', siFuera: 'El color no depende del origen. Depende de la estructura: el eteno es incoloro.' },
+        { id: 'eteno', texto: 'El eteno: el doble enlace da el color', error: 'QM-COLOR', siFuera: 'Es cierto que un doble enlace absorbe luz. Pero uno solo absorbe ultravioleta, que no vemos; hacen falta muchos alternados.' },
+        { id: 'natural', texto: 'Los dos, porque son naturales', error: 'BMH14', siFuera: 'Es cierto que las plantas producen los dos. Pero el color depende de la estructura, y el eteno es incoloro.' },
       ],
       pieza: 'ejes',
       dibujo: ejesAbs([]),
-      revelar: ejesAbs([{ x: 1, y: 171, color: 'd', rotulo: 'eteno: 171 nm' }, { x: 11, y: 455, color: 'd', rotulo: 'β-caroteno: 455 nm' }]),
+      revelar: ejesAbs([{ x: 1, y: 171, rotulo: 'eteno: 171 nm' }, { x: 11, y: 455, rotulo: 'β-caroteno: 455 nm' }]),
       coincide: 'Coincide: la cadena larga de dobles alternados da color.',
-      noCoincide: 'El eteno absorbe ultravioleta; el β-caroteno, luz azul: se ve naranja.',
+      noCoincide: 'El eteno absorbe ultravioleta. El β-caroteno absorbe azul y se ve naranja.',
     },
     // Hallazgo 9: dos representaciones a propósito. El juego muestra el rasgo de estructura (quim-molecula); la
     // predicción y «Mira» pasan a la gráfica λ contra dobles alternados porque el color es una medida, no un dibujo.
     mira: {
       pieza: 'ejes',
-      datos: ejesAbs(ABS.map(([k, l, n], i) => ({ x: k, y: l, color: 'd', rotulo: i < 2 ? undefined : `${n}: ${l} nm`, desde: i === 0 ? 1 : i < 3 ? 2 : 3 }))).datos,
+      // Los tres primeros puntos quedan muy juntos: su rótulo va aparte, a la derecha, en renglones que no se pisan.
+      datos: (() => {
+        const desde = i => (i === 0 ? 1 : i < 3 ? 2 : 3), lugar = [[1.5, 50], [2.5, 140], [3.5, 232]];   // a la derecha de cada punto, sin tocarlo
+        const d = ejesAbs(ABS.map(([k, l, n], i) => Object.assign({ x: k, y: l, desde: desde(i) }, i > 2 ? { rotulo: `${n}: ${l} nm` } : {}))).datos;
+        d.curvas = d.curvas.concat(lugar.map((en, i) => ({ puntos: [en], en, rotulo: `${ABS[i][2]}: ${ABS[i][1]} nm`, desde: desde(i) })));
+        return d;
+      })(),
       voz: 'Alarguemos la cadena de dobles alternados.',
       pasos: [
-        { estado: { corte: 1 }, texto: 'Eteno: un doble enlace; absorbe ultravioleta, se ve incoloro.' },
-        { estado: { corte: 2 }, texto: 'Con dos y tres alternados, la luz absorbida se acerca al visible.', ecuacion: ['217 nm · 258 nm'] },
-        { estado: { corte: 3 }, texto: 'Once alternados (β-caroteno): absorbe azul y se ve naranja.', ecuacion: ['455 nm'] },
+        { estado: { corte: 1 }, texto: 'El eteno tiene un doble enlace. Absorbe luz ultravioleta, así que es incoloro.', ecuacion: ['λ = 171 nm'] },
+        { estado: { corte: 2 }, texto: 'Con dos y con tres dobles alternados, la longitud de onda sube y se acerca a la luz visible.', ecuacion: ['217 nm   ·   258 nm'] },
+        { estado: { corte: 3 }, texto: 'Con once, el β-caroteno ya absorbe dentro de la luz visible. Quita la parte azul y el resto se ve naranja.', ecuacion: ['λ = 455 nm'] },
       ],
     },
     regla: {
       // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q22): tener N y ser natural no basta
       // (aminoácidos y proteínas); la conjugación explica los colorantes orgánicos de aquí, no todo pigmento.
-      texto: 'Alcaloide: compuesto natural básico con N, casi siempre en un anillo; los aminoácidos y las proteínas tienen N y no lo son. Polifenol: varios OH sobre anillos aromáticos. Los colorantes orgánicos de aquí absorben luz visible gracias a muchos dobles alternados.',
-      ecuacion: ['más dobles alternados → mayor ', { llave: [{ v: 'c-d', t: 'λ' }], nota: 'longitud de onda', color: 'c-d' }],
-      condicion: 'son familias por estructura, no por origen. Natural no significa inocuo: la nicotina es un alcaloide tóxico.',
-      voz: 'Primero el rasgo de estructura; el origen no clasifica.',
+      texto: 'Un alcaloide es básico y tiene N, casi siempre en un anillo. Un polifenol tiene varios OH sobre anillos aromáticos. Un carotenoide tiene una cadena larga de dobles alternados. Cuantos más dobles alternados van seguidos, mayor es la λ que absorbe la molécula. Si entra en la luz visible, hay color.',
+      ecuacion: ['color: absorbe entre ', { llave: ['400 y 700 nm'], nota: 'luz visible' }],
+      condicion: 'miras la estructura y no la planta de donde sale la sustancia. Los aminoácidos tienen N y no son alcaloides. En los dobles se comparan cadenas de C e H, y un CH₂ entre dos dobles corta la serie.',
+      voz: 'Primero el rasgo; el origen no clasifica.',
     },
-    // Así se resuelve (fase 2): la misma clasificación de «Ahora tú» (CASOS y RASGO), con otras semillas. «Lo aplico».
-    resuelve: {
-      generar(s) {
-        const r = azar(s + 900), [txt, fam] = CASOS[r.ent(0, CASOS.length - 1)];
-        const sust = txt.split(/ tienen? /)[0], varias = /^Las /.test(sust);
-        const cual = (sust[0].toLowerCase() + sust.slice(1)).replace(/^el /, 'del ').replace(/^(la|las) /, 'de $1 ');
-        const rasgo = { alcaloide: 'N dentro de un anillo', polifenol: 'varios OH sobre anillos aromáticos', colorante: 'una cadena larga de dobles alternados' }[fam];
-        const cuadra = { alcaloide: 'Cuadra: como otros alcaloides, tiene un efecto fuerte en el cuerpo, aunque venga de una planta.',
-          polifenol: 'Cuadra: como muchos polifenoles, da color o un sabor astringente. El origen no decidió la familia.',
-          colorante: 'Cuadra: tiene color, como el β-caroteno de la zanahoria. El origen no decidió la familia.' }[fam];
-        return {
-          enunciado: `${txt} ¿A qué familia de productos naturales pertenece?`,
-          dibujo: RASGO[fam].fig(),
-          pasos: [
-            { tipo: 'pide', texto: `Piden la familia ${cual}: alcaloide, polifenol o carotenoide.` },
-            { tipo: 'datos', texto: `El rasgo que da el enunciado: ${rasgo}.` },
-            { tipo: 'regla', texto: 'La familia la decide un rasgo de estructura. Entre estas tres familias, N en un anillo es alcaloide; varios OH en anillos aromáticos, polifenol; muchos dobles alternados, carotenoide.' },
-            { tipo: 'aplica', texto: `${varias ? 'Tienen' : 'Tiene'} ${rasgo}: ${varias ? 'son' : 'es'} ${NOM_FAM[fam].toLowerCase()}.` },
-            { tipo: 'sentido', texto: cuadra },
-          ],
-          respuesta: NOM_FAM[fam],
-        };
+    mundo: {
+      hecho: 'El árbol nacional del Perú guarda un alcaloide',
+      parrafos: [
+        'La quina es el árbol nacional del Perú y crece en los bosques de montaña de los Andes. De la corteza de ese árbol se extrae una sustancia llamada quinina.',
+        'La quinina es básica y tiene dos N: uno dentro de un anillo aromático y otro en un anillo distinto, que no lo es. Por ese rasgo es un alcaloide, y no por salir de una corteza.',
+      ],
+      figura: anilloQuinina(),
+      pregunta: {
+        texto: 'La quinina también tiene un OH, unido a un carbono que no es de un anillo aromático. ¿Eso la vuelve un polifenol?',
+        opciones: [
+          { id: 'c', texto: 'No: faltan varios OH sobre anillos aromáticos', correcta: true },
+          { id: 'si', texto: 'Sí: basta con tener un OH', error: 'QM-FENOL', siFuera: 'Es cierto que un polifenol tiene OH. Pero necesita varios, y todos ellos sobre anillos aromáticos.' },
+          { id: 'n', texto: 'No: un alcaloide no puede tener OH', error: 'QM-FAMILIA', siFuera: 'Es cierto que no es polifenol. Pero un alcaloide puede tener OH: la quinina es un ejemplo.' },
+        ],
+        porque: 'La familia se decide por el rasgo completo. Un solo OH fuera de los anillos aromáticos no forma el rasgo de los polifenoles, y el N en un anillo sí forma el de los alcaloides.',
       },
+      fuente: 'Manglar 23(2), 2026, y Ecología Aplicada 18(2), 2019: la quina, árbol nacional del Perú, y la quinina de su corteza.',
     },
-    ahoraTu: {
-      voz: 'Busca el rasgo de su familia.',
-      generar(s) {
-        const r = azar(s), [txt, fam] = CASOS[s % CASOS.length], nom = NOM_FAM;
-        const si = { alcaloide: 'Sería alcaloide si tuviera N, casi siempre en un anillo.', polifenol: 'Sería polifenol si tuviera varios OH sobre anillos aromáticos.', colorante: 'Sería carotenoide si su rasgo fuera una cadena larga de dobles alternados.' };
-        return {
-          pregunta: `${txt} ¿A qué familia pertenece?`,
-          dibujo: RASGO[fam].fig(),
-          opciones: r.mezcla(Object.keys(nom).map(k => (k === fam ? { id: 'c', texto: nom[k], correcta: true } : { id: k, texto: nom[k], error: 'QM-NATURAL', siFuera: si[k] }))),
-          solucion: { texto: { alcaloide: 'Tiene N en un anillo: alcaloide.', polifenol: 'Varios OH en anillos aromáticos: polifenol.', colorante: 'Muchos dobles alternados: carotenoide, da color.' }[fam], ecuacion: [nom[fam]] },
-        };
-      },
-    },
+    ejemplos: EJEMPLOS_NAT,
+    resuelve: { generar: s => resolverDesde(de('productos-naturales'), s) },
+    ahoraTu: { voz: 'Busca el rasgo completo, no solo una parte.', generar: s => desdeGenerador(de('productos-naturales'), s) },
   };
-
 
   // ---------- Laboratorio ----------
   // Mesa 1: un polímero de 1 a 8 bloques (glucosas o aminoácidos), abierto o cerrado en anillo. El caso raro que la
@@ -810,7 +959,7 @@
       const enlaces = rot.slice(0, u).map((_, i) => ({ a: `u${i}`, b: `u${(i + 1) % n}`, orden: 1, color: 'd' }));
       d = { atomos, enlaces, textos: [{ x: 0, y: 0, t: `${u} H₂O`, color: 'h' }] };
     } else d = cadenaViva(rot, val.t);
-    const aviso = val.forma === 'anillo' && n < 3 ? [{ x: (n - 1) * 0.8, y: -1.1, t: 'un anillo pide 3 bloques', color: 'h' }] : [];
+    const aviso = val.forma === 'anillo' && n < 3 ? [{ x: (n - 1) * 0.8, y: -1.1, t: 'un anillo pide 3 bloques' }] : [];
     d.textos = d.textos.concat(aviso);
     return { dib: mol(Object.assign(d, { escala: 25, alto: 230 })), n, uniones, masa, anillo, nombre: b.nombre, u, masaAhora: suma - AGUA * u };
   }
@@ -831,10 +980,10 @@
     const { ks } = grasaMixta(val), at = [], en = [], tx = [];
     ['CH₂', 'CH', 'CH₂'].forEach((t, i) => {
       const y = i * FILA, a = ACIDOS[ks[i]];
-      at.push({ id: `g${i}`, t, x: 0, y }, { id: `o${i}`, t: 'O', x: 1.15, y, color: 'h' }, { id: `c${i}`, t: 'C', x: 2.3, y }, { id: `k${i}`, t: a.cad, x: 3.9, y }, { id: `d${i}`, t: 'O', x: 2.3, y: y - 0.85, color: 'h' });
+      at.push({ id: `g${i}`, t, x: 0, y }, { id: `o${i}`, t: 'O', x: 1.15, y }, { id: `c${i}`, t: 'C', x: 2.3, y }, { id: `k${i}`, t: a.cad, x: 3.9, y }, { id: `d${i}`, t: 'O', x: 2.3, y: y - 1.1 });
       en.push({ a: `g${i}`, b: `o${i}`, orden: 1 }, { a: `o${i}`, b: `c${i}`, orden: 1, color: 'd' }, { a: `c${i}`, b: `k${i}`, orden: 1 }, { a: `c${i}`, b: `d${i}`, orden: 2 });
       if (i) en.push({ a: `g${i - 1}`, b: `g${i}`, orden: 1 });
-      tx.push(a.sat ? { x: 6.5, y, t: 'saturado' } : { x: 6.5, y, t: 'doble cis', color: 'd' });
+      tx.push(a.sat ? { x: 6.5, y, t: 'saturado' } : { x: 6.5, y, t: 'doble cis' });
     });
     return mol({ atomos: at, enlaces: en, textos: tx, escala: 30, alto: 230 });
   }
@@ -861,7 +1010,7 @@
     consigna: 'Elige un alimento y gira una de sus moléculas. Son maquetas simplificadas, sin todos los átomos y cada una a su escala. Se arman solas.',
     controles: [
       { id: 'caso', etiqueta: 'Alimento', opciones: Object.keys(ALIM).map(k => ({ valor: k, texto: ALIM[k].boton })), inicio: 'almidon' },
-      { id: 'n', etiqueta: 'n', color: 'c-i', min: 12, max: 20, paso: 2, inicio: 16, unidad: '', decimales: 0 },
+      { id: 'n', etiqueta: 'n unidades', color: 'c-i', min: 12, max: 20, paso: 2, inicio: 16, unidad: '', decimales: 0 },
       Object.assign({}, TT, { inicio: 4 }),
     ],
     dibujo: val => {
@@ -873,7 +1022,7 @@
     },
     lectura: val => {
       const e = b3(val), a = ALIM[val.caso];
-      const fin = { almidon: `${f(e.vueltas, 1)} vueltas`, celulosa: 'recta', proteina: e.a < 1 ? 'plegándose' : `${f(e.vueltas, 1)} vueltas`, saturada: 'cadenas rectas', insaturada: `se dobla ${f(e.dobla)}°`, adn: `${f(e.vueltas, 1)} vueltas` }[val.caso];
+      const fin = { almidon: `${f(e.vueltas, 1)} ${f(e.vueltas, 1) === '1' ? 'vuelta' : 'vueltas'}`, celulosa: 'recta', proteina: e.a < 1 ? 'plegándose' : `${f(e.vueltas, 1)} ${f(e.vueltas, 1) === '1' ? 'vuelta' : 'vueltas'}`, saturada: 'cadenas rectas', insaturada: `se dobla ${f(e.dobla)}°`, adn: `${f(e.vueltas, 1)} ${f(e.vueltas, 1) === '1' ? 'vuelta' : 'vueltas'}` }[val.caso];
       return [`${a.mol[0].toUpperCase()}${a.mol.slice(1)}, `, { v: 'c-i', t: `${val.n} ${a.unidad}` }, ': ', LARGO(e.L), `, ${fin}`];
     },
     invitaciones: [
@@ -902,59 +1051,79 @@
 
   return {
     unidad: 'quimica.biomoleculas-y-productos-naturales',
-    version: '0.2.0',
+    version: '0.3.0',
+    calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/quim-molecula.js', '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/biomoleculas3d.js', '/nucleo/kit/piezas/quim-biomoleculas-3d.js'],
+    letras: { n: 'número de unidades en una cadena: azúcares o aminoácidos', M: 'masa molecular, en u', L: 'largo de la molécula en la maqueta, en nm', 'λ': 'longitud de onda de la luz que se absorbe, en nm', C: 'átomo de carbono', H: 'átomo de hidrógeno', O: 'átomo de oxígeno', N: 'átomo de nitrógeno' },
+    requiere: ['/plantillas/biomoleculas-practica/motor.js', '/nucleo/kit/piezas/quim-molecula.js', '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/biomoleculas3d.js', '/nucleo/kit/piezas/quim-biomoleculas-3d.js'],
     historia: {
-      texto: 'Saber que una proteína está hecha de aminoácidos no dice en qué orden van. Desde 1943, Frederick Sanger cortó la insulina con reacciones controladas, separó los trozos y los identificó, hasta reconstruir su secuencia; lo contó en su conferencia Nobel de 1958. Romper enlaces, cambiar el plegado y medir una función resultaron ser preguntas distintas.',
+      texto: 'Saber que una proteína está hecha de aminoácidos no dice en qué orden van. Ese orden se llama secuencia. Frederick Sanger tuvo un papel decisivo en que hoy se pueda leer: creó técnicas para determinar la secuencia de las cadenas de los seres vivos, pieza por pieza. Romper enlaces, cambiar el plegado y leer el orden resultaron ser preguntas distintas.',
       pregunta: '¿Cómo sabrías el orden de las piezas de una cadena que no ves?',
-      fuente: { titulo: 'F. Sanger, conferencia Nobel (1958)', url: 'https://www.nobelprize.org/prizes/chemistry/1958/sanger/lecture/' },
+      // Segunda auditoría (23 dic): las fechas de la insulina (1943, Nobel de 1958) no se pudieron abrir en una fuente
+      // permitida y salieron. Lo que queda está en la entrada citada (sección sobre secuenciación).
+      fuente: { titulo: 'Stanford Encyclopedia of Philosophy, «Molecular Biology»', url: 'https://plato.stanford.edu/entries/molecular-biology/' },
     },
     // Laboratorio (docs/teoria.md §4b): sin preguntas. La primera mesa es más rica que los juegos: dos tipos de
     // bloque, hasta 8 y el anillo. La segunda arma una grasa con tres ácidos distintos; la tercera desliza el punto
     // por las mediciones de color. La lectura dice entradas y resultado, para que un caso guardado se lea solo.
+    // Lector en frío (23 dic): estas palabras del curso tienen aquí otro sentido («grupo OH» no es una columna de la tabla,
+    // «bloque Glc» no es una zona de la tabla, «ácido graso saturado» no es una solución saturada, «en qué orden van» no es
+    // un orden de reacción, «hidrólisis parcial» no es una presión parcial). No se marcan: su definición confundiría.
+    glosarioSin: ['grupo', 'bloque', 'solución saturada', 'orden de reacción', 'presión parcial'],
     glosario: [
-      { termino: 'monosacárido', def: 'Azúcar simple que no se parte en azúcares más chicos, como la glucosa o la fructosa.',
-        formas: ['monosacárido', 'monosacáridos'], ejemplo: 'Glucosa, C₆H₁₂O₆: 6 · 12 + 12 + 6 · 16 = 180 u.', ver: ['enlace glucosídico'] },
-      { termino: 'enlace glucosídico', def: 'Unión entre dos azúcares a través de un oxígeno; al formarse suelta una molécula de agua.',
-        formas: ['enlace glucosídico', 'enlaces glucosídicos'], ejemplo: 'Dos glucosas: 180 + 180 − 18 = 342 u, la maltosa.', ver: ['hidrólisis', 'monosacárido'] },
-      { termino: 'hidrólisis', def: 'Ruptura de un enlace usando una molécula de agua: lo inverso de la unión que la soltó.',
-        ejemplo: 'Maltosa + H₂O → dos glucosas: 342 + 18 = 360 u.', ver: ['enlace glucosídico', 'enlace peptídico'] },
+      // Cierre del 23 dic (lector en frío): cuatro palabras que la unidad usaba sin explicar. «producto natural» es local
+      // para que «productos naturales» no abra la definición de producto de una reacción.
+      { termino: 'enzima', def: 'Proteína que acelera una reacción química de los seres vivos y no se gasta en ella.',
+        formas: ['enzima', 'enzimas'], ejemplos: ['La amilasa de la saliva corta el almidón.', 'La lipasa corta los ésteres de una grasa.', 'La pepsina del estómago corta enlaces peptídicos.'], ver: ['hidrólisis', 'proteína'] },
+      { termino: 'eteno', def: 'Hidrocarburo de dos carbonos unidos por un doble enlace, CH₂=CH₂. También se llama etileno.',
+        ejemplos: ['Su fórmula es C₂H₄.', 'Es un gas incoloro.', 'Tiene un solo doble enlace C=C.'], ver: ['carotenoide'] },
+      { termino: 'básico', def: 'Que puede recibir un H⁺ de un ácido, como hace una base.',
+        formas: ['básico', 'básica', 'básicos', 'básicas', 'base débil'], ejemplos: ['El amoníaco, NH₃, por su N.', 'La cafeína, por los N de sus anillos.', 'La quinina, por sus dos N.'], ver: ['alcaloide'] },
+      { termino: 'producto natural', local: true, def: 'Sustancia que fabrica un ser vivo, sobre todo una planta, y que se puede extraer de él.',
+        formas: ['producto natural', 'productos naturales'], ejemplos: ['La cafeína del café.', 'La quinina de la corteza de la quina.', 'El β-caroteno de la zanahoria.'], ver: ['alcaloide', 'polifenol'] },
+      { termino: 'carbohidrato', simple: 'Un azúcar, o una cadena de azúcares.', def: 'Azúcar simple o molécula hecha de azúcares simples unidos entre sí.',
+        formas: ['carbohidrato', 'carbohidratos'], ejemplos: ['Glucosa: un azúcar simple.', 'Sacarosa, el azúcar de mesa: dos azúcares unidos.', 'Almidón: una cadena de muchas glucosas.'], ver: ['monosacárido', 'almidón'] },
+      { termino: 'monosacárido', simple: 'Un azúcar simple, que no se separa en otros.', def: 'Azúcar simple que no se separa en azúcares más pequeños al hidrolizarlo.',
+        formas: ['monosacárido', 'monosacáridos'], ejemplos: ['Glucosa, C₆H₁₂O₆: 180 u.', 'Fructosa, C₆H₁₂O₆: 180 u.', 'Xilosa, C₅H₁₀O₅: 150 u.'], ver: ['enlace glucosídico'] },
+      { termino: 'enlace glucosídico', simple: 'La unión entre dos azúcares.', def: 'Unión entre dos azúcares a través de un átomo de oxígeno.',
+        formas: ['enlace glucosídico', 'enlaces glucosídicos'], ejemplos: ['Maltosa: un enlace entre dos glucosas.', 'Sacarosa: un enlace entre una glucosa y una fructosa.', 'Rafinosa: tres azúcares en fila, con dos enlaces.'], ver: ['hidrólisis', 'monosacárido'] },
+      { termino: 'hidrólisis', simple: 'Cortar un enlace con una molécula de agua.', def: 'Ruptura de un enlace en la que entra una molécula de agua por cada enlace cortado.',
+        formas: ['hidrólisis', 'hidrolizar', 'hidrolizarla', 'hidroliza', 'hidrolizarse'], ejemplos: ['Maltosa + H₂O → dos glucosas.', 'Un tripéptido + 2 H₂O → tres aminoácidos.', 'Una cadena de 10 glucosas + 9 H₂O → 10 glucosas sueltas.'], ver: ['enlace glucosídico', 'enlace peptídico'] },
       { termino: 'polímero', def: 'Molécula grande hecha de muchas unidades pequeñas, iguales o parecidas, unidas en cadena.',
-        ejemplo: 'Almidón y celulosa: cadenas de cientos de glucosas.', ver: ['monosacárido', 'proteína'] },
-      { termino: 'almidón', def: 'Polímero de glucosas con el que las plantas guardan energía; sus cadenas se enrollan en hélice.',
-        ejemplo: 'La papa, el arroz y el maíz tienen mucho almidón.', ver: ['celulosa', 'polímero'] },
+        formas: ['polímero', 'polímeros'], ejemplos: ['Almidón: sus unidades son glucosas.', 'Celulosa: también de glucosas.', 'Una proteína: sus unidades son aminoácidos.'], ver: ['monosacárido', 'proteína'] },
+      { termino: 'almidón', def: 'Polímero de glucosas en el que las plantas guardan energía. Sus cadenas se enrollan en hélice.',
+        ejemplos: ['El de la papa y el chuño.', 'El del arroz.', 'El del maíz.'], ver: ['celulosa', 'polímero'] },
       { termino: 'celulosa', def: 'Polímero de glucosas en cadenas rectas, que forma las paredes de las células de las plantas.',
-        ejemplo: 'El algodón es casi pura celulosa.', ver: ['almidón', 'polímero'] },
+        ejemplos: ['El algodón.', 'Las hojas de los pastos.', 'La madera, junto con otros polímeros.'], ver: ['almidón', 'polímero'] },
       { termino: 'ADN', def: 'Molécula de dos hebras enrolladas en doble hélice, que guarda la información de los seres vivos.',
-        ejemplo: 'En sus pares de bases, A va con T y G va con C.', ver: ['polímero'] },
-      { termino: 'ácido graso', def: 'Ácido carboxílico de cadena larga; en las grasas comunes suele tener de 12 a 18 carbonos.',
-        formas: ['ácido graso', 'ácidos grasos'], ejemplo: 'Ácido palmítico, C₁₅H₃₁COOH: 256 u.', ver: ['ácido carboxílico', 'triglicérido'] },
-      { termino: 'triglicérido', def: 'Grasa formada por glicerol unido a tres ácidos grasos; cada unión suelta un agua.',
-        formas: ['triglicérido', 'triglicéridos'], ejemplo: 'Glicerol y tres esteáricos: 92 + 3 · 284 − 3 · 18 = 890 u.', ver: ['ácido graso', 'éster'] },
-      { termino: 'glicerol', def: 'Alcohol de tres carbonos con tres grupos OH, C₃H₈O₃; es la base de las grasas.',
-        ejemplo: '3 · 12 + 8 · 1 + 3 · 16 = 92 u.', ver: ['triglicérido', 'alcohol'] },
-      { termino: 'lípido', formas: ['lípido', 'lípidos'], def: 'Biomolécula que no se mezcla con el agua, como las grasas, los aceites, las ceras y el colesterol.',
-        ver: ['triglicérido', 'ácido graso'] },
-      { termino: 'aminoácido', def: 'Molécula con un grupo amino, NH₂, y un grupo ácido, COOH: el bloque de las proteínas.',
-        formas: ['aminoácido', 'aminoácidos'], ejemplo: 'Glicina, NH₂CH₂COOH: 75 u.', ver: ['enlace peptídico'] },
-      { termino: 'enlace peptídico', def: 'Unión C(=O)–NH entre dos aminoácidos; al formarse suelta una molécula de agua.',
-        formas: ['enlace peptídico', 'enlaces peptídicos'], ejemplo: 'Dos glicinas: 75 + 75 − 18 = 132 u.', ver: ['aminoácido', 'amida'] },
+        ejemplos: ['En sus pares de bases, A va con T.', 'También G va con C.', 'Una hebra A–G–T queda frente a otra T–C–A.'], ver: ['polímero'] },
+      { termino: 'lípido', simple: 'Sustancia de los seres vivos que no se mezcla con agua.', formas: ['lípido', 'lípidos'], def: 'Sustancia de los seres vivos que casi no se disuelve en agua.',
+        ejemplos: ['Las grasas y los aceites.', 'La cera de abeja.', 'El colesterol.'], ver: ['triglicérido', 'ácido graso'] },
+      { termino: 'ácido graso', simple: 'Una cadena larga de carbonos con un COOH.', def: 'Ácido carboxílico de cadena larga. En las grasas comunes suele tener de 12 a 18 carbonos.',
+        formas: ['ácido graso', 'ácidos grasos'], ejemplos: ['Ácido láurico, C₁₂H₂₄O₂: saturado.', 'Ácido palmítico, C₁₆H₃₂O₂: saturado.', 'Ácido oleico, C₁₈H₃₄O₂: con un doble cis.'], ver: ['ácido carboxílico', 'triglicérido'] },
+      { termino: 'triglicérido', simple: 'El nombre químico de una grasa o un aceite.', def: 'Grasa o aceite: una molécula de glicerol unida a tres ácidos grasos.',
+        formas: ['triglicérido', 'triglicéridos'], ejemplos: ['La tripalmitina, con tres ácidos palmíticos.', 'La trioleína, con tres ácidos oleicos.', 'Uno con tres ácidos distintos, como casi todos los de un aceite.'], ver: ['ácido graso', 'éster'] },
+      { termino: 'glicerol', simple: 'Tres carbonos, cada uno con un OH.', def: 'Alcohol de tres carbonos con tres grupos OH, C₃H₈O₃. Es la base de las grasas.',
+        ejemplos: ['Su masa: 3 · 12 + 8 · 1 + 3 · 16 = 92 u.', 'Forma parte de la manteca.', 'También forma parte del aceite de oliva.'], ver: ['triglicérido', 'alcohol'] },
+      { termino: 'aminoácido', simple: 'Cada pieza de una proteína.', def: 'Molécula con un grupo amino, NH₂, y un grupo ácido, COOH. Unidas en cadena forman las proteínas.',
+        formas: ['aminoácido', 'aminoácidos'], ejemplos: ['Glicina (Gly), C₂H₅NO₂: 75 u.', 'Alanina (Ala), C₃H₇NO₂: 89 u.', 'Serina (Ser), C₃H₇NO₃: 105 u.'], ver: ['enlace peptídico'] },
+      { termino: 'enlace peptídico', simple: 'La unión entre dos aminoácidos.', def: 'Unión entre el COOH de un aminoácido y el NH₂ del siguiente. Al formarse sale una molécula de agua.',
+        formas: ['enlace peptídico', 'enlaces peptídicos'], ejemplos: ['Gly–Ala: un enlace.', 'Gly–Ala–Ser: dos enlaces.', 'Una cadena de 50 aminoácidos: 49 enlaces.'], ver: ['aminoácido', 'amida'] },
       { termino: 'proteína', def: 'Cadena larga de aminoácidos unidos por enlaces peptídicos, plegada en una forma propia.',
-        ver: ['desnaturalización'] },
-      { termino: 'desnaturalización', def: 'Pérdida del plegado de una proteína por calor, ácido o sal, sin cortar sus enlaces peptídicos.',
-        formas: ['desnaturalización', 'desnaturalizar', 'desnaturalizan', 'desnaturalizada', 'desnaturalizado'],
-        ejemplo: 'La clara del huevo frito pasa de transparente a blanca.', ver: ['hidrólisis'] },
-      { termino: 'liposoluble', def: 'Que se disuelve en grasas y no en agua, por ser casi toda cadenas de C e H.',
-        formas: ['liposoluble', 'liposolubles'], ejemplo: 'Vitaminas A, D, E y K: se guardan en la grasa del cuerpo.', ver: ['hidrosoluble'] },
-      { termino: 'hidrosoluble', def: 'Que se disuelve en agua, por tener varios grupos OH u otros grupos polares.',
-        formas: ['hidrosoluble', 'hidrosolubles'], ejemplo: 'Vitamina C: el exceso sale por la orina.', ver: ['liposoluble'] },
-      { termino: 'alcaloide', def: 'Sustancia de plantas con nitrógeno, casi siempre dentro de un anillo, de efecto fuerte en el cuerpo.',
-        ejemplo: 'Cafeína del café; quinina de la cascarilla.', ver: ['polifenol'] },
-      { termino: 'polifenol', def: 'Sustancia de plantas con varios OH unidos a anillos aromáticos; muchos dan color o sabor astringente.',
-        ejemplo: 'Las antocianinas del maíz morado.', ver: ['fenol', 'alcaloide'] },
-      { termino: 'carotenoide', def: 'Colorante natural de cadena larga con muchos dobles enlaces alternados; absorbe luz azul y se ve naranja.',
-        ejemplo: 'β-caroteno: 11 dobles, absorbe a 455 nm.', ver: ['polifenol'] },
+        formas: ['proteína', 'proteínas'], ejemplos: ['El colágeno de la piel y los huesos.', 'La hemoglobina de la sangre, con cuatro cadenas.', 'La queratina del pelo.'], ver: ['desnaturalización'] },
+      { termino: 'desnaturalización', simple: 'Que una proteína pierda su forma.', def: 'Pérdida de la forma plegada de una proteína, por ejemplo por calor o por un ácido.',
+        formas: ['desnaturalización', 'desnaturalizar', 'desnaturalizan', 'desnaturaliza', 'desnaturalizada', 'desnaturalizado', 'desnaturalizarse', 'desnaturalizó', 'desnaturalizarla'],
+        ejemplos: ['La clara de un huevo que se cocina.', 'La leche que se corta con limón.', 'El pescado del ceviche, que se pone blanco con el limón.'], ver: ['hidrólisis'] },
+      { termino: 'liposoluble', simple: 'Que se disuelve en grasa.', def: 'Que se disuelve en grasas y aceites, y casi nada en agua.',
+        formas: ['liposoluble', 'liposolubles'], ejemplos: ['La vitamina A.', 'La vitamina D.', 'La vitamina K.'], ver: ['hidrosoluble'] },
+      { termino: 'hidrosoluble', simple: 'Que se disuelve en agua.', def: 'Que se disuelve en agua, y casi nada en grasas y aceites.',
+        formas: ['hidrosoluble', 'hidrosolubles'], ejemplos: ['La vitamina C.', 'La vitamina B₁.', 'La vitamina B₁₂.'], ver: ['liposoluble'] },
+      { termino: 'alcaloide', simple: 'Sustancia natural básica con N en un anillo.', def: 'Sustancia natural, casi siempre básica, con átomos de nitrógeno, por lo general dentro de un anillo.',
+        formas: ['alcaloide', 'alcaloides'], ejemplos: ['La cafeína del café.', 'La quinina de la quina.', 'La teobromina del cacao.'], ver: ['polifenol'] },
+      { termino: 'polifenol', simple: 'Varios OH sobre anillos aromáticos.', def: 'Sustancia de plantas con varios OH unidos directamente a anillos aromáticos.',
+        formas: ['polifenol', 'polifenoles'], ejemplos: ['Las antocianinas del maíz morado.', 'La catequina del té.', 'La quercetina de la cebolla.'], ver: ['fenol', 'alcaloide'] },
+      { termino: 'carotenoide', simple: 'Cadena larga de dobles alternados.', def: 'Sustancia natural con una cadena larga de dobles enlaces alternados.',
+        formas: ['carotenoide', 'carotenoides'], ejemplos: ['El β-caroteno de la zanahoria.', 'El licopeno del tomate.', 'La bixina del achiote.'], ver: ['polifenol'] },
     ],
     laboratorio: [
       mesaAlimentos,
@@ -963,13 +1132,13 @@
         consigna: 'En cámara lenta, los bloques se unen solos. Arrastra el último para alargar; ciérralo en anillo y cuenta uniones y aguas otra vez.',
         controles: [
           { id: 'b', etiqueta: 'Bloques', opciones: [{ valor: 'glc', texto: 'Glucosas' }, { valor: 'aa', texto: 'Aminoácidos' }] },
-          { id: 'n', etiqueta: 'n', color: 'c-i', min: 1, max: 8, paso: 1, inicio: 4, unidad: '', decimales: 0 },
+          { id: 'n', etiqueta: 'n bloques', color: 'c-i', min: 1, max: 8, paso: 1, inicio: 4, unidad: '', decimales: 0 },
           { id: 'forma', etiqueta: 'Forma', opciones: [{ valor: 'abierta', texto: 'Cadena' }, { valor: 'anillo', texto: 'Anillo' }] },
           TT,
         ],
         dibujo: val => polimero(val).dib,
         // La masa del momento: los bloques menos el agua que ya salió; con la molécula armada, la del polímero.
-        lectura: val => { const c = polimero(val); return [`${f(val.t, 1)} s · ${c.n} ${c.nombre} · ${c.u} de ${pl(c.uniones, 'unión', 'uniones')} · `, MV, ` = ${f(c.masaAhora)} u`]; },
+        lectura: val => { const c = polimero(val); return [`${f(val.t, 1)} s · ${c.n} ${c.n === 1 ? c.nombre.replace(/s$/, '') : c.nombre} · ${c.u} de ${pl(c.uniones, 'unión', 'uniones')} · `, MV, ` = ${f(c.masaAhora)} u`]; },
         // Se agarra el último bloque: en la cadena, más a la derecha es más largo; en el anillo, más lejos del centro
         // es un anillo más grande. Responden las uniones, las aguas y la masa.
         arrastres: [{ id: 'ultimo', etiqueta: 'último bloque: arrástralo para alargar', color: 'c-i',
@@ -980,7 +1149,7 @@
             return { n: cercana([1, 2, 3, 4, 5, 6, 7, 8], manijaPol, pt, val, 'n') };
           } }],
         invitaciones: [
-          { texto: 'Arma el disacárido de glucosa: dos glucosas y una sola agua.',
+          { texto: 'Arma la maltosa: dos glucosas y una sola agua.',
             logrado: val => { const c = polimero(val); return val.b === 'glc' && c.n === 2 && c.uniones === 1; },
             bien: '180 + 180 − 18 = 342 u. ¿Cuántas aguas suelta con tres?' },
           { texto: 'Arma un polímero que suelte exactamente 5 aguas.',
@@ -989,7 +1158,7 @@
           { texto: 'Guarda una cadena y un anillo con los mismos bloques: compara masas.',
             logrado: (val, guardados) => { const c = polimero(val);
               return guardados.some(g => g.b === val.b && g.n === val.n && polimero(g).anillo !== c.anillo); },
-            bien: 'El anillo suelta una agua más: pesa 18 u menos.' },
+            bien: 'El anillo suelta un agua más: pesa 18 u menos.' },
           { texto: 'Busca el polímero más pesado que se puede armar aquí.',
             logrado: val => { const m = polimero(val).masa;
               return ['glc', 'aa'].every(b => ['abierta', 'anillo'].every(forma => polimero({ b, n: 8, forma }).masa <= m + 1e-9)); },
@@ -1006,7 +1175,7 @@
       {
         id: 'grasa-mixta', titulo: 'Tres ácidos distintos', pieza: 'quim-molecula',
         consigna: 'Elige un ácido graso para cada OH del glicerol. Mira la masa y cuántas cadenas llevan un doble cis.',
-        controles: ['a1', 'a2', 'a3'].map((id, i) => ({ id, etiqueta: `Ácido ${i + 1}`, opciones: Object.keys(ACIDOS).map(k => ({ valor: k, texto: ACIDOS[k].nombre })) })),
+        controles: ['a1', 'a2', 'a3'].map((id, i) => ({ id, etiqueta: `Ácido ${i + 1}`, opciones: LAB_ACIDOS.map(k => ({ valor: k, texto: ACIDOS[k].nombre })) })),
         dibujo: dibujoMixta,
         lectura: val => { const g = grasaMixta(val); return [`${g.ins} de 3 con doble cis`, '   ·   ', MV, ` = ${f(g.m)} u`]; },
         // Sin arrastre: cada cadena se elige de una lista de ácidos; no hay una variable continua que agarrar.
@@ -1015,7 +1184,7 @@
             logrado: val => grasaMixta(val).ins === 3,
             bien: 'Tres codos cis: las cadenas no se apilan y queda líquida.' },
           { texto: 'Busca el triglicérido más liviano posible.',
-            logrado: val => grasaMixta(val).m === GLIC + 3 * Math.min(...Object.values(ACIDOS).map(a => a.M)) - 3 * AGUA,
+            logrado: val => grasaMixta(val).m === GLIC + 3 * Math.min(...LAB_ACIDOS.map(k => ACIDOS[k].M)) - 3 * AGUA,
             bien: 'Tres cadenas cortas: menos carbonos, menos masa.' },
           { texto: 'Consigue que solo una de las tres cadenas lleve un doble cis.',
             logrado: val => grasaMixta(val).ins === 1,
@@ -1030,10 +1199,10 @@
         id: 'dobles-y-color', titulo: 'Dobles alternados y color', pieza: 'ejes',
         consigna: 'Desliza el punto por las moléculas medidas. Mira cuándo la luz absorbida entra en la franja visible.',
         controles: [{ id: 'd', etiqueta: 'Molécula', opciones: ABS.map(([k, , nom]) => ({ valor: String(k), texto: nom })) }],
-        dibujo: val => { const [k, l, nom] = ABS.find(a => String(a[0]) === val.d); return ejesAbs([{ x: k, y: l, color: 'd', rotulo: `${nom}: ${l} nm`, guias: true }]); },
-        lectura: val => { const [k, l, nom] = ABS.find(a => String(a[0]) === val.d); return [`${nom}: ${k} ${k > 1 ? 'dobles' : 'doble'} → `, { v: 'c-d', t: 'λ' }, ` = ${l} nm, ${l >= 400 ? 'visible: tiene color' : 'ultravioleta: incoloro'}`]; },
+        dibujo: val => { const [k, l, nom] = ABS.find(a => String(a[0]) === val.d); return ejesAbs([{ x: k, y: l, rotulo: `${nom}: ${l} nm`, guias: true }]); },
+        lectura: val => { const [k, l, nom] = ABS.find(a => String(a[0]) === val.d); return [`${nom}: ${k} ${k > 1 ? 'dobles' : 'doble'} → λ = ${l} nm, ${l >= 400 ? 'visible: tiene color' : 'ultravioleta: incoloro'}`]; },
         // El punto se desliza por las mediciones: cae en la molécula de número de dobles más cercano (no interpola).
-        arrastres: [{ id: 'medida', etiqueta: 'punto de la medición', color: 'c-d',
+        arrastres: [{ id: 'medida', etiqueta: 'punto de la medición',
           donde: puntoAbs,
           mover: (pt, val) => ({ d: cercana(ABS.map(a => String(a[0])), puntoAbs, pt, val, 'd', (q, p) => Math.abs(q.x - p.x)) }) }],
         invitaciones: [
@@ -1055,7 +1224,7 @@
       'alimento-3d': ['unir-azucares', 'grasas-trigliceridos', 'peptidos-plegado'],
       'polimero': ['unir-azucares', 'peptidos-plegado'],
       'grasa-mixta': ['grasas-trigliceridos'],
-      'dobles-y-color': [],
+      'dobles-y-color': ['productos-naturales'],
     },
     ideas: [azucares, lipidos, proteinas, vitaminas, naturales],
   };

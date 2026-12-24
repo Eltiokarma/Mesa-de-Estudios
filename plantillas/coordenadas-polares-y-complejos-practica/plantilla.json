@@ -1,0 +1,21 @@
+{
+  "id": "coordenadas-polares-y-complejos-practica",
+  "titulo": "Coordenadas polares y complejos: práctica",
+  "formato": "predicciones",
+  "unidades": [
+    "trigonometria.coordenadas-polares-y-complejos"
+  ],
+  "temas": [
+    "Coordenadas polares",
+    "Módulo y argumento de un complejo",
+    "Producto y cociente en forma trigonométrica",
+    "Potencias y fórmula de De Moivre",
+    "Forma exponencial"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

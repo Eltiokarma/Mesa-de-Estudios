@@ -75,6 +75,7 @@
 
   // ---------- En vivo: una malla por clase y tono (a lo más 8) y una para todas las aristas ----------
   const SPEC = {
+    inclinacionMin: -85,   // figura suelta, sin mesa: también se mira desde abajo (nucleo/kit/vivo3d.js)
     plano: d => dibujar(d),
     vista: d => vistaDe(d),
     clave: d => JSON.stringify([d.vista || null]),

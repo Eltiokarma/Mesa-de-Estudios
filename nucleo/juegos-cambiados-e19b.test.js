@@ -29,7 +29,7 @@ const SIN_REGLA = {
 // El juego de la idea que salió (Sucesiones y series): la suma 1 + 2 + … + n escrita dos veces.
 const GAUSS = { n: rango(3, 8) };
 // Las reglas de las etapas anteriores (juegos-cambiados.test.js, juegos-cambiados-e18.test.js y juegos-cambiados-e19.test.js).
-const OTRAS = ['aritmetica.estadistica', 'algebra.exponenciales-y-logaritmos', 'aritmetica.analisis-combinatorio', 'geometria.geometria-analitica', 'quimica.ambiente-y-quimica-aplicada',
+const OTRAS = ['aritmetica.estadistica', 'algebra.exponenciales-y-logaritmos', 'aritmetica.analisis-combinatorio', 'geometria.geometria-analitica', 'quimica.ambiente-y-quimica-aplicada', 'quimica.recursos-naturales', 'razonamiento-matematico.traslados-y-puntos-cardinales',
   'algebra.numeros-reales', 'aritmetica.conjuntos', 'razonamiento-matematico.trazos-y-perimetros', 'trigonometria.triangulos-oblicuangulos',
   'fisica.ondas-mecanicas', 'razonamiento-verbal.texto-y-contexto', 'razonamiento-verbal.textos-argumentativos-y-dialecticos', 'trigonometria.areas-y-lineas-notables',
   'fisica.optica-geometrica', 'geometria.prisma-y-piramide', 'fisica.induccion-electromagnetica', 'geometria.solidos-de-revolucion'];

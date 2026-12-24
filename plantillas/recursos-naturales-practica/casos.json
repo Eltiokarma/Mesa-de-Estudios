@@ -1,0 +1,389 @@
+{
+  "nota": "Respuestas resueltas a mano a partir del enunciado, sin el motor. Dos casos por tipo.",
+  "casos": [
+    {
+      "id": "frac-plato-1",
+      "semilla": 3,
+      "entrada": {
+        "idea": "destilar-separa",
+        "tipo": "frac-plato"
+      },
+      "problema": "Un plato de la torre de destilación está a 255 °C. ¿Qué se recoge en él?",
+      "esperado": {
+        "respuesta": "Queroseno y diésel"
+      }
+    },
+    {
+      "id": "frac-plato-2",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "destilar-separa",
+        "tipo": "frac-plato"
+      },
+      "problema": "Un plato de la torre de destilación está a 160 °C. ¿Qué se recoge en él?",
+      "esperado": {
+        "respuesta": "Gasolina y queroseno"
+      }
+    },
+    {
+      "id": "frac-proceso-1",
+      "semilla": 3,
+      "entrada": {
+        "idea": "destilar-separa",
+        "tipo": "frac-proceso"
+      },
+      "problema": "Una refinería hace varias operaciones con el crudo y sus fracciones. ¿Cuál de estas operaciones transforma moléculas?",
+      "esperado": {
+        "respuesta": "Partir C₁₂H₂₆ en C₇H₁₆ y C₅H₁₀"
+      }
+    },
+    {
+      "id": "frac-proceso-2",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "destilar-separa",
+        "tipo": "frac-proceso"
+      },
+      "problema": "Una refinería hace varias operaciones con el crudo y sus fracciones. ¿Cuál de estas operaciones solo separa?",
+      "esperado": {
+        "respuesta": "Destilar otra vez el residuo, con menos presión"
+      }
+    },
+    {
+      "id": "craq-falta-1",
+      "semilla": 3,
+      "entrada": {
+        "idea": "destilar-separa",
+        "tipo": "craq-falta"
+      },
+      "problema": "En el craqueo, una molécula de C₁₅H₃₂ se rompe en una de C₉H₂₀ y otra más. ¿Cuál es la fórmula de la otra molécula?",
+      "esperado": {
+        "respuesta": "C₆H₁₂"
+      }
+    },
+    {
+      "id": "craq-falta-2",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "destilar-separa",
+        "tipo": "craq-falta"
+      },
+      "problema": "En el craqueo, una molécula de C₁₆H₃₄ se rompe en una de C₈H₁₈ y otra más. ¿Cuál es la fórmula de la otra molécula?",
+      "esperado": {
+        "respuesta": "C₈H₁₆"
+      }
+    },
+    {
+      "id": "craq-masa-1",
+      "semilla": 3,
+      "entrada": {
+        "idea": "destilar-separa",
+        "tipo": "craq-masa"
+      },
+      "problema": "Se craquean por completo 113 kg de C₁₆H₃₄: cada molécula da una de C₈H₁₈ y una de C₈H₁₆. ¿Qué masa de C₈H₁₆ se obtiene?",
+      "esperado": {
+        "respuesta": "56 kg"
+      }
+    },
+    {
+      "id": "craq-masa-2",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "destilar-separa",
+        "tipo": "craq-masa"
+      },
+      "problema": "Se craquean por completo 425 kg de C₁₂H₂₆: cada molécula da una de C₆H₁₄ y una de C₆H₁₂. ¿Qué masa de C₆H₁₂ se obtiene?",
+      "esperado": {
+        "respuesta": "210 kg"
+      }
+    },
+    {
+      "id": "oct-patron-1",
+      "semilla": 3,
+      "entrada": {
+        "idea": "octanaje",
+        "tipo": "oct-patron"
+      },
+      "problema": "En un laboratorio preparan 50 mL de la mezcla patrón que detona igual que una gasolina de 92 octanos. ¿Qué volumen de isooctano lleva?",
+      "esperado": {
+        "respuesta": "46 mL"
+      }
+    },
+    {
+      "id": "oct-patron-2",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "octanaje",
+        "tipo": "oct-patron"
+      },
+      "problema": "En un laboratorio preparan 400 mL de la mezcla patrón que detona igual que una gasolina de 85 octanos. ¿Qué volumen de heptano lleva?",
+      "esperado": {
+        "respuesta": "60 mL"
+      }
+    },
+    {
+      "id": "oct-motor-1",
+      "semilla": 3,
+      "entrada": {
+        "idea": "octanaje",
+        "tipo": "oct-motor"
+      },
+      "problema": "El motor de un auto necesita 92 octanos como mínimo para no golpear. En el grifo hay gasolinas de 90, 91, 93, 95 y 97 octanos. ¿Cuál es la de menor octanaje que no golpea en ese motor?",
+      "esperado": {
+        "respuesta": "La de 93"
+      }
+    },
+    {
+      "id": "oct-motor-2",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "octanaje",
+        "tipo": "oct-motor"
+      },
+      "problema": "El motor de un auto necesita 86 octanos como mínimo para no golpear. En el grifo hay gasolinas de 80, 84, 87, 90 y 91 octanos. ¿Cuál es la de menor octanaje que no golpea en ese motor?",
+      "esperado": {
+        "respuesta": "La de 87"
+      }
+    },
+    {
+      "id": "oct-afirma-1",
+      "semilla": 3,
+      "entrada": {
+        "idea": "octanaje",
+        "tipo": "oct-afirma"
+      },
+      "problema": "En un grifo se vende una gasolina de 97 octanos. ¿Qué afirma ese número?",
+      "esperado": {
+        "respuesta": "Detona igual que una mezcla con 97 % de isooctano y 3 % de heptano"
+      }
+    },
+    {
+      "id": "oct-afirma-2",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "octanaje",
+        "tipo": "oct-afirma"
+      },
+      "problema": "En un grifo se venden una gasolina de 91 octanos y otra de 96. ¿Qué se puede afirmar con esos dos números?",
+      "esperado": {
+        "respuesta": "La de 96 se puede comprimir más que la de 91 sin que detone"
+      }
+    },
+    {
+      "id": "oct-mezcla-1",
+      "semilla": 3,
+      "entrada": {
+        "idea": "octanaje",
+        "tipo": "oct-mezcla"
+      },
+      "problema": "En un tanque se mezclan 10 L de gasolina de 84 octanos con 30 L de gasolina de 98. Según el modelo de los datos, ¿qué octanaje tiene la mezcla?",
+      "esperado": {
+        "respuesta": "94,5 octanos"
+      }
+    },
+    {
+      "id": "oct-mezcla-2",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "octanaje",
+        "tipo": "oct-mezcla"
+      },
+      "problema": "En un tanque se mezclan 15 L de gasolina de 90 octanos con 5 L de gasolina de 100. Según el modelo de los datos, ¿qué octanaje tiene la mezcla?",
+      "esperado": {
+        "respuesta": "92,5 octanos"
+      }
+    },
+    {
+      "id": "comb-o2-1",
+      "semilla": 3,
+      "entrada": {
+        "idea": "combustion",
+        "tipo": "comb-o2"
+      },
+      "problema": "Se quema por completo 1 mol de heptano, C₇H₁₆. ¿Cuántos mol de O₂ hacen falta?",
+      "esperado": {
+        "respuesta": "11 mol"
+      }
+    },
+    {
+      "id": "comb-o2-2",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "combustion",
+        "tipo": "comb-o2"
+      },
+      "problema": "Se queman por completo 4 mol de propano, C₃H₈. ¿Cuántos mol de O₂ hacen falta?",
+      "esperado": {
+        "respuesta": "20 mol"
+      }
+    },
+    {
+      "id": "comb-masa-1",
+      "semilla": 3,
+      "entrada": {
+        "idea": "combustion",
+        "tipo": "comb-masa"
+      },
+      "problema": "Un horno quema por completo 22 kg de propano, C₃H₈. ¿Qué masa de CO₂ sale?",
+      "esperado": {
+        "respuesta": "66 kg"
+      }
+    },
+    {
+      "id": "comb-masa-2",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "combustion",
+        "tipo": "comb-masa"
+      },
+      "problema": "Un horno quema por completo 120 kg de etano, C₂H₆. ¿Qué masa de CO₂ sale?",
+      "esperado": {
+        "respuesta": "352 kg"
+      }
+    },
+    {
+      "id": "comb-co-1",
+      "semilla": 3,
+      "entrada": {
+        "idea": "combustion",
+        "tipo": "comb-co"
+      },
+      "problema": "En una llama con poco oxígeno se queman 8 moléculas de CH₄ con solo 13 de O₂. No sobra O₂ ni queda carbono suelto. ¿Cuántas moléculas de CO salen?",
+      "esperado": {
+        "respuesta": "6 CO"
+      }
+    },
+    {
+      "id": "comb-co-2",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "combustion",
+        "tipo": "comb-co"
+      },
+      "problema": "En una llama con poco oxígeno se queman 6 moléculas de CH₄ con solo 11 de O₂. No sobra O₂ ni queda carbono suelto. ¿Cuántas moléculas de CO salen?",
+      "esperado": {
+        "respuesta": "2 CO"
+      }
+    },
+    {
+      "id": "comb-parte-1",
+      "semilla": 3,
+      "entrada": {
+        "idea": "combustion",
+        "tipo": "comb-parte"
+      },
+      "problema": "En un quemador mal regulado entran 120 mol de CH₄. El 10 % se quema hasta CO y el resto, hasta CO₂. ¿Cuántos mol de O₂ se gastan?",
+      "esperado": {
+        "respuesta": "234 mol"
+      }
+    },
+    {
+      "id": "comb-parte-2",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "combustion",
+        "tipo": "comb-parte"
+      },
+      "problema": "En un quemador mal regulado entran 80 mol de CH₄. El 30 % se quema hasta CO y el resto, hasta CO₂. ¿Cuántos mol de O₂ se gastan?",
+      "esperado": {
+        "respuesta": "148 mol"
+      }
+    },
+    {
+      "id": "mena-metal-1",
+      "semilla": 3,
+      "entrada": {
+        "idea": "mena-ley-metal",
+        "tipo": "mena-metal"
+      },
+      "problema": "Una planta trata 2500 kg de mena de zinc con ley de 2 % y recupera el 80 % del metal. ¿Cuánto zinc obtiene?",
+      "esperado": {
+        "respuesta": "40 kg"
+      }
+    },
+    {
+      "id": "mena-metal-2",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "mena-ley-metal",
+        "tipo": "mena-metal"
+      },
+      "problema": "Una planta trata 2000 kg de mena de cobre con ley de 3 % y recupera el 90 % del metal. ¿Cuánto cobre obtiene?",
+      "esperado": {
+        "respuesta": "54 kg"
+      }
+    },
+    {
+      "id": "mena-etapa-1",
+      "semilla": 3,
+      "entrada": {
+        "idea": "mena-ley-metal",
+        "tipo": "mena-etapa"
+      },
+      "problema": "Una plancha de cobre impuro se disuelve y el cobre se deposita limpio en otra plancha. ¿Qué etapa de la metalurgia es?",
+      "esperado": {
+        "respuesta": "Refinar"
+      }
+    },
+    {
+      "id": "mena-etapa-2",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "mena-ley-metal",
+        "tipo": "mena-etapa"
+      },
+      "problema": "El CO reacciona con el PbO y deja plomo y CO₂. ¿Qué etapa de la metalurgia es?",
+      "esperado": {
+        "respuesta": "Reducir"
+      }
+    },
+    {
+      "id": "mena-ley-1",
+      "semilla": 3,
+      "entrada": {
+        "idea": "mena-ley-metal",
+        "tipo": "mena-ley"
+      },
+      "problema": "De 2500 kg de mena, una planta obtiene 40 kg de zinc. Su recuperación es de 80 %. ¿Qué ley tenía la mena?",
+      "esperado": {
+        "respuesta": "2 %"
+      }
+    },
+    {
+      "id": "mena-ley-2",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "mena-ley-metal",
+        "tipo": "mena-ley"
+      },
+      "problema": "De 2000 kg de mena, una planta obtiene 54 kg de cobre. Su recuperación es de 90 %. ¿Qué ley tenía la mena?",
+      "esperado": {
+        "respuesta": "3 %"
+      }
+    },
+    {
+      "id": "mena-horno-1",
+      "semilla": 3,
+      "entrada": {
+        "idea": "mena-ley-metal",
+        "tipo": "mena-horno"
+      },
+      "problema": "A un alto horno entran 800 kg de una mena de hierro con 50 % de Fe₂O₃. Todo el óxido se reduce. ¿Cuánto hierro sale?",
+      "esperado": {
+        "respuesta": "280 kg"
+      }
+    },
+    {
+      "id": "mena-horno-2",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "mena-ley-metal",
+        "tipo": "mena-horno"
+      },
+      "problema": "A un alto horno entran 320 kg de una mena de hierro con 80 % de Fe₂O₃. Todo el óxido se reduce. ¿Cuánto hierro sale?",
+      "esperado": {
+        "respuesta": "179,2 kg"
+      }
+    }
+  ]
+}

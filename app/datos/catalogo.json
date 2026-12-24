@@ -2042,7 +2042,7 @@
         "fuerzas-intermoleculares": "k T"
        }
       },
-      "terminos": 44
+      "terminos": 45
      },
      "apertura": "/contenido/aperturas/quimica/geometria-molecular.js"
     },
@@ -2112,7 +2112,7 @@
         "sales-acidas-basicas-hidratadas": "k"
        }
       },
-      "terminos": 42
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/quimica/nomenclatura-inorganica.js"
     },
@@ -2184,7 +2184,7 @@
         "leyes-ponderales": "g"
        }
       },
-      "terminos": 53
+      "terminos": 54
      },
      "apertura": "/contenido/aperturas/quimica/mol-y-composicion.js"
     },
@@ -2253,7 +2253,7 @@
         "ion-electron": "w h e"
        }
       },
-      "terminos": 54
+      "terminos": 56
      },
      "apertura": "/contenido/aperturas/quimica/reacciones-y-balance.js"
     },
@@ -2610,7 +2610,7 @@
         "vida-media": "t"
        }
       },
-      "terminos": 51
+      "terminos": 52
      }
     },
     {
@@ -2749,7 +2749,7 @@
         "titulacion": "v"
        }
       },
-      "terminos": 59
+      "terminos": 60
      }
     },
     {
@@ -2819,7 +2819,7 @@
         "pourbaix": "ph e"
        }
       },
-      "terminos": 55
+      "terminos": 56
      }
     },
     {
@@ -2891,7 +2891,7 @@
         "reacciones-organicas": "k r"
        }
       },
-      "terminos": 59
+      "terminos": 60
      }
     },
     {
@@ -2961,7 +2961,7 @@
         "nombrar-monofuncional": "p d"
        }
       },
-      "terminos": 46
+      "terminos": 47
      }
     },
     {
@@ -2996,6 +2996,7 @@
       "quimica.funciones-organicas"
      ],
      "plantillas": [
+      "biomoleculas-practica",
       "biomoleculas",
       "quimica-conceptos",
       "estequiometria-admision",
@@ -3005,6 +3006,7 @@
      "teoria": {
       "archivo": "/contenido/teoria/quimica/biomoleculas-y-productos-naturales.js",
       "requiere": [
+       "/plantillas/biomoleculas-practica/motor.js",
        "/nucleo/kit/piezas/quim-molecula.js",
        "/nucleo/kit/piezas/quim-cadena.js",
        "/nucleo/kit/piezas/quim-particulas.js",
@@ -3014,14 +3016,14 @@
       ],
       "ideas": 5,
       "titulos": {
-       "unir-azucares": "Cada unión de azúcares suelta agua",
+       "unir-azucares": "Azúcares que se unen en cadena",
        "grasas-trigliceridos": "Una grasa: glicerol y tres ácidos",
-       "peptidos-plegado": "Desplegar no es cortar",
-       "vitaminas-solubilidad": "Vitaminas: en grasa o en agua",
+       "peptidos-plegado": "Proteínas: la cadena y su forma",
+       "vitaminas-solubilidad": "Vitaminas: solubilidad y energía",
        "productos-naturales": "Familias por estructura, no por origen"
       },
       "lab": {
-       "mesas": "alimento-3d polimero grasa-mixta dobles-y-color juego-vitaminas-solubilidad juego-productos-naturales",
+       "mesas": "alimento-3d polimero grasa-mixta dobles-y-color juego-vitaminas-solubilidad",
        "juegos": {
         "unir-azucares": "n t",
         "grasas-trigliceridos": "k t",
@@ -3030,7 +3032,7 @@
         "productos-naturales": "k g"
        }
       },
-      "terminos": 41
+      "terminos": 46
      }
     },
     {
@@ -3060,9 +3062,11 @@
      "grado": 4,
      "requiere": [
       "quimica.hidrocarburos",
-      "quimica.reacciones-y-balance"
+      "quimica.reacciones-y-balance",
+      "quimica.estequiometria"
      ],
      "plantillas": [
+      "recursos-naturales-practica",
       "quimica-ambiente",
       "quimica-conceptos",
       "estequiometria-admision"
@@ -3070,30 +3074,32 @@
      "teoria": {
       "archivo": "/contenido/teoria/quimica/recursos-naturales.js",
       "requiere": [
+       "/nucleo/elementos.js",
        "/nucleo/kit/piezas/recta.js",
-       "/nucleo/kit/piezas/quim-cadena.js",
        "/nucleo/kit/piezas/quim-particulas.js",
        "/nucleo/kit/piezas/quim-composicion.js",
+       "/nucleo/kit/piezas/quim-recursos.js",
        "/nucleo/recursos3d.js",
-       "/nucleo/kit/piezas/quim-recursos-3d.js"
+       "/nucleo/kit/piezas/quim-recursos-3d.js",
+       "/plantillas/recursos-naturales-practica/motor.js"
       ],
       "ideas": 4,
       "titulos": {
-       "destilar-separa": "Destilar separa, craquear transforma",
-       "octanaje": "El octanaje es una comparación",
-       "combustion": "Con poco oxígeno sale CO",
-       "mena-ley-metal": "La ley no es la pureza"
+       "destilar-separa": "La torre de la refinería",
+       "octanaje": "El número de la gasolina",
+       "combustion": "La combustión y su oxígeno",
+       "mena-ley-metal": "De la roca al metal"
       },
       "lab": {
        "mesas": "plantas-3d dos-platos mena-barras oxigeno-libre juego-octanaje",
        "juegos": {
         "destilar-separa": "t",
-        "octanaje": "o",
+        "octanaje": "m o",
         "combustion": "k o t",
         "mena-ley-metal": "met ley rec"
        }
       },
-      "terminos": 45
+      "terminos": 62
      }
     },
     {
@@ -4620,7 +4626,7 @@
         "cuantificadores": "k f"
        }
       },
-      "terminos": 47
+      "terminos": 48
      }
     },
     {
@@ -4683,7 +4689,7 @@
         "cartesiano": "p b"
        }
       },
-      "terminos": 40
+      "terminos": 41
      }
     },
     {
@@ -4810,7 +4816,7 @@
         "inverso-compuesto": "a b c"
        }
       },
-      "terminos": 46
+      "terminos": 47
      },
      "apertura": "/contenido/aperturas/aritmetica/magnitudes-proporcionales.js"
     },
@@ -5068,7 +5074,7 @@
         "dispersion": "a b"
        }
       },
-      "terminos": 45
+      "terminos": 46
      }
     },
     {
@@ -5135,7 +5141,7 @@
         "restricciones": "lug ab cd"
        }
       },
-      "terminos": 29
+      "terminos": 30
      }
     },
     {
@@ -5170,12 +5176,14 @@
       "aritmetica.conjuntos"
      ],
      "plantillas": [
+      "probabilidades",
       "probabilidad-dados",
       "probabilidad-conteo"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/probabilidades.js",
       "requiere": [
+       "/nucleo/kit/piezas/arit-azar.js",
        "/nucleo/kit/piezas/arit-tabla.js",
        "/nucleo/kit/piezas/arit-tiras.js",
        "/plantillas/probabilidad-dados/motor.js",
@@ -5183,11 +5191,12 @@
        "/nucleo/azar3d.js",
        "/nucleo/kit/piezas/ari-mesa-azar-3d.js"
       ],
-      "ideas": 5,
+      "ideas": 6,
       "titulos": {
-       "espacio": "Contar en el espacio muestral",
-       "union": "Lo común se cuenta una vez",
-       "condicional": "Saber algo cambia el denominador",
+       "espacio": "Casos igual de probables",
+       "union": "O, y, no",
+       "condicional": "Saber algo achica el total",
+       "reposicion": "Uno tras otro",
        "bayes": "De dónde viene un fallado",
        "esperanza": "El promedio a la larga"
       },
@@ -5195,13 +5204,14 @@
        "mesas": "mesa-de-juego tres-dados dados-condicion fabrica-libre ruleta juego-union",
        "juegos": {
         "espacio": "s",
-        "union": "b",
-        "condicional": "b",
+        "union": "pedido x",
+        "condicional": "dicen x",
+        "reposicion": "modo n b",
         "bayes": "pa da db",
         "esperanza": "g"
        }
       },
-      "terminos": 33
+      "terminos": 46
      }
     },
     {
@@ -5338,7 +5348,7 @@
         "cifras-producto": "m n"
        }
       },
-      "terminos": 45
+      "terminos": 46
      },
      "apertura": "/contenido/aperturas/aritmetica/cuatro-operaciones.js"
     },
@@ -5407,7 +5417,7 @@
         "diofanticas": "a b"
        }
       },
-      "terminos": 50
+      "terminos": 51
      },
      "apertura": "/contenido/aperturas/aritmetica/divisibilidad.js"
     },
@@ -5478,7 +5488,7 @@
         "fermat-wilson": "a p"
        }
       },
-      "terminos": 53
+      "terminos": 55
      },
      "apertura": "/contenido/aperturas/aritmetica/numeros-primos-y-divisores.js"
     },
@@ -5807,7 +5817,7 @@
         "suficiencia": "k"
        }
       },
-      "terminos": 34
+      "terminos": 36
      }
     }
    ]
@@ -7143,7 +7153,7 @@
         "formula-general": "s"
        }
       },
-      "terminos": 41
+      "terminos": 42
      },
      "apertura": "/contenido/aperturas/trigonometria/angulo-trigonometrico.js"
     },
@@ -7203,7 +7213,7 @@
         "faja-y-eje": "n1 r2"
        }
       },
-      "terminos": 46
+      "terminos": 48
      },
      "apertura": "/contenido/aperturas/trigonometria/longitud-de-arco-y-sector.js"
     },
@@ -7263,7 +7273,7 @@
         "complementarias": "g"
        }
       },
-      "terminos": 51
+      "terminos": 52
      },
      "apertura": "/contenido/aperturas/trigonometria/razones-trigonometricas-agudas.js",
      "camino": "/contenido/camino/trigonometria/razones-trigonometricas-agudas.js"
@@ -7324,7 +7334,7 @@
         "angulo-observacion": "d"
        }
       },
-      "terminos": 49
+      "terminos": 50
      },
      "apertura": "/contenido/aperturas/trigonometria/triangulos-rectangulos.js",
      "camino": "/contenido/camino/trigonometria/triangulos-rectangulos.js"
@@ -7385,7 +7395,7 @@
         "paralelas-perpendiculares": "m"
        }
       },
-      "terminos": 54
+      "terminos": 55
      }
     },
     {
@@ -7508,7 +7518,7 @@
         "cofuncion": "p"
        }
       },
-      "terminos": 62
+      "terminos": 63
      },
      "apertura": "/contenido/aperturas/trigonometria/reduccion-al-primer-cuadrante.js",
      "camino": "/contenido/camino/trigonometria/reduccion-al-primer-cuadrante.js"
@@ -7577,7 +7587,7 @@
         "areas-ct": "g"
        }
       },
-      "terminos": 78
+      "terminos": 79
      },
      "camino": "/contenido/camino/trigonometria/circunferencia-trigonometrica.js"
     },
@@ -7768,7 +7778,7 @@
         "angulo-triple": "x"
        }
       },
-      "terminos": 54
+      "terminos": 55
      },
      "camino": "/contenido/camino/trigonometria/arcos-multiples.js"
     },
@@ -7899,7 +7909,7 @@
         "rango-tramo": "b"
        }
       },
-      "terminos": 67
+      "terminos": 68
      },
      "camino": "/contenido/camino/trigonometria/funciones-trigonometricas.js"
     },
@@ -7963,7 +7973,7 @@
         "componer": "g"
        }
       },
-      "terminos": 72
+      "terminos": 73
      },
      "camino": "/contenido/camino/trigonometria/funciones-trigonometricas-inversas.js"
     },
@@ -8091,7 +8101,7 @@
         "rumbos": "t q"
        }
       },
-      "terminos": 60
+      "terminos": 61
      },
      "camino": "/contenido/camino/trigonometria/triangulos-oblicuangulos.js"
     },
@@ -8182,36 +8192,40 @@
       "trigonometria.recta-en-el-plano"
      ],
      "plantillas": [
-      "conicas"
+      "conicas",
+      "conicas-practica"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/trigonometria/conicas.js",
       "requiere": [
        "/nucleo/kit/piezas/trig-plano.js",
+       "/nucleo/kit/piezas/trig-conica.js",
        "/plantillas/conicas/motor.js",
        "/nucleo/kit/piezas/trig-cono-3d.js",
        "/nucleo/dandelin3d.js",
        "/nucleo/kit/piezas/trig-dandelin-3d.js"
       ],
-      "ideas": 5,
+      "ideas": 6,
       "titulos": {
-       "lugar-parabola": "Un lugar: PF = PD",
-       "elipse": "La cuerda del jardinero",
+       "lugar-geometrico": "La cuerda dibuja una circunferencia",
+       "lugar-parabola": "El foco y la directriz",
+       "elipse": "Dos clavos y una cuerda",
        "hiperbola": "La diferencia que no cambia",
-       "recta-tangente": "Tocar una sola vez",
-       "rotacion-ecuacion-general": "Girar los ejes, no la curva"
+       "recta-tangente": "Tocar sin cruzar",
+       "rotacion-ecuacion-general": "Girar los ejes"
       },
       "lab": {
-       "mesas": "esferas-dandelin cono-corte foco-y-directriz cuerda-libre recta-y-parabola juego-rotacion-ecuacion-general",
+       "mesas": "esferas-dandelin cono-corte foco-y-directriz cuerda-libre recta-y-parabola juego-lugar-geometrico juego-rotacion-ecuacion-general",
        "juegos": {
+        "lugar-geometrico": "x y",
         "lugar-parabola": "x y",
         "elipse": "c t",
         "hiperbola": "a u",
-        "recta-tangente": "k",
+        "recta-tangente": "n",
         "rotacion-ecuacion-general": "t"
        }
       },
-      "terminos": 48
+      "terminos": 68
      }
     },
     {
@@ -8237,6 +8251,7 @@
       "algebra.numeros-complejos"
      ],
      "plantillas": [
+      "coordenadas-polares-y-complejos-practica",
       "coordenadas-polares",
       "trig-polares"
      ],
@@ -8244,15 +8259,16 @@
       "archivo": "/contenido/teoria/trigonometria/coordenadas-polares-y-complejos.js",
       "requiere": [
        "/nucleo/kit/piezas/trig-plano.js",
+       "/nucleo/kit/piezas/trig-polares.js",
        "/nucleo/polares3d.js",
        "/nucleo/kit/piezas/trig-polares-3d.js"
       ],
       "ideas": 5,
       "titulos": {
-       "polar-punto": "Un punto, muchos nombres",
-       "argumento": "El cuadrante decide el argumento",
-       "multiplicar": "Multiplicar es girar y estirar",
-       "de-moivre": "De Moivre: potencias que giran",
+       "polar-punto": "Ubicar con distancia y giro",
+       "argumento": "El argumento de un complejo",
+       "multiplicar": "Multiplicar en forma trigonométrica",
+       "de-moivre": "Potencias de un complejo",
        "exponencial": "La forma exponencial"
       },
       "lab": {
@@ -8265,7 +8281,7 @@
         "exponencial": "m g"
        }
       },
-      "terminos": 38
+      "terminos": 54
      }
     }
    ]
@@ -8370,7 +8386,7 @@
         "parentesco": "c"
        }
       },
-      "terminos": 37
+      "terminos": 38
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/razonamiento-deductivo.js"
     },
@@ -8431,7 +8447,7 @@
         "arcos-que-suman": "n"
        }
       },
-      "terminos": 44
+      "terminos": 45
      }
     },
     {
@@ -8489,7 +8505,7 @@
         "mesa-cuadrada": "s"
        }
       },
-      "terminos": 56
+      "terminos": 59
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/ordenamiento-de-informacion.js"
     },
@@ -8565,6 +8581,7 @@
      "grado": 3,
      "requiere": [],
      "plantillas": [
+      "traslados-y-puntos-cardinales-practica",
       "traslados-sucesos",
       "rm-trasvases",
       "rm-movimientos",
@@ -8573,8 +8590,7 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/traslados-y-puntos-cardinales.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-plano.js",
-       "/nucleo/kit/piezas/rm-fichas.js",
+       "/nucleo/kit/piezas/rm-traslados.js",
        "/nucleo/rutas3d.js",
        "/nucleo/kit/piezas/rm-rutas-3d.js"
       ],
@@ -8582,17 +8598,17 @@
       "titulos": {
        "camino-y-flecha": "Lo caminado y dónde terminas",
        "torre-que-se-muda": "La torre que se muda",
-       "pasar-un-numero": "Pasar un número, mover el doble"
+       "pasar-un-numero": "Un número cambia de grupo"
       },
       "lab": {
        "mesas": "ruta-en-la-maqueta paseo-de-cuatro-tramos mudanza-paso-a-paso pasar-dos-numeros",
        "juegos": {
         "camino-y-flecha": "e n",
-        "torre-que-se-muda": "n",
+        "torre-que-se-muda": "n fase",
         "pasar-un-numero": "p"
        }
       },
-      "terminos": 29
+      "terminos": 37
      }
     },
     {
@@ -8645,7 +8661,7 @@
         "piramide-de-sumas": "a b c"
        }
       },
-      "terminos": 38
+      "terminos": 40
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/arreglos-numericos.js"
     },
@@ -8701,7 +8717,7 @@
         "lo-que-se-repite": "k"
        }
       },
-      "terminos": 51
+      "terminos": 50
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/razonamiento-inductivo.js"
     },
@@ -8761,7 +8777,7 @@
         "cerillas": "m"
        }
       },
-      "terminos": 47
+      "terminos": 49
      }
     },
     {
@@ -8819,7 +8835,7 @@
         "bisiestos": "n"
        }
       },
-      "terminos": 39
+      "terminos": 40
      }
     },
     {
@@ -8923,7 +8939,7 @@
         "ciclos-y-residuo": "T"
        }
       },
-      "terminos": 26
+      "terminos": 27
      }
     },
     {
@@ -9028,7 +9044,7 @@
         "reflejo": "x"
        }
       },
-      "terminos": 54
+      "terminos": 56
      }
     },
     {
@@ -9088,7 +9104,7 @@
         "minimo-de-pesadas": "g"
        }
       },
-      "terminos": 51
+      "terminos": 52
      }
     },
     {
@@ -9143,7 +9159,7 @@
         "cuadratica": "p"
        }
       },
-      "terminos": 41
+      "terminos": 42
      }
     },
     {
@@ -9172,6 +9188,7 @@
       "razonamiento-matematico.trazos-y-perimetros"
      ],
      "plantillas": [
+      "rm-movimientos-ideas",
       "arreglos-giros",
       "ampliadora",
       "cuadricula-piezas",
@@ -9182,27 +9199,32 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/transformaciones-de-figuras.js",
       "requiere": [
+       "/nucleo/kit/piezas/rm-movimientos.js",
        "/nucleo/kit/piezas/rm-plano.js",
        "/nucleo/transformaciones3d.js",
        "/nucleo/kit/piezas/rm-fichas-3d.js"
       ],
-      "ideas": 4,
+      "ideas": 6,
       "titulos": {
-       "mover-sin-deformar": "Mover sin deformar",
-       "semejanza": "Lados por k, área por k²",
-       "rodamiento": "Lo que recorre el centro",
-       "area-barrida": "El área que barre un giro"
+       "mover-sin-deformar": "Trasladar sin girar",
+       "girar-alrededor": "Girar alrededor de un punto",
+       "reflejar-en-eje": "Reflejar en un espejo",
+       "semejanza": "Ampliar: lados por k",
+       "rodamiento": "El camino del centro",
+       "area-barrida": "Lo que barre un giro"
       },
       "lab": {
        "mesas": "fichas-sobre-la-mesa dos-movimientos moneda-y-disco punto-fijo-movil juego-semejanza",
        "juegos": {
-        "mover-sin-deformar": "m",
+        "mover-sin-deformar": "u v",
+        "girar-alrededor": "cuartos sentido",
+        "reflejar-en-eje": "c",
         "semejanza": "k",
-        "rodamiento": "n",
-        "area-barrida": "a"
+        "rodamiento": "camino r",
+        "area-barrida": "t"
        }
       },
-      "terminos": 42
+      "terminos": 62
      }
     },
     {
@@ -9313,7 +9335,7 @@
         "suficiencia": "x y"
        }
       },
-      "terminos": 54
+      "terminos": 55
      }
     },
     {
@@ -9366,7 +9388,7 @@
         "tabla-de-operacion": "a b"
        }
       },
-      "terminos": 31
+      "terminos": 32
      }
     }
    ]
@@ -10504,7 +10526,8 @@
     "geometria.areas-poligonales",
     "geometria.longitud-y-areas-circulares",
     "geometria.prisma-y-piramide",
-    "geometria.solidos-de-revolucion"
+    "geometria.solidos-de-revolucion",
+    "razonamiento-matematico.transformaciones-de-figuras"
    ]
   },
   "analisis-combinatorio": {
@@ -10648,7 +10671,8 @@
     "/plantillas/arreglos-giros/papel.json"
    ],
    "rehacer": [
-    "razonamiento-matematico.arreglos-numericos"
+    "razonamiento-matematico.arreglos-numericos",
+    "razonamiento-matematico.transformaciones-de-figuras"
    ]
   },
   "atomo-y-tabla": {
@@ -10752,6 +10776,32 @@
     "/plantillas/biomoleculas/index.html",
     "/plantillas/biomoleculas/motor.js",
     "/plantillas/biomoleculas/papel.json"
+   ],
+   "rehacer": [
+    "quimica.biomoleculas-y-productos-naturales"
+   ]
+  },
+  "biomoleculas-practica": {
+   "id": "biomoleculas-practica",
+   "titulo": "Biomoléculas y productos naturales",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "quimica.biomoleculas-y-productos-naturales"
+   ],
+   "url": "#/practica/biomoleculas-practica",
+   "ideas": [
+    "unir-azucares",
+    "grasas-trigliceridos",
+    "peptidos-plegado",
+    "vitaminas-solubilidad",
+    "productos-naturales"
+   ],
+   "papel": "/plantillas/biomoleculas-practica/papel.json",
+   "archivos": [
+    "/plantillas/biomoleculas-practica/generador.js",
+    "/plantillas/biomoleculas-practica/papel.json"
    ]
   },
   "calor-escalas": {
@@ -11432,7 +11482,32 @@
     "/plantillas/conicas/papel.json"
    ],
    "rehacer": [
-    "geometria.geometria-analitica"
+    "geometria.geometria-analitica",
+    "trigonometria.conicas"
+   ]
+  },
+  "conicas-practica": {
+   "id": "conicas-practica",
+   "titulo": "Cónicas: práctica",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "trigonometria.conicas"
+   ],
+   "url": "#/practica/conicas-practica",
+   "ideas": [
+    "lugar-geometrico",
+    "lugar-parabola",
+    "elipse",
+    "hiperbola",
+    "recta-tangente",
+    "rotacion-ecuacion-general"
+   ],
+   "papel": "/plantillas/conicas-practica/papel.json",
+   "archivos": [
+    "/plantillas/conicas-practica/generador.js",
+    "/plantillas/conicas-practica/papel.json"
    ]
   },
   "conjuntos": {
@@ -11529,6 +11604,32 @@
     "/plantillas/coordenadas-polares/index.html",
     "/plantillas/coordenadas-polares/motor.js",
     "/plantillas/coordenadas-polares/papel.json"
+   ],
+   "rehacer": [
+    "trigonometria.coordenadas-polares-y-complejos"
+   ]
+  },
+  "coordenadas-polares-y-complejos-practica": {
+   "id": "coordenadas-polares-y-complejos-practica",
+   "titulo": "Coordenadas polares y complejos: práctica",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "trigonometria.coordenadas-polares-y-complejos"
+   ],
+   "url": "#/practica/coordenadas-polares-y-complejos-practica",
+   "ideas": [
+    "polar-punto",
+    "argumento",
+    "multiplicar",
+    "de-moivre",
+    "exponencial"
+   ],
+   "papel": "/plantillas/coordenadas-polares-y-complejos-practica/papel.json",
+   "archivos": [
+    "/plantillas/coordenadas-polares-y-complejos-practica/generador.js",
+    "/plantillas/coordenadas-polares-y-complejos-practica/papel.json"
    ]
   },
   "cortes-pesadas": {
@@ -11587,7 +11688,8 @@
     "/plantillas/cuadricula-piezas/papel.json"
    ],
    "rehacer": [
-    "razonamiento-matematico.trazos-y-perimetros"
+    "razonamiento-matematico.trazos-y-perimetros",
+    "razonamiento-matematico.transformaciones-de-figuras"
    ]
   },
   "cuatro-operaciones": {
@@ -12180,7 +12282,8 @@
     "/plantillas/estequiometria-admision/papel.json"
    ],
    "rehacer": [
-    "quimica.estequiometria"
+    "quimica.estequiometria",
+    "quimica.biomoleculas-y-productos-naturales"
    ]
   },
   "estequiometria-limitante": {
@@ -14499,7 +14602,8 @@
     "/plantillas/molecula-grande/papel.json"
    ],
    "rehacer": [
-    "quimica.funciones-organicas"
+    "quimica.funciones-organicas",
+    "quimica.biomoleculas-y-productos-naturales"
    ]
   },
   "movimiento-circular": {
@@ -14573,7 +14677,8 @@
     "/plantillas/nombre-polifuncional/papel.json"
    ],
    "rehacer": [
-    "quimica.funciones-organicas"
+    "quimica.funciones-organicas",
+    "quimica.biomoleculas-y-productos-naturales"
    ]
   },
   "nomenclatura-inorganica": {
@@ -14900,7 +15005,8 @@
     "/plantillas/papel-doblado/papel.json"
    ],
    "rehacer": [
-    "razonamiento-matematico.trazos-y-perimetros"
+    "razonamiento-matematico.trazos-y-perimetros",
+    "razonamiento-matematico.transformaciones-de-figuras"
    ]
   },
   "particulas-nucleo": {
@@ -15177,7 +15283,8 @@
     "/plantillas/probabilidad-conteo/papel.json"
    ],
    "rehacer": [
-    "aritmetica.analisis-combinatorio"
+    "aritmetica.analisis-combinatorio",
+    "aritmetica.probabilidades"
    ]
   },
   "probabilidad-dados": {
@@ -15200,7 +15307,32 @@
    ],
    "rehacer": [
     "razonamiento-matematico.juegos-recreativos",
-    "aritmetica.analisis-combinatorio"
+    "aritmetica.analisis-combinatorio",
+    "aritmetica.probabilidades"
+   ]
+  },
+  "probabilidades": {
+   "id": "probabilidades",
+   "titulo": "Probabilidades: casos, o y no, condición, uno tras otro, origen y promedio",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "aritmetica.probabilidades"
+   ],
+   "url": "#/practica/probabilidades",
+   "ideas": [
+    "espacio",
+    "union",
+    "condicional",
+    "reposicion",
+    "bayes",
+    "esperanza"
+   ],
+   "papel": "/plantillas/probabilidades/papel.json",
+   "archivos": [
+    "/plantillas/probabilidades/generador.js",
+    "/plantillas/probabilidades/papel.json"
    ]
   },
   "productos-notables": {
@@ -15309,6 +15441,7 @@
     "/plantillas/quimica-ambiente/papel.json"
    ],
    "rehacer": [
+    "quimica.recursos-naturales",
     "quimica.ambiente-y-quimica-aplicada"
    ]
   },
@@ -15340,6 +15473,9 @@
    "archivos": [
     "/plantillas/quimica-conceptos/generador.js",
     "/plantillas/quimica-conceptos/papel.json"
+   ],
+   "rehacer": [
+    "quimica.biomoleculas-y-productos-naturales"
    ]
   },
   "racionales": {
@@ -15539,6 +15675,28 @@
    "archivos": [
     "/plantillas/recta-en-el-plano-practica/generador.js",
     "/plantillas/recta-en-el-plano-practica/papel.json"
+   ]
+  },
+  "recursos-naturales-practica": {
+   "id": "recursos-naturales-practica",
+   "titulo": "Petróleo y recursos naturales",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "quimica.recursos-naturales"
+   ],
+   "url": "#/practica/recursos-naturales-practica",
+   "ideas": [
+    "destilar-separa",
+    "octanaje",
+    "combustion",
+    "mena-ley-metal"
+   ],
+   "papel": "/plantillas/recursos-naturales-practica/papel.json",
+   "archivos": [
+    "/plantillas/recursos-naturales-practica/generador.js",
+    "/plantillas/recursos-naturales-practica/papel.json"
    ]
   },
   "refraccion-snell": {
@@ -15993,7 +16151,8 @@
     "/plantillas/rm-fichas/papel.json"
    ],
    "rehacer": [
-    "razonamiento-matematico.maximos-y-minimos"
+    "razonamiento-matematico.maximos-y-minimos",
+    "razonamiento-matematico.transformaciones-de-figuras"
    ]
   },
   "rm-flujo-ideas": {
@@ -16078,6 +16237,30 @@
    ],
    "rehacer": [
     "razonamiento-matematico.juegos-recreativos"
+   ]
+  },
+  "rm-movimientos-ideas": {
+   "id": "rm-movimientos-ideas",
+   "titulo": "Movimiento de figuras: trasladar, girar, reflejar, ampliar, rodar y barrer",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-matematico.transformaciones-de-figuras"
+   ],
+   "url": "#/practica/rm-movimientos-ideas",
+   "ideas": [
+    "mover-sin-deformar",
+    "girar-alrededor",
+    "reflejar-en-eje",
+    "semejanza",
+    "rodamiento",
+    "area-barrida"
+   ],
+   "papel": "/plantillas/rm-movimientos-ideas/papel.json",
+   "archivos": [
+    "/plantillas/rm-movimientos-ideas/generador.js",
+    "/plantillas/rm-movimientos-ideas/papel.json"
    ]
   },
   "rm-ordenamiento": {
@@ -16329,6 +16512,9 @@
     "/plantillas/rodamientos/index.html",
     "/plantillas/rodamientos/motor.js",
     "/plantillas/rodamientos/papel.json"
+   ],
+   "rehacer": [
+    "razonamiento-matematico.transformaciones-de-figuras"
    ]
   },
   "rutas-espacio": {
@@ -17123,6 +17309,27 @@
     "razonamiento-matematico.frecuencia-de-sucesos"
    ]
   },
+  "traslados-y-puntos-cardinales-practica": {
+   "id": "traslados-y-puntos-cardinales-practica",
+   "titulo": "Rumbos, torres y números que cambian de grupo",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-matematico.traslados-y-puntos-cardinales"
+   ],
+   "url": "#/practica/traslados-y-puntos-cardinales-practica",
+   "ideas": [
+    "camino-y-flecha",
+    "torre-que-se-muda",
+    "pasar-un-numero"
+   ],
+   "papel": "/plantillas/traslados-y-puntos-cardinales-practica/papel.json",
+   "archivos": [
+    "/plantillas/traslados-y-puntos-cardinales-practica/generador.js",
+    "/plantillas/traslados-y-puntos-cardinales-practica/papel.json"
+   ]
+  },
   "trazos-rutas": {
    "id": "trazos-rutas",
    "titulo": "El lápiz y la hormiga: trazos, perímetros y rutas",
@@ -17483,6 +17690,9 @@
    "archivos": [
     "/plantillas/trig-polares/generador.js",
     "/plantillas/trig-polares/papel.json"
+   ],
+   "rehacer": [
+    "trigonometria.coordenadas-polares-y-complejos"
    ]
   },
   "trig-posicion-normal": {

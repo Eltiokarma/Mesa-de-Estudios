@@ -22,7 +22,7 @@
 })(typeof self !== 'undefined' ? self : this, function (Kit) {
   'use strict';
   const rad = g => g * Math.PI / 180, lista = x => (Array.isArray(x) ? x : []);
-  const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c', 'c-d': '#3d6b0c' };
+  const VAR = { 'c-o': '#a95300', 'c-i': '#07746e', 'c-h': '#c02a5c', 'c-d': '#3d6b0c', 'c-f': '#6b3dbd' };
   const OBJ = {
     acero: '#aab3bc', aceroOsc: '#59616b', piso: '#cfc8bd', ladrillo: '#b98a78', pasto: '#b9c0a4', cerro: '#a9a39c',
     gases: '#dfeaf2', gasolina: '#f2d877', queroseno: '#dcb35a', 'diésel': '#9a7b45', residuo: '#33302f',

@@ -40,12 +40,24 @@ Las tres etapas se terminaron en paralelo, una sesión por etapa, con el mismo m
 
 Gerson dio el visto bueno a integrar la segunda etapa de la pantalla. «Juega» y «Mira» de cada idea usan el banco del laboratorio (847 de 847 ideas pasan el barrido, salvo «Mira» de Tangente del ángulo doble en 360×780); Lápiz y papel va en bloques y se arreglaron la cabecera y la píldora en celular. Suite entera en verde sobre `13d7e93`, ya con la Mesa 8 de `main` (17 292 pruebas, en tres trozos); barrido de control en 1366×768 y 360×780: laboratorio 828 de 828, «Juega» 847 de 847, «Mira» 847 y 846. Molde y números: `docs/laboratorio.md`. **Falta que Gerson elija** entre las ocho propuestas de las otras pestañas (`docs/pantallas.md`): solución plegada en Ejemplos, datos plegados en práctica y simulacro, alternativas plegadas en Lápiz y papel, ancho de Ideas y de Ejercicios en computadora, y el nombre de «Más mesas del tema».
 
+## Al 23 dic, noche: coordenadas polares y complejos con `calidad: 2` (v349), en `main`
+
+- Auditada por Fable y leída en frío. Decisiones en `docs/tanda-b3/propuesta-coordenadas-polares-y-complejos.md`.
+- **Sin cerrar:** el «Juega» de «Multiplicar» sigue apretado cerca del origen; tres dibujos de prueba no se reconocen (robot, motor de impresora y helicóptero).
+- **Sin construir:** cónicas en polares, y distancia y área en polares.
+
+## Al 23 dic, noche: recursos naturales, y traslados y puntos cardinales, con `calidad: 2` (v348), en `main`
+
+- Auditadas por Fable y leídas en frío; informes en `rutinas/auditoria/` y `rutinas/frio/`, decisiones en `docs/tanda-b3/`.
+- **Sin cerrar:** en celular de 360 px, el primer control del «Juega» queda bajo la primera pantalla en las tres ideas de traslados y en dos de las cuatro de recursos naturales. No depende del texto de la misión: es el reparto de `banco()` en `app/teoria.js`.
+- **Traslados, sin construir:** trasvases, cruces de río y rumbos oblicuos.
+- **Práctica de Funciones:** `funciones-dominio-rango` da a cada unidad solo sus tipos (`TIPOS_POR_UNIDAD`).
+
 ## Al 23 dic: tanda B3, tres unidades más con `calidad: 2` (v342), en `main`
 
 - **Listas:** recta en el plano, ondas electromagnéticas, y ambiente y química aplicada. Auditadas y leídas en frío; informes en `rutinas/auditoria/` y `rutinas/frio/`, propuestas con sus decisiones en `docs/tanda-b3/`.
-- **A medias:** biomoléculas y productos naturales, solo en la rama `claude/charming-rubin-73758g`. Está construida, sin auditar; lo que falta está en `docs/tanda-b3/propuesta-biomoleculas-y-productos-naturales.md` de esa rama.
-- **Sin empezar:** recursos naturales, traslados y puntos cardinales, y coordenadas polares y complejos. Tienen investigación en `docs/investigacion/` (etapas 20 a 22).
-- **Gasto por unidad:** construirla cuesta cerca de 20 USD, y auditarla con Fable, entre 25 y 34.
+- **Biomoléculas y productos naturales:** en `main` desde la v347 con `calidad: 2`, tras auditoría y lector en frío de la cuenta A (23 dic). Queda para Gerson: no trae saponificación, estructura primaria a cuaternaria, aldosas y cetosas ni ácidos nucleicos; el motor de su práctica escribe los miles pegados («1338 u»).
+- **Gasto por unidad:** construirla cuesta cerca de 20 USD a precio de lista, y auditarla con Fable, entre 25 y 34; el contador de la sesión marca cerca del 60 % de eso.
 
 ## Al 23 dic: detalles de pantalla (v338) y ocho unidades más con `calidad: 2` (v340), en `main`
 
