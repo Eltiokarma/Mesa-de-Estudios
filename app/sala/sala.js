@@ -27,7 +27,7 @@ Sala.pose = (d, ancho) => {
     lejos: 0.42 * c + 0.16 * Math.min(r, 2), opacidad: a <= 2.2 ? 1 : Math.max(0, 1 - (a - 2.2) / 0.8), visible: a < 3 };
 };
 // Al soltar: el panel más cercano a donde llegaría el gesto, sin pasarse de los extremos.
-Sala.destino = (pos, vel, n, vuelta) => { const d = Math.round(pos + vel * 0.2); return vuelta ? d : Math.max(0, Math.min(n - 1, d)); };
+Sala.destino = (pos, vel, n, vuelta) => { const d = Math.round(pos + Math.max(-2.5, Math.min(2.5, vel * 0.2))); return vuelta ? d : Math.max(0, Math.min(n - 1, d)); };
 // Con vuelta (un arco que da la vuelta completa), cada panel se ve por el lado que queda más cerca.
 const modulo = (a, n) => ((a % n) + n) % n;
 Sala.lado = (j, pos, n, vuelta) => (vuelta ? modulo(j - pos + n / 2, n) - n / 2 : j - pos);

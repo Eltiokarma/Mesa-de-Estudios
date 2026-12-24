@@ -24,6 +24,7 @@ test('el arco es simétrico, deja el centro de frente y solo muestra los cercano
 });
 test('al soltar, va al panel más cercano al gesto y nunca fuera del arco', () => {
   assert.equal(Sala.destino(2.4, 0, 8), 2); assert.equal(Sala.destino(2.4, 4, 8), 3);
+  assert.equal(Sala.destino(10, 90, 30), 13, "un tirón fuerte avanza tres, no media rama");
   assert.equal(Sala.destino(0, -20, 8), 0); assert.equal(Sala.destino(7, 20, 8), 7);
 });
 test('las tintas pasan AA sobre todas las superficies y la luz de cada curso sirve de botón y de texto', () => {
