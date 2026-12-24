@@ -52,7 +52,7 @@ const marca = (txt, palabra, clave = palabra) => { const i = txt.indexOf(palabra
 // cabe en su control (el rango cambió), se ajusta como en `fijar`: el dibujo, la lectura y el control dicen lo mismo.
 // 24 dic: una misión que pide esperar («espera media vuelta», un contador que llega solo) no se marcaba hasta que el
 // alumno tocaba algo otra vez: solo se comprobaba al tocar. Ahora también en los cuadros de la animación, después de
-// que el alumno tocó algo (regla 3: la misión no se cumple sola al abrir).
+// que el alumno tocó algo (regla 3: la misión no se cumple sola al abrir) y solo si lo que avanza solo es un tiempo.
 test('«Juega»: la animación también comprueba la misión, solo si el alumno ya tocó algo', () => {
   const src = fs.readFileSync(path.join(__dirname, 'teoria.js'), 'utf8');
   // Una sola comprobación, que corta si ya está lograda: el evento «mision» sale una vez.
@@ -63,13 +63,16 @@ test('«Juega»: la animación también comprueba la misión, solo si el alumno 
   const pintar = src.slice(src.indexOf('const pintarJ = (contar = true, tiempo = false) =>'));
   const iMis = pintar.indexOf('if (contar || (tiempo && tocado)) comprobarMision();'), iAviso = pintar.indexOf('const a = aviso();');
   assert.ok(iMis > 0 && iAviso > iMis, 'pintarJ comprueba la misión antes de pintar el aviso');
-  // El cuadro de la animación y su pausa (que redondea el valor al paso) avisan que vienen del tiempo.
+  // Solo cuando lo que avanza solo es un tiempo: en un solo sentido y medido en tiempo o en grados de giro. Una magnitud
+  // que barre (modo 'rebota', o un calor en kcal) pasaría por el valor pedido y regalaría la misión.
+  assert.ok(src.includes("const reloj = pista.every(q => q.modo !== 'rebota' && ['s', 'min', 'h', '°'].includes(q.c.unidad));"), 'el criterio de reloj');
+  // El cuadro de la animación y su pausa (que redondea el valor al paso) avisan si vienen de un reloj.
   const cuadro = src.slice(src.indexOf('const cuadro = now =>'), src.indexOf('const arrancar = ()'));
-  assert.match(cuadro, /pintarJ\(false, true\)/, 'los cuadros de la animación comprueban la misión');
+  assert.match(cuadro, /pintarJ\(false, reloj\)/, 'los cuadros de la animación comprueban la misión');
   const pausar = src.slice(src.indexOf('const pausar = () =>'), src.indexOf('btn.onclick = () => { if (corriendo) pausar()'));
-  assert.match(pausar, /pintarJ\(false, true\)/, 'la pausa también');
+  assert.match(pausar, /pintarJ\(false, reloj\)/, 'la pausa también');
   // Arrastrar a medias sigue sin contar: la misión se mira al soltar.
-  assert.equal(src.split('pintarJ(false, true)').length - 1, 2);
+  assert.equal(src.split('pintarJ(false, reloj)').length - 1, 2);
 });
 
 test('laboratorio: montarJuego ajusta los valores que recibe al rango de hoy', () => {
