@@ -443,3 +443,22 @@ test('frío: textos puntuales (tarjeta 11, pares con punto y coma, una sola x, l
   assert.ok(idea('esperanza').predice.opciones.every(o => !/porque/.test(o.texto)));
   assert.ok(!/excluyentes/.test(idea('reposicion').regla.texto));
 });
+
+// ---------- Segunda auditoría (24 dic 2026, auditor independiente) ----------
+const ejemploDe = t => def.ideas.flatMap(I => I.ejemplos).find(e => e.titulo === t);
+test('auditoría 2: en los ejemplos, toda letra de una fórmula de los Datos está presentada, y la fórmula es la de lo que se pide', () => {
+  // Antes: «Dos cajas» llamaba N a «sale blanca» (con bolillas negras en la caja), y «Salió roja» y «Salió azul» usaban A y
+  // B sin decir qué urna era cada una; en «Salió azul» la fórmula era la de la otra urna.
+  for (const I of def.ideas) for (const e of I.ejemplos) {
+    const ds = (e.datos || []).map(plano), todo = ds.join(' ');
+    for (const m of todo.matchAll(/P\(([^()|]+?)(?: \| ([^()]+?))?\)/g)) for (const L of [m[1], m[2]].filter(Boolean)) {
+      const l = L.replace(/^no /, '');
+      if (/^[A-Z][0-9]?$/.test(l) && !/^[ABF]$/.test(l)) assert.ok(new RegExp(`(^|[ ,])${l}(, [A-Z][0-9]?)*: |(con|y) ${l} `).test(todo), `${e.titulo}: la letra ${l} no está presentada (${todo})`);
+    }
+    // A y B genéricas solo valen si el enunciado no nombra los orígenes de otra manera (urnas, cajas).
+    if (I.id === 'bayes' && /urna|caja 1/.test(e.enunciado)) assert.ok(!/P\((A|B)[ )]/.test(todo), `${e.titulo}: A y B sin presentar (${todo})`);
+  }
+  assert.ok(!/N: sale blanca/.test(ejemploDe('Dos cajas').datos.join(' ')));
+  assert.ok(ejemploDe('Salió roja').datos.some(d => /^P\(U2 \| R\)/.test(d)));
+  assert.ok(ejemploDe('Salió azul').datos.some(d => /^P\(U1 \| Z\)/.test(d)));
+});
