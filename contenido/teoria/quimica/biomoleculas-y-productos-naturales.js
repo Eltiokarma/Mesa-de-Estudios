@@ -909,7 +909,7 @@
       })(),
       voz: 'Vamos de la pieza a la doble hebra.',
       pasos: [
-        { estado: { corte: 1 }, texto: 'Un nucleótido tiene tres partes: un fosfato, un azúcar de cinco carbonos y una base. Los carbonos del azúcar se numeran de 1′ a 5′.', ecuacion: ['fosfato + azúcar + base'] },
+        { estado: { corte: 1 }, texto: 'Un nucleótido tiene tres partes: un fosfato, un azúcar de cinco carbonos y una base. Los carbonos del azúcar se numeran de 1′ a 5′ (5′ se lee «cinco prima»).', ecuacion: ['fosfato + azúcar + base'] },
         { estado: { corte: 2 }, texto: 'El fosfato une el carbono 3′ de un azúcar con el carbono 5′ del siguiente. Esa unión se llama enlace fosfodiéster y es la que arma cada hebra.', ecuacion: ['azúcar 3′ – fosfato – 5′ azúcar'] },
         { estado: { corte: 3 }, texto: 'Entre las dos hebras, la adenina queda siempre frente a la timina, con dos puentes de hidrógeno, y la guanina frente a la citosina, con tres.', ecuacion: ['A–T: 2 puentes   ·   G–C: 3 puentes'] },
         { estado: { corte: 4 }, texto: 'Cada A tiene una T enfrente: en la doble hebra hay tanta A como T, y tanta G como C. Con 30 % de A, a G y a C les toca 20 %.', ecuacion: ['30 + 30 + 20 + 20 = 100'] },
