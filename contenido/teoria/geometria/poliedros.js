@@ -920,7 +920,7 @@
     regla: {
       texto: 'En todo poliedro convexo, el número de caras más el de vértices es igual al de aristas más 2: es el teorema de Euler. Además, cada arista es lado de dos caras: si se suman los lados de todas las caras, cada arista queda contada dos veces.',
       ecuacion: [junto([dO('C'), ' + ', dI('V'), ' = ', dF('A'), ' + 2']), SEP, junto(['lados de todas las caras = 2', dF('A')])],
-      condicion: 'el poliedro es convexo: sin huecos ni partes hundidas. En un sólido con un agujero de lado a lado, como un marco de fotos, la primera igualdad no se cumple.',
+      condicion: 'el poliedro es convexo: sin huecos ni partes hundidas. En un marco de fotos, con su agujero de lado a lado, no se cumple: contando caras sin hueco, tiene 16 caras, 16 vértices y 32 aristas, y 16 + 16 = 32.',
       voz: 'Caras más vértices: siempre 2 más que las aristas.',
     },
     mundo: MUNDO_EULER,
