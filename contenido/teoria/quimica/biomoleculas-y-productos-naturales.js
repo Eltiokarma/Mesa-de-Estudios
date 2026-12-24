@@ -885,6 +885,8 @@
           enlaces: [{ a: 'f1', b: 's1', orden: 1, desde: 1, hasta: 2 }, { a: 's1', b: 'b1', orden: 1, desde: 1, hasta: 2 }, { a: 's1', b: 'f2', orden: 1, color: 'd', desde: 2, hasta: 2 }, { a: 'f2', b: 's2', orden: 1, color: 'd', desde: 2, hasta: 2 }, { a: 's2', b: 'b2', orden: 1, desde: 2, hasta: 2 }],
           textos: [{ x: -0.55, y: -1.27, t: '5′', desde: 2, hasta: 2 }, { x: -0.55, y: -0.02, t: '3′', desde: 2, hasta: 2 }, { x: -0.55, y: 1.23, t: '5′', desde: 2, hasta: 2 }, { x: 1.15, y: 2.75, t: 'en verde: enlace fosfodiéster', color: 'd', desde: 2, hasta: 2 }] };
         const par = centrar(dobleHebra(['A', 'G', 'T', 'C', 'G', 'A'], undefined, { pref: 'p', paso: 1.0, desde: 3, hasta: 5 }));
+        // Las dos hebras son antiparalelas: al nombrar la complementaria (paso 5) se rotulan sus cuatro extremos.
+        par.textos = [[-3.2, -0.85, '5′'], [3.2, -0.85, '3′'], [-3.2, 0.85, '3′'], [3.2, 0.85, '5′']].map(([x, y, t]) => ({ x, y, t, desde: 5, hasta: 5 }));
         const arn = centrar(cadena(['A', 'U', 'G', 'C', 'U', 'A'], { aguas: false, pref: 'r', paso: 1.0, desde: 6 }));
         arn.textos = [{ x: 0, y: 1.1, t: 'ARN: una hebra, con U', desde: 6 }];
         return mol(Object.assign(juntar(centrar(nuc), par, arn), { escala: 34, alto: 230 })).datos;
@@ -895,8 +897,8 @@
         { estado: { corte: 2 }, texto: 'El fosfato une el carbono 3′ de un azúcar con el carbono 5′ del siguiente. Esa unión se llama enlace fosfodiéster y es la que arma cada hebra.', ecuacion: ['azúcar 3′ – fosfato – 5′ azúcar'] },
         { estado: { corte: 3 }, texto: 'Entre las dos hebras, la adenina queda siempre frente a la timina, con dos puentes de hidrógeno, y la guanina frente a la citosina, con tres.', ecuacion: ['A–T: 2 puentes   ·   G–C: 3 puentes'] },
         { estado: { corte: 4 }, texto: 'Cada A tiene una T enfrente: en la doble hebra hay tanta A como T, y tanta G como C. Con 30 % de A, a G y a C les toca 20 %.', ecuacion: ['30 + 30 + 20 + 20 = 100'] },
-        { estado: { corte: 5 }, texto: 'Por eso, conocer una hebra basta para escribir la otra, que se llama hebra complementaria. Las dos juntas se enrollan en una doble hélice.', ecuacion: ['A–G–T–C–G–A frente a T–C–A–G–C–T'] },
-        { estado: { corte: 6 }, texto: 'El azúcar del ADN es la desoxirribosa y el del ARN, la ribosa. Se distinguen en el carbono 2′: la ribosa tiene ahí un OH y la desoxirribosa, solo un H.', ecuacion: ['ADN: C₅H₁₀O₄ y ARN: C₅H₁₀O₅'] },
+        { estado: { corte: 5 }, texto: 'Así, una hebra basta para escribir la otra, su hebra complementaria. Van en sentidos opuestos: frente al extremo 5′ de una queda el 3′ de la otra. Juntas forman una doble hélice.', ecuacion: ['5′ A–G–T 3′ frente a 3′ T–C–A 5′'] },
+        { estado: { corte: 6 }, texto: 'El azúcar del ADN es la desoxirribosa y el del ARN, la ribosa. Se distinguen en el carbono 2′: la ribosa tiene ahí un OH y la desoxirribosa, solo un H.', ecuacion: ['azúcares: C₅H₁₀O₄ y C₅H₁₀O₅'] },
         { estado: { corte: 6 }, texto: 'Además, el ARN lleva uracilo (U) en lugar de timina y suele tener una sola hebra. Frente a una A del ADN, el ARN pone una U.', ecuacion: ['ARN: A, U, G y C'] },
       ],
     },

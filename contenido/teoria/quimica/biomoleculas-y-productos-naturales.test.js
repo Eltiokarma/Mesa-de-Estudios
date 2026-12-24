@@ -354,7 +354,7 @@ test('ácidos nucleicos: A frente a T con 2 puentes, G frente a C con 3, en el j
   // «Mira»: el fosfodiéster une el 3′ con el 5′; la hebra de ARN lleva U y ninguna T; la desoxirribosa es la ribosa sin un O.
   assert.match(plano(idea(NU).mira.pasos[1].texto), /carbono 3′ de un azúcar con el carbono 5′ del siguiente.*fosfodiéster/);
   const arn = mira.atomos.filter(a => a.id[0] === 'r').map(a => a.t); assert.ok(arn.includes('U') && !arn.includes('T'));
-  const eq = plano(idea(NU).mira.pasos[5].ecuacion); assert.match(eq, /^ADN: C₅H₁₀O₄ y ARN: C₅H₁₀O₅$/); assert.match(plano(idea(NU).mira.pasos[5].texto), /carbono 2′: la ribosa tiene ahí un OH y la desoxirribosa, solo un H/);
+  const eq = plano(idea(NU).mira.pasos[5].ecuacion); assert.match(eq, /^azúcares: C₅H₁₀O₄ y C₅H₁₀O₅$/); assert.match(plano(idea(NU).mira.pasos[5].texto), /carbono 2′: la ribosa tiene ahí un OH y la desoxirribosa, solo un H/);
   assert.equal(pesa(cuenta('C₅H₁₀O₅')), 150); assert.equal(pesa(cuenta('C₅H₁₀O₄')), 134); trae(NU, 10, 150); trae(NU, 10, 134);
 });
 test('ácidos nucleicos: porcentajes y cuentas, rehechos contando bases', () => {
