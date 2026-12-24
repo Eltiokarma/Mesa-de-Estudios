@@ -1418,6 +1418,26 @@ test('Tanda B3, Biomoléculas rehecha: se borran una vez las tres predicciones q
   assert.equal(A.migrar(est), false, 'una sola vez');
 });
 
+// 24 dic (ampliación): Biomoléculas suma dos ideas (niveles de la proteína y ácidos nucleicos) sin tocar las cinco de antes.
+test('Biomoléculas ampliada: «Ya la estudié» a quien terminó las cinco de antes; las dos ideas nuevas quedan por hacer', () => {
+  const U = 'quimica.biomoleculas-y-productos-naturales';
+  const antes = ['unir-azucares', 'grasas-trigliceridos', 'peptidos-plegado', 'vitaminas-solubilidad', 'productos-naturales'];
+  const con = (ids, extra = {}) => Object.assign({ avanceV: 1, vistas: { [U]: '2026-12-01' }, teoria: { [U]: { ideas: Object.fromEntries(ids.map(i => [i, { hecha: true, prediccion: 'c' }])) } } }, extra);
+  const est = con(antes); A.migrar(est);
+  assert.equal(est.estudiadaBM, 1); assert.equal(est.marcadas[U], '2026-12-01', 'terminó las cinco de antes: conserva «Ya la estudié»');
+  for (const id of antes) assert.equal(est.teoria[U].ideas[id].hecha, true, `${id}: la idea sigue hecha`);
+  for (const id of ['estructura-de-proteinas', 'acidos-nucleicos']) assert.equal(est.teoria[U].ideas[id], undefined, `${id}: queda por hacer`);
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  // Quien ya pasó por la migración del 23 dic (prediccionBM) no pierde otra vez sus predicciones: solo corre la marca nueva.
+  const ya = con(antes, { prediccionBM: 1 }); A.migrar(ya);
+  for (const id of antes) assert.equal(ya.teoria[U].ideas[id].prediccion, 'c', `${id}: su predicción de después del 23 dic se conserva`);
+  assert.equal(ya.estudiadaBM, 1); assert.equal(ya.marcadas[U], '2026-12-01');
+  const parcial = con(antes.slice(0, 4)); A.migrar(parcial);
+  assert.ok(!(parcial.marcadas || {})[U], 'con cuatro de cinco no se marca');
+  const sinVisita = con(antes); delete sinVisita.vistas; A.migrar(sinVisita);
+  assert.equal(sinVisita.marcadas[U], '2026-11-19', 'sin fecha de visita, la fecha por defecto de la lista');
+});
+
 // 23 dic (tanda B2): Análisis combinatorio, rehecha: las cinco ideas de antes con otra Predice; entra restricciones.
 test('Tanda B2, Análisis combinatorio rehecha: predicciones viejas borradas una vez; «Ya la estudié» a quien terminó las cinco', () => {
   const U = 'aritmetica.analisis-combinatorio';

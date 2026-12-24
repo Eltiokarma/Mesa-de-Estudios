@@ -440,8 +440,12 @@
     { u: 'fisica.ondas-electromagneticas', p: 'prediccionOEM', cambian: ['todas-a-c'] },
     // Tanda B3 (23 dic): Biomoléculas conservó sus cinco ids; tres tienen otra Predice, sin sumar ideas
     // (docs/tanda-b3/propuesta-biomoleculas-y-productos-naturales.md): «Ya la estudié» no se toca.
-    { u: 'quimica.biomoleculas-y-productos-naturales', p: 'prediccionBM',
-      cambian: ['unir-azucares', 'grasas-trigliceridos', 'vitaminas-solubilidad'] },
+    // Ampliación (24 dic): la unidad suma estructura-de-proteinas y acidos-nucleicos, sin tocar las cinco de antes
+    // (docs/etapa20/propuesta-quimica.biomoleculas-ampliacion.md). Quien terminó las cinco conserva «Ya la estudié»; las
+    // dos nuevas le quedan por hacer. La marca de las predicciones (prediccionBM) es la del 23 dic y no se repite.
+    { u: 'quimica.biomoleculas-y-productos-naturales', p: 'prediccionBM', e: 'estudiadaBM',
+      cambian: ['unir-azucares', 'grasas-trigliceridos', 'vitaminas-solubilidad'],
+      antes: ['unir-azucares', 'grasas-trigliceridos', 'peptidos-plegado', 'vitaminas-solubilidad', 'productos-naturales'] },
     // Tanda B1 (22 dic): Estadística conservó sus seis ids, los seis con otra Predice, sin sumar ideas
     // (docs/tanda-b1/propuesta-aritmetica.md): «Ya la estudié» no se toca.
     { u: 'aritmetica.estadistica', p: 'prediccionED',
