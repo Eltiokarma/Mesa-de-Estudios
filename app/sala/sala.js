@@ -74,6 +74,28 @@ Sala.escenario = (raiz, op = {}) => {
       im.src = url;
     },
     nivel(n) { el.dataset.nivel = n; },
+    // Llegar: la cámara cruza la puerta y se acerca a la mesa. Se puede tocar desde el primer cuadro: cualquier toque, tecla
+    // o rueda la termina. `corta` es solo el último paso, para quien ya entró hoy. Con movimiento reducido no hay recorrido.
+    llegar(corta) {
+      if (quieto() || !cam.animate) return;
+      const vivas = [], op = (d, delay = 0, easing = 'cubic-bezier(0,0,.2,1)') => ({ duration: d, delay, easing, fill: 'backwards' }), mueve = (x, k, o) => { const a = x.animate(k, o); vivas.push(a); return a; };
+      const breve = () => { mueve(cam, { scale: ['.95', '1'] }, op(480)); mueve(api.piso, { opacity: [0, 1], scale: ['.92', '1'] }, op(320)); };
+      if (corta) return breve();
+      const v = innerHeight > innerWidth ? '-v' : '', url = `${Sala.BASE}objetos/puerta${v}.webp`, p = document.createElement('div'); let ya = false;
+      p.className = 'sala-puerta espera'; p.setAttribute('aria-hidden', 'true'); el.appendChild(p);
+      const fin = () => { ya = true; vivas.forEach(a => a.finish()); p.remove(); QUE.forEach(t => removeEventListener(t, fin, true)); }, QUE = ['pointerdown', 'keydown', 'wheel'];
+      QUE.forEach(t => addEventListener(t, fin, { capture: true, passive: true }));
+      const im = new Image(); im.src = url;
+      const lista = im.decode ? im.decode().then(() => true, () => false) : Promise.resolve(false);
+      Promise.race([lista, new Promise(r => setTimeout(r, 500, false))]).then(si => {   // si la puerta no baja a tiempo, no se espera
+        if (ya) return; if (!si) { fin(); return breve(); }
+        p.style.backgroundImage = `url("${url}")`; p.classList.remove('espera');
+        mueve(cam, { scale: ['.74', '1'] }, op(1300, 0, 'cubic-bezier(.4,0,.2,1)'));
+        mueve(api.piso, { opacity: [0, 1], scale: ['.72', '1'] }, op(640, 660));
+        for (const x of [api.cab, api.consola]) mueve(x, { opacity: [0, 1] }, op(320, 900, 'linear'));
+        mueve(p, [{ scale: '1', opacity: 1 }, { opacity: 1, offset: 0.6 }, { scale: '4', opacity: 0 }], op(1150, 0, 'cubic-bezier(.5,0,.6,1)')).onfinish = () => p.remove();
+      });
+    },
     // El fondo acompaña un poco al arco: da la profundidad entre los paneles y el cuarto.
     paralaje(px) { if (!quieto()) cam.style.setProperty('--px', `${px.toFixed(1)}px`); },
     // Lo que sale se queda un instante como fantasma y crece (entrar) o se achica (volver); lo nuevo ya se puede tocar.
@@ -105,7 +127,7 @@ Sala.arco = (el, items, op = {}) => {
   const n = items.length;
   el.classList.add('arco'); el.tabIndex = -1;
   el.setAttribute('role', 'group'); el.setAttribute('aria-roledescription', 'carrusel'); el.setAttribute('aria-label', op.nombre || 'Paneles');
-  el.innerHTML = `<ol class="arco-riel">${items.map((x, k) => `<li class="arco-item" data-k="${k}"><a class="arco-panel s-panel ${x.clase || ''}" href="${esc(x.href)}" draggable="false">
+  el.innerHTML = `<ol class="arco-riel">${items.map((x, k) => `<li class="arco-item" data-k="${k}"${x.curso ? ` data-sala-curso="${esc(x.curso)}"` : ''}><a class="arco-panel s-panel ${x.clase || ''}" href="${esc(x.href)}" draggable="false">
     <span class="fig">${x.figura || ''}</span><span class="pie"><span class="t">${esc(x.titulo)}</span>${x.detalle ? `<span class="d">${esc(x.detalle)}</span>` : ''}${x.html || ''}
     ${x.abre ? `<span class="s-btn pri abre" aria-hidden="true">${esc(x.abre)}</span>` : ''}</span></a></li>`).join('')}</ol>`;
   const lis = [...el.querySelectorAll('.arco-item')], as = lis.map(l => l.firstElementChild);
