@@ -54,7 +54,7 @@ El arreglo va en la pieza: color, tamaño de entrada o encuadre. Son unas línea
 
 Contando la pasada de sombra: el tanque usa 1 546 triángulos y 29 llamadas; el cilindro, 12 480 y 58; el torno, 12 080 y 87. Las más pesadas de las 152 son `maqueta-tendencias` (30 588 triángulos), `separar-3d` (26 396) y `onda-3d` (113 llamadas).
 
-Medido en una PC con Intel Iris Xe, a 1260×671 y pantalla de 2×: las tres mesas van a 60 cuadros por segundo en los escalones 0 y 1, con tirones cortos de hasta 50 ms en el cilindro y el torno. En el escalón 2 bajan a entre 20 y 60, y a simple vista casi no se nota la diferencia: por eso se entra en el 1. **No se midió en un celular.** La página de prueba muestra los cuadros por segundo del equipo que la abre (panel «Qué hacer aquí»).
+Medido en una PC con Intel Iris Xe, a 1260×671 y pantalla de 2×: al girar la figura se dibuja a unos 50 cuadros por segundo, y con la animación corriendo, a unos 37 a 45; el peor cuadro, entre 34 y 83 ms (la PC estaba en uso y las medidas varían). El escalón 2 cuesta más y a simple vista casi no se nota la diferencia: por eso se entra en el 1. **No se midió en un celular.** La página de prueba muestra los cuadros por segundo del equipo que la abre (panel «Qué hacer aquí»).
 
 ## Fluidez: qué mirar además del promedio
 
