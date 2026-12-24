@@ -61,7 +61,7 @@ Sala.escenario = (raiz, op = {}) => {
     // Cambia el cuarto: el nuevo aparece encima cuando su imagen ya bajó; el viejo se retira después.
     curso(id) {
       const clave = id || 'sala', url = Sala.fondo(id);
-      if (id) el.dataset.salaCurso = id; else delete el.dataset.salaCurso;
+      for (const x of [el, document.documentElement]) if (id) x.dataset.salaCurso = id; else delete x.dataset.salaCurso;
       if (el.dataset.fondo === url) return;
       el.dataset.fondo = url;
       const im = new Image();
