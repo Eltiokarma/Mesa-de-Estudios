@@ -753,7 +753,7 @@
       voz: 'Subamos por los cuatro niveles, uno por uno.',
       pasos: [
         { estado: { corte: 1 }, texto: 'La estructura primaria es el orden de los aminoácidos. La sostienen los enlaces peptídicos, en verde, que son enlaces covalentes y resisten el calor de la cocina.', ecuacion: ['primaria: enlaces peptídicos'] },
-        { estado: { corte: 2 }, texto: 'En la estructura secundaria, un tramo se pliega. En la hélice α, el C=O de cada aminoácido forma un puente de hidrógeno con el N–H del cuarto que le sigue.', ecuacion: ['8 aminoácidos: 8 − 4 = 4 puentes'] },
+        { estado: { corte: 2 }, texto: 'En la estructura secundaria, un tramo se pliega. En la hélice α, el O del C=O de cada aminoácido atrae al H del N–H del cuarto siguiente: es un puente de hidrógeno.', ecuacion: ['8 aminoácidos: 8 − 4 = 4 puentes'] },
         { estado: { corte: 3 }, texto: 'La estructura terciaria es la forma completa de una cadena. La sostienen atracciones entre partes alejadas de la cadena y, a veces, uniones entre dos átomos de azufre.', ecuacion: ['terciaria: toda una cadena'] },
         { estado: { corte: 4 }, texto: 'Algunas proteínas tienen varias cadenas plegadas que encajan entre sí: esa es la estructura cuaternaria. La hemoglobina, por ejemplo, tiene cuatro cadenas.', ecuacion: ['cuaternaria: varias cadenas'] },
         { estado: { corte: 5 }, texto: 'Desnaturalizar deshace la estructura cuaternaria, la terciaria y la secundaria, porque sus uniones son débiles. La primaria queda igual, y por eso algunas proteínas pequeñas vuelven a plegarse solas.', ecuacion: ['2 cadenas de 9: siguen 16 enlaces peptídicos'] },
