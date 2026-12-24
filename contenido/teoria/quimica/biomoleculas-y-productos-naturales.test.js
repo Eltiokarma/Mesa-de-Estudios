@@ -10,6 +10,8 @@ for (const r of U.requiere) require('../../..' + r);
 const plano = x => (x === null || x === undefined ? '' : typeof x === 'string' ? x : Array.isArray(x) ? x.map(plano).join('') : x.v ? x.t : x.negrita ? plano(x.negrita) : x.llave ? plano(x.llave) : x.linea ? plano(x.linea) : x.sub ? plano(x.sub) : Object.values(x).map(plano).join(' '));
 const idea = id => U.ideas.find(i => i.id === id), res = (id, k) => plano(idea(id).ejemplos[k - 1].respuesta);
 const AZ = 'unir-azucares', GR = 'grasas-trigliceridos', PE = 'peptidos-plegado', VI = 'vitaminas-solubilidad', NA = 'productos-naturales';
+// Ampliación (24 dic 2026): dos ideas nuevas, entre los péptidos y las vitaminas.
+const ES = 'estructura-de-proteinas', NU = 'acidos-nucleicos';
 // Composición [C, H, O, N] leída de la fórmula; unir dos moléculas quita H₂O.
 const comp = f => 'CHON'.split('').map(e => { const m = f.match(new RegExp(`${e}([₀-₉]*)`)); return m ? Number([...m[1]].map(d => '₀₁₂₃₄₅₆₇₈₉'.indexOf(d)).join('') || 1) : 0; });
 const masa = c => 12 * c[0] + c[1] + 16 * c[2] + 14 * c[3];
@@ -26,15 +28,16 @@ test('pasa el validador con calidad 2 y cubre los temas del catálogo', () => {
   assert.equal(U.calidad, 2, 'calidad 2 tras la auditoría y el lector en frío (23 dic)');
 });
 test('conserva los ids de ideas, controles, opciones de Predice y mesas', () => {
-  const ops = { [AZ]: 'c,igual,baja,doble', [GR]: 'c,una,cuatro,cero', [PE]: 'c,rompe,agua', [VI]: 'c,igual,mas', [NA]: 'c,eteno,natural' };
-  const con = { [AZ]: 'n,t', [GR]: 'k,t', [PE]: 'n,t', [VI]: 'k,t', [NA]: 'k,g' };
-  assert.deepEqual(U.ideas.map(i => i.id), [AZ, GR, PE, VI, NA]);
+  const ops = { [AZ]: 'c,igual,baja,doble', [GR]: 'c,una,cuatro,cero', [PE]: 'c,rompe,agua', [VI]: 'c,igual,mas', [NA]: 'c,eteno,natural', [ES]: 'c,puentes,agua,azar', [NU]: 'c,igual,resto,entero' };
+  const con = { [AZ]: 'n,t', [GR]: 'k,t', [PE]: 'n,t', [VI]: 'k,t', [NA]: 'k,g', [ES]: 'forma,n,t', [NU]: 'gc,t' };
+  assert.deepEqual(U.ideas.map(i => i.id), [AZ, GR, PE, ES, NU, VI, NA]);
+  assert.ok(U.septimaIdea.length >= 20, 'siete ideas piden su motivo');
   for (const i of U.ideas) {
     for (const o of ops[i.id].split(',')) assert.ok(i.predice.opciones.some(x => x.id === o), `${i.id} ${o}`);
     assert.equal(i.juega.controles.map(c => c.id).join(), con[i.id]);
   }
-  assert.deepEqual(U.laboratorio.map(m => m.id), ['alimento-3d', 'polimero', 'grasa-mixta', 'dobles-y-color']);
-  assert.deepEqual(Object.keys(U.laboratorioIdeas), U.laboratorio.map(m => m.id));
+  assert.deepEqual(U.laboratorio.map(m => m.id), ['alimento-3d', 'hebra-y-pares', 'polimero', 'grasa-mixta', 'dobles-y-color']);
+  assert.deepEqual(Object.keys(U.laboratorioIdeas).sort(), U.laboratorio.map(m => m.id).sort());
 });
 test('cada idea: 15 ejemplos, pregunta, misión, datos y «En el mundo» con fuente sin dirección', () => {
   for (const i of U.ideas) {
@@ -243,4 +246,148 @@ test('«Así se resuelve» y «Ahora tú»: también con espacio de miles, y las
     if (p.opciones) assert.equal(new Set(p.opciones.map(o => plano(o.texto))).size, p.opciones.length);
   }
   assert.ok(con > 50, `casos con miles: ${con}`);
+});
+
+// ---------- Ampliación (24 dic 2026): clasificación de azúcares, saponificación, niveles de la proteína y ácidos nucleicos ----------
+const enun = (id, k) => plano(idea(id).ejemplos[k - 1].enunciado), sol = (id, k) => plano(idea(id).ejemplos[k - 1].solucion.map(p => [p.texto, ' ', p.ecuacion || '', ' ']));
+const SUB = '₀₁₂₃₄₅₆₇₈₉';
+const cuenta = f => { const c = {}; for (const m of f.matchAll(/(Na|[CHON])([₀-₉]*)/g)) c[m[1]] = (c[m[1]] || 0) + Number([...m[2]].map(d => SUB.indexOf(d)).join('') || 1); return c; };
+const pesa = c => 12 * (c.C || 0) + (c.H || 0) + 16 * (c.O || 0) + 14 * (c.N || 0) + 23 * (c.Na || 0);
+test('azúcares abiertos de «Mira»: cada cadena suma C₆H₁₂O₆, cada carbono cumple su valencia y el C=O va en el carbono 1 o en el 2', () => {
+  const d = idea(AZ).mira.datos, de0 = x => x.hasta === 0;
+  // Enlaces de cada grupo hacia fuera de la cadena: H, 1 por cada uno; OH, 1; el O de CHO o de C=O, 2.
+  const propios = { CHO: 1 + 2, CHOH: 1 + 1, 'CH₂OH': 2 + 1, 'C=O': 2 };
+  for (const [pref, carbonilo] of [['g', 0], ['f', 1]]) {
+    const A = d.atomos.filter(a => de0(a) && a.id[0] === pref && /^\D\d$/.test(a.id)).sort((a, b) => a.y - b.y);
+    assert.equal(A.length, 6);
+    const total = A.map(a => cuenta(a.t.replace('C=O', 'CO'))).reduce((x, c) => ({ C: x.C + c.C, H: x.H + (c.H || 0), O: x.O + c.O }), { C: 0, H: 0, O: 0 });
+    assert.deepEqual(total, { C: 6, H: 12, O: 6 }, pref);
+    A.forEach((a, i) => { const vecinos = d.enlaces.filter(e => de0(e) && (e.a === a.id || e.b === a.id)).length; assert.equal(vecinos, i === 0 || i === 5 ? 1 : 2); assert.equal(propios[a.t] + vecinos, 4, `${a.id} ${a.t}`); });
+    assert.equal(A.findIndex(a => /CHO$|C=O/.test(a.t)), carbonilo, pref);
+  }
+  assert.match(plano(idea(AZ).mira.pasos.slice(0, 2).map(p => p.texto)), /aldosa.*glucosa.*cetosa.*fructosa.*aldohexosa.*cetohexosa/);
+  assert.match(res(AZ, 4), /glucosa es una aldosa y la fructosa, una cetosa/); assert.match(res(AZ, 5), /aldopentosa/); assert.deepEqual(cuenta('C₅H₁₀O₅'), { C: 5, H: 10, O: 5 });
+});
+test('saponificación: tres NaOH por grasa y la masa se conserva entre los cuatro', () => {
+  const NAOH = 23 + 16 + 1, sal = f => { const c = cuenta(f); return pesa(c); };
+  const ps = idea(GR).mira.pasos; assert.equal(ps.length, 7);
+  assert.match(plano(ps[5].ecuacion), /grasa \+ 3 NaOH → glicerol \+ 3 sales/);
+  // Tripalmitina: glicerol + 3 palmíticos − 3 aguas; palmitato de sodio: el ácido sin un H y con un Na.
+  const tripal = masa(cadena([GLI, PAL, PAL, PAL])), palNa = sal('C₁₆H₃₁O₂Na');
+  assert.equal(plano(ps[6].ecuacion), `${tripal} + 3 · ${NAOH} = ${masa(comp(GLI))} + 3 · ${palNa}`); assert.equal(tripal + 3 * NAOH, masa(comp(GLI)) + 3 * palNa);
+  assert.equal(palNa, masa(comp(PAL)) - 1 + 23);
+  // Ejemplo 12: 445 g de triestearina (890 g/mol) dan 3 · 0,5 mol de estearato, C₁₈H₃₅O₂Na.
+  const tries = masa(cadena([GLI, EST, EST, EST])), estNa = sal('C₁₈H₃₅O₂Na'); assert.equal(tries, 890); assert.equal(estNa, 306);
+  assert.match(plano(idea(GR).ejemplos[11].datos), /C₁₈H₃₅O₂Na, 306 g\/mol/); trae(GR, 12, 3 * (445 / tries) * estNa);
+  const alt = idea(GR).ejemplos[11].alternativas; for (const v of [(445 / tries) * estNa, 445, 445 + 3 * (445 / tries) * NAOH, 3 * (445 / tries) * masa(comp(EST))]) assert.ok(alt.includes(`${v} g`), String(v));
+  assert.match(res(GR, 3), /3 NaOH y se forma 1 glicerol/);
+  // La regla de la idea no enuncia la saponificación: sus casos no llegan a «Ahora tú» ni a «Así se resuelve» (sí a la práctica).
+  for (const id of [AZ, GR]) for (let s = 0; s < 200; s++) assert.doesNotMatch(plano([idea(id).ahoraTu.generar(s).pregunta, idea(id).resuelve.generar(s).enunciado]), /saponif|NaOH|jabón|clasifica/, id);
+});
+test('niveles de la proteína: en la hélice hay n − 4 puentes de i a i + 4, y la forma no toca los enlaces verdes', () => {
+  const j = idea(ES).juega;
+  for (let n = 6; n <= 12; n++) {
+    const verdes = {};
+    for (const forma of ['estirada', 'helice', 'lamina']) {
+      const d = j.dibujo({ forma, n, t: 6 }).datos, idx = id => Number(id.slice(1));
+      const pep = d.enlaces.filter(e => !e.discontinuo), pu = d.enlaces.filter(e => e.discontinuo);
+      assert.equal(pep.length, n - 1); assert.ok(pep.every(e => e.color === 'd' && idx(e.b) - idx(e.a) === 1)); verdes[forma] = pep.map(e => e.a + e.b).join();
+      assert.deepEqual(d.atomos.map(a => a.t), Array.from({ length: n }, (_, i) => String(i + 1)), 'los aminoácidos van numerados en su orden');
+      if (forma === 'estirada') assert.equal(pu.length, 0);
+      if (forma === 'helice') { let k = 0; for (let i = 1; i + 4 <= n; i++) k++; assert.equal(pu.length, k); assert.ok(pu.every(e => idx(e.b) - idx(e.a) === 4)); assert.match(plano(j.lectura({ forma, n, t: 6 })), new RegExp(`y ${k} puentes?$`)); }
+      if (forma === 'lamina') assert.ok(pu.length >= 1 && pu.every(e => idx(e.b) - idx(e.a) >= 2));
+      // Al abrir (t = 0) todavía no hay puentes: aparecen uno por uno.
+      assert.equal(j.dibujo({ forma, n, t: 0 }).datos.enlaces.filter(e => e.discontinuo).length, 0);
+    }
+    assert.equal(verdes.estirada, verdes.helice); assert.equal(verdes.estirada, verdes.lamina);
+  }
+  assert.ok(j.mision.logrado({ forma: 'helice', n: 10, t: 6 })); assert.ok(!j.mision.logrado({ forma: 'helice', n: 10, t: 1 })); assert.ok(!j.mision.logrado({ forma: 'lamina', n: 10, t: 6 }));
+  // Ejemplos, rehechos: una hélice de n tiene n − 4 puentes; una cadena de n, n − 1 enlaces.
+  const pu = n => n - 4, en = n => n - 1;
+  trae(ES, 2, pu(9)); trae(ES, 6, 7 + 4); trae(ES, 7, en(30)); trae(ES, 7, pu(30)); trae(ES, 8, 16 + 4); trae(ES, 9, pu(14)); trae(ES, 9, en(50)); trae(ES, 10, pu(12) + pu(18));
+  trae(ES, 11, 120 - 8 * 4); trae(ES, 12, 'VVF'); assert.equal(80 - 2, 78); trae(ES, 13, 5 - 1); trae(ES, 14, pu(23 + 1)); trae(ES, 15, 4 * en(140)); trae(ES, 15, 4 * (100 - 7 * 4));
+  // «Mira»: desnaturalizar deja los 16 enlaces de dos cadenas de 9; hidrolizar los corta con 16 aguas y deja 18 aminoácidos.
+  const m = idea(ES).mira; assert.equal(m.pasos.length, 6);
+  const en5 = m.datos.enlaces.filter(e => e.desde === 5 && !e.discontinuo).length; assert.equal(en5, 2 * en(9)); assert.match(plano(m.pasos[4].ecuacion), /siguen 16 enlaces/);
+  assert.equal(m.datos.enlaces.filter(e => e.desde === 6).length, 0); assert.equal(m.datos.atomos.filter(a => a.desde === 6).length, 18); assert.match(plano(m.pasos[5].ecuacion), /con 16 H₂O: 18 aminoácidos/);
+  assert.equal(m.datos.enlaces.filter(e => e.desde === 2 && e.discontinuo).length, pu(8));
+});
+test('niveles de la proteína: «Lee», el juego y el título no dicen qué decide el plegado ni qué nivel resiste', () => {
+  const i = idea(ES), antes = plano([i.titulo, i.pregunta, i.lee.tarjetas.map(t => [t.titulo, ' ', t.texto, ' ']), i.juega.consigna, i.juega.voz, i.juega.mision.texto, i.juega.mision.bien, i.juega.mision.pista, i.juega.leyenda.map(l => l.t), i.predice.datos, i.predice.voz]);
+  assert.doesNotMatch(antes, /decide|depende|determina|vuelve a plegarse|desnaturaliz|resiste|nunca cambi/i);
+  assert.match(plano(i.predice.opciones.find(o => o.correcta).texto), /orden de sus aminoácidos/);
+  const largos = i.predice.opciones.map(o => plano(o.texto).split(' ').length); assert.ok(Math.max(...largos) - Math.min(...largos) <= 2, String(largos));
+  assert.match(i.mundo.fuente, /^Manglar 22\(2\), 2025/); assert.match(plano(i.mundo.parrafos), /puentes disulfuro, que son enlaces entre dos átomos de azufre/);
+});
+test('ácidos nucleicos: A frente a T con 2 puentes, G frente a C con 3, en el juego, la mesa y las figuras', () => {
+  const PAR = { A: 'T', T: 'A', G: 'C', C: 'G' }, N = { A: 2, T: 2, G: 3, C: 3 };
+  const revisa = (d, arn, donde) => {
+    const por = Object.fromEntries(d.atomos.map(a => [a.id, a.t]));
+    for (const e of d.enlaces.filter(x => x.discontinuo)) {
+      const a = por[e.a], b = por[e.b];
+      assert.equal(b, arn && PAR[a] === 'T' ? 'U' : PAR[a], `${donde}: ${a} frente a ${b}`); assert.equal(e.orden, N[a], `${donde}: ${a}–${b} con ${e.orden}`);
+    }
+    for (const e of d.enlaces.filter(x => !x.discontinuo)) assert.equal(e.color, 'd', 'la unión entre nucleótidos vecinos va en verde');
+    assert.ok(arn || !d.atomos.some(a => a.t === 'U'), `${donde}: el ADN no lleva U`);
+    return d.enlaces.filter(x => x.discontinuo).reduce((x, e) => x + e.orden, 0);
+  };
+  const j = idea(NU).juega;
+  for (let gc = 0; gc <= 8; gc++) {
+    const d = j.dibujo({ gc, t: 6 }).datos, total = revisa(d, false, `juego ${gc}`);
+    assert.equal(d.enlaces.filter(e => e.discontinuo).length, 8); assert.equal(total, 2 * (8 - gc) + 3 * gc); assert.match(plano(j.lectura({ gc, t: 6 })), new RegExp(`8 pares unidos: ${total} puentes`));
+    assert.equal(j.mision.logrado({ gc, t: 6 }), total === 21); assert.equal(j.dibujo({ gc, t: 0 }).datos.enlaces.filter(e => e.discontinuo).length, 0);
+    assert.match(plano(j.lectura({ gc, t: 0 })), /^0 s · 0 pares unidos: 0 puentes/);
+  }
+  assert.equal(2 * 3 + 3 * 5, 21); assert.match(j.mision.bien, /3 pares con A y 5 pares con G dan 6 \+ 15 = 21/);
+  const mesa = U.laboratorio.find(m => m.id === 'hebra-y-pares');
+  for (let at = 1; at <= 5; at++) for (let gc = 0; gc <= 5; gc++) for (const abajo of ['adn', 'arn']) {
+    const d = mesa.dibujo({ at, gc, abajo }).datos, total = revisa(d, abajo === 'arn', `mesa ${at} ${gc} ${abajo}`);
+    assert.equal(total, 2 * at + 3 * gc); assert.match(plano(mesa.lectura({ at, gc, abajo })), new RegExp(`^${at + gc} par(es)? .* ${total} puentes de hidrógeno$`));
+    const abajoT = d.atomos.filter(a => /b\d+$/.test(a.id)).map(a => a.t); assert.equal(abajoT.includes('T'), abajo === 'adn' && at >= 1); assert.equal(abajoT.includes('U'), abajo === 'arn');
+    assert.ok(Math.max(...d.atomos.map(a => a.x)) * d.escala <= 262);
+  }
+  assert.doesNotMatch(plano([mesa.consigna, mesa.invitaciones.map(r => [r.texto, r.bien, r.pista || ''])]), /%|tanta|porcentaje/);
+  assert.ok(mesa.invitaciones[0].logrado({ at: 2, gc: 5, abajo: 'adn' }) && mesa.invitaciones[0].logrado({ at: 5, gc: 3, abajo: 'adn' }) && !mesa.invitaciones[0].logrado({ at: 3, gc: 2, abajo: 'adn' }));
+  assert.equal(3 * 5 + 2, 17); assert.ok(mesa.invitaciones[3].logrado({ at: 1, gc: 5, abajo: 'adn' }));
+  for (const f of [idea(NU).predice.dibujo, idea(NU).predice.revelar, idea(NU).mundo.figura, ...idea(NU).ejemplos.map(e => e.figura).filter(Boolean)]) revisa(Object.assign({}, f.datos, { enlaces: f.datos.enlaces.filter(e => !/\?/.test(f.datos.atomos.find(a => a.id === e.b).t)) }), /ARN/.test(plano(f.datos.textos.map(t => t.t))), 'figura');
+  const mira = idea(NU).mira.datos; revisa(Object.assign({}, mira, { atomos: mira.atomos.filter(a => a.id[0] === 'p'), enlaces: mira.enlaces.filter(e => e.a[0] === 'p') }), false, 'Mira');
+  // «Mira»: el fosfodiéster une el 3′ con el 5′; la hebra de ARN lleva U y ninguna T; la desoxirribosa es la ribosa sin un O.
+  assert.match(plano(idea(NU).mira.pasos[1].texto), /carbono 3′ de un azúcar con el carbono 5′ del siguiente.*fosfodiéster/);
+  const arn = mira.atomos.filter(a => a.id[0] === 'r').map(a => a.t); assert.ok(arn.includes('U') && !arn.includes('T'));
+  const eq = plano(idea(NU).mira.pasos[5].ecuacion); assert.match(eq, /^ADN: C₅H₁₀O₄ y ARN: C₅H₁₀O₅$/); assert.match(plano(idea(NU).mira.pasos[5].texto), /carbono 2′: la ribosa tiene ahí un OH y la desoxirribosa, solo un H/);
+  assert.equal(pesa(cuenta('C₅H₁₀O₅')), 150); assert.equal(pesa(cuenta('C₅H₁₀O₄')), 134); trae(NU, 10, 150); trae(NU, 10, 134);
+});
+test('ácidos nucleicos: porcentajes y cuentas, rehechos contando bases', () => {
+  // Un ADN de 1000 pares con el porcentaje dado de una base: se arman los pares y se cuentan las cuatro.
+  const reparto = (base, pc) => { const PAR = { A: 'T', T: 'A', G: 'C', C: 'G' }, c = { A: 0, T: 0, G: 0, C: 0 }, k = 2000 * pc / 100; c[base] = k; c[PAR[base]] = k; const otra = 'ATGC'.split('').find(b => c[b] === 0); c[otra] = (2000 - 2 * k) / 2; c[PAR[otra]] = c[otra]; return Object.fromEntries(Object.entries(c).map(([b, v]) => [b, v / 20])); };
+  const i = idea(NU);
+  assert.equal(reparto('A', 30).G, 20); assert.equal(plano(i.predice.opciones.find(o => o.correcta).texto), 'El 20 %');
+  assert.deepEqual(i.predice.opciones.map(o => plano(o.texto)), ['El 20 %', `El ${reparto('A', 30).T} %`, `El ${100 - 30} %`, `El ${100 - 2 * 30} %`]);
+  const tx = d => plano(d.datos.textos.map(x => x.t + ' ')); assert.doesNotMatch(tx(i.predice.dibujo), /20/); assert.match(tx(i.predice.revelar), /30 % 30 % 20 % 20 %/);
+  const antes = plano([i.titulo, i.pregunta, i.lee.tarjetas.map(t => [t.titulo, ' ', t.texto, ' ']), i.juega.consigna, i.juega.voz, i.juega.mision.texto, i.juega.mision.bien, i.juega.mision.pista, i.juega.leyenda.map(l => l.t)]);
+  assert.doesNotMatch(antes, /%|porcentaje|tanta|misma cantidad|frente a la (timina|citosina)|A con T|G con C|adenina con/i);
+  trae(NU, 2, 2 * 2 + 3 * 3); assert.equal(res(NU, 3), `${reparto('A', 22).T} %`); assert.equal(res(NU, 5), 'T–A–C'); assert.equal(res(NU, 6), `${reparto('C', 18).A} %`); trae(NU, 7, 2 * 30 + 3 * 20);
+  assert.equal(res(NU, 8), 'T–A–C–G–A'.split('–').map(b => ({ A: 'U', T: 'A', G: 'C', C: 'G' }[b])).join('–')); trae(NU, 9, (800 - 2 * 150) / 2);
+  { const A = 0.2 * 400, GC = 200 - A; trae(NU, 11, 2 * A + 3 * GC); assert.ok(idea(NU).ejemplos[10].alternativas.includes(`${3 * A + 2 * GC} puentes`)); }
+  { const r = reparto('T', 35); assert.equal(r.A, 35); assert.equal(r.G, 15); assert.equal(r.A + r.G, 50); trae(NU, 12, 'VFV'); }
+  trae(NU, 13, (30 + 20) / 2); trae(NU, 14, 12); trae(NU, 15, (2 * 1000 + 656) - (2 * 1000 + 504));
+  // «En el mundo»: con 65,6 % de GC, la adenina es la mitad del resto.
+  assert.equal(plano(i.mundo.pregunta.opciones.find(o => o.correcta).texto), `${String(reparto('G', 65.6 / 2).A).replace('.', ',')} %`); assert.match(i.mundo.fuente, /^Rev Peru Med Exp Salud Publica 33\(2\), 2016, y 37\(4\), 2020/);
+  assert.match(plano(i.mundo.parrafos), /65,6 %.*50,4 %/);
+  // La regla vale para la doble hebra y lo dice su condición.
+  assert.match(plano(i.regla.condicion), /doble hebra .* dos hebras juntas.* hebra sola.* ARN/);
+});
+test('ampliación: el glosario no pasa de 30, «base» del curso no se marca y cada idea nueva estrena dos palabras con su versión simple', () => {
+  assert.equal(U.glosario.length, 30); assert.ok(U.glosarioSin.includes('base'));
+  const G = require('../../../nucleo/glosario.js'), por = G.porIdea(U), k = id => U.ideas.findIndex(i => i.id === id);
+  assert.deepEqual(por[k(ES)].filter(e => e.simple).map(e => e.termino), ['estructura primaria', 'estructura secundaria']);
+  assert.deepEqual(por[k(NU)].filter(e => e.simple).map(e => e.termino), ['nucleótido', 'ARN']);
+  assert.ok(por[k(GR)].some(e => e.termino === 'saponificación'));
+  // Las palabras que no entraron al glosario se presentan en el texto de su idea.
+  const texto = id => plano([idea(id).lee.tarjetas.map(t => t.texto + ' '), idea(id).mira.pasos.map(p => p.texto + ' '), idea(id).regla.texto]);
+  for (const w of ['hélice α', 'lámina β', 'estructura terciaria', 'estructura cuaternaria']) assert.ok(texto(ES).includes(w), w);
+  for (const w of ['base nitrogenada', 'enlace fosfodiéster', 'hebra complementaria', 'uracilo', 'ribosa', 'desoxirribosa', 'doble hélice']) assert.ok(texto(NU).includes(w), w);
+  for (const w of ['aldosa', 'cetosa']) assert.ok(texto(AZ).includes(w), w); for (const w of ['saponificación', 'jabón']) assert.ok(texto(GR).includes(w), w);
+  assert.deepEqual(U.laboratorioIdeas['hebra-y-pares'], [NU]); for (const id of [ES, NU]) assert.ok(U.laboratorioIdeas['alimento-3d'].includes(id));
+  for (const l of ['A', 'T', 'G', 'U']) assert.ok(U.letras[l], l); assert.match(U.letras.C, /carbono.*citosina/);
 });

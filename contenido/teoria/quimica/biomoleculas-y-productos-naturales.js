@@ -20,6 +20,11 @@
  * la capa de agua); enlace que une unidades (glucosídico, éster, peptídico) verde c-d. En tinta: los O de una grasa, el
  * aceite, los rasgos de familia de la idea 5 y la longitud de onda λ, para que ningún color nombre dos cosas. El violeta
  * es solo el largo L de la mesa 3D.
+ * Ampliación del 24 dic 2026 (docs/etapa20/propuesta-quimica.biomoleculas-ampliacion.md): dos ideas nuevas, «Cuatro niveles
+ * de una proteína» y «ADN y ARN: bases en pareja», y, dentro de las ideas 1 y 2, la clasificación de los azúcares simples
+ * y la saponificación. Los colores no cambian de dueño: los aminoácidos numerados y las bases A, T, G, C, U son unidades
+ * (turquesa); el enlace fosfodiéster une unidades (verde); los puentes de hidrógeno van punteados y en tinta, como las
+ * atracciones de la proteína plegada; los porcentajes de bases, en tinta.
  * Datos: las masas salen de las fórmulas en el motor de la práctica (C 12, H 1, O 16, N 14). Energía por gramo, 17, 17 y
  * 37 kJ (Codex CXG 2-1985). λ: butadieno 217 y hexatrieno 258 nm (OpenStax, Organic Chemistry 14.8), β-caroteno, 11 dobles,
  * 455 nm (14.9), eteno 171 nm. Fuentes y decisiones: docs/tanda-b3/propuesta-biomoleculas-y-productos-naturales.md.
@@ -112,7 +117,8 @@
   const milesEn = x => (typeof x === 'string' ? conMiles(x) : Array.isArray(x) ? x.map(milesEn)
     : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === '_datos' || k === 'id' || k === 'tipo' ? v : milesEn(v)])) : x);
   const caso = (tipos, s, banco) => { const tipo = tipos[((s % tipos.length) + tipos.length) % tipos.length]; return milesEn(MP.construir(tipo, MP.crear(`biom-teoria|${tipo}|${s}`), banco)); };
-  const de = idea => MP.TIPOS_POR_IDEA[idea];
+  // Solo los tipos que la regla de la idea enuncia (los demás viven en la práctica: MP.SOLO_PRACTICA).
+  const de = idea => MP.TIPOS_TEORIA[idea];
   function desdeGenerador(tipos, s) {
     const o = caso(tipos, s, 'ahoraTu');
     return { pregunta: tt([...o.enunciado, ' ', ...o.pregunta].join('')), datos: o.datos.slice(),
@@ -165,13 +171,25 @@
     c.textos.push({ x: medio, y: cortada ? 2.0 : 1.05, t: 'Xil: xilosa' });
     return mol(Object.assign(c, { escala: 30, alto: 150 }));
   };
+  // Glucosa y fructosa en cadena abierta, grupo por grupo (los grupos de cada una suman C₆H₁₂O₆: lo comprueba la prueba).
+  const ABIERTA = { glucosa: ['CHO', 'CHOH', 'CHOH', 'CHOH', 'CHOH', 'CH₂OH'], fructosa: ['CH₂OH', 'C=O', 'CHOH', 'CHOH', 'CHOH', 'CH₂OH'] };
+  function abiertas() {
+    const atomos = [], enlaces = [], textos = [];
+    Object.keys(ABIERTA).forEach((k, c) => {
+      const x = -0.45 + 2.5 * c;
+      ABIERTA[k].forEach((t, i) => { atomos.push({ id: `${k[0]}${i}`, t, x, y: -0.35 + 0.78 * i, hasta: 0 }); if (i) enlaces.push({ a: `${k[0]}${i - 1}`, b: `${k[0]}${i}`, orden: 1, hasta: 0 }); });
+      textos.push({ x, y: -1.15, t: k, hasta: 0 }, { x: x - 0.95, y: -0.35, t: '1', color: 'i', hasta: 0 }, { x: x - 0.95, y: 0.43, t: '2', color: 'i', hasta: 0 });
+    });
+    return { atomos, enlaces, textos };
+  }
   const DGlc = MP.DAzucar(MP.AZUCAR.glucosa), promedio = n => f(masaPoli(n) / n, 1);
   const EJEMPLOS_AZU = [
     ej(1, 'La maltosa', 'La maltosa se forma cuando dos glucosas se unen con un enlace glucosídico. ¿Cuántas moléculas de agua salen?', [D.enlGluc], ['Entre dos azúcares hay una sola unión, y en cada unión sale un agua.'], 'Sale 1 molécula de agua.', filaDe(rep('Glc', 2))),
     ej(1, 'Cinco en fila', 'Una cadena abierta tiene cinco glucosas. ¿Cuántos enlaces glucosídicos hay entre ellas?', [D.enlGluc, D.abierta], [['Cada glucosa se une con la siguiente, y la última ya no tiene otra a su lado.', '5 − 1 = 4']], '4 enlaces glucosídicos', filaDe(rep('Glc', 5))),
     ej(1, 'La masa de una glucosa', 'La glucosa tiene la fórmula C₆H₁₂O₆. ¿Cuál es su masa molecular M?', ['Masas de los átomos: C, 12 u; H, 1 u; O, 16 u'], [['Multiplico el número de átomos de cada elemento por su masa y sumo.', 'M = 6 · 12 + 12 · 1 + 6 · 16 = 180 u']], 'M = 180 u'),
-    ej(1, 'Separar una cadena', 'Una cadena de cuatro glucosas se hidroliza por completo. ¿Cuántas moléculas de agua entran?', ['Hidrolizar: cortar un enlace con una molécula de agua', D.abierta], [['La cadena tiene tres enlaces. Para cortar cada uno entra un agua.', '4 − 1 = 3']], 'Entran 3 moléculas de agua.', filaDe(rep('Glc', 4))),
-    ej(1, 'De los enlaces a los azúcares', 'Una cadena abierta tiene 9 enlaces glucosídicos. ¿Cuántos azúcares la forman?', [D.enlGluc, D.abierta], [['En una fila abierta hay un azúcar más que enlaces.', '9 + 1 = 10']], '10 azúcares'),
+    // Ampliación (24 dic): dos ejemplos de clasificación (aldosa o cetosa; triosa a hexosa). Cortar una cadena sigue en los niveles 2 y 3.
+    ej(1, 'Glucosa y fructosa', 'La glucosa y la fructosa tienen la misma fórmula, C₆H₁₂O₆. En su cadena abierta, la glucosa tiene el grupo C=O en el carbono 1 y la fructosa, en el carbono 2. ¿Cuál es la aldosa y cuál la cetosa?', [D.carbonilo], ['El carbono 1 es un extremo de la cadena, y el carbono 2 es un carbono interior.'], 'La glucosa es una aldosa y la fructosa, una cetosa.'),
+    ej(1, 'Un azúcar de cinco carbonos', 'La ribosa tiene la fórmula C₅H₁₀O₅, y en su cadena abierta el grupo C=O está en un extremo. ¿Cómo se clasifica?', [D.carbonilo, D.carbonos], ['Por su C=O en un extremo es una aldosa, y con cinco carbonos es una pentosa. El nombre junta las dos cosas.'], 'Es una aldopentosa.'),
     ej(2, 'Tres glucosas', 'La maltotriosa es una cadena abierta de tres glucosas. ¿Cuál es su masa molecular M?', [DGlc, D.agua], [['Hay dos enlaces, así que salen dos aguas. Se restan de la suma de las tres glucosas.', 'M = 3 · 180 − 2 · 18 = 504 u']], 'M = 504 u', filaDe(rep('Glc', 3), { masas: rep('180 u', 3) })),
     ej(2, 'La sacarosa al revés', 'La sacarosa, el azúcar de mesa, tiene masa 342 u. Al hidrolizarse da una glucosa y una fructosa. ¿Cuánto suman las masas de esos dos azúcares?', ['La sacarosa tiene un solo enlace glucosídico', D.agua], [['Para cortar el enlace entra un agua, y su masa queda repartida entre los dos azúcares.', '342 + 18 = 360 u']], '360 u', filaDe(['Glc', 'Fru'])),
     ej(2, 'Cuatro xilosas', 'En la madera hay cadenas de xilosa, un azúcar de cinco carbonos. ¿Cuál es la masa molecular M de una cadena abierta de cuatro xilosas?', [MP.DAzucar(MP.AZUCAR.xilosa), D.agua], [['Cuatro azúcares en fila tienen tres enlaces y sueltan tres aguas.', 'M = 4 · 150 − 3 · 18 = 546 u']], 'M = 546 u', filaDe(rep('Xil', 4), { masas: rep('150 u', 4) })),
@@ -239,6 +257,8 @@
     },
     mira: {
       datos: mol(juntar(
+        // Ampliación (24 dic): antes de unirlas, la glucosa y la fructosa en cadena abierta (corte 0), para clasificarlas.
+        abiertas(),
         // Lector en frío (23 dic): en el paso 1 las dos glucosas van sin línea verde, porque el texto dice «sueltas».
         cadena(['Glc', 'Glc'], { aguas: false, unidas: false, desde: 1, hasta: 1, pref: 'a', paso: 2.4 }),
         cadena(['Glc', 'Glc'], { desde: 2, pref: 'b' }),
@@ -246,6 +266,8 @@
       )).datos,
       voz: 'Sigamos el inventario: azúcares, enlaces y aguas.',
       pasos: [
+        { estado: { corte: 0 }, texto: 'Un azúcar simple tiene un grupo C=O en su cadena abierta. Si está en un extremo, es una aldosa, como la glucosa; si está en un carbono interior, es una cetosa, como la fructosa.', ecuacion: ['las dos: C₆H₁₂O₆'] },
+        { estado: { corte: 0 }, texto: 'También se nombran por sus carbonos: triosa con 3, tetrosa con 4, pentosa con 5 y hexosa con 6. La glucosa es una aldohexosa y la fructosa, una cetohexosa.', ecuacion: ['aldosa o cetosa + número de carbonos'] },
         { estado: { corte: 1 }, texto: 'Hay dos glucosas sueltas, de 180 u cada una.', ecuacion: ['2 · 180 = 360 u'] },
         { estado: { corte: 2 }, texto: 'Al unirse se forma un enlace glucosídico y sale un agua. Lo que queda es la maltosa.', ecuacion: ['360 − 18 = 342 u'] },
         { estado: { corte: 3 }, texto: 'Con cuatro glucosas hay tres enlaces, así que salen tres aguas.', ecuacion: [MV, ` = 4 · 180 − 3 · 18 = ${masaPoli(4)} u`] },
@@ -343,10 +365,12 @@
   }
   const DGlic = `Glicerol, C₃H₈O₃: ${GLIC} u`, DAc = k => MP.DGraso(MP.GRASO[k]);
   const DDobles = 'Dobles enlaces C=C por cadena: palmítico y esteárico, ninguno; oleico, uno; linoleico, dos';
+  const SAL_EST = MP.salDe(MP.GRASO.estearico), SAL_PAL = MP.salDe(MP.GRASO.palmitico);
   const EJEMPLOS_GRA = [
     ej(1, 'El glicerol por dentro', 'El glicerol tiene la fórmula C₃H₈O₃. ¿Cuál es su masa molecular M?', ['Masas de los átomos: C, 12 u; H, 1 u; O, 16 u'], [['Multiplico el número de átomos de cada elemento por su masa y sumo.', 'M = 3 · 12 + 8 · 1 + 3 · 16 = 92 u']], 'M = 92 u', GL([null, null, null])),
     ej(1, 'Un OH para cada ácido', 'Una molécula de glicerol se une con tres de ácido oleico. ¿Cuántos ésteres se forman?', ['El glicerol tiene tres grupos OH; cada ácido graso, un COOH', D.enlEster], ['Cada ácido ocupa un OH del glicerol y forma con él un éster. Hay tres ácidos para tres OH.'], 'Se forman 3 ésteres.', sueltas(['oleico', 'oleico', 'oleico'])),
-    ej(1, 'Un solo ácido', 'Una molécula de glicerol se une con una sola de ácido palmítico. ¿Cuántos OH del glicerol quedan libres?', ['El glicerol tiene tres grupos OH', D.enlEster], [['El ácido ocupa uno de los tres OH. Los otros dos siguen sin unirse.', '3 − 1 = 2']], 'Quedan 2 OH libres.', sueltas(['palmitico'])),
+    // Ampliación (24 dic): la saponificación entra en este ejemplo, en uno de nivel 3 y en dos pasos de «Mira».
+    ej(1, 'Hacer jabón', 'Una molécula de grasa reacciona por completo con hidróxido de sodio, NaOH. ¿Cuántos NaOH gasta y cuántas moléculas de glicerol se forman?', [D.sapon], ['La grasa tiene tres ésteres, y cada uno gasta un NaOH. El glicerol es uno solo y queda libre.'], 'Gasta 3 NaOH y se forma 1 glicerol.'),
     ej(1, 'Con dobles o sin dobles', 'La cadena del ácido linoleico tiene dos dobles enlaces entre carbonos. ¿Es un ácido graso saturado o insaturado?', ['Saturado: solo enlaces simples entre sus carbonos'], ['Un ácido saturado no tiene ningún doble enlace entre carbonos, y este tiene dos.'], 'Es insaturado.'),
     ej(1, 'Cuál es la líquida', 'Una grasa se formó con tres ácidos esteáricos y otra, con tres oleicos. A temperatura ambiente, una es sólida y la otra líquida. ¿Cuál es la líquida?', [DDobles], ['Los dobles cis doblan las cadenas del oleico, y dobladas se acomodan peor unas junto a otras. Las del esteárico son rectas y se juntan bien.'], 'La que se formó con ácido oleico.', GL(rep('oleico', 3))),
     ej(2, 'Tres palmíticos', 'Una grasa se forma con glicerol y tres moléculas de ácido palmítico. ¿Cuál es su masa molecular M?', [DGlic, DAc('palmitico'), D.agua], [['Sumo las cuatro piezas y resto las tres aguas que salen.', 'M = 92 + 3 · 256 − 3 · 18 = 806 u']], 'M = 806 u', GL(rep('palmitico', 3))),
@@ -357,8 +381,8 @@
       enlaces: [['g0', 'g1'], ['g1', 'g2']].map(([a, b]) => ({ a, b, orden: 1 })).concat([0, 1, 2].map(i => ({ a: `g${i}`, b: `a${i}`, orden: 1, color: 'd' }))), textos: [{ x: 1.4, y: 4.2, t: 'línea verde: unión éster', color: 'd' }], escala: 34, alto: 200 })),
     ej3('De la grasa al ácido', 'Una grasa con tres ácidos iguales tiene M = 722 u. ¿Cuál es la masa de cada molécula del ácido?', [DGlic, D.agua], [['Devuelvo las tres aguas, quito el glicerol y reparto entre tres.', '(722 + 54 − 92) ÷ 3 = 228 u']],
       '228 u', [['210 u', 'no devuelve el agua que soltó cada ácido'], ['192 u', 'resta las aguas otra vez'], ['216 u', 'devuelve una sola agua para los tres'], ['342 u', 'reparte entre dos ácidos']], 'C'),
-    ej3('La que queda líquida', '¿Cuál de estas grasas es más probable que sea líquida a temperatura ambiente?', [DDobles], ['Busco la grasa con más dobles en sus cadenas, porque son las que más se doblan. La A tiene seis dobles, dos en cada cadena.'],
-      'Tres linoleicos', [['Tres esteáricos', 'no tiene ningún doble'], ['Tres palmíticos', 'tampoco tiene dobles'], ['Dos palmíticos y un oleico', 'tiene un solo doble en toda la molécula'], ['Dos esteáricos y un oleico', 'también tiene un solo doble']], 'A'),
+    ej3('Jabón de una grasa', 'Se saponifican 445 g de triestearina, una grasa de 890 g/mol, con NaOH de sobra. ¿Qué masa de jabón se obtiene?', [D.sapon, `Jabón: estearato de sodio, ${SAL_EST.f}, ${SAL_EST.M} g/mol`], [['Son 445 ÷ 890 = 0,5 mol de grasa, y cada mol de grasa da 3 mol de jabón.', `3 · 0,5 · ${SAL_EST.M} = 459 g`]],
+      '459 g', [['153 g', 'cuenta una sola sal por cada grasa'], ['445 g', 'supone que el jabón pesa lo mismo que la grasa'], ['505 g', 'suma el NaOH a la grasa y no quita el glicerol'], ['426 g', 'usa la masa del ácido y no la de su sal de sodio']], 'A'),
     ej3('Tres afirmaciones', 'Sobre una grasa con tres ácidos oleicos: I. Es un polímero. II. Tiene tres ésteres. III. Al hidrolizarla entera entran tres aguas. ¿Cuál es la secuencia de verdadero (V) y falso (F)?', ['Polímero: cadena de muchas unidades pequeñas repetidas', D.enlEster], ['Son cuatro piezas y no muchas unidades en fila: I es falsa. Hay un éster por ácido: II es verdadera. Entra un agua por cada éster: III es verdadera.'],
       'FVV', [['VVV', 'toma la grasa por un polímero'], ['VVF', 'la toma por un polímero y olvida el agua de la hidrólisis'], ['FVF', 'olvida que cortar un éster necesita agua'], ['FFV', 'no cuenta un éster por cada ácido']], 'E', GL(rep('oleico', 3))),
     ej3('La fórmula de la grasa', 'La tripalmitina se forma con glicerol, C₃H₈O₃, y tres ácidos palmíticos, C₁₆H₃₂O₂. ¿Cuál es su fórmula molecular?', ['Agua: H₂O', 'El glicerol tiene tres grupos OH; cada ácido graso, un COOH'], [['Las piezas suman C₅₁H₁₀₄O₉: 3 + 3 · 16 carbonos, 8 + 3 · 32 hidrógenos y 3 + 3 · 2 oxígenos. Salen tres aguas: se van seis H y tres O.', '104 − 6 = 98   ·   9 − 3 = 6']],
@@ -424,6 +448,9 @@
         { estado: { corte: 3 }, texto: 'Cada unión suelta un agua. Con tres ácidos salen tres.', ecuacion: ['3 · 18 = 54 u'] },
         { estado: { corte: 4 }, texto: 'La masa de la grasa es la suma de las cuatro piezas menos la de las aguas.', ecuacion: [MV, ` = 92 + 768 − 54 = ${masaGrasa('palmitico')} u`] },
         { estado: { corte: 4 }, texto: 'Al revés, para separar la grasa en sus piezas entra un agua por cada éster que se corta.', ecuacion: [`${masaGrasa('palmitico')} + 54 = 860 u`] },
+        // Ampliación (24 dic): la saponificación. Las masas, por mol: grasa + 3 NaOH = glicerol + 3 sales (lo recalcula la prueba).
+        { estado: { corte: 4 }, texto: 'Si los ésteres se cortan con hidróxido de sodio, NaOH, la reacción se llama saponificación. Cada éster gasta un NaOH: son tres por cada molécula de grasa.', ecuacion: ['grasa + 3 NaOH → glicerol + 3 sales'] },
+        { estado: { corte: 4 }, texto: 'Las tres sales de sodio de los ácidos grasos son el jabón. La masa se conserva entre todos: la grasa y el NaOH pesan lo mismo que el glicerol y el jabón.', ecuacion: [`${masaGrasa('palmitico')} + 3 · ${MP.NAOH} = ${GLIC} + 3 · ${SAL_PAL.M}`] },
       ],
     },
     regla: {
@@ -586,7 +613,323 @@
     ahoraTu: { voz: 'Primero cuenta los enlaces que había.', generar: s => desdeGenerador(de('peptidos-plegado'), s) },
   };
 
-  // ---------- Idea 4: vitaminas: se disuelven en grasa o en agua ----------
+  // ---------- Idea 4 (ampliación, 24 dic 2026): los cuatro niveles de estructura de una proteína ----------
+  // Cambia: la forma de un tramo (estirada, hélice α, lámina β) y cuántos aminoácidos tiene · Permanece: los enlaces
+  // peptídicos, uno menos que aminoácidos · Progresa: orden, tramo, cadena entera, varias cadenas · Se reserva: qué decide
+  // el plegado (el orden de los aminoácidos), que es lo que se predice · Debe verse: que al cambiar la forma solo
+  // cambian las líneas punteadas.
+  // El dibujo es un esquema plano. En la hélice, cada aminoácido se une por un puente de hidrógeno con el cuarto que le
+  // sigue (i con i + 4): son n − 4, y los puentes corren paralelos al eje, de una vuelta a la siguiente; aquí la vuelta se
+  // dibuja con 4 aminoácidos (la real tiene 3,6). En la lámina, una punteada por pareja enfrentada es el promedio (en la
+  // real se alternan parejas con dos puentes y parejas sin ninguno): por eso la lectura no los cuenta ni se preguntan.
+  const FORMAS = { estirada: 'estirada', helice: 'hélice α', lamina: 'lámina β' };
+  const sitio = (forma, i, n) => {
+    if (forma === 'helice') { const th = i * Math.PI / 2; return [0.62 * i, 1.2 * Math.sin(th) + 0.4 * Math.cos(th)]; }
+    if (forma === 'lamina') { const h = Math.ceil(n / 2); return i < h ? [0.62 * 5.5 + 0.95 * (i - (h - 1) / 2), -0.75] : [0.62 * 5.5 + 0.95 * (n - 1 - i - (h - 1) / 2), 0.75]; }
+    return [0.62 * i, i % 2 ? 0.35 : -0.35];
+  };
+  const parejasDe = (forma, n) => (forma === 'helice' ? Array.from({ length: MP.puentesHelice(n) }, (_, i) => [i, i + 4])
+    : forma === 'lamina' ? Array.from({ length: Math.ceil(n / 2) - 1 }, (_, j) => [j, n - 1 - j]) : []);
+  // Con t, la cadena parte estirada, toma su forma entre 0,3 s y 1,8 s y los puentes aparecen uno por uno hasta 4,8 s.
+  const puentesVistos = (forma, n, t) => { const K = parejasDe(forma, n).length; return t === undefined ? K : t < 2 ? 0 : Math.min(K, Math.floor((t - 2) / 2.8 * K + 1e-9)); };
+  function tramoAa(n, forma, t, { pref = 'u', desde, hasta, x0 = 0, y0 = 0, rot } = {}) {
+    const ex = o => Object.assign(o, desde !== undefined ? { desde } : {}, hasta !== undefined ? { hasta } : {});
+    const a = t === undefined ? 1 : suave((t - 0.3) / 1.5), vistos = puentesVistos(forma, n, t);
+    const atomos = Array.from({ length: n }, (_, i) => { const p = sitio('estirada', i, n), q = sitio(forma, i, n);
+      return ex({ id: `${pref}${i}`, t: rot ? rot[i] : String(i + 1), x: x0 + p[0] + a * (q[0] - p[0]), y: y0 + p[1] + a * (q[1] - p[1]), color: 'i' }); });
+    const enlaces = Array.from({ length: n - 1 }, (_, i) => ex({ a: `${pref}${i}`, b: `${pref}${i + 1}`, orden: 1, color: 'd' }));
+    parejasDe(forma, n).slice(0, vistos).forEach(([i, j]) => enlaces.push(ex({ a: `${pref}${i}`, b: `${pref}${j}`, discontinuo: true })));
+    return { atomos, enlaces, textos: [] };
+  }
+  // Mueve una figura para que su centro quede en el origen: así las etapas de «Mira» se dibujan en el mismo sitio.
+  const centrar = (p, dy = 0) => {
+    const xs = p.atomos.map(a => a.x), ys = p.atomos.map(a => a.y), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2 - dy;
+    for (const q of [...p.atomos, ...(p.textos || [])]) { q.x -= cx; q.y -= cy; }
+    return p;
+  };
+  const tramoVivo = val => mol(Object.assign(tramoAa(Math.round(val.n), val.forma, val.t), { escala: 36, alto: 200,
+    // Dos anclas invisibles fijan el encuadre mientras la cadena cambia de forma.
+    textos: [{ x: 0, y: -1.6, t: '', hasta: -1 }, { x: 0.62 * 11, y: 1.6, t: '', hasta: -1 }] }));
+  const manijaTramo = val => { const q = sobre(tramoVivo(val), `u${Math.round(val.n) - 1}`, 0); return { x: q.x + (val.forma === 'lamina' ? -26 : 26), y: q.y }; };
+  // Una cadena entera, ya plegada, en nueve bloques (para la terciaria y la cuaternaria de «Mira»).
+  function ovillo(pref, { x0 = 0, desde, hasta } = {}) {
+    const ex = o => Object.assign(o, desde !== undefined ? { desde } : {}, hasta !== undefined ? { hasta } : {});
+    const atomos = Array.from({ length: 9 }, (_, i) => { const f0 = Math.floor(i / 3), c = f0 % 2 ? 2 - (i % 3) : i % 3; return ex({ id: `${pref}${i}`, t: String(i + 1), x: x0 + 1.15 * c, y: 1.15 * f0, color: 'i' }); });
+    const enlaces = Array.from({ length: 8 }, (_, i) => ex({ a: `${pref}${i}`, b: `${pref}${i + 1}`, orden: 1, color: 'd' }));
+    enlaces.push(ex({ a: `${pref}0`, b: `${pref}5`, discontinuo: true }), ex({ a: `${pref}4`, b: `${pref}7`, discontinuo: true }));
+    return { atomos, enlaces, textos: [] };
+  }
+  const EJEMPLOS_EST = [
+    ej(1, 'Lo que dice una línea', 'Un péptido se escribe Gly–Ala–Ser–Val. ¿Qué nivel de estructura describe esa línea?', [D.niveles], ['La línea solo dice en qué orden están unidos los aminoácidos, y ese orden es la estructura primaria.'], 'La estructura primaria.', filaDe(['Gly', 'Ala', 'Ser', 'Val'])),
+    ej(1, 'Una hélice corta', 'Un tramo de 9 aminoácidos está enrollado en hélice α. ¿Cuántos puentes de hidrógeno sostienen la hélice?', [D.helice], [['El aminoácido 1 se une con el 5, el 2 con el 6, y así hasta el 5, que se une con el 9. Los cuatro últimos no tienen un cuarto aminoácido adelante.', '9 − 4 = 5']], '5 puentes de hidrógeno',
+      mol(Object.assign(tramoAa(9, 'estirada'), { textos: [{ x: 2.48, y: 1.2, t: 'los 9 aminoácidos, en orden' }], escala: 30, alto: 130 }))),
+    ej(1, 'Cuatro cadenas que encajan', 'La hemoglobina está formada por cuatro cadenas plegadas que encajan entre sí. ¿Qué nivel de estructura describe ese encaje?', [D.niveles], ['Se habla de cómo se juntan varias cadenas que ya están plegadas. Ese es el nivel más grande: la estructura cuaternaria.'], 'La estructura cuaternaria.'),
+    ej(1, 'La clara cocida', 'Al cocinar la clara de un huevo, sus proteínas se desnaturalizan. ¿Qué nivel de estructura conservan?', [D.nivelesQue, D.procesos], ['Desnaturalizar deshace el plegado y la unión entre cadenas, pero no corta enlaces peptídicos. El orden de los aminoácidos queda como estaba.'], 'Conservan la estructura primaria.'),
+    ej(1, 'Tramos lado a lado', 'En la seda, muchos tramos de cadena quedan lado a lado, unidos por puentes de hidrógeno. ¿De qué nivel de estructura se trata?', [D.niveles], ['Se describe la forma que toman unos tramos de la cadena: es una lámina β, que pertenece a la estructura secundaria.'], 'De la estructura secundaria.',
+      mol(Object.assign(centrar(tramoAa(8, 'lamina')), { escala: 34, alto: 130 }))),
+    ej(2, 'Con quién se une', 'En una hélice α, el C=O del aminoácido 7 forma un puente de hidrógeno. ¿Con el N–H de qué aminoácido lo forma?', [D.helice], [['El puente va al cuarto aminoácido que le sigue en la cadena.', '7 + 4 = 11']], 'Con el del aminoácido 11.'),
+    ej(2, 'Enlaces y puentes', 'Un tramo de 30 aminoácidos forma una sola hélice α. ¿Cuántos enlaces peptídicos y cuántos puentes de hidrógeno de la hélice tiene?', [D.enlPep, D.helice], [['Los enlaces peptídicos unen aminoácidos vecinos, así que hay uno menos que aminoácidos.', '30 − 1 = 29'], ['Los puentes saltan al cuarto aminoácido, y los cuatro últimos no forman ninguno.', '30 − 4 = 26']], '29 enlaces peptídicos y 26 puentes de hidrógeno'),
+    ej(2, 'De los puentes al tramo', 'Una hélice α está sostenida por 16 puentes de hidrógeno. ¿Cuántos aminoácidos tiene ese tramo?', [D.helice], [['En una hélice hay cuatro aminoácidos más que puentes.', '16 + 4 = 20']], '20 aminoácidos'),
+    ej(2, 'Lo que el calor deshace', 'Una proteína es una sola cadena de 50 aminoácidos y tiene una hélice α de 14. Se desnaturaliza por completo. ¿Cuántos puentes de hidrógeno de la hélice se deshacen y cuántos enlaces peptídicos quedan?', [D.helice, D.procesos], [['La hélice tenía cuatro puentes menos que aminoácidos, y se deshacen todos.', '14 − 4 = 10'], ['Los enlaces peptídicos de la cadena no se cortan.', '50 − 1 = 49']], 'Se deshacen 10 puentes y quedan 49 enlaces peptídicos.'),
+    ej(2, 'Dos hélices en una cadena', 'Una cadena tiene dos hélices α separadas: una de 12 aminoácidos y otra de 18. ¿Cuántos puentes de hidrógeno suman las dos hélices?', [D.helice], [['Se resta cuatro en cada hélice, porque cada una tiene sus propios cuatro aminoácidos finales.', '(12 − 4) + (18 − 4) = 22']], '22 puentes de hidrógeno'),
+    ej3('Ocho hélices', 'Una proteína de una sola cadena tiene 8 hélices α separadas, que juntas suman 120 aminoácidos. ¿Cuántos puentes de hidrógeno de hélice tiene?', [D.helice], [['En cada hélice, los cuatro últimos aminoácidos no forman puente. Son ocho hélices, así que se resta cuatro ocho veces.', '120 − 8 · 4 = 88']],
+      '88 puentes', [['116 puentes', 'resta cuatro una sola vez, como si fuera una sola hélice'], ['112 puentes', 'resta uno por cada hélice, como con los enlaces peptídicos'], ['119 puentes', 'cuenta los enlaces peptídicos de una cadena de 120'], ['152 puentes', 'suma los 32 en lugar de restarlos']], 'C'),
+    ej3('Tres afirmaciones', 'Una proteína tiene 80 aminoácidos en dos cadenas abiertas y se desnaturaliza por completo. I. Pierde su estructura cuaternaria. II. Le quedan 78 enlaces peptídicos. III. Cambia su estructura primaria. ¿Cuál es la secuencia de verdadero (V) y falso (F)?', [D.nivelesQue, D.procesos], [['Las cadenas se separan y se despliegan: I es verdadera. No se corta ningún enlace y hay uno menos que aminoácidos en cada cadena: II es verdadera. El orden no cambia: III es falsa.', '80 − 2 = 78']],
+      'VVF', [['VVV', 'cree que al perder la forma cambia el orden de los aminoácidos'], ['VFF', 'cuenta los enlaces como si fuera una sola cadena'], ['FVF', 'cree que las cadenas siguen juntas'], ['VFV', 'resta una sola cadena y confunde la forma con el orden']], 'A'),
+    ej3('Calor o enzima', 'Una proteína es una cadena de 200 aminoácidos. Con calor, pierde su forma y conserva su masa. Con agua y una enzima, queda en 5 trozos. ¿Cuántos enlaces peptídicos se cortan en cada tratamiento?', [D.procesos, D.abierta], [['El calor solo desnaturaliza: no corta ninguno. Para dejar 5 trozos de una cadena hacen falta 4 cortes.', '5 − 1 = 4']],
+      'Con calor, 0; con la enzima, 4', [['Con calor, 199; con la enzima, 4', 'cree que perder la forma corta todos los enlaces'], ['Con calor, 0; con la enzima, 5', 'cuenta un corte por cada trozo'], ['Con calor, 0; con la enzima, 199', 'supone que la enzima deja aminoácidos sueltos'], ['Con calor, 4; con la enzima, 0', 'cambia un tratamiento por el otro']], 'E'),
+    ej3('De los enlaces a los puentes', 'Un tramo enrollado en hélice α tiene 23 enlaces peptídicos entre sus aminoácidos. ¿Cuántos puentes de hidrógeno sostienen la hélice?', [D.enlPep, D.helice], [['Con 23 enlaces peptídicos, el tramo tiene 24 aminoácidos. De ellos, los cuatro últimos no forman puente.', '23 + 1 − 4 = 20']],
+      '20 puentes', [['19 puentes', 'resta cuatro a los enlaces, sin pasar por los aminoácidos'], ['23 puentes', 'cuenta un puente por cada enlace peptídico'], ['24 puentes', 'cuenta un puente por cada aminoácido'], ['27 puentes', 'suma cuatro en lugar de restarlos']], 'B'),
+    ej3('Cuatro cadenas iguales', 'Una proteína tiene cuatro cadenas iguales. Cada una tiene 140 aminoácidos y, dentro, 7 hélices α que suman 100 aminoácidos. ¿Cuántos enlaces peptídicos y cuántos puentes de hélice tiene la proteína entera?', [D.enlPep, D.helice], [['En cada cadena hay 140 − 1 = 139 enlaces peptídicos y 100 − 7 · 4 = 72 puentes. Las cadenas son cuatro.', '4 · 139 = 556   ·   4 · 72 = 288']],
+      '556 enlaces y 288 puentes', [['559 enlaces y 288 puentes', 'resta un solo enlace, como si fuera una cadena'], ['556 enlaces y 384 puentes', 'resta cuatro una vez por cadena y no por hélice'], ['560 enlaces y 288 puentes', 'cuenta un enlace por aminoácido'], ['139 enlaces y 72 puentes', 'hace la cuenta de una sola cadena']], 'D'),
+  ];
+  const estructura = {
+    id: 'estructura-de-proteinas',
+    titulo: 'Cuatro niveles de una proteína',
+    pregunta: '¿Qué uniones sostienen cada nivel de la forma de una proteína?',
+    aprendizaje: 'Una proteína tiene hasta cuatro niveles de estructura; el orden de los aminoácidos es el primero, y desnaturalizarla deshace los otros tres sin cambiarlo.',
+    actividad: 'enrollar una cadena en hélice α y contar los puentes de hidrógeno que la sostienen.',
+    temas: ['Aminoácidos y proteínas'],
+    pieza: 'quim-molecula',
+    // Lee: los niveles como vocabulario (primaria y secundaria). No dice de qué depende el plegado ni qué nivel resiste
+    // al calor: lo primero se predice y lo segundo lo cuenta «Mira».
+    lee: {
+      tarjetas: [
+        { titulo: 'Más que una fila', texto: 'La hemoglobina lleva el oxígeno en tu sangre y la queratina forma tu pelo. Las dos son cadenas de aminoácidos, pero una es redondeada y la otra es una fibra. Para describir la forma de una proteína se usan hasta cuatro niveles, que van del más pequeño al más grande.' },
+        { titulo: 'El primer nivel', texto: 'La estructura primaria es el orden en que están unidos los aminoácidos, como el orden de las letras en una palabra. Se puede escribir en una línea, por ejemplo Gly–Ala–Ser, y en el juego se ve en los números de los bloques.' },
+        { titulo: 'Tramos con forma', texto: 'La estructura secundaria es la forma que toma un tramo de la cadena. Hay dos muy comunes: la hélice α, en la que el tramo se enrolla como un resorte, y la lámina β, en la que dos tramos quedan lado a lado.' },
+      ],
+    },
+    juega: {
+      consigna: 'Una cadena puede quedar estirada, enrollarse en hélice o doblarse en lámina. Cambia la forma y compara las líneas verdes con las punteadas.',
+      mision: { texto: 'Enrolla en hélice α una cadena que quede sostenida por 6 puentes de hidrógeno.', logrado: v => v.forma === 'helice' && MP.puentesHelice(Math.round(v.n)) === 6 && puentesVistos('helice', Math.round(v.n), v.t) === 6,
+        bien: 'Listo: hicieron falta 10 aminoácidos. Los cuatro últimos no tienen con quién formar su puente.', pista: 'Elige la hélice α, cambia el número de aminoácidos y espera a que aparezcan los puentes.' },
+      leyenda: [{ s: { v: 'c-i', t: '1, 2, 3…' }, t: 'aminoácidos en su orden; n es cuántos hay' }, { s: { v: 'c-d', t: 'línea verde' }, t: 'enlace peptídico' }, { s: 'línea punteada', t: 'puente de hidrógeno' }],
+      voz: 'Mira qué líneas cambian con la forma y cuáles no.',
+      controles: [{ id: 'forma', etiqueta: 'Forma', opciones: Object.keys(FORMAS).map(k => ({ valor: k, texto: FORMAS[k][0].toUpperCase() + FORMAS[k].slice(1) })), inicio: 'estirada' },
+        { id: 'n', etiqueta: 'n aminoácidos', color: 'c-i', min: 6, max: 12, paso: 1, inicio: 8, unidad: '', decimales: 0 }, TT],
+      dibujo: val => tramoVivo(val),
+      lectura: val => { const n = Math.round(val.n), k = puentesVistos(val.forma, n, val.t);
+        return [nV, ` = ${n}, ${FORMAS[val.forma]}: ${pl(n - 1, 'enlace peptídico', 'enlaces peptídicos')}`, val.forma === 'helice' ? ` y ${pl(k, 'puente', 'puentes')}` : val.forma === 'lamina' ? ' y puentes entre tramos' : ', sin puentes']; },
+      minimo: 3,
+      // Se agarra el último aminoácido y se tira para alargar la cadena; responden los enlaces verdes y los puentes. La
+      // manija va 26 px hacia fuera del último bloque (a la derecha; en la lámina, a la izquierda), donde no tapa a ninguno.
+      arrastres: [{ id: 'ultimo', etiqueta: 'último aminoácido: tira para alargar', color: 'c-i',
+        donde: manijaTramo,
+        mover: (pt, val) => ({ n: cercana([6, 7, 8, 9, 10, 11, 12], manijaTramo, pt, val, 'n') }) }],
+    },
+    predice: {
+      pregunta: 'Una proteína pequeña se calienta con cuidado y pierde su forma. Al enfriarla despacio, se pliega sola y queda igual que antes, con las mismas hélices. ¿Qué le indicó cómo volver a plegarse?',
+      datos: ['Con el calor se deshicieron sus puentes de hidrógeno', 'Sus enlaces peptídicos no se cortaron'],
+      voz: 'Piensa qué tenía la proteína mientras estuvo desplegada.',
+      opciones: [
+        { id: 'c', texto: 'El orden de sus aminoácidos, que nunca cambió', correcta: true },
+        { id: 'puentes', texto: 'Sus puentes de hidrógeno, que nunca se deshicieron', error: 'BM8', siFuera: 'Es cierto que los puentes de hidrógeno sostienen las hélices. Pero el calor los deshizo todos: por eso la proteína perdió su forma. Se formaron de nuevo al enfriar.' },
+        { id: 'agua', texto: 'El agua que la rodea, que guardó su molde', error: 'QM-MOLDE', siFuera: 'Es cierto que la proteína se pliega dentro del agua. Pero el agua no guarda la forma de cada proteína: es la misma agua para todas, y cada una se pliega a su manera.' },
+        { id: 'azar', texto: 'Nada: se plegó al azar y coincidió', error: 'QM-AZAR', siFuera: 'Es cierto que la cadena desplegada se mueve sin orden. Pero al azar casi nunca repetiría la misma forma, y esta proteína la recupera cada vez.' },
+      ],
+      dibujo: mol(Object.assign(tramoAa(10, 'estirada'), { textos: [{ x: 2.8, y: 1.3, t: 'desplegada: ¿cómo se pliega?' }], escala: 36, alto: 150 })),
+      revelar: mol(Object.assign(tramoAa(10, 'helice'), { textos: [{ x: 2.8, y: 2.3, t: 'el mismo orden, la misma hélice', color: 'i' }], escala: 36, alto: 200 })),
+      coincide: 'Coincide: los aminoácidos siguen en su orden, y ese orden decide dónde se forma cada hélice.',
+      noCoincide: 'Lo único que no cambió fue el orden de los aminoácidos. Ese orden decide dónde se forma cada hélice.',
+    },
+    mira: {
+      datos: (() => {
+        const e1 = centrar(tramoAa(8, 'estirada', undefined, { pref: 'a', desde: 1, hasta: 1 }));
+        const e2 = centrar(tramoAa(8, 'helice', undefined, { pref: 'b', desde: 2, hasta: 2 }));
+        const e3 = centrar(ovillo('c', { desde: 3, hasta: 3 }));
+        const e4 = centrar(juntar(ovillo('d', { desde: 4, hasta: 4 }), ovillo('e', { x0: 3.9, desde: 4, hasta: 4 })));
+        e4.enlaces.push({ a: 'd3', b: 'e5', discontinuo: true, desde: 4, hasta: 4 });
+        const e5 = centrar(juntar(tramoAa(9, 'estirada', undefined, { pref: 'f', desde: 5, hasta: 5 }), tramoAa(9, 'estirada', undefined, { pref: 'g', y0: 1.3, desde: 5, hasta: 5 })));
+        const e6 = centrar(juntar(tramoAa(9, 'estirada', undefined, { pref: 'h', desde: 6 }), tramoAa(9, 'estirada', undefined, { pref: 'k', y0: 1.3, desde: 6 })));
+        e6.enlaces = [];
+        e6.textos = [{ x: 0, y: 1.75, t: '+ 16 H₂O entran', color: 'h', desde: 6 }];
+        return mol(Object.assign(juntar(e1, e2, e3, e4, e5, e6), { escala: 36, alto: 210 })).datos;
+      })(),
+      voz: 'Subamos por los cuatro niveles, uno por uno.',
+      pasos: [
+        { estado: { corte: 1 }, texto: 'La estructura primaria es el orden de los aminoácidos. La sostienen los enlaces peptídicos, en verde, que son enlaces covalentes y resisten el calor de la cocina.', ecuacion: ['primaria: enlaces peptídicos'] },
+        { estado: { corte: 2 }, texto: 'En la estructura secundaria, un tramo se pliega. En la hélice α, el C=O de cada aminoácido forma un puente de hidrógeno con el N–H del cuarto que le sigue.', ecuacion: ['8 aminoácidos: 8 − 4 = 4 puentes'] },
+        { estado: { corte: 3 }, texto: 'La estructura terciaria es la forma completa de una cadena. La sostienen atracciones entre partes alejadas de la cadena y, a veces, uniones entre dos átomos de azufre.', ecuacion: ['terciaria: toda una cadena'] },
+        { estado: { corte: 4 }, texto: 'Algunas proteínas tienen varias cadenas plegadas que encajan entre sí: esa es la estructura cuaternaria. La hemoglobina, por ejemplo, tiene cuatro cadenas.', ecuacion: ['cuaternaria: varias cadenas'] },
+        { estado: { corte: 5 }, texto: 'Desnaturalizar deshace la estructura cuaternaria, la terciaria y la secundaria, porque sus uniones son débiles. La primaria queda igual, y por eso algunas proteínas pequeñas vuelven a plegarse solas.', ecuacion: ['2 cadenas de 9: siguen 16 enlaces peptídicos'] },
+        { estado: { corte: 6 }, texto: 'Hidrolizar es distinto: el agua corta los enlaces peptídicos. Se pierde también la estructura primaria y quedan los aminoácidos sueltos.', ecuacion: ['con 16 H₂O: 18 aminoácidos'] },
+      ],
+    },
+    regla: {
+      texto: 'La estructura primaria es el orden de los aminoácidos, unidos por enlaces peptídicos. La secundaria es el plegado de un tramo en hélice α o lámina β, con puentes de hidrógeno. La terciaria es la forma de toda una cadena y la cuaternaria, la unión de varias. Desnaturalizar deshace las tres últimas; hidrolizar corta la primaria.',
+      ecuacion: [{ llave: ['puentes = ', nV, ' − 4'], nota: 'en una hélice α' }, '   ·   ', { llave: ['enlaces = ', nV, ' − 1'], nota: 'en una cadena', color: 'c-d' }],
+      condicion: 'el tramo está entero dentro de una sola hélice α: cada puente va de un aminoácido al cuarto que le sigue, y los cuatro últimos no tienen con quién formarlo. Con varias hélices, se resta cuatro en cada una.',
+      voz: 'Cuatro niveles, y solo el primero resiste el calor.',
+    },
+    mundo: {
+      hecho: 'Del pelo que descarta una curtiembre se saca queratina',
+      parrafos: [
+        'Las curtiembres, que convierten pieles en cuero, descartan mucho pelo. Ese pelo es casi todo queratina, una proteína en fibras cuyas cadenas están unidas unas con otras por puentes de hidrógeno, por atracciones entre cargas y por puentes disulfuro, que son enlaces entre dos átomos de azufre.',
+        'Para aprovechar la queratina hay que soltar primero todas esas uniones. Una revisión hecha en el Perú cuenta que, al romper los puentes disulfuro con una sustancia que les cede electrones, se obtuvo queratina con buen rendimiento y de masa molecular alta.',
+      ],
+      figura: (() => {
+        const p = juntar(cadena(rep('Aa', 4), { aguas: false, pref: 'a', paso: 1.5 }), cadena(rep('Aa', 4), { aguas: false, pref: 'b', paso: 1.5, y: 1.7 }));
+        p.enlaces.push({ a: 'a1', b: 'b1', orden: 1 }, { a: 'a3', b: 'b3', discontinuo: true });
+        p.textos = [{ x: 0.75, y: 0.85, t: 'S–S' }, { x: 2.25, y: 3.0, t: 'S–S: puente disulfuro entre dos cadenas' }, { x: 2.25, y: 3.8, t: 'Aa: un aminoácido' }];
+        return mol(Object.assign(p, { escala: 30, alto: 190 }));
+      })(),
+      pregunta: {
+        texto: 'Después de romper los puentes disulfuro, ¿por qué la queratina sigue teniendo una masa molecular alta?',
+        opciones: [
+          { id: 'c', texto: 'Porque no se cortó ningún enlace peptídico: cada cadena sigue entera', correcta: true },
+          { id: 'trozos', texto: 'Porque el agua la cortó en trozos y cada trozo pesa más', error: 'BMH1', siFuera: 'Es cierto que cortar con agua agrega masa. Pero cada trozo pesaría mucho menos que la cadena entera, y aquí no se cortó ninguna cadena.' },
+          { id: 'vuelven', texto: 'Porque los puentes disulfuro se forman otra vez enseguida', error: 'BM8', siFuera: 'Es cierto que esos puentes pueden volver a formarse. Pero la masa de cada cadena no depende de ellos: depende de cuántos aminoácidos tiene.' },
+        ],
+        porque: 'Romper los puentes disulfuro separa una cadena de otra, pero no corta ninguna. La estructura primaria sigue igual, así que cada cadena conserva todos sus aminoácidos y casi toda su masa.',
+      },
+      fuente: 'Manglar 22(2), 2025, «Residuos de curtiembre y alternativas de aprovechamiento»: la queratina del pelo y la ruptura de sus enlaces.',
+    },
+    ejemplos: EJEMPLOS_EST,
+    resuelve: { generar: s => resolverDesde(de('estructura-de-proteinas'), s) },
+    ahoraTu: { voz: 'Primero decide si se habla de forma o de orden.', generar: s => desdeGenerador(de('estructura-de-proteinas'), s) },
+  };
+
+  // ---------- Idea 5 (ampliación, 24 dic 2026): ácidos nucleicos ----------
+  // Cambia: cuántos pares del tramo llevan G · Permanece: A frente a T con 2 puentes, G frente a C con 3 · Progresa:
+  // nucleótido, hebra, par de bases, doble hebra, ARN · Se reserva: los porcentajes (hay tanta A como T), que es lo que
+  // se predice · Debe verse: qué base queda frente a cuál y cuántas líneas punteadas lleva cada par.
+  // Colores: las bases, que son las unidades que se cuentan, en turquesa; la unión entre nucleótidos vecinos
+  // (fosfodiéster), en verde como todo enlace que une unidades; los puentes de hidrógeno, punteados y en tinta.
+  const ORDEN_GC = [1, 4, 6, 2, 7, 0, 5, 3];   // en qué lugar del tramo aparece cada par G–C al subir el control
+  const tramoADN = gc => Array.from({ length: 8 }, (_, j) => (ORDEN_GC.indexOf(j) < Math.round(gc) ? (j % 2 ? 'C' : 'G') : (j % 2 ? 'T' : 'A')));
+  // Dos hebras frente a frente. Con t, la de abajo se acerca base por base y sus puentes aparecen al tocarse.
+  function dobleHebra(sec, t, { arn = false, paso = 0.95, pref = 'h', desde, hasta, x0 = 0, y0 = 0, abajo } = {}) {
+    const ex = o => Object.assign(o, desde !== undefined ? { desde } : {}, hasta !== undefined ? { hasta } : {});
+    const U = sec.length, s = avanceU(t, U), comp = abajo || MP.complementaria(sec, arn), atomos = [], enlaces = [];
+    sec.forEach((b, j) => {
+      const q = qU(s, j);
+      atomos.push(ex({ id: `${pref}a${j}`, t: b, x: x0 + j * paso, y: y0 - 0.85, color: 'i' }), ex({ id: `${pref}b${j}`, t: comp[j], x: x0 + j * paso, y: y0 + 0.85 + 1.0 * (1 - suave(q / TOCA)), color: 'i' }));
+      if (j) enlaces.push(ex({ a: `${pref}a${j - 1}`, b: `${pref}a${j}`, orden: 1, color: 'd' }), ex({ a: `${pref}b${j - 1}`, b: `${pref}b${j}`, orden: 1, color: 'd' }));
+      if (q >= TOCA - 1e-9 && comp[j] !== '?') enlaces.push(ex({ a: `${pref}a${j}`, b: `${pref}b${j}`, orden: MP.PUENTES[b], discontinuo: true }));
+    });
+    return { atomos, enlaces, textos: [] };
+  }
+  const adnVivo = val => mol(Object.assign(dobleHebra(tramoADN(val.gc), val.t), { escala: 34, alto: 200, textos: [{ x: 0, y: -0.85, t: '', hasta: -1 }, { x: 0, y: 1.85, t: '', hasta: -1 }] }));
+  const hebras = (sec, o = {}, nota) => { const p = dobleHebra(sec, undefined, o); if (nota) p.textos.push({ x: (sec.length - 1) * 0.95 / 2, y: 1.85, t: nota }); return mol(Object.assign(p, { escala: 32, alto: nota ? 170 : 140 })); };
+  const EJEMPLOS_NUC = [
+    ej(1, 'Las partes de una hebra', 'Un tramo de una hebra de ADN tiene 12 nucleótidos. ¿Cuántos fosfatos, cuántos azúcares y cuántas bases tiene?', ['Nucleótido: un fosfato, un azúcar y una base'], ['Cada nucleótido trae una pieza de cada clase, así que hay 12 de cada una.'], '12 fosfatos, 12 azúcares y 12 bases'),
+    ej(1, 'Puentes de un tramo corto', 'Un tramo de ADN de doble hebra tiene 2 pares A–T y 3 pares G–C. ¿Cuántos puentes de hidrógeno unen sus dos hebras?', [D.puentes], [['Cada par A–T aporta dos puentes y cada par G–C, tres.', '2 · 2 + 3 · 3 = 13']], '13 puentes de hidrógeno', hebras(['A', 'G', 'T', 'C', 'G'])),
+    ej(1, 'Tanta timina como adenina', 'En un ADN de doble hebra, el 22 % de las bases es adenina (A). ¿Qué porcentaje de las bases es timina (T)?', [D.bases, 'El 100 % son todas las bases de las dos hebras'], ['Cada adenina de una hebra tiene una timina enfrente, en la otra. Por eso hay tantas timinas como adeninas.'], '22 %'),
+    ej(1, '¿ADN o ARN?', 'Un ácido nucleico tiene uracilo (U) entre sus bases, y su azúcar es la ribosa. ¿Es ADN o ARN?', ['ADN: desoxirribosa y timina. ARN: ribosa y uracilo'], ['El uracilo y la ribosa son los dos rasgos que distinguen al ARN. El ADN lleva timina y desoxirribosa.'], 'Es ARN.'),
+    ej(1, 'La hebra de enfrente', 'Un tramo de una hebra de ADN tiene las bases A–T–G. ¿Qué bases tiene enfrente la otra hebra, en ese mismo orden?', [D.bases, 'Parejas del ADN: A con T, y G con C'], ['Frente a cada base escribo su pareja: frente a A va T, frente a T va A y frente a G va C.'], 'T–A–C', hebras(['A', 'T', 'G'], { abajo: ['?', '?', '?'] })),
+    ej(2, 'Las cuatro bases', 'En un ADN de doble hebra, el 18 % de las bases es citosina (C). ¿Qué porcentaje de las bases es adenina (A)?', [D.bases, D.parejas], [['La citosina y su pareja, la guanina, suman 36 %. El resto se reparte por igual entre A y T.', '(100 − 36) ÷ 2 = 32 %']], '32 %'),
+    ej(2, 'Puentes de cincuenta pares', 'Un tramo de ADN de doble hebra tiene 50 pares de bases, y 20 de ellos son G–C. ¿Cuántos puentes de hidrógeno tiene?', [D.puentes], [['Los pares A–T son los otros 30. Cada uno aporta dos puentes, y cada par G–C, tres.', '2 · 30 + 3 · 20 = 120']], '120 puentes de hidrógeno'),
+    ej(2, 'Del ADN al ARN', 'Una hebra de ADN tiene las bases T–A–C–G–A. ¿Qué bases tiene el ARN complementario, en ese mismo orden?', [D.bases, D.parejasArn], ['Frente a T va A, frente a C va G y frente a G va C. Frente a cada A, el ARN no pone timina, sino uracilo.'], 'A–U–G–C–U', hebras(['T', 'A', 'C', 'G', 'A'], { abajo: rep('?', 5) }, 'abajo, el ARN')),
+    ej(2, 'Contar guaninas', 'Un ADN de doble hebra tiene 400 pares de bases y 150 adeninas. ¿Cuántas guaninas tiene?', [D.bases, D.parejas], [['Son 800 bases. Las adeninas y las timinas suman 300, y las 500 restantes son guaninas y citosinas, por mitades.', '(800 − 2 · 150) ÷ 2 = 250']], '250 guaninas'),
+    ej(2, 'Un oxígeno de diferencia', 'La ribosa, el azúcar del ARN, es C₅H₁₀O₅. La desoxirribosa, el azúcar del ADN, es igual pero sin el oxígeno del carbono 2′. ¿Cuál es la masa molecular M de cada una?', ['Masas de los átomos: C, 12 u; H, 1 u; O, 16 u'], [['Para la ribosa, multiplico el número de átomos de cada elemento por su masa y sumo.', 'M = 5 · 12 + 10 · 1 + 5 · 16 = 150 u'], ['La desoxirribosa, C₅H₁₀O₄, tiene un oxígeno menos.', '150 − 16 = 134 u']], 'Ribosa, 150 u; desoxirribosa, 134 u'),
+    ej3('Del porcentaje a los puentes', 'Un tramo de ADN de doble hebra tiene 200 pares de bases, y el 20 % de sus bases es adenina. ¿Cuántos puentes de hidrógeno tiene?', [D.parejas, D.puentes], [['Son 400 bases, y el 20 % son 80 adeninas: hay 80 pares A–T. Los otros 120 pares son G–C.', '2 · 80 + 3 · 120 = 520']],
+      '520 puentes', [['480 puentes', 'pone tres puentes en A–T y dos en G–C'], ['560 puentes', 'saca el 20 % de los pares y no de las bases'], ['400 puentes', 'cuenta dos puentes en todos los pares'], ['600 puentes', 'cuenta tres puentes en todos los pares']], 'C'),
+    ej3('Tres afirmaciones', 'En un ADN de doble hebra, el 35 % de las bases es timina. I. El 35 % es adenina. II. El 30 % es guanina. III. Adenina y guanina suman 50 %. ¿Cuál es la secuencia de verdadero (V) y falso (F)?', [D.bases, D.parejas], [['Hay tanta A como T: I es verdadera. Queda 30 % para G y C juntas, 15 % cada una: II es falsa. Entonces A y G suman la mitad: III es verdadera.', '35 + 15 = 50']],
+      'VFV', [['VVV', 'le da a la guanina todo lo que sobra'], ['VVF', 'no reparte lo que sobra y falla la suma'], ['FFV', 'no iguala la adenina con la timina'], ['VFF', 'cree que la suma de A y G cambia de un ADN a otro']], 'A'),
+    ej3('Una hebra y las dos', 'En una de las hebras de un ADN, las bases son 30 % A, 20 % T, 35 % G y 15 % C. ¿Qué porcentaje de las bases de la doble hebra entera es adenina (A)?', [D.bases, D.parejas, 'Las dos hebras tienen el mismo número de bases'], [['La otra hebra tiene una A frente a cada T de esta: 20 %. Como las dos hebras son igual de largas, se promedian.', '(30 + 20) ÷ 2 = 25 %']],
+      '25 %', [['30 %', 'toma el dato de una sola hebra'], ['50 %', 'suma las dos hebras y no promedia'], ['20 %', 'toma solo la hebra de enfrente'], ['15 %', 'empareja la adenina con la citosina']], 'E'),
+    ej3('Uracilos de un ARN', 'Una hebra de ADN tiene 40 bases: 12 A, 8 T, 11 G y 9 C. Se arma su ARN complementario. ¿Cuántos uracilos (U) tiene ese ARN?', [D.bases, D.parejasArn], ['El ARN pone un uracilo frente a cada adenina del ADN, y el ADN tiene 12 adeninas.'],
+      '12 uracilos', [['8 uracilos', 'pone uracilo donde el ADN tiene timina'], ['0 uracilos', 'pone timina frente a la adenina, como en el ADN'], ['20 uracilos', 'suma las adeninas y las timinas'], ['11 uracilos', 'empareja el uracilo con la guanina']], 'B'),
+    ej3('El mismo largo, otros pares', 'Dos tramos de ADN de doble hebra tienen 1 000 pares de bases cada uno. En el primero, el 50,4 % de las bases es G o C; en el segundo, el 65,6 %. ¿Cuántos puentes de hidrógeno más tiene el segundo?', [D.puentes], [['El primero tiene 504 pares G–C y el segundo, 656. Cada par G–C tiene un puente más que un par A–T, así que la diferencia de puentes es la diferencia de pares G–C.', '656 − 504 = 152']],
+      '152 puentes más', [['304 puentes más', 'cuenta dos puentes por cada par de diferencia'], ['456 puentes más', 'cuenta tres puentes y no descuenta los dos del par A–T'], ['76 puentes más', 'reparte la diferencia entre las dos hebras'], ['15 puentes más', 'resta los porcentajes y no los pares']], 'D'),
+  ];
+  const nucleicos = {
+    id: 'acidos-nucleicos',
+    titulo: 'ADN y ARN: bases en pareja',
+    pregunta: '¿Cómo se unen las dos hebras del ADN y en qué se distingue el ARN?',
+    aprendizaje: 'En el ADN, A se aparea con T y G con C: hay tanta A como T y tanta G como C.',
+    actividad: 'cambiar los pares de un tramo de ADN y contar sus puentes de hidrógeno.',
+    temas: ['Ácidos nucleicos'],
+    pieza: 'quim-molecula',
+    // Lee: qué es un nucleótido, las cuatro bases y que las hebras se unen por puentes. No dice qué base va con cuál (se ve
+    // en el juego) ni nada de cantidades o porcentajes (se predice).
+    lee: {
+      tarjetas: [
+        { titulo: 'Una molécula con instrucciones', texto: 'En cada célula de una papa, de una fresa o de tu piel hay ADN, una molécula muy larga que guarda las instrucciones para fabricar proteínas. El ADN y otra molécula parecida, el ARN, forman la familia de los ácidos nucleicos.' },
+        { titulo: 'La pieza es el nucleótido', texto: 'Un ácido nucleico es una cadena de piezas llamadas nucleótidos. Cada nucleótido tiene tres partes: un grupo fosfato, un azúcar de cinco carbonos y una base nitrogenada, que es un anillo con átomos de nitrógeno. El fosfato de un nucleótido se une al azúcar del siguiente, y esa fila es una hebra.' },
+        { titulo: 'Cuatro bases, dos hebras', texto: 'En el ADN hay cuatro bases: adenina (A), timina (T), guanina (G) y citosina (C). Sus dos hebras quedan frente a frente, con las bases hacia adentro, y cada base se une con la que tiene enfrente por puentes de hidrógeno.' },
+      ],
+    },
+    juega: {
+      consigna: 'Las dos hebras se acercan y sus bases se unen por pares. Cambia cuántos pares llevan G y cuenta las líneas punteadas.',
+      mision: { texto: 'Arma un tramo de 8 pares que quede unido por 21 puentes de hidrógeno.', logrado: v => formadas(v.t, 8) === 8 && MP.puentesDe(tramoADN(v.gc)) === 21,
+        bien: 'Listo: 3 pares con A y 5 pares con G dan 6 + 15 = 21 puentes.', pista: 'Un par con G lleva más líneas punteadas que uno con A. Espera a los ocho.' },
+      leyenda: [{ s: { v: 'c-i', t: 'A, T, G, C' }, t: 'las cuatro bases del ADN' }, { s: { v: 'c-d', t: 'línea verde' }, t: 'unión entre dos nucleótidos vecinos' }, { s: 'líneas punteadas', t: 'puentes de hidrógeno entre dos bases' }],
+      voz: 'Fíjate qué base queda siempre frente a cuál.',
+      controles: [{ id: 'gc', etiqueta: 'pares con G', color: 'c-i', min: 0, max: 8, paso: 1, inicio: 3, unidad: '', decimales: 0 }, TT],
+      dibujo: val => adnVivo(val),
+      lectura: val => { const sec = tramoADN(val.gc), u = formadas(val.t, 8); return [`${f(val.t, 1)} s · `, { v: 'c-i', t: pl(u, 'par unido', 'pares unidos') }, `: ${pl(MP.puentesDe(sec.slice(0, u)), 'puente', 'puentes')} de hidrógeno`]; },
+      minimo: 3,
+    },
+    predice: {
+      pregunta: 'Se analiza un ADN de doble hebra y resulta que el 30 % de sus bases es adenina (A). ¿Qué porcentaje de sus bases es guanina (G)?',
+      datos: [D.bases, 'El 100 % son todas las bases de las dos hebras'],
+      voz: 'Recuerda qué base viste siempre frente a la adenina.',
+      opciones: [
+        { id: 'c', texto: 'El 20 %', correcta: true },
+        { id: 'igual', texto: 'El 30 %', error: 'QM-CHARGAFF', siFuera: 'Es cierto que hay otra base con 30 %: la timina, que es la pareja de la adenina. La guanina se aparea con la citosina, y entre las dos se reparten lo que sobra.' },
+        { id: 'resto', texto: 'El 70 %', error: 'QM-CHARGAFF', siFuera: 'Es cierto que al quitar la adenina queda un 70 %. Pero ese resto no es todo de la guanina: ahí están también la timina y la citosina.' },
+        { id: 'entero', texto: 'El 40 %', error: 'QM-CHARGAFF', siFuera: 'Es cierto que la adenina y la timina suman 60 % y que queda un 40 %. Ese resto es de la guanina y la citosina juntas, y a cada una le toca la mitad.' },
+      ],
+      dibujo: (() => { const p = dobleHebra(['A', 'G'], undefined, { paso: 2.6 }); p.textos = [{ x: 0, y: -1.75, t: '30 %' }, { x: 0, y: 1.75, t: '?' }, { x: 2.6, y: -1.75, t: '?' }, { x: 2.6, y: 1.75, t: '?' }]; return mol(Object.assign(p, { escala: 36, alto: 190 })); })(),
+      revelar: (() => { const p = dobleHebra(['A', 'G'], undefined, { paso: 2.6 }); p.textos = [{ x: 0, y: -1.75, t: '30 %' }, { x: 0, y: 1.75, t: '30 %' }, { x: 2.6, y: -1.75, t: '20 %' }, { x: 2.6, y: 1.75, t: '20 %' }]; return mol(Object.assign(p, { escala: 36, alto: 190 })); })(),
+      coincide: 'Coincide: A y T suman 60 %, y el 40 % que queda se reparte entre G y C.',
+      noCoincide: 'Cada A tiene una T enfrente, así que T también es 30 %. Queda 40 % para G y C, mitad para cada una.',
+    },
+    mira: {
+      datos: (() => {
+        const at = (id, t, x, y, desde, hasta) => ({ id, t, x, y, desde, hasta });
+        // La hebra baja en columna: fosfato, azúcar, fosfato, azúcar. Cada base sale a la derecha de su azúcar.
+        const nuc = { atomos: [at('f1', 'fosfato', 0, -1.9, 1, 2), at('s1', 'azúcar', 0, -0.65, 1, 2), at('b1', 'base', 2.3, -0.65, 1, 2), at('f2', 'fosfato', 0, 0.6, 2, 2), at('s2', 'azúcar', 0, 1.85, 2, 2), at('b2', 'base', 2.3, 1.85, 2, 2)],
+          enlaces: [{ a: 'f1', b: 's1', orden: 1, desde: 1, hasta: 2 }, { a: 's1', b: 'b1', orden: 1, desde: 1, hasta: 2 }, { a: 's1', b: 'f2', orden: 1, color: 'd', desde: 2, hasta: 2 }, { a: 'f2', b: 's2', orden: 1, color: 'd', desde: 2, hasta: 2 }, { a: 's2', b: 'b2', orden: 1, desde: 2, hasta: 2 }],
+          textos: [{ x: -0.55, y: -1.27, t: '5′', desde: 2, hasta: 2 }, { x: -0.55, y: -0.02, t: '3′', desde: 2, hasta: 2 }, { x: -0.55, y: 1.23, t: '5′', desde: 2, hasta: 2 }, { x: 1.15, y: 2.75, t: 'en verde: enlace fosfodiéster', color: 'd', desde: 2, hasta: 2 }] };
+        const par = centrar(dobleHebra(['A', 'G', 'T', 'C', 'G', 'A'], undefined, { pref: 'p', paso: 1.0, desde: 3, hasta: 5 }));
+        const arn = centrar(cadena(['A', 'U', 'G', 'C', 'U', 'A'], { aguas: false, pref: 'r', paso: 1.0, desde: 6 }));
+        arn.textos = [{ x: 0, y: 1.1, t: 'ARN: una hebra, con U', desde: 6 }];
+        return mol(Object.assign(juntar(centrar(nuc), par, arn), { escala: 34, alto: 230 })).datos;
+      })(),
+      voz: 'Vamos de la pieza a la doble hebra.',
+      pasos: [
+        { estado: { corte: 1 }, texto: 'Un nucleótido tiene tres partes: un fosfato, un azúcar de cinco carbonos y una base. Los carbonos del azúcar se numeran de 1′ a 5′.', ecuacion: ['fosfato + azúcar + base'] },
+        { estado: { corte: 2 }, texto: 'El fosfato une el carbono 3′ de un azúcar con el carbono 5′ del siguiente. Esa unión se llama enlace fosfodiéster y es la que arma cada hebra.', ecuacion: ['azúcar 3′ – fosfato – 5′ azúcar'] },
+        { estado: { corte: 3 }, texto: 'Entre las dos hebras, la adenina queda siempre frente a la timina, con dos puentes de hidrógeno, y la guanina frente a la citosina, con tres.', ecuacion: ['A–T: 2 puentes   ·   G–C: 3 puentes'] },
+        { estado: { corte: 4 }, texto: 'Cada A tiene una T enfrente: en la doble hebra hay tanta A como T, y tanta G como C. Con 30 % de A, a G y a C les toca 20 %.', ecuacion: ['30 + 30 + 20 + 20 = 100'] },
+        { estado: { corte: 5 }, texto: 'Por eso, conocer una hebra basta para escribir la otra, que se llama hebra complementaria. Las dos juntas se enrollan en una doble hélice.', ecuacion: ['A–G–T–C–G–A frente a T–C–A–G–C–T'] },
+        { estado: { corte: 6 }, texto: 'El azúcar del ADN es la desoxirribosa y el del ARN, la ribosa. Se distinguen en el carbono 2′: la ribosa tiene ahí un OH y la desoxirribosa, solo un H.', ecuacion: ['ADN: C₅H₁₀O₄ y ARN: C₅H₁₀O₅'] },
+        { estado: { corte: 6 }, texto: 'Además, el ARN lleva uracilo (U) en lugar de timina y suele tener una sola hebra. Frente a una A del ADN, el ARN pone una U.', ecuacion: ['ARN: A, U, G y C'] },
+      ],
+    },
+    regla: {
+      texto: 'En el ADN de doble hebra, la adenina se aparea con la timina mediante dos puentes de hidrógeno y la guanina con la citosina mediante tres. Por eso hay tanta A como T y tanta G como C. El ARN lleva ribosa y uracilo en lugar de desoxirribosa y timina, y suele tener una sola hebra.',
+      ecuacion: ['%A = %T', '   ·   ', '%G = %C', '   ·   ', { llave: ['2 · (A–T) + 3 · (G–C)'], nota: 'puentes de hidrógeno' }],
+      condicion: 'el ADN es de doble hebra y se cuentan las bases de las dos hebras juntas. En una hebra sola, o en un ARN de una hebra, cada base puede estar en una cantidad distinta de la de su pareja.',
+      voz: 'Con una base conocida, las otras tres se despejan.',
+    },
+    mundo: {
+      hecho: 'Cada bacteria tiene su propio porcentaje de G y C',
+      parrafos: [
+        'Cuando se lee el ADN completo de un ser vivo, uno de los primeros datos que se informa es su contenido de GC: el porcentaje de sus bases que es guanina o citosina. Dos estudios hechos en el Perú lo muestran: en cepas de la bacteria Mycobacterium tuberculosis fue 65,6 %, y en cepas de Escherichia coli aisladas en Lima, 50,4 %.',
+        'Un contenido de GC más alto quiere decir que hay más pares G–C, con tres puentes de hidrógeno cada uno, y menos pares A–T, con dos.',
+      ],
+      figura: (() => { const p = dobleHebra(['G', 'A'], undefined, { paso: 3.0 }); p.textos = [{ x: 0, y: 1.8, t: '3 puentes' }, { x: 3.0, y: 1.8, t: '2 puentes' }]; return mol(Object.assign(p, { escala: 34, alto: 180 })); })(),
+      pregunta: {
+        texto: 'En el ADN que tiene 65,6 % de GC, ¿qué porcentaje de las bases es adenina?',
+        opciones: [
+          { id: 'c', texto: '17,2 %', correcta: true },
+          { id: 'resto', texto: '34,4 %', error: 'QM-CHARGAFF', siFuera: 'Es cierto que al quitar G y C queda 34,4 %. Ese resto es de la adenina y la timina juntas, y como hay tanta de una como de la otra, a la adenina le toca la mitad.' },
+          { id: 'mitad', texto: '32,8 %', error: 'QM-CHARGAFF', siFuera: 'Es cierto que hay que partir en dos. Pero la mitad de 65,6 % es la guanina, o la citosina. La adenina sale de lo que queda al quitar G y C.' },
+        ],
+        porque: 'G y C suman 65,6 %, así que A y T suman 100 − 65,6 = 34,4 %. Como hay tanta A como T, cada una es la mitad: 34,4 ÷ 2 = 17,2 %.',
+      },
+      fuente: 'Rev Peru Med Exp Salud Publica 33(2), 2016, y 37(4), 2020: contenido de GC de cepas peruanas de M. tuberculosis y de E. coli.',
+    },
+    ejemplos: EJEMPLOS_NUC,
+    resuelve: { generar: s => resolverDesde(de('acidos-nucleicos'), s) },
+    ahoraTu: { voz: 'Empieza por la pareja de la base que te dan.', generar: s => desdeGenerador(de('acidos-nucleicos'), s) },
+  };
+
+  // ---------- Idea 6 (era la 4): vitaminas: se disuelven en grasa o en agua ----------
   // Cambia: la vitamina · Permanece: las dos capas (aceite y agua) · Progresa: de la estructura (cadena larga o
   // varios OH) a dónde se disuelve · Se reserva: una molécula larga con un solo OH (vitamina E) · Debe verse: en qué capa cae.
   const VIT = {
@@ -1049,12 +1392,46 @@
     ],
   };
 
+  // Mesa «Arma la hebra de enfrente» (ampliación, 24 dic): un tramo con los pares que se elijan y la hebra de abajo de ADN
+  // o de ARN. Lo que la idea no deja probar: el largo del tramo y el uracilo frente a la adenina. No muestra porcentajes.
+  const secMesa = val => [...Array.from({ length: val.at }, (_, i) => (i % 2 ? 'T' : 'A')), ...Array.from({ length: val.gc }, (_, i) => (i % 2 ? 'C' : 'G'))];
+  const mesaHebras = {
+    id: 'hebra-y-pares', titulo: 'Arma la hebra de enfrente', pieza: 'quim-molecula',
+    consigna: 'Elige cuántos pares llevan A o T y cuántos G o C. Cambia la hebra de abajo a ARN y mira qué base cambia.',
+    controles: [
+      { id: 'at', etiqueta: 'pares con A o T', color: 'c-i', min: 1, max: 5, paso: 1, inicio: 3, unidad: '', decimales: 0 },
+      { id: 'gc', etiqueta: 'pares con G o C', color: 'c-i', min: 0, max: 5, paso: 1, inicio: 2, unidad: '', decimales: 0 },
+      { id: 'abajo', etiqueta: 'Hebra de abajo', opciones: [{ valor: 'adn', texto: 'ADN' }, { valor: 'arn', texto: 'ARN' }], inicio: 'adn' },
+    ],
+    dibujo: val => mol(Object.assign(dobleHebra(secMesa(val), undefined, { arn: val.abajo === 'arn', paso: 0.78 }), { escala: 32, alto: 170 })),
+    lectura: val => { const sec = secMesa(val); return [{ v: 'c-i', t: pl(sec.length, 'par', 'pares') }, ` · arriba ADN, abajo ${val.abajo === 'arn' ? 'ARN' : 'ADN'} · ${pl(MP.puentesDe(sec), 'puente', 'puentes')} de hidrógeno`]; },
+    invitaciones: [
+      { texto: 'Arma un tramo unido por 19 puentes de hidrógeno.',
+        logrado: val => MP.puentesDe(secMesa(val)) === 19,
+        bien: 'Hay dos maneras: 2 pares de dos puentes con 5 de tres, o 5 con 3.' },
+      { texto: 'Guarda dos tramos con el mismo número de pares y distintos puentes.',
+        logrado: (val, gs) => gs.some(g => g.at + g.gc === val.at + val.gc && MP.puentesDe(secMesa(g)) !== MP.puentesDe(secMesa(val))),
+        bien: 'Mismo largo: cada par G–C que reemplaza a un A–T suma un puente.' },
+      { texto: 'Pasa la hebra de abajo a ARN y busca qué base cambió.',
+        logrado: val => val.abajo === 'arn',
+        bien: 'Frente a cada A, el ARN pone U. Frente a T sigue poniendo A.' },
+      { texto: 'Arma el tramo de 6 pares con más puentes que se puede aquí.',
+        logrado: val => val.at === 1 && val.gc === 5,
+        bien: 'Cinco pares G–C y uno A–T: 3 · 5 + 2 = 17 puentes.',
+        pista: 'Los pares con G o C llevan un puente más. ¿Cuántos caben en 6 pares?' },
+    ],
+  };
+
   return {
     unidad: 'quimica.biomoleculas-y-productos-naturales',
-    version: '0.3.0',
+    version: '0.4.0',
+    // Séptima idea (tope de 6, nucleo/teoria.js): la unidad junta cinco familias del temario (carbohidratos, lípidos,
+    // proteínas, vitaminas y productos naturales) y los exámenes piden además los niveles de estructura y los ácidos nucleicos.
+    septimaIdea: 'La unidad cubre siete temas del temario que no se dejan fundir: azúcares, grasas, péptidos, niveles de estructura de la proteína, ácidos nucleicos, vitaminas y productos naturales. Partir la unidad cambiaría el catálogo; se decide con Gerson.',
     calidad: 2,
     estado: 'completa',
-    letras: { n: 'número de unidades en una cadena: azúcares o aminoácidos', M: 'masa molecular, en u', L: 'largo de la molécula en la maqueta, en nm', 'λ': 'longitud de onda de la luz que se absorbe, en nm', C: 'átomo de carbono', H: 'átomo de hidrógeno', O: 'átomo de oxígeno', N: 'átomo de nitrógeno' },
+    letras: { n: 'número de unidades en una cadena: azúcares o aminoácidos', M: 'masa molecular, en u', L: 'largo de la molécula en la maqueta, en nm', 'λ': 'longitud de onda de la luz que se absorbe, en nm', C: 'átomo de carbono; en una fila de bases, la citosina', H: 'átomo de hidrógeno', O: 'átomo de oxígeno', N: 'átomo de nitrógeno',
+      A: 'adenina, una base del ADN y del ARN', T: 'timina, una base del ADN', G: 'guanina, una base del ADN y del ARN', U: 'uracilo, una base del ARN' },
     requiere: ['/plantillas/biomoleculas-practica/motor.js', '/nucleo/kit/piezas/quim-molecula.js', '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/biomoleculas3d.js', '/nucleo/kit/piezas/quim-biomoleculas-3d.js'],
     historia: {
       texto: 'Saber que una proteína está hecha de aminoácidos no dice en qué orden van. Ese orden se llama secuencia. Frederick Sanger tuvo un papel decisivo en que hoy se pueda leer: creó técnicas para determinar la secuencia de las cadenas de los seres vivos, pieza por pieza. Romper enlaces, cambiar el plegado y leer el orden resultaron ser preguntas distintas.',
@@ -1069,7 +1446,9 @@
     // Lector en frío (23 dic): estas palabras del curso tienen aquí otro sentido («grupo OH» no es una columna de la tabla,
     // «bloque Glc» no es una zona de la tabla, «ácido graso saturado» no es una solución saturada, «en qué orden van» no es
     // un orden de reacción, «hidrólisis parcial» no es una presión parcial). No se marcan: su definición confundiría.
-    glosarioSin: ['grupo', 'bloque', 'solución saturada', 'orden de reacción', 'presión parcial'],
+    // Ampliación (24 dic): «base» tampoco se marca. En la idea de los ácidos nucleicos una base es la base nitrogenada (término
+    // propio), y la definición del curso (la que recibe un H⁺) confundiría.
+    glosarioSin: ['grupo', 'bloque', 'solución saturada', 'orden de reacción', 'presión parcial', 'base'],
     glosario: [
       // Cierre del 23 dic (lector en frío): cuatro palabras que la unidad usaba sin explicar. «producto natural» es local
       // para que «productos naturales» no abra la definición de producto de una reacción.
@@ -1096,7 +1475,7 @@
       { termino: 'celulosa', def: 'Polímero de glucosas en cadenas rectas, que forma las paredes de las células de las plantas.',
         ejemplos: ['El algodón.', 'Las hojas de los pastos.', 'La madera, junto con otros polímeros.'], ver: ['almidón', 'polímero'] },
       { termino: 'ADN', def: 'Molécula de dos hebras enrolladas en doble hélice, que guarda la información de los seres vivos.',
-        ejemplos: ['En sus pares de bases, A va con T.', 'También G va con C.', 'Una hebra A–G–T queda frente a otra T–C–A.'], ver: ['polímero'] },
+        ejemplos: ['En sus pares de bases, A va con T.', 'También G va con C.', 'Una hebra A–G–T queda frente a otra T–C–A.'], ver: ['polímero', 'ARN', 'nucleótido'] },
       { termino: 'lípido', simple: 'Sustancia de los seres vivos que no se mezcla con agua.', formas: ['lípido', 'lípidos'], def: 'Sustancia de los seres vivos que casi no se disuelve en agua.',
         ejemplos: ['Las grasas y los aceites.', 'La cera de abeja.', 'El colesterol.'], ver: ['triglicérido', 'ácido graso'] },
       { termino: 'ácido graso', simple: 'Una cadena larga de carbonos con un COOH.', def: 'Ácido carboxílico de cadena larga. En las grasas comunes suele tener de 12 a 18 carbonos.',
@@ -1124,9 +1503,23 @@
         formas: ['polifenol', 'polifenoles'], ejemplos: ['Las antocianinas del maíz morado.', 'La catequina del té.', 'La quercetina de la cebolla.'], ver: ['fenol', 'alcaloide'] },
       { termino: 'carotenoide', simple: 'Cadena larga de dobles alternados.', def: 'Sustancia natural con una cadena larga de dobles enlaces alternados.',
         formas: ['carotenoide', 'carotenoides'], ejemplos: ['El β-caroteno de la zanahoria.', 'El licopeno del tomate.', 'La bixina del achiote.'], ver: ['polifenol'] },
+      // Ampliación (24 dic 2026). El glosario tiene tope de 30 términos y había 25: entran cinco. Las ideas 1 y 2 ya estrenan
+      // cuatro palabras con `simple`, así que las suyas van sin él. Lo demás (aldosa, cetosa, jabón, terciaria, cuaternaria, hélice α,
+      // lámina β, base nitrogenada, enlace fosfodiéster, hebra complementaria) se presenta en el texto donde aparece.
+      { termino: 'saponificación', def: 'Reacción de una grasa con hidróxido de sodio: da glicerol y jabón, la sal de sodio del ácido graso.',
+        formas: ['saponificación', 'saponificar', 'saponifica', 'saponifican'], ejemplos: ['Una grasa + 3 NaOH → glicerol + 3 sales.', 'Un mol de grasa gasta 3 mol de NaOH.', 'Con triestearina, en gramos por mol: 890 + 120 = 92 + 918.'], ver: ['triglicérido', 'ácido graso'] },
+      { termino: 'estructura primaria', simple: 'El orden de los aminoácidos de una cadena.', def: 'Primer nivel de una proteína: el orden en que están unidos sus aminoácidos por enlaces peptídicos.',
+        formas: ['estructura primaria'], ejemplos: ['Gly–Ala–Ser y Ser–Ala–Gly: dos órdenes distintos.', 'La lista de los 51 aminoácidos de la insulina, uno tras otro.', 'No se pierde al desnaturalizar.'], ver: ['enlace peptídico', 'estructura secundaria'] },
+      { termino: 'estructura secundaria', simple: 'Un tramo de la cadena con forma de hélice o de lámina.', def: 'Segundo nivel de una proteína: el plegado de un tramo de la cadena, sostenido por puentes de hidrógeno.',
+        formas: ['estructura secundaria'], ejemplos: ['Una hélice α, como las de la queratina del pelo.', 'Una lámina β, como las de la seda.', 'En una misma cadena puede haber varias hélices y láminas.'], ver: ['estructura primaria', 'proteína'] },
+      { termino: 'nucleótido', simple: 'Cada pieza de una hebra de ADN o de ARN.', def: 'Unidad del ADN y del ARN: un grupo fosfato, un azúcar de cinco carbonos y una base nitrogenada.',
+        formas: ['nucleótido', 'nucleótidos'], ejemplos: ['En el ADN, su azúcar es la desoxirribosa.', 'En el ARN, su azúcar es la ribosa.', 'Un tramo de 10 pares de bases tiene 20 nucleótidos.'], ver: ['ADN', 'ARN'] },
+      { termino: 'ARN', simple: 'Pariente del ADN, de una hebra, con ribosa y uracilo.', def: 'Cadena de nucleótidos con ribosa como azúcar y uracilo en lugar de timina. Suele tener una sola hebra.',
+        ejemplos: ['Sus bases son A, U, G y C.', 'Su azúcar, la ribosa, es C₅H₁₀O₅.', 'Frente a una A del ADN pone una U.'], ver: ['ADN', 'nucleótido'] },
     ],
     laboratorio: [
       mesaAlimentos,
+      mesaHebras,
       {
         id: 'polimero', titulo: 'Cadena o anillo de bloques', pieza: 'quim-molecula',
         consigna: 'En cámara lenta, los bloques se unen solos. Arrastra el último para alargar; ciérralo en anillo y cuenta uniones y aguas otra vez.',
@@ -1221,11 +1614,12 @@
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea). Una lista vacía:
     // la mesa no practica ninguna idea de la unidad y va en «Más mesas del tema».
     laboratorioIdeas: {
-      'alimento-3d': ['unir-azucares', 'grasas-trigliceridos', 'peptidos-plegado'],
+      'alimento-3d': ['unir-azucares', 'grasas-trigliceridos', 'peptidos-plegado', 'estructura-de-proteinas', 'acidos-nucleicos'],
+      'hebra-y-pares': ['acidos-nucleicos'],
       'polimero': ['unir-azucares', 'peptidos-plegado'],
       'grasa-mixta': ['grasas-trigliceridos'],
       'dobles-y-color': ['productos-naturales'],
     },
-    ideas: [azucares, lipidos, proteinas, vitaminas, naturales],
+    ideas: [azucares, lipidos, proteinas, estructura, nucleicos, vitaminas, naturales],
   };
 });
