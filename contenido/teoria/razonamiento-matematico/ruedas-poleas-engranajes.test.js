@@ -483,3 +483,25 @@ test('auditoría 2: mismo eje: la bicicleta de la Predice no es la de la mesa 3D
   // Ningún mecanismo del taller da, con 1 vuelta de A, las vueltas de la Predice.
   for (const id of G3.IDS) { const R = G3.resolver(id, 1); assert.notEqual(R.ruedas[R.salida].vueltas, 4, id); }
 });
+test('auditoría 2: los títulos de los ejemplos no contradicen su caso, y «con π ≈ 3,14» usa 3,14', () => {
+  const cuenta = t => M.CUENTAS.find(c => c.titulo === t);
+  for (const c of M.CUENTAS) {
+    const p = c.p;
+    // «B más grande» solo si B tiene más dientes o más radio que A (decía eso con B de 18 dientes frente a 45, y de 10 cm frente a 15).
+    if (/B más grande/.test(c.titulo)) assert.ok((p.zb || p.rb || (p.za || p.ra) * p.na / p.nb) > (p.za || p.ra), c.titulo);
+    // Un «reductor» o una «reducción» baja las vueltas: no puede titular un tren que las multiplica.
+    if (/reduc/i.test(c.titulo) && c.tipo === 'compuesto') assert.ok(p.za * p.zc < p.zb * p.zd, c.titulo);
+    // Un tramo «de N m» mide N metros (decía 7 m con 700π cm, unos 22 m).
+    const m = c.titulo.match(/tramo de (\d+) m/);
+    if (m && c.tipo === 'cuantas') assert.ok(Math.abs(2 * Math.PI * p.R * p.n / 100 - +m[1]) < 0.5, c.titulo);
+  }
+  assert.ok(cuenta('Uno chico al medio') && cuenta('El multiplicador') && cuenta('Dos etapas'));
+  let n = 0;
+  for (const e of idea('cuerdas').ejemplos) for (const l of e.solucion) {
+    const m = plano(l.texto).match(/Son unos ([\d,]+) cm, con π ≈ 3,14/);
+    if (!m) continue;
+    const k = +plano(e.respuesta).match(/([\d,]+)π cm/)[1].replace(',', '.');
+    assert.equal(+m[1].replace(',', '.'), Math.round(k * 3.14 * 10) / 10, e.titulo); n++;
+  }
+  assert.ok(n >= 3);
+});
