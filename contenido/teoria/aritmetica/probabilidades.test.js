@@ -488,3 +488,9 @@ test('auditoría 2: textos puntuales (el premio se «recibe», el menos es «−
     assert.ok(!/(^|[.:] |\s{2,})(\d+\/\d+) = \2(\s|$)/.test(t), `${e.titulo}: fracción repetida (${t})`);
   }
 });
+test('auditoría 2: ningún ejemplo dibuja una tarjeta por alumno con la condición ya aplicada (contar daría la respuesta)', () => {
+  // Antes: «No va a danza» encendía los 20 que no van a danza, 10 de ellos con peón: la respuesta 10/20 se contaba en el dibujo.
+  for (const I of def.ideas) for (const e of I.ejemplos.filter(x => x.figura))
+    assert.ok(!escenas(JSON.parse(JSON.stringify(e.figura))).some(x => x.escena === 'tarjetas'), `${e.titulo}: dibuja una tarjeta por alumno`);
+  assert.equal(escenas(JSON.parse(JSON.stringify(ejemploDe('No va a danza').figura)))[0].escena, 'resumen');
+});

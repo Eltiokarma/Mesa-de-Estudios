@@ -564,7 +564,7 @@
       solucion: [e1('El total ahora son los que usan lentes: 8 + 6 = 14. De ellos, 8 son mujeres.', ['8/14 = ', R('4/7')])], respuesta: [R('4/7')] }),
     ejemplo({ nivel: 1, titulo: 'El blanco salió 3', enunciado: 'Se lanzan dos dados y se ve que el blanco salió 3. ¿Cuál es la probabilidad de que la suma sea 8?', datos: [D_DADOS, D_COND, 'En la tabla, la fila es el dado blanco y la columna, el negro.'], figura: fig(dadosF((i, j) => i === 3, { texto: 'nada', c: 'i' })),
       solucion: [e1('Solo queda la fila del 3: 6 pares. Suma 8 solo el (3; 5).', ['1/6'])], respuesta: [R('1/6')] }),
-    ejemplo({ nivel: 1, titulo: 'No va a danza', enunciado: 'En un salón de 30 alumnos, 12 van a ajedrez, 10 a danza y 2 a los dos. Se elige a un alumno que no va a danza. ¿Cuál es la probabilidad de que vaya a ajedrez?', datos: [D_COND], figura: fig(tarj(30, 12, 10, 2, { ver: ['A', ''] })),
+    ejemplo({ nivel: 1, titulo: 'No va a danza', enunciado: 'En un salón de 30 alumnos, 12 van a ajedrez, 10 a danza y 2 a los dos. Se elige a un alumno que no va a danza. ¿Cuál es la probabilidad de que vaya a ajedrez?', datos: [D_COND], figura: fig(resumenSalon(30, 12, 10, 2)),
       solucion: [e1('No van a danza 30 − 10 = 20 alumnos. Entre ellos, van a ajedrez 12 − 2 = 10.', ['10/20 = ', R('1/2')])], respuesta: [R('1/2')] }),
     ejemplo({ nivel: 1, titulo: 'Con la fórmula', enunciado: 'Se sabe que P(A y B) = 0,12 y P(B) = 0,4. ¿Cuánto vale P(A | B)?', datos: [D_COND, 'También: P(A | B) = P(A y B) / P(B).'],
       solucion: [e1('Se divide lo común entre la probabilidad de lo que se sabe.', ['0,12 ÷ 0,4 = ', R('0,3')])], respuesta: [R('0,3')] }),
