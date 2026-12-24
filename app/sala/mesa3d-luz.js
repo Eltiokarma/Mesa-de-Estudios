@@ -29,7 +29,7 @@
   const rad = g => g * Math.PI / 180;
   const ESCALONES = [
     { nitidez: 1.25, sombra: 0, puntos: 0.9e6 },
-    { nitidez: 1.5, sombra: 512, puntos: 1.8e6 },
+    { nitidez: 1.5, sombra: 512, puntos: 1.5e6 },
     { nitidez: 2, sombra: 1024, puntos: 3.6e6 },
   ];
   const AIRE = 1.1;                    // la cámara se aleja un 10 %: deja ver el plato y la mesa alrededor
@@ -135,7 +135,7 @@
   function nueva(op) {
     const cfg = Object.assign({ calidad: 2 }, op);
     let nivel = Math.max(0, Math.min(2, cfg.calidad)), viva = null;
-    const cuenta = { triangulos: 0, llamadas: 0, cuadros: 0 };
+    const cuenta = { triangulos: 0, llamadas: 0, cuadros: 0, armados: 0 };
 
     function crear(T, ctx, spec) {
       const A = root.Kit.ambiente3d, ah = !!ctx.ahorro;
@@ -190,7 +190,7 @@
       const b3 = new T.Box3(), uno = new T.Box3(), punto = new T.Vector3();
       let puesto = null, clave = null;
       function vestir(grupo) {
-        grupo.userData.m3 = true;
+        grupo.userData.m3 = true; cuenta.armados++;
         const rot = grupo.rotation.clone(), pos = grupo.position.clone();
         grupo.rotation.set(0, 0, 0); grupo.position.set(0, 0, 0); grupo.updateMatrixWorld(true);
         b3.makeEmpty();
@@ -239,7 +239,7 @@
       }
 
       // La cuenta de cada cuadro y el escalón: el lienzo de three.js llega recién al dibujar.
-      let hecho = -1, pintor = null;
+      let hecho = -1;
       function ajustar(r) {
         const E = ESCALONES[ah ? 0 : nivel];
         hecho = nivel;
@@ -249,14 +249,14 @@
         llave.shadow.bias = -0.0006; llave.shadow.normalBias = 0.03; llave.shadow.radius = 3; llave.shadow.intensity = 0.9;
         huella.material.opacity = E.sombra ? 0.5 : 0.95;
         const n = Math.min(E.nitidez, root.devicePixelRatio || 1, Math.max(1, Math.sqrt(E.puntos / Math.max(1, ctx.cv.clientWidth * ctx.cv.clientHeight))));      // y no más puntos que los del escalón
-        if (Math.abs(r.getPixelRatio() - n) > 0.01) setTimeout(() => { r.setPixelRatio(n); ctx.pedir(); }, 0);
+        if (Math.abs(r.getPixelRatio() - n) > 0.01) r.setPixelRatio(n);
       }
-      escena.onBeforeRender = r => { pintor = r; if (hecho !== nivel) ajustar(r); };
       escena.onAfterRender = r => { cuenta.triangulos = r.info.render.triangles; cuenta.llamadas = r.info.render.calls; cuenta.cuadros++; };
 
       const inst = {
         opciones: base.opciones, material, pulso: base.pulso, datos: null,
         antesDeDibujar(grupo) {
+          if (hecho !== nivel) { if (hecho >= 0) ctx.recompilar(); ajustar(ctx.pintor); }
           encuadrar();
           base.antesDeDibujar(grupo);
           if (!grupo.userData.m3) vestir(grupo);
@@ -271,7 +271,7 @@
         },
         leer: ctx.leer, fijar: ctx.fijar, pedir: ctx.pedir,
         soltar() { base.soltar(); if (viva === inst) viva = null; tablero.geometry.dispose(); tablero.material.dispose(); if (llave.shadow.map) llave.shadow.map.dispose();
-          tablaTex = cuartoTex = sombraTex = null; },        // las texturas mueren con su lienzo
+          },        // las texturas pintadas quedan guardadas para la mesa siguiente
       };
       viva = inst;
       return inst;
@@ -282,6 +282,7 @@
       calidad(n) { if (n !== undefined && n !== nivel) { nivel = Math.max(0, Math.min(2, n)); if (viva) viva.pedir(); } return nivel; },
       camara: () => (viva ? viva.leer() : null),
       girar(v) { if (viva) viva.fijar(v); },
+      armados: () => cuenta.armados,
       medidas: () => Object.assign({ calidad: nivel }, cuenta),
     };
   }

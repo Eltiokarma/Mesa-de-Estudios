@@ -118,7 +118,7 @@
     const html = x => (typeof x === 'string' ? esc(x) : E.html(x));
     const temaAntes = document.documentElement.dataset.theme;
     document.documentElement.dataset.theme = 'dark';            // el cuarto es oscuro: las variables toman sus tonos claros
-    let i = op.cual || 0, mesa, vals, pz, ctr, controles = {}, anim = null, corriendo = false, raf = 0, ultimo = 0, rotulado = 0, vis = {}, tomada = false, dts = [], calma = 0;       // calma: al abrir no se mide, porque compilar los materiales atrasa los primeros cuadros
+    let i = op.cual || 0, mesa, vals, pz, ctr, controles = {}, anim = null, corriendo = false, raf = 0, ultimo = 0, rotulado = 0, vis = {}, tomada = false, armados = 0, salteo = false, dts = [], calma = 0;       // calma: al abrir no se mide, porque compilar los materiales atrasa los primeros cuadros
     let marco = { arriba: 0, abajo: 0, izq: 0, der: 0 };        // lo que tapan los paneles, en px del lienzo
     let act = {}, claveAct = '', reto = 0, est, ayuda = {}, abierto = '';
     const auto = op.calidad === undefined || op.calidad === 'auto';
@@ -216,7 +216,10 @@
       const dt = Math.min(0.1, (ms || 16) / 1000);
       if (corriendo) { if (ms) anim.avanzar(vals, dt); for (const k of anim.ids) vis[k] = vals[k]; if (ahora - rotulado > 80) { rotulado = ahora; pintar({ anima: true }); } else for (const k of anim.ids) controles[k].poner(vals[k], { arco: true }); }
       const falta = acercarse(vis, vals, ctr, dt, tomada ? 0.09 : 0.06);
-      figura();
+      // Hay medidas que obligan a la pieza a rearmarse entera: entonces va a 30 por segundo parejos, que se siente mejor que a
+      // 60 con saltos.
+      const armo = luz.armados() !== armados; armados = luz.armados();
+      if (armo && falta && !salteo) salteo = true; else { salteo = false; figura(); }
       if (corriendo || falta) raf = requestAnimationFrame(cuadro); else ultimo = 0;
     };
     const seguir = () => { if (!anim) return; corriendo = true; lec.setAttribute('aria-live', 'off'); pintar({ anima: true }); pedirCuadro(); };
@@ -294,7 +297,7 @@
       const P = Kit.piezas[mesa.pieza], hueco = escena.firstChild; caja.classList.toggle('plana', !P.montar);
       pz = P.montar ? P.montar(hueco, { estudio: luz.crear }) : { actualizar: (d, e) => { hueco.innerHTML = P.dibujar(d, e); }, inicio() {}, soltar() {} };
       pintarReto(); pintarCasos(); pintarRepisa(); pintarFlechas(); abrirPanel('');
-      pintar({ ya: true }); figura(); medir(true); setTimeout(() => telon(false), 1200);      // sin 3D no hay «primer cuadro» que avise
+      pintar({ ya: true }); figura(); medir(true); setTimeout(() => { if (!escena.querySelector('canvas')) telon(false); }, 250); setTimeout(() => telon(false), 5000);      // sin 3D no hay «primer cuadro» que avise
       if (anim && !reducido()) seguir();
       if (op.alCambiar) op.alCambiar(k);
     }

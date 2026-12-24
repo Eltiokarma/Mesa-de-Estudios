@@ -308,12 +308,15 @@
       grupo.userData = { flota: u };
       const B = d.tanque.base * S, Al = d.tanque.alto * S, yF = yDe(d, 0), vidrio = 0.05;
       // El lugar: mesón de madera y pared de azulejos (tonos de la cáscara; acompañan y no compiten).
+      // En la mesa nueva (h.estudio) no se pintan: el lugar lo pone ella, y pintarlos en cada cambio del lado costaba caro.
+      if (!h.estudio) {
       const meson = new T.Mesh(new T.PlaneGeometry(12, 12), new T.MeshBasicMaterial({ map: texturaMeson(T, M, (B + 0.8) / 12), transparent: true, depthWrite: false }));
       meson.rotation.x = -Math.PI / 2; meson.position.y = yF - vidrio - 0.01; meson.renderOrder = -2; meson.raycast = () => {};
       grupo.add(meson);
       const pared = new T.Mesh(new T.PlaneGeometry(9, 6), new T.MeshBasicMaterial({ map: texturaPared(T, M), transparent: true, depthWrite: false }));
       pared.position.set(0, yF + 3 - 0.02, -B / 2 - 1.6); pared.renderOrder = -2; pared.raycast = () => {};
       grupo.add(pared);
+      }
       // El tanque: base de vidrio grueso, caras muy tenues, aristas, reflejo y una regla de 10 en 10 cm.
       const fondo = new T.Mesh(new T.BoxGeometry(B + 0.08, vidrio * 2, B + 0.08), h.material(M.vidrio, { transparent: true, opacity: 0.45 }));
       fondo.position.y = yF - vidrio; grupo.add(fondo);
