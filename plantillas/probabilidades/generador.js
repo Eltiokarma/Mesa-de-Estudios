@@ -340,7 +340,7 @@
         e('E-EQUI', g / 2, t => `${t} supone que ganar o no salen mitad y mitad. Ganar tiene ${k}/${n}.`),
         e('H-PESO', g * k, t => `${t} multiplica el premio por los ${k} casos a favor. Falta dividir entre los ${n}.`),
         e('H-COMP', (g * (n - k)) / n, t => `${t} usa la probabilidad de perder, ${n - k}/${n}.`)],
-      enunciado: `Una ruleta tiene ${n} sectores iguales en total, y ${k === 1 ? 'uno de ellos es premiado' : `${k} de ellos son premiados`}. Si cae en uno premiado, paga ${soles(g)}; si no, nada.`,
+      enunciado: `Una ruleta tiene ${n} sectores iguales en total, y ${k === 1 ? 'uno de ellos es premiado' : `${k} de ellos son premiados`}. Si cae en ${k === 1 ? 'el premiado' : 'uno premiado'}, paga ${soles(g)}; si no, nada.`,
       pregunta: '¿Cuánto debería costar jugar para que, a la larga, nadie gane ni pierda?',
       solucion: [['El premio vale en promedio ', v('a', `${g} × ${k}/${n}`), '.'], [`Precio justo: ${soles(m)}.`]] });
   }
