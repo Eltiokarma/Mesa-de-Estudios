@@ -168,3 +168,13 @@
 .mesa.mesa-3d{display:block;padding:0;overflow:hidden;max-width:none}
 .m3-espera{margin:0;padding:24px;text-align:center}
 .m3.plana .m3-vista{display:none}
+
+/* En el celular, con el título del tema y las estaciones a la vista, los mandos van en una sola fila que se desliza:
+   el objeto se queda con más de la mitad del alto. */
+@media (max-width:899px) and (orientation:portrait){
+  .m3.dentro .m3-mandos{flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px;overscroll-behavior-x:contain}
+  .m3.dentro .m3-mandos::-webkit-scrollbar{display:none}
+  .m3.dentro .m3-tambor{flex:1 0 124px;min-width:124px}.m3.dentro .m3-ventana{min-height:88px;touch-action:pan-x}
+  .m3.dentro .m3-perilla{flex:0 0 98px;--d:76px}.m3.dentro .m3-bobina{order:-1}
+  .m3.dentro .m3-chicos{margin-top:0}.m3.dentro .m3-consola{padding-bottom:0}
+}

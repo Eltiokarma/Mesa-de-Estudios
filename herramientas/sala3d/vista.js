@@ -5,8 +5,9 @@
  */
 (() => {
   const RAIZ = window.VISTA_RAIZ || '', IX = window.VISTA_INDICE || { paquetes: [], donde: {}, arranque: [] }, paquetes = {}, textos = {};
+  const ABS = new URL(RAIZ || '.', document.baseURI).href;
   const clave = u => {
-    u = String(u).split('#')[0].split('?')[0]; if (RAIZ && u.startsWith(RAIZ)) u = u.slice(RAIZ.length);
+    u = String(u).split('#')[0].split('?')[0]; if (u.startsWith(ABS)) u = u.slice(ABS.length);
     if (/^(https?|data|blob):/.test(u)) return null;
     return u[0] === '/' ? u.slice(1) : /^(app|nucleo|contenido|plantillas)\//.test(u) ? u : 'app/' + u;
   };
@@ -34,7 +35,7 @@
   // Scripts y estilos: el texto del paquete entra como código en línea, en el orden en que se pidieron.
   let cola = Promise.resolve();
   const src = Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype, 'src'), href = Object.getOwnPropertyDescriptor(HTMLLinkElement.prototype, 'href'), isrc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
-  Object.defineProperty(HTMLScriptElement.prototype, 'src', { configurable: true, get() { return this.dataset.r || src.get.call(this); }, set(u) {
+  Object.defineProperty(HTMLScriptElement.prototype, 'src', { configurable: true, get() { return this.dataset.r ? ABS + clave(this.dataset.r) : src.get.call(this); }, set(u) {
     const k = clave(u); if (!k) { src.set.call(this, u); return; }
     this.dataset.r = u; const avisar = t => setTimeout(() => this.dispatchEvent(new Event(t)));
     cola = cola.then(() => texto(k)).then(t => { this.text = t + `\n//# sourceURL=${k}`; avisar('load'); }).catch(() => avisar('error'));
@@ -64,5 +65,7 @@
     const p = document.getElementById('app');
     try { if (!window.VISTA_SUELTO) await paquete('base'); } catch { p.innerHTML = '<p class="vista-carga" role="alert">No se pudo cargar. Vuelve a abrir la página.</p>'; return; }
     for (const u of IX.arranque) { const s = document.createElement('script'); s.src = u; document.head.appendChild(s); }
+    // Para recorrerla toda, en la vista privada ningún tema está cerrado (en la app sí se abren uno tras otro).
+    cola = cola.then(() => { const M = window.Mapa, armar = M.armar; M.armar = (...a) => { const m = armar(...a); m.ramas.forEach(r => r.pisos.flat().forEach(n => { n.abierta = true; })); return m; }; M.abierta = () => ({ abierta: true, faltan: [] }); });
   })();
 })();
