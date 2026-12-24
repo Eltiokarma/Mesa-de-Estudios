@@ -48,7 +48,7 @@ test('tambor: arrastrar una fila pasa una opción y no se sale de la lista', () 
 });
 test('luz: distingue vidrio, metal y mate; el plato solo crece y la mesa solo baja', () => {
   assert.equal(L.clase({ transparent: true, opacity: 0.2 }), 'vidrio'); assert.equal(L.clase({ shininess: 90 }), 'metal'); assert.equal(L.clase(), 'mate');
-  const a = L.asiento({ x0: -2, x1: 2, y0: -1, z0: -2, z1: 2 }), b = L.asiento({ x0: -1, x1: 1, y0: 0, z0: -1, z1: 1 }, a);
+  const a = L.asiento(2, -1), b = L.asiento(1, 0, a);
   assert.equal(b.r, a.r); assert.equal(b.y, -1);
 });
 test('orden: tambores, lo que avanza solo y perillas', () => {

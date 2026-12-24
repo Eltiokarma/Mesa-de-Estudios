@@ -49,11 +49,18 @@
       && m.material.transparent && m.renderOrder <= -2 && p && Math.max(p.width, p.height) >= 5);
   }
 
-  // Radio del plato y altura de la mesa para una caja { x0, x1, y0, z0, z1 }; `previo` evita que la mesa salte al cambiar
-  // una medida de la misma figura: el plato solo crece y la mesa solo baja.
-  function asiento(caja, previo, tope) {
-    const r = Math.min(tope || 9, Math.max(1.1, 1.06 * Math.hypot(Math.max(Math.abs(caja.x0), Math.abs(caja.x1)), Math.max(Math.abs(caja.z0), Math.abs(caja.z1))) * 0.86));
-    return previo ? { r: Math.max(previo.r, r), y: Math.min(previo.y, caja.y0) } : { r, y: caja.y0 };
+  // Asiento de la figura: `r`, lo más lejos que llega del eje de giro; `y`, su punto más bajo. `previo` evita que la mesa
+  // salte al cambiar una medida de la misma figura: el plato solo crece y la mesa solo baja.
+  function asiento(r, y, previo) {
+    const q = Math.max(1.1, r * 1.05 + 0.08);
+    return previo ? { r: Math.max(previo.r, q), y: Math.min(previo.y, y) } : { r: q, y };
+  }
+  // Distancia al eje y de los puntos de una malla (una muestra de sus vértices, ya en coordenadas de la figura).
+  function lejania(T, m, tmp) {
+    const p = m.geometry.attributes.position; if (!p) return 0;
+    const paso = Math.max(1, Math.floor(p.count / 160)); let r = 0;
+    for (let k = 0; k < p.count; k += paso) { tmp.fromBufferAttribute(p, k).applyMatrix4(m.matrixWorld); r = Math.max(r, Math.hypot(tmp.x, tmp.z)); }
+    return r;
   }
 
   // ---------- Lienzos ----------
@@ -134,8 +141,8 @@
 
       // Luces. El pivote se inclina con la figura (lo que hace el dedo al subir o bajar es mover la cámara, no la mesa).
       const piv = new T.Group(); piv.name = 'm3-mesa';
-      const cielo = new T.HemisphereLight(new T.Color('#cfc8ea'), new T.Color('#5a3d2e'), ah ? 1.5 : 0.95);
-      const llave = new T.DirectionalLight(new T.Color('#ffe9cf'), ah ? 2.4 : 3.1);
+      const cielo = new T.HemisphereLight(new T.Color('#cfc8ea'), new T.Color('#5a3d2e'), ah ? 1.5 : 0.7);
+      const llave = new T.DirectionalLight(new T.Color('#ffe9cf'), ah ? 2.4 : 2.75);
       const relleno = new T.DirectionalLight(new T.Color('#aebcf0'), 0.7); relleno.position.set(-6, 2.5, 3);
       const contra = new T.DirectionalLight(new T.Color('#fff6ea'), 1.7); contra.position.set(-3, 5, -7);
       piv.add(cielo, llave, llave.target);
@@ -175,33 +182,37 @@
       function quitarPhong(o) { delete o.shininess; delete o.specular; return o; }
 
       // Al armar una figura: ceder el piso pintado, repartir sombras y sentarla en la mesa.
-      const b3 = new T.Box3(), uno = new T.Box3();
+      const b3 = new T.Box3(), uno = new T.Box3(), punto = new T.Vector3();
       let puesto = null, clave = null;
       function vestir(grupo) {
         grupo.userData.m3 = true;
         const rot = grupo.rotation.clone(), pos = grupo.position.clone();
         grupo.rotation.set(0, 0, 0); grupo.position.set(0, 0, 0); grupo.updateMatrixWorld(true);
         b3.makeEmpty();
-        let piso = null;
+        let piso = null, r = 0;
         grupo.traverse(o => {
           if (esFondoPintado(o)) {
             uno.setFromObject(o);
             if (uno.max.y - uno.min.y < 0.2) piso = piso === null ? uno.min.y : Math.min(piso, uno.min.y);
             o.visible = false; return;
           }
-          if (!o.isMesh || o.visible === false || !o.material) return;
+          if (o.visible === false || !o.material) return;
+          if (o.isLine || o.isPoints) { uno.setFromObject(o); if (!uno.isEmpty()) { b3.union(uno); r = Math.max(r, lejania(T, o, punto)); } return; }
+          if (!o.isMesh) return;
           const m = o.material, op1 = m.transparent ? m.opacity : 1;
           if (op1 <= 0.01) return;
           const luz = m.type !== 'MeshBasicMaterial';
           o.castShadow = luz && op1 >= 0.75; o.receiveShadow = luz && op1 >= 0.75;
           if (o.isInstancedMesh) return;                 // sus copias se mueven: no definen la mesa
-          uno.setFromObject(o); b3.union(uno);
+          uno.setFromObject(o); b3.union(uno); r = Math.max(r, lejania(T, o, punto));
         });
         grupo.rotation.copy(rot); grupo.position.copy(pos);
-        if (b3.isEmpty()) return;
+        if (b3.isEmpty()) {                              // solo copias (un átomo, un gas): flota sobre un plato según el encuadre
+          const D = ctx.leer().dist; r = D * 0.2; b3.min.set(-r, -D * 0.27, -r); b3.max.set(r, D * 0.2, r);
+        }
         const k = spec.clave && viva.datos ? spec.clave(viva.datos) : '';
         if (k !== clave) { clave = k; puesto = null; }
-        puesto = asiento({ x0: b3.min.x, x1: b3.max.x, y0: piso === null ? b3.min.y - 0.02 : piso, z0: b3.min.z, z1: b3.max.z }, puesto);
+        puesto = asiento(r, piso === null ? b3.min.y - 0.02 : piso, puesto);
         const g = 0.05 * puesto.r + 0.06, alto = Math.max(1, b3.max.y - puesto.y);
         plato.scale.set(puesto.r, g, puesto.r); plato.position.y = puesto.y - g / 2;
         tablero.position.y = puesto.y - g; tablero.scale.setScalar(puesto.r * 3.6 + 2);
@@ -219,7 +230,7 @@
         r.shadowMap.enabled = E.sombra > 0; r.shadowMap.type = 1;
         llave.castShadow = E.sombra > 0;
         if (E.sombra && llave.shadow.mapSize.x !== E.sombra) { llave.shadow.mapSize.set(E.sombra, E.sombra); if (llave.shadow.map) { llave.shadow.map.dispose(); llave.shadow.map = null; } }
-        llave.shadow.bias = -0.0006; llave.shadow.normalBias = 0.03; llave.shadow.radius = 3; llave.shadow.intensity = 0.72;
+        llave.shadow.bias = -0.0006; llave.shadow.normalBias = 0.03; llave.shadow.radius = 3; llave.shadow.intensity = 0.9;
         huella.material.opacity = E.sombra ? 0.5 : 0.95;
         const n = Math.min(E.nitidez, root.devicePixelRatio || 1);
         if (Math.abs(r.getPixelRatio() - n) > 0.01) setTimeout(() => { r.setPixelRatio(n); ctx.pedir(); }, 0);
