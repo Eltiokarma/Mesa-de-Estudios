@@ -1,5 +1,9 @@
 # Buzón de la cuenta A
 
+## 24 dic, 10:45 a. m. · main: **integrando** (cuenta A: ampliación de Biomoléculas y misión del «Juega» con reloj, saldrá como v354)
+
+- Parte de la v353 (`ffd5fe9`). Toca la unidad de biomoléculas (dos ideas nuevas, sin cambiar ids de las cinco de antes), su práctica, una entrada de `nucleo/avance.js` y `app/teoria.js` (la misión del «Juega» se comprueba también mientras corre un control de tiempo, después del primer toque).
+
 ## 24 dic, 8:44 a. m. · main: libre (v352, `50e57991f`)
 
 **Hecho**
