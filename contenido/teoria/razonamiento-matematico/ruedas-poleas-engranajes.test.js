@@ -111,7 +111,7 @@ test('las predicciones, resueltas aparte', () => {
   const esperado = {
     engranajes: V(pasa(30, fr(2), 12)),                                   // 5 vueltas
     faja: `${V(pasa(10, fr(3), 6))}, en sentido antihorario`,              // cruzada: invierte
-    'mismo-eje': V(pasa(48, fr(1), 16)),                                  // la rueda va en el eje del piñón
+    'mismo-eje': V(pasa(44, fr(1), 11)),                                  // la rueda va en el eje del piñón
     cadena: `${V(pasa(8, pasa(24, fr(2), 8), 12))}, en sentido horario`,   // dos contactos
     cuerdas: `Y sube ${txt(entre(fr(6 * 9), fr(3)))} cm`,                  // mismo lado
     marcas: V(fr(primerComun(8, 12), 8)),
@@ -471,4 +471,15 @@ test('auditoría 2: cuerdas: el juego no llega a la respuesta de la Predice, y l
     assert.ok(Math.abs(dx / v.d - 0.03) < 1e-9, `${JSON.stringify(v)}: X sube ${dx}, no a escala`);
     assert.ok(Math.abs(dy / dx - (v.ly === 'izq' ? 1 : -1) * v.ry / 2) < 1e-9, `${JSON.stringify(v)}: Y se mueve ${dy} y X ${dx}`);
   }
+});
+test('auditoría 2: mismo eje: la bicicleta de la Predice no es la de la mesa 3D (su lectura daría la respuesta)', () => {
+  const G3 = require('../../../nucleo/engranajes3d.js'), b = G3.caso('bici').ruedas;
+  const plato = b.find(w => w.nombre === 'Plato').z, pinon = b.find(w => w.nombre === 'Piñón').z;
+  const P = idea('mismo-eje').predice, zs = P.dibujo.datos.ruedas.filter(w => w.dientes).map(w => w.dientes).sort((x, y) => y - x);
+  assert.deepEqual(zs, [44, 11]);
+  assert.match(P.pregunta, /plato de 44 dientes.*piñón de 11 dientes/);
+  assert.notEqual(zs[0] / zs[1], plato / pinon, 'la misma razón daría las mismas vueltas que la lectura de la mesa');
+  assert.equal(P.opciones.find(o => o.correcta).texto, '4 vueltas');
+  // Ningún mecanismo del taller da, con 1 vuelta de A, las vueltas de la Predice.
+  for (const id of G3.IDS) { const R = G3.resolver(id, 1); assert.notEqual(R.ruedas[R.salida].vueltas, 4, id); }
 });

@@ -934,6 +934,9 @@
     return { pieza: PZ, estado: {}, datos: { ancho: 10, alto: 4.6, objeto: 'rueda', suelo: 3.9, ruedas: [{ id: 'R', x: 3, y: 2.2, r: 1.65, rayos: true, marca: 180, giro: 1, rotulo: `radio: ${R} cm`, en: [6.9, 2.2] }] } };
   }
   const TIPOS3 = ['eje', 'borde', 'bici', 'avance', 'rueda', 'cuantas'];
+  // La Predice: plato de 44 y piñón de 11 (segunda auditoría, 24 dic). Antes era 48 y 16, la bicicleta de la mesa 3D «El
+  // taller de ruedas», cuya lectura dice «Plato: 1 v → Rueda: 3 v»: la respuesta estaba en el laboratorio.
+  usar('bici', { zp: 44, zq: 11, p: 1 });
   const vb3 = v => 6 * v.t / 3;
   const mismoEje = {
     id: 'mismo-eje',
@@ -973,35 +976,35 @@
       minimo: 4,
     },
     predice: {
-      pregunta: 'En una bicicleta, el plato de 48 dientes mueve con la cadena al piñón de 16 dientes, que va en el eje de la rueda de atrás. Con una pedalada, ¿cuántas vueltas da la rueda de atrás?',
-      datos: ['Plato: 48 dientes; una pedalada es una vuelta del plato.', 'Piñón: 16 dientes.', 'Rueda de atrás: 33 cm de radio, en el eje del piñón.'],
+      pregunta: 'En una bicicleta, el plato de 44 dientes mueve con la cadena al piñón de 11 dientes, que va en el eje de la rueda de atrás. Con una pedalada, ¿cuántas vueltas da la rueda de atrás?',
+      datos: ['Plato: 44 dientes; una pedalada es una vuelta del plato.', 'Piñón: 11 dientes.', 'Rueda de atrás: 33 cm de radio, en el eje del piñón.'],
       voz: 'Primero la cadena; después, el eje.',
       opciones: [
         { id: 'plato', texto: '1 vuelta', error: 'RMT-RUE-2', siFuera: 'Bien que miras la pedalada. Pero la rueda no está en el eje del plato: va en el eje del piñón, que gira más rápido.' },
-        { id: 'c', texto: '3 vueltas', correcta: true },
-        { id: 'directa', texto: 'Un tercio de vuelta', error: 'RM5', siFuera: 'Bien que comparas dientes. Pero el piñón tiene menos dientes que el plato: da más vueltas, no menos.' },
-        { id: 'dientes', texto: '48 vueltas', error: 'RMT-RUE-4', siFuera: 'Bien que cuentas los 48 dientes del plato que pasan por la cadena. Pero son dientes, no vueltas: cada 16 dientes que recibe, el piñón da una vuelta.' },
+        { id: 'c', texto: '4 vueltas', correcta: true },
+        { id: 'directa', texto: 'Un cuarto de vuelta', error: 'RM5', siFuera: 'Bien que comparas dientes. Pero el piñón tiene menos dientes que el plato: da más vueltas, no menos.' },
+        { id: 'dientes', texto: '44 vueltas', error: 'RMT-RUE-4', siFuera: 'Bien que cuentas los 44 dientes del plato que pasan por la cadena. Pero son dientes, no vueltas: cada 11 dientes que recibe, el piñón da una vuelta.' },
       ],
-      dibujo: bici(48, 16),
-      revelar: Object.assign(bici(48, 16), {}),
-      coincide: 'Coincide: por la cadena pasan 48 dientes, así que el piñón da 48 / 16 = 3 vueltas; la rueda, en su eje, también da 3.',
+      dibujo: bici(44, 11),
+      revelar: Object.assign(bici(44, 11), {}),
+      coincide: 'Coincide: por la cadena pasan 44 dientes, así que el piñón da 44 / 11 = 4 vueltas; la rueda, en su eje, también da 4.',
       noCoincide: 'Sigamos el giro: primero por la cadena, después por el eje.',
     },
     mira: {
       pieza: PZ,
-      datos: bici(48, 16).datos,
+      datos: bici(44, 11).datos,
       voz: 'Mira cada paso: cadena o eje.',
       pasos: [
-        { estado: { corte: 0 }, texto: 'Una pedalada es una vuelta del plato: pasan sus 48 dientes por la cadena.', ecuacion: ['48 · 1 = 48'] },
-        { estado: { corte: 0 }, texto: 'La cadena lleva esos 48 dientes al piñón, que tiene 16: el piñón da 3 vueltas.', ecuacion: ['48 / 16 = 3'] },
-        { estado: { corte: 0 }, texto: 'El piñón está pegado al eje de la rueda de atrás: giran juntos. La rueda da las mismas 3 vueltas, aunque sea mucho más grande.', ecuacion: ['vueltas del piñón = vueltas de la rueda = 3'] },
-        { estado: { corte: 0 }, texto: 'Lo que cambia con el tamaño es el avance: cada vuelta de la rueda de 33 cm avanza 2π · 33 = 66π cm.', ecuacion: ['3 · 66π = 198π cm'] },
+        { estado: { corte: 0 }, texto: 'Una pedalada es una vuelta del plato: pasan sus 44 dientes por la cadena.', ecuacion: ['44 · 1 = 44'] },
+        { estado: { corte: 0 }, texto: 'La cadena lleva esos 44 dientes al piñón, que tiene 11: el piñón da 4 vueltas.', ecuacion: ['44 / 11 = 4'] },
+        { estado: { corte: 0 }, texto: 'El piñón está pegado al eje de la rueda de atrás: giran juntos. La rueda da las mismas 4 vueltas, aunque sea mucho más grande.', ecuacion: ['vueltas del piñón = vueltas de la rueda = 4'] },
+        { estado: { corte: 0 }, texto: 'Lo que cambia con el tamaño es el avance: cada vuelta de la rueda de 33 cm avanza 2π · 33 = 66π cm.', ecuacion: ['4 · 66π = 264π cm'] },
       ],
     },
     regla: {
       texto: 'Las ruedas pegadas a un mismo eje giran juntas: dan las mismas vueltas y en el mismo sentido, sea cual sea su tamaño. Lo que cambia con el tamaño es el avance del borde: una circunferencia por vuelta, más larga en la rueda grande. Una rueda que rueda sin resbalar avanza en el suelo lo mismo que su borde.',
       ecuacion: [{ llave: ['n igual'], nota: 'pegadas al mismo eje' }, '   ', { llave: ['L = 2π · r · n'], nota: 'avance del borde' }],
-      dibujo: bici(48, 16),
+      dibujo: bici(44, 11),
       condicion: 'las ruedas están pegadas al eje y giran con él; si una gira suelta sobre su eje, como la rueda de adelante de la bicicleta, no comparte las vueltas.',
       voz: 'En el eje se comparten vueltas.',
     },
