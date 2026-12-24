@@ -1545,7 +1545,21 @@
       const tocar = () => { if (!tocado) { tocado = true; o.alTocar(); } };
       const aviso = () => avisoJuego({ minimo: o.minimo, probados: probados.size, mision: !!mis, lograda: misionHecha(),
         valores: ctr.some(c => !c.opciones) || !ctr.length, opciones: ctr.some(c => c.opciones) });
-      const pintarJ = (contar = true) => {
+      // La misión se comprueba al tocar y también en los cuadros de la animación (misiones que piden esperar: «espera media
+      // vuelta», un contador que llega solo). Se marca una sola vez: `misionHecha` corta la segunda.
+      const comprobarMision = () => {
+        if (!mis || misionHecha()) return;   // el validador asegura que no está cumplida al abrir
+        let ok = false; try { ok = mis.logrado(Object.assign({}, vals)) === true; } catch { ok = false; }
+        if (!ok) return;
+        const m = misEl, b = m.querySelector('.te-mision-bien');
+        m.classList.add('lograda');
+        if (mis.bien) { b.innerHTML = E.html(mis.bien); b.hidden = false; }
+        if (o.alMision) o.alMision();
+      };
+      // `tiempo`: el cuadro viene de la animación (o de su pausa) y lo que avanza solo es un tiempo, no una magnitud que
+      // barre (ver `reloj`). Comprueba la misión solo si el alumno ya tocó algo (regla 3: primero juega; la misión no se
+      // cumple sola al abrir).
+      const pintarJ = (contar = true, tiempo = false) => {
         T.acotar(ctr, vals);      // un control con tope (su máximo depende de otro) nunca lo pasa
         const P = Kit.piezas[j.pieza || o.piezaPorDefecto], dib = j.dibujo(vals);
         // Pieza viva (montar, como quim-molecula-3d): se monta una vez y después solo se actualiza; las demás, SVG.
@@ -1567,15 +1581,7 @@
         if (o.laboratorio) marcarInactivos();
         if (contar) probados.add(JSON.stringify(vals));
         if (contar && o.alCambiar) o.alCambiar(Object.assign({}, vals));
-        if (mis && contar && !misionHecha()) {   // el validador asegura que no está cumplida al abrir
-          let ok = false; try { ok = mis.logrado(Object.assign({}, vals)) === true; } catch { ok = false; }
-          if (ok) {
-            const m = misEl, b = m.querySelector('.te-mision-bien');
-            m.classList.add('lograda');
-            if (mis.bien) { b.innerHTML = E.html(mis.bien); b.hidden = false; }
-            if (o.alMision) o.alMision();
-          }
-        }
+        if (contar || (tiempo && tocado)) comprobarMision();
         const cas = z.querySelector('.te-casos');
         // «Casos probados: 1 de 3» no se entendía (lector en frío, 16 nov) y «llevas 1» se leía como la llevada (18 nov):
         // se dice qué hacer y cuántos cambios faltan, con un punto por cambio. Con misión, el contador calla (avisoJuego).
@@ -1742,6 +1748,10 @@
         for (const q of pista) q.vel /= freno;
         const RITMOS = [{ k: 0.5, t: 'Lento' }, { k: 1, t: 'Normal' }, { k: 2, t: 'Rápido' }];
         let ritmo = RITMOS.findIndex(r => r.k === ((ctx.est.prefs || {}).ritmo || 1)); if (ritmo < 0) ritmo = 1;
+        // ¿Lo que avanza solo es un tiempo? Va en un solo sentido (no rebota) y se mide en tiempo o es un giro en grados.
+        // Una magnitud que barre (v, f, n… con 'rebota', o un calor en kcal) no: pasaría por el valor pedido y le
+        // regalaría la misión al alumno. Solo con reloj los cuadros de la animación comprueban la misión.
+        const reloj = pista.every(q => q.modo !== 'rebota' && ['s', 'min', 'h', '°'].includes(q.c.unidad));
         let espera = 0;
         let corriendo = !reducido(), ultimo = 0, raf = 0, visible = true, pintado = 0;
         const el = z.querySelector(`[data-c="${autos[0].id}"]`);
@@ -1776,7 +1786,7 @@
             vals[c.id] = Math.round(v * 1e5) / 1e5;
           }
           if (tope) espera = ESPERA;
-          if (now - pintado > 33) { pintado = now; deAnim = true; pintarJ(false); deAnim = false; }        // ~30 cuadros por segundo: alcanza y ahorra
+          if (now - pintado > 33) { pintado = now; deAnim = true; pintarJ(false, reloj); deAnim = false; }        // ~30 cuadros por segundo: alcanza y ahorra
           raf = requestAnimationFrame(cuadro);
         };
         const arrancar = () => { if (!raf && corriendo && visible && !document.hidden) raf = requestAnimationFrame(cuadro); };
@@ -1786,7 +1796,7 @@
           if (!corriendo) return;
           corriendo = false;
           for (const q of pista) vals[q.c.id] = T.ajustar(q.c, vals[q.c.id]);
-          rotulo(); pintarJ(false);
+          rotulo(); pintarJ(false, reloj);
         };
         btn.onclick = () => { if (corriendo) pausar(); else { corriendo = true; rotulo(); arrancar(); } };
         const io = typeof IntersectionObserver === 'function' ? new IntersectionObserver(es => { visible = es.some(x => x.isIntersecting); arrancar(); }) : null;
