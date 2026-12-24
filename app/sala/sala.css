@@ -35,13 +35,12 @@
 .sala button{font:inherit;color:inherit;cursor:pointer}
 .sala :focus-visible{outline:2px solid var(--s-tinta);outline-offset:3px;border-radius:var(--s-r1)}
 .sala-cielo{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--cuarto)}
-.sala-fondo{position:absolute;inset:-4%;background:var(--fondo) center/cover no-repeat;opacity:0;transition:opacity var(--s-largo) linear}
+/* Arriba y abajo se apaga el cuarto para que el título y la consola se lean. Va pintado en el mismo fondo, no en otra capa. */
+.sala-fondo{position:absolute;inset:-4%;background:linear-gradient(180deg,rgba(12,10,9,.74) 3%,rgba(12,10,9,.12) 28%,rgba(12,10,9,.10) 58%,rgba(12,10,9,.8) 97%),var(--fondo) center/cover no-repeat;opacity:0;transition:opacity var(--s-largo) linear}
 .sala-fondo.on{opacity:1}
-.sala-camara{position:absolute;inset:0;transform:translate3d(var(--px,0),0,0) scale(var(--acerca,1));transform-origin:50% 58%;transition:transform var(--s-largo) var(--s-trasladar)}
+.sala-camara{position:absolute;inset:0;transform:translate3d(0,0,0);scale:var(--acerca,1);transform-origin:50% 58%;transition:scale var(--s-largo) var(--s-trasladar),translate var(--s-largo) var(--s-trasladar);will-change:transform}
 [data-nivel="curso"]>.sala-cielo{--acerca:1.12}[data-nivel="unidad"]>.sala-cielo{--acerca:1.3}[data-nivel="dentro"]>.sala-cielo{--acerca:1.4}
-/* Arriba y abajo se apaga el cuarto para que el título y la consola se lean sobre cualquier imagen. */
-.sala-cielo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,9,.72) 0,rgba(12,10,9,.12) 26%,rgba(12,10,9,.10) 60%,rgba(12,10,9,.78) 100%)}
-[data-nivel="dentro"]>.sala-cielo::after{background:rgba(12,10,9,.8)}
+[data-nivel="dentro"]>.sala-cielo::after{content:"";position:absolute;inset:0;background:rgba(12,10,9,.8)}
 
 .sala-cab{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 0;min-height:68px}
 .sala-cab .tx{flex:1 1 0;min-width:0}
@@ -67,7 +66,7 @@
 .arco{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 44%;touch-action:pan-y;user-select:none;-webkit-user-select:none;--pw:264px;--ph:380px}
 .arco:focus{outline:none}
 .arco-riel{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;list-style:none;margin:0;padding:0}
-.arco-item{position:absolute;width:var(--pw);height:var(--ph);left:calc(var(--pw)/-2);top:calc(var(--ph)/-2);transform-style:preserve-3d;backface-visibility:hidden}
+.arco-item{position:absolute;width:var(--pw);height:var(--ph);left:calc(var(--pw)/-2);top:calc(var(--ph)/-2);transform-style:preserve-3d;backface-visibility:hidden;will-change:transform}
 .arco-item[hidden]{display:none}
 .arco-panel.s-panel{background:linear-gradient(180deg,color-mix(in oklab,var(--luz) 12%,var(--s-panel-2)),color-mix(in oklab,var(--luz) 5%,var(--s-panel)))}
 .arco-panel{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;text-decoration:none;cursor:pointer}
@@ -76,7 +75,8 @@
 .arco-panel .pie{padding:12px 16px 16px;display:grid;gap:4px}
 .arco-panel .t{font-size:20px;line-height:1.2;font-weight:700;text-wrap:balance;hyphens:auto}
 .arco-panel .d{font-size:14px;line-height:1.35;color:var(--s-tinta-2)}
-.arco-panel::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#0c0a09;opacity:var(--lejos,0);pointer-events:none}
+/* El velo apaga los paneles de los lados. Es su propia capa y solo cambia de opacidad: así mover el arco no repinta nada. */
+.arco-panel .velo{position:absolute;inset:0;border-radius:inherit;background:#0c0a09;opacity:0;pointer-events:none;will-change:opacity}
 .arco-item.centro .arco-panel{border-color:color-mix(in oklab,var(--luz) 60%,transparent)}
 .arco-panel .abre{margin-top:8px}
 .arco-item:not(.centro) .abre{visibility:hidden}
@@ -97,7 +97,8 @@
 @media (min-width:720px){.consola .barra-s{width:min(100%,560px)}.consola .barra-s a,.consola .barra-s button{font-size:14px}}
 
 /* ---------- Objeto que se gira ---------- */
-.objeto{position:relative;background-repeat:no-repeat}
+.objeto{position:relative;background-repeat:no-repeat;overflow:hidden}
+.objeto .hoja{position:absolute;left:0;top:0;max-width:none;will-change:transform;pointer-events:none}
 .objeto.se-arrastra{touch-action:pan-y;cursor:grab}.objeto.se-arrastra:active{cursor:grabbing}
 .aro{position:absolute;left:50%;margin-left:-100px;width:200px;height:56px;pointer-events:none;z-index:120}
 .aro[hidden]{display:none}
@@ -118,16 +119,16 @@
 /* ---------- Entrar es acercarse, volver es alejarse ---------- */
 .sala-fantasma{position:absolute;inset:0;pointer-events:none;z-index:2}
 /* En vertical, la unidad mira la mesa de más cerca: el tablero sube hasta quedar debajo del dibujo del tema. */
-@media (max-width:999px) and (orientation:portrait){[data-nivel="unidad"]>.sala-cielo .sala-camara{transform:translate3d(var(--px,0),-25%,0) scale(1.2)}}
-@media (prefers-reduced-motion:reduce){
-  .sala-camara,.sala-fondo{transition:none}.sala-camara{transform:none}
-}
+@media (max-width:999px) and (orientation:portrait){[data-nivel="unidad"]>.sala-cielo .sala-camara{translate:0 -25%;scale:1.2}}
+/* Quieto: lo pone app.js según Perfil → Movimiento o lo que pide el equipo (prefers-reduced-motion). */
+html[data-quieto] :is(.sala-camara,.sala-fondo){transition:none}
 .sala-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ---------- Sala de cursos: el objeto sale del panel ---------- */
 .arco-panel.con-objeto{overflow:visible;transform-style:preserve-3d}
 .arco-panel.con-objeto .fig{overflow:visible;transform-style:preserve-3d;display:block}
-.arco-panel.con-objeto .obj{position:absolute;left:50%;bottom:6px;width:112%;aspect-ratio:1;margin-left:-56%;transform:translateZ(56px);filter:drop-shadow(0 18px 14px rgba(0,0,0,.45))}
+.arco-panel.con-objeto .obj{position:absolute;left:50%;bottom:6px;width:112%;aspect-ratio:1;margin-left:-56%;transform:translateZ(56px);will-change:transform}
+.arco-panel.con-objeto .obj::before{content:"";position:absolute;left:14%;right:14%;bottom:-1%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent)}
 .arco-panel.con-objeto .obj>*{position:absolute;inset:0;width:100%;height:100%}
 .arco-panel.con-objeto .obj .objeto[data-lista]+img,.arco-panel.con-objeto .obj:has(.objeto[data-lista])>img{visibility:hidden}
 .avance-s{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--s-tinta-2)}
@@ -152,11 +153,13 @@
 .con-ramas .arco{top:52px}
 /* El dibujo del tema va parado delante del panel, con cuerpo. */
 .arco-panel.con-relieve,.arco-panel.con-relieve .fig{overflow:visible;transform-style:preserve-3d}
-.lam-s{position:absolute;left:12px;right:12px;bottom:4px;top:44px;display:grid;place-items:center;transform-style:preserve-3d;transform:translateZ(34px)}
-.lam-s .relieve{width:min(100%,calc((var(--ph) - 210px)*1.33))}
+.lam-s{position:absolute;left:12px;right:12px;bottom:4px;top:44px;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;transform-style:preserve-3d;transform:translateZ(34px)}
+.lam-s .relieve{width:auto;height:100%;max-width:100%;max-height:100%}
 .arco-panel.cerrada .relieve{opacity:.62}
 .relieve{position:relative;display:block;aspect-ratio:4/3;transform-style:preserve-3d}
-.relieve .capa{position:absolute;inset:0}
+.relieve .capa{position:absolute;inset:0;transform:translateZ(var(--z,0))}
+/* En el arco, las capas del dibujo se corren en vez de alejarse: un panel es una sola capa y el arco se mueve sin tirones. */
+.arco .relieve{transform-style:flat}.arco .relieve .capa{transform:translate(calc(var(--z)*-.3),calc(var(--z)*-.22))}
 .relieve .capa svg{display:block;width:100%;height:100%}
 .relieve .capa:not(.frente){--luz-o:color-mix(in oklab,var(--luz) 46%,#17110d)}
 .marca-s{position:absolute;right:12px;top:12px;display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px 0 8px;border-radius:14px;background:var(--s-panel-2);border:1px solid var(--s-filo);font-size:12px;font-weight:700}
@@ -260,3 +263,7 @@ html[data-interfaz="sala"] .intro-s .apertura{margin:0;border:1px solid var(--s-
   .mesa-u .mesa-escena{grid-column:1;grid-row:1/span 2;min-height:0;height:calc(100dvh - 132px);position:sticky;top:0;padding-bottom:28px}
   .mesa-u .mesa-lado,.mesa-u .mesa-mando{grid-column:2;grid-row:auto}.mesa-u .tema-3d{width:min(200px,42dvh)}
 }
+
+/* ---------- Llegar: la puerta que se cruza ---------- */
+.sala-puerta{position:fixed;inset:0;z-index:6;pointer-events:none;background:center/cover no-repeat;transform-origin:50% 52%;will-change:transform,opacity}
+.sala-puerta.espera{background-color:#17120f}

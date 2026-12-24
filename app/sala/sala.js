@@ -10,7 +10,8 @@
 'use strict';
 const Sala = root.Sala = root.Sala || {};
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const quieto = () => !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
+// Lo decide app.js (Perfil → Movimiento, o lo que pide el equipo) y queda en html[data-quieto]; el CSS lee lo mismo.
+const quieto = () => !!(root.document && document.documentElement.dataset.quieto);
 Sala.quieto = quieto;
 Sala.BASE = Sala.BASE || '/app/sala/';
 
@@ -74,8 +75,30 @@ Sala.escenario = (raiz, op = {}) => {
       im.src = url;
     },
     nivel(n) { el.dataset.nivel = n; },
+    // Llegar: la cámara cruza la puerta y se acerca a la mesa. Se puede tocar desde el primer cuadro: cualquier toque, tecla
+    // o rueda la termina. `corta` es solo el último paso, para quien ya entró hoy. Con movimiento reducido no hay recorrido.
+    llegar(corta) {
+      if (quieto() || !cam.animate) return;
+      const vivas = [], op = (d, delay = 0, easing = 'cubic-bezier(0,0,.2,1)') => ({ duration: d, delay, easing, fill: 'backwards' }), mueve = (x, k, o) => { const a = x.animate(k, o); vivas.push(a); return a; };
+      const breve = () => { mueve(cam, { scale: ['.95', '1'] }, op(480)); mueve(api.piso, { opacity: [0, 1], scale: ['.92', '1'] }, op(320)); };
+      if (corta) return breve();
+      const v = innerHeight > innerWidth ? '-v' : '', url = `${Sala.BASE}objetos/puerta${v}.webp`, p = document.createElement('div'); let ya = false;
+      p.className = 'sala-puerta espera'; p.setAttribute('aria-hidden', 'true'); el.appendChild(p);
+      const fin = () => { ya = true; vivas.forEach(a => a.finish()); p.remove(); QUE.forEach(t => removeEventListener(t, fin, true)); }, QUE = ['pointerdown', 'keydown', 'wheel'];
+      QUE.forEach(t => addEventListener(t, fin, { capture: true, passive: true }));
+      const im = new Image(); im.src = url;
+      const lista = im.decode ? im.decode().then(() => true, () => false) : Promise.resolve(false);
+      Promise.race([lista, new Promise(r => setTimeout(r, 500, false))]).then(si => {   // si la puerta no baja a tiempo, no se espera
+        if (ya) return; if (!si) { fin(); return breve(); }
+        p.style.backgroundImage = `url("${url}")`; p.classList.remove('espera');
+        mueve(cam, { scale: ['.84', '1'] }, op(1300, 0, 'cubic-bezier(.4,0,.2,1)'));
+        mueve(api.piso, { opacity: [0, 1], scale: ['.72', '1'] }, op(640, 660));
+        for (const x of [api.cab, api.consola]) mueve(x, { opacity: [0, 1] }, op(320, 900, 'linear'));
+        mueve(p, [{ scale: '1', opacity: 1 }, { opacity: 1, offset: 0.6 }, { scale: '4', opacity: 0 }], Object.assign(op(1150, 0, 'cubic-bezier(.5,0,.6,1)'), { fill: 'both' })).onfinish = () => p.remove();
+      });
+    },
     // El fondo acompaña un poco al arco: da la profundidad entre los paneles y el cuarto.
-    paralaje(px) { if (!quieto()) cam.style.setProperty('--px', `${px.toFixed(1)}px`); },
+    paralaje(px) { if (!quieto()) cam.style.transform = `translate3d(${px.toFixed(1)}px,0,0)`; },
     // Lo que sale se queda un instante como fantasma y crece (entrar) o se achica (volver); lo nuevo ya se puede tocar.
     pasar(dir, pintar) {
       const viejo = api.piso.firstElementChild, anim = !quieto() && viejo && viejo.animate;
@@ -105,10 +128,10 @@ Sala.arco = (el, items, op = {}) => {
   const n = items.length;
   el.classList.add('arco'); el.tabIndex = -1;
   el.setAttribute('role', 'group'); el.setAttribute('aria-roledescription', 'carrusel'); el.setAttribute('aria-label', op.nombre || 'Paneles');
-  el.innerHTML = `<ol class="arco-riel">${items.map((x, k) => `<li class="arco-item" data-k="${k}"><a class="arco-panel s-panel ${x.clase || ''}" href="${esc(x.href)}" draggable="false">
+  el.innerHTML = `<ol class="arco-riel">${items.map((x, k) => `<li class="arco-item" data-k="${k}"${x.curso ? ` data-sala-curso="${esc(x.curso)}"` : ''}><a class="arco-panel s-panel ${x.clase || ''}" href="${esc(x.href)}" draggable="false">
     <span class="fig">${x.figura || ''}</span><span class="pie"><span class="t">${esc(x.titulo)}</span>${x.detalle ? `<span class="d">${esc(x.detalle)}</span>` : ''}${x.html || ''}
-    ${x.abre ? `<span class="s-btn pri abre" aria-hidden="true">${esc(x.abre)}</span>` : ''}</span></a></li>`).join('')}</ol>`;
-  const lis = [...el.querySelectorAll('.arco-item')], as = lis.map(l => l.firstElementChild);
+    ${x.abre ? `<span class="s-btn pri abre" aria-hidden="true">${esc(x.abre)}</span>` : ''}</span><i class="velo"></i></a></li>`).join('')}</ol>`;
+  const lis = [...el.querySelectorAll('.arco-item')], as = lis.map(l => l.firstElementChild), velos = as.map(a => a.lastElementChild);
   const vuelta = !!op.vuelta && n > 5;
   let k = Math.max(0, Math.min(n - 1, op.k || 0)), pos = k, vel = 0, raf = 0, vivo = true;
   const ancho = () => lis[0] ? lis[0].offsetWidth : 264;
@@ -119,8 +142,8 @@ Sala.arco = (el, items, op = {}) => {
       if (li.hidden !== !p.visible) li.hidden = !p.visible;
       if (!p.visible) return;
       li.style.transform = `translate3d(${p.x.toFixed(1)}px,0,${p.z.toFixed(1)}px) rotateY(${p.giro.toFixed(2)}deg)`;
-      li.style.opacity = p.opacidad.toFixed(3); li.style.zIndex = String(100 - Math.round(Math.abs(lado) * 10));
-      as[j].style.setProperty('--lejos', p.lejos.toFixed(3));
+      li.style.opacity = p.opacidad < 1 ? p.opacidad.toFixed(3) : ''; const zi = String(100 - Math.round(Math.abs(lado))); if (li.style.zIndex !== zi) li.style.zIndex = zi;
+      velos[j].style.opacity = p.lejos.toFixed(3);
     });
     if (op.alMover) op.alMover(pos);
   };
@@ -183,10 +206,11 @@ Sala.objeto = (el, op) => {
   const k = () => ((Math.round(c) % n) + n) % n;
   el.classList.add('objeto');
   if (op.quieta) { el.style.backgroundImage = `url("${op.quieta}")`; el.style.backgroundSize = '100% 100%'; }
-  const pintar = () => { if (lista) el.style.backgroundPosition = `${(k() % COL) / (COL - 1) * 100}% ${Math.floor(k() / COL) / (n / COL - 1) * 100}%`; avisar(); };
-  const im = new Image(); im.decoding = 'async';
-  im.onload = () => { if (!el.isConnected) return; lista = true; el.style.backgroundImage = `url("${op.src}")`; el.style.backgroundSize = `${COL * 100}% ${n / COL * 100}%`; el.dataset.lista = '1'; pintar(); };
-  if (op.src) im.src = op.src;
+  // La hoja entera es una capa que se corre detrás de una ventana de un cuadro: girar no repinta.
+  const im = new Image(), FIL = n / COL; im.alt = ''; im.className = 'hoja'; im.style.cssText = `width:${COL * 100}%;height:${FIL * 100}%`; im.draggable = false;
+  const pintar = () => { if (lista) im.style.transform = `translate3d(${-(k() % COL) / COL * 100}%,${-Math.floor(k() / COL) / FIL * 100}%,0)`; avisar(); };
+  const puesta = () => { if (!el.isConnected || lista) return; lista = true; pintar(); el.appendChild(im); el.style.backgroundImage = 'none'; el.dataset.lista = '1'; };
+  if (op.src) { im.src = op.src; if (im.decode) im.decode().then(puesta, () => {}); else im.onload = puesta; }
   const parar = () => { cancelAnimationFrame(raf); raf = 0; };
   const inercia = v => { parar(); if (quieto() || Math.abs(v) < 2) return; const c0 = c, t0 = performance.now();
     const paso = t => { if (!el.isConnected) return; const s = Math.max(0, t - t0) / 1000, q = Math.exp(-4 * s); c = c0 + v * (1 - q) / 4; pintar(); if (Math.abs(v * q) > 0.8) raf = requestAnimationFrame(paso); };
@@ -203,7 +227,7 @@ Sala.objeto = (el, op) => {
 
 // Un dibujo plano con cuerpo: el mismo SVG repetido en capas, la de adelante con sus colores y las de atrás en sombra.
 // Sirve para los dibujos de unidad (app/dibujos/): los 158 toman volumen sin volver a dibujarlos.
-Sala.relieve = (svg, capas = 5, paso = 3) => `<span class="relieve">${Array.from({ length: capas }, (_, i) => `<span class="capa${i === capas - 1 ? ' frente' : ''}" style="transform:translateZ(${(i - capas + 1) * paso}px)"${i === capas - 1 ? '' : ' aria-hidden="true"'}>${svg}</span>`).join('')}</span>`;
+Sala.relieve = (svg, capas = 5, paso = 3) => `<span class="relieve">${Array.from({ length: capas }, (_, i) => `<span class="capa${i === capas - 1 ? ' frente' : ''}" style="--z:${(i - capas + 1) * paso}px"${i === capas - 1 ? '' : ' aria-hidden="true"'}>${svg}</span>`).join('')}</span>`;
 // La misma figura, parada sobre la mesa y girable. Devuelve lo que Sala.aro necesita. Gira hasta 60° por lado: de canto no dice nada.
 Sala.escultura = (el, svg, op = {}) => {
   el.classList.add('escultura'); el.innerHTML = Sala.relieve(svg, op.capas || 9, op.paso || 3);
