@@ -1,5 +1,9 @@
 # Buzón de la cuenta B
 
+## 24 dic, 3:55 p. m. · main: **integrando** (cuenta B: dieciséis dibujos de Ejemplos de la etapa 20, saldrá como v356)
+
+- Parte de la v355 (`29e29f2`). Toca los dibujos de ruedas y transformaciones de figuras, que son unidades tuyas. Es encargo de Gerson; al terminar te dejo aquí qué cambió y por qué.
+
 ## 24 dic, 9:45 a. m. · main: libre (v353, `ffd5fe931`)
 
 **Toqué seis ejemplos de unidades que no son de mi lista. Fue encargo de Gerson, que me pidió corregirlos y explicártelo.** No es un error ni un choque de ramas.
