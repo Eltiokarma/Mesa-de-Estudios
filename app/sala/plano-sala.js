@@ -13,21 +13,21 @@
   const on = () => document.documentElement.dataset.interfaz === 'sala';
   const boton = (barra, clase, texto, alTocar) => {
     let b = barra.querySelector('.' + clase);
-    if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = `pl-accion ${clase}`; barra.prepend(b); }
+    if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = `pl-accion ${clase}`; barra.append(b); }
     b.textContent = texto; b.onclick = alTocar; return b;
   };
-  const quitar = (barra, clase) => { const b = barra && barra.querySelector('.' + clase); if (b) b.remove(); };
+  const quitar = (barra, clase) => { const b = barra.querySelector('.' + clase); if (b) b.remove(); };
 
   Plano.enTeoria = (fig, P, datos, estado, juego) => {
-    const tipo = Plano.tipoDe(P.id), caja = fig.closest('.te-figcaja'), barra = caja && caja.querySelector('.te-figbarra');
+    const tipo = Plano.tipoDe(P.id), caja = fig.closest('.te-figcaja');
     // Al jugar, una lectura o una figura que se arrastra se queda con su dibujo: sobre él van las manijas y lo que se toca.
-    if (!on() || !tipo || P.montar || (juego && (tipo === 'lectura' || (juego.mano && tipo === 'casos')))) { quitar(barra, 'pl-separa'); quitar(barra, 'pl-compara'); return false; }
+    if (!on() || !tipo || P.montar || (juego && (tipo === 'lectura' || (juego.mano && tipo === 'casos')))) return false;
     const vivo = fig._plano && fig.querySelector(':scope>.pl-frente'), lec = fig.closest('.card') && fig.closest('.card').querySelector('.te-lectura');
     // El caso anterior: se guarda al empezar un gesto nuevo (900 ms sin cambios), no en cada cuadro.
     if (juego && tipo === 'conteo' && vivo) { const d = fig._plano.dibujo(), t = Date.now(); if (d && t - (fig._gesto || 0) > 900) fig._antes = { svg: d.outerHTML, lec: lec ? lec.innerHTML : '' }; fig._gesto = t; }
-    if (!vivo) { if (caja) caja.classList.add('pl'); fig._plano = Plano.vista(fig); fig._antes = null; fig._abierto = false; }
+    if (!vivo) { if (caja) caja.classList.add('pl'); fig._plano = Plano.vista(fig); fig._antes = null; fig._abierto = false; fig.insertAdjacentHTML('beforeend', '<div class="pl-barra"></div>'); }
     const V = fig._plano; V.pintar(P, datos, estado);
-    if (!barra) return true;
+    const barra = fig.querySelector(':scope>.pl-barra');
     if (V.separable()) {
       const poner = () => { V.separar(fig._abierto ? 1 : 0); boton(barra, 'pl-separa', fig._abierto ? 'Juntar láminas' : 'Separar láminas', () => { fig._abierto = !fig._abierto; poner(); }).setAttribute('aria-pressed', String(!!fig._abierto)); };
       poner();
