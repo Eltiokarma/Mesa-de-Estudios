@@ -1,0 +1,22 @@
+{
+  "id": "rm-ruedas-ideas",
+  "titulo": "Ruedas, poleas y engranajes: dientes, fajas, ejes, trenes, cuerdas y marcas",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-matematico.ruedas-poleas-engranajes"
+  ],
+  "temas": [
+    "Engranajes en contacto",
+    "Ruedas unidas por faja",
+    "Ruedas en un mismo eje",
+    "Trenes de ruedas",
+    "Poleas y bloques",
+    "Coincidencias de marcas"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}
