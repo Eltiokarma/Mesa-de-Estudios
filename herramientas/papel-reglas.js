@@ -62,7 +62,7 @@ function revisar({ id, ficha, papel }, calidad2) {
   if (!papel || !Array.isArray(papel.problemas) || (ficha && ficha.formato === 'lectura')) return out;
   const deC2 = unidades.filter(u => calidad2.has(u));
   if (!deC2.length) return out;
-  // Una escena que espera rehacerse ("rehacer": true o la lista de unidades; va a «Más mesas del tema») no entra en
+  // Una escena que espera rehacerse ("rehacer": true o la lista de unidades; va a «Más ejercicios del tema») no entra en
   // papel-datos ni papel-unidad para esas unidades: su papel se rehace con ella.
   const rehacer = u => ficha.rehacer === true || (Array.isArray(ficha.rehacer) && ficha.rehacer.includes(u));
   for (const p of papel.problemas) {

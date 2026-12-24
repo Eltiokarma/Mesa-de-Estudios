@@ -195,6 +195,7 @@ details[open] summary{margin-bottom:8px}
 .lista.papel details>summary::before{content:'▸'}.lista.papel details[open]>summary::before{content:'▾'}
 .lista.papel details>summary::-webkit-details-marker{display:none}
 @media print{ .lista.papel details>summary{min-height:0} }
+@media screen{ .papel-ver:not([open])+.papel-alts{display:none} }   /* en la hoja impresa salen siempre */
 .papel-texto{margin:0 0 14px;padding:12px 14px;border-left:4px solid var(--line);font-size:16px;line-height:1.55}
 .papel-texto h3{margin:0 0 8px;font-size:17px}
 .papel-texto p{margin:0 0 10px}
@@ -782,6 +783,7 @@ input[type=file]{font:inherit;max-width:100%}
   .puertas{grid-template-columns:repeat(4,minmax(0,1fr))}
   .ej-ir{font-size:15px}.ej-ir .v{display:inline}
   .lista.ejercicios{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .ej:has(>.ej-ideas){grid-column:1/-1}   /* la práctica con sus ideas, a todo el ancho */
 }
 /* Cola de repaso (app/repaso.js): la tarjeta del inicio y la pregunta del tipo. */
 .repaso-hoy{display:flex;align-items:center;gap:12px;background:var(--brand);color:var(--brand-ink);border-radius:var(--radius-s);box-shadow:var(--shadow);padding:14px 16px;margin:0 0 16px;text-decoration:none}
@@ -1154,7 +1156,9 @@ body.con-lupa{overflow:hidden}
 @media (max-width:420px){.te-fic-pal{grid-template-columns:minmax(0,1fr);row-gap:0}.te-fic-pal dd{margin-bottom:6px}}
 /* Pantalla grande: texto a la izquierda y la figura siempre a la derecha, en chico. */
 @media (min-width:900px){
-  .te-fic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:4px 24px;align-items:start}
+  body[data-ruta="unidad"] #app:has(>.te-fichas)>*{max-width:1120px}
+  .te-fic-fig .te-fig-chica svg{max-width:420px}
+  .te-fic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(420px,42%));gap:4px 24px;align-items:start}
   .te-fic>.te-fic-cab,.te-fic>.te-fic-acc,.te-fic>.te-fic-hecha{grid-column:1/-1}
   .te-fic>.te-fic-txt{grid-column:1}
   .te-fic>.te-fic-fig{display:block;grid-column:2;grid-row:2/span 2}
@@ -1210,8 +1214,8 @@ body.con-lupa{overflow:hidden}
 .glo-carta.sabe{background:var(--card);border-style:dashed}
 .glo-carta h3{margin:0;font-size:22px;color:var(--gc)}
 .glo-carta-cab{display:flex;justify-content:space-between;gap:8px;min-height:20px}
-.glo-tipo{margin:0;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-.glo-ok,.glo-rep{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px}
+.glo-tipo{margin:0;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.glo-ok,.glo-rep{font-size:13px;font-weight:800;padding:2px 8px;border-radius:999px}
 .glo-ok{background:color-mix(in srgb,var(--c-d) 18%,transparent);color:var(--c-d)}
 .glo-rep{background:color-mix(in srgb,var(--c-o) 18%,transparent);color:var(--c-o)}
 .glo-sm{margin:0;color:var(--muted);font-size:15px}
@@ -1329,12 +1333,18 @@ body.con-lupa{overflow:hidden}
    Del más simple al tipo examen, resueltos enteros: enunciado, «Resuelto» con el texto en colores y la respuesta; el
    dibujo a la derecha en pantalla grande y debajo en el celular. */
 .te-ej-intro{margin:0 0 10px}
-.te-ej-ideas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.lab-paso[data-paso-ej="-1"]{grid-area:ant}.lab-paso[data-paso-ej="1"]{grid-area:sig}
+.te-ej-barra .lab-lista{gap:8px}.te-ej-barra .lab-item{flex:none}
+.te-ej-ver>summary{min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.te-ej-ver>summary::-webkit-details-marker{display:none}
+.te-ej-ver>summary::before{content:'▸'}.te-ej-ver[open]>summary::before{content:'▾'}
+.te-ej-ver[open]>summary{margin-bottom:0}
+.te-ej-ver>summary:focus-visible,.papel-ver>summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+@media screen{ .te-ej-ver:not([open])~:is(.te-ej-sol,.te-ej-resp,.te-ej-fuente){display:none} }
 .te-ej-niv{margin:18px 0 0}
 /* Ejemplos de una idea antes de su «Predice» (18 nov): aviso corto con el botón a la idea, en vez de las tarjetas. */
 .te-ej-bloq{margin:14px 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .te-ej-bloq-t{margin:0;font-size:16px;line-height:1.5}
-.te-ej-candado{font-weight:500;color:var(--muted)}
 .te-ej-niv>h3{margin:0 0 10px;font-size:18px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .te-ej-niv>h3 span{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand)}
 .te-ej{margin:0 0 12px;display:flex;flex-direction:column;gap:8px}
@@ -1368,10 +1378,11 @@ body.con-lupa{overflow:hidden}
 .te-ej-fuente{margin:2px 0 0;font-size:13px;color:var(--muted)}
 .te-ej-fig .te-fig svg{max-width:340px;margin:0 auto;display:block}
 @media (min-width:900px){
-  .te-ej{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:6px 24px;align-items:start}
+  /* La última fila absorbe lo que el dibujo mida de más: sin ella, los renglones de la izquierda se separaban. */
+  .te-ej{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);grid-template-rows:repeat(8,auto) 1fr;gap:6px 24px;align-items:start}
   .te-ej>.te-ej-cab{grid-column:1/-1}
-  .te-ej>.te-ej-enun,.te-ej>.te-ej-alt,.te-ej>.te-datos,.te-ej>.te-ej-sol,.te-ej>.te-ej-resp,.te-ej>.te-ej-fuente{grid-column:1}
-  .te-ej>.te-ej-fig{grid-column:2;grid-row:2/span 3}
+  .te-ej>.te-ej-enun,.te-ej>.te-ej-alt,.te-ej>.te-datos,.te-ej>.te-ej-ver,.te-ej>.te-ej-sol,.te-ej>.te-ej-resp,.te-ej>.te-ej-fuente{grid-column:1}
+  .te-ej>.te-ej-fig{grid-column:2;grid-row:2/-1}
 }
 
 /* ---------- Laboratorio: banco de trabajo (22 dic 2026, docs/laboratorio.md) ----------

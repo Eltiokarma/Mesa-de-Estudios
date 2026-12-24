@@ -366,7 +366,7 @@ juega: {
 - **`laboratorioIdeas`** (en la unidad): `{ 'id-de-mesa': ['id-de-idea', …] }`. Dice qué idea practica cada mesa.
   - El laboratorio se muestra agrupado por idea, y cada mesa dice «De la idea N: …».
   - Una idea sin mesa propia aporta su juego («El juego: …»), sin la misión: en el laboratorio nada se califica.
-  - Una lista vacía significa que la mesa no practica ninguna idea de la unidad: va en «Más mesas del tema».
+  - Una lista vacía significa que la mesa no practica ninguna idea de la unidad: va en «Más mesas del tema» (el grupo de la lista del laboratorio; en Ejercicios el título es «Más ejercicios del tema»).
   - El validador exige una entrada por mesa, con ideas que existan.
   - Las 475 mesas se asignaron el 16 nov leyendo título, consigna y controles de mesas e ideas.
   - Siete mesas quedaron sin idea, porque su tema no lo enseña ninguna idea: `dobles-y-color` (biomoléculas), `enlace-que-gira` (hidrocarburos), `piramide-cuadrados` (sucesiones de aritmética), `prisma-corte` (prisma y pirámide), `dos-giros` (ángulo trigonométrico), `cono-corte` (cónicas) y `cuantificadores` (lectura en inglés). Al rehacer esas unidades hay que decidir si el tema merece su propia idea o si sobra la mesa.
@@ -394,9 +394,10 @@ con 5 ejemplos por nivel en cada idea.
     propia línea, bajo el enunciado, con las letras A a E (Gerson, mesa del 17 nov: no pegadas al enunciado). Cada una
     tiene el tope de una opción (14 palabras). La letra de la respuesta va en negrita.
   - El validador exige 5 por nivel, topes (título 6 palabras, enunciado 40, cada línea 30, respuesta 14), dibujos puros y nada de NaN.
-- La pestaña «Ejemplos» aparece entre «Ideas» y «Glosario» cuando alguna idea los trae. Arriba se elige la idea; debajo
-  van los tres niveles. Cada tarjeta: enunciado, dibujo, «Resuelto» (todo a la vista, sin pasos que se revelan) y la
-  respuesta. Se registra `momento: 'ejemplos'`.
+- La pestaña «Ejemplos» aparece entre «Ideas» y «Glosario» cuando alguna idea los trae. Arriba se elige la idea
+  en una barra como la del laboratorio («Idea 1 de 6», flechas y «Cambiar»); debajo van los tres niveles. Cada tarjeta:
+  enunciado, dibujo y, plegados en «Ver cómo se resuelve» (Gerson, 24 dic), «Resuelto» (entero, sin pasos que se revelan)
+  y la respuesta. Por eso el dibujo del ejemplo no puede traer escrita la respuesta: lleva «?» en lo que se pide. Se registra `momento: 'ejemplos'`.
 - **Se abre después de «Predice»** (Gerson, mesa del 18 nov): ver 4i.
 
 ## 4i. Ejemplos después de predecir y dibujo propio de la regla (mesa del 18 nov)
@@ -405,7 +406,7 @@ con 5 ejemplos por nivel en cada idea.
 situación de la predicción (regla 3). Ahora los ejemplos de una idea se abren recién cuando su «Predice» está respondida.
 - Mientras no lo está, la pestaña muestra, para esa idea, un aviso corto («Primero haz la predicción de esta idea.
   Después ves sus ejemplos resueltos.») con un botón que lleva a la idea, en el momento donde el alumno se quedó. No
-  muestra sus tarjetas. En el selector de ideas, la idea dice «· tras predecir».
+  muestra sus tarjetas. En el selector de ideas, la idea dice «se abre después de su predicción».
 - Cuenta como respondida la predicción guardada (`est.teoria[unidad].ideas[idea].prediccion`) o la idea terminada
   (`hecha`). Así, el avance de quien ya predijo sigue abriéndolos sin migrar nada. Una idea sin `predice` no se bloquea.
 - La regla vive en `Teoria.ejemplosAbiertos(idea, estadoIdea)` (`nucleo/teoria.js`, con pruebas en

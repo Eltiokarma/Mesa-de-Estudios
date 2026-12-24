@@ -3,14 +3,14 @@
  * Auditoría de las otras pantallas de una unidad (docs/pantallas.md): captura cada pantalla en computadora y celular y
  * mide lo que estorba: cuántas pantallas de alto tiene, cuánto ancho usa, botones principales a la vista, zonas de toque
  * de menos de 44 px, texto cortado y desborde horizontal.
- *   node herramientas/laboratorio/auditar-pantallas.js <carpeta> [unidad] [pantallas]
+ *   node herramientas/laboratorio/auditar-pantallas.js <carpeta> [unidad] [pantallas] [light|dark]
  */
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 const L = require('./lib.js');
-const [dir, U = 'fisica.estatica', pants = 'pc-1366,cel-360'] = process.argv.slice(2);
-if (!dir) { console.error('uso: auditar-pantallas.js <carpeta> [unidad] [pantallas]'); process.exit(1); }
+const [dir, U = 'fisica.estatica', pants = 'pc-1366,cel-360', tema = 'light'] = process.argv.slice(2);
+if (!dir) { console.error('uso: auditar-pantallas.js <carpeta> [unidad] [pantallas] [light|dark]'); process.exit(1); }
 fs.mkdirSync(dir, { recursive: true });
 
 const medir = () => {
@@ -34,7 +34,7 @@ const medir = () => {
   const nav = await L.navegador(chromium);
   const res = [];
   for (const pant of pants.split(',')) {
-    const pg = await L.pagina(nav, pant);
+    const pg = await L.pagina(nav, pant, { tema });
     const tactil = !!L.PANTALLAS[pant].tactil;
     const toma = async n => { await pg.waitForTimeout(350); await pg.screenshot({ path: path.join(dir, `${pant}-${n}.png`) });
       const m = await pg.evaluate(medir); res.push(Object.assign({ pantalla: pant, vista: n }, m)); console.log(pant, n, JSON.stringify(m)); };
@@ -49,7 +49,7 @@ const medir = () => {
         localStorage.setItem('lab-v1', JSON.stringify(est)); }, U);
       await ir(`#/unidad/${U}/teoria/ficha`); await toma('ideas-hechas');
       await ir(`#/unidad/${U}/teoria/ejemplos`); await toma('ejemplos');
-      if (await tocar('.te-ej button, .te-ej summary, .te-ej-sol summary')) await toma('ejemplos-solucion');
+      if (await tocar('.te-ej-ver>summary')) await toma('ejemplos-solucion');
       await ir(`#/unidad/${U}/teoria/glosario`); await toma('glosario');
       if (await tocar('.glo-repasar, button:has-text("Repasar con tarjetas")')) await toma('glosario-tarjetas');
       await ir(`#/unidad/${U}/ejercicios`); await toma('ejercicios');
