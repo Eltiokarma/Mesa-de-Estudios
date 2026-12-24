@@ -462,6 +462,24 @@ test('auditoría 2: en los ejemplos, toda letra de una fórmula de los Datos est
   assert.ok(ejemploDe('Salió roja').datos.some(d => /^P\(U2 \| R\)/.test(d)));
   assert.ok(ejemploDe('Salió azul').datos.some(d => /^P\(U1 \| Z\)/.test(d)));
 });
+test('auditoría 2: la solución de «Ahora tú» dice de dónde salen sus números (pares de dados, aportes de Bayes) y no habla de fallas en las urnas', () => {
+  // Antes: «Los pares que cumplen son 4; (1; 2) y (2; 1) cuentan aparte» para la suma 9; en Bayes, «1000 ÷ (200 + 1000)»
+  // sin decir que es de cada 10 000; con urnas, el 1/2 de la moneda desaparecía sin aviso y el cierre decía «cuánto falla».
+  for (let s = 0; s < 120; s++) {
+    const g = idea('espacio').ahoraTu.generar(s), t = plano(g.solucion.texto);
+    if (s % 3 === 0) {
+      const suma = +plano(g.pregunta).match(/sumen (\d+)/)[1], pares = [...t.matchAll(/\((\d); (\d)\)/g)].map(m => [+m[1], +m[2]]);
+      const lista = pares.slice(0, pares.length - 2);
+      assert.ok(lista.length >= 2 && lista.every(([a, b]) => a + b === suma), `espacio ${s}: ${t}`);
+      assert.equal(lista.length, [1, 2, 3, 4, 5, 6].filter(a => suma - a >= 1 && suma - a <= 6).length, `espacio ${s}: faltan pares`);
+      assert.ok(pares.slice(-2).every(([a, b]) => a + b === suma && a !== b), `espacio ${s}: el par de muestra no suma ${suma}`);
+    }
+    const b = idea('bayes').ahoraTu.generar(s), tb = plano(b.solucion.texto), eb = plano(b.solucion.ecuacion), rb = idea('bayes').resuelve.generar(s);
+    if (/urna/.test(plano(b.pregunta))) { assert.ok(/se cancela/.test(tb), `bayes ${s}: ${tb}`); const [, r1, a1] = plano(b.pregunta).match(/urna 1 tiene (\d+) bolillas? rojas? y (\d+)/); assert.ok(eb.startsWith(`${r1}/${+r1 + +a1} ÷`), `bayes ${s}: ${eb}`); }
+    else if (/salió/.test(plano(b.pregunta))) { assert.ok(/De cada 10 000/.test(tb), `bayes ${s}: ${tb}`); for (const n of eb.split('=')[0].match(/\d+/g)) assert.ok(tb.includes(n), `bayes ${s}: ${n} no está en «${tb}»`); }
+    if (/urna/.test(plano(rb.enunciado))) assert.ok(!/falla/.test(rb.pasos.map(p => plano(p.texto)).join(' ')), `bayes resuelve ${s}: habla de fallas con urnas`);
+  }
+});
 test('auditoría 2: textos puntuales (el premio se «recibe», el menos es «−», ninguna fracción repetida «3/8 = 3/8»)', () => {
   assert.ok(/recibes 12 soles/.test(ejemploDe('Pagas por jugar').enunciado));
   for (const I of def.ideas) for (const e of I.ejemplos) {

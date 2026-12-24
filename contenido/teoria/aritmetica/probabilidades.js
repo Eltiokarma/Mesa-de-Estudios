@@ -209,11 +209,15 @@
   const OBJ_FREC = { ahora: [['una tapita', 'boca arriba'], ['una chinche', 'con la punta hacia arriba'], ['un vaso de plástico', 'de costado']], resuelve: [['un cono de papel', 'de pie'], ['una piedra de canto plano', 'con la cara lisa arriba']] };
   const SUMA_EV = { ahora: [['sumen', (i, j, s) => i + j === s, 'sumen']], resuelve: [['sumen al menos', (i, j, s) => i + j >= s], ['sumen a lo más', (i, j, s) => i + j <= s]] };
   const COLORES = { ahora: [['rojas', 'azules', 'blancas'], ['negras', 'verdes', 'blancas']], resuelve: [['amarillas', 'moradas', 'blancas'], ['celestes', 'grises', 'blancas']] };
+  // Los pares de dos dados que suman s, escritos «(1; 4), (2; 3), (3; 2) y (4; 1)».
+  const paresSuma = s => PARES.filter(([a, b]) => a + b === s).map(([a, b]) => `(${a}; ${b})`);
+  const enLista = xs => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}`);
   function caso1(r, t, lista) {
     if (t === 0) {
       const [ev, fn] = r.de(SUMA_EV[lista]), s = lista === 'ahora' ? r.ent(3, 11) : r.ent(4, 10), k = cuenta((i, j) => fn(i, j, s)), u = sinOrden((i, j) => fn(i, j, s));
       return { pregunta: `Se lanzan dos dados. ¿Cuál es la probabilidad de que ${ev} ${s}?`, datos: [D_DADOS], dibujo: fig(dadosF(null)), k, n: 36,
-        cuenta: `Los pares que cumplen son ${k}; (1; 2) y (2; 1) cuentan aparte.`, errores: [
+        cuenta: lista === 'ahora' ? `Suman ${s} estos ${k} pares: ${enLista(paresSuma(s))}. El (${Math.max(1, s - 6)}; ${s - Math.max(1, s - 6)}) y el (${s - Math.max(1, s - 6)}; ${Math.max(1, s - 6)}) son casos distintos.`
+          : `En la tabla, los pares que cumplen son ${k}. Cada casilla es un caso: el (2; 5) y el (5; 2) son casillas distintas.`, errores: [
           lista === 'ahora' ? { id: 'sumas', error: 'E-EQUI', texto: '1/11', siFuera: () => 'Pensaste en las 11 sumas, del 2 al 12, como si salieran igual. No salen igual: unas se arman con más pares que otras.' } : null,
           { id: 'orden', error: 'H-ORD', texto: fr(u, 36), siFuera: v => `Contaste ${u} sin fijarte en el orden y lo pusiste sobre 36: eso da ${v}. Pero (1; 2) y (2; 1) son dos pares distintos.` },
           { id: 'orden21', error: 'H-ORD', texto: fr(u, 21), siFuera: v => `Contaste sin orden arriba y abajo: ${u}/21 = ${v}. Los 21 pares sin orden no son igual de probables: el (1; 1) sale menos que el {1; 2}.` },
@@ -1012,7 +1016,8 @@
       if (r1 * T2 === r2 * T1) return null;
       const p1 = { n: r1 * T2, d: T1 * T2 }, p2 = { n: r2 * T1, d: T1 * T2 }, k = p1.n, n = p1.n + p2.n;
       return { pregunta: `La urna 1 tiene ${r1} ${r1 === 1 ? 'bolilla roja' : 'bolillas rojas'} y ${pl(a1, 'azul', 'azules')}; la urna 2, ${pl(r2, 'roja', 'rojas')} y ${pl(a2, 'azul', 'azules')}. Se elige la urna con una moneda y sale roja. ¿Cuál es la probabilidad de que venga de la urna 1?`, datos: [D_BAYES.replace(/B/g, 'U').replace(/F/g, 'R'), 'U: urna 1. R: sale roja.'], k, n,
-        cuenta: ['Roja por la urna 1: ', O(`1/2 · ${r1}/${T1}`), '. Por la urna 2: ', I(`1/2 · ${r2}/${T2}`), '.'], suma: [`${fr(r1, T1)} ÷ (${fr(r1, T1)} + ${fr(r2, T2)})`],
+        cuenta: ['Roja por la urna 1: ', O(`1/2 · ${r1}/${T1}`), '. Por la urna 2: ', I(`1/2 · ${r2}/${T2}`), '.'], urnas: true,
+        dice: `Roja por la urna 1: 1/2 · ${r1}/${T1}. Por la urna 2: 1/2 · ${r2}/${T2}. El 1/2 de la moneda está en los dos caminos y se cancela al dividir.`, suma: [`${r1}/${T1} ÷ (${r1}/${T1} + ${r2}/${T2})`],
         errores: [
           { id: 'base', error: 'E-BASE', texto: '1/2', siFuera: () => 'La moneda elige cada urna con 1/2, sí. Pero ya sabes que salió roja, y una urna tiene más rojas que la otra.' },
           { id: 'inv', error: 'E-INV', texto: fr(r1, T1), siFuera: v => `${v} es la de sacar roja de la urna 1. Se pregunta al revés: sabiendo que salió roja, de qué urna viene.` },
@@ -1037,7 +1042,8 @@
         ] };
     }
     return { pregunta: `${enun} Uno salió ${mal}. ¿Qué probabilidad hay de que venga ${del} ${que} ${b}?`.replace(/Uno salió/, cosas === 'piezas' || cosas === 'botellas' ? 'Una salió' : 'Uno salió'), datos: [D_TOT, D_BAYES, `A: ${el} ${que} ${a}. B: ${el} ${que} ${b}. F: sale ${mal}.`], dibujo: lista === 'ahora' && que === 'máquina' && fa % 100 === 0 && fb % 100 === 0 ? fig(fabF(pa, da, db, { marcas: false })) : undefined, k: fb, n: fa + fb,
-      cuenta: [`De cada 10 000: ${a} aporta `, O(fa), ` ${mal}s y ${b}, `, I(fb), '.'], suma: [`${fb} ÷ (${fa} + ${fb})`],
+      cuenta: [`De cada 10 000: ${a} aporta `, O(fa), ` ${mal}s y ${b}, `, I(fb), '.'],
+      dice: `De cada 10 000 ${cosas}, ${a} aporta ${fa} ${mal}s y ${b}, ${fb}. En total, ${fa + fb}: se ve qué parte viene de ${b}.`, suma: [`${fb} ÷ (${fa} + ${fb})`],
       errores: [
         { id: 'base', error: 'E-BASE', texto: fr(100 - pa, 100), siFuera: v => `${v} es lo que da ${b} de todo. Pero ya sabes que salió ${mal}, y eso cambia el total.` },
         { id: 'inv', error: 'E-INV', texto: fr(db, 100), siFuera: v => `${v} es la parte de lo de ${b} que sale ${mal}. Se pregunta al revés: entre los ${mal}s, qué parte es de ${b}.` },
@@ -1045,7 +1051,7 @@
         { id: 'comp', error: 'H-COMP', texto: fr(fa, fa + fb), siFuera: v => `Calculaste bien el total, pero ${v} es la parte de ${a}.` },
       ] };
   }
-  const solucion5 = c => ({ texto: c.pct ? 'Cada origen aporta su parte por su porcentaje; se suman.' : 'Lo que se sabe es el total; se ve qué parte de él viene del origen pedido.', ecuacion: c.pct ? [...c.suma, SEP, R(c.texto)] : [...c.suma, ' = ', R(fr(c.k, c.n))] });
+  const solucion5 = c => ({ texto: c.pct ? 'Cada origen aporta su parte por su porcentaje; se suman.' : c.dice, ecuacion: c.pct ? [...c.suma, SEP, R(c.texto)] : [...c.suma, ' = ', R(fr(c.k, c.n))] });
   const texto5 = c => (c.pct ? c.texto : fr(c.k, c.n));
 
   const G5 = [
@@ -1129,7 +1135,8 @@
         const r = azar(s + 900), t = (s + 1) % 3; let c; do c = caso5(r, t, 'resuelve'); while (!c);
         return { enunciado: c.pregunta, datos: c.datos, dibujo: c.dibujo,
           pasos: pasos(t === 0 ? 'Piden la probabilidad total de que salga mal, venga de donde venga.' : 'Piden la pregunta al revés: ya salió el resultado, ¿de dónde viene?', c.cuenta, t === 0 ? 'Cada origen aporta su parte por su porcentaje, y los aportes se suman.' : 'Lo que se sabe es el total; dentro de él se ve qué parte aporta el origen pedido.',
-            e1('Se hace la cuenta.', solucion5(c).ecuacion), t === 0 ? `${texto5(c)} queda entre los dos porcentajes, más cerca del de quien da más.` : `${texto5(c)} no es la parte que da ese origen de todo: pesa también cuánto falla.`), respuesta: [R(texto5(c))] };
+            e1(c.urnas ? 'El 1/2 de la moneda está en los dos caminos y se cancela al dividir.' : 'Se hace la cuenta.', solucion5(c).ecuacion), t === 0 ? `${texto5(c)} queda entre los dos porcentajes, más cerca del de quien da más.`
+              : c.urnas ? `${texto5(c)} no es 1/2: la moneda elige las urnas por igual, pero una tiene más rojas que la otra.` : `${texto5(c)} no es la parte que da ese origen de todo: pesa también cuánto sale mal en cada uno.`), respuesta: [R(texto5(c))] };
       },
     },
     // Tipos ((semilla + 1) % 3): 0 probabilidad total con porcentajes · 1 Bayes con dos orígenes · 2 dos urnas elegidas con
