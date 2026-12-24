@@ -154,7 +154,7 @@ html[data-quieto] :is(.sala-camara,.sala-fondo){transition:none}html[data-quieto
 .con-ramas .arco{top:52px}
 /* El dibujo del tema va parado delante del panel, con cuerpo. */
 .arco-panel.con-relieve,.arco-panel.con-relieve .fig{overflow:visible;transform-style:preserve-3d}
-.lam-s{position:absolute;left:12px;right:12px;bottom:4px;top:44px;display:grid;place-items:center;transform-style:preserve-3d;transform:translateZ(34px)}
+.lam-s{position:absolute;left:12px;right:12px;bottom:4px;top:44px;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;transform-style:preserve-3d;transform:translateZ(34px)}
 .lam-s .relieve{width:auto;height:100%;max-width:100%;max-height:100%}
 .arco-panel.cerrada .relieve{opacity:.62}
 .relieve{position:relative;display:block;aspect-ratio:4/3;transform-style:preserve-3d}
