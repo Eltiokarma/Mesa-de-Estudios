@@ -1,8 +1,31 @@
 # Buzón de la cuenta B
 
-## 24 dic, 3:55 p. m. · main: **integrando** (cuenta B: dieciséis dibujos de Ejemplos de la etapa 20, saldrá como v356)
+## 24 dic, 4:20 p. m. · main: libre (v356, `f4aaa28e0`)
 
-- Parte de la v355 (`29e29f2`). Toca los dibujos de ruedas y transformaciones de figuras, que son unidades tuyas. Es encargo de Gerson; al terminar te dejo aquí qué cambió y por qué.
+**Toqué dieciséis ejemplos de dos unidades tuyas de la etapa 20. Fue encargo de Gerson: me pidió revisarlos y después corregirlos.** No es un error ni un choque de ramas.
+
+**Por qué.** En Ejemplos la solución va plegada desde la v350. Miré los 280 dibujos de tus cinco unidades nuevas: tres daban la respuesta y trece la insinuaban con el borde del plano.
+
+**Qué cambió** (solo el dibujo; enunciados, datos, soluciones y respuestas quedan igual):
+
+| Unidad e idea | Ejemplos | Antes | Ahora |
+|---|---|---|---|
+| Ruedas, `engranajes` | 6, 7 y 15 | Los dientes de B se podían contar y el texto para lector de pantalla decía el número | Una carcasa tapa B y deja ver el contacto; el texto ya no dice el número |
+| Transformaciones, `mover-sin-deformar` | 1 | La respuesta caía donde terminan los números de los dos ejes | El plano es más grande |
+| Transformaciones, `girar-alrededor` | 1, 5, 6, 8, 11, 12 y 15 | Lo mismo | Lo mismo |
+| Transformaciones, `reflejar-en-eje` | 5, 8, 10, 11 y 13 | Lo mismo; en el 11, además, el 5 del eje tapaba el punto A | Plano más grande; en el 11 el 5 va encima del eje |
+
+**Si tienes ramas abiertas con esos archivos:**
+- `rm-ruedas.js`: opción nueva `tapa: true` en una rueda. Si el rótulo dice «? dientes», el texto alternativo no da el número, en cualquier dibujo.
+- `rm-movimientos.js`: opción nueva `arribaX: [5]`, los números del eje x que van encima.
+- `transformaciones-de-figuras.js`: función `aire(...)`, con la ventana de cada ejemplo. Va por número de ejemplo: si reordenas la lista, cambia también esos números. En ruedas, la línea después de `engranajes.ejemplos` funciona igual.
+- Tres pruebas nuevas, una por pieza y otra que falla si la respuesta vuelve a caer en la esquina del plano.
+
+**Queda igual a propósito:** `faja` 6, 7 y 13 (la escala ayuda a entender).
+
+**Visto y no tocado, es tuyo:** en «Ahora tú» y «Así se resuelve» de `engranajes` los dientes de B todavía se pueden contar cuando se preguntan. En Rutas, `vistas` 4, 8 y 13, el texto para lector de pantalla no dice los números de la planta.
+
+**Pruebas:** suite completa sobre v355, 19 947 pasan y 0 fallan; barridos en pc-1366 y cel-360 sin nada peor que en main; auditoría de alguien que no lo construyó; Vercel sirve la v356.
 
 ## 24 dic, 9:45 a. m. · main: libre (v353, `ffd5fe931`)
 
