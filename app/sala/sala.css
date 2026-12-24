@@ -231,7 +231,7 @@ html[data-interfaz="sala"] body[data-sala]:not([data-sala="dentro"]) #app{displa
 html[data-interfaz="sala"] body[data-sala="dentro"] .sala{pointer-events:none}
 html[data-interfaz="sala"] body[data-sala="dentro"] .sala-cab,html[data-interfaz="sala"] body[data-sala="dentro"] .consola{pointer-events:auto;background:color-mix(in srgb,var(--cuarto) 92%,transparent)}
 html[data-interfaz="sala"] body[data-sala="dentro"] .sala-cab{padding-bottom:8px;border-bottom:1px solid var(--s-filo);transform:translateY(var(--sube,0))}
-html[data-interfaz="sala"] body[data-sala="dentro"] .sala-cab h1{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-interfaz="sala"] body:is([data-sala="dentro"],[data-sala="pieza"]) .sala-cab h1{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html[data-interfaz="sala"] body[data-sala="dentro"] .consola{border-top:1px solid var(--s-filo)}
 html[data-interfaz="sala"] body[data-sala="dentro"] #app{position:relative;z-index:1;margin:0 auto;max-width:1120px;padding:calc(92px + env(safe-area-inset-top)) 16px calc(112px + env(safe-area-inset-bottom))}
 html[data-interfaz="sala"] body[data-sala="dentro"].con-nav #app>*{max-width:none}
