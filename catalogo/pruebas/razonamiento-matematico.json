@@ -400,6 +400,30 @@
     "TP-01-area": {
       "respaldo": "parcial",
       "describe": "Calcula el área (cuenta cuadritos) en vez del contorno"
+    },
+    "TF-25-solo-radios": {
+      "respaldo": "parcial",
+      "describe": "Cuenta las vueltas como R/r: mide solo el borde que toca, no el camino del centro (examen SAT de 1982)"
+    },
+    "TF-25-dos-veces": {
+      "respaldo": "hipotesis",
+      "describe": "Toma el diámetro de la rueda fija en vez de su radio: 2R/r vueltas"
+    },
+    "TF-25-dos-de-mas": {
+      "respaldo": "hipotesis",
+      "describe": "Suma una vuelta por cada lado de la rueda fija: R/r + 2"
+    },
+    "TF-19-perimetro-por-k2": {
+      "respaldo": "parcial",
+      "describe": "Multiplica el perímetro por la razón de áreas (k²) en vez de por k"
+    },
+    "TF-17-mitad": {
+      "respaldo": "hipotesis",
+      "describe": "Multiplica por k² y luego divide entre 2, como si la mitad compensara el exceso"
+    },
+    "TF-19-da-razon": {
+      "respaldo": "hipotesis",
+      "describe": "Da la razón de áreas (k²) como si fuera el perímetro pedido"
     }
   },
   "pares": [
@@ -2874,6 +2898,8 @@
           }
         ]
       }
-    }
+    },
+    {"par": "tf-01", "plantilla": "rm-movimientos-ideas", "unidad": "razonamiento-matematico.transformaciones-de-figuras", "nombreUnidad": "Movimiento y comparación de figuras", "mide": "Rodando por fuera, el centro recorre un círculo de radio R + r: la rueda da (R + r)/r vueltas, una más que R/r", "A": {"enunciado": "En una máquina, un engranaje de 2 cm de radio da la vuelta completa alrededor de otro engranaje fijo de 10 cm de radio, siempre engranado con él por fuera. ¿Cuántas vueltas da el engranaje móvil sobre sí mismo?", "datos": {"r": 2, "R": 10}, "opciones": [{"texto": "5 vueltas", "valor": 5, "error": "TF-25-solo-radios"}, {"texto": "6 vueltas", "valor": 6, "correcta": true}, {"texto": "10 vueltas", "valor": 10, "error": "TF-25-dos-veces"}, {"texto": "7 vueltas", "valor": 7, "error": "TF-25-dos-de-mas"}]}, "B": {"enunciado": "En una máquina, un engranaje de 2 cm de radio da la vuelta completa alrededor de otro engranaje fijo de 14 cm de radio, siempre engranado con él por fuera. ¿Cuántas vueltas da el engranaje móvil sobre sí mismo?", "datos": {"r": 2, "R": 14}, "opciones": [{"texto": "9 vueltas", "valor": 9, "error": "TF-25-dos-de-mas"}, {"texto": "14 vueltas", "valor": 14, "error": "TF-25-dos-veces"}, {"texto": "8 vueltas", "valor": 8, "correcta": true}, {"texto": "7 vueltas", "valor": 7, "error": "TF-25-solo-radios"}]}},
+    {"par": "tf-02", "plantilla": "rm-movimientos-ideas", "unidad": "razonamiento-matematico.transformaciones-de-figuras", "nombreUnidad": "Movimiento y comparación de figuras", "mide": "Entre figuras semejantes, las áreas van con k² y los perímetros con k: primero se saca k de la razón de áreas", "A": {"enunciado": "Dos alfombras tienen la misma forma: la grande es una ampliación de la chica. La chica tiene 12 m² de área y 14 m de perímetro; la grande tiene 108 m² de área. ¿Cuál es el perímetro de la grande?", "datos": {"S1": 12, "P1": 14, "S2": 108}, "opciones": [{"texto": "126 m", "valor": 126, "error": "TF-19-perimetro-por-k2"}, {"texto": "63 m", "valor": 63, "error": "TF-17-mitad"}, {"texto": "42 m", "valor": 42, "correcta": true}, {"texto": "9 m", "valor": 9, "error": "TF-19-da-razon"}]}, "B": {"enunciado": "Dos alfombras tienen la misma forma: la grande es una ampliación de la chica. La chica tiene 6 m² de área y 11 m de perímetro; la grande tiene 54 m² de área. ¿Cuál es el perímetro de la grande?", "datos": {"S1": 6, "P1": 11, "S2": 54}, "opciones": [{"texto": "33 m", "valor": 33, "correcta": true}, {"texto": "9 m", "valor": 9, "error": "TF-19-da-razon"}, {"texto": "99 m", "valor": 99, "error": "TF-19-perimetro-por-k2"}, {"texto": "49,5 m", "valor": 49.5, "error": "TF-17-mitad"}]}}
   ]
 }
