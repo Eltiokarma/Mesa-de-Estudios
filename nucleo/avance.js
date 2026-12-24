@@ -268,6 +268,18 @@
         const punta = (x, otra) => (x !== 'c' ? (['a', 'b', 'd', 'e'].includes(x) ? x : 'a') : otra === 'b' ? 'd' : 'b');
         return { a1: punta(v.a1, v.b1), b1: punta(v.b1, v.a1), a2: punta(v.a2, v.b2), b2: punta(v.b2, v.a2) }; },
     },
+    // Etapa 20 (23 dic): Movimiento y comparación de figuras conservó cuatro ids con otro juego
+    // (docs/etapa20/propuesta-razonamiento-matematico.transformaciones-de-figuras.md, decisión 2). La semejanza sigue con
+    // su control k (factor de escala) y sus valores de antes (1, 2 y 3) siguen en el control de hoy: no lleva regla.
+    'razonamiento-matematico.transformaciones-de-figuras': {
+      // Antes se elegía un movimiento de la ficha (m); hoy, el paso de la escuadra: abre sin mover, como empieza el juego.
+      'mover-sin-deformar': v => (v.m === undefined ? null : { u: 0, v: 0 }),
+      // Antes, vueltas de la rueda en lo recto (n); hoy, el camino y el radio: abre en el piso recto, como el de antes.
+      rodamiento: v => (v.n === undefined ? null : { camino: 'recta', r: 0.5 }),
+      // Antes, el giro del segmento (a, de 45° a 360°); hoy, cuánto se tumba la caja (t, de 0° a 90°): el mismo giro
+      // hasta 90°, y 90° si era más.
+      'area-barrida': v => (v.a === undefined ? null : { t: Math.min(90, Math.round(v.a / 15) * 15) }),
+    },
     'trigonometria.triangulos-oblicuangulos': {
       // Los mismos ángulos A y B: el triángulo tiene la misma forma. El tamaño (R) ya no se elige.
       'ley-de-senos': v => (v.R === undefined ? null : { A: enPaso(v.A, 20, 110, 5, 50), B: enPaso(v.B, 20, 60, 5, 45) }),
@@ -389,6 +401,19 @@
       // Dos términos iniciales que se sumaban (cada término, la suma de los dos anteriores) no tienen par en el tanque con
       // su bomba (aₙ₊₁ = aₙ/2 + β): abre como empieza el juego.
       recurrencia: v => (v.b !== undefined ? null : { a1: 1000, b: 400 }),
+    },
+    // Etapa 20 (23 dic): Probabilidades rehízo dos juegos con su id. «O, y, no» dejaba elegir un evento B con dos dados
+    // (control b); ahora es un salón con tarjetas (pedido y x). «Saber algo achica el total» dejaba elegir lo que te dicen
+    // de un dado (b); ahora es el mismo salón con una pista (dicen y x). Ningún caso de antes tiene par: abren como el juego.
+    'aritmetica.probabilidades': {
+      union: v => (v.b === undefined ? null : { pedido: 'ajedrez', x: 3 }),
+      condicional: v => (v.b === undefined ? null : { dicen: 'nada', x: 3 }),
+    },
+    // Etapa 20 (23 dic): Cónicas cambió el juego de la tangente. Antes se movía la recta y = x + k junto a la parábola
+    // (control k, de −2,8 a 2); hoy se sube y baja la regla y = (3/4)x + n junto a un aro (control n, de −8 a 8). Ningún
+    // valor de antes tiene par: abre como empieza el juego (docs/etapa20/propuesta-trigonometria.conicas.md).
+    'trigonometria.conicas': {
+      'recta-tangente': v => (v.n !== undefined ? null : { n: 2 }),
     },
   };
   function juegosCambiados(est) {
@@ -953,6 +978,21 @@
     // estudié»; las dos nuevas le quedan por hacer.
     { u: 'razonamiento-matematico.trazos-y-perimetros', p: 'prediccionTYP', e: 'estudiadaTYP',
       cambian: ['un-solo-trazo', 'recorrido-minimo', 'deslizar-lados', 'arcos-que-suman'], antes: ['un-solo-trazo', 'recorrido-minimo', 'deslizar-lados', 'arcos-que-suman'] },
+    // Etapa 20 (23 dic): Movimiento y comparación de figuras conservó mover-sin-deformar, semejanza, rodamiento y
+    // area-barrida, los cuatro con otra Predice, y sumó girar-alrededor y reflejar-en-eje
+    // (docs/etapa20/propuesta-razonamiento-matematico.transformaciones-de-figuras.md, decisión 2). Quien terminó las
+    // cuatro de antes conserva «Ya la estudié»; las dos nuevas le quedan por hacer.
+    { u: 'razonamiento-matematico.transformaciones-de-figuras', p: 'prediccionTDF', e: 'estudiadaTDF',
+      cambian: ['mover-sin-deformar', 'semejanza', 'rodamiento', 'area-barrida'], antes: ['mover-sin-deformar', 'semejanza', 'rodamiento', 'area-barrida'] },
+    // Etapa 20 (23 dic): Probabilidades conservó espacio, union, condicional, bayes y esperanza, y sumó reposicion
+    // (docs/etapa20/propuesta-aritmetica.probabilidades.md). Cambian de Predice las cuatro primeras; esperanza conserva la
+    // del dado. Quien terminó las cinco de antes conserva «Ya la estudié»; la nueva le queda por hacer.
+    { u:'aritmetica.probabilidades', p:'prediccionPRB', e:'estudiadaPRB', cambian:['espacio','union','condicional','bayes'], antes:['espacio','union','condicional','bayes','esperanza'] },
+    // Etapa 20 (23 dic): Cónicas conservó lugar-parabola, elipse, hiperbola, recta-tangente y rotacion-ecuacion-general,
+    // las cinco con otra Predice, y sumó lugar-geometrico (docs/etapa20/propuesta-trigonometria.conicas.md). Quien terminó
+    // las cinco de antes conserva «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'trigonometria.conicas', p: 'prediccionCON', e: 'estudiadaCON',
+      cambian: ['lugar-parabola', 'elipse', 'hiperbola', 'recta-tangente', 'rotacion-ecuacion-general'], antes: ['lugar-parabola', 'elipse', 'hiperbola', 'recta-tangente', 'rotacion-ecuacion-general'] },
     // Etapa 18 (23 dic): Triángulos oblicuángulos conservó sus cinco ids (ley-de-senos, caso-ambiguo, ley-de-cosenos,
     // proyecciones-tangentes y rumbos), los cinco con otra Predice, y sumó que-ley (docs/etapa18/propuesta-trigonometria.md).
     // Quien terminó las cinco de antes conserva «Ya la estudié»; la nueva le queda por hacer.

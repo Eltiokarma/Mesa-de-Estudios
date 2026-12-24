@@ -15,6 +15,13 @@ const VIEJOS = {
     'distancia-punto-recta': { x: rango(-5, 5), y: rango(-4, 4) }, parabola: { p: rango(0.5, 2, 0.5), t: rango(-4, 4) }, elipse: { t: rango(0, 330, 30) } },
   // Tanda B3 (main v336)
   'quimica.ambiente-y-quimica-aplicada': { 'filtrar-no-desinfecta': { e: rango(1, 3) }, 'polimeros-adicion': { n: rango(2, 4) } },
+  // Etapa 20 (v0.2.0 de la unidad): la semejanza conserva su control k (1, 2 y 3 siguen en el de hoy) y no lleva regla.
+  // Etapa 20 (v1.0.0 de la unidad): los juegos de «O, y, no» y «Saber algo achica el total» cambiaron sus controles.
+  'aritmetica.probabilidades': { union: { b: ['la suma es 7', 'el 2.º es 6', 'la suma es 3'] }, condicional: { b: ['salió primo', 'salió impar', 'salió 2 o más'] } },
+  'razonamiento-matematico.transformaciones-de-figuras': { 'mover-sin-deformar': { m: ['traslada', 'gira90', 'gira180', 'refleja'] },
+    rodamiento: { n: rango(0.5, 2, 0.5) }, 'area-barrida': { a: rango(45, 360, 45) } },
+  // Etapa 20 (v0.2.0 de la unidad): la tangente pasó del control k (recta y = x + k) al control n (regla junto a un aro).
+  'trigonometria.conicas': { 'recta-tangente': { k: rango(-2.8, 2, 0.4) } },
 };
 const combinar = o => Object.entries(o).reduce((l, [k, vs]) => l.flatMap(x => vs.map(v => Object.assign({}, x, { [k]: v }))), [{}]);
 

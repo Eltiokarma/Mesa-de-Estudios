@@ -56,7 +56,7 @@ const destinoDe = (def, c) => def.laboratorio.find(m => m.id === c.mesa) || (def
 const ids = id => [id, `juego-${id}`];
 
 test('las reglas son las de la tanda 1 de la etapa 19 más las de antes, una por idea de VIEJOS', () => {
-  assert.deepEqual(Object.keys(A.JUEGOS_CAMBIADOS).sort(), OTRAS.concat(Object.keys(VIEJOS)).sort());
+  assert.deepEqual(Object.keys(A.JUEGOS_CAMBIADOS).sort(), OTRAS.concat(Object.keys(VIEJOS), ['razonamiento-matematico.transformaciones-de-figuras', 'trigonometria.conicas', 'aritmetica.probabilidades']).sort());
   for (const [u, ideas] of Object.entries(VIEJOS)) {
     assert.deepEqual(Object.keys(A.JUEGOS_CAMBIADOS[u]).sort(), Object.keys(ideas).sort(), u);
     for (const id of Object.keys(ideas)) assert.ok(unidad(u).ideas.find(i => i.id === id).juega, `${u}/${id}: la idea sigue con su juego`);

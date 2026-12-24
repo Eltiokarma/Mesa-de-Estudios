@@ -56,7 +56,7 @@ const mesasHoy = def => A.labDeUnidad(def).mesas.split(' ').map(id => ({ id }));
 const destinoDe = (def, c) => def.laboratorio.find(m => m.id === c.mesa) || (def.ideas.find(i => i.id === c.mesa.replace(/^juego-/, '')) || {}).juega;
 
 test('las reglas son las de la etapa 19 más las de antes, una por idea de VIEJOS (y la del juego que se muda a «escala»)', () => {
-  assert.deepEqual(Object.keys(A.JUEGOS_CAMBIADOS).sort(), OTRAS.concat(Object.keys(VIEJOS), E19B).sort());
+  assert.deepEqual(Object.keys(A.JUEGOS_CAMBIADOS).sort(), OTRAS.concat(Object.keys(VIEJOS), E19B, ['razonamiento-matematico.transformaciones-de-figuras', 'trigonometria.conicas', 'aritmetica.probabilidades']).sort());
   for (const [u, ideas] of Object.entries(VIEJOS)) {
     assert.deepEqual(Object.keys(A.JUEGOS_CAMBIADOS[u]).sort(), Object.keys(ideas).concat(u === PP ? ['semejanza-de-solidos'] : []).sort(), u);
     for (const id of Object.keys(ideas)) assert.ok(unidad(u).ideas.find(i => i.id === id).juega, `${u}/${id}: la idea sigue con su juego`);
