@@ -905,7 +905,7 @@
       ],
     },
     regla: {
-      texto: 'Si dos cosas pasan una tras otra, la probabilidad de las dos es la de la primera por la de la segunda, calculada con lo que quedó después de la primera. Si lo que salió se devuelve, la segunda no cambia: son eventos independientes: P(A y B) = P(A) · P(B).',
+      texto: 'Si dos cosas pasan una tras otra, la probabilidad de las dos es la de la primera por la de la segunda, calculada con lo que quedó después de la primera. Si lo que salió se devuelve, la segunda no cambia: son eventos independientes, y P(A y B) = P(A) · P(B).',
       ecuacion: [...Pr(A, ' y ', B), ' = ', ...Pr(A), ' · ', ...Pr(B, ' | ', A)],
       condicion: 'la segunda probabilidad se calcula con lo que queda después de la primera.',
       voz: 'Uno y luego otro: por, con lo que queda.', dibujo: fig(arbolNN(3, 3, true, '1/5')),
