@@ -699,7 +699,7 @@
       tarjetas: [
         { titulo: 'Más que una fila', texto: 'La hemoglobina lleva el oxígeno en tu sangre y la queratina forma tu pelo. Las dos son cadenas de aminoácidos, pero una es redondeada y la otra es una fibra. Para describir la forma de una proteína se usan hasta cuatro niveles, que van del más pequeño al más grande.' },
         { titulo: 'El primer nivel', texto: 'La estructura primaria es el orden en que están unidos los aminoácidos, como el orden de las letras en una palabra. Se puede escribir en una línea, por ejemplo Gly–Ala–Ser, y en el juego se ve en los números de los bloques.' },
-        { titulo: 'Tramos con forma', texto: 'La estructura secundaria es la forma que toma un tramo de la cadena. Hay dos muy comunes: la hélice α, en la que el tramo se enrolla como un resorte, y la lámina β, en la que dos tramos quedan lado a lado.' },
+        { titulo: 'Tramos con forma', texto: 'La estructura secundaria es la forma que toma un tramo de la cadena. Hay dos muy comunes: la hélice α, en la que el tramo se enrolla como un resorte, y la lámina β, en la que dos tramos quedan lado a lado. A las dos las sostienen puentes de hidrógeno, que son atracciones débiles entre partes de la cadena.' },
       ],
     },
     juega: {
