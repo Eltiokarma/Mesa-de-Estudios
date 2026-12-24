@@ -8370,7 +8370,7 @@
         "parentesco": "c"
        }
       },
-      "terminos": 37
+      "terminos": 38
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/razonamiento-deductivo.js"
     },
@@ -8431,7 +8431,7 @@
         "arcos-que-suman": "n"
        }
       },
-      "terminos": 44
+      "terminos": 46
      }
     },
     {
@@ -8489,7 +8489,7 @@
         "mesa-cuadrada": "s"
        }
       },
-      "terminos": 56
+      "terminos": 58
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/ordenamiento-de-informacion.js"
     },
@@ -8542,7 +8542,7 @@
         "cuantos-mienten": "k"
        }
       },
-      "terminos": 35
+      "terminos": 38
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/verdades-y-mentiras.js"
     },
@@ -8645,7 +8645,7 @@
         "piramide-de-sumas": "a b c"
        }
       },
-      "terminos": 38
+      "terminos": 39
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/arreglos-numericos.js"
     },
@@ -8701,7 +8701,7 @@
         "lo-que-se-repite": "k"
        }
       },
-      "terminos": 51
+      "terminos": 52
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/razonamiento-inductivo.js"
     },
@@ -8761,7 +8761,7 @@
         "cerillas": "m"
        }
       },
-      "terminos": 47
+      "terminos": 49
      }
     },
     {
@@ -8819,7 +8819,7 @@
         "bisiestos": "n"
        }
       },
-      "terminos": 39
+      "terminos": 42
      }
     },
     {
@@ -8874,7 +8874,7 @@
         "llaves": "a b c"
        }
       },
-      "terminos": 46
+      "terminos": 48
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/certezas.js"
     },
@@ -8923,7 +8923,7 @@
         "ciclos-y-residuo": "T"
        }
       },
-      "terminos": 26
+      "terminos": 29
      }
     },
     {
@@ -8933,7 +8933,10 @@
       "Engranajes en contacto",
       "Ruedas unidas por faja",
       "Ruedas en un mismo eje",
-      "Número de vueltas"
+      "Número de vueltas",
+      "Trenes de ruedas",
+      "Poleas y bloques",
+      "Coincidencias de marcas"
      ],
      "universidades": {
       "unmsm": {
@@ -8946,31 +8949,39 @@
      "grado": 3,
      "requiere": [],
      "plantillas": [
-      "regla-de-tres",
-      "poleas-giros"
+      "rm-ruedas-ideas",
+      "poleas-giros",
+      "regla-de-tres"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/ruedas-poleas-engranajes.js",
       "requiere": [
+       "/nucleo/kit/piezas/rm-ruedas.js",
        "/nucleo/kit/piezas/rm-plano.js",
        "/nucleo/engranajes3d.js",
        "/nucleo/kit/piezas/rm-engranajes-3d.js"
       ],
-      "ideas": 3,
+      "ideas": 6,
       "titulos": {
        "engranajes": "Engranajes: pasan los mismos dientes",
        "faja": "La faja lleva el mismo borde",
-       "mismo-eje": "En un mismo eje, mismas vueltas"
+       "mismo-eje": "En un mismo eje, mismas vueltas",
+       "cadena": "Seguir el giro unión por unión",
+       "cuerdas": "La cuerda sigue al borde",
+       "marcas": "Marcas que vuelven a juntarse"
       },
       "lab": {
-       "mesas": "taller-de-ruedas tren-de-engranajes faja-libre",
+       "mesas": "taller-de-ruedas tren-de-engranajes faja-libre juego-cuerdas juego-marcas",
        "juegos": {
-        "engranajes": "z",
-        "faja": "rb c",
-        "mismo-eje": "rc"
+        "engranajes": "zb t",
+        "faja": "rb c t",
+        "mismo-eje": "rc t",
+        "cadena": "u1 u2 t",
+        "cuerdas": "ry ly d",
+        "marcas": "zb p"
        }
       },
-      "terminos": 29
+      "terminos": 59
      }
     },
     {
@@ -9028,7 +9039,7 @@
         "reflejo": "x"
        }
       },
-      "terminos": 54
+      "terminos": 56
      }
     },
     {
@@ -9088,7 +9099,7 @@
         "minimo-de-pesadas": "g"
        }
       },
-      "terminos": 51
+      "terminos": 52
      }
     },
     {
@@ -9143,7 +9154,7 @@
         "cuadratica": "p"
        }
       },
-      "terminos": 41
+      "terminos": 42
      }
     },
     {
@@ -9202,7 +9213,7 @@
         "area-barrida": "a"
        }
       },
-      "terminos": 42
+      "terminos": 43
      }
     },
     {
@@ -9211,7 +9222,9 @@
      "temas": [
       "Rutas en el plano",
       "Rutas en el espacio",
-      "Proyecciones principales de un sólido"
+      "Lectura de palabras en un arreglo",
+      "Proyecciones principales de un sólido",
+      "Desarrollos del cubo"
      ],
      "universidades": {
       "unmsm": {
@@ -9227,6 +9240,7 @@
       "razonamiento-matematico.traslados-y-puntos-cardinales"
      ],
      "plantillas": [
+      "rm-rutas-ideas",
       "trazos-rutas",
       "rutas-tramos",
       "cubitos-conteo",
@@ -9239,28 +9253,34 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/rutas-y-visualizacion-espacial.js",
       "requiere": [
+       "/nucleo/kit/piezas/rm-rutas.js",
        "/nucleo/kit/piezas/rm-tablero.js",
-       "/nucleo/kit/piezas/rm-plano.js",
        "/plantillas/cubitos-pintados/motor.js",
        "/nucleo/kit/piezas/rm-cubitos-3d.js",
        "/nucleo/espacial3d.js",
        "/nucleo/kit/piezas/rm-taller-3d.js"
       ],
-      "ideas": 3,
+      "ideas": 6,
       "titulos": {
        "rutas-en-el-plano": "Sumar las rutas que llegan",
+       "paso-obligado": "Pasar por un punto obligado",
        "rutas-en-el-espacio": "Rutas por las aristas",
-       "vistas": "Dos vistas, varias pilas"
+       "lectura-de-palabras": "Leer una palabra en el arreglo",
+       "vistas": "Lo que dicen las vistas",
+       "desarrollos": "Plegar un desarrollo"
       },
       "lab": {
-       "mesas": "taller-de-cubos pila-que-gira caja-que-gira dos-cierres arma-la-pila",
+       "mesas": "taller-de-cubos pila-que-gira caja-que-gira dos-cierres arma-la-pila juego-paso-obligado juego-lectura-de-palabras",
        "juegos": {
-        "rutas-en-el-plano": "m n",
-        "rutas-en-el-espacio": "k",
-        "vistas": "p"
+        "rutas-en-el-plano": "m n k",
+        "paso-obligado": "a b",
+        "rutas-en-el-espacio": "a k",
+        "lectura-de-palabras": "p",
+        "vistas": "p",
+        "desarrollos": "des dob cara"
        }
       },
-      "terminos": 24
+      "terminos": 50
      }
     },
     {
@@ -9313,7 +9333,7 @@
         "suficiencia": "x y"
        }
       },
-      "terminos": 54
+      "terminos": 55
      }
     },
     {
@@ -9366,7 +9386,7 @@
         "tabla-de-operacion": "a b"
        }
       },
-      "terminos": 31
+      "terminos": 32
      }
     }
    ]
@@ -11622,6 +11642,9 @@
    "archivos": [
     "/plantillas/cubitos-conteo/generador.js",
     "/plantillas/cubitos-conteo/papel.json"
+   ],
+   "rehacer": [
+    "razonamiento-matematico.rutas-y-visualizacion-espacial"
    ]
   },
   "cubitos-pintados": {
@@ -11639,6 +11662,9 @@
     "/plantillas/cubitos-pintados/index.html",
     "/plantillas/cubitos-pintados/motor.js",
     "/plantillas/cubitos-pintados/papel.json"
+   ],
+   "rehacer": [
+    "razonamiento-matematico.rutas-y-visualizacion-espacial"
    ]
   },
   "dados-caras": {
@@ -11676,7 +11702,8 @@
     "/plantillas/dados-domino/papel.json"
    ],
    "rehacer": [
-    "razonamiento-matematico.juegos-recreativos"
+    "razonamiento-matematico.juegos-recreativos",
+    "razonamiento-matematico.rutas-y-visualizacion-espacial"
    ]
   },
   "definiciones": {
@@ -15582,7 +15609,8 @@
    ],
    "rehacer": [
     "aritmetica.razones-y-proporciones",
-    "aritmetica.magnitudes-proporcionales"
+    "aritmetica.magnitudes-proporcionales",
+    "razonamiento-matematico.ruedas-poleas-engranajes"
    ]
   },
   "relatividad": {
@@ -16058,6 +16086,9 @@
    "archivos": [
     "/plantillas/rm-lectura-palabras/generador.js",
     "/plantillas/rm-lectura-palabras/papel.json"
+   ],
+   "rehacer": [
+    "razonamiento-matematico.rutas-y-visualizacion-espacial"
    ]
   },
   "rm-movimientos": {
@@ -16208,6 +16239,30 @@
    ],
    "rehacer": true
   },
+  "rm-ruedas-ideas": {
+   "id": "rm-ruedas-ideas",
+   "titulo": "Ruedas, poleas y engranajes: dientes, fajas, ejes, trenes, cuerdas y marcas",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-matematico.ruedas-poleas-engranajes"
+   ],
+   "url": "#/practica/rm-ruedas-ideas",
+   "ideas": [
+    "engranajes",
+    "faja",
+    "mismo-eje",
+    "cadena",
+    "cuerdas",
+    "marcas"
+   ],
+   "papel": "/plantillas/rm-ruedas-ideas/papel.json",
+   "archivos": [
+    "/plantillas/rm-ruedas-ideas/generador.js",
+    "/plantillas/rm-ruedas-ideas/papel.json"
+   ]
+  },
   "rm-rumbos": {
    "id": "rm-rumbos",
    "titulo": "Rumbos con la brújula",
@@ -16222,6 +16277,30 @@
    "archivos": [
     "/plantillas/rm-rumbos/generador.js",
     "/plantillas/rm-rumbos/papel.json"
+   ]
+  },
+  "rm-rutas-ideas": {
+   "id": "rm-rutas-ideas",
+   "titulo": "Rutas y visualización espacial: rutas por esquinas, paso obligado, cajas, carteles, vistas y desarrollos",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-matematico.rutas-y-visualizacion-espacial"
+   ],
+   "url": "#/practica/rm-rutas-ideas",
+   "ideas": [
+    "rutas-en-el-plano",
+    "paso-obligado",
+    "rutas-en-el-espacio",
+    "lectura-de-palabras",
+    "vistas",
+    "desarrollos"
+   ],
+   "papel": "/plantillas/rm-rutas-ideas/papel.json",
+   "archivos": [
+    "/plantillas/rm-rutas-ideas/generador.js",
+    "/plantillas/rm-rutas-ideas/papel.json"
    ]
   },
   "rm-sucesos-ideas": {
@@ -16349,7 +16428,8 @@
     "/plantillas/rutas-espacio/papel.json"
    ],
    "rehacer": [
-    "razonamiento-matematico.trazos-y-perimetros"
+    "razonamiento-matematico.trazos-y-perimetros",
+    "razonamiento-matematico.rutas-y-visualizacion-espacial"
    ]
   },
   "rutas-tramos": {
@@ -16366,6 +16446,9 @@
    "archivos": [
     "/plantillas/rutas-tramos/generador.js",
     "/plantillas/rutas-tramos/papel.json"
+   ],
+   "rehacer": [
+    "razonamiento-matematico.rutas-y-visualizacion-espacial"
    ]
   },
   "segmentos-angulos": {
@@ -17141,7 +17224,8 @@
     "/plantillas/trazos-rutas/papel.json"
    ],
    "rehacer": [
-    "razonamiento-matematico.trazos-y-perimetros"
+    "razonamiento-matematico.trazos-y-perimetros",
+    "razonamiento-matematico.rutas-y-visualizacion-espacial"
    ]
   },
   "triangulo-estira": {
@@ -17805,6 +17889,9 @@
     "/plantillas/vistas-cubitos/index.html",
     "/plantillas/vistas-cubitos/motor.js",
     "/plantillas/vistas-cubitos/papel.json"
+   ],
+   "rehacer": [
+    "razonamiento-matematico.rutas-y-visualizacion-espacial"
    ]
   }
  }
