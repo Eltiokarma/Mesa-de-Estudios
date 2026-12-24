@@ -61,7 +61,7 @@ SalaPiezas.plano = { … };       // app/sala/plano.js: cursos 2D, mismo contrat
 
 ## Movimiento
 
-`app/app.js` decide una sola vez y pone `html[data-quieto]`: manda Perfil → Movimiento (`est.prefs.movimiento`: `'si'`, `'no'` o `''` para seguir al equipo) y, si no hay elección, `prefers-reduced-motion`. Las piezas leen ese atributo, no la consulta del navegador. Se agregó porque un equipo con «reducir movimiento» activado apagaba las animaciones sin avisar y la mesa parecía trabada.
+`app/app.js` decide una sola vez y pone `html[data-quieto]`: manda Perfil → Movimiento (`est.prefs.movimiento`: `'si'`, `'no'` o `''` para seguir al equipo) y, si no hay elección, `prefers-reduced-motion`. Las piezas leen ese atributo, no la consulta del navegador. Si el equipo pide calma y nadie eligió, la sala arranca quieta y lo avisa sobre la mesa: «Activar» enciende el movimiento y repite la llegada; «Dejar así» quita el aviso. Las dos se cambian en Perfil. Se agregó porque un equipo con «reducir movimiento» activado apagaba las animaciones sin avisar y la mesa parecía trabada.
 
 ## Láminas en los cursos 2D
 
