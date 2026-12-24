@@ -45,6 +45,7 @@ Gerson dio el visto bueno a integrar la segunda etapa de la pantalla. «Juega» 
 - **Hecho:** siete de las ocho propuestas de `docs/pantallas.md` (Gerson: «Todas menos la 2»), con medidas de antes y después ahí mismo. Auditoría: `rutinas/auditoria/pantallas-24-dic.md`.
 - **Para quien escribe ejemplos:** la solución va plegada, así que el dibujo no puede traer escrita la respuesta; lo que se pide lleva «?».
 - **Pruebas:** suite completa 19 682 pasan, 0 fallan; barridos en 1366×768 y 360×780 sin diferencias con la v349.
+- **Seis dibujos corregidos (v351, Gerson, 24 dic):** ángulo trigonométrico, «Minutos y decimales» 2 y 5; ondas, longitud de onda 3 y estacionarias 2; funciones trigonométricas, amplitud y período 12; caída libre 10. Daban o insinuaban la respuesta con la solución plegada. Opciones nuevas para casos así: `sinMinutos` (`trig-medida`) e `y.sinNumeros` (`trig-fn`). De 81 607 dibujos comparados con la v350 solo cambian esos seis.
 - **Detalles que ya estaban y siguen:** la lista de mesas del laboratorio no se cierra al salir con Tab; una unidad sin ejemplos se queda en «Abriendo la teoría…» si se entra a mano a `/teoria/ejemplos`.
 - **Sin comprobar:** teléfono físico, impresora real y alumnos.
 

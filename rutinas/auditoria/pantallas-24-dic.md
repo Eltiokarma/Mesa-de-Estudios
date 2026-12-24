@@ -25,4 +25,4 @@ Lector de pantalla real, Safari, Firefox, celular físico, reverso de las tarjet
 
 ## Corrección (24 dic, después de publicar)
 
-La auditoría y la sesión descartaron por el texto las 57 coincidencias entre dibujo y respuesta. Al mirar los dibujos, dos sí la delatan: ángulo trigonométrico, «minutos-decimales», ejemplos 2 y 5. Detalle en `docs/pantallas.md`.
+La auditoría y la sesión descartaron por el texto las 57 coincidencias entre dibujo y respuesta. Al mirar los dibujos, dos sí la delatan: ángulo trigonométrico, «minutos-decimales», ejemplos 2 y 5. Esos dos y los cuatro dudosos se corrigieron en la v351. Detalle en `docs/pantallas.md`.

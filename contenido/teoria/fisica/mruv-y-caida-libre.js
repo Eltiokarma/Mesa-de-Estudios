@@ -2540,7 +2540,7 @@
       ],
       respuesta: ['A los ', pt('3 s'), ', con ', pv('−15 m/s')] },
     { nivel: 2, titulo: 'Un lanzamiento en km/h',
-      figura: mruv(Object.assign({}, PAB_B6, { g: false, pelotas: [{ y: 0, v: 20, texto: '72 km/h' }] })),
+      figura: mruv(Object.assign({}, PAB_B6, { alto: 30, g: false, pelotas: [{ y: 0, v: 20, texto: '72 km/h' }] })),
       enunciado: ['Lanzas una pelota hacia arriba a ', pv('72 km/h'), '. ¿Qué altura máxima alcanza?'],
       datos: [...DB6, DA.kmh],
       solucion: [
