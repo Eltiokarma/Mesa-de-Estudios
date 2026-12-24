@@ -17,7 +17,7 @@
  *   - la mesa: un tablero que se pierde en la penumbra y un plato que gira con la figura, con marcas cada 10°;
  *   - las piezas que traen su piso y su pared pintados (planos sin luz, renderOrder −2) los ceden a esta mesa.
  *
- * Escalones (se bajan solos si los cuadros se atrasan, app/sala/mesa3d.js):
+ * Escalones (se entra en el 1; bajan solos si los cuadros se atrasan, app/sala/mesa3d.js):
  *   2  nitidez hasta 2×, sombra de 1024      1  nitidez hasta 1,5×, sombra de 512      0  1,25×, sombra pintada
  * Modo ahorro de la app (<html data-ahorro="1">): escalón 0, sin reflejos y con materiales mate.
  */
@@ -28,9 +28,9 @@
   'use strict';
   const rad = g => g * Math.PI / 180;
   const ESCALONES = [
-    { nitidez: 1.25, sombra: 0 },
-    { nitidez: 1.5, sombra: 512 },
-    { nitidez: 2, sombra: 1024 },
+    { nitidez: 1.25, sombra: 0, puntos: 0.9e6 },
+    { nitidez: 1.5, sombra: 512, puntos: 1.8e6 },
+    { nitidez: 2, sombra: 1024, puntos: 3.6e6 },
   ];
   const AIRE = 1.1;                    // la cámara se aleja un 10 %: deja ver el plato y la mesa alrededor
   const EQUIRECT = 303, SUMAR = 2;     // constantes de three.js que el paquete reducido no exporta
@@ -194,7 +194,7 @@
         const rot = grupo.rotation.clone(), pos = grupo.position.clone();
         grupo.rotation.set(0, 0, 0); grupo.position.set(0, 0, 0); grupo.updateMatrixWorld(true);
         b3.makeEmpty();
-        let piso = null, r = 0;
+        let piso = null, r = 0; const lejos = ctx.leer().dist, guardada = b => b.max.y < -4 * lejos || b.min.y > 4 * lejos;      // piezas que esperan fuera de cuadro
         grupo.traverse(o => {
           if (esFondoPintado(o)) {
             uno.setFromObject(o);
@@ -202,14 +202,15 @@
             o.visible = false; return;
           }
           if (o.visible === false || !o.material) return;
-          if (o.isLine || o.isPoints) { uno.setFromObject(o); if (!uno.isEmpty()) { b3.union(uno); r = Math.max(r, lejania(T, o, punto)); } return; }
+          if (o.isLine || o.isPoints) { uno.setFromObject(o); if (!uno.isEmpty() && !guardada(uno)) { b3.union(uno); r = Math.max(r, lejania(T, o, punto)); } return; }
           if (!o.isMesh) return;
           const m = o.material, op1 = m.transparent ? m.opacity : 1;
           if (op1 <= 0.01) return;
           const luz = m.type !== 'MeshBasicMaterial';
           o.castShadow = luz && op1 >= 0.75; o.receiveShadow = luz && op1 >= 0.75;
           if (o.isInstancedMesh) return;                 // sus copias se mueven: no definen la mesa
-          uno.setFromObject(o); b3.union(uno); r = Math.max(r, lejania(T, o, punto));
+          uno.setFromObject(o); if (guardada(uno)) return;
+          b3.union(uno); r = Math.max(r, lejania(T, o, punto));
         });
         grupo.rotation.copy(rot); grupo.position.copy(pos);
         if (b3.isEmpty()) {                              // solo copias (un átomo, un gas): flota sobre un plato según el encuadre
@@ -218,9 +219,11 @@
         const k = spec.clave && viva.datos ? spec.clave(viva.datos) : '';
         if (k !== clave) { clave = k; puesto = null; }
         puesto = asiento(r, piso === null ? b3.min.y - 0.02 : piso, puesto);
-        const g = 0.05 * puesto.r + 0.06, alto = Math.max(1, b3.max.y - puesto.y);
+        // Una figura que ya trae su propio escritorio es más grande que el encuadre: va directo sobre la mesa, sin plato.
+        const suelta = puesto.r > lejos * 0.5; plato.visible = !suelta;
+        const g = suelta ? 0.02 : 0.05 * puesto.r + 0.06, alto = Math.max(1, b3.max.y - puesto.y);
         plato.scale.set(puesto.r, g, puesto.r); plato.position.y = puesto.y - g / 2;
-        tablero.position.y = puesto.y - g; tablero.scale.setScalar(puesto.r * 5 + 4);
+        tablero.position.y = puesto.y - g; tablero.scale.setScalar(Math.min(puesto.r, lejos * 0.6) * 5 + 4);
         huella.position.y = puesto.y - g + 0.01; huella.scale.setScalar(puesto.r * 1.5);
         const L = Math.max(puesto.r * 1.5, alto) + 1.2;
         llave.position.set(L * 0.62, puesto.y + L * 1.9, L * 0.95); llave.target.position.set(0, puesto.y + alto * 0.3, 0);
@@ -245,7 +248,7 @@
         if (E.sombra && llave.shadow.mapSize.x !== E.sombra) { llave.shadow.mapSize.set(E.sombra, E.sombra); if (llave.shadow.map) { llave.shadow.map.dispose(); llave.shadow.map = null; } }
         llave.shadow.bias = -0.0006; llave.shadow.normalBias = 0.03; llave.shadow.radius = 3; llave.shadow.intensity = 0.9;
         huella.material.opacity = E.sombra ? 0.5 : 0.95;
-        const n = Math.min(E.nitidez, root.devicePixelRatio || 1);
+        const n = Math.min(E.nitidez, root.devicePixelRatio || 1, Math.max(1, Math.sqrt(E.puntos / Math.max(1, ctx.cv.clientWidth * ctx.cv.clientHeight))));      // y no más puntos que los del escalón
         if (Math.abs(r.getPixelRatio() - n) > 0.01) setTimeout(() => { r.setPixelRatio(n); ctx.pedir(); }, 0);
       }
       escena.onBeforeRender = r => { pintor = r; if (hecho !== nivel) ajustar(r); };

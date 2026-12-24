@@ -151,20 +151,22 @@
   .m3-barra{padding:16px 24px 0}.m3-titulo{font-size:24px}.m3-ruta{font-size:14px}.m3-abre,.m3-cierra{display:none}
   .m3-ficha{position:absolute;left:24px;top:84px;width:276px;max-height:calc(100% - 108px)}
   .m3-lado{position:absolute;right:24px;top:24px;width:276px;max-height:calc(100% - 48px);display:flex;flex-direction:column;gap:12px;z-index:5}
-  .m3-datos{min-height:0}
-  .m3-lectura{margin:0;align-self:stretch;padding:16px;border-radius:20px;text-align:left;font-size:20px;line-height:1.4;box-shadow:inset 0 0 0 1px var(--filo),0 16px 40px rgba(0,0,0,.35)}
+  .m3-datos{min-height:0}.m3 .m3-lectura .ec-sep{display:block;height:0;margin:0;border:0}
+  .m3-lectura{margin:0;align-self:stretch;padding:16px;border-radius:20px;text-align:left;font-size:20px;line-height:1.45;box-shadow:inset 0 0 0 1px var(--filo),0 16px 40px rgba(0,0,0,.35)}
   .m3-consola{justify-self:center;width:max-content;max-width:calc(100% - 648px);margin-bottom:20px;border-radius:28px;padding:16px 20px 8px;box-shadow:inset 0 1px 0 rgba(255,232,206,.3),inset 0 -2px 0 rgba(0,0,0,.4),0 22px 50px rgba(8,5,3,.6)}
   .m3-mandos{gap:16px}
   .m3-tambor{flex:1 1 128px;min-width:128px;max-width:200px}.m3-perilla{--d:100px;flex:0 0 112px;width:112px}.m3-valor:not(.m3-reloj){font-size:22px}
   .m3-play{width:60px;height:60px;margin:-30px 0 0 -30px}
+  .m3-mandos:is([data-n="5"],[data-n="6"],[data-n="7"]){gap:8px}.m3-mandos:is([data-n="5"],[data-n="6"],[data-n="7"]) .m3-tambor{flex-basis:112px;min-width:112px}
+  .m3-mandos:is([data-n="5"],[data-n="6"],[data-n="7"]) .m3-perilla{--d:88px;flex-basis:100px;width:100px}
+  .m3-mandos:is([data-n="5"],[data-n="6"],[data-n="7"]) .m3-menos{padding-left:0!important}.m3-mandos:is([data-n="5"],[data-n="6"],[data-n="7"]) .m3-mas{padding-right:0!important}
   .m3-chicos .m3-c{flex:0 0 auto;padding:0 14px!important}
 }
 
-/* Dentro de la sala (docs/sala.md): el cuarto, el título del tema y las estaciones los pone ella. */
-.m3.dentro{height:100%;min-height:0;background:none}
-.m3.dentro .m3-cuarto{opacity:.85}
-.m3.dentro .m3-volver{display:none}.m3.dentro .m3-ruta{display:none}
-.m3.dentro .m3-titulo{font-size:18px}
+/* Montada en la sala (mesa3d-sala.js): ocupa toda la pantalla. La cabecera y las estaciones de la sala se guardan mientras
+   dura, porque en un celular le quitaban a la figura la mitad de su sitio; «Volver» regresa al tema, donde están. */
+body.con-mesa3d .sala-cab,body.con-mesa3d .sala>.consola{display:none}
+body.con-mesa3d .sala>.sala-piso{grid-row:2}
 .mesa.mesa-3d{display:block;padding:0;overflow:hidden;max-width:none}
 .m3-espera{margin:0;padding:24px;text-align:center}
 .m3.plana .m3-vista{display:none}
