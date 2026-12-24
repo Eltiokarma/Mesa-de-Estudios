@@ -441,6 +441,16 @@
         const g = grasa('palmitico', { desde: 2 });
         g.textos.forEach(t => { t.desde = 3; });
         g.textos.push({ x: 2.6, y: 2 * FILA + 0.95, t: `92 + 3 · 256 − 3 · 18 = ${masaGrasa('palmitico')} u`, color: 'o', desde: 4 });
+        // Saponificación (pasos 6 y 7, corte 5): la grasa ya no está. Quedan el glicerol, otra vez con sus tres OH, y las
+        // tres sales de sodio del ácido palmítico (Na⁺ ⁻OOC–C₁₅H₃₁). Lo de la grasa armada (ésteres, aguas, masa) llega hasta el 4.
+        for (const q of [...g.atomos, ...g.enlaces]) if (q.desde === 2) q.hasta = 4;
+        g.textos.forEach(t => { t.hasta = 4; });
+        [0, 1, 2].forEach(i => {
+          const y = i * FILA;
+          g.atomos.push({ id: `p${i}`, t: 'OH', x: 1.25, y, desde: 5 }, { id: `s${i}`, t: 'Na⁺ ⁻OOC', x: 3.9, y, desde: 5 }, { id: `r${i}`, t: ACIDOS.palmitico.cad, x: 6.15, y, desde: 5 });
+          g.enlaces.push({ a: `g${i}`, b: `p${i}`, orden: 1, desde: 5 }, { a: `s${i}`, b: `r${i}`, orden: 1, desde: 5 });
+        });
+        g.textos.push({ x: 0.5, y: 2 * FILA + 1, t: 'glicerol', desde: 5 }, { x: 4.9, y: 2 * FILA + 1, t: '3 sales de sodio: jabón', desde: 5 });
         return mol(Object.assign(g, { escala: 32, alto: 250 })).datos;
       })(),
       voz: 'Armemos la grasa unión por unión.',
@@ -451,8 +461,8 @@
         { estado: { corte: 4 }, texto: 'La masa de la grasa es la suma de las cuatro piezas menos la de las aguas.', ecuacion: [MV, ` = 92 + 768 − 54 = ${masaGrasa('palmitico')} u`] },
         { estado: { corte: 4 }, texto: 'Al revés, para separar la grasa en sus piezas entra un agua por cada éster que se corta.', ecuacion: [`${masaGrasa('palmitico')} + 54 = 860 u`] },
         // Ampliación (24 dic): la saponificación. Las masas, por mol: grasa + 3 NaOH = glicerol + 3 sales (lo recalcula la prueba).
-        { estado: { corte: 4 }, texto: 'Si los ésteres se cortan con hidróxido de sodio, NaOH (40 u), la reacción se llama saponificación. Cada éster gasta un NaOH: son tres por cada molécula de grasa.', ecuacion: ['grasa + 3 NaOH → glicerol + 3 sales'] },
-        { estado: { corte: 4 }, texto: 'En cada sal, un Na (23 u) ocupa el lugar del H del COOH del ácido. Las tres sales son el jabón, y con el glicerol pesan lo mismo que la grasa y el NaOH.', ecuacion: [`sal: 256 − 1 + 23 = ${SAL_PAL.M} u`, '   ·   ', `${masaGrasa('palmitico')} + 3 · ${MP.NAOH} = ${GLIC} + 3 · ${SAL_PAL.M}`] },
+        { estado: { corte: 5 }, texto: 'Si los ésteres se cortan con hidróxido de sodio, NaOH (40 u), la reacción se llama saponificación. Cada éster gasta un NaOH: son tres por cada molécula de grasa.', ecuacion: ['grasa + 3 NaOH → glicerol + 3 sales'] },
+        { estado: { corte: 5 }, texto: 'En cada sal, un Na (23 u) ocupa el lugar del H del COOH del ácido. Las tres sales son el jabón, y con el glicerol pesan lo mismo que la grasa y el NaOH.', ecuacion: [`sal: 256 − 1 + 23 = ${SAL_PAL.M} u`, '   ·   ', `${masaGrasa('palmitico')} + 3 · ${MP.NAOH} = ${GLIC} + 3 · ${SAL_PAL.M}`] },
       ],
     },
     regla: {
