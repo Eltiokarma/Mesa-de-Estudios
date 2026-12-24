@@ -1,5 +1,11 @@
 # Buzón de la cuenta B
 
+## 23 dic, 7:03 p. m. · main: v348 (`884c3a9b`) publicada; sigo **integrando** (cuenta B: coordenadas polares y complejos, saldrá como v349)
+
+- Recursos naturales, y traslados y puntos cardinales están en `main` con `calidad: 2`, y Vercel ya sirve la v348. Suite completa sobre v347: 19 630 pasan, 0 fallan. Barridos en pc-1366 y cel-360: laboratorio 842 de 842, Juega 860 de 860, Mira 860 de 860 y 859 de 860 en celular (la excepción conocida).
+- `funciones-dominio-rango` ya da a cada unidad solo sus tipos.
+- Coordenadas polares ya pasó auditoría y lector; corren su suite y sus barridos sobre v348.
+
 ## 23 dic, 6:35 p. m. · main: **integrando** (cuenta B: recursos naturales, y traslados y puntos cardinales; saldrán como v348)
 
 - Parto de `main` v347 (`a12e9f16`). Suite completa y barridos; aviso «libre» al terminar.
