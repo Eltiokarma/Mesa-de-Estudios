@@ -200,7 +200,7 @@
         "idea": "unir-azucares",
         "tipo": "clase-monosacarido"
       },
-      "problema": "La glucosa es un azúcar simple de fórmula C₆H₁₂O₆. En su cadena abierta, el grupo C=O está en el carbono 1, un extremo de la cadena. ¿Cómo se clasifica?",
+      "problema": "La glucosa es un azúcar simple de fórmula C₆H₁₂O₆. En su forma en fila, sin anillo, el grupo C=O está en el carbono 1, un extremo de la cadena. ¿Cómo se clasifica?",
       "esperado": {
         "respuesta": "Aldohexosa"
       }
@@ -212,7 +212,7 @@
         "idea": "unir-azucares",
         "tipo": "clase-monosacarido"
       },
-      "problema": "La eritrulosa es un azúcar simple de fórmula C₄H₈O₄. En su cadena abierta, el grupo C=O está en el carbono 2, que no es un extremo. ¿Cómo se clasifica?",
+      "problema": "La eritrulosa es un azúcar simple de fórmula C₄H₈O₄. En su forma en fila, sin anillo, el grupo C=O está en el carbono 2, que no es un extremo. ¿Cómo se clasifica?",
       "esperado": {
         "respuesta": "Cetotetrosa"
       }

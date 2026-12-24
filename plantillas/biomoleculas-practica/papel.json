@@ -6,7 +6,7 @@
     {
       "id": "p1",
       "nivel": "básico",
-      "enunciado": "La eritrulosa es un azúcar simple de fórmula C₄H₈O₄. En su cadena abierta, el grupo C=O está en el carbono 2, que no es un extremo. ¿Cómo se clasifica? Datos: Aldosa: su grupo C=O está en un extremo de la cadena. Cetosa: está en un carbono interior. Por sus carbonos: triosa, 3; tetrosa, 4; pentosa, 5; hexosa, 6. Alternativas: A) Aldotetrosa   B) Aldopentosa   C) Cetotriosa   D) Cetopentosa   E) Cetotetrosa",
+      "enunciado": "La eritrulosa es un azúcar simple de fórmula C₄H₈O₄. En su forma en fila, sin anillo, el grupo C=O está en el carbono 2, que no es un extremo. ¿Cómo se clasifica? Datos: Aldosa: su grupo C=O está en un extremo de la cadena. Cetosa: está en un carbono interior. Por sus carbonos: triosa, 3; tetrosa, 4; pentosa, 5; hexosa, 6. Alternativas: A) Aldotetrosa   B) Aldopentosa   C) Cetotriosa   D) Cetopentosa   E) Cetotetrosa",
       "respuesta": "E) Cetotetrosa",
       "pasos": [
         "Tiene 4 carbonos, así que es una tetrosa. Su C=O está en un carbono interior: es una cetosa.",

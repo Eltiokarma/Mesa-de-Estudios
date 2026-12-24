@@ -444,7 +444,7 @@
     'clase-monosacarido'(rng, banco) {
       const a = rng.elegir(parte(MONO, banco)), bien = claseMono(a.c, a.pos), otra = a.pos === 1 ? 2 : 1, cs = [a.c - 1, a.c + 1].filter(c => PORC[c]);
       const donde = a.pos === 1 ? 'en el carbono 1, un extremo de la cadena' : 'en el carbono 2, que no es un extremo';
-      return caso({ enunciado: [`${a.art} ${a.nombre} es un azúcar simple de fórmula ${a.f}. En su cadena abierta, el grupo C=O está ${donde}.`], pregunta: ['¿Cómo se clasifica?'],
+      return caso({ enunciado: [`${a.art} ${a.nombre} es un azúcar simple de fórmula ${a.f}. En su forma en fila, sin anillo, el grupo C=O está ${donde}.`], pregunta: ['¿Cómo se clasifica?'],
         datos: [D.carbonilo, D.carbonos], correcta: bien,
         errores: [err('QM-CARBONILO', claseMono(a.c, otra), `Contaste bien los ${a.c} carbonos. Pero el C=O está ${a.pos === 1 ? 'en un extremo, y eso la hace aldosa' : 'en un carbono interior, y eso la hace cetosa'}.`),
           ...cs.map(c => err('QM-CARBONOS', claseMono(c, a.pos), `El grupo está bien. Pero la fórmula tiene ${a.c} carbonos, y con ${a.c} es una ${PORC[a.c]}.`)),
