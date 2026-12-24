@@ -448,3 +448,12 @@ test('ronda 1: en un tren con eje, la rueda grande que otra pisa va detrás, en 
   assert.equal(grande.atras, true);
   assert.ok(!chica.atras && !w.A.atras && !w.D.atras);
 });
+
+// ---------- Segunda auditoría (24 dic 2026) ----------
+test('auditoría 2: marcas: el juego no deja armar el par de la Predice (8 y 12 dientes) ni lo dibuja en Lee (regla 3)', () => {
+  const zs = idea('marcas').juega.controles.find(c => c.id === 'zb').opciones.map(o => o.valor);
+  assert.ok(!zs.includes(8), 'B de 8 con A de 12 es el par de la Predice: la lectura decía «A: 2 vueltas; B: 3 vueltas»');
+  assert.ok(zs.includes(Teoria.inicio(idea('marcas').juega).zb));
+  assert.ok(!idea('marcas').lee.tarjetas[0].dibujo.datos.ruedas.some(w => w.dientes === 8));
+  for (const z of zs) assert.ok(primerComun(12, z) <= 72, `con B de ${z}, las marcas se juntan dentro del control`);
+});

@@ -1494,6 +1494,8 @@
   // Objeto: dos engranajes con un diente marcado cada uno, juntos en el contacto. Cambia: los dientes de B y los dientes que
   // pasan. · Permanece: A de 12 dientes. · Progresa: las vueltas de cada uno. · Se reserva: A de 8 y B de 12 (Predice).
   // · Debe verse: las marcas solo se juntan cuando cada rueda completó vueltas enteras a la vez.
+  // B no puede tener 8 dientes en el juego (segunda auditoría, 24 dic): con A de 12 era el par de la Predice con las letras
+  // cambiadas, y la lectura mostraba «A: 2 vueltas; B: 3 vueltas», su respuesta.
   const ZA6 = 12;
   const figJ6 = v => mec(g2(ZA6, v.zb), { t: v.p / ZA6, escala: 1, M: 0.09, alto: 6.6, cy: 3.0, x0: 2.6, marcaEn: { A: 90, B: 270 } });
   const juntas = v => v.p > 0 && v.p % ZA6 === 0 && v.p % v.zb === 0;
@@ -1590,7 +1592,7 @@
     lee: {
       tarjetas: [
         { titulo: 'Dos dientes marcados', texto: 'Un mecánico pinta un diente de cada engranaje justo donde se tocan. Al girar, cada marca se va y vuelve. Quiere saber cuándo vuelven a encontrarse en el contacto.',
-          pieza: PZ, dibujo: mec(g2(12, 8), { marcaEn: { A: 90, B: 270 }, escala: 1, M: 0.09, alto: 6.6, cy: 3.0, x0: 2.6, giros: { A: 0, B: 0 } }) },
+          pieza: PZ, dibujo: mec(g2(12, 9), { marcaEn: { A: 90, B: 270 }, escala: 1, M: 0.09, alto: 6.6, cy: 3.0, x0: 2.6, giros: { A: 0, B: 0 } }) },
         { titulo: 'Coincidir', texto: 'Dos marcas coinciden cuando están las dos en el contacto a la vez. Cada marca vuelve al contacto cada vez que su rueda completa una vuelta.' },
         { titulo: 'Qué mirar al jugar', texto: 'Haz pasar dientes por el contacto, de tres en tres. Mira cuándo vuelve cada marca y cuándo vuelven las dos juntas.' },
       ],
@@ -1608,7 +1610,7 @@
         { s: '●', t: 'marca pintada en un diente' },
       ],
       controles: [
-        { id: 'zb', etiqueta: 'Dientes de B', inicio: 8, opciones: [8, 9, 10, 15, 16, 18].map(z => ({ valor: z, texto: String(z) })) },
+        { id: 'zb', etiqueta: 'Dientes de B', inicio: 9, opciones: [9, 10, 15, 16, 18].map(z => ({ valor: z, texto: String(z) })) },
         { id: 'p', etiqueta: 'Dientes que pasaron', min: 0, max: 72, paso: 3, inicio: 0, decimales: 0 },
       ],
       dibujo: v => enVentana('marcas', figJ6(v)),
