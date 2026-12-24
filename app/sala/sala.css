@@ -117,6 +117,8 @@
 
 /* ---------- Entrar es acercarse, volver es alejarse ---------- */
 .sala-fantasma{position:absolute;inset:0;pointer-events:none;z-index:2}
+/* En vertical, la unidad mira la mesa de más cerca: el tablero sube hasta quedar debajo del dibujo del tema. */
+@media (max-width:999px) and (orientation:portrait){[data-nivel="unidad"]>.sala-cielo .sala-camara{transform:translate3d(var(--px,0),-25%,0) scale(1.2)}}
 @media (prefers-reduced-motion:reduce){
   .sala-camara,.sala-fondo{transition:none}.sala-camara{transform:none}
 }
@@ -221,7 +223,7 @@
 /* ---------- Piel: las pantallas de siempre dentro de la sala ----------
    La teoría, la práctica y el perfil todavía los pinta su código de siempre. Aquí pierden la pegatina (contorno grueso,
    base de color, pastel) y toman las superficies de la sala. Los colores de variables no se tocan: son los del tema oscuro. */
-html[data-interfaz="sala"]{--bg:var(--s-hueco);--card:var(--s-panel);--ink:var(--s-tinta);--muted:var(--s-tinta-2);--line:#4a433c;--brand:var(--luz);--brand-2:var(--luz);--brand-ink:var(--luz-tinta);--brand-soft:#3a342f;
+html[data-interfaz="sala"][data-theme="dark"]{--bg:var(--s-hueco);--card:var(--s-panel);--ink:var(--s-tinta);--muted:var(--s-tinta-2);--line:#4a433c;--brand:var(--luz);--brand-2:var(--luz);--brand-ink:var(--luz-tinta);--brand-soft:#3a342f;
   --acento:var(--luz);--acento-ink:var(--luz-tinta);--ok:var(--s-bien);--warn:var(--s-mal);--borde:#4a433c;--plataforma:transparent;--cf:var(--s-hueco);--cb:var(--luz);--radius:20px;--radius-s:12px;--shadow:none;--font:var(--s-letra);--font-r:var(--s-letra);background:var(--cuarto)}
 html[data-interfaz="sala"] body{background:var(--cuarto)}
 html[data-interfaz="sala"] #nav,html[data-interfaz="sala"] .unidad-cab,html[data-interfaz="sala"] .unidad-hero>.volver,html[data-interfaz="sala"] .te-atajos{display:none}

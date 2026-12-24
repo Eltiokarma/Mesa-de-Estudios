@@ -129,7 +129,7 @@ function vUnidad(x, c, u) {
 // ---------- Lista completa y búsqueda ----------
 const llano = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function hoja(titulo, conBusqueda) {
-  const d = document.createElement('dialog'); d.className = 'sala-hoja'; d.setAttribute('aria-label', titulo); if (e.el.dataset.salaCurso) d.dataset.salaCurso = e.el.dataset.salaCurso;
+  const d = document.createElement('dialog'); d.className = 'sala-hoja'; d.setAttribute('aria-label', titulo);
   d.innerHTML = `<header>${conBusqueda ? '<input type="search" id="sala-q" aria-label="Buscar un tema" placeholder="Busca un tema: vectores, porcentajes…" autocomplete="off">' : `<h2>${esc(titulo)}</h2>`}<button type="button" class="s-btn s-red" aria-label="Cerrar"><svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div class="cuerpo"></div>`;
   document.body.appendChild(d); d.querySelector('header button').onclick = () => d.close();
   d.addEventListener('click', ev => { if (ev.target === d || ev.target.closest('li a')) d.close(); }); d.addEventListener('close', () => d.remove());
@@ -187,6 +187,6 @@ function vista(x, ruta, partes, clasica) {
   }
   clasica(); return false;
 }
-function apagar() { limpiar(); const r = document.getElementById('sala'); if (r) r.remove(); e = null; antes = null; delete document.body.dataset.sala; }
+function apagar() { limpiar(); const r = document.getElementById('sala'); if (r) r.remove(); e = null; antes = null; delete document.body.dataset.sala; delete document.documentElement.dataset.salaCurso; }
 root.SalaApp = { vista, apagar };
 })(window);
