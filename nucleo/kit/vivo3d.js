@@ -160,7 +160,7 @@
     };
     // Con el lienzo más alto que ancho (la lupa en un celular vertical), la cámara se aleja en proporción: si no, la figura
     // se corta a los costados (pedido de aritmética y razonamiento matemático).
-    const dibujarYa = () => { if (amb) amb.antesDeDibujar(grupo); camara.position.set(0, 0, dist / Math.min(1, camara.aspect || 1)); grupo.rotation.set(rad(inc), rad(giro), 0, 'XYZ'); renderer.render(escena, camara); ubicarEtiquetas(); };
+    const dibujarYa = () => { if (amb) amb.antesDeDibujar(grupo); camara.position.set(0, 0, dist / Math.min(1, camara.aspect || 1)); grupo.rotation.set(rad(inc), rad(giro), 0, 'XYZ'); renderer.render(escena, camara); if (jubilados.length) jubilar(); ubicarEtiquetas(); };
     const pedir = () => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; dibujarYa(); }); };
     const acercar = f => { dist = Math.max(DMIN, Math.min(DMAX, dist / f)); pedir(); };
     const inicio = () => { giro = vista.giro; inc = vista.inclinacion; dist = D0; nota.textContent = ''; pedir(); };
@@ -218,9 +218,13 @@
       partida: (v, d0) => { if (v) vista = { giro: v.giro, inclinacion: v.inclinacion }; if (d0 !== undefined) { D0 = d0; DMIN = spec.distMin || D0 * 0.5; DMAX = spec.distMax || D0 * 1.7; } },
     };
     const h = { SEG, ahorro: ah, oscuro, varCss, material, barra, flecha, etiqueta, moverEtiqueta, pedir, encuadre };
+    // Al rearmar, los materiales viejos se sueltan después de dibujar los nuevos: si se sueltan antes, three.js borra su
+    // programa de sombreado y lo compila otra vez en cada cambio (medido: 115 ms de congelamiento por paso de un control).
+    let jubilados = [];
+    const jubilar = () => { const xs = jubilados; jubilados = []; for (const m of xs) m.dispose(); };
     function limpiar() {
       escena.remove(grupo);
-      grupo.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+      grupo.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) jubilados.push(o.material); });
       grupo = new T.Group(); escena.add(grupo); tocables = []; manijas = [];
       capaEtq.innerHTML = ''; etiquetas = [];
     }
@@ -337,7 +341,7 @@
       acercar, inicio,
       soltar() {
         ro.disconnect(); root.removeEventListener && root.removeEventListener('kit3d:medir', tamano); if (amb) amb.soltar();
-        try { limpiar(); renderer.dispose(); const x = renderer.getContext().getExtension('WEBGL_lose_context'); if (x && !renderer.getContext().isContextLost()) x.loseContext(); }
+        try { limpiar(); jubilar(); renderer.dispose(); const x = renderer.getContext().getExtension('WEBGL_lose_context'); if (x && !renderer.getContext().isContextLost()) x.loseContext(); }
         catch (e) { /* el contexto ya estaba perdido */ }
       },
     };

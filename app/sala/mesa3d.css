@@ -26,11 +26,16 @@
    por detrás de ellos. */
 .m3-escena{grid-area:1/1/4/2;min-height:0;position:relative}
 .m3-lado{display:contents}
+.m3-escena{transition:opacity .32s linear}.telon .m3-escena{opacity:0;transition-duration:.12s}
+/* Pasar de mesa: en las esquinas de abajo del cuadro, que el plato deja libres. */
+.m3-pasa{position:absolute;z-index:2;bottom:calc(var(--abajo,300px) + 2px);height:48px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;line-height:1.15;text-align:left;text-shadow:0 1px 4px #000,0 0 10px #000}
+.m3-pasa.izq{left:calc(var(--izq,0px) + 8px)}.m3-pasa.der{right:calc(var(--der,0px) + 8px);flex-direction:row-reverse;text-align:right}
+.m3-pasa .m3-b{text-shadow:none}.m3-pasa small{font-size:14px;max-width:88px}.m3-pasa:hover .m3-b{background:var(--piel-3)!important}.m3-pasa[hidden]{display:none}
 .m3-hueco,.m3 .kit-3d{position:absolute;inset:0}
 .m3 .kit-3d-lienzo{border-radius:0;background:none}
 .m3 .kit-3d-pie{height:0;margin:0;overflow:visible}
 .m3 .kit-3d-inicio{display:none}
-.m3 .kit-3d-nota{position:absolute;left:16px;right:16px;bottom:var(--abajo,10px);min-height:0;text-align:center;font-size:15px;color:var(--tinta);text-shadow:0 1px 6px #000}
+.m3 .kit-3d-nota{position:absolute;left:16px;right:16px;bottom:calc(var(--abajo,10px) + 52px);min-height:0;text-align:center;font-size:15px;color:var(--tinta);text-shadow:0 1px 6px #000}
 .m3 .kit-3d>svg,.m3-hueco>svg{position:absolute;left:var(--izq,0);top:var(--arriba,0);width:calc(100% - var(--izq,0px) - var(--der,0px));height:calc(100% - var(--arriba,0px) - var(--abajo,0px) - 28px);max-height:none;color:var(--tinta)}
 .m3 .kit-3d-etiquetas .kit-3d-etq{font-size:15px;font-weight:650;padding:3px 8px;border-radius:8px;color:var(--tinta);background:rgba(28,24,21,.92)!important;box-shadow:0 0 0 1px var(--filo),0 3px 10px rgba(0,0,0,.35);border:0}
 .m3 .kit-3d-etiquetas .kit-3d-etq.c-o{color:var(--c-o)}.m3 .kit-3d-etiquetas .kit-3d-etq.c-i{color:var(--c-i)}.m3 .kit-3d-etiquetas .kit-3d-etq.c-h{color:var(--c-h)}
@@ -131,11 +136,9 @@
 .m3-rueda button:focus-visible{outline-offset:-6px;border-radius:12px}
 .quieta .m3-giro,.quieta .m3-paso,.quieta .m3-ventana,.quieta .m3-play,.quieta .m3-rotulo{opacity:.32;cursor:default}
 .m3-perilla.quieta .m3-paso{visibility:hidden}
-@media (prefers-reduced-motion:no-preference){
-  .m3-tambor:not(.tomada) .m3-rueda button{transition:transform .2s cubic-bezier(0,0,.2,1),opacity .2s cubic-bezier(0,0,.2,1)}
-  .m3.celebra .m3-cuarto::after{animation:m3-luz .9s linear}
-  .m3-panel{animation:m3-entra .32s cubic-bezier(0,0,.2,1)}
-}
+html:not([data-quieto]) .m3-tambor:not(.tomada) .m3-rueda button{transition:transform .2s cubic-bezier(0,0,.2,1),opacity .2s cubic-bezier(0,0,.2,1)}
+html:not([data-quieto]) .m3.celebra .m3-cuarto::after{animation:m3-luz .9s linear}
+html:not([data-quieto]) .m3-panel{animation:m3-entra .32s cubic-bezier(0,0,.2,1)}
 @keyframes m3-luz{30%{opacity:.35}}
 @keyframes m3-entra{from{opacity:0;transform:translateY(16px)}}
 

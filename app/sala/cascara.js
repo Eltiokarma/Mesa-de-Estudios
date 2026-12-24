@@ -81,6 +81,8 @@ function vSala(x) {
       figura: `<span class="obj"><img src="${quieta(c.id)}" alt="" width="420" height="420" decoding="async"></span>`,
       abre: 'Entrar', html: `<span class="avance-s" style="--va:${pct(c)}%"><span>${plural(x.unidadesDe(c, x.est.uni).length, 'tema', 'temas')}</span><i></i><span>${pct(c)} %</span></span>` }))].filter(Boolean),
     { k: k0, nombre: 'Tu lección y tus cursos', vuelta: true, alCambiar: alCentro, alMover: mueve });
+    // El dibujo propio del tema llega con los de su curso; mientras, la viñeta.
+    if (l) x.dibujos(l.c).then(() => { const f = e && e.piso.querySelector('.leccion .lam-s'); if (f) f.innerHTML = S.relieve(x.dibujo(l.c, l.u), 6, 5); });
     alCentro(k0); ponerAro(); if (root.ResizeObserver) { const ro = new ResizeObserver(ponerAro); ro.observe(e.piso); borrador.push(() => ro.disconnect()); }
   }, enfocar: () => arco.enfocar() };
 }

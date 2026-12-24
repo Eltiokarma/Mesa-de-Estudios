@@ -119,9 +119,8 @@
 .sala-fantasma{position:absolute;inset:0;pointer-events:none;z-index:2}
 /* En vertical, la unidad mira la mesa de más cerca: el tablero sube hasta quedar debajo del dibujo del tema. */
 @media (max-width:999px) and (orientation:portrait){[data-nivel="unidad"]>.sala-cielo .sala-camara{transform:translate3d(var(--px,0),-25%,0) scale(1.2)}}
-@media (prefers-reduced-motion:reduce){
-  .sala-camara,.sala-fondo{transition:none}.sala-camara{transform:none}
-}
+/* Quieto: lo pone app.js según Perfil → Movimiento o lo que pide el equipo (prefers-reduced-motion). */
+html[data-quieto] :is(.sala-camara,.sala-fondo){transition:none}html[data-quieto] .sala-camara{transform:none}
 .sala-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ---------- Sala de cursos: el objeto sale del panel ---------- */

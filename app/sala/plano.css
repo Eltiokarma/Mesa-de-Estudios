@@ -99,7 +99,7 @@
 .pl.en-plano .pl-eje{--paso:0px;transform:none}
 .pl.en-plano .pl-lam{background:none;box-shadow:none}.pl.en-plano .pl-lam svg text{opacity:1}
 .pl.en-plano .pl-hilo{display:none}
-@media (prefers-reduced-motion:reduce){.pl *,.pl *::before,.pl *::after{transition:none!important;animation:none!important}}
+html[data-quieto] .pl *,html[data-quieto] .pl *::before,html[data-quieto] .pl *::after{transition:none!important;animation:none!important}
 @media (min-width:1080px){.pl-hojas[data-n="2"]{grid-template-columns:1fr 1fr;gap:22px}.pl-hojas[data-n="2"] .pl-hoja+.pl-hoja{border-top:0;border-left:1.5px solid #dccfbb;padding:0 0 0 20px}}
 
 /* ---------- Dentro de la teoría (app/sala/plano-sala.js) ---------- */
