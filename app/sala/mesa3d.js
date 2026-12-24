@@ -19,7 +19,9 @@
 })(typeof self !== 'undefined' ? self : this, function (root) {
   'use strict';
   const esc = t => String(t === undefined || t === null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const reducido = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // En la sala manda html[data-quieto] (Perfil → Movimiento); en la página suelta, lo que pide el equipo.
+  if (root.document && !root.Sala && typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.dataset.quieto = '1';
+  const reducido = () => !!(root.document && document.documentElement.dataset.quieto);
   const I = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const ICONO = {
     volver: I('<path d="M15 5l-7 7 7 7"/>'), cerrar: I('<path d="M6 6l12 12M18 6L6 18"/>'),

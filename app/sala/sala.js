@@ -10,7 +10,8 @@
 'use strict';
 const Sala = root.Sala = root.Sala || {};
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const quieto = () => !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
+// Lo decide app.js (Perfil → Movimiento, o lo que pide el equipo) y queda en html[data-quieto]; el CSS lee lo mismo.
+const quieto = () => !!(root.document && document.documentElement.dataset.quieto);
 Sala.quieto = quieto;
 Sala.BASE = Sala.BASE || '/app/sala/';
 

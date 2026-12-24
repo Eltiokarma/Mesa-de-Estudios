@@ -110,6 +110,9 @@ function aplicarTema() {
 const salaOn = () => !!(est.prefs && est.prefs.sala);
 function aplicarSala() {
   const raiz = document.documentElement, antes = raiz.dataset.interfaz === 'sala', on = salaOn();
+  // Movimiento: manda lo que se eligió en Perfil; si no se eligió, lo que pide el equipo (prefers-reduced-motion).
+  const mov = (est.prefs || {}).movimiento, quieta = on && (mov === 'no' || (mov !== 'si' && matchMedia('(prefers-reduced-motion: reduce)').matches));
+  if (quieta) raiz.dataset.quieto = '1'; else delete raiz.dataset.quieto;
   if (on) { raiz.dataset.interfaz = 'sala'; raiz.dataset.theme = 'dark';
     if (!document.getElementById('css-sala')) document.head.append(Object.assign(document.createElement('link'), { id: 'css-sala', rel: 'stylesheet', href: 'sala/sala.css' }), Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'sala/plano.css' })); }
   else { delete raiz.dataset.interfaz; if (window.SalaApp) SalaApp.apagar(); }
@@ -121,6 +124,7 @@ const ctxSala = () => ({ $app, cat, est, esc, guardar, registrar, marcarDia, rac
   cursoDeRuta: () => cursoDeRuta(location.hash) || cat.cursos.find(c => c.id === decodeURIComponent(location.hash.split('/')[2] || '')) || null,
   unidadDeRuta: () => { const [, r, a, b] = location.hash.split('/').map(x => decodeURIComponent(x)); return unidadPorId(r === 'practica' ? b || '' : a || ''); },
   seguir: () => { const d = [est.proximo, est.ultima].find(x => x && diasDesde(x.fecha) <= 21 && tituloRuta(x.hash)); const c = d && cursoDeRuta(d.hash); return d ? { hash: d.hash, titulo: tituloRuta(d.hash), curso: c && c.id } : null; },
+  dibujos: c => cargarDibujos(c.id),
   visitar: u => { sessionStorage.setItem('ultima-unidad', u.id); if (!est.vistas[u.id]) { est.vistas[u.id] = hoy(); guardar(); } },
   marcar: u => { est.marcadas = est.marcadas || {}; const on = !est.marcadas[u.id]; if (on) { est.marcadas[u.id] = hoy(); marcarDia(); } else delete est.marcadas[u.id]; ixAvance = null; guardar(); return on; },
   apertura: u => Promise.all([modulo('apertura'), script(u.apertura)]).then(() => (window.Aperturas || {})[u.id]), pintarApertura: (hueco, def) => Apertura.pintar(hueco, def, { abierta: true }),
@@ -978,6 +982,7 @@ function vPerfil() {
     <h2>Interfaz</h2><div class="chips">
       <button class="chip${!salaOn() ? ' on' : ''}" data-pref="sala" data-v="">La de siempre</button>
       <button class="chip${salaOn() ? ' on' : ''}" data-pref="sala" data-v="1">Sala 3D, en prueba</button></div>
+    ${salaOn() ? `<h2>Movimiento</h2><div class="chips">${[['', 'Como en este equipo'], ['si', 'Completo'], ['no', 'Poco']].map(([v, t]) => `<button class="chip${((est.prefs || {}).movimiento || '') === v ? ' on' : ''}" data-pref="movimiento" data-v="${v}">${t}</button>`).join('')}</div>` : ''}
     ${salaOn() ? '' : `<h2>Apariencia</h2><div class="chips">${temas}</div>`}
     <h2>Tu compañero</h2><div class="chips">
       <button class="chip${!(est.prefs || {}).discreto ? ' on' : ''}" data-pref="discreto" data-v="">Conversa</button>
@@ -1016,7 +1021,7 @@ function vPerfil() {
   $app.querySelectorAll('[data-grado]').forEach(b => b.onclick = () => { est.grado = b.dataset.grado; guardar(); vPerfil(); });
   $app.querySelectorAll('[data-uni]').forEach(b => b.onclick = () => { est.uni = b.dataset.uni; guardar(); vPerfil(); });
   $app.querySelectorAll('[data-tema]').forEach(b => b.onclick = () => { est.tema = b.dataset.tema; guardar(); aplicarTema(); vPerfil(); });
-  $app.querySelectorAll('[data-pref]').forEach(b => b.onclick = () => { est.prefs = Object.assign({}, est.prefs, { [b.dataset.pref]: !!b.dataset.v }); guardar(); aplicarTema(); vPerfil(); });
+  $app.querySelectorAll('[data-pref]').forEach(b => b.onclick = () => { est.prefs = Object.assign({}, est.prefs, { [b.dataset.pref]: b.dataset.v === '1' ? true : b.dataset.v || false }); guardar(); aplicarTema(); vPerfil(); });
   $app.querySelectorAll('[data-caso]').forEach(a => a.onclick = () => sessionStorage.setItem('abrir-caso', a.dataset.caso));
   const bi = document.getElementById('instalar');
   if (bi) bi.onclick = async () => { instalar.prompt(); await instalar.userChoice; instalar = null; vPerfil(); };

@@ -136,11 +136,9 @@
 .m3-rueda button:focus-visible{outline-offset:-6px;border-radius:12px}
 .quieta .m3-giro,.quieta .m3-paso,.quieta .m3-ventana,.quieta .m3-play,.quieta .m3-rotulo{opacity:.32;cursor:default}
 .m3-perilla.quieta .m3-paso{visibility:hidden}
-@media (prefers-reduced-motion:no-preference){
-  .m3-tambor:not(.tomada) .m3-rueda button{transition:transform .2s cubic-bezier(0,0,.2,1),opacity .2s cubic-bezier(0,0,.2,1)}
-  .m3.celebra .m3-cuarto::after{animation:m3-luz .9s linear}
-  .m3-panel{animation:m3-entra .32s cubic-bezier(0,0,.2,1)}
-}
+html:not([data-quieto]) .m3-tambor:not(.tomada) .m3-rueda button{transition:transform .2s cubic-bezier(0,0,.2,1),opacity .2s cubic-bezier(0,0,.2,1)}
+html:not([data-quieto]) .m3.celebra .m3-cuarto::after{animation:m3-luz .9s linear}
+html:not([data-quieto]) .m3-panel{animation:m3-entra .32s cubic-bezier(0,0,.2,1)}
 @keyframes m3-luz{30%{opacity:.35}}
 @keyframes m3-entra{from{opacity:0;transform:translateY(16px)}}
 
