@@ -4,7 +4,7 @@
 <body><div id="mesa"></div><pre id="falla" hidden></pre>
 <script>
 /* Banco de prueba: cualquier mesa 3D con la cáscara nueva, sin pasar por la app.
-   ?u=fisica.fluidos (varias, separadas por coma) &m=cubo-tanque &v={"cuerpo":"hierro"} &calidad=2 &quieto=1 &antes=1 (la misma pieza como sale hoy) &giro=40 &inc=20 */
+   ?u=fisica.fluidos (varias, separadas por coma) &m=cubo-tanque &v={"cuerpo":"hierro"} &calidad=2 &quieto=1 &dentro=1 (montada en la sala) &antes=1 (la misma pieza como sale hoy) &giro=40 &inc=20 */
 {
   const RAIZ = new URL('../../', location.href).href, q = new URLSearchParams(location.search);
   const cargar = s => new Promise((ok, mal) => { const e = document.createElement('script'); e.src = RAIZ + s.replace(/^\//, ''); e.async = false; e.onload = ok; e.onerror = () => mal(new Error(s)); document.head.appendChild(e); });
@@ -22,7 +22,16 @@
       const x = mesas[cual].mesa, v = Object.assign(Teoria.inicio(x), JSON.parse(q.get('v') || '{}')), d = x.dibujo(v), z = document.getElementById('mesa');
       z.style.cssText = 'max-width:520px;margin:0 auto;padding:16px'; const p = Kit.piezas[x.pieza].montar(z); p.actualizar(d.datos, d.estado || {}); return;
     }
-    const m = window.MESA = Mesa3D.montar(document.getElementById('mesa'), { mesas, cual, calidad: q.has('calidad') ? +q.get('calidad') : 'auto' });
+    let sitio = document.getElementById('mesa');
+    if (q.get('dentro')) {                       // como la monta la sala (docs/sala.md)
+      document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'sala.css' }));
+      await cargar('app/sala/sala.js'); document.documentElement.dataset.interfaz = 'sala'; document.body.dataset.sala = 'pieza';
+      const e = Sala.escenario(sitio, { curso: pedidas[cual] ? pedidas[cual].c.id : 'fisica', nivel: 'dentro' });
+      e.cab.innerHTML = '<a class="s-btn s-red" href="#">‹</a><div class="tx"><p class="ruta">Física</p><h1>Fluidos</h1></div>';
+      e.consola.innerHTML = '<nav class="barra-s">' + ['Ideas', 'Ejemplos', 'Laboratorio', 'Ejercicios'].map((t, i) => `<a href="#"${i === 2 ? ' aria-current="page"' : ''}>${t}</a>`).join('') + '</nav>';
+      e.piso.innerHTML = '<div class="mesa mesa-3d"></div>'; sitio = e.piso.firstChild;
+    }
+    const m = window.MESA = Mesa3D.montar(sitio, { mesas, cual, dentro: !!q.get('dentro'), calidad: q.has('calidad') ? +q.get('calidad') : 'auto' });
     if (q.get('v')) m.fijar(JSON.parse(q.get('v')));
     if (q.get('quieto')) m.pausar();
     if (q.has('giro')) setTimeout(() => m.luz.girar({ giro: +q.get('giro'), inc: +(q.get('inc') || 18) }), 1200);

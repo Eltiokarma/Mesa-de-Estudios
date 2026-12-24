@@ -104,7 +104,7 @@
     const html = x => (typeof x === 'string' ? esc(x) : E.html(x));
     const temaAntes = document.documentElement.dataset.theme;
     document.documentElement.dataset.theme = 'dark';            // el cuarto es oscuro: las variables toman sus tonos claros
-    let i = op.cual || 0, mesa, vals, pz, ctr, controles = {}, anim = null, corriendo = false, raf = 0, ultimo = 0, pintado = 0, dts = [];
+    let i = op.cual || 0, mesa, vals, pz, ctr, controles = {}, anim = null, corriendo = false, raf = 0, ultimo = 0, pintado = 0, dts = [], calma = 0;       // calma: al abrir no se mide, porque compilar los materiales atrasa los primeros cuadros
     let marco = { arriba: 0, abajo: 0, izq: 0, der: 0 };        // lo que tapan los paneles, en px del lienzo
     let act = {}, claveAct = '', reto = 0, est, ayuda = {}, abierto = '';
     const auto = op.calidad === undefined || op.calidad === 'auto';
@@ -157,11 +157,20 @@
       separar(cs, cv.clientHeight - marco.abajo, 3, marco.arriba).forEach((d, k) => { const e = xs[k]; if (e._d === d) return; e._d = d; e.style.translate = d ? `0 ${d}px` : ''; e.style.setProperty('--hilo', `${Math.max(0, Math.abs(d) - cs[k].h / 2)}px`); e.classList.toggle('sube', d < 0); });
     }
 
+    // «Madera: E = 7,7 N; m · g = 24,6 N»: cada dato en su pedazo, para que el corte de línea caiga entre datos y no dentro.
+    function partir(p) {
+      if (![...p.childNodes].some(x => x.nodeType === 3 && x.data.includes('; '))) return;
+      const nodos = [...p.childNodes]; let s = document.createElement('span'); p.textContent = '';
+      const cerrar = () => { s.className = 'm3-parte'; p.append(s, ' '); s = document.createElement('span'); };
+      for (const x of nodos) { if (x.nodeType !== 3) { s.appendChild(x); continue; } x.data.split('; ').forEach((t, k, xs) => { s.append(k < xs.length - 1 ? `${t};` : t); if (k < xs.length - 1) cerrar(); }); }
+      cerrar();
+    }
+
     function pintar(o = {}) {
       T.acotar(ctr, vals);
       const d = mesa.dibujo(vals);
       pz.actualizar(d.datos, d.estado || {});
-      if (mesa.lectura) { const h = html(mesa.lectura(vals)); if (lec._h !== h) { lec._h = h; lec.innerHTML = `<p>${h}</p>`; } }
+      if (mesa.lectura) { const h = html(mesa.lectura(vals)); if (lec._h !== h) { lec._h = h; lec.innerHTML = `<p>${h}</p>`; partir(lec.firstChild); } }
       const k = JSON.stringify(ctr.filter(c => c.opciones).map(c => vals[c.id]));
       if (k !== claveAct) { claveAct = k; act = T.actuan(mesa, vals); }
       for (const c of ctr) controles[c.id].poner(vals[c.id], { max: typeof c.tope === 'function' ? T.ajustar(c, c.tope(vals)) : c.max, inactivo: act[c.id] === false, corriendo: anim && anim.ids[0] === c.id ? corriendo : undefined });
@@ -173,7 +182,7 @@
     const cuadro = ahora => {
       raf = 0; if (!corriendo || document.hidden) { ultimo = 0; return; }
       const ms = ultimo ? ahora - ultimo : 0; ultimo = ahora;
-      if (ms) { dts.push(ms); if (dts.length > 90) dts.shift(); if (auto && luz.calidad() > 0 && lento(dts)) { G.poner('calidad', luz.calidad(luz.calidad() - 1)); dts = []; } }
+      if (ms && ahora > calma) { dts.push(ms); if (dts.length > 90) dts.shift(); if (auto && luz.calidad() > 0 && lento(dts)) { G.poner('calidad', luz.calidad(luz.calidad() - 1)); dts = []; } }
       if (anim.avanzar(vals, Math.min(0.1, ms / 1000)) && ahora - pintado > 30) { pintado = ahora; pintar({ anima: true }); }
       raf = requestAnimationFrame(cuadro);
     };
@@ -222,7 +231,7 @@
 
     function abrir(k) {
       if (pz) { pz.soltar(); corriendo = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
-      i = k; const M = op.mesas[k]; mesa = M.mesa; ctr = mesa.controles || []; vals = T.inicio(mesa); claveAct = ''; ayuda = {}; dts = [];
+      i = k; const M = op.mesas[k]; calma = (root.performance ? performance.now() : 0) + 1500; mesa = M.mesa; ctr = mesa.controles || []; vals = T.inicio(mesa); claveAct = ''; ayuda = {}; dts = [];
       est = Object.assign({ logrados: [], casos: [] }, G.leer(clave()));
       const n = (mesa.invitaciones || []).length; reto = Math.max(0, Array.from({ length: n }, (_, x) => x).findIndex(x => !est.logrados.includes(x)));
       caja.dataset.curso = M.curso.id;
