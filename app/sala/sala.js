@@ -227,7 +227,7 @@ Sala.objeto = (el, op) => {
 
 // Un dibujo plano con cuerpo: el mismo SVG repetido en capas, la de adelante con sus colores y las de atrás en sombra.
 // Sirve para los dibujos de unidad (app/dibujos/): los 158 toman volumen sin volver a dibujarlos.
-Sala.relieve = (svg, capas = 5, paso = 3) => `<span class="relieve">${Array.from({ length: capas }, (_, i) => `<span class="capa${i === capas - 1 ? ' frente' : ''}" style="--z:${(i - capas + 1) * paso}px)"${i === capas - 1 ? '' : ' aria-hidden="true"'}>${svg}</span>`).join('')}</span>`;
+Sala.relieve = (svg, capas = 5, paso = 3) => `<span class="relieve">${Array.from({ length: capas }, (_, i) => `<span class="capa${i === capas - 1 ? ' frente' : ''}" style="--z:${(i - capas + 1) * paso}px"${i === capas - 1 ? '' : ' aria-hidden="true"'}>${svg}</span>`).join('')}</span>`;
 // La misma figura, parada sobre la mesa y girable. Devuelve lo que Sala.aro necesita. Gira hasta 60° por lado: de canto no dice nada.
 Sala.escultura = (el, svg, op = {}) => {
   el.classList.add('escultura'); el.innerHTML = Sala.relieve(svg, op.capas || 9, op.paso || 3);
