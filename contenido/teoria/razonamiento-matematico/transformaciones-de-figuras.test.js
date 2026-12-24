@@ -452,3 +452,19 @@ test('auditoría: un par no se parte en dos renglones y los miles van separados'
     ...Array.from({ length: 60 }, (_, s) => i.ahoraTu.generar(s).opciones.map(o => plano(o.texto)))));
   assert.ok(leidos.length > 500 && !leidos.some(t => /(^|[^\d,])\d{5,}/.test(t)), 'un número de cinco cifras sin separar');
 });
+
+// ---------- Segunda auditoría (24 dic) ----------
+test('segunda auditoría: las mesas usan los colores de la teoría (la moneda, verde azulado; lo que resulta, naranja; sin verde ni «A» para el área)', () => {
+  const mesa = id => def.laboratorio.find(m => m.id === id);
+  const disco = mesa('moneda-y-disco'), barre = mesa('punto-fijo-movil');
+  for (const v of Teoria.grilla(disco.controles)) {
+    const [fijo, camino, moneda] = disco.dibujo(v).datos.circulos;
+    assert.equal(fijo.color, undefined); assert.equal(camino.color, 'o'); assert.equal(moneda.color, 'i');
+  }
+  for (const v of Teoria.grilla(barre.controles)) {
+    assert.ok(barre.dibujo(v).datos.poligonos.every(p => p.color === 'o'));
+    const partes = barre.lectura(v).filter(x => x && typeof x === 'object');
+    assert.deepEqual(partes, [{ v: 'c-o', t: 'área' }]);
+  }
+  assert.ok(!/"c-d"|"color":"d"/.test(JSON.stringify([disco, barre].map(m => [m.controles, m.arrastres.map(a => a.color), Teoria.grilla(m.controles).map(v => [m.dibujo(v), m.lectura(v)])]))));
+});

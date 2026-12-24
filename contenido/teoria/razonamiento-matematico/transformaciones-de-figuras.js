@@ -1610,7 +1610,9 @@
   // choquen con los de las ideas. Ninguna escribe la respuesta de una Predice: lo comprueba la prueba de la unidad.
   const LAB = (function () {
   const f = (n, d = 2) => Kit.formatear(n, d);
-  const k = { v: 'c-o', t: 'k' }, Ar = { v: 'c-d', t: 'A' }, R = { v: 'c-i', t: 'R' }, th = { v: 'c-h', t: 'θ' };
+  // Colores de la teoría (regla 4; segunda auditoría, 24 dic): lo que resulta (la región barrida, el camino del centro) va en
+  // naranja y la moneda, en verde azulado, como en las ideas 5 y 6. El área ya no se llama «A», que en la unidad es un punto.
+  const Ar = { v: 'c-o', t: 'área' };
   function azar(s) {
     let q = (s * 2654435761 + 12345) >>> 0;
     const r = () => { q = (q + 0x6D2B79F5) >>> 0; let z = q; z = Math.imul(z ^ (z >>> 15), z | 1); z ^= z + Math.imul(z ^ (z >>> 7), z | 61); return ((z ^ (z >>> 14)) >>> 0) / 4294967296; };
@@ -1721,20 +1723,20 @@
     const RM = RMq(val.q), rf = val.q * RM, D = rf + RM, a = val.a * Math.PI / 180, cx = OM[0] + D * Math.sin(a), cy = OM[1] - D * Math.cos(a);
     const vueltas = vueltasDe(val);
     return { ancho: 10, alto: 6.2,
-      circulos: [{ x: OM[0], y: OM[1], r: rf, color: 'i', relleno: 0.2 }, { x: OM[0], y: OM[1], r: D, color: 'o', relleno: 0, discontinua: true, grosor: 'contorno' },
-        { x: cx, y: cy, r: RM, color: 'o', relleno: 0.12, marca: (180 + val.a * (val.q + 1)) % 360 }],
+      circulos: [{ x: OM[0], y: OM[1], r: rf, relleno: 0.1 }, { x: OM[0], y: OM[1], r: D, color: 'o', relleno: 0, discontinua: true, grosor: 'contorno' },
+        { x: cx, y: cy, r: RM, color: 'i', relleno: 0.12, marca: (180 + val.a * (val.q + 1)) % 360 }],
       pie: `Vueltas propias: ${f(vueltas, 2)}` };
   };
   const mesaDisco = {
     id: 'moneda-y-disco', titulo: 'La moneda y el disco', pieza: 'rm-plano',
     consigna: 'Lleva la moneda alrededor del disco fijo y cambia el tamaño del disco. Sigue el radio marcado de la moneda.',
     controles: [
-      { id: 'q', etiqueta: 'Disco (radios de moneda)', min: 1, max: 4, paso: 1, inicio: 1, decimales: 0, color: 'c-i' },
+      { id: 'q', etiqueta: 'Disco (radios de moneda)', min: 1, max: 4, paso: 1, inicio: 1, decimales: 0 },
       { id: 'a', etiqueta: 'Recorrido', min: 0, max: 360, paso: 30, inicio: 90, unidad: '°', decimales: 0, color: 'c-o' },
     ],
     dibujo: val => ({ datos: datosDisco(val), estado: {} }),
     lectura: val => { const v = vueltasDe(val); return [`Disco de radio ${val.q === 1 ? '' : val.q}R · ${val.a}°: `, `${f(v, 2)} ${v === 1 ? 'vuelta propia' : 'vueltas propias'}`]; },
-    arrastres: [{ id: 'moneda', etiqueta: 'moneda que rueda', color: 'c-o',
+    arrastres: [{ id: 'moneda', etiqueta: 'moneda que rueda', color: 'c-i',
       donde: val => { const D = 2.8, a = val.a * Math.PI / 180; return aFig(datosDisco(val), OM[0] + D * Math.sin(a), OM[1] - D * Math.cos(a)); },
       mover: (pt, val) => {
         const [x, y] = aUnid(datosDisco(val), pt);
@@ -1763,8 +1765,8 @@
   const datosBarre = val => {
     const a = val.t * Math.PI / 180, b = LS - val.p, n = 24;
     const arco = (r, a0) => [OS].concat(Array.from({ length: n + 1 }, (_, i) => { const u = a0 + a * i / n; return [OS[0] + r * Math.cos(u), OS[1] - r * Math.sin(u)]; }));
-    const pol = [{ puntos: arco(b, 0), color: 'd', relleno: 0.3 }];
-    if (val.p > 0) pol.push({ puntos: arco(val.p, Math.PI), color: 'd', relleno: 0.3 });
+    const pol = [{ puntos: arco(b, 0), color: 'o', relleno: 0.3 }];
+    if (val.p > 0) pol.push({ puntos: arco(val.p, Math.PI), color: 'o', relleno: 0.3 });
     return { ancho: 10, alto: 6.6, poligonos: pol,
       lineas: [{ de: [OS[0] - val.p, OS[1]], a: [OS[0] + b, OS[1]], color: 'i', grosor: 'variable', discontinua: true },
         { de: [OS[0] - val.p * Math.cos(a), OS[1] + val.p * Math.sin(a)], a: [OS[0] + b * Math.cos(a), OS[1] - b * Math.sin(a)], color: 'i', grosor: 'variable' }],
