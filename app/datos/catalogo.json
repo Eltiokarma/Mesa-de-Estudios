@@ -2971,6 +2971,7 @@
       "Carbohidratos",
       "Lípidos",
       "Aminoácidos y proteínas",
+      "Ácidos nucleicos",
       "Vitaminas",
       "Alcaloides y polifenoles",
       "Colorantes naturales"
@@ -3014,25 +3015,29 @@
        "/nucleo/biomoleculas3d.js",
        "/nucleo/kit/piezas/quim-biomoleculas-3d.js"
       ],
-      "ideas": 5,
+      "ideas": 7,
       "titulos": {
        "unir-azucares": "Azúcares que se unen en cadena",
        "grasas-trigliceridos": "Una grasa: glicerol y tres ácidos",
        "peptidos-plegado": "Proteínas: la cadena y su forma",
+       "estructura-de-proteinas": "Cuatro niveles de una proteína",
+       "acidos-nucleicos": "ADN y ARN: bases en pareja",
        "vitaminas-solubilidad": "Vitaminas: solubilidad y energía",
        "productos-naturales": "Familias por estructura, no por origen"
       },
       "lab": {
-       "mesas": "alimento-3d polimero grasa-mixta dobles-y-color juego-vitaminas-solubilidad",
+       "mesas": "alimento-3d hebra-y-pares polimero grasa-mixta dobles-y-color juego-vitaminas-solubilidad",
        "juegos": {
         "unir-azucares": "n t",
         "grasas-trigliceridos": "k t",
         "peptidos-plegado": "n t",
+        "estructura-de-proteinas": "forma n t",
+        "acidos-nucleicos": "gc t",
         "vitaminas-solubilidad": "k t",
         "productos-naturales": "k g"
        }
       },
-      "terminos": 46
+      "terminos": 58
      }
     },
     {
@@ -10790,7 +10795,7 @@
    "titulo": "Biomoléculas y productos naturales",
    "formato": "predicciones",
    "estado": "borrador",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "unidades": [
     "quimica.biomoleculas-y-productos-naturales"
    ],
@@ -10799,6 +10804,8 @@
     "unir-azucares",
     "grasas-trigliceridos",
     "peptidos-plegado",
+    "estructura-de-proteinas",
+    "acidos-nucleicos",
     "vitaminas-solubilidad",
     "productos-naturales"
    ],
