@@ -198,7 +198,7 @@
     ej(2, 'Un anillo sin dobles', 'El ciclohexanol es un anillo de seis carbonos con solo enlaces simples y un OH. ¿Es un fenol?', [D.oxigeno, D.anillos], ['No basta con que haya un anillo: tiene que ser aromático. Este anillo no tiene dobles alternados, así que el OH está en un carbono de solo simples.'], 'No: es un alcohol.', RING('ciclohexano', { 3: 'OH' })),
     ej(2, 'Un paso fuera del anillo', 'En C₆H₅–CH₂–OH hay un anillo de benceno y un OH. ¿A qué familia pertenece?', [D.oxigeno, D.anillos], ['El OH no toca el anillo: está en el CH₂, un carbono de solo enlaces simples. El anillo queda un carbono más allá.'], 'Es un alcohol.', DIB('C₆H₅–CH₂–OH')),
     ej(2, 'La clase de un alcohol', 'En CH₃–CH(OH)–CH₂–CH₃, ¿el alcohol es primario, secundario o terciario?', [D.clase], ['El carbono del OH tiene a un lado el CH₃ y al otro el CH₂: toca dos carbonos.'], 'Es un alcohol secundario.', DIB('CH₃–CH(OH)–CH₂–CH₃')),
-    ej(2, 'Anillo y oxígeno', 'En C₆H₅–O–CH₃, ¿qué familia forma el oxígeno?', [D.oxigeno, D.anillos], ['Aunque haya un anillo de benceno, el O no lleva H: está entre el anillo y el CH₃. Un O entre dos carbonos es un éter.'], 'Es un éter.', DIB('C₆H₅–O–CH₃')),
+    ej(2, 'Anillo y oxígeno', 'En C₆H₅–O–CH₃, ¿qué familia forma el oxígeno?', [D.oxigeno, D.anillos], ['Aunque haya un anillo de benceno, el O no lleva H: está entre el anillo y el CH₃. Un O entre dos carbonos, ninguno con C=O, es un éter.'], 'Es un éter.', DIB('C₆H₅–O–CH₃')),
     ej(2, 'Contar los átomos', '¿Cuál es la fórmula molecular del metoxietano, CH₃–O–CH₂–CH₃?', [D.valencias], [['Sumo por grupos: hay tres carbonos, y los H son 3 del primer CH₃, 2 del CH₂ y 3 del último CH₃.', '3 + 2 + 3 = 8']], 'C₃H₈O', DIB('CH₃–O–CH₂–CH₃')),
     ej3('El alcohol terciario', '¿Cuál de estos compuestos es un alcohol terciario?', [D.clase, D.oxigeno, D.anillos], ['Busco el carbono del OH que esté unido a tres carbonos.', 'En la C, ese carbono toca el CH₃ de arriba, el CH₃ del extremo y el CH₂.'],
       'CH₃–C(CH₃)(OH)–CH₂–CH₃', [['CH₃–CH(OH)–CH(CH₃)–CH₃', 'es secundario: toca dos carbonos'], ['CH₃–CH₂–CH(CH₃)–CH₂–OH', 'es primario: el OH va en un CH₂ final'], ['CH₃–O–C(CH₃)₃', 'es un éter, no un alcohol'], ['C₆H₅–CH₂–OH', 'es primario: solo toca el anillo']], 'C'),
@@ -339,7 +339,7 @@
   // Cambia: dónde está el oxígeno · Permanece: el resalto del grupo y la escala · Progresa: OH en cadena, OH en anillo
   // aromático, O entre carbonos · Se reserva: el ciclohexanol (OH en anillo que no es aromático) · Debe verse: a qué
   // está unido el oxígeno.
-  const GRUPO_O = { etanol: 'OH en un carbono de cadena: alcohol.', metoximetano: 'O entre dos carbonos: éter.', fenol: 'OH en un anillo aromático: fenol.' };
+  const GRUPO_O = { etanol: 'OH en un carbono de cadena: alcohol.', metoximetano: 'O entre dos carbonos, ninguno con C=O: éter.', fenol: 'OH en un anillo aromático: fenol.' };
   const OX = { etanol: 'f2', metoximetano: 'f1', fenol: 's3' };
   const vistaO = k => vista(k, { alto: 230 });   // más alto: la manija del OH del fenol cae bajo el anillo
   // Animación: el conteo mira el O y después cada vecino (en el fenol, el carbono es del anillo aromático).
@@ -413,9 +413,9 @@
       ],
     },
     regla: {
-      texto: 'Un grupo funcional es un patrón de átomos y uniones. Alcohol: OH en un carbono de solo enlaces simples. Fenol: OH en un anillo aromático. Éter: O entre dos carbonos. Un alcohol es primario, secundario o terciario según el carbono del OH toque uno, dos o tres carbonos.',
+      texto: 'Un grupo funcional es un patrón de átomos y uniones. Alcohol: OH en un carbono de solo enlaces simples. Fenol: OH en un anillo aromático. Éter: O entre dos carbonos, ninguno con C=O. Un alcohol es primario, secundario o terciario según el carbono del OH toque uno, dos o tres carbonos.',
       ecuacion: [{ llave: ['R–OH'], nota: 'alcohol' }, '   ·   ', { llave: ['Ar–OH'], nota: 'fenol' }, '   ·   ', { llave: ['R–O–R′'], nota: 'éter' }],
-      condicion: 'se mira todo el entorno del oxígeno, no solo que esté. R y R′ son cadenas de carbonos, iguales o distintas; Ar es un anillo aromático.',
+      condicion: 'se mira todo el entorno del oxígeno, no solo que esté. R y R′ son cadenas de carbonos, iguales o distintas; Ar es un anillo aromático; C=O es un carbono con enlace doble a un oxígeno.',
       voz: 'Primero el O, después sus dos vecinos.',
     },
     mundo: {
@@ -429,7 +429,7 @@
         texto: "El etanol es CH₃–CH₂–OH. ¿A qué familia pertenece?",
         opciones: [
           {"id": "c", "texto": "Alcohol", "correcta": true},
-          {"id": "eter", "texto": "Éter", "error": "QM-O-ALCOHOL", "siFuera": "Sería éter si el O estuviera entre dos carbonos. En el etanol el O lleva un H."},
+          {"id": "eter", "texto": "Éter", "error": "QM-O-ALCOHOL", "siFuera": "Sería éter si el O estuviera entre dos carbonos, ninguno con C=O. En el etanol el O lleva un H."},
           {"id": "fenol", "texto": "Fenol", "error": "QM-FENOL", "siFuera": "Sería fenol si el OH estuviera en un anillo aromático. El etanol no tiene anillo."},
         ],
         porque: "El OH está en un carbono con solo enlaces simples: es un alcohol.",
@@ -1095,9 +1095,9 @@
     // La segunda junta todas las moléculas de la unidad que comparten fórmula. La lectura dice entradas y resultado.
     glosario: [
       {"termino": "grupo funcional", "simple": "Los átomos que dicen a qué familia pertenece una molécula.", "def": "Átomo o grupo de átomos que decide cómo reacciona una molécula orgánica y a qué familia pertenece.", "ejemplos": ["El OH del etanol, CH₃–CH₂–OH.", "El C=O de la propanona, CH₃–CO–CH₃.", "El NH₂ de la etanamina, CH₃–CH₂–NH₂."], "ver": ["alcohol"], "formas": ["grupo funcional", "grupos funcionales"]},
-      {"termino": "alcohol", "simple": "Un OH en un carbono de enlaces simples.", "def": "Compuesto con un OH en un carbono de enlaces simples. Primario, secundario o terciario según sus carbonos vecinos.", "ejemplos": ["Etanol, CH₃–CH₂–OH: primario.", "Propan-2-ol, CH₃–CH(OH)–CH₃: secundario.", "2-metilpropan-2-ol, CH₃–C(CH₃)(OH)–CH₃: terciario."], "ver": ["fenol", "grupo funcional"], "formas": ["alcohol", "alcoholes"]},
+      {"termino": "alcohol", "simple": "Un OH en un carbono de solo enlaces simples.", "def": "Compuesto con un OH en un carbono de solo enlaces simples. Primario, secundario o terciario según sus carbonos vecinos.", "ejemplos": ["Etanol, CH₃–CH₂–OH: primario.", "Propan-2-ol, CH₃–CH(OH)–CH₃: secundario.", "2-metilpropan-2-ol, CH₃–C(CH₃)(OH)–CH₃: terciario."], "ver": ["fenol", "grupo funcional"], "formas": ["alcohol", "alcoholes"]},
       {"termino": "fenol", "simple": "Un OH sobre un anillo aromático.", "def": "Compuesto con un OH unido directamente a un anillo aromático.", "ejemplos": ["Fenol, C₆H₅–OH.", "4-metilfenol, HO–C₆H₄–CH₃.", "Benceno con dos OH, HO–C₆H₄–OH."], "ver": ["alcohol"], "formas": ["fenol", "fenoles"]},
-      {"termino": "éter", "simple": "Un oxígeno entre dos carbonos.", "def": "Compuesto con un oxígeno entre dos carbonos: C–O–C.", "ejemplos": ["Metoximetano, CH₃–O–CH₃.", "Metoxietano, CH₃–O–CH₂–CH₃.", "Metoxibenceno, C₆H₅–O–CH₃."], "ver": ["isómero de función"], "formas": ["éter", "éteres"]},
+      {"termino": "éter", "simple": "Un oxígeno entre dos carbonos, ninguno con C=O.", "def": "Compuesto con un oxígeno entre dos carbonos, C–O–C, y ninguno de los dos tiene C=O.", "ejemplos": ["Metoximetano, CH₃–O–CH₃.", "Metoxietano, CH₃–O–CH₂–CH₃.", "Metoxibenceno, C₆H₅–O–CH₃."], "ver": ["isómero de función"], "formas": ["éter", "éteres"]},
       {"termino": "carbonilo", "simple": "Un carbono con doble enlace a un oxígeno.", "def": "Grupo C=O: un carbono unido a un oxígeno por un enlace doble.", "ejemplos": ["El C=O del etanal, CH₃–CHO.", "El C=O de la propanona, CH₃–CO–CH₃.", "El C=O del ácido etanoico, CH₃–COOH."], "ver": ["aldehído", "cetona"]},
       {"termino": "aldehído", "simple": "Un C=O con H, al final de la cadena.", "def": "Compuesto con el C=O en el extremo de la cadena, con un H en ese mismo carbono.", "ejemplos": ["Metanal, H–CHO.", "Etanal, CH₃–CHO.", "Propanal, CH₃–CH₂–CHO."], "ver": ["cetona", "carbonilo"], "formas": ["aldehído", "aldehídos"]},
       {"termino": "cetona", "simple": "Un C=O entre dos carbonos.", "def": "Compuesto con el C=O en medio de la cadena, entre dos carbonos.", "ejemplos": ["Propanona, CH₃–CO–CH₃.", "Butanona, CH₃–CO–CH₂–CH₃.", "Pentan-3-ona, CH₃–CH₂–CO–CH₂–CH₃."], "ver": ["aldehído", "carbonilo"], "formas": ["cetona", "cetonas"]},
