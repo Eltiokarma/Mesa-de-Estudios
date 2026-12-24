@@ -754,7 +754,7 @@
   const bolsaSaca = (n, b, sin) => ({ escena: 'bolsas', bolsas: [{ fichas: [...fichas(sin ? n - 1 : n, 'o'), ...fichas(b, null)], fuera: sin ? [{ c: 'o' }] : [] }] });
   // nombres: cómo se llaman las dos clases en el enunciado; oculta: la segunda rama sin su probabilidad («Ahora tú»).
   const arbolNN = (n, b, sin, fin, nombres = ['naranja', 'blanca'], oculta = false) => { const T = n + b, q = oculta ? '?' : sin ? `${n - 1}/${T - 1}` : `${n}/${T}`, [na, nb] = nombres;
-    return { escena: 'arbol', ramas: [{ t: na, p: `${n}/${T}`, c: 'o', hijos: [{ t: na, p: q, c: 'o', fin: fin || '' }, { t: nb, p: oculta ? '?' : sin ? `${b}/${T - 1}` : `${b}/${T}` }] }, { t: nb, p: `${b}/${T}` }] }; };
+    return { escena: 'arbol', ramas: [{ t: na, p: `${n}/${T}`, c: 'o', hijos: [{ t: na, p: q, c: 'o', fin: fin || '', cf: 'f' }, { t: nb, p: oculta ? '?' : sin ? `${b}/${T - 1}` : `${b}/${T}` }] }, { t: nb, p: `${b}/${T}` }] }; };
   const dosN = (n, b, sin) => { const T = n + b; return sin ? [n * (n - 1), T * (T - 1)] : [n * n, T * T]; };
   const D_PROD = 'P(A y B) = P(A) · P(B | A): la segunda se calcula con lo que queda.';
   const D_IND = 'Independientes: P(A y B) = P(A) · P(B).';

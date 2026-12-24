@@ -503,3 +503,9 @@ test('auditoría 2: en las mesas de dados, lo favorable va en naranja, como en l
   const c3 = m('tres-dados'), w0 = Object.fromEntries(c3.controles.map(c => [c.id, c.inicio ?? c.opciones[0].valor]));
   assert.equal(c3.dibujo(w0).datos.grupos[0].color, 'c-o');
 });
+test('auditoría 2: en el árbol de «Uno tras otro», el resultado final va en violeta, el color de lo pedido', () => {
+  const d = def.ideas.find(i => i.id === 'reposicion').regla.dibujo;
+  const e = (typeof d === 'function' ? d() : d).datos || (typeof d === 'function' ? d() : d);
+  const h = JSON.stringify(e);
+  assert.match(h, /"fin":"1\/5","cf":"f"/);
+});
