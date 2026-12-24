@@ -142,6 +142,6 @@ test('geo-proporcionalidad: incentro a Puntos notables y cuerdas a Relaciones m�
     if (/incentro/i.test(q.enunciado)) assert.deepEqual(q.unidades, ['geometria.puntos-notables'], q.id);
     if (/cuerdas?/i.test(q.enunciado)) assert.deepEqual(q.unidades, ['geometria.relaciones-metricas'], q.id);
   }
-  // En las dos unidades nuevas la escena va a «Más mesas del tema», como en Proporcionalidad.
+  // En las dos unidades nuevas la escena va a «Más ejercicios del tema», como en Proporcionalidad.
   for (const u of ['geometria.puntos-notables', 'geometria.relaciones-metricas', PS]) assert.ok(pl.rehacer.includes(u), u);
 });

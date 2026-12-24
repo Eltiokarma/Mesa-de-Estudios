@@ -419,12 +419,14 @@
       : (ctx.est.teoria || {})[e.en] ? `Lo viste en «${e.enNombre}»` : `Se explica en «${e.enNombre}»`);
     // No se marca dentro de botones, opciones, ecuaciones, títulos, la lectura en vivo ni lo que dice el compañero.
     const NO_MARCAR = 'button,a,input,textarea,select,label,output,svg,h1,h2,h3,.alts,.var,.te-leyenda,[class*="ec-"],.te-term,.te-momentos,.te-dice,.te-lectura,.te-glosa,.te-casos';
+    // Una solución plegada (Ejemplos) no gasta la marca del término: se marca al abrirla.
+    const SOL_CERRADA = '.te-ej-ver:not([open])~*';
     function marcarTerminos(el) {
       if (!buscadorG || !el) return;
       // Un término se marca una vez por pantalla: la primera vez que sale entre lo que se ve ahora.
       const usados = new Set([...el.querySelectorAll('.te-term')].map(b => b.dataset.term));
       const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.nodeValue.trim() && n.parentElement
-        && !n.parentElement.closest(NO_MARCAR) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) });
+        && !n.parentElement.closest(NO_MARCAR) && !n.parentElement.closest(SOL_CERRADA) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) });
       const nodos = [];
       for (let n = tw.nextNode(); n; n = tw.nextNode()) nodos.push(n);
       for (const n of nodos) {
@@ -623,6 +625,9 @@
     // Lo que dice el compañero cuando la unidad no trae su propia línea (su voz de la guía, nucleo/teoria.js).
     const voz = k => (per.voces && per.voces[k]) || '';
     // La respuesta a lo que el alumno hizo tiene que quedar a la vista, no debajo de la barra fija de la acción.
+    // El botón grande dice solo adónde lleva («Predice ›»): con «Siguiente:» delante ocupaba dos renglones a 360 px. El
+    // «Siguiente» queda para lectores de pantalla (Gerson, 24 dic; docs/pantallas.md, propuesta 8).
+    const rotuloSig = destino => { sig.innerHTML = `<span class="lector">Siguiente: </span>${esc(destino)} ›`; };
     const mostrar = el => requestAnimationFrame(() => el.scrollIntoView({ block: 'nearest', behavior: reducido() ? 'auto' : 'smooth' }));
     const marcarMomento = m => {
       raiz.querySelectorAll('.te-momentos li').forEach(li => {
@@ -723,7 +728,7 @@
       // El botón grande pasa de tarjeta en tarjeta; el de abajo salta directo al juego (no se obliga a leer).
       sig.textContent = 'Siguiente tarjeta ›';
       sig.onclick = pasar;
-      fila.addEventListener('scroll', () => { sig.textContent = vista < ts.length - 1 ? 'Siguiente tarjeta ›' : 'Siguiente: Juega ›'; }, { passive: true });
+      fila.addEventListener('scroll', () => { if (vista < ts.length - 1) sig.textContent = 'Siguiente tarjeta ›'; else rotuloSig('Juega'); }, { passive: true });
       zona.insertAdjacentHTML('beforeend', '<button type="button" class="te-lee-saltar">Ir directo a jugar</button>');
       zona.querySelector('.te-lee-saltar').onclick = () => { evento('lee', { tarjetas: ts.length, vistas: maxVista + 1, salto: true }); ir('juega'); };
     }
@@ -745,7 +750,7 @@
           <div class="te-res-acc">${fin ? '<button type="button" class="btn borde te-res-otro">Otro ejemplo</button>' : '<button type="button" class="btn borde te-res-todo">Ver todos los pasos</button>'}</div>`;
         const b = zona.querySelector('.te-res-otro, .te-res-todo');
         b.onclick = fin ? () => { sem++; si.resuelve = sem; ctx.guardar(); nuevo(); } : () => { n = c.pasos.length; pintarR(); };
-        if (fin) { sig.textContent = 'Siguiente: Ahora tú ›'; sig.onclick = () => { evento('resuelve', { semilla: sem, pasos: c.pasos.length }); ir('ahora-tu'); }; }
+        if (fin) { rotuloSig('Ahora tú'); sig.onclick = () => { evento('resuelve', { semilla: sem, pasos: c.pasos.length }); ir('ahora-tu'); }; }
         else {
           const prox = c.pasos[n];
           sig.textContent = `Paso ${n + 1}: ${PASOS[prox.tipo]} ›`;
@@ -767,7 +772,7 @@
       actuar('consigna', j.voz || T.plano(j.consigna));
       juego = montarJuego(j, { fig, zona, lectura, alt: $('#te-alt'), piezaPorDefecto: idea.pieza, alTocar: () => actuar('juego'), minimo: j.minimo, laboratorio: true,
         alMision: () => evento('mision', {}) });
-      sig.textContent = 'Siguiente: Predice ›';
+      rotuloSig('Predice');
       sig.onclick = () => {
         const p = juego.probados(), a = juego.aviso();
         if (a.faltan) { decir(a.alSeguir); (zona.querySelector('input,button') || sig).focus(); return; }
@@ -825,7 +830,7 @@
         if (o.correcta) { fb.innerHTML = E.html(p.coincide || 'Coincide con lo que pasa.'); actuar('coincide', voz('coincide')); }
         else { fb.innerHTML = `${E.html(o.siFuera)}`; actuar('no-coincide', p.noCoincide || voz('noCoincide')); }
         mostrar(fb);
-        sig.textContent = 'Siguiente: Mira por qué ›';
+        rotuloSig('Mira por qué');
         sig.onclick = () => ir('mira');
       };
       if (ya) { const b = zona.querySelector(`[data-op="${CSS.escape(ya)}"]`); if (b) b.classList.add('on'); resolver(ya); return; }
@@ -855,7 +860,7 @@
       });
       // El botón grande avanza paso por paso (lector en frío, 16 nov: con «Siguiente: La regla» desde el paso 1, el alumno
       // se saltaba la explicación). En el último paso, recién lleva a la regla.
-      function pintarSigMira(i) { sig.textContent = i < n ? `Paso ${i + 1} de ${n} ›` : 'Siguiente: La regla ›'; }
+      function pintarSigMira(i) { if (i < n) sig.textContent = `Paso ${i + 1} de ${n} ›`; else rotuloSig('La regla'); }
       pintarSigMira(lt.actual());
       // El texto del paso (y el rótulo del botón, que en el último paso ocupa dos renglones) cambian de alto después de
       // avisar: cuando crecen, el dibujo cede si hace falta y el paso vuelve a quedar a la vista sobre la barra de acción.
@@ -878,7 +883,7 @@
       zona.innerHTML = reglaHTML(r, true);
       // Después de la regla: «En el mundo», «Así se resuelve» o «Ahora tú», el primero que la idea traiga.
       const prox = MOM[MOM.indexOf('regla') + 1] || 'ahora-tu';
-      sig.textContent = `Siguiente: ${NOMBRE_MOMENTO[prox]} ›`;
+      rotuloSig(NOMBRE_MOMENTO[prox]);
       sig.onclick = () => ir(prox);
     }
 
@@ -913,7 +918,7 @@
       const ya = si.mundo && Q.opciones.some(x => x.id === si.mundo) ? si.mundo : null;
       if (ya) resolver(ya);
       const prox = MOM[MOM.indexOf('mundo') + 1] || 'ahora-tu';
-      sig.textContent = `Siguiente: ${NOMBRE_MOMENTO[prox]} ›`;
+      rotuloSig(NOMBRE_MOMENTO[prox]);
       sig.onclick = () => { if (!si.mundo) evento('mundo', { salto: true }); ir(prox); };
     }
 
@@ -1166,7 +1171,8 @@
     }
     // Ejemplos resueltos (pestaña «Ejemplos»; Gerson, 16 nov: «ejercicios resueltos que no se hagan paso a paso, sino
     // que estén resueltos, explicados con texto en colores y/o imágenes»; 3 niveles y 5 por nivel en cada idea).
-    // Arriba se elige la idea; debajo, los tres niveles, cada ejemplo con su dibujo y la solución entera a la vista.
+    // Arriba se elige la idea en una barra como la del laboratorio; debajo, los tres niveles, cada ejemplo con su dibujo y
+    // la solución plegada en «Ver cómo se resuelve» (Gerson, 24 dic: el alumno intenta primero; docs/pantallas.md, 1).
     function vistaEjemplos() {
       const NIVEL = { 1: ['Nivel 1', 'Base: un solo paso'], 2: ['Nivel 2', 'Intermedio: dos pasos o unidades compuestas'], 3: ['Nivel 3', 'Tipo examen'] };
       let actual = (conEjemplos.find(i => i.id === st.ejIdea) || conEjemplos[0]);
@@ -1178,6 +1184,7 @@
           <p class="te-ej-enun">${E.html(e.enunciado)}</p>${Array.isArray(e.alternativas) ? `<ol class="te-ej-alt" aria-label="Alternativas">${e.alternativas.map((a, i) => `<li><b>${'ABCDE'[i]})</b> ${E.html(a)}</li>`).join('')}</ol>` : ''}${datosHTML(E, e.datos)}
           ${fig ? `<div class="te-ej-fig"><div class="te-figcaja"><figure class="kit-figura te-fig">${fig}</figure>
             <div class="te-figbarra"><button type="button" class="te-zoom" aria-label="Ampliar el dibujo del ejemplo ${k + 1}">${ICONO_LUPA}</button></div></div></div>` : ''}
+          <details class="te-ej-ver"><summary>Ver cómo se resuelve<span class="lector">: ${esc(e.titulo)}</span></summary></details>
           <div class="te-ej-sol"><p class="te-ej-et">Resuelto</p>${e.solucion.map(x => `<p>${E.html(x.texto)}</p>${x.ecuacion ? `<p class="te-ec">${E.html(x.ecuacion)}</p>` : ''}`).join('')}</div>
           <p class="te-ej-resp"><b>Respuesta:</b> ${E.html(e.respuesta)}</p>${e.fuente ? `<p class="te-ej-fuente">Fuente del dato: ${esc(e.fuente)}</p>` : ''}
         </article>`;
@@ -1195,16 +1202,43 @@
       const bloqueo = () => `<div class="card te-ej-bloq" role="status">
           <p class="te-ej-bloq-t"><b>Primero haz la predicción de esta idea.</b> Después ves sus ejemplos resueltos.</p>
           <a class="btn morado" href="#/unidad/${esc(u.id)}/teoria/${esc(actual.id)}">Ir a «${esc(actual.titulo)}» ›</a></div>`;
+      const nIdea = i => ideas.indexOf(i) + 1;
+      // La barra de la mesa del laboratorio, con las ideas: la actual, las flechas y «Cambiar», que abre la lista.
+      const barraIdeas = () => (conEjemplos.length < 2 ? '' : `<div class="lab-cab te-ej-barra"><div class="lab-mesa">
+            <p class="lab-de">Idea ${nIdea(actual)} de ${ideas.length}</p>
+            <button type="button" class="lab-paso" data-paso-ej="-1" aria-label="Idea anterior">‹</button>
+            <button type="button" class="lab-elige" aria-expanded="false" aria-controls="te-ej-lista" aria-label="Cambiar de idea. Ahora: ${esc(actual.titulo)}">
+              <span class="lab-elige-t">${esc(actual.titulo)}</span><span class="lab-elige-v" aria-hidden="true">Cambiar</span></button>
+            <button type="button" class="lab-paso" data-paso-ej="1" aria-label="Idea siguiente">›</button></div>
+          <div class="lab-lista" id="te-ej-lista" hidden>${conEjemplos.map(i => `<button type="button" class="lab-item" data-ej="${esc(i.id)}" aria-current="${i === actual}"><span>${nIdea(i)}. ${esc(i.titulo)}</span>${abierta(i) ? '' : '<small>se abre después de su predicción</small>'}</button>`).join('')}</div></div>`);
+      const elegir = (i, foco) => {
+        actual = i; st.ejIdea = i.id; ctx.guardar(); pintarE();
+        const b = $app.querySelector(`.te-ej-barra ${foco}`); if (b) b.focus({ preventScroll: true });
+        ctx.registrar({ tipo: 'teoria', unidad: u.id, idea: i.id, momento: 'ejemplos', ...(abierta(i) ? {} : { bloqueada: true }) });
+      };
       const pintarE = () => {
         $app.innerHTML = cab + `<section class="te-ejs">
           <h2 class="lector">Ejemplos resueltos</h2>
-          <p class="sub te-ej-intro">Problemas ya resueltos, del más simple al tipo examen. Léelos con calma: el color de cada dato es el mismo en el texto, en el dibujo y en las cuentas.</p>
-          ${conEjemplos.length > 1 ? `<nav class="te-ej-ideas" aria-label="Ejemplos de qué idea">${conEjemplos.map(i => `<button type="button" class="te-ficha-op" data-ej="${esc(i.id)}" aria-pressed="${i === actual}">${ideas.indexOf(i) + 1}. ${esc(i.titulo)}${abierta(i) ? '' : '<span class="te-ej-candado" aria-hidden="true"> · tras predecir</span><span class="lector"> (se abre después de su predicción)</span>'}</button>`).join('')}</nav>` : ''}
+          <p class="sub te-ej-intro">Van del más simple al tipo examen. Intenta cada uno en tu cuaderno y después mira cómo se resuelve. El color de cada dato es el mismo en el texto, en el dibujo y en las cuentas.</p>
+          ${barraIdeas()}
           <div class="te-ej-cuerpo">${abierta(actual) ? cuerpo() : bloqueo()}</div></section>`;
-        $app.querySelectorAll('[data-ej]').forEach(b => b.onclick = () => {
-          actual = conEjemplos.find(i => i.id === b.dataset.ej); st.ejIdea = actual.id; ctx.guardar(); pintarE();
-          ctx.registrar({ tipo: 'teoria', unidad: u.id, idea: actual.id, momento: 'ejemplos', ...(abierta(actual) ? {} : { bloqueada: true }) });
-        });
+        const sec = $app.querySelector('.te-ejs'), barra = sec.querySelector('.lab-cab');
+        sec.querySelectorAll('.te-ej-ver').forEach(d => d.addEventListener('toggle', () => { if (d.open) { marcarTerminos(sec); partirLargas(d.parentElement); } }));
+        if (barra) {
+          const elige = barra.querySelector('.lab-elige'), lista = barra.querySelector('.lab-lista');
+          const abrir = si => { lista.hidden = !si; elige.setAttribute('aria-expanded', String(si)); };
+          barra.addEventListener('click', e => {
+            const b = e.target.closest('[data-ej]'), paso = e.target.closest('[data-paso-ej]');
+            if (b) return elegir(conEjemplos.find(i => i.id === b.dataset.ej), '.lab-elige');
+            if (paso) { const n = conEjemplos.length, d = +paso.dataset.pasoEj; return elegir(conEjemplos[(conEjemplos.indexOf(actual) + d + n) % n], `[data-paso-ej="${d}"]`); }
+            if (e.target.closest('.lab-elige')) { const si = lista.hidden; abrir(si); if (si) lista.querySelector('[aria-current=true]').focus({ preventScroll: true }); }
+          });
+          barra.addEventListener('keydown', e => { if (e.key === 'Escape' && !lista.hidden) { e.stopPropagation(); abrir(false); elige.focus({ preventScroll: true }); } });
+          barra.addEventListener('focusout', e => { if (!lista.hidden && e.relatedTarget && !barra.contains(e.relatedTarget)) abrir(false); });
+          // Tocar fuera cierra la lista. Se suelta solo cuando esta pantalla ya no está.
+          const fuera = e => { if (!barra.isConnected) document.removeEventListener('pointerdown', fuera); else if (!barra.contains(e.target)) abrir(false); };
+          document.addEventListener('pointerdown', fuera);
+        }
         conectarLupas($app); vigilar($app.querySelector('.te-ejs'));
       };
       pintarE();

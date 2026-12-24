@@ -130,7 +130,8 @@ async function abrir(ctx, ruta, teoria) {
       await p.waitForSelector('.te-ej', { timeout: 20000 }).catch(() => errores.push('ejemplos: no aparecieron las tarjetas'));
       p.on('pageerror', e => errores.push(`ejemplos: ${e.message}`));
       for (const idea of def.filter(i => i.ejemplos)) {
-        await p.click(`[data-ej="${idea.id}"]`).catch(() => {});
+        // La lista de ideas y las soluciones vienen plegadas (24 dic): se elige por código y se abren todas.
+          await p.evaluate(id => { const b = document.querySelector(`[data-ej="${id}"]`); if (b) b.click(); document.querySelectorAll('.te-ej-ver').forEach(d => { d.open = true; }); }, idea.id).catch(() => {});
         await p.waitForTimeout(400);
         if (await p.$('.te-ej-bloq')) errores.push(`ejemplos ${idea.id}: salió el aviso «Primero haz la predicción», no las tarjetas`);
         const tarjetas = await p.$$('.te-ej');

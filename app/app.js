@@ -632,14 +632,14 @@ function vEjercicios(c, u) {
       ${porIdea(p)}
     </article>`;
   // Escenas que esperan rehacerse ("rehacer": true en su plantilla.json; Gerson, mesa del 18 nov): van al final, después
-  // de las prácticas y la lectura, bajo «Más mesas del tema». Siguen abiertas; solo dejan de ir primero.
-  // "rehacer" puede ser una lista de unidades (18 nov): la escena va a «Más mesas del tema» solo en esas.
+  // de las prácticas y la lectura, bajo «Más ejercicios del tema». Siguen abiertas; solo dejan de ir primero.
+  // "rehacer" puede ser una lista de unidades (18 nov): la escena va a «Más ejercicios del tema» solo en esas.
   const porRehacer = p => p.rehacer === true || (Array.isArray(p.rehacer) && p.rehacer.includes(u.id));
   const hoy = pl.filter(p => !porRehacer(p)), mas = pl.filter(porRehacer);
   $app.innerHTML = `${cabUnidad(c, u, 'Ejercicios')}
     ${u.camino ? puertaCamino(u.id, 'Practica qué ver primero, antes de hacer cuentas') : ''}
     ${pl.length ? `${hoy.length ? `<div class="lista ejercicios aparece">${hoy.map(fila).join('')}</div>` : ''}
-      ${mas.length ? `<h2 class="ej-mas">Más mesas del tema</h2><div class="lista ejercicios aparece">${mas.map(fila).join('')}</div>` : ''}`
+      ${mas.length ? `<h2 class="ej-mas">Más ejercicios del tema</h2><div class="lista ejercicios aparece">${mas.map(fila).join('')}</div>` : ''}`
       : `<div class="vacio">${Ilus.gatoDormido('width="140"')}<p>Este tema todavía no tiene ejercicios. Estamos haciéndolos; mientras, puedes dejarle una pregunta a tu profesor.</p>
         <a class="btn morado" href="#/unidad/${esc(u.id)}/pregunta">Dejar una pregunta ›</a></div>`}`;
 }
@@ -1321,6 +1321,9 @@ function papelFigura(f) {
   else c = `<div class="fig-recuadros">${(f.recuadros || []).map(r => `<div>${r.titulo ? `<b>${esc(r.titulo)}</b>` : ''}<p>${esc(r.t)}</p></div>`).join('')}</div>`;
   return `<figure class="lec-fig"><figcaption>${esc(f.titulo)}</figcaption>${c}${f.nota ? `<p class="fig-nota">${esc(f.nota)}</p>` : ''}</figure>`;
 }
+// Las alternativas van plegadas (Gerson, 24 dic; docs/pantallas.md, 3). La lista va después del <details>, no adentro: así
+// app/estilos.css la esconde solo en pantalla y la hoja impresa la muestra siempre, esté abierta o no.
+const VER_ALTS = '<details class="papel-ver"><summary>Ver alternativas</summary></details>';
 function papelLectura(q) {
   const t = q.texto, figs = t.figuras || [];
   const fig = k => figs.filter(f => f.despues === k).map(papelFigura).join('');
@@ -1328,7 +1331,7 @@ function papelLectura(q) {
     : fig(0) + (t.parrafos || []).map((par, k) => `${(a => a ? `<h4 class="papel-autor">${esc(a.titulo)}${a.firma ? ` · ${esc(a.firma)}` : ''}</h4>` : '')((t.autores || []).find(a => a.desde === k))}<p>${par.map(o => `<sup class="n">${o.n}</sup>${esc(o.t)}`).join(' ')}</p>${fig(k + 1)}`).join('');
   return `<div class="papel-texto"${t.idioma ? ` lang="${esc(t.idioma)}"` : ''}>${t.lineas ? '' : `<h3>${esc(t.titulo)}</h3>`}${cuerpo}</div>
     <ol class="papel-preg">${q.preguntas.map(p => `<li>${p.previo ? `<p class="papel-previo">${esc(p.previo)}</p>` : ''}<p>${esc(p.enunciado)}</p>${cajaDatos(p.datos, esc)}
-      <ol class="papel-alts">${p.alternativas.map(a => `<li><b>${esc(a.letra)})</b> ${esc(a.t)}</li>`).join('')}</ol></li>`).join('')}</ol>`;
+      ${VER_ALTS}<ol class="papel-alts">${p.alternativas.map(a => `<li><b>${esc(a.letra)})</b> ${esc(a.t)}</li>`).join('')}</ol></li>`).join('')}</ol>`;
 }
 
 // Problemas para lápiz y papel (regla 6): sin escena, con la respuesta escondida hasta que el alumno la pida.
@@ -1356,7 +1359,7 @@ async function vPapel(id) {
       <div class="etq-p">Problema ${k + 1}${q.nivel ? ` · ${esc(q.nivel)}` : ''}</div>
       ${(() => { const x = partirPapel(q.enunciado);
         return `<p class="papel-enun">${conSub(esc(x.alts.length || x.datos.length ? x.texto : q.enunciado))}</p>${cajaDatos(x.datos, esc)}
-          ${x.alts.length ? `<ul class="papel-alts" aria-label="Alternativas">${x.alts.map(a => `<li><b>${a.letra}</b><span>${conSub(esc(a.texto))}</span></li>`).join('')}</ul>` : ''}`; })()}${q.texto ? papelLectura(q) : ''}
+          ${x.alts.length ? `${VER_ALTS}<ul class="papel-alts" aria-label="Alternativas">${x.alts.map(a => `<li><b>${a.letra}</b><span>${conSub(esc(a.texto))}</span></li>`).join('')}</ul>` : ''}`; })()}${q.texto ? papelLectura(q) : ''}
       <details><summary>Ver respuesta</summary><p><b>${esc(q.respuesta)}</b></p><ol class="sol${q.texto ? ' sol-lectura' : ''}">${q.pasos.map(x => `<li>${conSub(esc(x))}</li>`).join('')}</ol></details>
     </article>`).join('')}</div>
     <p style="margin-top:18px"><button class="btn borde" onclick="print()">Imprimir</button></p>`;
