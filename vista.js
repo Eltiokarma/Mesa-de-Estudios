@@ -30,7 +30,7 @@
   }
   const fecha = d => { const x = new Date(Date.now() - d * 864e5); return x.toLocaleDateString('en-CA'); };
   if (!localStorage.getItem('lab-v1')) localStorage.setItem('lab-v1', JSON.stringify(Object.assign({ nombre: 'Prueba', uni: 'unmsm', grado: '5', alumno: 'prueba', vistas: {}, dias: [fecha(1), fecha(0)],
-    marcadas: { 'fisica.magnitudes-y-vectores': fecha(4), 'fisica.vectores': fecha(3) }, ultima: { hash: '#/unidad/fisica.movimiento-rectilineo/teoria', fecha: fecha(0) }, prefs: { sala: true, movimiento: 'si' }, practica: {}, pruebas: {} }, window.VISTA_EST)));
+    marcadas: { 'fisica.magnitudes-y-vectores': fecha(4), 'fisica.vectores': fecha(3) }, ultima: { hash: '#/unidad/fisica.movimiento-rectilineo/teoria', fecha: fecha(0) }, prefs: { sala: true }, practica: {}, pruebas: {} }, window.VISTA_EST)));
 
   // Scripts y estilos: el texto del paquete entra como código en línea, en el orden en que se pidieron.
   let cola = Promise.resolve();
