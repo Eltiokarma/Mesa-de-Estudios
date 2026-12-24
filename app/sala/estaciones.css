@@ -1,0 +1,162 @@
+/* Ejercicios, Ejemplos, Glosario y Avance sobre la mesa (app/sala/estaciones.js, docs/sala.md «Hoja y teclas»).
+   Papel = lo que se lee para resolver, siempre de frente. Tecla = lo que se responde: sobresale, y al apretarla baja.
+   Todo cuelga de html[data-interfaz="sala"]; sin la sala no cambia nada. */
+html[data-interfaz="sala"]{--tecla:#332d28;--tecla-luz:rgba(255,240,220,.16);--tecla-canto:#0f0c0a}
+html[data-interfaz="sala"] .ya-s{display:none}
+html[data-interfaz="sala"] .sala-cab.larga h1{white-space:normal;font-size:18px;line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+html[data-interfaz="sala"] #app>.sub{margin:0 0 12px}
+
+/* ---------- Papel ---------- */
+/* Dentro valen los colores de variable del tema claro (docs/diseno.md): el papel es claro aunque la sala sea oscura. */
+html[data-interfaz="sala"] #app :is(.hoja-s,.te-ej,.lec-texto,.glo-carta,.ex-rev,.lista.papel>.card){
+  --card:#fdf8ef;--ink:#2a211b;--muted:#63584e;--line:#d9ccb8;--bg:#f3eadb;--borde:#cdbfa9;--brand:#2a211b;--brand-ink:#fdf8ef;--brand-soft:#eadfcd;
+  --c-o:#a95300;--c-i:#07746e;--c-h:#c02a5c;--c-d:#3d6b0c;--c-f:#6b3dbd;--ok:#1c6b45;--warn:#a92a2f;color-scheme:light;
+  background:#fdf8ef;color:#2a211b;border:0;border-radius:6px 6px 14px 14px;box-shadow:0 1px 0 #fff inset,0 3px 0 #d9ccb8,0 16px 30px rgba(0,0,0,.4)}
+
+/* ---------- El ejercicio ---------- */
+html[data-interfaz="sala"] #app .practica[data-sala]{background:none;border:0;padding:0;margin:0!important;overflow:visible;display:grid;gap:20px}
+html[data-interfaz="sala"] #app .practica[data-sala]::before,html[data-interfaz="sala"] #app .practica::before{display:none}
+.hoja-s{position:relative;padding:16px 18px 18px;min-width:0}
+/* La pila: las hojas que siguen asoman por arriba. */
+.hoja-s::before,.hoja-s::after{content:"";position:absolute;z-index:-1;left:10px;right:10px;top:-5px;height:24px;border-radius:6px 6px 0 0;background:#d8cbb7}
+.hoja-s::after{left:20px;right:20px;top:-10px;background:#b3a693;z-index:-2}
+.practica[data-sala]{isolation:isolate}
+html[data-interfaz="sala"] .hoja-s .etq-p{font-size:14px;text-transform:none;letter-spacing:0;font-weight:600}
+html[data-interfaz="sala"] .hoja-s .enun{margin:6px 0 10px;font-size:17px;line-height:1.5;max-width:62ch}
+html[data-interfaz="sala"] .hoja-s .preg{margin:12px 0 0;font-size:18px;line-height:1.35}
+html[data-interfaz="sala"] .hoja-s .te-datos{background:#f6eee0;border:0;border-radius:8px}
+html[data-interfaz="sala"] .hoja-s .kit-pie{min-height:0}
+.mano-s{min-width:0;display:grid;gap:16px;align-content:start}
+.mano-s>*{margin:0!important}
+.mano-s>:is(#retro,#sol,#extra):empty{display:none}
+
+/* ---------- Teclas ---------- */
+html[data-interfaz="sala"] #app .alt{position:relative;min-height:56px;padding:10px 14px;border:0;border-radius:14px;background:var(--tecla);color:var(--s-tinta);font-size:17px;line-height:1.35;
+  box-shadow:0 1px 0 var(--tecla-luz) inset,0 0 0 1px rgba(255,240,220,.1),0 4px 0 var(--tecla-canto),0 10px 18px rgba(0,0,0,.35);transition:transform var(--s-micro) linear,box-shadow var(--s-micro) linear,background-color var(--s-micro) linear}
+html[data-interfaz="sala"] #app .alt .letra{width:30px;height:30px;border:0;background:rgba(255,240,220,.1);color:var(--s-tinta);font-weight:700}
+html[data-interfaz="sala"] #app .alts{gap:12px}
+html[data-interfaz="sala"] #app .alt:focus-visible{outline:2px solid var(--s-tinta);outline-offset:3px}
+html[data-interfaz="sala"] #app .alt.nose{min-height:48px;padding:8px 14px;font-size:16px;background:none;color:var(--s-tinta-2);box-shadow:inset 0 0 0 1px var(--s-filo-2)}
+@media (hover:hover){html[data-interfaz="sala"] #app .alt:not(:disabled):hover{background:#3d3630}html[data-interfaz="sala"] #app .alt.nose:not(:disabled):hover{background:rgba(255,240,220,.06)}}
+html[data-interfaz="sala"] #app .alt:not(:disabled):not(.nose):active,html[data-interfaz="sala"] #app .alt:not(.nose):is(.on,.elegida,.mal){transform:translateY(3px);box-shadow:0 1px 0 var(--tecla-luz) inset,0 0 0 1px rgba(255,240,220,.1),0 1px 0 var(--tecla-canto)}
+html[data-interfaz="sala"] #app .alt:not(.nose):is(.on,.elegida){box-shadow:0 0 0 2px var(--luz),0 1px 0 var(--tecla-canto)}
+html[data-interfaz="sala"] #app .alt:is(.on,.elegida) .letra{background:var(--luz);color:var(--luz-tinta)}
+/* Respondido: la correcta se queda arriba, la elegida mal queda hundida y las demás bajan al ras. */
+html[data-interfaz="sala"] #app .alt:disabled:not(.ok):not(.mal){background:none;color:var(--s-tinta-2);box-shadow:inset 0 0 0 1px var(--s-filo)}
+html[data-interfaz="sala"] #app .alt.ok{background:#1f3a2b;box-shadow:0 0 0 2px var(--s-bien),0 4px 0 #0c1a12,0 10px 18px rgba(0,0,0,.35)}
+html[data-interfaz="sala"] #app .alt.ok .letra{background:var(--s-bien);color:#0c2416}
+html[data-interfaz="sala"] #app .alt.mal{background:#3b211e;box-shadow:0 0 0 2px var(--s-mal),0 2px 6px rgba(0,0,0,.5) inset}
+html[data-interfaz="sala"] #app .alt.mal .letra{background:var(--s-mal);color:#380e09}
+html[data-interfaz="sala"] #app .alt[data-letra]:is(.ok,.mal)::after{content:"Correcta";position:absolute;right:12px;top:-10px;padding:2px 10px;border-radius:999px;background:var(--s-bien);color:#0c2416;font-size:12px;font-weight:700;line-height:16px}
+html[data-interfaz="sala"] #app .alt[data-letra].mal::after{content:"Tu respuesta";background:var(--s-mal);color:#380e09}
+@media (max-width:899px){html[data-interfaz="sala"] #app .alts.cortas{grid-template-columns:1fr 1fr}
+  html[data-interfaz="sala"] #app .alts.cortas .alt.nose:nth-child(even){grid-column:auto}}
+
+/* ---------- La explicación, con la mascota sentada en el borde ---------- */
+.mano-s .retro-fila{display:block;position:relative}
+.mano-s .retro-fila>#retro{min-height:0}
+.mano-s .retro-fila .mascota{position:absolute;right:10px;top:-44px;width:56px;height:56px;z-index:1}
+.mano-s .retro-fila:not(:has(.retro)){height:0;overflow:hidden;visibility:hidden;margin-top:-16px!important}
+.mano-s .retro-fila:has(.retro){padding-top:28px}
+html[data-interfaz="sala"] #app .mano-s .retro{margin:0;padding:14px 16px;border-radius:14px;min-height:0;background:var(--s-panel);box-shadow:inset 0 0 0 1px var(--s-filo),inset 4px 0 0 var(--s-tinta-3);font-size:16px}
+html[data-interfaz="sala"] #app .mano-s .retro.bien{box-shadow:inset 0 0 0 1px var(--s-filo),inset 4px 0 0 var(--s-bien)}
+html[data-interfaz="sala"] #app .mano-s .retro.malo{box-shadow:inset 0 0 0 1px var(--s-filo),inset 4px 0 0 var(--s-mal)}
+.mano-s .retro>b{font-size:18px}
+/* La solución vuelve a ser algo que se lee: va en papel. */
+html[data-interfaz="sala"] #app .mano-s :is(#sol,#extra):not(:empty){--card:#fdf8ef;--ink:#2a211b;--muted:#63584e;--line:#d9ccb8;--c-o:#a95300;--c-i:#07746e;--c-h:#c02a5c;--c-d:#3d6b0c;--c-f:#6b3dbd;color:#2a211b}
+.mano-s .sol-t{margin:0;padding:16px 18px 6px;background:#fdf8ef;border-radius:6px 6px 0 0;font-size:16px}
+.mano-s .sol{margin:0;padding:0 18px 18px 40px;background:#fdf8ef;border-radius:0 0 14px 14px;box-shadow:0 3px 0 #d9ccb8,0 16px 30px rgba(0,0,0,.4);line-height:1.5}
+.mano-s :is(#sol,#extra)>:is(.fig-gen,.conv,figure){background:#fdf8ef;border-radius:14px;margin:12px 0 0;padding:12px}
+/* La acción que sigue queda a la mano, encima de la barra de estaciones. */
+.mano-s .kit-acciones,.mano-s #otro{position:sticky;bottom:calc(100px + env(safe-area-inset-bottom));z-index:2}
+.mano-s #sol #otro{margin-top:20px}
+html[data-interfaz="sala"] #app .mano-s .btn.morado{min-height:52px;border-radius:14px;font-size:17px;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 4px 0 color-mix(in srgb,var(--luz) 45%,#000),0 12px 20px rgba(0,0,0,.45);transition:transform var(--s-micro) linear,box-shadow var(--s-micro) linear}
+html[data-interfaz="sala"] #app .mano-s .btn.morado:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--luz) 45%,#000)}
+.mano-s .kit-acciones .alt.nose{background:var(--s-noche)!important}
+@media (min-width:900px){
+  html[data-interfaz="sala"] body[data-sala="dentro"] #app>*{max-width:1080px;margin-inline:auto}
+  html[data-interfaz="sala"] #app .practica[data-sala]{grid-template-columns:minmax(0,1.3fr) minmax(320px,1fr);gap:36px;align-items:start}
+  html[data-interfaz="sala"] .hoja-s{padding:24px 28px 28px}
+  html[data-interfaz="sala"] .hoja-s .enun{font-size:18px}html[data-interfaz="sala"] .hoja-s .preg{font-size:20px}
+  html[data-interfaz="sala"] #app .mano-s .alts{grid-template-columns:1fr}
+  html[data-interfaz="sala"] #app .mano-s .alts.cortas{grid-template-columns:1fr 1fr}
+  html[data-interfaz="sala"] #app .mano-s .alts.cortas .alt.nose:nth-child(even){grid-column:auto}
+  .mano-s{position:sticky;top:96px}
+}
+
+/* ---------- Los mazos de ejercicios ---------- */
+html[data-interfaz="sala"] #app .lista.ejercicios{gap:14px}
+html[data-interfaz="sala"] #app .ej{padding:16px;border-radius:20px;background:var(--s-panel);border:1px solid var(--s-filo);gap:4px 16px;grid-template-columns:52px minmax(0,1fr) auto;box-shadow:0 14px 28px rgba(0,0,0,.35)}
+html[data-interfaz="sala"] #app .ej.primero{border-color:color-mix(in srgb,var(--luz) 60%,transparent)}
+/* El mazo: hojas apiladas; el ícono dice qué hay adentro. */
+html[data-interfaz="sala"] #app .ej-ic{width:46px;height:58px;border:0;border-radius:4px 4px 7px 7px;background:#fdf8ef;color:#2a211b;box-shadow:0 2px 0 #d8cbb7,2px 4px 0 -1px #b3a693,3px 6px 0 -1px #8f8373,0 12px 16px rgba(0,0,0,.45);transform:rotate(-4deg)}
+html[data-interfaz="sala"] #app .ej .t{font-family:var(--s-letra);font-weight:700;font-size:18px}
+html[data-interfaz="sala"] #app .ej .etq-f{font-size:14px;text-transform:none;letter-spacing:0;font-weight:400;color:var(--s-tinta-2)}
+html[data-interfaz="sala"] #app .ej .d{font-size:14px}
+.ej-va{font-size:14px;font-weight:700;color:var(--luz);font-variant-numeric:tabular-nums}
+html[data-interfaz="sala"] #app .ej-ideas{grid-column:1/-1;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:8px -16px -4px;padding:0 16px 4px;scrollbar-width:none;align-items:center}
+.ej-ideas::-webkit-scrollbar{display:none}
+html[data-interfaz="sala"] #app .ej-ideas .etq-f{width:auto;flex:none}
+html[data-interfaz="sala"] #app :is(.ej-ideas a,.ej-papel){flex:none;border:1px solid var(--s-filo-2);background:var(--s-panel-2);font-size:14px;font-weight:600}
+html[data-interfaz="sala"] #app .ej-papel{grid-column:1/-1}
+html[data-interfaz="sala"] #app .cm-puerta{background:var(--s-panel);border:1px solid var(--s-filo)}
+@media (min-width:900px){
+  html[data-interfaz="sala"] #app .lista.ejercicios{grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  html[data-interfaz="sala"] #app .ej-ideas{flex-wrap:wrap;overflow:visible}
+}
+
+/* ---------- Ejemplos ---------- */
+html[data-interfaz="sala"] #app .te-ej{padding:18px}
+html[data-interfaz="sala"] #app .te-ej-niv{margin-top:24px}
+html[data-interfaz="sala"] #app .te-ej-niv>h3 span{background:var(--luz);color:var(--luz-tinta)}
+html[data-interfaz="sala"] #app .te-ej-enun{font-weight:400;font-size:17px}
+html[data-interfaz="sala"] #app .te-ej-cab h4{font-size:18px}
+html[data-interfaz="sala"] #app .te-ej-ver>summary{justify-content:center;border-radius:12px;padding:0 16px;background:#2a211b;color:#fdf8ef;font-weight:700}
+html[data-interfaz="sala"] #app .te-ej-ver[open]>summary{background:none;color:#2a211b;box-shadow:inset 0 0 0 1.5px #8c7f70}
+@media (min-width:900px){html[data-interfaz="sala"] #app .te-ej{padding:24px 28px}html[data-interfaz="sala"] #app .te-ej-ver>summary{justify-self:start}}
+
+/* ---------- Glosario: fichas en mazos ---------- */
+html[data-interfaz="sala"] #app .glo-top{background:none;border:0;padding:0}
+html[data-interfaz="sala"] #app .glo-top h2{font-size:18px}
+html[data-interfaz="sala"] #app .te-glo-q{border:1px solid var(--s-filo-2);background:var(--s-hueco);border-radius:14px}
+html[data-interfaz="sala"] #app .glo-resumen{background:none;padding:0}
+html[data-interfaz="sala"] #app .glo-mazo-t{color:var(--s-tinta)}
+html[data-interfaz="sala"] #app .glo-n{color:var(--s-noche)}
+html[data-interfaz="sala"] #app .glo-fila{gap:16px;padding:6px 4px 28px;scrollbar-width:none}
+html[data-interfaz="sala"] #app .glo-carta{padding:18px 18px 16px;border-top:6px solid var(--gc);border-radius:8px 8px 14px 14px}
+html[data-interfaz="sala"] #app .glo-carta .glo-tipo{text-transform:none;letter-spacing:0;font-weight:600;font-size:14px}
+html[data-interfaz="sala"] #app .glo-carta .glo-sabe[aria-pressed="false"]{color:#fdf8ef}
+/* En el celular se ve una ficha a la vez: las de al lado giran como en el arco de la sala. */
+@supports (animation-timeline:view(inline)){@media (max-width:640px){
+  html[data-interfaz="sala"]:not([data-quieto]) #app .glo-fila{perspective:900px;padding-inline:calc(50% - 41%)}
+  html[data-interfaz="sala"]:not([data-quieto]) #app .glo-carta{flex-basis:82%;scroll-snap-align:center;animation:glo-arco linear both;animation-timeline:view(inline)}
+}}
+@keyframes glo-arco{0%{transform:rotateY(-32deg) scale(.86)}44%,56%{transform:none}100%{transform:rotateY(32deg) scale(.86)}}
+
+/* ---------- Avance: la repisa ---------- */
+html[data-interfaz="sala"] #app .avance-t{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+html[data-interfaz="sala"] #app .avance-t>div:last-child{order:-1}
+html[data-interfaz="sala"] #app .avance-t h2{margin:20px 0 12px;font-size:18px}
+html[data-interfaz="sala"] #app .avance-t>div:last-child>h2{margin-top:0}
+html[data-interfaz="sala"] #app .avance-t>div:last-child .lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 0}
+html[data-interfaz="sala"] #app .avance-t .item[href^="#/curso/"]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-content:start;align-items:end;padding:0 12px 8px;background:none;border:0;border-radius:0;transform:none}
+.pieza-s{grid-column:1/-1;width:min(100%,132px);height:auto;aspect-ratio:1;object-fit:contain;justify-self:center;margin-bottom:-10px;position:relative;z-index:1}
+/* La tabla de la repisa: el objeto se apoya en ella. */
+html[data-interfaz="sala"] #app .avance-t .item .tx{grid-column:1/-1;margin:0 -12px;padding:18px 12px 0;border-top:0;background:linear-gradient(180deg,#8a5a3a 0,#6b4329 9px,#3c2517 10px,transparent 11px)}
+html[data-interfaz="sala"] #app .avance-t .item .t{font-weight:700;font-size:16px;line-height:1.2}
+html[data-interfaz="sala"] #app .avance-t .item .barra{margin-top:6px!important;margin-right:44px;height:6px;background:var(--s-hueco)}
+html[data-interfaz="sala"] #app .avance-t .item .barra i{background:var(--luz)}
+html[data-interfaz="sala"] #app .avance-t .item .der{grid-column:2;margin-top:-16px;font-size:14px;font-variant-numeric:tabular-nums}
+.apagada .pieza-s{filter:saturate(.35) brightness(.5)}
+html[data-interfaz="sala"] #app .avance-t .aviso{background:none;padding:12px 0 0;color:var(--s-tinta-2);font-weight:400}
+@media (min-width:900px){
+  html[data-interfaz="sala"] #app .avance-t>div:last-child .lista{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html[data-interfaz="sala"] #app .avance-t>div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}
+}
+
+/* ---------- Movimiento: la hoja nueva sale de la pila ---------- */
+html[data-interfaz="sala"]:not([data-quieto]) .practica.nueva .hoja-s{animation:hoja-sale var(--s-medio) var(--s-llegar)}
+html[data-interfaz="sala"]:not([data-quieto]) .practica.nueva .mano-s{animation:hoja-mano var(--s-corto) linear}
+@keyframes hoja-sale{from{transform:translateY(-14px) scale(.965);opacity:.35}}
+@keyframes hoja-mano{from{opacity:0}}
+html[data-quieto] #app :is(.alt,.btn){transition:none}

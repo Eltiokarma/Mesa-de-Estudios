@@ -207,15 +207,16 @@ function vista(x, ruta, partes, clasica) {
   e.nivel('dentro'); const deCurso = c || x.cursoDeRuta(); if (deCurso) e.curso(deCurso.id); else e.curso('');
   const uu = u || x.unidadDeRuta();
   e.pasar(dir, () => { e.piso.innerHTML = ''; });
-  if (uu) { cabecera({ volver: `#/unidad/${E(uu.id)}`, aVolver: `Volver a ${uu.nombre}`, ruta: deCurso ? deCurso.nombre : '', titulo: uu.nombre }); consola(estaciones(uu), estacionDe(u ? sub : 'ejercicios'), 'Estaciones del tema'); }
+  if (uu) { cabecera({ volver: `#/unidad/${E(uu.id)}${u ? '' : '/ejercicios'}`, aVolver: u ? `Volver a ${uu.nombre}` : `Volver a los ejercicios de ${uu.nombre}`, ruta: deCurso ? deCurso.nombre : '', titulo: uu.nombre }); consola(estaciones(uu), estacionDe(u ? sub : 'ejercicios'), 'Estaciones del tema'); }
   else { cabecera({ volver: deCurso ? `#/curso/${E(deCurso.id)}` : '#/inicio', aVolver: deCurso ? `Volver a ${deCurso.nombre}` : 'Volver a la sala', ruta: deCurso ? deCurso.nombre : '', titulo: { progreso: 'Tu avance', perfil: 'Perfil', cierre: 'Terminar por hoy', repaso: 'Repaso de hoy', otro: 'Otro alumno' }[ruta] || (deCurso ? 'Práctica' : 'Mesa de Estudios') });
     consola(PRINCIPAL, ruta, 'Secciones'); }
   if (u && ruta === 'unidad' && x.estado(c, id).abierta) {
     const P = Object.values(root.SalaPiezas || {}).find(p => { try { return p.sirve({ c, u, sub }); } catch { return false; } });
     if (P) { x.$app.innerHTML = ''; const m = document.createElement('div'); m.className = 'mesa'; e.piso.innerHTML = ''; e.piso.appendChild(m); document.body.dataset.sala = 'pieza'; pieza = P.montar(m, { c, u, sub, est: x.est, ctx: x }) || null; return true; }
   }
+  if (root.SalaEstaciones) SalaEstaciones.mirar(x);
   clasica(); return false;
 }
-function apagar() { limpiar(); const r = document.getElementById('sala'); if (r) r.remove(); e = null; antes = null; delete document.body.dataset.sala; delete document.documentElement.dataset.salaCurso; }
+function apagar() { limpiar(); if (root.SalaEstaciones) SalaEstaciones.apagar(); const r = document.getElementById('sala'); if (r) r.remove(); e = null; antes = null; delete document.body.dataset.sala; delete document.documentElement.dataset.salaCurso; }
 root.SalaApp = { vista, apagar };
 })(window);
