@@ -80,6 +80,7 @@ arco. Lo que da por sabido: Trazos de figuras y perímetros (perímetro, radio, 
   generador); casos verificados aparte en Python. Las seis plantillas viejas pasan a «Más mesas del tema» (`rehacer`).
 - La práctica nueva es solo de texto (sin figura): los 18 tipos se entienden con las coordenadas y las medidas del
   enunciado. Las figuras quedan en la teoría y en las seis mesas de «Más mesas del tema».
+- 24 dic (Karma, Mesa de revisión): los seis tipos de giro y reflejo traen figura (`escena` con la pieza `rm-movimientos`: A, centro o espejo, nunca A′); `rm-movimientos-ideas` pasa a 0.2.0.
 - Banco de la prueba del curso: dos pares a la reserva (`tf-01`, vueltas de un engranaje por fuera; `tf-02`, perímetro
   desde la razón de áreas), con su verificador sin motor en `catalogo/pruebas/verificar.js` y seis códigos `TF-…` en el
   diccionario de errores.

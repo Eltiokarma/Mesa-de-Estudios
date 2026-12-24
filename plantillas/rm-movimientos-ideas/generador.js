@@ -17,7 +17,12 @@
  *
  * Motor propio (la pantalla de práctica solo carga este archivo): sumar el paso, girar 90°, 180° o 270° con las reglas
  * de las coordenadas, reflejar con 2c − x, multiplicar por k y k², camino del centro P + 2πr, arcos θ/360 · 2πr y la
- * región ab + θ/360 · πd². Los problemas van solo con texto (sin figura): se entienden sin dibujo.
+ * región ab + θ/360 · πd². Los problemas se entienden solo con el texto; los de giro y reflejo (giro90, giro-grande,
+ * giro-centro, refl-eje, refl-recta, refl-central) traen además su figura (Karma, Mesa de revisión, 24 dic): `escena` con
+ * la pieza «rm-movimientos» (nucleo/kit/piezas/rm-movimientos.js), que app/practica.js dibuja arriba de la pregunta.
+ * La figura muestra solo los datos (A, el centro O o C, el chinche, el espejo), nunca A′; su ventana es simétrica
+ * alrededor del centro o del espejo, o abarca solo los datos si así quedaría muy chica: el encuadre sale solo de los
+ * datos y no dice hacia dónde queda la respuesta.
  * Respuesta: «x;y» para un punto, «k|m» para m + kπ, o el número.
  *
  * Errores (docs/investigacion/etapa19/razonamiento-matematico.transformaciones-de-figuras.md; M-TAM, M-DIR, M-MEZ,
@@ -50,7 +55,11 @@
   const DATOS = {
     tras: ['Trasladar con el paso (u; v): (x; y) pasa a (x + u; y + v).', 'El paso es la imagen menos el original.'],
     giro: ['Giro de 90° antihorario alrededor de O: (x; y) pasa a (−y; x).', 'Giro de 90° horario: (x; y) pasa a (y; −x).', 'Giro de 180°: (x; y) pasa a (−x; −y).'],
-    refl: ['Espejo en la recta x = c: (x; y) pasa a (2c − x; y).', 'Espejo en la recta y = c: (x; y) pasa a (x; 2c − y).', 'Simetría central respecto de C(a; b): (x; y) pasa a (2a − x; 2b − y).'],
+    // Cada tipo de reflejo trae solo su regla: antes salían las tres y la app mostraba, como dato, la de la simetría
+    // central también en el espejo x = c (revisión de la sesión, 24 dic).
+    reflEje: ['Espejo en el eje x: (x; y) pasa a (x; −y).', 'Espejo en el eje y: (x; y) pasa a (−x; y).'],
+    reflRecta: ['Espejo en la recta x = c: (x; y) pasa a (2c − x; y).', 'Espejo en la recta y = c: (x; y) pasa a (x; 2c − y).'],
+    reflCen: ['Simetría central respecto de C(a; b): (x; y) pasa a (2a − x; 2b − y).'],
     sem: ['Al ampliar con factor k, cada largo se multiplica por k.', 'El área se multiplica por k².'],
     rod: ['Alrededor de una figura sin rincones, el centro recorre P + 2πr.', 'Cada vuelta de una rueda de radio r, su centro avanza 2πr.'],
     arc: ['Arco: un punto a distancia r del punto fijo que gira θ recorre θ/360 · 2πr.', 'Diagonal de un rectángulo de lados a y b: √(a² + b²).'],
@@ -111,21 +120,21 @@
     'refl-eje': rng => {
       let A; do A = [ent(rng, -5, 5, true), ent(rng, -5, 5, true)]; while (Math.abs(A[0]) === Math.abs(A[1]));
       const eje = rng.elegir(['x', 'y']), R = eje === 'x' ? [A[0], -A[1]] : [-A[0], A[1]];
-      return cerrar(rng, { datos: { tipo: 'refl-eje', A, eje }, dat: 'refl', enunciado: `El punto A${parTxt(A)} se refleja en el eje ${eje}.`, pregunta: '¿Dónde queda A′?', correcta: pto(R),
+      return cerrar(rng, { datos: { tipo: 'refl-eje', A, eje }, dat: 'reflEje', enunciado: `El punto A${parTxt(A)} se refleja en el eje ${eje}.`, pregunta: '¿Dónde queda A′?', correcta: pto(R),
         errores: [e('M-MEZ', pto(eje === 'x' ? [-A[0], A[1]] : [A[0], -A[1]]), 'Cambiaste la coordenada equivocada.'), e('M-MEZ', pto([-A[0], -A[1]]), 'Cambiar las dos es media vuelta, no un reflejo.'), e('RMT-TRF-14', pto([A[1], A[0]]), 'Intercambiar x e y es reflejar en la diagonal.'), e('RMT-TRF-14', pto(eje === 'x' ? [A[0], 0] : [0, A[1]]), 'Dejaste el punto sobre el espejo; pasa al otro lado.'), e('RMT-TRF-14', pto([-A[1], -A[0]]), 'Eso es reflejar en la otra diagonal.'), e('M-MEZ', pto(girar(A, eje === 'x' ? 90 : -90)), 'Eso es un giro de un cuarto de vuelta, no un reflejo.')],
         solucion: [`En el eje ${eje} cambia de signo la ${eje === 'x' ? 'y' : 'x'}: A′ = ${parTxt(R)}.`] });
     },
     'refl-recta': rng => {
       let A, c, vert; do { A = [ent(rng, -4, 5, true), ent(rng, -4, 5, true)]; vert = rng.entero(0, 1) === 1; c = ent(rng, -3, 4, true); } while (c === (vert ? A[0] : A[1]) || Math.abs(A[0]) === Math.abs(A[1]));
       const R = vert ? [2 * c - A[0], A[1]] : [A[0], 2 * c - A[1]], l = vert ? 'x' : 'y';
-      return cerrar(rng, { datos: { tipo: 'refl-recta', A, eje: l, c }, dat: 'refl', enunciado: `El punto A${parTxt(A)} se refleja en la recta ${l} = ${num(c)}.`, pregunta: '¿Dónde queda A′?', correcta: pto(R),
+      return cerrar(rng, { datos: { tipo: 'refl-recta', A, eje: l, c }, dat: 'reflRecta', enunciado: `El punto A${parTxt(A)} se refleja en la recta ${l} = ${num(c)}.`, pregunta: '¿Dónde queda A′?', correcta: pto(R),
         errores: [e('M-EJE', pto(vert ? [-A[0], A[1]] : [A[0], -A[1]]), 'Reflejaste en el eje, no en la recta.'), e('M-MEZ', pto(vert ? [A[0], 2 * c - A[1]] : [2 * c - A[0], A[1]]), 'Cambiaste la coordenada equivocada.'), e('RMT-TRF-14', pto(vert ? [c, A[1]] : [A[0], c]), 'Dejaste el punto sobre el espejo.'), e('RMT-TRF-13', pto(vert ? [c - A[0], A[1]] : [A[0], c - A[1]]), 'Restaste la recta una vez; es 2c menos la coordenada.')],
         solucion: [`El espejo ${l} = ${num(c)} cambia solo la ${l}: ${l} = 2 · ${sg(c)} − ${sg(vert ? A[0] : A[1])} = ${num(vert ? R[0] : R[1])}.`, `A′ = ${parTxt(R)}.`] });
     },
     'refl-central': rng => {
       let A, C; do { A = [ent(rng, -4, 5, true), ent(rng, -4, 5, true)]; C = [ent(rng, -2, 3), ent(rng, -2, 3)]; } while ((C[0] === 0 && C[1] === 0) || A[0] === C[0] || A[1] === C[1]);
       const R = [2 * C[0] - A[0], 2 * C[1] - A[1]];
-      return cerrar(rng, { datos: { tipo: 'refl-central', A, C }, dat: 'refl', enunciado: `Se busca el simétrico del punto A${parTxt(A)} respecto del punto C${parTxt(C)}.`, pregunta: '¿Dónde queda A′?', correcta: pto(R),
+      return cerrar(rng, { datos: { tipo: 'refl-central', A, C }, dat: 'reflCen', enunciado: `Se busca el simétrico del punto A${parTxt(A)} respecto del punto C${parTxt(C)}.`, pregunta: '¿Dónde queda A′?', correcta: pto(R),
         errores: [e('M-CEN', pto([-A[0], -A[1]]), 'Usaste el origen como centro.'), e('RMT-TRF-14', pto(C), 'Dejaste el punto en el centro; pasa al otro lado.'), e('RMT-TRF-13', pto([C[0] - A[0], C[1] - A[1]]), 'Restaste C una vez; es 2a − x y 2b − y.'), e('RMT-TRF-11', pto([A[0] + C[0], A[1] + C[1]]), 'Sumar C traslada el punto; C es el punto medio.')],
         solucion: [`x = 2 · ${sg(C[0])} − ${sg(A[0])} = ${num(R[0])}; y = 2 · ${sg(C[1])} − ${sg(A[1])} = ${num(R[1])}.`] });
     },
@@ -184,6 +193,72 @@
         solucion: [`Diagonal: ${num(d)} cm. Sector: 90/360 · π · ${num(d)}² = ${num(d * d / 4)}π.`, `Más las dos mitades: ${num(a * b)} cm².`] });
     },
   };
+  // ---------- Figura de los giros y reflejos (solo los datos) ----------
+  // La ventana se arma alrededor del centro del movimiento (O, C o el espejo) con el mismo margen a cada lado, así que
+  // cubre la imagen sin depender de ella. Siempre entran los dos ejes con su 1 y su −1; el ancho manda la escala, así que
+  // la ventana no queda más alta que ancha (ni mucho más baja): se agranda por igual a los dos lados.
+  // Si esa ventana pasa de 9 de ancho, la cuadrícula queda tan chica que los números de los ejes tapan los puntos: entonces
+  // la ventana abarca solo los datos (y el origen), con 1 de margen. Las dos salen solo de los datos, nunca de A′.
+  const ANCHO_MAX = 9;
+  function proporcion([x0, x1, y0, y1]) {
+    while (x1 - x0 < 6) { x0--; x1++; }
+    while (y1 - y0 > x1 - x0) { x0--; x1++; }
+    while (y1 - y0 < 0.6 * (x1 - x0)) { y0--; y1++; }
+    return [x0, x1, y0, y1];
+  }
+  function ventanaDe(cx, cy, hx, hy, pts) {
+    const v = proporcion([Math.min(cx - hx, -1), Math.max(cx + hx, 1), Math.min(cy - hy, -1), Math.max(cy + hy, 1)]);
+    if (v[1] - v[0] <= ANCHO_MAX) return v;
+    const xs = pts.map(q => q[0]).concat(0), ys = pts.map(q => q[1]).concat(0);
+    let x0 = Math.min(...xs) - 1, x1 = Math.max(...xs) + 1, y0 = Math.min(...ys) - 1, y1 = Math.max(...ys) + 1;
+    while (x1 - x0 < 8) { x1++; if (x1 - x0 < 8) x0--; }
+    while (y1 - y0 < 5) { y1++; if (y1 - y0 < 5) y0--; }
+    return proporcion([x0, x1, y0, y1]);
+  }
+  const ptoFig = (P0, t, color) => ({ x: P0[0], y: P0[1], t, color });
+  function figura(d) {
+    const A = d.A, base = { cuadricula: 1, ejes: true, numeros: true };
+    let datos, alt;
+    if (d.tipo === 'giro90' || d.tipo === 'giro-grande') {
+      const m = Math.max(Math.abs(A[0]), Math.abs(A[1])) + 1;
+      datos = Object.assign(base, { ventana: ventanaDe(0, 0, m, m, [A]), puntos: [ptoFig(A, 'A', 'i')], lineas: [{ de: [0, 0], a: A, color: 'i' }] });
+      if (d.tipo === 'giro-grande') datos.chinche = [0, 0];
+      alt = `punto A en ${parTxt(A)} unido al origen O${d.tipo === 'giro-grande' ? ', donde está el chinche' : ''}`;
+    } else if (d.tipo === 'giro-centro') {
+      const C = d.C, h = Math.max(Math.abs(A[0] - C[0]), Math.abs(A[1] - C[1])) + 1;
+      datos = Object.assign(base, { ventana: ventanaDe(C[0], C[1], h, h, [A, C]), puntos: [ptoFig(A, 'A', 'i'), ptoFig(C, 'C', 'h')], lineas: [{ de: C, a: A, color: 'i' }] });
+      alt = `punto A en ${parTxt(A)} unido al centro C en ${parTxt(C)}`;
+    } else if (d.tipo === 'refl-eje' || d.tipo === 'refl-recta') {
+      // eje 'x' en refl-eje: el espejo es el eje x (y = 0). En refl-recta, eje 'x' es la recta vertical x = c.
+      const vert = d.tipo === 'refl-eje' ? d.eje === 'y' : d.eje === 'x', c = d.tipo === 'refl-eje' ? 0 : d.c;
+      const h = Math.abs((vert ? A[0] : A[1]) - c) + 1, o = (vert ? A[1] : A[0]), ho = Math.abs(o) + 1;
+      // El rótulo del espejo («x = c», «y = c») va donde no lo cruza el eje y. «x = c»: del lado del espejo que no da al
+      // eje si ahí hay 2 de lugar; si no, entre el espejo y el eje si están a 2 o más; si tampoco, la ventana se estira 2
+      // hacia afuera del espejo. «y = c»: sobre el espejo, en la mitad más ancha de la ventana.
+      let ventana, lado = c < 0 ? -1 : 1, fuera = true;
+      if (vert) {
+        ventana = ventanaDe(c, 0, h, ho, [A, [c, A[1]]]);
+        const lugar = v => (lado < 0 ? c - v[0] : v[1] - c);
+        if (lugar(ventana) < 2) {
+          if (Math.abs(c) >= 2) fuera = false;
+          else { ventana = ventanaDe(c, 0, h, ho, [A, [c, A[1]], [c + 2 * lado, 0]]); if (lugar(ventana) < 2) ventana = lado < 0 ? [c - 2, ...ventana.slice(1)] : [ventana[0], c + 2, ventana[2], ventana[3]]; }
+        }
+      } else ventana = ventanaDe(0, c, ho, h, [A, [A[0], c]]);
+      datos = Object.assign(base, { ventana, espejo: vert ? { x: c } : { y: c }, puntos: [ptoFig(A, 'A', 'i')] });
+      if (c !== 0) {
+        const s0 = fuera ? lado : -lado, der = vert ? s0 > 0 : ventana[1] >= -ventana[0];
+        datos.textos = [vert ? { x: c + 0.3 * s0, y: ventana[3] - 0.45, t: `x = ${num(c)}`, color: 'h', ancla: der ? 'start' : 'end' }
+          : { x: der ? ventana[1] - 0.2 : ventana[0] + 0.2, y: c + 0.45, t: `y = ${num(c)}`, color: 'h', ancla: der ? 'end' : 'start' }];
+      }
+      alt = `punto A en ${parTxt(A)} y el espejo en ${c === 0 ? (vert ? 'el eje y' : 'el eje x') : `la recta ${vert ? 'x' : 'y'} = ${num(c)}`}`;
+    } else if (d.tipo === 'refl-central') {
+      const C = d.C;
+      datos = Object.assign(base, { ventana: ventanaDe(C[0], C[1], Math.abs(A[0] - C[0]) + 1, Math.abs(A[1] - C[1]) + 1, [A, C]), puntos: [ptoFig(A, 'A', 'i'), ptoFig(C, 'C', 'h')] });
+      alt = `punto A en ${parTxt(A)} y el centro C en ${parTxt(C)}`;
+    } else return null;
+    return { pieza: 'rm-movimientos', datos, alt: `Plano cuadriculado con sus ejes: ${alt}.` };
+  }
+
   const TIPOS_POR_IDEA = {
     'mover-sin-deformar': ['imagen-t', 'otro-t', 'paso-t'],
     'girar-alrededor': ['giro90', 'giro-grande', 'giro-centro'],
@@ -206,6 +281,8 @@
       if (p && p.alternativas.length >= 4) {
         p.id = `${ID}#${semilla}`;
         p._datos = Object.assign({ idea: Object.keys(TIPOS_POR_IDEA).find(k => TIPOS_POR_IDEA[k].includes(tipo)) }, p._datos);
+        const esc = figura(p._datos);
+        if (esc) p.escena = esc;
         return p;
       }
     }
@@ -237,6 +314,6 @@
     return null;
   }
 
-  const calc = { resolver, girar };
+  const calc = { resolver, girar, figura };
   return { id: ID, titulo: 'Movimiento de figuras: trasladar, girar, reflejar, ampliar, rodar y barrer', generar, calc, TIPOS_POR_IDEA, tiposPorUnidad: { [UNIDAD]: TIPOS } };
 });
