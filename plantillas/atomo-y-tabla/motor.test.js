@@ -47,7 +47,7 @@ const CAP = l => 2 * (2 * l + 1);
 const suma = c => c.subcapas.reduce((t, s) => t + s.e, 0);
 test('la configuración tiene Z − carga electrones y ninguna subcapa pasa su capacidad (Z = 1 a 86, cargas −3 a +3)', () => {
   for (let Z = 1; Z <= 86; Z++) for (let q = -3; q <= 3; q++) {
-    if (Z - q < 0) continue;
+    if (Z - q < 0 || motor.sinModelo(Z, q)) continue;
     const c = motor.configuracion(Z, q);
     assert.equal(suma(c), Z - q, `Z ${Z}, carga ${q}`);
     for (const s of c.subcapas) assert.ok(s.e > 0 && s.e <= CAP(s.l), `Z ${Z}, carga ${q}: ${s.nombre}${s.e}`);
@@ -62,7 +62,7 @@ test('solo Cr, Cu, Mo, Ag y Au se apartan de Möller; el Ni, el V y el Pd no', (
 });
 test('Hund y Pauli: cada caja tiene a lo más dos flechas opuestas, y no se aparea hasta llenar todas con una', () => {
   for (let Z = 1; Z <= 36; Z++) for (const q of [0, 1, 2, 3, -1, -2]) {
-    if (Z - q < 0) continue;
+    if (Z - q < 0 || motor.sinModelo(Z, q)) continue;
     const cj = motor.cajas(Z, q);
     let desap = 0;
     for (const s of cj.subcapas) {
@@ -78,6 +78,7 @@ test('Hund y Pauli: cada caja tiene a lo más dos flechas opuestas, y no se apar
 });
 test('en un catión de transición del período 4, los 4s salen antes que cualquier 3d', () => {
   for (let Z = 21; Z <= 30; Z++) for (let q = 1; q <= 3; q++) {
+    if (motor.sinModelo(Z, q)) continue;
     const c = motor.configuracion(Z, q), s4 = c.subcapas.find(s => s.nombre === '4s');
     const d0 = motor.configuracion(Z).subcapas.find(s => s.nombre === '3d').e, d = (c.subcapas.find(s => s.nombre === '3d') || { e: 0 }).e;
     if (d < d0) assert.ok(!s4, `Z ${Z}, carga ${q}: perdió un 3d y conserva el 4s`);
@@ -85,6 +86,7 @@ test('en un catión de transición del período 4, los 4s salen antes que cualqu
 });
 test('el último electrón y el que sale tienen números cuánticos válidos (|mₗ| ≤ l < n, mₛ = ±1/2)', () => {
   for (let Z = 1; Z <= 36; Z++) for (const f of ['ultimoElectron', 'electronQueSale']) {
+    if (f === 'electronQueSale' && motor.sinModelo(Z, 1)) continue;
     const e = motor[f](Z);
     assert.ok(e.l < e.n && Math.abs(e.ml) <= e.l && Math.abs(Math.abs(e.ms) - 0.5) < 1e-12, `${f} Z ${Z}`);
   }
@@ -160,6 +162,7 @@ test('secuencia: al Fe³⁺ salen dos 4s y un 3d; al Na⁺ le entra un 3s; al Cl
   // Ida y vuelta: agregar el electrón que salió devuelve la misma configuración.
   for (let Z = 1; Z <= 36; Z++) for (let q = 0; q < Math.min(3, Z); q++) {
     if (Z === 24 || Z === 29) continue; // en el Cr y el Cu, el catión no vuelve por Möller a la excepción
+    if (motor.sinModelo(Z, q) || motor.sinModelo(Z, q + 1)) continue; // V⁺, Co⁺ y Ni⁺ no se modelan
     const ida = motor.electronQueSale(Z, q), vuelta = motor.electronQueEntra(Z, q + 1);
     if (q > 0 || Z <= 20 || Z >= 31) assert.equal(vuelta.subcapa, ida.subcapa, `Z ${Z}, carga ${q}`);
   }
@@ -195,6 +198,43 @@ test('predicciones de la escena: cada error da algo distinto de la respuesta', (
   assert.notDeepEqual(iso.errores['mas-protones-mas-grande'], iso.orden); assert.notDeepEqual(iso.errores['ordena-como-atomos'], iso.orden);
   const na = motor.ionizacionesSucesivas('Na');
   assert.ok(Math.abs(na.errores['reparte-atraccion'] - na.valores[1]) > 1000);
+});
+
+// V⁺, Co⁺ y Ni⁺ (24 dic 2026): aislados no siguen la regla de quitar primero los 4s (NIST: 3d⁴, 3d⁸ y 3d⁹), así que el
+// motor no los dibuja ni los acepta como caso. Sus 2+ y 3+ siguen igual, y los demás monocationes del período 4 también.
+test('V⁺, Co⁺ y Ni⁺ no se modelan: toda función que los mostraría lanza el motivo, y nada más cambia', () => {
+  const NO = /no se modela/;
+  assert.deepEqual([...Array(86)].map((_, i) => i + 1).filter(Z => [1, 2, 3].some(q => Z - q >= 0 && motor.sinModelo(Z, q))), [23, 27, 28]);
+  for (let Z = 1; Z <= 86; Z++) for (const q of [-3, -2, -1, 0, 2, 3]) assert.equal(motor.sinModelo(Z, q), null, `Z ${Z}, carga ${q}`);
+  for (const s of ['V', 'Co', 'Ni']) {
+    const ion = `${s}+`;
+    assert.match(motor.sinModelo(ion), NO);
+    for (const f of ['configuracion', 'cajas', 'niveles', 'ultimoElectron', 'electronQueSale', 'electronQueEntra', 'llenado']) {
+      if (f !== 'electronQueEntra') assert.throws(() => motor[f](ion), NO, `${f}('${ion}')`); // electronQueEntra pide Z y carga aparte
+      assert.throws(() => motor[f](s, 1), NO, `${f}('${s}', 1)`);
+    }
+    assert.throws(() => motor.llenadoHasta(ion, 0, 5), NO);
+    // Tampoco se llega a él ni se parte de él: del neutro no «sale un 4s», y al 2+ no «le entra» un electrón.
+    assert.throws(() => motor.electronQueSale(s), NO);
+    assert.throws(() => motor.electronQueEntra(s, 2), NO);
+    for (const [a, b] of [[0, 1], [1, 0], [1, 2], [2, 1], [1, 3], [3, 1], [-1, 1]]) assert.throws(() => motor.secuencia(s, a, b), NO, `secuencia ${s} ${a}→${b}`);
+    // Lo que sí vale: el neutro, el 2+, el 3+ y la cuenta que pasa por el 1+ sin mostrarlo.
+    assert.deepEqual(motor.secuencia(s, 0, 2).map(e => e.subcapa), ['4s', '4s']);
+    assert.deepEqual(motor.secuencia(s, 0, 3).map(e => e.subcapa), ['4s', '4s', '3d']);
+    assert.equal(motor.electronQueSale(s, 2).subcapa, '3d');
+    const L = motor.llenado(`${s}2+`), Z = L.Z, paso = motor.llenadoHasta(`${s}2+`, 0, Z + 1), fin = motor.llenadoHasta(`${s}2+`, 0, Z + 2);
+    assert.deepEqual(L.salen.map(e => e.subcapa), ['4s', '4s']);
+    assert.match(paso.sinModelo, NO); assert.equal(paso.abreviada, ''); assert.equal(paso.texto, ''); assert.equal(paso.electrones.length, Z - 1);
+    assert.equal(fin.sinModelo, undefined); assert.equal(fin.abreviada, motor.configuracion(`${s}2+`).abreviada);
+    assert.equal(motor.llenadoHasta(`${s}2+`, 0, Z).sinModelo, undefined);
+    // Las partículas del ion sí se cuentan: ahí no hay configuración.
+    assert.equal(motor.particulas({ simbolo: s, A: 59, carga: 1 }).electrones, Z - 1);
+  }
+  assert.equal(motor.configuracion('Co2+').abreviada, '[Ar] 3d7');
+  assert.equal(motor.configuracion('Co3+').abreviada, '[Ar] 3d6');
+  // Ningún otro catión del período 4 deja de calcularse, y en el Fe³⁺ de la mesa 3D no aparece la marca.
+  for (let Z = 19; Z <= 36; Z++) for (let q = 1; q <= 3; q++) if (![23, 27, 28].includes(Z) || q !== 1) assert.doesNotThrow(() => motor.configuracion(Z, q), `Z ${Z}, carga ${q}`);
+  for (let k = 0; k <= motor.llenado('Fe3+').pasos; k++) assert.equal(motor.llenadoHasta('Fe3+', 0, k).sinModelo, undefined);
 });
 
 // 3. Errores de entrada

@@ -179,6 +179,12 @@ test('cada especie de las listas aparece en 3000 semillas', () => {
   assert.ok(vistos.ubicar.has('51') && vistos.ubicar.has('84'), 'Sb y Po deben salir en ubicar');
 });
 
+test('V⁺, Co⁺ y Ni⁺ no se calculan; Co²⁺ y Co³⁺ siguen igual', () => {
+  for (const Z of [23, 27, 28]) { assert.throws(() => gen.configuracion(Z, 1), /no se modela/); assert.throws(() => gen.ultimoElectron(Z, 1), /no se modela/); }
+  assert.equal(gen.configuracion(27, 2).abreviada, '[Ar] 3d7'); assert.equal(gen.configuracion(27, 3).abreviada, '[Ar] 3d6');
+  assert.equal(gen.configuracion(23, 2).abreviada, '[Ar] 3d3'); assert.equal(gen.configuracion(28, 2).abreviada, '[Ar] 3d8');
+  assert.equal(gen.configuracion(26, 1).abreviada, '[Ar] 4s1 3d6'); assert.equal(gen.configuracion(29, 1).abreviada, '[Ar] 3d10');
+});
 test('ubicar: ningún distractor repite el periodo y el grupo A/B de la correcta', () => {
   for (let s = 0; s < 3000; s++) {
     const p = gen.generar(s); if (p._datos.tipo !== 'ubicar') continue;

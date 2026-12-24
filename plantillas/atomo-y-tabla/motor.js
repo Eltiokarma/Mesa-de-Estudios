@@ -24,6 +24,15 @@
  *    [Ar] 4s2 3d10 4p6, y 'igualA' dice "Kr").
  *  - Cationes: salen primero los electrones de mayor n y, a igual n, los de mayor l (los 4s antes que los 3d,
  *    aunque se llenen antes). Aniones: los electrones se agregan siguiendo el orden de Möller.
+ *  - Monocationes sin modelo: V⁺, Co⁺ y Ni⁺. Aislados, su estado fundamental no sale de esa regla (V II es 3d⁴,
+ *    Co II es 3d⁸ y Ni II es 3d⁹; la regla daría 4s¹ 3d³, 4s¹ 3d⁷ y 4s¹ 3d⁸. Fuente y cotejo: 'verificacion' de
+ *    casos.json). El motor no los dibuja ni los acepta como caso: configuracion, cajas, niveles, ultimoElectron y llenado lanzan un error con el motivo, y también
+ *    electronQueSale, electronQueEntra y secuencia cuando parten de uno de ellos o terminan en él. sinModelo(x, carga)
+ *    devuelve ese motivo (o null) para preguntar antes. No hay tabla de excepciones para dibujarlos. Los demás
+ *    monocationes del período 4 (Sc⁺, Ti⁺, Mn⁺, Fe⁺ y Zn⁺ con 4s¹; Cr⁺ 3d⁵; Cu⁺ 3d¹⁰) y todos los 2+ y 3+ coinciden
+ *    con la regla, así que V²⁺, Co²⁺, Co³⁺ o Ni²⁺ se calculan como siempre: la secuencia y el llenado pasan por el
+ *    1+ solo como cuenta (salen los dos 4s), y llenadoHasta no escribe la configuración de ese paso intermedio.
+ *    Para Z > 36 los cationes siguen la regla de academia, sin revisar caso por caso.
  *  - Cajas: los orbitales de una subcapa van de mₗ = −l (izquierda) a mₗ = +l (derecha); primero se pone una
  *    flecha hacia arriba (mₛ = +1/2) en cada caja, de izquierda a derecha, y luego las flechas hacia abajo
  *    (mₛ = −1/2) en el mismo orden (Hund y Pauli). El último electrón es el último de la última subcapa escrita.
@@ -198,6 +207,18 @@
     const ab = abreviar(c), d = desapareadosDe(c);
     return { texto: texto(c), abreviada: ab.texto, nucleo: ab.nucleo, desapareados: d, paramagnetico: d > 0, igualA: igualA(c) };
   }
+  // Monocationes del período 4 cuyo estado fundamental no sale de la regla (cabecera): no se modelan.
+  const SIN_MODELO = Object.freeze([23, 27, 28]);
+  const motivoSinModelo = (Z, q) => (q === 1 && SIN_MODELO.includes(Z)
+    ? `${SIMBOLOS[Z]}+ no se modela: aislado, su estado fundamental no sale de quitar primero un 4s` : null);
+  // sinModelo('Co+') o sinModelo(27, 1) → el motivo (texto) si el motor no modela esa especie; si la modela, null.
+  function sinModelo(x, carga) {
+    const sp = typeof x === 'string' && /[+-]$/.test(x) ? especie(x) : { Z: zDe(x), carga: Number(carga) || 0 };
+    return motivoSinModelo(sp.Z, sp.carga);
+  }
+  function exigirModelo(Z, ...cargas) {
+    for (const q of cargas) { const m = motivoSinModelo(Z, q); if (m) throw new Error(m); }
+  }
   function configDe(Z, q) {
     const base = neutro(Z);
     if (q > 0) return quitarDeAfuera(base, q);
@@ -211,6 +232,7 @@
     const { Z } = sp, q = sp.carga;
     if (!Number.isInteger(q) || Z - q < 0) throw new Error(`carga inválida: ${carga}`);
     if (Z - q > ZMAX + 4) throw new Error('demasiados electrones');
+    exigirModelo(Z, q);
     const c = configDe(Z, q);
     const r = { Z, carga: q, especie: nombreEspecie(Z, q), electrones: Z - q, excepcion: !!EXCEPCIONES[Z],
       subcapas: c.map(s => ({ n: s.n, l: s.l, e: s.e, nombre: nombreSub(s) })), ...describir(c), errores: {} };
@@ -265,23 +287,36 @@
     return { subcapa: s.nombre, ...cuanticos(s, s.e) };
   }
   // El electrón que sale al quitar uno: de la subcapa de mayor n (y mayor l), el último que entró en ella.
+  // No vale si la especie de partida o la que queda es un monocatión sin modelo (cabecera).
   function electronQueSale(x, carga) {
     const r = configuracion(x, carga);
-    if (!r.electrones) throw new Error('no quedan electrones');
-    const s = [...r.subcapas].sort((a, b) => b.n - a.n || b.l - a.l)[0], k = 2 * s.l + 1;
+    exigirModelo(r.Z, r.carga + 1);
+    return saleDe(r.Z, r.carga);
+  }
+  // Lo mismo sin esa comprobación: la cuenta interna de secuencia y llenado, que pasan por el 1+ sin mostrarlo.
+  function saleDe(Z, q) {
+    const c = configDe(Z, q).map(s => ({ ...s, nombre: nombreSub(s) }));
+    if (!c.length) throw new Error('no quedan electrones');
+    const s = [...c].sort((a, b) => b.n - a.n || b.l - a.l)[0], k = 2 * s.l + 1;
     return { subcapa: s.nombre, ...cuanticos(s, s.e), apareado: s.e > k, electronesEnSubcapa: s.e };
   }
   // El electrón que entra al agregar uno a la especie con esta carga (de carga a carga − 1): el siguiente de Möller.
   function electronQueEntra(x, carga) {
-    const Z = zDe(x), q = Number(carga) || 0, antes = configDe(Z, q), despues = configDe(Z, q - 1);
+    const Z = zDe(x), q = Number(carga) || 0;
+    exigirModelo(Z, q, q - 1);
+    return entraEn(Z, q);
+  }
+  function entraEn(Z, q) {
+    const antes = configDe(Z, q), despues = configDe(Z, q - 1);
     const s = despues.find(d => { const a = antes.find(y => y.n === d.n && y.l === d.l); return !a || a.e < d.e; });
     return { subcapa: nombreSub(s), ...cuanticos(s, s.e), apareado: s.e > 2 * s.l + 1 };
   }
   // Los electrones que salen (o entran) al pasar de la carga 'desde' a la carga 'hasta', en orden.
   function secuencia(x, desde, hasta) {
     const Z = zDe(x), r = [];
-    if (hasta > desde) for (let q = desde; q < hasta; q++) r.push({ tipo: 'sale', ...electronQueSale(Z, q) });
-    else for (let q = desde; q > hasta; q--) r.push({ tipo: 'entra', ...electronQueEntra(Z, q) });
+    exigirModelo(Z, desde, hasta);
+    if (hasta > desde) for (let q = desde; q < hasta; q++) r.push({ tipo: 'sale', ...saleDe(Z, q) });
+    else for (let q = desde; q > hasta; q--) r.push({ tipo: 'entra', ...entraEn(Z, q) });
     return r;
   }
   // ---------- Llenado electrón por electrón (Mesa 2.0, 17 dic 2026: mesa 3D «El átomo por dentro») ----------
@@ -294,11 +329,12 @@
     const sp = typeof x === 'string' && /[+-]$/.test(x) ? especie(x) : { Z: zDe(x), carga: Number(carga) || 0 };
     const { Z } = sp, q = sp.carga;
     if (!Number.isInteger(q) || Z - q < 0) throw new Error(`carga inválida: ${carga}`);
+    exigirModelo(Z, q);
     const entran = [];
     for (const s of neutro(Z)) for (let i = 1; i <= s.e; i++) entran.push({ subcapa: nombreSub(s), ...cuanticos(s, i) });
-    for (let k = 0; k > q; k--) { const e = electronQueEntra(Z, k); entran.push({ subcapa: e.subcapa, n: e.n, l: e.l, ml: e.ml, ms: e.ms }); }
+    for (let k = 0; k > q; k--) { const e = entraEn(Z, k); entran.push({ subcapa: e.subcapa, n: e.n, l: e.l, ml: e.ml, ms: e.ms }); }
     const salen = [];
-    for (let k = 0; k < q; k++) { const e = electronQueSale(Z, k); salen.push({ subcapa: e.subcapa, n: e.n, l: e.l, ml: e.ml, ms: e.ms }); }
+    for (let k = 0; k < q; k++) { const e = saleDe(Z, k); salen.push({ subcapa: e.subcapa, n: e.n, l: e.l, ml: e.ml, ms: e.ms }); }
     return { Z, carga: q, especie: nombreEspecie(Z, q), entran, salen, pasos: entran.length + salen.length };
   }
   // Lo que hay después de 'paso' pasos del llenado (0 a pasos): los electrones presentes { n, l, ml, ms, subcapa }, el
@@ -314,8 +350,12 @@
     }
     const c = ordenarMoller(ORDEN.map(o => ({ n: o.n, l: o.l, e: dentro.filter(d => d.n === o.n && d.l === o.l).length })));
     const ultimo = k === 0 ? null : k <= L.entran.length ? { tipo: 'entra', ...L.entran[k - 1] } : { tipo: 'sale', ...L.salen[k - L.entran.length - 1] };
+    // De camino a un 2+ o un 3+ del V, el Co o el Ni, el paso con un electrón menos es un monocatión sin modelo:
+    // quedan los electrones de la cuenta, pero no se escribe su configuración ('sinModelo' trae el motivo).
+    const motivo = motivoSinModelo(L.Z, fuera.length);
     return { paso: k, pasos: L.pasos, electrones: dentro, ultimo, subcapas: c.map(s => ({ n: s.n, l: s.l, e: s.e, nombre: nombreSub(s) })),
-      ...(dentro.length ? describir(c) : { texto: '', abreviada: '', nucleo: null, desapareados: 0, paramagnetico: false, igualA: null }) };
+      ...(dentro.length && !motivo ? describir(c) : { texto: '', abreviada: '', nucleo: null, desapareados: 0, paramagnetico: false, igualA: null }),
+      ...(motivo ? { sinModelo: motivo } : {}) };
   }
   // Distancia media del electrón al núcleo en el hidrógeno, en a₀: ⟨r⟩ = (3n² − l(l + 1)) / 2. Ordena los subniveles
   // en la mesa 3D (dentro de una capa, el d más cerca que el p y el p más cerca que el s); no es el tamaño de otro átomo.
@@ -590,6 +630,6 @@
 
   return { ORBITALES, orbital, psi, nube, radio90, dentroDe, mayorOrbital, lobulos,
     SIMBOLOS, NOMBRES, ZTABLA, EI, RADIO, EN, SUCESIVAS, RADIO_IONICO, EXCEPCIONES, elemento, especie, particulas,
-    configuracion, cajas, ultimoElectron, electronQueSale, electronQueEntra, secuencia, llenado, llenadoHasta, radioMedio, escalasDibujo, niveles, ubicacion, enCasilla, propiedad, ordenar, mapa, compararEI,
+    configuracion, sinModelo, cajas, ultimoElectron, electronQueSale, electronQueEntra, secuencia, llenado, llenadoHasta, radioMedio, escalasDibujo, niveles, ubicacion, enCasilla, propiedad, ordenar, mapa, compararEI,
     ionizacionesSucesivas, compararRadio, isoelectronicos, ordenarRadios };
 });

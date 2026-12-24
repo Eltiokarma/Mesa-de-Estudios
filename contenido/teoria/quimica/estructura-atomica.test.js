@@ -513,11 +513,14 @@ test('M5: la abreviada de la teoría es la del generador configuracion-ubicacion
     if (z >= 41 && z <= 47) continue;   // la teoría no usa Nb, Mo, Tc, Ru, Rh, Pd ni Ag
     for (let q = -3; q <= 4; q++) {
       if (z - q < 1 || z - q > 54) continue;
+      if (q === 1 && [23, 27, 28].includes(z)) { assert.throws(() => GEN_CU.configuracion(z, q), /no se modela/); continue; }   // V⁺, Co⁺ y Ni⁺: el generador no los calcula
       assert.equal(baja(abreviada(configEspecie(z, q))), GEN_CU.configuracion(z, q).abreviada, `Z = ${z}, carga ${q}`);
       n++;
     }
   }
   assert.ok(n > 300);
+  // Ningún ejercicio de cationes de transición pide V⁺, Co⁺ ni Ni⁺ (aislados no siguen la regla de los 4s).
+  assert.ok(def._quim.cationesD.length >= 10 && !def._quim.cationesD.some(([z, q]) => q === 1 && [23, 27, 28].includes(z)));
   // Los casos que vio el auditor: Cl⁻ con [Ne], Br⁻ con [Ar].
   assert.equal(abreviada(configEspecie(17, -1)), '[Ne] 3s² 3p⁶');
   assert.equal(abreviada(configEspecie(35, -1)), '[Ar] 4s² 3d¹⁰ 4p⁶');
