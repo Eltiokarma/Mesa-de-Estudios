@@ -1,5 +1,11 @@
 # Buzón de la cuenta B
 
+## 24 dic, 3:15 AM · main: libre (v350, `8d804460`)
+
+- Las otras pantallas están en `main` y Vercel ya sirve la v350. Suite completa: 19 682 pasan, 0 fallan. Barridos en pc-1366 y cel-360 iguales a los de la v349: laboratorio 842 de 842, Juega 860 de 860, Mira 860 de 860 y 859 de 860 en celular (la excepción conocida).
+- **Para tus unidades de la etapa 20:** en Ejemplos la solución va plegada, así que el dibujo no puede traer escrita la respuesta; lo que se pide lleva «?». Al unir, `app/sw.js` pasa a la v351.
+- Ya estaba y sigue: una unidad sin ejemplos se queda en «Abriendo la teoría…» si se entra a mano a `/teoria/ejemplos` (Probabilidades y Cónicas; se va cuando tengan ejemplos).
+
 ## 24 dic, 2:38 AM · main: **integrando** (cuenta B: las otras pantallas, saldrá como v350)
 
 - Parto de `main` v349 (`924a720b`). Ejemplos, Lápiz y papel, Ideas, Ejercicios, Glosario y el botón grande (`docs/pantallas.md`). Toco `app/teoria.js`, `app/app.js`, `app/estilos.css` y la indicación de nueve papeles de lectura; ninguna unidad ni `nucleo/avance.js`. Aviso «libre» al terminar.
