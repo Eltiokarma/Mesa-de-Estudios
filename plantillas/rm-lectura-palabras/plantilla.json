@@ -5,6 +5,7 @@
   "unidades": [
     "razonamiento-matematico.rutas-y-visualizacion-espacial"
   ],
+  "rehacer": ["razonamiento-matematico.rutas-y-visualizacion-espacial"],
   "estado": "borrador",
   "version": "0.2.0",
   "generador": "generador.js",
