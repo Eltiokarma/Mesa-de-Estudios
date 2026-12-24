@@ -61,3 +61,13 @@ Se ajustó la prueba de «extremos» a «millones de km».
 Validador con `calidad: 2` y 200 semillas: 0. Pruebas de la unidad, de la pieza, de las dos plantillas, `contenido/teoria/teoria.test.js` y trig-plano: 261 en verde.
 
 Pendiente menor: en la fuente de la app, la ecuación de La regla de la elipse («x²/169 + y²/25 = 1») queda pegada a la flecha del eje y. A 320 px no cabe entera a un solo lado del eje. La regla mide con la estimación de ancho del kit y da 0 choques.
+
+## Colores de las mesas (24 dic, decisión de Karma)
+Las cinco mesas del laboratorio usan ahora la tabla de colores de la teoría. Antes, PF₂ y PD iban en verde, y p, a, c, b, e y 2a en naranja. Ahora PF y PF₁ van en turquesa; PF₂ y PD, en naranja; p, a, 2a, r y Δ, en violeta; c, en carmín; b y e, en tinta, sin color.
+- **foco-y-directriz:** el control p y la manija del foco van en violeta. El tramo PD va en naranja y la directriz, en tinta, como en la idea 2.
+- **cuerda-libre:** el control a va en violeta; el control c y la manija de F₂, en carmín. El tramo PF₂ va en naranja; b, en tinta. En las lecturas «2a = … < 2c» y «a = c», cada letra lleva su color.
+- **recta-y-parabola:** Δ va en violeta en la lectura. m y k no están en la tabla de la teoría y siguen en naranja.
+- **esferas-dandelin:** la mesa le pasa sus colores a `trig-dandelin-3d` con `datos.colores`. Ese parámetro nuevo es opcional: los colores por omisión de la pieza no cambian. PF₂, PD, F₂ y su columna van en naranja; 2a, en violeta; la directriz de la parábola, en tinta; e, en tinta en la lectura.
+- **cono-corte:** sin cambios. φ, g y «plano bajo el vértice» no son letras de la teoría.
+
+No cambiaron ids, controles, rangos, retos, invitaciones, casos ni el texto de las lecturas. Una prueba nueva en `conicas.test.js` comprueba primero la tabla contra las fichas de las seis ideas. Después revisa las lecturas, los controles, las manijas, los tramos planos y el SVG de respaldo de la mesa 3D. Con los colores de antes, falla.

@@ -235,3 +235,67 @@ test('cada distractor generado termina en su propio valor, sin «así sale», y 
   }
   for (let s = 0; s < 300; s++) { const c = idea('elipse').ahoraTu.generar(s); if (c._v.tipo === 'extremos') assert.match(plano(c.pregunta), /Sol/); }
 });
+
+// Decisión de Karma (Mesa de revisión, 24 dic): las mesas usan los colores de la teoría. Antes PF₂ y PD iban en verde
+// (c-d), y p, a, c, b, e y 2a en naranja (c-o). La tabla se comprueba primero contra las fichas de las seis ideas.
+test('cada letra rotulada en las mesas del laboratorio tiene el color de la teoría', () => {
+  const TEORIA = { PF: 'c-i', 'PF₁': 'c-i', 'PF₂': 'c-o', PD: 'c-o', 'd₁': 'c-i', 'd₂': 'c-o', p: 'c-f', a: 'c-f', '2a': 'c-f', r: 'c-f', 'Δ': 'c-f', c: 'c-h', 'θ': 'c-h' };
+  const TINTA = ['b', 'e'];
+  const SUB = { 1: '₁', 2: '₂' };
+  // Fichas {v, t} de una lectura o de un texto armado (las sub van como PF + ₁).
+  const fichas = (x, out = []) => {
+    if (!x || typeof x !== 'object') return out;
+    if (Array.isArray(x)) { x.forEach(y => fichas(y, out)); return out; }
+    if (x.sub && x.sub[0] && x.sub[0].v) { out.push({ v: x.sub[0].v, t: x.sub[0].t + (SUB[x.sub[1]] || x.sub[1]) }); return out; }
+    if (typeof x.v === 'string' && typeof x.t === 'string') { out.push({ v: x.v, t: x.t }); return out; }
+    for (const k of Object.keys(x)) if (typeof x[k] !== 'function') fichas(x[k], out);
+    return out;
+  };
+  // 1. La tabla es la de la teoría: toda ficha de esas letras en las ideas (sin funciones) y en sus Juega lleva ese color.
+  let enTeoria = 0;
+  for (const i of def.ideas) {
+    const base = Object.fromEntries(i.juega.controles.map(c => [c.id, c.inicio]));
+    for (const f of fichas([i, i.juega.lectura(base)])) if (TEORIA[f.t]) { assert.equal(f.v, TEORIA[f.t], `teoría ${i.id}: ${f.t}`); enTeoria++; }
+  }
+  assert.ok(enTeoria > 30, `solo ${enTeoria} fichas en la teoría`);
+  // 2. Las mesas: lecturas (en una grilla de controles y en cada caso), controles con una letra, arrastres «cambia x».
+  const revisa = (q, f) => {
+    assert.ok(!TINTA.includes(f.t), `${q}: ${f.t} va en tinta, no en ${f.v}`);
+    if (TEORIA[f.t]) assert.equal(f.v, TEORIA[f.t], `${q}: ${f.t}`);
+  };
+  let vistas = 0;
+  for (const m of def.laboratorio) {
+    for (const c of m.controles) if (TEORIA[c.etiqueta] || TINTA.includes(c.etiqueta)) { revisa(`${m.id} control ${c.id}`, { v: c.color, t: c.etiqueta }); vistas++; }
+    for (const a of m.arrastres || []) { const l = (a.etiqueta.match(/cambia (\S+)$/) || [])[1]; if (l && TEORIA[l]) { revisa(`${m.id} arrastre ${a.id}`, { v: a.color, t: l }); vistas++; } }
+    const base = Object.fromEntries(m.controles.map(c => [c.id, c.inicio]));
+    for (const c of m.controles) {
+      const vals = c.opciones ? c.opciones.map(o => o.valor) : [c.min, (c.min + c.max) / 2, c.max];
+      for (const x of vals) for (const f of fichas(m.lectura({ ...base, [c.id]: x }))) { revisa(`${m.id} lectura ${c.id}=${x}`, f); vistas++; }
+    }
+  }
+  assert.ok(vistas > 60, `solo ${vistas} letras vistas en las mesas`);
+  // 3. Los dibujos planos: el tramo al foco F (o F₁) en turquesa y el tramo a la directriz (o a F₂) en naranja; la
+  // directriz, en tinta como en la idea 2.
+  const mesa = id => def.laboratorio.find(m => m.id === id);
+  const fd = mesa('foco-y-directriz').dibujo({ x: 2, y: 1, p: 1 }).datos;
+  assert.deepEqual(fd.segmentos.map(s => s.color), ['i', 'o']);
+  assert.equal(fd.rectas[0].color, 'tinta');
+  assert.deepEqual(mesa('cuerda-libre').dibujo({ a: 5, c: 3, t: 60 }).datos.segmentos.map(s => s.color), ['i', 'o']);
+  // 4. La mesa 3D: el tramo PF₂ (o PD), el foco F₂ y cada columna con el color de su letra; la directriz, en tinta.
+  const PD3 = require('../../../nucleo/kit/piezas/trig-dandelin-3d.js');
+  const DD = require('../../../nucleo/dandelin3d.js');
+  const esf = mesa('esferas-dandelin');
+  for (const caso of DD.CASOS.map(c => c.id)) {
+    const datos = esf.dibujo({ caso, d: 1, t: 25 }).datos, svg = PD3.dibujar(datos), e = DD.escena(datos);
+    const barras = [...svg.matchAll(/class="kit-barra"[^>]*fill="var\(--(c-\w)/g)].map(x => x[1]);
+    const nombres = [...e.barras.izq, ...e.barras.der].map(x => x.nombre);
+    assert.equal(barras.length, nombres.length, caso);
+    nombres.forEach((n, k) => assert.equal(barras[k], TEORIA[n], `${caso}: columna ${n}`));
+    const lineas = [...svg.matchAll(/<line [^>]*stroke="var\(--(c-\w)[^>]*stroke-width="2.5"/g)].map(x => x[1]);
+    assert.deepEqual(lineas, ['c-i', 'c-o'], `${caso}: PF₁ y PF₂ (o PD)`);
+    const focos = [...svg.matchAll(/class="kit-foco"[^>]*fill="var\(--(c-\w)/g)].map(x => x[1]);
+    assert.deepEqual(focos, ['c-i', 'c-o'].slice(0, focos.length), `${caso}: focos`);
+    assert.ok(!/stroke-dasharray="6 4"/.test(svg) || /stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4"/.test(svg), `${caso}: directriz en tinta`);
+    assert.ok(!/var\(--c-d/.test(svg), `${caso}: queda verde en la mesa 3D`);
+  }
+});

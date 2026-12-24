@@ -12,8 +12,8 @@
  * Colores (un color por magnitud en las seis ideas): turquesa (i) la primera distancia de la condición (d₁, PF, PF₁, el
  * eje x′); naranja (o) la segunda (d₂, PD, PF₂, el eje y′); violeta (f) lo que fija el tamaño (r, p, a), el punto de
  * contacto y Δ; carmín (h) la distancia c del centro al foco y el ángulo θ del giro, que no salen juntos; b, e y las
- * curvas van en tinta. Verde no se usa en las ideas (va junto al naranja). Las mesas del laboratorio conservan sus
- * colores de antes (no se tocan).
+ * curvas van en tinta. Verde no se usa en las ideas (va junto al naranja). Las mesas del laboratorio usan la misma
+ * tabla (24 dic 2026, decisión de Karma): solo cambiaron sus colores; ids, controles, retos y lecturas siguen igual.
  *
  * Errores: los códigos de la investigación (D-*, S-*, H-*); los que llevan H son hipótesis de distractor, sin medir.
  * Toda cónica que sale de un generador existe: a > c en la elipse, b real en la hipérbola, radio positivo, el foco del
@@ -29,9 +29,12 @@
 })(typeof self !== 'undefined' ? self : this, function (Kit, MCo, DD) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
-  // Fichas de color de las mesas del laboratorio (se conservan como estaban).
-  const PF = { v: 'c-i', t: 'PF' }, PF1 = { sub: [{ v: 'c-i', t: 'PF' }, '1'] }, PF2 = { sub: [{ v: 'c-d', t: 'PF' }, '2'] }, PD = { v: 'c-d', t: 'PD' };
-  const p = { v: 'c-o', t: 'p' }, b = { v: 'c-o', t: 'b' };
+  // Fichas de color de las mesas del laboratorio: los mismos colores que en la teoría (TOKC, más abajo; 24 dic 2026).
+  // b y e van en tinta, sin ficha.
+  const PF = { v: 'c-i', t: 'PF' }, PF1 = { sub: [{ v: 'c-i', t: 'PF' }, '1'] }, PF2 = { sub: [{ v: 'c-o', t: 'PF' }, '2'] }, PD = { v: 'c-o', t: 'PD' };
+  const p = { v: 'c-f', t: 'p' }, b = 'b', LA = { v: 'c-f', t: 'a' }, LC = { v: 'c-h', t: 'c' }, DOSA = { v: 'c-f', t: '2a' }, DELTA = { v: 'c-f', t: 'Δ' };
+  // La pieza 3D de Dandelin pinta por omisión PF₂, PD y F₂ en verde y 2a en naranja: la mesa le pide los de la teoría.
+  const COLORES_DANDELIN = { 'c-d': 'c-o', 'c-o': 'c-f', directriz: 'tinta' };
   const RAD = Math.PI / 180;
   const sen = g => Math.sin(g * RAD), cos = g => Math.cos(g * RAD);
   const SEP = '   ·   ';
@@ -1285,8 +1288,8 @@
     return {
       ventana: VL1, numeros: 1,
       curvas: [{ puntos: curva(x => [x, x * x / (4 * pv)], -Math.min(4, X), Math.min(4, X)), color: 'h', discontinua: true }],
-      rectas: [{ y: -pv, color: 'd' }],
-      segmentos: [{ de: [val.x, val.y], a: [0, pv], color: 'i' }, { de: [val.x, val.y], a: [val.x, -pv], color: 'd' }],
+      rectas: [{ y: -pv, color: 'tinta' }],
+      segmentos: [{ de: [val.x, val.y], a: [0, pv], color: 'i' }, { de: [val.x, val.y], a: [val.x, -pv], color: 'o' }],
       // El nombre del foco se aparta de su manija.
       puntos: [{ x: 0, y: pv }, { x: val.x, y: val.y, color: ok ? 'h' : undefined, rotulo: 'P', lado: val.x >= 0 ? 'e' : 'o' }],
       rotulos: [{ x: -0.35, y: pv + 0.3, texto: 'F', ancla: 'end' }],
@@ -1304,7 +1307,7 @@
     return {
       ventana: VL2, numeros: 1,
       curvas: corta ? [] : [{ puntos: curva(t => [val.a * Math.cos(t), bv * Math.sin(t)], 0, 2 * Math.PI), color: 'h' }],
-      segmentos: corta ? [{ de: [-val.c, 0], a: P, color: 'i' }] : [{ de: P, a: [-val.c, 0], color: 'i' }, { de: P, a: [val.c, 0], color: 'd' }],
+      segmentos: corta ? [{ de: [-val.c, 0], a: P, color: 'i' }] : [{ de: P, a: [-val.c, 0], color: 'i' }, { de: P, a: [val.c, 0], color: 'o' }],
       puntos: F.concat([{ x: P[0], y: P[1], rotulo: 'P', lado: P[1] >= 0 ? 'n' : 's' }]),
       alt: corta ? `Cuerda de ${f(2 * val.a)} y focos a ${f(2 * val.c)}: la cuerda no alcanza, no hay curva`
         : `Elipse de cuerda 2a = ${f(2 * val.a)} y focos en más y menos ${f(val.c)}; semieje menor ${f(bv)}`,
@@ -1383,11 +1386,11 @@
   const ELIPSES = ['elipse', 'alargada'];
   const sub = (c, t, i) => ({ sub: [{ v: c, t }, i] });
   function lecturaEsferas(v) {
-    const e = esfDe(v), M = e.medidas, eT = [{ v: 'c-o', t: 'e' }, ` = ${f(e.e)}`];
-    if (e.tipo === 'circunferencia') return [sub('c-i', 'PF', '1'), ' = ', sub('c-d', 'PF', '2'), ` = r = ${f(M.PF1)}`, SEP, ...eT];
-    if (e.tipo === 'parabola') return [PF, ' = ', PD, ` = ${f(M.PF1)}`, SEP, { v: 'c-o', t: 'e' }, ' = 1'];
-    if (e.tipo === 'hiperbola') return [sub('c-d', 'PF', '2'), ' − ', sub('c-i', 'PF', '1'), ' = ', { v: 'c-o', t: '2a' }, SEP, `${f(M.PF2)} − ${f(M.PF1)} ≈ ${f(M.dif)}`, SEP, ...eT];
-    return [sub('c-i', 'PF', '1'), ' + ', sub('c-d', 'PF', '2'), ' = ', { v: 'c-o', t: '2a' }, SEP, `${f(M.PF1)} + ${f(M.PF2)} ≈ ${f(M.suma)}`, SEP, ...eT];   // e también aquí: dos retos piden compararla
+    const e = esfDe(v), M = e.medidas, eT = ['e', ` = ${f(e.e)}`];
+    if (e.tipo === 'circunferencia') return [sub('c-i', 'PF', '1'), ' = ', sub('c-o', 'PF', '2'), ' = ', { v: 'c-f', t: 'r' }, ` = ${f(M.PF1)}`, SEP, ...eT];
+    if (e.tipo === 'parabola') return [PF, ' = ', PD, ` = ${f(M.PF1)}`, SEP, 'e', ' = 1'];
+    if (e.tipo === 'hiperbola') return [sub('c-o', 'PF', '2'), ' − ', sub('c-i', 'PF', '1'), ' = ', DOSA, SEP, `${f(M.PF2)} − ${f(M.PF1)} ≈ ${f(M.dif)}`, SEP, ...eT];
+    return [sub('c-i', 'PF', '1'), ' + ', sub('c-o', 'PF', '2'), ' = ', DOSA, SEP, `${f(M.PF1)} + ${f(M.PF2)} ≈ ${f(M.suma)}`, SEP, ...eT];   // e también aquí: dos retos piden compararla
   }
   const mesaEsferas = {
     id: 'esferas-dandelin', titulo: 'Las esferas del cono', pieza: 'trig-dandelin-3d',
@@ -1398,7 +1401,7 @@
       { id: 't', etiqueta: 'P recorre la curva', color: 'c-h', min: 0, max: 100, paso: 2.5, inicio: 0, unidad: '%', decimales: 1,
         auto: { velocidad: 8, modo: 'repite' } },
     ],
-    dibujo: v => ({ datos: { caso: v.caso, d: v.d, t: v.t / 100 }, estado: {} }),
+    dibujo: v => ({ datos: { caso: v.caso, d: v.d, t: v.t / 100, colores: COLORES_DANDELIN }, estado: {} }),
     lectura: lecturaEsferas,
     invitaciones: [
       { texto: 'En la elipse, deja P donde PF₁ y PF₂ midan lo mismo.',
@@ -1510,7 +1513,7 @@
         controles: [
           { id: 'x', etiqueta: 'x de P', min: -3.5, max: 3.5, paso: 0.25, inicio: 2, decimales: 2 },
           { id: 'y', etiqueta: 'y de P', min: -2, max: 4.5, paso: 0.25, inicio: 1, decimales: 2 },
-          { id: 'p', etiqueta: 'p', color: 'c-o', min: 0.5, max: 2, paso: 0.25, inicio: 1, decimales: 2 },
+          { id: 'p', etiqueta: 'p', color: 'c-f', min: 0.5, max: 2, paso: 0.25, inicio: 1, decimales: 2 },
         ],
         dibujo: val => ({ datos: focoLibre(val), estado: {} }),
         lectura: val => {
@@ -1521,7 +1524,7 @@
           { id: 'punto-p', etiqueta: 'punto P', color: 'c-h',
             donde: val => TP().enPx(focoLibre(val), val.x, val.y),
             mover: (pt, val) => TP().delPx(focoLibre(val), pt) },
-          { id: 'foco', etiqueta: 'foco F: cambia p', color: 'c-o',
+          { id: 'foco', etiqueta: 'foco F: cambia p', color: 'c-f',
             donde: val => TP().enPx(focoLibre(val), 0, val.p),
             mover: (pt, val) => ({ p: TP().delPx(focoLibre(val), pt).y }) },
         ],
@@ -1545,14 +1548,14 @@
         id: 'cuerda-libre', titulo: 'Cuerda y focos libres', pieza: 'trig-plano',
         consigna: 'Cambia el largo de la cuerda 2a y separa los focos. ¿Qué pasa cuando c llega a a? ¿Y si la cuerda no alcanza?',
         controles: [
-          { id: 'a', etiqueta: 'a', color: 'c-o', min: 2, max: 6, paso: 0.5, inicio: 5, decimales: 1 },
-          { id: 'c', etiqueta: 'c', color: 'c-o', min: 0, max: 6, paso: 0.5, inicio: 3, decimales: 1 },
+          { id: 'a', etiqueta: 'a', color: 'c-f', min: 2, max: 6, paso: 0.5, inicio: 5, decimales: 1 },
+          { id: 'c', etiqueta: 'c', color: 'c-h', min: 0, max: 6, paso: 0.5, inicio: 3, decimales: 1 },
           { id: 't', etiqueta: 'lápiz P', min: 0, max: 350, paso: 10, inicio: 60, unidad: '°', decimales: 0 },
         ],
         dibujo: val => ({ datos: cuerdaLibre(val), estado: {} }),
         lectura: val => {
-          if (val.c > val.a + 1e-9) return [`2a = ${f(2 * val.a)} < 2c = ${f(2 * val.c)}: ningún punto`];
-          if (Math.abs(val.c - val.a) < 1e-9) return [`a = c = ${f(val.a)}: el segmento F₁F₂`];
+          if (val.c > val.a + 1e-9) return [DOSA, ` = ${f(2 * val.a)} < 2`, LC, ` = ${f(2 * val.c)}: ningún punto`];
+          if (Math.abs(val.c - val.a) < 1e-9) return [LA, ' = ', LC, ` = ${f(val.a)}: el segmento F₁F₂`];
           const P = puntaCuerda(val), d1 = Math.hypot(P[0] + val.c, P[1]);
           return [PF1, ' + ', PF2, ` ≈ ${f(d1)} + ${f(2 * val.a - d1)}`, SEP, b, ` ≈ ${f(bDe(val))}`];
         },
@@ -1567,7 +1570,7 @@
               if (bv < 1e-9) { const g = gr(Math.acos(Math.max(-1, Math.min(1, q.x / val.a)))); return { t: sen(val.t) >= -1e-9 ? g : 360 - g }; }
               return { t: angExc(q.x / val.a, q.y / bv) };
             } },
-          { id: 'foco-2', etiqueta: 'foco F₂: cambia c', color: 'c-o',
+          { id: 'foco-2', etiqueta: 'foco F₂: cambia c', color: 'c-h',
             donde: val => TP().enPx(cuerdaLibre(val), val.c, 0),
             mover: (pt, val) => ({ c: TP().delPx(cuerdaLibre(val), pt).x }) },
         ],
@@ -1600,7 +1603,7 @@
         dibujo: val => ({ datos: rectaLibre(val), estado: {} }),
         lectura: val => {
           const D = deltaRP(val);
-          return [`Δ = ${f(D, 3)}`, SEP, D > 1e-9 ? 'dos cortes' : D < -1e-9 ? 'ningún corte' : `tangente: k = −m² = ${f(val.k, 4)}`];
+          return [DELTA, ` = ${f(D, 3)}`, SEP, D > 1e-9 ? 'dos cortes' : D < -1e-9 ? 'ningún corte' : `tangente: k = −m² = ${f(val.k, 4)}`];
         },
         arrastres: [
           { id: 'corte-k', etiqueta: 'corte con el eje y: cambia k', color: 'c-o',
