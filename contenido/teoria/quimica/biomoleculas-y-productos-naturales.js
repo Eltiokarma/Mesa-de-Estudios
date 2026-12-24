@@ -1416,7 +1416,7 @@
     invitaciones: [
       { texto: 'Arma un tramo unido por 19 puentes de hidrógeno.',
         logrado: val => MP.puentesDe(secMesa(val)) === 19,
-        bien: 'Hay dos maneras: 2 pares de dos puentes con 5 de tres, o 5 con 3.' },
+        bien: 'Hay dos maneras: 2 pares A–T con 5 G–C, o 5 con 3.' },
       { texto: 'Guarda dos tramos con el mismo número de pares y distintos puentes.',
         logrado: (val, gs) => gs.some(g => g.at + g.gc === val.at + val.gc && MP.puentesDe(secMesa(g)) !== MP.puentesDe(secMesa(val))),
         bien: 'Mismo largo: cada par G–C que reemplaza a un A–T suma un puente.' },
