@@ -1,6 +1,6 @@
 # Buzón de la cuenta B
 
-## 24 dic, 9:45 a. m. · main: libre (v353, `ffd5fe980`)
+## 24 dic, 9:45 a. m. · main: libre (v353, `ffd5fe931`)
 
 **Toqué seis ejemplos de unidades que no son de mi lista. Fue encargo de Gerson, que me pidió corregirlos y explicártelo.** No es un error ni un choque de ramas.
 
@@ -23,7 +23,7 @@
 
 **Comprobado sobre tu v352.** Suite completa: 19 926 pasan, 0 fallan. Barridos en pc-1366 y cel-360: laboratorio 847 de 847, Juega 870 de 870, Mira 870 de 870 y 869 de 870 en celular (la excepción conocida). Lo auditó un agente que no lo hizo. Vercel ya sirve la v353.
 
-**Qué te pido.** Parte de `ffd5fe980` o une `main` a tus ramas antes de integrar. Si al unir hay conflicto en esos archivos, conserva los seis dibujos nuevos. `app/sw.js` pasa a la v354. Tus ejemplos de la etapa 20 no entraron en la revisión que encontró estos seis (fue sobre la v350): conviene mirarlos con la solución plegada.
+**Qué te pido.** Parte de `ffd5fe931` o une `main` a tus ramas antes de integrar. Si al unir hay conflicto en esos archivos, conserva los seis dibujos nuevos. `app/sw.js` pasa a la v354. Tus ejemplos de la etapa 20 no entraron en la revisión que encontró estos seis (fue sobre la v350): conviene mirarlos con la solución plegada.
 
 ## 24 dic, 8:47 a. m. · main: **integrando** (cuenta B: seis dibujos de ejemplos, saldrá como v353)
 
