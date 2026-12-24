@@ -201,6 +201,21 @@ Sala.objeto = (el, op) => {
   return { cuadros: n, cuadro: () => c, grados: () => Math.round(k() * 360 / n), girar: x => { c = x; pintar(); }, alGirar: f => { avisar = f; }, parar, soltar: parar };
 };
 
+// Un dibujo plano con cuerpo: el mismo SVG repetido en capas, la de adelante con sus colores y las de atrás en sombra.
+// Sirve para los dibujos de unidad (app/dibujos/): los 158 toman volumen sin volver a dibujarlos.
+Sala.relieve = (svg, capas = 5, paso = 3) => `<span class="relieve">${Array.from({ length: capas }, (_, i) => `<span class="capa${i === capas - 1 ? ' frente' : ''}" style="transform:translateZ(${(i - capas + 1) * paso}px)"${i === capas - 1 ? '' : ' aria-hidden="true"'}>${svg}</span>`).join('')}</span>`;
+// La misma figura, parada sobre la mesa y girable. Devuelve lo que Sala.aro necesita. Gira hasta 60° por lado: de canto no dice nada.
+Sala.escultura = (el, svg, op = {}) => {
+  el.classList.add('escultura'); el.innerHTML = Sala.relieve(svg, op.capas || 9, op.paso || 3);
+  const r = el.firstElementChild, TOPE = 60, G = 5; let c = op.inicio === undefined ? -4 : op.inicio, g = null, avisar = () => {};
+  const pintar = () => { r.style.transform = `rotateY(${(c * G).toFixed(1)}deg)`; avisar(); };
+  const api = { cuadros: 24, cuadro: () => c, grados: () => (Math.round(c * G) + 360) % 360, girar: x => { c = Math.max(-TOPE / G, Math.min(TOPE / G, x)); pintar(); }, alGirar: f => { avisar = f; }, parar() {}, soltar() {} };
+  el.addEventListener('pointerdown', e => { g = { x: e.clientX, c }; el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', e => { if (g) api.girar(g.c + (e.clientX - g.x) / 12); });
+  el.addEventListener('pointerup', () => { g = null; }); el.addEventListener('pointercancel', () => { g = null; });
+  pintar(); return api;
+};
+
 // El aro bajo el objeto: se arrastra su perilla (o se usan las flechas) para girarlo. Va aparte del arco, así deslizar
 // sobre los paneles siempre cambia de panel y nunca gira el objeto sin querer.
 Sala.aro = (el, objeto, alt) => {

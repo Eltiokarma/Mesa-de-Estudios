@@ -123,7 +123,8 @@ const ctxSala = () => ({ $app, cat, est, esc, guardar, registrar, marcarDia, rac
   seguir: () => { const d = [est.proximo, est.ultima].find(x => x && diasDesde(x.fecha) <= 21 && tituloRuta(x.hash)); const c = d && cursoDeRuta(d.hash); return d ? { hash: d.hash, titulo: tituloRuta(d.hash), curso: c && c.id } : null; },
   visitar: u => { sessionStorage.setItem('ultima-unidad', u.id); if (!est.vistas[u.id]) { est.vistas[u.id] = hoy(); guardar(); } },
   marcar: u => { est.marcadas = est.marcadas || {}; const on = !est.marcadas[u.id]; if (on) { est.marcadas[u.id] = hoy(); marcarDia(); } else delete est.marcadas[u.id]; ixAvance = null; guardar(); return on; },
-  apertura: (u, hueco) => Promise.all([modulo('apertura'), script(u.apertura)]).then(() => { const def = (window.Aperturas || {})[u.id]; if (def && hueco.isConnected) Apertura.pintar(hueco, def, { abierta: false }); else hueco.remove(); }, () => hueco.remove()) });
+  apertura: u => Promise.all([modulo('apertura'), script(u.apertura)]).then(() => (window.Aperturas || {})[u.id]), pintarApertura: (hueco, def) => Apertura.pintar(hueco, def, { abierta: true }),
+  salidas: () => avisosSalida().map(({ c, href }) => ({ nombre: c.nombre, href })), repaso: () => { sembrarRepaso(); if (!window.Repaso || !est.repaso || !Object.keys(est.repaso).length) return 0; const h = Repaso.fechaLocal(Date.now()); return Math.min(Repaso.pendientes(est, h).length, Repaso.quedanHoy(est, h)); } });
 
 // ---------- Catálogo ----------
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
