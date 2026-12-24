@@ -15,8 +15,8 @@
 .pl-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ---------- La vista ---------- */
-.pl-vista{position:relative;display:grid;min-width:0}
-.pl-vista>*{grid-area:1/1;min-width:0}
+.pl-vista:has(>.pl-frente){position:relative;display:grid;min-width:0}
+.pl-vista:has(>.pl-frente)>*{grid-area:1/1;min-width:0}
 .pl-frente{transition:opacity .2s linear}
 .pl-frente.guardado{visibility:hidden}
 .pl-dibujo svg{display:block;width:100%;height:auto;max-height:var(--pl-alto,46dvh);margin:0 auto}
@@ -37,7 +37,7 @@
   transform:translateZ(calc((var(--n) - 1)/-2*var(--paso)*var(--sep))) rotateY(-90deg);background:repeating-linear-gradient(90deg,var(--c-h) 0 5px,transparent 5px 9px)}
 .pl-nombres{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 4px;z-index:1}
 @media (max-width:480px){.pl-nombres:has(:nth-child(4)){display:grid;grid-template-columns:1fr 1fr}.pl-nombre{justify-content:center}}
-.pl-vista>.pl-nombres{grid-area:2/1;padding-top:8px}
+.pl-vista:has(>.pl-frente)>.pl-nombres{grid-area:2/1;padding-top:8px}
 .pl-nombre{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:4px 13px;border-radius:999px;border:1.5px solid var(--pl-filo);background:var(--pl-cara-2);color:var(--pl-tinta);font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;cursor:pointer}
 .pl-nombre i{width:11px;height:11px;border-radius:50%;background:var(--cv,var(--pl-suave))}
 .pl-nombre[aria-pressed=true]{background:var(--pl-tinta);color:#231f1c;border-color:var(--pl-tinta)}
@@ -104,11 +104,11 @@
 
 /* ---------- Dentro de la teoría (app/sala/plano-sala.js) ---------- */
 .te-figcaja.pl{background:none}
-.pl-vista>.pl-barra{grid-area:3/1;display:flex;justify-content:center;padding-top:8px}
-.pl-vista>.pl-barra:empty,.te-lupa .pl-barra,.te-lupa .pl-nombres{display:none}
+.pl-vista:has(>.pl-frente)>.pl-barra{grid-area:3/1;display:flex;justify-content:center;padding-top:8px}
+.pl-vista:has(>.pl-frente)>.pl-barra:empty,.te-lupa .pl-barra,.te-lupa .pl-nombres{display:none}
 .pl-accion{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--pl-filo);background:var(--pl-cara-2);color:var(--pl-tinta);font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;cursor:pointer}
 .pl-accion[aria-pressed=true]{background:var(--pl-tinta);color:#231f1c;border-color:var(--pl-tinta)}
-.te-fig.pl-vista{place-items:stretch;width:100%}
+.te-fig.pl-vista:has(>.pl-frente){place-items:stretch;width:100%}
 .te-fig.pl-vista .pl-dibujo svg{max-width:520px}
 .te-fig.pl-vista .pl-lam svg{max-width:none}
 .pl-vista.compara>.pl-frente,.pl-vista.compara>.pl-pila{visibility:hidden}
