@@ -55,14 +55,16 @@ function vSala(x) {
   consola(PRINCIPAL, 'sala', 'Secciones', `<div class="pendientes">${x.salidas().map(z => `<a class="sala-seguir" href="${esc(z.href)}"><b>Prueba de salida de ${esc(z.nombre)}</b></a>`).join('')}${x.repaso() ? `<a class="sala-seguir" href="#/repaso"><span>Repaso de hoy:</span><b>${plural(x.repaso(), 'pregunta', 'preguntas')}</b></a>` : ''}</div>` + mando('Panel'));
   e.nivel('sala');
   const lugar = atarMando(n, true);
-  let espera = 0, obj = null;
+  let espera = 0, cambia = 0, puesto = false, obj = null;
+  // El cuarto cambia cuando el arco se queda quieto: dos fondos a pantalla completa en pleno movimiento daban tirones.
+  const cuarto = id => { clearTimeout(cambia); if (!puesto) { puesto = true; return e.curso(id); } cambia = setTimeout(() => e && e.curso(id), 320); };
   // El aro va a los pies del objeto: justo encima del texto del panel de frente.
   const ponerAro = () => { const a = e.piso.querySelector('.aro'), p = e.piso.querySelector('.arco-item.centro .pie'); if (!a || !p) return;
     const li = p.closest('.arco-item'); a.style.top = `${e.piso.clientHeight / 2 - li.offsetHeight / 2 + p.offsetTop - 44}px`; };
   const alCentro = k => {
     const c = cs[k - m], aro = e.piso.querySelector('.aro'); clearTimeout(espera); if (aro) aro.hidden = true;
-    if (!c) { sessionStorage.removeItem('sala-curso'); e.curso(l.c.id); lugar(k, 'Tu lección', 'Los cursos están a los lados'); e.decir(`Tu lección: ${l.u.nombre}, de ${l.c.nombre}`); return; }
-    sessionStorage.setItem('sala-curso', c.id); e.curso(c.id);
+    if (!c) { sessionStorage.removeItem('sala-curso'); cuarto(l.c.id); lugar(k, 'Tu lección', 'Los cursos están a los lados'); e.decir(`Tu lección: ${l.u.nombre}, de ${l.c.nombre}`); return; }
+    sessionStorage.setItem('sala-curso', c.id); cuarto(c.id);
     lugar(k, c.nombre, `Curso ${k - m + 1} de ${cs.length}`); e.decir(`${c.nombre}, curso ${k - m + 1} de ${cs.length}`);
     espera = setTimeout(() => {   // la vuelta completa se baja solo del curso en el que te quedas
       const li = e.piso.querySelector(`.arco-item[data-k="${k}"] .obj`); if (!li || !aro) return;
@@ -71,7 +73,7 @@ function vSala(x) {
       ponerAro(); aro.hidden = false; S.aro(aro, obj, `Girar el objeto de ${c.nombre}`);
     }, 450);
   };
-  borrador.push(() => { clearTimeout(espera); if (obj) obj.soltar(); });
+  borrador.push(() => { clearTimeout(espera); clearTimeout(cambia); if (obj) obj.soltar(); });
   return { pintar() {
     e.piso.innerHTML = '<div class="nivel-s" style="position:absolute;inset:0"><div class="riel-s"></div><div class="aro" hidden></div></div>';
     const mueve = pos => e.paralaje(-14 * Math.sin(pos * Math.PI * 2 / n));
