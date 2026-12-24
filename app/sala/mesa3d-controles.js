@@ -53,7 +53,7 @@
     let v = c.inicio, max = c.max, dedo = null;
     const mover = (n, fin) => { const x = Math.min(max, limpiar(c, n)); if (x !== v || fin) { if (x !== v) tic(); v = x; op.alMover(x, fin); } };
     giro.addEventListener('pointerdown', e => { if (el.classList.contains('quieta')) return; e.preventDefault(); giro.focus({ preventScroll: true }); giro.setPointerCapture(e.pointerId); dedo = { id: e.pointerId, x: e.clientX, y: e.clientY, v }; el.classList.add('tomada'); op.alTocar && op.alTocar(); });
-    giro.addEventListener('pointermove', e => { if (dedo && e.pointerId === dedo.id) mover(porArrastre(c, dedo.v, e.clientX - dedo.x, e.clientY - dedo.y), false); });
+    giro.addEventListener('pointermove', e => { if (!dedo || e.pointerId !== dedo.id) return; const d = e.clientX - dedo.x - (e.clientY - dedo.y); aro(Math.max(0, Math.min(parte(c, max), parte(c, dedo.v) + d / RECORRIDO))); mover(porArrastre(c, dedo.v, e.clientX - dedo.x, e.clientY - dedo.y), false); });
     const suelta = e => { if (!dedo || e.pointerId !== dedo.id) return; dedo = null; el.classList.remove('tomada'); mover(v, true); };
     giro.addEventListener('pointerup', suelta); giro.addEventListener('pointercancel', suelta);
     giro.addEventListener('keydown', e => {
@@ -70,11 +70,15 @@
     }
     const play = el.querySelector('.m3-play');
     if (play) play.addEventListener('click', () => op.alPlay());
-    const poner = (n, o = {}) => {
-      v = n; if (o.max !== undefined) max = o.max;
-      const p = parte(c, n);
+    // El aro: con el dedo encima sigue al dedo; suelto, marca el valor.
+    const aro = p => {
       lleno.setAttribute('d', p > 0.002 ? arco(-135, Math.max(-134.5, angulo(p)), 38) : '');
       muesca.style.transform = `rotate(${angulo(p).toFixed(1)}deg)`;
+    };
+    const poner = (n, o = {}) => {
+      if (o.arco) { aro(parte(c, n)); return; }
+      v = n; if (o.max !== undefined) max = o.max;
+      if (!dedo) aro(parte(c, n));
       const t = `${numero(c, n)}${c.unidad ? (c.unidad === '°' ? '°' : ` ${c.unidad}`) : ''}`;
       if (val.dataset.t !== t) { val.dataset.t = t; val.innerHTML = `${numero(c, n)}${c.unidad ? `<small>${c.unidad === '°' ? '°' : `\u202f${esc(c.unidad)}`}</small>` : ''}`; }
       if (!o.corriendo) { giro.setAttribute('aria-valuenow', n); giro.setAttribute('aria-valuetext', t); }
