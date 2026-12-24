@@ -96,7 +96,8 @@
 /* ---------- Objeto que se gira ---------- */
 .objeto{position:relative;background-repeat:no-repeat}
 .objeto.se-arrastra{touch-action:pan-y;cursor:grab}.objeto.se-arrastra:active{cursor:grabbing}
-.aro{position:absolute;width:200px;height:56px;pointer-events:none}
+.aro{position:absolute;left:50%;margin-left:-100px;width:200px;height:56px;pointer-events:none;z-index:120}
+.aro[hidden]{display:none}
 .aro svg:first-child{display:block;width:100%;fill:none;stroke:var(--s-filo-2);stroke-width:1.5}
 .aro svg:first-child path{stroke:var(--luz);stroke-width:2.5}
 .aro-perilla{position:absolute;left:50%;top:19px;margin-left:-22px;width:44px;height:44px;border-radius:50%;border:1px solid var(--s-filo-2);background:var(--s-panel-2);color:var(--luz);

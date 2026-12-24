@@ -32,3 +32,7 @@ test('las tintas pasan AA sobre todas las superficies y la luz de cada curso sir
   assert.equal(cursos.length, 8);
   for (const [, id, luz, tinta] of cursos) { assert.ok(contraste(luz, tinta) >= 7, id); assert.ok(contraste(luz, v('--s-panel-2')) >= 4.5, id); }
 });
+test('un arco que da la vuelta muestra cada panel por el lado más cercano', () => {
+  assert.equal(Sala.lado(7, 0, 8, true), -1); assert.equal(Sala.lado(0, 7, 8, true), 1); assert.equal(Sala.lado(1, 8, 8, true), 1);
+  assert.equal(Sala.lado(7, 0, 8, false), 7); assert.equal(Sala.destino(-1.4, 0, 8, true), -1);
+});
