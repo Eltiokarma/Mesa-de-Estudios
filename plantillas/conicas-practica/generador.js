@@ -335,10 +335,10 @@
     const r = rng.entero(2, 9), clase = rng.entero(0, 2), k = sg(rng) * (clase === 0 ? rng.entero(r + 1, r + 4) : clase === 1 ? r : rng.entero(1, r - 1));
     const t = ['ninguno', 'uno', 'dos'], bien = t[clase];
     return {
-      enunciado: [`Una rueda de borde x² + y² = ${f(r * r)} y una tabla que sigue la recta y = ${f(k)}.`], pregunta: ['¿Cuántos puntos comparten?'], datos: [D.sust, 'x² = un número negativo no tiene solución; x² = 0 tiene una sola'], correcta: bien,
+      enunciado: [`El borde de una rueda cumple x² + y² = ${f(r * r)}, y una tabla sigue la recta y = ${f(k)}.`], pregunta: ['¿Cuántos puntos comparten?'], datos: [D.sust, 'x² = un número negativo no tiene solución; x² = 0 tiene una sola'], correcta: bien,
       errores: [0, 1, 2].filter(j => j !== clase).map(j => et(j === 1 ? 'H-TANG' : 'H-DISC', t[j], `reemplazar la recta y llegar a x² = ${f(r * r - k * k)}`, `se pensó que esa ecuación tiene ${['ninguna solución', 'una sola solución', 'dos soluciones'][j]}`))
         .concat([et('H-CLASE', 'infinitos', 'comparar las dos ecuaciones', 'una recta y una circunferencia comparten a lo más dos puntos')]),
-      solucion: [[`Al reemplazar y = ${f(k)}: x² = ${f(r * r)} − ${f(k * k)} = ${f(r * r - k * k)}.`], ['Por eso comparten ', Tp(bien), clase === 1 ? ' punto.' : ' puntos.']], _datos: { r, k },
+      solucion: [[`Al reemplazar y = ${f(k)}: x² = ${f(r * r)} − ${f(k * k)} = ${f(r * r - k * k)}.`], [`Esa ecuación ${['no tiene solución', 'tiene una sola solución', 'tiene dos soluciones'][clase]}: la respuesta es `, Tp(bien), '.']], _datos: { r, k },
     };
   }
   function tangente(rng) {
@@ -373,6 +373,9 @@
   function indicador(rng) {
     const A = noCero(rng, -5, 6), B = noCero(rng, -8, 8), C = noCero(rng, -5, 6), I = B * B - 4 * A * C;
     if (A === 1 && B === 4 && C === 1) return null;
+    // La curva existe (segunda auditoría, 24 dic): con el número suelto negativo, I = 0 da dos rectas o nada, y una
+    // elipse (I < 0) con A negativo no tiene ningún punto.
+    if (I === 0 || (I < 0 && A < 0)) return null;
     return {
       enunciado: [`Una curva cumple ${ecG(A, B, C, -rng.entero(1, 9))}.`], pregunta: ['¿Cuánto vale I = B² − 4AC?'], datos: [D.gen], correcta: I,
       errores: [
