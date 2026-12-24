@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark"><head><meta charset="utf-8"><title>Mesa en 3D</title>
+<meta name="claude:search" content="Prueba privada de una interfaz espacial para una app de estudio: una sala oscura con ocho cursos en arco, cada uno con un objeto 3D que se gira. Se entra a un curso, se elige un tema y se trabaja sobre una mesa con teoría, ejemplos, laboratorio y ejercicios.">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#14110f">
+<style>/* Sistema de diseño mínimo de la app (cáscara: inicio, cursos, progreso, perfil).
+   Regla: el morado y el lima de la marca viven solo aquí. Dentro de una escena, los
+   colores son de las variables (regla 4 de CLAUDE.md) y la marca no aparece. */
+:root{
+  /* Dirección "acogedora" (decisión de Gerson, 5 nov 2026): crema, lavanda y rosa bombón, sombras cálidas. */
+  --bg:#fbf3ec; --card:#fffaf6; --ink:#2d2340; --muted:#716579; --line:#efe3dc;
+  --brand:#7f5ae0; --brand-2:#a58cf0; --brand-ink:#ffffff; --brand-soft:#efe6ff;
+  --acento:#ffd3e2; --acento-ink:#5c1f3d; --ok:#1f9d6b; --warn:#e5484d;
+  /* Colores de variables: los mismos de las escenas (regla 4). Solo se usan en enunciados y soluciones. */
+  --c-o:#a95300; --c-i:#07746e; --c-h:#c02a5c; --c-d:#3d6b0c; --c-f:#6b3dbd;
+  --radius:28px; --radius-s:20px; --shadow:0 1px 2px rgba(92,52,110,.05),0 10px 28px rgba(92,52,110,.09);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1d1626; --card:#2a2135; --ink:#f1ebf7; --muted:#a99cb8; --line:#3a2f48;
+  --brand:#9b7ff2; --brand-2:#7f5ae0; --brand-ink:#ffffff; --brand-soft:#3a2d55;
+  --acento:#c9b3ff; --acento-ink:#2b1838; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.28); color-scheme:dark;
+  --c-o:#f0a04a; --c-i:#3dcdc3; --c-h:#f17384; --c-d:#a3d65e; --c-f:#ab8cf2 }}
+:root[data-theme="dark"]{
+  --bg:#1d1626; --card:#2a2135; --ink:#f1ebf7; --muted:#a99cb8; --line:#3a2f48;
+  --brand:#9b7ff2; --brand-2:#7f5ae0; --brand-ink:#ffffff; --brand-soft:#3a2d55;
+  --acento:#c9b3ff; --acento-ink:#2b1838; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.28); color-scheme:dark;
+  --c-o:#f0a04a; --c-i:#3dcdc3; --c-h:#f17384; --c-d:#a3d65e; --c-f:#ab8cf2 }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--font);min-height:100dvh}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+#app{max-width:560px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
+h1{font-size:26px;line-height:1.15;letter-spacing:-.02em;margin:0}
+h2{font-size:19px;letter-spacing:-.01em;margin:28px 0 12px;display:flex;justify-content:space-between;align-items:baseline}
+h2 a{font-size:14px;font-weight:500;color:var(--muted);text-decoration:none}
+.sub{color:var(--muted);font-size:14px;margin:2px 0 0}
+.saludo{display:flex;align-items:center;gap:12px}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--acento);color:var(--acento-ink);display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.reto{background:linear-gradient(135deg,var(--brand) 0%,#9471ea 100%);color:var(--brand-ink);border-radius:var(--radius);padding:20px;margin-top:20px;position:relative;overflow:hidden}
+.reto::after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.12)}
+.reto .etq{font-size:13px;opacity:.85;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.reto h3{font-size:21px;margin:6px 0 4px;letter-spacing:-.01em}
+.reto p{margin:0 0 16px;opacity:.9;font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:11px 18px;font-weight:700;text-decoration:none}
+.btn.blanco{background:#fff;color:#16132b}
+.btn.acento{background:var(--acento);color:var(--acento-ink)}
+.btn.morado{background:var(--brand);color:var(--brand-ink)}
+.btn.borde{background:transparent;border:1.5px solid var(--line)}
+.btn.ancho{width:100%;justify-content:center;padding:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--card);border-radius:var(--radius-s);box-shadow:var(--shadow);padding:14px 12px}
+.stat .n{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat .l{font-size:12px;color:var(--muted)}
+.stat .ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;margin-bottom:8px}
+.lista{display:grid;gap:10px}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:var(--radius-s);box-shadow:var(--shadow);padding:14px;text-decoration:none}
+.item .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;flex:none;background:var(--brand-soft)}
+.item .tx{flex:1;min-width:0}
+.item .t{font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.item .d{font-size:13px;color:var(--muted)}
+.item .der{font-size:13px;color:var(--muted);white-space:nowrap}
+.cursos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.curso{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;text-decoration:none;display:flex;flex-direction:column;gap:10px;min-height:150px}
+.curso .t{font-weight:800;font-size:17px;letter-spacing:-.01em}
+.curso .d{font-size:12px;color:var(--muted)}
+.barra{height:8px;background:var(--brand-soft);border-radius:999px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--brand);border-radius:999px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--brand-soft);color:var(--brand);margin-right:4px}
+.tag.acento{background:var(--acento);color:var(--acento-ink)}
+.tag.gris{background:var(--line);color:color-mix(in srgb,var(--muted) 70%,var(--ink))}
+.unidad{background:var(--card);border-radius:var(--radius-s);box-shadow:var(--shadow);padding:14px}
+.unidad .fila{display:flex;gap:10px;align-items:flex-start}
+.unidad .t{font-weight:700;flex:1}
+.unidad .temas{font-size:13px;color:var(--muted);margin:6px 0 10px}
+.unidad .acc{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.check{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;background:transparent;padding:0}
+.check.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.volver{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:var(--shadow);text-decoration:none;font-size:20px;margin-bottom:16px}
+.anillo{display:grid;place-items:center;margin:8px auto 4px}
+.anillo .n{font-size:44px;font-weight:800;letter-spacing:-.03em}
+.anillo .l{font-size:13px;color:var(--muted)}
+.aviso{background:var(--acento);color:var(--acento-ink);border-radius:999px;padding:12px 18px;font-weight:600;font-size:14px;margin:12px 0}
+.bienvenida{min-height:calc(100dvh - 40px);display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding-bottom:12px}
+.bienvenida .hero{background:var(--brand);color:var(--brand-ink);border-radius:32px;padding:28px 24px 26px;flex:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;position:relative;overflow:hidden}
+.bienvenida .hero h1{font-size:32px;color:#fff}
+.bienvenida .hero p{opacity:.9;margin:10px 0 0}
+.bienvenida svg.deco{display:block;width:100%;max-width:340px;align-self:center;margin:0 0 8px}
+.opciones{display:grid;gap:10px}
+.opcion{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:var(--radius-s);padding:14px;text-align:left;width:100%}
+.opcion.on{border-color:var(--brand);background:var(--brand-soft)}
+input[type=text]{width:100%;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:var(--radius-s);padding:14px}
+input[type=text]:focus{outline:none;border-color:var(--brand)}
+.vacio{color:var(--muted);text-align:center;padding:24px}
+#nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(528px,calc(100% - 24px));background:var(--card);border-radius:24px;box-shadow:0 10px 30px rgba(92,52,110,.16);display:grid;grid-template-columns:repeat(5,1fr);padding:8px}
+#nav[hidden]{display:none}
+#nav a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;font-size:11px;color:var(--muted);padding:6px 0;border-radius:16px}
+#nav a.on{color:var(--brand);background:var(--brand-soft);font-weight:700}
+#nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.curso,.item,.btn{transition:transform .15s}.curso:active,.item:active,.btn:active{transform:scale(.98)}}
+
+/* ---------- Práctica (formato predicciones) ---------- */
+.practica .etq-p{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.practica .enun{font-size:17px;margin:10px 0}
+.practica .preg{font-weight:700;font-size:17px;margin:12px 0}
+/* Figura de un problema generado (app/practica.js, figuraHTML): el SVG escala al ancho y usa la tinta del tema. */
+.fig-gen{margin:10px 0;color:var(--ink);text-align:center}
+.fig-gen svg{max-width:100%;height:auto;max-height:min(600px,75vh);font-family:inherit}
+.var{white-space:nowrap;font-weight:700;padding:0 4px;border-radius:6px;border-bottom:2px dotted currentColor}
+.var.largo{white-space:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.var.c-o{color:var(--c-o);background:color-mix(in srgb,var(--c-o) 8%,transparent)}
+.var.c-i{color:var(--c-i);background:color-mix(in srgb,var(--c-i) 8%,transparent)}
+.var.c-h{color:var(--c-h);background:color-mix(in srgb,var(--c-h) 8%,transparent)}
+.var.c-d{color:var(--c-d);background:color-mix(in srgb,var(--c-d) 8%,transparent)}
+.var.c-f{color:var(--c-f);background:color-mix(in srgb,var(--c-f) 8%,transparent)}
+.formula{font-weight:600;white-space:nowrap}
+.alts{display:grid;gap:10px;margin-top:6px}
+.alt{display:flex;align-items:center;gap:12px;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:var(--radius-s);padding:12px 14px;font-size:17px;font-weight:600}
+.alt .letra{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);font-size:14px;flex:none}
+.alt:not(:disabled):hover{border-color:var(--brand)}
+.alt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.alt.ok .letra{background:var(--ok);border-color:var(--ok);color:#fff}
+.alt.mal{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--card))}
+.alt.mal .letra{background:var(--warn);border-color:var(--warn);color:#fff}
+.alt:disabled{cursor:default;opacity:1;color:inherit}
+/* «No sé»: al final, sin letra, sobria (borde punteado y texto suave). Ocupa toda la fila. */
+.alt.nose{grid-column:1/-1;justify-content:center;border-style:dashed;background:transparent;color:var(--muted);font-weight:500;font-size:15px;padding:10px 14px}
+.alt.nose:not(:disabled):hover{border-color:var(--muted);color:var(--ink)}
+.alt.nose.elegida,.alt.nose.on,.alt.nose.ok{border-color:var(--muted);background:var(--line);color:var(--ink)}
+.retro{margin-top:16px;border-radius:var(--radius-s);padding:14px 16px}
+.retro.bien{background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.retro.malo{background:color-mix(in srgb,var(--warn) 10%,var(--card))}
+.retro.nose{background:color-mix(in srgb,var(--muted) 10%,var(--card))}
+.retro p{margin:8px 0 0}
+.sol-t{font-size:16px;margin:18px 0 6px}
+.sol{margin:0 0 16px;padding-left:22px;display:grid;gap:8px}
+.aviso a{color:inherit}
+.tabla{overflow-x:auto}
+.tabla table{width:100%;border-collapse:collapse;font-size:13px}
+.tabla th,.tabla td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.acciones-datos{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+kbd{font:600 12px/1 var(--font);border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:2px 6px;background:var(--card)}
+.solo-teclado{display:none;font-size:13px;color:var(--muted);margin:12px 0 0}
+#nav .marca{display:none}
+.col2>div>h2:first-child{margin-top:28px}
+
+/* ---------- Mouse y teclado (laboratorio de cómputo) ---------- */
+@media (hover:hover) and (pointer:fine){
+  .solo-teclado{display:block}
+  .curso:hover,.item:hover{box-shadow:0 1px 2px rgba(22,19,43,.05),0 12px 32px rgba(92,52,110,.14);transform:translateY(-1px)}
+  #nav a:not(.on):hover{color:var(--ink);background:var(--bg)}
+  .chip:not(.on):hover,.opcion:not(.on):hover{border-color:var(--brand-2)}
+}
+
+/* ---------- Pantalla grande (desde 900 px): menú lateral y columnas ---------- */
+@media (min-width:900px){
+  body.con-nav #app{max-width:none;margin:0 0 0 240px;padding:36px clamp(28px,4vw,56px) 48px}
+  body.con-nav #app>*{max-width:1080px}
+  #nav{left:0;top:0;bottom:0;transform:none;width:240px;border-radius:0;box-shadow:none;border-right:1px solid var(--line);
+    display:flex;flex-direction:column;gap:4px;padding:24px 14px}
+  #nav .marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;line-height:1.15;letter-spacing:-.01em;padding:0 8px 24px}
+  #nav .marca img{border-radius:10px}
+  #nav a{flex-direction:row;gap:12px;font-size:15px;padding:11px 14px;border-radius:14px}
+  h1{font-size:30px}
+  .col2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 32px;align-items:start}
+  .col2.inicio>div:last-child>h2:first-child{margin-top:20px}
+  .col2>div>h2.primero{margin-top:18px}
+  .cursos{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .lista.unidades{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  /* La práctica se lee mejor angosta, como una hoja. */
+  body[data-ruta="practica"] #app>*{max-width:760px}
+  .practica .enun,.practica .preg{font-size:18px}
+  .alts{grid-template-columns:1fr 1fr}
+  /* Bienvenida: la portada a la izquierda y el formulario a la derecha. */
+  body[data-ruta="bienvenida"] #app{max-width:1080px;padding:32px}
+  .bienvenida{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-auto-rows:min-content;gap:12px 40px;min-height:calc(100dvh - 64px);align-content:center}
+  .bienvenida .hero{grid-column:1;grid-row:1 / span 9;min-height:520px}
+  .bienvenida>:not(.hero){grid-column:2}
+}
+
+/* ---------- Lápiz y papel ---------- */
+details summary{cursor:pointer;font-weight:700;color:var(--brand)}
+details[open] summary{margin-bottom:8px}
+@media (min-width:900px){ .lista.papel{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start} }
+/* Lápiz y papel (22 dic 2026): el problema, sus datos y sus alternativas van en bloques; «Ver respuesta» mide 44 px. */
+.papel-enun{margin:8px 0 10px}
+.lista.papel .te-datos{margin:0 0 10px}
+.papel-alts{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px 10px}
+.papel-alts li{display:flex;align-items:baseline;gap:8px;min-width:0}
+.papel-alts b{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px}
+.papel-alts span{overflow-wrap:anywhere}
+.lista.papel details>summary{min-height:44px;display:flex;align-items:center;gap:8px}
+.lista.papel details>summary::before{content:'▸'}.lista.papel details[open]>summary::before{content:'▾'}
+.lista.papel details>summary::-webkit-details-marker{display:none}
+@media print{ .lista.papel details>summary{min-height:0} }
+@media screen{ .papel-ver:not([open])+.papel-alts{display:none} }   /* en la hoja impresa salen siempre */
+.papel-texto{margin:0 0 14px;padding:12px 14px;border-left:4px solid var(--line);font-size:16px;line-height:1.55}
+.papel-texto h3{margin:0 0 8px;font-size:17px}
+.papel-texto p{margin:0 0 10px}
+.papel-texto sup.n{font-size:11px;font-weight:700;color:var(--muted);margin-right:2px}
+.papel-preg{margin:0 0 12px;padding-left:22px}
+.papel-preg>li{margin-bottom:14px}
+.papel-preg p{margin:0 0 6px}
+.papel-previo{font-size:14px;padding:6px 10px;border-radius:8px;background:var(--brand-soft)}
+.papel-alts{list-style:none;margin:0;padding:0}
+.papel-alts li{margin:3px 0}
+.sol.sol-lectura{list-style:none;padding-left:0}
+.sol.sol-lectura li{margin-bottom:6px}
+.lista.papel .card:has(.papel-texto){grid-column:1/-1}
+@media print{ #nav,.volver,.btn{display:none!important} body{background:#fff} #app{margin:0!important;max-width:none!important;padding:0!important}
+  .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid} details{display:none} }
+
+/* ---------- Ilustraciones (app/ilustraciones.js) ---------- */
+.reto{padding-right:118px;min-height:170px}
+.reto .reto-gato{position:absolute;right:8px;bottom:-4px;width:112px;z-index:1;filter:drop-shadow(0 6px 10px rgba(40,20,70,.25))}
+.reto>*:not(.reto-gato){position:relative;z-index:2}
+.item .ico svg,.curso .ico svg{display:block}
+.vacio svg{display:block;margin:0 auto 6px}
+.racha{display:flex;align-items:center;gap:14px;margin-top:16px;padding:16px 18px;border-radius:var(--radius);
+  background:linear-gradient(135deg,var(--brand-soft),color-mix(in srgb,var(--acento) 60%,var(--card)));box-shadow:var(--shadow)}
+.racha .racha-taza{width:76px;flex:none}
+.racha .etq{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.racha .n{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--brand)}
+.racha .n span{font-size:16px;color:var(--ink)}
+.racha p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.curso{position:relative;overflow:hidden}
+.curso::after{content:"";position:absolute;right:-26px;top:-26px;width:84px;height:84px;border-radius:50%;background:var(--brand-soft);opacity:.6}
+.curso>*{position:relative;z-index:1}
+@media (min-width:900px){ .bienvenida svg.deco{max-width:420px;margin-bottom:auto} }
+.curso .ico{align-self:flex-start}
+
+/* ---------- Práctica con ilustraciones ---------- */
+.retro{position:relative}
+.retro.bien{padding-right:84px;min-height:84px}
+.retro .retro-gato{position:absolute;right:8px;bottom:4px;width:70px}
+@media (prefers-reduced-motion:no-preference){ .retro .retro-gato{animation:salto .6s ease-out} }
+@keyframes salto{0%{transform:translateY(16px) scale(.8);opacity:0}60%{transform:translateY(-6px) scale(1.04);opacity:1}100%{transform:none}}
+.resultado{text-align:center}
+.resultado .resultado-taza{width:96px;display:block;margin:0 auto 8px}
+.resultado .stats{text-align:left}
+.practica{position:relative;overflow:hidden;overflow:clip} /* clip: recorta sin dejar que el foco o el teclado la desplacen (se corría 40 px) */
+.practica::before{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:var(--brand-soft);opacity:.7}
+.practica>*{position:relative}
+
+/* ---------- Pruebas de entrada y salida por curso (app/prueba.js) ---------- */
+.prueba-tarjeta{margin-top:14px;display:grid;gap:6px;justify-items:start}
+.prueba-tarjeta p{margin:0 0 6px;font-size:14px}
+.prueba-tarjeta .etq-p,.prueba-intro .etq-p{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.prueba-tarjeta.destacada{background:linear-gradient(135deg,var(--brand-soft),color-mix(in srgb,var(--acento) 55%,var(--card)))}
+.prueba-intro{margin-top:16px}
+.prueba-intro p{margin:12px 0 0}
+.prueba-intro .prueba-taza,.prueba-intro .prueba-gato{width:96px;display:block;margin:0 auto 10px}
+.acciones-prueba{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.acciones-prueba .btn{flex:1 1 140px;justify-content:center;padding:14px}
+.progreso-prueba .barra{display:block;margin-top:12px}
+/* Alternativa elegida, antes de saber si está bien (19 nov): en tinta, sin el violeta de la marca. El violeta de
+   --brand en la letra chocaba con el de --c-f, que en varias unidades es la posición, los electrones o lo que se pide
+   (a 0,089 en OKLab en claro y 0,042 en oscuro), y en oscuro la letra blanca sobre --brand daba 3,13:1. Ahora: borde y
+   letra rellena en --ink sobre --card (14,2:1 en claro y 13,1:1 en oscuro), a 0,20 o más de --c-f, --ok y --warn
+   también con protanopía, deuteranopía y tritanopía (herramientas/auditar-colores.py; prueba en app/estilos.test.js).
+   Vale para .on (teoría, simulacro) y .elegida (pruebas, lectura). «No sé» elegido sigue en gris, sin letra. */
+.alt.elegida,.alt.on{border-color:var(--ink);background:var(--card)}
+.alt.elegida .letra,.alt.on .letra{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.alt.elegida:not(:disabled):hover,.alt.on:not(:disabled):hover{border-color:var(--ink)}
+.ok-t{color:var(--ok);font-weight:700}
+.mal-t{color:var(--warn);font-weight:700}
+.revision details summary{color:var(--ink)}
+.revision details p{margin:8px 0 0}
+.tabla.card{padding:8px 12px}
+@media (min-width:900px){ body[data-ruta="prueba"] #app>*,body[data-ruta="otro"] #app>*{max-width:760px} }
+.solo-grande{display:none}
+@media (min-width:900px){ .saludo .solo-grande{display:inline-flex;padding:9px 16px;font-size:14px} }
+
+/* ---------- Formato lectura (app/lectura.js; diseño en docs/formato-lectura.md) ---------- */
+/* Colores del texto pintado (regla 4): evidencia --c-i turquesa, distractor --c-o naranja, idea --c-f violeta (Gerson,
+   17 nov: antes verde; con protanopía el verde y el naranja eran el mismo color, 0,010 en OKLab).
+   Como .var.c-*: la letra en tinta, subrayado de 3 px del color y fondo del 12 %. */
+.lectura{--lec-texto:18px}
+.lec-cab h1{margin-top:2px}
+.lec-etq{margin:10px 0 0}
+.lec-cols{display:flex;flex-direction:column;gap:16px;margin-top:16px}
+.lec-texto{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 18px 8px}
+.lec-cuerpo{font-size:var(--lec-texto);line-height:1.6;max-width:65ch}
+.lec-par{margin:0 0 14px}
+.lec-np{color:var(--muted);font-weight:700;margin-right:2px}
+.lec-autor{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:18px 0 8px;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);border-bottom:2px solid var(--brand-2);padding-bottom:4px}
+.lec-autor:first-child{margin-top:0}
+.lec-autor span{white-space:nowrap}
+.lec-autor small{text-transform:none;letter-spacing:0;color:var(--muted);font-weight:400;font-size:14px}
+.lec-cuerpo .n,.cita .n{font-size:11px;color:var(--muted);font-weight:700;margin-right:3px;vertical-align:super;line-height:0}
+.lec-hoja-barra{display:none}
+.lec-franja{display:none}
+.lec-velo{position:fixed;inset:0;background:rgba(29,22,38,.45);z-index:40}
+.lec-velo[hidden]{display:none}
+.lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:-1px;padding:0;border:0}
+.preg:focus{outline:none}
+.preg:focus-visible{outline:3px solid var(--brand);outline-offset:4px;border-radius:6px}
+#lecExtra .ninguna{margin-top:4px}
+#lecExtra:empty{display:none}
+.o.pinta-ev,.o.pinta-di,.o.pinta-idea{text-decoration:underline 3px;text-underline-offset:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:4px;padding:0 2px}
+.o.pinta-ev{text-decoration-color:var(--c-i);background:color-mix(in srgb,var(--c-i) 12%,transparent)}
+.o.pinta-di{text-decoration-color:var(--c-o);background:color-mix(in srgb,var(--c-o) 12%,transparent)}
+/* Si la oración de donde sale el distractor también prueba la correcta: se pinta como evidencia y el origen
+   lleva un contorno naranja a trazos (así no se confunde con un distractor solo). */
+.o.pinta-ev.pinta-di{background:color-mix(in srgb,var(--c-i) 12%,transparent);text-decoration-color:var(--c-i);outline:2px dashed var(--c-o);outline-offset:2px}
+.o.pinta-idea{text-decoration-color:var(--c-f);background:color-mix(in srgb,var(--c-f) 12%,transparent)}
+/* Textos discontinuos: tabla, barras y recuadros. Cada parte se pinta con borde y fondo (no subrayado). */
+.lec-fig{margin:4px 0 16px;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;line-height:1.4}
+.lec-fig figcaption{font-weight:800;margin-bottom:8px}
+.fig-nota{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.fig-tabla{overflow-x:auto}
+.fig-tabla table{border-collapse:collapse;width:100%;min-width:260px}
+.fig-tabla th,.fig-tabla td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+.fig-tabla thead th{font-size:13px;color:var(--muted)}
+.fig-barras{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fig-barras li{display:grid;grid-template-columns:minmax(3.5em,auto) 1fr auto;align-items:center;gap:8px;border-radius:6px;padding:2px 4px}
+.fig-barras .pista{height:14px;border-radius:7px;background:color-mix(in srgb,var(--muted) 14%,transparent);overflow:hidden}
+.fig-barras .relleno{display:block;height:100%;background:var(--muted);border-radius:7px}
+.fig-barras .val{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.fig-recuadros{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.fig-recuadros>div{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px}
+.fig-recuadros p{margin:4px 0 0}
+.fig-imagen{margin:0 0 10px;color:var(--ink);text-align:center}
+.fig-imagen svg{max-width:100%;height:auto;max-height:min(420px,60vh);font-family:inherit}
+.fig-el.pinta-ev,.fig-el.pinta-di,.fig-el.pinta-idea{outline:3px solid;outline-offset:1px}
+.fig-el.pinta-ev{outline-color:var(--c-i);background:color-mix(in srgb,var(--c-i) 12%,transparent)}
+.fig-el.pinta-di{outline-color:var(--c-o);background:color-mix(in srgb,var(--c-o) 12%,transparent)}
+.fig-el.pinta-ev.pinta-di{outline:3px dashed var(--c-o);background:color-mix(in srgb,var(--c-i) 12%,transparent)}
+.fig-el.pinta-idea{outline-color:var(--c-f);background:color-mix(in srgb,var(--c-f) 12%,transparent)}
+.marca{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.marca.ev{background:var(--c-i)}.marca.di{background:var(--c-o)}.marca.idea{background:var(--c-f)}
+.cita{border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:6px 0 12px;font-size:16px;line-height:1.55}
+.cita p{margin:4px 0}
+/* Marcar una oración: cada una es un bloque tocable, con aire entre una y otra. */
+.lec-par.marcar{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.lec-par.marcar .lec-np{margin-bottom:-4px}
+.marcable{display:block;width:100%;text-align:left;font:inherit;line-height:1.5;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-height:44px}
+.marcable:not(.sel):hover{border-color:var(--brand-2)}
+/* La selección es un estado (color de marca), no la "idea" verde, que solo se usa al corregir. */
+.marcable.sel,.opc.sel{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 1px var(--brand)}
+.marcar-ej .marcable{margin-bottom:8px}
+.previo{display:grid;gap:10px}
+.previo .pide{font-weight:700;font-size:17px;margin:0}
+.sonda{margin:0;padding:12px 14px;border-radius:var(--radius-s);background:var(--bg);border-left:4px solid var(--brand);font-size:17px}
+.opcs{display:grid;gap:8px}
+.opc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:var(--radius-s);padding:11px 14px;font-weight:600;min-height:48px}
+.opc .num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);font-size:13px;flex:none}
+.opc .d{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.opc:not(.sel):hover{border-color:var(--brand-2)}
+.opc.ninguna{justify-content:center;border-style:dashed}
+.lec-confirmar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:4px}
+.lec-confirmar .btn:disabled{opacity:.45;cursor:not-allowed}
+.alts-bloqueadas{margin-top:12px;border:2px dashed var(--line);border-radius:var(--radius-s);padding:14px;color:var(--muted);font-size:14px;text-align:center}
+.previo-hecho{font-size:14px;color:var(--muted);margin:8px 0 0}
+.previo-hecho .etq-p{margin-right:6px}
+.lec-panel>.etq-p{margin-bottom:8px}
+.lec-panel .card.practica{margin-top:10px}
+.expl{margin-top:12px}
+.expl p{margin:8px 0}
+.expl .frase{font-style:italic;color:var(--muted)}
+.corr-previo{margin:16px 0 8px;border-radius:var(--radius-s);padding:12px 14px;background:var(--bg)}
+.corr-previo p{margin:6px 0}
+.demas{margin:14px 0}
+.demas ul{margin:8px 0 0;padding-left:18px;display:grid;gap:10px}
+.lec-base{font-size:24px;font-weight:800;letter-spacing:.04em;text-align:center;margin:4px 0}
+.lec-oracion{font-size:18px;margin:4px 0}
+.lec-lista{margin:0;padding-left:0;list-style:none;display:grid;gap:6px}
+/* Plan de redacción: tarjetas que se ordenan. */
+.tarjetas{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tarjeta{display:flex;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:var(--radius-s);padding:10px 10px 10px 6px;user-select:none}
+.tarjeta .asa-t{cursor:grab;touch-action:none;font-size:22px;color:var(--muted);padding:6px 8px;line-height:1}
+.tarjeta .tx{flex:1;min-width:0}
+.tarjeta .mover{display:flex;flex-direction:column;gap:4px}
+.tarjeta .mover button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:800}
+.tarjeta .mover button:disabled{opacity:.35;cursor:default}
+.tarjeta.tomada,.tarjeta.arrastrando{border-color:var(--brand);box-shadow:var(--shadow);background:var(--brand-soft)}
+.tarjeta.arrastrando{position:relative;z-index:2}
+.solo-celular{display:inline-flex}
+.lec-leido .btn{margin-top:10px}
+
+/* Celular: la barra de abajo se queda (decisión de Gerson, 6 nov 2026); lo fijo de la lectura va encima de ella. */
+@media (max-width:899px){
+  /* Marcar una oración: la consigna arriba, el texto entero y "Confirmar" fijo abajo. */
+  .fase-marcar .lec-panel{order:-1}
+  .fase-marcar .alts-bloqueadas{display:none}
+  body[data-ruta="lectura"] #nav{z-index:40}
+  .fase-marcar .lec-confirmar{position:fixed;left:0;right:0;bottom:0;z-index:30;border-radius:16px 16px 0 0;background:var(--card);box-shadow:0 -6px 20px rgba(92,52,110,.14);padding:10px 16px calc(96px + max(12px,env(safe-area-inset-bottom)))}
+  .fase-marcar .lec-cols{padding-bottom:170px}
+  /* Preguntas: el texto queda plegado en una franja fija arriba y se relee en una hoja que sube. */
+  .fase-preg .lec-franja{display:flex;position:sticky;top:0;z-index:20;width:calc(100% + 32px);margin:12px -16px 0;height:56px;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;border:0;border-bottom:1px solid var(--line);background:var(--card);box-shadow:0 4px 14px rgba(92,52,110,.08);font-size:15px;text-align:left}
+  .fase-preg .lec-franja b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fase-preg .lec-franja span{color:var(--brand);font-weight:700;white-space:nowrap}
+  .fase-preg .lec-texto{position:fixed;left:0;right:0;bottom:0;height:85dvh;z-index:50;border-radius:24px 24px 0 0;overflow:auto;overscroll-behavior:contain;
+    transform:translateY(105%);visibility:hidden;padding-top:0}
+  .fase-preg.hoja-abierta .lec-texto{transform:none;visibility:visible}
+  .fase-preg .lec-hoja-barra{display:flex;position:sticky;top:0;z-index:1;background:var(--card);flex-direction:column;align-items:center;gap:8px;padding:10px 0 12px;margin:0 -18px 8px;touch-action:none;border-bottom:1px solid var(--line)}
+  .lec-hoja-barra .asa{width:44px;height:5px;border-radius:9px;background:var(--line)}
+  .lec-hoja-barra .btn{padding:8px 16px;font-size:14px}
+}
+@media (max-width:899px) and (prefers-reduced-motion:no-preference){ .fase-preg .lec-texto{transition:transform .25s ease,visibility .25s} .fase-preg .lec-texto.arrastrando{transition:none} }
+
+/* Pantalla grande (laboratorio de cómputo): texto a la izquierda, fijo y con su propio desplazamiento. */
+@media (min-width:900px){
+  body[data-ruta="lectura"] #app>*{max-width:1040px}
+  .lectura:not(.sin-texto) .lec-cols{display:grid;grid-template-columns:minmax(0,480px) minmax(0,520px);gap:28px;align-items:start}
+  .lectura.sin-texto .lec-cols{max-width:640px}
+  .lec-texto{position:sticky;top:24px;max-height:calc(100dvh - 48px);overflow:auto}
+  .solo-celular{display:none}
+  .lec-panel .alts{grid-template-columns:1fr}
+  .opcs.muchas{grid-template-columns:1fr 1fr}
+}
+@media print{ .lec-franja,.lec-velo,.lec-hoja-barra{display:none!important} .lec-texto{position:static!important;transform:none!important;visibility:visible!important;height:auto!important} }
+.lectura button,.lectura .tarjeta{-webkit-tap-highlight-color:transparent}
+
+/* ---------- Pegatinas (7 nov 2026): "Brilliant en esteroides" ----------
+   Cada tarjeta es una pegatina: contorno ciruela y una base de color debajo (plataforma), como un objeto que se
+   puede apretar. Cada curso tiene su pastel (--cf) y su base (--cb) en app/ilustraciones.js (TINTE). Solo en la
+   cáscara: dentro de las escenas mandan los colores de las variables. El texto va siempre en tinta sobre el pastel. */
+:root{ --borde:#2d2340; --plataforma:#e4d6f6; --font-r:ui-rounded,"SF Pro Rounded","Nunito","Varela Round",var(--font) }
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){ --borde:#0f0a15; --plataforma:#120c19 }}
+:root[data-theme="dark"]{ --borde:#0f0a15; --plataforma:#120c19 }
+h1,h2,h3,.reto h3,.curso .t,.item .t,.unidad .t,.stat .n,.racha .n,.anillo .n{font-family:var(--font-r)}
+h1{font-weight:850;letter-spacing:-.025em}
+
+.card,.stat,.item,.unidad,.racha,.opcion,.lec-texto{border:2px solid var(--borde);box-shadow:0 5px 0 var(--plat,var(--plataforma))}
+.card,.unidad,.item{--plat:var(--plataforma)}
+.btn{border:2px solid var(--borde);box-shadow:0 3px 0 var(--borde);transition:transform .12s,box-shadow .12s}
+.btn.borde{box-shadow:none;border-color:var(--line)}
+.btn.tinta{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.5;box-shadow:none}
+@media (prefers-reduced-motion:no-preference){
+  .btn:not(:disabled):active{transform:translateY(3px)!important;box-shadow:0 0 0 var(--borde)}
+  .curso:active,.item:active,.cursito:active{transform:translateY(4px)!important;box-shadow:0 1px 0 var(--plat,var(--plataforma))}
+  .aparece>*{animation:subir .45s cubic-bezier(.2,.8,.2,1) both}
+  .aparece>*:nth-child(2){animation-delay:.05s}.aparece>*:nth-child(3){animation-delay:.1s}.aparece>*:nth-child(4){animation-delay:.15s}
+  .aparece>*:nth-child(5){animation-delay:.2s}.aparece>*:nth-child(6){animation-delay:.25s}.aparece>*:nth-child(n+7){animation-delay:.3s}
+  .barra i{animation:llenar .9s cubic-bezier(.2,.8,.2,1) both}
+  .vineta-flota{animation:flota 5s ease-in-out infinite}
+}
+@keyframes subir{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes llenar{from{width:0}}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* Ícono del curso: el pastel del curso con contorno. */
+.ico{background:var(--cf,var(--brand-soft))!important;border:2px solid var(--borde);border-radius:14px}
+.item .ico{width:48px;height:48px}
+
+/* Tinte de curso: pastel en claro; en oscuro, la base mezclada con la tarjeta. */
+.tinte{background:var(--cf);--plat:var(--cb);color:#2d2340}
+.tinte .sub,.tinte .d{color:#5b4f66}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tinte{background:color-mix(in srgb,var(--cb) 30%,var(--card));--plat:color-mix(in srgb,var(--cb) 55%,#000);color:var(--ink)}
+  :root:not([data-theme="light"]) .tinte .sub,:root:not([data-theme="light"]) .tinte .d{color:var(--muted)}
+  :root:not([data-theme="light"]) .ico{background:color-mix(in srgb,var(--cb) 40%,var(--card))!important}}
+:root[data-theme="dark"] .tinte{background:color-mix(in srgb,var(--cb) 30%,var(--card));--plat:color-mix(in srgb,var(--cb) 55%,#000);color:var(--ink)}
+:root[data-theme="dark"] .tinte .sub,:root[data-theme="dark"] .tinte .d{color:var(--muted)}
+:root[data-theme="dark"] .ico{background:color-mix(in srgb,var(--cb) 40%,var(--card))!important}
+.tinte .barra,.cursito .barra{background:color-mix(in srgb,var(--cb) 22%,#fff)}
+.tinte .barra i,.cursito .barra i,.item[style*="--cb"] .barra i{background:var(--cb)}
+
+/* Reto del día: pegatina grande del curso con su viñeta. */
+.reto.tinte{background:var(--cf);color:#2d2340;border:2px solid var(--borde);box-shadow:0 6px 0 var(--plat);padding:20px 150px 20px 20px;min-height:190px}
+.reto.tinte::after{display:none}
+.reto.tinte .etq{display:inline-block;background:#fff;border:2px solid var(--borde);border-radius:999px;padding:3px 10px;font-size:11.5px;opacity:1;letter-spacing:.06em}
+.reto.tinte h3{font-size:24px;margin:12px 0 4px;line-height:1.15}
+.reto.tinte p{opacity:1;color:#5b4f66}
+.reto .reto-vineta{position:absolute;right:-6px;bottom:2px;width:170px;z-index:1}
+.reto .reto-gato-mini{position:absolute;right:10px;top:-2px;width:56px;z-index:2}
+:root[data-theme="dark"] .reto.tinte p{color:var(--muted)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .reto.tinte p{color:var(--muted)}}
+
+/* Racha en la cabecera del inicio. */
+.pildora-racha{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:var(--acento);color:var(--acento-ink);border:2px solid var(--borde);border-radius:999px;padding:6px 12px 6px 8px;font-weight:800;box-shadow:0 3px 0 var(--borde);white-space:nowrap}
+.saludo .avatar{border:2px solid var(--borde);box-shadow:0 3px 0 var(--borde)}
+
+/* Estadísticas de "Hoy": cada una con su pastel. */
+.stat{border-radius:22px}
+.stat.rosa{background:#ffe4ee}.stat.lav{background:#efe6ff}.stat.menta{background:#dcf4ea}
+.stat .ic{border:2px solid var(--borde);width:34px;height:34px}
+:root[data-theme="dark"] .stat.rosa,:root[data-theme="dark"] .stat.lav,:root[data-theme="dark"] .stat.menta{background:var(--card)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stat.rosa,:root:not([data-theme="light"]) .stat.lav,:root:not([data-theme="light"]) .stat.menta{background:var(--card)}}
+
+/* Carrusel "Tus cursos" del inicio. */
+.carrusel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 12px;margin:0 -16px;scrollbar-width:none}
+.carrusel::-webkit-scrollbar{display:none}
+.cursito{flex:0 0 150px;scroll-snap-align:start;border:2px solid var(--borde);border-radius:24px;box-shadow:0 5px 0 var(--plat);padding:10px 12px 12px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:transform .12s,box-shadow .12s}
+.cursito svg{width:100%;height:auto;display:block;margin:-4px 0 -2px}
+.cursito .t{font-family:var(--font-r);font-weight:800;font-size:15px;line-height:1.15}
+.cursito .d{font-size:12px}
+.cursito .barra{height:7px}
+
+/* Lo que sigue: filas-pegatina con botón de abrir. */
+.item .ir{flex:none;border:2px solid var(--borde);border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px;background:var(--card);box-shadow:0 2px 0 var(--borde)}
+.item{border-radius:22px;gap:14px}
+
+/* Tarjetas de cursos: pastel, viñeta grande y barra con la base del curso. */
+.curso{border:2px solid var(--borde);box-shadow:0 6px 0 var(--plat);min-height:0;padding:12px 14px 16px;gap:6px}
+.curso::after{display:none}
+.curso .vin{display:block;width:100%;height:auto;margin:-2px 0 2px}
+.curso .t{font-size:18px}
+.curso .barra{margin-top:4px}
+.curso .pct{font-size:12px;font-weight:700}
+
+/* Cabecera de un curso: banda del curso con la viñeta. */
+.curso-hero{position:relative;border:2px solid var(--borde);border-radius:30px;box-shadow:0 6px 0 var(--plat);padding:16px 18px 18px;overflow:hidden;margin-bottom:6px}
+.curso-hero .volver{margin:0 0 6px;border:2px solid var(--borde);box-shadow:0 3px 0 var(--borde);background:#fff;color:#2d2340}
+.curso-hero svg.vin{position:absolute;right:-8px;top:6px;width:min(52%,230px);height:auto}
+.curso-hero h1{position:relative;max-width:60%;margin-top:28px}
+.curso-hero .sub{position:relative;max-width:62%}
+.curso-hero .barra{display:block;position:relative;margin-top:14px;height:10px;border:2px solid var(--borde)}
+.curso-hero .chips{position:relative;margin:14px 0 0}
+.curso-hero .chip{border:2px solid var(--borde)}
+.curso-hero .chip:not(.on){background:#fff;color:#2d2340}
+
+/* Unidades: número en el pastel del curso, botón de escena en tinta. */
+.unidad{border-radius:22px;position:relative}
+.unidad .fila{align-items:center}
+.unidad .num{width:34px;height:34px;flex:none;border-radius:12px;display:grid;place-items:center;font-weight:800;font-family:var(--font-r);border:2px solid var(--borde);background:var(--cf,var(--brand-soft));color:#2d2340}
+.unidad.hecha .num{background:var(--ok);color:#fff}
+.unidad .acc .btn{box-shadow:0 3px 0 var(--borde)}
+.unidad .prep{font-size:12px;color:var(--muted);border:2px dashed var(--line);border-radius:999px;padding:4px 10px}
+.check{border:2px solid var(--borde)}
+.prueba-tarjeta.card{border-radius:24px}
+
+/* Barra de navegación: píldora con contorno y la sección activa en lavanda. */
+#nav{border:2px solid var(--borde);box-shadow:0 5px 0 var(--borde);border-radius:28px}
+#nav a.on{background:var(--brand);color:#fff;border:2px solid var(--borde)}
+#nav a{border:2px solid transparent}
+@media (min-width:900px){
+  #nav{border:0;border-right:2px solid var(--borde);box-shadow:none;border-radius:0}
+  .carrusel{margin:0;padding:4px 2px 12px;flex-wrap:wrap;overflow:visible}
+  .cursito{flex:1 1 150px;max-width:190px}
+  .curso-hero h1{margin-top:12px}
+  .reto.tinte{padding-right:220px;min-height:220px}
+  .reto .reto-vineta{width:230px}
+}
+/* Oscuro: la etiqueta del reto va en tarjeta, no en blanco. */
+:root[data-theme="dark"] .reto.tinte .etq{background:var(--card);color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .reto.tinte .etq{background:var(--card);color:var(--ink)}}
+@media (min-width:900px){ #nav{padding-top:28px} #nav .marca{padding-bottom:20px} .col2.inicio>div:last-child>h2:first-child{margin-top:20px} .inicio .carrusel .cursito{flex:1 1 calc(50% - 12px);max-width:none} }
+@media (min-width:900px){ #nav .marca,#nav a{flex:none} }
+/* Oscuro: el halo blanco detrás de cada viñeta, más tenue. */
+:root[data-theme="dark"] .halo-v{opacity:.14}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .halo-v{opacity:.14}}
+@media (min-width:900px){ #nav .marca{width:auto;height:auto;margin:0;border-radius:0;vertical-align:baseline} }
+.volver{border:2px solid var(--borde);box-shadow:0 3px 0 var(--borde)}
+
+/* ---------- Cuentas (docs/cuentas.md, fase C2): ingreso, contraseña, perfil, sincronización y panel ---------- */
+input[type=password]{width:100%;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:var(--radius-s);padding:14px}
+input[type=password]:focus{outline:none;border-color:var(--brand)}
+input[type=file]{font:inherit;max-width:100%}
+.form-cuenta{display:grid;gap:10px}
+.form-cuenta label{margin-top:4px}
+.error-cuenta{margin:0;padding:10px 14px;border-radius:var(--radius-s);background:#fde3e7;color:#7a1026;font-weight:600;font-size:14px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .error-cuenta{background:#4a1626;color:#ffd3dc}}
+:root[data-theme="dark"] .error-cuenta{background:#4a1626;color:#ffd3dc}
+.cuenta-caja{max-width:520px;margin:0 auto;display:grid;gap:12px}
+.cuenta-caja h1{margin-top:8px}
+.cuenta-ficha{display:flex;gap:14px;align-items:center}
+.cuenta-ficha .sync{margin-top:8px}
+/* Indicador discreto de sincronización: «✓ Guardado» o «Pendiente de subir (n)». */
+.sync{display:inline-block;font-size:12px;font-weight:700;color:var(--muted);border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.sync.pendiente{color:var(--acento-ink);background:var(--acento);border-color:var(--borde)}
+.saludo .sync{margin-left:4px}
+@media (max-width:899px){ .saludo .sync{display:none} }
+.btn.chico{padding:7px 14px;font-size:14px}
+.panel-cab{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.panel-acc{display:flex;gap:8px;flex-wrap:wrap}
+.aviso-panel{margin-top:14px;line-height:1.6}
+.clave-nueva{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px;font-weight:800;letter-spacing:.08em;background:var(--brand-soft);border-radius:10px;padding:2px 10px}
+.pruebas-al span{display:block;white-space:nowrap}
+.tabla .chip:disabled{opacity:.7}
+@media (min-width:900px){
+  body[data-ruta="ingreso"] #app{max-width:1080px;padding:32px}
+  body[data-ruta="panel"] #app{max-width:1200px;padding:32px}
+  .col2.panel{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+}
+.col2.panel .tabla th[scope=row]{white-space:normal;min-width:90px}
+.col2.panel .tabla .chip{padding:6px 11px}
+.form-cuenta code,.card code{overflow-wrap:anywhere}
+.form-cuenta>*{min-width:0;max-width:100%}
+
+/* ---------- Dibujos de unidad (app/dibujos/): esquemas de 160 × 120 sobre la lámina del curso ----------
+   La lámina es el pastel del curso (--cf) también en oscuro, así el trazo ciruela se lee igual en los dos temas.
+   Trazo del kit: 3 para la idea, 2 para contornos y ejes, 1,5 fino. Acento: la base del curso (--cb), encamisada. */
+.dib{display:block;width:100%;height:auto;fill:none;stroke:#3b2a52;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.dib .d{stroke-width:2}.dib .g{stroke-width:2;stroke-dasharray:4 5}.dib .f{stroke-width:1.5}
+.dib .b{fill:#fff}.dib .a{fill:var(--cb)}.dib .m{fill:color-mix(in srgb,var(--cb) 38%,#fff)}.dib .tn{fill:#3b2a52;stroke-width:2}
+.dib .caja{stroke-width:7.5}.dib .acl{stroke:var(--cb);stroke-width:3.5}
+.dib text{fill:#3b2a52;stroke:none;font-family:var(--font-r);font-weight:800;font-variant-numeric:tabular-nums}
+.lamina{background:var(--cf);border:2px solid var(--borde);border-radius:16px;overflow:hidden}
+.dib-resp{display:block;width:100%;height:auto}
+
+/* ---------- Página del curso: el mapa en ramas (16 nov 2026) ----------
+   Cada rama es un árbol de pisos: arriba lo básico, abajo lo que se apoya en eso, unidos por líneas (SVG medido en
+   pantalla). El color de la rama es su borde y sus líneas; una línea de color es un requisito ya hecho. */
+.mapa-sigue{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:14px;text-decoration:none;color:var(--ink);border:2px solid var(--borde);box-shadow:0 5px 0 var(--cb);padding:8px 12px 8px 8px}
+.mapa-sigue .ms-tx{display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--muted)}
+.mapa-sigue b{font-family:var(--font-r);font-size:18px;line-height:1.2;color:var(--ink)}
+.mapa-sigue .ms-ir{font-size:30px;font-weight:800;color:var(--brand)}
+.mapa-guia{font-size:14px;color:var(--muted);margin:16px 2px 4px;line-height:1.45}
+.rama{margin-top:16px;border:2px solid var(--borde);border-left:6px solid var(--rama);border-radius:22px;background:color-mix(in srgb,var(--rama) 6%,var(--card));padding:0 8px}
+.rama>summary{list-style:none;cursor:pointer;padding:12px 4px;display:flex;flex-direction:column;gap:4px}
+.rama>summary::-webkit-details-marker{display:none}
+.rama-cab{display:flex;align-items:baseline;gap:8px}
+.rama-n{font-size:12px;font-weight:800;color:var(--rama);text-transform:uppercase;letter-spacing:.04em;flex:none}
+.rama-t{font-family:var(--font-r);font-weight:800;font-size:19px;flex:1;min-width:0;color:var(--ink)}
+.rama-av{font-size:13px;color:var(--muted);flex:none}
+.rama-av::after{content:' ▾';display:inline-block;transition:transform .15s}
+.rama:not([open]) .rama-av::after{transform:rotate(-90deg)}
+.rama-dep{font-size:13px;color:var(--muted)}
+.rama-dep.libre,.rama-dep .libre{color:var(--rama);font-weight:700}
+.rama-arbol{position:relative;padding:4px 0 16px}
+.rama-lineas{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.rama-lineas path{fill:none;stroke:var(--borde);stroke-width:2.5;stroke-dasharray:6 5;opacity:.55}
+.rama-lineas path.ok{stroke:var(--rama);stroke-dasharray:none;opacity:1;stroke-width:3}
+.rama-piso{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 12px;position:relative}
+.rama-piso+.rama-piso{margin-top:34px}
+.nodo{position:relative;width:min(152px,calc(50% - 6px));display:flex;flex-direction:column;gap:5px;color:var(--ink);background:var(--card);border:2px solid var(--borde);border-radius:22px;box-shadow:0 5px 0 var(--cb);padding:7px 7px 10px}
+.nodo .lamina{position:relative;display:block}
+.nodo .t{font-family:var(--font-r);font-weight:800;font-size:15px;line-height:1.2;padding:0 4px;color:inherit;text-decoration:none}
+.nodo-ir::after{content:'';position:absolute;inset:0;border-radius:20px}
+.nodo-ir:focus-visible{outline:none}.nodo:has(.nodo-ir:focus-visible){outline:3px solid var(--brand);outline-offset:3px}
+.nodo-g{padding:0 4px}.nodo-g .tag{font-size:11px}
+.nodo .d{font-size:12.5px;color:var(--muted);padding:0 4px;margin-top:auto}
+.nodo-antes{font-size:12px;line-height:1.3;color:var(--muted);padding:0 4px}
+.nodo-antes a{position:relative;z-index:1;color:var(--ink);font-weight:700;text-decoration-color:var(--rama)}
+.nodo-antes a.ok{color:var(--muted);font-weight:400}
+.nodo.cerrada{border-style:dashed;box-shadow:0 3px 0 var(--cb);background:color-mix(in srgb,var(--card) 70%,transparent)}
+.nodo.cerrada .lamina>svg{opacity:.45}
+.nodo.cerrada .t{color:color-mix(in srgb,var(--ink) 75%,transparent)}
+.candado{position:absolute;right:6px;top:6px;width:30px;height:30px;border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center;border:2px solid var(--borde)}
+.nodo-abre{font-size:12px;line-height:1.3;padding:0 4px;color:var(--ink);font-weight:700}
+.cerrada-txt{margin:16px 2px;font-size:15px;line-height:1.45}
+.cerrada-req{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:12px}
+.cerrada-req b{font-family:var(--font-r);font-size:17px}
+.cerrada-acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.cerrada-acc .btn{padding:8px 14px;font-size:14px}
+.unidad-hero .lamina{position:relative}
+.te-abre{font-weight:700;color:var(--ok);margin:10px 0 0}
+.nodo.sigue{border-color:var(--rama);box-shadow:0 5px 0 var(--rama)}
+.nodo.hecha{background:color-mix(in srgb,var(--ok) 7%,var(--card))}
+.hecho{position:absolute;right:6px;top:6px;width:28px;height:28px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;border:2px solid var(--borde)}
+
+/* ---------- Página de la unidad: dibujo, nombre y cuatro puertas ---------- */
+.unidad-hero{border:2px solid var(--borde);border-radius:30px;box-shadow:0 6px 0 var(--plat);padding:14px 16px 16px}
+.unidad-hero .volver,.unidad-cab .volver{margin:0 0 12px;border:2px solid var(--borde);box-shadow:0 3px 0 var(--borde);background:#fff;color:#2d2340}
+.uh-cuerpo{display:grid;grid-template-columns:144px minmax(0,1fr);gap:14px;align-items:center}
+.unidad-hero h1{font-size:22px;margin-top:4px;overflow-wrap:break-word;hyphens:auto}
+.unidad-hero .temas{margin:12px 0 0}
+.marca-vista{margin-top:14px;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 16px 6px 8px;border-radius:999px;border:2px solid var(--borde);background:#fff;color:#2d2340;font-weight:700;font-size:15px}
+.marca-vista .caja-v{width:26px;height:26px;border-radius:50%;border:2px solid var(--borde);display:grid;place-items:center;font-size:14px}
+.marca-vista.on .caja-v{background:var(--ok);color:#fff}
+.puertas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.puerta{display:flex;flex-direction:column;gap:4px;min-height:116px;padding:14px;border-radius:22px;background:var(--card);border:2px solid var(--borde);box-shadow:0 5px 0 var(--plataforma);text-decoration:none;color:var(--ink)}
+.ic-puerta{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:auto}
+.puerta .t{font-family:var(--font-r);font-weight:800;font-size:17px;line-height:1.15}
+.puerta .d{font-size:13px;color:var(--muted)}
+.puerta.principal{background:var(--ink);color:var(--bg);box-shadow:0 5px 0 var(--brand)}
+.puerta.principal .d{color:color-mix(in srgb,var(--bg) 84%,var(--ink))}
+
+/* Apertura de la unidad (docs/metodo/apertura-pisa.md, app/apertura.js): el choque que abre el tema. En celular va
+   arriba de las puertas (plegable desde la segunda visita); desde 900 px, a la izquierda, con las puertas en una
+   columna a la derecha. La figura usa los colores de variables de la unidad (regla 4) y la tinta del tema. */
+.apertura-hueco{min-height:88px;margin-top:20px}
+.apertura{margin-top:20px;background:var(--card);border:2px solid var(--borde);border-radius:24px;box-shadow:0 5px 0 var(--plataforma);padding:16px 18px}
+.apertura>summary{list-style:none;cursor:pointer;display:grid;gap:6px;min-height:44px}
+.apertura>summary::-webkit-details-marker{display:none}
+.apertura>summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:12px}
+.ap-et{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.ap-titulo{color:var(--ink);font-family:var(--font-r);font-size:21px;line-height:1.25;margin:0;text-wrap:balance}
+.ap-abrir{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:15px;color:var(--brand)}
+.ap-abrir>span{text-decoration:underline;text-underline-offset:3px}
+.ap-abrir::after{content:'›';display:inline-block;width:1em;text-align:center;font-size:18px;line-height:1;transform:rotate(90deg)}
+.apertura[open] .ap-abrir::after{transform:rotate(-90deg)}
+.apertura .ap-cerrar,.apertura[open] .ap-leer{display:none}
+.apertura[open] .ap-cerrar{display:inline}
+.ap-cuerpo{margin-top:8px;font-size:17px;line-height:1.55}
+.ap-cuerpo>p{margin:0 0 12px;max-width:65ch}
+.ap-fig{margin:4px 0 16px;padding:12px;border:1.5px solid var(--line);border-radius:16px;background:var(--bg)}
+.ap-svg svg{display:block;width:100%;height:auto;max-height:min(420px,60vh);font-family:var(--font)}
+.ap-fig figcaption{margin-top:8px;font-size:14px;line-height:1.4;color:var(--muted)}
+.ap-ec{margin:0 0 14px}
+.ap-ec p{margin:0}
+/* Línea suelta dentro de un párrafo: una ecuación, equivalencia o cambio de número a letra, sola y centrada. */
+.ap-linea{margin:-4px 0 12px;text-align:center}
+/* Fondo de la página y borde rosa: las fichas de color de la pregunta (109,5°) quedan sobre un fondo con contraste
+   en los dos temas (el turquesa sobre el rosa daba 4,2:1 en claro y 2,8:1 sobre el lavanda del oscuro). */
+.ap-pregunta{margin-top:4px;padding:12px 14px;border-radius:16px;background:var(--bg);border:2px solid var(--acento);color:var(--ink)}
+.ap-pregunta p{margin:0}
+.ap-pregunta .ap-preg-et{font-weight:800;font-size:14px;margin-bottom:4px}
+@media (min-width:900px){
+  body[data-ruta="unidad"] #app:has(.con-apertura)>*{max-width:1080px}
+  .u-portada.con-apertura{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:24px;align-items:start;margin-top:20px}
+  .con-apertura .apertura-hueco,.con-apertura .apertura{margin-top:0}
+  .con-apertura .apertura{padding:24px 28px}
+  .con-apertura .apertura>summary{cursor:default}
+  .con-apertura .ap-abrir{display:none}
+  .con-apertura .ap-titulo{font-size:26px}
+  .con-apertura .puertas{grid-template-columns:1fr;margin-top:0;position:sticky;top:24px}
+  .con-apertura .puerta{min-height:0;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;align-items:center;padding:12px 14px}
+  .con-apertura .puerta .ic-puerta{margin:0;grid-row:span 2}
+}
+
+/* Dentro de la unidad: cabecera compacta con el dibujo chico. */
+.unidad-cab{display:grid;grid-template-columns:auto 64px minmax(0,1fr);gap:12px;align-items:center;border:2px solid var(--borde);border-radius:24px;box-shadow:0 5px 0 var(--plat);padding:10px 14px;margin-bottom:18px}
+.unidad-cab .volver{margin:0}
+.unidad-cab .lamina{border-radius:12px}
+.unidad-cab .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.unidad-cab h1{font-size:22px}
+
+/* Ejercicios: toda la tarjeta abre el ejercicio; «Lápiz y papel» va aparte. */
+.ej{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--card);border:2px solid var(--borde);border-radius:22px;box-shadow:0 5px 0 var(--cb);padding:14px}
+.ej-ic{width:48px;height:48px;border-radius:14px;background:var(--cf);border:2px solid var(--borde);display:grid;place-items:center;color:#3b2a52}
+.ej-ic svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ej-tx{min-width:0;display:flex;flex-direction:column;gap:2px}
+.etq-f{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.ej .t{font-family:var(--font-r);font-weight:800;font-size:17px;line-height:1.2;text-decoration:none;color:var(--ink)}
+.ej .t::after{content:"";position:absolute;inset:0;border-radius:20px}
+.ej .t:focus-visible{outline:none}
+.ej:has(.t:focus-visible){outline:3px solid var(--brand);outline-offset:3px}
+.ej .d{font-size:13px;color:var(--muted)}
+.ej-ir{font-weight:800;font-size:22px;white-space:nowrap}
+.ej-ir .v{display:none}
+.ej-papel{grid-column:2/-1;position:relative;z-index:1;justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin-top:6px;border-radius:999px;border:2px solid var(--line);font-weight:700;font-size:14px;text-decoration:none;color:var(--ink);background:var(--card)}
+/* Práctica por idea (18 nov): una fila de enlaces bajo la práctica, uno por idea de la unidad. */
+.ej-ideas{grid-column:2/-1;position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.ej-ideas .etq-f{width:100%}
+.ej-ideas a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;border:2px solid var(--line);font-weight:700;font-size:13px;text-decoration:none;color:var(--ink);background:var(--card)}
+.ej-solo a{font-weight:700}
+
+/* Exámenes: simulacro de la unidad, sin corrección hasta el final. La barra de Anterior y Siguiente queda pegada abajo
+   (sobre la barra de navegación en el celular), así el botón principal no cambia de lugar entre preguntas. */
+.ex-intro h2{display:block;margin:8px 0 6px}
+.ex-intro .etq-p,.ex-rev .etq-p{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.ex-puntos{display:flex;gap:8px;justify-content:center;margin:0 0 12px}
+.ex-puntos span{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:transparent}
+.ex-puntos span.resp{background:var(--ink)}
+.ex-puntos span.aqui{outline:2px solid var(--brand);outline-offset:2px}
+.ex-blanco{min-height:1.45em;margin:12px 0 0;font-size:14px;color:var(--muted)}
+.ex-nav{position:sticky;bottom:calc(96px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:10px;margin-top:14px;padding:10px 0;background:var(--bg)}
+.ex-nota{text-align:center}
+.ex-nota .n{font-family:var(--font-r);font-size:44px;font-weight:850;font-variant-numeric:tabular-nums}
+.ex-nota .n span{font-size:20px;font-weight:700;color:var(--muted)}
+.ex-nota .l{color:var(--muted)}
+.ex-nota .acciones-prueba{justify-content:center}
+.ex-bien{color:var(--ok)}.ex-malo{color:var(--warn)}.ex-blanco-t,.ex-blanco{color:var(--muted)}
+.ex-rev details{margin-top:10px}.ex-rev summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+@media (min-width:900px){ .ex-nav{bottom:16px} body[data-ruta="unidad"] #app>*{max-width:860px} }
+
+/* Dejar una pregunta: el estado tiene su lugar reservado (dos líneas) desde que se pinta, para que nada salte. */
+.form-preg{display:grid;gap:10px}
+.form-preg textarea{width:100%;font:16px/1.45 var(--font);color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:var(--radius-s);padding:12px 14px;resize:vertical;min-height:132px}
+.form-preg textarea:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-color:var(--brand)}
+.preg-pie{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.preg-pie .sub{margin:0}
+.cuenta-c{font-variant-numeric:tabular-nums;white-space:nowrap}
+.estado-preg{min-height:2.9em;margin:0;font-size:14px;color:var(--muted)}
+.estado-preg.ok{color:color-mix(in srgb,var(--ok) 72%,var(--ink));font-weight:700}
+.estado-preg.falta{color:color-mix(in srgb,var(--warn) 78%,var(--ink));font-weight:700}
+.form-preg .btn{justify-self:start;min-height:48px}
+.preg-hecha p{margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Teoría en preparación. */
+.prep-teoria{padding:20px}
+.prep-teoria .prep-gato{float:right;margin:-4px -4px 4px 8px}
+.prep-teoria h2{display:block;margin:10px 0 6px}
+.temas-l{margin:8px 0 14px;padding-left:20px;display:grid;gap:4px}
+
+@media (prefers-reduced-motion:no-preference){
+  .nodo,.puerta,.ej{transition:transform .12s,box-shadow .12s}
+  .nodo:active,.ej:active{transform:translateY(4px);box-shadow:0 1px 0 var(--cb)}
+  .puerta:active{transform:translateY(4px);box-shadow:0 1px 0 var(--plataforma)}.puerta.principal:active{box-shadow:0 1px 0 var(--brand)}
+}
+@media (hover:hover) and (pointer:fine){ .nodo:hover,.puerta:hover,.ej:hover{transform:translateY(-2px)} }
+@media (min-width:900px){
+  .nodo{width:176px}
+  .mapa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}
+  .mapa-sigue{max-width:560px}
+  .uh-cuerpo{grid-template-columns:220px minmax(0,1fr)}
+  .unidad-hero h1{font-size:30px}
+  .puertas{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ej-ir{font-size:15px}.ej-ir .v{display:inline}
+  .lista.ejercicios{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .ej:has(>.ej-ideas){grid-column:1/-1}   /* la práctica con sus ideas, a todo el ancho */
+}
+/* Cola de repaso (app/repaso.js): la tarjeta del inicio y la pregunta del tipo. */
+.repaso-hoy{display:flex;align-items:center;gap:12px;background:var(--brand);color:var(--brand-ink);border-radius:var(--radius-s);box-shadow:var(--shadow);padding:14px 16px;margin:0 0 16px;text-decoration:none}
+.repaso-hoy .rh-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:24px;font-weight:700;flex:none;background:rgba(255,255,255,.2)}
+.repaso-hoy .rh-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.repaso-hoy .etq{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.85}
+.repaso-hoy .d{font-size:13px;opacity:.9}
+.repaso-hoy .rh-ir{font-weight:700;white-space:nowrap}
+.card .repaso-hoy{margin:12px 0 0}
+.repaso-prox{margin:0 0 12px}
+.rp-tipos .alt .letra{font-size:14px}
+.rp-tipo-dice{margin:8px 0 0;font-size:14px}
+#resolver .preg{margin-top:16px}
+.rp-fin{text-align:center}
+.rp-fin .acciones-prueba{justify-content:center}
+.rp-papel-acc{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.rp-papel-acc>*{flex:1 1 140px;justify-content:center}
+.rp-respuesta{margin:12px 0 4px;padding:12px 14px;border-radius:var(--radius-s);background:var(--brand-soft)}
+.rp-datos{margin:8px 0}
+.rp-titulo{font-size:18px;margin:4px 0 8px}
+.rp-texto{font-size:16px;line-height:1.55}
+.rp-texto .lec-par{margin:0 0 10px}
+
+/* ---------- Teoría interactiva (app/teoria.js, docs/teoria.md) ----------
+   Una idea por tarjeta: figura del kit arriba, la zona del momento debajo, el compañero del curso en un lugar fijo y
+   la acción principal siempre en el mismo sitio. Los colores de la figura y de las ecuaciones son los de las variables. */
+.te-ideas{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -2px 6px;scrollbar-width:none}
+/* Si la tira no cabe, se desvanece del lado donde hay más ideas (en el celular la idea 3 quedaba escondida). */
+.te-ideas.mas-der{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
+.te-ideas.mas-izq{-webkit-mask-image:linear-gradient(to left,#000 82%,transparent);mask-image:linear-gradient(to left,#000 82%,transparent)}
+.te-ideas.mas-izq.mas-der{-webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent)}
+/* Celular: las otras ideas, solo con su número; la actual, con su nombre. Así caben todas sin deslizar. */
+@media (max-width:600px){
+  .te-chip:not(.on){padding:6px;gap:0}
+  .te-chip:not(.on)>span:not(.te-num):not(.lector){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* Con cuatro ideas faltaban unos px y la «1» quedaba cortada: la actual cede ese ancho y entran todas (23 dic). */
+  .te-ideas:not(:has(>:nth-child(5))){gap:5px;align-items:center}
+  .te-ideas:not(:has(>:nth-child(5)))>.te-chip.on{flex-shrink:1;min-width:min-content;padding-right:9px}
+}
+.te-ideas::-webkit-scrollbar{display:none}
+.te-chip{position:relative;flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;min-height:44px;max-width:220px;padding:6px 14px 6px 6px;border:2px solid var(--line);border-radius:999px;background:var(--card);text-decoration:none;font-size:14px;font-weight:600;line-height:1.2}
+.te-chip.on{border-color:var(--brand);background:var(--brand-soft)}
+.te-num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);background:var(--bg);font-size:14px;font-weight:700}
+.te-chip.hecha .te-num{background:var(--ok);border-color:var(--ok);color:#fff}
+.te-avance{margin:0 0 12px}
+.te-historia summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.te-historia p{margin:8px 0 0}
+.te-hpreg{font-weight:600}
+.te-idea{display:flex;flex-direction:column;gap:12px}
+.te-idea h2{margin:0;font-size:20px}
+.te-momentos{list-style:none;display:flex;gap:4px;margin:0;padding:0;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.te-momentos li{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.te-momentos li{flex:1;text-align:center;padding-top:8px;border-top:4px solid var(--line);border-radius:2px}
+.te-momentos li.pasado{border-top-color:var(--brand-2)}
+.te-momentos li.on{border-top-color:var(--brand);color:var(--ink)}
+.te-fig{margin:0;min-height:200px;display:grid;place-items:center}
+.te-figcaja:has(.te-fig:empty){display:none}
+/* En el celular la figura se queda a la vista mientras se mueven los controles o se leen los pasos (contigüidad).
+   Al predecir y en «Ahora tú» no: ahí se lee la pregunta y las opciones, y la figura fija las taparía. */
+@media (max-width:899px) and (min-height:600px){.te-idea:is([data-m=juega],[data-m=mira]) .te-figcaja:not(.alta){position:sticky;top:0;z-index:1;background:var(--card);padding-top:6px;box-shadow:0 8px 8px -8px rgba(45,35,64,.18)}}
+.te-fig svg{width:100%;height:auto;max-width:520px}
+/* Zona tocable de una pieza (data-toque, p. ej. una alternativa del simulacro): mano y un resalte suave al pasar. */
+.te-fig [data-toque]{cursor:pointer}
+@media (hover:hover){.te-fig [data-toque]:hover{fill:color-mix(in srgb,var(--brand) 8%,transparent)}}
+/* Verbal: el texto en su soporte con la escalera de temas es una figura alta (rv-escalera, rv-soporte). En pantalla
+   ancha cabe entera a la vista, para ver juntos los avisos y la escalera mientras se cambia el peldaño. */
+@media (min-width:900px){.te-idea .te-fig svg:is(.rv-escalera,.rv-soporte){max-height:calc(100vh - 150px)}}
+.te-lectura{min-height:24px;font-variant-numeric:tabular-nums;font-weight:600;text-align:center}
+.te-zona{display:flex;flex-direction:column;gap:10px;min-height:120px}
+.te-zona h3{margin:0;font-size:17px;line-height:1.4}
+.te-consigna{margin:0}
+.te-controles{display:flex;flex-direction:column;gap:10px}
+.te-control{display:grid;grid-template-columns:44px minmax(0,1fr) auto 44px;grid-template-areas:"etq etq val val" "menos barra barra mas";align-items:center;gap:2px 8px}
+.te-control .te-etq{grid-area:etq;min-width:0}.te-control output{grid-area:val;font-variant-numeric:tabular-nums;font-weight:700;text-align:right;white-space:nowrap;max-width:60vw;overflow-wrap:anywhere;white-space:normal}
+.te-control [data-paso="-1"]{grid-area:menos}.te-control [data-paso="1"]{grid-area:mas}.te-control input{grid-area:barra}
+.te-control input[type=range]{width:100%;accent-color:var(--brand);min-height:44px}
+.te-etq{font-weight:700;font-size:15px}
+/* La etiqueta de un control con color es una frase, no una letra de la ecuación: puede partir en dos renglones
+   (19 nov; «Estaca de arriba: distancia a la esquina» se salía 35 px a 390 px, herramientas/ecuaciones-ancho.js). */
+.te-etq .var{white-space:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.te-mm{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:22px;font-weight:700;line-height:1}
+.te-opc{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.te-ficha-op{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:600}
+.te-ficha-op[aria-pressed=true]{border-color:var(--brand);background:var(--brand-soft)}
+/* Contador de «Juega» (19 nov): un punto por cambio que falta y una frase que dice qué hacer. Reserva dos líneas para
+   que el paso a «Listo» no mueva nada; con misión no hay contador (queda vacío) y no ocupa lugar. */
+.te-casos{margin:0;min-height:40px;line-height:20px;display:flex;align-items:flex-start;gap:8px}
+.te-casos:empty{display:none}
+.te-casos-p{display:inline-flex;gap:4px;flex:none;height:20px;align-items:center}
+.te-casos-p i{width:10px;height:10px;border-radius:50%;border:2px solid var(--muted)}
+.te-casos-p i.on{background:var(--muted)}
+.te-casos-p.listo i{background:var(--ok);border-color:var(--ok)}
+.te-fb{min-height:24px;scroll-margin-bottom:calc(168px + env(safe-area-inset-bottom))}
+/* El paso nuevo de «Así se resuelve» queda a la vista, sobre el botón fijo (lector en frío, 16 nov: quedaba tapado). */
+.te-res-paso,.te-res-resp,.te-paso{scroll-margin-bottom:calc(168px + env(safe-area-inset-bottom))}
+.te-ec-grande .ec-sep{display:block;height:6px;overflow:hidden;color:transparent;border:0;margin:0;width:auto}
+/* Fuera de la regla grande, el separador de dos relaciones es una raya vertical con aire, no un «·» que parece producto. */
+.ec-sep{display:inline-block;width:0;height:1.1em;margin:0 .75em;border-left:2px solid var(--line);vertical-align:-.2em;color:transparent;overflow:hidden}
+/* En el celular y en las tarjetas de ejemplos, cada relación en su renglón: si no, la raya quedaba colgada al final de una
+   línea (lector en frío, 17 nov). */
+.te-ej .ec-sep{display:block;height:0;border:0;margin:0}
+@media (max-width:600px){.ec-sep{display:block;height:0;border:0;margin:0}}
+.te-ec-grande .ec-frac,.te-ec-grande .ec-raiz{white-space:nowrap}
+/* Revelar: la figura cambia a lo que pasa de verdad; un fundido corto marca dónde mirar (oficio: atención). */
+@media (prefers-reduced-motion:no-preference){.te-fig.te-revela svg{animation:te-revela 320ms cubic-bezier(0,0,.2,1)}}
+@keyframes te-revela{from{opacity:.25}to{opacity:1}}
+.te-fb p{margin:0 0 8px}
+.te-sol{font-weight:600}
+.te-ec{font-size:18px;margin:4px 0;font-variant-numeric:tabular-nums;overflow-x:auto}
+.te-ec-grande{font-size:22px;text-align:center;padding:10px;background:var(--bg);border-radius:var(--radius-s)}
+.te-paso{min-height:96px}
+.te-paso p{margin:0 0 4px}
+.te-regla{display:flex;flex-direction:column;gap:8px}
+.te-rtx{margin:0;font-size:17px;font-weight:600}
+.te-cond{margin:0;color:var(--muted)}
+.te-cond b{color:var(--ink)}
+.te-voz{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center;min-height:72px}
+.te-dice{margin:0;padding:10px 14px;border-radius:16px;background:var(--bg);border:2px solid var(--line);font-size:15px;min-height:44px}
+.te-aviso{margin:0;min-height:20px;font-size:14px;font-weight:600}
+.te-aviso:empty{min-height:0}
+.te-accion{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:2}
+.te-atras[hidden]{display:none!important}.te-accion:has(.te-atras:not([hidden])){display:flex;gap:8px}.te-accion .te-atras{flex:none;min-width:96px;background:var(--card)}.te-accion .te-sig{flex:1}
+.te-momentos li.pasado{cursor:pointer}.te-momentos li.pasado:hover{color:var(--ink)}
+.te-fichas{display:flex;flex-direction:column;gap:14px}
+.te-fic h2{margin:0 0 8px;font-size:18px}
+.te-fig-chica{margin:0 0 8px}
+.te-fig-chica svg{width:100%;height:auto;max-width:360px}
+.te-fic.pendiente{opacity:.92}
+.te-cargando{text-align:center}
+/* Ecuaciones (nucleo/ecuacion.js) */
+.ec-frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.92em}
+.ec-num{border-bottom:2px solid currentColor;padding:0 3px}
+.ec-den{padding:0 3px}
+.ec-sup,.ec-sub{font-size:.75em;line-height:0}
+/* Raíz (18 nov, auditoría de Exponentes y radicales A1): el signo es un trazo SVG que se estira al alto de lo de adentro
+   (una fracción, otra raíz), y su raya sigue en el borde de arriba de .ec-bajo. El índice va chico (0,62 del texto), con
+   su base a media altura del signo y metido sobre el gancho: «ⁿ√a» y no «n √a». */
+/* La raíz se apoya en la línea base de lo de adentro (23 dic): con «middle», lo que seguía quedaba unos 4 px arriba y el
+   «+ a» de «√(a² − 12a + 36) + a» parecía exponente. La base la da .ec-bajo; sin eso la daría el índice. */
+.ec-raiz{display:inline-flex;align-items:stretch;white-space:nowrap;vertical-align:baseline}
+.ec-rad{flex:none;position:relative;width:.62em;margin-right:-1px}
+.ec-rad svg{position:absolute;left:0;top:1px;width:100%;height:calc(100% - 1px);overflow:visible}
+.ec-rad path{fill:none;stroke:currentColor;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round}
+.ec-bajo{align-self:baseline;display:inline-block;border-top:2px solid currentColor;padding:4px 2px 0;line-height:1.25}
+/* En 1/√2 la raya de la raíz se pegaba a la de la fracción. */
+.ec-den .ec-raiz{margin-top:3px}
+.ec-ind{display:grid;grid-template-rows:1fr 1fr;font-size:.62em;line-height:1;margin-right:-.42em;position:relative;z-index:1}
+.ec-ind-n{grid-row:1;align-self:end;padding:0 .08em .12em 0}
+.ec-ind .ec-v{padding:0 1px}
+.ec-tacha{text-decoration:line-through;text-decoration-color:var(--c-h);text-decoration-thickness:2px;opacity:.75}
+.ec-vec{display:inline-block;position:relative}.ec-vec::before{content:'→';position:absolute;left:0;right:0;top:-.85em;font-size:.7em;text-align:center}
+/* Una línea con flechas de vector necesita aire arriba: la flecha chocaba con la línea de encima (lector en frío, 17 nov). */
+p:has(.ec-vec),li:has(.ec-vec),h3:has(.ec-vec){line-height:1.9}
+.ec-v{border-radius:4px;padding:0 2px}
+@media (min-width:900px){.te-idea{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px 24px;align-items:start}
+  .te-idea>h2,.te-idea>.te-momentos{grid-column:1/-1}.te-accion{position:static}
+  /* La figura va a la derecha y ocupa todo el alto; lo demás, apilado a la izquierda. Antes la consigna compartía fila
+     con la figura y se estiraba hasta su alto: un cuadro enorme con dos líneas (captura de Gerson, 16 nov). */
+  .te-idea>.te-figcaja{grid-column:2;grid-row:3/span 8}
+  .te-idea>:not(h2):not(.te-momentos):not(.te-figcaja){grid-column:1}
+  /* Sin figura («Lee» y los pasos sin dibujo), la columna derecha quedaba vacía y las tarjetas se cortaban a la mitad
+     de la pantalla (captura de Gerson, 16 nov): todo ocupa el ancho, con un tope para que las líneas se lean. */
+  .te-idea:has(>.te-figcaja .te-fig:empty)>:not(h2):not(.te-momentos):not(.te-figcaja){grid-column:1/-1;width:100%;max-width:760px}}
+
+/* ---------- Teoría, segunda tanda (14 nov, pedido de Gerson): gesto directo, lupa, llaves, tipografía y laboratorio ---------- */
+/* La figura llega al borde de la tarjeta: a 360 px el texto del SVG (14 en un lienzo de 320) se ve a ~14 px, no a 12,6. */
+.te-figcaja{position:relative;margin:0 -14px}
+.te-figbarra{display:flex;justify-content:flex-end;margin:-6px 8px 0;height:36px}
+.te-zoom{position:relative;z-index:2;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;opacity:.92}
+.te-zoom:focus-visible,.te-mm:focus-visible,.te-ficha-op:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+/* Manijas: anillo visible, halo del color de la variable y zona de toque de 44 px. Encima de la figura, nunca la tapan. */
+.te-fig.con-manijas .te-manija{cursor:grab;touch-action:none}
+.te-fig.arrastrando,.te-fig.arrastrando .te-manija{cursor:grabbing}
+.te-manija-toque{fill:transparent}
+.te-manija-halo{fill:color-mix(in srgb,var(--manija,var(--brand)) 18%,transparent)}
+.te-manija-anillo{fill:var(--card);stroke:var(--manija,var(--brand));stroke-width:3}
+.te-manija.activa .te-manija-halo{fill:color-mix(in srgb,var(--manija,var(--brand)) 32%,transparent)}
+@media (prefers-reduced-motion:no-preference){.te-manija-halo{transition:fill .12s linear}}
+.te-pista{margin:0;font-size:15px;color:var(--muted);display:flex;align-items:center;gap:8px}
+p.te-pista{background:none;border:0}
+.te-pista-m{flex:none;width:16px;height:16px;border-radius:50%;border:3px solid var(--brand);background:var(--card)}
+/* Lupa */
+body.con-lupa{overflow:hidden}
+.te-lupa{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+.te-lupa-barra{display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;border-bottom:1px solid var(--line);background:var(--card)}
+.te-lupa-n{min-width:5ch;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.te-lupa-cerrar{margin-left:auto}
+.te-lupa-area{flex:1;overflow:auto;touch-action:pan-x pan-y;padding:8px;overscroll-behavior:contain}
+.te-lupa-lienzo{margin:0 auto}
+.te-lupa-lienzo svg{width:100%;height:auto;display:block}
+/* Llaves bajo las ecuaciones: «}» girada que dice qué es cada símbolo, sin depender solo del color. */
+.ec-llave{display:inline-flex;flex-direction:column;align-items:center;vertical-align:baseline;margin:0 3px;color:inherit}
+.ec-llave-cuerpo{display:inline-flex;flex-direction:column;align-items:stretch;min-width:22px}
+.ec-llave-sobre{text-align:center}
+.ec-llave-trazo{display:flex;align-items:flex-start;height:10px;margin:3px 0 0;color:var(--llave,var(--muted))}
+.ec-llave-trazo i{flex:1;height:3.5px;border:2px solid currentColor;border-top:0;min-width:6px}
+.ec-llave-trazo i:first-child{border-right:0;border-radius:0 0 0 7px}
+.ec-llave-trazo i:last-child{border-left:0;border-radius:0 0 7px 0}
+.ec-llave-trazo svg{flex:none;margin:0 -1px}
+.ec-llave-nota{font-family:var(--font);font-style:normal;font-size:max(13px,.56em);line-height:1.15;font-weight:600;color:var(--llave,var(--muted));text-align:center;margin-top:2px;width:max-content;max-width:11ch;min-width:100%;hyphens:none}
+.ec-llave.arriba{flex-direction:column-reverse}.ec-llave.arriba .ec-llave-cuerpo{flex-direction:column-reverse}.ec-llave.arriba .ec-llave-trazo{transform:scaleY(-1);margin:0 0 3px}
+/* Tipografía de las ecuaciones: serif del sistema, letras sueltas en cursiva (x no se confunde con ×, ni l con 1),
+   cifras tabulares y signos con aire. El texto corriente sigue en la fuente de la app. */
+.te-ec,.te-lectura,.te-zona .alt .ec-frac{font-family:"Cambria Math",Cambria,"Noto Serif","Source Serif Pro",Georgia,serif;font-variant-numeric:tabular-nums lining-nums}
+.ec-letra{font-style:italic}
+.ec-op{font-family:var(--font);font-style:normal}
+.te-ec{font-size:20px;line-height:1.6}
+.te-ec-grande{font-size:24px;line-height:1.5}
+.te-lectura{font-size:18px}
+.te-consigna,.te-zona h3,.te-rtx,.te-paso p{text-wrap:pretty}
+.te-zona h3{font-size:18px}
+.te-dice{font-size:16px;line-height:1.4}
+/* Laboratorio */
+.te-mesas-n{width:22px;height:22px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:inline-grid;place-items:center;font-size:12px;flex:none}
+.te-registro:empty{display:none}
+.te-casos-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.te-caso{position:relative;margin:0;border:2px solid var(--line);border-radius:14px;padding:6px;background:var(--bg)}
+.te-caso svg{width:100%;height:auto;display:block}
+.te-caso figcaption{font-size:14px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+.te-quitar{position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;background:transparent;font-size:22px;color:var(--muted)}
+.te-guardar{align-self:flex-start}
+
+/* Casos guardados: la «×» va fuera de la miniatura, para no tapar su encabezado. */
+.te-caso{padding-top:40px}
+.te-quitar{top:0;right:0}
+
+/* ---------- Avance honesto (nucleo/avance.js): nivel de la unidad con lo que falta ---------- */
+.nivel-u .tag{font-size:14px;padding:4px 12px}
+.nivel-u{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0 4px}
+.nivel-u .sub{margin:0}
+.tag.nivel-0{background:var(--line);color:var(--ink)}
+.tag.nivel-1,.tag.nivel-2{background:var(--brand-soft);color:var(--ink)}
+.tag.nivel-3,.tag.nivel-4{background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--ink)}
+.niveles-resumen{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:12px 0 0;padding:0;font-size:14px;color:var(--muted)}
+.niveles-resumen b{color:var(--ink)}
+
+/* ---------- Prueba de entrada del tema (Teoria.entrada) y calibración ---------- */
+.te-entrada{display:flex;flex-direction:column;gap:12px}
+.te-entrada h2{margin:0}
+.te-entrada .te-fig svg{width:100%;height:auto}
+.te-calib{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.te-calib li{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-weight:600}
+.te-calib li.si span[aria-hidden]{color:var(--ok)}
+.te-calib .sub{font-weight:400;margin:0}
+.te-chip.sabida .te-num{border-color:var(--ok);color:var(--ok)}
+.te-calibra{margin:0;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--ok) 10%,var(--card));display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+
+/* ---------- Recorrido: seguir donde quedaste y cierre (docs/recorrido.md) ---------- */
+.seguir{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.seguir h3{margin:2px 0 4px}
+.seguir-fila{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center}
+.seguir-fila .sub{margin:0}
+.saludo-comp{margin:0 0 14px}
+.seguir .btn{align-self:flex-start}
+.cierre{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.cierre p{margin:0}
+.cierre-prox{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.cierre-prox legend{font-weight:700;margin-bottom:8px}
+.cierre-prox .chip{min-height:44px}
+
+/* ---------- Laboratorio con colección, invitaciones, reinicio y ayuda graduada ---------- */
+/* Retos del laboratorio (invitaciones): el motor comprueba cada uno; logrado, la tarjeta cambia de color y dice cuál fue. */
+.te-invita{margin:0;padding:10px 12px;border-radius:14px;background:var(--brand-soft);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;border:2px solid transparent}
+.te-invita p{margin:0;flex:1 1 200px;display:flex;flex-direction:column;gap:2px}
+.te-invita-etq{font-size:13px;font-weight:700;color:var(--muted)}
+.te-invita-t{font-weight:600;font-size:16px}
+.te-invita.logrado{background:color-mix(in srgb,var(--ok) 14%,var(--card));border-color:var(--ok)}
+.te-invita.logrado .te-invita-etq{color:var(--ok)}
+.te-invita-acc{display:flex;flex-wrap:wrap;gap:8px}
+.te-invita-pista{flex-basis:100%;margin:0;font-size:16px;line-height:1.4}
+.te-invita-pista span{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.te-invita.visto{border-color:var(--line);background:var(--card)}
+@media (prefers-reduced-motion:no-preference){.te-invita.logrado{animation:te-logro .45s cubic-bezier(.2,.9,.3,1.2)}}
+@keyframes te-logro{from{transform:scale(.97)}to{transform:none}}
+/* Mesas con atmósfera 3D (Mesa 1.0): al lograr un reto, la lectura (la ecuación que el reto pedía mirar) late una vez,
+   en su sitio y con escala pareja (320 ms). Nunca con movimiento reducido ni en modo ahorro. */
+@media (prefers-reduced-motion:no-preference){:root:not([data-ahorro="1"]) .te-labo:has(.kit-3d-ambiente):has(.te-invita.logrado) .te-lectura{animation:te-lectura-late .32s linear}}
+@keyframes te-lectura-late{0%{transform:none}30%{transform:scale(1.1)}100%{transform:none}}
+/* Glosario: el término se subraya con puntos (no solo color) y abre una hoja abajo con su definición. */
+.te-term{font:inherit;color:inherit;background:none;border:0;padding:1px 0;margin:0;cursor:pointer;text-decoration:underline dotted 2px;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent);text-underline-offset:4px;border-radius:4px;display:inline}
+.te-term:hover{background:var(--brand-soft)}
+.te-term:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.te-glosa{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + max(12px,env(safe-area-inset-bottom)));width:min(528px,calc(100% - 24px));max-height:60dvh;overflow:auto;overscroll-behavior:contain;z-index:45;background:var(--card);border:2px solid var(--line);border-radius:22px;box-shadow:0 12px 34px rgba(92,52,110,.22);padding:12px 16px 16px}
+.te-glosa[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.te-glosa:not([hidden]){animation:te-glosa-in .22s ease-out}}
+@keyframes te-glosa-in{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+.te-glosa-cab{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.te-glosa-origen{margin:0;font-size:13px;font-weight:700;color:var(--brand)}
+.te-glosa-x{min-width:44px;min-height:44px;border:0;background:none;font-size:26px;line-height:1;color:var(--muted);border-radius:12px;cursor:pointer}
+.te-glosa-t{margin:0 0 4px;font-size:22px}
+.te-glosa-t:focus{outline:none}
+.te-glosa-sm{margin:0 0 6px;color:var(--muted);font-size:15px}
+.te-glosa-sm b{color:var(--ink)}
+.te-glosa-d{margin:0 0 8px;font-size:18px;line-height:1.45}
+.te-glosa-e{margin:0 0 8px;font-size:16px;line-height:1.4}
+.te-glosa-e span,.te-glosa-ver span{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.te-glosa-ver{margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.te-glosa-ver span{flex-basis:100%}
+.te-glosa-todo{display:inline-flex;min-height:44px;align-items:center;font-weight:700;color:var(--brand)}
+.te-glo h2{margin-top:0}
+.te-glo-q{width:100%;min-height:48px;font:inherit;font-size:17px;border-radius:14px;border:2px solid var(--line);padding:8px 12px;background:var(--bg);color:var(--ink);margin:4px 0 10px}
+.te-glo-q:focus-visible{outline:3px solid var(--brand);outline-offset:1px}
+.te-reinicio{align-self:flex-start}
+.te-labo-acc{display:flex;gap:8px;flex-wrap:wrap}
+.te-guardado{margin:0;min-height:20px}
+.te-caso{padding:6px}
+.te-caso figcaption{display:flex;flex-direction:column;gap:4px}
+.te-nombre{font:inherit;font-weight:700;font-size:15px;border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--card);color:var(--ink);width:100%;min-height:40px}
+.te-caso-l{font-size:13px}
+.te-caso-acc{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.te-caso-acc .btn{padding:8px 12px;min-height:44px;font-size:14px}
+.te-caso.elegir{outline:2px dashed var(--brand);outline-offset:2px}
+.te-deshacer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.te-ayuda2{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+
+/* Muestra jugable desde la bienvenida */
+.muestra-btn{margin-top:12px}
+.muestra-cab{margin-bottom:14px}
+.muestra-cab h1{margin:2px 0 4px}
+
+/* ---- Fase 1 (15 nov): teoría ordenada ---- */
+/* Atajos de la teoría: una fila fija de tres botones de color, siempre visible (antes al final de una tira deslizable). */
+/* Un solo menú de pestañas finas, con una siempre marcada (auditoría con Norman, 16 nov). Antes eran tres bloques de
+   color del mismo peso que el botón principal. */
+.te-atajos{display:flex;gap:4px;margin:12px 0 12px;border-bottom:2px solid var(--line)}
+.te-atajo{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 8px;margin-bottom:-2px;border-bottom:3px solid transparent;
+  text-decoration:none;font-weight:700;font-size:15px;color:var(--muted);text-align:center}
+.te-atajo:hover{color:var(--ink)}
+.te-atajo.on{color:var(--brand);border-bottom-color:var(--brand)}
+.te-atajo:focus-visible{outline:2px solid var(--brand);outline-offset:-2px;border-radius:6px}
+@media (max-width:420px){.te-atajo{font-size:14px;padding:6px 2px}}
+/* Ficha de repaso abierta: cada regla en su tarjeta, numerada. */
+.te-fichas{list-style:none;margin:0;padding:0}
+.te-fic-cab{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.te-fic-cab h3{margin:0;font-size:19px;flex:1;min-width:0}
+.te-fic-estado{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand)}
+.te-fic-estado.ok{background:color-mix(in srgb,var(--ok) 16%,var(--card));color:var(--ok)}
+.te-fic.sigue{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft)}
+.te-fic-listo{margin:0 0 14px;font-weight:600}
+.te-fic-preg{margin:6px 0 4px;font-size:16px;font-weight:600;color:var(--brand)}
+.te-fic-regla{margin:8px 0}
+.te-fic-regla>summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--brand)}
+.te-fic-cab h2{margin:0;font-size:19px}
+.te-fic-n{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--c-i) 18%,var(--card));color:var(--c-i);font-weight:800}
+.te-fic.hecha .te-fic-n{background:var(--ok);color:#fff}
+.te-fic-ir{margin-top:0}
+/* Resumen como mapa con anclas (Gerson, 16 nov: «se sienten que caen en nada»): qué vas a hacer, las palabras de la idea
+   dichas en simple (se tocan y abren la hoja del glosario) y la leyenda de la figura. En pantalla grande, texto a la
+   izquierda y figura a la derecha; en celular, apilado. */
+.te-fic-act{margin:4px 0 8px;font-size:15px}
+.te-fic-act b{color:var(--ink)}
+.te-fic-pal{margin:8px 0 4px;padding:8px 12px;border-radius:14px;background:color-mix(in srgb,var(--c-d) 9%,var(--card));
+  display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:4px 14px;align-items:baseline}
+.te-fic-pal>div{display:contents}
+.te-fic-pal dt{white-space:nowrap}
+.te-fic-pal dd{margin:0;font-size:15px;line-height:1.4}
+.te-fic-term{min-height:32px;padding:2px 0;border:0;background:none;font:inherit;font-weight:800;color:var(--c-d);text-align:left;
+  text-decoration:underline dotted 2px;text-underline-offset:4px;cursor:pointer}
+.te-fic-term:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:4px}
+.te-fic-fig .te-leyenda{justify-content:center}
+.te-fic-acc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:8px}
+.te-fic-acc .te-fic-regla{margin:0}
+.te-fic-acc .te-fic-regla[open]{flex-basis:100%}
+.te-fic-hecha{margin-top:8px}
+.te-fic-verfig{min-height:44px;padding:0 4px;border:0;background:none;font:inherit;font-weight:700;color:var(--brand);cursor:pointer}
+.te-fic-verfig:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+/* Celular: la figura se abre con «Ver la figura»; así cada idea ocupa poco y el mapa se ve entero. */
+.te-fic-fig{display:none}
+.te-fic.abierta .te-fic-fig{display:block;margin-top:8px}
+@media (max-width:420px){.te-fic-pal{grid-template-columns:minmax(0,1fr);row-gap:0}.te-fic-pal dd{margin-bottom:6px}}
+/* Pantalla grande: texto a la izquierda y la figura siempre a la derecha, en chico. */
+@media (min-width:900px){
+  body[data-ruta="unidad"] #app:has(>.te-fichas)>*{max-width:1120px}
+  .te-fic-fig .te-fig-chica svg{max-width:420px}
+  .te-fic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(420px,42%));gap:4px 24px;align-items:start}
+  .te-fic>.te-fic-cab,.te-fic>.te-fic-acc,.te-fic>.te-fic-hecha{grid-column:1/-1}
+  .te-fic>.te-fic-txt{grid-column:1}
+  .te-fic>.te-fic-fig{display:block;grid-column:2;grid-row:2/span 2}
+  .te-fic-verfig{display:none}
+}
+.glo-simple,.te-glosa-s{margin:4px 0 6px;font-size:15px}
+.glo-simple b,.te-glosa-s b{color:var(--muted);font-weight:700}
+/* Puertas de la unidad con el color de su función (15 nov): leer en turquesa, jugar en naranja, ejercitar en morado,
+   comprobar en verde, examen en rojo. La teoría es la principal: llena de color. */
+.puerta{--fn:var(--line)}
+.puerta-teoria{--fn:var(--c-i)}.puerta-laboratorio{--fn:var(--c-o)}.puerta-ejercicios{--fn:var(--brand)}
+.puerta-entrada{--fn:var(--c-d)}.puerta-examen{--fn:var(--c-h)}.puerta-pregunta{--fn:var(--muted)}
+.puerta:not(.principal){background:color-mix(in srgb,var(--fn) 12%,var(--card));border-color:color-mix(in srgb,var(--fn) 55%,var(--borde,var(--line)))}
+.puerta:not(.principal) .ic-puerta{color:var(--fn)}
+.puerta.principal{background:var(--fn);color:var(--bg);box-shadow:0 5px 0 color-mix(in srgb,var(--fn) 60%,#000)}
+.puerta.principal .d{color:color-mix(in srgb,var(--bg) 88%,var(--fn))}
+.puerta.principal:active{box-shadow:0 1px 0 color-mix(in srgb,var(--fn) 60%,#000)}
+.pruebas-curso{margin-top:18px}
+/* Un color por momento (15 nov): jugar en naranja, comprobar (predice y ahora tú) en morado, leer y ver (mira y la
+   regla) en turquesa. Lo llevan la pestaña del momento, el borde de la tarjeta, la consigna y el botón de seguir. */
+.te-idea,.te-labo{--mom:var(--brand)}
+.te-idea[data-m=juega],.te-labo{--mom:var(--c-o)}
+.te-idea[data-m=predice],.te-idea[data-m=ahora-tu]{--mom:var(--brand)}
+.te-idea[data-m=mira],.te-idea[data-m=regla]{--mom:var(--c-i)}
+.te-idea{border-top:6px solid var(--mom)}
+.te-momentos li[data-m=juega]{--c:var(--c-o)}.te-momentos li[data-m=predice]{--c:var(--brand)}
+.te-momentos li[data-m=mira]{--c:var(--c-i)}.te-momentos li[data-m=regla]{--c:var(--c-i)}.te-momentos li[data-m=ahora-tu]{--c:var(--brand)}
+.te-momentos li.pasado{border-top-color:color-mix(in srgb,var(--c) 45%,var(--card));color:var(--ink)}
+.te-momentos li.on{border-top-color:var(--c);color:var(--c);font-weight:800}
+.te-idea .btn.te-sig{background:var(--mom);color:var(--bg)}
+.te-consigna-arriba{margin:8px 0 10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--mom) 12%,var(--card));border-left:5px solid var(--mom);font-size:17px;line-height:1.45;font-weight:600}
+/* Ayuda en verde (pista, «Muéstrame», volver a la explicación): se distingue de seguir y de comprobar. */
+.te-pista,.te-muestra,.te-ayuda2 .btn{background:color-mix(in srgb,var(--c-d) 14%,var(--card));border:1.5px solid color-mix(in srgb,var(--c-d) 55%,var(--line));color:var(--ink)}
+/* Botón de pausa de la animación, junto a su control (el tiempo t que avanza solo). */
+.te-play{grid-column:1/-1;justify-self:start;margin-top:4px;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--c-o) 55%,var(--line));background:color-mix(in srgb,var(--c-o) 12%,var(--card));font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
+/* La historia de la idea, cerrada, es una línea discreta (no una tarjeta grande que empuja la figura hacia abajo). */
+.te-historia:not([open]){padding:4px 14px;box-shadow:none;background:transparent;border:1.5px dashed var(--line)}
+.te-historia:not([open]) summary{min-height:40px;font-size:15px}
+.te-play{display:inline-flex;align-items:center;gap:6px}
+.te-term-nb{white-space:nowrap}
+
+/* ---------- Glosario en tarjetas (fase 2): mazos deslizables por idea, con el color de la idea ---------- */
+.glo-top .te-glo-q{width:100%;min-height:48px;font-size:17px;padding:10px 14px;border:2px solid var(--brand);border-radius:14px;background:var(--card);color:inherit}
+.glo-resumen{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 12px;border-radius:16px;background:var(--brand-soft)}
+.glo-resumen b{font-size:20px;color:var(--brand)}
+.glo-repasar{background:var(--brand);color:var(--brand-ink)}
+.glo-mazo{margin:18px 0 6px}
+.glo-mazo-t{display:flex;align-items:center;gap:10px;margin:0 4px 8px;font-size:18px;color:var(--gc)}
+.glo-n{flex:0 0 auto;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gc);color:var(--card);font-size:15px}
+.glo-cuenta{margin-left:auto;min-width:28px;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--gc) 14%,transparent);font-size:14px;text-align:center}
+.glo-fila{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:4px 4px 14px;scrollbar-width:thin}
+.glo-carta{flex:0 0 min(84%,320px);scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:14px 16px 12px;border-radius:20px;border:2px solid var(--gc);border-top-width:8px;background:color-mix(in srgb,var(--gc) 7%,var(--card));box-shadow:0 4px 0 color-mix(in srgb,var(--gc) 35%,transparent)}
+.glo-carta.sabe{background:var(--card);border-style:dashed}
+.glo-carta h3{margin:0;font-size:22px;color:var(--gc)}
+.glo-carta-cab{display:flex;justify-content:space-between;gap:8px;min-height:20px}
+.glo-tipo{margin:0;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.glo-ok,.glo-rep{font-size:13px;font-weight:800;padding:2px 8px;border-radius:999px}
+.glo-ok{background:color-mix(in srgb,var(--c-d) 18%,transparent);color:var(--c-d)}
+.glo-rep{background:color-mix(in srgb,var(--c-o) 18%,transparent);color:var(--c-o)}
+.glo-sm{margin:0;color:var(--muted);font-size:15px}
+.glo-sm b{color:var(--gc);font-size:18px}
+.glo-def{margin:0;font-size:17px;line-height:1.45}
+.glo-ej{border-radius:14px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--gc) 40%,transparent)}
+.glo-ej summary{min-height:44px;display:flex;align-items:center;padding:0 12px;font-weight:700;color:var(--gc);cursor:pointer}
+.glo-ej p{margin:0;padding:0 12px 10px;font-size:16px}
+.glo-acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.glo-b{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;border:2px solid var(--gc,var(--brand));background:var(--card);color:var(--gc,var(--brand));font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}
+.glo-sabe[aria-pressed="false"]{background:var(--gc);color:var(--card)}
+.glo-hall{margin-top:10px}
+/* Repaso con tarjetas que se voltean */
+.glo-repaso{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;gap:14px;padding:max(14px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:var(--bg,var(--card));overflow:auto}
+.glo-rep-barra{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--muted)}
+.glo-rep-carta{flex:0 1 auto;min-height:min(56dvh,440px);max-width:520px;width:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:24px 20px;border-radius:26px;border:3px solid var(--brand);border-top-width:10px;background:var(--brand-soft);text-align:center}
+.glo-rep-carta h2{margin:0;font-size:32px;color:var(--brand)}
+.glo-rep-carta.volteada{border-color:var(--c-i);background:color-mix(in srgb,var(--c-i) 9%,var(--card));text-align:left}
+.glo-rep-carta.volteada .glo-tipo{color:var(--c-i);font-size:15px}
+.glo-rep-carta .glo-def{font-size:19px}
+.glo-rep-ej{margin:0;font-size:16px}
+.glo-rep-acc{max-width:520px;width:100%;margin:0 auto;display:flex;gap:10px}
+.glo-rep-acc .btn{flex:1;justify-content:center;min-height:52px}
+.glo-rep-no{--gc:var(--c-o)}
+@media (prefers-reduced-motion:no-preference){.glo-rep-carta{animation:glo-voltea .25s ease-out}}
+@keyframes glo-voltea{from{transform:rotateY(70deg);opacity:.3}to{transform:none;opacity:1}}
+.glo-top h2{margin-top:0}
+
+/* ---------- Momentos de la fase 2: «Lee» y «Así se resuelve» ---------- */
+.te-idea[data-m=lee]{--mom:var(--c-d)}
+.te-idea[data-m=resuelve]{--mom:var(--c-f)}
+.te-momentos li[data-m=lee]{--c:var(--c-d)}.te-momentos li[data-m=resuelve]{--c:var(--c-f)}
+.te-idea[data-m=lee] .te-fig:empty,.te-idea[data-m=resuelve] .te-fig:empty{display:none}
+.te-idea[data-m=lee] .te-figcaja:has(.te-fig:empty),.te-idea[data-m=resuelve] .te-figcaja:has(.te-fig:empty){display:none}
+.te-lee{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:6px 2px 8px;scrollbar-width:none}
+.te-lee::-webkit-scrollbar{display:none}
+.te-lee-t{flex:0 0 92%;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;padding:16px 18px;border-radius:20px;border:2px solid var(--mom);border-left-width:8px;background:color-mix(in srgb,var(--mom) 8%,var(--card))}
+.te-lee-t h4{margin:0;font-size:20px;color:var(--mom)}
+.te-lee-t p{margin:0;font-size:18px;line-height:1.55}
+.te-lee-n{font-size:13px;font-weight:800;color:var(--muted)}
+.te-lee-puntos{display:flex;justify-content:center;gap:8px;margin:2px 0 6px}
+.te-lee-puntos span{width:9px;height:9px;border-radius:50%;background:var(--line);transition:width .2s}
+.te-lee-puntos span.on{width:24px;border-radius:6px;background:var(--mom)}
+.te-lee-saltar{display:block;margin:0 auto;min-height:44px;padding:0 14px;border:0;background:none;color:var(--muted);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.te-res-enun{padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--mom) 10%,var(--card));border:2px solid var(--mom)}
+.te-res-enun:focus{outline:none}
+.te-res-enun p{margin:4px 0 0;font-size:18px;line-height:1.5;font-weight:600}
+.te-res-enun .te-datos p,.te-res-enun .te-datos li{font-weight:400}.te-res-enun .te-datos-et{font-size:13px;font-weight:800}.te-res-enun .te-datos li{font-size:15px}
+.te-res-et{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mom)}
+.te-res-pasos{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.te-res-paso{--pc:var(--brand);padding:10px 14px;border-radius:16px;border-left:6px solid var(--pc);background:color-mix(in srgb,var(--pc) 8%,var(--card))}
+.te-res-paso[data-tipo=pide]{--pc:var(--brand)}.te-res-paso[data-tipo=datos]{--pc:var(--c-i)}.te-res-paso[data-tipo=regla]{--pc:var(--c-d)}
+.te-res-paso[data-tipo=cuentas],.te-res-paso[data-tipo=aplica]{--pc:var(--c-o)}.te-res-paso[data-tipo=sentido]{--pc:var(--c-h)}
+.te-res-tipo{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:var(--pc)}
+.te-res-tipo b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pc);color:var(--card);font-size:13px}
+.te-res-paso p{margin:6px 0 0;font-size:17px;line-height:1.5}
+.te-res-paso .te-ec{margin-top:6px}
+@media (prefers-reduced-motion:no-preference){.te-res-paso[data-nuevo]{animation:te-res-in .3s ease-out}}
+@keyframes te-res-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.te-res-resp{margin:12px 0 0;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--c-d) 14%,var(--card));font-size:18px}
+.te-res-acc{display:flex;justify-content:center;margin-top:10px}
+.te-idea[data-m=lee] .te-lectura:empty,.te-idea[data-m=resuelve] .te-lectura:empty{display:none}
+/* «En el mundo» (Gerson, 28 nov; docs/teoria.md, 4k): el hecho real que la regla explica, en rosa (--c-h, el único
+   color de variable que no tenía momento), con la misma tipografía de «Lee» y la pregunta en el recuadro de comprobar. */
+.te-idea[data-m=mundo]{--mom:var(--c-h)}
+.te-momentos li[data-m=mundo]{--c:var(--c-h)}
+.te-idea[data-m=mundo] .te-fig:empty,.te-idea[data-m=mundo] .te-figcaja:has(.te-fig:empty),.te-idea[data-m=mundo] .te-lectura:empty{display:none}
+.te-mundo{display:flex;flex-direction:column;gap:8px;padding:16px 18px;border-radius:20px;border:2px solid var(--mom);border-left-width:8px;background:color-mix(in srgb,var(--mom) 8%,var(--card))}
+.te-mundo:focus{outline:none}
+.te-mundo-et,.te-mundo-preg-et{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mom)}
+.te-mundo-hecho{margin:0;font-size:20px;line-height:1.3;color:var(--ink)}
+.te-mundo p{margin:0;font-size:18px;line-height:1.55}
+.te-mundo .te-mundo-linea{margin:2px 0;text-align:center}
+.te-mundo .te-mundo-fuente{font-size:13px;line-height:1.4;color:var(--muted)}
+.te-mundo-preg{margin-top:12px;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card)}
+.te-mundo-preg-et{margin:0}
+.te-mundo-q{margin:4px 0 10px;font-size:18px;line-height:1.5;font-weight:700}
+.te-mundo-preg .te-fb{margin-top:8px}
+.te-mundo-comprobar{display:block;margin:10px auto 0}.te-mundo-comprobar[hidden]{display:none}
+/* Con siete momentos no caben siete nombres a 360 px: se ve el nombre del actual; los demás quedan como barra (el lector los lee igual). */
+.te-momentos.muchos li{flex:1 1 0}
+.te-momentos.muchos li:not(.on){font-size:0}
+.te-momentos.muchos li.on{flex:4 1 auto;overflow:visible}
+/* Velocidad de la animación (16 nov): Lento · Normal · Rápido, junto a la pausa. */
+.te-ritmo{grid-column:1/-1;justify-self:start;margin:4px 0 0 8px;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font:inherit;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer}
+.te-play+.te-ritmo{display:inline-flex}
+
+/* ---------- Contrato «se entiende sin profesor» (docs/plan-calidad.md, 16 nov): misión y leyenda del juego ---------- */
+.te-mision{margin:10px 0;padding:10px 12px 12px;border:2px dashed var(--mom,var(--brand));border-radius:16px;background:var(--card)}
+.te-mision-e{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mom,var(--brand))}
+.te-mision-c{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;display:inline-grid;place-items:center;font-size:11px;line-height:1}
+.te-mision-t{margin:4px 0 0;font-weight:700;font-size:16px;line-height:1.4}
+.te-mision.lograda{border-style:solid;border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--card))}
+.te-mision.lograda .te-mision-e{color:var(--ok)}
+.te-mision.lograda .te-mision-c{background:var(--ok);border-color:var(--ok)}
+.te-mision.lograda .te-mision-c::after{content:'✓';color:#fff}
+.te-mision-bien{margin:6px 0 0;font-size:15px;line-height:1.4}
+.te-leyenda{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 10px;font-size:14px}
+.te-leyenda>div{display:flex;align-items:baseline;gap:6px}
+.te-leyenda dt{font-weight:800;min-width:1.2em;flex:0 0 auto;max-width:48%}
+.te-leyenda dd{margin:0;color:var(--muted)}
+.glo-ejs{margin:4px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.glo-ejs li{line-height:1.4}
+
+/* Aviso de una vez: las palabras del glosario se tocan (16 nov). */
+.te-pista-glo{display:flex;align-items:center;gap:10px;margin:8px 0 4px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--c-d) 10%,var(--card));font-size:14px;line-height:1.35}
+.te-pista-glo u{text-decoration-style:dotted;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent);text-underline-offset:3px}
+.te-pista-glo-m{flex:none;width:28px;height:28px;border-radius:8px;background:var(--card);border:2px solid var(--borde);display:grid;place-items:center;font-weight:800;font-size:13px}
+.te-pista-glo-x{flex:none;margin-left:auto;min-width:36px;min-height:36px;border:0;background:none;font-size:16px;color:var(--muted)}
+/* Hay más debajo del botón fijo: un desvanecido arriba de la barra lo sugiere (lector en frío, 16 nov). */
+@media (max-width:899px){ .te-accion{background:var(--card);padding-block:6px} .te-accion::before{content:'';position:absolute;left:-14px;right:-14px;bottom:100%;height:28px;background:linear-gradient(to bottom,transparent,var(--card));pointer-events:none} }
+
+
+/* ---------- Ejemplos resueltos (pestaña «Ejemplos», 16 nov) ----------
+   Del más simple al tipo examen, resueltos enteros: enunciado, «Resuelto» con el texto en colores y la respuesta; el
+   dibujo a la derecha en pantalla grande y debajo en el celular. */
+.te-ej-intro{margin:0 0 10px}
+.lab-paso[data-paso-ej="-1"]{grid-area:ant}.lab-paso[data-paso-ej="1"]{grid-area:sig}
+.te-ej-barra .lab-lista{gap:8px}.te-ej-barra .lab-item{flex:none}
+.te-ej-ver>summary{min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.te-ej-ver>summary::-webkit-details-marker{display:none}
+.te-ej-ver>summary::before{content:'▸'}.te-ej-ver[open]>summary::before{content:'▾'}
+.te-ej-ver[open]>summary{margin-bottom:0}
+.te-ej-ver>summary:focus-visible,.papel-ver>summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+@media screen{ .te-ej-ver:not([open])~:is(.te-ej-sol,.te-ej-resp,.te-ej-fuente){display:none} }
+.te-ej-niv{margin:18px 0 0}
+/* Ejemplos de una idea antes de su «Predice» (18 nov): aviso corto con el botón a la idea, en vez de las tarjetas. */
+.te-ej-bloq{margin:14px 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.te-ej-bloq-t{margin:0;font-size:16px;line-height:1.5}
+.te-ej-niv>h3{margin:0 0 10px;font-size:18px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.te-ej-niv>h3 span{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand)}
+.te-ej{margin:0 0 12px;display:flex;flex-direction:column;gap:8px}
+.te-ej-cab{display:flex;align-items:center;gap:10px}
+.te-ej-cab h4{margin:0;font-size:17px}
+.te-ej-n{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--c-i) 18%,var(--card));color:var(--c-i);font-weight:800;font-size:14px}
+.te-ej-enun{margin:0;font-size:16px;font-weight:600;line-height:1.5}
+/* Alternativas de un ejemplo tipo examen: en su propia línea, bajo el enunciado (Gerson, mesa del 17 nov). */
+.te-ej-alt{list-style:none;margin:6px 0 0;padding:0;font-size:16px;line-height:1.5}.te-ej-alt li{margin:2px 0}.te-ej-alt b{margin-right:4px}
+/* Datos y fórmulas del ejercicio (contrato, punto 13): recuadro aparte, una por línea, con el color de cada variable. */
+.te-datos{margin:10px 0 4px;padding:8px 12px;border:1.5px dashed var(--line);border-radius:12px;background:color-mix(in srgb,var(--card) 70%,var(--bg))}
+.te-datos-et{margin:0 0 2px;font-size:13px;font-weight:800;letter-spacing:.02em;color:var(--muted)}
+.te-datos ul{margin:0;padding-left:18px}.te-datos li{font-size:15px;line-height:1.5;margin:2px 0}
+.te-entrada .te-datos,.te-zona .te-datos{max-width:42em}
+/* Datos plegados en práctica y simulacro (auditoría de respuestas, 22 dic): un renglón de 44 px que dice cuántos son. */
+.datos-pl{padding-top:0;padding-bottom:0}
+.datos-pl>summary{list-style:none;display:flex;align-items:center;gap:6px;min-height:44px;margin:0;font-size:14px;font-weight:800;letter-spacing:.02em;color:var(--muted);cursor:pointer}
+.datos-pl>summary::-webkit-details-marker{display:none}
+.datos-pl>summary::after{content:'Ver';margin-left:auto;font-weight:700;color:var(--brand)}
+.datos-pl[open]>summary::after{content:'Ocultar'}
+.datos-pl[open]>summary{margin-bottom:0}
+.datos-pl>summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}
+.datos-pl .datos-n{font-weight:600}
+.datos-pl[open]{padding-bottom:8px}
+/* Práctica con figura y alternativas: después de responder, «Otro problema» va al final, a todo el ancho. */
+.kit-acciones.al-final{display:block;margin-top:14px}.kit-acciones.al-final>span{display:none}.kit-acciones.al-final .btn{width:100%}
+.te-ej-sol{border-left:4px solid var(--c-d);padding:4px 0 4px 12px;background:color-mix(in srgb,var(--c-d) 6%,var(--card));border-radius:0 12px 12px 0}
+.te-ej-sol p{margin:6px 0;line-height:1.5}
+.te-ej-et{font-size:13px;font-weight:800;color:var(--c-d);margin:2px 0 4px!important}
+.te-ej-resp{margin:4px 0 0;font-size:16px}
+.te-ej-fuente{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.te-ej-fig .te-fig svg{max-width:340px;margin:0 auto;display:block}
+@media (min-width:900px){
+  /* La última fila absorbe lo que el dibujo mida de más: sin ella, los renglones de la izquierda se separaban. */
+  .te-ej{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);grid-template-rows:repeat(8,auto) 1fr;gap:6px 24px;align-items:start}
+  .te-ej>.te-ej-cab{grid-column:1/-1}
+  .te-ej>.te-ej-enun,.te-ej>.te-ej-alt,.te-ej>.te-datos,.te-ej>.te-ej-ver,.te-ej>.te-ej-sol,.te-ej>.te-ej-resp,.te-ej>.te-ej-fuente{grid-column:1}
+  .te-ej>.te-ej-fig{grid-column:2;grid-row:2/-1}
+}
+
+/* ---------- Laboratorio: banco de trabajo (22 dic 2026, docs/laboratorio.md) ----------
+   El dibujo y su lectura (.lab-vista) quedan fijos mientras se mueven los controles: arriba en el celular y la tableta,
+   a la izquierda en pantalla ancha. El alto máximo del dibujo (--lab-fig) lo calcula app/teoria.js (medirVista) para
+   que dibujo, lectura y controles entren juntos. La mesa se elige en una barra (.lab-mesa) que abre la lista por idea. */
+.te-labo{border-top:6px solid var(--mom);display:flex;flex-direction:column;gap:10px}
+.lab-cab{position:relative;z-index:4}
+.lab-mesa{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"de de de" "ant elige sig";gap:4px 8px}
+.lab-de{grid-area:de;margin:0;font-size:13px;font-weight:700;line-height:1.3;color:var(--muted)}
+.lab-paso{width:44px;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);font:inherit;font-size:24px;font-weight:700;line-height:1;color:var(--ink);cursor:pointer}
+.lab-paso[data-paso-mesa="-1"]{grid-area:ant}.lab-paso[data-paso-mesa="1"]{grid-area:sig}
+.lab-elige{grid-area:elige;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:4px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);font:inherit;color:var(--ink);min-height:44px}
+div.lab-elige{grid-column:1/-1;border:0;padding:0;min-height:0}
+button.lab-elige{cursor:pointer}
+.lab-elige-t{font-size:17px;font-weight:800;line-height:1.2}
+.lab-elige-v{font-size:14px;font-weight:700;color:var(--brand);white-space:nowrap}
+.lab-elige-v::after{content:' ▾'}
+.lab-elige[aria-expanded=true]{border-color:var(--brand)}
+.lab-elige[aria-expanded=true] .lab-elige-v::after{content:' ▴'}
+.lab-paso:focus-visible,.lab-elige:focus-visible,.lab-item:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.lab-lista{position:absolute;left:0;right:0;top:calc(100% + 6px);max-height:min(64dvh,520px);overflow:auto;overscroll-behavior:contain;background:var(--card);border:2px solid var(--borde);border-radius:16px;box-shadow:0 12px 32px rgba(45,35,64,.18);padding:12px;display:flex;flex-direction:column;gap:12px}
+.lab-lista[hidden]{display:none}
+.lab-lista-g{display:flex;flex-direction:column;gap:6px}
+.lab-lista-idea{margin:0;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--muted)}
+.lab-lista-b{display:flex;flex-wrap:wrap;gap:8px}
+.lab-lista-nota{margin:0 0 0 30px;font-size:14px;color:var(--muted)}
+.lab-item{min-height:44px;padding:6px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font:inherit;font-weight:600;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;cursor:pointer}
+.lab-item small{font-size:12px;font-weight:600;color:var(--muted)}
+.lab-item[aria-current=true]{border-color:var(--brand);background:var(--brand-soft)}
+.lab-banco{display:flex;flex-direction:column;gap:10px}
+.lab-guia:has(>.te-consigna-arriba[hidden]):not(:has(.te-mision)){display:none}
+.te-labo .te-consigna-arriba{margin:0;font-size:16px;line-height:1.4;padding:8px 12px}
+.lab-vista{position:sticky;top:0;z-index:2;background:var(--card);margin:0 -18px;padding:4px 18px 8px;box-shadow:0 8px 8px -8px rgba(45,35,64,.18);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"fig fig" "lec zoom";align-items:center;gap:4px 8px}
+.lab-vista .te-figcaja{display:contents}
+.lab-vista .te-fig{grid-area:fig;min-height:0;margin:0 -14px;overflow:clip;overflow-clip-margin:24px}
+.lab-vista .te-fig svg{max-width:none;max-height:var(--lab-fig,42dvh)}
+.lab-vista .te-figbarra{grid-area:zoom;margin:0;height:auto}
+.lab-vista .te-lectura{grid-area:lec;min-height:var(--lab-lec,26px);text-wrap:balance}
+.lab-panel{min-width:0}
+.te-labo .te-zona{min-height:0}
+/* Orden del panel: primero lo que se toca (aviso de arrastre y controles); después la leyenda de símbolos, el reto y guardar. */
+.te-labo .te-zona>.te-pista{order:1}.te-labo .te-zona>.te-controles{order:2}.te-labo .te-zona>.te-leyenda{order:3;margin:0}
+.te-labo .te-zona>.te-invita{order:4}.te-labo .te-zona>.te-labo-acc{order:5}.te-labo .te-zona>.te-guardado{order:6}
+.te-banco .te-control,.te-banco .te-control :is(button,input){scroll-margin-top:calc(var(--lab-vista,0px) + 12px);scroll-margin-bottom:104px}
+.te-labo-acc{align-items:center}
+.te-labo .te-play,.te-labo .te-ritmo{grid-row:3;grid-column:1/-1;margin:4px 0 0}
+.te-labo .te-ritmo{justify-self:end}
+@media (max-width:480px){ .lab-elige-v{font-size:0} .lab-elige-v::after{font-size:16px;content:'▾'} .lab-elige[aria-expanded=true] .lab-elige-v::after{content:'▴'} .lab-elige-t{font-size:16px} }
+.te-labo .te-reinicio{align-self:center}
+/* Punto 4: el control lleva el color de su variable (barra y valor), igual que en el dibujo y en la lectura. */
+.te-banco .te-control.con-color input[type=range]{accent-color:var(--cv)}
+.te-banco .te-control.con-color output{color:var(--cv)}
+/* Mientras se usa un control con color, el dibujo resalta lo que lleva ese color. */
+.te-banco[data-var="c-o"] .te-fig :is([stroke="var(--c-o)"],[fill="var(--c-o)"]),
+.te-banco[data-var="c-i"] .te-fig :is([stroke="var(--c-i)"],[fill="var(--c-i)"]),
+.te-banco[data-var="c-h"] .te-fig :is([stroke="var(--c-h)"],[fill="var(--c-h)"]),
+.te-banco[data-var="c-d"] .te-fig :is([stroke="var(--c-d)"],[fill="var(--c-d)"]),
+.te-banco[data-var="c-f"] .te-fig :is([stroke="var(--c-f)"],[fill="var(--c-f)"]){filter:drop-shadow(0 0 2px currentColor)}
+.te-banco[data-var="c-o"] .te-fig{--lab-var:var(--c-o)}.te-banco[data-var="c-i"] .te-fig{--lab-var:var(--c-i)}.te-banco[data-var="c-h"] .te-fig{--lab-var:var(--c-h)}
+.te-banco[data-var="c-d"] .te-fig{--lab-var:var(--c-d)}.te-banco[data-var="c-f"] .te-fig{--lab-var:var(--c-f)}
+.te-banco[data-var] .te-fig :is([stroke^="var(--c-"],[fill^="var(--c-"]){filter:none}
+.te-banco[data-var="c-o"] .te-fig :is([stroke="var(--c-o)"],[fill="var(--c-o)"]),
+.te-banco[data-var="c-i"] .te-fig :is([stroke="var(--c-i)"],[fill="var(--c-i)"]),
+.te-banco[data-var="c-h"] .te-fig :is([stroke="var(--c-h)"],[fill="var(--c-h)"]),
+.te-banco[data-var="c-d"] .te-fig :is([stroke="var(--c-d)"],[fill="var(--c-d)"]),
+.te-banco[data-var="c-f"] .te-fig :is([stroke="var(--c-f)"],[fill="var(--c-f)"]){filter:drop-shadow(0 0 1.5px var(--lab-var)) drop-shadow(0 0 4px var(--lab-var))}
+/* El cambio se nota donde ocurre: el trozo de la lectura que cambió lleva un borde que se apaga. */
+@keyframes te-cambio{from{box-shadow:0 0 0 2px color-mix(in srgb,currentColor 40%,transparent)}to{box-shadow:0 0 0 2px transparent}}
+.te-lectura .te-cambio{border-radius:6px;animation:te-cambio .9s linear}
+/* Punto 3: un control que no actúa en el caso elegido queda en una línea, apagado y con su razón. */
+.te-control.no-actua{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"etq val";gap:2px 12px}
+.te-control.no-actua :is(input,button,output){display:none}
+.te-control.no-actua .te-etq,.te-control.no-actua .te-etq .var{color:var(--muted);font-weight:600;background:none;border:0;padding:0}
+.te-noactua{grid-area:val;font-size:14px;color:var(--muted)}
+.te-noactua[hidden]{display:none}
+/* Punto 5: las manijas laten tres veces al abrir la mesa, hasta el primer arrastre, para que se note que se arrastran. */
+@keyframes lab-late{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.7);opacity:.35}}
+@media (prefers-reduced-motion:no-preference){.te-banco .te-fig.sin-tocar .te-manija-halo{transform-box:fill-box;transform-origin:center;animation:lab-late 1.5s ease-in-out 3}}
+/* Una columna: los huecos se aprietan un poco para que el primer control entre en la primera pantalla de un celular de
+   360×780 (en quince mesas faltaban 2 px). */
+@media (max-width:1079px){ .te-labo{gap:8px;padding-top:12px} .lab-banco{gap:6px} .te-labo .te-zona{gap:8px} }
+/* Pantalla ancha, o celular echado: dos columnas. El dibujo se queda a la izquierda; la consigna, los retos y los
+   controles van a la derecha. */
+@media (min-width:1080px),(min-width:600px) and (max-height:520px){
+  .lab-banco{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);grid-template-areas:"vista guia" "vista panel";grid-template-rows:auto minmax(0,1fr);gap:10px 24px;align-items:start}
+  .lab-guia{grid-area:guia}.lab-panel{grid-area:panel}
+  .lab-guia,.lab-panel{position:relative;z-index:3}   /* lo que un dibujo deje salir de su marco no tapa los controles */
+  .lab-vista{grid-area:vista;top:12px;margin:0;padding:0;box-shadow:none}
+  .lab-vista .te-fig{margin:0}
+  .te-labo .te-control,.te-labo .te-control :is(button,input){scroll-margin-top:12px;scroll-margin-bottom:12px}
+  .lab-lista{right:auto;width:min(100%,560px)}
+  /* Mesas con cinco deslizadores o más: cada uno en un renglón (nombre, −, barra, +, valor) para que entren más a la vez. */
+  .te-labo .te-controles.muchos{gap:4px}
+  .te-labo .te-controles.muchos .te-control:not(.te-opc):not(.no-actua){grid-template-columns:minmax(64px,28%) 44px minmax(0,1fr) 44px minmax(48px,auto);grid-template-areas:"etq menos barra mas val";gap:0 6px}
+  .te-labo .te-controles.muchos .te-etq{font-size:14px;line-height:1.2}
+}
+@media (min-width:900px){ body[data-ruta="unidad"] #app:has(>.te-labo)>*{max-width:1120px} }
+@media (hover:hover) and (pointer:fine){ .lab-paso:hover,button.lab-elige:hover,.lab-item:hover{border-color:var(--brand)} }
+
+/* ---------- «Ver el camino» (app/camino.js, docs/ver-el-camino.md) ----------
+   La figura va en tinta; lo que el alumno traza, en --c-h; una zona rellena, en --c-i. Nunca el morado de la marca. */
+body[data-ruta="camino"] .ex-puntos{margin-top:16px}
+.cm-nombre{margin:6px 0 0;font-size:21px}
+.cm-lienzo{position:sticky;top:8px;z-index:2;margin:10px 0 12px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-s);overflow:hidden}
+.cm-fig{display:block;width:100%;max-height:44vh;height:auto}
+.cm-fig .cm-l{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cm-fig .cm-raya{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+.cm-fig .pt{stroke-dasharray:6 5}
+.cm-fig .cm-punto{fill:var(--ink)}
+.cm-fig .cm-area{fill:var(--ink);fill-opacity:.07;stroke:none}
+.cm-fig text{fill:var(--ink);font:600 15px var(--font);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.cm-fig .cm-letra{font-style:italic;font-weight:700}
+.cm-fig .nuevo,.cm-fig .prueba{stroke:var(--c-h)}
+.cm-fig .cm-l.nuevo{stroke-width:3.4}
+.cm-fig .cm-l.prueba{stroke-width:3;stroke-dasharray:7 6}
+.cm-fig .cm-punto.nuevo,.cm-fig .cm-punto.prueba{fill:var(--c-h);stroke:none}
+.cm-fig .cm-area.nuevo,.cm-fig .cm-area.prueba{fill:var(--c-i);fill-opacity:.24;stroke:none}
+.cm-fig text.nuevo,.cm-fig text.prueba{fill:var(--c-h);stroke:var(--bg)}
+@media (prefers-reduced-motion:no-preference){.cm-fig .cm-l.nuevo,.cm-fig .cm-area.nuevo{animation:cm-entra .35s ease-out}}
+@keyframes cm-entra{from{opacity:0}to{opacity:1}}
+.cm-expr{padding:26px 14px;font:600 23px/1.7 Georgia,"Times New Roman",serif;text-align:center;overflow-x:auto}
+.cm-antes{padding:12px 14px 0;font:600 16px/1.6 Georgia,"Times New Roman",serif;text-align:center;color:var(--muted);overflow-x:auto}.cm-antes+.cm-expr{padding-top:10px}
+.cm-que{display:block;font-size:14px;color:var(--muted)}
+.cm-op-ec{font:600 18px/1.5 Georgia,"Times New Roman",serif}
+.ec-marca{border-radius:8px;padding:3px 2px;transition:background-color .15s}
+.ec-marca:has(>.ec-raiz){display:inline-block}
+.ec-marca.on{background:color-mix(in srgb,var(--c-h) 20%,transparent);box-shadow:0 0 0 2px var(--c-h)}
+.cm .alt:not(.mal).elegida{border-color:var(--c-h)}
+.cm .alt:not(.mal).elegida .letra{background:var(--c-h);border-color:var(--c-h);color:var(--bg)}
+.cm .alts #cm-ok{margin:0 0 6px;scroll-margin-bottom:120px}.cm .alts #cm-ok,.cm .alts .cm-porque{grid-column:1/-1}
+.cm [tabindex="-1"]:focus{outline:none}.cm #cm-ok:disabled{display:none}
+.cm-paso-dice{display:flex;gap:10px;align-items:baseline;margin:8px 0}
+.cm-n{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:inline-grid;place-items:center;font-size:13px;font-weight:700}
+.cm-paso-dice.ok .cm-n{background:var(--ok);border-color:var(--ok);color:#fff}
+.cm-porque{margin:0;scroll-margin-bottom:180px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--warn) 10%,var(--card))}
+.cm-cierre{margin:12px 0 4px}
+.cm-cuenta,.cm-regla{font:600 19px/1.7 Georgia,"Times New Roman",serif;margin:4px 0 10px;overflow-x:auto}
+.cm-senal{margin:12px 0;padding:12px 16px;border-radius:var(--radius-s);background:color-mix(in srgb,var(--c-i) 11%,var(--card))}
+.cm-senal p{margin:4px 0 0}.cm-senal .cm-senal-et{margin:0;font-size:13px;font-weight:700;color:var(--c-i)}
+.cm-acc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 10px}.cm-acc .btn{justify-content:center;padding:13px 10px;text-align:center}
+.cm #cm-listo[hidden]{display:none}
+.cm-lista{list-style:none;margin:0;padding:6px 18px}.cm-lista li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.cm-lista li:last-child{border:0}.cm-lista b{flex:none;font-size:14px;color:var(--muted)}.cm-lista .ok b{color:var(--ok)}
+.cm-otra-vez{margin-bottom:10px}
+.cm-puerta{display:flex;align-items:center;gap:14px;text-decoration:none;margin:14px 0}.cm-puerta>span:nth-child(2){flex:1}.cm-puerta b{display:block;font-size:17px}.cm-puerta .d{font-size:14px;color:var(--muted)}
+@media (min-width:900px){body[data-ruta="camino"] #app{max-width:640px}}
+
+/* ---------- «Juega» y «Mira» de cada idea: el mismo banco (22 dic 2026, docs/laboratorio.md) ----------
+   La caja de la figura queda fija (arriba en una columna; en su columna derecha desde 900 px) y lleva adentro la
+   lectura, que app/teoria.js muda ahí en esos dos momentos. El alto del dibujo es --lab-fig, como en el laboratorio. */
+.te-idea.te-banco .te-figcaja{position:sticky;top:0;z-index:2;background:var(--card);padding:6px 0 8px;box-shadow:0 8px 8px -8px rgba(45,35,64,.18);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"fig fig" "lec zoom";align-items:center;gap:4px 8px}
+.te-idea.te-banco .te-fig{grid-area:fig;min-height:0;overflow:clip;overflow-clip-margin:24px}
+.te-idea.te-banco .te-fig svg{max-width:none;max-height:var(--lab-fig,42dvh)}
+.te-idea.te-banco .te-figbarra{grid-area:zoom;margin:0 14px 0 0;height:auto}
+.te-idea.te-banco .te-figcaja>.te-lectura{grid-area:lec;min-height:var(--lab-lec,0px);padding-left:14px;text-wrap:balance}
+.te-idea.te-banco .te-control,.te-idea.te-banco .te-control :is(button,input){scroll-margin-bottom:160px}
+.te-idea.te-banco .te-paso{scroll-margin-top:calc(var(--lab-vista,0px) + 8px);scroll-margin-bottom:calc(184px + env(safe-area-inset-bottom))}
+/* En una columna, primero lo que se toca: la leyenda de símbolos baja después de los controles (como en el laboratorio). */
+@media (max-width:899px){ .te-idea.te-banco .te-zona>.te-pista{order:1}.te-idea.te-banco .te-zona>.te-controles{order:2}.te-idea.te-banco .te-zona>.te-leyenda{order:3;margin:0}
+  .te-idea.te-banco .te-zona>.te-reinicio{order:4}.te-idea.te-banco .te-zona>.te-casos{order:5} }
+@media (max-width:899px) and (max-height:519px){ .te-idea.te-banco .te-figcaja{position:relative} }
+@media (min-width:900px){
+  .te-idea.te-banco>.te-figcaja{top:12px;align-self:start;box-shadow:none;padding:0}
+  .te-idea.te-banco .te-figbarra{margin:0}.te-idea.te-banco .te-figcaja>.te-lectura{padding-left:0}
+  .te-idea.te-banco>:is(.te-consigna-arriba,.te-zona,.te-voz,.te-aviso,.te-accion,.te-mision){position:relative;bottom:auto;z-index:3}
+  .te-idea.te-banco .te-control,.te-idea.te-banco .te-control :is(button,input){scroll-margin-top:12px;scroll-margin-bottom:12px}
+  .te-idea.te-banco .te-paso{scroll-margin-top:12px}
+}
+
+/* ---------- Arreglos chicos de las otras pantallas (22 dic 2026, docs/pantallas.md) ---------- */
+/* Cabecera del tema en celular: el título ocupaba tres renglones (unos 110 px en cada pantalla). */
+@media (max-width:480px){ .unidad-cab{grid-template-columns:auto 44px minmax(0,1fr);gap:8px;padding:8px 12px;margin-bottom:12px} .unidad-cab h1{font-size:18px;line-height:1.2} }
+/* Ideas en celular: la píldora «Sigue aquí» o «Terminada» partía el título en tres renglones; ahora baja a su propio renglón. */
+@media (max-width:480px){ .te-fic-cab h3{flex-basis:calc(100% - 42px)} .te-fic-cab .te-fic-estado{margin-left:42px} }
+/*
+ * La mascota (docs/escena-viva.md, sección 6; nucleo/mascota.js).
+ * El hueco mide 72 × 72 desde la primera pintura: que llegue o no la mascota no mueve nada.
+ * Poses del respaldo SVG: cada parte tiene una capa de pose (transición) y una de gesto (.m-g, animación).
+ * Actuación en tres golpes (references/mascota.md del skill de diseño): anticipación micro 120 ms,
+ * acción corto 200 ms y asentamiento medio 320 ms con la curva resorte: 640 ms (el hito, 840 ms; tope: paso 900).
+ * Cola y orejas salen 40 ms después del cuerpo. Con movimiento reducido, la pose cambia sin animación.
+ * data-pose va sin tilde ni ñ (senala, acompana): así el selector no depende de la codificación del CSS.
+ */
+.mascota {
+  display: inline-block; position: relative; flex: none;
+  /* Sin contain: paint, a propósito: el brinco de celebra e hito sale unos px por arriba sin mover nada. */
+  width: 72px; height: 72px; contain: size layout;
+  line-height: 0; pointer-events: none; user-select: none;
+}
+.mascota > svg, .mascota > canvas { display: block; width: 100%; height: 100%; }
+.mascota > svg { overflow: visible; }
+.mascota > canvas { position: absolute; inset: 0; }
+.mascota.m-con-rive > svg { visibility: hidden; }
+.mascota[data-mira="izquierda"] > svg, .mascota[data-mira="izquierda"] > canvas { transform: scaleX(-1); }
+
+/* Centros de giro, en unidades del viewBox (0 0 120 120). Cada respaldo puede traer los suyos como variables
+   CSS en su <svg> (los ocho compañeros, herramientas/personajes.js); sin ellas quedan los del gato. */
+.mascota .m-svg g { transform-box: view-box; }
+.mascota .m-salto, .mascota .m-todo { transform-origin: var(--m-salto, 60px 108px); }
+.mascota .m-cola, .mascota .m-cola > .m-g { transform-origin: var(--m-cola, 88px 100px); }
+.mascota .m-cabeza, .mascota .m-cabeza > .m-g { transform-origin: var(--m-cabeza, 60px 74px); }
+.mascota .m-oreja-i, .mascota .m-oreja-i > .m-g { transform-origin: var(--m-oreja-i, 44px 34px); }
+.mascota .m-oreja-d, .mascota .m-oreja-d > .m-g { transform-origin: var(--m-oreja-d, 76px 34px); }
+.mascota .m-ojos-abiertos, .mascota .m-ojos-abiertos > .m-g { transform-origin: var(--m-ojos, 60px 50px); }
+/* Capas que solo traen los compañeros: cejas (giran en su centro) y el brazo del lado del mensaje (gira en el hombro). */
+.mascota .m-ceja-i, .mascota .m-ceja-i > .m-g { transform-origin: var(--m-ceja-i, 52px 29px); }
+.mascota .m-ceja-d, .mascota .m-ceja-d > .m-g { transform-origin: var(--m-ceja-d, 68px 29px); }
+.mascota .m-brazo, .mascota .m-brazo > .m-g { transform-origin: var(--m-brazo, 73px 61px); }
+
+/* Ojos: felices (cerrados) en reposo, celebra e hito; abiertos en las poses que miran. */
+.mascota .m-ojos-abiertos { opacity: 0; }
+.mascota:is([data-pose="saluda"], [data-pose="senala"], [data-pose="espera"], [data-pose="acompana"], [data-pose="ayuda"]) .m-ojos-abiertos { opacity: 1; }
+.mascota:is([data-pose="saluda"], [data-pose="senala"], [data-pose="espera"], [data-pose="acompana"], [data-pose="ayuda"]) .m-ojos-felices { opacity: 0; }
+
+/* Poses (estado final; es lo único que se ve con movimiento reducido). El mensaje está a la derecha:
+   señala, acompaña y ayuda se inclinan hacia allá (data-mira="izquierda" lo refleja). */
+.mascota[data-pose="saluda"] .m-cabeza { transform: rotate(-7deg); }
+.mascota[data-pose="saluda"] .m-cola { transform: rotate(-10deg); }
+.mascota[data-pose="saluda"] .m-oreja-i { transform: rotate(4deg); }
+.mascota[data-pose="saluda"] .m-oreja-d { transform: rotate(-4deg); }
+
+.mascota[data-pose="senala"] .m-todo { transform: rotate(4deg); }
+.mascota[data-pose="senala"] .m-cabeza { transform: rotate(6deg); }
+.mascota[data-pose="senala"] .m-oreja-d { transform: rotate(-8deg); }
+.mascota[data-pose="senala"] .m-ojos-abiertos { transform: translate(2.5px, 0); }
+
+.mascota[data-pose="espera"] .m-cabeza { transform: rotate(-4deg); }
+.mascota[data-pose="espera"] .m-cola { transform: rotate(-4deg); }
+.mascota[data-pose="espera"] .m-oreja-i { transform: rotate(4deg); }
+.mascota[data-pose="espera"] .m-oreja-d { transform: rotate(-4deg); }
+
+.mascota[data-pose="celebra"] .m-cabeza { transform: rotate(-6deg); }
+.mascota[data-pose="celebra"] .m-cola { transform: rotate(-12deg); }
+.mascota[data-pose="celebra"] .m-oreja-i { transform: rotate(6deg); }
+.mascota[data-pose="celebra"] .m-oreja-d { transform: rotate(-6deg); }
+
+.mascota[data-pose="acompana"] .m-todo { transform: rotate(2deg); }
+.mascota[data-pose="acompana"] .m-cabeza { transform: rotate(9deg); }
+.mascota[data-pose="acompana"] .m-cola { transform: rotate(6deg); }
+.mascota[data-pose="acompana"] .m-oreja-i { transform: rotate(-8deg); }
+.mascota[data-pose="acompana"] .m-oreja-d { transform: rotate(8deg); }
+.mascota[data-pose="acompana"] .m-ojos-abiertos { transform: translate(1.5px, 1px) scale(1, .82); }
+
+.mascota[data-pose="ayuda"] .m-todo { transform: rotate(4deg); }
+.mascota[data-pose="ayuda"] .m-cabeza { transform: rotate(-10deg); }
+.mascota[data-pose="ayuda"] .m-cola { transform: rotate(-6deg); }
+.mascota[data-pose="ayuda"] .m-oreja-d { transform: rotate(-10deg); }
+.mascota[data-pose="ayuda"] .m-ojos-abiertos { transform: translate(2px, 0); }
+
+.mascota[data-pose="hito"] .m-cabeza { transform: rotate(6deg); }
+.mascota[data-pose="hito"] .m-cola { transform: rotate(-14deg); }
+.mascota[data-pose="hito"] .m-oreja-i { transform: rotate(8deg); }
+.mascota[data-pose="hito"] .m-oreja-d { transform: rotate(-8deg); }
+
+/* Cejas y brazo (solo los compañeros; el gato no tiene estas capas). Cejas: arriba al saludar, celebrar y en el hito;
+   una sola arriba al esperar la predicción (hipótesis); el centro arriba al acompañar y ayudar (revisar, sin pena).
+   Brazo: se levanta al saludar, apunta al mensaje al señalar, se abre al esperar, acompañar y ayudar. */
+.mascota:is([data-pose="saluda"], [data-pose="celebra"]) :is(.m-ceja-i, .m-ceja-d) { transform: translateY(-1.6px); }
+.mascota[data-pose="hito"] :is(.m-ceja-i, .m-ceja-d) { transform: translateY(-2.2px); }
+.mascota[data-pose="espera"] .m-ceja-d { transform: translateY(-2.2px) rotate(-6deg); }
+.mascota[data-pose="acompana"] .m-ceja-i { transform: rotate(-12deg); }
+.mascota[data-pose="acompana"] .m-ceja-d { transform: rotate(12deg); }
+.mascota[data-pose="ayuda"] .m-ceja-i { transform: rotate(-7deg); }
+.mascota[data-pose="ayuda"] .m-ceja-d { transform: rotate(7deg); }
+.mascota[data-pose="saluda"] .m-brazo { transform: rotate(-130deg); }
+.mascota[data-pose="senala"] .m-brazo { transform: rotate(-78deg); }
+.mascota[data-pose="espera"] .m-brazo { transform: rotate(-34deg); }
+.mascota[data-pose="celebra"] .m-brazo { transform: rotate(-140deg); }
+.mascota[data-pose="acompana"] .m-brazo { transform: rotate(-24deg); }
+.mascota[data-pose="ayuda"] .m-brazo { transform: rotate(-52deg); }
+.mascota[data-pose="hito"] .m-brazo { transform: rotate(-146deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Acción: el cuerpo llega después de la anticipación (micro); cola y orejas, 40 ms más tarde. */
+  .mascota .m-todo, .mascota .m-cabeza, .mascota .m-ojos-abiertos {
+    transition: transform 200ms cubic-bezier(0, 0, .2, 1) 120ms, opacity 0s linear 120ms;
+  }
+  /* Los ojos se cambian de golpe al terminar la anticipación: un fundido cruzado dejaba cuatro ojos a la vez. */
+  .mascota .m-ojos-felices { transition: opacity 0s linear 120ms; }
+  .mascota .m-ceja-i, .mascota .m-ceja-d { transition: transform 200ms cubic-bezier(0, 0, .2, 1) 120ms; }
+  .mascota .m-cola, .mascota .m-oreja-i, .mascota .m-oreja-d, .mascota .m-brazo {
+    transition: transform 200ms cubic-bezier(0, 0, .2, 1) 160ms;
+  }
+
+  /* El golpe de cada pose: empieza y termina en la identidad, así el cuadro 0 es el estado de partida. */
+  .mascota.m-actua:is([data-pose="saluda"], [data-pose="senala"], [data-pose="espera"], [data-pose="ayuda"]) .m-salto { animation: m-golpe 640ms both; }
+  .mascota.m-actua[data-pose="celebra"] .m-salto { animation: m-brinco 640ms both; }
+  .mascota.m-actua[data-pose="hito"] .m-salto { animation: m-hito 840ms both; }
+  .mascota.m-actua[data-pose="acompana"] .m-salto { animation: m-suave 640ms both; }
+
+  .mascota.m-actua[data-pose="saluda"] :is(.m-cola, .m-brazo) > .m-g { animation: m-ola 640ms 40ms both; }
+  .mascota.m-actua:is([data-pose="celebra"], [data-pose="hito"]) .m-oreja-i > .m-g { animation: m-oreja-i 640ms 40ms both; }
+  .mascota.m-actua:is([data-pose="celebra"], [data-pose="hito"]) .m-oreja-d > .m-g,
+  .mascota.m-actua[data-pose="senala"] .m-oreja-d > .m-g { animation: m-oreja-d 640ms 40ms both; }
+  .mascota.m-actua[data-pose="ayuda"] .m-cabeza > .m-g { animation: m-asiente 640ms 40ms both; }
+
+  /* Vida en reposo: un solo gesto en los 5 s que siguen a una pose (lo pide mascota.js, una vez).
+     Con los ojos abiertos, un parpadeo; con los ojos felices, un tic de oreja. */
+  .mascota.m-vida:is([data-pose="saluda"], [data-pose="senala"], [data-pose="espera"], [data-pose="acompana"], [data-pose="ayuda"]) .m-ojos-abiertos > .m-g { animation: m-parpadeo 200ms linear; }
+  .mascota.m-vida:not([data-pose="saluda"], [data-pose="senala"], [data-pose="espera"], [data-pose="acompana"], [data-pose="ayuda"]) .m-oreja-d > .m-g { animation: m-tic 320ms cubic-bezier(.4, 0, .2, 1); }
+}
+
+/* Pestaña oculta o pausa pedida: todo se queda donde está. Movimiento reducido forzado (probar.html). */
+.mascota[data-pausada] * { animation-play-state: paused !important; }
+.mascota[data-reducido] * { animation: none !important; transition: none !important; }
+
+/* Anticipación (trasladar) → acción (llegar) → asentamiento (resorte). */
+@keyframes m-golpe {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  18.75% { transform: scale(1.03, .96); animation-timing-function: cubic-bezier(0, 0, .2, 1); }
+  50% { transform: translateY(-2px) scale(.98, 1.03); animation-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
+  100% { transform: none; }
+}
+@keyframes m-brinco {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  18.75% { transform: scale(1.06, .9); animation-timing-function: cubic-bezier(0, 0, .2, 1); }
+  50% { transform: translateY(-10px) scale(.96, 1.05); animation-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
+  100% { transform: none; }
+}
+@keyframes m-hito {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  14.3% { transform: scale(1.08, .88); animation-timing-function: cubic-bezier(0, 0, .2, 1); }
+  38.1% { transform: translateY(-14px) scale(.95, 1.06); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  57.1% { transform: translateY(-12px) rotate(3deg); animation-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
+  100% { transform: none; }
+}
+@keyframes m-suave {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  25% { transform: scale(1.01, .98); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  100% { transform: none; }
+}
+@keyframes m-ola {
+  0%, 18.75% { transform: none; }
+  40% { transform: rotate(-14deg); }
+  60% { transform: rotate(8deg); }
+  80% { transform: rotate(-5deg); }
+  100% { transform: none; }
+}
+@keyframes m-oreja-i { 0%, 18.75% { transform: none; } 50% { transform: rotate(6deg); } 100% { transform: none; } }
+@keyframes m-oreja-d { 0%, 18.75% { transform: none; } 50% { transform: rotate(-6deg); } 100% { transform: none; } }
+@keyframes m-asiente {
+  0%, 18.75% { transform: none; }
+  45% { transform: rotate(-4deg); }
+  70% { transform: rotate(2deg); }
+  100% { transform: none; }
+}
+@keyframes m-parpadeo { 0%, 100% { transform: none; } 45% { transform: scale(1, .1); } }
+@keyframes m-tic { 0% { transform: none; } 40% { transform: rotate(-12deg); } 100% { transform: none; } }
+
+html,body{background:#14110f}.vista-carga{position:fixed;inset:0;display:grid;place-items:center;margin:0;color:#f4eee6;font:18px/1.4 system-ui,sans-serif}
+#vista-aviso{position:fixed;left:16px;right:16px;bottom:112px;z-index:99;margin:0 auto;max-width:420px;padding:12px 16px;border-radius:16px;background:#2b2622;color:#f4eee6;border:1px solid #6b6057;font:16px/1.4 system-ui,sans-serif}#vista-aviso[hidden]{display:none}</style></head>
+<body>
+<div id="app" aria-live="polite"><p class="vista-carga">Abriendo la sala…</p></div>
+<nav id="nav" hidden aria-label="Secciones">
+  <div class="marca"><img src="app/iconos/icono.svg" alt="" width="36" height="36"><span>Laboratorio<br>de Admisión</span></div>
+  <a href="#/inicio" data-ruta="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></a>
+  <a href="#/cursos" data-ruta="cursos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zm0 16V5"/><path d="M8 7h6"/></svg><span>Cursos</span></a>
+  <a href="#/progreso" data-ruta="progreso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Progreso</span></a>
+  <a href="#/cierre" data-ruta="cierre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Terminar</span></a>
+  <a href="#/perfil" data-ruta="perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Perfil</span></a>
+</nav>
+<script src="indice.js"></script><script src="vista.js"></script></body></html>
