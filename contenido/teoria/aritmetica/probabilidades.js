@@ -1337,7 +1337,7 @@
         { id: 'cero', texto: '0 soles', error: 'E-EQUI', siFuera: 'Pensaste que ganar y perder se compensan. Pero el pago de 35 no alcanza: para empatar tendrían que pagar 36.' },
         { id: 'perdidas', texto: '360 soles', error: 'H-PARC', siFuera: 'Contaste bien las unas 360 jugadas perdidas. Pero en unas 10 jugadas se gana, y cada una paga 35 soles.' }],
         porque: 'Cada jugada pierde en promedio 1/37 de sol, y 370 · 1/37 = 10.' },
-      fuente: 'Reglas de la ruleta de un solo cero: 37 casillas y pago de 35 a 1 por un número. La cuenta de la esperanza es propia.',
+      fuente: 'Reglas de la ruleta de un solo cero: 37 casillas y pago de 35 a 1 por un número. La esperanza se calcula aquí.',
     },
     ejemplos: EJ6,
     resuelve: {
