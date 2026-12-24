@@ -8,12 +8,16 @@ Un solo espacio con tres distancias. Entrar es acercarse y volver es alejarse po
 
 | Distancia | Ruta | Qué se ve |
 | --- | --- | --- |
-| Sala | `#/inicio`, `#/cursos` | Los ocho cursos en arco. El cuarto del fondo es el del curso que está al centro |
+| Sala | `#/inicio`, `#/cursos` | Tu mesa de estudios: al centro «Tu lección» con Continuar, y a los lados los ocho cursos en arco. El cuarto del fondo es el del curso que está al centro |
 | Curso | `#/curso/<id>` | Sus unidades en arco, en el orden de sus ramas |
 | Unidad | `#/unidad/<id>` | La mesa: el tema al centro y sus estaciones en la barra de abajo |
 | Dentro | `#/unidad/<id>/…` | La estación abierta (Ideas, Ejemplos, Laboratorio, Ejercicios, Glosario) |
 
 Las rutas son las de siempre: el botón atrás, los enlaces y la recarga siguen funcionando.
+
+**La llegada.** Al abrir la app, la cámara cruza la puerta y llega a la mesa (1,3 s). Se salta con cualquier toque, tecla o rueda, y pasa una vez al día (`localStorage['sala-llegada']`): quien vuelve no espera. Con «reducir movimiento» no hay cruce. Código: `llegar` en `sala.js` y en `cascara.js`.
+
+**Qué se ofrece primero.** `leccion(x)` en `cascara.js` busca dónde quedó el alumno. El que empieza de cero no ve «Continuar», ve «Elige tu primer curso».
 
 ## Base común
 
@@ -51,5 +55,36 @@ SalaPiezas.plano = { … };       // app/sala/plano.js: cursos 2D, mismo contrat
 1. El texto que se lee está de frente y quieto. La profundidad separa capas; nunca inclina una lectura.
 2. Un panel es casi opaco: el contraste no depende del cuarto.
 3. WebGL solo en el laboratorio, con `nucleo/kit/vivo3d.js`, y un lienzo por pantalla. Los objetos de la sala van renderizados.
-4. Con «reducir movimiento» no hay acercamientos ni paralaje: los niveles cambian de golpe y el arco salta al panel.
+4. Con «reducir movimiento» (`html[data-quieto]`, ver abajo) no hay acercamientos ni paralaje: los niveles cambian de golpe y el arco salta al panel.
 5. Todo lo que se arrastra tiene botón y teclado.
+6. Fluidez: en cada cuadro solo cambian `transform` y `opacity`. Nada de filtros, sombras animadas ni capas a pantalla completa superpuestas; el degradado que apaga el cuarto va pintado en el mismo fondo.
+
+## Movimiento
+
+`app/app.js` decide una sola vez y pone `html[data-quieto]`: manda Perfil → Movimiento (`est.prefs.movimiento`: `'si'`, `'no'` o `''` para seguir al equipo) y, si no hay elección, `prefers-reduced-motion`. Las piezas leen ese atributo, no la consulta del navegador. Se agregó porque un equipo con «reducir movimiento» activado apagaba las animaciones sin avisar y la mesa parecía trabada.
+
+## Láminas en los cursos 2D
+
+`app/sala/plano.js` arma las láminas y `app/sala/plano-sala.js` las enchufa a la teoría (`Plano.enTeoria`) y a la práctica (`Plano.enMira`). Contrato en `docs/sala-2d.md`; el de la mesa 3D, en `docs/sala-mesa3d.md`.
+
+## Imágenes y vista previa
+
+- Objetos, cuartos y puerta salen de Blender: `herramientas/sala3d/{objetos,cuartos,puerta}.py` y `empacar.sh`.
+- `python3 herramientas/sala3d/vista.py <carpeta nueva>` empaqueta la app entera como página privada, con todas las unidades abiertas y un alumno de prueba. No guarda avance ni habla con el servidor.
+
+## Archivos con dueño que se tocaron
+
+Son enganches mínimos y solo actúan con la sala encendida, salvo el ajuste de Movimiento:
+
+- `app/app.js`: módulo `sala`, `ctxSala`, fichas de Movimiento en Perfil y `data-quieto`.
+- `app/teoria.js`: tres llamadas a `Plano` (`dibujar`, `pintarJ`, `mira`).
+- `nucleo/kit/vivo3d.js`: cambios de la mesa 3D (ver `docs/sala-mesa3d.md`).
+- `app/sw.js`: los archivos nuevos en CASCARA.
+
+## Lo que falta
+
+- Las pantallas de Ejercicios, Ejemplos, Glosario y Progreso viven dentro de la sala con su diseño de siempre.
+- Cuatro escenas necesitan trabajo a mano: `patio-3d`, `onda-lugares-3d`, `atomo-dentro` y `region-gira-3d`.
+- Los dibujos de las unidades se levantan solos en capas; ninguno está modelado uno por uno.
+- Solo hay versión oscura.
+- Sin probar: celular real de gama baja, lector de pantalla y los barridos `barrer.js`.
