@@ -91,10 +91,10 @@ Sala.escenario = (raiz, op = {}) => {
       Promise.race([lista, new Promise(r => setTimeout(r, 500, false))]).then(si => {   // si la puerta no baja a tiempo, no se espera
         if (ya) return; if (!si) { fin(); return breve(); }
         p.style.backgroundImage = `url("${url}")`; p.classList.remove('espera');
-        mueve(cam, { scale: ['.74', '1'] }, op(1300, 0, 'cubic-bezier(.4,0,.2,1)'));
+        mueve(cam, { scale: ['.84', '1'] }, op(1300, 0, 'cubic-bezier(.4,0,.2,1)'));
         mueve(api.piso, { opacity: [0, 1], scale: ['.72', '1'] }, op(640, 660));
         for (const x of [api.cab, api.consola]) mueve(x, { opacity: [0, 1] }, op(320, 900, 'linear'));
-        mueve(p, [{ scale: '1', opacity: 1 }, { opacity: 1, offset: 0.6 }, { scale: '4', opacity: 0 }], op(1150, 0, 'cubic-bezier(.5,0,.6,1)')).onfinish = () => p.remove();
+        mueve(p, [{ scale: '1', opacity: 1 }, { opacity: 1, offset: 0.6 }, { scale: '4', opacity: 0 }], Object.assign(op(1150, 0, 'cubic-bezier(.5,0,.6,1)'), { fill: 'both' })).onfinish = () => p.remove();
       });
     },
     // El fondo acompaña un poco al arco: da la profundidad entre los paneles y el cuarto.
