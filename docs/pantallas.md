@@ -15,7 +15,7 @@ Cómo se midió: `node herramientas/laboratorio/auditar-pantallas.js <carpeta> [
 
 ## Propuestas, de lo que más estorba a lo que menos
 
-Ninguna está construida: son cambios grandes o de criterio y le toca elegir a Gerson. Cada una tiene su maqueta en la página de entrega.
+Gerson las vio el 24 de diciembre y eligió: «Todas menos la 2». Van tal como se le presentaron; lo construido está en la sección que sigue.
 
 1. **Ejemplos: 21 pantallas de alto en celular (12 en computadora).** Todos los ejemplos de la idea salen abiertos, con su solución, y arriba van seis fichas de idea apiladas que llenan la primera pantalla. Propuesta: la solución plegada bajo «Ver cómo se resuelve» (el alumno intenta primero) y el selector de idea en una barra como la del laboratorio («Idea 1 de 6 · … · Cambiar»). Con solo plegar la solución baja a 15 pantallas; con la barra, la primera pantalla ya muestra el primer ejemplo. Decisión de Gerson: ¿la solución plegada o a la vista?
 2. **Práctica y simulacro en celular: las alternativas no entran en la primera pantalla.** Antes de la pregunta van el enunciado y una caja de datos de 4 o 5 renglones; la pregunta («¿Cuánto se estira el resorte?») llega después y las alternativas quedan abajo. Propuesta: los datos plegados en «Datos y convenciones (4)», que se abre con un toque; así la pregunta y tres alternativas entran en la primera pantalla. Decisión de Gerson: los datos son parte del contrato «se entiende sin profesor»; plegarlos los deja a un toque, no a la vista.
@@ -26,6 +26,28 @@ Ninguna está construida: son cambios grandes o de criterio y le toca elegir a G
 7. **Glosario: 52 textos de menos de 13 px** (las etiquetas «PALABRA NUEVA» y el símbolo). Propuesta: 13 px como piso.
 8. **«Siguiente: Predice ›» ocupa dos renglones a 360 px** (y «Siguiente: La regla ›»). Propuesta: «Predice ›», con el «Siguiente» dicho solo para lectores de pantalla.
 
+## Lo construido (24 dic 2026, app v350)
+
+1. **Ejemplos.** La solución, la respuesta y la fuente van plegadas en «Ver cómo se resuelve». La idea se elige en una barra igual a la del laboratorio: «Idea 1 de 6», flechas y «Cambiar», que abre la lista. Una idea sin predecir dice ahí «se abre después de su predicción». El dibujo queda a la vista: se revisaron 5787 ejemplos y 57 tenían en el dibujo un número de su respuesta; las 14 coincidencias miradas a mano eran marcas de ejes, relojes o datos.
+2. **Práctica y simulacro.** No se hizo: los datos siguen a la vista.
+3. **Lápiz y papel.** Alternativas plegadas en «Ver alternativas», también en los papeles de lectura. La hoja impresa las muestra siempre, estén abiertas o no: la lista va después del `<details>` y solo se esconde en `@media screen`. La indicación de los nueve papeles de lectura ya no pide taparlas en pantalla, solo en la hoja.
+4. **Ideas en computadora.** 1120 px de ancho y dibujo de hasta 420 px (en ventanas angostas, 42 % de la tarjeta).
+5. **Ejercicios en computadora.** La práctica que trae ideas ocupa todo el ancho, con las ideas en fila, y el título es «Más ejercicios del tema». Sus enlaces miden 44 px de alto (medían 40). En la lista del laboratorio, «Más mesas del tema» se queda: ahí sí son mesas.
+6. **Excepción aceptada: términos del glosario dentro del texto.** Miden 34 px de alto, menos que los 44 px del resto. Se quedan así porque subirlos separa los renglones y hay espacio entre un término y otro. Se revisa si en un celular real cuesta atinarles.
+7. **Glosario.** 13 px como piso.
+8. **Botón grande.** Dice solo adónde lleva: «Predice ›», «La regla ›». El «Siguiente:» queda para lectores de pantalla. Se aplicó a todos los momentos que lo llevaban (Juega, Mira por qué, En el mundo, Así se resuelve, Ahora tú), para que la serie no mezcle dos formas. «Siguiente tarjeta» y «Siguiente idea: …» no cambian.
+
+Medidas con `auditar-pantallas.js`, en pantallas de alto (antes → después); tema claro y oscuro dan lo mismo en las pantallas que cambiaron:
+
+| Pantalla | Estática | Gases | Ecuaciones polinomiales | Inferencias |
+|---|---|---|---|---|
+| Ejemplos, 360×780 | 21,4 → 15,2 | 13,1 → 8,6 | 14,2 → 9,7 | 21,7 → 17,7 |
+| Ejemplos, 1366×768 | 12,4 → 9,0 | 10,5 → 7,7 | 10,9 → 8,2 | 12,1 → 9,7 |
+| Lápiz y papel, 360×780 | 6,6 → 6,0 | 5,3 → 4,9 | 5,2 → 4,7 | 8,2 → 5,9 |
+| Ideas, 1366×768 | 4,0 → 4,5 | 4,1 → 4,5 | 3,7 → 4,0 | 2,6 → 3,1 |
+| Ancho usado en Ideas, 1366×768 | 76 % → 90 % | 76 % → 90 % | 76 % → 90 % | 76 % → 90 % |
+| Textos de menos de 13 px en Glosario | 53 → 0 | 42 → 0 | 79 → 0 | 28 → 0 |
+
 ## Lo que está bien y no se tocó
 
 - Portada de la unidad, simulacro (inicio y preguntas en computadora) y «Dejar una pregunta»: una pantalla o poco más, un solo botón principal, sin texto cortado ni desborde.
@@ -33,4 +55,4 @@ Ninguna está construida: son cambios grandes o de criterio y le toca elegir a G
 
 ## No comprobado
 
-Solo se auditó Estática (y Petróleo, Plano cartesiano y Analogías en la regresión de los momentos). No se probó con alumnos ni en un teléfono físico. Las medidas de «zonas de toque» cuentan cajas, no aciertos del dedo.
+El 22 dic solo se auditó Estática (y Petróleo, Plano cartesiano y Analogías en la regresión de los momentos). El 24 dic se midieron las cuatro unidades de la tabla. No se probó con alumnos, en un teléfono físico ni en una impresora real. Las medidas de «zonas de toque» cuentan cajas, no aciertos del dedo.

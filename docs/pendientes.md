@@ -38,7 +38,13 @@ Las tres etapas se terminaron en paralelo, una sesión por etapa, con el mismo m
 
 ## Al 22 dic, noche: «Juega» y «Mira» con el banco de trabajo, en `main` (app v333)
 
-Gerson dio el visto bueno a integrar la segunda etapa de la pantalla. «Juega» y «Mira» de cada idea usan el banco del laboratorio (847 de 847 ideas pasan el barrido, salvo «Mira» de Tangente del ángulo doble en 360×780); Lápiz y papel va en bloques y se arreglaron la cabecera y la píldora en celular. Suite entera en verde sobre `13d7e93`, ya con la Mesa 8 de `main` (17 292 pruebas, en tres trozos); barrido de control en 1366×768 y 360×780: laboratorio 828 de 828, «Juega» 847 de 847, «Mira» 847 y 846. Molde y números: `docs/laboratorio.md`. **Falta que Gerson elija** entre las ocho propuestas de las otras pestañas (`docs/pantallas.md`): solución plegada en Ejemplos, datos plegados en práctica y simulacro, alternativas plegadas en Lápiz y papel, ancho de Ideas y de Ejercicios en computadora, y el nombre de «Más mesas del tema».
+Gerson dio el visto bueno a integrar la segunda etapa de la pantalla. «Juega» y «Mira» de cada idea usan el banco del laboratorio (847 de 847 ideas pasan el barrido, salvo «Mira» de Tangente del ángulo doble en 360×780); Lápiz y papel va en bloques y se arreglaron la cabecera y la píldora en celular. Suite entera en verde sobre `13d7e93`, ya con la Mesa 8 de `main` (17 292 pruebas, en tres trozos); barrido de control en 1366×768 y 360×780: laboratorio 828 de 828, «Juega» 847 de 847, «Mira» 847 y 846. Molde y números: `docs/laboratorio.md`. Gerson eligió el 24 dic entre las ocho propuestas de las otras pestañas (`docs/pantallas.md`): todas menos la 2.
+
+## Al 24 dic: las otras pantallas (v350), en `main`
+
+- **Hecho:** siete de las ocho propuestas de `docs/pantallas.md` (Gerson: «Todas menos la 2»), con medidas de antes y después ahí mismo. Auditoría: `rutinas/auditoria/pantallas-24-dic.md`.
+- **Para quien escribe ejemplos:** la solución va plegada, así que el dibujo no puede traer escrita la respuesta; lo que se pide lleva «?».
+- **Sin comprobar:** teléfono físico, impresora real y alumnos.
 
 ## Al 23 dic, noche: coordenadas polares y complejos con `calidad: 2` (v349), en `main`
 

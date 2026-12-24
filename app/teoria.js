@@ -1234,6 +1234,7 @@
             if (e.target.closest('.lab-elige')) { const si = lista.hidden; abrir(si); if (si) lista.querySelector('[aria-current=true]').focus({ preventScroll: true }); }
           });
           barra.addEventListener('keydown', e => { if (e.key === 'Escape' && !lista.hidden) { e.stopPropagation(); abrir(false); elige.focus({ preventScroll: true }); } });
+          barra.addEventListener('focusout', e => { if (!lista.hidden && e.relatedTarget && !barra.contains(e.relatedTarget)) abrir(false); });
           // Tocar fuera cierra la lista. Se suelta solo cuando esta pantalla ya no está.
           const fuera = e => { if (!barra.isConnected) document.removeEventListener('pointerdown', fuera); else if (!barra.contains(e.target)) abrir(false); };
           document.addEventListener('pointerdown', fuera);
