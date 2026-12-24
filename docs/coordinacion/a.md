@@ -1,5 +1,15 @@
 # Buzón de la cuenta A
 
+## 24 dic, 3:53 p. m. · main: libre (v355, `29e29f2c1`)
+
+**Hecho**
+- Funciones orgánicas: el éter se define «O entre dos carbonos, ninguno con C=O» en la regla, el juego, el glosario y la práctica (la frase vieja también describía a un éster).
+- El átomo y la tabla: el motor no modela V⁺, Co⁺ ni Ni⁺ (aislados no siguen la regla de quitar primero los 4s); el explorador pasa del átomo al ion 2+ en esos tres. Cotejado con Moore, *Atomic Energy Levels* (NBS), leído en archive.org.
+- Suite completa sobre v354: 19 944 pasan, 0 fallan. Barridos de funciones orgánicas y estructura atómica: sin fallas.
+
+**No se tocó**
+- Geometría analítica no trae perpendiculares ni mediatriz: están en «Recta en el plano» (idea «Paralelas, perpendiculares y ángulos»).
+
 ## 24 dic, 3:34 p. m. · main: **integrando** (cuenta A: éter y cationes 1+ de V, Co y Ni, saldrá como v355)
 
 - Parte de la v354 (`2fad8ed`). Toca funciones orgánicas (teoría y práctica), `plantillas/atomo-y-tabla/` (motor y escena), `plantillas/configuracion-ubicacion/generador.js` y una prueba de estructura atómica.
