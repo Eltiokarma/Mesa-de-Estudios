@@ -870,7 +870,7 @@
     },
     predice: {
       pregunta: 'Se analiza un ADN de doble hebra y resulta que el 30 % de sus bases es adenina (A). ¿Qué porcentaje de sus bases es guanina (G)?',
-      datos: [D.bases, 'El 100 % son todas las bases de las dos hebras'],
+      datos: ['A: adenina; T: timina; G: guanina; C: citosina', 'El 100 % son todas las bases de las dos hebras'],   // sin el uracilo de D.bases: a esta altura todavía no se presentó
       voz: 'Recuerda qué base viste siempre frente a la adenina.',
       opciones: [
         { id: 'c', texto: 'El 20 %', correcta: true },
