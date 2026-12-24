@@ -139,12 +139,14 @@
     let pend = false;
     // Rótulos (ronda 4, pedidos de química, geometría, álgebra y aritmética): siempre dentro del lienzo (no ensanchan la
     // página) y atenuados cuando su punto queda detrás de una superficie opaca (un rayo desde la cámara lo comprueba).
-    const rayEtq = new T.Raycaster();
+    const rayEtq = new T.Raycaster(); let rayos = 0, repaso = 0;
     const opacos = () => { const xs = []; grupo.traverse(o => { if (o.isMesh && o.material && !(o.material.transparent && o.material.opacity < 0.6)) xs.push(o); }); return xs; };
     const ubicarEtiquetas = () => {
       if (!etiquetas.length) return;
       grupo.updateMatrixWorld(true); camara.updateMatrixWorld(true);
       const w = cv.clientWidth, hh = cv.clientHeight, objs = opacos();
+      // Si algo tapa un rótulo se averigua con rayos contra cada malla: con op.estudio, ocho veces por segundo y al final.
+      const t = performance.now(), mirar = !(op && op.estudio) || t - rayos > 120; if (mirar) rayos = t; else { clearTimeout(repaso); repaso = setTimeout(() => { if (!acabo) { rayos = 0; ubicarEtiquetas(); } }, 140); }
       for (const e of etiquetas) {
         const mundo = e.pos.clone().applyMatrix4(grupo.matrixWorld), v = mundo.clone().project(camara);
         const fuera = v.z > 1 || v.z < -1;
@@ -153,6 +155,7 @@
         const mw = e.el.offsetWidth / 2, mh = e.el.offsetHeight / 2;
         const x = Math.max(mw + 2, Math.min(w - mw - 2, (v.x + 1) / 2 * w)), y = Math.max(mh + 2, Math.min(hh - mh - 2, (1 - v.y) / 2 * hh));
         e.el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) translate(-50%, -50%)`;
+        if (!mirar) continue;
         const hacia = mundo.clone().sub(camara.position), lejos = hacia.length();
         rayEtq.set(camara.position, hacia.normalize()); rayEtq.far = lejos - 0.05;
         e.el.classList.toggle('tapado', objs.length > 0 && rayEtq.intersectObjects(objs, false).length > 0);
@@ -160,7 +163,11 @@
     };
     // Con el lienzo más alto que ancho (la lupa en un celular vertical), la cámara se aleja en proporción: si no, la figura
     // se corta a los costados (pedido de aritmética y razonamiento matemático).
-    const dibujarYa = () => { if (amb) amb.antesDeDibujar(grupo); camara.position.set(0, 0, dist / Math.min(1, camara.aspect || 1)); grupo.rotation.set(rad(inc), rad(giro), 0, 'XYZ'); renderer.render(escena, camara); if (jubilados.length) jubilar(); ubicarEtiquetas(); };
+    // Con op.estudio, el sombreado se compila aparte y en paralelo antes del primer cuadro: la pantalla no se congela.
+    let compilado = !(op && op.estudio && renderer.compileAsync), acabo = false;
+    if (!compilado) renderer.debug.checkShaderErrors = false;            // revisar cada programa obliga a esperarlos de a uno
+    const compilar = () => { compilado = null; const ya = () => { if (acabo) return; compilado = true; pedir(); }; renderer.compileAsync(escena, camara).then(ya, ya); };
+    const dibujarYa = () => { if (compilado === null || acabo) return; if (amb) amb.antesDeDibujar(grupo); if (!compilado) { compilar(); return; } camara.position.set(0, 0, dist / Math.min(1, camara.aspect || 1)); grupo.rotation.set(rad(inc), rad(giro), 0, 'XYZ'); renderer.render(escena, camara); if (jubilados.length) jubilar(); ubicarEtiquetas(); };
     const pedir = () => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; dibujarYa(); }); };
     const acercar = f => { dist = Math.max(DMIN, Math.min(DMAX, dist / f)); pedir(); };
     const inicio = () => { giro = vista.giro; inc = vista.inclinacion; dist = D0; nota.textContent = ''; pedir(); };
@@ -179,7 +186,7 @@
     // op.estudio (mesa nueva, 24 dic 2026): quien monta la pieza trae su propia luz, con la misma forma que ambiente3d.crear
     // (app/sala/mesa3d-luz.js); vale para cualquier pieza, traiga o no spec.ambiente.
     const crearAmbiente = op && op.estudio ? op.estudio : spec.ambiente && root.Kit && root.Kit.ambiente3d ? root.Kit.ambiente3d.crear : null;
-    const amb = crearAmbiente ? crearAmbiente(T, { escena, camara, caja, cv, pie, ahorro: ah, oscuro,
+    const amb = crearAmbiente ? crearAmbiente(T, { escena, camara, pintor: renderer, recompilar: () => { if (compilado) compilado = false; }, caja, cv, pie, ahorro: ah, oscuro,
       leer: () => ({ giro, inc, dist }),
       fijar: v => { if (v.giro !== undefined) giro = v.giro; if (v.inc !== undefined) inc = Math.max(incMin(inc), v.inc); if (v.dist !== undefined) dist = v.dist; pedir(); },
       pedir }, spec) : null;
@@ -217,7 +224,7 @@
       fijar: v => { if (v.giro !== undefined) giro = v.giro; if (v.inc !== undefined) inc = v.inc; if (v.dist !== undefined) dist = Math.max(DMIN, Math.min(DMAX, v.dist)); pedir(); },
       partida: (v, d0) => { if (v) vista = { giro: v.giro, inclinacion: v.inclinacion }; if (d0 !== undefined) { D0 = d0; DMIN = spec.distMin || D0 * 0.5; DMAX = spec.distMax || D0 * 1.7; } },
     };
-    const h = { SEG, ahorro: ah, oscuro, varCss, material, barra, flecha, etiqueta, moverEtiqueta, pedir, encuadre };
+    const h = { SEG, ahorro: ah, estudio: !!(op && op.estudio), oscuro, varCss, material, barra, flecha, etiqueta, moverEtiqueta, pedir, encuadre };
     // Al rearmar, los materiales viejos se sueltan después de dibujar los nuevos: si se sueltan antes, three.js borra su
     // programa de sombreado y lo compila otra vez en cada cambio (medido: 115 ms de congelamiento por paso de un control).
     let jubilados = [];
@@ -340,7 +347,7 @@
       },
       acercar, inicio,
       soltar() {
-        ro.disconnect(); root.removeEventListener && root.removeEventListener('kit3d:medir', tamano); if (amb) amb.soltar();
+        acabo = true; clearTimeout(repaso); ro.disconnect(); root.removeEventListener && root.removeEventListener('kit3d:medir', tamano); if (amb) amb.soltar();
         try { limpiar(); jubilar(); renderer.dispose(); const x = renderer.getContext().getExtension('WEBGL_lose_context'); if (x && !renderer.getContext().isContextLost()) x.loseContext(); }
         catch (e) { /* el contexto ya estaba perdido */ }
       },
