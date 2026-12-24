@@ -41,9 +41,10 @@
     return p;
   }
 
-  // Papel (regla 6): las cinco ideas, de básico a examen.
-  const PAPEL = { 'papel-1': 'uniones-azucares', 'papel-2': 'enlaces-peptido', 'papel-3': 'vitamina-grupo', 'papel-4': 'masa-grasa', 'papel-5': 'por-estructura',
-    'papel-6': 'antes-y-despues', 'papel-7': 'azucares-desde-masa', 'papel-8': 'mayor-lambda' };
+  // Papel (regla 6): las siete ideas, de básico a examen (24 dic 2026: entraron la clasificación de azúcares, el jabón,
+  // los niveles de una proteína y los ácidos nucleicos).
+  const PAPEL = { 'papel-1': 'clase-monosacarido', 'papel-2': 'chargaff', 'papel-3': 'vitamina-grupo', 'papel-4': 'masa-grasa', 'papel-5': 'que-se-pierde',
+    'papel-6': 'antes-y-despues', 'papel-7': 'jabon-desde-grasa', 'papel-8': 'mayor-lambda' };
   function generar(semilla, opciones = {}) {
     const rng = Azar.crear(`${ID}|${semilla}`);
     const fijo = PAPEL[semilla] && !opciones.idea ? PAPEL[semilla] : null;

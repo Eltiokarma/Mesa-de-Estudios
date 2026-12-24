@@ -6,21 +6,21 @@
     {
       "id": "p1",
       "nivel": "básico",
-      "enunciado": "Se unen 4 fructosas en una cadena abierta. ¿Cuántos enlaces glucosídicos se forman y cuántas moléculas de agua salen? Datos: Enlace glucosídico: el que une dos azúcares. Cadena abierta: las unidades van en fila y las dos de los extremos no se unen entre sí. Alternativas: A) 3 enlaces y 0 aguas   B) 3 enlaces y 1 agua   C) 3 enlaces y 3 aguas   D) 4 enlaces y 4 aguas   E) 5 enlaces y 5 aguas",
-      "respuesta": "C) 3 enlaces y 3 aguas",
+      "enunciado": "La eritrulosa es un azúcar simple de fórmula C₄H₈O₄. En su cadena abierta, el grupo C=O está en el carbono 2, que no es un extremo. ¿Cómo se clasifica? Datos: Aldosa: su grupo C=O está en un extremo de la cadena. Cetosa: está en un carbono interior. Por sus carbonos: triosa, 3; tetrosa, 4; pentosa, 5; hexosa, 6. Alternativas: A) Aldotetrosa   B) Aldopentosa   C) Cetotriosa   D) Cetopentosa   E) Cetotetrosa",
+      "respuesta": "E) Cetotetrosa",
       "pasos": [
-        "Entre 4 azúcares en fila hay una unión menos que azúcares, y cada unión suelta un agua.",
-        "4 − 1 = 3"
+        "Tiene 4 carbonos, así que es una tetrosa. Su C=O está en un carbono interior: es una cetosa.",
+        "cetotetrosa"
       ]
     },
     {
       "id": "p2",
       "nivel": "básico",
-      "enunciado": "Un péptido es una sola cadena abierta de 52 aminoácidos. ¿Cuántos enlaces peptídicos tiene y cuántas aguas salieron al formarlo? Datos: Enlace peptídico: el que une dos aminoácidos vecinos. Cadena abierta: las unidades van en fila y las dos de los extremos no se unen entre sí. Alternativas: A) 51 enlaces y 51 aguas   B) 51 enlaces y 102 aguas   C) 52 enlaces y 52 aguas   D) 51 enlaces y 1 agua   E) 53 enlaces y 53 aguas",
-      "respuesta": "A) 51 enlaces y 51 aguas",
+      "enunciado": "En un ADN de doble hebra, el 13 % de las bases es citosina (C). ¿Qué porcentaje de las bases es timina (T)? Datos: A: adenina; T: timina; G: guanina; C: citosina; U: uracilo. En la doble hebra, A queda frente a T y G queda frente a C. Alternativas: A) 37 %   B) 13 %   C) 74 %   D) 25 %   E) 87 %",
+      "respuesta": "A) 37 %",
       "pasos": [
-        "52 aminoácidos en fila tienen una unión menos que aminoácidos; cada una suelta un agua.",
-        "52 − 1 = 51"
+        "C y su pareja G suman 26 %. El resto se reparte por igual entre T y A.",
+        "(100 − 26) ÷ 2 = 37 %"
       ]
     },
     {
@@ -46,11 +46,11 @@
     {
       "id": "p5",
       "nivel": "intermedio",
-      "enunciado": "La riboflavina (vitamina B₂) tiene 17 carbonos y 4 grupos OH; el α-tocoferol (vitamina E), 29 carbonos y 1 grupo OH. ¿Cuál se disuelve mejor en aceite, y por qué? Datos: Los grupos OH atraen al agua; los carbonos con solo H se mezclan mejor con la grasa. Alternativas: A) La riboflavina: tiene menos carbonos por cada OH   B) Las dos igual: ambas son vitaminas   C) Las dos igual: ambas tienen grupos OH   D) La riboflavina: tiene menos carbonos en total   E) El α-tocoferol: tiene más carbonos por cada OH",
-      "respuesta": "E) El α-tocoferol: tiene más carbonos por cada OH",
+      "enunciado": "Una proteína tiene 230 aminoácidos repartidos en 4 cadenas abiertas. Se hidroliza por completo con agua y ácido. ¿Qué niveles de estructura pierde y cuántos enlaces peptídicos le quedan? Datos: Primaria: el orden de los aminoácidos. Secundaria y terciaria: el plegado. Cuaternaria: varias cadenas juntas. Desnaturalizar: la proteína pierde su forma. Hidrolizar: el agua corta enlaces peptídicos. Alternativas: A) Las cuatro, también la primaria: quedan 226 enlaces   B) Las cuatro, también la primaria: quedan 4 enlaces   C) Las cuatro, también la primaria: quedan 0 enlaces   D) Solo la primaria: quedan 0 enlaces   E) Secundaria, terciaria y cuaternaria: quedan 226 enlaces",
+      "respuesta": "C) Las cuatro, también la primaria: quedan 0 enlaces",
       "pasos": [
-        "Comparo los carbonos por cada OH. Donde hay más, manda la parte que se mezcla con la grasa.",
-        "29 ÷ 1 = 29   ·   17 ÷ 4 = 4,25"
+        "La hidrólisis completa corta todos los enlaces peptídicos: se pierde la primaria y, con ella, los otros tres niveles.",
+        "230 − 4 = 226 enlaces cortados"
       ]
     },
     {
@@ -66,11 +66,11 @@
     {
       "id": "p7",
       "nivel": "avanzado",
-      "enunciado": "Una cadena abierta hecha solo de glucosas tiene masa molecular M = 1800 u. ¿Cuántas glucosas tiene? Datos: Glucosa, C₆H₁₂O₆: 180 u. Agua, H₂O: 18 u. Cadena abierta: las unidades van en fila y las dos de los extremos no se unen entre sí. Alternativas: A) 12 glucosas   B) 14 glucosas   C) 11 glucosas   D) 10 glucosas",
-      "respuesta": "C) 11 glucosas",
+      "enunciado": "Se saponifican 110,8 g de una grasa formada por glicerol y tres moléculas de ácido cáprico, con NaOH de sobra. ¿Qué masa de jabón se obtiene? Datos: Saponificación: grasa + 3 NaOH → glicerol + 3 sales de sodio del ácido graso (jabón). Masas molares: la grasa, 554 g/mol; el jabón, C₁₀H₁₉O₂Na, 194 g/mol. Alternativas: A) 38,8 g   B) 103,2 g   C) 134,8 g   D) 116,4 g   E) 110,8 g",
+      "respuesta": "D) 116,4 g",
       "pasos": [
-        "Quito el agua de los extremos, 18 u. Lo que queda son partes iguales de 180 − 18 = 162 u.",
-        "(1800 − 18) ÷ 162 = 11"
+        "Son 110,8 ÷ 554 = 0,2 mol de grasa, y cada mol da 3 mol de jabón.",
+        "3 · 0,2 · 194 = 116,4 g"
       ]
     },
     {

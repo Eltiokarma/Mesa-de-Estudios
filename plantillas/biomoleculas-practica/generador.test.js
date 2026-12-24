@@ -27,6 +27,18 @@ const FAM = { cafeína: 'Alcaloide', nicotina: 'Alcaloide', quinina: 'Alcaloide'
   zeaxantina: 'Carotenoide', glicina: 'Ninguna de las tres', mentol: 'Ninguna de las tres', glucosa: 'Ninguna de las tres', limoneno: 'Ninguna de las tres' };
 const serie = f => { let mejor = 0; for (const trozo of f.split(/–CH₂–/)) mejor = Math.max(mejor, (trozo.match(/=/g) || []).length); return mejor; };
 const pl = (k, a, b) => `${k} ${k === 1 ? a : b}`;
+// Ampliación (24 dic 2026), con tablas y caminos propios. Azúcares: clase escrita a mano, nombre por nombre.
+const CLASE = { gliceraldehído: 'Aldotriosa', dihidroxiacetona: 'Cetotriosa', eritrosa: 'Aldotetrosa', treosa: 'Aldotetrosa', eritrulosa: 'Cetotetrosa', ribosa: 'Aldopentosa', arabinosa: 'Aldopentosa', xilosa: 'Aldopentosa',
+  ribulosa: 'Cetopentosa', xilulosa: 'Cetopentosa', glucosa: 'Aldohexosa', galactosa: 'Aldohexosa', manosa: 'Aldohexosa', fructosa: 'Cetohexosa', sorbosa: 'Cetohexosa', tagatosa: 'Cetohexosa' };
+// Jabón por conservación de la masa: grasa + 3 NaOH (40) = glicerol (92) + jabón, con los moles de la grasa.
+const gr = x => `${String(Math.round(x * 10) / 10).replace('.', ',').replace(/^(\d{2})(\d{3})(,|$)/, '$1 $2$3')} g`;
+// Nivel de cada descripción, escrito a mano por su comienzo.
+const NIV = [['Un péptido se escribe', 'primaria'], ['Un informe da la lista', 'primaria'], ['Dos proteínas tienen los mismos', 'primaria'], ['Al cambiar un solo', 'primaria'],
+  ['Un tramo de la cadena se enrolla', 'secundaria'], ['Dos tramos de una cadena', 'secundaria'], ['El C=O de un aminoácido', 'secundaria'], ['En la seda', 'secundaria'],
+  ['Una cadena entera', 'terciaria'], ['Dos partes alejadas', 'terciaria'], ['Las partes de una cadena', 'terciaria'], ['Una enzima de una sola cadena', 'terciaria'],
+  ['Cuatro cadenas', 'cuaternaria'], ['Dos cadenas plegadas', 'cuaternaria'], ['Una proteína deja de funcionar', 'cuaternaria']];
+const AN = [[/desoxirribosa|timina|doble hélice/, 'Solo del ADN'], [/ribosa|uracilo|una sola hebra/, 'Solo del ARN'], [/aminoácidos|glucosas|glicerol/, 'De ninguno de los dos'], [/./, 'De los dos']];
+const FRENTE = 'ATGC', OTRA = 'TACG';
 
 function esperado(p) {
   const t = texto(p), d = p._datos;
@@ -48,6 +60,24 @@ function esperado(p) {
     case 'familia-por-rasgo': return FAM[t.match(/^(?:La|El) (\S+)/)[1]];
     case 'visible-o-no': return nm(t.match(/λ = (\d+)/)[1]) >= 400 ? 'Absorbe luz visible: tiene color' : 'Absorbe luz ultravioleta: es incolora';
     case 'mayor-lambda': { const m = Math.max(...p.alternativas.map(a => serie(a.texto))); return unica(x => serie(x) === m); }
+    case 'clase-monosacarido': { const [, nom, f, c] = t.match(/^(?:La|El) (\S+) es un azúcar simple de fórmula (\S+)\. .* en el carbono (\d)/), a = atomos(f); assert.equal(a.H, 2 * a.C); assert.equal(a.O, a.C);
+      assert.equal(CLASE[nom].startsWith('Aldo'), c === '1', nom); assert.ok(CLASE[nom].endsWith({ 3: 'triosa', 4: 'tetrosa', 5: 'pentosa', 6: 'hexosa' }[a.C]), nom); return CLASE[nom]; }
+    case 'saponificacion-moles': { const k = Number(t.match(/(\d+) mol de una grasa/)[1]); let naoh = 0, glic = 0; for (let i = 0; i < k; i++) { naoh += 3; glic += 1; } return `${naoh} mol de NaOH y ${glic} mol de glicerol`; }
+    case 'jabon-desde-grasa': { const m = nm(t.match(/saponifican ([\d ,]+) g/)[1]), f = F_AC[t.match(/ácido ([^\s,]+),/)[1]], Mg = pesa(unir(['C₃H₈O₃', f, f, f], 3)), n = m / Mg;
+      const dato = p.datos.join(' ').match(/grasa, (\d+) g\/mol; el jabón, (\S+), (\d+) g\/mol/); assert.equal(Number(dato[1]), Mg, t);
+      const c = atomos(dato[2].replace('Na', '')), ac = atomos(f); assert.deepEqual([c.C, c.H, c.O], [ac.C, ac.H - 1, ac.O], t); assert.equal(Number(dato[3]), pesa(ac) + 22, t);
+      return gr(m + 3 * n * 40 - n * 92); }
+    case 'nivel-estructura': return `Estructura ${NIV.find(([ini]) => plano(p.enunciado).startsWith(ini))[1]}`;
+    case 'puentes-helice': { const n = Number(t.match(/\d+/)[0]); let k = 0; for (let i = 1; i + 4 <= n; i++) k++; return `${k} puentes`; }
+    case 'que-se-pierde': { const [n, c] = t.match(/\d+/g).map(Number); return /hidroliza/.test(t) ? 'Las cuatro, también la primaria: quedan 0 enlaces' : `Secundaria, terciaria y cuaternaria: quedan ${n - c} enlaces`; }
+    case 'chargaff': { const [, pc, x, y] = t.match(/el ([\d,]+) % de las bases es \S+ \((.)\)\. .* \((.)\)\?/), q = nm(pc);
+      // Con 1000 pares: se reparten las bases y se cuenta la pedida.
+      const cuenta = { [x]: 2000 * q / 100 }; cuenta[OTRA[FRENTE.indexOf(x)]] = cuenta[x]; const resto = 2000 - 2 * cuenta[x];
+      for (const b of FRENTE) if (cuenta[b] === undefined) cuenta[b] = resto / 2;
+      return `${String(Math.round(cuenta[y] / 2) / 10).replace('.', ',')} %`; }
+    case 'adn-o-arn': return AN.find(([re]) => re.test(plano(p.enunciado)))[1];
+    case 'complementaria': { const sec = t.match(/bases ([ATGC–]+)\./)[1].split('–'), arn = /de ARN\?/.test(t); return sec.map(b => OTRA[FRENTE.indexOf(b)]).join('–').replace(/T/g, arn ? 'U' : 'T'); }
+    case 'puentes-tramo': { const [N, a] = t.match(/\d+/g).map(Number); let k = 0; for (let i = 0; i < N; i++) k += i < a ? 2 : 3; return `${k} puentes`; }
   }
   throw new Error(d.tipo);
 }
@@ -85,8 +115,20 @@ test('datos: líneas de 22 palabras o menos, sin consejos ni la respuesta; nada 
     const p = gen.generar(s), c = p.alternativas.find(a => a.correcta).texto;
     for (const l of p.datos) { assert.ok(l.split(/\s+/).length <= 22, l); assert.doesNotMatch(l, /^(Recuerda|Ojo|Cuidado|Fíjate|Conviene|Primero)/); assert.ok(!l.includes(c), `${l} trae «${c}»`); }
     const todo = [texto(p), ...p.solucion.map(plano), ...p.alternativas.map(a => `${a.texto} ${a.error ? a.error.explicacion : ''}`)].join(' ');
-    assert.doesNotMatch(todo, /[_^]|NaN|undefined|null|\d\.\d|—|\b1 (enlaces|aguas|ésteres|glucosas)\b/, `${s}: ${todo}`);
+    assert.doesNotMatch(todo, /[_^]|NaN|undefined|null|\d\.\d|—|\b1 (enlaces|aguas|ésteres|glucosas|puentes)\b/, `${s}: ${todo}`);
   }
+});
+test('ampliación: parejas, puentes y sal de sodio del motor contra la tabla propia', () => {
+  assert.deepEqual(M.PAREJA, { A: 'T', T: 'A', G: 'C', C: 'G' }); assert.deepEqual(M.PUENTES, { A: 2, T: 2, G: 3, C: 3 });
+  assert.deepEqual(M.complementaria(['A', 'T', 'G', 'C'], true), ['U', 'A', 'C', 'G']); assert.equal(M.puentesDe(['A', 'G', 'G', 'T']), 10);
+  assert.equal(M.NAOH, 40); assert.equal(M.puentesHelice(10), 6); assert.equal(M.puentesHelice(3), 0);
+  // Triestearina: 890 + 3 · 40 = 92 + 3 · 306 (docs/investigacion/biomoleculas-ideas-erroneas.md, tabla de casos).
+  assert.equal(M.salDe(M.GRASO.estearico).M, 306); assert.equal(M.salDe(M.GRASO.estearico).f, 'C₁₈H₃₅O₂Na'); assert.equal(890 + 120, 92 + 3 * 306);
+  for (const a of Object.values(M.GRASO)) assert.equal(M.masaGlicerido([a.M, a.M, a.M]) + 3 * 40, 92 + 3 * M.salDe(a).M, a.nombre);
+  for (const a of M.MONO) { assert.equal(M.claseMono(a.c, a.pos), CLASE[a.nombre]); assert.equal(pesa(atomos(a.f)), 30 * a.c, a.nombre); }
+  // La teoría no lleva a «Ahora tú» lo que su regla no enuncia.
+  assert.deepEqual([...M.SOLO_PRACTICA].sort(), ['clase-monosacarido', 'jabon-desde-grasa', 'saponificacion-moles']);
+  for (const [i, ts] of Object.entries(M.TIPOS_TEORIA)) { assert.ok(ts.length >= 3, i); for (const x of ts) assert.ok(!M.SOLO_PRACTICA.has(x)); }
 });
 test('casos.json: respuestas escritas a mano', () => {
   for (const c of casos.casos) { const p = gen.generar(c.semilla, c.entrada); assert.equal(texto(p), c.problema); assert.equal(p.respuesta.valor, c.esperado.respuesta); }

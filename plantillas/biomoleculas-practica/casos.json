@@ -1,5 +1,5 @@
 {
-  "nota": "Respuestas calculadas a mano, sin el motor: masas con C 12, H 1, O 16, N 14; una unión menos que unidades en cada cadena abierta; energía con 17, 17 y 37 kJ por gramo.",
+  "nota": "Respuestas calculadas a mano, sin el motor: masas con C 12, H 1, O 16, N 14; una unión menos que unidades en cada cadena abierta; energía con 17, 17 y 37 kJ por gramo. Ampliación (24 dic 2026): clase del azúcar por sus carbonos y su C=O; saponificación con NaOH 40 y jabón = ácido + 22 (890 + 120 = 92 + 918); hélice α, n − 4 puentes; bases por parejas (A–T, 2 puentes; G–C, 3).",
   "casos": [
     {
       "id": "c01",
@@ -191,6 +191,234 @@
       "problema": "Se comparan varias moléculas formadas solo por C e H. ¿Cuál absorbe luz de mayor longitud de onda λ?",
       "esperado": {
         "respuesta": "CH₂=CH–CH=CH₂"
+      }
+    },
+    {
+      "id": "c17",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "unir-azucares",
+        "tipo": "clase-monosacarido"
+      },
+      "problema": "La glucosa es un azúcar simple de fórmula C₆H₁₂O₆. En su cadena abierta, el grupo C=O está en el carbono 1, un extremo de la cadena. ¿Cómo se clasifica?",
+      "esperado": {
+        "respuesta": "Aldohexosa"
+      }
+    },
+    {
+      "id": "c18",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "unir-azucares",
+        "tipo": "clase-monosacarido"
+      },
+      "problema": "La eritrulosa es un azúcar simple de fórmula C₄H₈O₄. En su cadena abierta, el grupo C=O está en el carbono 2, que no es un extremo. ¿Cómo se clasifica?",
+      "esperado": {
+        "respuesta": "Cetotetrosa"
+      }
+    },
+    {
+      "id": "c19",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "grasas-trigliceridos",
+        "tipo": "saponificacion-moles"
+      },
+      "problema": "Para hacer jabón se saponifican por completo 8 mol de una grasa con hidróxido de sodio, NaOH. ¿Cuántos moles de NaOH se gastan y cuántos moles de glicerol se forman?",
+      "esperado": {
+        "respuesta": "24 mol de NaOH y 8 mol de glicerol"
+      }
+    },
+    {
+      "id": "c20",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "grasas-trigliceridos",
+        "tipo": "jabon-desde-grasa"
+      },
+      "problema": "Se saponifican 3174 g de una grasa formada por glicerol y tres moléculas de ácido behénico, con NaOH de sobra. ¿Qué masa de jabón se obtiene?",
+      "esperado": {
+        "respuesta": "3258 g"
+      }
+    },
+    {
+      "id": "c21",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "grasas-trigliceridos",
+        "tipo": "jabon-desde-grasa"
+      },
+      "problema": "Se saponifican 127,6 g de una grasa formada por glicerol y tres moléculas de ácido láurico, con NaOH de sobra. ¿Qué masa de jabón se obtiene?",
+      "esperado": {
+        "respuesta": "133,2 g"
+      }
+    },
+    {
+      "id": "c22",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "estructura-de-proteinas",
+        "tipo": "nivel-estructura"
+      },
+      "problema": "Una cadena entera, con sus hélices y sus láminas, se dobla hasta tomar una forma compacta. ¿De qué nivel de estructura de una proteína se trata?",
+      "esperado": {
+        "respuesta": "Estructura terciaria"
+      }
+    },
+    {
+      "id": "c23",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "estructura-de-proteinas",
+        "tipo": "nivel-estructura"
+      },
+      "problema": "Dos proteínas tienen los mismos aminoácidos, pero unidos en distinto orden. ¿De qué nivel de estructura de una proteína se trata?",
+      "esperado": {
+        "respuesta": "Estructura primaria"
+      }
+    },
+    {
+      "id": "c24",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "estructura-de-proteinas",
+        "tipo": "puentes-helice"
+      },
+      "problema": "Un tramo de 28 aminoácidos de una proteína está enrollado en hélice α, de punta a punta. ¿Cuántos puentes de hidrógeno de la hélice se forman dentro del tramo?",
+      "esperado": {
+        "respuesta": "24 puentes"
+      }
+    },
+    {
+      "id": "c25",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "estructura-de-proteinas",
+        "tipo": "que-se-pierde"
+      },
+      "problema": "Una proteína tiene 300 aminoácidos repartidos en 3 cadenas abiertas. Se hidroliza por completo con agua y ácido. ¿Qué niveles de estructura pierde y cuántos enlaces peptídicos le quedan?",
+      "esperado": {
+        "respuesta": "Las cuatro, también la primaria: quedan 0 enlaces"
+      }
+    },
+    {
+      "id": "c26",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "estructura-de-proteinas",
+        "tipo": "que-se-pierde"
+      },
+      "problema": "Una proteína tiene 150 aminoácidos repartidos en 2 cadenas abiertas. Se calienta hasta desnaturalizarla por completo. ¿Qué niveles de estructura pierde y cuántos enlaces peptídicos le quedan?",
+      "esperado": {
+        "respuesta": "Secundaria, terciaria y cuaternaria: quedan 148 enlaces"
+      }
+    },
+    {
+      "id": "c27",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "acidos-nucleicos",
+        "tipo": "chargaff"
+      },
+      "problema": "En un ADN de doble hebra, el 31 % de las bases es adenina (A). ¿Qué porcentaje de las bases es timina (T)?",
+      "esperado": {
+        "respuesta": "31 %"
+      }
+    },
+    {
+      "id": "c28",
+      "semilla": "caso-3",
+      "entrada": {
+        "idea": "acidos-nucleicos",
+        "tipo": "chargaff"
+      },
+      "problema": "En un ADN de doble hebra, el 23 % de las bases es guanina (G). ¿Qué porcentaje de las bases es timina (T)?",
+      "esperado": {
+        "respuesta": "27 %"
+      }
+    },
+    {
+      "id": "c29",
+      "semilla": "caso-4",
+      "entrada": {
+        "idea": "acidos-nucleicos",
+        "tipo": "chargaff"
+      },
+      "problema": "En un ADN de doble hebra, el 16 % de las bases es adenina (A). ¿Qué porcentaje de las bases es citosina (C)?",
+      "esperado": {
+        "respuesta": "34 %"
+      }
+    },
+    {
+      "id": "c30",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "acidos-nucleicos",
+        "tipo": "adn-o-arn"
+      },
+      "problema": "Cada uno de sus nucleótidos lleva un grupo fosfato. ¿De cuál de los dos ácidos nucleicos es ese rasgo?",
+      "esperado": {
+        "respuesta": "De los dos"
+      }
+    },
+    {
+      "id": "c31",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "acidos-nucleicos",
+        "tipo": "adn-o-arn"
+      },
+      "problema": "Sus dos hebras se enrollan en una doble hélice. ¿De cuál de los dos ácidos nucleicos es ese rasgo?",
+      "esperado": {
+        "respuesta": "Solo del ADN"
+      }
+    },
+    {
+      "id": "c32",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "acidos-nucleicos",
+        "tipo": "complementaria"
+      },
+      "problema": "Un tramo de una hebra de ADN tiene las bases C–T–A–C–T–A. ¿Qué bases tiene, una frente a cada una y en ese mismo orden, la hebra complementaria de ADN?",
+      "esperado": {
+        "respuesta": "G–A–T–G–A–T"
+      }
+    },
+    {
+      "id": "c33",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "acidos-nucleicos",
+        "tipo": "complementaria"
+      },
+      "problema": "Un tramo de una hebra de ADN tiene las bases T–G–T–C–A–T. ¿Qué bases tiene, una frente a cada una y en ese mismo orden, la hebra complementaria de ARN?",
+      "esperado": {
+        "respuesta": "A–C–A–G–U–A"
+      }
+    },
+    {
+      "id": "c34",
+      "semilla": "caso-1",
+      "entrada": {
+        "idea": "acidos-nucleicos",
+        "tipo": "puentes-tramo"
+      },
+      "problema": "Un tramo de ADN de doble hebra tiene 41 pares de bases. Entre sus dos hebras suma 37 adeninas. ¿Cuántos puentes de hidrógeno unen las dos hebras?",
+      "esperado": {
+        "respuesta": "86 puentes"
+      }
+    },
+    {
+      "id": "c35",
+      "semilla": "caso-2",
+      "entrada": {
+        "idea": "acidos-nucleicos",
+        "tipo": "puentes-tramo"
+      },
+      "problema": "Un tramo de ADN de doble hebra tiene 22 pares de bases. Entre sus dos hebras suma 8 adeninas. ¿Cuántos puentes de hidrógeno unen las dos hebras?",
+      "esperado": {
+        "respuesta": "58 puentes"
       }
     }
   ]

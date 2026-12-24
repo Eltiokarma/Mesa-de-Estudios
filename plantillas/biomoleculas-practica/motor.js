@@ -4,6 +4,9 @@
  * generador de la práctica y la teoría («Así se resuelve» con el banco 'resuelve' y «Ahora tú» con 'ahoraTu').
  * Las masas salen de las fórmulas con C 12, H 1, O 16 y N 14; los enlaces y las aguas, de contar uniones.
  * Errores: docs/investigacion/biomoleculas-ideas-erroneas.md (BM, BMH). Los QM- son hipótesis.
+ * Ampliación del 24 dic 2026 (docs/etapa20/propuesta-quimica.biomoleculas-ampliacion.md): clasificación de monosacáridos
+ * y saponificación (solo en la práctica: SOLO_PRACTICA), niveles de estructura de una proteína y ácidos nucleicos. Las
+ * masas de la saponificación usan además Na 23: la sal de sodio de un ácido pesa lo del ácido − 1 + 23, y NaOH, 40.
  */
 (function (root, fabrica) {
   const api = fabrica();
@@ -72,6 +75,20 @@
     B6: { nombre: 'piridoxina', letra: 'B₆', c: 8, oh: 3, en: 'agua' }, B2: { nombre: 'riboflavina', letra: 'B₂', c: 17, oh: 4, en: 'agua' },
   };
   const ENERGIA = { ch: 17, pr: 17, gr: 37 };   // kJ por gramo (Codex CXG 2-1985)
+  // Monosacáridos: carbonos y posición del C=O en la cadena abierta (1: aldehído, en la punta; 2: cetona, en el interior).
+  const MONO = [['gliceraldehído', 3, 1, 'El'], ['dihidroxiacetona', 3, 2], ['eritrosa', 4, 1], ['treosa', 4, 1], ['eritrulosa', 4, 2], ['ribosa', 5, 1], ['arabinosa', 5, 1], ['xilosa', 5, 1],
+    ['ribulosa', 5, 2], ['xilulosa', 5, 2], ['glucosa', 6, 1], ['galactosa', 6, 1], ['manosa', 6, 1], ['fructosa', 6, 2], ['sorbosa', 6, 2], ['tagatosa', 6, 2]]
+    .map(([nombre, c, pos, art]) => ({ nombre, c, pos, art: art || 'La', f: `C${sb(c)}H${sb(2 * c)}O${sb(c)}` }));
+  const PORC = { 3: 'triosa', 4: 'tetrosa', 5: 'pentosa', 6: 'hexosa' };
+  const claseMono = (c, pos) => `${pos === 1 ? 'Aldo' : 'Ceto'}${PORC[c]}`;
+  // Saponificación: grasa + 3 NaOH → glicerol + 3 sales de sodio (jabón). Na 23, O 16, H 1.
+  const NAOH = 23 + 16 + 1;
+  const salDe = a => ({ M: a.M - 1 + 23, f: `C${sb(a.c)}H${sb(2 * a.c - 2 * a.d - 1)}O₂Na` });
+  // Ácidos nucleicos: la pareja de cada base y sus puentes de hidrógeno.
+  const PAREJA = { A: 'T', T: 'A', G: 'C', C: 'G' }, PUENTES = { A: 2, T: 2, G: 3, C: 3 };
+  const complementaria = (sec, arn = false) => sec.map(b => (arn && PAREJA[b] === 'T' ? 'U' : PAREJA[b]));
+  const puentesDe = sec => sec.reduce((s, b) => s + PUENTES[b], 0);
+  const puentesHelice = n => Math.max(0, n - 4);   // cada C=O con el N–H del cuarto aminoácido que le sigue
 
   // ---------- Reglas ----------
   const uniones = (n, cadenas = 1) => n - cadenas;
@@ -104,11 +121,22 @@
     familias: 'Familias posibles: alcaloide, polifenol y carotenoide',
     visible: 'Luz visible: longitudes de onda de 400 a 700 nm. Ultravioleta: menos de 400 nm',
     alternados: 'Dobles alternados: doble, simple, doble, simple… Un CH₂ entre dos dobles corta la serie',
+    carbonilo: 'Aldosa: su grupo C=O está en un extremo de la cadena. Cetosa: está en un carbono interior',
+    carbonos: 'Por sus carbonos: triosa, 3; tetrosa, 4; pentosa, 5; hexosa, 6',
+    sapon: 'Saponificación: grasa + 3 NaOH → glicerol + 3 sales de sodio del ácido graso (jabón)',
+    niveles: 'Niveles posibles: estructura primaria, secundaria, terciaria y cuaternaria',
+    nivelesQue: 'Primaria: el orden de los aminoácidos. Secundaria y terciaria: el plegado. Cuaternaria: varias cadenas juntas',
+    helice: 'Hélice α: cada C=O se une por un puente de hidrógeno con el N–H del cuarto aminoácido siguiente',
+    bases: 'A: adenina; T: timina; G: guanina; C: citosina; U: uracilo',
+    parejas: 'En la doble hebra, A queda frente a T y G queda frente a C',
+    parejasArn: 'Frente a A del ADN, el ARN pone U; frente a T pone A; G y C van juntas',
+    puentes: 'Par A–T: 2 puentes de hidrógeno. Par G–C: 3 puentes de hidrógeno',
+    acidos: 'Respuestas posibles: solo el ADN, solo el ARN, los dos o ninguno de los dos',
   };
   const DAzucar = a => `${a.uno[0].toUpperCase()}${a.uno.slice(1)}, ${a.f}: ${a.M} u`;
   const DGraso = a => `Ácido ${a.nombre}, ${a.f}: ${a.M} u`;
 
-  const DOC = { BM1: 'parcial', BM9: 'parcial', BMH1: 'parcial', BMH5: 'hipotesis', BMH6: 'hipotesis', BMH7: 'hipotesis', BMH8: 'hipotesis', BMH14: 'hipotesis' };
+  const DOC = { BM1: 'parcial', BM9: 'parcial', BMH1: 'parcial', BMH5: 'hipotesis', BMH6: 'hipotesis', BMH7: 'hipotesis', BMH8: 'hipotesis', BMH11: 'hipotesis', BMH14: 'hipotesis', BM6: 'parcial', BM7: 'parcial' };
   const err = (id, texto, explicacion) => (texto ? { id, clave: texto, texto, explicacion, respaldo: DOC[id] || 'hipotesis', fuente: DOC[id] ? 'docs/investigacion/biomoleculas-ideas-erroneas.md' : '' } : null);
   const paso = (tipo, texto, ecuacion) => (ecuacion ? { tipo, texto, ecuacion: [ecuacion] } : { tipo, texto });
   const caso = (o, tipo) => Object.assign({ clave: o.correcta }, o, { _datos: Object.assign({ tipo }, o._datos) });
@@ -410,6 +438,230 @@
           paso('sentido', 'Contar todos los dobles engaña: una molécula puede tener más dobles y absorber una λ menor si están separados.')],
         respuesta: polieno(bien), _datos: { bien: polieno(bien) } }, 'mayor-lambda');
     },
+
+    // ---------- Ampliación (24 dic 2026) ----------
+    // Idea 1, solo en la práctica: aldosas y cetosas, de triosas a hexosas.
+    'clase-monosacarido'(rng, banco) {
+      const a = rng.elegir(parte(MONO, banco)), bien = claseMono(a.c, a.pos), otra = a.pos === 1 ? 2 : 1, cs = [a.c - 1, a.c + 1].filter(c => PORC[c]);
+      const donde = a.pos === 1 ? 'en el carbono 1, un extremo de la cadena' : 'en el carbono 2, que no es un extremo';
+      return caso({ enunciado: [`${a.art} ${a.nombre} es un azúcar simple de fórmula ${a.f}. En su cadena abierta, el grupo C=O está ${donde}.`], pregunta: ['¿Cómo se clasifica?'],
+        datos: [D.carbonilo, D.carbonos], correcta: bien,
+        errores: [err('QM-CARBONILO', claseMono(a.c, otra), `Contaste bien los ${a.c} carbonos. Pero el C=O está ${a.pos === 1 ? 'en un extremo, y eso la hace aldosa' : 'en un carbono interior, y eso la hace cetosa'}.`),
+          ...cs.map(c => err('QM-CARBONOS', claseMono(c, a.pos), `El grupo está bien. Pero la fórmula tiene ${a.c} carbonos, y con ${a.c} es una ${PORC[a.c]}.`)),
+          err('QM-CARBONILO', claseMono(cs[cs.length - 1], otra), `La fórmula tiene ${a.c} carbonos, así que es una ${PORC[a.c]}, y su C=O ${a.pos === 1 ? 'está en un extremo' : 'está en un carbono interior'}.`)],
+        solucion: [`Tiene ${a.c} carbonos, así que es una ${PORC[a.c]}. Su C=O está ${a.pos === 1 ? 'en un extremo: es una aldosa' : 'en un carbono interior: es una cetosa'}.`, bien.toLowerCase()],
+        pasos: [paso('pide', `Piden el nombre de la clase de azúcar a la que pertenece ${a.art.toLowerCase()} ${a.nombre}.`),
+          paso('datos', `Su fórmula es ${a.f} y su grupo C=O está ${donde}.`),
+          paso('regla', 'El nombre junta dos cosas: el grupo (aldo, si el C=O está en un extremo; ceto, si está en el interior) y el número de carbonos.'),
+          paso('aplica', `Con ${a.c} carbonos es una ${PORC[a.c]}, y por su C=O es una ${a.pos === 1 ? 'aldosa' : 'cetosa'}.`, bien.toLowerCase()),
+          paso('sentido', 'Dos azúcares pueden tener la misma fórmula y ser de clases distintas, como la glucosa y la fructosa: cambia dónde está el C=O.')],
+        respuesta: `${bien}.`, _datos: { nombre: a.nombre, c: a.c, pos: a.pos } }, 'clase-monosacarido');
+    },
+    // Idea 2, solo en la práctica: saponificación.
+    'saponificacion-moles'(rng, banco) {
+      const k = banco === 'resuelve' ? rng.entero(13, 24) : rng.entero(2, 12), t = (a, b) => `${num(a)} mol de NaOH y ${b === 0 ? 'nada' : `${num(b)} mol`} de glicerol`;
+      return caso({ enunciado: [`Para hacer jabón se saponifican por completo ${k} mol de una grasa con hidróxido de sodio, NaOH.`], pregunta: ['¿Cuántos moles de NaOH se gastan y cuántos moles de glicerol se forman?'],
+        datos: [D.sapon, 'Una grasa tiene tres ésteres y un solo glicerol'], correcta: t(3 * k, k),
+        errores: [err('BMH6', t(k, k), 'El glicerol está bien. Pero cada grasa tiene tres ésteres, y cada éster gasta su propio NaOH.'),
+          err('BMH6', t(3 * k, 3 * k), 'El NaOH está bien. Pero cada grasa lleva un solo glicerol, aunque tenga tres ésteres.'),
+          err('BMH6', t(k, 3 * k), 'Cambiaste los dos números: el tres es del NaOH, uno por éster, y el glicerol es uno por grasa.'),
+          err('QM-GLICEROL', t(3 * k, 0), 'El NaOH está bien. Pero el glicerol no se queda en el jabón: se separa cuando se cortan los tres ésteres.')],
+        solucion: ['Cada molécula de grasa tiene tres ésteres y un glicerol: gasta tres NaOH y suelta un glicerol.', `3 · ${k} = ${3 * k} mol de NaOH`],
+        pasos: [paso('pide', 'Piden dos cantidades en moles: el NaOH que se gasta y el glicerol que se forma.'),
+          paso('datos', `Se saponifican ${k} mol de grasa, y sobra NaOH para que reaccione toda.`),
+          paso('regla', 'En la saponificación, cada éster de la grasa reacciona con un NaOH. La grasa tiene tres ésteres y un glicerol.'),
+          paso('cuentas', `Multiplico por tres para el NaOH; el glicerol sale uno por cada grasa, ${k} mol.`, `3 · ${k} = ${3 * k} mol de NaOH`),
+          paso('sentido', `También se forman ${3 * k} mol de jabón, una sal por cada éster que se cortó.`)],
+        respuesta: `${t(3 * k, k)}.`, _datos: { k } }, 'saponificacion-moles');
+    },
+    'jabon-desde-grasa'(rng, banco) {
+      const a = GRASO[rng.elegir(parte(Object.keys(GRASO), banco))], q = rng.elegir(banco === 'resuelve' ? [0.25, 4, 5] : [0.1, 0.2, 0.5, 2, 3]);
+      const Mg = masaGlicerido([a.M, a.M, a.M]), sal = salDe(a), m = Math.round(q * Mg * 10) / 10, g = x => `${num(x, 1)} g`, bien = 3 * q * sal.M;
+      return caso({ enunciado: [`Se saponifican ${g(m)} de una grasa formada por glicerol y tres moléculas de ácido ${a.nombre}, con NaOH de sobra.`], pregunta: ['¿Qué masa de jabón se obtiene?'],
+        datos: [D.sapon, `Masas molares: la grasa, ${Mg} g/mol; el jabón, ${sal.f}, ${sal.M} g/mol`], correcta: g(bien),
+        errores: [err('BMH6', g(q * sal.M), 'Calculaste bien los moles de grasa. Pero cada molécula de grasa da tres sales, una por cada éster.'),
+          err('QM-SAL', g(3 * q * a.M), 'Contaste bien las tres piezas, pero con la masa del ácido. El jabón es su sal de sodio, que pesa 22 g/mol más.'),
+          err('BMH11', g(m), 'La masa se conserva, es cierto, pero entre todos: la grasa y el NaOH de un lado, el glicerol y el jabón del otro.'),
+          err('BMH11', g(m + 3 * q * NAOH), 'Sumaste bien la grasa y el NaOH. De ese total hay que quitar el glicerol, que no es jabón.')],
+        solucion: [`Son ${num(m, 1)} ÷ ${Mg} = ${num(q, 2)} mol de grasa, y cada mol da 3 mol de jabón.`, `3 · ${num(q, 2)} · ${sal.M} = ${g(bien)}`],
+        pasos: [paso('pide', 'Piden la masa de jabón, que es la sal de sodio del ácido graso.'),
+          paso('datos', `Hay ${g(m)} de grasa, de ${Mg} g/mol. El jabón tiene ${sal.M} g/mol.`),
+          paso('regla', 'Cada mol de grasa reacciona con 3 mol de NaOH y da 1 mol de glicerol y 3 mol de jabón.'),
+          paso('cuentas', `Paso la grasa a moles: ${num(m, 1)} ÷ ${Mg} = ${num(q, 2)} mol. El jabón es el triple, por su masa molar.`, `3 · ${num(q, 2)} · ${sal.M} = ${g(bien)}`),
+          paso('sentido', `La masa se conserva: ${num(m, 1)} + ${num(3 * q * NAOH, 1)} de NaOH = ${num(q * GLICEROL, 1)} de glicerol + ${num(bien, 1)} de jabón.`)],
+        respuesta: g(bien), _datos: { m, Mg, Ms: sal.M, acido: a.nombre } }, 'jabon-desde-grasa');
+    },
+    // Idea «estructura-de-proteinas».
+    'nivel-estructura'(rng, banco) {
+      const [txt, k] = rng.elegir(NIVELES[banco]), si = {
+        primaria: 'La primaria es solo el orden de los aminoácidos, unidos por enlaces peptídicos. Aquí se describe una forma.',
+        secundaria: 'La secundaria es el plegado de un tramo, en hélice α o en lámina β, con puentes de hidrógeno. No es lo que se describe.',
+        terciaria: 'La terciaria es la forma completa de una sola cadena. No es lo que se describe aquí.',
+        cuaternaria: 'La cuaternaria necesita dos cadenas o más que encajan entre sí. Aquí se habla de una sola.' };
+      if (k === 'primaria') si.secundaria = 'La secundaria ya es una forma: un tramo en hélice o en lámina. Aquí solo se da el orden de las piezas.';
+      if (k === 'cuaternaria') { si.terciaria = 'La terciaria es la forma de una sola cadena. Aquí se juntan varias.'; si.primaria = 'La primaria es el orden de los aminoácidos de una cadena. Aquí se describe cómo se juntan varias.'; }
+      return caso({ enunciado: [txt], pregunta: ['¿De qué nivel de estructura de una proteína se trata?'], datos: [D.niveles], correcta: NOMBRE_NIVEL[k],
+        errores: Object.keys(NOMBRE_NIVEL).filter(x => x !== k).map(x => err(x === 'primaria' ? 'BM6' : 'BM7', NOMBRE_NIVEL[x], si[x])),
+        solucion: [`Lo que se describe es ${QUE_NIVEL[k]}.`, NOMBRE_NIVEL[k].toLowerCase()],
+        pasos: [paso('pide', 'Piden el nivel de estructura que corresponde a la descripción.'),
+          paso('datos', 'Del enunciado importa de qué se habla: del orden, de un tramo, de una cadena entera o de varias cadenas.'),
+          paso('regla', 'Primaria: el orden de los aminoácidos. Secundaria: un tramo en hélice α o lámina β. Terciaria: la forma de toda una cadena. Cuaternaria: varias cadenas juntas.'),
+          paso('aplica', `Aquí se describe ${QUE_NIVEL[k]}.`, NOMBRE_NIVEL[k].toLowerCase()),
+          paso('sentido', k === 'primaria' ? 'Es el único nivel que no habla de forma: se puede escribir en una línea, con guiones.' : 'Los niveles van de lo chico a lo grande: orden, tramo, cadena entera y conjunto de cadenas.')],
+        respuesta: `${NOMBRE_NIVEL[k]}.`, _datos: { txt, k } }, 'nivel-estructura');
+    },
+    'puentes-helice'(rng, banco) {
+      const n = banco === 'resuelve' ? rng.entero(41, 60) : rng.entero(8, 40), k = puentesHelice(n), t = x => `${num(x)} puentes`;
+      return caso({ enunciado: [`Un tramo de ${n} aminoácidos de una proteína está enrollado en hélice α, de punta a punta.`], pregunta: ['¿Cuántos puentes de hidrógeno de la hélice se forman dentro del tramo?'],
+        datos: [D.helice], correcta: t(k),
+        errores: [err('BMH6', t(n - 1), `Así se cuentan los enlaces peptídicos, uno entre cada par de vecinos. El puente de la hélice salta al cuarto aminoácido.`),
+          err('BMH6', t(n), 'Contaste un puente por aminoácido. Los cuatro últimos no tienen un cuarto aminoácido adelante con quien formarlo.'),
+          err('QM-HELICE', t(n - 3), 'Casi: el puente va al cuarto aminoácido siguiente, no al tercero. Los que se quedan sin pareja son cuatro.'),
+          n % 4 === 0 && err('QM-HELICE', t(n / 4), 'Dividiste entre cuatro, como si hubiera un puente por cada grupo de cuatro. Cada aminoácido forma el suyo.'),
+          err('QM-HELICE', t(n + 4), 'El cuatro se resta: son los aminoácidos del final, que no tienen un cuarto siguiente.')],
+        solucion: [`El aminoácido 1 se une con el 5, el 2 con el 6, y así hasta el ${n - 4}, que se une con el ${n}.`, `${n} − 4 = ${k}`],
+        pasos: [paso('pide', 'Piden cuántos puentes de hidrógeno sostienen la hélice dentro del tramo.'),
+          paso('datos', `El tramo tiene ${n} aminoácidos, todos dentro de la hélice.`),
+          paso('regla', 'En la hélice α, el C=O de cada aminoácido forma un puente de hidrógeno con el N–H del cuarto aminoácido que le sigue.'),
+          paso('cuentas', `El 1 se une con el 5 y el último que encuentra pareja es el ${n - 4}. Los cuatro finales no la tienen.`, `${n} − 4 = ${k}`),
+          paso('sentido', `Son menos que los ${n - 1} enlaces peptídicos del tramo, y mucho más débiles: por eso el calor deshace la hélice y no la cadena.`)],
+        respuesta: t(k), _datos: { n } }, 'puentes-helice');
+    },
+    'que-se-pierde'(rng, banco) {
+      const c = rng.entero(2, 4), n = 10 * (banco === 'resuelve' ? rng.entero(31, 60) : rng.entero(8, 30)), k = uniones(n, c), corta = rng.moneda();
+      const como = corta ? rng.elegir(['Se hidroliza por completo con agua y ácido', 'Se hidroliza por completo con agua y enzimas']) : rng.elegir(['Se calienta hasta desnaturalizarla por completo', 'Se desnaturaliza por completo con alcohol']);
+      const F = 'Secundaria, terciaria y cuaternaria', T = 'Las cuatro, también la primaria', q = x => `quedan ${num(x)} enlaces`;
+      const bien = corta ? `${T}: ${q(0)}` : `${F}: ${q(k)}`;
+      return caso({ enunciado: [`Una proteína tiene ${n} aminoácidos repartidos en ${c} cadenas abiertas. ${como}.`], pregunta: ['¿Qué niveles de estructura pierde y cuántos enlaces peptídicos le quedan?'],
+        datos: [D.nivelesQue, D.procesos], correcta: bien,
+        errores: corta ? [err('BMH1', `${F}: ${q(k)}`, `Eso pasa al desnaturalizar, que solo deshace la forma. La hidrólisis completa corta además los ${k} enlaces peptídicos.`),
+            err('BMH6', `${T}: ${q(c)}`, 'Los niveles están bien. Pero «por completo» quiere decir que se cortan todos los enlaces, sin dejar uno por cadena.'),
+            err('BMH1', `${T}: ${q(k)}`, 'Los niveles están bien. Pero la primaria se pierde justo porque se cortan sus enlaces: no puede quedar ninguno.'),
+            err('QM-NIVEL', `Solo la primaria: ${q(0)}`, 'Los enlaces están bien. Pero sin cadena tampoco hay hélices, ni plegado, ni cadenas que encajen.')]
+          : [err('BMH1', `${T}: ${q(0)}`, 'Pierde su forma, es cierto. Pero desnaturalizar no corta la cadena: el orden de los aminoácidos sigue igual.'),
+            err('BMH6', `${F}: ${q(n - 1)}`, `Los niveles están bien. Pero son ${c} cadenas, y en cada una hay un enlace menos que aminoácidos.`),
+            err('QM-NIVEL', `Solo la cuaternaria: ${q(k)}`, 'Los enlaces están bien. Pero al desnaturalizar por completo cada cadena también se despliega por dentro.'),
+            err('BMH6', `${F}: ${q(n)}`, 'Los niveles están bien. Pero contaste un enlace por aminoácido: el último de cada cadena no se une a otro.')],
+        solucion: corta ? ['La hidrólisis completa corta todos los enlaces peptídicos: se pierde la primaria y, con ella, los otros tres niveles.', `${n} − ${c} = ${k} enlaces cortados`]
+          : ['Desnaturalizar deshace la forma (secundaria, terciaria y cuaternaria) y deja la primaria, con todos sus enlaces.', `${n} − ${c} = ${k}`],
+        pasos: [paso('pide', 'Piden dos cosas: los niveles de estructura que se pierden y los enlaces peptídicos que quedan.'),
+          paso('datos', `Son ${n} aminoácidos en ${c} cadenas abiertas. ${como}.`),
+          paso('regla', 'Desnaturalizar deshace la forma y deja la estructura primaria. Hidrolizar corta los enlaces peptídicos, que son la primaria.'),
+          paso('cuentas', `Antes del tratamiento había un enlace menos que aminoácidos en cada cadena.`, `${n} − ${c} = ${k}`),
+          paso('sentido', corta ? `Se cortan los ${k}: quedan ${n} aminoácidos sueltos, sin orden ni forma.` : `Siguen los ${k}: las ${c} cadenas están enteras, solo que separadas y desplegadas.`)],
+        respuesta: `${bien}.`, _datos: { n, c, corta } }, 'que-se-pierde');
+    },
+    // Idea «acidos-nucleicos».
+    'chargaff'(rng, banco) {
+      const x = rng.elegir(['A', 'T', 'G', 'C']), y = rng.elegir(['A', 'T', 'G', 'C'].filter(b => b !== x)), junta = PAREJA[x] === y;
+      let p = banco === 'resuelve' ? rng.entero(11, 38) + 0.5 : rng.entero(11, 39); if (p === 25) p = 24; if (p === 37.5) p = 36.5;
+      const NOM = { A: 'adenina', T: 'timina', G: 'guanina', C: 'citosina' }, t = v => `${num(v, 1)} %`, bien = junta ? p : 50 - p;
+      return caso({ enunciado: [`En un ADN de doble hebra, el ${t(p)} de las bases es ${NOM[x]} (${x}).`], pregunta: [`¿Qué porcentaje de las bases es ${NOM[y]} (${y})?`],
+        datos: [D.bases, D.parejas], correcta: t(bien),
+        errores: [err('QM-CHARGAFF', t(junta ? 50 - p : p), junta ? `Repartiste lo que sobra, y eso vale para las otras dos bases. ${y} es la pareja de ${x}: hay tantas de una como de la otra.` : `Eso vale para ${PAREJA[x]}, que es la pareja de ${x}. ${y} se aparea con ${PAREJA[y]}, y entre las dos se reparten lo que sobra.`),
+          err('QM-CHARGAFF', t(100 - p), `Restaste solo ${x}. Lo que queda se reparte entre las otras tres bases, no va todo a ${y}.`),
+          err('QM-CHARGAFF', t(25), 'Repartiste las cuatro bases por igual. Solo son iguales las que forman pareja: A con T y G con C.'),
+          err('QM-CHARGAFF', t(100 - 2 * p), junta ? `Ese es el total de las otras dos bases juntas. ${y} es la pareja de ${x} y tiene su mismo porcentaje.` : `Quitaste bien ${x} y su pareja. Ese resto es de ${y} y ${PAREJA[y]} juntas: falta partirlo en dos.`)],
+        solucion: junta ? [`Cada ${x} de una hebra tiene una ${y} enfrente, así que hay tantas ${y} como ${x}.`, `${y} = ${x} = ${t(p)}`]
+          : [`${x} y su pareja ${PAREJA[x]} suman ${t(2 * p)}. El resto se reparte por igual entre ${y} y ${PAREJA[y]}.`, `(100 − ${num(2 * p, 1)}) ÷ 2 = ${t(bien)}`],
+        pasos: [paso('pide', `Piden el porcentaje de ${NOM[y]} (${y}) entre todas las bases del ADN.`),
+          paso('datos', `El ${t(p)} de las bases es ${NOM[x]} (${x}), y el ADN es de doble hebra.`),
+          paso('regla', 'En la doble hebra, cada A tiene una T enfrente y cada G, una C. Por eso hay tanta A como T y tanta G como C.'),
+          junta ? paso('aplica', `${y} es la pareja de ${x}: tienen el mismo porcentaje.`, `${y} = ${x} = ${t(p)}`)
+            : paso('cuentas', `${x} y ${PAREJA[x]} suman ${t(2 * p)}. Lo que queda es de ${y} y ${PAREJA[y]}, mitad para cada una.`, `(100 − ${num(2 * p, 1)}) ÷ 2 = ${t(bien)}`),
+          paso('sentido', `Las cuatro suman 100 %: ${num(p, 1)} + ${num(p, 1)} + ${num(50 - p, 1)} + ${num(50 - p, 1)} = 100.`)],
+        respuesta: t(bien), _datos: { x, y, p } }, 'chargaff');
+    },
+    'adn-o-arn'(rng, banco) {
+      const [txt, k] = rng.elegir(RASGOS_AN[banco]), si = {
+        adn: 'El ADN lleva desoxirribosa y timina, y sus dos hebras forman una doble hélice. Revisa si el rasgo es solo suyo.',
+        arn: 'El ARN lleva ribosa y uracilo, y suele ser de una sola hebra. Revisa si el rasgo es solo suyo.',
+        dos: 'Los dos comparten el fosfato, el azúcar de cinco carbonos y las bases A, G y C. Este rasgo no está en esa lista.',
+        ninguno: 'Sí es un rasgo de los ácidos nucleicos: revisa cuál de los dos lo tiene.' };
+      return caso({ enunciado: [txt], pregunta: ['¿De cuál de los dos ácidos nucleicos es ese rasgo?'], datos: [D.acidos], correcta: CUAL_AN[k],
+        errores: Object.keys(CUAL_AN).filter(x => x !== k).map(x => err('QM-ADN-ARN', CUAL_AN[x], si[x])),
+        solucion: [PORQUE_AN[k], CUAL_AN[k]],
+        pasos: [paso('pide', 'Piden decir si el rasgo es del ADN, del ARN, de los dos o de ninguno.'),
+          paso('datos', 'El enunciado da un solo rasgo: hay que ver si lo tiene cada ácido nucleico.'),
+          paso('regla', 'El ADN lleva desoxirribosa y timina, y es de doble hebra. El ARN lleva ribosa y uracilo, y suele tener una sola hebra. Los dos tienen fosfato, A, G y C.'),
+          paso('aplica', PORQUE_AN[k], CUAL_AN[k]),
+          paso('sentido', k === 'ninguno' ? 'No todo polímero de los seres vivos es un ácido nucleico: las proteínas y el almidón tienen otras piezas.' : 'Las diferencias son tres: el azúcar, una base y el número de hebras. Lo demás es común.')],
+        respuesta: `${CUAL_AN[k]}.`, _datos: { txt, k } }, 'adn-o-arn');
+    },
+    'complementaria'(rng, banco) {
+      const largo = banco === 'resuelve' ? 8 : 6, arn = rng.moneda(); let sec;
+      do sec = Array.from({ length: largo }, () => rng.elegir(['A', 'T', 'G', 'C'])); while (!(sec.includes('A') && sec.includes('T') && (sec.includes('G') || sec.includes('C')) && new Set(sec).size >= 3));
+      const e = l => l.join('–'), bien = complementaria(sec, arn), cruz = { A: 'G', G: 'A', T: 'C', C: 'T' };
+      return caso({ enunciado: [`Un tramo de una hebra de ADN tiene las bases ${e(sec)}.`], pregunta: [`¿Qué bases tiene, una frente a cada una y en ese mismo orden, la hebra complementaria de ${arn ? 'ARN' : 'ADN'}?`],
+        datos: [D.bases, arn ? D.parejasArn : D.parejas], correcta: e(bien),
+        errores: [err('QM-COPIA', e(arn ? sec.map(b => (b === 'T' ? 'U' : b)) : sec), arn ? 'Cambiaste T por U, que es lo propio del ARN. Pero copiaste la hebra: la complementaria lleva la pareja de cada base.' : 'Copiaste la hebra. La complementaria no repite cada base: lleva su pareja.'),
+          err('QM-PAREJA', e(sec.map(b => (arn && cruz[b] === 'T' ? 'U' : cruz[b]))), 'Cambiaste todas las bases, pero con otra pareja. A va con T (o con U en el ARN) y G va con C.'),
+          arn ? err('QM-URACILO', e(complementaria(sec)), 'Emparejaste bien cada base. Pero el ARN no lleva timina: frente a cada A pone un uracilo, U.')
+            : err('QM-URACILO', e(complementaria(sec, true)), 'Emparejaste bien G y C. Pero el uracilo es del ARN: en el ADN, frente a cada A va una T.'),
+          err('QM-PAREJA', e(sec.map(b => (b === 'A' ? (arn ? 'U' : 'T') : b === 'T' ? 'A' : b))), 'Emparejaste bien A y T. Faltan G y C, que también se cambian una por la otra.')],
+        solucion: [`Escribo la pareja de cada base, de izquierda a derecha: ${arn ? 'frente a A va U, frente a T va A' : 'A con T'} y G con C.`, e(bien)],
+        pasos: [paso('pide', `Piden las bases de la hebra de ${arn ? 'ARN' : 'ADN'} que queda frente al tramo dado.`),
+          paso('datos', `El tramo de ADN es ${e(sec)}, con ${largo} bases.`),
+          paso('regla', arn ? 'Frente a una hebra de ADN, el ARN pone U frente a A, A frente a T, C frente a G y G frente a C.' : 'En el ADN, A queda frente a T y G queda frente a C.'),
+          paso('aplica', 'Recorro el tramo y escribo debajo de cada base su pareja.', e(bien)),
+          paso('sentido', `Lo compruebo con los puentes de hidrógeno: los ${largo} pares suman ${puentesDe(sec)}, dos por cada par con A y tres por cada par con G.`)],
+        respuesta: e(bien), _datos: { sec, arn } }, 'complementaria');
+    },
+    'puentes-tramo'(rng, banco) {
+      let N, a; do { N = banco === 'resuelve' ? 10 * rng.entero(10, 20) : rng.entero(10, 60); a = rng.entero(Math.ceil(N / 10), N - 3); } while (2 * a === N);
+      const g = N - a, bien = 2 * a + 3 * g, t = x => `${num(x)} puentes`;
+      return caso({ enunciado: [`Un tramo de ADN de doble hebra tiene ${N} pares de bases. Entre sus dos hebras suma ${a} adeninas.`], pregunta: ['¿Cuántos puentes de hidrógeno unen las dos hebras?'],
+        datos: [D.parejas, D.puentes], correcta: t(bien),
+        errores: [err('QM-PUENTES', t(3 * a + 2 * g), 'Separaste bien los pares. Pero los de A–T tienen dos puentes y los de G–C, tres: están cambiados.'),
+          err('QM-PUENTES', t(2 * N), 'Contaste dos puentes en todos los pares. Los que no tienen adenina son G–C, y esos llevan tres.'),
+          err('QM-PUENTES', t(3 * N), `Contaste tres puentes en todos los pares. Los ${a} pares con adenina son A–T, y esos llevan dos.`),
+          err('QM-PUENTES', t(N), 'Contaste un puente por par. Un par A–T se une con dos puentes y un par G–C, con tres.')],
+        solucion: [`Cada adenina forma un par A–T: son ${a}. Los demás pares, ${N} − ${a} = ${g}, son G–C.`, `2 · ${a} + 3 · ${g} = ${num(bien)}`],
+        pasos: [paso('pide', 'Piden el total de puentes de hidrógeno entre las dos hebras del tramo.'),
+          paso('datos', `Hay ${N} pares de bases y ${a} adeninas contando las dos hebras.`),
+          paso('regla', 'Cada adenina está en un par A–T, que tiene 2 puentes. Los demás pares son G–C, con 3 puentes cada uno.'),
+          paso('cuentas', `Pares A–T: ${a}. Pares G–C: ${N} − ${a} = ${g}.`, `2 · ${a} + 3 · ${g} = ${num(bien)}`),
+          paso('sentido', `El total queda entre ${num(2 * N)}, si todos los pares fueran A–T, y ${num(3 * N)}, si todos fueran G–C.`)],
+        respuesta: t(bien), _datos: { N, a } }, 'puentes-tramo');
+    },
+  };
+  const NOMBRE_NIVEL = { primaria: 'Estructura primaria', secundaria: 'Estructura secundaria', terciaria: 'Estructura terciaria', cuaternaria: 'Estructura cuaternaria' };
+  const QUE_NIVEL = { primaria: 'el orden en que están unidos los aminoácidos', secundaria: 'el plegado de un tramo de la cadena, sostenido por puentes de hidrógeno', terciaria: 'la forma completa de una sola cadena', cuaternaria: 'la unión de varias cadenas ya plegadas' };
+  const NIVELES = {
+    ahoraTu: [
+      ['Un péptido se escribe Gly–Ala–Ser–Val: ese es el orden en que están unidos sus aminoácidos.', 'primaria'],
+      ['Un informe da la lista de los 120 aminoácidos de una cadena, en el orden en que van unidos.', 'primaria'],
+      ['Dos proteínas tienen los mismos aminoácidos, pero unidos en distinto orden.', 'primaria'],
+      ['Un tramo de la cadena se enrolla en hélice α y lo sostienen puentes de hidrógeno.', 'secundaria'],
+      ['Dos tramos de una cadena quedan lado a lado y forman una lámina β.', 'secundaria'],
+      ['El C=O de un aminoácido forma un puente de hidrógeno con el N–H del cuarto aminoácido siguiente.', 'secundaria'],
+      ['Una cadena entera, con sus hélices y sus láminas, se dobla hasta tomar una forma compacta.', 'terciaria'],
+      ['Dos partes alejadas de una misma cadena quedan unidas por un puente entre dos átomos de azufre.', 'terciaria'],
+      ['Las partes de una cadena que rechazan el agua quedan juntas en el interior de su forma plegada.', 'terciaria'],
+      ['Cuatro cadenas, cada una ya plegada, encajan entre sí para formar la hemoglobina.', 'cuaternaria'],
+      ['Dos cadenas plegadas se mantienen juntas por atracciones entre una y otra.', 'cuaternaria'],
+    ],
+    resuelve: [
+      ['Al cambiar un solo aminoácido por otro en una cadena, cambia el orden en que se leen sus piezas.', 'primaria'],
+      ['En la seda, muchos tramos de cadena quedan lado a lado en láminas β, unidos por puentes de hidrógeno.', 'secundaria'],
+      ['Una enzima de una sola cadena tiene un hueco con la forma justa para la molécula que transforma.', 'terciaria'],
+      ['Una proteína deja de funcionar cuando sus tres cadenas plegadas se separan, sin desplegarse.', 'cuaternaria'],
+    ],
+  };
+  const CUAL_AN = { adn: 'Solo del ADN', arn: 'Solo del ARN', dos: 'De los dos', ninguno: 'De ninguno de los dos' };
+  const PORQUE_AN = { adn: 'Es uno de los tres rasgos propios del ADN: desoxirribosa, timina y doble hebra.', arn: 'Es uno de los tres rasgos propios del ARN: ribosa, uracilo y una sola hebra.',
+    dos: 'Es parte de lo que el ADN y el ARN tienen en común: nucleótidos con fosfato, un azúcar de cinco carbonos y las bases A, G y C.', ninguno: 'Ese rasgo es de otra clase de molécula: ni el ADN ni el ARN lo tienen.' };
+  const RASGOS_AN = {
+    ahoraTu: [
+      ['El azúcar de sus nucleótidos es la desoxirribosa, que no tiene OH en el carbono 2′.', 'adn'], ['Entre sus bases está la timina.', 'adn'], ['Sus dos hebras se enrollan en una doble hélice.', 'adn'],
+      ['El azúcar de sus nucleótidos es la ribosa, con un OH en el carbono 2′.', 'arn'], ['Entre sus bases está el uracilo.', 'arn'], ['Por lo general es una sola hebra.', 'arn'],
+      ['Cada uno de sus nucleótidos lleva un grupo fosfato.', 'dos'], ['Entre sus bases están la guanina y la citosina.', 'dos'], ['Es un polímero de nucleótidos.', 'dos'],
+      ['Sus unidades son aminoácidos unidos por enlaces peptídicos.', 'ninguno'], ['Sus unidades son glucosas unidas por enlaces glucosídicos.', 'ninguno'],
+    ],
+    resuelve: [
+      ['Frente a cada adenina de una hebra hay una timina en la otra hebra.', 'adn'], ['Donde el otro ácido nucleico lleva timina, este lleva uracilo.', 'arn'],
+      ['Entre sus bases está la adenina.', 'dos'], ['Se arma con glicerol y tres ácidos grasos.', 'ninguno'],
+    ],
   };
   const FAMILIA = { alcaloide: 'Alcaloide', polifenol: 'Polifenol', carotenoide: 'Carotenoide', ninguna: 'Ninguna de las tres' };
   const RASGO_DE = { alcaloide: 'N en un anillo, en una sustancia básica', polifenol: 'varios OH sobre anillos aromáticos', carotenoide: 'una cadena larga de dobles alternados' };
@@ -430,15 +682,21 @@
     ],
   };
   const TIPOS_POR_IDEA = {
-    'unir-azucares': ['uniones-azucares', 'masa-cadena', 'azucares-desde-masa'],
-    'grasas-trigliceridos': ['esteres-glicerol', 'masa-grasa', 'acido-desde-grasa'],
+    'unir-azucares': ['uniones-azucares', 'masa-cadena', 'azucares-desde-masa', 'clase-monosacarido'],
+    'grasas-trigliceridos': ['esteres-glicerol', 'masa-grasa', 'acido-desde-grasa', 'saponificacion-moles', 'jabon-desde-grasa'],
     'peptidos-plegado': ['enlaces-peptido', 'antes-y-despues', 'masa-peptido', 'varias-cadenas'],
+    'estructura-de-proteinas': ['nivel-estructura', 'puentes-helice', 'que-se-pierde'],
+    'acidos-nucleicos': ['chargaff', 'adn-o-arn', 'complementaria', 'puentes-tramo'],
     'vitaminas-solubilidad': ['vitamina-grupo', 'por-estructura', 'energia-alimento'],
     'productos-naturales': ['familia-por-rasgo', 'visible-o-no', 'mayor-lambda'],
   };
   const NIVEL = {}, IDEA_DE = {};
   for (const [idea, tipos] of Object.entries(TIPOS_POR_IDEA)) tipos.forEach((t, i) => { IDEA_DE[t] = idea; NIVEL[t] = Math.min(3, i + 1); });
-  Object.assign(NIVEL, { 'masa-peptido': 2, 'varias-cadenas': 3 });
+  Object.assign(NIVEL, { 'masa-peptido': 2, 'varias-cadenas': 3, 'clase-monosacarido': 1, 'saponificacion-moles': 2, 'adn-o-arn': 1, 'complementaria': 2 });
+  // Tipos que la práctica pregunta y la teoría no lleva a «Ahora tú» ni a «Así se resuelve»: la regla de su idea no los
+  // enuncia (no cabe en su tope), así que viven en «Mira», el glosario, los ejemplos y la práctica, con sus datos.
+  const SOLO_PRACTICA = new Set(['clase-monosacarido', 'saponificacion-moles', 'jabon-desde-grasa']);
+  const TIPOS_TEORIA = Object.fromEntries(Object.entries(TIPOS_POR_IDEA).map(([i, ts]) => [i, ts.filter(t => !SOLO_PRACTICA.has(t))]));
   // «Así se resuelve» no muestra alternativas: en los tipos «¿cuál es?», la lista va en el enunciado.
   const LISTA = new Set(['vitamina-grupo', 'mayor-lambda']);
   function construir(tipo, rng, banco = 'ahoraTu') {
@@ -455,5 +713,6 @@
     throw new Error(`${ID}: no se pudo construir ${tipo}`);
   }
   return { ID, UNIDAD, VARS, crear, sb, num, masa, AGUA, GLICEROL, AZUCAR, GRASO, AMINO, VITAMINA, ENERGIA, uniones, masaCadena, masaGlicerido, energia, polieno, D, DAzucar, DGraso,
-    CONSTRUIR, construir, TIPOS_POR_IDEA, NIVEL, IDEA_DE, FAMILIA, RASGOS };
+    CONSTRUIR, construir, TIPOS_POR_IDEA, TIPOS_TEORIA, SOLO_PRACTICA, NIVEL, IDEA_DE, FAMILIA, RASGOS,
+    MONO, claseMono, NAOH, salDe, PAREJA, PUENTES, complementaria, puentesDe, puentesHelice, NIVELES, NOMBRE_NIVEL, RASGOS_AN, CUAL_AN };
 });
