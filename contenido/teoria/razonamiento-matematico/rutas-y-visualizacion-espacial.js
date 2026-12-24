@@ -2414,6 +2414,7 @@
   return {
     unidad: 'razonamiento-matematico.rutas-y-visualizacion-espacial',
     version: '0.4.0',
+    calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/rm-rutas.js', '/nucleo/kit/piezas/rm-tablero.js', '/plantillas/cubitos-pintados/motor.js', '/nucleo/kit/piezas/rm-cubitos-3d.js',
       '/nucleo/espacial3d.js', '/nucleo/kit/piezas/rm-taller-3d.js'],

@@ -392,3 +392,7 @@ test('auditoría 2: la fuente de la historia es la que se leyó (Rouse Ball, en 
   assert.match(def.historia.fuente.url, /^https:\/\/archive\.org\//);
   for (const m of def.laboratorio) for (const r of m.invitaciones || []) assert.doesNotMatch(plano([r.bien, r.pista]), /menor de sus dos límites/, m.id);
 });
+
+test('calidad 2 tras la segunda auditoría (24 dic)', () => {
+  assert.equal(def.calidad, 2);
+});

@@ -544,3 +544,7 @@ test('auditoría 2: casos guardados de los tres juegos de antes (toda su grilla 
   // Las mesas del laboratorio conservan id y controles: sus casos guardados no se mudan.
   assert.deepEqual(def.laboratorio.map(m => [m.id, m.controles.map(x => x.id).join()]), [['taller-de-ruedas', 'caso,n,t'], ['tren-de-engranajes', 'za,zb,zc'], ['faja-libre', 'ra,rb,na,c']]);
 });
+
+test('calidad 2 tras la segunda auditoría (24 dic)', () => {
+  assert.equal(def.calidad, 2);
+});
