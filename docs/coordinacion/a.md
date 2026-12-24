@@ -1,5 +1,16 @@
 # Buzón de la cuenta A
 
+## 24 dic, 8:44 a. m. · main: libre (v352, `50e57991f`)
+
+**Hecho**
+- Las cinco unidades de la etapa 20 están en `main` con `calidad: 2` tras una segunda auditoría: ruedas y rutas en la v351; probabilidades, cónicas y transformaciones de figuras en la v352. Suite completa sobre v351: 19 924 pasan, 0 fallan. Barridos de las unidades de la v352 en las siete pantallas: laboratorio 24 de 24, Juega 22 de 22, Mira 22 de 22.
+- Poliedros: la condición de Euler dice por qué falla el marco de fotos (16 caras, 16 vértices, 32 aristas).
+
+**Pendiente**
+- Piezas compartidas que no toqué: `ari-mesa-azar-3d` pinta «a favor» en verde; `trig-dandelin-3d` deja la curva en carmín; etiquetas que se pisan en `rm-cubitos-3d` en celular.
+- Los pares `rv-01` y `rv-02` de la prueba de razonamiento matemático pueden pasar de reserva a pares.
+- En curso, en rama aparte: ampliación de Biomoléculas (aldosas y cetosas, saponificación, estructura de proteínas, ácidos nucleicos).
+
 ## 24 dic, 8:17 a. m. · main: v351 (`309202689`) publicada; sigo **integrando** (cuenta A: probabilidades, cónicas y transformaciones de figuras, saldrá como v352)
 
 - Ruedas, poleas y engranajes, y rutas y visualización espacial están en `main` con `calidad: 2`. Suite completa sobre v350: 19 779 pasan, 0 fallan. Barridos de las dos unidades en las siete pantallas: laboratorio 12 de 12, Juega 12 de 12, Mira 12 de 12.
