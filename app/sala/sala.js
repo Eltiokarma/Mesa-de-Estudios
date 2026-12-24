@@ -44,14 +44,14 @@ Sala.icono = k => `<svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true">${IC
 // ---------- Escenario ----------
 Sala.fondo = curso => `${Sala.BASE}cuartos/${curso || 'sala'}${root.innerHeight > root.innerWidth ? '-v' : ''}.webp`;
 Sala.escenario = (raiz, op = {}) => {
-  let el = raiz.querySelector(':scope > .sala');
-  if (!el) {
-    raiz.innerHTML = `<div class="sala"><div class="sala-cielo" aria-hidden="true"><div class="sala-camara"></div></div>
-      <header class="sala-cab"></header><main class="sala-piso"></main><nav class="consola" aria-label="Navegación"></nav>
+  // El cielo (el cuarto) y la sala (cabecera, piso y consola) son hermanos: así una pantalla de siempre puede ir entre los dos.
+  if (!raiz.querySelector(':scope > .sala')) {
+    raiz.classList.add('sala-raiz');
+    raiz.innerHTML = `<div class="sala-cielo" aria-hidden="true"><div class="sala-camara"></div></div>
+      <div class="sala"><header class="sala-cab"></header><div class="sala-piso"></div><nav class="consola" aria-label="Navegación"></nav>
       <p class="sala-lector" role="status"></p></div>`;
-    el = raiz.firstElementChild;
   }
-  const $ = s => el.querySelector(s), cam = $('.sala-camara');
+  const el = raiz, $ = s => el.querySelector(s), cam = $('.sala-camara');
   const api = {
     el, cab: $('.sala-cab'), piso: $('.sala-piso'), consola: $('.consola'),
     decir: t => { $('.sala-lector').textContent = t; },
@@ -97,13 +97,13 @@ Sala.escenario = (raiz, op = {}) => {
 };
 
 // ---------- Arco de paneles ----------
-// items: [{ id, href, titulo, detalle, figura (HTML), abre (texto del botón), clase }]. op: { k, nombre, alCambiar(k), alMover(pos), alAbrir(item, evento) }.
+// items: [{ id, href, titulo, detalle, figura (HTML), abre (texto del botón), html (extra ya escapado), clase }]. op: { k, nombre, alCambiar(k), alMover(pos), alAbrir(item, evento) }.
 Sala.arco = (el, items, op = {}) => {
   const n = items.length;
   el.classList.add('arco'); el.tabIndex = -1;
   el.setAttribute('role', 'group'); el.setAttribute('aria-roledescription', 'carrusel'); el.setAttribute('aria-label', op.nombre || 'Paneles');
   el.innerHTML = `<ol class="arco-riel">${items.map((x, k) => `<li class="arco-item" data-k="${k}"><a class="arco-panel s-panel ${x.clase || ''}" href="${esc(x.href)}" draggable="false">
-    <span class="fig">${x.figura || ''}</span><span class="pie"><span class="t">${esc(x.titulo)}</span>${x.detalle ? `<span class="d">${esc(x.detalle)}</span>` : ''}
+    <span class="fig">${x.figura || ''}</span><span class="pie"><span class="t">${esc(x.titulo)}</span>${x.detalle ? `<span class="d">${esc(x.detalle)}</span>` : ''}${x.html || ''}
     ${x.abre ? `<span class="s-btn pri abre" aria-hidden="true">${esc(x.abre)}</span>` : ''}</span></a></li>`).join('')}</ol>`;
   const lis = [...el.querySelectorAll('.arco-item')], as = lis.map(l => l.firstElementChild);
   let k = Math.max(0, Math.min(n - 1, op.k || 0)), pos = k, vel = 0, raf = 0, vivo = true;
@@ -173,28 +173,45 @@ Sala.arco = (el, items, op = {}) => {
 
 // ---------- Objeto que se gira ----------
 // Una tira de cuadros renderizados alrededor del objeto (una vuelta completa). Funciona sin WebGL y pesa lo que una foto.
-// op: { quieta (primer cuadro), src (tira horizontal), cuadros, alt }. La tira se baja recién cuando el objeto está a la vista.
+// op: { quieta (primer cuadro), src (tira horizontal), cuadros, arrastrar }. La tira se baja al crear la pieza; mientras, se ve la quieta.
 Sala.objeto = (el, op) => {
-  const n = op.cuadros || 24; let c = 0, lista = false, g = null, raf = 0;
-  el.classList.add('objeto'); el.tabIndex = 0; el.setAttribute('role', 'slider'); el.setAttribute('aria-label', op.alt || 'Objeto');
-  el.setAttribute('aria-valuemin', '0'); el.setAttribute('aria-valuemax', '360'); el.setAttribute('aria-orientation', 'horizontal');
+  const n = op.cuadros || 24; let c = 0, lista = false, g = null, raf = 0, avisar = () => {};
+  const k = () => ((Math.round(c) % n) + n) % n;
+  el.classList.add('objeto');
   if (op.quieta) { el.style.backgroundImage = `url("${op.quieta}")`; el.style.backgroundSize = '100% 100%'; }
-  const pintar = () => { const k = ((Math.round(c) % n) + n) % n;
-    el.setAttribute('aria-valuenow', String(Math.round(k * 360 / n))); el.setAttribute('aria-valuetext', `${Math.round(k * 360 / n)} grados`);
-    if (lista) el.style.backgroundPosition = `${(k / (n - 1)) * 100}% 0`; };
+  const pintar = () => { if (lista) el.style.backgroundPosition = `${(k() / (n - 1)) * 100}% 0`; avisar(); };
   const im = new Image(); im.decoding = 'async';
   im.onload = () => { if (!el.isConnected) return; lista = true; el.style.backgroundImage = `url("${op.src}")`; el.style.backgroundSize = `${n * 100}% 100%`; el.dataset.lista = '1'; pintar(); };
   if (op.src) im.src = op.src;
-  const inercia = v => { cancelAnimationFrame(raf); if (quieto() || Math.abs(v) < 2) return; const c0 = c, t0 = performance.now();
+  const parar = () => { cancelAnimationFrame(raf); raf = 0; };
+  const inercia = v => { parar(); if (quieto() || Math.abs(v) < 2) return; const c0 = c, t0 = performance.now();
     const paso = t => { if (!el.isConnected) return; const s = Math.max(0, t - t0) / 1000, q = Math.exp(-4 * s); c = c0 + v * (1 - q) / 4; pintar(); if (Math.abs(v * q) > 0.8) raf = requestAnimationFrame(paso); };
     raf = requestAnimationFrame(paso); };
-  el.addEventListener('pointerdown', e => { cancelAnimationFrame(raf); g = { x: e.clientX, c, t: e.timeStamp, v: 0 }; try { el.setPointerCapture(e.pointerId); } catch { /* nada */ } });
-  el.addEventListener('pointermove', e => { if (!g) return; const antes = c; c = g.c - (e.clientX - g.x) * n / Math.max(240, el.clientWidth * 1.4); const dt = e.timeStamp - g.t; if (dt > 0) g.v = 0.6 * g.v + 0.4 * (c - antes) / dt * 1000; g.t = e.timeStamp; pintar(); });
-  const fin = () => { if (g) { const v = g.v; g = null; inercia(v); } };
-  el.addEventListener('pointerup', fin); el.addEventListener('pointercancel', () => { g = null; });
-  el.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); cancelAnimationFrame(raf); c += d; pintar(); } else if (e.key === 'Home') { e.preventDefault(); e.stopPropagation(); c = 0; pintar(); } });
+  if (op.arrastrar) {
+    el.classList.add('se-arrastra');
+    el.addEventListener('pointerdown', e => { parar(); g = { x: e.clientX, c, t: e.timeStamp, v: 0 }; el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointermove', e => { if (!g) return; const a = c, dt = e.timeStamp - g.t; c = g.c + (e.clientX - g.x) * n / Math.max(240, el.clientWidth * 1.4); if (dt > 0) g.v = 0.6 * g.v + 0.4 * (c - a) / dt * 1000; g.t = e.timeStamp; pintar(); });
+    el.addEventListener('pointerup', () => { if (g) { const v = g.v; g = null; inercia(v); } }); el.addEventListener('pointercancel', () => { g = null; });
+  }
   pintar();
-  return { girar: k => { c = k; pintar(); }, soltar: () => cancelAnimationFrame(raf) };
+  return { cuadros: n, cuadro: () => c, grados: () => Math.round(k() * 360 / n), girar: x => { c = x; pintar(); }, alGirar: f => { avisar = f; }, parar, soltar: parar };
+};
+
+// El aro bajo el objeto: se arrastra su perilla (o se usan las flechas) para girarlo. Va aparte del arco, así deslizar
+// sobre los paneles siempre cambia de panel y nunca gira el objeto sin querer.
+Sala.aro = (el, objeto, alt) => {
+  el.classList.add('aro'); el.innerHTML = `<svg viewBox="0 0 200 56" aria-hidden="true"><ellipse cx="100" cy="24" rx="92" ry="17"/><path d="M8 24A92 17 0 0 0 192 24"/></svg>
+    <button type="button" class="aro-perilla" role="slider" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="360" aria-label="${esc(alt || 'Girar el objeto')}">${Sala.icono('girar')}</button>`;
+  const b = el.querySelector('button'); let g = null;
+  const poner = () => { const v = objeto.grados(), a = Math.sin((((v + 180) % 360) - 180) / 180 * Math.PI / 2); // 0° al frente
+    b.style.transform = `translate(${(a * 92 * el.clientWidth / 200).toFixed(1)}px,${(-(1 - Math.sqrt(1 - a * a)) * 17 * el.clientWidth / 200).toFixed(1)}px)`;
+    b.setAttribute('aria-valuenow', String(v)); b.setAttribute('aria-valuetext', `${v} grados`); };
+  objeto.alGirar(poner);
+  b.addEventListener('pointerdown', e => { e.stopPropagation(); objeto.parar(); g = { x: e.clientX, c: objeto.cuadro() }; b.setPointerCapture(e.pointerId); });
+  b.addEventListener('pointermove', e => { if (g) objeto.girar(g.c + (e.clientX - g.x) * objeto.cuadros / Math.max(160, el.clientWidth)); });
+  b.addEventListener('pointerup', () => { g = null; }); b.addEventListener('pointercancel', () => { g = null; });
+  b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation(); objeto.girar(Math.round(objeto.cuadro()) + d); });
+  poner(); return { poner };
 };
 
 // ---------- Barra de abajo ----------

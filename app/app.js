@@ -102,7 +102,28 @@ function aplicarTema() {
   if (est.tema) document.documentElement.dataset.theme = est.tema; else delete document.documentElement.dataset.theme;
   // Modo ahorro de los gráficos 3D (Perfil → Gráficos): las piezas vivas lo leen al montarse (quim-molecula-3d).
   if (est.prefs && est.prefs.ahorro) document.documentElement.dataset.ahorro = '1'; else delete document.documentElement.dataset.ahorro;
+  aplicarSala();
 }
+// Interfaz de sala (docs/sala.md), detrás de un interruptor: Perfil → Interfaz, o …/app/?sala=1 (y ?sala=0 para salir).
+// Es oscura siempre, y su hoja de estilos se carga solo si está encendida.
+{ const v = new URLSearchParams(location.search).get('sala'); if (v !== null) { est.prefs = Object.assign({}, est.prefs, { sala: v !== '0' }); guardar(); } }
+const salaOn = () => !!(est.prefs && est.prefs.sala);
+function aplicarSala() {
+  const raiz = document.documentElement, antes = raiz.dataset.interfaz === 'sala', on = salaOn();
+  if (on) { raiz.dataset.interfaz = 'sala'; raiz.dataset.theme = 'dark';
+    if (!document.getElementById('css-sala')) document.head.appendChild(Object.assign(document.createElement('link'), { id: 'css-sala', rel: 'stylesheet', href: 'sala/sala.css' })); }
+  else { delete raiz.dataset.interfaz; if (window.SalaApp) SalaApp.apagar(); }
+  if (on !== antes && cat) setTimeout(render);
+}
+// Lo que la sala necesita de la app: datos, avance y las piezas que ya existen.
+const ctxSala = () => ({ $app, cat, est, esc, guardar, registrar, marcarDia, racha, avance, unidadesDe, unidadPorId, cursoDeUnidad, estudiada, dibujo,
+  mapa: c => Mapa.armar(c, Object.assign(opcMapa(c), { incluir: u => unidadesDe(c, est.uni).includes(u) })), estado: estadoUnidad,
+  cursoDeRuta: () => cursoDeRuta(location.hash) || cat.cursos.find(c => c.id === decodeURIComponent(location.hash.split('/')[2] || '')) || null,
+  unidadDeRuta: () => { const [, r, a, b] = location.hash.split('/').map(x => decodeURIComponent(x)); return unidadPorId(r === 'practica' ? b || '' : a || ''); },
+  seguir: () => { const d = [est.proximo, est.ultima].find(x => x && diasDesde(x.fecha) <= 21 && tituloRuta(x.hash)); const c = d && cursoDeRuta(d.hash); return d ? { hash: d.hash, titulo: tituloRuta(d.hash), curso: c && c.id } : null; },
+  visitar: u => { sessionStorage.setItem('ultima-unidad', u.id); if (!est.vistas[u.id]) { est.vistas[u.id] = hoy(); guardar(); } },
+  marcar: u => { est.marcadas = est.marcadas || {}; const on = !est.marcadas[u.id]; if (on) { est.marcadas[u.id] = hoy(); marcarDia(); } else delete est.marcadas[u.id]; ixAvance = null; guardar(); return on; },
+  apertura: (u, hueco) => Promise.all([modulo('apertura'), script(u.apertura)]).then(() => { const def = (window.Aperturas || {})[u.id]; if (def && hueco.isConnected) Apertura.pintar(hueco, def, { abierta: false }); else hueco.remove(); }, () => hueco.remove()) });
 
 // ---------- Catálogo ----------
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -953,7 +974,10 @@ function vPerfil() {
     <h2>Universidad</h2><div class="chips">${unis}</div>
     <h2>Dónde estás</h2><div class="chips">${GRADOS.map(([k, t]) => `<button class="chip${est.grado === k ? ' on' : ''}" data-grado="${k}">${esc(t)}</button>`).join('')}</div>
     ${cu ? '' : `<h2>Código del colegio</h2><input type="text" id="colegio" maxlength="20" value="${esc(est.colegio)}" placeholder="Lo da tu profesor" autocapitalize="characters">`}
-    <h2>Apariencia</h2><div class="chips">${temas}</div>
+    <h2>Interfaz</h2><div class="chips">
+      <button class="chip${!salaOn() ? ' on' : ''}" data-pref="sala" data-v="">La de siempre</button>
+      <button class="chip${salaOn() ? ' on' : ''}" data-pref="sala" data-v="1">Sala 3D, en prueba</button></div>
+    ${salaOn() ? '' : `<h2>Apariencia</h2><div class="chips">${temas}</div>`}
     <h2>Tu compañero</h2><div class="chips">
       <button class="chip${!(est.prefs || {}).discreto ? ' on' : ''}" data-pref="discreto" data-v="">Conversa</button>
       <button class="chip${(est.prefs || {}).discreto ? ' on' : ''}" data-pref="discreto" data-v="1">Discreto: habla solo para ayudar</button></div>
@@ -1369,6 +1393,8 @@ async function vPapel(id) {
 // El inicio solo necesita app.js, ilustraciones.js y medicion.js. Las pantallas de práctica, prueba y lectura
 // cargan sus scripts al entrar a su ruta. Todos están en la CASCARA de sw.js, así que sin conexión salen de la caché.
 const MODULOS = {
+  // Interfaz de sala (docs/sala.md): solo se carga si está encendida.
+  sala: ['/app/sala/sala.js', '/app/sala/cascara.js'],
   prueba: ['/nucleo/azar.js', '/nucleo/pruebas.js', '/app/prueba.js'],
   practica: ['/nucleo/azar.js', '/nucleo/predicciones.js', '/nucleo/convencion.js', '/app/practica.js'],
   lectura: ['/nucleo/azar.js', '/nucleo/pruebas.js', '/nucleo/lectura.js', '/app/prueba.js', '/app/lectura.js'],
@@ -1432,6 +1458,11 @@ function render() {
   $nav.hidden = false; document.body.dataset.ruta = ruta; document.body.classList.add('con-nav');
   $nav.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.ruta === (['curso', 'unidad', 'papel', 'practica', 'prueba', 'lectura'].includes(ruta) ? 'cursos' : ruta === 'otro' ? 'perfil' : ruta)));
   anotarUltima(ruta);
+  if (salaOn()) return cuandoListo(Promise.all([modulo('sala'), ruta === 'curso' || ruta === 'unidad' ? cargarDibujos((ruta === 'curso' ? { id: decodeURIComponent(arg || '') } : cursoDeUnidad(decodeURIComponent(arg || '')) || {}).id) : null]),
+    () => SalaApp.vista(ctxSala(), ruta, location.hash.split('/').slice(2), () => rutaClasica(ruta, arg)));
+  return rutaClasica(ruta, arg);
+}
+function rutaClasica(ruta, arg) {
   if (ruta === 'cierre') return vCierre();
   if (ruta === 'practica') {
     $nav.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.ruta === 'cursos'));
