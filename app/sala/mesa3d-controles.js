@@ -73,15 +73,15 @@
     // El aro: con el dedo encima sigue al dedo; suelto, marca el valor.
     // Solo se redibuja si se nota: pintar el aro en cada cuadro repintaba toda la consola y frenaba al 3D a la mitad.
     let ultimoAro = -1;
-    const aro = p => {
-      if (Math.abs(p - ultimoAro) * ARCO < 1.2 && p !== 0 && p !== 1 && ultimoAro >= 0) return; ultimoAro = p;
+    const aro = (p, justo) => {
+      if (p === ultimoAro || (!justo && ultimoAro >= 0 && Math.abs(p - ultimoAro) * ARCO < 1.2)) return; ultimoAro = p;
       lleno.setAttribute('d', p > 0.002 ? arco(-135, Math.max(-134.5, angulo(p)), 38) : '');
       muesca.style.transform = `rotate(${angulo(p).toFixed(1)}deg)`;
     };
     const poner = (n, o = {}) => {
       if (o.arco) { aro(parte(c, n)); return; }
       v = n; if (o.max !== undefined) max = o.max;
-      if (!dedo) { if (!o.corriendo) ultimoAro = -1; aro(parte(c, n)); }
+      if (!dedo) aro(parte(c, n), !o.corriendo);
       const t = `${numero(c, n)}${c.unidad ? (c.unidad === '°' ? '°' : ` ${c.unidad}`) : ''}`;
       if (val.dataset.t !== t) { val.dataset.t = t; val.innerHTML = `${numero(c, n)}${c.unidad ? `<small>${c.unidad === '°' ? '°' : `\u202f${esc(c.unidad)}`}</small>` : ''}`; }
       if (!o.corriendo) { giro.setAttribute('aria-valuenow', n); giro.setAttribute('aria-valuetext', t); }
