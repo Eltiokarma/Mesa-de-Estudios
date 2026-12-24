@@ -1,0 +1,23 @@
+{
+  "id": "conicas-practica",
+  "titulo": "Cónicas: práctica",
+  "formato": "predicciones",
+  "unidades": [
+    "trigonometria.conicas"
+  ],
+  "temas": [
+    "Lugar geométrico",
+    "Parábola",
+    "Elipse",
+    "Hipérbola",
+    "Recta tangente a una cónica",
+    "Rotación de ejes",
+    "Ecuación general de segundo grado"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}
