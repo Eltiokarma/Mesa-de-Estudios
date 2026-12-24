@@ -41,7 +41,7 @@
     const el = nodo(`<div class="m3-perilla${bobina ? ' m3-bobina' : ''}" data-c="${esc(c.id)}"${c.color ? ` style="--cv:var(--${c.color})"` : ''}>
       <span class="m3-rotulo" id="${id}">${esc(c.etiqueta)}</span>
       <div class="m3-giro" role="slider" tabindex="0" aria-labelledby="${id}" aria-valuemin="${c.min}" aria-valuemax="${c.max}">
-        <svg viewBox="0 0 100 100" aria-hidden="true"><path class="m3-marcas" d="${MARCAS}"/><path class="m3-via" d="${arco(-135, 135, 38)}"/><path class="m3-lleno" d=""/></svg>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path class="m3-marcas" d="${MARCAS}"/><path class="m3-via" d="${arco(-135, 135, 38)}"/></svg><svg class="m3-arco" viewBox="0 0 100 100" aria-hidden="true"><path class="m3-lleno" d=""/></svg>
         <span class="m3-cuerpo" aria-hidden="true"><i class="m3-muesca"></i></span>
         ${bobina ? '' : '<output class="m3-valor" aria-hidden="true"></output>'}
       </div>
@@ -71,14 +71,17 @@
     const play = el.querySelector('.m3-play');
     if (play) play.addEventListener('click', () => op.alPlay());
     // El aro: con el dedo encima sigue al dedo; suelto, marca el valor.
+    // Solo se redibuja si se nota: pintar el aro en cada cuadro repintaba toda la consola y frenaba al 3D a la mitad.
+    let ultimoAro = -1;
     const aro = p => {
+      if (Math.abs(p - ultimoAro) * ARCO < 1.2 && p !== 0 && p !== 1 && ultimoAro >= 0) return; ultimoAro = p;
       lleno.setAttribute('d', p > 0.002 ? arco(-135, Math.max(-134.5, angulo(p)), 38) : '');
       muesca.style.transform = `rotate(${angulo(p).toFixed(1)}deg)`;
     };
     const poner = (n, o = {}) => {
       if (o.arco) { aro(parte(c, n)); return; }
       v = n; if (o.max !== undefined) max = o.max;
-      if (!dedo) aro(parte(c, n));
+      if (!dedo) { if (!o.corriendo) ultimoAro = -1; aro(parte(c, n)); }
       const t = `${numero(c, n)}${c.unidad ? (c.unidad === '°' ? '°' : ` ${c.unidad}`) : ''}`;
       if (val.dataset.t !== t) { val.dataset.t = t; val.innerHTML = `${numero(c, n)}${c.unidad ? `<small>${c.unidad === '°' ? '°' : `\u202f${esc(c.unidad)}`}</small>` : ''}`; }
       if (!o.corriendo) { giro.setAttribute('aria-valuenow', n); giro.setAttribute('aria-valuetext', t); }
