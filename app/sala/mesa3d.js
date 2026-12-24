@@ -7,6 +7,7 @@
  *     mesas: [{ mesa, unidad: { id, nombre }, curso: { id, nombre } }],  // las vecinas de la repisa
  *     cual: 0,                         // la que se abre
  *     guardado?: { leer(clave), poner(clave, valor) },   // retos logrados y casos; si falta, viven en memoria
+ *     dentro?: true,                    // dentro de la sala (docs/sala.md): sin botón de volver ni cuarto propio
  *     alSalir?(), alCambiar?(i), calidad?: 0 | 1 | 2 | 'auto',
  *   });
  *   m.abrir(i)   m.valores()   m.medidas()   m.soltar()
@@ -32,7 +33,7 @@
   // ---------- Lo que se prueba en Node ----------
   // Rótulos que no se pisan. Cada caja: { x, y, w, h } (centro y medidas). Devuelve cuánto baja (+) o sube (−) cada una:
   // las que se tocan se reparten el espacio hacia arriba y abajo, sin salirse del alto.
-  function separar(cajas, alto, aire = 3) {
+  function separar(cajas, alto, aire = 3, arriba = 0) {
     const y = cajas.map(c => c.y), n = cajas.length;
     for (let v = 0; v < 24; v++) {
       let quieto = true;
@@ -44,7 +45,7 @@
         const s = (a.y === b.y ? i < j : a.y < b.y) ? -1 : 1;       // conserva el orden en que estaban
         y[i] += s * falta / 2; y[j] -= s * falta / 2; quieto = false;
       }
-      for (let i = 0; i < n; i++) y[i] = Math.max(cajas[i].h / 2 + 2, Math.min(alto - cajas[i].h / 2 - 2, y[i]));
+      for (let i = 0; i < n; i++) y[i] = Math.max(arriba + cajas[i].h / 2 + 2, Math.min(alto - cajas[i].h / 2 - 2, y[i]));
       if (quieto) break;
     }
     return y.map((q, i) => Math.round(q - cajas[i].y));
@@ -104,11 +105,12 @@
     const temaAntes = document.documentElement.dataset.theme;
     document.documentElement.dataset.theme = 'dark';            // el cuarto es oscuro: las variables toman sus tonos claros
     let i = op.cual || 0, mesa, vals, pz, ctr, controles = {}, anim = null, corriendo = false, raf = 0, ultimo = 0, pintado = 0, dts = [];
+    let marco = { arriba: 0, abajo: 0, izq: 0, der: 0 };        // lo que tapan los paneles, en px del lienzo
     let act = {}, claveAct = '', reto = 0, est, ayuda = {}, abierto = '';
     const auto = op.calidad === undefined || op.calidad === 'auto';
-    const luz = root.Mesa3DLuz.nueva({ calidad: auto ? (G.leer('calidad') === undefined ? 2 : +G.leer('calidad')) : op.calidad, alDibujar: () => acomodar() });
+    const luz = root.Mesa3DLuz.nueva({ calidad: auto ? (G.leer('calidad') === undefined ? 2 : +G.leer('calidad')) : op.calidad, alDibujar: () => acomodar(), marco: () => marco });
 
-    el.innerHTML = `<section class="m3" aria-label="Mesa">
+    el.innerHTML = `<section class="m3${op.dentro ? ' dentro' : ''}" aria-label="Mesa">
       <div class="m3-cuarto" aria-hidden="true"></div>
       <div class="m3-escena"></div>
       <header class="m3-barra">
@@ -119,9 +121,9 @@
       </header>
       <aside class="m3-panel m3-ficha" aria-label="Qué hacer aquí"><button type="button" class="m3-b m3-cierra" aria-label="Cerrar">${ICONO.cerrar}</button>
         <h2>Qué hacer aquí</h2><p class="m3-consigna"></p><h2>Otras mesas</h2><div class="m3-repisa"></div></aside>
-      <div class="m3-lectura" aria-live="polite"></div>
+      <div class="m3-lado"><div class="m3-lectura" aria-live="polite"></div>
       <aside class="m3-panel m3-datos" aria-label="Retos y casos guardados"><button type="button" class="m3-b m3-cierra" aria-label="Cerrar">${ICONO.cerrar}</button>
-        <div class="m3-reto" role="status"></div><h2>Tus casos</h2><div class="m3-casos"></div></aside>
+        <div class="m3-reto" role="status"></div><h2>Tus casos</h2><div class="m3-casos"></div></aside></div>
       <div class="m3-consola"><p class="m3-toque" aria-live="polite"></p>
         <div class="m3-mandos"></div>
         <div class="m3-chicos"><button type="button" class="m3-c m3-inicio">${ICONO.inicio}<span>Reiniciar</span></button>
@@ -132,6 +134,17 @@
     const clave = () => `${op.mesas[i].unidad.id}/${mesa.id}`;
     const recordar = () => G.poner(clave(), est);
 
+    // Lo que queda libre para el objeto. Mientras dura una mesa, lo tapado solo crece: si no, la figura saltaría cada vez
+    // que la lectura pasa de una línea a dos.
+    function medir(nuevo) {
+      const c = escena.getBoundingClientRect(); if (!c.height) return;
+      const ancha = caja.offsetWidth >= 900, R = s => $(s).getBoundingClientRect(), aire = 8;
+      const m = { arriba: (ancha ? 16 : R('.m3-lectura').bottom - c.top + aire), abajo: c.bottom - R('.m3-consola').top + aire, izq: ancha ? R('.m3-ficha').right - c.left + aire : 0, der: ancha ? c.right - R('.m3-lado').left + aire : 0 };
+      const antes = marco; marco = nuevo ? m : { arriba: Math.max(antes.arriba, m.arriba), abajo: m.abajo, izq: m.izq, der: m.der };
+      if (Object.keys(marco).some(k => Math.abs(marco[k] - antes[k]) > 0.5)) { caja.style.setProperty('--abajo', `${marco.abajo}px`); luz.pedir(); }
+    }
+    const mira = typeof ResizeObserver === 'function' ? new ResizeObserver(xs => medir(xs.some(x => x.target === caja))) : null;
+
     // Rótulos de la escena: que no se pisen, y con un hilo hasta su punto si se corrieron.
     function acomodar() {
       const xs = [...escena.querySelectorAll('.kit-3d-etq')].filter(e => e.style.display !== 'none' && e.style.visibility !== 'hidden' && e.textContent);
@@ -141,7 +154,7 @@
         if (e._t !== e.textContent) { e._t = e.textContent; e._w = e.offsetWidth; e._h = e.offsetHeight; }
         return { x: +m[1], y: +m[2], w: e._w, h: e._h };
       });
-      separar(cs, cv.clientHeight).forEach((d, k) => { const e = xs[k]; if (e._d === d) return; e._d = d; e.style.translate = d ? `0 ${d}px` : ''; e.style.setProperty('--hilo', `${Math.max(0, Math.abs(d) - cs[k].h / 2)}px`); e.classList.toggle('sube', d < 0); });
+      separar(cs, cv.clientHeight - marco.abajo, 3, marco.arriba).forEach((d, k) => { const e = xs[k]; if (e._d === d) return; e._d = d; e.style.translate = d ? `0 ${d}px` : ''; e.style.setProperty('--hilo', `${Math.max(0, Math.abs(d) - cs[k].h / 2)}px`); e.classList.toggle('sube', d < 0); });
     }
 
     function pintar(o = {}) {
@@ -229,7 +242,7 @@
       escena.innerHTML = '<div class="m3-hueco"></div>';
       pz = Kit.piezas[mesa.pieza].montar(escena.firstChild, { estudio: luz.crear });
       pintarReto(); pintarCasos(); pintarRepisa(); abrirPanel('');
-      pintar();
+      pintar(); medir(true);
       if (anim && !reducido()) seguir();
       if (op.alCambiar) op.alCambiar(k);
     }
@@ -269,11 +282,12 @@
     const alVolver = () => { if (!document.hidden && corriendo && !raf) { ultimo = 0; raf = requestAnimationFrame(cuadro); } };
     document.addEventListener('visibilitychange', alVolver);
 
+    if (mira) for (const x of [caja, lec, $('.m3-consola')]) mira.observe(x);
     abrir(i);
     return {
       abrir, valores: () => Object.assign({}, vals), fijar: v => { if (corriendo) pausar(); cambiar(v, { fin: true }); }, luz, pausar, seguir,
       medidas: () => { const o = dts.slice().sort((a, b) => a - b), m = o.length ? o[o.length >> 1] : 0; return Object.assign(luz.medidas(), { cps: m ? Math.round(1000 / m) : 0, p90: o.length ? Math.round(o[Math.floor(o.length * 0.9)]) : 0 }); },
-      soltar() { corriendo = false; if (raf) cancelAnimationFrame(raf); if (pz) pz.soltar(); document.removeEventListener('visibilitychange', alVolver); el.innerHTML = '';
+      soltar() { corriendo = false; if (raf) cancelAnimationFrame(raf); if (mira) mira.disconnect(); if (pz) pz.soltar(); document.removeEventListener('visibilitychange', alVolver); el.innerHTML = '';
         if (temaAntes === undefined) delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = temaAntes; },
     };
   }

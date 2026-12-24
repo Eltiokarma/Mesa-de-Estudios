@@ -5,6 +5,8 @@
  *
  *   const luz = Mesa3DLuz.nueva({ calidad: 2 });
  *   pieza.montar(el, { estudio: luz.crear });
+ *   nueva({ marco: () => ({ arriba, abajo, izq, der }) })   px del lienzo que tapan los paneles: la figura se encuadra en lo libre y
+ *                       la mesa sigue por debajo de ellos, sin corte
  *   luz.calidad(1)      cambia de escalón en vivo     luz.camara()  { giro, inc, dist }     luz.medidas()  última cuenta
  *
  * Qué pone:
@@ -70,7 +72,7 @@
     if (cuartoTex) return cuartoTex;
     const [c, g] = lienzo(512, 256);
     const f = g.createLinearGradient(0, 0, 0, 256);
-    f.addColorStop(0, '#3b3348'); f.addColorStop(0.48, '#241c2e'); f.addColorStop(0.52, '#3a2a22'); f.addColorStop(1, '#1a120e');
+    f.addColorStop(0, '#3d3733'); f.addColorStop(0.48, '#26211e'); f.addColorStop(0.52, '#3a2a22'); f.addColorStop(1, '#1a120e');
     g.fillStyle = f; g.fillRect(0, 0, 512, 256);
     const ventana = (x, y, w, h, color, borde) => {
       g.save(); g.filter = `blur(${borde}px)`; g.fillStyle = color; g.fillRect(x, y, w, h); g.restore();
@@ -97,6 +99,9 @@
       }
       g.fillStyle = 'rgba(18,9,6,.55)'; g.fillRect(0, i * alto - 1.5, N, 3);
     }
+    const p = g.createRadialGradient(N / 2, N / 2, N * 0.05, N / 2, N / 2, N * 0.42);      // la luz cae sobre el plato y se apaga hacia los bordes
+    p.addColorStop(0, 'rgba(14,9,6,0)'); p.addColorStop(0.35, 'rgba(14,9,6,.32)'); p.addColorStop(0.7, 'rgba(14,9,6,.68)'); p.addColorStop(1, 'rgba(14,9,6,.86)');
+    g.fillStyle = p; g.fillRect(0, 0, N, N);
     g.globalCompositeOperation = 'destination-in';
     const m = g.createRadialGradient(N / 2, N / 2, N * 0.16, N / 2, N / 2, N / 2);
     m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(0.45, 'rgba(0,0,0,.82)'); m.addColorStop(0.75, 'rgba(0,0,0,.3)'); m.addColorStop(1, 'rgba(0,0,0,0)');
@@ -155,7 +160,7 @@
       const huella = new T.Mesh(new T.PlaneGeometry(2, 2), new T.MeshBasicMaterial({ map: mancha(T), transparent: true, depthWrite: false }));
       huella.rotation.x = -Math.PI / 2; huella.renderOrder = -5;
       const plato = new T.Group();
-      const disco = new T.Mesh(new T.CylinderGeometry(1, 1.02, 1, ah ? 32 : 72), material('#3a3142', { shininess: 40 }));
+      const disco = new T.Mesh(new T.CylinderGeometry(1, 1.02, 1, ah ? 32 : 72), material('#3a332f', { shininess: 40 }));
       disco.receiveShadow = true;
       const canto = new T.Mesh(new T.TorusGeometry(1, 0.012, 6, ah ? 32 : 72), material('#d9b98c', { shininess: 90 }));
       canto.rotation.x = Math.PI / 2; canto.position.y = 0.5;
@@ -215,11 +220,19 @@
         puesto = asiento(r, piso === null ? b3.min.y - 0.02 : piso, puesto);
         const g = 0.05 * puesto.r + 0.06, alto = Math.max(1, b3.max.y - puesto.y);
         plato.scale.set(puesto.r, g, puesto.r); plato.position.y = puesto.y - g / 2;
-        tablero.position.y = puesto.y - g; tablero.scale.setScalar(puesto.r * 3.6 + 2);
+        tablero.position.y = puesto.y - g; tablero.scale.setScalar(puesto.r * 5 + 4);
         huella.position.y = puesto.y - g + 0.01; huella.scale.setScalar(puesto.r * 1.5);
         const L = Math.max(puesto.r * 1.5, alto) + 1.2;
         llave.position.set(L * 0.62, puesto.y + L * 1.9, L * 0.95); llave.target.position.set(0, puesto.y + alto * 0.3, 0);
         const s = llave.shadow.camera; s.left = s.bottom = -L; s.right = s.top = L; s.near = 0.1; s.far = L * 4.5; s.updateProjectionMatrix();
+      }
+
+      // El encuadre: la cámara mira la parte libre del lienzo y dibuja también lo que queda detrás de los paneles.
+      function encuadrar() {
+        const m = cfg.marco && cfg.marco(), cam = ctx.camara, W = ctx.cv.clientWidth, H = ctx.cv.clientHeight; if (!m || !cam || !W || !H) return;
+        const w = Math.max(120, W - m.izq - m.der), h = Math.max(120, H - m.arriba - m.abajo), v = cam.view;
+        if (v && v.enabled && cam.aspect === w / h && v.fullWidth === w && v.offsetX === -m.izq && v.offsetY === -m.arriba && v.width === W && v.height === H) return;
+        cam.setViewOffset(w, h, -m.izq, -m.arriba, W, H);
       }
 
       // La cuenta de cada cuadro y el escalón: el lienzo de three.js llega recién al dibujar.
@@ -241,6 +254,7 @@
       const inst = {
         opciones: base.opciones, material, pulso: base.pulso, datos: null,
         antesDeDibujar(grupo) {
+          encuadrar();
           base.antesDeDibujar(grupo);
           if (!grupo.userData.m3) vestir(grupo);
           const v = ctx.leer();
@@ -261,7 +275,7 @@
     }
 
     return {
-      crear,
+      crear, pedir: () => { if (viva) viva.pedir(); },
       calidad(n) { if (n !== undefined && n !== nivel) { nivel = Math.max(0, Math.min(2, n)); if (viva) viva.pedir(); } return nivel; },
       camara: () => (viva ? viva.leer() : null),
       girar(v) { if (viva) viva.fijar(v); },

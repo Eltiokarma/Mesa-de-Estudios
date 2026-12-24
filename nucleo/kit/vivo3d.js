@@ -179,7 +179,7 @@
     // op.estudio (mesa nueva, 24 dic 2026): quien monta la pieza trae su propia luz, con la misma forma que ambiente3d.crear
     // (app/sala/mesa3d-luz.js); vale para cualquier pieza, traiga o no spec.ambiente.
     const crearAmbiente = op && op.estudio ? op.estudio : spec.ambiente && root.Kit && root.Kit.ambiente3d ? root.Kit.ambiente3d.crear : null;
-    const amb = crearAmbiente ? crearAmbiente(T, { escena, caja, cv, pie, ahorro: ah, oscuro,
+    const amb = crearAmbiente ? crearAmbiente(T, { escena, camara, caja, cv, pie, ahorro: ah, oscuro,
       leer: () => ({ giro, inc, dist }),
       fijar: v => { if (v.giro !== undefined) giro = v.giro; if (v.inc !== undefined) inc = Math.max(incMin(inc), v.inc); if (v.dist !== undefined) dist = v.dist; pedir(); },
       pedir }, spec) : null;
