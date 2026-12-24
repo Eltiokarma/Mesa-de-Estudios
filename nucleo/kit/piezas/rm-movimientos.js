@@ -11,6 +11,7 @@
  *   ventana: [x0, x1, y0, y1],          lo que se ve del plano (una sola escala: el ancho manda)
  *   cuadricula: 1 | 0,                  líneas tenues en cada entero (fondo: no cuentan como trazo)
  *   ejes: true,                         eje x y eje y con su letra, si pasan por la ventana
+ *   arribaX: [5],                      números del eje x que van sobre el eje (debajo taparían un punto)
  *   numeros: true,                      números de los ejes (cada entero menos los de los bordes; se salta el que choca)
  *   objeto: 'mesa' | 'lamina' | 'espejo' | 'foto' | 'caja' | 'moneda' | null   el soporte de la escena
  *   figuras: [{ puntos: [[x, y], …], color: 'o'|'i'|'f'|'h'|null, relleno, discontinua, grueso, abierta,
@@ -213,7 +214,7 @@
       const [x0, x1, y0, y1] = g.v, numCajas = [];
       const ponN = (cands, t, peso, tam) => { for (const c of cands) { const b = cajaTxt(c, t, peso || 400, tam || TAMN); if (dentro(b) && !numCajas.some(o => cortaCaja(b, o, 1))) { numCajas.push(b); ob.cajas.push(b); pos.numeros.push([c, t, peso]); return; } } };
       const ejeX = y0 <= 0 && 0 <= y1, ejeY = x0 <= 0 && 0 <= x1;
-      if (ejeX) for (let x = Math.floor(x0) + 1; x <= Math.ceil(x1) - 1; x++) if (x !== 0) ponN([{ x: g.X(x), y: g.Y(0) + 18, ancla: 'middle' }, { x: g.X(x), y: g.Y(0) - 7, ancla: 'middle' }], num(x));
+      if (ejeX) for (let x = Math.floor(x0) + 1; x <= Math.ceil(x1) - 1; x++) if (x !== 0) { const c = [{ x: g.X(x), y: g.Y(0) + 18, ancla: 'middle' }, { x: g.X(x), y: g.Y(0) - 7, ancla: 'middle' }]; ponN((d.arribaX || []).includes(x) ? c.reverse() : c, num(x)); }
       if (ejeY) for (let y = Math.floor(y0) + 1; y <= Math.ceil(y1) - 1; y++) if (y !== 0) ponN([{ x: g.X(0) - 6, y: g.Y(y) + 5, ancla: 'end' }, { x: g.X(0) + 6, y: g.Y(y) + 5, ancla: 'start' }], num(y));
       if (ejeX && ejeY) ponN([{ x: g.X(0) - 5, y: g.Y(0) + 15, ancla: 'end' }, { x: g.X(0) - 5, y: g.Y(0) - 5, ancla: 'end' }, { x: g.X(0) + 5, y: g.Y(0) + 15, ancla: 'start' }], 'O', 700, TAM);
       const cxl = { x: g.X(x1) - 4, y: g.Y(0) - 8, ancla: 'end' }, bx = cajaTxt(cxl, 'x', 700);

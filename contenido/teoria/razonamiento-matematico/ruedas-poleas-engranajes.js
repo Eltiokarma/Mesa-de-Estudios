@@ -491,7 +491,9 @@
     armar(3, 'Cuánto tarda B', ej(T1, 'tiempo', { za: 48, v: 10, zb: 16, N: 60 }), 'A'),
     armar(3, 'Vueltas y sentido', ej(T1, 'sentido', { za: 24, na: 4, zb: 12, sa: 1 }), 'E'),
     armar(3, 'Un engranaje desconocido', ej(T1, 'dientes', { za: 54, na: 4, nb: 12 }), 'C'),
-  ];
+  ];  // Con la solución plegada, los dientes de B se podían contar: en los tres que los preguntan, una carcasa la tapa (24 dic).
+  for (const n of [6, 7, 15]) engranajes.ejemplos[n - 1].figura.datos.ruedas[1].tapa = true;
+
 
   // ====================================================================================================================
   // ---------- Idea 2: la faja ----------

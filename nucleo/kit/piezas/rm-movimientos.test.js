@@ -179,4 +179,10 @@ test('el espejo dice dónde está («x = c», «y = c» o el eje) cuando hay eje
   for (const { donde, datos } of TEORIA) if (datos.espejo && datos.ejes) assert.match(P.dibujar(datos, {}), /<text[^>]*>(x = |y = |eje )[^<]*<\/text>/, donde);
 });
 
+test('arribaX sube solo el número pedido del eje x', () => {
+  const d = { cuadricula: 1, ejes: true, numeros: true, ventana: [-2, 7, -2, 4], figuras: [], puntos: [{ x: 5, y: -1, t: 'A', color: 'i' }] };
+  const y = (s, v) => +s.match(new RegExp(`<text[^>]* y="([\\d.]+)"[^>]*>${v}</text>`))[1], a = P.dibujar(d, {}), b = P.dibujar({ ...d, arribaX: [5] }, {});
+  assert.ok(y(b, 5) < y(a, 5) - 10); assert.equal(y(b, 4), y(a, 4));
+});
+
 module.exports = { formas, toca };

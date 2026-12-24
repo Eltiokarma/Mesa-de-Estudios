@@ -13,7 +13,8 @@
  *   ancho: 10, alto: 6, objeto: 'manivela' | 'motor' | 'bici' | 'torno' | 'pozo' | null,
  *   ruedas: [{ id, x, y, r, dientes, rayos, color, ang (grados, horario desde arriba: lo que giró la rueda),
  *              fase (grados: dónde cae el primer diente), marca: grados desde arriba | true (0), giro: 1 | -1 | '?',
- *              manivela: true, rotulo, en: [x, y], ancla, desde, hasta, atras (contorno en trazos: va detrás) }],
+ *              manivela: true, rotulo, en: [x, y], ancla, desde, hasta, atras (contorno en trazos: va detrás),
+ *              tapa: true (una carcasa cubre casi toda la rueda y deja ver el contacto: sus dientes no se pueden contar) }],
  *   fajas: [{ de: id, a: id, cruzada, cadena, color, desde, hasta }],
  *   cuerdas: [{ rueda: id, lado: 'izq' | 'der', hasta: y, bloque: 'X', color, flecha: 'sube' | 'baja', nota, notaLado,
  *               desde, hasta2 }],
@@ -79,6 +80,13 @@
       s += T.linea(cx, cy, x2, y2, { grosor: 4 }) + `<circle cx="${T.n(x2)}" cy="${T.n(y2)}" r="5" fill="var(--card)" stroke="currentColor" stroke-width="2"/>`;
     }
     return s;
+  }
+
+  // La carcasa: opaca, desde antes del centro hasta pasar el borde, hacia el lado que no toca a la rueda de su izquierda.
+  function carcasa(g, w) {
+    const R = borde(w, g) + 4, x = g.X(w.x) - w.r * g.k * 0.45, y = g.Y(w.y) - R, an = g.X(w.x) + R - x;
+    const caja = f => `<rect x="${T.n(x)}" y="${T.n(y)}" width="${T.n(an)}" height="${T.n(2 * R)}" rx="8" ${f}/>`;
+    return `<g data-objeto="carcasa" data-prueba="si">${caja('fill="var(--card)"')}${caja('fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2"')}</g>`;
   }
 
   // El «?» va arriba; en la rueda de más a la derecha, a su derecha (por arriba pasan la faja o la cadena).
@@ -149,6 +157,7 @@
     // llega a la chica de una polea doble, se ve que la abraza a ella y no a la grande (lector en frío, 23 dic).
     const orden = (d.ruedas || []).filter(w => ve(w, corte)).slice().sort((a, b) => b.r - a.r);
     for (const w of orden) s += `<g class="kit-aparece">${rueda(g, w)}</g>`;
+    for (const w of orden) if (w.tapa) s += carcasa(g, w);
     for (const f of (d.fajas || []).filter(f => ve(f, corte))) s += `<g class="kit-aparece">${faja(g, f, ruedas)}</g>`;
     for (const w of orden) if (w.giro) s += `<g class="kit-aparece">${flechaGiro(g, w, w.x >= Math.max(...orden.map(q => q.x)) && orden.filter(q => q.x === w.x).every(q => q.r <= w.r))}</g>`;
     for (const c of (d.cuerdas || []).filter(c => ve(c, corte, 'hasta2'))) s += `<g class="kit-aparece">${cuerda(g, c, ruedas, corte)}</g>`;
@@ -190,7 +199,8 @@
   const SENT = { 1: 'gira en sentido horario', '-1': 'gira en sentido antihorario', '?': 'sentido de giro por averiguar' };
   function alt(d) {
     const nom = w => w.rotulo || w.id;
-    const partes = (d.ruedas || []).map(w => `${w.dientes ? `engranaje de ${w.dientes} dientes` : w.rayos ? 'rueda con rayos' : 'polea'} ${nom(w)}${w.giro ? `, ${SENT[w.giro]}` : ''}`);
+    // Si el rótulo pregunta los dientes («B: ? dientes»), el texto alternativo no los dice (24 dic).
+    const partes = (d.ruedas || []).map(w => `${w.dientes ? (/\? dientes/.test(w.rotulo || '') ? 'engranaje' : `engranaje de ${w.dientes} dientes`) : w.rayos ? 'rueda con rayos' : 'polea'} ${nom(w)}${w.tapa ? ', casi todo tapado por una carcasa' : ''}${w.giro ? `, ${SENT[w.giro]}` : ''}`);
     const ejes = [];
     for (const [i, a] of (d.ruedas || []).entries()) for (const b of (d.ruedas || []).slice(i + 1)) if (Math.abs(a.x - b.x) < 1e-9 && Math.abs(a.y - b.y) < 1e-9) ejes.push(`${a.id} y ${b.id} en un mismo eje`);
     const fajas = (d.fajas || []).map(f => `${f.cadena ? 'cadena' : f.cruzada ? 'faja cruzada' : 'faja abierta'} entre ${f.de} y ${f.a}`);

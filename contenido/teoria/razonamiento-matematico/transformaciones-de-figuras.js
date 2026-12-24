@@ -107,6 +107,9 @@
     const datos = Object.assign({ cuadricula: 1, ventana: d.ventana || ventana(todos, d.ejes) }, d);
     return { pieza: PZ, estado: {}, datos };
   }
+  // Ejemplos cuya respuesta caía justo donde terminan los números de los dos ejes: el borde del plano la señalaba con la
+  // solución plegada (24 dic). Cada uno lleva una ventana más grande, por su número: { n: [x0, x1, y0, y1] }.
+  const aire = (lista, ventanas, extra = {}) => { for (const n of Object.keys(ventanas)) Object.assign(lista[n - 1].figura.datos, { ventana: ventanas[n] }, extra[n]); };
   const tri = (pts, color, nombres, o = {}) => Object.assign({ puntos: pts, color, nombres }, o);
 
   // ---------- Armado de los ejemplos (molde de las etapas 17 y 18) ----------
@@ -480,6 +483,7 @@
     ejemplo(1, marca(caso1('dos', { A: [-1, 3], paso: [4, -2], paso2: [-1, -3] })), { nivel: 3, titulo: 'Ida y vuelta a medias', espera: '(2; −2)', letra: 'B' }),
     ejemplo(1, marca(caso1('otro', { A: [3, -1], A2: [-1, 2], B: [2, 3] })), { nivel: 3, titulo: 'Hacia la izquierda y arriba', espera: '(−2; 6)', letra: 'D' }),
   ];
+  aire(EJEMPLOS_1, { 1: [-2, 8, -1, 6] });
   mover.ejemplos = EJEMPLOS_1;
 
   // ====================================================================================================================
@@ -711,6 +715,7 @@
     ejemplo(2, marca(caso2('suma', { tri: [[2, -1], [5, 0], [3, 3]], giro: -90, coord: 'y' })), { nivel: 3, titulo: 'Ordenadas después del giro', espera: '−10', letra: 'A' }),
     ejemplo(2, marca(caso2('grande', { A: [-2, 5], giro: 810 })), { nivel: 3, titulo: 'Más de dos vueltas', espera: '(−5; −2)', letra: 'C' }),
   ];
+  aire(EJEMPLOS_2, { 1: [-5, 5, -1, 6], 5: [-8, 2, -6, 5], 6: [-5, 6, -1, 8], 8: [-3, 7, -1, 7], 11: [-6, 5, -1, 7], 12: [-5, 5, -4, 3], 15: [-8, 2, -5, 6] });
   girar.ejemplos = EJEMPLOS_2;
 
   // ====================================================================================================================
@@ -928,6 +933,7 @@
     ejemplo(3, marca(caso3('dos', { A: [3, 6], e1: { y: 2 }, e2: { x: 1 } })), { nivel: 3, titulo: 'Primero horizontal, después vertical', espera: '(−1; −2)', letra: 'E' }),
     ejemplo(3, marca(caso3('dos', { A: [2, -5], e1: { y: 0 }, e2: { y: 0 } })), { nivel: 3, titulo: 'Dos veces el mismo espejo', espera: '(2; −5)', letra: 'C' }),
   ];
+  aire(EJEMPLOS_3, { 5: [-6, 4, -4, 3], 8: [-7, 5, -4, 3], 10: [-2, 8, -1, 6], 11: [-8, 6, -4, 8], 13: [-4, 6, -7, 3] }, { 11: { arribaX: [5] } });
   reflejar.ejemplos = EJEMPLOS_3;
 
   // ====================================================================================================================

@@ -195,3 +195,13 @@ test('lector en frío (23 dic): la faja va encima de las ruedas, y los rótulos 
     assert.ok(iB > 0 && iC > iB, `con C de ${r}: B antes que C`);
   }
 });
+
+test('la rueda que pregunta sus dientes: ni el texto alternativo los dice ni se pueden contar bajo la carcasa (24 dic)', () => {
+  const d = { ancho: 10, alto: 6, ruedas: [{ id: 'A', x: 3, y: 3, r: 2, dientes: 40, color: 'o', rotulo: 'A: 40 dientes' }, { id: 'B', x: 5.75, y: 3, r: 0.75, dientes: 15, color: 'i', rotulo: 'B: ? dientes' }] };
+  assert.match(P.alt(d), /engranaje de 40 dientes A/); assert.ok(!/15/.test(P.alt(d)), P.alt(d));
+  const sin = P.dibujar(d); d.ruedas[1].tapa = true; const con = P.dibujar(d);
+  assert.ok(!sin.includes('carcasa') && con.includes('data-objeto="carcasa"')); assert.match(P.alt(d), /carcasa/);
+  assert.ok(con.indexOf('data-objeto="carcasa"') > con.lastIndexOf('fill-opacity="0.1"'), 'la carcasa va encima de las ruedas');
+  const ej = require('../../../contenido/teoria/razonamiento-matematico/ruedas-poleas-engranajes.js').ideas.find(i => i.id === 'engranajes').ejemplos;
+  for (const e of ej) if (e.figura) { const w = e.figura.datos.ruedas[1]; assert.equal(!!w.tapa, /\? dientes/.test(w.rotulo), e.titulo); }
+});

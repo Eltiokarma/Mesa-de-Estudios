@@ -482,3 +482,15 @@ test('segunda auditoría: el paso de la Predice de la traslación queda fuera de
 test('calidad 2 tras la segunda auditoría (24 dic)', () => {
   assert.equal(def.calidad, 2);
 });
+
+// 24 dic: con la solución plegada, el borde del plano no puede señalar la respuesta: no cae en la última marca de los dos ejes.
+test('ejemplos: la respuesta no cae en la esquina de los números de los ejes', () => {
+  for (const i of def.ideas) for (const [k, e] of (i.ejemplos || []).entries()) {
+    const d = e.figura && e.figura.datos, t = JSON.stringify(e.respuesta).match(/\((−?[\d,]+);\s(−?[\d,]+)\)/);
+    if (!d || !d.ejes || !t) continue;
+    const [a, b] = t.slice(1).map(v => +v.replace('−', '-').replace(',', '.')), [x0, x1, y0, y1] = d.ventana;
+    if (!a || !b) continue;   // el 0 no lleva número en los ejes
+    if (JSON.stringify(d.puntos || []).includes(`"x":${a},"y":${b},`)) continue;
+    assert.ok(!([x0 + 1, x1 - 1].includes(a) && [y0 + 1, y1 - 1].includes(b)), `${i.id} ${k + 1}: ${t[0]} en la esquina de ${d.ventana}`);
+  }
+});
