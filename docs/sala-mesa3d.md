@@ -56,9 +56,24 @@ Contando la pasada de sombra: el tanque usa 1 546 triángulos y 29 llamadas; el 
 
 Medido en una PC con Intel Iris Xe, a 1260×671 y pantalla de 2×: las tres mesas van a 60 cuadros por segundo en los escalones 0 y 1, con tirones cortos de hasta 50 ms en el cilindro y el torno. En el escalón 2 bajan a entre 20 y 60, y a simple vista casi no se nota la diferencia: por eso se entra en el 1. **No se midió en un celular.** La página de prueba muestra los cuadros por segundo del equipo que la abre (panel «Qué hacer aquí»).
 
+## Fluidez: qué mirar además del promedio
+
+El promedio engaña: la primera versión marcaba 60 cuadros por segundo y se sentía a saltos. `mesa3d-medir.js` cuenta los dibujos distintos, el peor cuadro y los trabajos largos. Lo que se encontró en el tanque y cómo quedó:
+
+| Qué se sentía | Causa | Arreglo |
+| --- | --- | --- |
+| Un congelamiento de unos 117 ms en cada paso de una perilla | Al rearmar la figura se soltaban los materiales y three.js recompilaba el sombreado | `vivo3d.js` los suelta después de dibujar los nuevos. Vale también para las pantallas de siempre |
+| El objeto saltaba de 2 en 2 cm | Los controles van por pasos y la figura iba con ellos | La figura sigue al valor en cada cuadro; los números y los retos usan solo valores del control |
+| La animación iba a menos de 30 dibujos por segundo | La cáscara dibujaba uno de cada dos cuadros | Dibuja todos; los textos, 12 veces por segundo |
+| La pantalla se congelaba unos 300 ms al abrir una mesa | El sombreado se compilaba de a un programa | Se compila en paralelo, con la escena apagada mientras tanto |
+
+Regla para una pieza: si una medida obliga a rearmar (`forma` cambia), que `construir` sea barato: sin pintar lienzos que la mesa nueva no muestra (`h.estudio` avisa) y sin crear texturas en cada paso. Mejor todavía, que `mover` la resuelva. Un conteo entero sin unidad no fluye: cambia de golpe, porque «5,4 lados» no existe.
+
+Aparte: con «reducir movimiento» encendido en el sistema, nada arranca solo ni sigue girando al soltarlo. Es a propósito.
+
 ## Archivos
 
-`app/sala/mesa3d.js` (la cáscara), `mesa3d-luz.js` (luz, mesa y encuadre), `mesa3d-controles.js` (tambor y perillas), `mesa3d-sala.js` (el enchufe; guarda retos y casos donde los guarda `app/teoria.js`), `mesa3d.css`, `mesa3d.html` (banco) y `mesa3d-empacar.js` (arma una página suelta de un solo archivo).
+`app/sala/mesa3d.js` (la cáscara), `mesa3d-luz.js` (luz, mesa y encuadre), `mesa3d-controles.js` (tambor y perillas), `mesa3d-sala.js` (el enchufe; guarda retos y casos donde los guarda `app/teoria.js`), `mesa3d.css`, `mesa3d.html` (banco) `mesa3d-medir.js` (fluidez) y `mesa3d-empacar.js` (arma una página suelta de un solo archivo).
 
 ## Pendiente
 
