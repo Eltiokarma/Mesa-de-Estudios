@@ -163,6 +163,7 @@
 /* Montada en la sala (mesa3d-sala.js): ocupa toda la pantalla. La cabecera y las estaciones de la sala se guardan mientras
    dura, porque en un celular le quitaban a la figura la mitad de su sitio; «Volver» regresa al tema, donde están. */
 body.con-mesa3d .sala-cab,body.con-mesa3d .sala>.consola{display:none}
+body.con-mesa3d .sala>.sala-piso{grid-row:2}
 .mesa.mesa-3d{display:block;padding:0;overflow:hidden;max-width:none}
 .m3-espera{margin:0;padding:24px;text-align:center}
 .m3.plana .m3-vista{display:none}
