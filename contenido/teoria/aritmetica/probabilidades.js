@@ -512,16 +512,17 @@
     // INEI, «Perú: Perfil Sociodemográfico. Censos Nacionales 2017», capítulo de idioma: de la población de 5 años o más,
     // 82,6 % aprendió a hablar en castellano, 13,9 % en quechua y 1,7 % en aimara. Cotejado por el auditor el 23 dic 2026
     // con las notas de prensa del INEI en censo2017.inei.gob.pe, que dan las tres cifras con sus personas (22 209 686;
-    // 3 735 682; 444 389). https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/libro.pdf
+    // 3 735 682; 444 389). El 17,4 % restante junta las otras lenguas con «no sabe / no responde»: por eso la pregunta dice
+    // «no declaró el castellano» y no «otra lengua» (segunda auditoría, 24 dic). https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/libro.pdf
     mundo: {
       hecho: 'En el Perú, el 13,9 % aprendió a hablar en quechua',
       parrafos: ['El censo de 2017 preguntó a cada persona de 5 años o más en qué idioma aprendió a hablar. Cada persona da una sola respuesta, así que dos lenguas maternas distintas son eventos excluyentes.',
         ['Por eso, para «quechua o aimara» basta sumar, sin restar nada común:', { linea: ['0,139 + 0,017 = ', R('0,156')] }, 'Si se elige al azar a una persona de 5 años o más, esa es la probabilidad de que su lengua materna sea una de las dos.']],
-      pregunta: { texto: 'El 82,6 % aprendió a hablar en castellano. ¿Qué parte aprendió a hablar en una lengua que no es el castellano?', opciones: [
+      pregunta: { texto: 'El 82,6 % aprendió a hablar en castellano. ¿Qué parte no declaró el castellano como su lengua materna?', opciones: [
         { id: 'c', texto: '17,4 %', correcta: true },
-        { id: 'parc', texto: '15,6 %', error: 'H-PARC', siFuera: 'Sumaste 13,9 + 1,7 = 15,6. Pero también hay otras lenguas, como el asháninka, que entran en «no castellano».' },
-        { id: 'comp', texto: '82,6 %', error: 'H-COMP', siFuera: 'Ese es el castellano. Lo pedido es lo contrario: los que no aprendieron a hablar en castellano.' }],
-        porque: 'Cada persona tiene una sola lengua materna: «no castellano» es el contrario, 100 % − 82,6 % = 17,4 %.' },
+        { id: 'parc', texto: '15,6 %', error: 'H-PARC', siFuera: 'Sumaste 13,9 + 1,7 = 15,6. Pero también cuentan otras lenguas, como el asháninka, y quienes no declararon ninguna.' },
+        { id: 'comp', texto: '82,6 %', error: 'H-COMP', siFuera: 'Ese es el castellano. Lo pedido es lo contrario: los que no lo declararon como su lengua materna.' }],
+        porque: 'Cada persona da una sola respuesta: lo contrario de «castellano» es 100 % − 82,6 % = 17,4 %. Ahí entran las otras lenguas y quienes no declararon.' },
       fuente: 'INEI, «Perú: Perfil Sociodemográfico», Censos Nacionales 2017',
     },
     ejemplos: EJ2,
