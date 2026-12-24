@@ -423,9 +423,9 @@
         ],
         porque: 'Trasladar suma el paso a cada punto: (2 + 5;\u00a01 + 0) = (7;\u00a01). Todas las puntas del mosaico están a 5 de distancia, en fila.',
       },
-      // Fuente leída (23 dic): Wikipedia, «Regular Division of the Plane», y National Gallery of Art, «M.C. Escher: Life and
-      // Work»: la visita de 1936 a la Alhambra, con sus bocetos de los mosaicos, abre la serie de divisiones del plano.
-      fuente: 'National Gallery of Art (Washington), «M. C. Escher: Life and Work»; M. C. Escher, Regelmatige vlakverdeling (1958).',
+      // Fuente leída (segunda auditoría, 24 dic): MacTutor, biografía de Escher: segunda visita a la Alhambra en 1936, «days
+      // on end» copiando los mosaicos con su esposa, y después «obsessed with the concept of regular division of the plane».
+      fuente: 'MacTutor (Universidad de St Andrews), biografía de Maurits Cornelius Escher.',
     },
     ejemplos: null,
     resuelve: {
@@ -647,11 +647,11 @@
     mundo: {
       hecho: 'La rueda que gira sobre el Támesis',
       parrafos: [
-        'La rueda del London Eye, en Londres, mide 120 m de diámetro y da una vuelta completa en unos 30 minutos.',
-        'La rueda gira alrededor de su eje, que nunca se mueve, y cada cabina da vueltas sin acercarse ni alejarse del eje: siempre está a 60 m de él.',
+        'El London Eye, la gran rueda de Londres, mide 135 m de alto y lleva 32 cabinas. Gira tan despacio que el paseo dura unos 30 minutos.',
+        'La rueda gira alrededor de su eje, que nunca se mueve, y cada cabina da vueltas sin acercarse ni alejarse del eje: siempre está a la misma distancia de él.',
       ],
       pregunta: {
-        texto: '¿Cuántos grados gira una cabina en 10 minutos?',
+        texto: 'Si una vuelta entera dura 30 minutos, ¿cuántos grados gira una cabina en 10 minutos?',
         opciones: [
           { id: 'c', texto: '120°', correcta: true },
           { id: 'dividir', texto: '36°', error: 'M-ANG', siFuera: 'Bien que se reparte la vuelta de 360°. Pero no en 10 partes: 10 minutos son un tercio de los 30 que dura la vuelta.' },
@@ -659,9 +659,9 @@
         ],
         porque: '10 minutos son la tercera parte de los 30 que tarda una vuelta: 360° / 3 = 120°.',
       },
-      // Fuente leída (23 dic): sitio oficial del London Eye (altura 135 m, rueda de 120 m, una vuelta en 30 minutos) y
-      // Visit London («around 30 minutes to complete one rotation»).
-      fuente: 'London Eye, sitio oficial (londoneye.com), «About us»; Visit London, guía del London Eye.',
+      // Fuente leída (segunda auditoría, 24 dic): transcripción de BBC News, «The Travel Show» (21 nov 2021), en archive.org:
+      // «135 metres tall», «32 capsules», el paseo dura «30 minutes». El diámetro de 120 m no está ahí: se quitó, con los 60 m.
+      fuente: 'BBC News, «The Travel Show» (21 nov 2021); transcripción en archive.org.',
     },
     ejemplos: null,
     resuelve: {
@@ -1115,7 +1115,7 @@
       },
       // Fuente leída (23 dic): Scientific American (2026) y la entrada «Square–cube law», que citan la segunda jornada de
       // Dos nuevas ciencias (1638): la resistencia del hueso va con su sección (k²) y el peso con el volumen (k³).
-      fuente: 'G. Galilei, Dos nuevas ciencias (Leiden, 1638), segunda jornada; reseña en Scientific American (2026).',
+      fuente: 'G. Galilei, Dos nuevas ciencias (Leiden, 1638), segunda jornada; traducción de Crew y De Salvio (1914), en archive.org.',
     },
     ejemplos: null,
     resuelve: {
@@ -1327,11 +1327,11 @@
     mundo: {
       hecho: 'La pregunta que nadie podía acertar',
       parrafos: [
-        'En mayo de 1982, el examen SAT de Estados Unidos preguntó cuántas vueltas da una moneda que rueda alrededor de otra de radio tres veces mayor. Los autores esperaban 3, pero la moneda da 4, y esa respuesta no estaba entre las alternativas.',
-        'Tres estudiantes lo demostraron y se volvieron a calificar unos 300 000 exámenes. La vuelta de más sale del camino del centro: rodea un círculo más grande que el borde que toca.',
+        'En 1982, el examen SAT de Estados Unidos preguntó cuántas vueltas da una moneda que rueda alrededor de otra más grande. La respuesta correcta no estaba entre las cinco alternativas que ofrecía el examen.',
+        'Unos estudiantes se dieron cuenta del error y avisaron a quienes hacían el examen. La vuelta que nadie contó sale del camino del centro: rodea un círculo más grande que el borde que toca.',
       ],
       pregunta: {
-        texto: 'Si la moneda chica tuviera la mitad del radio de la grande, ¿cuántas vueltas daría a su alrededor?',
+        texto: 'Una moneda rueda alrededor de otra que tiene el doble de radio. ¿Cuántas vueltas da hasta volver al inicio?',
         opciones: [
           { id: 'c', texto: '3 vueltas', correcta: true },
           { id: 'dos', texto: '2 vueltas', error: 'RMT-TRF-25', siFuera: 'Bien que el borde grande es el doble del chico. Pero el centro recorre un círculo de radio R + r, que es el triple.' },
@@ -1339,9 +1339,10 @@
         ],
         porque: 'El centro de la moneda chica recorre un círculo de radio R + r = 3r: mide 3 veces lo que avanza en cada vuelta.',
       },
-      // Fuente leída (23 dic): Education Week (junio de 1982) informa la recalificación de unos 300 000 exámenes del SAT del
-      // 1 de mayo; la entrada «Coin rotation paradox» da la pregunta (radio 1/3), la respuesta 4 y la regla R/r + 1.
-      fuente: 'Education Week, «Students Outsmart S.A.T. Again: 300,000 Tests Will Be Rescored» (junio de 1982).',
+      // Fuente leída (segunda auditoría, 24 dic): arXiv:2512.00123: «posed as a SAT question» en 1982, «no correct answer among
+      // the five alternatives», y los estudiantes que avisaron. El mes, el radio triple, los tres estudiantes y los 300 000
+      // exámenes no están ahí (Education Week no se pudo abrir desde esta sesión): se quitaron del texto.
+      fuente: 'arXiv:2512.00123, «Roullete curves, coin paradox and Aristotle’s wheel paradox» (2025).',
     },
     ejemplos: null,
     resuelve: {
@@ -1542,10 +1543,10 @@
       voz: 'Cada punto, su propio radio.',
     },
     mundo: {
-      hecho: 'El limpiaparabrisas que nadie quiso comprar',
+      hecho: 'Lo que limpia un limpiaparabrisas',
       parrafos: [
-        'En 1903, Mary Anderson, de Alabama, patentó un limpiador para el vidrio delantero de los tranvías y autos: un brazo con una goma que se movía con una palanca desde adentro.',
-        'Nadie le compró la idea y su patente venció en 1920. Hoy cada auto lleva uno: el brazo gira sobre un punto fijo y la goma barre una parte del vidrio.',
+        'El limpiaparabrisas de un auto es un brazo que gira sobre un punto fijo, de ida y vuelta. La goma que limpia va en la parte de afuera del brazo: no llega hasta el punto fijo.',
+        'Por eso la goma no limpia una tajada entera de círculo, sino una franja curva: la tajada que barre la punta de la goma menos la que queda sin tocar junto al punto fijo.',
       ],
       pregunta: {
         texto: 'La goma de un limpiaparabrisas va desde 20 cm hasta 50 cm del punto fijo, y el brazo gira 90°. ¿Qué área del vidrio barre la goma?',
@@ -1556,9 +1557,9 @@
         ],
         porque: 'La goma barre un cuarto de círculo de radio 50 menos uno de radio 20: 90/360 · π · (2500 − 400) = 525π cm².',
       },
-      // Fuente leída (23 dic): History.com («Mary Anderson patents windshield wiper», 10 nov 1903), el Lemelson-MIT y la
-      // patente US 743,801; la patente venció en 1920 sin fabricarse.
-      fuente: 'M. Anderson, patente de EE. UU. 743,801, «Window-cleaning device» (10 nov 1903); Lemelson-MIT, «Mary Anderson».',
+      // Segunda auditoría (24 dic): la historia de Mary Anderson (patente de 1903, vencida en 1920) no se pudo cotejar con una
+      // fuente abierta desde esta sesión y se quitó; queda el hecho que cualquiera ve en un auto, sin fechas ni cifras del mundo.
+      fuente: 'Hecho que se observa en cualquier auto; las medidas de la pregunta son de ejemplo.',
     },
     ejemplos: null,
     resuelve: {
