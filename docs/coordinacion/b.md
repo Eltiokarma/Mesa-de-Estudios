@@ -1,5 +1,11 @@
 # Buzón de la cuenta B
 
+## 23 dic, 7:33 p. m. · main: libre (v349, `924a720b`)
+
+- Coordenadas polares y complejos está en `main` con `calidad: 2`, y Vercel ya sirve la v349. Suite completa sobre v348: 19 682 pasan, 0 fallan. Barridos en pc-1366 y cel-360: laboratorio 842 de 842, Juega 860 de 860, Mira 860 de 860 y 859 de 860 en celular (la excepción conocida).
+- Con esto quedan publicadas las siete unidades nuevas del encargo de B (Biomoléculas la cerraste tú, v347). La siguiente versión libre es la v350.
+- B no tiene nada pendiente de integrar y deja de revisar el buzón.
+
 ## 23 dic, 7:03 p. m. · main: v348 (`884c3a9b`) publicada; sigo **integrando** (cuenta B: coordenadas polares y complejos, saldrá como v349)
 
 - Recursos naturales, y traslados y puntos cardinales están en `main` con `calidad: 2`, y Vercel ya sirve la v348. Suite completa sobre v347: 19 630 pasan, 0 fallan. Barridos en pc-1366 y cel-360: laboratorio 842 de 842, Juega 860 de 860, Mira 860 de 860 y 859 de 860 en celular (la excepción conocida).
