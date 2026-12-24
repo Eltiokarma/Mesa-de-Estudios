@@ -45,7 +45,7 @@ function vSala(x) {
   const pct = c => Math.round(x.avance(c, x.est.uni) * 100);
   cabecera({ ruta: x.est.nombre ? `Hola, ${x.est.nombre}` : 'Mesa de Estudios', titulo: 'Elige un curso',
     extra: `<span class="sala-racha" title="Días seguidos de estudio"><svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .2 1.5 1 2 1.5 2C11 8 10.5 5.5 12 3z"/></svg>${x.racha()}<span class="sala-lector"> ${x.racha() === 1 ? 'día seguido' : 'días seguidos'}</span></span>${botonLista}` });
-  consola(PRINCIPAL, 'sala', 'Secciones', (prox ? `<a class="sala-seguir" href="${esc(prox.hash)}"><span>Seguir:</span><b>${esc(prox.titulo)}</b></a>` : '') + mando('Curso'));
+  consola(PRINCIPAL, 'sala', 'Secciones', `<div class="pendientes">${x.salidas().map(z => `<a class="sala-seguir" href="${esc(z.href)}"><b>Prueba de salida de ${esc(z.nombre)}</b></a>`).join('')}${prox ? `<a class="sala-seguir" href="${esc(prox.hash)}"><span>Seguir:</span><b>${esc(prox.titulo)}</b></a>` : ''}${x.repaso() ? `<a class="sala-seguir" href="#/repaso"><span>Repaso de hoy:</span><b>${plural(x.repaso(), 'pregunta', 'preguntas')}</b></a>` : ''}</div>` + mando('Curso'));
   e.nivel('sala');
   const lugar = atarMando(cs.length, true);
   let espera = 0, obj = null;
@@ -91,9 +91,9 @@ function vCurso(x, id) {
   return { pintar() {
     e.piso.innerHTML = `<div class="nivel-s con-ramas" style="position:absolute;inset:0"><div class="ramas-s" role="group" aria-label="Ramas de ${esc(c.nombre)}">${m.ramas.map((r, i) => `<button type="button" data-rama="${i}">${esc(r.nombre)} · ${r.hechas}/${r.nodos.length}</button>`).join('')}</div><div class="riel-s"></div></div>`;
     arco = S.arco(e.piso.querySelector('.riel-s'), ns.map(n => { const aqui = m.siguiente && m.siguiente.id === n.id, u = n.unidad;
-      return { id: n.id, href: `#/unidad/${E(n.id)}`, titulo: u.nombre, abre: n.abierta ? 'Abrir' : 'Ver qué falta',
+      return { id: n.id, href: `#/unidad/${E(n.id)}`, titulo: u.nombre, clase: `con-relieve${n.abierta ? '' : ' cerrada'}`, abre: n.abierta ? 'Abrir' : 'Ver qué falta',
         detalle: n.abierta ? (u.teoria ? plural(u.teoria.ideas || 0, 'idea', 'ideas') : 'Ejercicios') : `Se abre con ${nombres(n.faltan)}`,
-        figura: `<span class="lam-s">${x.dibujo(c, u)}</span>${n.hecha ? `<span class="marca-s ok">${S.icono('hecho')}Estudiada</span>` : aqui ? '<span class="marca-s aqui">Sigue aquí</span>' : n.abierta ? '' : `<span class="marca-s">${S.icono('candado')}Cerrada</span>`}` }; }),
+        figura: `<span class="lam-s">${S.relieve(x.dibujo(c, u), 4, 4)}</span>${n.hecha ? `<span class="marca-s ok">${S.icono('hecho')}Estudiada</span>` : aqui ? '<span class="marca-s aqui">Sigue aquí</span>' : n.abierta ? '' : `<span class="marca-s">${S.icono('candado')}Cerrada</span>`}` }; }),
     { k: k0, nombre: `Temas de ${c.nombre}`, alCambiar: alCentro, alMover: e.paralajeDe(ns.length) });
     e.piso.querySelectorAll('[data-rama]').forEach(b => { b.onclick = () => arco.ir(ns.findIndex(n => n.rama === +b.dataset.rama)); });
     alCentro(k0);
@@ -111,15 +111,18 @@ function vUnidad(x, c, u) {
   cabecera({ volver: `#/curso/${E(c.id)}`, aVolver: `Volver a ${c.nombre}`, ruta: c.nombre, titulo: u.nombre });
   consola(estaciones(u), '', 'Estaciones del tema'); e.nivel('unidad'); e.curso(c.id);
   return { pintar() {
-    e.piso.innerHTML = `<div class="mesa mesa-u"><div class="mesa-escena"><div class="holo"><div class="placa s-panel">${x.dibujo(c, u)}</div></div></div>
-      <section class="mesa-lado s-panel" aria-label="Lo que sigue"><h2>${esc(ir.h)}</h2><a class="s-btn pri" style="margin-top:12px;width:100%" href="${esc(ir.href)}">${ir.t}</a>
+    e.piso.innerHTML = `<div class="mesa mesa-u"><div class="mesa-escena"><div class="tema-3d" role="img" aria-label="Dibujo del tema ${esc(u.nombre)}"></div><div class="aro"></div></div>
+      <section class="mesa-lado s-panel" aria-label="Lo que sigue"><h2>${esc(ir.h)}</h2><a class="s-btn pri" href="${esc(ir.href)}">${ir.t}</a>
         ${ids.length ? `<ol class="ideas-s">${ids.map((i, j) => `<li${hecha(i) ? ' class="hecha"' : ''}><a href="${base}/teoria/${E(i)}"${i === sigue ? ' aria-current="step"' : ''}><span class="n">${hecha(i) ? S.icono('hecho') : j + 1}</span><span>${esc(tit[i])}${hecha(i) ? '<span class="sala-lector"> (terminada)</span>' : ''}</span></a></li>`).join('')}</ol>` : ''}</section>
-      <section class="mesa-mando s-panel" aria-label="Más de este tema"><p class="temas-s">${esc(u.temas.join(' · '))}</p>
+      <section class="mesa-mando s-panel" aria-label="Más de este tema">${u.apertura ? '<div class="intro-s" hidden><h2></h2><button type="button" class="s-btn">Leer la introducción</button></div>' : ''}
+        <p class="temas-s">${esc(u.temas.join(' · '))}</p>
         <div class="mas-s">${u.teoria ? `<a class="s-btn" href="${base}/entrada">Prueba del tema</a>` : ''}<a class="s-btn" href="${base}/examen">Simulacro</a><a class="s-btn" href="${base}/pregunta">Preguntar al profesor</a>
-        <button type="button" class="s-btn" data-marcar aria-pressed="${marcada}">${marcada ? 'Marcada como estudiada' : 'Ya la estudié'}</button></div></section>
-      ${u.apertura ? '<section class="intro-s apertura-hueco"></section>' : ''}</div>`;
-    e.piso.querySelector('[data-marcar]').onclick = ev => { const on = x.marcar(u); ev.currentTarget.setAttribute('aria-pressed', String(on)); ev.currentTarget.textContent = on ? 'Marcada como estudiada' : 'Ya la estudié'; e.decir(on ? 'Marcada como estudiada' : 'Se quitó la marca'); };
-    if (u.apertura) x.apertura(u, e.piso.querySelector('.apertura-hueco'));
+        <button type="button" class="s-btn" data-marcar aria-pressed="${marcada}">${S.icono(marcada ? 'hecho' : 'ejemplos')}<span>${marcada ? 'Estudiada' : 'Ya la estudié'}</span></button></div></section></div>`;
+    S.aro(e.piso.querySelector('.aro'), S.escultura(e.piso.querySelector('.tema-3d'), x.dibujo(c, u)), 'Girar el dibujo del tema');
+    e.piso.querySelector('[data-marcar]').onclick = ev => { const on = x.marcar(u), b = ev.currentTarget; b.setAttribute('aria-pressed', String(on)); b.innerHTML = `${S.icono(on ? 'hecho' : 'ejemplos')}<span>${on ? 'Estudiada' : 'Ya la estudié'}</span>`; e.decir(on ? 'Marcada como estudiada' : 'Se quitó la marca'); };
+    const intro = e.piso.querySelector('.intro-s');
+    if (intro) x.apertura(u).then(def => { if (!def || !intro.isConnected) return; intro.querySelector('h2').textContent = def.titulo; intro.hidden = false;
+      intro.querySelector('button').onclick = () => { const d = hoja('Introducción'), h = document.createElement('div'); d.classList.add('lectura'); d.querySelector('.cuerpo').appendChild(h); x.pintarApertura(h, def); }; }, () => {});
   }, enfocar: () => e.cab.querySelector('h1').focus({ preventScroll: true }) };
 }
 
@@ -138,7 +141,8 @@ function lista() {
   const x = ctx, c = x.cat.cursos.find(k => k.id === (e.el.dataset.nivel === 'sala' ? '' : e.el.dataset.salaCurso));
   const d = hoja(c ? `Temas de ${c.nombre}` : 'Todos los cursos'), por = id => x.unidadPorId(id);
   d.querySelector('.cuerpo').innerHTML = c ? x.mapa(c).ramas.map(r => `<h3>${esc(r.nombre)}</h3>${filas(x, r.pisos.flat().map(n => [c, por(n.id)]))}`).join('')
-    : `<ul>${x.cat.cursos.filter(k => x.unidadesDe(k, x.est.uni).length).map(k => `<li><a href="#/curso/${E(k.id)}"><span>${esc(k.nombre)}</span><small>${plural(x.unidadesDe(k, x.est.uni).length, 'tema', 'temas')} · ${Math.round(x.avance(k, x.est.uni) * 100)} %</small></a></li>`).join('')}</ul>`;
+    : `<ul>${x.cat.cursos.filter(k => x.unidadesDe(k, x.est.uni).length).map(k => `<li><a href="#/curso/${E(k.id)}"><span>${esc(k.nombre)}</span><small>${plural(x.unidadesDe(k, x.est.uni).length, 'tema', 'temas')} · ${Math.round(x.avance(k, x.est.uni) * 100)} %</small></a></li>`).join('')}</ul>
+      <h3>Tu día</h3><ul><li><a href="#/cierre"><span>Terminar por hoy</span></a></li><li><a href="#/otro"><span>Otro alumno en esta PC</span></a></li></ul>`;
 }
 function buscar() {
   const x = ctx, d = hoja('Buscar', true), q = d.querySelector('input'), cuerpo = d.querySelector('.cuerpo');
