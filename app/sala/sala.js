@@ -98,7 +98,7 @@ Sala.escenario = (raiz, op = {}) => {
       });
     },
     // El fondo acompaña un poco al arco: da la profundidad entre los paneles y el cuarto.
-    paralaje(px) { if (!quieto()) cam.style.setProperty('--px', `${px.toFixed(1)}px`); },
+    paralaje(px) { if (!quieto()) cam.style.transform = `translate3d(${px.toFixed(1)}px,0,0)`; },
     // Lo que sale se queda un instante como fantasma y crece (entrar) o se achica (volver); lo nuevo ya se puede tocar.
     pasar(dir, pintar) {
       const viejo = api.piso.firstElementChild, anim = !quieto() && viejo && viejo.animate;
@@ -142,7 +142,7 @@ Sala.arco = (el, items, op = {}) => {
       if (li.hidden !== !p.visible) li.hidden = !p.visible;
       if (!p.visible) return;
       li.style.transform = `translate3d(${p.x.toFixed(1)}px,0,${p.z.toFixed(1)}px) rotateY(${p.giro.toFixed(2)}deg)`;
-      li.style.opacity = p.opacidad < 1 ? p.opacidad.toFixed(3) : ''; li.style.zIndex = String(100 - Math.round(Math.abs(lado) * 10));
+      li.style.opacity = p.opacidad < 1 ? p.opacidad.toFixed(3) : ''; const zi = String(100 - Math.round(Math.abs(lado))); if (li.style.zIndex !== zi) li.style.zIndex = zi;
       velos[j].style.opacity = p.lejos.toFixed(3);
     });
     if (op.alMover) op.alMover(pos);

@@ -35,13 +35,12 @@
 .sala button{font:inherit;color:inherit;cursor:pointer}
 .sala :focus-visible{outline:2px solid var(--s-tinta);outline-offset:3px;border-radius:var(--s-r1)}
 .sala-cielo{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--cuarto)}
-.sala-fondo{position:absolute;inset:-4%;background:var(--fondo) center/cover no-repeat;opacity:0;transition:opacity var(--s-largo) linear}
+/* Arriba y abajo se apaga el cuarto para que el título y la consola se lean. Va pintado en el mismo fondo, no en otra capa. */
+.sala-fondo{position:absolute;inset:-4%;background:linear-gradient(180deg,rgba(12,10,9,.74) 3%,rgba(12,10,9,.12) 28%,rgba(12,10,9,.10) 58%,rgba(12,10,9,.8) 97%),var(--fondo) center/cover no-repeat;opacity:0;transition:opacity var(--s-largo) linear}
 .sala-fondo.on{opacity:1}
-.sala-camara{position:absolute;inset:0;transform:translate3d(var(--px,0),0,0);scale:var(--acerca,1);transform-origin:50% 58%;transition:scale var(--s-largo) var(--s-trasladar),translate var(--s-largo) var(--s-trasladar);will-change:transform}
+.sala-camara{position:absolute;inset:0;transform:translate3d(0,0,0);scale:var(--acerca,1);transform-origin:50% 58%;transition:scale var(--s-largo) var(--s-trasladar),translate var(--s-largo) var(--s-trasladar);will-change:transform}
 [data-nivel="curso"]>.sala-cielo{--acerca:1.12}[data-nivel="unidad"]>.sala-cielo{--acerca:1.3}[data-nivel="dentro"]>.sala-cielo{--acerca:1.4}
-/* Arriba y abajo se apaga el cuarto para que el título y la consola se lean sobre cualquier imagen. */
-.sala-cielo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,9,.72) 0,rgba(12,10,9,.12) 26%,rgba(12,10,9,.10) 60%,rgba(12,10,9,.78) 100%)}
-[data-nivel="dentro"]>.sala-cielo::after{background:rgba(12,10,9,.8)}
+[data-nivel="dentro"]>.sala-cielo::after{content:"";position:absolute;inset:0;background:rgba(12,10,9,.8)}
 
 .sala-cab{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 0;min-height:68px}
 .sala-cab .tx{flex:1 1 0;min-width:0}
@@ -122,7 +121,7 @@
 /* En vertical, la unidad mira la mesa de más cerca: el tablero sube hasta quedar debajo del dibujo del tema. */
 @media (max-width:999px) and (orientation:portrait){[data-nivel="unidad"]>.sala-cielo .sala-camara{translate:0 -25%;scale:1.2}}
 /* Quieto: lo pone app.js según Perfil → Movimiento o lo que pide el equipo (prefers-reduced-motion). */
-html[data-quieto] :is(.sala-camara,.sala-fondo){transition:none}html[data-quieto] .sala-camara{transform:none}
+html[data-quieto] :is(.sala-camara,.sala-fondo){transition:none}
 .sala-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ---------- Sala de cursos: el objeto sale del panel ---------- */
