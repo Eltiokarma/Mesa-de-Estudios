@@ -16,7 +16,7 @@
     {
       "id": "p2",
       "nivel": "básico",
-      "enunciado": "El punto A(−3; 1) se refleja en el eje y. ¿Dónde queda A′? Datos: Espejo en la recta x = c: (x; y) pasa a (2c − x; y). Espejo en la recta y = c: (x; y) pasa a (x; 2c − y). Simetría central respecto de C(a; b): (x; y) pasa a (2a − x; 2b − y). Alternativas: A) (1; 3)   B) (0; 1)   C) (1; −3)   D) (3; 1)",
+      "enunciado": "El punto A(−3; 1) se refleja en el eje y. ¿Dónde queda A′? Datos: Espejo en el eje x: (x; y) pasa a (x; −y). Espejo en el eje y: (x; y) pasa a (−x; y). Alternativas: A) (1; 3)   B) (0; 1)   C) (1; −3)   D) (3; 1)",
       "respuesta": "D) (3; 1)",
       "pasos": [
         "En el eje y cambia de signo la x: A′ = (3; 1).",
@@ -78,7 +78,7 @@
     {
       "id": "p8",
       "nivel": "avanzado",
-      "enunciado": "El punto A(4; 5) se refleja en la recta y = −2. ¿Dónde queda A′? Datos: Espejo en la recta x = c: (x; y) pasa a (2c − x; y). Espejo en la recta y = c: (x; y) pasa a (x; 2c − y). Simetría central respecto de C(a; b): (x; y) pasa a (2a − x; 2b − y). Alternativas: A) (4; −9)   B) (−8; 5)   C) (4; −7)   D) (4; −5)",
+      "enunciado": "El punto A(4; 5) se refleja en la recta y = −2. ¿Dónde queda A′? Datos: Espejo en la recta x = c: (x; y) pasa a (2c − x; y). Espejo en la recta y = c: (x; y) pasa a (x; 2c − y). Alternativas: A) (4; −9)   B) (−8; 5)   C) (4; −7)   D) (4; −5)",
       "respuesta": "A) (4; −9)",
       "pasos": [
         "El espejo y = −2 cambia solo la y: y = 2 · (−2) − 5 = −9.",
