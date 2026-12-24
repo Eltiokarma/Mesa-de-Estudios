@@ -104,7 +104,7 @@
     // Cada opción, sobre el cilindro: de frente la elegida; las demás se alejan y se apagan.
     const colocar = pos => bs.forEach((b, i) => {
       const d = i - pos, a = Math.max(-90, Math.min(90, d * 38)), lejos = Math.abs(d) > 1.6;
-      b.style.transform = `translateY(${(Math.sin(a * Math.PI / 180) * 62).toFixed(1)}px) rotateX(${(-a).toFixed(1)}deg)`;
+      b.style.transform = `translateY(${(Math.sin(a * Math.PI / 180) * 62).toFixed(1)}px) scaleY(${Math.max(0.05, Math.cos(a * Math.PI / 180)).toFixed(3)})`;
       b.style.opacity = lejos ? 0 : (1 - Math.min(1, Math.abs(d)) * 0.28).toFixed(2); b.style.pointerEvents = lejos ? 'none' : '';
     });
     const elegir = (n, fin) => { const x = Math.max(0, Math.min(bs.length - 1, n)); if (x !== k) { tic(); op.alTocar && op.alTocar(); op.alMover(c.opciones[x].valor, true); } else if (fin) colocar(k); };

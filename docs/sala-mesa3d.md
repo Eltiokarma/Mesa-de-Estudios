@@ -49,7 +49,7 @@ El arreglo va en la pieza: color, tamaño de entrada o encuadre. Son unas línea
 | Escalón | Nitidez | Sombra | Cuándo |
 | --- | --- | --- | --- |
 | 2 | hasta 2×, 3,6 millones de puntos | 1024 | Solo si se pide (`calidad: 2`) |
-| 1 | hasta 1,5×, 1,8 millones | 512 | Al entrar |
+| 1 | hasta 1,5×, 1,2 millones | 512 | Al entrar |
 | 0 | hasta 1,25×, 0,9 millones | pintada | Si más del 40 % de los cuadros pasa de 27 ms, o con «Ahorro» encendido |
 
 Contando la pasada de sombra: el tanque usa 1 546 triángulos y 29 llamadas; el cilindro, 12 480 y 58; el torno, 12 080 y 87. Las más pesadas de las 152 son `maqueta-tendencias` (30 588 triángulos), `separar-3d` (26 396) y `onda-3d` (113 llamadas).
@@ -65,6 +65,7 @@ El promedio engaña: la primera versión marcaba 60 cuadros por segundo y se sen
 | Un congelamiento de unos 117 ms en cada paso de una perilla | Al rearmar la figura se soltaban los materiales y three.js recompilaba el sombreado | `vivo3d.js` los suelta después de dibujar los nuevos. Vale también para las pantallas de siempre |
 | El objeto saltaba de 2 en 2 cm | Los controles van por pasos y la figura iba con ellos | La figura sigue al valor en cada cuadro; los números y los retos usan solo valores del control |
 | La animación iba a menos de 30 dibujos por segundo | La cáscara dibujaba uno de cada dos cuadros | Dibuja todos; los textos, 12 veces por segundo |
+| Al animar, los cuadros tardaban el doble que al girar | Cada cambio del aro de una perilla repintaba la consola entera (41 ms por cuadro; sin la consola, 20) | El aro, la muesca y el número van en capas propias, y el aro se redibuja solo si se nota. Quedó en unos 24 ms |
 | La pantalla se congelaba unos 300 ms al abrir una mesa | El sombreado se compilaba de a un programa | Se compila en paralelo, con la escena apagada mientras tanto |
 
 Regla para una pieza: si una medida obliga a rearmar (`forma` cambia), que `construir` sea barato: sin pintar lienzos que la mesa nueva no muestra (`h.estudio` avisa) y sin crear texturas en cada paso. Mejor todavía, que `mover` la resuelva. Un conteo entero sin unidad no fluye: cambia de golpe, porque «5,4 lados» no existe.
