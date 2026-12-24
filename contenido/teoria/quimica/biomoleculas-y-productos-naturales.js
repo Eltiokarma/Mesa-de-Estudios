@@ -449,8 +449,8 @@
         { estado: { corte: 4 }, texto: 'La masa de la grasa es la suma de las cuatro piezas menos la de las aguas.', ecuacion: [MV, ` = 92 + 768 − 54 = ${masaGrasa('palmitico')} u`] },
         { estado: { corte: 4 }, texto: 'Al revés, para separar la grasa en sus piezas entra un agua por cada éster que se corta.', ecuacion: [`${masaGrasa('palmitico')} + 54 = 860 u`] },
         // Ampliación (24 dic): la saponificación. Las masas, por mol: grasa + 3 NaOH = glicerol + 3 sales (lo recalcula la prueba).
-        { estado: { corte: 4 }, texto: 'Si los ésteres se cortan con hidróxido de sodio, NaOH, la reacción se llama saponificación. Cada éster gasta un NaOH: son tres por cada molécula de grasa.', ecuacion: ['grasa + 3 NaOH → glicerol + 3 sales'] },
-        { estado: { corte: 4 }, texto: 'Las tres sales de sodio de los ácidos grasos son el jabón. La masa se conserva entre todos: la grasa y el NaOH pesan lo mismo que el glicerol y el jabón.', ecuacion: [`${masaGrasa('palmitico')} + 3 · ${MP.NAOH} = ${GLIC} + 3 · ${SAL_PAL.M}`] },
+        { estado: { corte: 4 }, texto: 'Si los ésteres se cortan con hidróxido de sodio, NaOH (40 u), la reacción se llama saponificación. Cada éster gasta un NaOH: son tres por cada molécula de grasa.', ecuacion: ['grasa + 3 NaOH → glicerol + 3 sales'] },
+        { estado: { corte: 4 }, texto: 'En cada sal, un Na (23 u) ocupa el lugar del H del COOH del ácido. Las tres sales son el jabón, y con el glicerol pesan lo mismo que la grasa y el NaOH.', ecuacion: [`sal: 256 − 1 + 23 = ${SAL_PAL.M} u`, '   ·   ', `${masaGrasa('palmitico')} + 3 · ${MP.NAOH} = ${GLIC} + 3 · ${SAL_PAL.M}`] },
       ],
     },
     regla: {

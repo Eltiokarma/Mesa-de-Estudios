@@ -271,10 +271,10 @@ test('azúcares abiertos de «Mira»: cada cadena suma C₆H₁₂O₆, cada car
 test('saponificación: tres NaOH por grasa y la masa se conserva entre los cuatro', () => {
   const NAOH = 23 + 16 + 1, sal = f => { const c = cuenta(f); return pesa(c); };
   const ps = idea(GR).mira.pasos; assert.equal(ps.length, 7);
-  assert.match(plano(ps[5].ecuacion), /grasa \+ 3 NaOH → glicerol \+ 3 sales/);
+  assert.match(plano(ps[5].ecuacion), /grasa \+ 3 NaOH → glicerol \+ 3 sales/); assert.match(plano(ps[5].texto), new RegExp(`NaOH \\(${NAOH} u\\)`)); assert.match(plano(ps[6].texto), /un Na \(23 u\) ocupa el lugar del H del COOH/);
   // Tripalmitina: glicerol + 3 palmíticos − 3 aguas; palmitato de sodio: el ácido sin un H y con un Na.
   const tripal = masa(cadena([GLI, PAL, PAL, PAL])), palNa = sal('C₁₆H₃₁O₂Na');
-  assert.equal(plano(ps[6].ecuacion), `${tripal} + 3 · ${NAOH} = ${masa(comp(GLI))} + 3 · ${palNa}`); assert.equal(tripal + 3 * NAOH, masa(comp(GLI)) + 3 * palNa);
+  assert.equal(plano(ps[6].ecuacion), `sal: ${masa(comp(PAL))} − 1 + 23 = ${palNa} u   ·   ${tripal} + 3 · ${NAOH} = ${masa(comp(GLI))} + 3 · ${palNa}`); assert.equal(tripal + 3 * NAOH, masa(comp(GLI)) + 3 * palNa);
   assert.equal(palNa, masa(comp(PAL)) - 1 + 23);
   // Ejemplo 12: 445 g de triestearina (890 g/mol) dan 3 · 0,5 mol de estearato, C₁₈H₃₅O₂Na.
   const tries = masa(cadena([GLI, EST, EST, EST])), estNa = sal('C₁₈H₃₅O₂Na'); assert.equal(tries, 890); assert.equal(estNa, 306);
