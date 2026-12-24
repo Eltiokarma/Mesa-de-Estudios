@@ -522,3 +522,25 @@ test('auditoría 2: la mesa 3D usa los colores de la teoría (regla 4): A naranj
     assert.ok(!/undefined|null/.test(plano(lec)), caso);
   }
 });
+test('auditoría 2: casos guardados de los tres juegos de antes (toda su grilla vieja) caen en un valor de los controles de hoy', () => {
+  const A = require('../../../nucleo/avance.js'), U = def.unidad;
+  // Grillas de origin/main (v350): engranajes z 10 a 40 de 10 en 10; faja rb 2 a 6 y c; mismo-eje rc 1 a 5.
+  const viejos = [].concat([10, 20, 30, 40].map(z => ['engranajes', { z }]),
+    [2, 3, 4, 5, 6].flatMap(rb => ['abierta', 'cruzada'].map(c => ['faja', { rb, c }])), [1, 2, 3, 4, 5].map(rc => ['mismo-eje', { rc }]));
+  const est = { avanceV: 1, teoria: { [U]: { ideas: {} } }, coleccion: viejos.map(([i, valores], k) => ({ id: 'v' + k, unidad: U, mesa: 'juego-' + i, valores })) };
+  A.migrar(est);
+  assert.equal(est.coleccion.length, viejos.length);
+  for (const [k, c] of est.coleccion.entries()) {
+    const j = idea(c.mesa.replace('juego-', '')).juega;
+    assert.deepEqual(Object.keys(c.valores).sort(), j.controles.map(x => x.id).sort(), c.mesa);
+    for (const x of j.controles) {
+      const v = c.valores[x.id];
+      if (x.opciones) assert.ok(x.opciones.some(o => o.valor === v), `${c.mesa} ${x.id} = ${v}`);
+      else assert.ok(v >= x.min && v <= x.max && Math.abs((v - x.min) / x.paso - Math.round((v - x.min) / x.paso)) < 1e-9, `${c.mesa} ${x.id} = ${v}`);
+    }
+    assert.deepEqual(c.valoresAntes, viejos[k][1]);
+    if (c.mesa === 'juego-faja') { assert.equal(c.valores.rb, viejos[k][1].rb); assert.equal(c.valores.c, viejos[k][1].c); }
+  }
+  // Las mesas del laboratorio conservan id y controles: sus casos guardados no se mudan.
+  assert.deepEqual(def.laboratorio.map(m => [m.id, m.controles.map(x => x.id).join()]), [['taller-de-ruedas', 'caso,n,t'], ['tren-de-engranajes', 'za,zb,zc'], ['faja-libre', 'ra,rb,na,c']]);
+});
