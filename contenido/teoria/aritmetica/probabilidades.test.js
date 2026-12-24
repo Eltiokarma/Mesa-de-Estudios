@@ -443,3 +443,69 @@ test('frío: textos puntuales (tarjeta 11, pares con punto y coma, una sola x, l
   assert.ok(idea('esperanza').predice.opciones.every(o => !/porque/.test(o.texto)));
   assert.ok(!/excluyentes/.test(idea('reposicion').regla.texto));
 });
+
+// ---------- Segunda auditoría (24 dic 2026, auditor independiente) ----------
+const ejemploDe = t => def.ideas.flatMap(I => I.ejemplos).find(e => e.titulo === t);
+test('auditoría 2: en los ejemplos, toda letra de una fórmula de los Datos está presentada, y la fórmula es la de lo que se pide', () => {
+  // Antes: «Dos cajas» llamaba N a «sale blanca» (con bolillas negras en la caja), y «Salió roja» y «Salió azul» usaban A y
+  // B sin decir qué urna era cada una; en «Salió azul» la fórmula era la de la otra urna.
+  for (const I of def.ideas) for (const e of I.ejemplos) {
+    const ds = (e.datos || []).map(plano), todo = ds.join(' ');
+    for (const m of todo.matchAll(/P\(([^()|]+?)(?: \| ([^()]+?))?\)/g)) for (const L of [m[1], m[2]].filter(Boolean)) {
+      const l = L.replace(/^no /, '');
+      if (/^[A-Z][0-9]?$/.test(l) && !/^[ABF]$/.test(l)) assert.ok(new RegExp(`(^|[ ,])${l}(, [A-Z][0-9]?)*: |(con|y) ${l} `).test(todo), `${e.titulo}: la letra ${l} no está presentada (${todo})`);
+    }
+    // A y B genéricas solo valen si el enunciado no nombra los orígenes de otra manera (urnas, cajas).
+    if (I.id === 'bayes' && /urna|caja 1/.test(e.enunciado)) assert.ok(!/P\((A|B)[ )]/.test(todo), `${e.titulo}: A y B sin presentar (${todo})`);
+  }
+  assert.ok(!/N: sale blanca/.test(ejemploDe('Dos cajas').datos.join(' ')));
+  assert.ok(ejemploDe('Salió roja').datos.some(d => /^P\(U2 \| R\)/.test(d)));
+  assert.ok(ejemploDe('Salió azul').datos.some(d => /^P\(U1 \| Z\)/.test(d)));
+});
+test('auditoría 2: la solución de «Ahora tú» dice de dónde salen sus números (pares de dados, aportes de Bayes) y no habla de fallas en las urnas', () => {
+  // Antes: «Los pares que cumplen son 4; (1; 2) y (2; 1) cuentan aparte» para la suma 9; en Bayes, «1000 ÷ (200 + 1000)»
+  // sin decir que es de cada 10 000; con urnas, el 1/2 de la moneda desaparecía sin aviso y el cierre decía «cuánto falla».
+  for (let s = 0; s < 120; s++) {
+    const g = idea('espacio').ahoraTu.generar(s), t = plano(g.solucion.texto);
+    if (s % 3 === 0) {
+      const suma = +plano(g.pregunta).match(/sumen (\d+)/)[1], pares = [...t.matchAll(/\((\d); (\d)\)/g)].map(m => [+m[1], +m[2]]);
+      const lista = pares.slice(0, pares.length - 2);
+      assert.ok(lista.length >= 2 && lista.every(([a, b]) => a + b === suma), `espacio ${s}: ${t}`);
+      assert.equal(lista.length, [1, 2, 3, 4, 5, 6].filter(a => suma - a >= 1 && suma - a <= 6).length, `espacio ${s}: faltan pares`);
+      assert.ok(pares.slice(-2).every(([a, b]) => a + b === suma && a !== b), `espacio ${s}: el par de muestra no suma ${suma}`);
+    }
+    const b = idea('bayes').ahoraTu.generar(s), tb = plano(b.solucion.texto), eb = plano(b.solucion.ecuacion), rb = idea('bayes').resuelve.generar(s);
+    if (/urna/.test(plano(b.pregunta))) { assert.ok(/se cancela/.test(tb), `bayes ${s}: ${tb}`); const [, r1, a1] = plano(b.pregunta).match(/urna 1 tiene (\d+) bolillas? rojas? y (\d+)/); assert.ok(eb.startsWith(`${r1}/${+r1 + +a1} ÷`), `bayes ${s}: ${eb}`); }
+    else if (/salió/.test(plano(b.pregunta))) { assert.ok(/De cada 10 000/.test(tb), `bayes ${s}: ${tb}`); for (const n of eb.split('=')[0].match(/\d+/g)) assert.ok(tb.includes(n), `bayes ${s}: ${n} no está en «${tb}»`); }
+    if (/urna/.test(plano(rb.enunciado))) assert.ok(!/falla/.test(rb.pasos.map(p => plano(p.texto)).join(' ')), `bayes resuelve ${s}: habla de fallas con urnas`);
+  }
+});
+test('auditoría 2: textos puntuales (el premio se «recibe», el menos es «−», ninguna fracción repetida «3/8 = 3/8»)', () => {
+  assert.ok(/recibes 12 soles/.test(ejemploDe('Pagas por jugar').enunciado));
+  for (const I of def.ideas) for (const e of I.ejemplos) {
+    const t = e.solucion.map(p => `${plano(p.texto)} ${plano(p.ecuacion)}`).join(' ');
+    assert.ok(!/(^|[^\d,/])-\d/.test(t), `${e.titulo}: guion en lugar de «−» (${t})`);
+    assert.ok(!/(^|[.:] |\s{2,})(\d+\/\d+) = \2(\s|$)/.test(t), `${e.titulo}: fracción repetida (${t})`);
+  }
+});
+test('auditoría 2: ningún ejemplo dibuja una tarjeta por alumno con la condición ya aplicada (contar daría la respuesta)', () => {
+  // Antes: «No va a danza» encendía los 20 que no van a danza, 10 de ellos con peón: la respuesta 10/20 se contaba en el dibujo.
+  for (const I of def.ideas) for (const e of I.ejemplos.filter(x => x.figura))
+    assert.ok(!escenas(JSON.parse(JSON.stringify(e.figura))).some(x => x.escena === 'tarjetas'), `${e.titulo}: dibuja una tarjeta por alumno`);
+  assert.equal(escenas(JSON.parse(JSON.stringify(ejemploDe('No va a danza').figura)))[0].escena, 'resumen');
+});
+test('auditoría 2: en las mesas de dados, lo favorable va en naranja, como en la teoría (regla 4)', () => {
+  const m = id => def.laboratorio.find(x => x.id === id);
+  const t = m('dados-condicion'), v0 = Object.fromEntries(t.controles.map(c => [c.id, c.inicio ?? c.opciones[0].valor]));
+  const celdas = t.dibujo(v0).datos.filas.flat().filter(c => c && c.resalta);
+  assert.ok(celdas.length > 0 && celdas.every(c => c.color === 'o'));
+  assert.equal(t.controles.find(c => c.id === 's').color, 'c-o');
+  const c3 = m('tres-dados'), w0 = Object.fromEntries(c3.controles.map(c => [c.id, c.inicio ?? c.opciones[0].valor]));
+  assert.equal(c3.dibujo(w0).datos.grupos[0].color, 'c-o');
+});
+test('auditoría 2: en el árbol de «Uno tras otro», el resultado final va en violeta, el color de lo pedido', () => {
+  const d = def.ideas.find(i => i.id === 'reposicion').regla.dibujo;
+  const e = (typeof d === 'function' ? d() : d).datos || (typeof d === 'function' ? d() : d);
+  const h = JSON.stringify(e);
+  assert.match(h, /"fin":"1\/5","cf":"f"/);
+});

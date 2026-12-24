@@ -18,7 +18,7 @@
  *             A lleva un peón (ajedrez, naranja) y B una nota (danza, turquesa). Las zonas fuera de ver van tenues.
  *   resumen   { titulo, filas: [{ ic: 'A' | 'B' | 'AB' | '', t, c }] }   solo los totales de un salón, una fila por grupo
  *             con su ícono (peón, nota o los dos): para una Predice que no debe contarse tarjeta por tarjeta
- *   arbol     { ramas: [{ t, p, c, fin, hijos: [{ t, p, c, fin }] }] }   árbol de dos niveles, rótulo p en cada rama
+ *   arbol     { ramas: [{ t, p, c, fin, hijos: [{ t, p, c, fin, cf }] }] }   árbol de dos niveles, rótulo p en cada rama
  *   fabrica   { a, fa, fb, marcas }   caja de 100 cuadernos: a de la máquina A (naranja), el resto de B (turquesa);
  *             fa y fb fallados de cada una (marcados en carmín si marcas no es false)
  *   ruleta    { sectores: [{ p, t, q, c }] }   ruleta con un sector por valor (ángulo = p · 360°) y su leyenda
@@ -168,7 +168,7 @@
             s += T.linea(140, y1, 210, y2, { grosor: 1.6, color: h.c });
             if (h.p) s += txt(...lado(140, y1, 210, y2, 0.6), h.p, { tam: 12, peso: 700, color: h.c });
             s += txt(214, y2 + 4, h.t, { tam: 12, ancla: 'start', peso: 700, color: h.c });
-            if (h.fin) s += txt(W - 4, y2 + 4, h.fin, { tam: 12, ancla: 'end' });
+            if (h.fin) s += txt(W - 4, y2 + 4, h.fin, { tam: 12, ancla: 'end', ...(h.cf ? { color: h.cf, peso: 700 } : {}) });
           });
         });
         return s;
