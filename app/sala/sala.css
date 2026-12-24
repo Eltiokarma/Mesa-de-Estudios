@@ -1,0 +1,113 @@
+/* La sala: interfaz espacial de Mesa (docs/sala.md). Base común: tokens, escenario, panel, arco, consola y mesa.
+   Todo vive bajo html[data-interfaz="sala"] o dentro de .sala, así que la interfaz de siempre no cambia si no se activa.
+   Regla 4 de CLAUDE.md: la luz del curso (--luz) es de la cáscara; dentro de un dibujo solo mandan los colores de variables. */
+@font-face{font-family:Archivo;src:url(fuentes/Archivo-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Archivo;src:url(fuentes/Archivo-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  /* Tinta y superficies. Los paneles son casi opacos: el texto no depende de lo que haya detrás (AA medido en sala.test.js). */
+  --s-tinta:#f4efe8; --s-tinta-2:#cdc5ba; --s-tinta-3:#aaa196;
+  --s-noche:#14110f; --s-panel:#231f1c; --s-panel-2:#2e2925; --s-hueco:#191614;
+  --s-filo:rgba(255,240,220,.16); --s-filo-2:rgba(255,240,220,.30);
+  --s-bien:#8fd6a4; --s-mal:#ff9c8f; --s-aviso:#f2c76b;
+  /* Escalas cerradas: espacio 4 8 12 16 24 32 48 64 · texto 12 14 16 18 20 24 30 36 48 · radio 8 12 20 píldora. */
+  --s-r1:8px; --s-r2:12px; --s-r3:20px; --s-toque:44px;
+  --s-micro:120ms; --s-corto:200ms; --s-medio:320ms; --s-largo:480ms;
+  --s-llegar:cubic-bezier(0,0,.2,1); --s-irse:cubic-bezier(.4,0,1,1); --s-trasladar:cubic-bezier(.4,0,.2,1);
+  --s-letra:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  /* Luz del cuarto: neutra en la entrada, propia en cada curso. */
+  --luz:#f0cfa4; --luz-tinta:#231507; --cuarto:#1c1714;
+}
+[data-sala-curso="fisica"]{--luz:#b9b4ff;--luz-tinta:#17123f;--cuarto:#181725}
+[data-sala-curso="quimica"]{--luz:#93dcb8;--luz-tinta:#07261a;--cuarto:#111f1a}
+[data-sala-curso="algebra"]{--luz:#9ccbff;--luz-tinta:#07213d;--cuarto:#121c28}
+[data-sala-curso="aritmetica"]{--luz:#f5c56f;--luz-tinta:#2b1a02;--cuarto:#231a10}
+[data-sala-curso="geometria"]{--luz:#ffb3bd;--luz-tinta:#3b0d16;--cuarto:#261719}
+[data-sala-curso="trigonometria"]{--luz:#ffb58a;--luz-tinta:#371603;--cuarto:#251812}
+[data-sala-curso="razonamiento-matematico"]{--luz:#e8dc7a;--luz-tinta:#262002;--cuarto:#201e10}
+[data-sala-curso="razonamiento-verbal"]{--luz:#86dbe0;--luz-tinta:#04272a;--cuarto:#0f2022}
+
+/* ---------- Escenario ---------- */
+.sala{position:fixed;inset:0;overflow:hidden;background:var(--cuarto);color:var(--s-tinta);font:16px/1.45 var(--s-letra);color-scheme:dark;
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;-webkit-tap-highlight-color:transparent;isolation:isolate}
+.sala *{box-sizing:border-box}
+.sala a{color:inherit}
+.sala button{font:inherit;color:inherit;cursor:pointer}
+.sala :focus-visible{outline:2px solid var(--s-tinta);outline-offset:3px;border-radius:var(--s-r1)}
+.sala-cielo{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--cuarto)}
+.sala-fondo{position:absolute;inset:-4%;background:var(--fondo) center/cover no-repeat;opacity:0;transition:opacity var(--s-largo) linear}
+.sala-fondo.on{opacity:1}
+.sala-camara{position:absolute;inset:0;transform:translate3d(var(--px,0),0,0) scale(var(--acerca,1));transform-origin:50% 58%;transition:transform var(--s-largo) var(--s-trasladar)}
+.sala[data-nivel="curso"]{--acerca:1.12}.sala[data-nivel="unidad"]{--acerca:1.3}.sala[data-nivel="dentro"]{--acerca:1.4}
+/* Arriba y abajo se apaga el cuarto para que el título y la consola se lean sobre cualquier imagen. */
+.sala-cielo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,9,.72) 0,rgba(12,10,9,.12) 26%,rgba(12,10,9,.10) 60%,rgba(12,10,9,.78) 100%)}
+.sala[data-nivel="dentro"] .sala-cielo::after{background:rgba(12,10,9,.62)}
+
+.sala-cab{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 0;min-height:68px}
+.sala-cab .tx{flex:1;min-width:0}
+.sala-cab .ruta{margin:0;font-size:14px;color:var(--s-tinta-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sala-cab h1{margin:0;font-size:24px;line-height:1.15;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.sala-piso{position:relative;min-height:0}
+
+/* ---------- Botones ---------- */
+.s-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--s-filo-2);
+  background:var(--s-panel-2);color:var(--s-tinta);font-weight:700;text-decoration:none;transition:background var(--s-micro) linear}
+.s-btn:hover{background:#3a342f}.s-btn:active{background:#47403a}
+.s-btn.pri{background:var(--luz);color:var(--luz-tinta);border-color:transparent}
+.s-btn.pri:hover{background:color-mix(in oklab,var(--luz) 88%,#fff)}.s-btn.pri:active{background:color-mix(in oklab,var(--luz) 86%,#000)}
+.s-red{flex:none;width:var(--s-toque);height:var(--s-toque);min-height:0;padding:0;border-radius:50%}
+.s-red svg,.s-ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- Panel ---------- */
+.s-panel{background:linear-gradient(180deg,var(--s-panel-2),var(--s-panel) 40%);border:1px solid var(--s-filo);border-top-color:var(--s-filo-2);border-radius:var(--s-r3);
+  box-shadow:0 24px 48px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.4);color:var(--s-tinta)}
+
+/* ---------- Arco de paneles ---------- */
+.arco{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 44%;touch-action:pan-y;user-select:none;-webkit-user-select:none;--pw:264px;--ph:380px}
+.arco:focus{outline:none}
+.arco-riel{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;list-style:none;margin:0;padding:0}
+.arco-item{position:absolute;width:var(--pw);height:var(--ph);left:calc(var(--pw)/-2);top:calc(var(--ph)/-2);transform-style:preserve-3d;backface-visibility:hidden}
+.arco-item[hidden]{display:none}
+.arco-panel{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;text-decoration:none;cursor:pointer}
+.arco-panel .fig{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}
+.arco-panel .fig img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.arco-panel .pie{padding:12px 16px 16px;display:grid;gap:4px}
+.arco-panel .t{font-size:20px;line-height:1.2;font-weight:700;text-wrap:balance;hyphens:auto}
+.arco-panel .d{font-size:14px;line-height:1.35;color:var(--s-tinta-2)}
+.arco-panel::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#0c0a09;opacity:var(--lejos,0);pointer-events:none}
+.arco-item.centro .arco-panel{border-color:color-mix(in oklab,var(--luz) 60%,transparent)}
+.arco-panel .abre{margin-top:8px}
+.arco-item:not(.centro) .abre{visibility:hidden}
+@media (min-width:720px){.arco{--pw:300px;--ph:min(56dvh,440px)}.arco-panel .t{font-size:24px}}
+@media (max-width:719px){.arco{--pw:min(68vw,272px);--ph:min(52dvh,400px);perspective:900px}}
+
+/* ---------- Consola: el mando de abajo ---------- */
+.consola{display:grid;gap:8px;justify-items:center;padding:8px 12px calc(12px + env(safe-area-inset-bottom))}
+.consola .mando{display:flex;align-items:center;gap:8px;width:min(100%,440px)}
+.consola .mando .lugar{flex:1;min-width:0;text-align:center;font-weight:700;line-height:1.2}
+.consola .mando .lugar small{display:block;font-weight:400;font-size:14px;color:var(--s-tinta-2)}
+.consola .barra-s{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;width:min(100%,440px);padding:4px;border-radius:var(--s-r3);
+  background:var(--s-hueco);border:1px solid var(--s-filo)}
+.consola .barra-s a,.consola .barra-s button{display:grid;justify-items:center;align-content:center;gap:4px;min-height:56px;padding:4px 2px;border:0;border-radius:16px;background:none;
+  color:var(--s-tinta-2);font-size:12px;line-height:1.1;text-decoration:none;transition:background var(--s-micro) linear,color var(--s-micro) linear}
+.consola .barra-s a:hover,.consola .barra-s button:hover{background:var(--s-panel-2);color:var(--s-tinta)}
+.consola .barra-s [aria-current]{background:var(--s-panel-2);color:var(--luz);font-weight:700}
+@media (min-width:720px){.consola .barra-s{width:min(100%,560px)}.consola .barra-s a,.consola .barra-s button{font-size:14px}}
+
+/* ---------- Objeto que se gira ---------- */
+.objeto{position:relative;touch-action:pan-y;cursor:grab;background-repeat:no-repeat;outline-offset:0}
+.objeto:active{cursor:grabbing}
+
+/* ---------- Mesa: la escena al centro, los indicadores a los lados y los mandos al frente ---------- */
+.mesa{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;padding:12px 16px 16px;display:grid;gap:12px;align-content:start}
+.mesa-escena{position:relative;min-height:240px}
+.mesa-lado{padding:16px}
+.mesa-mando{padding:12px;display:grid;gap:12px}
+@media (min-width:960px){.mesa{grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px 32px;max-width:1280px;margin:0 auto}
+  .mesa-escena{grid-column:1;grid-row:1/span 2;min-height:420px}.mesa-lado,.mesa-mando{grid-column:2}}
+
+/* ---------- Entrar es acercarse, volver es alejarse ---------- */
+.sala-fantasma{position:absolute;inset:0;pointer-events:none;z-index:2}
+@media (prefers-reduced-motion:reduce){
+  .sala-camara,.sala-fondo{transition:none}.sala-camara{transform:none}
+}
+.sala-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
