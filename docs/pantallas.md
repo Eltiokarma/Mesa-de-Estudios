@@ -28,7 +28,11 @@ Gerson las vio el 24 de diciembre y eligió: «Todas menos la 2». Van tal como 
 
 ## Lo construido (24 dic 2026, app v350)
 
-1. **Ejemplos.** La solución, la respuesta y la fuente van plegadas en «Ver cómo se resuelve». La idea se elige en una barra igual a la del laboratorio: «Idea 1 de 6», flechas y «Cambiar», que abre la lista. Una idea sin predecir dice ahí «se abre después de su predicción». El dibujo queda a la vista: se revisaron 5787 ejemplos y 57 tenían en el dibujo un número de su respuesta; las 14 coincidencias miradas a mano eran marcas de ejes, relojes o datos.
+1. **Ejemplos.** La solución, la respuesta y la fuente van plegadas en «Ver cómo se resuelve». La idea se elige en una barra igual a la del laboratorio: «Idea 1 de 6», flechas y «Cambiar», que abre la lista. Una idea sin predecir dice ahí «se abre después de su predicción». El dibujo queda a la vista: una búsqueda automática sobre 5787 ejemplos encontró 57 con un número de su respuesta en el dibujo. Los 57 se miraron uno por uno el 24 dic, con la solución plegada:
+   - **Dos delatan la respuesta:** ángulo trigonométrico, «Minutos y decimales», ejemplos 2 (4° 30′) y 5 (1° 15′). La marca de la lupa cae sobre el rótulo del minuto que se pide. Arreglo sugerido: en esos dos, la regla sin los rótulos 15′, 30′ y 45′.
+   - **Cuatro dudosos, se leen o se estiman con la escala:** ondas mecánicas, longitud de onda 3 y ondas estacionarias 2; funciones trigonométricas, amplitud y período 12 (la rueda está a la altura de la escala); caída libre 10 (el eje termina justo en la altura máxima).
+   - **Los otros 51 no delatan nada:** marcas de ejes, relojes en la hora de partida, bolillas numeradas, datos del enunciado o gráficas que hay que leer.
+   - La búsqueda no ve respuestas de una sola cifra ni en palabras.
 2. **Práctica y simulacro.** No se hizo: los datos siguen a la vista.
 3. **Lápiz y papel.** Alternativas plegadas en «Ver alternativas», también en los papeles de lectura. La hoja impresa las muestra siempre, estén abiertas o no: la lista va después del `<details>` y solo se esconde en `@media screen`. La indicación de los nueve papeles de lectura ya no pide taparlas en pantalla, solo en la hoja.
 4. **Ideas en computadora.** 1120 px de ancho y dibujo de hasta 420 px (en ventanas angostas, 42 % de la tarjeta).
