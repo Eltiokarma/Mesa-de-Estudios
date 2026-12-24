@@ -92,3 +92,11 @@ test('el pan muestra la vertical y el ángulo x en carmín', () => {
   assert.match(s, />vertical</);
   assert.match(s, /<path d="[^"]+" fill="none" stroke="var\(--c-h\)" stroke-width="2.5"\/>/);
 });
+
+// 24 dic: con la solución plegada, la rueda a la altura de un eje numerado ya mostraba el rango.
+test('y.sinNumeros quita solo los números del eje vertical', () => {
+  const d = { x: { min: 0, max: 2 * PI, cada: 2 }, y: { min: 0, max: 24, paso: 4 }, objeto: { tipo: 'rueda', r: 7, cy: 9, ang: 270, suelo: 0 } };
+  const con = P.dibujar(d), sin = P.dibujar({ ...d, y: { ...d.y, sinNumeros: true } });
+  for (const v of [4, 8, 12, 16, 20, 24]) { assert.ok(con.includes(`>${v}<`), String(v)); assert.ok(!sin.includes(`>${v}<`), String(v)); }
+  assert.ok(sin.includes('>2π<'), 'el eje x conserva sus marcas');
+});

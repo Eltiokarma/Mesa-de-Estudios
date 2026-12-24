@@ -52,7 +52,7 @@ const enControles = (ctr, v, donde) => {
 const migrado = (u, mesa, valores) => { const est = { coleccion: [{ id: 'x', unidad: u, mesa, nombre: 'mío', valores: Object.assign({}, valores) }] }; A.migrar(est); return est; };
 
 test('las reglas son las de la etapa 18 más las de antes, una por idea de VIEJOS', () => {
-  assert.deepEqual(Object.keys(A.JUEGOS_CAMBIADOS).sort(), OTRAS.concat(Object.keys(VIEJOS), E19, E19B).sort());
+  assert.deepEqual(Object.keys(A.JUEGOS_CAMBIADOS).sort(), OTRAS.concat(Object.keys(VIEJOS), E19, E19B, ['razonamiento-matematico.transformaciones-de-figuras', 'trigonometria.conicas', 'aritmetica.probabilidades']).sort());
   for (const [u, ideas] of Object.entries(VIEJOS)) {
     assert.deepEqual(Object.keys(A.JUEGOS_CAMBIADOS[u]).sort(), Object.keys(ideas).concat(Object.keys(MESAS[u] || {})).sort(), u);
     for (const id of Object.keys(ideas)) assert.ok(unidad(u).ideas.find(i => i.id === id).juega, `${u}/${id}: la idea sigue con su juego`);

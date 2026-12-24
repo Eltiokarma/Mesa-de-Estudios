@@ -1,0 +1,87 @@
+{
+  "titulo": "Cónicas: práctica: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "El borde de una mesa redonda, dibujado en un plano con medidas en decímetros, cumple x² + y² + 2x − 8y − 47 = 0. ¿Cuánto mide el radio de la mesa? Datos: Completar el cuadrado: x² + bx = (x + b/2)² − (b/2)². Circunferencia de centro (h; k) y radio r: (x − h)² + (y − k)² = r². Alternativas: A) 16 dm   B) 5 dm   C) 8 dm   D) 64 dm",
+      "respuesta": "C) 8 dm",
+      "pasos": [
+        "Al completar los cuadrados queda (x + 1)² + (y − 4)² = 64.",
+        "El radio es la raíz de 64: 8 dm."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "El perfil de un horno solar sigue la parábola y² = −20x, con las medidas en decímetros. ¿Dónde está el foco, donde se concentra la luz? Datos: Parábola con vértice en el origen: x² = 4py, con foco (0; p) y directriz y = −p. Con el foco en el eje x, la parábola es y² = 4px. Alternativas: A) (−10; 0)   B) (−20; 0)   C) (5; 0)   D) (0; −5)   E) (−5; 0)",
+      "respuesta": "E) (−5; 0)",
+      "pasos": [
+        "El número que acompaña a x es 4p = −20, así que p = −5.",
+        "El foco es (−5; 0)."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Una pista de patinaje tiene forma de elipse: x²/225 + y²/289 = 1, en metros. En sus focos hay dos luces. ¿Qué distancia separa las dos luces? Datos: Elipse: x²/a² + y²/b² = 1 con b² = a² − c², y los focos a c del centro. Alternativas: A) 16 m   B) 34 m   C) 8 m   D) 30 m",
+      "respuesta": "A) 16 m",
+      "pasos": [
+        "El número mayor es a² = 289 y el menor, b² = 225: c² = 289 − 225 = 64.",
+        "c = 8, y las luces están a 2c = 16 m."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Un espejo tiene el corte de la hipérbola y²/225 − x²/64 = 1, en centímetros. ¿A qué distancia del centro está cada foco? Datos: Hipérbola: x²/a² − y²/b² = 1 con c² = a² + b², y los focos a c del centro. Alternativas: A) 17 cm   B) 15 cm   C) 23 cm   D) 289 cm",
+      "respuesta": "A) 17 cm",
+      "pasos": [
+        "En la hipérbola, c² = 225 + 64 = 289.",
+        "Cada foco está a 17 cm del centro."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Una regla sigue la recta y = x + n y se apoya en un disco de borde x² + y² = 8, por encima del centro. ¿Cuánto vale n? Datos: Para cortar una recta con una curva, se reemplaza la recta en la ecuación de la curva. Una ecuación de segundo grado tiene una raíz doble si su discriminante vale 0. Alternativas: A) 8   B) 4   C) 16   D) 2",
+      "respuesta": "B) 4",
+      "pasos": [
+        "Al reemplazar: x² + (x + n)² = 8, es decir, 2x² + 2nx + n² − 8 = 0.",
+        "Δ = 4n² − 8(n² − 8) = 0 da n² = 16, y por encima del centro n = 4."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "El contorno de una pieza cumple 5x² − 8xy + 5y² − 6 = 0. ¿Qué cónica es? Datos: Ecuación general: Ax² + Bxy + Cy² + Dx + Ey + G = 0. Con I = B² − 4AC: si I < 0, elipse; si I = 0, parábola; si I > 0, hipérbola. Alternativas: A) una hipérbola   B) una parábola   C) una circunferencia   D) una elipse",
+      "respuesta": "D) una elipse",
+      "pasos": [
+        "I = 64 − 100 = −36.",
+        "I es negativo: es una elipse."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Un arco parabólico mide 20 m de ancho en el suelo y 10 m de alto en el centro. ¿A qué altura está el arco a 7 m de uno de sus pies? Datos: Parábola con vértice en el origen: x² = 4py, con foco (0; p) y directriz y = −p. Si el vértice está en (h; k), x pasa a x − h e y, a y − k. Alternativas: A) 0,9 m   B) 5,1 m   C) 10 m   D) 9,1 m   E) 7 m",
+      "respuesta": "D) 9,1 m",
+      "pasos": [
+        "Con el vértice en (0; 10), el arco pasa por (10; 0), así que x² = 4p(y − 10) con 4p = −10.",
+        "A 7 m del pie, x = 3, y la altura es 9,1 m."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Un asteroide gira alrededor del Sol en una elipse de semieje mayor 400 millones de km y excentricidad 0,25. El Sol está en un foco. ¿Cuánto mide su menor distancia al Sol? Datos: Excentricidad: e = c/a. Las distancias menor y mayor a un foco están en los extremos del eje mayor. Alternativas: A) 100 millones de km   B) 399,75 millones de km   C) 400 millones de km   D) 500 millones de km   E) 300 millones de km",
+      "respuesta": "E) 300 millones de km",
+      "pasos": [
+        "c = e · a = 0,25 · 400 = 100.",
+        "La menor distancia es a − c = 400 − 100 = 300 millones de km."
+      ]
+    }
+  ]
+}

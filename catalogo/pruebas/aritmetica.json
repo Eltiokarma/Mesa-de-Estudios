@@ -626,6 +626,30 @@
     "CJ-carroll-olvida-una-condicion": {
       "respaldo": "hipotesis",
       "describe": "Usa una sola de las dos características: resta del total sin mirar el otro grupo"
+    },
+    "PRB-suma-al-menos": {
+      "respaldo": "hipotesis",
+      "describe": "Para «al menos uno» con dos dados suma la probabilidad de cada dado y cuenta dos veces el par en que salen los dos"
+    },
+    "PRB-los-dos": {
+      "respaldo": "hipotesis",
+      "describe": "Responde la probabilidad de que pasen las dos cosas a la vez, no la de al menos una"
+    },
+    "PRB-ninguno": {
+      "respaldo": "hipotesis",
+      "describe": "Responde la probabilidad del evento contrario (ninguno) en lugar de la de al menos uno"
+    },
+    "PRB-base": {
+      "respaldo": "hipotesis",
+      "describe": "Responde la parte que aporta un origen de todo, sin usar que el resultado ya se vio (olvida la condición)"
+    },
+    "PRB-inversa": {
+      "respaldo": "hipotesis",
+      "describe": "Confunde P(dañada | origen) con P(origen | dañada)"
+    },
+    "PRB-otro-origen": {
+      "respaldo": "hipotesis",
+      "describe": "Hace bien la cuenta de Bayes, pero responde la parte del otro origen"
     }
   },
   "pares": [
@@ -4171,6 +4195,142 @@
             "texto": "15 postulantes",
             "valor": 15,
             "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "prb-01",
+      "plantilla": "probabilidades",
+      "unidad": "aritmetica.probabilidades",
+      "nombreUnidad": "Probabilidades",
+      "mide": "«Al menos uno» con dos dados: lo contrario es que ninguno cumpla, y no se suman las dos probabilidades",
+      "A": {
+        "enunciado": "Se lanzan dos dados, uno rojo y uno verde. ¿Cuál es la probabilidad de que en al menos uno de los dos salga 6?",
+        "datos": {
+          "k": 6,
+          "modelo": {
+            "modo": "igual"
+          }
+        },
+        "opciones": [
+          {
+            "texto": "1/3",
+            "valor": 0.3333333333333333,
+            "error": "PRB-suma-al-menos"
+          },
+          {
+            "texto": "25/36",
+            "valor": 0.6944444444444444,
+            "error": "PRB-ninguno"
+          },
+          {
+            "texto": "11/36",
+            "valor": 0.3055555555555556,
+            "correcta": true
+          },
+          {
+            "texto": "1/36",
+            "valor": 0.027777777777777776,
+            "error": "PRB-los-dos"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Se lanzan dos dados, uno rojo y uno verde. ¿Cuál es la probabilidad de que en al menos uno de los dos salga un número mayor que 4?",
+        "datos": {
+          "k": 4,
+          "modelo": {
+            "modo": "mayor"
+          }
+        },
+        "opciones": [
+          {
+            "texto": "1/9",
+            "valor": 0.1111111111111111,
+            "error": "PRB-los-dos"
+          },
+          {
+            "texto": "5/9",
+            "valor": 0.5555555555555556,
+            "correcta": true
+          },
+          {
+            "texto": "4/9",
+            "valor": 0.4444444444444444,
+            "error": "PRB-ninguno"
+          },
+          {
+            "texto": "2/3",
+            "valor": 0.6666666666666666,
+            "error": "PRB-suma-al-menos"
+          }
+        ]
+      }
+    },
+    {
+      "par": "prb-02",
+      "plantilla": "probabilidades",
+      "unidad": "aritmetica.probabilidades",
+      "nombreUnidad": "Probabilidades",
+      "mide": "Bayes con dos orígenes: entre lo que salió mal, la parte que aporta cada origen (no su parte del total ni su porcentaje de falla)",
+      "A": {
+        "enunciado": "Un laboratorio recibe muestras de dos clínicas. La clínica A envía el 30 % de las muestras y el 6 % de las suyas llega dañada; la clínica B envía el resto y el 2 % de las suyas llega dañada. Una muestra llegó dañada. ¿Cuál es la probabilidad de que venga de la clínica A?",
+        "datos": {
+          "pa": 30,
+          "da": 6,
+          "db": 2
+        },
+        "opciones": [
+          {
+            "texto": "3/10",
+            "valor": 0.3,
+            "error": "PRB-base"
+          },
+          {
+            "texto": "7/16",
+            "valor": 0.4375,
+            "error": "PRB-otro-origen"
+          },
+          {
+            "texto": "9/16",
+            "valor": 0.5625,
+            "correcta": true
+          },
+          {
+            "texto": "3/50",
+            "valor": 0.06,
+            "error": "PRB-inversa"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una tienda recibe cajas de dos almacenes. El almacén A envía el 20 % de las cajas y el 9 % de las suyas llega golpeada; el almacén B envía el resto y el 3 % de las suyas llega golpeada. Una caja llegó golpeada. ¿Cuál es la probabilidad de que venga del almacén A?",
+        "datos": {
+          "pa": 20,
+          "da": 9,
+          "db": 3
+        },
+        "opciones": [
+          {
+            "texto": "4/7",
+            "valor": 0.5714285714285714,
+            "error": "PRB-otro-origen"
+          },
+          {
+            "texto": "3/7",
+            "valor": 0.42857142857142855,
+            "correcta": true
+          },
+          {
+            "texto": "9/100",
+            "valor": 0.09,
+            "error": "PRB-inversa"
+          },
+          {
+            "texto": "1/5",
+            "valor": 0.2,
+            "error": "PRB-base"
           }
         ]
       }

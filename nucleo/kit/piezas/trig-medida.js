@@ -8,6 +8,7 @@
  *                mismo cero y están a escala: el grado centesimal mide 9/10 del sexagesimal.
  *     datos = { objeto: 'lupa', desde: 2,        el grado donde empieza la fila de arriba (de `desde`° a `desde + 1`°)
  *               min: 45, rotulo: '2° 45′',       la aguja, en minutos sexagesimales, y su rótulo (arriba, en carmín)
+ *               sinMinutos: true,                quita los números 15′, 30′ y 45′ (cuando leerlos ya es la respuesta)
  *               cen: true,                       dibuja también la fila centesimal (solo con desde: 0)
  *               rotuloCen: '50ᵐ',                rótulo de la aguja en la fila centesimal (abajo, en turquesa)
  *               colorRotulo: 'tinta' }           el color del rótulo de arriba, si no es carmín («?»)
@@ -70,7 +71,7 @@
     s += linea([LX0, YS], [LX0 + LARGO, YS], trazo('h', 2));
     for (let m = 0; m <= 60; m += 5) s += linea([xMin(m), YS], [xMin(m), YS - (m % 60 === 0 ? 22 : m % 15 === 0 ? 14 : 8)], trazo('h', m % 15 === 0 ? 2.5 : 1.5));
     cajas.push(caja(LX0, YS - 33, `${desde}°`, { color: 'h' }), caja(LX0 + LARGO, YS - 33, `${desde + 1}°`, { color: 'h' }));
-    for (const m of [15, 30, 45]) if (!cen || !Number.isFinite(min) || Math.abs(min - m) > 6) cajas.push(caja(xMin(m), YS + 13, `${m}′`, { tam: 14, peso: 400, color: 'h' }));
+    if (!d.sinMinutos) for (const m of [15, 30, 45]) if (!cen || !Number.isFinite(min) || Math.abs(min - m) > 6) cajas.push(caja(xMin(m), YS + 13, `${m}′`, { tam: 14, peso: 400, color: 'h' }));
     if (cen) {
       s += linea([LX0, YC], [xCen(100), YC], trazo('i', 2));
       for (let m = 0; m <= 100; m += 10) s += linea([xCen(m), YC], [xCen(m), YC + (m % 100 === 0 ? 22 : m % 50 === 0 ? 14 : 8)], trazo('i', m % 50 === 0 ? 2.5 : 1.5));

@@ -207,3 +207,19 @@ según el papel (violeta para lo seguro; en la mesa, naranja para la referencia 
 | `sobres` | Tres o cuatro sobres de la rifa con su monto escrito | El monto se lee en el sobre |
 | `mesa` (redonda) | Mesa vista desde arriba, con platos de chairo y una cuchara junto a la mano derecha de cada uno | La cuchara va del lado derecho de quien mira al centro |
 | `mesa` (cuadrada) | Carpetas juntas en cuadrado, con un cartel de número en cada silla | Los carteles de dos lados no se tocan en las esquinas |
+
+## 13. Probabilidades: el peón y la máquina de cuadernos
+
+24 de diciembre de 2026. Karma pidió vectores para los dos objetos de prueba de la unidad rehecha
+(`contenido/teoria/aritmetica/probabilidades.js`). Hoy los dibuja con el trazo del kit la pieza
+`nucleo/kit/piezas/arit-azar.js`. El lector en frío no los reconoció: el peón le pareció una cerradura y la máquina,
+una cámara de fotos. Los redibujó el auditor, pero siguen siendo de prueba. Los dos van en un solo color
+(`currentColor`): el color lo pone la pieza (naranja para A, turquesa para B), porque cada uno es una variable.
+
+| Objeto | Dónde se ve | Tamaño en pantalla | Qué no puede cambiar |
+| --- | --- | --- | --- |
+| **Peón de ajedrez** (ícono de «va a ajedrez») | Tarjetas del salón en «O, y, no» y «Saber algo achica el total»: escenas `tarjetas` y `resumen` | Unos 10 × 12 px, junto a una nota musical del mismo tamaño (danza) | Se reconoce a 10 px y en un solo color; no se confunde con la nota ni con una cerradura; la silueta clásica: cabeza redonda, collar, cuerpo que se abre y base ancha |
+| **Máquina de cuadernos** (máquina A y máquina B) | Escena `fabrica` de «De dónde viene un fallado» (Bayes): Lee, Juega, Predice, Mira y La regla | Unos 40 × 30 px, con su rótulo «máquina A» o «máquina B» a la derecha, que pone el kit | Se lee como una máquina de fábrica que saca cuadernos, no como una cámara; sin texto dentro; deja ver de qué lado sale el cuaderno |
+
+Cómo entregarlo: un SVG por objeto (`viewBox` propio, trazos o rellenos en `currentColor`, sin texto). Va en
+`app/ilustraciones/` o donde diga la pieza, que lo cargará en lugar del trazo de prueba, y se marca sin `data-prueba`.

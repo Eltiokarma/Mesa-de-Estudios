@@ -302,7 +302,7 @@
       "potencial_visual": "medio",
       "grado": 5,
       "requiere": ["aritmetica.analisis-combinatorio", "aritmetica.conjuntos"],
-      "plantillas": ["probabilidad-dados", "probabilidad-conteo"],
+      "plantillas": ["probabilidades", "probabilidad-dados", "probabilidad-conteo"],
       "investigacion": "docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md"
     },
     {

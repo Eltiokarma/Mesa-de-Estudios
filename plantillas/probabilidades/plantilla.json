@@ -1,0 +1,23 @@
+{
+  "id": "probabilidades",
+  "titulo": "Probabilidades: casos, o y no, condición, uno tras otro, origen y promedio",
+  "formato": "predicciones",
+  "unidades": [
+    "aritmetica.probabilidades"
+  ],
+  "temas": [
+    "Experimento aleatorio y espacio muestral",
+    "Eventos y álgebra de eventos",
+    "Probabilidad clásica y frecuencial",
+    "Eventos excluyentes e independientes",
+    "Probabilidad condicional",
+    "Probabilidad total y Bayes",
+    "Variable aleatoria discreta y esperanza"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

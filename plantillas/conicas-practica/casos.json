@@ -1,0 +1,187 @@
+{
+  "plantilla": "conicas-practica",
+  "nota": "Un caso por tipo (18 tipos, seis ideas). entrada: la idea y el tipo que da generar(semilla, { idea }); esperado.texto: el texto de la alternativa que cumple.",
+  "verificacion": "Camino aparte (23 dic 2026; la función «esperado» de generador.test.js): recorre cada curva punto por punto, mide distancias, interpola el arco por tres puntos y prueba los puntos en las ecuaciones propuestas, sin las fórmulas del generador; no mira cuál marca el generador.",
+  "casos": [
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "lugar-geometrico",
+        "tipo": "radio"
+      },
+      "esperado": {
+        "texto": "4 dm"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "lugar-geometrico",
+        "tipo": "diametro"
+      },
+      "esperado": {
+        "texto": "(x − 3)² + (y + 2)² = 100"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "lugar-geometrico",
+        "tipo": "cercano"
+      },
+      "esperado": {
+        "texto": "3 km"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "lugar-parabola",
+        "tipo": "foco"
+      },
+      "esperado": {
+        "texto": "(0; 4)"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "lugar-parabola",
+        "tipo": "ancho"
+      },
+      "esperado": {
+        "texto": "48 cm"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "lugar-parabola",
+        "tipo": "arco"
+      },
+      "esperado": {
+        "texto": "9 m"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "elipse",
+        "tipo": "focal"
+      },
+      "esperado": {
+        "texto": "12 m"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "elipse",
+        "tipo": "cuerda"
+      },
+      "esperado": {
+        "texto": "78 dm"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "elipse",
+        "tipo": "orbita"
+      },
+      "esperado": {
+        "texto": "300 millones de km"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "hiperbola",
+        "tipo": "centro-foco"
+      },
+      "esperado": {
+        "texto": "10 cm"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "hiperbola",
+        "tipo": "estaciones"
+      },
+      "esperado": {
+        "texto": "50"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "hiperbola",
+        "tipo": "asintota"
+      },
+      "esperado": {
+        "texto": "4/3"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "recta-tangente",
+        "tipo": "cortes"
+      },
+      "esperado": {
+        "texto": "uno"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "recta-tangente",
+        "tipo": "tangente"
+      },
+      "esperado": {
+        "texto": "8"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "recta-tangente",
+        "tipo": "contacto"
+      },
+      "esperado": {
+        "texto": "(4; 8)"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "rotacion-ecuacion-general",
+        "tipo": "indicador"
+      },
+      "esperado": {
+        "texto": "−64"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "rotacion-ecuacion-general",
+        "tipo": "clase"
+      },
+      "esperado": {
+        "texto": "una parábola"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "rotacion-ecuacion-general",
+        "tipo": "semieje"
+      },
+      "esperado": {
+        "texto": "4 cm"
+      }
+    }
+  ]
+}

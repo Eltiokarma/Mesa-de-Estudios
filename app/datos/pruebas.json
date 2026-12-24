@@ -1615,6 +1615,30 @@
     "CJ-carroll-olvida-una-condicion": {
      "respaldo": "hipotesis",
      "describe": "Usa una sola de las dos características: resta del total sin mirar el otro grupo"
+    },
+    "PRB-suma-al-menos": {
+     "respaldo": "hipotesis",
+     "describe": "Para «al menos uno» con dos dados suma la probabilidad de cada dado y cuenta dos veces el par en que salen los dos"
+    },
+    "PRB-los-dos": {
+     "respaldo": "hipotesis",
+     "describe": "Responde la probabilidad de que pasen las dos cosas a la vez, no la de al menos una"
+    },
+    "PRB-ninguno": {
+     "respaldo": "hipotesis",
+     "describe": "Responde la probabilidad del evento contrario (ninguno) en lugar de la de al menos uno"
+    },
+    "PRB-base": {
+     "respaldo": "hipotesis",
+     "describe": "Responde la parte que aporta un origen de todo, sin usar que el resultado ya se vio (olvida la condición)"
+    },
+    "PRB-inversa": {
+     "respaldo": "hipotesis",
+     "describe": "Confunde P(dañada | origen) con P(origen | dañada)"
+    },
+    "PRB-otro-origen": {
+     "respaldo": "hipotesis",
+     "describe": "Hace bien la cuenta de Bayes, pero responde la parte del otro origen"
     }
    },
    "pares": [
@@ -5453,6 +5477,30 @@
     "TP-01-area": {
      "respaldo": "parcial",
      "describe": "Calcula el área (cuenta cuadritos) en vez del contorno"
+    },
+    "TF-25-solo-radios": {
+     "respaldo": "parcial",
+     "describe": "Cuenta las vueltas como R/r: mide solo el borde que toca, no el camino del centro (examen SAT de 1982)"
+    },
+    "TF-25-dos-veces": {
+     "respaldo": "hipotesis",
+     "describe": "Toma el diámetro de la rueda fija en vez de su radio: 2R/r vueltas"
+    },
+    "TF-25-dos-de-mas": {
+     "respaldo": "hipotesis",
+     "describe": "Suma una vuelta por cada lado de la rueda fija: R/r + 2"
+    },
+    "TF-19-perimetro-por-k2": {
+     "respaldo": "parcial",
+     "describe": "Multiplica el perímetro por la razón de áreas (k²) en vez de por k"
+    },
+    "TF-17-mitad": {
+     "respaldo": "hipotesis",
+     "describe": "Multiplica por k² y luego divide entre 2, como si la mitad compensara el exceso"
+    },
+    "TF-19-da-razon": {
+     "respaldo": "hipotesis",
+     "describe": "Da la razón de áreas (k²) como si fuera el perímetro pedido"
     },
     "RU-vueltas-del-eje": {
      "respaldo": "hipotesis",

@@ -159,3 +159,11 @@ test('rueda: desde dos pitas, el rótulo del ángulo va dentro de la abertura de
     assert.ok(a > 5 && a < pitas * UNO - 5, `${radio} cm, ${pitas} pitas: «${rotulo}» a ${a.toFixed(0)}°, fuera de 0°–${(pitas * UNO).toFixed(0)}°`);
   }
 });
+
+// 24 dic: con la solución plegada, «4,5°» sobre la rayita 30′ ya era la respuesta.
+test('lupa: sinMinutos quita solo los números de los minutos', () => {
+  const d = { objeto: 'lupa', desde: 4, min: 30, rotulo: '4,5°' }, con = P.dibujar(d, {}), sin = P.dibujar({ ...d, sinMinutos: true }, {});
+  for (const m of ['15′', '30′', '45′']) { assert.ok(con.includes(`>${m}<`), m); assert.ok(!sin.includes(`>${m}<`), m); }
+  for (const t of ['4°', '5°', '4,5°']) assert.ok(sin.includes(`>${t}<`), t);
+  assert.equal((sin.match(/<line/g) || []).length, (con.match(/<line/g) || []).length, 'las rayitas siguen');
+});

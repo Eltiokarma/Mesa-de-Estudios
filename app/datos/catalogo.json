@@ -4631,7 +4631,7 @@
         "cuantificadores": "k f"
        }
       },
-      "terminos": 47
+      "terminos": 48
      }
     },
     {
@@ -4694,7 +4694,7 @@
         "cartesiano": "p b"
        }
       },
-      "terminos": 40
+      "terminos": 41
      }
     },
     {
@@ -4821,7 +4821,7 @@
         "inverso-compuesto": "a b c"
        }
       },
-      "terminos": 46
+      "terminos": 47
      },
      "apertura": "/contenido/aperturas/aritmetica/magnitudes-proporcionales.js"
     },
@@ -5079,7 +5079,7 @@
         "dispersion": "a b"
        }
       },
-      "terminos": 45
+      "terminos": 46
      }
     },
     {
@@ -5146,7 +5146,7 @@
         "restricciones": "lug ab cd"
        }
       },
-      "terminos": 29
+      "terminos": 30
      }
     },
     {
@@ -5181,12 +5181,14 @@
       "aritmetica.conjuntos"
      ],
      "plantillas": [
+      "probabilidades",
       "probabilidad-dados",
       "probabilidad-conteo"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/probabilidades.js",
       "requiere": [
+       "/nucleo/kit/piezas/arit-azar.js",
        "/nucleo/kit/piezas/arit-tabla.js",
        "/nucleo/kit/piezas/arit-tiras.js",
        "/plantillas/probabilidad-dados/motor.js",
@@ -5194,11 +5196,12 @@
        "/nucleo/azar3d.js",
        "/nucleo/kit/piezas/ari-mesa-azar-3d.js"
       ],
-      "ideas": 5,
+      "ideas": 6,
       "titulos": {
-       "espacio": "Contar en el espacio muestral",
-       "union": "Lo común se cuenta una vez",
-       "condicional": "Saber algo cambia el denominador",
+       "espacio": "Casos igual de probables",
+       "union": "O, y, no",
+       "condicional": "Saber algo achica el total",
+       "reposicion": "Uno tras otro",
        "bayes": "De dónde viene un fallado",
        "esperanza": "El promedio a la larga"
       },
@@ -5206,13 +5209,14 @@
        "mesas": "mesa-de-juego tres-dados dados-condicion fabrica-libre ruleta juego-union",
        "juegos": {
         "espacio": "s",
-        "union": "b",
-        "condicional": "b",
+        "union": "pedido x",
+        "condicional": "dicen x",
+        "reposicion": "modo n b",
         "bayes": "pa da db",
         "esperanza": "g"
        }
       },
-      "terminos": 33
+      "terminos": 46
      }
     },
     {
@@ -5349,7 +5353,7 @@
         "cifras-producto": "m n"
        }
       },
-      "terminos": 45
+      "terminos": 46
      },
      "apertura": "/contenido/aperturas/aritmetica/cuatro-operaciones.js"
     },
@@ -5418,7 +5422,7 @@
         "diofanticas": "a b"
        }
       },
-      "terminos": 50
+      "terminos": 51
      },
      "apertura": "/contenido/aperturas/aritmetica/divisibilidad.js"
     },
@@ -5489,7 +5493,7 @@
         "fermat-wilson": "a p"
        }
       },
-      "terminos": 53
+      "terminos": 55
      },
      "apertura": "/contenido/aperturas/aritmetica/numeros-primos-y-divisores.js"
     },
@@ -5818,7 +5822,7 @@
         "suficiencia": "k"
        }
       },
-      "terminos": 34
+      "terminos": 36
      }
     }
    ]
@@ -7214,7 +7218,7 @@
         "faja-y-eje": "n1 r2"
        }
       },
-      "terminos": 47
+      "terminos": 48
      },
      "apertura": "/contenido/aperturas/trigonometria/longitud-de-arco-y-sector.js"
     },
@@ -8193,36 +8197,40 @@
       "trigonometria.recta-en-el-plano"
      ],
      "plantillas": [
-      "conicas"
+      "conicas",
+      "conicas-practica"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/trigonometria/conicas.js",
       "requiere": [
        "/nucleo/kit/piezas/trig-plano.js",
+       "/nucleo/kit/piezas/trig-conica.js",
        "/plantillas/conicas/motor.js",
        "/nucleo/kit/piezas/trig-cono-3d.js",
        "/nucleo/dandelin3d.js",
        "/nucleo/kit/piezas/trig-dandelin-3d.js"
       ],
-      "ideas": 5,
+      "ideas": 6,
       "titulos": {
-       "lugar-parabola": "Un lugar: PF = PD",
-       "elipse": "La cuerda del jardinero",
+       "lugar-geometrico": "La cuerda dibuja una circunferencia",
+       "lugar-parabola": "El foco y la directriz",
+       "elipse": "Dos clavos y una cuerda",
        "hiperbola": "La diferencia que no cambia",
-       "recta-tangente": "Tocar una sola vez",
-       "rotacion-ecuacion-general": "Girar los ejes, no la curva"
+       "recta-tangente": "Tocar sin cruzar",
+       "rotacion-ecuacion-general": "Girar los ejes"
       },
       "lab": {
-       "mesas": "esferas-dandelin cono-corte foco-y-directriz cuerda-libre recta-y-parabola juego-rotacion-ecuacion-general",
+       "mesas": "esferas-dandelin cono-corte foco-y-directriz cuerda-libre recta-y-parabola juego-lugar-geometrico juego-rotacion-ecuacion-general",
        "juegos": {
+        "lugar-geometrico": "x y",
         "lugar-parabola": "x y",
         "elipse": "c t",
         "hiperbola": "a u",
-        "recta-tangente": "k",
+        "recta-tangente": "n",
         "rotacion-ecuacion-general": "t"
        }
       },
-      "terminos": 48
+      "terminos": 68
      }
     },
     {
@@ -8444,7 +8452,7 @@
         "arcos-que-suman": "n"
        }
       },
-      "terminos": 45
+      "terminos": 47
      }
     },
     {
@@ -8502,7 +8510,7 @@
         "mesa-cuadrada": "s"
        }
       },
-      "terminos": 59
+      "terminos": 61
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/ordenamiento-de-informacion.js"
     },
@@ -8658,7 +8666,7 @@
         "piramide-de-sumas": "a b c"
        }
       },
-      "terminos": 39
+      "terminos": 41
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/arreglos-numericos.js"
     },
@@ -8774,7 +8782,7 @@
         "cerillas": "m"
        }
       },
-      "terminos": 49
+      "terminos": 51
      }
     },
     {
@@ -8832,7 +8840,7 @@
         "bisiestos": "n"
        }
       },
-      "terminos": 41
+      "terminos": 43
      }
     },
     {
@@ -8936,7 +8944,7 @@
         "ciclos-y-residuo": "T"
        }
       },
-      "terminos": 29
+      "terminos": 30
      }
     },
     {
@@ -8994,7 +9002,7 @@
         "marcas": "zb p"
        }
       },
-      "terminos": 61
+      "terminos": 62
      }
     },
     {
@@ -9052,7 +9060,7 @@
         "reflejo": "x"
        }
       },
-      "terminos": 57
+      "terminos": 58
      }
     },
     {
@@ -9112,7 +9120,7 @@
         "minimo-de-pesadas": "g"
        }
       },
-      "terminos": 52
+      "terminos": 53
      }
     },
     {
@@ -9167,7 +9175,7 @@
         "cuadratica": "p"
        }
       },
-      "terminos": 42
+      "terminos": 43
      }
     },
     {
@@ -9196,6 +9204,7 @@
       "razonamiento-matematico.trazos-y-perimetros"
      ],
      "plantillas": [
+      "rm-movimientos-ideas",
       "arreglos-giros",
       "ampliadora",
       "cuadricula-piezas",
@@ -9206,27 +9215,32 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/transformaciones-de-figuras.js",
       "requiere": [
+       "/nucleo/kit/piezas/rm-movimientos.js",
        "/nucleo/kit/piezas/rm-plano.js",
        "/nucleo/transformaciones3d.js",
        "/nucleo/kit/piezas/rm-fichas-3d.js"
       ],
-      "ideas": 4,
+      "ideas": 6,
       "titulos": {
-       "mover-sin-deformar": "Mover sin deformar",
-       "semejanza": "Lados por k, área por k²",
-       "rodamiento": "Lo que recorre el centro",
-       "area-barrida": "El área que barre un giro"
+       "mover-sin-deformar": "Trasladar sin girar",
+       "girar-alrededor": "Girar alrededor de un punto",
+       "reflejar-en-eje": "Reflejar en un espejo",
+       "semejanza": "Ampliar: lados por k",
+       "rodamiento": "El camino del centro",
+       "area-barrida": "Lo que barre un giro"
       },
       "lab": {
        "mesas": "fichas-sobre-la-mesa dos-movimientos moneda-y-disco punto-fijo-movil juego-semejanza",
        "juegos": {
-        "mover-sin-deformar": "m",
+        "mover-sin-deformar": "u v",
+        "girar-alrededor": "cuartos sentido",
+        "reflejar-en-eje": "c",
         "semejanza": "k",
-        "rodamiento": "n",
-        "area-barrida": "a"
+        "rodamiento": "camino r",
+        "area-barrida": "t"
        }
       },
-      "terminos": 43
+      "terminos": 63
      }
     },
     {
@@ -9293,7 +9307,7 @@
         "desarrollos": "des dob cara"
        }
       },
-      "terminos": 50
+      "terminos": 51
      }
     },
     {
@@ -9346,7 +9360,7 @@
         "suficiencia": "x y"
        }
       },
-      "terminos": 55
+      "terminos": 56
      }
     },
     {
@@ -9399,7 +9413,7 @@
         "tabla-de-operacion": "a b"
        }
       },
-      "terminos": 32
+      "terminos": 33
      }
     }
    ]
@@ -10537,7 +10551,8 @@
     "geometria.areas-poligonales",
     "geometria.longitud-y-areas-circulares",
     "geometria.prisma-y-piramide",
-    "geometria.solidos-de-revolucion"
+    "geometria.solidos-de-revolucion",
+    "razonamiento-matematico.transformaciones-de-figuras"
    ]
   },
   "analisis-combinatorio": {
@@ -10681,7 +10696,8 @@
     "/plantillas/arreglos-giros/papel.json"
    ],
    "rehacer": [
-    "razonamiento-matematico.arreglos-numericos"
+    "razonamiento-matematico.arreglos-numericos",
+    "razonamiento-matematico.transformaciones-de-figuras"
    ]
   },
   "atomo-y-tabla": {
@@ -11493,7 +11509,32 @@
     "/plantillas/conicas/papel.json"
    ],
    "rehacer": [
-    "geometria.geometria-analitica"
+    "geometria.geometria-analitica",
+    "trigonometria.conicas"
+   ]
+  },
+  "conicas-practica": {
+   "id": "conicas-practica",
+   "titulo": "Cónicas: práctica",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "trigonometria.conicas"
+   ],
+   "url": "#/practica/conicas-practica",
+   "ideas": [
+    "lugar-geometrico",
+    "lugar-parabola",
+    "elipse",
+    "hiperbola",
+    "recta-tangente",
+    "rotacion-ecuacion-general"
+   ],
+   "papel": "/plantillas/conicas-practica/papel.json",
+   "archivos": [
+    "/plantillas/conicas-practica/generador.js",
+    "/plantillas/conicas-practica/papel.json"
    ]
   },
   "conjuntos": {
@@ -11674,7 +11715,8 @@
     "/plantillas/cuadricula-piezas/papel.json"
    ],
    "rehacer": [
-    "razonamiento-matematico.trazos-y-perimetros"
+    "razonamiento-matematico.trazos-y-perimetros",
+    "razonamiento-matematico.transformaciones-de-figuras"
    ]
   },
   "cuatro-operaciones": {
@@ -14997,7 +15039,8 @@
     "/plantillas/papel-doblado/papel.json"
    ],
    "rehacer": [
-    "razonamiento-matematico.trazos-y-perimetros"
+    "razonamiento-matematico.trazos-y-perimetros",
+    "razonamiento-matematico.transformaciones-de-figuras"
    ]
   },
   "particulas-nucleo": {
@@ -15274,7 +15317,8 @@
     "/plantillas/probabilidad-conteo/papel.json"
    ],
    "rehacer": [
-    "aritmetica.analisis-combinatorio"
+    "aritmetica.analisis-combinatorio",
+    "aritmetica.probabilidades"
    ]
   },
   "probabilidad-dados": {
@@ -15297,7 +15341,32 @@
    ],
    "rehacer": [
     "razonamiento-matematico.juegos-recreativos",
-    "aritmetica.analisis-combinatorio"
+    "aritmetica.analisis-combinatorio",
+    "aritmetica.probabilidades"
+   ]
+  },
+  "probabilidades": {
+   "id": "probabilidades",
+   "titulo": "Probabilidades: casos, o y no, condición, uno tras otro, origen y promedio",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "aritmetica.probabilidades"
+   ],
+   "url": "#/practica/probabilidades",
+   "ideas": [
+    "espacio",
+    "union",
+    "condicional",
+    "reposicion",
+    "bayes",
+    "esperanza"
+   ],
+   "papel": "/plantillas/probabilidades/papel.json",
+   "archivos": [
+    "/plantillas/probabilidades/generador.js",
+    "/plantillas/probabilidades/papel.json"
    ]
   },
   "productos-notables": {
@@ -16117,7 +16186,8 @@
     "/plantillas/rm-fichas/papel.json"
    ],
    "rehacer": [
-    "razonamiento-matematico.maximos-y-minimos"
+    "razonamiento-matematico.maximos-y-minimos",
+    "razonamiento-matematico.transformaciones-de-figuras"
    ]
   },
   "rm-flujo-ideas": {
@@ -16205,6 +16275,30 @@
    ],
    "rehacer": [
     "razonamiento-matematico.juegos-recreativos"
+   ]
+  },
+  "rm-movimientos-ideas": {
+   "id": "rm-movimientos-ideas",
+   "titulo": "Movimiento de figuras: trasladar, girar, reflejar, ampliar, rodar y barrer",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.2.1",
+   "unidades": [
+    "razonamiento-matematico.transformaciones-de-figuras"
+   ],
+   "url": "#/practica/rm-movimientos-ideas",
+   "ideas": [
+    "mover-sin-deformar",
+    "girar-alrededor",
+    "reflejar-en-eje",
+    "semejanza",
+    "rodamiento",
+    "area-barrida"
+   ],
+   "papel": "/plantillas/rm-movimientos-ideas/papel.json",
+   "archivos": [
+    "/plantillas/rm-movimientos-ideas/generador.js",
+    "/plantillas/rm-movimientos-ideas/papel.json"
    ]
   },
   "rm-ordenamiento": {
@@ -16504,6 +16598,9 @@
     "/plantillas/rodamientos/index.html",
     "/plantillas/rodamientos/motor.js",
     "/plantillas/rodamientos/papel.json"
+   ],
+   "rehacer": [
+    "razonamiento-matematico.transformaciones-de-figuras"
    ]
   },
   "rutas-espacio": {

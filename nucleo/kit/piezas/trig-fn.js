@@ -13,7 +13,7 @@
  *
  * datos = {
  *   x: { min, max, cada },                 marcas cada π/cada (2: π/2; 4: π/4; 1: π)
- *   y: { min, max, paso, decimales },
+ *   y: { min, max, paso, decimales, sinNumeros },   sinNumeros: el eje sin sus números (cuando leerlos ya es la respuesta)
  *   alto: 180,                              alto del plano en px (opcional)
  *   objeto: { tipo, … }                     opcional, uno de:
  *     rueda    rueda de la fortuna: r (radio, en unidades de y), cy (altura del eje), ang (grados de la canastilla P),
@@ -219,7 +219,7 @@
     for (const k of ks) if (k % salto === 0 && k !== 0) s += T.rotulo(g.X(k * paso), g.PY1 + 22, piTexto(k, cada), { ancla: 'middle', clase: 'kit-num', min: g.PX0 - 20, tam: 15 });
     const dec = d.y && d.y.decimales !== undefined ? d.y.decimales : 0;
     const sepY = (g.PY1 - g.PY0) * py / ((g.y.max - g.y.min) || 1), saltoY = sepY >= 18 ? 1 : sepY >= 9 ? 2 : 4;
-    ys.forEach(v => { const k = Math.round(v / py); if (k % saltoY === 0 && Math.abs(v) > 1e-9) s += T.rotulo(g.PX0 - 6, g.Y(v) + 5, Kit.formatear(v, dec), { ancla: 'end', clase: 'kit-num', min: d.objeto ? 128 : 0 }); });
+    if (!(d.y && d.y.sinNumeros)) ys.forEach(v => { const k = Math.round(v / py); if (k % saltoY === 0 && Math.abs(v) > 1e-9) s += T.rotulo(g.PX0 - 6, g.Y(v) + 5, Kit.formatear(v, dec), { ancla: 'end', clase: 'kit-num', min: d.objeto ? 128 : 0 }); });
     s += T.rotulo(g.PX1 + 12, ceroY - 10, 'x', { ancla: 'end', peso: 700, color: 'h' });
     return s;
   }
