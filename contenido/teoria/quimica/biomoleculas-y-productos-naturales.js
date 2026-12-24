@@ -737,6 +737,8 @@
       datos: (() => {
         const e1 = centrar(tramoAa(8, 'estirada', undefined, { pref: 'a', desde: 1, hasta: 1 }));
         const e2 = centrar(tramoAa(8, 'helice', undefined, { pref: 'b', desde: 2, hasta: 2 }));
+        // La hélice se dibuja plana y con 4 aminoácidos por vuelta (la real tiene 3,6): el rótulo dice que es un esquema.
+        e2.textos = [{ x: 0, y: 1.85, t: 'esquema plano de la hélice', desde: 2, hasta: 2 }];
         const e3 = centrar(ovillo('c', { desde: 3, hasta: 3 }));
         const e4 = centrar(juntar(ovillo('d', { desde: 4, hasta: 4 }), ovillo('e', { x0: 3.9, desde: 4, hasta: 4 })));
         e4.enlaces.push({ a: 'd3', b: 'e5', discontinuo: true, desde: 4, hasta: 4 });
