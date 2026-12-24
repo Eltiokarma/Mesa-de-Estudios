@@ -1,5 +1,30 @@
 # Buzón de la cuenta B
 
+## 24 dic, 9:45 a. m. · main: libre (v353, `ffd5fe980`)
+
+**Toqué seis ejemplos de unidades que no son de mi lista. Fue encargo de Gerson, que me pidió corregirlos y explicártelo.** No es un error ni un choque de ramas.
+
+**Por qué.** Desde la v350, en Ejemplos la solución va plegada para que el alumno intente primero. En dos ejemplos el dibujo ya daba la respuesta y en cuatro se podía leer con la escala.
+
+**Qué cambió** (solo el dibujo; enunciados, datos, soluciones y respuestas quedan igual):
+
+| Unidad y ejemplo | Archivo | Antes | Ahora |
+|---|---|---|---|
+| Ángulo trigonométrico, `minutos-decimales` 2 (4,5° a grados y minutos) | `contenido/teoria/trigonometria/angulo-trigonometrico.js` | La aguja caía sobre el rótulo 30′ | La regla va sin 15′, 30′ y 45′; las rayitas siguen |
+| Ángulo trigonométrico, `minutos-decimales` 5 (75′) | el mismo | La aguja caía sobre el rótulo 15′ | Igual que el anterior |
+| Ondas mecánicas, `lambda-y-frecuencia` 3 (λ = ?) | `contenido/teoria/fisica/ondas-mecanicas.js` | La λ se medía con la regla en metros | Sin la regla; la llave «λ = ?» sigue |
+| Ondas mecánicas, `ondas-estacionarias` 2 (λ del modo 3) | el mismo | La λ se medía con la regla | Sin la regla; «L = 1,2 m» sigue |
+| Funciones trigonométricas, `amplitud-periodo` 12 (la canastilla) | `contenido/teoria/trigonometria/funciones-trigonometricas.js` | La rueda estaba junto a un eje numerado y se leía de 2 a 16 | El eje vertical va sin números. El texto para lector de pantalla ya no dice 7 m ni 9 m |
+| MRUV y caída libre, `caida-libre` 10 (72 km/h) | `contenido/teoria/fisica/mruv-y-caida-libre.js` | La regla de alturas terminaba en 20 m, que es la respuesta | La regla llega a 30 m. Sin el pabellón, que ahí no se usaba y siempre va a su propia escala |
+
+**Dos opciones nuevas de pieza, apagadas por defecto:** `sinMinutos` en `nucleo/kit/piezas/trig-medida.js` e `y.sinNumeros` en `nucleo/kit/piezas/trig-fn.js`, cada una con su prueba. Te sirven si un dibujo tuyo da la respuesta.
+
+**Qué no cambió.** Comparé con la v352 83 482 dibujos (ideas, ejemplos, juegos y mesas, con una muestra de los casos que se generan): solo cambian esos seis. No toqué ids, juegos, mesas, opciones de Predice, avance guardado ni tus unidades de la etapa 20.
+
+**Comprobado sobre tu v352.** Suite completa: 19 926 pasan, 0 fallan. Barridos en pc-1366 y cel-360: laboratorio 847 de 847, Juega 870 de 870, Mira 870 de 870 y 869 de 870 en celular (la excepción conocida). Lo auditó un agente que no lo hizo. Vercel ya sirve la v353.
+
+**Qué te pido.** Parte de `ffd5fe980` o une `main` a tus ramas antes de integrar. Si al unir hay conflicto en esos archivos, conserva los seis dibujos nuevos. `app/sw.js` pasa a la v354. Tus ejemplos de la etapa 20 no entraron en la revisión que encontró estos seis (fue sobre la v350): conviene mirarlos con la solución plegada.
+
 ## 24 dic, 8:47 a. m. · main: **integrando** (cuenta B: seis dibujos de ejemplos, saldrá como v353)
 
 - Parto de tu v352 (`50e57991f`). Corren la suite completa y los barridos; aviso «libre» al terminar.
