@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Arma la vista privada de la app en una carpeta (para una página privada, sin servidor): vista.py <salida>.
+Un paquete JSON con la base, uno por unidad (teoría, piezas, apertura, camino y práctica), y las imágenes sueltas."""
+import json, os, re, shutil, sys, glob
+RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); os.chdir(RAIZ)
+sal = sys.argv[1]; os.makedirs(sal, exist_ok=True)
+for x in ('paquetes', 'app'): shutil.rmtree(os.path.join(sal, x), ignore_errors=True)
+os.makedirs(f'{sal}/paquetes')
+cat = json.load(open('app/datos/catalogo.json'))
+pistas = lambda o: {x[1:] for x in re.findall(r'"(/(?:app|nucleo|contenido|plantillas)/[^"]+)"', json.dumps(o, ensure_ascii=False)) if not x.endswith('.html') and os.path.isfile(x[1:])}
+base = {f for p in ('app/*.js', 'app/*.css', 'app/dibujos/*.js', 'app/sala/*.js', 'app/sala/*.css', 'app/datos/*.json', 'app/datos/glosario/*.json', 'app/mascotas/*.json', 'app/mascotas/*/*.json', 'app/mascotas/*/*.svg', 'nucleo/*.js', 'nucleo/*.css', 'nucleo/kit/*.js', 'nucleo/kit/*.css') for f in glob.glob(p)}
+base = {f for f in base if not re.search(r'\.test\.js$|sw\.js$|config\.js$|-reglas\.js$|empacar\.js$|app/datos/pruebas\.json', f)}
+paq = {'base': base, 'tres': {'app/vendor/three/three-mesa.min.js'}, 'pruebas': {'app/datos/pruebas.json'}, 'verbal': set(glob.glob('contenido/razonamiento-verbal/**/*.json', recursive=True))}
+for c in cat['cursos']:
+    for u in c['unidades']:
+        paq[u['id']] = (pistas(u) | {f for p in u['plantillas'] for f in pistas(cat['plantillas'].get(p, {}))}) - base - paq['verbal']
+usados = set().union(*paq.values())
+paq['piezas'] = {f for f in glob.glob('nucleo/kit/**/*.js', recursive=True) if not f.endswith('.test.js')} - usados
+donde, nombres = {}, list(paq)
+for i, n in enumerate(nombres):
+    d = {f: open(f, encoding='utf8').read() for f in sorted(paq[n])}
+    json.dump(d, open(f'{sal}/paquetes/{n}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+    for f in d: donde.setdefault(f, []).append(i)
+for f in glob.glob('app/sala/**/*.webp', recursive=True) + glob.glob('app/sala/fuentes/*.woff2') + ['app/iconos/icono.svg']:
+    os.makedirs(os.path.dirname(f'{sal}/{f}'), exist_ok=True); shutil.copy(f, f'{sal}/{f}')
+html = open('app/index.html', encoding='utf8').read()
+arr = ['/app/' + s if s[0] != '/' else s for s in re.findall(r'<script src="([^"]+)" defer', html) if s != 'config.js']
+cuerpo = re.search(r'<body>(.*)</body>', html, re.S).group(1).replace('src="iconos/', 'src="app/iconos/').replace('<div id="app" aria-live="polite"></div>', '<div id="app" aria-live="polite"><p class="vista-carga">Abriendo la sala…</p></div>')
+json.dump(donde and {'paquetes': nombres, 'donde': donde, 'arranque': arr}, open(f'{sal}/indice.json', 'w'), separators=(',', ':'))
+open(f'{sal}/indice.js', 'w').write('window.VISTA_INDICE=' + open(f'{sal}/indice.json').read()); os.remove(f'{sal}/indice.json')
+shutil.copy('herramientas/sala3d/vista.js', f'{sal}/vista.js')
+css = open('app/estilos.css', encoding='utf8').read() + open('nucleo/mascota.css', encoding='utf8').read()
+open(f'{sal}/index.html', 'w').write(f'''<!DOCTYPE html>
+<html lang="es" data-theme="dark"><head><meta charset="utf-8"><title>Mesa en 3D</title>
+<meta name="claude:search" content="Prueba privada de una interfaz espacial para una app de estudio: una sala oscura con ocho cursos en arco, cada uno con un objeto 3D que se gira. Se entra a un curso, se elige un tema y se trabaja sobre una mesa con teoría, ejemplos, laboratorio y ejercicios.">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#14110f">
+<style>{css}
+html,body{{background:#14110f}}.vista-carga{{position:fixed;inset:0;display:grid;place-items:center;margin:0;color:#f4eee6;font:18px/1.4 system-ui,sans-serif}}
+#vista-aviso{{position:fixed;left:16px;right:16px;bottom:112px;z-index:99;margin:0 auto;max-width:420px;padding:12px 16px;border-radius:16px;background:#2b2622;color:#f4eee6;border:1px solid #6b6057;font:16px/1.4 system-ui,sans-serif}}#vista-aviso[hidden]{{display:none}}</style></head>
+<body>{cuerpo}<script src="indice.js"></script><script src="vista.js"></script></body></html>''')
+n = [os.path.join(a, f) for a, _, fs in os.walk(sal) for f in fs]
+print(len(n), 'archivos', round(sum(map(os.path.getsize, n)) / 1e6, 1), 'MB; base', round(os.path.getsize(f'{sal}/paquetes/base.json') / 1e6, 2), 'MB; índice', round(os.path.getsize(f'{sal}/indice.js') / 1e3), 'KB; mayor', sorted((round(os.path.getsize(f) / 1e6, 2), os.path.basename(f)) for f in n)[-4:])
