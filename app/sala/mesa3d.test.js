@@ -67,3 +67,27 @@ test('el enchufe de la sala guarda retos y casos en el formato de app/teoria.js'
   g.poner('calidad', 1); assert.equal(veces, 2);
   assert.ok(P.sirve({ c: { id: 'quimica' }, u: { teoria: { archivo: 'x' } }, sub: 'teoria/laboratorio' })); assert.ok(!P.sirve({ c: { id: 'algebra' }, u: { teoria: { archivo: 'x' } }, sub: 'teoria/laboratorio' })); assert.ok(!P.sirve({ c: { id: 'fisica' }, u: { teoria: { archivo: 'x' } }, sub: 'teoria' }));
 });
+
+test('la figura llega a los valores de los controles sin saltos, y los conteos no pasan por medios', () => {
+  const ctr = [{ id: 'lado', min: 10, max: 20, paso: 2, unidad: 'cm' }, { id: 'n', min: 3, max: 9, paso: 1 }, { id: 'op', opciones: [{ valor: 'a' }, { valor: 'b' }] }];
+  const vals = { lado: 20, n: 6, op: 'b' }, vis = { lado: 10, n: 3, op: 'a' };
+  let antes = 10, k = 0;
+  while (M.acercarse(vis, vals, ctr, 1 / 60, 0.06)) { assert.ok(vis.lado > antes && vis.lado < 20); assert.ok(vis.lado - antes < 2.6); antes = vis.lado; assert.equal(vis.n, 6); assert.equal(vis.op, 'b'); assert.ok(++k < 60); }
+  assert.deepEqual(vis, vals);
+});
+test('las 152 mesas 3D aceptan los valores intermedios de una medida continua', () => {
+  const fs = require('node:fs'), path = require('node:path'), R = path.join(__dirname, '..', '..'), T = require('../../nucleo/teoria.js');
+  const cat = JSON.parse(fs.readFileSync(path.join(R, 'app/datos/catalogo.json'), 'utf8')); let n = 0; const malas = [];
+  for (const c of cat.cursos) for (const u of c.unidades) {
+    if (!u.teoria) continue;
+    const d = require(path.join(R, u.teoria.archivo));
+    for (const m of d.laboratorio || []) {
+      if (!/-3d$/.test(m.pieza || '')) continue; n++;
+      for (const x of (m.controles || []).filter(M.fluye)) for (const f of [0.13, 0.37, 0.61, 0.89]) {
+        const v = T.inicio(m); v[x.id] = x.min + (x.max - x.min) * f;
+        try { const s = JSON.stringify(m.dibujo(v), (k, y) => { if (typeof y === 'number' && !Number.isFinite(y)) throw new Error('número no finito'); return y; }); if (/NaN|undefined/.test(s)) throw new Error('texto roto'); } catch (e) { malas.push(`${u.id}/${m.id} ${x.id}: ${e.message}`); }
+      }
+    }
+  }
+  assert.ok(n >= 150); assert.deepEqual([...new Set(malas)], []);
+});

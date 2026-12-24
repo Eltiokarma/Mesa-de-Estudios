@@ -78,6 +78,21 @@
     };
   }
 
+  // La figura sigue a los controles sin saltos: cada cuadro acorta la distancia que le falta. Solo en medidas continuas; un
+  // conteo (paso 1 sin unidad) o una opción cambian de golpe, porque «5,4 lados» no existe.
+  const fluye = c => !c.opciones && (!!c.auto || !!c.unidad || c.paso < 1);
+  function acercarse(vis, vals, ctr, dt, tau) {
+    let falta = false;
+    for (const c of ctr) {
+      const a = vals[c.id], b = vis[c.id];
+      if (a === b) continue;
+      if (!fluye(c) || typeof b !== 'number') { vis[c.id] = a; continue; }
+      const n = b + (a - b) * (1 - Math.exp(-dt / tau));
+      if (Math.abs(a - n) < c.paso * 0.03) vis[c.id] = a; else { vis[c.id] = n; falta = true; }
+    }
+    return falta;
+  }
+
   // ¿Conviene bajar un escalón de calidad? Con los últimos cuadros (ms entre uno y otro) mientras algo se anima.
   const lento = (dts, limite = 27) => { if (dts.length < 45) return false; const o = dts.slice().sort((a, b) => a - b); return o[Math.floor(o.length * 0.6)] > limite; };
 
@@ -103,15 +118,16 @@
     const html = x => (typeof x === 'string' ? esc(x) : E.html(x));
     const temaAntes = document.documentElement.dataset.theme;
     document.documentElement.dataset.theme = 'dark';            // el cuarto es oscuro: las variables toman sus tonos claros
-    let i = op.cual || 0, mesa, vals, pz, ctr, controles = {}, anim = null, corriendo = false, raf = 0, ultimo = 0, pintado = 0, dts = [], calma = 0;       // calma: al abrir no se mide, porque compilar los materiales atrasa los primeros cuadros
+    let i = op.cual || 0, mesa, vals, pz, ctr, controles = {}, anim = null, corriendo = false, raf = 0, ultimo = 0, rotulado = 0, vis = {}, tomada = false, dts = [], calma = 0;       // calma: al abrir no se mide, porque compilar los materiales atrasa los primeros cuadros
     let marco = { arriba: 0, abajo: 0, izq: 0, der: 0 };        // lo que tapan los paneles, en px del lienzo
     let act = {}, claveAct = '', reto = 0, est, ayuda = {}, abierto = '';
     const auto = op.calidad === undefined || op.calidad === 'auto';
-    const luz = root.Mesa3DLuz.nueva({ calidad: auto ? (G.leer('calidad') === undefined ? 1 : +G.leer('calidad')) : op.calidad, alDibujar: () => acomodar(), marco: () => marco });
+    const luz = root.Mesa3DLuz.nueva({ calidad: auto ? (G.leer('calidad') === undefined ? 1 : +G.leer('calidad')) : op.calidad, alDibujar: () => { acomodar(); telon(false); }, marco: () => marco });
 
     el.innerHTML = `<section class="m3" aria-label="Mesa">
       <div class="m3-cuarto" aria-hidden="true"></div>
       <div class="m3-escena"></div>
+      ${op.mesas.length > 1 ? ['izq', 'der'].map(s => `<button type="button" class="m3-pasa ${s}" data-pasa="${s === 'izq' ? -1 : 1}"><span class="m3-b">${ICONO[s]}</span><small></small></button>`).join('') : ''}
       <header class="m3-barra">
         <button type="button" class="m3-b m3-volver" aria-label="Volver">${ICONO.volver}</button>
         <div class="m3-donde"><p class="m3-ruta"></p><h1 class="m3-titulo" tabindex="-1"></h1></div>
@@ -144,6 +160,14 @@
     }
     const mira = typeof ResizeObserver === 'function' ? new ResizeObserver(xs => medir(xs.some(x => x.target === caja))) : null;
 
+    // El telón: mientras se arma una mesa (materiales y sombras), la escena está apagada; se enciende con su primer cuadro.
+    let bajo = true; caja.classList.add('telon');
+    const telon = b => { if (b === bajo) return; bajo = b; if (b) caja.classList.add('telon'); else requestAnimationFrame(() => requestAnimationFrame(() => { if (!bajo) caja.classList.remove('telon'); })); };
+
+    // Cambiar de mesa: primero se apaga la escena y recién entonces se arma la otra, para que el armado no se vea como un tirón.
+    let espera = 0;
+    const pasar = k => { clearTimeout(espera); telon(true); if (corriendo) pausar(); espera = setTimeout(() => { abrir(k); $('.m3-titulo').focus({ preventScroll: true }); }, 130); };
+
     // Rótulos de la escena: que no se pisen, y con un hilo hasta su punto si se corrieron.
     function acomodar() {
       const xs = [...escena.querySelectorAll('.kit-3d-etq')].filter(e => e.style.display !== 'none' && e.style.visibility !== 'hidden' && e.textContent);
@@ -167,8 +191,8 @@
 
     function pintar(o = {}) {
       T.acotar(ctr, vals);
-      const d = mesa.dibujo(vals);
-      pz.actualizar(d.datos, d.estado || {});
+      if (o.ya) vis = Object.assign({}, vals);
+      if (!o.anima) pedirCuadro();
       if (mesa.lectura) { const h = html(mesa.lectura(vals)); if (lec._h !== h) { lec._h = h; lec.innerHTML = `<p>${h}</p>`; partir(lec.firstChild); } }
       const k = JSON.stringify(ctr.filter(c => c.opciones).map(c => vals[c.id]));
       if (k !== claveAct) { claveAct = k; act = T.actuan(mesa, vals); }
@@ -177,15 +201,25 @@
     }
     const cambiar = (cambio, o) => { let hubo = false; for (const [k, v] of Object.entries(cambio)) { const c = ctr.find(x => x.id === k); if (!c) continue; const n = T.ajustar(c, v); if (n !== vals[k]) { vals[k] = n; hubo = true; } } if (hubo || (o && o.fin)) pintar(); };
 
-    // Lo que avanza solo.
+    // El dibujo con los valores que se ven en este cuadro. Si a medio camino el motor no los acepta, va directo a los finales.
+    function figura() {
+      let d; try { d = mesa.dibujo(vis); } catch (e) { vis = Object.assign({}, vals); d = mesa.dibujo(vis); }
+      pz.actualizar(d.datos, d.estado || {});
+    }
+    // Un solo reloj para todo: lo que avanza solo y la figura que sigue a los controles. Los textos se renuevan 12 veces por
+    // segundo, que es lo que se alcanza a leer; la figura, en cada cuadro.
+    const pedirCuadro = () => { if (!raf) { ultimo = 0; raf = requestAnimationFrame(cuadro); } };
     const cuadro = ahora => {
-      raf = 0; if (!corriendo || document.hidden) { ultimo = 0; return; }
+      raf = 0; if (document.hidden) { ultimo = 0; if (!corriendo) { vis = Object.assign({}, vals); figura(); } return; }
       const ms = ultimo ? ahora - ultimo : 0; ultimo = ahora;
       if (ms && ahora > calma) { dts.push(ms); if (dts.length > 90) dts.shift(); if (auto && luz.calidad() > 0 && lento(dts)) { G.poner('calidad', luz.calidad(luz.calidad() - 1)); dts = []; } }
-      if (anim.avanzar(vals, Math.min(0.1, ms / 1000)) && ahora - pintado > 30) { pintado = ahora; pintar({ anima: true }); }
-      raf = requestAnimationFrame(cuadro);
+      const dt = Math.min(0.1, (ms || 16) / 1000);
+      if (corriendo) { if (ms) anim.avanzar(vals, dt); for (const k of anim.ids) vis[k] = vals[k]; if (ahora - rotulado > 80) { rotulado = ahora; pintar({ anima: true }); } else for (const k of anim.ids) controles[k].poner(vals[k], { arco: true }); }
+      const falta = acercarse(vis, vals, ctr, dt, tomada ? 0.09 : 0.06);
+      figura();
+      if (corriendo || falta) raf = requestAnimationFrame(cuadro); else ultimo = 0;
     };
-    const seguir = () => { if (!anim) return; corriendo = true; lec.setAttribute('aria-live', 'off'); pintar({ anima: true }); if (!raf) { ultimo = 0; raf = requestAnimationFrame(cuadro); } };
+    const seguir = () => { if (!anim) return; corriendo = true; lec.setAttribute('aria-live', 'off'); pintar({ anima: true }); pedirCuadro(); };
     const pausar = () => { if (!corriendo) return; corriendo = false; lec.setAttribute('aria-live', 'polite'); for (const k of anim.ids) vals[k] = T.ajustar(ctr.find(c => c.id === k), vals[k]); pintar(); };
 
     // Retos: uno a la vez, comprobado por el motor de la mesa.
@@ -222,6 +256,14 @@
       $('.m3-repisa').innerHTML = op.mesas.map((m, k) => (k === i ? '' : `<button type="button" class="m3-vecina" data-mesa="${k}" data-curso="${esc(m.curso.id)}"><span class="m3-mini">${mini(m.mesa, T.inicio(m.mesa))}</span><span><small>${esc(m.curso.nombre)} · ${esc(m.unidad.nombre)}</small>${esc(m.mesa.titulo)}</span></button>`)).join('');
     }
 
+    // Las flechas a los lados del objeto: pasan a la mesa vecina y dicen cuál es (el curso, si es otro; si no, la mesa).
+    const vecina = d => (i + d + op.mesas.length) % op.mesas.length;
+    function pintarFlechas() {
+      el.querySelectorAll('.m3-pasa').forEach(b => { const v = op.mesas[vecina(+b.dataset.pasa)], otro = v.curso.id !== op.mesas[i].curso.id;
+        b.lastElementChild.textContent = otro ? v.curso.nombre : v.mesa.titulo; b.setAttribute('aria-label', `${+b.dataset.pasa < 0 ? 'Mesa anterior' : 'Mesa siguiente'}: ${v.curso.nombre}, ${v.mesa.titulo}`);
+        b.dataset.curso = v.curso.id; b.hidden = op.mesas.length === 2 && b.dataset.pasa === '-1'; });
+    }
+
     function abrirPanel(cual) {
       abierto = cual; caja.dataset.panel = cual || '';
       el.querySelectorAll('[data-abre]').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.abre === cual)));
@@ -229,7 +271,7 @@
     }
 
     function abrir(k) {
-      if (pz) { pz.soltar(); corriendo = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
+      if (pz) { telon(true); pz.soltar(); corriendo = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
       i = k; const M = op.mesas[k]; calma = (root.performance ? performance.now() : 0) + 1500; mesa = M.mesa; ctr = mesa.controles || []; vals = T.inicio(mesa); claveAct = ''; ayuda = {}; dts = [];
       est = Object.assign({ logrados: [], casos: [] }, G.leer(clave()));
       const n = (mesa.invitaciones || []).length; reto = Math.max(0, Array.from({ length: n }, (_, x) => x).findIndex(x => !est.logrados.includes(x)));
@@ -241,7 +283,7 @@
       for (const c of orden(ctr)) {
         const x = controles[c.id] = C.crear(c, {
           alTocar: () => { if (anim && anim.ids.includes(c.id)) pausar(); avisar(''); },
-          alMover: (v, fin) => cambiar({ [c.id]: v }, { fin }),
+          alMover: (v, fin) => { tomada = !fin; cambiar({ [c.id]: v }, { fin }); },
           alPlay: anim && anim.ids[0] === c.id ? () => (corriendo ? pausar() : seguir()) : null,
         });
         z.appendChild(x.el);
@@ -251,8 +293,8 @@
       // Una mesa plana de la misma unidad entra igual: su dibujo SVG, sin gestos sobre la figura.
       const P = Kit.piezas[mesa.pieza], hueco = escena.firstChild; caja.classList.toggle('plana', !P.montar);
       pz = P.montar ? P.montar(hueco, { estudio: luz.crear }) : { actualizar: (d, e) => { hueco.innerHTML = P.dibujar(d, e); }, inicio() {}, soltar() {} };
-      pintarReto(); pintarCasos(); pintarRepisa(); abrirPanel('');
-      pintar(); medir(true);
+      pintarReto(); pintarCasos(); pintarRepisa(); pintarFlechas(); abrirPanel('');
+      pintar({ ya: true }); figura(); medir(true); setTimeout(() => telon(false), 1200);      // sin 3D no hay «primer cuadro» que avise
       if (anim && !reducido()) seguir();
       if (op.alCambiar) op.alCambiar(k);
     }
@@ -272,7 +314,8 @@
       if (b.matches('.m3-volver')) { if (op.alSalir) op.alSalir(); }
       else if (b.dataset.abre) abrirPanel(abierto === b.dataset.abre ? '' : b.dataset.abre);
       else if (b.matches('.m3-cierra')) { const q = abierto; abrirPanel(''); const v = $(`[data-abre="${q}"]`); if (v) v.focus(); }
-      else if (b.dataset.mesa) { abrir(+b.dataset.mesa); $('.m3-titulo').focus({ preventScroll: true }); }
+      else if (b.dataset.pasa) pasar(vecina(+b.dataset.pasa));
+      else if (b.dataset.mesa) { abrirPanel(''); pasar(+b.dataset.mesa); }
       else if (b.matches('.m3-inicio')) { Object.assign(vals, T.inicio(mesa)); pintar(); avisar('La mesa volvió al inicio.'); }
       else if (b.matches('.m3-vista')) pz.inicio();
       else if (b.matches('.m3-guardar')) {
@@ -289,7 +332,7 @@
     });
     const tecla = e => { if (e.key === 'Escape' && abierto) { const q = abierto; abrirPanel(''); $(`[data-abre="${q}"]`).focus(); } };
     el.addEventListener('keydown', tecla);
-    const alVolver = () => { if (!document.hidden && corriendo && !raf) { ultimo = 0; raf = requestAnimationFrame(cuadro); } };
+    const alVolver = () => { if (!document.hidden && corriendo) pedirCuadro(); };
     document.addEventListener('visibilitychange', alVolver);
 
     if (!op.alSalir) $('.m3-volver').hidden = true;
@@ -300,10 +343,10 @@
     return {
       abrir, valores: () => Object.assign({}, vals), fijar: v => { if (corriendo) pausar(); cambiar(v, { fin: true }); }, luz, pausar, seguir,
       medidas: () => { const o = dts.slice().sort((a, b) => a - b), m = o.length ? o[o.length >> 1] : 0; return Object.assign(luz.medidas(), { cps: m ? Math.round(1000 / m) : 0, p90: o.length ? Math.round(o[Math.floor(o.length * 0.9)]) : 0 }); },
-      soltar() { clearInterval(cuentaR); corriendo = false; if (raf) cancelAnimationFrame(raf); if (mira) mira.disconnect(); if (pz) pz.soltar(); document.removeEventListener('visibilitychange', alVolver); el.innerHTML = '';
+      soltar() { clearInterval(cuentaR); clearTimeout(espera); corriendo = false; if (raf) cancelAnimationFrame(raf); if (mira) mira.disconnect(); if (pz) pz.soltar(); document.removeEventListener('visibilitychange', alVolver); el.innerHTML = '';
         if (temaAntes === undefined) delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = temaAntes; },
     };
   }
 
-  return { montar, separar, reloj, lento, casoQueCumple, orden };
+  return { montar, separar, reloj, fluye, acercarse, lento, casoQueCumple, orden };
 });
