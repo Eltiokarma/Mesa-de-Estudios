@@ -135,6 +135,8 @@ html[data-quieto] :is(.sala-camara,.sala-fondo){transition:none}
 .avance-s i{flex:1;height:6px;border-radius:3px;background:var(--s-hueco);overflow:hidden}
 .avance-s i::before{content:"";display:block;height:100%;width:var(--va,0%);background:var(--luz);border-radius:3px}
 .sala-seguir{display:flex;align-items:center;gap:8px;min-height:44px;max-width:min(100%,440px);padding:0 16px;border-radius:999px;background:var(--s-panel);border:1px solid var(--s-filo);text-decoration:none;font-size:14px;flex:none}
+.calma{padding:0 6px 0 16px;gap:2px}.calma span{margin-right:6px}
+.calma button{min-height:44px;padding:0 10px;border:0;background:none;color:var(--s-tinta);font-weight:600;font-size:14px}.calma button:first-of-type{color:var(--luz)}
 .pendientes{display:flex;gap:8px;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:0 4px}
 .pendientes:empty{display:none}
 .pendientes::-webkit-scrollbar{display:none}

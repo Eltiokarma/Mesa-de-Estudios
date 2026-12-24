@@ -125,6 +125,7 @@ const ctxSala = () => ({ $app, cat, est, esc, guardar, registrar, marcarDia, rac
   unidadDeRuta: () => { const [, r, a, b] = location.hash.split('/').map(x => decodeURIComponent(x)); return unidadPorId(r === 'practica' ? b || '' : a || ''); },
   seguir: () => { const d = [est.proximo, est.ultima].find(x => x && diasDesde(x.fecha) <= 21 && tituloRuta(x.hash)); const c = d && cursoDeRuta(d.hash); return d ? { hash: d.hash, titulo: tituloRuta(d.hash), curso: c && c.id } : null; },
   dibujos: c => cargarDibujos(c.id),
+  mover: v => { est.prefs = Object.assign({}, est.prefs, { movimiento: v }); guardar(); aplicarSala(); },
   visitar: u => { sessionStorage.setItem('ultima-unidad', u.id); if (!est.vistas[u.id]) { est.vistas[u.id] = hoy(); guardar(); } },
   marcar: u => { est.marcadas = est.marcadas || {}; const on = !est.marcadas[u.id]; if (on) { est.marcadas[u.id] = hoy(); marcarDia(); } else delete est.marcadas[u.id]; ixAvance = null; guardar(); return on; },
   apertura: u => Promise.all([modulo('apertura'), script(u.apertura)]).then(() => (window.Aperturas || {})[u.id]), pintarApertura: (hueco, def) => Apertura.pintar(hueco, def, { abierta: true }),

@@ -48,12 +48,18 @@ function leccion(x) {
 // La entrada: llegas a tu mesa con la lección a la mano; los cursos están a los lados.
 function vSala(x) {
   const cs = x.cat.cursos.filter(c => x.unidadesDe(c, x.est.uni).length), guardado = sessionStorage.getItem('sala-curso'), l = leccion(x), m = l ? 1 : 0, n = cs.length + m;
-  const visto = cs.findIndex(c => c.id === guardado), k0 = visto < 0 ? 0 : visto + m, nuevo = !l && !Object.keys(x.est.vistas || {}).length;
+  const visto = cs.findIndex(c => c.id === guardado), k0 = visto < 0 ? 0 : visto + m, nuevo = !l && !Object.keys(x.est.vistas || {}).length && !cs.some(c => x.avance(c, x.est.uni) > 0);
+  // El equipo pide menos movimiento y nadie eligió en Perfil: se respeta, se avisa una vez y se puede cambiar aquí mismo.
+  const avisa = S.quieto() && !(x.est.prefs || {}).movimiento;
   const pct = c => Math.round(x.avance(c, x.est.uni) * 100);
   cabecera({ ruta: x.est.nombre ? `Hola, ${x.est.nombre}` : 'Mesa de Estudios', titulo: nuevo ? 'Elige tu primer curso' : 'Tu mesa de estudios',
     extra: `<span class="sala-racha" title="Días seguidos de estudio"><svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .2 1.5 1 2 1.5 2C11 8 10.5 5.5 12 3z"/></svg>${x.racha()}<span class="sala-lector"> ${x.racha() === 1 ? 'día seguido' : 'días seguidos'}</span></span>${botonLista}` });
-  consola(PRINCIPAL, 'sala', 'Secciones', `<div class="pendientes">${x.salidas().map(z => `<a class="sala-seguir" href="${esc(z.href)}"><b>Prueba de salida de ${esc(z.nombre)}</b></a>`).join('')}${x.repaso() ? `<a class="sala-seguir" href="#/repaso"><span>Repaso de hoy:</span><b>${plural(x.repaso(), 'pregunta', 'preguntas')}</b></a>` : ''}</div>` + mando('Panel'));
+  consola(PRINCIPAL, 'sala', 'Secciones', `<div class="pendientes">${avisa ? '<div class="sala-seguir calma" role="group" aria-label="Tu equipo pide reducir el movimiento"><span>Movimiento reducido</span><button type="button" data-mover="si">Activar</button><button type="button" data-mover="no">Dejar así</button></div>' : ''}${x.salidas().map(z => `<a class="sala-seguir" href="${esc(z.href)}"><b>Prueba de salida de ${esc(z.nombre)}</b></a>`).join('')}${x.repaso() ? `<a class="sala-seguir" href="#/repaso"><span>Repaso de hoy:</span><b>${plural(x.repaso(), 'pregunta', 'preguntas')}</b></a>` : ''}</div>` + mando('Panel'));
   e.nivel('sala');
+  e.consola.querySelectorAll('[data-mover]').forEach(b => b.addEventListener('click', () => {
+    const si = b.dataset.mover === 'si'; x.mover(b.dataset.mover); b.closest('.calma').remove();
+    e.decir(`${si ? 'Movimiento completo' : 'Movimiento reducido'}. Se cambia en Perfil.`); if (arco) arco.enfocar(); if (si) e.llegar(false);
+  }));
   const lugar = atarMando(n, true);
   let espera = 0, cambia = 0, puesto = false, obj = null;
   // El cuarto cambia cuando el arco se queda quieto: dos fondos a pantalla completa en pleno movimiento daban tirones.
