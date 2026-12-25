@@ -150,12 +150,13 @@
       u.palido = new T.Color(PALIDO[h.oscuro() ? 'oscuro' : 'claro']);
       grupo.userData = { atomo: u };
       // El núcleo: dos mallas instanciadas (protones y neutrones), quietas.
-      const m = new T.Matrix4();
+      // En la mesa nueva se ve desde más lejos: el núcleo se agranda (ya era una ampliación, nunca a escala).
+      const m = new T.Matrix4(), zN = h.estudio ? 1.35 : 1;
       for (const [t, c] of [['p', h.varCss('--c-o', '#b4530f')], ['n', h.varCss('--c-i', '#07746e')]]) {
         const ns = d.nucleones.filter(x => x.tipo === t);
         if (!ns.length) continue;
-        const x = inst(new T.SphereGeometry(d.rNucleon, ...g.nucleon), h.material(c), ns.length);
-        ns.forEach((nn, i) => x.setMatrixAt(i, m.makeTranslation(...aEscena(nn.pos))));
+        const x = inst(new T.SphereGeometry(d.rNucleon * zN, ...g.nucleon), h.material(c), ns.length);
+        ns.forEach((nn, i) => x.setMatrixAt(i, m.makeTranslation(...aEscena(nn.pos.map(x => x * zN)))));
       }
       u.esferas = inst(new T.SphereGeometry(1, ...g.esfera), tenue(0.065), d.esferas.length);
       u.lobulos = inst(new T.SphereGeometry(1, ...g.lobulo), tenue(0.24), d.lobulos.length);
@@ -165,7 +166,7 @@
       u.puntas = inst(new T.CylinderGeometry(0, PUNTA.r, PUNTA.largo, g.punta), h.material(violeta), d.flechas.length);
       u.rotulos = d.rotulos.map(r => h.etiqueta(new T.Vector3(...aEscena(r.pos)), r.texto));
       if (d.simbolo) {
-        const rn = Math.max(0, ...d.nucleones.map(x => Math.hypot(...x.pos))) + d.rNucleon;
+        const rn = (Math.max(0, ...d.nucleones.map(x => Math.hypot(...x.pos))) + d.rNucleon) * zN;
         const el = h.etiqueta(new T.Vector3(0, -rn - 0.22, 0), d.simbolo);
         if (el && el.style && Kit.trazo) { el.style.fontFamily = Kit.trazo.SERIF; el.style.fontWeight = '700'; }
       }

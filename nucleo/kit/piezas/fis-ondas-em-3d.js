@@ -254,6 +254,7 @@
     vista: d => vistaDe(d),
     clave: d => JSON.stringify([d.escena || '', d.vista || null]),
     distancia: d => d.distancia || 8.4,
+    mesa: { copias: true },  // el cerro y los árboles son copias: en la mesa nueva también cuentan para el tamaño del plato
     construir(T, raiz, d, e, h) {
       const grupo = new T.Group(); grupo.position.y = SUBE; raiz.add(grupo);
       const tinta = h.varCss('--ink', '#2d2340'), color = c => (VAR[c] ? h.varCss(`--${c}`, VAR[c]) : tinta);
