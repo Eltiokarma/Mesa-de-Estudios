@@ -77,7 +77,7 @@ function letrero(T, nombre, p) {
     let t = lin.length > 1 ? 96 : 150; g.font = `700 ${t}px ${LETRA}`; const m = Math.max(...lin.map(x => g.measureText(x).width)); if (m > w - 110) { t *= (w - 110) / m; g.font = `700 ${t}px ${LETRA}`; }
     lin.forEach((x, i) => g.fillText(x, w / 2, h / 2 + (i - (lin.length - 1) / 2) * t * 0.98 + t * 0.05));
   });
-  const g = new T.Group(), cara = new T.Mesh(new T.PlaneGeometry(2.6, 0.65), new T.MeshBasicMaterial({ map: textura(T, c, { anis: 8 }) })), canto = new T.MeshBasicMaterial({ color: 0x4a2f1b }), tabla = new T.Mesh(new T.BoxGeometry(2.66, 0.71, 0.05), canto);
+  const g = new T.Group(), cara = new T.Mesh(new T.PlaneGeometry(2.6, 0.65), new T.MeshBasicMaterial({ map: textura(T, c, { anis: 8 }), fog: false })), canto = new T.MeshBasicMaterial({ color: 0x4a2f1b }), tabla = new T.Mesh(new T.BoxGeometry(2.66, 0.71, 0.05), canto);
   cara.position.z = 0.027; g.add(tabla, cara); for (const s of [-1, 1]) { const v = new T.Mesh(new T.CylinderGeometry(0.008, 0.008, 1.5, 5), canto); v.position.set(s * 1.1, 1.1, 0); g.add(v); }
   return g;
 }
@@ -85,8 +85,40 @@ function proyector(T, luz) {
   const g = new T.Group(), base = new T.Mesh(new T.CylinderGeometry(0.17, 0.19, 0.035, 32), new T.MeshBasicMaterial({ color: 0x1b1a1f })), col = new T.Color('#' + luz);
   const aro = new T.Mesh(new T.TorusGeometry(0.142, 0.008, 8, 40), new T.MeshBasicMaterial({ color: col })), lente = new T.Mesh(new T.CircleGeometry(0.12, 32), new T.MeshBasicMaterial({ map: textura(T, lienzo(64, 64, (c) => { const d = c.createRadialGradient(32, 32, 2, 32, 32, 32); d.addColorStop(0, '#ffffff'); d.addColorStop(.4, '#' + luz); d.addColorStop(1, '#1b1a1f'); c.fillStyle = d; c.fillRect(0, 0, 64, 64); })) }));
   aro.rotation.x = lente.rotation.x = -Math.PI / 2; base.position.y = 0.0175; aro.position.y = 0.036; lente.position.y = 0.0365;
-  const haz = new T.Mesh(new T.CylinderGeometry(0.5, 0.12, 0.95, 40, 1, true), new T.MeshBasicMaterial({ color: col, transparent: true, depthWrite: false, blending: 2, side: T.DoubleSide, map: textura(T, lienzo(4, 128, (c) => { const d = c.createLinearGradient(0, 128, 0, 0); d.addColorStop(0, 'rgba(255,255,255,.42)'); d.addColorStop(.5, 'rgba(255,255,255,.12)'); d.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = d; c.fillRect(0, 0, 4, 128); })) }));
-  haz.position.y = 0.51; haz.visible = false; g.add(base, aro, lente, haz); g.haz = haz; return g;
+  const haz = new T.Mesh(new T.CylinderGeometry(0.3, 0.12, 0.5, 40, 1, true), new T.MeshBasicMaterial({ color: col, transparent: true, depthWrite: false, blending: 2, side: T.DoubleSide, map: textura(T, lienzo(4, 128, (c) => { const d = c.createLinearGradient(0, 128, 0, 0); d.addColorStop(0, 'rgba(255,255,255,.2)'); d.addColorStop(.45, 'rgba(255,255,255,.07)'); d.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = d; c.fillRect(0, 0, 4, 128); })) }));
+  haz.position.y = 0.29; haz.visible = false; g.add(base, aro, lente, haz); g.haz = haz; return g;
+}
+
+// ---------- Lo que no se puede hornear: el brillo del piso y el aire ----------
+// El piso está encerado: devuelve las ventanas, la pared del fondo y las campanas según desde dónde se mira. Es una cuenta por punto
+// (dónde pega el rayo reflejado), sin pintar el salón dos veces. Cada tablilla refleja un poco distinto.
+function encerar(m, plano) {
+  m.onBeforeCompile = s => {
+    s.vertexShader = 'varying vec3 vMundo;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMundo = (modelMatrix * vec4(position, 1.)).xyz;');
+    s.fragmentShader = 'varying vec3 vMundo;\n' + s.fragmentShader.replace('#include <opaque_fragment>', `
+      { const float A = ${(plano.ancho / 2).toFixed(2)}, L = ${plano.largo.toFixed(2)};
+        vec3 V = normalize(vMundo - cameraPosition), R = vec3(V.x, max(.0005, -V.y), V.z); float tabla = texture2D(map, vMapUv).g - .5, f = .035 + .965 * pow(1. - R.y, 5.);
+        R.y *= 1. + tabla * .5; R.x += tabla * .03;
+        float tx = (R.x > 0. ? A - vMundo.x : A + vMundo.x) / max(abs(R.x), 1e-4), tz = (R.z < 0. ? L + vMundo.z : -vMundo.z) / max(abs(R.z), 1e-4); vec3 luz = vec3(.16, .1, .1);
+        vec3 costado = luz, fondo = luz; { float y = R.y * tx, z = vMundo.z + R.z * tx, b = .08 + tx * .035, p = L / 8.; float ve = smoothstep(2.8 - b, 2.8 + b, y) * (1. - smoothstep(4.3 - b, 4.3 + b, y)) * (1. - smoothstep(1.6 - b, 1.6 + b, abs(fract(-z / p) - .5) * p));
+          costado = mix(luz, mix(vec3(.95, .5, .42), vec3(.42, .36, .72), smoothstep(2.9, 4.2, y)), ve); }
+        if (R.z < 0.) { float y = R.y * tz, x = vMundo.x + R.x * tz, b = .08 + tz * .03; float pi = smoothstep(1.2 - b, 1.2 + b, y) * (1. - smoothstep(3.3 - b, 3.3 + b, y)) * (1. - smoothstep(3.6 - b, 3.6 + b, abs(x)));
+          fondo = mix(mix(vec3(.03, .07, .08), vec3(.62, .46, .38), smoothstep(1.25 - b, 1.25 + b, y)), vec3(.03, .06, .05), pi); }
+        luz = mix(fondo, costado, smoothstep(-.25, .25, (tz - tx) / min(tx, tz)));
+        for (int i = 0; i < 5; i++) { vec3 q = vec3(0., 3.8, i == 0 ? -3.6 : i == 1 ? -8.2 : i == 2 ? -13.6 : i == 3 ? -19. : -24.4) - vMundo; float t = max(dot(q, R), 0.), d = length(q - R * t); luz += vec3(1., .8, .52) * 1.6 * exp(-d * d / (.03 + t * .012)); }
+        outgoingLight = mix(outgoingLight, luz, f * .62); }
+      #include <opaque_fragment>`);
+  };
+  m.customProgramCacheKey = () => 'aula-piso';
+}
+// Motas de polvo donde pasa el sol: están solo dentro de los rayos que entran por las ventanas del oeste (el rayo es el de luz.py).
+function motas(T, plano) {
+  const N = 260, p = new Float32Array(N * 3), a = 24 * R, g = 26 * R, d = [Math.cos(a) * Math.cos(g), -Math.sin(a), Math.cos(a) * Math.sin(g)], P = plano.largo / 8; let s = 7; const az = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < N; i++) { const y = 2.85 + az() * 1.4, z = -((Math.floor(az() * 8) + 0.5) * P + (az() - 0.5) * 3.2), t = 1.5 + az() * (y / -d[1] - 1.6); p.set([-plano.ancho / 2 + d[0] * t, y + d[1] * t, z + d[2] * t], i * 3); }
+  const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(p, 3)); const hora = { value: 0 };
+  const m = new T.PointsMaterial({ color: 0xffdcaa, size: 0.022, transparent: true, opacity: 0.75, depthWrite: false, blending: 2, fog: false, map: textura(T, lienzo(32, 32, c => { const q = c.createRadialGradient(16, 16, 0, 16, 16, 16); q.addColorStop(0, '#fff'); q.addColorStop(.35, 'rgba(255,255,255,.5)'); q.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = q; c.fillRect(0, 0, 32, 32); })) });
+  m.onBeforeCompile = q => { q.uniforms.hora = hora; q.vertexShader = 'uniform float hora;\n' + q.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed = position + .12 * vec3(sin(hora * .23 + position.z * 9.), sin(hora * .17 + position.x * 11.), cos(hora * .2 + position.y * 13.));'); };
+  const nodo = new T.Points(geo, m); nodo.frustumCulled = false; return { nodo, hora };
 }
 
 // ---------- El aula ----------
@@ -105,7 +137,10 @@ async function armar(caja, op) {
   const [salon, mesa, imPiso, imLoseta] = await Promise.all([Aula.malla(T, base + 'aula'), Aula.malla(T, base + 'mesa'), imagen(base + 'aula-piso.webp'), imagen(base + 'loseta.webp')]);
   esc.add(salon.grupo); mesa.grupo.position.set(plano.mesa[0], 0, -plano.mesa[1]); esc.add(mesa.grupo);
   const gp = new T.BufferGeometry(), A = plano.ancho / 2, L = plano.largo; gp.setAttribute('position', new T.Float32BufferAttribute([-A, 0, 0, A, 0, 0, A, 0, -L, -A, 0, -L], 3)); gp.setAttribute('uv', new T.Float32BufferAttribute([-A / 2, 0, A / 2, 0, A / 2, L / 2, -A / 2, L / 2], 2)); gp.setAttribute('uv1', new T.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); gp.setIndex([0, 1, 2, 0, 2, 3]);
-  const tl = textura(T, imLoseta, { repite: true, lineal: true, anis: 8 }), tp = textura(T, imPiso, { canal: 1 }); esc.add(new T.Mesh(gp, new T.MeshBasicMaterial({ map: tl, lightMap: tp, lightMapIntensity: 2 * Math.PI })));
+  const tl = textura(T, imLoseta, { repite: true, lineal: true, anis: 8 }), tp = textura(T, imPiso, { canal: 1 }); const suelo = new T.MeshBasicMaterial({ map: tl, lightMap: tp, lightMapIntensity: 2 * Math.PI }); encerar(suelo, plano); esc.add(new T.Mesh(gp, suelo));
+  // Aire: lo lejano se aclara hacia el color de la tarde. Desde lo alto no, porque ahí se mira el salón como un mapa.
+  const aire = esc.fog = { isFog: true, name: '', color: new T.Color(0xc4a3b4), near: 9, far: 95 };
+  const polvo = motas(T, plano); esc.add(polvo.nodo);
   const proy = { mesa: proyector(T, 'ffd9a0') }; proy.mesa.position.set(plano.mesa[0], 0.8, -plano.mesa[1] + 0.02); esc.add(proy.mesa);
   const mods = {};
   for (const [id, m] of Object.entries(plano.modulos)) {
@@ -121,7 +156,7 @@ async function armar(caja, op) {
   const campo = b => (vertical() ? b : lim(b * 0.78, 40, 62));
   const V = new T.Vector3(), W2 = new T.Vector3();
   const enPantalla = p => { V.set(...p).project(cam); return { x: (V.x + 1) / 2 * w, y: (1 - V.y) / 2 * h, z: V.z, delante: V.z < 1 }; };
-  const poner = () => { cam.position.set(c.x, c.y, c.z); cam.rotation.set(c.alza, -c.giro, 0); const co = Math.round(c.corre * h); if (cam.fov !== c.campo || (cam.view ? cam.view.offsetY : 0) !== co) { cam.fov = c.campo; cam.setViewOffset(w, h, 0, co, w, h); } cam.updateMatrixWorld(); const arriba = c.y > 4.4; if (salon.piezas.techo) salon.piezas.techo.visible = !arriba; if (salon.piezas.sur) salon.piezas.sur.visible = !(arriba || c.z > -0.1); };
+  const poner = () => { cam.position.set(c.x, c.y, c.z); cam.rotation.set(c.alza, -c.giro, 0); const co = Math.round(c.corre * h); if (cam.fov !== c.campo || (cam.view ? cam.view.offsetY : 0) !== co) { cam.fov = c.campo; cam.setViewOffset(w, h, 0, co, w, h); } cam.updateMatrixWorld(); const arriba = c.y > 4.4; aire.near = arriba ? 60 : 9; aire.far = arriba ? 400 : 95; polvo.nodo.visible = !arriba; if (salon.piezas.techo) salon.piezas.techo.visible = !arriba; if (salon.piezas.sur) salon.piezas.sur.visible = !(arriba || c.z > -0.1); };
   // Los sitios donde se para la cámara. Todo en metros del salón.
   // Lo que se mira va al centro de lo que la cabecera y la consola dejan libre, sin inclinar la cámara.
   const libre = () => (margen[1] - margen[0]) / 2 / h;
@@ -182,7 +217,7 @@ async function armar(caja, op) {
   function bucle(t) {
     raf = 0; if (soltado || !activa) return; const dt = antes && t - antes < 200 ? t - antes : 16; const seguido = antes && t - antes < 200; antes = t;
     const vivo = mover(dt), cerca = donde.curso && mods[donde.curso], late = !quieto() && donde.tipo !== 'holo' && (cerca ? !!cerca.pieza : t < vida); if (late) for (const m of cerca ? [cerca] : Object.values(mods)) if (m.pieza) m.pieza.mover(t / 1000);
-    afinar(); poner(); r.render(esc, cam); cuadros++; sucio = false; rotular();
+    if (!quieto()) polvo.hora.value = t / 1000; afinar(); poner(); r.render(esc, cam); cuadros++; sucio = false; rotular();
     // Si el equipo no llega, primero se dibuja con menos puntos; si ni así, se ofrece el modo plano.
     if (vivo && seguido) { suma += dt; if (++medidas >= 24) { const m = suma / medidas; medidas = suma = 0; if (m > 27 && dpr > 0.7) { dpr = Math.max(0.65, dpr * 0.78); medir(); } else if (m > 50 && dpr <= 0.7) { if (++lentos >= 3 && op.lenta) { lentos = -99; op.lenta(m); } } else lentos = Math.max(0, lentos - 1); } }
     if (vivo) vida = t + 20000;
