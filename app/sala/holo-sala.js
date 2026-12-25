@@ -164,7 +164,7 @@
     app.querySelectorAll(':scope>.practica:not([data-holo])').forEach(problema);
     const lec = app.querySelector(':scope>.lectura:not([data-holo])'); if (lec) lectura(lec);
     const labo = app.querySelector(':scope>.te-labo:not([data-holo])'); if (labo) banco(labo);
-    listas(app);
+    listas(app); suelta(app);
     if (idea) {
       idea.dataset.holo = '1';
       const q = s => idea.querySelector(`:scope>${s}`), t = envolver(idea, ['.te-consigna-arriba', '.te-mision', '#te-alt', '.te-lectura', '.te-zona', '.te-voz', '.te-aviso'].map(q).filter(Boolean), 'h-texto');
@@ -181,10 +181,11 @@
   H.enPractica = (art, p) => { if (art) art._p = p; };
   function problema(art) {
     art.dataset.holo = '1'; const p = art._p, d0 = p && p._datos, F = H.Escenas.familia, con = d0 && F.sirve(d0) ? F : null;
-    const fig = art.querySelector(':scope>.fig-gen,:scope>.kit-escena'), enun = art.querySelector(':scope>.enun'), z = d.createElement('div'); z.className = 'h-figura'; art.prepend(z);
+    const fig = art.querySelector(':scope>.fig-gen,:scope>.kit-escena,:scope>.cm-lienzo'), enun = art.querySelector(':scope>.enun'), z = d.createElement('div'); z.className = 'h-figura'; art.prepend(z);
     if (con) { art._k = v => poner(con.cuerpos(d0, v)); art._k({ k: 0 }); z.classList.add('en-luz'); agarrar(z); }
     else { if (fig) z.append(fig); else { z.append(enun); z.classList.add('dicho'); } solo(); }
-    envolver(art, [...art.children].filter(n => n !== z), 'h-texto'); const acc = d.createElement('div'); acc.className = 'te-accion'; art.append(acc);
+    const tx = envolver(art, [...art.children].filter(n => n !== z), 'h-texto'); tx.prepend(...[...art.parentNode.children].filter(n => n.matches('.aviso,.ex-puntos,.cm-puntos'))); const acc = d.createElement('div'); acc.className = 'te-accion'; art.append(acc);
+    if (art.querySelector('.cm-acc')) acc.append(...art.querySelector('.cm-acc').children, art.querySelector('#cm-listo'));
     if (art.querySelector('#comprobar')) acc.append(art.querySelector('.kit-acciones'));
     const alts = art.querySelector('.alts'); if (alts) alts.classList.toggle('cortas', [...alts.querySelectorAll('.alt[data-letra] span:last-child')].every(s => s.textContent.trim().length <= 12));
     const t = art.querySelector('.h-texto'), sacar = () => { const b = t.querySelector('#otro'); if (b && !acc.contains(b)) { acc.replaceChildren(b); } };
@@ -253,6 +254,15 @@
       const r = recorrer(app, 'h-mazos', () => [...app.querySelectorAll('.ej')].slice(0, 1), () => ({ svg: g }));
       if (c && x.dibujos) x.dibujos(c).then(() => { pon(); if (r.z.isConnected) { r.z.innerHTML = g; tallar(); } }, () => {});
     }
+  }
+  // Lo que no tiene sitio propio (prueba del tema, resultados, avisos): su figura o su titular, en la luz; lo demás, debajo.
+  function suelta(app) {
+    if (app.querySelector(':scope>:is(.h-texto,.te-idea,.te-labo,.practica,.lectura)')) return; const hijos = [...app.children].filter(n => !n.matches('.volver,h1,p.sub,.te-atajos')); if (!hijos.length || hijos[0].matches('.vacio,.te-cargando')) return nada();
+    const z = d.createElement('div'); z.className = 'h-figura'; const t = envolver(app, hijos, 'h-texto h-suelta'); app.prepend(z);
+    const f = t.querySelector('.te-fig,.fig-gen'), h = t.querySelector('.te-preg,.te-entrada>h2,.cm-nota,.resultado .stats,.prueba-intro h2,h2');
+    if (f) { z.append(f.querySelector('svg') || f); if (!f.children.length) f.remove(); } else if (h) { const c = h.cloneNode(true); c.removeAttribute('id'); z.classList.add('dicho'); const q = d.createElement('div'); q.className = 'enun'; q.append(...(h.matches('h2,h3') ? c.childNodes : [c])); z.append(q); h.classList.add('h-ya'); z.setAttribute('aria-hidden', 'true'); }
+    solo(); if (f) largar(z, t, caber(z.querySelector('svg')));
+    const b = t.querySelector('.ex-nav,.acciones-prueba'); if (b && b.children.length < 3) { const acc = d.createElement('div'); acc.className = 'te-accion'; acc.append(...b.children); b.remove(); app.append(acc); acc.querySelectorAll('.morado').forEach(n => n.classList.add('te-sig')); acc.querySelectorAll('.borde').forEach(n => n.classList.add('te-atras')); }
   }
   // El laboratorio: la mesa 2D o la escena 3D quedan en la luz; el marco es el proyector, no un recuadro.
   function banco(l) {

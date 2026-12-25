@@ -204,8 +204,8 @@ function vista(x, ruta, partes, clasica) {
     if (dir) y.enfocar(); else if (primera && nivel === 'sala') llegar(); return true;
   }
   // Dentro: una pieza nueva si alguien la registró; si no, la pantalla de siempre entre el cielo y la consola.
-  e.nivel('dentro'); const deCurso = c || x.cursoDeRuta(); if (deCurso) e.curso(deCurso.id); else e.curso('');
-  const uu = u || x.unidadDeRuta();
+  e.nivel('dentro'); const deCurso = c || x.cursoDeRuta() || (ruta === 'camino' && (x.cursoDeUnidad(id) || x.cat.cursos.find(k => k.id === id))) || null; if (deCurso) e.curso(deCurso.id); else e.curso('');
+  const uu = u || x.unidadDeRuta() || (ruta === 'camino' && x.unidadPorId(id)) || null;
   e.pasar(dir, () => { e.piso.innerHTML = ''; });
   if (uu) { cabecera({ volver: `#/unidad/${E(uu.id)}${u ? '' : '/ejercicios'}`, aVolver: u ? `Volver a ${uu.nombre}` : `Volver a los ejercicios de ${uu.nombre}`, ruta: deCurso ? deCurso.nombre : '', titulo: uu.nombre }); consola(estaciones(uu), estacionDe(u ? sub : 'ejercicios'), 'Estaciones del tema'); }
   else { cabecera({ volver: deCurso ? `#/curso/${E(deCurso.id)}` : '#/inicio', aVolver: deCurso ? `Volver a ${deCurso.nombre}` : 'Volver a la sala', ruta: deCurso ? deCurso.nombre : '', titulo: { progreso: 'Tu avance', perfil: 'Perfil', cierre: 'Terminar por hoy', repaso: 'Repaso de hoy', otro: 'Otro alumno' }[ruta] || (deCurso ? 'Práctica' : 'Mesa de Estudios') });

@@ -7,7 +7,7 @@
 #holo .h-luz{mix-blend-mode:screen;opacity:0;transition:opacity 320ms linear}
 html[data-quieto] #holo .h-luz{transition:none}
 /* Una figura de líneas finas pide un fondo más callado que una escena. */
-#holo .h-base{transition:opacity 320ms linear}html[data-holo-plana] #holo .h-base{opacity:.5}
+#holo .h-base{transition:opacity 320ms linear}html[data-holo-plana] #holo .h-base{opacity:.34}
 #holo canvas{position:absolute;inset:0;width:100%;height:100%}
 /* Lo que está detrás del texto se apaga por zonas, sin borde: no es una caja. */
 #holo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,12,.86) 0,rgba(6,8,12,.5) 60px,transparent 120px),linear-gradient(180deg,transparent calc(var(--h-texto-y) - 70px),rgba(6,8,12,.74) calc(var(--h-texto-y) + 4px),rgba(6,8,12,.94) calc(var(--h-texto-y) + 60px))}
@@ -200,6 +200,7 @@ html[data-interfaz][data-holo] #app .h-libre [data-paso="-1"]{grid-area:menos}ht
 html[data-interfaz][data-holo] #app .h-libre output{grid-area:val;white-space:nowrap;color:var(--c-o);font-weight:700;text-align:right}
 html[data-interfaz][data-holo] #app .te-accion .kit-acciones{display:flex;flex:1;gap:8px;margin:0;padding:0;align-items:center}html[data-interfaz][data-holo] #app .te-accion .kit-acciones>#comprobar{flex:1;margin:0;font-size:17px}
 html[data-interfaz][data-holo] #app .te-accion .kit-acciones>.alt.nose{padding:0 14px;width:auto;min-width:0;flex:none}
+html[data-interfaz][data-holo] #app .te-accion .btn{justify-content:center;text-align:center}
 html[data-interfaz][data-holo] #app .te-accion #otro{justify-content:center;text-align:center;}
 html[data-interfaz][data-holo] #app .te-accion>#otro{flex:1;margin:0;font-size:17px}
 html[data-interfaz][data-holo] #app>:is(.volver,h1,p.sub){display:none}
@@ -278,6 +279,25 @@ html[data-interfaz][data-holo] #app .h-mazos .ej-ideas{margin:4px -20px 0!import
 html[data-interfaz][data-holo] #app .h-mazos :is(.ej-ideas a,.ej-papel){background:none!important;border:0!important;padding:0!important;min-height:44px;display:inline-flex;align-items:center;color:var(--luz);font-weight:400;font-size:16px}
 html[data-interfaz][data-holo] #app .ej-mas{font-size:15px;font-weight:400;color:var(--muted);margin:14px 0 0}
 html[data-interfaz][data-holo] #app .cm-puerta{background:none!important;border:0!important;padding:8px 0!important;margin:0}
+
+/* Ver el camino, la prueba del tema y los resultados. */
+html[data-interfaz][data-holo] #app .h-suelta{bottom:calc(120px + env(safe-area-inset-bottom));padding-top:14px}
+html[data-interfaz][data-holo] #app .h-suelta:last-child{bottom:calc(54px + env(safe-area-inset-bottom))}
+html[data-interfaz][data-holo] #app .h-suelta .h-ya{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html[data-interfaz][data-holo] #app .h-suelta :is(.card,.stat),html[data-interfaz][data-holo] #app .h-suelta.h-suelta>*{background:none!important;border:0!important;box-shadow:none!important;padding:0;margin:0}
+html[data-interfaz][data-holo] #app .h-suelta .etq-p{display:block;background:none;padding:0;font-size:14px;color:var(--luz)}
+html[data-interfaz][data-holo] #app :is(.h-figura,.h-suelta) .stats{border:0;background:none;gap:20px}html[data-interfaz][data-holo] #app .h-figura .stat{background:none;border:0;padding:0}html[data-interfaz][data-holo] #app .h-figura .stat .l{font-size:16px;font-weight:400}html[data-interfaz][data-holo] #app .h-figura .stat .n{font-size:40px}
+html[data-interfaz][data-holo] #app .ex-puntos{display:flex;gap:6px;justify-content:center}
+html[data-interfaz][data-holo] #app .te-calib{list-style:none;margin:0;padding:0;display:grid;gap:10px}html[data-interfaz][data-holo] #app .te-calib li{background:none;border:0;padding:0}
+html[data-interfaz][data-holo] #app .cm-lienzo{position:static;border:0;background:none;overflow:visible;margin:0}
+html[data-interfaz][data-holo] #app .h-figura>.cm-lienzo{position:absolute;inset:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:end center}
+html[data-interfaz][data-holo] #app .cm-lienzo .cm-fig{max-height:none}html[data-interfaz][data-holo] #app .cm-fig text{stroke:#0a0e16}
+html[data-interfaz][data-holo] #app .h-figura .cm-expr{font-size:27px;align-self:center;padding:0;text-shadow:0 0 18px rgba(150,195,255,.6),0 1px 5px #000}
+html[data-interfaz][data-holo] #app .cm .h-texto{gap:8px}html[data-interfaz][data-holo] #app .cm-nombre{font-size:20px;margin:0}
+html[data-interfaz][data-holo] #app :is(.cm-senal,.cm-porque){background:none;padding:0;margin:0}html[data-interfaz][data-holo] #app .cm-porque{color:var(--s-aviso)}
+html[data-interfaz][data-holo] #app .te-accion :is(#cm-paso,#cm-listo){flex:1;justify-content:center;margin:0}html[data-interfaz][data-holo] #app .te-accion #cm-listo[hidden]{display:none}
+html[data-interfaz][data-holo] #app .te-accion:has(#cm-listo:not([hidden])) #cm-otra{display:none}
+html[data-interfaz][data-holo] #app .aviso{background:none;border:0;padding:0;margin:0;color:var(--muted);font-size:16px}html[data-interfaz][data-holo] #app .aviso a{color:var(--luz)}
 
 /* ---------- El laboratorio: la escena 3D, también en la luz ---------- */
 html[data-interfaz][data-holo] #app .te-labo{display:block;position:static;background:none!important;border:0!important;box-shadow:none!important;padding:0;margin:0}

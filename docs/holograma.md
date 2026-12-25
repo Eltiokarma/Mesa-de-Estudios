@@ -1,6 +1,6 @@
 # El holograma: ideas, ejemplos, ejercicios, lecturas, glosario y laboratorio
 
-25 dic 2026. Reemplaza a las láminas de `docs/sala-2d.md`, que Karma rechazó («cartas suspendidas 3D»). Depende de `docs/sala.md` y de `docs/aula-plano.md`.
+25 dic 2026. Reemplaza a las láminas flotantes del 24 dic, que se descartaron: parecían cartas suspendidas. Depende de `docs/sala.md` y de `docs/aula-plano.md`.
 
 **La regla:** la figura sale de un proyector que está sobre la mesa del curso y lo que se lee va delante, de frente, quieto y sin caja. Una lámina con borde que flota no es un holograma.
 
