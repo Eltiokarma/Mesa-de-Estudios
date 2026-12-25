@@ -126,7 +126,7 @@ async function armar(caja, op) {
   const vista = (de, a, f) => Object.assign({ x: de[0], y: de[1], z: de[2], campo: campo(f), corre: libre() }, Aula.mira(de, a));
   const local = (id, p) => Aula.alSalon(plano.modulos[id].sitio, p);
   const sitio = d => {
-    if (d.tipo === 'mesa') return vertical() ? vista([0, 2.15, -0.85], [0, 1.02, -7.2], 74) : vista([0, 1.95, -0.7], [0, 1.18, -8], 64);
+    if (d.tipo === 'mesa') return vertical() ? vista([0, 2.15, -0.85], [0, 1.02, -7.2], 74) : vista([0, 1.95, -0.7], [0, 0.6, -8], 64);
     if (d.tipo === 'alto') return vertical() ? vista([0, 21, 7.5], [0, 0, -12.9], 66) : vista([0, 13.5, 6.5], [0, 0, -11.6], 74);
     if (d.tipo === 'pizarra') return vista([0, 1.75, vertical() ? -L + 7.4 : -L + 4.6], [0, 1.95, -L], 62);
     if (d.tipo === 'libre') return { x: d.x, y: OJO, z: d.z, giro: d.giro === undefined ? c.giro : d.giro, alza: -0.06, campo: campo(68), corre: libre() };
