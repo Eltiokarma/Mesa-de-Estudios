@@ -1,0 +1,46 @@
+/* Corre app/sala/aula.js de verdad y guarda lo que pinta, sin navegador: el mismo three.js, los mismos sombreadores y los mismos
+ * archivos que baja el alumno, sobre WebGL 2 por software. mirar.py imita el salón en Blender; esto muestra también las fallas del código.
+ *
+ *   node correr.js <ancho> <alto> <salida> <vista> [<vista>…]       → <salida>0.png, <salida>1.png… y, por vista, triángulos y llamadas
+ *   vista: mesa · alto · pizarra · curso:fisica · rama:fisica:2 · holo:fisica · libre:x,z,giro
+ *   CAPA=<carpeta>  usa primero lo horneado que haya ahí, para mirar antes de copiarlo a app/   ·   ARRIBA, ABAJO: px que tapan la cabecera y la consola
+ *
+ * Pide jsdom, @napi-rs/canvas y gl (10.0.0-rc.3, que trae SwiftShader) en NODE_PATH. No van en el proyecto. No mide fluidez: pinta el procesador.
+ */
+'use strict';
+const { JSDOM } = require('jsdom'), GLX = require('gl'), NC = require('@napi-rs/canvas'), fs = require('fs'), path = require('path');
+const RAIZ = path.join(__dirname, '..', '..'), [, , W0, H0, SAL, ...VISTAS] = process.argv, W = +W0, H = +H0, CAPA = process.env.CAPA;
+if (process.env.LETRAS) NC.GlobalFonts.loadFontsFromDir(process.env.LETRAS);
+const dom = new JSDOM('<!doctype html><body><div id="caja"></div>', { runScripts: 'outside-only', url: 'http://sala/' }), w = dom.window, d = w.document;
+if (process.env.QUIETO) d.documentElement.dataset.quieto = '1';
+// Archivos: del proyecto, o de la carpeta CAPA si están ahí.
+const leidos = {}, donde = u => { const p = new URL(u, 'http://sala/').pathname, c = CAPA && p.includes('/sala/aula/') && path.join(CAPA, path.basename(p)); return c && fs.existsSync(c) ? c : RAIZ + p; };
+const leer = u => { const f = donde(u), b = fs.readFileSync(f); leidos[f] = b.length; return b; };
+let reloj = 0, cola = []; const cuadro = ms => { reloj += ms; const q = cola; cola = []; q.forEach(f => f(reloj)); };
+Object.assign(w, { DecompressionStream, Response, Blob, self: w, requestAnimationFrame: f => cola.push(f), cancelAnimationFrame: () => { cola = []; }, ResizeObserver: class { observe() {} disconnect() {} }, fetch: async u => (fs.existsSync(donde(u)) ? new Response(leer(u)) : { ok: false }) });
+w.HTMLElement.prototype.getBoundingClientRect = () => ({ left: 0, top: 0, width: W, height: H, right: W, bottom: H });
+w.Image = class extends NC.Image { set src(v) { super.src = leer(v); } get src() { return ''; } decode() { return Promise.resolve(); } };
+// Lienzos: 2D con @napi-rs/canvas, WebGL 2 con gl. Lo que se sube como textura se pasa a puntos sueltos.
+const puntos = o => { const c = o && (o.plano2d || (o instanceof NC.Image && Object.assign(NC.createCanvas(o.width, o.height), { de: o }))); if (!c) return o; const g = c.getContext('2d'); if (c.de) g.drawImage(c.de, 0, 0); const i = g.getImageData(0, 0, c.width, c.height); return { width: i.width, height: i.height, data: new Uint8Array(i.data.buffer) }; };
+let gl = null; const crear = d.createElement.bind(d);
+d.createElement = t => { const e = crear(t); if (t !== 'canvas') return e; let tres = null; e.setPointerCapture = () => {};
+  e.getContext = (tipo, op) => { if (tipo === '2d') return (e.plano2d = e.plano2d || NC.createCanvas(e.width, e.height)).getContext('2d'); if (tres) return tres; tres = GLX.createCanvas(W, H).getContext(tipo, Object.assign({}, op, { failIfMajorPerformanceCaveat: false })); if (!gl) { gl = tres; for (const n of ['texImage2D', 'texSubImage2D']) { const f = tres[n].bind(tres); tres[n] = (...x) => f(...x.slice(0, -1), puntos(x[x.length - 1])); } } return tres; }; return e; };
+d.createElementNS = (n, t) => (t === 'canvas' ? d.createElement(t) : w.Document.prototype.createElementNS.call(d, n, t));
+const correr = f => w.eval(fs.readFileSync(path.join(RAIZ, 'app', f), 'utf8'));
+correr('vendor/three/three-mesa.min.js'); w.eval('window.TRES = typeof THREE !== "undefined" ? THREE : window.THREE');
+let pinta = null; const Real = w.TRES.WebGLRenderer; w.THREE = Object.assign(Object.create(null), w.TRES, { WebGLRenderer: function (o) { pinta = new Real(o); return pinta; } });
+correr('sala/aula-modulo.js'); correr('sala/aula.js');
+const cat = JSON.parse(fs.readFileSync(path.join(RAIZ, 'app/datos/catalogo.json'), 'utf8')), cursos = cat.cursos.map(c => ({ id: c.id, nombre: c.nombre, unidades: c.unidades.map(u => ({ id: u.id, nombre: u.nombre, rama: c.ramas.findIndex(r => r.unidades.includes(u.id)) })) }));
+const pizarra = (g, a) => { g.fillStyle = 'rgba(247,241,225,.93)'; g.font = '700 58px Archivo, sans-serif'; g.fillText('Tu avance', 42, 84); g.font = '400 36px Archivo, sans-serif'; cursos.forEach((c, i) => { const x = 42 + (i % 4) * (a - 84) / 4, y = 150 + Math.floor(i / 4) * 66; g.fillText(c.nombre.replace('Razonamiento', 'Raz.'), x, y); g.fillRect(x, y + 12, 170, 3); }); };
+const leerVista = v => { const [t, a, b] = v.split(':'); if (t === 'libre') { const [x, z, giro] = a.split(',').map(Number); return { tipo: t, x, z, giro }; } return Object.assign({ tipo: t }, a && { curso: a }, b !== undefined && { rama: +b }); };
+(async () => {
+  const aula = await w.Aula.abrir(d.getElementById('caja'), { cursos, pizarra, tocar() {}, lugar() {}, modulo() {}, hayLeccion: () => true, lenta: m => console.log('pide el modo plano', m) }); await aula.cargando;
+  const kb = () => Math.round(Object.values(leidos).reduce((a, b) => a + b, 0) / 1024), primera = kb(); aula.margen(+process.env.ARRIBA || 0, +process.env.ABAJO || 0);
+  for (const [i, v] of VISTAS.entries()) {
+    aula.ir(leerVista(v), { golpe: true }); for (let k = 0; k < 6; k++) { cuadro(16); await new Promise(r => setTimeout(r, 120)); } aula.pedir(); cuadro(16);
+    const b = new Uint8Array(W * H * 4), c = NC.createCanvas(W, H), g = c.getContext('2d'), im = g.createImageData(W, H); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, b);
+    for (let y = 0; y < H; y++) im.data.set(b.subarray((H - 1 - y) * W * 4, (H - y) * W * 4), y * W * 4); for (let k = 3; k < im.data.length; k += 4) im.data[k] = 255; g.putImageData(im, 0, 0); fs.writeFileSync(`${SAL}${i}.png`, c.toBuffer('image/png'));
+    const e = gl.getError(); console.log(v.padEnd(24), pinta.info.render.triangles, 'triángulos,', pinta.info.render.calls, 'llamadas' + (e ? `, error ${e}` : ''));
+  }
+  console.log('bajan al entrar', primera, 'KB; con las vistas de cerca', kb(), 'KB'); process.exit(0);
+})().catch(e => { console.error(e); process.exit(1); });
