@@ -31,7 +31,10 @@ correr('vendor/three/three-mesa.min.js'); w.eval('window.TRES = typeof THREE !==
 let pinta = null; const Real = w.TRES.WebGLRenderer; w.THREE = Object.assign(Object.create(null), w.TRES, { WebGLRenderer: function (o) { pinta = new Real(o); return pinta; } });
 correr('sala/aula-modulo.js'); correr('sala/aula.js');
 const cat = JSON.parse(fs.readFileSync(path.join(RAIZ, 'app/datos/catalogo.json'), 'utf8')), cursos = cat.cursos.map(c => ({ id: c.id, nombre: c.nombre, unidades: c.unidades.map(u => ({ id: u.id, nombre: u.nombre, rama: c.ramas.findIndex(r => r.unidades.includes(u.id)) })) }));
-const pizarra = (g, a) => { g.fillStyle = 'rgba(247,241,225,.93)'; g.font = '700 58px Archivo, sans-serif'; g.fillText('Tu avance', 42, 84); g.font = '400 36px Archivo, sans-serif'; cursos.forEach((c, i) => { const x = 42 + (i % 4) * (a - 84) / 4, y = 150 + Math.floor(i / 4) * 66; g.fillText(c.nombre.replace('Razonamiento', 'Raz.'), x, y); g.fillRect(x, y + 12, 170, 3); }); };
+// La pizarra la escribe la app: se corre su propia función, con un avance inventado.
+const fuente = fs.readFileSync(path.join(RAIZ, 'app/sala/cascara.js'), 'utf8').match(/function tiza\(x, g, w, h\) \{[\s\S]*?\n\}/)[0];
+const tiza = new Function('plural', fuente + ';return tiza;')((n, a, b) => `${n} ${n === 1 ? a : b}`);
+const pizarra = (g, w, h) => tiza({ cat: { cursos }, est: {}, unidadesDe: () => [1], racha: () => 3, avance: c => c.id === 'quimica' ? 1 : (c.id.length % 5) / 8 }, g, w, h);
 const leerVista = v => { const [t, a, b] = v.split(':'); if (t === 'libre') { const [x, z, giro] = a.split(',').map(Number); return { tipo: t, x, z, giro }; } return Object.assign({ tipo: t }, a && { curso: a }, b !== undefined && { rama: +b }); };
 (async () => {
   const aula = await w.Aula.abrir(d.getElementById('caja'), { cursos, pizarra, tocar() {}, lugar() {}, modulo() {}, hayLeccion: () => true, lenta: m => console.log('pide el modo plano', m) }); await aula.cargando;
