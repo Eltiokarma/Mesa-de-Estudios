@@ -5,6 +5,9 @@ html[data-interfaz="sala"]{--tecla:#332d28;--tecla-luz:rgba(255,240,220,.16);--t
 html[data-interfaz="sala"] .ya-s{display:none}
 html[data-interfaz="sala"] body[data-sala] .sala-cab.larga h1{white-space:normal;font-size:18px;line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 html[data-interfaz="sala"] #app>.sub{margin:0 0 12px}
+html[data-interfaz="sala"] #app .ex-nav{background:none}
+html[data-interfaz="sala"] #app .ex-nav .btn{box-shadow:0 8px 20px rgba(0,0,0,.5)}
+html[data-interfaz="sala"] #app .ex-nav .btn.borde{background:var(--s-panel-2)}
 
 /* ---------- Papel ---------- */
 /* Dentro valen los colores de variable del tema claro (docs/diseno.md): el papel es claro aunque la sala sea oscura. */
