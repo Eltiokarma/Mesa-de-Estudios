@@ -28,7 +28,7 @@ function consola(items, activo, nombre, mando = '') {
   e.consola.innerHTML = mando; S.consola(e.consola, items, activo, nombre);
   const b = e.consola.querySelector('[data-id="buscar"]'); if (b) b.addEventListener('click', ev => { ev.preventDefault(); buscar(); });
 }
-const irAula = (d, op) => { if (aula) aula.ir(d, op); else espera = { d, op }; };
+const irAula = (d, op) => { if (!aula) { espera = { d, op }; return; } aula.margen(e.cab.offsetHeight, e.consola.offsetHeight); aula.ir(d, op); };
 let espera = null, casa = null;
 
 // ---------- El aula: se abre una vez y acompaña a todas las pantallas ----------
@@ -41,7 +41,7 @@ function abrirAula(x) {
     tocar: q => { if (alTocar && alTocar(q)) return; if (q.tipo === 'modulo') location.hash = `#/curso/${E(q.curso)}`; else if (q.tipo === 'mesa') location.hash = '#/inicio'; else if (q.tipo === 'pizarra') location.hash = '#/progreso'; else if (q.tipo === 'piso') aula.ir({ tipo: 'libre', x: q.x, z: q.z }); },
     lugar: d => { if (alLlegar) alLlegar(d); }, modulo: id => { if (alLlegar) alLlegar({ tipo: 'modulo', curso: id }); },
     lenta: () => { if (!(ctx.est.prefs || {}).aula) { ctx.aula('plana', true); } },
-  })).then(a => { aula = a; abriendo = null; e.el.dataset.lista = '1'; const z = espera; espera = null; if (z) a.ir(z.d, Object.assign({ golpe: true }, z.op)); if (alLlegar) alLlegar({ tipo: 'lista' }); return a; })
+  })).then(a => { aula = a; abriendo = null; e.el.dataset.lista = '1'; const z = espera; espera = null; if (z) irAula(z.d, Object.assign({ golpe: true }, z.op)); if (alLlegar) alLlegar({ tipo: 'lista' }); return a; })
     .catch(err => { abriendo = null; console.warn('Aula', err); ctx.aula('plana', true); }));
 }
 function cerrarAula() { if (aula) aula.soltar(); aula = null; abriendo = null; if (e) delete e.el.dataset.lista; }
@@ -107,7 +107,7 @@ function vCurso(x, id) {
   const poner = (j, ir) => { k = (j + ns.length) % ns.length; const n = ns[k], u = n.unidad, r = m.ramas[n.rama], b = q('.muelle .pri'), st = n.hecha ? 'Estudiado' : n.id === sig ? 'Sigue aquí' : n.abierta ? '' : `Se abre con ${nombres(n.faltan)}`;
     q('.muelle h2').textContent = u.nombre; q('.muelle p').textContent = [r.nombre, `tema ${n.orden + 1} de ${r.nodos.length}`, st].filter(Boolean).join(' · '); b.href = `#/unidad/${E(n.id)}`; b.textContent = n.abierta ? 'Abrir' : 'Ver qué falta';
     e.consola.querySelectorAll('[data-rama]').forEach((z, i) => { if (i === n.rama) { z.setAttribute('aria-current', 'true'); if (ir !== undefined) z.scrollIntoView({ block: 'nearest', inline: 'center', behavior: S.quieto() ? 'auto' : 'smooth' }); } else z.removeAttribute('aria-current'); });
-    if (ir) { e.decir(`${u.nombre}, tema ${k + 1} de ${ns.length}`); sessionStorage.setItem('ultima-unidad', n.id); cerca = true; irAula({ tipo: 'rama', curso: c.id, rama: n.rama }); }
+    if (ir) { e.decir(`${u.nombre}, tema ${k + 1} de ${ns.length}`); sessionStorage.setItem('ultima-unidad', n.id); cerca = true; irAula({ tipo: 'rama', curso: c.id, rama: n.rama, tema: enCat(n.id) }); }
     if (aula) aula.tema(c.id, enCat(n.id)); rotulos(); };
   const aRama = i => { const s = ns.findIndex(n => n.rama === i && n.id === sig), a = ns.findIndex(n => n.rama === i && !n.hecha); poner(s >= 0 ? s : a >= 0 ? a : ns.findIndex(n => n.rama === i), true); };
   alTocar = z => { if (z.tipo === 'tema') { const j = ns.findIndex(n => enCat(n.id) === z.tema); if (j < 0) return true; if (cerca && j === k) location.hash = `#/unidad/${E(ns[k].id)}`; else poner(j, true); return true; }

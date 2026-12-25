@@ -96,8 +96,8 @@ async function armar(caja, op) {
   const el = document.createElement('div'); el.className = 'aula'; el.innerHTML = '<div class="aula-letreros"></div>'; const hojas = el.firstChild;
   const r = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', alpha: false }); r.outputColorSpace = T.SRGBColorSpace; r.setClearColor(0x171327); const cv = r.domElement; cv.className = 'aula-lienzo'; cv.setAttribute('aria-hidden', 'true'); el.prepend(cv);
   const esc = new T.Scene(), cam = new T.PerspectiveCamera(60, 1, 0.08, 70); cam.rotation.order = 'YXZ';
-  const c = { x: 0, y: OJO, z: -1, giro: 0, alza: 0, campo: 66 };
-  let w = 1, h = 1, dpr = Math.min(root.devicePixelRatio || 1, 1.75), raf = 0, sucio = true, tope = 0, donde = { tipo: 'mesa' }, soltado = false, activa = true;
+  const c = { x: 0, y: OJO, z: -1, giro: 0, alza: 0, campo: 66, corre: 0 };
+  let w = 1, h = 1, dpr = Math.min(root.devicePixelRatio || 1, 1.75), raf = 0, sucio = true, margen = [0, 0], donde = { tipo: 'mesa' }, soltado = false, activa = true;
 
   // Lo primero que se ve: el salón y la mesa. Los módulos llegan enseguida, del más cercano al más lejano.
   const [salon, mesa, imPiso, imLoseta] = await Promise.all([Aula.malla(T, base + 'aula'), Aula.malla(T, base + 'mesa'), imagen(base + 'aula-piso.webp'), imagen(base + 'loseta.webp')]);
@@ -119,22 +119,27 @@ async function armar(caja, op) {
   const campo = b => (vertical() ? b : lim(b * 0.78, 40, 62));
   const V = new T.Vector3(), W2 = new T.Vector3();
   const enPantalla = p => { V.set(...p).project(cam); return { x: (V.x + 1) / 2 * w, y: (1 - V.y) / 2 * h, z: V.z, delante: V.z < 1 }; };
-  const poner = () => { cam.position.set(c.x, c.y, c.z); cam.rotation.set(c.alza, -c.giro, 0); if (cam.fov !== c.campo) { cam.fov = c.campo; cam.updateProjectionMatrix(); } cam.updateMatrixWorld(); const arriba = c.y > 4.4; if (salon.piezas.techo) salon.piezas.techo.visible = !arriba; if (salon.piezas.sur) salon.piezas.sur.visible = !(arriba || c.z > -0.1); };
+  const poner = () => { cam.position.set(c.x, c.y, c.z); cam.rotation.set(c.alza, -c.giro, 0); const co = Math.round(c.corre * h); if (cam.fov !== c.campo || (cam.view ? cam.view.offsetY : 0) !== co) { cam.fov = c.campo; cam.setViewOffset(w, h, 0, co, w, h); } cam.updateMatrixWorld(); const arriba = c.y > 4.4; if (salon.piezas.techo) salon.piezas.techo.visible = !arriba; if (salon.piezas.sur) salon.piezas.sur.visible = !(arriba || c.z > -0.1); };
   // Los sitios donde se para la cámara. Todo en metros del salón.
-  const vista = (de, a, f) => Object.assign({ x: de[0], y: de[1], z: de[2], campo: campo(f) }, Aula.mira(de, a));
+  // Lo que se mira va al centro de lo que la cabecera y la consola dejan libre, sin inclinar la cámara.
+  const libre = () => (margen[1] - margen[0]) / 2 / h;
+  const vista = (de, a, f) => Object.assign({ x: de[0], y: de[1], z: de[2], campo: campo(f), corre: libre() }, Aula.mira(de, a));
   const local = (id, p) => Aula.alSalon(plano.modulos[id].sitio, p);
   const sitio = d => {
     if (d.tipo === 'mesa') return vertical() ? vista([0, 2.15, -0.85], [0, 1.02, -7.2], 74) : vista([0, 1.95, -0.7], [0, 1.18, -8], 64);
     if (d.tipo === 'alto') return vertical() ? vista([0, 21, 7.5], [0, 0, -12.9], 66) : vista([0, 13.5, 6.5], [0, 0, -11.6], 74);
     if (d.tipo === 'pizarra') return vista([0, 1.75, vertical() ? -L + 7.4 : -L + 4.6], [0, 1.95, -L], 62);
-    if (d.tipo === 'libre') return { x: d.x, y: OJO, z: d.z, giro: d.giro === undefined ? c.giro : d.giro, alza: -0.06, campo: campo(68) };
+    if (d.tipo === 'libre') return { x: d.x, y: OJO, z: d.z, giro: d.giro === undefined ? c.giro : d.giro, alza: -0.06, campo: campo(68), corre: libre() };
     const K = (d.curso && mods[d.curso].cam) || {};
-    if (d.tipo === 'curso') { const k = K.curso || { de: [0, 1.6, 4.7], a: [0, 1.3, 0] }; return vista(local(d.curso, k.de), local(d.curso, k.a), vertical() ? 78 : 66); }
-    if (d.tipo === 'rama') { const k = (K.ramas || [])[d.rama]; if (k) return vista(local(d.curso, k.de), local(d.curso, k.a), 66); return sitio({ tipo: 'curso', curso: d.curso }); }
+    if (d.tipo === 'curso') { return vertical() ? vista(local(d.curso, [0, 1.75, 5.8]), local(d.curso, [0, 1.35, 0]), 74) : vista(local(d.curso, [0, 1.7, 5.2]), local(d.curso, [0, 1.3, 0]), 74); }
+    if (d.tipo === 'rama') { const k = (K.ramas || [])[d.rama], z = mods[d.curso].temas.find(q => q.i === d.tema);
+      // El tema elegido queda al centro, visto desde el mismo lado que su rama.
+      if (k && z) return vista(local(d.curso, z.centro.map((v, i) => v + k.de[i] - k.a[i])), local(d.curso, z.centro), 66);
+      if (k) return vista(local(d.curso, k.de), local(d.curso, k.a), 66); return sitio({ tipo: 'curso', curso: d.curso }); }
     // Frente a la mesa del curso: el disco queda abajo y al centro; el resto de la pantalla es del holograma.
     const p = d.curso ? local(d.curso, [plano.proyector[0], plano.proyector[2], -plano.proyector[1]]) : [plano.mesa[0], 0.82, -plano.mesa[1]], f = campo(64), g = d.curso ? plano.modulos[d.curso].sitio[2] * R : 0, le = vertical() ? 2.1 : 2.0, y = p[1] + 0.62;
     const de = [p[0] + Math.sin(g) * le, y, p[2] + Math.cos(g) * le], abajo = vertical() ? 1 - 2 * 128 / h : 1 - 2 * 120 / h;   // qué tan abajo del centro cae el disco (0 a 1)
-    return { x: de[0], y: de[1], z: de[2], giro: -g, alza: Math.atan(abajo * Math.tan(f * R / 2)) - Math.atan((y - p[1]) / le), campo: f };
+    return { x: de[0], y: de[1], z: de[2], giro: -g, alza: Math.atan(abajo * Math.tan(f * R / 2)) - Math.atan((y - p[1]) / le), campo: f, corre: 0 };
   };
   let viaje = null, vel = { giro: 0, alza: 0 }, tecla = {};
   const ir = (d, opc = {}) => {
@@ -158,7 +163,7 @@ async function armar(caja, op) {
   const pedir = () => { sucio = true; if (!raf && activa && !soltado) { raf = requestAnimationFrame(bucle); } };
   const mover = dt => {
     let vivo = false;
-    if (viaje) { viaje.t0 += dt; const t = lim(viaje.t0 / viaje.d, 0, 1), e = suave(t), p = Aula.enCamino(viaje.pts, e), q = viaje; c.x = p[0]; c.y = p[1]; c.z = p[2]; c.alza = q.de.alza + (q.s.alza - q.de.alza) * e; c.campo = q.de.campo + (q.s.campo - q.de.campo) * e;
+    if (viaje) { viaje.t0 += dt; const t = lim(viaje.t0 / viaje.d, 0, 1), e = suave(t), p = Aula.enCamino(viaje.pts, e), q = viaje; c.x = p[0]; c.y = p[1]; c.z = p[2]; c.alza = q.de.alza + (q.s.alza - q.de.alza) * e; c.campo = q.de.campo + (q.s.campo - q.de.campo) * e; c.corre = q.de.corre + (q.s.corre - q.de.corre) * e;
       if (q.hacia === null) c.giro = q.de.giro + (q.g1 - q.de.giro) * e; else { const u = suave(lim(t / 0.42, 0, 1)), v = suave(lim((t - 0.45) / 0.55, 0, 1)); c.giro = q.de.giro + (q.hacia - q.de.giro) * u; c.giro += (corto(c.giro, q.s.giro) - c.giro) * v; }
       if (t >= 1) { Object.assign(c, q.s); viaje = null; llego(); } vivo = true; }
     const gi = (tecla.der ? 1 : 0) - (tecla.izq ? 1 : 0), av = (tecla.ade ? 1 : 0) - (tecla.atr ? 1 : 0);
@@ -176,7 +181,7 @@ async function armar(caja, op) {
     if (vivo) vida = t + 20000;
     if (vivo || late || sucio) { if (!raf) raf = requestAnimationFrame(bucle); } else antes = 0;
   }
-  const medir = () => { const b = el.getBoundingClientRect(); w = Math.max(1, b.width); h = Math.max(1, b.height); r.setPixelRatio(dpr); r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  const medir = () => { const b = el.getBoundingClientRect(); w = Math.max(1, b.width); h = Math.max(1, b.height); r.setPixelRatio(dpr); r.setSize(w, h, false); cam.aspect = w / h; cam.setViewOffset(w, h, 0, Math.round(c.corre * h), w, h); };
   const ro = new ResizeObserver(() => { const a = [w, h]; medir(); if (a[0] !== w || a[1] !== h) { if (!viaje && donde.tipo !== 'libre') Object.assign(c, sitio(donde)); poner(); ubicarProyector(); } pedir(); });
 
   // ---------- Módulos: primero con la textura de lejos; la buena baja al acercarse ----------
@@ -223,6 +228,8 @@ async function armar(caja, op) {
     el, plano, cargando, ir, letreros, pizarra, pedir,
     get donde() { return donde; }, get dpr() { return dpr; }, get cuadros() { return cuadros; }, get camara() { return Object.assign({}, c); }, set camara(q) { viaje = null; Object.assign(c, q); pedir(); },
     get viajando() { return !!viaje; }, modulo: id => mods[id], mirarA: a => enPantalla(a),
+    // Cuánto tapan la cabecera y la consola, en px. Va antes de ir().
+    margen(a, b) { margen = [a, b]; },
     // Un tema señalado: el módulo lo resalta y la cámara se corre un poco hacia él si hace falta.
     tema(id, i) { const M = mods[id]; if (M && M.pieza && M.pieza.resaltar) M.pieza.resaltar(i); pedir(); },
     // Detrás de una lección el aula se queda en una imagen fija: no gasta batería ni compite con el laboratorio.

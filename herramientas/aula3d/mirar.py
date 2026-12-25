@@ -34,5 +34,5 @@ for x in sys.argv[5:]:
     if n == 'mesa' and not c: M = Matrix.Translation((*plano.MESA, 0))
     cargar(f'{car}/{n}', M)
     if n == 'aula': piso(car)
-c = bpy.data.objects.new('c', bpy.data.cameras.new('c')); s.collection.objects.link(c); s.camera = c; c.location = ojo[:3]; c.rotation_euler = (Vector(ojo[3:6]) - c.location).to_track_quat('-Z', 'Y').to_euler(); c.data.sensor_fit = 'VERTICAL'; c.data.angle = math.radians(ojo[6]); c.data.clip_start = .05
+c = bpy.data.objects.new('c', bpy.data.cameras.new('c')); s.collection.objects.link(c); s.camera = c; c.location = ojo[:3]; c.rotation_euler = (Vector(ojo[3:6]) - c.location).to_track_quat('-Z', 'Y').to_euler(); c.data.sensor_fit = 'VERTICAL'; c.data.angle = math.radians(ojo[6]); c.data.shift_y = -float(os.environ.get('CORRE', 0)); c.data.clip_start = .05
 s.render.engine = 'CYCLES'; s.cycles.samples = 8; s.cycles.max_bounces = 0; s.cycles.use_denoising = False; s.view_settings.view_transform = 'Standard'; s.render.resolution_x, s.render.resolution_y = w, h; s.render.filepath = os.path.abspath(sal); bpy.ops.render.render(write_still=True)
