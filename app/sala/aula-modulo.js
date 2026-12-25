@@ -1,5 +1,5 @@
 /* Módulos del aula: carga uno (malla cuantizada + color con la luz horneada) y lo deja listo para el salón.
-   Modulo.cargar(curso, { base, lejos }) → Promise<{ grupo, temas:[{ i, id, rama, centro, radio }], camaras, resaltar(i | -1), mover(t), acercar(), soltar() }>
+   Modulo.cargar(curso, { THREE, base, pedir }) → Promise<{ grupo, temas:[{ i, id, rama, centro:[x,y,z], radio }], camaras, resaltar(i | -1), mover(t), cerca(), soltar() }>
    Una llamada de dibujo por módulo, más otra si hay vidrio. Lo hace herramientas/aula3d/horno_modulo.py. Formato: docs/aula-modulos.md. */
 (function (raiz) {
   'use strict';
@@ -17,6 +17,7 @@
     for (let k = 0; k < n; k++) { for (let j = 0; j < 3; j++) pos[3 * k + j] = f.min[j] + c[j][k] * f.esc; uv[2 * k] = c[3][k] / 4095; uv[2 * k + 1] = c[4][k] / 4095; marca[2 * k] = c[5][k]; marca[2 * k + 1] = c[6][k]; }
     return { pos, uv, marca, indice: n < 65536 ? new Uint16Array(indice) : indice };
   }
+  const quieto = () => !!(raiz.document && document.documentElement.dataset && document.documentElement.dataset.quieto);
   const imagen = u => new Promise((ok, no) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.decoding = 'async'; i.onload = () => ok(i); i.onerror = () => no(new Error('No cargó ' + u)); i.src = u; });
 
   async function cargar(curso, op) {
@@ -54,17 +55,24 @@
       const q1 = (s - r.t[a]) / (r.t[b] - r.t[a] || 1), c = ejes[k].c, p = j => r.p[a][j] + (r.p[b][j] - r.p[a][j]) * q1; llevar(k, p(0) - c.x, p(1) - c.y, p(2) - c.z);
     };
     const mueve = (raiz.ModuloMueve || {})[curso], manos = { seguir, girar: (n, a) => { const k = indice(n); if (k >= 0) girar(k, a); }, llevar: (n, x, y, z) => { const k = indice(n); if (k >= 0) llevar(k, x, y, z); }, eje: n => ejes[indice(n)], partes: ejes.map(e => e.n) };
-    if (mueve) mueve(manos, (raiz.ModuloPose || {})[curso] || 0);      // la pose quieta: es la que se ve con «reducir movimiento»
+    let reloj = (raiz.ModuloPose || {})[curso] || 0; if (mueve) mueve(manos, reloj);      // la pose quieta: es la que se ve con «reducir movimiento»
     let sel = -1, alza = 0, meta = 0, antes = 0, cerca = !!op.cerca;
     return {
-      grupo, curso, camaras: f.camaras, temas: f.temas.map(t => Object.assign({}, t, { centro: new T.Vector3().fromArray(t.centro) })),
+      grupo, curso, camaras: f.camaras, temas: f.temas,
       medidas: { triangulos: f.indices / 3, vertices: f.vertices, llamadas: mallas.length },
-      /** Levanta e ilumina un tema; -1 lo suelta. Con movimiento pasa poco a poco en mover(); sin él, al instante. */
-      resaltar(i, yaMismo) { if (i >= 0 && i !== sel) { sel = i; alza = 0; u.uTema.value = i + 1; u.uCentro.value.fromArray(f.temas[i].centro); u.uCentro.value.y -= f.temas[i].medida[1] / 2; } meta = i >= 0 ? 1 : 0; if (yaMismo) { alza = meta; u.uAlza.value = alza; } },
-      /** Segundos. Devuelve true si algo sigue cambiando. */
-      mover(t) { const dt = Math.min(.05, Math.max(0, t - antes)); antes = t; if (alza !== meta) { alza += Math.sign(meta - alza) * Math.min(Math.abs(meta - alza), dt / .16); u.uAlza.value = alza * alza * (3 - 2 * alza); } if (mueve) mueve(manos, t); return !!mueve || alza !== meta; },
+      /** Levanta e ilumina un tema; -1 lo suelta. Crece en mover(); con movimiento reducido (o con yaMismo), al instante. */
+      resaltar(i, yaMismo) {
+        if (i >= 0 && i !== sel) { sel = i; alza = 0; u.uTema.value = i + 1; u.uCentro.value.fromArray(f.temas[i].centro); u.uCentro.value.y -= f.temas[i].medida[1] / 2; } meta = i >= 0 ? 1 : 0;
+        if (yaMismo || quieto()) { alza = meta; u.uAlza.value = alza; } if (op.pedir) op.pedir();
+      },
+      /** Segundos de cualquier reloj: el módulo lleva el suyo, así al volver sigue donde estaba y no salta. Devuelve true si algo cambió. */
+      mover(t) {
+        const dt = antes && t > antes && t - antes < .3 ? Math.min(.05, t - antes) : 0; antes = t; reloj += dt;
+        if (alza !== meta) { alza += Math.sign(meta - alza) * Math.min(Math.abs(meta - alza), dt / .16); u.uAlza.value = alza * alza * (3 - 2 * alza); }
+        if (mueve) mueve(manos, reloj); return !!mueve || alza !== meta;
+      },
       /** Cambia la textura de lejos por la de cerca, una sola vez. */
-      async acercar() { if (cerca) return; cerca = true; const t = tex(await img(base + '.webp')); mallas[0].material.map = t; mapa.dispose(); mapa = t; },
+      async cerca() { if (cerca) return; cerca = true; let t; try { t = tex(await img(base + '.webp')); } catch (e) { cerca = false; return; } mallas[0].material.map = t; mapa.dispose(); mapa = t; if (op.pedir) op.pedir(); },
       soltar() { mallas.forEach(m => { m.geometry.dispose(); m.material.dispose(); }); mapa.dispose(); },
     };
   }

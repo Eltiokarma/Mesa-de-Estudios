@@ -1,0 +1,231 @@
+/* El aula: un salón en 3D por donde se camina (docs/sala.md, docs/aula-plano.md). La luz viene horneada en las texturas, así
+ * que se pinta sin luces ni sombras en vivo y rinde en celulares modestos. Solo dibuja cuando algo se mueve.
+ *
+ *   Aula.puede()                 → hay WebGL 2
+ *   Aula.abrir(caja, op)         → promesa con el aula { ir, letreros, tema, quieta, soltar… }. Hay una sola por página.
+ *   op: { cursos: [{ id, nombre, unidades: [{ id, nombre, rama }] }], tocar({ tipo, curso, tema }), lugar(donde), lenta(), pizarra(ctx, w, h) }
+ *
+ * Ejes: metros, y arriba, la puerta en z = 0 y el fondo en z = -largo. La cámara es { x, y, z, giro, alza, campo } en radianes;
+ * giro 0 mira al fondo y crece hacia la derecha.
+ */
+(function (root) {
+'use strict';
+const Aula = root.Aula = root.Aula || {};
+const R = Math.PI / 180, OJO = 1.6, lim = (x, a, b) => Math.max(a, Math.min(b, x));
+
+// ---------- Cuentas sueltas (con pruebas en aula.test.js) ----------
+// Del sistema de un módulo al del salón. `s` es [x, y, giro en grados] del plano; p es [x, y, z] local con el frente hacia +z.
+Aula.alSalon = (s, p) => { const a = s[2] * R, c = Math.cos(a), n = Math.sin(a); return [s[0] + p[0] * c + p[2] * n, p[1], -s[1] - p[0] * n + p[2] * c]; };
+Aula.mira = (de, a) => { const x = a[0] - de[0], y = a[1] - de[1], z = a[2] - de[2]; return { giro: Math.atan2(x, -z), alza: Math.atan2(y, Math.hypot(x, z)) }; };
+const corto = (a, b) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a));   // el mismo ángulo, por el lado más cercano
+Aula.corto = corto;
+// Por dónde se camina: se sale al pasillo, se avanza y se entra. Así nunca se cruza un módulo ni la mesa.
+Aula.camino = (a, b, plano) => {
+  const P = 1.05, enPasillo = q => Math.abs(q[0]) <= 1.75, pts = [a], mz = -plano.mesa[1];
+  if (Math.hypot(b[0] - a[0], b[2] - a[2]) > 2.4) {
+    if (!enPasillo(a)) pts.push([lim(a[0], -P, P), a[1], a[2]]);
+    // La mesa del alumno está al medio del pasillo: se rodea por el lado del destino.
+    const cruza = (a[2] - mz) * (b[2] - mz) < 0; if (cruza) { const l = (b[0] || a[0] || 1) > 0 ? 1.7 : -1.7; pts.push([l, OJO, mz]); }
+    if (!enPasillo(b)) pts.push([lim(b[0], -P, P), b[1], b[2]]);
+  }
+  pts.push(b); return pts.filter((p, i) => !i || Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1], p[2] - pts[i - 1][2]) > 0.05);
+};
+// Punto a la fracción t (0 a 1) de un camino de tramos rectos, con las esquinas redondeadas (cuadrática entre medios).
+Aula.enCamino = (pts, t) => {
+  if (pts.length < 2) return pts[0];
+  const L = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1], p[2] - pts[i][2])), T = L.reduce((a, b) => a + b, 0) || 1;
+  const en = s => { s = lim(s, 0, T); let i = 0; while (i < L.length - 1 && s > L[i]) { s -= L[i]; i++; } const u = L[i] ? s / L[i] : 1; return pts[i].map((v, k) => v + (pts[i + 1][k] - v) * u); };
+  const s = t * T, r = Math.min(1.1, s, T - s), a = en(s - r), b = en(s + r), m = en(s); return m.map((v, k) => v * 0.5 + (a[k] + b[k]) * 0.25);
+};
+Aula.dura = largo => lim(520 + 125 * largo, 520, 2600);
+const suave = t => t * t * t * (t * (6 * t - 15) + 10);
+Aula.suave = suave;
+
+Aula.puede = () => { try { const c = document.createElement('canvas'), g = c.getContext('webgl2', { failIfMajorPerformanceCaveat: true }); if (!g) return false; const x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return true; } catch { return false; } };
+
+// ---------- Cargar lo horneado ----------
+const BASE = () => ((root.Sala && Sala.BASE) || '/app/sala/') + 'aula/';
+const json = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
+const bin = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.arrayBuffer(); });
+const imagen = u => new Promise((si, no) => { const i = new Image(); i.decoding = 'async'; i.onload = () => (i.decode ? i.decode().then(() => si(i), () => si(i)) : si(i)); i.onerror = () => no(new Error(u)); i.src = u; });
+const textura = (T, im, op = {}) => { const t = new T.CanvasTexture(im); t.colorSpace = op.lineal ? '' : T.SRGBColorSpace; t.anisotropy = op.anis || 4; if (op.repite) t.wrapS = t.wrapT = 1000; if (op.canal) t.channel = op.canal; return t; };
+Aula.textura = textura; Aula.imagen = imagen;
+// Malla del horno (herramientas/aula3d/horno.py): posiciones y uv en enteros de 16 bits.
+Aula.malla = async (T, base) => {
+  const [f, b, im] = await Promise.all([json(base + '.json'), bin(base + '.bin'), imagen(base + '.webp')]), At = Object.getPrototypeOf(T.Float32BufferAttribute);
+  const q = new Uint16Array(b, 0, f.v * 3), w = new Uint16Array(b, f.v * 6, f.v * 2), I = f.corto ? Uint16Array : Uint32Array, ix = new I(b.slice(f.v * 10, f.v * 10 + f.i * I.BYTES_PER_ELEMENT));
+  const mat = new T.MeshBasicMaterial({ map: textura(T, im) }), g = new T.Group(), piezas = {};
+  for (const p of f.partes) {
+    const n = p.v, po = new Float32Array(n * 3), geo = new T.BufferGeometry(), e = p.n ? p.eje : [0, 0, 0];
+    for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) po[i * 3 + k] = q[(p.v0 + i) * 3 + k] * f.esc + f.min[k] - e[k];
+    geo.setAttribute('position', new T.Float32BufferAttribute(po, 3)); geo.setAttribute('uv', new At(w.slice(p.v0 * 2, (p.v0 + n) * 2), 2, true)); geo.setIndex(new At(ix.slice(p.i0, p.i0 + p.i), 1));
+    const m = new T.Mesh(geo, mat); m.position.set(...e); m.matrixAutoUpdate = !!p.n; m.updateMatrix(); g.add(m); if (p.n) piezas[p.n] = m;
+  }
+  return { grupo: g, piezas, mat };
+};
+
+// ---------- Letreros y pizarra: se dibujan aquí para que el texto salga nítido ----------
+const lienzo = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); return c; };
+const LETRA = '"Archivo","Archivo Fallback",system-ui,sans-serif';
+function letrero(T, nombre, p) {
+  const W = 1024, H = 256, pal = nombre.split(' '), lin = nombre.length > 14 && pal.length > 1 ? [pal[0], pal.slice(1).join(' ')] : [nombre];
+  const c = lienzo(W, H, (g, w, h) => {
+    g.fillStyle = '#' + p.fondo; g.fillRect(0, 0, w, h); const d = g.createLinearGradient(0, 0, 0, h); d.addColorStop(0, 'rgba(255,240,214,.22)'); d.addColorStop(1, 'rgba(20,8,0,.28)'); g.fillStyle = d; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#' + p.luz; g.lineWidth = 7; g.strokeRect(17, 17, w - 34, h - 34); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff6e6';
+    let t = lin.length > 1 ? 96 : 150; g.font = `700 ${t}px ${LETRA}`; const m = Math.max(...lin.map(x => g.measureText(x).width)); if (m > w - 110) { t *= (w - 110) / m; g.font = `700 ${t}px ${LETRA}`; }
+    lin.forEach((x, i) => g.fillText(x, w / 2, h / 2 + (i - (lin.length - 1) / 2) * t * 0.98 + t * 0.05));
+  });
+  const g = new T.Group(), cara = new T.Mesh(new T.PlaneGeometry(2.6, 0.65), new T.MeshBasicMaterial({ map: textura(T, c, { anis: 8 }) })), canto = new T.MeshBasicMaterial({ color: 0x4a2f1b }), tabla = new T.Mesh(new T.BoxGeometry(2.66, 0.71, 0.05), canto);
+  cara.position.z = 0.027; g.add(tabla, cara); for (const s of [-1, 1]) { const v = new T.Mesh(new T.CylinderGeometry(0.008, 0.008, 1.5, 5), canto); v.position.set(s * 1.1, 1.1, 0); g.add(v); }
+  return g;
+}
+function proyector(T, luz) {
+  const g = new T.Group(), base = new T.Mesh(new T.CylinderGeometry(0.17, 0.19, 0.035, 32), new T.MeshBasicMaterial({ color: 0x1b1a1f })), col = new T.Color('#' + luz);
+  const aro = new T.Mesh(new T.TorusGeometry(0.142, 0.008, 8, 40), new T.MeshBasicMaterial({ color: col })), lente = new T.Mesh(new T.CircleGeometry(0.12, 32), new T.MeshBasicMaterial({ map: textura(T, lienzo(64, 64, (c) => { const d = c.createRadialGradient(32, 32, 2, 32, 32, 32); d.addColorStop(0, '#ffffff'); d.addColorStop(.4, '#' + luz); d.addColorStop(1, '#1b1a1f'); c.fillStyle = d; c.fillRect(0, 0, 64, 64); })) }));
+  aro.rotation.x = lente.rotation.x = -Math.PI / 2; base.position.y = 0.0175; aro.position.y = 0.036; lente.position.y = 0.0365;
+  const haz = new T.Mesh(new T.CylinderGeometry(0.5, 0.12, 0.95, 40, 1, true), new T.MeshBasicMaterial({ color: col, transparent: true, depthWrite: false, blending: 2, side: T.DoubleSide, map: textura(T, lienzo(4, 128, (c) => { const d = c.createLinearGradient(0, 128, 0, 0); d.addColorStop(0, 'rgba(255,255,255,.42)'); d.addColorStop(.5, 'rgba(255,255,255,.12)'); d.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = d; c.fillRect(0, 0, 4, 128); })) }));
+  haz.position.y = 0.51; haz.visible = false; g.add(base, aro, lente, haz); g.haz = haz; return g;
+}
+
+// ---------- El aula ----------
+let viva = null;
+Aula.abrir = (caja, op) => viva || (viva = armar(caja, op).catch(e => { viva = null; throw e; }));
+Aula.viva = () => viva;
+async function armar(caja, op) {
+  const T = root.THREE, base = BASE(), plano = await json(base + 'plano.json'), quieto = () => !!document.documentElement.dataset.quieto;
+  const el = document.createElement('div'); el.className = 'aula'; el.innerHTML = '<div class="aula-letreros"></div>'; const hojas = el.firstChild;
+  const r = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', alpha: false }); r.outputColorSpace = T.SRGBColorSpace; r.setClearColor(0x171327); const cv = r.domElement; cv.className = 'aula-lienzo'; cv.setAttribute('aria-hidden', 'true'); el.prepend(cv);
+  const esc = new T.Scene(), cam = new T.PerspectiveCamera(60, 1, 0.08, 70); cam.rotation.order = 'YXZ';
+  const c = { x: 0, y: OJO, z: -1, giro: 0, alza: 0, campo: 66 };
+  let w = 1, h = 1, dpr = Math.min(root.devicePixelRatio || 1, 1.75), raf = 0, sucio = true, tope = 0, donde = { tipo: 'mesa' }, soltado = false, activa = true;
+
+  // Lo primero que se ve: el salón y la mesa. Los módulos llegan enseguida, del más cercano al más lejano.
+  const [salon, mesa, imPiso, imLoseta] = await Promise.all([Aula.malla(T, base + 'aula'), Aula.malla(T, base + 'mesa'), imagen(base + 'aula-piso.webp'), imagen(base + 'loseta.webp')]);
+  esc.add(salon.grupo); mesa.grupo.position.set(plano.mesa[0], 0, -plano.mesa[1]); esc.add(mesa.grupo);
+  const gp = new T.BufferGeometry(), A = plano.ancho / 2, L = plano.largo; gp.setAttribute('position', new T.Float32BufferAttribute([-A, 0, 0, A, 0, 0, A, 0, -L, -A, 0, -L], 3)); gp.setAttribute('uv', new T.Float32BufferAttribute([-A / 2, 0, A / 2, 0, A / 2, L / 2, -A / 2, L / 2], 2)); gp.setAttribute('uv1', new T.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); gp.setIndex([0, 1, 2, 0, 2, 3]);
+  const tl = textura(T, imLoseta, { repite: true, lineal: true, anis: 8 }), tp = textura(T, imPiso, { canal: 1 }); esc.add(new T.Mesh(gp, new T.MeshBasicMaterial({ map: tl, lightMap: tp, lightMapIntensity: 2 * Math.PI })));
+  const proy = { mesa: proyector(T, 'ffd9a0') }; proy.mesa.position.set(plano.mesa[0], 0.8, -plano.mesa[1] + 0.02); esc.add(proy.mesa);
+  const mods = {};
+  for (const [id, m] of Object.entries(plano.modulos)) {
+    const g = new T.Group(), k = op.cursos.find(q => q.id === id); g.position.set(...Aula.alSalon(m.sitio, [0, 0, 0])); g.rotation.y = m.sitio[2] * R; esc.add(g); mods[id] = { id, g, m, temas: [], cam: null, pieza: null, k };
+    if (!k) continue;
+    const l = letrero(T, k.nombre, m); l.position.set(0, 3.42, 0.9); g.add(l); const p = proyector(T, m.luz), q = plano.proyector; p.position.set(q[0], q[2], -q[1]); p.visible = false; g.add(p); proy[id] = p;
+  }
+  // Pizarra del fondo: el avance de verdad, escrito con tiza.
+  let pz = null; const pizarra = () => { if (!op.pizarra) return; const cz = lienzo(1024, 272, op.pizarra); if (!pz) { pz = new T.Mesh(new T.PlaneGeometry(7.1, 1.886), new T.MeshBasicMaterial({ transparent: true, map: textura(T, cz, { anis: 8 }) })); pz.position.set(0, 2.25, -L + 0.1); esc.add(pz); } else { pz.material.map.dispose(); pz.material.map = textura(T, cz, { anis: 8 }); } pedir(); };
+
+  // ---------- Cámara ----------
+  const vertical = () => h > w;
+  const campo = b => (vertical() ? b : lim(b * 0.78, 40, 62));
+  const V = new T.Vector3(), W2 = new T.Vector3();
+  const enPantalla = p => { V.set(...p).project(cam); return { x: (V.x + 1) / 2 * w, y: (1 - V.y) / 2 * h, z: V.z, delante: V.z < 1 }; };
+  const poner = () => { cam.position.set(c.x, c.y, c.z); cam.rotation.set(c.alza, -c.giro, 0); if (cam.fov !== c.campo) { cam.fov = c.campo; cam.updateProjectionMatrix(); } cam.updateMatrixWorld(); const arriba = c.y > 4.4; if (salon.piezas.techo) salon.piezas.techo.visible = !arriba; if (salon.piezas.sur) salon.piezas.sur.visible = !(arriba || c.z > -0.1); };
+  // Los sitios donde se para la cámara. Todo en metros del salón.
+  const vista = (de, a, f) => Object.assign({ x: de[0], y: de[1], z: de[2], campo: campo(f) }, Aula.mira(de, a));
+  const local = (id, p) => Aula.alSalon(plano.modulos[id].sitio, p);
+  const sitio = d => {
+    if (d.tipo === 'mesa') return vertical() ? vista([0, 2.15, -0.85], [0, 1.02, -7.2], 74) : vista([0, 1.95, -0.7], [0, 1.18, -8], 64);
+    if (d.tipo === 'alto') return vertical() ? vista([0, 21, 7.5], [0, 0, -12.9], 66) : vista([0, 13.5, 6.5], [0, 0, -11.6], 74);
+    if (d.tipo === 'pizarra') return vista([0, 1.75, vertical() ? -L + 7.4 : -L + 4.6], [0, 1.95, -L], 62);
+    if (d.tipo === 'libre') return { x: d.x, y: OJO, z: d.z, giro: d.giro === undefined ? c.giro : d.giro, alza: -0.06, campo: campo(68) };
+    const K = (d.curso && mods[d.curso].cam) || {};
+    if (d.tipo === 'curso') { const k = K.curso || { de: [0, 1.6, 4.7], a: [0, 1.3, 0] }; return vista(local(d.curso, k.de), local(d.curso, k.a), vertical() ? 78 : 66); }
+    if (d.tipo === 'rama') { const k = (K.ramas || [])[d.rama]; if (k) return vista(local(d.curso, k.de), local(d.curso, k.a), 66); return sitio({ tipo: 'curso', curso: d.curso }); }
+    // Frente a la mesa del curso: el disco queda abajo y al centro; el resto de la pantalla es del holograma.
+    const p = d.curso ? local(d.curso, [plano.proyector[0], plano.proyector[2], -plano.proyector[1]]) : [plano.mesa[0], 0.82, -plano.mesa[1]], f = campo(64), g = d.curso ? plano.modulos[d.curso].sitio[2] * R : 0, le = vertical() ? 2.1 : 2.0, y = p[1] + 0.62;
+    const de = [p[0] + Math.sin(g) * le, y, p[2] + Math.cos(g) * le], abajo = vertical() ? 1 - 2 * 128 / h : 1 - 2 * 120 / h;   // qué tan abajo del centro cae el disco (0 a 1)
+    return { x: de[0], y: de[1], z: de[2], giro: -g, alza: Math.atan(abajo * Math.tan(f * R / 2)) - Math.atan((y - p[1]) / le), campo: f };
+  };
+  let viaje = null, vel = { giro: 0, alza: 0 }, tecla = {};
+  const ir = (d, opc = {}) => {
+    const s = sitio(d); donde = d; Object.entries(proy).forEach(([k, p]) => { p.visible = k === 'mesa' || k === d.curso; p.haz.visible = (d.tipo === 'mesa' && k === 'mesa' && !!op.hayLeccion()) || (d.tipo === 'holo' && k === (d.curso || 'mesa')); });
+    vel.giro = vel.alza = 0; if (d.curso) acercar(d.curso); ubicarProyector(s);
+    if (quieto() || opc.golpe || soltado) { Object.assign(c, s); viaje = null; llego(); return pedir(); }
+    const a = [c.x, c.y, c.z], b = [s.x, s.y, s.z], vuela = c.y > 3 || s.y > 3, pts = vuela ? [a, b] : Aula.camino(a, b, plano), largo = pts.slice(1).reduce((t, p, i) => t + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1], p[2] - pts[i][2]), 0), g1 = corto(c.giro, s.giro);
+    // Al caminar lejos se mira hacia donde se va, y al final hacia lo que se vino a ver.
+    const m = pts[Math.min(pts.length - 1, 2)], hacia = !vuela && largo > 4 ? corto(c.giro, Math.atan2(m[0] - a[0], -(m[2] - a[2]))) : null;
+    viaje = { t0: 0, d: opc.dura || (vuela ? 1500 : Aula.dura(largo + Math.abs(g1 - c.giro) * 1.2)), pts, de: Object.assign({}, c), s, g1, hacia }; pedir();
+  };
+  const llego = () => { hojas.dataset.listo = '1'; ubicarProyector(); if (op.lugar) op.lugar(donde); };
+  // Dónde quedó el disco del proyector en la pantalla: de ahí nace el holograma (docs/aula-plano.md).
+  let disco = ''; const ubicarProyector = s => { const ya = Object.assign({}, c); if (s) { Object.assign(c, s); poner(); } const st = document.documentElement.style; let x = w / 2, y = h, rr = 0; if (donde.tipo === 'holo' || donde.tipo === 'mesa') { const g = proy[donde.curso || 'mesa']; g.updateWorldMatrix(true, false); W2.set(0, 0.04, 0); g.localToWorld(W2); const q = [W2.x, W2.y, W2.z], a = enPantalla(q); W2.set(Math.cos(c.giro) * 0.17, 0, Math.sin(c.giro) * 0.17); const b = enPantalla([q[0] + W2.x, q[1], q[2] + W2.z]); x = a.x; y = a.y; rr = Math.abs(b.x - a.x); }
+    if (s) { Object.assign(c, ya); poner(); }
+    const k = [x, y, rr].map(v => v.toFixed(1)).join(); if (k === disco) return; disco = k; st.setProperty('--proy-x', `${x.toFixed(1)}px`); st.setProperty('--proy-y', `${y.toFixed(1)}px`); st.setProperty('--proy-r', `${rr.toFixed(1)}px`); root.dispatchEvent(new CustomEvent('aula-proyector', { detail: { x, y, r: rr } })); };
+
+  // ---------- Bucle: solo corre mientras hay algo que mover ----------
+  let antes = 0, lentos = 0, medidas = 0, suma = 0, cuadros = 0;
+  const pedir = () => { sucio = true; if (!raf && activa && !soltado) { raf = requestAnimationFrame(bucle); } };
+  const mover = dt => {
+    let vivo = false;
+    if (viaje) { viaje.t0 += dt; const t = lim(viaje.t0 / viaje.d, 0, 1), e = suave(t), p = Aula.enCamino(viaje.pts, e), q = viaje; c.x = p[0]; c.y = p[1]; c.z = p[2]; c.alza = q.de.alza + (q.s.alza - q.de.alza) * e; c.campo = q.de.campo + (q.s.campo - q.de.campo) * e;
+      if (q.hacia === null) c.giro = q.de.giro + (q.g1 - q.de.giro) * e; else { const u = suave(lim(t / 0.42, 0, 1)), v = suave(lim((t - 0.45) / 0.55, 0, 1)); c.giro = q.de.giro + (q.hacia - q.de.giro) * u; c.giro += (corto(c.giro, q.s.giro) - c.giro) * v; }
+      if (t >= 1) { Object.assign(c, q.s); viaje = null; llego(); } vivo = true; }
+    const gi = (tecla.der ? 1 : 0) - (tecla.izq ? 1 : 0), av = (tecla.ade ? 1 : 0) - (tecla.atr ? 1 : 0);
+    if (gi || av) { viaje = null; if (gi) c.giro += gi * dt * 0.0016; if (av) andar(av * dt * 0.0032); if (donde.tipo !== 'libre') { donde = { tipo: 'libre', x: c.x, z: c.z }; if (op.lugar) op.lugar(donde); } vivo = true; }
+    if (Math.abs(vel.giro) + Math.abs(vel.alza) > 2e-5) { c.giro += vel.giro * dt; c.alza = lim(c.alza + vel.alza * dt, -1.2, 0.9); const f = Math.exp(-dt / 170); vel.giro *= f; vel.alza *= f; vivo = true; }
+    return vivo;
+  };
+  const andar = d => { let x = c.x + Math.sin(c.giro) * d, z = c.z - Math.cos(c.giro) * d; x = lim(x, -1.9, 1.9); z = lim(z, -L + 2, -0.6); if (Math.abs(x) < 1.3 && Math.abs(z + plano.mesa[1]) < 1.15) { if (Math.abs(c.x) < 1.3) z = c.z; else x = Math.sign(c.x) * 1.3; } c.x = x; c.z = z; c.y += (OJO - c.y) * 0.12; };
+  function bucle(t) {
+    raf = 0; if (soltado || !activa) return; const dt = antes && t - antes < 200 ? t - antes : 16; const seguido = antes && t - antes < 200; antes = t;
+    const vivo = mover(dt), cerca = donde.curso && mods[donde.curso], late = !quieto() && cerca && cerca.pieza && cerca.pieza.mover && donde.tipo !== 'holo'; if (late) cerca.pieza.mover(t / 1000);
+    poner(); r.render(esc, cam); cuadros++; sucio = false; rotular();
+    // Si el equipo no llega, primero se dibuja con menos puntos; si ni así, se ofrece el modo plano.
+    if (vivo && seguido) { suma += dt; if (++medidas >= 24) { const m = suma / medidas; medidas = suma = 0; if (m > 27 && dpr > 0.7) { dpr = Math.max(0.65, dpr * 0.78); medir(); } else if (m > 50 && dpr <= 0.7) { if (++lentos >= 3 && op.lenta) { lentos = -99; op.lenta(m); } } else lentos = Math.max(0, lentos - 1); } }
+    if (vivo || late || sucio) { if (!raf) raf = requestAnimationFrame(bucle); } else antes = 0;
+  }
+  const medir = () => { const b = el.getBoundingClientRect(); w = Math.max(1, b.width); h = Math.max(1, b.height); r.setPixelRatio(dpr); r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  const ro = new ResizeObserver(() => { const a = [w, h]; medir(); if (a[0] !== w || a[1] !== h) { if (!viaje && donde.tipo !== 'libre') Object.assign(c, sitio(donde)); poner(); ubicarProyector(); } pedir(); });
+
+  // ---------- Módulos: primero con la textura de lejos; la buena baja al acercarse ----------
+  const orden = Object.values(mods).filter(m => m.k).sort((a, b) => b.g.position.z - a.g.position.z);
+  const traer = async M => { if (!root.Modulo) return; const z = await Modulo.cargar(M.id, { THREE: T, base, unidades: M.k.unidades, pedir }); M.pieza = z; M.temas = z.temas || []; M.cam = z.camaras || null; M.g.add(z.grupo); if (donde.curso === M.id) { if (donde.tipo !== 'libre' && !viaje) ir(donde, { golpe: true }); else if (viaje) ir(donde); } pedir(); if (op.modulo) op.modulo(M.id); };
+  const acercar = id => { const M = mods[id]; if (M && M.pieza && M.pieza.cerca) M.pieza.cerca(); };
+  const cargando = (async () => { for (const M of orden) { try { await traer(M); } catch (e) { console.warn('Módulo', M.id, e); } } })();
+
+  // ---------- Letreros HTML pegados a un punto del aula ----------
+  let etiquetas = [];
+  const letreros = l => { hojas.textContent = ''; etiquetas = l.map(q => { const n = q.nodo; n.classList.add('aula-letrero'); hojas.appendChild(n); return Object.assign({}, q); }); pedir(); };
+  const punto = q => (q.curso ? local(q.curso, q.p) : q.p);
+  const rotular = () => { for (const q of etiquetas) { const s = enPantalla(punto(q)), ve = s.delante && s.x > -80 && s.x < w + 80 && s.y > 0 && s.y < h; if (q.ve !== ve) { q.ve = ve; q.nodo.style.visibility = ve ? '' : 'hidden'; } if (ve) q.nodo.style.transform = `translate3d(${lim(s.x, q.borde || 0, w - (q.borde || 0)).toFixed(1)}px,${s.y.toFixed(1)}px,0) translate(-50%,-100%)`; } };
+
+  // ---------- Tocar ----------
+  const rayo = new T.Raycaster(), caja3 = new T.Box3(), inv = new T.Matrix4(), ry = rayo.ray.clone(), pt = new T.Vector2(), piso = new T.Plane(new T.Vector3(0, 1, 0), 0);
+  const que = (px, py) => {
+    const b = cv.getBoundingClientRect(); const X = px - b.left, Y = py - b.top; pt.set(X / w * 2 - 1, 1 - Y / h * 2); rayo.setFromCamera(pt, cam);
+    const M = donde.curso && mods[donde.curso];
+    if (M && M.temas.length) { let mejor = null, md = 1e9; for (const t of M.temas) { const p = local(M.id, [t.centro[0], t.centro[1], t.centro[2]]), s = enPantalla(p); if (!s.delante) continue; const e = enPantalla([p[0], p[1] + (t.radio || 0.14), p[2]]), rad = Math.max(24, Math.abs(e.y - s.y) * 1.1), d = Math.hypot(s.x - X, s.y - Y); if (d < rad && d < md) { md = d; mejor = t; } } if (mejor) return { tipo: 'tema', curso: M.id, tema: mejor.i }; }
+    let r0 = null, dm = 1e9;
+    for (const m of Object.values(mods)) { if (!m.k) continue; m.g.updateWorldMatrix(true, false); inv.copy(m.g.matrixWorld).invert(); ry.copy(rayo.ray).applyMatrix4(inv); caja3.min.set(-2.2, 0.05, -1.7); caja3.max.set(2.2, 3.8, 1.7); const q = ry.intersectBox(caja3, V); if (q) { const d = q.distanceTo(ry.origin); if (d < dm) { dm = d; r0 = { tipo: 'modulo', curso: m.id }; } } }
+    caja3.min.set(-1, 0.4, -plano.mesa[1] - 0.55); caja3.max.set(1, 1.7, -plano.mesa[1] + 0.55); let q = rayo.ray.intersectBox(caja3, V); if (q && q.distanceTo(cam.position) < dm) { dm = q.distanceTo(cam.position); r0 = { tipo: 'mesa' }; }
+    caja3.min.set(-3.8, 1, -L - 0.2); caja3.max.set(3.8, 3.5, -L + 0.3); q = rayo.ray.intersectBox(caja3, V); if (q && q.distanceTo(cam.position) < dm) return { tipo: 'pizarra' };
+    if (r0) return r0; q = rayo.ray.intersectPlane(piso, V); return q ? { tipo: 'piso', x: lim(q.x, -1.75, 1.75), z: lim(q.z, -L + 2.4, -1) } : null;
+  };
+  let g = null; const DEG = () => c.campo * R / h;
+  cv.addEventListener('pointerdown', e => { if (e.button) return; g = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, m: false, t: e.timeStamp, h: [] }; vel.giro = vel.alza = 0; try { cv.setPointerCapture(e.pointerId); } catch { /* ya se soltó */ } });
+  cv.addEventListener('pointermove', e => { if (!g || g.id !== e.pointerId) { if (e.pointerType === 'mouse' && !g) { const q = que(e.clientX, e.clientY); cv.style.cursor = q && q.tipo !== 'piso' ? 'pointer' : 'grab'; if (op.sobre) op.sobre(q); } return; }
+    if (!g.m && Math.hypot(e.clientX - g.x0, e.clientY - g.y0) < 7) return; if (!g.m) { g.m = true; viaje = null; cv.style.cursor = 'grabbing'; }
+    const k = DEG() * 1.15, dx = e.clientX - g.x, dy = e.clientY - g.y; c.giro -= dx * k; c.alza = lim(c.alza + dy * k * 0.8, -1.2, 0.9); g.h.push([e.timeStamp, dx * k, dy * k * 0.8]); g.h = g.h.filter(q => e.timeStamp - q[0] < 100); g.x = e.clientX; g.y = e.clientY; pedir(); });
+  const soltar = e => { if (!g || g.id !== e.pointerId) return; const q = g; g = null; cv.style.cursor = 'grab'; if (q.m) { const T0 = q.h.length ? Math.max(16, e.timeStamp - q.h[0][0]) : 0; if (T0 && !quieto() && e.type === 'pointerup') { vel.giro = lim(-q.h.reduce((s, z) => s + z[1], 0) / T0, -0.004, 0.004); vel.alza = lim(q.h.reduce((s, z) => s + z[2], 0) / T0, -0.002, 0.002); pedir(); } return; }
+    if (e.type !== 'pointerup') return; const z = que(e.clientX, e.clientY); if (z) op.tocar(z); };
+  cv.addEventListener('pointerup', soltar); cv.addEventListener('pointercancel', soltar);
+  cv.addEventListener('wheel', e => { if (e.ctrlKey || donde.tipo === 'holo') return; e.preventDefault(); if (donde.tipo === 'alto') return; viaje = null; andar(-Math.sign(e.deltaY) * Math.min(0.5, Math.abs(e.deltaY) * 0.006)); if (donde.tipo !== 'libre') { donde = { tipo: 'libre' }; if (op.lugar) op.lugar(donde); } pedir(); }, { passive: false });
+  const MANDO = { ArrowUp: 'ade', w: 'ade', W: 'ade', ArrowDown: 'atr', s: 'atr', S: 'atr', ArrowLeft: 'izq', a: 'izq', A: 'izq', ArrowRight: 'der', d: 'der', D: 'der' };
+  const alTeclear = e => { const k = MANDO[e.key]; if (!k || e.altKey || e.ctrlKey || e.metaKey || !activa || donde.tipo === 'holo' || donde.tipo === 'alto') return; if (e.target !== document.body && !el.contains(e.target) && !(e.target.matches && e.target.matches('h1'))) return; if (e.type === 'keydown') { e.preventDefault(); if (!tecla[k]) { tecla[k] = true; pedir(); } } else delete tecla[k]; };
+  document.addEventListener('keydown', alTeclear); document.addEventListener('keyup', alTeclear); root.addEventListener('blur', () => { tecla = {}; });
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); if (op.lenta) op.lenta(0); });
+
+  caja.appendChild(el); medir(); ro.observe(el); pizarra(); Object.assign(c, sitio(donde)); poner(); pedir();
+  return {
+    el, plano, cargando, ir, letreros, pizarra, pedir,
+    get donde() { return donde; }, get dpr() { return dpr; }, get cuadros() { return cuadros; }, get camara() { return Object.assign({}, c); }, set camara(q) { viaje = null; Object.assign(c, q); pedir(); },
+    get viajando() { return !!viaje; }, modulo: id => mods[id], mirarA: a => enPantalla(a),
+    // Un tema señalado: el módulo lo resalta y la cámara se corre un poco hacia él si hace falta.
+    tema(id, i) { const M = mods[id]; if (M && M.pieza && M.pieza.resaltar) M.pieza.resaltar(i); pedir(); },
+    // Detrás de una lección el aula se queda en una imagen fija: no gasta batería ni compite con el laboratorio.
+    quieta(si) { const v = !si; if (v === activa) return; if (si) { if (viaje) { Object.assign(c, viaje.s); viaje = null; } poner(); r.render(esc, cam); rotular(); ubicarProyector(); cancelAnimationFrame(raf); raf = 0; activa = false; } else { activa = true; antes = 0; pedir(); } },
+    soltar() { soltado = true; viva = null; cancelAnimationFrame(raf); ro.disconnect(); document.removeEventListener('keydown', alTeclear); document.removeEventListener('keyup', alTeclear); r.dispose(); const x = r.getContext().getExtension('WEBGL_lose_context'); if (x) x.loseContext(); el.remove(); for (const k of ['--proy-x', '--proy-y', '--proy-r']) document.documentElement.style.removeProperty(k); },
+  };
+}
+if (typeof module === 'object' && module.exports) module.exports = Aula;
+})(typeof window !== 'undefined' ? window : globalThis);
