@@ -166,7 +166,7 @@ async function armar(caja, op) {
     // Tu mesa se mira en diagonal: así el pasillo y la luz de las ventanas llevan hasta la pizarra.
     if (d.tipo === 'mesa') return vertical() ? vista([0.8, 2.1, -0.75], [-0.42, 1.02, -7.2], 74) : vista([1.35, 2, -0.75], [-1, 0.66, -8], 64);
     if (d.tipo === 'alto') return vertical() ? vista([0, 21, 7.5], [0, 0, -12.9], 66) : vista([0, 13.5, 6.5], [0, 0, -11.6], 74);
-    if (d.tipo === 'pizarra') return vista([0, 1.75, vertical() ? -L + 7.4 : -L + 4.6], [0, 1.95, -L], 62);
+    if (d.tipo === 'pizarra') return vista([0, 1.75, vertical() ? -L + lim(3.85 / (Math.tan(33 * R) * w / h), 7.4, 13) : -L + 4.6], [0, 1.95, -L], vertical() ? 66 : 62);      // entera a lo ancho
     if (d.tipo === 'libre') return { x: d.x, y: OJO, z: d.z, giro: d.giro === undefined ? c.giro : d.giro, alza: -0.06, campo: campo(68), corre: libre() };
     const K = (d.curso && mods[d.curso].cam) || {};
     if (d.tipo === 'curso') { return vertical() ? vista(local(d.curso, [0, 1.75, 5.8]), local(d.curso, [0, 1.35, 0]), 74) : vista(local(d.curso, [0, 1.7, 5.2]), local(d.curso, [0, 1.3, 0]), 74); }
@@ -191,6 +191,7 @@ async function armar(caja, op) {
     const m = pts[Math.min(pts.length - 1, 2)], hacia = !vuela && largo > 4 ? corto(c.giro, Math.atan2(m[0] - a[0], -(m[2] - a[2]))) : null;
     viaje = { t0: 0, d: opc.dura || (vuela ? 2200 : Aula.dura(largo + Math.abs(g1 - c.giro) * 1.2)), pts, de: Object.assign({}, c), s, g1, hacia }; pedir();
   };
+  const llegar = () => { if (!viaje) return false; Object.assign(c, viaje.s); viaje = null; llego(); pedir(); return true; };
   const llego = () => { hojas.dataset.listo = '1'; ubicarProyector(); if (op.lugar) op.lugar(donde); };
   // Dónde quedó el disco del proyector en la pantalla: de ahí nace el holograma (docs/aula-plano.md).
   let disco = ''; const ubicarProyector = s => { const ya = Object.assign({}, c); if (s) { Object.assign(c, s); poner(); } const st = document.documentElement.style; let x = w / 2, y = h, rr = 0; if (donde.tipo === 'holo' || donde.tipo === 'mesa') { const g = proy[donde.curso || 'mesa']; g.updateWorldMatrix(true, false); W2.set(0, 0.04, 0); g.localToWorld(W2); const q = [W2.x, W2.y, W2.z], a = enPantalla(q); W2.set(Math.cos(c.giro) * 0.17, 0, Math.sin(c.giro) * 0.17); const b = enPantalla([q[0] + W2.x, q[1], q[2] + W2.z]); x = a.x; y = a.y; rr = Math.abs(b.x - a.x); }
@@ -225,7 +226,6 @@ async function armar(caja, op) {
   }
   const medir = () => { const b = el.getBoundingClientRect(); w = Math.max(1, b.width); h = Math.max(1, b.height); r.setPixelRatio(dpr); r.setSize(w, h, false); cam.aspect = w / h; cam.setViewOffset(w, h, 0, Math.round(c.corre * h), w, h); };
   const ro = new ResizeObserver(() => { const a = [w, h]; medir(); if (a[0] !== w || a[1] !== h) { if (!viaje && donde.tipo !== 'libre') Object.assign(c, sitio(donde)); poner(); ubicarProyector(); } pedir(); });
-  const llegar = () => { if (!viaje) return false; Object.assign(c, viaje.s); viaje = null; llego(); pedir(); return true; };
 
   // ---------- Módulos: primero con la textura de lejos; la buena baja al acercarse ----------
   const orden = Object.values(mods).filter(m => m.k).sort((a, b) => b.g.position.z - a.g.position.z);
