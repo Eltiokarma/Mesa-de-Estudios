@@ -38,7 +38,7 @@ function hoja(a) {
 
 // «‹», curso y título repetidos: la cabecera de la sala ya los dice.
 function titulo(app) {
-  const v = app.querySelector(':scope>.volver'), t = app.querySelector(':scope>h1'), c = d.querySelector('.sala-cab h1');
+  const v = app.querySelector('.volver'), t = v ? v.parentElement.querySelector(':scope>h1') : app.querySelector(':scope>h1'), c = d.querySelector('.sala-cab h1');
   if (!t || !c || d.body.dataset.ruta === 'progreso' || d.body.dataset.ruta === 'perfil') return;
   c.textContent = t.textContent; c.title = t.textContent; d.querySelector('.sala-cab').classList.add('larga');
   t.classList.add('ya-s'); if (v) { v.classList.add('ya-s'); const p = v.nextElementSibling; if (p && p.matches('p.sub') && p.nextElementSibling === t) p.classList.add('ya-s'); }

@@ -131,19 +131,22 @@ Sala.arco = (el, items, op = {}) => {
   el.innerHTML = `<ol class="arco-riel">${items.map((x, k) => `<li class="arco-item" data-k="${k}"${x.curso ? ` data-sala-curso="${esc(x.curso)}"` : ''}><a class="arco-panel s-panel ${x.clase || ''}" href="${esc(x.href)}" draggable="false">
     <span class="fig">${x.figura || ''}</span><span class="pie"><span class="t">${esc(x.titulo)}</span>${x.detalle ? `<span class="d">${esc(x.detalle)}</span>` : ''}${x.html || ''}
     ${x.abre ? `<span class="s-btn pri abre" aria-hidden="true">${esc(x.abre)}</span>` : ''}</span><i class="velo"></i></a></li>`).join('')}</ol>`;
-  const lis = [...el.querySelectorAll('.arco-item')], as = lis.map(l => l.firstElementChild), velos = as.map(a => a.lastElementChild);
+  const lis = [...el.querySelectorAll('.arco-item')], as = lis.map(l => l.firstElementChild), velos = as.map(a => a.lastElementChild), objs = as.map(a => a.querySelector('.obj'));
+  // Cada panel lleva su propia perspectiva y se ordena con z-index: sin un espacio 3D común, el navegador no parte ni ordena
+  // las capas en cada cuadro. El objeto, que está por delante del panel, se corre lo que correría a 56 px de él.
   const vuelta = !!op.vuelta && n > 5;
   let k = Math.max(0, Math.min(n - 1, op.k || 0)), pos = k, vel = 0, raf = 0, vivo = true;
   const ancho = () => lis[0] ? lis[0].offsetWidth : 264;
-  let w = ancho();
+  let w = ancho(), lejos = root.innerWidth < 720 ? 900 : 1100;
   const pintar = () => {
     lis.forEach((li, j) => {
       const lado = Sala.lado(j, pos, n, vuelta), p = Sala.pose(lado, w);
       if (li.hidden !== !p.visible) li.hidden = !p.visible;
       if (!p.visible) return;
-      li.style.transform = `translate3d(${p.x.toFixed(1)}px,0,${p.z.toFixed(1)}px) rotateY(${p.giro.toFixed(2)}deg)`;
+      li.style.transform = `perspective(${lejos}px) translate3d(${p.x.toFixed(1)}px,0,${p.z.toFixed(1)}px) rotateY(${p.giro.toFixed(2)}deg)`;
       li.style.opacity = p.opacidad < 1 ? p.opacidad.toFixed(3) : ''; const zi = String(100 - Math.round(Math.abs(lado))); if (li.style.zIndex !== zi) li.style.zIndex = zi;
       velos[j].style.opacity = p.lejos.toFixed(3);
+      if (objs[j]) objs[j].style.transform = `translate3d(${(56 * Math.tan(p.giro * Math.PI / 180)).toFixed(1)}px,0,0)`;
     });
     if (op.alMover) op.alMover(pos);
   };
@@ -192,7 +195,7 @@ Sala.arco = (el, items, op = {}) => {
   let rueda = 0;
   el.addEventListener('wheel', e => { const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0; if (!dx) return;
     e.preventDefault(); if (e.timeStamp - rueda < 220) return; rueda = e.timeStamp; irA(k + Math.sign(dx)); }, { passive: false });
-  const ro = root.ResizeObserver ? new ResizeObserver(() => { if (!el.isConnected) return ro.disconnect(); w = ancho(); pintar(); }) : null;
+  const ro = root.ResizeObserver ? new ResizeObserver(() => { if (!el.isConnected) return ro.disconnect(); w = ancho(); lejos = root.innerWidth < 720 ? 900 : 1100; pintar(); }) : null;
   if (ro) ro.observe(el);
   marcar(); pintar();
   return { get k() { return k; }, ir: (j, foco) => irA(j, vel, foco), enfocar: () => as[k] && as[k].focus({ preventScroll: true }), soltar: () => { vivo = false; parar(); if (ro) ro.disconnect(); } };

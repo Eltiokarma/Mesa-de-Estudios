@@ -122,7 +122,7 @@ function aplicarSala() {
 const ctxSala = () => ({ $app, cat, est, esc, guardar, registrar, marcarDia, racha, avance, unidadesDe, unidadPorId, cursoDeUnidad, estudiada, dibujo,
   mapa: c => Mapa.armar(c, Object.assign(opcMapa(c), { incluir: u => unidadesDe(c, est.uni).includes(u) })), estado: estadoUnidad,
   cursoDeRuta: () => cursoDeRuta(location.hash) || cat.cursos.find(c => c.id === decodeURIComponent(location.hash.split('/')[2] || '')) || null,
-  unidadDeRuta: () => { const [, r, a, b] = location.hash.split('/').map(x => decodeURIComponent(x)); const suya = ((cat.plantillas[a] || {}).unidades || [])[0]; return unidadPorId(r === 'practica' ? b || suya || '' : r === 'papel' ? suya || '' : a || ''); },
+  unidadDeRuta: () => { const [, r, a, b] = location.hash.split('/').map(x => decodeURIComponent(x)); const suya = ((cat.plantillas[a] || {}).unidades || [])[0]; return unidadPorId(r === 'practica' ? b || suya || '' : r === 'papel' || r === 'lectura' ? suya || '' : a || ''); },
   seguir: () => { const d = [est.proximo, est.ultima].find(x => x && diasDesde(x.fecha) <= 21 && tituloRuta(x.hash)); const c = d && cursoDeRuta(d.hash); return d ? { hash: d.hash, titulo: tituloRuta(d.hash), curso: c && c.id } : null; },
   dibujos: c => cargarDibujos(c.id),
   mover: v => { est.prefs = Object.assign({}, est.prefs, { movimiento: v }); guardar(); aplicarSala(); },
