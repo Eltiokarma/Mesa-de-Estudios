@@ -1,0 +1,22 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Banco de módulos del aula</title>
+<!-- Banco de trabajo: mira un módulo suelto con el cargador de la app. ?curso=algebra&vista=rama1&t=3&medir=1 . No sale en la app. -->
+<style>html,body{margin:0;height:100%;background:#4a3a30;color:#fff;font:15px/1.4 system-ui}canvas{display:block;width:100%;height:100%;touch-action:none}nav{position:fixed;inset:8px 8px auto;display:flex;flex-wrap:wrap;gap:6px}nav a,nav button{color:#fff;background:#0009;border:0;border-radius:8px;padding:10px 12px;font:inherit;text-decoration:none}#que{position:fixed;left:12px;bottom:12px;background:#000a;padding:8px 12px;border-radius:8px}</style>
+<nav></nav><canvas></canvas><div id="que" role="status"></div>
+<script src="../vendor/three/three-mesa.min.js"></script><script src="aula-modulo.js"></script>
+<script>
+const P = new URLSearchParams(location.search), CS = ['aritmetica', 'algebra', 'razonamiento-matematico', 'razonamiento-verbal', 'geometria', 'trigonometria', 'fisica', 'quimica'], id = P.get('curso') || CS[0], T = THREE, $ = q => document.querySelector(q);
+document.querySelector('nav').innerHTML = CS.map(c => `<a href="?curso=${c}">${c}</a>`).join('');
+(async () => {
+  const r = new T.WebGLRenderer({ canvas: $('canvas'), antialias: true }), s = new T.Scene(), cam = new T.PerspectiveCamera(50, 1, .05, 60); s.background = new T.Color('#4a3a30');
+  const piso = new T.Mesh(new T.PlaneGeometry(30, 30), new T.MeshBasicMaterial({ color: '#6b4a33' })); piso.rotation.x = -Math.PI / 2; piso.position.y = -.003; s.add(piso);
+  const todos = P.get('todos'), ms = []; for (const c of todos ? CS : [id]) { const m = await Modulo.cargar(c, { base: 'aula/' }); m.cerca(); if (todos) m.grupo.position.set((ms.length % 4 - 1.5) * 5, 0, ms.length < 4 ? 0 : -6); s.add(m.grupo); ms.push(m); }
+  const m = ms[0], v = P.get('vista'), C = v && v.startsWith('rama') ? m.camaras.ramas[+v.slice(4)] : m.camaras.curso; let a = new T.Vector3().fromArray(C.a), d = new T.Vector3().fromArray(C.de).sub(a), R = d.length() * (todos ? 2.4 : 1), g = Math.atan2(d.x, d.z), e = Math.asin(d.y / d.length()), q = null;
+  $('nav').insertAdjacentHTML('beforeend', m.camaras.ramas.map((_, k) => `<a href="?curso=${id}&vista=rama${k}">rama ${k}</a>`).join(''));
+  const c = $('canvas'), med = () => { r.setPixelRatio(Math.min(2, devicePixelRatio)); r.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < 1 ? 66 : 46; cam.updateProjectionMatrix(); }; med(); onresize = med;
+  c.onpointerdown = ev => { q = { x: ev.clientX, y: ev.clientY, n: 0 }; c.setPointerCapture(ev.pointerId); }; c.onpointermove = ev => { if (!q) return; g -= (ev.clientX - q.x) * .006; e = Math.max(-.1, Math.min(1.2, e + (ev.clientY - q.y) * .005)); q.n += Math.abs(ev.clientX - q.x) + Math.abs(ev.clientY - q.y); q.x = ev.clientX; q.y = ev.clientY; };
+  c.onpointerup = ev => { if (q.n < 6) { let b = null, dm = 60; const w = new T.Vector3(); for (const t of m.temas) { w.fromArray(t.centro).project(cam); const k = Math.hypot((w.x + 1) / 2 * innerWidth - ev.clientX, (1 - w.y) / 2 * innerHeight - ev.clientY); if (k < dm) { dm = k; b = t; } } m.resaltar(b ? b.i : -1); $('#que').textContent = b ? b.id : ''; } q = null; }; c.onwheel = ev => { ev.preventDefault(); R = Math.max(.6, Math.min(16, R * (1 + ev.deltaY * .001))); };
+  let n = 0, t0 = performance.now(), peor = 0, ant = t0; const fijo = P.get('t');
+  (function dib(t) { requestAnimationFrame(dib); if (!t) return; ms.forEach(x => x.mover(fijo ? +fijo : t / 1000)); cam.position.set(a.x + R * Math.sin(g) * Math.cos(e), a.y + R * Math.sin(e), a.z + R * Math.cos(g) * Math.cos(e)); cam.lookAt(a); r.render(s, cam);
+    if (P.get('medir')) { n++; peor = Math.max(peor, t - ant); if (t - t0 > 2000) { $('#que').textContent = `${(n / (t - t0) * 1000).toFixed(0)} cuadros/s · peor ${peor.toFixed(0)} ms · ${r.info.render.triangles} triángulos · ${r.info.render.calls} llamadas`; n = 0; peor = 0; t0 = t; } } ant = t; })();
+})();
+</script></html>

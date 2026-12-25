@@ -156,10 +156,10 @@ _f = {}
 def texto(s, tam, p=(0, 0, 0), m=None, rot=(R(90), 0, 0), prof=.01, peso=700, alin='CENTER', fino=2, bisel=0., alto='CENTER'):
     """Letra con volumen, Archivo. De frente al alumno si no se gira."""
     if peso not in _f: _f[peso] = bpy.data.fonts.load(f'{FUENTES}/Archivo-{peso}.ttf')
-    c = bpy.data.curves.new('t', 'FONT'); c.body = s; c.size = tam; c.extrude = prof; c.dimensions = '3D' if prof else '2D'; c.fill_mode = 'FULL' if prof else 'FRONT'; c.bevel_depth = bisel; c.bevel_resolution = 1; c.align_x = alin; c.align_y = alto; c.font = _f[peso]; c.resolution_u = fino
+    c = bpy.data.curves.new('t', 'FONT'); c.body = s; c.size = tam; c.extrude = prof; c.dimensions = '2D'; c.fill_mode = 'BOTH' if prof else 'FRONT'; c.bevel_depth = bisel; c.bevel_resolution = 1; c.align_x = alin; c.align_y = alto; c.font = _f[peso]; c.resolution_u = fino
     o = bpy.data.objects.new('t', c); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.update()
     me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o); bpy.data.curves.remove(c)
-    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5); return cierra(_pone(bm, p, rot), m, 30, abierto=True)
+    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5); return cierra(_pone(bm, p, rot), m, 30, abierto=not prof)
 def raiz(tam, p, m, rot=(R(90), 0, 0), prof=.01, dentro='x'):
     """Signo de raíz dibujado: Archivo no lo trae."""
     t = tam; g = .1 * t

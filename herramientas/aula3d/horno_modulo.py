@@ -37,7 +37,7 @@ def juntar(objs):
     for f in bm.faces:
         if f[cm] or f[cv]: continue
         if f.calc_area() > .12 and any((e - f.verts[0].co).dot(f.normal) > 0 for e in ojos): continue      # una cara grande puede asomar entre lo que tiene encima
-        c = f.calc_center_median(); n = f.normal; ps = [c] + [c.lerp(v.co, .85) for v in f.verts]; ve = False
+        c = f.calc_center_median(); n = f.normal; vs = [v.co for v in f.verts]; ps = [c] + [c.lerp(v, .88) for v in vs] + ([c.lerp(v, .45) for v in vs] + [c.lerp((a + b) / 2, .7) for a, b in zip(vs, vs[1:] + vs[:1])] if f.calc_area() > .0004 else []); ve = False
         for q in ps:
             q = q + n * .0008
             for e in ojos:
