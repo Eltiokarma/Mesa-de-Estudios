@@ -24,7 +24,7 @@ La izquierda va de los números al razonamiento; la derecha, de las figuras a la
 
 ## Paleta
 
-Es fin de tarde: luz cálida de lámparas de feria adentro y cielo azul lila en las ventanas altas.
+Son las cinco de la tarde. El sol entra bajo por las ventanas del oeste, a 24° de altura, y deja la forma de cada ventana en el pasillo; cada curso tiene su foco, a la vista en el tijeral; la pizarra del fondo es lo más claro, porque hacia allá se camina. En la sombra manda el azul del cielo. Todas las luces están en `herramientas/aula3d/luz.py`, con su razón.
 
 | Curso | Mampara | Mueble | Acento | Luz | Comparte |
 | --- | --- | --- | --- | --- | --- |
@@ -43,12 +43,13 @@ El color del curso vive en el mueble y en su lámpara; nunca entra a un dibujo q
 
 - Se acepta el formato propuesto por quien los hace: `<curso>.json` (partes móviles, sitios de temas, cámaras), `<curso>.bin` (malla cuantizada) y `<curso>.webp` (color con luz horneada); una llamada de dibujo, más una si hay vidrio. Van en `app/sala/aula/`.
 - Cargador `app/sala/aula-modulo.js`: `Modulo.cargar(curso) → Promise<{ grupo, temas: [{ i, centro, radio }], resaltar(i | -1), mover(t) }>`. `i` es el orden de la unidad en el catálogo. `mover(t)` recibe segundos y solo se llama si hay movimiento permitido y el módulo está cerca. `grupo` viene en ejes locales: el salón lo pone en su sitio.
-- **Tope por módulo: 30 000 triángulos y 350 KB en total** (`.bin` 200 y `.webp` de 1024 px 150). El `.webp` de lejos, `<curso>-lejos.webp` de 512 px, no pasa de 45 KB.
-- **Carga.** Al entrar baja el salón y los ocho módulos con su textura de lejos (el alumno ve el aula completa); la de 1024 baja cuando se acerca a un módulo. Total de la primera pantalla: 2,5 MB como máximo; queda en caché para usarse sin conexión.
+- **Tope por módulo: 32 000 triángulos y 350 KB en total** (`.bin` 200 y `.webp` de 1024 px 150). De lejos, `<curso>-lejos.bin` y `-lejos.webp`: 8 000 triángulos y 135 KB en la primera fila, que se mira desde la mesa; 5 200 en la segunda y 4 200 en las dos del fondo.
+- **Tope a la vista: 80 000 triángulos y 100 llamadas de dibujo** en el salón entero.
+- **Carga.** Al entrar baja el salón y los ocho módulos en su versión de lejos (el alumno ve el aula completa); la fina baja al visitar un curso, o a menos de 7 m si se anda suelto. Solo un curso a la vez se dibuja fino. Total de la primera pantalla: 2,5 MB como máximo; queda en caché para usarse sin conexión.
 - Cada tema del catálogo es un objeto propio del módulo, agrupado por rama, con un volumen de toque de radio 0,14 m o más. Tiene que poder señalarse con el dedo desde la vista cercana: separación entre centros de 0,30 m o más.
 - **Mesa del curso:** tablero a 0,90 m, con sitio libre para el proyector en `(−1,15; 0,92; 1,00)` local, en ejes de la app. Medio metro de radio libre alrededor y nada encima hasta 2 m. El disco del proyector lo pone el salón, igual en todos.
 - **Cámaras** (en el `.json`, ejes locales): `curso` = `{ de, a }`, la vista completa desde unos 4,6 m; `ramas` = una `{ de, a }` por rama, a 1,3–2 m de sus objetos. Se arman para una pantalla vertical de 360 × 780 con 66° de campo vertical; en PC el salón las abre solo.
-- **Luz:** la misma para todos. `plano.ambiente(kit, curso)` pone piso, pared, techo, lámparas y la cámara del horneado; `horno.curva(x)` pasa de luz lineal a color final. Metal y vidrio se hornean vistos desde la cámara `curso` (`bake.view_from = 'ACTIVE_CAMERA'`).
+- **Luz:** la misma para todos. `luz.mundo(kit, curso)` pone el salón entero alrededor, con los otros siete cursos, las lámparas y la cámara del horneado; `horno.curva(x)` pasa de luz lineal a color final. Metal y vidrio se hornean vistos desde la cámara `curso` (`bake.view_from = 'ACTIVE_CAMERA'`).
 
 ## Holograma
 

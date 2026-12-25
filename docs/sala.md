@@ -39,7 +39,7 @@ Son dos atributos, porque el salón pide WebGL y el holograma no:
 - `app/sala/aula-modulo.js` (`window.Modulo`): carga los módulos horneados.
 - `app/sala/sala.js` (`window.Sala`) y `sala.css`: tokens, escenario, consola y dibujos con cuerpo.
 - `app/sala/cascara.js` (`window.SalaApp`): qué va en cada ruta.
-- `herramientas/aula3d/`: `horno.py` arma y hornea en Blender (paquete `bpy`), `plano.py` tiene los números y la luz común, `kit.py` las piezas y `mirar.py` enseña lo horneado como lo verá la app, sin navegador.
+- `herramientas/aula3d/`: `horno.py` arma y hornea en Blender (paquete `bpy`), `plano.py` tiene los números, `luz.py` la luz de todo el salón, `kit.py` las piezas y `correr.js` pinta el salón con el código de la app, sin navegador.
 
 Clases: `.muelle` (lo que sigue, a la mano), `.atajos` (acceso directo a cada curso), `.cartel` (letrero pegado a un objeto), `.s-panel`, `.s-btn`, `.s-btn.pri` (una sola por vista), `.s-btn.s-red` (redondo de 44 px).
 
@@ -66,7 +66,7 @@ SalaPiezas.mesa3d = {           // app/sala/mesa3d.js: cursos 3D
 1. El texto que se lee está de frente y quieto. La profundidad separa partes o pasos; nunca inclina una lectura.
 2. Lo que se lee va sobre una superficie casi opaca: el contraste no depende del aula.
 3. Un solo lienzo 3D trabajando a la vez: el aula, o el laboratorio de una lección. Al entrar a un tema el aula queda en una imagen quieta (`quieta(true)`). (Antes: «WebGL solo en el laboratorio»; caminar pide tiempo real.)
-4. La luz del aula va horneada en las texturas. Nada de luces ni sombras en vivo.
+4. La luz del aula va horneada en las texturas. Nada de luces ni sombras en vivo; lo único que cambia con la mirada es el brillo del piso, que es una cuenta en su sombreador.
 5. Con «reducir movimiento» (`html[data-quieto]`) no hay caminata: se aparece en el lugar. Mirar arrastrando sigue al dedo.
 6. Todo lo que se toca en el aula tiene su botón en HTML, para teclado y lector de pantalla.
 7. Nada flota sin apoyo: un objeto está sobre un mueble y un holograma sale de un proyector.
@@ -94,7 +94,8 @@ Desde el 25 dic es el aspecto del modo plano (`html[data-pantalla="plana"]`) y d
 
 ## Imágenes y vista previa
 
-- El aula y los módulos: `python3 herramientas/aula3d/horno.py <aula|mesa|curso> <carpeta>`; lo que sale se copia a `app/sala/aula/`.
+- El salón y la mesa: `python3 herramientas/aula3d/horno.py <aula|mesa> <carpeta>` (`aula` con `--lado 2048`); los cursos, `horno_modulo.py <curso> <carpeta> --muestras 36`. Lo que sale se copia a `app/sala/aula/`. Si cambia una luz (`luz.py`), se hornea todo.
+- Para mirar antes de hornear: `luz.py`. Para ver lo que pinta la app, con sus triángulos y llamadas: `correr.js`. La auditoría de la sala: `docs/auditoria-sala.md`.
 - Las dos fotos del salón que se ven mientras carga: `sh herramientas/aula3d/portadas.sh`. Se rehacen cuando cambia el horneado.
 - Los objetos de la repisa de Avance: `herramientas/sala3d/objetos.py` y `empacar.sh`.
 - `python3 herramientas/sala3d/vista.py <carpeta nueva>` empaqueta la app entera como página privada, con todas las unidades abiertas y un alumno de prueba. No guarda avance ni habla con el servidor.
@@ -113,5 +114,5 @@ Son enganches mínimos y solo actúan con la sala encendida, salvo el ajuste de 
 - «Ver el camino», la prueba de entrada, el perfil y los momentos de Ideas usan los colores de la sala, pero conservan su distribución de siempre.
 - Solo la balanza y la familia de parábolas tienen escena propia; las demás figuras se paran en la luz como están.
 - Solo hay versión oscura.
-- El salón completo, con los ocho módulos, no se ha visto en un navegador real: falta medir su fluidez.
+- El salón completo no se ha visto en un navegador real: se revisó corriendo su código con `herramientas/aula3d/correr.js`. Falta medir su fluidez.
 - Sin probar: celular real de gama baja, lector de pantalla y los barridos `barrer.js`.

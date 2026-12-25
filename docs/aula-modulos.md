@@ -27,9 +27,12 @@ Cada curso es un lugar con sus muebles, y **cada unidad del catálogo es un obje
 
 ```
 python herramientas/aula3d/ver.py <curso> foto.png --vista curso,izq,rama0      # mirar antes de hornear
-python herramientas/aula3d/horno_modulo.py <curso> app/sala/aula --muestras 64   # hornear: unos 2 minutos con 4 núcleos
+python herramientas/aula3d/horno_modulo.py <curso> app/sala/aula --muestras 36   # hornear: unos 5 minutos con 4 núcleos, más dos la primera vez para armar el salón
 ```
 
+- Se hornea con el salón entero y los otros cursos alrededor (`luz.py`), así que cada sombra es de algo que está ahí.
+- Al final sale también la versión de lejos: menos caras y su propia textura.
+- `dejado(curso)` pone lo que alguien olvidó en la mesa del curso. Todo mide menos de 3 cm para no tapar el holograma.
 - El horno quita las caras que no se ven desde donde puede estar el alumno, junta todo en una malla y hornea luz y color en una textura.
 - El vidrio no se hornea: se dibuja aparte, con su reflejo en vivo. Los metales llevan su reflejo horneado desde la cámara del curso.
 - `movil(nombre, pivote, eje)` marca una parte que se mueve; cómo se mueve está en `ModuloMueve` (`app/sala/aula-modulo.js`). `APARTAR` la corre mientras se hornea, para que no deje su sombra pegada.
@@ -38,7 +41,7 @@ python herramientas/aula3d/horno_modulo.py <curso> app/sala/aula --muestras 64  
 
 - `.json`: `min` y `esc` (posición = min + entero · esc), `vertices`, `indices`, `opaco` (hasta qué índice llega lo que no es vidrio), `partes`, `temas` (`i`, `id`, `rama`, `centro`, `radio`, `medida`), `camaras` y, si hay, `rutas` (puntos y horas de una pieza que recorre una pista).
 - `.bin`: gzip. Siete columnas de enteros por vértice (x, y, z, u, v, tema + 1, grupo móvil) y los índices; cada una en diferencias zigzag, primero los bytes bajos y después los altos. En el vidrio, `u` y `v` guardan la normal.
-- `.webp` de 1024 px y `-lejos.webp` de 512.
+- `.webp` de 1024 px. `lejos` en el `.json`, con `-lejos.bin` y `-lejos.webp` de 512, es la misma ficha para la malla liviana.
 
 ## Límites conocidos
 
