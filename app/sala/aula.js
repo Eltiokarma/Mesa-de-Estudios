@@ -153,7 +153,8 @@ async function armar(caja, op) {
     const k = [x, y, rr].map(v => v.toFixed(1)).join(); if (k === disco) return; disco = k; st.setProperty('--proy-x', `${x.toFixed(1)}px`); st.setProperty('--proy-y', `${y.toFixed(1)}px`); st.setProperty('--proy-r', `${rr.toFixed(1)}px`); root.dispatchEvent(new CustomEvent('aula-proyector', { detail: { x, y, r: rr } })); };
 
   // ---------- Bucle: solo corre mientras hay algo que mover ----------
-  let antes = 0, lentos = 0, medidas = 0, suma = 0, cuadros = 0;
+  // En el salón, las cosas se mueven un rato después de cada gesto y luego se detienen: nada gasta batería sin que lo miren.
+  let vida = 0, antes = 0, lentos = 0, medidas = 0, suma = 0, cuadros = 0;
   const pedir = () => { sucio = true; if (!raf && activa && !soltado) { raf = requestAnimationFrame(bucle); } };
   const mover = dt => {
     let vivo = false;
@@ -168,10 +169,11 @@ async function armar(caja, op) {
   const andar = d => { let x = c.x + Math.sin(c.giro) * d, z = c.z - Math.cos(c.giro) * d; x = lim(x, -1.9, 1.9); z = lim(z, -L + 2, -0.6); if (Math.abs(x) < 1.3 && Math.abs(z + plano.mesa[1]) < 1.15) { if (Math.abs(c.x) < 1.3) z = c.z; else x = Math.sign(c.x) * 1.3; } c.x = x; c.z = z; c.y += (OJO - c.y) * 0.12; };
   function bucle(t) {
     raf = 0; if (soltado || !activa) return; const dt = antes && t - antes < 200 ? t - antes : 16; const seguido = antes && t - antes < 200; antes = t;
-    const vivo = mover(dt), cerca = donde.curso && mods[donde.curso], late = !quieto() && cerca && cerca.pieza && cerca.pieza.mover && donde.tipo !== 'holo'; if (late) cerca.pieza.mover(t / 1000);
+    const vivo = mover(dt), cerca = donde.curso && mods[donde.curso], late = !quieto() && donde.tipo !== 'holo' && (cerca ? !!cerca.pieza : t < vida); if (late) for (const m of cerca ? [cerca] : Object.values(mods)) if (m.pieza) m.pieza.mover(t / 1000);
     poner(); r.render(esc, cam); cuadros++; sucio = false; rotular();
     // Si el equipo no llega, primero se dibuja con menos puntos; si ni así, se ofrece el modo plano.
     if (vivo && seguido) { suma += dt; if (++medidas >= 24) { const m = suma / medidas; medidas = suma = 0; if (m > 27 && dpr > 0.7) { dpr = Math.max(0.65, dpr * 0.78); medir(); } else if (m > 50 && dpr <= 0.7) { if (++lentos >= 3 && op.lenta) { lentos = -99; op.lenta(m); } } else lentos = Math.max(0, lentos - 1); } }
+    if (vivo) vida = t + 20000;
     if (vivo || late || sucio) { if (!raf) raf = requestAnimationFrame(bucle); } else antes = 0;
   }
   const medir = () => { const b = el.getBoundingClientRect(); w = Math.max(1, b.width); h = Math.max(1, b.height); r.setPixelRatio(dpr); r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
@@ -181,7 +183,8 @@ async function armar(caja, op) {
   const orden = Object.values(mods).filter(m => m.k).sort((a, b) => b.g.position.z - a.g.position.z);
   const traer = async M => { if (!root.Modulo) return; const z = await Modulo.cargar(M.id, { THREE: T, base, unidades: M.k.unidades, pedir }); M.pieza = z; M.temas = z.temas || []; M.cam = z.camaras || null; M.g.add(z.grupo); if (donde.curso === M.id) { if (donde.tipo !== 'libre' && !viaje) ir(donde, { golpe: true }); else if (viaje) ir(donde); } pedir(); if (op.modulo) op.modulo(M.id); };
   const acercar = id => { const M = mods[id]; if (M && M.pieza && M.pieza.cerca) M.pieza.cerca(); };
-  const cargando = (async () => { for (const M of orden) { try { await traer(M); } catch (e) { console.warn('Módulo', M.id, e); } } })();
+  // Si no llegó ningún módulo (sin red o equipo muy antiguo), un aula vacía no sirve: se pasa al modo plano.
+  let fallas = 0; const cargando = (async () => { for (const M of orden) { try { await traer(M); } catch (e) { fallas++; console.warn('Módulo', M.id, e); } } if (fallas === orden.length && op.lenta) op.lenta(0); })();
 
   // ---------- Letreros HTML pegados a un punto del aula ----------
   let etiquetas = [];
