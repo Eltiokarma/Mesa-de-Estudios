@@ -1,5 +1,5 @@
-"""El salón: piso de cancha, zócalo, ventanas altas con el cielo de la tarde, tijerales, guirnaldas y la pizarra del avance.
-Los módulos no van aquí: `bultos` solo pone cajas en su sitio para que el piso y las paredes reciban su sombra."""
+"""El salón: piso de cancha, zócalo, ventanas altas al barrio y al cerro, tijerales, guirnaldas y la pizarra del avance.
+Los módulos no van aquí: al hornear, luz.py los pone enteros en su sitio para que el piso y las paredes reciban su sombra."""
 import math, random
 from math import radians as R, cos, sin, pi
 import plano as P
@@ -15,7 +15,7 @@ def armar(k):
     random.seed(5)
     crema = k.mat('crema', 'e9d9bd', 0, .85); zoc = k.mat('zocalo', '2f5f66', 0, .6); lista = k.madera('lista', 'a8713f', '6d4423', 2, .45); techo = k.mat('techo', 'd9c6a8', 0, .9); viga = k.madera('viga', 'b98a5a', '86603a', 1.2, .55)
     hierro = k.mat('hierro', '3a3532', .6, .45); la = k.LATON()
-    piso = k.caja((W, L, .1), (0, L / 2, -.05), k.mat('piso', 'b08a60', 0, .6), 0); piso['piso'] = 1
+    piso = k.caja((W, L, .1), (0, L / 2, -.05), tablado(k), 0); piso['piso'] = 1
     # Muros: zócalo, listón y pared hasta la ventana; las ventanas van en los paños, entre pilares.
     paños = 8; paso = L / paños
     for s in (-1, 1):
@@ -28,6 +28,7 @@ def armar(k):
             k.caja((.2, g, .07), (s * (h - .02), y, z0), lista, .01); k.caja((.12, g, .06), (s * h, y, z1), lista, .01)
             for j in range(1, 4): k.caja((.06, .045, z1 - z0), (s * (h + .02), y - g / 2 + g * j / 4, (z0 + z1) / 2), lista, 0)
             k.caja((.06, g, .04), (s * (h + .02), y, (z0 + z1) / 2 + .15), lista, 0)
+    afuera(k, paños, paso)
     def frente(y, s):
         yy = y + s * .05; k.caja((W, .1, 1.25), (0, yy, .625), zoc, 0); k.caja((W, .1, H - 1.25), (0, yy, (H + 1.25) / 2), crema, 0); k.caja((W, .06, .1), (0, y - s * .02, 1.3), lista, .01)
     frente(L, 1)
@@ -40,7 +41,7 @@ def armar(k):
             for j in range(1, 6): t = j / 6; k.caja((.09, L, .12), (s * h * t, L / 2, H + alto * (1 - t) - .08), viga, 0)
         for y in (0, L): 
             import bpy
-            me = bpy.data.meshes.new('timpano'); vs = [(-h, y, H), (h, y, H), (0, y, H + alto)]; me.from_pydata(vs, [], [(0, 1, 2) if y == 0 else (0, 2, 1)][::1]); o = bpy.data.objects.new('timpano', me); bpy.context.scene.collection.objects.link(o); k.pon(o, crema, 0, False)
+            me = bpy.data.meshes.new('timpano'); vs = [(-h, y, H), (h, y, H), (0, y, H + alto)]; me.from_pydata(vs, [], [(0, 2, 1) if y == 0 else (0, 1, 2)]); o = bpy.data.objects.new('timpano', me); bpy.context.scene.collection.objects.link(o); k.pon(o, crema, 0, False)
         for i in range(1, paños):
             y = i * paso; k.caja((W, .12, .2), (0, y, H - .05), viga, .01); k.caja((.12, .12, alto), (0, y, H + alto / 2), viga, .01)
             for s in (-1, 1): k.caja((math.hypot(h, alto), .12, .16), (s * h / 2, y, H + alto / 2 - .12), viga, 0, (0, s * ang, 0)); k.vara((s * h * .5, y, H), (s * .08, y, H + alto * .62), .045, viga, 6)
@@ -48,8 +49,8 @@ def armar(k):
         camp = k.mat('campana', '27464b', .2, .4, barniz=.4)
         for y in (3.6, 8.2, 13.6, 19, 24.4):
             k.vara((0, y, H + .6), (0, y, 4.05), .012, hierro, 5); k.torno([(.05, .3), (.09, .28), (.13, .18), (.36, .02), (.38, 0), (.34, .0), (.1, .16), (.04, .2)], camp, (0, y, 3.75), 20); k.esf(.085, (0, y, 3.82), k.mat('foco', 'ffe9c4', emi=14), 12)
-        # Guirnaldas: un foco y una banderola por curso, de pared a pared.
-        cs = [P.PALETA[c] for c in P.PALETA]
+        reflectores(k, hierro)
+        # Guirnaldas: el color dice qué curso viene; de cada lado, el del curso que está debajo, y papel crema al centro.
         for n, y in enumerate((5.9, 10.9, 16.3, 21.7, 26.6)):
             y2 = y + (1.2 if n % 2 else -1.2); N = 17; pts = []
             for i in range(N + 1):
@@ -60,7 +61,7 @@ def armar(k):
                 if i % 2: k.esf(.045, (a, b, c - .07), k.mat('chispa', 'ffd98f', emi=9), 8)
                 else:
                     import bpy
-                    me = bpy.data.meshes.new('band'); me.from_pydata([(a - .17, b, c - .01), (a + .17, b, c - .01), (a, b, c - .4), (a - .17, b + .012, c - .01), (a + .17, b + .012, c - .01), (a, b + .012, c - .4)], [], [(0, 2, 1), (3, 4, 5)]); o = bpy.data.objects.new('band', me); bpy.context.scene.collection.objects.link(o); q = cs[(i // 2 + n * 3) % 8]; k.pon(o, k.mat('b' + q['luz'], q['luz'], 0, .8), 0, False)
+                    me = bpy.data.meshes.new('band'); me.from_pydata([(a - .17, b, c - .01), (a + .17, b, c - .01), (a, b, c - .4), (a - .17, b + .012, c - .01), (a + .17, b + .012, c - .01), (a, b + .012, c - .4)], [], [(0, 2, 1), (3, 4, 5)]); o = bpy.data.objects.new('band', me); bpy.context.scene.collection.objects.link(o); q = 'efe2c8' if abs(a) < 2.6 or n > 3 or i % 4 == 0 else P.PALETA[P.ORDEN['o' if a < 0 else 'e'][n]]['acento']; k.pon(o, k.mat('b' + q, q, 0, .8), 0, False)
     pizarra(k, lista, hierro); lineas(k); trastos(k, lista, hierro)
 def cielo(k):
     import bpy
@@ -132,16 +133,37 @@ def trastos(k, lista, hierro):
                 an = (.02, .075, .06, .0)[j]; vs += [(p[0] + cos(a) * an, p[1] - sin(a) * an, p[2]), (p[0] - cos(a) * an, p[1] + sin(a) * an, p[2])]
                 if j: q = 2 * j; fs += [(q - 2, q - 1, q + 1, q)]
             n = len(vs); vs += vs; fs += [tuple(v + n for v in f[::-1]) for f in fs]; me = bpy.data.meshes.new('hoja'); me.from_pydata(vs, [], fs); o = bpy.data.objects.new('hoja', me); bpy.context.scene.collection.objects.link(o); k.pon(o, hoja, 0)
-def bultos(k):
-    """Estorbos con la forma aproximada de los módulos y sus lámparas: dan sombra y tiñen el piso. No se exportan."""
+def tablado(k):
+    """Madera de cancha con uso: más clara por donde se camina."""
+    m = k.mat('piso', '8a6a4c', 0, .5); t = m.node_tree; p = next(n for n in t.nodes if n.type == 'BSDF_PRINCIPLED'); N = t.nodes.new; Lk = t.links.new
+    g = N('ShaderNodeNewGeometry'); x = N('ShaderNodeSeparateXYZ'); a = N('ShaderNodeMath'); a.operation = 'ABSOLUTE'; r = N('ShaderNodeMapRange'); r.inputs['From Min'].default_value = 2.1; r.inputs['From Max'].default_value = .2; r.interpolation_type = 'SMOOTHSTEP'
+    n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = .55; n.inputs['Detail'].default_value = 4; mu = N('ShaderNodeMath'); mu.operation = 'MULTIPLY'; c = N('ShaderNodeValToRGB'); e = c.color_ramp.elements; e[0].color = k.lin('80604a'); e[1].color = k.lin('b0906c'); e[1].position = .62
+    Lk(g.outputs['Position'], n.inputs['Vector']); Lk(g.outputs['Position'], x.inputs[0]); Lk(x.outputs[0], a.inputs[0]); Lk(a.outputs[0], r.inputs[0]); Lk(r.outputs[0], mu.inputs[0]); Lk(n.outputs[0], mu.inputs[1]); Lk(mu.outputs[0], c.inputs[0]); Lk(c.outputs[0], p.inputs['Base Color']); return m
+def plancha(k, vs, m):
+    """Un recorte plano. vs = [(x, y, z)…] en orden."""
     import bpy
-    for c, q in P.PALETA.items():
-        x, y, g = P.sitio(c); m = k.mat('bulto' + c, q['fondo'], 0, .8)
-        o = k.caja((4.4, 3.4, .06), (x, y, .03), m, 0, (0, 0, R(g))); a = P.al_mundo(c, (0, 1.55)); k.caja((4.2, .1, 2.5), (a[0], a[1], 1.3), m, 0, (0, 0, R(g))); b = P.al_mundo(c, (-1.15, -1)); k.caja((1.5, .7, .06), (b[0], b[1], .87), m, 0, (0, 0, R(g))); b = P.al_mundo(c, (.2, .8)); k.caja((2.6, .8, 1.1), (b[0], b[1], .6), m, 0, (0, 0, R(g)))
-        d = bpy.data.lights.new('m' + c, 'AREA'); d.energy = 80; d.size = 1.0; d.color = k.lin(q['luz'])[:3]; f = P.al_mundo(c, (0, -1.9)); o = bpy.data.objects.new('m' + c, d); o.location = (f[0], f[1], 4.1); bpy.context.scene.collection.objects.link(o); o.rotation_euler = (k.Vector((x, y, .8)) - o.location).to_track_quat('-Z', 'Y').to_euler()
-    for y in (3.6, 8.2, 13.6, 19, 24.4):
-        d = bpy.data.lights.new('p', 'SPOT'); d.energy = 380; d.spot_size = R(125); d.spot_blend = .8; d.shadow_soft_size = .25; d.color = k.lin('fff0db')[:3]; o = bpy.data.objects.new('p', d); o.location = (0, y, 3.72); bpy.context.scene.collection.objects.link(o)
-        d = bpy.data.lights.new('u', 'POINT'); d.energy = 34; d.shadow_soft_size = .5; d.color = k.lin('ffe3c0')[:3]; o = bpy.data.objects.new('u', d); o.location = (0, y + 1.4, 4.3); bpy.context.scene.collection.objects.link(o)
+    me = bpy.data.meshes.new('p'); me.from_pydata(vs, [], [tuple(range(len(vs)))]); o = bpy.data.objects.new('p', me); bpy.context.scene.collection.objects.link(o); return k.pon(o, m, 0, False)
+def afuera(k, paños, paso):
+    """Lo que se ve por las ventanas: el cerro y las azoteas del barrio, con sus fierros en espera y sus tanques. Al oeste, a contraluz;
+    al este, con el último sol. Es un barrio inventado del altiplano, no un sitio real."""
+    r = random.Random(11)
     for s in (-1, 1):
-        for i in range(8):
-            d = bpy.data.lights.new('v', 'AREA'); d.shape = 'RECTANGLE'; d.size = 3; d.size_y = 1.3; d.energy = 26; d.color = k.lin('9f9cf5')[:3]; o = bpy.data.objects.new('v', d); o.location = (s * (h - .3), (i + .5) * L / 8, 3.5); bpy.context.scene.collection.objects.link(o); o.rotation_euler = (k.Vector((s * 2, (i + .5) * L / 8, 0)) - o.location).to_track_quat('-Z', 'Y').to_euler()
+        w = lambda y, z, d: (s * (h + .076 - d * .002), y, z); q = (lambda *v: v[::-1]) if s < 0 else (lambda *v: v)
+        cerro = k.mat(f'cielo-cerro{s}', '7c64a0' if s < 0 else 'a986b4', 0, 1, emi=.8); casa = [k.mat(f'cielo-casa{s}{i}', c, 0, 1, emi=.8) for i, c in enumerate(('3d3157', '473a62', '34294d') if s < 0 else ('a5604f', '8f5560', 'bb7a58'))]; foco = k.mat('cielo-foco', 'ffd58c', 0, 1, emi=1.6)
+        alto = lambda y: 3.22 + .3 * sin(y * .31 + s) + .11 * sin(y * .83 + 2 * s) + .035 * sin(y * 2.7)
+        for i in range(paños):
+            a, b = i * paso + .17, (i + 1) * paso - .17; n = 9; ys = [a + (b - a) * j / n for j in range(n + 1)]
+            plancha(k, q(w(a, 2.8, 0), *[w(y, alto(y), 0) for y in ys], w(b, 2.8, 0)), cerro); y = a
+            while y < b - .1:
+                an = min(r.uniform(.4, .95), b - y); al = r.uniform(.1, .42); m = r.choice(casa); plancha(k, q(w(y, 2.8, 1), w(y, 2.8 + al, 1), w(y + an, 2.8 + al, 1), w(y + an, 2.8, 1)), m)
+                if r.random() < .6:      # fierros para el piso que falta
+                    for j in range(3): f = y + an * (.12 + .38 * j); plancha(k, q(w(f, 2.8 + al, 1), w(f, 2.8 + al + .1, 1), w(f + .012, 2.8 + al + .1, 1), w(f + .012, 2.8 + al, 1)), m)
+                elif an > .5: c = y + an * .5; plancha(k, q(w(c - .07, 2.8 + al, 1), w(c - .08, 2.8 + al + .13, 1), w(c - .03, 2.8 + al + .18, 1), w(c + .03, 2.8 + al + .18, 1), w(c + .08, 2.8 + al + .13, 1), w(c + .07, 2.8 + al, 1)), m)
+                if al > .22 and r.random() < .6: f = y + an * r.uniform(.2, .7); plancha(k, q(w(f, 2.8 + al - .14, 2), w(f, 2.8 + al - .06, 2), w(f + .06, 2.8 + al - .06, 2), w(f + .06, 2.8 + al - .14, 2)), foco)
+                y += an + r.choice((0, 0, .06))
+def reflectores(k, hierro):
+    """El foco de cada curso, a la vista: el claro que hay en el módulo sale de aquí (luz.py)."""
+    import luz
+    for c in P.PALETA:
+        a, b = k.Vector(P.al_mundo(c, luz.FOCO[0])), k.Vector(P.al_mundo(c, luz.FOCO[1])); d = (b - a).normalized(); q = d.to_track_quat('Z', 'Y').to_euler()
+        k.vara(a - d * .2, (a.x, a.y, H + .55), .012, hierro, 5); k.cil(.075, .24, a - d * .15, hierro, q, 0, r2=.1, v=14); k.cil(.085, .006, a - d * .024, k.mat('foco', 'ffe9c4', emi=14), q, v=14)

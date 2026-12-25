@@ -142,7 +142,7 @@ def armar():
     N = orden('razonamiento-matematico'); cr = (AM, TJ, VE, AZ)
     for u, (x, y, z, g, r) in sitios().items():
         with tema(N[u]), en((x, y, z), g): cil(.165, .02, (0, 0, .01), c_(cr[r]), bisel=.005, v=20); cil(.14, .006, (0, 0, .022), c_('fbf3df'), v=20); u_ = en((0, 0, .025), esc=1.05); u_.__enter__(); TEMAS[u](); u_.__exit__()
-    cubo_grande(1.22); mesa_curso('repisa')
+    cubo_grande(1.22); mesa_curso('repisa'); dejado('razonamiento-matematico')
     with en((-1.6, 1.12, .3), 22): laberinto(); [caja((.07, .3, .3), (s * .5, .05, -.12), T, .01) for s in (-1, 1)]
     # ruedas dentadas: 24, 14 y 10 dientes con el mismo paso
     with en((1.72, .95, .06), -24):

@@ -4,7 +4,8 @@
 
 Usa la luz del aula (plano.ambiente) y la curva del horno común. Salida, por curso:
   .bin        malla cuantizada y comprimida (gzip): posición 13 bits, uv 12 bits, tema y grupo móvil por vértice
-  .webp       color con la luz horneada, y -lejos.webp de 512 px para verlo desde la puerta
+  .webp       color con la luz horneada
+  -lejos.*    el mismo módulo con una quinta parte de las caras y su propia textura de 512 px, para verlo desde el pasillo
   .json       medidas, partes móviles, temas con su volumen de toque y cámaras; ejes de three.js (y arriba, frente +z)
 """
 import sys, os, json, math, argparse, importlib, time, gzip
@@ -104,7 +105,8 @@ def comprimir(cols):
         if c is cols[-1]: b += (z >> 16).astype(np.uint8).tobytes()
     return gzip.compress(bytes(b), 9, mtime=0)
 
-def exportar(o, vid, sal, foto, camaras, curso, extra):
+def malla(o, vid, f, foto, calidad):
+    """Escribe f.bin y f.webp. Devuelve su ficha y los triángulos de cada tema."""
     from PIL import Image
     me = o.data; me.calc_loop_triangles(); nl = len(me.loops); nt = len(me.loop_triangles)
     co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); vi = np.empty(nl, np.int32); me.loops.foreach_get('vertex_index', vi)
@@ -118,21 +120,52 @@ def exportar(o, vid, sal, foto, camaras, curso, extra):
     if vid is not None: clave = np.concatenate([clave, np.concatenate([np.round((vid[0] - mn) / esc).astype(np.int32), octa(vid[1]), vid[2][:, None], vid[3][:, None], np.ones((len(vid[0]), 1), np.int32)], 1)])   # después de lo opaco va el vidrio
     u, prim, inv = np.unique(clave, axis=0, return_index=True, return_inverse=True); inv = inv.ravel()
     rango = np.argsort(prim); pos = np.empty_like(rango); pos[rango] = np.arange(len(rango)); u = u[rango]; idx = pos[inv]    # los vértices en el orden en que se usan
-    datos = comprimir([u[:, k] for k in range(7)] + [idx]); f = os.path.join(sal, curso); open(f + '.bin', 'wb').write(datos)
-    im = Image.fromarray((np.clip(foto[::-1, :, :3], 0, 1) * 255 + .5).astype(np.uint8)); im.save(f + '.webp', quality=78, method=6); im.resize((512, 512), Image.LANCZOS).save(f + '-lejos.webp', quality=62, method=6)
+    open(f + '.bin', 'wb').write(comprimir([u[:, k] for k in range(7)] + [idx]))
+    Image.fromarray((np.clip(foto[::-1, :, :3], 0, 1) * 255 + .5).astype(np.uint8)).save(f + '.webp', quality=calidad, method=6)
+    de_tema = lambda i: np.concatenate([P[tl.ravel()][(T[de[tl.ravel()]] == i + 1)]] + ([vid[0][vid[2] == i + 1]] if vid is not None else []))
+    return {'min': [round(float(x), 5) for x in mn], 'esc': esc, 'vertices': len(u), 'indices': len(idx), 'opaco': iv}, de_tema
+
+def aligerar(o, tope):
+    """Menos caras, para verlo de lejos: se quitan primero las que casi no cambian la forma. Lo que está pintado en la tarima (cuadros,
+    rayos) es plano y se iría primero, así que se guarda; las letras del piso, que de lejos son una mancha, se van."""
+    bm = bmesh.new(); bm.from_mesh(o.data); capa = bm.verts.layers.deform.verify(); bm.verts.ensure_lookup_table(); vistos = set(); guarda, fuera = [], []
+    for v0 in bm.verts:
+        if v0.index in vistos: continue
+        isla, cola = [], [v0]; vistos.add(v0.index)
+        while cola:
+            v = cola.pop(); isla.append(v)
+            for e in v.link_edges:
+                w = e.other_vert(v)
+                if w.index not in vistos: vistos.add(w.index); cola.append(w)
+        z = [v.co.z for v in isla]
+        if max(z) > .13: continue
+        area = sum(f.calc_area() for f in {f for v in isla for f in v.link_faces}); (guarda if area > .03 else fuera).extend(isla)
+    g = o.vertex_groups.get('guarda') or o.vertex_groups.new(name='guarda')
+    for v in guarda: v[capa][g.index] = 1
+    bmesh.ops.delete(bm, geom=fuera, context='VERTS'); bm.to_mesh(o.data); bm.free()
+    n = sum(len(p.vertices) - 2 for p in o.data.polygons); m = o.modifiers.new('d', 'DECIMATE'); m.ratio = min(1, tope / n); m.use_collapse_triangulate = True; m.vertex_group = 'guarda'; m.invert_vertex_group = True; m.vertex_group_factor = 1000
+    dg = bpy.context.evaluated_depsgraph_get(); me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), depsgraph=dg); o.modifiers.clear(); v = o.data; o.data = me; bpy.data.meshes.remove(v); me.set_sharp_from_angle(angle=.7); return o
+
+def exportar(ficha, lejos, de_tema, f, camaras, curso, extra):
     U = unidades(curso); temas = []
     for i, (n, r) in enumerate(U):
-        s = np.concatenate([P[tl.ravel()][(T[de[tl.ravel()]] == i + 1)]] + ([vid[0][vid[2] == i + 1]] if vid is not None else [])); a, b = s.min(0), s.max(0); temas.append({'i': i, 'id': n, 'rama': r, 'centro': [round(float(x), 3) for x in (a + b) / 2], 'radio': round(max(.14, float(np.linalg.norm(b - a) / 2 * .85)), 3), 'medida': [round(float(x), 3) for x in b - a]})
-    json.dump({'v': 1, 'min': [round(float(x), 5) for x in mn], 'esc': esc, 'vertices': len(u), 'indices': len(idx), 'opaco': iv, 'partes': [{'n': n, 'eje': a_three(p), 'dir': a_three(e)} for n, p, e in MOV], 'temas': temas, 'camaras': {**camaras, 'ramas': camaras_ramas(temas, extra.pop('_m'))}, **extra}, open(f + '.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-    kb = lambda x: round(os.path.getsize(f + x) / 1024, 1); return dict(triangulos=len(idx) // 3, vertices=len(u), bin=kb('.bin'), webp=kb('.webp'), lejos=kb('-lejos.webp'), json=kb('.json'))
+        s = de_tema(i); a, b = s.min(0), s.max(0); temas.append({'i': i, 'id': n, 'rama': r, 'centro': [round(float(x), 3) for x in (a + b) / 2], 'radio': round(max(.14, float(np.linalg.norm(b - a) / 2 * .85)), 3), 'medida': [round(float(x), 3) for x in b - a]})
+    json.dump({'v': 2, **ficha, 'lejos': lejos, 'partes': [{'n': n, 'eje': a_three(p), 'dir': a_three(e)} for n, p, e in MOV], 'temas': temas, 'camaras': {**camaras, 'ramas': camaras_ramas(temas, extra.pop('_m'))}, **extra}, open(f + '.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+    kb = lambda x: round(os.path.getsize(f + x) / 1024, 1); return dict(triangulos=ficha['indices'] // 3, lejos=lejos['indices'] // 3, bin=kb('.bin'), webp=kb('.webp'), bin_lejos=kb('-lejos.bin'), webp_lejos=kb('-lejos.webp'), json=kb('.json'))
 
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(); a.add_argument('curso'); a.add_argument('sal'); a.add_argument('--lado', type=int, default=1024); a.add_argument('--muestras', type=int, default=128); a.add_argument('--rapido', action='store_true'); a.add_argument('--camaras', action='store_true'); q = a.parse_args(); os.makedirs(q.sal, exist_ok=True)
+    a = argparse.ArgumentParser(); a.add_argument('curso'); a.add_argument('sal'); a.add_argument('--lado', type=int, default=1024); a.add_argument('--muestras', type=int, default=128); a.add_argument('--solo-lejos', action='store_true'); a.add_argument('--rapido', action='store_true'); a.add_argument('--camaras', action='store_true'); q = a.parse_args(); os.makedirs(q.sal, exist_ok=True)
     if q.rapido: q.muestras = 24
     if q.camaras:      # solo rehace las vistas, sin hornear
         m = importlib.import_module('modulos.' + q.curso.replace('-', '_')); f = os.path.join(q.sal, q.curso + '.json'); d = json.load(open(f)); d['camaras']['ramas'] = camaras_ramas(d['temas'], m); json.dump(d, open(f, 'w'), ensure_ascii=False, separators=(',', ':')); sys.exit()
     limpiar(); t0 = time.time(); m = importlib.import_module('modulos.' + q.curso.replace('-', '_')); m.armar(); s = horno.escena(q.muestras); s.render.compositor_device = s.render.compositor_denoise_device = 'CPU'; objs = [o for o in s.objects if o.type == 'MESH']; objs, vid = apartar_vidrio(objs)
-    o, antes = juntar(objs); t1 = time.time(); cam = plano.ambiente(kit, q.curso); desplegar(o, q.lado, getattr(m, 'DETALLE', 1.7)); ap = getattr(m, 'APARTAR', {}); mover_partes(o, ap, 1); t2 = time.time(); f = horno.hornear(o, q.lado, cam); mover_partes(o, ap, -1); t3 = time.time(); f = horno.alisar(f)
+    o, antes = juntar(objs); lj = o.copy(); lj.data = o.data.copy(); s.collection.objects.link(lj); lj.hide_render = True; t1 = time.time(); cam = plano.ambiente(kit, q.curso); ap = getattr(m, 'APARTAR', {}); base_ = os.path.join(q.sal, q.curso)
+    def hornea(o, lado, muestras, f, calidad, v):
+        s.cycles.samples = muestras; desplegar(o, lado, getattr(m, 'DETALLE', 1.7)); mover_partes(o, ap, 1); foto = horno.alisar(horno.hornear(o, lado, cam)); mover_partes(o, ap, -1); return malla(o, v, f, horno.curva(foto[..., :3]), calidad)
+    t2 = time.time(); ficha, de_tema = (None, None) if q.solo_lejos else hornea(o, q.lado, q.muestras, base_, 78, vid); t3 = time.time()
+    # El de lejos se hornea aparte, con sus propias caras: así su textura no se estira.
+    o.hide_render = True; lj.hide_render = False; aligerar(lj, plano.tope_lejos(q.curso) - (0 if vid is None else len(vid[0]) // 3)); lejos, _ = hornea(lj, 512, max(24, q.muestras // 2), base_ + '-lejos', 66, vid)
+    if q.solo_lejos: d = json.load(open(base_ + '.json')); d['lejos'] = lejos; json.dump(d, open(base_ + '.json', 'w'), ensure_ascii=False, separators=(',', ':')); print(q.curso, lejos['indices'] // 3); sys.exit()
     cv = lambda d: {'de': a_three(d[0]), 'a': a_three(d[1])}
-    r = exportar(o, vid, q.sal, horno.curva(f[..., :3]), {'curso': cv(getattr(m, 'CURSO', ((0, -4.6, 1.6), (0, .4, 1.15))))}, q.curso, {'_m': m, **({'rutas': {k: dict(t=v['t'], p=[a_three(x) for x in v['p']], pausa=v['pausa']) for k, v in m.RUTAS.items()}} if getattr(m, 'RUTAS', None) else {})})
-    print(json.dumps(dict(curso=q.curso, antes=antes, **r, vidrio=0 if vid is None else len(vid[0]) // 3, juntar=round(t1 - t0), uv=round(t2 - t1), horno=round(t3 - t2), total=round(time.time() - t0))))
+    r = exportar(ficha, lejos, de_tema, base_, {'curso': cv(getattr(m, 'CURSO', ((0, -4.6, 1.6), (0, .4, 1.15))))}, q.curso, {'_m': m, **({'rutas': {k: dict(t=v['t'], p=[a_three(x) for x in v['p']], pausa=v['pausa']) for k, v in m.RUTAS.items()}} if getattr(m, 'RUTAS', None) else {})})
+    print(json.dumps(dict(curso=q.curso, antes=antes, **r, vidrio=0 if vid is None else len(vid[0]) // 3, armar=round(t2 - t0), horno=round(t3 - t2), total=round(time.time() - t0))))

@@ -132,7 +132,7 @@ def armar():
     N = orden('razonamiento-verbal'); C = (RO, AM, TE, VI)
     for u, (x, y, z, r) in sitios().items():
         with tema(N[u]), en((x, y, z)): cil(.14, .012, (0, 0, .006), c_(CR), v=22); cil(.15, .006, (0, 0, .003), c_(C[r]), v=22); en_ = en((0, 0, .012), esc=1.02); en_.__enter__(); TEMAS[u](); en_.__exit__()
-    mesa_curso('repisa'); sillon(1.45, -1.0, -32); lampara(2.02, -.42)
+    mesa_curso('repisa'); dejado('razonamiento-verbal'); sillon(1.45, -1.0, -32); lampara(2.02, -.42)
     foco((-.2, -.6, 2.95), (0, 1.0, 1.4), 32, 'fff1d8', 1.3); foco((1.75, -.6, 1.62), (1.5, -.9, .5), 9, 'ffd08a', .25); foco((-1.4, -1.2, 2.9), (-1.2, .3, .9), 14, 'ffeccd', .8)
 from .base import _ctx, _estado
 APARTAR = {'letra-%d' % k: (0, -.12, 0) for k in range(5)}

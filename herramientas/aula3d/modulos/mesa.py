@@ -28,6 +28,3 @@ def armar(k):
     for x in (-.2, .2): k.vara((x, -.98, .02), (x, -.9, .46), .015, pata, 8); k.vara((x, -.56, .02), (x, -.6, .46), .015, pata, 8); k.vara((x, -.94, .46), (x, -1.03, .92), .015, pata, 8)
     k.caja((.46, .42, .035), (0, -.75, .475), ro, .015); k.caja((.46, .03, .22), (0, -1.01, .82), ro, .014, (R(-9), 0, 0))
     m = k.mat('mochila', '3d6f86', 0, .9); q = k.mat('mochila2', '2c5266', 0, .9); k.caja((.32, .17, .42), (0, -1.15, .62), m, .07); k.caja((.24, .07, .2), (0, -1.25, .52), q, .035); k.aro(.045, .011, (0, -1.1, .85), q, (R(90), 0, 0), 14, 6)
-def bultos(k):
-    import bpy
-    d = bpy.data.lights.new('f', 'SPOT'); d.energy = 26; d.spot_size = R(110); d.spot_blend = .7; d.shadow_soft_size = .04; d.color = k.lin('ffdba6')[:3]; o = bpy.data.objects.new('f', d); o.location = (.55, .17, 1.25); bpy.context.scene.collection.objects.link(o); o.rotation_euler = (k.Vector((0, -.1, .8)) - o.location).to_track_quat('-Z', 'Y').to_euler()

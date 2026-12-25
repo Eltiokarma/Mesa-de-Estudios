@@ -131,7 +131,7 @@ def armar():
     N = orden('quimica'); C = (AZ, AM, RO, VE, NA)
     for u, (x, y, z, r) in sitios().items():
         with tema(N[u]), en((x, y - .02, z)): cil(.15, .016, (0, 0, .008), c_(CR), v=20); cil(.158, .008, (0, 0, .004), c_(C[r]), v=20); en_ = en((0, 0, .016), esc=1.02); en_.__enter__(); TEMAS[u](); en_.__exit__()
-    periodica(); matraz_gigante(1.68, -1.08, .98); mesa_curso('laboratorio')
+    periodica(); matraz_gigante(1.68, -1.08, .98); mesa_curso('laboratorio'); dejado('quimica')
     foco((-.4, -.7, 2.95), (0, .9, 1.6), 34, 'effff6', 1.4); foco((1.2, -1.5, 2.9), (1.5, -.9, .8), 14, 'dcffee', .8)
 APARTAR = {'burbuja-%d' % k: (0, 0, .5) for k in range(5)}
 SUBE = .36

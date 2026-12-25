@@ -115,7 +115,7 @@ def armar():
     for k in range(3): vara((*P[k], z), (*P[k + 3], z), .006, F, 4)
     for k, p in enumerate(P):      # la flor que sale de girar el mismo compás en cada vértice
         tubo([(p[0] + r * math.cos(R(t)), p[1] + r * math.sin(R(t)), z) for t in range(60 * k + 120, 60 * k + 241, 12)], .006, F, 4); cil(.03, .006, (*p, z + .002), M, v=14)
-    panal(); compas(cx, cy, r); mesa_curso('dibujo')
+    panal(); compas(cx, cy, r); mesa_curso('dibujo'); dejado('geometria')
     # la regla, apoyada en el panal
     with en((1.02, 1.02, .06), rot=recta(-7, 5)):
         caja((.27, .035, 2.55), (0, 0, 1.275), c_('f6c65b'), .008)

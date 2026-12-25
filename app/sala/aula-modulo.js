@@ -1,6 +1,6 @@
 /* Módulos del aula: carga uno (malla cuantizada + color con la luz horneada) y lo deja listo para el salón.
-   Modulo.cargar(curso, { THREE, base, pedir }) → Promise<{ grupo, temas:[{ i, id, rama, centro:[x,y,z], radio }], camaras, resaltar(i | -1), mover(t), cerca(), soltar() }>
-   Una llamada de dibujo por módulo, más otra si hay vidrio. Lo hace herramientas/aula3d/horno_modulo.py. Formato: docs/aula-modulos.md. */
+   Modulo.cargar(curso, { THREE, base, pedir }) → Promise<{ grupo, temas:[{ i, id, rama, centro:[x,y,z], radio }], camaras, resaltar(i | -1), mover(t), cerca(sí | no), soltar() }>
+   De lejos se dibuja una malla de unos 5 mil triángulos; la fina baja al acercarse. Una llamada de dibujo por módulo, más otra si hay vidrio. Lo hace herramientas/aula3d/horno_modulo.py. Formato: docs/aula-modulos.md. */
 (function (raiz) {
   'use strict';
   const MAXP = 12;
@@ -23,10 +23,10 @@
   async function cargar(curso, op) {
     op = op || {}; const T = op.THREE || raiz.THREE, base = (op.base || 'sala/aula/') + curso, img = op.imagen || imagen;
     const traer = op.traer || (u => fetch(u).then(r => { if (!r.ok) throw new Error('No cargó ' + u); return r; }));
-    const [f, b, i0] = await Promise.all([traer(base + '.json').then(r => r.json()), traer(base + '.bin').then(r => r.arrayBuffer()).then(inflar), img(base + (op.cerca ? '.webp' : '-lejos.webp'))]);
-    const d = abrir(b, f), At = Object.getPrototypeOf(T.Float32BufferAttribute);
+    const f = await traer(base + '.json').then(r => r.json()), datos = l => Promise.all([traer(base + (l ? '-lejos.bin' : '.bin')).then(r => r.arrayBuffer()).then(inflar), img(base + (l ? '-lejos.webp' : '.webp'))]).then(([b, i]) => ({ f: l ? f.lejos : f, d: abrir(b, l ? f.lejos : f), i }));
+    const At = Object.getPrototypeOf(T.Float32BufferAttribute); let cerca = !!op.cerca || !f.lejos; const uno = await datos(!cerca);
     const tex = i => { const t = new T.CanvasTexture(i); t.colorSpace = T.SRGBColorSpace; t.anisotropy = op.anisotropia || 4; return t; };
-    let mapa = tex(i0);
+    const mapa = tex(uno.i);
     const u = { uTema: { value: 0 }, uAlza: { value: 0 }, uPartes: { value: Array.from({ length: MAXP }, () => new T.Matrix4()) }, uCentro: { value: new T.Vector3() }, uHay: { value: 0 } };
     const parche = vidrio => s => {
       Object.assign(s.uniforms, u);
@@ -41,11 +41,14 @@
         diffuseColor = vec4(mix(vec3(.62, .82, .76), vec3(1.), clamp(l + f * .5, 0., 1.)), clamp(.05 + .55 * f + l, 0., .92));` : '#include <map_fragment>\n diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.28 + .035, vSel * uAlza);');
     };
     const mat = v => { const m = new T.MeshBasicMaterial(v ? { transparent: true, depthWrite: false, side: T.DoubleSide } : { map: mapa }); m.onBeforeCompile = parche(v); m.customProgramCacheKey = () => 'aula-' + v; return m; };
-    const geo = (a, n) => { const g = new T.BufferGeometry(); g.setAttribute('position', atr.p); g.setAttribute(a ? 'octa' : 'uv', atr.u); g.setAttribute('marca', atr.m); g.setIndex(new At(a === 0 && n === f.indices ? d.indice : d.indice.subarray(a, a + n), 1)); return g; };
-    const atr = { p: new T.Float32BufferAttribute(d.pos, 3), u: new T.Float32BufferAttribute(d.uv, 2), m: new T.Float32BufferAttribute(d.marca, 2) };
-    const grupo = new T.Group(); grupo.name = curso; const mallas = [new T.Mesh(geo(0, f.opaco), mat(false))];
-    if (f.opaco < f.indices) { const v = new T.Mesh(geo(f.opaco, f.indices - f.opaco), mat(true)); v.renderOrder = 2; mallas.push(v); }
-    mallas.forEach(m => { m.geometry.computeBoundingSphere(); grupo.add(m); });
+    // Las dos geometrías (lo opaco y el vidrio) de una malla: la de lejos o la de cerca.
+    const armar = ({ f, d }) => {
+      const atr = { p: new T.Float32BufferAttribute(d.pos, 3), u: new T.Float32BufferAttribute(d.uv, 2), m: new T.Float32BufferAttribute(d.marca, 2) };
+      const geo = (a, n) => { const g = new T.BufferGeometry(); g.setAttribute('position', atr.p); g.setAttribute(a ? 'octa' : 'uv', atr.u); g.setAttribute('marca', atr.m); g.setIndex(new At(a === 0 && n === f.indices ? d.indice : d.indice.subarray(a, a + n), 1)); g.computeBoundingSphere(); return g; };
+      return f.opaco < f.indices ? [geo(0, f.opaco), geo(f.opaco, f.indices - f.opaco)] : [geo(0, f.opaco)];
+    };
+    const grupo = new T.Group(); grupo.name = curso; const hay = {}; hay[cerca ? 'fina' : 'lejos'] = { g: armar(uno), t: mapa, f: uno.f }; let pide = cerca, trae = null, fallo = false;
+    const mallas = Object.values(hay)[0].g.map((g, k) => { const m = new T.Mesh(g, mat(!!k)); if (k) m.renderOrder = 2; grupo.add(m); return m; });
     // ---- movimiento de las partes: cada curso dice cómo se mueven las suyas ----
     const ejes = f.partes.map(p => ({ n: p.n, c: new T.Vector3().fromArray(p.eje), d: new T.Vector3().fromArray(p.dir) })), q = new T.Quaternion(), A = new T.Matrix4(), B = new T.Matrix4();
     const girar = (k, a) => { const e = ejes[k], M = u.uPartes.value[k]; q.setFromAxisAngle(e.d, a); M.makeTranslation(e.c.x, e.c.y, e.c.z).multiply(A.makeRotationFromQuaternion(q)).multiply(B.makeTranslation(-e.c.x, -e.c.y, -e.c.z)); };
@@ -56,10 +59,10 @@
     };
     const mueve = (raiz.ModuloMueve || {})[curso], manos = { seguir, girar: (n, a) => { const k = indice(n); if (k >= 0) girar(k, a); }, llevar: (n, x, y, z) => { const k = indice(n); if (k >= 0) llevar(k, x, y, z); }, eje: n => ejes[indice(n)], partes: ejes.map(e => e.n) };
     let reloj = (raiz.ModuloPose || {})[curso] || 0; if (mueve) mueve(manos, reloj);      // la pose quieta: es la que se ve con «reducir movimiento»
-    let sel = -1, alza = 0, meta = 0, antes = 0, cerca = !!op.cerca;
+    let sel = -1, alza = 0, meta = 0, antes = 0, ficha = uno.f;
     return {
       grupo, curso, camaras: f.camaras, temas: f.temas,
-      medidas: { triangulos: f.indices / 3, vertices: f.vertices, llamadas: mallas.length },
+      get medidas() { return { triangulos: ficha.indices / 3, vertices: ficha.vertices, llamadas: mallas.length }; }, get fino() { return cerca; },
       /** Levanta e ilumina un tema; -1 lo suelta. Crece en mover(); con movimiento reducido (o con yaMismo), al instante. */
       resaltar(i, yaMismo) {
         if (i >= 0 && i !== sel) { sel = i; alza = 0; u.uTema.value = i + 1; u.uCentro.value.fromArray(f.temas[i].centro); u.uCentro.value.y -= f.temas[i].medida[1] / 2; } meta = i >= 0 ? 1 : 0;
@@ -71,9 +74,12 @@
         if (alza !== meta) { alza += Math.sign(meta - alza) * Math.min(Math.abs(meta - alza), dt / .16); u.uAlza.value = alza * alza * (3 - 2 * alza); }
         if (mueve) mueve(manos, reloj); return !!mueve || alza !== meta;
       },
-      /** Cambia la textura de lejos por la de cerca, una sola vez. */
-      async cerca() { if (cerca) return; cerca = true; let t; try { t = tex(await img(base + '.webp')); } catch (e) { cerca = false; return; } mallas[0].material.map = t; mapa.dispose(); mapa = t; if (op.pedir) op.pedir(); },
-      soltar() { mallas.forEach(m => { m.geometry.dispose(); m.material.dispose(); }); mapa.dispose(); },
+      /** cerca(true): la malla y la textura finas, que bajan la primera vez que hacen falta. cerca(false): vuelve a la liviana. */
+      async cerca(si = true) {
+        pide = si; if (!si) fallo = false; if (si && !hay.fina && !trae && !fallo) { trae = datos(false).then(q => { hay.fina = { g: armar(q), t: tex(q.i), f }; }, () => { fallo = true; }); await trae; trae = null; } else if (trae) return;
+        const v = pide && hay.fina || hay.lejos || hay.fina; if (v.f === ficha) return; ficha = v.f; cerca = v === hay.fina; v.g.forEach((g, k) => { mallas[k].geometry = g; }); mallas[0].material.map = v.t; if (op.pedir) op.pedir();
+      },
+      soltar() { Object.values(hay).forEach(v => { v.g.forEach(g => g.dispose()); v.t.dispose(); }); mallas.forEach(m => m.material.dispose()); },
     };
   }
   /* Cómo se mueve cada módulo. Movimientos cortos, lentos y con sentido: nada gira por girar. */

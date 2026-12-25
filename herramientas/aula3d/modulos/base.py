@@ -181,6 +181,31 @@ def patas(w, d, h, r=.03, m=None, x0=0, y0=0, z0=0, abre=.0):
     for a in (-1, 1):
         for b in (-1, 1): vara((x0 + a * w / 2, y0 + b * d / 2, z0 + h), (x0 + a * (w / 2 + abre), y0 + b * (d / 2 + abre), z0), r, m, 12, r * .7)
 
+def dejado(curso, x=-1.15, y=-1.0, h=.90):
+    """Lo que alguien dejó en la mesa del curso hace un rato: su cuaderno abierto y una cosa suya. Todo bajito, para no tapar el holograma."""
+    g = {'aritmetica': 12, 'algebra': -9, 'razonamiento-matematico': 24, 'razonamiento-verbal': -20, 'geometria': 7, 'trigonometria': -14, 'fisica': 16, 'quimica': -6}[curso]; pap = mat('papel', 'f4ecdc', .1); raya = mat('raya-c', '8fa6c4', .1)
+    with en((x + .325, y - .1, h), g):
+        for s in (-1, 1):
+            caja((.1, .145, .008), (s * .05, 0, .006), pap, .003, (0, R(-s * 3), 0))
+            for i in range(6): caja((.075 - .02 * (i % 3 == 2), .002, .0006), (s * .05, -.05 + .019 * i, .0108), raya, 0, (0, R(-s * 3), 0))
+        vara((.035, -.05, .016), (.09, .06, .014), .0038, color('e0a42f'), 6, .0028)
+    with en((x - .335, y + .06, h), g * -1.6):
+        if curso == 'aritmetica':
+            for i, (a, b, z) in enumerate(((0, 0, 0), (.004, .002, 1), (.052, .01, 0), (.02, .055, 0))): cil(.022, .007, (a, b, .0035 + z * .007), LATON(), v=14)
+        elif curso == 'algebra':
+            for i, (t, c) in enumerate(((.075, '4f9be8'), (.035, 'f2c14e'))): caja((t, .075 if i == 0 else .075, .008), (i * .062, 0, .004), color(c), .002)
+            caja((.035, .035, .008), (.062, .062, .004), color('f2c14e'), .002)
+        elif curso == 'razonamiento-matematico':
+            for a, b, r in ((0, 0, 0), (.03, .068, 80)): caja((.028, .056, .009), (a, b, .0045), NEGRO(), .002, (0, 0, R(r)))
+        elif curso == 'razonamiento-verbal':      # los lentes de quien estaba leyendo
+            for a in (-.028, .028): aro(.022, .0022, (a, 0, .006), NEGRO(), v=18, w=4)
+            vara((-.007, 0, .007), (.007, 0, .007), .0018, NEGRO(), 5); vara((-.05, 0, .005), (-.045, .07, .004), .0018, NEGRO(), 5); vara((.05, 0, .005), (.03, .06, .004), .0018, NEGRO(), 5)
+        elif curso == 'geometria': placa([(-.05, -.05), (.06, -.05), (-.05, .06)], .004, color('ee7f95'), huecos=[[(-.03, -.03), (.015, -.03), (-.03, .015)]])
+        elif curso == 'trigonometria': placa([(.055 * math.cos(R(a)), .055 * math.sin(R(a))) for a in range(0, 181, 15)], .003, color('f08a52'))
+        elif curso == 'fisica':
+            for a in (0, .034, .068): esf(.011, (a, .01 * (a > .05), .011), ACERO(), 10)
+        elif curso == 'quimica': cil(.008, .11, (0, 0, .009), color('45c48f'), (R(90), 0, R(30)), v=10); cil(.0095, .016, (.03, -.052, .0095), NEGRO(), (R(90), 0, R(30)), v=10)
+
 def recta(rx=0, ry=0, rz=0): return Euler((R(rx), R(ry), R(rz))).to_matrix()
 
 ROBLE_M, HAYA_M = 'c99a5f', 'd9b98c'
@@ -214,8 +239,10 @@ def orden(curso):
     return {u: i for i, (u, _) in enumerate(unidades(curso))}
 
 def foco(p, hacia, energia, col='ffdca8', tam=.6):
-    """Lámpara propia del módulo: solo existe para el horneado."""
-    l = bpy.data.lights.new('foco', 'AREA'); l.energy = energia; l.size = tam; l.color = lin(col)[:3]; o = bpy.data.objects.new('foco', l); o.location = p; o.rotation_euler = (Vector(hacia) - Vector(p)).to_track_quat('-Z', 'Y').to_euler(); bpy.context.scene.collection.objects.link(o)
+    """Lámpara propia del módulo: solo existe para el horneado. Las de relleno (arriba, sin lámpara a la vista) van a un quinto:
+    la luz del curso la da su foco del tijeral (luz.py), y una luz que no se explica sobra."""
+    if p[2] > 2.8: energia *= .2
+    l = bpy.data.lights.new('foco', 'AREA'); l.energy = energia; l.size = tam; l.color = lin(col)[:3]; o = bpy.data.objects.new('foco', l); bpy.context.scene.collection.objects.link(o); o.matrix_world = _estado['M'] @ Matrix.Translation(Vector(p)) @ (Vector(hacia) - Vector(p)).to_track_quat('-Z', 'Y').to_matrix().to_4x4()
 def foquitos(pts, r=.032):
     """Guirnalda: cable y focos encendidos."""
     tubo(pts, .006, NEGRO(), 4)

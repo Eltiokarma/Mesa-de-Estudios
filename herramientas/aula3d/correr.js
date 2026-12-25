@@ -1,5 +1,5 @@
 /* Corre app/sala/aula.js de verdad y guarda lo que pinta, sin navegador: el mismo three.js, los mismos sombreadores y los mismos
- * archivos que baja el alumno, sobre WebGL 2 por software. mirar.py imita el salón en Blender; esto muestra también las fallas del código.
+ * archivos que baja el alumno, sobre WebGL 2 por software. Muestra también las fallas del código, que una foto de Blender esconde.
  *
  *   node correr.js <ancho> <alto> <salida> <vista> [<vista>…]       → <salida>0.png, <salida>1.png… y, por vista, triángulos y llamadas
  *   vista: mesa · alto · pizarra · curso:fisica · rama:fisica:2 · holo:fisica · libre:x,z,giro

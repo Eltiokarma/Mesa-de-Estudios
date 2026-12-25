@@ -26,7 +26,11 @@ for (const c of cat.cursos) test(`módulo de ${c.nombre}`, () => {
   }
   assert.ok(alto < 3.05, `mide ${alto.toFixed(2)} m`);
   // Peso: lo que baja un celular.
-  assert.ok(f.indices / 3 <= 32000, `${f.indices / 3} triángulos`); assert.ok(kb('.bin') + kb('.webp') <= 350); assert.ok(kb('-lejos.webp') <= 48);
+  assert.ok(f.indices / 3 <= 32000, `${f.indices / 3} triángulos`); assert.ok(kb('.bin') + kb('.webp') <= 350);
+  // De lejos se dibuja otra malla, liviana: con los ocho cursos a la vista no se pasa del tope (docs/auditoria-sala.md).
+  const l = f.lejos, ml = Modulo.abrir(new Uint8Array(zlib.gunzipSync(fs.readFileSync(path.join(D, c.id + '-lejos.bin')))), l);
+  assert.ok(l.indices / 3 <= 8000, `de lejos, ${l.indices / 3} triángulos`); assert.ok(kb('-lejos.bin') + kb('-lejos.webp') <= 135); for (const i of ml.indice) assert.ok(i < l.vertices);
+  assert.ok(new Set([...ml.marca].filter((v, k) => k % 2 === 1)).size >= Math.min(2, f.partes.length + 1), 'de lejos faltan las partes que se mueven');
 });
 test('las diferencias en zigzag se deshacen igual que se hicieron', () => {
   const f = { vertices: 2, indices: 3, min: [0, 0, 0], esc: 1 }, b = [];

@@ -80,7 +80,7 @@ def armar():
         a = R(k); l = .16 if k % 30 == 0 else .1 if k % 10 == 0 else .06; x, y = cx + 2.0 * math.cos(a), cy + 2.0 * math.sin(a)
         if abs(x) < 2.1: caja((l, .012, .004), (x - math.cos(a) * l / 2, y - math.sin(a) * l / 2, z + .002), c_(TE), 0, (0, 0, a))
     for k in (30, 60, 90): a = R(k); texto(str(k) + '°', .17, (cx + 1.68 * math.cos(a), cy + 1.68 * math.sin(a), z + .002), c_(TE), (0, 0, a - R(90)), .002)
-    rueda(); mesa_curso('dibujo')
+    rueda(); mesa_curso('dibujo'); dejado('trigonometria')
     # la onda: a la misma altura que la cabina marcada
     X0, X1, yb = 1.02, 2.1, RY - .24
     with en((0, 0, 0)):

@@ -24,26 +24,15 @@ def sitio(c):
     """(x, y, giro en grados) del centro de la planta. Girado, el frente (-y del módulo) mira al pasillo."""
     for l, cs in ORDEN.items():
         if c in cs: s = -1 if l == 'o' else 1; return (s * LADO, FILAS[cs.index(c)], -s * (90 - GIRO))
+def tope_lejos(c):
+    """Triángulos de la malla de lejos, por fila: la primera se mira desde la mesa del alumno; las últimas, a veinte metros."""
+    return (8000, 5200, 4200, 4200)[next(cs.index(c) for cs in ORDEN.values() if c in cs)]
 def al_mundo(c, p):
     x, y, g = sitio(c); g = math.radians(g); return (x + p[0] * math.cos(g) - p[1] * math.sin(g), y + p[0] * math.sin(g) + p[1] * math.cos(g), p[2] if len(p) > 2 else 0)
 
 def ambiente(k, que):
-    """Lo que rodea a un módulo mientras se hornea: piso, pared, techo, la luz del salón y la cámara de la vista del curso. No se exporta."""
-    import bpy
-    w = bpy.data.worlds.new('w'); bpy.context.scene.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = k.lin('7f86b8'); w.node_tree.nodes['Background'].inputs[1].default_value = .12 if que == 'aula' else .22
-    def luz(tipo, p, e, col, tam=1., hacia=None, nombre='l'):
-        d = bpy.data.lights.new(nombre, tipo); d.energy = e; d.color = k.lin(col)[:3]
-        if tipo == 'AREA': d.size = tam
-        else: d.shadow_soft_size = tam
-        o = bpy.data.objects.new(nombre, d); o.location = p; bpy.context.scene.collection.objects.link(o)
-        if hacia is not None: o.rotation_euler = (k.Vector(hacia) - k.Vector(p)).to_track_quat('-Z', 'Y').to_euler()
-        return o
-    if que != 'aula':
-        P = PALETA.get(que, PALETA['aritmetica'])
-        k.caja((12, 9, .1), (0, 0, -.05), k.mat('amb-piso', '8a5a34', 0, .4), 0); k.caja((12, .1, 5), (0, 2.7, 2.5), k.mat('amb-pared', 'b59a7c', 0, .9), 0); k.caja((12, 9, .1), (0, 0, ALTO + .05), k.mat('amb-techo', '6b5a4a', 0, .9), 0)
-        luz('AREA', (-.4, -2.6, 4.3), 190, 'ffeed8', 1.8, (0, .3, .9)); luz('AREA', (2.4, -1.2, 3.9), 50, P['luz'], 1.0, (0, .6, 1.2)); luz('AREA', (-3.6, -2.2, 3.2), 85, 'b4c2ff', 2.2, (0, 0, 1))
-    c = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); bpy.context.scene.collection.objects.link(c); c.data.lens = 26
-    c.location = (0, -4.6, 1.6); c.rotation_euler = (k.Vector((0, .4, 1.15)) - c.location).to_track_quat('-Z', 'Y').to_euler(); return c
+    """El salón alrededor de lo que se hornea: ver luz.py. No se exporta."""
+    import luz; return luz.mundo(k, que)
 
 def ficha():
     return dict(ancho=ANCHO, largo=LARGO, alto=ALTO, mesa=MESA, huella=HUELLA, proyector=PROYECTOR, orden=ORDEN, modulos={c: dict(sitio=sitio(c), **PALETA[c]) for c in PALETA})

@@ -32,6 +32,10 @@ test('caminar de un curso a otro pasa por el pasillo y no cruza ningún módulo 
     for (let t = 0; t <= 1; t += 0.02) { const p = Aula.enCamino(c, t); for (const id of ids) assert.ok(!dentro(id, p), `${id} en ${p.map(v => v.toFixed(2))}`); assert.ok(!(Math.abs(p[0]) < 0.95 && Math.abs(p[2] + plano.mesa[1]) < 0.5), `la mesa en ${p.map(v => v.toFixed(2))}`); } }
 });
 test('caminar dura lo justo: ni un salto que maree ni una espera', () => { assert.ok(Aula.dura(1) >= 900); assert.ok(Aula.dura(60) <= 4800); for (const l of [5, 12, 24]) assert.ok(l / Aula.dura(l) * 1000 < 5.2, `${l} m a ${(l / Aula.dura(l) * 1000).toFixed(1)} m/s`); assert.ok(Aula.suave(0) === 0 && Aula.suave(1) === 1 && Math.abs(Aula.suave(0.5) - 0.5) < 1e-9); });
+test('con los ocho cursos de lejos, el salón entero entra en 80 mil triángulos', () => {
+  let n = 0; for (const id of ['aula', 'mesa']) n += JSON.parse(fs.readFileSync(path.join(D, id + '.json'), 'utf8')).i / 3; for (const id of Object.keys(plano.modulos)) n += JSON.parse(fs.readFileSync(path.join(D, id + '.json'), 'utf8')).lejos.indices / 3;
+  assert.ok(n < 78000, `${n} triángulos sin contar letreros`);
+});
 test('lo horneado está completo y entra en su tope de peso', () => {
   const kb = f => fs.statSync(path.join(D, f)).size / 1024; let total = kb('aula-piso.webp') + kb('loseta.webp');
   for (const n of ['aula', 'mesa']) { const f = JSON.parse(fs.readFileSync(path.join(D, n + '.json'), 'utf8')), tam = f.v * 10 + f.i * (f.corto ? 2 : 4); assert.equal(fs.statSync(path.join(D, n + '.bin')).size, tam, n); assert.equal(f.partes.reduce((s, p) => s + p.i, 0), f.i); assert.ok(f.i / 3 < 30000, `${n}: ${f.i / 3} triángulos`); total += kb(n + '.bin') + kb(n + '.webp'); }

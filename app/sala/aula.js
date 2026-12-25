@@ -107,12 +107,9 @@ async function armar(caja, op) {
   const gp = new T.BufferGeometry(), A = plano.ancho / 2, L = plano.largo; gp.setAttribute('position', new T.Float32BufferAttribute([-A, 0, 0, A, 0, 0, A, 0, -L, -A, 0, -L], 3)); gp.setAttribute('uv', new T.Float32BufferAttribute([-A / 2, 0, A / 2, 0, A / 2, L / 2, -A / 2, L / 2], 2)); gp.setAttribute('uv1', new T.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); gp.setIndex([0, 1, 2, 0, 2, 3]);
   const tl = textura(T, imLoseta, { repite: true, lineal: true, anis: 8 }), tp = textura(T, imPiso, { canal: 1 }); esc.add(new T.Mesh(gp, new T.MeshBasicMaterial({ map: tl, lightMap: tp, lightMapIntensity: 2 * Math.PI })));
   const proy = { mesa: proyector(T, 'ffd9a0') }; proy.mesa.position.set(plano.mesa[0], 0.8, -plano.mesa[1] + 0.02); esc.add(proy.mesa);
-  // Cada tarima se asienta en el piso: una sombra suave de contacto, la misma malla para las ocho (tarima de 4,4 × 3,4 m).
-  const gs = new T.PlaneGeometry(5.4, 4.4), ms = new T.MeshBasicMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, map: textura(T, lienzo(270, 220, (g, w, h) => {
-    g.shadowColor = 'rgba(28,10,4,.85)'; g.shadowBlur = 34; g.shadowOffsetX = w * 2; g.fillStyle = '#000'; g.fillRect(28 - w * 2, 28, w - 56, h - 56); g.shadowBlur = 12; g.fillRect(27 - w * 2, 27, w - 54, h - 54); })) });
   const mods = {};
   for (const [id, m] of Object.entries(plano.modulos)) {
-    const g = new T.Group(), k = op.cursos.find(q => q.id === id); g.position.set(...Aula.alSalon(m.sitio, [0, 0, 0])); g.rotation.y = m.sitio[2] * R; esc.add(g); const so = new T.Mesh(gs, ms); so.rotation.x = -Math.PI / 2; so.position.y = 0.004; g.add(so); mods[id] = { id, g, m, temas: [], cam: null, pieza: null, k };
+    const g = new T.Group(), k = op.cursos.find(q => q.id === id); g.position.set(...Aula.alSalon(m.sitio, [0, 0, 0])); g.rotation.y = m.sitio[2] * R; esc.add(g); mods[id] = { id, g, m, temas: [], cam: null, pieza: null, k };
     if (!k) continue;
     const l = letrero(T, k.nombre, m); l.position.set(0, 3.42, 0.9); g.add(l); const p = proyector(T, m.luz), q = plano.proyector; p.position.set(q[0], q[2], -q[1]); p.visible = false; g.add(p); proy[id] = p;
   }
@@ -185,7 +182,7 @@ async function armar(caja, op) {
   function bucle(t) {
     raf = 0; if (soltado || !activa) return; const dt = antes && t - antes < 200 ? t - antes : 16; const seguido = antes && t - antes < 200; antes = t;
     const vivo = mover(dt), cerca = donde.curso && mods[donde.curso], late = !quieto() && donde.tipo !== 'holo' && (cerca ? !!cerca.pieza : t < vida); if (late) for (const m of cerca ? [cerca] : Object.values(mods)) if (m.pieza) m.pieza.mover(t / 1000);
-    poner(); r.render(esc, cam); cuadros++; sucio = false; rotular();
+    afinar(); poner(); r.render(esc, cam); cuadros++; sucio = false; rotular();
     // Si el equipo no llega, primero se dibuja con menos puntos; si ni así, se ofrece el modo plano.
     if (vivo && seguido) { suma += dt; if (++medidas >= 24) { const m = suma / medidas; medidas = suma = 0; if (m > 27 && dpr > 0.7) { dpr = Math.max(0.65, dpr * 0.78); medir(); } else if (m > 50 && dpr <= 0.7) { if (++lentos >= 3 && op.lenta) { lentos = -99; op.lenta(m); } } else lentos = Math.max(0, lentos - 1); } }
     if (vivo) vida = t + 20000;
@@ -198,7 +195,11 @@ async function armar(caja, op) {
   // ---------- Módulos: primero con la textura de lejos; la buena baja al acercarse ----------
   const orden = Object.values(mods).filter(m => m.k).sort((a, b) => b.g.position.z - a.g.position.z);
   const traer = async M => { if (!root.Modulo) return; const z = await Modulo.cargar(M.id, { THREE: T, base, unidades: M.k.unidades, pedir }); M.pieza = z; M.temas = z.temas || []; M.cam = z.camaras || null; M.g.add(z.grupo); if (donde.curso === M.id) { if (donde.tipo !== 'libre' && !viaje) ir(donde, { golpe: true }); else if (viaje) ir(donde); } pedir(); if (op.modulo) op.modulo(M.id); };
-  const acercar = id => { const M = mods[id]; if (M && M.pieza && M.pieza.cerca) M.pieza.cerca(); };
+  const acercar = id => { const M = mods[id]; if (M && M.pieza && M.pieza.cerca) { M.pieza.cerca(false); M.pieza.cerca(true); } };
+  // Un solo curso con su malla fina: el que se visita o, si se anda suelto, el que está a menos de siete metros. Los demás, livianos.
+  const lejos = M => Math.hypot(M.g.position.x - c.x, M.g.position.z - c.z, c.y - 1.2);
+  const afinar = () => { if (viaje) return; let M1 = donde.curso ? mods[donde.curso] : null; if (!M1 && donde.tipo === 'libre') for (const M of Object.values(mods)) if (lejos(M) < (M.pieza && M.pieza.fino ? 8.5 : 7) && (!M1 || lejos(M) < lejos(M1) - 0.6)) M1 = M;
+    for (const M of Object.values(mods)) if (M.pieza && M.pieza.cerca && M.pieza.fino !== (M === M1)) M.pieza.cerca(M === M1); };
   // Si no llegó ningún módulo (sin red o equipo muy antiguo), un aula vacía no sirve: se pasa al modo plano.
   let fallas = 0; const cargando = (async () => { for (const M of orden) { try { await traer(M); } catch (e) { fallas++; console.warn('Módulo', M.id, e); } } if (fallas === orden.length && op.lenta) op.lenta(0); })();
 

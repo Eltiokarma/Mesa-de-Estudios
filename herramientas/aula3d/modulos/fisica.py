@@ -150,7 +150,7 @@ def armar():
     N = orden('fisica'); C = (VI, CE, AM, VE)
     for u, (x, y, z, g, r) in sitios().items():
         with tema(N[u]), en((x, y, z), g): caja((.31, .24, .018), (0, 0, .009), c_(CR), .006); caja((.31, .01, .02), (0, -.122, .009), c_(C[r]), 0); en_ = en((0, 0, .018), esc=1.04); en_.__enter__(); TEMAS[u](); en_.__exit__()
-    pista(); pendulos(); mesa_curso('laboratorio')
+    pista(); pendulos(); mesa_curso('laboratorio'); dejado('fisica')
     foco((-.6, -.6, 2.95), (-.4, .9, 1.4), 30, 'f1ecff', 1.2); foco((1.5, -1.6, 2.9), (1.3, -.4, .9), 24, 'dcd6ff', .8); foco((-1.6, -.9, 2.9), (-1.4, .4, .9), 12, 'fff0dc', .6)
 from .base import _ctx
 APARTAR = {'bola': (0, -.45, .1)}

@@ -121,7 +121,7 @@ def armar():
     for u, (col, fil, r) in reparto().items():
         x = -W / 2 + c * (col + .5); z = zc + hc * (1 - fil) + .012; caja((c - .026, .012, hc - .03), (x, y0 + d / 2 - .02, z + hc / 2 - .01), T[r], 0)
         with tema(N[u]), en((x, f + .13, z), esc=1.12): TEMAS[u]()
-    balanza(.18, .7, tope + .06, 1.36); mesa_curso('meson')
+    balanza(.18, .7, tope + .06, 1.36); mesa_curso('meson'); dejado('algebra')
     # cajas sueltas para sentarse y la parábola con su bolita
     for x, y, g, u, s, m in ((1.42, -.35, 14, .4, 'x', AZ), (1.78, -.02, -18, .34, 'y', OS)):
         with en((x, y, .064 + u / 2), g): caja((u, u, u), (0, 0, 0), color(m, .45), .04, seg=2); texto(s, u * .8, (0, -u / 2 - .002, .01), BLANCO(), prof=.005); texto(s, u * .8, (u / 2 + .002, 0, .01), BLANCO(), (R(90), 0, R(90)), .005)

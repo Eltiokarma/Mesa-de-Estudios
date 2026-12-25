@@ -130,7 +130,7 @@ def armar():
         paso = 3.36 / len(fila)
         for k, (u, f) in enumerate(fila):
             with tema(N[u]), en((-1.68 + paso * (k + .5), y - .01, z + .07), rot=recta(13)): cajon(rama[u]); f()
-    abaco(z0=1.62, z1=2.62, y=1.2); toldo(y0=-.42, z0=2.52, y1=1.45, z1=2.92); mesa_curso('meson')
+    abaco(z0=1.62, z1=2.62, y=1.2); toldo(y0=-.42, z0=2.52, y1=1.45, z1=2.92); mesa_curso('meson'); dejado('aritmetica')
     with en((1.78, -1.25, .06), -14):         # naranjas contadas: 16 + 9 + 4 + 1
         caja((.62, .62, .34), (0, 0, .17), ROBLE(), .015)
         for s in (-1, 1): caja((.63, .63, .02), (0, 0, .17 + s * .1), NOGAL(), 0)
