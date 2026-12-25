@@ -154,3 +154,4 @@ def armar():
     foco((-.6, -.6, 2.95), (-.4, .9, 1.4), 30, 'f1ecff', 1.2); foco((1.5, -1.6, 2.9), (1.3, -.4, .9), 24, 'dcd6ff', .8); foco((-1.6, -.9, 2.9), (-1.4, .4, .9), 12, 'fff0dc', .6)
 from .base import _ctx
 APARTAR = {'bola': (0, -.45, .1)}
+MIRA = lambda x, y: (CC[0] - x, CC[1] - y)      # la mesa es curva: se mira desde el centro del arco

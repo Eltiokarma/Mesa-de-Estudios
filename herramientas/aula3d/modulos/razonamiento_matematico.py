@@ -167,3 +167,5 @@ def armar():
         dado(u, p, (0, 0, R(g)), m, n, f)
     foco((.1, -1.1, 2.95), (.2, .3, 1.0), 38, 'fff0c8', 1.0); foco((-1.2, -.3, 2.9), (-1.6, 1.0, 1.0), 14, 'ffe6b0', .6)
 from .base import _ctx
+MIRA = lambda x, y: (x - CX, y - CY)      # el escenario es redondo: se mira desde afuera
+SUBE = .42
