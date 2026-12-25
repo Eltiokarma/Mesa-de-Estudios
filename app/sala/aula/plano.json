@@ -1,0 +1,123 @@
+{
+ "ancho": 13.6,
+ "largo": 29.0,
+ "alto": 4.8,
+ "mesa": [
+  0,
+  3.6
+ ],
+ "huella": [
+  4.4,
+  3.4,
+  3.0
+ ],
+ "proyector": [
+  -1.15,
+  -1.0,
+  0.92
+ ],
+ "orden": {
+  "o": [
+   "aritmetica",
+   "algebra",
+   "razonamiento-matematico",
+   "razonamiento-verbal"
+  ],
+  "e": [
+   "geometria",
+   "trigonometria",
+   "fisica",
+   "quimica"
+  ]
+ },
+ "modulos": {
+  "aritmetica": {
+   "sitio": [
+    -4.2,
+    8.2,
+    70
+   ],
+   "fondo": "a8541f",
+   "madera": "c99a5f",
+   "acento": "f2b13c",
+   "luz": "f5c56f"
+  },
+  "algebra": {
+   "sitio": [
+    -4.2,
+    13.6,
+    70
+   ],
+   "fondo": "1f4f86",
+   "madera": "c99a5f",
+   "acento": "4f9be8",
+   "luz": "9ccbff"
+  },
+  "razonamiento-matematico": {
+   "sitio": [
+    -4.2,
+    19.0,
+    70
+   ],
+   "fondo": "6e6a1c",
+   "madera": "b98a52",
+   "acento": "d9cf3f",
+   "luz": "e8dc7a"
+  },
+  "razonamiento-verbal": {
+   "sitio": [
+    -4.2,
+    24.4,
+    70
+   ],
+   "fondo": "12595c",
+   "madera": "7d5233",
+   "acento": "37b7bd",
+   "luz": "86dbe0"
+  },
+  "geometria": {
+   "sitio": [
+    4.2,
+    8.2,
+    -70
+   ],
+   "fondo": "99405a",
+   "madera": "d9b98c",
+   "acento": "ee7f95",
+   "luz": "ffb3bd"
+  },
+  "trigonometria": {
+   "sitio": [
+    4.2,
+    13.6,
+    -70
+   ],
+   "fondo": "a84a2a",
+   "madera": "d9b98c",
+   "acento": "f08a52",
+   "luz": "ffb58a"
+  },
+  "fisica": {
+   "sitio": [
+    4.2,
+    19.0,
+    -70
+   ],
+   "fondo": "3f3a8a",
+   "madera": "3a3530",
+   "acento": "8f86f0",
+   "luz": "b9b4ff"
+  },
+  "quimica": {
+   "sitio": [
+    4.2,
+    24.4,
+    -70
+   ],
+   "fondo": "1c6146",
+   "madera": "3a3530",
+   "acento": "45c48f",
+   "luz": "93dcb8"
+  }
+ }
+}
