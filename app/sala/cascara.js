@@ -71,7 +71,7 @@ function vSala(x, todo) {
   const pend = `${avisa ? '<div class="sala-seguir calma" role="group" aria-label="Tu equipo pide reducir el movimiento"><span>Movimiento reducido</span><button type="button" data-mover="si">Activar</button><button type="button" data-mover="no">Dejar así</button></div>' : ''}${x.salidas().map(z => `<a class="sala-seguir" href="${esc(z.href)}"><b>Prueba de salida de ${esc(z.nombre)}</b></a>`).join('')}${x.repaso() ? `<a class="sala-seguir" href="#/repaso"><span>Repaso de hoy:</span><b>${plural(x.repaso(), 'pregunta', 'preguntas')}</b></a>` : ''}`;
   const lec = l && !todo ? `<section class="muelle" data-sala-curso="${esc(l.c.id)}" aria-label="Tu lección"><div class="tx"><p>${esc([l.c.nombre, l.que].filter(Boolean).join(' · '))}</p><h2>${esc(l.u.nombre)}</h2></div><a class="s-btn pri" href="${esc(l.hash)}">Continuar</a></section>` : '';
   const atajos = `<nav class="atajos" aria-label="Ir directo a un curso">${cs.map(c => `<a href="#/curso/${E(c.id)}" data-sala-curso="${esc(c.id)}"><i aria-hidden="true"></i>${esc(c.nombre)}<span class="sala-lector">, ${pct(c)} % estudiado</span></a>`).join('')}</nav>`;
-  consola(PRINCIPAL, 'sala', 'Secciones', `<div class="pendientes">${pend}</div>${lec}${plana() ? '' : atajos}`);
+  consola(PRINCIPAL, 'sala', 'Secciones', `<div class="pendientes">${pend}</div>${lec}${plana() || todo ? '' : atajos}`);
   e.nivel(todo ? 'salon' : 'sala'); e.curso('');
   e.consola.querySelectorAll('[data-mover]').forEach(b => b.addEventListener('click', () => {
     const si = b.dataset.mover === 'si'; x.mover(b.dataset.mover); b.closest('.calma').remove();
@@ -84,7 +84,8 @@ function vSala(x, todo) {
     }
     e.piso.innerHTML = '<div class="paso-libre"></div>';
     // Sobre el proyector de tu mesa: el dibujo del tema que dejaste, hecho de luz.
-    const poner = () => { if (!aula || todo) return; const n = document.createElement('div'); n.className = 'holo-mesa'; n.dataset.salaCurso = l ? l.c.id : ''; if (l) { n.innerHTML = S.relieve(x.dibujo(l.c, l.u), 7, 4); aula.letreros([{ nodo: n, p: [aula.plano.mesa[0], 0.98, -aula.plano.mesa[1]] }]); } };
+    const nombresDe = () => cs.filter(c => aula.plano.modulos[c.id]).map(c => { const n = document.createElement('a'); n.className = 'cartel'; n.href = `#/curso/${E(c.id)}`; n.dataset.salaCurso = c.id; n.textContent = c.nombre; return { nodo: n, curso: c.id, borde: 50, p: [0, 2.5, 0] }; });
+    const poner = () => { if (!aula) return; if (todo) return aula.letreros(nombresDe()); const n = document.createElement('div'); n.className = 'holo-mesa'; n.dataset.salaCurso = l ? l.c.id : ''; if (l) { n.innerHTML = S.relieve(x.dibujo(l.c, l.u), 7, 4); aula.letreros([{ nodo: n, p: [aula.plano.mesa[0], 0.98, -aula.plano.mesa[1]] }]); } };
     alLlegar = d => { if (d.tipo === 'lista') { poner(); if (l) x.dibujos(l.c).then(poner); } }; if (aula) { poner(); if (l) x.dibujos(l.c).then(() => { if (aula && location.hash.replace(/^#\/?$/, '#/inicio') === '#/inicio') poner(); }); aula.pizarra(); }
   }, enfocar: () => e.cab.querySelector('h1').focus({ preventScroll: true }) };
 }

@@ -53,6 +53,8 @@ html[data-aula="viva"] :is([data-nivel="sala"],[data-nivel="salon"],[data-nivel=
 .cartel{max-width:210px;padding:6px 12px;border:1px solid color-mix(in oklab,var(--luz) 55%,transparent);border-radius:8px;background:rgba(24,20,28,.92);color:var(--s-tinta);font:700 14px/1.2 var(--s-letra);text-align:center;text-wrap:balance}
 .cartel::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:7px;margin-left:-6px;background:rgba(24,20,28,.92);clip-path:polygon(0 0,100% 0,50% 100%)}
 .cartel.rama{pointer-events:auto;cursor:pointer;min-height:36px}
+/* Visto desde lo alto, cada módulo lleva su nombre. */
+a.cartel{pointer-events:auto;display:inline-flex;align-items:center;min-height:36px;max-width:132px;text-decoration:none}a.cartel:hover{border-color:var(--luz)}
 /* El dibujo de tu lección, hecho de luz sobre el proyector de tu mesa. */
 .holo-mesa{width:clamp(132px,24vmin,220px);perspective:700px;filter:drop-shadow(0 0 14px color-mix(in oklab,var(--luz) 70%,transparent))}
 .holo-mesa .relieve{width:100%;transform:rotateY(-14deg)}
@@ -60,15 +62,16 @@ html:not([data-quieto]) .holo-mesa .relieve{animation:mece 7s ease-in-out infini
 @keyframes mece{from{transform:rotateY(-18deg)}to{transform:rotateY(18deg)}}
 
 /* ---------- El muelle: lo que sigue, a la mano ---------- */
-.muelle{display:flex;align-items:center;gap:12px;width:min(100%,560px);padding:12px 12px 12px 16px;border-radius:var(--s-r3);background:rgba(28,24,31,.95);border:1px solid var(--s-filo);border-left:4px solid var(--luz)}
+.muelle{display:flex;align-items:center;gap:12px;width:min(100%,560px);padding:12px 12px 12px 16px;border-radius:var(--s-r3);background:rgba(28,24,31,.95);border:1px solid var(--s-filo)}
 .muelle .tx{flex:1;min-width:0}
 .muelle p{margin:0;font-size:14px;line-height:1.3;color:var(--s-tinta-2)}
 .muelle h2{margin:0;font-size:18px;line-height:1.2;text-wrap:balance}
-.muelle.tema{padding:8px;border-left-width:1px}.muelle.tema .tx{text-align:center}
-.muelle.tema .pri{min-width:88px;padding:0 16px}
+.muelle.tema{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;padding:8px}.muelle.tema .tx{grid-area:1/2;text-align:center}
+.muelle.tema [data-paso="-1"]{grid-area:1/1}.muelle.tema [data-paso="1"]{grid-area:1/3}.muelle.tema .pri{grid-area:2/1/3/4}
+@media (min-width:560px){.muelle.tema{grid-template-columns:48px minmax(0,1fr) 48px auto}.muelle.tema .pri{grid-area:1/4;min-width:112px}}
 .atajos{display:flex;gap:8px;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:0 4px;-webkit-mask:linear-gradient(90deg,transparent,#000 12px calc(100% - 24px),transparent);mask:linear-gradient(90deg,transparent,#000 12px calc(100% - 24px),transparent)}
 .atajos::-webkit-scrollbar{display:none}
-.atajos a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(28,24,31,.92);border:1px solid var(--s-filo);font-size:14px;font-weight:700;text-decoration:none}
+.atajos a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(28,24,31,.92);border:1px solid var(--s-filo);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
 .atajos a:first-child{margin-left:8px}.atajos a:last-child{margin-right:16px}
 .atajos i{width:10px;height:10px;border-radius:50%;background:var(--luz)}
 .atajos a:hover{background:var(--s-panel-2)}
@@ -120,6 +123,12 @@ html[data-aula="plana"] .sala-cielo::after{background:rgba(12,9,14,.82)}
 .consola .barra-s a:hover,.consola .barra-s button:hover{background:var(--s-panel-2);color:var(--s-tinta)}
 .consola .barra-s [aria-current]{background:var(--s-panel-2);color:var(--luz);font-weight:700}
 @media (min-width:720px){.consola .barra-s{width:min(100%,560px)}.consola .barra-s a,.consola .barra-s button{font-size:14px}}
+/* En la PC los mandos van en una sola fila, para no tapar tu mesa. */
+@media (min-width:1100px){
+  .consola{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch}
+  .consola>:is(.pendientes,.atajos,.ramas-s){grid-column:1/3;order:-1}.consola>.muelle{grid-column:1/2;justify-self:end;width:min(100%,520px)}
+  .consola>.barra-s{grid-column:2/3;justify-self:start;width:min(100%,440px)}.consola:not(:has(>.muelle))>.barra-s{grid-column:1/3;justify-self:center}
+}
 
 /* ---------- El aro que gira el dibujo ---------- */
 .aro{position:absolute;left:50%;margin-left:-100px;width:200px;height:56px;pointer-events:none;z-index:120}
