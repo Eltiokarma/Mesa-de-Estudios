@@ -105,9 +105,12 @@ async function armar(caja, op) {
   const gp = new T.BufferGeometry(), A = plano.ancho / 2, L = plano.largo; gp.setAttribute('position', new T.Float32BufferAttribute([-A, 0, 0, A, 0, 0, A, 0, -L, -A, 0, -L], 3)); gp.setAttribute('uv', new T.Float32BufferAttribute([-A / 2, 0, A / 2, 0, A / 2, L / 2, -A / 2, L / 2], 2)); gp.setAttribute('uv1', new T.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); gp.setIndex([0, 1, 2, 0, 2, 3]);
   const tl = textura(T, imLoseta, { repite: true, lineal: true, anis: 8 }), tp = textura(T, imPiso, { canal: 1 }); esc.add(new T.Mesh(gp, new T.MeshBasicMaterial({ map: tl, lightMap: tp, lightMapIntensity: 2 * Math.PI })));
   const proy = { mesa: proyector(T, 'ffd9a0') }; proy.mesa.position.set(plano.mesa[0], 0.8, -plano.mesa[1] + 0.02); esc.add(proy.mesa);
+  // Cada tarima se asienta en el piso: una sombra suave de contacto, la misma malla para las ocho (tarima de 4,4 × 3,4 m).
+  const gs = new T.PlaneGeometry(5.4, 4.4), ms = new T.MeshBasicMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, map: textura(T, lienzo(270, 220, (g, w, h) => {
+    g.shadowColor = 'rgba(28,10,4,.85)'; g.shadowBlur = 34; g.shadowOffsetX = w * 2; g.fillStyle = '#000'; g.fillRect(28 - w * 2, 28, w - 56, h - 56); g.shadowBlur = 12; g.fillRect(27 - w * 2, 27, w - 54, h - 54); })) });
   const mods = {};
   for (const [id, m] of Object.entries(plano.modulos)) {
-    const g = new T.Group(), k = op.cursos.find(q => q.id === id); g.position.set(...Aula.alSalon(m.sitio, [0, 0, 0])); g.rotation.y = m.sitio[2] * R; esc.add(g); mods[id] = { id, g, m, temas: [], cam: null, pieza: null, k };
+    const g = new T.Group(), k = op.cursos.find(q => q.id === id); g.position.set(...Aula.alSalon(m.sitio, [0, 0, 0])); g.rotation.y = m.sitio[2] * R; esc.add(g); const so = new T.Mesh(gs, ms); so.rotation.x = -Math.PI / 2; so.position.y = 0.004; g.add(so); mods[id] = { id, g, m, temas: [], cam: null, pieza: null, k };
     if (!k) continue;
     const l = letrero(T, k.nombre, m); l.position.set(0, 3.42, 0.9); g.add(l); const p = proyector(T, m.luz), q = plano.proyector; p.position.set(q[0], q[2], -q[1]); p.visible = false; g.add(p); proy[id] = p;
   }
