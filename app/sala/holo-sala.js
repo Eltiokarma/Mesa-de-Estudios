@@ -310,6 +310,11 @@
     x = ctx; if (!encendido()) return H.apagar(); montar(); e.escena = CON_MESA.includes(curso) ? curso : 'algebra'; nada(); base = e.sube = 0; medir(); raiz.dataset.holo = '1';
     if (!mira) { mira = new MutationObserver(vestir); mira.observe(x.$app, { childList: true }); }
   };
+  // La mesa de un tema (la pinta app/sala/cascara.js): su dibujo en la luz, sus ideas debajo y la acción en su sitio de siempre.
+  H.tema = (ctx, curso) => {
+    H.mirar(ctx, curso); if (!e) return; const t = x.$app.querySelector('.h-texto'); d.body.classList.add('h-dentro'); solo(); tallar();
+    t.addEventListener('scroll', () => subir(t.scrollTop), { passive: true });
+  };
   H.apagar = () => { if (mira) mira.disconnect(); mira = null; x = null; d.body.classList.remove('h-dentro', 'h-ideas-abiertas'); for (const k of ['holo', 'holoFase', 'holoPlana', 'holoVista']) delete raiz.dataset[k]; if (e) { root.cancelAnimationFrame(e.raf); root.removeEventListener('resize', e.ro); e.n.remove(); e = null; } };
   Object.assign(H, { poner, solo, nada, encendido });
 })(typeof window !== 'undefined' ? window : globalThis);

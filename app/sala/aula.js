@@ -136,10 +136,12 @@ async function armar(caja, op) {
       // El tema elegido queda al centro, visto desde el mismo lado que su rama.
       if (k && z) return vista(local(d.curso, z.centro.map((v, i) => v + k.de[i] - k.a[i])), local(d.curso, z.centro), 66);
       if (k) return vista(local(d.curso, k.de), local(d.curso, k.a), 66); return sitio({ tipo: 'curso', curso: d.curso }); }
-    // Frente a la mesa del curso: el disco queda abajo y al centro; el resto de la pantalla es del holograma.
-    const p = d.curso ? local(d.curso, [plano.proyector[0], plano.proyector[2], -plano.proyector[1]]) : [plano.mesa[0], 0.82, -plano.mesa[1]], f = campo(64), g = d.curso ? plano.modulos[d.curso].sitio[2] * R : 0, le = vertical() ? 2.1 : 2.0, y = p[1] + 0.62;
-    const de = [p[0] + Math.sin(g) * le, y, p[2] + Math.cos(g) * le], abajo = vertical() ? 1 - 2 * 128 / h : 1 - 2 * 120 / h;   // qué tan abajo del centro cae el disco (0 a 1)
-    return { x: de[0], y: de[1], z: de[2], giro: -g, alza: Math.atan(abajo * Math.tan(f * R / 2)) - Math.atan((y - p[1]) / le), campo: f, corre: 0 };
+    // Frente al proyector del curso, con la misma cámara que la mesa del holograma (CAMARAS en app/sala/holo.js), para que una
+    // se funda en la otra. En las pantallas sin curso, el disco queda abajo y lo demás es del texto.
+    const p = d.curso ? local(d.curso, [plano.proyector[0], plano.proyector[2], -plano.proyector[1]]) : [plano.mesa[0], 0.82, -plano.mesa[1]], g = d.curso ? plano.modulos[d.curso].sitio[2] * R : 0, ancha = w >= 900 && w / h > 1.15;
+    const [le, sube, f, dx, dy] = !d.curso ? [vertical() ? 2.1 : 2, 0.62, campo(64), 0.5, 1 - 124 / h] : ancha ? [1.276, 0.44, 29.1, w < 1200 ? 0.33 : 0.37, 0.72] : [1.139, 0.437, 36.3, 0.5, 0.405];
+    const tan = Math.tan(f * R / 2), giro = -g + Math.atan((1 - 2 * dx) * tan * w / h);
+    return { x: p[0] + Math.sin(g) * le, y: p[1] + sube, z: p[2] + Math.cos(g) * le, giro, alza: Math.atan((2 * dy - 1) * tan) - Math.atan(sube / le), campo: f, corre: 0 };
   };
   let viaje = null, vel = { giro: 0, alza: 0 }, tecla = {};
   const ir = (d, opc = {}) => {

@@ -119,6 +119,7 @@ function vCurso(x, id) {
 }
 
 // ---------- Unidad: la mesa ----------
+const enLuz = () => !!(root.Holo && Holo.tema && Holo.encendido());
 function vUnidad(x, c, u) {
   x.visitar(u);
   const st = (x.est.teoria || {})[u.id] || {}, tit = (u.teoria && u.teoria.titulos) || {}, ids = Object.keys(tit), hecha = i => !!((st.ideas || {})[i] || {}).hecha;
@@ -127,18 +128,21 @@ function vUnidad(x, c, u) {
   const ir = !u.teoria ? { href: `${base}/ejercicios`, t: 'Hacer ejercicios', h: 'Este tema se practica con ejercicios' }
     : sigue ? { href: `${base}/teoria/${E(sigue)}`, t: algo ? 'Seguir' : 'Empezar', h: `Idea ${k + 1}: ${tit[sigue]}` } : { href: `${base}/ejercicios`, t: 'Practicar', h: 'Terminaste las ideas. Ahora toca practicar' };
   cabecera({ volver: `#/curso/${E(c.id)}`, aVolver: `Volver a ${c.nombre}`, ruta: c.nombre, titulo: u.nombre });
-  consola(estaciones(u), '', 'Estaciones del tema'); e.nivel('unidad'); e.curso(c.id);
-  return { pintar() {
-    e.piso.innerHTML = `<div class="mesa mesa-u"><div class="mesa-escena"><div class="tema-3d" role="img" aria-label="Dibujo del tema ${esc(u.nombre)}"></div><div class="aro"></div></div>
-      <section class="mesa-lado s-panel" aria-label="Lo que sigue"><h2>${esc(ir.h)}</h2><a class="s-btn pri" href="${esc(ir.href)}">${ir.t}</a>
-        ${ids.length ? `<ol class="ideas-s">${ids.map((i, j) => `<li${hecha(i) ? ' class="hecha"' : ''}><a href="${base}/teoria/${E(i)}"${i === sigue ? ' aria-current="step"' : ''}><span class="n">${hecha(i) ? S.icono('hecho') : j + 1}</span><span>${esc(tit[i])}${hecha(i) ? '<span class="sala-lector"> (terminada)</span>' : ''}</span></a></li>`).join('')}</ol>` : ''}</section>
-      <section class="mesa-mando s-panel" aria-label="Más de este tema">${u.apertura ? '<div class="intro-s" hidden><h2></h2><button type="button" class="s-btn">Leer la introducción</button></div>' : ''}
-        <p class="temas-s">${esc(u.temas.join(' · '))}</p>
+  consola(estaciones(u), '', 'Estaciones del tema'); e.nivel(enLuz() ? 'dentro' : 'unidad'); e.curso(c.id);
+  const ideas = ids.length ? `<ol class="ideas-s">${ids.map((i, j) => `<li${hecha(i) ? ' class="hecha"' : ''}><a href="${base}/teoria/${E(i)}"${i === sigue ? ' aria-current="step"' : ''}><span class="n">${hecha(i) ? S.icono('hecho') : j + 1}</span><span>${esc(tit[i])}${hecha(i) ? '<span class="sala-lector"> (terminada)</span>' : ''}</span></a></li>`).join('')}</ol>` : '';
+  const mas = `${u.apertura ? '<div class="intro-s" hidden><h2></h2><button type="button" class="s-btn">Leer la introducción</button></div>' : ''}
         <div class="mas-s">${u.teoria ? `<a class="s-btn" href="${base}/entrada">Prueba del tema</a>` : ''}<a class="s-btn" href="${base}/examen">Simulacro</a><a class="s-btn" href="${base}/pregunta">Preguntar al profesor</a>
-        <button type="button" class="s-btn" data-marcar aria-pressed="${marcada}">${S.icono(marcada ? 'hecho' : 'ejemplos')}<span>${marcada ? 'Estudiada' : 'Ya la estudié'}</span></button></div></section></div>`;
-    S.aro(e.piso.querySelector('.aro'), S.escultura(e.piso.querySelector('.tema-3d'), x.dibujo(c, u)), 'Girar el dibujo del tema');
-    e.piso.querySelector('[data-marcar]').onclick = ev => { const on = x.marcar(u), b = ev.currentTarget; b.setAttribute('aria-pressed', String(on)); b.innerHTML = `${S.icono(on ? 'hecho' : 'ejemplos')}<span>${on ? 'Estudiada' : 'Ya la estudié'}</span>`; e.decir(on ? 'Marcada como estudiada' : 'Se quitó la marca'); };
-    const intro = e.piso.querySelector('.intro-s');
+        <button type="button" class="s-btn" data-marcar aria-pressed="${marcada}">${S.icono(marcada ? 'hecho' : 'ejemplos')}<span>${marcada ? 'Estudiada' : 'Ya la estudié'}</span></button></div>`;
+  const temas = `<p class="temas-s">${esc(u.temas.join(' · '))}</p>`, luz = enLuz();
+  return { luz, pintar() {
+    // En la mesa del curso el dibujo del tema se para en la luz del proyector; en el modo plano va de frente, sin adornos.
+    let el = e.piso; e.piso.innerHTML = '';
+    if (luz) { el = x.$app; el.innerHTML = `<div class="h-figura" role="img" aria-label="Dibujo del tema ${esc(u.nombre)}">${x.dibujo(c, u)}</div><div class="h-texto h-tema"><h2>${esc(ir.h)}</h2>${ideas}${temas}${mas}</div><div class="te-accion"><a class="btn te-sig" href="${esc(ir.href)}">${ir.t}</a></div>`; root.Holo.tema(x, c.id); }
+    else el.innerHTML = `<div class="mesa mesa-u"><div class="mesa-escena"><div class="tema-3d" role="img" aria-label="Dibujo del tema ${esc(u.nombre)}">${x.dibujo(c, u)}</div></div>
+      <section class="mesa-lado s-panel" aria-label="Lo que sigue"><h2>${esc(ir.h)}</h2><a class="s-btn pri" href="${esc(ir.href)}">${ir.t}</a>${ideas}</section>
+      <section class="mesa-mando s-panel" aria-label="Más de este tema">${temas}${mas}</section></div>`;
+    el.querySelector('[data-marcar]').onclick = ev => { const on = x.marcar(u), b = ev.currentTarget; b.setAttribute('aria-pressed', String(on)); b.innerHTML = `${S.icono(on ? 'hecho' : 'ejemplos')}<span>${on ? 'Estudiada' : 'Ya la estudié'}</span>`; e.decir(on ? 'Marcada como estudiada' : 'Se quitó la marca'); };
+    const intro = el.querySelector('.intro-s');
     if (intro) x.apertura(u).then(def => { if (!def || !intro.isConnected) return; intro.querySelector('h2').textContent = def.titulo; intro.hidden = false;
       intro.querySelector('button').onclick = () => { const d = hoja('Introducción'), h = document.createElement('div'); d.classList.add('lectura'); d.querySelector('.cuerpo').appendChild(h); x.pintarApertura(h, def); }; }, () => {});
   }, enfocar: () => e.cab.querySelector('h1').focus({ preventScroll: true }) };
@@ -207,7 +211,7 @@ function vista(x, ruta, partes, clasica) {
   const primera = antes === null; antes = nivel; if (plana()) cerrarAula(); else abrirAula(x);
   document.body.dataset.sala = nivel;
   if (v) {
-    if (root.Holo && Holo.apagar) Holo.apagar(); x.$app.innerHTML = ''; const y = v(); e.pasar(y.pintar);
+    if (root.Holo && Holo.apagar) Holo.apagar(); x.$app.innerHTML = ''; const y = v(); if (y.luz) { document.body.dataset.sala = 'dentro'; y.pintar(); } else e.pasar(y.pintar);
     casa = nivel === 'sala' ? { tipo: ruta === 'cursos' ? 'alto' : 'mesa' } : { tipo: nivel === 'curso' ? 'curso' : 'holo', curso: c.id }; irAula(casa); if (nivel === 'unidad') alLlegar = quedarse;
     if (!primera) y.enfocar(); else if (ruta === 'inicio' || !ruta) llegar(); return true;
   }
