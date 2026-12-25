@@ -264,8 +264,8 @@
   function suelta(app) {
     if (app.querySelector(':scope>:is(.h-texto,.te-idea,.te-labo,.practica,.lectura)')) return; const hijos = [...app.children].filter(n => !n.matches('.volver,h1,p.sub,.te-atajos')); if (!hijos.length || hijos[0].matches('.vacio,.te-cargando')) return nada();
     const z = d.createElement('div'); z.className = 'h-figura'; const t = envolver(app, hijos, 'h-texto h-suelta'); app.prepend(z);
-    const f = t.querySelector('.te-fig,.fig-gen'), h = t.querySelector('.te-preg,.te-entrada>h2,.cm-nota,.resultado .stats,.prueba-intro h2,h2');
-    if (f) { z.append(f.querySelector('svg') || f); if (!f.children.length) f.remove(); } else if (h) { const c = h.cloneNode(true); c.removeAttribute('id'); z.classList.add('dicho'); const q = d.createElement('div'); q.className = 'enun'; q.append(...(h.matches('h2,h3') ? c.childNodes : [c])); z.append(q); h.classList.add('h-ya'); z.setAttribute('aria-hidden', 'true'); }
+    const f = t.querySelector('.te-fig,.fig-gen,.uh-cuerpo>.lamina'), h = t.querySelector('.te-preg,.te-entrada>h2,.cm-nota,.resultado .stats,.prueba-intro h2,h2');
+    if (f) { z.append(f.querySelector('svg') || f); if (!f.children.length || f.matches('.lamina')) f.remove(); } else if (h) { const c = h.cloneNode(true); c.removeAttribute('id'); z.classList.add('dicho'); const q = d.createElement('div'); q.className = 'enun'; q.append(...(h.matches('h2,h3') ? c.childNodes : [c])); z.append(q); h.classList.add('h-ya'); z.setAttribute('aria-hidden', 'true'); }
     solo(); if (f) largar(z, t, caber(z.querySelector('svg')));
     const b = t.querySelector('.ex-nav,.acciones-prueba'); if (b && b.children.length < 3) { const acc = d.createElement('div'); acc.className = 'te-accion'; acc.append(...b.children); b.remove(); app.append(acc); acc.querySelectorAll('.morado').forEach(n => n.classList.add('te-sig')); acc.querySelectorAll('.borde').forEach(n => n.classList.add('te-atras')); }
   }

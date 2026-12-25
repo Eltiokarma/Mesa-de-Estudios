@@ -403,3 +403,6 @@ html[data-interfaz][data-holo] #app .h-tema .temas-s{color:var(--muted);font-siz
 html[data-interfaz][data-holo] #app .h-tema .intro-s:not([hidden]){display:grid;gap:10px;justify-items:start}html[data-interfaz][data-holo] #app .h-tema .intro-s h2{font-size:17px}
 html[data-interfaz][data-holo] #app .h-tema .s-btn{background:none;border:0;box-shadow:inset 0 0 0 1.5px rgba(210,226,255,.4);color:var(--ink)}
 html[data-interfaz][data-holo] #app .te-accion a.te-sig{display:inline-flex;align-items:center;text-decoration:none;background:var(--luz);color:var(--luz-tinta);font-weight:700}
+/* Mientras abre una estación: una línea sobre la luz, no una lámina. */
+html[data-interfaz][data-holo] #app>:is(.te-cargando,.vacio){position:fixed;left:0;right:0;top:calc(var(--h-texto-y) + 8px);margin:0;padding:0 20px;background:none!important;border:0!important;box-shadow:none!important;color:var(--ink);font-size:17px;text-align:center}
+html[data-interfaz][data-holo-vista="pc"] #app>:is(.te-cargando,.vacio){left:var(--h-texto-x);text-align:left}
