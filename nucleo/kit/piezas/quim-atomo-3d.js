@@ -151,7 +151,7 @@
       grupo.userData = { atomo: u };
       // El núcleo: dos mallas instanciadas (protones y neutrones), quietas.
       // En la mesa nueva se ve desde más lejos: el núcleo se agranda (ya era una ampliación, nunca a escala).
-      const m = new T.Matrix4(), zN = h.estudio ? 1.35 : 1;
+      const m = new T.Matrix4(), zN = h.estudio ? 1.2 : 1;
       for (const [t, c] of [['p', h.varCss('--c-o', '#b4530f')], ['n', h.varCss('--c-i', '#07746e')]]) {
         const ns = d.nucleones.filter(x => x.tipo === t);
         if (!ns.length) continue;

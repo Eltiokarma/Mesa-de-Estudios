@@ -127,7 +127,7 @@
         : { piso: '#e4d8c6', linea: '#fbf7f0', pared: '#f2e8d8', edificio: '#eadfcf', ventana: '#9fb4c6', lanzador: '#4b3f63', boca: '#231b30', fondo: '#eee3d6', agua: '#6f9fcf', borde: '#f5efe6', aro: '#3a3046', tablero: '#fbf8f3', bola: '#3a2f4c', franja: '#f0b93a' };
       // En la mesa nueva (h.estudio) el cuarto ya da la noche: el patio se aclara para que la pelota y las sombras se lean, y
       // no lleva telón de cielo, que ahí era un rectángulo morado de media pantalla.
-      if (h.estudio && osc) Object.assign(tono, { piso: '#a79bb0', linea: '#fbf7f0', pared: '#8f849b', edificio: '#8b8096' });
+      if (h.estudio && osc) Object.assign(tono, { piso: '#85796c', linea: '#fbf7f0', pared: '#8f849b', edificio: '#8b8096' });
       const mat = (cl, o) => h.material(cl, o);
       const tocables = [];
       const nombrar = (o, nombre) => { o.userData.nombre = nombre; tocables.push(o); return o; };
