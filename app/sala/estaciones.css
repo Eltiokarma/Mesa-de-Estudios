@@ -7,6 +7,7 @@ html[data-interfaz="sala"] body[data-sala] .sala-cab.larga h1{white-space:normal
 html[data-interfaz="sala"] body[data-sala="dentro"]:has(.sala-cab.larga) #app{padding-top:calc(104px + env(safe-area-inset-top))}
 html[data-interfaz="sala"] #app>.sub{margin:0 0 12px}
 html[data-interfaz="sala"] #app .ex-nav{background:none}
+html[data-interfaz="sala"] #app .ex-blanco{padding-right:132px}
 html[data-interfaz="sala"] #app .ex-nav .btn{box-shadow:0 8px 20px rgba(0,0,0,.5)}
 html[data-interfaz="sala"] #app .ex-nav .btn.borde{background:var(--s-panel-2)}
 
@@ -73,8 +74,8 @@ html[data-interfaz="sala"] #app .mano-s :is(#sol,#extra):not(:empty){--card:#fdf
 .mano-s :is(#sol,#extra)>:is(.fig-gen,.conv,figure){background:#fdf8ef;border-radius:14px;margin:12px 0 0;padding:12px}
 html[data-interfaz="sala"] #app .kit-acciones:has(#otro){display:block}.kit-acciones:has(#otro)>:not(#otro){display:none}html[data-interfaz="sala"] #app .kit-acciones #otro{width:100%}
 html[data-interfaz="sala"] #app .mano-s .eco-s{font-size:20px;font-weight:700;line-height:1.35}
-/* La acción que sigue queda a la mano, encima de la barra de estaciones. */
-.mano-s .kit-acciones,.mano-s #otro{position:sticky;bottom:calc(100px + env(safe-area-inset-bottom));z-index:2}
+/* La acción que sigue queda a la mano, encima de la barra. Con la solución escrita debajo no: la taparía, y va al final. */
+.mano-s .kit-acciones:not(.al-final){position:sticky;bottom:calc(100px + env(safe-area-inset-bottom));z-index:2}
 .mano-s #sol #otro{margin-top:20px}
 html[data-interfaz="sala"] #app .mano-s .btn.morado{min-height:52px;border-radius:14px;font-size:17px;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 4px 0 color-mix(in srgb,var(--luz) 45%,#000),0 12px 20px rgba(0,0,0,.45);transition:transform var(--s-micro) linear,box-shadow var(--s-micro) linear}
 html[data-interfaz="sala"] #app .mano-s .btn.morado:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--luz) 45%,#000)}

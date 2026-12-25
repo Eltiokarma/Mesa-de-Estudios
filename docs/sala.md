@@ -74,7 +74,7 @@ SalaPiezas.plano = { … };       // app/sala/plano.js: cursos 2D, mismo contrat
 - **Hoja:** lo que se lee para resolver (enunciado, datos, figura, pregunta, solución, ejemplos, lecturas, fichas del glosario) va en papel claro, de frente, con los colores de variable del tema claro.
 - **Teclas:** las respuestas sobresalen y bajan al apretarlas. Al corregir, la correcta queda arriba con su rótulo, la elegida mal queda hundida y las demás bajan al ras. El color nunca va solo.
 - En PC, la hoja va a la izquierda y las teclas a la derecha, a la vista mientras se lee; si la figura empuja la pregunta fuera de la pantalla, se repite sobre las teclas (oculta para el lector de pantalla).
-- En celular, «Otro problema» queda a la mano, encima de la barra.
+- «Comprobar» y «Otro problema» quedan a la mano, encima de la barra; si hay solución escrita, «Otro problema» va después de ella.
 - **Mazos:** la lista de ejercicios, con cuántos resolviste en cada uno. **Fichas:** el glosario; en celular giran como el arco. **Repisa:** Avance, con el objeto de cada curso, apagado si no empezaste.
 - «Volver» de un ejercicio regresa a la lista de ejercicios de su tema.
 
