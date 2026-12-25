@@ -23,16 +23,14 @@ La luz entra por `op.estudio` de `nucleo/kit/vivo3d.js`. Quita el piso y la pare
 El catálogo tiene 152 mesas 3D: 29 de Física, 28 de Química, 23 de Geometría y 72 de otros cursos. Todas se dibujaron con la luz nueva sin tocar sus archivos. De las 80 de los tres cursos:
 
 - **76 quedan bien como están.** Entre ellas, unas diez traen su propio escritorio o pared (osciladores, tablero de focos, pilas y cubas, banco del pH, banco del laboratorio, prisma con corte…). Son más grandes que el encuadre, así que van directo sobre la mesa, sin plato. Se ven bien; si se quiere una sola mesa, se les quita el escritorio.
-- **4 piden mano**:
+- **4 pidieron mano** y ya se retocaron el 25 dic (solo se nota en la mesa nueva, con `h.estudio` o `spec.mesa`):
 
-| Mesa | Qué pasa |
+| Mesa | Qué se hizo |
 | --- | --- |
-| `fisica.movimiento-parabolico-y-circular/patio-3d` | El patio es casi negro y la pelota no se distingue |
-| `fisica.ondas-electromagneticas/onda-lugares-3d` | El cerro se sale del plato |
-| `quimica.estructura-atomica/atomo-dentro` | Al abrir, el núcleo es muy chico para el espacio que hay |
-| `geometria.solidos-de-revolucion/region-gira-3d` | La figura abre chica y corrida del centro |
-
-El arreglo va en la pieza: color, tamaño de entrada o encuadre. Son unas líneas en cada una.
+| `fisica.movimiento-parabolico-y-circular/patio-3d` | Piso claro, pelota más grande y sin telón de cielo |
+| `fisica.ondas-electromagneticas/onda-lugares-3d` | El cerro y el terreno cuentan para el tamaño del plato (`mesa: { copias: true }`) |
+| `quimica.estructura-atomica/atomo-dentro` | El núcleo, un 20 % más grande |
+| `geometria.solidos-de-revolucion/region-gira-3d` | La cámara abre más cerca (`mesa: { cerca: 0.74 }`) |
 
 ## Cómo pasar una escena
 

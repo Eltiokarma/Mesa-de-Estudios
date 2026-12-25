@@ -37,3 +37,16 @@ test('un arco que da la vuelta muestra cada panel por el lado más cercano', () 
   assert.equal(Sala.lado(7, 0, 8, true), -1); assert.equal(Sala.lado(0, 7, 8, true), 1); assert.equal(Sala.lado(1, 8, 8, true), 1);
   assert.equal(Sala.lado(7, 0, 8, false), 7); assert.equal(Sala.destino(-1.4, 0, 8, true), -1);
 });
+test('el papel, las teclas y sus estados se leen: AA en cada par de texto', () => {
+  const est = fs.readFileSync(path.join(__dirname, 'estaciones.css'), 'utf8'), papel = '#fdf8ef';
+  const bloque = est.slice(est.indexOf('.lista.papel>.card){'), est.indexOf('color-scheme:light')), de = n => bloque.match(new RegExp(`${n}:(#[0-9a-f]{6})`))[1];
+  for (const t of ['--ink', '--muted', '--c-o', '--c-i', '--c-h', '--c-d', '--c-f', '--ok', '--warn']) assert.ok(contraste(de(t), papel) >= 4.5, `${t} sobre papel: ${contraste(de(t), papel).toFixed(2)}`);
+  const tecla = est.match(/--tecla:(#\w{6})/)[1];
+  assert.ok(contraste(v('--s-tinta'), tecla) >= 7);
+  for (const f of ['#1f3a2b', '#3b211e']) { assert.ok(est.includes(f)); assert.ok(contraste(v('--s-tinta'), f) >= 7, f); }
+  assert.ok(contraste('#0c2416', v('--s-bien')) >= 4.5); assert.ok(contraste('#380e09', v('--s-mal')) >= 4.5);
+});
+test('las respuestas cortas van de a dos por fila; una frase, no', () => {
+  const { cortas } = require('./estaciones.js');
+  assert.equal(cortas(['118°', '6 kg', '4√13 N']), true); assert.equal(cortas(['VVF', 'El agua es un compuesto']), false); assert.equal(cortas([]), false);
+});

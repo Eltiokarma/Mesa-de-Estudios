@@ -9,14 +9,15 @@
  */
 (function (root) {
 'use strict';
+// Cinco respuestas cortas («118°», «6 kg») entran de a dos por fila también en el celular.
+const cortas = textos => textos.length > 0 && textos.every(t => t.trim().length <= 12);
+if (typeof module !== 'undefined') module.exports = { cortas };
 const d = root.document; if (!d) return;
 const on = () => d.documentElement.dataset.interfaz === 'sala';
 let x = null, mira = null, antes = '';
 
 // Lo que va en la mano del alumno; el resto es la hoja.
 const MANO = '.alts,.kit-acciones,.retro-fila,#retro,#sol,#extra,.solo-teclado,.ex-blanco';
-// Cinco respuestas cortas («118°», «6 kg») entran de a dos por fila también en el celular.
-const cortas = textos => textos.length > 0 && textos.every(t => t.trim().length <= 12);
 
 function hoja(a) {
   if (a.dataset.sala || a.matches('.cm') || a.closest('.lec-panel')) return;
@@ -84,4 +85,3 @@ root.SalaEstaciones = {
   apagar() { if (mira) mira.disconnect(); mira = null; x = null; antes = ''; },
 };
 })(typeof window !== 'undefined' ? window : globalThis);
-if (typeof module !== 'undefined') module.exports = {};

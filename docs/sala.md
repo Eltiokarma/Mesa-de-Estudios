@@ -67,6 +67,17 @@ SalaPiezas.plano = { … };       // app/sala/plano.js: cursos 2D, mismo contrat
 
 `app/sala/plano.js` arma las láminas y `app/sala/plano-sala.js` las enchufa a la teoría (`Plano.enTeoria`) y a la práctica (`Plano.enMira`). Contrato en `docs/sala-2d.md`; el de la mesa 3D, en `docs/sala-mesa3d.md`.
 
+## Hoja y teclas: las estaciones de siempre sobre la mesa
+
+`app/sala/estaciones.js` y `estaciones.css` acomodan en el espacio lo que pintan `app/practica.js`, `app/app.js`, `app/lectura.js` y `app/teoria.js`. Esos archivos no cambian: un oyente mira los hijos de `#app` y reparte la pantalla antes del primer cuadro.
+
+- **Hoja:** lo que se lee para resolver (enunciado, datos, figura, pregunta, solución, ejemplos, lecturas, fichas del glosario) va en papel claro, de frente, con los colores de variable del tema claro.
+- **Teclas:** las respuestas sobresalen y bajan al apretarlas. Al corregir, la correcta queda arriba con su rótulo, la elegida mal queda hundida y las demás bajan al ras. El color nunca va solo.
+- En PC, la hoja va a la izquierda y las teclas a la derecha, a la vista mientras se lee; si la figura empuja la pregunta fuera de la pantalla, se repite sobre las teclas (oculta para el lector de pantalla).
+- En celular, «Otro problema» queda a la mano, encima de la barra.
+- **Mazos:** la lista de ejercicios, con cuántos resolviste en cada uno. **Fichas:** el glosario; en celular giran como el arco. **Repisa:** Avance, con el objeto de cada curso, apagado si no empezaste.
+- «Volver» de un ejercicio regresa a la lista de ejercicios de su tema.
+
 ## Imágenes y vista previa
 
 - Objetos, cuartos y puerta salen de Blender: `herramientas/sala3d/{objetos,cuartos,puerta}.py` y `empacar.sh`.
@@ -83,8 +94,7 @@ Son enganches mínimos y solo actúan con la sala encendida, salvo el ajuste de 
 
 ## Lo que falta
 
-- Las pantallas de Ejercicios, Ejemplos, Glosario y Progreso viven dentro de la sala con su diseño de siempre.
-- Cuatro escenas necesitan trabajo a mano: `patio-3d`, `onda-lugares-3d`, `atomo-dentro` y `region-gira-3d`.
+- «Ver el camino», la prueba de entrada, el perfil y los momentos de Ideas usan los colores de la sala, pero conservan su distribución de siempre.
 - Los dibujos de las unidades se levantan solos en capas; ninguno está modelado uno por uno.
 - Solo hay versión oscura.
 - Sin probar: celular real de gama baja, lector de pantalla y los barridos `barrer.js`.
