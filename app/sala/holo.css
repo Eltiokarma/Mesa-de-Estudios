@@ -209,7 +209,7 @@ html[data-interfaz][data-holo] #app>:is(.volver,h1,p.sub){display:none}
 @media (prefers-reduced-motion:no-preference){html[data-interfaz][data-holo]:not([data-quieto]) #app .h-llega{animation:h-llega 320ms cubic-bezier(0,0,.2,1)}}
 @keyframes h-llega{from{opacity:0;translate:0 14px}}
 html[data-interfaz][data-holo] #app .h-lista{bottom:calc(54px + env(safe-area-inset-bottom));gap:0}
-html[data-interfaz][data-holo] #app .h-lista :is(.card,.te-ej,.te-fic,.ej,.glo-carta,.glo-top){background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0;margin:0;color:var(--ink)!important;
+html[data-interfaz][data-holo][data-holo] #app .h-lista.h-lista :is(.card,.te-ej,.te-fic,.ej,.glo-carta,.glo-top){background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0;margin:0;color:var(--ink)!important;
   --card:transparent;--ink:#f3f6fb;--muted:#c3ccd8;--line:rgba(200,220,255,.26);--bg:transparent;--c-o:#f0a04a;--c-i:#3dcdc3;--c-h:#f17384;--c-d:#a3d65e;--c-f:#ab8cf2;color-scheme:dark}
 html[data-interfaz][data-holo] #app :is(.te-fichas,.lista.ejercicios){display:block;margin:0;padding:0;list-style:none}
 html[data-interfaz][data-holo] #app .h-lista :is(.te-fic,.te-ej,.ej){display:block;padding:14px 0 26px!important;opacity:.62;transition:opacity 200ms linear}
