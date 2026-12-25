@@ -28,6 +28,7 @@ Gravedad para el alumno: **alta**, no ve o no llega; **media**, se cansa o se co
 | 12 | Nada se movía en el aire | Baja | Motas de polvo solo dentro de los rayos de sol; quietas con «reducir movimiento» |
 | 13 | Se veía el vacío entre la pared del fondo y el techo | Baja | El tímpano miraba para afuera |
 | 14 | En celular, la vista de la pizarra la cortaba por los dos lados | Media | La cámara se aleja hasta que entra entera |
+| 15 | En la pizarra, «Razonamiento matemático» pisaba su barra y un 100 % en la segunda columna se salía del marco | Media | Barras más cortas y un ancho tope para el nombre y el porcentaje |
 
 ## Antes y después
 

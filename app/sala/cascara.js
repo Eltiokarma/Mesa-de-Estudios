@@ -49,8 +49,8 @@ function cerrarAula() { if (aula) aula.soltar(); aula = null; abriendo = null; i
 function tiza(x, g, w, h) {
   const cs = x.cat.cursos.filter(c => x.unidadesDe(c, x.est.uni).length), L = 'Archivo,system-ui,sans-serif'; g.clearRect(0, 0, w, h); g.textBaseline = 'middle'; g.fillStyle = 'rgba(247,243,232,.94)'; g.font = `700 30px ${L}`; g.fillText('Tu avance', 26, 32);
   g.textAlign = 'right'; g.font = `400 20px ${L}`; g.fillText(plural(x.racha(), 'día seguido', 'días seguidos'), w - 26, 32); g.textAlign = 'left'; g.fillStyle = 'rgba(247,243,232,.5)'; g.fillRect(26, 56, w - 52, 2);
-  cs.forEach((c, i) => { const a = x.avance(c, x.est.uni), X = 26 + (i % 2) * (w / 2), y = 86 + Math.floor(i / 2) * 48, W = w / 2 - 330; g.fillStyle = 'rgba(247,243,232,.92)'; g.font = `400 21px ${L}`; g.fillText(c.nombre, X, y); g.strokeStyle = 'rgba(247,243,232,.55)'; g.lineWidth = 2; g.strokeRect(X + 246, y - 8, W, 16);
-    g.fillStyle = '#' + ({ fisica: 'b9b4ff', quimica: '93dcb8', algebra: '9ccbff', aritmetica: 'f5c56f', geometria: 'ffb3bd', trigonometria: 'ffb58a', 'razonamiento-matematico': 'e8dc7a', 'razonamiento-verbal': '86dbe0' }[c.id] || 'f4eee6'); if (a > 0) g.fillRect(X + 248, y - 6, Math.max(4, (W - 4) * a), 12); g.fillText(`${Math.round(a * 100)} %`, X + 256 + W, y); });
+  cs.forEach((c, i) => { const a = x.avance(c, x.est.uni), X = 26 + (i % 2) * (w / 2), y = 86 + Math.floor(i / 2) * 48, W = w / 2 - 356; g.fillStyle = 'rgba(247,243,232,.92)'; g.font = `400 21px ${L}`; g.fillText(c.nombre, X, y, 238); g.strokeStyle = 'rgba(247,243,232,.55)'; g.lineWidth = 2; g.strokeRect(X + 246, y - 8, W, 16);
+    g.fillStyle = '#' + ({ fisica: 'b9b4ff', quimica: '93dcb8', algebra: '9ccbff', aritmetica: 'f5c56f', geometria: 'ffb3bd', trigonometria: 'ffb58a', 'razonamiento-matematico': 'e8dc7a', 'razonamiento-verbal': '86dbe0' }[c.id] || 'f4eee6'); if (a > 0) g.fillRect(X + 248, y - 6, Math.max(4, (W - 4) * a), 12); g.fillText(`${Math.round(a * 100)} %`, X + 256 + W, y, 56); });
 }
 
 // ---------- Tu mesa y el salón ----------
