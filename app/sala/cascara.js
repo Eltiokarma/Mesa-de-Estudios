@@ -207,13 +207,13 @@ function vista(x, ruta, partes, clasica) {
   const primera = antes === null; antes = nivel; if (plana()) cerrarAula(); else abrirAula(x);
   document.body.dataset.sala = nivel;
   if (v) {
-    x.$app.innerHTML = ''; const y = v(); e.pasar(y.pintar);
+    if (root.Holo && Holo.apagar) Holo.apagar(); x.$app.innerHTML = ''; const y = v(); e.pasar(y.pintar);
     casa = nivel === 'sala' ? { tipo: ruta === 'cursos' ? 'alto' : 'mesa' } : { tipo: nivel === 'curso' ? 'curso' : 'holo', curso: c.id }; irAula(casa); if (nivel === 'unidad') alLlegar = quedarse;
     if (!primera) y.enfocar(); else if (ruta === 'inicio' || !ruta) llegar(); return true;
   }
   // Dentro: una pieza nueva si alguien la registró; si no, la pantalla de siempre entre el cielo y la consola.
-  e.nivel('dentro'); const deCurso = c || x.cursoDeRuta(); if (deCurso) e.curso(deCurso.id); else e.curso('');
-  const uu = u || x.unidadDeRuta();
+  e.nivel('dentro'); const deCurso = c || x.cursoDeRuta() || (ruta === 'camino' && (x.cursoDeUnidad(id) || x.cat.cursos.find(k => k.id === id))) || null; if (deCurso) e.curso(deCurso.id); else e.curso('');
+  const uu = u || x.unidadDeRuta() || (ruta === 'camino' && x.unidadPorId(id)) || null;
   casa = null; irAula(ruta === 'progreso' ? { tipo: 'pizarra' } : { tipo: 'holo', curso: deCurso && deCurso.id }); alLlegar = quedarse; e.pasar(() => { e.piso.innerHTML = ''; });
   if (uu) { cabecera({ volver: `#/unidad/${E(uu.id)}${u ? '' : '/ejercicios'}`, aVolver: u ? `Volver a ${uu.nombre}` : `Volver a los ejercicios de ${uu.nombre}`, ruta: deCurso ? deCurso.nombre : '', titulo: uu.nombre }); consola(estaciones(uu), estacionDe(u ? sub : 'ejercicios'), 'Estaciones del tema'); }
   else { cabecera({ volver: deCurso ? `#/curso/${E(deCurso.id)}` : '#/inicio', aVolver: deCurso ? `Volver a ${deCurso.nombre}` : 'Volver a tu mesa', ruta: deCurso ? deCurso.nombre : '', titulo: { progreso: 'Tu avance', perfil: 'Perfil', cierre: 'Terminar por hoy', repaso: 'Repaso de hoy', otro: 'Otro alumno' }[ruta] || (deCurso ? 'Práctica' : 'Mesa de Estudios') });
@@ -223,10 +223,11 @@ function vista(x, ruta, partes, clasica) {
     if (P) { x.$app.innerHTML = ''; const m = document.createElement('div'); m.className = 'mesa'; e.piso.innerHTML = ''; e.piso.appendChild(m); document.body.dataset.sala = 'pieza'; pieza = P.montar(m, { c, u, sub, est: x.est, ctx: x }) || null; return true; }
   }
   if (root.SalaEstaciones) SalaEstaciones.mirar(x);
+  if (root.Holo && Holo.mirar) { if (deCurso && /^(unidad|practica|lectura|camino)$/.test(ruta)) Holo.mirar(x, deCurso.id); else Holo.apagar(); }
   clasica(); return false;
 }
 // Detrás de una lección el aula queda quieta: una sola imagen, sin gastar batería.
 const quedarse = d => { if (aula && !aula.viajando && (d.tipo === 'holo' || d.tipo === 'pizarra' || d.tipo === 'lista')) aula.quieta(true); };
-function apagar() { limpiar(); cerrarAula(); if (root.SalaEstaciones) SalaEstaciones.apagar(); const r = document.getElementById('sala'); if (r) r.remove(); e = null; antes = null; delete document.body.dataset.sala; delete document.documentElement.dataset.salaCurso; }
+function apagar() { limpiar(); cerrarAula(); if (root.Holo && Holo.apagar) Holo.apagar(); if (root.SalaEstaciones) SalaEstaciones.apagar(); const r = document.getElementById('sala'); if (r) r.remove(); e = null; antes = null; delete document.body.dataset.sala; delete document.documentElement.dataset.salaCurso; }
 root.SalaApp = { vista, apagar, aula: () => aula };
 })(window);

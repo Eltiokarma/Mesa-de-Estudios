@@ -215,6 +215,7 @@ async function vista(ctx, id, desde, ideaPedida) {
     $app.innerHTML = cabecera(`Problema ${n} · aciertos ${st.aciertos} de ${st.hechos}`) +
       (listaSalida ? `<div class="aviso">Ya practicaste ${st.hechos} problemas. <a href="#" id="irSalida"><b>Haz la prueba final</b></a> cuando quieras.</div>` : '') +
       problemaHTML(p, 0, 0, 'Predice antes de ver la solución', true);
+    if (window.Holo && Holo.enPractica) Holo.enPractica($app.querySelector('.practica'), p);   // interfaz de sala: el problema, en la luz del proyector
     const ir = document.getElementById('irSalida'); if (ir) ir.onclick = e => { e.preventDefault(); prueba('salida'); };
     alProblema();
     const vioDatos = oyeDatos();
@@ -247,6 +248,7 @@ async function vista(ctx, id, desde, ideaPedida) {
         ${convencionesHTML(p.convenciones)}
         <button class="btn morado ancho" id="otro">Otro problema</button>`;
       document.getElementById('otro').onclick = practica;
+      if (window.Holo && Holo.trasPractica) Holo.trasPractica($app.querySelector('.practica'), p, a);
       document.getElementById('retro').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }

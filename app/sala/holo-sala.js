@@ -1,0 +1,315 @@
+/*
+ * El holograma dentro de la app (docs/holograma.md). app/teoria.js, app/practica.js y app/lectura.js siguen llevando el
+ * contenido, el avance, la medición y el glosario; aquí se pone la mesa detrás, la figura en la luz del proyector y el
+ * texto delante, sin tarjetas. Con el modo plano (html[data-aula="plana"]) o sin la sala no hace nada: queda la app de siempre.
+ *
+ *   Holo.enTeoria(fig, P, datos, estado) → true si la figura la pinta el holograma (la plana queda debajo, para la lupa)
+ *   Holo.mirar(ctx)     lo llama la cáscara al entrar a una estación;   Holo.apagar()  al salir
+ *   Holo.poner(escena)  { cuerpos, alto, ancho }: pinta una escena;     Holo.solo()    solo el haz (la figura es un SVG)
+ */
+(function (root) {
+  'use strict';
+  const H = root.Holo, d = root.document; if (!H || !d) return;
+  const raiz = d.documentElement, encendido = () => raiz.dataset.interfaz === 'sala' && raiz.dataset.aula !== 'plana';
+  const quieto = () => 'quieto' in raiz.dataset || root.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Cada curso tiene su mesa (herramientas/holograma/mesa.py); uno nuevo usa la de Álgebra hasta tener la suya.
+  const CON_MESA = ['aritmetica', 'algebra', 'razonamiento-matematico', 'razonamiento-verbal', 'geometria', 'trigonometria', 'fisica', 'quimica'];
+  const ANCHA = '(min-width:900px)', DURA = 480;
+  const BASE = () => (root.Sala && root.Sala.BASE) || '/app/sala/';
+  let e = null, x = null, mira = null;
+
+  // ---------- la escena de fondo ----------
+  function montar() {
+    if (e) return e;
+    const n = d.createElement('div'); n.id = 'holo'; n.setAttribute('aria-hidden', 'true');
+    n.innerHTML = '<div class="h-mesa"><img class="h-base" alt="" decoding="async"><img class="h-luz" alt="" decoding="async"></div><canvas></canvas>';
+    d.body.insertBefore(n, d.getElementById('app'));
+    e = { n, base: n.querySelector('.h-base'), luz: n.querySelector('.h-luz'), lz: n.querySelector('canvas'), cam: null, de: null, a: null, t0: 0, giro: 0, enc: 0, raf: 0, toques: [], modo: '', escena: '' };
+    e.ctx = e.lz.getContext('2d'); e.br = d.createElement('canvas'); e.ro = () => medir(); root.addEventListener('resize', e.ro);
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => pedir());
+    return e;
+  }
+  // Dónde va cada cosa. Celular: la figura arriba, sobre el disco, y el texto en el tapete. Pantalla ancha: la figura a la
+  // izquierda y el texto a su derecha, delante del salón a oscuras.
+  function medir() {
+    if (!e) return;
+    const an = root.innerWidth, al = root.innerHeight, pc = root.matchMedia(ANCHA).matches && an / al > 1.15, vista = pc ? 'pc' : 'celular';
+    e.cam = H.camara(vista, an, al, pc ? 0.72 : (e.altura || 0.405) - (e.sube || 0) / al);
+    const [lx, ly] = e.cam.lente, dpr = Math.min(2, root.devicePixelRatio || 1);
+    if (e.dpr !== dpr || e.w !== an || e.h !== al) { e.dpr = dpr; e.w = an; e.h = al; e.lz.width = Math.round(an * dpr); e.lz.height = Math.round(al * dpr); }
+    for (const i of [e.base, e.luz]) i.style.cssText = `width:${e.cam.img[0]}px;height:${e.cam.img[1]}px;transform:translate(${e.cam.ox}px,${e.cam.oy}px)`;
+    const S = raiz.style, r = LENTE_PX(), arriba = 64;
+    S.setProperty('--h-x', `${lx}px`); S.setProperty('--h-y', `${ly}px`); S.setProperty('--h-r', `${r}px`);
+    S.setProperty('--h-tope', `${arriba}px`); S.setProperty('--h-fig-h', `${ALTO_FIG()}px`);
+    S.setProperty('--h-fig-w', `${ANCHO_FIG()}px`);
+    S.setProperty('--h-texto-y', `${pc ? 88 : e.larga ? 80 : ly + r * 0.36 + 26}px`); S.setProperty('--h-texto-x', `${pc ? Math.round(Math.max(lx + ANCHO_FIG() / 2 + 8, an * 0.585)) : 0}px`);
+    S.setProperty('--h-velo', an < 1200 ? '50px' : '170px'); raiz.dataset.holoVista = vista; tallar(); S.setProperty('--h-oy', `${Math.max(0, e.cam.oy)}px`); const ab = e.cam.oy + e.cam.img[1]; S.setProperty('--h-ab', `${ab >= al ? al + 200 : ab}px`); fondo(); pedir();
+  }
+  // El svg mide justo lo que mide su dibujo, sin márgenes: los arrastres de la app convierten px a unidades con su caja.
+  const ALTO_FIG = () => Math.max(120, e.cam.lente[1] - 74 - LENTE_PX() * 0.2);
+  function tallar() {
+    const g = [...d.querySelectorAll('#app :is(.te-fig,.h-figura) svg')].find(n => n.viewBox && n.viewBox.baseVal && n.viewBox.baseVal.width && !n.closest('.h-larga,.h-asoma,.dicho,.kit-3d,button')), b = g && g.viewBox.baseVal; if (!b) return;
+    const k = Math.min(ANCHO_FIG() / b.width, ALTO_FIG() / b.height); raiz.style.setProperty('--fw', `${(b.width * k).toFixed(1)}px`); raiz.style.setProperty('--fh', `${(b.height * k).toFixed(1)}px`);
+  }
+  const ANCHO_FIG = () => (e.cam.vista === 'pc' ? Math.min(e.cam.lente[0] * 2 - 48, 620, e.cam.an * 0.5) : e.cam.an - 24);
+  const LENTE_PX = () => H.LENTE.r * 1.2 * e.cam.pxm;
+  function fondo() {
+    const v = `${e.escena}-${e.cam.vista}`; if (e.v === v) return; e.v = v;
+    e.base.src = `${BASE()}holo/${v}.webp`; e.luz.src = `${BASE()}holo/${v}-luz.webp`;
+  }
+
+  // ---------- pintar ----------
+  const ahora = () => root.performance.now();
+  function pedir() { if (e && !e.raf) e.raf = root.requestAnimationFrame(cuadro); }
+  function cuadro(t) {
+    e.raf = 0; if (!e.cam) return;
+    const k = quieto() ? 1 : Math.min(1, (t - e.t0) / DURA), en = quieto() ? 1 : Math.min(1, (t - e.p0) / 900);
+    const c = e.ctx, { an, al } = e.cam, y0 = e.cam.lente[1];
+    c.setTransform(e.dpr, 0, 0, e.dpr, 0, 0); c.clearRect(0, 0, an, al);
+    if (e.modo) {
+      const esc = e.a ? escala(e.a) : 1, alto = (e.a ? e.a.alto : e.altoFig || 0.25) * esc, luz = H.suave(en / 0.5);
+      e.luz.style.opacity = String(luz); H.haz(c, e.cam, alto + 0.03, (e.a ? e.a.ancho : 0.15) * esc, luz);
+      if (e.a) {
+        const lista = H.entre(e.de, e.a.cuerpos, H.suave(k)), o = { giro: e.giro, esc, alza: H.LENTE.z + 0.022 };
+        // Se prende de abajo hacia arriba, desde la lente.
+        const top = y0 + 60 - (y0 + 60 - 40) * H.suave((en - 0.2) / 0.8);
+        c.save(); if (en < 1) { c.beginPath(); c.rect(0, top, an, al); c.clip(); }
+        const r = H.pintar(c, e.cam, lista, o); c.restore(); e.toques = r.toques;
+        resplandor(c, an, al);
+        if (en < 1) { const g = c.createLinearGradient(0, top - 14, 0, top + 14); g.addColorStop(0, 'rgba(176,210,255,0)'); g.addColorStop(0.5, 'rgba(214,232,255,.5)'); g.addColorStop(1, 'rgba(176,210,255,0)'); c.fillStyle = g; c.fillRect(e.cam.lente[0] - 170 * esc, top - 14, 340 * esc, 28); }
+        c.save(); if (en < 1) { c.beginPath(); c.rect(0, top, an, al); c.clip(); } H.escribir(c, r.letras, e.cam.vista === 'pc' ? e.cam.lente[0] * 2 : an, 'Archivo, system-ui, sans-serif'); c.restore();
+      }
+    } else e.luz.style.opacity = '0';
+    if (k < 1 || en < 1) pedir(); else e.de = e.a && e.a.cuerpos;
+  }
+  // El resplandor: el mismo dibujo, reducido a un octavo y vuelto a poner encima. Barato y sin filtros.
+  function resplandor(c, an, al) {
+    const w = Math.max(1, Math.round(an / 8)), h = Math.max(1, Math.round(al / 8)), b = e.br.getContext('2d'); e.br.width = w; e.br.height = h;
+    b.imageSmoothingQuality = 'high'; b.drawImage(e.lz, 0, 0, w, h);
+    c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.34; c.imageSmoothingQuality = 'high'; c.drawImage(e.br, 0, 0, an, al); c.restore();
+  }
+  function poner(escena) {
+    montar(); delete raiz.dataset.holoPlana; if (!e.cam) medir();
+    const t = ahora(), medio = e.a && e.modo === 'escena' && !quieto() && t - e.t0 < DURA ? H.entre(e.de, e.a.cuerpos, H.suave((t - e.t0) / DURA)) : e.a && e.modo === 'escena' ? e.a.cuerpos : null;
+    e.de = medio && medio.map(H.clon); if (!e.modo) e.p0 = t; e.modo = 'escena'; e.t0 = t;
+    e.a = Object.assign({}, escena); pedir();
+  }
+  // La escena se agranda hasta llenar el sitio que tiene, sin pasarse.
+  function escala(a) {
+    const pc = e.cam.vista === 'pc', ancho = (pc ? ANCHO_FIG() / 2 - 6 : e.cam.an / 2 - 10) / e.cam.pxm, alto = (e.cam.lente[1] - 86) / e.cam.pxm / 0.98;
+    return a.esc || Math.min(1.45, ancho / a.ancho, alto / (a.alto + 0.02));
+  }
+  function solo() { montar(); raiz.dataset.holoPlana = '1'; if (!e.cam) medir(); if (!e.modo) e.p0 = ahora(); e.modo = 'figura'; e.a = e.de = null; pedir(); }
+  function nada() { if (!e) return; e.modo = ''; e.a = e.de = null; e.toques = []; pedir(); }
+
+  // ---------- la teoría ----------
+  H.enTeoria = (fig, P, datos, estado) => {
+    if (!encendido() || !fig.closest('.te-idea,.te-labo')) return false;
+    const E = H.Escenas[P.id]; let bien = false; try { bien = !!(E && E.sirve(datos)); } catch { bien = false; }
+    const caja = fig.closest('.te-figcaja'); if (caja) { caja.classList.toggle('en-luz', bien); if (!bien) { caja.classList.remove('ya-dice'); fig.closest('.te-idea,.te-labo').classList.remove('h-ya-dice'); } }
+    if (P.montar || !bien) { solo(); fig._toque = null; return false; }
+    fig.innerHTML = P.dibujar(datos, estado || {}); fig._svg = fig.firstElementChild; fig._toque = E.toque; fig._dice = E.dice;
+    const es = E.cuerpos(datos, estado || {}, P); if (caja) caja.classList.toggle('ya-dice', !!es.dice); fig.closest('.te-idea,.te-labo').classList.toggle('h-ya-dice', !!es.dice); poner(es); agarrar(fig); return true;
+  };
+  H.enMira = () => {};
+  // ---------- una figura que no es escena: cabe en la luz o sale del proyector como una hoja ----------
+  // Una figura alta baja el disco para tener más aire (hasta la mitad de la pantalla). Si ni así su letra llegaría a leerse
+  // (una hoja de lectura, una lista larga), deja de estar de pie sobre la lente: corre con el texto, a todo el ancho.
+  const LETRA = 14, MINIMA = 10.5, TOPES = [0.405, 0.50];
+  function caber(svg, fija) {
+    const b = svg && svg.viewBox && svg.viewBox.baseVal; if (!b || !b.width || !b.height || !e.cam) return false;
+    const { an, al } = e.cam, pc = e.cam.vista === 'pc', w = ANCHO_FIG();
+    if (!pc && !fija) { const a = Math.min(TOPES[1], Math.max(TOPES[0], e.altura || 0, (w * b.height / b.width + 76 + LENTE_PX() * 0.2) / al)); if (a !== e.altura) { e.altura = a; medir(); } }
+    tallar();
+    const alto = (pc ? 0.72 : fija ? TOPES[0] : e.altura) * al - 74 - LENTE_PX() * 0.2; return Math.min(w / b.width, alto / b.height) * LETRA < MINIMA;
+  }
+  function largar(z, t, si) {
+    if (!!e.larga === si && z.classList.contains('h-larga') === si) return; e.larga = si; z.classList.toggle('h-larga', si);
+    if (si) { e.altura = 0.84; e.altoFig = 0.5; e.sube = 0; raiz.dataset.holoFase = 'leer'; if (!z._casa) z._casa = [z.parentNode, z.nextSibling]; if (e.cam.vista !== 'pc') { const en = t.querySelector(':scope>.enun'); if (en) en.after(z); else t.prepend(z); } }
+    else { e.altura = 0; e.altoFig = 0; delete raiz.dataset.holoFase; if (z._casa) { z._casa[0].insertBefore(z, z._casa[1] && z._casa[1].parentNode === z._casa[0] ? z._casa[1] : z._casa[0].firstChild); z._casa = null; } }
+    medir();
+  }
+  function revisar(cont, nuevo) {
+    const f = cont.querySelector('.te-fig'), z = f && f.closest('.te-figcaja'), t = cont.querySelector(':scope>.h-texto'); if (!f || !t || !e) return;
+    if (f._svg && f._svg === f.firstElementChild && z.classList.contains('en-luz')) { largar(z, t, false); if (nuevo) { e.altura = 0; medir(); } return; }
+    if (!f.firstElementChild) return; if (e.modo !== 'figura') solo(); z.classList.remove('en-luz', 'ya-dice'); cont.classList.remove('h-ya-dice');
+    if (f.querySelector('.kit-3d')) { largar(z, t, false); e.altura = 0.47; return medir(); }
+    if (nuevo && !e.larga) e.altura = 0; const si = caber(f.querySelector('svg'), !!e.larga); largar(z, t, si); if (!si) caber(f.querySelector('svg'));
+  }
+  // La lectura de la figura puede ocupar dos líneas: el texto empieza debajo de ella.
+  function lecturaDe(cont) {
+    const l = cont.querySelector('.te-figcaja>.te-lectura,.lab-vista>.te-lectura'); if (!l || !root.ResizeObserver) return;
+    new ResizeObserver(() => { if (l.isConnected) raiz.style.setProperty('--h-lec', `${l.offsetHeight > 4 ? l.offsetHeight + 2 : 0}px`); }).observe(l);
+  }
+  const vigilar = (cont, f) => { if (f) new MutationObserver(() => revisar(cont)).observe(f, { childList: true }); lecturaDe(cont); revisar(cont, true); };
+  // Girar con el dedo (±32°, y vuelve sola a mirar de frente) y tocar un cuerpo.
+  function agarrar(fig) {
+    if (fig._agarra) return; fig._agarra = 1; let g = null;
+    const volver = () => { const g0 = e.giro, t0 = ahora(); if (quieto()) { e.giro = 0; return pedir(); } const paso = t => { if (g) return; const k = Math.min(1, (t - t0) / 420); e.giro = g0 * (1 - H.suave(k)); pedir(); if (k < 1) root.requestAnimationFrame(paso); }; root.requestAnimationFrame(paso); };
+    fig.addEventListener('pointerdown', ev => { if (!e || e.modo !== 'escena') return; g = { x: ev.clientX, y: ev.clientY, giro: e.giro, m: 0 }; });
+    fig.addEventListener('pointermove', ev => { if (!g) return; const dx = ev.clientX - g.x; if (Math.abs(dx) > 6 && !g.m) { g.m = 1; try { fig.setPointerCapture(ev.pointerId); } catch { /* sin captura */ } } if (g.m) { e.giro = Math.max(-0.56, Math.min(0.56, g.giro + dx / 260)); pedir(); } else fig.style.cursor = ''; });
+    const soltar = ev => { if (!g) return; const m = g.m; g = null; if (m) return volver(); if (ev.type !== 'pointerup' || !fig._toque) return;
+      const id = H.tocado(e.toques, ev.clientX, ev.clientY); if (!id) return;
+      const z = fig.closest('.te-idea,.te-labo').querySelector('.te-zona'), v = {}; z.querySelectorAll('.te-control[data-c] input').forEach(i => { v[i.closest('[data-c]').dataset.c] = +i.value; });
+      const cambio = fig._toque(id, v); if (cambio) fig.dispatchEvent(new CustomEvent('kit3d:arrastra', { detail: { id, cambio, fin: true } })); };
+    fig.addEventListener('pointerup', soltar); fig.addEventListener('pointercancel', soltar);
+  }
+
+  // ---------- vestir lo que pintó la app ----------
+  const envolver = (padre, hijos, clase) => { const w = d.createElement('div'); w.className = clase; hijos[0].before(w); w.append(...hijos); return w; };
+  function vestir() {
+    if (!x || !encendido()) return;
+    const app = x.$app, idea = app.querySelector('.te-idea:not([data-holo])');
+    d.body.classList.toggle('h-dentro', true); delete raiz.dataset.holoFase; e.altura = 0; e.larga = false; e.altoFig = 0;
+    app.querySelectorAll(':scope>.practica:not([data-holo])').forEach(problema);
+    const lec = app.querySelector(':scope>.lectura:not([data-holo])'); if (lec) lectura(lec);
+    const labo = app.querySelector(':scope>.te-labo:not([data-holo])'); if (labo) banco(labo);
+    listas(app); suelta(app);
+    if (idea) {
+      idea.dataset.holo = '1';
+      const q = s => idea.querySelector(`:scope>${s}`), t = envolver(idea, ['.te-consigna-arriba', '.te-mision', '#te-alt', '.te-lectura', '.te-zona', '.te-voz', '.te-aviso'].map(q).filter(Boolean), 'h-texto');
+      idea.append(q('.te-accion') || ''); titular(q('h2').textContent, app.querySelector('.te-ideas'));
+      const alMomento = () => { t.scrollTop = 0; revisar(idea, true); base = LARGOS.has(idea.dataset.m) ? 36 : 0; subir(0); mandos(idea); };
+      new MutationObserver(alMomento).observe(idea, { attributes: true, attributeFilter: ['data-m'] }); vigilar(idea, idea.querySelector('.te-fig')); alMomento();
+      new MutationObserver(() => mandos(idea)).observe(idea, { childList: true });
+      t.addEventListener('scroll', () => subir(t.scrollTop), { passive: true });
+    }
+  }
+  // ---------- el ejercicio ----------
+  // En la luz va lo que se mira para resolver: la escena del problema si la hay, su figura, o el enunciado mismo. Debajo,
+  // la pregunta y las respuestas; el botón que sigue, siempre en el mismo lugar.
+  H.enPractica = (art, p) => { if (art) art._p = p; };
+  function problema(art) {
+    art.dataset.holo = '1'; const p = art._p, d0 = p && p._datos, F = H.Escenas.familia, con = d0 && F.sirve(d0) ? F : null;
+    const fig = art.querySelector(':scope>.fig-gen,:scope>.kit-escena,:scope>.cm-lienzo'), enun = art.querySelector(':scope>.enun'), z = d.createElement('div'); z.className = 'h-figura'; art.prepend(z);
+    if (con) { art._k = v => poner(con.cuerpos(d0, v)); art._k({ k: 0 }); z.classList.add('en-luz'); agarrar(z); }
+    else { if (fig) z.append(fig); else { z.append(enun); z.classList.add('dicho'); } solo(); }
+    const tx = envolver(art, [...art.children].filter(n => n !== z), 'h-texto'); tx.prepend(...[...art.parentNode.children].filter(n => n.matches('.aviso,.ex-puntos,.cm-puntos'))); const acc = d.createElement('div'); acc.className = 'te-accion'; art.append(acc);
+    if (art.querySelector('.cm-acc')) acc.append(...art.querySelector('.cm-acc').children, art.querySelector('#cm-listo'));
+    if (art.querySelector('#comprobar')) acc.append(art.querySelector('.kit-acciones'));
+    const alts = art.querySelector('.alts'); if (alts) alts.classList.toggle('cortas', [...alts.querySelectorAll('.alt[data-letra] span:last-child')].every(s => s.textContent.trim().length <= 12));
+    const t = art.querySelector('.h-texto'), sacar = () => { const b = t.querySelector('#otro'); if (b && !acc.contains(b)) { acc.replaceChildren(b); } };
+    new MutationObserver(sacar).observe(t, { childList: true, subtree: true });
+    if (fig && !con) { const f = () => { const g = z.querySelector('svg'); if (g) largar(z, t, caber(g)); }; f(); new MutationObserver(f).observe(z, { childList: true, subtree: true }); }
+    // Un enunciado largo pide más aire; si ni así cabe de pie sobre la lente, corre con lo demás.
+    let largo = false; const alEnunciar = () => { if (con || fig || !z.isConnected) return; const n = z.querySelector('.enun'), cabe = () => n.offsetHeight <= z.clientHeight - 26;
+      if (!z.classList.contains('h-larga') && !cabe()) { largo = true; base = e.sube = 0; if (e.cam.vista === 'celular') { e.altura = TOPES[1]; medir(); } if (!cabe()) { z.classList.add('menor'); if (!cabe()) { z.classList.remove('dicho', 'menor'); largar(z, t, true); } } } };
+    alEnunciar(); if (d.fonts && d.fonts.ready) d.fonts.ready.then(alEnunciar);
+    base = con || fig || largo ? 0 : 40; t.addEventListener('scroll', () => subir(t.scrollTop), { passive: true }); subir(0);
+    const sub = [...x.$app.querySelectorAll(':scope>p.sub')].pop(), ruta = d.querySelector('.sala-cab .ruta'); if (sub && ruta) ruta.textContent = sub.textContent;
+  }
+  // Al responder, el corte viaja al k elegido y después al correcto; al final k queda en la mano del alumno.
+  H.trasPractica = (art, p, a) => {
+    if (!art || !art._k || !encendido()) return; const d0 = p._datos, L = H.Escenas.familia.limites(d0), fin = d0.k, dentro = a && Number.isFinite(a.valor) ? a.valor : fin; let vivo = true;
+    const sol = art.querySelector('#sol'), m = d.createElement('div'); m.className = 'te-control con-color h-libre'; m.style.setProperty('--cv', 'var(--c-o)');
+    m.innerHTML = `<label class="te-etq" for="h-k">Ahora mueve tú k</label><button type="button" class="te-mm" data-paso="-1" aria-label="Menos k">−</button><input id="h-k" type="range" min="${L.min}" max="${L.max}" step="1" value="${fin}"><button type="button" class="te-mm" data-paso="1" aria-label="Más k">+</button><output for="h-k"></output>`;
+    const i = m.querySelector('input'), o = m.querySelector('output'), pon = k => { art._k({ k, abierta: true }); e.de = null; i.value = k; o.textContent = `k = ${Math.round(k)}`.replace('-', '−'); };
+    sol.prepend(m); i.oninput = () => { vivo = false; pon(+i.value); }; m.querySelectorAll('.te-mm').forEach(b => { b.onclick = () => { vivo = false; pon(Math.max(L.min, Math.min(L.max, Math.round(+i.value) + +b.dataset.paso))); }; });
+    const viaje = (de, a1, ms, ya) => { const t0 = ahora(); const paso = t => { if (!vivo || !art.isConnected) return; const u = Math.min(1, (t - t0) / ms); pon(de + (a1 - de) * H.suave(u)); if (u < 1) root.requestAnimationFrame(paso); else if (ya) setTimeout(ya, 1100); }; root.requestAnimationFrame(paso); };
+    const real = k => Math.max(L.min, Math.min(L.max, k));
+    if (quieto()) return pon(fin);
+    if (real(dentro) === fin) viaje(0, fin, 1800); else viaje(0, real(dentro), 1000, () => { if (dentro !== real(dentro)) art._k({ k: dentro, abierta: true }); setTimeout(() => viaje(real(dentro), fin, 1600), dentro !== real(dentro) ? 1200 : 0); });
+  };
+
+  // ---------- lo que se recorre: ideas, ejemplos, glosario y ejercicios ----------
+  // Una lista de cosas sin tarjetas: el texto corre abajo y en la luz se pone lo de la que se tiene delante.
+  //   bloques: elementos;  luz(b) → { escena } | { svg } | { html }
+  function recorrer(app, clase, bloques, luz) {
+    const z = d.createElement('div'); z.className = 'h-figura'; const t = envolver(app, [...app.children].filter(n => !n.matches('.volver,.te-atajos,.ya-s')), `h-texto h-lista ${clase}`); app.prepend(z);
+    let ultimo = null; const mostrar = b => {
+      if (!b || b === ultimo) return; ultimo = b; t.querySelectorAll('.h-aqui').forEach(n => n.classList.remove('h-aqui')); b.classList.add('h-aqui');
+      const l = luz(b) || {}; z.classList.toggle('dicho', !!l.html); z.classList.toggle('en-luz', !!l.escena); z.innerHTML = l.escena ? '' : l.svg || l.html || '';
+      z.classList.toggle('h-asoma', !!l.svg && caber(z.querySelector('svg'), true)); b.classList.toggle('h-con-fig', z.classList.contains('h-asoma')); tallar(); if (l.escena) { poner(l.escena); agarrar(z); } else solo(); z.classList.remove('h-llega'); void z.offsetWidth; z.classList.add('h-llega'); };
+    const mirarCual = () => { const c = t.getBoundingClientRect(), linea = c.top + Math.min(130, c.height * 0.45), bs = bloques().filter(b => b.isConnected && b.offsetParent !== null); let m = bs[0]; for (const b of bs) if (b.getBoundingClientRect().top <= linea) m = b; if (t.scrollTop + t.clientHeight >= t.scrollHeight - 4) m = bs[bs.length - 1] || m; mostrar(m); };
+    let pend = 0; const luego = () => { if (!pend) pend = root.requestAnimationFrame(() => { pend = 0; if (t.isConnected) mirarCual(); }); };
+    t.addEventListener('scroll', luego, { passive: true }); t.addEventListener('focusin', ev => { const b = bloques().find(n => n.contains(ev.target)); if (b) mostrar(b); });
+    base = 0; e.sube = 0; medir(); if (t.scrollTop) t.scrollTop = 0; mirarCual(); return { t, z, mostrar, luego };
+  }
+  const defDe = () => { const u = x.unidadDeRuta && x.unidadDeRuta(); return { u, def: u && root.Teoria && root.Teoria.unidades && root.Teoria.unidades[u.id] }; };
+  // Un dibujo de la unidad: con escena propia si la hay; si no, su figura en la luz.
+  function enLuz(dib, pieza) {
+    const P = dib && root.Kit && root.Kit.piezas[dib.pieza || pieza]; if (!P || P.montar) return null; const E = H.Escenas[P.id];
+    try { if (E && E.sirve(dib.datos)) return { escena: E.cuerpos(dib.datos, dib.estado || {}, P) }; return { svg: P.dibujar(dib.datos, dib.estado || {}) }; } catch { return null; }
+  }
+  const svgDe = (b, s) => { const g = b.querySelector(s); return g ? { svg: g.outerHTML } : null; };
+  const dicho = (b, s) => { const p = b.querySelector(s); return p ? { html: `<div class="enun">${p.innerHTML}</div>` } : null; };
+  function listas(app) {
+    if (app.querySelector(':scope>.h-lista')) return;
+    if (app.querySelector(':scope>.te-fichas')) {
+      const { def } = defDe(), fs = [...app.querySelectorAll('.te-fic')];
+      const r = recorrer(app, 'h-ideario', () => fs, b => { const i = def && def.ideas[fs.indexOf(b)], c = i && i.lee && i.lee.tarjetas.find(q => q.dibujo); return (c && enLuz(c.dibujo, c.pieza || i.pieza)) || svgDe(b, '.te-fig svg'); });
+      const s = app.querySelector('.te-fic.sigue'); if (s && s !== fs[0]) r.t.scrollTop = s.offsetTop - 8;
+    } else if (app.querySelector(':scope>.te-ejs')) {
+      const { def } = defDe(), por = {}; if (def) for (const i of def.ideas) for (const q of i.ejemplos || []) por[q.titulo] = q;
+      recorrer(app, 'h-ejemplos', () => [...app.querySelectorAll('.te-ej,.te-ej-bloq')], b => { const h = b.querySelector('h4'), q = h && por[h.textContent]; return (q && q.figura && enLuz(q.figura)) || svgDe(b, '.te-fig svg') || dicho(b, '.te-ej-enun,.te-ej-bloq-t'); });
+    } else if (app.querySelector(':scope>.glo-vista')) {
+      // La palabra que tienes delante, en grande y en simple; debajo, su definición, sus ejemplos y «Ya me la sé».
+      const palabra = c => ({ html: `<div class="h-palabra"><p>${(c.querySelector('h3') || {}).innerHTML || ''}</p><span>${((c.querySelector('.glo-simple') || c.querySelector('.glo-def') || {}).innerHTML || '').replace(/<b>.*?<\/b>/, '')}</span></div>` });
+      const cerca = f => { const c = [...f.children], x0 = f.getBoundingClientRect().left; return c.reduce((m, n) => (Math.abs(n.getBoundingClientRect().left - x0) < Math.abs(m.getBoundingClientRect().left - x0) ? n : m), c[0]); };
+      const filas = () => [...app.querySelectorAll('.glo-fila')].filter(f => f.children.length);
+      const r = recorrer(app, 'h-glosario', () => filas().map(cerca), palabra);
+      app.querySelector('.glo-vista').addEventListener('scroll', ev => { if (ev.target.classList && ev.target.classList.contains('glo-fila')) { const c = cerca(ev.target); if (c) r.mostrar(c); } }, { capture: true, passive: true });
+    } else if (app.querySelector(':scope>.lista.ejercicios')) {
+      const u = x.unidadDeRuta && x.unidadDeRuta(), c = u && x.cursoDeUnidad(u.id); let g = ''; const pon = () => { g = c ? x.dibujo(c, u) : ''; }; pon();
+      const r = recorrer(app, 'h-mazos', () => [...app.querySelectorAll('.ej')].slice(0, 1), () => ({ svg: g }));
+      if (c && x.dibujos) x.dibujos(c).then(() => { pon(); if (r.z.isConnected) { r.z.innerHTML = g; tallar(); } }, () => {});
+    }
+  }
+  // Lo que no tiene sitio propio (prueba del tema, resultados, avisos): su figura o su titular, en la luz; lo demás, debajo.
+  function suelta(app) {
+    if (app.querySelector(':scope>:is(.h-texto,.te-idea,.te-labo,.practica,.lectura)')) return; const hijos = [...app.children].filter(n => !n.matches('.volver,h1,p.sub,.te-atajos')); if (!hijos.length || hijos[0].matches('.vacio,.te-cargando')) return nada();
+    const z = d.createElement('div'); z.className = 'h-figura'; const t = envolver(app, hijos, 'h-texto h-suelta'); app.prepend(z);
+    const f = t.querySelector('.te-fig,.fig-gen'), h = t.querySelector('.te-preg,.te-entrada>h2,.cm-nota,.resultado .stats,.prueba-intro h2,h2');
+    if (f) { z.append(f.querySelector('svg') || f); if (!f.children.length) f.remove(); } else if (h) { const c = h.cloneNode(true); c.removeAttribute('id'); z.classList.add('dicho'); const q = d.createElement('div'); q.className = 'enun'; q.append(...(h.matches('h2,h3') ? c.childNodes : [c])); z.append(q); h.classList.add('h-ya'); z.setAttribute('aria-hidden', 'true'); }
+    solo(); if (f) largar(z, t, caber(z.querySelector('svg')));
+    const b = t.querySelector('.ex-nav,.acciones-prueba'); if (b && b.children.length < 3) { const acc = d.createElement('div'); acc.className = 'te-accion'; acc.append(...b.children); b.remove(); app.append(acc); acc.querySelectorAll('.morado').forEach(n => n.classList.add('te-sig')); acc.querySelectorAll('.borde').forEach(n => n.classList.add('te-atras')); }
+  }
+  // El laboratorio: la mesa 2D o la escena 3D quedan en la luz; el marco es el proyector, no un recuadro.
+  function banco(l) {
+    l.dataset.holo = '1'; const q = s => l.querySelector(s), t = d.createElement('div'); t.className = 'h-texto'; l.append(t);
+    t.append(...['.lab-cab', '.lab-guia', '.lab-panel', '.te-registro', '.te-voz'].map(q).filter(Boolean)); base = 0; e.sube = 0; medir(); if (!e.modo) solo();
+    const alCambiar = () => mandos(l); new MutationObserver(alCambiar).observe(q('.te-zona'), { childList: true }); alCambiar(); vigilar(l, q('.te-fig'));
+  }
+
+  // ---------- la lectura ----------
+  // El texto sale del libro abierto, de frente y quieto. Al leer, el libro queda abajo y las letras suben de él; con las
+  // preguntas, el libro sube y el texto vuelve a un toque.
+  function lectura(r) {
+    r.dataset.holo = '1'; const poner1 = () => {
+      const f = r.classList.contains('hoja-abierta') || r.classList.contains('fase-leer') || r.classList.contains('fase-marcar') ? 'leer' : r.classList.contains('sin-texto') ? 'suelto' : 'preg';
+      raiz.dataset.holoFase = f; e.altura = f === 'leer' ? 0.80 : f === 'preg' ? 0.265 : 0.30; e.altoFig = f === 'leer' ? 0.5 : 0.2; e.sube = 0; base = 0; medir(); solo(); };
+    new MutationObserver(poner1).observe(r, { attributes: true, attributeFilter: ['class'] }); poner1();
+    // La oración que prueba la respuesta queda a la vista.
+    const c = r.querySelector('.lec-cuerpo'); if (c) new MutationObserver(() => { const m = c.querySelector('.pinta-ev,.pinta-di'), t = c.closest('.lec-texto'); if (m) t.scrollTop += m.getBoundingClientRect().top - t.getBoundingClientRect().top - t.clientHeight * 0.35; }).observe(c, { childList: true });
+    const ruta = d.querySelector('.sala-cab .ruta'), sub = [...r.querySelectorAll('.lec-cab .sub')].pop(); if (ruta && sub) ruta.textContent = sub.textContent;
+  }
+
+  // Al leer hacia abajo, la mirada baja a la mesa: la figura sube un poco y el texto gana sitio.
+  // En los momentos de leer y responder ya empieza arriba.
+  const LARGOS = new Set(['predice', 'regla', 'mundo', 'resuelve', 'ahora-tu']); let base = 0;
+  function subir(y) { if (!e || !e.cam) return; const v = e.cam.vista === 'celular' && !e.larga ? Math.min(84, Math.max(base, y)) : 0; if (v !== (e.sube || 0)) { e.sube = v; medir(); } }
+  // Un control de pocos pasos va en una sola fila (− valor +); y si la figura se toca, se dice qué se toca.
+  function mandos(raizIdea) {
+    raizIdea.querySelectorAll('.te-control[data-c]').forEach(c => { const i = c.querySelector('input[type=range]'); if (i) c.classList.toggle('corto', (i.max - i.min) / (+i.step || 1) <= 6); });
+    const t = raizIdea.querySelector(':scope>.h-texto'), glo = raizIdea.querySelector('.te-pista-glo'); if (t && glo && glo.parentNode !== t) t.append(glo);
+    const p = raizIdea.querySelector('.te-zona .te-pista'), f = raizIdea.querySelector('.te-fig'); if (p && f && f._toque && f._dice) p.textContent = f._dice;
+  }
+  // La cabecera dice la idea; las demás ideas del tema se abren desde ahí.
+  function titular(texto, ideas) {
+    const cab = d.querySelector('.sala-cab'); if (!cab) return; const h1 = cab.querySelector('h1'), ruta = cab.querySelector('.ruta');
+    if (ruta && h1.textContent !== texto) ruta.textContent = h1.textContent; h1.textContent = texto;
+    const v = cab.querySelector('.h-ideas'); if (v) v.remove(); if (!ideas) return;
+    const cs = [...ideas.children], k = cs.findIndex(c => c.classList.contains('on')), b = d.createElement('button'); b.type = 'button'; b.className = 'h-ideas'; b.innerHTML = `${k + 1}<small>/${cs.length}</small>`;
+    b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', `Idea ${k + 1} de ${cs.length}. Ver las ideas del tema`);
+    const abrir = si => { d.body.classList.toggle('h-ideas-abiertas', si); b.setAttribute('aria-expanded', String(si)); if (si) (ideas.querySelector('.on') || ideas.firstElementChild).focus({ preventScroll: true }); };
+    b.onclick = () => abrir(!d.body.classList.contains('h-ideas-abiertas')); ideas.addEventListener('keydown', ev => { if (ev.key === 'Escape') { abrir(false); b.focus(); } }); ideas.addEventListener('click', () => abrir(false));
+    cab.append(b); abrir(false);
+  }
+
+  H.mirar = (ctx, curso) => {
+    x = ctx; if (!encendido()) return H.apagar(); montar(); e.escena = CON_MESA.includes(curso) ? curso : 'algebra'; nada(); base = e.sube = 0; medir(); raiz.dataset.holo = '1';
+    if (!mira) { mira = new MutationObserver(vestir); mira.observe(x.$app, { childList: true }); }
+  };
+  H.apagar = () => { if (mira) mira.disconnect(); mira = null; x = null; d.body.classList.remove('h-dentro', 'h-ideas-abiertas'); for (const k of ['holo', 'holoFase', 'holoPlana', 'holoVista']) delete raiz.dataset[k]; if (e) { root.cancelAnimationFrame(e.raf); root.removeEventListener('resize', e.ro); e.n.remove(); e = null; } };
+  Object.assign(H, { poner, solo, nada, encendido });
+})(typeof window !== 'undefined' ? window : globalThis);
