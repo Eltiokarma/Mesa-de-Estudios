@@ -45,7 +45,6 @@ SalaPiezas.mesa3d = {           // app/sala/mesa3d.js: cursos 3D
   sirve: ({ c, u, sub }) => true | false,
   montar(el, { c, u, sub, est, ctx }) { … return { soltar() {} }; },  // el = .mesa vacía, dentro del escenario
 };
-SalaPiezas.plano = { … };       // app/sala/plano.js: cursos 2D, mismo contrato
 ```
 
 `sub` es lo que sigue a la unidad en la ruta: `teoria`, `teoria/laboratorio`, `teoria/ejemplos`, `teoria/glosario`, `ejercicios`…
@@ -63,11 +62,13 @@ SalaPiezas.plano = { … };       // app/sala/plano.js: cursos 2D, mismo contrat
 
 `app/app.js` decide una sola vez y pone `html[data-quieto]`: manda Perfil → Movimiento (`est.prefs.movimiento`: `'si'`, `'no'` o `''` para seguir al equipo) y, si no hay elección, `prefers-reduced-motion`. Las piezas leen ese atributo, no la consulta del navegador. Si el equipo pide calma y nadie eligió, la sala arranca quieta y lo avisa sobre la mesa: «Activar» enciende el movimiento y repite la llegada; «Dejar así» quita el aviso. Las dos se cambian en Perfil. Se agregó porque un equipo con «reducir movimiento» activado apagaba las animaciones sin avisar y la mesa parecía trabada.
 
-## Láminas en los cursos 2D
+## El holograma
 
-`app/sala/plano.js` arma las láminas y `app/sala/plano-sala.js` las enchufa a la teoría (`Plano.enTeoria`) y a la práctica (`Plano.enMira`). Contrato en `docs/sala-2d.md`; el de la mesa 3D, en `docs/sala-mesa3d.md`.
+Lo que se aprende sale de un proyector sobre la mesa del curso: `app/sala/holo.js` (motor), `holo-escenas.js` (escenas), `holo-sala.js` y `holo.css` (lo enchufan a la teoría, la práctica, la lectura, el glosario y el laboratorio). El molde está en `docs/holograma.md`; el de la mesa 3D, en `docs/sala-mesa3d.md`.
 
 ## Hoja y teclas: las estaciones de siempre sobre la mesa
+
+Desde el 25 dic es el aspecto del modo plano (`html[data-aula="plana"]`) y de las pantallas que no son de un tema.
 
 `app/sala/estaciones.js` y `estaciones.css` acomodan en el espacio lo que pintan `app/practica.js`, `app/app.js`, `app/lectura.js` y `app/teoria.js`. Esos archivos no cambian: un oyente mira los hijos de `#app` y reparte la pantalla antes del primer cuadro.
 
@@ -88,13 +89,13 @@ SalaPiezas.plano = { … };       // app/sala/plano.js: cursos 2D, mismo contrat
 Son enganches mínimos y solo actúan con la sala encendida, salvo el ajuste de Movimiento:
 
 - `app/app.js`: módulo `sala`, `ctxSala`, fichas de Movimiento en Perfil y `data-quieto`.
-- `app/teoria.js`: tres llamadas a `Plano` (`dibujar`, `pintarJ`, `mira`).
+- `app/teoria.js`: tres llamadas a `Holo` (`dibujar`, `pintarJ`, `mira`).
 - `nucleo/kit/vivo3d.js`: cambios de la mesa 3D (ver `docs/sala-mesa3d.md`).
 - `app/sw.js`: los archivos nuevos en CASCARA.
 
 ## Lo que falta
 
 - «Ver el camino», la prueba de entrada, el perfil y los momentos de Ideas usan los colores de la sala, pero conservan su distribución de siempre.
-- Los dibujos de las unidades se levantan solos en capas; ninguno está modelado uno por uno.
+- Solo la balanza y la familia de parábolas tienen escena propia; las demás figuras se paran en la luz como están.
 - Solo hay versión oscura.
 - Sin probar: celular real de gama baja, lector de pantalla y los barridos `barrer.js`.
